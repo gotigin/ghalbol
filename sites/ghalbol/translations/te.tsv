@@ -113,3 +113,5 @@ acct_verify_sent	ధృవీకరణ ఇమెయిల్ పంపబడి�
 notfound_title	పేజీ కనబడలేదు — Ghal Bol
 notfound_h1	పేజీ కనబడలేదు
 notfound_body	ఈ చిరునామాలో ఏమీ లేదు. ఆహ్వాన లింక్ ఇలా కనిపిస్తుంది: ghalbol.com/connect/… — పూర్తిగా కాపీ అయిందో చూడండి.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS సెషన్ గడువు ముగిసింది — కొత్త కోడ్ అభ్యర్థించండి.

@@ -113,3 +113,5 @@ acct_verify_sent	ಖಚಿತ ಇಮೇಲ್ ಕಡಪುಡ್ಡ್ — ಇ�
 notfound_title	ಪುಟ ತಿಕ್ಕಿಜಿ — Ghal Bol
 notfound_h1	ಪುಟ ತಿಕ್ಕಿಜಿ
 notfound_body	ಈ ವಿಳಾಸಡ್ ಏನ್ ಇಜ್ಜಿ. ಆಹ್ವಾನ ಲಿಂಕ್ ghalbol.com/connect/… ಲೆಕ್ಕ ತೋಜುಂಡು — ಪೂರ್ತಿ ನಕಲ್ ಆಂಡಾ ತೂಲೆ.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	ಎಸ್ಸೆಮ್ಮೆಸ್ ಸೆಶನ್ ಮುಗಿತ್ ಪೋಯಿ — ಪೊಸ ಕೋಡ್ ಕೇಳ್ಲೆ.

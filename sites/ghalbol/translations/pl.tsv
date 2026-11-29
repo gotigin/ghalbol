@@ -113,3 +113,5 @@ acct_verify_sent	E-mail weryfikacyjny wysłany — sprawdź skrzynkę odbiorczą
 notfound_title	Nie znaleziono strony — Ghal Bol
 notfound_h1	Nie znaleziono strony
 notfound_body	Pod tym adresem nic nie ma. Link zaproszenia wygląda tak: ghalbol.com/connect/… — sprawdź, czy skopiował się w całości.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Sesja SMS wygasła — poproś o nowy kod.

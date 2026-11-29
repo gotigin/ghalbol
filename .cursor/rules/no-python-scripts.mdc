@@ -1,0 +1,14 @@
+---
+description: No Python — not in scripts, tools, packaging, docs or what a machine must have installed
+globs: scripts/**,apps/*/scripts/**,sites/*/scripts/**,services/*/scripts/**,tools/**
+alwaysApply: true
+---
+
+# No Python
+
+Nothing in this workspace uses Python, and nothing here needs it on the machine
+(no `python3`, no pip packages, no Python-based command-line tools). Write
+tooling in bash (`awk`, `sed`, `jq`, `curl`, `patch`, `iconv`, `magick`, …),
+Rust (a small crate under `tools/`) or the Node the web tooling already ships.
+Fonts are cut with `tools/font-tools`, local previews are served with
+`tools/serve-dir`.

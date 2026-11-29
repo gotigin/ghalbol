@@ -113,3 +113,5 @@ acct_verify_sent	सत्यापन ईमेल भेज दित्ता
 notfound_title	पन्ना नेईं मिलिया — Ghal Bol
 notfound_h1	पन्ना नेईं मिलिया
 notfound_body	इस पते उप्पर किश नेईं. नेउता लिंक ghalbol.com/connect/… जियां दिक्खदा ऐ — पूरा कॉपी होआ ऐ कि दिक्खो.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	एसएमएस सत्र खत्म होई गेआ — नमां कोड मंगो।

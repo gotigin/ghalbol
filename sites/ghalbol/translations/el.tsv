@@ -113,3 +113,5 @@ acct_verify_sent	Το e-mail επαλήθευσης στάλθηκε — ελέ�
 notfound_title	Η σελίδα δεν βρέθηκε — Ghal Bol
 notfound_h1	Η σελίδα δεν βρέθηκε
 notfound_body	Σε αυτή τη διεύθυνση δεν υπάρχει τίποτα. Ένας σύνδεσμος πρόσκλησης μοιάζει έτσι: ghalbol.com/connect/… — ελέγξτε ότι αντιγράφηκε ολόκληρος.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Η συνεδρία SMS έληξε — ζητήστε νέο κωδικό.

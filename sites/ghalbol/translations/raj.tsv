@@ -113,3 +113,5 @@ acct_verify_sent	सत्यापन ईमेल भेज दियो — �
 notfound_title	पानो कोनी मिल्यो — Ghal Bol
 notfound_h1	पानो कोनी मिल्यो
 notfound_body	इण पते पर किण भी कोनी. न्योतो लिंक ghalbol.com/connect/… ज्यूं दिखै है — पूरा कॉपी होयो है कि देखो.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	एसएमएस सत्र खतम हो ग्यो — नयो कोड मंगावो।

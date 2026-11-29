@@ -113,3 +113,5 @@ acct_verify_sent	Naipadala ang e-mail sa pag-verify — tingnan ang inbox mo
 notfound_title	Hindi natagpuan ang pahina — Ghal Bol
 notfound_h1	Hindi natagpuan ang pahina
 notfound_body	Walang anuman sa adres na ito. Ang link ng imbitasyon ay mukhang ghalbol.com/connect/… — tiyaking nakopya nang buo.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Nag-expire na ang SMS session — humingi ng bagong code.

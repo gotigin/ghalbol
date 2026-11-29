@@ -113,3 +113,5 @@ acct_verify_sent	Баталгаажуулах и-мэйл илгээгдлээ �
 notfound_title	Хуудас олдсонгүй — Ghal Bol
 notfound_h1	Хуудас олдсонгүй
 notfound_body	Энэ хаяг дээр юу ч байхгүй. Урилгын холбоос ghalbol.com/connect/… мэт харагдана — бүтнээр хуулагдсан эсэхийг шалгана уу.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS сешн дууссан — шинэ код хүснэ үү.

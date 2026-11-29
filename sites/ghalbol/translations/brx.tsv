@@ -113,3 +113,5 @@ acct_verify_sent	थारबिजिरनाय इमेल दैथाय 
 notfound_title	बिलाइ मोनाखै — Ghal Bol
 notfound_h1	बिलाइ मोनाखै
 notfound_body	बे थंआव जेबो गैया. बोसोन लिंक आ ghalbol.com/connect/… बादि नुयो — गासैबो कपि जादों ना नाय.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	एसएमएस सेसन खुंनाय जादों — गोदान कोड बिनाय।

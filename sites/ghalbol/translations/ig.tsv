@@ -113,3 +113,5 @@ acct_verify_sent	E zigara ozi-e nkwenye — lelee igbe ozi gị
 notfound_title	Ahụghị ibe — Ghal Bol
 notfound_h1	Ahụghị ibe
 notfound_body	Ọ nweghị ihe n'adreesị a. Njikọ ịkpọ dị ka ghalbol.com/connect/… — lelee na e deturu ya n'uju.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Oge SMS agwụla — rịọ koodu ọhụrụ.

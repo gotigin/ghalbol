@@ -113,3 +113,5 @@ acct_verify_sent	ایمیل تأیید فرستاده شد — صندوق ورو
 notfound_title	صفحه پیدا نشد — Ghal Bol
 notfound_h1	صفحه پیدا نشد
 notfound_body	در این نشانی چیزی نیست. پیوند دعوت این‌گونه است: ghalbol.com/connect/… — بررسی کنید کامل کپی شده باشد.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	نشست پیامک منقضی شد — کد جدید درخواست کنید.

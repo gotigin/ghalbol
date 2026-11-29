@@ -1,0 +1,10 @@
+[package]
+name = "serve-dir"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Tiny static file server for local site previews"
+
+[[bin]]
+name = "serve-dir"
+path = "main.rs"

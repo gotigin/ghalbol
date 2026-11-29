@@ -113,3 +113,5 @@ acct_verify_sent	Հաստատման նամակն ուղարկվել է — ստ�
 notfound_title	Էջը չի գտնվել — Ghal Bol
 notfound_h1	Էջը չի գտնվել
 notfound_body	Այս հասցեում ոչինչ չկա. Հրավերի հղումը նման է ghalbol.com/connect/… — ստուգեք, որ այն ամբողջությամբ է պատճենվել.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS նստաշրջանը ավարտվել է — խնդրեք նոր կոդ։

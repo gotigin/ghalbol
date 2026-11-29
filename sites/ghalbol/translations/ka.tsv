@@ -113,3 +113,5 @@ acct_verify_sent	დამადასტურებელი წერილ�
 notfound_title	გვერდი ვერ მოიძებნა — Ghal Bol
 notfound_h1	გვერდი ვერ მოიძებნა
 notfound_body	ამ მისამართზე არაფერია. მოწვევის ბმული ჰგავს ghalbol.com/connect/… — შეამოწმეთ, რომ სრულად დაკოპირდა.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS სესიას ვადა გაუვიდა — მოითხოვეთ ახალი კოდი.

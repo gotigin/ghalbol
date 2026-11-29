@@ -113,3 +113,5 @@ acct_verify_sent	ອີເມວ​ຢືນ​ຢັນ​ສົ່ງ​ແລ
 notfound_title	ບໍ່​ພົບ​ໜ້າ — Ghal Bol
 notfound_h1	ບໍ່​ພົບ​ໜ້າ
 notfound_body	ບໍ່​ມີ​ຫຍັງ​ທີ່​ທີ່​ຢູ່​ນີ້. ລິ້ງ​ເຊີນ​ເບິ່ງ​ຄື ghalbol.com/connect/… — ກວດ​ວ່າ​ສຳ​ເນົາ​ຄົບ.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	ເຊດຊັນ SMS ໝົດອາຍຸແລ້ວ — ຂໍລະຫັດໃໝ່.

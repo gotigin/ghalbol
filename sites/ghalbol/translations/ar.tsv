@@ -113,3 +113,5 @@ acct_verify_sent	أُرسلت رسالة التحقق — راجع صندوق ا
 notfound_title	الصفحة غير موجودة — Ghal Bol
 notfound_h1	الصفحة غير موجودة
 notfound_body	لا شيء في هذا العنوان. رابط الدعوة يبدو هكذا: ghalbol.com/connect/… — تأكد أنه نُسخ كاملاً.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	انتهت جلسة الرسالة النصية — اطلب رمزًا جديدًا.

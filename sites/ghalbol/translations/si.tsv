@@ -113,3 +113,5 @@ acct_verify_sent	සත්‍යාපන ඊමේල් යවන ලදි �
 notfound_title	පිටුව හමු නොවීය — Ghal Bol
 notfound_h1	පිටුව හමු නොවීය
 notfound_body	මෙම ලිපිනයේ කිසිවක් නැත. ආරාධනා සබැඳිය ghalbol.com/connect/… මෙන් පෙනේ — සම්පූර්ණයෙන් පිටපත් වූයේ දැයි බලන්න.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS සැසිය කල් ඉකුත් විය — නව කේතයක් ඉල්ලන්න.

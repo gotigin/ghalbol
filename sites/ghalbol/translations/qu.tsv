@@ -113,3 +113,5 @@ acct_verify_sent	Chiqa correo apachisqa — yaykuna qillqata qhaway
 notfound_title	Raphi mana tarisqachu — Ghal Bol
 notfound_h1	Raphi mana tarisqachu
 notfound_body	Kay tiyanapi manam imapas kanchu. Waqyay t'inkiyqa ghalbol.com/connect/… hina rikukun — hunt'a kikinchasqachu qhaway.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS tiyay tukukurqa — musuq código mañakuy.

@@ -113,3 +113,5 @@ acct_verify_sent	Email-i i verifikimit u dërgua — kontrollo kutinë postare
 notfound_title	Faqja nuk u gjet — Ghal Bol
 notfound_h1	Faqja nuk u gjet
 notfound_body	Nuk ka asgjë në këtë adresë. Një lidhje ftese duket si ghalbol.com/connect/… — kontrolloni që është kopjuar e plotë.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Sesioni SMS ka skaduar — kërkoni një kod të ri.

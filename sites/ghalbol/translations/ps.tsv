@@ -113,3 +113,5 @@ acct_verify_sent	د تایید برېښنالیک ولېږل شو — خپل ا�
 notfound_title	پاڼه ونه موندل شوه — Ghal Bol
 notfound_h1	پاڼه ونه موندل شوه
 notfound_body	په دې پته کې څه نشته. د بلنې لینک د ghalbol.com/connect/… په څېر ښکاري — وګورئ چې بشپړ کاپي شوی و.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	د SMS ناسته پای ته ورسیده — نوی کوډ وغواړئ.

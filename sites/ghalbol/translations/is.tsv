@@ -113,3 +113,5 @@ acct_verify_sent	Staðfestingarpóstur sendur — athugaðu innhólfið
 notfound_title	Síða fannst ekki — Ghal Bol
 notfound_h1	Síða fannst ekki
 notfound_body	Ekkert er á þessu vistfangi. Boðstengill lítur út eins og ghalbol.com/connect/… — athugaðu að hann hafi verið afritaður í heild.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS-lotan rann út — biddu um nýjan kóða.

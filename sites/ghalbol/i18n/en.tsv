@@ -113,3 +113,5 @@ acct_verify_sent	Verification email sent — check your inbox
 notfound_title	Page not found — Ghal Bol
 notfound_h1	Page not found
 notfound_body	There is nothing at this address. An invite link looks like ghalbol.com/connect/… — check that it was copied in full.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS session expired — request a new code.

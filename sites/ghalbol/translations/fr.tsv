@@ -113,3 +113,5 @@ acct_verify_sent	E-mail de vérification envoyé — consultez votre boîte de r
 notfound_title	Page introuvable — Ghal Bol
 notfound_h1	Page introuvable
 notfound_body	Il n'y a rien à cette adresse. Un lien d'invitation ressemble à ghalbol.com/connect/… — vérifiez qu'il a été copié en entier.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	La session SMS a expiré : demandez un nouveau code.

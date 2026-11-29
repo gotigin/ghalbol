@@ -113,3 +113,5 @@ acct_verify_sent	E-mailul de verificare a fost trimis — verifică-ți căsuța
 notfound_title	Pagina nu a fost găsită — Ghal Bol
 notfound_h1	Pagina nu a fost găsită
 notfound_body	La această adresă nu este nimic. Un link de invitație arată așa: ghalbol.com/connect/… — verifică să fi fost copiat întreg.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Sesiunea SMS a expirat — solicită un cod nou.

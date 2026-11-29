@@ -113,3 +113,5 @@ acct_verify_sent	تصديقي اي ميل موڪلي وئي — پنهنجو ا�
 notfound_title	صفحو نه مليو — Ghal Bol
 notfound_h1	صفحو نه مليو
 notfound_body	هن پتي تي ڪجهه ناهي. دعوت جو لنڪ ghalbol.com/connect/… جهڙو ڏسجي ٿو — ڏسو ته مڪمل ڪاپي ٿيو هو.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	ايس ايم ايس سيشن ختم ٿي وئي — نئون ڪوڊ گهرايو.

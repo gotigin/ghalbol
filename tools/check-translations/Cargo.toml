@@ -1,0 +1,10 @@
+[package]
+name = "check-translations"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "ghalbol.com language packs gate"
+
+[[bin]]
+name = "check-translations"
+path = "main.rs"

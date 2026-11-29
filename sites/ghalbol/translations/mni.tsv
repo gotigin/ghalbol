@@ -113,3 +113,5 @@ acct_verify_sent	ꯆꯦꯛꯁꯤꯟꯅꯕꯒꯤ ꯏꯃꯦꯏꯜ ꯊꯥꯔꯛꯈ�
 notfound_title	ꯂꯃꯥꯏ ꯐꯪꯗ꯭ꯔꯦ — Ghal Bol
 notfound_h1	ꯂꯃꯥꯏ ꯐꯪꯗ꯭ꯔꯦ
 notfound_body	ꯑꯦꯗ꯭ꯔꯦꯁ ꯑꯁꯤꯗ ꯀꯔꯤꯒꯨꯝꯕ ꯂꯩꯇꯦ. ꯀꯧꯕ ꯂꯤꯡꯛ ghalbol.com/connect/… ꯃꯈꯥ ꯆꯠꯅ ꯎꯏ — ꯃꯄꯨꯡ ꯐꯥꯅ ꯀꯣꯄꯤ ꯇꯧꯈꯤꯕ꯭ꯔꯥ ꯌꯦꯡꯕꯤꯌꯨ.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	ꯑꯦꯁꯑꯦꯝꯑꯦꯁ ꯁꯦꯁꯟ ꯂꯣꯏꯈ꯭ꯔꯦ — ꯀꯣꯗ ꯑꯅꯧꯕꯥ ꯍꯥꯌꯖꯧ꯫

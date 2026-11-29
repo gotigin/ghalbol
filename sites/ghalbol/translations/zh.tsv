@@ -113,3 +113,5 @@ acct_verify_sent	验证邮件已发送——请查看收件箱
 notfound_title	找不到页面 — Ghal Bol
 notfound_h1	找不到页面
 notfound_body	这个地址上什么也没有。邀请链接形如 ghalbol.com/connect/…——请确认已完整复制。
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	短信会话已过期，请重新获取验证码。

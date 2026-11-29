@@ -760,6 +760,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "check-translations"
+version = "0.1.0"
+
+[[package]]
 name = "cipher"
 version = "0.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4600,6 +4604,10 @@ dependencies = [
  "ryu",
  "serde",
 ]
+
+[[package]]
+name = "serve-dir"
+version = "0.1.0"
 
 [[package]]
 name = "sha1"

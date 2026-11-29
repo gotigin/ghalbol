@@ -113,3 +113,5 @@ acct_verify_sent	Verificatiemail verzonden — kijk in je inbox
 notfound_title	Pagina niet gevonden — Ghal Bol
 notfound_h1	Pagina niet gevonden
 notfound_body	Op dit adres staat niets. Een uitnodigingslink ziet er zo uit: ghalbol.com/connect/… — kijk of die helemaal is gekopieerd.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	De sms-sessie is verlopen — vraag een nieuwe code aan.

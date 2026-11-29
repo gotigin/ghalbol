@@ -113,3 +113,5 @@ acct_verify_sent	Email verifikasi terkirim — periksa kotak masuk Anda
 notfound_title	Halaman tidak ditemukan — Ghal Bol
 notfound_h1	Halaman tidak ditemukan
 notfound_body	Tidak ada apa-apa di alamat ini. Tautan undangan tampak seperti ghalbol.com/connect/… — periksa apakah tersalin utuh.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Sesi SMS telah berakhir — minta kode baru.

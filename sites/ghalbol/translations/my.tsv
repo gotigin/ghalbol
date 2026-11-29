@@ -113,3 +113,5 @@ acct_verify_sent	အတည်​ပြု​အီး​မေး​လ်​ပ
 notfound_title	စာ​မျက်​နှာ​မ​တွေ့ — Ghal Bol
 notfound_h1	စာ​မျက်​နှာ​မ​တွေ့
 notfound_body	ဤ​လိပ်​စာ​တွင်​ဘာ​မှ​မ​ရှိ. ဖိတ်​လင့်​သည် ghalbol.com/connect/… ပုံ​စံ — အပြည့်​ကူး​ခဲ့​ကြောင်း​စစ်​ပါ.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS စက်ရှင် သက်တမ်းကုန်သွားပါပြီ — ကုဒ်အသစ် တောင်းပါ။

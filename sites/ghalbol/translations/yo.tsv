@@ -113,3 +113,5 @@ acct_verify_sent	A ti fi ímeèlì ìjẹ́rìísí ránṣẹ́ — wo àpótí
 notfound_title	A kò rí ojú ewé — Ghal Bol
 notfound_h1	A kò rí ojú ewé
 notfound_body	Kò sí nǹkan ní àdírẹ́sì yìí. Ìtọ́kasí ìpè dàbí ghalbol.com/connect/… — ṣàyẹ̀wò pé a ṣe àwòkọ rẹ̀ ní kíkún.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Àkókò SMS ti parí — béèrè fún kódù tuntun.

@@ -113,3 +113,5 @@ acct_verify_sent	Intbagħat l-imejl tal-verifika — iċċekkja l-kaxxa
 notfound_title	Il-paġna ma nstabitx — Ghal Bol
 notfound_h1	Il-paġna ma nstabitx
 notfound_body	M'hemm xejn f'dan l-indirizz. Ħolqa ta' stedina tidher bħal ghalbol.com/connect/… — iċċekkja li ġiet ikkupjata kollha.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Is-sessjoni tal-SMS skadiet — itlob kodiċi ġdid.

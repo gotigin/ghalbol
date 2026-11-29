@@ -113,3 +113,5 @@ acct_verify_sent	ส่ง​อีเมล​ยืนยัน​แล้ว
 notfound_title	ไม่​พบ​หน้า — Ghal Bol
 notfound_h1	ไม่​พบ​หน้า
 notfound_body	ไม่มี​อะไร​ที่​ที่​อยู่​นี้. ลิงก์​เชิญ​มี​รูป​แบบ ghalbol.com/connect/… — ตรวจ​ว่า​คัดลอก​มา​ครบ.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	เซสชัน SMS หมดอายุแล้ว — ขอรหัสใหม่

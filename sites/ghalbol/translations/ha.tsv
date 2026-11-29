@@ -113,3 +113,5 @@ acct_verify_sent	An aika imel na tabbatarwa — duba akwatin saƙonku
 notfound_title	Ba a sami shafi ba — Ghal Bol
 notfound_h1	Ba a sami shafi ba
 notfound_body	Babu komai a wannan adireshin. Mahaɗin gayyata yana kama da haka: ghalbol.com/connect/… — duba an kwafa shi gaba ɗaya.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Zaman SMS ya ƙare — nemi sabon lamba.

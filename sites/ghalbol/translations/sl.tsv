@@ -113,3 +113,5 @@ acct_verify_sent	Potrditveno e-poštno sporočilo je poslano — preverite preje
 notfound_title	Stran ni najdena — Ghal Bol
 notfound_h1	Stran ni najdena
 notfound_body	Na tem naslovu ni ničesar. Povezava vabila je videti kot ghalbol.com/connect/… — preverite, ali je kopirana v celoti.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Seja SMS je potekla — zahtevajte novo kodo.

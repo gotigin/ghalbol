@@ -113,3 +113,5 @@ acct_verify_sent	Е-пошта за потврду је послата — пр�
 notfound_title	Страница није пронађена — Ghal Bol
 notfound_h1	Страница није пронађена
 notfound_body	На овој адреси нема ничега. Веза позивнице изгледа као ghalbol.com/connect/… — проверите је ли копирана цела.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS сесија је истекла — затражите нови код.

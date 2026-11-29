@@ -12,6 +12,8 @@ members = [
     "tools/ghalbol-android-dev",
     "tools/ghalbol-windows-dev",
     "sites/ghalbol",
+    "tools/serve-dir",
+    "tools/check-translations",
 ]
 exclude = [
     "vendor/makepad",

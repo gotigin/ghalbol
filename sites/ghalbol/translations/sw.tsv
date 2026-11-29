@@ -113,3 +113,5 @@ acct_verify_sent	Barua pepe ya uthibitisho imetumwa — angalia kikasha chako
 notfound_title	Ukurasa haujapatikana — Ghal Bol
 notfound_h1	Ukurasa haujapatikana
 notfound_body	Hakuna kitu kwenye anwani hii. Kiungo cha mwaliko kinaonekana hivi: ghalbol.com/connect/… — angalia kimenakiliwa kizima.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Kipindi cha SMS kimeisha — omba msimbo mpya.

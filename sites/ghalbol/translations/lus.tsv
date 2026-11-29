@@ -113,3 +113,5 @@ acct_verify_sent	Thutlukna e-mail a thawn a — inbox en rawh
 notfound_title	Phek a awm lo — Ghal Bol
 notfound_h1	Phek a awm lo
 notfound_body	He address-ah engmah a awm lo. Invite link chu ghalbol.com/connect/… ang a ni — a kim takin copy a ni em en rawh.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS session a tawp tawh — code thar dil rawh.

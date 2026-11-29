@@ -113,3 +113,5 @@ acct_verify_sent	Imèl verifikasyon an voye — tcheke bwat resepsyon ou
 notfound_title	Paj la pa jwenn — Ghal Bol
 notfound_h1	Paj la pa jwenn
 notfound_body	Pa gen anyen nan adrès sa a. Yon lyen envitasyon sanble ak ghalbol.com/connect/… — verifye li te kopye nèt.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Sesyon SMS la fini — mande yon nouvo kòd.

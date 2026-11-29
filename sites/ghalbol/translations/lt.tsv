@@ -113,3 +113,5 @@ acct_verify_sent	Patvirtinimo el. laiškas išsiųstas — patikrinkite pašto d
 notfound_title	Puslapis nerastas — Ghal Bol
 notfound_h1	Puslapis nerastas
 notfound_body	Šiuo adresu nieko nėra. Kvietimo nuoroda atrodo kaip ghalbol.com/connect/… — patikrinkite, ar nukopijuota visa.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS seansas baigėsi — paprašykite naujo kodo.

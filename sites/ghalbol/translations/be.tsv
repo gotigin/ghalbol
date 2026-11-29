@@ -113,3 +113,5 @@ acct_verify_sent	Ліст пацверджання адасланы — прав
 notfound_title	Старонка не знойдзена — Ghal Bol
 notfound_h1	Старонка не знойдзена
 notfound_body	Па гэтым адрасе нічога няма. Спасылка запрашэння выглядае як ghalbol.com/connect/… — праверце, што яна скапіравана цалкам.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Сеанс SMS скончыўся — запытайце новы код.

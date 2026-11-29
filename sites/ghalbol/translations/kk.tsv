@@ -113,3 +113,5 @@ acct_verify_sent	Растау хаты жіберілді — кіріс жәш�
 notfound_title	Бет табылмады — Ghal Bol
 notfound_h1	Бет табылмады
 notfound_body	Бұл мекенжайда ештеңе жоқ. Шақыру сілтемесі ghalbol.com/connect/… сияқты көрінеді — толық көшірілгенін тексеріңіз.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS сеансының мерзімі аяқталды — жаңа код сұраңыз.

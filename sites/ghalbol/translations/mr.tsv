@@ -113,3 +113,5 @@ acct_verify_sent	पडताळणी ईमेल पाठवला — त�
 notfound_title	पान सापडले नाही — Ghal Bol
 notfound_h1	पान सापडले नाही
 notfound_body	या पत्त्यावर काही नाही. आमंत्रण दुवा असा दिसतो: ghalbol.com/connect/… — तो पूर्ण कॉपी झाला आहे का ते पाहा.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	एसएमएस सत्र संपले — नवीन कोड मागवा.

@@ -113,3 +113,5 @@ acct_verify_sent	Tasdiqlash xati yuborildi — kiruvchi qutini tekshiring
 notfound_title	Sahifa topilmadi — Ghal Bol
 notfound_h1	Sahifa topilmadi
 notfound_body	Bu manzilda hech narsa yo'q. Taklif havolasi ghalbol.com/connect/… ga o'xshaydi — to'liq nusxa olinganini tekshiring.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS seansi muddati tugadi — yangi kod so'rang.

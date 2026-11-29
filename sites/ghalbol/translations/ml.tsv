@@ -113,3 +113,5 @@ acct_verify_sent	സ്ഥിരീകരണ ഇമെയിൽ അയച്ച�
 notfound_title	പേജ് കണ്ടെത്തിയില്ല — Ghal Bol
 notfound_h1	പേജ് കണ്ടെത്തിയില്ല
 notfound_body	ഈ വിലാസത്തിൽ ഒന്നുമില്ല. ക്ഷണ ലിങ്ക് ഇങ്ങനെ കാണും: ghalbol.com/connect/… — മുഴുവൻ പകർത്തിയോ എന്ന് നോക്കൂ.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS സെഷൻ കാലഹരണപ്പെട്ടു — പുതിയ കോഡ് അഭ്യർത്ഥിക്കുക.

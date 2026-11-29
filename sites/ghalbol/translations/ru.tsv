@@ -113,3 +113,5 @@ acct_verify_sent	Письмо для подтверждения отправле
 notfound_title	Страница не найдена — Ghal Bol
 notfound_h1	Страница не найдена
 notfound_body	По этому адресу ничего нет. Ссылка-приглашение выглядит так: ghalbol.com/connect/… — проверьте, что она скопирована целиком.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Сеанс SMS истёк — запросите новый код.

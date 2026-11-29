@@ -113,3 +113,5 @@ acct_verify_sent	Имейлът за потвърждение е изпрате�
 notfound_title	Страницата не е намерена — Ghal Bol
 notfound_h1	Страницата не е намерена
 notfound_body	На този адрес няма нищо. Връзка за покана изглежда като ghalbol.com/connect/… — проверете дали е копирана цялата.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Сесията за SMS изтече — поискайте нов код.

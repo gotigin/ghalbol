@@ -113,3 +113,5 @@ acct_verify_sent	驗證郵件已寄出——請查看收件匣
 notfound_title	找不到頁面 — Ghal Bol
 notfound_h1	找不到頁面
 notfound_body	這個位址上什麼也沒有。邀請連結形如 ghalbol.com/connect/…——請確認已完整複製。
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	簡訊工作階段已過期，請重新索取驗證碼。

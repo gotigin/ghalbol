@@ -19,19 +19,10 @@ OUT="$SITE/translations"
 [[ -f "$LANG_JS" ]] || { echo "error: missing $LANG_JS" >&2; exit 1; }
 mkdir -p "$OUT"
 
-mapfile -t CODES < <(python3 - "$LANG_JS" <<'PY'
-import re, sys
-text = open(sys.argv[1], encoding="utf-8").read()
-codes = re.findall(r'\{"code": "([^"]+)"', text)
-skip = {"en", "pt-BR", "es-MX", "yue", "gom"}
-seen = []
-for code in codes:
-    if code in skip or code in seen:
-        continue
-    seen.append(code)
-    print(code)
-PY
-)
+# Pack codes in catalogue order: aliases (pt-BR, es-MX, yue, gom) and English have no pack.
+mapfile -t CODES < <(grep -o '{"code": "[^"]*"' "$LANG_JS" \
+  | sed 's/.*: "\(.*\)"/\1/' \
+  | awk '$0 != "en" && $0 != "pt-BR" && $0 != "es-MX" && $0 != "yue" && $0 != "gom" && !seen[$0]++')
 
 if [[ "${#CODES[@]}" -ne 110 ]]; then
   echo "error: expected 110 pack languages from lang-nav.js, found ${#CODES[@]}" >&2

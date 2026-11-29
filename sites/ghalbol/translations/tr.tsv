@@ -113,3 +113,5 @@ acct_verify_sent	Doğrulama e-postası gönderildi — gelen kutunuza bakın
 notfound_title	Sayfa bulunamadı — Ghal Bol
 notfound_h1	Sayfa bulunamadı
 notfound_body	Bu adreste bir şey yok. Davet bağlantısı şöyle görünür: ghalbol.com/connect/… — tümünün kopyalandığını kontrol edin.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS oturumunun süresi doldu — yeni kod isteyin.

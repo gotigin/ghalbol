@@ -113,3 +113,5 @@ acct_verify_sent	Vahvistusviesti lähetetty — tarkista saapuneet
 notfound_title	Sivua ei löydy — Ghal Bol
 notfound_h1	Sivua ei löydy
 notfound_body	Tässä osoitteessa ei ole mitään. Kutsulinkki näyttää tältä: ghalbol.com/connect/… — tarkista, että se kopioitiin kokonaan.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Tekstiviestiistunto on vanhentunut — pyydä uusi koodi.

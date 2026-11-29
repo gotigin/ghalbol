@@ -113,3 +113,5 @@ acct_verify_sent	Imeri yo kwemeza yoherejwe — reba agasanduku k'ubutumwa bwawe
 notfound_title	Paji ntiyabonetse — Ghal Bol
 notfound_h1	Paji ntiyabonetse
 notfound_body	Nta kintu kiri kuri iyi aderesi. Umurongo w'ubutumire usa na ghalbol.com/connect/… — reba ko wandukuwe wose.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Igihe cya SMS cyarangiye — saba kode nshya.

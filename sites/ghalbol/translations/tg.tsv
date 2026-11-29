@@ -113,3 +113,5 @@ acct_verify_sent	Номаи тасдиқ фиристода шуд — қутт�
 notfound_title	Саҳифа ёфт нашуд — Ghal Bol
 notfound_h1	Саҳифа ёфт нашуд
 notfound_body	Дар ин нишонӣ чизе нест. Пайванди даъват мисли ghalbol.com/connect/… менамояд — тафтиш кунед, ки пурра нусха бардошта шудааст.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Сессияи SMS ба охир расид — рамзи нав дархост кунед.

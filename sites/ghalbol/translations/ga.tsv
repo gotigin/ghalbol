@@ -113,3 +113,5 @@ acct_verify_sent	Seoladh an ríomhphost deimhnithe — seiceáil do bhosca istea
 notfound_title	Níor aimsíodh an leathanach — Ghal Bol
 notfound_h1	Níor aimsíodh an leathanach
 notfound_body	Níl faic ag an seoladh seo. Breathnaíonn nasc cuireadh mar ghalbol.com/connect/… — seiceáil gur cóipeáladh ina iomláine é.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Tá seisiún SMS imithe in éag — iarr cód nua.

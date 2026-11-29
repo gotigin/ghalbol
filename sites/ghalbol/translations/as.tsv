@@ -113,3 +113,5 @@ acct_verify_sent	সত্যাপন ইমেইল পঠিওৱা হ'�
 notfound_title	পৃষ্ঠা পোৱা নগ'ল — Ghal Bol
 notfound_h1	পৃষ্ঠা পোৱা নগ'ল
 notfound_body	এই ঠিকনাত একো নাই. নিমন্ত্ৰণ লিংক ghalbol.com/connect/… ৰ দৰে দেখা যায় — সম্পূৰ্ণকৈ কপি হ'ল নে চাওক.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	এছএমএছ ছেছন শেষ হৈছে — নতুন ক'ড অনুৰোধ কৰক।

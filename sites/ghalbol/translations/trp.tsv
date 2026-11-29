@@ -113,3 +113,5 @@ acct_verify_sent	নিশ্চিত ইমেইল পাঠাইসে —
 notfound_title	পাতা মিলে নংগা — Ghal Bol
 notfound_h1	পাতা মিলে নংগা
 notfound_body	ই ঠিকানাও কিছু নংগা. আমন্ত্রণ লিঙ্ক ghalbol.com/connect/… লেখা দেখায় — পুরো কপি হইসে নুং.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	এসএমএস সেশন শেষ অ'ল — নতুন কোড চাওয়া।

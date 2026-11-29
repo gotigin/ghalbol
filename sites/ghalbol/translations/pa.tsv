@@ -113,3 +113,5 @@ acct_verify_sent	ਪੁਸ਼ਟੀ ਈਮੇਲ ਭੇਜੀ ਗਈ — ਆਪ�
 notfound_title	ਸਫ਼ਾ ਨਹੀਂ ਮਿਲਿਆ — Ghal Bol
 notfound_h1	ਸਫ਼ਾ ਨਹੀਂ ਮਿਲਿਆ
 notfound_body	ਇਸ ਪਤੇ ਉੱਤੇ ਕੁਝ ਨਹੀਂ। ਸੱਦਾ ਲਿੰਕ ਇਸ ਤਰ੍ਹਾਂ ਦਿਖਦਾ ਹੈ: ghalbol.com/connect/… — ਵੇਖੋ ਕਿ ਉਹ ਪੂਰਾ ਕਾਪੀ ਹੋਇਆ ਹੈ।
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS ਸੈਸ਼ਨ ਦੀ ਮਿਆਦ ਪੁੱਗ ਗਈ — ਨਵਾਂ ਕੋਡ ਮੰਗੋ।

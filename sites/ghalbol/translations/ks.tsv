@@ -113,3 +113,5 @@ acct_verify_sent	تصدیقی ای میل سوزِو — پنُن اِن باک�
 notfound_title	صفحہٕ لَب نہٕ — Ghal Bol
 notfound_h1	صفحہٕ لَب نہٕ
 notfound_body	یَتھ پَتہِ پؠٹھ چھُنہٕ کینٛہہ. دعوت لنک چھُ ghalbol.com/connect/… ہیو باسان — وُچھِو زِ پوٗرٕ کاپی گوو.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	ایس ایم ایس سیشن ٹھپ — نو کوڈ منگو۔

@@ -113,3 +113,5 @@ acct_verify_sent	អ៊ីមែល​ផ្ទៀងផ្ទាត់​បា
 notfound_title	រក​ទំព័រ​មិន​ឃើញ — Ghal Bol
 notfound_h1	រក​ទំព័រ​មិន​ឃើញ
 notfound_body	គ្មាន​អ្វី​នៅ​អាសយដ្ឋាន​នេះ. តំណ​អញ្ជើញ​មើល​ទៅ​ដូច ghalbol.com/connect/… — ពិនិត្យ​ថា​វា​ត្រូវ​បាន​ចម្លង​ពេញ.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	សម័យ SMS បានផុតកំណត់ — សូមស្នើសុំកូដថ្មី។

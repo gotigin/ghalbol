@@ -113,3 +113,5 @@ acct_verify_sent	Ověřovací e-mail odeslán — zkontrolujte doručenou poštu
 notfound_title	Stránka nenalezena — Ghal Bol
 notfound_h1	Stránka nenalezena
 notfound_body	Na této adrese nic není. Odkaz pozvánky vypadá takto: ghalbol.com/connect/… — zkontrolujte, že se zkopíroval celý.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Relace SMS vypršela — vyžádejte si nový kód.

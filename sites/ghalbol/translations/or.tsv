@@ -113,3 +113,5 @@ acct_verify_sent	ସତ୍ୟାପନ ଇମେଲ ପଠାଗଲା — ଇ�
 notfound_title	ପୃଷ୍ଠା ମିଳିଲା ନାହିଁ — Ghal Bol
 notfound_h1	ପୃଷ୍ଠା ମିଳିଲା ନାହିଁ
 notfound_body	ଏହି ଠିକଣାରେ କିଛି ନାହିଁ. ନିମନ୍ତ୍ରଣ ଲିଙ୍କ ghalbol.com/connect/… ପରି ଦେଖାଯାଏ — ସମ୍ପୂର୍ଣ୍ଣ କପି ହେଲା କି ଦେଖନ୍ତୁ.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS ସେସନ୍ ସମାପ୍ତ ହେଲା — ନୂଆ କୋଡ୍ ମାଗନ୍ତୁ।

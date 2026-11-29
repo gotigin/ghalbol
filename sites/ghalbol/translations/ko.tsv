@@ -113,3 +113,5 @@ acct_verify_sent	인증 메일을 보냈습니다 — 받은편지함을 확인�
 notfound_title	페이지를 찾을 수 없음 — Ghal Bol
 notfound_h1	페이지를 찾을 수 없음
 notfound_body	이 주소에는 아무것도 없습니다. 초대 링크는 ghalbol.com/connect/… 모양입니다 — 전부 복사됐는지 확인하세요.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS 세션이 만료되었습니다. 새 코드를 요청하세요.

@@ -113,3 +113,5 @@ acct_verify_sent	Bevestigings-e-pos gestuur — kyk in jou inkassie
 notfound_title	Bladsy nie gevind nie — Ghal Bol
 notfound_h1	Bladsy nie gevind nie
 notfound_body	Daar is niks by hierdie adres nie. ’n Uitnodigingskakel lyk soos ghalbol.com/connect/… — maak seker dit is volledig gekopieer.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS-sessie het verval — vra 'n nuwe kode aan.

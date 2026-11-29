@@ -113,3 +113,5 @@ acct_verify_sent	ચકાસણી ઈમેલ મોકલ્યો — ત�
 notfound_title	પાનું મળ્યું નહીં — Ghal Bol
 notfound_h1	પાનું મળ્યું નહીં
 notfound_body	આ સરનામે કશું નથી. આમંત્રણ લિંક આવી દેખાય છે: ghalbol.com/connect/… — તે આખી કૉપિ થઈ છે કે નહીં તે જુઓ.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS સત્રની મુદત પૂરી થઈ — નવો કોડ માંગો.

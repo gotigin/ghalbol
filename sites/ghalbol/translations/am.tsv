@@ -113,3 +113,5 @@ acct_verify_sent	የማረጋገጫ ኢሜይል ተልኳል — የገቢ መ�
 notfound_title	ገጹ አልተገኘም — Ghal Bol
 notfound_h1	ገጹ አልተገኘም
 notfound_body	በዚህ አድራሻ ምንም የለም። የግብዣ አገናኝ እንደ ghalbol.com/connect/… ይመስላል — ሙሉ በሙሉ መቅዳቱን ያረጋግጡ።
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	የኤስኤምኤስ ክፍለ ጊዜ አብቅቷል — አዲስ ኮድ ይጠይቁ።

@@ -38,3 +38,10 @@ Connectivity: [TRANSPORT.md](TRANSPORT.md) § **Connectivity lifecycle**, § **N
 | [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | Privacy policy |
 | [PREMIUM_SERVICES.md](PREMIUM_SERVICES.md) | Paid tiers (relay/backup) |
 | [env/README.md](../env/README.md) | Coord/delivery env files |
+
+## Scripting
+
+No Python. Tooling, gates, previews, packaging and smoke tests are bash (`awk`, `sed`,
+`jq`, `curl`, `patch`, …), a small Rust binary under `tools/` (`tools/serve-dir`
+serves local previews) or the Node the web tooling
+already ships. Cursor rule: `.cursor/rules/no-python-scripts.mdc`.

@@ -113,3 +113,5 @@ acct_verify_sent	खात्री ईमेल धाडला — इनब�
 notfound_title	पान मेळूंक ना — Ghal Bol
 notfound_h1	पान मेळूंक ना
 notfound_body	ह्या नाम्याचेर कितेंच ना. आमंत्रण लिंक ghalbol.com/connect/… सारकी दिसता — पुराय कॉपी जाल्या काय पळयात.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	एसएमएस सेशन सोंपलें — नवो कोड मागचो.

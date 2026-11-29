@@ -113,3 +113,5 @@ acct_verify_sent	சரிபார்ப்பு மின்னஞ்சல�
 notfound_title	பக்கம் இல்லை — Ghal Bol
 notfound_h1	பக்கம் இல்லை
 notfound_body	இந்த முகவரியில் ஒன்றுமில்லை. அழைப்பு இணைப்பு இப்படி இருக்கும்: ghalbol.com/connect/… — முழுதும் நகலெடுக்கப்பட்டதா என்று பாருங்கள்.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS அமர்வு காலாவதியானது — புதிய குறியீட்டைக் கோரவும்.

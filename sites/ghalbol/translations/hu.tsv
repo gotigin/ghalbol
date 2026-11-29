@@ -113,3 +113,5 @@ acct_verify_sent	Megerősítő e-mail elküldve — nézze meg a postafiókját
 notfound_title	Az oldal nem található — Ghal Bol
 notfound_h1	Az oldal nem található
 notfound_body	Ezen a címen nincs semmi. A meghívóhivatkozás így néz ki: ghalbol.com/connect/… — ellenőrizze, hogy teljes egészében másolódott-e.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Az SMS-munkamenet lejárt — kérjen új kódot.

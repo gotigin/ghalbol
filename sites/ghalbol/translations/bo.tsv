@@ -113,3 +113,5 @@ acct_verify_sent	ར་སྤྲོད་གློག་འཕྲིན་བཏ
 notfound_title	ཤོག་ངོས་མ་རྙེད་ — Ghal Bol
 notfound_h1	ཤོག་ངོས་མ་རྙེད།
 notfound_body	ཁ་བྱང་འདིར་གང་ཡང་མེད། མགྲོན་འབོད་སྦྲེལ་ཐག་ ghalbol.com/connect/… ལྟར་སྣང་ — ཆ་ཚང་འདྲ་བཤུས་ཡིན་མིན་ལྟ་རོགས།
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS ཚོགས་འདུའི་དུས་ཚོད་ཐིམ་སོང་། — ཨང་རྟགས་གསར་པ་ཞུ།

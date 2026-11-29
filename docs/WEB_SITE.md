@@ -34,7 +34,7 @@ Alias codes have no pack of their own: `pt-BR` reads `pt`, `es-MX` reads `es`, `
 
 ```bash
 ./sites/ghalbol/scripts/stage-public.sh
-python3 -m http.server 8765 --directory sites/ghalbol/public
+cargo run -q -p serve-dir -- sites/ghalbol/public --port 8765
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8765/i18n/hi.tsv   # 200
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8765/i18n/ur.tsv   # 200
 ```

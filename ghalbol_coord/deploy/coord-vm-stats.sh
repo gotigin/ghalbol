@@ -25,8 +25,6 @@ if curl -fsS --max-time 3 "${COORD_HTTP}/health" >/dev/null 2>&1; then
   if curl -fsS --max-time 3 "${COORD_HTTP}/v1/peers" -o "${tmp_peers}" 2>/dev/null; then
     if command -v jq >/dev/null 2>&1; then
       peers="$(jq '.peers | length' "${tmp_peers}")"
-    elif command -v python3 >/dev/null 2>&1; then
-      peers="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1])).get("peers",[])))' "${tmp_peers}")"
     fi
   fi
 else

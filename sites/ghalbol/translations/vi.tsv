@@ -113,3 +113,5 @@ acct_verify_sent	Email xác minh đã gửi — hãy kiểm tra hộp thư
 notfound_title	Không thấy trang — Ghal Bol
 notfound_h1	Không thấy trang
 notfound_body	Địa chỉ này không có gì. Liên kết mời trông như thế này: ghalbol.com/connect/… — kiểm tra đã sao chép đủ.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Phiên SMS đã hết hạn — hãy yêu cầu mã mới.

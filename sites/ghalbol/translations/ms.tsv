@@ -113,3 +113,5 @@ acct_verify_sent	E-mel pengesahan dihantar — semak peti masuk anda
 notfound_title	Halaman tidak dijumpai — Ghal Bol
 notfound_h1	Halaman tidak dijumpai
 notfound_body	Tiada apa-apa di alamat ini. Pautan jemputan kelihatan seperti ghalbol.com/connect/… — semak ia disalin penuh.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Sesi SMS telah tamat — minta kod baharu.

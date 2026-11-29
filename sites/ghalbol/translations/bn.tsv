@@ -113,3 +113,5 @@ acct_verify_sent	যাচাইয়ের ইমেইল পাঠানো 
 notfound_title	পাতা পাওয়া যায়নি — Ghal Bol
 notfound_h1	পাতা পাওয়া যায়নি
 notfound_body	এই ঠিকানায় কিছু নেই। আমন্ত্রণ লিঙ্ক এমন দেখায়: ghalbol.com/connect/… — পুরোটা কপি হয়েছে কিনা দেখুন।
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	এসএমএস সেশনের মেয়াদ শেষ — নতুন কোড চান।

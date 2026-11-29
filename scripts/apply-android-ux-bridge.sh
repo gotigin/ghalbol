@@ -45,39 +45,17 @@ JAVA="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/Mak
 
 # moveTaskToBackFromNative
 if ! grep -qF 'moveTaskToBackFromNative' "$JAVA"; then
-  python3 - "$JAVA" <<'PY'
-from pathlib import Path
-import sys
-p = Path(sys.argv[1])
-t = p.read_text()
-anchor = """    public void onBackPressed() {
-        // Navigation is handled asynchronously by the Makepad UI. The superclass
-        // would finish/background this activity before that UI can dismiss an overlay.
-        MakepadNative.onBackPressed();
-    }
-"""
-insert = """    public void onBackPressed() {
-        // Navigation is handled asynchronously by the Makepad UI. The superclass
-        // would finish/background this activity before that UI can dismiss an overlay.
-        MakepadNative.onBackPressed();
-    }
-
-    /** Soft Back with nothing left to pop: background the task (Home), don't kill the session. */
-    public void moveTaskToBackFromNative() {
-        runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                moveTaskToBack(true);
-            }
-        });
-    }
-"""
-if anchor in t:
-    p.write_text(t.replace(anchor, insert, 1))
-    print("  injected moveTaskToBackFromNative")
-else:
-    print("  warn: onBackPressed anchor missing", file=sys.stderr)
-PY
+  # Insert after onBackPressed (its closing brace follows the MakepadNative call).
+  if grep -qF '        MakepadNative.onBackPressed();' "$JAVA"; then
+    awk -v snip="$PATCHES/MakepadActivity-move-task-back.java" '
+      { print }
+      /^        MakepadNative\.onBackPressed\(\);$/ { armed = 1; next }
+      armed && /^    }$/ { while ((getline l < snip) > 0) print l; armed = 0 }
+    ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
+    echo "  injected moveTaskToBackFromNative"
+  else
+    echo "  warn: onBackPressed anchor missing" >&2
+  fi
 else
   echo "  moveTaskToBackFromNative already present"
 fi
@@ -100,63 +78,19 @@ fi
 
 # Minimal showShaderCompileScreen if missing (full Kumkaj latch may need newer Activity)
 if ! grep -qF 'showShaderCompileScreen' "$JAVA"; then
-  python3 - "$JAVA" <<'PY'
-from pathlib import Path
-import sys
-p = Path(sys.argv[1])
-t = p.read_text()
-# Fields near cover overlay
-if "mIsCoverWaitingForFirstFrame" not in t and "private FrameLayout mSurfaceCoverOverlay;" in t:
-    t = t.replace(
-        "    private FrameLayout mSurfaceCoverOverlay;",
-        "    private FrameLayout mSurfaceCoverOverlay;\n"
-        "    private boolean mIsCoverWaitingForFirstFrame = false;\n"
-        "    private MakepadShaderCompileScreen mShaderCompileScreen;\n"
-        "    private int mAppBackgroundColor = 0xFFF5F5F5;",
-        1,
-    )
-meth = """
-    public void showShaderCompileScreen() {
-        runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-                if (mSurfaceCoverOverlay == null || mShaderCompileScreen != null) {
-                    return;
-                }
-                mIsCoverWaitingForFirstFrame = true;
-                mSurfaceCoverOverlay.setVisibility(View.VISIBLE);
-                mShaderCompileScreen = new MakepadShaderCompileScreen(MakepadActivity.this);
-                try {
-                    mShaderCompileScreen.applyColors(mAppBackgroundColor);
-                } catch (Throwable ignored) {}
-                mSurfaceCoverOverlay.addView(mShaderCompileScreen, new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            }
-        });
-    }
-
-    private void removeShaderCompileScreen() {
-        final MakepadShaderCompileScreen compileScreen = mShaderCompileScreen;
-        if (compileScreen == null) {
-            return;
-        }
-        mShaderCompileScreen = null;
-        mIsCoverWaitingForFirstFrame = false;
-        ViewGroup parent = (ViewGroup) compileScreen.getParent();
-        if (parent != null) {
-            parent.removeView(compileScreen);
-        }
-    }
-"""
-# Insert before onBackPressed
-anchor = "    public void onBackPressed()"
-if "showShaderCompileScreen" not in t and anchor in t:
-    t = t.replace(anchor, meth + "\n" + anchor, 1)
-    p.write_text(t)
-    print("  injected showShaderCompileScreen")
-else:
-    print("  showShaderCompileScreen skip/present")
-PY
+  # Fields beside the cover overlay, then the methods before onBackPressed.
+  if ! grep -qF mIsCoverWaitingForFirstFrame "$JAVA" && grep -qF '    private FrameLayout mSurfaceCoverOverlay;' "$JAVA"; then
+    sed -i 's|^    private FrameLayout mSurfaceCoverOverlay;$|    private FrameLayout mSurfaceCoverOverlay;\n    private boolean mIsCoverWaitingForFirstFrame = false;\n    private MakepadShaderCompileScreen mShaderCompileScreen;\n    private int mAppBackgroundColor = 0xFFF5F5F5;|' "$JAVA"
+  fi
+  if grep -qF '    public void onBackPressed()' "$JAVA"; then
+    awk -v snip="$PATCHES/MakepadActivity-shader-compile-minimal.java" '
+      index($0, "    public void onBackPressed()") == 1 && !done { while ((getline l < snip) > 0) print l; done = 1 }
+      { print }
+    ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
+    echo "  injected showShaderCompileScreen"
+  else
+    echo "  showShaderCompileScreen skip/present"
+  fi
 else
   echo "  showShaderCompileScreen already present"
 fi

@@ -113,3 +113,5 @@ acct_verify_sent	Kinnitusmeil saadetud — vaata postkasti
 notfound_title	Lehte ei leitud — Ghal Bol
 notfound_h1	Lehte ei leitud
 notfound_body	Sellel aadressil ei ole midagi. Kutselink näeb välja nagu ghalbol.com/connect/… — kontrolli, et see kopeeriti tervenisti.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS-seanss aegus — taotle uus kood.

@@ -44,41 +44,9 @@ fi
 
 echo "Serving $OUT at http://127.0.0.1:${PORT}/ (Ctrl+C to stop)"
 echo "    / = Makepad; /privacy /connect/<hex> /download/linux = HTML"
-cd "$OUT"
+DIR="$OUT"
+ROOT="$(cd "$SITE/../.." && pwd)"
 # Existing files win; directories with index.html work; Firebase-style rewrites
 # for /connect/<hex> → /connect/index.html and unknown → /index.html.
-exec python3 - "$PORT" <<'PY'
-import http.server, socketserver, sys, urllib.parse
-from pathlib import Path
-
-port = int(sys.argv[1])
-root = Path(".").resolve()
-
-class Handler(http.server.SimpleHTTPRequestHandler):
-    def send_head(self):
-        parsed = urllib.parse.urlparse(self.path)
-        rel = urllib.parse.unquote(parsed.path.lstrip("/"))
-        path = (root / rel).resolve() if rel else root
-        try:
-            path.relative_to(root)
-        except ValueError:
-            self.send_error(403)
-            return None
-        if path.is_file():
-            return super().send_head()
-        if path.is_dir() and (path / "index.html").is_file():
-            self.path = ("/" + rel.rstrip("/") + "/index.html") if rel else "/index.html"
-            return super().send_head()
-        parts = [p for p in rel.split("/") if p]
-        if parts and parts[0] == "connect":
-            self.path = "/connect/index.html"
-            return super().send_head()
-        if len(parts) >= 2 and parts[0] == "download" and parts[1] == "linux":
-            self.path = "/download/linux/index.html"
-            return super().send_head()
-        self.path = "/index.html"
-        return super().send_head()
-
-with socketserver.TCPServer(("127.0.0.1", port), Handler) as httpd:
-    httpd.serve_forever()
-PY
+exec cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$DIR" --bind 127.0.0.1 --port "$PORT" \
+  --rewrite /connect=/connect/index.html --rewrite /download/linux=/download/linux/index.html --fallback /index.html

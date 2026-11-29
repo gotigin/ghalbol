@@ -113,3 +113,5 @@ acct_verify_sent	Enviouse o correo de verificación — revisa a caixa de entrad
 notfound_title	Páxina non atopada — Ghal Bol
 notfound_h1	Páxina non atopada
 notfound_body	Non hai nada neste enderezo. Unha ligazón de invitación ten o aspecto de ghalbol.com/connect/… — comproba que se copiou enteira.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	A sesión de SMS caducou: solicita un código novo.

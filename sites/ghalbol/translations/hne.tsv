@@ -113,3 +113,5 @@ acct_verify_sent	सत्यापन ईमेल भेज दे गे — 
 notfound_title	पृष्ठ नइ भेटिस — Ghal Bol
 notfound_h1	पृष्ठ नइ भेटिस
 notfound_body	ए पता म कुछु नइ हे. निमंत्रण लिंक ghalbol.com/connect/… जइसन दिखथे — पूरा कॉपी होय हे कि देखव.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	एसएमएस सत्र खतम हो गे — नवा कोड मांगव।

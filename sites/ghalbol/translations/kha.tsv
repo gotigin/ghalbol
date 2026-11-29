@@ -113,3 +113,5 @@ acct_verify_sent	La phah ka email pynskhem — peit ia ka inbox jong phi
 notfound_title	Ym shem ka slaid — Ghal Bol
 notfound_h1	Ym shem ka slaid
 notfound_body	Ym don eiei ha kane ka address. Ka link khot ka ieng kum ghalbol.com/connect/… — peit ba la copy baroh.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	Ka sesen SMS ka la tam — kylli ia ka code kaba thymmai.

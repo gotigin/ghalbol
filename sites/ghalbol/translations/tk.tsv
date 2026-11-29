@@ -113,3 +113,5 @@ acct_verify_sent	Tassyklama haty iberildi — gelen hatlaryňyzy barlaň
 notfound_title	Sahypa tapylmady — Ghal Bol
 notfound_h1	Sahypa tapylmady
 notfound_body	Bu salgyda hiç zat ýok. Çakylyk baglanyşygy ghalbol.com/connect/… ýaly görünýär — doly göçürilendigini barlaň.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS sessiýasynyň möhleti gutardy — täze kod soraň.

@@ -113,3 +113,5 @@ acct_verify_sent	Bekræftelsesmail sendt — tjek din indbakke
 notfound_title	Siden blev ikke fundet — Ghal Bol
 notfound_h1	Siden blev ikke fundet
 notfound_body	Der er intet på denne adresse. Et invitationslink ser sådan ud: ghalbol.com/connect/… — tjek, at det blev kopieret helt.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS-sessionen er udløbet — anmod om en ny kode.

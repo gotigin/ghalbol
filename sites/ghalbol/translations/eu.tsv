@@ -113,3 +113,5 @@ acct_verify_sent	Egiaztapen-mezua bidali da — begiratu sarrera-ontzia
 notfound_title	Orria ez da aurkitu — Ghal Bol
 notfound_h1	Orria ez da aurkitu
 notfound_body	Ez dago ezer helbide honetan. Gonbidapen-esteka batek itxura hau du: ghalbol.com/connect/… — egiaztatu osorik kopiatu dela.
+acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_sms_expired	SMS saioa iraungi da — eskatu kode berri bat.
