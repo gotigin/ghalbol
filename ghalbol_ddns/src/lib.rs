@@ -546,9 +546,10 @@ async fn read_limited_error_body(resp: reqwest::Response) -> String {
 }
 
 fn truncate_err(text: &str) -> String {
-    let t = text.trim();
-    let t = if t.len() <= 180 { t } else { &t[..180] };
-    t.to_string()
+    // At most 180 characters. A byte cut (`&t[..180]`) panicked when byte
+    // 180 fell inside a character — any non-ASCII reply, or the `�` that
+    // `from_utf8_lossy` puts in.
+    text.trim().chars().take(180).collect()
 }
 
 fn is_publishable_ipv4(ip: &str) -> bool {
@@ -657,6 +658,15 @@ fn write_state(path: &Path, ip: &str) -> Result<(), String> {
 mod tests {
     use super::*;
     use std::io::Write;
+
+    #[test]
+    fn a_long_error_is_cut_between_characters() {
+        let reply = format!("{}é{}", "x".repeat(179), "y".repeat(50));
+        let cut = truncate_err(&reply);
+        assert_eq!(cut.chars().count(), 180);
+        assert!(cut.ends_with('é'));
+        assert_eq!(truncate_err("  short  "), "short");
+    }
 
     #[test]
     fn parse_credentials_file() {
