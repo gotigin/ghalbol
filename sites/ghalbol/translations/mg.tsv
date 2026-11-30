@@ -113,5 +113,16 @@ acct_verify_sent	Nalefa ny mailaka fanamarinana — jereo ny boaty fandraisanao
 notfound_title	Tsy hita ny pejy — Ghal Bol
 notfound_h1	Tsy hita ny pejy
 notfound_body	Tsy misy na inona na inona amin'ity adiresy ity. Ny rohy fanasana dia toy ny ghalbol.com/connect/… — jereo raha voadika manontolo.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Tsy tratra ny serivisy fidirana. Hamarino ny fifandraisanao amin’ny internet ary avaozy ny pejy.
 acct_sms_expired	Tapitra ny session SMS — angataho kaody vaovao.
+lang_search_placeholder	Karohy amin’ny fiteny {n}…
+lang_search_label	Karohy fiteny
+lang_no_match	Tsy misy mifanaraka
+boot_loading	Mampiditra…
+boot_loading_pct	Mampiditra {n}%
+boot_starting	Manomboka…
+boot_slow	Mety haharitra kely kokoa raha miadana ny fifandraisana.
+boot_failed	Tsy azo nampidirina ity pejy ity. Hamarino ny fifandraisanao amin’ny internet.
+boot_failed_start	Tsy afaka nanomboka ity pejy ity. Andramo avaozina tanteraka ny pejy.
+boot_no_webgl	Mila WebGL ity pejy ity, saingy novonoin’ity mpitety tranonkala ity izany.
+boot_reload	Avaozy

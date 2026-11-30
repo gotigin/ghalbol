@@ -113,5 +113,16 @@ acct_verify_sent	Barua pepe ya uthibitisho imetumwa — angalia kikasha chako
 notfound_title	Ukurasa haujapatikana — Ghal Bol
 notfound_h1	Ukurasa haujapatikana
 notfound_body	Hakuna kitu kwenye anwani hii. Kiungo cha mwaliko kinaonekana hivi: ghalbol.com/connect/… — angalia kimenakiliwa kizima.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Imeshindwa kufikia huduma za kuingia. Angalia muunganisho wako wa intaneti kisha upakie upya ukurasa.
 acct_sms_expired	Kipindi cha SMS kimeisha — omba msimbo mpya.
+lang_search_placeholder	Tafuta kati ya lugha {n}…
+lang_search_label	Tafuta lugha
+lang_no_match	Hakuna kinacholingana
+boot_loading	Inapakia…
+boot_loading_pct	Inapakia {n}%
+boot_starting	Inaanza…
+boot_slow	Muunganisho wa polepole unaweza kuchukua muda kidogo zaidi.
+boot_failed	Ukurasa huu haukuweza kupakiwa. Angalia muunganisho.
+boot_failed_start	Ukurasa huu haukuweza kuanza. Jaribu kupakia upya kwa nguvu.
+boot_no_webgl	Ukurasa huu unahitaji WebGL, ambayo imezimwa kwenye kivinjari hiki.
+boot_reload	Pakia upya

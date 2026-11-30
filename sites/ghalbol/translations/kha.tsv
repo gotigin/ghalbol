@@ -113,5 +113,16 @@ acct_verify_sent	La phah ka email pynskhem — peit ia ka inbox jong phi
 notfound_title	Ym shem ka slaid — Ghal Bol
 notfound_h1	Ym shem ka slaid
 notfound_body	Ym don eiei ha kane ka address. Ka link khot ka ieng kum ghalbol.com/connect/… — peit ba la copy baroh.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Ym lah ban kynduh ia ki jingshakri jingrung. Khmih ia ka internet jong phi bad pynthymmai ia kane ka sla.
 acct_sms_expired	Ka sesen SMS ka la tam — kylli ia ka code kaba thymmai.
+lang_search_placeholder	Wad ha {n} ki ktien…
+lang_search_label	Wad ia ki ktien
+lang_no_match	Ym don ba iadei
+boot_loading	Dang plie…
+boot_loading_pct	Dang plie {n}%
+boot_starting	Dang sdang…
+boot_slow	Ka jingiasoh ba suki ka lah ban shim kham bun ka por.
+boot_failed	Kane ka sla kam lah ban plie. Khmih ia ka jingiasoh.
+boot_failed_start	Kane ka sla kam lah ban sdang. Pyrshang ban pynthymmai baroh ia ka sla.
+boot_no_webgl	Kane ka sla ka donkam ia ka WebGL, hynrei kane ka browser ka la pynduh ia ka.
+boot_reload	Pynthymmai

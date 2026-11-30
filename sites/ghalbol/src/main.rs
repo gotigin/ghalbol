@@ -136,6 +136,12 @@ pub struct App {
     nav_open: bool,
     #[rust]
     lang: SiteLang,
+    /// Script whose bold face the buttons are on (None: still their own Plex).
+    #[rust]
+    button_face: Option<ScriptGroup>,
+    /// Whether the Markdown copy is right-aligned (None: never set, left).
+    #[rust]
+    md_rtl: Option<bool>,
 }
 
 pub fn script_font_files(group: ScriptGroup) -> Vec<&'static str> {
@@ -174,6 +180,54 @@ pub fn script_font_files(group: ScriptGroup) -> Vec<&'static str> {
     let mut files = vec![PLEX];
     files.extend(script);
     files
+}
+
+/// Put a (bold) button on `group`'s bold face from `mod.site_fonts` (ui.rs).
+/// Button keeps its draw_text private on Makepad 1f60033, so this goes
+/// through script eval. Each path is written out: an interpolated `#(id)`
+/// key is read as a variable name, not looked up.
+fn set_button_font(cx: &mut Cx, button: &mut WidgetRef, group: ScriptGroup) {
+    use ScriptGroup as G;
+    match group {
+        G::Latin | G::Cyrillic | G::Greek => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.latin_bold }),
+        G::LatinExt => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.latin_ext_bold }),
+        G::Devanagari => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.devanagari_bold }),
+        G::Bengali => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.bengali_bold }),
+        G::Gurmukhi => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.gurmukhi_bold }),
+        G::Gujarati => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.gujarati_bold }),
+        G::Oriya => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.oriya_bold }),
+        G::Tamil => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.tamil_bold }),
+        G::Telugu => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.telugu_bold }),
+        G::Kannada => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.kannada_bold }),
+        G::Malayalam => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.malayalam_bold }),
+        G::Sinhala => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.sinhala_bold }),
+        G::Arabic => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.arabic_bold }),
+        G::Hebrew => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.hebrew_bold }),
+        G::Thaana => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.thaana_bold }),
+        G::Tibetan => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.tibetan_bold }),
+        G::OlChiki => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.olchiki_bold }),
+        G::MeeteiMayek => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.meetei_bold }),
+        G::Thai => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.thai_bold }),
+        G::Lao => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.lao_bold }),
+        G::Khmer => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.khmer_bold }),
+        G::Myanmar => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.myanmar_bold }),
+        G::Ethiopic => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.ethiopic_bold }),
+        G::Armenian => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.armenian_bold }),
+        G::Georgian => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.georgian_bold }),
+        G::CjkSc => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.cjk_sc_bold }),
+        G::CjkTc => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.cjk_tc_bold }),
+        G::CjkJp => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.cjk_jp_bold }),
+        G::CjkKr => script_apply_eval!(cx, button, { draw_text.text_style.font_family: mod.site_fonts.cjk_kr_bold }),
+    }
+}
+
+/// Right-align (`rtl`) or left-align a Markdown's paragraphs.
+fn set_paragraph_align(cx: &mut Cx, markdown: &mut WidgetRef, rtl: bool) {
+    if rtl {
+        script_apply_eval!(cx, markdown, { paragraph_align_x: 1.0 });
+    } else {
+        script_apply_eval!(cx, markdown, { paragraph_align_x: 0.0 });
+    }
 }
 
 fn open_lang_picker(cx: &mut Cx) {
@@ -349,36 +403,54 @@ impl App {
                 _fonts.len()
             );
         }
-        let md: &[(&[LiveId], &str)] = &[
-            (ids!(hero_title), "hero_title"),
-            (ids!(hero_lede), "hero_lede"),
-            (ids!(product_eyebrow), "product_eyebrow"),
-            (ids!(product_title), "product_title"),
-            (ids!(product_lead), "product_lead"),
-            (ids!(feat_e2e_title), "feat_e2e_title"),
-            (ids!(feat_e2e_body), "feat_e2e_body"),
-            (ids!(feat_call_title), "feat_call_title"),
-            (ids!(feat_call_body), "feat_call_body"),
-            (ids!(feat_id_title), "feat_id_title"),
-            (ids!(feat_id_body), "feat_id_body"),
-            (ids!(invite_eyebrow), "invite_eyebrow"),
-            (ids!(invite_title), "invite_band_title"),
-            (ids!(invite_lead), "invite_lead"),
-            (ids!(invite_step1), "invite_step1"),
-            (ids!(invite_step2), "invite_step2"),
-            (ids!(invite_step3), "invite_step3"),
-            (ids!(plat_eyebrow), "plat_eyebrow"),
-            (ids!(plat_title), "plat_title"),
-            (ids!(plat_lead), "plat_lead"),
-            (ids!(plat_android_title), "plat_android"),
-            (ids!(plat_android_body), "plat_android_body"),
-            (ids!(plat_linux_title), "plat_linux"),
-            (ids!(plat_linux_body), "plat_linux_body"),
-            (ids!(names_eyebrow), "names_eyebrow"),
-            (ids!(names_title), "names_title"),
-            (ids!(names_body), "names_body"),
+        // Script faces first: a button is restyled by script eval, which must
+        // not land after (and so over) the text set below.
+        let group = site_i18n::script_group(&lang);
+        let fonts = site_i18n::script_fonts(cx, &self.ui, group);
+        // (widget, key, whether its normal face is the bold one)
+        let md: &[(&[LiveId], &str, bool)] = &[
+            (ids!(hero_title), "hero_title", true),
+            (ids!(hero_lede), "hero_lede", false),
+            (ids!(product_eyebrow), "product_eyebrow", true),
+            (ids!(product_title), "product_title", true),
+            (ids!(product_lead), "product_lead", false),
+            (ids!(feat_e2e_title), "feat_e2e_title", true),
+            (ids!(feat_e2e_body), "feat_e2e_body", false),
+            (ids!(feat_call_title), "feat_call_title", true),
+            (ids!(feat_call_body), "feat_call_body", false),
+            (ids!(feat_id_title), "feat_id_title", true),
+            (ids!(feat_id_body), "feat_id_body", false),
+            (ids!(invite_eyebrow), "invite_eyebrow", true),
+            (ids!(invite_title), "invite_band_title", true),
+            (ids!(invite_lead), "invite_lead", false),
+            (ids!(invite_step1), "invite_step1", false),
+            (ids!(invite_step2), "invite_step2", false),
+            (ids!(invite_step3), "invite_step3", false),
+            (ids!(plat_eyebrow), "plat_eyebrow", true),
+            (ids!(plat_title), "plat_title", true),
+            (ids!(plat_lead), "plat_lead", false),
+            (ids!(plat_android_title), "plat_android", true),
+            (ids!(plat_android_body), "plat_android_body", false),
+            (ids!(plat_linux_title), "plat_linux", true),
+            (ids!(plat_linux_body), "plat_linux_body", false),
+            (ids!(names_eyebrow), "names_eyebrow", true),
+            (ids!(names_title), "names_title", true),
+            (ids!(names_body), "names_body", false),
         ];
-        for (path, key) in md {
+        // Right-to-left copy starts at the right edge. paragraph_align_x comes
+        // from the text_flow_paragraph_align site patch (patches/makepad),
+        // which only the wasm build applies: it is set through script eval,
+        // so a native build on unpatched Makepad still compiles (and simply
+        // keeps its text left-aligned).
+        let rtl = site_i18n::is_rtl(&lang);
+        let realign = self.md_rtl.unwrap_or(false) != rtl;
+        self.md_rtl = Some(rtl);
+        for (path, key, bold_face) in md {
+            let mut w = self.ui.widget(cx, path);
+            if realign {
+                set_paragraph_align(cx, &mut w, rtl);
+            }
+            self.lang.style_markdown(&w, fonts.as_ref(), *bold_face);
             let text = self.tr(key);
             self.ui.markdown(cx, path).set_text(cx, &text);
         }
@@ -403,6 +475,16 @@ impl App {
             (ids!(foot_play), "play"),
             (ids!(foot_linux), "nav_linux"),
         ];
+        // Buttons start on Plex (Latin); eval only when the face changes.
+        let face = if fonts.is_some() { group } else { ScriptGroup::Latin };
+        if self.button_face.unwrap_or(ScriptGroup::Latin) != face {
+            self.button_face = Some(face);
+            let toggle: &[LiveId] = ids!(nav_toggle);
+            for path in btns.iter().map(|(path, _)| *path).chain([toggle]) {
+                let mut button = self.ui.widget(cx, path);
+                set_button_font(cx, &mut button, face);
+            }
+        }
         for (path, key) in btns {
             let text = self.tr(key);
             self.ui.button(cx, path).set_text(cx, &text);
@@ -421,6 +503,22 @@ impl App {
         } else {
             format!("{PUBLIC_HOST}{path}")
         }
+    }
+
+    fn scroll_to_product(&mut self, cx: &mut Cx) {
+        let page = self.ui.view(cx, ids!(page));
+        if page.area().rect(cx).size.y <= 0.0 {
+            return;
+        }
+        let band = self.ui.view(cx, ids!(product));
+        if !band.area().is_valid(cx) {
+            return;
+        }
+        let origin = self.ui.view(cx, ids!(hero)).area().rect(cx).pos.y;
+        let y = (band.area().rect(cx).pos.y - origin).max(0.0);
+        page.set_scroll_pos(cx, dvec2(0.0, y));
+        self.ui.redraw(cx);
+        let _ = cx.new_next_frame();
     }
 
     fn apply_responsive(&mut self, cx: &mut Cx) {
@@ -572,11 +670,11 @@ impl MatchEvent for App {
 
         let mut close_nav = false;
 
-        // In-page: product band is below the fold — closing the menu is enough.
         if self.ui.button(cx, ids!(nav_messenger)).clicked(actions)
             || self.ui.button(cx, ids!(cta_see)).clicked(actions)
         {
             close_nav = true;
+            self.scroll_to_product(cx);
         }
 
         if self.ui.button(cx, ids!(nav_linux)).clicked(actions)

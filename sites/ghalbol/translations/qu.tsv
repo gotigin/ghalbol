@@ -113,5 +113,16 @@ acct_verify_sent	Chiqa correo apachisqa — yaykuna qillqata qhaway
 notfound_title	Raphi mana tarisqachu — Ghal Bol
 notfound_h1	Raphi mana tarisqachu
 notfound_body	Kay tiyanapi manam imapas kanchu. Waqyay t'inkiyqa ghalbol.com/connect/… hina rikukun — hunt'a kikinchasqachu qhaway.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Yaykuna yanapakuykunaman mana chayayta atikurqanchu. Internet t’inkiyniykita qhaway, chaymanta kay p’anqata musuqyachiy.
 acct_sms_expired	SMS tiyay tukukurqa — musuq código mañakuy.
+lang_search_placeholder	{n} simikunapi maskay…
+lang_search_label	Simikunata maskay
+lang_no_match	Manan imapas tupanchu
+boot_loading	Apamushan…
+boot_loading_pct	Apamushan {n}%
+boot_starting	Qallarishan…
+boot_slow	Allillamanta puriq t’inkiywanqa, as aswan unaymi kanman.
+boot_failed	Kay p’anqata mana apamuyta atikurqanchu. Internet t’inkiyniykita qhaway.
+boot_failed_start	Kay p’anqa mana qallariyta atirqanchu. P’anqata hunt’asqa musuqyachiyta malliy.
+boot_no_webgl	Kay p’anqaqa WebGL-ta munan, kay llika wamp’unachiqtaq chayta wichq’arqan.
+boot_reload	Musuqyachiy

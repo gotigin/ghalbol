@@ -113,5 +113,16 @@ acct_verify_sent	प्रमाणीकरण इमेल पठाइयो 
 notfound_title	पृष्ठ भेटिएन — Ghal Bol
 notfound_h1	पृष्ठ भेटिएन
 notfound_body	यो ठेगानामा केही छैन। निमन्त्रणा लिंक ghalbol.com/connect/… जस्तो देखिन्छ — पूरै कपी भयो कि हेर्नुहोस्।
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	साइन-इन सेवाहरूसम्म पुग्न सकिएन। आफ्नो इन्टरनेट जडान जाँच गरेर पृष्ठ ताजा पार्नुहोस्।
 acct_sms_expired	एसएमएस सत्र सकियो — नयाँ कोड माग्नुहोस्।
+lang_search_placeholder	{n} भाषामा खोज्नुहोस्…
+lang_search_label	भाषा खोज्नुहोस्
+lang_no_match	केही मिलेन
+boot_loading	लोड हुँदैछ…
+boot_loading_pct	लोड हुँदैछ {n}%
+boot_starting	सुरु हुँदैछ…
+boot_slow	ढिलो जडानमा अलि बढी समय लाग्न सक्छ।
+boot_failed	यो पृष्ठ लोड हुन सकेन। जडान जाँच गर्नुहोस्।
+boot_failed_start	यो पृष्ठ सुरु हुन सकेन। पृष्ठ पूर्ण रूपमा ताजा पारेर हेर्नुहोस्।
+boot_no_webgl	यो पृष्ठलाई WebGL चाहिन्छ, जुन यो ब्राउजरमा बन्द गरिएको छ।
+boot_reload	पुनः लोड गर्नुहोस्

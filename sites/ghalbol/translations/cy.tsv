@@ -113,5 +113,16 @@ acct_verify_sent	Anfonwyd yr e-bost dilysu — gwiriwch eich mewnflwch
 notfound_title	Tudalen heb ei chanfod — Ghal Bol
 notfound_h1	Tudalen heb ei chanfod
 notfound_body	Nid oes dim yn y cyfeiriad hwn. Mae dolen wahodd yn edrych fel ghalbol.com/connect/… — gwiriwch ei bod wedi'i chopïo'n llawn.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Methu cysylltu â’r gwasanaethau mewngofnodi. Gwiriwch eich cysylltiad rhyngrwyd ac adnewyddwch y dudalen.
 acct_sms_expired	Mae sesiwn SMS wedi dod i ben — gofynnwch am god newydd.
+lang_search_placeholder	Chwilio drwy {n} o ieithoedd…
+lang_search_label	Chwilio ieithoedd
+lang_no_match	Dim yn cyfateb
+boot_loading	Wrthi’n llwytho…
+boot_loading_pct	Wrthi’n llwytho {n}%
+boot_starting	Wrthi’n cychwyn…
+boot_slow	Gall cysylltiad araf gymryd ychydig yn hirach.
+boot_failed	Methu llwytho’r dudalen hon. Gwiriwch y cysylltiad.
+boot_failed_start	Methu cychwyn y dudalen hon. Rhowch gynnig ar ail-lwytho caled.
+boot_no_webgl	Mae angen WebGL ar y dudalen hon, ond mae wedi’i ddiffodd yn y porwr hwn.
+boot_reload	Ail-lwytho

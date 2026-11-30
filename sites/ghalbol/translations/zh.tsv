@@ -113,5 +113,16 @@ acct_verify_sent	验证邮件已发送——请查看收件箱
 notfound_title	找不到页面 — Ghal Bol
 notfound_h1	找不到页面
 notfound_body	这个地址上什么也没有。邀请链接形如 ghalbol.com/connect/…——请确认已完整复制。
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	无法连接登录服务。请检查网络连接并刷新页面。
 acct_sms_expired	短信会话已过期，请重新获取验证码。
+lang_search_placeholder	搜索 {n} 种语言…
+lang_search_label	搜索语言
+lang_no_match	没有匹配结果
+boot_loading	正在加载…
+boot_loading_pct	正在加载 {n}%
+boot_starting	正在启动…
+boot_slow	网络较慢时可能需要多等一会儿。
+boot_failed	无法加载此页面。请检查网络连接。
+boot_failed_start	此页面无法启动。请尝试强制刷新。
+boot_no_webgl	此页面需要 WebGL，但此浏览器已将其关闭。
+boot_reload	重新加载

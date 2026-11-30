@@ -113,5 +113,16 @@ acct_verify_sent	Kinnitusmeil saadetud — vaata postkasti
 notfound_title	Lehte ei leitud — Ghal Bol
 notfound_h1	Lehte ei leitud
 notfound_body	Sellel aadressil ei ole midagi. Kutselink näeb välja nagu ghalbol.com/connect/… — kontrolli, et see kopeeriti tervenisti.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Sisselogimisteenustega ei õnnestunud ühendust saada. Kontrolli internetiühendust ja värskenda lehte.
 acct_sms_expired	SMS-seanss aegus — taotle uus kood.
+lang_search_placeholder	Otsi {n} keele seast…
+lang_search_label	Keelte otsing
+lang_no_match	Ükski keel ei vasta
+boot_loading	Laadimine…
+boot_loading_pct	Laadimine {n}%
+boot_starting	Käivitamine…
+boot_slow	Aeglase ühenduse korral võib see veidi kauem aega võtta.
+boot_failed	Seda lehte ei õnnestunud laadida. Kontrolli ühendust.
+boot_failed_start	Seda lehte ei õnnestunud käivitada. Proovi lehte vahemälust mööda minnes uuesti laadida.
+boot_no_webgl	See leht vajab WebGL-i, mis on selles brauseris välja lülitatud.
+boot_reload	Laadi uuesti

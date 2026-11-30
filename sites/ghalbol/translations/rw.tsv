@@ -113,5 +113,16 @@ acct_verify_sent	Imeri yo kwemeza yoherejwe — reba agasanduku k'ubutumwa bwawe
 notfound_title	Paji ntiyabonetse — Ghal Bol
 notfound_h1	Paji ntiyabonetse
 notfound_body	Nta kintu kiri kuri iyi aderesi. Umurongo w'ubutumire usa na ghalbol.com/connect/… — reba ko wandukuwe wose.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Ntibyashobotse kugera kuri serivisi zo kwinjira. Reba ko interineti yawe ikora, hanyuma uvugurure urupapuro.
 acct_sms_expired	Igihe cya SMS cyarangiye — saba kode nshya.
+lang_search_placeholder	Shakisha mu ndimi {n}…
+lang_search_label	Shakisha indimi
+lang_no_match	Nta bihuye
+boot_loading	Birimo gufunguka…
+boot_loading_pct	Birimo gufunguka {n}%
+boot_starting	Biratangira…
+boot_slow	Iyo interineti itihuta, bishobora gutwara igihe gito kirenzeho.
+boot_failed	Uru rupapuro ntirwashoboye gufunguka. Reba ko interineti yawe ikora.
+boot_failed_start	Uru rupapuro ntirwashoboye gutangira. Gerageza kuvugurura urupapuro byuzuye.
+boot_no_webgl	Uru rupapuro rukeneye WebGL, kandi iyi mushakisha yayizimije.
+boot_reload	Vugurura

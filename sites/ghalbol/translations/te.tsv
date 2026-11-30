@@ -113,5 +113,16 @@ acct_verify_sent	ధృవీకరణ ఇమెయిల్ పంపబడి�
 notfound_title	పేజీ కనబడలేదు — Ghal Bol
 notfound_h1	పేజీ కనబడలేదు
 notfound_body	ఈ చిరునామాలో ఏమీ లేదు. ఆహ్వాన లింక్ ఇలా కనిపిస్తుంది: ghalbol.com/connect/… — పూర్తిగా కాపీ అయిందో చూడండి.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	సైన్-ఇన్ సేవలను చేరుకోవడం సాధ్యపడలేదు. మీ ఇంటర్నెట్ తనిఖీ చేసి, పేజీని రిఫ్రెష్ చేయండి.
 acct_sms_expired	SMS సెషన్ గడువు ముగిసింది — కొత్త కోడ్ అభ్యర్థించండి.
+lang_search_placeholder	{n} భాషల్లో వెతకండి…
+lang_search_label	భాషలను వెతకండి
+lang_no_match	ఏదీ సరిపోలలేదు
+boot_loading	లోడ్ అవుతోంది…
+boot_loading_pct	లోడ్ అవుతోంది {n}%
+boot_starting	ప్రారంభమవుతోంది…
+boot_slow	కనెక్షన్ నెమ్మదిగా ఉంటే కొంచెం ఎక్కువ సమయం పట్టవచ్చు.
+boot_failed	ఈ పేజీ లోడ్ కాలేదు. మీ కనెక్షన్‌ను తనిఖీ చేయండి.
+boot_failed_start	ఈ పేజీ ప్రారంభం కాలేదు. హార్డ్ రిఫ్రెష్ చేసి చూడండి.
+boot_no_webgl	ఈ పేజీకి WebGL అవసరం, కానీ ఈ బ్రౌజర్‌లో అది ఆఫ్ చేసి ఉంది.
+boot_reload	మళ్లీ లోడ్ చేయండి

@@ -113,5 +113,16 @@ acct_verify_sent	ಖಚಿತ ಇಮೇಲ್ ಕಡಪುಡ್ಡ್ — ಇ�
 notfound_title	ಪುಟ ತಿಕ್ಕಿಜಿ — Ghal Bol
 notfound_h1	ಪುಟ ತಿಕ್ಕಿಜಿ
 notfound_body	ಈ ವಿಳಾಸಡ್ ಏನ್ ಇಜ್ಜಿ. ಆಹ್ವಾನ ಲಿಂಕ್ ghalbol.com/connect/… ಲೆಕ್ಕ ತೋಜುಂಡು — ಪೂರ್ತಿ ನಕಲ್ ಆಂಡಾ ತೂಲೆ.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	ಸೈನ್-ಇನ್ ಸೇವೆಲೆನ ಸಂಪರ್ಕ ತಿಕ್ಕಿಜಿ. ಇರೆನ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕೊನು ಒರ ತೂಲೆ, ಬುಕ್ಕ ಪುಟೊನು ಪೊಸ ಮಲ್ಪುಲೆ.
 acct_sms_expired	ಎಸ್ಸೆಮ್ಮೆಸ್ ಸೆಶನ್ ಮುಗಿತ್ ಪೋಯಿ — ಪೊಸ ಕೋಡ್ ಕೇಳ್ಲೆ.
+lang_search_placeholder	{n} ಬಾಸೆಲೆಡ್ ನಾಡ್ಲೆ…
+lang_search_label	ಬಾಸೆಲೆನ್ ನಾಡ್ಲೆ
+lang_no_match	ಒವ್ವೇ ಬಾಸೆ ಸರಿ ಆಪುಜಿ
+boot_loading	ಲೋಡ್ ಆವೊಂದುಂಡು…
+boot_loading_pct	ಲೋಡ್ ಆವೊಂದುಂಡು {n}%
+boot_starting	ಸುರು ಆವೊಂದುಂಡು…
+boot_slow	ಸಂಪರ್ಕ ನಿಧಾನ ಉಂಡಂಡ ಒಂತೆ ಜಾಸ್ತಿ ಸಮಯ ಬೋಡಾವೊಲಿ.
+boot_failed	ಈ ಪುಟೊನು ಲೋಡ್ ಮಲ್ಪೆರೆ ಆಯಿಜಿ. ಸಂಪರ್ಕೊನು ಒರ ತೂಲೆ.
+boot_failed_start	ಈ ಪುಟೊನು ಸುರು ಮಲ್ಪೆರೆ ಆಯಿಜಿ. ಪುಟೊನು ಪೂರ್ತಿ ಪೊಸ ಮಲ್ತ್‌ದ್ ತೂಲೆ.
+boot_no_webgl	ಈ ಪುಟೊಗು WebGL ಬೋಡು, ಆಂಡ ಈ ಬ್ರೌಸರ್‌ಡ್ ಅವು ಆಫ್ ಉಂಡು.
+boot_reload	ಕುಡ ಲೋಡ್ ಮಲ್ಪುಲೆ

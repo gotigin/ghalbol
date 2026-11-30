@@ -113,5 +113,16 @@ acct_verify_sent	ચકાસણી ઈમેલ મોકલ્યો — ત�
 notfound_title	પાનું મળ્યું નહીં — Ghal Bol
 notfound_h1	પાનું મળ્યું નહીં
 notfound_body	આ સરનામે કશું નથી. આમંત્રણ લિંક આવી દેખાય છે: ghalbol.com/connect/… — તે આખી કૉપિ થઈ છે કે નહીં તે જુઓ.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	સાઇન-ઇન સેવાઓનો સંપર્ક થઈ શક્યો નહીં. તમારું ઇન્ટરનેટ તપાસો અને પેજ રિફ્રેશ કરો.
 acct_sms_expired	SMS સત્રની મુદત પૂરી થઈ — નવો કોડ માંગો.
+lang_search_placeholder	{n} ભાષાઓમાં શોધો…
+lang_search_label	ભાષાઓ શોધો
+lang_no_match	કંઈ મળતું નથી
+boot_loading	લોડ થઈ રહ્યું છે…
+boot_loading_pct	લોડ થઈ રહ્યું છે {n}%
+boot_starting	શરૂ થઈ રહ્યું છે…
+boot_slow	ધીમા કનેક્શન પર થોડો વધુ સમય લાગી શકે છે.
+boot_failed	આ પેજ લોડ થઈ શક્યું નહીં. તમારું કનેક્શન તપાસો.
+boot_failed_start	આ પેજ શરૂ થઈ શક્યું નહીં. હાર્ડ રિફ્રેશ કરી જુઓ.
+boot_no_webgl	આ પેજને WebGL જોઈએ, પણ આ બ્રાઉઝરમાં તે બંધ કરેલું છે.
+boot_reload	ફરીથી લોડ કરો

@@ -113,5 +113,16 @@ acct_verify_sent	E-mailul de verificare a fost trimis — verifică-ți căsuța
 notfound_title	Pagina nu a fost găsită — Ghal Bol
 notfound_h1	Pagina nu a fost găsită
 notfound_body	La această adresă nu este nimic. Un link de invitație arată așa: ghalbol.com/connect/… — verifică să fi fost copiat întreg.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Nu s-au putut accesa serviciile de autentificare. Verifică-ți conexiunea la internet și reîncarcă pagina.
 acct_sms_expired	Sesiunea SMS a expirat — solicită un cod nou.
+lang_search_placeholder	Caută printre {n} limbi…
+lang_search_label	Căutare limbi
+lang_no_match	Nicio limbă nu se potrivește
+boot_loading	Se încarcă…
+boot_loading_pct	Se încarcă {n} %
+boot_starting	Se pornește…
+boot_slow	Pe o conexiune lentă poate dura puțin mai mult.
+boot_failed	Pagina nu a putut fi încărcată. Verifică conexiunea.
+boot_failed_start	Pagina nu a putut porni. Încearcă o reîncărcare forțată.
+boot_no_webgl	Această pagină are nevoie de WebGL, care este dezactivat în acest browser.
+boot_reload	Reîncarcă

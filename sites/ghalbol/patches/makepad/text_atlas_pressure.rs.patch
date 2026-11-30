@@ -1,0 +1,258 @@
+--- a/draw/src/text/fonts.rs
++++ b/draw/src/text/fonts.rs
+@@ -86,6 +86,10 @@
+     /// False on wasm `--no-threads` (no atomics): MSDF runs on the UI thread.
+     msdf_worker_live: bool,
+     msdfer_settings: super::msdfer::Settings,
++    /// True from a color atlas reset until a frame's textures are prepared
++    /// without one: a second reset while it is set means the empty atlas
++    /// could not hold one frame's glyphs.
++    atlas_reset_pending_frame: bool,
+ }
+ 
+ impl Fonts {
+@@ -157,6 +161,7 @@
+             msdf_result_receiver,
+             msdf_worker_live,
+             msdfer_settings,
++            atlas_reset_pending_frame: false,
+         }
+     }
+ 
+@@ -344,8 +349,16 @@
+         let mut rasterizer = self.layouter.rasterizer().borrow_mut();
+         if rasterizer.color_atlas_mut().reset_if_needed() {
+             rasterizer.on_atlas_reset();
++            if self.atlas_reset_pending_frame && rasterizer.shrink_resolution() {
++                log!(
++                    "text atlas full after a reset: glyphs now rasterized at {}%",
++                    (rasterizer.resolution_scale() * 100.0).round()
++                );
++            }
++            self.atlas_reset_pending_frame = true;
+             return false;
+         }
++        self.atlas_reset_pending_frame = false;
+         drop(rasterizer);
+         // Same idea for the append-only slug glyph atlas: if it grew past its cap, clear it
+         // here (before any upload below) and force a full redraw so every slug glyph rebuilds
+--- a/draw/src/text/rasterizer.rs
++++ b/draw/src/text/rasterizer.rs
+@@ -27,8 +27,16 @@
+     outline_msdf_failed: FxHashSet<GlyphImageKey>,
+     queued_msdf_jobs: Vec<QueuedMsdfJob>,
+     atlas_epoch: u64,
++    /// Factor on every outline glyph's raster resolution: 1.0 unless the
++    /// atlas proved too small for the glyphs of a single frame (see
++    /// `shrink_resolution`).
++    resolution_scale: f32,
+ }
+ 
++/// Floor for `Rasterizer::resolution_scale`. Outline glyphs never go below
++/// `MsdfResolutionSettings::min_dpxs_per_em` anyway.
++const MIN_RESOLUTION_SCALE: f32 = 0.25;
++
+ impl Rasterizer {
+     pub(crate) fn epoch(&self) -> u64 {
+         self.atlas_epoch
+@@ -94,6 +102,7 @@
+             outline_msdf_failed: FxHashSet::default(),
+             queued_msdf_jobs: Vec::new(),
+             atlas_epoch: 0,
++            resolution_scale: 1.0,
+         }
+     }
+ 
+@@ -121,6 +130,32 @@
+         self.outline_rasterization_mode = mode;
+     }
+ 
++    pub fn resolution_scale(&self) -> f32 {
++        self.resolution_scale
++    }
++
++    /// The atlas could not hold the glyphs of one frame even after a reset
++    /// (CJK text at a high device pixel ratio: thousands of large glyphs).
++    /// Every following frame would fill it, reset it again and never upload
++    /// it, so the GPU kept sampling a stale atlas at the new positions and
++    /// all text was garbled. Rasterize outline glyphs at 3/4 of the size from
++    /// now on (about half the atlas area); the draw side scales by each
++    /// glyph's `dpxs_per_em`, so text keeps its size and gets slightly
++    /// softer. Returns false once at the floor.
++    pub fn shrink_resolution(&mut self) -> bool {
++        let next = (self.resolution_scale * 0.75).max(MIN_RESOLUTION_SCALE);
++        let shrunk = next < self.resolution_scale;
++        self.resolution_scale = next;
++        shrunk
++    }
++
++    /// Raster resolution for an outline glyph requested at `dpxs_per_em`.
++    /// The SDF and MSDF paths must agree on it: the MSDF slot is seeded from
++    /// the SDF image of the same size.
++    fn outline_dpxs_per_em(&self, dpxs_per_em: f32) -> f32 {
++        (dpxs_per_em * self.resolution_scale).max(self.msdf_resolution.min_dpxs_per_em)
++    }
++
+     pub fn on_atlas_reset(&mut self) {
+         self.allocator.reset(self.atlas.size());
+         self.cached_slots.clear();
+@@ -206,13 +241,22 @@
+     }
+ 
+     fn allocate_shared_slot(&mut self, key: GlyphImageKey) -> Option<(AtlasSlot, bool)> {
++        let slot = self.allocate_shared_slot_no_reset(key);
++        if slot.is_none() {
++            self.atlas.request_reset();
++        }
++        slot
++    }
++
++    /// `allocate_shared_slot` for an optional upgrade that has a fallback
++    /// already drawn (MSDF over SDF): a full atlas declines it instead of
++    /// asking for a reset, which threw away every glyph of the frame for an
++    /// upgrade nothing needed.
++    fn allocate_shared_slot_no_reset(&mut self, key: GlyphImageKey) -> Option<(AtlasSlot, bool)> {
+         if let Some(slot) = self.get_cached_slot(&key) {
+             return Some((slot, false));
+         }
+-        let Some(rect) = self.allocator.allocate_shared_slot(key.size) else {
+-            self.atlas.request_reset();
+-            return None;
+-        };
++        let rect = self.allocator.allocate_shared_slot(key.size)?;
+         let slot = AtlasSlot {
+             rect,
+             plane: AtlasPlane::R,
+@@ -327,7 +371,7 @@
+             self.sdfer.settings().padding,
+             self.msdfer.settings().padding
+         );
+-        dpxs_per_em = dpxs_per_em.max(self.msdf_resolution.min_dpxs_per_em);
++        dpxs_per_em = self.outline_dpxs_per_em(dpxs_per_em);
+         let mut outline = None;
+         let bounds_in_ems = font.glyph_outline_bounds_in_ems(glyph_id, &mut outline)?;
+         let outline = outline.unwrap_or_else(|| font.glyph_outline_rc(glyph_id).unwrap());
+@@ -396,7 +440,8 @@
+         if !is_msdf_complexity_acceptable(self.msdf_complexity, complexity) {
+             return self.rasterize_glyph_outline_sdf(font, glyph_id, dpxs_per_em);
+         }
+-        let dpxs_per_em = dpxs_per_em.max(self.msdf_resolution.min_dpxs_per_em);
++        let sdf_request_dpxs_per_em = dpxs_per_em;
++        let dpxs_per_em = self.outline_dpxs_per_em(dpxs_per_em);
+         let atlas_image_size = glyph_outline_image_size(bounds_in_ems.size, dpxs_per_em);
+         let atlas_image_padding = self.msdfer.settings().padding;
+         let key = GlyphImageKey {
+@@ -406,7 +451,7 @@
+             kind: GlyphImageKind::OutlineMsdf,
+         };
+         if self.outline_msdf_failed.contains(&key) {
+-            return self.rasterize_glyph_outline_sdf(font, glyph_id, dpxs_per_em);
++            return self.rasterize_glyph_outline_sdf(font, glyph_id, sdf_request_dpxs_per_em);
+         }
+         if self.outline_msdf_ready.contains(&key) {
+             if let Some(slot) = self.get_cached_slot(&key) {
+@@ -423,13 +468,18 @@
+             self.outline_msdf_ready.remove(&key);
+         }
+ 
+-        let sdf_glyph = self.rasterize_glyph_outline_sdf(font, glyph_id, dpxs_per_em)?;
++        let sdf_glyph = self.rasterize_glyph_outline_sdf(font, glyph_id, sdf_request_dpxs_per_em)?;
+         if self.outline_msdf_ready.contains(&key) || self.outline_msdf_pending.contains(&key) {
+             return Some(sdf_glyph);
+         }
+-        let (slot, allocated) = match self.allocate_shared_slot(key.clone()) {
++        let (slot, allocated) = match self.allocate_shared_slot_no_reset(key.clone()) {
+             Some(slot) => slot,
+-            None => return Some(sdf_glyph),
++            None => {
++                // No room for the upgrade in this atlas epoch: stay on SDF
++                // without searching the planes again every frame.
++                self.outline_msdf_failed.insert(key);
++                return Some(sdf_glyph);
++            }
+         };
+         if allocated {
+             self.seed_msdf_slot_from_sdf(slot, sdf_glyph);
+@@ -986,3 +1036,82 @@
+     complexity.outline_commands <= settings.max_outline_commands
+         && complexity.estimated_segments <= settings.max_estimated_segments
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::{
++        makepad_platform::SharedBytes,
++        text::{
++            font::{Font, FontId},
++            font_face::FontFace,
++            layouter,
++        },
++    };
++    use std::{cell::RefCell, path::PathBuf, rc::Rc};
++
++    fn font_with(atlas_size: Size<usize>) -> (Font, Rc<RefCell<Rasterizer>>) {
++        let mut settings = layouter::Settings::default().loader.rasterizer;
++        settings.atlas_size = atlas_size;
++        settings.outline_rasterization_mode = OutlineRasterizationMode::Msdf;
++        let rasterizer = Rc::new(RefCell::new(Rasterizer::new(settings)));
++        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
++            .join("../widgets/resources/IBMPlexSans-Text.ttf");
++        let data = SharedBytes::from_file_mmap_or_read(path).expect("font bytes should load");
++        let face = FontFace::from_data_and_index(data, 0).expect("font face should load");
++        let font = Font::new(FontId::from(0x5EED_u64), rasterizer.clone(), face, 0.0, 0.0);
++        (font, rasterizer)
++    }
++
++    fn glyph_id(font: &Font, c: char) -> GlyphId {
++        font.with_ttf_parser_face(|face| face.glyph_index(c))
++            .expect("glyph")
++            .0
++    }
++
++    /// A glyph whose SDF fits but whose MSDF upgrade does not keeps its SDF
++    /// and leaves the atlas alone; the upgrade used to reset the atlas, and
++    /// with the next frame needing the same glyphs, it reset every frame.
++    #[test]
++    fn a_full_atlas_declines_the_msdf_upgrade_without_a_reset() {
++        let (big, _) = font_with(Size::new(512, 512));
++        let sdf = big
++            .rasterize_glyph(glyph_id(&big, 'H'), 40.0)
++            .expect("rasterized");
++        let size = sdf.atlas_image_bounds.size;
++        // Room for the SDF slot, not for a second slot of the same size.
++        let (font, rasterizer) = font_with(Size::new(size.width + 2, size.height + 2));
++        let id = glyph_id(&font, 'H');
++        for _ in 0..2 {
++            let glyph = font.rasterize_glyph(id, 40.0).expect("rasterized");
++            assert_eq!(glyph.atlas_kind, AtlasKind::Grayscale);
++            assert!(!rasterizer.borrow().color_atlas().needs_reset());
++        }
++        assert!(rasterizer.borrow_mut().take_queued_msdf_jobs().is_empty());
++    }
++
++    /// After `shrink_resolution`, outline glyphs come out smaller and report
++    /// the resolution they were made at, so they draw at the same size.
++    #[test]
++    fn a_shrunk_resolution_rasterizes_smaller_glyphs_at_their_true_scale() {
++        let (font, rasterizer) = font_with(Size::new(512, 512));
++        let id = glyph_id(&font, 'H');
++        let full = font.rasterize_glyph(id, 96.0).expect("rasterized");
++        assert!(rasterizer.borrow_mut().shrink_resolution());
++        rasterizer.borrow_mut().on_atlas_reset();
++        let small = font.rasterize_glyph(id, 96.0).expect("rasterized");
++        assert_eq!(full.dpxs_per_em, 96.0);
++        assert_eq!(small.dpxs_per_em, 72.0);
++        assert!(small.atlas_image_bounds.size.height < full.atlas_image_bounds.size.height);
++        // Small text stays at the quality floor.
++        let tiny = font.rasterize_glyph(id, 12.0).expect("rasterized");
++        assert_eq!(tiny.dpxs_per_em, 32.0);
++        // The scale bottoms out instead of shrinking forever.
++        let mut steps = 0;
++        while rasterizer.borrow_mut().shrink_resolution() {
++            steps += 1;
++            assert!(steps < 16);
++        }
++        assert_eq!(rasterizer.borrow().resolution_scale(), MIN_RESOLUTION_SCALE);
++    }
++}

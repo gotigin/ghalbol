@@ -113,5 +113,16 @@ acct_verify_sent	Vahvistusviesti lähetetty — tarkista saapuneet
 notfound_title	Sivua ei löydy — Ghal Bol
 notfound_h1	Sivua ei löydy
 notfound_body	Tässä osoitteessa ei ole mitään. Kutsulinkki näyttää tältä: ghalbol.com/connect/… — tarkista, että se kopioitiin kokonaan.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Kirjautumispalveluihin ei saatu yhteyttä. Tarkista nettiyhteys ja päivitä sivu.
 acct_sms_expired	Tekstiviestiistunto on vanhentunut — pyydä uusi koodi.
+lang_search_placeholder	Hae {n} kielestä…
+lang_search_label	Kielihaku
+lang_no_match	Mikään kieli ei vastaa hakua
+boot_loading	Ladataan…
+boot_loading_pct	Ladataan {n} %
+boot_starting	Käynnistetään…
+boot_slow	Hitaalla yhteydellä tämä voi kestää hieman kauemmin.
+boot_failed	Tätä sivua ei voitu ladata. Tarkista yhteys.
+boot_failed_start	Tätä sivua ei voitu käynnistää. Kokeile ladata sivu uudelleen ohittaen välimuistin.
+boot_no_webgl	Tämä sivu tarvitsee WebGL:n, joka on poistettu käytöstä tässä selaimessa.
+boot_reload	Lataa uudelleen

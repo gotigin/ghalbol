@@ -113,5 +113,16 @@ acct_verify_sent	確認メールを送信しました——受信トレイをご
 notfound_title	ページが見つかりません — Ghal Bol
 notfound_h1	ページが見つかりません
 notfound_body	このアドレスには何もありません。招待リンクは ghalbol.com/connect/… のような形です — すべてコピーされたか確認してください。
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	ログインサービスに接続できませんでした。インターネット接続を確認して、ページを再読み込みしてください。
 acct_sms_expired	SMS セッションの有効期限が切れました。新しいコードを請求してください。
+lang_search_placeholder	{n} 言語を検索…
+lang_search_label	言語を検索
+lang_no_match	該当なし
+boot_loading	読み込み中…
+boot_loading_pct	読み込み中 {n}%
+boot_starting	起動中…
+boot_slow	接続が遅いと、少し時間がかかる場合があります。
+boot_failed	このページを読み込めませんでした。接続を確認してください。
+boot_failed_start	このページを起動できませんでした。強制再読み込みをお試しください。
+boot_no_webgl	このページには WebGL が必要ですが、このブラウザでは無効になっています。
+boot_reload	再読み込み

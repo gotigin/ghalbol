@@ -113,5 +113,16 @@ acct_verify_sent	Staðfestingarpóstur sendur — athugaðu innhólfið
 notfound_title	Síða fannst ekki — Ghal Bol
 notfound_h1	Síða fannst ekki
 notfound_body	Ekkert er á þessu vistfangi. Boðstengill lítur út eins og ghalbol.com/connect/… — athugaðu að hann hafi verið afritaður í heild.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Ekki náðist samband við innskráningarþjónustuna. Athugaðu nettenginguna og endurhladdu síðuna.
 acct_sms_expired	SMS-lotan rann út — biddu um nýjan kóða.
+lang_search_placeholder	Leita í {n} tungumálum…
+lang_search_label	Leita að tungumáli
+lang_no_match	Ekkert passar
+boot_loading	Hleð inn…
+boot_loading_pct	Hleð inn {n}%
+boot_starting	Ræsi…
+boot_slow	Ef tengingin er hæg getur þetta tekið aðeins lengri tíma.
+boot_failed	Ekki tókst að hlaða þessari síðu. Athugaðu nettenginguna.
+boot_failed_start	Ekki tókst að ræsa þessa síðu. Prófaðu að endurhlaða síðuna án þess að nota skyndiminnið.
+boot_no_webgl	Þessi síða þarf WebGL, sem er óvirkt í þessum vafra.
+boot_reload	Endurhlaða

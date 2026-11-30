@@ -135,21 +135,65 @@ script_mod! {
     let PrimaryBtn = Button{
         width: Fit height: Fit
         padding: Inset{left: 18. right: 18. top: 16. bottom: 16.}
+        grab_key_focus: false
+        reset_hover_on_click: true
         text: "Open"
-        draw_bg +: { color: Primary }
-        draw_text +: { color: #xffffff text_style: theme.font_bold{font_size: 14.} }
+        draw_bg +: {
+            color: Primary
+            color_hover: PrimaryHover
+            color_down: PrimaryHover
+            color_focus: Primary
+        }
+        draw_text +: {
+            color: #xffffff
+            color_hover: #xffffff
+            color_down: #xffffff
+            color_focus: #xffffff
+            text_style: theme.font_bold{font_size: 14.}
+        }
     }
     let GhostBtn = Button{
         width: Fit height: Fit
         padding: Inset{left: 14. right: 14. top: 16. bottom: 16.}
-        draw_bg +: { color: PanelBg border_color: Border border_size: 1. border_radius: 10. }
-        draw_text +: { color: Ink text_style: theme.font_bold{font_size: 13.} }
+        grab_key_focus: false
+        reset_hover_on_click: true
+        draw_bg +: {
+            color: PanelBg
+            color_hover: Hub
+            color_down: Hub
+            color_focus: PanelBg
+            border_color: Border
+            border_size: 1.
+            border_radius: 10.
+        }
+        draw_text +: {
+            color: Ink
+            color_hover: Ink
+            color_down: Ink
+            color_focus: Ink
+            text_style: theme.font_bold{font_size: 13.}
+        }
     }
+    // Opaque face (not transparent): transparent NavBtn faces interacted badly
+    // with wasm SDF text on 1f60033 (round-3 F1). Wadhu uses opaque Indigo.
     let NavBtn = Button{
         width: Fit height: Fit
         padding: Inset{left: 12. right: 12. top: 16. bottom: 16.}
-        draw_bg +: { color: #x00000000 }
-        draw_text +: { color: Ink text_style: theme.font_bold{font_size: 13.} }
+        grab_key_focus: false
+        reset_hover_on_click: true
+        draw_bg +: {
+            color: PanelBg
+            color_hover: Hub
+            color_down: Hub
+            color_focus: PanelBg
+        }
+        draw_text +: {
+            color: Ink
+            color_hover: Ink
+            color_down: Ink
+            color_focus: Ink
+            text_style: theme.font_bold{font_size: 13.}
+        }
     }
     let Band = SolidView{
         width: Fill height: Fit
@@ -178,6 +222,11 @@ script_mod! {
         spacing: 12.
     }
 
+    // Per-script faces for the language packs: Plex for Latin runs (brand,
+    // numbers) plus the script's Noto / CJK face. A FontFamily fetches its
+    // members only when something draws with it, so an English visit loads
+    // Plex alone. main.rs (apply_script_fonts) moves the translated widgets
+    // onto these; Cyrillic and Greek stay on Plex, which covers them.
     let UiCyrillic = FontFamily{
         latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-Text.ttf") asc: -0.1 desc: 0.0}
     }
@@ -296,6 +345,152 @@ script_mod! {
         latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-Text.ttf") asc: -0.1 desc: 0.0}
         script := FontMember{res: crate_resource("self:resources/fonts/NotoSans-Regular.ttf") asc: 0.0 desc: 0.0}
     }
+    let UiDevanagariBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansDevanagari-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiBengaliBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansBengali-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiGurmukhiBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansGurmukhi-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiGujaratiBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansGujarati-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiOriyaBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansOriya-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiTamilBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansTamil-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiTeluguBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansTelugu-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiKannadaBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansKannada-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiMalayalamBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansMalayalam-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiSinhalaBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansSinhala-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiArabicBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansArabic-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiHebrewBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansHebrew-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiThaanaBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansThaana-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiTibetanBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSerifTibetan-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiOlChikiBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansOlChiki-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiMeeteiBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansMeeteiMayek-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiThaiBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansThai-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiLaoBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansLao-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiKhmerBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansKhmer-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiMyanmarBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansMyanmar-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiEthiopicBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansEthiopic-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiArmenianBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansArmenian-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiGeorgianBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSansGeorgian-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    let UiCjkScBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/SiteCJK-SC.otf") asc: 0.0 desc: 0.0}
+    }
+    let UiCjkTcBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/SiteCJK-TC.otf") asc: 0.0 desc: 0.0}
+    }
+    let UiCjkJpBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/SiteCJK-JP.otf") asc: 0.0 desc: 0.0}
+    }
+    let UiCjkKrBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/SiteCJK-KR.otf") asc: 0.0 desc: 0.0}
+    }
+    let UiLatinExtBold = FontFamily{
+        latin := FontMember{res: crate_resource("self:resources/fonts/IBMPlexSans-SemiBold.ttf") asc: -0.1 desc: 0.0}
+        script := FontMember{res: crate_resource("self:resources/fonts/NotoSans-Regular.ttf") asc: 0.0 desc: 0.0}
+    }
+    // Buttons keep their draw_text private on this Makepad, so main.rs
+    // (set_button_font) switches them by name through script_apply_eval.
+    // Every button on the page is bold: only the bold faces are listed.
+    mod.site_fonts = {
+        latin_bold: SiteFontsBold
+        devanagari_bold: UiDevanagariBold
+        bengali_bold: UiBengaliBold
+        gurmukhi_bold: UiGurmukhiBold
+        gujarati_bold: UiGujaratiBold
+        oriya_bold: UiOriyaBold
+        tamil_bold: UiTamilBold
+        telugu_bold: UiTeluguBold
+        kannada_bold: UiKannadaBold
+        malayalam_bold: UiMalayalamBold
+        sinhala_bold: UiSinhalaBold
+        arabic_bold: UiArabicBold
+        hebrew_bold: UiHebrewBold
+        thaana_bold: UiThaanaBold
+        tibetan_bold: UiTibetanBold
+        olchiki_bold: UiOlChikiBold
+        meetei_bold: UiMeeteiBold
+        thai_bold: UiThaiBold
+        lao_bold: UiLaoBold
+        khmer_bold: UiKhmerBold
+        myanmar_bold: UiMyanmarBold
+        ethiopic_bold: UiEthiopicBold
+        armenian_bold: UiArmenianBold
+        georgian_bold: UiGeorgianBold
+        cjk_sc_bold: UiCjkScBold
+        cjk_tc_bold: UiCjkTcBold
+        cjk_jp_bold: UiCjkJpBold
+        cjk_kr_bold: UiCjkKrBold
+        latin_ext_bold: UiLatinExtBold
+    }
 
     startup() do #(App::script_component(vm)){
         ui: Root{
@@ -362,6 +557,13 @@ script_mod! {
                                     width: 44 height: 44
                                     flow: Overlay
                                     align: Align{x: 0.5 y: 0.5}
+                                    // The button (it paints the chip) first, the mark on
+                                    // top: drawn the other way round the chip covered it.
+                                    open_nav_github := Button{
+                                        width: Fill height: Fill
+                                        text: ""
+                                        draw_bg +: { color: #x00000000 }
+                                    }
                                     View{
                                         width: Fill height: Fill
                                         flow: Down
@@ -371,11 +573,6 @@ script_mod! {
                                             fit: ImageFit.Stretch
                                             src: crate_resource("self:resources/media/github-mark.webp")
                                         }
-                                    }
-                                    open_nav_github := Button{
-                                        width: Fill height: Fill
-                                        text: ""
-                                        draw_bg +: { color: #x00000000 }
                                     }
                                 }
                                 nav_lang := NavBtn{ text: "EN" }
@@ -548,6 +745,36 @@ script_mod! {
                                 font_cjk_jp := Label{text: "" draw_text +: {text_style: theme.font_regular{font_family: UiCjkJp}}}
                                 font_cjk_kr := Label{text: "" draw_text +: {text_style: theme.font_regular{font_family: UiCjkKr}}}
                                 font_latin_ext := Label{text: "" draw_text +: {text_style: theme.font_regular{font_family: UiLatinExt}}}
+                                font_latin := Label{text: "" draw_text +: {text_style: theme.font_regular{font_family: SiteFonts}}}
+                                font_latin_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: SiteFontsBold}}}
+                                font_devanagari_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiDevanagariBold}}}
+                                font_bengali_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiBengaliBold}}}
+                                font_gurmukhi_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiGurmukhiBold}}}
+                                font_gujarati_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiGujaratiBold}}}
+                                font_oriya_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiOriyaBold}}}
+                                font_tamil_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiTamilBold}}}
+                                font_telugu_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiTeluguBold}}}
+                                font_kannada_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiKannadaBold}}}
+                                font_malayalam_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiMalayalamBold}}}
+                                font_sinhala_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiSinhalaBold}}}
+                                font_arabic_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiArabicBold}}}
+                                font_hebrew_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiHebrewBold}}}
+                                font_thaana_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiThaanaBold}}}
+                                font_tibetan_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiTibetanBold}}}
+                                font_olchiki_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiOlChikiBold}}}
+                                font_meetei_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiMeeteiBold}}}
+                                font_thai_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiThaiBold}}}
+                                font_lao_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiLaoBold}}}
+                                font_khmer_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiKhmerBold}}}
+                                font_myanmar_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiMyanmarBold}}}
+                                font_ethiopic_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiEthiopicBold}}}
+                                font_armenian_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiArmenianBold}}}
+                                font_georgian_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiGeorgianBold}}}
+                                font_cjk_sc_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiCjkScBold}}}
+                                font_cjk_tc_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiCjkTcBold}}}
+                                font_cjk_jp_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiCjkJpBold}}}
+                                font_cjk_kr_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiCjkKrBold}}}
+                                font_latin_ext_bold := Label{text: "" draw_text +: {text_style: theme.font_bold{font_family: UiLatinExtBold}}}
                             }
                         }
                     }

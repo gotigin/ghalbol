@@ -1,34 +1,40 @@
 # Ghal Bol web (ghalbol.com)
 
 Public site at **https://ghalbol.com** and **https://www.ghalbol.com** (Firebase
-Hosting). Marketing home, **Linux desktop download**, **privacy**, and **invite
-handoff** for `/connect/…` links. Chat runs in the desktop app (`ghalbol_app`)
-or the Android app — not in the browser.
+Hosting). The home `/` is a **Makepad 2 wasm page** (`sites/ghalbol/src/`,
+package `ghalbol-site`): marketing, the messenger, platforms, names. Beside it,
+plain HTML pages: **Linux desktop download**, **invite handoff** for
+`/connect/…` links, account, legal text and the 404 page. Chat runs in the
+desktop app (`ghalbol_app`) or the Android app — not in the browser.
 
 ## Languages + countries (hard rule)
 
 Same Gotigin product floor: every Ghal Bol **app and website** supports the
 full language catalogue (**115+ languages**) and **199 countries**.
-ghalbol.com is static HTML (no Makepad wasm home). Marketing home, Linux
-download, invite handoff, account, 404, and the shared nav/footer translate
-via `lang-nav.js` (`#l=`) then `site-i18n.js`. Privacy, terms, support,
-data deletion, cancellation, and about **bodies** stay English. See
-`.cursor/rules/languages-countries-floor.mdc`.
+The Makepad home reads the language packs itself (`#l=<code>`, else the stored
+choice); `src/locale.rs` mirrors `i18n/en.tsv` for English. The HTML pages
+(Linux download, invite handoff, account, 404, the shared nav/footer)
+translate via `lang-nav.js` (`#l=`) then `site-i18n.js`. Privacy, terms,
+support, data deletion, cancellation, and about **bodies** stay English
+(marked `lang="en" dir="ltr"`). See `.cursor/rules/languages-countries-floor.mdc`.
 
 | Piece | Where |
 | --- | --- |
-| English source | `sites/ghalbol/i18n/en.tsv` (`key<TAB>english`) |
+| English source | `sites/ghalbol/i18n/en.tsv` (`key<TAB>english`); `src/locale.rs` for the wasm |
 | Packs | `sites/ghalbol/translations/<code>.tsv` — 110 files; Hindi and Urdu are real |
 | Served | `/i18n/<code>.tsv` after `stage-public.sh` (English has no pack) |
 | Scripts | `sites/_shared/chrome/` kept identical to `static/js/lang-nav.js` and `site-i18n.js` |
-| Fonts | `static/fonts/NotoSansDevanagari-Regular.ttf`, `NotoSansArabic-Regular.ttf` (`static/css/site-fonts.css`) |
+| Fonts | Makepad home: `resources/fonts/` (see [Fonts](#fonts)); HTML pages: `static/fonts/NotoSansDevanagari-Regular.ttf`, `NotoSansArabic-Regular.ttf` (`static/css/site-fonts.css`) |
 
-Alias codes have no pack of their own: `pt-BR` reads `pt`, `es-MX` reads `es`, `yue` reads `zh-Hant`, `gom` reads `kok`. Other packs start as the English source until someone translates them. New keys: edit `i18n/en.tsv`, translate `hi.tsv` and `ur.tsv`, then:
+Alias codes have no pack of their own: `pt-BR` reads `pt`, `es-MX` reads `es`, `yue` reads `zh-Hant`, `gom` reads `kok`. Other packs start as the English source until someone translates them. New keys: edit `i18n/en.tsv` (and `src/locale.rs` when the home shows the key), translate `hi.tsv` and `ur.tsv`, then:
 
 ```bash
 ./sites/ghalbol/scripts/scaffold-translations.sh
 ./sites/ghalbol/scripts/check-translations.sh
 ```
+
+A change to the zh, zh-Hant, ja or ko pack also needs
+`./sites/ghalbol/scripts/site-cjk-font.sh` (see [Fonts](#fonts)).
 
 ### Verify locally (no Hosting upload)
 
@@ -40,47 +46,168 @@ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8765/i18n/ur.tsv   # 2
 ```
 
 Open `http://127.0.0.1:8765/#l=hi` and `http://127.0.0.1:8765/account#l=ur`.
-Hindi must paint in Devanagari and Urdu in Arabic script. `#l=` wins over the
-stored choice. Legal pages (`/privacy`) keep English bodies; the nav can change.
+Hindi must paint in Devanagari and Urdu in Arabic script, right to left.
+`#l=` wins over the stored choice. Legal pages (`/privacy`) keep English
+bodies; the nav can change.
 
 Layout follows Kumkaj/Wadhu: everything lives under **`sites/ghalbol/`**
-(package `ghalbol-website`). See [`sites/README.md`](../sites/README.md) and
+(package `ghalbol-site`). See [`sites/README.md`](../sites/README.md) and
 [`sites/ghalbol/README.md`](../sites/ghalbol/README.md).
 
 ## Architecture
 
 | Piece | Location |
 |-------|----------|
-| Pages | `sites/ghalbol/static/index.html` — brand landing + SPA routes (`/connect`, `/privacy`, `/download/linux`) |
-| Media | `sites/ghalbol/static/media/` — app icon + feature graphic (from `apps/ghalbol/resources` / `docs/assets`) |
-| Firebase JS | `sites/ghalbol/client/firebase-init.js` → `static/js/firebase-init.js` (esbuild) |
+| Home `/` | `sites/ghalbol/src/` (`main.rs`, `ui.rs`, `locale.rs`) → Makepad wasm, built single-threaded (`cargo makepad wasm --no-threads --strip build -p ghalbol-site --release`) |
+| Start-up screen | `sites/ghalbol/shell/` (`boot.html`, `boot.css`, `boot.js`, `logo.webp`, `mobile-viewport-guard.js`), put into the wasm `index.html` by `scripts/patch-web-shell.sh` |
+| HTML pages | `sites/ghalbol/static/` (`privacy/`, `terms/`, `support/`, `data-deletion/`, `cancellation/`, `about/`, `account/`, `connect/`, `download/linux/`, `404.html`), laid over the wasm package by `scripts/overlay-legal-onto-pkg.sh`. `static/index.html` must not exist (the home is the wasm) |
+| Media | `sites/ghalbol/static/media/` — app icon, feature graphic, `link-preview.jpg` (from `apps/ghalbol/resources` / `docs/assets`) |
+| Firebase JS | `sites/ghalbol/client/` → `static/js/firebase-init.js`, `account.js` (esbuild). The HTML pages load Analytics; the Makepad home does not |
 | Hosting config | `sites/ghalbol/firebase.json` → staged `public/` |
 | Project | `sites/ghalbol/.firebaserc` → **`ghalbol`** |
 | Android App Links | `sites/ghalbol/static/.well-known/assetlinks.json` |
 | Linux bundle | `sites/ghalbol/static/downloads/ghalbol-linux-x64.tar.gz` before deploy |
 | Crawl | `sites/ghalbol/static/robots.txt`, `sitemap.xml` (home, download/linux, legal pages) |
-| JSON-LD | `WebSite` + `SoftwareApplication` in `static/index.html` |
-| Safe headers | `firebase.json`: nosniff, referrer, permissions, frame, CSP (static HTML + Analytics) |
+| JSON-LD | `SoftwareApplication` in the home `<head>` (added by `overlay-legal-onto-pkg.sh`) |
+| Makepad fixes | `sites/ghalbol/patches/makepad/` — see [Makepad patches](#makepad-patches-and-what-they-change-in-the-app) |
 
-Home page structure mirrors Kumkaj/Wadhu brand sites (topbar + hero + product bands + platforms + footer), as static HTML with the Ghal Bol palette from [MAKEPAD_UI.md](MAKEPAD_UI.md) § Palette — not an empty download stub.
+Home page structure mirrors Kumkaj/Wadhu brand sites (topbar + hero + product
+bands + platforms + footer) with the Ghal Bol palette from
+[MAKEPAD_UI.md](MAKEPAD_UI.md) § Palette.
 
-Staging copies `static/` → `public/` and injects a cache-busted Analytics
-script. Firebase serves real files first (tarball, `assetlinks.json`); only the client
-routes `/connect`, `/connect/…` and `/download/…` rewrite to `index.html`. Any other
-unknown path gets `404.html` with a real 404 status (until 2026-11-22 it answered
-with the home page, a soft 404 that search engines index as a duplicate).
+### Staging (`scripts/stage-public.sh`)
+
+1. esbuild bundles `client/` into `static/js/`.
+2. `cargo makepad wasm --no-threads --strip build -p ghalbol-site --release`
+   through `scripts/makepad-tools.sh`, which first applies the Makepad
+   patches. Single-threaded: the threaded build panics on 1f60033 and needs
+   COOP/COEP headers, which would break popup sign-in and reCAPTCHA on
+   `/account`.
+3. `public/` = the wasm package + the start-up screen + `static/`. The
+   `makepad_widgets` font tree cargo-makepad copies (~48 MB: LXGW WenKai,
+   colour emoji, icon fonts) is dropped: the page never loads it. Packs, nav
+   scripts and CSS are copied; the build id goes into `<meta name="ghalbol-build">`,
+   `?v=` on the wasm, `web_gl.js` and the pages' scripts, and `build-id.txt`.
+   `link-preview.jpg` gets a `?v=<hash>` in every page's preview tags.
+4. `check-translations.sh`; exactly 110 packs; `assetlinks.json` present.
+
+Firebase serves real files first (tarball, `assetlinks.json`). Rewrites:
+`/connect` and `/connect/**` → `/connect/index.html`, `/download/linux` →
+`/download/linux/index.html`, each legal page and `/account` → its
+`index.html`, `/favicon.ico` → `/favicon.png`. Any other unknown path gets
+`404.html` with a real 404 status (until 2026-11-22 it answered with the home
+page, a soft 404 that search engines index as a duplicate).
 
 **Do not** add `**/.*` to Hosting `ignore` — that would drop `.well-known/` and
 break App Links verification.
+
+### Headers (`firebase.json`)
+
+Every response: `X-Content-Type-Options: nosniff`, `Referrer-Policy:
+strict-origin-when-cross-origin`, `Permissions-Policy: camera=(),
+microphone=(), geolocation=()`, `X-Frame-Options: SAMEORIGIN`.
+
+**Content-Security-Policy**, two policies:
+
+| Path | Policy | Why |
+|------|--------|-----|
+| `/` (Makepad home) | `default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'` | `'wasm-unsafe-eval'` compiles the wasm; `'unsafe-eval'` is `wasm_bridge.js` (it builds its message readers with `new Function`); `'unsafe-inline'` is the inlined start-up screen and Makepad's module loader. Everything the home fetches (wasm, fonts, packs, pictures) is same-origin |
+| Every other path except Firebase's own `/__/…` (regex `^/(?:[^_]\|_[^_]).*$`) | `'self'` plus Google Analytics, Firebase Auth (`apis.google.com`, `*.firebaseapp.com` frames), reCAPTCHA (`www.google.com/recaptcha/`, `www.gstatic.com/recaptcha/`, `recaptcha.google.com` frames), Google Fonts, Firebase / Google APIs for `connect-src` | Analytics on the HTML pages, sign-in on `/account` |
+
+**Caching:**
+
+| What | Cache-Control |
+|------|---------------|
+| `/`, `*.html`, `/account`, `/connect/**`, `/download/**` | `public, max-age=0, must-revalidate` |
+| `*.wasm` (hashed name + `?v=<build id>`) | `public, max-age=31536000, immutable` |
+| `/makepad_platform/**`, `/makepad_wasm_bridge/**`, `/makepad_widgets/**`, `/ghalbol_site/**` (Makepad JS, site fonts and pictures) | `public, max-age=0, must-revalidate` |
+| `/i18n/**`, `/js/**`, `/css/**` | `public, max-age=0, must-revalidate` |
+| Legal pages, `/downloads/**`, `/.well-known/assetlinks.json` | `public, max-age=300, must-revalidate` |
+| `/robots.txt`, `/sitemap.xml` | `public, max-age=3600, must-revalidate` |
+
+### Start-up screen
+
+`shell/` shows real download progress (the wasm's size is written into the
+page at build time), follows the visitor's language (`boot_*` rows in the
+packs), and turns into a Reload / help state on any failed start. Makepad's
+crash reports to `/api/crash` and `/$report_error` are answered inside the page
+(Hosting has no such endpoint).
+`./sites/ghalbol/scripts/check-web-mobile-layout.sh` checks that the
+Desktop-site / pinch-zoom guard made it into the staged `public/index.html`.
+
+### Fonts
+
+- **Makepad home:** `sites/ghalbol/resources/fonts/` — IBM Plex Sans
+  (Text, SemiBold), Noto Sans and the Noto faces of each script the packs use
+  (OFL, `OFL-noto.txt`), and `SiteCJK-{SC,TC,JP,KR}.otf`. Every face must be
+  listed in `app_main!` (`font_assets` in `src/main.rs`), or cargo-makepad
+  strips it and its text draws as empty boxes. A language's faces are fetched
+  when that language is picked.
+- **CJK:** `SiteCJK-*.otf` are Noto Sans CJK Regular from the official
+  notofonts/noto-cjk release Sans2.004 (pinned URL, checked against its
+  SHA-256), cut to the characters of the zh / zh-Hant / ja / ko packs by
+  `./sites/ghalbol/scripts/site-cjk-font.sh`. Fonts are never copied from the
+  machine's own font folders. Rerun the script whenever one of those packs
+  changes: a character the face lacks draws as an empty box.
+- **HTML pages:** `static/fonts/NotoSansDevanagari-Regular.ttf` and
+  `NotoSansArabic-Regular.ttf` through `static/css/site-fonts.css`.
+
+## Makepad patches (and what they change in the app)
+
+The site builds from the same cargo git checkout as the app:
+`~/.cargo/git/checkouts/makepad-ec2f134f34cd9f98/1f60033`. Before each wasm
+build, `sites/ghalbol/scripts/makepad-tools.sh` applies, in this order:
+
+1. the workspace web patches (`scripts/apply-makepad-web-patches.sh`, files in
+   `patches/makepad/`): `wasm_no_instant_retained_upload`,
+   `no_duplicate_vulkan_bitflags_cfg_if`, `android_slug_msdf_first_paint`,
+   `wasm_sync_msdf_no_threads`;
+2. every `sites/ghalbol/patches/makepad/*.patch`, in name order. A patch that
+   is already in the checkout is skipped; one that neither applies nor is
+   already there stops the build.
+
+When the set of site patches changes, the wasm copies of the patched crates
+(`makepad-platform`, `makepad-draw`, `makepad-widgets`, `sdfer`) and the
+nightly host build of the `script_mod!` macro (`makepad-script-derive`, so
+every crate that uses it expands it again) are cleaned,
+because cargo never re-checks a git dependency's sources. For the same reason
+**the app picks a patch up on its next compile of that crate**, not at once: a
+new target directory, `cargo clean -p <crate>`, or a build for a profile or
+target that has not compiled it yet (release packaging, Android, Windows).
+Each patch is written to apply on its own, both to a fresh checkout and to one
+that already has the others (no hunk changes a line another patch changes or
+uses as context; tests go inside a test module, not at its end).
+
+| Site patch | What it fixes on the site | Effect in the app (`apps/ghalbol`) |
+|------------|---------------------------|-------------------------------------|
+| `button_light_page_label_hover` | Nav chips on the light home set `draw_text.color` to ink but the stock dark theme still mixes hover/focus/down toward light label tokens, so a pointer over Messenger (or focus on the first chip) washed the label to white on `PanelBg` | Resting label ink is kept through focus, hover and down (disabled still uses `color_disabled`); dark-theme apps that rely on light label mixes on hover are unchanged because their resting `color` already matches those tokens |
+| `wasm_draw_vars_no_tail_padding` | `DrawVars` ended in 4 bytes of padding on wasm32, so every shader read its instances one float early (text drew as coloured bars) | No visible change: the field moves on every target (native text drew correctly before), and a compile-time check now asserts the layout the shaders rely on |
+| `rtl_paragraph_direction` | Arabic, Urdu, Persian and Hebrew copy laid out right to left (a paragraph that starts with U+200F or U+061C) | Text that starts with RIGHT-TO-LEFT MARK or ARABIC LETTER MARK is now laid out right to left (Latin words and numbers keep their place in the sentence); text without the mark is unchanged |
+| `line_break_script_punctuation` | A sentence's last mark wrapped onto a row of its own | Wrapping: Arabic / Urdu comma, semicolon, question mark and full stop, the Devanagari dandas and CJK / full-width closing punctuation no longer start a row |
+| `line_break_cjk_opening_brackets` | `（` ended a row and left the text it opens on the next (zh home, 390 px) | Wrapping: the CJK / full-width opening brackets and quotes `〈《「『【（` no longer end a row |
+| `line_break_complex_runs_whole` | Thai split inside words (`ไม่มีเบอ` / `ร์โทร`): word bounds broke between every two grapheme clusters, ignoring the pack's zero-width spaces | Wrapping: a run of Thai, Lao, Khmer or Burmese stays whole between spaces and zero-width spaces, like a word; a zero-width space stays at the end of its row. A run wider than a whole row still breaks between grapheme clusters. Thai typed without spaces therefore wraps a whole phrase at a time |
+| `rtl_row_hanging_space` | A full right-to-left row kept its trailing space on the right, so it started one space short of the right margin and could clip on the left | Right-to-left paragraphs (from `rtl_paragraph_direction`): the space that ends a wrapped row sits on its left; a Latin-only row in such a paragraph also goes through the bidi pass. No change to left-to-right text |
+| `sdf_hairline_glyph_no_box` | A glyph made only of hairlines (`。` at some sizes) drew as a grey box once its distance field came out flat | Same fix in every SDF glyph — the app rasterizes small text as SDF, so CJK full stops and other thin marks in chats no longer risk a grey box. Other glyphs are unchanged |
+| `text_atlas_pressure` | When one frame's glyphs did not fit the 2048² atlas even after a reset, every frame reset it again and text drew garbled (CJK at a high pixel ratio) | Only when the glyph atlas is full: an optional MSDF upgrade that does not fit is declined (the glyph stays SDF until the next reset) instead of resetting the atlas; if the atlas overflows twice in a row, outline glyphs are rasterized at 75 % size from then on (75 % again on each further overflow, down to 25 %), so text gets slightly softer instead of garbled, and `text atlas full after a reset` is logged |
+| `text_flow_paragraph_align` | Right-aligned right-to-left prose in `TextFlow` | None: the new `paragraph_align_x` defaults to left |
+| `wasm_no_threads_sdf_outlines` | Each page load logged `Cx::spawn_worker is unsupported on wasm without atomics`; MSDF upgrades ran on the UI thread and took an atlas slot on all four planes next to the SDF already drawn | None: only a wasm build without atomics. There, outlines are SDF only and no MSDF worker is requested |
+| `web_font_pending_not_missing` | A font still downloading was reported as "not packaged" | None: native fonts are never pending |
+| `web_manifest_dir_no_host_path` | The wasm carried the build machine's folders — ghalbol-site and the makepad-platform, -draw and -widgets checkout folders under `$HOME/.cargo/git/checkouts` (the OS user name) — and every visitor's console printed one (`crate_resource_unmapped … abs_path=/home/…`). A wasm32 build now records `/makepad/<dir in the checkout>` or `/workspace/sites/ghalbol` (`script_mod!`, `desktop_style.rs`); the loader only matches resource paths against these, so every resource URL is unchanged, and that log line drops `abs_path` | None: every native target still records the real crate folder (`env!("CARGO_MANIFEST_DIR")`, the same value as before), which the app reads its `self:` resources from; the log line is wasm-only code |
+
+Checked and **not** ported from Kumkaj (rev 915ce7c):
+`web_to_wasm_block_skip` — 1f60033 already contains the upstream fix
+(12d223737 is an ancestor; `to_wasm.rs` reads each block's absolute end). Tab
+hide/show, blur/focus and external links on the home run without a panic.
 
 ## Routes
 
 | URL | Page |
 |-----|------|
-| `/` | Home — Play Store + **Download for Linux** |
+| `/` | Home (Makepad) — Play Store + **Download for Linux** |
 | `/download/linux` | Linux instructions + link to the tarball |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file (when present under `static/downloads/`) |
 | `/connect/<public-key-hex>` | Invite handoff — `ghalbol://connect/…`, copy web / app link |
+| `/account` | Account (Firebase Auth) |
 | `/privacy` | Privacy policy (keep in sync with [PRIVACY_POLICY.md](PRIVACY_POLICY.md)) |
 | `/terms` | Terms ([legal/TERMS.md](legal/TERMS.md)) |
 | `/support` | Support URL for Play and Microsoft Store |
@@ -97,19 +224,41 @@ characters.
 ## Local preview (preferred before deploy)
 
 ```bash
-./sites/ghalbol/scripts/preview-web.sh
+./sites/ghalbol/scripts/preview-web.sh            # stage-public.sh, then serve
+PORT=8090 ./sites/ghalbol/scripts/preview-web.sh --no-build   # serve the last stage
 ```
 
-Serves the staged `public/` tree on **http://127.0.0.1:8080/** with the same
-SPA fallback Hosting uses (`/connect/…` → `index.html`).
+Serves the staged `public/` tree on **http://127.0.0.1:8080/** (or `PORT`)
+with the same rewrites Hosting uses (`/connect/…` → `/connect/index.html`).
+It stops whatever already listens on that port, so give it a free one.
 
 | Page | Example URL |
 |------|-------------|
-| Home | `http://127.0.0.1:8080/` |
+| Home | `http://127.0.0.1:8080/` (`#l=ar`, `#l=zh`, … for a language) |
 | Linux download | `http://127.0.0.1:8080/download/linux` |
 | Invite | `http://127.0.0.1:8080/connect/<hex>?alias=Name` |
 
-`./sites/ghalbol/scripts/preview-web.sh --no-build` re-serves the last stage.
+**Dev loop:** `./sites/ghalbol/scripts/run-web.sh` builds the debug wasm
+(`--no-threads`, same patches), lays the HTML pages over it and serves it on
+**http://127.0.0.1:8030/** (or `PORT`), accepting Makepad's `POST /api/crash`.
+It too stops whatever listens on its port.
+
+## Checks before a deploy
+
+```bash
+./sites/ghalbol/scripts/stage-public.sh             # must end without warnings
+./sites/ghalbol/scripts/check-translations.sh
+./sites/ghalbol/scripts/check-web-mobile-layout.sh  # after staging
+cargo build -p ghalbol-site
+cargo check -p ghalbol_app                          # the app still builds on the patched checkout
+```
+
+After a change to `sites/ghalbol/patches/makepad/`, check the app against the
+patched sources in a fresh target directory (the shared one keeps its old
+Makepad build): `CARGO_TARGET_DIR=<empty dir> RUSTFLAGS="-D warnings" cargo
+check -p ghalbol_app`. Look at the home in a real browser at 390 and 1280 px
+in a left-to-right, a right-to-left (ar, ur, fa), a CJK (zh, zh-Hant, ja; also
+at a device pixel ratio of 1.5 and 3) and a Thai pack.
 
 ## Linux desktop bundle
 
@@ -150,16 +299,17 @@ cd sites/ghalbol && npm install
 
 | Item | Action |
 |------|--------|
-| Local preview | `./sites/ghalbol/scripts/preview-web.sh` looks right |
+| Local preview | `./sites/ghalbol/scripts/preview-web.sh` looks right; [checks](#checks-before-a-deploy) pass |
 | `assetlinks.json` | Play app-signing SHA-256 in `sites/ghalbol/static/.well-known/assetlinks.json` |
 | Linux tarball | Present under `static/downloads/` if the download button should work |
-| Verify live | `/`, `/download/linux`, `/privacy`, `/terms`, `/support`, `/data-deletion`, `/cancellation`, `/about`, `/robots.txt`, `/sitemap.xml`, the tarball URL, `/.well-known/assetlinks.json` |
+| Verify live | `/build-id.txt`, `/`, `/download/linux`, `/privacy`, `/terms`, `/support`, `/data-deletion`, `/cancellation`, `/about`, `/robots.txt`, `/sitemap.xml`, the tarball URL, `/.well-known/assetlinks.json` |
 
 ## Analytics
 
-The **website** loads Firebase Analytics (Measurement ID in
-`client/firebase-init.js`). The **core app** does not ship advertising or
-third-party analytics SDKs — see [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
+The **website's HTML pages** load Firebase Analytics (Measurement ID in
+`client/firebase-init.js`); the Makepad home's CSP allows no third-party
+connections. The **core app** does not ship advertising or third-party
+analytics SDKs — see [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
 
 ## Invite link behaviour
 

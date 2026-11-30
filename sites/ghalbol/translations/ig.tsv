@@ -113,5 +113,16 @@ acct_verify_sent	E zigara ozi-e nkwenye — lelee igbe ozi gị
 notfound_title	Ahụghị ibe — Ghal Bol
 notfound_h1	Ahụghị ibe
 notfound_body	Ọ nweghị ihe n'adreesị a. Njikọ ịkpọ dị ka ghalbol.com/connect/… — lelee na e deturu ya n'uju.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Anyị enweghị ike iru ọrụ ịbanye. Lelee njikọ ịntanetị gị, wee mee ka ibe a dị ọhụrụ.
 acct_sms_expired	Oge SMS agwụla — rịọ koodu ọhụrụ.
+lang_search_placeholder	Chọọ n’ime asụsụ {n}…
+lang_search_label	Chọọ asụsụ
+lang_no_match	Ọ dịghị ihe dabara
+boot_loading	Na-ebu…
+boot_loading_pct	Na-ebu {n}%
+boot_starting	Na-amalite…
+boot_slow	Njikọ dị nwayọọ nwere ike iwe obere oge karịa.
+boot_failed	Enweghị ike ibu ibe a. Lelee njikọ ịntanetị gị.
+boot_failed_start	Ibe a enweghị ike ịmalite. Nwaa ime ka ọ dị ọhụrụ kpamkpam.
+boot_no_webgl	Ibe a chọrọ WebGL, nke a gbanyụrụ na ihe nchọgharị a.
+boot_reload	Buo ọzọ

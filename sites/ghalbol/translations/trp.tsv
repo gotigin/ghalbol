@@ -113,5 +113,16 @@ acct_verify_sent	নিশ্চিত ইমেইল পাঠাইসে —
 notfound_title	পাতা মিলে নংগা — Ghal Bol
 notfound_h1	পাতা মিলে নংগা
 notfound_body	ই ঠিকানাও কিছু নংগা. আমন্ত্রণ লিঙ্ক ghalbol.com/connect/… লেখা দেখায় — পুরো কপি হইসে নুং.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	সাইন-ইন সেবা বাই যোগাযোগ খাইনাই মানয়া। নৗনি ইন্টারনেট নাইউই পাতা কৗতাল খাইদি।
 acct_sms_expired	এসএমএস সেশন শেষ অ'ল — নতুন কোড চাওয়া।
+lang_search_placeholder	{n} কক নাইসিদি…
+lang_search_label	কক নাইসিদি
+lang_no_match	কক মানয়াখা
+boot_loading	লোড অংতংও…
+boot_loading_pct	লোড অংতংও {n}%
+boot_starting	চেংতংও…
+boot_slow	কানেকশন ধীরে তংখে কিসা বেশি সময় নাংনাই মানও।
+boot_failed	অ পাতা লোড খাইনাই মানয়াখা। কানেকশন নাইদি।
+boot_failed_start	অ পাতা চেংনাই মানয়াখা। পাতা পুরা কৗতাল খাইদি।
+boot_no_webgl	অ পাতা নি বাগৱি WebGL নাংও, অ ব্রাউজারও বো বন্ধ খাইজাক।
+boot_reload	ফিন লোড খাইদি

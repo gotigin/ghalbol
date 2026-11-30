@@ -113,5 +113,16 @@ acct_verify_sent	Bevestigings-e-pos gestuur — kyk in jou inkassie
 notfound_title	Bladsy nie gevind nie — Ghal Bol
 notfound_h1	Bladsy nie gevind nie
 notfound_body	Daar is niks by hierdie adres nie. ’n Uitnodigingskakel lyk soos ghalbol.com/connect/… — maak seker dit is volledig gekopieer.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Kon nie die aanmelddienste bereik nie. Gaan jou internetverbinding na en herlaai die bladsy.
 acct_sms_expired	SMS-sessie het verval — vra 'n nuwe kode aan.
+lang_search_placeholder	Deursoek {n} tale…
+lang_search_label	Soek tale
+lang_no_match	Niks pas nie
+boot_loading	Laai tans…
+boot_loading_pct	Laai tans {n}%
+boot_starting	Begin tans…
+boot_slow	’n Stadige verbinding kan ’n bietjie langer neem.
+boot_failed	Hierdie bladsy kon nie gelaai word nie. Gaan die verbinding na.
+boot_failed_start	Hierdie bladsy kon nie begin nie. Probeer ’n harde herlaai.
+boot_no_webgl	Hierdie bladsy het WebGL nodig, maar dit is in hierdie blaaier afgeskakel.
+boot_reload	Herlaai

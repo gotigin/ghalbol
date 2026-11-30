@@ -113,5 +113,16 @@ acct_verify_sent	Email-i i verifikimit u dërgua — kontrollo kutinë postare
 notfound_title	Faqja nuk u gjet — Ghal Bol
 notfound_h1	Faqja nuk u gjet
 notfound_body	Nuk ka asgjë në këtë adresë. Një lidhje ftese duket si ghalbol.com/connect/… — kontrolloni që është kopjuar e plotë.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Nuk u arrit lidhja me shërbimet e hyrjes. Kontrollo lidhjen me internetin dhe rifresko faqen.
 acct_sms_expired	Sesioni SMS ka skaduar — kërkoni një kod të ri.
+lang_search_placeholder	Kërko në {n} gjuhë…
+lang_search_label	Kërkimi i gjuhëve
+lang_no_match	Asnjë gjuhë nuk përputhet
+boot_loading	Po ngarkohet…
+boot_loading_pct	Po ngarkohet {n}%
+boot_starting	Po niset…
+boot_slow	Me një lidhje të ngadaltë mund të zgjasë pak më shumë.
+boot_failed	Kjo faqe nuk mund të ngarkohej. Kontrollo lidhjen.
+boot_failed_start	Kjo faqe nuk mund të nisej. Provo një rifreskim të plotë të faqes.
+boot_no_webgl	Kjo faqe ka nevojë për WebGL, i cili është i çaktivizuar në këtë shfletues.
+boot_reload	Ringarko

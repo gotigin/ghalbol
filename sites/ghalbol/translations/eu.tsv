@@ -113,5 +113,16 @@ acct_verify_sent	Egiaztapen-mezua bidali da — begiratu sarrera-ontzia
 notfound_title	Orria ez da aurkitu — Ghal Bol
 notfound_h1	Orria ez da aurkitu
 notfound_body	Ez dago ezer helbide honetan. Gonbidapen-esteka batek itxura hau du: ghalbol.com/connect/… — egiaztatu osorik kopiatu dela.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Ezin izan da saioa hasteko zerbitzuekin konektatu. Egiaztatu Interneteko konexioa eta freskatu orria.
 acct_sms_expired	SMS saioa iraungi da — eskatu kode berri bat.
+lang_search_placeholder	Bilatu {n} hizkuntzen artean…
+lang_search_label	Bilatu hizkuntzak
+lang_no_match	Ez dago bat datorrenik
+boot_loading	Kargatzen…
+boot_loading_pct	Kargatzen: %{n}
+boot_starting	Abiarazten…
+boot_slow	Konexio motel batekin pixka bat gehiago tarda dezake.
+boot_failed	Ezin izan da orri hau kargatu. Egiaztatu konexioa.
+boot_failed_start	Ezin izan da orri hau abiarazi. Saiatu berriro kargatzea behartzen.
+boot_no_webgl	Orri honek WebGL behar du, baina nabigatzaile honek desaktibatuta dauka.
+boot_reload	Kargatu berriro

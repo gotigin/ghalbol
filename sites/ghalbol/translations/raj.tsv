@@ -113,5 +113,16 @@ acct_verify_sent	सत्यापन ईमेल भेज दियो — �
 notfound_title	पानो कोनी मिल्यो — Ghal Bol
 notfound_h1	पानो कोनी मिल्यो
 notfound_body	इण पते पर किण भी कोनी. न्योतो लिंक ghalbol.com/connect/… ज्यूं दिखै है — पूरा कॉपी होयो है कि देखो.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	साइन-इन सेवा सूं संपर्क नीं हो सक्यो। थांरो इंटरनेट जांचो अर पानो ताजो करो।
 acct_sms_expired	एसएमएस सत्र खतम हो ग्यो — नयो कोड मंगावो।
+lang_search_placeholder	{n} भाषावां में खोजो…
+lang_search_label	भाषावां खोजो
+lang_no_match	कीं कोनी मिल्यो
+boot_loading	लोड हो रियो छै…
+boot_loading_pct	लोड हो रियो छै {n}%
+boot_starting	सरू हो रियो छै…
+boot_slow	धीमै कनेक्सन में थोड़ो बेसी बगत लाग सकै छै।
+boot_failed	ओ पानो लोड नीं हो सक्यो। कनेक्सन जांचो।
+boot_failed_start	ओ पानो सरू नीं हो सक्यो। पानो पूरो ताजो कर नै देखो।
+boot_no_webgl	इण पानै नै WebGL चाइजै, जको इण ब्राउजर में बंद छै।
+boot_reload	फेरूं लोड करो

@@ -1,0 +1,108 @@
+--- a/libs/sdfer/src/esdt.rs
++++ b/libs/sdfer/src/esdt.rs
+@@ -285,6 +285,8 @@
+             buf2d.resize(np, 0.0);
+         }
+ 
++        // Whether any pixel is fully covered. See "Exterior creases" below.
++        let mut any_solid_inside = false;
+         for y in 0..glyph.height() {
+             for x in 0..glyph.width() {
+                 let a = &mut glyph[(x, y)];
+@@ -297,6 +299,7 @@
+                 if *a >= Unorm8::from_bits(254) {
+                     // Fix for bad rasterizer rounding
+                     *a = Unorm8::MAX;
++                    any_solid_inside = true;
+ 
+                     outer.at(x + pad, y + pad).set(false);
+                     inner.at(x + pad, y + pad).set(true);
+@@ -358,7 +361,14 @@
+                         inner.at(x as usize + pad, y as usize + pad).set(true);
+                         continue;
+                     }
+-                    if max < 1.0 {
++                    // Only while some pixel is fully covered: a glyph made of
++                    // hairlines (a thin ring such as U+3002 at some sizes) has
++                    // no such pixel, so every gray pixel was an "exterior
++                    // crease", no outer seed was left, both distances came out
++                    // 0 everywhere and the glyph drew as a uniformly
++                    // half-covered box. Without a solid pixel, its gray pixels
++                    // are the boundary.
++                    if max < 1.0 && any_solid_inside {
+                         // Exterior creases
+                         outer.at(x as usize + pad, y as usize + pad).set(true);
+                         continue;
+@@ -366,9 +376,20 @@
+ 
+                     let mut dx = rr - ll;
+                     let mut dy = bb - tt;
+-                    let dl = 1.0 / (dx.powi(2) + dy.powi(2)).sqrt();
+-                    dx *= dl;
+-                    dy *= dl;
++                    // A gray pixel whose neighbourhood is symmetric left to
++                    // right and top to bottom has no gradient. `1 / 0` would
++                    // make both offsets NaN, the NaN would spread through both
++                    // distance passes and read as distance 0 everywhere: the
++                    // same half-covered box as above. With no direction to go
++                    // on, keep the boundary at the pixel centre (zero offset).
++                    let len = (dx.powi(2) + dy.powi(2)).sqrt();
++                    if len > 0.0 && len.is_finite() {
++                        dx /= len;
++                        dy /= len;
++                    } else {
++                        dx = 0.0;
++                        dy = 0.0;
++                    }
+ 
+                     xo[j] = -dc * dx;
+                     yo[j] = -dc * dy;
+@@ -738,3 +759,48 @@
+         }
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    /// U+3002 (ideographic full stop) from a CJK face at 32.68 px/em: a ring
++    /// one or two pixels thick with no fully covered pixel. Every texel of
++    /// its SDF used to come out as the edge value (a gray box on screen).
++    #[test]
++    fn a_hairline_ring_without_solid_pixels_keeps_its_distances() {
++        #[rustfmt::skip]
++        let coverage: [u8; 100] = [
++            0, 0, 56, 170, 222, 219, 168, 52, 0, 0,
++            0, 117, 251, 249, 202, 205, 250, 250, 111, 0,
++            59, 252, 205, 35, 0, 0, 38, 208, 251, 53,
++            176, 247, 33, 0, 0, 0, 0, 37, 249, 169,
++            228, 196, 0, 0, 0, 0, 0, 0, 204, 220,
++            229, 195, 0, 0, 0, 0, 0, 0, 203, 221,
++            177, 246, 29, 0, 0, 0, 0, 34, 249, 170,
++            62, 253, 199, 29, 0, 0, 32, 203, 251, 56,
++            0, 123, 253, 245, 194, 196, 246, 252, 117, 0,
++            0, 0, 62, 178, 230, 227, 176, 58, 0, 0,
++        ];
++        let mut glyph = Image2d::from_storage(
++            10,
++            10,
++            coverage.iter().map(|&a| Unorm8::from_bits(a)).collect::<Vec<_>>(),
++        );
++        let params = Params {
++            pad: 4,
++            radius: 8.0,
++            cutoff: 0.25,
++            ..Params::default()
++        };
++        let (sdf, _) = glyph_to_sdf(&mut glyph, params, None);
++        let edge = Unorm8::encode(1.0 - params.cutoff).to_bits();
++        // Far outside (a padding corner) is well below the edge value, and the
++        // ring's own pixels are not.
++        assert!(sdf[(0, 0)].to_bits() < edge / 2, "corner {}", sdf[(0, 0)].to_bits());
++        assert!(sdf[(4 + 4, 4 + 1)].to_bits() >= edge - 8);
++        // ...and the field is not one flat value.
++        let first = sdf[(0, 0)];
++        assert!((0..sdf.height()).any(|y| (0..sdf.width()).any(|x| sdf[(x, y)] != first)));
++    }
++}

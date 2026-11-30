@@ -113,5 +113,16 @@ acct_verify_sent	د تایید برېښنالیک ولېږل شو — خپل ا�
 notfound_title	پاڼه ونه موندل شوه — Ghal Bol
 notfound_h1	پاڼه ونه موندل شوه
 notfound_body	په دې پته کې څه نشته. د بلنې لینک د ghalbol.com/connect/… په څېر ښکاري — وګورئ چې بشپړ کاپي شوی و.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	د ننوتلو خدمتونو ته لاسرسی ونه شو. خپل انټرنېټ وګورئ او پاڼه تازه کړئ.
 acct_sms_expired	د SMS ناسته پای ته ورسیده — نوی کوډ وغواړئ.
+lang_search_placeholder	په {n} ژبو کې ولټوئ…
+lang_search_label	ژبې ولټوئ
+lang_no_match	هېڅ ژبه سمون نه خوري
+boot_loading	بارېږي…
+boot_loading_pct	بارېږي {n}%
+boot_starting	پیلېږي…
+boot_slow	په ورو اتصال کې ښايي لږ ډېر وخت ونیسي.
+boot_failed	دا پاڼه بار نه شوه. خپل انټرنېټ اتصال وګورئ.
+boot_failed_start	دا پاڼه پیل نه شوه. پاڼه په بشپړه توګه تازه کړئ.
+boot_no_webgl	دې پاڼې ته WebGL اړین دی، چې په دې براوزر کې بند شوی دی.
+boot_reload	بیا بار کړئ

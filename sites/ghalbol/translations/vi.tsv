@@ -113,5 +113,16 @@ acct_verify_sent	Email xác minh đã gửi — hãy kiểm tra hộp thư
 notfound_title	Không thấy trang — Ghal Bol
 notfound_h1	Không thấy trang
 notfound_body	Địa chỉ này không có gì. Liên kết mời trông như thế này: ghalbol.com/connect/… — kiểm tra đã sao chép đủ.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Không thể kết nối tới dịch vụ đăng nhập. Vui lòng kiểm tra kết nối mạng rồi tải lại trang.
 acct_sms_expired	Phiên SMS đã hết hạn — hãy yêu cầu mã mới.
+lang_search_placeholder	Tìm trong {n} ngôn ngữ…
+lang_search_label	Tìm ngôn ngữ
+lang_no_match	Không có kết quả khớp
+boot_loading	Đang tải…
+boot_loading_pct	Đang tải {n}%
+boot_starting	Đang khởi động…
+boot_slow	Kết nối chậm có thể mất thêm chút thời gian.
+boot_failed	Không thể tải trang này. Vui lòng kiểm tra kết nối.
+boot_failed_start	Không thể khởi động trang này. Vui lòng thử tải lại trang mà không dùng bộ nhớ đệm.
+boot_no_webgl	Trang này cần WebGL, nhưng trình duyệt này đã tắt tính năng đó.
+boot_reload	Tải lại

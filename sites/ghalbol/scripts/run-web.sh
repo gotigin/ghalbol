@@ -46,9 +46,10 @@ free_port() {
 }
 
 cd "$ROOT"
-# Makepad 1f60033 needs atomics/threads for image decode + glyph workers.
-# Local server sends COOP/COEP below so SharedArrayBuffer is available.
-cargo_makepad wasm build -p ghalbol-site "$@"
+# Single-threaded, like stage-public.sh and the deployed site: the threaded
+# build panics on 1f60033 ("time not implemented on this platform") and needs
+# COOP/COEP, which would break popup sign-in on /account.
+cargo_makepad wasm --no-threads build -p ghalbol-site "$@"
 
 if [[ ! -f "$PKG/index.html" ]]; then
   echo "error: missing $PKG/index.html" >&2
@@ -67,8 +68,7 @@ free_port "$PORT"
 echo "Serving $PKG at http://127.0.0.1:${PORT}/ (Ctrl+C to stop)"
 echo "    One tree: / = Makepad SPA; /privacy /connect /download/linux = HTML"
 echo "    POST /api/crash accepted (Makepad crash reporter)"
-echo "    COOP/COEP on (threaded wasm / SharedArrayBuffer)"
 DIR="$PKG"
 exec cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$DIR" --bind 127.0.0.1 --port "$PORT" \
-  --isolate --accept-post /api/crash --rewrite /connect=/connect/index.html \
+  --accept-post /api/crash --rewrite /connect=/connect/index.html \
   --rewrite /download/linux=/download/linux/index.html --not-found /json/version --fallback /index.html

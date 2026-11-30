@@ -113,5 +113,16 @@ acct_verify_sent	सत्यापन ईमेल भेज देल गे�
 notfound_title	पृष्ठ नइ भेटल — Ghal Bol
 notfound_h1	पृष्ठ नइ भेटल
 notfound_body	एहि पता पर किछु नइ हई. निमंत्रण लिंक ghalbol.com/connect/… जइसन बुझाइ हई — पूरा कॉपी होल हई कि देखऽ.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	साइन-इन सेवा से संपर्क न हो सकल। अपन इंटरनेट संपर्क जांचऽ आउ पन्ना ताजा करऽ।
 acct_sms_expired	एसएमएस सत्र खतम हो गेल — नया कोड मांगू।
+lang_search_placeholder	{n} भाषा में खोजऽ…
+lang_search_label	भाषा खोजऽ
+lang_no_match	कुछ नञ् मिलल
+boot_loading	लोड हो रहल हे…
+boot_loading_pct	लोड हो रहल हे {n}%
+boot_starting	सुरू हो रहल हे…
+boot_slow	धीमा संपर्क पर तनी जादे समय लग सकऽ हे।
+boot_failed	ई पन्ना लोड नञ् हो सकल। संपर्क जांचऽ।
+boot_failed_start	ई पन्ना सुरू नञ् हो सकल। पन्ना के पूरा तरह से ताजा करके देखऽ।
+boot_no_webgl	ई पन्ना के WebGL चाही, जे ई ब्राउजर में बंद हे।
+boot_reload	फिन से लोड करऽ

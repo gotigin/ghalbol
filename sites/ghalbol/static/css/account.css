@@ -1,12 +1,16 @@
-/* Account / auth — extends legal palette */
+/* Account / auth — on the light legal.css palette (--surface, --hub, --panel,
+   --ink, --muted, --border, --primary, --navy). This file used to name a dark
+   theme's variables (--lime, --link, --bg) that legal.css never defines, which
+   left the provider buttons near-black on navy and the primary buttons bare. */
 .account-main {
   max-width: 26rem;
   margin: 0 auto;
   padding: 1.5rem 1.25rem 3rem;
 }
 .account-main h1 {
+  font-family: var(--display);
   font-size: 1.75rem;
-  color: var(--lime);
+  color: var(--navy);
   margin: 0 0 0.35rem;
 }
 .account-lede {
@@ -20,8 +24,9 @@
   margin: 0 0 1rem;
 }
 .auth-error {
-  background: #3a1020;
-  color: #ffb4c0;
+  background: #fde8e6;
+  color: #5c1a16;
+  border: 1px solid #f0c4bf;
   padding: 0.65rem 0.85rem;
   border-radius: 0.45rem;
   margin: 0 0 1rem;
@@ -29,14 +34,16 @@
 }
 .auth-card {
   background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 0.55rem;
   padding: 1rem 1.1rem 1.15rem;
   margin: 0 0 1rem;
 }
 .auth-card h2 {
+  font-family: var(--display);
   font-size: 1rem;
   margin: 0 0 0.75rem;
-  color: var(--ink);
+  color: var(--navy);
 }
 .auth-card label {
   display: block;
@@ -50,10 +57,14 @@
   min-height: 44px;
   padding: 0.65rem 0.75rem;
   border-radius: 0.4rem;
-  border: 1px solid #2a2870;
-  background: var(--bg);
+  border: 1px solid var(--border);
+  background: var(--panel);
   color: var(--ink);
   font: inherit;
+}
+.auth-card input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
 }
 .auth-actions {
   display: flex;
@@ -61,7 +72,7 @@
   gap: 0.5rem;
   margin-top: 0.85rem;
 }
-.btn {
+.account-main .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -69,7 +80,7 @@
   box-sizing: border-box;
   padding: 0.55rem 0.9rem;
   border-radius: 0.45rem;
-  border: none;
+  border: 1px solid var(--border);
   font: inherit;
   font-weight: 600;
   font-size: 0.9rem;
@@ -78,32 +89,41 @@
   color: var(--ink);
   background: var(--panel);
 }
-.btn:disabled {
+.account-main .btn:hover {
+  background: var(--hub);
+  color: var(--navy);
+}
+.account-main .btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.account-main .btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
-.btn-primary {
-  background: var(--link);
-  color: var(--bg);
+.account-main .btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
 }
-.btn-ghost {
+.account-main .btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #fff;
+}
+.account-main .btn-ghost {
   background: transparent;
-  border: 1px solid #2a2870;
 }
 .auth-providers {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
-.btn-provider {
+.account-main .btn-provider {
   flex: 1 1 6.5rem;
   min-width: 6.5rem;
   text-align: center;
-  background: #1a1850;
   margin: 0;
-}
-.btn-provider:hover {
-  color: var(--lime);
 }
 .auth-or {
   text-align: center;
@@ -126,5 +146,4 @@
 }
 @media (max-width: 720px) {
   .account-main { padding-left: 1rem; padding-right: 1rem; }
-  .auth-actions { flex-wrap: wrap; }
 }

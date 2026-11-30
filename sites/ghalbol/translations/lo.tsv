@@ -2,7 +2,7 @@
 menu	ເມນູ
 close	ປິດ
 nav_site	ເວັບ
-nav_messenger	ຜູ້​ສົ່ງ​ຂ່າວ
+nav_messenger	ຜູ້ສົ່ງຂ່າວ
 nav_linux	Linux
 privacy	ຄວາມເປັນ​ສ່ວນຕົວ
 nav_play	Play Store
@@ -10,70 +10,70 @@ login	ເຂົ້າສູ່​ລະບົບ
 play	Play
 home	ໜ້າ​ຫຼັກ
 account	ບັນຊີ
-logout	ອອກ​ຈາກ​ລະບົບ
+logout	ອອກຈາກ​ລະບົບ
 terms	ຂໍ້​ກຳນົດ
-support	ສະໜັບ​ສະໜູນ
-data_deletion	ລຶບ​ຂໍ້​ມູນ
+support	ສະໜັບສະໜູນ
+data_deletion	ລຶບ​ຂໍ້ມູນ
 cancellation	ການຍົກ​ເລີກ
-about	ກ່ຽວ​ກັບ
-back_home	ກັບ​ໄປ​ໜ້າ​ຫຼັກ
-anonymous	ບໍ່​ລະບຸ​ຊື່
-home_title	Ghal Bol — ຜູ້​ສົ່ງ​ຂ່າວ​ເຂົ້າ​ລະຫັດ
-hero_title	ສົນ​ທະ​ນາ​ເຂົ້າ​ລະຫັດ​ທີ່​ເປັນ​ຂອງ​ທ່ານ.
-hero_lede	1:1 ຂໍ້​ຄວາມ​ແລະ​ການ​ໂທ​ສຽງ/ວິດີໂອ — ບໍ່​ມີ​ເບີ​ໂທ, ກະ​ແຈ​ແລະ​ສຳ​ເນົາ​ຢູ່​ອຸ​ປະ​ກອນ​ຂອງ​ທ່ານ.
-cta_see	ເບິ່ງ​ຜູ້​ສົ່ງ​ຂ່າວ
+about	ກ່ຽວກັບ
+back_home	ກັບໄປ​ໜ້າ​ຫຼັກ
+anonymous	ບໍ່​ລະບຸຊື່
+home_title	Ghal Bol — ຜູ້ສົ່ງຂ່າວ​ເຂົ້າ​ລະຫັດ
+hero_title	ສົນທະນາ​ເຂົ້າ​ລະຫັດ​ທີ່​ເປັນ​ຂອງ​ທ່ານ.
+hero_lede	1:1 ຂໍ້ຄວາມ​ແລະ​ການ​ໂທ​ສຽງ/ວິ​ດີ​ໂອ — ບໍ່ມີ​ເບີ​ໂທ, ກະແຈ​ແລະ​ສຳເນົາ​ຢູ່​ອຸປະກອນ​ຂອງ​ທ່ານ.
+cta_see	ເບິ່ງ​ຜູ້ສົ່ງຂ່າວ
 cta_play	ເອົາ​ທີ່ Play
-hero_alt	Ghal Bol: ເວ​ລາ​ຈິງ, ສ່ວນ​ຕົວ, ຂໍ້​ຄວາມ​ແລະ​ການ​ໂທ​ຈາກ​ອຸ​ປະ​ກອນ​ຫາ​ອຸ​ປະ​ກອນ
-product_eyebrow	ຜະລິດ​ຕະພັນ
-product_title	ຜູ້​ສົ່ງ​ຂ່າວ Ghal Bol
-product_lead	ຜະລິດ​ຕະພັນ​ທີ່​ອອກ​ພາຍ​ໃຕ້​ແບຣນ Ghal Bol — ຂໍ້​ຄວາມ​ເຂົ້າ​ລະຫັດ​ຈາກ​ອຸ​ປະ​ກອນ​ຫາ​ອຸ​ປະ​ກອນ, ໃບ​ຮັບ​ສົ່ງ​ແລະ​ອ່ານ, ແລະ​ການ​ໂທ​ສຽງ/ວິດີໂອ​ໃນ​ທ້ອງ​ຖິ່ນ​ລະ​ຫວ່າງ​ເພື່ອນ​ອອນ​ລາຍ. ຊື່​ແອັບ​ສາທາລະນະ​ແມ່ນ Ghal Bol (com.ghalbol).
-feat_e2e_title	ສົນ​ທະ​ນາ​ຈາກ​ປາຍ​ຫາ​ປາຍ
-feat_e2e_body	ຂໍ້​ຄວາມ​ຖືກ​ປະ​ທັບ​ຢູ່​ອຸ​ປະ​ກອນ​ຂອງ​ທ່ານ. ກ່ອງ​ສົ່ງ​ເກັບ​ແຕ່​ຕົວ​ອັກ​ສອນ​ລັບ​ທີ່​ມືດ​ຈົນ​ກວ່າ​ຜູ້​ຮັບ​ຮັບ​ຮູ້.
-feat_call_title	ການ​ໂທ​ສຽງ​ແລະ​ວິດີໂອ
-feat_call_body	ການ​ໂທ​ເຊື່ອມ​ຈາກ​ອຸ​ປະ​ກອນ​ຫາ​ອຸ​ປະ​ກອນ​ເທິງ LAN ເມື່ອ​ໄດ້, ບໍ່​ງັ້ນ​ຜ່ານ​ຂົວ​ປະ​ສານ​ເບົາ​ທີ່​ບໍ່​ເຄີຍ​ຖອດ​ລະຫັດ​ມີ​ເດຍ.
-feat_id_title	ຕົວ​ຕົນ​ຂອງ​ອຸ​ປະ​ກອນ
-feat_id_body	ທຸກ​ການ​ຕິດ​ຕັ້ງ​ສ້າງ​ຕົວ​ຕົນ​ລັບ​ໃນ​ທ້ອງ​ຖິ່ນ. ເຊີນ​ດ້ວຍ QR ຫຼື​ລິ້ງ — ບໍ່​ມີ​ເບີ​ໂທ​ຫຼື​ການ​ເຂົ້າ​ສັງ​ຄົມ.
+hero_alt	Ghal Bol: ເວລາ​ຈິງ, ສ່ວນຕົວ, ຂໍ້ຄວາມ​ແລະ​ການ​ໂທ​ຈາກ​ອຸປະກອນ​ຫາ​ອຸປະກອນ
+product_eyebrow	ຜະລິດຕະພັນ
+product_title	ຜູ້ສົ່ງຂ່າວ Ghal Bol
+product_lead	ຜະລິດຕະພັນ​ທີ່​ອອກ​ພາຍ​ໃຕ້​ແບຣນ Ghal Bol — ຂໍ້ຄວາມ​ເຂົ້າ​ລະຫັດ​ຈາກ​ອຸປະກອນ​ຫາ​ອຸປະກອນ, ໃບຮັບ​ສົ່ງ​ແລະ​ອ່ານ, ແລະ​ການ​ໂທ​ສຽງ/ວິ​ດີ​ໂອ​ໃນ​ທ້ອງຖິ່ນ​ລະຫວ່າງ​ເພື່ອນ​ອອນ​ລາຍ. ຊື່​ແອັບ​ສາທາລະນະ​ແມ່ນ Ghal Bol (com.ghalbol).
+feat_e2e_title	ສົນທະນາ​ຈາກ​ປາຍ​ຫາ​ປາຍ
+feat_e2e_body	ຂໍ້ຄວາມ​ຖືກ​ປະທັບ​ຢູ່​ອຸປະກອນ​ຂອງ​ທ່ານ. ກ່ອງ​ສົ່ງ​ເກັບ​ແຕ່​ຕົວ​ອັກສອນ​ລັບ​ທີ່​ມືດ​ຈົນກວ່າ​ຜູ້ຮັບ​ຮັບຮູ້.
+feat_call_title	ການ​ໂທ​ສຽງ​ແລະ​ວິ​ດີ​ໂອ
+feat_call_body	ການ​ໂທ​ເຊື່ອມ​ຈາກ​ອຸປະກອນ​ຫາ​ອຸປະກອນ​ເທິງ LAN ເມື່ອ​ໄດ້, ບໍ່​ງັ້ນ​ຜ່ານ​ຂົວ​ປະສານ​ເບົາ​ທີ່​ບໍ່ເຄີຍ​ຖອດ​ລະຫັດ​ມີ​ເດຍ.
+feat_id_title	ຕົວ​ຕົນ​ຂອງ​ອຸປະກອນ
+feat_id_body	ທຸກ​ການ​ຕິດຕັ້ງ​ສ້າງ​ຕົວ​ຕົນ​ລັບ​ໃນ​ທ້ອງຖິ່ນ. ເຊີນ​ດ້ວຍ QR ຫຼື​ລິ້ງ — ບໍ່ມີ​ເບີ​ໂທ​ຫຼື​ການເຂົ້າ​ສັງຄົມ.
 cta_google_play	Google Play
 cta_linux_dl	ດາວ​ໂຫຼດ Linux
 invite_eyebrow	Ghal Bol · ຄຳ​ເຊີນ
-invite_band_title	ສະແກນ​ຄັ້ງ​ດຽວ. ເຊື່ອມ​ເມື່ອ​ອອນ​ລາຍ.
-invite_lead	ແຂກ​ສະແກນ QR ຂອງ​ເຈົ້າ​ພາບ (ຫຼື​ເປີດ​ລິ້ງ​ເຊີນ). ແຂກ​ເກັບ​ກະ​ແຈ​ສາທາລະນະ​ຂອງ​ເຈົ້າ​ພາບ​ແລ້ວ​ໂທ. QR ທັງ​ສອງ​ຝ່າຍ​ບໍ່​ເຄີຍ​ຈຳ​ເປັນ.
-invite_step1	ແບ່ງ​ປັນ​ລິ້ງ https://ghalbol.com/connect/… ຫຼື QR ຂອງ​ທ່ານ​ຈາກ​ຄຳ​ເຊີນ​ໃນ Ghal Bol.
-invite_step2	ພວກ​ເຂົາ​ເປີດ​ມັນ​ໃນ Ghal Bol (ຫຼື​ຕິດ​ຕັ້ງ​ຈາກ Play / Linux ກ່ອນ).
-invite_step3	ເມື່ອ​ທັງ​ສອງ​ເຂົ້າ​ເຖິງ​ໄດ້, ສົນ​ທະ​ນາ​ແລະ​ການ​ໂທ​ເຊື່ອມ — ສຳ​ລັບ​ການ​ໂທ​ເສັ້ນ​ທາງ LAN ແລະ WAN ແລ່ນ​ຂະ​ໜານ.
-plat_eyebrow	Ghal Bol · ແພລດ​ຟອມ
-plat_title	ມື້​ນີ້ Android ແລະ Linux
-plat_lead	ແພັກເກດ Windows ສ້າງ​ຈາກ​ບ່ອນ​ເຮັດ​ວຽກ​ດຽວ​ກັນ. ການ​ດາວ​ໂຫຼດ​ສາທາລະນະ​ໃນ​ເວັບ​ນີ້​ແມ່ນ​ມັດ Linux ໂຕະ. Android ອອກ​ໃນ Google Play ເປັນ com.ghalbol.
+invite_band_title	ສະ​ແກນ​ຄັ້ງ​ດຽວ. ເຊື່ອມ​ເມື່ອ​ອອນ​ລາຍ.
+invite_lead	ແຂກ​ສະ​ແກນ QR ຂອງ​ເຈົ້າພາບ (ຫຼື​ເປີດ​ລິ້ງ​ເຊີນ). ແຂກ​ເກັບ​ກະແຈ​ສາທາລະນະ​ຂອງ​ເຈົ້າພາບ​ແລ້ວ​ໂທ. QR ທັງສອງ​ຝ່າຍ​ບໍ່ເຄີຍ​ຈຳເປັນ.
+invite_step1	ແບ່ງປັນ​ລິ້ງ https://ghalbol.com/connect/… ຫຼື QR ຂອງ​ທ່ານ​ຈາກ​ຄຳ​ເຊີນ​ໃນ Ghal Bol.
+invite_step2	ພວກເຂົາ​ເປີດ​ມັນ​ໃນ Ghal Bol (ຫຼື​ຕິດຕັ້ງ​ຈາກ Play / Linux ກ່ອນ).
+invite_step3	ເມື່ອ​ທັງສອງ​ເຂົ້າເຖິງ​ໄດ້, ສົນທະນາ​ແລະ​ການ​ໂທ​ເຊື່ອມ — ສຳລັບ​ການ​ໂທ​ເສັ້ນທາງ LAN ແລະ WAN ແລ່ນ​ຂະໜານ.
+plat_eyebrow	Ghal Bol · ແພລດຟອມ
+plat_title	ມື້ນີ້ Android ແລະ Linux
+plat_lead	ແພັກ​ເກດ Windows ສ້າງ​ຈາກ​ບ່ອນເຮັດວຽກ​ດຽວກັນ. ການ​ດາວ​ໂຫຼດສາທາລະນະ​ໃນ​ເວັບ​ນີ້ແມ່ນ​ມັດ Linux ໂຕະ. Android ອອກ​ໃນ Google Play ເປັນ com.ghalbol.
 plat_android	Android
-plat_android_body	ຕິດ​ຕັ້ງ Ghal Bol ຈາກ Play. App Links ທີ່​ກວດ​ແລ້ວ​ເປີດ​ຄຳ​ເຊີນ​ຊື່​ໆ​ເຂົ້າ​ແອັບ​ເມື່ອ​ໄດ້.
+plat_android_body	ຕິດຕັ້ງ Ghal Bol ຈາກ Play. App Links ທີ່​ກວດ​ແລ້ວ​ເປີດ​ຄຳ​ເຊີນ​ຊື່ໆ​ເຂົ້າ​ແອັບ​ເມື່ອ​ໄດ້.
 cta_open_play	ເປີດ Play Store
 plat_linux	Linux x86_64
 plat_linux_body	ແຕກ​ແຟ້ມ​ປ່ອຍ, ແລ້ວ ./install.sh (ຕໍ່​ຜູ້​ໃຊ້) ຫຼື ./run.sh ເພື່ອ​ລອງ​ໃນ​ທີ່.
 names_eyebrow	ຊື່
-names_title	ເຄື່ອງ​ໝາຍ​ການ​ຄ້າ, ບໍລິສັດ, ແບຣນ
-names_body	Gotigin ແມ່ນ​ເຄື່ອງ​ໝາຍ​ການ​ຄ້າ (ບ່ອນ​ທີ່​ເຕັກ​ໂນ​ໂລ​ຊີ​ພົບ​ການ​ຄົ້ນ​ພົບ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ແມ່ນ​ບໍລິສັດ. Ghal Bol ແມ່ນ​ແບຣນ​ສຳ​ລັບ​ຜະລິດ​ຕະພັນ​ສື່​ສານ. ເວັບ​ນີ້​ແມ່ນ ghalbol.com. ຜູ້​ສົ່ງ​ຂ່າວ​ແມ່ນ​ສິ່ງ​ທີ່​ອອກ​ມື້​ນີ້. ຊື່​ແພັກ​ແລະ​ໂດ​ເມນ​ຢູ່ ghalbol — ຄຳ​ດຽວ. ບໍ່​ມີ​ແບຣນ camel-case ແຍກ.
+names_title	ເຄື່ອງໝາຍການຄ້າ, ບໍລິສັດ, ແບຣນ
+names_body	Gotigin ແມ່ນ​ເຄື່ອງໝາຍການຄ້າ (ບ່ອນ​ທີ່​ເຕັກ​ໂນ​ໂລ​ຊີ​ພົບ​ການຄົ້ນ​ພົບ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ແມ່ນບໍ​ລິ​ສັດ. Ghal Bol ແມ່ນ​ແບຣນ​ສຳລັບ​ຜະລິດຕະພັນ​ສື່ສານ. ເວັບ​ນີ້ແມ່ນ ghalbol.com. ຜູ້ສົ່ງຂ່າວ​ແມ່ນ​ສິ່ງ​ທີ່​ອອກ​ມື້ນີ້. ຊື່​ແພັກ​ແລະ​ໂດ​ເມນ​ຢູ່ ghalbol — ຄຳ​ດຽວ. ບໍ່​ມີ​ແບຣນ camel-case ແຍກ.
 linux_eyebrow	ໂຕະ
-linux_title	Ghal Bol ສຳ​ລັບ Linux
-linux_lead	ມັດ​ຜະ​ລິດ x86_64. ແຕກ​ແຟ້ມ, ແລ້ວ​ແລ່ນ ./install.sh (ຕໍ່​ຜູ້​ໃຊ້​ເຂົ້າ ~/.local) ຫຼື ./run.sh ເພື່ອ​ລອງ​ໃນ​ທີ່.
-linux_download	ດາວ​ໂຫຼດ​ມັດ Linux
+linux_title	Ghal Bol ສຳລັບ Linux
+linux_lead	ມັດ​ຜະລິດ x86_64. ແຕກ​ແຟ້ມ, ແລ້ວ​ແລ່ນ ./install.sh (ຕໍ່​ຜູ້​ໃຊ້​ເຂົ້າ ~/.local) ຫຼື ./run.sh ເພື່ອ​ລອງ​ໃນ​ທີ່.
+linux_download	ດາວ​ໂຫຼດມັດ Linux
 invite_kicker	ຄຳ​ເຊີນ
-invite_h1	ເຂົ້າ​ຮ່ວມ​ໃນ Ghal Bol
-invite_embedded_title	ເປີດ​ພາຍ​ໃນ​ແອັບ​ອື່ນ (ເຊັ່ນ WhatsApp)
-invite_embedded_body	ບຣາວເຊີ​ໃນ​ນີ້​ເປີດ Ghal Bol ບໍ່​ໄດ້. ແຕະ​ເມນູ​ແລ້ວ​ເປີດ​ໜ້າ​ນີ້​ໃນ Chrome, ຫຼື​ສຳ​ເນົາ​ລິ້ງ​ແອັບ​ແລ້ວ​ວາງ​ໃນ Ghal Bol → ເຂົ້າ​ຮ່ວມ.
-invite_hint	ແຕະ​ເປີດ​ໃນ Ghal Bol ຂ້າງ​ລຸ່ມ. ຖ້າ​ບໍ່​ມີ​ຫຍັງ, ສຳ​ເນົາ​ລິ້ງ​ແອັບ​ແລ້ວ​ວາງ​ພາຍ​ໃນ Ghal Bol (ເຂົ້າ​ຮ່ວມ).
+invite_h1	ເຂົ້າຮ່ວມ​ໃນ Ghal Bol
+invite_embedded_title	ເປີດ​ພາຍ​ໃນ​ແອັ​ບອື່ນ (ເຊັ່ນ WhatsApp)
+invite_embedded_body	ບຣາວ​ເຊີ​ໃນ​ນີ້​ເປີດ Ghal Bol ບໍ່ໄດ້. ແຕະ​ເມ​ນູ​ແລ້ວ​ເປີດໜ້າ​ນີ້​ໃນ Chrome, ຫຼື​ສຳເນົາ​ລິ້ງ​ແອັບ​ແລ້ວ​ວາງ​ໃນ Ghal Bol → ເຂົ້າຮ່ວມ.
+invite_hint	ແຕະ​ເປີດ​ໃນ Ghal Bol ຂ້າງ​ລຸ່ມ. ຖ້າ​ບໍ່ມີ​ຫຍັງ, ສຳເນົາ​ລິ້ງ​ແອັບ​ແລ້ວ​ວາງ​ພາຍໃນ Ghal Bol (ເຂົ້າຮ່ວມ).
 invite_open	ເປີດ​ໃນ Ghal Bol
-copy_web	ສຳ​ເນົາ​ລິ້ງ​ເວັບ
-copy_app	ສຳ​ເນົາ​ລິ້ງ​ແອັບ
+copy_web	ສຳເນົາ​ລິ້ງ​ເວັບ
+copy_app	ສຳເນົາ​ລິ້ງ​ແອັບ
 invite_install	ຕິດ​ຕັ້ງ​ແອັບ
 invite_bad	ໃຊ້​ລິ້ງ​ແບບ https://ghalbol.com/connect/<public_key_hex>
-copy_done	{label} ສຳ​ເນົາ​ແລ້ວ
-copy_prompt	ສຳ​ເນົາ {label} ນີ້
+copy_done	{label} ສຳເນົາ​ແລ້ວ
+copy_prompt	ສຳເນົາ {label} ນີ້
 label_web	ລິ້ງ​ເວັບ
 label_app	ລິ້ງ​ແອັບ
 acct_page_title	ບັນຊີ — Ghal Bol
 acct_home_aria	ໜ້າ​ຫຼັກ Ghal Bol
 acct_nav_aria	ຫຼັກ
-acct_lede	ເຂົ້າ​ສູ່​ລະບົບ​ສຳ​ລັບ Ghal Bol. ທາງ​ເລືອກ​ເຕັມ — ອີເມວ, Google, Microsoft, GitHub, ຫຼື​ໂທລະສັບ.
+acct_lede	ເຂົ້າສູ່​ລະບົບ​ສຳລັບ Ghal Bol. ທາງ​ເລືອກ​ເຕັມ — ອີ​ເມວ, Google, Microsoft, GitHub, ຫຼື​ໂທລະສັບ.
 acct_continue_with	ສືບຕໍ່​ດ້ວຍ​ອີ​ເມວ ຜູ້​ໃຫ້​ບໍລິການ ຫຼື ໂທລະສັບ
 email	ອີ​ເມວ
 acct_name_optional	ຊື່ (ບໍ່​ບັງຄັບ)
@@ -104,14 +104,25 @@ err_too_many	ລອງ​ຫຼາຍເທື່ອ​ເກີນໄປ ກະ
 err_invalid_phone	ໃຊ້​ເບີ​ໂທລະສັບ​ເຕັມ​ພ້ອມ​ລະຫັດ​ປະເທດ (ເຊັ່ນ +91…)
 err_bad_code	ລະຫັດ SMS ບໍ່​ຖືກຕ້ອງ ຫຼື ໝົດ​ອາຍຸ​ແລ້ວ
 err_generic	ເກີດ​ຂໍ້​ຜິດພາດ
-acct_no_email	(ບໍ່​ມີ​ອີເມວ)
+acct_no_email	(ບໍ່ມີ​ອີ​ເມວ)
 acct_email_verified	ຢືນຢັນ​ອີ​ເມວ​ແລ້ວ
 acct_email_unverified	ຍັງ​ບໍ່ໄດ້​ຢືນຢັນ​ອີ​ເມວ — ກວດເບິ່ງ​ກ່ອງ​ຈົດໝາຍ
 acct_phone_signed_in	ເຂົ້າສູ່​ລະບົບ​ດ້ວຍ​ໂທລະສັບ​ແລ້ວ
 acct_you_are_in	ທ່ານ​ເຂົ້າສູ່​ລະບົບ​ແລ້ວ
-acct_verify_sent	ອີເມວ​ຢືນ​ຢັນ​ສົ່ງ​ແລ້ວ — ເບິ່ງ​ກ່ອງ​ຈົດ​ໝາຍ
+acct_verify_sent	ອີ​ເມວ​ຢືນຢັນ​ສົ່ງ​ແລ້ວ — ເບິ່ງ​ກ່ອງ​ຈົດໝາຍ
 notfound_title	ບໍ່​ພົບ​ໜ້າ — Ghal Bol
 notfound_h1	ບໍ່​ພົບ​ໜ້າ
-notfound_body	ບໍ່​ມີ​ຫຍັງ​ທີ່​ທີ່​ຢູ່​ນີ້. ລິ້ງ​ເຊີນ​ເບິ່ງ​ຄື ghalbol.com/connect/… — ກວດ​ວ່າ​ສຳ​ເນົາ​ຄົບ.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
-acct_sms_expired	ເຊດຊັນ SMS ໝົດອາຍຸແລ້ວ — ຂໍລະຫັດໃໝ່.
+notfound_body	ບໍ່ມີ​ຫຍັງ​ທີ່​ທີ່ຢູ່​ນີ້. ລິ້ງ​ເຊີນ​ເບິ່ງຄື ghalbol.com/connect/… — ກວດ​ວ່າ​ສຳເນົາ​ຄົບ.
+acct_auth_timeout	ບໍ່​ສາມາດ​ເຊື່ອມ​ຕໍ່​ກັບ​ບໍລິການ​ເຂົ້າສູ່​ລະບົບ​ໄດ້ ກະລຸນາ​ກວດສອບ​ການເຊື່ອມ​ຕໍ່​ອິນ​ເຕີ​ເນັດ ແລ້ວ​ໂຫຼດໜ້າ​ນີ້​ໃໝ່
+acct_sms_expired	ເຊດ​ຊັນ SMS ໝົດ​ອາຍຸ​ແລ້ວ — ຂໍ​ລະຫັດ​ໃໝ່.
+lang_search_placeholder	ຄົ້ນຫາ​ຈາກ {n} ພາສາ…
+lang_search_label	ຄົ້ນຫາ​ພາສາ
+lang_no_match	ບໍ່ມີ​ພາສາ​ທີ່​ກົງກັນ
+boot_loading	ກຳ​ລັງ​ໂຫຼດ…
+boot_loading_pct	ກຳ​ລັງ​ໂຫຼດ {n}%
+boot_starting	ກຳລັງ​ເລີ່ມຕົ້ນ…
+boot_slow	ຖ້າ​ການເຊື່ອມ​ຕໍ່​ຊ້າ ອາດ​ໃຊ້​ເວລາ​ດົນ​ຂຶ້ນ​ອີກ​ໜ້ອຍໜຶ່ງ
+boot_failed	ບໍ່​ສາ​ມາດ​ໂຫຼດໜ້າ​ນີ້​ໄດ້ ກະລຸນາ​ກວດສອບ​ການເຊື່ອມ​ຕໍ່
+boot_failed_start	ໜ້າ​ນີ້​ບໍ່​ສາມາດ​ເລີ່ມ​ເຮັດວຽກ​ໄດ້ ກະລຸນາ​ລອງ​ໂຫຼດຄືນ​ໃໝ່​ແບບ​ບັງຄັບ
+boot_no_webgl	ໜ້າ​ນີ້​ຕ້ອງ​ໃຊ້ WebGL ເຊິ່ງ​ບຣາວ​ເຊີ​ນີ້​ປິດ​ໄວ້
+boot_reload	ໂຫຼດຄືນ​ໃໝ່

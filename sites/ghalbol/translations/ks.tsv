@@ -113,5 +113,16 @@ acct_verify_sent	تصدیقی ای میل سوزِو — پنُن اِن باک�
 notfound_title	صفحہٕ لَب نہٕ — Ghal Bol
 notfound_h1	صفحہٕ لَب نہٕ
 notfound_body	یَتھ پَتہِ پؠٹھ چھُنہٕ کینٛہہ. دعوت لنک چھُ ghalbol.com/connect/… ہیو باسان — وُچھِو زِ پوٗرٕ کاپی گوو.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	سائن اِن خدمات سٟتؠ رابطہٕ ہیوٚک نہٕ سپدِتھ۔ پنُن انٹرنیٹ وُچھِو تہٕ صفحہٕ تازٕ کٔرِو۔
 acct_sms_expired	ایس ایم ایس سیشن ٹھپ — نو کوڈ منگو۔
+lang_search_placeholder	{n} زبانن منٛز ژھارِو…
+lang_search_label	زبانہٕ ژھارِو
+lang_no_match	کانٛہہ زبان چھےنہٕ میلان
+boot_loading	لوڈ گژھان…
+boot_loading_pct	لوڈ گژھان {n}%
+boot_starting	شروع گژھان…
+boot_slow	سُست کنکشنس سٟتؠ ہیٚکہِ کینٛہہ زیادٕ وقت لٔگِتھ۔
+boot_failed	یہِ صفحہٕ ہیوٚک نہٕ لوڈ سپدِتھ۔ پنُن انٹرنیٹ کنکشن وُچھِو۔
+boot_failed_start	یہِ صفحہٕ ہیوٚک نہٕ شروع سپدِتھ۔ صفحہٕ پوٗرٕ پٲٹھۍ تازٕ کٔرِتھ وُچھِو۔
+boot_no_webgl	یَتھ صفحس چھُ WebGL ضروری، یُس یَتھ براوزرس منٛز بند کرنہٕ آمُت چھُ۔
+boot_reload	دوبارٕ لوڈ کٔرِو

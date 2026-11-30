@@ -26,7 +26,7 @@ cta_play	Play चेर मेळयात
 hero_alt	Ghal Bol: खऱ्या वेळार, खाजगी, उपकरणा सावन उपकरणा मेरेन संदेश आनी कॉल
 product_eyebrow	उत्पाद
 product_title	Ghal Bol निमाणो
-product_lead	Ghal Bol ब्रांडा खाला भायर सरपी उत्पाद — उपकरणा सावन उपकरणा मेरेन गुप्त मजकूर, वितरण आनी वाचपाची पावती, आनी ऑनलाइन वांगड्यां मदली स्थानिक आवाज/व्हिडियो कॉल. सार्वजनिक अॅपाचें नांव Ghal Bol (com.ghalbol).
+product_lead	Ghal Bol ब्रांडा खाला भायर सरपी उत्पाद — उपकरणा सावन उपकरणा मेरेन गुप्त मजकूर, वितरण आनी वाचपाची पावती, आनी ऑनलाइन वांगड्यां मदली स्थानिक आवाज/व्हिडियो कॉल. सार्वजनिक ॲपाचें नांव Ghal Bol (com.ghalbol).
 feat_e2e_title	देगे सावन देगे मेरेन गप्पां
 feat_e2e_body	संदेश तुमच्या उपकरणार शिक्का मारतात. वितरण पेटींत घेवपी मान्य करचो मेरेन फकत अपारदर्शक गुप्त मजकूर उरता.
 feat_call_title	आवाज आनी व्हिडियो कॉल
@@ -39,13 +39,13 @@ invite_eyebrow	Ghal Bol · आमंत्रणां
 invite_band_title	एक फावट स्कॅन करात. ऑनलाइन आसल्यार जोडात.
 invite_lead	पाहुणो यजमानाचो QR स्कॅन करता (वा आमंत्रण लिंक उगडटा). पाहुणो यजमानाची सार्वजनिक किल्ली दवरता आनी डायल करता. दोनूय वटेन QR केन्नाच गरजेचो ना.
 invite_step1	Ghal Bol च्या आमंत्रणांतले https://ghalbol.com/connect/… लिंक वा QR वांटून घेयात.
-invite_step2	ते Ghal Bolंत उगडटात (वा पयलीं Play / Linux सावन इंस्टॉल करतात).
+invite_step2	ते Ghal Bol ॲपांत उगडटात (वा पयलीं Play / Linux सावन इंस्टॉल करतात).
 invite_step3	दोगांय पावंक शकल्यार गप्पां आनी कॉल जोडटात — कॉल खातीर LAN आनी WAN वाटो समानांतर चलतात.
 plat_eyebrow	Ghal Bol · प्लॅटफॉर्म
 plat_title	आयज Android आनी Linux
 plat_lead	Windows पॅकेज त्याच कामाच्या जाग्या सावन तयार जातात. ह्या साइटचो सार्वजनिक डाउनलोड Linux डेस्कटॉप बंडल; Android Google Play चेर com.ghalbol म्हणून भायर सरता.
 plat_android	Android
-plat_android_body	Play सावन Ghal Bol इंस्टॉल करात. तपासिल्लीं App Links आमंत्रणां शक्य आसल्यार थेट अॅपांत उगडटात.
+plat_android_body	Play सावन Ghal Bol इंस्टॉल करात. तपासिल्लीं App Links आमंत्रणां शक्य आसल्यार थेट ॲपांत उगडटात.
 cta_open_play	Play Store उगडात
 plat_linux	Linux x86_64
 plat_linux_body	रिलीज आर्काईव्ह काडून, उपरांत ./install.sh (वापरप्या खातीर) वा थळार प्रयत्न करपाक ./run.sh.
@@ -57,19 +57,19 @@ linux_title	Linux खातीर Ghal Bol
 linux_lead	x86_64 उत्पादन बंडल. आर्काईव्ह काडून ./install.sh (वापरप्या खातीर, ~/.local भितर) वा थळार प्रयत्न करपाक ./run.sh चलाईत.
 linux_download	Linux बंडल डाउनलोड करात
 invite_kicker	आमंत्रण
-invite_h1	Ghal Bolांत जोडात
-invite_embedded_title	हेर अॅपांत उगडलें (देखीक WhatsApp)
-invite_embedded_body	हो आंतलो ब्राउझर Ghal Bol उगडूंक शकत ना. मेनू दाबून हें पान Chromeंत उगडात, वा अॅप लिंक कॉपी करून Ghal Bol → जोडात हातूंत पेस्ट करात.
-invite_hint	सकयल Ghal Bolांत उगडात दाबात. कितेंच जावंक ना जाल्यार अॅप लिंक कॉपी करून Ghal Bol (जोडात) हातूंत पेस्ट करात.
-invite_open	Ghal Bolांत उगडात
+invite_h1	Ghal Bol ॲपांत जोडात
+invite_embedded_title	हेर ॲपांत उगडलें (देखीक WhatsApp)
+invite_embedded_body	हो आंतलो ब्राउझर Ghal Bol उगडूंक शकत ना. मेनू दाबून हें पान Chrome ब्राउझरांत उगडात, वा ॲप लिंक कॉपी करून Ghal Bol → जोडात हातूंत पेस्ट करात.
+invite_hint	सकयल Ghal Bol ॲपांत उगडात दाबात. कितेंच जावंक ना जाल्यार ॲप लिंक कॉपी करून Ghal Bol (जोडात) हातूंत पेस्ट करात.
+invite_open	Ghal Bol ॲपांत उगडात
 copy_web	वेब लिंक कॉपी करात
-copy_app	अॅप लिंक कॉपी करात
-invite_install	अॅप इंस्टॉल करात
+copy_app	ॲप लिंक कॉपी करात
+invite_install	ॲप इंस्टॉल करात
 invite_bad	https://ghalbol.com/connect/<public_key_hex> सारखी लिंक वापरात
 copy_done	{label} कॉपी जालां
 copy_prompt	हो {label} कॉपी करात
 label_web	वेब लिंक
-label_app	अॅप लिंक
+label_app	ॲप लिंक
 acct_page_title	खातें — Ghal Bol
 acct_home_aria	Ghal Bol घर
 acct_nav_aria	मुख्य
@@ -113,5 +113,16 @@ acct_verify_sent	खात्री ईमेल धाडला — इनब�
 notfound_title	पान मेळूंक ना — Ghal Bol
 notfound_h1	पान मेळूंक ना
 notfound_body	ह्या नाम्याचेर कितेंच ना. आमंत्रण लिंक ghalbol.com/connect/… सारकी दिसता — पुराय कॉपी जाल्या काय पळयात.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	साइन-इन सेवांकडेन संपर्क जावंक ना। तुमची इंटरनेट जोडणी तपासात आनी पान ताजें करात।
 acct_sms_expired	एसएमएस सेशन सोंपलें — नवो कोड मागचो.
+lang_search_placeholder	{n} भासो सोदात…
+lang_search_label	भासो सोदात
+lang_no_match	कांयच जुळना
+boot_loading	लोड जाता…
+boot_loading_pct	लोड जाता {n}%
+boot_starting	सुरू जाता…
+boot_slow	जोडणी मंद आसल्यार अजून कांय वेळ लागूं शकता।
+boot_failed	हें पान लोड जावंक ना। जोडणी तपासात।
+boot_failed_start	हें पान सुरू जावंक ना। पान पुरायपणान ताजें करून पळयात।
+boot_no_webgl	ह्या पानाक WebGL जाय, पूण ह्या ब्राउझरांत तें बंद आसा।
+boot_reload	परत लोड करात

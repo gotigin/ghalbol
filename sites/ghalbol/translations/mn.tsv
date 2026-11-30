@@ -113,5 +113,16 @@ acct_verify_sent	Баталгаажуулах и-мэйл илгээгдлээ �
 notfound_title	Хуудас олдсонгүй — Ghal Bol
 notfound_h1	Хуудас олдсонгүй
 notfound_body	Энэ хаяг дээр юу ч байхгүй. Урилгын холбоос ghalbol.com/connect/… мэт харагдана — бүтнээр хуулагдсан эсэхийг шалгана уу.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Нэвтрэх үйлчилгээнд холбогдож чадсангүй. Интернэт холболтоо шалгаад хуудсаа дахин ачаална уу.
 acct_sms_expired	SMS сешн дууссан — шинэ код хүснэ үү.
+lang_search_placeholder	{n} хэлнээс хайх…
+lang_search_label	Хэл хайх
+lang_no_match	Тохирох зүйл алга
+boot_loading	Ачаалж байна…
+boot_loading_pct	Ачаалж байна {n}%
+boot_starting	Эхэлж байна…
+boot_slow	Холболт удаан бол арай удаж магадгүй.
+boot_failed	Энэ хуудсыг ачаалж чадсангүй. Холболтоо шалгана уу.
+boot_failed_start	Энэ хуудсыг эхлүүлж чадсангүй. Кэшгүйгээр бүрэн дахин ачаалж үзнэ үү.
+boot_no_webgl	Энэ хуудсанд WebGL хэрэгтэй боловч энэ хөтөч дээр унтраалттай байна.
+boot_reload	Дахин ачаалах

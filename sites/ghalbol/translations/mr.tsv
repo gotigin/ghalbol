@@ -26,7 +26,7 @@ cta_play	Play वर घ्या
 hero_alt	Ghal Bol: तत्काळ, खाजगी, उपकरणांमधील थेट संदेश आणि कॉल
 product_eyebrow	उत्पाद
 product_title	Ghal Bol संदेशवाहक
-product_lead	Ghal Bol ब्रँडखाली येणारे उत्पाद — उपकरणांमधील थेट गुप्त मजकूर, पोहोच आणि वाचन पावत्या, आणि ऑनलाइन साथीदारांमधील स्वतःचे आवाज/व्हिडिओ कॉल. सार्वजनिक अॅपचे नाव Ghal Bol (com.ghalbol).
+product_lead	Ghal Bol ब्रँडखाली येणारे उत्पाद — उपकरणांमधील थेट गुप्त मजकूर, पोहोच आणि वाचन पावत्या, आणि ऑनलाइन साथीदारांमधील स्वतःचे आवाज/व्हिडिओ कॉल. सार्वजनिक ॲपचे नाव Ghal Bol (com.ghalbol).
 feat_e2e_title	टोकापासून टोकापर्यंत गप्पा
 feat_e2e_body	संदेश तुमच्या उपकरणावर सील होतात. प्राप्तकर्ता मान्य करेपर्यंत वितरण पेटीत फक्त अपारदर्शक सिफरटेक्स्ट असतो.
 feat_call_title	आवाज आणि व्हिडिओ कॉल
@@ -45,7 +45,7 @@ plat_eyebrow	Ghal Bol · प्लॅटफॉर्म
 plat_title	आज Android आणि Linux
 plat_lead	Windows पॅकेज त्याच कार्यस्थानातून तयार होतात. या साइटवरील सार्वजनिक डाउनलोड Linux डेस्कटॉप बंडल आहे; Android, Google Play वर com.ghalbol म्हणून येतो.
 plat_android	Android
-plat_android_body	Play वरून Ghal Bol इन्स्टॉल करा. पडताळलेले App Links शक्य असल्यास आमंत्रणे थेट अॅपमध्ये उघडतात.
+plat_android_body	Play वरून Ghal Bol इन्स्टॉल करा. पडताळलेले App Links शक्य असल्यास आमंत्रणे थेट ॲपमध्ये उघडतात.
 cta_open_play	Play स्टोअर उघडा
 plat_linux	Linux x86_64
 plat_linux_body	प्रकाशन संग्रहण काढा, नंतर ./install.sh (प्रति वापरकर्ता) किंवा जागेवर वापरण्यासाठी ./run.sh.
@@ -58,18 +58,18 @@ linux_lead	x86_64 उत्पादन बंडल. संग्रहण क�
 linux_download	Linux बंडल डाउनलोड करा
 invite_kicker	आमंत्रण
 invite_h1	Ghal Bol वर सामील व्हा
-invite_embedded_title	दुसऱ्या अॅपमध्ये उघडले (उदा. WhatsApp)
-invite_embedded_body	हा आतील ब्राउझर Ghal Bol उघडू शकत नाही. मेनू दाबून हे पान Chrome मध्ये उघडा, किंवा अॅप दुवा कॉपी करून Ghal Bol → सामील येथे चिकटवा.
-invite_hint	खाली Ghal Bol मध्ये उघडा दाबा. काही झाले नाही तर अॅप दुवा कॉपी करून Ghal Bol (सामील) मध्ये चिकटवा.
+invite_embedded_title	दुसऱ्या ॲपमध्ये उघडले (उदा. WhatsApp)
+invite_embedded_body	हा आतील ब्राउझर Ghal Bol उघडू शकत नाही. मेनू दाबून हे पान Chrome मध्ये उघडा, किंवा ॲप दुवा कॉपी करून Ghal Bol → सामील येथे चिकटवा.
+invite_hint	खाली Ghal Bol मध्ये उघडा दाबा. काही झाले नाही तर ॲप दुवा कॉपी करून Ghal Bol (सामील) मध्ये चिकटवा.
 invite_open	Ghal Bol मध्ये उघडा
 copy_web	वेब दुवा कॉपी करा
-copy_app	अॅप दुवा कॉपी करा
-invite_install	अॅप इन्स्टॉल करा
+copy_app	ॲप दुवा कॉपी करा
+invite_install	ॲप इन्स्टॉल करा
 invite_bad	असा दुवा वापरा: https://ghalbol.com/connect/<public_key_hex>
 copy_done	{label} कॉपी झाला
 copy_prompt	हा {label} कॉपी करा
 label_web	वेब दुवा
-label_app	अॅप दुवा
+label_app	ॲप दुवा
 acct_page_title	खाते — Ghal Bol
 acct_home_aria	Ghal Bol मुख्य
 acct_nav_aria	प्राथमिक
@@ -113,5 +113,16 @@ acct_verify_sent	पडताळणी ईमेल पाठवला — त�
 notfound_title	पान सापडले नाही — Ghal Bol
 notfound_h1	पान सापडले नाही
 notfound_body	या पत्त्यावर काही नाही. आमंत्रण दुवा असा दिसतो: ghalbol.com/connect/… — तो पूर्ण कॉपी झाला आहे का ते पाहा.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	साइन-इन सेवांशी संपर्क होऊ शकला नाही. तुमचे इंटरनेट तपासा आणि पेज रिफ्रेश करा.
 acct_sms_expired	एसएमएस सत्र संपले — नवीन कोड मागवा.
+lang_search_placeholder	{n} भाषांमध्ये शोधा…
+lang_search_label	भाषा शोधा
+lang_no_match	काहीही जुळत नाही
+boot_loading	लोड होत आहे…
+boot_loading_pct	लोड होत आहे {n}%
+boot_starting	सुरू होत आहे…
+boot_slow	धीम्या कनेक्शनवर थोडा जास्त वेळ लागू शकतो.
+boot_failed	हे पेज लोड होऊ शकले नाही. तुमचे कनेक्शन तपासा.
+boot_failed_start	हे पेज सुरू होऊ शकले नाही. हार्ड रिफ्रेश करून पाहा.
+boot_no_webgl	या पेजला WebGL आवश्यक आहे, पण या ब्राउझरमध्ये ते बंद केले आहे.
+boot_reload	रीलोड करा

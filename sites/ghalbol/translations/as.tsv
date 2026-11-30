@@ -113,5 +113,16 @@ acct_verify_sent	সত্যাপন ইমেইল পঠিওৱা হ'�
 notfound_title	পৃষ্ঠা পোৱা নগ'ল — Ghal Bol
 notfound_h1	পৃষ্ঠা পোৱা নগ'ল
 notfound_body	এই ঠিকনাত একো নাই. নিমন্ত্ৰণ লিংক ghalbol.com/connect/… ৰ দৰে দেখা যায় — সম্পূৰ্ণকৈ কপি হ'ল নে চাওক.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	ছাইন-ইন সেৱাসমূহৰ সৈতে সংযোগ কৰিব পৰা নগ’ল। আপোনাৰ ইণ্টাৰনেট সংযোগ পৰীক্ষা কৰি পৃষ্ঠাটো পুনৰ লোড কৰক।
 acct_sms_expired	এছএমএছ ছেছন শেষ হৈছে — নতুন ক'ড অনুৰোধ কৰক।
+lang_search_placeholder	{n}টা ভাষাত বিচাৰক…
+lang_search_label	ভাষা বিচাৰক
+lang_no_match	একো নিমিলিল
+boot_loading	লোড হৈ আছে…
+boot_loading_pct	লোড হৈ আছে {n}%
+boot_starting	আৰম্ভ হৈ আছে…
+boot_slow	লেহেমীয়া সংযোগত অলপ বেছি সময় লাগিব পাৰে।
+boot_failed	এই পৃষ্ঠাটো লোড কৰিব পৰা নগ’ল। সংযোগ পৰীক্ষা কৰক।
+boot_failed_start	এই পৃষ্ঠাটো আৰম্ভ কৰিব পৰা নগ’ল। পৃষ্ঠাটো সম্পূৰ্ণকৈ পুনৰ লোড কৰি চাওক।
+boot_no_webgl	এই পৃষ্ঠাটোৰ বাবে WebGL লাগে, কিন্তু এই ব্ৰাউজাৰত ই বন্ধ কৰি ৰখা হৈছে।
+boot_reload	পুনৰ লোড কৰক

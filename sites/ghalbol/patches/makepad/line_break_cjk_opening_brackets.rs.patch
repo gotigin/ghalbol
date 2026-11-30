@@ -1,0 +1,29 @@
+--- a/draw/src/text/layouter.rs
++++ b/draw/src/text/layouter.rs
+@@ -995,6 +995,10 @@
+         | '\u{201C}' // \u{201c}
+         | '\u{2039}' // ‹
+         | '\u{00AB}' // «
++        // CJK / full-width opening brackets and quotes, the partners of the
++        // closing ones in `is_no_break_before_char`. Without them `（` could
++        // end a row and leave the text it opens on the next.
++        | '\u{3008}' | '\u{300A}' | '\u{300C}' | '\u{300E}' | '\u{3010}' | '\u{FF08}'
+     )
+ }
+ 
+@@ -1581,6 +1585,15 @@
+     }
+ 
+     #[test]
++    fn full_width_opening_brackets_merge_into_following_word() {
++        assert_eq!(
++            merged_segments("Ghal Bol（com"),
++            vec!["Ghal", " ", "Bol", "（com"]
++        );
++        assert_eq!(merged_segments("的「你好"), vec!["的", "「你", "好"]);
++    }
++
++    #[test]
+     fn consecutive_trailing_punctuation_chains_merge() {
+         // ")" and ":" are both no-break-before, so they chain-merge
+         // into the preceding word.

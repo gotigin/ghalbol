@@ -113,5 +113,16 @@ acct_verify_sent	A ti fi ímeèlì ìjẹ́rìísí ránṣẹ́ — wo àpótí
 notfound_title	A kò rí ojú ewé — Ghal Bol
 notfound_h1	A kò rí ojú ewé
 notfound_body	Kò sí nǹkan ní àdírẹ́sì yìí. Ìtọ́kasí ìpè dàbí ghalbol.com/connect/… — ṣàyẹ̀wò pé a ṣe àwòkọ rẹ̀ ní kíkún.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	A kò lè kàn sí àwọn iṣẹ́ ìwọlé. Ẹ ṣàyẹ̀wò ìsopọ̀ íntánẹ́ẹ̀tì yín, kí ẹ sì sọ ojú-ìwé yìí dọ̀tun.
 acct_sms_expired	Àkókò SMS ti parí — béèrè fún kódù tuntun.
+lang_search_placeholder	Ṣàwárí èdè {n}…
+lang_search_label	Ṣàwárí èdè
+lang_no_match	Kò sí èyí tó bá a mu
+boot_loading	À ń gbé e wọlé…
+boot_loading_pct	À ń gbé e wọlé {n}%
+boot_starting	Ó ń bẹ̀rẹ̀…
+boot_slow	Ìsopọ̀ tí ó lọ́ra lè gba àkókò díẹ̀ sí i.
+boot_failed	A kò lè gbé ojú-ìwé yìí wọlé. Ẹ ṣàyẹ̀wò ìsopọ̀ íntánẹ́ẹ̀tì yín.
+boot_failed_start	Ojú-ìwé yìí kò lè bẹ̀rẹ̀. Ẹ gbìyànjú láti sọ ọ́ dọ̀tun pátápátá.
+boot_no_webgl	Ojú-ìwé yìí nílò WebGL, èyí tí a ti pa nínú aṣàwákiri yìí.
+boot_reload	Sọ dọ̀tun

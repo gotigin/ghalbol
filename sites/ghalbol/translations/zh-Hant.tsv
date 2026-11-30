@@ -20,7 +20,7 @@ back_home	返回首頁
 anonymous	匿名
 home_title	Ghal Bol — 加密通訊
 hero_title	屬於你的加密聊天。
-hero_lede	1:1 文字以及語音和視訊通話——無需手機號碼；密钥和记錄留在你的裝置上。
+hero_lede	1:1 文字以及語音和視訊通話——無需手機號碼；金鑰和記錄留在你的裝置上。
 cta_see	查看通訊軟體
 cta_play	在 Play 取得
 hero_alt	Ghal Bol：即時、私密、裝置之間直接傳送的訊息和通話
@@ -30,17 +30,17 @@ product_lead	以 Ghal Bol 品牌發布的產品——裝置之間直接加密的
 feat_e2e_title	端對端聊天
 feat_e2e_body	訊息在你的裝置上封存。投遞信箱只保存不透明的密文，直到接收方確認。
 feat_call_title	語音和視訊通話
-feat_call_body	通話盡可能在 LAN 上直接相连，否則經過一座從不解密媒體的輕量協調橋。
+feat_call_body	通話盡可能在 LAN 上直接相連，否則經過一座從不解密媒體的輕量協調橋。
 feat_id_title	裝置自有身分
 feat_id_body	每次安裝都會建立本機加密身分。用 QR 或連結邀請——無需手機號碼，也無需社群帳號登入。
 cta_google_play	Google Play
 cta_linux_dl	Linux 下載
 invite_eyebrow	Ghal Bol · 邀請
-invite_band_title	扫一次。上线後再连接。
-invite_lead	訪客掃描主人的 QR（或開啟邀請連結）。訪客保存主人的公開金鑰並拨出。從不要求雙方都出示 QR。
+invite_band_title	掃一次。上線後再連接。
+invite_lead	訪客掃描主人的 QR（或開啟邀請連結）。訪客保存主人的公開金鑰並撥出。從不要求雙方都出示 QR。
 invite_step1	從 Ghal Bol 的邀請裡分享你的 https://ghalbol.com/connect/… 連結或 QR。
 invite_step2	對方在 Ghal Bol 中開啟（或先從 Play 或 Linux 安裝）。
-invite_step3	雙方都可达時，聊天和通話就會连上——通話時 LAN 與 WAN 路徑並行。
+invite_step3	雙方都可達時，聊天和通話就會連上——通話時 LAN 與 WAN 路徑並行。
 plat_eyebrow	Ghal Bol · 平臺
 plat_title	目前有 Android 和 Linux
 plat_lead	Windows 安裝包從同一工作區構建。本站的公開下載是 Linux 桌面套件；Android 以 com.ghalbol 在 Google Play 上發布。
@@ -54,7 +54,7 @@ names_title	商標、公司、品牌
 names_body	Gotigin 是商標（技術與發現相遇之處）。GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED 是公司。Ghal Bol 是通訊產品的品牌；本站是 ghalbol.com。通訊軟體是今天交付的產品。包名和網域保持 ghalbol——一個詞。沒有另起的駝峰式品牌。
 linux_eyebrow	桌面
 linux_title	適用於 Linux 的 Ghal Bol
-linux_lead	x86_64 生產套件。解壓縮封存檔，然後執行 ./install.sh（按使用者装到 ~/.local）或 ./run.sh 就地試用。
+linux_lead	x86_64 生產套件。解壓縮封存檔，然後執行 ./install.sh（按使用者裝到 ~/.local）或 ./run.sh 就地試用。
 linux_download	下載 Linux 套件
 invite_kicker	邀請
 invite_h1	在 Ghal Bol 上加入
@@ -113,5 +113,16 @@ acct_verify_sent	驗證郵件已寄出——請查看收件匣
 notfound_title	找不到頁面 — Ghal Bol
 notfound_h1	找不到頁面
 notfound_body	這個位址上什麼也沒有。邀請連結形如 ghalbol.com/connect/…——請確認已完整複製。
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	無法連線至登入服務。請檢查網路連線並重新整理頁面。
 acct_sms_expired	簡訊工作階段已過期，請重新索取驗證碼。
+lang_search_placeholder	搜尋 {n} 種語言…
+lang_search_label	搜尋語言
+lang_no_match	沒有符合的結果
+boot_loading	載入中…
+boot_loading_pct	載入中 {n}%
+boot_starting	啟動中…
+boot_slow	網路較慢時可能需要多等一下。
+boot_failed	無法載入此頁面。請檢查網路連線。
+boot_failed_start	此頁面無法啟動。請嘗試強制重新整理。
+boot_no_webgl	此頁面需要 WebGL，但這個瀏覽器已將其關閉。
+boot_reload	重新載入

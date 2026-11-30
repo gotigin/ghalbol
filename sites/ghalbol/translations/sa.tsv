@@ -113,5 +113,16 @@ acct_verify_sent	सत्यापनईपत्रं प्रेषित�
 notfound_title	पृष्ठं न लब्धम् — Ghal Bol
 notfound_h1	पृष्ठं न लब्धम्
 notfound_body	अस्मिन् पत्ते किमपि नास्ति. आमन्त्रणसूत्रं ghalbol.com/connect/… इव दृश्यते — पूर्णं प्रतिलिपितं चेति पश्यतु.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	प्रवेश-सेवाभिः सह सम्पर्कः न अभवत्। अन्तर्जाल-सम्पर्कं परीक्ष्य पृष्ठं नवीकुर्वन्तु।
 acct_sms_expired	एसएमएस सत्रं समाप्तम् — नूतनं सङ्केतं याचत।
+lang_search_placeholder	{n} भाषासु अन्विष्यन्तु…
+lang_search_label	भाषाः अन्विष्यन्तु
+lang_no_match	किमपि अनुरूपं नास्ति
+boot_loading	आरोप्यते…
+boot_loading_pct	आरोप्यते {n}%
+boot_starting	आरभ्यते…
+boot_slow	मन्दे सम्पर्के किञ्चित् अधिकः कालः अपेक्ष्येत।
+boot_failed	इदं पृष्ठम् आरोपयितुं न अशक्यत। सम्पर्कं परीक्षन्ताम्।
+boot_failed_start	इदं पृष्ठम् आरब्धुं न अशक्यत। पृष्ठं पूर्णतया नवीकृत्य पश्यन्तु।
+boot_no_webgl	अस्य पृष्ठस्य कृते WebGL आवश्यकम्, किन्तु अस्मिन् ब्राउजरे तत् निष्क्रियीकृतम् अस्ति।
+boot_reload	पुनः आरोपयन्तु

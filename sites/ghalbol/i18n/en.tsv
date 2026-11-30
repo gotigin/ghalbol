@@ -115,3 +115,14 @@ notfound_h1	Page not found
 notfound_body	There is nothing at this address. An invite link looks like ghalbol.com/connect/… — check that it was copied in full.
 acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
 acct_sms_expired	SMS session expired — request a new code.
+lang_search_placeholder	Search {n} languages…
+lang_search_label	Search languages
+lang_no_match	No match
+boot_loading	Loading…
+boot_loading_pct	Loading {n}%
+boot_starting	Starting…
+boot_slow	A slow connection can take a little longer.
+boot_failed	This page could not be loaded. Check the connection.
+boot_failed_start	This page could not start. Try a hard refresh.
+boot_no_webgl	This page needs WebGL, which this browser has switched off.
+boot_reload	Reload

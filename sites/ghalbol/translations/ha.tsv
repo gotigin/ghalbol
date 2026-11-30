@@ -113,5 +113,16 @@ acct_verify_sent	An aika imel na tabbatarwa — duba akwatin saƙonku
 notfound_title	Ba a sami shafi ba — Ghal Bol
 notfound_h1	Ba a sami shafi ba
 notfound_body	Babu komai a wannan adireshin. Mahaɗin gayyata yana kama da haka: ghalbol.com/connect/… — duba an kwafa shi gaba ɗaya.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Ba a iya kaiwa ga ayyukan shiga ba. Ku duba haɗin intanet ɗinku, sannan ku sabunta shafin.
 acct_sms_expired	Zaman SMS ya ƙare — nemi sabon lamba.
+lang_search_placeholder	Bincika harsuna {n}…
+lang_search_label	Bincika harsuna
+lang_no_match	Babu wanda ya dace
+boot_loading	Ana lodawa…
+boot_loading_pct	Ana lodawa {n}%
+boot_starting	Ana farawa…
+boot_slow	Haɗin intanet mai jinkiri na iya ɗaukar ɗan ƙarin lokaci.
+boot_failed	Ba a iya loda wannan shafin ba. Ku duba haɗin intanet.
+boot_failed_start	Wannan shafin bai iya farawa ba. Ku gwada sake loda shafin gaba ɗaya.
+boot_no_webgl	Wannan shafin yana buƙatar WebGL, amma an kashe shi a wannan burauzar.
+boot_reload	Sake lodawa

@@ -113,5 +113,16 @@ acct_verify_sent	Email verifikasi terkirim — periksa kotak masuk Anda
 notfound_title	Halaman tidak ditemukan — Ghal Bol
 notfound_h1	Halaman tidak ditemukan
 notfound_body	Tidak ada apa-apa di alamat ini. Tautan undangan tampak seperti ghalbol.com/connect/… — periksa apakah tersalin utuh.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Tidak dapat menghubungi layanan masuk. Periksa koneksi internet Anda lalu muat ulang halaman.
 acct_sms_expired	Sesi SMS telah berakhir — minta kode baru.
+lang_search_placeholder	Cari {n} bahasa…
+lang_search_label	Cari bahasa
+lang_no_match	Tidak ada yang cocok
+boot_loading	Memuat…
+boot_loading_pct	Memuat {n}%
+boot_starting	Memulai…
+boot_slow	Koneksi yang lambat bisa memakan waktu sedikit lebih lama.
+boot_failed	Halaman ini tidak dapat dimuat. Periksa koneksi Anda.
+boot_failed_start	Halaman ini tidak dapat dimulai. Coba muat ulang paksa.
+boot_no_webgl	Halaman ini memerlukan WebGL, yang dinonaktifkan di peramban ini.
+boot_reload	Muat ulang

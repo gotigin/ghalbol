@@ -11,7 +11,8 @@
  * English omits `l=`. Alias codes (pt-BR, es-MX, yue, gom) share a pack.
  * Canonical: sites/_shared/chrome/lang-nav.js
  * Served: sites/ghalbol/static/js/lang-nav.js — keep the two the same.
- * ghalbol.com is static HTML (no Makepad wasm home); #l= still drives site-i18n.js.
+ * ghalbol.com: the Makepad home reads #l= itself (src/main.rs sync_lang); the
+ * HTML pages repaint through site-i18n.js.
  */
 (function () {
   "use strict";
@@ -47,7 +48,10 @@
     for (var i = 0; i < parts.length; i++) {
       var m = /^l=(.+)$/i.exec(parts[i].trim());
       if (!m) continue;
-      var raw = decodeURIComponent(m[1]);
+      var raw = m[1];
+      try {
+        raw = decodeURIComponent(raw);
+      } catch (_) {} // a broken escape (`#l=%E0`) matches no language
       var hit = LANGS.find(function (l) { return l.code.toLowerCase() === raw.toLowerCase(); });
       if (hit) return hit.code;
     }
@@ -257,6 +261,61 @@
     ev.stopPropagation();
   }
 
+  // ---- The picker's own words --------------------------------------------
+  // English below; i18n/en.tsv has the same keys and translations/<code>.tsv
+  // their words, staged as /i18n/<code>.tsv. The picker fetches that pack
+  // itself (the Makepad home has no site-i18n.js); the page's own fetch of the
+  // same file has put it in the HTTP cache by then.
+  var WORDS_EN = {
+    lang_search_placeholder: "Search {n} languages…",
+    lang_search_label: "Search languages",
+    lang_no_match: "No match"
+  };
+  var words = {}; // pack table → { key: text } (the keys above)
+
+  /** Languages that read another one's pack (as site-i18n.js / the wasm). */
+  function tableOf(code) {
+    switch (code) {
+      case "pt-BR": return "pt";
+      case "es-MX": return "es";
+      case "yue": return "zh-Hant";
+      case "gom": return "kok";
+      default: return code;
+    }
+  }
+
+  function parseWords(text) {
+    var out = {};
+    if (!text || /^\s*</.test(text)) return out; // an HTML fallback page is not a pack
+    text.split("\n").forEach(function (line) {
+      var tab = line.indexOf("\t");
+      if (tab < 1) return;
+      var key = line.slice(0, tab).trim();
+      var value = line.slice(tab + 1).replace(/\r$/, "");
+      // A scaffold row ("@@EN@@ …") is not a translation.
+      if (WORDS_EN.hasOwnProperty(key) && value && value.indexOf("@@EN@@") !== 0) out[key] = value;
+    });
+    return out;
+  }
+
+  function word(key, code) {
+    var own = words[tableOf(code)];
+    return ((own && own[key]) || WORDS_EN[key]).replace("{n}", String(LANGS.length));
+  }
+
+  /** Load `code`'s words, then `done()` (also on failure: English stays). */
+  function loadWords(code, done) {
+    var table = tableOf(code);
+    if (table === "en" || words[table] || typeof fetch !== "function") {
+      done();
+      return;
+    }
+    fetch("/i18n/" + encodeURIComponent(table) + ".tsv", { cache: "default" })
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (text) { words[table] = parseWords(text); }, function () { words[table] = {}; })
+      .then(done, done);
+  }
+
   function paint(root) {
     root.textContent = "";
     root.className = "site-lang-chrome";
@@ -281,14 +340,20 @@
     search.autocomplete = "off";
     search.autocapitalize = "off";
     search.spellcheck = false;
-    search.placeholder = "Search " + LANGS.length + " languages…";
-    search.setAttribute("aria-label", "Search languages");
+    function sayWords() {
+      search.placeholder = word("lang_search_placeholder", code);
+      search.setAttribute("aria-label", word("lang_search_label", code));
+      var empty = menu.querySelector(".site-lang-empty");
+      if (empty) empty.textContent = word("lang_no_match", code);
+    }
     pop.appendChild(search);
 
     var menu = document.createElement("ul");
     menu.className = "site-lang-menu";
     menu.setAttribute("role", "listbox");
     pop.appendChild(menu);
+    sayWords();
+    loadWords(code, sayWords);
 
     function fill(filter) {
       menu.textContent = "";
@@ -329,7 +394,7 @@
       if (!n) {
         var empty = document.createElement("li");
         empty.className = "site-lang-empty";
-        empty.textContent = "No match";
+        empty.textContent = word("lang_no_match", code);
         menu.appendChild(empty);
       }
     }
@@ -408,7 +473,7 @@
           return;
         }
         // Focus was elsewhere (usually .cx_webgl_textinput): insert ourselves.
-        if (ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+        if (ev.key && ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
           search.value += ev.key;
           try {
             search.dispatchEvent(new Event("input", { bubbles: true }));

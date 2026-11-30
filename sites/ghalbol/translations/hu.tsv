@@ -113,5 +113,16 @@ acct_verify_sent	Megerősítő e-mail elküldve — nézze meg a postafiókját
 notfound_title	Az oldal nem található — Ghal Bol
 notfound_h1	Az oldal nem található
 notfound_body	Ezen a címen nincs semmi. A meghívóhivatkozás így néz ki: ghalbol.com/connect/… — ellenőrizze, hogy teljes egészében másolódott-e.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Nem sikerült elérni a bejelentkezési szolgáltatásokat. Ellenőrizze az internetkapcsolatot, és frissítse az oldalt.
 acct_sms_expired	Az SMS-munkamenet lejárt — kérjen új kódot.
+lang_search_placeholder	Keresés {n} nyelv között…
+lang_search_label	Nyelvek keresése
+lang_no_match	Egy nyelv sem illik a kereséshez
+boot_loading	Betöltés…
+boot_loading_pct	Betöltés: {n}%
+boot_starting	Indítás…
+boot_slow	Lassú kapcsolat esetén ez kicsit tovább tarthat.
+boot_failed	Ezt az oldalt nem sikerült betölteni. Ellenőrizze a kapcsolatot.
+boot_failed_start	Ezt az oldalt nem sikerült elindítani. Próbálja meg újratölteni a gyorsítótár megkerülésével.
+boot_no_webgl	Ehhez az oldalhoz WebGL szükséges, de ebben a böngészőben ki van kapcsolva.
+boot_reload	Újratöltés

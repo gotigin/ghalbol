@@ -113,5 +113,16 @@ acct_verify_sent	אימייל האימות נשלח — בדקו את תיבת �
 notfound_title	העמוד לא נמצא — Ghal Bol
 notfound_h1	העמוד לא נמצא
 notfound_body	אין כלום בכתובת הזאת. קישור הזמנה נראה כך: ghalbol.com/connect/… — בדקו שהועתק במלואו.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	לא ניתן להתחבר לשירותי הכניסה. בדקו את החיבור לאינטרנט ורעננו את הדף.
 acct_sms_expired	פג תוקף ההפעלה של ה-SMS — בקשו קוד חדש.
+lang_search_placeholder	חפשו בין {n} שפות…
+lang_search_label	חיפוש שפות
+lang_no_match	אין התאמה
+boot_loading	טוען…
+boot_loading_pct	טוען {n}%
+boot_starting	מתחיל…
+boot_slow	בחיבור איטי זה עשוי לקחת קצת יותר זמן.
+boot_failed	לא ניתן לטעון את הדף הזה. בדקו את החיבור לאינטרנט.
+boot_failed_start	לא ניתן להפעיל את הדף הזה. נסו רענון מלא של הדף.
+boot_no_webgl	הדף הזה דורש WebGL, שמושבת בדפדפן הזה.
+boot_reload	טעינה מחדש

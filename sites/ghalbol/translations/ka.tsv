@@ -113,5 +113,16 @@ acct_verify_sent	დამადასტურებელი წერილ�
 notfound_title	გვერდი ვერ მოიძებნა — Ghal Bol
 notfound_h1	გვერდი ვერ მოიძებნა
 notfound_body	ამ მისამართზე არაფერია. მოწვევის ბმული ჰგავს ghalbol.com/connect/… — შეამოწმეთ, რომ სრულად დაკოპირდა.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	შესვლის სერვისებთან დაკავშირება ვერ მოხერხდა. შეამოწმეთ ინტერნეტთან კავშირი და განაახლეთ გვერდი.
 acct_sms_expired	SMS სესიას ვადა გაუვიდა — მოითხოვეთ ახალი კოდი.
+lang_search_placeholder	ძიება {n} ენაში…
+lang_search_label	ენების ძიება
+lang_no_match	შესაბამისი ვერ მოიძებნა
+boot_loading	იტვირთება…
+boot_loading_pct	იტვირთება {n}%
+boot_starting	ეშვება…
+boot_slow	ნელი კავშირის დროს შეიძლება ცოტა მეტი დრო დასჭირდეს.
+boot_failed	ამ გვერდის ჩატვირთვა ვერ მოხერხდა. შეამოწმეთ კავშირი.
+boot_failed_start	ამ გვერდის გაშვება ვერ მოხერხდა. სცადეთ სრული გადატვირთვა ქეშის გარეშე.
+boot_no_webgl	ამ გვერდს სჭირდება WebGL, რომელიც ამ ბრაუზერში გამორთულია.
+boot_reload	გადატვირთვა

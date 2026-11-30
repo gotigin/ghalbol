@@ -113,5 +113,16 @@ acct_verify_sent	I-imeyili yokuqinisekisa ithunyelwe — bheka ibhokisi lakho
 notfound_title	Ikhasi alitholakalanga — Ghal Bol
 notfound_h1	Ikhasi alitholakalanga
 notfound_body	Akukho lutho kuleli kheli. Isixhumanisi sesimemo sibukeka njenge-ghalbol.com/connect/… — hlola ukuthi sikopishwe ngokuphelele.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Akukwazekanga ukufinyelela amasevisi okungena. Hlola uxhumano lwakho lwe-inthanethi bese uvuselela ikhasi.
 acct_sms_expired	Iseshini ye-SMS iphelile — cela ikhodi entsha.
+lang_search_placeholder	Sesha izilimi eziyi-{n}…
+lang_search_label	Sesha izilimi
+lang_no_match	Akukho okuhambisanayo
+boot_loading	Kuyalayishwa…
+boot_loading_pct	Kuyalayishwa {n}%
+boot_starting	Kuyaqalwa…
+boot_slow	Uxhumano oluhamba kancane lungathatha isikhathi esithe xaxa.
+boot_failed	Leli khasi alikwazanga ukulayishwa. Hlola uxhumano lwakho lwe-inthanethi.
+boot_failed_start	Leli khasi alikwazanga ukuqala. Zama ukulivuselela ngokuphelele.
+boot_no_webgl	Leli khasi lidinga i-WebGL, evaliwe kulesi siphequluli.
+boot_reload	Layisha kabusha

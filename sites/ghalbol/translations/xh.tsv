@@ -113,5 +113,16 @@ acct_verify_sent	I-imeyile yokuqinisekisa ithunyelwe — jonga ibhokisi yakho
 notfound_title	Iphepha alifunyanwanga — Ghal Bol
 notfound_h1	Iphepha alifunyanwanga
 notfound_body	Akukho nto kule dilesi. Ikhonkco lesimemo libonakala njenge-ghalbol.com/connect/… — jonga ukuba likotshiwe ngokupheleleyo.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Akukwazekanga ukufikelela kwiinkonzo zokungena. Khangela uqhagamshelo lwakho lwe-intanethi uze uhlaziye iphepha.
 acct_sms_expired	Iseshoni ye-SMS iphelile — cela ikhowudi entsha.
+lang_search_placeholder	Khangela iilwimi ezili-{n}…
+lang_search_label	Khangela iilwimi
+lang_no_match	Akukho nto ihambelanayo
+boot_loading	Kulayishwa…
+boot_loading_pct	Kulayishwa {n}%
+boot_starting	Kuyaqaliswa…
+boot_slow	Uqhagamshelo olucothayo lungathatha ixesha elide kancinci.
+boot_failed	Eli phepha alikwazanga ukulayishwa. Khangela uqhagamshelo lwakho lwe-intanethi.
+boot_failed_start	Eli phepha alikwazanga ukuqalisa. Zama ukulihlaziya ngokupheleleyo.
+boot_no_webgl	Eli phepha lifuna i-WebGL, evaliweyo kwesi sikhangeli.
+boot_reload	Layisha kwakhona

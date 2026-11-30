@@ -113,5 +113,16 @@ acct_verify_sent	Thutlukna e-mail a thawn a — inbox en rawh
 notfound_title	Phek a awm lo — Ghal Bol
 notfound_h1	Phek a awm lo
 notfound_body	He address-ah engmah a awm lo. Invite link chu ghalbol.com/connect/… ang a ni — a kim takin copy a ni em en rawh.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Luhna rawngbawlna nen kan inzawm thei lo. I internet inzawmna en la, phek hi tihthar leh rawh.
 acct_sms_expired	SMS session a tawp tawh — code thar dil rawh.
+lang_search_placeholder	Ṭawng {n} zawng rawh…
+lang_search_label	Ṭawng zawng rawh
+lang_no_match	Hmuh tur a awm lo
+boot_loading	A hawng mek…
+boot_loading_pct	A hawng mek {n}%
+boot_starting	A ṭan mek…
+boot_slow	Inzawmna a muan chuan hun rei deuh a duh thei.
+boot_failed	He phek hi a hawng thei lo. Inzawmna en rawh.
+boot_failed_start	He phek hi a ṭan thei lo. Phek hi a kim takin tihthar leh rawh.
+boot_no_webgl	He phek hian WebGL a mamawh a, he browser-ah hian tihthih a ni.
+boot_reload	Tihthar leh

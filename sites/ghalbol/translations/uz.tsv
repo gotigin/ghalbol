@@ -113,5 +113,16 @@ acct_verify_sent	Tasdiqlash xati yuborildi — kiruvchi qutini tekshiring
 notfound_title	Sahifa topilmadi — Ghal Bol
 notfound_h1	Sahifa topilmadi
 notfound_body	Bu manzilda hech narsa yo'q. Taklif havolasi ghalbol.com/connect/… ga o'xshaydi — to'liq nusxa olinganini tekshiring.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Kirish xizmatlariga ulanib boʻlmadi. Internet aloqasini tekshiring va sahifani yangilang.
 acct_sms_expired	SMS seansi muddati tugadi — yangi kod so'rang.
+lang_search_placeholder	{n} til orasidan qidirish…
+lang_search_label	Tillarni qidirish
+lang_no_match	Mos natija yoʻq
+boot_loading	Yuklanmoqda…
+boot_loading_pct	Yuklanmoqda {n}%
+boot_starting	Ishga tushmoqda…
+boot_slow	Aloqa sekin boʻlsa, biroz koʻproq vaqt ketishi mumkin.
+boot_failed	Bu sahifani yuklab boʻlmadi. Aloqani tekshiring.
+boot_failed_start	Bu sahifani ishga tushirib boʻlmadi. Sahifani keshsiz toʻliq qayta yuklab koʻring.
+boot_no_webgl	Bu sahifa uchun WebGL kerak, lekin u ushbu brauzerda oʻchirilgan.
+boot_reload	Qayta yuklash

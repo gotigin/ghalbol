@@ -113,5 +113,16 @@ acct_verify_sent	Naipadala ang e-mail sa pag-verify — tingnan ang inbox mo
 notfound_title	Hindi natagpuan ang pahina — Ghal Bol
 notfound_h1	Hindi natagpuan ang pahina
 notfound_body	Walang anuman sa adres na ito. Ang link ng imbitasyon ay mukhang ghalbol.com/connect/… — tiyaking nakopya nang buo.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Hindi makakonekta sa mga serbisyo ng pag-sign in. Tingnan ang koneksyon mo sa internet at i-refresh ang pahina.
 acct_sms_expired	Nag-expire na ang SMS session — humingi ng bagong code.
+lang_search_placeholder	Maghanap sa {n} wika…
+lang_search_label	Maghanap ng wika
+lang_no_match	Walang tumutugma
+boot_loading	Nilo-load…
+boot_loading_pct	Nilo-load {n}%
+boot_starting	Sinisimulan…
+boot_slow	Maaaring medyo matagalan kung mabagal ang koneksyon.
+boot_failed	Hindi ma-load ang pahinang ito. Tingnan ang koneksyon mo.
+boot_failed_start	Hindi masimulan ang pahinang ito. Subukan itong i-reload nang hindi ginagamit ang cache.
+boot_no_webgl	Kailangan ng pahinang ito ang WebGL, na naka-off sa browser na ito.
+boot_reload	I-reload

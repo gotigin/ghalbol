@@ -69,6 +69,12 @@
       return alias && alias.trim() ? alias.trim() : "";
     }
 
+    // The alias comes from the URL: anyone can put markup there. Escape it
+    // before it goes into innerHTML (it used to run script on ghalbol.com).
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    }
+
     function isHexKey(value) {
       return /^[0-9a-fA-F]{64,66}$/.test(value);
     }
@@ -121,6 +127,9 @@
       const alias = aliasFromQuery();
       const app = "ghalbol://connect/" + key;
       const display = alias ? alias : key.slice(0, 8) + "…" + key.slice(-4);
+      // Isolated, so an RTL page does not reorder it: the shortened key is
+      // always left-to-right; an alias takes the direction of its own script.
+      const keyRun = `<bdi${alias ? "" : ' dir="ltr"'}>${escapeHtml(display)}</bdi>`;
       const embedded = embeddedBrowser();
       const warn = embedded
         ? `<div class="warn"><strong data-i18n="invite_embedded_title">Opened inside another app (e.g. WhatsApp)</strong><p data-i18n="invite_embedded_body">This built-in browser cannot open Ghal Bol. Tap the menu and open this page in Chrome, or copy the app link and paste it in Ghal Bol → Join.</p></div>`
@@ -129,7 +138,7 @@
       return `
         <p class="eyebrow center" data-i18n="invite_kicker">Invitation</p>
         <h1 data-i18n="invite_h1">Join on Ghal Bol</h1>
-        <p class="center"><strong>${display}</strong></p>
+        <p class="center"><strong>${keyRun}</strong></p>
         ${warn}
         ${open}
         <button class="btn primary block" id="copy-web" type="button" data-i18n="copy_web">Copy web link</button>

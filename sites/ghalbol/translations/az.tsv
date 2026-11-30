@@ -113,5 +113,16 @@ acct_verify_sent	Təsdiq e-poçtu göndərildi — gələnlər qutusuna baxın
 notfound_title	Səhifə tapılmadı — Ghal Bol
 notfound_h1	Səhifə tapılmadı
 notfound_body	Bu ünvanda heç nə yoxdur. Dəvət keçidi ghalbol.com/connect/… kimi görünür — tam kopyalandığını yoxlayın.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Giriş xidmətlərinə qoşulmaq mümkün olmadı. İnternet bağlantınızı yoxlayın və səhifəni yeniləyin.
 acct_sms_expired	SMS sessiyasının vaxtı bitdi — yeni kod istəyin.
+lang_search_placeholder	{n} dildə axtarın…
+lang_search_label	Dil axtarın
+lang_no_match	Uyğun dil yoxdur
+boot_loading	Yüklənir…
+boot_loading_pct	Yüklənir {n}%
+boot_starting	İşə salınır…
+boot_slow	Yavaş bağlantıda bu bir az daha uzun çəkə bilər.
+boot_failed	Bu səhifəni yükləmək mümkün olmadı. İnternet bağlantınızı yoxlayın.
+boot_failed_start	Bu səhifəni işə salmaq mümkün olmadı. Səhifəni keşdən yan keçərək yeniləməyə çalışın.
+boot_no_webgl	Bu səhifə üçün WebGL lazımdır, lakin bu brauzerdə o söndürülüb.
+boot_reload	Yenidən yüklə

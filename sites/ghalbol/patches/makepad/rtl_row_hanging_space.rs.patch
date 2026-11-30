@@ -1,0 +1,127 @@
+--- a/draw/src/text/layouter.rs
++++ b/draw/src/text/layouter.rs
+@@ -498,6 +498,22 @@
+     }
+ 
+     fn append_text(&mut self, text: &ShapedText) {
++        // Each piece appended to a row comes logically after the row so far.
++        // In a right-to-left paragraph that is on the row's left, so a later
++        // piece goes in front and the row so far moves right by its width.
++        // Appending it on the right put the space that hangs at a full row's
++        // end (`layout_by_word` appends it on its own) at the right margin:
++        // a right-aligned row then started one space short of the margin and
++        // its first word was clipped at the left edge. A row the grapheme
++        // fallback started (an over-long word) read in the wrong order too.
++        let prepend = self.direction == shaper::Direction::Rtl && !self.glyphs.is_empty();
++        let start_x = if prepend {
++            self.glyphs[0].origin_in_lpxs.x
++        } else {
++            self.current_point_in_lpxs.x
++        };
++        let mut x = start_x;
++        let mut glyphs = Vec::with_capacity(text.glyphs.len());
+         for glyph in &text.glyphs {
+             let mut glyph = LaidoutGlyph {
+                 origin_in_lpxs: Point::ZERO,
+@@ -509,10 +525,20 @@
+                 advance_in_ems: glyph.advance_in_ems,
+                 offset_in_ems: glyph.offset_in_ems,
+             };
+-            glyph.origin_in_lpxs.x = self.current_point_in_lpxs.x;
+-            self.current_point_in_lpxs.x += glyph.advance_in_lpxs();
+-            self.glyphs.push(glyph);
++            glyph.origin_in_lpxs.x = x;
++            x += glyph.advance_in_lpxs();
++            glyphs.push(glyph);
++        }
++        let width_in_lpxs = x - start_x;
++        if prepend {
++            for glyph in &mut self.glyphs {
++                glyph.origin_in_lpxs.x += width_in_lpxs;
++            }
++            self.glyphs.splice(0..0, glyphs);
++        } else {
++            self.glyphs.extend(glyphs);
+         }
++        self.current_point_in_lpxs.x += width_in_lpxs;
+         self.current_row_end += text.text.len();
+     }
+ 
+@@ -2006,6 +2032,61 @@
+         assert!(capped.rows[0].width_in_lpxs <= 100.0 + 0.01);
+     }
+ 
++    // -----------------------------------------------------------------------
++    // Right-to-left rows meet the right margin: the space that hangs at the
++    // end of a full row goes on the row's left, where the row ends.
++    // -----------------------------------------------------------------------
++
++    fn right_aligned_layout(layouter: &mut Layouter, text: &str, max_width: f32) -> Rc<LaidoutText> {
++        layouter.get_or_layout(BorrowedLayoutParams {
++            text,
++            style: super::Style {
++                font_family_id: LATIN_FAMILY.into(),
++                font_size_in_pts: 12.0,
++                color: None,
++            },
++            options: LayoutOptions {
++                max_width_in_lpxs: Some(max_width),
++                wrap: true,
++                align: 1.0,
++                ..LayoutOptions::default()
++            },
++        })
++    }
++
++    #[test]
++    fn a_full_rtl_row_hangs_its_space_on_the_left() {
++        let mut layouter = real_font_layouter();
++        let words = "\u{200F}אבג דהו";
++        // Wide enough for both words, not for the space after them.
++        let words_width = right_aligned_layout(&mut layouter, words, 10_000.0).rows[0].width_in_lpxs;
++        let text = format!("{words} זחט");
++        let max_width = words_width + 0.5;
++        let laidout = right_aligned_layout(&mut layouter, &text, max_width);
++        assert_eq!(laidout.rows.len(), 2);
++        let row = &laidout.rows[0];
++        assert!(row.text.ends_with(' '), "row 1 is {:?}", &*row.text);
++        // The hanging space is the leftmost glyph...
++        assert_eq!(&row.text[row.glyphs[0].cluster..], " ");
++        // ...and the words end exactly at the right margin, none past the left.
++        let ink = &row.glyphs[1..];
++        let left = row.origin_in_lpxs.x + ink[0].origin_in_lpxs.x;
++        let last = ink.last().unwrap();
++        let right = row.origin_in_lpxs.x + last.origin_in_lpxs.x + last.advance_in_lpxs();
++        assert!(left >= -0.01, "first word starts at {left}");
++        assert!((right - max_width).abs() < 0.01, "row ends at {right} of {max_width}");
++    }
++
++    #[test]
++    fn a_latin_row_of_an_rtl_paragraph_ends_on_the_left() {
++        let mut layouter = real_font_layouter();
++        let family = layouter.get_or_load_font_family(LATIN_FAMILY.into());
++        let shaped = family.get_or_shape_in("abc ".into(), crate::text::shaper::Direction::Rtl);
++        // The trailing space comes first from the left; "abc" keeps its order.
++        let clusters: Vec<usize> = shaped.glyphs.iter().map(|glyph| glyph.cluster).collect();
++        assert_eq!(clusters, vec![3, 0, 1, 2]);
++    }
++
+     #[test]
+     fn multiline_ellipsis_counts_explicit_newlines() {
+         let mut layouter = real_font_layouter();
+--- a/draw/src/text/shaper.rs
++++ b/draw/src/text/shaper.rs
+@@ -205,7 +205,12 @@
+                     Direction::Rtl => Some(unicode_bidi::Level::rtl()),
+                 };
+                 let bidi = unicode_bidi::ParagraphBidiInfo::new(text, default_level);
+-                if bidi.is_pure_ltr {
++                // `is_pure_ltr` only says no character is right to left. In a
++                // right-to-left paragraph the levels still differ: a row
++                // `Kumkaj ` keeps its trailing space on the left, where the
++                // row ends, not on the right where its first word must meet
++                // the margin.
++                if bidi.is_pure_ltr && params.direction == Direction::Ltr {
+                     // BiDi confirmed everything resolved to LTR after all
+                     // (e.g. isolated presentation-form characters), so a
+                     // single LTR shape call is still correct and avoids the

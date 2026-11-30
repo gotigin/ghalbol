@@ -113,5 +113,16 @@ acct_verify_sent	Հաստատման նամակն ուղարկվել է — ստ�
 notfound_title	Էջը չի գտնվել — Ghal Bol
 notfound_h1	Էջը չի գտնվել
 notfound_body	Այս հասցեում ոչինչ չկա. Հրավերի հղումը նման է ghalbol.com/connect/… — ստուգեք, որ այն ամբողջությամբ է պատճենվել.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Չհաջողվեց կապ հաստատել մուտքի ծառայությունների հետ։ Ստուգեք ինտերնետային կապը և թարմացրեք էջը։
 acct_sms_expired	SMS նստաշրջանը ավարտվել է — խնդրեք նոր կոդ։
+lang_search_placeholder	Որոնել {n} լեզուների մեջ…
+lang_search_label	Լեզուների որոնում
+lang_no_match	Համապատասխանություն չկա
+boot_loading	Բեռնվում է…
+boot_loading_pct	Բեռնվում է {n}%
+boot_starting	Գործարկվում է…
+boot_slow	Դանդաղ կապի դեպքում կարող է մի փոքր ավելի երկար տևել։
+boot_failed	Այս էջը չհաջողվեց բեռնել։ Ստուգեք կապը։
+boot_failed_start	Այս էջը չհաջողվեց գործարկել։ Փորձեք վերաբեռնել էջն առանց քեշի։
+boot_no_webgl	Այս էջին անհրաժեշտ է WebGL, որն այս դիտարկիչում անջատված է։
+boot_reload	Վերաբեռնել

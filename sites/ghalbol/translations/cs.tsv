@@ -113,5 +113,16 @@ acct_verify_sent	Ověřovací e-mail odeslán — zkontrolujte doručenou poštu
 notfound_title	Stránka nenalezena — Ghal Bol
 notfound_h1	Stránka nenalezena
 notfound_body	Na této adrese nic není. Odkaz pozvánky vypadá takto: ghalbol.com/connect/… — zkontrolujte, že se zkopíroval celý.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Nepodařilo se spojit se službami přihlášení. Zkontrolujte připojení k internetu a obnovte stránku.
 acct_sms_expired	Relace SMS vypršela — vyžádejte si nový kód.
+lang_search_placeholder	Hledejte mezi {n} jazyky…
+lang_search_label	Hledání jazyků
+lang_no_match	Neodpovídá žádný jazyk
+boot_loading	Načítání…
+boot_loading_pct	Načítání {n} %
+boot_starting	Spouštění…
+boot_slow	Při pomalém připojení to může trvat o něco déle.
+boot_failed	Tuto stránku se nepodařilo načíst. Zkontrolujte připojení.
+boot_failed_start	Tuto stránku se nepodařilo spustit. Zkuste ji načíst znovu bez mezipaměti.
+boot_no_webgl	Tato stránka vyžaduje WebGL, které má tento prohlížeč vypnuté.
+boot_reload	Načíst znovu

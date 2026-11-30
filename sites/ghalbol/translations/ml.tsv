@@ -113,5 +113,16 @@ acct_verify_sent	സ്ഥിരീകരണ ഇമെയിൽ അയച്ച�
 notfound_title	പേജ് കണ്ടെത്തിയില്ല — Ghal Bol
 notfound_h1	പേജ് കണ്ടെത്തിയില്ല
 notfound_body	ഈ വിലാസത്തിൽ ഒന്നുമില്ല. ക്ഷണ ലിങ്ക് ഇങ്ങനെ കാണും: ghalbol.com/connect/… — മുഴുവൻ പകർത്തിയോ എന്ന് നോക്കൂ.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	സൈൻ-ഇൻ സേവനങ്ങളുമായി ബന്ധപ്പെടാനായില്ല. നിങ്ങളുടെ ഇന്റർനെറ്റ് പരിശോധിച്ച് പേജ് പുതുക്കൂ.
 acct_sms_expired	SMS സെഷൻ കാലഹരണപ്പെട്ടു — പുതിയ കോഡ് അഭ്യർത്ഥിക്കുക.
+lang_search_placeholder	{n} ഭാഷകളിൽ തിരയൂ…
+lang_search_label	ഭാഷകൾ തിരയൂ
+lang_no_match	ഒന്നും പൊരുത്തപ്പെടുന്നില്ല
+boot_loading	ലോഡ് ചെയ്യുന്നു…
+boot_loading_pct	ലോഡ് ചെയ്യുന്നു {n}%
+boot_starting	ആരംഭിക്കുന്നു…
+boot_slow	കണക്ഷന് വേഗം കുറവാണെങ്കിൽ കുറച്ചുകൂടി സമയമെടുത്തേക്കാം.
+boot_failed	ഈ പേജ് ലോഡ് ചെയ്യാനായില്ല. കണക്ഷൻ പരിശോധിക്കൂ.
+boot_failed_start	ഈ പേജ് ആരംഭിക്കാനായില്ല. പേജ് പൂർണ്ണമായി പുതുക്കി നോക്കൂ.
+boot_no_webgl	ഈ പേജിന് WebGL ആവശ്യമാണ്, പക്ഷേ ഈ ബ്രൗസറിൽ അത് ഓഫാക്കിയിരിക്കുകയാണ്.
+boot_reload	വീണ്ടും ലോഡ് ചെയ്യുക

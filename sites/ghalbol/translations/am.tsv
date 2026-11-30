@@ -113,5 +113,16 @@ acct_verify_sent	የማረጋገጫ ኢሜይል ተልኳል — የገቢ መ�
 notfound_title	ገጹ አልተገኘም — Ghal Bol
 notfound_h1	ገጹ አልተገኘም
 notfound_body	በዚህ አድራሻ ምንም የለም። የግብዣ አገናኝ እንደ ghalbol.com/connect/… ይመስላል — ሙሉ በሙሉ መቅዳቱን ያረጋግጡ።
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	ወደ መግቢያ አገልግሎቶች መድረስ አልተቻለም። የኢንተርኔት ግንኙነትዎን ያረጋግጡና ገጹን ያድሱ።
 acct_sms_expired	የኤስኤምኤስ ክፍለ ጊዜ አብቅቷል — አዲስ ኮድ ይጠይቁ።
+lang_search_placeholder	ከ{n} ቋንቋዎች መካከል ይፈልጉ…
+lang_search_label	ቋንቋዎችን ይፈልጉ
+lang_no_match	የሚዛመድ የለም
+boot_loading	በመጫን ላይ…
+boot_loading_pct	በመጫን ላይ {n}%
+boot_starting	በመጀመር ላይ…
+boot_slow	ዘገምተኛ ግንኙነት ትንሽ ተጨማሪ ጊዜ ሊወስድ ይችላል።
+boot_failed	ይህ ገጽ ሊጫን አልቻለም። ግንኙነቱን ያረጋግጡ።
+boot_failed_start	ይህ ገጽ መጀመር አልቻለም። ገጹን ሙሉ በሙሉ እንደገና ለመጫን ይሞክሩ።
+boot_no_webgl	ይህ ገጽ WebGL ያስፈልገዋል፤ ነገር ግን በዚህ አሳሽ ውስጥ ጠፍቷል።
+boot_reload	እንደገና ጫን

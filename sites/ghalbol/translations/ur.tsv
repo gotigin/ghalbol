@@ -115,3 +115,14 @@ notfound_h1	صفحہ نہیں ملا
 notfound_body	اس پتے پر کچھ نہیں۔ دعوتی لنک ایسا ہوتا ہے: ghalbol.com/connect/… — دیکھیں کہ وہ پورا کاپی ہوا ہے۔
 acct_auth_timeout	سائن اِن سروسز تک رسائی نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور ریفریش کریں۔
 acct_sms_expired	ایس ایم ایس سیشن کی میعاد ختم ہو گئی — نیا کوڈ طلب کریں۔
+lang_search_placeholder	{n} زبانوں میں تلاش کریں…
+lang_search_label	زبانیں تلاش کریں
+lang_no_match	کوئی زبان نہیں ملی
+boot_loading	لوڈ ہو رہا ہے…
+boot_loading_pct	لوڈ ہو رہا ہے {n}%
+boot_starting	شروع ہو رہا ہے…
+boot_slow	سست کنکشن پر تھوڑا زیادہ وقت لگ سکتا ہے۔
+boot_failed	یہ صفحہ لوڈ نہیں ہو سکا۔ اپنا انٹرنیٹ کنکشن چیک کریں۔
+boot_failed_start	یہ صفحہ شروع نہیں ہو سکا۔ صفحے کو مکمل طور پر ریفریش کر کے دیکھیں۔
+boot_no_webgl	اس صفحے کو WebGL درکار ہے، جو اس براؤزر میں بند ہے۔
+boot_reload	دوبارہ لوڈ کریں

@@ -113,5 +113,16 @@ acct_verify_sent	Verificatiemail verzonden — kijk in je inbox
 notfound_title	Pagina niet gevonden — Ghal Bol
 notfound_h1	Pagina niet gevonden
 notfound_body	Op dit adres staat niets. Een uitnodigingslink ziet er zo uit: ghalbol.com/connect/… — kijk of die helemaal is gekopieerd.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	De inlogdiensten zijn niet bereikbaar. Controleer je verbinding en vernieuw de pagina.
 acct_sms_expired	De sms-sessie is verlopen — vraag een nieuwe code aan.
+lang_search_placeholder	Zoek in {n} talen…
+lang_search_label	Talen zoeken
+lang_no_match	Geen passende taal
+boot_loading	Laden…
+boot_loading_pct	Laden {n}%
+boot_starting	Starten…
+boot_slow	Met een trage verbinding kan het iets langer duren.
+boot_failed	Deze pagina kon niet worden geladen. Controleer je verbinding.
+boot_failed_start	Deze pagina kon niet worden gestart. Probeer de pagina geforceerd opnieuw te laden.
+boot_no_webgl	Deze pagina heeft WebGL nodig, maar dat is in deze browser uitgeschakeld.
+boot_reload	Opnieuw laden

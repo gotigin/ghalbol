@@ -113,5 +113,16 @@ acct_verify_sent	Imèl verifikasyon an voye — tcheke bwat resepsyon ou
 notfound_title	Paj la pa jwenn — Ghal Bol
 notfound_h1	Paj la pa jwenn
 notfound_body	Pa gen anyen nan adrès sa a. Yon lyen envitasyon sanble ak ghalbol.com/connect/… — verifye li te kopye nèt.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Nou pa t ka jwenn sèvis koneksyon yo. Verifye koneksyon entènèt ou epi rafrechi paj la.
 acct_sms_expired	Sesyon SMS la fini — mande yon nouvo kòd.
+lang_search_placeholder	Chèche nan {n} lang…
+lang_search_label	Chèche lang
+lang_no_match	Pa gen anyen ki koresponn
+boot_loading	Ap chaje…
+boot_loading_pct	Ap chaje {n}%
+boot_starting	Ap demare…
+boot_slow	Yon koneksyon ki lan ka pran yon ti tan anplis.
+boot_failed	Paj sa a pa t ka chaje. Verifye koneksyon entènèt ou.
+boot_failed_start	Paj sa a pa t ka demare. Eseye rafrechi paj la nèt.
+boot_no_webgl	Paj sa a bezwen WebGL, men navigatè sa a dezaktive l.
+boot_reload	Rechaje

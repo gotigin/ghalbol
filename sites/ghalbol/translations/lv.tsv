@@ -113,5 +113,16 @@ acct_verify_sent	Apstiprinājuma e-pasts nosūtīts — pārbaudiet iesūtni
 notfound_title	Lapa nav atrasta — Ghal Bol
 notfound_h1	Lapa nav atrasta
 notfound_body	Šajā adresē nekā nav. Uzaicinājuma saite izskatās kā ghalbol.com/connect/… — pārbaudiet, vai tā nokopēta pilnībā.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Neizdevās sazināties ar pieteikšanās pakalpojumiem. Pārbaudiet interneta savienojumu un atsvaidziniet lapu.
 acct_sms_expired	SMS sesija ir beigusies — pieprasiet jaunu kodu.
+lang_search_placeholder	Meklējiet starp {n} valodām…
+lang_search_label	Valodu meklēšana
+lang_no_match	Neatbilst neviena valoda
+boot_loading	Notiek ielāde…
+boot_loading_pct	Notiek ielāde: {n}%
+boot_starting	Notiek palaišana…
+boot_slow	Lēna savienojuma gadījumā tas var aizņemt nedaudz ilgāku laiku.
+boot_failed	Šo lapu neizdevās ielādēt. Pārbaudiet savienojumu.
+boot_failed_start	Šo lapu neizdevās palaist. Mēģiniet to atkārtoti ielādēt, apejot kešatmiņu.
+boot_no_webgl	Šai lapai ir nepieciešams WebGL, bet šajā pārlūkprogrammā tas ir izslēgts.
+boot_reload	Pārlādēt

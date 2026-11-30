@@ -1,0 +1,38 @@
+--- a/platform/src/draw_vars.rs
++++ b/platform/src/draw_vars.rs
+@@ -42,8 +42,6 @@
+     #[rust]
+     pub options: CxDrawShaderOptions,
+     #[rust]
+-    pub append_group_id: u64,
+-    #[rust]
+     pub draw_shader_id: Option<DrawShaderId>,
+     #[rust]
+     pub geometry_id: Option<GeometryId>,
+@@ -53,10 +51,26 @@
+     pub texture_slots: [Option<Texture>; DRAW_CALL_TEXTURE_SLOTS],
+     #[rust]
+     pub uniform_buffer_slots: [Option<UniformBuffer>; DRAW_CALL_UNIFORM_BUFFER_SLOTS],
++    // Last 8-aligned field, right before `dyn_instances`: the instance payload
++    // runs from the end of `dyn_instances` straight into the draw struct's
++    // first #[live] field (`as_slice`), so DrawVars must not end in padding.
++    // Placed earlier, 17 four-byte texture slots on wasm32 left 4 bytes of
++    // tail padding and every shader read its instances one float early
++    // (DrawText read colour and atlas coords from the wrong slots: text
++    // drew as coloured bars).
++    #[rust]
++    pub append_group_id: u64,
+     #[rust([0f32; DRAW_CALL_DYN_INSTANCES])]
+     pub dyn_instances: [f32; DRAW_CALL_DYN_INSTANCES],
+ }
+ 
++const _: () = assert!(
++    std::mem::offset_of!(DrawVars, dyn_instances)
++        + std::mem::size_of::<[f32; DRAW_CALL_DYN_INSTANCES]>()
++        == std::mem::size_of::<DrawVars>(),
++    "DrawVars must end with dyn_instances (no tail padding)"
++);
++
+ impl ScriptHook for DrawVars {
+     fn on_after_apply(
+         &mut self,

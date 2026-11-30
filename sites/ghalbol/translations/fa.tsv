@@ -113,5 +113,16 @@ acct_verify_sent	ایمیل تأیید فرستاده شد — صندوق ورو
 notfound_title	صفحه پیدا نشد — Ghal Bol
 notfound_h1	صفحه پیدا نشد
 notfound_body	در این نشانی چیزی نیست. پیوند دعوت این‌گونه است: ghalbol.com/connect/… — بررسی کنید کامل کپی شده باشد.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	دسترسی به خدمات ورود ممکن نشد. اتصال اینترنت خود را بررسی کنید و صفحه را بازخوانی کنید.
 acct_sms_expired	نشست پیامک منقضی شد — کد جدید درخواست کنید.
+lang_search_placeholder	جستجو در {n} زبان…
+lang_search_label	جستجوی زبان‌ها
+lang_no_match	هیچ زبانی پیدا نشد
+boot_loading	در حال بارگذاری…
+boot_loading_pct	در حال بارگذاری {n}%
+boot_starting	در حال راه‌اندازی…
+boot_slow	با اتصال کُند ممکن است کمی بیشتر طول بکشد.
+boot_failed	این صفحه بارگذاری نشد. اتصال اینترنت خود را بررسی کنید.
+boot_failed_start	این صفحه راه‌اندازی نشد. صفحه را به‌طور کامل بازخوانی کنید.
+boot_no_webgl	این صفحه به WebGL نیاز دارد که در این مرورگر غیرفعال شده است.
+boot_reload	بارگذاری مجدد

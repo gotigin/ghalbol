@@ -86,6 +86,9 @@ canvas.full_canvas, canvas {
   transition: opacity 0.3s ease;
 }
 .boot-tag.boot-tag--out { opacity: 0; }
+/* Each line takes its direction from its own words: an English line that a
+   right-to-left pack has not translated yet keeps its full stop at the end. */
+.boot-tag, .boot-status { unicode-bidi: plaintext; }
 .boot-status {
   margin: 8px 0 0;
   min-height: 1.5em;

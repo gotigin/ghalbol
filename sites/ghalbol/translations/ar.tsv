@@ -113,5 +113,16 @@ acct_verify_sent	أُرسلت رسالة التحقق — راجع صندوق ا
 notfound_title	الصفحة غير موجودة — Ghal Bol
 notfound_h1	الصفحة غير موجودة
 notfound_body	لا شيء في هذا العنوان. رابط الدعوة يبدو هكذا: ghalbol.com/connect/… — تأكد أنه نُسخ كاملاً.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	تعذّر الوصول إلى خدمات تسجيل الدخول. تحقّق من اتصالك بالإنترنت وحدّث الصفحة.
 acct_sms_expired	انتهت جلسة الرسالة النصية — اطلب رمزًا جديدًا.
+lang_search_placeholder	ابحث في {n} لغة…
+lang_search_label	البحث في اللغات
+lang_no_match	لا يوجد تطابق
+boot_loading	جارٍ التحميل…
+boot_loading_pct	جارٍ التحميل {n}%
+boot_starting	جارٍ التشغيل…
+boot_slow	قد يستغرق الاتصال البطيء وقتًا أطول قليلًا.
+boot_failed	تعذّر تحميل هذه الصفحة. تحقّق من اتصالك بالإنترنت.
+boot_failed_start	تعذّر تشغيل هذه الصفحة. جرّب تحديث الصفحة تحديثًا كاملًا.
+boot_no_webgl	تحتاج هذه الصفحة إلى WebGL، وهو معطّل في هذا المتصفح.
+boot_reload	إعادة التحميل

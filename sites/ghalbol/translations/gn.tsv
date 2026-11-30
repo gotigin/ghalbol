@@ -113,5 +113,16 @@ acct_verify_sent	Oñemondo ñanduti veve ñemoneĩ — ehecha nde kasilla
 notfound_title	Ndojejuhúi kuatiarogue — Ghal Bol
 notfound_h1	Ndojejuhúi kuatiarogue
 notfound_body	Ndaipóri mba'eve ko tendápe. Joaju ñehenói ojehecha ghalbol.com/connect/…icha — ehecha oñemonguatiaha'e opaite.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Ndaikatúi ojehupyty jeike mba’epytyvõ. Ehecha nde ñanduti ñembojoaju ha embopyahu ko kuatiarogue.
 acct_sms_expired	SMS jehecha opa — eju'i peteĩ código pyahu.
+lang_search_placeholder	Eheka {n} ñe’ẽ apytépe…
+lang_search_label	Eheka ñe’ẽ
+lang_no_match	Ndaipóri ojojoguáva
+boot_loading	Oñemyenyhẽhína…
+boot_loading_pct	Oñemyenyhẽhína {n}%
+boot_starting	Oñepyrũhína…
+boot_slow	Ñembojoaju mbeguéva ndive ikatu hi’areve’imi.
+boot_failed	Ko kuatiarogue ndaikatúi oñemyenyhẽ. Ehecha nde ñanduti ñembojoaju.
+boot_failed_start	Ko kuatiarogue ndaikatúi oñepyrũ. Eha’ã embopyahupaite kuatiarogue.
+boot_no_webgl	Ko kuatiarogue oikotevẽ WebGL, ko kundahára omboguéva.
+boot_reload	Emyenyhẽjey

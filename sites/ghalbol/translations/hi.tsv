@@ -115,3 +115,14 @@ notfound_h1	पृष्ठ नहीं मिला
 notfound_body	इस पते पर कुछ नहीं है। निमंत्रण लिंक ऐसा दिखता है: ghalbol.com/connect/… — जाँचें कि वह पूरा कॉपी हुआ है।
 acct_auth_timeout	साइन-इन सेवाओं तक पहुँच नहीं हो सकी। अपना कनेक्शन जाँचें और पेज रीफ़्रेश करें।
 acct_sms_expired	एसएमएस सत्र समाप्त हो गया — नया कोड मँगवाएँ।
+lang_search_placeholder	{n} भाषाओं में खोजें…
+lang_search_label	भाषाएँ खोजें
+lang_no_match	कोई मेल नहीं मिला
+boot_loading	लोड हो रहा है…
+boot_loading_pct	लोड हो रहा है {n}%
+boot_starting	शुरू हो रहा है…
+boot_slow	धीमे कनेक्शन पर थोड़ा ज़्यादा समय लग सकता है।
+boot_failed	यह पेज लोड नहीं हो सका। अपना कनेक्शन जाँचें।
+boot_failed_start	यह पेज शुरू नहीं हो सका। हार्ड रीफ़्रेश करके देखें।
+boot_no_webgl	इस पेज को WebGL चाहिए, जो इस ब्राउज़र में बंद है।
+boot_reload	फिर से लोड करें

@@ -113,5 +113,16 @@ acct_verify_sent	تصديقي اي ميل موڪلي وئي — پنهنجو ا�
 notfound_title	صفحو نه مليو — Ghal Bol
 notfound_h1	صفحو نه مليو
 notfound_body	هن پتي تي ڪجهه ناهي. دعوت جو لنڪ ghalbol.com/connect/… جهڙو ڏسجي ٿو — ڏسو ته مڪمل ڪاپي ٿيو هو.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	سائن ان جي خدمتن سان رابطو نه ٿي سگهيو. پنهنجو انٽرنيٽ جانچيو ۽ صفحو تازو ڪريو.
 acct_sms_expired	ايس ايم ايس سيشن ختم ٿي وئي — نئون ڪوڊ گهرايو.
+lang_search_placeholder	{n} ٻولين ۾ ڳوليو…
+lang_search_label	ٻوليون ڳوليو
+lang_no_match	ڪا ٻولي نه ملي
+boot_loading	لوڊ ٿي رهيو آهي…
+boot_loading_pct	لوڊ ٿي رهيو آهي {n}%
+boot_starting	شروع ٿي رهيو آهي…
+boot_slow	سست ڪنيڪشن تي ٿورو وڌيڪ وقت لڳي سگهي ٿو.
+boot_failed	هي صفحو لوڊ نه ٿي سگهيو. پنهنجو انٽرنيٽ ڪنيڪشن جانچيو.
+boot_failed_start	هي صفحو شروع نه ٿي سگهيو. صفحي کي مڪمل طور تازو ڪري ڏسو.
+boot_no_webgl	هن صفحي کي WebGL گهرجي، جيڪو هن برائوزر ۾ بند ٿيل آهي.
+boot_reload	ٻيهر لوڊ ڪريو

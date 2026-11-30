@@ -113,5 +113,16 @@ acct_verify_sent	Intbagħat l-imejl tal-verifika — iċċekkja l-kaxxa
 notfound_title	Il-paġna ma nstabitx — Ghal Bol
 notfound_h1	Il-paġna ma nstabitx
 notfound_body	M'hemm xejn f'dan l-indirizz. Ħolqa ta' stedina tidher bħal ghalbol.com/connect/… — iċċekkja li ġiet ikkupjata kollha.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Ma setgħux jintlaħqu s-servizzi tad-dħul. Iċċekkja l-konnessjoni tal-internet tiegħek u aġġorna l-paġna.
 acct_sms_expired	Is-sessjoni tal-SMS skadiet — itlob kodiċi ġdid.
+lang_search_placeholder	Fittex fost {n}-il lingwa…
+lang_search_label	Fittex il-lingwi
+lang_no_match	Xejn ma jaqbel
+boot_loading	Qed jitgħabba…
+boot_loading_pct	Qed jitgħabba {n}%
+boot_starting	Qed jibda…
+boot_slow	B’konnessjoni bil-mod, it-tagħbija tista’ ddum ftit aktar.
+boot_failed	Din il-paġna ma setgħetx titgħabba. Iċċekkja l-konnessjoni.
+boot_failed_start	Din il-paġna ma setgħetx tibda. Ipprova terġa’ tgħabbi l-paġna bis-sħiħ.
+boot_no_webgl	Din il-paġna teħtieġ WebGL, li huwa mitfi f’dan il-browser.
+boot_reload	Erġa’ għabbi

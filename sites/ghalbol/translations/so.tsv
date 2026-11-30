@@ -113,5 +113,16 @@ acct_verify_sent	Iimaylka xaqiijinta waa la diray — eeg sanduuqa fariimahaaga
 notfound_title	Bogga lama helin — Ghal Bol
 notfound_h1	Bogga lama helin
 notfound_body	Cinwaankan waxba kuma jiraan. Xiriirka casuumaadda wuxuu u eg yahay ghalbol.com/connect/… — hubi in si buuxda loo koobiyey.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Lama gaari karin adeegyada soo galitaanka. Hubi xiriirka internetkaaga, kadibna cusboonaysii bogga.
 acct_sms_expired	Fadhiga SMS wuu dhacay — codso koodh cusub.
+lang_search_placeholder	Ka raadi {n} luqadood…
+lang_search_label	Raadi luqadaha
+lang_no_match	Ma jiro wax u dhigma
+boot_loading	Waa la soo rarayaa…
+boot_loading_pct	Waa la soo rarayaa {n}%
+boot_starting	Waa la bilaabayaa…
+boot_slow	Xiriir gaabis ah wuxuu qaadan karaa waqti yar oo dheeraad ah.
+boot_failed	Boggan lama soo rari karin. Hubi xiriirka internetkaaga.
+boot_failed_start	Boggan ma bilaabmi karin. Isku day inaad si buuxda u cusboonaysiiso bogga.
+boot_no_webgl	Boggan wuxuu u baahan yahay WebGL, oo daalacahan uu damiyay.
+boot_reload	Dib u soo rar

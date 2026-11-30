@@ -113,5 +113,16 @@ acct_verify_sent	थारबिजिरनाय इमेल दैथाय 
 notfound_title	बिलाइ मोनाखै — Ghal Bol
 notfound_h1	बिलाइ मोनाखै
 notfound_body	बे थंआव जेबो गैया. बोसोन लिंक आ ghalbol.com/connect/… बादि नुयो — गासैबो कपि जादों ना नाय.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	साइन इन सेवाफोरजों सोमोन्दो दाजाबनो हायाखै। नोंनि इन्टारनेट सोमोन्दोखौ नायफिन आरो बिलाइखौ गोदान खालाम।
 acct_sms_expired	एसएमएस सेसन खुंनाय जादों — गोदान कोड बिनाय।
+lang_search_placeholder	{n} रावआव नागिर…
+lang_search_label	राव नागिर
+lang_no_match	जेबो मिलायाखै
+boot_loading	लोड जागासिनो…
+boot_loading_pct	लोड जागासिनो {n}%
+boot_starting	जागायगासिनो…
+boot_slow	सोमोन्दो लासै जायोब्ला इसे बांसिन सम नांगोन।
+boot_failed	बे बिलाइखौ लोड खालामनो हायाखै। सोमोन्दोखौ नायफिन।
+boot_failed_start	बे बिलाइआ जागायनो हायाखै। बिलाइखौ आबुंयै गोदान खालामनानै नाजा।
+boot_no_webgl	बे बिलाइनो WebGL नांगौ, नाथाय बे ब्राउजारआव बेखौ बन्द खालामनाय दं।
+boot_reload	फिन लोड खालाम

@@ -113,5 +113,16 @@ acct_verify_sent	Номаи тасдиқ фиристода шуд — қутт�
 notfound_title	Саҳифа ёфт нашуд — Ghal Bol
 notfound_h1	Саҳифа ёфт нашуд
 notfound_body	Дар ин нишонӣ чизе нест. Пайванди даъват мисли ghalbol.com/connect/… менамояд — тафтиш кунед, ки пурра нусха бардошта шудааст.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Ба хадамоти воридшавӣ пайваст шудан нашуд. Пайвасти интернетро санҷед ва саҳифаро нав кунед.
 acct_sms_expired	Сессияи SMS ба охир расид — рамзи нав дархост кунед.
+lang_search_placeholder	Ҷустуҷӯ дар {n} забон…
+lang_search_label	Ҷустуҷӯи забонҳо
+lang_no_match	Натиҷаи мувофиқ нест
+boot_loading	Бор карда мешавад…
+boot_loading_pct	Бор карда мешавад {n}%
+boot_starting	Оғоз мешавад…
+boot_slow	Бо пайвасти суст ин метавонад каме бештар вақт гирад.
+boot_failed	Ин саҳифаро бор кардан нашуд. Пайвастро санҷед.
+boot_failed_start	Ин саҳифаро оғоз кардан нашуд. Саҳифаро бе кэш пурра аз нав бор карда бинед.
+boot_no_webgl	Ин саҳифа ба WebGL ниёз дорад, аммо он дар ин браузер хомӯш карда шудааст.
+boot_reload	Аз нав бор кардан

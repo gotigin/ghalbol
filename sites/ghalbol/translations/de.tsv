@@ -113,5 +113,16 @@ acct_verify_sent	Bestätigungs-E-Mail gesendet — prüfen Sie Ihren Posteingang
 notfound_title	Seite nicht gefunden — Ghal Bol
 notfound_h1	Seite nicht gefunden
 notfound_body	Unter dieser Adresse liegt nichts. Ein Einladungslink sieht so aus: ghalbol.com/connect/… — prüfen Sie, ob er vollständig kopiert wurde.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Die Anmeldedienste konnten nicht erreicht werden. Prüfen Sie Ihre Internetverbindung und laden Sie die Seite neu.
 acct_sms_expired	Die SMS-Sitzung ist abgelaufen – fordere einen neuen Code an.
+lang_search_placeholder	{n} Sprachen durchsuchen…
+lang_search_label	Sprachen durchsuchen
+lang_no_match	Keine passende Sprache
+boot_loading	Wird geladen…
+boot_loading_pct	Wird geladen: {n} %
+boot_starting	Wird gestartet…
+boot_slow	Bei einer langsamen Verbindung kann es etwas länger dauern.
+boot_failed	Diese Seite konnte nicht geladen werden. Prüfen Sie Ihre Verbindung.
+boot_failed_start	Diese Seite konnte nicht gestartet werden. Versuchen Sie, die Seite vollständig neu zu laden.
+boot_no_webgl	Diese Seite benötigt WebGL, das in diesem Browser deaktiviert ist.
+boot_reload	Neu laden

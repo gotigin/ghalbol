@@ -113,5 +113,16 @@ acct_verify_sent	Το e-mail επαλήθευσης στάλθηκε — ελέ�
 notfound_title	Η σελίδα δεν βρέθηκε — Ghal Bol
 notfound_h1	Η σελίδα δεν βρέθηκε
 notfound_body	Σε αυτή τη διεύθυνση δεν υπάρχει τίποτα. Ένας σύνδεσμος πρόσκλησης μοιάζει έτσι: ghalbol.com/connect/… — ελέγξτε ότι αντιγράφηκε ολόκληρος.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Δεν ήταν δυνατή η επικοινωνία με τις υπηρεσίες σύνδεσης. Ελέγξτε τη σύνδεσή σας στο ίντερνετ και ανανεώστε τη σελίδα.
 acct_sms_expired	Η συνεδρία SMS έληξε — ζητήστε νέο κωδικό.
+lang_search_placeholder	Αναζήτηση σε {n} γλώσσες…
+lang_search_label	Αναζήτηση γλωσσών
+lang_no_match	Καμία γλώσσα δεν ταιριάζει
+boot_loading	Φόρτωση…
+boot_loading_pct	Φόρτωση {n}%
+boot_starting	Εκκίνηση…
+boot_slow	Με αργή σύνδεση μπορεί να χρειαστεί λίγο περισσότερος χρόνος.
+boot_failed	Δεν ήταν δυνατή η φόρτωση της σελίδας. Ελέγξτε τη σύνδεση.
+boot_failed_start	Δεν ήταν δυνατή η εκκίνηση της σελίδας. Δοκιμάστε αναγκαστική ανανέωση της σελίδας.
+boot_no_webgl	Αυτή η σελίδα χρειάζεται WebGL, το οποίο είναι απενεργοποιημένο σε αυτό το πρόγραμμα περιήγησης.
+boot_reload	Επαναφόρτωση

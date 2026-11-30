@@ -113,5 +113,16 @@ acct_verify_sent	සත්‍යාපන ඊමේල් යවන ලදි �
 notfound_title	පිටුව හමු නොවීය — Ghal Bol
 notfound_h1	පිටුව හමු නොවීය
 notfound_body	මෙම ලිපිනයේ කිසිවක් නැත. ආරාධනා සබැඳිය ghalbol.com/connect/… මෙන් පෙනේ — සම්පූර්ණයෙන් පිටපත් වූයේ දැයි බලන්න.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	පිවිසුම් සේවා වෙත ළඟා විය නොහැකි විය. ඔබේ අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කර පිටුව නැවත පූරණය කරන්න.
 acct_sms_expired	SMS සැසිය කල් ඉකුත් විය — නව කේතයක් ඉල්ලන්න.
+lang_search_placeholder	භාෂා {n}ක් අතර සොයන්න…
+lang_search_label	භාෂා සොයන්න
+lang_no_match	ගැළපීමක් නැත
+boot_loading	පූරණය වෙමින්…
+boot_loading_pct	පූරණය වෙමින් {n}%
+boot_starting	ආරම්භ වෙමින්…
+boot_slow	මන්දගාමී සම්බන්ධතාවයකදී තව ටිකක් වැඩි කාලයක් ගත විය හැක.
+boot_failed	මෙම පිටුව පූරණය කළ නොහැකි විය. සම්බන්ධතාවය පරීක්ෂා කරන්න.
+boot_failed_start	මෙම පිටුව ආරම්භ කළ නොහැකි විය. පිටුව සම්පූර්ණයෙන් නැවත පූරණය කර බලන්න.
+boot_no_webgl	මෙම පිටුවට WebGL අවශ්‍ය වේ, නමුත් මෙම බ්‍රව්සරයේ එය අක්‍රිය කර ඇත.
+boot_reload	නැවත පූරණය කරන්න

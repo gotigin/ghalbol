@@ -1,13 +1,11 @@
-# ghalbol.com — static site + Firebase Analytics
+# ghalbol.com — Makepad home + HTML pages + Firebase Analytics
 
-Package **`ghalbol-website`**. Same Hosting layout as Kumkaj/Wadhu sites
-(`sites/<name>/`), without a Makepad wasm SPA: invite handoff, Linux download,
-privacy, and App Links.
+Package **`ghalbol-site`**. Same Hosting layout as Kumkaj/Wadhu sites
+(`sites/<name>/`): a Makepad wasm home at `/`, plus HTML pages for invite
+handoff, Linux download, account, legal text, and App Links.
 
 ```text
 static/                 ← source tree (edit here)
-  index.html            ← brand landing + SPA routes (/connect, /privacy, /terms, /support, /data-deletion, /about, /download/linux)
-                          (WebSite + SoftwareApplication JSON-LD in <head>)
   404.html              ← not-found page; Hosting serves it with status 404 for paths no file or route matches
   robots.txt / sitemap.xml
   media/                ← what the page loads: icon.webp, feature.webp; link-preview.jpg
@@ -40,6 +38,76 @@ Chat runs in **`ghalbol_app`** / Android — not in the browser.
   commit the picture, deploy. `stage-public.sh` adds a hash of the file to
   its address, because those apps keep a preview for days.
 
+## Makepad home (`/`)
+
+The home is the `ghalbol-site` wasm (src/), staged by `scripts/stage-public.sh`
+with `cargo makepad wasm --no-threads --strip` (single-threaded like the Kumkaj
+sites: no COOP/COEP headers, so popup sign-in and reCAPTCHA on /account keep
+working). The build also passes `-Z trim-paths --config
+'profile.release.trim-paths="object"'` after `build` (cargo-makepad sets
+`RUSTFLAGS` itself; arguments after `build` reach cargo unchanged), so panic
+locations and `file!()` read `/rustc/<hash>/library/…`,
+`/cargo/git/<id>/<rev>/…` (Makepad), `/cargo/registry/<id>/<crate>-<version>/…`
+or a workspace-relative path, never `$HOME/.rustup` or `$HOME/.cargo`.
+Check: `grep -aoE '/home/[a-z0-9_]+/[^/]*/' sites/ghalbol/public/*.wasm | sort | uniq -c`
+— nothing (2026-11-30). The last strings were Makepad's `script_mod!`
+storing `env!("CARGO_MANIFEST_DIR")` (ghalbol-site and the makepad-platform,
+-draw, -widgets checkout folders under `$HOME/.cargo/git/checkouts`, which
+name the OS user) plus one in `desktop_style.rs`; no compiler flag remaps
+`env!`. The site patch `web_manifest_dir_no_host_path`
+(`docs/WEB_SITE.md` § Makepad patches) keeps the real folder on native only
+and gives the wasm `/makepad/<dir in the checkout>` or
+`/workspace/sites/ghalbol`, which the web loader only matches resource
+paths against, so every resource URL is what it was. Changing the setting
+recompiles everything once (std included).
+
+- **Headers** (`firebase.json`): `/` gets its own CSP with `'wasm-unsafe-eval'`
+  and `'unsafe-eval'` (the wasm compile and `wasm_bridge.js`); every other page
+  gets the HTML policy, which allows Firebase Auth (`apis.google.com`) and
+  reCAPTCHA (`www.google.com/recaptcha/`, `www.gstatic.com/recaptcha/`).
+  Firebase's own `/__/` pages are left out of it. The shell, its JS, CSS, packs
+  and HTML revalidate on every visit; the hashed `.wasm` is immutable.
+- **Fonts**: every face is listed in `app_main!` (`font_assets`).
+  `resources/fonts/SiteCJK-*.otf` are cut to the zh / zh-Hant / ja / ko packs
+  by `scripts/site-cjk-font.sh` (pinned Noto Sans CJK Sans2.004) — rerun it when
+  one of those packs changes. Staging drops the unused `makepad_widgets` fonts.
+- **Makepad patches**: `patches/makepad/*.patch` are applied to the 1f60033
+  checkout by `scripts/makepad-tools.sh` before each wasm build, after the
+  workspace web patches. The site's Rust code does not depend on them to
+  compile. That checkout is also what `apps/ghalbol` builds from, so each
+  patch reaches the **app** on its next compile of the patched crate. What
+  each one fixes and changes in the app (table in
+  [`docs/WEB_SITE.md`](../../docs/WEB_SITE.md) § Makepad patches):
+  - `wasm_draw_vars_no_tail_padding` — text drew as coloured bars on wasm32.
+    App: no visible change.
+  - `rtl_paragraph_direction` — paragraphs that start with U+200F / U+061C
+    are laid out right to left. App: the same for its text with that mark.
+  - `rtl_row_hanging_space` — a full RTL row started a space short of the
+    right margin. App: wrapped RTL rows (with the mark) meet the margin.
+  - `line_break_script_punctuation` — Arabic / Urdu, Devanagari and CJK
+    closing punctuation no longer starts a row. App: same wrapping change.
+  - `line_break_cjk_opening_brackets` — `〈《「『【（` no longer end a row.
+    App: same wrapping change.
+  - `line_break_complex_runs_whole` — Thai, Lao, Khmer and Burmese wrap at
+    spaces and zero-width spaces, not inside words. App: same; a run wider
+    than a row still breaks between grapheme clusters.
+  - `button_light_page_label_hover` — light home nav labels stay ink on hover
+    (no white-on-white wash from the dark-theme label mixes). App: none.
+  - `sdf_hairline_glyph_no_box` — `。` and other hairline glyphs no longer
+    draw as grey boxes. App: same fix for its SDF text.
+  - `text_atlas_pressure` — a glyph atlas too small for one frame no longer
+    garbles all text. App: only when the atlas is full (MSDF upgrades are
+    declined; after a second overflow glyphs rasterize smaller and softer).
+  - `text_flow_paragraph_align` — right-aligned RTL prose. App: none.
+  - `wasm_no_threads_sdf_outlines` — no `Cx::spawn_worker is unsupported`
+    error on every load; SDF-only outlines without atomics. App: none.
+  - `web_font_pending_not_missing` — no "not packaged" error for a font
+    still downloading. App: none.
+- **Start-up screen** (`shell/`): shows real download progress, follows the
+  visitor's language (`boot_*` rows in the packs), and turns into a Reload /
+  help state on any failed start. Makepad's crash reports to `/api/crash` and
+  `/$report_error` are answered in the page (Hosting has no such endpoint).
+
 ## Firebase
 
 | Item | Value |
@@ -54,11 +122,12 @@ the Makepad app — Hosting-only + client Analytics is intentional.
 
 ## Languages
 
-Static HTML, not a wasm home. `i18n/en.tsv` is the English source.
+`i18n/en.tsv` is the English source (src/locale.rs mirrors it for the wasm).
 `translations/<code>.tsv` (110 packs; `hi` and `ur` are real) is copied to
 `public/i18n/` by `stage-public.sh` and `deploy-firebase.sh`. Pages mark copy
 with `data-i18n`. `lang-nav.js` writes `#l=<code>`; `site-i18n.js` fetches the
-pack. Legal bodies stay English. Devanagari and Arabic fonts are in
+pack. Legal bodies stay English (marked `lang="en" dir="ltr"`, so they read
+correctly on a right-to-left page). Devanagari and Arabic fonts are in
 `static/fonts/`. Check: `./sites/ghalbol/scripts/check-translations.sh`.
 Verify steps: [`docs/WEB_SITE.md`](../../docs/WEB_SITE.md).
 

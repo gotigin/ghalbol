@@ -113,5 +113,16 @@ acct_verify_sent	ସତ୍ୟାପନ ଇମେଲ ପଠାଗଲା — ଇ�
 notfound_title	ପୃଷ୍ଠା ମିଳିଲା ନାହିଁ — Ghal Bol
 notfound_h1	ପୃଷ୍ଠା ମିଳିଲା ନାହିଁ
 notfound_body	ଏହି ଠିକଣାରେ କିଛି ନାହିଁ. ନିମନ୍ତ୍ରଣ ଲିଙ୍କ ghalbol.com/connect/… ପରି ଦେଖାଯାଏ — ସମ୍ପୂର୍ଣ୍ଣ କପି ହେଲା କି ଦେଖନ୍ତୁ.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	ସାଇନ-ଇନ ସେବା ସହିତ ଯୋଗାଯୋଗ ହୋଇପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୃଷ୍ଠାଟି ରିଫ୍ରେସ କରନ୍ତୁ।
 acct_sms_expired	SMS ସେସନ୍ ସମାପ୍ତ ହେଲା — ନୂଆ କୋଡ୍ ମାଗନ୍ତୁ।
+lang_search_placeholder	{n} ଭାଷାରେ ଖୋଜନ୍ତୁ…
+lang_search_label	ଭାଷା ଖୋଜନ୍ତୁ
+lang_no_match	କିଛି ମେଳ ଖାଉନାହିଁ
+boot_loading	ଲୋଡ ହେଉଛି…
+boot_loading_pct	ଲୋଡ ହେଉଛି {n}%
+boot_starting	ଆରମ୍ଭ ହେଉଛି…
+boot_slow	ସଂଯୋଗ ଧୀର ଥିଲେ ଟିକେ ଅଧିକ ସମୟ ଲାଗିପାରେ।
+boot_failed	ଏହି ପୃଷ୍ଠା ଲୋଡ ହୋଇପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ସଂଯୋଗ ଯାଞ୍ଚ କରନ୍ତୁ।
+boot_failed_start	ଏହି ପୃଷ୍ଠା ଆରମ୍ଭ ହୋଇପାରିଲା ନାହିଁ। ହାର୍ଡ ରିଫ୍ରେସ କରି ଦେଖନ୍ତୁ।
+boot_no_webgl	ଏହି ପୃଷ୍ଠା ପାଇଁ WebGL ଆବଶ୍ୟକ, କିନ୍ତୁ ଏହି ବ୍ରାଉଜରରେ ଏହା ବନ୍ଦ ଅଛି।
+boot_reload	ପୁଣି ଲୋଡ କରନ୍ତୁ

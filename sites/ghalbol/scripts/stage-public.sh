@@ -49,7 +49,13 @@ if [[ "$DO_WASM" -eq 1 ]]; then
   echo "2/4 Build Makepad wasm (ghalbol-site, release)"
   (
     cd "$ROOT"
-    cargo_makepad wasm --strip --brotli build -p ghalbol-site --release
+    # -Z trim-paths: panic locations and file!() say /rustc/<hash>/library/…,
+    # /cargo/git/<id>/<rev>/… (Makepad), /cargo/registry/<id>/<crate>-<version>/…
+    # or a workspace-relative path, never $HOME/.rustup or $HOME/.cargo
+    # (cargo-makepad sets RUSTFLAGS itself; arguments after `build` reach
+    # cargo as they are).
+    cargo_makepad wasm --no-threads --strip build -p ghalbol-site --release \
+      -Z trim-paths --config 'profile.release.trim-paths="object"'
   )
   shopt -s nullglob
   wasm_files=("$WASM_PKG"/ghalbol-site.wasm "$WASM_PKG"/ghalbol-site.*.wasm)
@@ -78,6 +84,16 @@ else
   fi
   echo "note: staging static/ only (no Makepad home)" >&2
   rsync -a "$SITE/static/" "$OUT/"
+fi
+
+# cargo-makepad copies the whole makepad_widgets resource tree (~48 MB: the
+# LXGW WenKai CJK faces, colour emoji, icon fonts, Plex italics). ui.rs puts
+# every theme face on the site's own families (ghalbol_site/resources/fonts),
+# so the page never fetches these — keep them off the CDN.
+WIDGETS="$OUT/makepad_widgets/resources"
+if [[ -d "$WIDGETS" ]]; then
+  find "$WIDGETS" -mindepth 1 -maxdepth 1 \( -name '*.ttf' -o -name '*.otf' -o -name 'icons' \) -exec rm -rf {} +
+  echo "Dropped unused makepad_widgets fonts and icons from staging"
 fi
 
 mkdir -p "$OUT/i18n" "$OUT/js" "$OUT/css"

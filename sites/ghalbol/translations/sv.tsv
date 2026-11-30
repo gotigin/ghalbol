@@ -113,5 +113,16 @@ acct_verify_sent	Verifieringsmejl skickat — kolla din inkorg
 notfound_title	Sidan hittades inte — Ghal Bol
 notfound_h1	Sidan hittades inte
 notfound_body	Det finns inget på den här adressen. En inbjudningslänk ser ut så här: ghalbol.com/connect/… — kontrollera att den kopierades hel.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Det gick inte att nå inloggningstjänsterna. Kontrollera din anslutning och uppdatera sidan.
 acct_sms_expired	SMS-sessionen har gått ut — begär en ny kod.
+lang_search_placeholder	Sök bland {n} språk…
+lang_search_label	Sök språk
+lang_no_match	Inget språk matchar
+boot_loading	Läser in…
+boot_loading_pct	Läser in {n} %
+boot_starting	Startar…
+boot_slow	Med en långsam anslutning kan det ta lite längre tid.
+boot_failed	Det gick inte att läsa in den här sidan. Kontrollera din anslutning.
+boot_failed_start	Det gick inte att starta den här sidan. Prova att läsa in sidan igen utan att använda cacheminnet.
+boot_no_webgl	Den här sidan behöver WebGL, som är avstängt i den här webbläsaren.
+boot_reload	Läs in igen

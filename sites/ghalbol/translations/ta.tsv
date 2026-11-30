@@ -113,5 +113,16 @@ acct_verify_sent	சரிபார்ப்பு மின்னஞ்சல�
 notfound_title	பக்கம் இல்லை — Ghal Bol
 notfound_h1	பக்கம் இல்லை
 notfound_body	இந்த முகவரியில் ஒன்றுமில்லை. அழைப்பு இணைப்பு இப்படி இருக்கும்: ghalbol.com/connect/… — முழுதும் நகலெடுக்கப்பட்டதா என்று பாருங்கள்.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	உள்நுழைவுச் சேவைகளை அணுக முடியவில்லை. உங்கள் இணைய இணைப்பைச் சரிபார்த்து, பக்கத்தைப் புதுப்பியுங்கள்.
 acct_sms_expired	SMS அமர்வு காலாவதியானது — புதிய குறியீட்டைக் கோரவும்.
+lang_search_placeholder	{n} மொழிகளில் தேடுங்கள்…
+lang_search_label	மொழிகளைத் தேடுங்கள்
+lang_no_match	எதுவும் பொருந்தவில்லை
+boot_loading	ஏற்றுகிறது…
+boot_loading_pct	ஏற்றுகிறது {n}%
+boot_starting	தொடங்குகிறது…
+boot_slow	இணைப்பு மெதுவாக இருந்தால் சற்று அதிக நேரம் ஆகலாம்.
+boot_failed	இந்தப் பக்கத்தை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபாருங்கள்.
+boot_failed_start	இந்தப் பக்கத்தைத் தொடங்க முடியவில்லை. பக்கத்தை முழுமையாகப் புதுப்பித்துப் பாருங்கள்.
+boot_no_webgl	இந்தப் பக்கத்துக்கு WebGL தேவை, ஆனால் இந்த உலாவியில் அது முடக்கப்பட்டுள்ளது.
+boot_reload	மீண்டும் ஏற்று

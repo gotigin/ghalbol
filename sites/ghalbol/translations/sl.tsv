@@ -113,5 +113,16 @@ acct_verify_sent	Potrditveno e-poštno sporočilo je poslano — preverite preje
 notfound_title	Stran ni najdena — Ghal Bol
 notfound_h1	Stran ni najdena
 notfound_body	Na tem naslovu ni ničesar. Povezava vabila je videti kot ghalbol.com/connect/… — preverite, ali je kopirana v celoti.
-acct_auth_timeout	Could not reach sign-in services. Check your connection and refresh.
+acct_auth_timeout	Storitve za prijavo niso dosegljive. Preverite povezavo in osvežite stran.
 acct_sms_expired	Seja SMS je potekla — zahtevajte novo kodo.
+lang_search_placeholder	Preiščite {n} jezikov…
+lang_search_label	Iskanje jezikov
+lang_no_match	Noben jezik ne ustreza
+boot_loading	Nalaganje…
+boot_loading_pct	Nalaganje {n} %
+boot_starting	Zaganjanje…
+boot_slow	Pri počasni povezavi lahko nalaganje traja nekoliko dlje.
+boot_failed	Strani ni bilo mogoče naložiti. Preverite povezavo.
+boot_failed_start	Strani ni bilo mogoče zagnati. Poskusite jo prisilno osvežiti.
+boot_no_webgl	Ta stran potrebuje WebGL, ki je v tem brskalniku onemogočen.
+boot_reload	Znova naloži
