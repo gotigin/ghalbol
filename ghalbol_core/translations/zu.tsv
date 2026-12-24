@@ -37,12 +37,9 @@ remove	Susa
 share	Yabelana ngesimemo
 paste	Namathisela ilinki yesimemo
 paste_body	Namathisela ilinki ye-ghalbol:// noma ye-https://ghalbol.com/connect/.
-add	Engeza oxhumana naye ngokhiye womphakathi
-add_body	Isivakashi sigcina ukhiye womphakathi womsingathi. Umsingathi akadingi owakho kuqala.
 none	Awukabi nabo oxhumana nabo
 blocked	Oxhumana nabo abavinjiwe
-blocked_empty	Akekho ovinjiwe. Namathisela ukhiye womphakathi ngezansi ukuze uvimbe umuntu osevele ohlwini lwakho.
-blocked_help	Namathisela ukhiye womphakathi ngezansi bese uthepha u-Vimba/vula ukuze uvule.
+blocked_empty	Akekho ovinjiwe.
 tap_to_resend	Thepha ukuze uthumele futhi
 decline	Yenqaba
 flip_camera	Phendula ikhamera
@@ -138,34 +135,25 @@ release_to_send	{time} · yekela ukuze uthumele
 unmute	Susa ukuthulisa
 send_a_file	Thumela ifayela
 joining	Kuyajoyinwa…
-contacts_pane_body	Abantu oxoxa nabo. Engeza ngokhiye womphakathi, qamba kabusha, noma susa. Ukuvimba kusebenza kule divayisi kuphela.
-nav_contacts	Oxhumana nabo — engeza, qamba kabusha, noma susa ngokhiye womphakathi
 nav_blocked	Oxhumana nabo abavinjiwe — abantu obavimbile kule divayisi
 contacts_help_no_chat	Vula ingxoxo kuqala ukuze uqambe kabusha noma ususe lowo oxhumana naye. Thayipha igama elisha ku-Igama lokubonisa, bese u-Londoloza ukuze uqambe kabusha; shiya igama lingenalutho bese u-Londoloza ukuze ususe.
 contacts_help_open_chat	Ingxoxo evuliwe: {key}\nThayipha igama elisha ku-Igama lokubonisa → Londoloza ukuze uqambe kabusha.\nSula igama bese u-Londoloza ukuze ususe.
 
 # ——— Invite ———
-invite_pane_body	Yabelana ngesimemo sakho ukuze isivakashi sigcine ukhiye wakho womphakathi futhi sikushayele. Awudingi owabo kuqala.
 show_qr_invitation	Bonisa isimemo se-QR
 copy_invitation_link	Kopisha ilinki yesimemo
 copy_public_key	Kopisha ukhiye womphakathi
 join_someone	Joyina othile
-nav_paste_invite	Namathisela ilinki yesimemo noma i-ghalbol:// URI
 nav_scan_invite	Skena i-QR yesimemo ngekhamera
 nav_qr_picture	Joyina ngesithombe se-QR — PNG noma JPEG
 your_qr_invitation	Isimemo sakho se-QR
-invite_qr_body	I-QR iqukethe isimemo sakho se-https://ghalbol.com (ukhiye womphakathi negama lokubonisa). Omunye umuntu uthepha u-Joyina bese eskena le khodi, noma anamathisele ilinki.
 copy_link	Kopisha ilinki
 invitation_link	Ilinki yesimemo
-scan_body	Khombisa ikhamera ku-QR yesimemo se-Ghal Bol (https://ghalbol.com/connect/… noma ghalbol://). Ukubuka okubukhoma kungezansi; ukuskena kuyaqhubeka kuze kufundwe isimemo noma uye Emuva.
 scan_again	Skena futhi
 choose_qr_picture	Khetha isithombe se-QR
 pictures	Izithombe
 
 # ——— Settings ———
-your_identity	Umazisi wakho
-identity_blurb	I-QR namalinki ezimemo aqukethe ukhiye womphakathi womazisi wakho — hhayi amakheli e-IP. Uma othile esekwengezile, uhlelo lukuthola ngokuxhumanisa, nge-Wi‑Fi efanayo, noma uma uxhuma kubo.
-identity_detail	Indawo yamagama: {namespace}\nUmazisi (yabelana ngalokhu):\n{key}
 display_name_title	Igama lokubonisa ezimemweni
 display_name_help	Igama ongalikhetha izivakashi ezilibonayo uma ziskena i-QR yakho. Ligcinwe kule divayisi.
 your_name_optional	Igama lakho (uyazikhethela)
@@ -186,7 +174,6 @@ current_password	Iphasiwedi yamanje
 new_password	Iphasiwedi entsha
 confirm_new_password	Qinisekisa iphasiwedi entsha
 paste_keystore_backup	Namathisela isipele se-JSON sesitolo sokhiye
-public_key	Ukhiye womphakathi
 display_name	Igama lokubonisa
 custom_status	Isimo sakho
 status_available	Uyatholakala
@@ -419,3 +406,6 @@ report	Bika
 report_body	Bhalela ku-{email} ngokwenzekile. Ungamvimba futhi lo muntu.
 problem_nav	I-Ghal Bol ibe nenkinga — thumela umbiko
 problem_body	Umbiko usho lapho uhlelo luhluleke khona. Awunamilayezo, magama noma okhiye.
+
+# ——— Android: the notice of the background service ———
+notify_on	I-Ghal Bol ivuliwe — ungathola imilayezo nezingcingo

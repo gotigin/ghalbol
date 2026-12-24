@@ -13,9 +13,9 @@ The name means communication. The product is for two people who want to talk wit
 - Place a voice or video call. The call prefers a direct path and can use the coordination bridge when NAT requires it. The bridge does not decrypt media
 - Keep the transcript on this device. The other person’s device has its own copy
 - Unlock with the app password. On Android, optionally unlock with biometrics after the first password unlock
-- Reach Ghal Bol’s own coord and delivery servers with no customer cloud plan. The app always tries those servers directly first. If the network looks like it is blocking Ghal Bol (and not merely offline), it can use Tor, including WebTunnel when that client is available
+- Reach Ghal Bol’s own coord and delivery servers. The app always tries those servers directly first. If the network looks like it is blocking Ghal Bol (and not merely offline), it can use Tor, including WebTunnel when that client is available
 
-The free product runs on Ghal Bol-operated coordination and delivery. Premium backup relays and customer-hosted cloud are later work; they are not required to chat or call.
+Ghal Bol is free and runs on Ghal Bol-operated coordination and delivery. There is no paid plan, and none is planned ([why](PREMIUM_SERVICES.md)).
 
 Guest scans host. Mutual QR is not required.
 
@@ -24,7 +24,7 @@ Guest scans host. Mutual QR is not required.
 - Not a phone-number messenger and not an SMS app
 - Not a group chat, feed, or public profile
 - Not a cloud backup of your chats. Uninstall removes the local copy. We cannot restore a forgotten app password; your private key and its algorithm can set a new one
-- Not a paid cloud mailbox. Production messaging uses the free Ghal Bol delivery service
+- Not a paid service. There is nothing to buy or cancel
 - Not spelled **GhalBol**. That camel case is not a brand
 
 ## Where it runs

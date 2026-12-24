@@ -6,18 +6,14 @@ nav_messenger	المراسل
 nav_linux	Linux
 privacy	الخصوصية
 nav_play	Play Store
-login	تسجيل الدخول
 play	Play
 home	الرئيسية
-account	الحساب
-logout	تسجيل الخروج
 terms	الشروط
 support	الدعم
 data_deletion	حذف البيانات
 cancellation	الإلغاء
 about	حول
 back_home	العودة إلى الرئيسية
-anonymous	مجهول
 home_title	Ghal Bol — مراسل مشفّر
 hero_title	دردشة مشفّرة تملكها.
 hero_lede	نص 1:1 ومكالمات صوت وفيديو — بلا رقم هاتف؛ المفاتيح والنصوص على جهازك.
@@ -26,24 +22,21 @@ cta_play	احصل عليه من Play
 hero_alt	Ghal Bol: آنية، خاصة، رسائل ومكالمات مباشرة بين الأجهزة
 product_eyebrow	المنتج
 product_title	مراسل Ghal Bol
-product_lead	المنتج الذي يصدر تحت علامة Ghal Bol — نص مشفّر مباشرة بين الأجهزة، وإشعارات التسليم والقراءة، ومكالمات صوت وفيديو أصلية بين الأقران المتصلين. اسم التطبيق العلني هو Ghal Bol (com.ghalbol).
 feat_e2e_title	دردشة من طرف إلى طرف
 feat_e2e_body	تُختم الرسائل على جهازك. صندوق التسليم لا يحتفظ إلا بنص مشفّر مبهم إلى أن يؤكده المستلم.
 feat_call_title	مكالمات صوت وفيديو
-feat_call_body	تتصل المكالمات مباشرة عبر LAN حين يمكن ذلك، وإلا عبر جسر تنسيق خفيف لا يفك تشفير الوسائط أبدًا.
+feat_call_body	تتصل المكالمات مباشرة حين يمكن ذلك، وإلا عبر جسر تنسيق خفيف لا يفك تشفير الوسائط أبدًا.
 feat_id_title	هوية يملكها الجهاز
 feat_id_body	كل تثبيت ينشئ هوية تشفير محلية. الدعوة بـQR أو برابط — بلا رقم هاتف وبلا دخول عبر شبكة اجتماعية.
 cta_google_play	Google Play
 cta_linux_dl	تنزيل Linux
 invite_eyebrow	Ghal Bol · دعوات
 invite_band_title	مسحة واحدة. اتصال حين تكون متصلاً.
-invite_lead	يمسح الضيف QR المضيف (أو يفتح رابط دعوة). يحتفظ الضيف بالمفتاح العام للمضيف ويتصل. لا يُطلب QR من الطرفين أبدًا.
 invite_step1	شارك رابطك https://ghalbol.com/connect/… أو QR من «دعوة» في Ghal Bol.
 invite_step2	يفتحه الطرف الآخر في Ghal Bol (أو يثبّت أولاً من Play أو Linux).
-invite_step3	حين يصل الطرفان، تتصل الدردشة والمكالمات — وفي المكالمات تسير مسارات LAN وWAN معًا.
+invite_step3	حين يصل الطرفان، تتصل الدردشة والمكالمات.
 plat_eyebrow	Ghal Bol · المنصات
 plat_title	اليوم Android وLinux
-plat_lead	تُبنى حزم Windows من مساحة العمل نفسها. التنزيل العلني في هذا الموقع هو حزمة سطح مكتب Linux؛ ويصدر Android على Google Play باسم com.ghalbol.
 plat_android	Android
 plat_android_body	ثبّت Ghal Bol من Play. تفتح App Links المتحققة الدعوات مباشرة في التطبيق حين يمكن ذلك.
 cta_open_play	افتح Play Store
@@ -70,51 +63,9 @@ copy_done	تم نسخ {label}
 copy_prompt	انسخ {label} هذا
 label_web	رابط الويب
 label_app	رابط التطبيق
-acct_page_title	الحساب — Ghal Bol
-acct_home_aria	رئيسية Ghal Bol
-acct_nav_aria	رئيسي
-acct_lede	سجّل الدخول إلى Ghal Bol. كل الخيارات — بريد، Google، Microsoft، GitHub، أو هاتف.
-acct_continue_with	تابع بالبريد الإلكتروني أو بمزوّد أو بالهاتف.
-email	البريد الإلكتروني
-acct_name_optional	الاسم (اختياري)
-acct_password	كلمة المرور
-acct_continue	متابعة
-acct_or_continue	أو تابع باستخدام
-acct_federated	تسجيل الدخول الموحّد
-acct_phone	الهاتف
-acct_mobile	رقم الجوال
-acct_phone_placeholder	+91…
-acct_send_sms	أرسل رمز SMS
-acct_sms_code	رمز SMS
-acct_confirm_code	تأكيد الرمز
-acct_signed_in	تم تسجيل الدخول
-acct_signed_in_as	مسجّل الدخول باسم
-acct_status_label	الحالة
-acct_resend_verify	إعادة إرسال رسالة التحقق
-acct_sign_out	تسجيل الخروج
-err_invalid_email	أدخل بريدًا إلكترونيًا صالحًا.
-err_weak_password	استخدم كلمة مرور من 6 أحرف على الأقل.
-err_wrong_password	كلمة المرور خاطئة.
-err_invalid_credential	البريد الإلكتروني أو كلمة المرور خاطئة.
-err_popup_closed	أُغلقت نافذة تسجيل الدخول.
-err_cancelled	أُلغي تسجيل الدخول.
-err_unauthorized_domain	هذا النطاق غير مصرَّح له في Firebase Auth.
-err_not_allowed	طريقة تسجيل الدخول هذه غير مفعّلة بعد.
-err_too_many	محاولات كثيرة جدًا. حاول لاحقًا.
-err_invalid_phone	استخدم رقم هاتف كاملًا مع رمز الدولة (مثل +91…).
-err_bad_code	رمز SMS هذا خاطئ أو منتهي الصلاحية.
-err_generic	حدث خطأ ما.
-acct_no_email	(لا بريد)
-acct_email_verified	تم التحقق من البريد
-acct_email_unverified	لم يُتحقق من البريد بعد — راجع صندوق الوارد
-acct_phone_signed_in	مسجّل الدخول بالهاتف
-acct_you_are_in	لقد سجّلت الدخول.
-acct_verify_sent	أُرسلت رسالة التحقق — راجع صندوق الوارد
 notfound_title	الصفحة غير موجودة — Ghal Bol
 notfound_h1	الصفحة غير موجودة
 notfound_body	لا شيء في هذا العنوان. رابط الدعوة يبدو هكذا: ghalbol.com/connect/… — تأكد أنه نُسخ كاملاً.
-acct_auth_timeout	تعذّر الوصول إلى خدمات تسجيل الدخول. تحقّق من اتصالك بالإنترنت وحدّث الصفحة.
-acct_sms_expired	انتهت جلسة الرسالة النصية — اطلب رمزًا جديدًا.
 lang_search_placeholder	ابحث في {n} لغة…
 lang_search_label	البحث في اللغات
 lang_no_match	لا يوجد تطابق

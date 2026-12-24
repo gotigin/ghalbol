@@ -18,6 +18,8 @@ mod imp {
     use jni::{JavaVM, jni_sig, jni_str};
 
     const CHANNEL: &str = "ghalbol";
+    const CALL_PAGE: &str = "GhalbolCallActivity";
+    const ONLINE_SERVICE: &str = "GhalbolOnlineService";
     pub const INCOMING_ID: i32 = 71001;
     pub const UNLOCK_ID: i32 = 71002;
 
@@ -28,7 +30,7 @@ mod imp {
         if !crate::call_media::android_p2p_context_ready() {
             return Err("android context is not installed".into());
         }
-        let ctx = ndk_context::android_context();
+        let ctx = crate::android_app::current();
         let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
         vm.attach_current_thread(|env| -> jni::errors::Result<()> {
             let activity = unsafe { JObject::from_raw(env, ctx.context() as jni::sys::jobject) };
@@ -176,6 +178,127 @@ mod imp {
                 jni_str!("notify"),
                 jni_sig!("(ILandroid/app/Notification;)V"),
                 &[JValue::Int(id), JValue::Object(&notification)],
+            )?;
+            Ok(())
+        })
+    }
+
+    /// One of the app's own classes. Found through the app's class loader: threads that Rust
+    /// started only know the system's.
+    fn app_class<'a>(
+        env: &mut jni::Env<'a>,
+        context: &JObject<'a>,
+        name: &str,
+    ) -> jni::errors::Result<jni::objects::JClass<'a>> {
+        let loader = env
+            .call_method(
+                context,
+                jni_str!("getClassLoader"),
+                jni_sig!("()Ljava/lang/ClassLoader;"),
+                &[],
+            )?
+            .l()?;
+        let name = env.new_string(format!("dev.makepad.android.{name}"))?;
+        let class = env
+            .call_method(
+                &loader,
+                jni_str!("loadClass"),
+                jni_sig!("(Ljava/lang/String;)Ljava/lang/Class;"),
+                &[JValue::Object(&name)],
+            )?
+            .l()?;
+        jni::objects::JClass::cast_local(env, class)
+    }
+
+    pub fn start_ringing() -> Result<(), String> {
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            env.call_static_method(
+                &page,
+                jni_str!("startRinging"),
+                jni_sig!("(Landroid/content/Context;)V"),
+                &[JValue::Object(context)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn stop_ringing() -> Result<(), String> {
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            env.call_static_method(&page, jni_str!("stopRinging"), jni_sig!("()V"), &[])?;
+            Ok(())
+        })
+    }
+
+    pub fn start_online_service() -> Result<(), String> {
+        with_context(|env, context| {
+            let service = app_class(env, context, ONLINE_SERVICE)?;
+            env.call_static_method(
+                &service,
+                jni_str!("start"),
+                jni_sig!("(Landroid/content/Context;)V"),
+                &[JValue::Object(context)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn stop_online_service() -> Result<(), String> {
+        with_context(|env, context| {
+            let service = app_class(env, context, ONLINE_SERVICE)?;
+            env.call_static_method(&service, jni_str!("stop"), jni_sig!("()V"), &[])?;
+            Ok(())
+        })
+    }
+
+    pub fn online_service_in_call(in_call: bool) -> Result<(), String> {
+        with_context(|env, context| {
+            let service = app_class(env, context, ONLINE_SERVICE)?;
+            env.call_static_method(
+                &service,
+                jni_str!("setInCall"),
+                jni_sig!("(Z)V"),
+                &[JValue::Bool(in_call)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn post_call(title: &str, name: &str, words: &[String]) -> Result<(), String> {
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            let title = env.new_string(title)?;
+            let name = env.new_string(name)?;
+            let empty = env.new_string("")?;
+            let list = env.new_object_array(words.len() as i32, jni_str!("java/lang/String"), &empty)?;
+            for (i, word) in words.iter().enumerate() {
+                let word = env.new_string(word)?;
+                list.set_element(env, i, &word)?;
+            }
+            env.call_static_method(
+                &page,
+                jni_str!("postNotice"),
+                jni_sig!("(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V"),
+                &[
+                    JValue::Object(context),
+                    JValue::Object(&title),
+                    JValue::Object(&name),
+                    JValue::Object(&list),
+                ],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn ask_permissions() -> Result<(), String> {
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            env.call_static_method(
+                &page,
+                jni_str!("askPermissions"),
+                jni_sig!("(Landroid/app/Activity;)V"),
+                &[JValue::Object(context)],
             )?;
             Ok(())
         })
@@ -719,15 +842,135 @@ mod imp {
 pub fn show(peer_public_key_hex: &str, _call_id: &str) {
     let name = short_display_name(peer_public_key_hex);
     let title = crate::i18n::tc("notify_incoming_call");
-    let body = crate::i18n::tfc("notify_calling", &[("name", &name)]);
-    if let Err(e) = imp::post(imp::INCOMING_ID, &title, &body) {
+    let video = crate::call_state::peer_call_video_enabled(peer_public_key_hex);
+    // In the order `GhalbolCallActivity.read` takes them.
+    let mut words: Vec<String> =
+        ["accept", "decline", "end_call", "mute", "unmute", "speaker", "speaker_off"]
+            .into_iter()
+            .map(crate::i18n::tc)
+            .collect();
+    words.push(if video { "1" } else { "" }.into());
+    if let Err(e) = imp::post_call(&title, &name, &words) {
         crate::flow_log::warn("call", format!("android incoming call notify failed: {e}"));
     }
 }
 
 #[cfg(target_os = "android")]
-pub fn dismiss() {
+pub fn hide_notice() {
     let _ = imp::cancel(imp::INCOMING_ID);
+}
+
+#[cfg(target_os = "android")]
+static RINGING: AtomicBool = AtomicBool::new(false);
+
+#[cfg(target_os = "android")]
+pub fn start_ringing() {
+    if RINGING.swap(true, Ordering::AcqRel) {
+        return;
+    }
+    if let Err(e) = imp::start_ringing() {
+        crate::flow_log::warn("call", format!("ringing: {e}"));
+    }
+}
+
+/// The ring is over: answered, declined, missed or taken back.
+#[cfg(target_os = "android")]
+pub fn dismiss() {
+    hide_notice();
+    if RINGING.swap(false, Ordering::AcqRel) {
+        if let Err(e) = imp::stop_ringing() {
+            crate::flow_log::warn("call", format!("ringing: {e}"));
+        }
+    }
+}
+
+/// Keep the process while the app is not on the screen, from unlock to log out.
+#[cfg(target_os = "android")]
+pub fn stay_online(on: bool) {
+    let done = if on { imp::start_online_service() } else { imp::stop_online_service() };
+    if let Err(e) = done {
+        crate::flow_log::warn("app", format!("background service: {e}"));
+    }
+}
+
+/// A call's sound is up: the microphone must go on when another app comes in front.
+#[cfg(target_os = "android")]
+pub fn hold_microphone(in_call: bool) {
+    if let Err(e) = imp::online_service_in_call(in_call) {
+        crate::flow_log::warn("call", format!("microphone in the background: {e}"));
+    }
+}
+
+#[cfg(target_os = "android")]
+pub fn ask_permissions() {
+    if let Err(e) = imp::ask_permissions() {
+        crate::flow_log::warn("app", format!("permissions: {e}"));
+    }
+}
+
+/// What `GhalbolCallActivity` (the call page over the lock screen) asks and does.
+#[cfg(target_os = "android")]
+mod call_page {
+    use crate::host::{self, CallPhase};
+    use jni::sys::{JNIEnv, jboolean, jclass, jint};
+
+    #[unsafe(no_mangle)]
+    pub extern "system" fn Java_dev_makepad_android_GhalbolCallActivity_callState(
+        _env: *mut JNIEnv,
+        _class: jclass,
+    ) -> jint {
+        match host::call_view().phase {
+            CallPhase::Incoming => 1,
+            CallPhase::Connected => 2,
+            CallPhase::None | CallPhase::Outgoing => 0,
+        }
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "system" fn Java_dev_makepad_android_GhalbolCallActivity_answer(
+        _env: *mut JNIEnv,
+        _class: jclass,
+    ) -> jboolean {
+        match host::accept_incoming_call() {
+            Ok(()) => true,
+            Err(e) => {
+                crate::flow_log::warn("call", format!("answer on the lock screen: {e}"));
+                false
+            }
+        }
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "system" fn Java_dev_makepad_android_GhalbolCallActivity_hangUp(
+        _env: *mut JNIEnv,
+        _class: jclass,
+    ) {
+        if let Err(e) = host::end_call() {
+            crate::flow_log::warn("call", format!("end on the lock screen: {e}"));
+        }
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "system" fn Java_dev_makepad_android_GhalbolCallActivity_setSpeaker(
+        _env: *mut JNIEnv,
+        _class: jclass,
+        on: jboolean,
+    ) {
+        if let Err(e) = host::set_speaker(on) {
+            crate::flow_log::warn("call", format!("speaker on the lock screen: {e}"));
+        }
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "system" fn Java_dev_makepad_android_GhalbolCallActivity_setMuted(
+        _env: *mut JNIEnv,
+        _class: jclass,
+        muted: jboolean,
+    ) {
+        if let Err(e) = host::set_mic_muted(muted) {
+            crate::flow_log::warn("call", format!("mute on the lock screen: {e}"));
+        }
+    }
 }
 
 #[cfg(test)]
@@ -809,6 +1052,8 @@ pub fn write_notice_texts() {
         "notify_boot_body",
         "notify_update_title",
         "notify_update_body",
+        "notify_on",
+        "notify_unlock_to_receive",
         "biometric_prompt_title",
         "biometric_prompt_subtitle",
         "biometric_use_password",

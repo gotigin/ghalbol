@@ -1,0 +1,23 @@
+{
+  "com.ghalbol": [
+    {
+      "created_at_ms": 1798125221221,
+      "display_alias": "Asha",
+      "is_blocked": false,
+      "is_known": true,
+      "last_message_at_ms": 1798125281221,
+      "last_message_preview": "Hi! See you at the river.",
+      "public_key_hex": "03d3856e6be336307e9a45268449d10d8c44ff2aa90649121e87a438f21f94eb19",
+      "unread_count": 1,
+      "updated_at_ms": 1798125221222
+    },
+    {
+      "created_at_ms": 1798125221221,
+      "is_blocked": true,
+      "is_known": true,
+      "public_key_hex": "0263f0374cdb602bb49dc58d07aaec36d52fd7d0987d3cfea04cf465eaa7b7e885",
+      "unread_count": 0,
+      "updated_at_ms": 1798125221221
+    }
+  ]
+}

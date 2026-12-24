@@ -6,18 +6,14 @@ nav_messenger	Umbutumwa
 nav_linux	Linux
 privacy	Ibanga
 nav_play	Play Store
-login	Injira
 play	Play
 home	Ahabanza
-account	Konti
-logout	Sohoka
 terms	Amabwiriza
 support	Inkunga
 data_deletion	Gusiba amakuru
 cancellation	Guhagarika
 about	Ibyerekeye
 back_home	Subira ahabanza
-anonymous	Utazwi
 home_title	Ghal Bol — umbutumwa w'ibanga
 hero_title	Ikiganiro cy'ibanga ari icyawe.
 hero_lede	Inyandiko n'amamaza y'ijwi/video 1:1 — nta nimero ya telefone, imfunguzo n'inyandiko kuri mudasobwa yawe.
@@ -26,24 +22,21 @@ cta_play	Ububone kuri Play
 hero_alt	Ghal Bol: mu gihe nyacyo, mu bwihisho, ubutumwa n'amamaza kuva kuri mudasobwa ujya kundi
 product_eyebrow	Igicuruzwa
 product_title	Umbutumwa Ghal Bol
-product_lead	Igicuruzwa gisohoka munsi y'ikirango cya Ghal Bol — inyandiko y'ibanga kuva kuri mudasobwa ujya kundi, inyemezabwishyu zo gutanga no gusoma, n'amamaza y'ijwi na video y'ahantu hagati y'abari kuri murandasi. Izina risanzwe ry'aporogaramu ni Ghal Bol (com.ghalbol).
 feat_e2e_title	Ikiganiro kuva ku mpera kugeza ku yindi
 feat_e2e_body	Ubutumwa burashyirwa ikimenyetso kuri mudasobwa yawe. Agasanduku ko gutanga gafata gusa inyandiko y'ibanga idasobanutse kugeza uwakira ayemeza.
 feat_call_title	Amamaza y'ijwi na video
-feat_call_body	Amamaza ahurira kuva kuri mudasobwa ujya kundi kuri LAN iyo bishoboka, bitabaye ibyo binyura ku kiraro cyoroshye cyo guhuza kitigeza gikura ibanga kuri media.
+feat_call_body	Amamaza ahurira kuva kuri mudasobwa ujya kundi iyo bishoboka, bitabaye ibyo binyura ku kiraro cyoroshye cyo guhuza kitigeza gikura ibanga kuri media.
 feat_id_title	Indangamuntu ya mudasobwa
 feat_id_body	Buri gushyiraho gukora indangamuntu y'ibanga y'ahantu. Tumira ukoresheje QR cyangwa umurongo — nta nimero ya telefone no kwinjira muri mbuga nkoranyambaga.
 cta_google_play	Google Play
 cta_linux_dl	Gukurura Linux
 invite_eyebrow	Ghal Bol · Ubutumire
 invite_band_title	Sikanisha rimwe. Huza iyo uri kuri murandasi.
-invite_lead	Umushyitsi asikanisha QR y'umukiriya (cyangwa afungura umurongo w'ubutumire). Umushyitsi abika urufunguzo rusange rw'umukiriya akohereza. QR ku mpande zombi ntibikenewe na rimwe.
 invite_step1	Sangiza umurongo wawe https://ghalbol.com/connect/… cyangwa QR biva mu Butumire muri Ghal Bol.
 invite_step2	Babifungura muri Ghal Bol (cyangwa babanza gushyiraho bava kuri Play / Linux).
-invite_step3	Iyo bombi bashobora kugerwaho, ikiganiro n'amamaza bihurira — ku mamaza inzira za LAN na WAN zigenda hamwe.
+invite_step3	Iyo bombi bashobora kugerwaho, ikiganiro n'amamaza bihurira.
 plat_eyebrow	Ghal Bol · Imbuga
 plat_title	Uyu munsi Android na Linux
-plat_lead	Pake za Windows zikubakwa mu mwanya w'akazi umwe. Igicuruzwa gisohoka ku rubuga ni pake ya desktop ya Linux; Android isohoka kuri Google Play nka com.ghalbol.
 plat_android	Android
 plat_android_body	Shiraho Ghal Bol biva kuri Play. App Links zemejwe zifungura ubutumire mu porogaramu iyo bishoboka.
 cta_open_play	Fungura Play Store
@@ -70,51 +63,9 @@ copy_done	{label} yandukuwe
 copy_prompt	Wandukure iyi {label}
 label_web	Umurongo wa rubuga
 label_app	Umurongo wa porogaramu
-acct_page_title	Konti — Ghal Bol
-acct_home_aria	Ahabanza ka Ghal Bol
-acct_nav_aria	Ibanze
-acct_lede	Injira muri Ghal Bol. Amahitamo yose — imeri, Google, Microsoft, GitHub, cyangwa telefone.
-acct_continue_with	Komeza ukoresheje imeri, utanga serivisi, cyangwa telefone.
-email	Imeri
-acct_name_optional	Izina (ku bushake)
-acct_password	Ijambo ry’ibanga
-acct_continue	Komeza
-acct_or_continue	cyangwa ukomeze ukoresheje
-acct_federated	Kwinjira ukoresheje indi konti
-acct_phone	Telefone
-acct_mobile	Nimero ya telefone igendanwa
-acct_phone_placeholder	+91…
-acct_send_sms	Ohereza kode ya SMS
-acct_sms_code	Kode ya SMS
-acct_confirm_code	Emeza kode
-acct_signed_in	Winjiye
-acct_signed_in_as	Winjiye nka
-acct_status_label	Imiterere
-acct_resend_verify	Ongera wohereze imeri yo kwemeza
-acct_sign_out	Sohoka
-err_invalid_email	Andika aderesi ya imeri yemewe.
-err_weak_password	Koresha ijambo ry’ibanga rifite nibura inyuguti 6.
-err_wrong_password	Ijambo ry’ibanga si ryo.
-err_invalid_credential	Imeri cyangwa ijambo ry’ibanga si byo.
-err_popup_closed	Idirishya ryo kwinjira ryafunzwe.
-err_cancelled	Kwinjira byahagaritswe.
-err_unauthorized_domain	Iyi domeni ntiyemerewe kuri Firebase Auth.
-err_not_allowed	Ubwo buryo bwo kwinjira ntiburafungurwa.
-err_too_many	Wagerageje inshuro nyinshi cyane. Ongera ugerageze nyuma.
-err_invalid_phone	Koresha nimero ya telefone yuzuye ifite kode y’igihugu (urugero +91…).
-err_bad_code	Iyo kode ya SMS si yo cyangwa yararengeje igihe.
-err_generic	Hari ikitagenze neza.
-acct_no_email	(nta meri)
-acct_email_verified	Imeri yemejwe
-acct_email_unverified	Imeri ntiraremezwa — reba agasanduku k’ubutumwa bwawe
-acct_phone_signed_in	Winjiye ukoresheje telefone
-acct_you_are_in	Winjiye.
-acct_verify_sent	Imeri yo kwemeza yoherejwe — reba agasanduku k'ubutumwa bwawe
 notfound_title	Paji ntiyabonetse — Ghal Bol
 notfound_h1	Paji ntiyabonetse
 notfound_body	Nta kintu kiri kuri iyi aderesi. Umurongo w'ubutumire usa na ghalbol.com/connect/… — reba ko wandukuwe wose.
-acct_auth_timeout	Ntibyashobotse kugera kuri serivisi zo kwinjira. Reba ko interineti yawe ikora, hanyuma uvugurure urupapuro.
-acct_sms_expired	Igihe cya SMS cyarangiye — saba kode nshya.
 lang_search_placeholder	Shakisha mu ndimi {n}…
 lang_search_label	Shakisha indimi
 lang_no_match	Nta bihuye

@@ -1,6 +1,6 @@
 // ghalbol.com — Makepad brand SPA (Wadhu pattern).
 // Trademark: Gotigin. Company: GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED.
-// Brand: Ghal Bol. Legal/account/connect/download are HTML in the same Hosting tree.
+// Brand: Ghal Bol. Legal/connect/download are HTML in the same Hosting tree.
 script_mod! {
     use mod.prelude.widgets.*
     use mod.widgets.*
@@ -552,7 +552,6 @@ script_mod! {
                                 nav_linux := NavBtn{ text: "Linux" }
                                 nav_privacy := NavBtn{ text: "Privacy" }
                                 nav_play := NavBtn{ text: "Play Store" }
-                                nav_login := NavBtn{ text: "Login" }
                                 go_github := View{
                                     width: 44 height: 44
                                     flow: Overlay
@@ -622,7 +621,6 @@ script_mod! {
                             product := BandAlt{
                                 product_eyebrow := Eyebrow{ body: "Product" }
                                 product_title := Subhead{ body: "Ghal Bol messenger" }
-                                product_lead := Body{ body: "The shipping product under the Ghal Bol brand — end-to-end encrypted 1:1 text, voice notes and files through the delivery mailbox, delivery and read receipts, and native voice/video calls. No customer cloud plan is required. The public app name is Ghal Bol (com.ghalbol)." }
                                 feature_grid := View{
                                     width: Fill height: Fit
                                     flow: Right
@@ -633,7 +631,7 @@ script_mod! {
                                     }
                                     feat_call := Panel{
                                         feat_call_title := CardTitle{ body: "Voice & video calls" }
-                                        feat_call_body := Body{ body: "Calls connect peer-to-peer on LAN when possible, otherwise through a lightweight coord bridge that never decrypts media." }
+                                        feat_call_body := Body{ body: "Calls connect directly between the devices when possible, otherwise through a light bridge that never decrypts media." }
                                     }
                                     feat_id := Panel{
                                         feat_id_title := CardTitle{ body: "Device-owned identity" }
@@ -653,16 +651,14 @@ script_mod! {
                             invite := Band{
                                 invite_eyebrow := Eyebrow{ body: "Ghal Bol · Invites" }
                                 invite_title := Subhead{ body: "Scan once. Connect when online." }
-                                invite_lead := Body{ body: "Guest scans the host QR (or opens an invite link). The guest stores the host public key and dials. Mutual QR is never required." }
                                 invite_step1 := Body{ body: "1 — Share your https://ghalbol.com/connect/… link or QR from Invite in Ghal Bol." }
                                 invite_step2 := Body{ body: "2 — They open it in Ghal Bol (or install from Play / Linux first)." }
-                                invite_step3 := Body{ body: "3 — When both are reachable, chat and calls connect — LAN and WAN paths run in parallel for calls." }
+                                invite_step3 := Body{ body: "3 — When both are reachable, chat and calls connect." }
                             }
 
                             platforms := BandAlt{
                                 plat_eyebrow := Eyebrow{ body: "Ghal Bol · Platforms" }
                                 plat_title := Subhead{ body: "Android and Linux today" }
-                                plat_lead := Body{ body: "Windows packages are built from the same workspace. The public download on this site is the Linux desktop bundle; Android ships on Google Play as com.ghalbol." }
                                 plat_cards := View{
                                     width: Fill height: Fit
                                     flow: Right

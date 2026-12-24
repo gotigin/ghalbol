@@ -6,18 +6,14 @@ nav_messenger	Xabarchi
 nav_linux	Linux
 privacy	Maxfiylik
 nav_play	Play Store
-login	Kirish
 play	Play
 home	Bosh sahifa
-account	Hisob
-logout	Chiqish
 terms	Shartlar
 support	Qo'llab-quvvatlash
 data_deletion	Ma'lumotlarni o'chirish
 cancellation	Bekor qilish
 about	Biz haqimizda
 back_home	Bosh sahifaga qaytish
-anonymous	Nomsiz
 home_title	Ghal Bol — shifrlangan xabarchi
 hero_title	Sizga tegishli shifrlangan chat.
 hero_lede	1:1 matn va ovoz/video qo'ng'iroqlar — telefon raqamisiz, kalitlar va transkriptlar qurilmangizda.
@@ -26,24 +22,21 @@ cta_play	Play orqali oling
 hero_alt	Ghal Bol: haqiqiy vaqtda, shaxsiy, qurilmadan qurilmaga xabar va qo'ng'iroq
 product_eyebrow	Mahsulot
 product_title	Ghal Bol xabarchisi
-product_lead	Ghal Bol brendi ostida chiqadigan mahsulot — qurilmadan qurilmaga shifrlangan matn, yetkazish va o'qilgan tasdiqlari, hamda onlayn tomonlar o'rtasidagi mahalliy ovoz va video qo'ng'iroqlar. Ilovaning ommaviy nomi Ghal Bol (com.ghalbol).
 feat_e2e_title	Chetidan chetigacha chat
 feat_e2e_body	Xabarlar qurilmangizda muhrlanadi. Yetkazish qutisi qabul qiluvchi tasdiqlaguncha faqat shaffof bo'lmagan shifr matnni saqlaydi.
 feat_call_title	Ovoz va video qo'ng'iroqlar
-feat_call_body	Qo'ng'iroqlar mumkin bo'lsa LAN da qurilmadan qurilmaga ulanadi, aks holda mediani hech qachon shifrdan chiqarmaydigan yengil muvofiqlashtirish ko'prigi orqali.
+feat_call_body	Qo'ng'iroqlar mumkin bo'lsa qurilmadan qurilmaga ulanadi, aks holda mediani hech qachon shifrdan chiqarmaydigan yengil muvofiqlashtirish ko'prigi orqali.
 feat_id_title	Qurilmaga tegishli shaxs
 feat_id_body	Har bir o'rnatish mahalliy kriptografik shaxs yaratadi. QR yoki havola bilan taklif qiling — telefon raqamisiz va ijtimoiy kirishsiz.
 cta_google_play	Google Play
 cta_linux_dl	Linux yuklab olish
 invite_eyebrow	Ghal Bol · Takliflar
 invite_band_title	Bir marta skanerlang. Onlayn bo'lganda ulaning.
-invite_lead	Mehmon mezbonning QR kodini skanerlaydi (yoki taklif havolasini ochadi). Mehmon mezbonning ochiq kalitini saqlaydi va qo'ng'iroq qiladi. Ikkala tomondan QR hech qachon shart emas.
 invite_step1	Ghal Bol dagi Taklifdan https://ghalbol.com/connect/… havolangizni yoki QR ni ulashing.
 invite_step2	Ular uni Ghal Bol da ochadilar (yoki avval Play / Linux dan o'rnatadilar).
-invite_step3	Ikkisi ham yetarli bo'lganda chat va qo'ng'iroqlar ulanadi — qo'ng'iroqlar uchun LAN va WAN yo'llari parallel yuradi.
+invite_step3	Ikkisi ham yetarli bo'lganda chat va qo'ng'iroqlar ulanadi.
 plat_eyebrow	Ghal Bol · Platformalar
 plat_title	Bugun Android va Linux
-plat_lead	Windows paketlar shu ish joyidan quriladi. Bu saytdagi ommaviy yuklab olish Linux ish stoli to'plami; Android Google Play da com.ghalbol sifatida chiqadi.
 plat_android	Android
 plat_android_body	Ghal Bol ni Play dan o'rnating. Tasdiqlangan App Links takliflarni mumkin bo'lsa to'g'ridan-to'g'ri ilovada ochadi.
 cta_open_play	Play Store ni ochish
@@ -70,51 +63,9 @@ copy_done	{label} nusxa olindi
 copy_prompt	Shu {label} ni nusxa oling
 label_web	Veb havolasi
 label_app	Ilova havolasi
-acct_page_title	Hisob — Ghal Bol
-acct_home_aria	Ghal Bol bosh sahifasi
-acct_nav_aria	Asosiy
-acct_lede	Ghal Bol uchun kiring. To'liq variantlar — elektron pochta, Google, Microsoft, GitHub yoki telefon.
-acct_continue_with	Elektron pochta, provayder yoki telefon bilan davom eting.
-email	Elektron pochta
-acct_name_optional	Ism (ixtiyoriy)
-acct_password	Parol
-acct_continue	Davom etish
-acct_or_continue	yoki shu bilan davom eting
-acct_federated	Birlashgan kirish
-acct_phone	Telefon
-acct_mobile	Mobil raqam
-acct_phone_placeholder	+91…
-acct_send_sms	SMS kodni yuborish
-acct_sms_code	SMS kod
-acct_confirm_code	Kodni tasdiqlash
-acct_signed_in	Kirildi
-acct_signed_in_as	Kirgan hisob
-acct_status_label	Holat
-acct_resend_verify	Tasdiqlash xatini qayta yuborish
-acct_sign_out	Chiqish
-err_invalid_email	Toʻgʻri elektron pochta manzilini kiriting.
-err_weak_password	Kamida 6 belgili parol ishlating.
-err_wrong_password	Parol notoʻgʻri.
-err_invalid_credential	Elektron pochta yoki parol notoʻgʻri.
-err_popup_closed	Kirish oynasi yopildi.
-err_cancelled	Kirish bekor qilindi.
-err_unauthorized_domain	Bu domenga Firebase Auth ruxsat bermagan.
-err_not_allowed	Bu kirish usuli hali yoqilmagan.
-err_too_many	Urinishlar juda koʻp. Keyinroq qayta urinib koʻring.
-err_invalid_phone	Davlat kodi bilan toʻliq telefon raqamini ishlating (masalan, +91…).
-err_bad_code	Bu SMS kod notoʻgʻri yoki muddati oʻtgan.
-err_generic	Nimadir xato ketdi.
-acct_no_email	(elektron pochta yo'q)
-acct_email_verified	Pochta tasdiqlangan
-acct_email_unverified	Pochta hali tasdiqlanmagan — kiruvchi qutini tekshiring
-acct_phone_signed_in	Telefon bilan kirildi
-acct_you_are_in	Siz kirdingiz.
-acct_verify_sent	Tasdiqlash xati yuborildi — kiruvchi qutini tekshiring
 notfound_title	Sahifa topilmadi — Ghal Bol
 notfound_h1	Sahifa topilmadi
 notfound_body	Bu manzilda hech narsa yo'q. Taklif havolasi ghalbol.com/connect/… ga o'xshaydi — to'liq nusxa olinganini tekshiring.
-acct_auth_timeout	Kirish xizmatlariga ulanib boʻlmadi. Internet aloqasini tekshiring va sahifani yangilang.
-acct_sms_expired	SMS seansi muddati tugadi — yangi kod so'rang.
 lang_search_placeholder	{n} til orasidan qidirish…
 lang_search_label	Tillarni qidirish
 lang_no_match	Mos natija yoʻq

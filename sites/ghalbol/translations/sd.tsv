@@ -6,18 +6,14 @@ nav_messenger	پيغام رسائيندڙ
 nav_linux	Linux
 privacy	رازداري
 nav_play	Play Store
-login	لاگ ان
 play	Play
 home	گهر
-account	کاتو
-logout	سائن آئوٽ
 terms	شرطون
 support	سهائتا
 data_deletion	ڊيٽا ختم ڪرڻ
 cancellation	منسوخي
 about	بابت
 back_home	گهر ڏانهن واپس
-anonymous	گمنام
 home_title	Ghal Bol — ڳجھو پيغام رسائيندڙ
 hero_title	ڳجهي ڳالهه جيڪا توهان جي آهي.
 hero_lede	1:1 لکڻ ۽ آواز/وڊيو ڪالون — فون نمبر ناهي، چاٻيون ۽ نقل توهان جي ڊوائيس تي.
@@ -26,24 +22,21 @@ cta_play	Play تي وٺو
 hero_alt	Ghal Bol: اصل وقت، خانگي، ڊوائيس کان ڊوائيس پيغام ۽ ڪالون
 product_eyebrow	پراڊڪٽ
 product_title	Ghal Bol پيغام رسائيندڙ
-product_lead	Ghal Bol برانڊ هيٺ نڪرندڙ پراڊڪٽ — ڊوائيس کان ڊوائيس ڳجھو لکڻ، پهچ ۽ پڙهڻ جون رسيدون، ۽ آن لائن ساٿين وچ ۾ اصلي آواز/وڊيو ڪالون. عوامي ايپ جو نالو Ghal Bol (com.ghalbol) آهي.
 feat_e2e_title	آخر کان آخر تائين ڳالهه
 feat_e2e_body	پيغام توهان جي ڊوائيس تي مهر ٿين ٿا. پهچ جو دٻو صرف اڻ ڏٺل ڳجھو لکڻ رکي ٿو جيستائين وصول ڪندڙ تسليم ڪري.
 feat_call_title	آواز ۽ وڊيو ڪالون
-feat_call_body	ڪالون جڏهن ممڪن هجي LAN تي ڊوائيس کان ڊوائيس ڳنڍجن، نه ته هڪ هلڪي هم آهنگي پل ذريعي جيڪا ميڊيا ڪڏهن به ڊيڪرپٽ نٿي ڪري.
+feat_call_body	ڪالون جڏهن ممڪن هجي ڊوائيس کان ڊوائيس ڳنڍجن، نه ته هڪ هلڪي هم آهنگي پل ذريعي جيڪا ميڊيا ڪڏهن به ڊيڪرپٽ نٿي ڪري.
 feat_id_title	ڊوائيس جي پنهنجي سڃاڻپ
 feat_id_body	هر انسٽال مقامي ڪرپٽوگرافڪ سڃاڻپ ٺاهي ٿي. QR يا لنڪ سان دعوت — فون نمبر يا سماجي لاگ ان ناهي.
 cta_google_play	Google Play
 cta_linux_dl	Linux ڊائون لوڊ
 invite_eyebrow	Ghal Bol · دعوتون
 invite_band_title	هڪ ڀيرو اسڪين ڪريو. آن لائن ٿيو ته ڳنڍيو.
-invite_lead	مهمان ميزبان جو QR اسڪين ڪري ٿو (يا دعوت جو لنڪ کولي ٿو). مهمان ميزبان جي عوامي چاٻي رکي ٿو ۽ ڊائل ڪري ٿو. ٻنهي طرفن جو QR ڪڏهن به ضروري ناهي.
 invite_step1	Ghal Bol جي دعوت مان پنهنجو https://ghalbol.com/connect/… لنڪ يا QR شيئر ڪريو.
 invite_step2	اهي ان کي Ghal Bol ۾ کولين ٿا (يا پهرين Play / Linux مان انسٽال ڪن ٿا).
-invite_step3	جڏهن ٻئي پهچي سگهن، ڳالهه ۽ ڪالون ڳنڍجن — ڪالن لاءِ LAN ۽ WAN رستا متوازي هلندا آهن.
+invite_step3	جڏهن ٻئي پهچي سگهن، ڳالهه ۽ ڪالون ڳنڍجن.
 plat_eyebrow	Ghal Bol · پليٽ فارم
 plat_title	اڄ Android ۽ Linux
-plat_lead	Windows پيڪيج ساڳي ڪم جي جاءِ مان ٺهن ٿا. هن سائيٽ جو عوامي ڊائون لوڊ Linux ڊيسڪ ٽاپ بنڊل آهي؛ Android Google Play تي com.ghalbol طور نڪري ٿو.
 plat_android	Android
 plat_android_body	Play مان Ghal Bol انسٽال ڪريو. تصديق ٿيل App Links دعوتون ممڪن هجي ته سڌو ايپ ۾ کولين ٿا.
 cta_open_play	Play Store کوليو
@@ -70,51 +63,9 @@ copy_done	{label} ڪاپي ٿيو
 copy_prompt	هي {label} ڪاپي ڪريو
 label_web	ويب لنڪ
 label_app	ايپ لنڪ
-acct_page_title	کاتو — Ghal Bol
-acct_home_aria	Ghal Bol گهر
-acct_nav_aria	مکيه
-acct_lede	Ghal Bol لاءِ لاگ ان ڪريو. مڪمل اختيار — اي ميل، Google، Microsoft، GitHub، يا فون.
-acct_continue_with	اي ميل، فراهم ڪندڙ يا فون سان جاري رکو.
-email	اي ميل
-acct_name_optional	نالو (اختياري)
-acct_password	پاسورڊ
-acct_continue	جاري رکو
-acct_or_continue	يا هن سان جاري رکو
-acct_federated	فيڊريٽڊ سائن ان
-acct_phone	فون
-acct_mobile	موبائل نمبر
-acct_phone_placeholder	+91…
-acct_send_sms	SMS ڪوڊ موڪليو
-acct_sms_code	SMS ڪوڊ
-acct_confirm_code	ڪوڊ جي تصديق ڪريو
-acct_signed_in	سائن ان ٿيل
-acct_signed_in_as	هن طور سائن ان
-acct_status_label	حالت
-acct_resend_verify	تصديقي اي ميل ٻيهر موڪليو
-acct_sign_out	سائن آئوٽ
-err_invalid_email	صحيح اي ميل پتو لکو.
-err_weak_password	گهٽ ۾ گهٽ 6 اکرن جو پاسورڊ استعمال ڪريو.
-err_wrong_password	غلط پاسورڊ.
-err_invalid_credential	اي ميل يا پاسورڊ غلط آهي.
-err_popup_closed	سائن ان ونڊو بند ٿي وئي.
-err_cancelled	سائن ان منسوخ ٿي وئي.
-err_unauthorized_domain	هي ڊومين Firebase Auth لاءِ بااختيار ناهي.
-err_not_allowed	هي سائن ان طريقو اڃا فعال ناهي.
-err_too_many	تمام گهڻيون ڪوششون. پوءِ ٻيهر ڪوشش ڪريو.
-err_invalid_phone	ملڪ جي ڪوڊ سان پورو فون نمبر استعمال ڪريو (مثال طور +91…).
-err_bad_code	اهو SMS ڪوڊ غلط آهي يا ان جي مدت ختم ٿي وئي.
-err_generic	ڪجهه غلط ٿي ويو.
-acct_no_email	(اي ميل ناهي)
-acct_email_verified	اي ميل تصديق ٿيل
-acct_email_unverified	اي ميل اڃا تصديق ٿيل ناهي — پنهنجو ان باڪس ڏسو
-acct_phone_signed_in	فون سان سائن ان ٿيل
-acct_you_are_in	توهان سائن ان آهيو.
-acct_verify_sent	تصديقي اي ميل موڪلي وئي — پنهنجو ان باڪس ڏسو
 notfound_title	صفحو نه مليو — Ghal Bol
 notfound_h1	صفحو نه مليو
 notfound_body	هن پتي تي ڪجهه ناهي. دعوت جو لنڪ ghalbol.com/connect/… جهڙو ڏسجي ٿو — ڏسو ته مڪمل ڪاپي ٿيو هو.
-acct_auth_timeout	سائن ان جي خدمتن سان رابطو نه ٿي سگهيو. پنهنجو انٽرنيٽ جانچيو ۽ صفحو تازو ڪريو.
-acct_sms_expired	ايس ايم ايس سيشن ختم ٿي وئي — نئون ڪوڊ گهرايو.
 lang_search_placeholder	{n} ٻولين ۾ ڳوليو…
 lang_search_label	ٻوليون ڳوليو
 lang_no_match	ڪا ٻولي نه ملي

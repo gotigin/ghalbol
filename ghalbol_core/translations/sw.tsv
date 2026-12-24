@@ -37,12 +37,9 @@ remove	Ondoa
 share	Shiriki mwaliko
 paste	Bandika kiungo cha mwaliko
 paste_body	Bandika kiungo cha ghalbol:// au https://ghalbol.com/connect/.
-add	Ongeza anwani kwa ufunguo wa umma
-add_body	Mgeni huhifadhi ufunguo wa umma wa mwenyeji. Mwenyeji hahitaji wako kwanza.
 none	Bado hakuna anwani
 blocked	Anwani zilizozuiwa
-blocked_empty	Hakuna anwani zilizozuiwa. Bandika ufunguo wa umma hapa chini ili kumzuia mtu aliye tayari kwenye orodha yako.
-blocked_help	Bandika ufunguo wa umma hapa chini kisha gusa Zuia/ondoa kizuizi ili kuondoa kizuizi.
+blocked_empty	Hakuna anwani zilizozuiwa.
 tap_to_resend	Gusa ili kutuma tena
 decline	Kataa
 flip_camera	Geuza kamera
@@ -138,34 +135,25 @@ release_to_send	{time} · achilia ili kutuma
 unmute	Washa sauti
 send_a_file	Tuma faili
 joining	Inajiunga…
-contacts_pane_body	Watu unaozungumza nao. Ongeza kwa ufunguo wa umma, badilisha jina au ondoa. Kuzuia kunahusu kifaa hiki tu.
-nav_contacts	Anwani — ongeza, badilisha jina au ondoa kwa ufunguo wa umma
 nav_blocked	Anwani zilizozuiwa — watu uliowazuia kwenye kifaa hiki
 contacts_help_no_chat	Fungua gumzo kwanza ili kubadilisha jina au kuondoa anwani hiyo. Andika jina jipya kwenye Jina la kuonyesha, kisha Hifadhi ili kubadilisha jina; acha jina tupu na Hifadhi ili kuondoa.
 contacts_help_open_chat	Gumzo lililo wazi: {key}\nAndika jina jipya kwenye Jina la kuonyesha → Hifadhi ili kubadilisha jina.\nFuta jina na Hifadhi ili kuondoa.
 
 # ——— Invite ———
-invite_pane_body	Shiriki mwaliko wako ili mgeni ahifadhi ufunguo wako wa umma na akupigie. Huhitaji wake kwanza.
 show_qr_invitation	Onyesha mwaliko wa QR
 copy_invitation_link	Nakili kiungo cha mwaliko
 copy_public_key	Nakili ufunguo wa umma
 join_someone	Jiunge na mtu
-nav_paste_invite	Bandika kiungo cha mwaliko au URI ya ghalbol://
 nav_scan_invite	Changanua QR ya mwaliko kwa kamera
 nav_qr_picture	Jiunge kutoka picha ya QR — PNG au JPEG
 your_qr_invitation	Mwaliko wako wa QR
-invite_qr_body	QR ina mwaliko wako wa https://ghalbol.com (ufunguo wa umma na jina la kuonyesha). Mtu mwingine hugusa Jiunge na kuchanganua msimbo huu, au hubandika kiungo.
 copy_link	Nakili kiungo
 invitation_link	Kiungo cha mwaliko
-scan_body	Elekeza kamera kwenye QR ya mwaliko wa Ghal Bol (https://ghalbol.com/connect/… au ghalbol://). Onyesho la moja kwa moja liko hapa chini; uchanganuzi unaendelea hadi mwaliko usomwe au urudi nyuma.
 scan_again	Changanua tena
 choose_qr_picture	Chagua picha ya QR
 pictures	Picha
 
 # ——— Settings ———
-your_identity	Utambulisho wako
-identity_blurb	QR na viungo vya mwaliko vina ufunguo wa umma wa utambulisho wako — si anwani za IP. Mtu akishakuongeza, programu inakupata kupitia uratibu, Wi‑Fi ileile, au unapomuunganisha.
-identity_detail	Nafasi ya majina: {namespace}\nUtambulisho (shiriki huu):\n{key}
 display_name_title	Jina la kuonyesha kwenye mialiko
 display_name_help	Jina la hiari ambalo wageni huona wanapochanganua QR yako. Linahifadhiwa kwenye kifaa hiki.
 your_name_optional	Jina lako (hiari)
@@ -186,7 +174,6 @@ current_password	Nenosiri la sasa
 new_password	Nenosiri jipya
 confirm_new_password	Thibitisha nenosiri jipya
 paste_keystore_backup	Bandika nakala rudufu ya JSON ya hifadhi ya funguo
-public_key	Ufunguo wa umma
 display_name	Jina la kuonyesha
 custom_status	Hali maalum
 status_available	Nipo
@@ -419,3 +406,6 @@ report	Ripoti
 report_body	Andika kwa {email} kilichotokea. Unaweza pia kumzuia mtu huyu.
 problem_nav	Ghal Bol ilipata tatizo — tuma ripoti
 problem_body	Ripoti inasema programu ilishindwa wapi. Haina ujumbe, majina wala funguo.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol imewashwa — unaweza kupokea ujumbe na simu

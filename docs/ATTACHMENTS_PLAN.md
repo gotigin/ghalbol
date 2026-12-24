@@ -14,7 +14,7 @@ User A shares a **file** with user B in 1:1 chat:
 3. B decrypts offline, writes a local copy, and acks like any other DM.
 4. Oversized files between **LAN** peers only may use the native-connect attach mux.
 
-**Not in scope:** Ghal Bol-operated blob CDN ([PREMIUM_SERVICES.md](PREMIUM_SERVICES.md) Tier 2/3), group shares, coord/bridge file transfer.
+**Not in scope:** storing large files on our servers ([dropped](PREMIUM_SERVICES.md)), group shares, coord/bridge file transfer.
 
 ---
 
@@ -102,7 +102,7 @@ Starts the fetch and returns immediately. The transfer continues in the node. Re
 
 - Uploading attachment bytes to **coord**.
 - Do not invent a second attachment transfer path over coord for bytes.
-- Putting multi‑hundred‑MB files in one delivery WS frame without a future blob tier.
+- Putting large files into the mailbox, or on any other server of ours. They go straight between two devices that are online together.
 
 ---
 

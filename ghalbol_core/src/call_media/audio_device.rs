@@ -322,7 +322,7 @@ mod device_backend {
                 })
                 .map_err(|e| format!("spawn audio thread: {e}"))?;
 
-            match ready_rx.recv_timeout(Duration::from_secs(3)) {
+            match ready_rx.recv_timeout(FIRST_OPEN_LIMIT + Duration::from_secs(3)) {
                 Ok(Ok(())) => {
                     self.thread = Some(thread);
                     Ok(AudioStreams {
@@ -454,6 +454,9 @@ mod device_backend {
 
     /// Wait before a device is opened again when that just failed, or when it left at once.
     const REOPEN_WAIT: Duration = Duration::from_millis(200);
+    /// How long the first speaker of a call may take. Android closes a stream that is opened while
+    /// the sound moves from the ringtone to the call, and the next one works.
+    const FIRST_OPEN_LIMIT: Duration = Duration::from_secs(2);
     /// Wait before looking for a microphone again.
     const MIC_RETRY: Duration = Duration::from_secs(2);
     /// A microphone that delivers nothing for this long, not even silence, is opened again.
@@ -470,11 +473,19 @@ mod device_backend {
     ) {
         // Set by a stream whose device went away.
         let gone = Arc::new(AtomicBool::new(false));
-        let mut speaker = match open_speaker(&gone) {
-            Ok(s) => s,
-            Err(e) => {
-                let _ = ready_tx.send(Err(e));
-                return;
+        let until = Instant::now() + FIRST_OPEN_LIMIT;
+        let mut speaker = loop {
+            gone.store(false, Ordering::Relaxed);
+            match open_speaker(&gone) {
+                Ok(s) => break s,
+                Err(e) if stop.load(Ordering::Relaxed) || Instant::now() >= until => {
+                    let _ = ready_tx.send(Err(e));
+                    return;
+                }
+                Err(e) => {
+                    log_audio_warn(format!("open speaker, trying again: {e}"));
+                    std::thread::sleep(REOPEN_WAIT);
+                }
             }
         };
         let _ = ready_tx.send(Ok(()));

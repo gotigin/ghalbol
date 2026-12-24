@@ -106,10 +106,8 @@ awk -v css="$SHELL_SRC/boot.css" -v body="$BODY_TMP" -v js="$SHELL_SRC/boot.js" 
     next
   }
   /<\/body>/ && !langjs {
-    # Auth + language picker for Makepad chips (#auth= / #authmenu / #lang).
-    print "        <link rel=\"stylesheet\" href=\"./css/auth-nav.css\" />"
-    print "        <script src=\"./js/firebase-init.js\" defer></script>"
-    print "        <script src=\"./js/auth-nav.js\" defer></script>"
+    # Language picker for the Makepad chip (#lang).
+    print "        <link rel=\"stylesheet\" href=\"./css/lang-nav.css\" />"
     print "        <script src=\"./js/lang-nav.js\" defer></script>"
     langjs = 1
   }
@@ -126,8 +124,8 @@ if ! grep -q 'lang-nav.js' "$INDEX"; then
   echo "error: lang-nav.js was not injected into $INDEX" >&2
   exit 1
 fi
-if ! grep -q 'auth-nav.css' "$INDEX"; then
-  echo "error: auth-nav.css was not injected into $INDEX" >&2
+if ! grep -q 'lang-nav.css' "$INDEX"; then
+  echo "error: lang-nav.css was not injected into $INDEX" >&2
   exit 1
 fi
-echo "Patched $INDEX (start-up screen, lang-nav, auth-nav.css, wasm $WASM_BYTES bytes)"
+echo "Patched $INDEX (start-up screen, lang-nav, lang-nav.css, wasm $WASM_BYTES bytes)"

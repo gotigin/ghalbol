@@ -1,6 +1,6 @@
 //! ghalbol.com — Makepad scrolling brand SPA (Wadhu pattern).
 //!
-//! One Hosting tree: this wasm home + legal/account HTML + thin connect/linux
+//! One Hosting tree: this wasm home + legal HTML + thin connect/linux
 //! HTML. Legal is not an in-app route; nav opens those pages with open_site.
 
 pub use makepad_widgets;
@@ -67,7 +67,6 @@ const SUPPORT_PATH: &str = "/support";
 const ABOUT_PATH: &str = "/about";
 const DELETION_PATH: &str = "/data-deletion";
 const CANCELLATION_PATH: &str = "/cancellation";
-const ACCOUNT_PATH: &str = "/account";
 const LINUX_PATH: &str = "/download/linux";
 
 const CARDS_SIDE_BY_SIDE_FROM: f64 = 900.0;
@@ -142,9 +141,6 @@ pub struct App {
     /// Whether the Markdown copy is right-aligned (None: never set, left).
     #[rust]
     md_rtl: Option<bool>,
-    /// Signed-in initials from `#auth=XX` (Makepad home), or None.
-    #[rust]
-    auth_chip_label: Option<String>,
 }
 
 pub fn script_font_files(group: ScriptGroup) -> Vec<&'static str> {
@@ -251,98 +247,6 @@ fn open_lang_picker(cx: &mut Cx) {
     }
 }
 
-/// Signed-in Login chip → `#authmenu` (auth-nav.js Account / Sign out menu).
-fn open_auth_menu(cx: &mut Cx) {
-    #[cfg(target_arch = "wasm32")]
-    {
-        let mut url = "#authmenu".to_string();
-        if let OsType::Web(page) = cx.os_type() {
-            if let Some(lang) = site_i18n::lang_from_hash(&page.hash) {
-                url.push_str(&format!("&l={lang}"));
-            }
-            if let Some(label) = auth_label_from_hash(&page.hash) {
-                url.push_str("&auth=");
-                for c in label.chars() {
-                    if c.is_ascii_alphanumeric() {
-                        url.push(c);
-                    }
-                }
-            }
-        }
-        cx.open_url(&url, OpenUrlInPlace::Yes);
-    }
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        let _ = cx;
-        log!("auth menu is web-only");
-    }
-}
-
-/// Hash segments (`#l=hi`, `#auth=XX`, `#l=hi&auth=XX`). `auth=` is the
-/// signed-in bridge from firebase-init.js (Makepad cannot use web-sys).
-fn hash_segments(hash: &str) -> impl Iterator<Item = &str> {
-    hash.trim_start_matches('#')
-        .split('&')
-        .map(str::trim)
-        .filter(|p| !p.is_empty())
-}
-
-/// Initials / label from `#auth=XX` (set by firebase-init.js).
-fn auth_label_from_hash(hash: &str) -> Option<String> {
-    for part in hash_segments(hash) {
-        let Some(raw) = part
-            .strip_prefix("auth=")
-            .or_else(|| part.strip_prefix("AUTH="))
-        else {
-            continue;
-        };
-        let label = percent_decode(raw);
-        let label = label.trim().to_string();
-        if !label.is_empty() {
-            return Some(label);
-        }
-    }
-    None
-}
-
-fn percent_decode(input: &str) -> String {
-    let bytes = input.as_bytes();
-    let mut out = Vec::with_capacity(bytes.len());
-    let mut i = 0;
-    while i < bytes.len() {
-        if bytes[i] == b'%' && i + 2 < bytes.len() {
-            let h = |c: u8| -> Option<u8> {
-                match c {
-                    b'0'..=b'9' => Some(c - b'0'),
-                    b'a'..=b'f' => Some(c - b'a' + 10),
-                    b'A'..=b'F' => Some(c - b'A' + 10),
-                    _ => None,
-                }
-            };
-            if let (Some(a), Some(b)) = (h(bytes[i + 1]), h(bytes[i + 2])) {
-                out.push((a << 4) | b);
-                i += 3;
-                continue;
-            }
-        }
-        if bytes[i] == b'+' {
-            out.push(b' ');
-        } else {
-            out.push(bytes[i]);
-        }
-        i += 1;
-    }
-    String::from_utf8_lossy(&out).into_owned()
-}
-
-fn read_auth_chip_label(cx: &Cx) -> Option<String> {
-    let OsType::Web(page) = cx.os_type() else {
-        return None;
-    };
-    auth_label_from_hash(&page.hash)
-}
-
-
 fn open_site(cx: &mut Cx, url: &str) {
     #[cfg(target_arch = "wasm32")]
     {
@@ -395,22 +299,6 @@ impl App {
         #[cfg(target_arch = "wasm32")]
         {
             None
-        }
-    }
-
-    /// Login chip: "Login" while signed out, initials while signed in.
-    /// Click while signed in opens Account / Sign out (`#authmenu`).
-    fn paint_nav_login(&mut self, cx: &mut Cx) {
-        let next = read_auth_chip_label(cx);
-        let changed = next != self.auth_chip_label;
-        self.auth_chip_label = next.clone();
-        let label = next.unwrap_or_else(|| self.tr("login"));
-        self.ui.button(cx, ids!(nav_login)).set_visible(cx, true);
-        self.ui.button(cx, ids!(nav_login)).set_text(cx, &label);
-        if changed {
-            self.laid_out = None;
-            self.apply_responsive(cx);
-            self.ui.redraw(cx);
         }
     }
 
@@ -524,7 +412,6 @@ impl App {
             (ids!(hero_lede), "hero_lede", false),
             (ids!(product_eyebrow), "product_eyebrow", true),
             (ids!(product_title), "product_title", true),
-            (ids!(product_lead), "product_lead", false),
             (ids!(feat_e2e_title), "feat_e2e_title", true),
             (ids!(feat_e2e_body), "feat_e2e_body", false),
             (ids!(feat_call_title), "feat_call_title", true),
@@ -533,13 +420,11 @@ impl App {
             (ids!(feat_id_body), "feat_id_body", false),
             (ids!(invite_eyebrow), "invite_eyebrow", true),
             (ids!(invite_title), "invite_band_title", true),
-            (ids!(invite_lead), "invite_lead", false),
             (ids!(invite_step1), "invite_step1", false),
             (ids!(invite_step2), "invite_step2", false),
             (ids!(invite_step3), "invite_step3", false),
             (ids!(plat_eyebrow), "plat_eyebrow", true),
             (ids!(plat_title), "plat_title", true),
-            (ids!(plat_lead), "plat_lead", false),
             (ids!(plat_android_title), "plat_android", true),
             (ids!(plat_android_body), "plat_android_body", false),
             (ids!(plat_linux_title), "plat_linux", true),
@@ -602,7 +487,6 @@ impl App {
 
         self.paint_nav_toggle(cx);
         self.paint_lang_chip(cx);
-        self.paint_nav_login(cx);
         let title = self.tr("window_title");
         self.ui.window(cx, ids!(main_window)).set_title(cx, &title);
         self.ui.redraw(cx);
@@ -760,7 +644,6 @@ impl MatchEvent for App {
             .set_title(cx, &self.tr("window_title"));
         self.apply_responsive(cx);
         self.sync_lang(cx);
-        self.paint_nav_login(cx);
     }
 
     fn handle_actions(&mut self, cx: &mut Cx, actions: &Actions) {
@@ -824,14 +707,6 @@ impl MatchEvent for App {
             close_nav = true;
             open_site(cx, &Self::site_url(cx, ABOUT_PATH));
         }
-        if self.ui.button(cx, ids!(nav_login)).clicked(actions) {
-            close_nav = true;
-            if self.auth_chip_label.is_some() {
-                open_auth_menu(cx);
-            } else {
-                open_site(cx, &Self::site_url(cx, ACCOUNT_PATH));
-            }
-        }
 
         if self.ui.button(cx, ids!(nav_play)).clicked(actions)
             || self.ui.button(cx, ids!(cta_play)).clicked(actions)
@@ -881,12 +756,10 @@ impl AppMain for App {
         match event {
             Event::Startup => {
                 self.apply_responsive(cx);
-                self.paint_nav_login(cx);
             }
             Event::WindowGeomChange(_) => self.apply_responsive(cx),
             Event::Signal => {
                 self.sync_lang(cx);
-                self.paint_nav_login(cx);
             }
             _ => {}
         }

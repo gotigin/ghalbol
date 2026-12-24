@@ -6,18 +6,14 @@ nav_messenger	میسنجر
 nav_linux	لینکس
 privacy	رازداری
 nav_play	پلے اسٹور
-login	لاگ اِن
 play	پلے
 home	ہوم
-account	اکاؤنٹ
-logout	لاگ آؤٹ
 terms	شرائط
 support	مدد
 data_deletion	ڈیٹا حذف
 cancellation	منسوخی
 about	تعارف
 back_home	ہوم پر واپس
-anonymous	گمنام
 home_title	Ghal Bol — خفیہ پیغام رسان
 hero_title	خفیہ گفتگو، آپ کی اپنی۔
 hero_lede	1:1 متن اور آواز/ویڈیو کالیں — بغیر فون نمبر، چابیاں اور گفتگو آپ کے آلے پر۔
@@ -26,24 +22,21 @@ cta_play	Play پر حاصل کریں
 hero_alt	Ghal Bol: نجی خفیہ پیغامات اور کالیں
 product_eyebrow	مصنوع
 product_title	Ghal Bol میسنجر
-product_lead	Ghal Bol برانڈ کی جو مصنوع اب چل رہی ہے — ڈیلیوری میل باکس کے ذریعے اینڈ ٹو اینڈ خفیہ 1:1 متن، وائس نوٹس اور فائلیں، ترسیل اور پڑھے جانے کی رسیدیں، اور مقامی آواز/ویڈیو کالیں۔ کسٹمر کلاؤڈ پلان ضروری نہیں۔ عوامی ایپ کا نام Ghal Bol (com.ghalbol) ہے۔
 feat_e2e_title	اینڈ ٹو اینڈ گفتگو
 feat_e2e_body	پیغامات آپ کے آلے پر مہر بند ہوتے ہیں۔ ترسیلی میل باکس میں صرف غیر شفاف سائفر ٹیکسٹ رہتا ہے، جب تک وصول کنندہ اسے قبول نہ کر لے۔
 feat_call_title	آواز اور ویڈیو کالیں
-feat_call_body	کالیں ممکن ہو تو LAN پر پیر ٹو پیر جڑتی ہیں، ورنہ ایک ہلکے کوآرڈ پل سے، جو میڈیا کو کبھی کھولتا نہیں۔
+feat_call_body	کالیں ممکن ہو تو پیر ٹو پیر جڑتی ہیں، ورنہ ایک ہلکے کوآرڈ پل سے، جو میڈیا کو کبھی کھولتا نہیں۔
 feat_id_title	آلے کی اپنی شناخت
 feat_id_body	ہر انسٹال ایک مقامی خفیہ شناخت بناتا ہے۔ QR یا لنک سے دعوت — بغیر فون نمبر یا سوشل لاگ اِن۔
 cta_google_play	Google پلے
 cta_linux_dl	لینکس ڈاؤن لوڈ
 invite_eyebrow	Ghal Bol · دعوتیں
 invite_band_title	ایک بار اسکین کریں۔ آن لائن ہوں تو جڑیں۔
-invite_lead	مہمان میزبان کا QR اسکین کرتا ہے (یا دعوتی لنک کھولتا ہے)۔ مہمان میزبان کی عوامی کلید رکھتا ہے اور ڈائل کرتا ہے۔ دونوں طرف QR ضروری نہیں۔
 invite_step1	Ghal Bol میں Invite سے اپنا https://ghalbol.com/connect/… لنک یا QR شیئر کریں۔
 invite_step2	وہ اسے Ghal Bol میں کھولتے ہیں (یا پہلے Play / لینکس سے انسٹال کرتے ہیں)۔
-invite_step3	جب دونوں پہنچ میں ہوں، گفتگو اور کالیں جڑتی ہیں — کالوں کے لیے LAN اور WAN راستے ساتھ چلتے ہیں۔
+invite_step3	جب دونوں پہنچ میں ہوں، گفتگو اور کالیں جڑتی ہیں۔
 plat_eyebrow	Ghal Bol · پلیٹ فارم
 plat_title	آج Android اور لینکس
-plat_lead	Windows پیکج اسی ورک اسپیس سے بنتے ہیں۔ اس سائٹ پر عوامی ڈاؤن لوڈ لینکس ڈیسک ٹاپ بنڈل ہے؛ Android، Google Play پر com.ghalbol کے طور پر آتا ہے۔
 plat_android	اینڈروئیڈ
 plat_android_body	Play سے Ghal Bol انسٹال کریں۔ تصدیق شدہ App Links ممکن ہو تو دعوتیں سیدھے ایپ میں کھولتے ہیں۔
 cta_open_play	پلے اسٹور کھولیں
@@ -70,51 +63,9 @@ copy_done	{label} کاپی ہو گیا
 copy_prompt	یہ {label} کاپی کریں
 label_web	ویب لنک
 label_app	ایپ لنک
-acct_page_title	اکاؤنٹ — Ghal Bol
-acct_home_aria	Ghal Bol ہوم
-acct_nav_aria	بنیادی
-acct_lede	Ghal Bol کے لیے سائن اِن کریں۔ مکمل اختیارات — ای میل، Google، Microsoft، GitHub، یا فون۔
-acct_continue_with	ای میل، کسی فراہم کنندہ، یا فون سے آگے بڑھیں۔
-email	ای میل
-acct_name_optional	نام (اختیاری)
-acct_password	پاس ورڈ
-acct_continue	آگے بڑھیں
-acct_or_continue	یا اس کے ساتھ آگے بڑھیں
-acct_federated	مشترکہ سائن اِن
-acct_phone	فون
-acct_mobile	موبائل نمبر
-acct_phone_placeholder	مثلاً +91…
-acct_send_sms	SMS کوڈ بھیجیں
-acct_sms_code	SMS کوڈ
-acct_confirm_code	کوڈ کی تصدیق کریں
-acct_signed_in	سائن اِن ہو چکا ہے
-acct_signed_in_as	اس نام سے سائن اِن
-acct_status_label	حیثیت
-acct_resend_verify	تصدیقی ای میل دوبارہ بھیجیں
-acct_sign_out	سائن آؤٹ
-err_invalid_email	درست ای میل پتہ لکھیں۔
-err_weak_password	کم از کم 6 حروف کا پاس ورڈ استعمال کریں۔
-err_wrong_password	پاس ورڈ غلط ہے۔
-err_invalid_credential	ای میل یا پاس ورڈ غلط ہے۔
-err_popup_closed	سائن اِن ونڈو بند ہو گئی۔
-err_cancelled	سائن اِن منسوخ ہوا۔
-err_unauthorized_domain	یہ ڈومین Firebase Auth کے لیے مجاز نہیں۔
-err_not_allowed	سائن اِن کا یہ طریقہ ابھی فعال نہیں۔
-err_too_many	بہت زیادہ کوششیں۔ بعد میں دوبارہ کوشش کریں۔
-err_invalid_phone	ملک کے کوڈ کے ساتھ پورا فون نمبر لکھیں (مثلاً +91…)۔
-err_bad_code	وہ SMS کوڈ غلط ہے یا مدت ختم ہو چکی ہے۔
-err_generic	کچھ غلط ہو گیا۔
-acct_no_email	(کوئی ای میل نہیں)
-acct_email_verified	ای میل تصدیق شدہ ہے
-acct_email_unverified	ای میل ابھی تصدیق شدہ نہیں — ان باکس دیکھیں
-acct_phone_signed_in	فون سے سائن اِن
-acct_you_are_in	آپ سائن اِن ہیں۔
-acct_verify_sent	تصدیقی ای میل بھیج دی گئی — ان باکس دیکھیں
 notfound_title	صفحہ نہیں ملا — Ghal Bol
 notfound_h1	صفحہ نہیں ملا
 notfound_body	اس پتے پر کچھ نہیں۔ دعوتی لنک ایسا ہوتا ہے: ghalbol.com/connect/… — دیکھیں کہ وہ پورا کاپی ہوا ہے۔
-acct_auth_timeout	سائن اِن سروسز تک رسائی نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور ریفریش کریں۔
-acct_sms_expired	ایس ایم ایس سیشن کی میعاد ختم ہو گئی — نیا کوڈ طلب کریں۔
 lang_search_placeholder	{n} زبانوں میں تلاش کریں…
 lang_search_label	زبانیں تلاش کریں
 lang_no_match	کوئی زبان نہیں ملی

@@ -6,18 +6,14 @@ nav_messenger	Isithunywa
 nav_linux	Linux
 privacy	Ubumfihlo
 nav_play	Play Store
-login	Ngena
 play	Play
 home	Ikhaya
-account	I-akhawunti
-logout	Phuma
 terms	Imigomo
 support	Ukusekela
 data_deletion	Ukusula idatha
 cancellation	Ukukhansela
 about	Mayelana
 back_home	Buyela ekhaya
-anonymous	Ongaziwa
 home_title	I-Ghal Bol — isithunywa esifihliwe
 hero_title	Ingxoxo efihliwe eyakho.
 hero_lede	Umbhalo nezincingo zezwi/ividiyo eziyi-1:1 — ngaphandle kwenombolo yefoni, okhiye nemibhalo kudivayisi yakho.
@@ -26,24 +22,21 @@ cta_play	Yithole ku-Play
 hero_alt	I-Ghal Bol: ngesikhathi sangempela, ngasese, imilayezo nezincingo kusuka kudivayisi iye kweyinye
 product_eyebrow	Umkhiqizo
 product_title	Isithunywa se-Ghal Bol
-product_lead	Umkhiqizo ophuma ngaphansi kophawu lwe-Ghal Bol — umbhalo ofihliwe usuka kudivayisi uye kweyinye, iziqinisekiso zokulethwa nokufundwa, nezincingo zendabuko zezwi nevidiyo phakathi kwabaku-inthanethi. Igama lomphakathi le-app ngu-Ghal Bol (com.ghalbol).
 feat_e2e_title	Ingxoxo kusukela esithendeni kuya kwesinye
 feat_e2e_body	Imilayezo ivalwa kudivayisi yakho. Ibhokisi lokulethwa ligcina umbhalo ofihliwe ongacacile kuze kube umamukeli uyaqinisekisa.
 feat_call_title	Izincingo zezwi nevidiyo
-feat_call_body	Izincingo zixhuma kusuka kudivayisi ziye kweyinye ku-LAN uma kungenzeka, kungenjalo ngebhruji elula yokuxhumanisa engakaze ikhiphe imfihlo kwemidiya.
+feat_call_body	Izincingo zixhuma kusuka kudivayisi ziye kweyinye uma kungenzeka, kungenjalo ngebhruji elula yokuxhumanisa engakaze ikhiphe imfihlo kwemidiya.
 feat_id_title	Ubunikazi bedivayisi
 feat_id_body	Ukufakwa ngakunye kwenza ubunikazi bendawo bokufihla. Mema nge-QR noma isixhumanisi — ngaphandle kwenombolo yefoni nangaphandle kokungena komphakathi.
 cta_google_play	Google Play
 cta_linux_dl	Landa i-Linux
 invite_eyebrow	I-Ghal Bol · Izimemo
 invite_band_title	Skena kanye. Xhuma uma usu-inthanethi.
-invite_lead	Isivakashi siskena i-QR yomgcini (noma sivula isixhumanisi sesimemo). Isivakashi sigcina ukhiye womphakathi womgcini bese sishayela. I-QR kuzo zombili izinhlangothi ayifuneki.
 invite_step1	Yabelana ngesixhumanisi sakho esithi https://ghalbol.com/connect/… noma i-QR evela ku-Mema ku-Ghal Bol.
 invite_step2	Bayivula ku-Ghal Bol (noma bayifaka kuqala ku-Play / Linux).
-invite_step3	Uma bobabili befinyeleleka, ingxoxo nezincingo zixhuma — ezincingweni izindlela ze-LAN ne-WAN zihamba ndawonye.
+invite_step3	Uma bobabili befinyeleleka, ingxoxo nezincingo zixhuma.
 plat_eyebrow	I-Ghal Bol · Izinkundla
 plat_title	Namuhla i-Android ne-Linux
-plat_lead	Amaphakheji e-Windows akhiwa endaweni yomsebenzi efanayo. Ukulanda komphakathi kule sayithi yiphakheji yedeskithophu ye-Linux; i-Android iphuma ku-Google Play njenge-com.ghalbol.
 plat_android	Android
 plat_android_body	Faka i-Ghal Bol ku-Play. Ama-App Links aqinisekisiwe avula izimemo ngqo ku-app uma kungenzeka.
 cta_open_play	Vula i-Play Store
@@ -70,51 +63,9 @@ copy_done	I-{label} ikopishiwe
 copy_prompt	Kopisha le {label}
 label_web	Isixhumanisi sewebhu
 label_app	Isixhumanisi se-app
-acct_page_title	I-akhawunti — Ghal Bol
-acct_home_aria	Ikhaya le-Ghal Bol
-acct_nav_aria	Okuyinhloko
-acct_lede	Ngena ku-Ghal Bol. Izinketho eziphelele — i-imeyili, i-Google, i-Microsoft, i-GitHub, noma ifoni.
-acct_continue_with	Qhubeka nge-imeyili, umhlinzeki, noma ifoni.
-email	I-imeyili
-acct_name_optional	Igama (ngokuzikhethela)
-acct_password	Iphasiwedi
-acct_continue	Qhubeka
-acct_or_continue	noma qhubeka usebenzisa
-acct_federated	Ukungena ngenye i-akhawunti
-acct_phone	Ifoni
-acct_mobile	Inombolo yeselula
-acct_phone_placeholder	+91…
-acct_send_sms	Thumela ikhodi ye-SMS
-acct_sms_code	Ikhodi ye-SMS
-acct_confirm_code	Qinisekisa ikhodi
-acct_signed_in	Ungenile
-acct_signed_in_as	Ungene njengo
-acct_status_label	Isimo
-acct_resend_verify	Phinda uthumele i-imeyili yokuqinisekisa
-acct_sign_out	Phuma
-err_invalid_email	Faka ikheli le-imeyili elivumelekile.
-err_weak_password	Sebenzisa iphasiwedi enezinhlamvu okungenani ezi-6.
-err_wrong_password	Iphasiwedi engalungile.
-err_invalid_credential	I-imeyili noma iphasiwedi ayilungile.
-err_popup_closed	Iwindi lokungena livaliwe.
-err_cancelled	Ukungena kukhanseliwe.
-err_unauthorized_domain	Le domeyini ayigunyaziwe ku-Firebase Auth.
-err_not_allowed	Leyo ndlela yokungena ayikavulwa okwamanje.
-err_too_many	Imizamo eminingi kakhulu. Zama futhi emuva kwesikhathi.
-err_invalid_phone	Sebenzisa inombolo yocingo ephelele enekhodi yezwe (isib. +91…).
-err_bad_code	Leyo khodi ye-SMS ayilungile noma iphelelwe yisikhathi.
-err_generic	Kukhona okungahambanga kahle.
-acct_no_email	(ayikho i-imeyili)
-acct_email_verified	I-imeyili iqinisekisiwe
-acct_email_unverified	I-imeyili ayikaqinisekiswa — bheka ibhokisi lakho lemiyalezo
-acct_phone_signed_in	Ungene ngefoni
-acct_you_are_in	Ungenile.
-acct_verify_sent	I-imeyili yokuqinisekisa ithunyelwe — bheka ibhokisi lakho
 notfound_title	Ikhasi alitholakalanga — Ghal Bol
 notfound_h1	Ikhasi alitholakalanga
 notfound_body	Akukho lutho kuleli kheli. Isixhumanisi sesimemo sibukeka njenge-ghalbol.com/connect/… — hlola ukuthi sikopishwe ngokuphelele.
-acct_auth_timeout	Akukwazekanga ukufinyelela amasevisi okungena. Hlola uxhumano lwakho lwe-inthanethi bese uvuselela ikhasi.
-acct_sms_expired	Iseshini ye-SMS iphelile — cela ikhodi entsha.
 lang_search_placeholder	Sesha izilimi eziyi-{n}…
 lang_search_label	Sesha izilimi
 lang_no_match	Akukho okuhambisanayo

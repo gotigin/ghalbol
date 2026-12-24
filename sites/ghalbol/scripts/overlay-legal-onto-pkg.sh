@@ -20,7 +20,7 @@ if [[ -f "$SITE/static/index.html" ]]; then
 fi
 
 rsync -a "$SITE/static/" "$PKG/"
-# One copy of the text, in the app's resources (scripts/third_party_licences.py).
+# One copy of the text, in the app's resources (cargo run -p third-party-licences).
 cp "$SITE/../../apps/ghalbol/resources/licences/third-party.txt" "$PKG/licences/third-party.txt"
 
 if [[ ! -f "$PKG/privacy/index.html" ]]; then
@@ -90,7 +90,7 @@ if ! grep -q '<noscript>' "$PKG/index.html"; then
       print "        <noscript>"
       print "          <h1>Ghal Bol — encrypted messenger</h1>"
       print "          <p>Encrypted 1:1 chat and voice/video calls. Device-owned identity. No phone number. Trademark Gotigin · GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED.</p>"
-      print "          <p><a href=\"/privacy\">Privacy</a> · <a href=\"/terms\">Terms</a> · <a href=\"/support\">Support</a> · <a href=\"/about\">About</a> · <a href=\"/account\">Account</a> · <a href=\"/download/linux\">Linux</a>.</p>"
+      print "          <p><a href=\"/privacy\">Privacy</a> · <a href=\"/terms\">Terms</a> · <a href=\"/support\">Support</a> · <a href=\"/about\">About</a> · <a href=\"/download/linux\">Linux</a>.</p>"
       print "          <p>Parent: <a href=\"https://gotigin.com/\">gotigin.com</a>.</p>"
       print "        </noscript>"
       done = 1

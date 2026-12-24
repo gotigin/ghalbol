@@ -130,7 +130,7 @@ Identity: **secp256k1** device key ([IDENTITY.md](IDENTITY.md)). Product WAN dis
 - System / Orbot / Tor Browser SOCKS on `127.0.0.1:9050` / `9150`, or
 - `tor` / `tor.exe` next to the app binary (packaging copies it when present on the build host), or `GHALBOL_TOR_BINARY` / `tor` on `PATH`; optional WebTunnel via client beside the app plus `GHALBOL_WEBTUNNEL_BRIDGE` or `webtunnel.bridge`.
 
-Stock production installs work on company coord/delivery over clearnet. Customer cloud is not required.
+Stock production installs work on company coord/delivery over clearnet.
 
 Host UI: `ghalbol_core::host::reachability_status()` JSON (`mode`, `class`, `reason`, `socks`). Chat chrome uses `delivery_offline_hint`.
 
@@ -225,6 +225,10 @@ Opaque byte pipe: coord pairs two **outbound** WebSocket connections; peers run 
 2. Callee: delivery push and/or `GET /v1/bridge/pending` (signed in, polled ~3s in connect upkeep).
 3. Both dial `connect_url` as **WSS** with `bridge_id` + `token`.
 4. Coord forwards binary frames until hangup, idle timeout, or server caps.
+
+Requests to coord share one open connection (`WARM` in `coord.rs`), so the two requests of step 1 cost
+one round trip each instead of three. It is dropped after 30 idle seconds, on a network change, and
+when it does not answer within 4 seconds; then a new one is made.
 
 **nginx / home coord:** same vhost must proxy **`/v1/bridge/connect`** with WebSocket upgrade headers.
 
@@ -493,4 +497,3 @@ Never infer chat delivery from connect alone when delivery mode is on — confir
 | [GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md) | Invites / QR |
 | [COORDINATION_SERVER.md](COORDINATION_SERVER.md) | Coord API, bridge, deploy |
 | [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md) | Tor + WebTunnel fallback to the same coord/delivery |
-| [PREMIUM_SERVICES.md](PREMIUM_SERVICES.md) | Optional Tier 3 paid relay (not shipping) |

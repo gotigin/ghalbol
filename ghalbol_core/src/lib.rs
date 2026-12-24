@@ -17,6 +17,8 @@
 mod android_camera;
 mod android_biometric;
 #[cfg(target_os = "android")]
+mod android_app;
+#[cfg(target_os = "android")]
 mod android_network;
 mod address_privacy;
 mod app_paths;
@@ -93,6 +95,7 @@ mod incoming_call_notify;
 mod keystore_v1;
 mod local_media;
 mod local_store;
+mod flutter_upgrade;
 mod local_upgrade;
 #[cfg(not(target_arch = "wasm32"))]
 mod message_notify;

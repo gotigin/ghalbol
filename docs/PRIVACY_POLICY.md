@@ -24,7 +24,7 @@ This Privacy Policy explains how the Ghal Bol mobile and desktop applications (�
 | Account | **No** phone number, email, or cloud account required |
 | Messages | End-to-end encrypted on your device; the delivery server holds only **ciphertext it cannot read**, until the recipient acknowledges it |
 | Identity | **Local** cryptographic key on your device; public key used for invites and discovery |
-| Coordination server | Stores **only** presence and connection endpoints (see below) |
+| Coordination server | Tells your app that a call is coming and helps the two devices connect. It stores **no** messages and no call content (see below) |
 | Ads / analytics | **No** advertising SDKs; **no** third-party analytics in the core app. The public website ([ghalbol.com](https://ghalbol.com)) may use Firebase Analytics for page metrics only |
 | Sale of data | **We do not sell** your personal information |
 
@@ -32,13 +32,13 @@ This Privacy Policy explains how the Ghal Bol mobile and desktop applications (�
 
 ## Who this applies to
 
-This policy applies to anyone who installs or uses Ghal Bol and, where relevant, to data processed by the **default production coordination server** at `https://coord.ghalbol.com`. Advanced users may point the app at a **different coordination server** (including one they run themselves); that operator’s practices would then apply to coordination data sent to that server.
+This policy applies to anyone who installs or uses Ghal Bol and, where relevant, to data processed by the servers we operate for it (`https://coord.ghalbol.com` and the delivery server). The app we publish uses only those servers. If you build the app yourself from its source code and point it at other servers, their operator’s practices apply to what is sent there.
 
 ---
 
 ## What Ghal Bol is (and is not)
 
-Ghal Bol provides **encrypted 1:1 text chat**, **voice notes**, **files**, **delivery/read receipts**, and **voice/video calls** between people who connect via **QR code or invite link**. It is **not** a traditional cloud messenger: there is **no central chat archive** operated by us. When the recipient is offline, a message waits on the delivery server as end-to-end encrypted ciphertext and is removed once the recipient's device acknowledges it (or when it expires). Each device keeps its own chat history. The shipping app uses Ghal Bol-operated coordination and delivery; a customer cloud plan is not required.
+Ghal Bol provides **encrypted 1:1 text chat**, **voice notes**, **files**, **delivery/read receipts**, and **voice/video calls** between people who connect via **QR code or invite link**. It is **not** a traditional cloud messenger: there is **no central chat archive** operated by us. When the recipient is offline, a message waits on the delivery server as end-to-end encrypted ciphertext and is removed once the recipient's device acknowledges it (or when it expires). Each device keeps its own chat history. The app uses Ghal Bol-operated coordination and delivery.
 
 ---
 
@@ -49,7 +49,7 @@ The app keeps data **locally** under your control, including:
 - **Cryptographic identity** — a local key pair (`secp256k1`, `ed25519`, or `ecdsa-p256`). The private key is stored in an encrypted **keystore** (`keystore_v1.json`, protected with your **app password** using Argon2id and ChaCha20-Poly1305).
 - **Contacts** — names, public keys, chat previews, unread counts, and trust/block flags, encrypted on the device.
 - **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device only**, encrypted. They open with your app password. If you **open** a file in another app, that app can read that one file until you open another file, lock the app or log out. On Android nothing unencrypted is written for this; on a computer a temporary unencrypted copy is made, and also removed when the app next starts; if you **save** a file, it goes to your Downloads unencrypted. **Delete for everyone** erases your message from both devices once the other device gets the request; an old version of the app or a saved copy can still keep it.
-- **Preferences** — including the coordination server URL you use.
+- **Preferences** — such as your language and whether to hide your address.
 - **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory and exportable **only if you choose** to share it (e.g. via the system share sheet).
 - **Problem note** — if the app fails, it writes down its version, your system, and the place in the program that failed. It holds no messages, names, or keys, and is never sent by itself: Settings offers to put it in an email to us, and it is deleted once you have done so.
 
@@ -66,6 +66,8 @@ When you send a **chat message**:
 1. Your device encrypts the payload with keys derived from your identity and the recipient’s.
 2. Opaque ciphertext is uploaded to the **Ghal Bol delivery server** (temporary mailbox). The server cannot decrypt it.
 3. The recipient downloads, decrypts locally, and sends delivery/read signals through the same mailbox path.
+
+**Signatures:** Each message you send carries your digital signature. It is stored with the message on your device and on the recipient's device, inside the encrypted part, so our servers don't see it. It lets the recipient be sure the message is from you, and it could also let them prove to others what you wrote. Deleting a message for everyone also asks the recipient's app to erase its signature.
 
 When you place a **voice or video call**:
 
@@ -84,7 +86,7 @@ When you place a **voice or video call**:
 
 ## Coordination server (presence only)
 
-To help peers find each other on the internet, the app registers with a **coordination server** (default: `https://coord.ghalbol.com`). This service is **Tier 1 discovery only** — it does **not** store chats or call content.
+To help peers find each other on the internet, the app registers with a **coordination server** (default: `https://coord.ghalbol.com`). This service is for **finding people only** — it does **not** store chats or call content.
 
 When your app is online and registered, the server may store:
 
@@ -100,7 +102,7 @@ Registration uses a **challenge–response**: you sign a server nonce with your 
 
 **Who can ask:** Only a device that has signed in with its own identity can ask whether a given public key is online. There is no list of people who are online.
 
-**HTTPS:** Production coordination uses TLS. The app may be configured to use other URLs (including local development servers).
+**HTTPS:** The app we publish talks to the coordination server only over TLS.
 
 ---
 
@@ -122,7 +124,7 @@ Invites (e.g. `https://ghalbol.com/connect/<public_key_hex>` or `ghalbol://conne
 
 ## Android background processing
 
-On Android, networking runs in the app process (there is no separate background service). Incoming calls, new messages and a locked keystore post notifications. A new-message notification shows the contact's name and only "New message", "Voice message" or "File" — never the message text. After a phone restart or an app update, `GhalbolBootReceiver` posts a notification saying Ghal Bol is off until you open and unlock it (it cannot open the app by itself on Android 10+); the notification holds no contact or message data. OEM battery limits may still delay mail until the process is running. The app sets `android:allowBackup="false"` so the OS does not include the encrypted keystore or chat stores in automatic cloud / adb backups.
+On Android, a background service keeps the app connected from unlock until you log out, so that messages and calls arrive while you use other apps or after you swipe the app away. A quiet notice shows that it is on. During a call it also keeps the microphone on when you switch to another app, until the call ends. Incoming calls, new messages and a locked keystore post notifications. A new-message notification shows the contact's name and only "New message", "Voice message" or "File" — never the message text. After a phone restart or an app update, `GhalbolBootReceiver` posts a notification saying Ghal Bol is off until you open and unlock it (it cannot open the app by itself on Android 10+); the notification holds no contact or message data. OEM battery limits may still delay mail until the process is running. The app sets `android:allowBackup="false"` so the OS does not include the encrypted keystore or chat stores in automatic cloud / adb backups.
 
 ---
 
@@ -187,7 +189,6 @@ We use industry-standard cryptography for identity and message sealing on the wi
 
 ## Your choices
 
-- **Use or change coordination server** in app/environment configuration.
 - **Export or delete** local identity and data as described above.
 - **Block contacts** locally (`is_blocked`); this affects your device’s behavior, not a global account system.
 - **Uninstall** the app to remove local data from your device (coordination presence will expire on its own).

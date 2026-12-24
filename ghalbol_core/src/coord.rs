@@ -1,8 +1,9 @@
-//! HTTP client for [`ghalbol_coord`](../../ghalbol_coord) coordination API (Tier 1).
+//! HTTP client for [`ghalbol_coord`](../../ghalbol_coord) coordination API.
 
 use std::collections::HashMap;
 use std::net::SocketAddr;
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
@@ -80,7 +81,6 @@ pub struct CoordPeerRecord {
     pub last_heartbeat_unix_ms: i64,
 }
 
-/// Remember which TCP dial worked so we do not burn 12s on a dead public hairpin every poll.
 #[derive(Clone, Copy, Debug)]
 enum DialChoice {
     Override(SocketAddr),
@@ -101,12 +101,51 @@ static SESSIONS: Mutex<Option<HashMap<(String, String), (CoordSession, Instant)>
     Mutex::new(None);
 const UNSUPPORTED_RETRY: Duration = Duration::from_secs(600);
 
+/// The client whose connection answered last, for each coord. The next request goes over that
+/// connection: setting up a new one costs two round trips before the request can leave, and a call
+/// through the bridge makes several requests before it rings.
+static WARM: Mutex<Vec<WarmClient>> = Mutex::new(Vec::new());
+/// An idle connection is kept this long.
+const WARM_KEPT: Duration = Duration::from_secs(30);
+/// A kept connection may be dead without anyone telling us (another network, a router that forgot
+/// it), so it gets this long to answer before a new one is made.
+const WARM_ANSWER_WAIT: Duration = Duration::from_secs(4);
+/// The same on the alternate path, which is slower.
+const WARM_ANSWER_WAIT_SOCKS: Duration = Duration::from_secs(10);
+
+struct WarmClient {
+    host: String,
+    port: u16,
+    insecure_tls: bool,
+    /// The alternate path it goes over.
+    socks: Option<SocketAddr>,
+    http: reqwest::blocking::Client,
+    /// Tells it from one that took its place while a request was under way.
+    number: u64,
+    answered: Instant,
+}
+
+static WARM_NUMBER: AtomicU64 = AtomicU64::new(0);
+
+/// Close the kept connections: the network they were made on is gone.
+pub(crate) fn forget_connections() {
+    if let Ok(mut warm) = WARM.lock() {
+        drop_apart(warm.drain(..).collect());
+    }
+}
+
+/// A blocking client waits for its own thread when it is dropped; nobody should wait along.
+fn drop_apart(old: Vec<WarmClient>) {
+    if !old.is_empty() {
+        std::thread::spawn(move || drop(old));
+    }
+}
+
 pub struct CoordHttpClient {
     base: String,
     host: String,
     port: u16,
     insecure_tls: bool,
-    preferred: Mutex<Option<DialChoice>>,
 }
 
 /// rustls client config trusting the bundled `webpki-roots` store (no OS verifier).
@@ -126,6 +165,7 @@ fn build_http_client(
     crate::rustls_init::ensure_rustls_crypto_provider();
     let mut b = reqwest::blocking::Client::builder()
         .connect_timeout(std::time::Duration::from_secs(4))
+        .pool_idle_timeout(WARM_KEPT)
         .timeout(std::time::Duration::from_secs(25));
     if let Some(addr) = override_addr {
         b = b.resolve(host, addr);
@@ -156,26 +196,15 @@ impl CoordHttpClient {
             host,
             port,
             insecure_tls,
-            preferred: Mutex::new(None),
         })
     }
 
     fn dial_plan(&self) -> Vec<DialChoice> {
-        let mut plan = Vec::new();
-        if let Ok(g) = self.preferred.lock() {
-            if let Some(pref) = *g {
-                plan.push(pref);
-            }
-        }
-        for addr in coord_dial_overrides(&self.host, self.port) {
-            let choice = DialChoice::Override(addr);
-            if !plan.iter().any(|c| matches!(c, DialChoice::Override(a) if *a == addr)) {
-                plan.push(choice);
-            }
-        }
-        if !plan.iter().any(|c| matches!(c, DialChoice::SystemDns)) {
-            plan.push(DialChoice::SystemDns);
-        }
+        let mut plan: Vec<DialChoice> = coord_dial_overrides(&self.host, self.port)
+            .into_iter()
+            .map(DialChoice::Override)
+            .collect();
+        plan.push(DialChoice::SystemDns);
         plan
     }
 
@@ -188,10 +217,53 @@ impl CoordHttpClient {
         }
     }
 
-    fn remember(&self, choice: DialChoice) {
-        if let Ok(mut g) = self.preferred.lock() {
-            *g = Some(choice);
+    fn is_warm(&self, w: &WarmClient) -> bool {
+        w.host == self.host && w.port == self.port && w.insecure_tls == self.insecure_tls
+    }
+
+    /// Ask over the connection that is probably still open, if there is one.
+    fn ask_warm(
+        &self,
+        socks: Option<SocketAddr>,
+        build: &impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
+    ) -> Option<reqwest::blocking::Response> {
+        let (http, number) = {
+            let warm = WARM.lock().ok()?;
+            let w = warm.iter().find(|w| self.is_warm(w) && w.socks == socks)?;
+            (w.answered.elapsed() < WARM_KEPT).then(|| (w.http.clone(), w.number))?
+        };
+        let wait = if socks.is_some() { WARM_ANSWER_WAIT_SOCKS } else { WARM_ANSWER_WAIT };
+        let answer = build(&http).timeout(wait).send();
+        let mut warm = WARM.lock().ok()?;
+        match answer {
+            Ok(resp) => {
+                if let Some(w) = warm.iter_mut().find(|w| w.number == number) {
+                    w.answered = Instant::now();
+                }
+                Some(resp)
+            }
+            Err(_) => {
+                drop_apart(warm.extract_if(.., |w| w.number == number).collect());
+                None
+            }
         }
+    }
+
+    /// Keep the client that has just made a connection.
+    fn keep_warm(&self, socks: Option<SocketAddr>, http: reqwest::blocking::Client) {
+        let Ok(mut warm) = WARM.lock() else {
+            return;
+        };
+        drop_apart(warm.extract_if(.., |w| self.is_warm(w)).collect());
+        warm.push(WarmClient {
+            host: self.host.clone(),
+            port: self.port,
+            insecure_tls: self.insecure_tls,
+            socks,
+            http,
+            number: WARM_NUMBER.fetch_add(1, Ordering::Relaxed),
+            answered: Instant::now(),
+        });
     }
 
     /// Try the address that answers before plain system DNS, so that one that stays silent cannot
@@ -204,6 +276,9 @@ impl CoordHttpClient {
         // Already on the alternate path (delivery or bridge found the hosts blocked): use it
         // first, like the WSS clients do, instead of paying direct timeouts on every request.
         if let Some(socks) = crate::reachability::active_socks() {
+            if let Some(resp) = self.ask_warm(Some(socks), &build) {
+                return Ok(resp);
+            }
             if let Ok(http) = crate::reachability::build_reqwest_blocking_client(
                 crate::reachability::HttpDial::Socks(socks),
                 &self.host,
@@ -211,10 +286,17 @@ impl CoordHttpClient {
                 None,
             ) {
                 match build(&http).send() {
-                    Ok(resp) => return Ok(resp),
+                    Ok(resp) => {
+                        self.keep_warm(Some(socks), http);
+                        return Ok(resp);
+                    }
                     Err(e) => last = e.to_string(),
                 }
             }
+        }
+        if let Some(resp) = self.ask_warm(None, &build) {
+            crate::reachability::reset_to_direct_on_success();
+            return Ok(resp);
         }
         for choice in self.dial_plan() {
             let http = match self.client_for(choice) {
@@ -226,7 +308,7 @@ impl CoordHttpClient {
             };
             match build(&http).send() {
                 Ok(resp) => {
-                    self.remember(choice);
+                    self.keep_warm(None, http);
                     crate::reachability::reset_to_direct_on_success();
                     return Ok(resp);
                 }
@@ -240,7 +322,7 @@ impl CoordHttpClient {
                     std::thread::sleep(std::time::Duration::from_millis(80));
                     match build(&http).send() {
                         Ok(resp) => {
-                            self.remember(choice);
+                            self.keep_warm(None, http);
                             crate::reachability::reset_to_direct_on_success();
                             return Ok(resp);
                         }
@@ -262,6 +344,7 @@ impl CoordHttpClient {
                         Ok(http) => match build(&http).send() {
                             Ok(resp) => {
                                 crate::reachability::enter_alternate(socks);
+                                self.keep_warm(Some(socks), http);
                                 crate::p2p::native_log::info(
                                     "reachability",
                                     format!("coord HTTPS via alternate SOCKS {socks}"),
@@ -593,8 +676,61 @@ mod tests {
     use super::{
         bound_coord_peer_record, coord_effective_insecure_tls, parse_coord_nonce32,
         truncate_body, validate_ip_hint, validate_register_endpoints, CoordEndpoint,
-        CoordPeerRecord, MAX_COORD_HTTP_BODY_BYTES, MAX_COORD_PEER_ENDPOINTS,
+        CoordHttpClient, CoordPeerRecord, MAX_COORD_HTTP_BODY_BYTES, MAX_COORD_PEER_ENDPOINTS,
+        WARM_ANSWER_WAIT,
     };
+    use std::io::{BufRead, Write};
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+    use std::time::{Duration, Instant};
+
+    /// Answers every request on a connection, and counts the connections. Silent once told so.
+    fn counting_server() -> (String, Arc<AtomicUsize>, Arc<AtomicBool>) {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", listener.local_addr().unwrap());
+        let connections = Arc::new(AtomicUsize::new(0));
+        let old_are_silent = Arc::new(AtomicBool::new(false));
+        let (count, silent) = (Arc::clone(&connections), Arc::clone(&old_are_silent));
+        std::thread::spawn(move || {
+            for stream in listener.incoming().flatten() {
+                let first = count.fetch_add(1, Ordering::SeqCst) == 0;
+                let silent = Arc::clone(&silent);
+                std::thread::spawn(move || {
+                    let mut lines = std::io::BufReader::new(stream.try_clone().unwrap()).lines();
+                    let mut out = stream;
+                    while let Some(Ok(line)) = lines.next() {
+                        if line.is_empty() && !(first && silent.load(Ordering::SeqCst)) {
+                            let body = r#"{"database":true}"#;
+                            let head = format!("HTTP/1.1 200 OK\r\ncontent-length: {}", body.len());
+                            let _ = write!(out, "{head}\r\n\r\n{body}");
+                        }
+                    }
+                });
+            }
+        });
+        (base, connections, old_are_silent)
+    }
+
+    #[test]
+    fn requests_share_a_connection_until_it_is_dead() {
+        let _no_network_change = crate::coord_runtime::lookup_backoff_test_lock();
+        let (base, connections, old_are_silent) = counting_server();
+        let ask = || CoordHttpClient::new(&base, false).unwrap().health();
+        assert_eq!(ask(), Ok(true));
+        // Before the first answer the address itself was tried as well.
+        let made = connections.load(Ordering::SeqCst);
+        assert_eq!(ask(), Ok(true));
+        assert_eq!(ask(), Ok(true));
+        assert_eq!(connections.load(Ordering::SeqCst), made, "the same connection");
+
+        old_are_silent.store(true, Ordering::SeqCst);
+        let began = Instant::now();
+        assert_eq!(ask(), Ok(true), "a dead connection is replaced");
+        assert!(began.elapsed() < WARM_ANSWER_WAIT + Duration::from_secs(2));
+        assert_eq!(connections.load(Ordering::SeqCst), made + 1);
+        assert_eq!(ask(), Ok(true));
+        assert_eq!(connections.load(Ordering::SeqCst), made + 1);
+    }
 
     #[test]
     fn parse_coord_nonce32_rejects_wrong_length() {

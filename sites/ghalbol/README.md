@@ -2,7 +2,7 @@
 
 Package **`ghalbol-site`**. Same Hosting layout as Kumkaj/Wadhu sites
 (`sites/<name>/`): a Makepad wasm home at `/`, plus HTML pages for invite
-handoff, Linux download, account, legal text, and App Links.
+handoff, Linux download, legal text, and App Links.
 
 ```text
 static/                 ← source tree (edit here)
@@ -16,8 +16,8 @@ static/                 ← source tree (edit here)
   js/firebase-init.js   ← built by npm (gitignored); from client/
 firebase.json           ← Hosting rewrites + safe headers (nosniff, referrer, permissions, frame, CSP)
 
-client/firebase-init.js ← Firebase web app config (Analytics + Auth)
-client/site-env.js      ← local page → Auth Emulator :9180, no Analytics; ghalbol.com → production
+client/firebase-init.js ← Firebase web app config (Analytics; the site has no accounts)
+client/site-env.js      ← local page → no Analytics; ghalbol.com → production
 public/                 ← staged Hosting root (gitignored)
 ```
 
@@ -43,8 +43,7 @@ Chat runs in **`ghalbol_app`** / Android — not in the browser.
 
 The home is the `ghalbol-site` wasm (src/), staged by `scripts/stage-public.sh`
 with `cargo makepad wasm --no-threads --strip` (single-threaded like the Kumkaj
-sites: no COOP/COEP headers, so popup sign-in and reCAPTCHA on /account keep
-working). The build also passes `-Z trim-paths --config
+sites). The build also passes `-Z trim-paths --config
 'profile.release.trim-paths="object"'` after `build` (cargo-makepad sets
 `RUSTFLAGS` itself; arguments after `build` reach cargo unchanged), so panic
 locations and `file!()` read `/rustc/<hash>/library/…`,
@@ -64,9 +63,7 @@ recompiles everything once (std included).
 
 - **Headers** (`firebase.json`): `/` gets its own CSP with `'wasm-unsafe-eval'`
   and `'unsafe-eval'` (the wasm compile and `wasm_bridge.js`); every other page
-  gets the HTML policy, which allows Firebase Auth (`apis.google.com`) and
-  reCAPTCHA (`www.google.com/recaptcha/`, `www.gstatic.com/recaptcha/`).
-  Firebase's own `/__/` pages are left out of it. The shell, its JS, CSS, packs
+  gets the HTML policy, which adds Google Analytics and Google Fonts. Firebase's own `/__/` pages are left out of it. The shell, its JS, CSS, packs
   and HTML revalidate on every visit; the hashed `.wasm` is immutable.
 - **Fonts**: every face is listed in `app_main!` (`font_assets`).
   `resources/fonts/SiteCJK-*.otf` are cut to the zh / zh-Hant / ja / ko packs
@@ -116,7 +113,7 @@ recompiles everything once (std included).
 | Project | **`ghalbol`** (`.firebaserc`) |
 | Hosting site | `ghalbol` → https://ghalbol.web.app |
 | Custom domains | **ghalbol.com**, **www.ghalbol.com** |
-| Web app | Analytics + Auth (`client/firebase-init.js`); local pages use the Auth Emulator instead, no Analytics |
+| Web app | Analytics only (`client/firebase-init.js`), and only on ghalbol.com; local pages load none |
 
 Config comes from the Firebase console Web app. Do **not** put API secrets in
 the Makepad app — Hosting-only + client Analytics is intentional.
@@ -139,17 +136,9 @@ Verify steps: [`docs/WEB_SITE.md`](../../docs/WEB_SITE.md).
 # http://127.0.0.1:8080/
 ```
 
-While it serves, the site's own sign-in service runs too: the Firebase Auth
-Emulator for project `ghalbol` on :9180 (hub :4481, logging :4581; 127.0.0.1
-only, no outside connection). Ctrl+C (or a TERM to the script) stops the server
-and the emulator it started; an emulator that was already running keeps running. A page opened from this machine or the LAN
-signs in only there and loads no Analytics; on ghalbol.com the same code uses
-production only (`client/site-env.js`, `sites/_shared/client/dev-mode.js`).
-Emulator accounts stay in `sites/ghalbol/.dev/` (git-ignored). If port 8080,
-9180, 4481 or 4581 is taken, the preview stops with an error; it never stops
-another program. `DEV_STACK=0` serves the files alone (sign-in then fails).
-The emulator alone: `./sites/ghalbol/scripts/dev-stack.sh up|down|status`
-(needs the `firebase` CLI on PATH, or `FIREBASE_BIN`).
+Pages served here load no Analytics (`client/site-env.js`,
+`sites/_shared/client/dev-mode.js`). If port 8080 is taken, the preview stops
+with an error; it never stops another program.
 
 | Page | Example |
 | --- | --- |
