@@ -31,6 +31,7 @@ mod chat_about;
 mod call_addr;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_direct;
+mod call_relay;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_history;
 #[cfg(not(target_arch = "wasm32"))]

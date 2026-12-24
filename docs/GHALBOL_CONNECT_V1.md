@@ -205,10 +205,23 @@ it, so that the call goes on and can set up its next direct path.
 
 Order of paths for media, checked again for as long as the call lasts (`call_direct.rs`): direct
 IPv6, direct IPv4 (local network, or through routers with the coord
-[address service](COORDINATION_SERVER.md#address-service-udp)), then the connect session, which is
-the bridge on WAN. The bridge carries media only until a direct path is up, or while there is none.
+[address service](COORDINATION_SERVER.md#address-service-udp)), then UDP through the coord server
+([relay](COORDINATION_SERVER.md#bridged-media-over-udp)), then the connect session, which is
+the bridge on WAN. The server carries media only until a direct path is up, or while there is none.
 A direct path is tried only when [both sides may show their address](TRANSPORT.md#who-may-see-this-devices-address);
-otherwise no `ice` signal is sent and the call stays on the bridge.
+otherwise the call stays on the server.
+
+The relayed path is the same QUIC connection as a direct one, with its own certificates and probe
+keys, on its own socket. Its offer (`relay_v1` in the `ice` signal) names no address, addresses
+in the peer's offer are ignored, and the socket talks only to the server that the bridge is connected
+to, so neither side can learn the other's address. It starts at once where a direct path is not allowed,
+otherwise after 3 seconds without one. It joins again every 3 seconds, and every half second
+while nothing arrives, so a new network address is followed without a new connection. When the bridge
+itself goes through Tor, it is not used.
+
+Where a path loses packets and its round trip is 150 ms or more, every picture is sent a second time
+70 ms later (`SECOND_COPY_AFTER`), because a resend after a loss would come too late to be shown. The picture is then at most 960 wide, so
+that both copies stay below the server's limit for one call.
 
 Where the system has no IPv6, the call socket is an IPv4 one and direct IPv4 still works.
 
@@ -306,8 +319,8 @@ packet delays it. The rules, for any device and network:
 - **Know the path.** Pings give the round trip without a queue, also on long routes. See
   [Congestion control](GHALBOL_VIDEO_NATIVE_V1.md#congestion-control--adaptive-quality).
 
-What this cannot change: one lost packet holds up everything behind it for a round trip, so on a
-network that loses packets a bridged call shows fewer pictures than a direct one.
+What this cannot change: one lost packet holds up everything behind it for a round trip. Media
+therefore moves to UDP through the server where both sides and the server can do that.
 
 ---
 

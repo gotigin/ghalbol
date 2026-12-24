@@ -72,6 +72,9 @@ const PROVEN_TICKS: u16 = 50;
 const UNKNOWN_TICKS: u16 = 30;
 /// Ticks after a step down before the next: what was sent earlier has to drain first.
 const SETTLE_TICKS: u16 = 15;
+/// Best step while every picture is sent twice. The step above, twice, is close to what the server
+/// passes on for one call, and everything over that limit is lost.
+const TWICE_TIER: usize = 1;
 /// Ticks a device is behind before the picture gets smaller. One pause does not count.
 const DEVICE_BEHIND_TICKS: u16 = 10;
 /// Ticks before a larger picture is tried again on a device that was too slow for it, doubled
@@ -111,6 +114,8 @@ pub struct AdaptiveQuality {
     encode_due: Option<Instant>,
     /// What the path has delivered lately, in bits per second.
     delivered_bps: Option<u32>,
+    /// Every picture is sent twice.
+    twice: bool,
 }
 
 impl AdaptiveQuality {
@@ -134,6 +139,7 @@ impl AdaptiveQuality {
             peer_max_edge: 0,
             encode_due: None,
             delivered_bps: None,
+            twice: false,
         }
     }
 
@@ -200,6 +206,16 @@ impl AdaptiveQuality {
         }
     }
 
+    /// Call once per tick with whether pictures are sent twice on this path.
+    pub fn note_twice(&mut self, twice: bool) {
+        self.twice = twice;
+    }
+
+    /// The best step that the path and the devices allow.
+    fn best_tier(&self) -> usize {
+        self.device_tier.max(if self.twice { TWICE_TIER } else { 0 })
+    }
+
     /// Call once per tick with whether our encoder or the peer's decoder is behind.
     pub fn note_device(&mut self, behind: bool) {
         self.ticks = self.ticks.wrapping_add(1);
@@ -240,6 +256,12 @@ impl AdaptiveQuality {
             self.probing = false;
             return Some(self.log_tier_change());
         }
+        if self.twice && self.tier_idx < TWICE_TIER {
+            self.tier_idx = TWICE_TIER;
+            self.path_clear_ticks = 0;
+            self.probing = false;
+            return Some(self.log_tier_change());
+        }
         self.settle_ticks = self.settle_ticks.saturating_sub(1);
         let congested =
             (self.congested_ticks >= 8 || self.queue_ticks >= 5) && self.settle_ticks == 0;
@@ -264,7 +286,7 @@ impl AdaptiveQuality {
         }
         if self.clear_ticks >= STEP_UP_CAPTURES
             && self.path_clear_ticks >= self.step_up_after
-            && self.tier_idx > self.device_tier
+            && self.tier_idx > self.best_tier()
         {
             // Quality is seen to be good only for this long: that is proof enough to come back.
             if self.path_clear_ticks >= STEP_UP_TICKS && !self.probing {
@@ -307,6 +329,19 @@ impl Default for AdaptiveQuality {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pictures_sent_twice_stay_below_the_servers_limit() {
+        let mut q = AdaptiveQuality::new();
+        run(&mut q, 0, 600);
+        assert_eq!(q.tier_idx, 0);
+        q.note_twice(true);
+        run(&mut q, 0, 600);
+        assert_eq!(q.tier_idx, TWICE_TIER);
+        q.note_twice(false);
+        run(&mut q, 0, 600);
+        assert_eq!(q.tier_idx, 0);
+    }
 
     #[test]
     fn steps_down_on_sustained_drops() {
