@@ -95,6 +95,24 @@ pub struct SavedContact {
 }
 
 impl SavedContact {
+    /// Somebody the person has not added.
+    pub fn unknown(public_key_hex: String) -> Self {
+        Self {
+            public_key_hex,
+            display_alias: None,
+            availability_status: None,
+            last_message_preview: None,
+            last_message_at_ms: None,
+            unread_count: 0,
+            created_at_ms: None,
+            updated_at_ms: None,
+            is_known: false,
+            is_blocked: false,
+            chat_room_exit_at_ms: None,
+            hide_address: false,
+        }
+    }
+
     pub fn has_public_key(&self) -> bool {
         is_valid_public_key_hex(&self.public_key_hex)
     }
@@ -634,12 +652,8 @@ pub fn upsert_contact(
             created_at_ms: base.created_at_ms.or(Some(now)),
             updated_at_ms: Some(now),
             is_known: contact.is_known || base.is_known,
-            // Inbound preview upserts keep block sticky; explicit `is_known` upserts honor block.
-            is_blocked: if contact.is_known {
-                contact.is_blocked
-            } else {
-                contact.is_blocked || base.is_blocked
-            },
+            // Only `set_contact_trust` lifts a block.
+            is_blocked: contact.is_blocked || base.is_blocked,
             chat_room_exit_at_ms: contact.chat_room_exit_at_ms.or(base.chat_room_exit_at_ms),
             hide_address: base.hide_address,
         };
@@ -660,11 +674,19 @@ pub fn upsert_contact(
     })
 }
 
+/// Forget a contact. Of a blocked one the block stays, without a name.
 pub fn remove_contact(app_namespace: &str, contact: &SavedContact) -> Result<(), ContactsError> {
     with_store(app_namespace, |_path, mut all| {
         let list = all.entry(app_namespace.to_string()).or_default();
         if let Some(i) = index_of(list, contact) {
-            list.remove(i);
+            let old = list.remove(i);
+            if old.is_blocked {
+                list.push(SavedContact {
+                    is_blocked: true,
+                    hide_address: old.hide_address,
+                    ..SavedContact::unknown(old.public_key_hex)
+                });
+            }
         }
         Ok(((), all))
     })
@@ -1142,7 +1164,7 @@ mod tests {
     }
 
     #[test]
-    fn upsert_known_clears_block_inbound_keeps_block() {
+    fn no_upsert_lifts_a_block() {
         let iso = Isolate::new();
         let ns = "dev.contacts.block_merge";
         let cfg = iso.cfg(ns);
@@ -1189,7 +1211,7 @@ mod tests {
         .unwrap();
         let added = find_by_public_key(ns, REMOTE_PK).unwrap().unwrap();
         assert!(added.is_known);
-        assert!(!added.is_blocked);
+        assert!(added.is_blocked);
 
         set_contact_trust(ns, REMOTE_PK, None, Some(true)).unwrap();
         upsert_contact(

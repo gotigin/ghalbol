@@ -292,6 +292,11 @@ impl PeerSessionRegistry {
             .unwrap_or_default()
     }
 
+    /// Everybody with an open session, whatever its path.
+    pub fn session_peers(&self) -> Vec<SessionPeer> {
+        self.sessions.read().map(|g| g.keys().cloned().collect()).unwrap_or_default()
+    }
+
     /// Stop every live Noise/mux task (log out / worker shutdown).
     pub fn abort_all_sessions(&self) {
         if let Ok(g) = self.sessions.read() {
