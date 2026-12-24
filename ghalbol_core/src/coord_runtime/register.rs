@@ -497,7 +497,7 @@ pub(super) fn try_register_on_server(
     let client = client_for(base)?;
     client.register(ident, endpoints, ipv4.as_deref(), ipv6.as_deref())?;
     client
-        .lookup(&wire)
+        .lookup(ident, &wire)
         .map_err(|e| format!("register HTTP ok but GET /v1/peers failed: {e}"))?;
     Ok(())
 }

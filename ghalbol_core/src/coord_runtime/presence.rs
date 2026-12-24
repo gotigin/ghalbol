@@ -158,6 +158,9 @@ pub(super) fn refresh_relay_presence_from_coord(pk: &str) -> bool {
     if urls.is_empty() {
         return false;
     }
+    let Ok(ident) = crate::session_runtime::unlocked_identity_clone() else {
+        return false;
+    };
     let mut any_visible = false;
     let mut any_http_ok = false;
     let mut registered = HashSet::new();
@@ -165,7 +168,7 @@ pub(super) fn refresh_relay_presence_from_coord(pk: &str) -> bool {
         let Ok(client) = client_for(base) else {
             continue;
         };
-        match client.lookup(pk) {
+        match client.lookup(&ident, pk) {
             Ok(rec) if peer_record_has_coord_presence(&rec) => {
                 any_http_ok = true;
                 any_visible = true;
@@ -295,13 +298,16 @@ pub(super) fn start_heartbeat_loop(public_key_hex: String) {
                     let _ = refresh_relay_presence_from_coord(&public_key_hex);
                     continue;
                 }
+                let Ok(ident) = crate::session_runtime::unlocked_identity_clone() else {
+                    continue;
+                };
                 let mut any_ok = false;
                 let mut peer_gone = false;
                 for base in &servers {
                     let Ok(c) = client_for(base) else {
                         continue;
                     };
-                    match c.heartbeat(&public_key_hex) {
+                    match c.heartbeat(&ident) {
                         Ok(_) => {
                             any_ok = true;
                             note_coord_transport_ok();

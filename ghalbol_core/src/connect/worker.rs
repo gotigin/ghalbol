@@ -336,14 +336,14 @@ fn run_connect_upkeep(
     if !crate::coord_runtime::coord_is_configured() {
         return;
     }
-    let ident_wire = identity.identity_wire();
+    let poll_id = identity.clone();
     let reg = Arc::clone(&registry);
     let sess = Arc::clone(&session);
     let id = identity.clone();
     let ev = events_tx;
     tokio::spawn(async move {
         let pending = match tokio::task::spawn_blocking(move || {
-            super::bridge_ws::poll_bridge_pending_blocking(&ident_wire)
+            super::bridge_ws::poll_bridge_pending_blocking(&poll_id)
         })
         .await
         {

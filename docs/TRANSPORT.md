@@ -206,7 +206,7 @@ Opaque byte pipe: coord pairs two **outbound** WebSocket connections; peers run 
 **Client summary (`connect/bridge_client.rs`, `bridge_ws.rs`, `worker.rs`):**
 
 1. Caller: `POST /v1/bridge/challenge` → `POST /v1/bridge/request` (signed).
-2. Callee: delivery push and/or `GET /v1/bridge/pending?identity_wire=…` (polled ~3s in connect upkeep).
+2. Callee: delivery push and/or `GET /v1/bridge/pending` (signed in, polled ~3s in connect upkeep).
 3. Both dial `connect_url` as **WSS** with `bridge_id` + `token`.
 4. Coord forwards binary frames until hangup, idle timeout, or server caps.
 

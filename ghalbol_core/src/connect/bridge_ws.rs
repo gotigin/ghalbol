@@ -314,16 +314,11 @@ pub(crate) fn bridge_pending_item_from_json(
 }
 
 /// Poll coord for inbound bridge pairing (callee role). Blocking HTTP — call from `spawn_blocking`.
-pub fn poll_bridge_pending_blocking(identity_wire: &str) -> Result<Vec<BridgePendingItem>, String> {
+pub fn poll_bridge_pending_blocking(
+    identity: &crate::DecryptedIdentity,
+) -> Result<Vec<BridgePendingItem>, String> {
     let client = bridge_coord_client()?;
-    let wire = crate::public_key_util::normalize_contact_identity_wire(identity_wire)?;
-    let encoded = crate::identity::percent_encode_uri_component(&wire);
-    let url = format!(
-        "{}/v1/bridge/pending?identity_wire={}",
-        client.base_url(),
-        encoded
-    );
-    let v = client.get_json(&url)?;
+    let v = client.bridge_pending(identity)?;
     let mut out = Vec::new();
     let mut seen_ids = std::collections::HashSet::new();
     if let Some(items) = v.get("pending").and_then(|x| x.as_array()) {

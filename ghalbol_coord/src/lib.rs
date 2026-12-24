@@ -14,6 +14,7 @@ mod json_extract;
 mod limits;
 mod presence;
 mod routes;
+mod session;
 
 pub use auth::{registration_challenge_bytes, registration_message_digest};
 pub use bridge_auth::bridge_request_bytes;
@@ -22,6 +23,7 @@ pub use config::ServerConfig;
 pub use error::ServerError;
 pub use identity::MAX_IDENTITY_PARAM_LEN;
 pub use limits::HEARTBEAT_MAX_HITS;
+pub use session::session_challenge_bytes;
 pub use presence::{PeerEndpoint, PeerRecord, PresenceStore};
 
 use axum::Router;

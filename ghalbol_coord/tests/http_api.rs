@@ -205,10 +205,137 @@ async fn register_and_lookup_roundtrip() {
         .unwrap();
     assert_eq!(reg_resp.status(), StatusCode::OK);
 
-    let lookup = json_request(&app, "GET", &format!("/v1/peers/{pk_hex}")).await;
+    let uri = format!("/v1/peers/{pk_hex}");
+    let anonymous = json_request(&app, "GET", &uri).await;
+    assert_eq!(anonymous.status(), StatusCode::UNAUTHORIZED);
+
+    // Any signed-in identity may ask, not only the peer itself.
+    let (other_sk, other_pk) = secp_identity(77);
+    let token = sign_in(&app, &other_sk, &other_pk).await;
+    let lookup = with_session(&app, "GET", &uri, &token, None).await;
     assert_eq!(lookup.status(), StatusCode::OK);
     let v = json_body(lookup).await;
     assert_eq!(v["public_key_hex"], pk_hex);
+
+    // Nobody gets a list of who is online; the server itself can read how many.
+    let list = with_session(&app, "GET", "/v1/peers", &token, None).await;
+    assert_eq!(list.status(), StatusCode::NOT_FOUND);
+    let count = json_body(json_request(&app, "GET", "/internal/online").await).await;
+    assert_eq!(count, serde_json::json!({ "online": 1 }));
+    let forwarded = Request::builder()
+        .uri("/internal/online")
+        .header("x-forwarded-for", "203.0.113.9")
+        .body(Body::empty())
+        .unwrap();
+    let forwarded = app.clone().oneshot(forwarded).await.unwrap();
+    assert_eq!(forwarded.status(), StatusCode::NOT_FOUND);
+}
+
+async fn with_session(
+    app: &axum::Router,
+    method: &str,
+    uri: &str,
+    token: &str,
+    body: Option<serde_json::Value>,
+) -> axum::response::Response {
+    let req = Request::builder()
+        .method(method)
+        .uri(uri)
+        .header("authorization", format!("Bearer {token}"))
+        .header("content-type", "application/json")
+        .body(body.map_or_else(Body::empty, |b| Body::from(b.to_string())))
+        .unwrap();
+    app.clone().oneshot(req).await.unwrap()
+}
+
+async fn sign_in(app: &axum::Router, sk: &secp256k1::SecretKey, pk_hex: &str) -> String {
+    let resp = open_session(app, sk, pk_hex).await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    json_body(resp).await["token"].as_str().unwrap().to_string()
+}
+
+/// Ask for a session of `pk_hex`, signing with `sk`.
+async fn open_session(
+    app: &axum::Router,
+    sk: &secp256k1::SecretKey,
+    pk_hex: &str,
+) -> axum::response::Response {
+    use sha2::{Digest, Sha256};
+    let ch = post_json(
+        app,
+        "/v1/session/challenge",
+        serde_json::json!({ "identity_wire": pk_hex }),
+    )
+    .await;
+    assert_eq!(ch.status(), StatusCode::OK);
+    let nonce_hex = json_body(ch).await["nonce_hex"].as_str().unwrap().to_string();
+    let nonce: [u8; 32] = hex::decode(&nonce_hex).unwrap().try_into().unwrap();
+    let msg = ghalbol_coord::session_challenge_bytes(&nonce, pk_hex);
+    let digest = secp256k1::Message::from_digest(Sha256::digest(&msg).into());
+    let sig = secp256k1::Secp256k1::new().sign_ecdsa(digest, sk);
+    post_json(
+        app,
+        "/v1/session",
+        serde_json::json!({
+            "identity_wire": pk_hex,
+            "nonce_hex": nonce_hex,
+            "signature_hex": hex::encode(sig.serialize_der()),
+        }),
+    )
+    .await
+}
+
+#[tokio::test]
+async fn a_session_needs_the_identitys_own_key() {
+    let app = test_app();
+    let (_, victim) = secp_identity(31);
+    let (other_sk, _) = secp_identity(32);
+    let resp = open_session(&app, &other_sk, &victim).await;
+    assert_eq!(resp.status(), StatusCode::UNAUTHORIZED);
+}
+
+#[tokio::test]
+async fn heartbeat_and_bridge_offers_are_the_callers_own() {
+    let app = test_app();
+    let (caller_sk, caller) = secp_identity(33);
+    let (callee_sk, callee) = secp_identity(34);
+    let (nonce_hex, nonce) = issue_bridge_nonce(&app, &caller).await;
+    let sig = sign_bridge_request_secp(&caller_sk, &nonce, &caller, &callee, "call-own");
+    let offered = post_bridge_request(&app, &caller, &callee, "call-own", &nonce_hex, &sig).await;
+    assert_eq!(offered.status(), StatusCode::OK);
+
+    let named = format!("/v1/bridge/pending?identity_wire={callee}");
+    let anonymous = json_request(&app, "GET", &named).await;
+    assert_eq!(anonymous.status(), StatusCode::UNAUTHORIZED);
+
+    // Naming someone else in the query changes nothing: the session decides.
+    let caller_token = sign_in(&app, &caller_sk, &caller).await;
+    let v = json_body(with_session(&app, "GET", &named, &caller_token, None).await).await;
+    assert_eq!(v["pending"].as_array().unwrap().len(), 0);
+    let callee_token = sign_in(&app, &callee_sk, &callee).await;
+    let v = json_body(with_session(&app, "GET", "/v1/bridge/pending", &callee_token, None).await)
+        .await;
+    assert_eq!(v["pending"][0]["caller_identity_wire"], caller);
+
+    let beat = serde_json::json!({ "public_key_hex": callee });
+    let resp = with_session(&app, "POST", "/v1/heartbeat", &caller_token, Some(beat)).await;
+    assert_eq!(resp.status(), StatusCode::UNAUTHORIZED);
+}
+
+#[tokio::test]
+async fn clients_without_a_session_work_only_while_the_server_admits_them() {
+    let mut config = ServerConfig::default();
+    config.require_session = false;
+    let app = router(Arc::new(AppState::open_in_memory(config).unwrap()));
+    let (sk, pk) = secp_identity(35);
+    let uri = format!("/v1/bridge/pending?identity_wire={pk}");
+    assert_eq!(json_request(&app, "GET", &uri).await.status(), StatusCode::OK);
+    // A bad token is still refused, so the client knows to sign in again.
+    let resp = with_session(&app, "GET", &uri, "1.00.x", None).await;
+    assert_eq!(resp.status(), StatusCode::UNAUTHORIZED);
+    let token = sign_in(&app, &sk, &pk).await;
+    let resp = with_session(&app, "GET", &uri, &token, None).await;
+    assert_eq!(resp.status(), StatusCode::OK);
 }
 
 async fn post_json(
@@ -399,21 +526,14 @@ async fn heartbeat_rate_limit_rejects_the_burst() {
     .await;
     assert_eq!(registered.status(), StatusCode::OK);
 
+    let token = sign_in(&app, &sk, &pk_hex).await;
+    let beat_body = serde_json::json!({ "public_key_hex": pk_hex });
     for _ in 0..HEARTBEAT_MAX_HITS {
-        let beat = post_json(
-            &app,
-            "/v1/heartbeat",
-            serde_json::json!({ "public_key_hex": pk_hex }),
-        )
-        .await;
+        let beat =
+            with_session(&app, "POST", "/v1/heartbeat", &token, Some(beat_body.clone())).await;
         assert_eq!(beat.status(), StatusCode::OK);
     }
-    let limited = post_json(
-        &app,
-        "/v1/heartbeat",
-        serde_json::json!({ "public_key_hex": pk_hex }),
-    )
-    .await;
+    let limited = with_session(&app, "POST", "/v1/heartbeat", &token, Some(beat_body)).await;
     assert_eq!(limited.status(), StatusCode::TOO_MANY_REQUESTS);
 }
 

@@ -1,6 +1,6 @@
 # Ghal Bol — Privacy Policy
 
-**Last updated:** 18 December 2026
+**Last updated:** 24 December 2026
 
 | | |
 | --- | --- |
@@ -96,7 +96,9 @@ When your app is online and registered, the server may store:
 
 Registration uses a **challenge–response**: you sign a server nonce with your private key so only the holder of that identity can register endpoints for that public key.
 
-**Retention:** Presence records are **ephemeral**. Entries expire after heartbeats stop (short TTL; stale peers are purged). There is **no** message archive on the server.
+**Retention:** Presence records are **ephemeral**. Entries expire after heartbeats stop (short TTL; stale peers are purged). There is **no** message archive on the server. The server does not log who asked for whom.
+
+**Who can ask:** Only a device that has signed in with its own identity can ask whether a given public key is online. There is no list of people who are online.
 
 **HTTPS:** Production coordination uses TLS. The app may be configured to use other URLs (including local development servers).
 
@@ -143,7 +145,7 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | Service | Role | Data involved |
 |---------|------|----------------|
 | **Ghal Bol coordination server** | Presence, endpoint lookup, WAN call byte bridge | Public key, endpoints, heartbeats; opaque bridged call bytes (not decrypted) |
-| **Ghal Bol delivery server** | Temporary text mailbox | Opaque E2E ciphertext until delivery ack; metadata for acks/TTL |
+| **Ghal Bol delivery server** | Temporary text mailbox | Opaque E2E ciphertext until delivery ack; metadata for acks/TTL, deleted 30 days after delivery or expiry |
 | **On-device camera / QR decode** | Decode invitation QR | Processing is **on-device** |
 | **Neutral connectivity probe** | `connectivitycheck.gstatic.com` when a Ghal Bol host failed | Whether general HTTPS works; not used for ads |
 | **Tor network** (only after a classified block, when Tor is available) | Alternate path to the **same** coord/delivery | Relays see encrypted Tor traffic, not chat plaintext |

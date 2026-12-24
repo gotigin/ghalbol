@@ -1,12 +1,16 @@
 //! HTTP client for [`ghalbol_coord`](../../ghalbol_coord) coordination API (Tier 1).
 
+use std::collections::HashMap;
 use std::net::SocketAddr;
 use std::sync::Mutex;
+use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 
 use crate::coord_dial::{coord_dial_overrides, parse_coord_authority};
-use crate::coord_register_auth::sign_coord_registration;
+use crate::coord_register_auth::{
+    session_challenge_bytes, sign_coord_message, sign_coord_registration,
+};
 use crate::keystore_v1::DecryptedIdentity;
 use crate::public_key_util::normalize_contact_identity_wire;
 
@@ -82,6 +86,20 @@ enum DialChoice {
     Override(SocketAddr),
     SystemDns,
 }
+
+/// What a coord answered when an identity last signed in there.
+#[derive(Clone)]
+enum CoordSession {
+    Token(String),
+    /// A coord from before sessions: ask without one.
+    Unsupported,
+}
+
+/// Sessions by coord base URL and identity, until the given time. Clients are made per request, so
+/// this is shared.
+static SESSIONS: Mutex<Option<HashMap<(String, String), (CoordSession, Instant)>>> =
+    Mutex::new(None);
+const UNSUPPORTED_RETRY: Duration = Duration::from_secs(600);
 
 pub struct CoordHttpClient {
     base: String,
@@ -339,11 +357,115 @@ impl CoordHttpClient {
         Ok(bound_coord_peer_record(record))
     }
 
-    pub fn heartbeat(&self, identity_wire: &str) -> Result<CoordPeerRecord, String> {
-        let wire = normalize_contact_identity_wire(identity_wire)?;
+    fn cached_session(&self, wire: &str) -> Option<CoordSession> {
+        let guard = SESSIONS.lock().ok()?;
+        let (session, until) = guard.as_ref()?.get(&(self.base.clone(), wire.to_string()))?;
+        (Instant::now() < *until).then(|| session.clone())
+    }
+
+    fn store_session(&self, wire: &str, entry: Option<(CoordSession, Duration)>) {
+        let Ok(mut guard) = SESSIONS.lock() else {
+            return;
+        };
+        let map = guard.get_or_insert_default();
+        let key = (self.base.clone(), wire.to_string());
+        match entry {
+            Some((session, ttl)) => map.insert(key, (session, Instant::now() + ttl)),
+            None => map.remove(&key),
+        };
+    }
+
+    /// Prove the identity to coord and remember the token it gives.
+    fn sign_in(&self, ident: &DecryptedIdentity, wire: &str) -> Result<CoordSession, String> {
+        let ch_url = format!("{}/v1/session/challenge", self.base);
+        let body = serde_json::json!({ "identity_wire": wire });
+        let resp = self
+            .send_with_transport_retry(|http| self.with_headers(http.post(&ch_url)).json(&body))?;
+        if matches!(resp.status().as_u16(), 404 | 405) {
+            self.store_session(wire, Some((CoordSession::Unsupported, UNSUPPORTED_RETRY)));
+            return Ok(CoordSession::Unsupported);
+        }
+        let ch = read_session_reply(resp)?;
+        let nonce_hex = ch["nonce_hex"].as_str().ok_or("missing nonce_hex")?;
+        let nonce = parse_coord_nonce32(nonce_hex)?;
+        let sig = sign_coord_message(ident, &session_challenge_bytes(&nonce, wire))?;
+        let reply = self.post_json(
+            &format!("{}/v1/session", self.base),
+            &serde_json::json!({
+                "identity_wire": wire,
+                "nonce_hex": nonce_hex,
+                "signature_hex": hex::encode(sig),
+            }),
+        );
+        let reply = match reply {
+            Ok(v) => v,
+            // Two requests that sign in at once share a nonce; the other one may have won.
+            Err(e) => return self.cached_session(wire).ok_or(e),
+        };
+        let token = reply["token"].as_str().ok_or("missing token")?;
+        if token.is_empty() || token.len() > 1024 || !token.bytes().all(|b| b.is_ascii_graphic()) {
+            return Err("session token invalid".into());
+        }
+        let secs = reply["expires_in_secs"].as_u64().unwrap_or(0).min(86_400);
+        let session = CoordSession::Token(token.to_string());
+        // Renew a little early.
+        let ttl = Duration::from_secs(secs.saturating_sub(60));
+        self.store_session(wire, Some((session.clone(), ttl)));
+        Ok(session)
+    }
+
+    /// Send as `ident`. `build` gets whether a session goes with the request. A refused session
+    /// (coord restarted, or began to require one) is replaced once.
+    fn send_signed_in(
+        &self,
+        ident: &DecryptedIdentity,
+        build: impl Fn(&reqwest::blocking::Client, bool) -> reqwest::blocking::RequestBuilder,
+    ) -> Result<reqwest::blocking::Response, String> {
+        let wire = normalize_contact_identity_wire(&ident.identity_wire())?;
+        let cached = self.cached_session(&wire);
+        let fresh = cached.is_none();
+        let session = match cached {
+            Some(s) => s,
+            None => self.sign_in(ident, &wire)?,
+        };
+        let send = |session: &CoordSession| {
+            self.send_with_transport_retry(|http| match session {
+                CoordSession::Token(t) => self.with_headers(build(http, true)).bearer_auth(t),
+                CoordSession::Unsupported => self.with_headers(build(http, false)),
+            })
+        };
+        let resp = send(&session)?;
+        if resp.status().as_u16() != 401 || fresh {
+            return Ok(resp);
+        }
+        self.store_session(&wire, None);
+        send(&self.sign_in(ident, &wire)?)
+    }
+
+    /// Call offers waiting for this identity.
+    pub fn bridge_pending(&self, ident: &DecryptedIdentity) -> Result<serde_json::Value, String> {
+        let url = format!("{}/v1/bridge/pending", self.base);
+        let wire = normalize_contact_identity_wire(&ident.identity_wire())?;
+        let named = format!(
+            "{url}?identity_wire={}",
+            crate::identity::percent_encode_uri_component(&wire)
+        );
+        let resp = self.send_signed_in(ident, |http, signed_in| {
+            http.get(if signed_in { &url } else { &named })
+        })?;
+        let status = resp.status();
+        let body = read_coord_http_body(resp)?;
+        if !status.is_success() {
+            return Err(format!("bridge pending HTTP {status}: {}", truncate_body(&body)));
+        }
+        serde_json::from_str(&body).map_err(|e| e.to_string())
+    }
+
+    pub fn heartbeat(&self, ident: &DecryptedIdentity) -> Result<CoordPeerRecord, String> {
+        let wire = normalize_contact_identity_wire(&ident.identity_wire())?;
         let url = format!("{}/v1/heartbeat", self.base);
-        let resp = self.send_with_transport_retry(|http| {
-            self.with_headers(http.post(&url))
+        let resp = self.send_signed_in(ident, |http, _| {
+            http.post(&url)
                 .json(&serde_json::json!({ "public_key_hex": wire }))
         })?;
         let status = resp.status();
@@ -382,26 +504,16 @@ impl CoordHttpClient {
         serde_json::from_str(&body).map_err(|e| e.to_string())
     }
 
-    pub fn get_json(&self, url: &str) -> Result<serde_json::Value, String> {
-        let resp = self.send_with_transport_retry(|http| self.with_headers(http.get(url)))?;
-        let status = resp.status();
-        let body = read_coord_http_body(resp)?;
-        if !status.is_success() {
-            return Err(format!(
-                "GET {} HTTP {}: {}",
-                url,
-                status,
-                truncate_body(&body)
-            ));
-        }
-        serde_json::from_str(&body).map_err(|e| e.to_string())
-    }
-
-    pub fn lookup(&self, identity_wire: &str) -> Result<CoordPeerRecord, String> {
+    /// Ask, as `ident`, how to reach `identity_wire`.
+    pub fn lookup(
+        &self,
+        ident: &DecryptedIdentity,
+        identity_wire: &str,
+    ) -> Result<CoordPeerRecord, String> {
         let pk = normalize_contact_identity_wire(identity_wire)?;
         let encoded = crate::identity::percent_encode_uri_component(&pk);
         let url = format!("{}/v1/peers/{}", self.base, encoded);
-        let resp = self.send_with_transport_retry(|http| self.with_headers(http.get(&url)))?;
+        let resp = self.send_signed_in(ident, |http, _| http.get(&url))?;
         let status = resp.status();
         let body = read_coord_http_body(resp)?;
         if !status.is_success() {
@@ -413,6 +525,15 @@ impl CoordHttpClient {
             })?;
         Ok(bound_coord_peer_record(record))
     }
+}
+
+fn read_session_reply(resp: reqwest::blocking::Response) -> Result<serde_json::Value, String> {
+    let status = resp.status();
+    let body = read_coord_http_body(resp)?;
+    if !status.is_success() {
+        return Err(format!("session HTTP {status}: {}", truncate_body(&body)));
+    }
+    serde_json::from_str(&body).map_err(|e| e.to_string())
 }
 
 fn read_coord_http_body(resp: reqwest::blocking::Response) -> Result<String, String> {

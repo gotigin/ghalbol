@@ -52,12 +52,13 @@ pub fn lookup_bootstrap_multiaddrs(public_key_hex: &str) -> Result<Vec<String>, 
     if urls.is_empty() {
         return Err("coord base url not set".into());
     }
+    let ident = crate::session_runtime::unlocked_identity_clone()?;
     let mut last_err = "coord lookup failed".to_string();
     for base in &urls {
         let Ok(client) = client_for(base) else {
             continue;
         };
-        match client.lookup(public_key_hex) {
+        match client.lookup(&ident, public_key_hex) {
             Ok(record) => {
                 let addrs: Vec<String> = coord_endpoints_to_dial_multiaddrs(&record.endpoints)
                     .into_iter()
@@ -146,12 +147,13 @@ pub fn lookup_dial_addrs_for_public_key(public_key_hex: &str) -> Result<Vec<DmDi
     if urls.is_empty() {
         return Err("coord base url not set".into());
     }
+    let ident = crate::session_runtime::unlocked_identity_clone()?;
     let mut last_err = "coord lookup failed".to_string();
     for base in &urls {
         let Ok(client) = client_for(base) else {
             continue;
         };
-        match client.lookup(public_key_hex) {
+        match client.lookup(&ident, public_key_hex) {
             Ok(record) => {
                 let filtered = filter_coord_record_tcp_for_dial(&record.endpoints);
                 let addrs = coord_endpoints_to_dial_addrs(&filtered);
@@ -178,12 +180,13 @@ pub fn lookup_dial_multiaddrs_for_public_key(
     if urls.is_empty() {
         return Err("coord base url not set".into());
     }
+    let ident = crate::session_runtime::unlocked_identity_clone()?;
     let mut last_err = "coord lookup failed".to_string();
     for base in &urls {
         let Ok(client) = client_for(base) else {
             continue;
         };
-        match client.lookup(public_key_hex) {
+        match client.lookup(&ident, public_key_hex) {
             Ok(record) => {
                 note_coord_transport_ok();
                 let addrs = coord_endpoints_to_dial_multiaddrs(&record.endpoints);

@@ -7,8 +7,9 @@
 //! ./target/release/coord_client -k https://coord.ghalbol.com demo-two-peers
 //! ```
 
-use ghalbol_coord::registration_message_digest;
-use secp256k1::{Secp256k1, SecretKey};
+use ghalbol_coord::{registration_message_digest, session_challenge_bytes};
+use secp256k1::{Message, Secp256k1, SecretKey};
+use sha2::{Digest, Sha256};
 use std::env;
 use std::process::ExitCode;
 
@@ -62,15 +63,14 @@ async fn main() -> ExitCode {
                 eprintln!("lookup requires public_key_hex");
                 return ExitCode::from(2);
             };
-            run_lookup(&client, &base, pk).await
+            run_lookup(&client, &base, &peer_from_seed(0x42), pk).await
         }
-        "list" => run_list(&client, &base).await,
         "heartbeat" => {
-            let Some(pk) = args.get(i) else {
-                eprintln!("heartbeat requires public_key_hex");
-                return ExitCode::from(2);
-            };
-            run_heartbeat(&client, &base, pk).await
+            let seed = args
+                .get(i)
+                .and_then(|s| s.parse::<u8>().ok())
+                .unwrap_or(0x42);
+            run_heartbeat(&client, &base, seed).await
         }
         _ => {
             eprintln!("unknown command: {cmd}");
@@ -86,8 +86,7 @@ const USAGE: &str = r#"Usage:
   coord_client [-k] <base_url> demo-two-peers
   coord_client [-k] <base_url> register [quic_host] [quic_port] [seed_byte]
   coord_client [-k] <base_url> lookup <public_key_hex>
-  coord_client [-k] <base_url> list
-  coord_client [-k] <base_url> heartbeat <public_key_hex>
+  coord_client [-k] <base_url> heartbeat [seed_byte]
 
   -k  skip TLS certificate verify (self-signed)
 
@@ -202,51 +201,79 @@ async fn run_register(client: &reqwest::Client, base: &str, seed: u8, host: &str
     }
 }
 
-async fn run_lookup(client: &reqwest::Client, base: &str, pk: &str) -> u8 {
-    match client.get(format!("{base}/v1/peers/{pk}")).send().await {
+async fn print_response(what: &str, req: reqwest::RequestBuilder) -> u8 {
+    match req.send().await {
         Ok(r) => {
             let status = r.status();
-            let body = r.text().await.unwrap_or_default();
-            println!("HTTP {status}\n{body}");
+            println!("HTTP {status}\n{}", r.text().await.unwrap_or_default());
             if status.is_success() { 0 } else { 1 }
         }
         Err(e) => {
-            eprintln!("lookup failed: {e}");
+            eprintln!("{what} failed: {e}");
             1
         }
     }
 }
 
-async fn run_list(client: &reqwest::Client, base: &str) -> u8 {
-    match client.get(format!("{base}/v1/peers")).send().await {
-        Ok(r) => {
-            let status = r.status();
-            let body = r.text().await.unwrap_or_default();
-            println!("HTTP {status}\n{body}");
-            if status.is_success() { 0 } else { 1 }
+/// Sign in as `peer` and return the bearer token.
+async fn open_session(
+    client: &reqwest::Client,
+    base: &str,
+    peer: &PeerKeys,
+) -> Result<String, String> {
+    let post = async |path: &str, body: serde_json::Value| -> Result<serde_json::Value, String> {
+        let r = client
+            .post(format!("{base}{path}"))
+            .json(&body)
+            .send()
+            .await
+            .and_then(|r| r.error_for_status())
+            .map_err(|e| e.to_string())?;
+        r.json().await.map_err(|e| e.to_string())
+    };
+    let wire = &peer.public_key_hex;
+    let ch = post("/v1/session/challenge", serde_json::json!({ "identity_wire": wire })).await?;
+    let nonce_hex = ch["nonce_hex"].as_str().ok_or("missing nonce_hex")?;
+    let nonce: [u8; 32] = hex::decode(nonce_hex)
+        .map_err(|e| e.to_string())?
+        .try_into()
+        .map_err(|_| "nonce length")?;
+    let digest = Sha256::digest(session_challenge_bytes(&nonce, wire));
+    let sig = Secp256k1::new().sign_ecdsa(Message::from_digest(digest.into()), &peer.secret);
+    let body = serde_json::json!({
+        "identity_wire": wire,
+        "nonce_hex": nonce_hex,
+        "signature_hex": hex::encode(sig.serialize_der()),
+    });
+    let session = post("/v1/session", body).await?;
+    Ok(session["token"].as_str().ok_or("missing token")?.to_string())
+}
+
+async fn run_lookup(client: &reqwest::Client, base: &str, as_peer: &PeerKeys, pk: &str) -> u8 {
+    match open_session(client, base, as_peer).await {
+        Ok(token) => {
+            let req = client.get(format!("{base}/v1/peers/{pk}")).bearer_auth(token);
+            print_response("lookup", req).await
         }
         Err(e) => {
-            eprintln!("list failed: {e}");
+            eprintln!("session failed: {e}");
             1
         }
     }
 }
 
-async fn run_heartbeat(client: &reqwest::Client, base: &str, pk: &str) -> u8 {
-    match client
-        .post(format!("{base}/v1/heartbeat"))
-        .json(&serde_json::json!({ "public_key_hex": pk }))
-        .send()
-        .await
-    {
-        Ok(r) => {
-            let status = r.status();
-            let body = r.text().await.unwrap_or_default();
-            println!("HTTP {status}\n{body}");
-            if status.is_success() { 0 } else { 1 }
+async fn run_heartbeat(client: &reqwest::Client, base: &str, seed: u8) -> u8 {
+    let peer = peer_from_seed(seed);
+    match open_session(client, base, &peer).await {
+        Ok(token) => {
+            let req = client
+                .post(format!("{base}/v1/heartbeat"))
+                .bearer_auth(token)
+                .json(&serde_json::json!({ "public_key_hex": peer.public_key_hex }));
+            print_response("heartbeat", req).await
         }
         Err(e) => {
-            eprintln!("heartbeat failed: {e}");
+            eprintln!("session failed: {e}");
             1
         }
     }
@@ -270,13 +297,13 @@ async fn run_demo_two_peers(client: &reqwest::Client, base: &str) -> u8 {
         return 1;
     }
     println!("\nA looks up B:");
-    if run_lookup(client, base, &b.public_key_hex).await != 0 {
+    if run_lookup(client, base, &a, &b.public_key_hex).await != 0 {
         return 1;
     }
     println!("\nB looks up A:");
-    if run_lookup(client, base, &a.public_key_hex).await != 0 {
+    if run_lookup(client, base, &b, &a.public_key_hex).await != 0 {
         return 1;
     }
-    println!("\nOnline peers:");
-    run_list(client, base).await
+    println!("\nHeartbeat of A:");
+    run_heartbeat(client, base, 0x0a).await
 }

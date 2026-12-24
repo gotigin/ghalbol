@@ -63,7 +63,7 @@
     <p class="eyebrow">Legal</p>
 
     <h1>Privacy policy</h1>
-<p><strong>Last updated:</strong> 18 December 2026</p>
+<p><strong>Last updated:</strong> 24 December 2026</p>
 <table>
 <tr><th>Trademark</th><td><strong>Gotigin</strong></td></tr>
 <tr><th>Company</th><td><strong>GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED</strong> (“we”, “us”)</td></tr>
@@ -103,7 +103,7 @@
 <p>When you send a <strong>chat message</strong>, voice note, or file, your device encrypts the payload; opaque ciphertext goes to the delivery mailbox; the recipient decrypts locally. <strong>Calls</strong> use native connect (LAN when possible, otherwise the coord byte bridge). Media remains end-to-end encrypted. Chat content uses the delivery mailbox, not the bridge.</p>
 <p>The app always tries Ghal Bol servers <strong>directly</strong> first. If the device is online, general internet works, and our hosts still look blocked, the app may open the same servers through <strong>Tor</strong> (and <strong>WebTunnel</strong> when that client is configured). Tor relays then see that a circuit exists, not your chat plaintext. Offline or local Wi‑Fi login failures do not start Tor.</p>
 <h2>Coordination server (presence only)</h2>
-<p>Default: <code>https://coord.ghalbol.com</code>. Stores public key, reachable endpoints, optional IP hints, and last heartbeat — with short TTL. No message archive.</p>
+<p>Default: <code>https://coord.ghalbol.com</code>. Stores public key, reachable endpoints, optional IP hints, and last heartbeat — with short TTL. No message archive. Only a signed-in device can ask whether a given public key is online, and there is no list of people who are online.</p>
 <h2>Invite links and QR codes</h2>
 <p>Invites contain your <strong>public key</strong> and optional display alias — never your private key.</p>
 <h2>Permissions</h2>

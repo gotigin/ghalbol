@@ -41,6 +41,8 @@ pub struct ServerConfig {
     pub purge_interval: Duration,
     /// Public HTTPS base for bridge connect URLs (e.g. `https://coord.ghalbol.com`).
     pub public_base_url: String,
+    /// Refuse presence and bridge-offer requests without a session ([`crate::session`]).
+    pub require_session: bool,
     /// UDP ports of the address service ([`crate::addr`]); empty turns it off.
     pub addr_ports: Vec<u16>,
 }
@@ -54,6 +56,7 @@ impl Default for ServerConfig {
             presence_ttl: Duration::from_secs(90),
             purge_interval: Duration::from_secs(30),
             public_base_url: "https://coord.ghalbol.com".to_string(),
+            require_session: true,
             addr_ports: vec![3478, 3479],
         }
     }
@@ -119,6 +122,9 @@ impl ServerConfig {
                 Some(ports) => cfg.addr_ports = ports,
                 None => tracing::warn!(ports = %s, "GHALBOL_COORD_ADDR_PORTS invalid; using default"),
             }
+        }
+        if let Ok(s) = std::env::var("GHALBOL_COORD_REQUIRE_SESSION") {
+            cfg.require_session = s.trim() != "0";
         }
         cfg
     }
