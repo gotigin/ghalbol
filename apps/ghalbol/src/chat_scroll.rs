@@ -49,22 +49,37 @@ impl App {
         if !self.open_photo.is_empty() {
             return self.photo_place.is_none();
         }
+        self.chat_end_below(cx).is_none_or(|(_, below)| below <= 140.0)
+    }
+
+    /// The height of the visible chat, and how far below it the newest message ends. `None`
+    /// while nothing is drawn.
+    fn chat_end_below(&self, cx: &mut Cx) -> Option<(f64, f64)> {
         let log = self.ui.view(cx, ids!(chat_log));
-        let log_rect = log.area().rect(cx);
-        if log_rect.size.y <= 0.0 {
-            return true;
+        let seen = log.area().rect(cx);
+        let last = log.borrow()?.children.last()?.1.area().rect(cx);
+        let below = last.pos.y + last.size.y - seen.pos.y - seen.size.y;
+        (seen.size.y > 0.0 && last.size.y > 0.0).then_some((seen.size.y, below))
+    }
+
+    /// A chat that stood at its end stays there when it gets less room, or more: something is
+    /// pinned above it, an answer begins below it, the device is turned. Runs after a drawing.
+    pub(crate) fn stay_at_end(&mut self, cx: &mut Cx) {
+        // The options of a message take room for a moment and show that message.
+        if !self.message_menu.is_empty()
+            || self.reveal.is_some()
+            || self.pin.is_some()
+            || self.held.is_some()
+            || !self.open_photo.is_empty()
+        {
+            return;
         }
-        let Some(inner) = log.borrow_mut() else {
-            return true;
-        };
-        let Some((_, last)) = inner.children.last() else {
-            return true;
-        };
-        let last_rect = last.area().rect(cx);
-        if last_rect.size.y <= 0.0 {
-            return true;
+        let now = self.chat_end_below(cx);
+        let room_changed = now.zip(self.chat_end).is_some_and(|((height, _), was)| (height - was).abs() > 0.5);
+        self.chat_end = now.filter(|(_, below)| room_changed || *below <= 0.5).map(|(height, _)| height);
+        if room_changed {
+            self.pin_chat_bottom(cx);
         }
-        last_rect.pos.y + last_rect.size.y <= log_rect.pos.y + log_rect.size.y + 140.0
     }
 
     /// Bring the newest message into sight and keep it there until the chat is laid out.

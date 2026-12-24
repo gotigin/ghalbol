@@ -215,6 +215,9 @@ pub struct App {
     /// A message kept where it is while the chat around it changes.
     #[rust]
     held: Option<(crate::chat_scroll::Place, crate::chat_scroll::Settle)>,
+    /// Height of the visible chat when it last stood at its end; `None` when it did not.
+    #[rust]
+    chat_end: Option<f64>,
     /// Where the chat stood when a photo was opened over it; `None` at its end.
     #[rust]
     photo_place: Option<crate::chat_scroll::Place>,
@@ -532,6 +535,9 @@ impl App {
         }
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());
+        if let Event::Draw(_) = event {
+            self.stay_at_end(cx);
+        }
         // `roster_list.on_item_tap` bumps `open_gen` during the FingerUp above;
         // that path does not always emit a WidgetAction, so open the room here
         // rather than waiting for a later Event::Actions. Buttons in a chat that call the

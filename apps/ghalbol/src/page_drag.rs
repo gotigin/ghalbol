@@ -11,10 +11,11 @@ const BAR_BAND: f64 = 10.0;
 
 /// The pages that scroll up and down. Each path ends with the scroller, after the views it sits
 /// in: a hidden view keeps the area it was last drawn with, so all of them must be visible.
-const PAGES: [&[&[LiveId]]; 8] = [
+const PAGES: [&[&[LiveId]]; 9] = [
     &[ids!(identity_view), ids!(unlock_scroll)],
     &[ids!(hub_view), ids!(chats_pane), ids!(roster_col), ids!(roster_list)],
     &[ids!(hub_view), ids!(chats_pane), ids!(chat_col), ids!(chat_menu)],
+    &[ids!(hub_view), ids!(chats_pane), ids!(chat_col), ids!(message_menu)],
     &[ids!(hub_view), ids!(chats_pane), ids!(chat_col), ids!(chat_log)],
     &[ids!(hub_view), ids!(contacts_pane), ids!(contacts_scroll)],
     &[ids!(hub_view), ids!(invite_pane), ids!(invite_scroll)],
