@@ -263,6 +263,10 @@ fn delivery_worker_loop(ws_url: String) {
                     continue;
                 }
             };
+            if !may_take_messages() {
+                sleep_secs_interruptible(2, stop).await;
+                continue;
+            }
             match connect_and_auth(&ws_url, &ident, Some(stop_flag())).await {
                 Ok(mut session) => {
                     reconnect_backoff_secs = 1;
@@ -280,6 +284,8 @@ fn delivery_worker_loop(ws_url: String) {
                         )
                         .await
                         {
+                            // The mailbox sends it again after the next connection.
+                            Ok(Ok(Some(_))) if !may_take_messages() => break,
                             Ok(Ok(Some(frame))) => {
                                 handle_push_frame(&ident, &mut session, &frame).await
                             }
@@ -366,8 +372,14 @@ async fn fetch_missed_receipts(session: &mut DeliverySession) -> Result<(), Stri
     Ok(())
 }
 
-fn sender_is_blocked(message: &DeliveryOpenedMessage) -> bool {
-    active_app_namespace().is_some_and(|ns| crate::contacts_v1::is_blocked(&ns, message.ids().1))
+/// While the contacts can't be read, messages wait in the mailbox: a blocked sender could not be
+/// told from the others.
+fn may_take_messages() -> bool {
+    active_app_namespace().is_none_or(|ns| crate::contacts_v1::knows_who_is_blocked(&ns))
+}
+
+fn sender_is_blocked(sender_wire: &str) -> bool {
+    active_app_namespace().is_some_and(|ns| crate::contacts_v1::is_blocked(&ns, sender_wire))
 }
 
 async fn handle_push_frame(
@@ -399,14 +411,9 @@ async fn handle_push_frame(
                 return;
             }
             match open_message_from_envelope(ident, envelope) {
-                Ok(message) if sender_is_blocked(&message) => {
-                    // Taken off the server, so that it doesn't fill the mailbox, and dropped
-                    // before any of it is written here.
-                    let (message_id, sender_wire) = message.ids();
-                    native_log::info(
-                        "delivery",
-                        format!("drop message of a blocked contact message_id={message_id}"),
-                    );
+                // Before anything is saved. Taken from the mailbox, so that it does not come again.
+                Ok(opened) if sender_is_blocked(opened.ids().1) => {
+                    let (message_id, sender_wire) = opened.ids();
                     if let Err(e) = session.inbox_ack(message_id, sender_wire).await {
                         native_log::warn(
                             "delivery",
@@ -618,16 +625,17 @@ async fn handle_push_frame(
                         "public_key_hex": sender_wire,
                         "created_at_ms": updated_at_ms,
                     });
-                    let _ = apply_p2p_event_json(&ev);
-                    enqueue_dm_poll(
-                        &sender_wire,
-                        &message_id,
-                        "availability_status",
-                        Some(status.clone()),
-                        None,
-                        updated_at_ms,
-                        None,
-                    );
+                    if apply_p2p_event_json(&ev) {
+                        enqueue_dm_poll(
+                            &sender_wire,
+                            &message_id,
+                            "availability_status",
+                            Some(status.clone()),
+                            None,
+                            updated_at_ms,
+                            None,
+                        );
+                    }
                     if let Err(e) = session.inbox_ack(&message_id, &sender_wire).await {
                         native_log::warn(
                             "delivery",
@@ -1525,7 +1533,7 @@ pub fn delivery_broadcast_availability(status: &str, updated_at_ms: i64) -> usiz
     let status = status.to_string();
     let mut sent = 0usize;
     for c in contacts {
-        if !c.has_public_key() {
+        if !c.has_public_key() || c.is_blocked {
             continue;
         }
         let peer = c.public_key_hex.clone();
@@ -1668,6 +1676,54 @@ mod tests {
         LOCK.get_or_init(|| Mutex::new(()))
             .lock()
             .unwrap_or_else(|e| e.into_inner())
+    }
+
+    /// Against a mailbox server in this process.
+    #[tokio::test]
+    async fn mail_of_a_blocked_sender_leaves_nothing_here_and_does_not_come_again() {
+        const NS: &str = "dev.delivery.blocked";
+        let _lock = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let dir = tempfile::TempDir::new().unwrap();
+        crate::app_paths::configure_android_data_directory(dir.path().to_str().unwrap());
+        crate::set_p2p_handler_context(NS);
+
+        let state = ghalbol_delivery::AppState::new_in_memory(Default::default()).unwrap();
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("ws://{}/v1/ws", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, ghalbol_delivery::app(state)).await });
+
+        let identity = || crate::create_keystore_v1("pw", None).unwrap().1;
+        let (us, friend) = (identity(), identity());
+        let (our_wire, their_wire) = (us.identity_wire(), friend.identity_wire());
+        crate::host::add_contact(NS, &their_wire, None).unwrap();
+        let mut theirs = connect_and_auth(&url, &friend, None).await.unwrap();
+        for (blocked, mid) in [(true, "while-blocked"), (false, "after-unblock")] {
+            crate::host::set_blocked(NS, &their_wire, blocked).unwrap();
+            let voice = crate::voice_msg_v1::encode_pcm_to_opus_blob(&[0; 960]).unwrap();
+            theirs
+                .upload_voice(&friend, mid, &our_wire, 20, &voice, 1_000, None)
+                .await
+                .unwrap();
+            for expect_mail in [true, false] {
+                let mut ours = connect_and_auth(&url, &us, None).await.unwrap();
+                let wait = std::time::Duration::from_millis(if expect_mail { 5_000 } else { 300 });
+                let push = tokio::time::timeout(wait, ours.recv_push()).await;
+                assert_eq!(matches!(push, Ok(Ok(Some(_)))), expect_mail, "{mid}");
+                if let Ok(Ok(Some(frame))) = push {
+                    handle_push_frame(&us, &mut ours, &frame).await;
+                }
+            }
+            let file = crate::voice_msg_v1::voice_audio_path(NS, mid).unwrap();
+            let cfg = crate::app_paths::storage_config_for_namespace(NS);
+            assert_eq!(crate::local_media::len(&cfg, file.to_str().unwrap()).is_some(), !blocked);
+            let lines =
+                crate::dm_transcript_store::load_merged(NS, &[their_wire.clone()], None).unwrap();
+            assert_eq!(lines.len(), usize::from(!blocked));
+        }
+        crate::dm_event_handler::clear_p2p_handler_context();
+        crate::app_paths::clear_test_data_directory();
     }
 
     #[test]
@@ -1819,49 +1875,5 @@ mod tests {
         if let Ok(mut g) = inbound_poison_mx().lock() {
             g.remove(mid);
         }
-    }
-
-    /// A voice note is written to a file before its chat line; not one of a blocked contact.
-    #[test]
-    fn nothing_of_a_blocked_contact_is_written() {
-        use crate::storage::{StorageConfig, create_or_unlock_identity_v1};
-        use ghalbol_delivery::{AppState, DeliveryConfig, app};
-
-        let _guard = crate::app_paths::test_storage_isolation_lock()
-            .lock()
-            .unwrap_or_else(|e| e.into_inner());
-        let td = tempfile::TempDir::new().unwrap();
-        crate::app_paths::configure_android_data_directory(td.path().to_str().unwrap());
-        let ns = "test.blocked.nothing";
-        let cfg = StorageConfig::new(ns).with_override_data_dir(td.path());
-        let me = create_or_unlock_identity_v1(&cfg, "pw").unwrap();
-        crate::dm_event_handler::set_p2p_handler_context(ns);
-        let (_ks, friend) = crate::create_keystore_v1("pw", None).unwrap();
-        let sender = friend.identity_wire();
-        crate::host::add_contact(ns, &sender, None).unwrap();
-        let rt = tokio::runtime::Runtime::new().unwrap();
-        rt.block_on(async {
-            let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-            let url = format!("ws://{}/v1/ws", listener.local_addr().unwrap());
-            let router = app(AppState::new_in_memory(DeliveryConfig::default()).unwrap());
-            tokio::spawn(async move {
-                let _ = axum::serve(listener, router).await;
-            });
-            let mut session = connect_and_auth(&url, &me, None).await.unwrap();
-            for (blocked, mid) in [(false, "voice-before-block"), (true, "voice-after-block")] {
-                crate::host::set_blocked(ns, &sender, blocked).unwrap();
-                let envelope = crate::delivery_msg_v1::build_voice_envelope(
-                    &friend, mid, &me.identity_wire(), 1_000, b"sound", 4_000, 4_000,
-                )
-                .unwrap();
-                let frame = json!({"type": "message.inbound", "message_id": mid, "envelope": envelope});
-                handle_push_frame(&me, &mut session, &frame).await;
-                let path = crate::voice_msg_v1::voice_audio_path(ns, mid).unwrap();
-                let written = crate::local_media::len(&cfg, &path.to_string_lossy()).is_some();
-                assert_eq!(written, !blocked, "blocked={blocked}");
-            }
-        });
-        crate::dm_event_handler::clear_p2p_handler_context();
-        crate::app_paths::clear_test_data_directory();
     }
 }

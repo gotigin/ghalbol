@@ -173,6 +173,8 @@ pub fn may_send_read_ack_for_contact_pk(sender_pk: &str) -> bool {
         && app_ack_read_enabled()
         && live_foreground_peer()
             .is_some_and(|f| crate::public_key_util::same_contact_pk(&f, sender_pk))
+        && !crate::dm_event_handler::active_app_namespace()
+            .is_some_and(|ns| crate::contacts_v1::is_blocked(&ns, sender_pk))
 }
 
 pub(crate) fn may_send_in_room_read_ack(_session: &SessionState, peer: &SessionPeer) -> bool {
