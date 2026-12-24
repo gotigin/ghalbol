@@ -522,6 +522,8 @@ impl App {
         }
         script_eval!(cx, { ui.sheet_copy.render() });
         self.sync_sheet_copy_text(cx, &lang_title_sync, &lang_body_sync);
+        // A tap on a language is the whole choice: no button of the page before stays.
+        self.ui.widget(cx, ids!(sheet_action)).set_visible(cx, false);
         self.ui.widget(cx, ids!(invite_frame)).set_visible(cx, false);
         self.ui.widget(cx, ids!(scan_frame)).set_visible(cx, false);
         self.ui.widget(cx, ids!(paste_row)).set_visible(cx, false);
