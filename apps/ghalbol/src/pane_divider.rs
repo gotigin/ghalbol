@@ -119,11 +119,11 @@ impl Widget for PaneDivider {
     }
 }
 
-/// Least and greatest width of the list when list and room share `both`. The list is never
-/// wider than the room.
+/// Least and greatest width of the list when list and room share `both`. Even at its
+/// greatest, with the bar added, the list is clearly narrower than the room.
 fn list_limits(both: f64) -> (f64, f64) {
     let min = (both * 0.25).clamp(LIST_MIN, 300.0);
-    (min, (both * 0.5).min(both - ROOM_MIN).max(min))
+    (min, (both * 0.45).min(both - ROOM_MIN).max(min))
 }
 
 /// Width of the list beside an open room: the `chosen` one as far as it fits this window, else
@@ -224,7 +224,7 @@ mod tests {
                 let room = window_w - rail - DIVIDER_W - list;
                 assert!(list >= LIST_MIN, "{window_w} {chosen:?}: list {list}");
                 assert!(room >= 290.0, "{window_w} {chosen:?}: room {room}");
-                assert!(room >= list - 1.0, "{window_w} {chosen:?}: {list} beside {room}");
+                assert!(room >= (list + DIVIDER_W) * 1.15, "{window_w} {chosen:?}: {list} beside {room}");
             }
         }
     }
@@ -239,8 +239,8 @@ mod tests {
 
     #[test]
     fn a_chosen_width_comes_back_after_a_small_window() {
-        assert_eq!(list_width(1280.0, 220.0, Some(480.0)), 480.0);
-        assert!(list_width(800.0, 176.0, Some(480.0)) < 480.0);
-        assert_eq!(list_width(1280.0, 220.0, Some(480.0)), 480.0);
+        assert_eq!(list_width(1280.0, 220.0, Some(440.0)), 440.0);
+        assert!(list_width(800.0, 176.0, Some(440.0)) < 440.0);
+        assert_eq!(list_width(1280.0, 220.0, Some(440.0)), 440.0);
     }
 }
