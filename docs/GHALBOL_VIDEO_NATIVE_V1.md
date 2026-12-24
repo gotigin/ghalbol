@@ -40,7 +40,7 @@ transport as native voice.
 | **Session lifecycle** | `call_media/session.rs`, `MediaControls`, `OutboundCmd::CallMedia*` | **Extend** `MediaControls` with camera on/off + a `VideoCodec` path; add `OutboundCmd::CallVideoStart/Stop/SetCameraEnabled`. |
 | **Codec** | `call_media/codec.rs` `AudioCodec` (Opus) | **New `VideoCodec` trait** + encoder/decoder (see § Codec). |
 | **Jitter / sync** | `call_media/jitter.rs` (20 ms audio frames) | **New frame-aware video jitter** (keyframe/delta aware) + A/V sync using `MediaFrame.ts` (already reserved, `mod.rs`). |
-| **Capture / render** | `nokhwa` on desktop; Camera2 on Android | Camera frames stay in Rust. The call screen shows I420 pictures from `host::call_pictures`. |
+| **Capture / render** | `nokhwa` on desktop; Camera2 on Android | Camera frames stay in Rust. On Android a camera is closed only after the picture being read is done, so switching cameras or ending a call cannot freeze the app. The call screen shows I420 pictures from `host::call_pictures`. |
 | **Controls** | `host::start_video_call`, `host::end_call` | The UI does not pass pixel buffers. |
 | **Call UI** | `call_view` in `ghalbol_app` | Local and remote picture, either one big (`CallStage`). |
 
