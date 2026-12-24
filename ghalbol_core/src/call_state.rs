@@ -1,6 +1,6 @@
 //! In-memory voice-call state (one active call per remote pubkey).
 
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::sync::{Mutex, OnceLock};
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -45,6 +45,14 @@ pub fn is_dialing(call_id: &str) -> bool {
     })
 }
 
+/// True when a different call with this peer is ringing or connected.
+pub fn peer_in_other_call(peer_pk_hex: &str, call_id: &str) -> bool {
+    let key = peer_pk_hex.trim().to_ascii_lowercase();
+    store()
+        .lock()
+        .is_ok_and(|g| g.get(&key).is_some_and(|c| c.call_id != call_id))
+}
+
 /// True when we know this call with this peer: ringing either way, or connected.
 pub fn peer_in_call(peer_pk_hex: &str, call_id: &str) -> bool {
     store().lock().is_ok_and(|g| {
@@ -74,6 +82,48 @@ struct PeerCall {
 fn store() -> &'static Mutex<HashMap<String, PeerCall>> {
     static S: OnceLock<Mutex<HashMap<String, PeerCall>>> = OnceLock::new();
     S.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+/// What the chat's line about a call needs. Kept apart from the call rows, which are gone by the
+/// time the line is written.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CallFacts {
+    /// We called them.
+    pub dialed: bool,
+    /// When it was answered, by our own clock.
+    pub answered_at_ms: Option<i64>,
+}
+
+const MAX_CALL_FACTS: usize = 64;
+
+fn facts() -> &'static Mutex<VecDeque<(String, CallFacts)>> {
+    static F: OnceLock<Mutex<VecDeque<(String, CallFacts)>>> = OnceLock::new();
+    F.get_or_init(|| Mutex::new(VecDeque::new()))
+}
+
+/// The first note about a call id stays: another invite with the same id changes nothing.
+fn note_ringing(call_id: &str, dialed: bool) {
+    let Ok(mut f) = facts().lock() else { return };
+    if f.iter().any(|(id, _)| id == call_id) {
+        return;
+    }
+    if f.len() >= MAX_CALL_FACTS {
+        f.pop_front();
+    }
+    f.push_back((call_id.to_string(), CallFacts { dialed, answered_at_ms: None }));
+}
+
+fn note_answered(call_id: &str) {
+    let Ok(mut f) = facts().lock() else { return };
+    if let Some((_, c)) = f.iter_mut().find(|(id, _)| id == call_id) {
+        c.answered_at_ms.get_or_insert(now_ms());
+    }
+}
+
+/// How this call began, also after it has ended.
+pub fn call_facts(call_id: &str) -> Option<CallFacts> {
+    let f = facts().lock().ok()?;
+    f.iter().find(|(id, _)| id == call_id).map(|(_, c)| *c)
 }
 
 pub fn clear_all_calls() {
@@ -272,6 +322,7 @@ pub fn apply_outbound_ex(
                             invite_video,
                         ),
                     );
+                    note_ringing(call_id, true);
                 }
                 // Idempotent: host applies before enqueue; the outbound worker applies again.
                 Some(c)
@@ -305,6 +356,7 @@ pub fn apply_outbound_ex(
                         key,
                         fresh_call(call_id.to_string(), CallPhase::Connected, c.video_enabled),
                     );
+                    note_answered(call_id);
                 }
                 CallPhase::Connected => {}
                 _ => return Err("call not in incoming_ringing".to_string()),
@@ -395,6 +447,7 @@ pub fn apply_inbound_ex(
                             invite_video,
                         ),
                     );
+                    note_ringing(call_id, false);
                 }
                 Some(c) if c.phase == CallPhase::OutgoingRinging => {
                     // Glare: both sides tapped Call — lower call_id is the canonical call.
@@ -407,6 +460,7 @@ pub fn apply_inbound_ex(
                                 invite_video,
                             ),
                         );
+                        note_ringing(call_id, false);
                     } else {
                         return Err("busy".to_string());
                     }
@@ -427,13 +481,17 @@ pub fn apply_inbound_ex(
                         key,
                         fresh_call(call_id.to_string(), CallPhase::Connected, c.video_enabled),
                     );
+                    note_answered(call_id);
                 }
                 CallPhase::Connected => {}
                 _ => return Err("accept on unexpected phase".to_string()),
             }
         }
         CallSigKind::Reject | CallSigKind::Hangup => {
-            g.remove(&key);
+            // One that is late, from an earlier call, must not end the present one.
+            if cur.is_some_and(|c| c.call_id == call_id) {
+                g.remove(&key);
+            }
         }
         CallSigKind::VideoOn => {
             let Some(c) = cur else {
@@ -510,6 +568,48 @@ mod tests {
         assert!(!call_invite_is_live(now - MAX_LIVE_CALL_INVITE_AGE_MS - 1, now));
         assert!(!call_invite_is_live(now + MAX_LIVE_CALL_INVITE_AGE_MS + 1, now));
         assert!(!call_invite_is_live(0, now));
+    }
+
+    #[test]
+    fn facts_outlive_the_call_and_keep_the_first_answer() {
+        let _lock = lock_call_state_tests();
+        const PK: &str = "0335b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+        clear_all_calls();
+        apply_outbound_ex(PK, "facts-1", CallSigKind::Invite, false).unwrap();
+        assert_eq!(call_facts("facts-1"), Some(CallFacts { dialed: true, answered_at_ms: None }));
+        apply_inbound_ex(PK, "facts-1", CallSigKind::Accept, false).unwrap();
+        let answered = call_facts("facts-1").unwrap();
+        assert!(answered.answered_at_ms.is_some());
+        // Turning the camera on renews the call row, not the answer.
+        std::thread::sleep(std::time::Duration::from_millis(5));
+        apply_outbound_ex(PK, "facts-1", CallSigKind::VideoOn, false).unwrap();
+        apply_inbound_ex(PK, "facts-1", CallSigKind::Hangup, false).unwrap();
+        assert_eq!(call_facts("facts-1"), Some(answered));
+        apply_inbound_ex(PK, "facts-1", CallSigKind::Invite, false).unwrap();
+        assert_eq!(call_facts("facts-1"), Some(answered));
+        apply_inbound_ex(PK, "facts-1", CallSigKind::Hangup, false).unwrap();
+
+        apply_inbound_ex(PK, "facts-2", CallSigKind::Invite, false).unwrap();
+        apply_outbound_ex(PK, "facts-2", CallSigKind::Accept, false).unwrap();
+        let answered = call_facts("facts-2").unwrap();
+        assert!(!answered.dialed && answered.answered_at_ms.is_some());
+        clear_all_calls();
+    }
+
+    #[test]
+    fn a_late_end_of_an_earlier_call_leaves_the_present_one() {
+        let _lock = lock_call_state_tests();
+        const PK: &str = "0345b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+        clear_all_calls();
+        apply_outbound_ex(PK, "now", CallSigKind::Invite, false).unwrap();
+        for kind in [CallSigKind::Reject, CallSigKind::Hangup] {
+            assert!(peer_in_other_call(PK, "earlier"));
+            apply_inbound_ex(PK, "earlier", kind, false).unwrap();
+            assert_eq!(phase_for_peer(PK), CallPhase::OutgoingRinging);
+        }
+        assert!(!peer_in_other_call(PK, "now"));
+        apply_inbound_ex(PK, "now", CallSigKind::Reject, false).unwrap();
+        assert_eq!(phase_for_peer(PK), CallPhase::Idle);
     }
 
     #[test]

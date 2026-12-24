@@ -387,6 +387,8 @@ msg_call_video	Połączenie wideo
 msg_call_missed_voice	Nieodebrane połączenie głosowe
 msg_call_missed_video	Nieodebrane połączenie wideo
 msg_call_cancelled	{kind} · anulowane
+msg_call_no_answer	{kind} · brak odpowiedzi
+msg_call_declined	{kind} · odrzucone
 msg_call_duration	{kind} · {time}
 hide_address	Ukryj mój adres
 hide_address_warning	To wyłącza połączenia bezpośrednie (p2p). Połączenia idą przez nasz serwer, więc mogą być wolniejsze. Pozostają zaszyfrowane.

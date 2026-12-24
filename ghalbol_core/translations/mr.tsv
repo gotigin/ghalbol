@@ -387,6 +387,8 @@ msg_call_video	व्हिडिओ कॉल
 msg_call_missed_voice	मिस्ड व्हॉइस कॉल
 msg_call_missed_video	मिस्ड व्हिडिओ कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · उत्तर नाही
+msg_call_declined	{kind} · नाकारला
 msg_call_duration	{kind} · {time}
 hide_address	माझा पत्ता लपवा
 hide_address_warning	यामुळे थेट (p2p) कॉल बंद होतात. कॉल आमच्या सर्व्हरमधून जातात, त्यामुळे ते धीमे असू शकतात. ते एन्क्रिप्टेड राहतात.

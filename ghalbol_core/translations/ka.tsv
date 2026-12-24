@@ -387,6 +387,8 @@ msg_call_video	ვიდეოზარი
 msg_call_missed_voice	გამოტოვებული ხმოვანი ზარი
 msg_call_missed_video	გამოტოვებული ვიდეოზარი
 msg_call_cancelled	{kind} · გაუქმდა
+msg_call_no_answer	{kind} · პასუხი არ არის
+msg_call_declined	{kind} · უარყოფილია
 msg_call_duration	{kind} · {time}
 hide_address	ჩემი მისამართის დამალვა
 hide_address_warning	ეს თიშავს პირდაპირ (p2p) ზარებს. ზარები ჩვენი სერვერით გადის, ამიტომ შეიძლება უფრო ნელი იყოს. ისინი დაშიფრული რჩება.

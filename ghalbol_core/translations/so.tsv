@@ -387,6 +387,8 @@ msg_call_video	Wicitaan muuqaal
 msg_call_missed_voice	Wicitaan cod oo laga dhaafay
 msg_call_missed_video	Wicitaan muuqaal oo laga dhaafay
 msg_call_cancelled	{kind} · la joojiyay
+msg_call_no_answer	{kind} · jawaab ma jirto
+msg_call_declined	{kind} · waa la diiday
 msg_call_duration	{kind} · {time}
 hide_address	Qari cinwaankayga
 hide_address_warning	Tani waxay demisaa wicitaannada tooska ah (p2p). Wicitaannadu waxay maraan server-keenna, markaa way ka gaabin karaan. Way sii sirsan yihiin.

@@ -367,6 +367,8 @@ msg_call_video	ভিডিও কল
 msg_call_missed_voice	ধরয়াজাক ভয়েস কল
 msg_call_missed_video	ধরয়াজাক ভিডিও কল
 msg_call_cancelled	{kind} · বাতিল
+msg_call_no_answer	{kind} · ফিরকজাক কুরুই
+msg_call_declined	{kind} · নাসুংদি খা
 msg_call_duration	{kind} · {time}
 hide_address	আনি ঠিকানা হুইদি
 hide_address_warning	অব সরাসরি (p2p) কল বন্ধ খালাইয়ো। কলরগ চিনি সার্ভার বাই থাংগো, আবনি বাগই কচাং অংমানো। বরগ এনক্রিপ্টেড ন তংগো।

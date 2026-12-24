@@ -367,6 +367,8 @@ msg_call_video	Galwad fideo
 msg_call_missed_voice	Galwad llais a gollwyd
 msg_call_missed_video	Galwad fideo a gollwyd
 msg_call_cancelled	{kind} · wedi'i chanslo
+msg_call_no_answer	{kind} · dim ateb
+msg_call_declined	{kind} · wedi'i gwrthod
 msg_call_duration	{kind} · {time}
 hide_address	Cuddio fy nghyfeiriad
 hide_address_warning	Mae hyn yn diffodd galwadau uniongyrchol (p2p). Mae galwadau'n mynd trwy ein gweinydd, felly gallant fod yn arafach. Maent yn aros wedi'u hamgryptio.

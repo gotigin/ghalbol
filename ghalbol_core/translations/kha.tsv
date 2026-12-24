@@ -387,6 +387,8 @@ msg_call_video	Khot da video
 msg_call_missed_voice	Khot da sur ba la duh
 msg_call_missed_video	Khot da video ba la duh
 msg_call_cancelled	{kind} · la pynsangeh
+msg_call_no_answer	{kind} · ym don jubab
+msg_call_declined	{kind} · la kyntait
 msg_call_duration	{kind} · {time}
 hide_address	Buhrieh ia ka address jong nga
 hide_address_warning	Kane ka pynlip ia ki khot beit (p2p). Ki khot ki leit lyngba ka server jong ngi, kumta ki lah ban suki. Ki dang sah kiba la encrypt.

@@ -387,6 +387,8 @@ msg_call_video	ވީޑިއޯ ކޯލް
 msg_call_missed_voice	ނުނެގުނު ވޮއިސް ކޯލް
 msg_call_missed_video	ނުނެގުނު ވީޑިއޯ ކޯލް
 msg_call_cancelled	{kind} · ކެންސަލްކުރެވިއްޖެ
+msg_call_no_answer	{kind} · ޖަވާބެއް ނުދެއޭ
+msg_call_declined	{kind} · ދެކޮޅުހެދިއްޖެ
 msg_call_duration	{kind} · {time}
 hide_address	އަހަރެންގެ އެޑްރެސް ފޮރުވާ
 hide_address_warning	މިއިން ސީދާ (p2p) ކޯލުތައް ނިވޭ. ކޯލުތައް ދަނީ އަހަރެމެންގެ ސަރވަރު މެދުވެރިކޮށެވެ. އެހެންވެ ލަސްވެދާނެ. އެ ކޯލުތައް އެންކްރިޕްޓްކޮށް ހުންނާނެ.

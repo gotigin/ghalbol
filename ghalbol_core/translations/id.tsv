@@ -367,6 +367,8 @@ msg_call_video	Panggilan video
 msg_call_missed_voice	Panggilan suara tak terjawab
 msg_call_missed_video	Panggilan video tak terjawab
 msg_call_cancelled	{kind} · dibatalkan
+msg_call_no_answer	{kind} · tidak dijawab
+msg_call_declined	{kind} · ditolak
 msg_call_duration	{kind} · {time}
 hide_address	Sembunyikan alamat saya
 hide_address_warning	Ini mematikan panggilan langsung (p2p). Panggilan melewati server kami sehingga mungkin lebih lambat. Panggilan tetap terenkripsi.

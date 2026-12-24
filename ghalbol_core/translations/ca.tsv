@@ -367,6 +367,8 @@ msg_call_video	Videotrucada
 msg_call_missed_voice	Trucada de veu perduda
 msg_call_missed_video	Videotrucada perduda
 msg_call_cancelled	{kind} · cancel·lada
+msg_call_no_answer	{kind} · sense resposta
+msg_call_declined	{kind} · rebutjada
 msg_call_duration	{kind} · {time}
 hide_address	Amaga la meva adreça
 hide_address_warning	Això desactiva les trucades directes (p2p). Les trucades passen pel nostre servidor i poden ser més lentes. Continuen xifrades.

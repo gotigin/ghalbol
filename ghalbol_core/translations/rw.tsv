@@ -387,6 +387,8 @@ msg_call_video	Guhamagara kuri videwo
 msg_call_missed_voice	Guhamagara mu ijwi kutitabwe
 msg_call_missed_video	Guhamagara kuri videwo kutitabwe
 msg_call_cancelled	{kind} · byahagaritswe
+msg_call_no_answer	{kind} · nta gisubizo
+msg_call_declined	{kind} · byanzwe
 msg_call_duration	{kind} · {time}
 hide_address	Hisha aderesi yanjye
 hide_address_warning	Ibi bizimya guhamagara mu buryo butaziguye (p2p). Guhamagara binyura kuri seriveri yacu, bityo bishobora gutinda. Bikomeza kuba bihishe mu ibanga.

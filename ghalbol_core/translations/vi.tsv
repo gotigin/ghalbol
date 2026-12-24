@@ -387,6 +387,8 @@ msg_call_video	Cuộc gọi video
 msg_call_missed_voice	Cuộc gọi thoại nhỡ
 msg_call_missed_video	Cuộc gọi video nhỡ
 msg_call_cancelled	{kind} · đã hủy
+msg_call_no_answer	{kind} · không trả lời
+msg_call_declined	{kind} · đã từ chối
 msg_call_duration	{kind} · {time}
 hide_address	Ẩn địa chỉ của tôi
 hide_address_warning	Tùy chọn này tắt cuộc gọi trực tiếp (p2p). Cuộc gọi đi qua máy chủ của chúng tôi nên có thể chậm hơn. Cuộc gọi vẫn được mã hóa.

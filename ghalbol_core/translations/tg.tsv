@@ -367,6 +367,8 @@ msg_call_video	Занги видеоӣ
 msg_call_missed_voice	Занги овозии ҷавобнадода
 msg_call_missed_video	Занги видеоии ҷавобнадода
 msg_call_cancelled	{kind} · бекор шуд
+msg_call_no_answer	{kind} · бе ҷавоб
+msg_call_declined	{kind} · рад шуд
 msg_call_duration	{kind} · {time}
 hide_address	Нишонии маро пинҳон кунед
 hide_address_warning	Ин зангҳои мустақимро (p2p) хомӯш мекунад. Зангҳо аз сервери мо мегузаранд, аз ин рӯ метавонанд сусттар бошанд. Онҳо рамзгузоришуда мемонанд.

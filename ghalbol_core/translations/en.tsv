@@ -388,6 +388,8 @@ msg_call_video	Video call
 msg_call_missed_voice	Missed Voice call
 msg_call_missed_video	Missed Video call
 msg_call_cancelled	{kind} · cancelled
+msg_call_no_answer	{kind} · no answer
+msg_call_declined	{kind} · declined
 msg_call_duration	{kind} · {time}
 hide_address	Hide my address
 hide_address_warning	This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted.

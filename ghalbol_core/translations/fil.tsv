@@ -367,6 +367,8 @@ msg_call_video	Video call
 msg_call_missed_voice	Hindi nasagot na tawag
 msg_call_missed_video	Hindi nasagot na video call
 msg_call_cancelled	{kind} · kinansela
+msg_call_no_answer	{kind} · walang sagot
+msg_call_declined	{kind} · tinanggihan
 msg_call_duration	{kind} · {time}
 hide_address	Itago ang address ko
 hide_address_warning	Pinapatay nito ang mga direktang (p2p) tawag. Dumadaan ang mga tawag sa server namin, kaya maaaring mas mabagal. Naka-encrypt pa rin ang mga ito.

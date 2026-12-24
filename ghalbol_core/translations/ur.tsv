@@ -367,6 +367,8 @@ msg_call_video	ویڈیو کال
 msg_call_missed_voice	مسڈ وائس کال
 msg_call_missed_video	مسڈ ویڈیو کال
 msg_call_cancelled	{kind} · منسوخ
+msg_call_no_answer	{kind} · کوئی جواب نہیں
+msg_call_declined	{kind} · مسترد
 msg_call_duration	{kind} · {time}
 hide_address	میرا پتا چھپائیں
 hide_address_warning	اس سے براہِ راست (p2p) کالیں بند ہو جاتی ہیں۔ کالیں ہمارے سرور سے گزرتی ہیں، اس لیے سست ہو سکتی ہیں۔ وہ انکرپٹڈ رہتی ہیں۔

@@ -387,6 +387,8 @@ msg_call_video	Տեսազանգ
 msg_call_missed_voice	Բաց թողնված ձայնային զանգ
 msg_call_missed_video	Բաց թողնված տեսազանգ
 msg_call_cancelled	{kind} · չեղարկված
+msg_call_no_answer	{kind} · անպատասխան
+msg_call_declined	{kind} · մերժված
 msg_call_duration	{kind} · {time}
 hide_address	Թաքցնել իմ հասցեն
 hide_address_warning	Սա անջատում է ուղիղ (p2p) զանգերը։ Զանգերն անցնում են մեր սերվերով, ուստի կարող են ավելի դանդաղ լինել։ Դրանք մնում են գաղտնագրված։

@@ -387,6 +387,8 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छूटी वॉइस कॉल
 msg_call_missed_video	छूटी वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कोई जवाब कोनी
+msg_call_declined	{kind} · मना कर दियो
 msg_call_duration	{kind} · {time}
 hide_address	म्हारो पतो लुकाओ
 hide_address_warning	इण सूं सीधी (p2p) कॉल बंद हुय जावै। कॉल म्हारै सर्वर सूं हुय'र जावै, इण वास्तै धीमी हुय सकै। वै एन्क्रिप्टेड रैवै।

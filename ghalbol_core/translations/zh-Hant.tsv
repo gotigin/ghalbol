@@ -387,6 +387,8 @@ msg_call_video	視訊通話
 msg_call_missed_voice	未接語音通話
 msg_call_missed_video	未接視訊通話
 msg_call_cancelled	{kind} · 已取消
+msg_call_no_answer	{kind} · 無人接聽
+msg_call_declined	{kind} · 已拒絕
 msg_call_duration	{kind} · {time}
 hide_address	隱藏我的地址
 hide_address_warning	這會關閉直接 (p2p) 通話。通話會經過我們的伺服器，因此可能較慢。通話仍保持加密。

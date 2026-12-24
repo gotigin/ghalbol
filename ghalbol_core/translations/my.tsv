@@ -367,6 +367,8 @@ msg_call_video	ဗီဒီယို​ခေါ်ဆို​မှု
 msg_call_missed_voice	လွတ်​သွား​သော​အသံ​ခေါ်ဆို​မှု
 msg_call_missed_video	လွတ်​သွား​သော​ဗီဒီယို​ခေါ်ဆို​မှု
 msg_call_cancelled	{kind} · ပယ်ဖျက်​လိုက်​သည်
+msg_call_no_answer	{kind} · ပြန်​မ​ဖြေ​ပါ
+msg_call_declined	{kind} · ငြင်းပယ်​လိုက်​သည်
 msg_call_duration	{kind} · {time}
 hide_address	ကျွန်ုပ်၏လိပ်စာကို ဖျောက်ရန်
 hide_address_warning	ဤအရာသည် တိုက်ရိုက် (p2p) ခေါ်ဆိုမှုများကို ပိတ်သည်။ ခေါ်ဆိုမှုများသည် ကျွန်ုပ်တို့၏ဆာဗာမှတစ်ဆင့် သွားသဖြင့် ပိုနှေးနိုင်သည်။ ၎င်းတို့ကို ကုဒ်ဝှက်ထားဆဲဖြစ်သည်။

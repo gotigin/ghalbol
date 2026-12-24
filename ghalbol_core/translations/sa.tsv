@@ -367,6 +367,8 @@ msg_call_video	चलचित्र-आह्वानम्
 msg_call_missed_voice	अप्राप्तं ध्वनि-आह्वानम्
 msg_call_missed_video	अप्राप्तं चलचित्र-आह्वानम्
 msg_call_cancelled	{kind} · निरस्तम्
+msg_call_no_answer	{kind} · उत्तरं नास्ति
+msg_call_declined	{kind} · अस्वीकृतम्
 msg_call_duration	{kind} · {time}
 hide_address	मम सङ्केतं गोपयतु
 hide_address_warning	एतेन साक्षात् (p2p) आह्वानानि निष्क्रियाणि भवन्ति। आह्वानानि अस्माकं सर्वर-द्वारा गच्छन्ति, अतः मन्दतराणि भवितुम् अर्हन्ति। तानि गूढीकृतानि एव तिष्ठन्ति।

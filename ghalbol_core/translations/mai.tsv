@@ -387,6 +387,8 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छूटल वॉइस कॉल
 msg_call_missed_video	छूटल वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कोनो उत्तर नहि
+msg_call_declined	{kind} · अस्वीकार कएल गेल
 msg_call_duration	{kind} · {time}
 hide_address	हमर पता नुकाउ
 hide_address_warning	एहिसँ सोझ (p2p) कॉल बन्न भऽ जाइत अछि। कॉल हमर सर्वर भऽ कऽ जाइत अछि, तेँ धीमा भऽ सकैत अछि। ओ एन्क्रिप्टेड रहैत अछि।

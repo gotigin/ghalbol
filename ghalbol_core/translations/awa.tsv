@@ -367,6 +367,8 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छूटी वॉइस कॉल
 msg_call_missed_video	छूटी वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कउनो जवाब नाहीं
+msg_call_declined	{kind} · मना कीन गवा
 msg_call_duration	{kind} · {time}
 hide_address	हमार पता छुपावा
 hide_address_warning	एहसे सीधी (p2p) कॉल बंद होइ जात हैं। कॉल हमरे सर्वर से होइके जात हैं, यहि से धीमी होइ सकत हैं। ऊ एन्क्रिप्टेड रहत हैं।

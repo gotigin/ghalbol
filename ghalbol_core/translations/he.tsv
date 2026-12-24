@@ -387,6 +387,8 @@ msg_call_video	שיחת וידאו
 msg_call_missed_voice	שיחה קולית שלא נענתה
 msg_call_missed_video	שיחת וידאו שלא נענתה
 msg_call_cancelled	{kind} · בוטלה
+msg_call_no_answer	{kind} · אין מענה
+msg_call_declined	{kind} · נדחתה
 msg_call_duration	{kind} · {time}
 hide_address	הסתר את הכתובת שלי
 hide_address_warning	זה מכבה שיחות ישירות (p2p). השיחות עוברות דרך השרת שלנו ולכן עלולות להיות איטיות יותר. הן נשארות מוצפנות.
