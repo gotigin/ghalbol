@@ -1,6 +1,6 @@
 # Ghal Bol terms of use
 
-_Last updated: 18 December 2026_
+_Last updated: 24 December 2026_
 
 ## Agreement
 
@@ -29,10 +29,23 @@ If you install Ghal Bol from Google Play or the Microsoft Store, that store’s 
 
 You must not:
 
-- Use Ghal Bol to harass, defraud, or distribute unlawful content
+- Harass, threaten, stalk, or bully anyone, or keep writing to or calling someone who asked you to stop
+- Send or ask for sexual content involving anyone under 18, in any form
+- Send sexual content to someone who did not ask for it, or share intimate pictures without consent
+- Promote or plan violence, terrorism, self-harm, or human trafficking, or incite hatred against people for who they are
+- Defraud, impersonate, or phish people, or send spam or malicious files
+- Sell or distribute anything unlawful, or infringe someone's rights
 - Probe, disrupt, or overload coordination or delivery servers
 - Misrepresent affiliation with Gotigin, Google, or Microsoft
 - Direct the product at children under 13
+
+## Blocking and reporting
+
+You can **block** a person in their chat's menu: their messages and calls no longer reach you.
+
+You can **report** a person in the same menu, or write to [support@gotigin.com](mailto:support@gotigin.com). The report is an email you send yourself; it names the person's public key. Your messages are not attached, because we cannot read them. Add what we need to know, such as a screenshot. We read reports and act on them as these Terms and the law allow. In an emergency, or if a child is in danger, contact the police first.
+
+## Misuse of the service
 
 We may stop operating the default coordination or delivery servers for abuse or legal necessity. Peers you talk to keep their own copies of conversations on their devices.
 

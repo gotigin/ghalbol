@@ -406,3 +406,14 @@ msg_preview_deleted	Det här meddelandet raderades
 saved_not_encrypted	Den sparade kopian är inte krypterad.
 hide_address	Dölj min adress
 hide_address_warning	Detta stänger av direkta (p2p) samtal. Samtal går via vår server och kan därför vara långsammare. De förblir krypterade.
+
+# ——— Terms, help, reports ———
+terms_agree	Genom att fortsätta godkänner du användarvillkoren och integritetspolicyn.
+terms	Användarvillkor
+privacy	Integritetspolicy
+help	Hjälp
+licences	Licenser för öppen källkod
+report	Anmäl
+report_body	Skriv till {email} vad som hände. Du kan också blockera personen.
+problem_nav	Ghal Bol hade ett problem — skicka en rapport
+problem_body	Rapporten säger var appen misslyckades. Den innehåller inga meddelanden, namn eller nycklar.

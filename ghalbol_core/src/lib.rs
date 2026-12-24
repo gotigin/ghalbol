@@ -118,6 +118,10 @@ mod multiaddr_local;
 mod p2p_runtime;
 mod peer_id_util;
 pub mod photo;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod links;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod problem_note;
 mod preferences_v1;
 mod public_key_util;
 #[cfg(not(target_arch = "wasm32"))]

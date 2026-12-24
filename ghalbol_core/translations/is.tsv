@@ -384,3 +384,14 @@ msg_preview_deleted	Þessum skilaboðum var eytt
 saved_not_encrypted	Vistaða afritið er ekki dulkóðað.
 hide_address	Fela vistfangið mitt
 hide_address_warning	Þetta slekkur á beinum (p2p) símtölum. Símtöl fara um netþjóninn okkar og geta því verið hægari. Þau haldast dulkóðuð.
+
+# ——— Terms, help, reports ———
+terms_agree	Með því að halda áfram samþykkir þú notkunarskilmálana og persónuverndarstefnuna.
+terms	Notkunarskilmálar
+privacy	Persónuverndarstefna
+help	Hjálp
+licences	Leyfi opins hugbúnaðar
+report	Tilkynna
+report_body	Skrifaðu til {email} hvað gerðist. Þú getur líka lokað á viðkomandi.
+problem_nav	Vandamál kom upp í Ghal Bol — senda skýrslu
+problem_body	Skýrslan segir hvar forritið bilaði. Í henni eru engin skilaboð, nöfn eða lyklar.

@@ -61,6 +61,9 @@ const MAX_CANDIDATES: usize = 32;
 /// keep-alives normally arrive all the time.
 const SILENT_AFTER: Duration = Duration::from_millis(1_500);
 const STATS_PERIOD: Duration = Duration::from_secs(10);
+/// After a network change QUIC moves the connecting side's path by itself. It cannot when the new
+/// network has no address of the kind in use (IPv6 or IPv4): then a new attempt is needed.
+const MOVE_LIMIT: Duration = Duration::from_secs(3);
 /// How often the path is looked at.
 const TICK: Duration = Duration::from_millis(100);
 /// How far back the older voice copy may lie, in packets of 20 ms. The listener's sound is delayed
@@ -475,7 +478,7 @@ async fn receive(
     port: u16,
 ) -> Result<End, String> {
     let conn = &link.conn;
-    let our_addrs = local_addrs(port);
+    let mut network = WorkingNetwork::new(local_addrs(port));
     let mut heard = conn.stats().udp_rx.datagrams;
     let mut heard_at = Instant::now();
     let mut tick = tokio::time::interval(TICK);
@@ -521,6 +524,9 @@ async fn receive(
                 if now_heard != heard {
                     heard = now_heard;
                     heard_at = Instant::now();
+                    if network.seen_at.elapsed() >= NETWORK_CHECK {
+                        network.heard(local_addrs(port));
+                    }
                 }
                 let silent = heard_at.elapsed() > SILENT_AFTER;
                 if link.silent.swap(silent, Ordering::Relaxed) != silent {
@@ -531,11 +537,9 @@ async fn receive(
                 }
                 // The peer follows the connecting side to a new address by itself (QUIC
                 // migration). The other side has to tell its new one.
-                if silent && !hooks.connects {
-                    let now = local_addrs(port);
-                    if !now.is_empty() && now != our_addrs {
-                        return Err("own network changed".into());
-                    }
+                let limit = if hooks.connects { MOVE_LIMIT } else { SILENT_AFTER };
+                if heard_at.elapsed() > limit && network.changed_to(&local_addrs(port)) {
+                    return Err("own network changed".into());
                 }
                 if stats_at.elapsed() >= STATS_PERIOD {
                     stats_at = Instant::now();
@@ -564,6 +568,33 @@ async fn receive(
             }
             e => Err(format!("path lost: {e}")),
         };
+    }
+}
+
+/// The addresses this device had while packets still arrived. A call may have changed networks
+/// before without losing its path, so those from its start say nothing.
+struct WorkingNetwork {
+    worked: Vec<SocketAddr>,
+    seen: Vec<SocketAddr>,
+    seen_at: Instant,
+}
+
+impl WorkingNetwork {
+    fn new(now: Vec<SocketAddr>) -> Self {
+        Self { worked: now.clone(), seen: now, seen_at: Instant::now() }
+    }
+
+    /// Packets have arrived since the last look. The change may have come after the last of them,
+    /// so only the addresses of the look before are known to have worked.
+    fn heard(&mut self, now: Vec<SocketAddr>) {
+        self.worked = std::mem::replace(&mut self.seen, now);
+        self.seen_at = Instant::now();
+    }
+
+    /// True when this device is on another network now. Without any network it is not: an attempt
+    /// needs one.
+    fn changed_to(&self, now: &[SocketAddr]) -> bool {
+        !now.is_empty() && now != self.worked
     }
 }
 
@@ -1012,6 +1043,23 @@ fn usable_addrs(addrs: &[SocketAddr]) -> Vec<SocketAddr> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_network_change_is_measured_from_the_last_one_that_worked() {
+        let wifi: Vec<SocketAddr> = vec!["192.0.2.7:4000".parse().unwrap()];
+        let mobile: Vec<SocketAddr> = vec!["198.51.100.9:4000".parse().unwrap()];
+        let mut network = WorkingNetwork::new(mobile.clone());
+        // Moved to Wi-Fi and the path came along.
+        network.heard(wifi.clone());
+        network.heard(wifi.clone());
+        assert!(!network.changed_to(&wifi));
+        // Wi-Fi goes: back on the network of the call's start, which is a change all the same.
+        assert!(!network.changed_to(&[]));
+        assert!(network.changed_to(&mobile));
+        // The last packets arrived just before the change, and the look came just after it.
+        network.heard(mobile.clone());
+        assert!(network.changed_to(&mobile));
+    }
 
     #[test]
     fn voice_datagram_carries_copies_that_fit() {

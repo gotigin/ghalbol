@@ -160,6 +160,7 @@ impl App {
             ui.algo_row.set_visible(#(show_algo))
             ui.delete_button.set_visible(#(show_delete))
             ui.import_backup_button.set_visible(#(setup))
+            ui.terms_row.set_visible(#(setup))
             ui.biometric_button.set_visible(#(show_biometric))
             ui.identity_copy.render()
         });
@@ -170,6 +171,7 @@ impl App {
         self.ui.widget(cx, ids!(algo_row)).set_visible(cx, show_algo);
         self.ui.widget(cx, ids!(delete_button)).set_visible(cx, show_delete);
         self.ui.widget(cx, ids!(import_backup_button)).set_visible(cx, setup);
+        self.ui.widget(cx, ids!(terms_row)).set_visible(cx, setup);
         self.ui
             .widget(cx, ids!(biometric_button))
             .set_visible(cx, show_biometric);
@@ -1139,10 +1141,12 @@ impl App {
         self.sync_sheet_body_text(cx, &body);
     }
 
-    /// Tell the engine which room is read, for read receipts. A locked app reads none.
+    /// Tell the engine which room is read, for read receipts and the unread count. A locked app
+    /// reads none.
     pub(crate) fn enter_room(&self, peer: &str) {
         if !self.ui_locked {
             host::set_open_room(Some(peer));
+            host::clear_unread(&self.namespace, peer);
         }
     }
 
@@ -1151,6 +1155,7 @@ impl App {
             || self.open_peer.is_empty()
             || !self.page.is_empty()
             || self.hub_tab != 0
+            || !(self.shell_split || self.narrow_show_room)
         {
             return;
         }
@@ -1605,6 +1610,7 @@ impl App {
             "log" => {
                 self.show_sheet(cx, page, &i18n::phrase(&lang, "log"), host::app_log_text(), &i18n::phrase(&lang, "refresh"));
             }
+            "report" | "problem" => self.show_mail_sheet(cx, page),
             "key" => self.show_sheet(
                 cx,
                 page,

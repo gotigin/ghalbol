@@ -20,6 +20,8 @@ if [[ -f "$SITE/static/index.html" ]]; then
 fi
 
 rsync -a "$SITE/static/" "$PKG/"
+# One copy of the text, in the app's resources (scripts/third_party_licences.py).
+cp "$SITE/../../apps/ghalbol/resources/licences/third-party.txt" "$PKG/licences/third-party.txt"
 
 if [[ ! -f "$PKG/privacy/index.html" ]]; then
   echo "error: privacy HTML missing after overlay" >&2

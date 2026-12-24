@@ -384,3 +384,14 @@ msg_preview_deleted	Dit bericht is verwijderd
 saved_not_encrypted	De opgeslagen kopie is niet versleuteld.
 hide_address	Mijn adres verbergen
 hide_address_warning	Dit schakelt directe (p2p) oproepen uit. Oproepen lopen via onze server en kunnen daardoor trager zijn. Ze blijven versleuteld.
+
+# ——— Terms, help, reports ———
+terms_agree	Door verder te gaan, ga je akkoord met de gebruiksvoorwaarden en het privacybeleid.
+terms	Gebruiksvoorwaarden
+privacy	Privacybeleid
+help	Hulp
+licences	Opensourcelicenties
+report	Melden
+report_body	Schrijf naar {email} wat er is gebeurd. Je kunt deze persoon ook blokkeren.
+problem_nav	Ghal Bol had een probleem — stuur een rapport
+problem_body	Het rapport zegt waar de app is vastgelopen. Er staan geen berichten, namen of sleutels in.

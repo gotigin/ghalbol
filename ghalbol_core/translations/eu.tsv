@@ -406,3 +406,14 @@ msg_preview_deleted	Mezu hau ezabatu egin da
 saved_not_encrypted	Gordetako kopia ez dago enkriptatuta.
 hide_address	Ezkutatu nire helbidea
 hide_address_warning	Honek zuzeneko (p2p) deiak desaktibatzen ditu. Deiak gure zerbitzaritik igarotzen dira, eta motelagoak izan daitezke. Zifratuta jarraitzen dute.
+
+# ——— Terms, help, reports ———
+terms_agree	Jarraituz gero, erabilera-baldintzak eta pribatutasun-politika onartzen dituzu.
+terms	Erabilera-baldintzak
+privacy	Pribatutasun-politika
+help	Laguntza
+licences	Kode irekiko lizentziak
+report	Salatu
+report_body	Idatzi {email} helbidera zer gertatu den. Pertsona hau blokeatu ere egin dezakezu.
+problem_nav	Ghal Bol-ek arazo bat izan du — bidali txostena
+problem_body	Txostenak aplikazioak non huts egin duen esaten du. Ez dauka mezurik, izenik edo gakorik.

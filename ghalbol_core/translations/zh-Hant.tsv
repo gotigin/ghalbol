@@ -406,3 +406,14 @@ msg_preview_deleted	此訊息已刪除
 saved_not_encrypted	已儲存的副本未加密。
 hide_address	隱藏我的地址
 hide_address_warning	這會關閉直接 (p2p) 通話。通話會經過我們的伺服器，因此可能較慢。通話仍保持加密。
+
+# ——— Terms, help, reports ———
+terms_agree	繼續即表示你接受使用條款和隱私權政策。
+terms	使用條款
+privacy	隱私權政策
+help	說明
+licences	開放原始碼授權
+report	檢舉
+report_body	請寫信到 {email} 說明發生了什麼事。你也可以封鎖此人。
+problem_nav	Ghal Bol 發生問題 — 傳送報告
+problem_body	報告會說明應用程式在哪裡出錯，不含訊息、姓名或金鑰。

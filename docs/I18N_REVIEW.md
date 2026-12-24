@@ -43,6 +43,9 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - 2026-12-24: `msg_call_no_answer` and `msg_call_declined` (a call in the chat list that nobody
   answered, or that was declined) added to every pack by Claude. Not reviewed. Least sure: `lep`,
   `trp`, `brx`, `grt`, `sat`, `gn`, `kha`, `tcy`, `mni`, `dv`, `ks`.
+- 2026-12-24: new texts `terms_agree`, `terms`, `privacy`, `help`, `licences`, `report`, `report_body`,
+  `problem_nav` and `problem_body` written by Claude in all packs. Not reviewed. Least sure: `lep`, `trp`,
+  `brx`, `grt`, `sat`, `gn`, `qu`, `kha`, `tcy`, `mni`, `dv`, `ks`, `bo`, `doi`.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

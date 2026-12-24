@@ -213,6 +213,16 @@ script_mod! {
         spacing: 10
     }
     // Navigate elsewhere (hub destination) — never filled primary.
+    // A page on the web, beside other text: no box, the colour says it can be tapped.
+    let LinkBtn = Quiet{
+        padding: Inset{left: 8. right: 8. top: 12. bottom: 12.}
+        draw_bg.border_size: 0.0
+        draw_bg.color: #EEF2F8
+        draw_bg.color_focus: #EEF2F8
+        draw_text.color: #0165C8
+        draw_text.color_hover: #0165C8
+        draw_text.color_down: #0165C8
+    }
     let HubDestBtn = Quiet{
         width: Fill
         height: Fit
@@ -785,9 +795,13 @@ script_mod! {
         }
     }
     // What both people think of the message above; it touches that bubble.
+    // Rows of `chat_log`. A render reuses the row drawn at the same place before, and what the new
+    // one does not name keeps its old value: every kind of row names all of its layout.
     let ReactionRow = View{
         width: Fill
         height: Fit
+        flow: Right
+        align: Align{x: 0.0}
         margin: Inset{left: 0. right: 0. top: -22. bottom: 0.}
         padding: Inset{left: 18. right: 18. top: 0. bottom: 0.}
         chip := RoundedView{
@@ -812,7 +826,10 @@ script_mod! {
     let DayMark = View{
         width: Fill
         height: Fit
+        flow: Right
         align: Align{x: 0.5}
+        margin: 0
+        padding: 0
         chip := RoundedView{
             width: Fit
             height: Fit
@@ -923,6 +940,7 @@ script_mod! {
     mod.widgets.StackStopBtn = StackStopBtn
     mod.widgets.ActionStack = ActionStack
     mod.widgets.HubDestBtn = HubDestBtn
+    mod.widgets.LinkBtn = LinkBtn
     mod.widgets.Switch = Switch
     mod.widgets.WarningText = WarningText
     mod.widgets.Field = Field

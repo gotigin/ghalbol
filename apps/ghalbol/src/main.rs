@@ -14,12 +14,14 @@ mod chat_photo;
 mod call_button;
 mod call_stage;
 mod chat_helpers;
+mod chat_scroll;
 mod hub_history;
 mod env_load;
 mod bg_jobs;
 mod app_actions;
 mod app_call;
 mod app_chat;
+mod app_help;
 mod app_message;
 mod app_shell;
 mod page_drag;
@@ -188,14 +190,27 @@ pub struct App {
     /// `roster_list` children — maps a tapped child index back to a peer.
     #[rust]
     roster_rows: Vec<(String, String)>,
-    /// Frames left in which `chat_log` is re-pinned to its end. Set after a
-    /// transcript change while the user was near the bottom (Flutter
-    /// stick-to-bottom); applied on NextFrame once the new content height is laid out.
+    /// Set while `chat_log` goes to its end and its height still changes.
     #[rust]
-    pin_chat_frames: u8,
+    pin: Option<crate::chat_scroll::Settle>,
+    /// A message kept where it is while the chat around it changes.
+    #[rust]
+    held: Option<(crate::chat_scroll::Place, crate::chat_scroll::Settle)>,
+    /// Where the chat stood when a photo was opened over it; `None` at its end.
+    #[rust]
+    photo_place: Option<crate::chat_scroll::Place>,
+    /// A finger is on the screen.
+    #[rust]
+    chat_touched: bool,
     /// Line count of the last rendered transcript — growth + near-bottom ⇒ pin.
     #[rust]
     chat_lines_len: usize,
+    /// Messages that arrived below what is on screen, while scrolled up.
+    #[rust]
+    unseen: usize,
+    /// `unseen` as `newest_button` shows it; `None` while the button is hidden.
+    #[rust]
+    newest_button: Option<usize>,
     /// Peer whose transcript `chat_log` currently shows; a change forces a pin.
     #[rust]
     chat_lines_peer: String,
@@ -334,6 +349,8 @@ impl App {
             self.namespace = host::default_app_namespace();
             self.create_new = true;
             self.algorithm = "secp256k1".into();
+            #[cfg(not(target_os = "android"))]
+            ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
             self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);
             self.speaker_on = true;
             self.roster_ver = u64::MAX;
@@ -343,6 +360,8 @@ impl App {
                 let activity = makepad_android_state::get_activity();
                 if !vm.is_null() && !activity.is_null() {
                     host::install_android_context(vm.cast(), activity.cast());
+                    // The data directory is known only now.
+                    ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
                 }
                 let _ = cx.request_permission(makepad_platform::permission::Permission::Camera);
                 let _ = cx.request_permission(makepad_platform::permission::Permission::AudioInput);
@@ -405,7 +424,7 @@ impl App {
                 }
             }
             Event::NextFrame(_) => {
-                self.apply_chat_pin_frame(cx);
+                self.settle_chat(cx);
                 self.apply_reveal(cx);
                 self.slide_call_bars(cx, event);
                 if self.first_frames > 0 {

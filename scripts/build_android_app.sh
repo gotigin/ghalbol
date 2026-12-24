@@ -91,6 +91,9 @@ unset CC_aarch64_linux_android CXX_aarch64_linux_android \
   CARGO_TARGET_X86_64_LINUX_ANDROID_AR || true
 
 cd "$ROOT"
+if [[ "$GHALBOL_ENV" == "production" ]]; then
+  "$ROOT/scripts/third_party_licences.py" --check
+fi
 # Agent shells may set CARGO_TARGET_DIR to a sandbox cache; keep the repo target/.
 unset CARGO_TARGET_DIR || true
 

@@ -384,3 +384,14 @@ msg_preview_deleted	Acest mesaj a fost șters
 saved_not_encrypted	Copia salvată nu este criptată.
 hide_address	Ascunde adresa mea
 hide_address_warning	Aceasta dezactivează apelurile directe (p2p). Apelurile trec prin serverul nostru, deci pot fi mai lente. Rămân criptate.
+
+# ——— Terms, help, reports ———
+terms_agree	Continuând, accepți termenii de utilizare și politica de confidențialitate.
+terms	Termeni de utilizare
+privacy	Politica de confidențialitate
+help	Ajutor
+licences	Licențe open source
+report	Raportează
+report_body	Scrie la {email} ce s-a întâmplat. Poți și să blochezi această persoană.
+problem_nav	Ghal Bol a avut o problemă — trimite un raport
+problem_body	Raportul spune unde a eșuat aplicația. Nu conține mesaje, nume sau chei.
