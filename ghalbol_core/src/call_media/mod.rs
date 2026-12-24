@@ -259,6 +259,44 @@ mod tests {
         MediaEngine::new(&key(), false, Box::new(NullCodec), Box::new(NullCodec))
     }
 
+    /// Direction and counter of a sealed packet: its nonce.
+    fn nonce(wire: &[u8]) -> [u8; 9] {
+        wire[..9].try_into().unwrap()
+    }
+
+    #[test]
+    fn restarted_voice_continues_the_counter() {
+        let mut seen = std::collections::HashSet::new();
+        for _ in 0..5 {
+            for mut side in [engine_a(), engine_b()] {
+                for i in 0..50 {
+                    assert!(seen.insert(nonce(&side.on_capture(&ramp(i)).unwrap())));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn voice_is_heard_after_the_sender_restarts() {
+        let mut b = engine_b();
+        let mut out = Vec::new();
+        for start in [0, 500] {
+            let mut a = engine_a();
+            for i in 0..DEFAULT_JITTER_TARGET as i16 + 2 {
+                b.on_wire(&a.on_capture(&ramp(start + i)).unwrap()).unwrap();
+            }
+            let heard = (0..DEFAULT_JITTER_TARGET + 2).any(|_| {
+                b.on_playout(&mut out).unwrap();
+                out == ramp(start)
+            });
+            assert!(heard, "sender starting at {start}");
+            // The sender is away for a while.
+            for _ in 0..20 {
+                b.on_playout(&mut out).unwrap();
+            }
+        }
+    }
+
     #[test]
     fn round_trip_in_order() {
         let mut a = engine_a();

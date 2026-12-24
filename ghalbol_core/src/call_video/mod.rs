@@ -611,6 +611,26 @@ mod tests {
     }
 
     #[test]
+    fn restarted_video_continues_the_counter() {
+        let picture = EncodedVideoFrame { keyframe: true, data: vec![7; 5_000] };
+        let start = |local_is_a| VideoEngine::with_params(&key(), local_is_a, 1024, 8, 16);
+        let mut seen = std::collections::HashSet::new();
+        let mut note = |wire: &[u8]| assert!(seen.insert(wire[..9].to_vec()));
+        for _ in 0..5 {
+            let (mut a, mut b) = (start(true), start(false));
+            for _ in 0..10 {
+                // Pictures and acknowledgements share one counter, on both sides.
+                let (from_a, from_b) =
+                    (a.seal_frame(&picture, 0).unwrap(), b.seal_frame(&picture, 0).unwrap());
+                from_a.iter().for_each(|w| b.on_wire(w).unwrap());
+                from_b.iter().for_each(|w| a.on_wire(w).unwrap());
+                let acks = [a.take_ack().unwrap(), b.take_ack().unwrap()];
+                from_a.iter().chain(&from_b).chain(&acks).for_each(|w| note(w));
+            }
+        }
+    }
+
+    #[test]
     fn i420_convert_rejects_pathological_dimensions() {
         let down = i420_downscale_max_edge(
             &RawVideoFrame {

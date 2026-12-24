@@ -36,10 +36,15 @@ pub fn first_counter() -> u64 {
     let now_ms = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_or(0, |d| d.as_millis() as u64);
-    // Also ahead of every earlier sender if the clock was set back.
     let mut last = LAST.lock().unwrap_or_else(PoisonError::into_inner);
-    *last = (now_ms << 22).max(*last + (1 << 32));
+    *last = counter_after(*last, now_ms);
     *last
+}
+
+/// Always ahead of every earlier sender, also if the clock stands still or was set back. A clock
+/// far in the future still leaves half of the range.
+fn counter_after(last: u64, now_ms: u64) -> u64 {
+    ((now_ms << 22) & (u64::MAX >> 1)).max(last + (1 << 32))
 }
 
 /// The key of one call's sound or picture. The media engines start when we dial, but the peer's part
@@ -197,6 +202,19 @@ mod tests {
         // Years of packets fit between two senders, and between a sender and the end.
         assert!(b >= a + (1 << 32));
         assert!(b < u64::MAX / 2);
+    }
+
+    #[test]
+    fn counters_rise_whatever_the_clock_does() {
+        const NOW: u64 = 1_800_000_000_000;
+        let clocks = [NOW, NOW, NOW, NOW + 1, NOW - 86_400_000, 0, u64::MAX >> 22, u64::MAX, NOW];
+        let mut last = 0;
+        for now_ms in clocks {
+            let next = counter_after(last, now_ms);
+            assert!(next >= last + (1 << 32), "clock {now_ms}");
+            last = next;
+        }
+        assert!(last < u64::MAX - (1 << 62));
     }
 
     #[test]

@@ -1120,6 +1120,14 @@ mod tests {
         assert_ne!(probe_key(&base, "a", "b"), base);
     }
 
+    #[test]
+    fn every_attempt_has_its_own_probe_key() {
+        let base = [7u8; 32];
+        let own = || fingerprint(&make_cert().unwrap().0);
+        // Even with the same attempt number and the same offer from the other side.
+        assert_ne!(probe_key(&base, &own(), "peer"), probe_key(&base, &own(), "peer"));
+    }
+
     /// One side learns the other's address only from its probes, as behind a router that uses
     /// an unexpected port.
     #[tokio::test(flavor = "multi_thread")]
