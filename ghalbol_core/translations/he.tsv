@@ -97,6 +97,7 @@ hide	הסתר
 unlock_with_biometrics	פתיחה בזיהוי ביומטרי
 forgot_password	שכחתם את הסיסמה?
 delete_identity	מחיקת הזהות מהמכשיר הזה
+delete_identity_warning	הפעולה הזו מוחקת את הזהות שלכם מהמכשיר הזה. בלי המפתח הפרטי והאלגוריתם שלו לא ניתן יהיה לפתוח שוב לעולם את ההודעות ואנשי הקשר שלכם. שמרו קודם את המפתח ואת האלגוריתם.
 import_keystore_backup	ייבוא גיבוי של מאגר המפתחות
 import_backup_body	הדביקו את כל ה‑JSON של מאגר המפתחות (הקובץ שנשמר בשם ghalbol-keystore.json). השתמשו באותה סיסמת אפליקציה שאתם מזינים במסך הפתיחה.
 import	ייבא
@@ -386,6 +387,22 @@ msg_call_video	שיחת וידאו
 msg_call_missed_voice	שיחה קולית שלא נענתה
 msg_call_missed_video	שיחת וידאו שלא נענתה
 msg_call_cancelled	{kind} · בוטלה
+msg_call_no_answer	{kind} · אין מענה
+msg_call_declined	{kind} · נדחתה
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	היום
+day_yesterday	אתמול
+
+# ——— Options for a message ———
+reply	השב
+copy	העתק
+pin	הצמד
+unpin	בטל הצמדה
+delete_for_me	מחק אצלי
+delete_for_everyone	מחק אצל כולם
+msg_preview_deleted	ההודעה הזאת נמחקה
+saved_not_encrypted	העותק השמור אינו מוצפן.
 hide_address	הסתר את הכתובת שלי
 hide_address_warning	זה מכבה שיחות ישירות (p2p). השיחות עוברות דרך השרת שלנו ולכן עלולות להיות איטיות יותר. הן נשארות מוצפנות.

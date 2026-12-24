@@ -91,6 +91,7 @@ hide	Nascondi
 unlock_with_biometrics	Sblocca con biometria
 forgot_password	Password dimenticata?
 delete_identity	Elimina l'identità da questo dispositivo
+delete_identity_warning	Questo elimina la tua identità da questo dispositivo. Senza la chiave privata e il suo algoritmo, i tuoi messaggi e contatti non potranno mai più essere aperti. Salva prima la chiave e l'algoritmo.
 import_keystore_backup	Importa backup dell'archivio chiavi
 import_backup_body	Incolla l'intero JSON dell'archivio chiavi (il file salvato come ghalbol-keystore.json). Usa la stessa password dell'app che inserisci nella schermata di sblocco.
 import	Importa
@@ -366,6 +367,20 @@ msg_call_video	Videochiamata
 msg_call_missed_voice	Chiamata vocale persa
 msg_call_missed_video	Videochiamata persa
 msg_call_cancelled	{kind} · annullata
+msg_call_no_answer	{kind} · nessuna risposta
+msg_call_declined	{kind} · rifiutata
 msg_call_duration	{kind} · {time}
+day_today	Oggi
+day_yesterday	Ieri
+
+# ——— Options for a message ———
+reply	Rispondi
+copy	Copia
+pin	Fissa
+unpin	Non fissare più
+delete_for_me	Elimina per me
+delete_for_everyone	Elimina per tutti
+msg_preview_deleted	Questo messaggio è stato eliminato
+saved_not_encrypted	La copia salvata non è crittografata.
 hide_address	Nascondi il mio indirizzo
 hide_address_warning	Questo disattiva le chiamate dirette (p2p). Le chiamate passano dal nostro server e possono essere più lente. Restano crittografate.

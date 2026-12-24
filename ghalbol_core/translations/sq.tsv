@@ -97,6 +97,7 @@ hide	Fshih
 unlock_with_biometrics	Zhblloko me biometrikë
 forgot_password	Ke harruar fjalëkalimin?
 delete_identity	Fshi identitetin në këtë pajisje
+delete_identity_warning	Kjo fshin identitetin tënd nga kjo pajisje. Pa çelësin privat dhe algoritmin e tij, mesazhet dhe kontaktet e tua nuk mund të hapen më kurrë. Ruaj më parë çelësin dhe algoritmin.
 import_keystore_backup	Importo kopjen rezervë të çelësave
 import_backup_body	Ngjit të gjithë JSON-in e depos së çelësave (skedari i ruajtur si ghalbol-keystore.json). Përdor të njëjtin fjalëkalim që shkruan në ekranin e zhbllokimit.
 import	Importo
@@ -386,6 +387,22 @@ msg_call_video	Thirrje video
 msg_call_missed_voice	Thirrje zanore e humbur
 msg_call_missed_video	Thirrje video e humbur
 msg_call_cancelled	{kind} · u anulua
+msg_call_no_answer	{kind} · pa përgjigje
+msg_call_declined	{kind} · u refuzua
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Sot
+day_yesterday	Dje
+
+# ——— Options for a message ———
+reply	Përgjigju
+copy	Kopjo
+pin	Fikso
+unpin	Hiq fiksimin
+delete_for_me	Fshi për mua
+delete_for_everyone	Fshi për të gjithë
+msg_preview_deleted	Ky mesazh u fshi
+saved_not_encrypted	Kopja e ruajtur nuk është e enkriptuar.
 hide_address	Fshih adresën time
 hide_address_warning	Kjo çaktivizon thirrjet e drejtpërdrejta (p2p). Thirrjet kalojnë përmes serverit tonë, prandaj mund të jenë më të ngadalta. Ato mbeten të enkriptuara.

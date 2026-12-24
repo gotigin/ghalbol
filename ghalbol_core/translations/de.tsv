@@ -91,6 +91,7 @@ hide	Ausblenden
 unlock_with_biometrics	Mit Biometrie entsperren
 forgot_password	Passwort vergessen?
 delete_identity	Identität auf diesem Gerät löschen
+delete_identity_warning	Damit wird Ihre Identität von diesem Gerät gelöscht. Ohne Ihren privaten Schlüssel und seinen Algorithmus lassen sich Ihre Nachrichten und Kontakte nie wieder öffnen. Sichern Sie zuerst Schlüssel und Algorithmus.
 import_keystore_backup	Sicherung des Schlüsselspeichers importieren
 import_backup_body	Fügen Sie das vollständige JSON des Schlüsselspeichers ein (die als ghalbol-keystore.json gespeicherte Datei). Verwenden Sie dasselbe App-Passwort wie beim Entsperren.
 import	Importieren
@@ -366,6 +367,20 @@ msg_call_video	Videoanruf
 msg_call_missed_voice	Verpasster Sprachanruf
 msg_call_missed_video	Verpasster Videoanruf
 msg_call_cancelled	{kind} · abgebrochen
+msg_call_no_answer	{kind} · keine Antwort
+msg_call_declined	{kind} · abgelehnt
 msg_call_duration	{kind} · {time}
+day_today	Heute
+day_yesterday	Gestern
+
+# ——— Options for a message ———
+reply	Antworten
+copy	Kopieren
+pin	Anheften
+unpin	Lösen
+delete_for_me	Für mich löschen
+delete_for_everyone	Für alle löschen
+msg_preview_deleted	Diese Nachricht wurde gelöscht
+saved_not_encrypted	Die gespeicherte Kopie ist nicht verschlüsselt.
 hide_address	Meine Adresse verbergen
 hide_address_warning	Das schaltet direkte Anrufe (p2p) aus. Anrufe laufen über unseren Server und können daher langsamer sein. Sie bleiben verschlüsselt.

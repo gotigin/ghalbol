@@ -91,6 +91,7 @@ hide	Cuddio
 unlock_with_biometrics	Datgloi â biometreg
 forgot_password	Wedi anghofio'ch cyfrinair?
 delete_identity	Dileu'r hunaniaeth ar y ddyfais hon
+delete_identity_warning	Mae hyn yn dileu eich hunaniaeth o'r ddyfais hon. Heb eich allwedd breifat a'i halgorithm, ni ellir byth agor eich negeseuon na'ch cysylltiadau eto. Cadwch yr allwedd a'r algorithm yn gyntaf.
 import_keystore_backup	Mewnforio copi wrth gefn o'r storfa allweddi
 import_backup_body	Gludwch JSON cyfan y storfa allweddi (y ffeil a gadwyd fel ghalbol-keystore.json). Defnyddiwch yr un cyfrinair ap ag a roddwch ar y sgrin datgloi.
 import	Mewnforio
@@ -366,6 +367,20 @@ msg_call_video	Galwad fideo
 msg_call_missed_voice	Galwad llais a gollwyd
 msg_call_missed_video	Galwad fideo a gollwyd
 msg_call_cancelled	{kind} · wedi'i chanslo
+msg_call_no_answer	{kind} · dim ateb
+msg_call_declined	{kind} · wedi'i gwrthod
 msg_call_duration	{kind} · {time}
+day_today	Heddiw
+day_yesterday	Ddoe
+
+# ——— Options for a message ———
+reply	Ateb
+copy	Copïo
+pin	Pinio
+unpin	Dadbinio
+delete_for_me	Dileu i mi
+delete_for_everyone	Dileu i bawb
+msg_preview_deleted	Cafodd y neges hon ei dileu
+saved_not_encrypted	Nid yw'r copi a gadwyd wedi'i amgryptio.
 hide_address	Cuddio fy nghyfeiriad
 hide_address_warning	Mae hyn yn diffodd galwadau uniongyrchol (p2p). Mae galwadau'n mynd trwy ein gweinydd, felly gallant fod yn arafach. Maent yn aros wedi'u hamgryptio.

@@ -97,6 +97,7 @@ hide	Gizlət
 unlock_with_biometrics	Biometrika ilə kilidi aç
 forgot_password	Parolu unutmusunuz?
 delete_identity	Bu cihazdakı şəxsiyyəti sil
+delete_identity_warning	Bu, şəxsiyyətinizi bu cihazdan silir. Şəxsi açarınız və onun alqoritmi olmadan mesajlarınız və kontaktlarınız bir daha heç vaxt açılmaz. Əvvəlcə açarı və alqoritmi saxlayın.
 import_keystore_backup	Açar anbarının ehtiyat nüsxəsini idxal et
 import_backup_body	Açar anbarının JSON mətnini tam yapışdırın (ghalbol-keystore.json kimi saxlanılan fayl). Kilid ekranında daxil etdiyiniz tətbiq parolundan istifadə edin.
 import	İdxal et
@@ -386,6 +387,22 @@ msg_call_video	Video zəng
 msg_call_missed_voice	Buraxılmış səsli zəng
 msg_call_missed_video	Buraxılmış video zəng
 msg_call_cancelled	{kind} · ləğv edildi
+msg_call_no_answer	{kind} · cavab yoxdur
+msg_call_declined	{kind} · imtina edildi
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Bu gün
+day_yesterday	Dünən
+
+# ——— Options for a message ———
+reply	Cavab ver
+copy	Kopyala
+pin	Sancaqla
+unpin	Sancağı götür
+delete_for_me	Məndən sil
+delete_for_everyone	Hamıdan sil
+msg_preview_deleted	Bu mesaj silinib
+saved_not_encrypted	Saxlanan nüsxə şifrələnməyib.
 hide_address	Ünvanımı gizlət
 hide_address_warning	Bu, birbaşa (p2p) zəngləri söndürür. Zənglər serverimizdən keçir, ona görə daha yavaş ola bilər. Onlar şifrəli qalır.

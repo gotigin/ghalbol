@@ -17,6 +17,8 @@ impl MatchEvent for App {
                 self.on_android_pick(cx, answer);
             }
         }
+        self.on_photo_actions(cx, actions);
+        self.on_message_actions(cx, actions);
         self.sync_algorithm(cx);
         if let Some(text) = self.ui.text_input(cx, ids!(password_input)).changed(actions) {
             self.password = text;
@@ -38,7 +40,11 @@ impl MatchEvent for App {
             {
                 self.password = text;
             }
-            self.submit_unlock(cx);
+            if self.confirm_delete {
+                self.show_key_before_delete(cx);
+            } else {
+                self.submit_unlock(cx);
+            }
         }
         if self.ui.button(cx, ids!(biometric_button)).clicked(actions) {
             self.submit_biometric_unlock(cx);
@@ -78,16 +84,16 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(mode_button)).clicked(actions) {
             if host::keystore_exists(&self.namespace) {
-                self.use_key = !self.use_key;
-                self.clear_unlock_fields(cx);
-                self.show_identity_status(cx, "");
-                if let Some(algorithm) = host::stored_algorithm(&self.namespace) {
-                    self.algorithm = algorithm;
+                if self.use_key || self.confirm_delete {
+                    self.close_unlock_question(cx);
+                } else {
+                    self.use_key = true;
+                    self.reset_unlock_screen(cx);
                 }
             } else {
                 self.create_new = !self.create_new;
+                self.push_identity_copy(cx);
             }
-            self.push_identity_copy(cx);
         }
         if self.ui.button(cx, ids!(algo_secp)).clicked(actions) {
             self.algorithm = "secp256k1".into();
@@ -101,15 +107,22 @@ impl MatchEvent for App {
             self.algorithm = "ecdsa-p256".into();
             self.mark_algorithm(cx);
         }
-        if self.ui.button(cx, ids!(delete_button)).clicked(actions) {
+        let delete = self.ui.button(cx, ids!(delete_button)).clicked(actions);
+        if delete && !self.confirm_delete {
+            // The first tap only asks; the same button on that question deletes.
+            self.confirm_delete = true;
+            self.reset_unlock_screen(cx);
+        } else if delete {
             self.pull_password(cx);
             let _ = host::end_call();
             self.refresh_call_line(cx);
             match host::delete_identity(&self.namespace, &self.password) {
                 Ok(()) => {
                     self.session = None;
+                    self.ui_locked = false;
                     self.call_open = false;
-                    self.password.clear();
+                    self.clear_unlock_fields(cx);
+                    self.confirm_delete = false;
                     self.create_new = true;
                     script_eval!(cx, {
                         mod.state.screen = "identity"
@@ -472,6 +485,7 @@ impl MatchEvent for App {
             self.submit_send(cx);
         }
         self.sync_open_chat(cx);
+        self.sync_message_option(cx);
         self.sync_play(cx);
         self.sync_language(cx);
     }

@@ -91,6 +91,7 @@ hide	Slėpti
 unlock_with_biometrics	Atrakinti biometrija
 forgot_password	Pamiršote slaptažodį?
 delete_identity	Ištrinti tapatybę iš šio įrenginio
+delete_identity_warning	Tai ištrina jūsų tapatybę iš šio įrenginio. Be privačiojo rakto ir jo algoritmo jūsų žinučių ir kontaktų daugiau niekada nebus galima atidaryti. Pirmiausia išsaugokite raktą ir algoritmą.
 import_keystore_backup	Importuoti raktų saugyklos atsarginę kopiją
 import_backup_body	Įklijuokite visą raktų saugyklos JSON (failą, išsaugotą kaip ghalbol-keystore.json). Naudokite tą patį programos slaptažodį, kurį įvedate atrakinimo ekrane.
 import	Importuoti
@@ -366,6 +367,20 @@ msg_call_video	Vaizdo skambutis
 msg_call_missed_voice	Praleistas balso skambutis
 msg_call_missed_video	Praleistas vaizdo skambutis
 msg_call_cancelled	{kind} · atšauktas
+msg_call_no_answer	{kind} · neatsakyta
+msg_call_declined	{kind} · atmestas
 msg_call_duration	{kind} · {time}
+day_today	Šiandien
+day_yesterday	Vakar
+
+# ——— Options for a message ———
+reply	Atsakyti
+copy	Kopijuoti
+pin	Prisegti
+unpin	Atsegti
+delete_for_me	Ištrinti man
+delete_for_everyone	Ištrinti visiems
+msg_preview_deleted	Ši žinutė ištrinta
+saved_not_encrypted	Išsaugota kopija nėra užšifruota.
 hide_address	Slėpti mano adresą
 hide_address_warning	Tai išjungia tiesioginius (p2p) skambučius. Skambučiai eina per mūsų serverį, todėl gali būti lėtesni. Jie lieka užšifruoti.

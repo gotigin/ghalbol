@@ -97,6 +97,7 @@ hide	ደብቅ
 unlock_with_biometrics	በባዮሜትሪክ ክፈት
 forgot_password	የይለፍ ቃል ረሱ?
 delete_identity	በዚህ መሣሪያ ላይ ያለውን ማንነት ሰርዝ
+delete_identity_warning	ይህ ማንነትዎን ከዚህ መሣሪያ ይሰርዛል። ያለ የግል ቁልፍዎና ስልተ ቀመሩ መልእክቶችዎና እውቂያዎችዎ ዳግም ሊከፈቱ አይችሉም። መጀመሪያ ቁልፉንና ስልተ ቀመሩን ያስቀምጡ።
 import_keystore_backup	የቁልፍ ማከማቻ ምትኬ አስገባ
 import_backup_body	ሙሉውን የቁልፍ ማከማቻ JSON ይለጥፉ (ghalbol-keystore.json ተብሎ የተቀመጠው ፋይል)። በመክፈቻ ገጹ ላይ የሚያስገቡትን ተመሳሳይ የመተግበሪያ የይለፍ ቃል ይጠቀሙ።
 import	አስገባ
@@ -386,6 +387,22 @@ msg_call_video	የቪዲዮ ጥሪ
 msg_call_missed_voice	ያመለጠ የድምፅ ጥሪ
 msg_call_missed_video	ያመለጠ የቪዲዮ ጥሪ
 msg_call_cancelled	{kind} · ተሰርዟል
+msg_call_no_answer	{kind} · መልስ የለም
+msg_call_declined	{kind} · ውድቅ ተደርጓል
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	ዛሬ
+day_yesterday	ትናንት
+
+# ——— Options for a message ———
+reply	መልስ ስጥ
+copy	ቅዳ
+pin	ሰካ
+unpin	ንቀል
+delete_for_me	ለእኔ ሰርዝ
+delete_for_everyone	ለሁሉም ሰርዝ
+msg_preview_deleted	ይህ መልዕክት ተሰርዟል
+saved_not_encrypted	የተቀመጠው ቅጂ አልተመሰጠረም።
 hide_address	አድራሻዬን ደብቅ
 hide_address_warning	ይህ ቀጥታ (p2p) ጥሪዎችን ያጠፋል። ጥሪዎች በአገልጋያችን በኩል ያልፋሉ፣ ስለዚህ ሊዘገዩ ይችላሉ። እንደተመሰጠሩ ይቆያሉ።

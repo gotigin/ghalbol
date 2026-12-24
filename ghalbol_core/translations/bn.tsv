@@ -91,6 +91,7 @@ hide	লুকান
 unlock_with_biometrics	বায়োমেট্রিক দিয়ে আনলক
 forgot_password	পাসওয়ার্ড ভুলে গেছেন?
 delete_identity	এই ডিভাইস থেকে পরিচয় মুছুন
+delete_identity_warning	এতে এই ডিভাইস থেকে আপনার পরিচয় মুছে যাবে। আপনার প্রাইভেট কী ও তার অ্যালগরিদম ছাড়া বার্তা ও পরিচিতি আর কখনও খোলা যাবে না। আগে কী ও অ্যালগরিদম সংরক্ষণ করুন।
 import_keystore_backup	কী-স্টোর ব্যাকআপ ইমপোর্ট করুন
 import_backup_body	পুরো কী-স্টোর JSON পেস্ট করুন (যে ফাইলটি ghalbol-keystore.json নামে সেভ হয়েছিল)। আনলক স্ক্রিনে যে অ্যাপ পাসওয়ার্ড দেন, সেটিই দিন।
 import	ইমপোর্ট
@@ -366,6 +367,20 @@ msg_call_video	ভিডিও কল
 msg_call_missed_voice	মিসড ভয়েস কল
 msg_call_missed_video	মিসড ভিডিও কল
 msg_call_cancelled	{kind} · বাতিল
+msg_call_no_answer	{kind} · উত্তর নেই
+msg_call_declined	{kind} · প্রত্যাখ্যাত
 msg_call_duration	{kind} · {time}
+day_today	আজ
+day_yesterday	গতকাল
+
+# ——— Options for a message ———
+reply	উত্তর দিন
+copy	কপি করুন
+pin	পিন করুন
+unpin	আনপিন করুন
+delete_for_me	আমার জন্য মুছুন
+delete_for_everyone	সবার জন্য মুছুন
+msg_preview_deleted	এই মেসেজটি মুছে ফেলা হয়েছে
+saved_not_encrypted	সেভ করা কপিটি এনক্রিপ্ট করা নয়।
 hide_address	আমার ঠিকানা লুকান
 hide_address_warning	এটি সরাসরি (p2p) কল বন্ধ করে। কল আমাদের সার্ভারের মাধ্যমে যায়, তাই ধীর হতে পারে। সেগুলি এনক্রিপ্টেড থাকে।

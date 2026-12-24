@@ -97,6 +97,7 @@ hide	Elrejtés
 unlock_with_biometrics	Feloldás biometrikus azonosítással
 forgot_password	Elfelejtette a jelszavát?
 delete_identity	Identitás törlése erről az eszközről
+delete_identity_warning	Ez törli az identitását erről az eszközről. A privát kulcs és annak algoritmusa nélkül az üzenetei és névjegyei soha többé nem nyithatók meg. Előbb mentse el a kulcsot és az algoritmust.
 import_keystore_backup	Kulcstár-mentés importálása
 import_backup_body	Illessze be a teljes kulcstár-JSON-t (a ghalbol-keystore.json néven mentett fájlt). Ugyanazt az alkalmazásjelszót használja, amelyet a feloldóképernyőn ad meg.
 import	Importálás
@@ -386,6 +387,22 @@ msg_call_video	Videohívás
 msg_call_missed_voice	Nem fogadott hanghívás
 msg_call_missed_video	Nem fogadott videohívás
 msg_call_cancelled	{kind} · megszakítva
+msg_call_no_answer	{kind} · nincs válasz
+msg_call_declined	{kind} · elutasítva
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Ma
+day_yesterday	Tegnap
+
+# ——— Options for a message ———
+reply	Válasz
+copy	Másolás
+pin	Kitűzés
+unpin	Kitűzés megszüntetése
+delete_for_me	Törlés nálam
+delete_for_everyone	Törlés mindenkinél
+msg_preview_deleted	Ezt az üzenetet törölték
+saved_not_encrypted	A mentett másolat nincs titkosítva.
 hide_address	Címem elrejtése
 hide_address_warning	Ez kikapcsolja a közvetlen (p2p) hívásokat. A hívások a szerverünkön mennek át, ezért lassabbak lehetnek. Titkosítva maradnak.

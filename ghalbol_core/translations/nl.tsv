@@ -91,6 +91,7 @@ hide	Verbergen
 unlock_with_biometrics	Ontgrendelen met biometrie
 forgot_password	Wachtwoord vergeten?
 delete_identity	Identiteit op dit apparaat verwijderen
+delete_identity_warning	Hiermee wordt je identiteit van dit apparaat verwijderd. Zonder je privésleutel en het bijbehorende algoritme kunnen je berichten en contacten nooit meer worden geopend. Bewaar eerst de sleutel en het algoritme.
 import_keystore_backup	Back-up van sleutelopslag importeren
 import_backup_body	Plak de volledige JSON van de sleutelopslag (het bestand dat is opgeslagen als ghalbol-keystore.json). Gebruik hetzelfde app-wachtwoord als op het ontgrendelscherm.
 import	Importeren
@@ -366,6 +367,20 @@ msg_call_video	Video-oproep
 msg_call_missed_voice	Gemiste spraakoproep
 msg_call_missed_video	Gemiste video-oproep
 msg_call_cancelled	{kind} · geannuleerd
+msg_call_no_answer	{kind} · geen antwoord
+msg_call_declined	{kind} · geweigerd
 msg_call_duration	{kind} · {time}
+day_today	Vandaag
+day_yesterday	Gisteren
+
+# ——— Options for a message ———
+reply	Beantwoorden
+copy	Kopiëren
+pin	Vastzetten
+unpin	Losmaken
+delete_for_me	Voor mij verwijderen
+delete_for_everyone	Voor iedereen verwijderen
+msg_preview_deleted	Dit bericht is verwijderd
+saved_not_encrypted	De opgeslagen kopie is niet versleuteld.
 hide_address	Mijn adres verbergen
 hide_address_warning	Dit schakelt directe (p2p) oproepen uit. Oproepen lopen via onze server en kunnen daardoor trager zijn. Ze blijven versleuteld.

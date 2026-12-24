@@ -97,6 +97,7 @@ hide	隱藏
 unlock_with_biometrics	使用生物辨識解鎖
 forgot_password	忘記密碼？
 delete_identity	刪除此裝置上的身分
+delete_identity_warning	這會從此裝置刪除你的身分。沒有私鑰及其演算法，你的訊息和聯絡人將永遠無法再開啟。請先儲存私鑰和演算法。
 import_keystore_backup	匯入金鑰庫備份
 import_backup_body	貼上完整的金鑰庫 JSON（儲存為 ghalbol-keystore.json 的檔案）。請使用你在解鎖畫面輸入的同一個應用程式密碼。
 import	匯入
@@ -386,6 +387,22 @@ msg_call_video	視訊通話
 msg_call_missed_voice	未接語音通話
 msg_call_missed_video	未接視訊通話
 msg_call_cancelled	{kind} · 已取消
+msg_call_no_answer	{kind} · 無人接聽
+msg_call_declined	{kind} · 已拒絕
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	今天
+day_yesterday	昨天
+
+# ——— Options for a message ———
+reply	回覆
+copy	複製
+pin	置頂
+unpin	取消置頂
+delete_for_me	為我刪除
+delete_for_everyone	為所有人刪除
+msg_preview_deleted	此訊息已刪除
+saved_not_encrypted	已儲存的副本未加密。
 hide_address	隱藏我的地址
 hide_address_warning	這會關閉直接 (p2p) 通話。通話會經過我們的伺服器，因此可能較慢。通話仍保持加密。

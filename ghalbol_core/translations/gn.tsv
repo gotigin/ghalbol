@@ -97,6 +97,7 @@ hide	Mokañy
 unlock_with_biometrics	Pe'a biometría rupive
 forgot_password	Nderesarái ñe'ẽñemígui?
 delete_identity	Mboguete ñeikuaaukaha ko mba'e'okágui
+delete_identity_warning	Kóva omboguéta ne ñeikuaaukaha ko mba'e'okágui. Ndereguerekóiramo ne yave ñemi ha i'algoritmo, ne marandukuéra ha ne kontaktokuéra ndojepe'amo'ãvéima araka'eve. Eñongatu raẽ yave ha algoritmo.
 import_keystore_backup	Gueru yave ñongatuha ñongatujey
 import_backup_body	Emboja yave ñongatuha JSON tuichakue (marandurenda oñongatúva ghalbol-keystore.json hérape). Eipuru app ñe'ẽñemi rehaíva jepe'a mba'erechaukahápe.
 import	Gueru
@@ -386,6 +387,22 @@ msg_call_video	Ta'ãngamýi ñehenói
 msg_call_missed_voice	Ñe'ẽ ñehenói ojehupyty'ỹva
 msg_call_missed_video	Ta'ãngamýi ñehenói ojehupyty'ỹva
 msg_call_cancelled	{kind} · oñemboykéva
+msg_call_no_answer	{kind} · ndaipóri mbohovái
+msg_call_declined	{kind} · oñemboyke
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Ko ára
+day_yesterday	Kuehe
+
+# ——— Options for a message ———
+reply	Embohovái
+copy	Embohasa
+pin	Emopyta yvate
+unpin	Eipe'a yvategui
+delete_for_me	Embogue chéve g̃uarã
+delete_for_everyone	Embogue opavavépe g̃uarã
+msg_preview_deleted	Ko marandu oñembogue
+saved_not_encrypted	Pe kópia oñeñongatúva noñembokodigói.
 hide_address	Emoñemi che kundaharape
 hide_address_warning	Kóva ombogue umi ñehenói directo (p2p). Umi ñehenói ohasa ore servidor rupive, upévare ikatu imbegueve. Opyta ñemiguápe.

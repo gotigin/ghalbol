@@ -97,6 +97,7 @@ hide	Sakrij
 unlock_with_biometrics	Otključaj biometrijom
 forgot_password	Zaboravili ste lozinku?
 delete_identity	Izbriši identitet s ovog uređaja
+delete_identity_warning	Ovo briše vaš identitet s ovog uređaja. Bez privatnog ključa i njegova algoritma vaše se poruke i kontakti više nikad neće moći otvoriti. Prvo spremite ključ i algoritam.
 import_keystore_backup	Uvezi sigurnosnu kopiju spremišta ključeva
 import_backup_body	Zalijepite cijeli JSON spremišta ključeva (datoteka spremljena kao ghalbol-keystore.json). Koristite istu lozinku aplikacije koju unosite na zaslonu za otključavanje.
 import	Uvezi
@@ -386,6 +387,22 @@ msg_call_video	Videopoziv
 msg_call_missed_voice	Propušteni glasovni poziv
 msg_call_missed_video	Propušteni videopoziv
 msg_call_cancelled	{kind} · otkazan
+msg_call_no_answer	{kind} · bez odgovora
+msg_call_declined	{kind} · odbijen
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Danas
+day_yesterday	Jučer
+
+# ——— Options for a message ———
+reply	Odgovori
+copy	Kopiraj
+pin	Prikvači
+unpin	Otkvači
+delete_for_me	Izbriši za mene
+delete_for_everyone	Izbriši za sve
+msg_preview_deleted	Ova je poruka izbrisana
+saved_not_encrypted	Spremljena kopija nije šifrirana.
 hide_address	Sakrij moju adresu
 hide_address_warning	Ovo isključuje izravne (p2p) pozive. Pozivi idu preko našeg poslužitelja pa mogu biti sporiji. Ostaju šifrirani.

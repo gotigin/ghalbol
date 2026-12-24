@@ -21,7 +21,7 @@ use super::peer_session::{PeerSessionRegistry, start_session_io};
 use super::session::SessionState;
 use super::types::{GossipChatEvent, SessionPeer};
 use crate::coord::CoordHttpClient;
-use crate::coord_dial::{coord_dial_tcp_targets, parse_coord_authority};
+use crate::coord_dial::{coord_dial_tcp_targets, forget_answers, parse_coord_authority};
 use crate::p2p::native_log;
 
 /// Coord client for bridge HTTP: the live coord list (already policy-filtered), else the
@@ -72,6 +72,10 @@ const MAX_BRIDGE_CLIENT_FRAME_BYTES: usize = 8 * 1024 * 1024;
 /// Pathological `pending` arrays must not allocate unbounded BridgePendingItem rows.
 const MAX_BRIDGE_PENDING_ITEMS: usize = 64;
 
+/// Between the session and the WebSocket. Small: what is in it can neither be overtaken by voice
+/// nor be seen as waiting.
+const BRIDGE_PIPE_BYTES: usize = 4 * 1024;
+
 fn bridge_ws_config() -> WebSocketConfig {
     WebSocketConfig::default()
         .max_message_size(Some(MAX_BRIDGE_CLIENT_FRAME_BYTES))
@@ -87,6 +91,7 @@ async fn try_open_bridge_ws_dial(url: &str, dial: &str) -> Result<BridgeWs, Stri
     let stream = TcpStream::connect(dial)
         .await
         .map_err(|e| format!("tcp {dial}: {e}"))?;
+    super::peer_session::tune_for_calls(&stream);
     let cfg = Some(bridge_ws_config());
     let tls = url.trim().starts_with("wss://");
     if tls {
@@ -106,6 +111,11 @@ async fn open_bridge_ws_via_socks(url: &str, socks: std::net::SocketAddr) -> Res
     let ws = crate::reachability::open_wss_via_socks(url, socks, Some(bridge_ws_config()))
         .await
         .map_err(|e| format!("bridge wss via socks: {e}"))?;
+    if let MaybeTlsStream::Plain(tcp) = ws.get_ref() {
+        super::peer_session::tune_for_calls(tcp);
+    } else if let MaybeTlsStream::Rustls(tls) = ws.get_ref() {
+        super::peer_session::tune_for_calls(tls.get_ref().0);
+    }
     native_log::info("bridge", format!("wss connected via alternate SOCKS {socks}"));
     Ok(ws)
 }
@@ -127,7 +137,11 @@ async fn open_bridge_ws(url: &str) -> Result<BridgeWs, String> {
             .replacen("ws://", "http://", 1),
     )?;
     let mut last = "bridge: no dial candidates".to_string();
-    for dial in coord_dial_tcp_targets(&host, port) {
+    let name = host.clone();
+    let targets = tokio::task::spawn_blocking(move || coord_dial_tcp_targets(&name, port))
+        .await
+        .map_err(|e| format!("bridge addresses: {e}"))?;
+    for dial in targets {
         match tokio::time::timeout(WS_DIAL_ATTEMPT_TIMEOUT, try_open_bridge_ws_dial(url, &dial)).await
         {
             Ok(Ok(ws)) => {
@@ -137,9 +151,11 @@ async fn open_bridge_ws(url: &str) -> Result<BridgeWs, String> {
             }
             Ok(Err(e)) => {
                 last = e;
+                forget_answers();
                 native_log::debug("bridge", format!("wss dial miss dial={dial}: {last}"));
             }
             Err(_) => {
+                forget_answers();
                 last = format!(
                     "dial={dial}: timed out after {}s",
                     WS_DIAL_ATTEMPT_TIMEOUT.as_secs()
@@ -206,7 +222,7 @@ pub async fn connect_bridge_session(
         })?;
     let (mut ws_write, mut ws_read) = ws.split();
 
-    let (noise_io, bridge_io) = tokio::io::duplex(2 * 1024 * 1024);
+    let (noise_io, bridge_io) = tokio::io::duplex(BRIDGE_PIPE_BYTES);
     let (mut bridge_read, mut bridge_write) = tokio::io::split(bridge_io);
 
     let relay_ws_in = tokio::spawn(async move {

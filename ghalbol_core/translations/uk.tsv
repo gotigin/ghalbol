@@ -91,6 +91,7 @@ hide	Сховати
 unlock_with_biometrics	Розблокувати за біометрією
 forgot_password	Забули пароль?
 delete_identity	Видалити профіль із цього пристрою
+delete_identity_warning	Це видалить ваш профіль із цього пристрою. Без закритого ключа та його алгоритму ваші повідомлення й контакти більше ніколи не вдасться відкрити. Спочатку збережіть ключ і алгоритм.
 import_keystore_backup	Імпорт резервної копії ключів
 import_backup_body	Вставте весь JSON сховища ключів (файл, збережений як ghalbol-keystore.json). Використовуйте той самий пароль застосунку, що й на екрані розблокування.
 import	Імпортувати
@@ -366,6 +367,20 @@ msg_call_video	Відеодзвінок
 msg_call_missed_voice	Пропущений голосовий дзвінок
 msg_call_missed_video	Пропущений відеодзвінок
 msg_call_cancelled	{kind} · скасовано
+msg_call_no_answer	{kind} · без відповіді
+msg_call_declined	{kind} · відхилено
 msg_call_duration	{kind} · {time}
+day_today	Сьогодні
+day_yesterday	Вчора
+
+# ——— Options for a message ———
+reply	Відповісти
+copy	Копіювати
+pin	Закріпити
+unpin	Відкріпити
+delete_for_me	Видалити в мене
+delete_for_everyone	Видалити в усіх
+msg_preview_deleted	Це повідомлення видалено
+saved_not_encrypted	Збережена копія не зашифрована.
 hide_address	Приховати мою адресу
 hide_address_warning	Це вимикає прямі (p2p) дзвінки. Дзвінки йдуть через наш сервер, тому можуть бути повільнішими. Вони залишаються зашифрованими.

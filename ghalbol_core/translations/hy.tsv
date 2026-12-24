@@ -97,6 +97,7 @@ hide	Թաքցնել
 unlock_with_biometrics	Ապակողպել կենսաչափությամբ
 forgot_password	Մոռացե՞լ եք գաղտնաբառը
 delete_identity	Ջնջել ինքնությունն այս սարքից
+delete_identity_warning	Սա ջնջում է ձեր ինքնությունն այս սարքից։ Առանց գաղտնի բանալու և դրա ալգորիթմի ձեր հաղորդագրություններն ու կոնտակտներն այլևս երբեք հնարավոր չի լինի բացել։ Նախ պահեք բանալին և ալգորիթմը։
 import_keystore_backup	Ներմուծել բանալիների պահոցի պահուստային պատճենը
 import_backup_body	Տեղադրեք բանալիների պահոցի ամբողջական JSON-ը (ghalbol-keystore.json անունով պահված ֆայլը)։ Օգտագործեք նույն հավելվածի գաղտնաբառը, որը մուտքագրում եք ապակողպման էկրանին։
 import	Ներմուծել
@@ -386,6 +387,22 @@ msg_call_video	Տեսազանգ
 msg_call_missed_voice	Բաց թողնված ձայնային զանգ
 msg_call_missed_video	Բաց թողնված տեսազանգ
 msg_call_cancelled	{kind} · չեղարկված
+msg_call_no_answer	{kind} · անպատասխան
+msg_call_declined	{kind} · մերժված
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Այսօր
+day_yesterday	Երեկ
+
+# ——— Options for a message ———
+reply	Պատասխանել
+copy	Պատճենել
+pin	Ամրացնել
+unpin	Ապամրացնել
+delete_for_me	Ջնջել ինձ մոտ
+delete_for_everyone	Ջնջել բոլորի մոտ
+msg_preview_deleted	Այս հաղորդագրությունը ջնջվել է
+saved_not_encrypted	Պահված պատճենը գաղտնագրված չէ։
 hide_address	Թաքցնել իմ հասցեն
 hide_address_warning	Սա անջատում է ուղիղ (p2p) զանգերը։ Զանգերն անցնում են մեր սերվերով, ուստի կարող են ավելի դանդաղ լինել։ Դրանք մնում են գաղտնագրված։

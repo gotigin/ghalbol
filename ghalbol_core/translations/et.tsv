@@ -91,6 +91,7 @@ hide	Peida
 unlock_with_biometrics	Ava biomeetriaga
 forgot_password	Unustasid parooli?
 delete_identity	Kustuta identiteet sellest seadmest
+delete_identity_warning	See kustutab sinu identiteedi sellest seadmest. Ilma privaatvõtme ja selle algoritmita ei saa sinu sõnumeid ega kontakte enam kunagi avada. Salvesta enne võti ja algoritm.
 import_keystore_backup	Impordi võtmehoidla varukoopia
 import_backup_body	Kleebi kogu võtmehoidla JSON (fail, mis salvestati nimega ghalbol-keystore.json). Kasuta sama rakenduse parooli, mille sisestad lukustuskuval.
 import	Impordi
@@ -366,6 +367,20 @@ msg_call_video	Videokõne
 msg_call_missed_voice	Vastamata häälkõne
 msg_call_missed_video	Vastamata videokõne
 msg_call_cancelled	{kind} · tühistatud
+msg_call_no_answer	{kind} · ei vastatud
+msg_call_declined	{kind} · keelduti
 msg_call_duration	{kind} · {time}
+day_today	Täna
+day_yesterday	Eile
+
+# ——— Options for a message ———
+reply	Vasta
+copy	Kopeeri
+pin	Kinnita
+unpin	Vabasta
+delete_for_me	Kustuta minu jaoks
+delete_for_everyone	Kustuta kõigi jaoks
+msg_preview_deleted	See sõnum kustutati
+saved_not_encrypted	Salvestatud koopia ei ole krüptitud.
 hide_address	Peida minu aadress
 hide_address_warning	See lülitab otsekõned (p2p) välja. Kõned lähevad läbi meie serveri ja võivad seetõttu olla aeglasemad. Need jäävad krüpteerituks.

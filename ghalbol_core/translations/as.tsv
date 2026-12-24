@@ -91,6 +91,7 @@ hide	লুকুৱাওক
 unlock_with_biometrics	বায়'মেট্ৰিকেৰে আনলক
 forgot_password	পাছৱৰ্ড পাহৰিলে?
 delete_identity	এই ডিভাইচৰ পৰা পৰিচয় মচক
+delete_identity_warning	ইয়াৰ ফলত এই ডিভাইচৰ পৰা আপোনাৰ পৰিচয় মচ খাব। আপোনাৰ প্ৰাইভেট কী আৰু ইয়াৰ এলগৰিদম নহ'লে বাৰ্তা আৰু যোগাযোগবোৰ আৰু কেতিয়াও খুলিব নোৱাৰি। প্ৰথমে কী আৰু এলগৰিদম সাঁচি থওক।
 import_keystore_backup	কী-ষ্ট'ৰ বেকআপ ইমপ'ৰ্ট কৰক
 import_backup_body	সম্পূৰ্ণ কী-ষ্ট'ৰ JSON পেষ্ট কৰক (ghalbol-keystore.json নামেৰে সংৰক্ষণ কৰা ফাইলটো)। আনলক স্ক্ৰীণত দিয়া এপ পাছৱৰ্ডটোৱেই দিয়ক।
 import	ইমপ'ৰ্ট
@@ -366,6 +367,20 @@ msg_call_video	ভিডিঅ' কল
 msg_call_missed_voice	মিছড ভইচ কল
 msg_call_missed_video	মিছড ভিডিঅ' কল
 msg_call_cancelled	{kind} · বাতিল
+msg_call_no_answer	{kind} · উত্তৰ নাই
+msg_call_declined	{kind} · নাকচ কৰা হ'ল
 msg_call_duration	{kind} · {time}
+day_today	আজি
+day_yesterday	কালি
+
+# ——— Options for a message ———
+reply	উত্তৰ দিয়ক
+copy	কপি কৰক
+pin	পিন কৰক
+unpin	আনপিন কৰক
+delete_for_me	মোৰ বাবে মচক
+delete_for_everyone	সকলোৰে বাবে মচক
+msg_preview_deleted	এই বাৰ্তাটো মচা হৈছে
+saved_not_encrypted	সংৰক্ষিত কপিটো এনক্ৰিপ্ট কৰা নহয়।
 hide_address	মোৰ ঠিকনা লুকুৱাওক
 hide_address_warning	ইয়ে পোনপটীয়া (p2p) কল বন্ধ কৰে। কলবোৰ আমাৰ চাৰ্ভাৰৰ মাজেৰে যায়, সেয়ে লেহেমীয়া হ'ব পাৰে। সেইবোৰ এনক্ৰিপ্টেড হৈয়ে থাকে।

@@ -97,6 +97,7 @@ hide	Mesokjabo
 unlock_with_biometrics	Jakskil ba mikkang-chi tala ka·bo
 forgot_password	Password-ko gualma?
 delete_identity	Ia device-oni identity-ko galbo
+delete_identity_warning	Ia nang·ni identity-ko ia device-oni galgen. Nang·ni an·tangni chabi aro uni algorithm gri, nang·ni message aro contactrang-ko dakgipin khuliba man·jawa. Skang chabi aro algorithm-ko rakkibo.
 import_keystore_backup	Keystore backup ra·bao
 import_backup_body	Keystore JSON-ko bilakgipa paste ka·bo (ghalbol-keystore.json bimungchi ra·kinggipa file). Tala ka·ani screen-o seokgipa app password-ko ba·ra·bo.
 import	Ra·bao
@@ -386,6 +387,22 @@ msg_call_video	Video-chi call
 msg_call_missed_voice	Ra·jagipa ku·rang call
 msg_call_missed_video	Ra·jagipa video-chi call
 msg_call_cancelled	{kind} · bon·aha
+msg_call_no_answer	{kind} · aganchakani dongja
+msg_call_declined	{kind} · ra·jajok
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Da·alo
+day_yesterday	Mejalo
+
+# ——— Options for a message ———
+reply	Aganchakbo
+copy	Copy ka·bo
+pin	Pin ka·bo
+unpin	Pin-ko galbo
+delete_for_me	Angna galbo
+delete_for_everyone	Pilaknan galbo
+msg_preview_deleted	Ia katta-ko galaha
+saved_not_encrypted	Rakkigipa copy encrypt ka·gipa ong·ja.
 hide_address	Ang·ni address-ko donnubo
 hide_address_warning	Ia direct (p2p) callrang-ko chipa. Callrang ching·ni server-chi re·anga, uni gimin ka·sinbata ong·na man·gen. Uarang encrypt ka·gipa-n dongenga.

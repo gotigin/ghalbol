@@ -91,6 +91,7 @@ hide	Sembunyi
 unlock_with_biometrics	Buka kunci dengan biometrik
 forgot_password	Lupa kata laluan?
 delete_identity	Padam identiti pada peranti ini
+delete_identity_warning	Ini memadam identiti anda daripada peranti ini. Tanpa kunci peribadi dan algoritmanya, mesej dan kenalan anda tidak akan dapat dibuka lagi buat selama-lamanya. Simpan kunci dan algoritmanya dahulu.
 import_keystore_backup	Import sandaran keystore
 import_backup_body	Tampal keseluruhan JSON keystore (fail yang disimpan sebagai ghalbol-keystore.json). Gunakan kata laluan apl yang sama seperti yang anda masukkan pada skrin buka kunci.
 import	Import
@@ -366,6 +367,20 @@ msg_call_video	Panggilan video
 msg_call_missed_voice	Panggilan suara terlepas
 msg_call_missed_video	Panggilan video terlepas
 msg_call_cancelled	{kind} · dibatalkan
+msg_call_no_answer	{kind} · tiada jawapan
+msg_call_declined	{kind} · ditolak
 msg_call_duration	{kind} · {time}
+day_today	Hari ini
+day_yesterday	Semalam
+
+# ——— Options for a message ———
+reply	Balas
+copy	Salin
+pin	Semat
+unpin	Nyahsemat
+delete_for_me	Padam untuk saya
+delete_for_everyone	Padam untuk semua
+msg_preview_deleted	Mesej ini telah dipadamkan
+saved_not_encrypted	Salinan yang disimpan tidak disulitkan.
 hide_address	Sembunyikan alamat saya
 hide_address_warning	Ini mematikan panggilan terus (p2p). Panggilan melalui pelayan kami, jadi mungkin lebih perlahan. Panggilan kekal disulitkan.

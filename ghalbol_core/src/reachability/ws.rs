@@ -8,7 +8,7 @@ use tokio_tungstenite::{
     client_async_tls_with_config, client_async_with_config, MaybeTlsStream, WebSocketStream,
 };
 
-use crate::coord_dial::parse_coord_authority;
+use crate::coord_dial::{forget_answers, parse_coord_authority, server_addrs};
 
 pub async fn open_wss_direct(
     url: &str,
@@ -23,9 +23,13 @@ pub async fn open_wss_direct(
     let req = url
         .into_client_request()
         .map_err(|e| format!("ws request: {e}"))?;
-    let stream = TcpStream::connect(&dial)
+    let addrs = tokio::task::spawn_blocking(move || server_addrs(&host, port))
         .await
         .map_err(|e| format!("tcp {dial}: {e}"))?;
+    let stream = TcpStream::connect(&addrs[..]).await.map_err(|e| {
+        forget_answers();
+        format!("tcp {dial}: {e}")
+    })?;
     let tls = url.trim().starts_with("wss://");
     if tls {
         let (ws, _) = client_async_tls_with_config(req, stream, cfg, None)

@@ -91,6 +91,7 @@ hide	Ascunde
 unlock_with_biometrics	Deblochează biometric
 forgot_password	Ai uitat parola?
 delete_identity	Șterge identitatea de pe acest dispozitiv
+delete_identity_warning	Aceasta șterge identitatea ta de pe acest dispozitiv. Fără cheia privată și algoritmul ei, mesajele și contactele tale nu vor mai putea fi deschise niciodată. Salvează mai întâi cheia și algoritmul.
 import_keystore_backup	Importă copia depozitului de chei
 import_backup_body	Lipește întregul JSON al depozitului de chei (fișierul salvat ca ghalbol-keystore.json). Folosește aceeași parolă a aplicației pe care o introduci la deblocare.
 import	Importă
@@ -366,6 +367,20 @@ msg_call_video	Apel video
 msg_call_missed_voice	Apel vocal ratat
 msg_call_missed_video	Apel video ratat
 msg_call_cancelled	{kind} · anulat
+msg_call_no_answer	{kind} · fără răspuns
+msg_call_declined	{kind} · respins
 msg_call_duration	{kind} · {time}
+day_today	Astăzi
+day_yesterday	Ieri
+
+# ——— Options for a message ———
+reply	Răspunde
+copy	Copiază
+pin	Fixează
+unpin	Anulează fixarea
+delete_for_me	Șterge pentru mine
+delete_for_everyone	Șterge pentru toți
+msg_preview_deleted	Acest mesaj a fost șters
+saved_not_encrypted	Copia salvată nu este criptată.
 hide_address	Ascunde adresa mea
 hide_address_warning	Aceasta dezactivează apelurile directe (p2p). Apelurile trec prin serverul nostru, deci pot fi mai lente. Rămân criptate.

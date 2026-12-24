@@ -91,6 +91,7 @@ hide	गोपयतु
 unlock_with_biometrics	बायोमेट्रिक-द्वारा अनलॉक करोतु
 forgot_password	गुप्तशब्दः विस्मृतः किम्?
 delete_identity	अस्मात् उपकरणात् परिचयं विलोपयतु
+delete_identity_warning	एतेन भवतः परिचयः अस्मात् उपकरणात् विलुप्यते। निजी-कुञ्चिकां तस्याः गणनविधिं च विना भवतः सन्देशाः सम्पर्काः च पुनः कदापि उद्घाटयितुं न शक्यन्ते। प्रथमं कुञ्चिकां गणनविधिं च रक्षतु।
 import_keystore_backup	कुञ्चिकाकोशस्य बैकअप आयातयतु
 import_backup_body	सम्पूर्णं कुञ्चिकाकोश-JSON स्थापयतु (ghalbol-keystore.json इति नाम्ना रक्षिता सञ्चिका)। अनलॉक-पटले यं अनुप्रयोग-गुप्तशब्दं लिखति, तम् एव उपयुङ्क्ताम्।
 import	आयातयतु
@@ -366,6 +367,20 @@ msg_call_video	चलचित्र-आह्वानम्
 msg_call_missed_voice	अप्राप्तं ध्वनि-आह्वानम्
 msg_call_missed_video	अप्राप्तं चलचित्र-आह्वानम्
 msg_call_cancelled	{kind} · निरस्तम्
+msg_call_no_answer	{kind} · उत्तरं नास्ति
+msg_call_declined	{kind} · अस्वीकृतम्
 msg_call_duration	{kind} · {time}
+day_today	अद्य
+day_yesterday	ह्यः
+
+# ——— Options for a message ———
+reply	उत्तरं ददातु
+copy	प्रतिलिखतु
+pin	बध्नातु
+unpin	बन्धनम् अपनयतु
+delete_for_me	मम कृते विलोपयतु
+delete_for_everyone	सर्वेषां कृते विलोपयतु
+msg_preview_deleted	अयं सन्देशः विलोपितः
+saved_not_encrypted	रक्षिता प्रतिः गूढलेखिता नास्ति।
 hide_address	मम सङ्केतं गोपयतु
 hide_address_warning	एतेन साक्षात् (p2p) आह्वानानि निष्क्रियाणि भवन्ति। आह्वानानि अस्माकं सर्वर-द्वारा गच्छन्ति, अतः मन्दतराणि भवितुम् अर्हन्ति। तानि गूढीकृतानि एव तिष्ठन्ति।

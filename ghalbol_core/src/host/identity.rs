@@ -101,6 +101,13 @@ fn unlock_rate_mx() -> &'static Mutex<HashMap<String, UnlockWindow>> {
     M.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
+/// The password or key was right: earlier wrong tries no longer count.
+fn forget_unlock_attempts(app_namespace: &str) {
+    if let Ok(mut g) = unlock_rate_mx().lock() {
+        g.remove(app_namespace.trim());
+    }
+}
+
 fn allow_unlock_attempt(app_namespace: &str) -> Result<(), String> {
     let key = app_namespace.trim().to_string();
     if key.is_empty() {
@@ -369,8 +376,10 @@ pub fn unlocked_algorithm() -> Option<String> {
 
 pub fn reveal_secret(app_namespace: &str, password: &str) -> Result<String, String> {
     require_app_password(password)?;
+    allow_unlock_attempt(app_namespace)?;
     let (hex, algo) = crate::reveal_secret_key_hex_v1(&cfg(app_namespace), password)
         .map_err(|e| e.to_string())?;
+    forget_unlock_attempts(app_namespace);
     Ok(format!(
         "Anyone with this key can control this identity.\n\nAlgorithm: {}\n\n{hex}",
         algo.wire_id()
@@ -529,6 +538,7 @@ fn install_unlocked(
     app_namespace: &str,
     ident: crate::DecryptedIdentity,
 ) -> Result<UnlockedSession, String> {
+    forget_unlock_attempts(app_namespace);
     let public_key_hex = ident.public_key_hex();
     let identity_wire = ident.identity_wire();
     crate::session_runtime::install_unlocked_identity(ident).map_err(|e| e.to_string())?;

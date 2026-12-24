@@ -97,6 +97,7 @@ hide	Ɓoye
 unlock_with_biometrics	Buɗe da yatsa ko fuska
 forgot_password	Ka manta kalmar wucewa?
 delete_identity	Share shaida a wannan na'ura
+delete_identity_warning	Wannan zai share shaidarka daga wannan na'ura. Ba tare da maɓallin sirrinka da algoridim ɗinsa ba, ba za a sake iya buɗe saƙonninka da lambobin sadarwarka ba har abada. Ka fara adana maɓallin da algoridim ɗin.
 import_keystore_backup	Shigo da madadin ma'ajiyar maɓallai
 import_backup_body	Liƙa cikakken JSON na ma'ajiyar maɓallai (fayil ɗin da aka ajiye a matsayin ghalbol-keystore.json). Yi amfani da kalmar wucewar manhaja da kake shigarwa a allon buɗewa.
 import	Shigo da shi
@@ -386,6 +387,22 @@ msg_call_video	Kiran bidiyo
 msg_call_missed_voice	Kiran murya da aka rasa
 msg_call_missed_video	Kiran bidiyo da aka rasa
 msg_call_cancelled	{kind} · an soke
+msg_call_no_answer	{kind} · ba amsa
+msg_call_declined	{kind} · an ƙi
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Yau
+day_yesterday	Jiya
+
+# ——— Options for a message ———
+reply	Ba da amsa
+copy	Kwafi
+pin	Liƙa
+unpin	Cire liƙawa
+delete_for_me	Share mini
+delete_for_everyone	Share wa kowa
+msg_preview_deleted	An share wannan saƙon
+saved_not_encrypted	Kwafin da aka ajiye ba a ɓoye shi da sirri ba.
 hide_address	Ɓoye adireshina
 hide_address_warning	Wannan yana kashe kira kai tsaye (p2p). Kira na bi ta sabar mu, saboda haka zai iya yin jinkiri. Kiran yana nan a ɓoye.

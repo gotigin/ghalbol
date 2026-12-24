@@ -91,6 +91,7 @@ hide	Itago
 unlock_with_biometrics	I-unlock gamit ang biometrics
 forgot_password	Nakalimutan ang password?
 delete_identity	Burahin ang identity sa device na ito
+delete_identity_warning	Buburahin nito ang iyong identity sa device na ito. Kung wala ang iyong pribadong key at ang algoritmo nito, hindi na mabubuksan kailanman ang iyong mga mensahe at contact. I-save muna ang key at ang algoritmo.
 import_keystore_backup	Mag-import ng backup ng keystore
 import_backup_body	I-paste ang buong JSON ng keystore (ang file na na-save bilang ghalbol-keystore.json). Gamitin ang parehong password ng app na inilalagay mo sa screen ng pag-unlock.
 import	I-import
@@ -366,6 +367,20 @@ msg_call_video	Video call
 msg_call_missed_voice	Hindi nasagot na tawag
 msg_call_missed_video	Hindi nasagot na video call
 msg_call_cancelled	{kind} · kinansela
+msg_call_no_answer	{kind} · walang sagot
+msg_call_declined	{kind} · tinanggihan
 msg_call_duration	{kind} · {time}
+day_today	Ngayon
+day_yesterday	Kahapon
+
+# ——— Options for a message ———
+reply	Sumagot
+copy	Kopyahin
+pin	I-pin
+unpin	I-unpin
+delete_for_me	Burahin para sa akin
+delete_for_everyone	Burahin para sa lahat
+msg_preview_deleted	Binura ang mensaheng ito
+saved_not_encrypted	Hindi naka-encrypt ang na-save na kopya.
 hide_address	Itago ang address ko
 hide_address_warning	Pinapatay nito ang mga direktang (p2p) tawag. Dumadaan ang mga tawag sa server namin, kaya maaaring mas mabagal. Naka-encrypt pa rin ang mga ito.

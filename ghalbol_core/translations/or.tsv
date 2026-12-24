@@ -91,6 +91,7 @@ hide	ଲୁଚାନ୍ତୁ
 unlock_with_biometrics	ବାୟୋମେଟ୍ରିକ୍ ଦ୍ୱାରା ଅନଲକ୍
 forgot_password	ପାସୱାର୍ଡ ଭୁଲିଗଲେ?
 delete_identity	ଏହି ଡିଭାଇସରୁ ପରିଚୟ ଡିଲିଟ୍ କରନ୍ତୁ
+delete_identity_warning	ଏହା ଏହି ଡିଭାଇସରୁ ଆପଣଙ୍କ ପରିଚୟ ଡିଲିଟ୍ କରିବ। ପ୍ରାଇଭେଟ୍ କି ଏବଂ ତାହାର ଆଲଗୋରିଦମ୍ ବିନା ଆପଣଙ୍କ ମେସେଜ୍ ଓ ଯୋଗାଯୋଗ ଆଉ କେବେ ଖୋଲିହେବ ନାହିଁ। ପ୍ରଥମେ କି ଓ ଆଲଗୋରିଦମ୍ ସେଭ୍ କରନ୍ତୁ।
 import_keystore_backup	କି-ଷ୍ଟୋର ବ୍ୟାକଅପ୍ ଇମ୍ପୋର୍ଟ କରନ୍ତୁ
 import_backup_body	ସମ୍ପୂର୍ଣ୍ଣ କି-ଷ୍ଟୋର JSON ପେଷ୍ଟ କରନ୍ତୁ (ghalbol-keystore.json ନାମରେ ସେଭ ହୋଇଥିବା ଫାଇଲ୍)। ଅନଲକ୍ ସ୍କ୍ରିନରେ ଦେଉଥିବା ଆପ୍ ପାସୱାର୍ଡ ହିଁ ଦିଅନ୍ତୁ।
 import	ଇମ୍ପୋର୍ଟ
@@ -366,6 +367,20 @@ msg_call_video	ଭିଡିଓ କଲ୍
 msg_call_missed_voice	ମିସ୍‌ଡ ଭଏସ୍ କଲ୍
 msg_call_missed_video	ମିସ୍‌ଡ ଭିଡିଓ କଲ୍
 msg_call_cancelled	{kind} · ବାତିଲ୍
+msg_call_no_answer	{kind} · ଉତ୍ତର ନାହିଁ
+msg_call_declined	{kind} · ପ୍ରତ୍ୟାଖ୍ୟାତ
 msg_call_duration	{kind} · {time}
+day_today	ଆଜି
+day_yesterday	ଗତକାଲି
+
+# ——— Options for a message ———
+reply	ଉତ୍ତର ଦିଅନ୍ତୁ
+copy	କପି କରନ୍ତୁ
+pin	ପିନ୍ କରନ୍ତୁ
+unpin	ପିନ୍ ହଟାନ୍ତୁ
+delete_for_me	ମୋ ପାଇଁ ଡିଲିଟ୍ କରନ୍ତୁ
+delete_for_everyone	ସମସ୍ତଙ୍କ ପାଇଁ ଡିଲିଟ୍ କରନ୍ତୁ
+msg_preview_deleted	ଏହି ମେସେଜ୍ ଡିଲିଟ୍ କରାଯାଇଛି
+saved_not_encrypted	ସେଭ୍ ହୋଇଥିବା କପି ଏନକ୍ରିପ୍ଟ ହୋଇନାହିଁ।
 hide_address	ମୋ ଠିକଣା ଲୁଚାନ୍ତୁ
 hide_address_warning	ଏହା ସିଧାସଳଖ (p2p) କଲ୍ ବନ୍ଦ କରେ। କଲ୍ ଆମ ସର୍ଭର ଦେଇ ଯାଏ, ତେଣୁ ଧୀର ହୋଇପାରେ। ସେଗୁଡ଼ିକ ଏନକ୍ରିପ୍ଟେଡ୍ ରହେ।

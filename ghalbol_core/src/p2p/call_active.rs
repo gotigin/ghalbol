@@ -13,8 +13,8 @@ pub struct ActiveCallSnapshot {
     pub video_active: bool,
     pub camera_on: bool,
     pub remote_video_on: bool,
-    /// Wall-clock ms when this call first became active (voice or video).
-    pub started_at_ms: i64,
+    /// Either camera was on at some point in this call.
+    pub had_video: bool,
     /// Nothing has arrived from the peer for a moment.
     pub quiet: bool,
 }
@@ -25,13 +25,6 @@ pub fn set_quiet(call_id: &str, quiet: bool) {
             snap.quiet = quiet;
         }
     }
-}
-
-fn now_ms() -> i64 {
-    std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_millis() as i64)
-        .unwrap_or(0)
 }
 
 fn slot() -> &'static Mutex<Option<ActiveCallSnapshot>> {
@@ -79,15 +72,13 @@ pub fn on_voice_start(call_id: &str, peer_public_key_hex: &str) {
         video_active: false,
         camera_on: false,
         remote_video_on: false,
-        started_at_ms: now_ms(),
+        had_video: false,
         quiet: false,
     });
+    snap.had_video &= snap.call_id == call_id;
     snap.call_id = call_id.to_string();
     snap.peer_public_key_hex = peer_public_key_hex.to_string();
     snap.voice_active = true;
-    if snap.started_at_ms <= 0 {
-        snap.started_at_ms = now_ms();
-    }
     *g = Some(snap);
 }
 
@@ -118,16 +109,15 @@ pub fn on_video_start(call_id: &str, peer_public_key_hex: &str, camera_enabled: 
         video_active: false,
         camera_on: false,
         remote_video_on: false,
-        started_at_ms: now_ms(),
+        had_video: false,
         quiet: false,
     });
+    snap.had_video &= snap.call_id == call_id;
     snap.call_id = call_id.to_string();
     snap.peer_public_key_hex = peer_public_key_hex.to_string();
     snap.video_active = true;
     snap.camera_on = camera_enabled;
-    if snap.started_at_ms <= 0 {
-        snap.started_at_ms = now_ms();
-    }
+    snap.had_video |= camera_enabled;
     *g = Some(snap);
 }
 
@@ -158,6 +148,7 @@ pub fn set_camera_on(call_id: &str, on: bool) {
     };
     if snap.call_id == call_id {
         snap.camera_on = on;
+        snap.had_video |= on;
     }
 }
 
@@ -170,5 +161,33 @@ pub fn set_remote_video_on(call_id: &str, on: bool) {
     };
     if snap.call_id == call_id {
         snap.remote_video_on = on;
+        snap.had_video |= on;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_call_remembers_that_it_had_video() {
+        let had = || snapshot().map(|s| s.had_video);
+        clear();
+        on_voice_start("one", "peer");
+        assert_eq!(had(), Some(false));
+        // Only watching is not video yet; the other side's camera is.
+        on_video_start("one", "peer", false);
+        assert_eq!(had(), Some(false));
+        set_remote_video_on("one", true);
+        set_remote_video_on("one", false);
+        on_video_stop("one");
+        assert_eq!(had(), Some(true));
+        // The next call starts afresh.
+        on_voice_start("two", "peer");
+        assert_eq!(had(), Some(false));
+        set_camera_on("two", true);
+        set_camera_on("two", false);
+        assert_eq!(had(), Some(true));
+        clear();
     }
 }

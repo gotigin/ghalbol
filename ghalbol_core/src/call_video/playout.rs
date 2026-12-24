@@ -10,8 +10,9 @@ use std::sync::OnceLock;
 use std::time::Instant;
 
 const MAX_DELAY_MS: i64 = 250;
-/// Recent frames that decide the delay (~10 s).
+/// Recent frames that decide the delay.
 const WINDOW: usize = 300;
+const WINDOW_MS: i64 = 10_000;
 /// Share of frames that should be in time.
 const IN_TIME_PERCENT: usize = 95;
 const MAX_PENDING: usize = 256;
@@ -31,7 +32,8 @@ pub struct Playout {
     captured: BTreeMap<u32, i64>,
     newest_captured: Option<i64>,
     /// Arrival minus capture time. The clocks differ, so only differences mean anything.
-    transits: VecDeque<i64>,
+    /// With the arrival time.
+    transits: VecDeque<(i64, i64)>,
     /// Transit a frame may take and still be shown on time.
     allowed: i64,
 }
@@ -66,11 +68,14 @@ impl Playout {
         while self.captured.len() > MAX_PENDING {
             self.captured.pop_first();
         }
-        self.transits.push_back(self.ms(now) - captured);
-        if self.transits.len() > WINDOW {
+        let arrived = self.ms(now);
+        self.transits.push_back((arrived, arrived - captured));
+        while self.transits.len() > WINDOW
+            || self.transits.front().is_some_and(|(at, _)| arrived - at > WINDOW_MS)
+        {
             self.transits.pop_front();
         }
-        let mut sorted: Vec<i64> = self.transits.iter().copied().collect();
+        let mut sorted: Vec<i64> = self.transits.iter().map(|(_, transit)| *transit).collect();
         sorted.sort_unstable();
         let most = sorted[(sorted.len() - 1) * IN_TIME_PERCENT / 100];
         self.allowed = most.min(sorted[0] + MAX_DELAY_MS);
@@ -85,7 +90,7 @@ impl Playout {
 
     /// How much later than on the best path so far this frame is.
     pub fn lag_ms(&self, seq: u32, now: Instant) -> i64 {
-        match (self.captured.get(&seq), self.transits.iter().min()) {
+        match (self.captured.get(&seq), self.transits.iter().map(|(_, transit)| transit).min()) {
             (Some(captured), Some(best)) => self.ms(now) - captured - best,
             _ => 0,
         }
@@ -97,7 +102,7 @@ impl Playout {
 
     #[cfg(test)]
     fn delay_ms(&self) -> i64 {
-        self.allowed - self.transits.iter().min().copied().unwrap_or_default()
+        self.allowed - self.transits.iter().map(|(_, transit)| *transit).min().unwrap_or_default()
     }
 }
 

@@ -97,6 +97,7 @@ hide	Matón
 unlock_with_biometrics	Biometric ká unlock zuk
 forgot_password	Password mak-á?
 delete_identity	Áre device nun identity phyung
+delete_identity_warning	Áre ho sá identity áre device nun phyung. Ho sá go sá chabi sá algorithm mányin-ná, ho sá message sá contact-rem lóng-lá khulmá-khin. Chabi sá algorithm ótbú dop.
 import_keystore_backup	Keystore backup nyot-di
 import_backup_body	Keystore JSON gum paste zuk (ghalbol-keystore.json ming-ká zóm-á file). Unlock screen-ló brí-sá app password ót nyen.
 import	Nyot-di
@@ -386,6 +387,22 @@ msg_call_video	Video sá call
 msg_call_missed_voice	Thop mányó-sá aw call
 msg_call_missed_video	Thop mányó-sá video sá call
 msg_call_cancelled	{kind} · chót-á
+msg_call_no_answer	{kind} · lóng ma-nyin
+msg_call_declined	{kind} · mányen-á
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Sarong
+day_yesterday	Tasó
+
+# ——— Options for a message ———
+reply	Jawab bo
+copy	Copy zuk
+pin	Pin zuk
+unpin	Pin phyung
+delete_for_me	Kasu re phyung
+delete_for_everyone	Gun re phyung
+msg_preview_deleted	Áre message phyung-non
+saved_not_encrypted	Save zuk-bo copy encrypt ma-nin.
 hide_address	Ká-sá address mát
 hide_address_warning	Áre direct (p2p) call-rem dyep. Call-rem ká-yú-sá server lam nóng, áre-ren nyóm khu. Ho-rem encrypt mát-tet nyí.

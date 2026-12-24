@@ -23,6 +23,8 @@ On x86_64 Linux, with the Makepad system libraries installed (X11, Wayland, EGL/
 
 That builds with the production env and `MAKEPAD_PACKAGE_DIR=.`, and writes `sites/ghalbol/static/downloads/ghalbol-linux-x64.tar.gz` (gitignored): the binary, `ghalbol_app/resources/`, `makepad_widgets/resources/` (icon, CJK and emoji fonts), `install.sh`, `uninstall.sh` and `run.sh`. If the pack machine has `tor` (and optionally `webtunnel-client`), those files are copied beside the binary so a later classified block can start a local Tor. Extract it, then `./install.sh` (per-user, into `~/.local/lib/ghalbol/` with a menu entry) or `./run.sh` to try it in place.
 
+The Linux and Windows packages need `patches/makepad/rtl_cluster_order_layouter.rs.patch` in the Makepad checkout for right-to-left languages. `scripts/makepad-rtl-patch.sh` applies it before the build and stops the packaging when it is missing. A plain `cargo run` does not: run `./apps/ghalbol/scripts/dev.sh` once first.
+
 Debug data directory: `~/.local/share/com.ghalbol.debug/`. Release: `~/.local/share/com.ghalbol/`.
 
 On first launch a **release** build writes a login autostart entry, a desktop menu file and the `ghalbol://` handler for the binary you started (development builds never do). If a keystore already exists and the session is locked, it posts an unlock notification.
@@ -105,7 +107,7 @@ The Makepad Android activity is the process. Messages while the screen is off de
 | Rust tests (Linux) | `cargo test` for core, coord, delivery and the app; `cargo check --workspace --all-targets` |
 | Windows cross-check | `cargo check -p ghalbol_app --target x86_64-pc-windows-gnu` |
 | Android check | `./scripts/check_android.sh` — app + core the way cargo-makepad compiles them (needs only the NDK) |
-| Packaging scripts | `bash -n` on every script; PowerShell parse of `scripts/windows/*.ps1` |
+| Packaging scripts | `bash -n` on every script; `scripts/check_*.sh`; PowerShell parse of `scripts/windows/*.ps1` |
 
 Local checks for the UI contract:
 

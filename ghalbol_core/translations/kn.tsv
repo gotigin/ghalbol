@@ -91,6 +91,7 @@ hide	ಮರೆಮಾಡಿ
 unlock_with_biometrics	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ನಿಂದ ಅನ್‌ಲಾಕ್
 forgot_password	ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?
 delete_identity	ಈ ಸಾಧನದಲ್ಲಿ ಗುರುತು ಅಳಿಸಿ
+delete_identity_warning	ಇದು ಈ ಸಾಧನದಿಂದ ನಿಮ್ಮ ಗುರುತನ್ನು ಅಳಿಸುತ್ತದೆ. ನಿಮ್ಮ ಖಾಸಗಿ ಕೀ ಮತ್ತು ಅದರ ಅಲ್ಗಾರಿದಮ್ ಇಲ್ಲದೆ ನಿಮ್ಮ ಸಂದೇಶಗಳು ಮತ್ತು ಸಂಪರ್ಕಗಳನ್ನು ಮತ್ತೆಂದೂ ತೆರೆಯಲಾಗುವುದಿಲ್ಲ. ಮೊದಲು ಕೀ ಮತ್ತು ಅಲ್ಗಾರಿದಮ್ ಉಳಿಸಿ.
 import_keystore_backup	ಕೀಸ್ಟೋರ್ ಬ್ಯಾಕಪ್ ಆಮದು
 import_backup_body	ಸಂಪೂರ್ಣ ಕೀಸ್ಟೋರ್ JSON ಅಂಟಿಸಿ (ghalbol-keystore.json ಎಂದು ಉಳಿಸಿದ ಫೈಲ್). ಅನ್‌ಲಾಕ್ ಪರದೆಯಲ್ಲಿ ನಮೂದಿಸುವ ಅದೇ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ.
 import	ಆಮದು
@@ -366,6 +367,20 @@ msg_call_video	ವೀಡಿಯೊ ಕರೆ
 msg_call_missed_voice	ತಪ್ಪಿದ ಧ್ವನಿ ಕರೆ
 msg_call_missed_video	ತಪ್ಪಿದ ವೀಡಿಯೊ ಕರೆ
 msg_call_cancelled	{kind} · ರದ್ದಾಗಿದೆ
+msg_call_no_answer	{kind} · ಉತ್ತರವಿಲ್ಲ
+msg_call_declined	{kind} · ನಿರಾಕರಿಸಲಾಗಿದೆ
 msg_call_duration	{kind} · {time}
+day_today	ಇಂದು
+day_yesterday	ನಿನ್ನೆ
+
+# ——— Options for a message ———
+reply	ಉತ್ತರಿಸಿ
+copy	ನಕಲಿಸಿ
+pin	ಪಿನ್ ಮಾಡಿ
+unpin	ಪಿನ್ ತೆಗೆಯಿರಿ
+delete_for_me	ನನಗಾಗಿ ಅಳಿಸಿ
+delete_for_everyone	ಎಲ್ಲರಿಗಾಗಿ ಅಳಿಸಿ
+msg_preview_deleted	ಈ ಸಂದೇಶವನ್ನು ಅಳಿಸಲಾಗಿದೆ
+saved_not_encrypted	ಉಳಿಸಿದ ಪ್ರತಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿಲ್ಲ.
 hide_address	ನನ್ನ ವಿಳಾಸವನ್ನು ಮರೆಮಾಡಿ
 hide_address_warning	ಇದು ನೇರ (p2p) ಕರೆಗಳನ್ನು ಆಫ್ ಮಾಡುತ್ತದೆ. ಕರೆಗಳು ನಮ್ಮ ಸರ್ವರ್ ಮೂಲಕ ಹೋಗುತ್ತವೆ, ಆದ್ದರಿಂದ ನಿಧಾನವಾಗಬಹುದು. ಅವು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿಯೇ ಇರುತ್ತವೆ.

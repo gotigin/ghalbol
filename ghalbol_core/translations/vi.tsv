@@ -97,6 +97,7 @@ hide	Ẩn
 unlock_with_biometrics	Mở khóa bằng sinh trắc học
 forgot_password	Quên mật khẩu?
 delete_identity	Xóa danh tính trên thiết bị này
+delete_identity_warning	Thao tác này xóa danh tính của bạn khỏi thiết bị này. Nếu không có khóa riêng tư và thuật toán của khóa, tin nhắn và danh bạ của bạn sẽ không bao giờ mở lại được. Hãy lưu khóa và thuật toán trước.
 import_keystore_backup	Nhập bản sao lưu kho khóa
 import_backup_body	Dán toàn bộ JSON kho khóa (tệp đã lưu với tên ghalbol-keystore.json). Dùng cùng mật khẩu ứng dụng bạn nhập ở màn hình mở khóa.
 import	Nhập
@@ -386,6 +387,22 @@ msg_call_video	Cuộc gọi video
 msg_call_missed_voice	Cuộc gọi thoại nhỡ
 msg_call_missed_video	Cuộc gọi video nhỡ
 msg_call_cancelled	{kind} · đã hủy
+msg_call_no_answer	{kind} · không trả lời
+msg_call_declined	{kind} · đã từ chối
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Hôm nay
+day_yesterday	Hôm qua
+
+# ——— Options for a message ———
+reply	Trả lời
+copy	Sao chép
+pin	Ghim
+unpin	Bỏ ghim
+delete_for_me	Xóa ở phía tôi
+delete_for_everyone	Xóa với mọi người
+msg_preview_deleted	Tin nhắn này đã bị xóa
+saved_not_encrypted	Bản đã lưu không được mã hóa.
 hide_address	Ẩn địa chỉ của tôi
 hide_address_warning	Tùy chọn này tắt cuộc gọi trực tiếp (p2p). Cuộc gọi đi qua máy chủ của chúng tôi nên có thể chậm hơn. Cuộc gọi vẫn được mã hóa.

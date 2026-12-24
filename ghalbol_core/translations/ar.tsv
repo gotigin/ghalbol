@@ -97,6 +97,7 @@ hide	إخفاء
 unlock_with_biometrics	الفتح بالبصمة
 forgot_password	هل نسيت كلمة المرور؟
 delete_identity	حذف الهوية من هذا الجهاز
+delete_identity_warning	سيؤدي هذا إلى حذف هويتك من هذا الجهاز. بدون مفتاحك الخاص وخوارزميته لن يمكن فتح رسائلك وجهات اتصالك مرة أخرى أبدًا. احفظ المفتاح والخوارزمية أولًا.
 import_keystore_backup	استيراد نسخة احتياطية لمخزن المفاتيح
 import_backup_body	الصق محتوى JSON الكامل لمخزن المفاتيح (الملف المحفوظ باسم ghalbol-keystore.json). استخدم كلمة مرور التطبيق نفسها التي تدخلها في شاشة فتح القفل.
 import	استيراد
@@ -386,6 +387,22 @@ msg_call_video	مكالمة فيديو
 msg_call_missed_voice	مكالمة صوتية فائتة
 msg_call_missed_video	مكالمة فيديو فائتة
 msg_call_cancelled	{kind} · أُلغيت
+msg_call_no_answer	{kind} · لا رد
+msg_call_declined	{kind} · مرفوضة
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	اليوم
+day_yesterday	أمس
+
+# ——— Options for a message ———
+reply	رد
+copy	نسخ
+pin	تثبيت
+unpin	إلغاء التثبيت
+delete_for_me	حذف لديّ
+delete_for_everyone	حذف لدى الجميع
+msg_preview_deleted	تم حذف هذه الرسالة
+saved_not_encrypted	النسخة المحفوظة غير مشفّرة.
 hide_address	إخفاء عنواني
 hide_address_warning	يوقف هذا المكالمات المباشرة (p2p). تمر المكالمات عبر خادمنا، لذلك قد تكون أبطأ. وتبقى مشفّرة.
