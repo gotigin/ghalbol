@@ -318,16 +318,6 @@ pub fn p2p_start(config: &Value) -> Value {
 
     clear_pending_p2p_events();
     apply_delivery_from_p2p_config(config);
-    {
-        let contacts: Vec<String> = gossip_cfg
-            .dm_peers
-            .iter()
-            .map(|p| p.identity_wire.clone())
-            .collect();
-        if let Err(e) = crate::connect::connect_start(&contacts) {
-            native_log::warn("connect", format!("connect_start failed: {e}"));
-        }
-    }
     let join = std::thread::spawn(move || {
         let default_panic_hook = std::panic::take_hook();
         std::panic::set_hook(Box::new(move |info| {
@@ -418,7 +408,6 @@ pub fn p2p_stop() {
     native_log::info("p2p", "p2p_stop requested");
     #[cfg(target_os = "android")]
     crate::incoming_call_android::stay_online(false);
-    crate::connect::connect_stop();
     crate::delivery_runtime::delivery_stop();
     clear_ui_session_snapshot();
     crate::connect::reset_live_session_ui_after_stop();

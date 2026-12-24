@@ -11,10 +11,11 @@ const BAR_BAND: f64 = 10.0;
 
 /// The pages that scroll up and down. Each path ends with the scroller, after the views it sits
 /// in: a hidden view keeps the area it was last drawn with, so all of them must be visible.
-const PAGES: [&[&[LiveId]]; 8] = [
+const PAGES: [&[&[LiveId]]; 9] = [
     &[ids!(identity_view), ids!(unlock_scroll)],
     &[ids!(hub_view), ids!(chats_pane), ids!(roster_col), ids!(roster_list)],
     &[ids!(hub_view), ids!(chats_pane), ids!(chat_col), ids!(chat_menu)],
+    &[ids!(hub_view), ids!(chats_pane), ids!(chat_col), ids!(message_menu)],
     &[ids!(hub_view), ids!(chats_pane), ids!(chat_col), ids!(chat_log)],
     &[ids!(hub_view), ids!(contacts_pane), ids!(contacts_scroll)],
     &[ids!(hub_view), ids!(invite_pane), ids!(invite_scroll)],
@@ -148,6 +149,38 @@ impl App {
             page.handle_event(cx, &Event::TouchUpdate(press), &mut Scope::empty());
         }
         None
+    }
+
+    /// Lift the finger or the mouse from the send button without closing the keyboard.
+    ///
+    /// A Makepad text field gives up the cursor when a press ends anywhere outside it. The message
+    /// was sent when the press began, so its end is moved onto the message box. Returns the event
+    /// to dispatch in place of `event`, if it differs.
+    pub(crate) fn send_release(&self, cx: &Cx, event: &Event) -> Option<Event> {
+        let composer = self.ui.text_input(cx, ids!(composer)).area();
+        if !cx.has_key_focus(composer) {
+            return None;
+        }
+        let send = self.ui.button(cx, ids!(send_button)).area();
+        let rect = composer.clipped_rect(cx);
+        let inside = rect.pos + rect.size * 0.5;
+        match event {
+            Event::TouchUpdate(update) => {
+                let index = update.touches.iter().position(|point| {
+                    matches!(point.state, TouchState::Stop)
+                        && cx.fingers.touch_capture_area(point.uid) == Some(send)
+                })?;
+                let mut moved = update.clone();
+                moved.touches[index].abs = inside;
+                Some(Event::TouchUpdate(moved))
+            }
+            Event::MouseUp(up) if cx.fingers.is_area_captured(send) => {
+                let mut moved = up.clone();
+                moved.abs = inside;
+                Some(Event::MouseUp(moved))
+            }
+            _ => None,
+        }
     }
 }
 

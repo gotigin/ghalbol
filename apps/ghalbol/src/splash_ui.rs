@@ -989,13 +989,19 @@ script_mod! {
                                     }
                                 }
                                 // Options for one message (hold it, or right-click), in the place
-                                // of the composer so that the message itself stays in sight.
+                                // of the composer so that the message itself stays in sight. They
+                                // scroll when they would leave no room for it.
                                 message_menu := SolidView{
                                     visible: false
+                                    scroll_bars: ScrollBars{
+                                        show_scroll_x: false
+                                        show_scroll_y: true
+                                        scroll_bar_y.drag_scrolling: true
+                                    }
                                     show_bg: true
                                     draw_bg.color: #FFFFFF
                                     width: Fill
-                                    height: Fit
+                                    height: Fit{max: FitBound.Rel{base: Base.Unused, factor: 0.8}}
                                     flow: Down
                                     padding: Inset{left: 8. right: 8. top: 8. bottom: 8.}
                                     // The message they are for.

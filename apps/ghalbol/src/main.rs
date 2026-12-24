@@ -171,6 +171,9 @@ pub struct App {
     /// The soft keyboard is on the screen: Back closes it first.
     #[rust]
     keyboard_up: bool,
+    /// It leaves too little room for every row of a chat.
+    #[rust]
+    cramped: bool,
     #[rust]
     window_height: f64,
     #[rust]
@@ -212,6 +215,9 @@ pub struct App {
     /// A message kept where it is while the chat around it changes.
     #[rust]
     held: Option<(crate::chat_scroll::Place, crate::chat_scroll::Settle)>,
+    /// Height of the visible chat when it last stood at its end; `None` when it did not.
+    #[rust]
+    chat_end: Option<f64>,
     /// Where the chat stood when a photo was opened over it; `None` at its end.
     #[rust]
     photo_place: Option<crate::chat_scroll::Place>,
@@ -430,8 +436,8 @@ impl App {
             | Event::VirtualKeyboard(VirtualKeyboardEvent::WillShow { height, .. }) => {
                 self.keyboard_up = true;
                 // In landscape the bars would push the message box under the keyboard.
-                let roomy = self.window_height - height >= MIN_HEIGHT_FOR_CHAT_ACTIONS;
-                self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, roomy);
+                self.cramped = self.window_height - height < MIN_HEIGHT_FOR_CHAT_ACTIONS;
+                self.show_chat_rows(cx);
                 if !self.open_peer.is_empty() {
                     self.pin_chat_bottom(cx);
                 }
@@ -444,7 +450,8 @@ impl App {
             // hides the soft keyboard on its own while typing continues.
             Event::VirtualKeyboard(VirtualKeyboardEvent::DidHide { .. }) => {
                 self.keyboard_up = false;
-                self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, true);
+                self.cramped = false;
+                self.show_chat_rows(cx);
                 if !cx.keyboard.has_physical_keyboard() {
                     self.release_composer_key_focus(cx);
                 }
@@ -499,6 +506,8 @@ impl App {
         let event = panned.as_ref().unwrap_or(event);
         let held = self.page_drag(cx, event);
         let event = held.as_ref().unwrap_or(event);
+        let released = self.send_release(cx, event);
+        let event = released.as_ref().unwrap_or(event);
         // Edge swipe: left → back, right → forward (Android + desktop).
         if self.edge_swipe_pointer(cx, event) {
             return;
@@ -523,6 +532,9 @@ impl App {
         }
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());
+        if let Event::Draw(_) = event {
+            self.stay_at_end(cx);
+        }
         // `roster_list.on_item_tap` bumps `open_gen` during the FingerUp above;
         // that path does not always emit a WidgetAction, so open the room here
         // rather than waiting for a later Event::Actions. Buttons in a chat that call the

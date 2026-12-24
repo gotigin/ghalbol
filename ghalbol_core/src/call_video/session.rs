@@ -361,7 +361,8 @@ trait VideoCaptureBackend: Send {
     fn start(&mut self) -> Result<VideoStreams, String>;
 }
 
-/// Test/headless backend: feeds preset capture frames, collects rendered frames.
+/// Test/headless backend: feeds preset capture frames, collects rendered frames. Like a camera it
+/// stays open until the session ends: the last frame repeats, as a busy sender may skip some.
 #[cfg(test)]
 pub struct MockVideoBackend {
     capture_frames: Vec<RawVideoFrame>,
@@ -391,14 +392,14 @@ impl VideoCaptureBackend for MockVideoBackend {
         let (render_tx, mut render_rx) = mpsc::channel::<RawVideoFrame>(16);
         let frames = std::mem::take(&mut self.capture_frames);
         tokio::spawn(async move {
-            for f in frames {
+            let last = frames.last().cloned();
+            for f in frames.into_iter().chain(std::iter::from_fn(|| last.clone())) {
                 if cap_tx.send(f).await.is_err() {
-                    break;
+                    return;
                 }
                 tokio::time::sleep(Duration::from_millis(33)).await;
             }
-            tokio::time::sleep(Duration::from_millis(300)).await;
-            drop(cap_tx);
+            cap_tx.closed().await;
         });
         let rendered = Arc::clone(&self.rendered);
         tokio::spawn(async move {
@@ -482,12 +483,11 @@ mod tests {
             b_ctl.clone(),
         ));
 
-        // Wait for all 8 frames to arrive at B (deterministic instead of fixed sleep).
+        // Wait until the last picture is shown at B (deterministic instead of fixed sleep).
         let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
-        loop {
+        while tokio::time::Instant::now() < deadline {
             tokio::time::sleep(Duration::from_millis(50)).await;
-            let count = b_rendered.lock().unwrap().len();
-            if count >= 8 || tokio::time::Instant::now() >= deadline {
+            if a_ctl.sent() >= 8 && b_rendered.lock().unwrap().contains(&frame(8)) {
                 break;
             }
         }

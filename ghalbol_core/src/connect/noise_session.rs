@@ -6,7 +6,11 @@ use snow::{Builder, HandshakeState, Keypair, TransportState};
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use x25519_dalek::{PublicKey, StaticSecret};
 
+use super::lan_knock::HandshakeKey;
+
 pub const NOISE_PATTERN: &str = "Noise_XX_25519_ChaChaPoly_BLAKE2s";
+/// After a knock (`lan_knock.rs`): only the two who share its key can run the handshake.
+const NOISE_PATTERN_AFTER_KNOCK: &str = "Noise_XXpsk0_25519_ChaChaPoly_BLAKE2s";
 const PROLOGUE: &[u8] = b"ghalbol_connect_v1";
 const PROOF_DOMAIN: &[u8] = b"ghalbol_connect_v1/proof";
 const MAX_NOISE_MSG: usize = 65535;
@@ -28,10 +32,13 @@ pub struct RemotePeer {
 }
 
 impl ConnectNoiseSession {
-    /// Initiator: outbound TCP already connected.
+    /// Initiator: outbound TCP already connected. Tells who we are only to `expected_peer`, or
+    /// to whoever answers if that is empty.
     pub async fn initiator<R, W>(
         ident: &crate::DecryptedIdentity,
         transport_pk: &[u8; 32],
+        expected_peer: &str,
+        knock_key: Option<&HandshakeKey>,
         mut read: R,
         mut write: W,
     ) -> Result<(Self, RemotePeer, R, W), String>
@@ -40,7 +47,7 @@ impl ConnectNoiseSession {
         W: AsyncWrite + Unpin,
     {
         let static_key = StaticSecret::random_from_rng(rand_core::OsRng);
-        let mut hs = build_handshake(&static_key, true)?;
+        let mut hs = build_handshake(&static_key, true, knock_key)?;
         let mut msg_buf = vec![0u8; MAX_NOISE_MSG];
         let n1 = hs
             .write_message(&[], &mut msg_buf)
@@ -62,6 +69,11 @@ impl ConnectNoiseSession {
             .ok_or("missing remote static after msg2")?
             .to_vec();
         let peer = verify_remote_proof(&payload2, &hash_before_msg2, &remote_static)?;
+        if !expected_peer.is_empty()
+            && !crate::identity::same_contact_identity(expected_peer, &peer.identity_wire)
+        {
+            return Err("noise: another identity answered".into());
+        }
 
         let proof = build_identity_proof(ident, &hs, &static_key, transport_pk)?;
         let n3 = hs
@@ -79,6 +91,7 @@ impl ConnectNoiseSession {
     pub async fn responder<R, W>(
         ident: &crate::DecryptedIdentity,
         transport_pk: &[u8; 32],
+        knock_key: Option<&HandshakeKey>,
         mut read: R,
         mut write: W,
     ) -> Result<(Self, RemotePeer, R, W), String>
@@ -87,7 +100,7 @@ impl ConnectNoiseSession {
         W: AsyncWrite + Unpin,
     {
         let static_key = StaticSecret::random_from_rng(rand_core::OsRng);
-        let mut hs = build_handshake(&static_key, false)?;
+        let mut hs = build_handshake(&static_key, false, knock_key)?;
         let msg1 = read_message(&mut read).await?;
         hs.read_message(&msg1, &mut []).map_err(|e| e.to_string())?;
 
@@ -143,13 +156,18 @@ impl ConnectNoiseSession {
     }
 }
 
-fn build_handshake(static_key: &StaticSecret, initiator: bool) -> Result<HandshakeState, String> {
+fn build_handshake(
+    static_key: &StaticSecret,
+    initiator: bool,
+    knock_key: Option<&HandshakeKey>,
+) -> Result<HandshakeState, String> {
     let kp = Keypair {
         private: static_key.to_bytes().to_vec(),
         public: PublicKey::from(static_key).to_bytes().to_vec(),
     };
-    let builder = Builder::new(
-        NOISE_PATTERN
+    let pattern = if knock_key.is_some() { NOISE_PATTERN_AFTER_KNOCK } else { NOISE_PATTERN };
+    let mut builder = Builder::new(
+        pattern
             .parse()
             .map_err(|e: snow::Error| e.to_string())?,
     )
@@ -157,6 +175,9 @@ fn build_handshake(static_key: &StaticSecret, initiator: bool) -> Result<Handsha
     .map_err(|e: snow::Error| e.to_string())?
     .prologue(PROLOGUE)
     .map_err(|e: snow::Error| e.to_string())?;
+    if let Some(key) = knock_key {
+        builder = builder.psk(0, key).map_err(|e: snow::Error| e.to_string())?;
+    }
     if initiator {
         builder.build_initiator().map_err(|e| e.to_string())
     } else {
@@ -292,10 +313,10 @@ mod tests {
         let (s_read, s_write) = tokio::io::split(server);
 
         let init = tokio::spawn(async move {
-            ConnectNoiseSession::initiator(&a, &[1u8; 32], c_read, c_write).await
+            ConnectNoiseSession::initiator(&a, &[1u8; 32], "", None, c_read, c_write).await
         });
         let resp = tokio::spawn(async move {
-            ConnectNoiseSession::responder(&b, &[2u8; 32], s_read, s_write).await
+            ConnectNoiseSession::responder(&b, &[2u8; 32], None, s_read, s_write).await
         });
 
         let (init_r, resp_r) = tokio::join!(init, resp);
@@ -305,6 +326,48 @@ mod tests {
         assert_eq!(peer_a.identity_wire, wire_a);
         assert_eq!(peer_b.transport_pk, Some([2u8; 32]));
         assert_eq!(peer_a.transport_pk, Some([1u8; 32]));
+    }
+
+    /// What each side gets when `a` calls and `b` answers.
+    async fn handshake(
+        a: &crate::DecryptedIdentity,
+        b: &crate::DecryptedIdentity,
+        expected: &str,
+        keys: [Option<HandshakeKey>; 2],
+    ) -> (Result<String, String>, Result<String, String>) {
+        let (client, server) = tokio::io::duplex(64 * 1024);
+        let (c_read, c_write) = tokio::io::split(client);
+        let (s_read, s_write) = tokio::io::split(server);
+        let call = async {
+            let key = keys[0].as_ref();
+            ConnectNoiseSession::initiator(a, &[1u8; 32], expected, key, c_read, c_write).await
+        };
+        let answer = async {
+            let key = keys[1].as_ref();
+            ConnectNoiseSession::responder(b, &[2u8; 32], key, s_read, s_write).await
+        };
+        let (call, answer) = tokio::join!(call, answer);
+        (call.map(|r| r.1.identity_wire), answer.map(|r| r.1.identity_wire))
+    }
+
+    #[tokio::test]
+    async fn only_both_holders_of_the_knock_key_learn_who_the_other_is() {
+        let (a, b) = (test_identity("pw-a"), test_identity("pw-b"));
+        let (wire_a, wire_b) = (a.identity_wire(), b.identity_wire());
+        let (key, other) = (Some([5u8; 32]), Some([6u8; 32]));
+        let (called, caller) = handshake(&a, &b, &wire_b, [key, key]).await;
+        assert_eq!((called.unwrap(), caller.unwrap()), (wire_b.clone(), wire_a));
+        for keys in [[other, key], [None, key], [key, None]] {
+            let (called, caller) = handshake(&a, &b, &wire_b, keys).await;
+            assert!(called.is_err() && caller.is_err());
+        }
+    }
+
+    #[tokio::test]
+    async fn caller_stays_unknown_to_someone_else() {
+        let (a, b, c) = (test_identity("pw-a"), test_identity("pw-b"), test_identity("pw-c"));
+        let (called, caller) = handshake(&a, &c, &b.identity_wire(), [None, None]).await;
+        assert!(called.is_err() && caller.is_err());
     }
 
     #[test]
@@ -368,10 +431,10 @@ mod tests {
         let (c_read, c_write) = tokio::io::split(client);
         let (s_read, s_write) = tokio::io::split(server);
         let init = tokio::spawn(async move {
-            ConnectNoiseSession::initiator(&a, &[1u8; 32], c_read, c_write).await
+            ConnectNoiseSession::initiator(&a, &[1u8; 32], "", None, c_read, c_write).await
         });
         let resp = tokio::spawn(async move {
-            ConnectNoiseSession::responder(&b, &[2u8; 32], s_read, s_write).await
+            ConnectNoiseSession::responder(&b, &[2u8; 32], None, s_read, s_write).await
         });
         let (mut sess, _, _, _) = tokio::join!(init, resp).0.unwrap().expect("initiator");
         let big = vec![0u8; MAX_NOISE_MSG + 1];
