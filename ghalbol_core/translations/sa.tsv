@@ -288,7 +288,6 @@ msg_saved_to	{path} इत्यत्र रक्षितम्
 msg_saved_to_downloads_as	अवारोपण-स्थाने {name} इति नाम्ना रक्षितम्
 msg_could_not_save_attachment	संलग्नकं रक्षितुं न शक्यते स्म: {error}
 msg_attachment_missing	संलग्न-सञ्चिका न प्राप्ता
-msg_attachment_too_large_to_save	संलग्न-सञ्चिका रक्षणाय अतिबृहती अस्ति
 msg_attachment_too_large	संलग्न-सञ्चिका अतिबृहती अस्ति।
 msg_attachment_empty	संलग्नकं रिक्तम् अस्ति।
 msg_attachment_offer_expired	संलग्नकस्य प्रस्तावस्य अवधिः समाप्ता।

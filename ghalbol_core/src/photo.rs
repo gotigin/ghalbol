@@ -14,6 +14,8 @@ pub struct Photo {
 /// A picture from a peer may not claim more than this on either side, nor use more memory.
 const MAX_SIDE: u32 = 16_384;
 const MAX_DECODE_BYTES: u64 = 512 * 1024 * 1024;
+/// A larger file is only shown as a file.
+const MAX_PHOTO_FILE_BYTES: u64 = 100 * 1024 * 1024;
 
 /// Whether the app can show a file of this name itself.
 pub fn is_photo_name(name: &str) -> bool {
@@ -25,7 +27,11 @@ pub fn is_photo_name(name: &str) -> bool {
 /// Decode the photo a transcript row points to, no side longer than `max_side`.
 /// Slow for a large photo: call it off the UI thread.
 pub fn load(local_path: &str, max_side: u32) -> Result<Photo, String> {
-    let bytes = crate::local_media::read(&crate::local_media::active_config(), local_path)?;
+    let cfg = crate::local_media::active_config();
+    if crate::local_media::len(&cfg, local_path).is_some_and(|n| n > MAX_PHOTO_FILE_BYTES) {
+        return Err("photo file is too large to show".into());
+    }
+    let bytes = crate::local_media::read(&cfg, local_path)?;
     decode(&bytes, max_side)
 }
 

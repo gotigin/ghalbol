@@ -306,7 +306,6 @@ msg_saved_to	Saxlanıldı: {path}
 msg_saved_to_downloads_as	Yükləmələr qovluğuna {name} kimi saxlanıldı
 msg_could_not_save_attachment	Qoşma saxlanılmadı: {error}
 msg_attachment_missing	Qoşma faylı yoxdur
-msg_attachment_too_large_to_save	Qoşma faylı saxlamaq üçün çox böyükdür
 msg_attachment_too_large	Qoşma faylı çox böyükdür.
 msg_attachment_empty	Qoşma boşdur.
 msg_attachment_offer_expired	Faylın müddəti bitib, artıq endirmək olmur.

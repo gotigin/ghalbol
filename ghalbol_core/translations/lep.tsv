@@ -306,7 +306,6 @@ msg_saved_to	{path}-ló zóm-á
 msg_saved_to_downloads_as	Downloads-ló {name} ming-ká zóm-á
 msg_could_not_save_attachment	File zóm mathup: {error}
 msg_attachment_missing	File mányó
-msg_attachment_too_large_to_save	File zóm-ná tung-ka
 msg_attachment_too_large	File tung-ka.
 msg_attachment_empty	File-ló kát mányó.
 msg_attachment_offer_expired	Áre file thop mathup — a-sá lók tet-á.

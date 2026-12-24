@@ -288,7 +288,6 @@ msg_saved_to	Na-save sa {path}
 msg_saved_to_downloads_as	Na-save sa Downloads bilang {name}
 msg_could_not_save_attachment	Hindi ma-save ang attachment: {error}
 msg_attachment_missing	Nawawala ang file ng attachment
-msg_attachment_too_large_to_save	Masyadong malaki ang attachment para i-save
 msg_attachment_too_large	Masyadong malaki ang file ng attachment.
 msg_attachment_empty	Walang laman ang attachment.
 msg_attachment_offer_expired	Nag-expire na ang attachment.

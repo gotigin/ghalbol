@@ -306,7 +306,6 @@ msg_saved_to	A ti fi pamọ́ sí {path}
 msg_saved_to_downloads_as	A ti fi pamọ́ sí Àwọn ìgbàsílẹ̀ gẹ́gẹ́ bí {name}
 msg_could_not_save_attachment	A kò lè fi àsomọ́ pamọ́: {error}
 msg_attachment_missing	Fáìlì àsomọ́ kò sí
-msg_attachment_too_large_to_save	Fáìlì àsomọ́ ti tóbi jù láti fi pamọ́
 msg_attachment_too_large	Fáìlì àsomọ́ ti tóbi jù.
 msg_attachment_empty	Àsomọ́ náà ṣófo.
 msg_attachment_offer_expired	Àkókò láti gba àsomọ́ náà ti kọjá.

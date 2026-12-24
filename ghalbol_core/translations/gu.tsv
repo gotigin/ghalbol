@@ -288,7 +288,6 @@ msg_saved_to	{path} માં સાચવ્યું
 msg_saved_to_downloads_as	ડાઉનલોડ્સ માં {name} તરીકે સાચવ્યું
 msg_could_not_save_attachment	જોડાણ સાચવી શકાયું નહીં: {error}
 msg_attachment_missing	જોડાણની ફાઇલ મળતી નથી
-msg_attachment_too_large_to_save	જોડાણની ફાઇલ સાચવવા માટે બહુ મોટી છે
 msg_attachment_too_large	જોડાણની ફાઇલ બહુ મોટી છે.
 msg_attachment_empty	જોડાણ ખાલી છે.
 msg_attachment_offer_expired	આ ફાઇલ હવે ઉપલબ્ધ નથી; તેની સમયમર્યાદા પૂરી થઈ ગઈ.

@@ -306,7 +306,6 @@ msg_saved_to	{path} में सहेजा गया
 msg_saved_to_downloads_as	डाउनलोड फ़ोल्डर में {name} नाम से सहेजा गया
 msg_could_not_save_attachment	अटैचमेंट सहेजा नहीं जा सका: {error}
 msg_attachment_missing	अटैचमेंट फ़ाइल नहीं मिली
-msg_attachment_too_large_to_save	अटैचमेंट फ़ाइल सहेजने के लिए बहुत बड़ी है
 msg_attachment_too_large	अटैचमेंट फ़ाइल बहुत बड़ी है।
 msg_attachment_empty	अटैचमेंट खाली है।
 msg_attachment_offer_expired	फ़ाइल अब उपलब्ध नहीं है — भेजने की पेशकश की अवधि खत्म हो गई।

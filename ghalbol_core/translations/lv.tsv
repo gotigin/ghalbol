@@ -288,7 +288,6 @@ msg_saved_to	Saglabāts: {path}
 msg_saved_to_downloads_as	Saglabāts mapē “Lejupielādes” kā {name}
 msg_could_not_save_attachment	Nevarēja saglabāt pielikumu: {error}
 msg_attachment_missing	Pielikuma fails nav atrasts
-msg_attachment_too_large_to_save	Pielikuma fails ir pārāk liels, lai to saglabātu
 msg_attachment_too_large	Pielikuma fails ir pārāk liels.
 msg_attachment_empty	Pielikums ir tukšs.
 msg_attachment_offer_expired	Pielikums vairs nav pieejams (derīgums beidzies).

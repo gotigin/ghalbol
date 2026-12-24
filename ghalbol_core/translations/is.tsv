@@ -288,7 +288,6 @@ msg_saved_to	Vistað í {path}
 msg_saved_to_downloads_as	Vistað í Niðurhal sem {name}
 msg_could_not_save_attachment	Ekki tókst að vista viðhengi: {error}
 msg_attachment_missing	Viðhengisskrá vantar
-msg_attachment_too_large_to_save	Viðhengisskráin er of stór til að vista
 msg_attachment_too_large	Viðhengisskráin er of stór.
 msg_attachment_empty	Viðhengið er autt.
 msg_attachment_offer_expired	Viðhengið er ekki lengur í boði.

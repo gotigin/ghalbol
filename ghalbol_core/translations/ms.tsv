@@ -288,7 +288,6 @@ msg_saved_to	Disimpan ke {path}
 msg_saved_to_downloads_as	Disimpan ke Muat Turun sebagai {name}
 msg_could_not_save_attachment	Tidak dapat menyimpan lampiran: {error}
 msg_attachment_missing	Fail lampiran tiada
-msg_attachment_too_large_to_save	Fail lampiran terlalu besar untuk disimpan
 msg_attachment_too_large	Fail lampiran terlalu besar.
 msg_attachment_empty	Lampiran kosong.
 msg_attachment_offer_expired	Lampiran ini telah tamat tempoh.

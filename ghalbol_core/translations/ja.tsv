@@ -306,7 +306,6 @@ msg_saved_to	{path} に保存しました
 msg_saved_to_downloads_as	ダウンロードに {name} として保存しました
 msg_could_not_save_attachment	添付ファイルを保存できませんでした：{error}
 msg_attachment_missing	添付ファイルが見つかりません
-msg_attachment_too_large_to_save	添付ファイルが大きすぎて保存できません
 msg_attachment_too_large	添付ファイルが大きすぎます。
 msg_attachment_empty	添付ファイルが空です。
 msg_attachment_offer_expired	このファイルは期限切れのため受け取れません。

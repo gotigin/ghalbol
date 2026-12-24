@@ -306,7 +306,6 @@ msg_saved_to	{path} ah dah tha a ni
 msg_saved_to_downloads_as	Downloads-ah {name} angin dah tha a ni
 msg_could_not_save_attachment	File dah tha theih a ni lo: {error}
 msg_attachment_missing	File a awm lo
-msg_attachment_too_large_to_save	File hi dah tha turin a lian lutuk
 msg_attachment_too_large	File hi a lian lutuk.
 msg_attachment_empty	File a ruak.
 msg_attachment_offer_expired	File lak theihna hun a liam tawh.
