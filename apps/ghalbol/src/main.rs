@@ -542,6 +542,7 @@ impl App {
                 host::set_app_visible(true);
                 host::note_tapped_chat();
                 self.look_at_microphone(cx);
+                self.look_at_copies_again(cx);
                 if let Some(url) = host::take_view_invite() {
                     if self.session.is_some() && !self.ui_locked {
                         self.ask_to_join(cx, &url);

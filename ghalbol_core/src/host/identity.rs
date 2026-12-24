@@ -299,6 +299,7 @@ pub fn unlock(app_namespace: &str, password: &str) -> Result<UnlockedSession, St
             .unwrap_or("unlock failed");
         return Err(err.to_string());
     }
+    super::keep_google_copy_current(app_namespace);
     let public_key_hex = v
         .get("public_key_hex")
         .and_then(|x| x.as_str())

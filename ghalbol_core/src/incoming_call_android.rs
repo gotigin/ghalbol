@@ -748,6 +748,24 @@ mod imp {
         })
     }
 
+    pub fn screen_lock_set() -> Result<bool, String> {
+        let mut set = false;
+        with_context(|env, context| {
+            let service = env.new_string("keyguard")?;
+            let keyguard = env
+                .call_method(
+                    context,
+                    jni_str!("getSystemService"),
+                    jni_sig!("(Ljava/lang/String;)Ljava/lang/Object;"),
+                    &[JValue::Object(&service)],
+                )?
+                .l()?;
+            set = env.call_method(&keyguard, jni_str!("isDeviceSecure"), jni_sig!("()Z"), &[])?.z()?;
+            Ok(())
+        })?;
+        Ok(set)
+    }
+
     /// Fill the document that the system's save dialog made at `uri`.
     pub fn write_content_uri(uri: &str, bytes: &[u8]) -> Result<(), String> {
         with_context(|env, context| {
@@ -1257,6 +1275,15 @@ pub(crate) fn sdk_int() -> Result<i32, String> {
 #[cfg(target_os = "android")]
 pub(crate) fn backup_data_changed() -> Result<(), String> {
     imp::backup_data_changed()
+}
+
+/// Also true when Android gives no answer.
+#[cfg(target_os = "android")]
+pub(crate) fn screen_lock_set() -> bool {
+    imp::screen_lock_set().unwrap_or_else(|e| {
+        crate::flow_log::warn("Copy", format!("screen lock: {e}"));
+        true
+    })
 }
 
 /// Read a `content://` document from the system picker as (display name, bytes).

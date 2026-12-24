@@ -350,7 +350,9 @@ impl GoogleFiles {
     /// The agent then deletes what the backup holds.
     pub(crate) fn clear(&self) -> Result<(), String> {
         remove(&self.account())?;
-        remove(&self.messages())
+        remove(&self.messages())?;
+        // It spoke of the copy that is gone now.
+        remove(&self.dir.join("status"))
     }
 
     /// What Android put back when the app was installed.

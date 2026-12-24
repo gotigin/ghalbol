@@ -105,11 +105,25 @@ impl App {
         if kept {
             self.paint_kept_copies(cx, &host::copy_status(&self.namespace));
         } else if choice {
+            let mut body = i18n::tr("copy_google_body");
+            if !host::screen_lock_set() {
+                body = format!("{body}\n\n{}", i18n::tr("copy_no_lock"));
+            }
+            self.ui.text_input(cx, ids!(google_body_lbl)).set_text(cx, &body);
             let mut note = vec![i18n::tr("copy_password"), i18n::tr("copy_later")];
             if google {
                 note.insert(0, i18n::tr("copy_advice"));
             }
             self.ui.text_input(cx, ids!(copies_note_lbl)).set_text(cx, &note.join("\n\n"));
+        }
+    }
+
+    /// Back in the app, perhaps from setting a screen lock.
+    #[cfg(target_os = "android")]
+    pub(crate) fn look_at_copies_again(&mut self, cx: &mut Cx) {
+        if matches!(self.page.as_str(), "copies" | "copies_kept") {
+            let page = self.page.clone();
+            self.show_copies_box(cx, &page);
         }
     }
 

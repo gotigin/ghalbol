@@ -1,6 +1,6 @@
 //! Copies of the account: the choice, the Google backup, the account file, and getting back in.
 
-use std::sync::{Mutex, OnceLock};
+use std::sync::{Mutex, MutexGuard, OnceLock};
 use std::time::{Duration, Instant};
 
 use super::cfg;
@@ -46,7 +46,7 @@ pub fn copy_status(app_namespace: &str) -> CopyStatus {
         google: settings.google,
         messages: settings.messages,
         google_at_ms: agent.as_ref().filter(|(_, what)| what == "ok").map(|(at, _)| *at),
-        google_problem: agent.filter(|(_, what)| what == "no_lock").map(|_| GoogleProblem::NoScreenLock),
+        google_problem: (settings.google && !screen_lock_set()).then_some(GoogleProblem::NoScreenLock),
         file_at_ms: settings.file_at_ms,
         contacts_since_file,
     }
@@ -61,6 +61,18 @@ pub fn google_copy_supported() -> bool {
     #[cfg(not(target_os = "android"))]
     {
         false
+    }
+}
+
+/// Whether the phone has a PIN, pattern or password. Without one nothing goes to Google.
+pub fn screen_lock_set() -> bool {
+    #[cfg(target_os = "android")]
+    {
+        crate::incoming_call_android::screen_lock_set()
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        true
     }
 }
 
@@ -227,24 +239,37 @@ struct LastCopy {
     contacts: u64,
     people: Vec<Person>,
     chats: Option<(std::time::SystemTime, u64)>,
+    screen_lock: bool,
     at: Option<Instant>,
 }
 
-/// Keeps the copy for the Google backup current while the app is signed in.
+/// Whose copy is kept current, and how it was last written.
+#[derive(Default)]
+struct Watched {
+    app_namespace: String,
+    last: LastCopy,
+}
+
+fn watched() -> MutexGuard<'static, Watched> {
+    static WATCHED: OnceLock<Mutex<Watched>> = OnceLock::new();
+    WATCHED.get_or_init(Mutex::default).lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// Keeps the copy for the Google backup current while the app is signed in. Every way of signing in
+/// calls this; the copy is renewed a minute later at most, and then when something changed.
 pub(super) fn keep_google_copy_current(app_namespace: &str) {
-    static NAMESPACE: Mutex<String> = Mutex::new(String::new());
     static THREAD: OnceLock<()> = OnceLock::new();
+    *watched() = Watched { app_namespace: app_namespace.to_string(), last: LastCopy::default() };
     if !google_copy_supported() {
         return;
     }
-    *NAMESPACE.lock().unwrap_or_else(|e| e.into_inner()) = app_namespace.to_string();
     THREAD.get_or_init(|| {
         let run = || {
-            let mut last = LastCopy::default();
             loop {
                 std::thread::sleep(LOOK_EVERY);
-                let ns = NAMESPACE.lock().unwrap_or_else(|e| e.into_inner()).clone();
-                if let Err(e) = refresh_google_copy(&ns, &mut last) {
+                let mut watched = watched();
+                let Watched { app_namespace, last } = &mut *watched;
+                if let Err(e) = refresh_google_copy(app_namespace, last) {
                     crate::flow_log::warn("Copy", format!("copy for the Google backup: {e}"));
                 }
             }
@@ -267,16 +292,19 @@ fn refresh_google_copy(app_namespace: &str, last: &mut LastCopy) -> Result<(), S
     let contacts = contacts_v1::contacts_change_version();
     let chats = crate::dm_transcript_store::chats_stamp(app_namespace);
     let unchanged = contacts == last.contacts && (chats == last.chats || !settings.messages);
-    if unchanged && last.at.is_some() {
+    // Android asked for the copy while there was no screen lock, got nothing, and must be told again.
+    let screen_lock = screen_lock_set();
+    let lock_is_new = screen_lock && !last.screen_lock;
+    if unchanged && !lock_is_new && last.at.is_some() {
         return Ok(());
     }
     // Every message changes the contact list too, so messages wait. A change of people does not.
     let people = chosen_people(app_namespace)?;
-    if people == last.people && last.at.is_some_and(|at| at.elapsed() < MESSAGES_EVERY) {
+    if people == last.people && !lock_is_new && last.at.is_some_and(|at| at.elapsed() < MESSAGES_EVERY) {
         return Ok(());
     }
     GoogleFiles::new(&cfg)?.write(&cfg, &ident, settings.messages, now_ms())?;
-    *last = LastCopy { contacts, people, chats, at: Some(Instant::now()) };
+    *last = LastCopy { contacts, people, chats, screen_lock, at: Some(Instant::now()) };
     tell_backup_service();
     Ok(())
 }
@@ -325,5 +353,43 @@ mod tests {
         assert!(!renews(), "a message, and a stranger");
         host::remove_contact(NS, FRIEND).unwrap();
         assert!(renews(), "removed");
+    }
+
+    /// The fingerprint only fetches the password for `unlock`.
+    #[test]
+    fn every_way_of_signing_in_keeps_the_copy_current() {
+        let _store = crate::dm_event_handler::tests::isolated_store(NS);
+        let me = crate::create_or_unlock_identity_v1(&cfg(NS), "pw").unwrap();
+        let (secret, algorithm) = (crate::keystore_v1::secret_key_hex_from_identity(&me), me.algorithm().wire_id());
+        let ways: [(&str, &dyn Fn() -> Result<UnlockedSession, String>); 3] = [
+            ("password", &|| host::unlock(NS, "pw")),
+            ("password page", &|| host::unlock_with_options(NS, "pw", None, None)),
+            ("private key", &|| host::unlock_with_private_key(NS, &secret, algorithm, "river lamp sofa")),
+        ];
+        for (name, sign_in) in ways {
+            *watched() = Watched::default();
+            sign_in().unwrap();
+            assert_eq!(watched().app_namespace, NS, "{name}");
+            host::lock();
+        }
+    }
+
+    #[test]
+    fn a_copy_that_was_switched_off_is_not_shown_as_saved_later() {
+        let _store = crate::dm_event_handler::tests::isolated_store(NS);
+        let me = crate::create_or_unlock_identity_v1(&cfg(NS), "pw").unwrap();
+        crate::session_runtime::install_unlocked_identity(me).unwrap();
+        host::set_copies(NS, true, true).unwrap();
+        assert_eq!(copy_status(NS).google_at_ms, None, "Android has not taken it yet");
+        let status = GoogleFiles::new(&cfg(NS)).unwrap().account().with_file_name("status");
+        std::fs::write(&status, "5000 ok").unwrap();
+        assert_eq!(copy_status(NS).google_at_ms, Some(5000));
+        std::fs::write(&status, "6000 no_lock").unwrap();
+        assert_eq!(copy_status(NS).google_at_ms, None);
+        std::fs::write(&status, "7000 ok").unwrap();
+        for on in [false, true] {
+            host::set_copies(NS, on, true).unwrap();
+            assert_eq!(copy_status(NS).google_at_ms, None, "on: {on}");
+        }
     }
 }
