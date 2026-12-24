@@ -454,8 +454,7 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(older_button)).clicked(actions) {
             if self.has_more {
-                self.window_limit = self.transcript_limit().saturating_add(50);
-                self.refresh_transcript(cx);
+                self.load_older(cx);
             }
         }
         // Hold-to-record: press starts, release on mic sends, slide-off cancels.

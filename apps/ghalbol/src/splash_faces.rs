@@ -795,9 +795,13 @@ script_mod! {
         }
     }
     // What both people think of the message above; it touches that bubble.
+    // Rows of `chat_log`. A render reuses the row drawn at the same place before, and what the new
+    // one does not name keeps its old value: every kind of row names all of its layout.
     let ReactionRow = View{
         width: Fill
         height: Fit
+        flow: Right
+        align: Align{x: 0.0}
         margin: Inset{left: 0. right: 0. top: -22. bottom: 0.}
         padding: Inset{left: 18. right: 18. top: 0. bottom: 0.}
         chip := RoundedView{
@@ -822,7 +826,10 @@ script_mod! {
     let DayMark = View{
         width: Fill
         height: Fit
+        flow: Right
         align: Align{x: 0.5}
+        margin: 0
+        padding: 0
         chip := RoundedView{
             width: Fit
             height: Fit

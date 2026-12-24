@@ -1,4 +1,6 @@
 //! What a person does with one message: hold it for options, swipe to answer, react, pin, delete.
+use std::collections::HashSet;
+
 use ghalbol_core::host::{self, ChatLine, Quote};
 use makepad_widgets::makepad_platform::event::TouchState;
 use makepad_widgets::*;
@@ -44,6 +46,10 @@ impl Row {
         }
     }
 
+    pub(crate) fn id(&self) -> &str {
+        &self.id
+    }
+
     fn is_text(&self) -> bool {
         self.kind.is_empty() || self.kind == "text"
     }
@@ -76,6 +82,36 @@ impl Row {
     }
 }
 
+/// What a transcript holds that was not painted before.
+#[derive(Default)]
+pub(crate) struct Fresh {
+    pub(crate) count: usize,
+    pub(crate) inbound: usize,
+    /// One of them was sent from here.
+    pub(crate) own: bool,
+}
+
+impl Fresh {
+    /// Lines above the first painted one are older messages that were loaded, not new ones.
+    pub(crate) fn of(painted: &[Row], lines: &[ChatLine]) -> Self {
+        let known: HashSet<&str> = painted.iter().map(|r| r.id.as_str()).filter(|id| !id.is_empty()).collect();
+        let start = lines.iter().position(|l| known.contains(l.message_id.as_str())).unwrap_or(0);
+        let mut fresh = Self::default();
+        for line in &lines[start..] {
+            if line.message_id.is_empty() || known.contains(line.message_id.as_str()) {
+                continue;
+            }
+            fresh.count += 1;
+            if line.outgoing {
+                fresh.own |= line.kind != "call_event";
+            } else {
+                fresh.inbound += 1;
+            }
+        }
+        fresh
+    }
+}
+
 /// Finger that may be answering a message.
 pub(crate) struct Swipe {
     touch: u64,
@@ -101,11 +137,11 @@ fn child_of_row(rows: &[Row], row: usize) -> usize {
 }
 
 impl App {
-    fn message_row(&self, id: &str) -> Option<usize> {
+    pub(crate) fn message_row(&self, id: &str) -> Option<usize> {
         self.chat_rows.iter().position(|r| !id.is_empty() && r.id == id)
     }
 
-    fn row_rect(&self, cx: &mut Cx, row: usize) -> Option<Rect> {
+    pub(crate) fn row_rect(&self, cx: &mut Cx, row: usize) -> Option<Rect> {
         let log = self.ui.view(cx, ids!(chat_log));
         let inner = log.borrow_mut()?;
         let (_, child) = inner.children.get(child_of_row(&self.chat_rows, row))?;
@@ -122,7 +158,7 @@ impl App {
             .filter(|&row| !self.chat_rows[row].id.is_empty())
     }
 
-    fn in_chat_log(&self, cx: &mut Cx, at: DVec2) -> bool {
+    pub(crate) fn in_chat_log(&self, cx: &mut Cx, at: DVec2) -> bool {
         self.page.is_empty()
             && self.open_photo.is_empty()
             && !self.call_covers_app()
@@ -130,10 +166,13 @@ impl App {
             && !self.ui_locked
             && !self.open_peer.is_empty()
             && self.ui.view(cx, ids!(chat_log)).area().rect(cx).contains(at)
+            && !(self.newest_button.is_some()
+                && self.ui.button(cx, ids!(newest_button)).area().rect(cx).contains(at))
     }
 
     /// Hold, right-click and swipe on a message. True when nothing else may see the event.
     pub(crate) fn message_pointer(&mut self, cx: &mut Cx, event: &Event) -> bool {
+        self.chat_taken_hold_of(cx, event);
         match event {
             Event::LongPress(press) => {
                 self.end_swipe(cx);
@@ -372,6 +411,10 @@ impl App {
         if self.ui.button(cx, ids!(reply_cancel_button)).clicked(actions) {
             self.set_reply(cx, None);
         }
+        if self.ui.button(cx, ids!(newest_button)).clicked(actions) {
+            self.pin_chat_bottom(cx);
+            self.sync_newest_button(cx);
+        }
         if self.ui.button(cx, ids!(pinned_button)).clicked(actions)
             && let Some(pinned) = self.pinned.clone()
         {
@@ -412,6 +455,8 @@ impl App {
         self.show_pinned(cx, None);
         self.swipe = None;
         self.reveal = None;
+        self.pin = None;
+        self.held = None;
         self.chat_rows.clear();
     }
 
@@ -437,7 +482,8 @@ impl App {
             self.window_limit = FIND_LIMIT;
             self.refresh_transcript(cx);
         }
-        self.pin_chat_frames = 0;
+        self.pin = None;
+        self.held = None;
         self.reveal_message(cx, id, true);
     }
 
@@ -469,7 +515,7 @@ impl App {
         }
     }
 
-    fn scroll_chat_by(&self, cx: &mut Cx, by: f64) {
+    pub(crate) fn scroll_chat_by(&self, cx: &mut Cx, by: f64) {
         let log = self.ui.view(cx, ids!(chat_log));
         // The status line is the first child: how far it left its place is the scroll position.
         let top = log.area().rect(cx).pos.y + 16.0;
@@ -507,6 +553,36 @@ mod tests {
         let found: Vec<usize> = (0..3).map(|i| child_of_row(&rows, i)).collect();
         // 0 status, 1 day, 2 message, 3 reactions, 4 message, 5 day, 6 message
         assert_eq!(found, [2, 4, 6]);
+    }
+
+    #[test]
+    fn new_messages_are_told_from_older_ones_that_were_loaded() {
+        let line = |id: &str, outgoing: bool, kind: &str| ChatLine {
+            outgoing,
+            text: String::new(),
+            delivery: String::new(),
+            kind: kind.into(),
+            duration_ms: 0,
+            audio_path: String::new(),
+            local_path: String::new(),
+            message_id: id.into(),
+            size_bytes: 0,
+            reply_to: None,
+            my_reaction: String::new(),
+            their_reaction: String::new(),
+            is_photo: false,
+            at_ms: 0,
+        };
+        let painted = [row("text", false, false, false)];
+        let told = |lines: &[ChatLine]| {
+            let f = Fresh::of(&painted, lines);
+            (f.count, f.inbound, f.own)
+        };
+        let m = || line("m", false, "text");
+        assert_eq!(told(&[line("old", true, "text"), m()]), (0, 0, false));
+        assert_eq!(told(&[m(), line("a", false, "text"), line("b", false, "voice")]), (2, 2, false));
+        assert_eq!(told(&[m(), line("a", true, "attachment_offer")]), (1, 0, true));
+        assert_eq!(told(&[m(), line("a", true, "call_event")]), (1, 0, false));
     }
 
     #[test]
