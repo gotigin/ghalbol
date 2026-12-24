@@ -38,7 +38,7 @@ cargo ghalbol-windows-dev           # development (com.ghalbol.debug, local dev 
 
 The development package reaches the dev servers of the machine that built it only when built with `GHALBOL_DEV_HOST=<that machine's LAN IP>` and the servers run with `GHALBOL_DEV_LAN=1` and the same `GHALBOL_DEV_HOST` (see [env/README.md](../env/README.md)); with the default `127.0.0.1` it looks for them on the Windows PC itself.
 
-Cross-builds `x86_64-pc-windows-gnu` with mingw. Opus is linked statically (`scripts/build_windows_opus.sh`) so the pack host’s Linux `libopus` is never used. The production exe has no console window and carries the Store/WACK manifest, version info and icon. Sideload with the MSI (per-user, no admin, `%LOCALAPPDATA%\Programs\Ghal Bol\`, Start Menu + Desktop, `ghalbol://`, sign-in autostart). The folder + **Setup.bat** path is still there for USB. **Uninstall** deletes identity/contacts/chats only if you confirm. Microsoft Store upload is the MSIX — [PUBLISH_WINDOWS_STORE.md](PUBLISH_WINDOWS_STORE.md).
+Cross-builds `x86_64-pc-windows-gnu` with mingw. The production exe has no console window and carries the Store/WACK manifest, version info and icon. Sideload with the MSI (per-user, no admin, `%LOCALAPPDATA%\Programs\Ghal Bol\`, Start Menu + Desktop, `ghalbol://`, sign-in autostart). The folder + **Setup.bat** path is still there for USB. **Uninstall** deletes identity/contacts/chats only if you confirm. Microsoft Store upload is the MSIX — [PUBLISH_WINDOWS_STORE.md](PUBLISH_WINDOWS_STORE.md).
 
 ### P0.2 Two-device test
 

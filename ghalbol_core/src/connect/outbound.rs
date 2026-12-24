@@ -397,8 +397,6 @@ async fn process_one(
                     emit_call_media(events_tx, &call_id, &pk, "voice_stopped", None);
                 }
             }
-            #[cfg(target_os = "android")]
-            crate::call_media::reset_voice_audio_mode_flag();
         }
         OutboundCmd::CallMediaSetMicMuted { call_id, muted } => {
             session.call_media_set_mic_muted(&call_id, muted);

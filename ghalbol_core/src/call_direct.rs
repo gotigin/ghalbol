@@ -7,7 +7,8 @@
 //! address that answers carries a QUIC connection:
 //!   - **video**: one QUIC stream per chunk, so a lost packet is resent without holding up others;
 //!   - **voice**: QUIC datagrams (RFC 9221), each repeating the packet before it, so a single
-//!     loss is not heard.
+//!     loss is not heard. While the path loses several in a row, an older packet goes along too
+//!     ([`LossGroups`]).
 //!
 //! Who is on the other end: each side makes a certificate for one attempt and sends its fingerprint
 //! in the `ice` signal, which is signed with the sender's identity and travels in the encrypted
@@ -22,9 +23,9 @@
 //! any common protocol or translator, or both behind routers with unpredictable ports, cannot
 //! connect directly.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, UdpSocket as StdUdpSocket};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
@@ -58,6 +59,13 @@ const MAX_CANDIDATES: usize = 32;
 /// keep-alives normally arrive all the time.
 const SILENT_AFTER: Duration = Duration::from_millis(1_500);
 const STATS_PERIOD: Duration = Duration::from_secs(10);
+/// How often the path is looked at.
+const TICK: Duration = Duration::from_millis(100);
+/// How far back the older voice copy may lie, in packets of 20 ms. The listener's sound is delayed
+/// by as much while such copies are needed.
+const MAX_COPY_BACK: usize = 6;
+/// How long a group of lost packets counts.
+const LOSS_MEMORY: Duration = Duration::from_secs(30);
 
 const PING: u8 = 1;
 const PONG: u8 = 2;
@@ -89,7 +97,10 @@ struct Slot {
 
 struct Link {
     conn: Connection,
-    last_voice: Mutex<Vec<u8>>,
+    /// The latest voice packets, newest first.
+    recent_voice: Mutex<VecDeque<Vec<u8>>>,
+    /// How far back the older copy lies; 0: only the packet before is repeated.
+    copy_back: AtomicUsize,
     /// Nothing arrives at the moment, not even keep-alives.
     silent: AtomicBool,
 }
@@ -144,13 +155,17 @@ pub async fn send(call_id: &str, video: bool, wire: Vec<u8>) -> Result<(), Vec<u
     let sent = if video {
         send_video(&link.conn, &wire).await
     } else {
-        let previous = link
-            .last_voice
-            .lock()
-            .map(|mut last| std::mem::replace(&mut *last, wire.clone()))
-            .unwrap_or_default();
+        let datagram = {
+            let mut recent = link.recent_voice.lock().unwrap_or_else(|e| e.into_inner());
+            recent.push_front(wire.clone());
+            recent.truncate(MAX_COPY_BACK + 1);
+            let back = link.copy_back.load(Ordering::Relaxed);
+            let copies = [1, back].into_iter().filter_map(|n| recent.get(n));
+            let room = link.conn.max_datagram_size().unwrap_or(0);
+            pack_voice(&wire, copies.take(if back > 1 { 2 } else { 1 }), room)
+        };
         link.conn
-            .send_datagram(pack_voice(&wire, &previous).into())
+            .send_datagram(datagram.into())
             .map_err(|e| e.to_string())
     };
     sent.map_err(|_| wire)
@@ -167,30 +182,81 @@ async fn send_video(conn: &Connection, wire: &[u8]) -> Result<(), String> {
     s.finish().map_err(|e| e.to_string())
 }
 
-/// `len(2 LE) || packet || previous packet`.
-fn pack_voice(wire: &[u8], previous: &[u8]) -> Vec<u8> {
-    let mut out = Vec::with_capacity(2 + wire.len() + previous.len());
-    out.extend_from_slice(&(wire.len() as u16).to_le_bytes());
-    out.extend_from_slice(wire);
-    out.extend_from_slice(previous);
+/// `(len(2 LE) || packet)*`, newest first. Copies that would not fit in `room` are left out.
+fn pack_voice<'a>(
+    wire: &[u8],
+    copies: impl IntoIterator<Item = &'a Vec<u8>>,
+    room: usize,
+) -> Vec<u8> {
+    let mut out = Vec::with_capacity(3 * (2 + wire.len()));
+    let mut add = |packet: &[u8]| {
+        out.extend_from_slice(&(packet.len() as u16).to_le_bytes());
+        out.extend_from_slice(packet);
+        out.len()
+    };
+    let mut len = add(wire);
+    for copy in copies {
+        if len + 2 + copy.len() <= room {
+            len = add(copy);
+        }
+    }
     out
 }
 
 /// Packets of one datagram, oldest first.
-fn unpack_voice(datagram: &[u8]) -> Vec<Vec<u8>> {
-    let Some((len, rest)) = datagram.split_first_chunk::<2>() else {
-        return Vec::new();
-    };
-    let len = usize::from(u16::from_le_bytes(*len));
-    if len > rest.len() {
-        return Vec::new();
+fn unpack_voice(mut datagram: &[u8]) -> Vec<Vec<u8>> {
+    let mut packets = Vec::new();
+    while let Some((len, rest)) = datagram.split_first_chunk::<2>() {
+        let Some((packet, rest)) = rest.split_at_checked(u16::from_le_bytes(*len).into()) else {
+            break;
+        };
+        packets.push(packet.to_vec());
+        datagram = rest;
     }
-    let (wire, previous) = rest.split_at(len);
-    [previous, wire]
-        .into_iter()
-        .filter(|p| !p.is_empty())
-        .map(<[u8]>::to_vec)
-        .collect()
+    packets.reverse();
+    packets
+}
+
+/// Watches how many packets in a row the path loses. Wi-Fi in particular can drop everything for
+/// 50 to 100 ms at a time, again and again, and then the packet before is lost as well.
+#[derive(Default)]
+struct LossGroups {
+    sent: u64,
+    lost: u64,
+    /// Packets sent per tick, smoothed. With video there are many more than voice packets.
+    pace: f64,
+    /// Lost since the last tick without a loss.
+    open: u64,
+    /// When each recent group ended, and how many voice packets long it was.
+    groups: VecDeque<(Instant, usize)>,
+}
+
+impl LossGroups {
+    /// Takes the path's totals once per [`TICK`]. Returns how far back the older copy should lie.
+    fn tick(&mut self, now: Instant, sent: u64, lost: u64) -> usize {
+        let (new_sent, new_lost) = (sent.saturating_sub(self.sent), lost.saturating_sub(self.lost));
+        (self.sent, self.lost) = (sent, lost);
+        self.pace += (new_sent as f64 - self.pace) * 0.1;
+        if new_lost > 0 {
+            self.open += new_lost;
+        } else if self.open > 0 {
+            let voice_per_tick = TICK.as_millis() as f64 / f64::from(crate::call_media::FRAME_MS);
+            let per_voice = (self.pace / voice_per_tick).max(1.0);
+            let len = (self.open as f64 / per_voice).round() as usize;
+            self.groups.push_back((now, len));
+            self.open = 0;
+        }
+        while self.groups.front().is_some_and(|(at, _)| now.duration_since(*at) > LOSS_MEMORY) {
+            self.groups.pop_front();
+        }
+        // The second longest: one bad moment is not a pattern.
+        let mut lens: Vec<usize> = self.groups.iter().map(|(_, len)| *len).collect();
+        lens.sort_unstable_by(|a, b| b.cmp(a));
+        match lens.get(1) {
+            Some(&len) if len > 1 => (len + 1).min(MAX_COPY_BACK),
+            _ => 0,
+        }
+    }
 }
 
 /// What the call provides to its direct path.
@@ -356,7 +422,8 @@ async fn run_attempt(
     );
     let link = Arc::new(Link {
         conn: conn.clone(),
-        last_voice: Mutex::new(Vec::new()),
+        recent_voice: Mutex::new(VecDeque::new()),
+        copy_back: AtomicUsize::new(0),
         silent: AtomicBool::new(false),
     });
     set_link(&hooks.call_id, Some(Arc::clone(&link)));
@@ -381,8 +448,9 @@ async fn receive(
     let our_addrs = local_addrs(port);
     let mut heard = conn.stats().udp_rx.datagrams;
     let mut heard_at = Instant::now();
-    let mut tick = tokio::time::interval(Duration::from_millis(100));
+    let mut tick = tokio::time::interval(TICK);
     let mut stats_at = Instant::now();
+    let mut losses = LossGroups::default();
     loop {
         let lost = tokio::select! {
             s = conn.accept_uni() => match s {
@@ -416,7 +484,10 @@ async fn receive(
                 if peer_attempt(offers) > attempt {
                     return Err("peer lost the path".into());
                 }
-                let now_heard = conn.stats().udp_rx.datagrams;
+                let stats = conn.stats();
+                let back = losses.tick(Instant::now(), stats.path.sent_packets, stats.path.lost_packets);
+                link.copy_back.store(back, Ordering::Relaxed);
+                let now_heard = stats.udp_rx.datagrams;
                 if now_heard != heard {
                     heard = now_heard;
                     heard_at = Instant::now();
@@ -438,15 +509,16 @@ async fn receive(
                 }
                 if stats_at.elapsed() >= STATS_PERIOD {
                     stats_at = Instant::now();
-                    let p = conn.stats().path;
+                    let p = stats.path;
                     native_log::info(
                         "call_direct",
                         format!(
-                            "path call_id={} rtt_ms={} sent={} lost={} cwnd={}",
+                            "path call_id={} rtt_ms={} sent={} lost={} received={} cwnd={} copy_back={back}",
                             hooks.call_id,
                             p.rtt.as_millis(),
                             p.sent_packets,
                             p.lost_packets,
+                            stats.udp_rx.datagrams,
                             p.cwnd
                         ),
                     );
@@ -912,11 +984,51 @@ mod tests {
     use super::*;
 
     #[test]
-    fn voice_datagram_repeats_the_previous_packet() {
-        assert_eq!(unpack_voice(&pack_voice(b"two", b"one")), vec![b"one".to_vec(), b"two".to_vec()]);
-        assert_eq!(unpack_voice(&pack_voice(b"one", b"")), vec![b"one".to_vec()]);
+    fn voice_datagram_carries_copies_that_fit() {
+        let copies = [b"two".to_vec(), b"one".to_vec()];
+        let all = [b"one".to_vec(), b"two".to_vec(), b"three".to_vec()];
+        assert_eq!(unpack_voice(&pack_voice(b"three", &copies, 1200)), all);
+        assert_eq!(unpack_voice(&pack_voice(b"three", &copies, 12)), all[1..]);
+        assert_eq!(unpack_voice(&pack_voice(b"three", &copies, 0)), all[2..]);
         assert!(unpack_voice(&[9]).is_empty());
         assert!(unpack_voice(&[9, 0, 1]).is_empty());
+    }
+
+    /// `per_tick` packets every tick; each entry of `lost` is lost one second after the last.
+    fn copy_back_after(per_tick: u64, lost: &[u64], quiet_secs: u64) -> usize {
+        let mut losses = LossGroups::default();
+        let (mut now, mut sent, mut all_lost, mut back) = (Instant::now(), 0, 0, 0);
+        let mut second = |lost: u64| {
+            for tick in 0..10 {
+                now += TICK;
+                sent += per_tick;
+                all_lost += if tick == 5 { lost } else { 0 };
+                back = losses.tick(now, sent, all_lost);
+            }
+            back
+        };
+        for _ in 0..5 {
+            second(0);
+        }
+        let mut last = 0;
+        for lost in lost {
+            last = second(*lost);
+        }
+        for _ in 0..quiet_secs {
+            last = second(0);
+        }
+        last
+    }
+
+    #[test]
+    fn older_copy_follows_the_length_of_the_losses() {
+        assert_eq!(copy_back_after(5, &[], 0), 0);
+        assert_eq!(copy_back_after(5, &[1, 1, 1, 1], 0), 0, "the packet before covers these");
+        assert_eq!(copy_back_after(5, &[9], 0), 0, "once is not a pattern");
+        assert_eq!(copy_back_after(5, &[4, 3, 4], 0), 5);
+        assert_eq!(copy_back_after(5, &[30, 30], 0), MAX_COPY_BACK);
+        assert_eq!(copy_back_after(100, &[40, 40], 0), 3, "most of these are video");
+        assert_eq!(copy_back_after(5, &[4, 4], 32), 0, "forgotten when the path is good again");
     }
 
     #[test]
@@ -981,7 +1093,7 @@ mod tests {
         send_video(&a, b"frame").await.unwrap();
         let got = b.accept_uni().await.unwrap().read_to_end(MAX_STREAM).await.unwrap();
         assert_eq!(got, b"\x02frame");
-        b.send_datagram(pack_voice(b"voice", b"").into()).unwrap();
+        b.send_datagram(pack_voice(b"voice", &[], 0).into()).unwrap();
         assert_eq!(unpack_voice(&a.read_datagram().await.unwrap()), vec![b"voice".to_vec()]);
     }
 

@@ -3,7 +3,7 @@
 //! Pipeline (see `docs/GHALBOL_CALL_NATIVE_V2.md`):
 //! ```text
 //! capture PCM ─▶ encode ─▶ seal (identity key) ─▶ wire bytes ─▶ [transport]
-//! [transport] ─▶ wire bytes ─▶ open ─▶ jitter buffer ─▶ decode(PLC) ─▶ playout PCM
+//! [transport] ─▶ wire bytes ─▶ open ─▶ jitter buffer (decode, conceal, adapt delay) ─▶ playout PCM
 //! ```
 //! This module owns encode/decode, per-frame crypto, and the jitter buffer.
 //! Audio device I/O and echo cancellation live beside this engine. The session
@@ -29,22 +29,27 @@ pub fn android_p2p_context_ready() -> bool {
 #[cfg(not(target_os = "android"))]
 pub use android_audio::set_speakerphone;
 #[cfg(target_os = "android")]
-pub use android_audio::{ensure_voice_audio_mode, reset_voice_audio_mode_flag, set_speakerphone};
+pub use android_audio::{CallAudioRoute, set_speakerphone};
 #[cfg(test)]
 pub use codec::NullCodec;
 pub use codec::{
     AudioCodec, FRAME_MS, FRAME_SAMPLES, OpusDecoderCodec, OpusEncoderCodec, SAMPLE_RATE_HZ,
 };
-pub use jitter::Playout;
 pub use session::{MediaControls, run_media_session};
 
+use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 static SPEAKER_ON: AtomicBool = AtomicBool::new(true);
 
-/// Desktop playout follows this. Android uses the earpiece/speaker route as well.
+/// Desktop playout follows this. Android picks the loudspeaker or the earpiece by it.
 pub fn set_desktop_speaker_on(on: bool) {
     SPEAKER_ON.store(on, Ordering::Relaxed);
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn speaker_on() -> bool {
+    SPEAKER_ON.load(Ordering::Relaxed)
 }
 
 #[cfg(not(target_os = "android"))]
@@ -52,9 +57,18 @@ pub fn desktop_speaker_on() -> bool {
     SPEAKER_ON.load(Ordering::Relaxed)
 }
 
-pub(crate) use crypto::MediaCrypto;
+fn log_audio_info(msg: String) {
+    crate::p2p::native_log::info("call_audio", &msg);
+}
+
+fn log_audio_warn(msg: String) {
+    crate::p2p::native_log::warn("call_audio", &msg);
+}
+
 use crypto::MAX_AUDIO_CODEC_BYTES;
-use jitter::JitterBuffer;
+pub(crate) use crypto::MediaCrypto;
+use jitter::{DecoderFactory, VoiceReceiver};
+use neteq::api::clock::SystemClock;
 
 /// One decoded/encoded media frame moving through the engine.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -69,10 +83,6 @@ pub struct MediaFrame {
     /// Codec payload.
     pub payload: Vec<u8>,
 }
-
-/// Default prebuffer / cap (in 20 ms frames): 4 → 80 ms prebuffer, 16 → 320 ms cap.
-pub const DEFAULT_JITTER_TARGET: usize = 4;
-pub const DEFAULT_JITTER_MAX: usize = 16;
 
 /// True when the local identity sorts lexicographically lower than the peer —
 /// used to pick opposite crypto directions on the two sides (see [`crypto`]).
@@ -90,8 +100,7 @@ pub fn local_is_a(local_identity_wire: &str, peer_identity_wire: &str) -> bool {
 pub struct MediaEngine {
     crypto: MediaCrypto,
     encoder: Box<dyn AudioCodec>,
-    decoder: Box<dyn AudioCodec>,
-    jitter: JitterBuffer,
+    receiver: VoiceReceiver,
     tx_seq: u64,
     #[cfg(test)]
     rx_count: u64,
@@ -104,44 +113,25 @@ impl MediaEngine {
         frame_key: &[u8; 32],
         local_is_a: bool,
         encoder: Box<dyn AudioCodec>,
-        decoder: Box<dyn AudioCodec>,
-    ) -> Self {
-        Self::with_jitter(
-            frame_key,
-            local_is_a,
-            encoder,
-            decoder,
-            DEFAULT_JITTER_TARGET,
-            DEFAULT_JITTER_MAX,
-        )
-    }
-
-    /// Production engine using Opus (Voip + FEC) encoder/decoder.
-    pub fn new_opus(frame_key: &[u8; 32], local_is_a: bool) -> Result<Self, String> {
-        let encoder = Box::new(OpusEncoderCodec::new()?);
-        let decoder = Box::new(OpusDecoderCodec::new()?);
-        Ok(Self::new(frame_key, local_is_a, encoder, decoder))
-    }
-
-    pub fn with_jitter(
-        frame_key: &[u8; 32],
-        local_is_a: bool,
-        encoder: Box<dyn AudioCodec>,
-        decoder: Box<dyn AudioCodec>,
-        jitter_target: usize,
-        jitter_max: usize,
-    ) -> Self {
-        Self {
+        decoder: DecoderFactory,
+    ) -> Result<Self, String> {
+        Ok(Self {
             crypto: MediaCrypto::new(frame_key, local_is_a),
             encoder,
-            decoder,
-            jitter: JitterBuffer::new(jitter_target, jitter_max),
+            receiver: VoiceReceiver::new(decoder, Arc::new(SystemClock))?,
             tx_seq: 0,
             #[cfg(test)]
             rx_count: 0,
             #[cfg(test)]
             rx_open_failures: 0,
-        }
+        })
+    }
+
+    /// Production engine using Opus (Voip + FEC) encoder/decoder.
+    pub fn new_opus(frame_key: &[u8; 32], local_is_a: bool) -> Result<Self, String> {
+        let encoder = Box::new(OpusEncoderCodec::new()?);
+        let decoder: DecoderFactory = Arc::new(|| Ok(Box::new(OpusDecoderCodec::new()?)));
+        Self::new(frame_key, local_is_a, encoder, decoder)
     }
 
     /// Capture path: encode + seal one 20 ms PCM frame into wire bytes to send.
@@ -180,8 +170,7 @@ impl MediaEngine {
                 {
                     self.rx_count += 1;
                 }
-                self.jitter.push(frame);
-                Ok(())
+                self.receiver.push(&frame).map_err(|e| e.to_string())
             }
             Err(e) => {
                 #[cfg(test)]
@@ -193,17 +182,9 @@ impl MediaEngine {
         }
     }
 
-    /// Playout tick (every 20 ms): produce the next PCM frame for the speaker.
-    pub fn on_playout(&mut self, out: &mut Vec<i16>) -> Result<(), String> {
-        match self.jitter.pop() {
-            Playout::Frame(f) => self.decoder.decode(Some(&f.payload), out),
-            Playout::Conceal => self.decoder.decode(None, out),
-            Playout::Silence => {
-                out.clear();
-                out.resize(FRAME_SAMPLES, 0);
-                Ok(())
-            }
-        }
+    /// The next 20 ms for the speaker.
+    pub fn on_playout(&mut self, out: &mut Vec<i16>) {
+        self.receiver.pop(out);
     }
 
     #[cfg(test)]
@@ -221,15 +202,20 @@ impl MediaEngine {
         self.tx_seq = v;
     }
 
+    /// How the peer's voice has arrived and played so far, for the log.
+    pub fn receive_report(&self) -> String {
+        self.receiver.report()
+    }
+
     /// Teardown: drop jitter state so codec payloads are not retained after stop.
     pub fn reset_receive_state(&mut self) {
-        self.jitter.clear();
+        self.receiver.clear();
     }
 }
 
 impl Drop for MediaEngine {
     fn drop(&mut self) {
-        self.jitter.clear();
+        self.receiver.clear();
     }
 }
 
@@ -251,35 +237,30 @@ mod tests {
             .collect()
     }
 
-    fn engine_a() -> MediaEngine {
-        MediaEngine::new(&key(), true, Box::new(NullCodec), Box::new(NullCodec))
-    }
-    fn engine_b() -> MediaEngine {
-        MediaEngine::new(&key(), false, Box::new(NullCodec), Box::new(NullCodec))
+    fn null_engine(key: &[u8; 32], local_is_a: bool) -> MediaEngine {
+        let decoder: DecoderFactory = Arc::new(|| Ok(Box::new(NullCodec)));
+        MediaEngine::new(key, local_is_a, Box::new(NullCodec), decoder).unwrap()
     }
 
+    fn engine_a() -> MediaEngine {
+        null_engine(&key(), true)
+    }
+    fn engine_b() -> MediaEngine {
+        null_engine(&key(), false)
+    }
+
+    /// The voice, once it plays, must hold what was sent.
     #[test]
-    fn round_trip_in_order() {
+    fn round_trip_plays_what_was_sent() {
         let mut a = engine_a();
         let mut b = engine_b();
-        // A sends enough frames to fill B's prebuffer.
-        let mut wires = Vec::new();
-        for i in 0..(DEFAULT_JITTER_TARGET + 2) {
-            wires.push(a.on_capture(&ramp(i as i16)).unwrap());
-        }
-        for w in &wires {
-            b.on_wire(w).unwrap();
-        }
-        // First DEFAULT_JITTER_TARGET-ish ticks: once started, frames come out in order.
-        let mut got = Vec::new();
+        let level = vec![5_000i16; FRAME_SAMPLES];
         let mut out = Vec::new();
-        for _ in 0..(DEFAULT_JITTER_TARGET + 2) {
-            b.on_playout(&mut out).unwrap();
-            got.push(out.clone());
+        for _ in 0..50 {
+            b.on_wire(&a.on_capture(&level).unwrap()).unwrap();
+            b.on_playout(&mut out);
         }
-        // At least the first sent frame must reappear intact among playout.
-        assert!(got.iter().any(|f| *f == ramp(0)));
-        assert!(got.iter().any(|f| *f == ramp(1)));
+        assert_eq!(out, level);
         assert_eq!(b.open_failures(), 0);
     }
 
@@ -287,51 +268,23 @@ mod tests {
     fn reorder_is_sorted_on_playout() {
         let mut a = engine_a();
         let mut b = engine_b();
-        let w: Vec<Vec<u8>> = (0..6)
-            .map(|i| a.on_capture(&ramp(i as i16 * 100)).unwrap())
+        // Each frame is louder than the one before it.
+        let wires: Vec<Vec<u8>> = (1..=20)
+            .map(|i| a.on_capture(&vec![i * 500; FRAME_SAMPLES]).unwrap())
             .collect();
-        // Deliver out of order.
-        for idx in [2usize, 0, 1, 4, 3, 5] {
-            b.on_wire(&w[idx]).unwrap();
-        }
-        let mut out = Vec::new();
-        let mut seq_pcm = Vec::new();
-        for _ in 0..6 {
-            b.on_playout(&mut out).unwrap();
-            if out != vec![0i16; FRAME_SAMPLES] {
-                seq_pcm.push(out.clone());
+        for pair in wires.chunks(2) {
+            for wire in pair.iter().rev() {
+                b.on_wire(wire).unwrap();
             }
         }
-        // Frames 0..n appear in ascending order (no shuffling survived).
-        let first = seq_pcm.iter().position(|f| *f == ramp(0)).unwrap();
-        let second = seq_pcm.iter().position(|f| *f == ramp(100)).unwrap();
-        assert!(first < second);
-    }
-
-    #[test]
-    fn missing_frame_triggers_conceal_then_continues() {
-        let mut a = engine_a();
-        let mut b = engine_b();
-        let w: Vec<Vec<u8>> = (0..(DEFAULT_JITTER_TARGET + 3))
-            .map(|i| a.on_capture(&ramp(i as i16 + 1)).unwrap())
-            .collect();
-        // Drop seq 1 (index 1); deliver the rest.
-        for (i, wire) in w.iter().enumerate() {
-            if i == 1 {
-                continue;
-            }
-            b.on_wire(wire).unwrap();
-        }
         let mut out = Vec::new();
-        let mut produced = Vec::new();
-        for _ in 0..w.len() {
-            b.on_playout(&mut out).unwrap();
-            produced.push(out.clone());
+        let mut loudness = Vec::new();
+        for _ in 0..10 {
+            b.on_playout(&mut out);
+            loudness.push(out[FRAME_SAMPLES - 1]);
         }
-        // Concealment for the dropped frame = silence (NullCodec), but later
-        // frames still play, proving the buffer advanced past the gap.
-        assert!(produced.iter().any(|f| *f == ramp(1))); // seq 0 (base 1)
-        assert!(produced.iter().any(|f| *f == ramp(3))); // seq 2 (base 3) survived the gap
+        assert!(loudness.is_sorted(), "{loudness:?}");
+        assert!(loudness[9] >= 5_000, "{loudness:?}");
     }
 
     #[test]
@@ -351,7 +304,7 @@ mod tests {
         let mut a = engine_a();
         let mut other = [0u8; 32];
         other[0] = 0xAA;
-        let mut b = MediaEngine::new(&other, false, Box::new(NullCodec), Box::new(NullCodec));
+        let mut b = null_engine(&other, false);
         let wire = a.on_capture(&ramp(9)).unwrap();
         assert!(b.on_wire(&wire).is_err());
     }
@@ -382,7 +335,7 @@ mod tests {
         assert_eq!(b.frames_received(), 1);
         b.reset_receive_state();
         let mut out = Vec::new();
-        b.on_playout(&mut out).unwrap();
+        b.on_playout(&mut out);
         assert_eq!(out, vec![0i16; FRAME_SAMPLES]);
     }
 
@@ -404,16 +357,14 @@ mod tests {
         let tone: Vec<i16> = (0..FRAME_SAMPLES)
             .map(|i| ((i as f32 * 0.05).sin() * 8000.0) as i16)
             .collect();
-        let wires: Vec<Vec<u8>> = (0..(DEFAULT_JITTER_TARGET + 2))
-            .map(|_| a.on_capture(&tone).unwrap())
-            .collect();
+        let wires: Vec<Vec<u8>> = (0..20).map(|_| a.on_capture(&tone).unwrap()).collect();
         for w in &wires {
             b.on_wire(w).unwrap();
         }
         let mut out = Vec::new();
         let mut decoded_any = false;
-        for _ in 0..(DEFAULT_JITTER_TARGET + 2) {
-            b.on_playout(&mut out).unwrap();
+        for _ in 0..20 {
+            b.on_playout(&mut out);
             assert_eq!(
                 out.len(),
                 FRAME_SAMPLES,

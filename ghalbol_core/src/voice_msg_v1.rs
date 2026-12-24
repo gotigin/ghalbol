@@ -178,7 +178,7 @@ pub fn decode_opus_blob_to_pcm(blob: &[u8]) -> Result<Vec<i16>, String> {
         }
         let pkt = &blob[i..i + len];
         i += len;
-        dec.decode(Some(pkt), &mut frame)?;
+        dec.decode(pkt, &mut frame)?;
         if out.len().saturating_add(frame.len()) > max_pcm {
             return Err("opus decode exceeds max duration".to_string());
         }

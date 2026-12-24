@@ -58,7 +58,10 @@ socket2 = "0.6"
 fs4 = "0.13"
 reqwest = { version = "0.13", default-features = false, features = ["blocking", "json", "rustls", "socks"] }
 tokio-socks = "0.5"
-audiopus = "0.2"
+ropus = "0.14"
+# Voice receive buffer. No default features: they pull in a player, a web server and a decoder.
+neteq = { version = "1.0.4", default-features = false }
+rtrb = "0.3"
 sonora = "0.3"
 
 [target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dependencies]
@@ -81,6 +84,8 @@ jni = { version = "0.22", default-features = false }
 rustls-platform-verifier = { version = "0.7", features = ["jni"] }
 cpal = { version = "0.15", features = ["oboe-shared-stdcxx"] }
 ndk-context = "0.1"
+# Call sound: cpal cannot ask Android for a voice call stream. Same version cpal uses.
+oboe = { version = "0.6", features = ["java-interface", "shared-stdcxx"] }
 openh264 = "0.9"
 rqrr = "0.9"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
@@ -90,6 +95,7 @@ flate2 = "1"
 
 [dev-dependencies]
 tempfile = "3"
+tokio = { version = "1", features = ["test-util"] }
 qrcode = { version = "0.14", features = ["image"] }
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 ghalbol_coord = { path = "../ghalbol_coord" }
