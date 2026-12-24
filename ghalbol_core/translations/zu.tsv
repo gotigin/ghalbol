@@ -306,7 +306,6 @@ msg_saved_to	Kulondolozwe ku-{path}
 msg_saved_to_downloads_as	Kulondolozwe ku-Okulandiwe njengo-{name}
 msg_could_not_save_attachment	Ayikwazanga ukulondoloza okunamathiselwe: {error}
 msg_attachment_missing	Ifayela elinamathiselwe alitholakali
-msg_attachment_too_large_to_save	Ifayela elinamathiselwe likhulu kakhulu ukuthi lilondolozwe
 msg_attachment_too_large	Ifayela elinamathiselwe likhulu kakhulu.
 msg_attachment_empty	Okunamathiselwe akunalutho.
 msg_attachment_offer_expired	Okunamathiselwe akusatholakali.

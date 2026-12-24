@@ -306,7 +306,6 @@ msg_saved_to	Sačuvano u {path}
 msg_saved_to_downloads_as	Sačuvano u Preuzimanja kao {name}
 msg_could_not_save_attachment	Prilog se nije mogao sačuvati: {error}
 msg_attachment_missing	Datoteka priloga nedostaje
-msg_attachment_too_large_to_save	Datoteka priloga prevelika je za čuvanje
 msg_attachment_too_large	Datoteka priloga je prevelika.
 msg_attachment_empty	Prilog je prazan.
 msg_attachment_offer_expired	Ponuda priloga je istekla.

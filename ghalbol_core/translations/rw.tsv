@@ -306,7 +306,6 @@ msg_saved_to	Byabitswe muri {path}
 msg_saved_to_downloads_as	Byabitswe muri Downloads nka {name}
 msg_could_not_save_attachment	Umugereka ntiwashoboye kubikwa: {error}
 msg_attachment_missing	Dosiye y'umugereka ntiboneka
-msg_attachment_too_large_to_save	Dosiye y'umugereka ni nini cyane ku buryo itabikwa
 msg_attachment_too_large	Dosiye y'umugereka ni nini cyane.
 msg_attachment_empty	Umugereka nta kintu urimo.
 msg_attachment_offer_expired	Igihe cy'umugereka cyarangiye.

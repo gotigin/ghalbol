@@ -306,7 +306,6 @@ msg_saved_to	Saqlandi: {path}
 msg_saved_to_downloads_as	«Yuklanmalar» jildiga {name} sifatida saqlandi
 msg_could_not_save_attachment	Biriktirmani saqlab boʻlmadi: {error}
 msg_attachment_missing	Biriktirma fayli yoʻq
-msg_attachment_too_large_to_save	Biriktirma fayli saqlash uchun juda katta
 msg_attachment_too_large	Biriktirma fayli juda katta.
 msg_attachment_empty	Biriktirma boʻsh.
 msg_attachment_offer_expired	Fayl muddati tugadi, uni endi yuklab olib boʻlmaydi.

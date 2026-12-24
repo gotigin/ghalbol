@@ -306,7 +306,6 @@ msg_saved_to	Guardado en {path}
 msg_saved_to_downloads_as	Guardado en Descargas como {name}
 msg_could_not_save_attachment	No se pudo guardar el adjunto: {error}
 msg_attachment_missing	Falta el archivo adjunto
-msg_attachment_too_large_to_save	El archivo adjunto es demasiado grande para guardarlo
 msg_attachment_too_large	El archivo adjunto es demasiado grande.
 msg_attachment_empty	El adjunto está vacío.
 msg_attachment_offer_expired	El archivo ya no está disponible para descargar.

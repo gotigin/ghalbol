@@ -306,7 +306,6 @@ msg_saved_to	បាន​រក្សា​ទុក​ទៅ {path}
 msg_saved_to_downloads_as	បាន​រក្សា​ទុក​ក្នុង​ការ​ទាញ​យក​ជា {name}
 msg_could_not_save_attachment	មិន​អាច​រក្សា​ទុក​ឯកសារ​ភ្ជាប់​បាន: {error}
 msg_attachment_missing	រក​មិន​ឃើញ​ឯកសារ​ភ្ជាប់
-msg_attachment_too_large_to_save	ឯកសារ​ភ្ជាប់​ធំ​ពេក​មិន​អាច​រក្សា​ទុក​បាន
 msg_attachment_too_large	ឯកសារ​ភ្ជាប់​ធំ​ពេក។
 msg_attachment_empty	ឯកសារ​ភ្ជាប់​ទទេ។
 msg_attachment_offer_expired	ឯកសារ​ភ្ជាប់​បាន​ផុត​កំណត់។

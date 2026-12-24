@@ -306,7 +306,6 @@ msg_saved_to	{path} मे सहेजल गेल
 msg_saved_to_downloads_as	डाउनलोड फोल्डरमे {name} नामसँ सहेजल गेल
 msg_could_not_save_attachment	अटैचमेंट सहेजल नहि जा सकल: {error}
 msg_attachment_missing	अटैचमेंट फाइल नहि भेटल
-msg_attachment_too_large_to_save	अटैचमेंट फाइल सहेजबाक लेल बहुत पैघ अछि
 msg_attachment_too_large	अटैचमेंट फाइल बहुत पैघ अछि।
 msg_attachment_empty	अटैचमेंट खाली अछि।
 msg_attachment_offer_expired	ई फाइल आब उपलब्ध नहि अछि — पठेबाक अवधि समाप्त भऽ गेल।

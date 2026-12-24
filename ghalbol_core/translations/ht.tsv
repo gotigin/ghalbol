@@ -306,7 +306,6 @@ msg_saved_to	Sere nan {path}
 msg_saved_to_downloads_as	Sere nan Telechajman sou non {name}
 msg_could_not_save_attachment	Pa t ka sere fichye tache a: {error}
 msg_attachment_missing	Fichye tache a manke
-msg_attachment_too_large_to_save	Fichye tache a twò gwo pou sere
 msg_attachment_too_large	Fichye tache a twò gwo.
 msg_attachment_empty	Fichye tache a vid.
 msg_attachment_offer_expired	Fichye tache a pa disponib ankò (li ekspire).
