@@ -346,25 +346,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
 
 [[package]]
-name = "audiopus"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3743519567e9135cf6f9f1a509851cb0c8e4cb9d66feb286668afb1923bec458"
-dependencies = [
- "audiopus_sys",
-]
-
-[[package]]
-name = "audiopus_sys"
-version = "0.1.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "927791de46f70facea982dbfaf19719a41ce6064443403be631a85de6a58fff9"
-dependencies = [
- "log",
- "pkg-config 0.3.33",
-]
-
-[[package]]
 name = "autocfg"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1877,7 +1858,6 @@ version = "0.1.0"
 dependencies = [
  "aes-gcm",
  "argon2",
- "audiopus",
  "axum",
  "base64",
  "bs58",
@@ -1901,8 +1881,10 @@ dependencies = [
  "jni 0.22.4",
  "mdns-sd",
  "ndk-context",
+ "neteq",
  "nokhwa",
  "notify-rust",
+ "oboe",
  "openh264",
  "p256",
  "qrcode",
@@ -1910,7 +1892,9 @@ dependencies = [
  "rand_core 0.6.4",
  "rcgen",
  "reqwest",
+ "ropus",
  "rqrr",
+ "rtrb",
  "rustls",
  "rustls-platform-verifier",
  "secp256k1",
@@ -3374,6 +3358,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "neteq"
+version = "1.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ad466397939162761da9c525e3805dd65017d8d560e2992ca23adaf441c64d30"
+dependencies = [
+ "log",
+ "serde",
+ "thiserror 1.0.69",
+ "web-time",
+]
+
+[[package]]
 name = "nokhwa"
 version = "0.10.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4293,6 +4289,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "ropus"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fa776f60b349773df5eb7f167ac6b2549d6e965a925e0335bc47e95a5b2b5ffd"
+dependencies = [
+ "cc",
+ "wide",
+]
+
+[[package]]
 name = "rqrr"
 version = "0.9.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4312,6 +4318,12 @@ dependencies = [
  "hashbrown 0.16.1 (registry+https://github.com/rust-lang/crates.io-index)",
  "thiserror 2.0.18 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
+
+[[package]]
+name = "rtrb"
+version = "0.3.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "342e1478a6e1c839e7405033eabfdc954d4d5dabd39f34e83420a43a95acfb04"
 
 [[package]]
 name = "rusqlite"

@@ -1,9 +1,12 @@
-//! Echo cancellation for call audio. Sonora processes 10 ms frames. The call
+//! Microphone clean-up for call audio: echo cancellation, noise suppression, and even volume
+//! (quiet voices are raised, never above the limiter). Sonora processes 10 ms frames. The call
 //! engine uses 20 ms frames, so each frame is two chunks.
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
-use sonora::config::EchoCanceller;
+use sonora::config::{
+    AdaptiveDigital, EchoCanceller, GainController2, MaxProcessingRate, NoiseSuppression, Pipeline,
+};
 use sonora::{AudioProcessing, Config, StreamConfig};
 
 use super::SAMPLE_RATE_HZ;
@@ -34,7 +37,21 @@ impl CallAec {
     fn canceller() -> AudioProcessing {
         let stream = StreamConfig::new(SAMPLE_RATE_HZ, 1);
         let config = Config {
+            pipeline: Pipeline {
+                maximum_internal_processing_rate: MaxProcessingRate::Rate48kHz,
+                ..Pipeline::default()
+            },
             echo_canceller: Some(EchoCanceller::default()),
+            noise_suppression: Some(NoiseSuppression::default()),
+            gain_controller2: Some(GainController2 {
+                // The default gain (up to 50 dB) also raises the hiss while nobody speaks.
+                adaptive_digital: Some(AdaptiveDigital {
+                    initial_gain_db: 6.0,
+                    max_gain_db: 24.0,
+                    ..AdaptiveDigital::default()
+                }),
+                ..GainController2::default()
+            }),
             ..Config::default()
         };
         AudioProcessing::builder()
@@ -48,7 +65,10 @@ impl CallAec {
     /// echo is better than a call without sound.
     fn guarded(&mut self, step: impl FnOnce(&mut Self) -> bool) -> bool {
         catch_unwind(AssertUnwindSafe(|| step(self))).unwrap_or_else(|_| {
-            crate::p2p::native_log::error("call_audio", "echo canceller failed, starting a new one");
+            crate::p2p::native_log::error(
+                "call_audio",
+                "echo canceller failed, starting a new one",
+            );
             self.apm = Self::canceller();
             false
         })
@@ -162,6 +182,60 @@ mod tests {
         let frame = vec![100i16; CHUNK * 2];
         aec.observe_playout(&frame);
         assert_eq!(aec.clean_capture(&frame).len(), frame.len());
+    }
+
+    fn noise(seed: &mut u32, level: i32) -> i16 {
+        *seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        (((*seed >> 16) as i16 as i32 * level) / 32_768) as i16
+    }
+
+    #[test]
+    fn steady_noise_is_reduced() {
+        let mut aec = CallAec::new();
+        let mut seed = 1;
+        let (mut mic, mut out) = (Vec::new(), Vec::new());
+        for _ in 0..500 {
+            mic = (0..CHUNK * 2).map(|_| noise(&mut seed, 400)).collect();
+            out = aec.clean_capture(&mic);
+        }
+        assert!(
+            rms(&out) < rms(&mic) * 0.5,
+            "{} of {}",
+            rms(&out),
+            rms(&mic)
+        );
+    }
+
+    /// A voice-like sound: harmonics of a gliding pitch, in syllables.
+    #[test]
+    fn a_quiet_voice_is_raised() {
+        let mut aec = CallAec::new();
+        let (mut phase, mut mic_all, mut out_all) = (0.0f64, Vec::new(), Vec::new());
+        for frame in 0..750usize {
+            let mic: Vec<i16> = (0..CHUNK * 2)
+                .map(|i| {
+                    let t = (frame * CHUNK * 2 + i) as f64 / f64::from(SAMPLE_RATE_HZ);
+                    let pitch = 130.0 + 25.0 * (t * 4.0).sin();
+                    phase += std::f64::consts::TAU * pitch / f64::from(SAMPLE_RATE_HZ);
+                    let syllable = (t * 3.0 * std::f64::consts::TAU).sin().max(0.0);
+                    let sum: f64 = (1..=20)
+                        .map(|h| (phase * f64::from(h)).sin() / f64::from(h))
+                        .sum();
+                    (sum * syllable * 150.0) as i16
+                })
+                .collect();
+            let out = aec.clean_capture(&mic);
+            if frame >= 500 {
+                mic_all.extend(mic);
+                out_all.extend(out);
+            }
+        }
+        assert!(
+            rms(&out_all) > rms(&mic_all) * 3.0,
+            "{} from {}",
+            rms(&out_all),
+            rms(&mic_all)
+        );
     }
 
     #[test]

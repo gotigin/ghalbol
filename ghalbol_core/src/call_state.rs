@@ -490,16 +490,17 @@ pub fn apply_inbound_ex(
     Ok(())
 }
 
+/// These tests share the one call table and the one active call of the process.
+#[cfg(test)]
+pub(crate) fn lock_call_state_tests() -> std::sync::MutexGuard<'static, ()> {
+    static L: OnceLock<Mutex<()>> = OnceLock::new();
+    L.get_or_init(|| Mutex::new(())).lock().unwrap()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::call_sig_v1::CallSigKind;
-    use std::sync::{Mutex, OnceLock};
-
-    fn lock_call_state_tests() -> std::sync::MutexGuard<'static, ()> {
-        static L: OnceLock<Mutex<()>> = OnceLock::new();
-        L.get_or_init(|| Mutex::new(())).lock().unwrap()
-    }
 
     #[test]
     fn invite_is_live_when_our_clock_is_behind() {
