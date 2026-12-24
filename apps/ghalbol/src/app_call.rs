@@ -60,10 +60,7 @@ fn call_state_text(view: &CallView, connecting: Option<&str>, secs: u64) -> Stri
             if let Some(line) = connecting {
                 return i18n::shown(line);
             }
-            // By the cameras, which both sides know: whether a video session is still open differs
-            // between the two devices once both cameras are off.
-            let any_camera = view.camera_on || view.remote_video_on;
-            let kind = i18n::tr(if any_camera { "msg_call_video" } else { "msg_call_voice" });
+            let kind = i18n::tr(if view.video { "msg_call_video" } else { "msg_call_voice" });
             let time = call_clock(secs);
             let line = i18n::trf("msg_call_duration", &[("kind", &kind), ("time", &time)]);
             if view.direct {
@@ -549,19 +546,6 @@ mod tests {
         assert_eq!(call_clock(0), "0:00");
         assert_eq!(call_clock(75), "1:15");
         assert_eq!(call_clock(3_725), "1:02:05");
-    }
-
-    #[test]
-    fn both_devices_name_the_call_alike() {
-        let line = |video, camera_on, remote_video_on| {
-            let phase = CallPhase::Connected;
-            call_state_text(&CallView { phase, video, camera_on, remote_video_on, ..CallView::default() }, None, 5)
-        };
-        // One camera on, seen from its owner and from the other side.
-        assert_eq!(line(true, true, false), line(true, false, true));
-        // Both off: one device may still hold the video session open.
-        assert_eq!(line(true, false, false), line(false, false, false));
-        assert_ne!(line(true, true, false), line(false, false, false));
     }
 
     #[test]

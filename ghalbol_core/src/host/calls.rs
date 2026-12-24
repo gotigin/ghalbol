@@ -305,9 +305,29 @@ pub fn call_shows_video() -> bool {
 }
 
 fn call_shows_video_from(status: &Value) -> bool {
-    status.get("video_active").and_then(|v| v.as_bool()) == Some(true)
-        || status.get("camera_on").and_then(|v| v.as_bool()) == Some(true)
-        || status.get("remote_video_on").and_then(|v| v.as_bool()) == Some(true)
+    let on = |key: &str| status.get(key).and_then(|v| v.as_bool()) == Some(true);
+    // In a call the cameras decide, which both sides know. After both are off, one device may
+    // still hold its video session open, and the two would show different screens.
+    let connected = status.get("phase").and_then(|v| v.as_str()) == Some("connected");
+    on("camera_on") || on("remote_video_on") || (!connected && on("video_active"))
+}
+
+#[cfg(test)]
+mod shows_video_tests {
+    use super::*;
+
+    #[test]
+    fn a_connected_call_shows_video_while_a_camera_is_on() {
+        let shows = |phase: &str, camera: bool, remote: bool| {
+            call_shows_video_from(&json!({
+                "phase": phase, "video_active": true, "camera_on": camera, "remote_video_on": remote,
+            }))
+        };
+        assert!(shows("connected", true, false));
+        assert!(shows("connected", false, true));
+        assert!(!shows("connected", false, false));
+        assert!(shows("incoming_ringing", false, false));
+    }
 }
 
 /// True only while this device is the **callee** with an unanswered invite.

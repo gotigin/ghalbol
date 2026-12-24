@@ -17,6 +17,15 @@ fn format_duration(ms: i64) -> String {
     format!("{m}:{s:02}")
 }
 
+/// A call that had video stays a video call, also when both cameras were off at the end.
+fn call_kind(snap: &ActiveCallSnapshot) -> &'static str {
+    if snap.had_video || snap.video_active {
+        "Video call"
+    } else {
+        "Voice call"
+    }
+}
+
 fn summary_text(kind: &str, reason: &str, elapsed: i64) -> String {
     match reason {
         "missed" | "rejected" | "remote_reject" => format!("Missed {kind}"),
@@ -49,11 +58,7 @@ pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
     } else {
         0
     };
-    let kind = if snap.video_active || snap.camera_on || snap.remote_video_on {
-        "Video call"
-    } else {
-        "Voice call"
-    };
+    let kind = call_kind(snap);
     let text = summary_text(kind, reason, elapsed);
     // Missed / rejected rings render as inbound; connected/cancelled hangups as outbound.
     let outgoing = call_event_outgoing(reason, elapsed);
@@ -106,6 +111,7 @@ pub fn record_ring_outcome(call_id: &str, peer_public_key_hex: &str, video: bool
         video_active: video,
         camera_on: false,
         remote_video_on: false,
+        had_video: video,
         started_at_ms: now_ms(),
         quiet: false,
     };

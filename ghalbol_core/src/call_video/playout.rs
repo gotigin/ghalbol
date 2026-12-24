@@ -6,23 +6,34 @@
 //! The delay follows the path: close to nothing on a clean link, never more than [`MAX_DELAY_MS`].
 
 use std::collections::{BTreeMap, VecDeque};
+use std::sync::OnceLock;
 use std::time::Instant;
 
 const MAX_DELAY_MS: i64 = 250;
-/// Recent frames that decide the delay (~10 s).
+/// Recent frames that decide the delay.
 const WINDOW: usize = 300;
+const WINDOW_MS: i64 = 10_000;
 /// Share of frames that should be in time.
 const IN_TIME_PERCENT: usize = 95;
 const MAX_PENDING: usize = 256;
 /// Half a render tick: show a frame at the nearest tick, not always the one after.
 const TICK_TOLERANCE_MS: i64 = 8;
 
+/// One clock for all senders of this app run: when our camera starts again, the peer goes on
+/// comparing capture times with those from before.
+pub fn app_clock_start() -> Instant {
+    static START: OnceLock<Instant> = OnceLock::new();
+    *START.get_or_init(Instant::now)
+}
+
 pub struct Playout {
     epoch: Instant,
     /// Capture times of frames that have arrived and are not shown yet.
     captured: BTreeMap<u32, i64>,
+    newest_captured: Option<i64>,
     /// Arrival minus capture time. The clocks differ, so only differences mean anything.
-    transits: VecDeque<i64>,
+    /// With the arrival time.
+    transits: VecDeque<(i64, i64)>,
     /// Transit a frame may take and still be shown on time.
     allowed: i64,
 }
@@ -30,7 +41,8 @@ pub struct Playout {
 impl Playout {
     pub fn new() -> Self {
         Self {
-            epoch: Instant::now(),
+            epoch: app_clock_start(),
+            newest_captured: None,
             captured: BTreeMap::new(),
             transits: VecDeque::new(),
             allowed: 0,
@@ -47,16 +59,23 @@ impl Playout {
     }
 
     pub fn on_frame(&mut self, seq: u32, captured_ms: u32, now: Instant) {
-        let captured = i64::from(captured_ms);
+        // The sender's 32 bits start over after 49 days of its app running.
+        let captured = self.newest_captured.map_or(i64::from(captured_ms), |newest| {
+            newest + i64::from(captured_ms.wrapping_sub(newest as u32) as i32)
+        });
+        self.newest_captured = Some(captured);
         self.captured.insert(seq, captured);
         while self.captured.len() > MAX_PENDING {
             self.captured.pop_first();
         }
-        self.transits.push_back(self.ms(now) - captured);
-        if self.transits.len() > WINDOW {
+        let arrived = self.ms(now);
+        self.transits.push_back((arrived, arrived - captured));
+        while self.transits.len() > WINDOW
+            || self.transits.front().is_some_and(|(at, _)| arrived - at > WINDOW_MS)
+        {
             self.transits.pop_front();
         }
-        let mut sorted: Vec<i64> = self.transits.iter().copied().collect();
+        let mut sorted: Vec<i64> = self.transits.iter().map(|(_, transit)| *transit).collect();
         sorted.sort_unstable();
         let most = sorted[(sorted.len() - 1) * IN_TIME_PERCENT / 100];
         self.allowed = most.min(sorted[0] + MAX_DELAY_MS);
@@ -71,7 +90,7 @@ impl Playout {
 
     /// How much later than on the best path so far this frame is.
     pub fn lag_ms(&self, seq: u32, now: Instant) -> i64 {
-        match (self.captured.get(&seq), self.transits.iter().min()) {
+        match (self.captured.get(&seq), self.transits.iter().map(|(_, transit)| transit).min()) {
             (Some(captured), Some(best)) => self.ms(now) - captured - best,
             _ => 0,
         }
@@ -83,7 +102,7 @@ impl Playout {
 
     #[cfg(test)]
     fn delay_ms(&self) -> i64 {
-        self.allowed - self.transits.iter().min().copied().unwrap_or_default()
+        self.allowed - self.transits.iter().map(|(_, transit)| *transit).min().unwrap_or_default()
     }
 }
 
@@ -111,6 +130,16 @@ mod tests {
     fn resends_are_covered_and_stalls_are_capped() {
         assert_eq!(play(5, 90).delay_ms(), 90);
         assert_eq!(play(5, 2_000).delay_ms(), MAX_DELAY_MS);
+    }
+
+    #[test]
+    fn capture_time_may_start_over() {
+        let mut p = Playout::new();
+        for i in 0..20u32 {
+            let at = p.epoch + Duration::from_millis(5_000 + 33 * u64::from(i));
+            p.on_frame(i, (u32::MAX - 300).wrapping_add(33 * i), at);
+            assert_eq!((p.lag_ms(i, at), p.delay_ms()), (0, 0));
+        }
     }
 
     #[test]
