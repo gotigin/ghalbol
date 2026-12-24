@@ -189,6 +189,12 @@ pub struct App {
     /// Line count of the last rendered transcript — growth + near-bottom ⇒ pin.
     #[rust]
     chat_lines_len: usize,
+    /// Messages that arrived below what is on screen, while scrolled up.
+    #[rust]
+    unseen: usize,
+    /// `unseen` as `newest_button` shows it; `None` while the button is hidden.
+    #[rust]
+    newest_button: Option<usize>,
     /// Peer whose transcript `chat_log` currently shows; a change forces a pin.
     #[rust]
     chat_lines_peer: String,

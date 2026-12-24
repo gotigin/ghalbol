@@ -3,6 +3,7 @@ use makepad_widgets::*;
 use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, RosterEntry};
 use crate::App;
+use crate::app_message::Fresh;
 use crate::chat_helpers::*;
 use crate::chat_photo::{self, ChatPhoto, ChatPhotoAction};
 use crate::env_load::*;
@@ -1083,7 +1084,7 @@ impl App {
         }
         self.chat_rev = host::transcript_revision(&self.namespace, &self.open_peer);
         self.painted_day = chat_time::today();
-        let page = match host::load_transcript(&session.app_namespace, &self.open_peer, self.transcript_limit()) {
+        let mut page = match host::load_transcript(&session.app_namespace, &self.open_peer, self.transcript_limit()) {
             Ok(page) => page,
             Err(e) => {
                 let err = clamp_ui_display_line(&format!("Could not load chat: {e}"));
@@ -1101,15 +1102,27 @@ impl App {
                 return;
             }
         };
-        // Stick-to-bottom (Flutter): a freshly opened room always lands on the
-        // newest line; a grown transcript follows only if the user was already
-        // near the end — never yank someone reading older history.
         let room_changed = self.chat_lines_peer != self.open_peer;
         // Same-room refresh with 0 rows: keep the painted chat (DESIGN.md / AGENTS
         // anti-pattern — empty merge must not clear an open room mid-session).
         if keep_painted_transcript(page.lines.len(), room_changed, self.chat_lines_len) {
             return;
         }
+        // A freshly opened room lands on the newest line, and so does anything the person
+        // sends. What arrives moves the view only if it was already near the end.
+        let fresh = if room_changed { Fresh::default() } else { Fresh::of(&self.chat_rows, &page.lines) };
+        let grew = fresh.count > 0 || page.lines.len() > self.chat_lines_len;
+        let follow = room_changed || fresh.own || (grew && self.chat_log_near_bottom(cx));
+        if !follow && fresh.count > 0 && page.has_more {
+            // The oldest lines fell out of the window, which would move what is being read.
+            self.window_limit = self.transcript_limit() + fresh.count;
+            if let Ok(longer) =
+                host::load_transcript(&session.app_namespace, &self.open_peer, self.transcript_limit())
+            {
+                page = longer;
+            }
+        }
+        self.unseen = if follow { 0 } else { self.unseen + fresh.inbound };
         let empty = if page.lines.is_empty() {
             i18n::tr("no_messages_yet")
         } else {
@@ -1119,8 +1132,6 @@ impl App {
         self.ui
             .widget(cx, ids!(older_button))
             .set_visible(cx, self.has_more);
-        let grew = page.lines.len() > self.chat_lines_len;
-        let follow = room_changed || (grew && self.chat_log_near_bottom(cx));
         self.chat_lines_peer = self.open_peer.clone();
         self.chat_lines_len = page.lines.len();
         let peer_title =
@@ -1243,6 +1254,29 @@ impl App {
         if follow {
             self.pin_chat_bottom(cx);
         }
+    }
+
+    /// The button over the chat that goes to its newest message, with the number of messages
+    /// that arrived since the person scrolled up.
+    pub(crate) fn sync_newest_button(&mut self, cx: &mut Cx) {
+        let away = !self.open_peer.is_empty()
+            && self.pin_chat_frames == 0
+            && !self.chat_rows.is_empty()
+            && !self.chat_log_near_bottom(cx);
+        if !away {
+            self.unseen = 0;
+        }
+        let shown = away.then_some(self.unseen);
+        if shown == self.newest_button {
+            return;
+        }
+        self.newest_button = shown;
+        if let Some(unseen) = shown {
+            let text = if unseen > 0 { format!("\u{f078}  {unseen}") } else { "\u{f078}".into() };
+            self.ui.button(cx, ids!(newest_button)).set_text(cx, &text);
+        }
+        self.ui.widget(cx, ids!(newest_button)).set_visible(cx, away);
+        self.ui.view(cx, ids!(chat_area)).redraw(cx);
     }
 
     pub(crate) fn refresh_roster(&mut self, cx: &mut Cx) {
@@ -1503,6 +1537,7 @@ impl App {
                     self.refresh_transcript(cx);
                 }
                 self.maybe_autoload_older(cx);
+                self.sync_newest_button(cx);
             }
         }
         if self.recording_ui || host::voice_note_recording() {
