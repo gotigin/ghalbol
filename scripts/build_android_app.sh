@@ -120,7 +120,7 @@ unset CC_aarch64_linux_android CXX_aarch64_linux_android \
 
 cd "$ROOT"
 if [[ "$GHALBOL_ENV" == "production" ]]; then
-  "$ROOT/scripts/third_party_licences.py" --check
+  cargo run -q --manifest-path "$ROOT/Cargo.toml" -p third-party-licences -- --check
 fi
 # Agent shells may set CARGO_TARGET_DIR to a sandbox cache; keep the repo target/.
 unset CARGO_TARGET_DIR || true

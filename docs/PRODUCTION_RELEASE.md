@@ -25,7 +25,7 @@ That builds with the production env and `MAKEPAD_PACKAGE_DIR=.`, and writes `sit
 
 The Linux and Windows packages need `patches/makepad/rtl_cluster_order_layouter.rs.patch` in the Makepad checkout for right-to-left languages. `scripts/makepad-rtl-patch.sh` applies it before the build and stops the packaging when it is missing. A plain `cargo run` does not: run `./apps/ghalbol/scripts/dev.sh` once first.
 
-The version of every package is `version` in `apps/ghalbol/Cargo.toml`; Android's `version_name` must be the same (a test checks it). After a change to `Cargo.lock`, run `scripts/third_party_licences.py`; the packaging scripts stop when the licence file misses a package.
+The version of every package is `version` in `apps/ghalbol/Cargo.toml`; Android's `version_name` must be the same (a test checks it). After a change to `Cargo.lock`, run `cargo run -p third-party-licences`; the packaging scripts stop when the licence file misses a package.
 
 Debug data directory: `~/.local/share/com.ghalbol.debug/`. Release: `~/.local/share/com.ghalbol/`.
 
