@@ -215,27 +215,36 @@ script_mod! {
             border_size: 1.0
             border_radius: 12.0
             color: #FFFFFF
-            color_hover: #EEF2F8
-            color_down: #DCE4F0
             color_focus: #FFFFFF
             color_active: #0183FB
             border_color: #7A8B9C
-            border_color_hover: #7A8B9C
-            border_color_down: #7A8B9C
             border_color_focus: #0183FB
             border_color_active: #015CB5
             mark_color: #5A6B7D
-            mark_color_hover: #5A6B7D
-            mark_color_down: #5A6B7D
             mark_color_active: #FFFFFF
-            mark_color_active_hover: #FFFFFF
         }
         draw_text +: {
             color: #0B1220
-            color_hover: #0B1220
-            color_down: #0B1220
             color_focus: #0B1220
             color_active: #0B1220
+        }
+        // Makepad's hover colours cover the "on" colour, so a switch just tapped looked off.
+        animator +: {
+            hover: {
+                default: @off
+                off: AnimatorState{
+                    from: {all: Snap}
+                    apply: {draw_bg: {down: 0.0, hover: 0.0} draw_text: {down: 0.0, hover: 0.0}}
+                }
+                on: AnimatorState{
+                    from: {all: Snap}
+                    apply: {draw_bg: {down: 0.0, hover: 0.0} draw_text: {down: 0.0, hover: 0.0}}
+                }
+                down: AnimatorState{
+                    from: {all: Snap}
+                    apply: {draw_bg: {down: 0.0, hover: 0.0} draw_text: {down: 0.0, hover: 0.0}}
+                }
+            }
         }
         draw_text.text_style.font_family: WorldFonts
         draw_text.text_style.font_size: 14
