@@ -99,6 +99,8 @@ pub fn coord_invalidate_presence_on_network_change() {
         "coord",
         "network handover — invalidate published endpoints and re-establish presence",
     );
+    crate::coord::forget_connections();
+    crate::coord_dial::forget_answers();
     if let Ok(mut v) = coord_globals().endpoints.lock() {
         v.clear();
     }
