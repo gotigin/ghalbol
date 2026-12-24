@@ -1020,6 +1020,7 @@ impl App {
 
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.ui_locked = true;
+        host::remove_opened_copies();
         self.password.clear();
         self.release_composer_key_focus(cx);
         host::set_open_room(None);

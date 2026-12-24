@@ -127,6 +127,13 @@ fn earlier_data_is_encrypted_on_unlock_and_stays_readable() {
     assert!(host::unlock(NS, "wrong password").is_err());
     assert!(host::list_roster(NS).is_err());
 
+    // A copy opened in another app and left by a killed run goes before any password is entered.
+    let opened = store.join("open/0a1b/passport.jpg");
+    fs::create_dir_all(opened.parent().unwrap()).unwrap();
+    fs::write(&opened, "picture-bytes").unwrap();
+    host::remove_opened_copies();
+    assert!(!opened.exists());
+
     // A new password opens the same data, now and after the next start.
     host::unlock(NS, "first password").unwrap();
     check();

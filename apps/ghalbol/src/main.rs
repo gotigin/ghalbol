@@ -287,6 +287,8 @@ impl AppMain for App {
                     self.pending_invite = url;
                 }
             }
+            // Before unlock: a copy opened in another app may be left from the last run.
+            host::remove_opened_copies();
             host::desktop_session_start(&self.namespace);
             if let Some(arg) = std::env::args().skip(1).find(|arg| {
                 let t = arg.trim();

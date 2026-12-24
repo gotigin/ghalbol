@@ -123,7 +123,7 @@ Everything a person wrote, received or named is encrypted on the device. Code: `
 - **One set of files per identity.** The key id in the name comes from the key. After **Delete identity** the files stay and only that identity's backup opens them; a new identity starts empty.
 - **Logged out** (`host::lock`) nothing can be read or written. Hiding the hub does not log out, so messages keep arriving.
 - **Media paths.** Transcript rows hold the path a file would have without encryption (`…/voice/{id}.opus`, `…/attach/downloads/{id}-{name}`). Never open such a path directly: use `local_media::read`, `write` and `len`. The name on disk is derived from the key, so it does not give the file name away.
-- **Open and Save.** **Save** writes an ordinary file to Downloads, as asked. **Open** needs an unencrypted copy for the other app; it is removed when the next file is opened, on log out and on unlock.
+- **Open and Save.** **Save** writes an ordinary file to Downloads, as asked. **Open** needs an unencrypted copy for the other app; it is removed when the next file is opened, on lock, on log out and when the app starts, before any password is entered.
 - **A file that does not open** is moved aside (`.damaged-…`), never overwritten.
 - **Data of earlier versions** (`contacts_v1.json`, `chat_transcript_v1.json`, plain media, a leftover `ghal_bol/` folder) is taken in on unlock: write the sealed file, read it back, then remove the old one. Each step can be repeated after a crash, and data in both places is merged. An old file that cannot be parsed is kept, sealed (`.unreadable.sealed`). Removing a file does not wipe flash memory; what earlier versions wrote may be recoverable by specialists until the space is reused.
 

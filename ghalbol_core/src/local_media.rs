@@ -115,7 +115,7 @@ pub(crate) fn seal_plain_file(cfg: &StorageConfig, key: &StoreKey, path: &Path) 
 }
 
 /// Unencrypted copy for another app to show. Every earlier copy is removed first; this one goes
-/// with the next file opened, on log out, and on the next unlock.
+/// with the next file opened, on lock, on log out, and when the app starts.
 pub(crate) fn copy_for_viewer(cfg: &StorageConfig, path: &str) -> Result<PathBuf, String> {
     let bytes = Zeroizing::new(read_own_file(cfg, path)?);
     remove_open_copies_in(cfg);

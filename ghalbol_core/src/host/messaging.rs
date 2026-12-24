@@ -558,6 +558,12 @@ pub fn voice_note_toggle() -> Result<Option<(u32, Vec<u8>)>, String> {
     crate::voice_note::voice_note_toggle()
 }
 
+/// Remove the unencrypted copy made for another app by [`open_local_file`]. Needs no password, so
+/// the app calls it when it starts and when it is locked.
+pub fn remove_opened_copies() {
+    crate::local_media::remove_open_copies();
+}
+
 /// Copy a downloaded attachment into the user's Downloads folder.
 /// Returns a short status string suitable for the chat status line.
 pub fn save_attachment(local_path: &str) -> Result<String, String> {
