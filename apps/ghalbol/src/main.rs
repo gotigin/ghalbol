@@ -272,6 +272,13 @@ impl AppMain for App {
     }
 
     fn handle_event(&mut self, cx: &mut Cx, event: &Event) {
+        self.on_event(cx, event);
+        self.hold_lock(cx);
+    }
+}
+
+impl App {
+    fn on_event(&mut self, cx: &mut Cx, event: &Event) {
         if self.namespace.is_empty() {
             self.namespace = host::default_app_namespace();
             self.create_new = true;

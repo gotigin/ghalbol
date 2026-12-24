@@ -850,7 +850,7 @@ impl App {
     }
 
     pub(crate) fn sync_open_chat(&mut self, cx: &mut Cx) {
-        if self.session.is_none() {
+        if self.session.is_none() || self.ui_locked {
             return;
         }
         let open_val = script_eval!(cx, { mod.state.open_gen });
@@ -887,7 +887,7 @@ impl App {
         } else {
             peer_changed
         };
-        host::set_open_room(Some(&pk));
+        self.enter_room(&pk);
         host::clear_unread(&self.namespace, &pk);
         // Force roster repaint so open-room green / unread blue wash update now
         // (not only after the next contacts_version bump).
@@ -1008,6 +1008,9 @@ impl App {
     }
 
     pub(crate) fn refresh_transcript(&mut self, cx: &mut Cx) {
+        if self.ui_locked {
+            return;
+        }
         let Some(session) = self.session.clone() else {
             return;
         };
@@ -1159,6 +1162,9 @@ impl App {
     }
 
     pub(crate) fn refresh_roster(&mut self, cx: &mut Cx) {
+        if self.ui_locked {
+            return;
+        }
         let Some(session) = self.session.clone() else {
             return;
         };
@@ -1345,6 +1351,100 @@ impl App {
                 self.show_call_line(cx, format!("Network: {e}"));
             }
         }
+        // While locked, finished jobs keep their results until the app is opened.
+        if !self.ui_locked {
+            self.take_job_results(cx);
+        }
+        let mut dirty = false;
+        let mut wake_call = false;
+        let mut wake_unlock = false;
+        const MAX_HOST_POLL_PER_DRAIN: usize = 128;
+        let mut polls = 0usize;
+        while polls < MAX_HOST_POLL_PER_DRAIN {
+            polls = polls.saturating_add(1);
+            let Some(ev) = host::poll_event() else {
+                break;
+            };
+            match ev.get("kind").and_then(|v| v.as_str()) {
+                Some("incoming_call_wake") => wake_call = true,
+                Some("unlock_wake") => wake_unlock = true,
+                _ => dirty = true,
+            }
+        }
+        if wake_unlock && self.session.is_none() {
+            script_eval!(cx, {
+                mod.state.screen = "identity"
+                ui.identity_view.set_visible(true)
+                ui.hub_view.set_visible(false)
+                ui.call_view.set_visible(false)
+                ui.identity_copy.render()
+            });
+            self.set_screen(cx, "identity");
+        }
+        if self.session.is_none() {
+            return;
+        }
+        // Notification tap while Lock hid the hub — show the unlock face again.
+        if wake_unlock && self.ui_locked {
+            script_eval!(cx, {
+                mod.state.screen = "identity"
+                ui.identity_view.set_visible(true)
+                ui.hub_view.set_visible(false)
+                ui.call_view.set_visible(false)
+                ui.sheet_view.set_visible(false)
+                ui.identity_copy.render()
+            });
+            self.set_screen(cx, "identity");
+        }
+        if wake_call || dirty {
+            self.refresh_call_line(cx);
+        }
+        self.tick_call(cx);
+        if self.ui_locked {
+            return;
+        }
+        if self.page.is_empty() {
+            // Roster only when contacts_version moved (refresh_roster no-ops otherwise).
+            self.refresh_roster(cx);
+            if !self.open_peer.is_empty() {
+                // Transcript only when the open room's in-memory revision moved —
+                // never full re-render every poll tick (that fought IME / scroll).
+                let rev = host::transcript_revision(&self.namespace, &self.open_peer);
+                if rev != self.chat_rev {
+                    self.refresh_transcript(cx);
+                }
+                self.maybe_autoload_older(cx);
+            }
+        }
+        if self.recording_ui || host::voice_note_recording() {
+            self.sync_recording_bar(cx);
+        }
+        // Voice-note play progress (VOICE_MESSAGES_PLAN optional progress follow-up).
+        match host::voice_play_progress() {
+            Some((_, elapsed, _)) => {
+                let sec = elapsed / 1000;
+                if !self.voice_playing_ui || sec != self.voice_play_tick_sec {
+                    self.voice_playing_ui = true;
+                    self.voice_play_tick_sec = sec;
+                    if !self.open_peer.is_empty() && self.page.is_empty() {
+                        self.refresh_transcript(cx);
+                    }
+                }
+            }
+            None if self.voice_playing_ui => {
+                self.voice_playing_ui = false;
+                self.voice_play_tick_sec = 0;
+                if !self.open_peer.is_empty() && self.page.is_empty() {
+                    self.refresh_transcript(cx);
+                }
+            }
+            None => {}
+        }
+        self.refresh_qr_preview(cx);
+        self.take_qr(cx);
+    }
+
+    fn take_job_results(&mut self, cx: &mut Cx) {
         if let Some(job) = crate::bg_jobs::take_accept_invite() {
             self.apply_invite_join_result(cx, job.result, Some(&job.raw));
         }
@@ -1426,97 +1526,6 @@ impl App {
                 }
             }
         }
-        let mut dirty = false;
-        let mut wake_call = false;
-        let mut wake_unlock = false;
-        const MAX_HOST_POLL_PER_DRAIN: usize = 128;
-        let mut polls = 0usize;
-        while polls < MAX_HOST_POLL_PER_DRAIN {
-            polls = polls.saturating_add(1);
-            let Some(ev) = host::poll_event() else {
-                break;
-            };
-            match ev.get("kind").and_then(|v| v.as_str()) {
-                Some("incoming_call_wake") => wake_call = true,
-                Some("unlock_wake") => wake_unlock = true,
-                _ => dirty = true,
-            }
-        }
-        if wake_unlock && self.session.is_none() {
-            script_eval!(cx, {
-                mod.state.screen = "identity"
-                ui.identity_view.set_visible(true)
-                ui.hub_view.set_visible(false)
-                ui.call_view.set_visible(false)
-                ui.identity_copy.render()
-            });
-            self.set_screen(cx, "identity");
-        }
-        if self.session.is_none() {
-            return;
-        }
-        // Notification tap while Lock hid the hub — show the unlock face again.
-        if wake_unlock && self.ui_locked {
-            script_eval!(cx, {
-                mod.state.screen = "identity"
-                ui.identity_view.set_visible(true)
-                ui.hub_view.set_visible(false)
-                ui.call_view.set_visible(false)
-                ui.sheet_view.set_visible(false)
-                ui.identity_copy.render()
-            });
-            self.set_screen(cx, "identity");
-        }
-        if wake_call || dirty {
-            self.refresh_call_line(cx);
-        }
-        self.tick_call(cx);
-        if self.ui_locked {
-            if self.page == "scan" {
-                self.refresh_qr_preview(cx);
-                self.take_qr(cx);
-            }
-            return;
-        }
-        if self.page.is_empty() {
-            // Roster only when contacts_version moved (refresh_roster no-ops otherwise).
-            self.refresh_roster(cx);
-            if !self.open_peer.is_empty() {
-                // Transcript only when the open room's in-memory revision moved —
-                // never full re-render every poll tick (that fought IME / scroll).
-                let rev = host::transcript_revision(&self.namespace, &self.open_peer);
-                if rev != self.chat_rev {
-                    self.refresh_transcript(cx);
-                }
-                self.maybe_autoload_older(cx);
-            }
-        }
-        if self.recording_ui || host::voice_note_recording() {
-            self.sync_recording_bar(cx);
-        }
-        // Voice-note play progress (VOICE_MESSAGES_PLAN optional progress follow-up).
-        match host::voice_play_progress() {
-            Some((_, elapsed, _)) => {
-                let sec = elapsed / 1000;
-                if !self.voice_playing_ui || sec != self.voice_play_tick_sec {
-                    self.voice_playing_ui = true;
-                    self.voice_play_tick_sec = sec;
-                    if !self.open_peer.is_empty() && self.page.is_empty() {
-                        self.refresh_transcript(cx);
-                    }
-                }
-            }
-            None if self.voice_playing_ui => {
-                self.voice_playing_ui = false;
-                self.voice_play_tick_sec = 0;
-                if !self.open_peer.is_empty() && self.page.is_empty() {
-                    self.refresh_transcript(cx);
-                }
-            }
-            None => {}
-        }
-        self.refresh_qr_preview(cx);
-        self.take_qr(cx);
     }
 
     /// Flutter scroll-up: when the user reaches the top of `chat_log` and the

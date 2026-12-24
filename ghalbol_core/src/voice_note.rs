@@ -138,6 +138,15 @@ pub fn voice_play_progress() -> Option<(String, u32, u32)> {
     Some((p.path.clone(), elapsed.min(p.duration_ms), p.duration_ms))
 }
 
+/// Stop a voice note that is playing.
+pub fn stop_voice_play() {
+    if let Ok(mut current) = playing_slot().lock()
+        && current.take().is_some()
+    {
+        play_stop().store(true, Ordering::Relaxed);
+    }
+}
+
 /// Soft ceiling — product notes are ≤2 minutes; a hostile path must not map huge files.
 const MAX_VOICE_PLAY_FILE_BYTES: u64 = 4 * 1024 * 1024;
 
