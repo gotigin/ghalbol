@@ -1,0 +1,385 @@
+# Hungarian — magyar (hu). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Feloldás
+new_chat	Új csevegés
+my_invitation	Meghívóm
+join	Csatlakozás
+contacts	Névjegyek
+blocked_short	Letiltottak
+delivery_short	Kézbesítés
+app_log	Alkalmazásnapló
+private_key	Privát kulcs
+backup_short	Biztonsági mentés
+password_short	Jelszó
+about_short	Névjegy
+language	Nyelv
+lock	Zárolás
+log_out	Kijelentkezés
+older_messages	Korábbi üzenetek
+voice_call	Hanghívás
+video_call	Videohívás
+accept	Fogadás
+mute	Némítás
+end_call	Hívás vége
+block	Letiltás
+voice_note	Hangüzenet
+choose_file_short	Fájl választása
+send	Küldés
+scan_qr	QR beolvasása
+qr_picture	QR-kép
+chats	Csevegések
+invite	Meghívás
+settings	Beállítások
+
+# ——— Sheets ———
+remove	Eltávolítás
+share	Meghívó megosztása
+paste	Meghívólink beillesztése
+paste_body	Illesszen be egy ghalbol:// vagy https://ghalbol.com/connect/ linket.
+add	Névjegy hozzáadása nyilvános kulccsal
+add_body	A vendég elmenti a házigazda nyilvános kulcsát. A házigazdának nem kell előbb az Öné.
+none	Még nincsenek névjegyek
+blocked	Letiltott névjegyek
+blocked_empty	Nincsenek letiltott névjegyek. Illesszen be lent egy nyilvános kulcsot, hogy letiltson valakit, aki már a listáján van.
+blocked_help	Illesszen be lent egy nyilvános kulcsot, és koppintson a Letiltás be/ki gombra a feloldáshoz.
+tap_to_resend	Koppintson az újraküldéshez
+decline	Elutasítás
+flip_camera	Kameraváltás
+camera_on	Kamera be
+camera_off	Kamera ki
+delivery	Kézbesítési tárhely
+log	Alkalmazásnapló
+key	Privát kulcs
+key_body	Írja be lent az alkalmazásjelszót, majd jelenítse meg a kulcsot. Csak zavartalan, privát helyen tegye.
+backup	Biztonsági mentés exportálása
+backup_body	Elmenti a titkosított kulcstárat. Egy másik eszközön a feloldáshoz továbbra is szüksége lesz az alkalmazásjelszóra.
+password	Jelszó módosítása
+password_body	Írja be a jelenlegi alkalmazásjelszót, majd kétszer az újat. A korábbi mentések továbbra is a régi jelszót használják, ezért utána exportáljon új mentést.
+about	A Ghal Bol névjegye
+about_body	Végpontok közötti titkosítású üzenetküldő. Minden eszköz a saját beszélgetési előzményeit őrzi.
+no_status	Nincs állapot beállítva
+save_backup	Mentse el a biztonsági mentést
+save_backup_body	A csevegés előtt mentse el a titkosított biztonsági mentést. Enélkül és az alkalmazásjelszó nélkül ez az identitás nem állítható helyre.
+back	Vissza
+join_go	Csatlakozás
+add_go	Névjegy hozzáadása
+add_short	Hozzáadás
+toggle	Letiltás be/ki
+refresh	Frissítés
+show_key	Kulcs megjelenítése
+save	Mentés készítése
+change	Jelszó módosítása
+save_status	Állapot mentése
+speaker	Hangszóró
+speaker_off	Hangszóró ki
+must_save	A folytatás előtt mentse el a biztonsági mentést.
+enter_password	Előbb adja meg ennek a mentésnek az alkalmazásjelszavát.
+choose_file	Válasszon egy kulcstár-mentésfájlt.
+press_back_again_exit	A kilépéshez nyomja meg újra a Vissza gombot
+added	Névjegy hozzáadva
+saved_prefix	Mentve
+
+# ——— Identity screen ———
+create_identity	Identitás létrehozása
+import_identity	Identitás importálása
+hint_unlock	Az eszköz feloldásához adja meg a jelszavát.
+hint_unlock_long	Az eszköz feloldásához adja meg a jelszavát. Az alkalmazásjelszó titkosítja az identitását ezen az eszközön, és soha nem kerül szerverre.
+hint_create	Válasszon jelszót és algoritmust. Az alkalmazásjelszó titkosítja az identitását ezen az eszközön, és soha nem kerül szerverre.
+hint_import_key	Illesszen be egy privát kulcsot, és válassza ki az algoritmusát (secp256k1, ed25519 vagy ecdsa-p256).
+import_existing_key	Meglévő kulcs importálása
+create_new_identity	Új identitás létrehozása
+password_hint	Jelszó
+private_key_hex	Privát kulcs (hex)
+show	Megjelenítés
+hide	Elrejtés
+unlock_with_biometrics	Feloldás biometrikus azonosítással
+delete_identity	Identitás törlése erről az eszközről
+import_keystore_backup	Kulcstár-mentés importálása
+import_backup_body	Illessze be a teljes kulcstár-JSON-t (a ghalbol-keystore.json néven mentett fájlt). Ugyanazt az alkalmazásjelszót használja, amelyet a feloldóképernyőn ad meg.
+import	Importálás
+choose_keystore_backup	Válassza ki a kulcstár-mentést
+still_unlocking	Feloldás folyamatban…
+unlocking	Feloldás…
+waiting_for_biometrics	Várakozás a biometrikus azonosításra…
+locked_hint	A csevegések megjelenítéséhez adja meg a jelszavát. A hálózati kapcsolat megmarad.
+save_backup_first_body	Ez az identitás csak ezen az eszközön létezik, amíg nem exportál titkosított biztonsági mentést. Mentse el, és a fájlt az alkalmazásjelszóval együtt őrizze.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Névjegyek keresése…
+no_chats_yet	Még nincsenek csevegések
+no_chats_body	1:1 csevegés indításához olvasson be egy QR-kódot, vagy illesszen be egy meghívót.
+no_matches	Nincs találat
+try_different_search	Próbáljon más keresést.
+select_a_chat	Válasszon csevegést
+tap_to_open_chat	Koppintson a csevegés megnyitásához
+you_key	Ön  {key}
+you	Ön
+contact	Névjegy
+unknown	Ismeretlen
+message	Üzenet
+no_messages_yet	Még nincsenek üzenetek
+scan	Beolvasás
+trust_unknown_text	Ezt a személyt még nem adta hozzá.
+download	Letöltés
+open	Megnyitás
+save_short	Mentés
+file	Fájl
+downloaded	Letöltve
+downloading	Letöltés…
+tap_download	Koppintson a Letöltés gombra
+playing	Lejátszás
+voice_note_secs	Hangüzenet  {secs} mp
+voice_note_progress	Hangüzenet  {elapsed} / {total}
+release_to_send	{time} · engedje el a küldéshez
+unmute	Némítás feloldása
+send_a_file	Fájl küldése
+joining	Csatlakozás…
+contacts_pane_body	Akikkel csevegést folytat. Adjon hozzá nyilvános kulccsal, nevezzen át vagy távolítson el. A letiltás csak erre az eszközre vonatkozik.
+nav_contacts	Névjegyek — hozzáadás, átnevezés vagy eltávolítás nyilvános kulccsal
+nav_blocked	Letiltott névjegyek — akiket ezen az eszközön letiltott
+contacts_help_no_chat	Egy névjegy átnevezéséhez vagy eltávolításához előbb nyissa meg a csevegést. Írjon új nevet a Megjelenített név mezőbe, majd Mentés az átnevezéshez; hagyja üresen a nevet és Mentés az eltávolításhoz.
+contacts_help_open_chat	Megnyitott csevegés: {key}\nÍrjon új nevet a Megjelenített név mezőbe → Mentés az átnevezéshez.\nTörölje a nevet és Mentés az eltávolításhoz.
+
+# ——— Invite ———
+invite_pane_body	Ossza meg a meghívóját, hogy a vendég elmenthesse a nyilvános kulcsát és felhívhassa. Az övére előbb nincs szüksége.
+show_qr_invitation	QR-meghívó megjelenítése
+copy_invitation_link	Meghívólink másolása
+copy_public_key	Nyilvános kulcs másolása
+join_someone	Csatlakozás valakihez
+nav_paste_invite	Meghívólink vagy ghalbol:// URI beillesztése
+nav_scan_invite	Meghívó QR-kódjának beolvasása kamerával
+nav_qr_picture	Csatlakozás QR-képből — PNG vagy JPEG
+your_qr_invitation	Az Ön QR-meghívója
+invite_qr_body	A QR-kód az Ön https://ghalbol.com meghívóját tartalmazza (nyilvános kulcs és megjelenített név). A másik fél a Csatlakozásra koppintva beolvassa ezt a kódot, vagy beilleszti a linket.
+copy_link	Link másolása
+invitation_link	Meghívólink
+scan_body	Irányítsa a kamerát egy Ghal Bol meghívó QR-kódjára (https://ghalbol.com/connect/… vagy ghalbol://). Az élő kép lent látható; a beolvasás addig folytatódik, amíg meghívót nem talál, vagy a Vissza gombot nem választja.
+scan_again	Újra beolvasás
+choose_qr_picture	Válasszon QR-képet
+pictures	Képek
+
+# ——— Settings ———
+your_identity	Az Ön identitása
+identity_blurb	A QR-kódok és meghívólinkek az identitása nyilvános kulcsát tartalmazzák — nem IP-címeket. Miután valaki hozzáadta Önt, az alkalmazás a koordinációs szerveren, ugyanazon a Wi‑Fi-hálózaton keresztül, vagy amikor Ön kapcsolódik hozzá, megtalálja Önt.
+identity_detail	Névtér: {namespace}\nIdentitás (ezt ossza meg):\n{key}
+display_name_title	Megjelenített név a meghívókon
+display_name_help	Nem kötelező név, amelyet a vendégek látnak, amikor beolvassák a QR-kódját. Ezen az eszközön tárolódik.
+your_name_optional	Az Ön neve (nem kötelező)
+save_display_name	Megjelenített név mentése
+backup_title	Biztonsági mentés és privát kulcs
+nav_show_key	Privát kulcs megjelenítése
+nav_export_backup	Biztonsági mentés exportálása
+nav_change_password	Jelszó módosítása
+enable_biometric_unlock	Biometrikus feloldás bekapcsolása
+disable_biometric_unlock	Biometrikus feloldás kikapcsolása
+secret_help	A titkos kulcs megtekintéséhez az alkalmazásjelszó szükséges. A mentéseket a jelszóval együtt őrizze.
+nav_language	Nyelv — az alkalmazás megjelenítési nyelve
+nav_delivery	Kézbesítési tárhely
+nav_log	Alkalmazásnapló — munkamenet-diagnosztika
+nav_about	Elérhetőség és névjegy
+language_body	Válassza ki az alkalmazás nyelvét. Az eredeti írású nyelvnevekhez a mellékelt betűtípusok kellenek.
+current_password	Jelenlegi jelszó
+new_password	Új jelszó
+confirm_new_password	Új jelszó megerősítése
+paste_keystore_backup	Kulcstár-mentés (JSON) beillesztése
+public_key	Nyilvános kulcs
+display_name	Megjelenített név
+custom_status	Egyéni állapot
+status_available	Elérhető
+status_busy	Elfoglalt
+status_away	Nincs a gépnél
+status_in_call	Hívásban
+clear	Törlés
+biometric_unlock	Biometrikus feloldás
+biometric_body	Adja meg az alkalmazásjelszót, majd erősítse meg ujjlenyomattal vagy arcfelismeréssel. A jelszó titkosítva marad az Android Keystore-ban; jelszóval bármikor feloldhat.
+enable	Bekapcsolás
+loading_delivery_mailbox	Kézbesítési postafiók betöltése…
+extending_ttl	TTL meghosszabbítása…
+changing_password	Jelszó módosítása…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Új üzenet
+notify_voice_message	Hangüzenet
+notify_file	Fájl
+notify_open_app	Ghal Bol megnyitása
+notify_incoming_call	Bejövő hívás
+notify_calling	{name} hívja
+notify_calling_tap_desktop	{name} hívja — koppintson a fogadáshoz a Ghal Bolban
+notify_unlock_to_receive	Az üzenetek fogadásához adja meg a jelszavát
+notify_boot_title	A Ghal Bol ki van kapcsolva — nem kap üzeneteket és hívásokat
+notify_boot_body	A telefon újraindult, ezért a Ghal Bol leállt. Koppintson ide a megnyitáshoz és feloldáshoz. Addig az új üzenetek és hívások nem érik el.
+notify_update_title	A Ghal Bol frissült — nyissa meg, hogy továbbra is kapjon üzeneteket
+notify_update_body	A frissítés bezárta a Ghal Bolt. Koppintson ide a megnyitáshoz és feloldáshoz. Addig az új üzenetek és hívások nem érik el.
+biometric_prompt_title	Ghal Bol feloldása
+biometric_prompt_subtitle	Erősítse meg biometrikus azonosítással
+biometric_use_password	Jelszó használata
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	A kamera nem használható.
+err_video	A videót nem sikerült elküldeni vagy megjeleníteni.
+err_sound	A hangot nem sikerült rögzíteni vagy lejátszani.
+err_voice_note	A hangüzenetet nem sikerült rögzíteni, elküldeni vagy lejátszani.
+err_call	A hívást nem sikerült létrehozni vagy fenntartani.
+err_file	A fájlt nem sikerült elküldeni, fogadni vagy menteni.
+err_picture	A képet nem sikerült beolvasni.
+err_invite	Ezt a meghívót nem sikerült beolvasni.
+err_identity	Az identitását nem sikerült megnyitni vagy menteni.
+err_security	Egy biztonsági ellenőrzés sikertelen volt.
+err_network	Nem sikerült elérni a Ghal Bol hálózatot.
+err_message	Az üzenetet nem sikerült feldolgozni.
+err_storage	Nem sikerült adatot olvasni vagy írni ezen az eszközön.
+err_other	Hiba történt.
+
+# ——— Messages ———
+msg_algorithm_line	Algoritmus: {name}
+msg_app_password_required	Az alkalmazásjelszó megadása kötelező.
+msg_app_password_too_long	Az alkalmazásjelszó túl hosszú.
+msg_app_namespace_required	Az alkalmazás névterének megadása kötelező.
+msg_invalid_app_namespace	Érvénytelen alkalmazásnévtér.
+msg_too_many_unlock_attempts	Túl sok feloldási kísérlet. Próbálja újra kicsit később.
+msg_wrong_password	Hibás jelszó, vagy a mentett adatok sérültek.
+msg_biometric_not_available	A biometrikus feloldás nem érhető el.
+msg_biometric_enabled	Biometrikus feloldás bekapcsolva. Az identitásképernyőn oldhat fel vele.
+msg_identity_deleted	Identitás törölve erről az eszközről
+msg_backup_imported	Biztonsági mentés importálva
+msg_backup_saved_path	Mentve: {path}. Őrizze meg ezt a fájlt és az alkalmazásjelszót. A korábbi mentések továbbra is azt a jelszót használják, amellyel exportálták őket.
+msg_backup_saved_downloads	Mentve a Letöltések mappába ghalbol-keystore.json néven (egy példány az alkalmazás fájljai között is marad). Őrizze meg ezt a fájlt és az alkalmazásjelszót. A korábbi mentések továbbra is azt a jelszót használják, amellyel exportálták őket.
+msg_backup_file_too_large	A mentésfájl nagyobb, mint {mb} MB
+msg_backup_paste_too_large	A beillesztett mentés nagyobb, mint {mb} MB
+msg_paste_keystore_backup	Illessze be a kulcstár-mentést (JSON).
+msg_not_a_backup_json	Ez nem tűnik Ghal Bol kulcstár-mentésnek (JSON).
+msg_not_a_backup_file	Ez a fájl nem kulcstár-mentés (JSON).
+msg_reveal_key_warning	Aki ismeri ezt a kulcsot és a jelszavát, átveheti az irányítást ezen identitás felett.
+msg_password_changed	Jelszó módosítva. Exportáljon új biztonsági mentést. A korábbi mentések továbbra is a régi jelszót használják.
+msg_enter_current_and_new	Adja meg a jelenlegi és az új jelszót.
+msg_passwords_do_not_match	Az új jelszó és a megerősítés nem egyezik.
+msg_choose_different_password	Válasszon másik jelszót.
+msg_still_changing_password	A jelszó módosítása még folyamatban…
+msg_unlock_to_send	Az üzenetküldéshez oldja fel a zárolást.
+msg_unlock_app_to_send	Az üzenetküldéshez oldja fel az alkalmazást.
+msg_select_chat_first	Előbb válasszon csevegést
+msg_message_too_long	Az üzenet túl hosszú (legfeljebb {kb} KB).
+msg_could_not_load_chat	Nem sikerült betölteni a csevegést: {error}
+msg_network_error	Hálózat: {error}
+msg_paste_invitation	Illesszen be egy meghívólinket.
+msg_join_in_progress	A csatlakozás már folyamatban van.
+msg_could_not_start_join	Nem sikerült elindítani a csatlakozást.
+msg_joined	Csatlakozva: {key}
+msg_contact_added	Névjegy hozzáadva
+msg_added	Hozzáadva
+msg_removed	Eltávolítva
+msg_renamed	Átnevezve
+msg_blocked	Letiltva
+msg_unblocked	Letiltás feloldva
+msg_open_chat_first	Előbb nyisson meg egy csevegést, majd nevezze át vagy távolítsa el a névjegyet.
+msg_invitation_link_empty	A meghívólink üres.
+msg_invitation_copied	Meghívó másolva
+msg_invitation_copied_join	Meghívó másolva. Illessze be a másik eszközön a Csatlakozás részben.
+msg_public_key_copied	Nyilvános kulcs másolva
+msg_point_camera	Irányítsa a kamerát egy meghívó QR-kódjára…
+msg_scan_stopped	Beolvasás leállítva
+msg_no_picture_chosen	Nincs kiválasztva kép
+msg_no_picture_was_chosen	Nem választott ki képet.
+msg_no_file_chosen	Nem választott ki fájlt.
+msg_no_qr_in_picture	A képen nincs QR-kód
+msg_qr_scan_not_available	A QR-kód kamerás beolvasása nem érhető el ezen az eszközön
+msg_qr_picture_not_available	A QR-kód képből való beolvasása nem érhető el ezen az eszközön
+msg_picture_too_large	A kép túl nagy a beolvasáshoz.
+msg_picture_resolution_too_high	A kép felbontása túl nagy a beolvasáshoz.
+msg_empty_picture	A kép üres.
+msg_file_path_not_allowed	Ez a fájlútvonal nem engedélyezett.
+msg_chosen_file_too_large	A kiválasztott fájl nagyobb, mint {mb} MB
+msg_file_queued	Fájl sorba állítva
+msg_downloading	Letöltés
+msg_resent	Újraküldve
+msg_opened	Megnyitva
+msg_playing	Lejátszás
+msg_stopped	Leállítva
+msg_saved_to	Mentve ide: {path}
+msg_saved_to_downloads_as	Mentve a Letöltések mappába {name} néven
+msg_could_not_save_attachment	Nem sikerült menteni a mellékletet: {error}
+msg_attachment_missing	A melléklet fájlja hiányzik
+msg_attachment_too_large_to_save	A melléklet túl nagy a mentéshez
+msg_attachment_too_large	A melléklet túl nagy.
+msg_attachment_empty	A melléklet üres.
+msg_attachment_offer_expired	A melléklet lejárt, már nem tölthető le.
+msg_attachment_offer_not_found	A melléklet nem található.
+msg_attachment_fetch_in_progress	A melléklet letöltése már folyamatban van.
+msg_file_not_on_device	Ez a fájl még nincs ezen az eszközön.
+msg_no_failed_to_resend	Nincs sikertelen üzenet, amelyet újra lehetne küldeni.
+msg_recording_too_short	A felvétel túl rövid
+msg_recording_discarded	Felvétel elvetve
+msg_recording_empty	A felvétel üres.
+msg_voice_note_sent	Hangüzenet elküldve
+msg_microphone_on	Mikrofon bekapcsolva
+msg_microphone_off	Mikrofon kikapcsolva
+msg_microphone_unavailable	A mikrofon nem érhető el
+msg_no_microphone	Nem található mikrofon.
+msg_no_speaker	Nem található hangszóró.
+msg_no_output_device	Nem található alapértelmezett hangkimeneti eszköz.
+msg_no_camera	Nem található kamera.
+msg_camera_still_stopping	A kamera még leáll — próbálja újra
+msg_camera_flip_android_only	Kameraváltás csak Androidon, videohívás közben érhető el
+msg_no_video_camera_to_flip	Nincs aktív kamera, amelyre váltani lehetne
+msg_no_active_call	Nincs aktív hívás
+msg_no_active_call_lower	Nincs aktív hívás.
+msg_no_incoming_call	Nincs bejövő hívás
+msg_no_call_to_accept	Nincs fogadható hívás.
+msg_no_outgoing_call	Nincs kimenő hívás.
+msg_call_already_active	Ezzel a névjeggyel már folyamatban van egy hívás.
+msg_too_many_calls	Túl sok aktív hívás.
+msg_peer_busy	A másik fél foglalt.
+msg_no_connect_session	Még nincs kapcsolat ezzel a személlyel.
+msg_no_connect_session_wait	Még nincs kapcsolat ezzel a személlyel — várjon, amíg létrejön.
+msg_message_empty	Az üzenet üres.
+msg_message_body_empty	Az üzenet szövege üres.
+msg_public_key_invalid	A nyilvános kulcs érvénytelen.
+msg_invalid_peer	Érvénytelen névjegy.
+msg_invalid_recipient	Érvénytelen címzett.
+msg_peer_is_self	A saját identitását nem adhatja hozzá névjegyként.
+msg_not_an_invite	Ez nem Ghal Bol meghívó.
+msg_invite_too_long	A meghívólink túl hosszú.
+msg_not_unlocked	Az alkalmazás nincs feloldva.
+msg_identity_not_unlocked	Az identitás nincs feloldva.
+msg_delivery_stopped	A kézbesítés leállt.
+msg_p2p_not_running	A közvetlen kapcsolatok nem futnak.
+msg_not_available	Nem érhető el.
+msg_status_cleared	Állapot törölve
+msg_status_saved	Állapot mentve: {status}
+msg_display_name_cleared	Megjelenített név törölve
+msg_display_name_saved	Megjelenített név mentve — az új meghívók már tartalmazzák
+msg_ttl_extended	TTL meghosszabbítva
+msg_no_log_lines	Még nincsenek naplóbejegyzések.
+msg_delivery_mailbox	Kézbesítési postafiók
+msg_delivery_connected	Csatlakozva: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kvóta: {used} / {total} ({percent}%)
+msg_delivery_stored	Tárolt üzenetek: {count}
+msg_alternate_path	Másik útvonalon csatlakozunk a Ghal Bolhoz.
+msg_no_network	Nincs hálózat — az üzenetek sorban várnak, amíg az eszköz online nem lesz.
+msg_network_blocked_locally	Ez a hálózat helyben korlátozottnak tűnik (Wi‑Fi-bejelentkezés vagy DNS). Az üzenetek sorban várnak.
+msg_hosts_blocked	A Ghal Bol szerverei ezen a hálózaton letiltottnak tűnnek. Másik útvonalat próbálunk, ha a Tor elérhető.
+msg_delivery_offline	A kézbesítés offline — az üzenet sorban vár; a címzett megkapja, amint a postafiók elérhető.
+msg_delivery_offline_error	A kézbesítés offline — az üzenet sorban vár. {error}
+msg_queued_until_online	Sorban vár, amíg online nem lesz
+msg_banner_incoming	Bejövő hívás · {name}
+msg_banner_calling	{name} hívása…
+msg_banner_connecting	Kapcsolódás · {name}
+msg_banner_voice	Hanghívás · {name} · Végpontok között titkosítva
+msg_banner_video	Videohívás · {name} · Végpontok között titkosítva
+msg_calling	Hívás…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Hangüzenet {time}
+msg_preview_available	Elérhető
+msg_preview_busy	Elfoglalt
+msg_preview_away	Nincs a gépnél
+msg_preview_in_call	Hívásban
+msg_call_voice	Hanghívás
+msg_call_video	Videohívás
+msg_call_missed_voice	Nem fogadott hanghívás
+msg_call_missed_video	Nem fogadott videohívás
+msg_call_cancelled	{kind} · megszakítva
+msg_call_duration	{kind} · {time}

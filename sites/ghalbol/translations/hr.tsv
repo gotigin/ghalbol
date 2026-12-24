@@ -1,0 +1,128 @@
+# hr. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Izbornik
+close	Zatvori
+nav_site	Web-mjesto
+nav_messenger	Glasnik
+nav_linux	Linux
+privacy	Privatnost
+nav_play	Play Store
+login	Prijava
+play	Play
+home	Početna
+account	Moj račun
+logout	Odjava
+terms	Uvjeti
+support	Podrška
+data_deletion	Brisanje podataka
+cancellation	Otkazivanje
+about	O nama
+back_home	Natrag na početnu
+anonymous	Anonimno
+home_title	Ghal Bol — šifrirani glasnik
+hero_title	Šifrirani razgovor koji je vaš.
+hero_lede	1:1 tekst i glasovni/video pozivi — bez broja telefona, ključevi i transkripti na vašem uređaju.
+cta_see	Pogledajte glasnik
+cta_play	Preuzmite na Play
+hero_alt	Ghal Bol: u stvarnom vremenu, privatno, poruke i pozivi od uređaja do uređaja
+product_eyebrow	Proizvod
+product_title	Glasnik Ghal Bol
+product_lead	Proizvod koji izlazi pod brendom Ghal Bol — šifrirani tekst od uređaja do uređaja, potvrde dostave i čitanja te izvorni glasovni i video pozivi među onima koji su na mreži. Javno ime aplikacije je Ghal Bol (com.ghalbol).
+feat_e2e_title	Razgovor od kraja do kraja
+feat_e2e_body	Poruke se zapečate na vašem uređaju. Sandučić dostave drži samo neproziran šifrat dok primatelj ne potvrdi.
+feat_call_title	Glasovni i video pozivi
+feat_call_body	Pozivi se povezuju od uređaja do uređaja na LAN kad je moguće, inače preko laganog koordinacijskog mosta koji medij nikad ne dešifrira.
+feat_id_title	Identitet na uređaju
+feat_id_body	Svaka instalacija stvara lokalni kriptografski identitet. Pozovite pomoću QR ili poveznice — bez broja telefona i bez društvene prijave.
+cta_google_play	Google Play
+cta_linux_dl	Preuzimanje za Linux
+invite_eyebrow	Ghal Bol · Pozivnice
+invite_band_title	Skenirajte jednom. Povežite se kad ste na mreži.
+invite_lead	Gost skenira QR domaćina (ili otvara poveznicu pozivnice). Gost čuva javni ključ domaćina i zove. QR s obje strane nikad nije potreban.
+invite_step1	Podijelite poveznicu https://ghalbol.com/connect/… ili QR iz Pozivnice u Ghal Bol.
+invite_step2	Oni je otvaraju u Ghal Bol (ili je prvo instaliraju s Play / Linux).
+invite_step3	Kad su oboje dostupni, razgovor i pozivi se povezuju — za pozive putanje LAN i WAN idu usporedno.
+plat_eyebrow	Ghal Bol · Platforme
+plat_title	Danas Android i Linux
+plat_lead	Windows paketi grade se iz istog radnog prostora. Javno preuzimanje na ovom web-mjestu je Linux paket za radnu površinu; Android izlazi na Google Play kao com.ghalbol.
+plat_android	Android
+plat_android_body	Instalirajte Ghal Bol s Play. Provjerene App Links otvaraju pozivnice ravno u aplikaciji kad je moguće.
+cta_open_play	Otvori Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Raspakirajte arhivu izdanja, zatim ./install.sh (po korisniku) ili ./run.sh da isprobate na licu mjesta.
+names_eyebrow	Imena
+names_title	Žig, tvrtka, brend
+names_body	Gotigin je žig (Gdje se tehnologija susreće s otkrićem). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED je tvrtka. Ghal Bol je brend za komunikacijske proizvode; ovo web-mjesto je ghalbol.com. Glasnik je ono što danas izlazi. Imena paketa i domena ostaju ghalbol — jedna riječ. Nema zasebnog camel-case brenda.
+linux_eyebrow	Radna površina
+linux_title	Ghal Bol za Linux
+linux_lead	Proizvodni paket x86_64. Raspakirajte arhivu, zatim pokrenite ./install.sh (po korisniku, u ~/.local) ili ./run.sh da isprobate na licu mjesta.
+linux_download	Preuzmite Linux paket
+invite_kicker	Pozivnica
+invite_h1	Pridružite se na Ghal Bol
+invite_embedded_title	Otvoreno unutar druge aplikacije (npr. WhatsApp)
+invite_embedded_body	Ovaj ugrađeni preglednik ne može otvoriti Ghal Bol. Dodirnite izbornik i otvorite ovu stranicu u Chrome, ili kopirajte poveznicu aplikacije i zalijepite je u Ghal Bol → Pridruži se.
+invite_hint	Dodirnite Otvori u Ghal Bol ispod. Ako se ništa ne dogodi, kopirajte poveznicu aplikacije i zalijepite je u Ghal Bol (Pridruži se).
+invite_open	Otvori u Ghal Bol
+copy_web	Kopiraj web-poveznicu
+copy_app	Kopiraj poveznicu aplikacije
+invite_install	Instaliraj aplikaciju
+invite_bad	Upotrijebite poveznicu poput https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} je kopiran
+copy_prompt	Kopiraj ovaj {label}
+label_web	Web-poveznica
+label_app	Poveznica aplikacije
+acct_page_title	Račun — Ghal Bol
+acct_home_aria	Početna stranica Ghal Bol
+acct_nav_aria	Primarno
+acct_lede	Prijavite se za Ghal Bol. Pune mogućnosti — e-pošta, Google, Microsoft, GitHub ili telefon.
+acct_continue_with	Nastavite e-poštom, putem pružatelja ili telefonom.
+email	E-pošta
+acct_name_optional	Ime (neobavezno)
+acct_password	Lozinka
+acct_continue	Nastavi
+acct_or_continue	ili nastavite putem
+acct_federated	Federirana prijava
+acct_phone	Telefon
+acct_mobile	Broj mobitela
+acct_phone_placeholder	+91…
+acct_send_sms	Pošalji SMS kod
+acct_sms_code	SMS kod
+acct_confirm_code	Potvrdi kod
+acct_signed_in	Prijavljeni ste
+acct_signed_in_as	Prijavljeni račun
+acct_status_label	Stanje
+acct_resend_verify	Ponovno pošalji e-poruku za potvrdu
+acct_sign_out	Odjava
+err_invalid_email	Unesite valjanu adresu e-pošte.
+err_weak_password	Upotrijebite lozinku od najmanje 6 znakova.
+err_wrong_password	Pogrešna lozinka.
+err_invalid_credential	Pogrešna e-pošta ili lozinka.
+err_popup_closed	Prozor za prijavu je zatvoren.
+err_cancelled	Prijava je otkazana.
+err_unauthorized_domain	Ova domena nije ovlaštena za Firebase Auth.
+err_not_allowed	Taj način prijave još nije uključen.
+err_too_many	Previše pokušaja. Pokušajte kasnije.
+err_invalid_phone	Upotrijebite cijeli broj telefona s pozivnim brojem zemlje (npr. +91…).
+err_bad_code	Taj SMS kod je pogrešan ili je istekao.
+err_generic	Nešto je pošlo po zlu.
+acct_no_email	(nema e-pošte)
+acct_email_verified	E-pošta potvrđena
+acct_email_unverified	E-pošta još nije potvrđena — provjerite pristiglu poštu
+acct_phone_signed_in	Prijavljeni telefonom
+acct_you_are_in	Prijavljeni ste.
+acct_verify_sent	E-pošta za potvrdu je poslana — provjerite pristiglu poštu
+notfound_title	Stranica nije pronađena — Ghal Bol
+notfound_h1	Stranica nije pronađena
+notfound_body	Na ovoj adresi nema ničega. Poveznica pozivnice izgleda kao ghalbol.com/connect/… — provjerite je li kopirana cijela.
+acct_auth_timeout	Nije moguće povezati se s uslugama za prijavu. Provjerite vezu i osvježite stranicu.
+acct_sms_expired	SMS sesija je istekla — zatražite novi kôd.
+lang_search_placeholder	Pretražite {n} jezika…
+lang_search_label	Pretraga jezika
+lang_no_match	Nijedan jezik ne odgovara
+boot_loading	Učitavanje…
+boot_loading_pct	Učitavanje {n} %
+boot_starting	Pokretanje…
+boot_slow	Ako je veza spora, učitavanje može potrajati malo dulje.
+boot_failed	Stranica se nije mogla učitati. Provjerite vezu.
+boot_failed_start	Stranica se nije mogla pokrenuti. Pokušajte s prisilnim osvježavanjem.
+boot_no_webgl	Ovoj stranici potreban je WebGL, koji je isključen u ovom pregledniku.
+boot_reload	Ponovno učitaj

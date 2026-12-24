@@ -1,0 +1,124 @@
+//! When to show each frame, so motion stays even although frames arrive unevenly.
+//!
+//! Every frame carries its capture time. The fastest frames tell how long the path takes at
+//! best; a resent packet makes its frame late by a round trip or more. Frames are held back by
+//! about as much as most of them are late, so a late one is still in time for its turn.
+//! The delay follows the path: close to nothing on a clean link, never more than [`MAX_DELAY_MS`].
+
+use std::collections::{BTreeMap, VecDeque};
+use std::time::Instant;
+
+const MAX_DELAY_MS: i64 = 250;
+/// Recent frames that decide the delay (~10 s).
+const WINDOW: usize = 300;
+/// Share of frames that should be in time.
+const IN_TIME_PERCENT: usize = 95;
+const MAX_PENDING: usize = 256;
+/// Half a render tick: show a frame at the nearest tick, not always the one after.
+const TICK_TOLERANCE_MS: i64 = 8;
+
+pub struct Playout {
+    epoch: Instant,
+    /// Capture times of frames that have arrived and are not shown yet.
+    captured: BTreeMap<u32, i64>,
+    /// Arrival minus capture time. The clocks differ, so only differences mean anything.
+    transits: VecDeque<i64>,
+    /// Transit a frame may take and still be shown on time.
+    allowed: i64,
+}
+
+impl Playout {
+    pub fn new() -> Self {
+        Self {
+            epoch: Instant::now(),
+            captured: BTreeMap::new(),
+            transits: VecDeque::new(),
+            allowed: 0,
+        }
+    }
+
+    fn ms(&self, now: Instant) -> i64 {
+        now.saturating_duration_since(self.epoch).as_millis() as i64
+    }
+
+    /// Our own clock, for the frames we send.
+    pub fn capture_time(&self, now: Instant) -> u32 {
+        self.ms(now) as u32
+    }
+
+    pub fn on_frame(&mut self, seq: u32, captured_ms: u32, now: Instant) {
+        let captured = i64::from(captured_ms);
+        self.captured.insert(seq, captured);
+        while self.captured.len() > MAX_PENDING {
+            self.captured.pop_first();
+        }
+        self.transits.push_back(self.ms(now) - captured);
+        if self.transits.len() > WINDOW {
+            self.transits.pop_front();
+        }
+        let mut sorted: Vec<i64> = self.transits.iter().copied().collect();
+        sorted.sort_unstable();
+        let most = sorted[(sorted.len() - 1) * IN_TIME_PERCENT / 100];
+        self.allowed = most.min(sorted[0] + MAX_DELAY_MS);
+    }
+
+    /// Frames without a capture time (older versions) are shown as they come.
+    pub fn is_due(&self, seq: u32, now: Instant) -> bool {
+        self.captured
+            .get(&seq)
+            .is_none_or(|captured| self.ms(now) + TICK_TOLERANCE_MS >= captured + self.allowed)
+    }
+
+    /// How much later than on the best path so far this frame is.
+    pub fn lag_ms(&self, seq: u32, now: Instant) -> i64 {
+        match (self.captured.get(&seq), self.transits.iter().min()) {
+            (Some(captured), Some(best)) => self.ms(now) - captured - best,
+            _ => 0,
+        }
+    }
+
+    pub fn on_shown(&mut self, seq: u32) {
+        self.captured = self.captured.split_off(&seq.saturating_add(1));
+    }
+
+    #[cfg(test)]
+    fn delay_ms(&self) -> i64 {
+        self.allowed - self.transits.iter().min().copied().unwrap_or_default()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::Duration;
+
+    fn play(late_every: u32, late_ms: u64) -> Playout {
+        let mut p = Playout::new();
+        for i in 0..WINDOW as u32 {
+            let late = if late_every > 0 && i % late_every == 0 { late_ms } else { 0 };
+            let at = p.epoch + Duration::from_millis(5_000 + 33 * u64::from(i) + late);
+            p.on_frame(i, 33 * i, at);
+        }
+        p
+    }
+
+    #[test]
+    fn clean_path_adds_no_delay() {
+        assert_eq!(play(0, 0).delay_ms(), 0);
+    }
+
+    #[test]
+    fn resends_are_covered_and_stalls_are_capped() {
+        assert_eq!(play(5, 90).delay_ms(), 90);
+        assert_eq!(play(5, 2_000).delay_ms(), MAX_DELAY_MS);
+    }
+
+    #[test]
+    fn frame_waits_for_its_turn() {
+        let p = play(5, 90);
+        let on_time = p.epoch + Duration::from_millis(5_000 + 33 * 299);
+        assert!(!p.is_due(299, on_time));
+        assert!(p.is_due(299, on_time + Duration::from_millis(90)));
+        assert!(p.is_due(9_999, on_time));
+    }
+}

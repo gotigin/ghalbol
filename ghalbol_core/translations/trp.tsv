@@ -1,0 +1,365 @@
+# Kokborok — ককবরক (trp). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	লচক খুলকদি
+new_chat	কৗতাল চ্যাট
+my_invitation	আনি নিমন্ত্রণ
+join	জরা খালাইদি
+contacts	কনট্যাক্ট
+blocked_short	ব্লক খালাইজাক
+delivery_short	ডেলিভারি
+app_log	অ্যাপ লগ
+private_key	প্রাইভেট কী
+backup_short	ব্যাকআপ
+password_short	পাসওয়ার্ড
+about_short	বিসিং
+language	কক
+lock	লচক
+log_out	লগ আউট
+older_messages	আগনি খবর
+voice_call	ভয়েস কল
+video_call	ভিডিও কল
+accept	কল ধরদি
+mute	মিউট
+end_call	কল বন্ধ খালাইদি
+block	ব্লক
+voice_note	ভয়েস নোট
+choose_file_short	ফাইল চংদি
+send	থাংদি
+scan_qr	QR স্ক্যান
+qr_picture	QR ছবি
+chats	চ্যাট
+invite	নিমন্ত্রণ
+settings	সেটিং
+remove	বাদ খালাইদি
+share	নিমন্ত্রণ শেয়ার খালাইদি
+paste	নিমন্ত্রণ লিংক পেস্ট খালাইদি
+paste_body	ghalbol:// এবা https://ghalbol.com/connect/ লিংক কাইসা পেস্ট খালাইদি।
+add	পাবলিক কী বাই কনট্যাক্ট যোগ খালাইদি
+add_body	মেহমান হোস্টনি পাবলিক কী মুথাংগো। হোস্টনি বাগই সাকাংও নিনি কী নাংয়া।
+none	তাবুকসা কনট্যাক্ট তংয়া
+blocked	ব্লক খালাইজাক কনট্যাক্ট
+blocked_empty	ব্লক খালাইজাক কনট্যাক্ট তংয়া। লিস্টও তংমানি বরক কাইসান ব্লক খালাইনা বাগই সিংও বোনি পাবলিক কী পেস্ট খালাইদি।
+blocked_help	আনব্লক খালাইনা বাগই সিংও পাবলিক কী পেস্ট খালাইদি, আবনি উল «ব্লক অন/অফ» তিপদি।
+tap_to_resend	তেই থাংনা বাগই তিপদি
+decline	নাসুংদি
+flip_camera	ক্যামেরা সলাইদি
+camera_on	ক্যামেরা অন
+camera_off	ক্যামেরা অফ
+delivery	ডেলিভারি স্টোরেজ
+log	অ্যাপ লগ
+key	প্রাইভেট কী
+key_body	সিংও নিনি অ্যাপ পাসওয়ার্ড সৗইদি, আবনি উল কী নাইদি। বরক কৗরৗই জাগাওসে ইন খালাইদি।
+backup	ব্যাকআপ এক্সপোর্ট
+backup_body	এনক্রিপ্ট খালাইজাক কী-স্টোর মুথাংগো। কৗবাং ডিভাইসও খুলকনা বাগই নিনি অ্যাপ পাসওয়ার্ড নাংগো।
+password	পাসওয়ার্ড সলাইদি
+password_body	নিনি তাবুকনি অ্যাপ পাসওয়ার্ড সৗইদি, আবনি উল কৗতাল পাসওয়ার্ড নৗইজাক সৗইদি। আগনি ব্যাকআপরগও আগনি পাসওয়ার্ডসে তংনাই, আবনি বাগই বেনি উল কৗতাল ব্যাকআপ এক্সপোর্ট খালাইদি।
+about	Ghal Bol বিসিং
+about_body	এন্ড-টু-এন্ড এনক্রিপ্টেড মেসেঞ্জার। ডিভাইস কাইসা কাইসা বো সাকনি কথা সাক মুথাংগো।
+no_status	স্ট্যাটাস তংয়া
+save_backup	নিনি ব্যাকআপ মুথাংদি
+save_backup_body	চ্যাট আরম্ভ খালাইনানি সাকাংও এনক্রিপ্ট খালাইজাক ব্যাকআপ মুথাংদি। বো তেই নিনি অ্যাপ পাসওয়ার্ড কৗরৗই ও পরিচয় তেই মানয়া।
+back	ফাই
+join_go	জরা খালাইদি
+add_go	কনট্যাক্ট যোগ খালাইদি
+add_short	যোগ খালাইদি
+toggle	ব্লক অন/অফ
+refresh	কৗতাল খালাইদি
+show_key	কী ফুনুকদি
+save	ব্যাকআপ মুথাংদি
+change	পাসওয়ার্ড সলাইদি
+save_status	স্ট্যাটাস মুথাংদি
+speaker	স্পিকার
+speaker_off	স্পিকার অফ
+must_save	সাকাংও থাংনানি আগে ব্যাকআপ মুথাংদি।
+enter_password	সাকাংও ও ব্যাকআপনি অ্যাপ পাসওয়ার্ড সৗইদি।
+choose_file	কী-স্টোর ব্যাকআপ ফাইল কাইসা চংদি।
+press_back_again_exit	ওংথাংনা বাগই তেই «ফাই» তিপদি
+added	কনট্যাক্ট যোগ খালাইখা
+saved_prefix	মুথাংখা
+create_identity	পরিচয় সৃষ্টি খালাইদি
+import_identity	পরিচয় ইমপোর্ট খালাইদি
+hint_unlock	ও ডিভাইস লচক খুলকনা বাগই পাসওয়ার্ড সৗইদি।
+hint_unlock_long	ও ডিভাইস লচক খুলকনা বাগই পাসওয়ার্ড সৗইদি। অ্যাপ পাসওয়ার্ড ও ডিভাইসও নিনি পরিচয় এনক্রিপ্ট খালাই মুথাংগো, তেই বো সার্ভারও থাংয়া।
+hint_create	পাসওয়ার্ড কাইসা তেই অ্যালগরিদম কাইসা চংদি। অ্যাপ পাসওয়ার্ড ও ডিভাইসও নিনি পরিচয় এনক্রিপ্ট খালাই মুথাংগো, তেই বো সার্ভারও থাংয়া।
+hint_import_key	প্রাইভেট কী কাইসা পেস্ট খালাইদি তেই বোনি অ্যালগরিদম চংদি (secp256k1, ed25519 এবা ecdsa-p256)।
+import_existing_key	তংমানি কী ইমপোর্ট খালাইদি
+create_new_identity	কৗতাল পরিচয় সৃষ্টি খালাইদি
+password_hint	পাসওয়ার্ড
+private_key_hex	প্রাইভেট কী (হেক্স)
+show	ফুনুকদি
+hide	লুকাদি
+unlock_with_biometrics	বায়োমেট্রিক বাই লচক খুলকদি
+delete_identity	ও ডিভাইসনি পরিচয় সুকাকদি
+import_keystore_backup	কী-স্টোর ব্যাকআপ ইমপোর্ট খালাইদি
+import_backup_body	কী-স্টোরনি JSON বেলেং পেস্ট খালাইদি (ghalbol-keystore.json মুং বাই মুথাংজাক ফাইল)। লচক খুলকনানি স্ক্রিনও সৗইমানি অ্যাপ পাসওয়ার্ডসে সৗইদি।
+import	ইমপোর্ট
+choose_keystore_backup	নিনি কী-স্টোর ব্যাকআপ চংদি
+still_unlocking	তাবুকসা লচক খুলকগৗ তং…
+unlocking	লচক খুলকগৗ তং…
+waiting_for_biometrics	বায়োমেট্রিকনি বাগই নাইতং…
+locked_hint	চ্যাট নাইনা বাগই পাসওয়ার্ড সৗইদি। নেটওয়ার্ক জরা খালাই তংগো।
+save_backup_first_body	এনক্রিপ্ট খালাইজাক ব্যাকআপ এক্সপোর্ট খালাইনা সাকাং পর্যন্ত ও পরিচয় ও ডিভাইসওসে তং। মুথাংদি, আবনি উল ফাইল তেই অ্যাপ পাসওয়ার্ড বাকসা রাকদি।
+search_contacts	কনট্যাক্ট নাইদি…
+no_chats_yet	তাবুকসা চ্যাট তংয়া
+no_chats_body	1:1 চ্যাট আরম্ভ খালাইনা বাগই QR স্ক্যান খালাইদি এবা নিমন্ত্রণ পেস্ট খালাইদি।
+no_matches	বাইসা মানয়া
+try_different_search	কৗবাং কক বাই নাইদি।
+select_a_chat	চ্যাট কাইসা চংদি
+tap_to_open_chat	চ্যাট খুলকনা বাগই তিপদি
+you_key	নুং  {key}
+you	নুং
+contact	কনট্যাক্ট
+unknown	সিয়াজাক
+message	খবর
+no_messages_yet	তাবুকসা খবর তংয়া
+scan	স্ক্যান
+trust_unknown_text	নুং তাবুকসা ও বরকন কনট্যাক্টও যোগ খালাইয়া।
+download	ডাউনলোড
+open	খুলকদি
+save_short	মুথাংদি
+file	ফাইল
+downloaded	ডাউনলোড খালাইখা
+downloading	ডাউনলোড খালাইগৗ তং…
+tap_download	ডাউনলোড তিপদি
+playing	বাজাইগৗ তং
+voice_note_secs	ভয়েস নোট  {secs} সে.
+voice_note_progress	ভয়েস নোট  {elapsed} / {total}
+release_to_send	{time} · রিখা থাংনাই
+unmute	আনমিউট
+send_a_file	ফাইল থাংদি
+joining	জরা খালাইগৗ তং…
+contacts_pane_body	নুং বাই চ্যাট খালাইমানি বরকরগ। পাবলিক কী বাই যোগ খালাইদি, মুং সলাইদি এবা বাদ খালাইদি। ব্লক ও ডিভাইসওসে কাম খালাইগো।
+nav_contacts	কনট্যাক্ট — পাবলিক কী বাই যোগ খালাইদি, মুং সলাইদি এবা বাদ খালাইদি
+nav_blocked	ব্লক খালাইজাক কনট্যাক্ট — ও ডিভাইসও নুং ব্লক খালাইজাক বরকরগ
+contacts_help_no_chat	কনট্যাক্ট কাইসানি মুং সলাইনা এবা বাদ খালাইনা বাগই সাকাংও বোনি চ্যাট খুলকদি। মুং সলাইনা বাগই «ফুনুকনানি মুং»ও কৗতাল মুং সৗইদি তেই মুথাংদি; বাদ খালাইনা বাগই মুং খালি রাকদি তেই মুথাংদি।
+contacts_help_open_chat	খুলকজাক চ্যাট: {key}\n«ফুনুকনানি মুং»ও কৗতাল মুং সৗইদি → মুথাংদি, মুং সলাইনাই।\nমুং সুকাকদি তেই মুথাংদি, বাদ খালাইনাই।
+invite_pane_body	নিনি নিমন্ত্রণ শেয়ার খালাইদি, আবনি মেহমান নিনি পাবলিক কী মুথাংউই কল খালাই মানো। সাকাংও বোনি কী নুংনি নাংয়া।
+show_qr_invitation	QR নিমন্ত্রণ ফুনুকদি
+copy_invitation_link	নিমন্ত্রণ লিংক কপি খালাইদি
+copy_public_key	পাবলিক কী কপি খালাইদি
+join_someone	বরক কাইসা বাই জরা খালাইদি
+nav_paste_invite	নিমন্ত্রণ লিংক এবা ghalbol:// URI পেস্ট খালাইদি
+nav_scan_invite	ক্যামেরা বাই নিমন্ত্রণ QR স্ক্যান খালাইদি
+nav_qr_picture	QR ছবিনি জরা খালাইদি — PNG এবা JPEG
+your_qr_invitation	নিনি QR নিমন্ত্রণ
+invite_qr_body	ও QR-ও নিনি https://ghalbol.com নিমন্ত্রণ তং (পাবলিক কী তেই ফুনুকনানি মুং)। কৗবাং বরক «জরা খালাইদি» তিপউই ও কোড স্ক্যান খালাইনাই, এবা লিংক পেস্ট খালাইনাই।
+copy_link	লিংক কপি খালাইদি
+invitation_link	নিমন্ত্রণ লিংক
+scan_body	ক্যামেরান Ghal Bol নিমন্ত্রণ QR কাইসানি সিমি ফুনুকদি (https://ghalbol.com/connect/… এবা ghalbol://)। সিংও তাবুকনি ছবি নুকনাই; নিমন্ত্রণ পড়ি মানয়া পর্যন্ত এবা নুং ফাইয়া পর্যন্ত স্ক্যান খালাইগৗ তংনাই।
+scan_again	তেই স্ক্যান খালাইদি
+choose_qr_picture	QR ছবি কাইসা চংদি
+pictures	ছবি
+your_identity	নিনি পরিচয়
+identity_blurb	QR তেই নিমন্ত্রণ লিংকও নিনি পরিচয়নি পাবলিক কী তং — IP ঠিকানা তংয়া। বরক কাইসা নুংন যোগ খালাইনি উল, অ্যাপ সমন্বয় সার্ভার, সামান ওয়াই-ফাই, এবা নুং বো বাই জরা খালাইখে নুংন নাই মানো।
+identity_detail	নেমস্পেস: {namespace}\nপরিচয় (ইন শেয়ার খালাইদি):\n{key}
+display_name_title	নিমন্ত্রণও ফুনুকনানি মুং
+display_name_help	নিনি QR স্ক্যান খালাইখে মেহমানরগ নুকনানি মুং (নাংখে)। ও ডিভাইসও মুথাংগো।
+your_name_optional	নিনি মুং (নাংখে)
+save_display_name	ফুনুকনানি মুং মুথাংদি
+backup_title	ব্যাকআপ তেই প্রাইভেট কী
+nav_show_key	প্রাইভেট কী ফুনুকদি
+nav_export_backup	ব্যাকআপ এক্সপোর্ট
+nav_change_password	পাসওয়ার্ড সলাইদি
+enable_biometric_unlock	বায়োমেট্রিক লচক খুলকমা অন খালাইদি
+disable_biometric_unlock	বায়োমেট্রিক লচক খুলকমা অফ খালাইদি
+secret_help	গোপন কী নাইনা বাগই অ্যাপ পাসওয়ার্ড নাংগো। ব্যাকআপ তেই পাসওয়ার্ড বাকসা রাকদি।
+nav_language	কক — ও অ্যাপনি কক
+nav_delivery	ডেলিভারি স্টোরেজ
+nav_log	অ্যাপ লগ — ও সেশননি ডায়াগনস্টিক
+nav_about	তংমানি তেই বিসিং
+language_body	ও অ্যাপনি বাগই কক কাইসা চংদি। সাকনি লিপিও মুং নুকনা বাগই অ্যাপ বাকসা তংমানি ফন্ট নাংগো।
+current_password	তাবুকনি পাসওয়ার্ড
+new_password	কৗতাল পাসওয়ার্ড
+confirm_new_password	কৗতাল পাসওয়ার্ড তেই সৗইদি
+paste_keystore_backup	কী-স্টোর JSON ব্যাকআপ পেস্ট খালাইদি
+public_key	পাবলিক কী
+display_name	ফুনুকনানি মুং
+custom_status	সাকনি স্ট্যাটাস
+status_available	তংগো
+status_busy	ব্যস্ত
+status_away	কৗলাইও
+status_in_call	কলও তং
+clear	সুকাকদি
+biometric_unlock	বায়োমেট্রিক লচক খুলকমা
+biometric_body	নিনি অ্যাপ পাসওয়ার্ড সৗইদি, আবনি উল আঙুলনি ছাপ এবা মুখ বাই নিশ্চিত খালাইদি। নিনি পাসওয়ার্ড অ্যান্ড্রয়েড কী-স্টোরও এনক্রিপ্ট খালাই তংগো; বাসুক সমায়ও পাসওয়ার্ড বাই লচক খুলক মানো।
+enable	অন খালাইদি
+loading_delivery_mailbox	ডেলিভারি মেইলবক্স লোড খালাইগৗ তং…
+extending_ttl	TTL বাড়াইগৗ তং…
+changing_password	পাসওয়ার্ড সলাইগৗ তং…
+notify_new_message	কৗতাল খবর
+notify_voice_message	ভয়েস খবর
+notify_file	ফাইল
+notify_open_app	Ghal Bol খুলকদি
+notify_incoming_call	ফাইগৗ তংমানি কল
+notify_calling	{name} কল খালাইগৗ তং
+notify_calling_tap_desktop	{name} কল খালাইগৗ তং — Ghal Bol-ও কল ধরনা বাগই তিপদি
+notify_unlock_to_receive	খবর মাননা বাগই পাসওয়ার্ড সৗইদি
+notify_boot_title	Ghal Bol বন্ধ — খবর এবা কল মানয়া
+notify_boot_body	ফোন তেই আরম্ভ খালাইখা, আবনি বাগই Ghal Bol বন্ধ খালাইখা। খুলকনা তেই লচক খুলকনা বাগই ওনো তিপদি। বো খালাইয়া পর্যন্ত কৗতাল খবর তেই কল নুংনি সিমি ফাইয়া।
+notify_update_title	Ghal Bol আপডেট খালাইখা — খবর মাননা বাগই খুলকদি
+notify_update_body	আপডেটনি বাগই Ghal Bol বন্ধ খালাইখা। খুলকনা তেই লচক খুলকনা বাগই ওনো তিপদি। বো খালাইয়া পর্যন্ত কৗতাল খবর তেই কল নুংনি সিমি ফাইয়া।
+biometric_prompt_title	Ghal Bol লচক খুলকদি
+biometric_prompt_subtitle	বায়োমেট্রিক বাই নিশ্চিত খালাইদি
+biometric_use_password	পাসওয়ার্ড বাই খালাইদি
+fmt_error_detail	{reason} ({detail})
+err_camera	ক্যামেরা ব্যবহার খালাই মানয়াখা।
+err_video	ভিডিও থাং এবা ফুনুক মানয়াখা।
+err_sound	আওয়াজ রেকর্ড এবা বাজাই মানয়াখা।
+err_voice_note	ভয়েস খবর রেকর্ড, থাং এবা বাজাই মানয়াখা।
+err_call	কল জরা এবা খালাইগৗ তং মানয়াখা।
+err_file	ফাইল থাং, মান এবা মুথাং মানয়াখা।
+err_picture	ছবি পড়ি মানয়াখা।
+err_invite	ও নিমন্ত্রণ পড়ি মানয়াখা।
+err_identity	নিনি পরিচয় খুলক এবা মুথাং মানয়াখা।
+err_security	সুরক্ষা পরীক্ষা কাইসা ফেল খালাইখা।
+err_network	Ghal Bol নেটওয়ার্কও থুং মানয়াখা।
+err_message	খবর প্রক্রিয়া খালাই মানয়াখা।
+err_storage	ও ডিভাইসও ডেটা পড়ি এবা সৗই মানয়াখা।
+err_other	বাইসা ভুল খালাইখা।
+msg_algorithm_line	অ্যালগরিদম: {name}
+msg_app_password_required	অ্যাপ পাসওয়ার্ড নাংগো।
+msg_app_password_too_long	অ্যাপ পাসওয়ার্ড বেসি কৗলাই।
+msg_app_namespace_required	অ্যাপ নেমস্পেস নাংগো।
+msg_invalid_app_namespace	অ্যাপ নেমস্পেস থিক তংয়া।
+msg_too_many_unlock_attempts	লচক খুলকনা বাগই বাং জাক চেষ্টা খালাইখা। কিসা উল তেই চেষ্টা খালাইদি।
+msg_wrong_password	পাসওয়ার্ড ভুল, এবা মুথাংজাক ডেটা খারাপ খালাইখা।
+msg_biometric_not_available	বায়োমেট্রিক লচক খুলকমা তংয়া।
+msg_biometric_enabled	বায়োমেট্রিক লচক খুলকমা অন খালাইখা। পরিচয় স্ক্রিননি লচক খুলক মানো।
+msg_identity_deleted	ও ডিভাইসনি পরিচয় সুকাকখা
+msg_backup_imported	ব্যাকআপ ইমপোর্ট খালাইখা
+msg_backup_saved_path	{path}-ও মুথাংখা। ও ফাইল তেই নিনি অ্যাপ পাসওয়ার্ড রাকদি। আগনি ব্যাকআপ খুলকনা বাগই বো সমায়নি পাসওয়ার্ডসে নাংগো।
+msg_backup_saved_downloads	ডাউনলোডসও ghalbol-keystore.json মুং বাই মুথাংখা (অ্যাপনি ফাইলও তংগো)। ও ফাইল তেই নিনি অ্যাপ পাসওয়ার্ড রাকদি। আগনি ব্যাকআপ খুলকনা বাগই বো সমায়নি পাসওয়ার্ডসে নাংগো।
+msg_backup_file_too_large	ব্যাকআপ ফাইল {mb} MB-নি বেসি কৗতৗর
+msg_backup_paste_too_large	পেস্ট খালাইজাক ব্যাকআপ {mb} MB-নি বেসি কৗতৗর
+msg_paste_keystore_backup	কী-স্টোর JSON ব্যাকআপ পেস্ট খালাইদি।
+msg_not_a_backup_json	ইন Ghal Bol কী-স্টোর ব্যাকআপ JSON বাই সামান তংয়া।
+msg_not_a_backup_file	ও ফাইল কী-স্টোর ব্যাকআপ JSON তংয়া।
+msg_reveal_key_warning	ও কী তেই নিনি পাসওয়ার্ড বাসুক বরকনি তংখে, বো ও পরিচয় চালাই মাননাই।
+msg_password_changed	পাসওয়ার্ড সলাইখা। কৗতাল ব্যাকআপ এক্সপোর্ট খালাইদি। আগনি ব্যাকআপরগও আগনি পাসওয়ার্ডসে তংনাই।
+msg_enter_current_and_new	তাবুকনি পাসওয়ার্ড তেই কৗতাল পাসওয়ার্ড কাইসা সৗইদি।
+msg_passwords_do_not_match	কৗতাল পাসওয়ার্ড তেই নিশ্চিত খালাইমানি পাসওয়ার্ড সামান তংয়া।
+msg_choose_different_password	কৗবাং পাসওয়ার্ড কাইসা চংদি।
+msg_still_changing_password	তাবুকসা পাসওয়ার্ড সলাইগৗ তং…
+msg_unlock_to_send	খবর থাংনা বাগই লচক খুলকদি।
+msg_unlock_app_to_send	খবর থাংনা বাগই অ্যাপ লচক খুলকদি।
+msg_select_chat_first	সাকাংও চ্যাট কাইসা চংদি
+msg_message_too_long	খবর বেসি কৗলাই (বেসি জাক {kb} KB)।
+msg_could_not_load_chat	চ্যাট লোড খালাই মানয়াখা: {error}
+msg_network_error	নেটওয়ার্ক: {error}
+msg_paste_invitation	নিমন্ত্রণ লিংক কাইসা পেস্ট খালাইদি।
+msg_join_in_progress	জরা খালাইমা তাবুকসা খালাইগৗ তং।
+msg_could_not_start_join	জরা খালাইমা আরম্ভ খালাই মানয়াখা।
+msg_joined	{key} বাই জরা খালাইখা
+msg_contact_added	কনট্যাক্ট যোগ খালাইখা
+msg_added	যোগ খালাইখা
+msg_removed	বাদ খালাইখা
+msg_renamed	মুং সলাইখা
+msg_blocked	ব্লক খালাইখা
+msg_unblocked	আনব্লক খালাইখা
+msg_open_chat_first	সাকাংও চ্যাট খুলকদি, আবনি উল বো কনট্যাক্টনি মুং সলাইদি এবা বাদ খালাইদি।
+msg_invitation_link_empty	নিমন্ত্রণ লিংক খালি।
+msg_invitation_copied	নিমন্ত্রণ কপি খালাইখা
+msg_invitation_copied_join	নিমন্ত্রণ কপি খালাইখা। কৗবাং ডিভাইসও «জরা খালাইদি»-ও পেস্ট খালাইদি।
+msg_public_key_copied	পাবলিক কী কপি খালাইখা
+msg_point_camera	ক্যামেরান নিমন্ত্রণ QR কাইসানি সিমি ফুনুকদি…
+msg_scan_stopped	স্ক্যান বন্ধ খালাইখা
+msg_no_picture_chosen	ছবি চংয়া
+msg_no_picture_was_chosen	ছবি বাইসা চংয়াখা।
+msg_no_file_chosen	ফাইল বাইসা চংয়াখা।
+msg_no_qr_in_picture	ছবিও QR কোড তংয়া
+msg_qr_scan_not_available	ও ডিভাইসও ক্যামেরা বাই QR স্ক্যান খালাই মানয়া
+msg_qr_picture_not_available	ও ডিভাইসও ছবিনি QR পড়ি মানয়া
+msg_picture_too_large	ছবি স্ক্যান খালাইনা বাগই বেসি কৗতৗর।
+msg_picture_resolution_too_high	ছবিনি রেজোলিউশন স্ক্যান খালাইনা বাগই বেসি।
+msg_empty_picture	ছবি খালি।
+msg_file_path_not_allowed	ও ফাইলনি পাথ অনুমতি তংয়া।
+msg_chosen_file_too_large	চংজাক ফাইল {mb} MB-নি বেসি কৗতৗর
+msg_file_queued	ফাইল থাংনা বাগই লাইনও তং
+msg_downloading	ডাউনলোড খালাইগৗ তং
+msg_resent	তেই থাংখা
+msg_opened	খুলকখা
+msg_playing	বাজাইগৗ তং
+msg_stopped	বন্ধ খালাইখা
+msg_saved_to	{path}-ও মুথাংখা
+msg_saved_to_downloads_as	ডাউনলোডসও {name} মুং বাই মুথাংখা
+msg_could_not_save_attachment	বাকসা থাংমানি ফাইল মুথাং মানয়াখা: {error}
+msg_attachment_missing	বাকসা থাংমানি ফাইল মানয়া
+msg_attachment_too_large_to_save	বাকসা থাংমানি ফাইল মুথাংনা বাগই বেসি কৗতৗর
+msg_attachment_too_large	বাকসা থাংমানি ফাইল বেসি কৗতৗর।
+msg_attachment_empty	বাকসা থাংমানি ফাইল খালি।
+msg_attachment_offer_expired	ফাইল লাংনানি সমায় থাংখা।
+msg_attachment_offer_not_found	ফাইল তাবুক মানয়া।
+msg_attachment_fetch_in_progress	ফাইল তাবুকসা ডাউনলোড খালাইগৗ তং।
+msg_file_not_on_device	ফাইল তাবুকসা ও ডিভাইসও ফাইয়া।
+msg_no_failed_to_resend	তেই থাংনা বাগই ফেল খালাইজাক খবর তংয়া।
+msg_recording_too_short	রেকর্ডিং বেসি কৗতিসা
+msg_recording_discarded	রেকর্ডিং বাদ খালাইখা
+msg_recording_empty	রেকর্ডিং খালি।
+msg_voice_note_sent	ভয়েস নোট থাংখা
+msg_microphone_on	মাইক্রোফোন অন
+msg_microphone_off	মাইক্রোফোন অফ
+msg_microphone_unavailable	মাইক্রোফোন মানয়া
+msg_no_microphone	মাইক্রোফোন বাইসা মানয়া।
+msg_no_speaker	স্পিকার বাইসা মানয়া।
+msg_no_output_device	আওয়াজ বাজাইনানি ডিভাইস বাইসা মানয়া।
+msg_no_camera	ক্যামেরা বাইসা মানয়া।
+msg_camera_still_stopping	ক্যামেরা তাবুকসা বন্ধ খালাইগৗ তং — তেই চেষ্টা খালাইদি
+msg_camera_flip_android_only	ক্যামেরা সলাইমা অ্যান্ড্রয়েডও ভিডিও কল খালাইনানি সমায়সে মানো
+msg_no_video_camera_to_flip	সলাইনা বাগই চালু ভিডিও ক্যামেরা তংয়া
+msg_no_active_call	চালু কল তংয়া
+msg_no_active_call_lower	চালু কল তংয়া।
+msg_no_incoming_call	ফাইগৗ তংমানি কল তংয়া
+msg_no_call_to_accept	ধরনা বাগই কল তংয়া।
+msg_no_outgoing_call	থাংগৗ তংমানি কল তংয়া।
+msg_call_already_active	ও কনট্যাক্ট বাই কল কাইসা তাবুকসা চালু তং।
+msg_too_many_calls	বাকসা বাং জাক কল চালু তং।
+msg_peer_busy	বো বরক তাবুক ব্যস্ত।
+msg_no_connect_session	বো বরক বাই তাবুকসা জরা খালাইয়া।
+msg_no_connect_session_wait	বো বরক বাই তাবুকসা জরা খালাইয়া — জরা খালাই পর্যন্ত নাইতংদি।
+msg_message_empty	খবর খালি।
+msg_message_body_empty	খবরও বাইসা সৗইয়া।
+msg_public_key_invalid	পাবলিক কী থিক তংয়া।
+msg_invalid_peer	ও কনট্যাক্ট থিক তংয়া।
+msg_invalid_recipient	মাননানি বরক থিক তংয়া।
+msg_peer_is_self	নুং সাকন কনট্যাক্ট বাই যোগ খালাই মানয়া।
+msg_not_an_invite	ইন Ghal Bol নিমন্ত্রণ তংয়া।
+msg_invite_too_long	নিমন্ত্রণ লিংক বেসি কৗলাই।
+msg_not_unlocked	অ্যাপ লচক খুলকয়া।
+msg_identity_not_unlocked	পরিচয় লচক খুলকয়া।
+msg_delivery_stopped	ডেলিভারি বন্ধ তং।
+msg_p2p_not_running	সরাসরি জরা চালু তংয়া।
+msg_not_available	তংয়া।
+msg_status_cleared	স্ট্যাটাস সুকাকখা
+msg_status_saved	স্ট্যাটাস মুথাংখা: {status}
+msg_display_name_cleared	ফুনুকনানি মুং সুকাকখা
+msg_display_name_saved	ফুনুকনানি মুং মুথাংখা — কৗতাল নিমন্ত্রণও ইন তংনাই
+msg_ttl_extended	TTL বাড়াইখা
+msg_no_log_lines	তাবুকসা লগ তংয়া।
+msg_delivery_mailbox	ডেলিভারি মেইলবক্স
+msg_delivery_connected	জরা খালাইজাক: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	কোটা: {used} / {total} ({percent}%)
+msg_delivery_stored	মুথাংজাক খবর: {count}
+msg_alternate_path	Ghal Bol-ও থুংনা বাগই কৗবাং লামা ব্যবহার খালাইগৗ তং।
+msg_no_network	নেটওয়ার্ক তংয়া — ডিভাইস অনলাইন ফাইয়া পর্যন্ত খবর লাইনও তংনাই।
+msg_network_blocked_locally	ও নেটওয়ার্ক ওনোসে বন্ধ খালাইজাক বাই নুকগো (ওয়াই-ফাই লগইন এবা DNS)। খবর লাইনও তংনাই।
+msg_hosts_blocked	ও নেটওয়ার্কও Ghal Bol-নি সার্ভার বন্ধ খালাইজাক বাই নুকগো। Tor তংখে কৗবাং লামা বাই চেষ্টা খালাইগৗ তং।
+msg_delivery_offline	ডেলিভারি অফলাইন — খবর লাইনও তং; মেইলবক্সও থুং মানখে বো বরক মাননাই।
+msg_delivery_offline_error	ডেলিভারি অফলাইন — খবর লাইনও তং। {error}
+msg_queued_until_online	অনলাইন ফাইয়া পর্যন্ত লাইনও
+msg_banner_incoming	ফাইগৗ তংমানি কল · {name}
+msg_banner_calling	{name}-ন কল খালাইগৗ তং…
+msg_banner_connecting	জরা খালাইগৗ তং · {name}
+msg_banner_voice	ভয়েস কল · {name} · এন্ড-টু-এন্ড এনক্রিপ্টেড
+msg_banner_video	ভিডিও কল · {name} · এন্ড-টু-এন্ড এনক্রিপ্টেড
+msg_calling	কল খালাইগৗ তং…
+msg_preview_voice	ভয়েস খবর {time}
+msg_preview_available	তংগো
+msg_preview_busy	ব্যস্ত
+msg_preview_away	কৗলাইও
+msg_preview_in_call	কলও তং
+msg_call_voice	ভয়েস কল
+msg_call_video	ভিডিও কল
+msg_call_missed_voice	ধরয়াজাক ভয়েস কল
+msg_call_missed_video	ধরয়াজাক ভিডিও কল
+msg_call_cancelled	{kind} · বাতিল
+msg_call_duration	{kind} · {time}

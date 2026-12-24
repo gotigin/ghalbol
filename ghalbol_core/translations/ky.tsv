@@ -1,0 +1,365 @@
+# Kyrgyz — Кыргызча (ky). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Кулпуну ачуу
+new_chat	Жаңы маек
+my_invitation	Менин чакыруум
+join	Кошулуу
+contacts	Байланыштар
+blocked_short	Бөгөттөлгөн
+delivery_short	Жеткирүү
+app_log	Журнал
+private_key	Купуя ачкыч
+backup_short	Камдык көчүрмө
+password_short	Сырсөз
+about_short	Тууралуу
+language	Тил
+lock	Кулпулоо
+log_out	Чыгуу
+older_messages	Мурунку билдирүүлөр
+voice_call	Үн чалуу
+video_call	Видео чалуу
+accept	Кабыл алуу
+mute	Үнүн өчүрүү
+end_call	Чалууну бүтүрүү
+block	Бөгөттөө
+voice_note	Үн билдирүү
+choose_file_short	Файл тандоо
+send	Жөнөтүү
+scan_qr	QR скандоо
+qr_picture	QR сүрөтү
+chats	Маектер
+invite	Чакыруу
+settings	Орнотуулар
+remove	Өчүрүү
+share	Чакырууну бөлүшүү
+paste	Чакыруу шилтемесин коюу
+paste_body	ghalbol:// же https://ghalbol.com/connect/ шилтемесин коюңуз.
+add	Ачык ачкыч менен байланыш кошуу
+add_body	Конок үй ээсинин ачык ачкычын сактайт. Үй ээсине адегенде сиздин ачкычыңыздын кереги жок.
+none	Азырынча байланыштар жок
+blocked	Бөгөттөлгөн байланыштар
+blocked_empty	Бөгөттөлгөн байланыштар жок. Тизмеңиздеги адамды бөгөттөө үчүн төмөнгө анын ачык ачкычын коюңуз.
+blocked_help	Бөгөттөн чыгаруу үчүн төмөнгө ачык ачкычты коюп, «Бөгөттөө/чыгаруу» баскычын басыңыз.
+tap_to_resend	Кайра жөнөтүү үчүн басыңыз
+decline	Четке кагуу
+flip_camera	Камераны которуу
+camera_on	Камера күйүк
+camera_off	Камера өчүк
+delivery	Жеткирүү сактагычы
+log	Колдонмо журналы
+key	Купуя ачкыч
+key_body	Төмөнгө колдонмонун сырсөзүн жазып, анан ачкычты көрсөтүңүз. Муну жалгыз жерде гана жасаңыз.
+backup	Камдык көчүрмөнү экспорттоо
+backup_body	Шифрленген ачкыч сактагычын сактайт. Аны башка түзмөктө ачуу үчүн колдонмонун сырсөзү дагы керек.
+password	Сырсөздү өзгөртүү
+password_body	Учурдагы сырсөздү, анан жаңы сырсөздү эки жолу жазыңыз. Эски камдык көчүрмөлөр эски сырсөздү колдоно берет, ошондуктан андан кийин жаңы көчүрмө экспорттоңуз.
+about	Ghal Bol тууралуу
+about_body	Башынан аягына чейин шифрленген мессенджер. Ар бир түзмөк өз маек тарыхын сактайт.
+no_status	Абал коюлган эмес
+save_backup	Камдык көчүрмөнү сактаңыз
+save_backup_body	Маекти колдонуудан мурун шифрленген камдык көчүрмөнү сактаңыз. Ансыз жана колдонмонун сырсөзүсүз бул инсандыкты калыбына келтирүү мүмкүн эмес.
+back	Артка
+join_go	Кошулуу
+add_go	Байланыш кошуу
+add_short	Кошуу
+toggle	Бөгөттөө/чыгаруу
+refresh	Жаңылоо
+show_key	Ачкычты көрсөтүү
+save	Көчүрмөнү сактоо
+change	Сырсөздү өзгөртүү
+save_status	Абалды сактоо
+speaker	Динамик
+speaker_off	Динамик өчүк
+must_save	Улантуудан мурун камдык көчүрмөнү сактаңыз.
+enter_password	Адегенде бул көчүрмөнүн колдонмо сырсөзүн жазыңыз.
+choose_file	Ачкыч сактагычтын камдык көчүрмө файлын тандаңыз.
+press_back_again_exit	Чыгуу үчүн «Артка» дагы бир жолу басыңыз
+added	Байланыш кошулду
+saved_prefix	Сакталды
+create_identity	Инсандык түзүү
+import_identity	Инсандыкты импорттоо
+hint_unlock	Бул түзмөктүн кулпусун ачуу үчүн сырсөздү жазыңыз.
+hint_unlock_long	Бул түзмөктүн кулпусун ачуу үчүн сырсөздү жазыңыз. Колдонмо сырсөзү инсандыгыңызды ушул түзмөктө шифрлейт жана серверге эч качан жөнөтүлбөйт.
+hint_create	Сырсөз жана алгоритм тандаңыз. Колдонмо сырсөзү инсандыгыңызды ушул түзмөктө шифрлейт жана серверге эч качан жөнөтүлбөйт.
+hint_import_key	Купуя ачкычты коюп, анын алгоритмин тандаңыз (secp256k1, ed25519 же ecdsa-p256).
+import_existing_key	Бар ачкычты импорттоо
+create_new_identity	Жаңы инсандык түзүү
+password_hint	Сырсөз
+private_key_hex	Купуя ачкыч (он алтылык)
+show	Көрсөтүү
+hide	Жашыруу
+unlock_with_biometrics	Биометрия менен ачуу
+delete_identity	Бул түзмөктөгү инсандыкты өчүрүү
+import_keystore_backup	Ачкыч сактагычтын көчүрмөсүн импорттоо
+import_backup_body	Ачкыч сактагычтын толук JSON текстин коюңуз (ghalbol-keystore.json деп сакталган файл). Кулпуну ачуу экранында жазган колдонмо сырсөзүн колдонуңуз.
+import	Импорттоо
+choose_keystore_backup	Ачкыч сактагычтын камдык көчүрмөсүн тандаңыз
+still_unlocking	Дагы эле ачылууда…
+unlocking	Ачылууда…
+waiting_for_biometrics	Биометрия күтүлүүдө…
+locked_hint	Маектерди көрүү үчүн сырсөздү жазыңыз. Тармак туташкан бойдон калат.
+save_backup_first_body	Шифрленген камдык көчүрмөнү экспорттомоюнча бул инсандык ушул түзмөктө гана бар. Аны сактап, файлды жана колдонмо сырсөзүн бирге кармаңыз.
+search_contacts	Байланыштарды издөө…
+no_chats_yet	Азырынча маектер жок
+no_chats_body	1:1 маек баштоо үчүн QR скандаңыз же чакырууну коюңуз.
+no_matches	Эч нерсе табылган жок
+try_different_search	Башкача издеп көрүңүз.
+select_a_chat	Маекти тандаңыз
+tap_to_open_chat	Маекти ачуу үчүн басыңыз
+you_key	Сиз  {key}
+you	Сиз
+contact	Байланыш
+unknown	Белгисиз
+message	Билдирүү
+no_messages_yet	Азырынча билдирүүлөр жок
+scan	Скандоо
+trust_unknown_text	Сиз бул адамды али кошо элексиз.
+download	Жүктөп алуу
+open	Ачуу
+save_short	Сактоо
+file	Файл
+downloaded	Жүктөлдү
+downloading	Жүктөлүүдө…
+tap_download	«Жүктөп алууну» басыңыз
+playing	Ойнотулууда
+voice_note_secs	Үн билдирүү  {secs} сек
+voice_note_progress	Үн билдирүү  {elapsed} / {total}
+release_to_send	{time} · жөнөтүү үчүн коё бериңиз
+unmute	Үнүн кайтаруу
+send_a_file	Файл жөнөтүү
+joining	Кошулууда…
+contacts_pane_body	Сиз маектешкен адамдар. Ачык ачкыч менен кошуңуз, атын өзгөртүңүз же өчүрүңүз. Бөгөттөө ушул түзмөктө гана иштейт.
+nav_contacts	Байланыштар — ачык ачкыч менен кошуу, атын өзгөртүү же өчүрүү
+nav_blocked	Бөгөттөлгөн байланыштар — ушул түзмөктө бөгөттөгөн адамдар
+contacts_help_no_chat	Байланыштын атын өзгөртүү же өчүрүү үчүн адегенде анын маегин ачыңыз. «Көрсөтүлүүчү ат» талаасына жаңы ат жазып, «Сактоону» басыңыз; өчүрүү үчүн атты бош калтырып, «Сактоону» басыңыз.
+contacts_help_open_chat	Ачык маек: {key}\n«Көрсөтүлүүчү ат» талаасына жаңы ат жазыңыз → атын өзгөртүү үчүн «Сактоо».\nӨчүрүү үчүн атты тазалап, «Сактоону» басыңыз.
+invite_pane_body	Конок сиздин ачык ачкычыңызды сактап, чала алышы үчүн чакырууңузду бөлүшүңүз. Сизге адегенде анын ачкычынын кереги жок.
+show_qr_invitation	QR чакырууну көрсөтүү
+copy_invitation_link	Чакыруу шилтемесин көчүрүү
+copy_public_key	Ачык ачкычты көчүрүү
+join_someone	Бирөөгө кошулуу
+nav_paste_invite	Чакыруу шилтемесин же ghalbol:// дарегин коюу
+nav_scan_invite	Чакыруу QR кодун камера менен скандоо
+nav_qr_picture	QR сүрөтүнөн кошулуу — PNG же JPEG
+your_qr_invitation	Сиздин QR чакырууңуз
+invite_qr_body	QR сиздин https://ghalbol.com чакырууңузду камтыйт (ачык ачкыч жана көрсөтүлүүчү ат). Башка адам «Кошулууну» басып, бул кодду скандайт же шилтемени коёт.
+copy_link	Шилтемени көчүрүү
+invitation_link	Чакыруу шилтемеси
+scan_body	Камераны Ghal Bol чакыруусунун QR кодуна (https://ghalbol.com/connect/… же ghalbol://) багыттаңыз. Төмөндө түз көрүнүш; чакыруу окулганча же «Артка» басылганча скандоо уланат.
+scan_again	Кайра скандоо
+choose_qr_picture	QR сүрөтүн тандоо
+pictures	Сүрөттөр
+your_identity	Сиздин инсандыгыңыз
+identity_blurb	QR жана чакыруу шилтемелери тармак даректерин эмес, инсандыгыңыздын ачык ачкычын камтыйт. Бирөө сизди кошкондон кийин, колдонмо сизди координация сервери, ошол эле Wi‑Fi аркылуу же сиз ага туташканда табат.
+identity_detail	Аталыш мейкиндиги: {namespace}\nИнсандык (муну бөлүшүңүз):\n{key}
+display_name_title	Чакырууларда көрсөтүлүүчү ат
+display_name_help	Коноктор QR кодуңузду скандаганда көрө турган ат (милдеттүү эмес). Ушул түзмөктө сакталат.
+your_name_optional	Атыңыз (милдеттүү эмес)
+save_display_name	Атты сактоо
+backup_title	Камдык көчүрмө жана купуя ачкыч
+nav_show_key	Купуя ачкычты көрсөтүү
+nav_export_backup	Камдык көчүрмөнү экспорттоо
+nav_change_password	Сырсөздү өзгөртүү
+enable_biometric_unlock	Биометриялык ачууну күйгүзүү
+disable_biometric_unlock	Биометриялык ачууну өчүрүү
+secret_help	Жашыруун ачкычты көрүү үчүн колдонмо сырсөзү керек. Камдык көчүрмөлөрдү сырсөзүңүз менен бирге сактаңыз.
+nav_language	Тил — колдонмонун интерфейс тили
+nav_delivery	Жеткирүү сактагычы
+nav_log	Колдонмо журналы — сеанс диагностикасы
+nav_about	Абал жана колдонмо тууралуу
+language_body	Бул колдонмонун тилин тандаңыз. Тилдердин өз аттарын көрсөтүү үчүн камтылган ариптер керек.
+current_password	Учурдагы сырсөз
+new_password	Жаңы сырсөз
+confirm_new_password	Жаңы сырсөздү ырастаңыз
+paste_keystore_backup	Ачкыч сактагычтын JSON көчүрмөсүн коюңуз
+public_key	Ачык ачкыч
+display_name	Көрсөтүлүүчү ат
+custom_status	Өз абалыңыз
+status_available	Бош
+status_busy	Бош эмес
+status_away	Ордунда жок
+status_in_call	Чалууда
+clear	Тазалоо
+biometric_unlock	Биометриялык ачуу
+biometric_body	Колдонмо сырсөзүн жазып, анан манжа изи же жүз менен ырастаңыз. Сырсөзүңүз Android Keystore ичинде шифрленген бойдон калат; каалаган убакта сырсөз менен да ача аласыз.
+enable	Күйгүзүү
+loading_delivery_mailbox	Жеткирүү кутусу жүктөлүүдө…
+extending_ttl	TTL узартылууда…
+changing_password	Сырсөз өзгөртүлүүдө…
+notify_new_message	Жаңы билдирүү
+notify_voice_message	Үн билдирүү
+notify_file	Файл
+notify_open_app	Ghal Bol ачуу
+notify_incoming_call	Кирүүчү чалуу
+notify_calling	{name} чалып жатат
+notify_calling_tap_desktop	{name} чалып жатат — Ghal Bol ичинде жооп берүү үчүн басыңыз
+notify_unlock_to_receive	Билдирүүлөрдү алуу үчүн сырсөздү жазыңыз
+notify_boot_title	Ghal Bol өчүк — билдирүүлөр жана чалуулар келбейт
+notify_boot_body	Телефонуңуз өчүп күйдү, ошондуктан Ghal Bol токтоду. Аны ачып, кулпусун ачуу үчүн бул жерди басыңыз. Ага чейин жаңы билдирүүлөр жана чалуулар сизге жетпейт.
+notify_update_title	Ghal Bol жаңыртылды — билдирүүлөрдү ала берүү үчүн аны ачыңыз
+notify_update_body	Жаңыртуу Ghal Bol колдонмосун жапты. Аны ачып, кулпусун ачуу үчүн бул жерди басыңыз. Ага чейин жаңы билдирүүлөр жана чалуулар сизге жетпейт.
+biometric_prompt_title	Ghal Bol кулпусун ачуу
+biometric_prompt_subtitle	Биометрия менен ырастаңыз
+biometric_use_password	Сырсөздү колдонуу
+fmt_error_detail	{reason} ({detail})
+err_camera	Камераны колдонуу мүмкүн болгон жок.
+err_video	Видеону жөнөтүү же көрсөтүү мүмкүн болгон жок.
+err_sound	Үндү жазуу же ойнотуу мүмкүн болгон жок.
+err_voice_note	Үн билдирүүнү жазуу, жөнөтүү же ойнотуу мүмкүн болгон жок.
+err_call	Чалуу туташкан жок же үзүлүп калды.
+err_file	Файлды жөнөтүү, алуу же сактоо мүмкүн болгон жок.
+err_picture	Сүрөттү окуу мүмкүн болгон жок.
+err_invite	Бул чакырууну окуу мүмкүн болгон жок.
+err_identity	Инсандыгыңызды ачуу же сактоо мүмкүн болгон жок.
+err_security	Коопсуздук текшерүүсүнөн өткөн жок.
+err_network	Ghal Bol тармагына туташуу мүмкүн болгон жок.
+err_message	Билдирүүнү иштетүү мүмкүн болгон жок.
+err_storage	Бул түзмөктө маалыматты окуу же жазуу мүмкүн болгон жок.
+err_other	Бир нерсе туура эмес болуп калды.
+msg_algorithm_line	Алгоритм: {name}
+msg_app_password_required	Колдонмо сырсөзү керек.
+msg_app_password_too_long	Колдонмо сырсөзү өтө узун.
+msg_app_namespace_required	Колдонмонун аталыш мейкиндиги керек.
+msg_invalid_app_namespace	Колдонмонун аталыш мейкиндиги жараксыз.
+msg_too_many_unlock_attempts	Ачууга өтө көп аракет болду. Бир аздан кийин кайра аракет кылыңыз.
+msg_wrong_password	Сырсөз туура эмес же сакталган маалымат бузулган.
+msg_biometric_not_available	Биометриялык ачуу жеткиликсиз.
+msg_biometric_enabled	Биометриялык ачуу күйгүзүлдү. Инсандык экранынан ача аласыз.
+msg_identity_deleted	Инсандык бул түзмөктөн өчүрүлдү
+msg_backup_imported	Камдык көчүрмө импорттолду
+msg_backup_saved_path	Сакталды: {path}. Бул файлды жана колдонмо сырсөзүн сактаңыз. Эски көчүрмөлөр алар экспорттолгон сырсөздү колдоно берет.
+msg_backup_saved_downloads	«Жүктөлүп алынгандар» папкасына ghalbol-keystore.json деп сакталды (колдонмо файлдарында да бар). Бул файлды жана колдонмо сырсөзүн сактаңыз. Эски көчүрмөлөр алар экспорттолгон сырсөздү колдоно берет.
+msg_backup_file_too_large	Камдык көчүрмө файлы {mb} MB чоң
+msg_backup_paste_too_large	Коюлган көчүрмө {mb} MB чоң
+msg_paste_keystore_backup	Ачкыч сактагычтын JSON көчүрмөсүн коюңуз.
+msg_not_a_backup_json	Бул Ghal Bol ачкыч сактагычынын JSON көчүрмөсүнө окшобойт.
+msg_not_a_backup_file	Бул файл ачкыч сактагычтын JSON көчүрмөсү эмес.
+msg_reveal_key_warning	Бул ачкыч жана сырсөзүңүз колунда болгон ар ким бул инсандыкты башкара алат.
+msg_password_changed	Сырсөз өзгөртүлдү. Жаңы камдык көчүрмө экспорттоңуз. Эски көчүрмөлөр эски сырсөздү колдоно берет.
+msg_enter_current_and_new	Учурдагы жана жаңы сырсөздү жазыңыз.
+msg_passwords_do_not_match	Жаңы сырсөз менен ырастоо дал келбейт.
+msg_choose_different_password	Башка сырсөз тандаңыз.
+msg_still_changing_password	Сырсөз дагы эле өзгөртүлүүдө…
+msg_unlock_to_send	Билдирүү жөнөтүү үчүн кулпуну ачыңыз.
+msg_unlock_app_to_send	Билдирүү жөнөтүү үчүн колдонмонун кулпусун ачыңыз.
+msg_select_chat_first	Адегенде маекти тандаңыз
+msg_message_too_long	Билдирүү өтө узун (эң көп {kb} KB).
+msg_could_not_load_chat	Маекти жүктөө мүмкүн болгон жок: {error}
+msg_network_error	Тармак: {error}
+msg_paste_invitation	Чакыруу шилтемесин коюңуз.
+msg_join_in_progress	Кошулуу буга чейин эле жүрүп жатат.
+msg_could_not_start_join	Кошулууну баштоо мүмкүн болгон жок.
+msg_joined	Кошулду: {key}
+msg_contact_added	Байланыш кошулду
+msg_added	Кошулду
+msg_removed	Өчүрүлдү
+msg_renamed	Аты өзгөртүлдү
+msg_blocked	Бөгөттөлдү
+msg_unblocked	Бөгөттөн чыгарылды
+msg_open_chat_first	Адегенде маекти ачып, анан ал байланыштын атын өзгөртүңүз же өчүрүңүз.
+msg_invitation_link_empty	Чакыруу шилтемеси бош.
+msg_invitation_copied	Чакыруу көчүрүлдү
+msg_invitation_copied_join	Чакыруу көчүрүлдү. Аны башка түзмөктө «Кошулуу» бөлүмүнө коюңуз.
+msg_public_key_copied	Ачык ачкыч көчүрүлдү
+msg_point_camera	Камераны чакыруунун QR кодуна багыттаңыз…
+msg_scan_stopped	Скандоо токтотулду
+msg_no_picture_chosen	Сүрөт тандалган жок
+msg_no_picture_was_chosen	Эч бир сүрөт тандалган жок.
+msg_no_file_chosen	Эч бир файл тандалган жок.
+msg_no_qr_in_picture	Бул сүрөттө QR код жок
+msg_qr_scan_not_available	Бул түзмөктө QR кодду камера менен скандоо мүмкүн эмес
+msg_qr_picture_not_available	Бул түзмөктө QR сүрөтүн окуу мүмкүн эмес
+msg_picture_too_large	Сүрөт скандоо үчүн өтө чоң.
+msg_picture_resolution_too_high	Сүрөттүн чечилиши скандоо үчүн өтө жогору.
+msg_empty_picture	Сүрөт бош.
+msg_file_path_not_allowed	Бул файл жолуна уруксат жок.
+msg_chosen_file_too_large	Тандалган файл {mb} MB чоң
+msg_file_queued	Файл кезекке коюлду
+msg_downloading	Жүктөлүүдө
+msg_resent	Кайра жөнөтүлдү
+msg_opened	Ачылды
+msg_playing	Ойнотулууда
+msg_stopped	Токтотулду
+msg_saved_to	Сакталды: {path}
+msg_saved_to_downloads_as	«Жүктөлүп алынгандар» папкасына {name} деп сакталды
+msg_could_not_save_attachment	Тиркемени сактоо мүмкүн болгон жок: {error}
+msg_attachment_missing	Тиркеме файлы жок
+msg_attachment_too_large_to_save	Тиркеме файлы сактоо үчүн өтө чоң
+msg_attachment_too_large	Тиркеме файлы өтө чоң.
+msg_attachment_empty	Тиркеме бош.
+msg_attachment_offer_expired	Тиркемени алуу мөөнөтү бүттү.
+msg_attachment_offer_not_found	Тиркеме табылган жок.
+msg_attachment_fetch_in_progress	Тиркеме буга чейин эле жүктөлүүдө.
+msg_file_not_on_device	Бул файл бул түзмөктө али жок.
+msg_no_failed_to_resend	Кайра жөнөтө турган билдирүү жок.
+msg_recording_too_short	Жазуу өтө кыска
+msg_recording_discarded	Жазуу жокко чыгарылды
+msg_recording_empty	Жазуу бош.
+msg_voice_note_sent	Үн билдирүү жөнөтүлдү
+msg_microphone_on	Микрофон күйүк
+msg_microphone_off	Микрофон өчүк
+msg_microphone_unavailable	Микрофон жеткиликсиз
+msg_no_microphone	Микрофон табылган жок.
+msg_no_speaker	Динамик табылган жок.
+msg_no_output_device	Үн чыгаруучу түзмөк табылган жок.
+msg_no_camera	Камера табылган жок.
+msg_camera_still_stopping	Камера дагы эле токтоп жатат — кайра аракет кылыңыз
+msg_camera_flip_android_only	Камераны которуу Android түзмөгүндө видео чалуу учурунда гана мүмкүн
+msg_no_video_camera_to_flip	Которула турган иштеп жаткан видео камера жок
+msg_no_active_call	Активдүү чалуу жок
+msg_no_active_call_lower	Активдүү чалуу жок.
+msg_no_incoming_call	Кирүүчү чалуу жок
+msg_no_call_to_accept	Кабыл ала турган чалуу жок.
+msg_no_outgoing_call	Чыгуучу чалуу жок.
+msg_call_already_active	Бул байланыш менен чалуу буга чейин эле жүрүп жатат.
+msg_too_many_calls	Активдүү чалуулар өтө көп.
+msg_peer_busy	Башка адам бош эмес.
+msg_no_connect_session	Бул адам менен азырынча байланыш орното элек.
+msg_no_connect_session_wait	Бул адам менен азырынча байланыш орното элек — туташканча күтүңүз.
+msg_message_empty	Билдирүү бош.
+msg_message_body_empty	Билдирүүнүн тексти бош.
+msg_public_key_invalid	Ачык ачкыч жараксыз.
+msg_invalid_peer	Байланыш жараксыз.
+msg_invalid_recipient	Алуучу жараксыз.
+msg_peer_is_self	Өзүңүздү байланыш катары кошо албайсыз.
+msg_not_an_invite	Бул Ghal Bol чакыруусу эмес.
+msg_invite_too_long	Чакыруу шилтемеси өтө узун.
+msg_not_unlocked	Колдонмонун кулпусу ачыла элек.
+msg_identity_not_unlocked	Инсандыктын кулпусу ачыла элек.
+msg_delivery_stopped	Жеткирүү токтотулду.
+msg_p2p_not_running	Түз байланыш иштебей жатат.
+msg_not_available	Жеткиликсиз.
+msg_status_cleared	Абал тазаланды
+msg_status_saved	Абал сакталды: {status}
+msg_display_name_cleared	Көрсөтүлүүчү ат тазаланды
+msg_display_name_saved	Көрсөтүлүүчү ат сакталды — жаңы чакырууларда ал болот
+msg_ttl_extended	TTL узартылды
+msg_no_log_lines	Журналда азырынча жазуулар жок.
+msg_delivery_mailbox	Жеткирүү кутусу
+msg_delivery_connected	Туташкан: {connected}
+msg_delivery_url	Дарек: {url}
+msg_delivery_quota	Квота: {used} / {total} ({percent}%)
+msg_delivery_stored	Сакталган билдирүүлөр: {count}
+msg_alternate_path	Ghal Bol тармагына жетүү үчүн башка жол колдонулууда.
+msg_no_network	Тармак жок — түзмөк тармакка туташканча билдирүүлөр кезекте турат.
+msg_network_blocked_locally	Бул тармак жергиликтүү бөгөттөлгөн окшойт (Wi‑Fi кирүү барагы же DNS). Билдирүүлөр кезекте турат.
+msg_hosts_blocked	Бул тармакта Ghal Bol серверлери бөгөттөлгөн окшойт. Tor жеткиликтүү болсо, башка жол сыналууда.
+msg_delivery_offline	Жеткирүү кызматы жеткиликсиз — билдирүү кезекте; кутуга жетүү мүмкүн болгондо алуучу аны алат.
+msg_delivery_offline_error	Жеткирүү кызматы жеткиликсиз — билдирүү кезекте. {error}
+msg_queued_until_online	Тармак пайда болгончо кезекте
+msg_banner_incoming	Кирүүчү чалуу · {name}
+msg_banner_calling	Чалынууда: {name}…
+msg_banner_connecting	Туташууда · {name}
+msg_banner_voice	Үн чалуу · {name} · Башынан аягына чейин шифрленген
+msg_banner_video	Видео чалуу · {name} · Башынан аягына чейин шифрленген
+msg_calling	Чалынууда…
+msg_preview_voice	Үн билдирүү {time}
+msg_preview_available	Бош
+msg_preview_busy	Бош эмес
+msg_preview_away	Ордунда жок
+msg_preview_in_call	Чалууда
+msg_call_voice	Үн чалуу
+msg_call_video	Видео чалуу
+msg_call_missed_voice	Кабыл алынбаган үн чалуу
+msg_call_missed_video	Кабыл алынбаган видео чалуу
+msg_call_cancelled	{kind} · жокко чыгарылды
+msg_call_duration	{kind} · {time}

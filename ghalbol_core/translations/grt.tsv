@@ -1,0 +1,385 @@
+# Garo — A·chik (grt). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Tala ka·bo
+new_chat	Gital golpo
+my_invitation	Angni invitation
+join	Bakrimbo
+contacts	Contactrang
+blocked_short	Block ka·gipa
+delivery_short	Watatani
+app_log	App-ni log
+private_key	An·tangni chabi
+backup_short	Backup
+password_short	Password
+about_short	Gimin
+language	Ku·sik
+lock	Tala sikbo
+log_out	Ong·katbo
+older_messages	Skanggiparang katta
+voice_call	Ku·rang call
+video_call	Video-chi call
+accept	Ra·bo
+mute	Ku·rang bon·bo
+end_call	Call bon·bo
+block	Block ka·bo
+voice_note	Ku·rang katta
+choose_file_short	File sebo
+send	Watatbo
+scan_qr	QR scan ka·bo
+qr_picture	QR-ni sawi
+chats	Golporang
+invite	Invitation
+settings	Settingrang
+
+# ——— Sheets ———
+remove	Galbo
+share	Invitation-ko ra·rimbo
+paste	Invitation link paste ka·bo
+paste_body	ghalbol:// ba https://ghalbol.com/connect/ link-ko paste ka·bo.
+add	Mesokna chabi-chi contact add ka·bo
+add_body	Guest-a host-ni mesokna chabi-ko ra·kinga. Host-na nang·ni chabi-ko skang nangja.
+none	Da·o ba·sa contact dongja
+blocked	Block ka·gipa contactrang
+blocked_empty	Block ka·gipa contact dongja. Nang·ni list-o dongenggipa mande-ko block ka·na ning·o mesokna chabi-ko paste ka·bo.
+blocked_help	Ning·o mesokna chabi-ko paste ka·bo, aro block-ko ong·katna «Block dakgrikbo»-ko tipbo.
+tap_to_resend	Gimik watatna tipbo
+decline	Ra·jawa
+flip_camera	Camera dakgrikbo
+camera_on	Camera ka·enga
+camera_off	Camera bon·aha
+delivery	Watatani ra·kingani
+log	App-ni log
+key	An·tangni chabi
+key_body	Ning·o app password-ko seokbo, uni ja·mano chabi-ko mesokbo. Ia-ko sakanti jagao ka·bo.
+backup	Backup ong·katbo
+backup_body	Encrypt ka·gipa keystore-ko ra·kinga. Gipin device-o tala ka·na nang·ni app password-ko nanggen.
+password	Password dakgrikbo
+password_body	Da·o donggipa app password-ko seokbo, uni ja·mano gital password-ko gimik seokbo. Gimin backuprang-a gimin password-ko ba·ra·kenggen, uni gimin ia-ni ja·mano gital backup ong·katbo.
+about	Ghal Bol-ni gimin
+about_body	Watatgipa-oni ra·gipa-chi encrypt ka·gipa message app. Device sakgipa an·tangni golpo-ko ra·kinga.
+no_status	Status dongja
+save_backup	Nang·ni backup-ko ra·kingbo
+save_backup_body	Golpo ka·na skang encrypt ka·gipa backup-ko ra·kingbo. Ia backup aro nang·ni app password dongjaode ia identity-ko gimik man·na man·ja.
+back	Ja·man
+join_go	Bakrimbo
+add_go	Contact add ka·bo
+add_short	Add ka·bo
+toggle	Block dakgrikbo
+refresh	Gital ka·bo
+show_key	Chabi mesokbo
+save	Backup ra·kingbo
+change	Password dakgrikbo
+save_status	Status ra·kingbo
+speaker	Speaker
+speaker_off	Speaker bon·aha
+must_save	Re·angnaba skang backup-ko ra·kingbo.
+enter_password	Skang ia backup-ni app password-ko seokbo.
+choose_file	Keystore backup file-ko sebo.
+press_back_again_exit	Ong·katna Ja·man-ko gimik tipbo
+added	Contact add ka·aha
+saved_prefix	Ra·kingaha
+
+# ——— Identity screen ———
+create_identity	Identity dakbo
+import_identity	Identity ra·bao
+hint_unlock	Ia device-ko tala ka·na nang·ni password-ko seokbo.
+hint_unlock_long	Ia device-ko tala ka·na nang·ni password-ko seokbo. App password-a ia device-o nang·ni identity-ko encrypt ka·a, aro server-chi watatja.
+hint_create	Password aro algorithm-ko sebo. App password-a ia device-o nang·ni identity-ko encrypt ka·a, aro server-chi watatja.
+hint_import_key	An·tangni chabi-ko paste ka·bo aro uni algorithm-ko sebo (secp256k1, ed25519 ba ecdsa-p256).
+import_existing_key	Dongenggipa chabi-ko ra·bao
+create_new_identity	Gital identity dakbo
+password_hint	Password
+private_key_hex	An·tangni chabi (hex)
+show	Mesokbo
+hide	Mesokjabo
+unlock_with_biometrics	Jakskil ba mikkang-chi tala ka·bo
+delete_identity	Ia device-oni identity-ko galbo
+import_keystore_backup	Keystore backup ra·bao
+import_backup_body	Keystore JSON-ko bilakgipa paste ka·bo (ghalbol-keystore.json bimungchi ra·kinggipa file). Tala ka·ani screen-o seokgipa app password-ko ba·ra·bo.
+import	Ra·bao
+choose_keystore_backup	Nang·ni keystore backup-ko sebo
+still_unlocking	Da·o ba·sa tala ka·enga…
+unlocking	Tala ka·enga…
+waiting_for_biometrics	Jakskil ba mikkang-ko sanenga…
+locked_hint	Golporang-ko nikna nang·ni password-ko seokbo. Network-a bakrimenga.
+save_backup_first_body	Encrypt ka·gipa backup-ko ong·katna skang ia identity-a ia device-o mancha dong·a. Ia-ko ra·kingbo, uni ja·mano file aro nang·ni app password-ko sakkalak ra·kingbo.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Contact sandibo…
+no_chats_yet	Da·o ba·sa golpo dongja
+no_chats_body	1:1 golpo a·bachengna QR scan ka·bo ba invitation-ko paste ka·bo.
+no_matches	Man·ja
+try_different_search	Gipin-ko sandibo.
+select_a_chat	Golpo sebo
+tap_to_open_chat	Golpo ka·na tipbo
+you_key	Nang·a  {key}
+you	Nang·a
+contact	Contact
+unknown	U·ijagipa
+message	Katta
+no_messages_yet	Da·o ba·sa katta dongja
+scan	Scan ka·bo
+trust_unknown_text	Ia mande-ko nang·a da·o ba·sa add ka·ja.
+download	Download ka·bo
+open	Ka·bo
+save_short	Ra·kingbo
+file	File
+downloaded	Download ka·aha
+downloading	Download ka·enga…
+tap_download	Download-ko tipbo
+playing	Bajienga
+voice_note_secs	Ku·rang katta  {secs} second
+voice_note_progress	Ku·rang katta  {elapsed} / {total}
+release_to_send	{time} · watatna an·tibo
+unmute	Ku·rang ka·bo
+send_a_file	File watatbo
+joining	Bakrimenga…
+contacts_pane_body	Nang·a golpo ka·gipa mande-rang. Mesokna chabi-chi add ka·bo, bimung dakgrikbo, ba galbo. Block ka·ana ia device-o mancha.
+nav_contacts	Contactrang — mesokna chabi-chi add ka·bo, bimung dakgrikbo ba galbo
+nav_blocked	Block ka·gipa contactrang — ia device-o nang·a block ka·gipa mande-rang
+contacts_help_no_chat	Uan contact-ni bimung dakgrikna ba galna skang golpo-ko ka·bo. «Mesokna bimung»-o gital bimung seokbo, uni ja·mano Ra·kingbo; galna bimung-ko kangkalbo aro Ra·kingbo.
+contacts_help_open_chat	Ka·gipa golpo: {key}\n«Mesokna bimung»-o gital bimung seokbo → bimung dakgrikna Ra·kingbo.\nGalna bimung-ko kangkalbo aro Ra·kingbo.
+
+# ——— Invite ———
+invite_pane_body	Guest-a nang·ni mesokna chabi-ko ra·kingna aro call ka·na nang·ni invitation-ko ra·rimbo. Uamang·ni chabi-ko skang nangja.
+show_qr_invitation	QR invitation mesokbo
+copy_invitation_link	Invitation link copy ka·bo
+copy_public_key	Mesokna chabi copy ka·bo
+join_someone	Sawiba-ming bakrimbo
+nav_paste_invite	Invitation link ba ghalbol:// URI paste ka·bo
+nav_scan_invite	Camera-chi invitation QR scan ka·bo
+nav_qr_picture	QR-ni sawi-oni bakrimbo — PNG ba JPEG
+your_qr_invitation	Nang·ni QR invitation
+invite_qr_body	QR-o nang·ni https://ghalbol.com invitation dong·a (mesokna chabi aro mesokna bimung). Gipin mande-a Bakrimbo-ko tipa aro ia code-ko scan ka·a, ba link-ko paste ka·a.
+copy_link	Link copy ka·bo
+invitation_link	Invitation link
+scan_body	Camera-ko Ghal Bol invitation QR-chi (https://ghalbol.com/connect/… ba ghalbol://) nikatbo. Ning·o nikna man·a; invitation-ko poraina ba nang·a Ja·man re·angna skang scan ka·enggen.
+scan_again	Gimik scan ka·bo
+choose_qr_picture	QR-ni sawi sebo
+pictures	Sawirang
+
+# ——— Settings ———
+your_identity	Nang·ni identity
+identity_blurb	QR aro invitation linkrang-o nang·ni identity-ni mesokna chabi dong·a — IP address dongja. Sawiba nang·na add ka·ode, app-a coordination server, sakantang Wi‑Fi, ba nang·a uamang·ming bakrimode nang·na sandia.
+identity_detail	Namespace: {namespace}\nIdentity (ia-ko ra·rimbo):\n{key}
+display_name_title	Invitation-o mesokna bimung
+display_name_help	Guestrang-a nang·ni QR-ko scan ka·ode nikgipa bimung, nang·a ske·ode. Ia device-o ra·kinga.
+your_name_optional	Nang·ni bimung (ske·ode)
+save_display_name	Mesokna bimung ra·kingbo
+backup_title	Backup aro an·tangni chabi
+nav_show_key	An·tangni chabi mesokbo
+nav_export_backup	Backup ong·katbo
+nav_change_password	Password dakgrikbo
+enable_biometric_unlock	Jakskil-chi tala ka·ako a·bachengbo
+disable_biometric_unlock	Jakskil-chi tala ka·ako bon·bo
+secret_help	Gopgipa chabi-ko nikna app password nanga. Backuprang-ko nang·ni password-ming ra·kingbo.
+nav_language	Ku·sik — ia app-ni ku·sik
+nav_delivery	Watatani ra·kingani
+nav_log	App-ni log — ia session-ni nik·ani
+nav_about	Dongani aro Gimin
+language_body	Ia app-na ku·sik-ko sebo. An·tangni ku·sik-o bimungrang-na app-ming re·bagipa fontrang nanga.
+current_password	Da·oni password
+new_password	Gital password
+confirm_new_password	Gital password-ko gimik seokbo
+paste_keystore_backup	Keystore JSON backup paste ka·bo
+public_key	Mesokna chabi
+display_name	Mesokna bimung
+custom_status	An·tangni status
+status_available	Dong·a
+status_busy	Kam dong·a
+status_away	Cha·ri re·angaha
+status_in_call	Call-o dong·a
+clear	Kangkalbo
+biometric_unlock	Jakskil-chi tala ka·ani
+biometric_body	Nang·ni app password-ko seokbo, uni ja·mano jakskil ba mikkang-chi bebe ka·bo. Nang·ni password-a Android Keystore-o encrypt ka·e dong·a; nang·a maikai somoio password-chi tala ka·na man·a.
+enable	A·bachengbo
+loading_delivery_mailbox	Watatani mailbox ka·enga…
+extending_ttl	TTL-ko prangatenga…
+changing_password	Password dakgrikenga…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Gital katta
+notify_voice_message	Ku·rang katta
+notify_file	File
+notify_open_app	Ghal Bol ka·bo
+notify_incoming_call	Re·bagipa call
+notify_calling	{name}-a call ka·enga
+notify_calling_tap_desktop	{name}-a call ka·enga — Ghal Bol-o call ra·na tipbo
+notify_unlock_to_receive	Katta ra·na nang·ni password-ko seokbo
+notify_boot_title	Ghal Bol bon·aha — katta aro call ra·na man·ja
+notify_boot_body	Nang·ni phone-a gimik a·bachengaha, uni gimin Ghal Bol-a chaksoaha. Ia-ko ka·na aro tala ka·na ia-o tipbo. Nang·a ka·na skang, gital katta aro callrang-a nang·chi re·bajawa.
+notify_update_title	Ghal Bol update ka·aha — katta ra·ra·na ia-ko ka·bo
+notify_update_body	Update-a Ghal Bol-ko bon·aha. Ia-ko ka·na aro tala ka·na ia-o tipbo. Nang·a ka·na skang, gital katta aro callrang-a nang·chi re·bajawa.
+biometric_prompt_title	Ghal Bol-ni tala ka·bo
+biometric_prompt_subtitle	Jakskil ba mikkang-chi bebe ka·bo
+biometric_use_password	Password ba·ra·bo
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Camera-ko ba·ra·na man·jaha.
+err_video	Video-ko watatna ba mesokna man·jaha.
+err_sound	Ku·rang-ko record ka·na ba bajina man·jaha.
+err_voice_note	Ku·rang katta-ko record ka·na, watatna ba bajina man·jaha.
+err_call	Call-a bakrimna ba ka·ra·na man·jaha.
+err_file	File-ko watatna, ra·na ba ra·kingna man·jaha.
+err_picture	Sawi-ko porina man·jaha.
+err_invite	Ia invitation-ko porina man·jaha.
+err_identity	Nang·ni identity-ko ka·na ba ra·kingna man·jaha.
+err_security	Security nik·ani-o bebe ong·jaha.
+err_network	Ghal Bol network-chi re·bana man·jaha.
+err_message	Katta-ko process ka·na man·jaha.
+err_storage	Ia device-o data-ko porina ba seokna man·jaha.
+err_other	Maiba ong·jaha.
+
+# ——— Messages ———
+msg_algorithm_line	Algorithm: {name}
+msg_app_password_required	App password nanga.
+msg_app_password_too_long	App password-a prangbata.
+msg_app_namespace_required	App namespace nanga.
+msg_invalid_app_namespace	App namespace-a namja.
+msg_too_many_unlock_attempts	Tala ka·na bang·bata nisiaha. Ia-ni ja·mano gimik nisibo.
+msg_wrong_password	Password-a namja, ba ra·kinggipa data-a nambeaha.
+msg_biometric_not_available	Jakskil-chi tala ka·ani ia-o dongja.
+msg_biometric_enabled	Jakskil-chi tala ka·ani a·bachengaha. Identity screen-oni tala ka·na man·a.
+msg_identity_deleted	Ia device-oni identity-ko galaha
+msg_backup_imported	Backup ra·baaha
+msg_backup_saved_path	{path}-o ra·kingaha. Ia file aro nang·ni app password-ko ra·kingbo. Gimin backuprang-a uamang-ko ong·katgipa password-ko ba·ra·kenggen.
+msg_backup_saved_downloads	Downloads-o ghalbol-keystore.json bimungchi ra·kingaha (app-ni filerang-o uba ra·kingaha). Ia file aro nang·ni app password-ko ra·kingbo. Gimin backuprang-a uamang-ko ong·katgipa password-ko ba·ra·kenggen.
+msg_backup_file_too_large	Backup file-a {mb} MB-oni dal·bata
+msg_backup_paste_too_large	Paste ka·gipa backup-a {mb} MB-oni dal·bata
+msg_paste_keystore_backup	Keystore JSON backup-ko paste ka·bo.
+msg_not_a_backup_json	Ia-a Ghal Bol keystore backup JSON ong·ja.
+msg_not_a_backup_file	Uan file-a keystore backup JSON ong·ja.
+msg_reveal_key_warning	Ia chabi aro nang·ni password-ko ra·gipa sawiba ia identity-ko dilna man·a.
+msg_password_changed	Password dakgrikaha. Gital backup ong·katbo. Gimin backuprang-a gimin password-ko ba·ra·kenggen.
+msg_enter_current_and_new	Da·oni password aro gital password-ko seokbo.
+msg_passwords_do_not_match	Gital password aro gimik seokgipa password-a mingsaja.
+msg_choose_different_password	Gipin password sebo.
+msg_still_changing_password	Da·o ba·sa password dakgrikenga…
+msg_unlock_to_send	Katta watatna tala ka·bo.
+msg_unlock_app_to_send	Katta watatna app-ni tala ka·bo.
+msg_select_chat_first	Skang golpo sebo
+msg_message_too_long	Katta-a prangbata ({kb} KB-oni bang·bataja).
+msg_could_not_load_chat	Golpo-ko ka·na man·jaha: {error}
+msg_network_error	Network: {error}
+msg_paste_invitation	Invitation link-ko paste ka·bo.
+msg_join_in_progress	Bakrimani da·o ka·enga.
+msg_could_not_start_join	Bakrimani a·bachengna man·jaha.
+msg_joined	{key}-ming bakrimaha
+msg_contact_added	Contact add ka·aha
+msg_added	Add ka·aha
+msg_removed	Galaha
+msg_renamed	Bimung dakgrikaha
+msg_blocked	Block ka·aha
+msg_unblocked	Block ong·kataha
+msg_open_chat_first	Skang golpo-ko ka·bo, uni ja·mano uan contact-ni bimung dakgrikbo ba galbo.
+msg_invitation_link_empty	Invitation link-o maiba dongja.
+msg_invitation_copied	Invitation copy ka·aha
+msg_invitation_copied_join	Invitation copy ka·aha. Gipin device-o Bakrimbo-ni ning·o paste ka·bo.
+msg_public_key_copied	Mesokna chabi copy ka·aha
+msg_point_camera	Camera-ko invitation QR-chi nikatbo…
+msg_scan_stopped	Scan chaksoaha
+msg_no_picture_chosen	Sawi sejaha
+msg_no_picture_was_chosen	Sawi-ko sejaha.
+msg_no_file_chosen	File-ko sejaha.
+msg_no_qr_in_picture	Uan sawi-o QR code dongja
+msg_qr_scan_not_available	Ia device-o camera-chi QR scan ka·ani dongja
+msg_qr_picture_not_available	Ia device-o QR sawi porini dongja
+msg_picture_too_large	Sawi-a scan ka·na dal·bata.
+msg_picture_resolution_too_high	Sawi-ni resolution-a scan ka·na dal·bata.
+msg_empty_picture	Sawi-o maiba dongja.
+msg_file_path_not_allowed	Uan file path-ko ka·na on·ja.
+msg_chosen_file_too_large	Segipa file-a {mb} MB-oni dal·bata
+msg_file_queued	File watatna sanenga
+msg_downloading	Download ka·enga
+msg_resent	Gimik watataha
+msg_opened	Ka·aha
+msg_playing	Bajienga
+msg_stopped	Chaksoaha
+msg_saved_to	{path}-o ra·kingaha
+msg_saved_to_downloads_as	Downloads-o {name} bimungchi ra·kingaha
+msg_could_not_save_attachment	File-ko ra·kingna man·jaha: {error}
+msg_attachment_missing	File-a dongja
+msg_attachment_too_large_to_save	File-a ra·kingna dal·bata
+msg_attachment_too_large	File-a dal·bata.
+msg_attachment_empty	File-o maiba dongja.
+msg_attachment_offer_expired	Ia file-ko da·o ra·na man·ja — uni somoi bon·aha.
+msg_attachment_offer_not_found	Ia file-ko man·jaha.
+msg_attachment_fetch_in_progress	Ia file-ko da·o download ka·enga.
+msg_file_not_on_device	Uan file-a da·o ba·sa ia device-o dongja.
+msg_no_failed_to_resend	Gimik watatna watatjagipa katta dongja.
+msg_recording_too_short	Record-a chonbata
+msg_recording_discarded	Record-ko galaha
+msg_recording_empty	Record-o maiba dongja.
+msg_voice_note_sent	Ku·rang katta watataha
+msg_microphone_on	Mic ka·enga
+msg_microphone_off	Mic bon·aha
+msg_microphone_unavailable	Mic dongja
+msg_no_microphone	Mic man·jaha.
+msg_no_speaker	Speaker man·jaha.
+msg_no_output_device	Ku·rang ong·katna device man·jaha.
+msg_no_camera	Camera man·jaha.
+msg_camera_still_stopping	Camera da·o ba·sa chaksoenga — gimik nisibo
+msg_camera_flip_android_only	Camera dakgrikani Android-o video call ka·enggipa somoio mancha dong·a
+msg_no_video_camera_to_flip	Dakgrikna ka·enggipa video camera dongja
+msg_no_active_call	Ka·enggipa call dongja
+msg_no_active_call_lower	Ka·enggipa call dongja.
+msg_no_incoming_call	Re·bagipa call dongja
+msg_no_call_to_accept	Ra·na call dongja.
+msg_no_outgoing_call	Nang·a ka·gipa call dongja.
+msg_call_already_active	Ia contact-ming call da·o ka·enga.
+msg_too_many_calls	Call bang·bata ka·enga.
+msg_peer_busy	Uamang-a kam dong·a.
+msg_no_connect_session	Uan mande-ming da·o ba·sa bakrimja.
+msg_no_connect_session_wait	Uan mande-ming da·o ba·sa bakrimja — bakrimna skang sanbo.
+msg_message_empty	Katta-o maiba dongja.
+msg_message_body_empty	Katta-ni gisik-o maiba dongja.
+msg_public_key_invalid	Mesokna chabi-a namja.
+msg_invalid_peer	Ia contact-a namja.
+msg_invalid_recipient	Ra·gipa-a namja.
+msg_peer_is_self	Nang·a an·tang-ko add ka·na man·ja — gipin identity nanga.
+msg_not_an_invite	Ia-a Ghal Bol invitation ong·ja.
+msg_invite_too_long	Invitation link-a prangbata.
+msg_not_unlocked	Da·o ba·sa tala ka·ja.
+msg_identity_not_unlocked	Identity-ni tala da·o ba·sa ka·ja.
+msg_delivery_stopped	Watatani chaksoaha.
+msg_p2p_not_running	Sojo bakrimani ka·ja.
+msg_not_available	Dongja.
+msg_status_cleared	Status kangkalaha
+msg_status_saved	Status ra·kingaha: {status}
+msg_display_name_cleared	Mesokna bimung kangkalaha
+msg_display_name_saved	Mesokna bimung ra·kingaha — gital invitationrang-o ia dongen
+msg_ttl_extended	TTL prangataha
+msg_no_log_lines	Da·o ba·sa log dongja.
+msg_delivery_mailbox	Watatani mailbox
+msg_delivery_connected	Bakrimaha: {connected}
+msg_delivery_url	Address: {url}
+msg_delivery_quota	Jaga: {used} / {total} ({percent}%)
+msg_delivery_stored	Ra·kinggipa katta: {count}
+msg_alternate_path	Ghal Bol-chi re·bana gipin rama-ko ba·ra·enga.
+msg_no_network	Network dongja — device-a online ong·na skang katta-rang sanenggen.
+msg_network_blocked_locally	Ia network-a ia-o block ka·gipa ong·a (Wi‑Fi login ba DNS). Katta-rang sanenggen.
+msg_hosts_blocked	Ia network-o Ghal Bol-ni serverrang block ka·gipa ong·a. Tor dong·ode gipin rama-ko nisienga.
+msg_delivery_offline	Watatani offline — katta sanenga; mailbox-chi re·bana man·ode uamang-a ra·gen.
+msg_delivery_offline_error	Watatani offline — katta sanenga. {error}
+msg_queued_until_online	Online ong·na skang sanenga
+msg_banner_incoming	Re·bagipa call · {name}
+msg_banner_calling	{name}-ko call ka·enga…
+msg_banner_connecting	Bakrimenga · {name}
+msg_banner_voice	Ku·rang call · {name} · Watatgipa-oni ra·gipa-chi encrypt ka·gipa
+msg_banner_video	Video-chi call · {name} · Watatgipa-oni ra·gipa-chi encrypt ka·gipa
+msg_calling	Call ka·enga…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Ku·rang katta {time}
+msg_preview_available	Dong·a
+msg_preview_busy	Kam dong·a
+msg_preview_away	Cha·ri re·angaha
+msg_preview_in_call	Call-o dong·a
+msg_call_voice	Ku·rang call
+msg_call_video	Video-chi call
+msg_call_missed_voice	Ra·jagipa ku·rang call
+msg_call_missed_video	Ra·jagipa video-chi call
+msg_call_cancelled	{kind} · bon·aha
+msg_call_duration	{kind} · {time}

@@ -1,0 +1,385 @@
+# French — Français (fr). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Déverrouiller
+new_chat	Nouvelle discussion
+my_invitation	Mon invitation
+join	Rejoindre
+contacts	Contacts
+blocked_short	Bloqués
+delivery_short	Remise
+app_log	Journal
+private_key	Clé privée
+backup_short	Sauvegarde
+password_short	Mot de passe
+about_short	À propos
+language	Langue
+lock	Verrouiller
+log_out	Se déconnecter
+older_messages	Messages plus anciens
+voice_call	Appel vocal
+video_call	Appel vidéo
+accept	Accepter
+mute	Couper le micro
+end_call	Raccrocher
+block	Bloquer
+voice_note	Message vocal
+choose_file_short	Choisir un fichier
+send	Envoyer
+scan_qr	Scanner un QR
+qr_picture	Image QR
+chats	Discussions
+invite	Inviter
+settings	Réglages
+
+# ——— Sheets ———
+remove	Supprimer
+share	Partager l’invitation
+paste	Coller le lien d’invitation
+paste_body	Collez un lien ghalbol:// ou https://ghalbol.com/connect/.
+add	Ajouter un contact par clé publique
+add_body	L’invité enregistre la clé publique de l’hôte. L’hôte n’a pas besoin de la vôtre d’abord.
+none	Aucun contact pour l’instant
+blocked	Contacts bloqués
+blocked_empty	Aucun contact bloqué. Collez une clé publique ci-dessous pour bloquer quelqu’un de votre liste.
+blocked_help	Collez une clé publique ci-dessous et touchez Bloquer/débloquer pour débloquer.
+tap_to_resend	Touchez pour renvoyer
+decline	Refuser
+flip_camera	Changer de caméra
+camera_on	Caméra activée
+camera_off	Caméra désactivée
+delivery	Stockage de remise
+log	Journal de l’app
+key	Clé privée
+key_body	Saisissez le mot de passe de l’app ci-dessous, puis affichez la clé. Faites-le uniquement dans un endroit privé.
+backup	Exporter la sauvegarde
+backup_body	Enregistre le coffre de clés chiffré. Il vous faudra toujours le mot de passe de l’app pour le déverrouiller sur un autre appareil.
+password	Changer le mot de passe
+password_body	Saisissez le mot de passe actuel de l’app, puis le nouveau deux fois. Les anciennes sauvegardes gardent l’ancien mot de passe : exportez une nouvelle sauvegarde ensuite.
+about	À propos de Ghal Bol
+about_body	Messagerie chiffrée de bout en bout. Chaque appareil garde son propre historique.
+no_status	Aucun statut
+save_backup	Enregistrez votre sauvegarde
+save_backup_body	Enregistrez la sauvegarde chiffrée avant de discuter. Sans elle et sans le mot de passe de l’app, cette identité est irrécupérable.
+back	Retour
+join_go	Rejoindre
+add_go	Ajouter le contact
+add_short	Ajouter
+toggle	Bloquer/débloquer
+refresh	Actualiser
+show_key	Afficher la clé
+save	Enregistrer la sauvegarde
+change	Changer le mot de passe
+save_status	Enregistrer le statut
+speaker	Haut-parleur
+speaker_off	Haut-parleur désactivé
+must_save	Enregistrez la sauvegarde avant de continuer.
+enter_password	Saisissez d’abord le mot de passe de l’app pour cette sauvegarde.
+choose_file	Choisissez un fichier de sauvegarde du coffre de clés.
+press_back_again_exit	Appuyez de nouveau sur Retour pour quitter
+added	Contact ajouté
+saved_prefix	Enregistré
+
+# ——— Identity screen ———
+create_identity	Créer une identité
+import_identity	Importer une identité
+hint_unlock	Saisissez votre mot de passe pour déverrouiller cet appareil.
+hint_unlock_long	Saisissez votre mot de passe pour déverrouiller cet appareil. Le mot de passe de l’app chiffre votre identité sur cet appareil et n’est jamais envoyé à un serveur.
+hint_create	Choisissez un mot de passe et un algorithme. Le mot de passe de l’app chiffre votre identité sur cet appareil et n’est jamais envoyé à un serveur.
+hint_import_key	Collez une clé privée et choisissez son algorithme (secp256k1, ed25519 ou ecdsa-p256).
+import_existing_key	Importer une clé existante
+create_new_identity	Créer une nouvelle identité
+password_hint	Mot de passe
+private_key_hex	Clé privée (hex)
+show	Afficher
+hide	Masquer
+unlock_with_biometrics	Déverrouiller par biométrie
+delete_identity	Supprimer l’identité de cet appareil
+import_keystore_backup	Importer une sauvegarde du coffre de clés
+import_backup_body	Collez tout le JSON du coffre de clés (le fichier enregistré sous ghalbol-keystore.json). Utilisez le même mot de passe de l’app que sur l’écran de déverrouillage.
+import	Importer
+choose_keystore_backup	Choisissez votre sauvegarde du coffre de clés
+still_unlocking	Déverrouillage en cours…
+unlocking	Déverrouillage…
+waiting_for_biometrics	En attente de la biométrie…
+locked_hint	Saisissez votre mot de passe pour afficher les discussions. Le réseau reste connecté.
+save_backup_first_body	Cette identité n’existe que sur cet appareil tant que vous n’exportez pas de sauvegarde chiffrée. Enregistrez-la, puis gardez le fichier avec votre mot de passe de l’app.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Rechercher des contacts…
+no_chats_yet	Aucune discussion pour l’instant
+no_chats_body	Scannez un QR ou collez une invitation pour démarrer une discussion 1:1.
+no_matches	Aucun résultat
+try_different_search	Essayez une autre recherche.
+select_a_chat	Sélectionnez une discussion
+tap_to_open_chat	Touchez pour ouvrir la discussion
+you_key	Vous  {key}
+you	Vous
+contact	Contact
+unknown	Inconnu
+message	Message
+no_messages_yet	Aucun message pour l’instant
+scan	Scanner
+trust_unknown_text	Vous n’avez pas encore ajouté cette personne.
+download	Télécharger
+open	Ouvrir
+save_short	Enregistrer
+file	Fichier
+downloaded	Téléchargé
+downloading	Téléchargement…
+tap_download	Touchez Télécharger
+playing	Lecture
+voice_note_secs	Message vocal  {secs} s
+voice_note_progress	Message vocal  {elapsed} / {total}
+release_to_send	{time} · relâchez pour envoyer
+unmute	Réactiver le micro
+send_a_file	Envoyer un fichier
+joining	Connexion…
+contacts_pane_body	Les personnes avec qui vous discutez. Ajoutez-les par clé publique, renommez-les ou supprimez-les. Le blocage ne s’applique qu’à cet appareil.
+nav_contacts	Contacts — ajouter, renommer ou supprimer par clé publique
+nav_blocked	Contacts bloqués — personnes bloquées sur cet appareil
+contacts_help_no_chat	Ouvrez d’abord une discussion pour renommer ou supprimer ce contact. Saisissez un nouveau nom dans Nom affiché, puis Enregistrer pour renommer ; laissez le nom vide et Enregistrer pour supprimer.
+contacts_help_open_chat	Discussion ouverte : {key}\nSaisissez un nouveau nom dans Nom affiché → Enregistrer pour renommer.\nEffacez le nom et Enregistrer pour supprimer.
+
+# ——— Invite ———
+invite_pane_body	Partagez votre invitation pour qu’un invité enregistre votre clé publique et vous appelle. Vous n’avez pas besoin de la sienne d’abord.
+show_qr_invitation	Afficher l’invitation QR
+copy_invitation_link	Copier le lien d’invitation
+copy_public_key	Copier la clé publique
+join_someone	Rejoindre quelqu’un
+nav_paste_invite	Coller un lien d’invitation ou une URI ghalbol://
+nav_scan_invite	Scanner le QR d’invitation avec la caméra
+nav_qr_picture	Rejoindre depuis une image QR — PNG ou JPEG
+your_qr_invitation	Votre invitation QR
+invite_qr_body	Le QR contient votre invitation https://ghalbol.com (clé publique et nom affiché). L’autre personne touche Rejoindre et scanne ce code, ou colle le lien.
+copy_link	Copier le lien
+invitation_link	Lien d’invitation
+scan_body	Pointez la caméra vers un QR d’invitation Ghal Bol (https://ghalbol.com/connect/… ou ghalbol://). Aperçu ci-dessous ; le scan continue jusqu’à la lecture d’une invitation ou jusqu’à Retour.
+scan_again	Scanner à nouveau
+choose_qr_picture	Choisir une image QR
+pictures	Images
+
+# ——— Settings ———
+your_identity	Votre identité
+identity_blurb	Le QR et les liens d’invitation contiennent la clé publique de votre identité — pas d’adresse IP. Une fois que quelqu’un vous a ajouté, l’app vous trouve via la coordination, le même Wi‑Fi ou quand vous vous connectez à lui.
+identity_detail	Espace de noms : {namespace}\nIdentité (à partager) :\n{key}
+display_name_title	Nom affiché sur les invitations
+display_name_help	Nom facultatif que voient les invités en scannant votre QR. Enregistré sur cet appareil.
+your_name_optional	Votre nom (facultatif)
+save_display_name	Enregistrer le nom affiché
+backup_title	Sauvegarde et clé privée
+nav_show_key	Afficher la clé privée
+nav_export_backup	Exporter la sauvegarde
+nav_change_password	Changer le mot de passe
+enable_biometric_unlock	Activer le déverrouillage biométrique
+disable_biometric_unlock	Désactiver le déverrouillage biométrique
+secret_help	Le mot de passe de l’app est nécessaire pour voir le secret. Gardez vos sauvegardes avec votre mot de passe.
+nav_language	Langue — langue d’affichage de l’app
+nav_delivery	Stockage de remise
+nav_log	Journal de l’app — diagnostic de la session
+nav_about	Disponibilité et À propos
+language_body	Choisissez la langue de l’app. Les noms natifs nécessitent les polices d’écriture fournies.
+current_password	Mot de passe actuel
+new_password	Nouveau mot de passe
+confirm_new_password	Confirmer le nouveau mot de passe
+paste_keystore_backup	Coller la sauvegarde JSON du coffre de clés
+public_key	Clé publique
+display_name	Nom affiché
+custom_status	Statut personnalisé
+status_available	Disponible
+status_busy	Occupé
+status_away	Absent
+status_in_call	En appel
+clear	Effacer
+biometric_unlock	Déverrouillage biométrique
+biometric_body	Saisissez le mot de passe de l’app, puis confirmez par empreinte ou visage. Votre mot de passe reste chiffré dans Android Keystore ; vous pouvez toujours déverrouiller avec votre mot de passe.
+enable	Activer
+loading_delivery_mailbox	Chargement de la boîte de remise…
+extending_ttl	Prolongation du TTL…
+changing_password	Changement du mot de passe…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Nouveau message
+notify_voice_message	Message vocal
+notify_file	Fichier
+notify_open_app	Ouvrir Ghal Bol
+notify_incoming_call	Appel entrant
+notify_calling	{name} vous appelle
+notify_calling_tap_desktop	{name} vous appelle — touchez pour répondre dans Ghal Bol
+notify_unlock_to_receive	Saisissez votre mot de passe pour recevoir les messages
+notify_boot_title	Ghal Bol est arrêté — vous ne pouvez pas recevoir de messages ni d’appels
+notify_boot_body	Votre téléphone a redémarré, Ghal Bol s’est donc arrêté. Touchez ici pour l’ouvrir et le déverrouiller. D’ici là, les nouveaux messages et appels ne vous parviendront pas.
+notify_update_title	Ghal Bol a été mis à jour — ouvrez-le pour continuer à recevoir les messages
+notify_update_body	La mise à jour a fermé Ghal Bol. Touchez ici pour l’ouvrir et le déverrouiller. D’ici là, les nouveaux messages et appels ne vous parviendront pas.
+biometric_prompt_title	Déverrouiller Ghal Bol
+biometric_prompt_subtitle	Confirmez par biométrie
+biometric_use_password	Utiliser le mot de passe
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Impossible d’utiliser la caméra.
+err_video	Impossible d’envoyer ou d’afficher la vidéo.
+err_sound	Impossible d’enregistrer ou de lire le son.
+err_voice_note	Impossible d’enregistrer, d’envoyer ou de lire le message vocal.
+err_call	L’appel n’a pas pu être établi ou poursuivi.
+err_file	Impossible d’envoyer, de recevoir ou d’enregistrer le fichier.
+err_picture	Impossible de lire l’image.
+err_invite	Impossible de lire cette invitation.
+err_identity	Impossible d’ouvrir ou d’enregistrer votre identité.
+err_security	Une vérification de sécurité a échoué.
+err_network	Impossible de joindre le réseau Ghal Bol.
+err_message	Impossible de traiter le message.
+err_storage	Impossible de lire ou d’écrire des données sur cet appareil.
+err_other	Un problème est survenu.
+
+# ——— Messages ———
+msg_algorithm_line	Algorithme : {name}
+msg_app_password_required	Le mot de passe de l’app est requis.
+msg_app_password_too_long	Le mot de passe de l’app est trop long.
+msg_app_namespace_required	L’espace de noms de l’app est requis.
+msg_invalid_app_namespace	Espace de noms de l’app non valide.
+msg_too_many_unlock_attempts	Trop de tentatives de déverrouillage. Réessayez dans un instant.
+msg_wrong_password	Mot de passe incorrect, ou les données enregistrées sont endommagées.
+msg_biometric_not_available	Le déverrouillage biométrique n’est pas disponible.
+msg_biometric_enabled	Déverrouillage biométrique activé. Vous pouvez déverrouiller depuis l’écran d’identité.
+msg_identity_deleted	Identité supprimée de cet appareil
+msg_backup_imported	Sauvegarde importée
+msg_backup_saved_path	Enregistré : {path}. Gardez ce fichier et votre mot de passe de l’app. Les anciennes sauvegardes gardent le mot de passe avec lequel elles ont été exportées.
+msg_backup_saved_downloads	Enregistré dans Téléchargements sous ghalbol-keystore.json (aussi conservé dans les fichiers de l’app). Gardez ce fichier et votre mot de passe de l’app. Les anciennes sauvegardes gardent le mot de passe avec lequel elles ont été exportées.
+msg_backup_file_too_large	Le fichier de sauvegarde dépasse {mb} MB
+msg_backup_paste_too_large	La sauvegarde collée dépasse {mb} MB
+msg_paste_keystore_backup	Collez la sauvegarde JSON du coffre de clés.
+msg_not_a_backup_json	Cela ne ressemble pas à une sauvegarde JSON du coffre de clés Ghal Bol.
+msg_not_a_backup_file	Ce fichier n’est pas une sauvegarde JSON du coffre de clés.
+msg_reveal_key_warning	Toute personne disposant de cette clé et de votre mot de passe peut contrôler cette identité.
+msg_password_changed	Mot de passe changé. Exportez une nouvelle sauvegarde. Les anciennes sauvegardes gardent l’ancien mot de passe.
+msg_enter_current_and_new	Saisissez le mot de passe actuel et un nouveau mot de passe.
+msg_passwords_do_not_match	Le nouveau mot de passe et la confirmation ne correspondent pas.
+msg_choose_different_password	Choisissez un autre mot de passe.
+msg_still_changing_password	Changement du mot de passe en cours…
+msg_unlock_to_send	Déverrouillez pour envoyer des messages.
+msg_unlock_app_to_send	Déverrouillez l’app pour envoyer des messages.
+msg_select_chat_first	Sélectionnez d’abord une discussion
+msg_message_too_long	Message trop long (max. {kb} KB).
+msg_could_not_load_chat	Impossible de charger la discussion : {error}
+msg_network_error	Réseau : {error}
+msg_paste_invitation	Collez un lien d’invitation.
+msg_join_in_progress	Connexion déjà en cours.
+msg_could_not_start_join	Impossible de lancer la connexion.
+msg_joined	Connecté à {key}
+msg_contact_added	Contact ajouté
+msg_added	Ajouté
+msg_removed	Supprimé
+msg_renamed	Renommé
+msg_blocked	Bloqué
+msg_unblocked	Débloqué
+msg_open_chat_first	Ouvrez d’abord une discussion, puis renommez ou supprimez ce contact.
+msg_invitation_link_empty	Le lien d’invitation est vide.
+msg_invitation_copied	Invitation copiée
+msg_invitation_copied_join	Invitation copiée. Collez-la sur l’autre appareil dans Rejoindre.
+msg_public_key_copied	Clé publique copiée
+msg_point_camera	Pointez la caméra vers un QR d’invitation…
+msg_scan_stopped	Scan arrêté
+msg_no_picture_chosen	Aucune image choisie
+msg_no_picture_was_chosen	Aucune image n’a été choisie.
+msg_no_file_chosen	Aucun fichier n’a été choisi.
+msg_no_qr_in_picture	Aucun code QR dans cette image
+msg_qr_scan_not_available	Le scan QR par caméra n’est pas disponible sur cet appareil
+msg_qr_picture_not_available	La lecture de QR depuis une image n’est pas disponible sur cet appareil
+msg_picture_too_large	L’image est trop grande pour être scannée.
+msg_picture_resolution_too_high	La résolution de l’image est trop élevée pour être scannée.
+msg_empty_picture	L’image est vide.
+msg_file_path_not_allowed	Ce chemin de fichier n’est pas autorisé.
+msg_chosen_file_too_large	Le fichier choisi dépasse {mb} MB
+msg_file_queued	Fichier en file d’attente
+msg_downloading	Téléchargement
+msg_resent	Renvoyé
+msg_opened	Ouvert
+msg_playing	Lecture
+msg_stopped	Arrêté
+msg_saved_to	Enregistré dans {path}
+msg_saved_to_downloads_as	Enregistré dans Téléchargements sous {name}
+msg_could_not_save_attachment	Impossible d’enregistrer la pièce jointe : {error}
+msg_attachment_missing	Le fichier joint est introuvable
+msg_attachment_too_large_to_save	La pièce jointe est trop volumineuse pour être enregistrée
+msg_attachment_too_large	La pièce jointe est trop volumineuse.
+msg_attachment_empty	La pièce jointe est vide.
+msg_attachment_offer_expired	Ce fichier n’est plus disponible au téléchargement.
+msg_attachment_offer_not_found	Le fichier proposé est introuvable.
+msg_attachment_fetch_in_progress	Le fichier est déjà en cours de téléchargement.
+msg_file_not_on_device	Ce fichier n’est pas encore sur cet appareil.
+msg_no_failed_to_resend	Aucun message en échec à renvoyer.
+msg_recording_too_short	Enregistrement trop court
+msg_recording_discarded	Enregistrement supprimé
+msg_recording_empty	L’enregistrement est vide.
+msg_voice_note_sent	Message vocal envoyé
+msg_microphone_on	Micro activé
+msg_microphone_off	Micro coupé
+msg_microphone_unavailable	Micro indisponible
+msg_no_microphone	Aucun micro trouvé.
+msg_no_speaker	Aucun haut-parleur trouvé.
+msg_no_output_device	Aucune sortie audio par défaut.
+msg_no_camera	Aucune caméra trouvée.
+msg_camera_still_stopping	La caméra est encore en cours d’arrêt — réessayez
+msg_camera_flip_android_only	Le changement de caméra n’est possible que sur Android pendant un appel vidéo
+msg_no_video_camera_to_flip	Aucune caméra vidéo active à changer
+msg_no_active_call	Aucun appel en cours
+msg_no_active_call_lower	Aucun appel en cours.
+msg_no_incoming_call	Aucun appel entrant
+msg_no_call_to_accept	Aucun appel à accepter.
+msg_no_outgoing_call	Aucun appel sortant.
+msg_call_already_active	Un appel est déjà en cours avec ce contact.
+msg_too_many_calls	Trop d’appels en cours.
+msg_peer_busy	Votre correspondant est occupé.
+msg_no_connect_session	Pas encore de connexion avec ce contact.
+msg_no_connect_session_wait	Pas encore de connexion avec ce contact — attendez qu’elle soit établie.
+msg_message_empty	Le message est vide.
+msg_message_body_empty	Le message n’a pas de contenu.
+msg_public_key_invalid	La clé publique n’est pas valide.
+msg_invalid_peer	Contact non valide.
+msg_invalid_recipient	Destinataire non valide.
+msg_peer_is_self	Vous ne pouvez pas utiliser votre propre identité comme contact.
+msg_not_an_invite	Ce n’est pas une invitation Ghal Bol.
+msg_invite_too_long	Le lien d’invitation est trop long.
+msg_not_unlocked	L’app n’est pas déverrouillée.
+msg_identity_not_unlocked	Votre identité n’est pas déverrouillée.
+msg_delivery_stopped	La remise des messages est arrêtée.
+msg_p2p_not_running	La connexion directe n’est pas active.
+msg_not_available	Non disponible.
+msg_status_cleared	Statut effacé
+msg_status_saved	Statut enregistré : {status}
+msg_display_name_cleared	Nom affiché effacé
+msg_display_name_saved	Nom affiché enregistré — les nouvelles invitations l’incluent
+msg_ttl_extended	TTL prolongé
+msg_no_log_lines	Aucune ligne de journal pour l’instant.
+msg_delivery_mailbox	Boîte de remise
+msg_delivery_connected	Connecté : {connected}
+msg_delivery_url	URL : {url}
+msg_delivery_quota	Quota : {used} / {total} ({percent} %)
+msg_delivery_stored	Messages stockés : {count}
+msg_alternate_path	Utilisation d’un autre chemin pour joindre Ghal Bol.
+msg_no_network	Pas de réseau — les messages restent en attente jusqu’au retour de la connexion.
+msg_network_blocked_locally	Ce réseau semble bloqué localement (connexion Wi‑Fi ou DNS). Les messages restent en attente.
+msg_hosts_blocked	Les serveurs Ghal Bol semblent bloqués sur ce réseau. Essai d’un autre chemin si Tor est disponible.
+msg_delivery_offline	Remise hors ligne — message en attente ; le contact le recevra quand la boîte sera joignable.
+msg_delivery_offline_error	Remise hors ligne — message en attente. {error}
+msg_queued_until_online	En attente de connexion
+msg_banner_incoming	Appel entrant · {name}
+msg_banner_calling	Appel vers {name}…
+msg_banner_connecting	Connexion · {name}
+msg_banner_voice	Appel vocal · {name} · Chiffré de bout en bout
+msg_banner_video	Appel vidéo · {name} · Chiffré de bout en bout
+msg_calling	Appel en cours…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Message vocal {time}
+msg_preview_available	Disponible
+msg_preview_busy	Occupé
+msg_preview_away	Absent
+msg_preview_in_call	En appel
+msg_call_voice	Appel vocal
+msg_call_video	Appel vidéo
+msg_call_missed_voice	Appel vocal manqué
+msg_call_missed_video	Appel vidéo manqué
+msg_call_cancelled	{kind} · annulé
+msg_call_duration	{kind} · {time}

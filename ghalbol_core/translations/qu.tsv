@@ -1,0 +1,385 @@
+# Quechua (Southern) — Runa Simi (qu). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Kichay
+new_chat	Musuq rimanakuy
+my_invitation	Minkakuyniy
+join	Yaykuy
+contacts	Kontaktokuna
+blocked_short	Hark'asqakuna
+delivery_short	Chayachiy
+app_log	App qillqasqa
+private_key	Pakasqa kichana
+backup_short	Waqaychasqa
+password_short	Pakasqa simi
+about_short	Imamanta
+language	Simi
+lock	Wichqay
+log_out	Lluqsiy
+older_messages	Ñawpaq willakuykuna
+voice_call	Kunka waqyay
+video_call	Video waqyay
+accept	Chaskiy
+mute	Upallachiy
+end_call	Waqyayta tukuy
+block	Hark'ay
+voice_note	Kunka willakuy
+choose_file_short	Archivota akllay
+send	Apachiy
+scan_qr	QR qhawapay
+qr_picture	QR siq'i
+chats	Rimanakuykuna
+invite	Minkay
+settings	Allichanakuna
+
+# ——— Sheets ———
+remove	Qichuy
+share	Minkakuyta rakiy
+paste	Minkakuy t'inkita k'askachiy
+paste_body	Huk ghalbol:// utaq https://ghalbol.com/connect/ t'inkita k'askachiy.
+add	Kontaktota yapay rikuchisqa kichanawan
+add_body	Minkasqa runaqa wasiyuqpa rikuchisqa kichananta waqaychan. Wasiyuqqa manam qampata ñawpaqta munanchu.
+none	Manaraq kontaktokuna kanchu
+blocked	Hark'asqa kontaktokuna
+blocked_empty	Manam hark'asqa kontaktokuna kanchu. Uraypi rikuchisqa kichanata k'askachiy, listaykipi kaq runata hark'anaykipaq.
+blocked_help	Uraypi rikuchisqa kichanata k'askachiy, hinaspa Hark'ayta tikray ñit'iy kichanaykipaq.
+tap_to_resend	Ñit'iy wakmanta apachinaykipaq
+decline	Mana chaskiy
+flip_camera	Kamarata tikray
+camera_on	Kamara hap'ichisqa
+camera_off	Kamara wañuchisqa
+delivery	Chayachiy waqaychana
+log	App qillqasqa
+key	Pakasqa kichana
+key_body	Uraypi app pakasqa simiykita qillqay, hinaspa kichanata rikuchiy. Sapallayki kaspalla kayta ruway.
+backup	Waqaychasqata hurquy
+backup_body	Pakasqa kichana waqaychanata waqaychan. Huk antachapi kichanaykipaqqa app pakasqa simiykitaraqmi munanki.
+password	Pakasqa simita tikray
+password_body	Kunan app pakasqa simiykita qillqay, hinaspa musuq pakasqa simita iskay kutita. Ñawpaq waqaychasqakunaqa mawk'a pakasqa simiwanraqmi llamk'an, chayrayku kay qhipata musuq waqaychasqata hurquy.
+about	Ghal Bolmanta
+about_body	Puntanmanta puntankama pakasqa willakuy app. Sapa antachan kikin rimanakuy qillqasqanta waqaychan.
+no_status	Mana imayna kasqa kanchu
+save_backup	Waqaychasqaykita waqaychay
+save_backup_body	Rimanakuyta llamk'achinaykipaq ñawpaqta pakasqa waqaychasqata waqaychay. Mana chaywan app pakasqa simiykiwan kaqtinqa, kay runa kayqa manam kutichiy atikunchu.
+back	Kutiy
+join_go	Yaykuy
+add_go	Kontaktota yapay
+add_short	Yapay
+toggle	Hark'ayta tikray
+refresh	Musuqchay
+show_key	Kichanata rikuchiy
+save	Waqaychasqata waqaychay
+change	Pakasqa simita tikray
+save_status	Imayna kasqata waqaychay
+speaker	Altavoz
+speaker_off	Altavoz wañuchisqa
+must_save	Manaraq puririchkaspa waqaychasqata waqaychay.
+enter_password	Ñawpaqta kay waqaychasqapa app pakasqa siminta qillqay.
+choose_file	Kichana waqaychanapa waqaychasqa archivonta akllay.
+press_back_again_exit	Lluqsinaykipaq Kutiyta wakmanta ñit'iy
+added	Kontakto yapasqa
+saved_prefix	Waqaychasqa
+
+# ——— Identity screen ———
+create_identity	Runa kayta paqarichiy
+import_identity	Runa kayta apamuy
+hint_unlock	Kay antachata kichanaykipaq pakasqa simiykita qillqay.
+hint_unlock_long	Kay antachata kichanaykipaq pakasqa simiykita qillqay. App pakasqa simiqa runa kayniykita kay antachapi pakan, manataq hayk'appas servidorman apachikunchu.
+hint_create	Pakasqa simita algoritmotawan akllay. App pakasqa simiqa runa kayniykita kay antachapi pakan, manataq hayk'appas servidorman apachikunchu.
+hint_import_key	Pakasqa kichanata k'askachiy, hinaspa algoritmonta akllay (secp256k1, ed25519 utaq ecdsa-p256).
+import_existing_key	Kachkaq kichanata apamuy
+create_new_identity	Musuq runa kayta paqarichiy
+password_hint	Pakasqa simi
+private_key_hex	Pakasqa kichana (hex)
+show	Rikuchiy
+hide	Pakay
+unlock_with_biometrics	Biometríawan kichay
+delete_identity	Kay antachapi runa kayta pichay
+import_keystore_backup	Kichana waqaychanapa waqaychasqanta apamuy
+import_backup_body	Kichana waqaychanapa lliw JSON nisqanta k'askachiy (ghalbol-keystore.json sutiwan waqaychasqa archivo). Kichana pantallapi qillqasqayki kikin app pakasqa simita llamk'achiy.
+import	Apamuy
+choose_keystore_backup	Kichana waqaychanapa waqaychasqanta akllay
+still_unlocking	Kichakuchkanraq…
+unlocking	Kichakuchkan…
+waiting_for_biometrics	Biometríata suyachkan…
+locked_hint	Rimanakuykunata rikunaykipaq pakasqa simiykita qillqay. Llika t'inkisqallam qhepan.
+save_backup_first_body	Kay runa kayqa kay antachallapim kachkan, pakasqa waqaychasqata hurqunaykikama. Waqaychay, hinaspa archivota app pakasqa simiykitawan kuska waqaychay.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Kontaktokunata maskay…
+no_chats_yet	Manaraq rimanakuykuna kanchu
+no_chats_body	1:1 rimanakuyta qallarinaykipaq QR qhawapay utaq minkakuyta k'askachiy.
+no_matches	Manam imapas tarikunchu
+try_different_search	Huk hinata maskay.
+select_a_chat	Huk rimanakuyta akllay
+tap_to_open_chat	Rimanakuyta kichanaykipaq ñit'iy
+you_key	Qam  {key}
+you	Qam
+contact	Kontakto
+unknown	Mana riqsisqa
+message	Willakuy
+no_messages_yet	Manaraq willakuykuna kanchu
+scan	Qhawapay
+trust_unknown_text	Kay runataqa manaraqmi yapankichu.
+download	Uraykachiy
+open	Kichay
+save_short	Waqaychay
+file	Archivo
+downloaded	Uraykachisqa
+downloading	Uraykachichkan…
+tap_download	Uraykachiyta ñit'iy
+playing	Uyarichichkan
+voice_note_secs	Kunka willakuy  {secs} s
+voice_note_progress	Kunka willakuy  {elapsed} / {total}
+release_to_send	{time} · apachinaykipaq kacharipay
+unmute	Kunkata kutichiy
+send_a_file	Archivota apachiy
+joining	Yaykuchkan…
+contacts_pane_body	Rimanakuq runakunayki. Rikuchisqa kichanawan yapay, sutinta tikray utaq qichuy. Hark'ayqa kay antachallapim.
+nav_contacts	Kontaktokuna — rikuchisqa kichanawan yapay, sutinta tikray utaq qichuy
+nav_blocked	Hark'asqa kontaktokuna — kay antachapi hark'asqayki runakuna
+contacts_help_no_chat	Chay kontaktopa sutinta tikranaykipaq utaq qichunaykipaq ñawpaqta rimanakuyta kichay. Rikuchisqa suti nisqapi musuq sutita qillqay, hinaspa Waqaychay ñit'iy sutinta tikranaykipaq; sutita ch'usaqta saqiy, hinaspa Waqaychay ñit'iy qichunaykipaq.
+contacts_help_open_chat	Kichasqa rimanakuy: {key}\nRikuchisqa suti nisqapi musuq sutita qillqay → Waqaychay sutinta tikranaykipaq.\nSutita pichay, hinaspa Waqaychay qichunaykipaq.
+
+# ——— Invite ———
+invite_pane_body	Minkakuyniykita rakiy, minkasqa runa rikuchisqa kichanaykita waqaychaspa qamman waqyanampaq. Manam paypa kichananta ñawpaqta munankichu.
+show_qr_invitation	QR minkakuyta rikuchiy
+copy_invitation_link	Minkakuy t'inkita kopiay
+copy_public_key	Rikuchisqa kichanata kopiay
+join_someone	Pipas runawan t'inkikuy
+nav_paste_invite	Minkakuy t'inkita utaq ghalbol:// URI nisqata k'askachiy
+nav_scan_invite	Minkakuy QR nisqata kamarawan qhawapay
+nav_qr_picture	QR siq'imanta yaykuy — PNG utaq JPEG
+your_qr_invitation	QR minkakuyniyki
+invite_qr_body	QR nisqaqa https://ghalbol.com minkakuyniykitam apan (rikuchisqa kichana, rikuchisqa suti ima). Huk runa Yaykuy ñit'ispa kay kodigota qhawapan, utaq t'inkita k'askachin.
+copy_link	T'inkita kopiay
+invitation_link	Minkakuy t'inki
+scan_body	Kamarata Ghal Bol minkakuy QR nisqaman qhawachiy (https://ghalbol.com/connect/… utaq ghalbol://). Uraypi rikukun; minkakuy ñawinchakunankama utaq Kutiy ñit'inaykikama qhawapachkanqa.
+scan_again	Wakmanta qhawapay
+choose_qr_picture	QR siq'ita akllay
+pictures	Siq'ikuna
+
+# ——— Settings ———
+your_identity	Runa kayniyki
+identity_blurb	QR nisqakunapas minkakuy t'inkikunapas runa kayniykipa rikuchisqa kichanantam apanku — manam IP tiyanakunatachu. Pipas yapasuptinkiqa, app tarisunki kuskachaywan, kikin Wi‑Fi llikawan, utaq paykunawan t'inkikuptiyki.
+identity_detail	Suti suyu: {namespace}\nRuna kay (kayta rakiy):\n{key}
+display_name_title	Minkakuykunapi rikuchisqa suti
+display_name_help	QR nisqaykita qhawapaspa minkasqakuna rikunanku suti (munaspaqa). Kay antachapi waqaychakun.
+your_name_optional	Sutiyki (munaspaqa)
+save_display_name	Rikuchisqa sutita waqaychay
+backup_title	Waqaychasqa, pakasqa kichana ima
+nav_show_key	Pakasqa kichanata rikuchiy
+nav_export_backup	Waqaychasqata hurquy
+nav_change_password	Pakasqa simita tikray
+enable_biometric_unlock	Biometría kichayta hap'ichiy
+disable_biometric_unlock	Biometría kichayta wañuchiy
+secret_help	Pakasqa kaqta rikunaykipaqqa app pakasqa simim munakun. Waqaychasqakunata pakasqa simiykiwan kuska waqaychay.
+nav_language	Simi — kay app rikuchinanpa simin
+nav_delivery	Chayachiy waqaychana
+nav_log	App qillqasqa — kay sesionpa qhawarinan
+nav_about	Kachkay, Imamanta ima
+language_body	Kay apppa siminta akllay. Kikin simipi sutikunaqa app apamusqan qillqa lit'ikunatam munanku.
+current_password	Kunan pakasqa simi
+new_password	Musuq pakasqa simi
+confirm_new_password	Musuq pakasqa simita takyachiy
+paste_keystore_backup	Kichana waqaychanapa JSON waqaychasqanta k'askachiy
+public_key	Rikuchisqa kichana
+display_name	Rikuchisqa suti
+custom_status	Kikiyki imayna kasqa
+status_available	Kachkani
+status_busy	Llamk'achkani
+status_away	Mana kaypichu
+status_in_call	Waqyaypi
+clear	Pichay
+biometric_unlock	Biometría kichay
+biometric_body	App pakasqa simiykita qillqay, hinaspa ruk'ana unanchaykiwan utaq uyaykiwan takyachiy. Pakasqa simiykiqa Android Keystore nisqapi pakasqa qhepan; hayk'appas pakasqa simiykiwan kichawaqraqmi.
+enable	Hap'ichiy
+loading_delivery_mailbox	Chayachiy willakuy wasita apamuchkan…
+extending_ttl	TTL nisqata mast'archkan…
+changing_password	Pakasqa simita tikrachkan…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Musuq willakuy
+notify_voice_message	Kunka willakuy
+notify_file	Archivo
+notify_open_app	Ghal Bol kichay
+notify_incoming_call	Chayamuq waqyay
+notify_calling	{name} waqyamusunki
+notify_calling_tap_desktop	{name} waqyamusunki — Ghal Bolpi kutichinaykipaq ñit'iy
+notify_unlock_to_receive	Willakuykunata chaskinaykipaq pakasqa simiykita qillqay
+notify_boot_title	Ghal Bol wañusqa — manam willakuykunata waqyaykunatapas chaskiwaqchu
+notify_boot_body	Telefonoyki wakmanta qallarirqan, chayrayku Ghal Bol sayarirqan. Kichanaykipaq, kichaykunaykipaqwan kaypi ñit'iy. Chayta ruwanaykikama, musuq willakuykunapas waqyaykunapas manam chayamusunkichu.
+notify_update_title	Ghal Bol musuqchasqa — willakuykunata chaskinaykipaq kichay
+notify_update_body	Musuqchayqa Ghal Bolta wichqarqan. Kichanaykipaq, kichaykunaykipaqwan kaypi ñit'iy. Chayta ruwanaykikama, musuq willakuykunapas waqyaykunapas manam chayamusunkichu.
+biometric_prompt_title	Ghal Bol kichay
+biometric_prompt_subtitle	Biometríawan takyachiy
+biometric_use_password	Pakasqa simita llamk'achiy
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Kamarata mana llamk'achiy atikurqanchu.
+err_video	Videota mana apachiy nitaq rikuchiy atikurqanchu.
+err_sound	Kunkata mana waqaychay nitaq uyarichiy atikurqanchu.
+err_voice_note	Kunka willakuyta mana waqaychay, apachiy nitaq uyarichiy atikurqanchu.
+err_call	Waqyayqa mana t'inkikuyta nitaq puririyta atirqanchu.
+err_file	Archivota mana apachiy, chaskiy nitaq waqaychay atikurqanchu.
+err_picture	Siq'ita mana ñawinchay atikurqanchu.
+err_invite	Kay minkakuyta mana ñawinchay atikurqanchu.
+err_identity	Runa kayniykita mana kichay nitaq waqaychay atikurqanchu.
+err_security	Huk waqaychakuy qhawarisqa mana allinchu karqan.
+err_network	Ghal Bol llikaman mana chayay atikurqanchu.
+err_message	Willakuyta mana ruwakuy atikurqanchu.
+err_storage	Kay antachapi willakunakunata mana ñawinchay nitaq qillqay atikurqanchu.
+err_other	Imapas mana allinchu rikurirqan.
+
+# ——— Messages ———
+msg_algorithm_line	Algoritmo: {name}
+msg_app_password_required	App pakasqa simim munakun.
+msg_app_password_too_long	App pakasqa simiqa ancha sunim.
+msg_app_namespace_required	App suti suyum munakun.
+msg_invalid_app_namespace	App suti suyuqa manam allinchu.
+msg_too_many_unlock_attempts	Ancha achka kutitam kichayta munarqanki. Pisi qhipallata wakmanta ruway.
+msg_wrong_password	Pakasqa simiqa manam allinchu, utaq waqaychasqa willakunakuna waqllisqam.
+msg_biometric_not_available	Biometría kichayqa manam kanchu.
+msg_biometric_enabled	Biometría kichay hap'ichisqa. Runa kay pantallamanta kichawaqmi.
+msg_identity_deleted	Runa kay kay antachamanta pichasqa
+msg_backup_imported	Waqaychasqa apamusqa
+msg_backup_saved_path	{path} waqaychasqa. Kay archivota app pakasqa simiykitawan waqaychay. Ñawpaq waqaychasqakunaqa hurqusqa kaptinku kaq pakasqa simiwanraqmi llamk'anku.
+msg_backup_saved_downloads	Uraykachisqakunapi ghalbol-keystore.json sutiwan waqaychasqa (app archivonkunapipas kachkan). Kay archivota app pakasqa simiykitawan waqaychay. Ñawpaq waqaychasqakunaqa hurqusqa kaptinku kaq pakasqa simiwanraqmi llamk'anku.
+msg_backup_file_too_large	Waqaychasqa archivoqa {mb} MB nisqamanta aswan hatunmi
+msg_backup_paste_too_large	K'askachisqa waqaychasqaqa {mb} MB nisqamanta aswan hatunmi
+msg_paste_keystore_backup	Kichana waqaychanapa JSON waqaychasqanta k'askachiy.
+msg_not_a_backup_json	Chayqa manam Ghal Bol kichana waqaychanapa JSON waqaychasqanchu rikch'akun.
+msg_not_a_backup_file	Chay archivoqa manam kichana waqaychanapa JSON waqaychasqanchu.
+msg_reveal_key_warning	Pipas kay kichanayuq pakasqa simiykiyuq kaspaqa kay runa kayta kamachinmanmi.
+msg_password_changed	Pakasqa simi tikrasqa. Musuq waqaychasqata hurquy. Ñawpaq waqaychasqakunaqa mawk'a pakasqa simiwanraqmi llamk'anku.
+msg_enter_current_and_new	Kunan pakasqa simita musuq pakasqa simitawan qillqay.
+msg_passwords_do_not_match	Musuq pakasqa simi takyachiywan manam kaqllachu.
+msg_choose_different_password	Huk pakasqa simita akllay.
+msg_still_changing_password	Pakasqa simita tikrachkanraq…
+msg_unlock_to_send	Willakuykunata apachinaykipaq kichay.
+msg_unlock_app_to_send	Willakuykunata apachinaykipaq appta kichay.
+msg_select_chat_first	Ñawpaqta huk rimanakuyta akllay
+msg_message_too_long	Willakuyqa ancha sunim (aswanqa {kb} KB).
+msg_could_not_load_chat	Rimanakuyta mana apamuy atikurqanchu: {error}
+msg_network_error	Llika: {error}
+msg_paste_invitation	Minkakuy t'inkita k'askachiy.
+msg_join_in_progress	Yaykuyqa ña ruwakuchkanmi.
+msg_could_not_start_join	Yaykuyta mana qallariy atikurqanchu.
+msg_joined	{key} nisqawan t'inkisqa
+msg_contact_added	Kontakto yapasqa
+msg_added	Yapasqa
+msg_removed	Qichusqa
+msg_renamed	Suti tikrasqa
+msg_blocked	Hark'asqa
+msg_unblocked	Kichasqa
+msg_open_chat_first	Ñawpaqta rimanakuyta kichay, hinaspa chay kontaktopa sutinta tikray utaq qichuy.
+msg_invitation_link_empty	Minkakuy t'inkiqa ch'usaqmi.
+msg_invitation_copied	Minkakuy kopiasqa
+msg_invitation_copied_join	Minkakuy kopiasqa. Huk antachapi Yaykuy nisqapi k'askachiy.
+msg_public_key_copied	Rikuchisqa kichana kopiasqa
+msg_point_camera	Kamarata minkakuy QR nisqaman qhawachiy…
+msg_scan_stopped	Qhawapay sayasqa
+msg_no_picture_chosen	Manam siq'i akllasqachu
+msg_no_picture_was_chosen	Manam siq'i akllasqachu karqan.
+msg_no_file_chosen	Manam archivo akllasqachu karqan.
+msg_no_qr_in_picture	Chay siq'ipiqa manam QR kodigo kanchu
+msg_qr_scan_not_available	Kay antachapiqa kamarawan QR qhawapayqa manam kanchu
+msg_qr_picture_not_available	Kay antachapiqa siq'imanta QR ñawinchayqa manam kanchu
+msg_picture_too_large	Siq'iqa qhawapanapaq ancha hatunmi.
+msg_picture_resolution_too_high	Siq'ipa resolucionninqa qhawapanapaq ancha hatunmi.
+msg_empty_picture	Siq'iqa ch'usaqmi.
+msg_file_path_not_allowed	Chay archivo ñanqa manam saqisqachu.
+msg_chosen_file_too_large	Akllasqa archivoqa {mb} MB nisqamanta aswan hatunmi
+msg_file_queued	Archivo suyachkan
+msg_downloading	Uraykachichkan
+msg_resent	Wakmanta apachisqa
+msg_opened	Kichasqa
+msg_playing	Uyarichichkan
+msg_stopped	Sayasqa
+msg_saved_to	{path} nisqapi waqaychasqa
+msg_saved_to_downloads_as	Uraykachisqakunapi {name} sutiwan waqaychasqa
+msg_could_not_save_attachment	K'askachisqa archivota mana waqaychay atikurqanchu: {error}
+msg_attachment_missing	K'askachisqa archivoqa manam kanchu
+msg_attachment_too_large_to_save	K'askachisqa archivoqa waqaychanapaq ancha hatunmi
+msg_attachment_too_large	K'askachisqa archivoqa ancha hatunmi.
+msg_attachment_empty	K'askachisqa archivoqa ch'usaqmi.
+msg_attachment_offer_expired	K'askachisqa archivoqa manañam kanchu (pachan tukurqan).
+msg_attachment_offer_not_found	K'askachisqa archivoqa manam tarikunchu.
+msg_attachment_fetch_in_progress	K'askachisqa archivoqa ña uraykachikuchkanmi.
+msg_file_not_on_device	Chay archivoqa manaraqmi kay antachapi kanchu.
+msg_no_failed_to_resend	Manam wakmanta apachinapaq pantasqa willakuy kanchu.
+msg_recording_too_short	Waqaychasqa kunkaqa ancha pisillam
+msg_recording_discarded	Waqaychasqa kunka wikch'usqa
+msg_recording_empty	Waqaychasqa kunkaqa ch'usaqmi.
+msg_voice_note_sent	Kunka willakuy apachisqa
+msg_microphone_on	Micrófono hap'ichisqa
+msg_microphone_off	Micrófono wañuchisqa
+msg_microphone_unavailable	Micrófono manam kanchu
+msg_no_microphone	Manam micrófono kanchu.
+msg_no_speaker	Manam altavoz kanchu.
+msg_no_output_device	Manam kunka lluqsina antacha kanchu.
+msg_no_camera	Manam kamara kanchu.
+msg_camera_still_stopping	Kamaraqa sayachkanraqmi — wakmanta ruway
+msg_camera_flip_android_only	Kamarata tikrayqa Android nisqallapim, video waqyaypi kachkaspa
+msg_no_video_camera_to_flip	Manam tikranapaq llamk'aq video kamara kanchu
+msg_no_active_call	Manam waqyay kanchu
+msg_no_active_call_lower	Manam waqyay kanchu.
+msg_no_incoming_call	Manam chayamuq waqyay kanchu
+msg_no_call_to_accept	Manam chaskinapaq waqyay kanchu.
+msg_no_outgoing_call	Manam lluqsiq waqyay kanchu.
+msg_call_already_active	Kay kontaktowanqa ña waqyaypim kachkanki.
+msg_too_many_calls	Ancha achka waqyaykunam kachkan.
+msg_peer_busy	Huk runaqa llamk'achkanmi.
+msg_no_connect_session	Manaraqmi kay runawan t'inkiy kanchu.
+msg_no_connect_session_wait	Manaraqmi kay runawan t'inkiy kanchu — t'inkikunankama suyay.
+msg_message_empty	Willakuyqa ch'usaqmi.
+msg_message_body_empty	Willakuypa ukhunqa ch'usaqmi.
+msg_public_key_invalid	Rikuchisqa kichanaqa manam allinchu.
+msg_invalid_peer	Kontaktoqa manam allinchu.
+msg_invalid_recipient	Chaskiqqa manam allinchu.
+msg_peer_is_self	Manam kikiykipa runa kayniykitaqa kontakto hina churawaqchu.
+msg_not_an_invite	Kayqa manam Ghal Bol minkakuychu.
+msg_invite_too_long	Minkakuy t'inkiqa ancha sunim.
+msg_not_unlocked	Appqa manam kichasqachu.
+msg_identity_not_unlocked	Runa kayqa manam kichasqachu.
+msg_delivery_stopped	Chayachiyqa sayarqanmi.
+msg_p2p_not_running	Chiqan t'inkiyqa manam llamk'achkanchu.
+msg_not_available	Manam kanchu.
+msg_status_cleared	Imayna kasqa pichasqa
+msg_status_saved	Imayna kasqa waqaychasqa: {status}
+msg_display_name_cleared	Rikuchisqa suti pichasqa
+msg_display_name_saved	Rikuchisqa suti waqaychasqa — musuq minkakuykuna apanqa
+msg_ttl_extended	TTL mast'arisqa
+msg_no_log_lines	Manaraqmi qillqasqa siq'ikuna kanchu.
+msg_delivery_mailbox	Chayachiy willakuy wasi
+msg_delivery_connected	T'inkisqa: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Rakiy: {used} / {total} ({percent}%)
+msg_delivery_stored	Waqaychasqa willakuykuna: {count}
+msg_alternate_path	Ghal Bolman chayanapaq huk ñanta llamk'achichkan.
+msg_no_network	Manam llika kanchu — willakuykunaqa antacha t'inkikunankama suyanqa.
+msg_network_blocked_locally	Kay llikaqa kaypi hark'asqa rikch'akun (Wi‑Fi yaykuy utaq DNS). Willakuykunaqa suyachkanmi.
+msg_hosts_blocked	Ghal Bol servidorkunaqa kay llikapi hark'asqa rikch'akun. Tor kaptinqa huk ñanta mask'achkan.
+msg_delivery_offline	Chayachiyqa mana t'inkisqachu — willakuy suyachkan; willakuy wasi kaptinmi huk runa chaskinqa.
+msg_delivery_offline_error	Chayachiyqa mana t'inkisqachu — willakuy suyachkan. {error}
+msg_queued_until_online	T'inkikunankama suyachkan
+msg_banner_incoming	Chayamuq waqyay · {name}
+msg_banner_calling	{name} nisqaman waqyachkan…
+msg_banner_connecting	T'inkichkan · {name}
+msg_banner_voice	Kunka waqyay · {name} · Puntanmanta puntankama pakasqa
+msg_banner_video	Video waqyay · {name} · Puntanmanta puntankama pakasqa
+msg_calling	Waqyachkan…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Kunka willakuy {time}
+msg_preview_available	Kachkani
+msg_preview_busy	Llamk'achkani
+msg_preview_away	Mana kaypichu
+msg_preview_in_call	Waqyaypi
+msg_call_voice	Kunka waqyay
+msg_call_video	Video waqyay
+msg_call_missed_voice	Chinkachisqa kunka waqyay
+msg_call_missed_video	Chinkachisqa video waqyay
+msg_call_cancelled	{kind} · saqisqa
+msg_call_duration	{kind} · {time}

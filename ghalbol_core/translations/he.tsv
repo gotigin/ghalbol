@@ -1,0 +1,385 @@
+# Hebrew — עברית (he). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	פתח
+new_chat	צ׳אט חדש
+my_invitation	ההזמנה שלי
+join	הצטרפות
+contacts	אנשי קשר
+blocked_short	חסומים
+delivery_short	מסירה
+app_log	יומן האפליקציה
+private_key	מפתח פרטי
+backup_short	גיבוי
+password_short	סיסמה
+about_short	אודות
+language	שפה
+lock	נעל
+log_out	התנתקות
+older_messages	הודעות ישנות יותר
+voice_call	שיחה קולית
+video_call	שיחת וידאו
+accept	קבל
+mute	השתק
+end_call	סיום שיחה
+block	חסום
+voice_note	הודעה קולית
+choose_file_short	בחר קובץ
+send	שלח
+scan_qr	סריקת QR
+qr_picture	תמונת QR
+chats	צ׳אטים
+invite	הזמנה
+settings	הגדרות
+
+# ——— Sheets ———
+remove	הסר
+share	שיתוף ההזמנה
+paste	הדבקת קישור הזמנה
+paste_body	הדביקו קישור ghalbol:// או https://ghalbol.com/connect/.
+add	הוספת איש קשר לפי מפתח ציבורי
+add_body	האורח שומר את המפתח הציבורי של המארח. המארח לא צריך את המפתח שלכם קודם.
+none	עדיין אין אנשי קשר
+blocked	אנשי קשר חסומים
+blocked_empty	אין אנשי קשר חסומים. הדביקו מפתח ציבורי למטה כדי לחסום מישהו שכבר ברשימה שלכם.
+blocked_help	כדי לבטל חסימה, הדביקו מפתח ציבורי למטה והקישו על „החלפת חסימה”.
+tap_to_resend	הקישו לשליחה מחדש
+decline	דחה
+flip_camera	החלפת מצלמה
+camera_on	הפעלת מצלמה
+camera_off	כיבוי מצלמה
+delivery	אחסון מסירה
+log	יומן האפליקציה
+key	מפתח פרטי
+key_body	הזינו את סיסמת האפליקציה למטה, ואז הציגו את המפתח. עשו זאת רק במקום פרטי.
+backup	ייצוא גיבוי
+backup_body	שומר את מאגר המפתחות המוצפן. עדיין תצטרכו את סיסמת האפליקציה כדי לפתוח אותו במכשיר אחר.
+password	שינוי סיסמה
+password_body	הקלידו את סיסמת האפליקציה הנוכחית, ואז את הסיסמה החדשה פעמיים. גיבויים ישנים נשארים עם הסיסמה הישנה, לכן ייצאו גיבוי חדש אחרי השינוי.
+about	אודות Ghal Bol
+about_body	אפליקציית הודעות עם הצפנה מקצה לקצה. כל מכשיר שומר היסטוריית שיחות משלו.
+no_status	לא הוגדר סטטוס
+save_backup	שמרו את הגיבוי
+save_backup_body	שמרו את הגיבוי המוצפן לפני השימוש בצ׳אט. אי אפשר לשחזר את הזהות הזו בלעדיו ובלי סיסמת האפליקציה.
+back	חזרה
+join_go	הצטרף
+add_go	הוסף איש קשר
+add_short	הוסף
+toggle	החלפת חסימה
+refresh	רענן
+show_key	הצג מפתח
+save	שמור גיבוי
+change	שנה סיסמה
+save_status	שמור סטטוס
+speaker	רמקול
+speaker_off	כבה רמקול
+must_save	שמרו את הגיבוי לפני שממשיכים.
+enter_password	קודם הזינו את סיסמת האפליקציה של הגיבוי הזה.
+choose_file	בחרו קובץ גיבוי של מאגר המפתחות.
+press_back_again_exit	לחצו שוב על „חזרה” כדי לצאת
+added	איש הקשר נוסף
+saved_prefix	נשמר
+
+# ——— Identity screen ———
+create_identity	יצירת זהות
+import_identity	ייבוא זהות
+hint_unlock	הזינו את הסיסמה כדי לפתוח את המכשיר הזה.
+hint_unlock_long	הזינו את הסיסמה כדי לפתוח את המכשיר הזה. סיסמת האפליקציה מצפינה את הזהות שלכם במכשיר הזה ולעולם לא נשלחת לשרת.
+hint_create	בחרו סיסמה ואלגוריתם. סיסמת האפליקציה מצפינה את הזהות שלכם במכשיר הזה ולעולם לא נשלחת לשרת.
+hint_import_key	הדביקו מפתח פרטי ובחרו את האלגוריתם שלו (secp256k1, ed25519 או ecdsa-p256).
+import_existing_key	ייבוא מפתח קיים
+create_new_identity	יצירת זהות חדשה
+password_hint	סיסמה
+private_key_hex	מפתח פרטי (הקסדצימלי)
+show	הצג
+hide	הסתר
+unlock_with_biometrics	פתיחה בזיהוי ביומטרי
+delete_identity	מחיקת הזהות מהמכשיר הזה
+import_keystore_backup	ייבוא גיבוי של מאגר המפתחות
+import_backup_body	הדביקו את כל ה‑JSON של מאגר המפתחות (הקובץ שנשמר בשם ghalbol-keystore.json). השתמשו באותה סיסמת אפליקציה שאתם מזינים במסך הפתיחה.
+import	ייבא
+choose_keystore_backup	בחרו את גיבוי מאגר המפתחות שלכם
+still_unlocking	עדיין פותח…
+unlocking	פותח…
+waiting_for_biometrics	ממתין לזיהוי ביומטרי…
+locked_hint	הזינו את הסיסמה כדי להציג את הצ׳אטים. החיבור לרשת נשאר פעיל.
+save_backup_first_body	הזהות הזו קיימת רק במכשיר הזה עד שתייצאו גיבוי מוצפן. שמרו אותו, ואז החזיקו את הקובץ ואת סיסמת האפליקציה יחד.
+
+# ——— Hub, chats and contacts ———
+search_contacts	חיפוש אנשי קשר…
+no_chats_yet	עדיין אין צ׳אטים
+no_chats_body	סרקו QR או הדביקו הזמנה כדי להתחיל צ׳אט 1:1.
+no_matches	אין תוצאות
+try_different_search	נסו חיפוש אחר.
+select_a_chat	בחרו צ׳אט
+tap_to_open_chat	הקישו לפתיחת הצ׳אט
+you_key	אתם  {key}
+you	אתם
+contact	איש קשר
+unknown	לא ידוע
+message	הודעה
+no_messages_yet	עדיין אין הודעות
+scan	סרוק
+trust_unknown_text	עדיין לא הוספתם את האדם הזה.
+download	הורד
+open	פתח
+save_short	שמור
+file	קובץ
+downloaded	הורד
+downloading	מוריד…
+tap_download	הקישו על „הורד”
+playing	מתנגן
+voice_note_secs	הודעה קולית  {secs} שנ׳
+voice_note_progress	הודעה קולית  {elapsed} / {total}
+release_to_send	{time} · שחררו כדי לשלוח
+unmute	בטל השתקה
+send_a_file	שליחת קובץ
+joining	מצטרף…
+contacts_pane_body	האנשים שאתם מתכתבים איתם. הוסיפו לפי מפתח ציבורי, שנו שם או הסירו. החסימה חלה רק על המכשיר הזה.
+nav_contacts	אנשי קשר — הוספה, שינוי שם או הסרה לפי מפתח ציבורי
+nav_blocked	אנשי קשר חסומים — אנשים שחסמתם במכשיר הזה
+contacts_help_no_chat	כדי לשנות שם של איש קשר או להסיר אותו, פתחו קודם את הצ׳אט איתו. כדי לשנות שם, הקלידו שם חדש ב„שם תצוגה” והקישו „שמור”; כדי להסיר, השאירו את השם ריק והקישו „שמור”.
+contacts_help_open_chat	צ׳אט פתוח: {key}\nהקלידו שם חדש ב„שם תצוגה” ← „שמור” לשינוי השם.\nמחקו את השם והקישו „שמור” כדי להסיר.
+
+# ——— Invite ———
+invite_pane_body	שתפו את ההזמנה שלכם כדי שאורח ישמור את המפתח הציבורי שלכם ויתקשר. אתם לא צריכים את המפתח שלו קודם.
+show_qr_invitation	הצג הזמנת QR
+copy_invitation_link	העתק קישור הזמנה
+copy_public_key	העתק מפתח ציבורי
+join_someone	הצטרפות למישהו
+nav_paste_invite	הדבקת קישור הזמנה או כתובת ghalbol://
+nav_scan_invite	סריקת QR של הזמנה במצלמה
+nav_qr_picture	הצטרפות מתמונת QR — PNG או JPEG
+your_qr_invitation	הזמנת ה‑QR שלכם
+invite_qr_body	ה‑QR מכיל את ההזמנה שלכם ב‑https://ghalbol.com (מפתח ציבורי ושם תצוגה). האדם השני מקיש „הצטרף” וסורק את הקוד הזה, או מדביק את הקישור.
+copy_link	העתק קישור
+invitation_link	קישור הזמנה
+scan_body	כוונו את המצלמה אל QR של הזמנת Ghal Bol (https://ghalbol.com/connect/… או ghalbol://). תצוגה חיה למטה; הסריקה נמשכת עד שהזמנה נקראת או שתקישו „חזרה”.
+scan_again	סרוק שוב
+choose_qr_picture	בחרו תמונת QR
+pictures	תמונות
+
+# ——— Settings ———
+your_identity	הזהות שלכם
+identity_blurb	QR וקישורי הזמנה מכילים את המפתח הציבורי של הזהות שלכם — לא כתובות IP. אחרי שמישהו מוסיף אתכם, האפליקציה מוצאת אתכם דרך שרת התיאום, דרך אותה רשת Wi‑Fi, או כשאתם מתחברים אליו.
+identity_detail	מרחב שמות: {namespace}\nזהות (שתפו אותה):\n{key}
+display_name_title	שם תצוגה בהזמנות
+display_name_help	שם אופציונלי שאורחים רואים כשהם סורקים את ה‑QR שלכם. נשמר במכשיר הזה.
+your_name_optional	השם שלכם (אופציונלי)
+save_display_name	שמור שם תצוגה
+backup_title	גיבוי ומפתח פרטי
+nav_show_key	הצגת המפתח הפרטי
+nav_export_backup	ייצוא גיבוי
+nav_change_password	שינוי סיסמה
+enable_biometric_unlock	הפעלת פתיחה ביומטרית
+disable_biometric_unlock	השבתת פתיחה ביומטרית
+secret_help	נדרשת סיסמת האפליקציה כדי לראות את המפתח הסודי. שמרו את הגיבויים יחד עם הסיסמה.
+nav_language	שפה — שפת התצוגה של האפליקציה
+nav_delivery	אחסון מסירה
+nav_log	יומן האפליקציה — אבחון ההפעלה הנוכחית
+nav_about	זמינות ואודות
+language_body	בחרו את השפה של האפליקציה. שמות השפות בכתב המקורי דורשים את הגופנים המצורפים.
+current_password	סיסמה נוכחית
+new_password	סיסמה חדשה
+confirm_new_password	אימות הסיסמה החדשה
+paste_keystore_backup	הדבקת גיבוי JSON של מאגר המפתחות
+public_key	מפתח ציבורי
+display_name	שם תצוגה
+custom_status	סטטוס מותאם אישית
+status_available	זמין
+status_busy	עסוק
+status_away	לא ליד המכשיר
+status_in_call	בשיחה
+clear	נקה
+biometric_unlock	פתיחה ביומטרית
+biometric_body	הזינו את סיסמת האפליקציה, ואז אשרו בטביעת אצבע או בזיהוי פנים. הסיסמה נשמרת מוצפנת ב‑Android Keystore; תמיד אפשר לפתוח גם עם הסיסמה.
+enable	הפעל
+loading_delivery_mailbox	טוען את תיבת המסירה…
+extending_ttl	מאריך את זמן השמירה (TTL)…
+changing_password	משנה סיסמה…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	הודעה חדשה
+notify_voice_message	הודעה קולית
+notify_file	קובץ
+notify_open_app	פתיחת Ghal Bol
+notify_incoming_call	שיחה נכנסת
+notify_calling	{name} מתקשר/ת
+notify_calling_tap_desktop	{name} מתקשר/ת — הקישו כדי לענות ב‑Ghal Bol
+notify_unlock_to_receive	הזינו את הסיסמה כדי לקבל הודעות
+notify_boot_title	Ghal Bol כבוי — אי אפשר לקבל הודעות או שיחות
+notify_boot_body	הטלפון הופעל מחדש, ולכן Ghal Bol נעצר. הקישו כאן כדי לפתוח אותו ולבטל את הנעילה. עד אז, הודעות ושיחות חדשות לא יגיעו אליכם.
+notify_update_title	Ghal Bol עודכן — פתחו אותו כדי להמשיך לקבל הודעות
+notify_update_body	העדכון סגר את Ghal Bol. הקישו כאן כדי לפתוח אותו ולבטל את הנעילה. עד אז, הודעות ושיחות חדשות לא יגיעו אליכם.
+biometric_prompt_title	פתיחת Ghal Bol
+biometric_prompt_subtitle	אשרו בזיהוי ביומטרי
+biometric_use_password	שימוש בסיסמה
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	לא ניתן היה להשתמש במצלמה.
+err_video	לא ניתן היה לשלוח או להציג את הווידאו.
+err_sound	לא ניתן היה להקליט או להשמיע את הצליל.
+err_voice_note	לא ניתן היה להקליט, לשלוח או להשמיע את ההודעה הקולית.
+err_call	לא ניתן היה לחבר את השיחה או להמשיך אותה.
+err_file	לא ניתן היה לשלוח, לקבל או לשמור את הקובץ.
+err_picture	לא ניתן היה לקרוא את התמונה.
+err_invite	לא ניתן היה לקרוא את ההזמנה הזו.
+err_identity	לא ניתן היה לפתוח או לשמור את הזהות שלכם.
+err_security	בדיקת אבטחה נכשלה.
+err_network	לא ניתן היה להתחבר לרשת של Ghal Bol.
+err_message	לא ניתן היה לעבד את ההודעה.
+err_storage	לא ניתן היה לקרוא או לכתוב נתונים במכשיר הזה.
+err_other	משהו השתבש.
+
+# ——— Messages ———
+msg_algorithm_line	אלגוריתם: {name}
+msg_app_password_required	נדרשת סיסמת אפליקציה.
+msg_app_password_too_long	סיסמת האפליקציה ארוכה מדי.
+msg_app_namespace_required	נדרש מרחב שמות לאפליקציה.
+msg_invalid_app_namespace	מרחב השמות של האפליקציה לא תקין.
+msg_too_many_unlock_attempts	יותר מדי ניסיונות פתיחה. נסו שוב בעוד רגע.
+msg_wrong_password	הסיסמה שגויה, או שהנתונים השמורים פגומים.
+msg_biometric_not_available	פתיחה ביומטרית אינה זמינה.
+msg_biometric_enabled	הפתיחה הביומטרית הופעלה. אפשר לפתוח ממסך הזהות.
+msg_identity_deleted	הזהות נמחקה מהמכשיר הזה
+msg_backup_imported	הגיבוי יובא
+msg_backup_saved_path	נשמר ב‑{path}. שמרו את הקובץ הזה ואת סיסמת האפליקציה. גיבויים ישנים נשארים עם הסיסמה שאיתה יוצאו.
+msg_backup_saved_downloads	נשמר בהורדות בשם ghalbol-keystore.json (וגם בקבצי האפליקציה). שמרו את הקובץ הזה ואת סיסמת האפליקציה. גיבויים ישנים נשארים עם הסיסמה שאיתה יוצאו.
+msg_backup_file_too_large	קובץ הגיבוי גדול מ‑{mb} MB
+msg_backup_paste_too_large	הטקסט המודבק של הגיבוי גדול מ‑{mb} MB
+msg_paste_keystore_backup	הדביקו את גיבוי ה‑JSON של מאגר המפתחות.
+msg_not_a_backup_json	זה לא נראה כמו גיבוי JSON של מאגר המפתחות של Ghal Bol.
+msg_not_a_backup_file	הקובץ הזה אינו גיבוי JSON של מאגר מפתחות.
+msg_reveal_key_warning	כל מי שיש לו את המפתח הזה ואת הסיסמה שלכם יכול לשלוט בזהות הזו.
+msg_password_changed	הסיסמה שונתה. ייצאו גיבוי חדש. גיבויים ישנים נשארים עם הסיסמה הישנה.
+msg_enter_current_and_new	הזינו את הסיסמה הנוכחית וסיסמה חדשה.
+msg_passwords_do_not_match	הסיסמה החדשה והאימות שלה אינם תואמים.
+msg_choose_different_password	בחרו סיסמה אחרת.
+msg_still_changing_password	עדיין משנה סיסמה…
+msg_unlock_to_send	פתחו את הנעילה כדי לשלוח הודעות.
+msg_unlock_app_to_send	פתחו את האפליקציה כדי לשלוח הודעות.
+msg_select_chat_first	קודם בחרו צ׳אט
+msg_message_too_long	ההודעה ארוכה מדי (עד {kb} KB).
+msg_could_not_load_chat	לא ניתן היה לטעון את הצ׳אט: {error}
+msg_network_error	רשת: {error}
+msg_paste_invitation	הדביקו קישור הזמנה.
+msg_join_in_progress	ההצטרפות כבר מתבצעת.
+msg_could_not_start_join	לא ניתן היה להתחיל את ההצטרפות.
+msg_joined	הצטרפתם אל {key}
+msg_contact_added	איש הקשר נוסף
+msg_added	נוסף
+msg_removed	הוסר
+msg_renamed	השם שונה
+msg_blocked	נחסם
+msg_unblocked	החסימה בוטלה
+msg_open_chat_first	קודם פתחו צ׳אט, ואז שנו את שם איש הקשר או הסירו אותו.
+msg_invitation_link_empty	קישור ההזמנה ריק.
+msg_invitation_copied	ההזמנה הועתקה
+msg_invitation_copied_join	ההזמנה הועתקה. הדביקו אותה במכשיר השני תחת „הצטרפות”.
+msg_public_key_copied	המפתח הציבורי הועתק
+msg_point_camera	כוונו את המצלמה אל QR של הזמנה…
+msg_scan_stopped	הסריקה הופסקה
+msg_no_picture_chosen	לא נבחרה תמונה
+msg_no_picture_was_chosen	לא נבחרה אף תמונה.
+msg_no_file_chosen	לא נבחר אף קובץ.
+msg_no_qr_in_picture	אין קוד QR בתמונה הזו
+msg_qr_scan_not_available	סריקת QR במצלמה אינה זמינה במכשיר הזה
+msg_qr_picture_not_available	קריאת QR מתמונה אינה זמינה במכשיר הזה
+msg_picture_too_large	התמונה גדולה מדי לסריקה.
+msg_picture_resolution_too_high	הרזולוציה של התמונה גבוהה מדי לסריקה.
+msg_empty_picture	התמונה ריקה.
+msg_file_path_not_allowed	נתיב הקובץ הזה אינו מותר.
+msg_chosen_file_too_large	הקובץ שנבחר גדול מ‑{mb} MB
+msg_file_queued	הקובץ ממתין בתור
+msg_downloading	מוריד
+msg_resent	נשלח מחדש
+msg_opened	נפתח
+msg_playing	מתנגן
+msg_stopped	הופסק
+msg_saved_to	נשמר ב‑{path}
+msg_saved_to_downloads_as	נשמר בהורדות בשם {name}
+msg_could_not_save_attachment	לא ניתן היה לשמור את הקובץ המצורף: {error}
+msg_attachment_missing	הקובץ המצורף חסר
+msg_attachment_too_large_to_save	הקובץ המצורף גדול מדי לשמירה
+msg_attachment_too_large	הקובץ המצורף גדול מדי.
+msg_attachment_empty	הקובץ המצורף ריק.
+msg_attachment_offer_expired	תוקף הקובץ המצורף פג.
+msg_attachment_offer_not_found	הקובץ המצורף לא נמצא.
+msg_attachment_fetch_in_progress	הורדת הקובץ המצורף כבר מתבצעת.
+msg_file_not_on_device	הקובץ הזה עדיין לא נמצא במכשיר.
+msg_no_failed_to_resend	אין הודעה שנכשלה לשליחה מחדש.
+msg_recording_too_short	ההקלטה קצרה מדי
+msg_recording_discarded	ההקלטה בוטלה
+msg_recording_empty	ההקלטה ריקה.
+msg_voice_note_sent	ההודעה הקולית נשלחה
+msg_microphone_on	המיקרופון פועל
+msg_microphone_off	המיקרופון כבוי
+msg_microphone_unavailable	המיקרופון אינו זמין
+msg_no_microphone	לא נמצא מיקרופון.
+msg_no_speaker	לא נמצא רמקול.
+msg_no_output_device	אין התקן שמע ברירת מחדל.
+msg_no_camera	לא נמצאה מצלמה.
+msg_camera_still_stopping	המצלמה עדיין נעצרת — נסו שוב
+msg_camera_flip_android_only	החלפת מצלמה זמינה רק ב‑Android במהלך שיחת וידאו
+msg_no_video_camera_to_flip	אין מצלמת וידאו פעילה להחלפה
+msg_no_active_call	אין שיחה פעילה
+msg_no_active_call_lower	אין שיחה פעילה.
+msg_no_incoming_call	אין שיחה נכנסת
+msg_no_call_to_accept	אין שיחה לקבל.
+msg_no_outgoing_call	אין שיחה יוצאת.
+msg_call_already_active	כבר יש שיחה פעילה עם איש הקשר הזה.
+msg_too_many_calls	יותר מדי שיחות פעילות.
+msg_peer_busy	הצד השני עסוק.
+msg_no_connect_session	עדיין אין חיבור לצד השני.
+msg_no_connect_session_wait	עדיין אין חיבור לצד השני — המתינו עד שיתחבר.
+msg_message_empty	ההודעה ריקה.
+msg_message_body_empty	תוכן ההודעה ריק.
+msg_public_key_invalid	המפתח הציבורי אינו תקין.
+msg_invalid_peer	איש הקשר אינו תקין.
+msg_invalid_recipient	הנמען אינו תקין.
+msg_peer_is_self	אי אפשר להוסיף את הזהות שלכם עצמכם כאיש קשר.
+msg_not_an_invite	זו לא הזמנת התחברות של Ghal Bol.
+msg_invite_too_long	קישור ההזמנה ארוך מדי.
+msg_not_unlocked	האפליקציה נעולה.
+msg_identity_not_unlocked	הזהות נעולה.
+msg_delivery_stopped	המסירה הופסקה.
+msg_p2p_not_running	החיבור הישיר בין מכשירים אינו פועל.
+msg_not_available	לא זמין.
+msg_status_cleared	הסטטוס נוקה
+msg_status_saved	הסטטוס נשמר: {status}
+msg_display_name_cleared	שם התצוגה נוקה
+msg_display_name_saved	שם התצוגה נשמר — הזמנות חדשות כוללות אותו
+msg_ttl_extended	זמן השמירה (TTL) הוארך
+msg_no_log_lines	עדיין אין שורות ביומן.
+msg_delivery_mailbox	תיבת מסירה
+msg_delivery_connected	מחובר: {connected}
+msg_delivery_url	כתובת: {url}
+msg_delivery_quota	מכסה: {used} / {total} ({percent}%)
+msg_delivery_stored	הודעות שמורות: {count}
+msg_alternate_path	משתמש בנתיב חלופי כדי להגיע ל‑Ghal Bol.
+msg_no_network	אין רשת — ההודעות ממתינות בתור עד שהמכשיר יתחבר.
+msg_network_blocked_locally	נראה שהרשת הזו חסומה מקומית (התחברות ל‑Wi‑Fi או DNS). ההודעות ממתינות בתור.
+msg_hosts_blocked	נראה שהשרתים של Ghal Bol חסומים ברשת הזו. מנסה נתיב חלופי אם Tor זמין.
+msg_delivery_offline	המסירה לא מקוונת — ההודעה בתור; הצד השני יקבל אותה כשתיבת המסירה תהיה זמינה.
+msg_delivery_offline_error	המסירה לא מקוונת — ההודעה בתור. {error}
+msg_queued_until_online	בתור עד לחיבור
+msg_banner_incoming	שיחה נכנסת · {name}
+msg_banner_calling	מתקשר אל {name}…
+msg_banner_connecting	מתחבר · {name}
+msg_banner_voice	שיחה קולית · {name} · מוצפנת מקצה לקצה
+msg_banner_video	שיחת וידאו · {name} · מוצפנת מקצה לקצה
+msg_calling	מתקשר…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	הודעה קולית {time}
+msg_preview_available	זמין
+msg_preview_busy	עסוק
+msg_preview_away	לא ליד המכשיר
+msg_preview_in_call	בשיחה
+msg_call_voice	שיחה קולית
+msg_call_video	שיחת וידאו
+msg_call_missed_voice	שיחה קולית שלא נענתה
+msg_call_missed_video	שיחת וידאו שלא נענתה
+msg_call_cancelled	{kind} · בוטלה
+msg_call_duration	{kind} · {time}

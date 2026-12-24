@@ -1,0 +1,385 @@
+# Haitian Creole — Kreyòl ayisyen (ht). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Debloke
+new_chat	Nouvo chat
+my_invitation	Envitasyon mwen
+join	Antre
+contacts	Kontak
+blocked_short	Bloke
+delivery_short	Livrezon
+app_log	Jounal aplikasyon
+private_key	Kle prive
+backup_short	Sovgad
+password_short	Modpas
+about_short	Enfòmasyon
+language	Lang
+lock	Bloke
+log_out	Dekonekte
+older_messages	Ansyen mesaj
+voice_call	Apèl vwa
+video_call	Apèl videyo
+accept	Aksepte
+mute	Koupe son
+end_call	Fini apèl
+block	Bloke
+voice_note	Nòt vokal
+choose_file_short	Chwazi fichye
+send	Voye
+scan_qr	Eskane QR
+qr_picture	Foto QR
+chats	Chat
+invite	Envite
+settings	Paramèt
+
+# ——— Sheets ———
+remove	Retire
+share	Pataje envitasyon
+paste	Kole lyen envitasyon
+paste_body	Kole yon lyen ghalbol:// oswa https://ghalbol.com/connect/.
+add	Ajoute kontak ak kle piblik
+add_body	Envite a sere kle piblik moun ki envite l la. Moun ki envite a pa bezwen kle pa w anvan.
+none	Poko gen kontak
+blocked	Kontak ki bloke
+blocked_empty	Pa gen kontak ki bloke. Kole yon kle piblik anba a pou bloke yon moun ki deja nan lis ou.
+blocked_help	Kole yon kle piblik anba a epi tape Chanje blokaj pou debloke.
+tap_to_resend	Tape pou voye ankò
+decline	Refize
+flip_camera	Vire kamera
+camera_on	Kamera limen
+camera_off	Kamera etenn
+delivery	Depo livrezon
+log	Jounal aplikasyon
+key	Kle prive
+key_body	Antre modpas aplikasyon an anba a, epi montre kle a. Fè sa sèlman nan yon kote prive.
+backup	Ekspòte sovgad
+backup_body	Li sere depo kle chifre a. W ap toujou bezwen modpas aplikasyon an pou debloke l sou yon lòt aparèy.
+password	Chanje modpas
+password_body	Tape modpas aplikasyon w genyen kounye a, epi nouvo modpas la de fwa. Ansyen sovgad yo toujou sèvi ak ansyen modpas la, kidonk ekspòte yon nouvo sovgad apre sa.
+about	Konsènan Ghal Bol
+about_body	Mesaj chifre de bout an bout. Chak aparèy kenbe pwòp istwa konvèsasyon pa l.
+no_status	Pa gen estati
+save_backup	Sere sovgad ou
+save_backup_body	Sere sovgad chifre a anvan w sèvi ak chat la. Yo pa ka rekipere idantite sa a san li ak modpas aplikasyon an.
+back	Retounen
+join_go	Antre
+add_go	Ajoute kontak
+add_short	Ajoute
+toggle	Chanje blokaj
+refresh	Rafrechi
+show_key	Montre kle
+save	Sere sovgad
+change	Chanje modpas
+save_status	Sere estati
+speaker	Opalè
+speaker_off	Opalè etenn
+must_save	Sere sovgad la anvan w kontinye.
+enter_password	Antre modpas aplikasyon sovgad sa a anvan.
+choose_file	Chwazi yon fichye sovgad depo kle.
+press_back_again_exit	Peze Retounen ankò pou soti
+added	Kontak ajoute
+saved_prefix	Sere
+
+# ——— Identity screen ———
+create_identity	Kreye idantite
+import_identity	Enpòte idantite
+hint_unlock	Antre modpas ou pou debloke aparèy sa a.
+hint_unlock_long	Antre modpas ou pou debloke aparèy sa a. Modpas aplikasyon an chifre idantite w sou aparèy sa a, epi yo pa janm voye l bay okenn sèvè.
+hint_create	Chwazi yon modpas ak yon algoritm. Modpas aplikasyon an chifre idantite w sou aparèy sa a, epi yo pa janm voye l bay okenn sèvè.
+hint_import_key	Kole yon kle prive epi chwazi algoritm li (secp256k1, ed25519 oswa ecdsa-p256).
+import_existing_key	Enpòte yon kle ki egziste deja
+create_new_identity	Kreye yon nouvo idantite
+password_hint	Modpas
+private_key_hex	Kle prive (hex)
+show	Montre
+hide	Kache
+unlock_with_biometrics	Debloke ak biyometri
+delete_identity	Efase idantite sou aparèy sa a
+import_keystore_backup	Enpòte sovgad depo kle
+import_backup_body	Kole tout JSON depo kle a (fichye ki sere sou non ghalbol-keystore.json). Sèvi ak menm modpas aplikasyon ou tape sou ekran deblokaj la.
+import	Enpòte
+choose_keystore_backup	Chwazi sovgad depo kle ou
+still_unlocking	Toujou ap debloke…
+unlocking	Ap debloke…
+waiting_for_biometrics	Ap tann biyometri…
+locked_hint	Antre modpas ou pou montre chat yo. Rezo a rete konekte.
+save_backup_first_body	Idantite sa a egziste sèlman sou aparèy sa a jiskaske ou ekspòte yon sovgad chifre. Sere l, epi kenbe fichye a ak modpas aplikasyon an ansanm.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Chèche kontak…
+no_chats_yet	Poko gen chat
+no_chats_body	Eskane yon QR oswa kole yon envitasyon pou kòmanse yon chat 1:1.
+no_matches	Anyen pa koresponn
+try_different_search	Eseye yon lòt rechèch.
+select_a_chat	Chwazi yon chat
+tap_to_open_chat	Tape pou louvri chat la
+you_key	Ou  {key}
+you	Ou
+contact	Kontak
+unknown	Enkoni
+message	Mesaj
+no_messages_yet	Poko gen mesaj
+scan	Eskane
+trust_unknown_text	Ou poko ajoute moun sa a.
+download	Telechaje
+open	Louvri
+save_short	Sere
+file	Fichye
+downloaded	Telechaje
+downloading	Ap telechaje…
+tap_download	Tape Telechaje
+playing	Ap jwe
+voice_note_secs	Nòt vokal  {secs} s
+voice_note_progress	Nòt vokal  {elapsed} / {total}
+release_to_send	{time} · lage pou voye
+unmute	Remete son
+send_a_file	Voye yon fichye
+joining	Ap antre…
+contacts_pane_body	Moun ou chat avè yo. Ajoute ak kle piblik, chanje non, oswa retire. Blokaj la valab sèlman sou aparèy sa a.
+nav_contacts	Kontak — ajoute, chanje non, oswa retire ak kle piblik
+nav_blocked	Kontak ki bloke — moun ou bloke sou aparèy sa a
+contacts_help_no_chat	Louvri yon chat anvan pou chanje non kontak sa a oswa retire l. Tape yon nouvo non nan Non ki parèt, epi Sere pou chanje non an; kite non an vid epi Sere pou retire l.
+contacts_help_open_chat	Chat ki louvri: {key}\nTape yon nouvo non nan Non ki parèt → Sere pou chanje non an.\nEfase non an epi Sere pou retire l.
+
+# ——— Invite ———
+invite_pane_body	Pataje envitasyon ou pou yon envite ka sere kle piblik ou epi rele w. Ou pa bezwen kle pa l anvan.
+show_qr_invitation	Montre envitasyon QR
+copy_invitation_link	Kopye lyen envitasyon
+copy_public_key	Kopye kle piblik
+join_someone	Antre an kontak ak yon moun
+nav_paste_invite	Kole lyen envitasyon oswa URI ghalbol://
+nav_scan_invite	Eskane QR envitasyon an ak kamera
+nav_qr_picture	Antre apati yon foto QR — PNG oswa JPEG
+your_qr_invitation	Envitasyon QR ou
+invite_qr_body	QR la gen envitasyon https://ghalbol.com ou (kle piblik ak non ki parèt). Lòt moun nan tape Antre epi eskane kòd sa a, oswa li kole lyen an.
+copy_link	Kopye lyen
+invitation_link	Lyen envitasyon
+scan_body	Brake kamera a sou yon QR envitasyon Ghal Bol (https://ghalbol.com/connect/… oswa ghalbol://). Apèsi a anba a; eskanaj la kontinye jiskaske yo li yon envitasyon oswa ou tape Retounen.
+scan_again	Eskane ankò
+choose_qr_picture	Chwazi yon foto QR
+pictures	Foto
+
+# ——— Settings ———
+your_identity	Idantite ou
+identity_blurb	QR ak lyen envitasyon yo gen kle piblik idantite ou — pa adrès IP. Apre yon moun ajoute w, aplikasyon an jwenn ou atravè kowòdinasyon, menm rezo Wi‑Fi a, oswa lè ou konekte ak yo.
+identity_detail	Espas non: {namespace}\nIdantite (pataje sa a):\n{key}
+display_name_title	Non ki parèt sou envitasyon yo
+display_name_help	Non opsyonèl envite yo wè lè yo eskane QR ou. Li sere sou aparèy sa a.
+your_name_optional	Non ou (opsyonèl)
+save_display_name	Sere non ki parèt
+backup_title	Sovgad ak kle prive
+nav_show_key	Montre kle prive
+nav_export_backup	Ekspòte sovgad
+nav_change_password	Chanje modpas
+enable_biometric_unlock	Aktive deblokaj biyometrik
+disable_biometric_unlock	Dezaktive deblokaj biyometrik
+secret_help	Ou bezwen modpas aplikasyon an pou wè sekrè a. Kenbe sovgad yo ansanm ak modpas ou.
+nav_language	Lang — lang aplikasyon sa a ap parèt
+nav_delivery	Depo livrezon
+nav_log	Jounal aplikasyon — dyagnostik sesyon an
+nav_about	Disponiblite ak Enfòmasyon
+language_body	Chwazi lang pou aplikasyon sa a. Non natif yo bezwen polis ekriti ki vini ak aplikasyon an.
+current_password	Modpas kounye a
+new_password	Nouvo modpas
+confirm_new_password	Konfime nouvo modpas
+paste_keystore_backup	Kole sovgad JSON depo kle a
+public_key	Kle piblik
+display_name	Non ki parèt
+custom_status	Estati pèsonalize
+status_available	Disponib
+status_busy	Okipe
+status_away	Absan
+status_in_call	Nan yon apèl
+clear	Efase
+biometric_unlock	Deblokaj biyometrik
+biometric_body	Antre modpas aplikasyon an, epi konfime ak anprent dwèt oswa figi ou. Modpas ou rete chifre nan Android Keystore; ou ka toujou debloke ak modpas ou nenpòt ki lè.
+enable	Aktive
+loading_delivery_mailbox	Ap chaje bwat livrezon an…
+extending_ttl	Ap pwolonje TTL…
+changing_password	Ap chanje modpas…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Nouvo mesaj
+notify_voice_message	Mesaj vokal
+notify_file	Fichye
+notify_open_app	Louvri Ghal Bol
+notify_incoming_call	Apèl k ap antre
+notify_calling	{name} ap rele w
+notify_calling_tap_desktop	{name} ap rele w — tape pou reponn nan Ghal Bol
+notify_unlock_to_receive	Antre modpas ou pou resevwa mesaj
+notify_boot_title	Ghal Bol etenn — ou pa ka resevwa mesaj ni apèl
+notify_boot_body	Telefòn ou te rekòmanse, kidonk Ghal Bol te kanpe. Tape la a pou louvri l epi debloke l. Jiskaske ou fè sa, nouvo mesaj ak apèl p ap rive jwenn ou.
+notify_update_title	Ghal Bol te mete ajou — louvri l pou kontinye resevwa mesaj
+notify_update_body	Mizajou a te fèmen Ghal Bol. Tape la a pou louvri l epi debloke l. Jiskaske ou fè sa, nouvo mesaj ak apèl p ap rive jwenn ou.
+biometric_prompt_title	Debloke Ghal Bol
+biometric_prompt_subtitle	Konfime ak biyometri
+biometric_use_password	Sèvi ak modpas
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Pa t ka sèvi ak kamera a.
+err_video	Pa t ka voye oswa montre videyo a.
+err_sound	Pa t ka anrejistre oswa jwe son an.
+err_voice_note	Pa t ka anrejistre, voye oswa jwe mesaj vokal la.
+err_call	Apèl la pa t ka konekte oswa kontinye.
+err_file	Pa t ka voye, resevwa oswa sere fichye a.
+err_picture	Pa t ka li foto a.
+err_invite	Pa t ka li envitasyon sa a.
+err_identity	Pa t ka louvri oswa sere idantite ou.
+err_security	Yon verifikasyon sekirite echwe.
+err_network	Pa t ka jwenn rezo Ghal Bol la.
+err_message	Pa t ka trete mesaj la.
+err_storage	Pa t ka li oswa ekri done sou aparèy sa a.
+err_other	Gen yon bagay ki pa mache.
+
+# ——— Messages ———
+msg_algorithm_line	Algoritm: {name}
+msg_app_password_required	Ou bezwen modpas aplikasyon an.
+msg_app_password_too_long	Modpas aplikasyon an twò long.
+msg_app_namespace_required	Ou bezwen espas non aplikasyon an.
+msg_invalid_app_namespace	Espas non aplikasyon an pa valab.
+msg_too_many_unlock_attempts	Twòp tantativ deblokaj. Eseye ankò talè.
+msg_wrong_password	Modpas la pa bon, oswa done ki sere yo domaje.
+msg_biometric_not_available	Deblokaj biyometrik pa disponib.
+msg_biometric_enabled	Deblokaj biyometrik aktive. Ou ka debloke sou ekran idantite a.
+msg_identity_deleted	Idantite efase sou aparèy sa a
+msg_backup_imported	Sovgad enpòte
+msg_backup_saved_path	Sere {path}. Kenbe fichye sa a ak modpas aplikasyon an. Ansyen sovgad yo toujou sèvi ak modpas yo te genyen lè yo te ekspòte yo.
+msg_backup_saved_downloads	Sere nan Telechajman sou non ghalbol-keystore.json (yon kopi rete nan fichye aplikasyon an tou). Kenbe fichye sa a ak modpas aplikasyon an. Ansyen sovgad yo toujou sèvi ak modpas yo te genyen lè yo te ekspòte yo.
+msg_backup_file_too_large	Fichye sovgad la depase {mb} MB
+msg_backup_paste_too_large	Sovgad ou kole a depase {mb} MB
+msg_paste_keystore_backup	Kole sovgad JSON depo kle a.
+msg_not_a_backup_json	Sa pa sanble yon sovgad JSON depo kle Ghal Bol.
+msg_not_a_backup_file	Fichye sa a pa yon sovgad JSON depo kle.
+msg_reveal_key_warning	Nenpòt moun ki gen kle sa a ak modpas ou ka kontwole idantite sa a.
+msg_password_changed	Modpas la chanje. Ekspòte yon nouvo sovgad. Ansyen sovgad yo toujou sèvi ak ansyen modpas la.
+msg_enter_current_and_new	Antre modpas kounye a ak yon nouvo modpas.
+msg_passwords_do_not_match	Nouvo modpas la ak konfimasyon an pa menm.
+msg_choose_different_password	Chwazi yon lòt modpas.
+msg_still_changing_password	Toujou ap chanje modpas…
+msg_unlock_to_send	Debloke pou voye mesaj.
+msg_unlock_app_to_send	Debloke aplikasyon an pou voye mesaj.
+msg_select_chat_first	Chwazi yon chat anvan
+msg_message_too_long	Mesaj la twò long (maksimòm {kb} KB).
+msg_could_not_load_chat	Pa t ka chaje chat la: {error}
+msg_network_error	Rezo: {error}
+msg_paste_invitation	Kole yon lyen envitasyon.
+msg_join_in_progress	Koneksyon an deja ap fèt.
+msg_could_not_start_join	Pa t ka kòmanse koneksyon an.
+msg_joined	Konekte ak {key}
+msg_contact_added	Kontak ajoute
+msg_added	Ajoute
+msg_removed	Retire
+msg_renamed	Non chanje
+msg_blocked	Bloke
+msg_unblocked	Debloke
+msg_open_chat_first	Louvri yon chat anvan, epi chanje non kontak sa a oswa retire l.
+msg_invitation_link_empty	Lyen envitasyon an vid.
+msg_invitation_copied	Envitasyon kopye
+msg_invitation_copied_join	Envitasyon kopye. Kole l sou lòt aparèy la nan Antre.
+msg_public_key_copied	Kle piblik kopye
+msg_point_camera	Brake kamera a sou yon QR envitasyon…
+msg_scan_stopped	Eskanaj kanpe
+msg_no_picture_chosen	Ou pa chwazi okenn foto
+msg_no_picture_was_chosen	Ou pa chwazi okenn foto.
+msg_no_file_chosen	Ou pa chwazi okenn fichye.
+msg_no_qr_in_picture	Pa gen kòd QR nan foto sa a
+msg_qr_scan_not_available	Eskanaj QR ak kamera pa disponib sou aparèy sa a
+msg_qr_picture_not_available	Li QR nan foto pa disponib sou aparèy sa a
+msg_picture_too_large	Foto a twò gwo pou eskane.
+msg_picture_resolution_too_high	Rezolisyon foto a twò wo pou eskane.
+msg_empty_picture	Foto a vid.
+msg_file_path_not_allowed	Chemen fichye sa a pa pèmèt.
+msg_chosen_file_too_large	Fichye ou chwazi a depase {mb} MB
+msg_file_queued	Fichye an fil datant
+msg_downloading	Ap telechaje
+msg_resent	Voye ankò
+msg_opened	Louvri
+msg_playing	Ap jwe
+msg_stopped	Kanpe
+msg_saved_to	Sere nan {path}
+msg_saved_to_downloads_as	Sere nan Telechajman sou non {name}
+msg_could_not_save_attachment	Pa t ka sere fichye tache a: {error}
+msg_attachment_missing	Fichye tache a manke
+msg_attachment_too_large_to_save	Fichye tache a twò gwo pou sere
+msg_attachment_too_large	Fichye tache a twò gwo.
+msg_attachment_empty	Fichye tache a vid.
+msg_attachment_offer_expired	Fichye tache a pa disponib ankò (li ekspire).
+msg_attachment_offer_not_found	Yo pa jwenn fichye tache a.
+msg_attachment_fetch_in_progress	Fichye tache a deja ap telechaje.
+msg_file_not_on_device	Fichye sa a poko sou aparèy sa a.
+msg_no_failed_to_resend	Pa gen mesaj ki echwe pou voye ankò.
+msg_recording_too_short	Anrejistreman an twò kout
+msg_recording_discarded	Anrejistreman an jete
+msg_recording_empty	Anrejistreman an vid.
+msg_voice_note_sent	Nòt vokal voye
+msg_microphone_on	Mikwo limen
+msg_microphone_off	Mikwo etenn
+msg_microphone_unavailable	Mikwo pa disponib
+msg_no_microphone	Pa gen mikwo.
+msg_no_speaker	Pa gen opalè.
+msg_no_output_device	Pa gen aparèy son pa defo.
+msg_no_camera	Pa gen kamera.
+msg_camera_still_stopping	Kamera a toujou ap kanpe — eseye ankò
+msg_camera_flip_android_only	Ou ka vire kamera a sèlman sou Android pandan yon apèl videyo
+msg_no_video_camera_to_flip	Pa gen kamera videyo aktif pou vire
+msg_no_active_call	Pa gen apèl aktif
+msg_no_active_call_lower	Pa gen apèl aktif.
+msg_no_incoming_call	Pa gen apèl k ap antre
+msg_no_call_to_accept	Pa gen apèl pou aksepte.
+msg_no_outgoing_call	Pa gen apèl k ap soti.
+msg_call_already_active	Ou deja nan yon apèl ak kontak sa a.
+msg_too_many_calls	Gen twòp apèl aktif.
+msg_peer_busy	Lòt moun nan okipe.
+msg_no_connect_session	Poko gen koneksyon ak moun sa a.
+msg_no_connect_session_wait	Poko gen koneksyon ak moun sa a — tann jiskaske li konekte.
+msg_message_empty	Mesaj la vid.
+msg_message_body_empty	Kontni mesaj la vid.
+msg_public_key_invalid	Kle piblik la pa valab.
+msg_invalid_peer	Kontak la pa valab.
+msg_invalid_recipient	Destinatè a pa valab.
+msg_peer_is_self	Ou pa ka sèvi ak pwòp idantite ou kòm kontak.
+msg_not_an_invite	Sa a pa yon envitasyon Ghal Bol.
+msg_invite_too_long	Lyen envitasyon an twò long.
+msg_not_unlocked	Aplikasyon an pa debloke.
+msg_identity_not_unlocked	Idantite a pa debloke.
+msg_delivery_stopped	Livrezon an kanpe.
+msg_p2p_not_running	Koneksyon dirèk la pa aktif.
+msg_not_available	Pa disponib.
+msg_status_cleared	Estati efase
+msg_status_saved	Estati sere: {status}
+msg_display_name_cleared	Non ki parèt efase
+msg_display_name_saved	Non ki parèt sere — nouvo envitasyon yo ap gen li
+msg_ttl_extended	TTL pwolonje
+msg_no_log_lines	Poko gen liy nan jounal la.
+msg_delivery_mailbox	Bwat livrezon
+msg_delivery_connected	Konekte: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kota: {used} / {total} ({percent}%)
+msg_delivery_stored	Mesaj ki sere: {count}
+msg_alternate_path	N ap sèvi ak yon lòt chemen pou rive nan Ghal Bol.
+msg_no_network	Pa gen rezo — mesaj yo rete an fil datant jiskaske aparèy la sou entènèt.
+msg_network_blocked_locally	Rezo sa a sanble bloke lokalman (koneksyon Wi‑Fi oswa DNS). Mesaj yo rete an fil datant.
+msg_hosts_blocked	Sèvè Ghal Bol yo sanble bloke sou rezo sa a. N ap eseye yon lòt chemen si Tor disponib.
+msg_delivery_offline	Livrezon pa konekte — mesaj la an fil datant; lòt moun nan ap resevwa l lè bwat la disponib.
+msg_delivery_offline_error	Livrezon pa konekte — mesaj la an fil datant. {error}
+msg_queued_until_online	An fil datant jiskaske ou sou entènèt
+msg_banner_incoming	Apèl k ap antre · {name}
+msg_banner_calling	N ap rele {name}…
+msg_banner_connecting	N ap konekte · {name}
+msg_banner_voice	Apèl vwa · {name} · Chifre de bout an bout
+msg_banner_video	Apèl videyo · {name} · Chifre de bout an bout
+msg_calling	N ap rele…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Mesaj vokal {time}
+msg_preview_available	Disponib
+msg_preview_busy	Okipe
+msg_preview_away	Absan
+msg_preview_in_call	Nan yon apèl
+msg_call_voice	Apèl vwa
+msg_call_video	Apèl videyo
+msg_call_missed_voice	Apèl vwa rate
+msg_call_missed_video	Apèl videyo rate
+msg_call_cancelled	{kind} · anile
+msg_call_duration	{kind} · {time}

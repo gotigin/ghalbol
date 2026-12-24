@@ -1,0 +1,385 @@
+# Swahili — Kiswahili (sw). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Fungua
+new_chat	Gumzo jipya
+my_invitation	Mwaliko wangu
+join	Jiunge
+contacts	Anwani
+blocked_short	Waliozuiwa
+delivery_short	Uwasilishaji
+app_log	Kumbukumbu za programu
+private_key	Ufunguo binafsi
+backup_short	Nakala rudufu
+password_short	Nenosiri
+about_short	Kuhusu
+language	Lugha
+lock	Funga
+log_out	Ondoka
+older_messages	Ujumbe wa zamani
+voice_call	Simu ya sauti
+video_call	Simu ya video
+accept	Pokea
+mute	Zima sauti
+end_call	Kata simu
+block	Zuia
+voice_note	Ujumbe wa sauti
+choose_file_short	Chagua faili
+send	Tuma
+scan_qr	Changanua QR
+qr_picture	Picha ya QR
+chats	Gumzo
+invite	Alika
+settings	Mipangilio
+
+# ——— Sheets ———
+remove	Ondoa
+share	Shiriki mwaliko
+paste	Bandika kiungo cha mwaliko
+paste_body	Bandika kiungo cha ghalbol:// au https://ghalbol.com/connect/.
+add	Ongeza anwani kwa ufunguo wa umma
+add_body	Mgeni huhifadhi ufunguo wa umma wa mwenyeji. Mwenyeji hahitaji wako kwanza.
+none	Bado hakuna anwani
+blocked	Anwani zilizozuiwa
+blocked_empty	Hakuna anwani zilizozuiwa. Bandika ufunguo wa umma hapa chini ili kumzuia mtu aliye tayari kwenye orodha yako.
+blocked_help	Bandika ufunguo wa umma hapa chini kisha gusa Zuia/ondoa kizuizi ili kuondoa kizuizi.
+tap_to_resend	Gusa ili kutuma tena
+decline	Kataa
+flip_camera	Geuza kamera
+camera_on	Washa kamera
+camera_off	Zima kamera
+delivery	Hifadhi ya uwasilishaji
+log	Kumbukumbu za programu
+key	Ufunguo binafsi
+key_body	Weka nenosiri la programu hapa chini, kisha onyesha ufunguo. Fanya hivi mahali pa faragha tu.
+backup	Hamisha nakala rudufu
+backup_body	Huhifadhi hifadhi ya funguo iliyosimbwa. Bado utahitaji nenosiri la programu ili kuifungua kwenye kifaa kingine.
+password	Badilisha nenosiri
+password_body	Andika nenosiri la sasa la programu, kisha nenosiri jipya mara mbili. Nakala rudufu za zamani bado zinatumia nenosiri la zamani, kwa hivyo hamisha nakala mpya baada ya hapa.
+about	Kuhusu Ghal Bol
+about_body	Programu ya ujumbe iliyosimbwa kwa njia fiche mwanzo hadi mwisho. Kila kifaa huhifadhi historia yake ya mazungumzo.
+no_status	Hakuna hali iliyowekwa
+save_backup	Hifadhi nakala rudufu yako
+save_backup_body	Hifadhi nakala rudufu iliyosimbwa kabla ya kutumia gumzo. Utambulisho huu hauwezi kurejeshwa bila nakala hiyo na nenosiri la programu.
+back	Rudi
+join_go	Jiunge
+add_go	Ongeza anwani
+add_short	Ongeza
+toggle	Zuia/ondoa kizuizi
+refresh	Onyesha upya
+show_key	Onyesha ufunguo
+save	Hifadhi nakala
+change	Badilisha nenosiri
+save_status	Hifadhi hali
+speaker	Spika
+speaker_off	Zima spika
+must_save	Hifadhi nakala rudufu kabla ya kuendelea.
+enter_password	Kwanza weka nenosiri la programu la nakala hii.
+choose_file	Chagua faili ya nakala rudufu ya hifadhi ya funguo.
+press_back_again_exit	Bonyeza Rudi tena ili kutoka
+added	Anwani imeongezwa
+saved_prefix	Imehifadhiwa
+
+# ——— Identity screen ———
+create_identity	Unda utambulisho
+import_identity	Leta utambulisho
+hint_unlock	Weka nenosiri lako ili kufungua kifaa hiki.
+hint_unlock_long	Weka nenosiri lako ili kufungua kifaa hiki. Nenosiri la programu husimba utambulisho wako kwenye kifaa hiki na halitumwi kamwe kwa seva.
+hint_create	Chagua nenosiri na algoriti. Nenosiri la programu husimba utambulisho wako kwenye kifaa hiki na halitumwi kamwe kwa seva.
+hint_import_key	Bandika ufunguo binafsi na uchague algoriti yake (secp256k1, ed25519 au ecdsa-p256).
+import_existing_key	Leta ufunguo uliopo
+create_new_identity	Unda utambulisho mpya
+password_hint	Nenosiri
+private_key_hex	Ufunguo binafsi (hex)
+show	Onyesha
+hide	Ficha
+unlock_with_biometrics	Fungua kwa bayometriki
+delete_identity	Futa utambulisho kwenye kifaa hiki
+import_keystore_backup	Leta nakala rudufu ya hifadhi ya funguo
+import_backup_body	Bandika JSON kamili ya hifadhi ya funguo (faili iliyohifadhiwa kama ghalbol-keystore.json). Tumia nenosiri lile lile la programu unaloweka kwenye skrini ya kufungua.
+import	Leta
+choose_keystore_backup	Chagua nakala rudufu ya hifadhi ya funguo
+still_unlocking	Bado inafungua…
+unlocking	Inafungua…
+waiting_for_biometrics	Inasubiri bayometriki…
+locked_hint	Weka nenosiri lako ili kuonyesha gumzo. Mtandao unabaki umeunganishwa.
+save_backup_first_body	Utambulisho huu upo kwenye kifaa hiki tu hadi uhamishe nakala rudufu iliyosimbwa. Ihifadhi, kisha weka faili hiyo pamoja na nenosiri la programu.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Tafuta anwani…
+no_chats_yet	Bado hakuna gumzo
+no_chats_body	Changanua QR au bandika mwaliko ili kuanza gumzo la 1:1.
+no_matches	Hakuna kinacholingana
+try_different_search	Jaribu utafutaji mwingine.
+select_a_chat	Chagua gumzo
+tap_to_open_chat	Gusa ili kufungua gumzo
+you_key	Wewe  {key}
+you	Wewe
+contact	Anwani
+unknown	Haijulikani
+message	Ujumbe
+no_messages_yet	Bado hakuna ujumbe
+scan	Changanua
+trust_unknown_text	Bado hujamwongeza mtu huyu.
+download	Pakua
+open	Fungua
+save_short	Hifadhi
+file	Faili
+downloaded	Imepakuliwa
+downloading	Inapakua…
+tap_download	Gusa Pakua
+playing	Inacheza
+voice_note_secs	Ujumbe wa sauti  sek {secs}
+voice_note_progress	Ujumbe wa sauti  {elapsed} / {total}
+release_to_send	{time} · achilia ili kutuma
+unmute	Washa sauti
+send_a_file	Tuma faili
+joining	Inajiunga…
+contacts_pane_body	Watu unaozungumza nao. Ongeza kwa ufunguo wa umma, badilisha jina au ondoa. Kuzuia kunahusu kifaa hiki tu.
+nav_contacts	Anwani — ongeza, badilisha jina au ondoa kwa ufunguo wa umma
+nav_blocked	Anwani zilizozuiwa — watu uliowazuia kwenye kifaa hiki
+contacts_help_no_chat	Fungua gumzo kwanza ili kubadilisha jina au kuondoa anwani hiyo. Andika jina jipya kwenye Jina la kuonyesha, kisha Hifadhi ili kubadilisha jina; acha jina tupu na Hifadhi ili kuondoa.
+contacts_help_open_chat	Gumzo lililo wazi: {key}\nAndika jina jipya kwenye Jina la kuonyesha → Hifadhi ili kubadilisha jina.\nFuta jina na Hifadhi ili kuondoa.
+
+# ——— Invite ———
+invite_pane_body	Shiriki mwaliko wako ili mgeni ahifadhi ufunguo wako wa umma na akupigie. Huhitaji wake kwanza.
+show_qr_invitation	Onyesha mwaliko wa QR
+copy_invitation_link	Nakili kiungo cha mwaliko
+copy_public_key	Nakili ufunguo wa umma
+join_someone	Jiunge na mtu
+nav_paste_invite	Bandika kiungo cha mwaliko au URI ya ghalbol://
+nav_scan_invite	Changanua QR ya mwaliko kwa kamera
+nav_qr_picture	Jiunge kutoka picha ya QR — PNG au JPEG
+your_qr_invitation	Mwaliko wako wa QR
+invite_qr_body	QR ina mwaliko wako wa https://ghalbol.com (ufunguo wa umma na jina la kuonyesha). Mtu mwingine hugusa Jiunge na kuchanganua msimbo huu, au hubandika kiungo.
+copy_link	Nakili kiungo
+invitation_link	Kiungo cha mwaliko
+scan_body	Elekeza kamera kwenye QR ya mwaliko wa Ghal Bol (https://ghalbol.com/connect/… au ghalbol://). Onyesho la moja kwa moja liko hapa chini; uchanganuzi unaendelea hadi mwaliko usomwe au urudi nyuma.
+scan_again	Changanua tena
+choose_qr_picture	Chagua picha ya QR
+pictures	Picha
+
+# ——— Settings ———
+your_identity	Utambulisho wako
+identity_blurb	QR na viungo vya mwaliko vina ufunguo wa umma wa utambulisho wako — si anwani za IP. Mtu akishakuongeza, programu inakupata kupitia uratibu, Wi‑Fi ileile, au unapomuunganisha.
+identity_detail	Nafasi ya majina: {namespace}\nUtambulisho (shiriki huu):\n{key}
+display_name_title	Jina la kuonyesha kwenye mialiko
+display_name_help	Jina la hiari ambalo wageni huona wanapochanganua QR yako. Linahifadhiwa kwenye kifaa hiki.
+your_name_optional	Jina lako (hiari)
+save_display_name	Hifadhi jina la kuonyesha
+backup_title	Nakala rudufu na ufunguo binafsi
+nav_show_key	Onyesha ufunguo binafsi
+nav_export_backup	Hamisha nakala rudufu
+nav_change_password	Badilisha nenosiri
+enable_biometric_unlock	Washa kufungua kwa bayometriki
+disable_biometric_unlock	Zima kufungua kwa bayometriki
+secret_help	Nenosiri la programu linahitajika ili kuona siri. Weka nakala rudufu pamoja na nenosiri lako.
+nav_language	Lugha — lugha ya kuonyesha ya programu hii
+nav_delivery	Hifadhi ya uwasilishaji
+nav_log	Kumbukumbu za programu — uchunguzi wa kipindi
+nav_about	Upatikanaji na Kuhusu
+language_body	Chagua lugha ya programu hii. Majina asilia yanahitaji fonti za maandishi zilizojumuishwa.
+current_password	Nenosiri la sasa
+new_password	Nenosiri jipya
+confirm_new_password	Thibitisha nenosiri jipya
+paste_keystore_backup	Bandika nakala rudufu ya JSON ya hifadhi ya funguo
+public_key	Ufunguo wa umma
+display_name	Jina la kuonyesha
+custom_status	Hali maalum
+status_available	Nipo
+status_busy	Nina shughuli
+status_away	Sipo
+status_in_call	Nipo kwenye simu
+clear	Futa
+biometric_unlock	Kufungua kwa bayometriki
+biometric_body	Weka nenosiri la programu, kisha thibitisha kwa alama ya kidole au uso. Nenosiri lako linabaki limesimbwa kwenye Android Keystore; bado unaweza kufungua kwa nenosiri lako wakati wowote.
+enable	Washa
+loading_delivery_mailbox	Inapakia sanduku la uwasilishaji…
+extending_ttl	Inaongeza TTL…
+changing_password	Inabadilisha nenosiri…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Ujumbe mpya
+notify_voice_message	Ujumbe wa sauti
+notify_file	Faili
+notify_open_app	Fungua Ghal Bol
+notify_incoming_call	Simu inayoingia
+notify_calling	{name} anapiga simu
+notify_calling_tap_desktop	{name} anapiga simu — gusa ili kujibu kwenye Ghal Bol
+notify_unlock_to_receive	Weka nenosiri lako ili kupokea ujumbe
+notify_boot_title	Ghal Bol imezimwa — huwezi kupokea ujumbe wala simu
+notify_boot_body	Simu yako iliwashwa upya, kwa hivyo Ghal Bol ilisimama. Gusa hapa ili kuifungua. Hadi ufanye hivyo, ujumbe na simu mpya hazitakufikia.
+notify_update_title	Ghal Bol imesasishwa — ifungue ili uendelee kupokea ujumbe
+notify_update_body	Sasisho lilifunga Ghal Bol. Gusa hapa ili kuifungua. Hadi ufanye hivyo, ujumbe na simu mpya hazitakufikia.
+biometric_prompt_title	Fungua Ghal Bol
+biometric_prompt_subtitle	Thibitisha kwa bayometriki
+biometric_use_password	Tumia nenosiri
+
+# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Kamera haikuweza kutumika.
+err_video	Video haikuweza kutumwa au kuonyeshwa.
+err_sound	Sauti haikuweza kurekodiwa au kuchezwa.
+err_voice_note	Ujumbe wa sauti haukuweza kurekodiwa, kutumwa au kuchezwa.
+err_call	Simu haikuweza kuunganishwa au kuendelea.
+err_file	Faili haikuweza kutumwa, kupokelewa au kuhifadhiwa.
+err_picture	Picha haikuweza kusomwa.
+err_invite	Mwaliko huu haukuweza kusomwa.
+err_identity	Utambulisho wako haukuweza kufunguliwa au kuhifadhiwa.
+err_security	Ukaguzi wa usalama umeshindwa.
+err_network	Imeshindwa kufikia mtandao wa Ghal Bol.
+err_message	Ujumbe haukuweza kuchakatwa.
+err_storage	Imeshindwa kusoma au kuandika data kwenye kifaa hiki.
+err_other	Hitilafu fulani imetokea.
+
+# ——— Messages: each text is the exact English the app or engine writes; {name} is a value ———
+msg_algorithm_line	Algoriti: {name}
+msg_app_password_required	Nenosiri la programu linahitajika.
+msg_app_password_too_long	Nenosiri la programu ni refu mno.
+msg_app_namespace_required	Nafasi ya majina ya programu inahitajika.
+msg_invalid_app_namespace	Nafasi ya majina ya programu si sahihi.
+msg_too_many_unlock_attempts	Majaribio mengi mno ya kufungua. Jaribu tena baada ya muda mfupi.
+msg_wrong_password	Nenosiri si sahihi, au data iliyohifadhiwa imeharibika.
+msg_biometric_not_available	Kufungua kwa bayometriki hakupatikani.
+msg_biometric_enabled	Kufungua kwa bayometriki kumewashwa. Unaweza kufungua kutoka skrini ya utambulisho.
+msg_identity_deleted	Utambulisho umefutwa kwenye kifaa hiki
+msg_backup_imported	Nakala rudufu imeletwa
+msg_backup_saved_path	Imehifadhiwa {path}. Weka faili hii na nenosiri la programu. Nakala rudufu za zamani bado zinatumia nenosiri zilizohamishwa nalo.
+msg_backup_saved_downloads	Imehifadhiwa kwenye Vipakuliwa kama ghalbol-keystore.json (pia imewekwa kwenye faili za programu). Weka faili hii na nenosiri la programu. Nakala rudufu za zamani bado zinatumia nenosiri zilizohamishwa nalo.
+msg_backup_file_too_large	Faili ya nakala rudufu ni kubwa kuliko MB {mb}
+msg_backup_paste_too_large	Nakala rudufu iliyobandikwa ni kubwa kuliko MB {mb}
+msg_paste_keystore_backup	Bandika nakala rudufu ya JSON ya hifadhi ya funguo.
+msg_not_a_backup_json	Hii haionekani kuwa nakala rudufu ya JSON ya hifadhi ya funguo ya Ghal Bol.
+msg_not_a_backup_file	Faili hiyo si nakala rudufu ya JSON ya hifadhi ya funguo.
+msg_reveal_key_warning	Yeyote mwenye ufunguo huu na nenosiri lako anaweza kudhibiti utambulisho huu.
+msg_password_changed	Nenosiri limebadilishwa. Hamisha nakala rudufu mpya. Nakala za zamani bado zinatumia nenosiri la zamani.
+msg_enter_current_and_new	Weka nenosiri la sasa na nenosiri jipya.
+msg_passwords_do_not_match	Nenosiri jipya na uthibitisho havilingani.
+msg_choose_different_password	Chagua nenosiri tofauti.
+msg_still_changing_password	Bado inabadilisha nenosiri…
+msg_unlock_to_send	Fungua ili kutuma ujumbe.
+msg_unlock_app_to_send	Fungua programu ili kutuma ujumbe.
+msg_select_chat_first	Chagua gumzo kwanza
+msg_message_too_long	Ujumbe ni mrefu mno (upeo KB {kb}).
+msg_could_not_load_chat	Imeshindwa kupakia gumzo: {error}
+msg_network_error	Mtandao: {error}
+msg_paste_invitation	Bandika kiungo cha mwaliko.
+msg_join_in_progress	Kujiunga tayari kunaendelea.
+msg_could_not_start_join	Imeshindwa kuanza kujiunga.
+msg_joined	Umejiunga na {key}
+msg_contact_added	Anwani imeongezwa
+msg_added	Imeongezwa
+msg_removed	Imeondolewa
+msg_renamed	Jina limebadilishwa
+msg_blocked	Imezuiwa
+msg_unblocked	Kizuizi kimeondolewa
+msg_open_chat_first	Fungua gumzo kwanza, kisha badilisha jina au ondoa anwani hiyo.
+msg_invitation_link_empty	Kiungo cha mwaliko ni tupu.
+msg_invitation_copied	Mwaliko umenakiliwa
+msg_invitation_copied_join	Mwaliko umenakiliwa. Ubandike kwenye kifaa kingine chini ya Jiunge.
+msg_public_key_copied	Ufunguo wa umma umenakiliwa
+msg_point_camera	Elekeza kamera kwenye QR ya mwaliko…
+msg_scan_stopped	Uchanganuzi umesimamishwa
+msg_no_picture_chosen	Hakuna picha iliyochaguliwa
+msg_no_picture_was_chosen	Hakuna picha iliyochaguliwa.
+msg_no_file_chosen	Hakuna faili iliyochaguliwa.
+msg_no_qr_in_picture	Hakuna msimbo wa QR kwenye picha hiyo
+msg_qr_scan_not_available	Kuchanganua QR kwa kamera hakupatikani kwenye kifaa hiki
+msg_qr_picture_not_available	Kusoma QR kutoka picha hakupatikani kwenye kifaa hiki
+msg_picture_too_large	Picha ni kubwa mno kuchanganuliwa.
+msg_picture_resolution_too_high	Ubora wa picha ni wa juu mno kuchanganuliwa.
+msg_empty_picture	Picha ni tupu.
+msg_file_path_not_allowed	Njia hiyo ya faili hairuhusiwi.
+msg_chosen_file_too_large	Faili uliyochagua ni kubwa kuliko MB {mb}
+msg_file_queued	Faili iko foleni
+msg_downloading	Inapakua
+msg_resent	Imetumwa tena
+msg_opened	Imefunguliwa
+msg_playing	Inacheza
+msg_stopped	Imesimamishwa
+msg_saved_to	Imehifadhiwa kwenye {path}
+msg_saved_to_downloads_as	Imehifadhiwa kwenye Vipakuliwa kama {name}
+msg_could_not_save_attachment	Imeshindwa kuhifadhi kiambatisho: {error}
+msg_attachment_missing	Faili ya kiambatisho haipo
+msg_attachment_too_large_to_save	Faili ya kiambatisho ni kubwa mno kuhifadhiwa
+msg_attachment_too_large	Faili ya kiambatisho ni kubwa mno.
+msg_attachment_empty	Kiambatisho ni tupu.
+msg_attachment_offer_expired	Muda wa kupakua kiambatisho umekwisha.
+msg_attachment_offer_not_found	Kiambatisho hakikupatikana.
+msg_attachment_fetch_in_progress	Kiambatisho tayari kinapakuliwa.
+msg_file_not_on_device	Faili hiyo bado haipo kwenye kifaa hiki.
+msg_no_failed_to_resend	Hakuna ujumbe ulioshindwa wa kutuma tena.
+msg_recording_too_short	Rekodi ni fupi mno
+msg_recording_discarded	Rekodi imetupwa
+msg_recording_empty	Rekodi ni tupu.
+msg_voice_note_sent	Ujumbe wa sauti umetumwa
+msg_microphone_on	Maikrofoni imewashwa
+msg_microphone_off	Maikrofoni imezimwa
+msg_microphone_unavailable	Maikrofoni haipatikani
+msg_no_microphone	Hakuna maikrofoni.
+msg_no_speaker	Hakuna spika.
+msg_no_output_device	Hakuna kifaa cha kutoa sauti.
+msg_no_camera	Hakuna kamera.
+msg_camera_still_stopping	Kamera bado inasimama — jaribu tena
+msg_camera_flip_android_only	Kugeuza kamera kunapatikana kwenye Android tu wakati wa simu ya video
+msg_no_video_camera_to_flip	Hakuna kamera ya video inayotumika ya kugeuza
+msg_no_active_call	Hakuna simu inayoendelea
+msg_no_active_call_lower	Hakuna simu inayoendelea.
+msg_no_incoming_call	Hakuna simu inayoingia
+msg_no_call_to_accept	Hakuna simu ya kupokea.
+msg_no_outgoing_call	Hakuna simu inayotoka.
+msg_call_already_active	Tayari kuna simu inayoendelea na anwani hii.
+msg_too_many_calls	Kuna simu nyingi mno zinazoendelea.
+msg_peer_busy	Mtu mwingine ana shughuli.
+msg_no_connect_session	Bado hakuna muunganisho na mtu huyu.
+msg_no_connect_session_wait	Bado hakuna muunganisho na mtu huyu — subiri hadi muunganishwe.
+msg_message_empty	Ujumbe ni tupu.
+msg_message_body_empty	Maandishi ya ujumbe ni tupu.
+msg_public_key_invalid	Ufunguo wa umma si sahihi.
+msg_invalid_peer	Mtu huyu si sahihi.
+msg_invalid_recipient	Mpokeaji si sahihi.
+msg_peer_is_self	Huwezi kujiongeza wewe mwenyewe.
+msg_not_an_invite	Huu si mwaliko wa Ghal Bol.
+msg_invite_too_long	Kiungo cha mwaliko ni kirefu mno.
+msg_not_unlocked	Programu haijafunguliwa.
+msg_identity_not_unlocked	Utambulisho haujafunguliwa.
+msg_delivery_stopped	Uwasilishaji umesimama.
+msg_p2p_not_running	Muunganisho wa moja kwa moja haufanyi kazi.
+msg_not_available	Haipatikani.
+msg_status_cleared	Hali imefutwa
+msg_status_saved	Hali imehifadhiwa: {status}
+msg_display_name_cleared	Jina la kuonyesha limefutwa
+msg_display_name_saved	Jina la kuonyesha limehifadhiwa — mialiko mipya italijumuisha
+msg_ttl_extended	TTL imeongezwa
+msg_no_log_lines	Bado hakuna kumbukumbu.
+msg_delivery_mailbox	Sanduku la uwasilishaji
+msg_delivery_connected	Imeunganishwa: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kiwango: {used} / {total} ({percent}%)
+msg_delivery_stored	Ujumbe uliohifadhiwa: {count}
+msg_alternate_path	Inatumia njia mbadala kufikia Ghal Bol.
+msg_no_network	Hakuna mtandao — ujumbe unabaki foleni hadi kifaa kiwe mtandaoni.
+msg_network_blocked_locally	Mtandao huu unaonekana kuzuiwa hapa (kuingia kwenye Wi‑Fi au DNS). Ujumbe unabaki foleni.
+msg_hosts_blocked	Seva za Ghal Bol zinaonekana kuzuiwa kwenye mtandao huu. Inajaribu njia mbadala ikiwa Tor inapatikana.
+msg_delivery_offline	Uwasilishaji haupo mtandaoni — ujumbe uko foleni; mtu mwingine ataupata sanduku likipatikana.
+msg_delivery_offline_error	Uwasilishaji haupo mtandaoni — ujumbe uko foleni. {error}
+msg_queued_until_online	Uko foleni hadi mtandao urudi
+msg_banner_incoming	Simu inayoingia · {name}
+msg_banner_calling	Inampigia {name}…
+msg_banner_connecting	Inaunganisha · {name}
+msg_banner_voice	Simu ya sauti · {name} · Imesimbwa mwanzo hadi mwisho
+msg_banner_video	Simu ya video · {name} · Imesimbwa mwanzo hadi mwisho
+msg_calling	Inapiga…
+
+# ——— Chat lines the engine writes (previews, call history, availability) ———
+msg_preview_voice	Ujumbe wa sauti {time}
+msg_preview_available	Yupo
+msg_preview_busy	Ana shughuli
+msg_preview_away	Hayupo
+msg_preview_in_call	Yuko kwenye simu
+msg_call_voice	Simu ya sauti
+msg_call_video	Simu ya video
+msg_call_missed_voice	Simu ya sauti ambayo haikupokelewa
+msg_call_missed_video	Simu ya video ambayo haikupokelewa
+msg_call_cancelled	{kind} · imeghairiwa
+msg_call_duration	{kind} · {time}

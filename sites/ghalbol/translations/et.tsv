@@ -1,0 +1,128 @@
+# et. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Menüü
+close	Sulge
+nav_site	Sait
+nav_messenger	Sõnumitooja
+nav_linux	Linux
+privacy	Privaatsus
+nav_play	Play Store
+login	Logi sisse
+play	Play
+home	Avaleht
+account	Konto
+logout	Logi välja
+terms	Tingimused
+support	Tugi
+data_deletion	Andmete kustutamine
+cancellation	Tühistamine
+about	Meist
+back_home	Tagasi avalehele
+anonymous	Anonüümne
+home_title	Ghal Bol — krüpteeritud sõnumitooja
+hero_title	Krüpteeritud vestlus, mis on teie oma.
+hero_lede	1:1 tekst ning hääl-/videokõned — ilma telefoninumbrita, võtmed ja transkriptsioonid teie seadmes.
+cta_see	Vaata sõnumitoojat
+cta_play	Hangi see Play kaudu
+hero_alt	Ghal Bol: reaalajas, privaatne, sõnumid ja kõned seadmelt seadmele
+product_eyebrow	Toode
+product_title	Ghal Bol sõnumitooja
+product_lead	Toode, mis ilmub brändi Ghal Bol all — seadmelt seadmele krüpteeritud tekst, kohaletoimetuse ja lugemise kinnitused ning omakeelsed hääl- ja videokõned võrgus olevate poolte vahel. Rakenduse avalik nimi on Ghal Bol (com.ghalbol).
+feat_e2e_title	Otsast otsani vestlus
+feat_e2e_body	Sõnumid pitseeritakse teie seadmes. Kohaletoimetuse postkast hoiab ainult läbipaistmatut šifrit, kuni saaja kinnitab.
+feat_call_title	Hääl- ja videokõned
+feat_call_body	Kõned ühenduvad võimalusel seadmelt seadmele LAN kaudu, muidu kerge koordineerimissilla kaudu, mis meediat kunagi ei dekrüpteeri.
+feat_id_title	Seadmele kuuluv identiteet
+feat_id_body	Iga paigaldus loob kohaliku krüptograafilise identiteedi. Kutsu QR või lingiga — ilma telefoninumbri ja sotsiaalse sisselogimiseta.
+cta_google_play	Google Play
+cta_linux_dl	Linuxi allalaadimine
+invite_eyebrow	Ghal Bol · Kutsed
+invite_band_title	Skanni üks kord. Ühendu, kui oled võrgus.
+invite_lead	Külaline skannib võõrustaja QR-i (või avab kutselingi). Külaline salvestab võõrustaja avaliku võtme ja helistab. Mõlemapoolset QR-i pole kunagi vaja.
+invite_step1	Jaga linki https://ghalbol.com/connect/… või QR-i Ghal Boli Kutsest.
+invite_step2	Nad avavad selle Ghal Bolis (või paigaldavad esmalt Play / Linux kaudu).
+invite_step3	Kui mõlemad on kättesaadavad, ühenduvad vestlus ja kõned — kõnede jaoks kulgevad LAN ja WAN teed paralleelselt.
+plat_eyebrow	Ghal Bol · Platvormid
+plat_title	Täna Android ja Linux
+plat_lead	Windowsi paketid ehitatakse samast tööruumist. Avalik allalaadimine sellel saidil on Linuxi töölauapakett; Android ilmub Google Plays kui com.ghalbol.
+plat_android	Android
+plat_android_body	Paigalda Ghal Bol Play kaudu. Kinnitatud App Links avavad kutsed võimalusel otse rakendusse.
+cta_open_play	Ava Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Paki lahti väljalaskearhiiv, siis ./install.sh (kasutaja kohta) või ./run.sh, et proovida kohapeal.
+names_eyebrow	Nimed
+names_title	Kaubamärk, ettevõte, bränd
+names_body	Gotigin on kaubamärk (Kus tehnoloogia kohtub avastusega). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED on ettevõte. Ghal Bol on bränd suhtlustoodetele; see sait on ghalbol.com. Sõnumitooja on see, mis täna ilmub. Paketinimed ja domeen jäävad ghalbol — üks sõna. Eraldi camel-case brändi ei ole.
+linux_eyebrow	Töölaud
+linux_title	Ghal Bol Linuxile
+linux_lead	x86_64 tootmispakett. Paki arhiiv lahti ja käivita ./install.sh (kasutaja kohta, kausta ~/.local) või ./run.sh, et proovida kohapeal.
+linux_download	Laadi alla Linuxi pakett
+invite_kicker	Kutse
+invite_h1	Liitu Ghal Boliga
+invite_embedded_title	Avatud teises rakenduses (nt WhatsApp)
+invite_embedded_body	See sisseehitatud brauser ei saa Ghal Boli avada. Puuduta menüüd ja ava see leht Chrome’is või kopeeri rakenduse link ja kleebi see kohta Ghal Bol → Liitu.
+invite_hint	Puuduta allpool Ava Ghal Bolis. Kui midagi ei juhtu, kopeeri rakenduse link ja kleebi see Ghal Boli (Liitu).
+invite_open	Ava Ghal Bolis
+copy_web	Kopeeri veebilink
+copy_app	Kopeeri rakenduse link
+invite_install	Paigalda rakendus
+invite_bad	Kasuta linki nagu https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} on kopeeritud
+copy_prompt	Kopeeri see {label}
+label_web	Veebilink
+label_app	Rakenduse link
+acct_page_title	Konto — Ghal Bol
+acct_home_aria	Ghal Boli avaleht
+acct_nav_aria	Esmane
+acct_lede	Logi sisse Ghal Boli jaoks. Täielikud valikud — e-post, Google, Microsoft, GitHub või telefon.
+acct_continue_with	Jätka e-posti, teenusepakkuja või telefoniga.
+email	E-post
+acct_name_optional	Nimi (valikuline)
+acct_password	Parool
+acct_continue	Jätka
+acct_or_continue	või jätka teenusega
+acct_federated	Föderatiivne sisselogimine
+acct_phone	Telefon
+acct_mobile	Mobiilinumber
+acct_phone_placeholder	+91…
+acct_send_sms	Saada SMS-kood
+acct_sms_code	SMS-kood
+acct_confirm_code	Kinnita kood
+acct_signed_in	Sisse logitud
+acct_signed_in_as	Sisse logitud kui
+acct_status_label	Olek
+acct_resend_verify	Saada kinnitusmeil uuesti
+acct_sign_out	Logi välja
+err_invalid_email	Sisesta kehtiv e-posti aadress.
+err_weak_password	Kasuta vähemalt 6 märgiga parooli.
+err_wrong_password	Vale parool.
+err_invalid_credential	E-post või parool on vale.
+err_popup_closed	Sisselogimisaken suleti.
+err_cancelled	Sisselogimine tühistati.
+err_unauthorized_domain	See domeen pole Firebase Authi jaoks volitatud.
+err_not_allowed	See sisselogimisviis pole veel lubatud.
+err_too_many	Liiga palju katseid. Proovi hiljem uuesti.
+err_invalid_phone	Kasuta täielikku telefoninumbrit koos riigikoodiga (nt +91…).
+err_bad_code	See SMS-kood on vale või aegunud.
+err_generic	Midagi läks valesti.
+acct_no_email	(e-posti pole)
+acct_email_verified	E-post kinnitatud
+acct_email_unverified	E-post pole veel kinnitatud — vaata postkasti
+acct_phone_signed_in	Sisse logitud telefoniga
+acct_you_are_in	Oled sisse logitud.
+acct_verify_sent	Kinnitusmeil saadetud — vaata postkasti
+notfound_title	Lehte ei leitud — Ghal Bol
+notfound_h1	Lehte ei leitud
+notfound_body	Sellel aadressil ei ole midagi. Kutselink näeb välja nagu ghalbol.com/connect/… — kontrolli, et see kopeeriti tervenisti.
+acct_auth_timeout	Sisselogimisteenustega ei õnnestunud ühendust saada. Kontrolli internetiühendust ja värskenda lehte.
+acct_sms_expired	SMS-seanss aegus — taotle uus kood.
+lang_search_placeholder	Otsi {n} keele seast…
+lang_search_label	Keelte otsing
+lang_no_match	Ükski keel ei vasta
+boot_loading	Laadimine…
+boot_loading_pct	Laadimine {n}%
+boot_starting	Käivitamine…
+boot_slow	Aeglase ühenduse korral võib see veidi kauem aega võtta.
+boot_failed	Seda lehte ei õnnestunud laadida. Kontrolli ühendust.
+boot_failed_start	Seda lehte ei õnnestunud käivitada. Proovi lehte vahemälust mööda minnes uuesti laadida.
+boot_no_webgl	See leht vajab WebGL-i, mis on selles brauseris välja lülitatud.
+boot_reload	Laadi uuesti

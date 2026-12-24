@@ -1,0 +1,385 @@
+# Sinhala — සිංහල (si). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	අගුළු හරින්න
+new_chat	නව කතාබහ
+my_invitation	මගේ ආරාධනාව
+join	සම්බන්ධ වන්න
+contacts	සම්බන්ධතා
+blocked_short	අවහිර කළ
+delivery_short	බෙදාහැරීම
+app_log	යෙදුම් ලොගය
+private_key	පෞද්ගලික යතුර
+backup_short	උපස්ථය
+password_short	මුරපදය
+about_short	පිළිබඳව
+language	භාෂාව
+lock	අගුළු දමන්න
+log_out	ඉවත් වන්න
+older_messages	පැරණි පණිවිඩ
+voice_call	හඬ ඇමතුම
+video_call	වීඩියෝ ඇමතුම
+accept	පිළිගන්න
+mute	නිහඬ කරන්න
+end_call	ඇමතුම අවසන් කරන්න
+block	අවහිර කරන්න
+voice_note	හඬ සටහන
+choose_file_short	ගොනුව තෝරන්න
+send	යවන්න
+scan_qr	QR ස්කෑන් කරන්න
+qr_picture	QR පින්තූරය
+chats	කතාබහ
+invite	ආරාධනා කරන්න
+settings	සැකසීම්
+
+# ——— Sheets ———
+remove	ඉවත් කරන්න
+share	ආරාධනාව බෙදාගන්න
+paste	ආරාධනා සබැඳිය අලවන්න
+paste_body	ghalbol:// හෝ https://ghalbol.com/connect/ සබැඳියක් අලවන්න.
+add	පොදු යතුරෙන් සම්බන්ධතාවක් එක් කරන්න
+add_body	අමුත්තා සත්කාරකයාගේ පොදු යතුර සුරකියි. සත්කාරකයාට මුලින්ම ඔබේ යතුර අවශ්‍ය නැත.
+none	තවම සම්බන්ධතා නැත
+blocked	අවහිර කළ සම්බන්ධතා
+blocked_empty	අවහිර කළ සම්බන්ධතා නැත. ඔබේ ලැයිස්තුවේ දැනටමත් සිටින අයෙකු අවහිර කිරීමට, පහතින් ඔහුගේ/ඇයගේ පොදු යතුර අලවන්න.
+blocked_help	අවහිරය ඉවත් කිරීමට, පහතින් පොදු යතුර අලවා «අවහිරය මාරු කරන්න» තට්ටු කරන්න.
+tap_to_resend	නැවත යැවීමට තට්ටු කරන්න
+decline	ප්‍රතික්ෂේප කරන්න
+flip_camera	කැමරාව මාරු කරන්න
+camera_on	කැමරාව ක්‍රියාත්මකයි
+camera_off	කැමරාව අක්‍රියයි
+delivery	බෙදාහැරීමේ ගබඩාව
+log	යෙදුම් ලොගය
+key	පෞද්ගලික යතුර
+key_body	පහතින් ඔබේ යෙදුම් මුරපදය ඇතුළත් කර, පසුව යතුර පෙන්වන්න. මෙය කරන්න පෞද්ගලික ස්ථානයක පමණි.
+backup	උපස්ථය අපනයනය කරන්න
+backup_body	සංකේතනය කළ යතුරු ගබඩාව සුරකියි. වෙනත් උපාංගයක එය විවෘත කිරීමට ඔබේ යෙදුම් මුරපදය තවමත් අවශ්‍යයි.
+password	මුරපදය වෙනස් කරන්න
+password_body	ඔබේ වත්මන් යෙදුම් මුරපදය ඇතුළත් කර, පසුව නව මුරපදය දෙවරක් ඇතුළත් කරන්න. පැරණි උපස්ථ තවමත් පැරණි මුරපදය භාවිත කරයි, එබැවින් මෙයින් පසු නව උපස්ථයක් අපනයනය කරන්න.
+about	Ghal Bol පිළිබඳව
+about_body	අන්ත සිට අන්තය දක්වා සංකේතනය කළ පණිවිඩ යෙදුමකි. සෑම උපාංගයක්ම තමන්ගේම සංවාද වාර්තාව තබා ගනී.
+no_status	තත්ත්වයක් සකසා නැත
+save_backup	ඔබේ උපස්ථය සුරකින්න
+save_backup_body	කතාබහ භාවිත කිරීමට පෙර සංකේතනය කළ උපස්ථය සුරකින්න. එයත් ඔබේ යෙදුම් මුරපදයත් නොමැතිව මෙම අනන්‍යතාව යළි ලබාගත නොහැක.
+back	ආපසු
+join_go	සම්බන්ධ වන්න
+add_go	සම්බන්ධතාව එක් කරන්න
+add_short	එක් කරන්න
+toggle	අවහිරය මාරු කරන්න
+refresh	යාවත්කාලීන කරන්න
+show_key	යතුර පෙන්වන්න
+save	උපස්ථය සුරකින්න
+change	මුරපදය වෙනස් කරන්න
+save_status	තත්ත්වය සුරකින්න
+speaker	ස්පීකරය
+speaker_off	ස්පීකරය අක්‍රියයි
+must_save	ඉදිරියට යාමට පෙර උපස්ථය සුරකින්න.
+enter_password	මුලින්ම මෙම උපස්ථයේ යෙදුම් මුරපදය ඇතුළත් කරන්න.
+choose_file	යතුරු ගබඩා උපස්ථ ගොනුවක් තෝරන්න.
+press_back_again_exit	පිටවීමට නැවත ආපසු බොත්තම ඔබන්න
+added	සම්බන්ධතාව එක් කළා
+saved_prefix	සුරැකිණි
+
+# ——— Identity screen ———
+create_identity	අනන්‍යතාවක් සාදන්න
+import_identity	අනන්‍යතාව ආයාත කරන්න
+hint_unlock	මෙම උපාංගයේ අගුළු හැරීමට ඔබේ මුරපදය ඇතුළත් කරන්න.
+hint_unlock_long	මෙම උපාංගයේ අගුළු හැරීමට ඔබේ මුරපදය ඇතුළත් කරන්න. යෙදුම් මුරපදය ඔබේ අනන්‍යතාව මෙම උපාංගයේ සංකේතනය කරන අතර එය කිසිදා සේවාදායකයකට යවනු නොලැබේ.
+hint_create	මුරපදයක් සහ ඇල්ගොරිතමයක් තෝරන්න. යෙදුම් මුරපදය ඔබේ අනන්‍යතාව මෙම උපාංගයේ සංකේතනය කරන අතර එය කිසිදා සේවාදායකයකට යවනු නොලැබේ.
+hint_import_key	පෞද්ගලික යතුරක් අලවා එහි ඇල්ගොරිතමය තෝරන්න (secp256k1, ed25519 හෝ ecdsa-p256).
+import_existing_key	පවතින යතුරක් ආයාත කරන්න
+create_new_identity	නව අනන්‍යතාවක් සාදන්න
+password_hint	මුරපදය
+private_key_hex	පෞද්ගලික යතුර (හෙක්ස්)
+show	පෙන්වන්න
+hide	සඟවන්න
+unlock_with_biometrics	ජෛවමිතික ලෙස අගුළු හරින්න
+delete_identity	මෙම උපාංගයේ අනන්‍යතාව මකන්න
+import_keystore_backup	යතුරු ගබඩා උපස්ථය ආයාත කරන්න
+import_backup_body	සම්පූර්ණ යතුරු ගබඩා JSON අලවන්න (ghalbol-keystore.json ලෙස සුරැකූ ගොනුව). අගුළු හැරීමේ තිරයේ ඔබ ඇතුළත් කරන එකම යෙදුම් මුරපදය භාවිත කරන්න.
+import	ආයාත කරන්න
+choose_keystore_backup	ඔබේ යතුරු ගබඩා උපස්ථය තෝරන්න
+still_unlocking	තවමත් අගුළු හරිමින්…
+unlocking	අගුළු හරිමින්…
+waiting_for_biometrics	ජෛවමිතික තහවුරුව සඳහා රැඳී සිටිමින්…
+locked_hint	කතාබහ පෙන්වීමට ඔබේ මුරපදය ඇතුළත් කරන්න. ජාලය සම්බන්ධව පවතී.
+save_backup_first_body	ඔබ සංකේතනය කළ උපස්ථයක් අපනයනය කරන තුරු මෙම අනන්‍යතාව පවතින්නේ මෙම උපාංගයේ පමණි. එය සුරකින්න, ඉන්පසු ගොනුව සහ ඔබේ යෙදුම් මුරපදය එකට තබා ගන්න.
+
+# ——— Hub, chats and contacts ———
+search_contacts	සම්බන්ධතා සොයන්න…
+no_chats_yet	තවම කතාබහ නැත
+no_chats_body	1:1 කතාබහක් ආරම්භ කිරීමට QR එකක් ස්කෑන් කරන්න හෝ ආරාධනාවක් අලවන්න.
+no_matches	ගැළපීම් නැත
+try_different_search	වෙනත් සෙවුමක් උත්සාහ කරන්න.
+select_a_chat	කතාබහක් තෝරන්න
+tap_to_open_chat	කතාබහ විවෘත කිරීමට තට්ටු කරන්න
+you_key	ඔබ  {key}
+you	ඔබ
+contact	සම්බන්ධතාව
+unknown	නොදන්නා
+message	පණිවිඩය
+no_messages_yet	තවම පණිවිඩ නැත
+scan	ස්කෑන්
+trust_unknown_text	ඔබ තවම මෙම පුද්ගලයා එක් කර නැත.
+download	බාගන්න
+open	විවෘත කරන්න
+save_short	සුරකින්න
+file	ගොනුව
+downloaded	බාගත්තා
+downloading	බාගනිමින්…
+tap_download	«බාගන්න» තට්ටු කරන්න
+playing	වාදනය වෙමින්
+voice_note_secs	හඬ සටහන  තත්පර {secs}
+voice_note_progress	හඬ සටහන  {elapsed} / {total}
+release_to_send	{time} · යැවීමට අතහරින්න
+unmute	හඬ සක්‍රිය කරන්න
+send_a_file	ගොනුවක් යවන්න
+joining	සම්බන්ධ වෙමින්…
+contacts_pane_body	ඔබ කතාබහ කරන අය. පොදු යතුරෙන් එක් කරන්න, නම වෙනස් කරන්න හෝ ඉවත් කරන්න. අවහිර කිරීම මෙම උපාංගයට පමණි.
+nav_contacts	සම්බන්ධතා — පොදු යතුරෙන් එක් කරන්න, නම වෙනස් කරන්න හෝ ඉවත් කරන්න
+nav_blocked	අවහිර කළ සම්බන්ධතා — ඔබ මෙම උපාංගයේ අවහිර කළ අය
+contacts_help_no_chat	සම්බන්ධතාවක නම වෙනස් කිරීමට හෝ ඉවත් කිරීමට මුලින්ම එහි කතාබහ විවෘත කරන්න. නම වෙනස් කිරීමට «පෙන්වන නම» තුළ නව නමක් ලියා «සුරකින්න» ඔබන්න; ඉවත් කිරීමට නම හිස්ව තබා «සුරකින්න» ඔබන්න.
+contacts_help_open_chat	විවෘත කතාබහ: {key}\nනම වෙනස් කිරීමට «පෙන්වන නම» තුළ නව නමක් ලියන්න → «සුරකින්න».\nඉවත් කිරීමට නම මකා «සුරකින්න».
+
+# ——— Invite ———
+invite_pane_body	අමුත්තෙකුට ඔබේ පොදු යතුර සුරකා ඔබට ඇමතීමට හැකි වන සේ ඔබේ ආරාධනාව බෙදාගන්න. මුලින්ම ඔවුන්ගේ යතුර ඔබට අවශ්‍ය නැත.
+show_qr_invitation	QR ආරාධනාව පෙන්වන්න
+copy_invitation_link	ආරාධනා සබැඳිය පිටපත් කරන්න
+copy_public_key	පොදු යතුර පිටපත් කරන්න
+join_someone	කෙනෙකු හා සම්බන්ධ වන්න
+nav_paste_invite	ආරාධනා සබැඳිය හෝ ghalbol:// URI අලවන්න
+nav_scan_invite	ආරාධනා QR කැමරාවෙන් ස්කෑන් කරන්න
+nav_qr_picture	QR පින්තූරයකින් සම්බන්ධ වන්න — PNG හෝ JPEG
+your_qr_invitation	ඔබේ QR ආරාධනාව
+invite_qr_body	QR තුළ ඔබේ https://ghalbol.com ආරාධනාව ඇත (පොදු යතුර සහ පෙන්වන නම). අනෙක් පුද්ගලයා «සම්බන්ධ වන්න» තට්ටු කර මෙම කේතය ස්කෑන් කරයි, නැතහොත් සබැඳිය අලවයි.
+copy_link	සබැඳිය පිටපත් කරන්න
+invitation_link	ආරාධනා සබැඳිය
+scan_body	කැමරාව Ghal Bol ආරාධනා QR එකක් වෙත යොමු කරන්න (https://ghalbol.com/connect/… හෝ ghalbol://). සජීවී පෙරදසුන පහතින්; ආරාධනාවක් කියවන තුරු හෝ ඔබ ආපසු යන තුරු ස්කෑන් කිරීම දිගටම සිදු වේ.
+scan_again	නැවත ස්කෑන් කරන්න
+choose_qr_picture	QR පින්තූරයක් තෝරන්න
+pictures	පින්තූර
+
+# ——— Settings ———
+your_identity	ඔබේ අනන්‍යතාව
+identity_blurb	QR සහ ආරාධනා සබැඳිවල ඇත්තේ ඔබේ අනන්‍යතා පොදු යතුරයි — IP ලිපින නොවේ. යමෙක් ඔබව එක් කළ පසු, සම්බන්ධීකරණ සේවාදායකය, එකම Wi‑Fi ජාලය, හෝ ඔබ ඔවුන් හා සම්බන්ධ වන විට යෙදුම ඔබව සොයා ගනී.
+identity_detail	නාම අවකාශය: {namespace}\nඅනන්‍යතාව (මෙය බෙදාගන්න):\n{key}
+display_name_title	ආරාධනාවල පෙන්වන නම
+display_name_help	ඔබේ QR ස්කෑන් කරන අමුත්තන්ට පෙනෙන අත්‍යවශ්‍ය නොවන නමක්. මෙම උපාංගයේ සුරැකේ.
+your_name_optional	ඔබේ නම (අත්‍යවශ්‍ය නැත)
+save_display_name	පෙන්වන නම සුරකින්න
+backup_title	උපස්ථය සහ පෞද්ගලික යතුර
+nav_show_key	පෞද්ගලික යතුර පෙන්වන්න
+nav_export_backup	උපස්ථය අපනයනය කරන්න
+nav_change_password	මුරපදය වෙනස් කරන්න
+enable_biometric_unlock	ජෛවමිතික අගුළු හැරීම සක්‍රිය කරන්න
+disable_biometric_unlock	ජෛවමිතික අගුළු හැරීම අක්‍රිය කරන්න
+secret_help	රහස බැලීමට යෙදුම් මුරපදය අවශ්‍යයි. උපස්ථ ඔබේ මුරපදය සමඟ තබා ගන්න.
+nav_language	භාෂාව — මෙම යෙදුමේ පෙන්වන භාෂාව
+nav_delivery	බෙදාහැරීමේ ගබඩාව
+nav_log	යෙදුම් ලොගය — සැසි දෝෂ නිර්ණය
+nav_about	ලබාගත හැකි බව සහ පිළිබඳව
+language_body	මෙම යෙදුම සඳහා භාෂාව තෝරන්න. ස්වදේශීය නම් සඳහා යෙදුම සමඟ එන අකුරු අවශ්‍යයි.
+current_password	වත්මන් මුරපදය
+new_password	නව මුරපදය
+confirm_new_password	නව මුරපදය තහවුරු කරන්න
+paste_keystore_backup	යතුරු ගබඩා JSON උපස්ථය අලවන්න
+public_key	පොදු යතුර
+display_name	පෙන්වන නම
+custom_status	අභිරුචි තත්ත්වය
+status_available	සූදානම්
+status_busy	කාර්යබහුලයි
+status_away	ළඟ නැත
+status_in_call	ඇමතුමක
+clear	හිස් කරන්න
+biometric_unlock	ජෛවමිතික අගුළු හැරීම
+biometric_body	ඔබේ යෙදුම් මුරපදය ඇතුළත් කර, ඇඟිලි සලකුණ හෝ මුහුණ මගින් තහවුරු කරන්න. ඔබේ මුරපදය Android Keystore තුළ සංකේතනය වී පවතී; ඕනෑම වේලාවක මුරපදයෙන්ද අගුළු හැරිය හැක.
+enable	සක්‍රිය කරන්න
+loading_delivery_mailbox	බෙදාහැරීමේ තැපැල් පෙට්ටිය පූරණය වෙමින්…
+extending_ttl	TTL දීර්ඝ කරමින්…
+changing_password	මුරපදය වෙනස් කරමින්…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	නව පණිවිඩය
+notify_voice_message	හඬ පණිවිඩය
+notify_file	ගොනුව
+notify_open_app	Ghal Bol විවෘත කරන්න
+notify_incoming_call	ලැබෙන ඇමතුම
+notify_calling	{name} අමතමින්
+notify_calling_tap_desktop	{name} අමතමින් — Ghal Bol තුළ පිළිතුරු දීමට තට්ටු කරන්න
+notify_unlock_to_receive	පණිවිඩ ලැබීමට ඔබේ මුරපදය ඇතුළත් කරන්න
+notify_boot_title	Ghal Bol නතර වී ඇත — ඔබට පණිවිඩ හෝ ඇමතුම් ලැබිය නොහැක
+notify_boot_body	ඔබේ දුරකථනය නැවත ආරම්භ වූ නිසා Ghal Bol නතර විය. එය විවෘත කර අගුළු හැරීමට මෙහි තට්ටු කරන්න. ඔබ එසේ කරන තුරු නව පණිවිඩ සහ ඇමතුම් ඔබට නොලැබේ.
+notify_update_title	Ghal Bol යාවත්කාලීන විය — පණිවිඩ දිගටම ලැබීමට එය විවෘත කරන්න
+notify_update_body	යාවත්කාලීනය Ghal Bol වසා දැමීය. එය විවෘත කර අගුළු හැරීමට මෙහි තට්ටු කරන්න. ඔබ එසේ කරන තුරු නව පණිවිඩ සහ ඇමතුම් ඔබට නොලැබේ.
+biometric_prompt_title	Ghal Bol අගුළු හරින්න
+biometric_prompt_subtitle	ජෛවමිතික ලෙස තහවුරු කරන්න
+biometric_use_password	මුරපදය භාවිත කරන්න
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	කැමරාව භාවිත කළ නොහැකි විය.
+err_video	වීඩියෝව යැවීමට හෝ පෙන්වීමට නොහැකි විය.
+err_sound	ශබ්දය පටිගත කිරීමට හෝ වාදනය කිරීමට නොහැකි විය.
+err_voice_note	හඬ පණිවිඩය පටිගත කිරීමට, යැවීමට හෝ වාදනය කිරීමට නොහැකි විය.
+err_call	ඇමතුම සම්බන්ධ කිරීමට හෝ දිගටම කරගෙන යාමට නොහැකි විය.
+err_file	ගොනුව යැවීමට, ලැබීමට හෝ සුරැකීමට නොහැකි විය.
+err_picture	පින්තූරය කියවිය නොහැකි විය.
+err_invite	මෙම ආරාධනාව කියවිය නොහැකි විය.
+err_identity	ඔබේ අනන්‍යතාව විවෘත කිරීමට හෝ සුරැකීමට නොහැකි විය.
+err_security	ආරක්ෂක පරීක්ෂාවක් අසාර්ථක විය.
+err_network	Ghal Bol ජාලයට ළඟා විය නොහැකි විය.
+err_message	පණිවිඩය සැකසීමට නොහැකි විය.
+err_storage	මෙම උපාංගයේ දත්ත කියවීමට හෝ ලිවීමට නොහැකි විය.
+err_other	යමක් වැරදී ඇත.
+
+# ——— Messages ———
+msg_algorithm_line	ඇල්ගොරිතමය: {name}
+msg_app_password_required	යෙදුම් මුරපදය අවශ්‍යයි.
+msg_app_password_too_long	යෙදුම් මුරපදය දිග වැඩියි.
+msg_app_namespace_required	යෙදුම් නාම අවකාශය අවශ්‍යයි.
+msg_invalid_app_namespace	යෙදුම් නාම අවකාශය වලංගු නැත.
+msg_too_many_unlock_attempts	අගුළු හැරීමේ උත්සාහ වැඩියි. මොහොතකින් නැවත උත්සාහ කරන්න.
+msg_wrong_password	මුරපදය වැරදියි, නැතහොත් සුරැකූ දත්ත හානි වී ඇත.
+msg_biometric_not_available	ජෛවමිතික අගුළු හැරීම ලබාගත නොහැක.
+msg_biometric_enabled	ජෛවමිතික අගුළු හැරීම සක්‍රියයි. අනන්‍යතා තිරයෙන් අගුළු හැරිය හැක.
+msg_identity_deleted	අනන්‍යතාව මෙම උපාංගයෙන් මකා දමන ලදී
+msg_backup_imported	උපස්ථය ආයාත කළා
+msg_backup_saved_path	{path} තුළ සුරැකිණි. මෙම ගොනුව සහ ඔබේ යෙදුම් මුරපදය තබා ගන්න. පැරණි උපස්ථ ඒවා අපනයනය කළ විට තිබූ මුරපදයම භාවිත කරයි.
+msg_backup_saved_downloads	බාගැනීම් ෆෝල්ඩරයට ghalbol-keystore.json ලෙස සුරැකිණි (යෙදුම් ගොනු තුළද තබා ඇත). මෙම ගොනුව සහ ඔබේ යෙදුම් මුරපදය තබා ගන්න. පැරණි උපස්ථ ඒවා අපනයනය කළ විට තිබූ මුරපදයම භාවිත කරයි.
+msg_backup_file_too_large	උපස්ථ ගොනුව {mb} MB ට වඩා විශාලයි
+msg_backup_paste_too_large	අලවන ලද උපස්ථය {mb} MB ට වඩා විශාලයි
+msg_paste_keystore_backup	යතුරු ගබඩා JSON උපස්ථය අලවන්න.
+msg_not_a_backup_json	එය Ghal Bol යතුරු ගබඩා උපස්ථ JSON එකක් ලෙස නොපෙනේ.
+msg_not_a_backup_file	එම ගොනුව යතුරු ගබඩා උපස්ථ JSON එකක් නොවේ.
+msg_reveal_key_warning	මෙම යතුර සහ ඔබේ මුරපදය ඇති ඕනෑම අයෙකුට මෙම අනන්‍යතාව පාලනය කළ හැක.
+msg_password_changed	මුරපදය වෙනස් කළා. නව උපස්ථයක් අපනයනය කරන්න. පැරණි උපස්ථ තවමත් පැරණි මුරපදය භාවිත කරයි.
+msg_enter_current_and_new	වත්මන් මුරපදය සහ නව මුරපදයක් ඇතුළත් කරන්න.
+msg_passwords_do_not_match	නව මුරපදය සහ තහවුරු කිරීම නොගැළපේ.
+msg_choose_different_password	වෙනත් මුරපදයක් තෝරන්න.
+msg_still_changing_password	තවමත් මුරපදය වෙනස් කරමින්…
+msg_unlock_to_send	පණිවිඩ යැවීමට අගුළු හරින්න.
+msg_unlock_app_to_send	පණිවිඩ යැවීමට යෙදුමේ අගුළු හරින්න.
+msg_select_chat_first	මුලින්ම කතාබහක් තෝරන්න
+msg_message_too_long	පණිවිඩය දිග වැඩියි (උපරිම {kb} KB).
+msg_could_not_load_chat	කතාබහ පූරණය කළ නොහැකි විය: {error}
+msg_network_error	ජාලය: {error}
+msg_paste_invitation	ආරාධනා සබැඳියක් අලවන්න.
+msg_join_in_progress	සම්බන්ධ වීම දැනටමත් සිදු වෙමින් පවතී.
+msg_could_not_start_join	සම්බන්ධ වීම ආරම්භ කළ නොහැකි විය.
+msg_joined	{key} හා සම්බන්ධ විය
+msg_contact_added	සම්බන්ධතාව එක් කළා
+msg_added	එක් කළා
+msg_removed	ඉවත් කළා
+msg_renamed	නම වෙනස් කළා
+msg_blocked	අවහිර කළා
+msg_unblocked	අවහිරය ඉවත් කළා
+msg_open_chat_first	මුලින්ම කතාබහක් විවෘත කරන්න, ඉන්පසු එම සම්බන්ධතාවේ නම වෙනස් කරන්න හෝ ඉවත් කරන්න.
+msg_invitation_link_empty	ආරාධනා සබැඳිය හිස්ය.
+msg_invitation_copied	ආරාධනාව පිටපත් කළා
+msg_invitation_copied_join	ආරාධනාව පිටපත් කළා. අනෙක් උපාංගයේ «සම්බන්ධ වන්න» යටතේ එය අලවන්න.
+msg_public_key_copied	පොදු යතුර පිටපත් කළා
+msg_point_camera	කැමරාව ආරාධනා QR එකක් වෙත යොමු කරන්න…
+msg_scan_stopped	ස්කෑන් කිරීම නතර විය
+msg_no_picture_chosen	පින්තූරයක් තෝරා නැත
+msg_no_picture_was_chosen	පින්තූරයක් තෝරා නොගත්තා.
+msg_no_file_chosen	ගොනුවක් තෝරා නොගත්තා.
+msg_no_qr_in_picture	එම පින්තූරයේ QR කේතයක් නැත
+msg_qr_scan_not_available	මෙම උපාංගයේ QR කැමරා ස්කෑන් කිරීම ලබාගත නොහැක
+msg_qr_picture_not_available	මෙම උපාංගයේ QR පින්තූර කියවීම ලබාගත නොහැක
+msg_picture_too_large	ස්කෑන් කිරීමට පින්තූරය විශාල වැඩියි.
+msg_picture_resolution_too_high	ස්කෑන් කිරීමට පින්තූරයේ විභේදනය වැඩියි.
+msg_empty_picture	පින්තූරය හිස්ය.
+msg_file_path_not_allowed	එම ගොනු මාර්ගයට ඉඩ නැත.
+msg_chosen_file_too_large	තෝරාගත් ගොනුව {mb} MB ට වඩා විශාලයි
+msg_file_queued	ගොනුව පෝලිමට එක් කළා
+msg_downloading	බාගනිමින්
+msg_resent	නැවත යැව්වා
+msg_opened	විවෘත කළා
+msg_playing	වාදනය වෙමින්
+msg_stopped	නතර කළා
+msg_saved_to	{path} තුළ සුරැකිණි
+msg_saved_to_downloads_as	බාගැනීම් තුළ {name} ලෙස සුරැකිණි
+msg_could_not_save_attachment	ඇමුණුම සුරැකිය නොහැකි විය: {error}
+msg_attachment_missing	ඇමුණුම් ගොනුව නැත
+msg_attachment_too_large_to_save	ඇමුණුම් ගොනුව සුරැකීමට විශාල වැඩියි
+msg_attachment_too_large	ඇමුණුම් ගොනුව විශාල වැඩියි.
+msg_attachment_empty	ඇමුණුම හිස්ය.
+msg_attachment_offer_expired	මෙම ගොනුව ලබාගැනීමේ කාලය ඉකුත් වී ඇත.
+msg_attachment_offer_not_found	මෙම ගොනුව තවදුරටත් ලබාගත නොහැක.
+msg_attachment_fetch_in_progress	මෙම ගොනුව දැනටමත් බාගනිමින් පවතී.
+msg_file_not_on_device	එම ගොනුව තවම මෙම උපාංගයේ නැත.
+msg_no_failed_to_resend	නැවත යැවීමට අසාර්ථක පණිවිඩයක් නැත.
+msg_recording_too_short	පටිගත කිරීම කෙටි වැඩියි
+msg_recording_discarded	පටිගත කිරීම ඉවත දැමුවා
+msg_recording_empty	පටිගත කිරීම හිස්ය.
+msg_voice_note_sent	හඬ සටහන යැව්වා
+msg_microphone_on	මයික්‍රොෆෝනය ක්‍රියාත්මකයි
+msg_microphone_off	මයික්‍රොෆෝනය අක්‍රියයි
+msg_microphone_unavailable	මයික්‍රොෆෝනය ලබාගත නොහැක
+msg_no_microphone	මයික්‍රොෆෝනයක් නැත.
+msg_no_speaker	ස්පීකරයක් නැත.
+msg_no_output_device	ශබ්ද ප්‍රතිදාන උපාංගයක් නැත.
+msg_no_camera	කැමරාවක් නැත.
+msg_camera_still_stopping	කැමරාව තවමත් නතර වෙමින් පවතී — නැවත උත්සාහ කරන්න
+msg_camera_flip_android_only	කැමරාව මාරු කිරීම වීඩියෝ ඇමතුමක් අතරතුර Android මත පමණි
+msg_no_video_camera_to_flip	මාරු කිරීමට ක්‍රියාත්මක වීඩියෝ කැමරාවක් නැත
+msg_no_active_call	සක්‍රිය ඇමතුමක් නැත
+msg_no_active_call_lower	සක්‍රිය ඇමතුමක් නැත.
+msg_no_incoming_call	ලැබෙන ඇමතුමක් නැත
+msg_no_call_to_accept	පිළිගැනීමට ඇමතුමක් නැත.
+msg_no_outgoing_call	පිටතට යන ඇමතුමක් නැත.
+msg_call_already_active	මෙම සම්බන්ධතාව සමඟ දැනටමත් ඇමතුමක් සක්‍රියයි.
+msg_too_many_calls	සක්‍රිය ඇමතුම් වැඩියි.
+msg_peer_busy	අනෙක් පුද්ගලයා කාර්යබහුලයි.
+msg_no_connect_session	මෙම පුද්ගලයා හා තවම සම්බන්ධතාවක් නැත.
+msg_no_connect_session_wait	මෙම පුද්ගලයා හා තවම සම්බන්ධතාවක් නැත — සම්බන්ධ වන තුරු රැඳී සිටින්න.
+msg_message_empty	පණිවිඩය හිස්ය.
+msg_message_body_empty	පණිවිඩයේ පෙළක් නැත.
+msg_public_key_invalid	පොදු යතුර වලංගු නැත.
+msg_invalid_peer	මෙම සම්බන්ධතාව වලංගු නැත.
+msg_invalid_recipient	ලබන්නා වලංගු නැත.
+msg_peer_is_self	ඔබට ඔබවම එක් කළ නොහැක.
+msg_not_an_invite	මෙය Ghal Bol ආරාධනාවක් නොවේ.
+msg_invite_too_long	ආරාධනා සබැඳිය දිග වැඩියි.
+msg_not_unlocked	යෙදුමේ තවම අගුළු හැර නැත.
+msg_identity_not_unlocked	අනන්‍යතාවේ තවම අගුළු හැර නැත.
+msg_delivery_stopped	බෙදාහැරීම නතර වී ඇත.
+msg_p2p_not_running	සෘජු සම්බන්ධතාව ක්‍රියාත්මක නොවේ.
+msg_not_available	ලබාගත නොහැක.
+msg_status_cleared	තත්ත්වය ඉවත් කළා
+msg_status_saved	තත්ත්වය සුරැකිණි: {status}
+msg_display_name_cleared	පෙන්වන නම ඉවත් කළා
+msg_display_name_saved	පෙන්වන නම සුරැකිණි — නව ආරාධනාවල එය ඇතුළත් වේ
+msg_ttl_extended	TTL දීර්ඝ කළා
+msg_no_log_lines	තවම ලොග් පේළි නැත.
+msg_delivery_mailbox	බෙදාහැරීමේ තැපැල් පෙට්ටිය
+msg_delivery_connected	සම්බන්ධයි: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	කෝටාව: {used} / {total} ({percent}%)
+msg_delivery_stored	ගබඩා කළ පණිවිඩ: {count}
+msg_alternate_path	Ghal Bol වෙත ළඟා වීමට විකල්ප මාර්ගයක් භාවිත කරමින්.
+msg_no_network	ජාලයක් නැත — උපාංගය සබැඳි වන තුරු පණිවිඩ පෝලිමේ රැඳේ.
+msg_network_blocked_locally	මෙම ජාලය දේශීයව අවහිර වී ඇති බව පෙනේ (Wi‑Fi පිවිසුම හෝ DNS). පණිවිඩ පෝලිමේ රැඳේ.
+msg_hosts_blocked	මෙම ජාලයේ Ghal Bol සේවාදායක අවහිර වී ඇති බව පෙනේ. Tor ලබාගත හැකි නම් විකල්ප මාර්ගයක් උත්සාහ කරමින්.
+msg_delivery_offline	බෙදාහැරීම නොබැඳි — පණිවිඩය පෝලිමේ ඇත; තැපැල් පෙට්ටියට ළඟා විය හැකි වූ විට ලබන්නාට එය ලැබේ.
+msg_delivery_offline_error	බෙදාහැරීම නොබැඳි — පණිවිඩය පෝලිමේ ඇත. {error}
+msg_queued_until_online	සබැඳි වන තුරු පෝලිමේ
+msg_banner_incoming	ලැබෙන ඇමතුම · {name}
+msg_banner_calling	{name} අමතමින්…
+msg_banner_connecting	සම්බන්ධ කරමින් · {name}
+msg_banner_voice	හඬ ඇමතුම · {name} · අන්ත සිට අන්තය දක්වා සංකේතනය කර ඇත
+msg_banner_video	වීඩියෝ ඇමතුම · {name} · අන්ත සිට අන්තය දක්වා සංකේතනය කර ඇත
+msg_calling	අමතමින්…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	හඬ පණිවිඩය {time}
+msg_preview_available	සූදානම්
+msg_preview_busy	කාර්යබහුලයි
+msg_preview_away	ළඟ නැත
+msg_preview_in_call	ඇමතුමක
+msg_call_voice	හඬ ඇමතුම
+msg_call_video	වීඩියෝ ඇමතුම
+msg_call_missed_voice	මඟ හැරුණු හඬ ඇමතුම
+msg_call_missed_video	මඟ හැරුණු වීඩියෝ ඇමතුම
+msg_call_cancelled	{kind} · අවලංගු කළා
+msg_call_duration	{kind} · {time}

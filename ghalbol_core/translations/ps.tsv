@@ -1,0 +1,385 @@
+# Pashto — پښتو (ps). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	خلاصول
+new_chat	نوی چیټ
+my_invitation	زما بلنه
+join	ګډون
+contacts	اړیکې
+blocked_short	بلاک شوي
+delivery_short	رسول
+app_log	د اپ لاګ
+private_key	خصوصي کیلي
+backup_short	بیک اپ
+password_short	پټنوم
+about_short	په اړه
+language	ژبه
+lock	قلف
+log_out	وتل
+older_messages	زاړه پیغامونه
+voice_call	غږیز زنګ
+video_call	ویډیو زنګ
+accept	منل
+mute	غلی کول
+end_call	زنګ پای ته ورسوئ
+block	بلاک
+voice_note	غږیز پیغام
+choose_file_short	فایل وټاکئ
+send	ولېږئ
+scan_qr	QR سکین
+qr_picture	د QR انځور
+chats	چیټونه
+invite	بلنه
+settings	ترتیبات
+
+# ——— Sheets ———
+remove	لرې کړئ
+share	بلنه شریکه کړئ
+paste	د بلنې لینک پېست کړئ
+paste_body	یو ghalbol:// یا https://ghalbol.com/connect/ لینک پېست کړئ.
+add	اړیکه د عامه کیلي له لارې زیاته کړئ
+add_body	مېلمه د کوربه عامه کیلي ساتي. کوربه ته لومړی ستاسو کیلي نه ده پکار.
+none	تر اوسه هېڅ اړیکه نشته
+blocked	بلاک شوې اړیکې
+blocked_empty	هېڅ بلاک شوې اړیکه نشته. د هغه چا د بلاک کولو لپاره چې ستاسو په لېست کې دی، لاندې یې عامه کیلي پېست کړئ.
+blocked_help	د بلاک لرې کولو لپاره لاندې عامه کیلي پېست کړئ او «بلاک بدل کړئ» ټک کړئ.
+tap_to_resend	د بیا لېږلو لپاره ټک کړئ
+decline	ردول
+flip_camera	کمره واړوئ
+camera_on	کمره روښانه
+camera_off	کمره بنده
+delivery	د رسولو زېرمه
+log	د اپ لاګ
+key	خصوصي کیلي
+key_body	لاندې د اپ پټنوم ولیکئ، بیا کیلي وښایئ. دا کار یوازې په یوه خصوصي ځای کې وکړئ.
+backup	بیک اپ صادر کړئ
+backup_body	کوډ شوې د کیليو زېرمه خوندي کوي. په بل وسیله کې د خلاصولو لپاره به بیا هم د اپ پټنوم ته اړتیا ولرئ.
+password	پټنوم بدل کړئ
+password_body	د اپ اوسنی پټنوم ولیکئ، بیا نوی پټنوم دوه ځله. زاړه بیک اپونه لا هم په زاړه پټنوم خلاصېږي، نو له دې وروسته نوی بیک اپ صادر کړئ.
+about	د Ghal Bol په اړه
+about_body	له سر تر سره کوډ شوی پیغام رسوونکی. هره وسیله د خبرو خپل ریکارډ ساتي.
+no_status	هېڅ حالت نه دی ټاکل شوی
+save_backup	خپل بیک اپ خوندي کړئ
+save_backup_body	د چیټ له کارولو مخکې کوډ شوی بیک اپ خوندي کړئ. دا هویت له دې بیک اپ او د اپ له پټنوم پرته بېرته نه شي راګرځېدلی.
+back	شاته
+join_go	ګډون وکړئ
+add_go	اړیکه زیاته کړئ
+add_short	زیات کړئ
+toggle	بلاک بدل کړئ
+refresh	تازه کړئ
+show_key	کیلي وښایئ
+save	بیک اپ خوندي کړئ
+change	پټنوم بدل کړئ
+save_status	حالت خوندي کړئ
+speaker	سپیکر
+speaker_off	سپیکر بند
+must_save	له دوام مخکې بیک اپ خوندي کړئ.
+enter_password	لومړی د دې بیک اپ لپاره د اپ پټنوم ولیکئ.
+choose_file	د کیليو زېرمې د بیک اپ فایل وټاکئ.
+press_back_again_exit	د وتلو لپاره بیا «شاته» کېکاږئ
+added	اړیکه زیاته شوه
+saved_prefix	خوندي شو
+
+# ——— Identity screen ———
+create_identity	هویت جوړ کړئ
+import_identity	هویت راوړئ
+hint_unlock	د دې وسیلې د خلاصولو لپاره خپل پټنوم ولیکئ.
+hint_unlock_long	د دې وسیلې د خلاصولو لپاره خپل پټنوم ولیکئ. د اپ پټنوم په دې وسیله کې ستاسو هویت کوډ کوي او هېڅکله هېڅ سرور ته نه لېږل کېږي.
+hint_create	یو پټنوم او الګوریتم وټاکئ. د اپ پټنوم په دې وسیله کې ستاسو هویت کوډ کوي او هېڅکله هېڅ سرور ته نه لېږل کېږي.
+hint_import_key	یوه خصوصي کیلي پېست کړئ او د هغې الګوریتم وټاکئ (secp256k1، ed25519 یا ecdsa-p256).
+import_existing_key	موجوده کیلي راوړئ
+create_new_identity	نوی هویت جوړ کړئ
+password_hint	پټنوم
+private_key_hex	خصوصي کیلي (هېګز)
+show	ښودل
+hide	پټول
+unlock_with_biometrics	د ګوتې نښې یا مخ په واسطه خلاصول
+delete_identity	له دې وسیلې هویت ړنګ کړئ
+import_keystore_backup	د کیليو زېرمې بیک اپ راوړئ
+import_backup_body	د کیليو زېرمې بشپړ JSON پېست کړئ (هغه فایل چې د ghalbol-keystore.json په نوم خوندي شوی). هماغه د اپ پټنوم وکاروئ چې د خلاصولو په پاڼه کې یې لیکئ.
+import	راوړل
+choose_keystore_backup	د خپلې کیليو زېرمې بیک اپ وټاکئ
+still_unlocking	لا خلاصېږي…
+unlocking	خلاصېږي…
+waiting_for_biometrics	د ګوتې نښې یا مخ په تمه…
+locked_hint	د چیټونو د لیدو لپاره خپل پټنوم ولیکئ. شبکه نښلول شوې پاتې کېږي.
+save_backup_first_body	دا هویت تر هغه وخته یوازې په دې وسیله کې شته چې کوډ شوی بیک اپ صادر نه کړئ. هغه خوندي کړئ، بیا فایل او د اپ پټنوم یوځای وساتئ.
+
+# ——— Hub, chats and contacts ———
+search_contacts	اړیکې ولټوئ…
+no_chats_yet	تر اوسه هېڅ چیټ نشته
+no_chats_body	د 1:1 چیټ د پیلولو لپاره QR سکین کړئ یا بلنه پېست کړئ.
+no_matches	هېڅ ونه موندل شو
+try_different_search	بله لټون وازمویئ.
+select_a_chat	یو چیټ وټاکئ
+tap_to_open_chat	د چیټ د خلاصولو لپاره ټک کړئ
+you_key	تاسو  {key}
+you	تاسو
+contact	اړیکه
+unknown	نامعلوم
+message	پیغام
+no_messages_yet	تر اوسه هېڅ پیغام نشته
+scan	سکین
+trust_unknown_text	تاسو لا دا کس نه دی زیات کړی.
+download	ډاونلوډ
+open	خلاصول
+save_short	خوندي کړئ
+file	فایل
+downloaded	ډاونلوډ شو
+downloading	ډاونلوډ کېږي…
+tap_download	«ډاونلوډ» ټک کړئ
+playing	غږېږي
+voice_note_secs	غږیز پیغام  {secs} ثانیې
+voice_note_progress	غږیز پیغام  {elapsed} / {total}
+release_to_send	{time} · د لېږلو لپاره یې پرېږدئ
+unmute	غږ خلاص کړئ
+send_a_file	فایل ولېږئ
+joining	ګډون کېږي…
+contacts_pane_body	هغه کسان چې ورسره خبرې کوئ. د عامه کیلي له لارې یې زیات کړئ، نوم یې بدل کړئ یا یې لرې کړئ. بلاک کول یوازې په دې وسیله کې اغېز لري.
+nav_contacts	اړیکې — د عامه کیلي له لارې زیاتول، نوم بدلول یا لرې کول
+nav_blocked	بلاک شوې اړیکې — هغه کسان چې په دې وسیله کې مو بلاک کړي
+contacts_help_no_chat	د یوې اړیکې د نوم بدلولو یا لرې کولو لپاره لومړی د هغې چیټ خلاص کړئ. د نوم بدلولو لپاره په «ښکاره نوم» کې نوی نوم ولیکئ او «خوندي کړئ» ټک کړئ؛ د لرې کولو لپاره نوم تش پرېږدئ او «خوندي کړئ» ټک کړئ.
+contacts_help_open_chat	خلاص چیټ: {key}\nپه «ښکاره نوم» کې نوی نوم ولیکئ ← «خوندي کړئ» د نوم بدلولو لپاره.\nنوم پاک کړئ او «خوندي کړئ» ټک کړئ ترڅو لرې شي.
+
+# ——— Invite ———
+invite_pane_body	خپله بلنه شریکه کړئ ترڅو مېلمه ستاسو عامه کیلي وساتي او زنګ ووهي. تاسو ته لومړی د هغه کیلي نه ده پکار.
+show_qr_invitation	د QR بلنه وښایئ
+copy_invitation_link	د بلنې لینک کاپي کړئ
+copy_public_key	عامه کیلي کاپي کړئ
+join_someone	له یو چا سره ګډون
+nav_paste_invite	د بلنې لینک یا ghalbol:// پته پېست کړئ
+nav_scan_invite	د بلنې QR په کمره سکین کړئ
+nav_qr_picture	د QR له انځور څخه ګډون — PNG یا JPEG
+your_qr_invitation	ستاسو د QR بلنه
+invite_qr_body	دا QR ستاسو د https://ghalbol.com بلنه لري (عامه کیلي او ښکاره نوم). بل کس «ګډون» ټک کوي او دا کوډ سکین کوي، یا لینک پېست کوي.
+copy_link	لینک کاپي کړئ
+invitation_link	د بلنې لینک
+scan_body	کمره د Ghal Bol د بلنې QR ته ونیسئ (https://ghalbol.com/connect/… یا ghalbol://). ژوندۍ مخکتنه لاندې ده؛ سکین تر هغه دوام کوي چې بلنه ولوستل شي یا تاسو «شاته» ټک کړئ.
+scan_again	بیا سکین کړئ
+choose_qr_picture	د QR انځور وټاکئ
+pictures	انځورونه
+
+# ——— Settings ———
+your_identity	ستاسو هویت
+identity_blurb	QR او د بلنې لینکونه ستاسو د هویت عامه کیلي لري — نه IP پتې. کله چې څوک تاسو زیات کړي، اپ تاسو د همغږۍ سرور، هماغه Wi‑Fi، یا هغه وخت مومي چې تاسو ورسره ونښلئ.
+identity_detail	نوم‌ځای: {namespace}\nهویت (دا شریک کړئ):\n{key}
+display_name_title	په بلنو کې ښکاره نوم
+display_name_help	اختیاري نوم چې مېلمانه یې ستاسو د QR د سکین پر وخت ویني. په دې وسیله کې خوندي کېږي.
+your_name_optional	ستاسو نوم (اختیاري)
+save_display_name	ښکاره نوم خوندي کړئ
+backup_title	بیک اپ او خصوصي کیلي
+nav_show_key	خصوصي کیلي وښایئ
+nav_export_backup	بیک اپ صادر کړئ
+nav_change_password	پټنوم بدل کړئ
+enable_biometric_unlock	د ګوتې نښې خلاصول فعال کړئ
+disable_biometric_unlock	د ګوتې نښې خلاصول غیرفعال کړئ
+secret_help	د پټې کیلي د لیدو لپاره د اپ پټنوم اړین دی. بیک اپونه له پټنوم سره یوځای وساتئ.
+nav_language	ژبه — د دې اپ د ښودنې ژبه
+nav_delivery	د رسولو زېرمه
+nav_log	د اپ لاګ — د دې ناستې تشخیص
+nav_about	شتون او په اړه
+language_body	د دې اپ ژبه وټاکئ. اصلي نومونه د اپ سره راغلو فونټونو ته اړتیا لري.
+current_password	اوسنی پټنوم
+new_password	نوی پټنوم
+confirm_new_password	نوی پټنوم تایید کړئ
+paste_keystore_backup	د کیليو زېرمې JSON بیک اپ پېست کړئ
+public_key	عامه کیلي
+display_name	ښکاره نوم
+custom_status	خپل حالت
+status_available	شته
+status_busy	بوخت
+status_away	لرې
+status_in_call	په زنګ کې
+clear	پاکول
+biometric_unlock	د ګوتې نښې خلاصول
+biometric_body	د اپ پټنوم ولیکئ، بیا یې د ګوتې نښې یا مخ په واسطه تایید کړئ. ستاسو پټنوم په Android Keystore کې کوډ شوی پاتې کېږي؛ هر وخت کولی شئ په پټنوم هم خلاص یې کړئ.
+enable	فعالول
+loading_delivery_mailbox	د رسولو صندوق راپورته کېږي…
+extending_ttl	د ساتلو موده (TTL) اوږدېږي…
+changing_password	پټنوم بدلېږي…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	نوی پیغام
+notify_voice_message	غږیز پیغام
+notify_file	فایل
+notify_open_app	Ghal Bol خلاص کړئ
+notify_incoming_call	راتلونکی زنګ
+notify_calling	{name} زنګ وهي
+notify_calling_tap_desktop	{name} زنګ وهي — په Ghal Bol کې د ځواب لپاره ټک کړئ
+notify_unlock_to_receive	د پیغامونو د ترلاسه کولو لپاره خپل پټنوم ولیکئ
+notify_boot_title	Ghal Bol بند دی — پیغامونه یا زنګونه نه شئ ترلاسه کولی
+notify_boot_body	ستاسو تلیفون بیا چالان شو، نو Ghal Bol ودرېد. دلته ټک کړئ ترڅو یې خلاص او قلف یې پرانیزئ. تر هغه چې دا ونه کړئ، نوي پیغامونه او زنګونه تاسو ته نه رسېږي.
+notify_update_title	Ghal Bol تازه شو — خلاص یې کړئ ترڅو پیغامونه ترلاسه کړئ
+notify_update_body	تازه کولو Ghal Bol بند کړ. دلته ټک کړئ ترڅو یې خلاص او قلف یې پرانیزئ. تر هغه چې دا ونه کړئ، نوي پیغامونه او زنګونه تاسو ته نه رسېږي.
+biometric_prompt_title	Ghal Bol خلاص کړئ
+biometric_prompt_subtitle	د ګوتې نښې یا مخ په واسطه تایید کړئ
+biometric_use_password	پټنوم وکاروئ
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	کمره ونه کارول شوه.
+err_video	ویډیو ونه لېږل شوه یا ونه ښودل شوه.
+err_sound	غږ ثبت یا غږول نه شو.
+err_voice_note	غږیز پیغام ثبت، لېږل یا غږول نه شو.
+err_call	زنګ ونه نښلېد یا دوام یې ونه کړ.
+err_file	فایل ونه لېږل شو، ترلاسه نه شو یا خوندي نه شو.
+err_picture	انځور ونه لوستل شو.
+err_invite	دا بلنه ونه لوستل شوه.
+err_identity	ستاسو هویت خلاص یا خوندي نه شو.
+err_security	یوه امنیتي ازموینه ناکامه شوه.
+err_network	د Ghal Bol شبکې ته لاسرسی ونه شو.
+err_message	پیغام پروسس نه شو.
+err_storage	په دې وسیله کې معلومات ولوستل یا ولیکل نه شول.
+err_other	یوه ستونزه پېښه شوه.
+
+# ——— Messages ———
+msg_algorithm_line	الګوریتم: {name}
+msg_app_password_required	د اپ پټنوم اړین دی.
+msg_app_password_too_long	د اپ پټنوم ډېر اوږد دی.
+msg_app_namespace_required	د اپ نوم‌ځای اړین دی.
+msg_invalid_app_namespace	د اپ نوم‌ځای سم نه دی.
+msg_too_many_unlock_attempts	د خلاصولو ډېرې هڅې وشوې. لږ وروسته بیا هڅه وکړئ.
+msg_wrong_password	پټنوم غلط دی، یا خوندي شوي معلومات خراب شوي دي.
+msg_biometric_not_available	د ګوتې نښې خلاصول شتون نه لري.
+msg_biometric_enabled	د ګوتې نښې خلاصول فعال شو. د هویت له پاڼې یې خلاصولی شئ.
+msg_identity_deleted	هویت له دې وسیلې ړنګ شو
+msg_backup_imported	بیک اپ راوړل شو
+msg_backup_saved_path	په {path} کې خوندي شو. دا فایل او د اپ پټنوم وساتئ. زاړه بیک اپونه لا هم په هغه پټنوم خلاصېږي چې پرې صادر شوي وو.
+msg_backup_saved_downloads	په ډاونلوډونو کې د ghalbol-keystore.json په نوم خوندي شو (د اپ په فایلونو کې هم ساتل کېږي). دا فایل او د اپ پټنوم وساتئ. زاړه بیک اپونه لا هم په هغه پټنوم خلاصېږي چې پرې صادر شوي وو.
+msg_backup_file_too_large	د بیک اپ فایل له {mb} MB لوی دی
+msg_backup_paste_too_large	پېست شوی بیک اپ له {mb} MB لوی دی
+msg_paste_keystore_backup	د کیليو زېرمې JSON بیک اپ پېست کړئ.
+msg_not_a_backup_json	دا د Ghal Bol د کیليو زېرمې JSON بیک اپ ته ورته نه ښکاري.
+msg_not_a_backup_file	دا فایل د کیليو زېرمې JSON بیک اپ نه دی.
+msg_reveal_key_warning	هر څوک چې دا کیلي او ستاسو پټنوم ولري، کولی شي دا هویت کنټرول کړي.
+msg_password_changed	پټنوم بدل شو. نوی بیک اپ صادر کړئ. زاړه بیک اپونه لا هم په زاړه پټنوم خلاصېږي.
+msg_enter_current_and_new	اوسنی پټنوم او یو نوی پټنوم ولیکئ.
+msg_passwords_do_not_match	نوی پټنوم او د هغه تایید سره سمون نه خوري.
+msg_choose_different_password	بل پټنوم وټاکئ.
+msg_still_changing_password	پټنوم لا بدلېږي…
+msg_unlock_to_send	د پیغامونو د لېږلو لپاره یې خلاص کړئ.
+msg_unlock_app_to_send	د پیغامونو د لېږلو لپاره اپ خلاص کړئ.
+msg_select_chat_first	لومړی یو چیټ وټاکئ
+msg_message_too_long	پیغام ډېر اوږد دی (تر {kb} KB پورې).
+msg_could_not_load_chat	چیټ پورته نه شو: {error}
+msg_network_error	شبکه: {error}
+msg_paste_invitation	د بلنې لینک پېست کړئ.
+msg_join_in_progress	ګډون لا دمخه روان دی.
+msg_could_not_start_join	ګډون پیل نه شو.
+msg_joined	له {key} سره ګډون وشو
+msg_contact_added	اړیکه زیاته شوه
+msg_added	زیات شو
+msg_removed	لرې شو
+msg_renamed	نوم بدل شو
+msg_blocked	بلاک شو
+msg_unblocked	بلاک لرې شو
+msg_open_chat_first	لومړی یو چیټ خلاص کړئ، بیا د هغې اړیکې نوم بدل کړئ یا یې لرې کړئ.
+msg_invitation_link_empty	د بلنې لینک تش دی.
+msg_invitation_copied	بلنه کاپي شوه
+msg_invitation_copied_join	بلنه کاپي شوه. په بله وسیله کې یې د «ګډون» لاندې پېست کړئ.
+msg_public_key_copied	عامه کیلي کاپي شوه
+msg_point_camera	کمره د بلنې QR ته ونیسئ…
+msg_scan_stopped	سکین ودرېد
+msg_no_picture_chosen	هېڅ انځور ونه ټاکل شو
+msg_no_picture_was_chosen	هېڅ انځور نه دی ټاکل شوی.
+msg_no_file_chosen	هېڅ فایل نه دی ټاکل شوی.
+msg_no_qr_in_picture	په دې انځور کې QR کوډ نشته
+msg_qr_scan_not_available	په دې وسیله کې د کمرې QR سکین شتون نه لري
+msg_qr_picture_not_available	په دې وسیله کې له انځور څخه د QR لوستل شتون نه لري
+msg_picture_too_large	انځور د سکین لپاره ډېر لوی دی.
+msg_picture_resolution_too_high	د انځور وضاحت د سکین لپاره ډېر لوړ دی.
+msg_empty_picture	انځور تش دی.
+msg_file_path_not_allowed	د دې فایل لاره اجازه نه لري.
+msg_chosen_file_too_large	ټاکل شوی فایل له {mb} MB لوی دی
+msg_file_queued	فایل په کتار کې دی
+msg_downloading	ډاونلوډ کېږي
+msg_resent	بیا ولېږل شو
+msg_opened	خلاص شو
+msg_playing	غږېږي
+msg_stopped	ودرېد
+msg_saved_to	په {path} کې خوندي شو
+msg_saved_to_downloads_as	په ډاونلوډونو کې د {name} په نوم خوندي شو
+msg_could_not_save_attachment	ضمیمه خوندي نه شوه: {error}
+msg_attachment_missing	د ضمیمې فایل نشته
+msg_attachment_too_large_to_save	د ضمیمې فایل د خوندي کولو لپاره ډېر لوی دی
+msg_attachment_too_large	د ضمیمې فایل ډېر لوی دی.
+msg_attachment_empty	ضمیمه تشه ده.
+msg_attachment_offer_expired	د ضمیمې وړاندیز پای ته رسېدلی دی.
+msg_attachment_offer_not_found	وړاندیز شوې ضمیمه ونه موندل شوه.
+msg_attachment_fetch_in_progress	د ضمیمې ډاونلوډ لا دمخه روان دی.
+msg_file_not_on_device	دا فایل لا په دې وسیله کې نشته.
+msg_no_failed_to_resend	د بیا لېږلو لپاره هېڅ ناکام پیغام نشته.
+msg_recording_too_short	ثبت ډېر لنډ دی
+msg_recording_discarded	ثبت پرېښودل شو
+msg_recording_empty	ثبت تش دی.
+msg_voice_note_sent	غږیز پیغام ولېږل شو
+msg_microphone_on	مایکروفون روښانه
+msg_microphone_off	مایکروفون بند
+msg_microphone_unavailable	مایکروفون شتون نه لري
+msg_no_microphone	هېڅ مایکروفون ونه موندل شو.
+msg_no_speaker	هېڅ سپیکر ونه موندل شو.
+msg_no_output_device	د غږ هېڅ اصلي وتونکې وسیله نشته.
+msg_no_camera	هېڅ کمره ونه موندل شوه.
+msg_camera_still_stopping	کمره لا دریږي — بیا هڅه وکړئ
+msg_camera_flip_android_only	د کمرې اړول یوازې په Android کې د ویډیو زنګ پر مهال شتون لري
+msg_no_video_camera_to_flip	د اړولو لپاره هېڅ فعاله ویډیو کمره نشته
+msg_no_active_call	هېڅ فعال زنګ نشته
+msg_no_active_call_lower	هېڅ فعال زنګ نشته.
+msg_no_incoming_call	هېڅ راتلونکی زنګ نشته
+msg_no_call_to_accept	د منلو لپاره هېڅ زنګ نشته.
+msg_no_outgoing_call	هېڅ وتونکی زنګ نشته.
+msg_call_already_active	له دې اړیکې سره لا دمخه زنګ روان دی.
+msg_too_many_calls	ډېر فعال زنګونه روان دي.
+msg_peer_busy	بل لوری بوخت دی.
+msg_no_connect_session	له بل لوري سره لا اړیکه نه ده جوړه شوې.
+msg_no_connect_session_wait	له بل لوري سره لا اړیکه نه ده جوړه شوې — صبر وکړئ تر څو ونښلي.
+msg_message_empty	پیغام تش دی.
+msg_message_body_empty	د پیغام متن تش دی.
+msg_public_key_invalid	عامه کیلي سمه نه ده.
+msg_invalid_peer	اړیکه سمه نه ده.
+msg_invalid_recipient	ترلاسه کوونکی سم نه دی.
+msg_peer_is_self	تاسو نه شئ کولی خپل هویت د اړیکې په توګه زیات کړئ.
+msg_not_an_invite	دا د Ghal Bol د نښلولو بلنه نه ده.
+msg_invite_too_long	د بلنې لینک ډېر اوږد دی.
+msg_not_unlocked	اپ لا نه دی خلاص شوی.
+msg_identity_not_unlocked	هویت لا نه دی خلاص شوی.
+msg_delivery_stopped	رسول ودرېدل.
+msg_p2p_not_running	د وسیلو ترمنځ مستقیمه اړیکه نه چلېږي.
+msg_not_available	شتون نه لري.
+msg_status_cleared	حالت پاک شو
+msg_status_saved	حالت خوندي شو: {status}
+msg_display_name_cleared	ښکاره نوم پاک شو
+msg_display_name_saved	ښکاره نوم خوندي شو — نوې بلنې به یې ولري
+msg_ttl_extended	د ساتلو موده (TTL) اوږده شوه
+msg_no_log_lines	تر اوسه په لاګ کې هېڅ کرښه نشته.
+msg_delivery_mailbox	د رسولو صندوق
+msg_delivery_connected	نښلول شوی: {connected}
+msg_delivery_url	پته: {url}
+msg_delivery_quota	برخه: {used} / {total} ({percent}%)
+msg_delivery_stored	خوندي شوي پیغامونه: {count}
+msg_alternate_path	Ghal Bol ته د رسېدو لپاره بدیله لاره کارول کېږي.
+msg_no_network	شبکه نشته — پیغامونه تر هغه په کتار کې پاتې کېږي چې وسیله آنلاین شي.
+msg_network_blocked_locally	داسې ښکاري چې دا شبکه په محلي توګه بنده ده (د Wi‑Fi ننوتل یا DNS). پیغامونه په کتار کې پاتې کېږي.
+msg_hosts_blocked	داسې ښکاري چې د Ghal Bol سرورونه په دې شبکه کې بند دي. که Tor شتون ولري، بدیله لاره ازمویل کېږي.
+msg_delivery_offline	رسول آفلاین دي — پیغام په کتار کې دی؛ کله چې د رسولو صندوق ته لاسرسی وشي، بل لوری به یې ترلاسه کړي.
+msg_delivery_offline_error	رسول آفلاین دي — پیغام په کتار کې دی. {error}
+msg_queued_until_online	تر آنلاین کېدو پورې په کتار کې
+msg_banner_incoming	راتلونکی زنګ · {name}
+msg_banner_calling	{name} ته زنګ وهل کېږي…
+msg_banner_connecting	نښلېږي · {name}
+msg_banner_voice	غږیز زنګ · {name} · له سر تر سره کوډ شوی
+msg_banner_video	ویډیو زنګ · {name} · له سر تر سره کوډ شوی
+msg_calling	زنګ وهل کېږي…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	غږیز پیغام {time}
+msg_preview_available	شته
+msg_preview_busy	بوخت
+msg_preview_away	لرې
+msg_preview_in_call	په زنګ کې
+msg_call_voice	غږیز زنګ
+msg_call_video	ویډیو زنګ
+msg_call_missed_voice	له لاسه وتلی غږیز زنګ
+msg_call_missed_video	له لاسه وتلی ویډیو زنګ
+msg_call_cancelled	{kind} · لغوه شو
+msg_call_duration	{kind} · {time}

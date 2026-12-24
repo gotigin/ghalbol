@@ -1,0 +1,128 @@
+# ru. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Меню
+close	Закрыть
+nav_site	Сайт
+nav_messenger	Мессенджер
+nav_linux	Linux
+privacy	Конфиденциальность
+nav_play	Play Store
+login	Вход
+play	Play
+home	Главная
+account	Аккаунт
+logout	Выйти
+terms	Условия
+support	Поддержка
+data_deletion	Удаление данных
+cancellation	Отмена подписки
+about	О нас
+back_home	На главную
+anonymous	Анонимно
+home_title	Ghal Bol — зашифрованный мессенджер
+hero_title	Зашифрованный чат, который принадлежит вам.
+hero_lede	Текст 1:1 и голосовые и видеозвонки — без номера телефона; ключи и записи на вашем устройстве.
+cta_see	Смотреть мессенджер
+cta_play	Скачать в Play
+hero_alt	Ghal Bol: в реальном времени, частно, сообщения и звонки напрямую между устройствами
+product_eyebrow	Продукт
+product_title	Мессенджер Ghal Bol
+product_lead	Продукт, который выходит под брендом Ghal Bol — зашифрованный текст напрямую между устройствами, уведомления о доставке и прочтении и собственные голосовые и видеозвонки между теми, кто в сети. Публичное имя приложения — Ghal Bol (com.ghalbol).
+feat_e2e_title	Чат от конца до конца
+feat_e2e_body	Сообщения запечатываются на вашем устройстве. Ящик доставки хранит только непрозрачный шифртекст, пока получатель его не подтвердит.
+feat_call_title	Голосовые и видеозвонки
+feat_call_body	Звонки соединяются напрямую по LAN, когда это возможно, иначе через лёгкий координационный мост, который никогда не расшифровывает медиа.
+feat_id_title	Личность на устройстве
+feat_id_body	Каждая установка создаёт локальную криптографическую личность. Приглашение по QR или ссылке — без номера телефона и без входа через соцсеть.
+cta_google_play	Google Play
+cta_linux_dl	Загрузка для Linux
+invite_eyebrow	Ghal Bol · Приглашения
+invite_band_title	Одно сканирование. Связь, когда вы в сети.
+invite_lead	Гость сканирует QR хозяина (или открывает ссылку-приглашение). Гость хранит открытый ключ хозяина и звонит. QR с обеих сторон никогда не нужен.
+invite_step1	Поделитесь ссылкой https://ghalbol.com/connect/… или QR из «Пригласить» в Ghal Bol.
+invite_step2	Другой человек открывает её в Ghal Bol (или сначала ставит приложение из Play или Linux).
+invite_step3	Когда оба доступны, чат и звонки соединяются — для звонков пути LAN и WAN идут параллельно.
+plat_eyebrow	Ghal Bol · Платформы
+plat_title	Сегодня Android и Linux
+plat_lead	Пакеты Windows собираются из того же рабочего пространства. Открытая загрузка на этом сайте — настольный пакет Linux; Android выходит в Google Play как com.ghalbol.
+plat_android	Android
+plat_android_body	Установите Ghal Bol из Play. Проверенные App Links открывают приглашения сразу в приложении, когда это возможно.
+cta_open_play	Открыть Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Распакуйте архив выпуска, затем ./install.sh (для пользователя) или ./run.sh, чтобы попробовать на месте.
+names_eyebrow	Имена
+names_title	Товарный знак, компания, бренд
+names_body	Gotigin — товарный знак (Там, где технология встречается с открытием). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED — компания. Ghal Bol — бренд продуктов для связи; этот сайт — ghalbol.com. Мессенджер — то, что выходит сегодня. Имена пакетов и домен остаются ghalbol — одно слово. Отдельного бренда в camel case нет.
+linux_eyebrow	Рабочий стол
+linux_title	Ghal Bol для Linux
+linux_lead	Производственный пакет x86_64. Распакуйте архив, затем запустите ./install.sh (для пользователя, в ~/.local) или ./run.sh, чтобы попробовать на месте.
+linux_download	Скачать пакет Linux
+invite_kicker	Приглашение
+invite_h1	Присоединиться в Ghal Bol
+invite_embedded_title	Открыто внутри другого приложения (например, WhatsApp)
+invite_embedded_body	Этот встроенный браузер не может открыть Ghal Bol. Нажмите меню и откройте страницу в Chrome или скопируйте ссылку приложения и вставьте её в Ghal Bol → Войти.
+invite_hint	Нажмите ниже «Открыть в Ghal Bol». Если ничего не произойдёт, скопируйте ссылку приложения и вставьте её в Ghal Bol (Войти).
+invite_open	Открыть в Ghal Bol
+copy_web	Копировать веб-ссылку
+copy_app	Копировать ссылку приложения
+invite_install	Установить приложение
+invite_bad	Используйте ссылку вида https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} скопировано
+copy_prompt	Скопируйте этот {label}
+label_web	Веб-ссылка
+label_app	Ссылка приложения
+acct_page_title	Аккаунт — Ghal Bol
+acct_home_aria	Главная Ghal Bol
+acct_nav_aria	Основное
+acct_lede	Войдите в Ghal Bol. Все варианты — почта, Google, Microsoft, GitHub или телефон.
+acct_continue_with	Продолжите через почту, провайдера или телефон.
+email	Эл. почта
+acct_name_optional	Имя (необязательно)
+acct_password	Пароль
+acct_continue	Продолжить
+acct_or_continue	или продолжить через
+acct_federated	Федеративный вход
+acct_phone	Телефон
+acct_mobile	Номер мобильного
+acct_phone_placeholder	+91…
+acct_send_sms	Отправить SMS-код
+acct_sms_code	SMS-код
+acct_confirm_code	Подтвердить код
+acct_signed_in	Вход выполнен
+acct_signed_in_as	Вы вошли как
+acct_status_label	Статус
+acct_resend_verify	Отправить письмо для подтверждения ещё раз
+acct_sign_out	Выйти
+err_invalid_email	Введите корректный адрес эл. почты.
+err_weak_password	Используйте пароль не короче 6 символов.
+err_wrong_password	Неверный пароль.
+err_invalid_credential	Неверная почта или пароль.
+err_popup_closed	Окно входа было закрыто.
+err_cancelled	Вход отменён.
+err_unauthorized_domain	Этот домен не авторизован для Firebase Auth.
+err_not_allowed	Этот способ входа пока не включён.
+err_too_many	Слишком много попыток. Повторите позже.
+err_invalid_phone	Укажите полный номер телефона с кодом страны (например, +91…).
+err_bad_code	Этот SMS-код неверен или истёк.
+err_generic	Что-то пошло не так.
+acct_no_email	(нет почты)
+acct_email_verified	Почта подтверждена
+acct_email_unverified	Почта ещё не подтверждена — проверьте входящие
+acct_phone_signed_in	Вход по телефону
+acct_you_are_in	Вы вошли.
+acct_verify_sent	Письмо для подтверждения отправлено — проверьте входящие
+notfound_title	Страница не найдена — Ghal Bol
+notfound_h1	Страница не найдена
+notfound_body	По этому адресу ничего нет. Ссылка-приглашение выглядит так: ghalbol.com/connect/… — проверьте, что она скопирована целиком.
+acct_auth_timeout	Не удалось связаться со службами входа. Проверьте подключение и обновите страницу.
+acct_sms_expired	Сеанс SMS истёк — запросите новый код.
+lang_search_placeholder	Поиск среди {n} языков…
+lang_search_label	Поиск языка
+lang_no_match	Совпадений нет
+boot_loading	Загрузка…
+boot_loading_pct	Загрузка {n} %
+boot_starting	Запуск…
+boot_slow	При медленном подключении загрузка может занять чуть больше времени.
+boot_failed	Не удалось загрузить страницу. Проверьте подключение.
+boot_failed_start	Не удалось запустить страницу. Попробуйте жёсткую перезагрузку.
+boot_no_webgl	Для этой страницы нужен WebGL, но в этом браузере он отключён.
+boot_reload	Перезагрузить

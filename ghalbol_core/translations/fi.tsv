@@ -1,0 +1,365 @@
+# Finnish — suomi (fi). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Avaa lukitus
+new_chat	Uusi keskustelu
+my_invitation	Oma kutsu
+join	Liity
+contacts	Yhteystiedot
+blocked_short	Estetyt
+delivery_short	Toimitus
+app_log	Sovellusloki
+private_key	Yksityinen avain
+backup_short	Varmuuskopio
+password_short	Salasana
+about_short	Tietoja
+language	Kieli
+lock	Lukitse
+log_out	Kirjaudu ulos
+older_messages	Vanhemmat viestit
+voice_call	Äänipuhelu
+video_call	Videopuhelu
+accept	Vastaa
+mute	Mykistä
+end_call	Lopeta puhelu
+block	Estä
+voice_note	Ääniviesti
+choose_file_short	Valitse tiedosto
+send	Lähetä
+scan_qr	Skannaa QR
+qr_picture	QR-kuva
+chats	Keskustelut
+invite	Kutsu
+settings	Asetukset
+remove	Poista
+share	Jaa kutsu
+paste	Liitä kutsulinkki
+paste_body	Liitä ghalbol://- tai https://ghalbol.com/connect/-linkki.
+add	Lisää yhteystieto julkisella avaimella
+add_body	Vieras tallentaa isännän julkisen avaimen. Isäntä ei tarvitse ensin sinun avaintasi.
+none	Ei vielä yhteystietoja
+blocked	Estetyt yhteystiedot
+blocked_empty	Ei estettyjä yhteystietoja. Liitä julkinen avain alle, niin voit estää jonkun, joka on jo listallasi.
+blocked_help	Liitä julkinen avain alle ja poista esto napauttamalla Vaihda esto.
+tap_to_resend	Lähetä uudelleen napauttamalla
+decline	Hylkää
+flip_camera	Käännä kamera
+camera_on	Kamera päälle
+camera_off	Kamera pois
+delivery	Toimitusvarasto
+log	Sovellusloki
+key	Yksityinen avain
+key_body	Anna sovelluksen salasana alle ja näytä sitten avain. Tee tämä vain yksityisessä paikassa.
+backup	Vie varmuuskopio
+backup_body	Tallentaa salatun avainsäilön. Tarvitset silti sovelluksen salasanan, jotta voit avata sen toisella laitteella.
+password	Vaihda salasana
+password_body	Kirjoita nykyinen sovelluksen salasana ja sitten uusi salasana kahdesti. Vanhat varmuuskopiot käyttävät yhä vanhaa salasanaa, joten vie tämän jälkeen uusi varmuuskopio.
+about	Tietoja sovelluksesta Ghal Bol
+about_body	Päästä päähän salattu viestisovellus. Jokainen laite säilyttää oman keskusteluhistoriansa.
+no_status	Tilaa ei ole asetettu
+save_backup	Tallenna varmuuskopio
+save_backup_body	Tallenna salattu varmuuskopio ennen keskustelujen käyttöä. Tätä identiteettiä ei voi palauttaa ilman sitä ja sovelluksen salasanaa.
+back	Takaisin
+join_go	Liity
+add_go	Lisää yhteystieto
+add_short	Lisää
+toggle	Vaihda esto
+refresh	Päivitä
+show_key	Näytä avain
+save	Tallenna varmuuskopio
+change	Vaihda salasana
+save_status	Tallenna tila
+speaker	Kaiutin
+speaker_off	Kaiutin pois
+must_save	Tallenna varmuuskopio ennen kuin jatkat.
+enter_password	Anna ensin tämän varmuuskopion sovellussalasana.
+choose_file	Valitse avainsäilön varmuuskopiotiedosto.
+press_back_again_exit	Poistu painamalla Takaisin uudelleen
+added	Yhteystieto lisätty
+saved_prefix	Tallennettu
+create_identity	Luo identiteetti
+import_identity	Tuo identiteetti
+hint_unlock	Avaa tämän laitteen lukitus salasanalla.
+hint_unlock_long	Avaa tämän laitteen lukitus salasanalla. Sovelluksen salasana salaa identiteettisi tällä laitteella, eikä sitä koskaan lähetetä palvelimelle.
+hint_create	Valitse salasana ja algoritmi. Sovelluksen salasana salaa identiteettisi tällä laitteella, eikä sitä koskaan lähetetä palvelimelle.
+hint_import_key	Liitä yksityinen avain ja valitse sen algoritmi (secp256k1, ed25519 tai ecdsa-p256).
+import_existing_key	Tuo olemassa oleva avain
+create_new_identity	Luo uusi identiteetti
+password_hint	Salasana
+private_key_hex	Yksityinen avain (heksa)
+show	Näytä
+hide	Piilota
+unlock_with_biometrics	Avaa biometriikalla
+delete_identity	Poista identiteetti tältä laitteelta
+import_keystore_backup	Tuo avainsäilön varmuuskopio
+import_backup_body	Liitä koko avainsäilön JSON (tiedosto, joka tallennettiin nimellä ghalbol-keystore.json). Käytä samaa sovelluksen salasanaa kuin lukitusnäytöllä.
+import	Tuo
+choose_keystore_backup	Valitse avainsäilön varmuuskopio
+still_unlocking	Avataan yhä…
+unlocking	Avataan…
+waiting_for_biometrics	Odotetaan biometriikkaa…
+locked_hint	Näytä keskustelut antamalla salasana. Verkkoyhteys pysyy päällä.
+save_backup_first_body	Tämä identiteetti on vain tällä laitteella, kunnes viet salatun varmuuskopion. Tallenna se ja säilytä tiedosto ja sovelluksen salasana yhdessä.
+search_contacts	Hae yhteystietoja…
+no_chats_yet	Ei vielä keskusteluja
+no_chats_body	Aloita 1:1-keskustelu skannaamalla QR tai liittämällä kutsu.
+no_matches	Ei tuloksia
+try_different_search	Kokeile toista hakua.
+select_a_chat	Valitse keskustelu
+tap_to_open_chat	Avaa keskustelu napauttamalla
+you_key	Sinä  {key}
+you	Sinä
+contact	Yhteystieto
+unknown	Tuntematon
+message	Viesti
+no_messages_yet	Ei vielä viestejä
+scan	Skannaa
+trust_unknown_text	Et ole vielä lisännyt tätä henkilöä.
+download	Lataa
+open	Avaa
+save_short	Tallenna
+file	Tiedosto
+downloaded	Ladattu
+downloading	Ladataan…
+tap_download	Napauta Lataa
+playing	Toistetaan
+voice_note_secs	Ääniviesti  {secs} s
+voice_note_progress	Ääniviesti  {elapsed} / {total}
+release_to_send	{time} · lähetä vapauttamalla
+unmute	Poista mykistys
+send_a_file	Lähetä tiedosto
+joining	Liitytään…
+contacts_pane_body	Ihmiset, joiden kanssa keskustelet. Lisää julkisella avaimella, nimeä uudelleen tai poista. Esto koskee vain tätä laitetta.
+nav_contacts	Yhteystiedot — lisää, nimeä uudelleen tai poista julkisella avaimella
+nav_blocked	Estetyt yhteystiedot — henkilöt, jotka estit tällä laitteella
+contacts_help_no_chat	Avaa ensin keskustelu, jos haluat nimetä yhteystiedon uudelleen tai poistaa sen. Kirjoita uusi nimi kenttään Näyttönimi ja valitse Tallenna; jos jätät nimen tyhjäksi ja valitset Tallenna, yhteystieto poistetaan.
+contacts_help_open_chat	Avoin keskustelu: {key}\nKirjoita uusi nimi kenttään Näyttönimi → Tallenna nimeää uudelleen.\nTyhjennä nimi ja valitse Tallenna, niin yhteystieto poistetaan.
+invite_pane_body	Jaa kutsusi, jotta vieras voi tallentaa julkisen avaimesi ja soittaa. Et tarvitse ensin hänen avaintaan.
+show_qr_invitation	Näytä QR-kutsu
+copy_invitation_link	Kopioi kutsulinkki
+copy_public_key	Kopioi julkinen avain
+join_someone	Liity jonkun kutsulla
+nav_paste_invite	Liitä kutsulinkki tai ghalbol://-URI
+nav_scan_invite	Skannaa kutsun QR kameralla
+nav_qr_picture	Liity QR-kuvasta — PNG tai JPEG
+your_qr_invitation	QR-kutsusi
+invite_qr_body	QR sisältää https://ghalbol.com-kutsusi (julkinen avain ja näyttönimi). Toinen henkilö napauttaa Liity ja skannaa koodin tai liittää linkin.
+copy_link	Kopioi linkki
+invitation_link	Kutsulinkki
+scan_body	Osoita kameralla Ghal Bol -kutsun QR-koodia (https://ghalbol.com/connect/… tai ghalbol://). Esikatselu näkyy alla; skannaus jatkuu, kunnes kutsu luetaan tai palaat Takaisin.
+scan_again	Skannaa uudelleen
+choose_qr_picture	Valitse QR-kuva
+pictures	Kuvat
+your_identity	Identiteettisi
+identity_blurb	QR ja kutsulinkit sisältävät identiteettisi julkisen avaimen — eivät IP-osoitteita. Kun joku lisää sinut, sovellus löytää sinut koordinaatiopalvelun tai saman Wi‑Fi-verkon kautta tai kun itse yhdistät häneen.
+identity_detail	Nimiavaruus: {namespace}\nIdentiteetti (jaa tämä):\n{key}
+display_name_title	Näyttönimi kutsuissa
+display_name_help	Valinnainen nimi, jonka vieraat näkevät skannatessaan QR-koodisi. Tallennetaan tälle laitteelle.
+your_name_optional	Nimesi (valinnainen)
+save_display_name	Tallenna näyttönimi
+backup_title	Varmuuskopio ja yksityinen avain
+nav_show_key	Näytä yksityinen avain
+nav_export_backup	Vie varmuuskopio
+nav_change_password	Vaihda salasana
+enable_biometric_unlock	Ota biometrinen avaus käyttöön
+disable_biometric_unlock	Poista biometrinen avaus käytöstä
+secret_help	Salaisen avaimen näyttämiseen tarvitaan sovelluksen salasana. Säilytä varmuuskopiot salasanasi kanssa.
+nav_language	Kieli — tämän sovelluksen näyttökieli
+nav_delivery	Toimitusvarasto
+nav_log	Sovellusloki — istunnon diagnostiikka
+nav_about	Tavoitettavuus ja tietoja
+language_body	Valitse tämän sovelluksen kieli. Kielten omat nimet tarvitsevat sovelluksen mukana tulevat fontit.
+current_password	Nykyinen salasana
+new_password	Uusi salasana
+confirm_new_password	Vahvista uusi salasana
+paste_keystore_backup	Liitä avainsäilön JSON-varmuuskopio
+public_key	Julkinen avain
+display_name	Näyttönimi
+custom_status	Oma tila
+status_available	Tavoitettavissa
+status_busy	Varattu
+status_away	Poissa
+status_in_call	Puhelussa
+clear	Tyhjennä
+biometric_unlock	Biometrinen avaus
+biometric_body	Anna sovelluksen salasana ja vahvista sormenjäljellä tai kasvoilla. Salasanasi pysyy salattuna Android Keystoressa; voit aina avata lukituksen myös salasanalla.
+enable	Ota käyttöön
+loading_delivery_mailbox	Ladataan toimituspostilaatikkoa…
+extending_ttl	Pidennetään TTL:ää…
+changing_password	Vaihdetaan salasanaa…
+notify_new_message	Uusi viesti
+notify_voice_message	Ääniviesti
+notify_file	Tiedosto
+notify_open_app	Avaa Ghal Bol
+notify_incoming_call	Saapuva puhelu
+notify_calling	{name} soittaa
+notify_calling_tap_desktop	{name} soittaa — vastaa Ghal Bol -sovelluksessa napauttamalla
+notify_unlock_to_receive	Anna salasana, jotta voit vastaanottaa viestejä
+notify_boot_title	Ghal Bol ei ole käynnissä — et voi vastaanottaa viestejä tai puheluja
+notify_boot_body	Puhelimesi käynnistyi uudelleen, joten Ghal Bol pysähtyi. Avaa sovellus ja sen lukitus napauttamalla tätä. Siihen asti uudet viestit ja puhelut eivät tavoita sinua.
+notify_update_title	Ghal Bol päivitettiin — avaa se, jotta saat edelleen viestejä
+notify_update_body	Päivitys sulki Ghal Bol -sovelluksen. Avaa sovellus ja sen lukitus napauttamalla tätä. Siihen asti uudet viestit ja puhelut eivät tavoita sinua.
+biometric_prompt_title	Avaa Ghal Bol
+biometric_prompt_subtitle	Vahvista biometriikalla
+biometric_use_password	Käytä salasanaa
+fmt_error_detail	{reason} ({detail})
+err_camera	Kameraa ei voitu käyttää.
+err_video	Videota ei voitu lähettää tai näyttää.
+err_sound	Ääntä ei voitu tallentaa tai toistaa.
+err_voice_note	Ääniviestiä ei voitu tallentaa, lähettää tai toistaa.
+err_call	Puhelua ei voitu yhdistää tai jatkaa.
+err_file	Tiedostoa ei voitu lähettää, vastaanottaa tai tallentaa.
+err_picture	Kuvaa ei voitu lukea.
+err_invite	Tätä kutsua ei voitu lukea.
+err_identity	Identiteettiäsi ei voitu avata tai tallentaa.
+err_security	Turvatarkistus epäonnistui.
+err_network	Ghal Bol -verkkoon ei saatu yhteyttä.
+err_message	Viestiä ei voitu käsitellä.
+err_storage	Tietoja ei voitu lukea tai kirjoittaa tällä laitteella.
+err_other	Jokin meni vikaan.
+msg_algorithm_line	Algoritmi: {name}
+msg_app_password_required	Sovelluksen salasana vaaditaan.
+msg_app_password_too_long	Sovelluksen salasana on liian pitkä.
+msg_app_namespace_required	Sovelluksen nimiavaruus vaaditaan.
+msg_invalid_app_namespace	Sovelluksen nimiavaruus ei kelpaa.
+msg_too_many_unlock_attempts	Liian monta avausyritystä. Yritä hetken päästä uudelleen.
+msg_wrong_password	Väärä salasana, tai tallennetut tiedot ovat vioittuneet.
+msg_biometric_not_available	Biometrinen avaus ei ole käytettävissä.
+msg_biometric_enabled	Biometrinen avaus on otettu käyttöön. Voit avata lukituksen identiteettinäytöltä.
+msg_identity_deleted	Identiteetti poistettu tältä laitteelta
+msg_backup_imported	Varmuuskopio tuotu
+msg_backup_saved_path	Tallennettu: {path}. Säilytä tämä tiedosto ja sovelluksen salasana. Vanhat varmuuskopiot käyttävät yhä salasanaa, jolla ne vietiin.
+msg_backup_saved_downloads	Tallennettu Lataukset-kansioon nimellä ghalbol-keystore.json (myös sovelluksen tiedostoihin). Säilytä tämä tiedosto ja sovelluksen salasana. Vanhat varmuuskopiot käyttävät yhä salasanaa, jolla ne vietiin.
+msg_backup_file_too_large	Varmuuskopiotiedosto on suurempi kuin {mb} MB
+msg_backup_paste_too_large	Liitetty varmuuskopio on suurempi kuin {mb} MB
+msg_paste_keystore_backup	Liitä avainsäilön JSON-varmuuskopio.
+msg_not_a_backup_json	Tämä ei näytä Ghal Bol -avainsäilön JSON-varmuuskopiolta.
+msg_not_a_backup_file	Tämä tiedosto ei ole avainsäilön JSON-varmuuskopio.
+msg_reveal_key_warning	Kuka tahansa, jolla on tämä avain ja salasanasi, voi hallita tätä identiteettiä.
+msg_password_changed	Salasana vaihdettu. Vie uusi varmuuskopio. Vanhat varmuuskopiot käyttävät yhä vanhaa salasanaa.
+msg_enter_current_and_new	Anna nykyinen salasana ja uusi salasana.
+msg_passwords_do_not_match	Uusi salasana ja vahvistus eivät täsmää.
+msg_choose_different_password	Valitse eri salasana.
+msg_still_changing_password	Salasanaa vaihdetaan yhä…
+msg_unlock_to_send	Avaa lukitus, jotta voit lähettää viestejä.
+msg_unlock_app_to_send	Avaa sovelluksen lukitus, jotta voit lähettää viestejä.
+msg_select_chat_first	Valitse ensin keskustelu
+msg_message_too_long	Viesti on liian pitkä (enintään {kb} KB).
+msg_could_not_load_chat	Keskustelua ei voitu ladata: {error}
+msg_network_error	Verkko: {error}
+msg_paste_invitation	Liitä kutsulinkki.
+msg_join_in_progress	Liittyminen on jo käynnissä.
+msg_could_not_start_join	Liittymistä ei voitu aloittaa.
+msg_joined	Liitytty: {key}
+msg_contact_added	Yhteystieto lisätty
+msg_added	Lisätty
+msg_removed	Poistettu
+msg_renamed	Nimetty uudelleen
+msg_blocked	Estetty
+msg_unblocked	Esto poistettu
+msg_open_chat_first	Avaa ensin keskustelu ja nimeä sitten yhteystieto uudelleen tai poista se.
+msg_invitation_link_empty	Kutsulinkki on tyhjä.
+msg_invitation_copied	Kutsu kopioitu
+msg_invitation_copied_join	Kutsu kopioitu. Liitä se toisella laitteella kohtaan Liity.
+msg_public_key_copied	Julkinen avain kopioitu
+msg_point_camera	Osoita kameralla kutsun QR-koodia…
+msg_scan_stopped	Skannaus pysäytetty
+msg_no_picture_chosen	Kuvaa ei valittu
+msg_no_picture_was_chosen	Kuvaa ei valittu.
+msg_no_file_chosen	Tiedostoa ei valittu.
+msg_no_qr_in_picture	Kuvassa ei ole QR-koodia
+msg_qr_scan_not_available	QR-koodin skannaus kameralla ei ole käytettävissä tällä laitteella
+msg_qr_picture_not_available	QR-kuvien lukeminen ei ole käytettävissä tällä laitteella
+msg_picture_too_large	Kuva on liian suuri skannattavaksi.
+msg_picture_resolution_too_high	Kuvan tarkkuus on liian suuri skannattavaksi.
+msg_empty_picture	Kuva on tyhjä.
+msg_file_path_not_allowed	Tämä tiedostopolku ei ole sallittu.
+msg_chosen_file_too_large	Valittu tiedosto on suurempi kuin {mb} MB
+msg_file_queued	Tiedosto jonossa
+msg_downloading	Ladataan
+msg_resent	Lähetetty uudelleen
+msg_opened	Avattu
+msg_playing	Toistetaan
+msg_stopped	Pysäytetty
+msg_saved_to	Tallennettu: {path}
+msg_saved_to_downloads_as	Tallennettu Lataukset-kansioon nimellä {name}
+msg_could_not_save_attachment	Liitettä ei voitu tallentaa: {error}
+msg_attachment_missing	Liitetiedosto puuttuu
+msg_attachment_too_large_to_save	Liitetiedosto on liian suuri tallennettavaksi
+msg_attachment_too_large	Liitetiedosto on liian suuri.
+msg_attachment_empty	Liite on tyhjä.
+msg_attachment_offer_expired	Liite ei ole enää saatavilla.
+msg_attachment_offer_not_found	Liitettä ei löytynyt.
+msg_attachment_fetch_in_progress	Liitettä ladataan jo.
+msg_file_not_on_device	Tiedosto ei ole vielä tällä laitteella.
+msg_no_failed_to_resend	Uudelleen lähetettäviä epäonnistuneita viestejä ei ole.
+msg_recording_too_short	Tallenne on liian lyhyt
+msg_recording_discarded	Tallenne hylätty
+msg_recording_empty	Tallenne on tyhjä.
+msg_voice_note_sent	Ääniviesti lähetetty
+msg_microphone_on	Mikrofoni päällä
+msg_microphone_off	Mikrofoni pois
+msg_microphone_unavailable	Mikrofoni ei ole käytettävissä
+msg_no_microphone	Mikrofonia ei löytynyt.
+msg_no_speaker	Kaiutinta ei löytynyt.
+msg_no_output_device	Äänen oletustoistolaitetta ei löytynyt.
+msg_no_camera	Kameraa ei löytynyt.
+msg_camera_still_stopping	Kamera pysähtyy vielä — yritä uudelleen
+msg_camera_flip_android_only	Kameran voi kääntää vain Androidilla videopuhelun aikana
+msg_no_video_camera_to_flip	Käännettävää videokameraa ei ole käytössä
+msg_no_active_call	Ei käynnissä olevaa puhelua
+msg_no_active_call_lower	Käynnissä olevaa puhelua ei ole.
+msg_no_incoming_call	Ei saapuvaa puhelua
+msg_no_call_to_accept	Ei puhelua, johon vastata.
+msg_no_outgoing_call	Lähtevää puhelua ei ole.
+msg_call_already_active	Puhelu tämän yhteystiedon kanssa on jo käynnissä.
+msg_too_many_calls	Liian monta puhelua käynnissä.
+msg_peer_busy	Toinen henkilö on varattu.
+msg_no_connect_session	Yhteyttä toiseen henkilöön ei ole vielä.
+msg_no_connect_session_wait	Yhteyttä toiseen henkilöön ei ole vielä — odota, kunnes yhteys muodostuu.
+msg_message_empty	Viesti on tyhjä.
+msg_message_body_empty	Viestin sisältö on tyhjä.
+msg_public_key_invalid	Julkinen avain ei kelpaa.
+msg_invalid_peer	Toisen henkilön tunniste ei kelpaa.
+msg_invalid_recipient	Vastaanottaja ei kelpaa.
+msg_peer_is_self	Et voi lisätä omaa identiteettiäsi yhteystiedoksi.
+msg_not_an_invite	Tämä ei ole Ghal Bol -kutsu.
+msg_invite_too_long	Kutsulinkki on liian pitkä.
+msg_not_unlocked	Sovelluksen lukitusta ei ole avattu.
+msg_identity_not_unlocked	Identiteetin lukitusta ei ole avattu.
+msg_delivery_stopped	Viestien toimitus on pysäytetty.
+msg_p2p_not_running	Suora yhteys ei ole käynnissä.
+msg_not_available	Ei käytettävissä.
+msg_status_cleared	Tila tyhjennetty
+msg_status_saved	Tila tallennettu: {status}
+msg_display_name_cleared	Näyttönimi tyhjennetty
+msg_display_name_saved	Näyttönimi tallennettu — uudet kutsut sisältävät sen
+msg_ttl_extended	TTL pidennetty
+msg_no_log_lines	Ei vielä lokirivejä.
+msg_delivery_mailbox	Toimituspostilaatikko
+msg_delivery_connected	Yhdistetty: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kiintiö: {used} / {total} ({percent} %)
+msg_delivery_stored	Tallennetut viestit: {count}
+msg_alternate_path	Ghal Bol -verkkoon yhdistetään vaihtoehtoista reittiä.
+msg_no_network	Ei verkkoa — viestit odottavat jonossa, kunnes laite on verkossa.
+msg_network_blocked_locally	Tämä verkko näyttää olevan estetty paikallisesti (Wi‑Fi-kirjautuminen tai DNS). Viestit odottavat jonossa.
+msg_hosts_blocked	Ghal Bol -palvelimet näyttävät olevan estettyjä tässä verkossa. Kokeillaan vaihtoehtoista reittiä, jos Tor on käytettävissä.
+msg_delivery_offline	Toimitus ei ole yhteydessä — viesti on jonossa; vastaanottaja saa sen, kun postilaatikko on tavoitettavissa.
+msg_delivery_offline_error	Toimitus ei ole yhteydessä — viesti on jonossa. {error}
+msg_queued_until_online	Jonossa, kunnes yhteys palaa
+msg_banner_incoming	Saapuva puhelu · {name}
+msg_banner_calling	Soitetaan: {name}…
+msg_banner_connecting	Yhdistetään · {name}
+msg_banner_voice	Äänipuhelu · {name} · Päästä päähän salattu
+msg_banner_video	Videopuhelu · {name} · Päästä päähän salattu
+msg_calling	Soitetaan…
+msg_preview_voice	Ääniviesti {time}
+msg_preview_available	Tavoitettavissa
+msg_preview_busy	Varattu
+msg_preview_away	Poissa
+msg_preview_in_call	Puhelussa
+msg_call_voice	Äänipuhelu
+msg_call_video	Videopuhelu
+msg_call_missed_voice	Vastaamaton äänipuhelu
+msg_call_missed_video	Vastaamaton videopuhelu
+msg_call_cancelled	{kind} · peruttu
+msg_call_duration	{kind} · {time}

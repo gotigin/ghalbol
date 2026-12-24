@@ -1,0 +1,365 @@
+# Bengali — বাংলা (bn). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	আনলক
+new_chat	নতুন চ্যাট
+my_invitation	আমার আমন্ত্রণ
+join	যোগ দিন
+contacts	পরিচিতি
+blocked_short	ব্লক করা
+delivery_short	ডেলিভারি
+app_log	অ্যাপ লগ
+private_key	প্রাইভেট কী
+backup_short	ব্যাকআপ
+password_short	পাসওয়ার্ড
+about_short	সম্পর্কে
+language	ভাষা
+lock	লক
+log_out	লগ আউট
+older_messages	পুরোনো মেসেজ
+voice_call	ভয়েস কল
+video_call	ভিডিও কল
+accept	ধরুন
+mute	মিউট
+end_call	কল কাটুন
+block	ব্লক
+voice_note	ভয়েস নোট
+choose_file_short	ফাইল বাছুন
+send	পাঠান
+scan_qr	QR স্ক্যান
+qr_picture	QR ছবি
+chats	চ্যাট
+invite	আমন্ত্রণ
+settings	সেটিংস
+remove	সরান
+share	আমন্ত্রণ শেয়ার করুন
+paste	আমন্ত্রণ লিঙ্ক পেস্ট করুন
+paste_body	একটি ghalbol:// বা https://ghalbol.com/connect/ লিঙ্ক পেস্ট করুন।
+add	পাবলিক কী দিয়ে পরিচিতি যোগ করুন
+add_body	অতিথি হোস্টের পাবলিক কী সেভ করেন। হোস্টের আগে আপনার কী লাগবে না।
+none	এখনও কোনো পরিচিতি নেই
+blocked	ব্লক করা পরিচিতি
+blocked_empty	কোনো ব্লক করা পরিচিতি নেই। তালিকায় থাকা কাউকে ব্লক করতে নিচে তাঁর পাবলিক কী পেস্ট করুন।
+blocked_help	আনব্লক করতে নিচে পাবলিক কী পেস্ট করে «ব্লক চালু/বন্ধ» চাপুন।
+tap_to_resend	আবার পাঠাতে ট্যাপ করুন
+decline	প্রত্যাখ্যান
+flip_camera	ক্যামেরা ঘোরান
+camera_on	ক্যামেরা চালু
+camera_off	ক্যামেরা বন্ধ
+delivery	ডেলিভারি স্টোরেজ
+log	অ্যাপ লগ
+key	প্রাইভেট কী
+key_body	নিচে আপনার অ্যাপ পাসওয়ার্ড দিন, তারপর কী দেখুন। শুধু নিরিবিলি জায়গায় এটা করুন।
+backup	ব্যাকআপ এক্সপোর্ট
+backup_body	এনক্রিপ্ট করা কী-স্টোর সেভ করে। অন্য ডিভাইসে খুলতে তবুও আপনার অ্যাপ পাসওয়ার্ড লাগবে।
+password	পাসওয়ার্ড বদলান
+password_body	আপনার বর্তমান অ্যাপ পাসওয়ার্ড দিন, তারপর নতুন পাসওয়ার্ড দুবার দিন। পুরোনো ব্যাকআপে পুরোনো পাসওয়ার্ডই থাকবে, তাই এরপর নতুন ব্যাকআপ এক্সপোর্ট করুন।
+about	Ghal Bol সম্পর্কে
+about_body	এন্ড-টু-এন্ড এনক্রিপ্টেড মেসেঞ্জার। প্রতিটি ডিভাইস নিজের কথোপকথন নিজে রাখে।
+no_status	কোনো স্ট্যাটাস নেই
+save_backup	আপনার ব্যাকআপ সেভ করুন
+save_backup_body	চ্যাট শুরুর আগে এনক্রিপ্ট করা ব্যাকআপ সেভ করুন। এটি আর আপনার অ্যাপ পাসওয়ার্ড ছাড়া এই পরিচয় ফেরত পাওয়া যাবে না।
+back	ফিরে যান
+join_go	যোগ দিন
+add_go	পরিচিতি যোগ করুন
+add_short	যোগ করুন
+toggle	ব্লক চালু/বন্ধ
+refresh	রিফ্রেশ
+show_key	কী দেখান
+save	ব্যাকআপ সেভ করুন
+change	পাসওয়ার্ড বদলান
+save_status	স্ট্যাটাস সেভ করুন
+speaker	স্পিকার
+speaker_off	স্পিকার বন্ধ
+must_save	এগোনোর আগে ব্যাকআপ সেভ করুন।
+enter_password	আগে এই ব্যাকআপের অ্যাপ পাসওয়ার্ড দিন।
+choose_file	একটি কী-স্টোর ব্যাকআপ ফাইল বাছুন।
+press_back_again_exit	বেরোতে আবার «ফিরে যান» চাপুন
+added	পরিচিতি যোগ হয়েছে
+saved_prefix	সেভ হয়েছে
+create_identity	পরিচয় তৈরি করুন
+import_identity	পরিচয় ইমপোর্ট করুন
+hint_unlock	এই ডিভাইস আনলক করতে পাসওয়ার্ড দিন।
+hint_unlock_long	এই ডিভাইস আনলক করতে পাসওয়ার্ড দিন। অ্যাপ পাসওয়ার্ড এই ডিভাইসে আপনার পরিচয় এনক্রিপ্ট করে রাখে এবং কখনও কোনো সার্ভারে পাঠানো হয় না।
+hint_create	একটি পাসওয়ার্ড ও অ্যালগরিদম বাছুন। অ্যাপ পাসওয়ার্ড এই ডিভাইসে আপনার পরিচয় এনক্রিপ্ট করে রাখে এবং কখনও কোনো সার্ভারে পাঠানো হয় না।
+hint_import_key	একটি প্রাইভেট কী পেস্ট করুন এবং তার অ্যালগরিদম বাছুন (secp256k1, ed25519 বা ecdsa-p256)।
+import_existing_key	আগের কী ইমপোর্ট করুন
+create_new_identity	নতুন পরিচয় তৈরি করুন
+password_hint	পাসওয়ার্ড
+private_key_hex	প্রাইভেট কী (হেক্স)
+show	দেখান
+hide	লুকান
+unlock_with_biometrics	বায়োমেট্রিক দিয়ে আনলক
+delete_identity	এই ডিভাইস থেকে পরিচয় মুছুন
+import_keystore_backup	কী-স্টোর ব্যাকআপ ইমপোর্ট করুন
+import_backup_body	পুরো কী-স্টোর JSON পেস্ট করুন (যে ফাইলটি ghalbol-keystore.json নামে সেভ হয়েছিল)। আনলক স্ক্রিনে যে অ্যাপ পাসওয়ার্ড দেন, সেটিই দিন।
+import	ইমপোর্ট
+choose_keystore_backup	আপনার কী-স্টোর ব্যাকআপ বাছুন
+still_unlocking	এখনও আনলক হচ্ছে…
+unlocking	আনলক হচ্ছে…
+waiting_for_biometrics	বায়োমেট্রিকের অপেক্ষায়…
+locked_hint	চ্যাট দেখতে পাসওয়ার্ড দিন। নেটওয়ার্ক সংযুক্ত থাকে।
+save_backup_first_body	এনক্রিপ্ট করা ব্যাকআপ এক্সপোর্ট না করা পর্যন্ত এই পরিচয় শুধু এই ডিভাইসেই আছে। সেভ করুন, তারপর ফাইল আর অ্যাপ পাসওয়ার্ড একসঙ্গে যত্নে রাখুন।
+search_contacts	পরিচিতি খুঁজুন…
+no_chats_yet	এখনও কোনো চ্যাট নেই
+no_chats_body	1:1 চ্যাট শুরু করতে QR স্ক্যান করুন বা আমন্ত্রণ পেস্ট করুন।
+no_matches	কিছু মেলেনি
+try_different_search	অন্যভাবে খুঁজে দেখুন।
+select_a_chat	একটি চ্যাট বাছুন
+tap_to_open_chat	চ্যাট খুলতে ট্যাপ করুন
+you_key	আপনি  {key}
+you	আপনি
+contact	পরিচিতি
+unknown	অজানা
+message	মেসেজ
+no_messages_yet	এখনও কোনো মেসেজ নেই
+scan	স্ক্যান
+trust_unknown_text	আপনি এখনও এই ব্যক্তিকে পরিচিতিতে যোগ করেননি।
+download	ডাউনলোড
+open	খুলুন
+save_short	সেভ
+file	ফাইল
+downloaded	ডাউনলোড হয়েছে
+downloading	ডাউনলোড হচ্ছে…
+tap_download	ডাউনলোড চাপুন
+playing	চলছে
+voice_note_secs	ভয়েস নোট  {secs} সে.
+voice_note_progress	ভয়েস নোট  {elapsed} / {total}
+release_to_send	{time} · ছাড়লে পাঠানো হবে
+unmute	আনমিউট
+send_a_file	ফাইল পাঠান
+joining	যোগ দেওয়া হচ্ছে…
+contacts_pane_body	যাঁদের সঙ্গে আপনি চ্যাট করেন। পাবলিক কী দিয়ে যোগ করুন, নাম বদলান বা সরান। ব্লক শুধু এই ডিভাইসেই কাজ করে।
+nav_contacts	পরিচিতি — পাবলিক কী দিয়ে যোগ করুন, নাম বদলান বা সরান
+nav_blocked	ব্লক করা পরিচিতি — এই ডিভাইসে যাঁদের ব্লক করেছেন
+contacts_help_no_chat	কোনো পরিচিতির নাম বদলাতে বা সরাতে আগে তাঁর চ্যাট খুলুন। নাম বদলাতে «প্রদর্শিত নাম»-এ নতুন নাম লিখে সেভ করুন; সরাতে নাম খালি রেখে সেভ করুন।
+contacts_help_open_chat	খোলা চ্যাট: {key}\nনাম বদলাতে «প্রদর্শিত নাম»-এ নতুন নাম লিখুন → সেভ।\nসরাতে নাম মুছে সেভ করুন।
+invite_pane_body	আপনার আমন্ত্রণ শেয়ার করুন, যাতে অতিথি আপনার পাবলিক কী সেভ করে কল করতে পারেন। আগে তাঁর কী আপনার লাগবে না।
+show_qr_invitation	QR আমন্ত্রণ দেখান
+copy_invitation_link	আমন্ত্রণ লিঙ্ক কপি করুন
+copy_public_key	পাবলিক কী কপি করুন
+join_someone	কারও সঙ্গে যোগ দিন
+nav_paste_invite	আমন্ত্রণ লিঙ্ক বা ghalbol:// URI পেস্ট করুন
+nav_scan_invite	ক্যামেরা দিয়ে আমন্ত্রণ QR স্ক্যান করুন
+nav_qr_picture	QR ছবি থেকে যোগ দিন — PNG বা JPEG
+your_qr_invitation	আপনার QR আমন্ত্রণ
+invite_qr_body	এই QR-এ আপনার https://ghalbol.com আমন্ত্রণ আছে (পাবলিক কী ও প্রদর্শিত নাম)। অন্যজন «যোগ দিন» চেপে এই কোড স্ক্যান করবেন, বা লিঙ্কটি পেস্ট করবেন।
+copy_link	লিঙ্ক কপি করুন
+invitation_link	আমন্ত্রণ লিঙ্ক
+scan_body	ক্যামেরা একটি Ghal Bol আমন্ত্রণ QR-এর দিকে ধরুন (https://ghalbol.com/connect/… বা ghalbol://)। নিচে সরাসরি ছবি দেখা যাবে; আমন্ত্রণ পড়া না হওয়া বা আপনি ফিরে না যাওয়া পর্যন্ত স্ক্যান চলবে।
+scan_again	আবার স্ক্যান করুন
+choose_qr_picture	একটি QR ছবি বাছুন
+pictures	ছবি
+your_identity	আপনার পরিচয়
+identity_blurb	QR ও আমন্ত্রণ লিঙ্কে আপনার পরিচয়ের পাবলিক কী থাকে — IP ঠিকানা নয়। কেউ আপনাকে যোগ করার পর অ্যাপ সমন্বয় সার্ভার, একই ওয়াই-ফাই, বা আপনি তাঁর সঙ্গে সংযোগ করলে আপনাকে খুঁজে পায়।
+identity_detail	নেমস্পেস: {namespace}\nপরিচয় (এটি শেয়ার করুন):\n{key}
+display_name_title	আমন্ত্রণে প্রদর্শিত নাম
+display_name_help	আপনার QR স্ক্যান করলে অতিথিরা যে নাম দেখবেন (ঐচ্ছিক)। এই ডিভাইসে সেভ থাকে।
+your_name_optional	আপনার নাম (ঐচ্ছিক)
+save_display_name	প্রদর্শিত নাম সেভ করুন
+backup_title	ব্যাকআপ ও প্রাইভেট কী
+nav_show_key	প্রাইভেট কী দেখান
+nav_export_backup	ব্যাকআপ এক্সপোর্ট
+nav_change_password	পাসওয়ার্ড বদলান
+enable_biometric_unlock	বায়োমেট্রিক আনলক চালু করুন
+disable_biometric_unlock	বায়োমেট্রিক আনলক বন্ধ করুন
+secret_help	গোপন কী দেখতে অ্যাপ পাসওয়ার্ড লাগে। ব্যাকআপ আর পাসওয়ার্ড একসঙ্গে রাখুন।
+nav_language	ভাষা — এই অ্যাপের প্রদর্শনের ভাষা
+nav_delivery	ডেলিভারি স্টোরেজ
+nav_log	অ্যাপ লগ — এই সেশনের ডায়াগনস্টিক্স
+nav_about	উপলভ্যতা ও সম্পর্কে
+language_body	এই অ্যাপের ভাষা বাছুন। নিজস্ব লিপিতে নাম দেখাতে সঙ্গে থাকা ফন্ট লাগে।
+current_password	বর্তমান পাসওয়ার্ড
+new_password	নতুন পাসওয়ার্ড
+confirm_new_password	নতুন পাসওয়ার্ড আবার দিন
+paste_keystore_backup	কী-স্টোর JSON ব্যাকআপ পেস্ট করুন
+public_key	পাবলিক কী
+display_name	প্রদর্শিত নাম
+custom_status	নিজের স্ট্যাটাস
+status_available	উপলভ্য
+status_busy	ব্যস্ত
+status_away	দূরে
+status_in_call	কলে আছেন
+clear	মুছুন
+biometric_unlock	বায়োমেট্রিক আনলক
+biometric_body	আপনার অ্যাপ পাসওয়ার্ড দিন, তারপর আঙুলের ছাপ বা মুখ দিয়ে নিশ্চিত করুন। পাসওয়ার্ড অ্যান্ড্রয়েড কী-স্টোরে এনক্রিপ্ট করা থাকে; যেকোনো সময় পাসওয়ার্ড দিয়েও আনলক করতে পারবেন।
+enable	চালু করুন
+loading_delivery_mailbox	ডেলিভারি মেলবক্স লোড হচ্ছে…
+extending_ttl	TTL বাড়ানো হচ্ছে…
+changing_password	পাসওয়ার্ড বদলানো হচ্ছে…
+notify_new_message	নতুন মেসেজ
+notify_voice_message	ভয়েস মেসেজ
+notify_file	ফাইল
+notify_open_app	Ghal Bol খুলুন
+notify_incoming_call	ইনকামিং কল
+notify_calling	{name} কল করছেন
+notify_calling_tap_desktop	{name} কল করছেন — Ghal Bol-এ ধরতে ট্যাপ করুন
+notify_unlock_to_receive	মেসেজ পেতে পাসওয়ার্ড দিন
+notify_boot_title	Ghal Bol বন্ধ — মেসেজ বা কল আসবে না
+notify_boot_body	ফোন রিস্টার্ট হওয়ায় Ghal Bol বন্ধ হয়ে গেছে। খুলে আনলক করতে এখানে ট্যাপ করুন। তা না করা পর্যন্ত নতুন মেসেজ ও কল আপনার কাছে পৌঁছাবে না।
+notify_update_title	Ghal Bol আপডেট হয়েছে — মেসেজ পেতে থাকতে খুলুন
+notify_update_body	আপডেটের ফলে Ghal Bol বন্ধ হয়ে গেছে। খুলে আনলক করতে এখানে ট্যাপ করুন। তা না করা পর্যন্ত নতুন মেসেজ ও কল আপনার কাছে পৌঁছাবে না।
+biometric_prompt_title	Ghal Bol আনলক করুন
+biometric_prompt_subtitle	বায়োমেট্রিক দিয়ে নিশ্চিত করুন
+biometric_use_password	পাসওয়ার্ড ব্যবহার করুন
+fmt_error_detail	{reason} ({detail})
+err_camera	ক্যামেরা ব্যবহার করা যায়নি।
+err_video	ভিডিও পাঠানো বা দেখানো যায়নি।
+err_sound	শব্দ রেকর্ড বা চালানো যায়নি।
+err_voice_note	ভয়েস মেসেজ রেকর্ড, পাঠানো বা চালানো যায়নি।
+err_call	কল সংযুক্ত হয়নি বা চালু রাখা যায়নি।
+err_file	ফাইল পাঠানো, পাওয়া বা সেভ করা যায়নি।
+err_picture	ছবিটি পড়া যায়নি।
+err_invite	এই আমন্ত্রণটি পড়া যায়নি।
+err_identity	আপনার পরিচয় খোলা বা সেভ করা যায়নি।
+err_security	একটি নিরাপত্তা যাচাই ব্যর্থ হয়েছে।
+err_network	Ghal Bol নেটওয়ার্কে পৌঁছানো যায়নি।
+err_message	মেসেজটি প্রক্রিয়া করা যায়নি।
+err_storage	এই ডিভাইসে ডেটা পড়া বা লেখা যায়নি।
+err_other	কিছু একটা গোলমাল হয়েছে।
+msg_algorithm_line	অ্যালগরিদম: {name}
+msg_app_password_required	অ্যাপ পাসওয়ার্ড দিতে হবে।
+msg_app_password_too_long	অ্যাপ পাসওয়ার্ড খুব লম্বা।
+msg_app_namespace_required	অ্যাপ নেমস্পেস দিতে হবে।
+msg_invalid_app_namespace	অ্যাপ নেমস্পেস সঠিক নয়।
+msg_too_many_unlock_attempts	অনেকবার আনলকের চেষ্টা হয়েছে। একটু পরে আবার চেষ্টা করুন।
+msg_wrong_password	পাসওয়ার্ড ভুল, অথবা সেভ করা ডেটা নষ্ট হয়ে গেছে।
+msg_biometric_not_available	বায়োমেট্রিক আনলক উপলভ্য নয়।
+msg_biometric_enabled	বায়োমেট্রিক আনলক চালু হয়েছে। পরিচয় স্ক্রিন থেকে আনলক করতে পারবেন।
+msg_identity_deleted	এই ডিভাইস থেকে পরিচয় মুছে ফেলা হয়েছে
+msg_backup_imported	ব্যাকআপ ইমপোর্ট হয়েছে
+msg_backup_saved_path	{path}-এ সেভ হয়েছে। এই ফাইল আর আপনার অ্যাপ পাসওয়ার্ড রেখে দিন। পুরোনো ব্যাকআপ খুলতে সেই সময়ের পাসওয়ার্ডই লাগবে।
+msg_backup_saved_downloads	ডাউনলোডস-এ ghalbol-keystore.json নামে সেভ হয়েছে (অ্যাপের ফাইলেও রাখা আছে)। এই ফাইল আর আপনার অ্যাপ পাসওয়ার্ড রেখে দিন। পুরোনো ব্যাকআপ খুলতে সেই সময়ের পাসওয়ার্ডই লাগবে।
+msg_backup_file_too_large	ব্যাকআপ ফাইল {mb} MB-এর বেশি বড়
+msg_backup_paste_too_large	পেস্ট করা ব্যাকআপ {mb} MB-এর বেশি বড়
+msg_paste_keystore_backup	কী-স্টোর JSON ব্যাকআপ পেস্ট করুন।
+msg_not_a_backup_json	এটি Ghal Bol কী-স্টোর ব্যাকআপ JSON বলে মনে হচ্ছে না।
+msg_not_a_backup_file	এই ফাইলটি কী-স্টোর ব্যাকআপ JSON নয়।
+msg_reveal_key_warning	এই কী আর আপনার পাসওয়ার্ড যার কাছে থাকবে, সে এই পরিচয় নিয়ন্ত্রণ করতে পারবে।
+msg_password_changed	পাসওয়ার্ড বদলানো হয়েছে। নতুন ব্যাকআপ এক্সপোর্ট করুন। পুরোনো ব্যাকআপে পুরোনো পাসওয়ার্ডই থাকবে।
+msg_enter_current_and_new	বর্তমান পাসওয়ার্ড আর একটি নতুন পাসওয়ার্ড দিন।
+msg_passwords_do_not_match	নতুন পাসওয়ার্ড আর নিশ্চিতকরণ মিলছে না।
+msg_choose_different_password	অন্য একটি পাসওয়ার্ড বাছুন।
+msg_still_changing_password	এখনও পাসওয়ার্ড বদলানো হচ্ছে…
+msg_unlock_to_send	মেসেজ পাঠাতে আনলক করুন।
+msg_unlock_app_to_send	মেসেজ পাঠাতে অ্যাপ আনলক করুন।
+msg_select_chat_first	আগে একটি চ্যাট বাছুন
+msg_message_too_long	মেসেজ খুব লম্বা (সর্বোচ্চ {kb} KB)।
+msg_could_not_load_chat	চ্যাট লোড করা যায়নি: {error}
+msg_network_error	নেটওয়ার্ক: {error}
+msg_paste_invitation	একটি আমন্ত্রণ লিঙ্ক পেস্ট করুন।
+msg_join_in_progress	যোগ দেওয়া আগে থেকেই চলছে।
+msg_could_not_start_join	যোগ দেওয়া শুরু করা যায়নি।
+msg_joined	{key}-এর সঙ্গে যোগ দেওয়া হয়েছে
+msg_contact_added	পরিচিতি যোগ হয়েছে
+msg_added	যোগ হয়েছে
+msg_removed	সরানো হয়েছে
+msg_renamed	নাম বদলানো হয়েছে
+msg_blocked	ব্লক করা হয়েছে
+msg_unblocked	আনব্লক করা হয়েছে
+msg_open_chat_first	আগে চ্যাট খুলুন, তারপর সেই পরিচিতির নাম বদলান বা সরান।
+msg_invitation_link_empty	আমন্ত্রণ লিঙ্ক খালি।
+msg_invitation_copied	আমন্ত্রণ কপি হয়েছে
+msg_invitation_copied_join	আমন্ত্রণ কপি হয়েছে। অন্য ডিভাইসে «যোগ দিন»-এ গিয়ে পেস্ট করুন।
+msg_public_key_copied	পাবলিক কী কপি হয়েছে
+msg_point_camera	ক্যামেরা একটি আমন্ত্রণ QR-এর দিকে ধরুন…
+msg_scan_stopped	স্ক্যান বন্ধ হয়েছে
+msg_no_picture_chosen	কোনো ছবি বাছা হয়নি
+msg_no_picture_was_chosen	কোনো ছবি বাছা হয়নি।
+msg_no_file_chosen	কোনো ফাইল বাছা হয়নি।
+msg_no_qr_in_picture	ছবিতে কোনো QR কোড নেই
+msg_qr_scan_not_available	এই ডিভাইসে ক্যামেরা দিয়ে QR স্ক্যান করা যায় না
+msg_qr_picture_not_available	এই ডিভাইসে ছবি থেকে QR পড়া যায় না
+msg_picture_too_large	ছবিটি স্ক্যান করার জন্য খুব বড়।
+msg_picture_resolution_too_high	ছবির রেজোলিউশন স্ক্যান করার জন্য খুব বেশি।
+msg_empty_picture	ছবিটি খালি।
+msg_file_path_not_allowed	এই ফাইলের পাথ অনুমোদিত নয়।
+msg_chosen_file_too_large	বাছা ফাইলটি {mb} MB-এর বেশি বড়
+msg_file_queued	ফাইল পাঠানোর সারিতে আছে
+msg_downloading	ডাউনলোড হচ্ছে
+msg_resent	আবার পাঠানো হয়েছে
+msg_opened	খোলা হয়েছে
+msg_playing	চলছে
+msg_stopped	থেমেছে
+msg_saved_to	{path}-এ সেভ হয়েছে
+msg_saved_to_downloads_as	ডাউনলোডস-এ {name} নামে সেভ হয়েছে
+msg_could_not_save_attachment	সংযুক্ত ফাইল সেভ করা যায়নি: {error}
+msg_attachment_missing	সংযুক্ত ফাইলটি পাওয়া যাচ্ছে না
+msg_attachment_too_large_to_save	সংযুক্ত ফাইলটি সেভ করার জন্য খুব বড়
+msg_attachment_too_large	সংযুক্ত ফাইলটি খুব বড়।
+msg_attachment_empty	সংযুক্ত ফাইলটি খালি।
+msg_attachment_offer_expired	ফাইল নেওয়ার সময় পেরিয়ে গেছে।
+msg_attachment_offer_not_found	ফাইলটি আর পাওয়া যাচ্ছে না।
+msg_attachment_fetch_in_progress	ফাইলটি আগে থেকেই ডাউনলোড হচ্ছে।
+msg_file_not_on_device	ফাইলটি এখনও এই ডিভাইসে আসেনি।
+msg_no_failed_to_resend	আবার পাঠানোর মতো কোনো ব্যর্থ মেসেজ নেই।
+msg_recording_too_short	রেকর্ডিং খুব ছোট
+msg_recording_discarded	রেকর্ডিং বাতিল হয়েছে
+msg_recording_empty	রেকর্ডিং খালি।
+msg_voice_note_sent	ভয়েস নোট পাঠানো হয়েছে
+msg_microphone_on	মাইক্রোফোন চালু
+msg_microphone_off	মাইক্রোফোন বন্ধ
+msg_microphone_unavailable	মাইক্রোফোন পাওয়া যাচ্ছে না
+msg_no_microphone	কোনো মাইক্রোফোন পাওয়া যায়নি।
+msg_no_speaker	কোনো স্পিকার পাওয়া যায়নি।
+msg_no_output_device	শব্দ বাজানোর কোনো ডিভাইস পাওয়া যায়নি।
+msg_no_camera	কোনো ক্যামেরা পাওয়া যায়নি।
+msg_camera_still_stopping	ক্যামেরা এখনও বন্ধ হচ্ছে — আবার চেষ্টা করুন
+msg_camera_flip_android_only	ক্যামেরা ঘোরানো শুধু অ্যান্ড্রয়েডে ভিডিও কলের সময় করা যায়
+msg_no_video_camera_to_flip	ঘোরানোর মতো চালু ভিডিও ক্যামেরা নেই
+msg_no_active_call	কোনো চলতি কল নেই
+msg_no_active_call_lower	কোনো চলতি কল নেই।
+msg_no_incoming_call	কোনো ইনকামিং কল নেই
+msg_no_call_to_accept	ধরার মতো কোনো কল নেই।
+msg_no_outgoing_call	কোনো আউটগোয়িং কল নেই।
+msg_call_already_active	এই পরিচিতির সঙ্গে আগে থেকেই একটি কল চলছে।
+msg_too_many_calls	একসঙ্গে অনেক কল চলছে।
+msg_peer_busy	অন্যজন ব্যস্ত আছেন।
+msg_no_connect_session	অন্যজনের সঙ্গে এখনও সংযোগ হয়নি।
+msg_no_connect_session_wait	অন্যজনের সঙ্গে এখনও সংযোগ হয়নি — সংযুক্ত হওয়া পর্যন্ত অপেক্ষা করুন।
+msg_message_empty	মেসেজ খালি।
+msg_message_body_empty	মেসেজে কিছু লেখা নেই।
+msg_public_key_invalid	পাবলিক কী সঠিক নয়।
+msg_invalid_peer	এই পরিচিতি সঠিক নয়।
+msg_invalid_recipient	প্রাপক সঠিক নয়।
+msg_peer_is_self	নিজেকে পরিচিতি হিসেবে যোগ করা যায় না।
+msg_not_an_invite	এটি Ghal Bol আমন্ত্রণ নয়।
+msg_invite_too_long	আমন্ত্রণ লিঙ্কটি খুব লম্বা।
+msg_not_unlocked	অ্যাপ আনলক করা নেই।
+msg_identity_not_unlocked	পরিচয় আনলক করা নেই।
+msg_delivery_stopped	ডেলিভারি বন্ধ আছে।
+msg_p2p_not_running	সরাসরি সংযোগ চালু নেই।
+msg_not_available	উপলভ্য নয়।
+msg_status_cleared	স্ট্যাটাস মুছে ফেলা হয়েছে
+msg_status_saved	স্ট্যাটাস সেভ হয়েছে: {status}
+msg_display_name_cleared	প্রদর্শিত নাম মুছে ফেলা হয়েছে
+msg_display_name_saved	প্রদর্শিত নাম সেভ হয়েছে — নতুন আমন্ত্রণে এটি থাকবে
+msg_ttl_extended	TTL বাড়ানো হয়েছে
+msg_no_log_lines	এখনও কোনো লগ নেই।
+msg_delivery_mailbox	ডেলিভারি মেলবক্স
+msg_delivery_connected	সংযুক্ত: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	কোটা: {used} / {total} ({percent}%)
+msg_delivery_stored	জমা মেসেজ: {count}
+msg_alternate_path	Ghal Bol-এ পৌঁছাতে বিকল্প পথ ব্যবহার করা হচ্ছে।
+msg_no_network	নেটওয়ার্ক নেই — ডিভাইস অনলাইন না হওয়া পর্যন্ত মেসেজ সারিতে থাকবে।
+msg_network_blocked_locally	এই নেটওয়ার্ক স্থানীয়ভাবে আটকানো মনে হচ্ছে (ওয়াই-ফাই লগইন বা DNS)। মেসেজ সারিতে থাকবে।
+msg_hosts_blocked	এই নেটওয়ার্কে Ghal Bol-এর সার্ভার আটকানো মনে হচ্ছে। Tor থাকলে বিকল্প পথে চেষ্টা করা হচ্ছে।
+msg_delivery_offline	ডেলিভারি অফলাইন — মেসেজ সারিতে আছে; মেলবক্সে পৌঁছানো গেলে অন্যজন পাবেন।
+msg_delivery_offline_error	ডেলিভারি অফলাইন — মেসেজ সারিতে আছে। {error}
+msg_queued_until_online	অনলাইন না হওয়া পর্যন্ত সারিতে
+msg_banner_incoming	ইনকামিং কল · {name}
+msg_banner_calling	{name}-কে কল করা হচ্ছে…
+msg_banner_connecting	সংযোগ হচ্ছে · {name}
+msg_banner_voice	ভয়েস কল · {name} · এন্ড-টু-এন্ড এনক্রিপ্টেড
+msg_banner_video	ভিডিও কল · {name} · এন্ড-টু-এন্ড এনক্রিপ্টেড
+msg_calling	কল করা হচ্ছে…
+msg_preview_voice	ভয়েস মেসেজ {time}
+msg_preview_available	উপলভ্য
+msg_preview_busy	ব্যস্ত
+msg_preview_away	দূরে
+msg_preview_in_call	কলে আছেন
+msg_call_voice	ভয়েস কল
+msg_call_video	ভিডিও কল
+msg_call_missed_voice	মিসড ভয়েস কল
+msg_call_missed_video	মিসড ভিডিও কল
+msg_call_cancelled	{kind} · বাতিল
+msg_call_duration	{kind} · {time}

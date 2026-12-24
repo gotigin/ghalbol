@@ -1,0 +1,365 @@
+# Catalan — català (ca). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Desbloqueja
+new_chat	Xat nou
+my_invitation	La meva invitació
+join	Uneix-t'hi
+contacts	Contactes
+blocked_short	Bloquejats
+delivery_short	Lliurament
+app_log	Registre de l'aplicació
+private_key	Clau privada
+backup_short	Còpia de seguretat
+password_short	Contrasenya
+about_short	Quant a
+language	Idioma
+lock	Bloqueja
+log_out	Tanca la sessió
+older_messages	Missatges anteriors
+voice_call	Trucada de veu
+video_call	Videotrucada
+accept	Accepta
+mute	Silencia
+end_call	Penja
+block	Bloqueja
+voice_note	Nota de veu
+choose_file_short	Tria un fitxer
+send	Envia
+scan_qr	Escaneja el QR
+qr_picture	Imatge QR
+chats	Xats
+invite	Convida
+settings	Configuració
+remove	Elimina
+share	Comparteix la invitació
+paste	Enganxa l'enllaç d'invitació
+paste_body	Enganxa un enllaç ghalbol:// o https://ghalbol.com/connect/.
+add	Afegeix un contacte per clau pública
+add_body	El convidat desa la clau pública de l'amfitrió. L'amfitrió no necessita la teva primer.
+none	Encara no hi ha contactes
+blocked	Contactes bloquejats
+blocked_empty	No hi ha contactes bloquejats. Enganxa una clau pública a sota per bloquejar algú que ja és a la teva llista.
+blocked_help	Enganxa una clau pública a sota i toca Bloqueja/desbloqueja per desbloquejar-lo.
+tap_to_resend	Toca per tornar a enviar
+decline	Rebutja
+flip_camera	Gira la càmera
+camera_on	Càmera activada
+camera_off	Càmera desactivada
+delivery	Emmagatzematge de lliurament
+log	Registre de l'aplicació
+key	Clau privada
+key_body	Introdueix la contrasenya de l'aplicació a sota i després mostra la clau. Fes-ho només en un lloc privat.
+backup	Exporta la còpia de seguretat
+backup_body	Desa el magatzem de claus xifrat. Igualment necessitaràs la contrasenya de l'aplicació per desbloquejar-lo en un altre dispositiu.
+password	Canvia la contrasenya
+password_body	Escriu la contrasenya actual de l'aplicació i després la nova dues vegades. Les còpies antigues continuen fent servir la contrasenya antiga, així que després exporta'n una de nova.
+about	Quant a Ghal Bol
+about_body	Missatgeria xifrada d'extrem a extrem. Cada dispositiu conserva el seu propi historial.
+no_status	Sense estat
+save_backup	Desa la còpia de seguretat
+save_backup_body	Desa la còpia de seguretat xifrada abans de xatejar. Sense ella i sense la contrasenya de l'aplicació, aquesta identitat no es pot recuperar.
+back	Enrere
+join_go	Uneix-t'hi
+add_go	Afegeix el contacte
+add_short	Afegeix
+toggle	Bloqueja/desbloqueja
+refresh	Actualitza
+show_key	Mostra la clau
+save	Desa la còpia
+change	Canvia la contrasenya
+save_status	Desa l'estat
+speaker	Altaveu
+speaker_off	Altaveu desactivat
+must_save	Desa la còpia de seguretat abans de continuar.
+enter_password	Primer introdueix la contrasenya de l'aplicació d'aquesta còpia.
+choose_file	Tria un fitxer de còpia del magatzem de claus.
+press_back_again_exit	Torna a prémer Enrere per sortir
+added	Contacte afegit
+saved_prefix	Desat
+create_identity	Crea una identitat
+import_identity	Importa una identitat
+hint_unlock	Introdueix la contrasenya per desbloquejar aquest dispositiu.
+hint_unlock_long	Introdueix la contrasenya per desbloquejar aquest dispositiu. La contrasenya de l'aplicació xifra la teva identitat en aquest dispositiu i mai no s'envia a cap servidor.
+hint_create	Tria una contrasenya i un algorisme. La contrasenya de l'aplicació xifra la teva identitat en aquest dispositiu i mai no s'envia a cap servidor.
+hint_import_key	Enganxa una clau privada i tria'n l'algorisme (secp256k1, ed25519 o ecdsa-p256).
+import_existing_key	Importa una clau existent
+create_new_identity	Crea una identitat nova
+password_hint	Contrasenya
+private_key_hex	Clau privada (hex)
+show	Mostra
+hide	Amaga
+unlock_with_biometrics	Desbloqueja amb biometria
+delete_identity	Suprimeix la identitat d'aquest dispositiu
+import_keystore_backup	Importa una còpia del magatzem de claus
+import_backup_body	Enganxa el JSON complet del magatzem de claus (el fitxer desat com a ghalbol-keystore.json). Fes servir la mateixa contrasenya de l'aplicació que introdueixes a la pantalla de desbloqueig.
+import	Importa
+choose_keystore_backup	Tria la còpia del magatzem de claus
+still_unlocking	Encara s'està desbloquejant…
+unlocking	S'està desbloquejant…
+waiting_for_biometrics	S'està esperant la biometria…
+locked_hint	Introdueix la contrasenya per mostrar els xats. La xarxa continua connectada.
+save_backup_first_body	Aquesta identitat només existeix en aquest dispositiu fins que n'exportis una còpia de seguretat xifrada. Desa-la i guarda el fitxer juntament amb la contrasenya de l'aplicació.
+search_contacts	Cerca contactes…
+no_chats_yet	Encara no hi ha xats
+no_chats_body	Escaneja un QR o enganxa una invitació per començar un xat 1:1.
+no_matches	Cap coincidència
+try_different_search	Prova una altra cerca.
+select_a_chat	Selecciona un xat
+tap_to_open_chat	Toca per obrir el xat
+you_key	Tu  {key}
+you	Tu
+contact	Contacte
+unknown	Desconegut
+message	Missatge
+no_messages_yet	Encara no hi ha missatges
+scan	Escaneja
+trust_unknown_text	Encara no has afegit aquesta persona.
+download	Baixa
+open	Obre
+save_short	Desa
+file	Fitxer
+downloaded	Baixat
+downloading	S'està baixant…
+tap_download	Toca Baixa
+playing	S'està reproduint
+voice_note_secs	Nota de veu  {secs} s
+voice_note_progress	Nota de veu  {elapsed} / {total}
+release_to_send	{time} · deixa anar per enviar
+unmute	Activa el so
+send_a_file	Envia un fitxer
+joining	S'està unint…
+contacts_pane_body	Persones amb qui xateges. Afegeix per clau pública, canvia el nom o elimina. El bloqueig només afecta aquest dispositiu.
+nav_contacts	Contactes — afegeix, canvia el nom o elimina per clau pública
+nav_blocked	Contactes bloquejats — persones que has bloquejat en aquest dispositiu
+contacts_help_no_chat	Primer obre un xat per canviar el nom d'aquest contacte o eliminar-lo. Escriu un nom nou a Nom visible i toca Desa per canviar-lo; deixa el nom buit i toca Desa per eliminar-lo.
+contacts_help_open_chat	Xat obert: {key}\nEscriu un nom nou a Nom visible → Desa per canviar-lo.\nBuida el nom i toca Desa per eliminar-lo.
+invite_pane_body	Comparteix la teva invitació perquè un convidat pugui desar la teva clau pública i trucar-te. No necessites la seva primer.
+show_qr_invitation	Mostra la invitació QR
+copy_invitation_link	Copia l'enllaç d'invitació
+copy_public_key	Copia la clau pública
+join_someone	Uneix-te a algú
+nav_paste_invite	Enganxa un enllaç d'invitació o un URI ghalbol://
+nav_scan_invite	Escaneja el QR d'invitació amb la càmera
+nav_qr_picture	Uneix-te des d'una imatge QR — PNG o JPEG
+your_qr_invitation	La teva invitació QR
+invite_qr_body	El QR conté la teva invitació https://ghalbol.com (clau pública i nom visible). L'altra persona toca Uneix-t'hi i escaneja aquest codi, o enganxa l'enllaç.
+copy_link	Copia l'enllaç
+invitation_link	Enllaç d'invitació
+scan_body	Apunta la càmera a un QR d'invitació de Ghal Bol (https://ghalbol.com/connect/… o ghalbol://). Previsualització en directe a sota; l'escaneig continua fins que es llegeix una invitació o tornes Enrere.
+scan_again	Torna a escanejar
+choose_qr_picture	Tria una imatge QR
+pictures	Imatges
+your_identity	La teva identitat
+identity_blurb	El QR i els enllaços d'invitació contenen la clau pública de la teva identitat — no adreces IP. Quan algú t'afegeix, l'aplicació et troba mitjançant la coordinació, la mateixa Wi‑Fi o quan t'hi connectes.
+identity_detail	Espai de noms: {namespace}\nIdentitat (comparteix-la):\n{key}
+display_name_title	Nom visible a les invitacions
+display_name_help	Nom opcional que veuen els convidats quan escanegen el teu QR. Es desa en aquest dispositiu.
+your_name_optional	El teu nom (opcional)
+save_display_name	Desa el nom visible
+backup_title	Còpia de seguretat i clau privada
+nav_show_key	Mostra la clau privada
+nav_export_backup	Exporta la còpia de seguretat
+nav_change_password	Canvia la contrasenya
+enable_biometric_unlock	Activa el desbloqueig biomètric
+disable_biometric_unlock	Desactiva el desbloqueig biomètric
+secret_help	Cal la contrasenya de l'aplicació per veure el secret. Guarda les còpies amb la contrasenya.
+nav_language	Idioma — idioma de l'aplicació
+nav_delivery	Emmagatzematge de lliurament
+nav_log	Registre de l'aplicació — diagnòstic de la sessió
+nav_about	Disponibilitat i Quant a
+language_body	Tria l'idioma d'aquesta aplicació. Els noms natius necessiten les fonts d'escriptura incloses.
+current_password	Contrasenya actual
+new_password	Contrasenya nova
+confirm_new_password	Confirma la contrasenya nova
+paste_keystore_backup	Enganxa la còpia JSON del magatzem de claus
+public_key	Clau pública
+display_name	Nom visible
+custom_status	Estat personalitzat
+status_available	Disponible
+status_busy	Ocupat
+status_away	Absent
+status_in_call	En una trucada
+clear	Esborra
+biometric_unlock	Desbloqueig biomètric
+biometric_body	Introdueix la contrasenya de l'aplicació i confirma amb l'empremta o la cara. La contrasenya es manté xifrada a Android Keystore; sempre pots desbloquejar amb la contrasenya.
+enable	Activa
+loading_delivery_mailbox	S'està carregant la bústia de lliurament…
+extending_ttl	S'està ampliant el TTL…
+changing_password	S'està canviant la contrasenya…
+notify_new_message	Missatge nou
+notify_voice_message	Missatge de veu
+notify_file	Fitxer
+notify_open_app	Obre Ghal Bol
+notify_incoming_call	Trucada entrant
+notify_calling	{name} et truca
+notify_calling_tap_desktop	{name} et truca — toca per respondre a Ghal Bol
+notify_unlock_to_receive	Introdueix la contrasenya per rebre missatges
+notify_boot_title	Ghal Bol està aturat — no pots rebre missatges ni trucades
+notify_boot_body	El telèfon s'ha reiniciat i Ghal Bol s'ha aturat. Toca aquí per obrir-lo i desbloquejar-lo. Fins que no ho facis, no t'arribaran missatges ni trucades nous.
+notify_update_title	Ghal Bol s'ha actualitzat — obre'l per continuar rebent missatges
+notify_update_body	L'actualització ha tancat Ghal Bol. Toca aquí per obrir-lo i desbloquejar-lo. Fins que no ho facis, no t'arribaran missatges ni trucades nous.
+biometric_prompt_title	Desbloqueja Ghal Bol
+biometric_prompt_subtitle	Confirma amb biometria
+biometric_use_password	Fes servir la contrasenya
+fmt_error_detail	{reason} ({detail})
+err_camera	No s'ha pogut fer servir la càmera.
+err_video	No s'ha pogut enviar ni mostrar el vídeo.
+err_sound	No s'ha pogut enregistrar ni reproduir el so.
+err_voice_note	No s'ha pogut enregistrar, enviar ni reproduir el missatge de veu.
+err_call	No s'ha pogut connectar ni continuar la trucada.
+err_file	No s'ha pogut enviar, rebre ni desar el fitxer.
+err_picture	No s'ha pogut llegir la imatge.
+err_invite	No s'ha pogut llegir aquesta invitació.
+err_identity	No s'ha pogut obrir ni desar la teva identitat.
+err_security	Ha fallat una comprovació de seguretat.
+err_network	No s'ha pogut accedir a la xarxa de Ghal Bol.
+err_message	No s'ha pogut processar el missatge.
+err_storage	No s'han pogut llegir ni escriure dades en aquest dispositiu.
+err_other	Alguna cosa ha anat malament.
+msg_algorithm_line	Algorisme: {name}
+msg_app_password_required	Cal la contrasenya de l'aplicació.
+msg_app_password_too_long	La contrasenya de l'aplicació és massa llarga.
+msg_app_namespace_required	Cal l'espai de noms de l'aplicació.
+msg_invalid_app_namespace	L'espai de noms de l'aplicació no és vàlid.
+msg_too_many_unlock_attempts	Massa intents de desbloqueig. Torna-ho a provar d'aquí a una estona.
+msg_wrong_password	Contrasenya incorrecta, o les dades desades estan malmeses.
+msg_biometric_not_available	El desbloqueig biomètric no està disponible.
+msg_biometric_enabled	S'ha activat el desbloqueig biomètric. Pots desbloquejar des de la pantalla d'identitat.
+msg_identity_deleted	S'ha suprimit la identitat d'aquest dispositiu
+msg_backup_imported	S'ha importat la còpia de seguretat
+msg_backup_saved_path	S'ha desat a {path}. Guarda aquest fitxer i la contrasenya de l'aplicació. Les còpies antigues continuen fent servir la contrasenya amb què es van exportar.
+msg_backup_saved_downloads	S'ha desat a Baixades com a ghalbol-keystore.json (també es conserva als fitxers de l'aplicació). Guarda aquest fitxer i la contrasenya de l'aplicació. Les còpies antigues continuen fent servir la contrasenya amb què es van exportar.
+msg_backup_file_too_large	El fitxer de còpia de seguretat supera els {mb} MB
+msg_backup_paste_too_large	La còpia enganxada supera els {mb} MB
+msg_paste_keystore_backup	Enganxa la còpia JSON del magatzem de claus.
+msg_not_a_backup_json	No sembla una còpia JSON del magatzem de claus de Ghal Bol.
+msg_not_a_backup_file	Aquest fitxer no és una còpia JSON del magatzem de claus.
+msg_reveal_key_warning	Qualsevol persona amb aquesta clau i la teva contrasenya pot controlar aquesta identitat.
+msg_password_changed	S'ha canviat la contrasenya. Exporta una còpia de seguretat nova. Les còpies antigues continuen fent servir la contrasenya antiga.
+msg_enter_current_and_new	Introdueix la contrasenya actual i una de nova.
+msg_passwords_do_not_match	La contrasenya nova i la confirmació no coincideixen.
+msg_choose_different_password	Tria una contrasenya diferent.
+msg_still_changing_password	Encara s'està canviant la contrasenya…
+msg_unlock_to_send	Desbloqueja per enviar missatges.
+msg_unlock_app_to_send	Desbloqueja l'aplicació per enviar missatges.
+msg_select_chat_first	Primer selecciona un xat
+msg_message_too_long	El missatge és massa llarg (màx. {kb} KB).
+msg_could_not_load_chat	No s'ha pogut carregar el xat: {error}
+msg_network_error	Xarxa: {error}
+msg_paste_invitation	Enganxa un enllaç d'invitació.
+msg_join_in_progress	Ja t'hi estàs unint.
+msg_could_not_start_join	No s'ha pogut iniciar la unió.
+msg_joined	T'has unit a {key}
+msg_contact_added	Contacte afegit
+msg_added	Afegit
+msg_removed	Eliminat
+msg_renamed	Nom canviat
+msg_blocked	Bloquejat
+msg_unblocked	Desbloquejat
+msg_open_chat_first	Primer obre un xat i després canvia el nom d'aquest contacte o elimina'l.
+msg_invitation_link_empty	L'enllaç d'invitació és buit.
+msg_invitation_copied	S'ha copiat la invitació
+msg_invitation_copied_join	S'ha copiat la invitació. Enganxa-la a l'altre dispositiu a Uneix-t'hi.
+msg_public_key_copied	S'ha copiat la clau pública
+msg_point_camera	Apunta la càmera a un QR d'invitació…
+msg_scan_stopped	S'ha aturat l'escaneig
+msg_no_picture_chosen	No s'ha triat cap imatge
+msg_no_picture_was_chosen	No s'ha triat cap imatge.
+msg_no_file_chosen	No s'ha triat cap fitxer.
+msg_no_qr_in_picture	No hi ha cap codi QR en aquesta imatge
+msg_qr_scan_not_available	L'escaneig de QR amb la càmera no està disponible en aquest dispositiu
+msg_qr_picture_not_available	La lectura de QR des d'imatges no està disponible en aquest dispositiu
+msg_picture_too_large	La imatge és massa gran per escanejar-la.
+msg_picture_resolution_too_high	La resolució de la imatge és massa alta per escanejar-la.
+msg_empty_picture	La imatge és buida.
+msg_file_path_not_allowed	Aquest camí de fitxer no està permès.
+msg_chosen_file_too_large	El fitxer triat supera els {mb} MB
+msg_file_queued	Fitxer a la cua
+msg_downloading	S'està baixant
+msg_resent	Reenviat
+msg_opened	Obert
+msg_playing	S'està reproduint
+msg_stopped	Aturat
+msg_saved_to	S'ha desat a {path}
+msg_saved_to_downloads_as	S'ha desat a Baixades com a {name}
+msg_could_not_save_attachment	No s'ha pogut desar l'adjunt: {error}
+msg_attachment_missing	Falta el fitxer adjunt
+msg_attachment_too_large_to_save	El fitxer adjunt és massa gran per desar-lo
+msg_attachment_too_large	El fitxer adjunt és massa gran.
+msg_attachment_empty	L'adjunt és buit.
+msg_attachment_offer_expired	L'adjunt ha caducat.
+msg_attachment_offer_not_found	No s'ha trobat l'adjunt.
+msg_attachment_fetch_in_progress	Ja s'està baixant l'adjunt.
+msg_file_not_on_device	Aquest fitxer encara no és en aquest dispositiu.
+msg_no_failed_to_resend	No hi ha cap missatge fallit per tornar a enviar.
+msg_recording_too_short	Enregistrament massa curt
+msg_recording_discarded	Enregistrament descartat
+msg_recording_empty	L'enregistrament és buit.
+msg_voice_note_sent	Nota de veu enviada
+msg_microphone_on	Micròfon activat
+msg_microphone_off	Micròfon desactivat
+msg_microphone_unavailable	Micròfon no disponible
+msg_no_microphone	No s'ha trobat cap micròfon.
+msg_no_speaker	No s'ha trobat cap altaveu.
+msg_no_output_device	No hi ha cap dispositiu de sortida d'àudio predeterminat.
+msg_no_camera	No s'ha trobat cap càmera.
+msg_camera_still_stopping	La càmera encara s'està aturant — torna-ho a provar
+msg_camera_flip_android_only	Només es pot girar la càmera a Android durant una videotrucada
+msg_no_video_camera_to_flip	No hi ha cap càmera de vídeo activa per girar
+msg_no_active_call	No hi ha cap trucada activa
+msg_no_active_call_lower	No hi ha cap trucada activa.
+msg_no_incoming_call	No hi ha cap trucada entrant
+msg_no_call_to_accept	No hi ha cap trucada per acceptar.
+msg_no_outgoing_call	No hi ha cap trucada sortint.
+msg_call_already_active	Ja hi ha una trucada activa amb aquest contacte.
+msg_too_many_calls	Massa trucades actives.
+msg_peer_busy	L'altra persona està ocupada.
+msg_no_connect_session	Encara no hi ha connexió amb l'altra persona.
+msg_no_connect_session_wait	Encara no hi ha connexió amb l'altra persona — espera fins que us connecteu.
+msg_message_empty	El missatge és buit.
+msg_message_body_empty	El cos del missatge és buit.
+msg_public_key_invalid	La clau pública no és vàlida.
+msg_invalid_peer	Contacte no vàlid.
+msg_invalid_recipient	Destinatari no vàlid.
+msg_peer_is_self	No pots fer servir la teva pròpia identitat com a contacte.
+msg_not_an_invite	Això no és una invitació de Ghal Bol.
+msg_invite_too_long	L'enllaç d'invitació és massa llarg.
+msg_not_unlocked	L'aplicació no està desbloquejada.
+msg_identity_not_unlocked	La identitat no està desbloquejada.
+msg_delivery_stopped	El lliurament està aturat.
+msg_p2p_not_running	La connexió directa no està en funcionament.
+msg_not_available	No està disponible.
+msg_status_cleared	S'ha esborrat l'estat
+msg_status_saved	S'ha desat l'estat: {status}
+msg_display_name_cleared	S'ha esborrat el nom visible
+msg_display_name_saved	S'ha desat el nom visible — les invitacions noves l'inclouran
+msg_ttl_extended	S'ha ampliat el TTL
+msg_no_log_lines	Encara no hi ha línies de registre.
+msg_delivery_mailbox	Bústia de lliurament
+msg_delivery_connected	Connectat: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Espai usat: {used} / {total} ({percent}%)
+msg_delivery_stored	Missatges desats: {count}
+msg_alternate_path	S'està fent servir un camí alternatiu per arribar a Ghal Bol.
+msg_no_network	Sense xarxa — els missatges queden a la cua fins que el dispositiu estigui en línia.
+msg_network_blocked_locally	Sembla que aquesta xarxa està bloquejada localment (inici de sessió de la Wi‑Fi o DNS). Els missatges queden a la cua.
+msg_hosts_blocked	Sembla que els servidors de Ghal Bol estan bloquejats en aquesta xarxa. S'intentarà un camí alternatiu si Tor està disponible.
+msg_delivery_offline	Lliurament fora de línia — missatge a la cua; el destinatari el rebrà quan la bústia estigui accessible.
+msg_delivery_offline_error	Lliurament fora de línia — missatge a la cua. {error}
+msg_queued_until_online	A la cua fins que hi hagi connexió
+msg_banner_incoming	Trucada entrant · {name}
+msg_banner_calling	S'està trucant a {name}…
+msg_banner_connecting	S'està connectant · {name}
+msg_banner_voice	Trucada de veu · {name} · Xifrada d'extrem a extrem
+msg_banner_video	Videotrucada · {name} · Xifrada d'extrem a extrem
+msg_calling	S'està trucant…
+msg_preview_voice	Missatge de veu {time}
+msg_preview_available	Disponible
+msg_preview_busy	Ocupat
+msg_preview_away	Absent
+msg_preview_in_call	En una trucada
+msg_call_voice	Trucada de veu
+msg_call_video	Videotrucada
+msg_call_missed_voice	Trucada de veu perduda
+msg_call_missed_video	Videotrucada perduda
+msg_call_cancelled	{kind} · cancel·lada
+msg_call_duration	{kind} · {time}

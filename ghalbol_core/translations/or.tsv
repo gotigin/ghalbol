@@ -1,0 +1,365 @@
+# Odia — ଓଡ଼ିଆ (or). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	ଅନଲକ୍
+new_chat	ନୂଆ ଚାଟ୍
+my_invitation	ମୋ ନିମନ୍ତ୍ରଣ
+join	ଯୋଗ ଦିଅନ୍ତୁ
+contacts	ଯୋଗାଯୋଗ
+blocked_short	ବ୍ଲକ୍ କରାଯାଇଛି
+delivery_short	ଡେଲିଭରି
+app_log	ଆପ୍ ଲଗ୍
+private_key	ପ୍ରାଇଭେଟ୍ କି
+backup_short	ବ୍ୟାକଅପ୍
+password_short	ପାସୱାର୍ଡ
+about_short	ବିଷୟରେ
+language	ଭାଷା
+lock	ଲକ୍
+log_out	ଲଗ୍ ଆଉଟ୍
+older_messages	ପୁରୁଣା ମେସେଜ୍
+voice_call	ଭଏସ୍ କଲ୍
+video_call	ଭିଡିଓ କଲ୍
+accept	ଉଠାନ୍ତୁ
+mute	ମ୍ୟୁଟ୍
+end_call	କଲ୍ କାଟନ୍ତୁ
+block	ବ୍ଲକ୍
+voice_note	ଭଏସ୍ ନୋଟ୍
+choose_file_short	ଫାଇଲ୍ ବାଛନ୍ତୁ
+send	ପଠାନ୍ତୁ
+scan_qr	QR ସ୍କାନ୍
+qr_picture	QR ଛବି
+chats	ଚାଟ୍
+invite	ନିମନ୍ତ୍ରଣ
+settings	ସେଟିଂସ
+remove	ହଟାନ୍ତୁ
+share	ନିମନ୍ତ୍ରଣ ସେୟାର କରନ୍ତୁ
+paste	ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ ପେଷ୍ଟ କରନ୍ତୁ
+paste_body	ଗୋଟିଏ ghalbol:// କିମ୍ବା https://ghalbol.com/connect/ ଲିଙ୍କ୍ ପେଷ୍ଟ କରନ୍ତୁ।
+add	ପବ୍ଲିକ୍ କି ଦ୍ୱାରା ଯୋଗାଯୋଗ ଯୋଡ଼ନ୍ତୁ
+add_body	ଅତିଥି ହୋଷ୍ଟଙ୍କ ପବ୍ଲିକ୍ କି ସେଭ କରନ୍ତି। ହୋଷ୍ଟଙ୍କୁ ପ୍ରଥମେ ଆପଣଙ୍କ କି ଦରକାର ନାହିଁ।
+none	ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଯୋଗାଯୋଗ ନାହିଁ
+blocked	ବ୍ଲକ୍ କରାଯାଇଥିବା ଯୋଗାଯୋଗ
+blocked_empty	କୌଣସି ବ୍ଲକ୍ କରାଯାଇଥିବା ଯୋଗାଯୋଗ ନାହିଁ। ତାଲିକାରେ ଥିବା କାହାକୁ ବ୍ଲକ୍ କରିବାକୁ ତଳେ ତାଙ୍କ ପବ୍ଲିକ୍ କି ପେଷ୍ଟ କରନ୍ତୁ।
+blocked_help	ଅନବ୍ଲକ୍ କରିବାକୁ ତଳେ ପବ୍ଲିକ୍ କି ପେଷ୍ଟ କରି «ବ୍ଲକ୍ ଅନ୍/ଅଫ୍» ଦବାନ୍ତୁ।
+tap_to_resend	ପୁଣି ପଠାଇବାକୁ ଟାପ୍ କରନ୍ତୁ
+decline	ପ୍ରତ୍ୟାଖ୍ୟାନ
+flip_camera	କ୍ୟାମେରା ବଦଳାନ୍ତୁ
+camera_on	କ୍ୟାମେରା ଅନ୍
+camera_off	କ୍ୟାମେରା ଅଫ୍
+delivery	ଡେଲିଭରି ଷ୍ଟୋରେଜ୍
+log	ଆପ୍ ଲଗ୍
+key	ପ୍ରାଇଭେଟ୍ କି
+key_body	ତଳେ ଆପଣଙ୍କ ଆପ୍ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ, ତା'ପରେ କି ଦେଖନ୍ତୁ। କେବଳ ଏକାନ୍ତ ସ୍ଥାନରେ ଏହା କରନ୍ତୁ।
+backup	ବ୍ୟାକଅପ୍ ଏକ୍ସପୋର୍ଟ
+backup_body	ଏନକ୍ରିପ୍ଟ କରାଯାଇଥିବା କି-ଷ୍ଟୋର ସେଭ କରେ। ଅନ୍ୟ ଡିଭାଇସରେ ଖୋଲିବାକୁ ତଥାପି ଆପଣଙ୍କ ଆପ୍ ପାସୱାର୍ଡ ଦରକାର।
+password	ପାସୱାର୍ଡ ବଦଳାନ୍ତୁ
+password_body	ଆପଣଙ୍କ ବର୍ତ୍ତମାନର ଆପ୍ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ, ତା'ପରେ ନୂଆ ପାସୱାର୍ଡ ଦୁଇଥର ଦିଅନ୍ତୁ। ପୁରୁଣା ବ୍ୟାକଅପ୍‌ରେ ପୁରୁଣା ପାସୱାର୍ଡ ହିଁ ରହିବ, ତେଣୁ ଏହା ପରେ ନୂଆ ବ୍ୟାକଅପ୍ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ।
+about	Ghal Bol ବିଷୟରେ
+about_body	ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ଏନକ୍ରିପ୍ଟେଡ୍ ମେସେଞ୍ଜର। ପ୍ରତ୍ୟେକ ଡିଭାଇସ ନିଜର କଥୋପକଥନ ନିଜେ ରଖେ।
+no_status	କୌଣସି ଷ୍ଟାଟସ୍ ନାହିଁ
+save_backup	ଆପଣଙ୍କ ବ୍ୟାକଅପ୍ ସେଭ କରନ୍ତୁ
+save_backup_body	ଚାଟ୍ ଆରମ୍ଭ ପୂର୍ବରୁ ଏନକ୍ରିପ୍ଟ କରାଯାଇଥିବା ବ୍ୟାକଅପ୍ ସେଭ କରନ୍ତୁ। ଏହା ଓ ଆପଣଙ୍କ ଆପ୍ ପାସୱାର୍ଡ ବିନା ଏହି ପରିଚୟ ଫେରିପାଇ ହେବ ନାହିଁ।
+back	ପଛକୁ
+join_go	ଯୋଗ ଦିଅନ୍ତୁ
+add_go	ଯୋଗାଯୋଗ ଯୋଡ଼ନ୍ତୁ
+add_short	ଯୋଡ଼ନ୍ତୁ
+toggle	ବ୍ଲକ୍ ଅନ୍/ଅଫ୍
+refresh	ରିଫ୍ରେଶ
+show_key	କି ଦେଖାନ୍ତୁ
+save	ବ୍ୟାକଅପ୍ ସେଭ କରନ୍ତୁ
+change	ପାସୱାର୍ଡ ବଦଳାନ୍ତୁ
+save_status	ଷ୍ଟାଟସ୍ ସେଭ କରନ୍ତୁ
+speaker	ସ୍ପିକର
+speaker_off	ସ୍ପିକର ଅଫ୍
+must_save	ଆଗକୁ ବଢ଼ିବା ପୂର୍ବରୁ ବ୍ୟାକଅପ୍ ସେଭ କରନ୍ତୁ।
+enter_password	ପ୍ରଥମେ ଏହି ବ୍ୟାକଅପ୍‌ର ଆପ୍ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ।
+choose_file	ଗୋଟିଏ କି-ଷ୍ଟୋର ବ୍ୟାକଅପ୍ ଫାଇଲ୍ ବାଛନ୍ତୁ।
+press_back_again_exit	ବାହାରିବାକୁ ପୁଣି «ପଛକୁ» ଦବାନ୍ତୁ
+added	ଯୋଗାଯୋଗ ଯୋଡ଼ାଗଲା
+saved_prefix	ସେଭ ହେଲା
+create_identity	ପରିଚୟ ତିଆରି କରନ୍ତୁ
+import_identity	ପରିଚୟ ଇମ୍ପୋର୍ଟ କରନ୍ତୁ
+hint_unlock	ଏହି ଡିଭାଇସ ଅନଲକ୍ କରିବାକୁ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ।
+hint_unlock_long	ଏହି ଡିଭାଇସ ଅନଲକ୍ କରିବାକୁ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ। ଆପ୍ ପାସୱାର୍ଡ ଏହି ଡିଭାଇସରେ ଆପଣଙ୍କ ପରିଚୟକୁ ଏନକ୍ରିପ୍ଟ କରି ରଖେ ଏବଂ କେବେ ବି କୌଣସି ସର୍ଭରକୁ ପଠାଯାଏ ନାହିଁ।
+hint_create	ଗୋଟିଏ ପାସୱାର୍ଡ ଓ ଆଲଗୋରିଦମ୍ ବାଛନ୍ତୁ। ଆପ୍ ପାସୱାର୍ଡ ଏହି ଡିଭାଇସରେ ଆପଣଙ୍କ ପରିଚୟକୁ ଏନକ୍ରିପ୍ଟ କରି ରଖେ ଏବଂ କେବେ ବି କୌଣସି ସର୍ଭରକୁ ପଠାଯାଏ ନାହିଁ।
+hint_import_key	ଗୋଟିଏ ପ୍ରାଇଭେଟ୍ କି ପେଷ୍ଟ କରନ୍ତୁ ଏବଂ ତା'ର ଆଲଗୋରିଦମ୍ ବାଛନ୍ତୁ (secp256k1, ed25519 କିମ୍ବା ecdsa-p256)।
+import_existing_key	ପୂର୍ବର କି ଇମ୍ପୋର୍ଟ କରନ୍ତୁ
+create_new_identity	ନୂଆ ପରିଚୟ ତିଆରି କରନ୍ତୁ
+password_hint	ପାସୱାର୍ଡ
+private_key_hex	ପ୍ରାଇଭେଟ୍ କି (ହେକ୍ସ)
+show	ଦେଖାନ୍ତୁ
+hide	ଲୁଚାନ୍ତୁ
+unlock_with_biometrics	ବାୟୋମେଟ୍ରିକ୍ ଦ୍ୱାରା ଅନଲକ୍
+delete_identity	ଏହି ଡିଭାଇସରୁ ପରିଚୟ ଡିଲିଟ୍ କରନ୍ତୁ
+import_keystore_backup	କି-ଷ୍ଟୋର ବ୍ୟାକଅପ୍ ଇମ୍ପୋର୍ଟ କରନ୍ତୁ
+import_backup_body	ସମ୍ପୂର୍ଣ୍ଣ କି-ଷ୍ଟୋର JSON ପେଷ୍ଟ କରନ୍ତୁ (ghalbol-keystore.json ନାମରେ ସେଭ ହୋଇଥିବା ଫାଇଲ୍)। ଅନଲକ୍ ସ୍କ୍ରିନରେ ଦେଉଥିବା ଆପ୍ ପାସୱାର୍ଡ ହିଁ ଦିଅନ୍ତୁ।
+import	ଇମ୍ପୋର୍ଟ
+choose_keystore_backup	ଆପଣଙ୍କ କି-ଷ୍ଟୋର ବ୍ୟାକଅପ୍ ବାଛନ୍ତୁ
+still_unlocking	ଏବେ ବି ଅନଲକ୍ ହେଉଛି…
+unlocking	ଅନଲକ୍ ହେଉଛି…
+waiting_for_biometrics	ବାୟୋମେଟ୍ରିକ୍ ପାଇଁ ଅପେକ୍ଷା…
+locked_hint	ଚାଟ୍ ଦେଖିବାକୁ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ। ନେଟୱାର୍କ ସଂଯୁକ୍ତ ରହେ।
+save_backup_first_body	ଏନକ୍ରିପ୍ଟ କରାଯାଇଥିବା ବ୍ୟାକଅପ୍ ଏକ୍ସପୋର୍ଟ ନକରିବା ପର୍ଯ୍ୟନ୍ତ ଏହି ପରିଚୟ କେବଳ ଏହି ଡିଭାଇସରେ ଅଛି। ସେଭ କରନ୍ତୁ, ତା'ପରେ ଫାଇଲ୍ ଓ ଆପ୍ ପାସୱାର୍ଡ ଏକାଠି ଯତ୍ନରେ ରଖନ୍ତୁ।
+search_contacts	ଯୋଗାଯୋଗ ଖୋଜନ୍ତୁ…
+no_chats_yet	ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଚାଟ୍ ନାହିଁ
+no_chats_body	1:1 ଚାଟ୍ ଆରମ୍ଭ କରିବାକୁ QR ସ୍କାନ୍ କରନ୍ତୁ କିମ୍ବା ନିମନ୍ତ୍ରଣ ପେଷ୍ଟ କରନ୍ତୁ।
+no_matches	କିଛି ମିଳିଲା ନାହିଁ
+try_different_search	ଅଲଗା ଭାବେ ଖୋଜି ଦେଖନ୍ତୁ।
+select_a_chat	ଗୋଟିଏ ଚାଟ୍ ବାଛନ୍ତୁ
+tap_to_open_chat	ଚାଟ୍ ଖୋଲିବାକୁ ଟାପ୍ କରନ୍ତୁ
+you_key	ଆପଣ  {key}
+you	ଆପଣ
+contact	ଯୋଗାଯୋଗ
+unknown	ଅଜଣା
+message	ମେସେଜ୍
+no_messages_yet	ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ମେସେଜ୍ ନାହିଁ
+scan	ସ୍କାନ୍
+trust_unknown_text	ଆପଣ ଏପର୍ଯ୍ୟନ୍ତ ଏହି ବ୍ୟକ୍ତିଙ୍କୁ ଯୋଗାଯୋଗରେ ଯୋଡ଼ିନାହାନ୍ତି।
+download	ଡାଉନଲୋଡ୍
+open	ଖୋଲନ୍ତୁ
+save_short	ସେଭ
+file	ଫାଇଲ୍
+downloaded	ଡାଉନଲୋଡ୍ ହେଲା
+downloading	ଡାଉନଲୋଡ୍ ହେଉଛି…
+tap_download	ଡାଉନଲୋଡ୍ ଦବାନ୍ତୁ
+playing	ଚାଲୁଛି
+voice_note_secs	ଭଏସ୍ ନୋଟ୍  {secs} ସେ.
+voice_note_progress	ଭଏସ୍ ନୋଟ୍  {elapsed} / {total}
+release_to_send	{time} · ଛାଡ଼ିଲେ ପଠାଯିବ
+unmute	ଅନମ୍ୟୁଟ୍
+send_a_file	ଫାଇଲ୍ ପଠାନ୍ତୁ
+joining	ଯୋଗ ଦିଆଯାଉଛି…
+contacts_pane_body	ଯେଉଁମାନଙ୍କ ସହ ଆପଣ ଚାଟ୍ କରନ୍ତି। ପବ୍ଲିକ୍ କି ଦ୍ୱାରା ଯୋଡ଼ନ୍ତୁ, ନାମ ବଦଳାନ୍ତୁ କିମ୍ବା ହଟାନ୍ତୁ। ବ୍ଲକ୍ କେବଳ ଏହି ଡିଭାଇସରେ କାମ କରେ।
+nav_contacts	ଯୋଗାଯୋଗ — ପବ୍ଲିକ୍ କି ଦ୍ୱାରା ଯୋଡ଼ନ୍ତୁ, ନାମ ବଦଳାନ୍ତୁ କିମ୍ବା ହଟାନ୍ତୁ
+nav_blocked	ବ୍ଲକ୍ କରାଯାଇଥିବା ଯୋଗାଯୋଗ — ଏହି ଡିଭାଇସରେ ଆପଣ ବ୍ଲକ୍ କରିଥିବା ଲୋକ
+contacts_help_no_chat	କୌଣସି ଯୋଗାଯୋଗର ନାମ ବଦଳାଇବାକୁ କିମ୍ବା ହଟାଇବାକୁ ପ୍ରଥମେ ତାଙ୍କ ଚାଟ୍ ଖୋଲନ୍ତୁ। ନାମ ବଦଳାଇବାକୁ «ଡିସପ୍ଲେ ନାମ»ରେ ନୂଆ ନାମ ଲେଖି ସେଭ କରନ୍ତୁ; ହଟାଇବାକୁ ନାମ ଖାଲି ରଖି ସେଭ କରନ୍ତୁ।
+contacts_help_open_chat	ଖୋଲା ଚାଟ୍: {key}\nନାମ ବଦଳାଇବାକୁ «ଡିସପ୍ଲେ ନାମ»ରେ ନୂଆ ନାମ ଲେଖନ୍ତୁ → ସେଭ।\nହଟାଇବାକୁ ନାମ ଲିଭାଇ ସେଭ କରନ୍ତୁ।
+invite_pane_body	ଆପଣଙ୍କ ନିମନ୍ତ୍ରଣ ସେୟାର କରନ୍ତୁ, ଯାହାଦ୍ୱାରା ଅତିଥି ଆପଣଙ୍କ ପବ୍ଲିକ୍ କି ସେଭ କରି କଲ୍ କରିପାରିବେ। ପ୍ରଥମେ ତାଙ୍କ କି ଆପଣଙ୍କୁ ଦରକାର ନାହିଁ।
+show_qr_invitation	QR ନିମନ୍ତ୍ରଣ ଦେଖାନ୍ତୁ
+copy_invitation_link	ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ କପି କରନ୍ତୁ
+copy_public_key	ପବ୍ଲିକ୍ କି କପି କରନ୍ତୁ
+join_someone	କାହା ସହ ଯୋଗ ଦିଅନ୍ତୁ
+nav_paste_invite	ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ କିମ୍ବା ghalbol:// URI ପେଷ୍ଟ କରନ୍ତୁ
+nav_scan_invite	କ୍ୟାମେରାରେ ନିମନ୍ତ୍ରଣ QR ସ୍କାନ୍ କରନ୍ତୁ
+nav_qr_picture	QR ଛବିରୁ ଯୋଗ ଦିଅନ୍ତୁ — PNG କିମ୍ବା JPEG
+your_qr_invitation	ଆପଣଙ୍କ QR ନିମନ୍ତ୍ରଣ
+invite_qr_body	ଏହି QRରେ ଆପଣଙ୍କ https://ghalbol.com ନିମନ୍ତ୍ରଣ ଅଛି (ପବ୍ଲିକ୍ କି ଓ ଡିସପ୍ଲେ ନାମ)। ଅନ୍ୟ ବ୍ୟକ୍ତି «ଯୋଗ ଦିଅନ୍ତୁ» ଦବାଇ ଏହି କୋଡ୍ ସ୍କାନ୍ କରିବେ, କିମ୍ବା ଲିଙ୍କ୍ ପେଷ୍ଟ କରିବେ।
+copy_link	ଲିଙ୍କ୍ କପି କରନ୍ତୁ
+invitation_link	ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍
+scan_body	କ୍ୟାମେରାକୁ ଗୋଟିଏ Ghal Bol ନିମନ୍ତ୍ରଣ QR ଆଡ଼କୁ ଧରନ୍ତୁ (https://ghalbol.com/connect/… କିମ୍ବା ghalbol://)। ତଳେ ସିଧା ଛବି ଦେଖାଯିବ; ନିମନ୍ତ୍ରଣ ପଢ଼ା ନହେବା ପର୍ଯ୍ୟନ୍ତ କିମ୍ବା ଆପଣ ପଛକୁ ନଯିବା ପର୍ଯ୍ୟନ୍ତ ସ୍କାନ୍ ଚାଲିବ।
+scan_again	ପୁଣି ସ୍କାନ୍ କରନ୍ତୁ
+choose_qr_picture	ଗୋଟିଏ QR ଛବି ବାଛନ୍ତୁ
+pictures	ଛବି
+your_identity	ଆପଣଙ୍କ ପରିଚୟ
+identity_blurb	QR ଓ ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍‌ରେ ଆପଣଙ୍କ ପରିଚୟର ପବ୍ଲିକ୍ କି ଥାଏ — IP ଠିକଣା ନୁହେଁ। କେହି ଆପଣଙ୍କୁ ଯୋଡ଼ିବା ପରେ ଆପ୍ ସମନ୍ୱୟ ସର୍ଭର, ସମାନ ୱାଇ-ଫାଇ, କିମ୍ବା ଆପଣ ତାଙ୍କ ସହ ସଂଯୋଗ କଲେ ଆପଣଙ୍କୁ ଖୋଜି ପାଏ।
+identity_detail	ନେମସ୍ପେସ୍: {namespace}\nପରିଚୟ (ଏହା ସେୟାର କରନ୍ତୁ):\n{key}
+display_name_title	ନିମନ୍ତ୍ରଣରେ ଡିସପ୍ଲେ ନାମ
+display_name_help	ଆପଣଙ୍କ QR ସ୍କାନ୍ କଲେ ଅତିଥିମାନେ ଦେଖୁଥିବା ନାମ (ଇଚ୍ଛାଧୀନ)। ଏହି ଡିଭାଇସରେ ସେଭ ରହେ।
+your_name_optional	ଆପଣଙ୍କ ନାମ (ଇଚ୍ଛାଧୀନ)
+save_display_name	ଡିସପ୍ଲେ ନାମ ସେଭ କରନ୍ତୁ
+backup_title	ବ୍ୟାକଅପ୍ ଓ ପ୍ରାଇଭେଟ୍ କି
+nav_show_key	ପ୍ରାଇଭେଟ୍ କି ଦେଖାନ୍ତୁ
+nav_export_backup	ବ୍ୟାକଅପ୍ ଏକ୍ସପୋର୍ଟ
+nav_change_password	ପାସୱାର୍ଡ ବଦଳାନ୍ତୁ
+enable_biometric_unlock	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍ ଚାଲୁ କରନ୍ତୁ
+disable_biometric_unlock	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍ ବନ୍ଦ କରନ୍ତୁ
+secret_help	ଗୋପନ କି ଦେଖିବାକୁ ଆପ୍ ପାସୱାର୍ଡ ଦରକାର। ବ୍ୟାକଅପ୍ ଓ ପାସୱାର୍ଡ ଏକାଠି ରଖନ୍ତୁ।
+nav_language	ଭାଷା — ଏହି ଆପ୍‌ର ପ୍ରଦର୍ଶନ ଭାଷା
+nav_delivery	ଡେଲିଭରି ଷ୍ଟୋରେଜ୍
+nav_log	ଆପ୍ ଲଗ୍ — ଏହି ସେସନର ଡାଇଗ୍ନୋଷ୍ଟିକ୍ସ
+nav_about	ଉପଲବ୍ଧତା ଓ ବିଷୟରେ
+language_body	ଏହି ଆପ୍‌ର ଭାଷା ବାଛନ୍ତୁ। ନିଜ ଲିପିରେ ନାମ ଦେଖାଇବାକୁ ସାଙ୍ଗରେ ଥିବା ଫଣ୍ଟ ଦରକାର।
+current_password	ବର୍ତ୍ତମାନର ପାସୱାର୍ଡ
+new_password	ନୂଆ ପାସୱାର୍ଡ
+confirm_new_password	ନୂଆ ପାସୱାର୍ଡ ପୁଣି ଦିଅନ୍ତୁ
+paste_keystore_backup	କି-ଷ୍ଟୋର JSON ବ୍ୟାକଅପ୍ ପେଷ୍ଟ କରନ୍ତୁ
+public_key	ପବ୍ଲିକ୍ କି
+display_name	ଡିସପ୍ଲେ ନାମ
+custom_status	ନିଜ ଷ୍ଟାଟସ୍
+status_available	ଉପଲବ୍ଧ
+status_busy	ବ୍ୟସ୍ତ
+status_away	ଦୂରରେ
+status_in_call	କଲ୍‌ରେ ଅଛନ୍ତି
+clear	ଲିଭାନ୍ତୁ
+biometric_unlock	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍
+biometric_body	ଆପଣଙ୍କ ଆପ୍ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ, ତା'ପରେ ଆଙ୍ଗୁଠି ଛାପ କିମ୍ବା ମୁହଁ ଦ୍ୱାରା ନିଶ୍ଚିତ କରନ୍ତୁ। ପାସୱାର୍ଡ ଆଣ୍ଡ୍ରଏଡ୍ କି-ଷ୍ଟୋରରେ ଏନକ୍ରିପ୍ଟ ହୋଇ ରହେ; ଯେକୌଣସି ସମୟରେ ପାସୱାର୍ଡ ଦ୍ୱାରା ବି ଅନଲକ୍ କରିପାରିବେ।
+enable	ଚାଲୁ କରନ୍ତୁ
+loading_delivery_mailbox	ଡେଲିଭରି ମେଲବକ୍ସ ଲୋଡ୍ ହେଉଛି…
+extending_ttl	TTL ବଢ଼ାଯାଉଛି…
+changing_password	ପାସୱାର୍ଡ ବଦଳାଯାଉଛି…
+notify_new_message	ନୂଆ ମେସେଜ୍
+notify_voice_message	ଭଏସ୍ ମେସେଜ୍
+notify_file	ଫାଇଲ୍
+notify_open_app	Ghal Bol ଖୋଲନ୍ତୁ
+notify_incoming_call	ଆସୁଥିବା କଲ୍
+notify_calling	{name} କଲ୍ କରୁଛନ୍ତି
+notify_calling_tap_desktop	{name} କଲ୍ କରୁଛନ୍ତି — Ghal Bolରେ ଉଠାଇବାକୁ ଟାପ୍ କରନ୍ତୁ
+notify_unlock_to_receive	ମେସେଜ୍ ପାଇବାକୁ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ
+notify_boot_title	Ghal Bol ବନ୍ଦ ଅଛି — ମେସେଜ୍ କିମ୍ବା କଲ୍ ଆସିବ ନାହିଁ
+notify_boot_body	ଫୋନ୍ ରିଷ୍ଟାର୍ଟ ହେବାରୁ Ghal Bol ବନ୍ଦ ହୋଇଗଲା। ଖୋଲି ଅନଲକ୍ କରିବାକୁ ଏଠାରେ ଟାପ୍ କରନ୍ତୁ। ତାହା ନକରିବା ପର୍ଯ୍ୟନ୍ତ ନୂଆ ମେସେଜ୍ ଓ କଲ୍ ଆପଣଙ୍କ ପାଖରେ ପହଞ୍ଚିବ ନାହିଁ।
+notify_update_title	Ghal Bol ଅପଡେଟ୍ ହେଲା — ମେସେଜ୍ ପାଉଥିବାକୁ ଖୋଲନ୍ତୁ
+notify_update_body	ଅପଡେଟ୍ ଯୋଗୁଁ Ghal Bol ବନ୍ଦ ହୋଇଗଲା। ଖୋଲି ଅନଲକ୍ କରିବାକୁ ଏଠାରେ ଟାପ୍ କରନ୍ତୁ। ତାହା ନକରିବା ପର୍ଯ୍ୟନ୍ତ ନୂଆ ମେସେଜ୍ ଓ କଲ୍ ଆପଣଙ୍କ ପାଖରେ ପହଞ୍ଚିବ ନାହିଁ।
+biometric_prompt_title	Ghal Bol ଅନଲକ୍ କରନ୍ତୁ
+biometric_prompt_subtitle	ବାୟୋମେଟ୍ରିକ୍ ଦ୍ୱାରା ନିଶ୍ଚିତ କରନ୍ତୁ
+biometric_use_password	ପାସୱାର୍ଡ ବ୍ୟବହାର କରନ୍ତୁ
+fmt_error_detail	{reason} ({detail})
+err_camera	କ୍ୟାମେରା ବ୍ୟବହାର କରିହେଲା ନାହିଁ।
+err_video	ଭିଡିଓ ପଠାଇହେଲା ନାହିଁ କିମ୍ବା ଦେଖାଇହେଲା ନାହିଁ।
+err_sound	ଶବ୍ଦ ରେକର୍ଡ କିମ୍ବା ବଜାଇହେଲା ନାହିଁ।
+err_voice_note	ଭଏସ୍ ମେସେଜ୍ ରେକର୍ଡ, ପଠାଇବା କିମ୍ବା ବଜାଇବା ସମ୍ଭବ ହେଲା ନାହିଁ।
+err_call	କଲ୍ ସଂଯୋଗ ହେଲା ନାହିଁ କିମ୍ବା ଚାଲୁ ରହିପାରିଲା ନାହିଁ।
+err_file	ଫାଇଲ୍ ପଠାଇବା, ପାଇବା କିମ୍ବା ସେଭ କରିବା ସମ୍ଭବ ହେଲା ନାହିଁ।
+err_picture	ଛବିଟି ପଢ଼ିହେଲା ନାହିଁ।
+err_invite	ଏହି ନିମନ୍ତ୍ରଣ ପଢ଼ିହେଲା ନାହିଁ।
+err_identity	ଆପଣଙ୍କ ପରିଚୟ ଖୋଲିବା କିମ୍ବା ସେଭ କରିବା ସମ୍ଭବ ହେଲା ନାହିଁ।
+err_security	ଏକ ସୁରକ୍ଷା ଯାଞ୍ଚ ବିଫଳ ହେଲା।
+err_network	Ghal Bol ନେଟୱାର୍କରେ ପହଞ୍ଚିହେଲା ନାହିଁ।
+err_message	ମେସେଜ୍‌ଟି ପ୍ରକ୍ରିୟା କରିହେଲା ନାହିଁ।
+err_storage	ଏହି ଡିଭାଇସରେ ଡାଟା ପଢ଼ିବା କିମ୍ବା ଲେଖିବା ସମ୍ଭବ ହେଲା ନାହିଁ।
+err_other	କିଛି ଗୋଟିଏ ଭୁଲ ହେଲା।
+msg_algorithm_line	ଆଲଗୋରିଦମ୍: {name}
+msg_app_password_required	ଆପ୍ ପାସୱାର୍ଡ ଦେବା ଆବଶ୍ୟକ।
+msg_app_password_too_long	ଆପ୍ ପାସୱାର୍ଡ ବହୁତ ଲମ୍ବା।
+msg_app_namespace_required	ଆପ୍ ନେମସ୍ପେସ୍ ଦେବା ଆବଶ୍ୟକ।
+msg_invalid_app_namespace	ଆପ୍ ନେମସ୍ପେସ୍ ଠିକ୍ ନୁହେଁ।
+msg_too_many_unlock_attempts	ବହୁତ ଥର ଅନଲକ୍ ଚେଷ୍ଟା ହେଲା। କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।
+msg_wrong_password	ପାସୱାର୍ଡ ଭୁଲ, କିମ୍ବା ସେଭ ହୋଇଥିବା ଡାଟା ନଷ୍ଟ ହୋଇଯାଇଛି।
+msg_biometric_not_available	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍ ଉପଲବ୍ଧ ନାହିଁ।
+msg_biometric_enabled	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍ ଚାଲୁ ହେଲା। ପରିଚୟ ସ୍କ୍ରିନରୁ ଅନଲକ୍ କରିପାରିବେ।
+msg_identity_deleted	ଏହି ଡିଭାଇସରୁ ପରିଚୟ ଡିଲିଟ୍ ହେଲା
+msg_backup_imported	ବ୍ୟାକଅପ୍ ଇମ୍ପୋର୍ଟ ହେଲା
+msg_backup_saved_path	{path}ରେ ସେଭ ହେଲା। ଏହି ଫାଇଲ୍ ଓ ଆପଣଙ୍କ ଆପ୍ ପାସୱାର୍ଡ ସାଇତି ରଖନ୍ତୁ। ପୁରୁଣା ବ୍ୟାକଅପ୍ ଖୋଲିବାକୁ ସେତେବେଳର ପାସୱାର୍ଡ ହିଁ ଦରକାର।
+msg_backup_saved_downloads	ଡାଉନଲୋଡ୍‌ସରେ ghalbol-keystore.json ନାମରେ ସେଭ ହେଲା (ଆପ୍ ଫାଇଲରେ ବି ରଖାଯାଇଛି)। ଏହି ଫାଇଲ୍ ଓ ଆପଣଙ୍କ ଆପ୍ ପାସୱାର୍ଡ ସାଇତି ରଖନ୍ତୁ। ପୁରୁଣା ବ୍ୟାକଅପ୍ ଖୋଲିବାକୁ ସେତେବେଳର ପାସୱାର୍ଡ ହିଁ ଦରକାର।
+msg_backup_file_too_large	ବ୍ୟାକଅପ୍ ଫାଇଲ୍ {mb} MBରୁ ବଡ଼
+msg_backup_paste_too_large	ପେଷ୍ଟ କରାଯାଇଥିବା ବ୍ୟାକଅପ୍ {mb} MBରୁ ବଡ଼
+msg_paste_keystore_backup	କି-ଷ୍ଟୋର JSON ବ୍ୟାକଅପ୍ ପେଷ୍ଟ କରନ୍ତୁ।
+msg_not_a_backup_json	ଏହା Ghal Bol କି-ଷ୍ଟୋର ବ୍ୟାକଅପ୍ JSON ପରି ଲାଗୁନାହିଁ।
+msg_not_a_backup_file	ଏହି ଫାଇଲ୍ କି-ଷ୍ଟୋର ବ୍ୟାକଅପ୍ JSON ନୁହେଁ।
+msg_reveal_key_warning	ଏହି କି ଓ ଆପଣଙ୍କ ପାସୱାର୍ଡ ଯାହା ପାଖରେ ଥିବ, ସେ ଏହି ପରିଚୟକୁ ନିୟନ୍ତ୍ରଣ କରିପାରିବେ।
+msg_password_changed	ପାସୱାର୍ଡ ବଦଳିଲା। ନୂଆ ବ୍ୟାକଅପ୍ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ। ପୁରୁଣା ବ୍ୟାକଅପ୍‌ରେ ପୁରୁଣା ପାସୱାର୍ଡ ହିଁ ରହିବ।
+msg_enter_current_and_new	ବର୍ତ୍ତମାନର ପାସୱାର୍ଡ ଓ ଏକ ନୂଆ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ।
+msg_passwords_do_not_match	ନୂଆ ପାସୱାର୍ଡ ଓ ନିଶ୍ଚିତକରଣ ମେଳ ଖାଉନାହିଁ।
+msg_choose_different_password	ଅନ୍ୟ ଏକ ପାସୱାର୍ଡ ବାଛନ୍ତୁ।
+msg_still_changing_password	ଏବେ ବି ପାସୱାର୍ଡ ବଦଳାଯାଉଛି…
+msg_unlock_to_send	ମେସେଜ୍ ପଠାଇବାକୁ ଅନଲକ୍ କରନ୍ତୁ।
+msg_unlock_app_to_send	ମେସେଜ୍ ପଠାଇବାକୁ ଆପ୍ ଅନଲକ୍ କରନ୍ତୁ।
+msg_select_chat_first	ପ୍ରଥମେ ଗୋଟିଏ ଚାଟ୍ ବାଛନ୍ତୁ
+msg_message_too_long	ମେସେଜ୍ ବହୁତ ଲମ୍ବା (ସର୍ବାଧିକ {kb} KB)।
+msg_could_not_load_chat	ଚାଟ୍ ଲୋଡ୍ ହେଲା ନାହିଁ: {error}
+msg_network_error	ନେଟୱାର୍କ: {error}
+msg_paste_invitation	ଗୋଟିଏ ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ ପେଷ୍ଟ କରନ୍ତୁ।
+msg_join_in_progress	ଯୋଗଦାନ ପୂର୍ବରୁ ଚାଲିଛି।
+msg_could_not_start_join	ଯୋଗଦାନ ଆରମ୍ଭ କରିହେଲା ନାହିଁ।
+msg_joined	{key} ସହ ଯୋଗ ଦିଆଗଲା
+msg_contact_added	ଯୋଗାଯୋଗ ଯୋଡ଼ାଗଲା
+msg_added	ଯୋଡ଼ାଗଲା
+msg_removed	ହଟାଗଲା
+msg_renamed	ନାମ ବଦଳାଗଲା
+msg_blocked	ବ୍ଲକ୍ କରାଗଲା
+msg_unblocked	ଅନବ୍ଲକ୍ କରାଗଲା
+msg_open_chat_first	ପ୍ରଥମେ ଚାଟ୍ ଖୋଲନ୍ତୁ, ତା'ପରେ ସେହି ଯୋଗାଯୋଗର ନାମ ବଦଳାନ୍ତୁ କିମ୍ବା ହଟାନ୍ତୁ।
+msg_invitation_link_empty	ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ ଖାଲି ଅଛି।
+msg_invitation_copied	ନିମନ୍ତ୍ରଣ କପି ହେଲା
+msg_invitation_copied_join	ନିମନ୍ତ୍ରଣ କପି ହେଲା। ଅନ୍ୟ ଡିଭାଇସରେ «ଯୋଗ ଦିଅନ୍ତୁ»ରେ ପେଷ୍ଟ କରନ୍ତୁ।
+msg_public_key_copied	ପବ୍ଲିକ୍ କି କପି ହେଲା
+msg_point_camera	କ୍ୟାମେରାକୁ ଗୋଟିଏ ନିମନ୍ତ୍ରଣ QR ଆଡ଼କୁ ଧରନ୍ତୁ…
+msg_scan_stopped	ସ୍କାନ୍ ବନ୍ଦ ହେଲା
+msg_no_picture_chosen	କୌଣସି ଛବି ବଛାଯାଇନାହିଁ
+msg_no_picture_was_chosen	କୌଣସି ଛବି ବଛାଯାଇନଥିଲା।
+msg_no_file_chosen	କୌଣସି ଫାଇଲ୍ ବଛାଯାଇନଥିଲା।
+msg_no_qr_in_picture	ଛବିରେ କୌଣସି QR କୋଡ୍ ନାହିଁ
+msg_qr_scan_not_available	ଏହି ଡିଭାଇସରେ କ୍ୟାମେରାରେ QR ସ୍କାନ୍ ସମ୍ଭବ ନୁହେଁ
+msg_qr_picture_not_available	ଏହି ଡିଭାଇସରେ ଛବିରୁ QR ପଢ଼ିବା ସମ୍ଭବ ନୁହେଁ
+msg_picture_too_large	ଛବିଟି ସ୍କାନ୍ କରିବା ପାଇଁ ବହୁତ ବଡ଼।
+msg_picture_resolution_too_high	ଛବିର ରେଜୋଲ୍ୟୁସନ୍ ସ୍କାନ୍ ପାଇଁ ବହୁତ ଅଧିକ।
+msg_empty_picture	ଛବିଟି ଖାଲି।
+msg_file_path_not_allowed	ଏହି ଫାଇଲ୍ ପାଥ୍ ଅନୁମୋଦିତ ନୁହେଁ।
+msg_chosen_file_too_large	ବଛା ଫାଇଲ୍ {mb} MBରୁ ବଡ଼
+msg_file_queued	ଫାଇଲ୍ ପଠାଇବା ଧାଡ଼ିରେ ଅଛି
+msg_downloading	ଡାଉନଲୋଡ୍ ହେଉଛି
+msg_resent	ପୁଣି ପଠାଗଲା
+msg_opened	ଖୋଲାଗଲା
+msg_playing	ଚାଲୁଛି
+msg_stopped	ବନ୍ଦ ହେଲା
+msg_saved_to	{path}ରେ ସେଭ ହେଲା
+msg_saved_to_downloads_as	ଡାଉନଲୋଡ୍‌ସରେ {name} ନାମରେ ସେଭ ହେଲା
+msg_could_not_save_attachment	ସଂଲଗ୍ନ ଫାଇଲ୍ ସେଭ ହେଲା ନାହିଁ: {error}
+msg_attachment_missing	ସଂଲଗ୍ନ ଫାଇଲ୍ ମିଳୁନାହିଁ
+msg_attachment_too_large_to_save	ସଂଲଗ୍ନ ଫାଇଲ୍ ସେଭ କରିବା ପାଇଁ ବହୁତ ବଡ଼
+msg_attachment_too_large	ସଂଲଗ୍ନ ଫାଇଲ୍ ବହୁତ ବଡ଼।
+msg_attachment_empty	ସଂଲଗ୍ନ ଫାଇଲ୍ ଖାଲି।
+msg_attachment_offer_expired	ଫାଇଲ୍ ନେବାର ସମୟ ସରିଗଲା।
+msg_attachment_offer_not_found	ଫାଇଲ୍‌ଟି ଆଉ ମିଳୁନାହିଁ।
+msg_attachment_fetch_in_progress	ଫାଇଲ୍‌ଟି ପୂର୍ବରୁ ଡାଉନଲୋଡ୍ ହେଉଛି।
+msg_file_not_on_device	ଫାଇଲ୍‌ଟି ଏପର୍ଯ୍ୟନ୍ତ ଏହି ଡିଭାଇସରେ ନାହିଁ।
+msg_no_failed_to_resend	ପୁଣି ପଠାଇବା ପାଇଁ କୌଣସି ବିଫଳ ମେସେଜ୍ ନାହିଁ।
+msg_recording_too_short	ରେକର୍ଡିଂ ବହୁତ ଛୋଟ
+msg_recording_discarded	ରେକର୍ଡିଂ ବାତିଲ୍ ହେଲା
+msg_recording_empty	ରେକର୍ଡିଂ ଖାଲି।
+msg_voice_note_sent	ଭଏସ୍ ନୋଟ୍ ପଠାଗଲା
+msg_microphone_on	ମାଇକ୍ରୋଫୋନ୍ ଅନ୍
+msg_microphone_off	ମାଇକ୍ରୋଫୋନ୍ ଅଫ୍
+msg_microphone_unavailable	ମାଇକ୍ରୋଫୋନ୍ ଉପଲବ୍ଧ ନାହିଁ
+msg_no_microphone	କୌଣସି ମାଇକ୍ରୋଫୋନ୍ ମିଳିଲା ନାହିଁ।
+msg_no_speaker	କୌଣସି ସ୍ପିକର ମିଳିଲା ନାହିଁ।
+msg_no_output_device	ଶବ୍ଦ ବଜାଇବା ପାଇଁ କୌଣସି ଡିଭାଇସ ମିଳିଲା ନାହିଁ।
+msg_no_camera	କୌଣସି କ୍ୟାମେରା ମିଳିଲା ନାହିଁ।
+msg_camera_still_stopping	କ୍ୟାମେରା ଏବେ ବି ବନ୍ଦ ହେଉଛି — ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ
+msg_camera_flip_android_only	କ୍ୟାମେରା ବଦଳାଇବା କେବଳ ଆଣ୍ଡ୍ରଏଡ୍‌ରେ ଭିଡିଓ କଲ୍ ସମୟରେ ସମ୍ଭବ
+msg_no_video_camera_to_flip	ବଦଳାଇବା ପାଇଁ କୌଣସି ଚାଲୁ ଭିଡିଓ କ୍ୟାମେରା ନାହିଁ
+msg_no_active_call	କୌଣସି ଚାଲୁ କଲ୍ ନାହିଁ
+msg_no_active_call_lower	କୌଣସି ଚାଲୁ କଲ୍ ନାହିଁ।
+msg_no_incoming_call	କୌଣସି ଆସୁଥିବା କଲ୍ ନାହିଁ
+msg_no_call_to_accept	ଉଠାଇବା ପାଇଁ କୌଣସି କଲ୍ ନାହିଁ।
+msg_no_outgoing_call	କୌଣସି ଯାଉଥିବା କଲ୍ ନାହିଁ।
+msg_call_already_active	ଏହି ଯୋଗାଯୋଗ ସହ ପୂର୍ବରୁ ଏକ କଲ୍ ଚାଲିଛି।
+msg_too_many_calls	ଏକାସାଙ୍ଗରେ ବହୁତ କଲ୍ ଚାଲିଛି।
+msg_peer_busy	ଅନ୍ୟ ବ୍ୟକ୍ତି ବ୍ୟସ୍ତ ଅଛନ୍ତି।
+msg_no_connect_session	ଅନ୍ୟ ବ୍ୟକ୍ତିଙ୍କ ସହ ଏପର୍ଯ୍ୟନ୍ତ ସଂଯୋଗ ହୋଇନାହିଁ।
+msg_no_connect_session_wait	ଅନ୍ୟ ବ୍ୟକ୍ତିଙ୍କ ସହ ଏପର୍ଯ୍ୟନ୍ତ ସଂଯୋଗ ହୋଇନାହିଁ — ସଂଯୋଗ ହେବା ପର୍ଯ୍ୟନ୍ତ ଅପେକ୍ଷା କରନ୍ତୁ।
+msg_message_empty	ମେସେଜ୍ ଖାଲି।
+msg_message_body_empty	ମେସେଜ୍‌ରେ କିଛି ଲେଖା ନାହିଁ।
+msg_public_key_invalid	ପବ୍ଲିକ୍ କି ଠିକ୍ ନୁହେଁ।
+msg_invalid_peer	ଏହି ଯୋଗାଯୋଗ ଠିକ୍ ନୁହେଁ।
+msg_invalid_recipient	ପ୍ରାପକ ଠିକ୍ ନୁହେଁ।
+msg_peer_is_self	ନିଜକୁ ଯୋଗାଯୋଗ ଭାବେ ଯୋଡ଼ିହେବ ନାହିଁ।
+msg_not_an_invite	ଏହା Ghal Bol ନିମନ୍ତ୍ରଣ ନୁହେଁ।
+msg_invite_too_long	ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ ବହୁତ ଲମ୍ବା।
+msg_not_unlocked	ଆପ୍ ଅନଲକ୍ ହୋଇନାହିଁ।
+msg_identity_not_unlocked	ପରିଚୟ ଅନଲକ୍ ହୋଇନାହିଁ।
+msg_delivery_stopped	ଡେଲିଭରି ବନ୍ଦ ଅଛି।
+msg_p2p_not_running	ସିଧା ସଂଯୋଗ ଚାଲୁନାହିଁ।
+msg_not_available	ଉପଲବ୍ଧ ନାହିଁ।
+msg_status_cleared	ଷ୍ଟାଟସ୍ ଲିଭାଗଲା
+msg_status_saved	ଷ୍ଟାଟସ୍ ସେଭ ହେଲା: {status}
+msg_display_name_cleared	ଡିସପ୍ଲେ ନାମ ଲିଭାଗଲା
+msg_display_name_saved	ଡିସପ୍ଲେ ନାମ ସେଭ ହେଲା — ନୂଆ ନିମନ୍ତ୍ରଣରେ ଏହା ରହିବ
+msg_ttl_extended	TTL ବଢ଼ାଗଲା
+msg_no_log_lines	ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଲଗ୍ ନାହିଁ।
+msg_delivery_mailbox	ଡେଲିଭରି ମେଲବକ୍ସ
+msg_delivery_connected	ସଂଯୁକ୍ତ: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	କୋଟା: {used} / {total} ({percent}%)
+msg_delivery_stored	ଜମା ମେସେଜ୍: {count}
+msg_alternate_path	Ghal Bolରେ ପହଞ୍ଚିବାକୁ ବିକଳ୍ପ ପଥ ବ୍ୟବହାର ହେଉଛି।
+msg_no_network	ନେଟୱାର୍କ ନାହିଁ — ଡିଭାଇସ ଅନଲାଇନ ନହେବା ପର୍ଯ୍ୟନ୍ତ ମେସେଜ୍ ଧାଡ଼ିରେ ରହିବ।
+msg_network_blocked_locally	ଏହି ନେଟୱାର୍କ ସ୍ଥାନୀୟ ଭାବେ ଅବରୁଦ୍ଧ ଲାଗୁଛି (ୱାଇ-ଫାଇ ଲଗଇନ୍ କିମ୍ବା DNS)। ମେସେଜ୍ ଧାଡ଼ିରେ ରହିବ।
+msg_hosts_blocked	ଏହି ନେଟୱାର୍କରେ Ghal Bolର ସର୍ଭର ଅବରୁଦ୍ଧ ଲାଗୁଛି। Tor ଥିଲେ ବିକଳ୍ପ ପଥରେ ଚେଷ୍ଟା କରାଯାଉଛି।
+msg_delivery_offline	ଡେଲିଭରି ଅଫଲାଇନ — ମେସେଜ୍ ଧାଡ଼ିରେ ଅଛି; ମେଲବକ୍ସରେ ପହଞ୍ଚିହେଲେ ଅନ୍ୟ ବ୍ୟକ୍ତି ପାଇବେ।
+msg_delivery_offline_error	ଡେଲିଭରି ଅଫଲାଇନ — ମେସେଜ୍ ଧାଡ଼ିରେ ଅଛି। {error}
+msg_queued_until_online	ଅନଲାଇନ ନହେବା ପର୍ଯ୍ୟନ୍ତ ଧାଡ଼ିରେ
+msg_banner_incoming	ଆସୁଥିବା କଲ୍ · {name}
+msg_banner_calling	{name}ଙ୍କୁ କଲ୍ କରାଯାଉଛି…
+msg_banner_connecting	ସଂଯୋଗ ହେଉଛି · {name}
+msg_banner_voice	ଭଏସ୍ କଲ୍ · {name} · ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ଏନକ୍ରିପ୍ଟେଡ୍
+msg_banner_video	ଭିଡିଓ କଲ୍ · {name} · ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ଏନକ୍ରିପ୍ଟେଡ୍
+msg_calling	କଲ୍ କରାଯାଉଛି…
+msg_preview_voice	ଭଏସ୍ ମେସେଜ୍ {time}
+msg_preview_available	ଉପଲବ୍ଧ
+msg_preview_busy	ବ୍ୟସ୍ତ
+msg_preview_away	ଦୂରରେ
+msg_preview_in_call	କଲ୍‌ରେ ଅଛନ୍ତି
+msg_call_voice	ଭଏସ୍ କଲ୍
+msg_call_video	ଭିଡିଓ କଲ୍
+msg_call_missed_voice	ମିସ୍‌ଡ ଭଏସ୍ କଲ୍
+msg_call_missed_video	ମିସ୍‌ଡ ଭିଡିଓ କଲ୍
+msg_call_cancelled	{kind} · ବାତିଲ୍
+msg_call_duration	{kind} · {time}

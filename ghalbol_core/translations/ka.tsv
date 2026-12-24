@@ -1,0 +1,385 @@
+# Georgian — ქართული (ka). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	განბლოკვა
+new_chat	ახალი ჩატი
+my_invitation	ჩემი მოწვევა
+join	შეერთება
+contacts	კონტაქტები
+blocked_short	დაბლოკილი
+delivery_short	მიწოდება
+app_log	ჟურნალი
+private_key	პირადი გასაღები
+backup_short	სარეზერვო ასლი
+password_short	პაროლი
+about_short	შესახებ
+language	ენა
+lock	ჩაკეტვა
+log_out	გასვლა
+older_messages	ძველი შეტყობინებები
+voice_call	ხმოვანი ზარი
+video_call	ვიდეოზარი
+accept	მიღება
+mute	დადუმება
+end_call	ზარის დასრულება
+block	დაბლოკვა
+voice_note	ხმოვანი შეტყობინება
+choose_file_short	ფაილის არჩევა
+send	გაგზავნა
+scan_qr	QR-ის სკანირება
+qr_picture	QR სურათი
+chats	ჩატები
+invite	მოწვევა
+settings	პარამეტრები
+
+# ——— Sheets ———
+remove	წაშლა
+share	მოწვევის გაზიარება
+paste	მოწვევის ბმულის ჩასმა
+paste_body	ჩასვით ghalbol:// ან https://ghalbol.com/connect/ ბმული.
+add	კონტაქტის დამატება საჯარო გასაღებით
+add_body	სტუმარი ინახავს მასპინძლის საჯარო გასაღებს. მასპინძელს თქვენი გასაღები წინასწარ არ სჭირდება.
+none	კონტაქტები ჯერ არ არის
+blocked	დაბლოკილი კონტაქტები
+blocked_empty	დაბლოკილი კონტაქტები არ არის. ჩასვით საჯარო გასაღები ქვემოთ, რომ დაბლოკოთ ვინმე, ვინც უკვე თქვენს სიაშია.
+blocked_help	ჩასვით საჯარო გასაღები ქვემოთ და შეეხეთ „დაბლოკვის გადართვას“ განსაბლოკად.
+tap_to_resend	შეეხეთ ხელახლა გასაგზავნად
+decline	უარყოფა
+flip_camera	კამერის შეცვლა
+camera_on	კამერა ჩართულია
+camera_off	კამერა გამორთულია
+delivery	მიწოდების საცავი
+log	აპის ჟურნალი
+key	პირადი გასაღები
+key_body	შეიყვანეთ აპის პაროლი ქვემოთ, შემდეგ აჩვენეთ გასაღები. გააკეთეთ ეს მხოლოდ განმარტოებულ ადგილას.
+backup	სარეზერვო ასლის ექსპორტი
+backup_body	ინახავს გასაღებების დაშიფრულ საცავს. სხვა მოწყობილობაზე მის გასახსნელად კვლავ დაგჭირდებათ აპის პაროლი.
+password	პაროლის შეცვლა
+password_body	აკრიფეთ აპის მიმდინარე პაროლი, შემდეგ ახალი პაროლი ორჯერ. ძველი სარეზერვო ასლები ძველ პაროლს ინარჩუნებს, ამიტომ ამის შემდეგ ახალი ასლის ექსპორტი გააკეთეთ.
+about	Ghal Bol-ის შესახებ
+about_body	ბოლომდე დაშიფრული მესენჯერი. ყოველი მოწყობილობა საკუთარ მიმოწერის ისტორიას ინახავს.
+no_status	სტატუსი არ არის მითითებული
+save_backup	შეინახეთ სარეზერვო ასლი
+save_backup_body	ჩატის გამოყენებამდე შეინახეთ დაშიფრული სარეზერვო ასლი. ამ იდენტობის აღდგენა მის და აპის პაროლის გარეშე შეუძლებელია.
+back	უკან
+join_go	შეერთება
+add_go	კონტაქტის დამატება
+add_short	დამატება
+toggle	დაბლოკვის გადართვა
+refresh	განახლება
+show_key	გასაღების ჩვენება
+save	ასლის შენახვა
+change	პაროლის შეცვლა
+save_status	სტატუსის შენახვა
+speaker	დინამიკი
+speaker_off	დინამიკი გამორთულია
+must_save	გაგრძელებამდე შეინახეთ სარეზერვო ასლი.
+enter_password	ჯერ შეიყვანეთ ამ სარეზერვო ასლის აპის პაროლი.
+choose_file	აირჩიეთ გასაღებების საცავის სარეზერვო ფაილი.
+press_back_again_exit	გასასვლელად კიდევ ერთხელ დააჭირეთ „უკან“
+added	კონტაქტი დაემატა
+saved_prefix	შენახულია
+
+# ——— Identity screen ———
+create_identity	იდენტობის შექმნა
+import_identity	იდენტობის იმპორტი
+hint_unlock	შეიყვანეთ პაროლი ამ მოწყობილობის განსაბლოკად.
+hint_unlock_long	შეიყვანეთ პაროლი ამ მოწყობილობის განსაბლოკად. აპის პაროლი შიფრავს თქვენს იდენტობას ამ მოწყობილობაზე და სერვერზე არასოდეს იგზავნება.
+hint_create	აირჩიეთ პაროლი და ალგორითმი. აპის პაროლი შიფრავს თქვენს იდენტობას ამ მოწყობილობაზე და სერვერზე არასოდეს იგზავნება.
+hint_import_key	ჩასვით პირადი გასაღები და აირჩიეთ მისი ალგორითმი (secp256k1, ed25519 ან ecdsa-p256).
+import_existing_key	არსებული გასაღების იმპორტი
+create_new_identity	ახალი იდენტობის შექმნა
+password_hint	პაროლი
+private_key_hex	პირადი გასაღები (თექვსმეტობითი)
+show	ჩვენება
+hide	დამალვა
+unlock_with_biometrics	ბიომეტრიით განბლოკვა
+delete_identity	იდენტობის წაშლა ამ მოწყობილობიდან
+import_keystore_backup	გასაღებების საცავის ასლის იმპორტი
+import_backup_body	ჩასვით გასაღებების საცავის სრული JSON (ფაილი, შენახული როგორც ghalbol-keystore.json). გამოიყენეთ იგივე აპის პაროლი, რომელსაც განბლოკვის ეკრანზე შეიყვანთ.
+import	იმპორტი
+choose_keystore_backup	აირჩიეთ გასაღებების საცავის ასლი
+still_unlocking	განბლოკვა ჯერ კიდევ მიმდინარეობს…
+unlocking	განბლოკვა…
+waiting_for_biometrics	ბიომეტრიის მოლოდინი…
+locked_hint	ჩატების სანახავად შეიყვანეთ პაროლი. ქსელი კავშირზე რჩება.
+save_backup_first_body	ეს იდენტობა მხოლოდ ამ მოწყობილობაზე არსებობს, სანამ დაშიფრულ სარეზერვო ასლს არ გაიტანთ. შეინახეთ ასლი, შემდეგ ფაილი და აპის პაროლი ერთად შეინახეთ.
+
+# ——— Hub, chats and contacts ———
+search_contacts	კონტაქტების ძებნა…
+no_chats_yet	ჩატები ჯერ არ არის
+no_chats_body	დაასკანერეთ QR ან ჩასვით მოწვევა 1:1 ჩატის დასაწყებად.
+no_matches	არაფერი მოიძებნა
+try_different_search	სცადეთ სხვა ძებნა.
+select_a_chat	აირჩიეთ ჩატი
+tap_to_open_chat	შეეხეთ ჩატის გასახსნელად
+you_key	თქვენ  {key}
+you	თქვენ
+contact	კონტაქტი
+unknown	უცნობი
+message	შეტყობინება
+no_messages_yet	შეტყობინებები ჯერ არ არის
+scan	სკანირება
+trust_unknown_text	ეს ადამიანი ჯერ არ დაგიმატებიათ.
+download	ჩამოტვირთვა
+open	გახსნა
+save_short	შენახვა
+file	ფაილი
+downloaded	ჩამოტვირთულია
+downloading	იტვირთება…
+tap_download	შეეხეთ „ჩამოტვირთვას“
+playing	უკრავს
+voice_note_secs	ხმოვანი შეტყობინება  {secs} წმ
+voice_note_progress	ხმოვანი შეტყობინება  {elapsed} / {total}
+release_to_send	{time} · გაუშვით გასაგზავნად
+unmute	ხმის ჩართვა
+send_a_file	ფაილის გაგზავნა
+joining	მიმდინარეობს შეერთება…
+contacts_pane_body	ადამიანები, ვისთანაც მიმოწერა გაქვთ. დაამატეთ საჯარო გასაღებით, გადაარქვით სახელი ან წაშალეთ. დაბლოკვა მხოლოდ ამ მოწყობილობაზე მოქმედებს.
+nav_contacts	კონტაქტები — დამატება, სახელის შეცვლა ან წაშლა საჯარო გასაღებით
+nav_blocked	დაბლოკილი კონტაქტები — ადამიანები, რომლებიც ამ მოწყობილობაზე დაბლოკეთ
+contacts_help_no_chat	კონტაქტის სახელის შესაცვლელად ან წასაშლელად ჯერ გახსენით ჩატი. ჩაწერეთ ახალი სახელი ველში „საჩვენებელი სახელი“ და დააჭირეთ „შენახვას“; სახელი ცარიელი დატოვეთ და დააჭირეთ „შენახვას“ წასაშლელად.
+contacts_help_open_chat	გახსნილი ჩატი: {key}\nჩაწერეთ ახალი სახელი ველში „საჩვენებელი სახელი“ → „შენახვა“ სახელის შესაცვლელად.\nწაშალეთ სახელი და დააჭირეთ „შენახვას“ კონტაქტის წასაშლელად.
+
+# ——— Invite ———
+invite_pane_body	გააზიარეთ მოწვევა, რომ სტუმარმა შეინახოს თქვენი საჯარო გასაღები და დაგირეკოთ. მისი გასაღები წინასწარ არ გჭირდებათ.
+show_qr_invitation	QR მოწვევის ჩვენება
+copy_invitation_link	მოწვევის ბმულის კოპირება
+copy_public_key	საჯარო გასაღების კოპირება
+join_someone	ვინმესთან შეერთება
+nav_paste_invite	მოწვევის ბმულის ან ghalbol:// URI-ის ჩასმა
+nav_scan_invite	მოწვევის QR-ის სკანირება კამერით
+nav_qr_picture	შეერთება QR სურათიდან — PNG ან JPEG
+your_qr_invitation	თქვენი QR მოწვევა
+invite_qr_body	QR შეიცავს თქვენს https://ghalbol.com მოწვევას (საჯარო გასაღები და საჩვენებელი სახელი). მეორე ადამიანი დააჭერს „შეერთებას“ და დაასკანერებს ამ კოდს, ან ჩასვამს ბმულს.
+copy_link	ბმულის კოპირება
+invitation_link	მოწვევის ბმული
+scan_body	მიმართეთ კამერა Ghal Bol-ის მოწვევის QR-ს (https://ghalbol.com/connect/… ან ghalbol://). გადახედვა ქვემოთაა; სკანირება გრძელდება, სანამ მოწვევა არ წაიკითხება ან „უკან“ არ დააჭერთ.
+scan_again	ხელახლა სკანირება
+choose_qr_picture	აირჩიეთ QR სურათი
+pictures	სურათები
+
+# ——— Settings ———
+your_identity	თქვენი იდენტობა
+identity_blurb	QR და მოწვევის ბმულები შეიცავს თქვენი იდენტობის საჯარო გასაღებს — არა IP მისამართებს. როცა ვინმე დაგამატებთ, აპი გიპოვით კოორდინაციის სერვერით, იმავე Wi‑Fi ქსელით, ან როცა თქვენ დაუკავშირდებით.
+identity_detail	სახელთა სივრცე: {namespace}\nიდენტობა (გააზიარეთ ეს):\n{key}
+display_name_title	საჩვენებელი სახელი მოწვევებში
+display_name_help	არასავალდებულო სახელი, რომელსაც სტუმრები ხედავენ თქვენი QR-ის სკანირებისას. ინახება ამ მოწყობილობაზე.
+your_name_optional	თქვენი სახელი (არასავალდებულო)
+save_display_name	სახელის შენახვა
+backup_title	სარეზერვო ასლი და პირადი გასაღები
+nav_show_key	პირადი გასაღების ჩვენება
+nav_export_backup	სარეზერვო ასლის ექსპორტი
+nav_change_password	პაროლის შეცვლა
+enable_biometric_unlock	ბიომეტრიული განბლოკვის ჩართვა
+disable_biometric_unlock	ბიომეტრიული განბლოკვის გამორთვა
+secret_help	საიდუმლოს სანახავად საჭიროა აპის პაროლი. სარეზერვო ასლები პაროლთან ერთად შეინახეთ.
+nav_language	ენა — აპის ჩვენების ენა
+nav_delivery	მიწოდების საცავი
+nav_log	აპის ჟურნალი — სესიის დიაგნოსტიკა
+nav_about	ხელმისაწვდომობა და შესახებ
+language_body	აირჩიეთ აპის ენა. მშობლიური სახელების საჩვენებლად საჭიროა ჩაშენებული შრიფტები.
+current_password	მიმდინარე პაროლი
+new_password	ახალი პაროლი
+confirm_new_password	ახალი პაროლის დადასტურება
+paste_keystore_backup	გასაღებების საცავის JSON ასლის ჩასმა
+public_key	საჯარო გასაღები
+display_name	საჩვენებელი სახელი
+custom_status	საკუთარი სტატუსი
+status_available	ხელმისაწვდომი
+status_busy	დაკავებული
+status_away	არ ვარ ადგილზე
+status_in_call	ზარშია
+clear	გასუფთავება
+biometric_unlock	ბიომეტრიული განბლოკვა
+biometric_body	შეიყვანეთ აპის პაროლი, შემდეგ დაადასტურეთ თითის ანაბეჭდით ან სახით. თქვენი პაროლი დაშიფრული რჩება Android Keystore-ში; პაროლით განბლოკვა ყოველთვის შეგიძლიათ.
+enable	ჩართვა
+loading_delivery_mailbox	მიწოდების საფოსტო ყუთი იტვირთება…
+extending_ttl	TTL-ის გახანგრძლივება…
+changing_password	პაროლი იცვლება…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	ახალი შეტყობინება
+notify_voice_message	ხმოვანი შეტყობინება
+notify_file	ფაილი
+notify_open_app	Ghal Bol-ის გახსნა
+notify_incoming_call	შემომავალი ზარი
+notify_calling	{name} გირეკავთ
+notify_calling_tap_desktop	{name} გირეკავთ — შეეხეთ Ghal Bol-ში საპასუხოდ
+notify_unlock_to_receive	შეტყობინებების მისაღებად შეიყვანეთ პაროლი
+notify_boot_title	Ghal Bol გამორთულია — შეტყობინებებს და ზარებს ვერ მიიღებთ
+notify_boot_body	ტელეფონი გადაიტვირთა, ამიტომ Ghal Bol შეჩერდა. შეეხეთ აქ მის გასახსნელად და განსაბლოკად. მანამდე ახალი შეტყობინებები და ზარები ვერ მოგაღწევთ.
+notify_update_title	Ghal Bol განახლდა — გახსენით, რომ შეტყობინებები მიიღოთ
+notify_update_body	განახლებამ Ghal Bol დახურა. შეეხეთ აქ მის გასახსნელად და განსაბლოკად. მანამდე ახალი შეტყობინებები და ზარები ვერ მოგაღწევთ.
+biometric_prompt_title	Ghal Bol-ის განბლოკვა
+biometric_prompt_subtitle	დაადასტურეთ ბიომეტრიით
+biometric_use_password	პაროლის გამოყენება
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	კამერის გამოყენება ვერ მოხერხდა.
+err_video	ვიდეოს გაგზავნა ან ჩვენება ვერ მოხერხდა.
+err_sound	ხმის ჩაწერა ან დაკვრა ვერ მოხერხდა.
+err_voice_note	ხმოვანი შეტყობინების ჩაწერა, გაგზავნა ან დაკვრა ვერ მოხერხდა.
+err_call	ზარის დაკავშირება ან გაგრძელება ვერ მოხერხდა.
+err_file	ფაილის გაგზავნა, მიღება ან შენახვა ვერ მოხერხდა.
+err_picture	სურათის წაკითხვა ვერ მოხერხდა.
+err_invite	ამ მოწვევის წაკითხვა ვერ მოხერხდა.
+err_identity	თქვენი იდენტობის გახსნა ან შენახვა ვერ მოხერხდა.
+err_security	უსაფრთხოების შემოწმება ვერ შესრულდა.
+err_network	Ghal Bol-ის ქსელთან დაკავშირება ვერ მოხერხდა.
+err_message	შეტყობინების დამუშავება ვერ მოხერხდა.
+err_storage	ამ მოწყობილობაზე მონაცემების წაკითხვა ან ჩაწერა ვერ მოხერხდა.
+err_other	რაღაც შეცდომა მოხდა.
+
+# ——— Messages ———
+msg_algorithm_line	ალგორითმი: {name}
+msg_app_password_required	აპის პაროლი სავალდებულოა.
+msg_app_password_too_long	აპის პაროლი ძალიან გრძელია.
+msg_app_namespace_required	აპის სახელთა სივრცე სავალდებულოა.
+msg_invalid_app_namespace	აპის სახელთა სივრცე არასწორია.
+msg_too_many_unlock_attempts	განბლოკვის ძალიან ბევრი მცდელობა. ცოტა ხანში სცადეთ.
+msg_wrong_password	პაროლი არასწორია, ან შენახული მონაცემები დაზიანებულია.
+msg_biometric_not_available	ბიომეტრიული განბლოკვა მიუწვდომელია.
+msg_biometric_enabled	ბიომეტრიული განბლოკვა ჩართულია. განბლოკვა იდენტობის ეკრანიდან შეგიძლიათ.
+msg_identity_deleted	იდენტობა წაიშალა ამ მოწყობილობიდან
+msg_backup_imported	სარეზერვო ასლი იმპორტირებულია
+msg_backup_saved_path	შენახულია: {path}. შეინახეთ ეს ფაილი და აპის პაროლი. ძველი ასლები იმ პაროლს ინარჩუნებს, რომლითაც გაიტანეს.
+msg_backup_saved_downloads	შენახულია ჩამოტვირთვებში როგორც ghalbol-keystore.json (ასევე ინახება აპის ფაილებში). შეინახეთ ეს ფაილი და აპის პაროლი. ძველი ასლები იმ პაროლს ინარჩუნებს, რომლითაც გაიტანეს.
+msg_backup_file_too_large	სარეზერვო ფაილი {mb} MB-ზე დიდია
+msg_backup_paste_too_large	ჩასმული ასლი {mb} MB-ზე დიდია
+msg_paste_keystore_backup	ჩასვით გასაღებების საცავის JSON ასლი.
+msg_not_a_backup_json	ეს არ ჰგავს Ghal Bol-ის გასაღებების საცავის JSON ასლს.
+msg_not_a_backup_file	ეს ფაილი არ არის გასაღებების საცავის JSON ასლი.
+msg_reveal_key_warning	ვისაც ეს გასაღები და თქვენი პაროლი აქვს, შეუძლია ამ იდენტობის მართვა.
+msg_password_changed	პაროლი შეიცვალა. გაიტანეთ ახალი სარეზერვო ასლი. ძველი ასლები ძველ პაროლს ინარჩუნებს.
+msg_enter_current_and_new	შეიყვანეთ მიმდინარე და ახალი პაროლი.
+msg_passwords_do_not_match	ახალი პაროლი და დადასტურება არ ემთხვევა.
+msg_choose_different_password	აირჩიეთ სხვა პაროლი.
+msg_still_changing_password	პაროლი ჯერ კიდევ იცვლება…
+msg_unlock_to_send	შეტყობინებების გასაგზავნად განბლოკეთ.
+msg_unlock_app_to_send	შეტყობინებების გასაგზავნად განბლოკეთ აპი.
+msg_select_chat_first	ჯერ აირჩიეთ ჩატი
+msg_message_too_long	შეტყობინება ძალიან გრძელია (მაქსიმუმ {kb} KB).
+msg_could_not_load_chat	ჩატის ჩატვირთვა ვერ მოხერხდა: {error}
+msg_network_error	ქსელი: {error}
+msg_paste_invitation	ჩასვით მოწვევის ბმული.
+msg_join_in_progress	შეერთება უკვე მიმდინარეობს.
+msg_could_not_start_join	შეერთების დაწყება ვერ მოხერხდა.
+msg_joined	შეუერთდით: {key}
+msg_contact_added	კონტაქტი დაემატა
+msg_added	დაემატა
+msg_removed	წაიშალა
+msg_renamed	სახელი შეიცვალა
+msg_blocked	დაიბლოკა
+msg_unblocked	განიბლოკა
+msg_open_chat_first	ჯერ გახსენით ჩატი, შემდეგ შეცვალეთ სახელი ან წაშალეთ კონტაქტი.
+msg_invitation_link_empty	მოწვევის ბმული ცარიელია.
+msg_invitation_copied	მოწვევა დაკოპირდა
+msg_invitation_copied_join	მოწვევა დაკოპირდა. ჩასვით ის მეორე მოწყობილობაზე „შეერთებაში“.
+msg_public_key_copied	საჯარო გასაღები დაკოპირდა
+msg_point_camera	მიმართეთ კამერა მოწვევის QR-ს…
+msg_scan_stopped	სკანირება შეჩერდა
+msg_no_picture_chosen	სურათი არ არის არჩეული
+msg_no_picture_was_chosen	სურათი არ აირჩიეთ.
+msg_no_file_chosen	ფაილი არ აირჩიეთ.
+msg_no_qr_in_picture	ამ სურათზე QR კოდი არ არის
+msg_qr_scan_not_available	QR-ის კამერით სკანირება ამ მოწყობილობაზე მიუწვდომელია
+msg_qr_picture_not_available	QR-ის სურათიდან წაკითხვა ამ მოწყობილობაზე მიუწვდომელია
+msg_picture_too_large	სურათი სკანირებისთვის ძალიან დიდია.
+msg_picture_resolution_too_high	სურათის გარჩევადობა სკანირებისთვის ძალიან მაღალია.
+msg_empty_picture	სურათი ცარიელია.
+msg_file_path_not_allowed	ფაილის ეს მისამართი დაუშვებელია.
+msg_chosen_file_too_large	არჩეული ფაილი {mb} MB-ზე დიდია
+msg_file_queued	ფაილი რიგშია
+msg_downloading	იტვირთება
+msg_resent	ხელახლა გაიგზავნა
+msg_opened	გაიხსნა
+msg_playing	უკრავს
+msg_stopped	შეჩერდა
+msg_saved_to	შენახულია: {path}
+msg_saved_to_downloads_as	შენახულია ჩამოტვირთვებში როგორც {name}
+msg_could_not_save_attachment	დანართის შენახვა ვერ მოხერხდა: {error}
+msg_attachment_missing	დანართის ფაილი აკლია
+msg_attachment_too_large_to_save	დანართი შესანახად ძალიან დიდია
+msg_attachment_too_large	დანართი ძალიან დიდია.
+msg_attachment_empty	დანართი ცარიელია.
+msg_attachment_offer_expired	დანართი აღარ არის ხელმისაწვდომი.
+msg_attachment_offer_not_found	დანართი ვერ მოიძებნა.
+msg_attachment_fetch_in_progress	დანართის ჩამოტვირთვა უკვე მიმდინარეობს.
+msg_file_not_on_device	ეს ფაილი ჯერ არ არის ამ მოწყობილობაზე.
+msg_no_failed_to_resend	ხელახლა გასაგზავნი წარუმატებელი შეტყობინება არ არის.
+msg_recording_too_short	ჩანაწერი ძალიან მოკლეა
+msg_recording_discarded	ჩანაწერი გაუქმდა
+msg_recording_empty	ჩანაწერი ცარიელია.
+msg_voice_note_sent	ხმოვანი შეტყობინება გაიგზავნა
+msg_microphone_on	მიკროფონი ჩართულია
+msg_microphone_off	მიკროფონი გამორთულია
+msg_microphone_unavailable	მიკროფონი მიუწვდომელია
+msg_no_microphone	მიკროფონი ვერ მოიძებნა.
+msg_no_speaker	დინამიკი ვერ მოიძებნა.
+msg_no_output_device	ხმის გამოტანის მოწყობილობა ვერ მოიძებნა.
+msg_no_camera	კამერა ვერ მოიძებნა.
+msg_camera_still_stopping	კამერა ჯერ კიდევ ჩერდება — სცადეთ ხელახლა
+msg_camera_flip_android_only	კამერის შეცვლა მხოლოდ Android-ზეა შესაძლებელი ვიდეოზარის დროს
+msg_no_video_camera_to_flip	შესაცვლელი აქტიური კამერა არ არის
+msg_no_active_call	აქტიური ზარი არ არის
+msg_no_active_call_lower	აქტიური ზარი არ არის.
+msg_no_incoming_call	შემომავალი ზარი არ არის
+msg_no_call_to_accept	მისაღები ზარი არ არის.
+msg_no_outgoing_call	გამავალი ზარი არ არის.
+msg_call_already_active	ამ კონტაქტთან ზარი უკვე მიმდინარეობს.
+msg_too_many_calls	ძალიან ბევრი აქტიური ზარი.
+msg_peer_busy	მეორე მხარე დაკავებულია.
+msg_no_connect_session	ამ კონტაქტთან კავშირი ჯერ არ არის.
+msg_no_connect_session_wait	ამ კონტაქტთან კავშირი ჯერ არ არის — დაელოდეთ დაკავშირებას.
+msg_message_empty	შეტყობინება ცარიელია.
+msg_message_body_empty	შეტყობინების ტექსტი ცარიელია.
+msg_public_key_invalid	საჯარო გასაღები არასწორია.
+msg_invalid_peer	არასწორი კონტაქტი.
+msg_invalid_recipient	არასწორი მიმღები.
+msg_peer_is_self	საკუთარ იდენტობას კონტაქტად ვერ გამოიყენებთ.
+msg_not_an_invite	ეს არ არის Ghal Bol-ის მოწვევა.
+msg_invite_too_long	მოწვევის ბმული ძალიან გრძელია.
+msg_not_unlocked	აპი არ არის განბლოკილი.
+msg_identity_not_unlocked	იდენტობა არ არის განბლოკილი.
+msg_delivery_stopped	შეტყობინებების მიწოდება შეჩერდა.
+msg_p2p_not_running	პირდაპირი კავშირი არ მუშაობს.
+msg_not_available	მიუწვდომელია.
+msg_status_cleared	სტატუსი გასუფთავდა
+msg_status_saved	სტატუსი შენახულია: {status}
+msg_display_name_cleared	საჩვენებელი სახელი გასუფთავდა
+msg_display_name_saved	საჩვენებელი სახელი შენახულია — ახალი მოწვევები მას შეიცავს
+msg_ttl_extended	TTL გახანგრძლივდა
+msg_no_log_lines	ჟურნალში ჩანაწერები ჯერ არ არის.
+msg_delivery_mailbox	მიწოდების საფოსტო ყუთი
+msg_delivery_connected	დაკავშირებულია: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	კვოტა: {used} / {total} ({percent}%)
+msg_delivery_stored	შენახული შეტყობინებები: {count}
+msg_alternate_path	Ghal Bol-თან დასაკავშირებლად გამოიყენება ალტერნატიული გზა.
+msg_no_network	ქსელი არ არის — შეტყობინებები რიგში რჩება, სანამ მოწყობილობა ქსელს არ დაუკავშირდება.
+msg_network_blocked_locally	ეს ქსელი ადგილობრივად დაბლოკილი ჩანს (Wi‑Fi-ში შესვლა ან DNS). შეტყობინებები რიგში რჩება.
+msg_hosts_blocked	Ghal Bol-ის სერვერები ამ ქსელში დაბლოკილი ჩანს. ვცდილობთ ალტერნატიულ გზას Tor-ით, თუ ის ხელმისაწვდომია.
+msg_delivery_offline	მიწოდება კავშირგარეშეა — შეტყობინება რიგშია; კონტაქტი მას მიიღებს, როცა საფოსტო ყუთი ხელმისაწვდომი გახდება.
+msg_delivery_offline_error	მიწოდება კავშირგარეშეა — შეტყობინება რიგშია. {error}
+msg_queued_until_online	რიგშია კავშირის აღდგენამდე
+msg_banner_incoming	შემომავალი ზარი · {name}
+msg_banner_calling	ირეკება {name}…
+msg_banner_connecting	უკავშირდება · {name}
+msg_banner_voice	ხმოვანი ზარი · {name} · ბოლომდე დაშიფრული
+msg_banner_video	ვიდეოზარი · {name} · ბოლომდე დაშიფრული
+msg_calling	ირეკება…
+
+# ——— Chat lines ———
+msg_preview_voice	ხმოვანი შეტყობინება {time}
+msg_preview_available	ხელმისაწვდომი
+msg_preview_busy	დაკავებული
+msg_preview_away	არ ვარ ადგილზე
+msg_preview_in_call	ზარშია
+msg_call_voice	ხმოვანი ზარი
+msg_call_video	ვიდეოზარი
+msg_call_missed_voice	გამოტოვებული ხმოვანი ზარი
+msg_call_missed_video	გამოტოვებული ვიდეოზარი
+msg_call_cancelled	{kind} · გაუქმდა
+msg_call_duration	{kind} · {time}

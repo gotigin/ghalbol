@@ -1,0 +1,385 @@
+# Kazakh — Қазақша (kk). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Құлыпты ашу
+new_chat	Жаңа чат
+my_invitation	Менің шақыруым
+join	Қосылу
+contacts	Контактілер
+blocked_short	Бұғатталғандар
+delivery_short	Жеткізу
+app_log	Қолданба журналы
+private_key	Жеке кілт
+backup_short	Сақтық көшірме
+password_short	Құпиясөз
+about_short	Туралы
+language	Тіл
+lock	Құлыптау
+log_out	Шығу
+older_messages	Ескі хабарлар
+voice_call	Дауыстық қоңырау
+video_call	Бейнеқоңырау
+accept	Қабылдау
+mute	Дыбысын өшіру
+end_call	Қоңырауды аяқтау
+block	Бұғаттау
+voice_note	Дауыстық хабар
+choose_file_short	Файл таңдау
+send	Жіберу
+scan_qr	QR сканерлеу
+qr_picture	QR суреті
+chats	Чаттар
+invite	Шақыру
+settings	Параметрлер
+
+# ——— Sheets ———
+remove	Жою
+share	Шақыруды бөлісу
+paste	Шақыру сілтемесін қою
+paste_body	ghalbol:// немесе https://ghalbol.com/connect/ сілтемесін қойыңыз.
+add	Ашық кілт арқылы контакт қосу
+add_body	Қонақ иесінің ашық кілтін сақтайды. Иесіне алдымен сіздің кілтіңіз қажет емес.
+none	Әзірге контакт жоқ
+blocked	Бұғатталған контактілер
+blocked_empty	Бұғатталған контакт жоқ. Тізіміңіздегі біреуді бұғаттау үшін төменге оның ашық кілтін қойыңыз.
+blocked_help	Бұғаттан шығару үшін төменге ашық кілтті қойып, «Бұғаттауды ауыстыру» түймесін түртіңіз.
+tap_to_resend	Қайта жіберу үшін түртіңіз
+decline	Қабылдамау
+flip_camera	Камераны ауыстыру
+camera_on	Камера қосулы
+camera_off	Камера өшірулі
+delivery	Жеткізу қоймасы
+log	Қолданба журналы
+key	Жеке кілт
+key_body	Төменге қолданба құпиясөзін енгізіп, кілтті көрсетіңіз. Мұны тек ешкім көрмейтін жерде жасаңыз.
+backup	Сақтық көшірмені экспорттау
+backup_body	Шифрланған кілттер қоймасын сақтайды. Оны басқа құрылғыда ашу үшін бәрібір қолданба құпиясөзі керек.
+password	Құпиясөзді өзгерту
+password_body	Ағымдағы қолданба құпиясөзін, содан кейін жаңа құпиясөзді екі рет теріңіз. Ескі сақтық көшірмелер ескі құпиясөзбен қалады, сондықтан кейін жаңа сақтық көшірме жасаңыз.
+about	Ghal Bol туралы
+about_body	Ұштан-ұшқа шифрланған мессенджер. Әр құрылғы өз хат алмасу тарихын сақтайды.
+no_status	Күй орнатылмаған
+save_backup	Сақтық көшірмені сақтаңыз
+save_backup_body	Чатты бастамас бұрын шифрланған сақтық көшірмені сақтаңыз. Онсыз және қолданба құпиясөзінсіз бұл идентификаторды қалпына келтіру мүмкін емес.
+back	Артқа
+join_go	Қосылу
+add_go	Контакт қосу
+add_short	Қосу
+toggle	Бұғаттауды ауыстыру
+refresh	Жаңарту
+show_key	Кілтті көрсету
+save	Сақтық көшірмені сақтау
+change	Құпиясөзді өзгерту
+save_status	Күйді сақтау
+speaker	Динамик
+speaker_off	Динамик өшірулі
+must_save	Жалғастырмас бұрын сақтық көшірмені сақтаңыз.
+enter_password	Алдымен осы сақтық көшірменің қолданба құпиясөзін енгізіңіз.
+choose_file	Кілттер қоймасының сақтық көшірме файлын таңдаңыз.
+press_back_again_exit	Шығу үшін «Артқа» түймесін тағы басыңыз
+added	Контакт қосылды
+saved_prefix	Сақталды
+
+# ——— Identity screen ———
+create_identity	Идентификатор жасау
+import_identity	Идентификаторды импорттау
+hint_unlock	Осы құрылғының құлпын ашу үшін құпиясөзіңізді енгізіңіз.
+hint_unlock_long	Осы құрылғының құлпын ашу үшін құпиясөзіңізді енгізіңіз. Қолданба құпиясөзі идентификаторыңызды осы құрылғыда шифрлайды және ешқашан серверге жіберілмейді.
+hint_create	Құпиясөз бен алгоритмді таңдаңыз. Қолданба құпиясөзі идентификаторыңызды осы құрылғыда шифрлайды және ешқашан серверге жіберілмейді.
+hint_import_key	Жеке кілтті қойып, оның алгоритмін таңдаңыз (secp256k1, ed25519 немесе ecdsa-p256).
+import_existing_key	Бар кілтті импорттау
+create_new_identity	Жаңа идентификатор жасау
+password_hint	Құпиясөз
+private_key_hex	Жеке кілт (он алтылық)
+show	Көрсету
+hide	Жасыру
+unlock_with_biometrics	Биометрия арқылы ашу
+delete_identity	Осы құрылғыдағы идентификаторды жою
+import_keystore_backup	Кілттер қоймасының сақтық көшірмесін импорттау
+import_backup_body	Кілттер қоймасының JSON мәтінін толық қойыңыз (ghalbol-keystore.json ретінде сақталған файл). Құлыпты ашу экранында енгізетін қолданба құпиясөзін пайдаланыңыз.
+import	Импорттау
+choose_keystore_backup	Кілттер қоймасының сақтық көшірмесін таңдаңыз
+still_unlocking	Құлып әлі ашылуда…
+unlocking	Құлып ашылуда…
+waiting_for_biometrics	Биометрия күтілуде…
+locked_hint	Чаттарды көрсету үшін құпиясөзіңізді енгізіңіз. Желі қосылған күйде қалады.
+save_backup_first_body	Шифрланған сақтық көшірмені экспорттамайынша, бұл идентификатор тек осы құрылғыда болады. Оны сақтап, файл мен қолданба құпиясөзін бірге ұстаңыз.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Контактілерден іздеу…
+no_chats_yet	Әзірге чат жоқ
+no_chats_body	1:1 чат бастау үшін QR сканерлеңіз немесе шақыруды қойыңыз.
+no_matches	Сәйкестік жоқ
+try_different_search	Басқаша іздеп көріңіз.
+select_a_chat	Чатты таңдаңыз
+tap_to_open_chat	Чатты ашу үшін түртіңіз
+you_key	Сіз  {key}
+you	Сіз
+contact	Контакт
+unknown	Белгісіз
+message	Хабар
+no_messages_yet	Әзірге хабар жоқ
+scan	Сканерлеу
+trust_unknown_text	Сіз бұл адамды әлі қоспадыңыз.
+download	Жүктеп алу
+open	Ашу
+save_short	Сақтау
+file	Файл
+downloaded	Жүктеп алынды
+downloading	Жүктеп алынуда…
+tap_download	«Жүктеп алу» түймесін түртіңіз
+playing	Ойнатылуда
+voice_note_secs	Дауыстық хабар  {secs} с
+voice_note_progress	Дауыстық хабар  {elapsed} / {total}
+release_to_send	{time} · жіберу үшін саусағыңызды босатыңыз
+unmute	Дыбысын қосу
+send_a_file	Файл жіберу
+joining	Қосылуда…
+contacts_pane_body	Сіз сөйлесетін адамдар. Ашық кілт арқылы қосыңыз, атын өзгертіңіз немесе жойыңыз. Бұғаттау тек осы құрылғыда әрекет етеді.
+nav_contacts	Контактілер — ашық кілт арқылы қосу, атын өзгерту немесе жою
+nav_blocked	Бұғатталған контактілер — осы құрылғыда бұғаттаған адамдарыңыз
+contacts_help_no_chat	Контактінің атын өзгерту немесе оны жою үшін алдымен онымен чатты ашыңыз. Атын өзгерту үшін «Көрсетілетін аты» өрісіне жаңа атты теріп, «Сақтау» түймесін түртіңіз; жою үшін атты бос қалдырып, «Сақтау» түймесін түртіңіз.
+contacts_help_open_chat	Ашық чат: {key}\nАтын өзгерту үшін «Көрсетілетін аты» өрісіне жаңа атты теріңіз → Сақтау.\nЖою үшін атты өшіріп, «Сақтау» түймесін түртіңіз.
+
+# ——— Invite ———
+invite_pane_body	Шақыруыңызбен бөлісіңіз, сонда қонақ ашық кілтіңізді сақтап, сізге қоңырау шала алады. Алдымен оның кілті сізге қажет емес.
+show_qr_invitation	QR шақыруды көрсету
+copy_invitation_link	Шақыру сілтемесін көшіру
+copy_public_key	Ашық кілтті көшіру
+join_someone	Біреуге қосылу
+nav_paste_invite	Шақыру сілтемесін немесе ghalbol:// URI қою
+nav_scan_invite	Шақыру QR кодын камерамен сканерлеу
+nav_qr_picture	QR суретінен қосылу — PNG немесе JPEG
+your_qr_invitation	Сіздің QR шақыруыңыз
+invite_qr_body	QR кодта https://ghalbol.com шақыруыңыз (ашық кілт және көрсетілетін аты) бар. Екінші адам «Қосылу» түймесін түртіп, осы кодты сканерлейді немесе сілтемені қояды.
+copy_link	Сілтемені көшіру
+invitation_link	Шақыру сілтемесі
+scan_body	Камераны Ghal Bol шақыру QR кодына (https://ghalbol.com/connect/… немесе ghalbol://) бағыттаңыз. Тікелей көрініс төменде; шақыру оқылғанша немесе «Артқа» басқанша сканерлеу жалғасады.
+scan_again	Қайта сканерлеу
+choose_qr_picture	QR суретін таңдаңыз
+pictures	Суреттер
+
+# ——— Settings ———
+your_identity	Сіздің идентификаторыңыз
+identity_blurb	QR мен шақыру сілтемелерінде IP мекенжайлары емес, идентификаторыңыздың ашық кілті болады. Біреу сізді қосқаннан кейін қолданба сізді үйлестіру сервері, ортақ Wi‑Fi желісі арқылы немесе сіз оған қосылғанда табады.
+identity_detail	Аттар кеңістігі: {namespace}\nИдентификатор (мұны бөлісіңіз):\n{key}
+display_name_title	Шақырулардағы көрсетілетін аты
+display_name_help	QR кодыңызды сканерлеген қонақтар көретін міндетті емес ат. Осы құрылғыда сақталады.
+your_name_optional	Атыңыз (міндетті емес)
+save_display_name	Көрсетілетін атты сақтау
+backup_title	Сақтық көшірме және жеке кілт
+nav_show_key	Жеке кілтті көрсету
+nav_export_backup	Сақтық көшірмені экспорттау
+nav_change_password	Құпиясөзді өзгерту
+enable_biometric_unlock	Биометриялық ашуды қосу
+disable_biometric_unlock	Биометриялық ашуды өшіру
+secret_help	Құпия кілтті көру үшін қолданба құпиясөзі қажет. Сақтық көшірмелерді құпиясөзіңізбен бірге сақтаңыз.
+nav_language	Тіл — осы қолданбаның интерфейс тілі
+nav_delivery	Жеткізу қоймасы
+nav_log	Қолданба журналы — сеанс диагностикасы
+nav_about	Күй және қолданба туралы
+language_body	Осы қолданбаның тілін таңдаңыз. Тілдердің өз атауларын көрсету үшін қолданбамен бірге келетін қаріптер керек.
+current_password	Ағымдағы құпиясөз
+new_password	Жаңа құпиясөз
+confirm_new_password	Жаңа құпиясөзді растаңыз
+paste_keystore_backup	Кілттер қоймасының JSON сақтық көшірмесін қойыңыз
+public_key	Ашық кілт
+display_name	Көрсетілетін аты
+custom_status	Жеке күй
+status_available	Қолжетімді
+status_busy	Бос емес
+status_away	Уақытша жоқ
+status_in_call	Қоңырауда
+clear	Тазарту
+biometric_unlock	Биометриялық ашу
+biometric_body	Қолданба құпиясөзін енгізіп, саусақ ізі немесе бет арқылы растаңыз. Құпиясөзіңіз Android Keystore ішінде шифрланған күйде қалады; кез келген уақытта құпиясөзбен де аша аласыз.
+enable	Қосу
+loading_delivery_mailbox	Жеткізу пошта жәшігі жүктелуде…
+extending_ttl	TTL ұзартылуда…
+changing_password	Құпиясөз өзгертілуде…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Жаңа хабар
+notify_voice_message	Дауыстық хабар
+notify_file	Файл
+notify_open_app	Ghal Bol ашу
+notify_incoming_call	Кіріс қоңырау
+notify_calling	{name} қоңырау шалып жатыр
+notify_calling_tap_desktop	{name} қоңырау шалып жатыр — Ghal Bol ішінде жауап беру үшін түртіңіз
+notify_unlock_to_receive	Хабар алу үшін құпиясөзіңізді енгізіңіз
+notify_boot_title	Ghal Bol өшірулі — хабар мен қоңырау ала алмайсыз
+notify_boot_body	Телефоныңыз қайта қосылғандықтан, Ghal Bol тоқтады. Ашып, құлпын ашу үшін осы жерді түртіңіз. Мұны істегенше жаңа хабарлар мен қоңыраулар сізге жетпейді.
+notify_update_title	Ghal Bol жаңартылды — хабар ала беру үшін оны ашыңыз
+notify_update_body	Жаңарту Ghal Bol қолданбасын жауып тастады. Ашып, құлпын ашу үшін осы жерді түртіңіз. Мұны істегенше жаңа хабарлар мен қоңыраулар сізге жетпейді.
+biometric_prompt_title	Ghal Bol құлпын ашу
+biometric_prompt_subtitle	Биометрия арқылы растаңыз
+biometric_use_password	Құпиясөзді пайдалану
+
+# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Камераны пайдалану мүмкін болмады.
+err_video	Бейне жіберілмеді немесе көрсетілмеді.
+err_sound	Дыбыс жазылмады немесе ойнатылмады.
+err_voice_note	Дауыстық хабар жазылмады, жіберілмеді немесе ойнатылмады.
+err_call	Қоңырау қосылмады немесе үзіліп қалды.
+err_file	Файл жіберілмеді, қабылданбады немесе сақталмады.
+err_picture	Сурет оқылмады.
+err_invite	Бұл шақыру оқылмады.
+err_identity	Идентификаторыңыз ашылмады немесе сақталмады.
+err_security	Қауіпсіздік тексерісінен өтпеді.
+err_network	Ghal Bol желісіне қосылу мүмкін болмады.
+err_message	Хабарды өңдеу мүмкін болмады.
+err_storage	Осы құрылғыда деректерді оқу немесе жазу мүмкін болмады.
+err_other	Бірдеңе дұрыс болмады.
+
+# ——— Messages ———
+msg_algorithm_line	Алгоритм: {name}
+msg_app_password_required	Қолданба құпиясөзі қажет.
+msg_app_password_too_long	Қолданба құпиясөзі тым ұзын.
+msg_app_namespace_required	Қолданбаның аттар кеңістігі қажет.
+msg_invalid_app_namespace	Қолданбаның аттар кеңістігі жарамсыз.
+msg_too_many_unlock_attempts	Құлыпты ашу әрекеттері тым көп. Сәлден соң қайталаңыз.
+msg_wrong_password	Құпиясөз қате немесе сақталған деректер бүлінген.
+msg_biometric_not_available	Биометриялық ашу қолжетімсіз.
+msg_biometric_enabled	Биометриялық ашу қосылды. Құлыпты идентификатор экранынан ашуға болады.
+msg_identity_deleted	Идентификатор осы құрылғыдан жойылды
+msg_backup_imported	Сақтық көшірме импортталды
+msg_backup_saved_path	{path} сақталды. Осы файл мен қолданба құпиясөзін сақтаңыз. Ескі сақтық көшірмелер экспортталған кездегі құпиясөзбен қалады.
+msg_backup_saved_downloads	«Жүктеулер» қалтасына ghalbol-keystore.json ретінде сақталды (қолданба файлдарында да бар). Осы файл мен қолданба құпиясөзін сақтаңыз. Ескі сақтық көшірмелер экспортталған кездегі құпиясөзбен қалады.
+msg_backup_file_too_large	Сақтық көшірме файлы {mb} MB-тан үлкен
+msg_backup_paste_too_large	Қойылған сақтық көшірме {mb} MB-тан үлкен
+msg_paste_keystore_backup	Кілттер қоймасының JSON сақтық көшірмесін қойыңыз.
+msg_not_a_backup_json	Бұл Ghal Bol кілттер қоймасының JSON сақтық көшірмесіне ұқсамайды.
+msg_not_a_backup_file	Бұл файл кілттер қоймасының JSON сақтық көшірмесі емес.
+msg_reveal_key_warning	Осы кілт пен құпиясөзіңіз бар кез келген адам бұл идентификаторды басқара алады.
+msg_password_changed	Құпиясөз өзгертілді. Жаңа сақтық көшірме экспорттаңыз. Ескі сақтық көшірмелер ескі құпиясөзбен қалады.
+msg_enter_current_and_new	Ағымдағы және жаңа құпиясөзді енгізіңіз.
+msg_passwords_do_not_match	Жаңа құпиясөз бен растау сәйкес келмейді.
+msg_choose_different_password	Басқа құпиясөз таңдаңыз.
+msg_still_changing_password	Құпиясөз әлі өзгертілуде…
+msg_unlock_to_send	Хабар жіберу үшін құлыпты ашыңыз.
+msg_unlock_app_to_send	Хабар жіберу үшін қолданбаның құлпын ашыңыз.
+msg_select_chat_first	Алдымен чатты таңдаңыз
+msg_message_too_long	Хабар тым ұзын (ең көбі {kb} KB).
+msg_could_not_load_chat	Чат жүктелмеді: {error}
+msg_network_error	Желі: {error}
+msg_paste_invitation	Шақыру сілтемесін қойыңыз.
+msg_join_in_progress	Қосылу әлдеқашан жүріп жатыр.
+msg_could_not_start_join	Қосылуды бастау мүмкін болмады.
+msg_joined	Қосылдыңыз: {key}
+msg_contact_added	Контакт қосылды
+msg_added	Қосылды
+msg_removed	Жойылды
+msg_renamed	Аты өзгертілді
+msg_blocked	Бұғатталды
+msg_unblocked	Бұғаттан шығарылды
+msg_open_chat_first	Алдымен чатты ашыңыз, содан кейін сол контактінің атын өзгертіңіз немесе жойыңыз.
+msg_invitation_link_empty	Шақыру сілтемесі бос.
+msg_invitation_copied	Шақыру көшірілді
+msg_invitation_copied_join	Шақыру көшірілді. Оны басқа құрылғыда «Қосылу» бөліміне қойыңыз.
+msg_public_key_copied	Ашық кілт көшірілді
+msg_point_camera	Камераны шақыру QR кодына бағыттаңыз…
+msg_scan_stopped	Сканерлеу тоқтатылды
+msg_no_picture_chosen	Сурет таңдалмады
+msg_no_picture_was_chosen	Ешбір сурет таңдалмады.
+msg_no_file_chosen	Ешбір файл таңдалмады.
+msg_no_qr_in_picture	Бұл суретте QR код жоқ
+msg_qr_scan_not_available	Бұл құрылғыда QR кодты камерамен сканерлеу қолжетімсіз
+msg_qr_picture_not_available	Бұл құрылғыда QR суретін оқу қолжетімсіз
+msg_picture_too_large	Сурет сканерлеу үшін тым үлкен.
+msg_picture_resolution_too_high	Суреттің ажыратымдылығы сканерлеу үшін тым жоғары.
+msg_empty_picture	Сурет бос.
+msg_file_path_not_allowed	Бұл файл жолына рұқсат жоқ.
+msg_chosen_file_too_large	Таңдалған файл {mb} MB-тан үлкен
+msg_file_queued	Файл кезекке қойылды
+msg_downloading	Жүктеп алынуда
+msg_resent	Қайта жіберілді
+msg_opened	Ашылды
+msg_playing	Ойнатылуда
+msg_stopped	Тоқтатылды
+msg_saved_to	Сақталды: {path}
+msg_saved_to_downloads_as	«Жүктеулер» қалтасына {name} ретінде сақталды
+msg_could_not_save_attachment	Тіркемені сақтау мүмкін болмады: {error}
+msg_attachment_missing	Тіркеме файлы жоқ
+msg_attachment_too_large_to_save	Тіркеме файлы сақтау үшін тым үлкен
+msg_attachment_too_large	Тіркеме файлы тым үлкен.
+msg_attachment_empty	Тіркеме бос.
+msg_attachment_offer_expired	Файлдың мерзімі өтті, оны енді жүктеп алу мүмкін емес.
+msg_attachment_offer_not_found	Файл табылмады, ол енді ұсынылмайды.
+msg_attachment_fetch_in_progress	Бұл файл әлдеқашан жүктеп алынуда.
+msg_file_not_on_device	Бұл файл әлі осы құрылғыда жоқ.
+msg_no_failed_to_resend	Қайта жіберетін сәтсіз хабар жоқ.
+msg_recording_too_short	Жазба тым қысқа
+msg_recording_discarded	Жазба жойылды
+msg_recording_empty	Жазба бос.
+msg_voice_note_sent	Дауыстық хабар жіберілді
+msg_microphone_on	Микрофон қосулы
+msg_microphone_off	Микрофон өшірулі
+msg_microphone_unavailable	Микрофон қолжетімсіз
+msg_no_microphone	Микрофон табылмады.
+msg_no_speaker	Динамик табылмады.
+msg_no_output_device	Әдепкі дыбыс шығару құрылғысы табылмады.
+msg_no_camera	Камера табылмады.
+msg_camera_still_stopping	Камера әлі тоқтап жатыр — қайталап көріңіз
+msg_camera_flip_android_only	Камераны ауыстыру тек Android құрылғысында бейнеқоңырау кезінде қолжетімді
+msg_no_video_camera_to_flip	Ауыстыратын белсенді бейнекамера жоқ
+msg_no_active_call	Белсенді қоңырау жоқ
+msg_no_active_call_lower	Белсенді қоңырау жоқ.
+msg_no_incoming_call	Кіріс қоңырау жоқ
+msg_no_call_to_accept	Қабылдайтын қоңырау жоқ.
+msg_no_outgoing_call	Шығыс қоңырау жоқ.
+msg_call_already_active	Бұл контактімен қоңырау әлдеқашан жүріп жатыр.
+msg_too_many_calls	Бір мезгілде тым көп қоңырау бар.
+msg_peer_busy	Екінші адам бос емес.
+msg_no_connect_session	Бұл контактімен әлі байланыс орнатылмады.
+msg_no_connect_session_wait	Бұл контактімен әлі байланыс орнатылмады — қосылғанша күтіңіз.
+msg_message_empty	Хабар бос.
+msg_message_body_empty	Хабар мәтіні бос.
+msg_public_key_invalid	Ашық кілт жарамсыз.
+msg_invalid_peer	Контакт жарамсыз.
+msg_invalid_recipient	Алушы жарамсыз.
+msg_peer_is_self	Өзіңізді контакт ретінде қоса алмайсыз.
+msg_not_an_invite	Бұл Ghal Bol шақыруы емес.
+msg_invite_too_long	Шақыру сілтемесі тым ұзын.
+msg_not_unlocked	Құлып ашылмаған.
+msg_identity_not_unlocked	Идентификатордың құлпы ашылмаған.
+msg_delivery_stopped	Жеткізу тоқтатылды.
+msg_p2p_not_running	Тікелей байланыс қызметі жұмыс істемей тұр.
+msg_not_available	Қолжетімсіз.
+msg_status_cleared	Күй тазартылды
+msg_status_saved	Күй сақталды: {status}
+msg_display_name_cleared	Көрсетілетін аты тазартылды
+msg_display_name_saved	Көрсетілетін аты сақталды — жаңа шақыруларда көрсетіледі
+msg_ttl_extended	TTL ұзартылды
+msg_no_log_lines	Журналда әзірге жазба жоқ.
+msg_delivery_mailbox	Жеткізу пошта жәшігі
+msg_delivery_connected	Қосылған: {connected}
+msg_delivery_url	Мекенжай: {url}
+msg_delivery_quota	Квота: {used} / {total} ({percent}%)
+msg_delivery_stored	Сақталған хабарлар: {count}
+msg_alternate_path	Ghal Bol желісіне жету үшін балама жол пайдаланылуда.
+msg_no_network	Желі жоқ — құрылғы желіге қосылғанша хабарлар кезекте тұрады.
+msg_network_blocked_locally	Бұл желі жергілікті түрде бұғатталған сияқты (Wi‑Fi кіру беті немесе DNS). Хабарлар кезекте тұр.
+msg_hosts_blocked	Бұл желіде Ghal Bol серверлері бұғатталған сияқты. Tor болса, балама жол сынап көрілуде.
+msg_delivery_offline	Жеткізу желіден тыс — хабар кезекке қойылды; пошта жәшігі қолжетімді болғанда екінші адамға жетеді.
+msg_delivery_offline_error	Жеткізу желіден тыс — хабар кезекке қойылды. {error}
+msg_queued_until_online	Желіге қосылғанша кезекте
+msg_banner_incoming	Кіріс қоңырау · {name}
+msg_banner_calling	Қоңырау шалынуда: {name}…
+msg_banner_connecting	Қосылуда · {name}
+msg_banner_voice	Дауыстық қоңырау · {name} · Ұштан-ұшқа шифрланған
+msg_banner_video	Бейнеқоңырау · {name} · Ұштан-ұшқа шифрланған
+msg_calling	Қоңырау шалынуда…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Дауыстық хабар {time}
+msg_preview_available	Қолжетімді
+msg_preview_busy	Бос емес
+msg_preview_away	Уақытша жоқ
+msg_preview_in_call	Қоңырауда
+msg_call_voice	Дауыстық қоңырау
+msg_call_video	Бейнеқоңырау
+msg_call_missed_voice	Өткізіп алынған дауыстық қоңырау
+msg_call_missed_video	Өткізіп алынған бейнеқоңырау
+msg_call_cancelled	{kind} · бас тартылды
+msg_call_duration	{kind} · {time}

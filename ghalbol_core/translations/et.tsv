@@ -1,0 +1,365 @@
+# Estonian — eesti (et). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Ava lukk
+new_chat	Uus vestlus
+my_invitation	Minu kutse
+join	Liitu
+contacts	Kontaktid
+blocked_short	Blokeeritud
+delivery_short	Edastus
+app_log	Rakenduse logi
+private_key	Privaatvõti
+backup_short	Varukoopia
+password_short	Parool
+about_short	Teave
+language	Keel
+lock	Lukusta
+log_out	Logi välja
+older_messages	Vanemad sõnumid
+voice_call	Häälkõne
+video_call	Videokõne
+accept	Võta vastu
+mute	Vaigista
+end_call	Lõpeta kõne
+block	Blokeeri
+voice_note	Häälsõnum
+choose_file_short	Vali fail
+send	Saada
+scan_qr	Skanni QR
+qr_picture	QR-pilt
+chats	Vestlused
+invite	Kutse
+settings	Seaded
+remove	Eemalda
+share	Jaga kutset
+paste	Kleebi kutselink
+paste_body	Kleebi ghalbol:// või https://ghalbol.com/connect/ link.
+add	Lisa kontakt avaliku võtmega
+add_body	Külaline salvestab võõrustaja avaliku võtme. Võõrustaja ei vaja enne sinu oma.
+none	Kontakte veel pole
+blocked	Blokeeritud kontaktid
+blocked_empty	Blokeeritud kontakte pole. Kleebi allpool avalik võti, et blokeerida keegi, kes on juba sinu loendis.
+blocked_help	Blokeeringu eemaldamiseks kleebi allpool avalik võti ja puuduta Lülita blokeering.
+tap_to_resend	Puuduta uuesti saatmiseks
+decline	Keeldu
+flip_camera	Pööra kaamerat
+camera_on	Kaamera sees
+camera_off	Kaamera väljas
+delivery	Edastuse salvestusruum
+log	Rakenduse logi
+key	Privaatvõti
+key_body	Sisesta allpool rakenduse parool ja seejärel kuva võti. Tee seda ainult privaatses kohas.
+backup	Ekspordi varukoopia
+backup_body	Salvestab krüpteeritud võtmehoidla. Selle avamiseks teises seadmes vajad ikkagi rakenduse parooli.
+password	Muuda parooli
+password_body	Sisesta praegune rakenduse parool ja seejärel kaks korda uus parool. Vanemad varukoopiad kasutavad endiselt vana parooli, seega ekspordi pärast seda uus varukoopia.
+about	Teave: Ghal Bol
+about_body	Otsast lõpuni krüpteeritud sõnumirakendus. Iga seade hoiab oma vestlusajalugu.
+no_status	Olekut pole määratud
+save_backup	Salvesta varukoopia
+save_backup_body	Salvesta krüpteeritud varukoopia enne vestluste kasutamist. Ilma selle ja rakenduse paroolita ei saa seda identiteeti taastada.
+back	Tagasi
+join_go	Liitu
+add_go	Lisa kontakt
+add_short	Lisa
+toggle	Lülita blokeering
+refresh	Värskenda
+show_key	Kuva võti
+save	Salvesta varukoopia
+change	Muuda parooli
+save_status	Salvesta olek
+speaker	Kõlar
+speaker_off	Kõlar väljas
+must_save	Enne jätkamist salvesta varukoopia.
+enter_password	Sisesta esmalt selle varukoopia rakenduse parool.
+choose_file	Vali võtmehoidla varukoopia fail.
+press_back_again_exit	Väljumiseks vajuta uuesti Tagasi
+added	Kontakt lisatud
+saved_prefix	Salvestatud
+create_identity	Loo identiteet
+import_identity	Impordi identiteet
+hint_unlock	Selle seadme avamiseks sisesta parool.
+hint_unlock_long	Selle seadme avamiseks sisesta parool. Rakenduse parool krüpteerib sinu identiteedi selles seadmes ja seda ei saadeta kunagi serverisse.
+hint_create	Vali parool ja algoritm. Rakenduse parool krüpteerib sinu identiteedi selles seadmes ja seda ei saadeta kunagi serverisse.
+hint_import_key	Kleebi privaatvõti ja vali selle algoritm (secp256k1, ed25519 või ecdsa-p256).
+import_existing_key	Impordi olemasolev võti
+create_new_identity	Loo uus identiteet
+password_hint	Parool
+private_key_hex	Privaatvõti (kuueteistkümnendsüsteemis)
+show	Näita
+hide	Peida
+unlock_with_biometrics	Ava biomeetriaga
+delete_identity	Kustuta identiteet sellest seadmest
+import_keystore_backup	Impordi võtmehoidla varukoopia
+import_backup_body	Kleebi kogu võtmehoidla JSON (fail, mis salvestati nimega ghalbol-keystore.json). Kasuta sama rakenduse parooli, mille sisestad lukustuskuval.
+import	Impordi
+choose_keystore_backup	Vali oma võtmehoidla varukoopia
+still_unlocking	Avamine kestab…
+unlocking	Avamine…
+waiting_for_biometrics	Biomeetria ootel…
+locked_hint	Vestluste nägemiseks sisesta parool. Võrguühendus jääb alles.
+save_backup_first_body	See identiteet on ainult selles seadmes, kuni ekspordid krüpteeritud varukoopia. Salvesta see ning hoia faili ja rakenduse parooli koos.
+search_contacts	Otsi kontakte…
+no_chats_yet	Vestlusi veel pole
+no_chats_body	1:1 vestluse alustamiseks skanni QR või kleebi kutse.
+no_matches	Vasteid pole
+try_different_search	Proovi teist otsingut.
+select_a_chat	Vali vestlus
+tap_to_open_chat	Puuduta vestluse avamiseks
+you_key	Sina  {key}
+you	Sina
+contact	Kontakt
+unknown	Tundmatu
+message	Sõnum
+no_messages_yet	Sõnumeid veel pole
+scan	Skanni
+trust_unknown_text	Sa pole seda inimest veel lisanud.
+download	Laadi alla
+open	Ava
+save_short	Salvesta
+file	Fail
+downloaded	Alla laaditud
+downloading	Allalaadimine…
+tap_download	Puuduta Laadi alla
+playing	Esitamine
+voice_note_secs	Häälsõnum  {secs} s
+voice_note_progress	Häälsõnum  {elapsed} / {total}
+release_to_send	{time} · saatmiseks vabasta
+unmute	Tühista vaigistus
+send_a_file	Saada fail
+joining	Liitumine…
+contacts_pane_body	Inimesed, kellega vestled. Lisa avaliku võtmega, nimeta ümber või eemalda. Blokeerimine kehtib ainult selles seadmes.
+nav_contacts	Kontaktid — lisa, nimeta ümber või eemalda avaliku võtmega
+nav_blocked	Blokeeritud kontaktid — inimesed, keda selles seadmes blokeerisid
+contacts_help_no_chat	Kontakti ümbernimetamiseks või eemaldamiseks ava esmalt vestlus. Ümbernimetamiseks kirjuta väljale Kuvatav nimi uus nimi ja vajuta Salvesta; eemaldamiseks jäta nimi tühjaks ja vajuta Salvesta.
+contacts_help_open_chat	Avatud vestlus: {key}\nKirjuta väljale Kuvatav nimi uus nimi → Salvesta nimetab ümber.\nTühjenda nimi ja vajuta eemaldamiseks Salvesta.
+invite_pane_body	Jaga oma kutset, et külaline saaks salvestada sinu avaliku võtme ja helistada. Sa ei vaja enne tema oma.
+show_qr_invitation	Kuva QR-kutse
+copy_invitation_link	Kopeeri kutselink
+copy_public_key	Kopeeri avalik võti
+join_someone	Liitu kellegagi
+nav_paste_invite	Kleebi kutselink või ghalbol:// URI
+nav_scan_invite	Skanni kutse QR kaameraga
+nav_qr_picture	Liitu QR-pildi abil — PNG või JPEG
+your_qr_invitation	Sinu QR-kutse
+invite_qr_body	QR sisaldab sinu https://ghalbol.com kutset (avalik võti ja kuvatav nimi). Teine inimene puudutab Liitu ja skannib selle koodi või kleebib lingi.
+copy_link	Kopeeri link
+invitation_link	Kutselink
+scan_body	Suuna kaamera Ghal Bol kutse QR-koodile (https://ghalbol.com/connect/… või ghalbol://). Eelvaade on allpool; skannimine jätkub, kuni kutse on loetud või lähed Tagasi.
+scan_again	Skanni uuesti
+choose_qr_picture	Vali QR-pilt
+pictures	Pildid
+your_identity	Sinu identiteet
+identity_blurb	QR ja kutselingid sisaldavad sinu identiteedi avalikku võtit — mitte IP-aadresse. Kui keegi on sind lisanud, leiab rakendus sind koordineerimisserveri või sama Wi‑Fi kaudu või siis, kui sina temaga ühendud.
+identity_detail	Nimeruum: {namespace}\nIdentiteet (jaga seda):\n{key}
+display_name_title	Kuvatav nimi kutsetel
+display_name_help	Valikuline nimi, mida külalised näevad sinu QR-koodi skannides. Salvestatakse selles seadmes.
+your_name_optional	Sinu nimi (valikuline)
+save_display_name	Salvesta kuvatav nimi
+backup_title	Varukoopia ja privaatvõti
+nav_show_key	Kuva privaatvõti
+nav_export_backup	Ekspordi varukoopia
+nav_change_password	Muuda parooli
+enable_biometric_unlock	Luba biomeetriline avamine
+disable_biometric_unlock	Keela biomeetriline avamine
+secret_help	Salajase võtme vaatamiseks on vaja rakenduse parooli. Hoia varukoopiaid koos parooliga.
+nav_language	Keel — selle rakenduse kuvakeel
+nav_delivery	Edastuse salvestusruum
+nav_log	Rakenduse logi — seansi diagnostika
+nav_about	Saadavus ja teave
+language_body	Vali selle rakenduse keel. Keelte omakeelsed nimed vajavad rakendusega kaasas olevaid fonte.
+current_password	Praegune parool
+new_password	Uus parool
+confirm_new_password	Kinnita uus parool
+paste_keystore_backup	Kleebi võtmehoidla JSON-varukoopia
+public_key	Avalik võti
+display_name	Kuvatav nimi
+custom_status	Kohandatud olek
+status_available	Saadaval
+status_busy	Hõivatud
+status_away	Eemal
+status_in_call	Kõnes
+clear	Tühjenda
+biometric_unlock	Biomeetriline avamine
+biometric_body	Sisesta rakenduse parool ja kinnita sõrmejälje või näoga. Sinu parool jääb Android Keystore’is krüpteerituks; parooliga saad avada igal ajal.
+enable	Luba
+loading_delivery_mailbox	Edastuspostkasti laadimine…
+extending_ttl	TTL-i pikendamine…
+changing_password	Parooli muutmine…
+notify_new_message	Uus sõnum
+notify_voice_message	Häälsõnum
+notify_file	Fail
+notify_open_app	Ava Ghal Bol
+notify_incoming_call	Sissetulev kõne
+notify_calling	{name} helistab
+notify_calling_tap_desktop	{name} helistab — puuduta, et vastata rakenduses Ghal Bol
+notify_unlock_to_receive	Sõnumite saamiseks sisesta parool
+notify_boot_title	Ghal Bol on väljas — sa ei saa sõnumeid ega kõnesid
+notify_boot_body	Telefon taaskäivitus, seega Ghal Bol peatus. Puuduta siin, et rakendus avada ja lukust lahti teha. Seni ei jõua uued sõnumid ja kõned sinuni.
+notify_update_title	Ghal Bol uuendati — ava see, et sõnumeid edasi saada
+notify_update_body	Uuendus sulges rakenduse Ghal Bol. Puuduta siin, et rakendus avada ja lukust lahti teha. Seni ei jõua uued sõnumid ja kõned sinuni.
+biometric_prompt_title	Ava Ghal Bol
+biometric_prompt_subtitle	Kinnita biomeetriaga
+biometric_use_password	Kasuta parooli
+fmt_error_detail	{reason} ({detail})
+err_camera	Kaamerat ei saanud kasutada.
+err_video	Videot ei saanud saata ega kuvada.
+err_sound	Heli ei saanud salvestada ega esitada.
+err_voice_note	Häälsõnumit ei saanud salvestada, saata ega esitada.
+err_call	Kõnet ei saanud ühendada ega jätkata.
+err_file	Faili ei saanud saata, vastu võtta ega salvestada.
+err_picture	Pilti ei saanud lugeda.
+err_invite	Seda kutset ei saanud lugeda.
+err_identity	Sinu identiteeti ei saanud avada ega salvestada.
+err_security	Turvakontroll ebaõnnestus.
+err_network	Ghal Bol võrguga ei saanud ühendust.
+err_message	Sõnumit ei saanud töödelda.
+err_storage	Selles seadmes ei saanud andmeid lugeda ega kirjutada.
+err_other	Midagi läks valesti.
+msg_algorithm_line	Algoritm: {name}
+msg_app_password_required	Rakenduse parool on nõutav.
+msg_app_password_too_long	Rakenduse parool on liiga pikk.
+msg_app_namespace_required	Rakenduse nimeruum on nõutav.
+msg_invalid_app_namespace	Vigane rakenduse nimeruum.
+msg_too_many_unlock_attempts	Liiga palju avamiskatseid. Proovi varsti uuesti.
+msg_wrong_password	Vale parool või salvestatud andmed on rikutud.
+msg_biometric_not_available	Biomeetriline avamine pole saadaval.
+msg_biometric_enabled	Biomeetriline avamine on lubatud. Saad avada identiteedikuvalt.
+msg_identity_deleted	Identiteet kustutati sellest seadmest
+msg_backup_imported	Varukoopia imporditud
+msg_backup_saved_path	Salvestatud: {path}. Hoia see fail ja rakenduse parool alles. Vanemad varukoopiad kasutavad endiselt parooli, millega need eksporditi.
+msg_backup_saved_downloads	Salvestatud kausta Allalaadimised nimega ghalbol-keystore.json (ka rakenduse failides). Hoia see fail ja rakenduse parool alles. Vanemad varukoopiad kasutavad endiselt parooli, millega need eksporditi.
+msg_backup_file_too_large	Varukoopia fail on suurem kui {mb} MB
+msg_backup_paste_too_large	Kleebitud varukoopia on suurem kui {mb} MB
+msg_paste_keystore_backup	Kleebi võtmehoidla JSON-varukoopia.
+msg_not_a_backup_json	See ei paista olevat Ghal Bol võtmehoidla JSON-varukoopia.
+msg_not_a_backup_file	See fail pole võtmehoidla JSON-varukoopia.
+msg_reveal_key_warning	Igaüks, kellel on see võti ja sinu parool, saab seda identiteeti kontrollida.
+msg_password_changed	Parool muudetud. Ekspordi uus varukoopia. Vanemad varukoopiad kasutavad endiselt vana parooli.
+msg_enter_current_and_new	Sisesta praegune parool ja uus parool.
+msg_passwords_do_not_match	Uus parool ja kinnitus ei ühti.
+msg_choose_different_password	Vali teine parool.
+msg_still_changing_password	Parooli muutmine kestab…
+msg_unlock_to_send	Sõnumite saatmiseks ava lukk.
+msg_unlock_app_to_send	Sõnumite saatmiseks ava rakenduse lukk.
+msg_select_chat_first	Vali esmalt vestlus
+msg_message_too_long	Sõnum on liiga pikk (kuni {kb} KB).
+msg_could_not_load_chat	Vestlust ei saanud laadida: {error}
+msg_network_error	Võrk: {error}
+msg_paste_invitation	Kleebi kutselink.
+msg_join_in_progress	Liitumine on juba käimas.
+msg_could_not_start_join	Liitumist ei saanud alustada.
+msg_joined	Liitutud: {key}
+msg_contact_added	Kontakt lisatud
+msg_added	Lisatud
+msg_removed	Eemaldatud
+msg_renamed	Ümber nimetatud
+msg_blocked	Blokeeritud
+msg_unblocked	Blokeering eemaldatud
+msg_open_chat_first	Ava esmalt vestlus, seejärel nimeta kontakt ümber või eemalda see.
+msg_invitation_link_empty	Kutselink on tühi.
+msg_invitation_copied	Kutse kopeeritud
+msg_invitation_copied_join	Kutse kopeeritud. Kleebi see teises seadmes jaotises Liitu.
+msg_public_key_copied	Avalik võti kopeeritud
+msg_point_camera	Suuna kaamera kutse QR-koodile…
+msg_scan_stopped	Skannimine peatatud
+msg_no_picture_chosen	Pilti ei valitud
+msg_no_picture_was_chosen	Pilti ei valitud.
+msg_no_file_chosen	Faili ei valitud.
+msg_no_qr_in_picture	Pildil pole QR-koodi
+msg_qr_scan_not_available	QR-koodi skannimine kaameraga pole selles seadmes saadaval
+msg_qr_picture_not_available	QR-pildi lugemine pole selles seadmes saadaval
+msg_picture_too_large	Pilt on skannimiseks liiga suur.
+msg_picture_resolution_too_high	Pildi eraldusvõime on skannimiseks liiga suur.
+msg_empty_picture	Pilt on tühi.
+msg_file_path_not_allowed	See failitee pole lubatud.
+msg_chosen_file_too_large	Valitud fail on suurem kui {mb} MB
+msg_file_queued	Fail on järjekorras
+msg_downloading	Allalaadimine
+msg_resent	Uuesti saadetud
+msg_opened	Avatud
+msg_playing	Esitamine
+msg_stopped	Peatatud
+msg_saved_to	Salvestatud: {path}
+msg_saved_to_downloads_as	Salvestatud kausta Allalaadimised nimega {name}
+msg_could_not_save_attachment	Manust ei saanud salvestada: {error}
+msg_attachment_missing	Manuse fail puudub
+msg_attachment_too_large_to_save	Manuse fail on salvestamiseks liiga suur
+msg_attachment_too_large	Manuse fail on liiga suur.
+msg_attachment_empty	Manus on tühi.
+msg_attachment_offer_expired	Manus pole enam saadaval.
+msg_attachment_offer_not_found	Manust ei leitud.
+msg_attachment_fetch_in_progress	Manuse allalaadimine on juba käimas.
+msg_file_not_on_device	Seda faili pole veel selles seadmes.
+msg_no_failed_to_resend	Uuesti saatmiseks pole ühtegi nurjunud sõnumit.
+msg_recording_too_short	Salvestis on liiga lühike
+msg_recording_discarded	Salvestis tühistati
+msg_recording_empty	Salvestis on tühi.
+msg_voice_note_sent	Häälsõnum saadetud
+msg_microphone_on	Mikrofon sees
+msg_microphone_off	Mikrofon väljas
+msg_microphone_unavailable	Mikrofon pole saadaval
+msg_no_microphone	Mikrofoni ei leitud.
+msg_no_speaker	Kõlarit ei leitud.
+msg_no_output_device	Vaikimisi heliväljundseadet ei leitud.
+msg_no_camera	Kaamerat ei leitud.
+msg_camera_still_stopping	Kaamera alles peatub — proovi uuesti
+msg_camera_flip_android_only	Kaamerat saab pöörata ainult Androidis videokõne ajal
+msg_no_video_camera_to_flip	Pööramiseks pole aktiivset videokaamerat
+msg_no_active_call	Aktiivset kõnet pole
+msg_no_active_call_lower	Aktiivset kõnet pole.
+msg_no_incoming_call	Sissetulevat kõnet pole
+msg_no_call_to_accept	Vastuvõtmiseks pole kõnet.
+msg_no_outgoing_call	Väljuvat kõnet pole.
+msg_call_already_active	Selle kontaktiga on kõne juba käimas.
+msg_too_many_calls	Liiga palju aktiivseid kõnesid.
+msg_peer_busy	Teine inimene on hõivatud.
+msg_no_connect_session	Teise inimesega pole veel ühendust.
+msg_no_connect_session_wait	Teise inimesega pole veel ühendust — oota, kuni ühendus luuakse.
+msg_message_empty	Sõnum on tühi.
+msg_message_body_empty	Sõnumi sisu on tühi.
+msg_public_key_invalid	Avalik võti pole kehtiv.
+msg_invalid_peer	Teise inimese tunnus pole kehtiv.
+msg_invalid_recipient	Saaja pole kehtiv.
+msg_peer_is_self	Sa ei saa oma identiteeti kontaktiks lisada.
+msg_not_an_invite	See pole Ghal Bol kutse.
+msg_invite_too_long	Kutselink on liiga pikk.
+msg_not_unlocked	Rakendus pole lukust lahti.
+msg_identity_not_unlocked	Identiteet pole lukust lahti.
+msg_delivery_stopped	Sõnumite edastus on peatatud.
+msg_p2p_not_running	Otseühendus ei tööta.
+msg_not_available	Pole saadaval.
+msg_status_cleared	Olek tühjendatud
+msg_status_saved	Olek salvestatud: {status}
+msg_display_name_cleared	Kuvatav nimi tühjendatud
+msg_display_name_saved	Kuvatav nimi salvestatud — uued kutsed sisaldavad seda
+msg_ttl_extended	TTL pikendatud
+msg_no_log_lines	Logiridu veel pole.
+msg_delivery_mailbox	Edastuspostkast
+msg_delivery_connected	Ühendatud: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kvoot: {used} / {total} ({percent}%)
+msg_delivery_stored	Salvestatud sõnumid: {count}
+msg_alternate_path	Ghal Bol võrguga ühendamiseks kasutatakse alternatiivset teed.
+msg_no_network	Võrku pole — sõnumid jäävad järjekorda, kuni seade on võrgus.
+msg_network_blocked_locally	See võrk näib olevat kohalikult blokeeritud (Wi‑Fi sisselogimine või DNS). Sõnumid jäävad järjekorda.
+msg_hosts_blocked	Ghal Bol serverid näivad selles võrgus olevat blokeeritud. Kui Tor on saadaval, proovitakse alternatiivset teed.
+msg_delivery_offline	Edastus pole ühenduses — sõnum on järjekorras; saaja saab selle, kui postkast on kättesaadav.
+msg_delivery_offline_error	Edastus pole ühenduses — sõnum on järjekorras. {error}
+msg_queued_until_online	Järjekorras, kuni ühendus taastub
+msg_banner_incoming	Sissetulev kõne · {name}
+msg_banner_calling	Helistamine: {name}…
+msg_banner_connecting	Ühendamine · {name}
+msg_banner_voice	Häälkõne · {name} · Otsast lõpuni krüpteeritud
+msg_banner_video	Videokõne · {name} · Otsast lõpuni krüpteeritud
+msg_calling	Helistamine…
+msg_preview_voice	Häälsõnum {time}
+msg_preview_available	Saadaval
+msg_preview_busy	Hõivatud
+msg_preview_away	Eemal
+msg_preview_in_call	Kõnes
+msg_call_voice	Häälkõne
+msg_call_video	Videokõne
+msg_call_missed_voice	Vastamata häälkõne
+msg_call_missed_video	Vastamata videokõne
+msg_call_cancelled	{kind} · tühistatud
+msg_call_duration	{kind} · {time}

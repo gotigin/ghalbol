@@ -1,0 +1,365 @@
+# Turkmen — Türkmençe (tk). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Gulpy aç
+new_chat	Täze söhbet
+my_invitation	Meniň çakylygym
+join	Goşul
+contacts	Kontaktlar
+blocked_short	Petiklenen
+delivery_short	Eltip bermek
+app_log	Žurnal
+private_key	Gizlin açar
+backup_short	Ätiýaçlyk nusga
+password_short	Parol
+about_short	Barada
+language	Dil
+lock	Gulpla
+log_out	Çykmak
+older_messages	Öňki habarlar
+voice_call	Sesli jaň
+video_call	Wideo jaň
+accept	Kabul et
+mute	Sesi öçür
+end_call	Jaňy gutar
+block	Petikle
+voice_note	Sesli habar
+choose_file_short	Faýl saýla
+send	Iber
+scan_qr	QR skanirle
+qr_picture	QR suraty
+chats	Söhbetler
+invite	Çakyr
+settings	Sazlamalar
+remove	Aýyr
+share	Çakylygy paýlaş
+paste	Çakylyk baglanyşygyny goý
+paste_body	ghalbol:// ýa-da https://ghalbol.com/connect/ baglanyşygyny goýuň.
+add	Açyk açar boýunça kontakt goş
+add_body	Myhman öý eýesiniň açyk açaryny saklaýar. Öý eýesine ilki siziň açaryňyz gerek däl.
+none	Entek kontakt ýok
+blocked	Petiklenen kontaktlar
+blocked_empty	Petiklenen kontakt ýok. Sanawyňyzdaky birini petiklemek üçin aşakda onuň açyk açaryny goýuň.
+blocked_help	Petigi aýyrmak üçin aşakda açyk açary goýuň we «Petikle / aç» düwmesine basyň.
+tap_to_resend	Gaýtadan ibermek üçin basyň
+decline	Ret et
+flip_camera	Kamerany öwür
+camera_on	Kamera açyk
+camera_off	Kamera öçük
+delivery	Eltip bermek ammary
+log	Programmanyň žurnaly
+key	Gizlin açar
+key_body	Aşakda programmanyň parolyny giriziň, soňra açary görkeziň. Muny diňe ýeke özüňiz bolanyňyzda ediň.
+backup	Ätiýaçlyk nusgany eksport et
+backup_body	Şifrlenen açar ammaryny saklaýar. Ony başga enjamda açmak üçin programmanyň paroly hem gerek.
+password	Paroly üýtget
+password_body	Häzirki paroly, soňra täze paroly iki gezek ýazyň. Köne ätiýaçlyk nusgalar köne paroly ulanmagyny dowam edýär, şonuň üçin mundan soň täze nusga eksport ediň.
+about	Ghal Bol barada
+about_body	Başdan-aýak şifrlenen messenjer. Her enjam öz söhbet taryhyny saklaýar.
+no_status	Ýagdaý bellenmedik
+save_backup	Ätiýaçlyk nusgany saklaň
+save_backup_body	Söhbetdeşligi ulanmazdan öň şifrlenen ätiýaçlyk nusgany saklaň. Onsuz we programmanyň parolysyz bu şahsyýeti dikeltmek mümkin däl.
+back	Yzyna
+join_go	Goşul
+add_go	Kontakt goş
+add_short	Goş
+toggle	Petikle / aç
+refresh	Täzele
+show_key	Açary görkez
+save	Nusgany sakla
+change	Paroly üýtget
+save_status	Ýagdaýy sakla
+speaker	Dinamik
+speaker_off	Dinamik öçük
+must_save	Dowam etmezden öň ätiýaçlyk nusgany saklaň.
+enter_password	Ilki bu nusganyň programma parolyny giriziň.
+choose_file	Açar ammarynyň ätiýaçlyk faýlyny saýlaň.
+press_back_again_exit	Çykmak üçin «Yzyna» ýene bir gezek basyň
+added	Kontakt goşuldy
+saved_prefix	Saklandy
+create_identity	Şahsyýet döret
+import_identity	Şahsyýeti import et
+hint_unlock	Bu enjamyň gulpuny açmak üçin parolyňyzy giriziň.
+hint_unlock_long	Bu enjamyň gulpuny açmak üçin parolyňyzy giriziň. Programmanyň paroly şahsyýetiňizi şu enjamda şifrleýär we hiç haçan serwere iberilmeýär.
+hint_create	Parol we algoritm saýlaň. Programmanyň paroly şahsyýetiňizi şu enjamda şifrleýär we hiç haçan serwere iberilmeýär.
+hint_import_key	Gizlin açary goýuň we onuň algoritmini saýlaň (secp256k1, ed25519 ýa-da ecdsa-p256).
+import_existing_key	Bar bolan açary import et
+create_new_identity	Täze şahsyýet döret
+password_hint	Parol
+private_key_hex	Gizlin açar (on altylyk)
+show	Görkez
+hide	Gizle
+unlock_with_biometrics	Biometriýa bilen aç
+delete_identity	Bu enjamdaky şahsyýeti poz
+import_keystore_backup	Açar ammarynyň nusgasyny import et
+import_backup_body	Açar ammarynyň doly JSON tekstini goýuň (ghalbol-keystore.json diýip saklanan faýl). Gulpy açmak ekranynda girizýän programma parolyňyzy ulanyň.
+import	Import et
+choose_keystore_backup	Açar ammarynyň ätiýaçlyk nusgasyny saýlaň
+still_unlocking	Heniz açylýar…
+unlocking	Açylýar…
+waiting_for_biometrics	Biometriýa garaşylýar…
+locked_hint	Söhbetleri görkezmek üçin parolyňyzy giriziň. Ulgam birikdirilen ýagdaýda galýar.
+save_backup_first_body	Şifrlenen ätiýaçlyk nusgany eksport edýänçäňiz bu şahsyýet diňe şu enjamda bar. Ony saklaň, soňra faýly we programmanyň parolyny bile saklaň.
+search_contacts	Kontaktlary gözle…
+no_chats_yet	Entek söhbet ýok
+no_chats_body	1:1 söhbet başlamak üçin QR skanirläň ýa-da çakylygy goýuň.
+no_matches	Hiç zat tapylmady
+try_different_search	Başgaça gözläp görüň.
+select_a_chat	Söhbet saýlaň
+tap_to_open_chat	Söhbeti açmak üçin basyň
+you_key	Siz  {key}
+you	Siz
+contact	Kontakt
+unknown	Näbelli
+message	Habar
+no_messages_yet	Entek habar ýok
+scan	Skanirle
+trust_unknown_text	Siz bu adamy entek goşmadyňyz.
+download	Ýükle
+open	Aç
+save_short	Sakla
+file	Faýl
+downloaded	Ýüklendi
+downloading	Ýüklenýär…
+tap_download	«Ýükle» düwmesine basyň
+playing	Oýnadylýar
+voice_note_secs	Sesli habar  {secs} sek
+voice_note_progress	Sesli habar  {elapsed} / {total}
+release_to_send	{time} · ibermek üçin goýberiň
+unmute	Sesi aç
+send_a_file	Faýl iber
+joining	Goşulýar…
+contacts_pane_body	Söhbetdeş bolýan adamlaryňyz. Açyk açar boýunça goşuň, adyny üýtgediň ýa-da aýyryň. Petiklemek diňe şu enjamda işleýär.
+nav_contacts	Kontaktlar — açyk açar boýunça goş, adyny üýtget ýa-da aýyr
+nav_blocked	Petiklenen kontaktlar — şu enjamda petiklän adamlaryňyz
+contacts_help_no_chat	Kontaktyň adyny üýtgetmek ýa-da ony aýyrmak üçin ilki onuň söhbetini açyň. «Görkezilýän at» meýdanyna täze at ýazyň we «Sakla» basyň; aýyrmak üçin ady boş goýuň we «Sakla» basyň.
+contacts_help_open_chat	Açyk söhbet: {key}\n«Görkezilýän at» meýdanyna täze at ýazyň → adyny üýtgetmek üçin «Sakla».\nAýyrmak üçin ady arassalaň we «Sakla» basyň.
+invite_pane_body	Myhman siziň açyk açaryňyzy saklap, size jaň edip bilmegi üçin çakylygyňyzy paýlaşyň. Size ilki onuň açary gerek däl.
+show_qr_invitation	QR çakylygy görkez
+copy_invitation_link	Çakylyk baglanyşygyny göçür
+copy_public_key	Açyk açary göçür
+join_someone	Birine goşul
+nav_paste_invite	Çakylyk baglanyşygyny ýa-da ghalbol:// salgysyny goý
+nav_scan_invite	Çakylyk QR koduny kamera bilen skanirle
+nav_qr_picture	QR suratyndan goşul — PNG ýa-da JPEG
+your_qr_invitation	Siziň QR çakylygyňyz
+invite_qr_body	QR siziň https://ghalbol.com çakylygyňyzy saklaýar (açyk açar we görkezilýän at). Beýleki adam «Goşul» basyp, bu kody skanirleýär ýa-da baglanyşygy goýýar.
+copy_link	Baglanyşygy göçür
+invitation_link	Çakylyk baglanyşygy
+scan_body	Kamerany Ghal Bol çakylygynyň QR koduna (https://ghalbol.com/connect/… ýa-da ghalbol://) gönükdiriň. Aşakda göni görnüş; çakylyk okalýança ýa-da «Yzyna» basylýança skanirlemek dowam edýär.
+scan_again	Täzeden skanirle
+choose_qr_picture	QR suratyny saýla
+pictures	Suratlar
+your_identity	Siziň şahsyýetiňiz
+identity_blurb	QR we çakylyk baglanyşyklary ulgam salgylaryny däl-de, şahsyýetiňiziň açyk açaryny saklaýar. Kimdir biri sizi goşandan soň, programma sizi utgaşdyryjy serwer, şol bir Wi‑Fi arkaly ýa-da siz oňa birikeniňizde tapýar.
+identity_detail	At giňişligi: {namespace}\nŞahsyýet (muny paýlaşyň):\n{key}
+display_name_title	Çakylyklarda görkezilýän at
+display_name_help	Myhmanlar QR koduňyzy skanirlände görýän islege bagly at. Şu enjamda saklanýar.
+your_name_optional	Adyňyz (islege görä)
+save_display_name	Ady sakla
+backup_title	Ätiýaçlyk nusga we gizlin açar
+nav_show_key	Gizlin açary görkez
+nav_export_backup	Ätiýaçlyk nusgany eksport et
+nav_change_password	Paroly üýtget
+enable_biometric_unlock	Biometrik açmagy işjeňleşdir
+disable_biometric_unlock	Biometrik açmagy öçür
+secret_help	Gizlin açary görmek üçin programmanyň paroly gerek. Ätiýaçlyk nusgalary parolyňyz bilen bile saklaň.
+nav_language	Dil — programmanyň görkeziş dili
+nav_delivery	Eltip bermek ammary
+nav_log	Programmanyň žurnaly — sessiýa diagnostikasy
+nav_about	Ýagdaý we programma barada
+language_body	Bu programmanyň dilini saýlaň. Dilleriň öz atlaryny görkezmek üçin goşulan şriftler gerek.
+current_password	Häzirki parol
+new_password	Täze parol
+confirm_new_password	Täze paroly tassyklaň
+paste_keystore_backup	Açar ammarynyň JSON nusgasyny goýuň
+public_key	Açyk açar
+display_name	Görkezilýän at
+custom_status	Öz ýagdaýyňyz
+status_available	Elýeterli
+status_busy	Meşgul
+status_away	Ýerinde ýok
+status_in_call	Jaňda
+clear	Arassala
+biometric_unlock	Biometrik açmak
+biometric_body	Programmanyň parolyny giriziň, soňra barmak yzy ýa-da ýüz bilen tassyklaň. Parolyňyz Android Keystore içinde şifrlenen ýagdaýda galýar; islän wagtyňyz parol bilen hem açyp bilersiňiz.
+enable	Işjeňleşdir
+loading_delivery_mailbox	Eltip bermek poçta gutusy ýüklenýär…
+extending_ttl	TTL uzaldylýar…
+changing_password	Parol üýtgedilýär…
+notify_new_message	Täze habar
+notify_voice_message	Sesli habar
+notify_file	Faýl
+notify_open_app	Ghal Bol aç
+notify_incoming_call	Gelýän jaň
+notify_calling	{name} jaň edýär
+notify_calling_tap_desktop	{name} jaň edýär — Ghal Bol-da jogap bermek üçin basyň
+notify_unlock_to_receive	Habarlary almak üçin parolyňyzy giriziň
+notify_boot_title	Ghal Bol öçük — habarlar we jaňlar gelmeýär
+notify_boot_body	Telefonyňyz täzeden açyldy, şonuň üçin Ghal Bol togtady. Ony açmak we gulpuny açmak üçin şu ýere basyň. Şoňa çenli täze habarlar we jaňlar size gelmez.
+notify_update_title	Ghal Bol täzelendi — habarlary almagy dowam etmek üçin ony açyň
+notify_update_body	Täzelenme Ghal Bol-y ýapdy. Ony açmak we gulpuny açmak üçin şu ýere basyň. Şoňa çenli täze habarlar we jaňlar size gelmez.
+biometric_prompt_title	Ghal Bol gulpuny aç
+biometric_prompt_subtitle	Biometriýa bilen tassyklaň
+biometric_use_password	Paroly ulan
+fmt_error_detail	{reason} ({detail})
+err_camera	Kamerany ulanyp bolmady.
+err_video	Wideony iberip ýa-da görkezip bolmady.
+err_sound	Sesi ýazga alyp ýa-da oýnadyp bolmady.
+err_voice_note	Sesli habary ýazga alyp, iberip ýa-da oýnadyp bolmady.
+err_call	Jaň birikmedi ýa-da kesildi.
+err_file	Faýly iberip, alyp ýa-da saklap bolmady.
+err_picture	Suraty okap bolmady.
+err_invite	Bu çakylygy okap bolmady.
+err_identity	Şahsyýetiňizi açyp ýa-da saklap bolmady.
+err_security	Howpsuzlyk barlagyndan geçmedi.
+err_network	Ghal Bol ulgamyna birigip bolmady.
+err_message	Habary işläp bolmady.
+err_storage	Bu enjamda maglumaty okap ýa-da ýazyp bolmady.
+err_other	Bir zat ýalňyş gitdi.
+msg_algorithm_line	Algoritm: {name}
+msg_app_password_required	Programmanyň paroly gerek.
+msg_app_password_too_long	Programmanyň paroly gaty uzyn.
+msg_app_namespace_required	Programmanyň at giňişligi gerek.
+msg_invalid_app_namespace	Programmanyň at giňişligi nädogry.
+msg_too_many_unlock_attempts	Açmak synanyşyklary gaty köp boldy. Biraz wagtdan soň gaýtadan synanyşyň.
+msg_wrong_password	Parol nädogry ýa-da saklanan maglumat zaýalanypdyr.
+msg_biometric_not_available	Biometrik açmak elýeterli däl.
+msg_biometric_enabled	Biometrik açmak işjeňleşdirildi. Şahsyýet ekranyndan açyp bilersiňiz.
+msg_identity_deleted	Şahsyýet bu enjamdan pozuldy
+msg_backup_imported	Ätiýaçlyk nusga import edildi
+msg_backup_saved_path	Saklandy: {path}. Bu faýly we programmanyň parolyny saklaň. Köne nusgalar eksport edilen wagtyndaky paroly ulanmagyny dowam edýär.
+msg_backup_saved_downloads	«Ýüklenenler» bukjasyna ghalbol-keystore.json ady bilen saklandy (programmanyň faýllarynda hem bar). Bu faýly we programmanyň parolyny saklaň. Köne nusgalar eksport edilen wagtyndaky paroly ulanmagyny dowam edýär.
+msg_backup_file_too_large	Ätiýaçlyk faýly {mb} MB-dan uly
+msg_backup_paste_too_large	Goýlan nusga {mb} MB-dan uly
+msg_paste_keystore_backup	Açar ammarynyň JSON nusgasyny goýuň.
+msg_not_a_backup_json	Bu Ghal Bol açar ammarynyň JSON nusgasyna meňzemeýär.
+msg_not_a_backup_file	Bu faýl açar ammarynyň JSON nusgasy däl.
+msg_reveal_key_warning	Bu açar we parolyňyz kimde bolsa, şol bu şahsyýeti dolandyryp biler.
+msg_password_changed	Parol üýtgedildi. Täze ätiýaçlyk nusga eksport ediň. Köne nusgalar köne paroly ulanmagyny dowam edýär.
+msg_enter_current_and_new	Häzirki we täze paroly giriziň.
+msg_passwords_do_not_match	Täze parol bilen tassyklama gabat gelmeýär.
+msg_choose_different_password	Başga parol saýlaň.
+msg_still_changing_password	Parol heniz üýtgedilýär…
+msg_unlock_to_send	Habar ibermek üçin gulpy açyň.
+msg_unlock_app_to_send	Habar ibermek üçin programmanyň gulpuny açyň.
+msg_select_chat_first	Ilki söhbet saýlaň
+msg_message_too_long	Habar gaty uzyn (iň köp {kb} KB).
+msg_could_not_load_chat	Söhbeti ýükläp bolmady: {error}
+msg_network_error	Ulgam: {error}
+msg_paste_invitation	Çakylyk baglanyşygyny goýuň.
+msg_join_in_progress	Goşulmak eýýäm dowam edýär.
+msg_could_not_start_join	Goşulmagy başlap bolmady.
+msg_joined	Goşuldy: {key}
+msg_contact_added	Kontakt goşuldy
+msg_added	Goşuldy
+msg_removed	Aýryldy
+msg_renamed	Ady üýtgedildi
+msg_blocked	Petiklendi
+msg_unblocked	Petik aýryldy
+msg_open_chat_first	Ilki söhbeti açyň, soňra şol kontaktyň adyny üýtgediň ýa-da ony aýyryň.
+msg_invitation_link_empty	Çakylyk baglanyşygy boş.
+msg_invitation_copied	Çakylyk göçürildi
+msg_invitation_copied_join	Çakylyk göçürildi. Ony beýleki enjamda «Goşul» bölüminde goýuň.
+msg_public_key_copied	Açyk açar göçürildi
+msg_point_camera	Kamerany çakylygyň QR koduna gönükdiriň…
+msg_scan_stopped	Skanirlemek togtadyldy
+msg_no_picture_chosen	Surat saýlanmady
+msg_no_picture_was_chosen	Hiç bir surat saýlanmady.
+msg_no_file_chosen	Hiç bir faýl saýlanmady.
+msg_no_qr_in_picture	Bu suratda QR kod ýok
+msg_qr_scan_not_available	Bu enjamda QR kody kamera bilen skanirläp bolmaýar
+msg_qr_picture_not_available	Bu enjamda QR suratyny okap bolmaýar
+msg_picture_too_large	Surat skanirlemek üçin gaty uly.
+msg_picture_resolution_too_high	Suratyň çözgüdi skanirlemek üçin gaty ýokary.
+msg_empty_picture	Surat boş.
+msg_file_path_not_allowed	Bu faýl ýoluna rugsat berilmeýär.
+msg_chosen_file_too_large	Saýlanan faýl {mb} MB-dan uly
+msg_file_queued	Faýl nobata goýuldy
+msg_downloading	Ýüklenýär
+msg_resent	Gaýtadan iberildi
+msg_opened	Açyldy
+msg_playing	Oýnadylýar
+msg_stopped	Togtadyldy
+msg_saved_to	Saklandy: {path}
+msg_saved_to_downloads_as	«Ýüklenenler» bukjasyna {name} ady bilen saklandy
+msg_could_not_save_attachment	Goşundyny saklap bolmady: {error}
+msg_attachment_missing	Goşundy faýly ýok
+msg_attachment_too_large_to_save	Goşundy faýly saklamak üçin gaty uly
+msg_attachment_too_large	Goşundy faýly gaty uly.
+msg_attachment_empty	Goşundy boş.
+msg_attachment_offer_expired	Goşundyny almagyň möhleti geçdi.
+msg_attachment_offer_not_found	Goşundy tapylmady.
+msg_attachment_fetch_in_progress	Goşundy eýýäm ýüklenýär.
+msg_file_not_on_device	Bu faýl entek bu enjamda ýok.
+msg_no_failed_to_resend	Gaýtadan iberiljek habar ýok.
+msg_recording_too_short	Ýazgy gaty gysga
+msg_recording_discarded	Ýazgy ýatyryldy
+msg_recording_empty	Ýazgy boş.
+msg_voice_note_sent	Sesli habar iberildi
+msg_microphone_on	Mikrofon açyk
+msg_microphone_off	Mikrofon öçük
+msg_microphone_unavailable	Mikrofon elýeterli däl
+msg_no_microphone	Mikrofon tapylmady.
+msg_no_speaker	Dinamik tapylmady.
+msg_no_output_device	Ses çykaryjy enjam tapylmady.
+msg_no_camera	Kamera tapylmady.
+msg_camera_still_stopping	Kamera heniz togtaýar — gaýtadan synanyşyň
+msg_camera_flip_android_only	Kamerany öwürmek diňe Android-de wideo jaň wagtynda elýeterli
+msg_no_video_camera_to_flip	Öwürmek üçin işleýän wideo kamera ýok
+msg_no_active_call	Işjeň jaň ýok
+msg_no_active_call_lower	Işjeň jaň ýok.
+msg_no_incoming_call	Gelýän jaň ýok
+msg_no_call_to_accept	Kabul ediljek jaň ýok.
+msg_no_outgoing_call	Çykýan jaň ýok.
+msg_call_already_active	Bu kontakt bilen jaň eýýäm dowam edýär.
+msg_too_many_calls	Işjeň jaňlar gaty köp.
+msg_peer_busy	Beýleki adam meşgul.
+msg_no_connect_session	Bu adam bilen entek baglanyşyk ýok.
+msg_no_connect_session_wait	Bu adam bilen entek baglanyşyk ýok — birikýänçä garaşyň.
+msg_message_empty	Habar boş.
+msg_message_body_empty	Habaryň teksti boş.
+msg_public_key_invalid	Açyk açar nädogry.
+msg_invalid_peer	Kontakt nädogry.
+msg_invalid_recipient	Alyjy nädogry.
+msg_peer_is_self	Özüňizi kontakt hökmünde goşup bilmersiňiz.
+msg_not_an_invite	Bu Ghal Bol çakylygy däl.
+msg_invite_too_long	Çakylyk baglanyşygy gaty uzyn.
+msg_not_unlocked	Programmanyň gulpy entek açylmady.
+msg_identity_not_unlocked	Şahsyýetiň gulpy entek açylmady.
+msg_delivery_stopped	Eltip bermek togtadyldy.
+msg_p2p_not_running	Gönüden-göni baglanyşyk işlemeýär.
+msg_not_available	Elýeterli däl.
+msg_status_cleared	Ýagdaý arassalandy
+msg_status_saved	Ýagdaý saklandy: {status}
+msg_display_name_cleared	Görkezilýän at arassalandy
+msg_display_name_saved	Görkezilýän at saklandy — täze çakylyklarda ol bolar
+msg_ttl_extended	TTL uzaldyldy
+msg_no_log_lines	Žurnalda entek ýazgy ýok.
+msg_delivery_mailbox	Eltip bermek poçta gutusy
+msg_delivery_connected	Birikdirildi: {connected}
+msg_delivery_url	Salgy: {url}
+msg_delivery_quota	Kwota: {used} / {total} ({percent}%)
+msg_delivery_stored	Saklanan habarlar: {count}
+msg_alternate_path	Ghal Bol-a ýetmek üçin başga ýol ulanylýar.
+msg_no_network	Ulgam ýok — enjam ulgama birikýänçä habarlar nobatda galýar.
+msg_network_blocked_locally	Bu ulgam ýerli petiklenen ýaly (Wi‑Fi giriş sahypasy ýa-da DNS). Habarlar nobatda galýar.
+msg_hosts_blocked	Bu ulgamda Ghal Bol serwerleri petiklenen ýaly. Tor elýeterli bolsa, başga ýol synanyşylýar.
+msg_delivery_offline	Eltip bermek hyzmaty elýeterli däl — habar nobatda; poçta gutusy elýeterli bolanda alyjy ony alar.
+msg_delivery_offline_error	Eltip bermek hyzmaty elýeterli däl — habar nobatda. {error}
+msg_queued_until_online	Ulgama birikýänçä nobatda
+msg_banner_incoming	Gelýän jaň · {name}
+msg_banner_calling	Jaň edilýär: {name}…
+msg_banner_connecting	Birikdirilýär · {name}
+msg_banner_voice	Sesli jaň · {name} · Başdan-aýak şifrlenen
+msg_banner_video	Wideo jaň · {name} · Başdan-aýak şifrlenen
+msg_calling	Jaň edilýär…
+msg_preview_voice	Sesli habar {time}
+msg_preview_available	Elýeterli
+msg_preview_busy	Meşgul
+msg_preview_away	Ýerinde ýok
+msg_preview_in_call	Jaňda
+msg_call_voice	Sesli jaň
+msg_call_video	Wideo jaň
+msg_call_missed_voice	Jogapsyz sesli jaň
+msg_call_missed_video	Jogapsyz wideo jaň
+msg_call_cancelled	{kind} · ýatyryldy
+msg_call_duration	{kind} · {time}

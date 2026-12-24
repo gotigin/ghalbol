@@ -1,0 +1,365 @@
+# Malayalam — മലയാളം (ml). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	അൺലോക്ക്
+new_chat	പുതിയ ചാറ്റ്
+my_invitation	എന്റെ ക്ഷണം
+join	ചേരുക
+contacts	കോൺടാക്റ്റുകൾ
+blocked_short	ബ്ലോക്ക് ചെയ്തവർ
+delivery_short	ഡെലിവറി
+app_log	ആപ്പ് ലോഗ്
+private_key	പ്രൈവറ്റ് കീ
+backup_short	ബാക്കപ്പ്
+password_short	പാസ്‌വേഡ്
+about_short	വിവരം
+language	ഭാഷ
+lock	ലോക്ക്
+log_out	ലോഗ് ഔട്ട്
+older_messages	പഴയ സന്ദേശങ്ങൾ
+voice_call	വോയ്‌സ് കോൾ
+video_call	വീഡിയോ കോൾ
+accept	സ്വീകരിക്കുക
+mute	മ്യൂട്ട്
+end_call	കോൾ അവസാനിപ്പിക്കുക
+block	ബ്ലോക്ക്
+voice_note	വോയ്‌സ് നോട്ട്
+choose_file_short	ഫയൽ തിരഞ്ഞെടുക്കുക
+send	അയയ്ക്കുക
+scan_qr	QR സ്കാൻ
+qr_picture	QR ചിത്രം
+chats	ചാറ്റുകൾ
+invite	ക്ഷണം
+settings	ക്രമീകരണങ്ങൾ
+remove	നീക്കം
+share	ക്ഷണം പങ്കിടുക
+paste	ക്ഷണ ലിങ്ക് ഒട്ടിക്കുക
+paste_body	ghalbol:// അല്ലെങ്കിൽ https://ghalbol.com/connect/ ലിങ്ക് ഒട്ടിക്കുക.
+add	പബ്ലിക് കീ വഴി കോൺടാക്റ്റ് ചേർക്കുക
+add_body	അതിഥി ഹോസ്റ്റിന്റെ പബ്ലിക് കീ സേവ് ചെയ്യുന്നു. ഹോസ്റ്റിന് ആദ്യം നിങ്ങളുടെ കീ ആവശ്യമില്ല.
+none	ഇതുവരെ കോൺടാക്റ്റുകളില്ല
+blocked	ബ്ലോക്ക് ചെയ്ത കോൺടാക്റ്റുകൾ
+blocked_empty	ബ്ലോക്ക് ചെയ്ത കോൺടാക്റ്റുകളില്ല. നിങ്ങളുടെ ലിസ്റ്റിലുള്ള ഒരാളെ ബ്ലോക്ക് ചെയ്യാൻ താഴെ പബ്ലിക് കീ ഒട്ടിക്കുക.
+blocked_help	അൺബ്ലോക്ക് ചെയ്യാൻ താഴെ പബ്ലിക് കീ ഒട്ടിച്ച് «ബ്ലോക്ക് / അൺബ്ലോക്ക്» ടാപ്പ് ചെയ്യുക.
+tap_to_resend	വീണ്ടും അയയ്ക്കാൻ ടാപ്പ് ചെയ്യുക
+decline	നിരസിക്കുക
+flip_camera	ക്യാമറ മാറ്റുക
+camera_on	ക്യാമറ ഓൺ
+camera_off	ക്യാമറ ഓഫ്
+delivery	ഡെലിവറി സംഭരണം
+log	ആപ്പ് ലോഗ്
+key	പ്രൈവറ്റ് കീ
+key_body	താഴെ നിങ്ങളുടെ ആപ്പ് പാസ്‌വേഡ് നൽകി, തുടർന്ന് കീ കാണിക്കുക. ഇത് സ്വകാര്യമായ ഒരിടത്ത് മാത്രം ചെയ്യുക.
+backup	ബാക്കപ്പ് എക്‌സ്‌പോർട്ട് ചെയ്യുക
+backup_body	എൻക്രിപ്റ്റ് ചെയ്ത കീസ്റ്റോർ സേവ് ചെയ്യുന്നു. മറ്റൊരു ഉപകരണത്തിൽ അൺലോക്ക് ചെയ്യാൻ നിങ്ങളുടെ ആപ്പ് പാസ്‌വേഡും വേണം.
+password	പാസ്‌വേഡ് മാറ്റുക
+password_body	നിങ്ങളുടെ നിലവിലെ ആപ്പ് പാസ്‌വേഡ് ടൈപ്പ് ചെയ്യുക, തുടർന്ന് പുതിയ പാസ്‌വേഡ് രണ്ടുതവണ. പഴയ ബാക്കപ്പുകൾ പഴയ പാസ്‌വേഡിൽ തന്നെ തുടരും, അതിനാൽ ഇതിനുശേഷം പുതിയ ബാക്കപ്പ് എക്‌സ്‌പോർട്ട് ചെയ്യുക.
+about	Ghal Bol-നെക്കുറിച്ച്
+about_body	എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്ത മെസഞ്ചർ. ഓരോ ഉപകരണവും സ്വന്തം സംഭാഷണ ചരിത്രം സൂക്ഷിക്കുന്നു.
+no_status	സ്റ്റാറ്റസ് സജ്ജീകരിച്ചിട്ടില്ല
+save_backup	നിങ്ങളുടെ ബാക്കപ്പ് സേവ് ചെയ്യുക
+save_backup_body	ചാറ്റ് ഉപയോഗിക്കുന്നതിന് മുമ്പ് എൻക്രിപ്റ്റ് ചെയ്ത ബാക്കപ്പ് സേവ് ചെയ്യുക. അതും നിങ്ങളുടെ ആപ്പ് പാസ്‌വേഡും ഇല്ലാതെ ഈ ഐഡന്റിറ്റി വീണ്ടെടുക്കാനാവില്ല.
+back	പിന്നോട്ട്
+join_go	ചേരുക
+add_go	കോൺടാക്റ്റ് ചേർക്കുക
+add_short	ചേർക്കുക
+toggle	ബ്ലോക്ക് / അൺബ്ലോക്ക്
+refresh	പുതുക്കുക
+show_key	കീ കാണിക്കുക
+save	ബാക്കപ്പ് സേവ്
+change	പാസ്‌വേഡ് മാറ്റുക
+save_status	സ്റ്റാറ്റസ് സേവ്
+speaker	സ്പീക്കർ
+speaker_off	സ്പീക്കർ ഓഫ്
+must_save	തുടരുന്നതിന് മുമ്പ് ബാക്കപ്പ് സേവ് ചെയ്യുക.
+enter_password	ആദ്യം ഈ ബാക്കപ്പിന്റെ ആപ്പ് പാസ്‌വേഡ് നൽകുക.
+choose_file	കീസ്റ്റോർ ബാക്കപ്പ് ഫയൽ തിരഞ്ഞെടുക്കുക.
+press_back_again_exit	പുറത്തുകടക്കാൻ വീണ്ടും പിന്നോട്ട് അമർത്തുക
+added	കോൺടാക്റ്റ് ചേർത്തു
+saved_prefix	സേവ് ചെയ്തു
+create_identity	ഐഡന്റിറ്റി സൃഷ്ടിക്കുക
+import_identity	ഐഡന്റിറ്റി ഇമ്പോർട്ട് ചെയ്യുക
+hint_unlock	ഈ ഉപകരണം അൺലോക്ക് ചെയ്യാൻ നിങ്ങളുടെ പാസ്‌വേഡ് നൽകുക.
+hint_unlock_long	ഈ ഉപകരണം അൺലോക്ക് ചെയ്യാൻ നിങ്ങളുടെ പാസ്‌വേഡ് നൽകുക. ആപ്പ് പാസ്‌വേഡ് ഈ ഉപകരണത്തിൽ നിങ്ങളുടെ ഐഡന്റിറ്റി എൻക്രിപ്റ്റ് ചെയ്യുന്നു; അത് ഒരിക്കലും സെർവറിലേക്ക് അയയ്ക്കില്ല.
+hint_create	ഒരു പാസ്‌വേഡും അൽഗോരിതവും തിരഞ്ഞെടുക്കുക. ആപ്പ് പാസ്‌വേഡ് ഈ ഉപകരണത്തിൽ നിങ്ങളുടെ ഐഡന്റിറ്റി എൻക്രിപ്റ്റ് ചെയ്യുന്നു; അത് ഒരിക്കലും സെർവറിലേക്ക് അയയ്ക്കില്ല.
+hint_import_key	ഒരു പ്രൈവറ്റ് കീ ഒട്ടിച്ച് അതിന്റെ അൽഗോരിതം തിരഞ്ഞെടുക്കുക (secp256k1, ed25519 അല്ലെങ്കിൽ ecdsa-p256).
+import_existing_key	നിലവിലുള്ള കീ ഇമ്പോർട്ട് ചെയ്യുക
+create_new_identity	പുതിയ ഐഡന്റിറ്റി സൃഷ്ടിക്കുക
+password_hint	പാസ്‌വേഡ്
+private_key_hex	പ്രൈവറ്റ് കീ (ഹെക്സ്)
+show	കാണിക്കുക
+hide	മറയ്ക്കുക
+unlock_with_biometrics	ബയോമെട്രിക്സ് വഴി അൺലോക്ക്
+delete_identity	ഈ ഉപകരണത്തിലെ ഐഡന്റിറ്റി ഇല്ലാതാക്കുക
+import_keystore_backup	കീസ്റ്റോർ ബാക്കപ്പ് ഇമ്പോർട്ട്
+import_backup_body	മുഴുവൻ കീസ്റ്റോർ JSON ഒട്ടിക്കുക (ghalbol-keystore.json ആയി സേവ് ചെയ്ത ഫയൽ). അൺലോക്ക് സ്ക്രീനിൽ നൽകുന്ന അതേ ആപ്പ് പാസ്‌വേഡ് ഉപയോഗിക്കുക.
+import	ഇമ്പോർട്ട്
+choose_keystore_backup	നിങ്ങളുടെ കീസ്റ്റോർ ബാക്കപ്പ് തിരഞ്ഞെടുക്കുക
+still_unlocking	ഇപ്പോഴും അൺലോക്ക് ചെയ്യുന്നു…
+unlocking	അൺലോക്ക് ചെയ്യുന്നു…
+waiting_for_biometrics	ബയോമെട്രിക്സിനായി കാത്തിരിക്കുന്നു…
+locked_hint	ചാറ്റുകൾ കാണാൻ നിങ്ങളുടെ പാസ്‌വേഡ് നൽകുക. നെറ്റ്‌വർക്ക് കണക്റ്റഡ് ആയി തുടരും.
+save_backup_first_body	നിങ്ങൾ എൻക്രിപ്റ്റ് ചെയ്ത ബാക്കപ്പ് എക്‌സ്‌പോർട്ട് ചെയ്യുന്നതുവരെ ഈ ഐഡന്റിറ്റി ഈ ഉപകരണത്തിൽ മാത്രമേ ഉള്ളൂ. അത് സേവ് ചെയ്ത്, ഫയലും ആപ്പ് പാസ്‌വേഡും ഒരുമിച്ച് സൂക്ഷിക്കുക.
+search_contacts	കോൺടാക്റ്റുകൾ തിരയുക…
+no_chats_yet	ഇതുവരെ ചാറ്റുകളില്ല
+no_chats_body	1:1 ചാറ്റ് തുടങ്ങാൻ ഒരു QR സ്കാൻ ചെയ്യുക അല്ലെങ്കിൽ ക്ഷണം ഒട്ടിക്കുക.
+no_matches	ഒന്നും കണ്ടെത്തിയില്ല
+try_different_search	മറ്റൊരു വാക്ക് ഉപയോഗിച്ച് തിരയുക.
+select_a_chat	ഒരു ചാറ്റ് തിരഞ്ഞെടുക്കുക
+tap_to_open_chat	ചാറ്റ് തുറക്കാൻ ടാപ്പ് ചെയ്യുക
+you_key	നിങ്ങൾ  {key}
+you	നിങ്ങൾ
+contact	കോൺടാക്റ്റ്
+unknown	അജ്ഞാതൻ
+message	സന്ദേശം
+no_messages_yet	ഇതുവരെ സന്ദേശങ്ങളില്ല
+scan	സ്കാൻ
+trust_unknown_text	നിങ്ങൾ ഇതുവരെ ഈ വ്യക്തിയെ ചേർത്തിട്ടില്ല.
+download	ഡൗൺലോഡ്
+open	തുറക്കുക
+save_short	സേവ്
+file	ഫയൽ
+downloaded	ഡൗൺലോഡ് ചെയ്തു
+downloading	ഡൗൺലോഡ് ചെയ്യുന്നു…
+tap_download	«ഡൗൺലോഡ്» ടാപ്പ് ചെയ്യുക
+playing	പ്ലേ ചെയ്യുന്നു
+voice_note_secs	വോയ്‌സ് നോട്ട്  {secs} സെ
+voice_note_progress	വോയ്‌സ് നോട്ട്  {elapsed} / {total}
+release_to_send	{time} · അയയ്ക്കാൻ വിടുക
+unmute	അൺമ്യൂട്ട്
+send_a_file	ഫയൽ അയയ്ക്കുക
+joining	ചേരുന്നു…
+contacts_pane_body	നിങ്ങൾ ചാറ്റ് ചെയ്യുന്ന ആളുകൾ. പബ്ലിക് കീ വഴി ചേർക്കുക, പേര് മാറ്റുക അല്ലെങ്കിൽ നീക്കം ചെയ്യുക. ബ്ലോക്ക് ചെയ്യുന്നത് ഈ ഉപകരണത്തിൽ മാത്രം.
+nav_contacts	കോൺടാക്റ്റുകൾ — പബ്ലിക് കീ വഴി ചേർക്കുക, പേര് മാറ്റുക അല്ലെങ്കിൽ നീക്കം ചെയ്യുക
+nav_blocked	ബ്ലോക്ക് ചെയ്ത കോൺടാക്റ്റുകൾ — ഈ ഉപകരണത്തിൽ നിങ്ങൾ ബ്ലോക്ക് ചെയ്തവർ
+contacts_help_no_chat	ആ കോൺടാക്റ്റിന്റെ പേര് മാറ്റാനോ നീക്കം ചെയ്യാനോ ആദ്യം ചാറ്റ് തുറക്കുക. «പ്രദർശന നാമം» എന്നതിൽ പുതിയ പേര് ടൈപ്പ് ചെയ്ത് സേവ് ചെയ്താൽ പേര് മാറും; പേര് ശൂന്യമാക്കി സേവ് ചെയ്താൽ കോൺടാക്റ്റ് നീക്കം ചെയ്യപ്പെടും.
+contacts_help_open_chat	തുറന്ന ചാറ്റ്: {key}\n«പ്രദർശന നാമം» എന്നതിൽ പുതിയ പേര് ടൈപ്പ് ചെയ്യുക → പേര് മാറ്റാൻ സേവ്.\nപേര് മായ്ച്ച് സേവ് ചെയ്താൽ കോൺടാക്റ്റ് നീക്കം ചെയ്യപ്പെടും.
+invite_pane_body	ഒരു അതിഥിക്ക് നിങ്ങളുടെ പബ്ലിക് കീ സേവ് ചെയ്ത് നിങ്ങളെ ബന്ധപ്പെടാൻ നിങ്ങളുടെ ക്ഷണം പങ്കിടുക. ആദ്യം അവരുടെ കീ നിങ്ങൾക്ക് ആവശ്യമില്ല.
+show_qr_invitation	QR ക്ഷണം കാണിക്കുക
+copy_invitation_link	ക്ഷണ ലിങ്ക് പകർത്തുക
+copy_public_key	പബ്ലിക് കീ പകർത്തുക
+join_someone	ഒരാളോടൊപ്പം ചേരുക
+nav_paste_invite	ക്ഷണ ലിങ്ക് അല്ലെങ്കിൽ ghalbol:// URI ഒട്ടിക്കുക
+nav_scan_invite	ക്യാമറ ഉപയോഗിച്ച് ക്ഷണ QR സ്കാൻ ചെയ്യുക
+nav_qr_picture	QR ചിത്രത്തിൽ നിന്ന് ചേരുക — PNG അല്ലെങ്കിൽ JPEG
+your_qr_invitation	നിങ്ങളുടെ QR ക്ഷണം
+invite_qr_body	ഈ QR-ൽ നിങ്ങളുടെ https://ghalbol.com ക്ഷണം (പബ്ലിക് കീയും പ്രദർശന നാമവും) ഉണ്ട്. മറ്റേയാൾ «ചേരുക» ടാപ്പ് ചെയ്ത് ഈ കോഡ് സ്കാൻ ചെയ്യും, അല്ലെങ്കിൽ ലിങ്ക് ഒട്ടിക്കും.
+copy_link	ലിങ്ക് പകർത്തുക
+invitation_link	ക്ഷണ ലിങ്ക്
+scan_body	ക്യാമറ ഒരു Ghal Bol ക്ഷണ QR-ലേക്ക് (https://ghalbol.com/connect/… അല്ലെങ്കിൽ ghalbol://) ചൂണ്ടുക. താഴെ തത്സമയ പ്രിവ്യൂ ഉണ്ട്; ഒരു ക്ഷണം വായിക്കുന്നതുവരെ അല്ലെങ്കിൽ നിങ്ങൾ പിന്നോട്ട് പോകുന്നതുവരെ സ്കാനിംഗ് തുടരും.
+scan_again	വീണ്ടും സ്കാൻ ചെയ്യുക
+choose_qr_picture	QR ചിത്രം തിരഞ്ഞെടുക്കുക
+pictures	ചിത്രങ്ങൾ
+your_identity	നിങ്ങളുടെ ഐഡന്റിറ്റി
+identity_blurb	QR-ലും ക്ഷണ ലിങ്കുകളിലും നിങ്ങളുടെ ഐഡന്റിറ്റി പബ്ലിക് കീ ആണ് ഉള്ളത് — ഐപി വിലാസങ്ങളല്ല. ഒരാൾ നിങ്ങളെ ചേർത്തശേഷം, കോഓർഡിനേഷൻ സെർവർ വഴിയോ, ഒരേ വൈ-ഫൈ വഴിയോ, നിങ്ങൾ അവരുമായി കണക്റ്റ് ചെയ്യുമ്പോഴോ ആപ്പ് നിങ്ങളെ കണ്ടെത്തും.
+identity_detail	നെയിംസ്‌പേസ്: {namespace}\nഐഡന്റിറ്റി (ഇത് പങ്കിടുക):\n{key}
+display_name_title	ക്ഷണങ്ങളിലെ പ്രദർശന നാമം
+display_name_help	നിങ്ങളുടെ QR സ്കാൻ ചെയ്യുമ്പോൾ അതിഥികൾ കാണുന്ന ഐച്ഛിക പേര്. ഈ ഉപകരണത്തിൽ സേവ് ചെയ്യപ്പെടും.
+your_name_optional	നിങ്ങളുടെ പേര് (ഐച്ഛികം)
+save_display_name	പ്രദർശന നാമം സേവ്
+backup_title	ബാക്കപ്പും പ്രൈവറ്റ് കീയും
+nav_show_key	പ്രൈവറ്റ് കീ കാണിക്കുക
+nav_export_backup	ബാക്കപ്പ് എക്‌സ്‌പോർട്ട് ചെയ്യുക
+nav_change_password	പാസ്‌വേഡ് മാറ്റുക
+enable_biometric_unlock	ബയോമെട്രിക് അൺലോക്ക് ഓണാക്കുക
+disable_biometric_unlock	ബയോമെട്രിക് അൺലോക്ക് ഓഫാക്കുക
+secret_help	രഹസ്യ കീ കാണാൻ ആപ്പ് പാസ്‌വേഡ് ആവശ്യമാണ്. ബാക്കപ്പുകൾ നിങ്ങളുടെ പാസ്‌വേഡിനൊപ്പം സൂക്ഷിക്കുക.
+nav_language	ഭാഷ — ഈ ആപ്പിന്റെ പ്രദർശന ഭാഷ
+nav_delivery	ഡെലിവറി സംഭരണം
+nav_log	ആപ്പ് ലോഗ് — സെഷൻ ഡയഗ്നോസ്റ്റിക്സ്
+nav_about	ലഭ്യതയും വിവരവും
+language_body	ഈ ആപ്പിന്റെ ഭാഷ തിരഞ്ഞെടുക്കുക. ഭാഷകളുടെ തനതു പേരുകൾക്ക് ആപ്പിനൊപ്പമുള്ള ലിപി ഫോണ്ടുകൾ ആവശ്യമാണ്.
+current_password	നിലവിലെ പാസ്‌വേഡ്
+new_password	പുതിയ പാസ്‌വേഡ്
+confirm_new_password	പുതിയ പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക
+paste_keystore_backup	കീസ്റ്റോർ JSON ബാക്കപ്പ് ഒട്ടിക്കുക
+public_key	പബ്ലിക് കീ
+display_name	പ്രദർശന നാമം
+custom_status	ഇഷ്ടാനുസൃത സ്റ്റാറ്റസ്
+status_available	ലഭ്യമാണ്
+status_busy	തിരക്കിലാണ്
+status_away	അകലെയാണ്
+status_in_call	കോളിലാണ്
+clear	മായ്ക്കുക
+biometric_unlock	ബയോമെട്രിക് അൺലോക്ക്
+biometric_body	നിങ്ങളുടെ ആപ്പ് പാസ്‌വേഡ് നൽകി, വിരലടയാളം അല്ലെങ്കിൽ മുഖം ഉപയോഗിച്ച് സ്ഥിരീകരിക്കുക. നിങ്ങളുടെ പാസ്‌വേഡ് Android Keystore-ൽ എൻക്രിപ്റ്റ് ചെയ്ത് സൂക്ഷിക്കും; എപ്പോൾ വേണമെങ്കിലും പാസ്‌വേഡ് ഉപയോഗിച്ചും അൺലോക്ക് ചെയ്യാം.
+enable	ഓണാക്കുക
+loading_delivery_mailbox	ഡെലിവറി മെയിൽബോക്സ് ലോഡ് ചെയ്യുന്നു…
+extending_ttl	TTL നീട്ടുന്നു…
+changing_password	പാസ്‌വേഡ് മാറ്റുന്നു…
+notify_new_message	പുതിയ സന്ദേശം
+notify_voice_message	വോയ്‌സ് സന്ദേശം
+notify_file	ഫയൽ
+notify_open_app	Ghal Bol തുറക്കുക
+notify_incoming_call	ഇൻകമിംഗ് കോൾ
+notify_calling	{name} വിളിക്കുന്നു
+notify_calling_tap_desktop	{name} വിളിക്കുന്നു — Ghal Bol-ൽ മറുപടി നൽകാൻ ടാപ്പ് ചെയ്യുക
+notify_unlock_to_receive	സന്ദേശങ്ങൾ ലഭിക്കാൻ നിങ്ങളുടെ പാസ്‌വേഡ് നൽകുക
+notify_boot_title	Ghal Bol നിലച്ചിരിക്കുന്നു — സന്ദേശങ്ങളോ കോളുകളോ ലഭിക്കില്ല
+notify_boot_body	ഫോൺ റീസ്റ്റാർട്ട് ആയതിനാൽ Ghal Bol നിലച്ചു. തുറന്ന് അൺലോക്ക് ചെയ്യാൻ ഇവിടെ ടാപ്പ് ചെയ്യുക. അതുവരെ പുതിയ സന്ദേശങ്ങളും കോളുകളും നിങ്ങൾക്ക് ലഭിക്കില്ല.
+notify_update_title	Ghal Bol അപ്‌ഡേറ്റ് ചെയ്തു — സന്ദേശങ്ങൾ തുടർന്നും ലഭിക്കാൻ തുറക്കുക
+notify_update_body	അപ്‌ഡേറ്റ് കാരണം Ghal Bol അടച്ചു. തുറന്ന് അൺലോക്ക് ചെയ്യാൻ ഇവിടെ ടാപ്പ് ചെയ്യുക. അതുവരെ പുതിയ സന്ദേശങ്ങളും കോളുകളും നിങ്ങൾക്ക് ലഭിക്കില്ല.
+biometric_prompt_title	Ghal Bol അൺലോക്ക് ചെയ്യുക
+biometric_prompt_subtitle	ബയോമെട്രിക്സ് ഉപയോഗിച്ച് സ്ഥിരീകരിക്കുക
+biometric_use_password	പാസ്‌വേഡ് ഉപയോഗിക്കുക
+fmt_error_detail	{reason} ({detail})
+err_camera	ക്യാമറ ഉപയോഗിക്കാനായില്ല.
+err_video	വീഡിയോ അയയ്ക്കാനോ കാണിക്കാനോ കഴിഞ്ഞില്ല.
+err_sound	ശബ്ദം റെക്കോർഡ് ചെയ്യാനോ പ്ലേ ചെയ്യാനോ കഴിഞ്ഞില്ല.
+err_voice_note	വോയ്‌സ് സന്ദേശം റെക്കോർഡ് ചെയ്യാനോ അയയ്ക്കാനോ പ്ലേ ചെയ്യാനോ കഴിഞ്ഞില്ല.
+err_call	കോൾ കണക്റ്റ് ചെയ്യാനോ തുടരാനോ കഴിഞ്ഞില്ല.
+err_file	ഫയൽ അയയ്ക്കാനോ സ്വീകരിക്കാനോ സേവ് ചെയ്യാനോ കഴിഞ്ഞില്ല.
+err_picture	ചിത്രം വായിക്കാൻ കഴിഞ്ഞില്ല.
+err_invite	ഈ ക്ഷണം വായിക്കാൻ കഴിഞ്ഞില്ല.
+err_identity	നിങ്ങളുടെ ഐഡന്റിറ്റി തുറക്കാനോ സേവ് ചെയ്യാനോ കഴിഞ്ഞില്ല.
+err_security	ഒരു സുരക്ഷാ പരിശോധന പരാജയപ്പെട്ടു.
+err_network	Ghal Bol നെറ്റ്‌വർക്കിൽ എത്താൻ കഴിഞ്ഞില്ല.
+err_message	സന്ദേശം പ്രോസസ് ചെയ്യാൻ കഴിഞ്ഞില്ല.
+err_storage	ഈ ഉപകരണത്തിൽ ഡാറ്റ വായിക്കാനോ എഴുതാനോ കഴിഞ്ഞില്ല.
+err_other	എന്തോ കുഴപ്പം സംഭവിച്ചു.
+msg_algorithm_line	അൽഗോരിതം: {name}
+msg_app_password_required	ആപ്പ് പാസ്‌വേഡ് ആവശ്യമാണ്.
+msg_app_password_too_long	ആപ്പ് പാസ്‌വേഡ് വളരെ നീളമുള്ളതാണ്.
+msg_app_namespace_required	ആപ്പ് നെയിംസ്‌പേസ് ആവശ്യമാണ്.
+msg_invalid_app_namespace	ആപ്പ് നെയിംസ്‌പേസ് സാധുവല്ല.
+msg_too_many_unlock_attempts	അൺലോക്ക് ശ്രമങ്ങൾ വളരെ കൂടുതലായി. അൽപ്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക.
+msg_wrong_password	പാസ്‌വേഡ് തെറ്റാണ്, അല്ലെങ്കിൽ സേവ് ചെയ്ത ഡാറ്റ കേടായി.
+msg_biometric_not_available	ബയോമെട്രിക് അൺലോക്ക് ലഭ്യമല്ല.
+msg_biometric_enabled	ബയോമെട്രിക് അൺലോക്ക് ഓണാക്കി. ഐഡന്റിറ്റി സ്ക്രീനിൽ നിന്ന് അൺലോക്ക് ചെയ്യാം.
+msg_identity_deleted	ഈ ഉപകരണത്തിൽ നിന്ന് ഐഡന്റിറ്റി ഇല്ലാതാക്കി
+msg_backup_imported	ബാക്കപ്പ് ഇമ്പോർട്ട് ചെയ്തു
+msg_backup_saved_path	{path}-ൽ സേവ് ചെയ്തു. ഈ ഫയലും നിങ്ങളുടെ ആപ്പ് പാസ്‌വേഡും സൂക്ഷിക്കുക. പഴയ ബാക്കപ്പുകൾ അവ എക്‌സ്‌പോർട്ട് ചെയ്ത സമയത്തെ പാസ്‌വേഡ് തന്നെ ഉപയോഗിക്കും.
+msg_backup_saved_downloads	ഡൗൺലോഡുകളിൽ ghalbol-keystore.json ആയി സേവ് ചെയ്തു (ആപ്പ് ഫയലുകളിലും ഉണ്ട്). ഈ ഫയലും നിങ്ങളുടെ ആപ്പ് പാസ്‌വേഡും സൂക്ഷിക്കുക. പഴയ ബാക്കപ്പുകൾ അവ എക്‌സ്‌പോർട്ട് ചെയ്ത സമയത്തെ പാസ്‌വേഡ് തന്നെ ഉപയോഗിക്കും.
+msg_backup_file_too_large	ബാക്കപ്പ് ഫയൽ {mb} MB-യിൽ കൂടുതലാണ്
+msg_backup_paste_too_large	ഒട്ടിച്ച ബാക്കപ്പ് {mb} MB-യിൽ കൂടുതലാണ്
+msg_paste_keystore_backup	കീസ്റ്റോർ JSON ബാക്കപ്പ് ഒട്ടിക്കുക.
+msg_not_a_backup_json	ഇത് ഒരു Ghal Bol കീസ്റ്റോർ ബാക്കപ്പ് JSON പോലെ തോന്നുന്നില്ല.
+msg_not_a_backup_file	ആ ഫയൽ ഒരു കീസ്റ്റോർ ബാക്കപ്പ് JSON അല്ല.
+msg_reveal_key_warning	ഈ കീയും നിങ്ങളുടെ പാസ്‌വേഡും ഉള്ള ആർക്കും ഈ ഐഡന്റിറ്റി നിയന്ത്രിക്കാനാകും.
+msg_password_changed	പാസ്‌വേഡ് മാറ്റി. പുതിയ ബാക്കപ്പ് എക്‌സ്‌പോർട്ട് ചെയ്യുക. പഴയ ബാക്കപ്പുകൾ ഇപ്പോഴും പഴയ പാസ്‌വേഡ് ഉപയോഗിക്കുന്നു.
+msg_enter_current_and_new	നിലവിലെ പാസ്‌വേഡും പുതിയ പാസ്‌വേഡും നൽകുക.
+msg_passwords_do_not_match	പുതിയ പാസ്‌വേഡും സ്ഥിരീകരണവും പൊരുത്തപ്പെടുന്നില്ല.
+msg_choose_different_password	മറ്റൊരു പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക.
+msg_still_changing_password	ഇപ്പോഴും പാസ്‌വേഡ് മാറ്റുന്നു…
+msg_unlock_to_send	സന്ദേശങ്ങൾ അയയ്ക്കാൻ അൺലോക്ക് ചെയ്യുക.
+msg_unlock_app_to_send	സന്ദേശങ്ങൾ അയയ്ക്കാൻ ആപ്പ് അൺലോക്ക് ചെയ്യുക.
+msg_select_chat_first	ആദ്യം ഒരു ചാറ്റ് തിരഞ്ഞെടുക്കുക
+msg_message_too_long	സന്ദേശം വളരെ നീളമുള്ളതാണ് (പരമാവധി {kb} KB).
+msg_could_not_load_chat	ചാറ്റ് ലോഡ് ചെയ്യാനായില്ല: {error}
+msg_network_error	നെറ്റ്‌വർക്ക്: {error}
+msg_paste_invitation	ഒരു ക്ഷണ ലിങ്ക് ഒട്ടിക്കുക.
+msg_join_in_progress	ചേരൽ ഇതിനകം നടക്കുന്നുണ്ട്.
+msg_could_not_start_join	ചേരൽ തുടങ്ങാനായില്ല.
+msg_joined	{key} എന്നയാളുമായി ചേർന്നു
+msg_contact_added	കോൺടാക്റ്റ് ചേർത്തു
+msg_added	ചേർത്തു
+msg_removed	നീക്കം ചെയ്തു
+msg_renamed	പേര് മാറ്റി
+msg_blocked	ബ്ലോക്ക് ചെയ്തു
+msg_unblocked	അൺബ്ലോക്ക് ചെയ്തു
+msg_open_chat_first	ആദ്യം ചാറ്റ് തുറക്കുക, തുടർന്ന് ആ കോൺടാക്റ്റിന്റെ പേര് മാറ്റുക അല്ലെങ്കിൽ നീക്കം ചെയ്യുക.
+msg_invitation_link_empty	ക്ഷണ ലിങ്ക് ശൂന്യമാണ്.
+msg_invitation_copied	ക്ഷണം പകർത്തി
+msg_invitation_copied_join	ക്ഷണം പകർത്തി. മറ്റേ ഉപകരണത്തിൽ «ചേരുക» എന്നതിന് കീഴിൽ ഒട്ടിക്കുക.
+msg_public_key_copied	പബ്ലിക് കീ പകർത്തി
+msg_point_camera	ക്യാമറ ഒരു ക്ഷണ QR-ലേക്ക് ചൂണ്ടുക…
+msg_scan_stopped	സ്കാനിംഗ് നിർത്തി
+msg_no_picture_chosen	ചിത്രം തിരഞ്ഞെടുത്തില്ല
+msg_no_picture_was_chosen	ഒരു ചിത്രവും തിരഞ്ഞെടുത്തില്ല.
+msg_no_file_chosen	ഒരു ഫയലും തിരഞ്ഞെടുത്തില്ല.
+msg_no_qr_in_picture	ആ ചിത്രത്തിൽ QR കോഡ് ഇല്ല
+msg_qr_scan_not_available	ഈ ഉപകരണത്തിൽ ക്യാമറ വഴിയുള്ള QR സ്കാൻ ലഭ്യമല്ല
+msg_qr_picture_not_available	ഈ ഉപകരണത്തിൽ QR ചിത്രം വായിക്കൽ ലഭ്യമല്ല
+msg_picture_too_large	സ്കാൻ ചെയ്യാൻ ചിത്രം വളരെ വലുതാണ്.
+msg_picture_resolution_too_high	സ്കാൻ ചെയ്യാൻ ചിത്രത്തിന്റെ റെസല്യൂഷൻ വളരെ കൂടുതലാണ്.
+msg_empty_picture	ചിത്രം ശൂന്യമാണ്.
+msg_file_path_not_allowed	ആ ഫയൽ പാത്ത് അനുവദനീയമല്ല.
+msg_chosen_file_too_large	തിരഞ്ഞെടുത്ത ഫയൽ {mb} MB-യിൽ കൂടുതലാണ്
+msg_file_queued	ഫയൽ അയയ്ക്കാൻ ക്യൂവിലാണ്
+msg_downloading	ഡൗൺലോഡ് ചെയ്യുന്നു
+msg_resent	വീണ്ടും അയച്ചു
+msg_opened	തുറന്നു
+msg_playing	പ്ലേ ചെയ്യുന്നു
+msg_stopped	നിർത്തി
+msg_saved_to	{path}-ൽ സേവ് ചെയ്തു
+msg_saved_to_downloads_as	ഡൗൺലോഡുകളിൽ {name} ആയി സേവ് ചെയ്തു
+msg_could_not_save_attachment	അറ്റാച്ച്‌മെന്റ് സേവ് ചെയ്യാനായില്ല: {error}
+msg_attachment_missing	അറ്റാച്ച്‌മെന്റ് ഫയൽ കാണാനില്ല
+msg_attachment_too_large_to_save	അറ്റാച്ച്‌മെന്റ് ഫയൽ സേവ് ചെയ്യാൻ വളരെ വലുതാണ്
+msg_attachment_too_large	അറ്റാച്ച്‌മെന്റ് ഫയൽ വളരെ വലുതാണ്.
+msg_attachment_empty	അറ്റാച്ച്‌മെന്റ് ശൂന്യമാണ്.
+msg_attachment_offer_expired	ഈ ഫയൽ സ്വീകരിക്കാനുള്ള സമയം കഴിഞ്ഞു.
+msg_attachment_offer_not_found	ഈ ഫയൽ ഇനി ലഭ്യമല്ല.
+msg_attachment_fetch_in_progress	ഈ ഫയൽ ഇതിനകം ഡൗൺലോഡ് ചെയ്യുന്നുണ്ട്.
+msg_file_not_on_device	ആ ഫയൽ ഇതുവരെ ഈ ഉപകരണത്തിൽ ഇല്ല.
+msg_no_failed_to_resend	വീണ്ടും അയയ്ക്കാൻ പരാജയപ്പെട്ട സന്ദേശങ്ങളൊന്നുമില്ല.
+msg_recording_too_short	റെക്കോർഡിംഗ് വളരെ ചെറുതാണ്
+msg_recording_discarded	റെക്കോർഡിംഗ് ഉപേക്ഷിച്ചു
+msg_recording_empty	റെക്കോർഡിംഗ് ശൂന്യമാണ്.
+msg_voice_note_sent	വോയ്‌സ് നോട്ട് അയച്ചു
+msg_microphone_on	മൈക്രോഫോൺ ഓൺ
+msg_microphone_off	മൈക്രോഫോൺ ഓഫ്
+msg_microphone_unavailable	മൈക്രോഫോൺ ലഭ്യമല്ല
+msg_no_microphone	മൈക്രോഫോൺ കണ്ടെത്തിയില്ല.
+msg_no_speaker	സ്പീക്കർ കണ്ടെത്തിയില്ല.
+msg_no_output_device	ശബ്ദം കേൾപ്പിക്കാനുള്ള ഉപകരണം കണ്ടെത്തിയില്ല.
+msg_no_camera	ക്യാമറ കണ്ടെത്തിയില്ല.
+msg_camera_still_stopping	ക്യാമറ ഇപ്പോഴും നിർത്തുകയാണ് — വീണ്ടും ശ്രമിക്കുക
+msg_camera_flip_android_only	ക്യാമറ മാറ്റൽ Android-ൽ വീഡിയോ കോളിനിടെ മാത്രമേ സാധ്യമാകൂ
+msg_no_video_camera_to_flip	മാറ്റാൻ സജീവമായ വീഡിയോ ക്യാമറ ഇല്ല
+msg_no_active_call	സജീവമായ കോളൊന്നുമില്ല
+msg_no_active_call_lower	സജീവമായ കോളൊന്നുമില്ല.
+msg_no_incoming_call	ഇൻകമിംഗ് കോൾ ഇല്ല
+msg_no_call_to_accept	സ്വീകരിക്കാൻ കോളൊന്നുമില്ല.
+msg_no_outgoing_call	നിങ്ങൾ വിളിക്കുന്ന കോളൊന്നുമില്ല.
+msg_call_already_active	ഈ കോൺടാക്റ്റുമായി ഇതിനകം ഒരു കോൾ നടക്കുന്നുണ്ട്.
+msg_too_many_calls	ഒരേസമയം വളരെയധികം കോളുകൾ നടക്കുന്നുണ്ട്.
+msg_peer_busy	മറ്റേയാൾ തിരക്കിലാണ്.
+msg_no_connect_session	ഈ വ്യക്തിയുമായി ഇതുവരെ കണക്ഷൻ സ്ഥാപിച്ചിട്ടില്ല.
+msg_no_connect_session_wait	ഈ വ്യക്തിയുമായി ഇതുവരെ കണക്ഷൻ സ്ഥാപിച്ചിട്ടില്ല — കണക്റ്റ് ആകുന്നതുവരെ കാത്തിരിക്കുക.
+msg_message_empty	സന്ദേശം ശൂന്യമാണ്.
+msg_message_body_empty	സന്ദേശത്തിൽ ഒന്നുമില്ല.
+msg_public_key_invalid	പബ്ലിക് കീ സാധുവല്ല.
+msg_invalid_peer	ഈ കോൺടാക്റ്റ് സാധുവല്ല.
+msg_invalid_recipient	സ്വീകർത്താവ് സാധുവല്ല.
+msg_peer_is_self	നിങ്ങളെത്തന്നെ കോൺടാക്റ്റായി ചേർക്കാനാവില്ല.
+msg_not_an_invite	ഇത് ഒരു Ghal Bol ക്ഷണമല്ല.
+msg_invite_too_long	ക്ഷണ ലിങ്ക് വളരെ നീളമുള്ളതാണ്.
+msg_not_unlocked	ആപ്പ് അൺലോക്ക് ചെയ്തിട്ടില്ല.
+msg_identity_not_unlocked	ഐഡന്റിറ്റി അൺലോക്ക് ചെയ്തിട്ടില്ല.
+msg_delivery_stopped	സന്ദേശ ഡെലിവറി നിലച്ചു.
+msg_p2p_not_running	നേരിട്ടുള്ള കണക്ഷൻ സേവനം പ്രവർത്തിക്കുന്നില്ല.
+msg_not_available	ലഭ്യമല്ല.
+msg_status_cleared	സ്റ്റാറ്റസ് മായ്ച്ചു
+msg_status_saved	സ്റ്റാറ്റസ് സേവ് ചെയ്തു: {status}
+msg_display_name_cleared	പ്രദർശന നാമം മായ്ച്ചു
+msg_display_name_saved	പ്രദർശന നാമം സേവ് ചെയ്തു — പുതിയ ക്ഷണങ്ങളിൽ ഇത് ഉണ്ടാകും
+msg_ttl_extended	TTL നീട്ടി
+msg_no_log_lines	ഇതുവരെ ലോഗ് വരികളില്ല.
+msg_delivery_mailbox	ഡെലിവറി മെയിൽബോക്സ്
+msg_delivery_connected	കണക്റ്റഡ്: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	ക്വോട്ട: {used} / {total} ({percent}%)
+msg_delivery_stored	സൂക്ഷിച്ച സന്ദേശങ്ങൾ: {count}
+msg_alternate_path	Ghal Bol-ൽ എത്താൻ മറ്റൊരു വഴി ഉപയോഗിക്കുന്നു.
+msg_no_network	നെറ്റ്‌വർക്ക് ഇല്ല — ഉപകരണം ഓൺലൈനാകുന്നതുവരെ സന്ദേശങ്ങൾ ക്യൂവിൽ തുടരും.
+msg_network_blocked_locally	ഈ നെറ്റ്‌വർക്ക് പ്രാദേശികമായി ബ്ലോക്ക് ചെയ്തതായി തോന്നുന്നു (വൈ-ഫൈ ലോഗിൻ അല്ലെങ്കിൽ DNS). സന്ദേശങ്ങൾ ക്യൂവിൽ തുടരും.
+msg_hosts_blocked	ഈ നെറ്റ്‌വർക്കിൽ Ghal Bol സെർവറുകൾ ബ്ലോക്ക് ചെയ്തതായി തോന്നുന്നു. Tor ലഭ്യമെങ്കിൽ മറ്റൊരു വഴി ശ്രമിക്കുന്നു.
+msg_delivery_offline	ഡെലിവറി ഓഫ്‌ലൈനാണ് — സന്ദേശം ക്യൂവിലാണ്; മെയിൽബോക്സ് ലഭ്യമാകുമ്പോൾ മറ്റേയാൾക്ക് ലഭിക്കും.
+msg_delivery_offline_error	ഡെലിവറി ഓഫ്‌ലൈനാണ് — സന്ദേശം ക്യൂവിലാണ്. {error}
+msg_queued_until_online	ഓൺലൈനാകുന്നതുവരെ ക്യൂവിലാണ്
+msg_banner_incoming	ഇൻകമിംഗ് കോൾ · {name}
+msg_banner_calling	{name}-നെ വിളിക്കുന്നു…
+msg_banner_connecting	കണക്റ്റ് ചെയ്യുന്നു · {name}
+msg_banner_voice	വോയ്‌സ് കോൾ · {name} · എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റഡ്
+msg_banner_video	വീഡിയോ കോൾ · {name} · എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റഡ്
+msg_calling	വിളിക്കുന്നു…
+msg_preview_voice	വോയ്‌സ് സന്ദേശം {time}
+msg_preview_available	ലഭ്യമാണ്
+msg_preview_busy	തിരക്കിലാണ്
+msg_preview_away	അകലെയാണ്
+msg_preview_in_call	കോളിലാണ്
+msg_call_voice	വോയ്‌സ് കോൾ
+msg_call_video	വീഡിയോ കോൾ
+msg_call_missed_voice	മിസ്ഡ് വോയ്‌സ് കോൾ
+msg_call_missed_video	മിസ്ഡ് വീഡിയോ കോൾ
+msg_call_cancelled	{kind} · റദ്ദാക്കി
+msg_call_duration	{kind} · {time}

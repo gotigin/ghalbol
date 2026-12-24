@@ -1,0 +1,385 @@
+# Malagasy — Malagasy (mg). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Sokafy
+new_chat	Resaka vaovao
+my_invitation	Ny fanasako
+join	Hiditra
+contacts	Mpifandray
+blocked_short	Voasakana
+delivery_short	Fandefasana
+app_log	Diarin'ny app
+private_key	Lakile manokana
+backup_short	Tahiry
+password_short	Teny miafina
+about_short	Momba
+language	Fiteny
+lock	Hidio
+log_out	Hivoaka
+older_messages	Hafatra taloha
+voice_call	Antso am-peo
+video_call	Antso an-tsary
+accept	Ekeo
+mute	Ampangino
+end_call	Atsaharo ny antso
+block	Sakano
+voice_note	Hafatra am-peo
+choose_file_short	Misafidiana rakitra
+send	Alefaso
+scan_qr	Skaneo QR
+qr_picture	Sarin'ny QR
+chats	Resaka
+invite	Manasa
+settings	Fikirana
+
+# ——— Sheets ———
+remove	Esory
+share	Zarao ny fanasana
+paste	Apetaho ny rohy fanasana
+paste_body	Apetaho rohy ghalbol:// na https://ghalbol.com/connect/.
+add	Hanampy mpifandray amin'ny lakile ampahibemaso
+add_body	Ny vahiny no mitahiry ny lakile ampahibemason'ny mpampiantrano. Tsy mila ny anao aloha ny mpampiantrano.
+none	Mbola tsy misy mpifandray
+blocked	Mpifandray voasakana
+blocked_empty	Tsy misy mpifandray voasakana. Apetaho eo ambany ny lakile ampahibemaso hanakanana olona efa ao amin'ny lisitrao.
+blocked_help	Apetaho eo ambany ny lakile ampahibemaso ary tsindrio Sakano/Avelao hanalana ny fanakanana.
+tap_to_resend	Tsindrio handefasana indray
+decline	Lavo
+flip_camera	Avadiho ny fakan-tsary
+camera_on	Mandeha ny fakan-tsary
+camera_off	Maty ny fakan-tsary
+delivery	Fitahirizana fandefasana
+log	Diarin'ny app
+key	Lakile manokana
+key_body	Ampidiro eo ambany ny teny miafin'ny app, dia asehoy ny lakile. Ataovy any amin'ny toerana mitokana ihany izany.
+backup	Avoahy ny tahiry
+backup_body	Mitahiry ny fitahirizan-dakile voaaro. Mbola mila ny teny miafin'ny app ianao hanokafana azy amin'ny fitaovana hafa.
+password	Ovay ny teny miafina
+password_body	Soraty ny teny miafinao ankehitriny, dia ny vaovao indroa. Mbola mampiasa ny teny miafina taloha ny tahiry taloha, koa avoahy tahiry vaovao aorian'izao.
+about	Momba ny Ghal Bol
+about_body	Fifanakalozan-kafatra voaaro hatramin'ny mpandefa ka hatramin'ny mpandray. Samy mitahiry ny tantaran'ny resaka ho azy ny fitaovana tsirairay.
+no_status	Tsy misy sata voafaritra
+save_backup	Tehirizo ny tahirinao
+save_backup_body	Tehirizo ny tahiry voaaro alohan'ny hiresahana. Tsy azo averina ity famantarana ity raha tsy misy izany sy ny teny miafin'ny app.
+back	Hiverina
+join_go	Hiditra
+add_go	Hanampy mpifandray
+add_short	Hanampy
+toggle	Sakano/Avelao
+refresh	Havaozina
+show_key	Asehoy ny lakile
+save	Tehirizo ny tahiry
+change	Ovay ny teny miafina
+save_status	Tehirizo ny sata
+speaker	Fanamafisam-peo
+speaker_off	Maty ny fanamafisam-peo
+must_save	Tehirizo ny tahiry alohan'ny hanohizana.
+enter_password	Ampidiro aloha ny teny miafin'ny app ho an'ity tahiry ity.
+choose_file	Misafidiana rakitra tahirin'ny fitahirizan-dakile.
+press_back_again_exit	Tsindrio indray ny Hiverina raha hivoaka
+added	Voampiana ny mpifandray
+saved_prefix	Voatahiry
+
+# ——— Identity screen ———
+create_identity	Mamorona famantarana
+import_identity	Hampiditra famantarana
+hint_unlock	Ampidiro ny teny miafinao hanokafana ity fitaovana ity.
+hint_unlock_long	Ampidiro ny teny miafinao hanokafana ity fitaovana ity. Ny teny miafin'ny app no miaro ny famantaranao amin'ity fitaovana ity ary tsy alefa any amin'ny mpizara mihitsy.
+hint_create	Misafidiana teny miafina sy algorithm. Ny teny miafin'ny app no miaro ny famantaranao amin'ity fitaovana ity ary tsy alefa any amin'ny mpizara mihitsy.
+hint_import_key	Apetaho ny lakile manokana ary safidio ny algorithm-ny (secp256k1, ed25519, na ecdsa-p256).
+import_existing_key	Hampiditra lakile efa misy
+create_new_identity	Mamorona famantarana vaovao
+password_hint	Teny miafina
+private_key_hex	Lakile manokana (hex)
+show	Asehoy
+hide	Afeno
+unlock_with_biometrics	Sokafy amin'ny dian-tanana na tarehy
+delete_identity	Fafao ny famantarana amin'ity fitaovana ity
+import_keystore_backup	Hampiditra tahirin'ny fitahirizan-dakile
+import_backup_body	Apetaho manontolo ny JSON an'ny fitahirizan-dakile (ilay rakitra voatahiry hoe ghalbol-keystore.json). Ampiasao ilay teny miafin'ny app ampidirinao eo amin'ny efijery fanokafana.
+import	Ampidiro
+choose_keystore_backup	Safidio ny tahirin'ny fitahirizan-dakilenao
+still_unlocking	Mbola sokafana…
+unlocking	Sokafana…
+waiting_for_biometrics	Miandry ny dian-tanana na tarehy…
+locked_hint	Ampidiro ny teny miafinao hahitana ny resaka. Mijanona mifandray ihany ny tambajotra.
+save_backup_first_body	Ao amin'ity fitaovana ity ihany ity famantarana ity raha tsy mbola mamoaka tahiry voaaro ianao. Tehirizo izany, dia tazomy miaraka ny rakitra sy ny teny miafin'ny app.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Hikaroka mpifandray…
+no_chats_yet	Mbola tsy misy resaka
+no_chats_body	Skaneo QR na apetaho fanasana hanombohana resaka 1:1.
+no_matches	Tsy misy mifanaraka
+try_different_search	Andramo fikarohana hafa.
+select_a_chat	Misafidiana resaka
+tap_to_open_chat	Tsindrio hanokafana ny resaka
+you_key	Ianao  {key}
+you	Ianao
+contact	Mpifandray
+unknown	Tsy fantatra
+message	Hafatra
+no_messages_yet	Mbola tsy misy hafatra
+scan	Skaneo
+trust_unknown_text	Mbola tsy nampianao ity olona ity.
+download	Alaina
+open	Sokafy
+save_short	Tehirizo
+file	Rakitra
+downloaded	Voaray
+downloading	Maka…
+tap_download	Tsindrio Alaina
+playing	Mandeha
+voice_note_secs	Hafatra am-peo  {secs}s
+voice_note_progress	Hafatra am-peo  {elapsed} / {total}
+release_to_send	{time} · avelao handefasana
+unmute	Avereno ny feo
+send_a_file	Handefa rakitra
+joining	Miditra…
+contacts_pane_body	Olona iresahanao. Ampio amin'ny lakile ampahibemaso, ovay anarana, na esory. Amin'ity fitaovana ity ihany ny fanakanana.
+nav_contacts	Mpifandray — ampio, ovay anarana, na esory amin'ny lakile ampahibemaso
+nav_blocked	Mpifandray voasakana — olona nosakananao tamin'ity fitaovana ity
+contacts_help_no_chat	Sokafy aloha ny resaka vao afaka manova anarana na manala io mpifandray io. Soraty anarana vaovao ao amin'ny Anarana aseho, dia Tehirizo raha hanova; avelao ho foana ny anarana dia Tehirizo raha hanala.
+contacts_help_open_chat	Resaka misokatra: {key}\nSoraty anarana vaovao ao amin'ny Anarana aseho → Tehirizo raha hanova.\nFafao ny anarana dia Tehirizo raha hanala.
+
+# ——— Invite ———
+invite_pane_body	Zarao ny fanasanao mba hahafahan'ny vahiny mitahiry ny lakile ampahibemasonao sy miantso anao. Tsy mila ny azy aloha ianao.
+show_qr_invitation	Asehoy ny fanasana QR
+copy_invitation_link	Adikao ny rohy fanasana
+copy_public_key	Adikao ny lakile ampahibemaso
+join_someone	Hiditra amin'olona
+nav_paste_invite	Apetaho ny rohy fanasana na ghalbol:// URI
+nav_scan_invite	Skaneo amin'ny fakan-tsary ny QR fanasana
+nav_qr_picture	Hiditra amin'ny sarin'ny QR — PNG na JPEG
+your_qr_invitation	Ny fanasanao QR
+invite_qr_body	Ao amin'ny QR ny fanasanao https://ghalbol.com (lakile ampahibemaso sy anarana aseho). Ny olona iray hafa dia manindry Hiditra ary manaskanea ity kaody ity, na mametaka ny rohy.
+copy_link	Adikao ny rohy
+invitation_link	Rohy fanasana
+scan_body	Atondrohy amin'ny QR fanasana Ghal Bol ny fakan-tsary (https://ghalbol.com/connect/… na ghalbol://). Hita eo ambany ny sary mivantana; mitohy ny skanina mandra-pahavaky fanasana na manindry Hiverina ianao.
+scan_again	Skaneo indray
+choose_qr_picture	Misafidiana sarin'ny QR
+pictures	Sary
+
+# ——— Settings ———
+your_identity	Ny famantaranao
+identity_blurb	Ao amin'ny QR sy ny rohy fanasana ny lakile ampahibemason'ny famantaranao — tsy adiresy IP. Rehefa nanampy anao ny olona iray, mahita anao ny app amin'ny alalan'ny fandrindrana, Wi‑Fi iray ihany, na rehefa mifandray aminy ianao.
+identity_detail	Sehatry ny anarana: {namespace}\nFamantarana (zarao ity):\n{key}
+display_name_title	Anarana aseho amin'ny fanasana
+display_name_help	Anarana tsy voatery hitan'ny vahiny rehefa manaskanea ny QR-nao izy. Voatahiry amin'ity fitaovana ity.
+your_name_optional	Ny anaranao (tsy voatery)
+save_display_name	Tehirizo ny anarana aseho
+backup_title	Tahiry sy lakile manokana
+nav_show_key	Asehoy ny lakile manokana
+nav_export_backup	Avoahy ny tahiry
+nav_change_password	Ovay ny teny miafina
+enable_biometric_unlock	Alefaso ny fanokafana amin'ny dian-tanana na tarehy
+disable_biometric_unlock	Ajanony ny fanokafana amin'ny dian-tanana na tarehy
+secret_help	Ilaina ny teny miafin'ny app hijerena ny tsiambaratelo. Tazomy miaraka amin'ny teny miafinao ny tahiry.
+nav_language	Fiteny — ny fiteny asehon'ity app ity
+nav_delivery	Fitahirizana fandefasana
+nav_log	Diarin'ny app — fitiliana ny fotoana ankehitriny
+nav_about	Fahafahana sy Momba
+language_body	Safidio ny fitenin'ity app ity. Mila ny endri-tsoratra natao ho an'ny soratra tsirairay ny anarana amin'ny fiteny tany am-boalohany.
+current_password	Teny miafina ankehitriny
+new_password	Teny miafina vaovao
+confirm_new_password	Hamafiso ny teny miafina vaovao
+paste_keystore_backup	Apetaho ny tahiry JSON an'ny fitahirizan-dakile
+public_key	Lakile ampahibemaso
+display_name	Anarana aseho
+custom_status	Sata manokana
+status_available	Afaka
+status_busy	Sahirana
+status_away	Tsy eo
+status_in_call	Am-piantsoana
+clear	Fafao
+biometric_unlock	Fanokafana amin'ny dian-tanana na tarehy
+biometric_body	Ampidiro ny teny miafin'ny app, dia hamafiso amin'ny dian-tanana na tarehy. Voaaro ao amin'ny Android Keystore ny teny miafinao; mbola afaka manokatra amin'ny teny miafinao foana ianao.
+enable	Alefaso
+loading_delivery_mailbox	Mampiditra ny boaty fandefasana…
+extending_ttl	Manitatra ny TTL…
+changing_password	Manova ny teny miafina…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Hafatra vaovao
+notify_voice_message	Hafatra am-peo
+notify_file	Rakitra
+notify_open_app	Sokafy ny Ghal Bol
+notify_incoming_call	Antso miditra
+notify_calling	Miantso anao i {name}
+notify_calling_tap_desktop	Miantso anao i {name} — tsindrio hamaliana ao amin'ny Ghal Bol
+notify_unlock_to_receive	Ampidiro ny teny miafinao handraisana hafatra
+notify_boot_title	Maty ny Ghal Bol — tsy afaka mandray hafatra na antso ianao
+notify_boot_body	Nisokatra indray ny findainao, ka nijanona ny Ghal Bol. Tsindrio eto hanokafana azy. Raha tsy manao izany ianao, tsy ho tonga aminao ny hafatra sy antso vaovao.
+notify_update_title	Nohavaozina ny Ghal Bol — sokafy mba hahazoanao hafatra foana
+notify_update_body	Nakaton'ny fanavaozana ny Ghal Bol. Tsindrio eto hanokafana azy. Raha tsy manao izany ianao, tsy ho tonga aminao ny hafatra sy antso vaovao.
+biometric_prompt_title	Sokafy ny Ghal Bol
+biometric_prompt_subtitle	Hamafiso amin'ny dian-tanana na tarehy
+biometric_use_password	Ampiasao ny teny miafina
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Tsy azo nampiasaina ny fakan-tsary.
+err_video	Tsy azo nalefa na naseho ny horonan-tsary.
+err_sound	Tsy azo noraketina na nalefa ny feo.
+err_voice_note	Tsy azo noraketina, nalefa na nohenoina ny hafatra am-peo.
+err_call	Tsy nety nifandray na nitohy ny antso.
+err_file	Tsy azo nalefa, noraisina na notehirizina ny rakitra.
+err_picture	Tsy azo novakiana ny sary.
+err_invite	Tsy azo novakiana ity fanasana ity.
+err_identity	Tsy azo nosokafana na notehirizina ny famantaranao.
+err_security	Tsy nahomby ny fanamarinana fiarovana.
+err_network	Tsy tratra ny tambajotra Ghal Bol.
+err_message	Tsy azo nokarakaraina ny hafatra.
+err_storage	Tsy azo novakiana na nosoratana ny angona amin'ity fitaovana ity.
+err_other	Nisy olana.
+
+# ——— Messages ———
+msg_algorithm_line	Algorithm: {name}
+msg_app_password_required	Ilaina ny teny miafin'ny app.
+msg_app_password_too_long	Lava loatra ny teny miafin'ny app.
+msg_app_namespace_required	Ilaina ny sehatry ny anaran'ny app.
+msg_invalid_app_namespace	Tsy mety ny sehatry ny anaran'ny app.
+msg_too_many_unlock_attempts	Be loatra ny andrana nanokafana. Andramo indray afaka kelikely.
+msg_wrong_password	Diso ny teny miafina, na simba ny angona voatahiry.
+msg_biometric_not_available	Tsy misy ny fanokafana amin'ny dian-tanana na tarehy.
+msg_biometric_enabled	Nalefa ny fanokafana amin'ny dian-tanana na tarehy. Afaka manokatra eo amin'ny efijery famantarana ianao.
+msg_identity_deleted	Voafafa tamin'ity fitaovana ity ny famantarana
+msg_backup_imported	Voampiditra ny tahiry
+msg_backup_saved_path	Voatahiry ao amin'ny {path}. Tazomy ity rakitra ity sy ny teny miafin'ny app. Mbola mampiasa ny teny miafina nanondranana azy ny tahiry taloha.
+msg_backup_saved_downloads	Voatahiry ao amin'ny Downloads ho ghalbol-keystore.json (voatahiry koa ao amin'ny rakitry ny app). Tazomy ity rakitra ity sy ny teny miafin'ny app. Mbola mampiasa ny teny miafina nanondranana azy ny tahiry taloha.
+msg_backup_file_too_large	Mihoatra ny {mb} MB ny rakitra tahiry
+msg_backup_paste_too_large	Mihoatra ny {mb} MB ny tahiry napetaka
+msg_paste_keystore_backup	Apetaho ny tahiry JSON an'ny fitahirizan-dakile.
+msg_not_a_backup_json	Tsy toa tahiry JSON an'ny fitahirizan-dakile Ghal Bol izany.
+msg_not_a_backup_file	Tsy tahiry JSON an'ny fitahirizan-dakile io rakitra io.
+msg_reveal_key_warning	Izay manana ity lakile ity sy ny teny miafinao dia afaka mifehy ity famantarana ity.
+msg_password_changed	Voaova ny teny miafina. Avoahy tahiry vaovao. Mbola mampiasa ny teny miafina taloha ny tahiry taloha.
+msg_enter_current_and_new	Ampidiro ny teny miafina ankehitriny sy teny miafina vaovao.
+msg_passwords_do_not_match	Tsy mitovy ny teny miafina vaovao sy ny fanamafisana.
+msg_choose_different_password	Misafidiana teny miafina hafa.
+msg_still_changing_password	Mbola manova ny teny miafina…
+msg_unlock_to_send	Sokafy raha handefa hafatra.
+msg_unlock_app_to_send	Sokafy ny app raha handefa hafatra.
+msg_select_chat_first	Misafidiana resaka aloha
+msg_message_too_long	Lava loatra ny hafatra ({kb} KB farafahabetsany).
+msg_could_not_load_chat	Tsy azo nampidirina ny resaka: {error}
+msg_network_error	Tambajotra: {error}
+msg_paste_invitation	Apetaho rohy fanasana.
+msg_join_in_progress	Efa eo am-pidirana.
+msg_could_not_start_join	Tsy azo natomboka ny fidirana.
+msg_joined	Niditra tao amin'i {key}
+msg_contact_added	Voampiana ny mpifandray
+msg_added	Voampiana
+msg_removed	Voaesotra
+msg_renamed	Voaova ny anarana
+msg_blocked	Voasakana
+msg_unblocked	Nesorina ny fanakanana
+msg_open_chat_first	Sokafy aloha ny resaka, dia ovay ny anarana na esory io mpifandray io.
+msg_invitation_link_empty	Foana ny rohy fanasana.
+msg_invitation_copied	Voadika ny fanasana
+msg_invitation_copied_join	Voadika ny fanasana. Apetaho ao amin'ny Hiditra amin'ilay fitaovana hafa.
+msg_public_key_copied	Voadika ny lakile ampahibemaso
+msg_point_camera	Atondrohy amin'ny QR fanasana ny fakan-tsary…
+msg_scan_stopped	Nijanona ny skanina
+msg_no_picture_chosen	Tsy nisy sary nofidiana
+msg_no_picture_was_chosen	Tsy nisy sary nofidiana.
+msg_no_file_chosen	Tsy nisy rakitra nofidiana.
+msg_no_qr_in_picture	Tsy misy QR ao amin'io sary io
+msg_qr_scan_not_available	Tsy misy ny skanina QR amin'ny fakan-tsary amin'ity fitaovana ity
+msg_qr_picture_not_available	Tsy misy ny famakiana sarin'ny QR amin'ity fitaovana ity
+msg_picture_too_large	Lehibe loatra ny sary ka tsy azo skaneo.
+msg_picture_resolution_too_high	Avo loatra ny famaritan'ny sary ka tsy azo skaneo.
+msg_empty_picture	Foana ny sary.
+msg_file_path_not_allowed	Tsy azo ampiasaina io lalan-drakitra io.
+msg_chosen_file_too_large	Mihoatra ny {mb} MB ny rakitra nofidiana
+msg_file_queued	Miandry ho alefa ny rakitra
+msg_downloading	Maka
+msg_resent	Nalefa indray
+msg_opened	Nosokafana
+msg_playing	Mandeha
+msg_stopped	Nijanona
+msg_saved_to	Voatahiry ao amin'ny {path}
+msg_saved_to_downloads_as	Voatahiry ao amin'ny Downloads ho {name}
+msg_could_not_save_attachment	Tsy azo notehirizina ny rakitra miaraka: {error}
+msg_attachment_missing	Tsy hita ny rakitra miaraka
+msg_attachment_too_large_to_save	Lehibe loatra ny rakitra miaraka ka tsy azo tehirizina
+msg_attachment_too_large	Lehibe loatra ny rakitra miaraka.
+msg_attachment_empty	Foana ny rakitra miaraka.
+msg_attachment_offer_expired	Lany daty ny rakitra miaraka natolotra.
+msg_attachment_offer_not_found	Tsy hita ny rakitra miaraka natolotra.
+msg_attachment_fetch_in_progress	Efa eo am-pakana ny rakitra miaraka.
+msg_file_not_on_device	Mbola tsy ao amin'ity fitaovana ity io rakitra io.
+msg_no_failed_to_resend	Tsy misy hafatra tsy lasa halefa indray.
+msg_recording_too_short	Fohy loatra ny firaketana
+msg_recording_discarded	Nariana ny firaketana
+msg_recording_empty	Foana ny firaketana.
+msg_voice_note_sent	Lasa ny hafatra am-peo
+msg_microphone_on	Mandeha ny mikrô
+msg_microphone_off	Maty ny mikrô
+msg_microphone_unavailable	Tsy misy mikrô azo ampiasaina
+msg_no_microphone	Tsy misy mikrô.
+msg_no_speaker	Tsy misy fanamafisam-peo.
+msg_no_output_device	Tsy misy fitaovana mamoaka feo.
+msg_no_camera	Tsy misy fakan-tsary.
+msg_camera_still_stopping	Mbola mijanona ny fakan-tsary — andramo indray
+msg_camera_flip_android_only	Amin'ny Android ihany no azo avadika ny fakan-tsary mandritra ny antso an-tsary
+msg_no_video_camera_to_flip	Tsy misy fakan-tsary mandeha azo avadika
+msg_no_active_call	Tsy misy antso mandeha
+msg_no_active_call_lower	Tsy misy antso mandeha.
+msg_no_incoming_call	Tsy misy antso miditra
+msg_no_call_to_accept	Tsy misy antso horaisina.
+msg_no_outgoing_call	Tsy misy antso mivoaka.
+msg_call_already_active	Efa misy antso mandeha amin'ity mpifandray ity.
+msg_too_many_calls	Be loatra ny antso mandeha.
+msg_peer_busy	Sahirana ilay olona.
+msg_no_connect_session	Mbola tsy mifandray amin'ilay olona.
+msg_no_connect_session_wait	Mbola tsy mifandray amin'ilay olona — andraso mandra-pifandray.
+msg_message_empty	Foana ny hafatra.
+msg_message_body_empty	Foana ny votoatin'ny hafatra.
+msg_public_key_invalid	Tsy mety ny lakile ampahibemaso.
+msg_invalid_peer	Tsy mety ilay olona.
+msg_invalid_recipient	Tsy mety ny mpandray.
+msg_peer_is_self	Tsy afaka mifandray amin'ny tenanao ianao; tsy maintsy hafa amin'ny anao ny famantaran'ilay olona.
+msg_not_an_invite	Tsy fanasana Ghal Bol ity.
+msg_invite_too_long	Lava loatra ny rohy fanasana.
+msg_not_unlocked	Mbola tsy voasokatra ny app.
+msg_identity_not_unlocked	Mbola tsy voasokatra ny famantarana.
+msg_delivery_stopped	Nijanona ny fandefasana.
+msg_p2p_not_running	Tsy mandeha ny fifandraisana mivantana.
+msg_not_available	Tsy misy.
+msg_status_cleared	Voafafa ny sata
+msg_status_saved	Voatahiry ny sata: {status}
+msg_display_name_cleared	Voafafa ny anarana aseho
+msg_display_name_saved	Voatahiry ny anarana aseho — ho ao amin'ny fanasana vaovao izany
+msg_ttl_extended	Nitarina ny TTL
+msg_no_log_lines	Mbola tsy misy diary.
+msg_delivery_mailbox	Boaty fandefasana
+msg_delivery_connected	Mifandray: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Fetra: {used} / {total} ({percent}%)
+msg_delivery_stored	Hafatra voatahiry: {count}
+msg_alternate_path	Mampiasa lalana hafa hahatongavana amin'ny Ghal Bol.
+msg_no_network	Tsy misy tambajotra — miandry ny hafatra mandra-pifandray amin'ny internet ny fitaovana.
+msg_network_blocked_locally	Toa voasakana eto an-toerana ity tambajotra ity (fidirana Wi‑Fi na DNS). Miandry ny hafatra.
+msg_hosts_blocked	Toa voasakana amin'ity tambajotra ity ny mpizara Ghal Bol. Manandrana lalana hafa raha misy Tor.
+msg_delivery_offline	Tsy mandeha ny fandefasana — miandry ny hafatra; ho azon'ilay olona izany rehefa tratra ny boaty.
+msg_delivery_offline_error	Tsy mandeha ny fandefasana — miandry ny hafatra. {error}
+msg_queued_until_online	Miandry ny internet
+msg_banner_incoming	Antso miditra · {name}
+msg_banner_calling	Miantso an'i {name}…
+msg_banner_connecting	Mampifandray · {name}
+msg_banner_voice	Antso am-peo · {name} · Voaaro hatramin'ny farany
+msg_banner_video	Antso an-tsary · {name} · Voaaro hatramin'ny farany
+msg_calling	Miantso…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Hafatra am-peo {time}
+msg_preview_available	Afaka
+msg_preview_busy	Sahirana
+msg_preview_away	Tsy eo
+msg_preview_in_call	Am-piantsoana
+msg_call_voice	Antso am-peo
+msg_call_video	Antso an-tsary
+msg_call_missed_voice	Antso am-peo tsy voaray
+msg_call_missed_video	Antso an-tsary tsy voaray
+msg_call_cancelled	{kind} · nofoanana
+msg_call_duration	{kind} · {time}

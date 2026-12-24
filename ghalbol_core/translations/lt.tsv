@@ -1,0 +1,365 @@
+# Lithuanian — lietuvių (lt). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Atrakinti
+new_chat	Naujas pokalbis
+my_invitation	Mano pakvietimas
+join	Prisijungti
+contacts	Kontaktai
+blocked_short	Užblokuoti
+delivery_short	Pristatymas
+app_log	Programos žurnalas
+private_key	Privatusis raktas
+backup_short	Atsarginė kopija
+password_short	Slaptažodis
+about_short	Apie
+language	Kalba
+lock	Užrakinti
+log_out	Atsijungti
+older_messages	Senesnės žinutės
+voice_call	Balso skambutis
+video_call	Vaizdo skambutis
+accept	Atsiliepti
+mute	Nutildyti
+end_call	Baigti skambutį
+block	Blokuoti
+voice_note	Balso žinutė
+choose_file_short	Pasirinkti failą
+send	Siųsti
+scan_qr	Nuskaityti QR
+qr_picture	QR paveikslėlis
+chats	Pokalbiai
+invite	Pakviesti
+settings	Nustatymai
+remove	Pašalinti
+share	Bendrinti pakvietimą
+paste	Įklijuoti pakvietimo nuorodą
+paste_body	Įklijuokite ghalbol:// arba https://ghalbol.com/connect/ nuorodą.
+add	Pridėti kontaktą pagal viešąjį raktą
+add_body	Svečias išsaugo šeimininko viešąjį raktą. Šeimininkui jūsų rakto iš anksto nereikia.
+none	Kontaktų dar nėra
+blocked	Užblokuoti kontaktai
+blocked_empty	Užblokuotų kontaktų nėra. Įklijuokite viešąjį raktą žemiau, kad užblokuotumėte žmogų, kuris jau yra jūsų sąraše.
+blocked_help	Norėdami atblokuoti, įklijuokite viešąjį raktą žemiau ir palieskite Perjungti blokavimą.
+tap_to_resend	Palieskite, kad siųstumėte iš naujo
+decline	Atmesti
+flip_camera	Apversti kamerą
+camera_on	Kamera įjungta
+camera_off	Kamera išjungta
+delivery	Pristatymo saugykla
+log	Programos žurnalas
+key	Privatusis raktas
+key_body	Žemiau įveskite programos slaptažodį, tada parodykite raktą. Darykite tai tik privačioje vietoje.
+backup	Eksportuoti atsarginę kopiją
+backup_body	Išsaugo užšifruotą raktų saugyklą. Norint ją atrakinti kitame įrenginyje, vis tiek reikės programos slaptažodžio.
+password	Keisti slaptažodį
+password_body	Įveskite dabartinį programos slaptažodį, tada du kartus naująjį. Senesnės atsarginės kopijos vis dar naudoja seną slaptažodį, todėl po to eksportuokite naują atsarginę kopiją.
+about	Apie Ghal Bol
+about_body	Visapusiškai užšifruota pokalbių programa. Kiekvienas įrenginys saugo savo pokalbių istoriją.
+no_status	Būsena nenustatyta
+save_backup	Išsaugokite atsarginę kopiją
+save_backup_body	Prieš naudodamiesi pokalbiais išsaugokite užšifruotą atsarginę kopiją. Be jos ir programos slaptažodžio šios tapatybės atkurti neįmanoma.
+back	Atgal
+join_go	Prisijungti
+add_go	Pridėti kontaktą
+add_short	Pridėti
+toggle	Perjungti blokavimą
+refresh	Atnaujinti
+show_key	Rodyti raktą
+save	Išsaugoti atsarginę kopiją
+change	Keisti slaptažodį
+save_status	Išsaugoti būseną
+speaker	Garsiakalbis
+speaker_off	Garsiakalbis išjungtas
+must_save	Prieš tęsdami išsaugokite atsarginę kopiją.
+enter_password	Pirmiausia įveskite šios atsarginės kopijos programos slaptažodį.
+choose_file	Pasirinkite raktų saugyklos atsarginės kopijos failą.
+press_back_again_exit	Paspauskite Atgal dar kartą, kad išeitumėte
+added	Kontaktas pridėtas
+saved_prefix	Išsaugota
+create_identity	Sukurti tapatybę
+import_identity	Importuoti tapatybę
+hint_unlock	Įveskite slaptažodį, kad atrakintumėte šį įrenginį.
+hint_unlock_long	Įveskite slaptažodį, kad atrakintumėte šį įrenginį. Programos slaptažodis užšifruoja jūsų tapatybę šiame įrenginyje ir niekada nesiunčiamas į serverį.
+hint_create	Pasirinkite slaptažodį ir algoritmą. Programos slaptažodis užšifruoja jūsų tapatybę šiame įrenginyje ir niekada nesiunčiamas į serverį.
+hint_import_key	Įklijuokite privatųjį raktą ir pasirinkite jo algoritmą (secp256k1, ed25519 arba ecdsa-p256).
+import_existing_key	Importuoti esamą raktą
+create_new_identity	Sukurti naują tapatybę
+password_hint	Slaptažodis
+private_key_hex	Privatusis raktas (šešioliktainis)
+show	Rodyti
+hide	Slėpti
+unlock_with_biometrics	Atrakinti biometrija
+delete_identity	Ištrinti tapatybę iš šio įrenginio
+import_keystore_backup	Importuoti raktų saugyklos atsarginę kopiją
+import_backup_body	Įklijuokite visą raktų saugyklos JSON (failą, išsaugotą kaip ghalbol-keystore.json). Naudokite tą patį programos slaptažodį, kurį įvedate atrakinimo ekrane.
+import	Importuoti
+choose_keystore_backup	Pasirinkite raktų saugyklos atsarginę kopiją
+still_unlocking	Vis dar atrakinama…
+unlocking	Atrakinama…
+waiting_for_biometrics	Laukiama biometrijos…
+locked_hint	Įveskite slaptažodį, kad būtų rodomi pokalbiai. Ryšys su tinklu išlieka.
+save_backup_first_body	Ši tapatybė yra tik šiame įrenginyje, kol neeksportuosite užšifruotos atsarginės kopijos. Išsaugokite ją ir laikykite failą kartu su programos slaptažodžiu.
+search_contacts	Ieškoti kontaktų…
+no_chats_yet	Pokalbių dar nėra
+no_chats_body	Nuskaitykite QR arba įklijuokite pakvietimą, kad pradėtumėte 1:1 pokalbį.
+no_matches	Atitikmenų nėra
+try_different_search	Pabandykite kitą paiešką.
+select_a_chat	Pasirinkite pokalbį
+tap_to_open_chat	Palieskite, kad atidarytumėte pokalbį
+you_key	Jūs  {key}
+you	Jūs
+contact	Kontaktas
+unknown	Nežinomas
+message	Žinutė
+no_messages_yet	Žinučių dar nėra
+scan	Nuskaityti
+trust_unknown_text	Šio žmogaus dar nepridėjote.
+download	Atsisiųsti
+open	Atidaryti
+save_short	Išsaugoti
+file	Failas
+downloaded	Atsisiųsta
+downloading	Atsisiunčiama…
+tap_download	Palieskite Atsisiųsti
+playing	Leidžiama
+voice_note_secs	Balso žinutė  {secs} s
+voice_note_progress	Balso žinutė  {elapsed} / {total}
+release_to_send	{time} · atleiskite, kad išsiųstumėte
+unmute	Įjungti garsą
+send_a_file	Siųsti failą
+joining	Jungiamasi…
+contacts_pane_body	Žmonės, su kuriais kalbatės. Pridėkite pagal viešąjį raktą, pervadinkite arba pašalinkite. Blokavimas galioja tik šiame įrenginyje.
+nav_contacts	Kontaktai — pridėti, pervadinti arba pašalinti pagal viešąjį raktą
+nav_blocked	Užblokuoti kontaktai — žmonės, kuriuos užblokavote šiame įrenginyje
+contacts_help_no_chat	Pirmiausia atidarykite pokalbį, kad pervadintumėte ar pašalintumėte tą kontaktą. Įrašykite naują vardą lauke Rodomas vardas ir paspauskite Išsaugoti, kad pervadintumėte; palikite vardą tuščią ir paspauskite Išsaugoti, kad pašalintumėte.
+contacts_help_open_chat	Atidarytas pokalbis: {key}\nĮrašykite naują vardą lauke Rodomas vardas → Išsaugoti pervadina.\nIšvalykite vardą ir paspauskite Išsaugoti, kad pašalintumėte.
+invite_pane_body	Bendrinkite savo pakvietimą, kad svečias galėtų išsaugoti jūsų viešąjį raktą ir paskambinti. Jums jo rakto iš anksto nereikia.
+show_qr_invitation	Rodyti QR pakvietimą
+copy_invitation_link	Kopijuoti pakvietimo nuorodą
+copy_public_key	Kopijuoti viešąjį raktą
+join_someone	Prisijungti prie kito
+nav_paste_invite	Įklijuoti pakvietimo nuorodą arba ghalbol:// URI
+nav_scan_invite	Nuskaityti pakvietimo QR kamera
+nav_qr_picture	Prisijungti iš QR paveikslėlio — PNG arba JPEG
+your_qr_invitation	Jūsų QR pakvietimas
+invite_qr_body	QR kode yra jūsų https://ghalbol.com pakvietimas (viešasis raktas ir rodomas vardas). Kitas žmogus paliečia Prisijungti ir nuskaito šį kodą arba įklijuoja nuorodą.
+copy_link	Kopijuoti nuorodą
+invitation_link	Pakvietimo nuoroda
+scan_body	Nukreipkite kamerą į Ghal Bol pakvietimo QR kodą (https://ghalbol.com/connect/… arba ghalbol://). Peržiūra rodoma žemiau; nuskaitymas tęsiasi, kol pakvietimas perskaitomas arba grįžtate Atgal.
+scan_again	Nuskaityti dar kartą
+choose_qr_picture	Pasirinkite QR paveikslėlį
+pictures	Paveikslėliai
+your_identity	Jūsų tapatybė
+identity_blurb	QR ir pakvietimo nuorodose yra jūsų tapatybės viešasis raktas — ne IP adresai. Kai kas nors jus prideda, programa randa jus per koordinavimo serverį, tą patį Wi‑Fi arba kai jūs prisijungiate prie to žmogaus.
+identity_detail	Vardų sritis: {namespace}\nTapatybė (bendrinkite šią):\n{key}
+display_name_title	Rodomas vardas pakvietimuose
+display_name_help	Neprivalomas vardas, kurį svečiai mato nuskaitę jūsų QR. Išsaugomas šiame įrenginyje.
+your_name_optional	Jūsų vardas (neprivaloma)
+save_display_name	Išsaugoti rodomą vardą
+backup_title	Atsarginė kopija ir privatusis raktas
+nav_show_key	Rodyti privatųjį raktą
+nav_export_backup	Eksportuoti atsarginę kopiją
+nav_change_password	Keisti slaptažodį
+enable_biometric_unlock	Įjungti biometrinį atrakinimą
+disable_biometric_unlock	Išjungti biometrinį atrakinimą
+secret_help	Norint peržiūrėti slaptą raktą, reikia programos slaptažodžio. Atsargines kopijas laikykite kartu su slaptažodžiu.
+nav_language	Kalba — šios programos rodymo kalba
+nav_delivery	Pristatymo saugykla
+nav_log	Programos žurnalas — seanso diagnostika
+nav_about	Pasiekiamumas ir Apie
+language_body	Pasirinkite šios programos kalbą. Kalbų pavadinimams originalo rašmenimis reikia kartu pateiktų šriftų.
+current_password	Dabartinis slaptažodis
+new_password	Naujas slaptažodis
+confirm_new_password	Patvirtinkite naują slaptažodį
+paste_keystore_backup	Įklijuoti raktų saugyklos JSON atsarginę kopiją
+public_key	Viešasis raktas
+display_name	Rodomas vardas
+custom_status	Pasirinktinė būsena
+status_available	Pasiekiamas
+status_busy	Užimtas
+status_away	Nėra vietoje
+status_in_call	Skambučio metu
+clear	Išvalyti
+biometric_unlock	Biometrinis atrakinimas
+biometric_body	Įveskite programos slaptažodį, tada patvirtinkite piršto atspaudu arba veidu. Jūsų slaptažodis lieka užšifruotas Android Keystore; atrakinti slaptažodžiu galite bet kada.
+enable	Įjungti
+loading_delivery_mailbox	Įkeliama pristatymo pašto dėžutė…
+extending_ttl	Pratęsiamas TTL…
+changing_password	Keičiamas slaptažodis…
+notify_new_message	Nauja žinutė
+notify_voice_message	Balso žinutė
+notify_file	Failas
+notify_open_app	Atidaryti Ghal Bol
+notify_incoming_call	Gaunamas skambutis
+notify_calling	{name} skambina
+notify_calling_tap_desktop	{name} skambina — palieskite, kad atsilieptumėte Ghal Bol programoje
+notify_unlock_to_receive	Įveskite slaptažodį, kad gautumėte žinutes
+notify_boot_title	Ghal Bol išjungta — negalite gauti žinučių ar skambučių
+notify_boot_body	Telefonas buvo paleistas iš naujo, todėl Ghal Bol sustojo. Palieskite čia, kad atidarytumėte ir atrakintumėte programą. Kol to nepadarysite, naujos žinutės ir skambučiai jūsų nepasieks.
+notify_update_title	Ghal Bol atnaujinta — atidarykite, kad toliau gautumėte žinutes
+notify_update_body	Atnaujinimas uždarė Ghal Bol. Palieskite čia, kad atidarytumėte ir atrakintumėte programą. Kol to nepadarysite, naujos žinutės ir skambučiai jūsų nepasieks.
+biometric_prompt_title	Atrakinti Ghal Bol
+biometric_prompt_subtitle	Patvirtinkite biometrija
+biometric_use_password	Naudoti slaptažodį
+fmt_error_detail	{reason} ({detail})
+err_camera	Nepavyko naudoti kameros.
+err_video	Nepavyko išsiųsti ar parodyti vaizdo.
+err_sound	Nepavyko įrašyti ar paleisti garso.
+err_voice_note	Nepavyko įrašyti, išsiųsti ar paleisti balso žinutės.
+err_call	Nepavyko sujungti ar tęsti skambučio.
+err_file	Nepavyko išsiųsti, gauti ar išsaugoti failo.
+err_picture	Nepavyko nuskaityti paveikslėlio.
+err_invite	Nepavyko perskaityti šio pakvietimo.
+err_identity	Nepavyko atidaryti ar išsaugoti jūsų tapatybės.
+err_security	Saugumo patikra nepavyko.
+err_network	Nepavyko pasiekti Ghal Bol tinklo.
+err_message	Nepavyko apdoroti žinutės.
+err_storage	Nepavyko nuskaityti ar įrašyti duomenų šiame įrenginyje.
+err_other	Kažkas nepavyko.
+msg_algorithm_line	Algoritmas: {name}
+msg_app_password_required	Būtinas programos slaptažodis.
+msg_app_password_too_long	Programos slaptažodis per ilgas.
+msg_app_namespace_required	Būtina programos vardų sritis.
+msg_invalid_app_namespace	Netinkama programos vardų sritis.
+msg_too_many_unlock_attempts	Per daug bandymų atrakinti. Netrukus bandykite dar kartą.
+msg_wrong_password	Neteisingas slaptažodis arba išsaugoti duomenys sugadinti.
+msg_biometric_not_available	Biometrinis atrakinimas negalimas.
+msg_biometric_enabled	Biometrinis atrakinimas įjungtas. Galite atrakinti tapatybės ekrane.
+msg_identity_deleted	Tapatybė ištrinta iš šio įrenginio
+msg_backup_imported	Atsarginė kopija importuota
+msg_backup_saved_path	Išsaugota: {path}. Saugokite šį failą ir programos slaptažodį. Senesnės atsarginės kopijos vis dar naudoja slaptažodį, su kuriuo buvo eksportuotos.
+msg_backup_saved_downloads	Išsaugota aplanke Atsisiuntimai kaip ghalbol-keystore.json (taip pat programos failuose). Saugokite šį failą ir programos slaptažodį. Senesnės atsarginės kopijos vis dar naudoja slaptažodį, su kuriuo buvo eksportuotos.
+msg_backup_file_too_large	Atsarginės kopijos failas didesnis nei {mb} MB
+msg_backup_paste_too_large	Įklijuota atsarginė kopija didesnė nei {mb} MB
+msg_paste_keystore_backup	Įklijuokite raktų saugyklos JSON atsarginę kopiją.
+msg_not_a_backup_json	Tai neatrodo kaip Ghal Bol raktų saugyklos JSON atsarginė kopija.
+msg_not_a_backup_file	Šis failas nėra raktų saugyklos JSON atsarginė kopija.
+msg_reveal_key_warning	Bet kas, turintis šį raktą ir jūsų slaptažodį, gali valdyti šią tapatybę.
+msg_password_changed	Slaptažodis pakeistas. Eksportuokite naują atsarginę kopiją. Senesnės atsarginės kopijos vis dar naudoja seną slaptažodį.
+msg_enter_current_and_new	Įveskite dabartinį ir naują slaptažodį.
+msg_passwords_do_not_match	Naujas slaptažodis ir patvirtinimas nesutampa.
+msg_choose_different_password	Pasirinkite kitą slaptažodį.
+msg_still_changing_password	Slaptažodis vis dar keičiamas…
+msg_unlock_to_send	Atrakinkite, kad galėtumėte siųsti žinutes.
+msg_unlock_app_to_send	Atrakinkite programą, kad galėtumėte siųsti žinutes.
+msg_select_chat_first	Pirmiausia pasirinkite pokalbį
+msg_message_too_long	Žinutė per ilga (daugiausia {kb} KB).
+msg_could_not_load_chat	Nepavyko įkelti pokalbio: {error}
+msg_network_error	Tinklas: {error}
+msg_paste_invitation	Įklijuokite pakvietimo nuorodą.
+msg_join_in_progress	Prisijungimas jau vyksta.
+msg_could_not_start_join	Nepavyko pradėti prisijungimo.
+msg_joined	Prisijungta: {key}
+msg_contact_added	Kontaktas pridėtas
+msg_added	Pridėta
+msg_removed	Pašalinta
+msg_renamed	Pervadinta
+msg_blocked	Užblokuota
+msg_unblocked	Atblokuota
+msg_open_chat_first	Pirmiausia atidarykite pokalbį, tada pervadinkite arba pašalinkite tą kontaktą.
+msg_invitation_link_empty	Pakvietimo nuoroda tuščia.
+msg_invitation_copied	Pakvietimas nukopijuotas
+msg_invitation_copied_join	Pakvietimas nukopijuotas. Įklijuokite jį kitame įrenginyje skiltyje Prisijungti.
+msg_public_key_copied	Viešasis raktas nukopijuotas
+msg_point_camera	Nukreipkite kamerą į pakvietimo QR kodą…
+msg_scan_stopped	Nuskaitymas sustabdytas
+msg_no_picture_chosen	Paveikslėlis nepasirinktas
+msg_no_picture_was_chosen	Nepasirinktas joks paveikslėlis.
+msg_no_file_chosen	Nepasirinktas joks failas.
+msg_no_qr_in_picture	Paveikslėlyje nėra QR kodo
+msg_qr_scan_not_available	QR nuskaitymas kamera šiame įrenginyje negalimas
+msg_qr_picture_not_available	QR paveikslėlių nuskaitymas šiame įrenginyje negalimas
+msg_picture_too_large	Paveikslėlis per didelis, kad būtų nuskaitytas.
+msg_picture_resolution_too_high	Paveikslėlio raiška per didelė, kad būtų nuskaitytas.
+msg_empty_picture	Paveikslėlis tuščias.
+msg_file_path_not_allowed	Šis failo kelias neleidžiamas.
+msg_chosen_file_too_large	Pasirinktas failas didesnis nei {mb} MB
+msg_file_queued	Failas eilėje
+msg_downloading	Atsisiunčiama
+msg_resent	Išsiųsta iš naujo
+msg_opened	Atidaryta
+msg_playing	Leidžiama
+msg_stopped	Sustabdyta
+msg_saved_to	Išsaugota: {path}
+msg_saved_to_downloads_as	Išsaugota aplanke Atsisiuntimai kaip {name}
+msg_could_not_save_attachment	Nepavyko išsaugoti priedo: {error}
+msg_attachment_missing	Trūksta priedo failo
+msg_attachment_too_large_to_save	Priedo failas per didelis, kad būtų išsaugotas
+msg_attachment_too_large	Priedo failas per didelis.
+msg_attachment_empty	Priedas tuščias.
+msg_attachment_offer_expired	Priedas nebepasiekiamas.
+msg_attachment_offer_not_found	Priedas nerastas.
+msg_attachment_fetch_in_progress	Priedas jau atsisiunčiamas.
+msg_file_not_on_device	Šio failo šiame įrenginyje dar nėra.
+msg_no_failed_to_resend	Nėra nepavykusių žinučių, kurias reikėtų siųsti iš naujo.
+msg_recording_too_short	Įrašas per trumpas
+msg_recording_discarded	Įrašas atmestas
+msg_recording_empty	Įrašas tuščias.
+msg_voice_note_sent	Balso žinutė išsiųsta
+msg_microphone_on	Mikrofonas įjungtas
+msg_microphone_off	Mikrofonas išjungtas
+msg_microphone_unavailable	Mikrofonas nepasiekiamas
+msg_no_microphone	Mikrofonas nerastas.
+msg_no_speaker	Garsiakalbis nerastas.
+msg_no_output_device	Numatytasis garso išvesties įrenginys nerastas.
+msg_no_camera	Kamera nerasta.
+msg_camera_still_stopping	Kamera dar stabdoma — bandykite dar kartą
+msg_camera_flip_android_only	Kamerą apversti galima tik Android įrenginyje vaizdo skambučio metu
+msg_no_video_camera_to_flip	Nėra aktyvios vaizdo kameros, kurią būtų galima apversti
+msg_no_active_call	Nėra aktyvaus skambučio
+msg_no_active_call_lower	Nėra aktyvaus skambučio.
+msg_no_incoming_call	Nėra gaunamo skambučio
+msg_no_call_to_accept	Nėra skambučio, į kurį būtų galima atsiliepti.
+msg_no_outgoing_call	Nėra siunčiamo skambučio.
+msg_call_already_active	Skambutis su šiuo kontaktu jau vyksta.
+msg_too_many_calls	Per daug aktyvių skambučių.
+msg_peer_busy	Kitas žmogus užimtas.
+msg_no_connect_session	Ryšio su kitu žmogumi dar nėra.
+msg_no_connect_session_wait	Ryšio su kitu žmogumi dar nėra — palaukite, kol bus prisijungta.
+msg_message_empty	Žinutė tuščia.
+msg_message_body_empty	Žinutės turinys tuščias.
+msg_public_key_invalid	Viešasis raktas netinkamas.
+msg_invalid_peer	Kito žmogaus identifikatorius netinkamas.
+msg_invalid_recipient	Gavėjas netinkamas.
+msg_peer_is_self	Negalite pridėti savo tapatybės kaip kontakto.
+msg_not_an_invite	Tai nėra Ghal Bol pakvietimas.
+msg_invite_too_long	Pakvietimo nuoroda per ilga.
+msg_not_unlocked	Programa neatrakinta.
+msg_identity_not_unlocked	Tapatybė neatrakinta.
+msg_delivery_stopped	Žinučių pristatymas sustabdytas.
+msg_p2p_not_running	Tiesioginis ryšys neveikia.
+msg_not_available	Negalima.
+msg_status_cleared	Būsena išvalyta
+msg_status_saved	Būsena išsaugota: {status}
+msg_display_name_cleared	Rodomas vardas išvalytas
+msg_display_name_saved	Rodomas vardas išsaugotas — jis bus naujuose pakvietimuose
+msg_ttl_extended	TTL pratęstas
+msg_no_log_lines	Žurnalo įrašų dar nėra.
+msg_delivery_mailbox	Pristatymo pašto dėžutė
+msg_delivery_connected	Prisijungta: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kvota: {used} / {total} ({percent} %)
+msg_delivery_stored	Saugomos žinutės: {count}
+msg_alternate_path	Ghal Bol pasiekiamas alternatyviu keliu.
+msg_no_network	Nėra tinklo — žinutės lieka eilėje, kol įrenginys prisijungs prie interneto.
+msg_network_blocked_locally	Panašu, kad šis tinklas užblokuotas vietoje (Wi‑Fi prisijungimas arba DNS). Žinutės lieka eilėje.
+msg_hosts_blocked	Panašu, kad Ghal Bol serveriai šiame tinkle užblokuoti. Jei Tor pasiekiamas, bandomas alternatyvus kelias.
+msg_delivery_offline	Pristatymas neprisijungęs — žinutė eilėje; gavėjas ją gaus, kai pašto dėžutė bus pasiekiama.
+msg_delivery_offline_error	Pristatymas neprisijungęs — žinutė eilėje. {error}
+msg_queued_until_online	Eilėje, kol atsiras ryšys
+msg_banner_incoming	Gaunamas skambutis · {name}
+msg_banner_calling	Skambinama: {name}…
+msg_banner_connecting	Jungiamasi · {name}
+msg_banner_voice	Balso skambutis · {name} · Visapusiškai užšifruota
+msg_banner_video	Vaizdo skambutis · {name} · Visapusiškai užšifruota
+msg_calling	Skambinama…
+msg_preview_voice	Balso žinutė {time}
+msg_preview_available	Pasiekiamas
+msg_preview_busy	Užimtas
+msg_preview_away	Nėra vietoje
+msg_preview_in_call	Skambučio metu
+msg_call_voice	Balso skambutis
+msg_call_video	Vaizdo skambutis
+msg_call_missed_voice	Praleistas balso skambutis
+msg_call_missed_video	Praleistas vaizdo skambutis
+msg_call_cancelled	{kind} · atšauktas
+msg_call_duration	{kind} · {time}

@@ -1,0 +1,385 @@
+# Greek — Ελληνικά (el). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Ξεκλείδωμα
+new_chat	Νέα συνομιλία
+my_invitation	Η πρόσκλησή μου
+join	Σύνδεση
+contacts	Επαφές
+blocked_short	Αποκλεισμένοι
+delivery_short	Παράδοση
+app_log	Αρχείο καταγραφής
+private_key	Ιδιωτικό κλειδί
+backup_short	Αντίγραφο
+password_short	Κωδικός
+about_short	Σχετικά
+language	Γλώσσα
+lock	Κλείδωμα
+log_out	Αποσύνδεση
+older_messages	Παλαιότερα μηνύματα
+voice_call	Φωνητική κλήση
+video_call	Βιντεοκλήση
+accept	Αποδοχή
+mute	Σίγαση
+end_call	Τέλος κλήσης
+block	Αποκλεισμός
+voice_note	Φωνητικό μήνυμα
+choose_file_short	Επιλογή αρχείου
+send	Αποστολή
+scan_qr	Σάρωση QR
+qr_picture	Εικόνα QR
+chats	Συνομιλίες
+invite	Πρόσκληση
+settings	Ρυθμίσεις
+
+# ——— Sheets ———
+remove	Αφαίρεση
+share	Κοινοποίηση πρόσκλησης
+paste	Επικόλληση συνδέσμου πρόσκλησης
+paste_body	Επικολλήστε έναν σύνδεσμο ghalbol:// ή https://ghalbol.com/connect/.
+add	Προσθήκη επαφής με δημόσιο κλειδί
+add_body	Ο επισκέπτης αποθηκεύει το δημόσιο κλειδί του οικοδεσπότη. Ο οικοδεσπότης δεν χρειάζεται πρώτα το δικό σας.
+none	Δεν υπάρχουν επαφές ακόμη
+blocked	Αποκλεισμένες επαφές
+blocked_empty	Δεν υπάρχουν αποκλεισμένες επαφές. Επικολλήστε ένα δημόσιο κλειδί παρακάτω για να αποκλείσετε κάποιον από τη λίστα σας.
+blocked_help	Επικολλήστε ένα δημόσιο κλειδί παρακάτω και πατήστε «Εναλλαγή αποκλεισμού» για άρση του αποκλεισμού.
+tap_to_resend	Πατήστε για επανάληψη αποστολής
+decline	Απόρριψη
+flip_camera	Αλλαγή κάμερας
+camera_on	Κάμερα ανοιχτή
+camera_off	Κάμερα κλειστή
+delivery	Χώρος παράδοσης
+log	Αρχείο καταγραφής
+key	Ιδιωτικό κλειδί
+key_body	Εισαγάγετε τον κωδικό της εφαρμογής παρακάτω και μετά εμφανίστε το κλειδί. Κάντε το μόνο σε ιδιωτικό χώρο.
+backup	Εξαγωγή αντιγράφου ασφαλείας
+backup_body	Αποθηκεύει την κρυπτογραφημένη αποθήκη κλειδιών. Θα χρειαστείτε τον κωδικό της εφαρμογής για να την ξεκλειδώσετε σε άλλη συσκευή.
+password	Αλλαγή κωδικού
+password_body	Πληκτρολογήστε τον τρέχοντα κωδικό της εφαρμογής και μετά τον νέο δύο φορές. Τα παλαιότερα αντίγραφα ασφαλείας κρατούν τον παλιό κωδικό, οπότε εξαγάγετε νέο αντίγραφο μετά.
+about	Σχετικά με το Ghal Bol
+about_body	Εφαρμογή μηνυμάτων με κρυπτογράφηση από άκρο σε άκρο. Κάθε συσκευή κρατά το δικό της ιστορικό συνομιλιών.
+no_status	Δεν έχει οριστεί κατάσταση
+save_backup	Αποθηκεύστε το αντίγραφο ασφαλείας
+save_backup_body	Αποθηκεύστε το κρυπτογραφημένο αντίγραφο ασφαλείας πριν από τη συνομιλία. Αυτή η ταυτότητα δεν ανακτάται χωρίς αυτό και τον κωδικό της εφαρμογής.
+back	Πίσω
+join_go	Σύνδεση
+add_go	Προσθήκη επαφής
+add_short	Προσθήκη
+toggle	Εναλλαγή αποκλεισμού
+refresh	Ανανέωση
+show_key	Εμφάνιση κλειδιού
+save	Αποθήκευση αντιγράφου
+change	Αλλαγή κωδικού
+save_status	Αποθήκευση κατάστασης
+speaker	Ηχείο
+speaker_off	Ηχείο κλειστό
+must_save	Αποθηκεύστε το αντίγραφο ασφαλείας πριν συνεχίσετε.
+enter_password	Εισαγάγετε πρώτα τον κωδικό της εφαρμογής για αυτό το αντίγραφο.
+choose_file	Επιλέξτε ένα αρχείο αντιγράφου της αποθήκης κλειδιών.
+press_back_again_exit	Πατήστε ξανά «Πίσω» για έξοδο
+added	Η επαφή προστέθηκε
+saved_prefix	Αποθηκεύτηκε
+
+# ——— Identity screen ———
+create_identity	Δημιουργία ταυτότητας
+import_identity	Εισαγωγή ταυτότητας
+hint_unlock	Εισαγάγετε τον κωδικό σας για να ξεκλειδώσετε αυτή τη συσκευή.
+hint_unlock_long	Εισαγάγετε τον κωδικό σας για να ξεκλειδώσετε αυτή τη συσκευή. Ο κωδικός της εφαρμογής κρυπτογραφεί την ταυτότητά σας σε αυτή τη συσκευή και δεν στέλνεται ποτέ σε διακομιστή.
+hint_create	Επιλέξτε κωδικό και αλγόριθμο. Ο κωδικός της εφαρμογής κρυπτογραφεί την ταυτότητά σας σε αυτή τη συσκευή και δεν στέλνεται ποτέ σε διακομιστή.
+hint_import_key	Επικολλήστε ένα ιδιωτικό κλειδί και επιλέξτε τον αλγόριθμό του (secp256k1, ed25519 ή ecdsa-p256).
+import_existing_key	Εισαγωγή υπάρχοντος κλειδιού
+create_new_identity	Δημιουργία νέας ταυτότητας
+password_hint	Κωδικός
+private_key_hex	Ιδιωτικό κλειδί (δεκαεξαδικό)
+show	Εμφάνιση
+hide	Απόκρυψη
+unlock_with_biometrics	Ξεκλείδωμα με βιομετρικά
+delete_identity	Διαγραφή ταυτότητας από αυτή τη συσκευή
+import_keystore_backup	Εισαγωγή αντιγράφου αποθήκης κλειδιών
+import_backup_body	Επικολλήστε ολόκληρο το JSON της αποθήκης κλειδιών (το αρχείο ghalbol-keystore.json). Χρησιμοποιήστε τον ίδιο κωδικό που εισάγετε στην οθόνη ξεκλειδώματος.
+import	Εισαγωγή
+choose_keystore_backup	Επιλέξτε το αντίγραφο της αποθήκης κλειδιών
+still_unlocking	Γίνεται ακόμη ξεκλείδωμα…
+unlocking	Ξεκλείδωμα…
+waiting_for_biometrics	Αναμονή για βιομετρικά…
+locked_hint	Εισαγάγετε τον κωδικό σας για να δείτε τις συνομιλίες. Το δίκτυο παραμένει συνδεδεμένο.
+save_backup_first_body	Αυτή η ταυτότητα υπάρχει μόνο σε αυτή τη συσκευή μέχρι να εξαγάγετε κρυπτογραφημένο αντίγραφο ασφαλείας. Αποθηκεύστε το και κρατήστε μαζί το αρχείο και τον κωδικό της εφαρμογής.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Αναζήτηση επαφών…
+no_chats_yet	Δεν υπάρχουν συνομιλίες ακόμη
+no_chats_body	Σαρώστε ένα QR ή επικολλήστε μια πρόσκληση για να ξεκινήσετε συνομιλία 1:1.
+no_matches	Κανένα αποτέλεσμα
+try_different_search	Δοκιμάστε άλλη αναζήτηση.
+select_a_chat	Επιλέξτε συνομιλία
+tap_to_open_chat	Πατήστε για άνοιγμα συνομιλίας
+you_key	Εσείς  {key}
+you	Εσείς
+contact	Επαφή
+unknown	Άγνωστος
+message	Μήνυμα
+no_messages_yet	Δεν υπάρχουν μηνύματα ακόμη
+scan	Σάρωση
+trust_unknown_text	Δεν έχετε προσθέσει ακόμη αυτό το άτομο.
+download	Λήψη
+open	Άνοιγμα
+save_short	Αποθήκευση
+file	Αρχείο
+downloaded	Έγινε λήψη
+downloading	Λήψη…
+tap_download	Πατήστε Λήψη
+playing	Αναπαραγωγή
+voice_note_secs	Φωνητικό μήνυμα  {secs} δ
+voice_note_progress	Φωνητικό μήνυμα  {elapsed} / {total}
+release_to_send	{time} · αφήστε για αποστολή
+unmute	Κατάργηση σίγασης
+send_a_file	Αποστολή αρχείου
+joining	Σύνδεση…
+contacts_pane_body	Άτομα με τα οποία συνομιλείτε. Προσθήκη με δημόσιο κλειδί, μετονομασία ή αφαίρεση. Ο αποκλεισμός ισχύει μόνο σε αυτή τη συσκευή.
+nav_contacts	Επαφές — προσθήκη, μετονομασία ή αφαίρεση με δημόσιο κλειδί
+nav_blocked	Αποκλεισμένες επαφές — άτομα που αποκλείσατε σε αυτή τη συσκευή
+contacts_help_no_chat	Ανοίξτε πρώτα μια συνομιλία για να μετονομάσετε ή να αφαιρέσετε την επαφή. Γράψτε νέο όνομα στο «Εμφανιζόμενο όνομα» και πατήστε Αποθήκευση για μετονομασία· αφήστε το κενό και πατήστε Αποθήκευση για αφαίρεση.
+contacts_help_open_chat	Ανοιχτή συνομιλία: {key}\nΓράψτε νέο όνομα στο «Εμφανιζόμενο όνομα» → Αποθήκευση για μετονομασία.\nΣβήστε το όνομα και πατήστε Αποθήκευση για αφαίρεση.
+
+# ——— Invite ———
+invite_pane_body	Κοινοποιήστε την πρόσκλησή σας ώστε ένας επισκέπτης να αποθηκεύσει το δημόσιο κλειδί σας και να σας καλέσει. Δεν χρειάζεστε πρώτα το δικό του.
+show_qr_invitation	Εμφάνιση πρόσκλησης QR
+copy_invitation_link	Αντιγραφή συνδέσμου πρόσκλησης
+copy_public_key	Αντιγραφή δημόσιου κλειδιού
+join_someone	Σύνδεση με κάποιον
+nav_paste_invite	Επικόλληση συνδέσμου πρόσκλησης ή URI ghalbol://
+nav_scan_invite	Σάρωση QR πρόσκλησης με την κάμερα
+nav_qr_picture	Σύνδεση από εικόνα QR — PNG ή JPEG
+your_qr_invitation	Η πρόσκλησή σας QR
+invite_qr_body	Το QR περιέχει την πρόσκλησή σας https://ghalbol.com (δημόσιο κλειδί και εμφανιζόμενο όνομα). Το άλλο άτομο πατά Σύνδεση και σαρώνει αυτόν τον κωδικό ή επικολλά τον σύνδεσμο.
+copy_link	Αντιγραφή συνδέσμου
+invitation_link	Σύνδεσμος πρόσκλησης
+scan_body	Στρέψτε την κάμερα σε ένα QR πρόσκλησης του Ghal Bol (https://ghalbol.com/connect/… ή ghalbol://). Η προεπισκόπηση φαίνεται παρακάτω· η σάρωση συνεχίζεται μέχρι να διαβαστεί μια πρόσκληση ή να πατήσετε Πίσω.
+scan_again	Νέα σάρωση
+choose_qr_picture	Επιλέξτε εικόνα QR
+pictures	Εικόνες
+
+# ——— Settings ———
+your_identity	Η ταυτότητά σας
+identity_blurb	Το QR και οι σύνδεσμοι πρόσκλησης περιέχουν το δημόσιο κλειδί της ταυτότητάς σας — όχι διευθύνσεις IP. Αφού σας προσθέσει κάποιος, η εφαρμογή σας βρίσκει μέσω του διακομιστή συντονισμού, του ίδιου Wi‑Fi ή όταν συνδεθείτε εσείς μαζί του.
+identity_detail	Χώρος ονομάτων: {namespace}\nΤαυτότητα (κοινοποιήστε αυτό):\n{key}
+display_name_title	Εμφανιζόμενο όνομα στις προσκλήσεις
+display_name_help	Προαιρετικό όνομα που βλέπουν οι επισκέπτες όταν σαρώνουν το QR σας. Αποθηκεύεται σε αυτή τη συσκευή.
+your_name_optional	Το όνομά σας (προαιρετικό)
+save_display_name	Αποθήκευση ονόματος
+backup_title	Αντίγραφο ασφαλείας και ιδιωτικό κλειδί
+nav_show_key	Εμφάνιση ιδιωτικού κλειδιού
+nav_export_backup	Εξαγωγή αντιγράφου ασφαλείας
+nav_change_password	Αλλαγή κωδικού
+enable_biometric_unlock	Ενεργοποίηση βιομετρικού ξεκλειδώματος
+disable_biometric_unlock	Απενεργοποίηση βιομετρικού ξεκλειδώματος
+secret_help	Χρειάζεται ο κωδικός της εφαρμογής για να δείτε το μυστικό. Κρατάτε τα αντίγραφα ασφαλείας μαζί με τον κωδικό σας.
+nav_language	Γλώσσα — γλώσσα εμφάνισης της εφαρμογής
+nav_delivery	Χώρος παράδοσης
+nav_log	Αρχείο καταγραφής — διαγνωστικά συνεδρίας
+nav_about	Διαθεσιμότητα και Σχετικά
+language_body	Επιλέξτε τη γλώσσα της εφαρμογής. Τα εγγενή ονόματα χρειάζονται τις ενσωματωμένες γραμματοσειρές.
+current_password	Τρέχων κωδικός
+new_password	Νέος κωδικός
+confirm_new_password	Επιβεβαίωση νέου κωδικού
+paste_keystore_backup	Επικόλληση αντιγράφου JSON της αποθήκης κλειδιών
+public_key	Δημόσιο κλειδί
+display_name	Εμφανιζόμενο όνομα
+custom_status	Προσαρμοσμένη κατάσταση
+status_available	Διαθέσιμος
+status_busy	Απασχολημένος
+status_away	Εκτός
+status_in_call	Σε κλήση
+clear	Απαλοιφή
+biometric_unlock	Βιομετρικό ξεκλείδωμα
+biometric_body	Εισαγάγετε τον κωδικό της εφαρμογής και επιβεβαιώστε με δακτυλικό αποτύπωμα ή πρόσωπο. Ο κωδικός σας μένει κρυπτογραφημένος στο Android Keystore· μπορείτε πάντα να ξεκλειδώνετε και με τον κωδικό.
+enable	Ενεργοποίηση
+loading_delivery_mailbox	Φόρτωση θυρίδας παράδοσης…
+extending_ttl	Επέκταση TTL…
+changing_password	Αλλαγή κωδικού…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Νέο μήνυμα
+notify_voice_message	Φωνητικό μήνυμα
+notify_file	Αρχείο
+notify_open_app	Άνοιγμα Ghal Bol
+notify_incoming_call	Εισερχόμενη κλήση
+notify_calling	Ο/Η {name} σας καλεί
+notify_calling_tap_desktop	Ο/Η {name} σας καλεί — πατήστε για απάντηση στο Ghal Bol
+notify_unlock_to_receive	Εισαγάγετε τον κωδικό σας για να λαμβάνετε μηνύματα
+notify_boot_title	Το Ghal Bol είναι κλειστό — δεν λαμβάνετε μηνύματα ή κλήσεις
+notify_boot_body	Το τηλέφωνό σας επανεκκινήθηκε και το Ghal Bol σταμάτησε. Πατήστε εδώ για να το ανοίξετε και να το ξεκλειδώσετε. Μέχρι τότε, νέα μηνύματα και κλήσεις δεν θα σας φτάνουν.
+notify_update_title	Το Ghal Bol ενημερώθηκε — ανοίξτε το για να λαμβάνετε μηνύματα
+notify_update_body	Η ενημέρωση έκλεισε το Ghal Bol. Πατήστε εδώ για να το ανοίξετε και να το ξεκλειδώσετε. Μέχρι τότε, νέα μηνύματα και κλήσεις δεν θα σας φτάνουν.
+biometric_prompt_title	Ξεκλείδωμα Ghal Bol
+biometric_prompt_subtitle	Επιβεβαίωση με βιομετρικά
+biometric_use_password	Χρήση κωδικού
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Δεν ήταν δυνατή η χρήση της κάμερας.
+err_video	Δεν ήταν δυνατή η αποστολή ή η προβολή του βίντεο.
+err_sound	Δεν ήταν δυνατή η εγγραφή ή η αναπαραγωγή ήχου.
+err_voice_note	Δεν ήταν δυνατή η εγγραφή, η αποστολή ή η αναπαραγωγή του φωνητικού μηνύματος.
+err_call	Η κλήση δεν μπόρεσε να συνδεθεί ή να συνεχιστεί.
+err_file	Δεν ήταν δυνατή η αποστολή, η λήψη ή η αποθήκευση του αρχείου.
+err_picture	Δεν ήταν δυνατή η ανάγνωση της εικόνας.
+err_invite	Δεν ήταν δυνατή η ανάγνωση αυτής της πρόσκλησης.
+err_identity	Δεν ήταν δυνατό το άνοιγμα ή η αποθήκευση της ταυτότητάς σας.
+err_security	Ένας έλεγχος ασφαλείας απέτυχε.
+err_network	Δεν ήταν δυνατή η σύνδεση με το δίκτυο του Ghal Bol.
+err_message	Δεν ήταν δυνατή η επεξεργασία του μηνύματος.
+err_storage	Δεν ήταν δυνατή η ανάγνωση ή η εγγραφή δεδομένων σε αυτή τη συσκευή.
+err_other	Κάτι πήγε στραβά.
+
+# ——— Messages ———
+msg_algorithm_line	Αλγόριθμος: {name}
+msg_app_password_required	Απαιτείται ο κωδικός της εφαρμογής.
+msg_app_password_too_long	Ο κωδικός της εφαρμογής είναι πολύ μεγάλος.
+msg_app_namespace_required	Απαιτείται ο χώρος ονομάτων της εφαρμογής.
+msg_invalid_app_namespace	Μη έγκυρος χώρος ονομάτων εφαρμογής.
+msg_too_many_unlock_attempts	Πάρα πολλές προσπάθειες ξεκλειδώματος. Δοκιμάστε ξανά σε λίγο.
+msg_wrong_password	Λάθος κωδικός ή τα αποθηκευμένα δεδομένα έχουν καταστραφεί.
+msg_biometric_not_available	Το βιομετρικό ξεκλείδωμα δεν είναι διαθέσιμο.
+msg_biometric_enabled	Το βιομετρικό ξεκλείδωμα ενεργοποιήθηκε. Μπορείτε να ξεκλειδώνετε από την οθόνη ταυτότητας.
+msg_identity_deleted	Η ταυτότητα διαγράφηκε από αυτή τη συσκευή
+msg_backup_imported	Το αντίγραφο ασφαλείας εισήχθη
+msg_backup_saved_path	Αποθηκεύτηκε: {path}. Κρατήστε αυτό το αρχείο και τον κωδικό της εφαρμογής. Τα παλαιότερα αντίγραφα κρατούν τον κωδικό με τον οποίο εξήχθησαν.
+msg_backup_saved_downloads	Αποθηκεύτηκε στις Λήψεις ως ghalbol-keystore.json (κρατήθηκε και στα αρχεία της εφαρμογής). Κρατήστε αυτό το αρχείο και τον κωδικό της εφαρμογής. Τα παλαιότερα αντίγραφα κρατούν τον κωδικό με τον οποίο εξήχθησαν.
+msg_backup_file_too_large	Το αρχείο αντιγράφου είναι μεγαλύτερο από {mb} MB
+msg_backup_paste_too_large	Το επικολλημένο αντίγραφο είναι μεγαλύτερο από {mb} MB
+msg_paste_keystore_backup	Επικολλήστε το αντίγραφο JSON της αποθήκης κλειδιών.
+msg_not_a_backup_json	Αυτό δεν μοιάζει με αντίγραφο JSON αποθήκης κλειδιών του Ghal Bol.
+msg_not_a_backup_file	Αυτό το αρχείο δεν είναι αντίγραφο JSON αποθήκης κλειδιών.
+msg_reveal_key_warning	Όποιος έχει αυτό το κλειδί και τον κωδικό σας μπορεί να ελέγξει αυτή την ταυτότητα.
+msg_password_changed	Ο κωδικός άλλαξε. Εξαγάγετε νέο αντίγραφο ασφαλείας. Τα παλαιότερα αντίγραφα κρατούν τον παλιό κωδικό.
+msg_enter_current_and_new	Εισαγάγετε τον τρέχοντα και έναν νέο κωδικό.
+msg_passwords_do_not_match	Ο νέος κωδικός και η επιβεβαίωση δεν ταιριάζουν.
+msg_choose_different_password	Επιλέξτε διαφορετικό κωδικό.
+msg_still_changing_password	Γίνεται ακόμη αλλαγή κωδικού…
+msg_unlock_to_send	Ξεκλειδώστε για να στείλετε μηνύματα.
+msg_unlock_app_to_send	Ξεκλειδώστε την εφαρμογή για να στείλετε μηνύματα.
+msg_select_chat_first	Επιλέξτε πρώτα μια συνομιλία
+msg_message_too_long	Το μήνυμα είναι πολύ μεγάλο (έως {kb} KB).
+msg_could_not_load_chat	Δεν ήταν δυνατή η φόρτωση της συνομιλίας: {error}
+msg_network_error	Δίκτυο: {error}
+msg_paste_invitation	Επικολλήστε έναν σύνδεσμο πρόσκλησης.
+msg_join_in_progress	Η σύνδεση βρίσκεται ήδη σε εξέλιξη.
+msg_could_not_start_join	Δεν ήταν δυνατή η έναρξη της σύνδεσης.
+msg_joined	Συνδεθήκατε: {key}
+msg_contact_added	Η επαφή προστέθηκε
+msg_added	Προστέθηκε
+msg_removed	Αφαιρέθηκε
+msg_renamed	Μετονομάστηκε
+msg_blocked	Αποκλείστηκε
+msg_unblocked	Ο αποκλεισμός άρθηκε
+msg_open_chat_first	Ανοίξτε πρώτα μια συνομιλία και μετά μετονομάστε ή αφαιρέστε την επαφή.
+msg_invitation_link_empty	Ο σύνδεσμος πρόσκλησης είναι κενός.
+msg_invitation_copied	Η πρόσκληση αντιγράφηκε
+msg_invitation_copied_join	Η πρόσκληση αντιγράφηκε. Επικολλήστε τη στην άλλη συσκευή στο Σύνδεση.
+msg_public_key_copied	Το δημόσιο κλειδί αντιγράφηκε
+msg_point_camera	Στρέψτε την κάμερα σε ένα QR πρόσκλησης…
+msg_scan_stopped	Η σάρωση σταμάτησε
+msg_no_picture_chosen	Δεν επιλέχθηκε εικόνα
+msg_no_picture_was_chosen	Δεν επιλέχθηκε καμία εικόνα.
+msg_no_file_chosen	Δεν επιλέχθηκε κανένα αρχείο.
+msg_no_qr_in_picture	Δεν υπάρχει κωδικός QR σε αυτή την εικόνα
+msg_qr_scan_not_available	Η σάρωση QR με την κάμερα δεν είναι διαθέσιμη σε αυτή τη συσκευή
+msg_qr_picture_not_available	Η ανάγνωση QR από εικόνα δεν είναι διαθέσιμη σε αυτή τη συσκευή
+msg_picture_too_large	Η εικόνα είναι πολύ μεγάλη για σάρωση.
+msg_picture_resolution_too_high	Η ανάλυση της εικόνας είναι πολύ υψηλή για σάρωση.
+msg_empty_picture	Η εικόνα είναι κενή.
+msg_file_path_not_allowed	Αυτή η διαδρομή αρχείου δεν επιτρέπεται.
+msg_chosen_file_too_large	Το επιλεγμένο αρχείο είναι μεγαλύτερο από {mb} MB
+msg_file_queued	Το αρχείο μπήκε στην ουρά
+msg_downloading	Λήψη
+msg_resent	Στάλθηκε ξανά
+msg_opened	Άνοιξε
+msg_playing	Αναπαραγωγή
+msg_stopped	Σταμάτησε
+msg_saved_to	Αποθηκεύτηκε στο {path}
+msg_saved_to_downloads_as	Αποθηκεύτηκε στις Λήψεις ως {name}
+msg_could_not_save_attachment	Δεν ήταν δυνατή η αποθήκευση του συνημμένου: {error}
+msg_attachment_missing	Το συνημμένο αρχείο λείπει
+msg_attachment_too_large_to_save	Το συνημμένο είναι πολύ μεγάλο για αποθήκευση
+msg_attachment_too_large	Το συνημμένο είναι πολύ μεγάλο.
+msg_attachment_empty	Το συνημμένο είναι κενό.
+msg_attachment_offer_expired	Το συνημμένο δεν είναι πλέον διαθέσιμο.
+msg_attachment_offer_not_found	Το συνημμένο δεν βρέθηκε.
+msg_attachment_fetch_in_progress	Η λήψη του συνημμένου βρίσκεται ήδη σε εξέλιξη.
+msg_file_not_on_device	Αυτό το αρχείο δεν βρίσκεται ακόμη σε αυτή τη συσκευή.
+msg_no_failed_to_resend	Δεν υπάρχει αποτυχημένο μήνυμα για επανάληψη αποστολής.
+msg_recording_too_short	Η εγγραφή είναι πολύ σύντομη
+msg_recording_discarded	Η εγγραφή απορρίφθηκε
+msg_recording_empty	Η εγγραφή είναι κενή.
+msg_voice_note_sent	Το φωνητικό μήνυμα στάλθηκε
+msg_microphone_on	Μικρόφωνο ανοιχτό
+msg_microphone_off	Μικρόφωνο κλειστό
+msg_microphone_unavailable	Το μικρόφωνο δεν είναι διαθέσιμο
+msg_no_microphone	Δεν βρέθηκε μικρόφωνο.
+msg_no_speaker	Δεν βρέθηκε ηχείο.
+msg_no_output_device	Δεν βρέθηκε συσκευή εξόδου ήχου.
+msg_no_camera	Δεν βρέθηκε κάμερα.
+msg_camera_still_stopping	Η κάμερα ακόμη σταματά — δοκιμάστε ξανά
+msg_camera_flip_android_only	Η αλλαγή κάμερας είναι διαθέσιμη μόνο σε Android κατά τη βιντεοκλήση
+msg_no_video_camera_to_flip	Δεν υπάρχει ενεργή κάμερα για αλλαγή
+msg_no_active_call	Δεν υπάρχει ενεργή κλήση
+msg_no_active_call_lower	Δεν υπάρχει ενεργή κλήση.
+msg_no_incoming_call	Δεν υπάρχει εισερχόμενη κλήση
+msg_no_call_to_accept	Δεν υπάρχει κλήση για αποδοχή.
+msg_no_outgoing_call	Δεν υπάρχει εξερχόμενη κλήση.
+msg_call_already_active	Υπάρχει ήδη ενεργή κλήση με αυτή την επαφή.
+msg_too_many_calls	Πάρα πολλές ενεργές κλήσεις.
+msg_peer_busy	Ο συνομιλητής είναι απασχολημένος.
+msg_no_connect_session	Δεν υπάρχει ακόμη σύνδεση με αυτή την επαφή.
+msg_no_connect_session_wait	Δεν υπάρχει ακόμη σύνδεση με αυτή την επαφή — περιμένετε να συνδεθεί.
+msg_message_empty	Το μήνυμα είναι κενό.
+msg_message_body_empty	Το κείμενο του μηνύματος είναι κενό.
+msg_public_key_invalid	Το δημόσιο κλειδί δεν είναι έγκυρο.
+msg_invalid_peer	Μη έγκυρη επαφή.
+msg_invalid_recipient	Μη έγκυρος παραλήπτης.
+msg_peer_is_self	Δεν μπορείτε να χρησιμοποιήσετε τη δική σας ταυτότητα ως επαφή.
+msg_not_an_invite	Αυτό δεν είναι πρόσκληση του Ghal Bol.
+msg_invite_too_long	Ο σύνδεσμος πρόσκλησης είναι πολύ μεγάλος.
+msg_not_unlocked	Η εφαρμογή δεν έχει ξεκλειδωθεί.
+msg_identity_not_unlocked	Η ταυτότητα δεν έχει ξεκλειδωθεί.
+msg_delivery_stopped	Η παράδοση μηνυμάτων σταμάτησε.
+msg_p2p_not_running	Η απευθείας σύνδεση δεν λειτουργεί.
+msg_not_available	Δεν είναι διαθέσιμο.
+msg_status_cleared	Η κατάσταση διαγράφηκε
+msg_status_saved	Η κατάσταση αποθηκεύτηκε: {status}
+msg_display_name_cleared	Το εμφανιζόμενο όνομα διαγράφηκε
+msg_display_name_saved	Το εμφανιζόμενο όνομα αποθηκεύτηκε — οι νέες προσκλήσεις το περιλαμβάνουν
+msg_ttl_extended	Το TTL επεκτάθηκε
+msg_no_log_lines	Δεν υπάρχουν ακόμη εγγραφές.
+msg_delivery_mailbox	Θυρίδα παράδοσης
+msg_delivery_connected	Συνδεδεμένο: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Όριο: {used} / {total} ({percent}%)
+msg_delivery_stored	Αποθηκευμένα μηνύματα: {count}
+msg_alternate_path	Χρησιμοποιείται εναλλακτική διαδρομή προς το Ghal Bol.
+msg_no_network	Δεν υπάρχει δίκτυο — τα μηνύματα μένουν στην ουρά μέχρι η συσκευή να συνδεθεί.
+msg_network_blocked_locally	Αυτό το δίκτυο φαίνεται τοπικά αποκλεισμένο (σύνδεση Wi‑Fi ή DNS). Τα μηνύματα μένουν στην ουρά.
+msg_hosts_blocked	Οι διακομιστές του Ghal Bol φαίνονται αποκλεισμένοι σε αυτό το δίκτυο. Δοκιμάζεται εναλλακτική διαδρομή αν υπάρχει Tor.
+msg_delivery_offline	Η παράδοση είναι εκτός σύνδεσης — το μήνυμα μπήκε στην ουρά· η επαφή θα το λάβει όταν η θυρίδα γίνει προσβάσιμη.
+msg_delivery_offline_error	Η παράδοση είναι εκτός σύνδεσης — το μήνυμα μπήκε στην ουρά. {error}
+msg_queued_until_online	Στην ουρά μέχρι τη σύνδεση
+msg_banner_incoming	Εισερχόμενη κλήση · {name}
+msg_banner_calling	Κλήση προς {name}…
+msg_banner_connecting	Σύνδεση · {name}
+msg_banner_voice	Φωνητική κλήση · {name} · Κρυπτογράφηση από άκρο σε άκρο
+msg_banner_video	Βιντεοκλήση · {name} · Κρυπτογράφηση από άκρο σε άκρο
+msg_calling	Κλήση…
+
+# ——— Chat lines ———
+msg_preview_voice	Φωνητικό μήνυμα {time}
+msg_preview_available	Διαθέσιμος
+msg_preview_busy	Απασχολημένος
+msg_preview_away	Εκτός
+msg_preview_in_call	Σε κλήση
+msg_call_voice	Φωνητική κλήση
+msg_call_video	Βιντεοκλήση
+msg_call_missed_voice	Αναπάντητη φωνητική κλήση
+msg_call_missed_video	Αναπάντητη βιντεοκλήση
+msg_call_cancelled	{kind} · ακυρώθηκε
+msg_call_duration	{kind} · {time}

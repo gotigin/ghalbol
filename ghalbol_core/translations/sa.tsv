@@ -1,0 +1,365 @@
+# Sanskrit — संस्कृतम् (sa). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	अनलॉक करोतु
+new_chat	नूतनः संवादः
+my_invitation	मम आमन्त्रणम्
+join	सम्मिलतु
+contacts	सम्पर्काः
+blocked_short	अवरुद्धाः
+delivery_short	वितरणम्
+app_log	अनुप्रयोग-लेखः
+private_key	निजी कुञ्चिका
+backup_short	बैकअप
+password_short	गुप्तशब्दः
+about_short	विषये
+language	भाषा
+lock	लॉक करोतु
+log_out	निर्गच्छतु
+older_messages	पुरातनाः सन्देशाः
+voice_call	ध्वनि-आह्वानम्
+video_call	चलचित्र-आह्वानम्
+accept	स्वीकरोतु
+mute	मौनम्
+end_call	आह्वानं समापयतु
+block	अवरुणद्धु
+voice_note	ध्वनि-सन्देशः
+choose_file_short	सञ्चिकां चिनोतु
+send	प्रेषयतु
+scan_qr	QR स्कैन करोतु
+qr_picture	QR चित्रम्
+chats	संवादाः
+invite	आमन्त्रणम्
+settings	सेटिंग्स्
+remove	अपसारयतु
+share	आमन्त्रणं प्रेषयतु
+paste	आमन्त्रण-लिङ्कं स्थापयतु
+paste_body	ghalbol:// अथवा https://ghalbol.com/connect/ लिङ्कं स्थापयतु।
+add	सार्वजनिक-कुञ्चिकया सम्पर्कं योजयतु
+add_body	अतिथिः आतिथेयस्य सार्वजनिक-कुञ्चिकां रक्षति। आतिथेयस्य प्रथमं भवतः कुञ्चिकायाः आवश्यकता नास्ति।
+none	अधुना यावत् सम्पर्काः न सन्ति
+blocked	अवरुद्धाः सम्पर्काः
+blocked_empty	अवरुद्धाः सम्पर्काः न सन्ति। स्वसूच्यां कञ्चित् अवरोद्धुं तस्य सार्वजनिक-कुञ्चिकाम् अधः स्थापयतु।
+blocked_help	अवरोधं निवारयितुं सार्वजनिक-कुञ्चिकाम् अधः स्थापयित्वा «अवरोधं परिवर्तयतु» इति स्पृशतु।
+tap_to_resend	पुनः प्रेषयितुं स्पृशतु
+decline	अस्वीकरोतु
+flip_camera	कैमरां परिवर्तयतु
+camera_on	कैमरा चालितः
+camera_off	कैमरा निष्क्रियः
+delivery	वितरण-संग्रहः
+log	अनुप्रयोग-लेखः
+key	निजी कुञ्चिका
+key_body	अधः स्वस्य अनुप्रयोग-गुप्तशब्दं लिखतु, ततः कुञ्चिकां दर्शयतु। एतत् केवलम् एकान्ते स्थाने करोतु।
+backup	बैकअप निर्यातयतु
+backup_body	एतत् गूढलिखितं कुञ्चिकाकोशं रक्षति। अन्यस्मिन् उपकरणे अनलॉक कर्तुं भवतः अनुप्रयोग-गुप्तशब्दः अपि आवश्यकः।
+password	गुप्तशब्दं परिवर्तयतु
+password_body	वर्तमानम् अनुप्रयोग-गुप्तशब्दं लिखतु, ततः नूतनं गुप्तशब्दं द्विवारं लिखतु। पुरातनानि बैकअप पुरातनेन गुप्तशब्देन एव उद्घाट्यन्ते, अतः अनन्तरं नूतनं बैकअप निर्यातयतु।
+about	Ghal Bol विषये
+about_body	आद्यन्त-गूढलिखितः सन्देशवाहकः। प्रत्येकम् उपकरणं स्वकीयं संवाद-अभिलेखं रक्षति।
+no_status	स्थितिः न निर्धारिता
+save_backup	स्वस्य बैकअप रक्षतु
+save_backup_body	संवादस्य उपयोगात् पूर्वं गूढलिखितं बैकअप रक्षतु। एतेन बैकअप-द्वारा भवतः अनुप्रयोग-गुप्तशब्देन च विना अयं परिचयः पुनः प्राप्तुं न शक्यते।
+back	पृष्ठतः
+join_go	सम्मिलतु
+add_go	सम्पर्कं योजयतु
+add_short	योजयतु
+toggle	अवरोधं परिवर्तयतु
+refresh	नवीकरोतु
+show_key	कुञ्चिकां दर्शयतु
+save	बैकअप रक्षतु
+change	गुप्तशब्दं परिवर्तयतु
+save_status	स्थितिं रक्षतु
+speaker	ध्वनिवर्धकः
+speaker_off	ध्वनिवर्धकः निष्क्रियः
+must_save	अग्रे गमनात् पूर्वं बैकअप रक्षतु।
+enter_password	प्रथमम् अस्य बैकअप इत्यस्य अनुप्रयोग-गुप्तशब्दं लिखतु।
+choose_file	कुञ्चिकाकोशस्य बैकअप-सञ्चिकां चिनोतु।
+press_back_again_exit	निर्गन्तुं पुनः पृष्ठतः स्पृशतु
+added	सम्पर्कः योजितः
+saved_prefix	रक्षितम्
+create_identity	परिचयं रचयतु
+import_identity	परिचयम् आयातयतु
+hint_unlock	अस्य उपकरणस्य अनलॉक-कृते स्वगुप्तशब्दं लिखतु।
+hint_unlock_long	अस्य उपकरणस्य अनलॉक-कृते स्वगुप्तशब्दं लिखतु। अनुप्रयोग-गुप्तशब्दः अस्मिन् उपकरणे भवतः परिचयं गूढलिखति, कदापि कस्मैचित् सर्वराय न प्रेष्यते।
+hint_create	गुप्तशब्दं गणनविधिं च चिनोतु। अनुप्रयोग-गुप्तशब्दः अस्मिन् उपकरणे भवतः परिचयं गूढलिखति, कदापि कस्मैचित् सर्वराय न प्रेष्यते।
+hint_import_key	निजीं कुञ्चिकां स्थापयित्वा तस्याः गणनविधिं चिनोतु (secp256k1, ed25519 अथवा ecdsa-p256)।
+import_existing_key	विद्यमानां कुञ्चिकाम् आयातयतु
+create_new_identity	नूतनं परिचयं रचयतु
+password_hint	गुप्तशब्दः
+private_key_hex	निजी कुञ्चिका (हेक्स)
+show	दर्शयतु
+hide	गोपयतु
+unlock_with_biometrics	बायोमेट्रिक-द्वारा अनलॉक करोतु
+delete_identity	अस्मात् उपकरणात् परिचयं विलोपयतु
+import_keystore_backup	कुञ्चिकाकोशस्य बैकअप आयातयतु
+import_backup_body	सम्पूर्णं कुञ्चिकाकोश-JSON स्थापयतु (ghalbol-keystore.json इति नाम्ना रक्षिता सञ्चिका)। अनलॉक-पटले यं अनुप्रयोग-गुप्तशब्दं लिखति, तम् एव उपयुङ्क्ताम्।
+import	आयातयतु
+choose_keystore_backup	स्वस्य कुञ्चिकाकोशस्य बैकअप चिनोतु
+still_unlocking	अद्यापि अनलॉक भवति…
+unlocking	अनलॉक भवति…
+waiting_for_biometrics	बायोमेट्रिक-प्रतीक्षा…
+locked_hint	संवादान् द्रष्टुं स्वगुप्तशब्दं लिखतु। जालं संयुक्तम् एव तिष्ठति।
+save_backup_first_body	यावत् गूढलिखितं बैकअप न निर्यातयति तावत् अयं परिचयः केवलम् अस्मिन् उपकरणे एव अस्ति। तत् रक्षतु, ततः सञ्चिकां अनुप्रयोग-गुप्तशब्दं च सह रक्षतु।
+search_contacts	सम्पर्कान् अन्विष्यतु…
+no_chats_yet	अधुना यावत् संवादाः न सन्ति
+no_chats_body	1:1 संवादम् आरब्धुं QR स्कैन करोतु अथवा आमन्त्रणं स्थापयतु।
+no_matches	किमपि न प्राप्तम्
+try_different_search	अन्यत् अन्विष्य पश्यतु।
+select_a_chat	संवादं चिनोतु
+tap_to_open_chat	संवादम् उद्घाटयितुं स्पृशतु
+you_key	भवान्  {key}
+you	भवान्
+contact	सम्पर्कः
+unknown	अज्ञातः
+message	सन्देशः
+no_messages_yet	अधुना यावत् सन्देशाः न सन्ति
+scan	स्कैन
+trust_unknown_text	भवता अयं जनः अद्यापि सम्पर्केषु न योजितः।
+download	अवारोपयतु
+open	उद्घाटयतु
+save_short	रक्षतु
+file	सञ्चिका
+downloaded	अवारोपितम्
+downloading	अवारोप्यते…
+tap_download	«अवारोपयतु» इति स्पृशतु
+playing	वाद्यते
+voice_note_secs	ध्वनि-सन्देशः  {secs} क्षणाः
+voice_note_progress	ध्वनि-सन्देशः  {elapsed} / {total}
+release_to_send	{time} · प्रेषयितुं मुञ्चतु
+unmute	मौनं त्यजतु
+send_a_file	सञ्चिकां प्रेषयतु
+joining	सम्मिल्यते…
+contacts_pane_body	यैः सह भवान् संवदति ते जनाः। सार्वजनिक-कुञ्चिकया योजयतु, नाम परिवर्तयतु अथवा अपसारयतु। अवरोधः केवलम् अस्मिन् उपकरणे एव प्रभवति।
+nav_contacts	सम्पर्काः — सार्वजनिक-कुञ्चिकया योजयतु, नाम परिवर्तयतु अथवा अपसारयतु
+nav_blocked	अवरुद्धाः सम्पर्काः — ये भवता अस्मिन् उपकरणे अवरुद्धाः
+contacts_help_no_chat	तस्य सम्पर्कस्य नाम परिवर्तयितुम् अपसारयितुं वा प्रथमं तस्य संवादम् उद्घाटयतु। नाम परिवर्तयितुं «प्रदर्श्य-नाम» इत्यत्र नूतनं नाम लिखित्वा «रक्षतु» स्पृशतु; अपसारयितुं नाम रिक्तं कृत्वा «रक्षतु» स्पृशतु।
+contacts_help_open_chat	उद्घाटितः संवादः: {key}\n«प्रदर्श्य-नाम» इत्यत्र नूतनं नाम लिखतु → नामपरिवर्तनाय «रक्षतु»।\nनाम मार्जयित्वा «रक्षतु» स्पृष्टे सम्पर्कः अपसार्यते।
+invite_pane_body	स्वम् आमन्त्रणं प्रेषयतु येन अतिथिः भवतः सार्वजनिक-कुञ्चिकां रक्षित्वा भवन्तम् आह्वातुं शक्नोति। भवतः प्रथमं तस्य कुञ्चिकायाः आवश्यकता नास्ति।
+show_qr_invitation	QR आमन्त्रणं दर्शयतु
+copy_invitation_link	आमन्त्रण-लिङ्कं प्रतिलिखतु
+copy_public_key	सार्वजनिक-कुञ्चिकां प्रतिलिखतु
+join_someone	केनचित् सह सम्मिलतु
+nav_paste_invite	आमन्त्रण-लिङ्कम् अथवा ghalbol:// URI स्थापयतु
+nav_scan_invite	कैमरया आमन्त्रण-QR स्कैन करोतु
+nav_qr_picture	QR चित्रेण सम्मिलतु — PNG अथवा JPEG
+your_qr_invitation	भवतः QR आमन्त्रणम्
+invite_qr_body	QR मध्ये भवतः https://ghalbol.com आमन्त्रणम् अस्ति (सार्वजनिक-कुञ्चिका प्रदर्श्य-नाम च)। अन्यः जनः «सम्मिलतु» स्पृष्ट्वा इमं सङ्केतं स्कैन करोति, अथवा लिङ्कं स्थापयति।
+copy_link	लिङ्कं प्रतिलिखतु
+invitation_link	आमन्त्रण-लिङ्कम्
+scan_body	कैमरां Ghal Bol आमन्त्रण-QR प्रति निर्दिशतु (https://ghalbol.com/connect/… अथवा ghalbol://)। अधः सजीव-पूर्वदृश्यम् अस्ति; यावत् आमन्त्रणं न पठ्यते भवान् वा «पृष्ठतः» न गच्छति तावत् स्कैन प्रचलति।
+scan_again	पुनः स्कैन करोतु
+choose_qr_picture	QR चित्रं चिनोतु
+pictures	चित्राणि
+your_identity	भवतः परिचयः
+identity_blurb	QR आमन्त्रण-लिङ्केषु च भवतः परिचयस्य सार्वजनिक-कुञ्चिका भवति — आईपी-सङ्केताः न। कश्चित् भवन्तं योजयति चेत् अनुप्रयोगः समन्वयेन, समानेन Wi‑Fi जालेन, अथवा भवता तैः सह संयोजनेन भवन्तं प्राप्नोति।
+identity_detail	नामक्षेत्रम्: {namespace}\nपरिचयः (एतं प्रेषयतु):\n{key}
+display_name_title	आमन्त्रणेषु प्रदर्श्य-नाम
+display_name_help	भवतः QR स्कैन कुर्वन्तः अतिथयः यत् ऐच्छिकं नाम पश्यन्ति। अस्मिन् उपकरणे रक्ष्यते।
+your_name_optional	भवतः नाम (ऐच्छिकम्)
+save_display_name	प्रदर्श्य-नाम रक्षतु
+backup_title	बैकअप निजी कुञ्चिका च
+nav_show_key	निजीं कुञ्चिकां दर्शयतु
+nav_export_backup	बैकअप निर्यातयतु
+nav_change_password	गुप्तशब्दं परिवर्तयतु
+enable_biometric_unlock	बायोमेट्रिक-अनलॉक सक्रियं करोतु
+disable_biometric_unlock	बायोमेट्रिक-अनलॉक निष्क्रियं करोतु
+secret_help	गुप्तकुञ्चिकां द्रष्टुम् अनुप्रयोग-गुप्तशब्दः आवश्यकः। बैकअप स्वगुप्तशब्देन सह रक्षतु।
+nav_language	भाषा — अस्य अनुप्रयोगस्य प्रदर्शन-भाषा
+nav_delivery	वितरण-संग्रहः
+nav_log	अनुप्रयोग-लेखः — सत्र-निदानम्
+nav_about	उपलब्धता विषये च
+language_body	अस्य अनुप्रयोगस्य भाषां चिनोतु। स्वलिप्यां नामानि दर्शयितुम् अनुप्रयोगे अन्तर्भूताः अक्षरशैल्यः आवश्यकाः।
+current_password	वर्तमानः गुप्तशब्दः
+new_password	नूतनः गुप्तशब्दः
+confirm_new_password	नूतनं गुप्तशब्दं पुनः लिखतु
+paste_keystore_backup	कुञ्चिकाकोश-JSON बैकअप स्थापयतु
+public_key	सार्वजनिक-कुञ्चिका
+display_name	प्रदर्श्य-नाम
+custom_status	स्वकीया स्थितिः
+status_available	उपलब्धः
+status_busy	व्यस्तः
+status_away	दूरे
+status_in_call	आह्वाने
+clear	मार्जयतु
+biometric_unlock	बायोमेट्रिक-अनलॉक
+biometric_body	स्वम् अनुप्रयोग-गुप्तशब्दं लिखतु, ततः अङ्गुलिमुद्रया मुखेन वा पुष्टिं करोतु। भवतः गुप्तशब्दः Android Keystore मध्ये गूढलिखितः तिष्ठति; भवान् कदापि गुप्तशब्देन अपि अनलॉक कर्तुं शक्नोति।
+enable	सक्रियं करोतु
+loading_delivery_mailbox	वितरण-पत्रपेटिका आरोप्यते…
+extending_ttl	TTL वर्ध्यते…
+changing_password	गुप्तशब्दः परिवर्त्यते…
+notify_new_message	नूतनः सन्देशः
+notify_voice_message	ध्वनि-सन्देशः
+notify_file	सञ्चिका
+notify_open_app	Ghal Bol उद्घाटयतु
+notify_incoming_call	आगच्छत् आह्वानम्
+notify_calling	{name} आह्वयति
+notify_calling_tap_desktop	{name} आह्वयति — Ghal Bol मध्ये उत्तरं दातुं स्पृशतु
+notify_unlock_to_receive	सन्देशान् प्राप्तुं स्वगुप्तशब्दं लिखतु
+notify_boot_title	Ghal Bol निष्क्रियम् — भवान् सन्देशान् आह्वानानि वा प्राप्तुं न शक्नोति
+notify_boot_body	भवतः दूरवाणी पुनः आरब्धा, अतः Ghal Bol स्थगितम्। तत् उद्घाटयितुम् अनलॉक कर्तुं च अत्र स्पृशतु। यावत् एतत् न करोति तावत् नूतनाः सन्देशाः आह्वानानि च भवन्तं न प्राप्स्यन्ति।
+notify_update_title	Ghal Bol नवीकृतम् — सन्देशान् प्राप्तुं तत् उद्घाटयतु
+notify_update_body	नवीकरणेन Ghal Bol पिहितम्। तत् उद्घाटयितुम् अनलॉक कर्तुं च अत्र स्पृशतु। यावत् एतत् न करोति तावत् नूतनाः सन्देशाः आह्वानानि च भवन्तं न प्राप्स्यन्ति।
+biometric_prompt_title	Ghal Bol अनलॉक करोतु
+biometric_prompt_subtitle	बायोमेट्रिक-द्वारा पुष्टिं करोतु
+biometric_use_password	गुप्तशब्दम् उपयुङ्क्ताम्
+fmt_error_detail	{reason} ({detail})
+err_camera	कैमरायाः उपयोगः कर्तुं न शक्यते स्म।
+err_video	चलचित्रं प्रेषयितुं दर्शयितुं वा न शक्यते स्म।
+err_sound	ध्वनिः अभिलेखयितुं वादयितुं वा न शक्यते स्म।
+err_voice_note	ध्वनि-सन्देशः अभिलेखयितुं, प्रेषयितुं वादयितुं वा न शक्यते स्म।
+err_call	आह्वानं संयोजयितुं निरन्तरं वा कर्तुं न शक्यते स्म।
+err_file	सञ्चिका प्रेषयितुं, प्राप्तुं रक्षितुं वा न शक्यते स्म।
+err_picture	चित्रं पठितुं न शक्यते स्म।
+err_invite	इदम् आमन्त्रणं पठितुं न शक्यते स्म।
+err_identity	भवतः परिचयः उद्घाटयितुं रक्षितुं वा न शक्यते स्म।
+err_security	सुरक्षा-परीक्षा विफला।
+err_network	Ghal Bol जालं प्राप्तुं न शक्यते स्म।
+err_message	सन्देशः संसाधयितुं न शक्यते स्म।
+err_storage	अस्मिन् उपकरणे दत्तांशः पठितुं लेखितुं वा न शक्यते स्म।
+err_other	किञ्चित् दोषः जातः।
+msg_algorithm_line	गणनविधिः: {name}
+msg_app_password_required	अनुप्रयोग-गुप्तशब्दः आवश्यकः।
+msg_app_password_too_long	अनुप्रयोग-गुप्तशब्दः अतिदीर्घः।
+msg_app_namespace_required	अनुप्रयोग-नामक्षेत्रम् आवश्यकम्।
+msg_invalid_app_namespace	अनुप्रयोग-नामक्षेत्रम् अमान्यम्।
+msg_too_many_unlock_attempts	अनलॉक-प्रयत्नाः अतिबहवः। किञ्चित्कालानन्तरं पुनः प्रयततु।
+msg_wrong_password	गुप्तशब्दः अशुद्धः, अथवा रक्षितः दत्तांशः दूषितः।
+msg_biometric_not_available	बायोमेट्रिक-अनलॉक उपलब्धं नास्ति।
+msg_biometric_enabled	बायोमेट्रिक-अनलॉक सक्रियम्। परिचय-पटलात् अनलॉक कर्तुं शक्नोति।
+msg_identity_deleted	अस्मात् उपकरणात् परिचयः विलोपितः
+msg_backup_imported	बैकअप आयातितम्
+msg_backup_saved_path	{path} इत्यत्र रक्षितम्। इमां सञ्चिकां स्वम् अनुप्रयोग-गुप्तशब्दं च रक्षतु। पुरातनानि बैकअप येन गुप्तशब्देन निर्यातितानि तेन एव उद्घाट्यन्ते।
+msg_backup_saved_downloads	अवारोपण-स्थाने ghalbol-keystore.json इति नाम्ना रक्षितम् (अनुप्रयोग-सञ्चिकासु अपि रक्षितम्)। इमां सञ्चिकां स्वम् अनुप्रयोग-गुप्तशब्दं च रक्षतु। पुरातनानि बैकअप येन गुप्तशब्देन निर्यातितानि तेन एव उद्घाट्यन्ते।
+msg_backup_file_too_large	बैकअप-सञ्चिका {mb} MB तः बृहत्तरा अस्ति
+msg_backup_paste_too_large	स्थापितं बैकअप {mb} MB तः बृहत्तरम् अस्ति
+msg_paste_keystore_backup	कुञ्चिकाकोश-JSON बैकअप स्थापयतु।
+msg_not_a_backup_json	इदं Ghal Bol कुञ्चिकाकोश-बैकअप JSON इव न प्रतीयते।
+msg_not_a_backup_file	इयं सञ्चिका कुञ्चिकाकोश-बैकअप JSON नास्ति।
+msg_reveal_key_warning	यस्य समीपे इयं कुञ्चिका भवतः गुप्तशब्दः च स्तः, सः अमुं परिचयं नियन्त्रयितुं शक्नोति।
+msg_password_changed	गुप्तशब्दः परिवर्तितः। नूतनं बैकअप निर्यातयतु। पुरातनानि बैकअप पुरातनेन गुप्तशब्देन एव उद्घाट्यन्ते।
+msg_enter_current_and_new	वर्तमानं गुप्तशब्दं नूतनं गुप्तशब्दं च लिखतु।
+msg_passwords_do_not_match	नूतनः गुप्तशब्दः पुष्टिः च न मिलतः।
+msg_choose_different_password	अन्यं गुप्तशब्दं चिनोतु।
+msg_still_changing_password	गुप्तशब्दः अद्यापि परिवर्त्यते…
+msg_unlock_to_send	सन्देशान् प्रेषयितुम् अनलॉक करोतु।
+msg_unlock_app_to_send	सन्देशान् प्रेषयितुम् अनुप्रयोगम् अनलॉक करोतु।
+msg_select_chat_first	प्रथमं संवादं चिनोतु
+msg_message_too_long	सन्देशः अतिदीर्घः (अधिकतमं {kb} KB)।
+msg_could_not_load_chat	संवादः आरोपयितुं न शक्यते स्म: {error}
+msg_network_error	जालम्: {error}
+msg_paste_invitation	आमन्त्रण-लिङ्कं स्थापयतु।
+msg_join_in_progress	सम्मेलनं पूर्वम् एव प्रचलति।
+msg_could_not_start_join	सम्मेलनम् आरब्धुं न शक्यते स्म।
+msg_joined	{key} सह सम्मिलितम्
+msg_contact_added	सम्पर्कः योजितः
+msg_added	योजितम्
+msg_removed	अपसारितम्
+msg_renamed	नाम परिवर्तितम्
+msg_blocked	अवरुद्धम्
+msg_unblocked	अवरोधः निवारितः
+msg_open_chat_first	प्रथमं संवादम् उद्घाटयतु, ततः तस्य सम्पर्कस्य नाम परिवर्तयतु अथवा तम् अपसारयतु।
+msg_invitation_link_empty	आमन्त्रण-लिङ्कं रिक्तम् अस्ति।
+msg_invitation_copied	आमन्त्रणं प्रतिलिखितम्
+msg_invitation_copied_join	आमन्त्रणं प्रतिलिखितम्। अन्यस्मिन् उपकरणे «सम्मिलतु» इत्यत्र स्थापयतु।
+msg_public_key_copied	सार्वजनिक-कुञ्चिका प्रतिलिखिता
+msg_point_camera	कैमरां आमन्त्रण-QR प्रति निर्दिशतु…
+msg_scan_stopped	स्कैन स्थगितम्
+msg_no_picture_chosen	चित्रं न चितम्
+msg_no_picture_was_chosen	किमपि चित्रं न चितम्।
+msg_no_file_chosen	काऽपि सञ्चिका न चिता।
+msg_no_qr_in_picture	तस्मिन् चित्रे QR सङ्केतः नास्ति
+msg_qr_scan_not_available	अस्मिन् उपकरणे कैमरया QR स्कैन उपलब्धं नास्ति
+msg_qr_picture_not_available	अस्मिन् उपकरणे QR चित्र-पठनं उपलब्धं नास्ति
+msg_picture_too_large	चित्रं स्कैन-कृते अतिबृहत् अस्ति।
+msg_picture_resolution_too_high	चित्रस्य विभेदनं स्कैन-कृते अत्यधिकम् अस्ति।
+msg_empty_picture	चित्रं रिक्तम् अस्ति।
+msg_file_path_not_allowed	तस्याः सञ्चिकायाः मार्गः अनुमतः नास्ति।
+msg_chosen_file_too_large	चिता सञ्चिका {mb} MB तः बृहत्तरा अस्ति
+msg_file_queued	सञ्चिका पङ्क्तौ स्थापिता
+msg_downloading	अवारोप्यते
+msg_resent	पुनः प्रेषितम्
+msg_opened	उद्घाटितम्
+msg_playing	वाद्यते
+msg_stopped	स्थगितम्
+msg_saved_to	{path} इत्यत्र रक्षितम्
+msg_saved_to_downloads_as	अवारोपण-स्थाने {name} इति नाम्ना रक्षितम्
+msg_could_not_save_attachment	संलग्नकं रक्षितुं न शक्यते स्म: {error}
+msg_attachment_missing	संलग्न-सञ्चिका न प्राप्ता
+msg_attachment_too_large_to_save	संलग्न-सञ्चिका रक्षणाय अतिबृहती अस्ति
+msg_attachment_too_large	संलग्न-सञ्चिका अतिबृहती अस्ति।
+msg_attachment_empty	संलग्नकं रिक्तम् अस्ति।
+msg_attachment_offer_expired	संलग्नकस्य प्रस्तावस्य अवधिः समाप्ता।
+msg_attachment_offer_not_found	संलग्नकस्य प्रस्तावः न प्राप्तः।
+msg_attachment_fetch_in_progress	संलग्नकं पूर्वम् एव अवारोप्यते।
+msg_file_not_on_device	इयं सञ्चिका अद्यापि अस्मिन् उपकरणे नास्ति।
+msg_no_failed_to_resend	पुनः प्रेषयितुं विफलः सन्देशः नास्ति।
+msg_recording_too_short	अभिलेखनम् अतिलघु अस्ति
+msg_recording_discarded	अभिलेखनं त्यक्तम्
+msg_recording_empty	अभिलेखनं रिक्तम् अस्ति।
+msg_voice_note_sent	ध्वनि-सन्देशः प्रेषितः
+msg_microphone_on	माइक्रोफोन चालितः
+msg_microphone_off	माइक्रोफोन निष्क्रियः
+msg_microphone_unavailable	माइक्रोफोन उपलब्धः नास्ति
+msg_no_microphone	माइक्रोफोन न प्राप्तः।
+msg_no_speaker	ध्वनिवर्धकः न प्राप्तः।
+msg_no_output_device	ध्वनि-निर्गमाय किमपि उपकरणं न प्राप्तम्।
+msg_no_camera	कैमरा न प्राप्तः।
+msg_camera_still_stopping	कैमरा अद्यापि स्थग्यते — पुनः प्रयततु
+msg_camera_flip_android_only	कैमरा-परिवर्तनं केवलं Android उपरि चलचित्र-आह्वाने एव उपलब्धम्
+msg_no_video_camera_to_flip	परिवर्तनाय सक्रियः चलचित्र-कैमरा नास्ति
+msg_no_active_call	सक्रियम् आह्वानं नास्ति
+msg_no_active_call_lower	सक्रियम् आह्वानं नास्ति।
+msg_no_incoming_call	आगच्छत् आह्वानं नास्ति
+msg_no_call_to_accept	स्वीकर्तुम् आह्वानं नास्ति।
+msg_no_outgoing_call	निर्गच्छत् आह्वानं नास्ति।
+msg_call_already_active	अनेन सम्पर्केण सह आह्वानं पूर्वम् एव प्रचलति।
+msg_too_many_calls	युगपत् अतिबहूनि आह्वानानि प्रचलन्ति।
+msg_peer_busy	अन्यः जनः व्यस्तः अस्ति।
+msg_no_connect_session	अन्येन जनेन सह अद्यापि संयोजनं न जातम्।
+msg_no_connect_session_wait	अन्येन जनेन सह अद्यापि संयोजनं न जातम् — संयोजनपर्यन्तं प्रतीक्षताम्।
+msg_message_empty	सन्देशः रिक्तः अस्ति।
+msg_message_body_empty	सन्देशे किमपि न लिखितम्।
+msg_public_key_invalid	सार्वजनिक-कुञ्चिका अमान्या।
+msg_invalid_peer	अयं सम्पर्कः अमान्यः।
+msg_invalid_recipient	प्रापकः अमान्यः।
+msg_peer_is_self	भवान् स्वयमेव सम्पर्करूपेण योजयितुं न शक्नोति।
+msg_not_an_invite	इदं Ghal Bol आमन्त्रणं नास्ति।
+msg_invite_too_long	आमन्त्रण-लिङ्कम् अतिदीर्घम्।
+msg_not_unlocked	अनुप्रयोगः अनलॉक न कृतः।
+msg_identity_not_unlocked	परिचयः अनलॉक न कृतः।
+msg_delivery_stopped	वितरणं स्थगितम्।
+msg_p2p_not_running	संयोजन-सेवा न प्रचलति।
+msg_not_available	इदम् उपलब्धं नास्ति।
+msg_status_cleared	स्थितिः मार्जिता
+msg_status_saved	स्थितिः रक्षिता: {status}
+msg_display_name_cleared	प्रदर्श्य-नाम मार्जितम्
+msg_display_name_saved	प्रदर्श्य-नाम रक्षितम् — नूतनेषु आमन्त्रणेषु तत् भविष्यति
+msg_ttl_extended	TTL वर्धितम्
+msg_no_log_lines	अधुना यावत् लेख-पङ्क्तयः न सन्ति।
+msg_delivery_mailbox	वितरण-पत्रपेटिका
+msg_delivery_connected	संयुक्तम्: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	सीमा: {used} / {total} ({percent}%)
+msg_delivery_stored	रक्षिताः सन्देशाः: {count}
+msg_alternate_path	Ghal Bol प्राप्तुम् अन्यः मार्गः उपयुज्यते।
+msg_no_network	जालं नास्ति — उपकरणं ऑनलाइन यावत् न भवति तावत् सन्देशाः पङ्क्तौ तिष्ठन्ति।
+msg_network_blocked_locally	इदं जालं स्थानीयतया अवरुद्धं प्रतीयते (Wi‑Fi प्रवेशः अथवा DNS)। सन्देशाः पङ्क्तौ तिष्ठन्ति।
+msg_hosts_blocked	अस्मिन् जाले Ghal Bol सर्वराः अवरुद्धाः प्रतीयन्ते। Tor उपलब्धं चेत् अन्यः मार्गः प्रयुज्यते।
+msg_delivery_offline	वितरणं ऑफलाइन — सन्देशः पङ्क्तौ अस्ति; पत्रपेटिका प्राप्ता चेत् अन्यः जनः तं प्राप्स्यति।
+msg_delivery_offline_error	वितरणं ऑफलाइन — सन्देशः पङ्क्तौ अस्ति। {error}
+msg_queued_until_online	ऑनलाइन-पर्यन्तं पङ्क्तौ
+msg_banner_incoming	आगच्छत् आह्वानम् · {name}
+msg_banner_calling	{name} आहूयते…
+msg_banner_connecting	संयुज्यते · {name}
+msg_banner_voice	ध्वनि-आह्वानम् · {name} · आद्यन्त-गूढलिखितम्
+msg_banner_video	चलचित्र-आह्वानम् · {name} · आद्यन्त-गूढलिखितम्
+msg_calling	आह्वयति…
+msg_preview_voice	ध्वनि-सन्देशः {time}
+msg_preview_available	उपलब्धः
+msg_preview_busy	व्यस्तः
+msg_preview_away	दूरे
+msg_preview_in_call	आह्वाने
+msg_call_voice	ध्वनि-आह्वानम्
+msg_call_video	चलचित्र-आह्वानम्
+msg_call_missed_voice	अप्राप्तं ध्वनि-आह्वानम्
+msg_call_missed_video	अप्राप्तं चलचित्र-आह्वानम्
+msg_call_cancelled	{kind} · निरस्तम्
+msg_call_duration	{kind} · {time}

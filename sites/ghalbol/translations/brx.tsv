@@ -1,0 +1,128 @@
+# brx. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	मेनु
+close	बन्द खालाम
+nav_site	साइट
+nav_messenger	खौरां होग्रा
+nav_linux	Linux
+privacy	प्राइभेसि
+nav_play	Play Store
+login	लगइन
+play	Play
+home	न'
+account	एकाउन्ट
+logout	साइन आउट
+terms	सर्तफोर
+support	हेफाजाब
+data_deletion	डाटा खोमा
+cancellation	केन्सेल नियम
+about	जोंनि सोमोन्दै
+back_home	न'आव फैफिन
+anonymous	मिथिंगै
+home_title	Ghal Bol — गुमुर खौरां होग्रा
+hero_title	नोंनि गुमुर राव.
+hero_lede	1:1 फरा आरो सोदोब/भिडिअ कल — फोन नम्बर गैया, साबि आरो लिरनाय नोंनि सामानआव.
+cta_see	खौरां होग्राखौ नाय
+cta_play	Play आव मोन
+hero_alt	Ghal Bol: थार सम, गुमुर, सामाननिफ्राय सामान सिम खौरां आरो कल
+product_eyebrow	आदब
+product_title	Ghal Bol खौरां होग्रा
+product_lead	Ghal Bol ब्रान्डनि सिगाङ ओंखारनाय आदब — सामाननिफ्राय सामान सिम गुमुर फरा, सौहै आरो फरायनाय रसिद, आरो अनलाइन लोगोफोरनि गेजेरआव जायगायारि सोदोब/भिडिअ कल. सार्वजनिक एपनि मुं Ghal Bol (com.ghalbol).
+feat_e2e_title	मोननै हादरनिफ्राय राव
+feat_e2e_body	खौरां नोंनि सामानआव सिल जायो. डेलिभारि बाक्सआव मोनग्रा मान्य खालामाब्लाबो अपारदर्शक गुमुर फरा थायो.
+feat_call_title	सोदोब आरो भिडिअ कल
+feat_call_body	कल जाथावनाय समाव LAN आव सामाननिफ्राय सामान फोनांजाबो, नङाब्ला मिडियाखौ जेब्लाबो डिक्रिप्ट खालामनाङै हलका गोरोबनाय दारजों.
+feat_id_title	सामाननि गाव मोनथि
+feat_id_body	गासै इन्स्टलआ जायगायारि क्रिप्टोग्राफिक मोनथि सोरजियो. QR एबा लिंकजों बोसोन — फोन नम्बर एबा सामाजिक लगइन गैया.
+cta_google_play	Google Play
+cta_linux_dl	Linux डाउनलोड
+invite_eyebrow	Ghal Bol · बोसोन
+invite_band_title	मोनसे स्क्यान खालाम. अनलाइन जायोब्ला फोनांजाब.
+invite_lead	दावथु होस्टनि QR खौ स्क्यान खालामो (एबा बोसोन लिंक खुलियो). दावथुआ होस्टनि सार्वजनिक साबि दोनो आरो डायल खालामो. मोननै बाहागोआव QR जेब्लाबो गोनां नङा.
+invite_step1	Ghal Bol नि बोसोननिफ्राय https://ghalbol.com/connect/… लिंक एबा QR रान.
+invite_step2	बिसोर Ghal Bol आव खुलियो (एबा गिबि Play / Linux निफ्राय इन्स्टल खालामो).
+invite_step3	मोननैयै सौहै जाथावनाय समाव राव आरो कल फोनांजाबो — कलनि थाखाय LAN आरो WAN लामा समानान्तर सालायो.
+plat_eyebrow	Ghal Bol · मञ्च
+plat_title	दिनै Android आरो Linux
+plat_lead	Windows प्याकेज बेसेबां खामानि जायगा निफ्राय सोरजियो. बे साइटनि सार्वजनिक डाउनलोड Linux डेस्कटप बन्डल; Android Google Play आव com.ghalbol महरै ओंखारो.
+plat_android	Android
+plat_android_body	Play निफ्राय Ghal Bol इन्स्टल खालाम. नायबिजिरनाय App Links बोसोनखौ जाथावनाय समाव एपआव खुलि होयो.
+cta_open_play	Play Store खुलि
+plat_linux	Linux x86_64
+plat_linux_body	रिलिज आर्काइभ निकाल, उनाव ./install.sh (गासै बाहायग्रा नि थाखाय) एबा जायगायाव नाजावनायनि थाखाय ./run.sh.
+names_eyebrow	मुंफोर
+names_title	ट्रेडमार्क, कम्पानि, ब्रान्ड
+names_body	Gotigin आ ट्रेडमार्क (जायगायाव टेक्नोलजि आरो खोज फोनांजाब). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED आ कम्पानि. Ghal Bol आ रावजानायनि आदबनि ब्रान्ड; बे साइट आ ghalbol.com. खौरां होग्रा आ दिनै ओंखारनाय. प्याकेज मुं आरो डमेन ghalbol थायो — मोनसे सोदोब. गुबुन camel-case ब्रान्ड गैया.
+linux_eyebrow	डेस्कटप
+linux_title	Linux नि थाखाय Ghal Bol
+linux_lead	x86_64 दानाय बन्डल. आर्काइभ निकाल आरो ./install.sh (गासै बाहायग्रा नि थाखाय, ~/.local सिम) एबा जायगायाव नाजावनायनि थाखाय ./run.sh सालाय.
+linux_download	Linux बन्डल डाउनलोड खालाम
+invite_kicker	बोसोन
+invite_h1	Ghal Bol आव फोनांजाब
+invite_embedded_title	गुबुन एप सिङाव खुलिनाय (बिदिन्थि WhatsApp)
+invite_embedded_body	बे सिङनि ब्राउजारआ Ghal Bol खुलिनो हाया. मेनु नार आरो बे बिलाइखौ Chrome आव खुलि, एबा एप लिंक कपि खालामनानै Ghal Bol → फोनांजाब आव पेस्ट खालाम.
+invite_hint	गाहायाव Ghal Bol आव खुलिखौ नार. जेबो जायाब्ला एप लिंक कपि खालामनानै Ghal Bol (फोनांजाब) आव पेस्ट खालाम.
+invite_open	Ghal Bol आव खुलि
+copy_web	वेब लिंक कपि खालाम
+copy_app	एप लिंक कपि खालाम
+invite_install	एप इन्स्टल खालाम
+invite_bad	https://ghalbol.com/connect/<public_key_hex> बादि लिंक बाहाय
+copy_done	{label} कपि जाबाय
+copy_prompt	बे {label} खौ कपि खालाम
+label_web	वेब लिंक
+label_app	एप लिंक
+acct_page_title	एकाउन्ट — Ghal Bol
+acct_home_aria	Ghal Bol न'
+acct_nav_aria	गाहाय
+acct_lede	Ghal Bol नि थाखाय साइन इन खालाम. गासैबो सायख — इमेल, Google, Microsoft, GitHub एबा फोन.
+acct_continue_with	ईमेल, प्रभाइडार एबा फोनजों सालाय लां।
+email	ईमेल
+acct_name_optional	मुं (गोसो जायोब्ला)
+acct_password	पासवार्ड
+acct_continue	सालाय लां
+acct_or_continue	एबा बेजों सालाय लां
+acct_federated	फेडारेटेड साइन इन
+acct_phone	फोन
+acct_mobile	मबाइल नम्बर
+acct_phone_placeholder	+91…
+acct_send_sms	SMS कड दैथाय हो
+acct_sms_code	SMS कड
+acct_confirm_code	कड थार खालाम
+acct_signed_in	साइन इन जाबाय
+acct_signed_in_as	बे बादियै साइन इन
+acct_status_label	अवस्था
+acct_resend_verify	थार खालामनाय ईमेल फिन दैथाय हो
+acct_sign_out	साइन आउट
+err_invalid_email	थार ईमेल ठिकाना लिर।
+err_weak_password	खमसेयावबो 6 हांखो गोनां पासवार्ड बाहाय।
+err_wrong_password	भुल पासवार्ड।
+err_invalid_credential	ईमेल एबा पासवार्डआ भुल।
+err_popup_closed	साइन इन उइन्ड' बन्द जाबाय।
+err_cancelled	साइन इन केन्सेल जाबाय।
+err_unauthorized_domain	बे ड'मेनआ Firebase Auth नि थाखाय गनायथि मोनाखै।
+err_not_allowed	बे साइन इन राहाया दासिम जागायाखै।
+err_too_many	जोबोद बांसिन नाजानाय। उनाव फिन नाजा।
+err_invalid_phone	हादरनि कड लोगोसे आबुं फोन नम्बर बाहाय (बिदिन्थि +91…)।
+err_bad_code	बे SMS कडआ भुल एबा सम जोबबाय।
+err_generic	माबा भुल जाबाय।
+acct_no_email	(इमेल गैया)
+acct_email_verified	ईमेल थार जाबाय
+acct_email_unverified	ईमेल दासिम थार जायाखै — नोंनि इनबक्स नाय
+acct_phone_signed_in	फोनजों साइन इन जाबाय
+acct_you_are_in	नों साइन इन जाबाय।
+acct_verify_sent	थारबिजिरनाय इमेल दैथाय हर — नोंनि इनबक्स नाय
+notfound_title	बिलाइ मोनाखै — Ghal Bol
+notfound_h1	बिलाइ मोनाखै
+notfound_body	बे थंआव जेबो गैया. बोसोन लिंक आ ghalbol.com/connect/… बादि नुयो — गासैबो कपि जादों ना नाय.
+acct_auth_timeout	साइन इन सेवाफोरजों सोमोन्दो दाजाबनो हायाखै। नोंनि इन्टारनेट सोमोन्दोखौ नायफिन आरो बिलाइखौ गोदान खालाम।
+acct_sms_expired	एसएमएस सेसन खुंनाय जादों — गोदान कोड बिनाय।
+lang_search_placeholder	{n} रावआव नागिर…
+lang_search_label	राव नागिर
+lang_no_match	जेबो मिलायाखै
+boot_loading	लोड जागासिनो…
+boot_loading_pct	लोड जागासिनो {n}%
+boot_starting	जागायगासिनो…
+boot_slow	सोमोन्दो लासै जायोब्ला इसे बांसिन सम नांगोन।
+boot_failed	बे बिलाइखौ लोड खालामनो हायाखै। सोमोन्दोखौ नायफिन।
+boot_failed_start	बे बिलाइआ जागायनो हायाखै। बिलाइखौ आबुंयै गोदान खालामनानै नाजा।
+boot_no_webgl	बे बिलाइनो WebGL नांगौ, नाथाय बे ब्राउजारआव बेखौ बन्द खालामनाय दं।
+boot_reload	फिन लोड खालाम

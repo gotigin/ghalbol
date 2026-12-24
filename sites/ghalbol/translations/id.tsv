@@ -1,0 +1,128 @@
+# id. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Menu
+close	Tutup
+nav_site	Situs
+nav_messenger	Pengirim pesan
+nav_linux	Linux
+privacy	Privasi
+nav_play	Play Store
+login	Masuk
+play	Play
+home	Beranda
+account	Akun
+logout	Keluar
+terms	Ketentuan
+support	Dukungan
+data_deletion	Penghapusan data
+cancellation	Pembatalan
+about	Tentang
+back_home	Kembali ke beranda
+anonymous	Anonim
+home_title	Ghal Bol — pengirim pesan terenkripsi
+hero_title	Obrolan terenkripsi milik Anda.
+hero_lede	Teks 1:1 serta panggilan suara/video — tanpa nomor telepon; kunci dan transkrip di perangkat Anda.
+cta_see	Lihat pengirim pesan
+cta_play	Dapatkan di Play
+hero_alt	Ghal Bol: seketika, privat, pesan dan panggilan langsung antarperangkat
+product_eyebrow	Produk
+product_title	Pengirim pesan Ghal Bol
+product_lead	Produk yang terbit di bawah merek Ghal Bol — teks terenkripsi langsung antarperangkat, tanda terima terkirim dan terbaca, serta panggilan suara/video asli antarrekan yang daring. Nama aplikasi publik adalah Ghal Bol (com.ghalbol).
+feat_e2e_title	Obrolan ujung ke ujung
+feat_e2e_body	Pesan disegel di perangkat Anda. Kotak pengiriman hanya menyimpan teks sandi yang buram sampai penerima mengakuinya.
+feat_call_title	Panggilan suara dan video
+feat_call_body	Panggilan tersambung langsung di LAN bila memungkinkan, jika tidak lewat jembatan koordinasi ringan yang tidak pernah membuka media.
+feat_id_title	Identitas milik perangkat
+feat_id_body	Setiap pemasangan membuat identitas kriptografi lokal. Undang dengan QR atau tautan — tanpa nomor telepon atau masuk lewat jejaring sosial.
+cta_google_play	Google Play
+cta_linux_dl	Unduhan Linux
+invite_eyebrow	Ghal Bol · Undangan
+invite_band_title	Pindai sekali. Sambung saat daring.
+invite_lead	Tamu memindai QR tuan rumah (atau membuka tautan undangan). Tamu menyimpan kunci publik tuan rumah dan menelepon. QR kedua belah pihak tidak pernah wajib.
+invite_step1	Bagikan tautan https://ghalbol.com/connect/… atau QR dari Undang di Ghal Bol.
+invite_step2	Mereka membukanya di Ghal Bol (atau memasang dulu dari Play atau Linux).
+invite_step3	Saat keduanya terjangkau, obrolan dan panggilan tersambung — untuk panggilan, jalur LAN dan WAN berjalan bersamaan.
+plat_eyebrow	Ghal Bol · Platform
+plat_title	Hari ini Android dan Linux
+plat_lead	Paket Windows dibangun dari ruang kerja yang sama. Unduhan publik di situs ini adalah bundel desktop Linux; Android terbit di Google Play sebagai com.ghalbol.
+plat_android	Android
+plat_android_body	Pasang Ghal Bol dari Play. App Links yang terverifikasi membuka undangan langsung ke aplikasi bila memungkinkan.
+cta_open_play	Buka Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Ekstrak arsip rilis, lalu ./install.sh (per pengguna) atau ./run.sh untuk mencoba di tempat.
+names_eyebrow	Nama
+names_title	Merek dagang, perusahaan, merek
+names_body	Gotigin adalah merek dagang (Tempat teknologi bertemu penemuan). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED adalah perusahaannya. Ghal Bol adalah merek produk komunikasi; situs ini ghalbol.com. Pengirim pesan adalah yang terbit hari ini. Nama paket dan domain tetap ghalbol — satu kata. Tidak ada merek camel case yang terpisah.
+linux_eyebrow	Desktop
+linux_title	Ghal Bol untuk Linux
+linux_lead	Bundel produksi x86_64. Ekstrak arsip, lalu jalankan ./install.sh (per pengguna, ke ~/.local) atau ./run.sh untuk mencoba di tempat.
+linux_download	Unduh bundel Linux
+invite_kicker	Undangan
+invite_h1	Gabung di Ghal Bol
+invite_embedded_title	Dibuka di dalam aplikasi lain (mis. WhatsApp)
+invite_embedded_body	Peramban bawaan ini tidak bisa membuka Ghal Bol. Ketuk menu dan buka halaman ini di Chrome, atau salin tautan aplikasi lalu tempel di Ghal Bol → Gabung.
+invite_hint	Ketuk Buka di Ghal Bol di bawah. Jika tidak terjadi apa-apa, salin tautan aplikasi dan tempel di Ghal Bol (Gabung).
+invite_open	Buka di Ghal Bol
+copy_web	Salin tautan web
+copy_app	Salin tautan aplikasi
+invite_install	Pasang aplikasi
+invite_bad	Pakai tautan seperti https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} disalin
+copy_prompt	Salin {label} ini
+label_web	Tautan web
+label_app	Tautan aplikasi
+acct_page_title	Akun — Ghal Bol
+acct_home_aria	Beranda Ghal Bol
+acct_nav_aria	Utama
+acct_lede	Masuk untuk Ghal Bol. Semua pilihan — email, Google, Microsoft, GitHub, atau telepon.
+acct_continue_with	Lanjutkan dengan email, penyedia, atau telepon.
+email	Alamat email
+acct_name_optional	Nama (opsional)
+acct_password	Kata sandi
+acct_continue	Lanjut
+acct_or_continue	atau lanjutkan dengan
+acct_federated	Masuk terfederasi
+acct_phone	Telepon
+acct_mobile	Nomor ponsel
+acct_phone_placeholder	+91…
+acct_send_sms	Kirim kode SMS
+acct_sms_code	Kode SMS
+acct_confirm_code	Konfirmasi kode
+acct_signed_in	Sudah masuk
+acct_signed_in_as	Masuk sebagai
+acct_status_label	Status akun
+acct_resend_verify	Kirim ulang email verifikasi
+acct_sign_out	Keluar
+err_invalid_email	Masukkan alamat email yang valid.
+err_weak_password	Gunakan kata sandi minimal 6 karakter.
+err_wrong_password	Kata sandi salah.
+err_invalid_credential	Email atau kata sandi salah.
+err_popup_closed	Jendela masuk ditutup.
+err_cancelled	Masuk dibatalkan.
+err_unauthorized_domain	Domain ini tidak diizinkan untuk Firebase Auth.
+err_not_allowed	Cara masuk itu belum diaktifkan.
+err_too_many	Terlalu banyak percobaan. Coba lagi nanti.
+err_invalid_phone	Gunakan nomor telepon lengkap dengan kode negara (mis. +91…).
+err_bad_code	Kode SMS itu salah atau kedaluwarsa.
+err_generic	Terjadi kesalahan.
+acct_no_email	(tidak ada email)
+acct_email_verified	Email terverifikasi
+acct_email_unverified	Email belum diverifikasi — periksa kotak masuk Anda
+acct_phone_signed_in	Masuk dengan telepon
+acct_you_are_in	Anda sudah masuk.
+acct_verify_sent	Email verifikasi terkirim — periksa kotak masuk Anda
+notfound_title	Halaman tidak ditemukan — Ghal Bol
+notfound_h1	Halaman tidak ditemukan
+notfound_body	Tidak ada apa-apa di alamat ini. Tautan undangan tampak seperti ghalbol.com/connect/… — periksa apakah tersalin utuh.
+acct_auth_timeout	Tidak dapat menghubungi layanan masuk. Periksa koneksi internet Anda lalu muat ulang halaman.
+acct_sms_expired	Sesi SMS telah berakhir — minta kode baru.
+lang_search_placeholder	Cari {n} bahasa…
+lang_search_label	Cari bahasa
+lang_no_match	Tidak ada yang cocok
+boot_loading	Memuat…
+boot_loading_pct	Memuat {n}%
+boot_starting	Memulai…
+boot_slow	Koneksi yang lambat bisa memakan waktu sedikit lebih lama.
+boot_failed	Halaman ini tidak dapat dimuat. Periksa koneksi Anda.
+boot_failed_start	Halaman ini tidak dapat dimulai. Coba muat ulang paksa.
+boot_no_webgl	Halaman ini memerlukan WebGL, yang dinonaktifkan di peramban ini.
+boot_reload	Muat ulang

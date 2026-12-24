@@ -1,0 +1,365 @@
+# Icelandic — íslenska (is). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Opna
+new_chat	Nýtt spjall
+my_invitation	Boðið mitt
+join	Tengjast
+contacts	Tengiliðir
+blocked_short	Útilokaðir
+delivery_short	Afhending
+app_log	Atvikaskrá
+private_key	Einkalykill
+backup_short	Öryggisafrit
+password_short	Lykilorð
+about_short	Um
+language	Tungumál
+lock	Læsa
+log_out	Skrá út
+older_messages	Eldri skilaboð
+voice_call	Símtal
+video_call	Myndsímtal
+accept	Svara
+mute	Þagga
+end_call	Ljúka símtali
+block	Útiloka
+voice_note	Talskilaboð
+choose_file_short	Velja skrá
+send	Senda
+scan_qr	Skanna QR
+qr_picture	QR-mynd
+chats	Spjall
+invite	Bjóða
+settings	Stillingar
+remove	Fjarlægja
+share	Deila boði
+paste	Líma boðstengil
+paste_body	Límdu ghalbol://- eða https://ghalbol.com/connect/-tengil.
+add	Bæta við tengilið með dreifilykli
+add_body	Gesturinn vistar dreifilykil gestgjafans. Gestgjafinn þarf ekki þinn fyrst.
+none	Engir tengiliðir enn
+blocked	Útilokaðir tengiliðir
+blocked_empty	Engir útilokaðir tengiliðir. Límdu dreifilykil hér fyrir neðan til að útiloka einhvern sem er þegar á listanum þínum.
+blocked_help	Límdu dreifilykil hér fyrir neðan og ýttu á Víxla útilokun til að aflétta útilokun.
+tap_to_resend	Ýttu til að senda aftur
+decline	Hafna
+flip_camera	Snúa myndavél
+camera_on	Kveikja á myndavél
+camera_off	Slökkva á myndavél
+delivery	Afhendingargeymsla
+log	Atvikaskrá
+key	Einkalykill
+key_body	Sláðu inn lykilorð forritsins hér fyrir neðan og birtu svo lykilinn. Gerðu þetta aðeins þar sem enginn sér til.
+backup	Flytja út öryggisafrit
+backup_body	Vistar dulkóðuðu lyklageymsluna. Þú þarft samt lykilorð forritsins til að opna hana á öðru tæki.
+password	Breyta lykilorði
+password_body	Sláðu inn núverandi lykilorð forritsins og svo nýja lykilorðið tvisvar. Eldri öryggisafrit nota áfram gamla lykilorðið, svo flyttu út nýtt öryggisafrit eftir þetta.
+about	Um Ghal Bol
+about_body	Spjallforrit með dulkóðun enda á milli. Hvert tæki geymir sinn eigin spjallferil.
+no_status	Engin staða valin
+save_backup	Vistaðu öryggisafritið
+save_backup_body	Vistaðu dulkóðaða öryggisafritið áður en þú notar spjallið. Ekki er hægt að endurheimta þetta auðkenni án þess og lykilorðs forritsins.
+back	Til baka
+join_go	Tengjast
+add_go	Bæta við tengilið
+add_short	Bæta við
+toggle	Víxla útilokun
+refresh	Endurnýja
+show_key	Sýna lykil
+save	Vista öryggisafrit
+change	Breyta lykilorði
+save_status	Vista stöðu
+speaker	Hátalari
+speaker_off	Slökkt á hátalara
+must_save	Vistaðu öryggisafritið áður en þú heldur áfram.
+enter_password	Sláðu fyrst inn lykilorð forritsins fyrir þetta öryggisafrit.
+choose_file	Veldu skrá með öryggisafriti lyklageymslu.
+press_back_again_exit	Ýttu aftur á Til baka til að hætta
+added	Tengilið bætt við
+saved_prefix	Vistað
+create_identity	Búa til auðkenni
+import_identity	Flytja inn auðkenni
+hint_unlock	Sláðu inn lykilorðið til að opna þetta tæki.
+hint_unlock_long	Sláðu inn lykilorðið til að opna þetta tæki. Lykilorð forritsins dulkóðar auðkennið þitt á þessu tæki og er aldrei sent á netþjón.
+hint_create	Veldu lykilorð og reiknirit. Lykilorð forritsins dulkóðar auðkennið þitt á þessu tæki og er aldrei sent á netþjón.
+hint_import_key	Límdu einkalykil og veldu reiknirit hans (secp256k1, ed25519 eða ecdsa-p256).
+import_existing_key	Flytja inn fyrirliggjandi lykil
+create_new_identity	Búa til nýtt auðkenni
+password_hint	Lykilorð
+private_key_hex	Einkalykill (sextándakerfi)
+show	Sýna
+hide	Fela
+unlock_with_biometrics	Opna með lífkennum
+delete_identity	Eyða auðkenni af þessu tæki
+import_keystore_backup	Flytja inn öryggisafrit lyklageymslu
+import_backup_body	Límdu allt JSON-efni lyklageymslunnar (skráin sem var vistuð sem ghalbol-keystore.json). Notaðu sama lykilorð forritsins og á opnunarskjánum.
+import	Flytja inn
+choose_keystore_backup	Veldu öryggisafrit lyklageymslunnar
+still_unlocking	Enn að opna…
+unlocking	Opnar…
+waiting_for_biometrics	Bíður eftir lífkennum…
+locked_hint	Sláðu inn lykilorðið til að sýna spjallið. Nettengingin helst virk.
+save_backup_first_body	Þetta auðkenni er aðeins til á þessu tæki þar til þú flytur út dulkóðað öryggisafrit. Vistaðu það og geymdu skrána og lykilorð forritsins saman.
+search_contacts	Leita í tengiliðum…
+no_chats_yet	Ekkert spjall enn
+no_chats_body	Skannaðu QR eða límdu boð til að hefja 1:1 spjall.
+no_matches	Engar niðurstöður
+try_different_search	Prófaðu aðra leit.
+select_a_chat	Veldu spjall
+tap_to_open_chat	Ýttu til að opna spjall
+you_key	Þú  {key}
+you	Þú
+contact	Tengiliður
+unknown	Óþekkt
+message	Skilaboð
+no_messages_yet	Engin skilaboð enn
+scan	Skanna
+trust_unknown_text	Þú hefur ekki enn bætt þessum aðila við.
+download	Sækja
+open	Opna
+save_short	Vista
+file	Skrá
+downloaded	Sótt
+downloading	Sækir…
+tap_download	Ýttu á Sækja
+playing	Spilar
+voice_note_secs	Talskilaboð  {secs} s
+voice_note_progress	Talskilaboð  {elapsed} / {total}
+release_to_send	{time} · slepptu til að senda
+unmute	Kveikja á hljóði
+send_a_file	Senda skrá
+joining	Tengist…
+contacts_pane_body	Fólk sem þú spjallar við. Bættu við með dreifilykli, endurnefndu eða fjarlægðu. Útilokun gildir aðeins á þessu tæki.
+nav_contacts	Tengiliðir — bæta við, endurnefna eða fjarlægja með dreifilykli
+nav_blocked	Útilokaðir tengiliðir — fólk sem þú útilokaðir á þessu tæki
+contacts_help_no_chat	Opnaðu fyrst spjall til að endurnefna eða fjarlægja þann tengilið. Sláðu inn nýtt nafn í Birtingarnafn og ýttu á Vista til að endurnefna; skildu nafnið eftir autt og ýttu á Vista til að fjarlægja.
+contacts_help_open_chat	Opið spjall: {key}\nSláðu inn nýtt nafn í Birtingarnafn → Vista til að endurnefna.\nHreinsaðu nafnið og ýttu á Vista til að fjarlægja.
+invite_pane_body	Deildu boðinu þínu svo gestur geti vistað dreifilykilinn þinn og hringt. Þú þarft ekki lykil viðkomandi fyrst.
+show_qr_invitation	Sýna QR-boð
+copy_invitation_link	Afrita boðstengil
+copy_public_key	Afrita dreifilykil
+join_someone	Tengjast einhverjum
+nav_paste_invite	Líma boðstengil eða ghalbol://-URI
+nav_scan_invite	Skanna QR-boð með myndavél
+nav_qr_picture	Tengjast með QR-mynd — PNG eða JPEG
+your_qr_invitation	QR-boðið þitt
+invite_qr_body	QR-kóðinn geymir https://ghalbol.com-boðið þitt (dreifilykil og birtingarnafn). Hinn aðilinn ýtir á Tengjast og skannar kóðann eða límir tengilinn.
+copy_link	Afrita tengil
+invitation_link	Boðstengill
+scan_body	Beindu myndavélinni að QR-boði frá Ghal Bol (https://ghalbol.com/connect/… eða ghalbol://). Forskoðun birtist hér fyrir neðan; skönnun heldur áfram þar til boð er lesið eða þú ferð Til baka.
+scan_again	Skanna aftur
+choose_qr_picture	Veldu QR-mynd
+pictures	Myndir
+your_identity	Auðkennið þitt
+identity_blurb	QR og boðstenglar geyma dreifilykil auðkennis þíns — ekki IP-tölur. Eftir að einhver bætir þér við finnur forritið þig í gegnum samhæfingarþjón, sama Wi‑Fi eða þegar þú tengist viðkomandi.
+identity_detail	Nafnrými: {namespace}\nAuðkenni (deildu þessu):\n{key}
+display_name_title	Birtingarnafn í boðum
+display_name_help	Valfrjálst nafn sem gestir sjá þegar þeir skanna QR-kóðann þinn. Vistað á þessu tæki.
+your_name_optional	Nafnið þitt (valfrjálst)
+save_display_name	Vista birtingarnafn
+backup_title	Öryggisafrit og einkalykill
+nav_show_key	Sýna einkalykil
+nav_export_backup	Flytja út öryggisafrit
+nav_change_password	Breyta lykilorði
+enable_biometric_unlock	Kveikja á opnun með lífkennum
+disable_biometric_unlock	Slökkva á opnun með lífkennum
+secret_help	Lykilorð forritsins þarf til að skoða leynilykilinn. Geymdu öryggisafrit með lykilorðinu þínu.
+nav_language	Tungumál — birtingarmál forritsins
+nav_delivery	Afhendingargeymsla
+nav_log	Atvikaskrá — greining á lotu
+nav_about	Staða og Um
+language_body	Veldu tungumál forritsins. Heiti tungumála á eigin máli þurfa leturgerðirnar sem fylgja forritinu.
+current_password	Núverandi lykilorð
+new_password	Nýtt lykilorð
+confirm_new_password	Staðfesta nýtt lykilorð
+paste_keystore_backup	Líma JSON-öryggisafrit lyklageymslu
+public_key	Dreifilykill
+display_name	Birtingarnafn
+custom_status	Eigin staða
+status_available	Til taks
+status_busy	Upptekin(n)
+status_away	Fjarverandi
+status_in_call	Í símtali
+clear	Hreinsa
+biometric_unlock	Opnun með lífkennum
+biometric_body	Sláðu inn lykilorð forritsins og staðfestu svo með fingrafari eða andliti. Lykilorðið þitt helst dulkóðað í Android Keystore; þú getur alltaf opnað með lykilorðinu.
+enable	Kveikja
+loading_delivery_mailbox	Hleður afhendingarpósthólfi…
+extending_ttl	Lengir TTL…
+changing_password	Breytir lykilorði…
+notify_new_message	Ný skilaboð
+notify_voice_message	Talskilaboð
+notify_file	Skrá
+notify_open_app	Opna Ghal Bol
+notify_incoming_call	Símtal berst
+notify_calling	{name} hringir
+notify_calling_tap_desktop	{name} hringir — ýttu til að svara í Ghal Bol
+notify_unlock_to_receive	Sláðu inn lykilorðið til að taka á móti skilaboðum
+notify_boot_title	Slökkt er á Ghal Bol — þú getur ekki tekið á móti skilaboðum eða símtölum
+notify_boot_body	Síminn þinn endurræstist og því stöðvaðist Ghal Bol. Ýttu hér til að opna forritið og aflæsa því. Þangað til berast ný skilaboð og símtöl ekki til þín.
+notify_update_title	Ghal Bol var uppfært — opnaðu það til að fá áfram skilaboð
+notify_update_body	Uppfærslan lokaði Ghal Bol. Ýttu hér til að opna forritið og aflæsa því. Þangað til berast ný skilaboð og símtöl ekki til þín.
+biometric_prompt_title	Opna Ghal Bol
+biometric_prompt_subtitle	Staðfestu með lífkennum
+biometric_use_password	Nota lykilorð
+fmt_error_detail	{reason} ({detail})
+err_camera	Ekki var hægt að nota myndavélina.
+err_video	Ekki var hægt að senda eða sýna myndskeið.
+err_sound	Ekki var hægt að taka upp eða spila hljóð.
+err_voice_note	Ekki var hægt að taka upp, senda eða spila talskilaboðin.
+err_call	Ekki tókst að tengja símtalið eða halda því áfram.
+err_file	Ekki var hægt að senda, taka á móti eða vista skrána.
+err_picture	Ekki var hægt að lesa myndina.
+err_invite	Ekki var hægt að lesa þetta boð.
+err_identity	Ekki var hægt að opna eða vista auðkennið þitt.
+err_security	Öryggisathugun mistókst.
+err_network	Ekki náðist samband við Ghal Bol-netið.
+err_message	Ekki var hægt að vinna úr skilaboðunum.
+err_storage	Ekki var hægt að lesa eða skrifa gögn á þessu tæki.
+err_other	Eitthvað fór úrskeiðis.
+msg_algorithm_line	Reiknirit: {name}
+msg_app_password_required	Lykilorð forritsins er áskilið.
+msg_app_password_too_long	Lykilorð forritsins er of langt.
+msg_app_namespace_required	Nafnrými forritsins er áskilið.
+msg_invalid_app_namespace	Ógilt nafnrými forritsins.
+msg_too_many_unlock_attempts	Of margar tilraunir til að opna. Reyndu aftur eftir smástund.
+msg_wrong_password	Rangt lykilorð, eða vistuðu gögnin eru skemmd.
+msg_biometric_not_available	Opnun með lífkennum er ekki í boði.
+msg_biometric_enabled	Kveikt á opnun með lífkennum. Þú getur opnað af auðkennisskjánum.
+msg_identity_deleted	Auðkenni eytt af þessu tæki
+msg_backup_imported	Öryggisafrit flutt inn
+msg_backup_saved_path	Vistað: {path}. Geymdu þessa skrá og lykilorð forritsins. Eldri öryggisafrit nota áfram lykilorðið sem þau voru flutt út með.
+msg_backup_saved_downloads	Vistað í Niðurhal sem ghalbol-keystore.json (einnig geymt í skrám forritsins). Geymdu þessa skrá og lykilorð forritsins. Eldri öryggisafrit nota áfram lykilorðið sem þau voru flutt út með.
+msg_backup_file_too_large	Öryggisafritið er stærra en {mb} MB
+msg_backup_paste_too_large	Límda öryggisafritið er stærra en {mb} MB
+msg_paste_keystore_backup	Límdu JSON-öryggisafrit lyklageymslunnar.
+msg_not_a_backup_json	Þetta lítur ekki út eins og JSON-öryggisafrit af lyklageymslu Ghal Bol.
+msg_not_a_backup_file	Þessi skrá er ekki JSON-öryggisafrit lyklageymslu.
+msg_reveal_key_warning	Hver sem hefur þennan lykil og lykilorðið þitt getur stjórnað þessu auðkenni.
+msg_password_changed	Lykilorði breytt. Flyttu út nýtt öryggisafrit. Eldri öryggisafrit nota áfram gamla lykilorðið.
+msg_enter_current_and_new	Sláðu inn núverandi lykilorð og nýtt lykilorð.
+msg_passwords_do_not_match	Nýja lykilorðið og staðfestingin passa ekki saman.
+msg_choose_different_password	Veldu annað lykilorð.
+msg_still_changing_password	Enn að breyta lykilorði…
+msg_unlock_to_send	Opnaðu til að senda skilaboð.
+msg_unlock_app_to_send	Opnaðu forritið til að senda skilaboð.
+msg_select_chat_first	Veldu fyrst spjall
+msg_message_too_long	Skilaboðin eru of löng (hámark {kb} KB).
+msg_could_not_load_chat	Ekki tókst að hlaða spjalli: {error}
+msg_network_error	Net: {error}
+msg_paste_invitation	Límdu boðstengil.
+msg_join_in_progress	Tenging er þegar í gangi.
+msg_could_not_start_join	Ekki tókst að hefja tengingu.
+msg_joined	Tengt við {key}
+msg_contact_added	Tengilið bætt við
+msg_added	Bætt við
+msg_removed	Fjarlægt
+msg_renamed	Endurnefnt
+msg_blocked	Útilokað
+msg_unblocked	Útilokun aflétt
+msg_open_chat_first	Opnaðu fyrst spjall og endurnefndu eða fjarlægðu svo tengiliðinn.
+msg_invitation_link_empty	Boðstengillinn er auður.
+msg_invitation_copied	Boð afritað
+msg_invitation_copied_join	Boð afritað. Límdu það á hinu tækinu undir Tengjast.
+msg_public_key_copied	Dreifilykill afritaður
+msg_point_camera	Beindu myndavélinni að QR-boði…
+msg_scan_stopped	Skönnun stöðvuð
+msg_no_picture_chosen	Engin mynd valin
+msg_no_picture_was_chosen	Engin mynd var valin.
+msg_no_file_chosen	Engin skrá var valin.
+msg_no_qr_in_picture	Enginn QR-kóði á myndinni
+msg_qr_scan_not_available	QR-skönnun með myndavél er ekki í boði á þessu tæki
+msg_qr_picture_not_available	Lestur QR-mynda er ekki í boði á þessu tæki
+msg_picture_too_large	Myndin er of stór til að skanna.
+msg_picture_resolution_too_high	Upplausn myndarinnar er of há til að skanna.
+msg_empty_picture	Myndin er auð.
+msg_file_path_not_allowed	Þessi skráarslóð er ekki leyfð.
+msg_chosen_file_too_large	Valda skráin er stærri en {mb} MB
+msg_file_queued	Skrá í biðröð
+msg_downloading	Sækir
+msg_resent	Sent aftur
+msg_opened	Opnað
+msg_playing	Spilar
+msg_stopped	Stöðvað
+msg_saved_to	Vistað í {path}
+msg_saved_to_downloads_as	Vistað í Niðurhal sem {name}
+msg_could_not_save_attachment	Ekki tókst að vista viðhengi: {error}
+msg_attachment_missing	Viðhengisskrá vantar
+msg_attachment_too_large_to_save	Viðhengisskráin er of stór til að vista
+msg_attachment_too_large	Viðhengisskráin er of stór.
+msg_attachment_empty	Viðhengið er autt.
+msg_attachment_offer_expired	Viðhengið er ekki lengur í boði.
+msg_attachment_offer_not_found	Viðhengið fannst ekki.
+msg_attachment_fetch_in_progress	Þegar er verið að sækja viðhengið.
+msg_file_not_on_device	Þessi skrá er ekki enn á þessu tæki.
+msg_no_failed_to_resend	Engin misheppnuð skilaboð til að senda aftur.
+msg_recording_too_short	Upptakan er of stutt
+msg_recording_discarded	Upptöku hent
+msg_recording_empty	Upptakan er auð.
+msg_voice_note_sent	Talskilaboð send
+msg_microphone_on	Kveikt á hljóðnema
+msg_microphone_off	Slökkt á hljóðnema
+msg_microphone_unavailable	Hljóðnemi ekki tiltækur
+msg_no_microphone	Enginn hljóðnemi fannst.
+msg_no_speaker	Enginn hátalari fannst.
+msg_no_output_device	Ekkert sjálfgefið hljóðúttakstæki fannst.
+msg_no_camera	Engin myndavél fannst.
+msg_camera_still_stopping	Myndavélin er enn að stöðvast — reyndu aftur
+msg_camera_flip_android_only	Aðeins er hægt að snúa myndavélinni á Android í myndsímtali
+msg_no_video_camera_to_flip	Engin virk myndavél til að snúa
+msg_no_active_call	Ekkert virkt símtal
+msg_no_active_call_lower	Ekkert virkt símtal.
+msg_no_incoming_call	Ekkert símtal að berast
+msg_no_call_to_accept	Ekkert símtal til að svara.
+msg_no_outgoing_call	Ekkert útsímtal í gangi.
+msg_call_already_active	Símtal við þennan tengilið er þegar í gangi.
+msg_too_many_calls	Of mörg símtöl í gangi.
+msg_peer_busy	Hinn aðilinn er upptekinn.
+msg_no_connect_session	Engin tenging við hinn aðilann enn.
+msg_no_connect_session_wait	Engin tenging við hinn aðilann enn — bíddu þar til tengingu er komið á.
+msg_message_empty	Skilaboðin eru auð.
+msg_message_body_empty	Meginmál skilaboðanna er autt.
+msg_public_key_invalid	Dreifilykillinn er ekki gildur.
+msg_invalid_peer	Auðkenni hins aðilans er ógilt.
+msg_invalid_recipient	Viðtakandinn er ógildur.
+msg_peer_is_self	Þú getur ekki bætt eigin auðkenni við sem tengilið.
+msg_not_an_invite	Þetta er ekki boð frá Ghal Bol.
+msg_invite_too_long	Boðstengillinn er of langur.
+msg_not_unlocked	Forritið hefur ekki verið opnað.
+msg_identity_not_unlocked	Auðkennið hefur ekki verið opnað.
+msg_delivery_stopped	Afhending skilaboða er stöðvuð.
+msg_p2p_not_running	Bein tenging er ekki í gangi.
+msg_not_available	Ekki í boði.
+msg_status_cleared	Staða hreinsuð
+msg_status_saved	Staða vistuð: {status}
+msg_display_name_cleared	Birtingarnafn hreinsað
+msg_display_name_saved	Birtingarnafn vistað — ný boð innihalda það
+msg_ttl_extended	TTL lengt
+msg_no_log_lines	Engar færslur enn.
+msg_delivery_mailbox	Afhendingarpósthólf
+msg_delivery_connected	Tengt: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kvóti: {used} / {total} ({percent}%)
+msg_delivery_stored	Vistuð skilaboð: {count}
+msg_alternate_path	Notar aðra leið til að ná í Ghal Bol.
+msg_no_network	Ekkert net — skilaboð bíða í biðröð þar til tækið er nettengt.
+msg_network_blocked_locally	Þetta net virðist lokað staðbundið (Wi‑Fi-innskráning eða DNS). Skilaboð bíða í biðröð.
+msg_hosts_blocked	Netþjónar Ghal Bol virðast lokaðir á þessu neti. Reynir aðra leið ef Tor er í boði.
+msg_delivery_offline	Afhending ótengd — skilaboð í biðröð; viðtakandinn fær þau þegar pósthólfið næst.
+msg_delivery_offline_error	Afhending ótengd — skilaboð í biðröð. {error}
+msg_queued_until_online	Í biðröð þar til nettenging næst
+msg_banner_incoming	Símtal berst · {name}
+msg_banner_calling	Hringir í {name}…
+msg_banner_connecting	Tengist · {name}
+msg_banner_voice	Símtal · {name} · Dulkóðað enda á milli
+msg_banner_video	Myndsímtal · {name} · Dulkóðað enda á milli
+msg_calling	Hringir…
+msg_preview_voice	Talskilaboð {time}
+msg_preview_available	Til taks
+msg_preview_busy	Upptekin(n)
+msg_preview_away	Fjarverandi
+msg_preview_in_call	Í símtali
+msg_call_voice	Símtal
+msg_call_video	Myndsímtal
+msg_call_missed_voice	Ósvarað símtal
+msg_call_missed_video	Ósvarað myndsímtal
+msg_call_cancelled	{kind} · hætt við
+msg_call_duration	{kind} · {time}

@@ -1,0 +1,365 @@
+# Dutch — Nederlands (nl). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Ontgrendelen
+new_chat	Nieuwe chat
+my_invitation	Mijn uitnodiging
+join	Deelnemen
+contacts	Contacten
+blocked_short	Geblokkeerd
+delivery_short	Bezorging
+app_log	App-logboek
+private_key	Privésleutel
+backup_short	Back-up
+password_short	Wachtwoord
+about_short	Over
+language	Taal
+lock	Vergrendelen
+log_out	Afmelden
+older_messages	Oudere berichten
+voice_call	Spraakoproep
+video_call	Video-oproep
+accept	Opnemen
+mute	Dempen
+end_call	Ophangen
+block	Blokkeren
+voice_note	Spraakbericht
+choose_file_short	Bestand kiezen
+send	Versturen
+scan_qr	QR scannen
+qr_picture	QR-afbeelding
+chats	Chats
+invite	Uitnodigen
+settings	Instellingen
+remove	Verwijderen
+share	Uitnodiging delen
+paste	Uitnodigingslink plakken
+paste_body	Plak een ghalbol://- of https://ghalbol.com/connect/-link.
+add	Contact toevoegen met openbare sleutel
+add_body	De gast bewaart de openbare sleutel van de host. De host heeft die van jou niet eerst nodig.
+none	Nog geen contacten
+blocked	Geblokkeerde contacten
+blocked_empty	Geen geblokkeerde contacten. Plak hieronder een openbare sleutel om iemand uit je lijst te blokkeren.
+blocked_help	Plak hieronder een openbare sleutel en tik op Blokkering wisselen om te deblokkeren.
+tap_to_resend	Tik om opnieuw te versturen
+decline	Weigeren
+flip_camera	Camera wisselen
+camera_on	Camera aan
+camera_off	Camera uit
+delivery	Bezorgopslag
+log	App-logboek
+key	Privésleutel
+key_body	Voer hieronder je app-wachtwoord in en toon dan de sleutel. Doe dit alleen op een plek waar niemand meekijkt.
+backup	Back-up exporteren
+backup_body	Slaat de versleutelde sleutelopslag op. Om die op een ander apparaat te ontgrendelen heb je nog steeds je app-wachtwoord nodig.
+password	Wachtwoord wijzigen
+password_body	Typ je huidige app-wachtwoord en daarna twee keer het nieuwe wachtwoord. Oudere back-ups gebruiken nog het oude wachtwoord, dus exporteer daarna een nieuwe back-up.
+about	Over Ghal Bol
+about_body	End-to-end versleutelde messenger. Elk apparaat bewaart zijn eigen gespreksgeschiedenis.
+no_status	Geen status ingesteld
+save_backup	Back-up opslaan
+save_backup_body	Sla de versleutelde back-up op voordat je gaat chatten. Zonder die back-up en je app-wachtwoord kan deze identiteit niet worden hersteld.
+back	Terug
+join_go	Deelnemen
+add_go	Contact toevoegen
+add_short	Toevoegen
+toggle	Blokkering wisselen
+refresh	Vernieuwen
+show_key	Sleutel tonen
+save	Back-up opslaan
+change	Wachtwoord wijzigen
+save_status	Status opslaan
+speaker	Luidspreker
+speaker_off	Luidspreker uit
+must_save	Sla de back-up op voordat je verdergaat.
+enter_password	Voer eerst het app-wachtwoord voor deze back-up in.
+choose_file	Kies een back-upbestand van de sleutelopslag.
+press_back_again_exit	Druk nogmaals op Terug om af te sluiten
+added	Contact toegevoegd
+saved_prefix	Opgeslagen
+create_identity	Identiteit maken
+import_identity	Identiteit importeren
+hint_unlock	Voer je wachtwoord in om dit apparaat te ontgrendelen.
+hint_unlock_long	Voer je wachtwoord in om dit apparaat te ontgrendelen. Het app-wachtwoord versleutelt je identiteit op dit apparaat en wordt nooit naar een server gestuurd.
+hint_create	Kies een wachtwoord en een algoritme. Het app-wachtwoord versleutelt je identiteit op dit apparaat en wordt nooit naar een server gestuurd.
+hint_import_key	Plak een privésleutel en kies het algoritme ervan (secp256k1, ed25519 of ecdsa-p256).
+import_existing_key	Bestaande sleutel importeren
+create_new_identity	Nieuwe identiteit maken
+password_hint	Wachtwoord
+private_key_hex	Privésleutel (hex)
+show	Tonen
+hide	Verbergen
+unlock_with_biometrics	Ontgrendelen met biometrie
+delete_identity	Identiteit op dit apparaat verwijderen
+import_keystore_backup	Back-up van sleutelopslag importeren
+import_backup_body	Plak de volledige JSON van de sleutelopslag (het bestand dat is opgeslagen als ghalbol-keystore.json). Gebruik hetzelfde app-wachtwoord als op het ontgrendelscherm.
+import	Importeren
+choose_keystore_backup	Kies je back-up van de sleutelopslag
+still_unlocking	Nog bezig met ontgrendelen…
+unlocking	Ontgrendelen…
+waiting_for_biometrics	Wachten op biometrie…
+locked_hint	Voer je wachtwoord in om je chats te zien. De netwerkverbinding blijft actief.
+save_backup_first_body	Deze identiteit bestaat alleen op dit apparaat totdat je een versleutelde back-up exporteert. Sla die op en bewaar het bestand samen met je app-wachtwoord.
+search_contacts	Contacten zoeken…
+no_chats_yet	Nog geen chats
+no_chats_body	Scan een QR-code of plak een uitnodiging om een 1:1-chat te starten.
+no_matches	Geen resultaten
+try_different_search	Probeer een andere zoekopdracht.
+select_a_chat	Kies een chat
+tap_to_open_chat	Tik om de chat te openen
+you_key	Jij  {key}
+you	Jij
+contact	Contact
+unknown	Onbekend
+message	Bericht
+no_messages_yet	Nog geen berichten
+scan	Scannen
+trust_unknown_text	Je hebt deze persoon nog niet toegevoegd.
+download	Downloaden
+open	Openen
+save_short	Opslaan
+file	Bestand
+downloaded	Gedownload
+downloading	Downloaden…
+tap_download	Tik op Downloaden
+playing	Speelt af
+voice_note_secs	Spraakbericht  {secs} s
+voice_note_progress	Spraakbericht  {elapsed} / {total}
+release_to_send	{time} · loslaten om te versturen
+unmute	Dempen opheffen
+send_a_file	Bestand versturen
+joining	Deelnemen…
+contacts_pane_body	Mensen met wie je chat. Toevoegen met openbare sleutel, hernoemen of verwijderen. Blokkeren geldt alleen op dit apparaat.
+nav_contacts	Contacten — toevoegen, hernoemen of verwijderen met openbare sleutel
+nav_blocked	Geblokkeerde contacten — mensen die je op dit apparaat hebt geblokkeerd
+contacts_help_no_chat	Open eerst een chat om dat contact te hernoemen of te verwijderen. Typ een nieuwe naam bij Weergavenaam en tik op Opslaan om te hernoemen; laat de naam leeg en tik op Opslaan om te verwijderen.
+contacts_help_open_chat	Open chat: {key}\nTyp een nieuwe naam bij Weergavenaam → Opslaan om te hernoemen.\nMaak de naam leeg en tik op Opslaan om te verwijderen.
+invite_pane_body	Deel je uitnodiging zodat een gast je openbare sleutel kan bewaren en je kan bellen. Je hebt die van hen niet eerst nodig.
+show_qr_invitation	QR-uitnodiging tonen
+copy_invitation_link	Uitnodigingslink kopiëren
+copy_public_key	Openbare sleutel kopiëren
+join_someone	Bij iemand deelnemen
+nav_paste_invite	Uitnodigingslink of ghalbol://-URI plakken
+nav_scan_invite	Uitnodigings-QR scannen met de camera
+nav_qr_picture	Deelnemen via QR-afbeelding — PNG of JPEG
+your_qr_invitation	Jouw QR-uitnodiging
+invite_qr_body	De QR-code bevat je https://ghalbol.com-uitnodiging (openbare sleutel en weergavenaam). De ander tikt op Deelnemen en scant deze code, of plakt de link.
+copy_link	Link kopiëren
+invitation_link	Uitnodigingslink
+scan_body	Richt de camera op een Ghal Bol-uitnodigings-QR (https://ghalbol.com/connect/… of ghalbol://). Hieronder zie je het live beeld; het scannen gaat door tot een uitnodiging is gelezen of je op Terug tikt.
+scan_again	Opnieuw scannen
+choose_qr_picture	Kies een QR-afbeelding
+pictures	Afbeeldingen
+your_identity	Jouw identiteit
+identity_blurb	QR-codes en uitnodigingslinks bevatten de openbare sleutel van je identiteit — geen IP-adressen. Nadat iemand je heeft toegevoegd, vindt de app je via de coördinatieserver, hetzelfde wifi-netwerk of wanneer jij verbinding met diegene maakt.
+identity_detail	Naamruimte: {namespace}\nIdentiteit (deel deze):\n{key}
+display_name_title	Weergavenaam in uitnodigingen
+display_name_help	Optionele naam die gasten zien als ze je QR-code scannen. Wordt op dit apparaat opgeslagen.
+your_name_optional	Je naam (optioneel)
+save_display_name	Weergavenaam opslaan
+backup_title	Back-up en privésleutel
+nav_show_key	Privésleutel tonen
+nav_export_backup	Back-up exporteren
+nav_change_password	Wachtwoord wijzigen
+enable_biometric_unlock	Biometrisch ontgrendelen inschakelen
+disable_biometric_unlock	Biometrisch ontgrendelen uitschakelen
+secret_help	Het app-wachtwoord is nodig om het geheim te bekijken. Bewaar back-ups samen met je wachtwoord.
+nav_language	Taal — weergavetaal van deze app
+nav_delivery	Bezorgopslag
+nav_log	App-logboek — diagnose van deze sessie
+nav_about	Beschikbaarheid en Over
+language_body	Kies de taal van deze app. Namen in het eigen schrift hebben de meegeleverde lettertypen nodig.
+current_password	Huidig wachtwoord
+new_password	Nieuw wachtwoord
+confirm_new_password	Nieuw wachtwoord bevestigen
+paste_keystore_backup	JSON-back-up van sleutelopslag plakken
+public_key	Openbare sleutel
+display_name	Weergavenaam
+custom_status	Eigen status
+status_available	Beschikbaar
+status_busy	Bezet
+status_away	Afwezig
+status_in_call	In gesprek
+clear	Wissen
+biometric_unlock	Biometrisch ontgrendelen
+biometric_body	Voer je app-wachtwoord in en bevestig daarna met vingerafdruk of gezicht. Je wachtwoord blijft versleuteld in de Android Keystore; je kunt altijd nog met je wachtwoord ontgrendelen.
+enable	Inschakelen
+loading_delivery_mailbox	Bezorgpostvak laden…
+extending_ttl	TTL verlengen…
+changing_password	Wachtwoord wijzigen…
+notify_new_message	Nieuw bericht
+notify_voice_message	Spraakbericht
+notify_file	Bestand
+notify_open_app	Ghal Bol openen
+notify_incoming_call	Inkomende oproep
+notify_calling	{name} belt
+notify_calling_tap_desktop	{name} belt — tik om op te nemen in Ghal Bol
+notify_unlock_to_receive	Voer je wachtwoord in om berichten te ontvangen
+notify_boot_title	Ghal Bol staat uit — je kunt geen berichten of oproepen ontvangen
+notify_boot_body	Je telefoon is opnieuw opgestart, daardoor is Ghal Bol gestopt. Tik hier om de app te openen en te ontgrendelen. Tot die tijd komen nieuwe berichten en oproepen niet bij je aan.
+notify_update_title	Ghal Bol is bijgewerkt — open de app om berichten te blijven ontvangen
+notify_update_body	De update heeft Ghal Bol gesloten. Tik hier om de app te openen en te ontgrendelen. Tot die tijd komen nieuwe berichten en oproepen niet bij je aan.
+biometric_prompt_title	Ghal Bol ontgrendelen
+biometric_prompt_subtitle	Bevestig met biometrie
+biometric_use_password	Wachtwoord gebruiken
+fmt_error_detail	{reason} ({detail})
+err_camera	De camera kon niet worden gebruikt.
+err_video	De video kon niet worden verstuurd of getoond.
+err_sound	Geluid kon niet worden opgenomen of afgespeeld.
+err_voice_note	Het spraakbericht kon niet worden opgenomen, verstuurd of afgespeeld.
+err_call	De oproep kon niet worden verbonden of voortgezet.
+err_file	Het bestand kon niet worden verstuurd, ontvangen of opgeslagen.
+err_picture	De afbeelding kon niet worden gelezen.
+err_invite	Deze uitnodiging kon niet worden gelezen.
+err_identity	Je identiteit kon niet worden geopend of opgeslagen.
+err_security	Een beveiligingscontrole is mislukt.
+err_network	Het Ghal Bol-netwerk is niet bereikbaar.
+err_message	Het bericht kon niet worden verwerkt.
+err_storage	Gegevens op dit apparaat konden niet worden gelezen of geschreven.
+err_other	Er ging iets mis.
+msg_algorithm_line	Algoritme: {name}
+msg_app_password_required	App-wachtwoord is verplicht.
+msg_app_password_too_long	App-wachtwoord is te lang.
+msg_app_namespace_required	App-naamruimte is verplicht.
+msg_invalid_app_namespace	Ongeldige app-naamruimte.
+msg_too_many_unlock_attempts	Te veel ontgrendelpogingen. Probeer het zo opnieuw.
+msg_wrong_password	Verkeerd wachtwoord, of de opgeslagen gegevens zijn beschadigd.
+msg_biometric_not_available	Biometrisch ontgrendelen is niet beschikbaar.
+msg_biometric_enabled	Biometrisch ontgrendelen is ingeschakeld. Je kunt ontgrendelen vanaf het identiteitsscherm.
+msg_identity_deleted	Identiteit van dit apparaat verwijderd
+msg_backup_imported	Back-up geïmporteerd
+msg_backup_saved_path	Opgeslagen in {path}. Bewaar dit bestand en je app-wachtwoord. Oudere back-ups gebruiken nog het wachtwoord waarmee ze zijn geëxporteerd.
+msg_backup_saved_downloads	Opgeslagen in Downloads als ghalbol-keystore.json (ook bewaard in de app-bestanden). Bewaar dit bestand en je app-wachtwoord. Oudere back-ups gebruiken nog het wachtwoord waarmee ze zijn geëxporteerd.
+msg_backup_file_too_large	Back-upbestand is groter dan {mb} MB
+msg_backup_paste_too_large	Geplakte back-up is groter dan {mb} MB
+msg_paste_keystore_backup	Plak de JSON-back-up van de sleutelopslag.
+msg_not_a_backup_json	Dit lijkt geen JSON-back-up van een Ghal Bol-sleutelopslag.
+msg_not_a_backup_file	Dit bestand is geen JSON-back-up van een sleutelopslag.
+msg_reveal_key_warning	Iedereen met deze sleutel en je wachtwoord kan deze identiteit overnemen.
+msg_password_changed	Wachtwoord gewijzigd. Exporteer een nieuwe back-up. Oudere back-ups gebruiken nog het oude wachtwoord.
+msg_enter_current_and_new	Voer het huidige wachtwoord en een nieuw wachtwoord in.
+msg_passwords_do_not_match	Nieuw wachtwoord en bevestiging komen niet overeen.
+msg_choose_different_password	Kies een ander wachtwoord.
+msg_still_changing_password	Nog bezig met wachtwoord wijzigen…
+msg_unlock_to_send	Ontgrendel om berichten te versturen.
+msg_unlock_app_to_send	Ontgrendel de app om berichten te versturen.
+msg_select_chat_first	Kies eerst een chat
+msg_message_too_long	Bericht is te lang (max. {kb} KB).
+msg_could_not_load_chat	Chat kon niet worden geladen: {error}
+msg_network_error	Netwerk: {error}
+msg_paste_invitation	Plak een uitnodigingslink.
+msg_join_in_progress	Deelnemen is al bezig.
+msg_could_not_start_join	Deelnemen kon niet worden gestart.
+msg_joined	Deelgenomen: {key}
+msg_contact_added	Contact toegevoegd
+msg_added	Toegevoegd
+msg_removed	Verwijderd
+msg_renamed	Hernoemd
+msg_blocked	Geblokkeerd
+msg_unblocked	Gedeblokkeerd
+msg_open_chat_first	Open eerst een chat en hernoem of verwijder dan dat contact.
+msg_invitation_link_empty	Uitnodigingslink is leeg.
+msg_invitation_copied	Uitnodiging gekopieerd
+msg_invitation_copied_join	Uitnodiging gekopieerd. Plak die op het andere apparaat onder Deelnemen.
+msg_public_key_copied	Openbare sleutel gekopieerd
+msg_point_camera	Richt de camera op een uitnodigings-QR…
+msg_scan_stopped	Scannen gestopt
+msg_no_picture_chosen	Geen afbeelding gekozen
+msg_no_picture_was_chosen	Er is geen afbeelding gekozen.
+msg_no_file_chosen	Er is geen bestand gekozen.
+msg_no_qr_in_picture	Geen QR-code in die afbeelding
+msg_qr_scan_not_available	QR scannen met de camera is niet beschikbaar op dit apparaat
+msg_qr_picture_not_available	QR-codes uit afbeeldingen lezen is niet beschikbaar op dit apparaat
+msg_picture_too_large	De afbeelding is te groot om te scannen.
+msg_picture_resolution_too_high	De resolutie van de afbeelding is te hoog om te scannen.
+msg_empty_picture	De afbeelding is leeg.
+msg_file_path_not_allowed	Dat bestandspad is niet toegestaan.
+msg_chosen_file_too_large	Het gekozen bestand is groter dan {mb} MB
+msg_file_queued	Bestand in wachtrij
+msg_downloading	Downloaden
+msg_resent	Opnieuw verstuurd
+msg_opened	Geopend
+msg_playing	Speelt af
+msg_stopped	Gestopt
+msg_saved_to	Opgeslagen in {path}
+msg_saved_to_downloads_as	Opgeslagen in Downloads als {name}
+msg_could_not_save_attachment	Bijlage kon niet worden opgeslagen: {error}
+msg_attachment_missing	Het bijlagebestand ontbreekt
+msg_attachment_too_large_to_save	De bijlage is te groot om op te slaan
+msg_attachment_too_large	Het bijlagebestand is te groot.
+msg_attachment_empty	De bijlage is leeg.
+msg_attachment_offer_expired	Het aangeboden bestand is verlopen.
+msg_attachment_offer_not_found	Het aangeboden bestand is niet gevonden.
+msg_attachment_fetch_in_progress	De bijlage wordt al opgehaald.
+msg_file_not_on_device	Dat bestand staat nog niet op dit apparaat.
+msg_no_failed_to_resend	Er is geen mislukt bericht om opnieuw te versturen.
+msg_recording_too_short	Opname te kort
+msg_recording_discarded	Opname verwijderd
+msg_recording_empty	De opname is leeg.
+msg_voice_note_sent	Spraakbericht verstuurd
+msg_microphone_on	Microfoon aan
+msg_microphone_off	Microfoon uit
+msg_microphone_unavailable	Microfoon niet beschikbaar
+msg_no_microphone	Geen microfoon gevonden.
+msg_no_speaker	Geen luidspreker gevonden.
+msg_no_output_device	Geen standaard audio-uitgang gevonden.
+msg_no_camera	Geen camera gevonden.
+msg_camera_still_stopping	De camera stopt nog — probeer het opnieuw
+msg_camera_flip_android_only	Camera wisselen kan alleen op Android tijdens een video-oproep
+msg_no_video_camera_to_flip	Geen actieve videocamera om te wisselen
+msg_no_active_call	Geen actieve oproep
+msg_no_active_call_lower	Er is geen actieve oproep.
+msg_no_incoming_call	Geen inkomende oproep
+msg_no_call_to_accept	Er is geen oproep om op te nemen.
+msg_no_outgoing_call	Er is geen uitgaande oproep.
+msg_call_already_active	Er is al een oproep met dit contact actief.
+msg_too_many_calls	Te veel actieve oproepen.
+msg_peer_busy	De ander is bezet.
+msg_no_connect_session	Nog geen verbinding met deze persoon.
+msg_no_connect_session_wait	Nog geen verbinding met deze persoon — wacht tot die er is.
+msg_message_empty	Het bericht is leeg.
+msg_message_body_empty	De berichttekst is leeg.
+msg_public_key_invalid	De openbare sleutel is ongeldig.
+msg_invalid_peer	Ongeldig contact.
+msg_invalid_recipient	Ongeldige ontvanger.
+msg_peer_is_self	Je kunt jezelf niet als contact toevoegen.
+msg_not_an_invite	Dit is geen Ghal Bol-uitnodiging.
+msg_invite_too_long	De uitnodigingslink is te lang.
+msg_not_unlocked	De app is niet ontgrendeld.
+msg_identity_not_unlocked	De identiteit is niet ontgrendeld.
+msg_delivery_stopped	De bezorging is gestopt.
+msg_p2p_not_running	De directe verbinding (P2P) is niet actief.
+msg_not_available	Niet beschikbaar.
+msg_status_cleared	Status gewist
+msg_status_saved	Status opgeslagen: {status}
+msg_display_name_cleared	Weergavenaam gewist
+msg_display_name_saved	Weergavenaam opgeslagen — nieuwe uitnodigingen bevatten die
+msg_ttl_extended	TTL verlengd
+msg_no_log_lines	Nog geen logregels.
+msg_delivery_mailbox	Bezorgpostvak
+msg_delivery_connected	Verbonden: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Quotum: {used} / {total} ({percent}%)
+msg_delivery_stored	Opgeslagen berichten: {count}
+msg_alternate_path	Ghal Bol wordt via een alternatieve route bereikt.
+msg_no_network	Geen netwerk — berichten blijven in de wachtrij tot het apparaat online is.
+msg_network_blocked_locally	Dit netwerk lijkt lokaal geblokkeerd (wifi-aanmelding of DNS). Berichten blijven in de wachtrij.
+msg_hosts_blocked	Ghal Bol-servers lijken op dit netwerk geblokkeerd. Er wordt een alternatieve route geprobeerd als Tor beschikbaar is.
+msg_delivery_offline	Bezorging offline — bericht in wachtrij; het contact krijgt het zodra het postvak bereikbaar is.
+msg_delivery_offline_error	Bezorging offline — bericht in wachtrij. {error}
+msg_queued_until_online	In wachtrij tot je online bent
+msg_banner_incoming	Inkomende oproep · {name}
+msg_banner_calling	{name} bellen…
+msg_banner_connecting	Verbinden · {name}
+msg_banner_voice	Spraakoproep · {name} · End-to-end versleuteld
+msg_banner_video	Video-oproep · {name} · End-to-end versleuteld
+msg_calling	Bellen…
+msg_preview_voice	Spraakbericht {time}
+msg_preview_available	Beschikbaar
+msg_preview_busy	Bezet
+msg_preview_away	Afwezig
+msg_preview_in_call	In gesprek
+msg_call_voice	Spraakoproep
+msg_call_video	Video-oproep
+msg_call_missed_voice	Gemiste spraakoproep
+msg_call_missed_video	Gemiste video-oproep
+msg_call_cancelled	{kind} · geannuleerd
+msg_call_duration	{kind} · {time}

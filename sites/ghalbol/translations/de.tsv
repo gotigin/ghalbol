@@ -1,0 +1,128 @@
+# de. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Menü
+close	Schließen
+nav_site	Website
+nav_messenger	Messenger
+nav_linux	Linux
+privacy	Datenschutz
+nav_play	Play Store
+login	Anmelden
+play	Play
+home	Startseite
+account	Konto
+logout	Abmelden
+terms	Bedingungen
+support	Support
+data_deletion	Datenlöschung
+cancellation	Kündigung
+about	Über uns
+back_home	Zurück zur Startseite
+anonymous	Anonym
+home_title	Ghal Bol — verschlüsselter Messenger
+hero_title	Verschlüsselter Chat, der Ihnen gehört.
+hero_lede	1:1-Text sowie Sprach- und Videoanrufe — ohne Telefonnummer, Schlüssel und Mitschriften auf Ihrem Gerät.
+cta_see	Messenger ansehen
+cta_play	Bei Play holen
+hero_alt	Ghal Bol: Echtzeit, privat, Peer-to-Peer-Nachrichten und Anrufe
+product_eyebrow	Produkt
+product_title	Messenger Ghal Bol
+product_lead	Das Produkt, das unter der Marke Ghal Bol ausgeliefert wird — Peer-to-Peer verschlüsselter Text, Zustell- und Lesebestätigungen sowie native Sprach- und Videoanrufe zwischen erreichbaren Gegenstellen. Der öffentliche App-Name ist Ghal Bol (com.ghalbol).
+feat_e2e_title	Ende-zu-Ende-Chat
+feat_e2e_body	Nachrichten werden auf Ihrem Gerät versiegelt. Im Zustellpostfach liegt nur undurchsichtiger Geheimtext, bis der Empfänger ihn bestätigt.
+feat_call_title	Sprach- und Videoanrufe
+feat_call_body	Anrufe verbinden sich nach Möglichkeit direkt im LAN, sonst über eine leichte Koordinationsbrücke, die Medien nie entschlüsselt.
+feat_id_title	Identität auf dem Gerät
+feat_id_body	Jede Installation erzeugt eine lokale kryptografische Identität. Einladung per QR oder Link — ohne Telefonnummer und ohne Anmeldung über ein soziales Netz.
+cta_google_play	Google Play
+cta_linux_dl	Linux-Download
+invite_eyebrow	Ghal Bol · Einladungen
+invite_band_title	Einmal scannen. Verbinden, sobald Sie online sind.
+invite_lead	Der Gast scannt den QR des Gastgebers (oder öffnet einen Einladungslink). Der Gast speichert den öffentlichen Schlüssel des Gastgebers und wählt an. Ein QR auf beiden Seiten ist nie nötig.
+invite_step1	Teilen Sie Ihren Link https://ghalbol.com/connect/… oder den QR über Einladen in Ghal Bol.
+invite_step2	Die andere Person öffnet ihn in Ghal Bol (oder installiert die App zuerst über Play oder Linux).
+invite_step3	Sind beide erreichbar, verbinden sich Chat und Anrufe — für Anrufe laufen Wege über LAN und WAN parallel.
+plat_eyebrow	Ghal Bol · Plattformen
+plat_title	Heute Android und Linux
+plat_lead	Windows-Pakete werden aus demselben Workspace gebaut. Der öffentliche Download auf dieser Seite ist das Linux-Desktop-Paket; Android erscheint bei Google Play als com.ghalbol.
+plat_android	Android
+plat_android_body	Installieren Sie Ghal Bol über Play. Verifizierte App Links öffnen Einladungen direkt in der App, wenn das möglich ist.
+cta_open_play	Play Store öffnen
+plat_linux	Linux x86_64
+plat_linux_body	Entpacken Sie das Veröffentlichungsarchiv, dann ./install.sh (pro Benutzer) oder ./run.sh, um es an Ort und Stelle zu starten.
+names_eyebrow	Namen
+names_title	Markenzeichen, Unternehmen, Marke
+names_body	Gotigin ist das Markenzeichen (Wo Technologie auf Entdeckung trifft). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ist das Unternehmen. Ghal Bol ist die Marke für Kommunikationsprodukte; diese Seite ist ghalbol.com. Der Messenger ist das, was heute ausgeliefert wird. Paketnamen und die Domain bleiben ghalbol — ein Wort. Eine eigene Marke in Camel-Case gibt es nicht.
+linux_eyebrow	Desktop
+linux_title	Ghal Bol für Linux
+linux_lead	Produktionspaket für x86_64. Entpacken Sie das Archiv, dann führen Sie ./install.sh aus (pro Benutzer nach ~/.local) oder ./run.sh, um es an Ort und Stelle zu starten.
+linux_download	Linux-Paket herunterladen
+invite_kicker	Einladung
+invite_h1	Bei Ghal Bol mitmachen
+invite_embedded_title	In einer anderen App geöffnet (z. B. WhatsApp)
+invite_embedded_body	Dieser eingebaute Browser kann Ghal Bol nicht öffnen. Tippen Sie auf das Menü und öffnen Sie diese Seite in Chrome, oder kopieren Sie den App-Link und fügen Sie ihn unter Ghal Bol → Beitreten ein.
+invite_hint	Tippen Sie unten auf In Ghal Bol öffnen. Passiert nichts, kopieren Sie den App-Link und fügen Sie ihn in Ghal Bol (Beitreten) ein.
+invite_open	In Ghal Bol öffnen
+copy_web	Weblink kopieren
+copy_app	App-Link kopieren
+invite_install	App installieren
+invite_bad	Verwenden Sie einen Link wie https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} kopiert
+copy_prompt	Diesen {label} kopieren
+label_web	Weblink
+label_app	App-Link
+acct_page_title	Konto — Ghal Bol
+acct_home_aria	Startseite von Ghal Bol
+acct_nav_aria	Primär
+acct_lede	Melden Sie sich für Ghal Bol an. Alle Wege — E-Mail, Google, Microsoft, GitHub oder Telefon.
+acct_continue_with	Weiter mit E-Mail, einem Anbieter oder Telefon.
+email	E-Mail
+acct_name_optional	Name (freiwillig)
+acct_password	Passwort
+acct_continue	Weiter
+acct_or_continue	oder weiter mit
+acct_federated	Föderierte Anmeldung
+acct_phone	Telefon
+acct_mobile	Handynummer
+acct_phone_placeholder	+91…
+acct_send_sms	SMS-Code senden
+acct_sms_code	SMS-Code
+acct_confirm_code	Code bestätigen
+acct_signed_in	Angemeldet
+acct_signed_in_as	Angemeldet als
+acct_status_label	Kontostatus
+acct_resend_verify	Bestätigungs-E-Mail erneut senden
+acct_sign_out	Abmelden
+err_invalid_email	Geben Sie eine gültige E-Mail-Adresse ein.
+err_weak_password	Verwenden Sie ein Passwort mit mindestens 6 Zeichen.
+err_wrong_password	Falsches Passwort.
+err_invalid_credential	E-Mail oder Passwort ist falsch.
+err_popup_closed	Das Anmeldefenster wurde geschlossen.
+err_cancelled	Die Anmeldung wurde abgebrochen.
+err_unauthorized_domain	Diese Domain ist für Firebase Auth nicht autorisiert.
+err_not_allowed	Diese Anmeldemethode ist noch nicht aktiviert.
+err_too_many	Zu viele Versuche. Versuchen Sie es später erneut.
+err_invalid_phone	Verwenden Sie die vollständige Telefonnummer mit Ländervorwahl (z. B. +91…).
+err_bad_code	Dieser SMS-Code ist falsch oder abgelaufen.
+err_generic	Etwas ist schiefgelaufen.
+acct_no_email	(keine E-Mail)
+acct_email_verified	E-Mail bestätigt
+acct_email_unverified	E-Mail noch nicht bestätigt — prüfen Sie Ihren Posteingang
+acct_phone_signed_in	Mit Telefon angemeldet
+acct_you_are_in	Sie sind angemeldet.
+acct_verify_sent	Bestätigungs-E-Mail gesendet — prüfen Sie Ihren Posteingang
+notfound_title	Seite nicht gefunden — Ghal Bol
+notfound_h1	Seite nicht gefunden
+notfound_body	Unter dieser Adresse liegt nichts. Ein Einladungslink sieht so aus: ghalbol.com/connect/… — prüfen Sie, ob er vollständig kopiert wurde.
+acct_auth_timeout	Die Anmeldedienste konnten nicht erreicht werden. Prüfen Sie Ihre Internetverbindung und laden Sie die Seite neu.
+acct_sms_expired	Die SMS-Sitzung ist abgelaufen – fordere einen neuen Code an.
+lang_search_placeholder	{n} Sprachen durchsuchen…
+lang_search_label	Sprachen durchsuchen
+lang_no_match	Keine passende Sprache
+boot_loading	Wird geladen…
+boot_loading_pct	Wird geladen: {n} %
+boot_starting	Wird gestartet…
+boot_slow	Bei einer langsamen Verbindung kann es etwas länger dauern.
+boot_failed	Diese Seite konnte nicht geladen werden. Prüfen Sie Ihre Verbindung.
+boot_failed_start	Diese Seite konnte nicht gestartet werden. Versuchen Sie, die Seite vollständig neu zu laden.
+boot_no_webgl	Diese Seite benötigt WebGL, das in diesem Browser deaktiviert ist.
+boot_reload	Neu laden

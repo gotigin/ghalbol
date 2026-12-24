@@ -1,0 +1,385 @@
+# Afrikaans — Afrikaans (af). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Ontsluit
+new_chat	Nuwe klets
+my_invitation	My uitnodiging
+join	Sluit aan
+contacts	Kontakte
+blocked_short	Geblokkeer
+delivery_short	Aflewering
+app_log	Toepassingslog
+private_key	Privaat sleutel
+backup_short	Rugsteun
+password_short	Wagwoord
+about_short	Oor
+language	Taal
+lock	Sluit
+log_out	Meld af
+older_messages	Ouer boodskappe
+voice_call	Stemoproep
+video_call	Video-oproep
+accept	Aanvaar
+mute	Demp
+end_call	Beëindig oproep
+block	Blokkeer
+voice_note	Stemnota
+choose_file_short	Kies lêer
+send	Stuur
+scan_qr	Skandeer QR
+qr_picture	QR-prent
+chats	Klets
+invite	Nooi
+settings	Instellings
+
+# ——— Sheets ———
+remove	Verwyder
+share	Deel uitnodiging
+paste	Plak uitnodigingskakel
+paste_body	Plak ’n ghalbol:// of https://ghalbol.com/connect/ skakel.
+add	Voeg kontak by met publieke sleutel
+add_body	Die gas stoor die gasheer se publieke sleutel. Die gasheer het nie eers joune nodig nie.
+none	Nog geen kontakte nie
+blocked	Geblokkeerde kontakte
+blocked_empty	Geen geblokkeerde kontakte nie. Plak hieronder ’n publieke sleutel om iemand in jou lys te blokkeer.
+blocked_help	Plak hieronder ’n publieke sleutel en tik Wissel blokkering om te deblokkeer.
+tap_to_resend	Tik om weer te stuur
+decline	Weier
+flip_camera	Draai kamera om
+camera_on	Kamera aan
+camera_off	Kamera af
+delivery	Afleweringsberging
+log	Toepassingslog
+key	Privaat sleutel
+key_body	Voer hieronder jou toepassingswagwoord in en wys dan die sleutel. Doen dit net op ’n privaat plek.
+backup	Voer rugsteun uit
+backup_body	Stoor die geënkripteerde sleutelstoor. Jy het steeds jou toepassingswagwoord nodig om dit op ’n ander toestel te ontsluit.
+password	Verander wagwoord
+password_body	Tik jou huidige toepassingswagwoord, dan die nuwe wagwoord twee keer. Ouer rugsteune gebruik steeds die ou wagwoord, so voer hierna ’n nuwe rugsteun uit.
+about	Oor Ghal Bol
+about_body	End-tot-end-geënkripteerde boodskapper. Elke toestel hou sy eie geskiedenis.
+no_status	Geen status gestel nie
+save_backup	Stoor jou rugsteun
+save_backup_body	Stoor die geënkripteerde rugsteun voordat jy klets. Hierdie identiteit kan nie sonder dit en jou toepassingswagwoord herwin word nie.
+back	Terug
+join_go	Sluit aan
+add_go	Voeg kontak by
+add_short	Voeg by
+toggle	Wissel blokkering
+refresh	Herlaai
+show_key	Wys sleutel
+save	Stoor rugsteun
+change	Verander wagwoord
+save_status	Stoor status
+speaker	Luidspreker
+speaker_off	Luidspreker af
+must_save	Stoor die rugsteun voordat jy voortgaan.
+enter_password	Voer eers die toepassingswagwoord vir hierdie rugsteun in.
+choose_file	Kies ’n sleutelstoor-rugsteunlêer.
+press_back_again_exit	Druk weer Terug om uit te gaan
+added	Kontak bygevoeg
+saved_prefix	Gestoor
+
+# ——— Identity screen ———
+create_identity	Skep identiteit
+import_identity	Voer identiteit in
+hint_unlock	Voer jou wagwoord in om hierdie toestel te ontsluit.
+hint_unlock_long	Voer jou wagwoord in om hierdie toestel te ontsluit. ’n Toepassingswagwoord enkripteer jou identiteit op hierdie toestel en word nooit na ’n bediener gestuur nie.
+hint_create	Kies ’n wagwoord en algoritme. ’n Toepassingswagwoord enkripteer jou identiteit op hierdie toestel en word nooit na ’n bediener gestuur nie.
+hint_import_key	Plak ’n privaat sleutel en kies sy algoritme (secp256k1, ed25519 of ecdsa-p256).
+import_existing_key	Voer ’n bestaande sleutel in
+create_new_identity	Skep ’n nuwe identiteit
+password_hint	Wagwoord
+private_key_hex	Privaat sleutel (heks)
+show	Wys
+hide	Versteek
+unlock_with_biometrics	Ontsluit met biometrie
+delete_identity	Skrap identiteit op hierdie toestel
+import_keystore_backup	Voer sleutelstoor-rugsteun in
+import_backup_body	Plak die volledige sleutelstoor-JSON (die lêer gestoor as ghalbol-keystore.json). Gebruik dieselfde toepassingswagwoord wat jy op die ontsluitskerm invoer.
+import	Voer in
+choose_keystore_backup	Kies jou sleutelstoor-rugsteun
+still_unlocking	Ontsluit nog…
+unlocking	Ontsluit tans…
+waiting_for_biometrics	Wag vir biometrie…
+locked_hint	Voer jou wagwoord in om kletse te wys. Die netwerk bly gekoppel.
+save_backup_first_body	Hierdie identiteit bestaan net op hierdie toestel totdat jy ’n geënkripteerde rugsteun uitvoer. Stoor dit en hou die lêer en jou toepassingswagwoord saam.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Soek kontakte…
+no_chats_yet	Nog geen kletse nie
+no_chats_body	Skandeer ’n QR of plak ’n uitnodiging om ’n 1:1-klets te begin.
+no_matches	Geen resultate nie
+try_different_search	Probeer ’n ander soektog.
+select_a_chat	Kies ’n klets
+tap_to_open_chat	Tik om klets oop te maak
+you_key	Jy  {key}
+you	Jy
+contact	Kontak
+unknown	Onbekend
+message	Boodskap
+no_messages_yet	Nog geen boodskappe nie
+scan	Skandeer
+trust_unknown_text	Jy het hierdie persoon nog nie bygevoeg nie.
+download	Laai af
+open	Maak oop
+save_short	Stoor
+file	Lêer
+downloaded	Afgelaai
+downloading	Laai tans af…
+tap_download	Tik Laai af
+playing	Speel tans
+voice_note_secs	Stemnota  {secs}s
+voice_note_progress	Stemnota  {elapsed} / {total}
+release_to_send	{time} · los om te stuur
+unmute	Ontdemp
+send_a_file	Stuur ’n lêer
+joining	Sluit tans aan…
+contacts_pane_body	Mense met wie jy klets. Voeg by met publieke sleutel, hernoem of verwyder. Blokkering geld net op hierdie toestel.
+nav_contacts	Kontakte — voeg by, hernoem of verwyder met publieke sleutel
+nav_blocked	Geblokkeerde kontakte — mense wat jy op hierdie toestel geblokkeer het
+contacts_help_no_chat	Maak eers ’n klets oop om daardie kontak te hernoem of te verwyder. Tik ’n nuwe naam in Vertoonnaam en dan Stoor om te hernoem; laat die naam leeg en Stoor om te verwyder.
+contacts_help_open_chat	Oop klets: {key}\nTik ’n nuwe naam in Vertoonnaam → Stoor om te hernoem.\nMaak die naam leeg en Stoor om te verwyder.
+
+# ——— Invite ———
+invite_pane_body	Deel jou uitnodiging sodat ’n gas jou publieke sleutel kan stoor en jou kan bel. Jy het nie eers hulle s’n nodig nie.
+show_qr_invitation	Wys QR-uitnodiging
+copy_invitation_link	Kopieer uitnodigingskakel
+copy_public_key	Kopieer publieke sleutel
+join_someone	Sluit by iemand aan
+nav_paste_invite	Plak uitnodigingskakel of ghalbol:// URI
+nav_scan_invite	Skandeer uitnodiging-QR met kamera
+nav_qr_picture	Sluit aan vanaf QR-prent — PNG of JPEG
+your_qr_invitation	Jou QR-uitnodiging
+invite_qr_body	Die QR bevat jou https://ghalbol.com-uitnodiging (publieke sleutel en vertoonnaam). Die ander persoon tik Sluit aan en skandeer hierdie kode, of plak die skakel.
+copy_link	Kopieer skakel
+invitation_link	Uitnodigingskakel
+scan_body	Rig die kamera op ’n Ghal Bol-uitnodiging-QR (https://ghalbol.com/connect/… of ghalbol://). Lewendige voorskou hieronder; skandering gaan voort totdat ’n uitnodiging gelees is of jy Terug gaan.
+scan_again	Skandeer weer
+choose_qr_picture	Kies ’n QR-prent
+pictures	Prente
+
+# ——— Settings ———
+your_identity	Jou identiteit
+identity_blurb	QR en uitnodigingskakels bevat jou identiteit se publieke sleutel — nie IP-adresse nie. Nadat iemand jou bygevoeg het, vind die toepassing jou via koördinasie, dieselfde Wi‑Fi, of wanneer jy aan hulle koppel.
+identity_detail	Naamruimte: {namespace}\nIdentiteit (deel dit):\n{key}
+display_name_title	Vertoonnaam op uitnodigings
+display_name_help	Opsionele naam wat gaste sien wanneer hulle jou QR skandeer. Op hierdie toestel gestoor.
+your_name_optional	Jou naam (opsioneel)
+save_display_name	Stoor vertoonnaam
+backup_title	Rugsteun en privaat sleutel
+nav_show_key	Wys privaat sleutel
+nav_export_backup	Voer rugsteun uit
+nav_change_password	Verander wagwoord
+enable_biometric_unlock	Skakel biometriese ontsluiting aan
+disable_biometric_unlock	Skakel biometriese ontsluiting af
+secret_help	Die toepassingswagwoord is nodig om die geheim te sien. Hou rugsteune saam met jou wagwoord.
+nav_language	Taal — vertoontaal vir hierdie toepassing
+nav_delivery	Afleweringsberging
+nav_log	Toepassingslog — sessiediagnostiek
+nav_about	Beskikbaarheid en Oor
+language_body	Kies die taal vir hierdie toepassing. Inheemse name benodig die ingeslote skriflettertipes.
+current_password	Huidige wagwoord
+new_password	Nuwe wagwoord
+confirm_new_password	Bevestig nuwe wagwoord
+paste_keystore_backup	Plak sleutelstoor-JSON-rugsteun
+public_key	Publieke sleutel
+display_name	Vertoonnaam
+custom_status	Eie status
+status_available	Beskikbaar
+status_busy	Besig
+status_away	Weg
+status_in_call	In ’n oproep
+clear	Maak skoon
+biometric_unlock	Biometriese ontsluiting
+biometric_body	Voer jou toepassingswagwoord in en bevestig dan met vingerafdruk of gesig. Jou wagwoord bly geënkripteer in Android Keystore; jy kan steeds enige tyd met jou wagwoord ontsluit.
+enable	Skakel aan
+loading_delivery_mailbox	Laai afleweringsposbus…
+extending_ttl	Verleng TTL…
+changing_password	Verander wagwoord…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Nuwe boodskap
+notify_voice_message	Stemboodskap
+notify_file	Lêer
+notify_open_app	Maak Ghal Bol oop
+notify_incoming_call	Inkomende oproep
+notify_calling	{name} bel
+notify_calling_tap_desktop	{name} bel — tik om in Ghal Bol te antwoord
+notify_unlock_to_receive	Voer jou wagwoord in om boodskappe te ontvang
+notify_boot_title	Ghal Bol is af — jy kan nie boodskappe of oproepe ontvang nie
+notify_boot_body	Jou foon het herbegin, so Ghal Bol het gestop. Tik hier om dit oop te maak en te ontsluit. Totdat jy dit doen, sal nuwe boodskappe en oproepe jou nie bereik nie.
+notify_update_title	Ghal Bol is opgedateer — maak dit oop om boodskappe te bly kry
+notify_update_body	Die opdatering het Ghal Bol gesluit. Tik hier om dit oop te maak en te ontsluit. Totdat jy dit doen, sal nuwe boodskappe en oproepe jou nie bereik nie.
+biometric_prompt_title	Ontsluit Ghal Bol
+biometric_prompt_subtitle	Bevestig met biometrie
+biometric_use_password	Gebruik wagwoord
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Die kamera kon nie gebruik word nie.
+err_video	Video kon nie gestuur of gewys word nie.
+err_sound	Klank kon nie opgeneem of gespeel word nie.
+err_voice_note	Die stemboodskap kon nie opgeneem, gestuur of gespeel word nie.
+err_call	Die oproep kon nie koppel of voortgaan nie.
+err_file	Die lêer kon nie gestuur, ontvang of gestoor word nie.
+err_picture	Die prent kon nie gelees word nie.
+err_invite	Hierdie uitnodiging kon nie gelees word nie.
+err_identity	Jou identiteit kon nie oopgemaak of gestoor word nie.
+err_security	’n Sekuriteitstoets het misluk.
+err_network	Kon nie die Ghal Bol-netwerk bereik nie.
+err_message	Die boodskap kon nie verwerk word nie.
+err_storage	Kon nie data op hierdie toestel lees of skryf nie.
+err_other	Iets het verkeerd geloop.
+
+# ——— Messages ———
+msg_algorithm_line	Algoritme: {name}
+msg_app_password_required	’n Toepassingswagwoord is nodig.
+msg_app_password_too_long	Die toepassingswagwoord is te lank.
+msg_app_namespace_required	’n Toepassingsnaamruimte is nodig.
+msg_invalid_app_namespace	Ongeldige toepassingsnaamruimte.
+msg_too_many_unlock_attempts	Te veel ontsluitpogings. Probeer binnekort weer.
+msg_wrong_password	Verkeerde wagwoord, of die gestoorde data is beskadig.
+msg_biometric_not_available	Biometriese ontsluiting is nie beskikbaar nie.
+msg_biometric_enabled	Biometriese ontsluiting is aangeskakel. Jy kan vanaf die identiteitskerm ontsluit.
+msg_identity_deleted	Identiteit van hierdie toestel geskrap
+msg_backup_imported	Rugsteun ingevoer
+msg_backup_saved_path	{path} gestoor. Hou hierdie lêer en jou toepassingswagwoord. Ouer rugsteune gebruik steeds die wagwoord waarmee hulle uitgevoer is.
+msg_backup_saved_downloads	In Aflaaie gestoor as ghalbol-keystore.json (ook onder toepassingslêers gehou). Hou hierdie lêer en jou toepassingswagwoord. Ouer rugsteune gebruik steeds die wagwoord waarmee hulle uitgevoer is.
+msg_backup_file_too_large	Die rugsteunlêer is groter as {mb} MB
+msg_backup_paste_too_large	Die geplakte rugsteun is groter as {mb} MB
+msg_paste_keystore_backup	Plak die sleutelstoor-JSON-rugsteun.
+msg_not_a_backup_json	Dit lyk nie soos ’n Ghal Bol-sleutelstoor-rugsteun-JSON nie.
+msg_not_a_backup_file	Daardie lêer is nie ’n sleutelstoor-rugsteun-JSON nie.
+msg_reveal_key_warning	Enigiemand met hierdie sleutel en jou wagwoord kan hierdie identiteit beheer.
+msg_password_changed	Wagwoord verander. Voer ’n nuwe rugsteun uit. Ouer rugsteune gebruik steeds die ou wagwoord.
+msg_enter_current_and_new	Voer die huidige wagwoord en ’n nuwe wagwoord in.
+msg_passwords_do_not_match	Die nuwe wagwoord en bevestiging stem nie ooreen nie.
+msg_choose_different_password	Kies ’n ander wagwoord.
+msg_still_changing_password	Verander nog wagwoord…
+msg_unlock_to_send	Ontsluit om boodskappe te stuur.
+msg_unlock_app_to_send	Ontsluit die toepassing om boodskappe te stuur.
+msg_select_chat_first	Kies eers ’n klets
+msg_message_too_long	Die boodskap is te lank (maks. {kb} KB).
+msg_could_not_load_chat	Kon nie klets laai nie: {error}
+msg_network_error	Netwerk: {error}
+msg_paste_invitation	Plak ’n uitnodigingskakel.
+msg_join_in_progress	Aansluiting is reeds aan die gang.
+msg_could_not_start_join	Kon nie aansluiting begin nie.
+msg_joined	Aangesluit by {key}
+msg_contact_added	Kontak bygevoeg
+msg_added	Bygevoeg
+msg_removed	Verwyder
+msg_renamed	Hernoem
+msg_blocked	Geblokkeer
+msg_unblocked	Gedeblokkeer
+msg_open_chat_first	Maak eers ’n klets oop en hernoem of verwyder dan daardie kontak.
+msg_invitation_link_empty	Die uitnodigingskakel is leeg.
+msg_invitation_copied	Uitnodiging gekopieer
+msg_invitation_copied_join	Uitnodiging gekopieer. Plak dit op die ander toestel onder Sluit aan.
+msg_public_key_copied	Publieke sleutel gekopieer
+msg_point_camera	Rig die kamera op ’n uitnodiging-QR…
+msg_scan_stopped	Skandering gestop
+msg_no_picture_chosen	Geen prent gekies nie
+msg_no_picture_was_chosen	Geen prent is gekies nie.
+msg_no_file_chosen	Geen lêer is gekies nie.
+msg_no_qr_in_picture	Geen QR-kode in daardie prent nie
+msg_qr_scan_not_available	QR-kameraskandering is nie op hierdie toestel beskikbaar nie
+msg_qr_picture_not_available	QR-prentdekodering is nie op hierdie toestel beskikbaar nie
+msg_picture_too_large	Die prent is te groot om te skandeer.
+msg_picture_resolution_too_high	Die prent se resolusie is te hoog om te skandeer.
+msg_empty_picture	Die prent is leeg.
+msg_file_path_not_allowed	Daardie lêerpad word nie toegelaat nie.
+msg_chosen_file_too_large	Die gekose lêer is groter as {mb} MB
+msg_file_queued	Lêer in tou
+msg_downloading	Laai tans af
+msg_resent	Weer gestuur
+msg_opened	Oopgemaak
+msg_playing	Speel tans
+msg_stopped	Gestop
+msg_saved_to	Gestoor in {path}
+msg_saved_to_downloads_as	In Aflaaie gestoor as {name}
+msg_could_not_save_attachment	Kon nie aanhangsel stoor nie: {error}
+msg_attachment_missing	Die aanhangsellêer ontbreek
+msg_attachment_too_large_to_save	Die aanhangsellêer is te groot om te stoor
+msg_attachment_too_large	Die aanhangsellêer is te groot.
+msg_attachment_empty	Die aanhangsel is leeg.
+msg_attachment_offer_expired	Die aanhangsel is nie meer beskikbaar nie.
+msg_attachment_offer_not_found	Die aanhangsel is nie gevind nie.
+msg_attachment_fetch_in_progress	Die aanhangsel word reeds afgelaai.
+msg_file_not_on_device	Daardie lêer is nog nie op hierdie toestel nie.
+msg_no_failed_to_resend	Daar is geen mislukte boodskap om weer te stuur nie.
+msg_recording_too_short	Opname te kort
+msg_recording_discarded	Opname weggegooi
+msg_recording_empty	Die opname is leeg.
+msg_voice_note_sent	Stemnota gestuur
+msg_microphone_on	Mikrofoon aan
+msg_microphone_off	Mikrofoon af
+msg_microphone_unavailable	Mikrofoon nie beskikbaar nie
+msg_no_microphone	Geen mikrofoon gevind nie.
+msg_no_speaker	Geen luidspreker gevind nie.
+msg_no_output_device	Geen klankuitsettoestel gevind nie.
+msg_no_camera	Geen kamera gevind nie.
+msg_camera_still_stopping	Die kamera stop nog — probeer weer
+msg_camera_flip_android_only	Die kamera kan net op Android tydens ’n video-oproep omgedraai word
+msg_no_video_camera_to_flip	Geen aktiewe videokamera om om te draai nie
+msg_no_active_call	Geen aktiewe oproep nie
+msg_no_active_call_lower	Daar is geen aktiewe oproep nie.
+msg_no_incoming_call	Geen inkomende oproep nie
+msg_no_call_to_accept	Daar is geen oproep om te aanvaar nie.
+msg_no_outgoing_call	Daar is geen uitgaande oproep nie.
+msg_call_already_active	Daar is reeds ’n oproep met hierdie kontak.
+msg_too_many_calls	Te veel aktiewe oproepe.
+msg_peer_busy	Die ander persoon is besig.
+msg_no_connect_session	Nog nie met die ander persoon gekoppel nie.
+msg_no_connect_session_wait	Nog nie met die ander persoon gekoppel nie — wag totdat julle gekoppel is.
+msg_message_empty	Die boodskap is leeg.
+msg_message_body_empty	Die boodskap het geen teks nie.
+msg_public_key_invalid	Die publieke sleutel is ongeldig.
+msg_invalid_peer	Ongeldige kontak.
+msg_invalid_recipient	Ongeldige ontvanger.
+msg_peer_is_self	Jy kan nie jouself as kontak gebruik nie.
+msg_not_an_invite	Dit is nie ’n Ghal Bol-uitnodiging nie.
+msg_invite_too_long	Die uitnodigingskakel is te lank.
+msg_not_unlocked	Die toepassing is nie ontsluit nie.
+msg_identity_not_unlocked	Jou identiteit is nie ontsluit nie.
+msg_delivery_stopped	Aflewering het gestop.
+msg_p2p_not_running	Die verbinding met ander toestelle loop nie.
+msg_not_available	Nie beskikbaar nie.
+msg_status_cleared	Status skoongemaak
+msg_status_saved	Status gestoor: {status}
+msg_display_name_cleared	Vertoonnaam skoongemaak
+msg_display_name_saved	Vertoonnaam gestoor — nuwe uitnodigings sluit dit in
+msg_ttl_extended	TTL verleng
+msg_no_log_lines	Nog geen loglyne nie.
+msg_delivery_mailbox	Afleweringsposbus
+msg_delivery_connected	Gekoppel: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kwota: {used} / {total} ({percent}%)
+msg_delivery_stored	Gestoorde boodskappe: {count}
+msg_alternate_path	Gebruik ’n alternatiewe roete om Ghal Bol te bereik.
+msg_no_network	Geen netwerk nie — boodskappe bly in die tou totdat die toestel aanlyn is.
+msg_network_blocked_locally	Hierdie netwerk lyk plaaslik geblokkeer (Wi‑Fi-aanmelding of DNS). Boodskappe bly in die tou.
+msg_hosts_blocked	Ghal Bol-bedieners lyk geblokkeer op hierdie netwerk. Probeer ’n alternatiewe roete as Tor beskikbaar is.
+msg_delivery_offline	Aflewering vanlyn — boodskap in tou; die ander persoon kry dit wanneer die posbus bereikbaar is.
+msg_delivery_offline_error	Aflewering vanlyn — boodskap in tou. {error}
+msg_queued_until_online	In tou totdat jy aanlyn is
+msg_banner_incoming	Inkomende oproep · {name}
+msg_banner_calling	Bel {name}…
+msg_banner_connecting	Koppel · {name}
+msg_banner_voice	Stemoproep · {name} · End-tot-end-geënkripteer
+msg_banner_video	Video-oproep · {name} · End-tot-end-geënkripteer
+msg_calling	Bel tans…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Stemboodskap {time}
+msg_preview_available	Beskikbaar
+msg_preview_busy	Besig
+msg_preview_away	Weg
+msg_preview_in_call	In ’n oproep
+msg_call_voice	Stemoproep
+msg_call_video	Video-oproep
+msg_call_missed_voice	Gemiste stemoproep
+msg_call_missed_video	Gemiste video-oproep
+msg_call_cancelled	{kind} · gekanselleer
+msg_call_duration	{kind} · {time}

@@ -1,0 +1,385 @@
+# Azerbaijani — Azərbaycanca (az). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Kilidi aç
+new_chat	Yeni söhbət
+my_invitation	Dəvətim
+join	Qoşul
+contacts	Kontaktlar
+blocked_short	Bloklananlar
+delivery_short	Çatdırılma
+app_log	Tətbiq jurnalı
+private_key	Şəxsi açar
+backup_short	Ehtiyat nüsxə
+password_short	Parol
+about_short	Haqqında
+language	Dil
+lock	Kilidlə
+log_out	Çıxış
+older_messages	Köhnə mesajlar
+voice_call	Səsli zəng
+video_call	Video zəng
+accept	Qəbul et
+mute	Səsi bağla
+end_call	Zəngi bitir
+block	Blokla
+voice_note	Səsli mesaj
+choose_file_short	Fayl seç
+send	Göndər
+scan_qr	QR skan et
+qr_picture	QR şəkli
+chats	Söhbətlər
+invite	Dəvət
+settings	Ayarlar
+
+# ——— Sheets ———
+remove	Sil
+share	Dəvəti paylaş
+paste	Dəvət linkini yapışdır
+paste_body	ghalbol:// və ya https://ghalbol.com/connect/ linkini yapışdırın.
+add	Açıq açarla kontakt əlavə et
+add_body	Qonaq ev sahibinin açıq açarını saxlayır. Ev sahibinə əvvəlcə sizin açarınız lazım deyil.
+none	Hələ kontakt yoxdur
+blocked	Bloklanmış kontaktlar
+blocked_empty	Bloklanmış kontakt yoxdur. Siyahınızdakı birini bloklamaq üçün aşağıya onun açıq açarını yapışdırın.
+blocked_help	Bloku açmaq üçün aşağıya açıq açarı yapışdırın və Bloku dəyiş düyməsinə toxunun.
+tap_to_resend	Yenidən göndərmək üçün toxunun
+decline	İmtina et
+flip_camera	Kameranı çevir
+camera_on	Kamera açıqdır
+camera_off	Kamera bağlıdır
+delivery	Çatdırılma anbarı
+log	Tətbiq jurnalı
+key	Şəxsi açar
+key_body	Aşağıda tətbiq parolunu daxil edin, sonra açarı göstərin. Bunu yalnız heç kimin görmədiyi yerdə edin.
+backup	Ehtiyat nüsxəni ixrac et
+backup_body	Şifrələnmiş açar anbarını saxlayır. Onu başqa cihazda açmaq üçün yenə tətbiq parolunuz lazımdır.
+password	Parolu dəyiş
+password_body	Cari tətbiq parolunu, sonra yeni parolu iki dəfə yazın. Köhnə ehtiyat nüsxələr köhnə parolla qalır, ona görə bundan sonra yeni ehtiyat nüsxə ixrac edin.
+about	Ghal Bol haqqında
+about_body	Başdan-başa şifrələnmiş mesajlaşma tətbiqi. Hər cihaz öz yazışma tarixçəsini saxlayır.
+no_status	Status təyin edilməyib
+save_backup	Ehtiyat nüsxəni saxlayın
+save_backup_body	Söhbətə başlamazdan əvvəl şifrələnmiş ehtiyat nüsxəni saxlayın. Ehtiyat nüsxə və tətbiq parolu olmadan bu şəxsiyyəti bərpa etmək mümkün deyil.
+back	Geri
+join_go	Qoşul
+add_go	Kontakt əlavə et
+add_short	Əlavə et
+toggle	Bloku dəyiş
+refresh	Yenilə
+show_key	Açarı göstər
+save	Ehtiyat nüsxəni saxla
+change	Parolu dəyiş
+save_status	Statusu saxla
+speaker	Dinamik
+speaker_off	Dinamik bağlıdır
+must_save	Davam etməzdən əvvəl ehtiyat nüsxəni saxlayın.
+enter_password	Əvvəlcə bu ehtiyat nüsxənin tətbiq parolunu daxil edin.
+choose_file	Açar anbarının ehtiyat nüsxə faylını seçin.
+press_back_again_exit	Çıxmaq üçün yenidən Geri düyməsini basın
+added	Kontakt əlavə edildi
+saved_prefix	Saxlanıldı
+
+# ——— Identity screen ———
+create_identity	Şəxsiyyət yarat
+import_identity	Şəxsiyyəti idxal et
+hint_unlock	Bu cihazın kilidini açmaq üçün parolunuzu daxil edin.
+hint_unlock_long	Bu cihazın kilidini açmaq üçün parolunuzu daxil edin. Tətbiq parolu şəxsiyyətinizi bu cihazda şifrələyir və heç vaxt serverə göndərilmir.
+hint_create	Parol və alqoritm seçin. Tətbiq parolu şəxsiyyətinizi bu cihazda şifrələyir və heç vaxt serverə göndərilmir.
+hint_import_key	Şəxsi açarı yapışdırın və onun alqoritmini seçin (secp256k1, ed25519 və ya ecdsa-p256).
+import_existing_key	Mövcud açarı idxal et
+create_new_identity	Yeni şəxsiyyət yarat
+password_hint	Parol
+private_key_hex	Şəxsi açar (hex)
+show	Göstər
+hide	Gizlət
+unlock_with_biometrics	Biometrika ilə kilidi aç
+delete_identity	Bu cihazdakı şəxsiyyəti sil
+import_keystore_backup	Açar anbarının ehtiyat nüsxəsini idxal et
+import_backup_body	Açar anbarının JSON mətnini tam yapışdırın (ghalbol-keystore.json kimi saxlanılan fayl). Kilid ekranında daxil etdiyiniz tətbiq parolundan istifadə edin.
+import	İdxal et
+choose_keystore_backup	Açar anbarının ehtiyat nüsxəsini seçin
+still_unlocking	Kilid hələ açılır…
+unlocking	Kilid açılır…
+waiting_for_biometrics	Biometrika gözlənilir…
+locked_hint	Söhbətləri göstərmək üçün parolunuzu daxil edin. Şəbəkə bağlantısı qalır.
+save_backup_first_body	Şifrələnmiş ehtiyat nüsxə ixrac edənə qədər bu şəxsiyyət yalnız bu cihazda var. Onu saxlayın, faylı və tətbiq parolunu birlikdə qoruyun.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Kontaktlarda axtar…
+no_chats_yet	Hələ söhbət yoxdur
+no_chats_body	1:1 söhbətə başlamaq üçün QR skan edin və ya dəvət yapışdırın.
+no_matches	Uyğunluq yoxdur
+try_different_search	Başqa axtarış sınayın.
+select_a_chat	Söhbət seçin
+tap_to_open_chat	Söhbəti açmaq üçün toxunun
+you_key	Siz  {key}
+you	Siz
+contact	Kontakt
+unknown	Naməlum
+message	Mesaj
+no_messages_yet	Hələ mesaj yoxdur
+scan	Skan et
+trust_unknown_text	Bu şəxsi hələ əlavə etməmisiniz.
+download	Endir
+open	Aç
+save_short	Saxla
+file	Fayl
+downloaded	Endirildi
+downloading	Endirilir…
+tap_download	Endir düyməsinə toxunun
+playing	Səsləndirilir
+voice_note_secs	Səsli mesaj  {secs} san
+voice_note_progress	Səsli mesaj  {elapsed} / {total}
+release_to_send	{time} · göndərmək üçün buraxın
+unmute	Səsi aç
+send_a_file	Fayl göndər
+joining	Qoşulur…
+contacts_pane_body	Söhbət etdiyiniz şəxslər. Açıq açarla əlavə edin, adını dəyişin və ya silin. Bloklama yalnız bu cihazda keçərlidir.
+nav_contacts	Kontaktlar — açıq açarla əlavə et, adını dəyiş və ya sil
+nav_blocked	Bloklanmış kontaktlar — bu cihazda blokladığınız şəxslər
+contacts_help_no_chat	Kontaktın adını dəyişmək və ya onu silmək üçün əvvəlcə onunla söhbəti açın. Ad dəyişmək üçün Görünən ad sahəsinə yeni ad yazıb Saxla düyməsinə toxunun; silmək üçün adı boş qoyub Saxla düyməsinə toxunun.
+contacts_help_open_chat	Açıq söhbət: {key}\nAd dəyişmək üçün Görünən ad sahəsinə yeni ad yazın → Saxla.\nSilmək üçün adı təmizləyin və Saxla düyməsinə toxunun.
+
+# ——— Invite ———
+invite_pane_body	Dəvətinizi paylaşın ki, qonaq açıq açarınızı saxlayıb sizə zəng edə bilsin. Əvvəlcə onun açarı sizə lazım deyil.
+show_qr_invitation	QR dəvəti göstər
+copy_invitation_link	Dəvət linkini kopyala
+copy_public_key	Açıq açarı kopyala
+join_someone	Kiməsə qoşul
+nav_paste_invite	Dəvət linkini və ya ghalbol:// URI yapışdır
+nav_scan_invite	Dəvət QR kodunu kamera ilə skan et
+nav_qr_picture	QR şəklindən qoşul — PNG və ya JPEG
+your_qr_invitation	QR dəvətiniz
+invite_qr_body	QR kodda https://ghalbol.com dəvətiniz (açıq açar və görünən ad) var. Digər şəxs Qoşul düyməsinə toxunub bu kodu skan edir və ya linki yapışdırır.
+copy_link	Linki kopyala
+invitation_link	Dəvət linki
+scan_body	Kameranı Ghal Bol dəvət QR koduna (https://ghalbol.com/connect/… və ya ghalbol://) tutun. Canlı görüntü aşağıdadır; dəvət oxunana və ya Geri basana qədər skan davam edir.
+scan_again	Yenidən skan et
+choose_qr_picture	QR şəkli seçin
+pictures	Şəkillər
+
+# ——— Settings ———
+your_identity	Şəxsiyyətiniz
+identity_blurb	QR və dəvət linkləri IP ünvanlarını deyil, şəxsiyyətinizin açıq açarını ehtiva edir. Kimsə sizi əlavə etdikdən sonra tətbiq sizi koordinasiya serveri, eyni Wi‑Fi şəbəkəsi vasitəsilə və ya siz ona qoşulduqda tapır.
+identity_detail	Ad sahəsi: {namespace}\nŞəxsiyyət (bunu paylaşın):\n{key}
+display_name_title	Dəvətlərdə görünən ad
+display_name_help	QR kodunuzu skan edən qonaqların görəcəyi istəyə bağlı ad. Bu cihazda saxlanılır.
+your_name_optional	Adınız (istəyə bağlı)
+save_display_name	Görünən adı saxla
+backup_title	Ehtiyat nüsxə və şəxsi açar
+nav_show_key	Şəxsi açarı göstər
+nav_export_backup	Ehtiyat nüsxəni ixrac et
+nav_change_password	Parolu dəyiş
+enable_biometric_unlock	Biometrik kilid açmanı aktiv et
+disable_biometric_unlock	Biometrik kilid açmanı söndür
+secret_help	Gizli açarı görmək üçün tətbiq parolu tələb olunur. Ehtiyat nüsxələri parolunuzla birlikdə saxlayın.
+nav_language	Dil — bu tətbiqin interfeys dili
+nav_delivery	Çatdırılma anbarı
+nav_log	Tətbiq jurnalı — sessiya diaqnostikası
+nav_about	Status və Haqqında
+language_body	Bu tətbiqin dilini seçin. Dillərin öz adlarını göstərmək üçün tətbiqlə gələn şriftlər lazımdır.
+current_password	Cari parol
+new_password	Yeni parol
+confirm_new_password	Yeni parolu təsdiqləyin
+paste_keystore_backup	Açar anbarının JSON ehtiyat nüsxəsini yapışdırın
+public_key	Açıq açar
+display_name	Görünən ad
+custom_status	Xüsusi status
+status_available	Əlçatandır
+status_busy	Məşğuldur
+status_away	Uzaqdadır
+status_in_call	Zəngdədir
+clear	Təmizlə
+biometric_unlock	Biometrik kilid açma
+biometric_body	Tətbiq parolunu daxil edin, sonra barmaq izi və ya üzlə təsdiqləyin. Parolunuz Android Keystore-da şifrələnmiş qalır; istənilən vaxt parolla da kilidi aça bilərsiniz.
+enable	Aktiv et
+loading_delivery_mailbox	Çatdırılma poçt qutusu yüklənir…
+extending_ttl	TTL uzadılır…
+changing_password	Parol dəyişdirilir…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Yeni mesaj
+notify_voice_message	Səsli mesaj
+notify_file	Fayl
+notify_open_app	Ghal Bol-u aç
+notify_incoming_call	Gələn zəng
+notify_calling	{name} zəng edir
+notify_calling_tap_desktop	{name} zəng edir — Ghal Bol-da cavab vermək üçün toxunun
+notify_unlock_to_receive	Mesaj almaq üçün parolunuzu daxil edin
+notify_boot_title	Ghal Bol bağlıdır — mesaj və zəng ala bilməzsiniz
+notify_boot_body	Telefonunuz yenidən başladığı üçün Ghal Bol dayandı. Açıb kilidini açmaq üçün bura toxunun. Bunu edənə qədər yeni mesaj və zənglər sizə çatmayacaq.
+notify_update_title	Ghal Bol yeniləndi — mesaj almağa davam etmək üçün onu açın
+notify_update_body	Yeniləmə Ghal Bol-u bağladı. Açıb kilidini açmaq üçün bura toxunun. Bunu edənə qədər yeni mesaj və zənglər sizə çatmayacaq.
+biometric_prompt_title	Ghal Bol kilidini aç
+biometric_prompt_subtitle	Biometrika ilə təsdiqləyin
+biometric_use_password	Paroldan istifadə et
+
+# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Kameradan istifadə etmək mümkün olmadı.
+err_video	Video göndərilə və ya göstərilə bilmədi.
+err_sound	Səs yazıla və ya səsləndirilə bilmədi.
+err_voice_note	Səsli mesaj yazıla, göndərilə və ya səsləndirilə bilmədi.
+err_call	Zəng qoşula və ya davam edə bilmədi.
+err_file	Fayl göndərilə, qəbul edilə və ya saxlanıla bilmədi.
+err_picture	Şəkil oxuna bilmədi.
+err_invite	Bu dəvət oxuna bilmədi.
+err_identity	Şəxsiyyətiniz açıla və ya saxlanıla bilmədi.
+err_security	Təhlükəsizlik yoxlaması uğursuz oldu.
+err_network	Ghal Bol şəbəkəsinə qoşulmaq mümkün olmadı.
+err_message	Mesaj emal edilə bilmədi.
+err_storage	Bu cihazda məlumat oxumaq və ya yazmaq mümkün olmadı.
+err_other	Nəsə səhv getdi.
+
+# ——— Messages ———
+msg_algorithm_line	Alqoritm: {name}
+msg_app_password_required	Tətbiq parolu tələb olunur.
+msg_app_password_too_long	Tətbiq parolu çox uzundur.
+msg_app_namespace_required	Tətbiqin ad sahəsi tələb olunur.
+msg_invalid_app_namespace	Tətbiqin ad sahəsi yanlışdır.
+msg_too_many_unlock_attempts	Kilidi açmaq üçün çox cəhd edildi. Bir az sonra yenidən cəhd edin.
+msg_wrong_password	Parol yanlışdır və ya saxlanılmış məlumat zədələnib.
+msg_biometric_not_available	Biometrik kilid açma mövcud deyil.
+msg_biometric_enabled	Biometrik kilid açma aktiv edildi. Kilidi şəxsiyyət ekranından aça bilərsiniz.
+msg_identity_deleted	Şəxsiyyət bu cihazdan silindi
+msg_backup_imported	Ehtiyat nüsxə idxal edildi
+msg_backup_saved_path	{path} saxlanıldı. Bu faylı və tətbiq parolunu qoruyun. Köhnə ehtiyat nüsxələr ixrac edildikləri vaxtkı parolla qalır.
+msg_backup_saved_downloads	Yükləmələr qovluğuna ghalbol-keystore.json kimi saxlanıldı (tətbiq fayllarında da qalır). Bu faylı və tətbiq parolunu qoruyun. Köhnə ehtiyat nüsxələr ixrac edildikləri vaxtkı parolla qalır.
+msg_backup_file_too_large	Ehtiyat nüsxə faylı {mb} MB-dan böyükdür
+msg_backup_paste_too_large	Yapışdırılan ehtiyat nüsxə {mb} MB-dan böyükdür
+msg_paste_keystore_backup	Açar anbarının JSON ehtiyat nüsxəsini yapışdırın.
+msg_not_a_backup_json	Bu, Ghal Bol açar anbarının JSON ehtiyat nüsxəsinə oxşamır.
+msg_not_a_backup_file	Bu fayl açar anbarının JSON ehtiyat nüsxəsi deyil.
+msg_reveal_key_warning	Bu açar və parolunuz kimdə olsa, bu şəxsiyyəti idarə edə bilər.
+msg_password_changed	Parol dəyişdirildi. Yeni ehtiyat nüsxə ixrac edin. Köhnə ehtiyat nüsxələr köhnə parolla qalır.
+msg_enter_current_and_new	Cari parolu və yeni parolu daxil edin.
+msg_passwords_do_not_match	Yeni parol və təsdiq uyğun gəlmir.
+msg_choose_different_password	Başqa parol seçin.
+msg_still_changing_password	Parol hələ dəyişdirilir…
+msg_unlock_to_send	Mesaj göndərmək üçün kilidi açın.
+msg_unlock_app_to_send	Mesaj göndərmək üçün tətbiqin kilidini açın.
+msg_select_chat_first	Əvvəlcə söhbət seçin
+msg_message_too_long	Mesaj çox uzundur (ən çox {kb} KB).
+msg_could_not_load_chat	Söhbət yüklənmədi: {error}
+msg_network_error	Şəbəkə: {error}
+msg_paste_invitation	Dəvət linkini yapışdırın.
+msg_join_in_progress	Qoşulma artıq davam edir.
+msg_could_not_start_join	Qoşulmanı başlatmaq mümkün olmadı.
+msg_joined	Qoşuldunuz: {key}
+msg_contact_added	Kontakt əlavə edildi
+msg_added	Əlavə edildi
+msg_removed	Silindi
+msg_renamed	Adı dəyişdirildi
+msg_blocked	Bloklandı
+msg_unblocked	Blok açıldı
+msg_open_chat_first	Əvvəlcə söhbəti açın, sonra həmin kontaktın adını dəyişin və ya onu silin.
+msg_invitation_link_empty	Dəvət linki boşdur.
+msg_invitation_copied	Dəvət kopyalandı
+msg_invitation_copied_join	Dəvət kopyalandı. Onu digər cihazda Qoşul bölməsinə yapışdırın.
+msg_public_key_copied	Açıq açar kopyalandı
+msg_point_camera	Kameranı dəvət QR koduna tutun…
+msg_scan_stopped	Skan dayandırıldı
+msg_no_picture_chosen	Şəkil seçilmədi
+msg_no_picture_was_chosen	Heç bir şəkil seçilmədi.
+msg_no_file_chosen	Heç bir fayl seçilmədi.
+msg_no_qr_in_picture	Bu şəkildə QR kod yoxdur
+msg_qr_scan_not_available	Bu cihazda kamera ilə QR skan mövcud deyil
+msg_qr_picture_not_available	Bu cihazda QR şəklinin oxunması mövcud deyil
+msg_picture_too_large	Şəkil skan etmək üçün çox böyükdür.
+msg_picture_resolution_too_high	Şəklin ölçüsü skan etmək üçün çox yüksəkdir.
+msg_empty_picture	Şəkil boşdur.
+msg_file_path_not_allowed	Bu fayl yoluna icazə verilmir.
+msg_chosen_file_too_large	Seçilən fayl {mb} MB-dan böyükdür
+msg_file_queued	Fayl növbəyə qoyuldu
+msg_downloading	Endirilir
+msg_resent	Yenidən göndərildi
+msg_opened	Açıldı
+msg_playing	Səsləndirilir
+msg_stopped	Dayandırıldı
+msg_saved_to	Saxlanıldı: {path}
+msg_saved_to_downloads_as	Yükləmələr qovluğuna {name} kimi saxlanıldı
+msg_could_not_save_attachment	Qoşma saxlanılmadı: {error}
+msg_attachment_missing	Qoşma faylı yoxdur
+msg_attachment_too_large_to_save	Qoşma faylı saxlamaq üçün çox böyükdür
+msg_attachment_too_large	Qoşma faylı çox böyükdür.
+msg_attachment_empty	Qoşma boşdur.
+msg_attachment_offer_expired	Faylın müddəti bitib, artıq endirmək olmur.
+msg_attachment_offer_not_found	Fayl tapılmadı, artıq təqdim olunmur.
+msg_attachment_fetch_in_progress	Bu fayl artıq endirilir.
+msg_file_not_on_device	Bu fayl hələ bu cihazda deyil.
+msg_no_failed_to_resend	Yenidən göndəriləcək uğursuz mesaj yoxdur.
+msg_recording_too_short	Yazı çox qısadır
+msg_recording_discarded	Yazı ləğv edildi
+msg_recording_empty	Yazı boşdur.
+msg_voice_note_sent	Səsli mesaj göndərildi
+msg_microphone_on	Mikrofon açıqdır
+msg_microphone_off	Mikrofon bağlıdır
+msg_microphone_unavailable	Mikrofon əlçatan deyil
+msg_no_microphone	Mikrofon tapılmadı.
+msg_no_speaker	Dinamik tapılmadı.
+msg_no_output_device	Standart səs çıxışı cihazı tapılmadı.
+msg_no_camera	Kamera tapılmadı.
+msg_camera_still_stopping	Kamera hələ dayanır — yenidən cəhd edin
+msg_camera_flip_android_only	Kameranı çevirmək yalnız Android-də video zəng zamanı mümkündür
+msg_no_video_camera_to_flip	Çevriləcək aktiv video kamera yoxdur
+msg_no_active_call	Aktiv zəng yoxdur
+msg_no_active_call_lower	Aktiv zəng yoxdur.
+msg_no_incoming_call	Gələn zəng yoxdur
+msg_no_call_to_accept	Qəbul ediləcək zəng yoxdur.
+msg_no_outgoing_call	Gedən zəng yoxdur.
+msg_call_already_active	Bu kontaktla artıq zəng davam edir.
+msg_too_many_calls	Eyni anda çox zəng var.
+msg_peer_busy	Qarşı tərəf məşğuldur.
+msg_no_connect_session	Bu kontaktla hələ əlaqə qurulmayıb.
+msg_no_connect_session_wait	Bu kontaktla hələ əlaqə qurulmayıb — qoşulana qədər gözləyin.
+msg_message_empty	Mesaj boşdur.
+msg_message_body_empty	Mesajın mətni boşdur.
+msg_public_key_invalid	Açıq açar düzgün deyil.
+msg_invalid_peer	Kontakt yanlışdır.
+msg_invalid_recipient	Alıcı yanlışdır.
+msg_peer_is_self	Özünüzü kontakt kimi əlavə edə bilməzsiniz.
+msg_not_an_invite	Bu, Ghal Bol dəvəti deyil.
+msg_invite_too_long	Dəvət linki çox uzundur.
+msg_not_unlocked	Kilid açılmayıb.
+msg_identity_not_unlocked	Şəxsiyyətin kilidi açılmayıb.
+msg_delivery_stopped	Çatdırılma dayandırılıb.
+msg_p2p_not_running	Birbaşa əlaqə xidməti işləmir.
+msg_not_available	Mövcud deyil.
+msg_status_cleared	Status təmizləndi
+msg_status_saved	Status saxlanıldı: {status}
+msg_display_name_cleared	Görünən ad təmizləndi
+msg_display_name_saved	Görünən ad saxlanıldı — yeni dəvətlərdə göstəriləcək
+msg_ttl_extended	TTL uzadıldı
+msg_no_log_lines	Hələ jurnal qeydi yoxdur.
+msg_delivery_mailbox	Çatdırılma poçt qutusu
+msg_delivery_connected	Qoşulub: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kvota: {used} / {total} ({percent}%)
+msg_delivery_stored	Saxlanılan mesajlar: {count}
+msg_alternate_path	Ghal Bol-a çatmaq üçün alternativ yoldan istifadə olunur.
+msg_no_network	Şəbəkə yoxdur — cihaz onlayn olana qədər mesajlar növbədə qalır.
+msg_network_blocked_locally	Bu şəbəkə yerli olaraq bloklanmış görünür (Wi‑Fi girişi və ya DNS). Mesajlar növbədə qalır.
+msg_hosts_blocked	Ghal Bol serverləri bu şəbəkədə bloklanmış görünür. Tor varsa, alternativ yol sınanılır.
+msg_delivery_offline	Çatdırılma oflayndır — mesaj növbəyə qoyuldu; poçt qutusu əlçatan olanda qarşı tərəfə çatacaq.
+msg_delivery_offline_error	Çatdırılma oflayndır — mesaj növbəyə qoyuldu. {error}
+msg_queued_until_online	Onlayn olana qədər növbədə
+msg_banner_incoming	Gələn zəng · {name}
+msg_banner_calling	Zəng edilir: {name}…
+msg_banner_connecting	Qoşulur · {name}
+msg_banner_voice	Səsli zəng · {name} · Başdan-başa şifrələnib
+msg_banner_video	Video zəng · {name} · Başdan-başa şifrələnib
+msg_calling	Zəng edilir…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Səsli mesaj {time}
+msg_preview_available	Əlçatandır
+msg_preview_busy	Məşğuldur
+msg_preview_away	Uzaqdadır
+msg_preview_in_call	Zəngdədir
+msg_call_voice	Səsli zəng
+msg_call_video	Video zəng
+msg_call_missed_voice	Buraxılmış səsli zəng
+msg_call_missed_video	Buraxılmış video zəng
+msg_call_cancelled	{kind} · ləğv edildi
+msg_call_duration	{kind} · {time}

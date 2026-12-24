@@ -1,0 +1,365 @@
+# Telugu — తెలుగు (te). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	అన్‌లాక్
+new_chat	కొత్త చాట్
+my_invitation	నా ఆహ్వానం
+join	చేరండి
+contacts	కాంటాక్ట్‌లు
+blocked_short	బ్లాక్ చేసినవి
+delivery_short	డెలివరీ
+app_log	యాప్ లాగ్
+private_key	ప్రైవేట్ కీ
+backup_short	బ్యాకప్
+password_short	పాస్‌వర్డ్
+about_short	గురించి
+language	భాష
+lock	లాక్
+log_out	లాగ్ అవుట్
+older_messages	పాత సందేశాలు
+voice_call	వాయిస్ కాల్
+video_call	వీడియో కాల్
+accept	స్వీకరించు
+mute	మ్యూట్
+end_call	కాల్ ముగించు
+block	బ్లాక్
+voice_note	వాయిస్ నోట్
+choose_file_short	ఫైల్ ఎంచుకోండి
+send	పంపు
+scan_qr	QR స్కాన్
+qr_picture	QR చిత్రం
+chats	చాట్‌లు
+invite	ఆహ్వానం
+settings	సెట్టింగ్‌లు
+remove	తొలగించు
+share	ఆహ్వానం షేర్ చేయండి
+paste	ఆహ్వాన లింక్ పేస్ట్ చేయండి
+paste_body	ghalbol:// లేదా https://ghalbol.com/connect/ లింక్‌ను పేస్ట్ చేయండి.
+add	పబ్లిక్ కీతో కాంటాక్ట్ జోడించండి
+add_body	అతిథి హోస్ట్ పబ్లిక్ కీని సేవ్ చేస్తారు. హోస్ట్‌కు ముందుగా మీ కీ అవసరం లేదు.
+none	ఇంకా కాంటాక్ట్‌లు లేవు
+blocked	బ్లాక్ చేసిన కాంటాక్ట్‌లు
+blocked_empty	బ్లాక్ చేసిన కాంటాక్ట్‌లు లేవు. మీ జాబితాలో ఇప్పటికే ఉన్నవారిని బ్లాక్ చేయడానికి కింద పబ్లిక్ కీని పేస్ట్ చేయండి.
+blocked_help	అన్‌బ్లాక్ చేయడానికి కింద పబ్లిక్ కీని పేస్ట్ చేసి «బ్లాక్ / అన్‌బ్లాక్» నొక్కండి.
+tap_to_resend	మళ్లీ పంపడానికి నొక్కండి
+decline	తిరస్కరించు
+flip_camera	కెమెరా మార్చు
+camera_on	కెమెరా ఆన్
+camera_off	కెమెరా ఆఫ్
+delivery	డెలివరీ నిల్వ
+log	యాప్ లాగ్
+key	ప్రైవేట్ కీ
+key_body	కింద మీ యాప్ పాస్‌వర్డ్ ఇచ్చి, తర్వాత కీని చూపండి. ఇది ఏకాంత ప్రదేశంలో మాత్రమే చేయండి.
+backup	బ్యాకప్ ఎగుమతి
+backup_body	ఎన్‌క్రిప్ట్ చేసిన కీస్టోర్‌ను సేవ్ చేస్తుంది. వేరే పరికరంలో అన్‌లాక్ చేయడానికి మీ యాప్ పాస్‌వర్డ్ కూడా అవసరం.
+password	పాస్‌వర్డ్ మార్చండి
+password_body	మీ ప్రస్తుత యాప్ పాస్‌వర్డ్, తర్వాత కొత్త పాస్‌వర్డ్‌ను రెండుసార్లు టైప్ చేయండి. పాత బ్యాకప్‌లు పాత పాస్‌వర్డ్‌తోనే ఉంటాయి, కాబట్టి దీని తర్వాత కొత్త బ్యాకప్ ఎగుమతి చేయండి.
+about	Ghal Bol గురించి
+about_body	ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేసిన మెసెంజర్. ప్రతి పరికరం తన సంభాషణ చరిత్రను తానే ఉంచుకుంటుంది.
+no_status	స్టేటస్ సెట్ చేయలేదు
+save_backup	మీ బ్యాకప్ సేవ్ చేయండి
+save_backup_body	చాట్ ఉపయోగించే ముందు ఎన్‌క్రిప్ట్ చేసిన బ్యాకప్ సేవ్ చేయండి. అది, మీ యాప్ పాస్‌వర్డ్ లేకుండా ఈ గుర్తింపును తిరిగి పొందలేరు.
+back	వెనుకకు
+join_go	చేరండి
+add_go	కాంటాక్ట్ జోడించు
+add_short	జోడించు
+toggle	బ్లాక్ / అన్‌బ్లాక్
+refresh	రిఫ్రెష్
+show_key	కీ చూపు
+save	బ్యాకప్ సేవ్
+change	పాస్‌వర్డ్ మార్చు
+save_status	స్టేటస్ సేవ్
+speaker	స్పీకర్
+speaker_off	స్పీకర్ ఆఫ్
+must_save	కొనసాగే ముందు బ్యాకప్ సేవ్ చేయండి.
+enter_password	ముందుగా ఈ బ్యాకప్ యాప్ పాస్‌వర్డ్ ఇవ్వండి.
+choose_file	కీస్టోర్ బ్యాకప్ ఫైల్‌ను ఎంచుకోండి.
+press_back_again_exit	బయటకు వెళ్లడానికి మళ్లీ వెనుకకు నొక్కండి
+added	కాంటాక్ట్ జోడించబడింది
+saved_prefix	సేవ్ అయింది
+create_identity	గుర్తింపు సృష్టించు
+import_identity	గుర్తింపు దిగుమతి
+hint_unlock	ఈ పరికరాన్ని అన్‌లాక్ చేయడానికి మీ పాస్‌వర్డ్ ఇవ్వండి.
+hint_unlock_long	ఈ పరికరాన్ని అన్‌లాక్ చేయడానికి మీ పాస్‌వర్డ్ ఇవ్వండి. యాప్ పాస్‌వర్డ్ ఈ పరికరంలో మీ గుర్తింపును ఎన్‌క్రిప్ట్ చేస్తుంది, అది ఎప్పుడూ సర్వర్‌కు పంపబడదు.
+hint_create	పాస్‌వర్డ్, అల్గారిథమ్ ఎంచుకోండి. యాప్ పాస్‌వర్డ్ ఈ పరికరంలో మీ గుర్తింపును ఎన్‌క్రిప్ట్ చేస్తుంది, అది ఎప్పుడూ సర్వర్‌కు పంపబడదు.
+hint_import_key	ప్రైవేట్ కీని పేస్ట్ చేసి దాని అల్గారిథమ్ ఎంచుకోండి (secp256k1, ed25519 లేదా ecdsa-p256).
+import_existing_key	ఉన్న కీని దిగుమతి చేయండి
+create_new_identity	కొత్త గుర్తింపు సృష్టించండి
+password_hint	పాస్‌వర్డ్
+private_key_hex	ప్రైవేట్ కీ (హెక్స్)
+show	చూపు
+hide	దాచు
+unlock_with_biometrics	బయోమెట్రిక్స్‌తో అన్‌లాక్
+delete_identity	ఈ పరికరంలో గుర్తింపు తొలగించు
+import_keystore_backup	కీస్టోర్ బ్యాకప్ దిగుమతి
+import_backup_body	పూర్తి కీస్టోర్ JSON ను పేస్ట్ చేయండి (ghalbol-keystore.json గా సేవ్ అయిన ఫైల్). అన్‌లాక్ స్క్రీన్‌లో ఇచ్చే అదే యాప్ పాస్‌వర్డ్ వాడండి.
+import	దిగుమతి
+choose_keystore_backup	మీ కీస్టోర్ బ్యాకప్ ఎంచుకోండి
+still_unlocking	ఇంకా అన్‌లాక్ అవుతోంది…
+unlocking	అన్‌లాక్ అవుతోంది…
+waiting_for_biometrics	బయోమెట్రిక్స్ కోసం వేచి ఉంది…
+locked_hint	చాట్‌లు చూడడానికి మీ పాస్‌వర్డ్ ఇవ్వండి. నెట్‌వర్క్ కనెక్ట్ అయ్యే ఉంటుంది.
+save_backup_first_body	మీరు ఎన్‌క్రిప్ట్ చేసిన బ్యాకప్ ఎగుమతి చేసే వరకు ఈ గుర్తింపు ఈ పరికరంలో మాత్రమే ఉంటుంది. దాన్ని సేవ్ చేసి, ఫైల్‌ను, మీ యాప్ పాస్‌వర్డ్‌ను కలిపి భద్రంగా ఉంచండి.
+search_contacts	కాంటాక్ట్‌లు వెతకండి…
+no_chats_yet	ఇంకా చాట్‌లు లేవు
+no_chats_body	1:1 చాట్ మొదలుపెట్టడానికి QR స్కాన్ చేయండి లేదా ఆహ్వానాన్ని పేస్ట్ చేయండి.
+no_matches	ఏమీ దొరకలేదు
+try_different_search	వేరే పదంతో వెతకండి.
+select_a_chat	ఒక చాట్ ఎంచుకోండి
+tap_to_open_chat	చాట్ తెరవడానికి నొక్కండి
+you_key	మీరు  {key}
+you	మీరు
+contact	కాంటాక్ట్
+unknown	తెలియనివారు
+message	సందేశం
+no_messages_yet	ఇంకా సందేశాలు లేవు
+scan	స్కాన్
+trust_unknown_text	మీరు ఇంకా ఈ వ్యక్తిని జోడించలేదు.
+download	డౌన్‌లోడ్
+open	తెరువు
+save_short	సేవ్
+file	ఫైల్
+downloaded	డౌన్‌లోడ్ అయింది
+downloading	డౌన్‌లోడ్ అవుతోంది…
+tap_download	«డౌన్‌లోడ్» నొక్కండి
+playing	ప్లే అవుతోంది
+voice_note_secs	వాయిస్ నోట్  {secs} సె
+voice_note_progress	వాయిస్ నోట్  {elapsed} / {total}
+release_to_send	{time} · పంపడానికి వదలండి
+unmute	అన్‌మ్యూట్
+send_a_file	ఫైల్ పంపండి
+joining	చేరుతోంది…
+contacts_pane_body	మీరు చాట్ చేసే వ్యక్తులు. పబ్లిక్ కీతో జోడించండి, పేరు మార్చండి లేదా తొలగించండి. బ్లాక్ చేయడం ఈ పరికరానికే పరిమితం.
+nav_contacts	కాంటాక్ట్‌లు — పబ్లిక్ కీతో జోడించండి, పేరు మార్చండి లేదా తొలగించండి
+nav_blocked	బ్లాక్ చేసిన కాంటాక్ట్‌లు — ఈ పరికరంలో మీరు బ్లాక్ చేసినవారు
+contacts_help_no_chat	ఆ కాంటాక్ట్ పేరు మార్చడానికి లేదా తొలగించడానికి ముందుగా చాట్ తెరవండి. «ప్రదర్శన పేరు»లో కొత్త పేరు టైప్ చేసి సేవ్ చేస్తే పేరు మారుతుంది; పేరు ఖాళీగా ఉంచి సేవ్ చేస్తే కాంటాక్ట్ తొలగిపోతుంది.
+contacts_help_open_chat	తెరిచిన చాట్: {key}\n«ప్రదర్శన పేరు»లో కొత్త పేరు టైప్ చేయండి → పేరు మార్చడానికి సేవ్.\nపేరు తుడిచి సేవ్ చేస్తే కాంటాక్ట్ తొలగిపోతుంది.
+invite_pane_body	అతిథి మీ పబ్లిక్ కీని సేవ్ చేసి మిమ్మల్ని సంప్రదించేలా మీ ఆహ్వానాన్ని షేర్ చేయండి. ముందుగా వారి కీ మీకు అవసరం లేదు.
+show_qr_invitation	QR ఆహ్వానం చూపు
+copy_invitation_link	ఆహ్వాన లింక్ కాపీ
+copy_public_key	పబ్లిక్ కీ కాపీ
+join_someone	ఒకరితో చేరండి
+nav_paste_invite	ఆహ్వాన లింక్ లేదా ghalbol:// URI పేస్ట్ చేయండి
+nav_scan_invite	కెమెరాతో ఆహ్వాన QR స్కాన్ చేయండి
+nav_qr_picture	QR చిత్రం నుంచి చేరండి — PNG లేదా JPEG
+your_qr_invitation	మీ QR ఆహ్వానం
+invite_qr_body	ఈ QR లో మీ https://ghalbol.com ఆహ్వానం (పబ్లిక్ కీ, ప్రదర్శన పేరు) ఉంటుంది. అవతలి వ్యక్తి «చేరండి» నొక్కి ఈ కోడ్‌ను స్కాన్ చేస్తారు, లేదా లింక్‌ను పేస్ట్ చేస్తారు.
+copy_link	లింక్ కాపీ
+invitation_link	ఆహ్వాన లింక్
+scan_body	కెమెరాను Ghal Bol ఆహ్వాన QR (https://ghalbol.com/connect/… లేదా ghalbol://) వైపు చూపండి. కింద ప్రత్యక్ష ప్రివ్యూ ఉంటుంది; ఆహ్వానం చదివే వరకు లేదా మీరు వెనుకకు వెళ్లే వరకు స్కాన్ కొనసాగుతుంది.
+scan_again	మళ్లీ స్కాన్
+choose_qr_picture	QR చిత్రం ఎంచుకోండి
+pictures	చిత్రాలు
+your_identity	మీ గుర్తింపు
+identity_blurb	QR, ఆహ్వాన లింక్‌లలో మీ గుర్తింపు పబ్లిక్ కీ ఉంటుంది — ఐపీ చిరునామాలు కాదు. ఎవరైనా మిమ్మల్ని జోడించిన తర్వాత, యాప్ కోఆర్డినేషన్ సర్వర్ ద్వారా, ఒకే వై-ఫై ద్వారా, లేదా మీరు వారితో కనెక్ట్ అయినప్పుడు మిమ్మల్ని కనుగొంటుంది.
+identity_detail	నేమ్‌స్పేస్: {namespace}\nగుర్తింపు (దీన్ని షేర్ చేయండి):\n{key}
+display_name_title	ఆహ్వానాలపై ప్రదర్శన పేరు
+display_name_help	మీ QR స్కాన్ చేసినప్పుడు అతిథులు చూసే ఐచ్ఛిక పేరు. ఈ పరికరంలో సేవ్ అవుతుంది.
+your_name_optional	మీ పేరు (ఐచ్ఛికం)
+save_display_name	ప్రదర్శన పేరు సేవ్
+backup_title	బ్యాకప్, ప్రైవేట్ కీ
+nav_show_key	ప్రైవేట్ కీ చూపు
+nav_export_backup	బ్యాకప్ ఎగుమతి
+nav_change_password	పాస్‌వర్డ్ మార్చు
+enable_biometric_unlock	బయోమెట్రిక్ అన్‌లాక్ ఆన్ చేయి
+disable_biometric_unlock	బయోమెట్రిక్ అన్‌లాక్ ఆఫ్ చేయి
+secret_help	రహస్య కీని చూడడానికి యాప్ పాస్‌వర్డ్ అవసరం. బ్యాకప్‌లను మీ పాస్‌వర్డ్‌తో కలిపి ఉంచండి.
+nav_language	భాష — ఈ యాప్ ప్రదర్శన భాష
+nav_delivery	డెలివరీ నిల్వ
+nav_log	యాప్ లాగ్ — సెషన్ డయాగ్నస్టిక్స్
+nav_about	అందుబాటు, గురించి
+language_body	ఈ యాప్ భాషను ఎంచుకోండి. భాషల స్థానిక పేర్లకు యాప్‌తో వచ్చే లిపి ఫాంట్లు అవసరం.
+current_password	ప్రస్తుత పాస్‌వర్డ్
+new_password	కొత్త పాస్‌వర్డ్
+confirm_new_password	కొత్త పాస్‌వర్డ్ నిర్ధారించండి
+paste_keystore_backup	కీస్టోర్ JSON బ్యాకప్ పేస్ట్ చేయండి
+public_key	పబ్లిక్ కీ
+display_name	ప్రదర్శన పేరు
+custom_status	కస్టమ్ స్టేటస్
+status_available	అందుబాటులో ఉన్నారు
+status_busy	బిజీ
+status_away	దూరంగా ఉన్నారు
+status_in_call	కాల్‌లో ఉన్నారు
+clear	తుడిచివేయి
+biometric_unlock	బయోమెట్రిక్ అన్‌లాక్
+biometric_body	మీ యాప్ పాస్‌వర్డ్ ఇచ్చి, వేలిముద్ర లేదా ముఖంతో నిర్ధారించండి. మీ పాస్‌వర్డ్ Android Keystore లో ఎన్‌క్రిప్ట్ అయి ఉంటుంది; ఎప్పుడైనా పాస్‌వర్డ్‌తో కూడా అన్‌లాక్ చేయవచ్చు.
+enable	ఆన్ చేయి
+loading_delivery_mailbox	డెలివరీ మెయిల్‌బాక్స్ లోడ్ అవుతోంది…
+extending_ttl	TTL పొడిగిస్తోంది…
+changing_password	పాస్‌వర్డ్ మారుస్తోంది…
+notify_new_message	కొత్త సందేశం
+notify_voice_message	వాయిస్ సందేశం
+notify_file	ఫైల్
+notify_open_app	Ghal Bol తెరవండి
+notify_incoming_call	ఇన్‌కమింగ్ కాల్
+notify_calling	{name} కాల్ చేస్తున్నారు
+notify_calling_tap_desktop	{name} కాల్ చేస్తున్నారు — Ghal Bol లో జవాబు ఇవ్వడానికి నొక్కండి
+notify_unlock_to_receive	సందేశాలు అందుకోవడానికి మీ పాస్‌వర్డ్ ఇవ్వండి
+notify_boot_title	Ghal Bol ఆగిపోయింది — సందేశాలు, కాల్స్ అందవు
+notify_boot_body	మీ ఫోన్ రీస్టార్ట్ అయినందున Ghal Bol ఆగిపోయింది. తెరిచి అన్‌లాక్ చేయడానికి ఇక్కడ నొక్కండి. అప్పటి వరకు కొత్త సందేశాలు, కాల్స్ మీకు అందవు.
+notify_update_title	Ghal Bol అప్‌డేట్ అయింది — సందేశాలు అందుతూ ఉండాలంటే తెరవండి
+notify_update_body	అప్‌డేట్ వల్ల Ghal Bol మూసుకుపోయింది. తెరిచి అన్‌లాక్ చేయడానికి ఇక్కడ నొక్కండి. అప్పటి వరకు కొత్త సందేశాలు, కాల్స్ మీకు అందవు.
+biometric_prompt_title	Ghal Bol అన్‌లాక్
+biometric_prompt_subtitle	బయోమెట్రిక్స్‌తో నిర్ధారించండి
+biometric_use_password	పాస్‌వర్డ్ వాడండి
+fmt_error_detail	{reason} ({detail})
+err_camera	కెమెరాను ఉపయోగించడం సాధ్యం కాలేదు.
+err_video	వీడియోను పంపడం లేదా చూపడం సాధ్యం కాలేదు.
+err_sound	శబ్దాన్ని రికార్డ్ చేయడం లేదా ప్లే చేయడం సాధ్యం కాలేదు.
+err_voice_note	వాయిస్ సందేశాన్ని రికార్డ్ చేయడం, పంపడం లేదా ప్లే చేయడం సాధ్యం కాలేదు.
+err_call	కాల్ కనెక్ట్ కాలేదు లేదా కొనసాగలేదు.
+err_file	ఫైల్‌ను పంపడం, అందుకోవడం లేదా సేవ్ చేయడం సాధ్యం కాలేదు.
+err_picture	చిత్రాన్ని చదవడం సాధ్యం కాలేదు.
+err_invite	ఈ ఆహ్వానాన్ని చదవడం సాధ్యం కాలేదు.
+err_identity	మీ గుర్తింపును తెరవడం లేదా సేవ్ చేయడం సాధ్యం కాలేదు.
+err_security	భద్రతా తనిఖీ విఫలమైంది.
+err_network	Ghal Bol నెట్‌వర్క్‌కు కనెక్ట్ కాలేకపోయింది.
+err_message	సందేశాన్ని ప్రాసెస్ చేయడం సాధ్యం కాలేదు.
+err_storage	ఈ పరికరంలో డేటాను చదవడం లేదా రాయడం సాధ్యం కాలేదు.
+err_other	ఏదో తప్పు జరిగింది.
+msg_algorithm_line	అల్గారిథమ్: {name}
+msg_app_password_required	యాప్ పాస్‌వర్డ్ అవసరం.
+msg_app_password_too_long	యాప్ పాస్‌వర్డ్ చాలా పొడవుగా ఉంది.
+msg_app_namespace_required	యాప్ నేమ్‌స్పేస్ అవసరం.
+msg_invalid_app_namespace	యాప్ నేమ్‌స్పేస్ చెల్లదు.
+msg_too_many_unlock_attempts	చాలాసార్లు అన్‌లాక్ ప్రయత్నించారు. కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.
+msg_wrong_password	పాస్‌వర్డ్ తప్పు, లేదా సేవ్ చేసిన డేటా పాడైంది.
+msg_biometric_not_available	బయోమెట్రిక్ అన్‌లాక్ అందుబాటులో లేదు.
+msg_biometric_enabled	బయోమెట్రిక్ అన్‌లాక్ ఆన్ అయింది. గుర్తింపు స్క్రీన్ నుంచి అన్‌లాక్ చేయవచ్చు.
+msg_identity_deleted	ఈ పరికరం నుంచి గుర్తింపు తొలగించబడింది
+msg_backup_imported	బ్యాకప్ దిగుమతి అయింది
+msg_backup_saved_path	{path} లో సేవ్ అయింది. ఈ ఫైల్‌ను, మీ యాప్ పాస్‌వర్డ్‌ను భద్రంగా ఉంచండి. పాత బ్యాకప్‌లు అవి ఎగుమతి అయినప్పటి పాస్‌వర్డ్‌నే వాడతాయి.
+msg_backup_saved_downloads	డౌన్‌లోడ్స్‌లో ghalbol-keystore.json గా సేవ్ అయింది (యాప్ ఫైల్స్‌లో కూడా ఉంది). ఈ ఫైల్‌ను, మీ యాప్ పాస్‌వర్డ్‌ను భద్రంగా ఉంచండి. పాత బ్యాకప్‌లు అవి ఎగుమతి అయినప్పటి పాస్‌వర్డ్‌నే వాడతాయి.
+msg_backup_file_too_large	బ్యాకప్ ఫైల్ {mb} MB కంటే పెద్దదిగా ఉంది
+msg_backup_paste_too_large	పేస్ట్ చేసిన బ్యాకప్ {mb} MB కంటే పెద్దదిగా ఉంది
+msg_paste_keystore_backup	కీస్టోర్ JSON బ్యాకప్‌ను పేస్ట్ చేయండి.
+msg_not_a_backup_json	ఇది Ghal Bol కీస్టోర్ బ్యాకప్ JSON లా కనిపించడం లేదు.
+msg_not_a_backup_file	ఆ ఫైల్ కీస్టోర్ బ్యాకప్ JSON కాదు.
+msg_reveal_key_warning	ఈ కీ, మీ పాస్‌వర్డ్ ఉన్న ఎవరైనా ఈ గుర్తింపును నియంత్రించగలరు.
+msg_password_changed	పాస్‌వర్డ్ మారింది. కొత్త బ్యాకప్ ఎగుమతి చేయండి. పాత బ్యాకప్‌లు ఇంకా పాత పాస్‌వర్డ్‌నే వాడతాయి.
+msg_enter_current_and_new	ప్రస్తుత పాస్‌వర్డ్, కొత్త పాస్‌వర్డ్ ఇవ్వండి.
+msg_passwords_do_not_match	కొత్త పాస్‌వర్డ్, నిర్ధారణ సరిపోలలేదు.
+msg_choose_different_password	వేరే పాస్‌వర్డ్ ఎంచుకోండి.
+msg_still_changing_password	ఇంకా పాస్‌వర్డ్ మారుస్తోంది…
+msg_unlock_to_send	సందేశాలు పంపడానికి అన్‌లాక్ చేయండి.
+msg_unlock_app_to_send	సందేశాలు పంపడానికి యాప్‌ను అన్‌లాక్ చేయండి.
+msg_select_chat_first	ముందుగా ఒక చాట్ ఎంచుకోండి
+msg_message_too_long	సందేశం చాలా పొడవుగా ఉంది (గరిష్టం {kb} KB).
+msg_could_not_load_chat	చాట్ లోడ్ కాలేదు: {error}
+msg_network_error	నెట్‌వర్క్: {error}
+msg_paste_invitation	ఆహ్వాన లింక్‌ను పేస్ట్ చేయండి.
+msg_join_in_progress	చేరడం ఇప్పటికే జరుగుతోంది.
+msg_could_not_start_join	చేరడం ప్రారంభం కాలేదు.
+msg_joined	{key} తో చేరారు
+msg_contact_added	కాంటాక్ట్ జోడించబడింది
+msg_added	జోడించబడింది
+msg_removed	తొలగించబడింది
+msg_renamed	పేరు మార్చబడింది
+msg_blocked	బ్లాక్ చేయబడింది
+msg_unblocked	అన్‌బ్లాక్ చేయబడింది
+msg_open_chat_first	ముందుగా చాట్ తెరిచి, తర్వాత ఆ కాంటాక్ట్ పేరు మార్చండి లేదా తొలగించండి.
+msg_invitation_link_empty	ఆహ్వాన లింక్ ఖాళీగా ఉంది.
+msg_invitation_copied	ఆహ్వానం కాపీ అయింది
+msg_invitation_copied_join	ఆహ్వానం కాపీ అయింది. అవతలి పరికరంలో «చేరండి» కింద పేస్ట్ చేయండి.
+msg_public_key_copied	పబ్లిక్ కీ కాపీ అయింది
+msg_point_camera	కెమెరాను ఆహ్వాన QR వైపు చూపండి…
+msg_scan_stopped	స్కాన్ ఆగింది
+msg_no_picture_chosen	చిత్రం ఎంచుకోలేదు
+msg_no_picture_was_chosen	ఏ చిత్రమూ ఎంచుకోలేదు.
+msg_no_file_chosen	ఏ ఫైల్‌నూ ఎంచుకోలేదు.
+msg_no_qr_in_picture	ఆ చిత్రంలో QR కోడ్ లేదు
+msg_qr_scan_not_available	ఈ పరికరంలో కెమెరాతో QR స్కాన్ అందుబాటులో లేదు
+msg_qr_picture_not_available	ఈ పరికరంలో QR చిత్రాన్ని చదవడం అందుబాటులో లేదు
+msg_picture_too_large	స్కాన్ చేయడానికి చిత్రం చాలా పెద్దది.
+msg_picture_resolution_too_high	స్కాన్ చేయడానికి చిత్రం రిజల్యూషన్ చాలా ఎక్కువ.
+msg_empty_picture	చిత్రం ఖాళీగా ఉంది.
+msg_file_path_not_allowed	ఆ ఫైల్ మార్గం అనుమతించబడదు.
+msg_chosen_file_too_large	ఎంచుకున్న ఫైల్ {mb} MB కంటే పెద్దది
+msg_file_queued	ఫైల్ పంపడానికి వరుసలో ఉంది
+msg_downloading	డౌన్‌లోడ్ అవుతోంది
+msg_resent	మళ్లీ పంపబడింది
+msg_opened	తెరవబడింది
+msg_playing	ప్లే అవుతోంది
+msg_stopped	ఆగింది
+msg_saved_to	{path} లో సేవ్ అయింది
+msg_saved_to_downloads_as	డౌన్‌లోడ్స్‌లో {name} గా సేవ్ అయింది
+msg_could_not_save_attachment	అటాచ్‌మెంట్ సేవ్ కాలేదు: {error}
+msg_attachment_missing	అటాచ్‌మెంట్ ఫైల్ కనిపించడం లేదు
+msg_attachment_too_large_to_save	అటాచ్‌మెంట్ ఫైల్ సేవ్ చేయడానికి చాలా పెద్దది
+msg_attachment_too_large	అటాచ్‌మెంట్ ఫైల్ చాలా పెద్దది.
+msg_attachment_empty	అటాచ్‌మెంట్ ఖాళీగా ఉంది.
+msg_attachment_offer_expired	ఈ ఫైల్‌ను అందుకునే గడువు ముగిసింది.
+msg_attachment_offer_not_found	ఈ ఫైల్ ఇక అందుబాటులో లేదు.
+msg_attachment_fetch_in_progress	ఈ ఫైల్ ఇప్పటికే డౌన్‌లోడ్ అవుతోంది.
+msg_file_not_on_device	ఆ ఫైల్ ఇంకా ఈ పరికరంలో లేదు.
+msg_no_failed_to_resend	మళ్లీ పంపడానికి విఫలమైన సందేశం ఏదీ లేదు.
+msg_recording_too_short	రికార్డింగ్ చాలా చిన్నది
+msg_recording_discarded	రికార్డింగ్ రద్దు చేయబడింది
+msg_recording_empty	రికార్డింగ్ ఖాళీగా ఉంది.
+msg_voice_note_sent	వాయిస్ నోట్ పంపబడింది
+msg_microphone_on	మైక్రోఫోన్ ఆన్
+msg_microphone_off	మైక్రోఫోన్ ఆఫ్
+msg_microphone_unavailable	మైక్రోఫోన్ అందుబాటులో లేదు
+msg_no_microphone	మైక్రోఫోన్ కనిపించలేదు.
+msg_no_speaker	స్పీకర్ కనిపించలేదు.
+msg_no_output_device	శబ్దం వినిపించే పరికరం కనిపించలేదు.
+msg_no_camera	కెమెరా కనిపించలేదు.
+msg_camera_still_stopping	కెమెరా ఇంకా ఆగుతోంది — మళ్లీ ప్రయత్నించండి
+msg_camera_flip_android_only	కెమెరా మార్చడం Android లో వీడియో కాల్ సమయంలో మాత్రమే సాధ్యం
+msg_no_video_camera_to_flip	మార్చడానికి వీడియో కెమెరా ఆన్‌లో లేదు
+msg_no_active_call	కాల్ ఏదీ జరగడం లేదు
+msg_no_active_call_lower	కాల్ ఏదీ జరగడం లేదు.
+msg_no_incoming_call	ఇన్‌కమింగ్ కాల్ లేదు
+msg_no_call_to_accept	స్వీకరించడానికి కాల్ ఏదీ లేదు.
+msg_no_outgoing_call	మీరు చేస్తున్న కాల్ ఏదీ లేదు.
+msg_call_already_active	ఈ కాంటాక్ట్‌తో ఇప్పటికే కాల్ జరుగుతోంది.
+msg_too_many_calls	ఒకేసారి చాలా కాల్స్ జరుగుతున్నాయి.
+msg_peer_busy	అవతలి వ్యక్తి బిజీగా ఉన్నారు.
+msg_no_connect_session	ఈ వ్యక్తితో ఇంకా కనెక్షన్ ఏర్పడలేదు.
+msg_no_connect_session_wait	ఈ వ్యక్తితో ఇంకా కనెక్షన్ ఏర్పడలేదు — కనెక్ట్ అయ్యే వరకు వేచి ఉండండి.
+msg_message_empty	సందేశం ఖాళీగా ఉంది.
+msg_message_body_empty	సందేశంలో ఏమీ లేదు.
+msg_public_key_invalid	పబ్లిక్ కీ చెల్లదు.
+msg_invalid_peer	ఈ కాంటాక్ట్ చెల్లదు.
+msg_invalid_recipient	ఈ స్వీకర్త చెల్లుబాటు కాదు.
+msg_peer_is_self	మిమ్మల్ని మీరే కాంటాక్ట్‌గా జోడించుకోలేరు.
+msg_not_an_invite	ఇది Ghal Bol ఆహ్వానం కాదు.
+msg_invite_too_long	ఆహ్వాన లింక్ చాలా పొడవుగా ఉంది.
+msg_not_unlocked	యాప్ అన్‌లాక్ కాలేదు.
+msg_identity_not_unlocked	గుర్తింపు అన్‌లాక్ కాలేదు.
+msg_delivery_stopped	సందేశ డెలివరీ ఆగిపోయింది.
+msg_p2p_not_running	నేరుగా కనెక్ట్ చేసే సేవ పని చేయడం లేదు.
+msg_not_available	అందుబాటులో లేదు.
+msg_status_cleared	స్టేటస్ తుడిచివేయబడింది
+msg_status_saved	స్టేటస్ సేవ్ అయింది: {status}
+msg_display_name_cleared	ప్రదర్శన పేరు తుడిచివేయబడింది
+msg_display_name_saved	ప్రదర్శన పేరు సేవ్ అయింది — కొత్త ఆహ్వానాల్లో ఇది ఉంటుంది
+msg_ttl_extended	TTL పొడిగించబడింది
+msg_no_log_lines	ఇంకా లాగ్ లైన్లు లేవు.
+msg_delivery_mailbox	డెలివరీ మెయిల్‌బాక్స్
+msg_delivery_connected	కనెక్ట్ అయింది: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	కోటా: {used} / {total} ({percent}%)
+msg_delivery_stored	నిల్వ ఉన్న సందేశాలు: {count}
+msg_alternate_path	Ghal Bol ను చేరుకోవడానికి ప్రత్యామ్నాయ మార్గం వాడుతోంది.
+msg_no_network	నెట్‌వర్క్ లేదు — పరికరం ఆన్‌లైన్ అయ్యే వరకు సందేశాలు వరుసలో ఉంటాయి.
+msg_network_blocked_locally	ఈ నెట్‌వర్క్ స్థానికంగా బ్లాక్ అయినట్లుంది (వై-ఫై లాగిన్ లేదా DNS). సందేశాలు వరుసలో ఉంటాయి.
+msg_hosts_blocked	ఈ నెట్‌వర్క్‌లో Ghal Bol సర్వర్లు బ్లాక్ అయినట్లున్నాయి. Tor అందుబాటులో ఉంటే ప్రత్యామ్నాయ మార్గం ప్రయత్నిస్తోంది.
+msg_delivery_offline	డెలివరీ ఆఫ్‌లైన్‌లో ఉంది — సందేశం వరుసలో ఉంది; మెయిల్‌బాక్స్ అందుబాటులోకి వచ్చినప్పుడు అవతలి వ్యక్తికి అందుతుంది.
+msg_delivery_offline_error	డెలివరీ ఆఫ్‌లైన్‌లో ఉంది — సందేశం వరుసలో ఉంది. {error}
+msg_queued_until_online	ఆన్‌లైన్ అయ్యే వరకు వరుసలో ఉంది
+msg_banner_incoming	ఇన్‌కమింగ్ కాల్ · {name}
+msg_banner_calling	{name} కు కాల్ చేస్తోంది…
+msg_banner_connecting	కనెక్ట్ అవుతోంది · {name}
+msg_banner_voice	వాయిస్ కాల్ · {name} · ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ అయింది
+msg_banner_video	వీడియో కాల్ · {name} · ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ అయింది
+msg_calling	కాల్ చేస్తోంది…
+msg_preview_voice	వాయిస్ సందేశం {time}
+msg_preview_available	అందుబాటులో ఉన్నారు
+msg_preview_busy	బిజీ
+msg_preview_away	దూరంగా ఉన్నారు
+msg_preview_in_call	కాల్‌లో ఉన్నారు
+msg_call_voice	వాయిస్ కాల్
+msg_call_video	వీడియో కాల్
+msg_call_missed_voice	మిస్డ్ వాయిస్ కాల్
+msg_call_missed_video	మిస్డ్ వీడియో కాల్
+msg_call_cancelled	{kind} · రద్దయింది
+msg_call_duration	{kind} · {time}

@@ -1,0 +1,128 @@
+# si. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	මෙනුව
+close	වසන්න
+nav_site	අඩවිය
+nav_messenger	පණිවිඩකරු
+nav_linux	Linux
+privacy	පෞද්ගලිකත්වය
+nav_play	Play Store
+login	පිවිසෙන්න
+play	Play
+home	මුල් පිටුව
+account	ගිණුම
+logout	නික්මෙන්න
+terms	නියමයන්
+support	සහාය
+data_deletion	දත්ත මකා දැමීම
+cancellation	අවලංගු කිරීම
+about	අප ගැන
+back_home	මුල් පිටුවට ආපසු
+anonymous	නොදන්නා
+home_title	Ghal Bol — රහස් පණිවිඩකරු
+hero_title	ඔබේ රහස් කතාබහ.
+hero_lede	1:1 පෙළ සහ හඬ/වීඩියෝ ඇමතුම් — දුරකථන අංකයක් නැත, යතුරු සහ පිටපත් ඔබේ උපකරණයේ.
+cta_see	පණිවිඩකරු බලන්න
+cta_play	Play මත ලබා ගන්න
+hero_alt	Ghal Bol: සැබෑ වේලාවේ, පෞද්ගලික, උපකරණයෙන් උපකරණයට පණිවිඩ සහ ඇමතුම්
+product_eyebrow	නිෂ්පාදනය
+product_title	Ghal Bol පණිවිඩකරු
+product_lead	Ghal Bol සන්නාමය යටතේ පිටවන නිෂ්පාදනය — උපකරණයෙන් උපකරණයට රහස් පෙළ, බෙදාහැරීම සහ කියවීමේ රිසිට්පත්, සහ මාර්ගගත සගයන් අතර දේශීය හඬ/වීඩියෝ ඇමතුම්. පොදු යෙදුම් නම Ghal Bol (com.ghalbol) වේ.
+feat_e2e_title	කෙළවරෙන් කෙළවරට කතාබහ
+feat_e2e_body	පණිවිඩ ඔබේ උපකරණයේ මුද්‍රා තබයි. බෙදාහැරීමේ පෙට්ටිය ලබන්නා පිළිගන්නා තුරු අපැහැදිලි රහස් පෙළ පමණක් තබා ගනී.
+feat_call_title	හඬ සහ වීඩියෝ ඇමතුම්
+feat_call_body	ඇමතුම් හැකි විට LAN මත උපකරණයෙන් උපකරණයට සම්බන්ධ වේ, නැතහොත් මාධ්‍ය කිසිදා විකේතනය නොකරන සැහැල්ලු සම්බන්ධීකරණ පාලමකින්.
+feat_id_title	උපකරණයේම අනන්‍යතාව
+feat_id_body	සෑම ස්ථාපනයක්ම දේශීය ගුප්ත අනන්‍යතාවක් සාදයි. QR හෝ සබැඳියකින් ආරාධනා — දුරකථන අංකයක් හෝ සමාජ පිවිසීමක් නැත.
+cta_google_play	Google Play
+cta_linux_dl	Linux බාගැනීම
+invite_eyebrow	Ghal Bol · ආරාධනා
+invite_band_title	එක් වරක් ස්කෑන් කරන්න. මාර්ගගත වූ විට සම්බන්ධ වන්න.
+invite_lead	අමුත්තා සත්කාරකයාගේ QR ස්කෑන් කරයි (හෝ ආරාධනා සබැඳිය විවෘත කරයි). අමුත්තා සත්කාරකයාගේ පොදු යතුර තබා ගෙන අමතයි. දෙපැත්තෙන්ම QR කිසිදා අවශ්‍ය නොවේ.
+invite_step1	Ghal Bol ආරාධනාවෙන් https://ghalbol.com/connect/… සබැඳිය හෝ QR බෙදා ගන්න.
+invite_step2	ඔවුන් එය Ghal Bol හි විවෘත කරයි (හෝ පළමුව Play / Linux වෙතින් ස්ථාපනය කරයි).
+invite_step3	දෙදෙනාම ළඟා විය හැකි විට කතාබහ සහ ඇමතුම් සම්බන්ධ වේ — ඇමතුම් සඳහා LAN සහ WAN මාර්ග සමාන්තරව දුවයි.
+plat_eyebrow	Ghal Bol · වේදිකා
+plat_title	අද Android සහ Linux
+plat_lead	Windows පැකේජ එකම වැඩ ඉඩෙන් ගොඩනැගේ. මෙම අඩවියේ පොදු බාගැනීම Linux ඩෙස්ක්ටොප් බණ්ඩලයයි; Android Google Play හි com.ghalbol ලෙස පිටවේ.
+plat_android	Android
+plat_android_body	Play වෙතින් Ghal Bol ස්ථාපනය කරන්න. සත්‍යාපිත App Links ආරාධනා හැකි විට කෙලින්ම යෙදුමේ විවෘත කරයි.
+cta_open_play	Play Store විවෘත කරන්න
+plat_linux	Linux x86_64
+plat_linux_body	නිකුතු සංරක්ෂිතය ගලවා, පසුව ./install.sh (පරිශීලකයෙකුට) හෝ එම ස්ථානයේ උත්සාහයට ./run.sh.
+names_eyebrow	නම්
+names_title	වෙළඳ ලකුණ, සමාගම, සන්නාමය
+names_body	Gotigin වෙළඳ ලකුණයි (තාක්ෂණය සොයාගැනීම හමුවන තැන). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED සමාගමයි. Ghal Bol සන්නිවේදන නිෂ්පාදනවල සන්නාමයයි; මෙම අඩවිය ghalbol.com. පණිවිඩකරු අද පිටවන්නේය. පැකේජ නම් සහ වසම ghalbol ලෙස පවතී — එක් වචනයක්. වෙනම camel-case සන්නාමයක් නැත.
+linux_eyebrow	ඩෙස්ක්ටොප්
+linux_title	Linux සඳහා Ghal Bol
+linux_lead	x86_64 නිෂ්පාදන බණ්ඩලය. සංරක්ෂිතය ගලවා ./install.sh (පරිශීලකයෙකුට, ~/.local තුළ) හෝ එම ස්ථානයේ උත්සාහයට ./run.sh ධාවනය කරන්න.
+linux_download	Linux බණ්ඩලය බාගන්න
+invite_kicker	ආරාධනාව
+invite_h1	Ghal Bol වෙත එක්වන්න
+invite_embedded_title	වෙනත් යෙදුමක් ඇතුළත විවෘත විය (උදාහරණ WhatsApp)
+invite_embedded_body	මෙම ඇතුළත් බ්‍රව්සරයට Ghal Bol විවෘත කළ නොහැක. මෙනුව තට්ටු කර මෙම පිටුව Chrome හි විවෘත කරන්න, නැතහොත් යෙදුම් සබැඳිය පිටපත් කර Ghal Bol → එක්වන්න තුළ අලවන්න.
+invite_hint	පහළ Ghal Bol හි විවෘත කරන්න තට්ටු කරන්න. කිසිවක් නොවුණොත් යෙදුම් සබැඳිය පිටපත් කර Ghal Bol (එක්වන්න) තුළ අලවන්න.
+invite_open	Ghal Bol හි විවෘත කරන්න
+copy_web	වෙබ් සබැඳිය පිටපත් කරන්න
+copy_app	යෙදුම් සබැඳිය පිටපත් කරන්න
+invite_install	යෙදුම ස්ථාපනය කරන්න
+invite_bad	https://ghalbol.com/connect/<public_key_hex> වැනි සබැඳියක් භාවිත කරන්න
+copy_done	{label} පිටපත් විය
+copy_prompt	මෙම {label} පිටපත් කරන්න
+label_web	වෙබ් සබැඳිය
+label_app	යෙදුම් සබැඳිය
+acct_page_title	ගිණුම — Ghal Bol
+acct_home_aria	Ghal Bol මුල් පිටුව
+acct_nav_aria	ප්‍රධාන
+acct_lede	Ghal Bol සඳහා පිවිසෙන්න. සම්පූර්ණ විකල්ප — ඊමේල්, Google, Microsoft, GitHub හෝ දුරකථනය.
+acct_continue_with	ඊමේල්, සේවා සපයන්නෙකු හෝ දුරකථනය මඟින් ඉදිරියට යන්න.
+email	ඊමේල්
+acct_name_optional	නම (විකල්ප)
+acct_password	මුරපදය
+acct_continue	ඉදිරියට යන්න
+acct_or_continue	හෝ මෙයින් ඉදිරියට යන්න
+acct_federated	ඒකාබද්ධ පිවිසුම
+acct_phone	දුරකථනය
+acct_mobile	ජංගම අංකය
+acct_phone_placeholder	+91…
+acct_send_sms	SMS කේතය යවන්න
+acct_sms_code	SMS කේතය
+acct_confirm_code	කේතය තහවුරු කරන්න
+acct_signed_in	පිවිසී ඇත
+acct_signed_in_as	පිවිසී ඇත්තේ
+acct_status_label	තත්ත්වය
+acct_resend_verify	තහවුරු කිරීමේ ඊමේල් නැවත යවන්න
+acct_sign_out	නික්මෙන්න
+err_invalid_email	වලංගු ඊමේල් ලිපිනයක් ඇතුළත් කරන්න.
+err_weak_password	අවම වශයෙන් අක්ෂර 6ක මුරපදයක් භාවිත කරන්න.
+err_wrong_password	වැරදි මුරපදය.
+err_invalid_credential	ඊමේල් හෝ මුරපදය වැරදියි.
+err_popup_closed	පිවිසුම් කවුළුව වසා දමන ලදී.
+err_cancelled	පිවිසුම අවලංගු කරන ලදී.
+err_unauthorized_domain	මෙම වසම Firebase Auth සඳහා අවසර දී නැත.
+err_not_allowed	එම පිවිසුම් ක්‍රමය තවම සක්‍රිය කර නැත.
+err_too_many	උත්සාහයන් ඉතා වැඩිය. පසුව නැවත උත්සාහ කරන්න.
+err_invalid_phone	රට කේතය සහිත සම්පූර්ණ දුරකථන අංකයක් භාවිත කරන්න (උදා. +91…).
+err_bad_code	එම SMS කේතය වැරදියි හෝ කල් ඉකුත් වී ඇත.
+err_generic	යමක් වැරදී ඇත.
+acct_no_email	(ඊමේල් නැත)
+acct_email_verified	ඊමේල් තහවුරු කර ඇත
+acct_email_unverified	ඊමේල් තවම තහවුරු කර නැත — ඔබේ එන ලිපි පරීක්ෂා කරන්න
+acct_phone_signed_in	දුරකථනය මඟින් පිවිසී ඇත
+acct_you_are_in	ඔබ පිවිසී ඇත.
+acct_verify_sent	සත්‍යාපන ඊමේල් යවන ලදි — එන ලිපි පෙට්ටිය බලන්න
+notfound_title	පිටුව හමු නොවීය — Ghal Bol
+notfound_h1	පිටුව හමු නොවීය
+notfound_body	මෙම ලිපිනයේ කිසිවක් නැත. ආරාධනා සබැඳිය ghalbol.com/connect/… මෙන් පෙනේ — සම්පූර්ණයෙන් පිටපත් වූයේ දැයි බලන්න.
+acct_auth_timeout	පිවිසුම් සේවා වෙත ළඟා විය නොහැකි විය. ඔබේ අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කර පිටුව නැවත පූරණය කරන්න.
+acct_sms_expired	SMS සැසිය කල් ඉකුත් විය — නව කේතයක් ඉල්ලන්න.
+lang_search_placeholder	භාෂා {n}ක් අතර සොයන්න…
+lang_search_label	භාෂා සොයන්න
+lang_no_match	ගැළපීමක් නැත
+boot_loading	පූරණය වෙමින්…
+boot_loading_pct	පූරණය වෙමින් {n}%
+boot_starting	ආරම්භ වෙමින්…
+boot_slow	මන්දගාමී සම්බන්ධතාවයකදී තව ටිකක් වැඩි කාලයක් ගත විය හැක.
+boot_failed	මෙම පිටුව පූරණය කළ නොහැකි විය. සම්බන්ධතාවය පරීක්ෂා කරන්න.
+boot_failed_start	මෙම පිටුව ආරම්භ කළ නොහැකි විය. පිටුව සම්පූර්ණයෙන් නැවත පූරණය කර බලන්න.
+boot_no_webgl	මෙම පිටුවට WebGL අවශ්‍ය වේ, නමුත් මෙම බ්‍රව්සරයේ එය අක්‍රිය කර ඇත.
+boot_reload	නැවත පූරණය කරන්න

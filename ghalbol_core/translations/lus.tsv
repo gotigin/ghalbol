@@ -1,0 +1,385 @@
+# Mizo — Mizo ṭawng (lus). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Hawng
+new_chat	Chat thar
+my_invitation	Ka sawmna
+join	Tel rawh
+contacts	Contact-te
+blocked_short	Khap
+delivery_short	Thlenna
+app_log	App log
+private_key	Private key
+backup_short	Backup
+password_short	Password
+about_short	Chungchang
+language	Ṭawng
+lock	Khar
+log_out	Chhuak
+older_messages	Thuchah hlui
+voice_call	Aw call
+video_call	Video call
+accept	Chhang
+mute	Aw thup
+end_call	Call tawp
+block	Khap
+voice_note	Aw thuchah
+choose_file_short	File thlang
+send	Thawn
+scan_qr	QR scan
+qr_picture	QR thlalak
+chats	Chat-te
+invite	Sawm
+settings	Remkhawh
+
+# ——— Sheets ———
+remove	Paih
+share	Sawmna sem
+paste	Sawmna link dah rawh
+paste_body	ghalbol:// emaw https://ghalbol.com/connect/ link dah rawh.
+add	Public key hmangin contact telh
+add_body	Mikhual chuan host public key a dah ṭhin. Host-in i key a mamawh hmasa lo.
+none	Contact a la awm lo
+blocked	Contact khap te
+blocked_empty	Contact khap an awm lo. I list-a mi khap tur chuan a hnuaiah public key dah rawh.
+blocked_help	A hnuaiah public key dah la, khap hlih turin Khap / Hlih hmet rawh.
+tap_to_resend	Thawn nawn turin hmet rawh
+decline	Hnar
+flip_camera	Camera thlak
+camera_on	Camera hawng
+camera_off	Camera khar
+delivery	Thlenna dahkhawm
+log	App log
+key	Private key
+key_body	A hnuaiah app password ziak la, chumi hnuah key en rawh. Mi dang awm lohnaah chauh ti rawh.
+backup	Backup chhuah
+backup_body	Keystore encrypt tawh chu a dah tha. Device dangah hawng turin i app password i mamawh zel ang.
+password	Password thlak
+password_body	I app password tuna mek ziak la, a thar chu vawi hnih ziak rawh. Backup hlui chuan password hlui an la hmang a, chuvangin hemi hnuah backup thar chhuah rawh.
+about	Ghal Bol chungchang
+about_body	End-to-end encrypt thuchah thawnna. Device tinin mahni chat chhinchhiahna theuh an vawng.
+no_status	Status a awm lo
+save_backup	I backup dah tha rawh
+save_backup_body	Chat i hman hmain backup encrypt chu dah tha rawh. Hei leh i app password tel lovin he nihna hi lak let theih a ni lo.
+back	Kir
+join_go	Tel rawh
+add_go	Contact telh
+add_short	Telh
+toggle	Khap / Hlih
+refresh	Siam thar
+show_key	Key entir
+save	Backup dah tha
+change	Password thlak
+save_status	Status dah tha
+speaker	Speaker hawng
+speaker_off	Speaker khar
+must_save	Chhunzawm hmain backup dah tha rawh.
+enter_password	He backup atan app password ziak hmasa rawh.
+choose_file	Keystore backup file thlang rawh.
+press_back_again_exit	Chhuak turin Kir hmet leh rawh
+added	Contact telh a ni
+saved_prefix	Dah tha a ni
+
+# ——— Identity screen ———
+create_identity	Nihna siam
+import_identity	Nihna import
+hint_unlock	He device hawng turin i password ziak rawh.
+hint_unlock_long	He device hawng turin i password ziak rawh. App password hian he device-ah i nihna a encrypt a, server-ah thawn a ni ngai lo.
+hint_create	Password leh algorithm thlang rawh. App password hian he device-ah i nihna a encrypt a, server-ah thawn a ni ngai lo.
+hint_import_key	Private key dah la, a algorithm (secp256k1, ed25519, emaw ecdsa-p256) thlang rawh.
+import_existing_key	Key awm sa import rawh
+create_new_identity	Nihna thar siam rawh
+password_hint	Password
+private_key_hex	Private key (hex)
+show	Entir
+hide	Thup
+unlock_with_biometrics	Biometrics hmangin hawng
+delete_identity	He device-a nihna paih
+import_keystore_backup	Keystore backup import
+import_backup_body	Keystore JSON zawng zawng (ghalbol-keystore.json anga dah tha kha) dah rawh. Hawnna screen-a i ziak app password ngai kha hmang rawh.
+import	Import
+choose_keystore_backup	I keystore backup thlang rawh
+still_unlocking	Hawng mek zel…
+unlocking	Hawng mek…
+waiting_for_biometrics	Biometrics nghak mek…
+locked_hint	Chat-te en turin i password ziak rawh. Network chu a inzawm reng ang.
+save_backup_first_body	Backup encrypt i chhuah hma chuan he nihna hi he device-ah chauh a awm. Dah tha la, file leh i app password chu dah dun rawh.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Contact zawng…
+no_chats_yet	Chat a la awm lo
+no_chats_body	1:1 chat ṭan turin QR scan rawh emaw sawmna dah rawh.
+no_matches	A inmil a awm lo
+try_different_search	Thil dang zawng rawh.
+select_a_chat	Chat thlang rawh
+tap_to_open_chat	Chat hawng turin hmet rawh
+you_key	Nang  {key}
+you	Nang
+contact	Contact
+unknown	Hriat loh
+message	Thuchah
+no_messages_yet	Thuchah a la awm lo
+scan	Scan
+trust_unknown_text	He mi hi i la telh lo.
+download	Download
+open	Hawng
+save_short	Dah tha
+file	File
+downloaded	Download zo
+downloading	Download mek…
+tap_download	Download hmet rawh
+playing	Play mek
+voice_note_secs	Aw thuchah  {secs}s
+voice_note_progress	Aw thuchah  {elapsed} / {total}
+release_to_send	{time} · thawn turin thlah rawh
+unmute	Aw hawng
+send_a_file	File thawn
+joining	Tel mek…
+contacts_pane_body	I chat pui te. Public key hmangin telh, hming thlak, emaw paih rawh. Khapna chu he device-ah chauh a ni.
+nav_contacts	Contact-te — public key hmangin telh, hming thlak, emaw paih
+nav_blocked	Contact khap te — he device-a i khap te
+contacts_help_no_chat	Contact hming thlak emaw paih tur chuan a chat hawng hmasa rawh. Hming lantir-ah hming thar ziak la, Dah tha hmet la a hming a thlak ang; hming ruak la Dah tha hmet la a bo ang.
+contacts_help_open_chat	Chat hawng: {key}\nHming lantir-ah hming thar ziak → hming thlak turin Dah tha.\nHming paih la, paih turin Dah tha.
+
+# ——— Invite ———
+invite_pane_body	Mikhual in i public key a dah theih nan leh a call theih nan i sawmna sem rawh. An key i mamawh hmasa lo.
+show_qr_invitation	QR sawmna entir
+copy_invitation_link	Sawmna link copy
+copy_public_key	Public key copy
+join_someone	Mi dang zawm
+nav_paste_invite	Sawmna link emaw ghalbol:// URI dah rawh
+nav_scan_invite	Camera hmangin sawmna QR scan rawh
+nav_qr_picture	QR thlalak aṭangin tel — PNG emaw JPEG
+your_qr_invitation	I QR sawmna
+invite_qr_body	QR hian i https://ghalbol.com sawmna (public key leh hming lantir) a keng. Mi dang chuan Tel hmet la, he code hi scan rawh se, emaw link dah rawh se.
+copy_link	Link copy
+invitation_link	Sawmna link
+scan_body	Ghal Bol sawmna QR (https://ghalbol.com/connect/… emaw ghalbol://) lamah camera kawh rawh. A hnuaiah hmuh theihna a awm; sawmna chhiar a nih emaw Kir i hmet hma loh chu scan a kal zel ang.
+scan_again	Scan leh rawh
+choose_qr_picture	QR thlalak thlang rawh
+pictures	Thlalak
+
+# ——— Settings ———
+your_identity	I nihna
+identity_blurb	QR leh sawmna link hian i nihna public key an keng — IP address a ni lo. Mi'n an telh hnuah app chuan coordination, Wi‑Fi inang, emaw anmahni i zawm hunah a hmu thei ang che.
+identity_detail	Namespace: {namespace}\nNihna (hei hi sem rawh):\n{key}
+display_name_title	Sawmna-a hming lantir
+display_name_help	I QR an scan hunah mikhual hmuh tur hming (duh thlan). He device-ah dah tha a ni.
+your_name_optional	I hming (duh thlan)
+save_display_name	Hming lantir dah tha
+backup_title	Backup leh private key
+nav_show_key	Private key entir
+nav_export_backup	Backup chhuah
+nav_change_password	Password thlak
+enable_biometric_unlock	Biometric hawnna tih nung
+disable_biometric_unlock	Biometric hawnna tih thi
+secret_help	Thuruk en turin app password a ngai. Backup chu i password nen dah dun rawh.
+nav_language	Ṭawng — he app ṭawng lantir
+nav_delivery	Thlenna dahkhawm
+nav_log	App log — session chhinchhiahna
+nav_about	Awmna leh chungchang
+language_body	He app ṭawng tur thlang rawh. Ṭawng hming dik takte hi app-a font tel hmangin a lang.
+current_password	Password tuna
+new_password	Password thar
+confirm_new_password	Password thar nemnghet
+paste_keystore_backup	Keystore JSON backup dah rawh
+public_key	Public key
+display_name	Hming lantir
+custom_status	Mahni status
+status_available	Awm
+status_busy	Buai
+status_away	Awm lo
+status_in_call	Call-ah
+clear	Thai fai
+biometric_unlock	Biometric hawnna
+biometric_body	I app password ziak la, kut zungchhuk emaw hmai hmangin nemnghet rawh. I password chu Android Keystore-ah encrypt in a awm; engtik lai pawhin i password hmangin i hawng thei tho.
+enable	Tih nung
+loading_delivery_mailbox	Thlenna mailbox load mek…
+extending_ttl	TTL tih sei mek…
+changing_password	Password thlak mek…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Thuchah thar
+notify_voice_message	Aw thuchah
+notify_file	File
+notify_open_app	Ghal Bol hawng
+notify_incoming_call	Call lo lut
+notify_calling	{name} in a call che
+notify_calling_tap_desktop	{name} in a call che — Ghal Bol-ah chhang turin hmet rawh
+notify_unlock_to_receive	Thuchah dawng turin i password ziak rawh
+notify_boot_title	Ghal Bol a thi — thuchah emaw call i dawng thei lo
+notify_boot_body	I phone a restart avangin Ghal Bol a tawp. Hawng leh turin heta hmet la, hawng rawh. I hawn hma chuan thuchah thar leh call an thleng thei lo ang che.
+notify_update_title	Ghal Bol update a ni — thuchah dawng zel turin hawng rawh
+notify_update_body	Update hian Ghal Bol a khar. Hawng leh turin heta hmet la, hawng rawh. I hawn hma chuan thuchah thar leh call an thleng thei lo ang che.
+biometric_prompt_title	Ghal Bol hawng
+biometric_prompt_subtitle	Biometrics hmangin nemnghet rawh
+biometric_use_password	Password hmang
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Camera hman theih a ni lo.
+err_video	Video thawn emaw lantir theih a ni lo.
+err_sound	Aw record emaw play theih a ni lo.
+err_voice_note	Aw thuchah record, thawn emaw play theih a ni lo.
+err_call	Call a inzawm thei lo emaw a kal zel thei lo.
+err_file	File thawn, dawn emaw dah tha theih a ni lo.
+err_picture	Thlalak chhiar theih a ni lo.
+err_invite	He sawmna hi chhiar theih a ni lo.
+err_identity	I nihna hawn emaw dah tha theih a ni lo.
+err_security	Himna endikna a hlawhchham.
+err_network	Ghal Bol network a thleng thei lo.
+err_message	He thuchah hi siamrem theih a ni lo.
+err_storage	He device-a data chhiar emaw ziak theih a ni lo.
+err_other	Engemaw a dik lo.
+
+# ——— Messages ———
+msg_algorithm_line	Algorithm: {name}
+msg_app_password_required	App password a ngai.
+msg_app_password_too_long	App password a sei lutuk.
+msg_app_namespace_required	App namespace a ngai.
+msg_invalid_app_namespace	App namespace a dik lo.
+msg_too_many_unlock_attempts	Hawn tumna a tam lutuk. Rei lo te-ah ti leh rawh.
+msg_wrong_password	Password a dik lo, emaw dah tha data a chhe.
+msg_biometric_not_available	Biometric hawnna a awm lo.
+msg_biometric_enabled	Biometric hawnna tih nung a ni. Nihna screen aṭangin i hawng thei.
+msg_identity_deleted	He device aṭangin nihna paih a ni
+msg_backup_imported	Backup import a ni
+msg_backup_saved_path	{path} dah tha a ni. He file leh i app password hi vawng rawh. Backup hlui chuan an chhuah laia password an la hmang.
+msg_backup_saved_downloads	Downloads-ah ghalbol-keystore.json angin dah tha a ni (app file-ah pawh a awm). He file leh i app password hi vawng rawh. Backup hlui chuan an chhuah laia password an la hmang.
+msg_backup_file_too_large	Backup file hi {mb} MB aiin a lian
+msg_backup_paste_too_large	Backup i dah hi {mb} MB aiin a lian
+msg_paste_keystore_backup	Keystore JSON backup dah rawh.
+msg_not_a_backup_json	Hei hi Ghal Bol keystore backup JSON a ang lo.
+msg_not_a_backup_file	He file hi keystore backup JSON a ni lo.
+msg_reveal_key_warning	He key leh i password nei apiangin he nihna hi an thunun thei.
+msg_password_changed	Password thlak a ni. Backup thar chhuah rawh. Backup hlui chuan password hlui an la hmang.
+msg_enter_current_and_new	Password tuna leh password thar ziak rawh.
+msg_passwords_do_not_match	Password thar leh nemnghetna a inmil lo.
+msg_choose_different_password	Password dang thlang rawh.
+msg_still_changing_password	Password thlak mek zel…
+msg_unlock_to_send	Thuchah thawn turin hawng rawh.
+msg_unlock_app_to_send	Thuchah thawn turin app hawng rawh.
+msg_select_chat_first	Chat thlang hmasa rawh
+msg_message_too_long	Thuchah a sei lutuk ({kb} KB ai a tam thei lo).
+msg_could_not_load_chat	Chat load theih a ni lo: {error}
+msg_network_error	Network: {error}
+msg_paste_invitation	Sawmna link dah rawh.
+msg_join_in_progress	Tel mek a ni tawh.
+msg_could_not_start_join	Tel ṭan theih a ni lo.
+msg_joined	{key} i zawm ta
+msg_contact_added	Contact telh a ni
+msg_added	Telh a ni
+msg_removed	Paih a ni
+msg_renamed	Hming thlak a ni
+msg_blocked	Khap a ni
+msg_unblocked	Khap hlih a ni
+msg_open_chat_first	Chat hawng hmasa la, chumi hnuah contact hming thlak emaw paih rawh.
+msg_invitation_link_empty	Sawmna link a ruak.
+msg_invitation_copied	Sawmna copy a ni
+msg_invitation_copied_join	Sawmna copy a ni. Device dangah Tel hnuaiah dah rawh.
+msg_public_key_copied	Public key copy a ni
+msg_point_camera	Sawmna QR lamah camera kawh rawh…
+msg_scan_stopped	Scan a tawp
+msg_no_picture_chosen	Thlalak thlan a awm lo
+msg_no_picture_was_chosen	Thlalak thlan a ni lo.
+msg_no_file_chosen	File thlan a ni lo.
+msg_no_qr_in_picture	He thlalakah QR code a awm lo
+msg_qr_scan_not_available	He device-ah camera hmanga QR scan a theih lo
+msg_qr_picture_not_available	He device-ah QR thlalak chhiar a theih lo
+msg_picture_too_large	Thlalak hi scan turin a lian lutuk.
+msg_picture_resolution_too_high	Thlalak resolution hi scan turin a sang lutuk.
+msg_empty_picture	Thlalak a ruak.
+msg_file_path_not_allowed	He file path hi phalsak a ni lo.
+msg_chosen_file_too_large	File i thlan hi {mb} MB aiin a lian
+msg_file_queued	File thawn turin a nghak
+msg_downloading	Download mek
+msg_resent	Thawn nawn a ni
+msg_opened	Hawn a ni
+msg_playing	Play mek
+msg_stopped	A tawp
+msg_saved_to	{path} ah dah tha a ni
+msg_saved_to_downloads_as	Downloads-ah {name} angin dah tha a ni
+msg_could_not_save_attachment	File dah tha theih a ni lo: {error}
+msg_attachment_missing	File a awm lo
+msg_attachment_too_large_to_save	File hi dah tha turin a lian lutuk
+msg_attachment_too_large	File hi a lian lutuk.
+msg_attachment_empty	File a ruak.
+msg_attachment_offer_expired	File lak theihna hun a liam tawh.
+msg_attachment_offer_not_found	File hi hmuh a ni lo.
+msg_attachment_fetch_in_progress	He file hi lak mek a ni tawh.
+msg_file_not_on_device	He file hi he device-ah a la awm lo.
+msg_no_failed_to_resend	Thawn nawn tur thuchah hlawhchham a awm lo.
+msg_recording_too_short	Record a tawi lutuk
+msg_recording_discarded	Record paih a ni
+msg_recording_empty	Record a ruak.
+msg_voice_note_sent	Aw thuchah thawn a ni
+msg_microphone_on	Microphone hawng
+msg_microphone_off	Microphone khar
+msg_microphone_unavailable	Microphone hman theih a ni lo
+msg_no_microphone	Microphone a awm lo.
+msg_no_speaker	Speaker a awm lo.
+msg_no_output_device	Aw chhuahna device a awm lo.
+msg_no_camera	Camera a awm lo.
+msg_camera_still_stopping	Camera a la tawp mek — ti leh rawh
+msg_camera_flip_android_only	Video call lai chauhvin Android-ah camera thlak theih a ni
+msg_no_video_camera_to_flip	Thlak tur video camera a awm lo
+msg_no_active_call	Call kal mek a awm lo
+msg_no_active_call_lower	Call kal mek a awm lo.
+msg_no_incoming_call	Call lo lut a awm lo
+msg_no_call_to_accept	Chhan tur call a awm lo.
+msg_no_outgoing_call	Call i tan mek a awm lo.
+msg_call_already_active	He contact nen call i nei mek tawh.
+msg_too_many_calls	Call kal mek a tam lutuk.
+msg_peer_busy	A lehlam mi a buai mek.
+msg_no_connect_session	A lehlam mi nen a la inzawm lo.
+msg_no_connect_session_wait	A lehlam mi nen a la inzawm lo — a inzawm hma loh chu nghak rawh.
+msg_message_empty	Thuchah a ruak.
+msg_message_body_empty	Thuchah a ruak.
+msg_public_key_invalid	Public key a dik lo.
+msg_invalid_peer	Contact a dik lo.
+msg_invalid_recipient	Dawngtu a dik lo.
+msg_peer_is_self	Nangmah leh nangmah i inzawm thei lo — nihna dang a ngai.
+msg_not_an_invite	Hei hi Ghal Bol sawmna a ni lo.
+msg_invite_too_long	Sawmna link a sei lutuk.
+msg_not_unlocked	App hawn a la ni lo.
+msg_identity_not_unlocked	Nihna hawn a la ni lo.
+msg_delivery_stopped	Thlenna a tawp.
+msg_p2p_not_running	Inzawmna a kal lo.
+msg_not_available	A awm lo.
+msg_status_cleared	Status paih a ni
+msg_status_saved	Status dah tha a ni: {status}
+msg_display_name_cleared	Hming lantir paih a ni
+msg_display_name_saved	Hming lantir dah tha a ni — sawmna tharah a tel ang
+msg_ttl_extended	TTL tih sei a ni
+msg_no_log_lines	Log a la awm lo.
+msg_delivery_mailbox	Thlenna mailbox
+msg_delivery_connected	Inzawm: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Hmun: {used} / {total} ({percent}%)
+msg_delivery_stored	Thuchah dahkhawm: {count}
+msg_alternate_path	Ghal Bol thlen nan kawng dang hman mek.
+msg_no_network	Network a awm lo — device online a nih hma loh chu thuchah an nghak ang.
+msg_network_blocked_locally	He network hi hetah khap a ang (Wi‑Fi login emaw DNS). Thuchah an nghak ang.
+msg_hosts_blocked	He network-ah Ghal Bol host te khap an ang. Tor a awm chuan kawng dang hman tum a ni.
+msg_delivery_offline	Thlenna a offline — thuchah a nghak; mailbox thlen theih a nih hunah a lehlam mi'n a dawng ang.
+msg_delivery_offline_error	Thlenna a offline — thuchah a nghak. {error}
+msg_queued_until_online	Online a nih hma loh chu a nghak
+msg_banner_incoming	Call lo lut · {name}
+msg_banner_calling	{name} call mek…
+msg_banner_connecting	Inzawm mek · {name}
+msg_banner_voice	Aw call · {name} · End-to-end encrypt
+msg_banner_video	Video call · {name} · End-to-end encrypt
+msg_calling	Call mek…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Aw thuchah {time}
+msg_preview_available	Awm
+msg_preview_busy	Buai
+msg_preview_away	Awm lo
+msg_preview_in_call	Call-ah
+msg_call_voice	Aw call
+msg_call_video	Video call
+msg_call_missed_voice	Aw call chhan loh
+msg_call_missed_video	Video call chhan loh
+msg_call_cancelled	{kind} · tihtawp
+msg_call_duration	{kind} · {time}

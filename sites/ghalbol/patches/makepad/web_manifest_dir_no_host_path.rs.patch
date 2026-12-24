@@ -1,0 +1,133 @@
+diff --git a/platform/script/derive/src/script.rs b/platform/script/derive/src/script.rs
+index 917b4a8..cb91cc8 100644
+--- a/platform/script/derive/src/script.rs
++++ b/platform/script/derive/src/script.rs
+@@ -68,11 +68,24 @@ pub fn script_impl(input: TokenStream) -> TokenStream {
+         let (s, values) = token_parser_to_whitespace_matching_string(&mut parser, span);
+ 
+         tb.add("ScriptMod {");
++        // Native builds read `self:` resources from the crate directory, so
++        // they keep the real one. A wasm32 build only matches resource paths
++        // against these strings to name the `<crate>/<path>` URL (platform
++        // `script/res.rs`) and never opens a file by them: it gets a
++        // stand-in without the build machine's part of the path
++        // (`wasm_manifest_dir`), which would otherwise ship in every .wasm.
++        tb.add("    #[cfg(not(target_arch =")
++            .string("wasm32")
++            .add("))]");
+         tb.add("    cargo_manifest_path: env!(")
+             .string("CARGO_MANIFEST_DIR")
+             .add(").trim_start_matches(")
+             .string("\\\\?\\")
+             .add(").to_string(),");
++        tb.add("    #[cfg(target_arch =").string("wasm32").add(")]");
++        tb.add("    cargo_manifest_path:")
++            .string(&wasm_manifest_dir())
++            .add(".to_string(),");
+         tb.add("    module_path :")
+             .ident_with_span("module_path", span)
+             .add("!().to_string(),");
+@@ -109,6 +122,66 @@ pub fn script_impl(input: TokenStream) -> TokenStream {
+     tb.end()
+ }
+ 
++/// `cargo_manifest_path` of the crate being expanded, in a wasm32 build: its
++/// directory under a fixed root instead of under the build machine's folders.
++/// Resource paths are joined to it and matched back against every crate's
++/// value lexically (longest prefix wins), so each root keeps the directory
++/// layout below it:
++///
++/// - a crate of the Makepad tree this macro is built from:
++///   `/makepad/<dir in the tree>` (`/makepad/draw`, `/makepad/widgets`), so a
++///   `self:../<crate dir>/…` path between Makepad crates lands where it did
++///   and `widgets/resources` is still recognised by name;
++/// - a crate below rustc's working directory, which cargo sets to the
++///   workspace root for the workspace's own crates:
++///   `/workspace/<dir in the workspace>` (`/workspace/sites/<site>`);
++/// - any other crate: `/crate/<package name>`.
++fn wasm_manifest_dir() -> String {
++    // Normalised components of a path ('/' or '\\', a Windows `\\?\` prefix
++    // dropped), compared as text: the same spelling cargo gives every crate.
++    fn parts(path: &str) -> Vec<String> {
++        let mut parts = Vec::new();
++        for part in path.trim_start_matches("\\\\?\\").split(['/', '\\']) {
++            match part {
++                "" | "." => {}
++                ".." => {
++                    parts.pop();
++                }
++                part => parts.push(part.to_string()),
++            }
++        }
++        parts
++    }
++    fn rooted(root: &str, rel: &[String]) -> String {
++        let mut out = root.to_string();
++        for part in rel {
++            out.push('/');
++            out.push_str(part);
++        }
++        out
++    }
++
++    let crate_dir = parts(&std::env::var("CARGO_MANIFEST_DIR").unwrap_or_default());
++    // This crate is `<makepad>/platform/script/derive`.
++    let derive_dir = parts(env!("CARGO_MANIFEST_DIR"));
++    let n = derive_dir.len();
++    if n > 3 && derive_dir[n - 3..] == ["platform", "script", "derive"] {
++        if let Some(rel) = crate_dir.strip_prefix(&derive_dir[..n - 3]) {
++            return rooted("/makepad", rel);
++        }
++    }
++    if let Some(cwd) = std::env::current_dir().ok().and_then(|dir| dir.to_str().map(parts)) {
++        if !cwd.is_empty() {
++            if let Some(rel) = crate_dir.strip_prefix(&cwd[..]) {
++                if !rel.is_empty() {
++                    return rooted("/workspace", rel);
++                }
++            }
++        }
++    }
++    rooted("/crate", &parts(&std::env::var("CARGO_PKG_NAME").unwrap_or_default()))
++}
++
+ // sself function parses tokens into a source-equal whitespaced output string
+ fn token_parser_to_whitespace_matching_string(
+     parser: &mut TokenParser,
+diff --git a/platform/src/script/res.rs b/platform/src/script/res.rs
+index 204c205..bbf4a29 100644
+--- a/platform/src/script/res.rs
++++ b/platform/src/script/res.rs
+@@ -876,11 +876,12 @@ fn resolve_crate_resource_paths(
+     );
+     let web_url = dependency_path.as_ref().map(|path| format!("/{}", path));
+     if web_url.is_none() {
++        // The script's own words only: abs_path is built from a manifest
++        // directory, and this line reaches every visitor's console.
+         crate::log!(
+-            "crate_resource_unmapped crate_part={} file_path={} abs_path={}",
++            "crate_resource_unmapped crate_part={} file_path={}",
+             crate_part,
+-            file_path,
+-            abs_path
++            file_path
+         );
+     }
+     Some((abs_path, dependency_path, web_url))
+diff --git a/widgets/src/desktop_style.rs b/widgets/src/desktop_style.rs
+index a9224de..f7f91a1 100644
+--- a/widgets/src/desktop_style.rs
++++ b/widgets/src/desktop_style.rs
+@@ -230,7 +230,12 @@ pub fn current_style(vm: &mut ScriptVm) -> DesktopStyle {
+ }
+ fn evaluate(vm: &mut ScriptVm, sheet: &StyleSheet, phase: &str, code: String) {
+     vm.eval(ScriptMod {
++        #[cfg(not(target_arch = "wasm32"))]
+         cargo_manifest_path: env!("CARGO_MANIFEST_DIR").into(),
++        // What `script_mod!` gives this crate in a wasm32 build: no build
++        // machine folder in the .wasm.
++        #[cfg(target_arch = "wasm32")]
++        cargo_manifest_path: "/makepad/widgets".into(),
+         module_path: format!("desktop_style_{}_{}", sheet.name, phase),
+         file: format!("themes/{}/{phase}.splash", sheet.name),
+         line: 0,

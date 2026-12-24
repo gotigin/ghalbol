@@ -1,0 +1,128 @@
+# is. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Valmynd
+close	Loka
+nav_site	Síða
+nav_messenger	Skilaboðaforrit
+nav_linux	Linux
+privacy	Persónuvernd
+nav_play	Play Store
+login	Innskráning
+play	Play
+home	Heim
+account	Aðgangur
+logout	Skrá út
+terms	Skilmálar
+support	Aðstoð
+data_deletion	Eyðing gagna
+cancellation	Afpöntun
+about	Um okkur
+back_home	Til baka heim
+anonymous	Nafnlaus
+home_title	Ghal Bol — dulritað skilaboðaforrit
+hero_title	Dulritað spjall sem þú átt.
+hero_lede	1:1 texti og tal-/myndsímtöl — ekkert símanúmer, lyklar og afrit á tækinu þínu.
+cta_see	Sjá skilaboðaforritið
+cta_play	Fáðu það á Play
+hero_alt	Ghal Bol: í rauntíma, einkamál, skilaboð og símtöl milli jafningja
+product_eyebrow	Vara
+product_title	Skilaboðaforritið Ghal Bol
+product_lead	Varan sem kemur út undir vörumerkinu Ghal Bol — dulritaður texti milli jafningja, staðfestingar á afhendingu og lestri og innbyggð tal- og myndsímtöl milli þeirra sem eru á netinu. Opinbert nafn forritsins er Ghal Bol (com.ghalbol).
+feat_e2e_title	Spjall enda á milli
+feat_e2e_body	Skilaboð eru innsigluð á tækinu þínu. Afhendingarpósthólfið heldur aðeins ógegnsæjum dulrituðum texta þar til viðtakandi staðfestir.
+feat_call_title	Tal- og myndsímtöl
+feat_call_body	Símtöl tengjast milli jafningja á LAN þegar hægt er, annars um létt samhæfingarbrú sem afkóðar aldrei miðla.
+feat_id_title	Auðkenni sem tækið á
+feat_id_body	Hver uppsetning býr til staðbundið dulritað auðkenni. Bjóddu með QR eða tengli — ekkert símanúmer og engin samfélagsinnskráning.
+cta_google_play	Google Play
+cta_linux_dl	Linux niðurhal
+invite_eyebrow	Ghal Bol · Boð
+invite_band_title	Skannaðu einu sinni. Tengstu þegar þú ert á netinu.
+invite_lead	Gestur skannar QR gestgjafans (eða opnar boðstengil). Gestur geymir opinberan lykil gestgjafans og hringir. QR báðum megin er aldrei nauðsynlegt.
+invite_step1	Deildu tenglinum https://ghalbol.com/connect/… eða QR úr Boði í Ghal Bol.
+invite_step2	Þau opna hann í Ghal Bol (eða setja fyrst upp úr Play / Linux).
+invite_step3	Þegar bæði eru aðgengileg tengjast spjall og símtöl — fyrir símtöl fara LAN og WAN leiðir samhliða.
+plat_eyebrow	Ghal Bol · Vettvangar
+plat_title	Í dag Android og Linux
+plat_lead	Windows pakkar eru smíðaðir úr sama vinnusvæði. Opinbert niðurhal á þessari síðu er Linux skjáborðspakki; Android kemur út á Google Play sem com.ghalbol.
+plat_android	Android
+plat_android_body	Settu upp Ghal Bol úr Play. Staðfest App Links opna boð beint í forritinu þegar hægt er.
+cta_open_play	Opna Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Afþjappaðu útgáfusafninu, svo ./install.sh (á hvern notanda) eða ./run.sh til að prófa á staðnum.
+names_eyebrow	Nöfn
+names_title	Vörumerki, fyrirtæki, merki
+names_body	Gotigin er vörumerkið (Þar sem tækni mætir uppgötvun). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED er fyrirtækið. Ghal Bol er merkið fyrir samskiptavörur; þessi síða er ghalbol.com. Skilaboðaforritið er það sem kemur út í dag. Pakkanöfn og lénið haldast ghalbol — eitt orð. Það er ekkert sérstakt camel-case merki.
+linux_eyebrow	Skjáborð
+linux_title	Ghal Bol fyrir Linux
+linux_lead	x86_64 framleiðslupakki. Afþjappaðu safninu og keyrðu ./install.sh (á hvern notanda, í ~/.local) eða ./run.sh til að prófa á staðnum.
+linux_download	Sækja Linux pakkann
+invite_kicker	Boð
+invite_h1	Taktu þátt í Ghal Bol
+invite_embedded_title	Opnað inni í öðru forriti (t.d. WhatsApp)
+invite_embedded_body	Þessi innbyggði vafri getur ekki opnað Ghal Bol. Ýttu á valmyndina og opnaðu þessa síðu í Chrome, eða afritaðu forritstengilinn og límdu hann í Ghal Bol → Taka þátt.
+invite_hint	Ýttu á Opna í Ghal Bol hér fyrir neðan. Ef ekkert gerist, afritaðu forritstengilinn og límdu hann í Ghal Bol (Taka þátt).
+invite_open	Opna í Ghal Bol
+copy_web	Afrita vefstengil
+copy_app	Afrita forritstengil
+invite_install	Setja upp forritið
+invite_bad	Notaðu tengil eins og https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} afritað
+copy_prompt	Afrita þetta {label}
+label_web	Vefstengill
+label_app	Forritstengill
+acct_page_title	Aðgangur — Ghal Bol
+acct_home_aria	Ghal Bol heim
+acct_nav_aria	Aðal
+acct_lede	Skráðu þig inn fyrir Ghal Bol. Allir valkostir — netfang, Google, Microsoft, GitHub eða sími.
+acct_continue_with	Haltu áfram með netfangi, þjónustuaðila eða síma.
+email	Netfang
+acct_name_optional	Nafn (valfrjálst)
+acct_password	Lykilorð
+acct_continue	Halda áfram
+acct_or_continue	eða halda áfram með
+acct_federated	Sambandsinnskráning
+acct_phone	Sími
+acct_mobile	Farsímanúmer
+acct_phone_placeholder	+91…
+acct_send_sms	Senda SMS-kóða
+acct_sms_code	SMS-kóði
+acct_confirm_code	Staðfesta kóða
+acct_signed_in	Innskráð
+acct_signed_in_as	Innskráð sem
+acct_status_label	Staða
+acct_resend_verify	Senda staðfestingarpóst aftur
+acct_sign_out	Skrá út
+err_invalid_email	Sláðu inn gilt netfang.
+err_weak_password	Notaðu lykilorð með minnst 6 stöfum.
+err_wrong_password	Rangt lykilorð.
+err_invalid_credential	Netfang eða lykilorð er rangt.
+err_popup_closed	Innskráningarglugganum var lokað.
+err_cancelled	Hætt var við innskráningu.
+err_unauthorized_domain	Þetta lén hefur ekki heimild fyrir Firebase Auth.
+err_not_allowed	Þessi innskráningarleið er ekki virk enn.
+err_too_many	Of margar tilraunir. Reyndu aftur síðar.
+err_invalid_phone	Notaðu fullt símanúmer með landsnúmeri (t.d. +91…).
+err_bad_code	Þessi SMS-kóði er rangur eða útrunninn.
+err_generic	Eitthvað fór úrskeiðis.
+acct_no_email	(ekkert netfang)
+acct_email_verified	Netfang staðfest
+acct_email_unverified	Netfang ekki staðfest enn — athugaðu pósthólfið
+acct_phone_signed_in	Innskráð með síma
+acct_you_are_in	Innskráning tókst.
+acct_verify_sent	Staðfestingarpóstur sendur — athugaðu innhólfið
+notfound_title	Síða fannst ekki — Ghal Bol
+notfound_h1	Síða fannst ekki
+notfound_body	Ekkert er á þessu vistfangi. Boðstengill lítur út eins og ghalbol.com/connect/… — athugaðu að hann hafi verið afritaður í heild.
+acct_auth_timeout	Ekki náðist samband við innskráningarþjónustuna. Athugaðu nettenginguna og endurhladdu síðuna.
+acct_sms_expired	SMS-lotan rann út — biddu um nýjan kóða.
+lang_search_placeholder	Leita í {n} tungumálum…
+lang_search_label	Leita að tungumáli
+lang_no_match	Ekkert passar
+boot_loading	Hleð inn…
+boot_loading_pct	Hleð inn {n}%
+boot_starting	Ræsi…
+boot_slow	Ef tengingin er hæg getur þetta tekið aðeins lengri tíma.
+boot_failed	Ekki tókst að hlaða þessari síðu. Athugaðu nettenginguna.
+boot_failed_start	Ekki tókst að ræsa þessa síðu. Prófaðu að endurhlaða síðuna án þess að nota skyndiminnið.
+boot_no_webgl	Þessi síða þarf WebGL, sem er óvirkt í þessum vafra.
+boot_reload	Endurhlaða

@@ -1,0 +1,18 @@
+# User systemd unit — outbound reverse tunnel from the home mailbox to the GCP front.
+# Installed by install_delivery_home.sh. No inbound router mapping is required.
+
+[Unit]
+Description=Ghal Bol delivery reverse tunnel to GCP front
+After=network-online.target ghalbol-delivery.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ssh -N -i /home/REPLACE_DELIVERY_USER/.ssh/ghalbol-delivery-tunnel -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=20 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=accept-new -R 127.0.0.1:18770:127.0.0.1:8770 REPLACE_GCP_USER@REPLACE_GCP_HOST
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target

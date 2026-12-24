@@ -1,0 +1,128 @@
+# ne. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	मेनु
+close	बन्द गर्नुहोस्
+nav_site	साइट
+nav_messenger	सन्देशवाहक
+nav_linux	Linux
+privacy	गोपनीयता
+nav_play	Play Store
+login	लगइन
+play	Play
+home	गृह
+account	खाता
+logout	साइन आउट
+terms	सर्तहरू
+support	सहयोग
+data_deletion	डेटा मेटाउने
+cancellation	रद्द नीति
+about	हाम्रो बारे
+back_home	गृहमा फर्कनुहोस्
+anonymous	अज्ञात
+home_title	Ghal Bol — गोप्य सन्देशवाहक
+hero_title	तपाईंको आफ्नै गोप्य च्याट।
+hero_lede	1:1 पाठ र आवाज/भिडियो कल — फोन नम्बरबिना, साँचो र ट्रान्सक्रिप्ट तपाईंको उपकरणमा।
+cta_see	सन्देशवाहक हेर्नुहोस्
+cta_play	Play मा पाउनुहोस्
+hero_alt	Ghal Bol: वास्तविक समय, निजी, उपकरणदेखि उपकरणसम्म सन्देश र कल
+product_eyebrow	उत्पादन
+product_title	Ghal Bol सन्देशवाहक
+product_lead	Ghal Bol ब्रान्डअन्तर्गत निस्कने उत्पादन — उपकरणदेखि उपकरणसम्म गोप्य पाठ, डेलिभरी र पढिएको रसिद, र अनलाइन साथीहरूबीच स्थानीय आवाज/भिडियो कल। सार्वजनिक एपको नाम Ghal Bol (com.ghalbol) हो।
+feat_e2e_title	छेउदेखि छेउसम्म च्याट
+feat_e2e_body	सन्देश तपाईंको उपकरणमा सिल हुन्छन्। डेलिभरी बाकसमा प्राप्तकर्ताले स्वीकार नगरेसम्म अपारदर्शी गोप्य पाठ मात्र रहन्छ।
+feat_call_title	आवाज र भिडियो कल
+feat_call_body	कल सम्भव भए LAN मा उपकरणदेखि उपकरण जोडिन्छन्, नत्र मिडिया कहिल्यै डिक्रिप्ट नगर्ने हल्का समन्वय पुलबाट।
+feat_id_title	उपकरणको आफ्नै पहिचान
+feat_id_body	हरेक इन्स्टलले स्थानीय क्रिप्टोग्राफिक पहिचान बनाउँछ। QR वा लिंकले निमन्त्रणा — फोन नम्बर वा सामाजिक लगइनबिना।
+cta_google_play	Google Play
+cta_linux_dl	Linux डाउनलोड
+invite_eyebrow	Ghal Bol · निमन्त्रणा
+invite_band_title	एक पटक स्क्यान गर्नुहोस्। अनलाइन हुँदा जोडिनुहोस्।
+invite_lead	पाहुनाले होस्टको QR स्क्यान गर्छ (वा निमन्त्रणा लिंक खोल्छ)। पाहुनाले होस्टको सार्वजनिक साँचो राख्छ र डायल गर्छ। दुवैतिर QR कहिल्यै आवश्यक हुँदैन।
+invite_step1	Ghal Bol को निमन्त्रणाबाट https://ghalbol.com/connect/… लिंक वा QR बाँड्नुहोस्।
+invite_step2	उनीहरूले Ghal Bol मा खोल्छन् (वा पहिले Play / Linux बाट इन्स्टल गर्छन्)।
+invite_step3	दुवै पुग्न सकिने भए च्याट र कल जोडिन्छन् — कलका लागि LAN र WAN बाटा समानान्तर चल्छन्।
+plat_eyebrow	Ghal Bol · प्लेटफर्म
+plat_title	आज Android र Linux
+plat_lead	Windows प्याकेज यही कार्यक्षेत्रबाट बन्छन्। यो साइटको सार्वजनिक डाउनलोड Linux डेस्कटप बन्डल हो; Android Google Play मा com.ghalbol का रूपमा निस्कन्छ।
+plat_android	Android
+plat_android_body	Play बाट Ghal Bol इन्स्टल गर्नुहोस्। प्रमाणित App Links ले निमन्त्रणा सम्भव भए सिधै एपमा खोल्छ।
+cta_open_play	Play Store खोल्नुहोस्
+plat_linux	Linux x86_64
+plat_linux_body	रिलिज अभिलेख निकाल्नुहोस्, त्यसपछि ./install.sh (प्रति प्रयोगकर्ता) वा ठाउँमै चलाउन ./run.sh।
+names_eyebrow	नामहरू
+names_title	ट्रेडमार्क, कम्पनी, ब्रान्ड
+names_body	Gotigin ट्रेडमार्क हो (जहाँ प्रविधिले खोज भेट्छ)। GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED कम्पनी हो। Ghal Bol सञ्चार उत्पादनको ब्रान्ड हो; यो साइट ghalbol.com हो। सन्देशवाहक आज निस्कने हो। प्याकेज नाम र डोमेन ghalbol रहन्छ — एक शब्द। छुट्टै camel-case ब्रान्ड छैन।
+linux_eyebrow	डेस्कटप
+linux_title	Linux का लागि Ghal Bol
+linux_lead	x86_64 उत्पादन बन्डल। अभिलेख निकालेर ./install.sh (प्रति प्रयोगकर्ता, ~/.local मा) वा ठाउँमै चलाउन ./run.sh चलाउनुहोस्।
+linux_download	Linux बन्डल डाउनलोड गर्नुहोस्
+invite_kicker	निमन्त्रणा
+invite_h1	Ghal Bol मा जोडिनुहोस्
+invite_embedded_title	अर्को एपभित्र खोलियो (जस्तै WhatsApp)
+invite_embedded_body	यो बिल्ट-इन ब्राउजरले Ghal Bol खोल्न सक्दैन। मेनु थिचेर यो पृष्ठ Chrome मा खोल्नुहोस्, वा एप लिंक कपी गरेर Ghal Bol → जोडिनुहोस् मा टाँस्नुहोस्।
+invite_hint	तल Ghal Bol मा खोल्नुहोस् थिच्नुहोस्। केही नभए एप लिंक कपी गरेर Ghal Bol (जोडिनुहोस्) मा टाँस्नुहोस्।
+invite_open	Ghal Bol मा खोल्नुहोस्
+copy_web	वेब लिंक कपी गर्नुहोस्
+copy_app	एप लिंक कपी गर्नुहोस्
+invite_install	एप इन्स्टल गर्नुहोस्
+invite_bad	https://ghalbol.com/connect/<public_key_hex> जस्तो लिंक प्रयोग गर्नुहोस्
+copy_done	{label} कपी भयो
+copy_prompt	यो {label} कपी गर्नुहोस्
+label_web	वेब लिंक
+label_app	एप लिंक
+acct_page_title	खाता — Ghal Bol
+acct_home_aria	Ghal Bol गृह
+acct_nav_aria	मुख्य
+acct_lede	Ghal Bol का लागि साइन इन गर्नुहोस्। पूरा विकल्प — इमेल, Google, Microsoft, GitHub वा फोन।
+acct_continue_with	इमेल, प्रदायक वा फोनबाट जारी राख्नुहोस्।
+email	इमेल
+acct_name_optional	नाम (ऐच्छिक)
+acct_password	पासवर्ड
+acct_continue	जारी राख्नुहोस्
+acct_or_continue	वा यसबाट जारी राख्नुहोस्
+acct_federated	फेडेरेटेड साइन-इन
+acct_phone	फोन
+acct_mobile	मोबाइल नम्बर
+acct_phone_placeholder	+91…
+acct_send_sms	SMS कोड पठाउनुहोस्
+acct_sms_code	SMS कोड
+acct_confirm_code	कोड पुष्टि गर्नुहोस्
+acct_signed_in	साइन इन भयो
+acct_signed_in_as	यस रूपमा साइन इन
+acct_status_label	स्थिति
+acct_resend_verify	प्रमाणीकरण इमेल फेरि पठाउनुहोस्
+acct_sign_out	साइन आउट
+err_invalid_email	सही इमेल ठेगाना लेख्नुहोस्।
+err_weak_password	कम्तीमा 6 अक्षरको पासवर्ड प्रयोग गर्नुहोस्।
+err_wrong_password	गलत पासवर्ड।
+err_invalid_credential	इमेल वा पासवर्ड गलत छ।
+err_popup_closed	साइन-इन विन्डो बन्द भयो।
+err_cancelled	साइन-इन रद्द भयो।
+err_unauthorized_domain	यो डोमेन Firebase Auth का लागि अधिकृत छैन।
+err_not_allowed	यो साइन-इन तरिका अझै सक्रिय छैन।
+err_too_many	धेरै प्रयास भए। पछि फेरि प्रयास गर्नुहोस्।
+err_invalid_phone	देशको कोडसहित पूरा फोन नम्बर लेख्नुहोस् (जस्तै +91…)।
+err_bad_code	त्यो SMS कोड गलत छ वा म्याद सकियो।
+err_generic	केही गडबड भयो।
+acct_no_email	(इमेल छैन)
+acct_email_verified	इमेल प्रमाणित
+acct_email_unverified	इमेल अझै प्रमाणित भएको छैन — आफ्नो इनबक्स हेर्नुहोस्
+acct_phone_signed_in	फोनबाट साइन इन भयो
+acct_you_are_in	तपाईं साइन इन हुनुहुन्छ।
+acct_verify_sent	प्रमाणीकरण इमेल पठाइयो — इनबक्स हेर्नुहोस्
+notfound_title	पृष्ठ भेटिएन — Ghal Bol
+notfound_h1	पृष्ठ भेटिएन
+notfound_body	यो ठेगानामा केही छैन। निमन्त्रणा लिंक ghalbol.com/connect/… जस्तो देखिन्छ — पूरै कपी भयो कि हेर्नुहोस्।
+acct_auth_timeout	साइन-इन सेवाहरूसम्म पुग्न सकिएन। आफ्नो इन्टरनेट जडान जाँच गरेर पृष्ठ ताजा पार्नुहोस्।
+acct_sms_expired	एसएमएस सत्र सकियो — नयाँ कोड माग्नुहोस्।
+lang_search_placeholder	{n} भाषामा खोज्नुहोस्…
+lang_search_label	भाषा खोज्नुहोस्
+lang_no_match	केही मिलेन
+boot_loading	लोड हुँदैछ…
+boot_loading_pct	लोड हुँदैछ {n}%
+boot_starting	सुरु हुँदैछ…
+boot_slow	ढिलो जडानमा अलि बढी समय लाग्न सक्छ।
+boot_failed	यो पृष्ठ लोड हुन सकेन। जडान जाँच गर्नुहोस्।
+boot_failed_start	यो पृष्ठ सुरु हुन सकेन। पृष्ठ पूर्ण रूपमा ताजा पारेर हेर्नुहोस्।
+boot_no_webgl	यो पृष्ठलाई WebGL चाहिन्छ, जुन यो ब्राउजरमा बन्द गरिएको छ।
+boot_reload	पुनः लोड गर्नुहोस्

@@ -1,0 +1,128 @@
+# ky. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Меню
+close	Жабуу
+nav_site	Сайт
+nav_messenger	Кабарчы
+nav_linux	Linux
+privacy	Купуялык
+nav_play	Play Store
+login	Кирүү
+play	Play
+home	Башкы бет
+account	Аккаунт
+logout	Чыгуу
+terms	Шарттар
+support	Колдоо
+data_deletion	Дайындарды өчүрүү
+cancellation	Жокко чыгаруу
+about	Биз жөнүндө
+back_home	Башкы бетке кайтуу
+anonymous	Анонимдүү
+home_title	Ghal Bol — шифрленген кабарчы
+hero_title	Сизге таандык шифрленген маек.
+hero_lede	1:1 текст жана үн/видео чалуулар — телефон номерисиз, ачкычтар жана транскрипттер сиздин түзмөгүңүздө.
+cta_see	Кабарчыны көрүү
+cta_play	Play аркылуу алуу
+hero_alt	Ghal Bol: чыныгы убакытта, жеке, түзмөктөн түзмөккө билдирүү жана чалуу
+product_eyebrow	Өнүм
+product_title	Ghal Bol кабарчысы
+product_lead	Ghal Bol брендинин алдында чыккан өнүм — түзмөктөн түзмөккө шифрленген текст, жеткирүү жана окуу ырастоолору жана тармактагы тараптардын ортосундагы жергиликтүү үн менен видео чалуулар. Колдонмонун ачык аталышы — Ghal Bol (com.ghalbol).
+feat_e2e_title	Четинен четине маек
+feat_e2e_body	Билдирүүлөр сиздин түзмөгүңүздө мөөрлөнөт. Жеткирүү кутусу алуучу ырастаганча тунук эмес шифртекстти гана сактайт.
+feat_call_title	Үн жана видео чалуулар
+feat_call_body	Чалуулар мүмкүн болгондо LAN аркылуу түзмөктөн түзмөккө кошулат, болбосо медианы эч качан чечмелебеген жеңил координация көпүрөсү аркылуу.
+feat_id_title	Түзмөккө таандык инсан
+feat_id_body	Ар бир орнотуу жергиликтүү криптографиялык инсан жаратат. QR же шилтеме менен чакырыңыз — телефон номерисиз жана социалдык кирүүсүз.
+cta_google_play	Google Play
+cta_linux_dl	Linux жүктөөсү
+invite_eyebrow	Ghal Bol · Чакыруулар
+invite_band_title	Бир жолу скандаңыз. Тармакта болгондо кошулуңуз.
+invite_lead	Конок хосттун QR кодун скандайт (же чакыруу шилтемесин ачат). Конок хосттун ачык ачкычын сактайт жана чалат. Эки тараптан QR эч качан керек эмес.
+invite_step1	Ghal Bol ичиндеги Чакыруудан https://ghalbol.com/connect/… шилтемесин же QR кодун бөлүшүңүз.
+invite_step2	Алар аны Ghal Bol ичинде ачат (же адегенде Play / Linux аркылуу орнотушат).
+invite_step3	Экөө тең жеткиликтүү болгондо, маек менен чалуулар кошулат — чалуулар үчүн LAN жана WAN жолдору катар жүрөт.
+plat_eyebrow	Ghal Bol · Платформалар
+plat_title	Бүгүн Android жана Linux
+plat_lead	Windows топтомдору ошол эле жумуш мейкиндигинен курулат. Бул сайттагы ачык жүктөө — Linux иш тактасынын топтому; Android Google Play аркылуу com.ghalbol катары чыгат.
+plat_android	Android
+plat_android_body	Ghal Bol колдонмосун Play аркылуу орнотуңуз. Текшерилген App Links чакырууларды мүмкүн болгондо түз колдонмодо ачат.
+cta_open_play	Play Store ачуу
+plat_linux	Linux x86_64
+plat_linux_body	Чыгарылыш архивин ачыңыз, андан кийин ./install.sh (колдонуучуга) же ордунда сыноо үчүн ./run.sh.
+names_eyebrow	Аталыштар
+names_title	Соода белгиси, компания, бренд
+names_body	Gotigin — соода белгиси (Технология ачылыш менен жолуккан жер). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED — компания. Ghal Bol — байланыш өнүмдөрүнүн бренди; бул сайт ghalbol.com. Кабарчы — бүгүн чыкканы. Топтом аталыштары менен домен ghalbol бойдон калат — бир сөз. Өзүнчө camel-case бренди жок.
+linux_eyebrow	Иш тактасы
+linux_title	Linux үчүн Ghal Bol
+linux_lead	x86_64 өндүрүш топтому. Архивди ачып, ./install.sh (колдонуучуга, ~/.local ичине) же ордунда сыноо үчүн ./run.sh иштетиңиз.
+linux_download	Linux топтомун жүктөө
+invite_kicker	Чакыруу
+invite_h1	Ghal Bolго кошулуу
+invite_embedded_title	Башка колдонмонун ичинде ачылган (мисалы WhatsApp)
+invite_embedded_body	Бул орнотулган браузер Ghal Bol колдонмосун ача албайт. Менюну басып, бул бетти Chrome'до ачыңыз, же колдонмо шилтемесин көчүрүп, Ghal Bol → Кошулуу ичине чаптаңыз.
+invite_hint	Төмөндө Ghal Bol ичинде ачуу баскычын басыңыз. Эч нерсе болбосо, колдонмо шилтемесин көчүрүп, Ghal Bol (Кошулуу) ичине чаптаңыз.
+invite_open	Ghal Bol ичинде ачуу
+copy_web	Веб шилтемесин көчүрүү
+copy_app	Колдонмо шилтемесин көчүрүү
+invite_install	Колдонмону орнотуу
+invite_bad	https://ghalbol.com/connect/<public_key_hex> сыяктуу шилтемени колдонуңуз
+copy_done	{label} көчүрүлдү
+copy_prompt	Бул {label} көчүрүү
+label_web	Веб шилтемеси
+label_app	Колдонмо шилтемеси
+acct_page_title	Аккаунт — Ghal Bol
+acct_home_aria	Ghal Bol башкы бети
+acct_nav_aria	Негизги
+acct_lede	Ghal Bol үчүн кириңиз. Толук варианттар — электрондук почта, Google, Microsoft, GitHub же телефон.
+acct_continue_with	Электрондук почта, провайдер же телефон менен улантыңыз.
+email	Электрондук почта
+acct_name_optional	Аты (милдеттүү эмес)
+acct_password	Сырсөз
+acct_continue	Улантуу
+acct_or_continue	же муну менен улантыңыз
+acct_federated	Бириккен кирүү
+acct_phone	Телефон
+acct_mobile	Мобилдик номер
+acct_phone_placeholder	+91…
+acct_send_sms	SMS кодун жөнөтүү
+acct_sms_code	SMS коду
+acct_confirm_code	Кодду ырастоо
+acct_signed_in	Кирди
+acct_signed_in_as	Кирген аккаунт
+acct_status_label	Абалы
+acct_resend_verify	Ырастоо катын кайра жөнөтүү
+acct_sign_out	Чыгуу
+err_invalid_email	Туура электрондук почта дарегин киргизиңиз.
+err_weak_password	Кеминде 6 белгиден турган сырсөз колдонуңуз.
+err_wrong_password	Сырсөз туура эмес.
+err_invalid_credential	Электрондук почта же сырсөз туура эмес.
+err_popup_closed	Кирүү терезеси жабылды.
+err_cancelled	Кирүү жокко чыгарылды.
+err_unauthorized_domain	Бул доменге Firebase Auth уруксат берген эмес.
+err_not_allowed	Бул кирүү ыкмасы азырынча күйгүзүлгөн эмес.
+err_too_many	Аракеттер өтө көп. Кийинчерээк кайталаңыз.
+err_invalid_phone	Өлкө коду менен толук телефон номерин колдонуңуз (мис. +91…).
+err_bad_code	Бул SMS коду туура эмес же мөөнөтү өткөн.
+err_generic	Бир нерсе туура эмес болду.
+acct_no_email	(электрондук почта жок)
+acct_email_verified	Почта ырасталды
+acct_email_unverified	Почта азырынча ырасталган эмес — кирүүчү кутуну текшериңиз
+acct_phone_signed_in	Телефон менен кирди
+acct_you_are_in	Сиз кирдиңиз.
+acct_verify_sent	Ырастоо каты жөнөтүлдү — кирүүчү кутуну текшериңиз
+notfound_title	Бет табылган жок — Ghal Bol
+notfound_h1	Бет табылган жок
+notfound_body	Бул даректе эч нерсе жок. Чакыруу шилтемеси ghalbol.com/connect/… сыяктуу көрүнөт — толук көчүрүлгөнүн текшериңиз.
+acct_auth_timeout	Кирүү кызматтарына туташуу мүмкүн болбоду. Интернет байланышын текшерип, баракты жаңылаңыз.
+acct_sms_expired	SMS сеансынын мөөнөтү бүттү — жаңы код сураңыз.
+lang_search_placeholder	{n} тилден издөө…
+lang_search_label	Тилдерди издөө
+lang_no_match	Туура келген натыйжа жок
+boot_loading	Жүктөлүүдө…
+boot_loading_pct	Жүктөлүүдө {n}%
+boot_starting	Ишке киргизилүүдө…
+boot_slow	Байланыш жай болсо, бир аз көбүрөөк убакыт кетиши мүмкүн.
+boot_failed	Бул баракты жүктөө мүмкүн болбоду. Байланышты текшериңиз.
+boot_failed_start	Бул баракты ишке киргизүү мүмкүн болбоду. Баракты кэшсиз толук кайра жүктөп көрүңүз.
+boot_no_webgl	Бул баракка WebGL керек, бирок ал бул браузерде өчүрүлгөн.
+boot_reload	Кайра жүктөө

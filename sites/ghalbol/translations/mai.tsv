@@ -1,0 +1,128 @@
+# mai. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	मेनू
+close	बन्द करू
+nav_site	साइट
+nav_messenger	संदेशवाहक
+nav_linux	Linux
+privacy	गोपनीयता
+nav_play	Play Store
+login	लॉगिन
+play	Play
+home	घर
+account	खाता
+logout	साइन आउट
+terms	शर्त
+support	सहयोग
+data_deletion	डेटा मेटाएब
+cancellation	रद्द करबाक नीति
+about	हमरा सभक विषय मे
+back_home	घर वापस
+anonymous	अज्ञात
+home_title	Ghal Bol — गुप्त संदेशवाहक
+hero_title	अहाँक गुप्त गप्प.
+hero_lede	1:1 पाठ आ आवाज/वीडियो कॉल — फोन नंबर नहि, चाभी आ प्रतिलिपि अहाँक उपकरण पर.
+cta_see	संदेशवाहक देखू
+cta_play	Play पर पाउ
+hero_alt	Ghal Bol: असली समय, निजी, उपकरण सँ उपकरण धरि संदेश आ कॉल
+product_eyebrow	उत्पाद
+product_title	Ghal Bol संदेशवाहक
+product_lead	Ghal Bol ब्रांडक नीचाँ निकलय वला उत्पाद — उपकरण सँ उपकरण धरि गुप्त पाठ, पहुँच आ पढ़लाक रसीद, आ ऑनलाइन संगति बीच स्थानीय आवाज/वीडियो कॉल. सार्वजनिक ऐपक नाम Ghal Bol (com.ghalbol) अछि.
+feat_e2e_title	दुनू छोर सँ गप्प
+feat_e2e_body	संदेश अहाँक उपकरण पर मोहर लगैत अछि. डिलीवरी पेटी मे प्राप्तकर्ता स्वीकार नहि करैत धरि खाली अपारदर्शी गुप्त पाठ रहैत अछि.
+feat_call_title	आवाज आ वीडियो कॉल
+feat_call_body	कॉल संभव भेला पर LAN पर उपकरण सँ उपकरण जुड़ैत अछि, नहि तँ मीडिया केँ कहियो डिक्रिप्ट नहि करय वला हल्लुक समन्वय पुल सँ.
+feat_id_title	उपकरणक अपन पहचान
+feat_id_body	हर इंस्टॉल स्थानीय क्रिप्टोग्राफिक पहचान बनबैत अछि. QR वा लिंक सँ निमंत्रण — फोन नंबर वा सामाजिक लॉगिन नहि.
+cta_google_play	Google Play
+cta_linux_dl	Linux डाउनलोड
+invite_eyebrow	Ghal Bol · निमंत्रण
+invite_band_title	एक बेर स्कैन करू. ऑनलाइन भेला पर जुड़ू.
+invite_lead	पाहुन होस्टक QR स्कैन करैत अछि (वा निमंत्रण लिंक खोलैत अछि). पाहुन होस्टक सार्वजनिक चाभी राखैत अछि आ डायल करैत अछि. दुनू दिस QR कहियो जरूरी नहि.
+invite_step1	Ghal Bol केर निमंत्रण सँ https://ghalbol.com/connect/… लिंक वा QR बाँटू.
+invite_step2	ओ Ghal Bol मे खोलैत अछि (वा पहिने Play / Linux सँ इंस्टॉल करैत अछि).
+invite_step3	दुनू पहुँच मे भेला पर गप्प आ कॉल जुड़ैत अछि — कॉल लेल LAN आ WAN रास्ता समानांतर चलैत अछि.
+plat_eyebrow	Ghal Bol · मंच
+plat_title	आइ Android आ Linux
+plat_lead	Windows पैकेज ओही काज-जगह सँ बनैत अछि. एहि साइट केर सार्वजनिक डाउनलोड Linux डेस्कटॉप बंडल अछि; Android Google Play पर com.ghalbol रूप मे निकलैत अछि.
+plat_android	Android
+plat_android_body	Play सँ Ghal Bol इंस्टॉल करू. जाँचल App Links निमंत्रण केँ संभव भेला पर सीधे ऐप मे खोलैत अछि.
+cta_open_play	Play Store खोलू
+plat_linux	Linux x86_64
+plat_linux_body	रिलीज अभिलेख निकालू, फेर ./install.sh (हर प्रयोक्ता लेल) वा जगह पर कोशिश लेल ./run.sh.
+names_eyebrow	नाम सभ
+names_title	ट्रेडमार्क, कंपनी, ब्रांड
+names_body	Gotigin ट्रेडमार्क अछि (जतय तकनीक खोज सँ भेंट करैत अछि). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED कंपनी अछि. Ghal Bol संचार उत्पादक ब्रांड अछि; ई साइट ghalbol.com अछि. संदेशवाहक आइ निकलैत अछि. पैकेज नाम आ डोमेन ghalbol रहैत अछि — एक शब्द. अलग camel-case ब्रांड नहि अछि.
+linux_eyebrow	डेस्कटॉप
+linux_title	Linux लेल Ghal Bol
+linux_lead	x86_64 उत्पादन बंडल. अभिलेख निकालि कए ./install.sh (हर प्रयोक्ता लेल, ~/.local मे) वा जगह पर कोशिश लेल ./run.sh चलाउ.
+linux_download	Linux बंडल डाउनलोड करू
+invite_kicker	निमंत्रण
+invite_h1	Ghal Bol मे जुड़ू
+invite_embedded_title	दोसर ऐप भीतर खुलल (जेना WhatsApp)
+invite_embedded_body	ई भीतरक ब्राउजर Ghal Bol नहि खोलि सकैत अछि. मेनू दबाइ कए ई पृष्ठ Chrome मे खोलू, वा ऐप लिंक कॉपी कए Ghal Bol → जुड़ू मे चिपकाउ.
+invite_hint	नीचाँ Ghal Bol मे खोलू दबाउ. किछु नहि भेल तँ ऐप लिंक कॉपी कए Ghal Bol (जुड़ू) मे चिपकाउ.
+invite_open	Ghal Bol मे खोलू
+copy_web	वेब लिंक कॉपी करू
+copy_app	ऐप लिंक कॉपी करू
+invite_install	ऐप इंस्टॉल करू
+invite_bad	https://ghalbol.com/connect/<public_key_hex> जकाँ लिंक उपयोग करू
+copy_done	{label} कॉपी भए गेल
+copy_prompt	ई {label} कॉपी करू
+label_web	वेब लिंक
+label_app	ऐप लिंक
+acct_page_title	खाता — Ghal Bol
+acct_home_aria	Ghal Bol घर
+acct_nav_aria	मुख्य
+acct_lede	Ghal Bol लेल साइन इन करू. पूरा विकल्प — ईमेल, Google, Microsoft, GitHub वा फोन.
+acct_continue_with	ईमेल, प्रोवाइडर वा फोन सँ आगाँ बढ़ू।
+email	ईमेल
+acct_name_optional	नाम (वैकल्पिक)
+acct_password	पासवर्ड
+acct_continue	आगाँ बढ़ू
+acct_or_continue	वा एहि सँ आगाँ बढ़ू
+acct_federated	फेडरेटेड साइन-इन
+acct_phone	फोन
+acct_mobile	मोबाइल नंबर
+acct_phone_placeholder	+91…
+acct_send_sms	SMS कोड पठाउ
+acct_sms_code	SMS कोड
+acct_confirm_code	कोड पक्का करू
+acct_signed_in	साइन इन भेल
+acct_signed_in_as	एहि रूप मे साइन इन
+acct_status_label	स्थिति
+acct_resend_verify	सत्यापन ईमेल फेर पठाउ
+acct_sign_out	साइन आउट
+err_invalid_email	सही ईमेल पता लिखू।
+err_weak_password	कम सँ कम 6 अक्षरक पासवर्ड राखू।
+err_wrong_password	गलत पासवर्ड।
+err_invalid_credential	ईमेल वा पासवर्ड गलत अछि।
+err_popup_closed	साइन-इन विंडो बंद भऽ गेल।
+err_cancelled	साइन-इन रद्द भऽ गेल।
+err_unauthorized_domain	ई डोमेन Firebase Auth लेल अधिकृत नहि अछि।
+err_not_allowed	ई साइन-इन तरीका एखन धरि चालू नहि अछि।
+err_too_many	बहुत बेसी प्रयास। बाद मे फेर प्रयास करू।
+err_invalid_phone	देशक कोडक संग पूरा फोन नंबर लिखू (जेना +91…)।
+err_bad_code	ई SMS कोड गलत अछि वा ओकर समय सीमा समाप्त भऽ गेल।
+err_generic	किछु गड़बड़ भऽ गेल।
+acct_no_email	(ईमेल नहि अछि)
+acct_email_verified	ईमेल सत्यापित
+acct_email_unverified	ईमेल एखन धरि सत्यापित नहि — अपन इनबॉक्स देखू
+acct_phone_signed_in	फोन सँ साइन इन भेल
+acct_you_are_in	अहाँ साइन इन छी।
+acct_verify_sent	सत्यापन ईमेल पठा देल गेल — इनबॉक्स देखू
+notfound_title	पृष्ठ नहि भेटल — Ghal Bol
+notfound_h1	पृष्ठ नहि भेटल
+notfound_body	एहि पता पर किछु नहि अछि. निमंत्रण लिंक ghalbol.com/connect/… जकाँ बुझाइत अछि — पूरा कॉपी भेल अछि कि देखू.
+acct_auth_timeout	साइन-इन सेवा सँ संपर्क नहि भऽ सकल। अपन इंटरनेट संपर्क जाँचू आ पृष्ठ ताजा करू।
+acct_sms_expired	एसएमएस सत्र समाप्त भ’ गेल — नव कोड मंगाउ।
+lang_search_placeholder	{n} भाषा मे खोजू…
+lang_search_label	भाषा खोजू
+lang_no_match	किछु नहि मिलल
+boot_loading	लोड भऽ रहल अछि…
+boot_loading_pct	लोड भऽ रहल अछि {n}%
+boot_starting	शुरू भऽ रहल अछि…
+boot_slow	धीमा संपर्क मे कनेक बेसी समय लागि सकैत अछि।
+boot_failed	ई पृष्ठ लोड नहि भऽ सकल। संपर्क जाँचू।
+boot_failed_start	ई पृष्ठ शुरू नहि भऽ सकल। पृष्ठ केँ पूरा ताजा कऽ कऽ देखू।
+boot_no_webgl	एहि पृष्ठ केँ WebGL चाही, जे एहि ब्राउजर मे बंद अछि।
+boot_reload	फेर सँ लोड करू

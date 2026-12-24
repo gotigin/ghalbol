@@ -1,0 +1,365 @@
+# Welsh — Cymraeg (cy). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Datgloi
+new_chat	Sgwrs newydd
+my_invitation	Fy ngwahoddiad
+join	Ymuno
+contacts	Cysylltiadau
+blocked_short	Wedi'u rhwystro
+delivery_short	Danfon
+app_log	Log yr ap
+private_key	Allwedd breifat
+backup_short	Copi wrth gefn
+password_short	Cyfrinair
+about_short	Ynghylch
+language	Iaith
+lock	Cloi
+log_out	Allgofnodi
+older_messages	Negeseuon hŷn
+voice_call	Galwad llais
+video_call	Galwad fideo
+accept	Derbyn
+mute	Tewi
+end_call	Gorffen galwad
+block	Rhwystro
+voice_note	Nodyn llais
+choose_file_short	Dewis ffeil
+send	Anfon
+scan_qr	Sganio QR
+qr_picture	Llun QR
+chats	Sgyrsiau
+invite	Gwahodd
+settings	Gosodiadau
+remove	Tynnu
+share	Rhannu gwahoddiad
+paste	Gludo dolen gwahoddiad
+paste_body	Gludwch ddolen ghalbol:// neu https://ghalbol.com/connect/.
+add	Ychwanegu cyswllt drwy allwedd gyhoeddus
+add_body	Mae'r gwestai'n cadw allwedd gyhoeddus y gwesteiwr. Does dim angen eich allwedd chi ar y gwesteiwr yn gyntaf.
+none	Dim cysylltiadau eto
+blocked	Cysylltiadau wedi'u rhwystro
+blocked_empty	Dim cysylltiadau wedi'u rhwystro. Gludwch allwedd gyhoeddus isod i rwystro rhywun sydd eisoes ar eich rhestr.
+blocked_help	Gludwch allwedd gyhoeddus isod a thapio Rhwystro/dadrwystro i ddadrwystro.
+tap_to_resend	Tapiwch i ailanfon
+decline	Gwrthod
+flip_camera	Troi'r camera
+camera_on	Camera ymlaen
+camera_off	Camera i ffwrdd
+delivery	Storfa ddanfon
+log	Log yr ap
+key	Allwedd breifat
+key_body	Rhowch gyfrinair yr ap isod, yna dangoswch yr allwedd. Gwnewch hyn mewn lle preifat yn unig.
+backup	Allforio copi wrth gefn
+backup_body	Mae'n cadw'r storfa allweddi wedi'i hamgryptio. Bydd angen cyfrinair yr ap arnoch o hyd i'w datgloi ar ddyfais arall.
+password	Newid cyfrinair
+password_body	Teipiwch eich cyfrinair presennol, yna'r cyfrinair newydd ddwywaith. Mae copïau wrth gefn hŷn yn dal i ddefnyddio'r hen gyfrinair, felly allforiwch gopi newydd wedyn.
+about	Ynghylch Ghal Bol
+about_body	Negesydd wedi'i amgryptio o ben i ben. Mae pob dyfais yn cadw ei hanes sgwrsio ei hun.
+no_status	Dim statws wedi'i osod
+save_backup	Cadwch eich copi wrth gefn
+save_backup_body	Cadwch y copi wrth gefn wedi'i amgryptio cyn sgwrsio. Does dim modd adfer yr hunaniaeth hon hebddo a heb gyfrinair yr ap.
+back	Nôl
+join_go	Ymuno
+add_go	Ychwanegu cyswllt
+add_short	Ychwanegu
+toggle	Rhwystro/dadrwystro
+refresh	Adnewyddu
+show_key	Dangos allwedd
+save	Cadw copi wrth gefn
+change	Newid cyfrinair
+save_status	Cadw statws
+speaker	Seinydd
+speaker_off	Seinydd i ffwrdd
+must_save	Cadwch y copi wrth gefn cyn parhau.
+enter_password	Rhowch gyfrinair yr ap ar gyfer y copi wrth gefn hwn yn gyntaf.
+choose_file	Dewiswch ffeil copi wrth gefn o'r storfa allweddi.
+press_back_again_exit	Pwyswch Nôl eto i adael
+added	Cyswllt wedi'i ychwanegu
+saved_prefix	Wedi'i gadw
+create_identity	Creu hunaniaeth
+import_identity	Mewnforio hunaniaeth
+hint_unlock	Rhowch eich cyfrinair i ddatgloi'r ddyfais hon.
+hint_unlock_long	Rhowch eich cyfrinair i ddatgloi'r ddyfais hon. Mae cyfrinair yr ap yn amgryptio eich hunaniaeth ar y ddyfais hon ac nid yw byth yn cael ei anfon i weinydd.
+hint_create	Dewiswch gyfrinair ac algorithm. Mae cyfrinair yr ap yn amgryptio eich hunaniaeth ar y ddyfais hon ac nid yw byth yn cael ei anfon i weinydd.
+hint_import_key	Gludwch allwedd breifat a dewiswch ei halgorithm (secp256k1, ed25519 neu ecdsa-p256).
+import_existing_key	Mewnforio allwedd sy'n bodoli
+create_new_identity	Creu hunaniaeth newydd
+password_hint	Cyfrinair
+private_key_hex	Allwedd breifat (hex)
+show	Dangos
+hide	Cuddio
+unlock_with_biometrics	Datgloi â biometreg
+delete_identity	Dileu'r hunaniaeth ar y ddyfais hon
+import_keystore_backup	Mewnforio copi wrth gefn o'r storfa allweddi
+import_backup_body	Gludwch JSON cyfan y storfa allweddi (y ffeil a gadwyd fel ghalbol-keystore.json). Defnyddiwch yr un cyfrinair ap ag a roddwch ar y sgrin datgloi.
+import	Mewnforio
+choose_keystore_backup	Dewiswch eich copi wrth gefn o'r storfa allweddi
+still_unlocking	Yn dal i ddatgloi…
+unlocking	Yn datgloi…
+waiting_for_biometrics	Yn aros am fiometreg…
+locked_hint	Rhowch eich cyfrinair i ddangos sgyrsiau. Mae'r rhwydwaith yn aros wedi'i gysylltu.
+save_backup_first_body	Dim ond ar y ddyfais hon y mae'r hunaniaeth hon yn bodoli nes i chi allforio copi wrth gefn wedi'i amgryptio. Cadwch ef, a chadwch y ffeil a chyfrinair yr ap gyda'i gilydd.
+search_contacts	Chwilio cysylltiadau…
+no_chats_yet	Dim sgyrsiau eto
+no_chats_body	Sganiwch QR neu gludwch wahoddiad i ddechrau sgwrs 1:1.
+no_matches	Dim canlyniadau
+try_different_search	Rhowch gynnig ar chwiliad gwahanol.
+select_a_chat	Dewiswch sgwrs
+tap_to_open_chat	Tapiwch i agor y sgwrs
+you_key	Chi  {key}
+you	Chi
+contact	Cyswllt
+unknown	Anhysbys
+message	Neges
+no_messages_yet	Dim negeseuon eto
+scan	Sganio
+trust_unknown_text	Dydych chi ddim wedi ychwanegu'r person hwn eto.
+download	Llwytho i lawr
+open	Agor
+save_short	Cadw
+file	Ffeil
+downloaded	Wedi'i lwytho i lawr
+downloading	Yn llwytho i lawr…
+tap_download	Tapiwch Llwytho i lawr
+playing	Yn chwarae
+voice_note_secs	Nodyn llais  {secs} e
+voice_note_progress	Nodyn llais  {elapsed} / {total}
+release_to_send	{time} · gollyngwch i anfon
+unmute	Dad-dewi
+send_a_file	Anfon ffeil
+joining	Yn ymuno…
+contacts_pane_body	Pobl rydych chi'n sgwrsio â nhw. Ychwanegwch drwy allwedd gyhoeddus, ailenwch neu tynnwch. Mae rhwystro'n berthnasol i'r ddyfais hon yn unig.
+nav_contacts	Cysylltiadau — ychwanegu, ailenwi neu dynnu drwy allwedd gyhoeddus
+nav_blocked	Cysylltiadau wedi'u rhwystro — pobl rydych chi wedi'u rhwystro ar y ddyfais hon
+contacts_help_no_chat	Agorwch sgwrs yn gyntaf i ailenwi neu dynnu'r cyswllt hwnnw. Teipiwch enw newydd yn Enw dangos, yna Cadw i ailenwi; gadewch yr enw'n wag a Cadw i'w dynnu.
+contacts_help_open_chat	Sgwrs ar agor: {key}\nTeipiwch enw newydd yn Enw dangos → Cadw i ailenwi.\nCliriwch yr enw a Cadw i'w dynnu.
+invite_pane_body	Rhannwch eich gwahoddiad fel y gall gwestai gadw eich allwedd gyhoeddus a'ch ffonio. Does dim angen eu hallwedd nhw arnoch yn gyntaf.
+show_qr_invitation	Dangos gwahoddiad QR
+copy_invitation_link	Copïo dolen gwahoddiad
+copy_public_key	Copïo allwedd gyhoeddus
+join_someone	Ymuno â rhywun
+nav_paste_invite	Gludo dolen gwahoddiad neu URI ghalbol://
+nav_scan_invite	Sganio QR gwahoddiad â'r camera
+nav_qr_picture	Ymuno o lun QR — PNG neu JPEG
+your_qr_invitation	Eich gwahoddiad QR
+invite_qr_body	Mae'r QR yn cynnwys eich gwahoddiad https://ghalbol.com (allwedd gyhoeddus ac enw dangos). Mae'r person arall yn tapio Ymuno ac yn sganio'r cod hwn, neu'n gludo'r ddolen.
+copy_link	Copïo dolen
+invitation_link	Dolen gwahoddiad
+scan_body	Anelwch y camera at QR gwahoddiad Ghal Bol (https://ghalbol.com/connect/… neu ghalbol://). Rhagolwg byw isod; mae'r sganio'n parhau nes darllen gwahoddiad neu nes i chi fynd Nôl.
+scan_again	Sganio eto
+choose_qr_picture	Dewiswch lun QR
+pictures	Lluniau
+your_identity	Eich hunaniaeth
+identity_blurb	Mae QR a dolenni gwahoddiad yn cynnwys allwedd gyhoeddus eich hunaniaeth — nid cyfeiriadau IP. Ar ôl i rywun eich ychwanegu, mae'r ap yn dod o hyd i chi drwy gydlynu, yr un Wi‑Fi, neu pan fyddwch chi'n cysylltu â nhw.
+identity_detail	Gofod enwau: {namespace}\nHunaniaeth (rhannwch hon):\n{key}
+display_name_title	Enw dangos ar wahoddiadau
+display_name_help	Enw dewisol y mae gwesteion yn ei weld wrth sganio eich QR. Wedi'i gadw ar y ddyfais hon.
+your_name_optional	Eich enw (dewisol)
+save_display_name	Cadw enw dangos
+backup_title	Copi wrth gefn ac allwedd breifat
+nav_show_key	Dangos allwedd breifat
+nav_export_backup	Allforio copi wrth gefn
+nav_change_password	Newid cyfrinair
+enable_biometric_unlock	Galluogi datgloi biometrig
+disable_biometric_unlock	Analluogi datgloi biometrig
+secret_help	Mae angen cyfrinair yr ap i weld y gyfrinach. Cadwch gopïau wrth gefn gyda'ch cyfrinair.
+nav_language	Iaith — iaith dangos yr ap hwn
+nav_delivery	Storfa ddanfon
+nav_log	Log yr ap — diagnosteg y sesiwn
+nav_about	Argaeledd ac Ynghylch
+language_body	Dewiswch iaith yr ap hwn. Mae enwau brodorol angen y ffontiau sgript sydd wedi'u cynnwys.
+current_password	Cyfrinair presennol
+new_password	Cyfrinair newydd
+confirm_new_password	Cadarnhau'r cyfrinair newydd
+paste_keystore_backup	Gludwch gopi wrth gefn JSON y storfa allweddi
+public_key	Allwedd gyhoeddus
+display_name	Enw dangos
+custom_status	Statws personol
+status_available	Ar gael
+status_busy	Prysur
+status_away	I ffwrdd
+status_in_call	Mewn galwad
+clear	Clirio
+biometric_unlock	Datgloi biometrig
+biometric_body	Rhowch gyfrinair yr ap, yna cadarnhewch ag olion bysedd neu wyneb. Mae eich cyfrinair yn aros wedi'i amgryptio yn Android Keystore; gallwch ddatgloi â'ch cyfrinair unrhyw bryd o hyd.
+enable	Galluogi
+loading_delivery_mailbox	Yn llwytho'r blwch post danfon…
+extending_ttl	Yn ymestyn y TTL…
+changing_password	Yn newid y cyfrinair…
+notify_new_message	Neges newydd
+notify_voice_message	Neges llais
+notify_file	Ffeil
+notify_open_app	Agor Ghal Bol
+notify_incoming_call	Galwad i mewn
+notify_calling	Mae {name} yn galw
+notify_calling_tap_desktop	Mae {name} yn galw — tapiwch i ateb yn Ghal Bol
+notify_unlock_to_receive	Rhowch eich cyfrinair i dderbyn negeseuon
+notify_boot_title	Mae Ghal Bol wedi diffodd — allwch chi ddim derbyn negeseuon na galwadau
+notify_boot_body	Ailgychwynnodd eich ffôn, felly stopiodd Ghal Bol. Tapiwch yma i'w agor a'i ddatgloi. Nes i chi wneud hynny, fydd negeseuon a galwadau newydd ddim yn eich cyrraedd.
+notify_update_title	Cafodd Ghal Bol ei ddiweddaru — agorwch ef i barhau i gael negeseuon
+notify_update_body	Caeodd y diweddariad Ghal Bol. Tapiwch yma i'w agor a'i ddatgloi. Nes i chi wneud hynny, fydd negeseuon a galwadau newydd ddim yn eich cyrraedd.
+biometric_prompt_title	Datgloi Ghal Bol
+biometric_prompt_subtitle	Cadarnhewch â biometreg
+biometric_use_password	Defnyddio cyfrinair
+fmt_error_detail	{reason} ({detail})
+err_camera	Doedd dim modd defnyddio'r camera.
+err_video	Doedd dim modd anfon na dangos y fideo.
+err_sound	Doedd dim modd recordio na chwarae'r sain.
+err_voice_note	Doedd dim modd recordio, anfon na chwarae'r neges llais.
+err_call	Doedd dim modd cysylltu na pharhau'r alwad.
+err_file	Doedd dim modd anfon, derbyn na chadw'r ffeil.
+err_picture	Doedd dim modd darllen y llun.
+err_invite	Doedd dim modd darllen y gwahoddiad hwn.
+err_identity	Doedd dim modd agor na chadw eich hunaniaeth.
+err_security	Methodd gwiriad diogelwch.
+err_network	Doedd dim modd cyrraedd rhwydwaith Ghal Bol.
+err_message	Doedd dim modd prosesu'r neges.
+err_storage	Doedd dim modd darllen nac ysgrifennu data ar y ddyfais hon.
+err_other	Aeth rhywbeth o'i le.
+msg_algorithm_line	Algorithm: {name}
+msg_app_password_required	Mae angen cyfrinair yr ap.
+msg_app_password_too_long	Mae cyfrinair yr ap yn rhy hir.
+msg_app_namespace_required	Mae angen gofod enwau'r ap.
+msg_invalid_app_namespace	Mae gofod enwau'r ap yn annilys.
+msg_too_many_unlock_attempts	Gormod o ymdrechion i ddatgloi. Rhowch gynnig arall cyn bo hir.
+msg_wrong_password	Cyfrinair anghywir, neu mae'r data a gadwyd wedi'i ddifrodi.
+msg_biometric_not_available	Dydy datgloi biometrig ddim ar gael.
+msg_biometric_enabled	Datgloi biometrig wedi'i alluogi. Gallwch ddatgloi o'r sgrin hunaniaeth.
+msg_identity_deleted	Hunaniaeth wedi'i dileu o'r ddyfais hon
+msg_backup_imported	Copi wrth gefn wedi'i fewnforio
+msg_backup_saved_path	Wedi'i gadw: {path}. Cadwch y ffeil hon a chyfrinair yr ap. Mae copïau wrth gefn hŷn yn dal i ddefnyddio'r cyfrinair y cawson nhw eu hallforio ag ef.
+msg_backup_saved_downloads	Wedi'i gadw yn Lawrlwythiadau fel ghalbol-keystore.json (hefyd yn ffeiliau'r ap). Cadwch y ffeil hon a chyfrinair yr ap. Mae copïau wrth gefn hŷn yn dal i ddefnyddio'r cyfrinair y cawson nhw eu hallforio ag ef.
+msg_backup_file_too_large	Mae'r ffeil copi wrth gefn yn fwy na {mb} MB
+msg_backup_paste_too_large	Mae'r copi wrth gefn a gludwyd yn fwy na {mb} MB
+msg_paste_keystore_backup	Gludwch gopi wrth gefn JSON y storfa allweddi.
+msg_not_a_backup_json	Dydy hwnnw ddim yn edrych fel copi wrth gefn JSON o storfa allweddi Ghal Bol.
+msg_not_a_backup_file	Dydy'r ffeil honno ddim yn gopi wrth gefn JSON o storfa allweddi.
+msg_reveal_key_warning	Gall unrhyw un sydd â'r allwedd hon a'ch cyfrinair reoli'r hunaniaeth hon.
+msg_password_changed	Cyfrinair wedi'i newid. Allforiwch gopi wrth gefn newydd. Mae copïau wrth gefn hŷn yn dal i ddefnyddio'r hen gyfrinair.
+msg_enter_current_and_new	Rhowch y cyfrinair presennol a chyfrinair newydd.
+msg_passwords_do_not_match	Dydy'r cyfrinair newydd a'r cadarnhad ddim yn cyfateb.
+msg_choose_different_password	Dewiswch gyfrinair gwahanol.
+msg_still_changing_password	Yn dal i newid y cyfrinair…
+msg_unlock_to_send	Datglowch i anfon negeseuon.
+msg_unlock_app_to_send	Datglowch yr ap i anfon negeseuon.
+msg_select_chat_first	Dewiswch sgwrs yn gyntaf
+msg_message_too_long	Mae'r neges yn rhy hir (uchafswm {kb} KB).
+msg_could_not_load_chat	Doedd dim modd llwytho'r sgwrs: {error}
+msg_network_error	Rhwydwaith: {error}
+msg_paste_invitation	Gludwch ddolen gwahoddiad.
+msg_join_in_progress	Mae ymuno eisoes ar y gweill.
+msg_could_not_start_join	Doedd dim modd dechrau ymuno.
+msg_joined	Wedi ymuno â {key}
+msg_contact_added	Cyswllt wedi'i ychwanegu
+msg_added	Wedi'i ychwanegu
+msg_removed	Wedi'i dynnu
+msg_renamed	Wedi'i ailenwi
+msg_blocked	Wedi'i rwystro
+msg_unblocked	Wedi'i ddadrwystro
+msg_open_chat_first	Agorwch sgwrs yn gyntaf, yna ailenwch neu tynnwch y cyswllt hwnnw.
+msg_invitation_link_empty	Mae'r ddolen gwahoddiad yn wag.
+msg_invitation_copied	Gwahoddiad wedi'i gopïo
+msg_invitation_copied_join	Gwahoddiad wedi'i gopïo. Gludwch ef ar y ddyfais arall o dan Ymuno.
+msg_public_key_copied	Allwedd gyhoeddus wedi'i chopïo
+msg_point_camera	Anelwch y camera at QR gwahoddiad…
+msg_scan_stopped	Sganio wedi stopio
+msg_no_picture_chosen	Dim llun wedi'i ddewis
+msg_no_picture_was_chosen	Ni ddewiswyd llun.
+msg_no_file_chosen	Ni ddewiswyd ffeil.
+msg_no_qr_in_picture	Dim cod QR yn y llun hwnnw
+msg_qr_scan_not_available	Dydy sganio QR â'r camera ddim ar gael ar y ddyfais hon
+msg_qr_picture_not_available	Dydy darllen QR o lun ddim ar gael ar y ddyfais hon
+msg_picture_too_large	Mae'r llun yn rhy fawr i'w sganio.
+msg_picture_resolution_too_high	Mae cydraniad y llun yn rhy uchel i'w sganio.
+msg_empty_picture	Mae'r llun yn wag.
+msg_file_path_not_allowed	Dydy llwybr y ffeil honno ddim yn cael ei ganiatáu.
+msg_chosen_file_too_large	Mae'r ffeil a ddewiswyd yn fwy na {mb} MB
+msg_file_queued	Ffeil yn y ciw
+msg_downloading	Yn llwytho i lawr
+msg_resent	Wedi'i ailanfon
+msg_opened	Wedi'i agor
+msg_playing	Yn chwarae
+msg_stopped	Wedi stopio
+msg_saved_to	Wedi'i gadw yn {path}
+msg_saved_to_downloads_as	Wedi'i gadw yn Lawrlwythiadau fel {name}
+msg_could_not_save_attachment	Doedd dim modd cadw'r atodiad: {error}
+msg_attachment_missing	Mae ffeil yr atodiad ar goll
+msg_attachment_too_large_to_save	Mae ffeil yr atodiad yn rhy fawr i'w chadw
+msg_attachment_too_large	Mae ffeil yr atodiad yn rhy fawr.
+msg_attachment_empty	Mae'r atodiad yn wag.
+msg_attachment_offer_expired	Mae'r atodiad wedi dod i ben.
+msg_attachment_offer_not_found	Heb ddod o hyd i'r atodiad.
+msg_attachment_fetch_in_progress	Mae'r atodiad eisoes yn cael ei lwytho i lawr.
+msg_file_not_on_device	Dydy'r ffeil honno ddim ar y ddyfais hon eto.
+msg_no_failed_to_resend	Does dim neges a fethodd i'w hailanfon.
+msg_recording_too_short	Recordiad yn rhy fyr
+msg_recording_discarded	Recordiad wedi'i daflu
+msg_recording_empty	Mae'r recordiad yn wag.
+msg_voice_note_sent	Nodyn llais wedi'i anfon
+msg_microphone_on	Meicroffon ymlaen
+msg_microphone_off	Meicroffon i ffwrdd
+msg_microphone_unavailable	Meicroffon ddim ar gael
+msg_no_microphone	Heb ddod o hyd i feicroffon.
+msg_no_speaker	Heb ddod o hyd i seinydd.
+msg_no_output_device	Does dim dyfais allbwn sain ddiofyn.
+msg_no_camera	Heb ddod o hyd i gamera.
+msg_camera_still_stopping	Mae'r camera'n dal i stopio — rhowch gynnig arall
+msg_camera_flip_android_only	Dim ond ar Android yn ystod galwad fideo y mae troi'r camera ar gael
+msg_no_video_camera_to_flip	Does dim camera fideo gweithredol i'w droi
+msg_no_active_call	Dim galwad weithredol
+msg_no_active_call_lower	Does dim galwad weithredol.
+msg_no_incoming_call	Dim galwad i mewn
+msg_no_call_to_accept	Does dim galwad i'w derbyn.
+msg_no_outgoing_call	Does dim galwad allan.
+msg_call_already_active	Mae galwad eisoes ar y gweill gyda'r cyswllt hwn.
+msg_too_many_calls	Gormod o alwadau gweithredol.
+msg_peer_busy	Mae'r person arall yn brysur.
+msg_no_connect_session	Dim cysylltiad â'r person arall eto.
+msg_no_connect_session_wait	Dim cysylltiad â'r person arall eto — arhoswch nes eich bod wedi cysylltu.
+msg_message_empty	Mae'r neges yn wag.
+msg_message_body_empty	Mae corff y neges yn wag.
+msg_public_key_invalid	Dydy'r allwedd gyhoeddus ddim yn ddilys.
+msg_invalid_peer	Cyswllt annilys.
+msg_invalid_recipient	Derbynnydd annilys.
+msg_peer_is_self	Allwch chi ddim defnyddio eich hunaniaeth eich hun fel cyswllt.
+msg_not_an_invite	Dydy hwn ddim yn wahoddiad Ghal Bol.
+msg_invite_too_long	Mae'r ddolen gwahoddiad yn rhy hir.
+msg_not_unlocked	Dydy'r ap ddim wedi'i ddatgloi.
+msg_identity_not_unlocked	Dydy'r hunaniaeth ddim wedi'i datgloi.
+msg_delivery_stopped	Mae'r danfon wedi stopio.
+msg_p2p_not_running	Dydy'r cysylltiad uniongyrchol ddim yn rhedeg.
+msg_not_available	Ddim ar gael.
+msg_status_cleared	Statws wedi'i glirio
+msg_status_saved	Statws wedi'i gadw: {status}
+msg_display_name_cleared	Enw dangos wedi'i glirio
+msg_display_name_saved	Enw dangos wedi'i gadw — bydd gwahoddiadau newydd yn ei gynnwys
+msg_ttl_extended	TTL wedi'i ymestyn
+msg_no_log_lines	Dim llinellau log eto.
+msg_delivery_mailbox	Blwch post danfon
+msg_delivery_connected	Wedi cysylltu: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Cwota: {used} / {total} ({percent}%)
+msg_delivery_stored	Negeseuon wedi'u storio: {count}
+msg_alternate_path	Yn defnyddio llwybr arall i gyrraedd Ghal Bol.
+msg_no_network	Dim rhwydwaith — mae negeseuon yn aros yn y ciw nes bod y ddyfais ar-lein.
+msg_network_blocked_locally	Mae'n edrych fel bod y rhwydwaith hwn wedi'i rwystro'n lleol (mewngofnodi Wi‑Fi neu DNS). Mae negeseuon yn aros yn y ciw.
+msg_hosts_blocked	Mae'n edrych fel bod gweinyddion Ghal Bol wedi'u rhwystro ar y rhwydwaith hwn. Yn rhoi cynnig ar lwybr arall os yw Tor ar gael.
+msg_delivery_offline	Danfon all-lein — neges yn y ciw; bydd y person arall yn ei chael pan fydd y blwch post ar gael.
+msg_delivery_offline_error	Danfon all-lein — neges yn y ciw. {error}
+msg_queued_until_online	Yn y ciw nes bod ar-lein
+msg_banner_incoming	Galwad i mewn · {name}
+msg_banner_calling	Yn galw {name}…
+msg_banner_connecting	Yn cysylltu · {name}
+msg_banner_voice	Galwad llais · {name} · Wedi'i hamgryptio o ben i ben
+msg_banner_video	Galwad fideo · {name} · Wedi'i hamgryptio o ben i ben
+msg_calling	Yn galw…
+msg_preview_voice	Neges llais {time}
+msg_preview_available	Ar gael
+msg_preview_busy	Prysur
+msg_preview_away	I ffwrdd
+msg_preview_in_call	Mewn galwad
+msg_call_voice	Galwad llais
+msg_call_video	Galwad fideo
+msg_call_missed_voice	Galwad llais a gollwyd
+msg_call_missed_video	Galwad fideo a gollwyd
+msg_call_cancelled	{kind} · wedi'i chanslo
+msg_call_duration	{kind} · {time}

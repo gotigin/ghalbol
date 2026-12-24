@@ -1,0 +1,128 @@
+# he. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	תפריט
+close	סגור
+nav_site	אתר
+nav_messenger	מסר
+nav_linux	Linux
+privacy	פרטיות
+nav_play	Play Store
+login	כניסה
+play	Play
+home	בית
+account	חשבון
+logout	יציאה
+terms	תנאים
+support	תמיכה
+data_deletion	מחיקת נתונים
+cancellation	ביטול
+about	אודות
+back_home	חזרה הביתה
+anonymous	אלמוני
+home_title	Ghal Bol — מסר מוצפן
+hero_title	צ׳אט מוצפן שהוא שלכם.
+hero_lede	טקסט 1:1 ושיחות קול ווידאו — בלי מספר טלפון; מפתחות ותמלילים על המכשיר שלכם.
+cta_see	ראו את המסר
+cta_play	קבלו אותו ב-Play
+hero_alt	Ghal Bol: בזמן אמת, פרטי, הודעות ושיחות ישירות בין מכשירים
+product_eyebrow	מוצר
+product_title	המסר Ghal Bol
+product_lead	המוצר שיוצא תחת המותג Ghal Bol — טקסט מוצפן ישירות בין מכשירים, אישורי מסירה וקריאה, ושיחות קול ווידאו מקומיות בין עמיתים מקוונים. שם היישום הפומבי הוא Ghal Bol (com.ghalbol).
+feat_e2e_title	צ׳אט מקצה לקצה
+feat_e2e_body	ההודעות נחתמות על המכשיר שלכם. תיבת המסירה מחזיקה רק צופן אטום עד שהנמען מאשר.
+feat_call_title	שיחות קול ווידאו
+feat_call_body	השיחות מתחברות ישירות על LAN כשאפשר, ואחרת דרך גשר תיאום קל שלעולם לא מפענח מדיה.
+feat_id_title	זהות שבבעלות המכשיר
+feat_id_body	כל התקנה יוצרת זהות הצפנה מקומית. הזמנה ב-QR או בקישור — בלי מספר טלפון ובלי כניסה חברתית.
+cta_google_play	Google Play
+cta_linux_dl	הורדה ל-Linux
+invite_eyebrow	Ghal Bol · הזמנות
+invite_band_title	סריקה אחת. חיבור כשאתם מקוונים.
+invite_lead	האורח סורק את ה-QR של המארח (או פותח קישור הזמנה). האורח שומר את המפתח הציבורי של המארח ומתקשר. QR משני הצדדים אינו נדרש אף פעם.
+invite_step1	שתפו את הקישור https://ghalbol.com/connect/… או את ה-QR מתוך הזמנה ב-Ghal Bol.
+invite_step2	הצד השני פותח אותו ב-Ghal Bol (או מתקין קודם מ-Play או מ-Linux).
+invite_step3	כששני הצדדים ניתנים להשגה, הצ׳אט והשיחות מתחברים — בשיחות המסלולים של LAN ושל WAN רצים במקביל.
+plat_eyebrow	Ghal Bol · פלטפורמות
+plat_title	היום Android ו-Linux
+plat_lead	חבילות Windows נבנות מאותו מרחב עבודה. ההורדה הפומבית באתר הזה היא חבילת שולחן העבודה ל-Linux; Android יוצא ב-Google Play בשם com.ghalbol.
+plat_android	Android
+plat_android_body	התקינו את Ghal Bol מ-Play. App Links מאומתים פותחים הזמנות ישר ביישום כשאפשר.
+cta_open_play	פתיחת Play Store
+plat_linux	Linux x86_64
+plat_linux_body	חלצו את ארכיון המהדורה, ואז ./install.sh (למשתמש) או ./run.sh כדי לנסות במקום.
+names_eyebrow	שמות
+names_title	סימן מסחר, חברה, מותג
+names_body	Gotigin הוא סימן המסחר (המקום שבו הטכנולוגיה פוגשת את הגילוי). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED היא החברה. Ghal Bol הוא המותג למוצרי תקשורת; האתר הזה הוא ghalbol.com. המסר הוא מה שיוצא היום. שמות החבילות והדומיין נשארים ghalbol — מילה אחת. אין מותג נפרד ב-camel case.
+linux_eyebrow	שולחן עבודה
+linux_title	Ghal Bol ל-Linux
+linux_lead	חבילת ייצור ל-x86_64. חלצו את הארכיון, ואז הריצו ./install.sh (למשתמש, אל ~/.local) או ./run.sh כדי לנסות במקום.
+linux_download	הורדת חבילת Linux
+invite_kicker	הזמנה
+invite_h1	הצטרפות ב-Ghal Bol
+invite_embedded_title	נפתח בתוך יישום אחר (למשל WhatsApp)
+invite_embedded_body	הדפדפן המובנה הזה לא יכול לפתוח את Ghal Bol. געו בתפריט ופתחו את העמוד הזה ב-Chrome, או העתיקו את קישור היישום והדביקו אותו ב-Ghal Bol → הצטרפות.
+invite_hint	געו למטה בפתיחה ב-Ghal Bol. אם לא קורה דבר, העתיקו את קישור היישום והדביקו אותו ב-Ghal Bol (הצטרפות).
+invite_open	פתיחה ב-Ghal Bol
+copy_web	העתקת קישור אינטרנט
+copy_app	העתקת קישור היישום
+invite_install	התקנת היישום
+invite_bad	השתמשו בקישור כמו https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} הועתק
+copy_prompt	העתיקו את {label} הזה
+label_web	קישור אינטרנט
+label_app	קישור היישום
+acct_page_title	חשבון — Ghal Bol
+acct_home_aria	הבית של Ghal Bol
+acct_nav_aria	ראשי
+acct_lede	היכנסו אל Ghal Bol. כל האפשרויות — אימייל, Google, Microsoft, GitHub או טלפון.
+acct_continue_with	המשיכו עם אימייל, ספק כניסה או טלפון.
+email	אימייל
+acct_name_optional	שם (לא חובה)
+acct_password	סיסמה
+acct_continue	המשך
+acct_or_continue	או המשיכו עם
+acct_federated	כניסה מאוחדת
+acct_phone	טלפון
+acct_mobile	מספר נייד
+acct_phone_placeholder	+91…
+acct_send_sms	שליחת קוד SMS
+acct_sms_code	קוד SMS
+acct_confirm_code	אישור הקוד
+acct_signed_in	מחובר
+acct_signed_in_as	מחובר בתור
+acct_status_label	מצב
+acct_resend_verify	שליחה חוזרת של אימייל אימות
+acct_sign_out	יציאה
+err_invalid_email	הזינו כתובת אימייל תקינה.
+err_weak_password	השתמשו בסיסמה של 6 תווים לפחות.
+err_wrong_password	סיסמה שגויה.
+err_invalid_credential	האימייל או הסיסמה שגויים.
+err_popup_closed	חלון הכניסה נסגר.
+err_cancelled	הכניסה בוטלה.
+err_unauthorized_domain	הדומיין הזה אינו מורשה ל-Firebase Auth.
+err_not_allowed	שיטת הכניסה הזו עדיין לא הופעלה.
+err_too_many	יותר מדי ניסיונות. נסו שוב מאוחר יותר.
+err_invalid_phone	השתמשו במספר טלפון מלא עם קידומת מדינה (למשל +91…).
+err_bad_code	קוד ה-SMS שגוי או שפג תוקפו.
+err_generic	משהו השתבש.
+acct_no_email	(אין אימייל)
+acct_email_verified	האימייל אומת
+acct_email_unverified	האימייל עדיין לא אומת — בדקו את תיבת הדואר
+acct_phone_signed_in	מחובר באמצעות טלפון
+acct_you_are_in	אתם מחוברים.
+acct_verify_sent	אימייל האימות נשלח — בדקו את תיבת הדואר
+notfound_title	העמוד לא נמצא — Ghal Bol
+notfound_h1	העמוד לא נמצא
+notfound_body	אין כלום בכתובת הזאת. קישור הזמנה נראה כך: ghalbol.com/connect/… — בדקו שהועתק במלואו.
+acct_auth_timeout	לא ניתן להתחבר לשירותי הכניסה. בדקו את החיבור לאינטרנט ורעננו את הדף.
+acct_sms_expired	פג תוקף ההפעלה של ה-SMS — בקשו קוד חדש.
+lang_search_placeholder	חפשו בין {n} שפות…
+lang_search_label	חיפוש שפות
+lang_no_match	אין התאמה
+boot_loading	טוען…
+boot_loading_pct	טוען {n}%
+boot_starting	מתחיל…
+boot_slow	בחיבור איטי זה עשוי לקחת קצת יותר זמן.
+boot_failed	לא ניתן לטעון את הדף הזה. בדקו את החיבור לאינטרנט.
+boot_failed_start	לא ניתן להפעיל את הדף הזה. נסו רענון מלא של הדף.
+boot_no_webgl	הדף הזה דורש WebGL, שמושבת בדפדפן הזה.
+boot_reload	טעינה מחדש

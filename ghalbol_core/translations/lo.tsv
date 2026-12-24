@@ -1,0 +1,385 @@
+# Lao — ລາວ (lo). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	ປົດ​ລັອກ
+new_chat	ແຊັດ​ໃໝ່
+my_invitation	ຄຳເຊີນ​ຂອງ​ຂ້ອຍ
+join	ເຂົ້າຮ່ວມ
+contacts	ລາຍຊື່​ຕິດຕໍ່
+blocked_short	ທີ່​ບລັອກ
+delivery_short	ການ​ສົ່ງ
+app_log	ບັນທຶກ​ແອັບ
+private_key	ກະແຈ​ສ່ວນຕົວ
+backup_short	ສຳຮອງ
+password_short	ລະຫັດຜ່ານ
+about_short	ກ່ຽວກັບ
+language	ພາສາ
+lock	ລັອກ
+log_out	ອອກ​ຈາກ​ລະບົບ
+older_messages	ຂໍ້ຄວາມ​ເກົ່າ​ກວ່າ
+voice_call	ໂທ​ດ້ວຍ​ສຽງ
+video_call	ໂທ​ວິດີໂອ
+accept	ຮັບ​ສາຍ
+mute	ປິດ​ໄມ
+end_call	ວາງ​ສາຍ
+block	ບລັອກ
+voice_note	ຂໍ້ຄວາມ​ສຽງ
+choose_file_short	ເລືອກ​ໄຟລ໌
+send	ສົ່ງ
+scan_qr	ສະແກນ QR
+qr_picture	ຮູບ QR
+chats	ແຊັດ
+invite	ເຊີນ
+settings	ການ​ຕັ້ງຄ່າ
+
+# ——— Sheets ———
+remove	ລຶບ
+share	ແບ່ງປັນ​ຄຳເຊີນ
+paste	ວາງ​ລິ້ງ​ຄຳເຊີນ
+paste_body	ວາງ​ລິ້ງ ghalbol:// ຫຼື https://ghalbol.com/connect/
+add	ເພີ່ມ​ລາຍຊື່​ດ້ວຍ​ກະແຈ​ສາທາລະນະ
+add_body	ຜູ້​ໄດ້ຮັບ​ເຊີນ​ຈະ​ເກັບ​ກະແຈ​ສາທາລະນະ​ຂອງ​ຜູ້​ເຊີນ ຜູ້​ເຊີນ​ບໍ່​ຕ້ອງ​ມີ​ກະແຈ​ຂອງ​ທ່ານ​ກ່ອນ
+none	ຍັງ​ບໍ່​ມີ​ລາຍຊື່​ຕິດຕໍ່
+blocked	ລາຍຊື່​ທີ່​ບລັອກ
+blocked_empty	ບໍ່​ມີ​ລາຍຊື່​ທີ່​ບລັອກ ວາງ​ກະແຈ​ສາທາລະນະ​ຂ້າງ​ລຸ່ມ​ເພື່ອ​ບລັອກ​ຄົນ​ທີ່​ຢູ່​ໃນ​ລາຍຊື່​ແລ້ວ
+blocked_help	ວາງ​ກະແຈ​ສາທາລະນະ​ຂ້າງ​ລຸ່ມ ແລ້ວ​ແຕະ​ສະຫຼັບ​ການ​ບລັອກ​ເພື່ອ​ເຊົາ​ບລັອກ
+tap_to_resend	ແຕະ​ເພື່ອ​ສົ່ງ​ອີກ​ຄັ້ງ
+decline	ປະຕິເສດ
+flip_camera	ສະຫຼັບ​ກ້ອງ
+camera_on	ເປີດ​ກ້ອງ
+camera_off	ປິດ​ກ້ອງ
+delivery	ບ່ອນ​ເກັບ​ການ​ສົ່ງ
+log	ບັນທຶກ​ແອັບ
+key	ກະແຈ​ສ່ວນຕົວ
+key_body	ໃສ່​ລະຫັດຜ່ານ​ແອັບ​ຂ້າງ​ລຸ່ມ ແລ້ວ​ຈຶ່ງ​ສະແດງ​ກະແຈ ເຮັດ​ສິ່ງ​ນີ້​ສະເພາະ​ໃນ​ບ່ອນ​ສ່ວນຕົວ​ເທົ່ານັ້ນ
+backup	ສົ່ງ​ອອກ​ຂໍ້ມູນ​ສຳຮອງ
+backup_body	ບັນທຶກ​ບ່ອນ​ເກັບ​ກະແຈ​ທີ່​ເຂົ້າລະຫັດ ທ່ານ​ຍັງ​ຕ້ອງ​ໃຊ້​ລະຫັດຜ່ານ​ແອັບ​ເພື່ອ​ປົດ​ລັອກ​ໃນ​ອຸປະກອນ​ອື່ນ
+password	ປ່ຽນ​ລະຫັດຜ່ານ
+password_body	ພິມ​ລະຫັດຜ່ານ​ແອັບ​ປັດຈຸບັນ ແລ້ວ​ພິມ​ລະຫັດຜ່ານ​ໃໝ່​ສອງ​ເທື່ອ ຂໍ້ມູນ​ສຳຮອງ​ເກົ່າ​ຍັງ​ໃຊ້​ລະຫັດຜ່ານ​ເກົ່າ ສະນັ້ນ​ໃຫ້​ສົ່ງ​ອອກ​ຂໍ້ມູນ​ສຳຮອງ​ໃໝ່​ຫຼັງ​ຈາກ​ນີ້
+about	ກ່ຽວກັບ Ghal Bol
+about_body	ແອັບ​ສົ່ງ​ຂໍ້ຄວາມ​ທີ່​ເຂົ້າລະຫັດ​ຕົ້ນທາງ​ເຖິງ​ປາຍທາງ ແຕ່ລະ​ອຸປະກອນ​ເກັບ​ປະຫວັດ​ແຊັດ​ຂອງ​ຕົນ​ເອງ
+no_status	ຍັງ​ບໍ່​ໄດ້​ຕັ້ງ​ສະຖານະ
+save_backup	ບັນທຶກ​ຂໍ້ມູນ​ສຳຮອງ
+save_backup_body	ບັນທຶກ​ຂໍ້ມູນ​ສຳຮອງ​ທີ່​ເຂົ້າລະຫັດ​ກ່ອນ​ເລີ່ມ​ແຊັດ ຕົວຕົນ​ນີ້​ກູ້​ຄືນ​ບໍ່​ໄດ້​ຖ້າ​ບໍ່​ມີ​ຂໍ້ມູນ​ສຳຮອງ​ແລະ​ລະຫັດຜ່ານ​ແອັບ
+back	ກັບຄືນ
+join_go	ເຂົ້າຮ່ວມ
+add_go	ເພີ່ມ​ລາຍຊື່
+add_short	ເພີ່ມ
+toggle	ສະຫຼັບ​ການ​ບລັອກ
+refresh	ໂຫຼດ​ຄືນ
+show_key	ສະແດງ​ກະແຈ
+save	ບັນທຶກ​ຂໍ້ມູນ​ສຳຮອງ
+change	ປ່ຽນ​ລະຫັດຜ່ານ
+save_status	ບັນທຶກ​ສະຖານະ
+speaker	ລຳໂພງ
+speaker_off	ປິດ​ລຳໂພງ
+must_save	ບັນທຶກ​ຂໍ້ມູນ​ສຳຮອງ​ກ່ອນ​ດຳເນີນ​ການ​ຕໍ່
+enter_password	ໃສ່​ລະຫັດຜ່ານ​ແອັບ​ຂອງ​ຂໍ້ມູນ​ສຳຮອງ​ນີ້​ກ່ອນ
+choose_file	ເລືອກ​ໄຟລ໌​ສຳຮອງ​ບ່ອນ​ເກັບ​ກະແຈ
+press_back_again_exit	ກົດ​ກັບຄືນ​ອີກ​ຄັ້ງ​ເພື່ອ​ອອກ
+added	ເພີ່ມ​ລາຍຊື່​ແລ້ວ
+saved_prefix	ບັນທຶກ​ແລ້ວ
+
+# ——— Identity screen ———
+create_identity	ສ້າງ​ຕົວຕົນ
+import_identity	ນຳເຂົ້າ​ຕົວຕົນ
+hint_unlock	ໃສ່​ລະຫັດຜ່ານ​ເພື່ອ​ປົດ​ລັອກ​ອຸປະກອນ​ນີ້
+hint_unlock_long	ໃສ່​ລະຫັດຜ່ານ​ເພື່ອ​ປົດ​ລັອກ​ອຸປະກອນ​ນີ້ ລະຫັດຜ່ານ​ແອັບ​ຈະ​ເຂົ້າລະຫັດ​ຕົວຕົນ​ຂອງ​ທ່ານ​ໃນ​ອຸປະກອນ​ນີ້ ແລະ​ຈະ​ບໍ່​ຖືກ​ສົ່ງ​ໄປ​ຫາ​ເຊີບເວີ
+hint_create	ເລືອກ​ລະຫັດຜ່ານ​ແລະ​ອັລກໍຣິທຶມ ລະຫັດຜ່ານ​ແອັບ​ຈະ​ເຂົ້າລະຫັດ​ຕົວຕົນ​ຂອງ​ທ່ານ​ໃນ​ອຸປະກອນ​ນີ້ ແລະ​ຈະ​ບໍ່​ຖືກ​ສົ່ງ​ໄປ​ຫາ​ເຊີບເວີ
+hint_import_key	ວາງ​ກະແຈ​ສ່ວນຕົວ ແລ້ວ​ເລືອກ​ອັລກໍຣິທຶມ (secp256k1, ed25519 ຫຼື ecdsa-p256)
+import_existing_key	ນຳເຂົ້າ​ກະແຈ​ທີ່​ມີ​ຢູ່​ແລ້ວ
+create_new_identity	ສ້າງ​ຕົວຕົນ​ໃໝ່
+password_hint	ລະຫັດຜ່ານ
+private_key_hex	ກະແຈ​ສ່ວນຕົວ (ເລກ​ຖານ​ສິບຫົກ)
+show	ສະແດງ
+hide	ເຊື່ອງ
+unlock_with_biometrics	ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ
+delete_identity	ລຶບ​ຕົວຕົນ​ໃນ​ອຸປະກອນ​ນີ້
+import_keystore_backup	ນຳເຂົ້າ​ຂໍ້ມູນ​ສຳຮອງ​ບ່ອນ​ເກັບ​ກະແຈ
+import_backup_body	ວາງ JSON ບ່ອນ​ເກັບ​ກະແຈ​ທັງໝົດ (ໄຟລ໌​ທີ່​ບັນທຶກ​ໄວ້​ຊື່ ghalbol-keystore.json) ໃຊ້​ລະຫັດຜ່ານ​ແອັບ​ດຽວ​ກັບ​ທີ່​ໃສ່​ໃນ​ໜ້າ​ປົດ​ລັອກ
+import	ນຳເຂົ້າ
+choose_keystore_backup	ເລືອກ​ຂໍ້ມູນ​ສຳຮອງ​ບ່ອນ​ເກັບ​ກະແຈ
+still_unlocking	ຍັງ​ກຳລັງ​ປົດ​ລັອກ…
+unlocking	ກຳລັງ​ປົດ​ລັອກ…
+waiting_for_biometrics	ກຳລັງ​ລໍ​ຊີວະມິຕິ…
+locked_hint	ໃສ່​ລະຫັດຜ່ານ​ເພື່ອ​ສະແດງ​ແຊັດ ເຄືອຂ່າຍ​ຍັງ​ເຊື່ອມຕໍ່​ຢູ່
+save_backup_first_body	ຕົວຕົນ​ນີ້​ມີ​ຢູ່​ໃນ​ອຸປະກອນ​ນີ້​ເທົ່ານັ້ນ​ຈົນ​ກວ່າ​ທ່ານ​ຈະ​ສົ່ງ​ອອກ​ຂໍ້ມູນ​ສຳຮອງ​ທີ່​ເຂົ້າລະຫັດ ບັນທຶກ​ໄວ້ ແລ້ວ​ເກັບ​ໄຟລ໌​ໄວ້​ຄູ່​ກັບ​ລະຫັດຜ່ານ​ແອັບ
+
+# ——— Hub, chats and contacts ———
+search_contacts	ຄົ້ນຫາ​ລາຍຊື່…
+no_chats_yet	ຍັງ​ບໍ່​ມີ​ແຊັດ
+no_chats_body	ສະແກນ QR ຫຼື​ວາງ​ຄຳເຊີນ​ເພື່ອ​ເລີ່ມ​ແຊັດ 1:1
+no_matches	ບໍ່​ພົບ​ຜົນ​ການ​ຄົ້ນຫາ
+try_different_search	ລອງ​ຄົ້ນຫາ​ຄຳ​ອື່ນ
+select_a_chat	ເລືອກ​ແຊັດ
+tap_to_open_chat	ແຕະ​ເພື່ອ​ເປີດ​ແຊັດ
+you_key	ທ່ານ  {key}
+you	ທ່ານ
+contact	ລາຍຊື່​ຕິດຕໍ່
+unknown	ບໍ່​ຮູ້​ຈັກ
+message	ຂໍ້ຄວາມ
+no_messages_yet	ຍັງ​ບໍ່​ມີ​ຂໍ້ຄວາມ
+scan	ສະແກນ
+trust_unknown_text	ທ່ານ​ຍັງ​ບໍ່​ໄດ້​ເພີ່ມ​ຄົນ​ນີ້
+download	ດາວໂຫຼດ
+open	ເປີດ
+save_short	ບັນທຶກ
+file	ໄຟລ໌
+downloaded	ດາວໂຫຼດ​ແລ້ວ
+downloading	ກຳລັງ​ດາວໂຫຼດ…
+tap_download	ແຕະ​ດາວໂຫຼດ
+playing	ກຳລັງ​ຫຼິ້ນ
+voice_note_secs	ຂໍ້ຄວາມ​ສຽງ  {secs} ວິນາທີ
+voice_note_progress	ຂໍ້ຄວາມ​ສຽງ  {elapsed} / {total}
+release_to_send	{time} · ປ່ອຍ​ເພື່ອ​ສົ່ງ
+unmute	ເປີດ​ໄມ
+send_a_file	ສົ່ງ​ໄຟລ໌
+joining	ກຳລັງ​ເຂົ້າຮ່ວມ…
+contacts_pane_body	ຄົນ​ທີ່​ທ່ານ​ແຊັດ​ນຳ ເພີ່ມ​ດ້ວຍ​ກະແຈ​ສາທາລະນະ ປ່ຽນ​ຊື່ ຫຼື​ລຶບ ການ​ບລັອກ​ມີ​ຜົນ​ສະເພາະ​ໃນ​ອຸປະກອນ​ນີ້
+nav_contacts	ລາຍຊື່​ຕິດຕໍ່ — ເພີ່ມ ປ່ຽນ​ຊື່ ຫຼື​ລຶບ​ດ້ວຍ​ກະແຈ​ສາທາລະນະ
+nav_blocked	ລາຍຊື່​ທີ່​ບລັອກ — ຄົນ​ທີ່​ທ່ານ​ບລັອກ​ໃນ​ອຸປະກອນ​ນີ້
+contacts_help_no_chat	ເປີດ​ແຊັດ​ກ່ອນ​ເພື່ອ​ປ່ຽນ​ຊື່​ຫຼື​ລຶບ​ລາຍຊື່​ນັ້ນ ພິມ​ຊື່​ໃໝ່​ໃນ​ຊື່​ທີ່​ສະແດງ ແລ້ວ​ກົດ​ບັນທຶກ​ເພື່ອ​ປ່ຽນ​ຊື່ ປະ​ຊື່​ຫວ່າງ​ແລ້ວ​ກົດ​ບັນທຶກ​ເພື່ອ​ລຶບ
+contacts_help_open_chat	ແຊັດ​ທີ່​ເປີດ: {key}\nພິມ​ຊື່​ໃໝ່​ໃນ​ຊື່​ທີ່​ສະແດງ → ບັນທຶກ​ເພື່ອ​ປ່ຽນ​ຊື່\nລ້າງ​ຊື່​ແລ້ວ​ບັນທຶກ​ເພື່ອ​ລຶບ
+
+# ——— Invite ———
+invite_pane_body	ແບ່ງປັນ​ຄຳເຊີນ​ເພື່ອ​ໃຫ້​ຜູ້​ໄດ້ຮັບ​ເຊີນ​ເກັບ​ກະແຈ​ສາທາລະນະ​ຂອງ​ທ່ານ​ແລະ​ໂທ​ຫາ​ທ່ານ​ໄດ້ ທ່ານ​ບໍ່​ຕ້ອງ​ມີ​ກະແຈ​ຂອງ​ເຂົາ​ກ່ອນ
+show_qr_invitation	ສະແດງ QR ຄຳເຊີນ
+copy_invitation_link	ສຳເນົາ​ລິ້ງ​ຄຳເຊີນ
+copy_public_key	ສຳເນົາ​ກະແຈ​ສາທາລະນະ
+join_someone	ເຂົ້າຮ່ວມ​ກັບ​ຜູ້​ອື່ນ
+nav_paste_invite	ວາງ​ລິ້ງ​ຄຳເຊີນ​ຫຼື URI ghalbol://
+nav_scan_invite	ສະແກນ QR ຄຳເຊີນ​ດ້ວຍ​ກ້ອງ
+nav_qr_picture	ເຂົ້າຮ່ວມ​ຈາກ​ຮູບ QR — PNG ຫຼື JPEG
+your_qr_invitation	QR ຄຳເຊີນ​ຂອງ​ທ່ານ
+invite_qr_body	QR ນີ້​ເກັບ​ຄຳເຊີນ https://ghalbol.com ຂອງ​ທ່ານ (ກະແຈ​ສາທາລະນະ​ແລະ​ຊື່​ທີ່​ສະແດງ) ອີກ​ຝ່າຍ​ແຕະ​ເຂົ້າຮ່ວມ​ແລ້ວ​ສະແກນ​ລະຫັດ​ນີ້ ຫຼື​ວາງ​ລິ້ງ
+copy_link	ສຳເນົາ​ລິ້ງ
+invitation_link	ລິ້ງ​ຄຳເຊີນ
+scan_body	ຫັນ​ກ້ອງ​ໄປ​ທີ່ QR ຄຳເຊີນ Ghal Bol (https://ghalbol.com/connect/… ຫຼື ghalbol://) ພາບ​ສົດ​ຢູ່​ຂ້າງ​ລຸ່ມ ການ​ສະແກນ​ຈະ​ດຳເນີນ​ຕໍ່​ຈົນ​ກວ່າ​ຈະ​ອ່ານ​ຄຳເຊີນ​ໄດ້​ຫຼື​ທ່ານ​ກົດ​ກັບຄືນ
+scan_again	ສະແກນ​ອີກ​ຄັ້ງ
+choose_qr_picture	ເລືອກ​ຮູບ QR
+pictures	ຮູບພາບ
+
+# ——— Settings ———
+your_identity	ຕົວຕົນ​ຂອງ​ທ່ານ
+identity_blurb	QR ແລະ​ລິ້ງ​ຄຳເຊີນ​ເກັບ​ກະແຈ​ສາທາລະນະ​ຂອງ​ຕົວຕົນ​ທ່ານ — ບໍ່​ແມ່ນ​ທີ່ຢູ່ IP ເມື່ອ​ມີ​ຄົນ​ເພີ່ມ​ທ່ານ​ແລ້ວ ແອັບ​ຈະ​ຊອກ​ຫາ​ທ່ານ​ຜ່ານ​ເຊີບເວີ​ປະສານງານ Wi‑Fi ດຽວ​ກັນ ຫຼື​ເມື່ອ​ທ່ານ​ເຊື່ອມຕໍ່​ຫາ​ເຂົາ
+identity_detail	ເນມສະເປສ: {namespace}\nຕົວຕົນ (ແບ່ງປັນ​ອັນ​ນີ້):\n{key}
+display_name_title	ຊື່​ທີ່​ສະແດງ​ໃນ​ຄຳເຊີນ
+display_name_help	ຊື່​ທີ່​ຜູ້​ໄດ້ຮັບ​ເຊີນ​ເຫັນ​ເມື່ອ​ສະແກນ QR ຂອງ​ທ່ານ (ບໍ່​ບັງຄັບ) ບັນທຶກ​ໄວ້​ໃນ​ອຸປະກອນ​ນີ້
+your_name_optional	ຊື່​ຂອງ​ທ່ານ (ບໍ່​ບັງຄັບ)
+save_display_name	ບັນທຶກ​ຊື່​ທີ່​ສະແດງ
+backup_title	ຂໍ້ມູນ​ສຳຮອງ​ແລະ​ກະແຈ​ສ່ວນຕົວ
+nav_show_key	ສະແດງ​ກະແຈ​ສ່ວນຕົວ
+nav_export_backup	ສົ່ງ​ອອກ​ຂໍ້ມູນ​ສຳຮອງ
+nav_change_password	ປ່ຽນ​ລະຫັດຜ່ານ
+enable_biometric_unlock	ເປີດ​ໃຊ້​ການ​ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ
+disable_biometric_unlock	ປິດ​ການ​ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ
+secret_help	ຕ້ອງ​ໃຊ້​ລະຫັດຜ່ານ​ແອັບ​ເພື່ອ​ເບິ່ງ​ກະແຈ​ລັບ ເກັບ​ຂໍ້ມູນ​ສຳຮອງ​ໄວ້​ຄູ່​ກັບ​ລະຫັດຜ່ານ
+nav_language	ພາສາ — ພາສາ​ທີ່​ສະແດງ​ໃນ​ແອັບ​ນີ້
+nav_delivery	ບ່ອນ​ເກັບ​ການ​ສົ່ງ
+nav_log	ບັນທຶກ​ແອັບ — ຂໍ້ມູນ​ວິເຄາະ​ບັນຫາ​ຂອງ​ການ​ໃຊ້​ງານ
+nav_about	ສະຖານະ​ແລະ​ກ່ຽວກັບ
+language_body	ເລືອກ​ພາສາ​ຂອງ​ແອັບ​ນີ້ ຊື່​ພາສາ​ໃນ​ຕົວ​ອັກສອນ​ຂອງ​ຕົນ​ຕ້ອງ​ໃຊ້​ຟອນ​ທີ່​ມາ​ກັບ​ແອັບ
+current_password	ລະຫັດຜ່ານ​ປັດຈຸບັນ
+new_password	ລະຫັດຜ່ານ​ໃໝ່
+confirm_new_password	ຢືນຢັນ​ລະຫັດຜ່ານ​ໃໝ່
+paste_keystore_backup	ວາງ​ຂໍ້ມູນ​ສຳຮອງ JSON ບ່ອນ​ເກັບ​ກະແຈ
+public_key	ກະແຈ​ສາທາລະນະ
+display_name	ຊື່​ທີ່​ສະແດງ
+custom_status	ສະຖານະ​ທີ່​ກຳນົດ​ເອງ
+status_available	ຫວ່າງ
+status_busy	ບໍ່​ຫວ່າງ
+status_away	ບໍ່​ຢູ່
+status_in_call	ກຳລັງ​ໂທ
+clear	ລ້າງ
+biometric_unlock	ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ
+biometric_body	ໃສ່​ລະຫັດຜ່ານ​ແອັບ ແລ້ວ​ຢືນຢັນ​ດ້ວຍ​ລາຍນິ້ວມື​ຫຼື​ໃບໜ້າ ລະຫັດຜ່ານ​ຂອງ​ທ່ານ​ຖືກ​ເຂົ້າລະຫັດ​ໄວ້​ໃນ Android Keystore ທ່ານ​ຍັງ​ປົດ​ລັອກ​ດ້ວຍ​ລະຫັດຜ່ານ​ໄດ້​ທຸກ​ເວລາ
+enable	ເປີດ​ໃຊ້
+loading_delivery_mailbox	ກຳລັງ​ໂຫຼດ​ກ່ອງ​ຂໍ້ຄວາມ​ການ​ສົ່ງ…
+extending_ttl	ກຳລັງ​ຂະຫຍາຍ TTL…
+changing_password	ກຳລັງ​ປ່ຽນ​ລະຫັດຜ່ານ…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	ຂໍ້ຄວາມ​ໃໝ່
+notify_voice_message	ຂໍ້ຄວາມ​ສຽງ
+notify_file	ໄຟລ໌
+notify_open_app	ເປີດ Ghal Bol
+notify_incoming_call	ສາຍ​ເຂົ້າ
+notify_calling	{name} ກຳລັງ​ໂທ​ມາ
+notify_calling_tap_desktop	{name} ກຳລັງ​ໂທ​ມາ — ແຕະ​ເພື່ອ​ຮັບ​ສາຍ​ໃນ Ghal Bol
+notify_unlock_to_receive	ໃສ່​ລະຫັດຜ່ານ​ເພື່ອ​ຮັບ​ຂໍ້ຄວາມ
+notify_boot_title	Ghal Bol ປິດ​ຢູ່ — ທ່ານ​ຈະ​ບໍ່​ໄດ້​ຮັບ​ຂໍ້ຄວາມ​ຫຼື​ສາຍ
+notify_boot_body	ໂທລະສັບ​ເປີດ​ຄືນ​ໃໝ່ Ghal Bol ຈຶ່ງ​ຢຸດ ແຕະ​ບ່ອນ​ນີ້​ເພື່ອ​ເປີດ​ແລະ​ປົດ​ລັອກ ລະຫວ່າງ​ນີ້​ຂໍ້ຄວາມ​ແລະ​ສາຍ​ໃໝ່​ຈະ​ບໍ່​ເຖິງ​ທ່ານ
+notify_update_title	Ghal Bol ອັບເດດ​ແລ້ວ — ເປີດ​ແອັບ​ເພື່ອ​ຮັບ​ຂໍ້ຄວາມ​ຕໍ່
+notify_update_body	ການ​ອັບເດດ​ໄດ້​ປິດ Ghal Bol ແຕະ​ບ່ອນ​ນີ້​ເພື່ອ​ເປີດ​ແລະ​ປົດ​ລັອກ ລະຫວ່າງ​ນີ້​ຂໍ້ຄວາມ​ແລະ​ສາຍ​ໃໝ່​ຈະ​ບໍ່​ເຖິງ​ທ່ານ
+biometric_prompt_title	ປົດ​ລັອກ Ghal Bol
+biometric_prompt_subtitle	ຢືນຢັນ​ດ້ວຍ​ຊີວະມິຕິ
+biometric_use_password	ໃຊ້​ລະຫັດຜ່ານ
+
+# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
+fmt_error_detail	{reason} ({detail})
+err_camera	ບໍ່​ສາມາດ​ໃຊ້​ກ້ອງ​ໄດ້
+err_video	ບໍ່​ສາມາດ​ສົ່ງ​ຫຼື​ສະແດງ​ວິດີໂອ​ໄດ້
+err_sound	ບໍ່​ສາມາດ​ບັນທຶກ​ຫຼື​ຫຼິ້ນ​ສຽງ​ໄດ້
+err_voice_note	ບໍ່​ສາມາດ​ບັນທຶກ ສົ່ງ ຫຼື​ຫຼິ້ນ​ຂໍ້ຄວາມ​ສຽງ​ໄດ້
+err_call	ການ​ໂທ​ບໍ່​ສາມາດ​ເຊື່ອມຕໍ່​ຫຼື​ດຳເນີນ​ຕໍ່​ໄດ້
+err_file	ບໍ່​ສາມາດ​ສົ່ງ ຮັບ ຫຼື​ບັນທຶກ​ໄຟລ໌​ໄດ້
+err_picture	ບໍ່​ສາມາດ​ອ່ານ​ຮູບພາບ​ໄດ້
+err_invite	ບໍ່​ສາມາດ​ອ່ານ​ຄຳເຊີນ​ນີ້​ໄດ້
+err_identity	ບໍ່​ສາມາດ​ເປີດ​ຫຼື​ບັນທຶກ​ຕົວຕົນ​ຂອງ​ທ່ານ​ໄດ້
+err_security	ການ​ກວດສອບ​ຄວາມ​ປອດໄພ​ບໍ່​ຜ່ານ
+err_network	ບໍ່​ສາມາດ​ເຊື່ອມຕໍ່​ເຄືອຂ່າຍ Ghal Bol ໄດ້
+err_message	ບໍ່​ສາມາດ​ປະມວນຜົນ​ຂໍ້ຄວາມ​ໄດ້
+err_storage	ບໍ່​ສາມາດ​ອ່ານ​ຫຼື​ຂຽນ​ຂໍ້ມູນ​ໃນ​ອຸປະກອນ​ນີ້​ໄດ້
+err_other	ມີ​ບາງ​ຢ່າງ​ຜິດພາດ
+
+# ——— Messages: each text is the exact English the app or engine writes; {name} is a value ———
+msg_algorithm_line	ອັລກໍຣິທຶມ: {name}
+msg_app_password_required	ຕ້ອງ​ໃສ່​ລະຫັດຜ່ານ​ແອັບ
+msg_app_password_too_long	ລະຫັດຜ່ານ​ແອັບ​ຍາວ​ເກີນ​ໄປ
+msg_app_namespace_required	ຕ້ອງ​ມີ​ເນມສະເປສ​ຂອງ​ແອັບ
+msg_invalid_app_namespace	ເນມສະເປສ​ຂອງ​ແອັບ​ບໍ່​ຖືກຕ້ອງ
+msg_too_many_unlock_attempts	ລອງ​ປົດ​ລັອກ​ຫຼາຍ​ເທື່ອ​ເກີນ​ໄປ ກະລຸນາ​ລອງ​ໃໝ່​ໃນ​ອີກ​ບໍ່​ດົນ
+msg_wrong_password	ລະຫັດຜ່ານ​ບໍ່​ຖືກຕ້ອງ ຫຼື​ຂໍ້ມູນ​ທີ່​ບັນທຶກ​ໄວ້​ເສຍຫາຍ
+msg_biometric_not_available	ບໍ່​ສາມາດ​ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ​ໄດ້
+msg_biometric_enabled	ເປີດ​ໃຊ້​ການ​ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ​ແລ້ວ ທ່ານ​ປົດ​ລັອກ​ໄດ້​ຈາກ​ໜ້າ​ຕົວຕົນ
+msg_identity_deleted	ລຶບ​ຕົວຕົນ​ອອກ​ຈາກ​ອຸປະກອນ​ນີ້​ແລ້ວ
+msg_backup_imported	ນຳເຂົ້າ​ຂໍ້ມູນ​ສຳຮອງ​ແລ້ວ
+msg_backup_saved_path	ບັນທຶກ {path} ແລ້ວ ເກັບ​ໄຟລ໌​ນີ້​ແລະ​ລະຫັດຜ່ານ​ແອັບ​ໄວ້ ຂໍ້ມູນ​ສຳຮອງ​ເກົ່າ​ຍັງ​ໃຊ້​ລະຫັດຜ່ານ​ຕອນ​ທີ່​ສົ່ງ​ອອກ
+msg_backup_saved_downloads	ບັນທຶກ​ລົງ​ດາວໂຫຼດ​ເປັນ ghalbol-keystore.json ແລ້ວ (ມີ​ສຳເນົາ​ໃນ​ໄຟລ໌​ຂອງ​ແອັບ​ນຳ) ເກັບ​ໄຟລ໌​ນີ້​ແລະ​ລະຫັດຜ່ານ​ແອັບ​ໄວ້ ຂໍ້ມູນ​ສຳຮອງ​ເກົ່າ​ຍັງ​ໃຊ້​ລະຫັດຜ່ານ​ຕອນ​ທີ່​ສົ່ງ​ອອກ
+msg_backup_file_too_large	ໄຟລ໌​ສຳຮອງ​ໃຫຍ່​ກວ່າ {mb} MB
+msg_backup_paste_too_large	ຂໍ້ມູນ​ສຳຮອງ​ທີ່​ວາງ​ໃຫຍ່​ກວ່າ {mb} MB
+msg_paste_keystore_backup	ວາງ​ຂໍ້ມູນ​ສຳຮອງ JSON ບ່ອນ​ເກັບ​ກະແຈ
+msg_not_a_backup_json	ນີ້​ບໍ່​ແມ່ນ​ຂໍ້ມູນ​ສຳຮອງ JSON ບ່ອນ​ເກັບ​ກະແຈ​ຂອງ Ghal Bol
+msg_not_a_backup_file	ໄຟລ໌​ນັ້ນ​ບໍ່​ແມ່ນ​ຂໍ້ມູນ​ສຳຮອງ JSON ບ່ອນ​ເກັບ​ກະແຈ
+msg_reveal_key_warning	ໃຜ​ກໍ​ຕາມ​ທີ່​ມີ​ກະແຈ​ນີ້​ແລະ​ລະຫັດຜ່ານ​ຂອງ​ທ່ານ​ຈະ​ຄວບຄຸມ​ຕົວຕົນ​ນີ້​ໄດ້
+msg_password_changed	ປ່ຽນ​ລະຫັດຜ່ານ​ແລ້ວ ສົ່ງ​ອອກ​ຂໍ້ມູນ​ສຳຮອງ​ໃໝ່ ຂໍ້ມູນ​ສຳຮອງ​ເກົ່າ​ຍັງ​ໃຊ້​ລະຫັດຜ່ານ​ເກົ່າ
+msg_enter_current_and_new	ໃສ່​ລະຫັດຜ່ານ​ປັດຈຸບັນ​ແລະ​ລະຫັດຜ່ານ​ໃໝ່
+msg_passwords_do_not_match	ລະຫັດຜ່ານ​ໃໝ່​ແລະ​ການ​ຢືນຢັນ​ບໍ່​ກົງ​ກັນ
+msg_choose_different_password	ເລືອກ​ລະຫັດຜ່ານ​ອື່ນ
+msg_still_changing_password	ຍັງ​ກຳລັງ​ປ່ຽນ​ລະຫັດຜ່ານ…
+msg_unlock_to_send	ປົດ​ລັອກ​ເພື່ອ​ສົ່ງ​ຂໍ້ຄວາມ
+msg_unlock_app_to_send	ປົດ​ລັອກ​ແອັບ​ເພື່ອ​ສົ່ງ​ຂໍ້ຄວາມ
+msg_select_chat_first	ເລືອກ​ແຊັດ​ກ່ອນ
+msg_message_too_long	ຂໍ້ຄວາມ​ຍາວ​ເກີນ​ໄປ (ສູງສຸດ {kb} KB)
+msg_could_not_load_chat	ບໍ່​ສາມາດ​ໂຫຼດ​ແຊັດ​ໄດ້: {error}
+msg_network_error	ເຄືອຂ່າຍ: {error}
+msg_paste_invitation	ວາງ​ລິ້ງ​ຄຳເຊີນ
+msg_join_in_progress	ກຳລັງ​ເຂົ້າຮ່ວມ​ຢູ່​ແລ້ວ
+msg_could_not_start_join	ບໍ່​ສາມາດ​ເລີ່ມ​ເຂົ້າຮ່ວມ​ໄດ້
+msg_joined	ເຂົ້າຮ່ວມ {key} ແລ້ວ
+msg_contact_added	ເພີ່ມ​ລາຍຊື່​ແລ້ວ
+msg_added	ເພີ່ມ​ແລ້ວ
+msg_removed	ລຶບ​ແລ້ວ
+msg_renamed	ປ່ຽນ​ຊື່​ແລ້ວ
+msg_blocked	ບລັອກ​ແລ້ວ
+msg_unblocked	ເຊົາ​ບລັອກ​ແລ້ວ
+msg_open_chat_first	ເປີດ​ແຊັດ​ກ່ອນ ແລ້ວ​ຈຶ່ງ​ປ່ຽນ​ຊື່​ຫຼື​ລຶບ​ລາຍຊື່​ນັ້ນ
+msg_invitation_link_empty	ລິ້ງ​ຄຳເຊີນ​ຫວ່າງ​ເປົ່າ
+msg_invitation_copied	ສຳເນົາ​ຄຳເຊີນ​ແລ້ວ
+msg_invitation_copied_join	ສຳເນົາ​ຄຳເຊີນ​ແລ້ວ ວາງ​ໃນ​ເມນູ​ເຂົ້າຮ່ວມ​ໃນ​ອຸປະກອນ​ອີກ​ເຄື່ອງ
+msg_public_key_copied	ສຳເນົາ​ກະແຈ​ສາທາລະນະ​ແລ້ວ
+msg_point_camera	ຫັນ​ກ້ອງ​ໄປ​ທີ່ QR ຄຳເຊີນ…
+msg_scan_stopped	ຢຸດ​ສະແກນ​ແລ້ວ
+msg_no_picture_chosen	ບໍ່​ໄດ້​ເລືອກ​ຮູບ
+msg_no_picture_was_chosen	ບໍ່​ໄດ້​ເລືອກ​ຮູບພາບ
+msg_no_file_chosen	ບໍ່​ໄດ້​ເລືອກ​ໄຟລ໌
+msg_no_qr_in_picture	ບໍ່​ພົບ QR ໃນ​ຮູບ​ນັ້ນ
+msg_qr_scan_not_available	ອຸປະກອນ​ນີ້​ບໍ່​ສາມາດ​ສະແກນ QR ດ້ວຍ​ກ້ອງ​ໄດ້
+msg_qr_picture_not_available	ອຸປະກອນ​ນີ້​ບໍ່​ສາມາດ​ອ່ານ QR ຈາກ​ຮູບ​ໄດ້
+msg_picture_too_large	ຮູບ​ໃຫຍ່​ເກີນ​ກວ່າ​ຈະ​ສະແກນ​ໄດ້
+msg_picture_resolution_too_high	ຄວາມ​ລະອຽດ​ຂອງ​ຮູບ​ສູງ​ເກີນ​ກວ່າ​ຈະ​ສະແກນ​ໄດ້
+msg_empty_picture	ຮູບ​ຫວ່າງ​ເປົ່າ
+msg_file_path_not_allowed	ບໍ່​ອະນຸຍາດ​ເສັ້ນທາງ​ໄຟລ໌​ນັ້ນ
+msg_chosen_file_too_large	ໄຟລ໌​ທີ່​ເລືອກ​ໃຫຍ່​ກວ່າ {mb} MB
+msg_file_queued	ໄຟລ໌​ຢູ່​ໃນ​ຄິວ
+msg_downloading	ກຳລັງ​ດາວໂຫຼດ
+msg_resent	ສົ່ງ​ອີກ​ຄັ້ງ​ແລ້ວ
+msg_opened	ເປີດ​ແລ້ວ
+msg_playing	ກຳລັງ​ຫຼິ້ນ
+msg_stopped	ຢຸດ​ແລ້ວ
+msg_saved_to	ບັນທຶກ​ໄວ້​ທີ່ {path}
+msg_saved_to_downloads_as	ບັນທຶກ​ລົງ​ດາວໂຫຼດ​ເປັນ {name}
+msg_could_not_save_attachment	ບໍ່​ສາມາດ​ບັນທຶກ​ໄຟລ໌​ແນບ​ໄດ້: {error}
+msg_attachment_missing	ບໍ່​ພົບ​ໄຟລ໌​ແນບ
+msg_attachment_too_large_to_save	ໄຟລ໌​ແນບ​ໃຫຍ່​ເກີນ​ກວ່າ​ຈະ​ບັນທຶກ​ໄດ້
+msg_attachment_too_large	ໄຟລ໌​ແນບ​ໃຫຍ່​ເກີນ​ໄປ
+msg_attachment_empty	ໄຟລ໌​ແນບ​ຫວ່າງ​ເປົ່າ
+msg_attachment_offer_expired	ໄຟລ໌​ແນບ​ໝົດ​ອາຍຸ​ແລ້ວ
+msg_attachment_offer_not_found	ບໍ່​ພົບ​ໄຟລ໌​ແນບ​ນີ້
+msg_attachment_fetch_in_progress	ກຳລັງ​ດາວໂຫຼດ​ໄຟລ໌​ແນບ​ນີ້​ຢູ່​ແລ້ວ
+msg_file_not_on_device	ໄຟລ໌​ນັ້ນ​ຍັງ​ບໍ່​ຢູ່​ໃນ​ອຸປະກອນ​ນີ້
+msg_no_failed_to_resend	ບໍ່​ມີ​ຂໍ້ຄວາມ​ທີ່​ສົ່ງ​ບໍ່​ສຳເລັດ​ໃຫ້​ສົ່ງ​ຄືນ
+msg_recording_too_short	ການ​ບັນທຶກ​ສຽງ​ສັ້ນ​ເກີນ​ໄປ
+msg_recording_discarded	ຍົກເລີກ​ການ​ບັນທຶກ​ສຽງ​ແລ້ວ
+msg_recording_empty	ການ​ບັນທຶກ​ສຽງ​ຫວ່າງ​ເປົ່າ
+msg_voice_note_sent	ສົ່ງ​ຂໍ້ຄວາມ​ສຽງ​ແລ້ວ
+msg_microphone_on	ເປີດ​ໄມໂຄຣໂຟນ​ແລ້ວ
+msg_microphone_off	ປິດ​ໄມໂຄຣໂຟນ​ແລ້ວ
+msg_microphone_unavailable	ໃຊ້​ໄມໂຄຣໂຟນ​ບໍ່​ໄດ້
+msg_no_microphone	ບໍ່​ພົບ​ໄມໂຄຣໂຟນ
+msg_no_speaker	ບໍ່​ພົບ​ລຳໂພງ
+msg_no_output_device	ບໍ່​ມີ​ອຸປະກອນ​ສຽງ​ອອກ​ຫຼັກ
+msg_no_camera	ບໍ່​ພົບ​ກ້ອງ
+msg_camera_still_stopping	ກ້ອງ​ຍັງ​ປິດ​ບໍ່​ແລ້ວ — ລອງ​ອີກ​ຄັ້ງ
+msg_camera_flip_android_only	ສະຫຼັບ​ກ້ອງ​ໄດ້​ສະເພາະ​ໃນ Android ລະຫວ່າງ​ໂທ​ວິດີໂອ
+msg_no_video_camera_to_flip	ບໍ່​ມີ​ກ້ອງ​ວິດີໂອ​ທີ່​ກຳລັງ​ໃຊ້​ໃຫ້​ສະຫຼັບ
+msg_no_active_call	ບໍ່​ມີ​ສາຍ​ທີ່​ກຳລັງ​ໂທ
+msg_no_active_call_lower	ບໍ່​ມີ​ສາຍ​ທີ່​ກຳລັງ​ໂທ​ຢູ່
+msg_no_incoming_call	ບໍ່​ມີ​ສາຍ​ເຂົ້າ
+msg_no_call_to_accept	ບໍ່​ມີ​ສາຍ​ໃຫ້​ຮັບ
+msg_no_outgoing_call	ບໍ່​ມີ​ສາຍ​ໂທ​ອອກ
+msg_call_already_active	ກຳລັງ​ໂທ​ກັບ​ລາຍຊື່​ນີ້​ຢູ່​ແລ້ວ
+msg_too_many_calls	ມີ​ສາຍ​ທີ່​ກຳລັງ​ໂທ​ຫຼາຍ​ເກີນ​ໄປ
+msg_peer_busy	ອີກ​ຝ່າຍ​ບໍ່​ຫວ່າງ
+msg_no_connect_session	ຍັງ​ບໍ່​ໄດ້​ເຊື່ອມຕໍ່​ກັບ​ອີກ​ຝ່າຍ
+msg_no_connect_session_wait	ຍັງ​ບໍ່​ໄດ້​ເຊື່ອມຕໍ່​ກັບ​ອີກ​ຝ່າຍ — ລໍ​ຈົນ​ກວ່າ​ຈະ​ເຊື່ອມຕໍ່
+msg_message_empty	ຂໍ້ຄວາມ​ຫວ່າງ​ເປົ່າ
+msg_message_body_empty	ເນື້ອໃນ​ຂໍ້ຄວາມ​ຫວ່າງ​ເປົ່າ
+msg_public_key_invalid	ກະແຈ​ສາທາລະນະ​ບໍ່​ຖືກຕ້ອງ
+msg_invalid_peer	ຜູ້​ຕິດຕໍ່​ບໍ່​ຖືກຕ້ອງ
+msg_invalid_recipient	ຜູ້​ຮັບ​ບໍ່​ຖືກຕ້ອງ
+msg_peer_is_self	ບໍ່​ສາມາດ​ໃຊ້​ຕົວຕົນ​ຂອງ​ທ່ານ​ເອງ​ເປັນ​ຜູ້​ຕິດຕໍ່​ໄດ້
+msg_not_an_invite	ນີ້​ບໍ່​ແມ່ນ​ຄຳເຊີນ​ເຊື່ອມຕໍ່​ຂອງ Ghal Bol
+msg_invite_too_long	ລິ້ງ​ຄຳເຊີນ​ຍາວ​ເກີນ​ໄປ
+msg_not_unlocked	ແອັບ​ຍັງ​ບໍ່​ໄດ້​ປົດ​ລັອກ
+msg_identity_not_unlocked	ຕົວຕົນ​ຍັງ​ບໍ່​ໄດ້​ປົດ​ລັອກ
+msg_delivery_stopped	ການ​ສົ່ງ​ຢຸດ​ເຮັດວຽກ
+msg_p2p_not_running	ການ​ເຊື່ອມຕໍ່​ໂດຍກົງ​ຍັງ​ບໍ່​ເຮັດວຽກ
+msg_not_available	ບໍ່​ພ້ອມ​ໃຊ້​ງານ
+msg_status_cleared	ລ້າງ​ສະຖານະ​ແລ້ວ
+msg_status_saved	ບັນທຶກ​ສະຖານະ​ແລ້ວ: {status}
+msg_display_name_cleared	ລ້າງ​ຊື່​ທີ່​ສະແດງ​ແລ້ວ
+msg_display_name_saved	ບັນທຶກ​ຊື່​ທີ່​ສະແດງ​ແລ້ວ — ຄຳເຊີນ​ໃໝ່​ຈະ​ມີ​ຊື່​ນີ້
+msg_ttl_extended	ຂະຫຍາຍ TTL ແລ້ວ
+msg_no_log_lines	ຍັງ​ບໍ່​ມີ​ບັນທຶກ
+msg_delivery_mailbox	ກ່ອງ​ຂໍ້ຄວາມ​ການ​ສົ່ງ
+msg_delivery_connected	ເຊື່ອມຕໍ່​ແລ້ວ: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	ໂຄຕ້າ: {used} / {total} ({percent}%)
+msg_delivery_stored	ຂໍ້ຄວາມ​ທີ່​ເກັບ​ໄວ້: {count}
+msg_alternate_path	ກຳລັງ​ໃຊ້​ເສັ້ນທາງ​ສຳຮອງ​ເພື່ອ​ເຊື່ອມຕໍ່ Ghal Bol
+msg_no_network	ບໍ່​ມີ​ເຄືອຂ່າຍ — ຂໍ້ຄວາມ​ຈະ​ລໍ​ໃນ​ຄິວ​ຈົນ​ກວ່າ​ອຸປະກອນ​ຈະ​ອອນລາຍ
+msg_network_blocked_locally	ເຄືອຂ່າຍ​ນີ້​ເບິ່ງ​ຄື​ຖືກ​ບລັອກ​ໃນ​ທ້ອງຖິ່ນ (ການ​ເຂົ້າ​ສູ່​ລະບົບ Wi‑Fi ຫຼື DNS) ຂໍ້ຄວາມ​ຈະ​ລໍ​ໃນ​ຄິວ
+msg_hosts_blocked	ໂຮສ Ghal Bol ເບິ່ງ​ຄື​ຖືກ​ບລັອກ​ໃນ​ເຄືອຂ່າຍ​ນີ້ ກຳລັງ​ລອງ​ເສັ້ນທາງ​ສຳຮອງ​ຖ້າ​ມີ Tor
+msg_delivery_offline	ການ​ສົ່ງ​ອອບລາຍ — ຂໍ້ຄວາມ​ຢູ່​ໃນ​ຄິວ ອີກ​ຝ່າຍ​ຈະ​ໄດ້ຮັບ​ເມື່ອ​ເຊື່ອມຕໍ່​ກ່ອງ​ຂໍ້ຄວາມ​ໄດ້
+msg_delivery_offline_error	ການ​ສົ່ງ​ອອບລາຍ — ຂໍ້ຄວາມ​ຢູ່​ໃນ​ຄິວ {error}
+msg_queued_until_online	ລໍ​ໃນ​ຄິວ​ຈົນ​ກວ່າ​ຈະ​ອອນລາຍ
+msg_banner_incoming	ສາຍ​ເຂົ້າ · {name}
+msg_banner_calling	ກຳລັງ​ໂທ​ຫາ {name}…
+msg_banner_connecting	ກຳລັງ​ເຊື່ອມຕໍ່ · {name}
+msg_banner_voice	ໂທ​ດ້ວຍ​ສຽງ · {name} · ເຂົ້າລະຫັດ​ຕົ້ນທາງ​ເຖິງ​ປາຍທາງ
+msg_banner_video	ໂທ​ວິດີໂອ · {name} · ເຂົ້າລະຫັດ​ຕົ້ນທາງ​ເຖິງ​ປາຍທາງ
+msg_calling	ກຳລັງ​ໂທ…
+
+# ——— Chat lines the engine writes (previews, call history, availability) ———
+msg_preview_voice	ຂໍ້ຄວາມ​ສຽງ {time}
+msg_preview_available	ຫວ່າງ
+msg_preview_busy	ບໍ່​ຫວ່າງ
+msg_preview_away	ບໍ່​ຢູ່
+msg_preview_in_call	ກຳລັງ​ໂທ
+msg_call_voice	ໂທ​ດ້ວຍ​ສຽງ
+msg_call_video	ໂທ​ວິດີໂອ
+msg_call_missed_voice	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ (ໂທ​ດ້ວຍ​ສຽງ)
+msg_call_missed_video	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ (ໂທ​ວິດີໂອ)
+msg_call_cancelled	{kind} · ຍົກເລີກ​ແລ້ວ
+msg_call_duration	{kind} · {time}

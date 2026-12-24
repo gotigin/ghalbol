@@ -1,0 +1,385 @@
+# Galician — Galego (gl). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Desbloquear
+new_chat	Nova conversa
+my_invitation	O meu convite
+join	Unirse
+contacts	Contactos
+blocked_short	Bloqueados
+delivery_short	Entrega
+app_log	Rexistro da app
+private_key	Chave privada
+backup_short	Copia
+password_short	Contrasinal
+about_short	Acerca de
+language	Idioma
+lock	Bloquear
+log_out	Pechar sesión
+older_messages	Mensaxes anteriores
+voice_call	Chamada de voz
+video_call	Videochamada
+accept	Aceptar
+mute	Silenciar
+end_call	Colgar
+block	Bloquear
+voice_note	Nota de voz
+choose_file_short	Escoller ficheiro
+send	Enviar
+scan_qr	Escanear QR
+qr_picture	Imaxe QR
+chats	Conversas
+invite	Convidar
+settings	Axustes
+
+# ——— Sheets ———
+remove	Quitar
+share	Compartir convite
+paste	Pegar ligazón de convite
+paste_body	Pega unha ligazón ghalbol:// ou https://ghalbol.com/connect/.
+add	Engadir contacto por chave pública
+add_body	O convidado garda a chave pública do anfitrión. O anfitrión non precisa a túa primeiro.
+none	Aínda non hai contactos
+blocked	Contactos bloqueados
+blocked_empty	Non hai contactos bloqueados. Pega unha chave pública abaixo para bloquear a alguén que xa está na túa lista.
+blocked_help	Pega unha chave pública abaixo e toca Alternar bloqueo para desbloquear.
+tap_to_resend	Toca para reenviar
+decline	Rexeitar
+flip_camera	Xirar cámara
+camera_on	Cámara acesa
+camera_off	Cámara apagada
+delivery	Almacenamento de entrega
+log	Rexistro da app
+key	Chave privada
+key_body	Escribe abaixo o contrasinal da app e despois mostra a chave. Faino só nun lugar privado.
+backup	Exportar copia
+backup_body	Garda o almacén de chaves cifrado. Seguirás precisando o contrasinal da app para desbloquealo noutro dispositivo.
+password	Cambiar contrasinal
+password_body	Escribe o contrasinal actual da app e despois o novo dúas veces. As copias antigas seguen usando o contrasinal antigo, así que exporta unha copia nova despois disto.
+about	Acerca de Ghal Bol
+about_body	Mensaxería cifrada de extremo a extremo. Cada dispositivo garda o seu propio historial.
+no_status	Sen estado
+save_backup	Garda a túa copia
+save_backup_body	Garda a copia cifrada antes de usar a conversa. Esta identidade non se pode recuperar sen ela e sen o contrasinal da app.
+back	Atrás
+join_go	Unirse
+add_go	Engadir contacto
+add_short	Engadir
+toggle	Alternar bloqueo
+refresh	Actualizar
+show_key	Mostrar chave
+save	Gardar copia
+change	Cambiar contrasinal
+save_status	Gardar estado
+speaker	Altofalante
+speaker_off	Altofalante apagado
+must_save	Garda a copia antes de continuar.
+enter_password	Primeiro escribe o contrasinal da app desta copia.
+choose_file	Escolle un ficheiro de copia do almacén de chaves.
+press_back_again_exit	Preme Atrás outra vez para saír
+added	Contacto engadido
+saved_prefix	Gardado
+
+# ——— Identity screen ———
+create_identity	Crear identidade
+import_identity	Importar identidade
+hint_unlock	Escribe o contrasinal para desbloquear este dispositivo.
+hint_unlock_long	Escribe o contrasinal para desbloquear este dispositivo. O contrasinal da app cifra a túa identidade neste dispositivo e nunca se envía a ningún servidor.
+hint_create	Escolle un contrasinal e un algoritmo. O contrasinal da app cifra a túa identidade neste dispositivo e nunca se envía a ningún servidor.
+hint_import_key	Pega unha chave privada e escolle o seu algoritmo (secp256k1, ed25519 ou ecdsa-p256).
+import_existing_key	Importar unha chave existente
+create_new_identity	Crear unha identidade nova
+password_hint	Contrasinal
+private_key_hex	Chave privada (hex)
+show	Mostrar
+hide	Ocultar
+unlock_with_biometrics	Desbloquear con biometría
+delete_identity	Eliminar a identidade deste dispositivo
+import_keystore_backup	Importar copia do almacén de chaves
+import_backup_body	Pega o JSON completo do almacén de chaves (o ficheiro gardado como ghalbol-keystore.json). Usa o mesmo contrasinal da app que escribes na pantalla de desbloqueo.
+import	Importar
+choose_keystore_backup	Escolle a copia do almacén de chaves
+still_unlocking	Aínda desbloqueando…
+unlocking	Desbloqueando…
+waiting_for_biometrics	Agardando a biometría…
+locked_hint	Escribe o contrasinal para mostrar as conversas. A rede segue conectada.
+save_backup_first_body	Esta identidade só existe neste dispositivo ata que exportes unha copia cifrada. Gárdaa e conserva xuntos o ficheiro e o contrasinal da app.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Buscar contactos…
+no_chats_yet	Aínda non hai conversas
+no_chats_body	Escanea un QR ou pega un convite para comezar unha conversa 1:1.
+no_matches	Sen resultados
+try_different_search	Proba cunha busca diferente.
+select_a_chat	Selecciona unha conversa
+tap_to_open_chat	Toca para abrir a conversa
+you_key	Ti  {key}
+you	Ti
+contact	Contacto
+unknown	Descoñecido
+message	Mensaxe
+no_messages_yet	Aínda non hai mensaxes
+scan	Escanear
+trust_unknown_text	Aínda non engadiches a esta persoa.
+download	Descargar
+open	Abrir
+save_short	Gardar
+file	Ficheiro
+downloaded	Descargado
+downloading	Descargando…
+tap_download	Toca Descargar
+playing	Reproducindo
+voice_note_secs	Nota de voz  {secs} s
+voice_note_progress	Nota de voz  {elapsed} / {total}
+release_to_send	{time} · solta para enviar
+unmute	Activar son
+send_a_file	Enviar un ficheiro
+joining	Uníndose…
+contacts_pane_body	Persoas coas que conversas. Engade por chave pública, cambia o nome ou quita. O bloqueo só se aplica neste dispositivo.
+nav_contacts	Contactos — engadir, cambiar o nome ou quitar por chave pública
+nav_blocked	Contactos bloqueados — persoas que bloqueaches neste dispositivo
+contacts_help_no_chat	Abre primeiro unha conversa para cambiar o nome dese contacto ou quitalo. Escribe un nome novo en Nome visible e toca Gardar para cambialo; deixa o nome baleiro e toca Gardar para quitalo.
+contacts_help_open_chat	Conversa aberta: {key}\nEscribe un nome novo en Nome visible → Gardar para cambialo.\nBorra o nome e toca Gardar para quitalo.
+
+# ——— Invite ———
+invite_pane_body	Comparte o teu convite para que un convidado garde a túa chave pública e te chame. Non precisas a súa primeiro.
+show_qr_invitation	Mostrar convite QR
+copy_invitation_link	Copiar ligazón de convite
+copy_public_key	Copiar chave pública
+join_someone	Unirse a alguén
+nav_paste_invite	Pegar ligazón de convite ou URI ghalbol://
+nav_scan_invite	Escanear o QR do convite coa cámara
+nav_qr_picture	Unirse desde unha imaxe QR — PNG ou JPEG
+your_qr_invitation	O teu convite QR
+invite_qr_body	O QR contén o teu convite https://ghalbol.com (chave pública e nome visible). A outra persoa toca Unirse e escanea este código, ou pega a ligazón.
+copy_link	Copiar ligazón
+invitation_link	Ligazón de convite
+scan_body	Apunta a cámara a un QR de convite de Ghal Bol (https://ghalbol.com/connect/… ou ghalbol://). A vista previa está abaixo; o escaneo continúa ata ler un convite ou ata que toques Atrás.
+scan_again	Escanear de novo
+choose_qr_picture	Escolle unha imaxe QR
+pictures	Imaxes
+
+# ——— Settings ———
+your_identity	A túa identidade
+identity_blurb	Os QR e as ligazóns de convite conteñen a chave pública da túa identidade, non enderezos IP. Cando alguén te engade, a app atópate mediante a coordinación, a mesma rede Wi‑Fi ou cando ti te conectas a esa persoa.
+identity_detail	Espazo de nomes: {namespace}\nIdentidade (comparte isto):\n{key}
+display_name_title	Nome visible nos convites
+display_name_help	Nome opcional que ven os convidados ao escanear o teu QR. Gárdase neste dispositivo.
+your_name_optional	O teu nome (opcional)
+save_display_name	Gardar nome visible
+backup_title	Copia e chave privada
+nav_show_key	Mostrar chave privada
+nav_export_backup	Exportar copia
+nav_change_password	Cambiar contrasinal
+enable_biometric_unlock	Activar desbloqueo biométrico
+disable_biometric_unlock	Desactivar desbloqueo biométrico
+secret_help	Precísase o contrasinal da app para ver o segredo. Garda as copias xunto co contrasinal.
+nav_language	Idioma — idioma de visualización desta app
+nav_delivery	Almacenamento de entrega
+nav_log	Rexistro da app — diagnóstico da sesión
+nav_about	Dispoñibilidade e Acerca de
+language_body	Escolle o idioma desta app. Os nomes nativos precisan as fontes de escritura incluídas.
+current_password	Contrasinal actual
+new_password	Novo contrasinal
+confirm_new_password	Confirmar novo contrasinal
+paste_keystore_backup	Pega a copia JSON do almacén de chaves
+public_key	Chave pública
+display_name	Nome visible
+custom_status	Estado personalizado
+status_available	Dispoñible
+status_busy	Ocupado
+status_away	Ausente
+status_in_call	Nunha chamada
+clear	Borrar
+biometric_unlock	Desbloqueo biométrico
+biometric_body	Escribe o contrasinal da app e confirma coa pegada dixital ou a cara. O teu contrasinal queda cifrado en Android Keystore; podes desbloquear co contrasinal cando queiras.
+enable	Activar
+loading_delivery_mailbox	Cargando a caixa de entrega…
+extending_ttl	Ampliando o TTL…
+changing_password	Cambiando o contrasinal…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Nova mensaxe
+notify_voice_message	Mensaxe de voz
+notify_file	Ficheiro
+notify_open_app	Abrir Ghal Bol
+notify_incoming_call	Chamada entrante
+notify_calling	{name} está chamando
+notify_calling_tap_desktop	{name} está chamando — toca para responder en Ghal Bol
+notify_unlock_to_receive	Escribe o contrasinal para recibir mensaxes
+notify_boot_title	Ghal Bol está apagado — non podes recibir mensaxes nin chamadas
+notify_boot_body	O teléfono reiniciouse, así que Ghal Bol parou. Toca aquí para abrilo e desbloquealo. Ata que o fagas, as mensaxes e chamadas novas non che chegarán.
+notify_update_title	Ghal Bol actualizouse — ábreo para seguir recibindo mensaxes
+notify_update_body	A actualización pechou Ghal Bol. Toca aquí para abrilo e desbloquealo. Ata que o fagas, as mensaxes e chamadas novas non che chegarán.
+biometric_prompt_title	Desbloquear Ghal Bol
+biometric_prompt_subtitle	Confirma con biometría
+biometric_use_password	Usar contrasinal
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Non se puido usar a cámara.
+err_video	Non se puido enviar nin mostrar o vídeo.
+err_sound	Non se puido gravar nin reproducir o son.
+err_voice_note	Non se puido gravar, enviar nin reproducir a mensaxe de voz.
+err_call	A chamada non puido conectar nin continuar.
+err_file	Non se puido enviar, recibir nin gardar o ficheiro.
+err_picture	Non se puido ler a imaxe.
+err_invite	Non se puido ler este convite.
+err_identity	Non se puido abrir nin gardar a túa identidade.
+err_security	Fallou unha comprobación de seguridade.
+err_network	Non se puido acceder á rede de Ghal Bol.
+err_message	Non se puido procesar a mensaxe.
+err_storage	Non se puideron ler nin escribir datos neste dispositivo.
+err_other	Algo saíu mal.
+
+# ——— Messages ———
+msg_algorithm_line	Algoritmo: {name}
+msg_app_password_required	Precísase o contrasinal da app.
+msg_app_password_too_long	O contrasinal da app é demasiado longo.
+msg_app_namespace_required	Precísase o espazo de nomes da app.
+msg_invalid_app_namespace	O espazo de nomes da app non é válido.
+msg_too_many_unlock_attempts	Demasiados intentos de desbloqueo. Téntao de novo nun momento.
+msg_wrong_password	Contrasinal incorrecto, ou os datos gardados están danados.
+msg_biometric_not_available	O desbloqueo biométrico non está dispoñible.
+msg_biometric_enabled	Desbloqueo biométrico activado. Podes desbloquear desde a pantalla de identidade.
+msg_identity_deleted	Identidade eliminada deste dispositivo
+msg_backup_imported	Copia importada
+msg_backup_saved_path	Gardado {path}. Conserva este ficheiro e o contrasinal da app. As copias antigas seguen usando o contrasinal co que se exportaron.
+msg_backup_saved_downloads	Gardado en Descargas como ghalbol-keystore.json (tamén nos ficheiros da app). Conserva este ficheiro e o contrasinal da app. As copias antigas seguen usando o contrasinal co que se exportaron.
+msg_backup_file_too_large	O ficheiro de copia supera os {mb} MB
+msg_backup_paste_too_large	A copia pegada supera os {mb} MB
+msg_paste_keystore_backup	Pega a copia JSON do almacén de chaves.
+msg_not_a_backup_json	Iso non parece unha copia JSON do almacén de chaves de Ghal Bol.
+msg_not_a_backup_file	Ese ficheiro non é unha copia JSON do almacén de chaves.
+msg_reveal_key_warning	Calquera persoa con esta chave e o teu contrasinal pode controlar esta identidade.
+msg_password_changed	Contrasinal cambiado. Exporta unha copia nova. As copias antigas seguen usando o contrasinal antigo.
+msg_enter_current_and_new	Escribe o contrasinal actual e un novo.
+msg_passwords_do_not_match	O novo contrasinal e a confirmación non coinciden.
+msg_choose_different_password	Escolle un contrasinal diferente.
+msg_still_changing_password	Aínda cambiando o contrasinal…
+msg_unlock_to_send	Desbloquea para enviar mensaxes.
+msg_unlock_app_to_send	Desbloquea a app para enviar mensaxes.
+msg_select_chat_first	Selecciona primeiro unha conversa
+msg_message_too_long	A mensaxe é demasiado longa (máx. {kb} KB).
+msg_could_not_load_chat	Non se puido cargar a conversa: {error}
+msg_network_error	Rede: {error}
+msg_paste_invitation	Pega unha ligazón de convite.
+msg_join_in_progress	A unión xa está en curso.
+msg_could_not_start_join	Non se puido iniciar a unión.
+msg_joined	Unido a {key}
+msg_contact_added	Contacto engadido
+msg_added	Engadido
+msg_removed	Quitado
+msg_renamed	Nome cambiado
+msg_blocked	Bloqueado
+msg_unblocked	Desbloqueado
+msg_open_chat_first	Abre primeiro unha conversa e despois cambia o nome dese contacto ou quítao.
+msg_invitation_link_empty	A ligazón de convite está baleira.
+msg_invitation_copied	Convite copiado
+msg_invitation_copied_join	Convite copiado. Pégao no outro dispositivo en Unirse.
+msg_public_key_copied	Chave pública copiada
+msg_point_camera	Apunta a cámara a un QR de convite…
+msg_scan_stopped	Escaneo detido
+msg_no_picture_chosen	Non se escolleu ningunha imaxe
+msg_no_picture_was_chosen	Non se escolleu ningunha imaxe.
+msg_no_file_chosen	Non se escolleu ningún ficheiro.
+msg_no_qr_in_picture	Non hai ningún código QR nesa imaxe
+msg_qr_scan_not_available	O escaneo de QR coa cámara non está dispoñible neste dispositivo
+msg_qr_picture_not_available	A lectura de QR desde imaxes non está dispoñible neste dispositivo
+msg_picture_too_large	A imaxe é demasiado grande para escanear.
+msg_picture_resolution_too_high	A resolución da imaxe é demasiado alta para escanear.
+msg_empty_picture	A imaxe está baleira.
+msg_file_path_not_allowed	Esa ruta de ficheiro non está permitida.
+msg_chosen_file_too_large	O ficheiro escollido supera os {mb} MB
+msg_file_queued	Ficheiro en cola
+msg_downloading	Descargando
+msg_resent	Reenviado
+msg_opened	Aberto
+msg_playing	Reproducindo
+msg_stopped	Detido
+msg_saved_to	Gardado en {path}
+msg_saved_to_downloads_as	Gardado en Descargas como {name}
+msg_could_not_save_attachment	Non se puido gardar o anexo: {error}
+msg_attachment_missing	Falta o ficheiro anexo
+msg_attachment_too_large_to_save	O ficheiro anexo é demasiado grande para gardalo
+msg_attachment_too_large	O ficheiro anexo é demasiado grande.
+msg_attachment_empty	O anexo está baleiro.
+msg_attachment_offer_expired	O anexo xa non está dispoñible (caducou).
+msg_attachment_offer_not_found	Non se atopou o anexo.
+msg_attachment_fetch_in_progress	O anexo xa se está descargando.
+msg_file_not_on_device	Ese ficheiro aínda non está neste dispositivo.
+msg_no_failed_to_resend	Non hai ningunha mensaxe fallida para reenviar.
+msg_recording_too_short	Gravación demasiado curta
+msg_recording_discarded	Gravación descartada
+msg_recording_empty	A gravación está baleira.
+msg_voice_note_sent	Nota de voz enviada
+msg_microphone_on	Micrófono aceso
+msg_microphone_off	Micrófono apagado
+msg_microphone_unavailable	Micrófono non dispoñible
+msg_no_microphone	Non se atopou ningún micrófono.
+msg_no_speaker	Non se atopou ningún altofalante.
+msg_no_output_device	Non hai ningún dispositivo de saída de son predeterminado.
+msg_no_camera	Non se atopou ningunha cámara.
+msg_camera_still_stopping	A cámara aínda se está detendo — téntao de novo
+msg_camera_flip_android_only	Xirar a cámara só está dispoñible en Android durante unha videochamada
+msg_no_video_camera_to_flip	Non hai ningunha cámara de vídeo activa para xirar
+msg_no_active_call	Non hai ningunha chamada activa
+msg_no_active_call_lower	Non hai ningunha chamada activa.
+msg_no_incoming_call	Non hai ningunha chamada entrante
+msg_no_call_to_accept	Non hai ningunha chamada para aceptar.
+msg_no_outgoing_call	Non hai ningunha chamada saínte.
+msg_call_already_active	Xa tes unha chamada activa con este contacto.
+msg_too_many_calls	Hai demasiadas chamadas activas.
+msg_peer_busy	A outra persoa está ocupada.
+msg_no_connect_session	Aínda non hai conexión con esta persoa.
+msg_no_connect_session_wait	Aínda non hai conexión con esta persoa — agarda a que se conecte.
+msg_message_empty	A mensaxe está baleira.
+msg_message_body_empty	O contido da mensaxe está baleiro.
+msg_public_key_invalid	A chave pública non é válida.
+msg_invalid_peer	O contacto non é válido.
+msg_invalid_recipient	O destinatario non é válido.
+msg_peer_is_self	Non podes usar a túa propia identidade como contacto.
+msg_not_an_invite	Isto non é un convite de Ghal Bol.
+msg_invite_too_long	A ligazón de convite é demasiado longa.
+msg_not_unlocked	A app non está desbloqueada.
+msg_identity_not_unlocked	A identidade non está desbloqueada.
+msg_delivery_stopped	A entrega detívose.
+msg_p2p_not_running	A conexión directa non está en funcionamento.
+msg_not_available	Non dispoñible.
+msg_status_cleared	Estado borrado
+msg_status_saved	Estado gardado: {status}
+msg_display_name_cleared	Nome visible borrado
+msg_display_name_saved	Nome visible gardado — os convites novos inclúeno
+msg_ttl_extended	TTL ampliado
+msg_no_log_lines	Aínda non hai liñas no rexistro.
+msg_delivery_mailbox	Caixa de entrega
+msg_delivery_connected	Conectado: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Cota: {used} / {total} ({percent} %)
+msg_delivery_stored	Mensaxes gardadas: {count}
+msg_alternate_path	Usando un camiño alternativo para chegar a Ghal Bol.
+msg_no_network	Sen rede — as mensaxes quedan en cola ata que o dispositivo estea en liña.
+msg_network_blocked_locally	Esta rede parece bloqueada localmente (inicio de sesión da Wi‑Fi ou DNS). As mensaxes quedan en cola.
+msg_hosts_blocked	Os servidores de Ghal Bol parecen bloqueados nesta rede. Probando un camiño alternativo se Tor está dispoñible.
+msg_delivery_offline	Entrega sen conexión — mensaxe en cola; a outra persoa recibiraa cando a caixa estea accesible.
+msg_delivery_offline_error	Entrega sen conexión — mensaxe en cola. {error}
+msg_queued_until_online	En cola ata estar en liña
+msg_banner_incoming	Chamada entrante · {name}
+msg_banner_calling	Chamando a {name}…
+msg_banner_connecting	Conectando · {name}
+msg_banner_voice	Chamada de voz · {name} · Cifrada de extremo a extremo
+msg_banner_video	Videochamada · {name} · Cifrada de extremo a extremo
+msg_calling	Chamando…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Mensaxe de voz {time}
+msg_preview_available	Dispoñible
+msg_preview_busy	Ocupado
+msg_preview_away	Ausente
+msg_preview_in_call	Nunha chamada
+msg_call_voice	Chamada de voz
+msg_call_video	Videochamada
+msg_call_missed_voice	Chamada de voz perdida
+msg_call_missed_video	Videochamada perdida
+msg_call_cancelled	{kind} · cancelada
+msg_call_duration	{kind} · {time}

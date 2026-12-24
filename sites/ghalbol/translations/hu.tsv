@@ -1,0 +1,128 @@
+# hu. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Menü
+close	Bezárás
+nav_site	Webhely
+nav_messenger	Üzenetküldő
+nav_linux	Linux
+privacy	Adatvédelem
+nav_play	Play Store
+login	Bejelentkezés
+play	Play
+home	Kezdőlap
+account	Fiók
+logout	Kijelentkezés
+terms	Feltételek
+support	Támogatás
+data_deletion	Adattörlés
+cancellation	Lemondás
+about	Rólunk
+back_home	Vissza a kezdőlapra
+anonymous	Névtelen
+home_title	Ghal Bol — titkosított üzenetküldő
+hero_title	Titkosított csevegés, amely az Öné.
+hero_lede	1:1 szöveg és hang-/videóhívások — telefonszám nélkül; a kulcsok és a leiratok az Ön eszközén.
+cta_see	Az üzenetküldő megtekintése
+cta_play	Letöltés a Playről
+hero_alt	Ghal Bol: azonnal, magánjellegű, üzenetek és hívások közvetlenül az eszközök között
+product_eyebrow	Termék
+product_title	Ghal Bol üzenetküldő
+product_lead	A Ghal Bol márka alatt megjelenő termék — közvetlenül az eszközök közötti titkosított szöveg, kézbesítési és olvasási visszaigazolások, valamint saját hang- és videóhívások az online felek között. A nyilvános alkalmazásnév Ghal Bol (com.ghalbol).
+feat_e2e_title	Végpontok közötti csevegés
+feat_e2e_body	Az üzenetek az Ön eszközén pecsételődnek le. A kézbesítő láda csak átlátszatlan titkosított szöveget tart, amíg a címzett nem igazolja.
+feat_call_title	Hang- és videóhívások
+feat_call_body	A hívások közvetlenül a LAN-on kapcsolódnak, ha lehet, különben egy könnyű egyeztetőhídon, amely a médiát soha nem fejti vissza.
+feat_id_title	Az eszköz saját személyazonossága
+feat_id_body	Minden telepítés helyi kriptográfiai személyazonosságot hoz létre. Meghívás QR-rel vagy hivatkozással — telefonszám és közösségi belépés nélkül.
+cta_google_play	Google Play
+cta_linux_dl	Linux-letöltés
+invite_eyebrow	Ghal Bol · Meghívók
+invite_band_title	Egy beolvasás. Kapcsolódás, amikor online van.
+invite_lead	A vendég beolvassa a házigazda QR-jét (vagy megnyit egy meghívóhivatkozást). A vendég eltárolja a házigazda nyilvános kulcsát, és hív. Kétoldalú QR soha nem kell.
+invite_step1	Ossza meg a https://ghalbol.com/connect/… hivatkozását vagy a QR-t a Meghívásból a Ghal Bolban.
+invite_step2	A másik fél a Ghal Bolban nyitja meg (vagy előbb telepíti a Playről vagy a Linuxról).
+invite_step3	Amikor mindketten elérhetők, a csevegés és a hívások összekapcsolódnak — a hívásoknál a LAN- és WAN-utak egymás mellett futnak.
+plat_eyebrow	Ghal Bol · Platformok
+plat_title	Ma Android és Linux
+plat_lead	A Windows-csomagok ugyanabból a munkaterületből készülnek. A nyilvános letöltés ezen az oldalon a Linux asztali csomag; az Android a Google Playen com.ghalbol néven jelenik meg.
+plat_android	Android
+plat_android_body	Telepítse a Ghal Bolt a Playről. Az ellenőrzött App Links a meghívókat egyenesen az alkalmazásba nyitja, ha lehet.
+cta_open_play	A Play Store megnyitása
+plat_linux	Linux x86_64
+plat_linux_body	Csomagolja ki a kiadás archívumát, majd ./install.sh (felhasználónként) vagy ./run.sh a helybeni próbához.
+names_eyebrow	Nevek
+names_title	Védjegy, társaság, márka
+names_body	A Gotigin a védjegy (Ahol a technológia találkozik a felfedezéssel). A GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED a társaság. A Ghal Bol a kommunikációs termékek márkája; ez az oldal a ghalbol.com. Az üzenetküldő az, ami ma megjelenik. A csomagnevek és a tartomány ghalbol marad — egy szó. Nincs külön camel case márka.
+linux_eyebrow	Asztal
+linux_title	Ghal Bol Linuxra
+linux_lead	x86_64 gyártási csomag. Csomagolja ki az archívumot, majd futtassa a ./install.sh fájlt (felhasználónként, a ~/.local könyvtárba) vagy a ./run.sh fájlt a helybeni próbához.
+linux_download	A Linux-csomag letöltése
+invite_kicker	Meghívó
+invite_h1	Csatlakozás a Ghal Bolon
+invite_embedded_title	Egy másik alkalmazáson belül nyílt meg (pl. WhatsApp)
+invite_embedded_body	Ez a beépített böngésző nem tudja megnyitni a Ghal Bolt. Érintse meg a menüt, és nyissa meg ezt az oldalt a Chrome-ban, vagy másolja az alkalmazáshivatkozást, és illessze be ide: Ghal Bol → Csatlakozás.
+invite_hint	Érintse meg lent a Megnyitás a Ghal Bolban gombot. Ha semmi nem történik, másolja az alkalmazáshivatkozást, és illessze be a Ghal Bolba (Csatlakozás).
+invite_open	Megnyitás a Ghal Bolban
+copy_web	Weblink másolása
+copy_app	Alkalmazáshivatkozás másolása
+invite_install	Az alkalmazás telepítése
+invite_bad	Használjon ilyen hivatkozást: https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} másolva
+copy_prompt	Másolja ezt: {label}
+label_web	Weblink
+label_app	Alkalmazáshivatkozás
+acct_page_title	Fiók — Ghal Bol
+acct_home_aria	A Ghal Bol kezdőlapja
+acct_nav_aria	Elsődleges
+acct_lede	Jelentkezzen be a Ghal Bolhoz. Minden lehetőség — e-mail, Google, Microsoft, GitHub vagy telefon.
+acct_continue_with	Folytassa e-maillel, szolgáltatóval vagy telefonnal.
+email	E-mail
+acct_name_optional	Név (nem kötelező)
+acct_password	Jelszó
+acct_continue	Folytatás
+acct_or_continue	vagy folytassa ezzel:
+acct_federated	Összevont bejelentkezés
+acct_phone	Telefon
+acct_mobile	Mobilszám
+acct_phone_placeholder	+91…
+acct_send_sms	SMS-kód küldése
+acct_sms_code	SMS-kód
+acct_confirm_code	Kód megerősítése
+acct_signed_in	Bejelentkezve
+acct_signed_in_as	Bejelentkezve mint
+acct_status_label	Állapot
+acct_resend_verify	Megerősítő e-mail újraküldése
+acct_sign_out	Kijelentkezés
+err_invalid_email	Adjon meg érvényes e-mail-címet.
+err_weak_password	Legalább 6 karakteres jelszót használjon.
+err_wrong_password	Hibás jelszó.
+err_invalid_credential	Hibás e-mail-cím vagy jelszó.
+err_popup_closed	A bejelentkezési ablak bezárult.
+err_cancelled	A bejelentkezés megszakadt.
+err_unauthorized_domain	Ez a domain nincs engedélyezve a Firebase Auth számára.
+err_not_allowed	Ez a bejelentkezési mód még nincs bekapcsolva.
+err_too_many	Túl sok próbálkozás. Próbálja újra később.
+err_invalid_phone	Teljes telefonszámot adjon meg országkóddal (pl. +91…).
+err_bad_code	Ez az SMS-kód hibás vagy lejárt.
+err_generic	Valami hiba történt.
+acct_no_email	(nincs e-mail)
+acct_email_verified	E-mail-cím megerősítve
+acct_email_unverified	Az e-mail-cím még nincs megerősítve — nézze meg a postafiókját
+acct_phone_signed_in	Bejelentkezve telefonnal
+acct_you_are_in	Bejelentkezett.
+acct_verify_sent	Megerősítő e-mail elküldve — nézze meg a postafiókját
+notfound_title	Az oldal nem található — Ghal Bol
+notfound_h1	Az oldal nem található
+notfound_body	Ezen a címen nincs semmi. A meghívóhivatkozás így néz ki: ghalbol.com/connect/… — ellenőrizze, hogy teljes egészében másolódott-e.
+acct_auth_timeout	Nem sikerült elérni a bejelentkezési szolgáltatásokat. Ellenőrizze az internetkapcsolatot, és frissítse az oldalt.
+acct_sms_expired	Az SMS-munkamenet lejárt — kérjen új kódot.
+lang_search_placeholder	Keresés {n} nyelv között…
+lang_search_label	Nyelvek keresése
+lang_no_match	Egy nyelv sem illik a kereséshez
+boot_loading	Betöltés…
+boot_loading_pct	Betöltés: {n}%
+boot_starting	Indítás…
+boot_slow	Lassú kapcsolat esetén ez kicsit tovább tarthat.
+boot_failed	Ezt az oldalt nem sikerült betölteni. Ellenőrizze a kapcsolatot.
+boot_failed_start	Ezt az oldalt nem sikerült elindítani. Próbálja meg újratölteni a gyorsítótár megkerülésével.
+boot_no_webgl	Ehhez az oldalhoz WebGL szükséges, de ebben a böngészőben ki van kapcsolva.
+boot_reload	Újratöltés

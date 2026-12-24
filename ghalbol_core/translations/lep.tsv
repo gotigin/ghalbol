@@ -1,0 +1,385 @@
+# Lepcha — Róng ring (lep). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Unlock zuk
+new_chat	Chat thóm
+my_invitation	Go sá invitation
+join	Nyot
+contacts	Contact-rem
+blocked_short	Chót-á
+delivery_short	Lyo lóm
+app_log	App sá log
+private_key	Go sá chabi
+backup_short	Backup
+password_short	Password
+about_short	Tham
+language	Ring
+lock	Lock zuk
+log_out	Logout zuk
+older_messages	Message nyim
+voice_call	Aw call
+video_call	Video sá call
+accept	Nyen
+mute	Aw chót
+end_call	Call chót
+block	Chót
+voice_note	Aw message
+choose_file_short	File select zuk
+send	Lyo
+scan_qr	QR scan zuk
+qr_picture	QR sá photo
+chats	Chat-rem
+invite	Invitation
+settings	Setting-rem
+
+# ——— Sheets ———
+remove	Phyung
+share	Invitation zo
+paste	Invitation link paste zuk
+paste_body	ghalbol:// wá https://ghalbol.com/connect/ link paste zuk.
+add	Public chabi ká contact nyot
+add_body	Guest host sá public chabi zóm. Host ho sá chabi kathóm mányen.
+none	Contact mányó
+blocked	Chót-á contact-rem
+blocked_empty	Chót-á contact mányó. Ho sá list-ló nyí mí chót-ná, kyóm-ló public chabi paste zuk.
+blocked_help	Kyóm-ló public chabi paste zuk, chót phyung-ná «Chót phyó» tap zuk.
+tap_to_resend	Lyo kasu-ná tap zuk
+decline	Mányen
+flip_camera	Camera phyó
+camera_on	Camera nyí
+camera_off	Camera chót
+delivery	Lyo lóm sá zóm-sá
+log	App sá log
+key	Go sá chabi
+key_body	Kyóm-ló app password brí, ká chabi tón. Áre kathóm mí mányó-sá ló zuk.
+backup	Backup thón
+backup_body	Encrypt zuk-á keystore zóm. Device nyím-ló unlock zuk-ná ho sá app password nyen.
+password	Password phyó
+password_body	Ho sá áre-sá app password brí, ká password thóm nyet-pá brí. Backup nyim-rem password nyim-ká unlock, áre lyáng backup thóm thón.
+about	Ghal Bol sá tham
+about_body	Lyo-mí nun nyen-mí tet encrypt zuk-á messenger. Device kát-kát-ká a-tsóm chat zóm.
+no_status	Status mányó
+save_backup	Ho sá backup zóm
+save_backup_body	Chat zuk kathóm encrypt zuk-á backup zóm. Áre backup ká ho sá app password mányó-re áre identity phyó mathup.
+back	Nyim
+join_go	Nyot
+add_go	Contact nyot
+add_short	Nyot
+toggle	Chót phyó
+refresh	Thóm zuk
+show_key	Chabi tón
+save	Backup zóm
+change	Password phyó
+save_status	Status zóm
+speaker	Aw pe
+speaker_off	Aw pe chót
+must_save	Kathóm backup zóm.
+enter_password	Kathóm áre backup sá app password brí.
+choose_file	Keystore backup file select zuk.
+press_back_again_exit	Thón-ná Nyim kasu tap zuk
+added	Contact nyot-á
+saved_prefix	Zóm-á
+
+# ——— Identity screen ———
+create_identity	Identity zuk
+import_identity	Identity nyot-di
+hint_unlock	Áre device unlock zuk-ná ho sá password brí.
+hint_unlock_long	Áre device unlock zuk-ná ho sá password brí. App password áre device-ló ho sá identity encrypt zuk, server-ló mályo.
+hint_create	Password ká algorithm select zuk. App password áre device-ló ho sá identity encrypt zuk, server-ló mályo.
+hint_import_key	Go sá chabi paste zuk, ká a-sá algorithm select zuk (secp256k1, ed25519 wá ecdsa-p256).
+import_existing_key	Nyí-á chabi nyot-di
+create_new_identity	Identity thóm zuk
+password_hint	Password brí
+private_key_hex	Go sá chabi (hex)
+show	Tón
+hide	Matón
+unlock_with_biometrics	Biometric ká unlock zuk
+delete_identity	Áre device nun identity phyung
+import_keystore_backup	Keystore backup nyot-di
+import_backup_body	Keystore JSON gum paste zuk (ghalbol-keystore.json ming-ká zóm-á file). Unlock screen-ló brí-sá app password ót nyen.
+import	Nyot-di
+choose_keystore_backup	Ho sá keystore backup select zuk
+still_unlocking	Unlock zuk ka-nyí…
+unlocking	Unlock zuk ka-nyí…
+waiting_for_biometrics	Biometric nyí-ka…
+locked_hint	Chat tón-ná ho sá password brí. Network nyot-á nyí.
+save_backup_first_body	Encrypt zuk-á backup thón kathóm áre identity áre device-ló ót nyí. Zóm, ká file ká ho sá app password kát-ló zóm.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Contact lam…
+no_chats_yet	Chat mányó
+no_chats_body	1:1 chat zuk-ná QR scan zuk wá invitation paste zuk.
+no_matches	Thop mányó
+try_different_search	Nyím lam.
+select_a_chat	Chat select zuk
+tap_to_open_chat	Chat open zuk-ná tap zuk
+you_key	Ho  {key}
+you	Ho
+contact	Contact mí
+unknown	Mathyó-sá
+message	Message lyo
+no_messages_yet	Message mányó
+scan	Scan zuk
+trust_unknown_text	Ho áre mí nyot mányó.
+download	Download zuk
+open	Open zuk
+save_short	Zóm
+file	File gum
+downloaded	Download zuk-á
+downloading	Download zuk ka-nyí…
+tap_download	Download tap zuk
+playing	Aw pe ka-nyí
+voice_note_secs	Aw message  {secs} sec
+voice_note_progress	Aw message  {elapsed} / {total}
+release_to_send	{time} · lyo-ná ká bryól
+unmute	Aw nyí
+send_a_file	File lyo
+joining	Nyot ka-nyí…
+contacts_pane_body	Ho chat zuk-sá mí-rem. Public chabi ká nyot, ming phyó, wá phyung. Chót áre device-ló ót.
+nav_contacts	Contact-rem — public chabi ká nyot, ming phyó wá phyung
+nav_blocked	Chót-á contact-rem — ho áre device-ló chót-á mí-rem
+contacts_help_no_chat	Óre contact sá ming phyó-ná wá phyung-ná kathóm chat open zuk. «Tón-sá ming»-ló ming thóm brí, ká Zóm; phyung-ná ming mányó ká Zóm.
+contacts_help_open_chat	Open zuk-á chat: {key}\n«Tón-sá ming»-ló ming thóm brí → ming phyó-ná Zóm.\nPhyung-ná ming phyung ká Zóm.
+
+# ——— Invite ———
+invite_pane_body	Guest ho sá public chabi zóm ká call zuk-ná ho sá invitation zo. A-sá chabi kathóm mányen.
+show_qr_invitation	QR invitation tón
+copy_invitation_link	Invitation link copy zuk
+copy_public_key	Public chabi copy zuk
+join_someone	Mí kát-ká nyot
+nav_paste_invite	Invitation link wá ghalbol:// URI paste zuk
+nav_scan_invite	Camera ká invitation QR scan zuk
+nav_qr_picture	QR photo nun nyot — PNG wá JPEG
+your_qr_invitation	Ho sá QR invitation
+invite_qr_body	QR-ló ho sá https://ghalbol.com invitation nyí (public chabi ká tón-sá ming). Mí nyím Nyot tap zuk ká áre code scan zuk, wá link paste zuk.
+copy_link	Link copy zuk
+invitation_link	Invitation sá link
+scan_body	Camera Ghal Bol invitation QR-ló (https://ghalbol.com/connect/… wá ghalbol://) tón. Kyóm-ló photo nyí; invitation thop wá ho Nyim nóng tet scan nyí.
+scan_again	Scan kasu zuk
+choose_qr_picture	QR photo select zuk
+pictures	Photo-rem
+
+# ——— Settings ———
+your_identity	Ho sá identity
+identity_blurb	QR ká invitation link-ló ho sá identity sá public chabi nyí — IP address mányó. Mí kát ho nyot lyáng, app coordination server, Wi‑Fi kát, wá ho a-ká nyot-re ho lam thop.
+identity_detail	Namespace: {namespace}\nIdentity (áre zo):\n{key}
+display_name_title	Invitation-ló tón-sá ming
+display_name_help	Guest-rem ho sá QR scan zuk-re tón-sá ming, ho gum-re. Áre device-ló zóm.
+your_name_optional	Ho sá ming (gum-re)
+save_display_name	Tón-sá ming zóm
+backup_title	Backup ká go sá chabi
+nav_show_key	Go sá chabi tón
+nav_export_backup	Backup thón
+nav_change_password	Password phyó
+enable_biometric_unlock	Biometric unlock nyí zuk
+disable_biometric_unlock	Biometric unlock chót
+secret_help	Sung-sá chabi tón-ná app password nyen. Backup-rem ho sá password ká zóm.
+nav_language	Ring — áre app sá ring
+nav_delivery	Lyo lóm sá zóm-sá
+nav_log	App sá log — áre session sá tham
+nav_about	Nyí-sá ká Tham
+language_body	Áre app sá ring select zuk. A-tsóm ring sá ming-rem tón-ná app ká di-sá font nyen.
+current_password	Áre-sá password
+new_password	Password thóm
+confirm_new_password	Password thóm kasu brí
+paste_keystore_backup	Keystore JSON backup paste zuk
+public_key	Public chabi
+display_name	Tón-sá ming
+custom_status	Ho sá status
+status_available	Nyí
+status_busy	Kam nyí
+status_away	Ká nóng-á
+status_in_call	Call-ló nyí
+clear	Phyung
+biometric_unlock	Biometric unlock
+biometric_body	Ho sá app password brí, ká biometric ká thyó. Ho sá password Android Keystore-ló encrypt zuk-á nyí; ho password ká unlock kúm-kúm zuk thup.
+enable	Nyí zuk
+loading_delivery_mailbox	Lyo lóm mailbox open zuk ka-nyí…
+extending_ttl	TTL hrong zuk ka-nyí…
+changing_password	Password phyó ka-nyí…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Message thóm
+notify_voice_message	Aw message
+notify_file	File thóm
+notify_open_app	Ghal Bol open zuk
+notify_incoming_call	Di-sá call
+notify_calling	{name} call zuk ka-nyí
+notify_calling_tap_desktop	{name} call zuk ka-nyí — Ghal Bol-ló nyen-ná tap zuk
+notify_unlock_to_receive	Message thop-ná ho sá password brí
+notify_boot_title	Ghal Bol chót-á — ho message ká call thop mathup
+notify_boot_body	Ho sá phone kasu nyí-á, Ghal Bol chót-á. Open zuk ká unlock zuk-ná áre-ló tap zuk. Ho zuk tet, message thóm ká call ho-ló mathí.
+notify_update_title	Ghal Bol update zuk-á — message thop-ná open zuk
+notify_update_body	Update Ghal Bol chót-á. Open zuk ká unlock zuk-ná áre-ló tap zuk. Ho zuk tet, message thóm ká call ho-ló mathí.
+biometric_prompt_title	Ghal Bol unlock zuk
+biometric_prompt_subtitle	Biometric ká thyó
+biometric_use_password	Password ká unlock
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Camera zuk mathup.
+err_video	Video lyo wá tón mathup.
+err_sound	Aw record wá pe mathup.
+err_voice_note	Aw message record, lyo wá pe mathup.
+err_call	Call nyot wá nyí mathup.
+err_file	File lyo, thop wá zóm mathup.
+err_picture	Photo lóm mathup.
+err_invite	Áre invitation lóm mathup.
+err_identity	Ho sá identity open wá zóm mathup.
+err_security	Security tham ryú mányó.
+err_network	Ghal Bol network-ló thí mathup.
+err_message	Message zuk mathup.
+err_storage	Áre device-ló data lóm wá brí mathup.
+err_other	Kát ryú mányó.
+
+# ——— Messages ———
+msg_algorithm_line	Algorithm: {name}
+msg_app_password_required	App password nyen.
+msg_app_password_too_long	App password hrong-ka.
+msg_app_namespace_required	App namespace nyen.
+msg_invalid_app_namespace	App namespace ryú mányó.
+msg_too_many_unlock_attempts	Unlock lók kasu-kasu zuk-á. Ahí lyáng kasu zuk.
+msg_wrong_password	Password ryú mányó, wá zóm-á data ryú mányó.
+msg_biometric_not_available	Biometric unlock mányó.
+msg_biometric_enabled	Biometric unlock nyí zuk-á. Identity screen nun unlock zuk thup.
+msg_identity_deleted	Áre device nun identity phyung-á
+msg_backup_imported	Backup nyot-di-á
+msg_backup_saved_path	{path}-ló zóm-á. Áre file ká ho sá app password zóm. Backup nyim-rem a-sá thón-sá password ká ót unlock.
+msg_backup_saved_downloads	Downloads-ló ghalbol-keystore.json ming-ká zóm-á (app sá file-rem-ló ká zóm-á). Áre file ká ho sá app password zóm. Backup nyim-rem a-sá thón-sá password ká ót unlock.
+msg_backup_file_too_large	Backup file {mb} MB nun tung-ka
+msg_backup_paste_too_large	Paste zuk-á backup {mb} MB nun tung-ka
+msg_paste_keystore_backup	Keystore JSON backup paste zuk.
+msg_not_a_backup_json	Áre Ghal Bol keystore backup JSON mányó.
+msg_not_a_backup_file	Óre file keystore backup JSON mányó.
+msg_reveal_key_warning	Áre chabi ká ho sá password nyí-sá mí áre identity zuk thup.
+msg_password_changed	Password phyó-á. Backup thóm thón. Backup nyim-rem password nyim ká ót unlock.
+msg_enter_current_and_new	Áre-sá password ká password thóm brí.
+msg_passwords_do_not_match	Password thóm ká kasu brí-sá password kát mányó.
+msg_choose_different_password	Password nyím select zuk.
+msg_still_changing_password	Password phyó ka-nyí…
+msg_unlock_to_send	Message lyo-ná unlock zuk.
+msg_unlock_app_to_send	Message lyo-ná app unlock zuk.
+msg_select_chat_first	Kathóm chat select zuk
+msg_message_too_long	Message hrong-ka ({kb} KB tet).
+msg_could_not_load_chat	Chat open mathup: {error}
+msg_network_error	Network: {error}
+msg_paste_invitation	Invitation link paste zuk.
+msg_join_in_progress	Nyot ka-nyí.
+msg_could_not_start_join	Nyot mathup.
+msg_joined	{key} ká nyot-á
+msg_contact_added	Contact nyot-á
+msg_added	Nyot-á
+msg_removed	Phyung-á
+msg_renamed	Ming phyó-á
+msg_blocked	Chót-á
+msg_unblocked	Chót phyung-á
+msg_open_chat_first	Kathóm chat open zuk, ká óre contact sá ming phyó wá phyung.
+msg_invitation_link_empty	Invitation link-ló kát mányó.
+msg_invitation_copied	Invitation copy zuk-á
+msg_invitation_copied_join	Invitation copy zuk-á. Device nyím-ló Nyot-ló paste zuk.
+msg_public_key_copied	Public chabi copy zuk-á
+msg_point_camera	Camera invitation QR-ló tón…
+msg_scan_stopped	Scan chót-á
+msg_no_picture_chosen	Photo select mányó
+msg_no_picture_was_chosen	Photo kát select mányó.
+msg_no_file_chosen	File kát select mányó.
+msg_no_qr_in_picture	Óre photo-ló QR code mányó
+msg_qr_scan_not_available	Áre device-ló camera QR scan mányó
+msg_qr_picture_not_available	Áre device-ló QR photo lóm mányó
+msg_picture_too_large	Photo scan zuk-ná tung-ka.
+msg_picture_resolution_too_high	Photo sá resolution scan zuk-ná tung-ka.
+msg_empty_picture	Photo-ló kát mányó.
+msg_file_path_not_allowed	Óre file path zuk mathup.
+msg_chosen_file_too_large	Select zuk-á file {mb} MB nun tung-ka
+msg_file_queued	File lyo-ná nyí
+msg_downloading	Download zuk ka-nyí
+msg_resent	Kasu lyo-á
+msg_opened	Open zuk-á
+msg_playing	Aw pe ka-nyí
+msg_stopped	Chót-á
+msg_saved_to	{path}-ló zóm-á
+msg_saved_to_downloads_as	Downloads-ló {name} ming-ká zóm-á
+msg_could_not_save_attachment	File zóm mathup: {error}
+msg_attachment_missing	File mányó
+msg_attachment_too_large_to_save	File zóm-ná tung-ka
+msg_attachment_too_large	File tung-ka.
+msg_attachment_empty	File-ló kát mányó.
+msg_attachment_offer_expired	Áre file thop mathup — a-sá lók tet-á.
+msg_attachment_offer_not_found	Áre file thop mányó.
+msg_attachment_fetch_in_progress	Áre file download zuk ka-nyí.
+msg_file_not_on_device	Óre file áre device-ló mányó.
+msg_no_failed_to_resend	Kasu lyo-ná message mányó.
+msg_recording_too_short	Record átím-ka
+msg_recording_discarded	Record phyung-á
+msg_recording_empty	Record-ló kát mányó.
+msg_voice_note_sent	Aw message lyo-á
+msg_microphone_on	Mic nyí
+msg_microphone_off	Mic chót
+msg_microphone_unavailable	Mic mányó
+msg_no_microphone	Mic thop mányó.
+msg_no_speaker	Aw pe thop mányó.
+msg_no_output_device	Aw tón-sá device thop mányó.
+msg_no_camera	Camera thop mányó.
+msg_camera_still_stopping	Camera chót ka-nyí — kasu zuk
+msg_camera_flip_android_only	Camera phyó Android-ló video call lók ót thup
+msg_no_video_camera_to_flip	Phyó-ná video camera mányó
+msg_no_active_call	Call mányó
+msg_no_active_call_lower	Call mányó.
+msg_no_incoming_call	Di-sá call mányó
+msg_no_call_to_accept	Nyen-ná call mányó.
+msg_no_outgoing_call	Ho zuk-sá call mányó.
+msg_call_already_active	Áre contact ká call nyí ka-nyí.
+msg_too_many_calls	Call kasu-kasu nyí.
+msg_peer_busy	A-re mí kam nyí.
+msg_no_connect_session	Óre mí ká nyot mányó.
+msg_no_connect_session_wait	Óre mí ká nyot mányó — nyot tet nyí.
+msg_message_empty	Message-ló kát mányó.
+msg_message_body_empty	Message-ló ring mányó.
+msg_public_key_invalid	Public chabi ryú mányó.
+msg_invalid_peer	Áre contact ryú mányó.
+msg_invalid_recipient	Thop-sá mí ryú mányó.
+msg_peer_is_self	Ho a-tsóm nyot mathup — identity nyím nyen.
+msg_not_an_invite	Áre Ghal Bol invitation mányó.
+msg_invite_too_long	Invitation link hrong-ka.
+msg_not_unlocked	Unlock zuk mányó.
+msg_identity_not_unlocked	Identity unlock zuk mányó.
+msg_delivery_stopped	Lyo lóm chót-á.
+msg_p2p_not_running	Kát-ló kát nyot mányó.
+msg_not_available	Mányó.
+msg_status_cleared	Status phyung-á
+msg_status_saved	Status zóm-á: {status}
+msg_display_name_cleared	Tón-sá ming phyung-á
+msg_display_name_saved	Tón-sá ming zóm-á — invitation thóm-rem-ló nyí
+msg_ttl_extended	TTL hrong zuk-á
+msg_no_log_lines	Log mányó.
+msg_delivery_mailbox	Lyo lóm mailbox
+msg_delivery_connected	Nyot-á: {connected}
+msg_delivery_url	Address: {url}
+msg_delivery_quota	Zóm-sá: {used} / {total} ({percent}%)
+msg_delivery_stored	Zóm-á message: {count}
+msg_alternate_path	Ghal Bol-ló thí-ná lóm nyím zuk ka-nyí.
+msg_no_network	Network mányó — device online tet message-rem nyí.
+msg_network_blocked_locally	Áre network áre-ló chót-á lyáng (Wi‑Fi login wá DNS). Message-rem nyí.
+msg_hosts_blocked	Áre network-ló Ghal Bol server-rem chót-á lyáng. Tor nyí-re lóm nyím zuk ka-nyí.
+msg_delivery_offline	Lyo lóm offline — message nyí; mailbox-ló thí-re a-re mí thop.
+msg_delivery_offline_error	Lyo lóm offline — message nyí. {error}
+msg_queued_until_online	Online tet nyí
+msg_banner_incoming	Di-sá call · {name}
+msg_banner_calling	{name} call zuk ka-nyí…
+msg_banner_connecting	Nyot ka-nyí · {name}
+msg_banner_voice	Aw call · {name} · Lyo-mí nun nyen-mí tet encrypt
+msg_banner_video	Video sá call · {name} · Lyo-mí nun nyen-mí tet encrypt
+msg_calling	Call zuk ka-nyí…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Aw message {time}
+msg_preview_available	Nyí
+msg_preview_busy	Kam nyí
+msg_preview_away	Ká nóng-á
+msg_preview_in_call	Call-ló nyí
+msg_call_voice	Aw call
+msg_call_video	Video sá call
+msg_call_missed_voice	Thop mányó-sá aw call
+msg_call_missed_video	Thop mányó-sá video sá call
+msg_call_cancelled	{kind} · chót-á
+msg_call_duration	{kind} · {time}

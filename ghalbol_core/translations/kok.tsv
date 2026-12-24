@@ -1,0 +1,365 @@
+# Konkani — कोंकणी (kok). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	अनलॉक करात
+new_chat	नवें चॅट
+my_invitation	म्हजें आमंत्रण
+join	जोडात
+contacts	संपर्क
+blocked_short	ब्लॉक
+delivery_short	डिलिव्हरी
+app_log	ॲप लॉग
+private_key	प्रायव्हेट की
+backup_short	बॅकअप
+password_short	पासवर्ड
+about_short	विशीं
+language	भास
+lock	लॉक करात
+log_out	लॉग आउट
+older_messages	पोरने संदेश
+voice_call	व्हॉयस कॉल
+video_call	व्हिडिओ कॉल
+accept	स्वीकारात
+mute	म्यूट
+end_call	कॉल सोंपयात
+block	ब्लॉक करात
+voice_note	व्हॉयस नोट
+choose_file_short	फायल वेंचात
+send	धाडात
+scan_qr	QR स्कॅन करात
+qr_picture	QR फोटो
+chats	चॅट
+invite	आमंत्रण
+settings	सेटिंग्ज
+remove	काडात
+share	आमंत्रण शेअर करात
+paste	आमंत्रण लिंक पेस्ट करात
+paste_body	एक ghalbol:// वा https://ghalbol.com/connect/ लिंक पेस्ट करात.
+add	पब्लिक की वरवीं संपर्क जोडात
+add_body	सोयरो यजमानाची पब्लिक की सांबाळून दवरता. यजमानाक पयलीं तुमची की जाय ना.
+none	अजून संपर्क नात
+blocked	ब्लॉक केल्ले संपर्क
+blocked_empty	एकूय संपर्क ब्लॉक केल्लो ना. तुमच्या वळेरींतल्या कोणाकूय ब्लॉक करपाक सकयल ताची पब्लिक की पेस्ट करात.
+blocked_help	अनब्लॉक करपाक सकयल पब्लिक की पेस्ट करात आनी «ब्लॉक बदलात» दामात.
+tap_to_resend	परत धाडपाक दामात
+decline	न्हयकारात
+flip_camera	कॅमेरा बदलात
+camera_on	कॅमेरा सुरू
+camera_off	कॅमेरा बंद
+delivery	डिलिव्हरी स्टोरेज
+log	ॲप लॉग
+key	प्रायव्हेट की
+key_body	सकयल तुमचो ॲप पासवर्ड घालात, मागीर की दाखयात. हें फकत एकांत सुवातेर करात.
+backup	बॅकअप एक्सपोर्ट करात
+backup_body	हें एनक्रिप्ट केल्लें कीस्टोर सांबाळटा. दुसऱ्या डिव्हायसाचेर अनलॉक करपाक तुमचो ॲप पासवर्डूय जाय.
+password	पासवर्ड बदलात
+password_body	तुमचो सद्याचो ॲप पासवर्ड घालात, मागीर नवो पासवर्ड दोन फावटीं. पोरने बॅकअप पोरन्या पासवर्डानूच उगडटात, देखून हाचे उपरांत नवो बॅकअप एक्सपोर्ट करात.
+about	Ghal Bol विशीं
+about_body	एंड-टू-एंड एनक्रिप्ट केल्लो मेसेंजर. दर एक डिव्हायस आपलो चॅट रेकॉर्ड आपूणूच दवरता.
+no_status	स्टेटस घाला ना
+save_backup	तुमचो बॅकअप सांबाळात
+save_backup_body	चॅट वापरचे पयलीं एनक्रिप्ट केल्लो बॅकअप सांबाळात. हो बॅकअप आनी तुमचो ॲप पासवर्ड नासतना ही वळख परत मेळोवंक जायना.
+back	फाटीं
+join_go	जोडात
+add_go	संपर्क जोडात
+add_short	जोडात
+toggle	ब्लॉक बदलात
+refresh	ताजें करात
+show_key	की दाखयात
+save	बॅकअप सांबाळात
+change	पासवर्ड बदलात
+save_status	स्टेटस सांबाळात
+speaker	स्पीकर
+speaker_off	स्पीकर बंद
+must_save	फुडें वचचे पयलीं बॅकअप सांबाळात.
+enter_password	पयलीं ह्या बॅकअपाचो ॲप पासवर्ड घालात.
+choose_file	कीस्टोर बॅकअप फायल वेंचात.
+press_back_again_exit	भायर सरपाक परत फाटीं दामात
+added	संपर्क जोडलो
+saved_prefix	सांबाळ्ळें
+create_identity	वळख तयार करात
+import_identity	वळख इम्पोर्ट करात
+hint_unlock	हें डिव्हायस अनलॉक करपाक तुमचो पासवर्ड घालात.
+hint_unlock_long	हें डिव्हायस अनलॉक करपाक तुमचो पासवर्ड घालात. ॲप पासवर्ड ह्या डिव्हायसाचेर तुमची वळख एनक्रिप्ट करता आनी तो केन्नाच खंयच्याय सर्वराक धाडना.
+hint_create	एक पासवर्ड आनी अल्गोरिदम वेंचात. ॲप पासवर्ड ह्या डिव्हायसाचेर तुमची वळख एनक्रिप्ट करता आनी तो केन्नाच खंयच्याय सर्वराक धाडना.
+hint_import_key	एक प्रायव्हेट की पेस्ट करात आनी ताचो अल्गोरिदम वेंचात (secp256k1, ed25519 वा ecdsa-p256).
+import_existing_key	आसपाची की इम्पोर्ट करात
+create_new_identity	नवी वळख तयार करात
+password_hint	पासवर्ड
+private_key_hex	प्रायव्हेट की (हेक्स)
+show	दाखयात
+hide	लिपयात
+unlock_with_biometrics	बायोमेट्रिकान अनलॉक करात
+delete_identity	ह्या डिव्हायसाचेर वळख काडून उडयात
+import_keystore_backup	कीस्टोर बॅकअप इम्पोर्ट करात
+import_backup_body	पुराय कीस्टोर JSON पेस्ट करात (ghalbol-keystore.json नांवान सांबाळिल्ली फायल). अनलॉक स्क्रीनार तुमी घालतात तोच ॲप पासवर्ड वापरात.
+import	इम्पोर्ट
+choose_keystore_backup	तुमचो कीस्टोर बॅकअप वेंचात
+still_unlocking	अजून अनलॉक जाता…
+unlocking	अनलॉक जाता…
+waiting_for_biometrics	बायोमेट्रिकाची वाट पळयता…
+locked_hint	चॅट पळोवंक तुमचो पासवर्ड घालात. नेटवर्क जोडिल्लें उरता.
+save_backup_first_body	तुमी एनक्रिप्ट केल्लो बॅकअप एक्सपोर्ट करीसर ही वळख फकत ह्याच डिव्हायसाचेर आसा. तो सांबाळात, मागीर फायल आनी तुमचो ॲप पासवर्ड एकठांय दवरात.
+search_contacts	संपर्क सोदात…
+no_chats_yet	अजून चॅट नात
+no_chats_body	1:1 चॅट सुरू करपाक QR स्कॅन करात वा आमंत्रण पेस्ट करात.
+no_matches	कांयच मेळूंक ना
+try_different_search	दुसरें कितें सोदून पळयात.
+select_a_chat	एक चॅट वेंचात
+tap_to_open_chat	चॅट उगडपाक दामात
+you_key	तुमी  {key}
+you	तुमी
+contact	संपर्क
+unknown	अज्ञात
+message	संदेश
+no_messages_yet	अजून संदेश नात
+scan	स्कॅन
+trust_unknown_text	तुमी ह्या मनशाक अजून संपर्कांत जोडूंक ना.
+download	डाउनलोड
+open	उगडात
+save_short	सांबाळात
+file	फायल
+downloaded	डाउनलोड जालें
+downloading	डाउनलोड जाता…
+tap_download	«डाउनलोड» दामात
+playing	वाजता
+voice_note_secs	व्हॉयस नोट  {secs} सेकंद
+voice_note_progress	व्हॉयस नोट  {elapsed} / {total}
+release_to_send	{time} · धाडपाक सोडात
+unmute	अनम्यूट
+send_a_file	फायल धाडात
+joining	जोडटा…
+contacts_pane_body	तुमी चॅट करतात ते लोक. पब्लिक की वरवीं जोडात, नांव बदलात वा काडात. ब्लॉक करप फकत ह्या डिव्हायसाचेर लागू जाता.
+nav_contacts	संपर्क — पब्लिक की वरवीं जोडात, नांव बदलात वा काडात
+nav_blocked	ब्लॉक केल्ले संपर्क — तुमी ह्या डिव्हायसाचेर ब्लॉक केल्ले लोक
+contacts_help_no_chat	त्या संपर्काचें नांव बदलपाक वा ताका काडपाक पयलीं ताचें चॅट उगडात. नांव बदलपाक «डिस्प्ले नांव» हांगा नवें नांव बरयात आनी «सांबाळात» दामात; काडपाक नांव रितें दवरून «सांबाळात» दामात.
+contacts_help_open_chat	उगडें चॅट: {key}\n«डिस्प्ले नांव» हांगा नवें नांव बरयात → नांव बदलपाक «सांबाळात».\nनांव पुसून «सांबाळात» दामल्यार संपर्क काडटलो.
+invite_pane_body	तुमचें आमंत्रण शेअर करात, जाका लागून सोयरो तुमची पब्लिक की सांबाळून तुमकां कॉल करूंक शकता. तुमकां पयलीं ताची की जाय ना.
+show_qr_invitation	QR आमंत्रण दाखयात
+copy_invitation_link	आमंत्रण लिंक कॉपी करात
+copy_public_key	पब्लिक की कॉपी करात
+join_someone	कोणाकूय जोडात
+nav_paste_invite	आमंत्रण लिंक वा ghalbol:// URI पेस्ट करात
+nav_scan_invite	कॅमेऱ्यान आमंत्रण QR स्कॅन करात
+nav_qr_picture	QR फोटोवरवीं जोडात — PNG वा JPEG
+your_qr_invitation	तुमचें QR आमंत्रण
+invite_qr_body	QR मदीं तुमचें https://ghalbol.com आमंत्रण आसा (पब्लिक की आनी डिस्प्ले नांव). दुसरो मनीस «जोडात» दामून हो कोड स्कॅन करता, वा लिंक पेस्ट करता.
+copy_link	लिंक कॉपी करात
+invitation_link	आमंत्रण लिंक
+scan_body	कॅमेरा Ghal Bol आमंत्रण QR कडेन धरात (https://ghalbol.com/connect/… वा ghalbol://). सकयल लायव्ह प्रिव्ह्यू आसा; आमंत्रण वाचमेरेन वा तुमी «फाटीं» वचमेरेन स्कॅन चालू उरता.
+scan_again	परत स्कॅन करात
+choose_qr_picture	QR फोटो वेंचात
+pictures	फोटो
+your_identity	तुमची वळख
+identity_blurb	QR आनी आमंत्रण लिंकांनी तुमच्या वळखीची पब्लिक की आसता — आयपी पत्तो न्हय. कोणेंय तुमकां जोडल्या उपरांत, ॲप तुमकां कोऑर्डिनेशन, एकूच Wi‑Fi, वा तुमी तांकां जोडल्यार सोदून काडटा.
+identity_detail	नेमस्पेस: {namespace}\nवळख (ही शेअर करात):\n{key}
+display_name_title	आमंत्रणांचेर डिस्प्ले नांव
+display_name_help	तुमचो QR स्कॅन करतना सोयऱ्यांक दिसपी ऐच्छीक नांव. ह्या डिव्हायसाचेर सांबाळटात.
+your_name_optional	तुमचें नांव (ऐच्छीक)
+save_display_name	डिस्प्ले नांव सांबाळात
+backup_title	बॅकअप आनी प्रायव्हेट की
+nav_show_key	प्रायव्हेट की दाखयात
+nav_export_backup	बॅकअप एक्सपोर्ट करात
+nav_change_password	पासवर्ड बदलात
+enable_biometric_unlock	बायोमेट्रिक अनलॉक सुरू करात
+disable_biometric_unlock	बायोमेट्रिक अनलॉक बंद करात
+secret_help	गुपीत की पळोवंक ॲप पासवर्ड गरजेचो. बॅकअप तुमच्या पासवर्डा वांगडा सांबाळून दवरात.
+nav_language	भास — ह्या ॲपाची डिस्प्ले भास
+nav_delivery	डिलिव्हरी स्टोरेज
+nav_log	ॲप लॉग — सेशन तपासणी
+nav_about	उपलब्धताय आनी विशीं
+language_body	ह्या ॲपा खातीर भास वेंचात. मूळ लिपयेंत नांवां दाखोवंक ॲपांतले फॉन्ट गरजेचे.
+current_password	सद्याचो पासवर्ड
+new_password	नवो पासवर्ड
+confirm_new_password	नवो पासवर्ड परत घालात
+paste_keystore_backup	कीस्टोर JSON बॅकअप पेस्ट करात
+public_key	पब्लिक की
+display_name	डिस्प्ले नांव
+custom_status	आपलो स्टेटस
+status_available	उपलब्ध
+status_busy	वावरांत
+status_away	पयस
+status_in_call	कॉलार
+clear	पुसात
+biometric_unlock	बायोमेट्रिक अनलॉक
+biometric_body	तुमचो ॲप पासवर्ड घालात, मागीर बोटाचो ठसो वा तोंड वापरून खात्री करात. तुमचो पासवर्ड Android Keystore मदीं एनक्रिप्ट जावन उरता; तुमी खंयच्याय वेळार पासवर्डान अनलॉक करूंक शकतात.
+enable	सुरू करात
+loading_delivery_mailbox	डिलिव्हरी मेलबॉक्स लोड जाता…
+extending_ttl	TTL वाडयता…
+changing_password	पासवर्ड बदलता…
+notify_new_message	नवो संदेश
+notify_voice_message	व्हॉयस संदेश
+notify_file	फायल
+notify_open_app	Ghal Bol उगडात
+notify_incoming_call	येवपी कॉल
+notify_calling	{name} कॉल करता
+notify_calling_tap_desktop	{name} कॉल करता — Ghal Bol मदीं जाप दिवपाक दामात
+notify_unlock_to_receive	संदेश मेळोवंक तुमचो पासवर्ड घालात
+notify_boot_title	Ghal Bol बंद आसा — तुमकां संदेश वा कॉल मेळचे नात
+notify_boot_body	तुमचो फोन परत सुरू जालो, देखून Ghal Bol थांबलें. तें उगडपाक आनी अनलॉक करपाक हांगा दामात. तुमी तशें करीसर नवे संदेश आनी कॉल तुमचे मेरेन पावचे नात.
+notify_update_title	Ghal Bol अपडेट जालें — संदेश मेळत रावपाक तें उगडात
+notify_update_body	अपडेटान Ghal Bol बंद केलें. तें उगडपाक आनी अनलॉक करपाक हांगा दामात. तुमी तशें करीसर नवे संदेश आनी कॉल तुमचे मेरेन पावचे नात.
+biometric_prompt_title	Ghal Bol अनलॉक करात
+biometric_prompt_subtitle	बायोमेट्रिकान खात्री करात
+biometric_use_password	पासवर्ड वापरात
+fmt_error_detail	{reason} ({detail})
+err_camera	कॅमेरा वापरूंक जालो ना.
+err_video	व्हिडिओ धाडूंक वा दाखोवंक जालो ना.
+err_sound	आवाज रेकॉर्ड करूंक वा वाजोवंक जालो ना.
+err_voice_note	व्हॉयस संदेश रेकॉर्ड करूंक, धाडूंक वा वाजोवंक जालो ना.
+err_call	कॉल जोडूंक वा चालू दवरूंक जालो ना.
+err_file	फायल धाडूंक, मेळोवंक वा सांबाळूंक जाली ना.
+err_picture	फोटो वाचूंक जालो ना.
+err_invite	हें आमंत्रण वाचूंक जालें ना.
+err_identity	तुमची वळख उगडूंक वा सांबाळूंक जाली ना.
+err_security	एक सुरक्षा तपासणी फेल जाली.
+err_network	Ghal Bol नेटवर्का मेरेन पावूंक जालें ना.
+err_message	संदेशाचेर प्रक्रिया करूंक जाली ना.
+err_storage	ह्या डिव्हायसाचेर डेटा वाचूंक वा बरोवंक जालो ना.
+err_other	कितेंतरी चुकलें.
+msg_algorithm_line	अल्गोरिदम: {name}
+msg_app_password_required	ॲप पासवर्ड गरजेचो.
+msg_app_password_too_long	ॲप पासवर्ड चड लांब आसा.
+msg_app_namespace_required	ॲप नेमस्पेस गरजेचें.
+msg_invalid_app_namespace	ॲप नेमस्पेस चुकीचें.
+msg_too_many_unlock_attempts	अनलॉक करपाचे चड प्रयत्न जाले. थोड्या वेळान परत प्रयत्न करात.
+msg_wrong_password	चुकीचो पासवर्ड, वा सांबाळिल्लो डेटा बिगडला.
+msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध ना.
+msg_biometric_enabled	बायोमेट्रिक अनलॉक सुरू जालें. तुमी वळखीच्या स्क्रीनावयल्यान अनलॉक करूंक शकतात.
+msg_identity_deleted	ह्या डिव्हायसावयल्यान वळख काडून उडयली
+msg_backup_imported	बॅकअप इम्पोर्ट जालो
+msg_backup_saved_path	{path} हांगा सांबाळ्ळें. ही फायल आनी तुमचो ॲप पासवर्ड सांबाळून दवरात. पोरने बॅकअप ते एक्सपोर्ट करतना आशिल्ल्या पासवर्डानूच उगडटात.
+msg_backup_saved_downloads	डाउनलोड्स मदीं ghalbol-keystore.json नांवान सांबाळ्ळें (ॲप फायलींनीय दवरलां). ही फायल आनी तुमचो ॲप पासवर्ड सांबाळून दवरात. पोरने बॅकअप ते एक्सपोर्ट करतना आशिल्ल्या पासवर्डानूच उगडटात.
+msg_backup_file_too_large	बॅकअप फायल {mb} MB परस व्हडली आसा
+msg_backup_paste_too_large	पेस्ट केल्लो बॅकअप {mb} MB परस व्हडलो आसा
+msg_paste_keystore_backup	कीस्टोर JSON बॅकअप पेस्ट करात.
+msg_not_a_backup_json	हें Ghal Bol कीस्टोर बॅकअप JSON भशेन दिसना.
+msg_not_a_backup_file	ही फायल कीस्टोर बॅकअप JSON न्हय.
+msg_reveal_key_warning	जाचे कडेन ही की आनी तुमचो पासवर्ड आसा, तो ही वळख चलोवंक शकता.
+msg_password_changed	पासवर्ड बदल्लो. नवो बॅकअप एक्सपोर्ट करात. पोरने बॅकअप पोरन्या पासवर्डानूच उगडटात.
+msg_enter_current_and_new	सद्याचो पासवर्ड आनी एक नवो पासवर्ड घालात.
+msg_passwords_do_not_match	नवो पासवर्ड आनी खात्रेचो पासवर्ड जुळनात.
+msg_choose_different_password	दुसरो पासवर्ड वेंचात.
+msg_still_changing_password	पासवर्ड अजून बदलता…
+msg_unlock_to_send	संदेश धाडपाक अनलॉक करात.
+msg_unlock_app_to_send	संदेश धाडपाक ॲप अनलॉक करात.
+msg_select_chat_first	पयलीं एक चॅट वेंचात
+msg_message_too_long	संदेश चड लांब आसा (चडांत चड {kb} KB).
+msg_could_not_load_chat	चॅट लोड जालें ना: {error}
+msg_network_error	नेटवर्क: {error}
+msg_paste_invitation	आमंत्रण लिंक पेस्ट करात.
+msg_join_in_progress	जोडपाचें काम आदींच चालू आसा.
+msg_could_not_start_join	जोडप सुरू जावंक ना.
+msg_joined	{key} वांगडा जोडलें
+msg_contact_added	संपर्क जोडलो
+msg_added	जोडलें
+msg_removed	काडलें
+msg_renamed	नांव बदल्लें
+msg_blocked	ब्लॉक केलें
+msg_unblocked	अनब्लॉक केलें
+msg_open_chat_first	पयलीं चॅट उगडात, मागीर त्या संपर्काचें नांव बदलात वा ताका काडात.
+msg_invitation_link_empty	आमंत्रण लिंक रितो आसा.
+msg_invitation_copied	आमंत्रण कॉपी जालें
+msg_invitation_copied_join	आमंत्रण कॉपी जालें. दुसऱ्या डिव्हायसाचेर «जोडात» हांगा पेस्ट करात.
+msg_public_key_copied	पब्लिक की कॉपी जाली
+msg_point_camera	कॅमेरा आमंत्रण QR कडेन धरात…
+msg_scan_stopped	स्कॅन थांबलें
+msg_no_picture_chosen	फोटो वेंचूंक ना
+msg_no_picture_was_chosen	खंयचोच फोटो वेंचूंक ना.
+msg_no_file_chosen	खंयचीच फायल वेंचूंक ना.
+msg_no_qr_in_picture	त्या फोटोंत QR कोड ना
+msg_qr_scan_not_available	ह्या डिव्हायसाचेर कॅमेऱ्यान QR स्कॅन उपलब्ध ना
+msg_qr_picture_not_available	ह्या डिव्हायसाचेर QR फोटो वाचपाची सुविधा उपलब्ध ना
+msg_picture_too_large	फोटो स्कॅन करपाक चड व्हडलो आसा.
+msg_picture_resolution_too_high	फोटोचें रिझोल्यूशन स्कॅन करपाक चड जास्त आसा.
+msg_empty_picture	फोटो रितो आसा.
+msg_file_path_not_allowed	त्या फायलीच्या वाटेक परवानगी ना.
+msg_chosen_file_too_large	वेंचिल्ली फायल {mb} MB परस व्हडली आसा
+msg_file_queued	फायल रांगेंत घाली
+msg_downloading	डाउनलोड जाता
+msg_resent	परत धाडलें
+msg_opened	उगडलें
+msg_playing	वाजता
+msg_stopped	थांबलें
+msg_saved_to	{path} हांगा सांबाळ्ळें
+msg_saved_to_downloads_as	डाउनलोड्स मदीं {name} नांवान सांबाळ्ळें
+msg_could_not_save_attachment	अटॅचमेंट सांबाळूंक जाली ना: {error}
+msg_attachment_missing	अटॅचमेंट फायल मेळना
+msg_attachment_too_large_to_save	अटॅचमेंट फायल सांबाळपाक चड व्हडली आसा
+msg_attachment_too_large	अटॅचमेंट फायल चड व्हडली आसा.
+msg_attachment_empty	अटॅचमेंट रिती आसा.
+msg_attachment_offer_expired	अटॅचमेंटाच्या ऑफराची मुदत सोंपली.
+msg_attachment_offer_not_found	अटॅचमेंटाची ऑफर मेळूंक ना.
+msg_attachment_fetch_in_progress	अटॅचमेंट आदींच डाउनलोड जाता.
+msg_file_not_on_device	ही फायल अजून ह्या डिव्हायसाचेर ना.
+msg_no_failed_to_resend	परत धाडपाक एकूय फेल जाल्लो संदेश ना.
+msg_recording_too_short	रेकॉर्डिंग चड ल्हान आसा
+msg_recording_discarded	रेकॉर्डिंग रद्द केलें
+msg_recording_empty	रेकॉर्डिंग रितें आसा.
+msg_voice_note_sent	व्हॉयस नोट धाडली
+msg_microphone_on	मायक्रोफोन सुरू
+msg_microphone_off	मायक्रोफोन बंद
+msg_microphone_unavailable	मायक्रोफोन उपलब्ध ना
+msg_no_microphone	मायक्रोफोन मेळूंक ना.
+msg_no_speaker	स्पीकर मेळूंक ना.
+msg_no_output_device	आवाज आयकोवपाक खंयचेंच डिव्हायस मेळूंक ना.
+msg_no_camera	कॅमेरा मेळूंक ना.
+msg_camera_still_stopping	कॅमेरा अजून बंद जाता — परत प्रयत्न करात
+msg_camera_flip_android_only	कॅमेरा बदलप फकत Android चेर व्हिडिओ कॉल चालू आसतना उपलब्ध आसा
+msg_no_video_camera_to_flip	बदलपाक चालू व्हिडिओ कॅमेरा ना
+msg_no_active_call	चालू कॉल ना
+msg_no_active_call_lower	चालू कॉल ना.
+msg_no_incoming_call	येवपी कॉल ना
+msg_no_call_to_accept	स्वीकारपाक कॉल ना.
+msg_no_outgoing_call	वचपी कॉल ना.
+msg_call_already_active	ह्या संपर्का वांगडा आदींच कॉल चालू आसा.
+msg_too_many_calls	एकाच वेळार चड कॉल चालू आसात.
+msg_peer_busy	दुसरो मनीस वावरांत आसा.
+msg_no_connect_session	दुसऱ्या मनशा वांगडा अजून कनेक्शन जावंक ना.
+msg_no_connect_session_wait	दुसऱ्या मनशा वांगडा अजून कनेक्शन जावंक ना — जोडमेरेन वाट पळयात.
+msg_message_empty	संदेश रितो आसा.
+msg_message_body_empty	संदेशांत कांयच बरयलां ना.
+msg_public_key_invalid	पब्लिक की योग्य ना.
+msg_invalid_peer	हो संपर्क योग्य ना.
+msg_invalid_recipient	मेळोवपी योग्य ना.
+msg_peer_is_self	तुमी स्वताकच संपर्क म्हूण जोडूंक शकनात.
+msg_not_an_invite	हें Ghal Bol आमंत्रण न्हय.
+msg_invite_too_long	आमंत्रण लिंक चड लांब आसा.
+msg_not_unlocked	ॲप अनलॉक ना.
+msg_identity_not_unlocked	वळख अनलॉक ना.
+msg_delivery_stopped	डिलिव्हरी थांबल्या.
+msg_p2p_not_running	कनेक्शन सेवा चालू ना.
+msg_not_available	हें उपलब्ध ना.
+msg_status_cleared	स्टेटस पुसलो
+msg_status_saved	स्टेटस सांबाळ्ळो: {status}
+msg_display_name_cleared	डिस्प्ले नांव पुसलें
+msg_display_name_saved	डिस्प्ले नांव सांबाळ्ळें — नव्या आमंत्रणांनी तें आसतलें
+msg_ttl_extended	TTL वाडयलो
+msg_no_log_lines	अजून लॉग ओळी नात.
+msg_delivery_mailbox	डिलिव्हरी मेलबॉक्स
+msg_delivery_connected	जोडलां: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	कोटा: {used} / {total} ({percent}%)
+msg_delivery_stored	सांबाळिल्ले संदेश: {count}
+msg_alternate_path	Ghal Bol मेरेन पावपाक दुसरी वाट वापरता.
+msg_no_network	नेटवर्क ना — डिव्हायस ऑनलायन जायमेरेन संदेश रांगेंत उरतले.
+msg_network_blocked_locally	हें नेटवर्क थळाराच ब्लॉक जाल्लें दिसता (Wi‑Fi लॉगिन वा DNS). संदेश रांगेंत उरतले.
+msg_hosts_blocked	ह्या नेटवर्काचेर Ghal Bol सर्वर ब्लॉक जाल्ले दिसतात. Tor उपलब्ध आसल्यार दुसरी वाट पळयता.
+msg_delivery_offline	डिलिव्हरी ऑफलायन — संदेश रांगेंत आसा; मेलबॉक्स मेरेन पावतकच दुसऱ्या मनशाक मेळटलो.
+msg_delivery_offline_error	डिलिव्हरी ऑफलायन — संदेश रांगेंत आसा. {error}
+msg_queued_until_online	ऑनलायन जायमेरेन रांगेंत
+msg_banner_incoming	येवपी कॉल · {name}
+msg_banner_calling	{name} हांका कॉल करता…
+msg_banner_connecting	जोडटा · {name}
+msg_banner_voice	व्हॉयस कॉल · {name} · एंड-टू-एंड एनक्रिप्ट केल्लो
+msg_banner_video	व्हिडिओ कॉल · {name} · एंड-टू-एंड एनक्रिप्ट केल्लो
+msg_calling	कॉल करता…
+msg_preview_voice	व्हॉयस संदेश {time}
+msg_preview_available	उपलब्ध
+msg_preview_busy	वावरांत
+msg_preview_away	पयस
+msg_preview_in_call	कॉलार
+msg_call_voice	व्हॉयस कॉल
+msg_call_video	व्हिडिओ कॉल
+msg_call_missed_voice	चुकिल्लो व्हॉयस कॉल
+msg_call_missed_video	चुकिल्लो व्हिडिओ कॉल
+msg_call_cancelled	{kind} · रद्द
+msg_call_duration	{kind} · {time}

@@ -1,0 +1,128 @@
+# ca. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Menú
+close	Tanca
+nav_site	Lloc
+nav_messenger	Missatger
+nav_linux	Linux
+privacy	Privadesa
+nav_play	Play Store
+login	Inicia la sessió
+play	Play
+home	Inici
+account	Compte
+logout	Tanca la sessió
+terms	Condicions
+support	Assistència
+data_deletion	Supressió de dades
+cancellation	Cancel·lació
+about	Quant a nosaltres
+back_home	Torna a l'inici
+anonymous	Anònim
+home_title	Ghal Bol — missatger xifrat
+hero_title	Xat xifrat que és vostre.
+hero_lede	Trucades de text i de veu/vídeo 1:1 — sense número de telèfon, claus i transcripcions al vostre dispositiu.
+cta_see	Vegeu el missatger
+cta_play	Aconseguiu-lo a Play
+hero_alt	Ghal Bol: en temps real, privat, missatges i trucades d'igual a igual
+product_eyebrow	Producte
+product_title	Missatger Ghal Bol
+product_lead	El producte que surt sota la marca Ghal Bol — text xifrat d'igual a igual, confirmacions de lliurament i de lectura, i trucades natives de veu i vídeo entre iguals en línia. El nom públic de l'aplicació és Ghal Bol (com.ghalbol).
+feat_e2e_title	Xat d'extrem a extrem
+feat_e2e_body	Els missatges es segellen al vostre dispositiu. La bústia de lliurament només guarda text xifrat opac fins que el destinatari el confirma.
+feat_call_title	Trucades de veu i vídeo
+feat_call_body	Les trucades es connecten d'igual a igual a LAN quan és possible; si no, a través d'un pont lleuger de coordinació que no desxifra mai els mitjans.
+feat_id_title	Identitat de l'aparell
+feat_id_body	Cada instal·lació crea una identitat criptogràfica local. Convideu amb QR o enllaç — sense número de telèfon ni inici de sessió social.
+cta_google_play	Google Play
+cta_linux_dl	Baixada de Linux
+invite_eyebrow	Ghal Bol · Invitacions
+invite_band_title	Escanegeu una vegada. Connecteu-vos quan sigueu en línia.
+invite_lead	El convidat escaneja el QR de l'amfitrió (o obre un enllaç d'invitació). El convidat desa la clau pública de l'amfitrió i truca. Mai no cal un QR per les dues bandes.
+invite_step1	Compartiu l'enllaç https://ghalbol.com/connect/… o el QR des d'Invitació a Ghal Bol.
+invite_step2	L'obren a Ghal Bol (o l'instal·len primer des de Play / Linux).
+invite_step3	Quan tots dos són accessibles, el xat i les trucades es connecten — per a les trucades els camins LAN i WAN van en paral·lel.
+plat_eyebrow	Ghal Bol · Plataformes
+plat_title	Avui Android i Linux
+plat_lead	Els paquets de Windows es construeixen des del mateix espai de treball. La baixada pública d'aquest lloc és el paquet d'escriptori Linux; Android surt a Google Play com a com.ghalbol.
+plat_android	Android
+plat_android_body	Instal·leu Ghal Bol des de Play. Els App Links verificats obren les invitacions directament a l'aplicació quan és possible.
+cta_open_play	Obre Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Extraieu l'arxiu de la versió i després ./install.sh (per usuari) o ./run.sh per provar-ho al lloc.
+names_eyebrow	Noms
+names_title	Marca registrada, empresa, marca
+names_body	Gotigin és la marca registrada (On la tecnologia es troba amb el descobriment). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED és l'empresa. Ghal Bol és la marca dels productes de comunicació; aquest lloc és ghalbol.com. El missatger és el que surt avui. Els noms dels paquets i el domini es queden en ghalbol — una paraula. No hi ha una marca a part en camel-case.
+linux_eyebrow	Escriptori
+linux_title	Ghal Bol per a Linux
+linux_lead	Paquet de producció x86_64. Extraieu l'arxiu i executeu ./install.sh (per usuari, a ~/.local) o ./run.sh per provar-ho al lloc.
+linux_download	Baixeu el paquet Linux
+invite_kicker	Invitació
+invite_h1	Uniu-vos a Ghal Bol
+invite_embedded_title	Obert dins d'una altra aplicació (p. ex. WhatsApp)
+invite_embedded_body	Aquest navegador integrat no pot obrir Ghal Bol. Toqueu el menú i obriu aquesta pàgina a Chrome, o copieu l'enllaç de l'aplicació i enganxeu-lo a Ghal Bol → Uneix-t'hi.
+invite_hint	Toqueu Obre a Ghal Bol a sota. Si no passa res, copieu l'enllaç de l'aplicació i enganxeu-lo a Ghal Bol (Uneix-t'hi).
+invite_open	Obre a Ghal Bol
+copy_web	Copia l'enllaç web
+copy_app	Copia l'enllaç de l'aplicació
+invite_install	Instal·la l'aplicació
+invite_bad	Feu servir un enllaç com https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} copiat
+copy_prompt	Copia aquest {label}
+label_web	Enllaç web
+label_app	Enllaç de l'aplicació
+acct_page_title	Compte — Ghal Bol
+acct_home_aria	Inici de Ghal Bol
+acct_nav_aria	Principal
+acct_lede	Inicieu la sessió per a Ghal Bol. Totes les opcions — correu electrònic, Google, Microsoft, GitHub o telèfon.
+acct_continue_with	Continua amb el correu, un proveïdor o el telèfon.
+email	Correu electrònic
+acct_name_optional	Nom (opcional)
+acct_password	Contrasenya
+acct_continue	Continua
+acct_or_continue	o continua amb
+acct_federated	Inici de sessió federat
+acct_phone	Telèfon
+acct_mobile	Número de mòbil
+acct_phone_placeholder	+91…
+acct_send_sms	Envia el codi per SMS
+acct_sms_code	Codi SMS
+acct_confirm_code	Confirma el codi
+acct_signed_in	Sessió iniciada
+acct_signed_in_as	Sessió iniciada com a
+acct_status_label	Estat
+acct_resend_verify	Torna a enviar el correu de verificació
+acct_sign_out	Tanca la sessió
+err_invalid_email	Introdueix una adreça electrònica vàlida.
+err_weak_password	Fes servir una contrasenya d’almenys 6 caràcters.
+err_wrong_password	Contrasenya incorrecta.
+err_invalid_credential	El correu o la contrasenya no són correctes.
+err_popup_closed	S’ha tancat la finestra d’inici de sessió.
+err_cancelled	S’ha cancel·lat l’inici de sessió.
+err_unauthorized_domain	Aquest domini no està autoritzat per a Firebase Auth.
+err_not_allowed	Aquest mètode d’inici de sessió encara no està activat.
+err_too_many	Massa intents. Torna-ho a provar més tard.
+err_invalid_phone	Fes servir el número de telèfon complet amb el prefix del país (p. ex. +91…).
+err_bad_code	Aquest codi SMS és incorrecte o ha caducat.
+err_generic	Alguna cosa ha anat malament.
+acct_no_email	(sense correu)
+acct_email_verified	Correu verificat
+acct_email_unverified	El correu encara no està verificat — revisa la safata d’entrada
+acct_phone_signed_in	Sessió iniciada amb el telèfon
+acct_you_are_in	Has iniciat la sessió.
+acct_verify_sent	S'ha enviat el correu de verificació — reviseu la safata d'entrada
+notfound_title	Pàgina no trobada — Ghal Bol
+notfound_h1	Pàgina no trobada
+notfound_body	No hi ha res en aquesta adreça. Un enllaç d'invitació té l'aspecte de ghalbol.com/connect/… — comproveu que s'ha copiat sencer.
+acct_auth_timeout	No s’ha pogut connectar amb els serveis d’inici de sessió. Comprova la connexió a internet i actualitza la pàgina.
+acct_sms_expired	La sessió d'SMS ha caducat: demaneu un codi nou.
+lang_search_placeholder	Cerca entre {n} llengües…
+lang_search_label	Cerca llengües
+lang_no_match	Cap coincidència
+boot_loading	S’està carregant…
+boot_loading_pct	S’està carregant: {n} %
+boot_starting	S’està iniciant…
+boot_slow	Amb una connexió lenta pot trigar una mica més.
+boot_failed	No s’ha pogut carregar aquesta pàgina. Comprova la connexió.
+boot_failed_start	Aquesta pàgina no s’ha pogut iniciar. Prova de fer una recàrrega forçada.
+boot_no_webgl	Aquesta pàgina necessita WebGL, que està desactivat en aquest navegador.
+boot_reload	Torna a carregar

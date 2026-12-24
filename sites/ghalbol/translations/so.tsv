@@ -1,0 +1,128 @@
+# so. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Liiska
+close	Xir
+nav_site	Goob
+nav_messenger	Wariye
+nav_linux	Linux
+privacy	Asturnaanta
+nav_play	Play Store
+login	Soo gal
+play	Play
+home	Guriga
+account	Akoon
+logout	Ka bax
+terms	Shuruudaha
+support	Taageero
+data_deletion	Tirtiridda xogta
+cancellation	Joojinta
+about	Nagu saabsan
+back_home	Ku noqo guriga
+anonymous	Aan la aqoon
+home_title	Ghal Bol — wariye qarsoon
+hero_title	Sheeko qarsoon oo adiga kuu ah.
+hero_lede	Qoraal iyo wicitaanno cod/muuqaal 1:1 — lambarka taleefan la'aan, furayaasha iyo qoraalada qalabkaaga.
+cta_see	Eeg wariyaha
+cta_play	Ka hel Play
+hero_alt	Ghal Bol: waqti dhab ah, gaar ah, farriimo iyo wicitaanno qalab ilaa qalab
+product_eyebrow	Alaab
+product_title	Wariyaha Ghal Bol
+product_lead	Alaabta ka soo baxda summadda Ghal Bol — qoraal qarsoon qalab ilaa qalab, xaqiijinta gudbinta iyo akhriska, iyo wicitaanno cod iyo muuqaal oo asal ah oo u dhexeeya kuwa khadka ku jira. Magaca dadweynaha ee app-ka waa Ghal Bol (com.ghalbol).
+feat_e2e_title	Sheeko dhammaad ilaa dhammaad
+feat_e2e_body	Farriimaha waxaa lagu shaabadeeyaa qalabkaaga. Sanduuqa gudbinta wuxuu hayaa oo keliya qoraal qarsoon oo aan la arki karin ilaa qaataha uu xaqiijiyo.
+feat_call_title	Wicitaanno cod iyo muuqaal
+feat_call_body	Wicitaannadu waxay isku xiraan qalab ilaa qalab LAN marka ay suurtagal tahay, haddii kale buundo isku-duwid fudud oo aan waligeed furin warbaahinta.
+feat_id_title	Aqoonsiga qalabka
+feat_id_body	Rakibid kasta waxay abuurtaa aqoonsi qarsoodi ah oo maxalli ah. Ku casuun QR ama xiriir — lambarka taleefan la'aan iyo gelitaan bulsho la'aan.
+cta_google_play	Google Play
+cta_linux_dl	Soo dejinta Linux
+invite_eyebrow	Ghal Bol · Casuumado
+invite_band_title	Hal mar iskaanka. Ku xir markaad khadka ku jirto.
+invite_lead	Martidu waxay iskaanka QR martigeliyaha (ama waxay furtaa xiriir casuumaad). Martidu waxay kaydisaa furaha dadweynaha ee martigeliyaha oo way wacdaa. QR labada dhinac waligeed looma baahna.
+invite_step1	La wadaag xiriirkaaga https://ghalbol.com/connect/… ama QR Casuumaadda Ghal Bol.
+invite_step2	Waxay ku furayaan Ghal Bol (ama marka hore waxay ka rakibaan Play / Linux).
+invite_step3	Marka labaduba la gaari karo, sheekada iyo wicitaannadu way isku xiraan — wicitaannada waddooyinka LAN iyo WAN way wada socdaan.
+plat_eyebrow	Ghal Bol · Madallo
+plat_title	Maanta Android iyo Linux
+plat_lead	Xirmooyinka Windows waxaa laga dhisaa goobta shaqada isla. Soo dejinta dadweynaha ee goobtan waa xirmada miiska Linux; Android waxay ka soo baxdaa Google Play sida com.ghalbol.
+plat_android	Android
+plat_android_body	Ka rakib Ghal Bol Play. App Links la xaqiijiyay waxay casuumadaha si toos ah ugu furtaa app-ka marka ay suurtagal tahay.
+cta_open_play	Fur Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Ka fur kaydka sii-deynta, ka dib ./install.sh (isticmaale kasta) ama ./run.sh si aad meesha ugu tijaabiso.
+names_eyebrow	Magacyo
+names_title	Summad ganacsi, shirkad, summad
+names_body	Gotigin waa summadda ganacsiga (Meesha tignoolajiyadu ay la kulanto daahfurka). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED waa shirkadda. Ghal Bol waa summadda alaabada isgaarsiinta; goobtani waa ghalbol.com. Wariyaha ayaa maanta soo baxaya. Magacyada xirmada iyo bogga way sii ahaanayaan ghalbol — hal eray. Ma jiro summad camel-case oo gooni ah.
+linux_eyebrow	Miiska
+linux_title	Ghal Bol ee Linux
+linux_lead	Xirmo wax-soo-saar x86_64. Ka fur kaydka ka dibna socodsii ./install.sh (isticmaale kasta, gudaha ~/.local) ama ./run.sh si aad meesha ugu tijaabiso.
+linux_download	Soo deji xirmada Linux
+invite_kicker	Casuumaad
+invite_h1	Ku biir Ghal Bol
+invite_embedded_title	Lagu furay gudaha app kale (tusaale WhatsApp)
+invite_embedded_body	Browser-kan ku dhex jira ma furi karo Ghal Bol. Taabo liiska oo boggan ku fur Chrome, ama koobi xiriirka app-ka oo ku dheji Ghal Bol → Ku biir.
+invite_hint	Hoos taabo Ku fur Ghal Bol. Haddii waxba dhicin, koobi xiriirka app-ka oo ku dheji Ghal Bol (Ku biir).
+invite_open	Ku fur Ghal Bol
+copy_web	Koobi xiriirka webka
+copy_app	Koobi xiriirka app-ka
+invite_install	Rakib app-ka
+invite_bad	Isticmaal xiriir sida https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} waa la koobiyey
+copy_prompt	Koobi {label} kan
+label_web	Xiriirka webka
+label_app	Xiriirka app-ka
+acct_page_title	Akoon — Ghal Bol
+acct_home_aria	Guriga Ghal Bol
+acct_nav_aria	Aasaasi
+acct_lede	Soo gal Ghal Bol. Doorashooyin buuxa — iimayl, Google, Microsoft, GitHub, ama taleefan.
+acct_continue_with	Ku sii wad iimayl, bixiye ama taleefan.
+email	Iimayl
+acct_name_optional	Magac (ikhtiyaari)
+acct_password	Furaha sirta
+acct_continue	Sii wad
+acct_or_continue	ama ku sii wad
+acct_federated	Galitaan la isku xiray
+acct_phone	Taleefan
+acct_mobile	Lambarka mobilka
+acct_phone_placeholder	+91…
+acct_send_sms	Dir koodhka SMS
+acct_sms_code	Koodhka SMS
+acct_confirm_code	Xaqiiji koodhka
+acct_signed_in	Waad gashay
+acct_signed_in_as	Waxaad ku soo gashay
+acct_status_label	Xaaladda
+acct_resend_verify	Dib u dir iimaylka xaqiijinta
+acct_sign_out	Ka bax
+err_invalid_email	Geli ciwaan iimayl oo sax ah.
+err_weak_password	Isticmaal furaha sirta oo ugu yaraan 6 xaraf leh.
+err_wrong_password	Furaha sirta waa khalad.
+err_invalid_credential	Iimaylka ama furaha sirta waa khalad.
+err_popup_closed	Daaqadda soo galitaanka waa la xiray.
+err_cancelled	Soo galitaanka waa la joojiyay.
+err_unauthorized_domain	Domain-kan looma oggolaan Firebase Auth.
+err_not_allowed	Habkaas soo galitaanku weli lama shidin.
+err_too_many	Isku dayo aad u badan. Mar kale isku day hadhow.
+err_invalid_phone	Isticmaal lambarka taleefanka oo dhammaystiran oo leh koodhka waddanka (tusaale +91…).
+err_bad_code	Koodhkaas SMS waa khalad ama wuu dhacay.
+err_generic	Wax baa khaldamay.
+acct_no_email	(iimayl ma jiro)
+acct_email_verified	Iimaylka waa la xaqiijiyay
+acct_email_unverified	Iimaylka weli lama xaqiijin — eeg sanduuqa fariimahaaga
+acct_phone_signed_in	Waxaad ku gashay taleefan
+acct_you_are_in	Waad soo gashay.
+acct_verify_sent	Iimaylka xaqiijinta waa la diray — eeg sanduuqa fariimahaaga
+notfound_title	Bogga lama helin — Ghal Bol
+notfound_h1	Bogga lama helin
+notfound_body	Cinwaankan waxba kuma jiraan. Xiriirka casuumaadda wuxuu u eg yahay ghalbol.com/connect/… — hubi in si buuxda loo koobiyey.
+acct_auth_timeout	Lama gaari karin adeegyada soo galitaanka. Hubi xiriirka internetkaaga, kadibna cusboonaysii bogga.
+acct_sms_expired	Fadhiga SMS wuu dhacay — codso koodh cusub.
+lang_search_placeholder	Ka raadi {n} luqadood…
+lang_search_label	Raadi luqadaha
+lang_no_match	Ma jiro wax u dhigma
+boot_loading	Waa la soo rarayaa…
+boot_loading_pct	Waa la soo rarayaa {n}%
+boot_starting	Waa la bilaabayaa…
+boot_slow	Xiriir gaabis ah wuxuu qaadan karaa waqti yar oo dheeraad ah.
+boot_failed	Boggan lama soo rari karin. Hubi xiriirka internetkaaga.
+boot_failed_start	Boggan ma bilaabmi karin. Isku day inaad si buuxda u cusboonaysiiso bogga.
+boot_no_webgl	Boggan wuxuu u baahan yahay WebGL, oo daalacahan uu damiyay.
+boot_reload	Dib u soo rar

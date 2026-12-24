@@ -1,0 +1,385 @@
+# Turkish — Türkçe (tr). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Kilidi aç
+new_chat	Yeni sohbet
+my_invitation	Davetim
+join	Katıl
+contacts	Kişiler
+blocked_short	Engellenenler
+delivery_short	İletim
+app_log	Uygulama günlüğü
+private_key	Özel anahtar
+backup_short	Yedek
+password_short	Parola
+about_short	Hakkında
+language	Dil
+lock	Kilitle
+log_out	Çıkış yap
+older_messages	Eski mesajlar
+voice_call	Sesli arama
+video_call	Görüntülü arama
+accept	Kabul et
+mute	Sesi kapat
+end_call	Aramayı bitir
+block	Engelle
+voice_note	Sesli mesaj
+choose_file_short	Dosya seç
+send	Gönder
+scan_qr	QR tara
+qr_picture	QR resmi
+chats	Sohbetler
+invite	Davet
+settings	Ayarlar
+
+# ——— Sheets ———
+remove	Kaldır
+share	Daveti paylaş
+paste	Davet bağlantısını yapıştır
+paste_body	Bir ghalbol:// veya https://ghalbol.com/connect/ bağlantısı yapıştırın.
+add	Açık anahtarla kişi ekle
+add_body	Konuk, ev sahibinin açık anahtarını saklar. Ev sahibinin önce sizinkine ihtiyacı yoktur.
+none	Henüz kişi yok
+blocked	Engellenen kişiler
+blocked_empty	Engellenen kişi yok. Listenizdeki birini engellemek için aşağıya açık anahtarını yapıştırın.
+blocked_help	Engeli kaldırmak için aşağıya açık anahtarı yapıştırıp Engeli değiştir'e dokunun.
+tap_to_resend	Yeniden göndermek için dokunun
+decline	Reddet
+flip_camera	Kamerayı çevir
+camera_on	Kamera açık
+camera_off	Kamera kapalı
+delivery	İletim deposu
+log	Uygulama günlüğü
+key	Özel anahtar
+key_body	Aşağıya uygulama parolanızı girin, sonra anahtarı gösterin. Bunu yalnızca kimsenin görmediği bir yerde yapın.
+backup	Yedeği dışa aktar
+backup_body	Şifreli anahtar deposunu kaydeder. Başka bir cihazda açmak için yine uygulama parolanız gerekir.
+password	Parolayı değiştir
+password_body	Mevcut uygulama parolanızı, ardından yeni parolayı iki kez yazın. Eski yedekler eski parolayı kullanmaya devam eder; bu yüzden ardından yeni bir yedek alın.
+about	Ghal Bol hakkında
+about_body	Uçtan uca şifreli mesajlaşma uygulaması. Her cihaz kendi konuşma geçmişini tutar.
+no_status	Durum belirlenmedi
+save_backup	Yedeğinizi kaydedin
+save_backup_body	Sohbete başlamadan önce şifreli yedeği kaydedin. Bu kimlik, yedek ve uygulama parolanız olmadan geri getirilemez.
+back	Geri
+join_go	Katıl
+add_go	Kişi ekle
+add_short	Ekle
+toggle	Engeli değiştir
+refresh	Yenile
+show_key	Anahtarı göster
+save	Yedeği kaydet
+change	Parolayı değiştir
+save_status	Durumu kaydet
+speaker	Hoparlör
+speaker_off	Hoparlör kapalı
+must_save	Devam etmeden önce yedeği kaydedin.
+enter_password	Önce bu yedeğin uygulama parolasını girin.
+choose_file	Bir anahtar deposu yedek dosyası seçin.
+press_back_again_exit	Çıkmak için tekrar geri basın
+added	Kişi eklendi
+saved_prefix	Kaydedildi
+
+# ——— Identity screen ———
+create_identity	Kimlik oluştur
+import_identity	Kimlik içe aktar
+hint_unlock	Bu cihazın kilidini açmak için parolanızı girin.
+hint_unlock_long	Bu cihazın kilidini açmak için parolanızı girin. Uygulama parolası kimliğinizi bu cihazda şifreler ve hiçbir zaman bir sunucuya gönderilmez.
+hint_create	Bir parola ve algoritma seçin. Uygulama parolası kimliğinizi bu cihazda şifreler ve hiçbir zaman bir sunucuya gönderilmez.
+hint_import_key	Bir özel anahtar yapıştırın ve algoritmasını seçin (secp256k1, ed25519 veya ecdsa-p256).
+import_existing_key	Mevcut bir anahtarı içe aktar
+create_new_identity	Yeni kimlik oluştur
+password_hint	Parola
+private_key_hex	Özel anahtar (hex)
+show	Göster
+hide	Gizle
+unlock_with_biometrics	Biyometriyle kilidi aç
+delete_identity	Bu cihazdaki kimliği sil
+import_keystore_backup	Anahtar deposu yedeğini içe aktar
+import_backup_body	Anahtar deposu JSON'unun tamamını yapıştırın (ghalbol-keystore.json olarak kaydedilen dosya). Kilit ekranında girdiğiniz uygulama parolasını kullanın.
+import	İçe aktar
+choose_keystore_backup	Anahtar deposu yedeğinizi seçin
+still_unlocking	Kilit hâlâ açılıyor…
+unlocking	Kilit açılıyor…
+waiting_for_biometrics	Biyometri bekleniyor…
+locked_hint	Sohbetleri göstermek için parolanızı girin. Ağ bağlantısı açık kalır.
+save_backup_first_body	Şifreli bir yedek dışa aktarana kadar bu kimlik yalnızca bu cihazda bulunur. Yedeği kaydedin; dosyayı ve uygulama parolanızı birlikte saklayın.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Kişilerde ara…
+no_chats_yet	Henüz sohbet yok
+no_chats_body	1:1 sohbet başlatmak için bir QR tarayın veya davet yapıştırın.
+no_matches	Eşleşme yok
+try_different_search	Farklı bir arama deneyin.
+select_a_chat	Bir sohbet seçin
+tap_to_open_chat	Sohbeti açmak için dokunun
+you_key	Siz  {key}
+you	Siz
+contact	Kişi
+unknown	Bilinmeyen
+message	Mesaj
+no_messages_yet	Henüz mesaj yok
+scan	Tara
+trust_unknown_text	Bu kişiyi henüz eklemediniz.
+download	İndir
+open	Aç
+save_short	Kaydet
+file	Dosya
+downloaded	İndirildi
+downloading	İndiriliyor…
+tap_download	İndir'e dokunun
+playing	Oynatılıyor
+voice_note_secs	Sesli mesaj  {secs} sn
+voice_note_progress	Sesli mesaj  {elapsed} / {total}
+release_to_send	{time} · göndermek için bırakın
+unmute	Sesi aç
+send_a_file	Dosya gönder
+joining	Katılınıyor…
+contacts_pane_body	Sohbet ettiğiniz kişiler. Açık anahtarla ekleyin, yeniden adlandırın veya kaldırın. Engelleme yalnızca bu cihazda geçerlidir.
+nav_contacts	Kişiler — açık anahtarla ekle, yeniden adlandır veya kaldır
+nav_blocked	Engellenen kişiler — bu cihazda engellediğiniz kişiler
+contacts_help_no_chat	Bir kişiyi yeniden adlandırmak veya kaldırmak için önce sohbetini açın. Yeniden adlandırmak için Görünen ad alanına yeni adı yazıp Kaydet'e dokunun; kaldırmak için adı boş bırakıp Kaydet'e dokunun.
+contacts_help_open_chat	Açık sohbet: {key}\nYeniden adlandırmak için Görünen ad alanına yeni adı yazın → Kaydet.\nKaldırmak için adı silin ve Kaydet'e dokunun.
+
+# ——— Invite ———
+invite_pane_body	Davetinizi paylaşın; böylece bir konuk açık anahtarınızı saklayıp sizi arayabilir. Önce onunkine ihtiyacınız yoktur.
+show_qr_invitation	QR daveti göster
+copy_invitation_link	Davet bağlantısını kopyala
+copy_public_key	Açık anahtarı kopyala
+join_someone	Birine katıl
+nav_paste_invite	Davet bağlantısı veya ghalbol:// URI'si yapıştır
+nav_scan_invite	Davet QR'ını kamerayla tara
+nav_qr_picture	QR resminden katıl — PNG veya JPEG
+your_qr_invitation	QR davetiniz
+invite_qr_body	QR, https://ghalbol.com davetinizi (açık anahtar ve görünen ad) içerir. Diğer kişi Katıl'a dokunup bu kodu tarar veya bağlantıyı yapıştırır.
+copy_link	Bağlantıyı kopyala
+invitation_link	Davet bağlantısı
+scan_body	Kamerayı bir Ghal Bol davet QR'ına (https://ghalbol.com/connect/… veya ghalbol://) tutun. Canlı önizleme aşağıdadır; bir davet okunana veya Geri'ye basana kadar tarama sürer.
+scan_again	Tekrar tara
+choose_qr_picture	Bir QR resmi seçin
+pictures	Resimler
+
+# ——— Settings ———
+your_identity	Kimliğiniz
+identity_blurb	QR ve davet bağlantıları IP adreslerini değil, kimliğinizin açık anahtarını içerir. Biri sizi ekledikten sonra uygulama sizi koordinasyon sunucusu, aynı Wi‑Fi ağı veya siz ona bağlandığınızda bulur.
+identity_detail	Ad alanı: {namespace}\nKimlik (bunu paylaşın):\n{key}
+display_name_title	Davetlerde görünen ad
+display_name_help	QR kodunuzu tarayan konukların göreceği isteğe bağlı ad. Bu cihazda kaydedilir.
+your_name_optional	Adınız (isteğe bağlı)
+save_display_name	Görünen adı kaydet
+backup_title	Yedek ve özel anahtar
+nav_show_key	Özel anahtarı göster
+nav_export_backup	Yedeği dışa aktar
+nav_change_password	Parolayı değiştir
+enable_biometric_unlock	Biyometrik kilit açmayı etkinleştir
+disable_biometric_unlock	Biyometrik kilit açmayı kapat
+secret_help	Gizli anahtarı görmek için uygulama parolası gerekir. Yedekleri parolanızla birlikte saklayın.
+nav_language	Dil — bu uygulamanın görüntülenme dili
+nav_delivery	İletim deposu
+nav_log	Uygulama günlüğü — oturum tanılaması
+nav_about	Durum ve Hakkında
+language_body	Bu uygulamanın dilini seçin. Dillerin kendi adları, uygulamayla gelen yazı tiplerini gerektirir.
+current_password	Mevcut parola
+new_password	Yeni parola
+confirm_new_password	Yeni parolayı onaylayın
+paste_keystore_backup	Anahtar deposu JSON yedeğini yapıştırın
+public_key	Açık anahtar
+display_name	Görünen ad
+custom_status	Özel durum
+status_available	Müsait
+status_busy	Meşgul
+status_away	Uzakta
+status_in_call	Görüşmede
+clear	Temizle
+biometric_unlock	Biyometrik kilit açma
+biometric_body	Uygulama parolanızı girin, ardından parmak izi veya yüzünüzle onaylayın. Parolanız Android Keystore'da şifreli kalır; dilediğiniz zaman parolanızla da kilidi açabilirsiniz.
+enable	Etkinleştir
+loading_delivery_mailbox	İletim posta kutusu yükleniyor…
+extending_ttl	TTL uzatılıyor…
+changing_password	Parola değiştiriliyor…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Yeni mesaj
+notify_voice_message	Sesli mesaj
+notify_file	Dosya
+notify_open_app	Ghal Bol'u aç
+notify_incoming_call	Gelen arama
+notify_calling	{name} arıyor
+notify_calling_tap_desktop	{name} arıyor — Ghal Bol'da yanıtlamak için dokunun
+notify_unlock_to_receive	Mesaj almak için parolanızı girin
+notify_boot_title	Ghal Bol kapalı — mesaj veya arama alamazsınız
+notify_boot_body	Telefonunuz yeniden başladığı için Ghal Bol durdu. Açıp kilidini açmak için buraya dokunun. Bunu yapana kadar yeni mesajlar ve aramalar size ulaşmaz.
+notify_update_title	Ghal Bol güncellendi — mesaj almaya devam etmek için açın
+notify_update_body	Güncelleme Ghal Bol'u kapattı. Açıp kilidini açmak için buraya dokunun. Bunu yapana kadar yeni mesajlar ve aramalar size ulaşmaz.
+biometric_prompt_title	Ghal Bol kilidini aç
+biometric_prompt_subtitle	Biyometriyle onaylayın
+biometric_use_password	Parola kullan
+
+# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Kamera kullanılamadı.
+err_video	Video gönderilemedi veya gösterilemedi.
+err_sound	Ses kaydedilemedi veya çalınamadı.
+err_voice_note	Sesli mesaj kaydedilemedi, gönderilemedi veya oynatılamadı.
+err_call	Arama bağlanamadı veya sürdürülemedi.
+err_file	Dosya gönderilemedi, alınamadı veya kaydedilemedi.
+err_picture	Resim okunamadı.
+err_invite	Bu davet okunamadı.
+err_identity	Kimliğiniz açılamadı veya kaydedilemedi.
+err_security	Bir güvenlik denetimi başarısız oldu.
+err_network	Ghal Bol ağına ulaşılamadı.
+err_message	Mesaj işlenemedi.
+err_storage	Bu cihazda veri okunamadı veya yazılamadı.
+err_other	Bir sorun oluştu.
+
+# ——— Messages ———
+msg_algorithm_line	Algoritma: {name}
+msg_app_password_required	Uygulama parolası gerekli.
+msg_app_password_too_long	Uygulama parolası çok uzun.
+msg_app_namespace_required	Uygulama ad alanı gerekli.
+msg_invalid_app_namespace	Uygulama ad alanı geçersiz.
+msg_too_many_unlock_attempts	Çok fazla kilit açma denemesi. Biraz sonra tekrar deneyin.
+msg_wrong_password	Parola yanlış ya da kayıtlı veriler bozulmuş.
+msg_biometric_not_available	Biyometrik kilit açma kullanılamıyor.
+msg_biometric_enabled	Biyometrik kilit açma etkinleştirildi. Kimlik ekranından kilidi açabilirsiniz.
+msg_identity_deleted	Kimlik bu cihazdan silindi
+msg_backup_imported	Yedek içe aktarıldı
+msg_backup_saved_path	{path} kaydedildi. Bu dosyayı ve uygulama parolanızı saklayın. Eski yedekler, dışa aktarıldıkları andaki parolayı kullanmaya devam eder.
+msg_backup_saved_downloads	İndirilenler klasörüne ghalbol-keystore.json olarak kaydedildi (uygulama dosyalarında da tutulur). Bu dosyayı ve uygulama parolanızı saklayın. Eski yedekler, dışa aktarıldıkları andaki parolayı kullanmaya devam eder.
+msg_backup_file_too_large	Yedek dosyası {mb} MB'tan büyük
+msg_backup_paste_too_large	Yapıştırılan yedek {mb} MB'tan büyük
+msg_paste_keystore_backup	Anahtar deposu JSON yedeğini yapıştırın.
+msg_not_a_backup_json	Bu bir Ghal Bol anahtar deposu JSON yedeğine benzemiyor.
+msg_not_a_backup_file	Bu dosya bir anahtar deposu JSON yedeği değil.
+msg_reveal_key_warning	Bu anahtara ve parolanıza sahip olan herkes bu kimliği kontrol edebilir.
+msg_password_changed	Parola değiştirildi. Yeni bir yedek dışa aktarın. Eski yedekler eski parolayı kullanmaya devam eder.
+msg_enter_current_and_new	Mevcut parolayı ve yeni bir parola girin.
+msg_passwords_do_not_match	Yeni parola ile onayı eşleşmiyor.
+msg_choose_different_password	Farklı bir parola seçin.
+msg_still_changing_password	Parola hâlâ değiştiriliyor…
+msg_unlock_to_send	Mesaj göndermek için kilidi açın.
+msg_unlock_app_to_send	Mesaj göndermek için uygulamanın kilidini açın.
+msg_select_chat_first	Önce bir sohbet seçin
+msg_message_too_long	Mesaj çok uzun (en fazla {kb} KB).
+msg_could_not_load_chat	Sohbet yüklenemedi: {error}
+msg_network_error	Ağ: {error}
+msg_paste_invitation	Bir davet bağlantısı yapıştırın.
+msg_join_in_progress	Katılma zaten sürüyor.
+msg_could_not_start_join	Katılma başlatılamadı.
+msg_joined	Katılındı: {key}
+msg_contact_added	Kişi eklendi
+msg_added	Eklendi
+msg_removed	Kaldırıldı
+msg_renamed	Yeniden adlandırıldı
+msg_blocked	Engellendi
+msg_unblocked	Engel kaldırıldı
+msg_open_chat_first	Önce bir sohbet açın, ardından o kişiyi yeniden adlandırın veya kaldırın.
+msg_invitation_link_empty	Davet bağlantısı boş.
+msg_invitation_copied	Davet kopyalandı
+msg_invitation_copied_join	Davet kopyalandı. Diğer cihazda Katıl bölümüne yapıştırın.
+msg_public_key_copied	Açık anahtar kopyalandı
+msg_point_camera	Kamerayı bir davet QR'ına tutun…
+msg_scan_stopped	Tarama durduruldu
+msg_no_picture_chosen	Resim seçilmedi
+msg_no_picture_was_chosen	Hiç resim seçilmedi.
+msg_no_file_chosen	Hiç dosya seçilmedi.
+msg_no_qr_in_picture	Bu resimde QR kodu yok
+msg_qr_scan_not_available	Bu cihazda kamerayla QR tarama kullanılamıyor
+msg_qr_picture_not_available	Bu cihazda QR resmi çözme kullanılamıyor
+msg_picture_too_large	Resim taranamayacak kadar büyük.
+msg_picture_resolution_too_high	Resmin çözünürlüğü taranamayacak kadar yüksek.
+msg_empty_picture	Resim boş.
+msg_file_path_not_allowed	Bu dosya yoluna izin verilmiyor.
+msg_chosen_file_too_large	Seçilen dosya {mb} MB'tan büyük
+msg_file_queued	Dosya sıraya alındı
+msg_downloading	İndiriliyor
+msg_resent	Yeniden gönderildi
+msg_opened	Açıldı
+msg_playing	Oynatılıyor
+msg_stopped	Durduruldu
+msg_saved_to	Kaydedildi: {path}
+msg_saved_to_downloads_as	İndirilenler klasörüne {name} olarak kaydedildi
+msg_could_not_save_attachment	Ek kaydedilemedi: {error}
+msg_attachment_missing	Ek dosyası eksik
+msg_attachment_too_large_to_save	Ek dosyası kaydedilemeyecek kadar büyük
+msg_attachment_too_large	Ek dosyası çok büyük.
+msg_attachment_empty	Ek boş.
+msg_attachment_offer_expired	Dosyanın süresi doldu; artık indirilemez.
+msg_attachment_offer_not_found	Dosya bulunamadı; artık sunulmuyor.
+msg_attachment_fetch_in_progress	Bu dosya zaten indiriliyor.
+msg_file_not_on_device	Bu dosya henüz bu cihazda değil.
+msg_no_failed_to_resend	Yeniden gönderilecek başarısız mesaj yok.
+msg_recording_too_short	Kayıt çok kısa
+msg_recording_discarded	Kayıt silindi
+msg_recording_empty	Kayıt boş.
+msg_voice_note_sent	Sesli mesaj gönderildi
+msg_microphone_on	Mikrofon açık
+msg_microphone_off	Mikrofon kapalı
+msg_microphone_unavailable	Mikrofon kullanılamıyor
+msg_no_microphone	Mikrofon bulunamadı.
+msg_no_speaker	Hoparlör bulunamadı.
+msg_no_output_device	Varsayılan ses çıkış cihazı bulunamadı.
+msg_no_camera	Kamera bulunamadı.
+msg_camera_still_stopping	Kamera hâlâ kapanıyor — tekrar deneyin
+msg_camera_flip_android_only	Kamerayı çevirme yalnızca Android'de görüntülü arama sırasında kullanılabilir
+msg_no_video_camera_to_flip	Çevrilecek etkin bir video kamerası yok
+msg_no_active_call	Etkin arama yok
+msg_no_active_call_lower	Etkin arama yok.
+msg_no_incoming_call	Gelen arama yok
+msg_no_call_to_accept	Kabul edilecek arama yok.
+msg_no_outgoing_call	Giden arama yok.
+msg_call_already_active	Bu kişiyle zaten bir arama sürüyor.
+msg_too_many_calls	Aynı anda çok fazla arama var.
+msg_peer_busy	Karşı taraf meşgul.
+msg_no_connect_session	Bu kişiyle henüz bağlantı kurulmadı.
+msg_no_connect_session_wait	Bu kişiyle henüz bağlantı kurulmadı — bağlanana kadar bekleyin.
+msg_message_empty	Mesaj boş.
+msg_message_body_empty	Mesaj metni boş.
+msg_public_key_invalid	Açık anahtar geçerli değil.
+msg_invalid_peer	Kişi geçersiz.
+msg_invalid_recipient	Alıcı geçersiz.
+msg_peer_is_self	Kendinizi kişi olarak ekleyemezsiniz.
+msg_not_an_invite	Bu bir Ghal Bol daveti değil.
+msg_invite_too_long	Davet bağlantısı çok uzun.
+msg_not_unlocked	Kilit açılmadı.
+msg_identity_not_unlocked	Kimliğin kilidi açılmadı.
+msg_delivery_stopped	İletim durduruldu.
+msg_p2p_not_running	Doğrudan bağlantı hizmeti çalışmıyor.
+msg_not_available	Kullanılamıyor.
+msg_status_cleared	Durum temizlendi
+msg_status_saved	Durum kaydedildi: {status}
+msg_display_name_cleared	Görünen ad temizlendi
+msg_display_name_saved	Görünen ad kaydedildi — yeni davetler bu adı içerir
+msg_ttl_extended	TTL uzatıldı
+msg_no_log_lines	Henüz günlük kaydı yok.
+msg_delivery_mailbox	İletim posta kutusu
+msg_delivery_connected	Bağlı: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kota: {used} / {total} (%{percent})
+msg_delivery_stored	Saklanan mesajlar: {count}
+msg_alternate_path	Ghal Bol'a ulaşmak için alternatif bir yol kullanılıyor.
+msg_no_network	Ağ yok — cihaz çevrimiçi olana kadar mesajlar sırada bekler.
+msg_network_blocked_locally	Bu ağ yerel olarak engellenmiş görünüyor (Wi‑Fi girişi veya DNS). Mesajlar sırada bekliyor.
+msg_hosts_blocked	Ghal Bol sunucuları bu ağda engellenmiş görünüyor. Tor varsa alternatif bir yol deneniyor.
+msg_delivery_offline	İletim çevrimdışı — mesaj sıraya alındı; posta kutusuna ulaşılabildiğinde karşı tarafa iletilecek.
+msg_delivery_offline_error	İletim çevrimdışı — mesaj sıraya alındı. {error}
+msg_queued_until_online	Çevrimiçi olana kadar sırada
+msg_banner_incoming	Gelen arama · {name}
+msg_banner_calling	{name} aranıyor…
+msg_banner_connecting	Bağlanıyor · {name}
+msg_banner_voice	Sesli arama · {name} · Uçtan uca şifreli
+msg_banner_video	Görüntülü arama · {name} · Uçtan uca şifreli
+msg_calling	Aranıyor…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Sesli mesaj {time}
+msg_preview_available	Müsait
+msg_preview_busy	Meşgul
+msg_preview_away	Uzakta
+msg_preview_in_call	Görüşmede
+msg_call_voice	Sesli arama
+msg_call_video	Görüntülü arama
+msg_call_missed_voice	Cevapsız sesli arama
+msg_call_missed_video	Cevapsız görüntülü arama
+msg_call_cancelled	{kind} · iptal edildi
+msg_call_duration	{kind} · {time}

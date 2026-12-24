@@ -1,0 +1,477 @@
+//! WAN call bridge — outbound WSS client (coord pairs opaque bytes).
+
+use std::sync::Arc;
+use std::time::Duration;
+
+use futures_util::{SinkExt, StreamExt};
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::TcpStream;
+use tokio_tungstenite::tungstenite::client::IntoClientRequest;
+use tokio_tungstenite::tungstenite::protocol::WebSocketConfig;
+use tokio_tungstenite::{
+    MaybeTlsStream, WebSocketStream, client_async_tls_with_config, client_async_with_config,
+    tungstenite::Message,
+};
+
+use super::bridge_client::{
+    validate_bridge_connect_url, validate_bridge_id, validate_bridge_token, BridgeRequestResult,
+};
+use super::types::session_peer_from_identity_wire;
+use super::peer_session::{PeerSessionRegistry, start_session_io};
+use super::session::SessionState;
+use super::types::{GossipChatEvent, SessionPeer};
+use crate::coord::CoordHttpClient;
+use crate::coord_dial::{coord_dial_tcp_targets, parse_coord_authority};
+use crate::p2p::native_log;
+
+/// Coord client for bridge HTTP: the live coord list (already policy-filtered), else the
+/// development-only `GHALBOL_COORD_URL` / `GHALBOL_COORD_BASE` overrides (ignored in production).
+fn bridge_coord_client() -> Result<CoordHttpClient, String> {
+    use crate::endpoint_guard::override_env;
+    let base = crate::coord_runtime::coord_base_urls()
+        .into_iter()
+        .next()
+        .or_else(|| override_env("GHALBOL_COORD_URL").or_else(|| override_env("GHALBOL_COORD_BASE")))
+        .ok_or_else(|| "coord URL not configured".to_string())?;
+    let insecure = crate::coord_runtime::coord_insecure_tls()
+        || override_env("GHALBOL_COORD_INSECURE_TLS")
+            .is_some_and(|v| v == "1" || v.eq_ignore_ascii_case("true"));
+    CoordHttpClient::new(&base, insecure)
+}
+
+/// Coord returns `https://…/v1/bridge/connect`; tungstenite needs `wss://`.
+fn bridge_ws_url(connect_url: &str, bridge_id: &str, token: &str) -> String {
+    let base = connect_url.trim().trim_end_matches('/');
+    let path = base.split('?').next().unwrap_or(base);
+    let ws = if let Some(rest) = path.strip_prefix("https://") {
+        format!("wss://{rest}")
+    } else if let Some(rest) = path.strip_prefix("http://") {
+        format!("ws://{rest}")
+    } else {
+        path.to_string()
+    };
+    let bid = crate::identity::percent_encode_uri_component(bridge_id.trim());
+    let tok = crate::identity::percent_encode_uri_component(token.trim());
+    format!("{ws}?bridge_id={bid}&token={tok}")
+}
+
+/// Callee-side bridge notification from `GET /v1/bridge/pending`.
+#[derive(Clone, Debug)]
+pub struct BridgePendingItem {
+    pub bridge_id: String,
+    pub call_id: String,
+    pub caller_identity_wire: String,
+    pub token: String,
+    pub connect_url: String,
+}
+
+const WS_CONNECT_TIMEOUT: Duration = Duration::from_secs(12);
+const WS_DIAL_ATTEMPT_TIMEOUT: Duration = Duration::from_secs(4);
+/// Match coord `MAX_WS_MESSAGE_BYTES` — drop hostile frames before duplex fill.
+const MAX_BRIDGE_CLIENT_FRAME_BYTES: usize = 8 * 1024 * 1024;
+/// Pathological `pending` arrays must not allocate unbounded BridgePendingItem rows.
+const MAX_BRIDGE_PENDING_ITEMS: usize = 64;
+
+fn bridge_ws_config() -> WebSocketConfig {
+    WebSocketConfig::default()
+        .max_message_size(Some(MAX_BRIDGE_CLIENT_FRAME_BYTES))
+        .max_frame_size(Some(MAX_BRIDGE_CLIENT_FRAME_BYTES))
+}
+
+type BridgeWs = WebSocketStream<MaybeTlsStream<TcpStream>>;
+
+async fn try_open_bridge_ws_dial(url: &str, dial: &str) -> Result<BridgeWs, String> {
+    let req = url
+        .into_client_request()
+        .map_err(|e| format!("bridge ws request: {e}"))?;
+    let stream = TcpStream::connect(dial)
+        .await
+        .map_err(|e| format!("tcp {dial}: {e}"))?;
+    let cfg = Some(bridge_ws_config());
+    let tls = url.trim().starts_with("wss://");
+    if tls {
+        let (ws, _) = client_async_tls_with_config(req, stream, cfg, None)
+            .await
+            .map_err(|e| format!("wss handshake: {e}"))?;
+        Ok(ws)
+    } else {
+        let (ws, _) = client_async_with_config(req, MaybeTlsStream::Plain(stream), cfg)
+            .await
+            .map_err(|e| format!("ws handshake: {e}"))?;
+        Ok(ws)
+    }
+}
+
+async fn open_bridge_ws_via_socks(url: &str, socks: std::net::SocketAddr) -> Result<BridgeWs, String> {
+    let ws = crate::reachability::open_wss_via_socks(url, socks, Some(bridge_ws_config()))
+        .await
+        .map_err(|e| format!("bridge wss via socks: {e}"))?;
+    native_log::info("bridge", format!("wss connected via alternate SOCKS {socks}"));
+    Ok(ws)
+}
+
+/// Dial LAN / loopback overrides before public DNS (home hairpin breaks calls otherwise).
+async fn open_bridge_ws(url: &str) -> Result<BridgeWs, String> {
+    if crate::reachability::ws_connect_prefer_socks_first() {
+        if let Some(socks) = crate::reachability::alternate_socks_for_dial().await {
+            if let Ok(ws) = open_bridge_ws_via_socks(url, socks).await {
+                return Ok(ws);
+            }
+            native_log::debug("bridge", "alternate wss failed; falling back to direct dials");
+        }
+    }
+    let (host, port) = parse_coord_authority(
+        &url
+            .trim()
+            .replacen("wss://", "https://", 1)
+            .replacen("ws://", "http://", 1),
+    )?;
+    let mut last = "bridge: no dial candidates".to_string();
+    for dial in coord_dial_tcp_targets(&host, port) {
+        match tokio::time::timeout(WS_DIAL_ATTEMPT_TIMEOUT, try_open_bridge_ws_dial(url, &dial)).await
+        {
+            Ok(Ok(ws)) => {
+                native_log::info("bridge", format!("wss connected dial={dial}"));
+                crate::reachability::reset_to_direct_on_success();
+                return Ok(ws);
+            }
+            Ok(Err(e)) => {
+                last = e;
+                native_log::debug("bridge", format!("wss dial miss dial={dial}: {last}"));
+            }
+            Err(_) => {
+                last = format!(
+                    "dial={dial}: timed out after {}s",
+                    WS_DIAL_ATTEMPT_TIMEOUT.as_secs()
+                );
+                native_log::debug("bridge", format!("wss dial miss {last}"));
+            }
+        }
+    }
+    if crate::reachability::on_direct_transport_failed_async(last.clone(), Some(host.clone())).await
+    {
+        match crate::reachability::ensure_alternate_socks_async().await {
+            Ok(socks) => match open_bridge_ws_via_socks(url, socks).await {
+                Ok(ws) => {
+                    crate::reachability::enter_alternate(socks);
+                    return Ok(ws);
+                }
+                Err(e) => last = e,
+            },
+            Err(e) => native_log::warn("reachability", format!("bridge alternate SOCKS: {e}")),
+        }
+    }
+    Err(last)
+}
+
+/// Open bridge WSS and run Noise+mux (same as LAN) over relayed binary frames.
+///
+/// Both peers dial **outbound** WSS to coord (docs), but Noise XX still needs asymmetric
+/// roles: **caller = initiator**, **callee = responder**.
+pub async fn connect_bridge_session(
+    registry: Arc<PeerSessionRegistry>,
+    session: Arc<SessionState>,
+    identity: crate::DecryptedIdentity,
+    events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
+    peer_wire: SessionPeer,
+    bridge: BridgeRequestResult,
+    noise_initiator: bool,
+) -> Result<(), String> {
+    let url = bridge_ws_url(&bridge.connect_url, &bridge.bridge_id, &bridge.token);
+    native_log::info(
+        "bridge",
+        format!(
+            "wss connecting peer={} bridge_id={} noise={}",
+            peer_wire,
+            bridge.bridge_id,
+            if noise_initiator {
+                "initiator"
+            } else {
+                "responder"
+            }
+        ),
+    );
+    let ws = tokio::time::timeout(WS_CONNECT_TIMEOUT, open_bridge_ws(&url))
+        .await
+        .map_err(|_| "bridge ws connect timeout".to_string())?
+        .map_err(|e| {
+            let msg = e.to_string();
+            if msg.contains("400") {
+                format!(
+                    "bridge ws connect: {msg} (nginx must proxy Upgrade/Connection for /v1/bridge/connect — see ghalbol_coord/deploy/nginx-coord.conf)"
+                )
+            } else {
+                format!("bridge ws connect: {msg}")
+            }
+        })?;
+    let (mut ws_write, mut ws_read) = ws.split();
+
+    let (noise_io, bridge_io) = tokio::io::duplex(2 * 1024 * 1024);
+    let (mut bridge_read, mut bridge_write) = tokio::io::split(bridge_io);
+
+    let relay_ws_in = tokio::spawn(async move {
+        while let Some(msg) = ws_read.next().await {
+            match msg {
+                Ok(Message::Binary(b)) if b.is_empty() => continue,
+                Ok(Message::Binary(b)) if b.len() > MAX_BRIDGE_CLIENT_FRAME_BYTES => {
+                    native_log::warn(
+                        "bridge",
+                        format!("dropping oversized bridge frame ({} bytes)", b.len()),
+                    );
+                    break;
+                }
+                Ok(Message::Binary(b)) => {
+                    if bridge_write.write_all(&b).await.is_err() {
+                        break;
+                    }
+                }
+                Ok(Message::Close(_)) | Err(_) => break,
+                _ => {}
+            }
+        }
+        let _ = bridge_write.shutdown().await;
+    });
+
+    let relay_ws_out = tokio::spawn(async move {
+        let mut buf = [0u8; 8192];
+        loop {
+            match bridge_read.read(&mut buf).await {
+                Ok(0) => break,
+                Ok(n) => {
+                    if ws_write
+                        .send(Message::Binary(buf[..n].to_vec().into()))
+                        .await
+                        .is_err()
+                    {
+                        break;
+                    }
+                }
+                Err(_) => break,
+            }
+        }
+        let _ = ws_write.close().await;
+    });
+
+    let reg_watch = Arc::clone(&registry);
+    let peer_watch = peer_wire.clone();
+    let (read, write) = tokio::io::split(noise_io);
+    start_session_io(
+        registry,
+        session,
+        identity,
+        events_tx,
+        peer_wire,
+        noise_initiator,
+        read,
+        write,
+    )
+    .await;
+
+    if !reg_watch.has_session(&peer_watch) {
+        relay_ws_in.abort();
+        relay_ws_out.abort();
+        return Err("bridge noise session not established".into());
+    }
+
+    Ok(())
+}
+
+const MAX_BRIDGE_CALL_ID_LEN: usize = 128;
+
+/// Parse and validate one coord `pending` row (unit-tested; HTTP poll uses this).
+/// `coord_base` is the coord the row came from: its `connect_url` must name the same host.
+pub(crate) fn bridge_pending_item_from_json(
+    item: &serde_json::Value,
+    coord_base: &str,
+) -> Option<BridgePendingItem> {
+    let bridge_id = item.get("bridge_id")?.as_str()?;
+    let call_id = item.get("call_id")?.as_str()?;
+    let caller_identity_wire = item.get("caller_identity_wire")?.as_str()?;
+    let token = item.get("token")?.as_str()?;
+    let connect_url = item.get("connect_url")?.as_str()?;
+    validate_bridge_id(bridge_id).ok()?;
+    validate_bridge_token(token).ok()?;
+    if let Err(e) = validate_bridge_connect_url(connect_url, coord_base) {
+        native_log::warn("bridge", format!("pending bridge dropped: {e}"));
+        return None;
+    }
+    let call_id = call_id.trim();
+    if call_id.is_empty() || call_id.len() > MAX_BRIDGE_CALL_ID_LEN {
+        return None;
+    }
+    if caller_identity_wire.is_empty() || caller_identity_wire.len() > 192 {
+        return None;
+    }
+    let caller_identity_wire =
+        session_peer_from_identity_wire(caller_identity_wire).ok()?;
+    Some(BridgePendingItem {
+        bridge_id: bridge_id.trim().to_string(),
+        call_id: call_id.to_string(),
+        caller_identity_wire,
+        token: token.trim().to_string(),
+        connect_url: connect_url.trim().to_string(),
+    })
+}
+
+/// Poll coord for inbound bridge pairing (callee role). Blocking HTTP — call from `spawn_blocking`.
+pub fn poll_bridge_pending_blocking(identity_wire: &str) -> Result<Vec<BridgePendingItem>, String> {
+    let client = bridge_coord_client()?;
+    let wire = crate::public_key_util::normalize_contact_identity_wire(identity_wire)?;
+    let encoded = crate::identity::percent_encode_uri_component(&wire);
+    let url = format!(
+        "{}/v1/bridge/pending?identity_wire={}",
+        client.base_url(),
+        encoded
+    );
+    let v = client.get_json(&url)?;
+    let mut out = Vec::new();
+    let mut seen_ids = std::collections::HashSet::new();
+    if let Some(items) = v.get("pending").and_then(|x| x.as_array()) {
+        for item in items.iter().take(MAX_BRIDGE_PENDING_ITEMS) {
+            let Some(parsed) = bridge_pending_item_from_json(item, client.base_url()) else {
+                continue;
+            };
+            if !seen_ids.insert(parsed.bridge_id.clone()) {
+                continue;
+            }
+            out.push(parsed);
+        }
+    }
+    Ok(out)
+}
+
+/// Accept a pending bridge as callee (opens outbound WSS + Noise **responder**).
+pub async fn accept_bridge_pending(
+    registry: Arc<PeerSessionRegistry>,
+    session: Arc<SessionState>,
+    identity: crate::DecryptedIdentity,
+    events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
+    caller_wire: SessionPeer,
+    pending: BridgePendingItem,
+) -> Result<(), String> {
+    let bridge = BridgeRequestResult {
+        bridge_id: pending.bridge_id,
+        token: pending.token,
+        connect_url: pending.connect_url,
+    };
+    connect_bridge_session(
+        registry,
+        session,
+        identity,
+        events_tx,
+        caller_wire,
+        bridge,
+        false, // callee = Noise responder
+    )
+    .await
+}
+
+/// Request coord bridge when LAN path is unavailable for WAN calls.
+pub fn bridge_request_for_call(
+    peer_identity_wire: &str,
+    call_id: &str,
+) -> Result<BridgeRequestResult, String> {
+    let ident = crate::session_runtime::unlocked_identity_clone()?;
+    let client = bridge_coord_client()?;
+    super::bridge_client::bridge_request(&client, &ident, peer_identity_wire, call_id)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{
+        bridge_pending_item_from_json, bridge_ws_config, bridge_ws_url,
+        MAX_BRIDGE_CLIENT_FRAME_BYTES, MAX_BRIDGE_PENDING_ITEMS,
+    };
+
+    #[test]
+    fn bridge_ws_url_converts_https_to_wss() {
+        let u = bridge_ws_url(
+            "https://coord.ghalbol.com:8443/v1/bridge/connect",
+            "bid",
+            "tok",
+        );
+        assert_eq!(
+            u,
+            "wss://coord.ghalbol.com:8443/v1/bridge/connect?bridge_id=bid&token=tok"
+        );
+    }
+
+    #[test]
+    fn bridge_ws_url_keeps_wss() {
+        let u = bridge_ws_url(
+            "wss://coord.ghalbol.com:8443/v1/bridge/connect",
+            "bid",
+            "tok",
+        );
+        assert_eq!(
+            u,
+            "wss://coord.ghalbol.com:8443/v1/bridge/connect?bridge_id=bid&token=tok"
+        );
+    }
+
+    #[test]
+    fn bridge_client_frame_and_pending_caps_match_policy() {
+        assert_eq!(MAX_BRIDGE_CLIENT_FRAME_BYTES, 8 * 1024 * 1024);
+        assert_eq!(MAX_BRIDGE_PENDING_ITEMS, 64);
+        let cfg = bridge_ws_config();
+        assert_eq!(cfg.max_message_size, Some(MAX_BRIDGE_CLIENT_FRAME_BYTES));
+        assert_eq!(cfg.max_frame_size, Some(MAX_BRIDGE_CLIENT_FRAME_BYTES));
+    }
+
+    #[test]
+    fn bridge_ws_url_strips_stale_query_and_percent_encodes() {
+        let u = bridge_ws_url(
+            "wss://coord/v1/bridge/connect?stale=1",
+            "ab",
+            "cd",
+        );
+        assert_eq!(u, "wss://coord/v1/bridge/connect?bridge_id=ab&token=cd");
+    }
+
+    #[test]
+    fn bridge_pending_item_from_json_normalizes_caller() {
+        let secp = secp256k1::Secp256k1::new();
+        let sk = secp256k1::SecretKey::from_byte_array([3u8; 32]).expect("sk");
+        let bare = hex::encode(sk.public_key(&secp).serialize());
+        let prefixed = format!("secp256k1:{bare}");
+        let token = "c".repeat(64);
+        let item = serde_json::json!({
+            "bridge_id": "a".repeat(32),
+            "call_id": "call-1",
+            "caller_identity_wire": prefixed,
+            "token": token,
+            "connect_url": "wss://coord/v1/bridge/connect",
+        });
+        let coord = "https://coord";
+        let parsed = bridge_pending_item_from_json(&item, coord).expect("parsed");
+        assert_eq!(parsed.caller_identity_wire, bare);
+        assert!(bridge_pending_item_from_json(&serde_json::json!({
+            "bridge_id": "bad-id",
+            "call_id": "x",
+            "caller_identity_wire": bare,
+            "token": token,
+            "connect_url": "wss://coord/v1/bridge/connect",
+        }), coord)
+        .is_none());
+        // A pending row pointing at another host is dropped.
+        let mut elsewhere = item.clone();
+        elsewhere["connect_url"] = serde_json::json!("wss://elsewhere/v1/bridge/connect");
+        assert!(bridge_pending_item_from_json(&elsewhere, coord).is_none());
+    }
+
+    #[test]
+    fn bridge_pending_item_rejects_token_over_coord_connect_limit() {
+        let secp = secp256k1::Secp256k1::new();
+        let sk = secp256k1::SecretKey::from_byte_array([4u8; 32]).expect("sk");
+        let bare = hex::encode(sk.public_key(&secp).serialize());
+        let long_token = "f".repeat(129);
+        let item = serde_json::json!({
+            "bridge_id": "a".repeat(32),
+            "call_id": "call-1",
+            "caller_identity_wire": bare,
+            "token": long_token,
+            "connect_url": "wss://coord/v1/bridge/connect",
+        });
+        assert!(bridge_pending_item_from_json(&item, "https://coord").is_none());
+    }
+}

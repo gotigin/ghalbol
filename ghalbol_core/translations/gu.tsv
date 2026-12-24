@@ -1,0 +1,365 @@
+# Gujarati — ગુજરાતી (gu). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	અનલૉક
+new_chat	નવી ચેટ
+my_invitation	મારું આમંત્રણ
+join	જોડાઓ
+contacts	સંપર્કો
+blocked_short	બ્લૉક કરેલા
+delivery_short	ડિલિવરી
+app_log	ઍપ લૉગ
+private_key	ખાનગી કી
+backup_short	બૅકઅપ
+password_short	પાસવર્ડ
+about_short	વિશે
+language	ભાષા
+lock	લૉક
+log_out	લૉગ આઉટ
+older_messages	જૂના સંદેશા
+voice_call	વૉઇસ કૉલ
+video_call	વીડિયો કૉલ
+accept	સ્વીકારો
+mute	મ્યૂટ
+end_call	કૉલ બંધ કરો
+block	બ્લૉક
+voice_note	વૉઇસ નોટ
+choose_file_short	ફાઇલ પસંદ કરો
+send	મોકલો
+scan_qr	QR સ્કૅન કરો
+qr_picture	QR ચિત્ર
+chats	ચેટ
+invite	આમંત્રણ
+settings	સેટિંગ્સ
+remove	દૂર કરો
+share	આમંત્રણ શેર કરો
+paste	આમંત્રણ લિંક પેસ્ટ કરો
+paste_body	ghalbol:// અથવા https://ghalbol.com/connect/ લિંક પેસ્ટ કરો.
+add	સાર્વજનિક કી વડે સંપર્ક ઉમેરો
+add_body	મહેમાન યજમાનની સાર્વજનિક કી સાચવે છે. યજમાનને પહેલાં તમારી કીની જરૂર નથી.
+none	હજી કોઈ સંપર્ક નથી
+blocked	બ્લૉક કરેલા સંપર્કો
+blocked_empty	કોઈ બ્લૉક કરેલો સંપર્ક નથી. તમારી યાદીમાંના કોઈને બ્લૉક કરવા નીચે તેની સાર્વજનિક કી પેસ્ટ કરો.
+blocked_help	અનબ્લૉક કરવા નીચે સાર્વજનિક કી પેસ્ટ કરો અને બ્લૉક ચાલુ/બંધ પર ટૅપ કરો.
+tap_to_resend	ફરી મોકલવા ટૅપ કરો
+decline	નકારો
+flip_camera	કૅમેરા ફેરવો
+camera_on	કૅમેરા ચાલુ
+camera_off	કૅમેરા બંધ
+delivery	ડિલિવરી સ્ટોરેજ
+log	ઍપ લૉગ
+key	ખાનગી કી
+key_body	નીચે તમારો ઍપ પાસવર્ડ લખો, પછી કી બતાવો. આ ફક્ત એકાંતમાં કરો.
+backup	બૅકઅપ નિકાસ કરો
+backup_body	એન્ક્રિપ્ટેડ કીસ્ટોર સાચવે છે. બીજા ડિવાઇસ પર તેને અનલૉક કરવા તમારે ઍપ પાસવર્ડની જરૂર પડશે.
+password	પાસવર્ડ બદલો
+password_body	તમારો હાલનો ઍપ પાસવર્ડ લખો, પછી નવો પાસવર્ડ બે વાર લખો. જૂના બૅકઅપ હજી જૂનો પાસવર્ડ વાપરે છે, તેથી આ પછી નવો બૅકઅપ નિકાસ કરો.
+about	Ghal Bol વિશે
+about_body	એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ મેસેન્જર. દરેક ડિવાઇસ પોતાનો વાતચીતનો રેકોર્ડ રાખે છે.
+no_status	કોઈ સ્ટેટસ નથી
+save_backup	તમારો બૅકઅપ સાચવો
+save_backup_body	ચેટ વાપરતા પહેલાં એન્ક્રિપ્ટેડ બૅકઅપ સાચવો. તેના અને તમારા ઍપ પાસવર્ડ વિના આ ઓળખ પાછી મેળવી શકાતી નથી.
+back	પાછળ
+join_go	જોડાઓ
+add_go	સંપર્ક ઉમેરો
+add_short	ઉમેરો
+toggle	બ્લૉક ચાલુ/બંધ
+refresh	તાજું કરો
+show_key	કી બતાવો
+save	બૅકઅપ સાચવો
+change	પાસવર્ડ બદલો
+save_status	સ્ટેટસ સાચવો
+speaker	સ્પીકર
+speaker_off	સ્પીકર બંધ
+must_save	આગળ વધતા પહેલાં બૅકઅપ સાચવો.
+enter_password	પહેલાં આ બૅકઅપનો ઍપ પાસવર્ડ લખો.
+choose_file	કીસ્ટોર બૅકઅપ ફાઇલ પસંદ કરો.
+press_back_again_exit	બહાર નીકળવા ફરી પાછળ દબાવો
+added	સંપર્ક ઉમેરાયો
+saved_prefix	સાચવ્યું
+create_identity	ઓળખ બનાવો
+import_identity	ઓળખ આયાત કરો
+hint_unlock	આ ડિવાઇસ અનલૉક કરવા તમારો પાસવર્ડ લખો.
+hint_unlock_long	આ ડિવાઇસ અનલૉક કરવા તમારો પાસવર્ડ લખો. ઍપ પાસવર્ડ આ ડિવાઇસ પર તમારી ઓળખને એન્ક્રિપ્ટ કરે છે અને ક્યારેય સર્વર પર મોકલાતો નથી.
+hint_create	પાસવર્ડ અને અલ્ગોરિધમ પસંદ કરો. ઍપ પાસવર્ડ આ ડિવાઇસ પર તમારી ઓળખને એન્ક્રિપ્ટ કરે છે અને ક્યારેય સર્વર પર મોકલાતો નથી.
+hint_import_key	ખાનગી કી પેસ્ટ કરો અને તેનો અલ્ગોરિધમ પસંદ કરો (secp256k1, ed25519 અથવા ecdsa-p256).
+import_existing_key	હાલની કી આયાત કરો
+create_new_identity	નવી ઓળખ બનાવો
+password_hint	પાસવર્ડ
+private_key_hex	ખાનગી કી (હેક્સ)
+show	બતાવો
+hide	છુપાવો
+unlock_with_biometrics	બાયોમેટ્રિક્સથી અનલૉક કરો
+delete_identity	આ ડિવાઇસ પરથી ઓળખ કાઢી નાખો
+import_keystore_backup	કીસ્ટોર બૅકઅપ આયાત કરો
+import_backup_body	આખું કીસ્ટોર JSON પેસ્ટ કરો (ghalbol-keystore.json તરીકે સાચવેલી ફાઇલ). અનલૉક સ્ક્રીન પર લખો છો તે જ ઍપ પાસવર્ડ વાપરો.
+import	આયાત કરો
+choose_keystore_backup	તમારો કીસ્ટોર બૅકઅપ પસંદ કરો
+still_unlocking	હજી અનલૉક થાય છે…
+unlocking	અનલૉક થાય છે…
+waiting_for_biometrics	બાયોમેટ્રિક્સની રાહ જોવાય છે…
+locked_hint	ચેટ જોવા તમારો પાસવર્ડ લખો. નેટવર્ક જોડાયેલું રહે છે.
+save_backup_first_body	તમે એન્ક્રિપ્ટેડ બૅકઅપ નિકાસ ન કરો ત્યાં સુધી આ ઓળખ ફક્ત આ ડિવાઇસ પર જ છે. તેને સાચવો, પછી ફાઇલ અને તમારો ઍપ પાસવર્ડ સાથે રાખો.
+search_contacts	સંપર્કો શોધો…
+no_chats_yet	હજી કોઈ ચેટ નથી
+no_chats_body	1:1 ચેટ શરૂ કરવા QR સ્કૅન કરો અથવા આમંત્રણ પેસ્ટ કરો.
+no_matches	કંઈ મળ્યું નહીં
+try_different_search	બીજું કંઈક શોધી જુઓ.
+select_a_chat	ચેટ પસંદ કરો
+tap_to_open_chat	ચેટ ખોલવા ટૅપ કરો
+you_key	તમે  {key}
+you	તમે
+contact	સંપર્ક
+unknown	અજાણ્યું
+message	સંદેશ
+no_messages_yet	હજી કોઈ સંદેશ નથી
+scan	સ્કૅન કરો
+trust_unknown_text	તમે હજી આ વ્યક્તિને ઉમેરી નથી.
+download	ડાઉનલોડ
+open	ખોલો
+save_short	સાચવો
+file	ફાઇલ
+downloaded	ડાઉનલોડ થયું
+downloading	ડાઉનલોડ થાય છે…
+tap_download	ડાઉનલોડ પર ટૅપ કરો
+playing	વાગે છે
+voice_note_secs	વૉઇસ નોટ  {secs} સેકન્ડ
+voice_note_progress	વૉઇસ નોટ  {elapsed} / {total}
+release_to_send	{time} · મોકલવા છોડો
+unmute	અનમ્યૂટ
+send_a_file	ફાઇલ મોકલો
+joining	જોડાય છે…
+contacts_pane_body	જેમની સાથે તમે ચેટ કરો છો તે લોકો. સાર્વજનિક કી વડે ઉમેરો, નામ બદલો અથવા દૂર કરો. બ્લૉક કરવું ફક્ત આ ડિવાઇસ પૂરતું છે.
+nav_contacts	સંપર્કો — સાર્વજનિક કી વડે ઉમેરો, નામ બદલો અથવા દૂર કરો
+nav_blocked	બ્લૉક કરેલા સંપર્કો — આ ડિવાઇસ પર તમે બ્લૉક કરેલા લોકો
+contacts_help_no_chat	એ સંપર્કનું નામ બદલવા કે દૂર કરવા પહેલાં તેની ચેટ ખોલો. નામ બદલવા દેખાતું નામમાં નવું નામ લખી સાચવો દબાવો; દૂર કરવા નામ ખાલી રાખી સાચવો દબાવો.
+contacts_help_open_chat	ખુલેલી ચેટ: {key}\nનામ બદલવા દેખાતું નામમાં નવું નામ લખો → સાચવો.\nદૂર કરવા નામ ખાલી કરો અને સાચવો.
+invite_pane_body	તમારું આમંત્રણ શેર કરો, જેથી મહેમાન તમારી સાર્વજનિક કી સાચવીને તમને કૉલ કરી શકે. તમને પહેલાં તેમની કીની જરૂર નથી.
+show_qr_invitation	QR આમંત્રણ બતાવો
+copy_invitation_link	આમંત્રણ લિંક કૉપિ કરો
+copy_public_key	સાર્વજનિક કી કૉપિ કરો
+join_someone	કોઈની સાથે જોડાઓ
+nav_paste_invite	આમંત્રણ લિંક અથવા ghalbol:// લિંક પેસ્ટ કરો
+nav_scan_invite	કૅમેરાથી આમંત્રણ QR સ્કૅન કરો
+nav_qr_picture	QR ચિત્રથી જોડાઓ — PNG અથવા JPEG
+your_qr_invitation	તમારું QR આમંત્રણ
+invite_qr_body	QR માં તમારું https://ghalbol.com આમંત્રણ છે (સાર્વજનિક કી અને દેખાતું નામ). બીજી વ્યક્તિ જોડાઓ પર ટૅપ કરીને આ કોડ સ્કૅન કરે અથવા લિંક પેસ્ટ કરે.
+copy_link	લિંક કૉપિ કરો
+invitation_link	આમંત્રણ લિંક
+scan_body	કૅમેરાને Ghal Bol આમંત્રણ QR (https://ghalbol.com/connect/… અથવા ghalbol://) તરફ રાખો. નીચે લાઇવ પ્રિવ્યૂ છે; આમંત્રણ વંચાય અથવા તમે પાછળ જાઓ ત્યાં સુધી સ્કૅનિંગ ચાલુ રહે છે.
+scan_again	ફરી સ્કૅન કરો
+choose_qr_picture	QR ચિત્ર પસંદ કરો
+pictures	ચિત્રો
+your_identity	તમારી ઓળખ
+identity_blurb	QR અને આમંત્રણ લિંકમાં તમારી ઓળખની સાર્વજનિક કી હોય છે — આઇપી સરનામાં નહીં. કોઈ તમને ઉમેરે પછી ઍપ તમને કોઓર્ડિનેશન સર્વર, એક જ Wi‑Fi, અથવા તમે તેમની સાથે જોડાઓ ત્યારે શોધી લે છે.
+identity_detail	નેમસ્પેસ: {namespace}\nઓળખ (આ શેર કરો):\n{key}
+display_name_title	આમંત્રણ પર દેખાતું નામ
+display_name_help	તમારો QR સ્કૅન કરનાર મહેમાનને દેખાતું વૈકલ્પિક નામ. આ ડિવાઇસ પર સચવાય છે.
+your_name_optional	તમારું નામ (વૈકલ્પિક)
+save_display_name	દેખાતું નામ સાચવો
+backup_title	બૅકઅપ અને ખાનગી કી
+nav_show_key	ખાનગી કી બતાવો
+nav_export_backup	બૅકઅપ નિકાસ કરો
+nav_change_password	પાસવર્ડ બદલો
+enable_biometric_unlock	બાયોમેટ્રિક અનલૉક ચાલુ કરો
+disable_biometric_unlock	બાયોમેટ્રિક અનલૉક બંધ કરો
+secret_help	ગુપ્ત કી જોવા ઍપ પાસવર્ડ જરૂરી છે. બૅકઅપ તમારા પાસવર્ડ સાથે રાખો.
+nav_language	ભાષા — આ ઍપની દેખાવની ભાષા
+nav_delivery	ડિલિવરી સ્ટોરેજ
+nav_log	ઍપ લૉગ — સત્રની તપાસ માહિતી
+nav_about	ઉપલબ્ધતા અને વિશે
+language_body	આ ઍપની ભાષા પસંદ કરો. મૂળ નામો દેખાડવા સાથે આવેલા લિપિ ફૉન્ટ જોઈએ.
+current_password	હાલનો પાસવર્ડ
+new_password	નવો પાસવર્ડ
+confirm_new_password	નવો પાસવર્ડ ફરી લખો
+paste_keystore_backup	કીસ્ટોર JSON બૅકઅપ પેસ્ટ કરો
+public_key	સાર્વજનિક કી
+display_name	દેખાતું નામ
+custom_status	તમારું સ્ટેટસ
+status_available	ઉપલબ્ધ
+status_busy	વ્યસ્ત
+status_away	દૂર
+status_in_call	કૉલ પર
+clear	સાફ કરો
+biometric_unlock	બાયોમેટ્રિક અનલૉક
+biometric_body	તમારો ઍપ પાસવર્ડ લખો, પછી ફિંગરપ્રિન્ટ અથવા ચહેરાથી ખાતરી કરો. તમારો પાસવર્ડ Android Keystore માં એન્ક્રિપ્ટેડ રહે છે; તમે ગમે ત્યારે પાસવર્ડથી પણ અનલૉક કરી શકો છો.
+enable	ચાલુ કરો
+loading_delivery_mailbox	ડિલિવરી મેઇલબૉક્સ લોડ થાય છે…
+extending_ttl	TTL વધારાય છે…
+changing_password	પાસવર્ડ બદલાય છે…
+notify_new_message	નવો સંદેશ
+notify_voice_message	વૉઇસ સંદેશ
+notify_file	ફાઇલ
+notify_open_app	Ghal Bol ખોલો
+notify_incoming_call	આવતો કૉલ
+notify_calling	{name} કૉલ કરે છે
+notify_calling_tap_desktop	{name} કૉલ કરે છે — Ghal Bol માં જવાબ આપવા ટૅપ કરો
+notify_unlock_to_receive	સંદેશા મેળવવા તમારો પાસવર્ડ લખો
+notify_boot_title	Ghal Bol બંધ છે — તમને સંદેશા કે કૉલ નહીં મળે
+notify_boot_body	તમારો ફોન ફરી શરૂ થયો, તેથી Ghal Bol બંધ થઈ ગયું. તેને ખોલીને અનલૉક કરવા અહીં ટૅપ કરો. ત્યાં સુધી નવા સંદેશા અને કૉલ તમારા સુધી નહીં પહોંચે.
+notify_update_title	Ghal Bol અપડેટ થયું — સંદેશા મળતા રહે તે માટે તેને ખોલો
+notify_update_body	અપડેટને કારણે Ghal Bol બંધ થયું. તેને ખોલીને અનલૉક કરવા અહીં ટૅપ કરો. ત્યાં સુધી નવા સંદેશા અને કૉલ તમારા સુધી નહીં પહોંચે.
+biometric_prompt_title	Ghal Bol અનલૉક કરો
+biometric_prompt_subtitle	બાયોમેટ્રિક્સથી ખાતરી કરો
+biometric_use_password	પાસવર્ડ વાપરો
+fmt_error_detail	{reason} ({detail})
+err_camera	કૅમેરા વાપરી શકાયો નહીં.
+err_video	વીડિયો મોકલી કે બતાવી શકાયો નહીં.
+err_sound	અવાજ રેકોર્ડ કે વગાડી શકાયો નહીં.
+err_voice_note	વૉઇસ સંદેશ રેકોર્ડ, મોકલી કે વગાડી શકાયો નહીં.
+err_call	કૉલ જોડાઈ કે ચાલુ રહી શક્યો નહીં.
+err_file	ફાઇલ મોકલી, મેળવી કે સાચવી શકાઈ નહીં.
+err_picture	ચિત્ર વાંચી શકાયું નહીં.
+err_invite	આ આમંત્રણ વાંચી શકાયું નહીં.
+err_identity	તમારી ઓળખ ખોલી કે સાચવી શકાઈ નહીં.
+err_security	સુરક્ષા તપાસ નિષ્ફળ ગઈ.
+err_network	Ghal Bol નેટવર્ક સુધી પહોંચી શકાયું નહીં.
+err_message	સંદેશ પ્રક્રિયા કરી શકાયો નહીં.
+err_storage	આ ડિવાઇસ પર ડેટા વાંચી કે લખી શકાયો નહીં.
+err_other	કંઈક ખોટું થયું.
+msg_algorithm_line	અલ્ગોરિધમ: {name}
+msg_app_password_required	ઍપ પાસવર્ડ જરૂરી છે.
+msg_app_password_too_long	ઍપ પાસવર્ડ બહુ લાંબો છે.
+msg_app_namespace_required	ઍપ નેમસ્પેસ જરૂરી છે.
+msg_invalid_app_namespace	ઍપ નેમસ્પેસ અમાન્ય છે.
+msg_too_many_unlock_attempts	અનલૉકના ઘણા પ્રયાસ થયા. થોડી વાર પછી ફરી પ્રયાસ કરો.
+msg_wrong_password	પાસવર્ડ ખોટો છે, અથવા સાચવેલો ડેટા બગડી ગયો છે.
+msg_biometric_not_available	બાયોમેટ્રિક અનલૉક ઉપલબ્ધ નથી.
+msg_biometric_enabled	બાયોમેટ્રિક અનલૉક ચાલુ થયું. તમે ઓળખ સ્ક્રીન પરથી અનલૉક કરી શકો છો.
+msg_identity_deleted	આ ડિવાઇસ પરથી ઓળખ કાઢી નાખી
+msg_backup_imported	બૅકઅપ આયાત થયો
+msg_backup_saved_path	{path} સાચવ્યું. આ ફાઇલ અને તમારો ઍપ પાસવર્ડ સાચવી રાખો. જૂના બૅકઅપ હજી એ જ પાસવર્ડ વાપરે છે જેનાથી તે નિકાસ થયા હતા.
+msg_backup_saved_downloads	ડાઉનલોડ્સ માં ghalbol-keystore.json તરીકે સાચવ્યું (ઍપની ફાઇલોમાં પણ રાખ્યું). આ ફાઇલ અને તમારો ઍપ પાસવર્ડ સાચવી રાખો. જૂના બૅકઅપ હજી એ જ પાસવર્ડ વાપરે છે જેનાથી તે નિકાસ થયા હતા.
+msg_backup_file_too_large	બૅકઅપ ફાઇલ {mb} MB થી મોટી છે
+msg_backup_paste_too_large	પેસ્ટ કરેલો બૅકઅપ {mb} MB થી મોટો છે
+msg_paste_keystore_backup	કીસ્ટોર JSON બૅકઅપ પેસ્ટ કરો.
+msg_not_a_backup_json	આ Ghal Bol કીસ્ટોર બૅકઅપ JSON જેવું લાગતું નથી.
+msg_not_a_backup_file	આ ફાઇલ કીસ્ટોર બૅકઅપ JSON નથી.
+msg_reveal_key_warning	આ કી અને તમારો પાસવર્ડ જેની પાસે હોય તે આ ઓળખ ચલાવી શકે છે.
+msg_password_changed	પાસવર્ડ બદલાયો. નવો બૅકઅપ નિકાસ કરો. જૂના બૅકઅપ હજી જૂનો પાસવર્ડ વાપરે છે.
+msg_enter_current_and_new	હાલનો પાસવર્ડ અને નવો પાસવર્ડ લખો.
+msg_passwords_do_not_match	નવો પાસવર્ડ અને ખાતરી માટેનો પાસવર્ડ મેળ ખાતા નથી.
+msg_choose_different_password	બીજો પાસવર્ડ પસંદ કરો.
+msg_still_changing_password	હજી પાસવર્ડ બદલાય છે…
+msg_unlock_to_send	સંદેશા મોકલવા અનલૉક કરો.
+msg_unlock_app_to_send	સંદેશા મોકલવા ઍપ અનલૉક કરો.
+msg_select_chat_first	પહેલાં ચેટ પસંદ કરો
+msg_message_too_long	સંદેશ બહુ લાંબો છે (વધુમાં વધુ {kb} KB).
+msg_could_not_load_chat	ચેટ લોડ થઈ શકી નહીં: {error}
+msg_network_error	નેટવર્ક: {error}
+msg_paste_invitation	આમંત્રણ લિંક પેસ્ટ કરો.
+msg_join_in_progress	જોડાવાનું પહેલેથી ચાલુ છે.
+msg_could_not_start_join	જોડાવાનું શરૂ થઈ શક્યું નહીં.
+msg_joined	{key} સાથે જોડાયા
+msg_contact_added	સંપર્ક ઉમેરાયો
+msg_added	ઉમેરાયું
+msg_removed	દૂર કર્યું
+msg_renamed	નામ બદલાયું
+msg_blocked	બ્લૉક કર્યું
+msg_unblocked	અનબ્લૉક કર્યું
+msg_open_chat_first	પહેલાં ચેટ ખોલો, પછી એ સંપર્કનું નામ બદલો કે તેને દૂર કરો.
+msg_invitation_link_empty	આમંત્રણ લિંક ખાલી છે.
+msg_invitation_copied	આમંત્રણ કૉપિ થયું
+msg_invitation_copied_join	આમંત્રણ કૉપિ થયું. બીજા ડિવાઇસ પર જોડાઓ માં તેને પેસ્ટ કરો.
+msg_public_key_copied	સાર્વજનિક કી કૉપિ થઈ
+msg_point_camera	કૅમેરાને આમંત્રણ QR તરફ રાખો…
+msg_scan_stopped	સ્કૅનિંગ બંધ થયું
+msg_no_picture_chosen	કોઈ ચિત્ર પસંદ કર્યું નથી
+msg_no_picture_was_chosen	કોઈ ચિત્ર પસંદ કરવામાં આવ્યું નહીં.
+msg_no_file_chosen	કોઈ ફાઇલ પસંદ કરવામાં આવી નહીં.
+msg_no_qr_in_picture	એ ચિત્રમાં કોઈ QR કોડ નથી
+msg_qr_scan_not_available	આ ડિવાઇસ પર કૅમેરાથી QR સ્કૅન ઉપલબ્ધ નથી
+msg_qr_picture_not_available	આ ડિવાઇસ પર QR ચિત્ર વાંચવાની સુવિધા ઉપલબ્ધ નથી
+msg_picture_too_large	ચિત્ર સ્કૅન કરવા માટે બહુ મોટું છે.
+msg_picture_resolution_too_high	ચિત્રનું રિઝોલ્યુશન સ્કૅન કરવા માટે બહુ વધારે છે.
+msg_empty_picture	ચિત્ર ખાલી છે.
+msg_file_path_not_allowed	આ ફાઇલ પાથની મંજૂરી નથી.
+msg_chosen_file_too_large	પસંદ કરેલી ફાઇલ {mb} MB થી મોટી છે
+msg_file_queued	ફાઇલ કતારમાં મૂકી
+msg_downloading	ડાઉનલોડ થાય છે
+msg_resent	ફરી મોકલ્યું
+msg_opened	ખોલ્યું
+msg_playing	વાગે છે
+msg_stopped	બંધ થયું
+msg_saved_to	{path} માં સાચવ્યું
+msg_saved_to_downloads_as	ડાઉનલોડ્સ માં {name} તરીકે સાચવ્યું
+msg_could_not_save_attachment	જોડાણ સાચવી શકાયું નહીં: {error}
+msg_attachment_missing	જોડાણની ફાઇલ મળતી નથી
+msg_attachment_too_large_to_save	જોડાણની ફાઇલ સાચવવા માટે બહુ મોટી છે
+msg_attachment_too_large	જોડાણની ફાઇલ બહુ મોટી છે.
+msg_attachment_empty	જોડાણ ખાલી છે.
+msg_attachment_offer_expired	આ ફાઇલ હવે ઉપલબ્ધ નથી; તેની સમયમર્યાદા પૂરી થઈ ગઈ.
+msg_attachment_offer_not_found	આ ફાઇલ મળી નહીં.
+msg_attachment_fetch_in_progress	આ ફાઇલ પહેલેથી ડાઉનલોડ થઈ રહી છે.
+msg_file_not_on_device	આ ફાઇલ હજી આ ડિવાઇસ પર નથી.
+msg_no_failed_to_resend	ફરી મોકલવા માટે કોઈ નિષ્ફળ સંદેશ નથી.
+msg_recording_too_short	રેકોર્ડિંગ બહુ ટૂંકું છે
+msg_recording_discarded	રેકોર્ડિંગ રદ કર્યું
+msg_recording_empty	રેકોર્ડિંગ ખાલી છે.
+msg_voice_note_sent	વૉઇસ નોટ મોકલાઈ
+msg_microphone_on	માઇક્રોફોન ચાલુ
+msg_microphone_off	માઇક્રોફોન બંધ
+msg_microphone_unavailable	માઇક્રોફોન ઉપલબ્ધ નથી
+msg_no_microphone	કોઈ માઇક્રોફોન મળ્યો નહીં.
+msg_no_speaker	કોઈ સ્પીકર મળ્યું નહીં.
+msg_no_output_device	અવાજ વગાડવા માટે કોઈ ડિવાઇસ મળ્યું નહીં.
+msg_no_camera	કોઈ કૅમેરા મળ્યો નહીં.
+msg_camera_still_stopping	કૅમેરા હજી બંધ થાય છે — ફરી પ્રયાસ કરો
+msg_camera_flip_android_only	કૅમેરા ફેરવવાનું ફક્ત Android પર વીડિયો કૉલ દરમિયાન ઉપલબ્ધ છે
+msg_no_video_camera_to_flip	ફેરવવા માટે કોઈ ચાલુ વીડિયો કૅમેરા નથી
+msg_no_active_call	કોઈ ચાલુ કૉલ નથી
+msg_no_active_call_lower	કોઈ ચાલુ કૉલ નથી.
+msg_no_incoming_call	કોઈ આવતો કૉલ નથી
+msg_no_call_to_accept	સ્વીકારવા માટે કોઈ કૉલ નથી.
+msg_no_outgoing_call	કોઈ જતો કૉલ નથી.
+msg_call_already_active	આ સંપર્ક સાથે કૉલ પહેલેથી ચાલુ છે.
+msg_too_many_calls	એકસાથે ઘણા કૉલ ચાલુ છે.
+msg_peer_busy	સામેની વ્યક્તિ વ્યસ્ત છે.
+msg_no_connect_session	સામેની વ્યક્તિ સાથે હજી જોડાણ થયું નથી.
+msg_no_connect_session_wait	સામેની વ્યક્તિ સાથે હજી જોડાણ થયું નથી — જોડાય ત્યાં સુધી રાહ જુઓ.
+msg_message_empty	સંદેશ ખાલી છે.
+msg_message_body_empty	સંદેશમાં કંઈ લખાણ નથી.
+msg_public_key_invalid	સાર્વજનિક કી માન્ય નથી.
+msg_invalid_peer	આ સંપર્ક માન્ય નથી.
+msg_invalid_recipient	મેળવનાર માન્ય નથી.
+msg_peer_is_self	તમે પોતાને સંપર્ક તરીકે ઉમેરી શકતા નથી.
+msg_not_an_invite	આ Ghal Bol આમંત્રણ નથી.
+msg_invite_too_long	આમંત્રણ લિંક બહુ લાંબી છે.
+msg_not_unlocked	ઍપ અનલૉક નથી.
+msg_identity_not_unlocked	ઓળખ અનલૉક નથી.
+msg_delivery_stopped	ડિલિવરી બંધ છે.
+msg_p2p_not_running	કૉલ માટેનું જોડાણ ચાલુ નથી.
+msg_not_available	ઉપલબ્ધ નથી.
+msg_status_cleared	સ્ટેટસ સાફ કર્યું
+msg_status_saved	સ્ટેટસ સાચવ્યું: {status}
+msg_display_name_cleared	દેખાતું નામ સાફ કર્યું
+msg_display_name_saved	દેખાતું નામ સાચવ્યું — નવાં આમંત્રણોમાં તે હશે
+msg_ttl_extended	TTL વધાર્યો
+msg_no_log_lines	હજી કોઈ લૉગ નથી.
+msg_delivery_mailbox	ડિલિવરી મેઇલબૉક્સ
+msg_delivery_connected	જોડાયેલું: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	મર્યાદા: {used} / {total} ({percent}%)
+msg_delivery_stored	સાચવેલા સંદેશા: {count}
+msg_alternate_path	Ghal Bol સુધી પહોંચવા બીજો માર્ગ વપરાય છે.
+msg_no_network	નેટવર્ક નથી — ડિવાઇસ ઑનલાઇન થાય ત્યાં સુધી સંદેશા કતારમાં રહે છે.
+msg_network_blocked_locally	આ નેટવર્ક સ્થાનિક રીતે અવરોધિત લાગે છે (Wi‑Fi લૉગિન અથવા DNS). સંદેશા કતારમાં રહે છે.
+msg_hosts_blocked	આ નેટવર્ક પર Ghal Bol સર્વર અવરોધિત લાગે છે. Tor ઉપલબ્ધ હોય તો બીજો માર્ગ અજમાવાય છે.
+msg_delivery_offline	ડિલિવરી ઑફલાઇન — સંદેશ કતારમાં છે; મેઇલબૉક્સ પહોંચમાં આવશે ત્યારે સામેની વ્યક્તિને મળશે.
+msg_delivery_offline_error	ડિલિવરી ઑફલાઇન — સંદેશ કતારમાં છે. {error}
+msg_queued_until_online	ઑનલાઇન થાય ત્યાં સુધી કતારમાં
+msg_banner_incoming	આવતો કૉલ · {name}
+msg_banner_calling	{name} ને કૉલ કરાય છે…
+msg_banner_connecting	જોડાય છે · {name}
+msg_banner_voice	વૉઇસ કૉલ · {name} · એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ
+msg_banner_video	વીડિયો કૉલ · {name} · એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ
+msg_calling	કૉલ કરાય છે…
+msg_preview_voice	વૉઇસ સંદેશ {time}
+msg_preview_available	ઉપલબ્ધ
+msg_preview_busy	વ્યસ્ત
+msg_preview_away	દૂર
+msg_preview_in_call	કૉલ પર
+msg_call_voice	વૉઇસ કૉલ
+msg_call_video	વીડિયો કૉલ
+msg_call_missed_voice	ચૂકી ગયેલો વૉઇસ કૉલ
+msg_call_missed_video	ચૂકી ગયેલો વીડિયો કૉલ
+msg_call_cancelled	{kind} · રદ થયો
+msg_call_duration	{kind} · {time}

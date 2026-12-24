@@ -1,0 +1,128 @@
+# sq. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Menyja
+close	Mbyll
+nav_site	Sajti
+nav_messenger	Lajmëtari
+nav_linux	Linux
+privacy	Privatësia
+nav_play	Play Store
+login	Hyr
+play	Play
+home	Kreu
+account	Llogaria
+logout	Dil
+terms	Kushtet
+support	Mbështetje
+data_deletion	Fshirja e të dhënave
+cancellation	Anulimi
+about	Rreth nesh
+back_home	Kthehu te kreu
+anonymous	Anonim
+home_title	Ghal Bol — lajmëtar i shifruar
+hero_title	Bisedë e shifruar që është e juaja.
+hero_lede	Tekst 1:1 dhe thirrje zëri/video — pa numër telefoni, çelësat dhe transkriptet në pajisjen tuaj.
+cta_see	Shihni lajmëtarin
+cta_play	Merreni në Play
+hero_alt	Ghal Bol: në kohë reale, privat, mesazhe dhe thirrje nga pajisja te pajisja
+product_eyebrow	Produkti
+product_title	Lajmëtari Ghal Bol
+product_lead	Produkti që del nën markën Ghal Bol — tekst i shifruar nga pajisja te pajisja, konfirmime dorëzimi dhe leximi, dhe thirrje vendëse zëri dhe video midis atyre që janë në linjë. Emri publik i aplikacionit është Ghal Bol (com.ghalbol).
+feat_e2e_title	Bisedë nga skaji në skaj
+feat_e2e_body	Mesazhet vulosen në pajisjen tuaj. Kutia e dorëzimit mban vetëm tekst të shifruar të errët derisa marrësi ta konfirmojë.
+feat_call_title	Thirrje zëri dhe video
+feat_call_body	Thirrjet lidhen nga pajisja te pajisja në LAN kur është e mundur, përndryshe përmes një ure të lehtë koordinimi që nuk i deshifron kurrë mediat.
+feat_id_title	Identitet që i përket pajisjes
+feat_id_body	Çdo instalim krijon një identitet kriptografik lokal. Ftoni me QR ose lidhje — pa numër telefoni dhe pa hyrje shoqërore.
+cta_google_play	Google Play
+cta_linux_dl	Shkarkim Linux
+invite_eyebrow	Ghal Bol · Ftesa
+invite_band_title	Skanoni një herë. Lidhuni kur jeni në linjë.
+invite_lead	I ftuari skanon QR e pritësit (ose hap një lidhje ftese). I ftuari ruan çelësin publik të pritësit dhe telefonon. QR nga të dyja anët nuk kërkohet kurrë.
+invite_step1	Ndani lidhjen https://ghalbol.com/connect/… ose QR nga Ftesa në Ghal Bol.
+invite_step2	E hapin në Ghal Bol (ose e instalojnë së pari nga Play / Linux).
+invite_step3	Kur të dy janë të arritshëm, biseda dhe thirrjet lidhen — për thirrjet rrugët LAN dhe WAN ecin paralelisht.
+plat_eyebrow	Ghal Bol · Platformat
+plat_title	Sot Android dhe Linux
+plat_lead	Paketat Windows ndërtohen nga e njëjta hapësirë pune. Shkarkimi publik në këtë sajt është paketa e desktopit Linux; Android del në Google Play si com.ghalbol.
+plat_android	Android
+plat_android_body	Instaloni Ghal Bol nga Play. App Links të verifikuara i hapin ftesat drejt në aplikacion kur është e mundur.
+cta_open_play	Hap Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Çpaketoni arkivin e lëshimit, pastaj ./install.sh (për përdorues) ose ./run.sh për ta provuar në vend.
+names_eyebrow	Emrat
+names_title	Markë tregtare, kompani, markë
+names_body	Gotigin është marka tregtare (Ku teknologjia takon zbulimin). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED është kompania. Ghal Bol është marka për produktet e komunikimit; ky sajt është ghalbol.com. Lajmëtari është ajo që del sot. Emrat e paketave dhe domeni mbeten ghalbol — një fjalë. Nuk ka markë të veçantë camel-case.
+linux_eyebrow	Desktopi
+linux_title	Ghal Bol për Linux
+linux_lead	Paketë prodhimi x86_64. Çpaketoni arkivin dhe nisni ./install.sh (për përdorues, në ~/.local) ose ./run.sh për ta provuar në vend.
+linux_download	Shkarkoni paketën Linux
+invite_kicker	Ftesë
+invite_h1	Bashkohuni në Ghal Bol
+invite_embedded_title	Hapur brenda një aplikacioni tjetër (p.sh. WhatsApp)
+invite_embedded_body	Ky shfletues i brendshëm nuk mund të hapë Ghal Bol. Prekni menynë dhe hapeni këtë faqe në Chrome, ose kopjoni lidhjen e aplikacionit dhe ngjiteni te Ghal Bol → Bashkohu.
+invite_hint	Prekni Hap në Ghal Bol më poshtë. Nëse nuk ndodh asgjë, kopjoni lidhjen e aplikacionit dhe ngjiteni te Ghal Bol (Bashkohu).
+invite_open	Hap në Ghal Bol
+copy_web	Kopjo lidhjen e uebit
+copy_app	Kopjo lidhjen e aplikacionit
+invite_install	Instalo aplikacionin
+invite_bad	Përdorni një lidhje si https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} u kopjua
+copy_prompt	Kopjo këtë {label}
+label_web	Lidhje uebi
+label_app	Lidhje aplikacioni
+acct_page_title	Llogaria — Ghal Bol
+acct_home_aria	Kreu i Ghal Bol
+acct_nav_aria	Kryesore
+acct_lede	Hyni për Ghal Bol. Mundësi të plota — postë elektronike, Google, Microsoft, GitHub ose telefon.
+acct_continue_with	Vazhdo me email, një ofrues ose telefon.
+email	Posta elektronike
+acct_name_optional	Emri (opsional)
+acct_password	Fjalëkalimi
+acct_continue	Vazhdo
+acct_or_continue	ose vazhdo me
+acct_federated	Hyrje e federuar
+acct_phone	Telefoni
+acct_mobile	Numri i celularit
+acct_phone_placeholder	+91…
+acct_send_sms	Dërgo kodin SMS
+acct_sms_code	Kodi SMS
+acct_confirm_code	Konfirmo kodin
+acct_signed_in	Hyrja u krye
+acct_signed_in_as	Hyrje si
+acct_status_label	Statusi
+acct_resend_verify	Ridërgo email-in e verifikimit
+acct_sign_out	Dil
+err_invalid_email	Fut një adresë email të vlefshme.
+err_weak_password	Përdor një fjalëkalim me të paktën 6 karaktere.
+err_wrong_password	Fjalëkalim i gabuar.
+err_invalid_credential	Email-i ose fjalëkalimi është i gabuar.
+err_popup_closed	Dritarja e hyrjes u mbyll.
+err_cancelled	Hyrja u anulua.
+err_unauthorized_domain	Ky domen nuk është i autorizuar për Firebase Auth.
+err_not_allowed	Kjo mënyrë hyrjeje nuk është aktivizuar ende.
+err_too_many	Shumë përpjekje. Provo përsëri më vonë.
+err_invalid_phone	Përdor numrin e plotë të telefonit me kodin e vendit (p.sh. +91…).
+err_bad_code	Ky kod SMS është i gabuar ose ka skaduar.
+err_generic	Diçka shkoi keq.
+acct_no_email	(pa postë elektronike)
+acct_email_verified	Email-i u verifikua
+acct_email_unverified	Email-i nuk është verifikuar ende — kontrollo kutinë postare
+acct_phone_signed_in	Hyrje me telefon
+acct_you_are_in	Ke hyrë.
+acct_verify_sent	Email-i i verifikimit u dërgua — kontrollo kutinë postare
+notfound_title	Faqja nuk u gjet — Ghal Bol
+notfound_h1	Faqja nuk u gjet
+notfound_body	Nuk ka asgjë në këtë adresë. Një lidhje ftese duket si ghalbol.com/connect/… — kontrolloni që është kopjuar e plotë.
+acct_auth_timeout	Nuk u arrit lidhja me shërbimet e hyrjes. Kontrollo lidhjen me internetin dhe rifresko faqen.
+acct_sms_expired	Sesioni SMS ka skaduar — kërkoni një kod të ri.
+lang_search_placeholder	Kërko në {n} gjuhë…
+lang_search_label	Kërkimi i gjuhëve
+lang_no_match	Asnjë gjuhë nuk përputhet
+boot_loading	Po ngarkohet…
+boot_loading_pct	Po ngarkohet {n}%
+boot_starting	Po niset…
+boot_slow	Me një lidhje të ngadaltë mund të zgjasë pak më shumë.
+boot_failed	Kjo faqe nuk mund të ngarkohej. Kontrollo lidhjen.
+boot_failed_start	Kjo faqe nuk mund të nisej. Provo një rifreskim të plotë të faqes.
+boot_no_webgl	Kjo faqe ka nevojë për WebGL, i cili është i çaktivizuar në këtë shfletues.
+boot_reload	Ringarko

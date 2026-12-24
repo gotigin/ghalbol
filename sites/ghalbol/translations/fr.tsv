@@ -1,0 +1,128 @@
+# fr. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Menu
+close	Fermer
+nav_site	Site
+nav_messenger	Messagerie
+nav_linux	Linux
+privacy	Confidentialité
+nav_play	Play Store
+login	Connexion
+play	Play
+home	Accueil
+account	Compte
+logout	Se déconnecter
+terms	Conditions
+support	Assistance
+data_deletion	Suppression des données
+cancellation	Résiliation
+about	À propos
+back_home	Retour à l'accueil
+anonymous	Anonyme
+home_title	Ghal Bol — messagerie chiffrée
+hero_title	Une discussion chiffrée qui vous appartient.
+hero_lede	Texte en 1:1 et appels voix et vidéo — sans numéro de téléphone, clés et transcriptions sur votre appareil.
+cta_see	Voir la messagerie
+cta_play	L'obtenir sur Play
+hero_alt	Ghal Bol : temps réel, privé, messages et appels de pair à pair
+product_eyebrow	Produit
+product_title	Messagerie Ghal Bol
+product_lead	Le produit publié sous la marque Ghal Bol — texte chiffré de pair à pair, accusés de remise et de lecture, et appels voix et vidéo natifs entre pairs en ligne. Le nom public de l'appli est Ghal Bol (com.ghalbol).
+feat_e2e_title	Discussion de bout en bout
+feat_e2e_body	Les messages sont scellés sur votre appareil. La boîte de remise ne garde qu'un texte chiffré opaque, jusqu'à ce que le destinataire l'accuse réception.
+feat_call_title	Appels voix et vidéo
+feat_call_body	Les appels se relient de pair à pair sur le LAN quand c'est possible, sinon par un pont de coordination léger qui ne déchiffre jamais le média.
+feat_id_title	Identité portée par l'appareil
+feat_id_body	Chaque installation crée une identité cryptographique locale. Invitation par QR ou par lien — sans numéro de téléphone ni connexion via un réseau social.
+cta_google_play	Google Play
+cta_linux_dl	Téléchargement Linux
+invite_eyebrow	Ghal Bol · Invitations
+invite_band_title	Un scan. La connexion se fait une fois en ligne.
+invite_lead	L'invité scanne le QR de l'hôte (ou ouvre un lien d'invitation). L'invité conserve la clé publique de l'hôte et appelle. Un QR des deux côtés n'est jamais exigé.
+invite_step1	Partagez votre lien https://ghalbol.com/connect/… ou le QR depuis Inviter dans Ghal Bol.
+invite_step2	L'autre personne l'ouvre dans Ghal Bol (ou installe d'abord depuis Play ou Linux).
+invite_step3	Quand les deux sont joignables, la discussion et les appels se connectent — pour les appels, les chemins LAN et WAN avancent en parallèle.
+plat_eyebrow	Ghal Bol · Plateformes
+plat_title	Android et Linux, aujourd'hui
+plat_lead	Les paquets Windows sont construits depuis le même espace de travail. Le téléchargement public sur ce site est le paquet de bureau Linux ; Android est publié sur Google Play sous le nom com.ghalbol.
+plat_android	Android
+plat_android_body	Installez Ghal Bol depuis Play. Les App Links vérifiés ouvrent les invitations directement dans l'appli quand c'est possible.
+cta_open_play	Ouvrir le Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Extrayez l'archive de publication, puis ./install.sh (par utilisateur) ou ./run.sh pour l'essayer sur place.
+names_eyebrow	Noms
+names_title	Marque déposée, société, marque
+names_body	Gotigin est la marque déposée (Là où la technologie rencontre la découverte). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED est la société. Ghal Bol est la marque des produits de communication ; ce site est ghalbol.com. La messagerie est ce qui est publié aujourd'hui. Les noms de paquets et le domaine restent ghalbol — un seul mot. Il n'y a pas de marque séparée en camel case.
+linux_eyebrow	Bureau
+linux_title	Ghal Bol pour Linux
+linux_lead	Paquet de production x86_64. Extrayez l'archive, puis lancez ./install.sh (par utilisateur, dans ~/.local) ou ./run.sh pour l'essayer sur place.
+linux_download	Télécharger le paquet Linux
+invite_kicker	Invitation
+invite_h1	Rejoindre sur Ghal Bol
+invite_embedded_title	Ouvert dans une autre appli (p. ex. WhatsApp)
+invite_embedded_body	Ce navigateur intégré ne peut pas ouvrir Ghal Bol. Touchez le menu et ouvrez cette page dans Chrome, ou copiez le lien de l'appli et collez-le dans Ghal Bol → Rejoindre.
+invite_hint	Touchez Ouvrir dans Ghal Bol ci-dessous. Si rien ne se passe, copiez le lien de l'appli et collez-le dans Ghal Bol (Rejoindre).
+invite_open	Ouvrir dans Ghal Bol
+copy_web	Copier le lien web
+copy_app	Copier le lien de l'appli
+invite_install	Installer l'appli
+invite_bad	Utilisez un lien comme https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} copié
+copy_prompt	Copier ce {label}
+label_web	Lien web
+label_app	Lien de l'appli
+acct_page_title	Compte — Ghal Bol
+acct_home_aria	Accueil de Ghal Bol
+acct_nav_aria	Principal
+acct_lede	Connectez-vous pour Ghal Bol. Tous les choix — e-mail, Google, Microsoft, GitHub ou téléphone.
+acct_continue_with	Continuez avec un e-mail, un fournisseur ou un téléphone.
+email	E-mail
+acct_name_optional	Nom (facultatif)
+acct_password	Mot de passe
+acct_continue	Continuer
+acct_or_continue	ou continuer avec
+acct_federated	Connexion fédérée
+acct_phone	Téléphone
+acct_mobile	Numéro de mobile
+acct_phone_placeholder	+91…
+acct_send_sms	Envoyer le code SMS
+acct_sms_code	Code SMS
+acct_confirm_code	Confirmer le code
+acct_signed_in	Connecté
+acct_signed_in_as	Connecté en tant que
+acct_status_label	Statut
+acct_resend_verify	Renvoyer l'e-mail de vérification
+acct_sign_out	Se déconnecter
+err_invalid_email	Saisissez une adresse e-mail valide.
+err_weak_password	Utilisez un mot de passe d'au moins 6 caractères.
+err_wrong_password	Mot de passe incorrect.
+err_invalid_credential	E-mail ou mot de passe incorrect.
+err_popup_closed	La fenêtre de connexion a été fermée.
+err_cancelled	La connexion a été annulée.
+err_unauthorized_domain	Ce domaine n'est pas autorisé pour Firebase Auth.
+err_not_allowed	Cette méthode de connexion n'est pas encore activée.
+err_too_many	Trop de tentatives. Réessayez plus tard.
+err_invalid_phone	Utilisez un numéro de téléphone complet avec l'indicatif du pays (p. ex. +91…).
+err_bad_code	Ce code SMS est incorrect ou a expiré.
+err_generic	Une erreur s'est produite.
+acct_no_email	(pas d'e-mail)
+acct_email_verified	E-mail vérifié
+acct_email_unverified	E-mail pas encore vérifié — consultez votre boîte de réception
+acct_phone_signed_in	Connecté par téléphone
+acct_you_are_in	Vous êtes connecté.
+acct_verify_sent	E-mail de vérification envoyé — consultez votre boîte de réception
+notfound_title	Page introuvable — Ghal Bol
+notfound_h1	Page introuvable
+notfound_body	Il n'y a rien à cette adresse. Un lien d'invitation ressemble à ghalbol.com/connect/… — vérifiez qu'il a été copié en entier.
+acct_auth_timeout	Impossible de joindre les services de connexion. Vérifiez votre connexion internet et actualisez la page.
+acct_sms_expired	La session SMS a expiré : demandez un nouveau code.
+lang_search_placeholder	Rechercher parmi {n} langues…
+lang_search_label	Rechercher une langue
+lang_no_match	Aucune langue ne correspond
+boot_loading	Chargement…
+boot_loading_pct	Chargement {n} %
+boot_starting	Démarrage…
+boot_slow	Avec une connexion lente, cela peut prendre un peu plus de temps.
+boot_failed	Impossible de charger cette page. Vérifiez votre connexion.
+boot_failed_start	Impossible de démarrer cette page. Essayez une actualisation forcée.
+boot_no_webgl	Cette page nécessite WebGL, qui est désactivé dans ce navigateur.
+boot_reload	Actualiser

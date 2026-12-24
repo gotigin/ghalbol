@@ -1,0 +1,385 @@
+# Marathi — मराठी (mr). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	अनलॉक
+new_chat	नवीन चॅट
+my_invitation	माझे निमंत्रण
+join	सामील व्हा
+contacts	संपर्क
+blocked_short	ब्लॉक केलेले
+delivery_short	डिलिव्हरी
+app_log	ॲप लॉग
+private_key	खाजगी की
+backup_short	बॅकअप
+password_short	पासवर्ड
+about_short	माहिती
+language	भाषा
+lock	लॉक
+log_out	लॉग आउट
+older_messages	जुने संदेश
+voice_call	व्हॉइस कॉल
+video_call	व्हिडिओ कॉल
+accept	स्वीकारा
+mute	म्यूट
+end_call	कॉल संपवा
+block	ब्लॉक करा
+voice_note	व्हॉइस नोट
+choose_file_short	फाइल निवडा
+send	पाठवा
+scan_qr	QR स्कॅन करा
+qr_picture	QR चित्र
+chats	चॅट्स
+invite	निमंत्रण
+settings	सेटिंग्ज
+
+# ——— Sheets ———
+remove	काढा
+share	निमंत्रण शेअर करा
+paste	निमंत्रण लिंक पेस्ट करा
+paste_body	ghalbol:// किंवा https://ghalbol.com/connect/ लिंक पेस्ट करा.
+add	सार्वजनिक कीने संपर्क जोडा
+add_body	पाहुणा होस्टची सार्वजनिक की साठवतो. होस्टला आधी तुमची की लागत नाही.
+none	अजून कोणतेही संपर्क नाहीत
+blocked	ब्लॉक केलेले संपर्क
+blocked_empty	कोणतेही ब्लॉक केलेले संपर्क नाहीत. तुमच्या यादीतील एखाद्याला ब्लॉक करण्यासाठी खाली त्यांची सार्वजनिक की पेस्ट करा.
+blocked_help	अनब्लॉक करण्यासाठी खाली सार्वजनिक की पेस्ट करा आणि ब्लॉक बदला दाबा.
+tap_to_resend	पुन्हा पाठवण्यासाठी टॅप करा
+decline	नाकारा
+flip_camera	कॅमेरा बदला
+camera_on	कॅमेरा चालू
+camera_off	कॅमेरा बंद
+delivery	डिलिव्हरी स्टोरेज
+log	ॲप लॉग
+key	खाजगी की
+key_body	खाली तुमचा ॲप पासवर्ड टाका, मग की दाखवा. हे फक्त खाजगी ठिकाणीच करा.
+backup	बॅकअप एक्सपोर्ट करा
+backup_body	एन्क्रिप्ट केलेले कीस्टोअर जतन करते. दुसऱ्या डिव्हाइसवर ते अनलॉक करण्यासाठी तुम्हाला तरीही तुमचा ॲप पासवर्ड लागेल.
+password	पासवर्ड बदला
+password_body	तुमचा सध्याचा ॲप पासवर्ड टाका, मग नवीन पासवर्ड दोनदा. जुने बॅकअप अजूनही जुन्या पासवर्डनेच उघडतात, म्हणून यानंतर नवीन बॅकअप एक्सपोर्ट करा.
+about	Ghal Bol बद्दल
+about_body	एंड-टू-एंड एन्क्रिप्टेड मेसेंजर. प्रत्येक डिव्हाइस आपल्या संभाषणाची नोंद स्वतः ठेवते.
+no_status	स्टेटस सेट केलेले नाही
+save_backup	तुमचा बॅकअप जतन करा
+save_backup_body	चॅट वापरण्यापूर्वी एन्क्रिप्ट केलेला बॅकअप जतन करा. तो आणि तुमचा ॲप पासवर्ड नसेल तर ही ओळख परत मिळवता येणार नाही.
+back	मागे
+join_go	सामील व्हा
+add_go	संपर्क जोडा
+add_short	जोडा
+toggle	ब्लॉक बदला
+refresh	ताजे करा
+show_key	की दाखवा
+save	बॅकअप जतन करा
+change	पासवर्ड बदला
+save_status	स्टेटस जतन करा
+speaker	स्पीकर
+speaker_off	स्पीकर बंद
+must_save	पुढे जाण्यापूर्वी बॅकअप जतन करा.
+enter_password	आधी या बॅकअपचा ॲप पासवर्ड टाका.
+choose_file	कीस्टोअर बॅकअप फाइल निवडा.
+press_back_again_exit	बाहेर पडण्यासाठी पुन्हा मागे दाबा
+added	संपर्क जोडला
+saved_prefix	जतन केले
+
+# ——— Identity screen ———
+create_identity	ओळख तयार करा
+import_identity	ओळख इम्पोर्ट करा
+hint_unlock	हे डिव्हाइस अनलॉक करण्यासाठी तुमचा पासवर्ड टाका.
+hint_unlock_long	हे डिव्हाइस अनलॉक करण्यासाठी तुमचा पासवर्ड टाका. ॲप पासवर्ड या डिव्हाइसवर तुमची ओळख एन्क्रिप्ट करतो आणि कधीही सर्व्हरला पाठवला जात नाही.
+hint_create	पासवर्ड आणि अल्गोरिदम निवडा. ॲप पासवर्ड या डिव्हाइसवर तुमची ओळख एन्क्रिप्ट करतो आणि कधीही सर्व्हरला पाठवला जात नाही.
+hint_import_key	खाजगी की पेस्ट करा आणि तिचा अल्गोरिदम निवडा (secp256k1, ed25519 किंवा ecdsa-p256).
+import_existing_key	अस्तित्वातील की इम्पोर्ट करा
+create_new_identity	नवीन ओळख तयार करा
+password_hint	पासवर्ड
+private_key_hex	खाजगी की (हेक्स)
+show	दाखवा
+hide	लपवा
+unlock_with_biometrics	बायोमेट्रिकने अनलॉक करा
+delete_identity	या डिव्हाइसवरील ओळख हटवा
+import_keystore_backup	कीस्टोअर बॅकअप इम्पोर्ट करा
+import_backup_body	संपूर्ण कीस्टोअर JSON पेस्ट करा (ghalbol-keystore.json नावाने जतन केलेली फाइल). अनलॉक स्क्रीनवर टाकता तोच ॲप पासवर्ड वापरा.
+import	इम्पोर्ट करा
+choose_keystore_backup	तुमचा कीस्टोअर बॅकअप निवडा
+still_unlocking	अजून अनलॉक होत आहे…
+unlocking	अनलॉक होत आहे…
+waiting_for_biometrics	बायोमेट्रिकची वाट पाहत आहे…
+locked_hint	चॅट्स पाहण्यासाठी तुमचा पासवर्ड टाका. नेटवर्क जोडलेले राहते.
+save_backup_first_body	तुम्ही एन्क्रिप्ट केलेला बॅकअप एक्सपोर्ट करेपर्यंत ही ओळख फक्त याच डिव्हाइसवर आहे. तो जतन करा, मग फाइल आणि तुमचा ॲप पासवर्ड एकत्र ठेवा.
+
+# ——— Hub, chats and contacts ———
+search_contacts	संपर्क शोधा…
+no_chats_yet	अजून कोणतेही चॅट नाही
+no_chats_body	1:1 चॅट सुरू करण्यासाठी QR स्कॅन करा किंवा निमंत्रण पेस्ट करा.
+no_matches	काहीही सापडले नाही
+try_different_search	वेगळे काहीतरी शोधून पाहा.
+select_a_chat	एक चॅट निवडा
+tap_to_open_chat	चॅट उघडण्यासाठी टॅप करा
+you_key	तुम्ही  {key}
+you	तुम्ही
+contact	संपर्क
+unknown	अज्ञात
+message	संदेश
+no_messages_yet	अजून कोणतेही संदेश नाहीत
+scan	स्कॅन
+trust_unknown_text	तुम्ही या व्यक्तीला अजून संपर्कात जोडलेले नाही.
+download	डाउनलोड
+open	उघडा
+save_short	जतन करा
+file	फाइल
+downloaded	डाउनलोड झाले
+downloading	डाउनलोड होत आहे…
+tap_download	डाउनलोड दाबा
+playing	वाजत आहे
+voice_note_secs	व्हॉइस नोट  {secs} से.
+voice_note_progress	व्हॉइस नोट  {elapsed} / {total}
+release_to_send	{time} · पाठवण्यासाठी सोडा
+unmute	अनम्यूट
+send_a_file	फाइल पाठवा
+joining	सामील होत आहे…
+contacts_pane_body	तुम्ही ज्यांच्याशी चॅट करता ते लोक. सार्वजनिक कीने जोडा, नाव बदला किंवा काढा. ब्लॉक करणे फक्त या डिव्हाइसपुरते असते.
+nav_contacts	संपर्क — सार्वजनिक कीने जोडा, नाव बदला किंवा काढा
+nav_blocked	ब्लॉक केलेले संपर्क — तुम्ही या डिव्हाइसवर ब्लॉक केलेले लोक
+contacts_help_no_chat	त्या संपर्काचे नाव बदलण्यासाठी किंवा तो काढण्यासाठी आधी त्याचे चॅट उघडा. नाव बदलण्यासाठी दिसणारे नाव मध्ये नवीन नाव लिहा, मग जतन करा दाबा; काढण्यासाठी नाव रिकामे ठेवून जतन करा दाबा.
+contacts_help_open_chat	उघडे चॅट: {key}\nनाव बदलण्यासाठी दिसणारे नाव मध्ये नवीन नाव लिहा → जतन करा.\nकाढण्यासाठी नाव पुसा आणि जतन करा.
+
+# ——— Invite ———
+invite_pane_body	तुमचे निमंत्रण शेअर करा म्हणजे पाहुणा तुमची सार्वजनिक की साठवून कॉल करू शकेल. तुम्हाला आधी त्यांची की लागत नाही.
+show_qr_invitation	QR निमंत्रण दाखवा
+copy_invitation_link	निमंत्रण लिंक कॉपी करा
+copy_public_key	सार्वजनिक की कॉपी करा
+join_someone	कोणाशी तरी जोडा
+nav_paste_invite	निमंत्रण लिंक किंवा ghalbol:// URI पेस्ट करा
+nav_scan_invite	कॅमेऱ्याने निमंत्रण QR स्कॅन करा
+nav_qr_picture	QR चित्रावरून सामील व्हा — PNG किंवा JPEG
+your_qr_invitation	तुमचे QR निमंत्रण
+invite_qr_body	QR मध्ये तुमचे https://ghalbol.com निमंत्रण आहे (सार्वजनिक की आणि दिसणारे नाव). समोरची व्यक्ती सामील व्हा दाबून हा कोड स्कॅन करते, किंवा लिंक पेस्ट करते.
+copy_link	लिंक कॉपी करा
+invitation_link	निमंत्रण लिंक
+scan_body	कॅमेरा Ghal Bol निमंत्रण QR कडे धरा (https://ghalbol.com/connect/… किंवा ghalbol://). थेट पूर्वावलोकन खाली आहे; निमंत्रण वाचले जाईपर्यंत किंवा तुम्ही मागे जाईपर्यंत स्कॅनिंग सुरू राहते.
+scan_again	पुन्हा स्कॅन करा
+choose_qr_picture	QR चित्र निवडा
+pictures	चित्रे
+
+# ——— Settings ———
+your_identity	तुमची ओळख
+identity_blurb	QR आणि निमंत्रण लिंकमध्ये तुमच्या ओळखीची सार्वजनिक की असते — आयपी पत्ता नाही. कोणी तुम्हाला जोडल्यावर ॲप तुम्हाला समन्वय सर्व्हर, एकाच Wi‑Fi, किंवा तुम्ही त्यांच्याशी जोडल्यावर शोधते.
+identity_detail	नेमस्पेस: {namespace}\nओळख (ही शेअर करा):\n{key}
+display_name_title	निमंत्रणांवर दिसणारे नाव
+display_name_help	पाहुण्यांनी तुमचा QR स्कॅन केल्यावर दिसणारे पर्यायी नाव. या डिव्हाइसवर जतन होते.
+your_name_optional	तुमचे नाव (पर्यायी)
+save_display_name	नाव जतन करा
+backup_title	बॅकअप आणि खाजगी की
+nav_show_key	खाजगी की दाखवा
+nav_export_backup	बॅकअप एक्सपोर्ट करा
+nav_change_password	पासवर्ड बदला
+enable_biometric_unlock	बायोमेट्रिक अनलॉक चालू करा
+disable_biometric_unlock	बायोमेट्रिक अनलॉक बंद करा
+secret_help	गुप्त की पाहण्यासाठी ॲप पासवर्ड आवश्यक आहे. बॅकअप तुमच्या पासवर्डसोबत ठेवा.
+nav_language	भाषा — या ॲपची प्रदर्शन भाषा
+nav_delivery	डिलिव्हरी स्टोरेज
+nav_log	ॲप लॉग — या सत्राची तपासणी माहिती
+nav_about	उपलब्धता आणि माहिती
+language_body	या ॲपची भाषा निवडा. मूळ नावे दाखवण्यासाठी सोबतचे लिपी फॉन्ट लागतात.
+current_password	सध्याचा पासवर्ड
+new_password	नवीन पासवर्ड
+confirm_new_password	नवीन पासवर्डची पुष्टी करा
+paste_keystore_backup	कीस्टोअर JSON बॅकअप पेस्ट करा
+public_key	सार्वजनिक की
+display_name	दिसणारे नाव
+custom_status	तुमचा स्टेटस
+status_available	उपलब्ध
+status_busy	व्यस्त
+status_away	दूर
+status_in_call	कॉलवर
+clear	साफ करा
+biometric_unlock	बायोमेट्रिक अनलॉक
+biometric_body	तुमचा ॲप पासवर्ड टाका, मग फिंगरप्रिंट किंवा चेहऱ्याने पुष्टी करा. तुमचा पासवर्ड Android Keystore मध्ये एन्क्रिप्ट केलेला राहतो; तुम्ही कधीही पासवर्डने अनलॉक करू शकता.
+enable	चालू करा
+loading_delivery_mailbox	डिलिव्हरी मेलबॉक्स लोड होत आहे…
+extending_ttl	TTL वाढवत आहे…
+changing_password	पासवर्ड बदलत आहे…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	नवीन संदेश
+notify_voice_message	व्हॉइस संदेश
+notify_file	फाइल
+notify_open_app	Ghal Bol उघडा
+notify_incoming_call	येणारा कॉल
+notify_calling	{name} कॉल करत आहेत
+notify_calling_tap_desktop	{name} कॉल करत आहेत — Ghal Bol मध्ये उत्तर देण्यासाठी टॅप करा
+notify_unlock_to_receive	संदेश मिळवण्यासाठी तुमचा पासवर्ड टाका
+notify_boot_title	Ghal Bol बंद आहे — तुम्हाला संदेश किंवा कॉल मिळणार नाहीत
+notify_boot_body	तुमचा फोन रीस्टार्ट झाला, त्यामुळे Ghal Bol बंद झाले. ते उघडून अनलॉक करण्यासाठी येथे टॅप करा. तोपर्यंत नवीन संदेश आणि कॉल तुमच्यापर्यंत पोहोचणार नाहीत.
+notify_update_title	Ghal Bol अपडेट झाले — संदेश मिळत राहण्यासाठी ते उघडा
+notify_update_body	अपडेटमुळे Ghal Bol बंद झाले. ते उघडून अनलॉक करण्यासाठी येथे टॅप करा. तोपर्यंत नवीन संदेश आणि कॉल तुमच्यापर्यंत पोहोचणार नाहीत.
+biometric_prompt_title	Ghal Bol अनलॉक करा
+biometric_prompt_subtitle	बायोमेट्रिकने पुष्टी करा
+biometric_use_password	पासवर्ड वापरा
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	कॅमेरा वापरता आला नाही.
+err_video	व्हिडिओ पाठवता किंवा दाखवता आला नाही.
+err_sound	आवाज रेकॉर्ड किंवा प्ले करता आला नाही.
+err_voice_note	व्हॉइस संदेश रेकॉर्ड, पाठवता किंवा प्ले करता आला नाही.
+err_call	कॉल जोडता किंवा सुरू ठेवता आला नाही.
+err_file	फाइल पाठवता, मिळवता किंवा जतन करता आली नाही.
+err_picture	चित्र वाचता आले नाही.
+err_invite	हे निमंत्रण वाचता आले नाही.
+err_identity	तुमची ओळख उघडता किंवा जतन करता आली नाही.
+err_security	एक सुरक्षा तपासणी अयशस्वी झाली.
+err_network	Ghal Bol नेटवर्कपर्यंत पोहोचता आले नाही.
+err_message	संदेशावर प्रक्रिया करता आली नाही.
+err_storage	या डिव्हाइसवर डेटा वाचता किंवा लिहिता आला नाही.
+err_other	काहीतरी चुकले.
+
+# ——— Messages ———
+msg_algorithm_line	अल्गोरिदम: {name}
+msg_app_password_required	ॲप पासवर्ड आवश्यक आहे.
+msg_app_password_too_long	ॲप पासवर्ड खूप लांब आहे.
+msg_app_namespace_required	ॲप नेमस्पेस आवश्यक आहे.
+msg_invalid_app_namespace	ॲप नेमस्पेस अवैध आहे.
+msg_too_many_unlock_attempts	अनलॉकचे खूप प्रयत्न झाले. थोड्या वेळाने पुन्हा प्रयत्न करा.
+msg_wrong_password	पासवर्ड चुकीचा आहे, किंवा जतन केलेला डेटा खराब झाला आहे.
+msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नाही.
+msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू झाले. तुम्ही ओळख स्क्रीनवरून अनलॉक करू शकता.
+msg_identity_deleted	ओळख या डिव्हाइसवरून हटवली
+msg_backup_imported	बॅकअप इम्पोर्ट झाला
+msg_backup_saved_path	{path} येथे जतन केले. ही फाइल आणि तुमचा ॲप पासवर्ड जपून ठेवा. जुने बॅकअप अजूनही ते ज्या पासवर्डने एक्सपोर्ट केले त्यानेच उघडतात.
+msg_backup_saved_downloads	डाउनलोड फोल्डरमध्ये ghalbol-keystore.json नावाने जतन केले (ॲप फाइलमध्येही ठेवले). ही फाइल आणि तुमचा ॲप पासवर्ड जपून ठेवा. जुने बॅकअप अजूनही ते ज्या पासवर्डने एक्सपोर्ट केले त्यानेच उघडतात.
+msg_backup_file_too_large	बॅकअप फाइल {mb} MB पेक्षा मोठी आहे
+msg_backup_paste_too_large	पेस्ट केलेला बॅकअप {mb} MB पेक्षा मोठा आहे
+msg_paste_keystore_backup	कीस्टोअर JSON बॅकअप पेस्ट करा.
+msg_not_a_backup_json	हा Ghal Bol कीस्टोअर बॅकअप JSON वाटत नाही.
+msg_not_a_backup_file	ही फाइल कीस्टोअर बॅकअप JSON नाही.
+msg_reveal_key_warning	ज्याच्याकडे ही की आणि तुमचा पासवर्ड आहे तो ही ओळख नियंत्रित करू शकतो.
+msg_password_changed	पासवर्ड बदलला. नवीन बॅकअप एक्सपोर्ट करा. जुने बॅकअप अजूनही जुन्या पासवर्डनेच उघडतात.
+msg_enter_current_and_new	सध्याचा पासवर्ड आणि नवीन पासवर्ड टाका.
+msg_passwords_do_not_match	नवीन पासवर्ड आणि पुष्टी जुळत नाहीत.
+msg_choose_different_password	वेगळा पासवर्ड निवडा.
+msg_still_changing_password	अजून पासवर्ड बदलत आहे…
+msg_unlock_to_send	संदेश पाठवण्यासाठी अनलॉक करा.
+msg_unlock_app_to_send	संदेश पाठवण्यासाठी ॲप अनलॉक करा.
+msg_select_chat_first	आधी एक चॅट निवडा
+msg_message_too_long	संदेश खूप लांब आहे (कमाल {kb} KB).
+msg_could_not_load_chat	चॅट लोड करता आले नाही: {error}
+msg_network_error	नेटवर्क: {error}
+msg_paste_invitation	निमंत्रण लिंक पेस्ट करा.
+msg_join_in_progress	सामील होणे आधीच सुरू आहे.
+msg_could_not_start_join	सामील होणे सुरू करता आले नाही.
+msg_joined	{key} शी जोडले
+msg_contact_added	संपर्क जोडला
+msg_added	जोडले
+msg_removed	काढले
+msg_renamed	नाव बदलले
+msg_blocked	ब्लॉक केले
+msg_unblocked	अनब्लॉक केले
+msg_open_chat_first	आधी चॅट उघडा, मग त्या संपर्काचे नाव बदला किंवा तो काढा.
+msg_invitation_link_empty	निमंत्रण लिंक रिकामी आहे.
+msg_invitation_copied	निमंत्रण कॉपी केले
+msg_invitation_copied_join	निमंत्रण कॉपी केले. दुसऱ्या डिव्हाइसवर सामील व्हा मध्ये पेस्ट करा.
+msg_public_key_copied	सार्वजनिक की कॉपी केली
+msg_point_camera	कॅमेरा निमंत्रण QR कडे धरा…
+msg_scan_stopped	स्कॅन थांबले
+msg_no_picture_chosen	कोणतेही चित्र निवडले नाही
+msg_no_picture_was_chosen	कोणतेही चित्र निवडले नाही.
+msg_no_file_chosen	कोणतीही फाइल निवडली नाही.
+msg_no_qr_in_picture	त्या चित्रात QR कोड नाही
+msg_qr_scan_not_available	या डिव्हाइसवर कॅमेऱ्याने QR स्कॅन उपलब्ध नाही
+msg_qr_picture_not_available	या डिव्हाइसवर QR चित्र वाचणे उपलब्ध नाही
+msg_picture_too_large	स्कॅन करण्यासाठी चित्र खूप मोठे आहे.
+msg_picture_resolution_too_high	स्कॅन करण्यासाठी चित्राचे रिझोल्यूशन खूप जास्त आहे.
+msg_empty_picture	चित्र रिकामे आहे.
+msg_file_path_not_allowed	त्या फाइल पाथला परवानगी नाही.
+msg_chosen_file_too_large	निवडलेली फाइल {mb} MB पेक्षा मोठी आहे
+msg_file_queued	फाइल रांगेत आहे
+msg_downloading	डाउनलोड होत आहे
+msg_resent	पुन्हा पाठवले
+msg_opened	उघडले
+msg_playing	वाजत आहे
+msg_stopped	थांबले
+msg_saved_to	{path} येथे जतन केले
+msg_saved_to_downloads_as	डाउनलोड फोल्डरमध्ये {name} नावाने जतन केले
+msg_could_not_save_attachment	अटॅचमेंट जतन करता आले नाही: {error}
+msg_attachment_missing	अटॅचमेंट फाइल सापडत नाही
+msg_attachment_too_large_to_save	अटॅचमेंट फाइल जतन करण्यासाठी खूप मोठी आहे
+msg_attachment_too_large	अटॅचमेंट फाइल खूप मोठी आहे.
+msg_attachment_empty	अटॅचमेंट रिकामे आहे.
+msg_attachment_offer_expired	ही फाइल आता उपलब्ध नाही — पाठवण्याची मुदत संपली.
+msg_attachment_offer_not_found	ही फाइल आता उपलब्ध नाही.
+msg_attachment_fetch_in_progress	ही फाइल आधीच डाउनलोड होत आहे.
+msg_file_not_on_device	ती फाइल अजून या डिव्हाइसवर नाही.
+msg_no_failed_to_resend	पुन्हा पाठवण्यासाठी कोणताही अयशस्वी संदेश नाही.
+msg_recording_too_short	रेकॉर्डिंग खूप लहान आहे
+msg_recording_discarded	रेकॉर्डिंग रद्द केले
+msg_recording_empty	रेकॉर्डिंग रिकामे आहे.
+msg_voice_note_sent	व्हॉइस नोट पाठवली
+msg_microphone_on	मायक्रोफोन चालू
+msg_microphone_off	मायक्रोफोन बंद
+msg_microphone_unavailable	मायक्रोफोन उपलब्ध नाही
+msg_no_microphone	मायक्रोफोन सापडला नाही.
+msg_no_speaker	स्पीकर सापडला नाही.
+msg_no_output_device	डीफॉल्ट ऑडिओ आउटपुट डिव्हाइस सापडले नाही.
+msg_no_camera	कॅमेरा सापडला नाही.
+msg_camera_still_stopping	कॅमेरा अजून बंद होत आहे — पुन्हा प्रयत्न करा
+msg_camera_flip_android_only	कॅमेरा बदलणे फक्त Android वर व्हिडिओ कॉलदरम्यान उपलब्ध आहे
+msg_no_video_camera_to_flip	बदलण्यासाठी चालू व्हिडिओ कॅमेरा नाही
+msg_no_active_call	चालू कॉल नाही
+msg_no_active_call_lower	कोणताही चालू कॉल नाही.
+msg_no_incoming_call	येणारा कॉल नाही
+msg_no_call_to_accept	स्वीकारण्यासाठी कोणताही कॉल नाही.
+msg_no_outgoing_call	जाणारा कॉल नाही.
+msg_call_already_active	या संपर्काशी आधीच कॉल सुरू आहे.
+msg_too_many_calls	एकाच वेळी खूप कॉल सुरू आहेत.
+msg_peer_busy	समोरची व्यक्ती व्यस्त आहे.
+msg_no_connect_session	या संपर्काशी अजून कनेक्शन झालेले नाही.
+msg_no_connect_session_wait	या संपर्काशी अजून कनेक्शन झालेले नाही — जोडले जाईपर्यंत थांबा.
+msg_message_empty	संदेश रिकामा आहे.
+msg_message_body_empty	संदेशात काहीही लिहिलेले नाही.
+msg_public_key_invalid	सार्वजनिक की वैध नाही.
+msg_invalid_peer	हा संपर्क वैध नाही.
+msg_invalid_recipient	प्राप्तकर्ता वैध नाही.
+msg_peer_is_self	तुम्ही स्वतःलाच संपर्क म्हणून जोडू शकत नाही.
+msg_not_an_invite	हे Ghal Bol निमंत्रण नाही.
+msg_invite_too_long	निमंत्रण लिंक खूप लांब आहे.
+msg_not_unlocked	ॲप अनलॉक केलेले नाही.
+msg_identity_not_unlocked	ओळख अनलॉक केलेली नाही.
+msg_delivery_stopped	डिलिव्हरी थांबली आहे.
+msg_p2p_not_running	थेट कनेक्शन चालू नाही.
+msg_not_available	उपलब्ध नाही.
+msg_status_cleared	स्टेटस काढला
+msg_status_saved	स्टेटस जतन केला: {status}
+msg_display_name_cleared	दिसणारे नाव काढले
+msg_display_name_saved	दिसणारे नाव जतन केले — नवीन निमंत्रणांमध्ये ते असेल
+msg_ttl_extended	TTL वाढवला
+msg_no_log_lines	अजून कोणताही लॉग नाही.
+msg_delivery_mailbox	डिलिव्हरी मेलबॉक्स
+msg_delivery_connected	जोडलेले: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	कोटा: {used} / {total} ({percent}%)
+msg_delivery_stored	साठवलेले संदेश: {count}
+msg_alternate_path	Ghal Bol पर्यंत पोहोचण्यासाठी पर्यायी मार्ग वापरत आहे.
+msg_no_network	नेटवर्क नाही — डिव्हाइस ऑनलाइन होईपर्यंत संदेश रांगेत राहतील.
+msg_network_blocked_locally	हे नेटवर्क स्थानिक पातळीवर अडवलेले दिसते (Wi‑Fi लॉगिन किंवा DNS). संदेश रांगेत राहतील.
+msg_hosts_blocked	या नेटवर्कवर Ghal Bol सर्व्हर अडवलेले दिसतात. Tor उपलब्ध असल्यास पर्यायी मार्ग वापरून पाहत आहे.
+msg_delivery_offline	डिलिव्हरी ऑफलाइन आहे — संदेश रांगेत आहे; मेलबॉक्सपर्यंत पोहोचता आल्यावर समोरच्याला मिळेल.
+msg_delivery_offline_error	डिलिव्हरी ऑफलाइन आहे — संदेश रांगेत आहे. {error}
+msg_queued_until_online	ऑनलाइन होईपर्यंत रांगेत
+msg_banner_incoming	येणारा कॉल · {name}
+msg_banner_calling	{name} यांना कॉल करत आहे…
+msg_banner_connecting	जोडत आहे · {name}
+msg_banner_voice	व्हॉइस कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
+msg_banner_video	व्हिडिओ कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
+msg_calling	कॉल करत आहे…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	व्हॉइस संदेश {time}
+msg_preview_available	उपलब्ध
+msg_preview_busy	व्यस्त
+msg_preview_away	दूर
+msg_preview_in_call	कॉलवर
+msg_call_voice	व्हॉइस कॉल
+msg_call_video	व्हिडिओ कॉल
+msg_call_missed_voice	मिस्ड व्हॉइस कॉल
+msg_call_missed_video	मिस्ड व्हिडिओ कॉल
+msg_call_cancelled	{kind} · रद्द
+msg_call_duration	{kind} · {time}

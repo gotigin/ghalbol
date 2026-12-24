@@ -1,0 +1,818 @@
+//! One peer TCP session: Noise XX + channel mux read/write loops.
+
+use std::collections::{HashMap, HashSet};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, RwLock};
+use std::time::Duration;
+
+use bytes::{BufMut, BytesMut};
+use tokio::io::{AsyncRead, AsyncWrite};
+use tokio::net::TcpStream;
+use tokio::sync::mpsc;
+
+use super::channel_mux::{CHANNEL_KEEPALIVE, CHANNEL_MSG, MUX_HEADER_LEN};
+use super::frames::{WireDispatchCtx, dispatch_mux_payload, on_session_ready};
+use super::noise_session::{ConnectNoiseSession, transport_static_secret_for_identity};
+use super::session::{SessionState, chrono_now_ms};
+use super::types::{GossipChatEvent, SessionPeer};
+use super::worker::{mark_peer_connected, mark_peer_disconnected};
+use crate::p2p::native_log;
+
+/// Wall-clock guard for half-open TCP before transport mode (peer may stall mid-handshake).
+const NOISE_HANDSHAKE_TIMEOUT: Duration = Duration::from_secs(20);
+/// Cap parallel TCP dials so a coord addr list cannot pin unbounded `dial_inflight` entries.
+const MAX_DIAL_INFLIGHT: usize = 128;
+/// Cap live Noise/mux tasks (writers map mirrors this).
+const MAX_PEER_SESSIONS: usize = 512;
+
+fn end_outbound_dial(registry: &PeerSessionRegistry, expected: &SessionPeer, actual: &SessionPeer) {
+    registry.end_dial(expected);
+    if actual != expected {
+        registry.end_dial(actual);
+    }
+}
+
+pub(crate) type SessionWriters =
+    Arc<RwLock<HashMap<SessionPeer, mpsc::UnboundedSender<SessionWireItem>>>>;
+
+#[derive(Debug)]
+pub(crate) enum SessionWireItem {
+    Channel0(Vec<u8>),
+    Mux { channel: u32, payload: Vec<u8> },
+}
+
+struct ActiveSession {
+    is_outbound: bool,
+    abort: Arc<AtomicBool>,
+}
+
+pub(crate) struct PeerSessionRegistry {
+    pub writers: SessionWriters,
+    sessions: RwLock<HashMap<SessionPeer, ActiveSession>>,
+    dial_inflight: RwLock<HashSet<SessionPeer>>,
+    pub local_identity_wire: String,
+}
+
+impl PeerSessionRegistry {
+    pub fn new(local_identity_wire: String) -> Self {
+        Self {
+            writers: Arc::new(RwLock::new(HashMap::new())),
+            sessions: RwLock::new(HashMap::new()),
+            dial_inflight: RwLock::new(HashSet::new()),
+            local_identity_wire,
+        }
+    }
+
+    pub fn writer_open(&self, peer: &SessionPeer) -> bool {
+        writer_open_for_peer(&self.writers, peer)
+    }
+
+    pub fn try_begin_dial(&self, peer: &SessionPeer) -> bool {
+        if self.writer_open(peer) {
+            return false;
+        }
+        let Ok(mut g) = self.dial_inflight.write() else {
+            return false;
+        };
+        if g.contains(peer) {
+            return false;
+        }
+        if g.len() >= MAX_DIAL_INFLIGHT {
+            return false;
+        }
+        g.insert(peer.clone());
+        true
+    }
+
+    pub fn end_dial(&self, peer: &SessionPeer) {
+        if let Ok(mut g) = self.dial_inflight.write() {
+            g.remove(peer);
+        }
+    }
+
+    pub fn has_session(&self, peer: &SessionPeer) -> bool {
+        self.sessions
+            .read()
+            .ok()
+            .is_some_and(|g| g.contains_key(peer))
+    }
+
+    fn should_drop_new_outbound(&self, peer_wire: &SessionPeer) -> bool {
+        self.has_session(peer_wire) && self.local_identity_wire.as_str() < peer_wire.as_str()
+    }
+
+    pub fn register_session(&self, peer: SessionPeer, is_outbound: bool, abort: Arc<AtomicBool>) {
+        let replaced = if let Ok(mut g) = self.sessions.write() {
+            match g.insert(
+                peer.clone(),
+                ActiveSession { is_outbound, abort },
+            ) {
+                Some(old) => {
+                    old.abort.store(true, Ordering::SeqCst);
+                    true
+                }
+                None => false,
+            }
+        } else {
+            return;
+        };
+        if replaced {
+            // Drop the dying task's sender so outbound cannot race the replacement handshake.
+            if let Ok(mut w) = self.writers.write() {
+                w.remove(&peer);
+            }
+        }
+    }
+
+    pub fn remove_session(&self, peer: &SessionPeer) {
+        if let Ok(mut g) = self.sessions.write() {
+            if let Some(active) = g.remove(peer) {
+                active.abort.store(true, Ordering::SeqCst);
+            }
+        }
+        if let Ok(mut w) = self.writers.write() {
+            w.remove(peer);
+        }
+        self.end_dial(peer);
+    }
+
+    /// Session task teardown: drop registry state only if this task still owns the peer slot.
+    pub fn finish_session_task(&self, peer: &SessionPeer, abort: &Arc<AtomicBool>) -> bool {
+        let still_owner = {
+            let Ok(mut g) = self.sessions.write() else {
+                return false;
+            };
+            match g.get(peer) {
+                Some(active) if Arc::ptr_eq(&active.abort, abort) => {
+                    g.remove(peer);
+                    true
+                }
+                _ => false,
+            }
+        };
+        if still_owner {
+            if let Ok(mut w) = self.writers.write() {
+                w.remove(peer);
+            }
+            self.end_dial(peer);
+        }
+        still_owner
+    }
+
+    pub fn abort_outbound_duplicate(&self, peer: &SessionPeer) {
+        if self.local_identity_wire.as_str() >= peer.as_str() {
+            return;
+        }
+        if let Ok(g) = self.sessions.read() {
+            if let Some(s) = g.get(peer) {
+                if s.is_outbound {
+                    s.abort.store(true, Ordering::SeqCst);
+                }
+            }
+        }
+    }
+
+    /// Stop every live Noise/mux task (log out / worker shutdown).
+    pub fn abort_all_sessions(&self) {
+        if let Ok(g) = self.sessions.read() {
+            for active in g.values() {
+                active.abort.store(true, Ordering::SeqCst);
+            }
+        }
+        if let Ok(mut g) = self.sessions.write() {
+            g.clear();
+        }
+        if let Ok(mut w) = self.writers.write() {
+            w.clear();
+        }
+        if let Ok(mut d) = self.dial_inflight.write() {
+            d.clear();
+        }
+    }
+}
+
+pub(crate) fn queue_frame_for_peer(
+    writers: &SessionWriters,
+    peer: &SessionPeer,
+    frame: Vec<u8>,
+) -> Result<(), String> {
+    let tx = writers
+        .read()
+        .map_err(|_| "writers lock poisoned".to_string())?
+        .get(peer)
+        .cloned()
+        .ok_or_else(|| "no connect session to peer yet — wait until connected".to_string())?;
+    tx.send(SessionWireItem::Channel0(frame))
+        .map_err(|_| "connect session closed".to_string())
+}
+
+pub(crate) fn queue_mux_for_peer(
+    writers: &SessionWriters,
+    peer: &SessionPeer,
+    channel: u32,
+    payload: Vec<u8>,
+) -> Result<(), String> {
+    let tx = writers
+        .read()
+        .map_err(|_| "writers lock poisoned".to_string())?
+        .get(peer)
+        .cloned()
+        .ok_or_else(|| "no connect session to peer yet".to_string())?;
+    tx.send(SessionWireItem::Mux { channel, payload })
+        .map_err(|_| "connect session closed".to_string())
+}
+
+pub(crate) async fn dial_peer_tcp(
+    registry: Arc<PeerSessionRegistry>,
+    session: Arc<SessionState>,
+    identity: crate::DecryptedIdentity,
+    events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
+    peer_wire: SessionPeer,
+    host: String,
+    port: u16,
+) {
+    if !registry.try_begin_dial(&peer_wire) {
+        return;
+    }
+    native_log::info("connect", format!("dial {peer_wire} at {host}:{port}"));
+    let stream = match tokio::time::timeout(
+        Duration::from_secs(4),
+        TcpStream::connect((host.as_str(), port)),
+    )
+    .await
+    {
+        Ok(Ok(s)) => s,
+        Ok(Err(e)) => {
+            registry.end_dial(&peer_wire);
+            native_log::warn("connect", format!("dial failed {peer_wire}: {e}"));
+            let _ = events_tx.send(GossipChatEvent::DialFailed {
+                peer: Some(peer_wire),
+                error: super::types::truncate_event_error(e.to_string()),
+            });
+            return;
+        }
+        Err(_) => {
+            registry.end_dial(&peer_wire);
+            native_log::warn(
+                "connect",
+                format!("dial timed out {peer_wire} at {host}:{port}"),
+            );
+            let _ = events_tx.send(GossipChatEvent::DialFailed {
+                peer: Some(peer_wire),
+                error: super::types::truncate_event_error("dial timed out"),
+            });
+            return;
+        }
+    };
+    start_session(
+        registry, session, identity, events_tx, peer_wire, true, stream,
+    )
+    .await;
+}
+
+pub(crate) async fn accept_inbound_tcp(
+    registry: Arc<PeerSessionRegistry>,
+    session: Arc<SessionState>,
+    identity: crate::DecryptedIdentity,
+    events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
+    stream: TcpStream,
+    remote_addr: std::net::SocketAddr,
+) {
+    native_log::info("connect", format!("inbound TCP from {remote_addr}"));
+    start_session(
+        registry,
+        session,
+        identity,
+        events_tx,
+        String::new(),
+        false,
+        stream,
+    )
+    .await;
+}
+
+async fn start_session(
+    registry: Arc<PeerSessionRegistry>,
+    session: Arc<SessionState>,
+    identity: crate::DecryptedIdentity,
+    events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
+    expected_peer: SessionPeer,
+    is_outbound: bool,
+    stream: TcpStream,
+) {
+    let (read, write) = tokio::io::split(stream);
+    start_session_io(
+        registry,
+        session,
+        identity,
+        events_tx,
+        expected_peer,
+        is_outbound,
+        read,
+        write,
+    )
+    .await;
+}
+
+pub(crate) async fn start_session_io<R, W>(
+    registry: Arc<PeerSessionRegistry>,
+    session: Arc<SessionState>,
+    identity: crate::DecryptedIdentity,
+    events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
+    expected_peer: SessionPeer,
+    is_outbound: bool,
+    read: R,
+    write: W,
+) where
+    R: AsyncRead + Unpin + Send + 'static,
+    W: AsyncWrite + Unpin + Send + 'static,
+{
+    let transport_sk = transport_static_secret_for_identity(&identity);
+    let hs_fut = async {
+        if is_outbound {
+            ConnectNoiseSession::initiator(&identity, &transport_sk, read, write).await
+        } else {
+            ConnectNoiseSession::responder(&identity, &transport_sk, read, write).await
+        }
+    };
+    let hs = tokio::time::timeout(NOISE_HANDSHAKE_TIMEOUT, hs_fut).await;
+    let (noise, remote_wire, read, write) = match hs {
+        Ok(Ok(v)) => v,
+        Ok(Err(e)) => {
+            if is_outbound {
+                end_outbound_dial(&registry, &expected_peer, &expected_peer);
+            }
+            native_log::warn("connect", format!("noise handshake failed: {e}"));
+            if is_outbound {
+                let _ = events_tx.send(GossipChatEvent::DialFailed {
+                    peer: Some(expected_peer),
+                    error: super::types::truncate_event_error(e),
+                });
+            }
+            return;
+        }
+        Err(_) => {
+            if is_outbound {
+                end_outbound_dial(&registry, &expected_peer, &expected_peer);
+            }
+            native_log::warn("connect", "noise handshake timed out");
+            if is_outbound {
+                let _ = events_tx.send(GossipChatEvent::DialFailed {
+                    peer: Some(expected_peer),
+                    error: super::types::truncate_event_error("noise handshake timed out"),
+                });
+            }
+            return;
+        }
+    };
+    let peer_wire = match super::types::session_peer_from_identity_wire(&remote_wire) {
+        Ok(w) => w,
+        Err(e) => {
+            if is_outbound {
+                end_outbound_dial(&registry, &expected_peer, &expected_peer);
+            }
+            native_log::warn("connect", format!("remote identity invalid: {e}"));
+            return;
+        }
+    };
+    if is_outbound && !expected_peer.is_empty() && peer_wire != expected_peer {
+        end_outbound_dial(&registry, &expected_peer, &peer_wire);
+        native_log::warn(
+            "connect",
+            format!("dial identity mismatch expected={expected_peer} got={peer_wire}"),
+        );
+        let _ = events_tx.send(GossipChatEvent::DialFailed {
+            peer: Some(expected_peer),
+            error: super::types::truncate_event_error("dial identity mismatch"),
+        });
+        return;
+    }
+    session.register_dm_peer_key(&peer_wire);
+    if is_outbound && registry.should_drop_new_outbound(&peer_wire) {
+        end_outbound_dial(&registry, &expected_peer, &peer_wire);
+        native_log::info(
+            "connect",
+            format!("drop outbound duplicate to {peer_wire} (inbound wins)"),
+        );
+        return;
+    }
+    registry.abort_outbound_duplicate(&peer_wire);
+
+    if !registry.has_session(&peer_wire) {
+        let at_cap = registry
+            .sessions
+            .read()
+            .ok()
+            .is_some_and(|g| g.len() >= MAX_PEER_SESSIONS);
+        if at_cap {
+            if is_outbound {
+                end_outbound_dial(&registry, &expected_peer, &peer_wire);
+                let _ = events_tx.send(GossipChatEvent::DialFailed {
+                    peer: Some(expected_peer),
+                    error: super::types::truncate_event_error("too many peer sessions"),
+                });
+            }
+            native_log::warn(
+                "connect",
+                format!("reject session to {peer_wire}: at peer session cap"),
+            );
+            return;
+        }
+    }
+
+    let (wire_tx, mut wire_rx) = mpsc::unbounded_channel::<SessionWireItem>();
+    let abort_flag = Arc::new(AtomicBool::new(false));
+      registry.register_session(peer_wire.clone(), is_outbound, Arc::clone(&abort_flag));
+    let writer_registered = if let Ok(mut g) = registry.writers.write() {
+        g.insert(peer_wire.clone(), wire_tx);
+        true
+    } else {
+        false
+    };
+    if !writer_registered {
+        registry.remove_session(&peer_wire);
+        if is_outbound {
+            end_outbound_dial(&registry, &expected_peer, &peer_wire);
+            let _ = events_tx.send(GossipChatEvent::DialFailed {
+                peer: Some(expected_peer),
+                error: super::types::truncate_event_error("session registry lock failed"),
+            });
+        }
+        return;
+    }
+    session.set_peer_on_local_lan(&peer_wire, true);
+    mark_peer_connected(session.as_ref(), &peer_wire, &events_tx);
+    end_outbound_dial(&registry, &expected_peer, &peer_wire);
+
+    let reg_c = Arc::clone(&registry);
+    let sess_c = Arc::clone(&session);
+    let ev_c = events_tx.clone();
+    let peer_c = peer_wire.clone();
+    let dispatch_ctx = WireDispatchCtx {
+        session: Arc::clone(&session),
+        events_tx: Some(events_tx.clone()),
+        peer: peer_wire.clone(),
+        writers: Arc::clone(&registry.writers),
+    };
+
+    // Separate read/write tasks: a single biased select starved reads when video
+    // flooded the outbound queue (call dropped ~200ms after first video frames).
+    let noise = Arc::new(tokio::sync::Mutex::new(noise));
+    let abort_w = Arc::clone(&abort_flag);
+    let abort_r = Arc::clone(&abort_flag);
+    let noise_w = Arc::clone(&noise);
+    let noise_r = Arc::clone(&noise);
+    let (stop_tx, mut stop_rx) = mpsc::channel::<()>(1);
+
+    let write_task = tokio::spawn(async move {
+        let mut write = write;
+        let mut last_write = chrono_now_ms();
+        loop {
+            if abort_w.load(Ordering::SeqCst) {
+                break;
+            }
+            tokio::select! {
+                item = wire_rx.recv() => {
+                    let Some(item) = item else { break };
+                    let (channel, payload) = match item {
+                        SessionWireItem::Channel0(frame) => (CHANNEL_MSG, frame),
+                        SessionWireItem::Mux { channel, payload } => (channel, payload),
+                    };
+                    if write_noise_mux(&noise_w, &mut write, channel, &payload)
+                        .await
+                        .is_err()
+                    {
+                        abort_w.store(true, Ordering::SeqCst);
+                        break;
+                    }
+                    last_write = chrono_now_ms();
+                }
+                _ = tokio::time::sleep(std::time::Duration::from_secs(20)) => {
+                    if chrono_now_ms().saturating_sub(last_write) >= 20_000 {
+                        if write_noise_mux(&noise_w, &mut write, CHANNEL_KEEPALIVE, &[])
+                            .await
+                            .is_err()
+                        {
+                            abort_w.store(true, Ordering::SeqCst);
+                            break;
+                        }
+                        last_write = chrono_now_ms();
+                    }
+                }
+            }
+        }
+        abort_w.store(true, Ordering::SeqCst);
+        let _ = stop_tx.send(()).await;
+    });
+
+    let read_task = tokio::spawn(async move {
+        let mut read = read;
+        loop {
+            if abort_r.load(Ordering::SeqCst) {
+                break;
+            }
+            tokio::select! {
+                read_res = read_noise_mux(&noise_r, &mut read) => {
+                    match read_res {
+                        Ok((channel, payload)) => {
+                            if channel == CHANNEL_KEEPALIVE {
+                                if payload.is_empty() {
+                                    let _ = queue_mux_for_peer(
+                                        &dispatch_ctx.writers,
+                                        &dispatch_ctx.peer,
+                                        CHANNEL_KEEPALIVE,
+                                        vec![0x01],
+                                    );
+                                }
+                                continue;
+                            }
+                            dispatch_mux_payload(channel, &payload, &dispatch_ctx).await;
+                        }
+                        Err(_) => {
+                            abort_r.store(true, Ordering::SeqCst);
+                            break;
+                        }
+                    }
+                }
+                _ = stop_rx.recv() => break,
+            }
+        }
+        abort_r.store(true, Ordering::SeqCst);
+    });
+
+    let abort_cleanup = Arc::clone(&abort_flag);
+    tokio::spawn(async move {
+        let _ = tokio::join!(write_task, read_task);
+        let owner = reg_c.finish_session_task(&peer_c, &abort_cleanup);
+        if owner {
+            sess_c.set_peer_on_local_lan(&peer_c, false);
+            mark_peer_disconnected(sess_c.as_ref(), &peer_c, &ev_c);
+            native_log::info(
+                "connect",
+                format!("session closed {peer_c} outbound={is_outbound}"),
+            );
+        } else {
+            native_log::debug(
+                "connect",
+                format!("stale session task exited for {peer_c} (replaced)"),
+            );
+        }
+    });
+
+    on_session_ready(
+        session,
+        registry.writers.clone(),
+        peer_wire,
+        Some(events_tx),
+    )
+    .await;
+}
+
+async fn write_noise_mux<W: AsyncWrite + Unpin>(
+    noise: &tokio::sync::Mutex<ConnectNoiseSession>,
+    write: &mut W,
+    channel: u32,
+    payload: &[u8],
+) -> Result<(), String> {
+    if payload.len() > super::channel_mux::MAX_MUX_PAYLOAD {
+        return Err("mux payload too large".into());
+    }
+    let mut buf = BytesMut::with_capacity(MUX_HEADER_LEN + payload.len());
+    buf.put_u32(channel);
+    buf.put_u32(payload.len() as u32);
+    buf.extend_from_slice(payload);
+    let sealed = {
+        let mut g = noise.lock().await;
+        g.seal(&buf)?
+    };
+    super::noise_session::write_sealed_frame(write, &sealed).await
+}
+
+fn parse_noise_mux_plaintext(plaintext: &[u8]) -> Result<(u32, Vec<u8>), String> {
+    if plaintext.len() < MUX_HEADER_LEN {
+        return Err("mux frame too short".into());
+    }
+    let channel = u32::from_be_bytes(
+        plaintext[0..4]
+            .try_into()
+            .map_err(|_| "mux channel bytes")?,
+    );
+    let len = u32::from_be_bytes(
+        plaintext[4..8]
+            .try_into()
+            .map_err(|_| "mux length bytes")?,
+    ) as usize;
+    if len > super::channel_mux::MAX_MUX_PAYLOAD {
+        return Err("mux payload too large".into());
+    }
+    if plaintext.len() < MUX_HEADER_LEN + len {
+        return Err("mux frame truncated".into());
+    }
+    if plaintext.len() > MUX_HEADER_LEN + len {
+        // Reject trailing junk so a peer cannot smuggle a second header.
+        return Err("mux frame has trailing bytes".into());
+    }
+    Ok((
+        channel,
+        plaintext[MUX_HEADER_LEN..MUX_HEADER_LEN + len].to_vec(),
+    ))
+}
+
+async fn read_noise_mux<R: AsyncRead + Unpin>(
+    noise: &tokio::sync::Mutex<ConnectNoiseSession>,
+    read: &mut R,
+) -> Result<(u32, Vec<u8>), String> {
+    let wire = super::noise_session::read_sealed_frame(read).await?;
+    let plaintext = {
+        let mut g = noise.lock().await;
+        g.open(&wire)?
+    };
+    parse_noise_mux_plaintext(&plaintext)
+}
+
+pub(crate) fn writer_open_for_peer(writers: &SessionWriters, peer: &SessionPeer) -> bool {
+    let Ok(g) = writers.read() else {
+        return false;
+    };
+    match g.get(peer) {
+        Some(tx) if !tx.is_closed() => true,
+        Some(_) => false, // receiver gone — stale map entry
+        None => false,
+    }
+}
+
+/// Drop closed writers so call invite falls through to the WAN bridge path.
+pub(crate) fn prune_closed_writers(writers: &SessionWriters) {
+    let Ok(mut g) = writers.write() else {
+        return;
+    };
+    g.retain(|_, tx| !tx.is_closed());
+}
+
+#[cfg(test)]
+mod registry_tests {
+    use super::*;
+
+    #[test]
+    fn abort_all_clears_inflight_dials() {
+        let reg = PeerSessionRegistry::new("local".into());
+        let peer: SessionPeer = "aa".repeat(32);
+        assert!(reg.try_begin_dial(&peer));
+        reg.abort_all_sessions();
+        assert!(reg.try_begin_dial(&peer));
+    }
+
+    #[test]
+    fn abort_all_clears_session_registry() {
+        let reg = PeerSessionRegistry::new("local".into());
+        let peer: SessionPeer = "ff".repeat(32);
+        let abort = Arc::new(AtomicBool::new(false));
+        reg.register_session(peer.clone(), true, Arc::clone(&abort));
+        assert!(reg.has_session(&peer));
+        reg.abort_all_sessions();
+        assert!(abort.load(Ordering::SeqCst));
+        assert!(!reg.has_session(&peer));
+    }
+
+    #[test]
+    fn register_session_replace_drops_stale_writer() {
+        let reg = PeerSessionRegistry::new("local".into());
+        let peer: SessionPeer = "gg".repeat(32);
+        let (tx, _rx) = mpsc::unbounded_channel();
+        reg.register_session(peer.clone(), true, Arc::new(AtomicBool::new(false)));
+        {
+            let mut w = reg.writers.write().unwrap();
+            w.insert(peer.clone(), tx);
+        }
+        assert!(reg.writer_open(&peer));
+        reg.register_session(peer.clone(), false, Arc::new(AtomicBool::new(false)));
+        assert!(!reg.writer_open(&peer));
+    }
+
+    #[test]
+    fn register_session_aborts_replaced_peer() {
+        let reg = PeerSessionRegistry::new("local".into());
+        let peer: SessionPeer = "bb".repeat(32);
+        let abort_old = Arc::new(AtomicBool::new(false));
+        let abort_new = Arc::new(AtomicBool::new(false));
+        reg.register_session(peer.clone(), true, Arc::clone(&abort_old));
+        reg.register_session(peer, false, Arc::clone(&abort_new));
+        assert!(abort_old.load(Ordering::SeqCst));
+        assert!(!abort_new.load(Ordering::SeqCst));
+    }
+
+    #[test]
+    fn remove_session_aborts_active() {
+        let reg = PeerSessionRegistry::new("local".into());
+        let peer: SessionPeer = "cc".repeat(32);
+        let abort = Arc::new(AtomicBool::new(false));
+        reg.register_session(peer.clone(), true, Arc::clone(&abort));
+        reg.remove_session(&peer);
+        assert!(abort.load(Ordering::SeqCst));
+        assert!(!reg.has_session(&peer));
+    }
+
+    #[test]
+    fn finish_session_task_skips_when_peer_replaced() {
+        let reg = PeerSessionRegistry::new("local".into());
+        let peer: SessionPeer = "dd".repeat(32);
+        let (tx_old, _rx_old) = mpsc::unbounded_channel();
+        let (tx_new, _rx_new) = mpsc::unbounded_channel();
+        let abort_old = Arc::new(AtomicBool::new(false));
+        let abort_new = Arc::new(AtomicBool::new(false));
+        reg.register_session(peer.clone(), true, Arc::clone(&abort_old));
+        {
+            let mut w = reg.writers.write().unwrap();
+            w.insert(peer.clone(), tx_old);
+        }
+        reg.register_session(peer.clone(), false, Arc::clone(&abort_new));
+        {
+            let mut w = reg.writers.write().unwrap();
+            w.insert(peer.clone(), tx_new);
+        }
+        reg.finish_session_task(&peer, &abort_old);
+        assert!(reg.has_session(&peer));
+        assert!(reg.writer_open(&peer));
+        reg.finish_session_task(&peer, &abort_new);
+        assert!(!reg.has_session(&peer));
+        assert!(!reg.writer_open(&peer));
+    }
+
+    #[test]
+    fn dial_inflight_capped_at_max_parallel() {
+        let reg = PeerSessionRegistry::new("local".into());
+        for i in 0..MAX_DIAL_INFLIGHT {
+            let peer = format!("{:064x}", i);
+            assert!(reg.try_begin_dial(&peer), "dial {i}");
+        }
+        let extra: SessionPeer = "zz".repeat(32);
+        assert!(!reg.try_begin_dial(&extra));
+        reg.end_dial(&format!("{:064x}", 0));
+        assert!(reg.try_begin_dial(&extra));
+    }
+
+    #[test]
+    fn end_dial_clears_both_expected_and_actual_inflight_keys() {
+        let reg = PeerSessionRegistry::new("local".into());
+        let expected: SessionPeer = "11".repeat(32);
+        let actual: SessionPeer = "22".repeat(32);
+        assert!(reg.try_begin_dial(&expected));
+        end_outbound_dial(&reg, &expected, &actual);
+        assert!(reg.try_begin_dial(&expected));
+    }
+
+    #[test]
+    fn writer_open_false_when_sender_dropped() {
+        let reg = PeerSessionRegistry::new("local".into());
+        let peer: SessionPeer = "ee".repeat(32);
+        let (tx, rx) = mpsc::unbounded_channel();
+        drop(rx);
+        {
+            let mut w = reg.writers.write().unwrap();
+            w.insert(peer.clone(), tx);
+        }
+        assert!(!reg.writer_open(&peer));
+    }
+}
+
+#[cfg(test)]
+mod mux_parse_tests {
+    use super::*;
+    use super::super::channel_mux::{CHANNEL_MSG, MAX_MUX_PAYLOAD, MUX_HEADER_LEN};
+
+    #[test]
+    fn parse_mux_ok_and_rejects_junk() {
+        let mut good = vec![0u8; MUX_HEADER_LEN + 3];
+        good[0..4].copy_from_slice(&CHANNEL_MSG.to_be_bytes());
+        good[4..8].copy_from_slice(&3u32.to_be_bytes());
+        good[8..].copy_from_slice(b"abc");
+        let (ch, payload) = parse_noise_mux_plaintext(&good).unwrap();
+        assert_eq!(ch, CHANNEL_MSG);
+        assert_eq!(payload, b"abc");
+
+        let mut trailing = good.clone();
+        trailing.push(0xff);
+        assert!(parse_noise_mux_plaintext(&trailing).is_err());
+
+        let mut oversize_hdr = vec![0u8; MUX_HEADER_LEN];
+        oversize_hdr[4..8].copy_from_slice(&((MAX_MUX_PAYLOAD as u32) + 1).to_be_bytes());
+        assert!(parse_noise_mux_plaintext(&oversize_hdr).is_err());
+
+        let mut truncated = vec![0u8; MUX_HEADER_LEN + 1];
+        truncated[0..4].copy_from_slice(&CHANNEL_MSG.to_be_bytes());
+        truncated[4..8].copy_from_slice(&8u32.to_be_bytes());
+        assert!(parse_noise_mux_plaintext(&truncated).is_err());
+    }
+
+    #[test]
+    fn prune_closed_writers_drops_stale_senders() {
+        let writers: SessionWriters = Arc::new(RwLock::new(HashMap::new()));
+        let peer: SessionPeer = "hh".repeat(32);
+        let (tx, rx) = mpsc::unbounded_channel();
+        drop(rx);
+        writers.write().unwrap().insert(peer.clone(), tx);
+        assert!(!writer_open_for_peer(&writers, &peer));
+        prune_closed_writers(&writers);
+        assert!(writers.read().unwrap().is_empty());
+    }
+}

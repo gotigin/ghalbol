@@ -1,0 +1,385 @@
+# Armenian — Հայերեն (hy). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Ապակողպել
+new_chat	Նոր զրույց
+my_invitation	Իմ հրավերը
+join	Միանալ
+contacts	Կոնտակտներ
+blocked_short	Արգելափակված
+delivery_short	Առաքում
+app_log	Հավելվածի մատյան
+private_key	Գաղտնի բանալի
+backup_short	Պահուստ
+password_short	Գաղտնաբառ
+about_short	Մասին
+language	Լեզու
+lock	Կողպել
+log_out	Դուրս գալ
+older_messages	Ավելի հին հաղորդագրություններ
+voice_call	Ձայնային զանգ
+video_call	Տեսազանգ
+accept	Պատասխանել
+mute	Անջատել ձայնը
+end_call	Ավարտել զանգը
+block	Արգելափակել
+voice_note	Ձայնային հաղորդագրություն
+choose_file_short	Ընտրել ֆայլ
+send	Ուղարկել
+scan_qr	Սկանավորել QR
+qr_picture	QR նկար
+chats	Զրույցներ
+invite	Հրավիրել
+settings	Կարգավորումներ
+
+# ——— Sheets ———
+remove	Հեռացնել
+share	Կիսվել հրավերով
+paste	Տեղադրել հրավերի հղումը
+paste_body	Տեղադրեք ghalbol:// կամ https://ghalbol.com/connect/ հղում։
+add	Ավելացնել կոնտակտ հանրային բանալիով
+add_body	Հյուրը պահում է հյուրընկալողի հանրային բանալին։ Հյուրընկալողին նախապես ձերը պետք չէ։
+none	Դեռ կոնտակտներ չկան
+blocked	Արգելափակված կոնտակտներ
+blocked_empty	Արգելափակված կոնտակտներ չկան։ Ներքևում տեղադրեք հանրային բանալի՝ ձեր ցուցակում արդեն եղած մեկին արգելափակելու համար։
+blocked_help	Ներքևում տեղադրեք հանրային բանալի և հպեք «Արգելափակել/ապաարգելափակել»՝ արգելափակումը հանելու համար։
+tap_to_resend	Հպեք՝ կրկին ուղարկելու համար
+decline	Մերժել
+flip_camera	Փոխել տեսախցիկը
+camera_on	Տեսախցիկը միացված է
+camera_off	Տեսախցիկն անջատված է
+delivery	Առաքման պահոց
+log	Հավելվածի մատյան
+key	Գաղտնի բանալի
+key_body	Ներքևում մուտքագրեք հավելվածի գաղտնաբառը, ապա ցույց տվեք բանալին։ Արեք դա միայն առանձին տեղում, որտեղ ոչ ոք չի տեսնում։
+backup	Արտահանել պահուստային պատճենը
+backup_body	Պահում է գաղտնագրված բանալիների պահոցը։ Այլ սարքում այն ապակողպելու համար դեռ պետք կլինի ձեր հավելվածի գաղտնաբառը։
+password	Փոխել գաղտնաբառը
+password_body	Մուտքագրեք հավելվածի ներկայիս գաղտնաբառը, ապա նոր գաղտնաբառը երկու անգամ։ Ավելի հին պահուստային պատճեններն օգտագործում են հին գաղտնաբառը, ուստի դրանից հետո արտահանեք նոր պահուստային պատճեն։
+about	Ghal Bol-ի մասին
+about_body	Ծայրից ծայր գաղտնագրված մեսենջեր։ Յուրաքանչյուր սարք պահում է իր սեփական նամակագրությունը։
+no_status	Կարգավիճակ սահմանված չէ
+save_backup	Պահեք ձեր պահուստային պատճենը
+save_backup_body	Պահեք գաղտնագրված պահուստային պատճենը՝ նախքան զրույցից օգտվելը։ Առանց դրա և ձեր հավելվածի գաղտնաբառի այս ինքնությունը հնարավոր չէ վերականգնել։
+back	Հետ
+join_go	Միանալ
+add_go	Ավելացնել կոնտակտ
+add_short	Ավելացնել
+toggle	Արգելափակել/ապաարգելափակել
+refresh	Թարմացնել
+show_key	Ցույց տալ բանալին
+save	Պահել պահուստային պատճենը
+change	Փոխել գաղտնաբառը
+save_status	Պահել կարգավիճակը
+speaker	Բարձրախոս
+speaker_off	Բարձրախոսն անջատված է
+must_save	Շարունակելուց առաջ պահեք պահուստային պատճենը։
+enter_password	Նախ մուտքագրեք այս պահուստային պատճենի հավելվածի գաղտնաբառը։
+choose_file	Ընտրեք բանալիների պահոցի պահուստային պատճենի ֆայլը։
+press_back_again_exit	Կրկին սեղմեք «Հետ»՝ դուրս գալու համար
+added	Կոնտակտն ավելացվեց
+saved_prefix	Պահված է
+
+# ——— Identity screen ———
+create_identity	Ստեղծել ինքնություն
+import_identity	Ներմուծել ինքնություն
+hint_unlock	Մուտքագրեք գաղտնաբառը՝ այս սարքն ապակողպելու համար։
+hint_unlock_long	Մուտքագրեք գաղտնաբառը՝ այս սարքն ապակողպելու համար։ Հավելվածի գաղտնաբառը գաղտնագրում է ձեր ինքնությունն այս սարքում և երբեք չի ուղարկվում սերվեր։
+hint_create	Ընտրեք գաղտնաբառ և ալգորիթմ։ Հավելվածի գաղտնաբառը գաղտնագրում է ձեր ինքնությունն այս սարքում և երբեք չի ուղարկվում սերվեր։
+hint_import_key	Տեղադրեք գաղտնի բանալի և ընտրեք դրա ալգորիթմը (secp256k1, ed25519 կամ ecdsa-p256)։
+import_existing_key	Ներմուծել առկա բանալի
+create_new_identity	Ստեղծել նոր ինքնություն
+password_hint	Գաղտնաբառ
+private_key_hex	Գաղտնի բանալի (hex)
+show	Ցույց տալ
+hide	Թաքցնել
+unlock_with_biometrics	Ապակողպել կենսաչափությամբ
+delete_identity	Ջնջել ինքնությունն այս սարքից
+import_keystore_backup	Ներմուծել բանալիների պահոցի պահուստային պատճենը
+import_backup_body	Տեղադրեք բանալիների պահոցի ամբողջական JSON-ը (ghalbol-keystore.json անունով պահված ֆայլը)։ Օգտագործեք նույն հավելվածի գաղտնաբառը, որը մուտքագրում եք ապակողպման էկրանին։
+import	Ներմուծել
+choose_keystore_backup	Ընտրեք բանալիների պահոցի ձեր պահուստային պատճենը
+still_unlocking	Դեռ ապակողպվում է…
+unlocking	Ապակողպվում է…
+waiting_for_biometrics	Սպասում ենք կենսաչափությանը…
+locked_hint	Մուտքագրեք գաղտնաբառը՝ զրույցները տեսնելու համար։ Ցանցը մնում է միացված։
+save_backup_first_body	Այս ինքնությունը կա միայն այս սարքում, քանի դեռ չեք արտահանել գաղտնագրված պահուստային պատճեն։ Պահեք այն, ապա ֆայլը և հավելվածի գաղտնաբառը պահեք միասին։
+
+# ——— Hub, chats and contacts ———
+search_contacts	Որոնել կոնտակտներ…
+no_chats_yet	Դեռ զրույցներ չկան
+no_chats_body	Սկանավորեք QR կոդ կամ տեղադրեք հրավեր՝ 1:1 զրույց սկսելու համար։
+no_matches	Համընկնումներ չկան
+try_different_search	Փորձեք այլ որոնում։
+select_a_chat	Ընտրեք զրույց
+tap_to_open_chat	Հպեք՝ զրույցը բացելու համար
+you_key	Դուք  {key}
+you	Դուք
+contact	Կոնտակտ
+unknown	Անհայտ
+message	Հաղորդագրություն
+no_messages_yet	Դեռ հաղորդագրություններ չկան
+scan	Սկանավորել
+trust_unknown_text	Դուք դեռ չեք ավելացրել այս մարդուն։
+download	Ներբեռնել
+open	Բացել
+save_short	Պահել
+file	Ֆայլ
+downloaded	Ներբեռնված է
+downloading	Ներբեռնվում է…
+tap_download	Հպեք «Ներբեռնել»
+playing	Նվագարկվում է
+voice_note_secs	Ձայնային հաղորդագրություն  {secs} վ
+voice_note_progress	Ձայնային հաղորդագրություն  {elapsed} / {total}
+release_to_send	{time} · բաց թողեք՝ ուղարկելու համար
+unmute	Միացնել ձայնը
+send_a_file	Ուղարկել ֆայլ
+joining	Միանում է…
+contacts_pane_body	Մարդիկ, ում հետ զրուցում եք։ Ավելացրեք հանրային բանալիով, վերանվանեք կամ հեռացրեք։ Արգելափակումը գործում է միայն այս սարքում։
+nav_contacts	Կոնտակտներ — ավելացնել, վերանվանել կամ հեռացնել հանրային բանալիով
+nav_blocked	Արգելափակված կոնտակտներ — մարդիկ, ում արգելափակել եք այս սարքում
+contacts_help_no_chat	Նախ բացեք զրույցը՝ այդ կոնտակտը վերանվանելու կամ հեռացնելու համար։ Վերանվանելու համար «Ցուցադրվող անուն» դաշտում գրեք նոր անուն և սեղմեք «Պահել»․ հեռացնելու համար թողեք անունը դատարկ և սեղմեք «Պահել»։
+contacts_help_open_chat	Բաց զրույց՝ {key}\nՎերանվանելու համար «Ցուցադրվող անուն» դաշտում գրեք նոր անուն → «Պահել»։\nՀեռացնելու համար ջնջեք անունը և սեղմեք «Պահել»։
+
+# ——— Invite ———
+invite_pane_body	Կիսվեք ձեր հրավերով, որպեսզի հյուրը կարողանա պահել ձեր հանրային բանալին և զանգել։ Նախապես նրանցը ձեզ պետք չէ։
+show_qr_invitation	Ցույց տալ QR հրավերը
+copy_invitation_link	Պատճենել հրավերի հղումը
+copy_public_key	Պատճենել հանրային բանալին
+join_someone	Միանալ մեկին
+nav_paste_invite	Տեղադրել հրավերի հղումը կամ ghalbol:// հասցեն
+nav_scan_invite	Սկանավորել հրավերի QR կոդը տեսախցիկով
+nav_qr_picture	Միանալ QR նկարից — PNG կամ JPEG
+your_qr_invitation	Ձեր QR հրավերը
+invite_qr_body	QR կոդը պարունակում է ձեր https://ghalbol.com հրավերը (հանրային բանալին և ցուցադրվող անունը)։ Մյուս մարդը հպում է «Միանալ» և սկանավորում այս կոդը կամ տեղադրում հղումը։
+copy_link	Պատճենել հղումը
+invitation_link	Հրավերի հղում
+scan_body	Ուղղեք տեսախցիկը Ghal Bol-ի QR հրավերին (https://ghalbol.com/connect/… կամ ghalbol://)։ Նախադիտումը ներքևում է․ սկանավորումը շարունակվում է, մինչև հրավերը կարդացվի կամ սեղմեք «Հետ»։
+scan_again	Կրկին սկանավորել
+choose_qr_picture	Ընտրեք QR նկար
+pictures	Նկարներ
+
+# ——— Settings ———
+your_identity	Ձեր ինքնությունը
+identity_blurb	QR կոդերը և հրավերի հղումները պարունակում են ձեր ինքնության հանրային բանալին — ոչ թե IP հասցեներ։ Երբ որևէ մեկը ձեզ ավելացնի, հավելվածը ձեզ կգտնի համակարգման սերվերի, նույն Wi‑Fi-ի միջոցով կամ երբ դուք միանաք նրան։
+identity_detail	Անվանատարածք՝ {namespace}\nԻնքնություն (կիսվեք սրանով)՝\n{key}
+display_name_title	Ցուցադրվող անուն հրավերներում
+display_name_help	Ոչ պարտադիր անուն, որը հյուրերը տեսնում են ձեր QR կոդը սկանավորելիս։ Պահվում է այս սարքում։
+your_name_optional	Ձեր անունը (ոչ պարտադիր)
+save_display_name	Պահել ցուցադրվող անունը
+backup_title	Պահուստային պատճեն և գաղտնի բանալի
+nav_show_key	Ցույց տալ գաղտնի բանալին
+nav_export_backup	Արտահանել պահուստային պատճենը
+nav_change_password	Փոխել գաղտնաբառը
+enable_biometric_unlock	Միացնել կենսաչափական ապակողպումը
+disable_biometric_unlock	Անջատել կենսաչափական ապակողպումը
+secret_help	Գաղտնիքը տեսնելու համար պահանջվում է հավելվածի գաղտնաբառը։ Պահուստային պատճենները պահեք գաղտնաբառի հետ միասին։
+nav_language	Լեզու — հավելվածի ցուցադրման լեզուն
+nav_delivery	Առաքման պահոց
+nav_log	Հավելվածի մատյան — նստաշրջանի ախտորոշում
+nav_about	Հասանելիություն և «Մասին»
+language_body	Ընտրեք հավելվածի լեզուն։ Լեզուների բնօրինակ անունների համար անհրաժեշտ են ներդրված տառատեսակները։
+current_password	Ներկայիս գաղտնաբառ
+new_password	Նոր գաղտնաբառ
+confirm_new_password	Հաստատեք նոր գաղտնաբառը
+paste_keystore_backup	Տեղադրեք բանալիների պահոցի JSON պահուստային պատճենը
+public_key	Հանրային բանալի
+display_name	Ցուցադրվող անուն
+custom_status	Անհատական կարգավիճակ
+status_available	Հասանելի է
+status_busy	Զբաղված է
+status_away	Բացակա է
+status_in_call	Զանգի մեջ է
+clear	Մաքրել
+biometric_unlock	Կենսաչափական ապակողպում
+biometric_body	Մուտքագրեք հավելվածի գաղտնաբառը, ապա հաստատեք մատնահետքով կամ դեմքով։ Ձեր գաղտնաբառը գաղտնագրված պահվում է Android Keystore-ում․ ցանկացած պահի կարող եք ապակողպել նաև գաղտնաբառով։
+enable	Միացնել
+loading_delivery_mailbox	Առաքման փոստարկղը բեռնվում է…
+extending_ttl	TTL-ը երկարաձգվում է…
+changing_password	Գաղտնաբառը փոխվում է…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Նոր հաղորդագրություն
+notify_voice_message	Ձայնային հաղորդագրություն
+notify_file	Ֆայլ
+notify_open_app	Բացել Ghal Bol-ը
+notify_incoming_call	Մուտքային զանգ
+notify_calling	{name}-ը զանգում է
+notify_calling_tap_desktop	{name}-ը զանգում է — հպեք՝ Ghal Bol-ում պատասխանելու համար
+notify_unlock_to_receive	Մուտքագրեք գաղտնաբառը՝ հաղորդագրություններ ստանալու համար
+notify_boot_title	Ghal Bol-ն անջատված է — չեք կարող ստանալ հաղորդագրություններ կամ զանգեր
+notify_boot_body	Ձեր հեռախոսը վերագործարկվեց, և Ghal Bol-ը կանգ առավ։ Հպեք այստեղ՝ այն բացելու և ապակողպելու համար։ Մինչ այդ նոր հաղորդագրություններն ու զանգերը ձեզ չեն հասնի։
+notify_update_title	Ghal Bol-ը թարմացվել է — բացեք այն՝ հաղորդագրություններ ստանալը շարունակելու համար
+notify_update_body	Թարմացումը փակեց Ghal Bol-ը։ Հպեք այստեղ՝ այն բացելու և ապակողպելու համար։ Մինչ այդ նոր հաղորդագրություններն ու զանգերը ձեզ չեն հասնի։
+biometric_prompt_title	Ապակողպել Ghal Bol-ը
+biometric_prompt_subtitle	Հաստատեք կենսաչափությամբ
+biometric_use_password	Օգտագործել գաղտնաբառը
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Չհաջողվեց օգտագործել տեսախցիկը։
+err_video	Չհաջողվեց ուղարկել կամ ցուցադրել տեսանյութը։
+err_sound	Չհաջողվեց ձայնագրել կամ նվագարկել ձայնը։
+err_voice_note	Չհաջողվեց ձայնագրել, ուղարկել կամ նվագարկել ձայնային հաղորդագրությունը։
+err_call	Չհաջողվեց միացնել կամ շարունակել զանգը։
+err_file	Չհաջողվեց ուղարկել, ստանալ կամ պահել ֆայլը։
+err_picture	Չհաջողվեց կարդալ նկարը։
+err_invite	Չհաջողվեց կարդալ այս հրավերը։
+err_identity	Չհաջողվեց բացել կամ պահել ձեր ինքնությունը։
+err_security	Անվտանգության ստուգումը ձախողվեց։
+err_network	Չհաջողվեց կապվել Ghal Bol ցանցի հետ։
+err_message	Չհաջողվեց մշակել հաղորդագրությունը։
+err_storage	Չհաջողվեց կարդալ կամ գրել տվյալներ այս սարքում։
+err_other	Ինչ-որ բան սխալ գնաց։
+
+# ——— Messages ———
+msg_algorithm_line	Ալգորիթմ՝ {name}
+msg_app_password_required	Պահանջվում է հավելվածի գաղտնաբառը։
+msg_app_password_too_long	Հավելվածի գաղտնաբառը չափազանց երկար է։
+msg_app_namespace_required	Պահանջվում է հավելվածի անվանատարածքը։
+msg_invalid_app_namespace	Հավելվածի անվանատարածքն անվավեր է։
+msg_too_many_unlock_attempts	Ապակողպման չափազանց շատ փորձեր։ Կրկին փորձեք քիչ անց։
+msg_wrong_password	Սխալ գաղտնաբառ, կամ պահված տվյալները վնասված են։
+msg_biometric_not_available	Կենսաչափական ապակողպումը հասանելի չէ։
+msg_biometric_enabled	Կենսաչափական ապակողպումը միացված է։ Կարող եք ապակողպել ինքնության էկրանից։
+msg_identity_deleted	Ինքնությունը ջնջվեց այս սարքից
+msg_backup_imported	Պահուստային պատճենը ներմուծվեց
+msg_backup_saved_path	Պահված է՝ {path}։ Պահեք այս ֆայլը և հավելվածի գաղտնաբառը։ Ավելի հին պահուստային պատճեններն օգտագործում են այն գաղտնաբառը, որով արտահանվել են։
+msg_backup_saved_downloads	Պահված է «Ներբեռնումներ»-ում որպես ghalbol-keystore.json (պահվում է նաև հավելվածի ֆայլերում)։ Պահեք այս ֆայլը և հավելվածի գաղտնաբառը։ Ավելի հին պահուստային պատճեններն օգտագործում են այն գաղտնաբառը, որով արտահանվել են։
+msg_backup_file_too_large	Պահուստային պատճենի ֆայլը {mb} MB-ից մեծ է
+msg_backup_paste_too_large	Տեղադրված պահուստային պատճենը {mb} MB-ից մեծ է
+msg_paste_keystore_backup	Տեղադրեք բանալիների պահոցի JSON պահուստային պատճենը։
+msg_not_a_backup_json	Սա նման չէ Ghal Bol-ի բանալիների պահոցի JSON պահուստային պատճենի։
+msg_not_a_backup_file	Այդ ֆայլը բանալիների պահոցի JSON պահուստային պատճեն չէ։
+msg_reveal_key_warning	Ով ունի այս բանալին և ձեր գաղտնաբառը, կարող է կառավարել այս ինքնությունը։
+msg_password_changed	Գաղտնաբառը փոխվեց։ Արտահանեք նոր պահուստային պատճեն։ Ավելի հին պահուստային պատճեններն օգտագործում են հին գաղտնաբառը։
+msg_enter_current_and_new	Մուտքագրեք ներկայիս գաղտնաբառը և նոր գաղտնաբառ։
+msg_passwords_do_not_match	Նոր գաղտնաբառը և հաստատումը չեն համընկնում։
+msg_choose_different_password	Ընտրեք այլ գաղտնաբառ։
+msg_still_changing_password	Գաղտնաբառը դեռ փոխվում է…
+msg_unlock_to_send	Ապակողպեք՝ հաղորդագրություններ ուղարկելու համար։
+msg_unlock_app_to_send	Ապակողպեք հավելվածը՝ հաղորդագրություններ ուղարկելու համար։
+msg_select_chat_first	Նախ ընտրեք զրույց
+msg_message_too_long	Հաղորդագրությունը չափազանց երկար է (առավելագույնը {kb} KB)։
+msg_could_not_load_chat	Չհաջողվեց բեռնել զրույցը՝ {error}
+msg_network_error	Ցանց՝ {error}
+msg_paste_invitation	Տեղադրեք հրավերի հղում։
+msg_join_in_progress	Միացումն արդեն ընթացքի մեջ է։
+msg_could_not_start_join	Չհաջողվեց սկսել միացումը։
+msg_joined	Միացաք՝ {key}
+msg_contact_added	Կոնտակտն ավելացվեց
+msg_added	Ավելացվեց
+msg_removed	Հեռացվեց
+msg_renamed	Վերանվանվեց
+msg_blocked	Արգելափակվեց
+msg_unblocked	Արգելափակումը հանվեց
+msg_open_chat_first	Նախ բացեք զրույցը, ապա վերանվանեք կամ հեռացրեք այդ կոնտակտը։
+msg_invitation_link_empty	Հրավերի հղումը դատարկ է։
+msg_invitation_copied	Հրավերը պատճենվեց
+msg_invitation_copied_join	Հրավերը պատճենվեց։ Տեղադրեք այն մյուս սարքում՝ «Միանալ» բաժնում։
+msg_public_key_copied	Հանրային բանալին պատճենվեց
+msg_point_camera	Ուղղեք տեսախցիկը QR հրավերին…
+msg_scan_stopped	Սկանավորումը կանգնեցվեց
+msg_no_picture_chosen	Նկար ընտրված չէ
+msg_no_picture_was_chosen	Ոչ մի նկար չընտրվեց։
+msg_no_file_chosen	Ոչ մի ֆայլ չընտրվեց։
+msg_no_qr_in_picture	Այդ նկարում QR կոդ չկա
+msg_qr_scan_not_available	QR կոդի սկանավորումը տեսախցիկով հասանելի չէ այս սարքում
+msg_qr_picture_not_available	QR նկարի վերծանումը հասանելի չէ այս սարքում
+msg_picture_too_large	Նկարը չափազանց մեծ է սկանավորելու համար։
+msg_picture_resolution_too_high	Նկարի լուծաչափը չափազանց բարձր է սկանավորելու համար։
+msg_empty_picture	Նկարը դատարկ է։
+msg_file_path_not_allowed	Ֆայլի այդ ուղին թույլատրված չէ։
+msg_chosen_file_too_large	Ընտրված ֆայլը {mb} MB-ից մեծ է
+msg_file_queued	Ֆայլը հերթագրվեց
+msg_downloading	Ներբեռնվում է
+msg_resent	Կրկին ուղարկվեց
+msg_opened	Բացվեց
+msg_playing	Նվագարկվում է
+msg_stopped	Կանգնեցվեց
+msg_saved_to	Պահված է՝ {path}
+msg_saved_to_downloads_as	Պահված է «Ներբեռնումներ»-ում որպես {name}
+msg_could_not_save_attachment	Չհաջողվեց պահել կցորդը՝ {error}
+msg_attachment_missing	Կցորդի ֆայլը բացակայում է
+msg_attachment_too_large_to_save	Կցորդի ֆայլը չափազանց մեծ է պահելու համար
+msg_attachment_too_large	Կցորդի ֆայլը չափազանց մեծ է։
+msg_attachment_empty	Կցորդը դատարկ է։
+msg_attachment_offer_expired	Կցորդն այլևս հասանելի չէ։
+msg_attachment_offer_not_found	Կցորդը չգտնվեց։
+msg_attachment_fetch_in_progress	Կցորդն արդեն ներբեռնվում է։
+msg_file_not_on_device	Այդ ֆայլը դեռ այս սարքում չէ։
+msg_no_failed_to_resend	Կրկին ուղարկելու համար չուղարկված հաղորդագրություն չկա։
+msg_recording_too_short	Ձայնագրությունը չափազանց կարճ է
+msg_recording_discarded	Ձայնագրությունը չեղարկվեց
+msg_recording_empty	Ձայնագրությունը դատարկ է։
+msg_voice_note_sent	Ձայնային հաղորդագրությունն ուղարկվեց
+msg_microphone_on	Խոսափողը միացված է
+msg_microphone_off	Խոսափողն անջատված է
+msg_microphone_unavailable	Խոսափողը հասանելի չէ
+msg_no_microphone	Խոսափող չի գտնվել։
+msg_no_speaker	Բարձրախոս չի գտնվել։
+msg_no_output_device	Ձայնի ելքի սարք չի գտնվել։
+msg_no_camera	Տեսախցիկ չի գտնվել։
+msg_camera_still_stopping	Տեսախցիկը դեռ անջատվում է — կրկին փորձեք
+msg_camera_flip_android_only	Տեսախցիկը փոխելը հասանելի է միայն Android-ում՝ տեսազանգի ժամանակ
+msg_no_video_camera_to_flip	Փոխելու համար ակտիվ տեսախցիկ չկա
+msg_no_active_call	Ակտիվ զանգ չկա
+msg_no_active_call_lower	Ակտիվ զանգ չկա։
+msg_no_incoming_call	Մուտքային զանգ չկա
+msg_no_call_to_accept	Պատասխանելու համար զանգ չկա։
+msg_no_outgoing_call	Ելքային զանգ չկա։
+msg_call_already_active	Այս կոնտակտի հետ զանգն արդեն ընթացքի մեջ է։
+msg_too_many_calls	Չափազանց շատ ակտիվ զանգեր։
+msg_peer_busy	Մյուս մարդը զբաղված է։
+msg_no_connect_session	Մյուս մարդու հետ դեռ կապ չկա։
+msg_no_connect_session_wait	Մյուս մարդու հետ դեռ կապ չկա — սպասեք, մինչև կմիանաք։
+msg_message_empty	Հաղորդագրությունը դատարկ է։
+msg_message_body_empty	Հաղորդագրության տեքստը դատարկ է։
+msg_public_key_invalid	Հանրային բանալին անվավեր է։
+msg_invalid_peer	Անվավեր կոնտակտ։
+msg_invalid_recipient	Անվավեր ստացող։
+msg_peer_is_self	Չեք կարող ձեր սեփական ինքնությունն ավելացնել որպես կոնտակտ։
+msg_not_an_invite	Սա Ghal Bol-ի հրավեր չէ։
+msg_invite_too_long	Հրավերի հղումը չափազանց երկար է։
+msg_not_unlocked	Հավելվածն ապակողպված չէ։
+msg_identity_not_unlocked	Ինքնությունն ապակողպված չէ։
+msg_delivery_stopped	Առաքումը կանգնեցված է։
+msg_p2p_not_running	Ուղիղ կապը չի աշխատում։
+msg_not_available	Հասանելի չէ։
+msg_status_cleared	Կարգավիճակը մաքրվեց
+msg_status_saved	Կարգավիճակը պահվեց՝ {status}
+msg_display_name_cleared	Ցուցադրվող անունը մաքրվեց
+msg_display_name_saved	Ցուցադրվող անունը պահվեց — նոր հրավերներն այն կներառեն
+msg_ttl_extended	TTL-ը երկարաձգվեց
+msg_no_log_lines	Մատյանում դեռ տողեր չկան։
+msg_delivery_mailbox	Առաքման փոստարկղ
+msg_delivery_connected	Միացված է՝ {connected}
+msg_delivery_url	URL՝ {url}
+msg_delivery_quota	Քվոտա՝ {used} / {total} ({percent}%)
+msg_delivery_stored	Պահված հաղորդագրություններ՝ {count}
+msg_alternate_path	Ghal Bol-ին հասնելու համար օգտագործվում է այլընտրանքային ուղի։
+msg_no_network	Ցանց չկա — հաղորդագրությունները մնում են հերթում, մինչև սարքը միանա ցանցին։
+msg_network_blocked_locally	Այս ցանցը կարծես տեղում արգելափակված է (Wi‑Fi մուտք կամ DNS)։ Հաղորդագրությունները մնում են հերթում։
+msg_hosts_blocked	Ghal Bol-ի սերվերները կարծես արգելափակված են այս ցանցում։ Փորձում ենք այլընտրանքային ուղի, եթե Tor-ը հասանելի է։
+msg_delivery_offline	Առաքումն անցանց է — հաղորդագրությունը հերթում է․ ստացողը այն կստանա, երբ փոստարկղը հասանելի լինի։
+msg_delivery_offline_error	Առաքումն անցանց է — հաղորդագրությունը հերթում է։ {error}
+msg_queued_until_online	Հերթում է, մինչև սարքը միանա ցանցին
+msg_banner_incoming	Մուտքային զանգ · {name}
+msg_banner_calling	Զանգում ենք {name}-ին…
+msg_banner_connecting	Միանում ենք · {name}
+msg_banner_voice	Ձայնային զանգ · {name} · Ծայրից ծայր գաղտնագրված
+msg_banner_video	Տեսազանգ · {name} · Ծայրից ծայր գաղտնագրված
+msg_calling	Զանգում ենք…
+
+# ——— Chat lines ———
+msg_preview_voice	Ձայնային հաղորդագրություն {time}
+msg_preview_available	Հասանելի է
+msg_preview_busy	Զբաղված է
+msg_preview_away	Բացակա է
+msg_preview_in_call	Զանգի մեջ է
+msg_call_voice	Ձայնային զանգ
+msg_call_video	Տեսազանգ
+msg_call_missed_voice	Բաց թողնված ձայնային զանգ
+msg_call_missed_video	Բաց թողնված տեսազանգ
+msg_call_cancelled	{kind} · չեղարկված
+msg_call_duration	{kind} · {time}

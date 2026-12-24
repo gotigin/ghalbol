@@ -1,0 +1,365 @@
+# Romanian — Română (ro). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Deblochează
+new_chat	Chat nou
+my_invitation	Invitația mea
+join	Alătură-te
+contacts	Contacte
+blocked_short	Blocați
+delivery_short	Livrare
+app_log	Jurnal aplicație
+private_key	Cheie privată
+backup_short	Copie de rezervă
+password_short	Parolă
+about_short	Despre
+language	Limbă
+lock	Blochează
+log_out	Deconectează-te
+older_messages	Mesaje mai vechi
+voice_call	Apel vocal
+video_call	Apel video
+accept	Răspunde
+mute	Fără sunet
+end_call	Închide
+block	Blochează contactul
+voice_note	Mesaj vocal
+choose_file_short	Alege fișier
+send	Trimite
+scan_qr	Scanează QR
+qr_picture	Imagine QR
+chats	Chaturi
+invite	Invită
+settings	Setări
+remove	Elimină
+share	Distribuie invitația
+paste	Lipește linkul de invitație
+paste_body	Lipește un link ghalbol:// sau https://ghalbol.com/connect/.
+add	Adaugă contact după cheia publică
+add_body	Invitatul salvează cheia publică a gazdei. Gazda nu are nevoie mai întâi de a ta.
+none	Încă nu ai contacte
+blocked	Contacte blocate
+blocked_empty	Niciun contact blocat. Lipește mai jos o cheie publică pentru a bloca pe cineva din lista ta.
+blocked_help	Lipește mai jos o cheie publică și atinge Comută blocarea pentru a debloca.
+tap_to_resend	Atinge pentru a retrimite
+decline	Respinge
+flip_camera	Schimbă camera
+camera_on	Cameră pornită
+camera_off	Cameră oprită
+delivery	Spațiu de livrare
+log	Jurnal aplicație
+key	Cheie privată
+key_body	Introdu mai jos parola aplicației, apoi afișează cheia. Fă asta doar într-un loc ferit de priviri.
+backup	Exportă copia de rezervă
+backup_body	Salvează depozitul de chei criptat. Pentru a-l debloca pe alt dispozitiv ai nevoie în continuare de parola aplicației.
+password	Schimbă parola
+password_body	Scrie parola actuală a aplicației, apoi de două ori parola nouă. Copiile de rezervă mai vechi folosesc tot parola veche, așa că exportă apoi o copie nouă.
+about	Despre Ghal Bol
+about_body	Mesagerie criptată end-to-end. Fiecare dispozitiv își păstrează propriul istoric.
+no_status	Niciun status setat
+save_backup	Salvează copia de rezervă
+save_backup_body	Salvează copia de rezervă criptată înainte de a folosi chatul. Fără ea și fără parola aplicației, această identitate nu poate fi recuperată.
+back	Înapoi
+join_go	Alătură-te
+add_go	Adaugă contact
+add_short	Adaugă
+toggle	Comută blocarea
+refresh	Reîmprospătează
+show_key	Afișează cheia
+save	Salvează copia
+change	Schimbă parola
+save_status	Salvează statusul
+speaker	Difuzor
+speaker_off	Difuzor oprit
+must_save	Salvează copia de rezervă înainte de a continua.
+enter_password	Introdu mai întâi parola aplicației pentru această copie de rezervă.
+choose_file	Alege un fișier de rezervă al depozitului de chei.
+press_back_again_exit	Apasă din nou Înapoi pentru a ieși
+added	Contact adăugat
+saved_prefix	Salvat
+create_identity	Creează identitate
+import_identity	Importă identitate
+hint_unlock	Introdu parola pentru a debloca acest dispozitiv.
+hint_unlock_long	Introdu parola pentru a debloca acest dispozitiv. Parola aplicației îți criptează identitatea pe acest dispozitiv și nu este trimisă niciodată unui server.
+hint_create	Alege o parolă și un algoritm. Parola aplicației îți criptează identitatea pe acest dispozitiv și nu este trimisă niciodată unui server.
+hint_import_key	Lipește o cheie privată și alege algoritmul ei (secp256k1, ed25519 sau ecdsa-p256).
+import_existing_key	Importă o cheie existentă
+create_new_identity	Creează o identitate nouă
+password_hint	Parolă
+private_key_hex	Cheie privată (hex)
+show	Afișează
+hide	Ascunde
+unlock_with_biometrics	Deblochează biometric
+delete_identity	Șterge identitatea de pe acest dispozitiv
+import_keystore_backup	Importă copia depozitului de chei
+import_backup_body	Lipește întregul JSON al depozitului de chei (fișierul salvat ca ghalbol-keystore.json). Folosește aceeași parolă a aplicației pe care o introduci la deblocare.
+import	Importă
+choose_keystore_backup	Alege copia de rezervă a depozitului de chei
+still_unlocking	Încă se deblochează…
+unlocking	Se deblochează…
+waiting_for_biometrics	Se așteaptă biometria…
+locked_hint	Introdu parola pentru a vedea chaturile. Conexiunea la rețea rămâne activă.
+save_backup_first_body	Această identitate există doar pe acest dispozitiv până exporți o copie de rezervă criptată. Salveaz-o, apoi păstrează fișierul împreună cu parola aplicației.
+search_contacts	Caută contacte…
+no_chats_yet	Încă nu ai chaturi
+no_chats_body	Scanează un QR sau lipește o invitație pentru a începe un chat 1:1.
+no_matches	Niciun rezultat
+try_different_search	Încearcă altă căutare.
+select_a_chat	Alege un chat
+tap_to_open_chat	Atinge pentru a deschide chatul
+you_key	Tu  {key}
+you	Tu
+contact	Contact
+unknown	Necunoscut
+message	Mesaj
+no_messages_yet	Încă nu sunt mesaje
+scan	Scanează
+trust_unknown_text	Nu ai adăugat încă această persoană.
+download	Descarcă
+open	Deschide
+save_short	Salvează
+file	Fișier
+downloaded	Descărcat
+downloading	Se descarcă…
+tap_download	Atinge Descarcă
+playing	Se redă
+voice_note_secs	Mesaj vocal  {secs} s
+voice_note_progress	Mesaj vocal  {elapsed} / {total}
+release_to_send	{time} · eliberează pentru a trimite
+unmute	Pornește sunetul
+send_a_file	Trimite un fișier
+joining	Se alătură…
+contacts_pane_body	Persoanele cu care vorbești. Adaugă după cheia publică, redenumește sau elimină. Blocarea se aplică doar pe acest dispozitiv.
+nav_contacts	Contacte — adaugă, redenumește sau elimină după cheia publică
+nav_blocked	Contacte blocate — persoane pe care le-ai blocat pe acest dispozitiv
+contacts_help_no_chat	Deschide mai întâi un chat pentru a redenumi sau elimina acel contact. Scrie un nume nou la Nume afișat, apoi Salvează pentru a redenumi; lasă numele gol și Salvează pentru a elimina.
+contacts_help_open_chat	Chat deschis: {key}\nScrie un nume nou la Nume afișat → Salvează pentru a redenumi.\nȘterge numele și Salvează pentru a elimina.
+invite_pane_body	Distribuie invitația ta ca un invitat să-ți poată salva cheia publică și să te sune. Nu ai nevoie mai întâi de a lui.
+show_qr_invitation	Afișează invitația QR
+copy_invitation_link	Copiază linkul de invitație
+copy_public_key	Copiază cheia publică
+join_someone	Alătură-te cuiva
+nav_paste_invite	Lipește linkul de invitație sau URI-ul ghalbol://
+nav_scan_invite	Scanează QR-ul de invitație cu camera
+nav_qr_picture	Alătură-te dintr-o imagine QR — PNG sau JPEG
+your_qr_invitation	Invitația ta QR
+invite_qr_body	QR-ul conține invitația ta https://ghalbol.com (cheia publică și numele afișat). Cealaltă persoană atinge Alătură-te și scanează acest cod sau lipește linkul.
+copy_link	Copiază linkul
+invitation_link	Link de invitație
+scan_body	Îndreaptă camera spre un QR de invitație Ghal Bol (https://ghalbol.com/connect/… sau ghalbol://). Previzualizarea e mai jos; scanarea continuă până se citește o invitație sau atingi Înapoi.
+scan_again	Scanează din nou
+choose_qr_picture	Alege o imagine QR
+pictures	Imagini
+your_identity	Identitatea ta
+identity_blurb	QR-ul și linkurile de invitație conțin cheia publică a identității tale — nu adrese IP. După ce cineva te adaugă, aplicația te găsește prin serviciul de coordonare, aceeași rețea Wi‑Fi sau când te conectezi tu la acea persoană.
+identity_detail	Spațiu de nume: {namespace}\nIdentitate (de distribuit):\n{key}
+display_name_title	Nume afișat în invitații
+display_name_help	Nume opțional pe care îl văd invitații când îți scanează QR-ul. Salvat pe acest dispozitiv.
+your_name_optional	Numele tău (opțional)
+save_display_name	Salvează numele afișat
+backup_title	Copie de rezervă și cheie privată
+nav_show_key	Afișează cheia privată
+nav_export_backup	Exportă copia de rezervă
+nav_change_password	Schimbă parola
+enable_biometric_unlock	Activează deblocarea biometrică
+disable_biometric_unlock	Dezactivează deblocarea biometrică
+secret_help	Pentru a vedea secretul e nevoie de parola aplicației. Păstrează copiile de rezervă împreună cu parola.
+nav_language	Limbă — limba de afișare a aplicației
+nav_delivery	Spațiu de livrare
+nav_log	Jurnal aplicație — diagnostic pentru această sesiune
+nav_about	Disponibilitate și Despre
+language_body	Alege limba aplicației. Numele în scrierea originală au nevoie de fonturile incluse.
+current_password	Parola actuală
+new_password	Parola nouă
+confirm_new_password	Confirmă parola nouă
+paste_keystore_backup	Lipește copia JSON a depozitului de chei
+public_key	Cheie publică
+display_name	Nume afișat
+custom_status	Status personalizat
+status_available	Disponibil
+status_busy	Ocupat
+status_away	Plecat
+status_in_call	Într-un apel
+clear	Șterge
+biometric_unlock	Deblocare biometrică
+biometric_body	Introdu parola aplicației, apoi confirmă cu amprenta sau fața. Parola rămâne criptată în Android Keystore; poți debloca oricând și cu parola.
+enable	Activează
+loading_delivery_mailbox	Se încarcă căsuța de livrare…
+extending_ttl	Se prelungește TTL…
+changing_password	Se schimbă parola…
+notify_new_message	Mesaj nou
+notify_voice_message	Mesaj vocal
+notify_file	Fișier
+notify_open_app	Deschide Ghal Bol
+notify_incoming_call	Apel primit
+notify_calling	{name} te sună
+notify_calling_tap_desktop	{name} te sună — atinge pentru a răspunde în Ghal Bol
+notify_unlock_to_receive	Introdu parola pentru a primi mesaje
+notify_boot_title	Ghal Bol este oprit — nu poți primi mesaje sau apeluri
+notify_boot_body	Telefonul s-a repornit, așa că Ghal Bol s-a oprit. Atinge aici pentru a-l deschide și debloca. Până atunci, mesajele și apelurile noi nu ajung la tine.
+notify_update_title	Ghal Bol a fost actualizat — deschide-l ca să primești în continuare mesaje
+notify_update_body	Actualizarea a închis Ghal Bol. Atinge aici pentru a-l deschide și debloca. Până atunci, mesajele și apelurile noi nu ajung la tine.
+biometric_prompt_title	Deblochează Ghal Bol
+biometric_prompt_subtitle	Confirmă biometric
+biometric_use_password	Folosește parola
+fmt_error_detail	{reason} ({detail})
+err_camera	Camera nu a putut fi folosită.
+err_video	Videoclipul nu a putut fi trimis sau afișat.
+err_sound	Sunetul nu a putut fi înregistrat sau redat.
+err_voice_note	Mesajul vocal nu a putut fi înregistrat, trimis sau redat.
+err_call	Apelul nu a putut fi conectat sau continuat.
+err_file	Fișierul nu a putut fi trimis, primit sau salvat.
+err_picture	Imaginea nu a putut fi citită.
+err_invite	Această invitație nu a putut fi citită.
+err_identity	Identitatea ta nu a putut fi deschisă sau salvată.
+err_security	O verificare de securitate a eșuat.
+err_network	Rețeaua Ghal Bol nu poate fi accesată.
+err_message	Mesajul nu a putut fi procesat.
+err_storage	Datele de pe acest dispozitiv nu au putut fi citite sau scrise.
+err_other	Ceva nu a mers bine.
+msg_algorithm_line	Algoritm: {name}
+msg_app_password_required	Parola aplicației este obligatorie.
+msg_app_password_too_long	Parola aplicației este prea lungă.
+msg_app_namespace_required	Spațiul de nume al aplicației este obligatoriu.
+msg_invalid_app_namespace	Spațiu de nume al aplicației nevalid.
+msg_too_many_unlock_attempts	Prea multe încercări de deblocare. Încearcă din nou în curând.
+msg_wrong_password	Parolă greșită sau datele salvate sunt deteriorate.
+msg_biometric_not_available	Deblocarea biometrică nu este disponibilă.
+msg_biometric_enabled	Deblocarea biometrică este activată. Poți debloca din ecranul de identitate.
+msg_identity_deleted	Identitatea a fost ștearsă de pe acest dispozitiv
+msg_backup_imported	Copia de rezervă a fost importată
+msg_backup_saved_path	Salvat în {path}. Păstrează acest fișier și parola aplicației. Copiile de rezervă mai vechi folosesc tot parola cu care au fost exportate.
+msg_backup_saved_downloads	Salvat în Descărcări ca ghalbol-keystore.json (păstrat și în fișierele aplicației). Păstrează acest fișier și parola aplicației. Copiile de rezervă mai vechi folosesc tot parola cu care au fost exportate.
+msg_backup_file_too_large	Fișierul copiei de rezervă depășește {mb} MB
+msg_backup_paste_too_large	Copia de rezervă lipită depășește {mb} MB
+msg_paste_keystore_backup	Lipește copia JSON a depozitului de chei.
+msg_not_a_backup_json	Nu pare a fi o copie JSON a depozitului de chei Ghal Bol.
+msg_not_a_backup_file	Acest fișier nu este o copie JSON a depozitului de chei.
+msg_reveal_key_warning	Oricine are această cheie și parola ta poate controla această identitate.
+msg_password_changed	Parola a fost schimbată. Exportă o copie de rezervă nouă. Copiile mai vechi folosesc tot parola veche.
+msg_enter_current_and_new	Introdu parola actuală și o parolă nouă.
+msg_passwords_do_not_match	Parola nouă și confirmarea nu se potrivesc.
+msg_choose_different_password	Alege o altă parolă.
+msg_still_changing_password	Încă se schimbă parola…
+msg_unlock_to_send	Deblochează pentru a trimite mesaje.
+msg_unlock_app_to_send	Deblochează aplicația pentru a trimite mesaje.
+msg_select_chat_first	Alege mai întâi un chat
+msg_message_too_long	Mesajul este prea lung (max. {kb} KB).
+msg_could_not_load_chat	Chatul nu a putut fi încărcat: {error}
+msg_network_error	Rețea: {error}
+msg_paste_invitation	Lipește un link de invitație.
+msg_join_in_progress	Alăturarea este deja în curs.
+msg_could_not_start_join	Alăturarea nu a putut porni.
+msg_joined	Te-ai alăturat: {key}
+msg_contact_added	Contact adăugat
+msg_added	Adăugat
+msg_removed	Eliminat
+msg_renamed	Redenumit
+msg_blocked	Blocat
+msg_unblocked	Deblocat
+msg_open_chat_first	Deschide mai întâi un chat, apoi redenumește sau elimină acel contact.
+msg_invitation_link_empty	Linkul de invitație este gol.
+msg_invitation_copied	Invitație copiată
+msg_invitation_copied_join	Invitație copiată. Lipește-o pe celălalt dispozitiv la Alătură-te.
+msg_public_key_copied	Cheie publică copiată
+msg_point_camera	Îndreaptă camera spre un QR de invitație…
+msg_scan_stopped	Scanare oprită
+msg_no_picture_chosen	Nicio imagine aleasă
+msg_no_picture_was_chosen	Nu a fost aleasă nicio imagine.
+msg_no_file_chosen	Nu a fost ales niciun fișier.
+msg_no_qr_in_picture	Niciun cod QR în această imagine
+msg_qr_scan_not_available	Scanarea QR cu camera nu este disponibilă pe acest dispozitiv
+msg_qr_picture_not_available	Citirea QR din imagini nu este disponibilă pe acest dispozitiv
+msg_picture_too_large	Imaginea este prea mare pentru scanare.
+msg_picture_resolution_too_high	Rezoluția imaginii este prea mare pentru scanare.
+msg_empty_picture	Imaginea este goală.
+msg_file_path_not_allowed	Această cale de fișier nu este permisă.
+msg_chosen_file_too_large	Fișierul ales depășește {mb} MB
+msg_file_queued	Fișier în așteptare
+msg_downloading	Se descarcă
+msg_resent	Retrimis
+msg_opened	Deschis
+msg_playing	Se redă
+msg_stopped	Oprit
+msg_saved_to	Salvat în {path}
+msg_saved_to_downloads_as	Salvat în Descărcări ca {name}
+msg_could_not_save_attachment	Atașamentul nu a putut fi salvat: {error}
+msg_attachment_missing	Fișierul atașat lipsește
+msg_attachment_too_large_to_save	Atașamentul este prea mare pentru a fi salvat
+msg_attachment_too_large	Fișierul atașat este prea mare.
+msg_attachment_empty	Atașamentul este gol.
+msg_attachment_offer_expired	Fișierul oferit a expirat.
+msg_attachment_offer_not_found	Fișierul oferit nu a fost găsit.
+msg_attachment_fetch_in_progress	Atașamentul se descarcă deja.
+msg_file_not_on_device	Acest fișier nu este încă pe acest dispozitiv.
+msg_no_failed_to_resend	Nu există niciun mesaj eșuat de retrimis.
+msg_recording_too_short	Înregistrare prea scurtă
+msg_recording_discarded	Înregistrare anulată
+msg_recording_empty	Înregistrarea este goală.
+msg_voice_note_sent	Mesaj vocal trimis
+msg_microphone_on	Microfon pornit
+msg_microphone_off	Microfon oprit
+msg_microphone_unavailable	Microfon indisponibil
+msg_no_microphone	Nu s-a găsit niciun microfon.
+msg_no_speaker	Nu s-a găsit niciun difuzor.
+msg_no_output_device	Nu s-a găsit nicio ieșire audio implicită.
+msg_no_camera	Nu s-a găsit nicio cameră.
+msg_camera_still_stopping	Camera încă se oprește — încearcă din nou
+msg_camera_flip_android_only	Schimbarea camerei e disponibilă doar pe Android, în timpul unui apel video
+msg_no_video_camera_to_flip	Nicio cameră video activă de schimbat
+msg_no_active_call	Niciun apel activ
+msg_no_active_call_lower	Nu există niciun apel activ.
+msg_no_incoming_call	Niciun apel primit
+msg_no_call_to_accept	Nu există niciun apel la care să răspunzi.
+msg_no_outgoing_call	Nu există niciun apel efectuat.
+msg_call_already_active	Există deja un apel activ cu acest contact.
+msg_too_many_calls	Prea multe apeluri active.
+msg_peer_busy	Cealaltă persoană este ocupată.
+msg_no_connect_session	Încă nu există o conexiune cu această persoană.
+msg_no_connect_session_wait	Încă nu există o conexiune cu această persoană — așteaptă până se conectează.
+msg_message_empty	Mesajul este gol.
+msg_message_body_empty	Textul mesajului este gol.
+msg_public_key_invalid	Cheia publică nu este validă.
+msg_invalid_peer	Contact nevalid.
+msg_invalid_recipient	Destinatar nevalid.
+msg_peer_is_self	Nu te poți adăuga pe tine ca contact.
+msg_not_an_invite	Aceasta nu este o invitație Ghal Bol.
+msg_invite_too_long	Linkul de invitație este prea lung.
+msg_not_unlocked	Aplicația nu este deblocată.
+msg_identity_not_unlocked	Identitatea nu este deblocată.
+msg_delivery_stopped	Livrarea este oprită.
+msg_p2p_not_running	Conexiunea directă (P2P) nu este activă.
+msg_not_available	Indisponibil.
+msg_status_cleared	Status șters
+msg_status_saved	Status salvat: {status}
+msg_display_name_cleared	Numele afișat a fost șters
+msg_display_name_saved	Nume afișat salvat — invitațiile noi îl includ
+msg_ttl_extended	TTL prelungit
+msg_no_log_lines	Încă nu există linii în jurnal.
+msg_delivery_mailbox	Căsuța de livrare
+msg_delivery_connected	Conectat: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Cotă: {used} / {total} ({percent}%)
+msg_delivery_stored	Mesaje stocate: {count}
+msg_alternate_path	Ghal Bol este accesat pe o cale alternativă.
+msg_no_network	Fără rețea — mesajele rămân în așteptare până când dispozitivul este online.
+msg_network_blocked_locally	Această rețea pare blocată local (autentificare Wi‑Fi sau DNS). Mesajele rămân în așteptare.
+msg_hosts_blocked	Serverele Ghal Bol par blocate în această rețea. Se încearcă o cale alternativă dacă Tor este disponibil.
+msg_delivery_offline	Livrare offline — mesaj în așteptare; contactul îl va primi când căsuța va fi accesibilă.
+msg_delivery_offline_error	Livrare offline — mesaj în așteptare. {error}
+msg_queued_until_online	În așteptare până revii online
+msg_banner_incoming	Apel primit · {name}
+msg_banner_calling	Se apelează {name}…
+msg_banner_connecting	Se conectează · {name}
+msg_banner_voice	Apel vocal · {name} · Criptat end-to-end
+msg_banner_video	Apel video · {name} · Criptat end-to-end
+msg_calling	Se apelează…
+msg_preview_voice	Mesaj vocal {time}
+msg_preview_available	Disponibil
+msg_preview_busy	Ocupat
+msg_preview_away	Plecat
+msg_preview_in_call	Într-un apel
+msg_call_voice	Apel vocal
+msg_call_video	Apel video
+msg_call_missed_voice	Apel vocal ratat
+msg_call_missed_video	Apel video ratat
+msg_call_cancelled	{kind} · anulat
+msg_call_duration	{kind} · {time}

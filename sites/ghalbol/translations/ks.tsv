@@ -1,0 +1,128 @@
+# ks. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	مینو
+close	بند کٔرِو
+nav_site	سائٹ
+nav_messenger	پٲغام رساوُن والہِ
+nav_linux	Linux
+privacy	رازداری
+nav_play	Play Store
+login	لاگ اِن
+play	Play
+home	گھر
+account	اکاؤنٹ
+logout	سائن آؤٹ
+terms	شرٲیط
+support	سہارٕ
+data_deletion	ڈیٹا حذف
+cancellation	منسوخی
+about	متعلق
+back_home	گھر واپس
+anonymous	گمنام
+home_title	Ghal Bol — خُفیہ پٲغام رساوُن والہِ
+hero_title	خُفیہ گَل بات یُس تُہندِ چھُ.
+hero_lede	1:1 لؠکھُن تہٕ آواز/ویڈیو کال — فون نمبر چھُنہٕ، چابی تہٕ نقل تُہنٛدِس ڈیوائس پؠٹھ.
+cta_see	پٲغام رساوُن والہِ وُچھِو
+cta_play	Play پؠٹھ نِیِو
+hero_alt	Ghal Bol: اصل وقت، نجی، ڈیوائس پؠٹھ ڈیوائس پٲغام تہٕ کال
+product_eyebrow	پروڈکٹ
+product_title	Ghal Bol پٲغام رساوُن والہِ
+product_lead	Ghal Bol برانڈس تحت نِران والہِ پروڈکٹ — ڈیوائس پؠٹھ ڈیوائس خُفیہ لؠکھُن، پۄہنٛچ تہٕ پَرھن ہٕنز رسید، تہٕ آن لائن ساٿین درمیان اصل آواز/ویڈیو کال. عام ایپ ناو چھُ Ghal Bol (com.ghalbol).
+feat_e2e_title	سرٕ پؠٹھ سرٕ گَل
+feat_e2e_body	پٲغام چھِ تُہنٛدِس ڈیوائس پؠٹھ مُہر لگاون. پۄہنٛچ صندوق چھُ صرف اَنٛدَر خُفیہ لؠکھُن تھاوان یتام رَٹن والہِ ماننہٕ.
+feat_call_title	آواز تہٕ ویڈیو کال
+feat_call_body	کال چھِ ییلہِ ممکن آسہِ LAN پؠٹھ ڈیوائس پؠٹھ ڈیوائس جوڑان، ورنہِ اکہِ ہلکہِ ہم آہنگی پل ذٔریعہٕ یُس میڈیا کُنہِ تہِ ڈِکرِپٹ چھُنہٕ کران.
+feat_id_title	ڈیوائس ہُند پنُن پہچان
+feat_id_body	پرؠتھ انسٹال چھُ مقٲمی کرپٹوگرافک پہچان بناوان. QR یا لنک سٟتۍ دعوت — فون نمبر یا سماجی لاگ اِن چھُنہٕ.
+cta_google_play	Google Play
+cta_linux_dl	Linux ڈاؤن لوڈ
+invite_eyebrow	Ghal Bol · دعوت
+invite_band_title	اکہِ لٹہِ سکین کٔرِو. آن لائن آسہِ تیلہِ جوڑِو.
+invite_lead	مہمان چھُ ہوسٹ QR سکین کران (یا دعوت لنک کھولان). مہمان چھُ ہوسٹ ہُند عام چابی تھاوان تہٕ ڈائل کران. دۄشوٕنی طرف QR چھُنہٕ کُنہِ تہِ ضروٗرت.
+invite_step1	Ghal Bol ہٕنزِ دعوت پؠٹھ پنُن https://ghalbol.com/connect/… لنک یا QR شیئر کٔرِو.
+invite_step2	تِم چھِ یہِ Ghal Bol منٛز کھولان (یا گوڈٕ Play / Linux پؠٹھ انسٹال کران).
+invite_step3	ییلہِ دۄشوے پۄہنٛچِتھ ہٮ۪کن، گَل تہٕ کال چھِ جوڑان — کال خٲطرٕ LAN تہٕ WAN رستہٕ چھِ متوازی چلان.
+plat_eyebrow	Ghal Bol · پلیٹ فارم
+plat_title	از Android تہٕ Linux
+plat_lead	Windows پیکج چھِ وہِ کامہِ جایہِ پؠٹھ بنان. یَتھ سائٹ ہُند عام ڈاؤن لوڈ چھُ Linux ڈیسک ٹاپ بنڈل؛ Android چھُ Google Play پؠٹھ com.ghalbol پٲٹھۍ نِران.
+plat_android	Android
+plat_android_body	Play پؠٹھ Ghal Bol انسٹال کٔرِو. تصدیق شُدہ App Links چھِ دعوت ییلہِ ممکن آسہِ سیدھے ایپ منٛز کھولان.
+cta_open_play	Play Store کھولِو
+plat_linux	Linux x86_64
+plat_linux_body	ریلیز آرکائیو کٔڑِو، پتہٕ ./install.sh (پرؠتھ صارف) یا جایہِ پؠٹھ کوشش خٲطرٕ ./run.sh.
+names_eyebrow	ناو
+names_title	تجارتی نشان، کمپنی، برانڈ
+names_body	Gotigin چھُ تجارتی نشان (یتہِ ٹیکنالوجی دریافتَس سٟتۍ مِلان چھِ). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED چھُ کمپنی. Ghal Bol چھُ رابطٕہٕ پروڈکٹ ہُند برانڈ؛ یہِ سائٹ چھُ ghalbol.com. پٲغام رساوُن والہِ چھُ از نِران. پیکج ناو تہٕ ڈومین چھِ ghalbol روزان — اکھ لفظ. الگ camel-case برانڈ چھُنہٕ.
+linux_eyebrow	ڈیسک ٹاپ
+linux_title	Linux خٲطرٕ Ghal Bol
+linux_lead	x86_64 پیداوار بنڈل. آرکائیو کٔڑِو، پتہٕ ./install.sh (پرؠتھ صارف، ~/.local اندر) یا جایہِ پؠٹھ کوشش خٲطرٕ ./run.sh چلاوِو.
+linux_download	Linux بنڈل ڈاؤن لوڈ کٔرِو
+invite_kicker	دعوت
+invite_h1	Ghal Bol پؠٹھ رَلِو
+invite_embedded_title	بیٛاکھ ایپ اندر کھولِو (مثال WhatsApp)
+invite_embedded_body	یہِ اندرونی براوزر چھُنہٕ Ghal Bol کھولِتھ ہٮ۪کان. مینو دبٲوِو تہٕ یہِ صفحہٕ Chrome منٛز کھولِو، یا ایپ لنک کاپی کٔرِو تہٕ Ghal Bol → رَلُن منٛز پیسٹ کٔرِو.
+invite_hint	بۄن Ghal Bol منٛز کھولِو دبٲوِو. اگر کینٛہہ نَہ گژھِہ، ایپ لنک کاپی کٔرِو تہٕ Ghal Bol (رَلُن) اندر پیسٹ کٔرِو.
+invite_open	Ghal Bol منٛز کھولِو
+copy_web	ویب لنک کاپی کٔرِو
+copy_app	ایپ لنک کاپی کٔرِو
+invite_install	ایپ انسٹال کٔرِو
+invite_bad	https://ghalbol.com/connect/<public_key_hex> ہیو لنک استعمال کٔرِو
+copy_done	{label} کاپی گوو
+copy_prompt	یہِ {label} کاپی کٔرِو
+label_web	ویب لنک
+label_app	ایپ لنک
+acct_page_title	اکاؤنٹ — Ghal Bol
+acct_home_aria	Ghal Bol گھر
+acct_nav_aria	اصل
+acct_lede	Ghal Bol خٲطرٕ لاگ اِن کٔرِو. پوٗرٕ اختیار — ای میل، Google، Microsoft، GitHub، یا فون.
+acct_continue_with	ای میل، پرووائیڈر یا فونس سٟتۍ جاری تھٲوِو۔
+email	ای میل
+acct_name_optional	ناو (اختیاری)
+acct_password	پاس ورڈ
+acct_continue	جاری تھٲوِو
+acct_or_continue	یا اَتھ سٟتۍ جاری تھٲوِو
+acct_federated	فیڈریٹڈ سائن اِن
+acct_phone	فون
+acct_mobile	موبائل نمبر
+acct_phone_placeholder	+91…
+acct_send_sms	SMS کوڈ سوزِو
+acct_sms_code	SMS کوڈ
+acct_confirm_code	کوڈ تصدیق کٔرِو
+acct_signed_in	سائن اِن گوو
+acct_signed_in_as	سائن اِن بطور
+acct_status_label	حالت
+acct_resend_verify	تصدیقی ای میل دوبارٕ سوزِو
+acct_sign_out	سائن آؤٹ
+err_invalid_email	صحیح ای میل پتہٕ دِیِو۔
+err_weak_password	کم از کم 6 حرفن ہُند پاس ورڈ استعمال کٔرِو۔
+err_wrong_password	غلط پاس ورڈ۔
+err_invalid_credential	ای میل یا پاس ورڈ چھُ غلط۔
+err_popup_closed	سائن اِن وِنڈو گیہِ بند۔
+err_cancelled	سائن اِن گوو منسوخ۔
+err_unauthorized_domain	یہِ ڈومین چھُنہٕ Firebase Auth خٲطرٕ مجاز۔
+err_not_allowed	یہِ سائن اِن طریقہٕ چھُنہٕ وۄنہِ تام فعال۔
+err_too_many	واریاہ کوشش۔ پتہٕ دوبارٕ کوشش کٔرِو۔
+err_invalid_phone	مُلکہٕ کوڈ سٟتۍ پوٗرٕ فون نمبر استعمال کٔرِو (مثلاً +91…)۔
+err_bad_code	یہِ SMS کوڈ چھُ غلط یا میعاد ختم۔
+err_generic	کینٛہہ گوو غلط۔
+acct_no_email	(ای میل چھُنہٕ)
+acct_email_verified	ای میل تصدیق شُدہ
+acct_email_unverified	ای میل چھےٚ نہٕ وۄنہِ تام تصدیق شُدہ — پنُن اِن باکس وُچھِو
+acct_phone_signed_in	فونس سٟتۍ سائن اِن
+acct_you_are_in	توٚہۍ چھِو سائن اِن۔
+acct_verify_sent	تصدیقی ای میل سوزِو — پنُن اِن باکس وُچھِو
+notfound_title	صفحہٕ لَب نہٕ — Ghal Bol
+notfound_h1	صفحہٕ لَب نہٕ
+notfound_body	یَتھ پَتہِ پؠٹھ چھُنہٕ کینٛہہ. دعوت لنک چھُ ghalbol.com/connect/… ہیو باسان — وُچھِو زِ پوٗرٕ کاپی گوو.
+acct_auth_timeout	سائن اِن خدمات سٟتؠ رابطہٕ ہیوٚک نہٕ سپدِتھ۔ پنُن انٹرنیٹ وُچھِو تہٕ صفحہٕ تازٕ کٔرِو۔
+acct_sms_expired	ایس ایم ایس سیشن ٹھپ — نو کوڈ منگو۔
+lang_search_placeholder	{n} زبانن منٛز ژھارِو…
+lang_search_label	زبانہٕ ژھارِو
+lang_no_match	کانٛہہ زبان چھےنہٕ میلان
+boot_loading	لوڈ گژھان…
+boot_loading_pct	لوڈ گژھان {n}%
+boot_starting	شروع گژھان…
+boot_slow	سُست کنکشنس سٟتؠ ہیٚکہِ کینٛہہ زیادٕ وقت لٔگِتھ۔
+boot_failed	یہِ صفحہٕ ہیوٚک نہٕ لوڈ سپدِتھ۔ پنُن انٹرنیٹ کنکشن وُچھِو۔
+boot_failed_start	یہِ صفحہٕ ہیوٚک نہٕ شروع سپدِتھ۔ صفحہٕ پوٗرٕ پٲٹھۍ تازٕ کٔرِتھ وُچھِو۔
+boot_no_webgl	یَتھ صفحس چھُ WebGL ضروری، یُس یَتھ براوزرس منٛز بند کرنہٕ آمُت چھُ۔
+boot_reload	دوبارٕ لوڈ کٔرِو

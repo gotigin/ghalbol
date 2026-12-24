@@ -1,0 +1,145 @@
+package dev.makepad.android;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+
+/**
+ * After a phone restart (or an app update), Ghal Bol is not running: the Makepad activity is
+ * the process, and the identity stays locked until the person unlocks it. Android 10+ does not
+ * let an app open its own screen from the background, so instead post a firm notification
+ * whose tap opens the app (a notification tap is an allowed activity start).
+ *
+ * <p>Same channel ({@code ghalbol}) and id (71002, {@code UNLOCK_ID} in
+ * {@code incoming_call_android.rs}) as the native "unlock needed" prompt, so the app's existing
+ * {@code dismiss_unlock_prompt()} clears it as soon as the network starts after unlock.
+ */
+public final class GhalbolBootReceiver extends BroadcastReceiver {
+    private static final String CHANNEL_ID = "ghalbol";
+    private static final String CHANNEL_NAME = "Ghal Bol";
+    private static final int UNLOCK_NOTIFICATION_ID = 71002;
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        if (intent == null) {
+            return;
+        }
+        String action = intent.getAction();
+        final String title;
+        final String body;
+        if (Intent.ACTION_BOOT_COMPLETED.equals(action)) {
+            title =
+                    text(
+                            context,
+                            "notify_boot_title",
+                            "Ghal Bol is off \u2014 you can't receive messages or calls");
+            body =
+                    text(
+                            context,
+                            "notify_boot_body",
+                            "Your phone restarted, so Ghal Bol stopped. Tap here to open and unlock"
+                                    + " it. Until you do, new messages and calls will not reach"
+                                    + " you.");
+        } else if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
+            title =
+                    text(
+                            context,
+                            "notify_update_title",
+                            "Ghal Bol was updated \u2014 open it to keep getting messages");
+            body =
+                    text(
+                            context,
+                            "notify_update_body",
+                            "The update closed Ghal Bol. Tap here to open and unlock it. Until you"
+                                    + " do, new messages and calls will not reach you.");
+        } else {
+            return;
+        }
+        try {
+            postUnlockNotice(context, title, body);
+        } catch (RuntimeException ignored) {
+            // Never crash the receiver (e.g. notifications not allowed on Android 13+).
+        }
+    }
+
+    /**
+     * A notice word in the language the person chose in Ghal Bol. The app writes them to
+     * {@code files/ghalbol_notice_texts.tsv} (one {@code key<TAB>text} line each) whenever the
+     * language is set ({@code write_notice_texts} in {@code incoming_call_android.rs}), so they
+     * are there after a restart, before any Rust runs. No file or no key: {@code fallback}.
+     */
+    static String text(Context context, String key, String fallback) {
+        if (context == null) {
+            return fallback;
+        }
+        java.io.File file = new java.io.File(context.getFilesDir(), "ghalbol_notice_texts.tsv");
+        if (!file.isFile() || file.length() > 64 * 1024) {
+            return fallback;
+        }
+        try (java.io.BufferedReader in =
+                new java.io.BufferedReader(
+                        new java.io.InputStreamReader(
+                                new java.io.FileInputStream(file),
+                                java.nio.charset.StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = in.readLine()) != null) {
+                int tab = line.indexOf('\t');
+                if (tab > 0 && line.substring(0, tab).equals(key)) {
+                    String value = line.substring(tab + 1).trim();
+                    return value.isEmpty() ? fallback : value;
+                }
+            }
+        } catch (java.io.IOException | RuntimeException ignored) {
+            // English is always a safe answer.
+        }
+        return fallback;
+    }
+
+    private static void postUnlockNotice(Context context, String title, String body) {
+        NotificationManager nm =
+                (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) {
+            return;
+        }
+        Intent launch =
+                context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+        if (launch == null) {
+            return;
+        }
+        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        int piFlags = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            piFlags |= PendingIntent.FLAG_IMMUTABLE;
+        }
+        PendingIntent open =
+                PendingIntent.getActivity(context, UNLOCK_NOTIFICATION_ID, launch, piFlags);
+
+        Notification.Builder b;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            // Same id, name and importance as the native channel; creating it again is a no-op
+            // and keeps any changes the person made to it.
+            nm.createNotificationChannel(
+                    new NotificationChannel(
+                            CHANNEL_ID, CHANNEL_NAME, NotificationManager.IMPORTANCE_HIGH));
+            b = new Notification.Builder(context, CHANNEL_ID);
+        } else {
+            b = new Notification.Builder(context).setPriority(Notification.PRIORITY_HIGH);
+        }
+        b.setSmallIcon(android.R.drawable.stat_sys_warning)
+                .setContentTitle(title)
+                .setContentText(body)
+                .setStyle(new Notification.BigTextStyle().bigText(body))
+                .setCategory(Notification.CATEGORY_STATUS)
+                .setContentIntent(open)
+                // Stays put until the app opens it (tap) or clears it after unlock.
+                .setOngoing(true)
+                .setAutoCancel(true)
+                .setShowWhen(true);
+        nm.notify(UNLOCK_NOTIFICATION_ID, b.build());
+    }
+}

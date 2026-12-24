@@ -1,0 +1,385 @@
+# Vietnamese — Tiếng Việt (vi). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Mở khóa
+new_chat	Trò chuyện mới
+my_invitation	Lời mời của tôi
+join	Tham gia
+contacts	Danh bạ
+blocked_short	Đã chặn
+delivery_short	Chuyển tin
+app_log	Nhật ký ứng dụng
+private_key	Khóa riêng tư
+backup_short	Sao lưu
+password_short	Mật khẩu
+about_short	Giới thiệu
+language	Ngôn ngữ
+lock	Khóa
+log_out	Đăng xuất
+older_messages	Tin nhắn cũ hơn
+voice_call	Gọi thoại
+video_call	Gọi video
+accept	Chấp nhận
+mute	Tắt tiếng
+end_call	Kết thúc
+block	Chặn
+voice_note	Tin nhắn thoại
+choose_file_short	Chọn tệp
+send	Gửi
+scan_qr	Quét QR
+qr_picture	Ảnh QR
+chats	Trò chuyện
+invite	Mời
+settings	Cài đặt
+
+# ——— Sheets ———
+remove	Xóa
+share	Chia sẻ lời mời
+paste	Dán liên kết mời
+paste_body	Dán liên kết ghalbol:// hoặc https://ghalbol.com/connect/.
+add	Thêm liên hệ bằng khóa công khai
+add_body	Khách lưu khóa công khai của chủ. Chủ không cần có khóa của bạn trước.
+none	Chưa có liên hệ nào
+blocked	Liên hệ đã chặn
+blocked_empty	Không có liên hệ nào bị chặn. Dán khóa công khai bên dưới để chặn một người đã có trong danh bạ.
+blocked_help	Dán khóa công khai bên dưới và nhấn Bật/tắt chặn để bỏ chặn.
+tap_to_resend	Nhấn để gửi lại
+decline	Từ chối
+flip_camera	Đổi camera
+camera_on	Bật camera
+camera_off	Tắt camera
+delivery	Kho chuyển tin
+log	Nhật ký ứng dụng
+key	Khóa riêng tư
+key_body	Nhập mật khẩu ứng dụng bên dưới, rồi hiện khóa. Chỉ làm việc này ở nơi riêng tư.
+backup	Xuất bản sao lưu
+backup_body	Lưu kho khóa đã mã hóa. Bạn vẫn cần mật khẩu ứng dụng để mở khóa trên thiết bị khác.
+password	Đổi mật khẩu
+password_body	Nhập mật khẩu ứng dụng hiện tại, rồi nhập mật khẩu mới hai lần. Các bản sao lưu cũ vẫn dùng mật khẩu cũ, vì vậy hãy xuất bản sao lưu mới sau đó.
+about	Giới thiệu Ghal Bol
+about_body	Ứng dụng nhắn tin mã hóa đầu cuối. Mỗi thiết bị giữ lịch sử trò chuyện riêng.
+no_status	Chưa đặt trạng thái
+save_backup	Lưu bản sao lưu
+save_backup_body	Hãy lưu bản sao lưu đã mã hóa trước khi trò chuyện. Không thể khôi phục danh tính này nếu thiếu bản sao lưu và mật khẩu ứng dụng.
+back	Quay lại
+join_go	Tham gia
+add_go	Thêm liên hệ
+add_short	Thêm
+toggle	Bật/tắt chặn
+refresh	Làm mới
+show_key	Hiện khóa
+save	Lưu bản sao lưu
+change	Đổi mật khẩu
+save_status	Lưu trạng thái
+speaker	Loa ngoài
+speaker_off	Tắt loa ngoài
+must_save	Hãy lưu bản sao lưu trước khi tiếp tục.
+enter_password	Trước tiên hãy nhập mật khẩu ứng dụng của bản sao lưu này.
+choose_file	Chọn tệp sao lưu kho khóa.
+press_back_again_exit	Nhấn Quay lại lần nữa để thoát
+added	Đã thêm liên hệ
+saved_prefix	Đã lưu
+
+# ——— Identity screen ———
+create_identity	Tạo danh tính
+import_identity	Nhập danh tính
+hint_unlock	Nhập mật khẩu để mở khóa thiết bị này.
+hint_unlock_long	Nhập mật khẩu để mở khóa thiết bị này. Mật khẩu ứng dụng mã hóa danh tính của bạn trên thiết bị này và không bao giờ được gửi lên máy chủ.
+hint_create	Chọn mật khẩu và thuật toán. Mật khẩu ứng dụng mã hóa danh tính của bạn trên thiết bị này và không bao giờ được gửi lên máy chủ.
+hint_import_key	Dán khóa riêng tư và chọn thuật toán của nó (secp256k1, ed25519 hoặc ecdsa-p256).
+import_existing_key	Nhập khóa có sẵn
+create_new_identity	Tạo danh tính mới
+password_hint	Mật khẩu
+private_key_hex	Khóa riêng tư (hex)
+show	Hiện
+hide	Ẩn
+unlock_with_biometrics	Mở khóa bằng sinh trắc học
+delete_identity	Xóa danh tính trên thiết bị này
+import_keystore_backup	Nhập bản sao lưu kho khóa
+import_backup_body	Dán toàn bộ JSON kho khóa (tệp đã lưu với tên ghalbol-keystore.json). Dùng cùng mật khẩu ứng dụng bạn nhập ở màn hình mở khóa.
+import	Nhập
+choose_keystore_backup	Chọn bản sao lưu kho khóa
+still_unlocking	Vẫn đang mở khóa…
+unlocking	Đang mở khóa…
+waiting_for_biometrics	Đang chờ sinh trắc học…
+locked_hint	Nhập mật khẩu để xem các cuộc trò chuyện. Mạng vẫn được kết nối.
+save_backup_first_body	Danh tính này chỉ có trên thiết bị này cho đến khi bạn xuất bản sao lưu đã mã hóa. Hãy lưu nó, rồi giữ tệp cùng mật khẩu ứng dụng.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Tìm liên hệ…
+no_chats_yet	Chưa có cuộc trò chuyện
+no_chats_body	Quét mã QR hoặc dán lời mời để bắt đầu trò chuyện 1:1.
+no_matches	Không có kết quả
+try_different_search	Thử tìm kiếm khác.
+select_a_chat	Chọn một cuộc trò chuyện
+tap_to_open_chat	Nhấn để mở trò chuyện
+you_key	Bạn  {key}
+you	Bạn
+contact	Liên hệ
+unknown	Không rõ
+message	Tin nhắn
+no_messages_yet	Chưa có tin nhắn
+scan	Quét
+trust_unknown_text	Bạn chưa thêm người này.
+download	Tải xuống
+open	Mở
+save_short	Lưu
+file	Tệp
+downloaded	Đã tải xuống
+downloading	Đang tải xuống…
+tap_download	Nhấn Tải xuống
+playing	Đang phát
+voice_note_secs	Tin nhắn thoại  {secs} giây
+voice_note_progress	Tin nhắn thoại  {elapsed} / {total}
+release_to_send	{time} · thả ra để gửi
+unmute	Bật tiếng
+send_a_file	Gửi tệp
+joining	Đang tham gia…
+contacts_pane_body	Những người bạn trò chuyện. Thêm bằng khóa công khai, đổi tên hoặc xóa. Việc chặn chỉ áp dụng trên thiết bị này.
+nav_contacts	Danh bạ — thêm, đổi tên hoặc xóa bằng khóa công khai
+nav_blocked	Liên hệ đã chặn — những người bạn đã chặn trên thiết bị này
+contacts_help_no_chat	Hãy mở một cuộc trò chuyện trước để đổi tên hoặc xóa liên hệ đó. Nhập tên mới vào Tên hiển thị rồi Lưu để đổi tên; để trống tên rồi Lưu để xóa.
+contacts_help_open_chat	Đang mở: {key}\nNhập tên mới vào Tên hiển thị → Lưu để đổi tên.\nXóa tên rồi Lưu để xóa liên hệ.
+
+# ——— Invite ———
+invite_pane_body	Chia sẻ lời mời để khách lưu khóa công khai của bạn và gọi cho bạn. Bạn không cần có khóa của họ trước.
+show_qr_invitation	Hiện mã QR mời
+copy_invitation_link	Sao chép liên kết mời
+copy_public_key	Sao chép khóa công khai
+join_someone	Tham gia với ai đó
+nav_paste_invite	Dán liên kết mời hoặc URI ghalbol://
+nav_scan_invite	Quét mã QR mời bằng camera
+nav_qr_picture	Tham gia từ ảnh QR — PNG hoặc JPEG
+your_qr_invitation	Mã QR mời của bạn
+invite_qr_body	Mã QR chứa lời mời https://ghalbol.com của bạn (khóa công khai và tên hiển thị). Người kia nhấn Tham gia và quét mã này, hoặc dán liên kết.
+copy_link	Sao chép liên kết
+invitation_link	Liên kết mời
+scan_body	Hướng camera vào mã QR mời Ghal Bol (https://ghalbol.com/connect/… hoặc ghalbol://). Xem trực tiếp bên dưới; việc quét tiếp tục cho đến khi đọc được lời mời hoặc bạn nhấn Quay lại.
+scan_again	Quét lại
+choose_qr_picture	Chọn ảnh QR
+pictures	Ảnh
+
+# ——— Settings ———
+your_identity	Danh tính của bạn
+identity_blurb	Mã QR và liên kết mời chứa khóa công khai danh tính của bạn — không phải địa chỉ IP. Sau khi ai đó thêm bạn, ứng dụng tìm bạn qua máy chủ điều phối, cùng mạng Wi‑Fi, hoặc khi bạn kết nối với họ.
+identity_detail	Không gian tên: {namespace}\nDanh tính (chia sẻ mục này):\n{key}
+display_name_title	Tên hiển thị trên lời mời
+display_name_help	Tên tùy chọn mà khách thấy khi quét mã QR của bạn. Được lưu trên thiết bị này.
+your_name_optional	Tên của bạn (tùy chọn)
+save_display_name	Lưu tên hiển thị
+backup_title	Sao lưu và khóa riêng tư
+nav_show_key	Hiện khóa riêng tư
+nav_export_backup	Xuất bản sao lưu
+nav_change_password	Đổi mật khẩu
+enable_biometric_unlock	Bật mở khóa sinh trắc học
+disable_biometric_unlock	Tắt mở khóa sinh trắc học
+secret_help	Cần mật khẩu ứng dụng để xem khóa bí mật. Hãy giữ bản sao lưu cùng mật khẩu.
+nav_language	Ngôn ngữ — ngôn ngữ hiển thị của ứng dụng
+nav_delivery	Kho chuyển tin
+nav_log	Nhật ký ứng dụng — chẩn đoán phiên làm việc
+nav_about	Trạng thái và Giới thiệu
+language_body	Chọn ngôn ngữ cho ứng dụng này. Tên ngôn ngữ gốc cần các phông chữ đi kèm.
+current_password	Mật khẩu hiện tại
+new_password	Mật khẩu mới
+confirm_new_password	Xác nhận mật khẩu mới
+paste_keystore_backup	Dán bản sao lưu JSON kho khóa
+public_key	Khóa công khai
+display_name	Tên hiển thị
+custom_status	Trạng thái tùy chỉnh
+status_available	Sẵn sàng
+status_busy	Bận
+status_away	Vắng mặt
+status_in_call	Đang trong cuộc gọi
+clear	Xóa
+biometric_unlock	Mở khóa sinh trắc học
+biometric_body	Nhập mật khẩu ứng dụng, rồi xác nhận bằng vân tay hoặc khuôn mặt. Mật khẩu của bạn được mã hóa trong Android Keystore; bạn vẫn có thể mở khóa bằng mật khẩu bất cứ lúc nào.
+enable	Bật
+loading_delivery_mailbox	Đang tải hộp thư chuyển tin…
+extending_ttl	Đang gia hạn TTL…
+changing_password	Đang đổi mật khẩu…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Tin nhắn mới
+notify_voice_message	Tin nhắn thoại
+notify_file	Tệp
+notify_open_app	Mở Ghal Bol
+notify_incoming_call	Cuộc gọi đến
+notify_calling	{name} đang gọi
+notify_calling_tap_desktop	{name} đang gọi — nhấn để trả lời trong Ghal Bol
+notify_unlock_to_receive	Nhập mật khẩu để nhận tin nhắn
+notify_boot_title	Ghal Bol đang tắt — bạn không thể nhận tin nhắn hoặc cuộc gọi
+notify_boot_body	Điện thoại đã khởi động lại nên Ghal Bol đã dừng. Nhấn vào đây để mở và mở khóa. Cho đến lúc đó, tin nhắn và cuộc gọi mới sẽ không đến được bạn.
+notify_update_title	Ghal Bol đã được cập nhật — hãy mở để tiếp tục nhận tin nhắn
+notify_update_body	Bản cập nhật đã đóng Ghal Bol. Nhấn vào đây để mở và mở khóa. Cho đến lúc đó, tin nhắn và cuộc gọi mới sẽ không đến được bạn.
+biometric_prompt_title	Mở khóa Ghal Bol
+biometric_prompt_subtitle	Xác nhận bằng sinh trắc học
+biometric_use_password	Dùng mật khẩu
+
+# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Không thể dùng camera.
+err_video	Không thể gửi hoặc hiển thị video.
+err_sound	Không thể ghi hoặc phát âm thanh.
+err_voice_note	Không thể ghi, gửi hoặc phát tin nhắn thoại.
+err_call	Cuộc gọi không thể kết nối hoặc tiếp tục.
+err_file	Không thể gửi, nhận hoặc lưu tệp.
+err_picture	Không thể đọc ảnh.
+err_invite	Không thể đọc lời mời này.
+err_identity	Không thể mở hoặc lưu danh tính của bạn.
+err_security	Kiểm tra bảo mật không thành công.
+err_network	Không thể kết nối tới mạng Ghal Bol.
+err_message	Không thể xử lý tin nhắn.
+err_storage	Không thể đọc hoặc ghi dữ liệu trên thiết bị này.
+err_other	Đã xảy ra lỗi.
+
+# ——— Messages: each text is the exact English the app or engine writes; {name} is a value ———
+msg_algorithm_line	Thuật toán: {name}
+msg_app_password_required	Cần có mật khẩu ứng dụng.
+msg_app_password_too_long	Mật khẩu ứng dụng quá dài.
+msg_app_namespace_required	Cần có không gian tên ứng dụng.
+msg_invalid_app_namespace	Không gian tên ứng dụng không hợp lệ.
+msg_too_many_unlock_attempts	Quá nhiều lần thử mở khóa. Vui lòng thử lại sau ít phút.
+msg_wrong_password	Sai mật khẩu, hoặc dữ liệu đã lưu bị hỏng.
+msg_biometric_not_available	Không có mở khóa sinh trắc học.
+msg_biometric_enabled	Đã bật mở khóa sinh trắc học. Bạn có thể mở khóa từ màn hình danh tính.
+msg_identity_deleted	Đã xóa danh tính khỏi thiết bị này
+msg_backup_imported	Đã nhập bản sao lưu
+msg_backup_saved_path	Đã lưu {path}. Hãy giữ tệp này và mật khẩu ứng dụng. Các bản sao lưu cũ vẫn dùng mật khẩu lúc chúng được xuất.
+msg_backup_saved_downloads	Đã lưu vào Tải xuống với tên ghalbol-keystore.json (cũng được giữ trong tệp của ứng dụng). Hãy giữ tệp này và mật khẩu ứng dụng. Các bản sao lưu cũ vẫn dùng mật khẩu lúc chúng được xuất.
+msg_backup_file_too_large	Tệp sao lưu lớn hơn {mb} MB
+msg_backup_paste_too_large	Nội dung sao lưu đã dán lớn hơn {mb} MB
+msg_paste_keystore_backup	Dán bản sao lưu JSON kho khóa.
+msg_not_a_backup_json	Nội dung này không giống bản sao lưu JSON kho khóa Ghal Bol.
+msg_not_a_backup_file	Tệp đó không phải bản sao lưu JSON kho khóa.
+msg_reveal_key_warning	Bất kỳ ai có khóa này và mật khẩu của bạn đều có thể điều khiển danh tính này.
+msg_password_changed	Đã đổi mật khẩu. Hãy xuất bản sao lưu mới. Các bản sao lưu cũ vẫn dùng mật khẩu cũ.
+msg_enter_current_and_new	Nhập mật khẩu hiện tại và mật khẩu mới.
+msg_passwords_do_not_match	Mật khẩu mới và mật khẩu xác nhận không khớp.
+msg_choose_different_password	Hãy chọn mật khẩu khác.
+msg_still_changing_password	Vẫn đang đổi mật khẩu…
+msg_unlock_to_send	Mở khóa để gửi tin nhắn.
+msg_unlock_app_to_send	Mở khóa ứng dụng để gửi tin nhắn.
+msg_select_chat_first	Hãy chọn một cuộc trò chuyện trước
+msg_message_too_long	Tin nhắn quá dài (tối đa {kb} KB).
+msg_could_not_load_chat	Không thể tải cuộc trò chuyện: {error}
+msg_network_error	Mạng: {error}
+msg_paste_invitation	Dán liên kết mời.
+msg_join_in_progress	Đang tham gia rồi.
+msg_could_not_start_join	Không thể bắt đầu tham gia.
+msg_joined	Đã tham gia {key}
+msg_contact_added	Đã thêm liên hệ
+msg_added	Đã thêm
+msg_removed	Đã xóa
+msg_renamed	Đã đổi tên
+msg_blocked	Đã chặn
+msg_unblocked	Đã bỏ chặn
+msg_open_chat_first	Hãy mở một cuộc trò chuyện trước, rồi đổi tên hoặc xóa liên hệ đó.
+msg_invitation_link_empty	Liên kết mời đang trống.
+msg_invitation_copied	Đã sao chép lời mời
+msg_invitation_copied_join	Đã sao chép lời mời. Hãy dán vào mục Tham gia trên thiết bị kia.
+msg_public_key_copied	Đã sao chép khóa công khai
+msg_point_camera	Hướng camera vào mã QR mời…
+msg_scan_stopped	Đã dừng quét
+msg_no_picture_chosen	Chưa chọn ảnh
+msg_no_picture_was_chosen	Chưa có ảnh nào được chọn.
+msg_no_file_chosen	Chưa có tệp nào được chọn.
+msg_no_qr_in_picture	Không có mã QR trong ảnh đó
+msg_qr_scan_not_available	Thiết bị này không hỗ trợ quét QR bằng camera
+msg_qr_picture_not_available	Thiết bị này không hỗ trợ đọc QR từ ảnh
+msg_picture_too_large	Ảnh quá lớn để quét.
+msg_picture_resolution_too_high	Độ phân giải ảnh quá cao để quét.
+msg_empty_picture	Ảnh trống.
+msg_file_path_not_allowed	Đường dẫn tệp đó không được phép.
+msg_chosen_file_too_large	Tệp đã chọn lớn hơn {mb} MB
+msg_file_queued	Tệp đang chờ gửi
+msg_downloading	Đang tải xuống
+msg_resent	Đã gửi lại
+msg_opened	Đã mở
+msg_playing	Đang phát
+msg_stopped	Đã dừng
+msg_saved_to	Đã lưu vào {path}
+msg_saved_to_downloads_as	Đã lưu vào Tải xuống với tên {name}
+msg_could_not_save_attachment	Không thể lưu tệp đính kèm: {error}
+msg_attachment_missing	Thiếu tệp đính kèm
+msg_attachment_too_large_to_save	Tệp đính kèm quá lớn để lưu
+msg_attachment_too_large	Tệp đính kèm quá lớn.
+msg_attachment_empty	Tệp đính kèm trống.
+msg_attachment_offer_expired	Tệp đính kèm không còn khả dụng (đã hết hạn).
+msg_attachment_offer_not_found	Không tìm thấy tệp đính kèm.
+msg_attachment_fetch_in_progress	Tệp đính kèm đang được tải.
+msg_file_not_on_device	Tệp đó chưa có trên thiết bị này.
+msg_no_failed_to_resend	Không có tin nhắn lỗi nào để gửi lại.
+msg_recording_too_short	Bản ghi quá ngắn
+msg_recording_discarded	Đã hủy bản ghi
+msg_recording_empty	Bản ghi trống.
+msg_voice_note_sent	Đã gửi tin nhắn thoại
+msg_microphone_on	Đã bật micrô
+msg_microphone_off	Đã tắt micrô
+msg_microphone_unavailable	Không dùng được micrô
+msg_no_microphone	Không tìm thấy micrô.
+msg_no_speaker	Không tìm thấy loa.
+msg_no_output_device	Không có thiết bị phát âm thanh mặc định.
+msg_no_camera	Không tìm thấy camera.
+msg_camera_still_stopping	Camera vẫn đang dừng — hãy thử lại
+msg_camera_flip_android_only	Chỉ có thể đổi camera trên Android trong cuộc gọi video
+msg_no_video_camera_to_flip	Không có camera video đang hoạt động để đổi
+msg_no_active_call	Không có cuộc gọi nào đang diễn ra
+msg_no_active_call_lower	Không có cuộc gọi nào đang diễn ra.
+msg_no_incoming_call	Không có cuộc gọi đến
+msg_no_call_to_accept	Không có cuộc gọi nào để nhận.
+msg_no_outgoing_call	Không có cuộc gọi đi nào.
+msg_call_already_active	Đã có cuộc gọi đang diễn ra với liên hệ này.
+msg_too_many_calls	Có quá nhiều cuộc gọi cùng lúc.
+msg_peer_busy	Người kia đang bận.
+msg_no_connect_session	Chưa kết nối được với người kia.
+msg_no_connect_session_wait	Chưa kết nối được với người kia — hãy chờ đến khi kết nối.
+msg_message_empty	Tin nhắn trống.
+msg_message_body_empty	Nội dung tin nhắn trống.
+msg_public_key_invalid	Khóa công khai không hợp lệ.
+msg_invalid_peer	Người nhận không hợp lệ.
+msg_invalid_recipient	Người nhận không hợp lệ.
+msg_peer_is_self	Bạn không thể dùng danh tính của chính mình làm liên hệ.
+msg_not_an_invite	Đây không phải lời mời kết nối Ghal Bol.
+msg_invite_too_long	Liên kết mời quá dài.
+msg_not_unlocked	Ứng dụng chưa được mở khóa.
+msg_identity_not_unlocked	Danh tính chưa được mở khóa.
+msg_delivery_stopped	Dịch vụ chuyển tin đã dừng.
+msg_p2p_not_running	Kết nối trực tiếp chưa chạy.
+msg_not_available	Không khả dụng.
+msg_status_cleared	Đã xóa trạng thái
+msg_status_saved	Đã lưu trạng thái: {status}
+msg_display_name_cleared	Đã xóa tên hiển thị
+msg_display_name_saved	Đã lưu tên hiển thị — lời mời mới sẽ có tên này
+msg_ttl_extended	Đã gia hạn TTL
+msg_no_log_lines	Chưa có dòng nhật ký nào.
+msg_delivery_mailbox	Hộp thư chuyển tin
+msg_delivery_connected	Đã kết nối: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Hạn mức: {used} / {total} ({percent}%)
+msg_delivery_stored	Tin nhắn đã lưu: {count}
+msg_alternate_path	Đang dùng đường thay thế để kết nối tới Ghal Bol.
+msg_no_network	Không có mạng — tin nhắn sẽ chờ cho đến khi thiết bị trực tuyến.
+msg_network_blocked_locally	Mạng này có vẻ bị chặn cục bộ (đăng nhập Wi‑Fi hoặc DNS). Tin nhắn sẽ chờ gửi.
+msg_hosts_blocked	Máy chủ Ghal Bol có vẻ bị chặn trên mạng này. Đang thử đường thay thế nếu có Tor.
+msg_delivery_offline	Chuyển tin đang ngoại tuyến — tin nhắn đang chờ; người kia sẽ nhận được khi hộp thư kết nối lại.
+msg_delivery_offline_error	Chuyển tin đang ngoại tuyến — tin nhắn đang chờ. {error}
+msg_queued_until_online	Chờ đến khi trực tuyến
+msg_banner_incoming	Cuộc gọi đến · {name}
+msg_banner_calling	Đang gọi {name}…
+msg_banner_connecting	Đang kết nối · {name}
+msg_banner_voice	Gọi thoại · {name} · Mã hóa đầu cuối
+msg_banner_video	Gọi video · {name} · Mã hóa đầu cuối
+msg_calling	Đang gọi…
+
+# ——— Chat lines the engine writes (previews, call history, availability) ———
+msg_preview_voice	Tin nhắn thoại {time}
+msg_preview_available	Sẵn sàng
+msg_preview_busy	Bận
+msg_preview_away	Vắng mặt
+msg_preview_in_call	Đang trong cuộc gọi
+msg_call_voice	Cuộc gọi thoại
+msg_call_video	Cuộc gọi video
+msg_call_missed_voice	Cuộc gọi thoại nhỡ
+msg_call_missed_video	Cuộc gọi video nhỡ
+msg_call_cancelled	{kind} · đã hủy
+msg_call_duration	{kind} · {time}

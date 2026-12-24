@@ -1,0 +1,385 @@
+# Slovenian — Slovenščina (sl). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Odkleni
+new_chat	Nov klepet
+my_invitation	Moje povabilo
+join	Pridruži se
+contacts	Stiki
+blocked_short	Blokirani
+delivery_short	Dostava
+app_log	Dnevnik
+private_key	Zasebni ključ
+backup_short	Kopija
+password_short	Geslo
+about_short	O aplikaciji
+language	Jezik
+lock	Zakleni
+log_out	Odjava
+older_messages	Starejša sporočila
+voice_call	Glasovni klic
+video_call	Video klic
+accept	Sprejmi
+mute	Utišaj
+end_call	Končaj klic
+block	Blokiraj
+voice_note	Glasovno sporočilo
+choose_file_short	Izberi datoteko
+send	Pošlji
+scan_qr	Skeniraj QR
+qr_picture	Slika QR kode
+chats	Klepeti
+invite	Povabi
+settings	Nastavitve
+
+# ——— Sheets ———
+remove	Odstrani
+share	Deli povabilo
+paste	Prilepi povezavo povabila
+paste_body	Prilepite povezavo ghalbol:// ali https://ghalbol.com/connect/.
+add	Dodaj stik z javnim ključem
+add_body	Gost shrani javni ključ gostitelja. Gostitelj vašega ključa ne potrebuje vnaprej.
+none	Še ni stikov
+blocked	Blokirani stiki
+blocked_empty	Ni blokiranih stikov. Spodaj prilepite javni ključ, da blokirate nekoga, ki je že na vašem seznamu.
+blocked_help	Spodaj prilepite javni ključ in tapnite Blokiraj / odblokiraj, da ga odblokirate.
+tap_to_resend	Tapnite za ponovno pošiljanje
+decline	Zavrni
+flip_camera	Obrni kamero
+camera_on	Kamera vklopljena
+camera_off	Kamera izklopljena
+delivery	Shramba za dostavo
+log	Dnevnik aplikacije
+key	Zasebni ključ
+key_body	Spodaj vnesite geslo aplikacije, nato prikažite ključ. To storite samo na zasebnem mestu.
+backup	Izvozi varnostno kopijo
+backup_body	Shrani šifrirano shrambo ključev. Za odklepanje v drugi napravi še vedno potrebujete geslo aplikacije.
+password	Spremeni geslo
+password_body	Vnesite trenutno geslo aplikacije, nato dvakrat novo geslo. Starejše varnostne kopije še vedno uporabljajo staro geslo, zato nato izvozite novo kopijo.
+about	O aplikaciji Ghal Bol
+about_body	Sporočilnik s šifriranjem od konca do konca. Vsaka naprava hrani svoj zapis pogovorov.
+no_status	Stanje ni nastavljeno
+save_backup	Shranite varnostno kopijo
+save_backup_body	Pred uporabo klepeta shranite šifrirano varnostno kopijo. Brez nje in gesla aplikacije te identitete ni mogoče obnoviti.
+back	Nazaj
+join_go	Pridruži se
+add_go	Dodaj stik
+add_short	Dodaj
+toggle	Blokiraj / odblokiraj
+refresh	Osveži
+show_key	Prikaži ključ
+save	Shrani kopijo
+change	Spremeni geslo
+save_status	Shrani stanje
+speaker	Zvočnik
+speaker_off	Zvočnik izklopljen
+must_save	Pred nadaljevanjem shranite varnostno kopijo.
+enter_password	Najprej vnesite geslo aplikacije za to kopijo.
+choose_file	Izberite datoteko varnostne kopije shrambe ključev.
+press_back_again_exit	Za izhod znova pritisnite Nazaj
+added	Stik dodan
+saved_prefix	Shranjeno
+
+# ——— Identity screen ———
+create_identity	Ustvari identiteto
+import_identity	Uvozi identiteto
+hint_unlock	Vnesite geslo, da odklenete to napravo.
+hint_unlock_long	Vnesite geslo, da odklenete to napravo. Geslo aplikacije šifrira vašo identiteto v tej napravi in se nikoli ne pošlje na strežnik.
+hint_create	Izberite geslo in algoritem. Geslo aplikacije šifrira vašo identiteto v tej napravi in se nikoli ne pošlje na strežnik.
+hint_import_key	Prilepite zasebni ključ in izberite njegov algoritem (secp256k1, ed25519 ali ecdsa-p256).
+import_existing_key	Uvozi obstoječi ključ
+create_new_identity	Ustvari novo identiteto
+password_hint	Geslo
+private_key_hex	Zasebni ključ (hex)
+show	Prikaži
+hide	Skrij
+unlock_with_biometrics	Odkleni z biometrijo
+delete_identity	Izbriši identiteto iz te naprave
+import_keystore_backup	Uvozi varnostno kopijo shrambe ključev
+import_backup_body	Prilepite celoten JSON shrambe ključev (datoteka, shranjena kot ghalbol-keystore.json). Uporabite isto geslo aplikacije, kot ga vnašate na zaslonu za odklepanje.
+import	Uvozi
+choose_keystore_backup	Izberite varnostno kopijo shrambe ključev
+still_unlocking	Še odklepam…
+unlocking	Odklepanje…
+waiting_for_biometrics	Čakanje na biometrijo…
+locked_hint	Vnesite geslo za prikaz klepetov. Omrežje ostane povezano.
+save_backup_first_body	Ta identiteta obstaja samo v tej napravi, dokler ne izvozite šifrirane varnostne kopije. Shranite jo, datoteko in geslo aplikacije pa hranite skupaj.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Iskanje stikov…
+no_chats_yet	Še ni klepetov
+no_chats_body	Skenirajte QR ali prilepite povabilo za začetek klepeta 1:1.
+no_matches	Ni zadetkov
+try_different_search	Poskusite z drugim iskalnim nizom.
+select_a_chat	Izberite klepet
+tap_to_open_chat	Tapnite za odprtje klepeta
+you_key	Vi  {key}
+you	Vi
+contact	Stik
+unknown	Neznano
+message	Sporočilo
+no_messages_yet	Še ni sporočil
+scan	Skeniraj
+trust_unknown_text	Te osebe še niste dodali.
+download	Prenesi
+open	Odpri
+save_short	Shrani
+file	Datoteka
+downloaded	Preneseno
+downloading	Prenašanje…
+tap_download	Tapnite Prenesi
+playing	Predvajanje
+voice_note_secs	Glasovno sporočilo  {secs} s
+voice_note_progress	Glasovno sporočilo  {elapsed} / {total}
+release_to_send	{time} · spustite za pošiljanje
+unmute	Vklopi zvok
+send_a_file	Pošlji datoteko
+joining	Pridruževanje…
+contacts_pane_body	Osebe, s katerimi klepetate. Dodajte jih z javnim ključem, preimenujte ali odstranite. Blokiranje velja samo v tej napravi.
+nav_contacts	Stiki — dodajanje, preimenovanje ali odstranjevanje z javnim ključem
+nav_blocked	Blokirani stiki — osebe, ki ste jih blokirali v tej napravi
+contacts_help_no_chat	Najprej odprite klepet, da preimenujete ali odstranite ta stik. V Prikazno ime vnesite novo ime in tapnite Shrani za preimenovanje; pustite ime prazno in tapnite Shrani za odstranitev.
+contacts_help_open_chat	Odprt klepet: {key}\nV Prikazno ime vnesite novo ime → Shrani za preimenovanje.\nIzbrišite ime in Shrani za odstranitev.
+
+# ——— Invite ———
+invite_pane_body	Delite svoje povabilo, da lahko gost shrani vaš javni ključ in vas pokliče. Njegovega ključa ne potrebujete vnaprej.
+show_qr_invitation	Prikaži QR povabilo
+copy_invitation_link	Kopiraj povezavo povabila
+copy_public_key	Kopiraj javni ključ
+join_someone	Pridruži se nekomu
+nav_paste_invite	Prilepi povezavo povabila ali ghalbol:// URI
+nav_scan_invite	Skeniraj QR povabila s kamero
+nav_qr_picture	Pridruži se s slike QR kode — PNG ali JPEG
+your_qr_invitation	Vaše QR povabilo
+invite_qr_body	QR vsebuje vaše povabilo https://ghalbol.com (javni ključ in prikazno ime). Druga oseba tapne Pridruži se in skenira to kodo ali prilepi povezavo.
+copy_link	Kopiraj povezavo
+invitation_link	Povezava povabila
+scan_body	Usmerite kamero v QR povabilo za Ghal Bol (https://ghalbol.com/connect/… ali ghalbol://). Predogled v živo je spodaj; skeniranje traja, dokler ni prebrano povabilo ali dokler ne greste Nazaj.
+scan_again	Skeniraj znova
+choose_qr_picture	Izberite sliko QR kode
+pictures	Slike
+
+# ——— Settings ———
+your_identity	Vaša identiteta
+identity_blurb	QR in povezave povabil vsebujejo javni ključ vaše identitete — ne naslovov IP. Ko vas nekdo doda, vas aplikacija najde prek koordinacije, istega omrežja Wi‑Fi ali ko se vi povežete z njim.
+identity_detail	Imenski prostor: {namespace}\nIdentiteta (delite to):\n{key}
+display_name_title	Prikazno ime v povabilih
+display_name_help	Neobvezno ime, ki ga gostje vidijo, ko skenirajo vašo QR kodo. Shrani se v tej napravi.
+your_name_optional	Vaše ime (neobvezno)
+save_display_name	Shrani prikazno ime
+backup_title	Varnostna kopija in zasebni ključ
+nav_show_key	Prikaži zasebni ključ
+nav_export_backup	Izvozi varnostno kopijo
+nav_change_password	Spremeni geslo
+enable_biometric_unlock	Vklopi biometrično odklepanje
+disable_biometric_unlock	Izklopi biometrično odklepanje
+secret_help	Za ogled skrivnosti je potrebno geslo aplikacije. Varnostne kopije hranite skupaj z geslom.
+nav_language	Jezik — jezik prikaza te aplikacije
+nav_delivery	Shramba za dostavo
+nav_log	Dnevnik aplikacije — diagnostika seje
+nav_about	Razpoložljivost in O aplikaciji
+language_body	Izberite jezik te aplikacije. Izvirna imena potrebujejo vgrajene pisave.
+current_password	Trenutno geslo
+new_password	Novo geslo
+confirm_new_password	Potrdite novo geslo
+paste_keystore_backup	Prilepite JSON varnostne kopije shrambe ključev
+public_key	Javni ključ
+display_name	Prikazno ime
+custom_status	Stanje po meri
+status_available	Na voljo
+status_busy	Zaseden
+status_away	Odsoten
+status_in_call	V klicu
+clear	Počisti
+biometric_unlock	Biometrično odklepanje
+biometric_body	Vnesite geslo aplikacije, nato potrdite s prstnim odtisom ali obrazom. Geslo ostane šifrirano v Android Keystore; z geslom lahko še vedno odklenete kadar koli.
+enable	Vklopi
+loading_delivery_mailbox	Nalaganje poštnega predala za dostavo…
+extending_ttl	Podaljševanje TTL…
+changing_password	Spreminjanje gesla…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Novo sporočilo
+notify_voice_message	Glasovno sporočilo
+notify_file	Datoteka
+notify_open_app	Odpri Ghal Bol
+notify_incoming_call	Dohodni klic
+notify_calling	{name} vas kliče
+notify_calling_tap_desktop	{name} vas kliče — tapnite za odgovor v aplikaciji Ghal Bol
+notify_unlock_to_receive	Vnesite geslo za prejemanje sporočil
+notify_boot_title	Ghal Bol ne teče — ne morete prejemati sporočil ali klicev
+notify_boot_body	Telefon se je znova zagnal, zato se je Ghal Bol ustavil. Tapnite tukaj, da ga odprete in odklenete. Dokler tega ne storite, vas nova sporočila in klici ne bodo dosegli.
+notify_update_title	Ghal Bol je posodobljen — odprite ga, da boste še naprej prejemali sporočila
+notify_update_body	Posodobitev je zaprla Ghal Bol. Tapnite tukaj, da ga odprete in odklenete. Dokler tega ne storite, vas nova sporočila in klici ne bodo dosegli.
+biometric_prompt_title	Odkleni Ghal Bol
+biometric_prompt_subtitle	Potrdite z biometrijo
+biometric_use_password	Uporabi geslo
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Kamere ni bilo mogoče uporabiti.
+err_video	Videa ni bilo mogoče poslati ali prikazati.
+err_sound	Zvoka ni bilo mogoče posneti ali predvajati.
+err_voice_note	Glasovnega sporočila ni bilo mogoče posneti, poslati ali predvajati.
+err_call	Klica ni bilo mogoče vzpostaviti ali nadaljevati.
+err_file	Datoteke ni bilo mogoče poslati, prejeti ali shraniti.
+err_picture	Slike ni bilo mogoče prebrati.
+err_invite	Tega povabila ni bilo mogoče prebrati.
+err_identity	Vaše identitete ni bilo mogoče odpreti ali shraniti.
+err_security	Varnostno preverjanje ni uspelo.
+err_network	Omrežja Ghal Bol ni mogoče doseči.
+err_message	Sporočila ni bilo mogoče obdelati.
+err_storage	Podatkov v tej napravi ni mogoče brati ali pisati.
+err_other	Prišlo je do napake.
+
+# ——— Messages ———
+msg_algorithm_line	Algoritem: {name}
+msg_app_password_required	Geslo aplikacije je obvezno.
+msg_app_password_too_long	Geslo aplikacije je predolgo.
+msg_app_namespace_required	Imenski prostor aplikacije je obvezen.
+msg_invalid_app_namespace	Imenski prostor aplikacije ni veljaven.
+msg_too_many_unlock_attempts	Preveč poskusov odklepanja. Poskusite znova čez nekaj trenutkov.
+msg_wrong_password	Napačno geslo ali pa so shranjeni podatki poškodovani.
+msg_biometric_not_available	Biometrično odklepanje ni na voljo.
+msg_biometric_enabled	Biometrično odklepanje je vklopljeno. Odklenete lahko z zaslona identitete.
+msg_identity_deleted	Identiteta je izbrisana iz te naprave
+msg_backup_imported	Varnostna kopija je uvožena
+msg_backup_saved_path	Shranjeno: {path}. Hranite to datoteko in geslo aplikacije. Starejše varnostne kopije še vedno uporabljajo geslo, s katerim so bile izvožene.
+msg_backup_saved_downloads	Shranjeno v Prenose kot ghalbol-keystore.json (kopija je tudi med datotekami aplikacije). Hranite to datoteko in geslo aplikacije. Starejše varnostne kopije še vedno uporabljajo geslo, s katerim so bile izvožene.
+msg_backup_file_too_large	Datoteka varnostne kopije je večja od {mb} MB
+msg_backup_paste_too_large	Prilepljena varnostna kopija je večja od {mb} MB
+msg_paste_keystore_backup	Prilepite JSON varnostne kopije shrambe ključev.
+msg_not_a_backup_json	To ni videti kot JSON varnostne kopije shrambe ključev za Ghal Bol.
+msg_not_a_backup_file	Ta datoteka ni JSON varnostne kopije shrambe ključev.
+msg_reveal_key_warning	Kdor ima ta ključ in vaše geslo, lahko upravlja to identiteto.
+msg_password_changed	Geslo je spremenjeno. Izvozite novo varnostno kopijo. Starejše kopije še vedno uporabljajo staro geslo.
+msg_enter_current_and_new	Vnesite trenutno in novo geslo.
+msg_passwords_do_not_match	Novo geslo in potrditev se ne ujemata.
+msg_choose_different_password	Izberite drugo geslo.
+msg_still_changing_password	Geslo se še spreminja…
+msg_unlock_to_send	Odklenite za pošiljanje sporočil.
+msg_unlock_app_to_send	Odklenite aplikacijo za pošiljanje sporočil.
+msg_select_chat_first	Najprej izberite klepet
+msg_message_too_long	Sporočilo je predolgo (največ {kb} KB).
+msg_could_not_load_chat	Klepeta ni bilo mogoče naložiti: {error}
+msg_network_error	Omrežje: {error}
+msg_paste_invitation	Prilepite povezavo povabila.
+msg_join_in_progress	Pridruževanje že poteka.
+msg_could_not_start_join	Pridruževanja ni bilo mogoče začeti.
+msg_joined	Pridruženo: {key}
+msg_contact_added	Stik dodan
+msg_added	Dodano
+msg_removed	Odstranjeno
+msg_renamed	Preimenovano
+msg_blocked	Blokirano
+msg_unblocked	Odblokirano
+msg_open_chat_first	Najprej odprite klepet, nato preimenujte ali odstranite ta stik.
+msg_invitation_link_empty	Povezava povabila je prazna.
+msg_invitation_copied	Povabilo kopirano
+msg_invitation_copied_join	Povabilo kopirano. Prilepite ga v drugi napravi pod Pridruži se.
+msg_public_key_copied	Javni ključ kopiran
+msg_point_camera	Usmerite kamero v QR povabilo…
+msg_scan_stopped	Skeniranje ustavljeno
+msg_no_picture_chosen	Ni izbrane slike
+msg_no_picture_was_chosen	Nobena slika ni bila izbrana.
+msg_no_file_chosen	Nobena datoteka ni bila izbrana.
+msg_no_qr_in_picture	Na tej sliki ni QR kode
+msg_qr_scan_not_available	Skeniranje QR kode s kamero v tej napravi ni na voljo
+msg_qr_picture_not_available	Branje QR kode s slike v tej napravi ni na voljo
+msg_picture_too_large	Slika je prevelika za skeniranje.
+msg_picture_resolution_too_high	Ločljivost slike je previsoka za skeniranje.
+msg_empty_picture	Slika je prazna.
+msg_file_path_not_allowed	Ta pot do datoteke ni dovoljena.
+msg_chosen_file_too_large	Izbrana datoteka je večja od {mb} MB
+msg_file_queued	Datoteka je v čakalni vrsti
+msg_downloading	Prenašanje
+msg_resent	Znova poslano
+msg_opened	Odprto
+msg_playing	Predvajanje
+msg_stopped	Ustavljeno
+msg_saved_to	Shranjeno v {path}
+msg_saved_to_downloads_as	Shranjeno v Prenose kot {name}
+msg_could_not_save_attachment	Priloge ni bilo mogoče shraniti: {error}
+msg_attachment_missing	Datoteka priloge manjka
+msg_attachment_too_large_to_save	Datoteka priloge je prevelika za shranjevanje
+msg_attachment_too_large	Datoteka priloge je prevelika.
+msg_attachment_empty	Priloga je prazna.
+msg_attachment_offer_expired	Ponudba priloge je potekla.
+msg_attachment_offer_not_found	Ponudbe priloge ni mogoče najti.
+msg_attachment_fetch_in_progress	Priloga se že prenaša.
+msg_file_not_on_device	Te datoteke še ni v tej napravi.
+msg_no_failed_to_resend	Ni neuspelega sporočila za ponovno pošiljanje.
+msg_recording_too_short	Posnetek je prekratek
+msg_recording_discarded	Posnetek je zavržen
+msg_recording_empty	Posnetek je prazen.
+msg_voice_note_sent	Glasovno sporočilo poslano
+msg_microphone_on	Mikrofon vklopljen
+msg_microphone_off	Mikrofon izklopljen
+msg_microphone_unavailable	Mikrofon ni na voljo
+msg_no_microphone	Mikrofona ni mogoče najti.
+msg_no_speaker	Zvočnika ni mogoče najti.
+msg_no_output_device	Ni privzete zvočne izhodne naprave.
+msg_no_camera	Kamere ni mogoče najti.
+msg_camera_still_stopping	Kamera se še ustavlja — poskusite znova
+msg_camera_flip_android_only	Obračanje kamere je na voljo samo v Androidu med video klicem
+msg_no_video_camera_to_flip	Ni aktivne kamere za obračanje
+msg_no_active_call	Ni aktivnega klica
+msg_no_active_call_lower	Ni aktivnega klica.
+msg_no_incoming_call	Ni dohodnega klica
+msg_no_call_to_accept	Ni klica za sprejem.
+msg_no_outgoing_call	Ni odhodnega klica.
+msg_call_already_active	S tem stikom že poteka klic.
+msg_too_many_calls	Preveč je aktivnih klicev.
+msg_peer_busy	Druga oseba je zasedena.
+msg_no_connect_session	Povezava z drugo osebo še ni vzpostavljena.
+msg_no_connect_session_wait	Povezava z drugo osebo še ni vzpostavljena — počakajte, da se povežeta.
+msg_message_empty	Sporočilo je prazno.
+msg_message_body_empty	Besedilo sporočila je prazno.
+msg_public_key_invalid	Javni ključ ni veljaven.
+msg_invalid_peer	Stik ni veljaven.
+msg_invalid_recipient	Prejemnik ni veljaven.
+msg_peer_is_self	Svoje identitete ne morete dodati kot stik.
+msg_not_an_invite	To ni povabilo za Ghal Bol.
+msg_invite_too_long	Povezava povabila je predolga.
+msg_not_unlocked	Aplikacija ni odklenjena.
+msg_identity_not_unlocked	Identiteta ni odklenjena.
+msg_delivery_stopped	Dostava je ustavljena.
+msg_p2p_not_running	Neposredna povezava ni zagnana.
+msg_not_available	Ni na voljo.
+msg_status_cleared	Stanje počiščeno
+msg_status_saved	Stanje shranjeno: {status}
+msg_display_name_cleared	Prikazno ime počiščeno
+msg_display_name_saved	Prikazno ime shranjeno — nova povabila ga vsebujejo
+msg_ttl_extended	TTL podaljšan
+msg_no_log_lines	Dnevnik je še prazen.
+msg_delivery_mailbox	Poštni predal za dostavo
+msg_delivery_connected	Povezano: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kvota: {used} / {total} ({percent} %)
+msg_delivery_stored	Shranjena sporočila: {count}
+msg_alternate_path	Uporablja se nadomestna pot do omrežja Ghal Bol.
+msg_no_network	Ni omrežja — sporočila ostanejo v čakalni vrsti, dokler naprava ni povezana.
+msg_network_blocked_locally	Videti je, da je to omrežje lokalno blokirano (prijava v Wi‑Fi ali DNS). Sporočila ostanejo v čakalni vrsti.
+msg_hosts_blocked	Videti je, da so strežniki Ghal Bol v tem omrežju blokirani. Če je Tor na voljo, se poskuša nadomestna pot.
+msg_delivery_offline	Dostava ni na voljo — sporočilo je v čakalni vrsti; druga oseba ga bo prejela, ko bo poštni predal dosegljiv.
+msg_delivery_offline_error	Dostava ni na voljo — sporočilo je v čakalni vrsti. {error}
+msg_queued_until_online	V čakalni vrsti do povezave
+msg_banner_incoming	Dohodni klic · {name}
+msg_banner_calling	Klicanje: {name}…
+msg_banner_connecting	Povezovanje · {name}
+msg_banner_voice	Glasovni klic · {name} · Šifrirano od konca do konca
+msg_banner_video	Video klic · {name} · Šifrirano od konca do konca
+msg_calling	Klicanje…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Glasovno sporočilo {time}
+msg_preview_available	Na voljo
+msg_preview_busy	Zaseden
+msg_preview_away	Odsoten
+msg_preview_in_call	V klicu
+msg_call_voice	Glasovni klic
+msg_call_video	Video klic
+msg_call_missed_voice	Zgrešen glasovni klic
+msg_call_missed_video	Zgrešen video klic
+msg_call_cancelled	{kind} · preklican
+msg_call_duration	{kind} · {time}

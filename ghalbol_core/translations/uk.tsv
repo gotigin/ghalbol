@@ -1,0 +1,365 @@
+# Ukrainian — Українська (uk). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Розблокувати
+new_chat	Новий чат
+my_invitation	Моє запрошення
+join	Приєднатися
+contacts	Контакти
+blocked_short	Заблоковані
+delivery_short	Доставка
+app_log	Журнал
+private_key	Закритий ключ
+backup_short	Резервна копія
+password_short	Пароль
+about_short	Про застосунок
+language	Мова
+lock	Заблокувати
+log_out	Вийти
+older_messages	Попередні повідомлення
+voice_call	Голосовий дзвінок
+video_call	Відеодзвінок
+accept	Прийняти
+mute	Вимк. мікрофон
+end_call	Завершити
+block	Заблокувати
+voice_note	Голосове повідомлення
+choose_file_short	Вибрати файл
+send	Надіслати
+scan_qr	Сканувати QR
+qr_picture	Зображення з QR
+chats	Чати
+invite	Запросити
+settings	Налаштування
+remove	Видалити
+share	Поділитися запрошенням
+paste	Вставити посилання-запрошення
+paste_body	Вставте посилання ghalbol:// або https://ghalbol.com/connect/.
+add	Додати контакт за відкритим ключем
+add_body	Гість зберігає відкритий ключ того, хто запрошує. Тому, хто запрошує, ваш ключ заздалегідь не потрібен.
+none	Контактів ще немає
+blocked	Заблоковані контакти
+blocked_empty	Заблокованих контактів немає. Вставте нижче відкритий ключ, щоб заблокувати людину з вашого списку.
+blocked_help	Вставте нижче відкритий ключ і натисніть «Блокування увімк./вимк.», щоб розблокувати.
+tap_to_resend	Натисніть, щоб надіслати знову
+decline	Відхилити
+flip_camera	Змінити камеру
+camera_on	Камера увімк.
+camera_off	Камера вимк.
+delivery	Сховище доставки
+log	Журнал застосунку
+key	Закритий ключ
+key_body	Введіть нижче пароль застосунку, потім покажіть ключ. Робіть це лише там, де вас ніхто не бачить.
+backup	Експорт резервної копії
+backup_body	Зберігає зашифроване сховище ключів. Щоб розблокувати його на іншому пристрої, однаково потрібен пароль застосунку.
+password	Зміна пароля
+password_body	Введіть поточний пароль застосунку, потім двічі новий. Старі резервні копії й далі відкриваються старим паролем, тож після зміни експортуйте нову копію.
+about	Про Ghal Bol
+about_body	Месенджер із наскрізним шифруванням. Кожен пристрій зберігає власну історію листування.
+no_status	Статус не задано
+save_backup	Збережіть резервну копію
+save_backup_body	Збережіть зашифровану резервну копію, перш ніж почати спілкування. Без неї та пароля застосунку цей профіль відновити неможливо.
+back	Назад
+join_go	Приєднатися
+add_go	Додати контакт
+add_short	Додати
+toggle	Блокування увімк./вимк.
+refresh	Оновити
+show_key	Показати ключ
+save	Зберегти копію
+change	Змінити пароль
+save_status	Зберегти статус
+speaker	Динамік
+speaker_off	Динамік вимк.
+must_save	Спершу збережіть резервну копію.
+enter_password	Спершу введіть пароль застосунку для цієї копії.
+choose_file	Виберіть файл резервної копії сховища ключів.
+press_back_again_exit	Натисніть «Назад» ще раз, щоб вийти
+added	Контакт додано
+saved_prefix	Збережено
+create_identity	Створити профіль
+import_identity	Імпортувати профіль
+hint_unlock	Введіть пароль, щоб розблокувати цей пристрій.
+hint_unlock_long	Введіть пароль, щоб розблокувати цей пристрій. Пароль застосунку шифрує ваш профіль на цьому пристрої й ніколи не надсилається на сервер.
+hint_create	Придумайте пароль і виберіть алгоритм. Пароль застосунку шифрує ваш профіль на цьому пристрої й ніколи не надсилається на сервер.
+hint_import_key	Вставте закритий ключ і виберіть його алгоритм (secp256k1, ed25519 або ecdsa-p256).
+import_existing_key	Імпортувати наявний ключ
+create_new_identity	Створити новий профіль
+password_hint	Пароль
+private_key_hex	Закритий ключ (шістнадцятковий)
+show	Показати
+hide	Сховати
+unlock_with_biometrics	Розблокувати за біометрією
+delete_identity	Видалити профіль із цього пристрою
+import_keystore_backup	Імпорт резервної копії ключів
+import_backup_body	Вставте весь JSON сховища ключів (файл, збережений як ghalbol-keystore.json). Використовуйте той самий пароль застосунку, що й на екрані розблокування.
+import	Імпортувати
+choose_keystore_backup	Виберіть резервну копію сховища ключів
+still_unlocking	Ще розблоковується…
+unlocking	Розблокування…
+waiting_for_biometrics	Очікування біометрії…
+locked_hint	Введіть пароль, щоб показати чати. Мережа залишається підключеною.
+save_backup_first_body	Цей профіль існує лише на цьому пристрої, доки ви не експортуєте зашифровану резервну копію. Збережіть її та зберігайте файл разом із паролем застосунку.
+search_contacts	Пошук контактів…
+no_chats_yet	Чатів ще немає
+no_chats_body	Відскануйте QR або вставте запрошення, щоб почати чат 1:1.
+no_matches	Нічого не знайдено
+try_different_search	Спробуйте інший запит.
+select_a_chat	Виберіть чат
+tap_to_open_chat	Натисніть, щоб відкрити чат
+you_key	Ви  {key}
+you	Ви
+contact	Контакт
+unknown	Невідомий
+message	Повідомлення
+no_messages_yet	Повідомлень ще немає
+scan	Сканувати
+trust_unknown_text	Ви ще не додали цю людину.
+download	Завантажити
+open	Відкрити
+save_short	Зберегти
+file	Файл
+downloaded	Завантажено
+downloading	Завантаження…
+tap_download	Натисніть «Завантажити»
+playing	Відтворення
+voice_note_secs	Голосове повідомлення  {secs} с
+voice_note_progress	Голосове повідомлення  {elapsed} / {total}
+release_to_send	{time} · відпустіть, щоб надіслати
+unmute	Увімк. мікрофон
+send_a_file	Надіслати файл
+joining	Приєднання…
+contacts_pane_body	Люди, з якими ви спілкуєтеся. Додавайте за відкритим ключем, перейменовуйте або видаляйте. Блокування діє лише на цьому пристрої.
+nav_contacts	Контакти — додати, перейменувати або видалити за відкритим ключем
+nav_blocked	Заблоковані контакти — люди, яких ви заблокували на цьому пристрої
+contacts_help_no_chat	Спершу відкрийте чат, щоб перейменувати або видалити цей контакт. Щоб перейменувати, введіть нове ім’я в полі «Відображуване ім’я» й натисніть «Зберегти»; щоб видалити, залиште ім’я порожнім і натисніть «Зберегти».
+contacts_help_open_chat	Відкрито чат: {key}\nВведіть нове ім’я в полі «Відображуване ім’я» → «Зберегти», щоб перейменувати.\nОчистьте ім’я й натисніть «Зберегти», щоб видалити.
+invite_pane_body	Поділіться запрошенням, щоб гість зберіг ваш відкритий ключ і зміг зателефонувати. Його ключ вам заздалегідь не потрібен.
+show_qr_invitation	Показати QR-запрошення
+copy_invitation_link	Копіювати посилання-запрошення
+copy_public_key	Копіювати відкритий ключ
+join_someone	Приєднатися до іншого
+nav_paste_invite	Вставити посилання-запрошення або адресу ghalbol://
+nav_scan_invite	Сканувати QR-запрошення камерою
+nav_qr_picture	Приєднатися за зображенням із QR — PNG або JPEG
+your_qr_invitation	Ваше QR-запрошення
+invite_qr_body	QR містить ваше запрошення https://ghalbol.com (відкритий ключ і відображуване ім’я). Інша людина натискає «Приєднатися» й сканує цей код або вставляє посилання.
+copy_link	Копіювати посилання
+invitation_link	Посилання-запрошення
+scan_body	Наведіть камеру на QR-запрошення Ghal Bol (https://ghalbol.com/connect/… або ghalbol://). Зображення з камери показано нижче; сканування триває, доки запрошення не буде зчитано або доки ви не натиснете «Назад».
+scan_again	Сканувати знову
+choose_qr_picture	Виберіть зображення з QR
+pictures	Зображення
+your_identity	Ваш профіль
+identity_blurb	QR і посилання-запрошення містять відкритий ключ вашого профілю, а не IP-адреси. Коли вас додадуть, застосунок знайде вас через сервер координації, спільну мережу Wi‑Fi або коли ви самі підключитеся до цієї людини.
+identity_detail	Простір імен: {namespace}\nПрофіль (цим можна ділитися):\n{key}
+display_name_title	Ім’я в запрошеннях
+display_name_help	Необов’язкове ім’я, яке гості побачать, відсканувавши ваш QR. Зберігається на цьому пристрої.
+your_name_optional	Ваше ім’я (необов’язково)
+save_display_name	Зберегти ім’я
+backup_title	Резервна копія та закритий ключ
+nav_show_key	Показати закритий ключ
+nav_export_backup	Експорт резервної копії
+nav_change_password	Змінити пароль
+enable_biometric_unlock	Увімкнути розблокування за біометрією
+disable_biometric_unlock	Вимкнути розблокування за біометрією
+secret_help	Щоб побачити секретний ключ, потрібен пароль застосунку. Зберігайте резервні копії разом із паролем.
+nav_language	Мова — мова інтерфейсу застосунку
+nav_delivery	Сховище доставки
+nav_log	Журнал застосунку — діагностика сеансу
+nav_about	Статус і про застосунок
+language_body	Виберіть мову застосунку. Для назв мов рідним письмом потрібні вбудовані шрифти.
+current_password	Поточний пароль
+new_password	Новий пароль
+confirm_new_password	Повторіть новий пароль
+paste_keystore_backup	Вставте резервну копію сховища ключів (JSON)
+public_key	Відкритий ключ
+display_name	Відображуване ім’я
+custom_status	Власний статус
+status_available	На зв’язку
+status_busy	Зайнятий
+status_away	Відійшов
+status_in_call	Розмовляє
+clear	Очистити
+biometric_unlock	Розблокування за біометрією
+biometric_body	Введіть пароль застосунку, потім підтвердьте відбитком пальця або обличчям. Пароль зберігається в зашифрованому вигляді в Android Keystore; розблокувати паролем можна будь-коли.
+enable	Увімкнути
+loading_delivery_mailbox	Завантаження поштової скриньки доставки…
+extending_ttl	Продовження TTL…
+changing_password	Зміна пароля…
+notify_new_message	Нове повідомлення
+notify_voice_message	Голосове повідомлення
+notify_file	Файл
+notify_open_app	Відкрити Ghal Bol
+notify_incoming_call	Вхідний дзвінок
+notify_calling	{name} телефонує
+notify_calling_tap_desktop	{name} телефонує — натисніть, щоб відповісти в Ghal Bol
+notify_unlock_to_receive	Введіть пароль, щоб отримувати повідомлення
+notify_boot_title	Ghal Bol вимкнено — повідомлення й дзвінки не надходять
+notify_boot_body	Телефон перезавантажився, тож Ghal Bol зупинився. Натисніть тут, щоб відкрити й розблокувати його. Доти нові повідомлення й дзвінки до вас не надійдуть.
+notify_update_title	Ghal Bol оновлено — відкрийте його, щоб отримувати повідомлення
+notify_update_body	Оновлення закрило Ghal Bol. Натисніть тут, щоб відкрити й розблокувати його. Доти нові повідомлення й дзвінки до вас не надійдуть.
+biometric_prompt_title	Розблокувати Ghal Bol
+biometric_prompt_subtitle	Підтвердьте біометрією
+biometric_use_password	Ввести пароль
+fmt_error_detail	{reason} ({detail})
+err_camera	Не вдалося скористатися камерою.
+err_video	Не вдалося надіслати або показати відео.
+err_sound	Не вдалося записати або відтворити звук.
+err_voice_note	Не вдалося записати, надіслати або відтворити голосове повідомлення.
+err_call	Не вдалося встановити або продовжити дзвінок.
+err_file	Не вдалося надіслати, отримати або зберегти файл.
+err_picture	Не вдалося прочитати зображення.
+err_invite	Не вдалося прочитати це запрошення.
+err_identity	Не вдалося відкрити або зберегти ваш профіль.
+err_security	Перевірку безпеки не пройдено.
+err_network	Не вдалося під’єднатися до мережі Ghal Bol.
+err_message	Не вдалося обробити повідомлення.
+err_storage	Не вдалося прочитати або записати дані на цьому пристрої.
+err_other	Щось пішло не так.
+msg_algorithm_line	Алгоритм: {name}
+msg_app_password_required	Потрібен пароль застосунку.
+msg_app_password_too_long	Пароль застосунку задовгий.
+msg_app_namespace_required	Потрібно вказати простір імен застосунку.
+msg_invalid_app_namespace	Недійсний простір імен застосунку.
+msg_too_many_unlock_attempts	Забагато спроб розблокування. Спробуйте трохи згодом.
+msg_wrong_password	Неправильний пароль, або збережені дані пошкоджено.
+msg_biometric_not_available	Розблокування за біометрією недоступне.
+msg_biometric_enabled	Розблокування за біометрією увімкнено. Розблокувати можна на екрані профілю.
+msg_identity_deleted	Профіль видалено з цього пристрою
+msg_backup_imported	Резервну копію імпортовано
+msg_backup_saved_path	Збережено: {path}. Зберігайте цей файл і пароль застосунку. Старі резервні копії відкриваються паролем, з яким їх було експортовано.
+msg_backup_saved_downloads	Збережено в «Завантаження» як ghalbol-keystore.json (копія є й у файлах застосунку). Зберігайте цей файл і пароль застосунку. Старі резервні копії відкриваються паролем, з яким їх було експортовано.
+msg_backup_file_too_large	Файл резервної копії більший за {mb} MB
+msg_backup_paste_too_large	Вставлена резервна копія більша за {mb} MB
+msg_paste_keystore_backup	Вставте резервну копію сховища ключів (JSON).
+msg_not_a_backup_json	Це не схоже на резервну копію сховища ключів Ghal Bol (JSON).
+msg_not_a_backup_file	Цей файл не є резервною копією сховища ключів (JSON).
+msg_reveal_key_warning	Будь-хто, хто має цей ключ і ваш пароль, може керувати цим профілем.
+msg_password_changed	Пароль змінено. Експортуйте нову резервну копію. Старі копії й далі відкриваються старим паролем.
+msg_enter_current_and_new	Введіть поточний і новий пароль.
+msg_passwords_do_not_match	Новий пароль і підтвердження не збігаються.
+msg_choose_different_password	Виберіть інший пароль.
+msg_still_changing_password	Пароль ще змінюється…
+msg_unlock_to_send	Розблокуйте, щоб надсилати повідомлення.
+msg_unlock_app_to_send	Розблокуйте застосунок, щоб надсилати повідомлення.
+msg_select_chat_first	Спершу виберіть чат
+msg_message_too_long	Повідомлення задовге (максимум {kb} KB).
+msg_could_not_load_chat	Не вдалося завантажити чат: {error}
+msg_network_error	Мережа: {error}
+msg_paste_invitation	Вставте посилання-запрошення.
+msg_join_in_progress	Приєднання вже триває.
+msg_could_not_start_join	Не вдалося почати приєднання.
+msg_joined	Ви приєдналися: {key}
+msg_contact_added	Контакт додано
+msg_added	Додано
+msg_removed	Видалено
+msg_renamed	Перейменовано
+msg_blocked	Заблоковано
+msg_unblocked	Розблоковано
+msg_open_chat_first	Спершу відкрийте чат, потім перейменуйте або видаліть цей контакт.
+msg_invitation_link_empty	Посилання-запрошення порожнє.
+msg_invitation_copied	Запрошення скопійовано
+msg_invitation_copied_join	Запрошення скопійовано. Вставте його на іншому пристрої в розділі «Приєднатися».
+msg_public_key_copied	Відкритий ключ скопійовано
+msg_point_camera	Наведіть камеру на QR-запрошення…
+msg_scan_stopped	Сканування зупинено
+msg_no_picture_chosen	Зображення не вибрано
+msg_no_picture_was_chosen	Зображення не було вибрано.
+msg_no_file_chosen	Файл не було вибрано.
+msg_no_qr_in_picture	На цьому зображенні немає QR-коду
+msg_qr_scan_not_available	Сканування QR камерою недоступне на цьому пристрої
+msg_qr_picture_not_available	Розпізнавання QR на зображеннях недоступне на цьому пристрої
+msg_picture_too_large	Зображення завелике для сканування.
+msg_picture_resolution_too_high	Роздільність зображення зависока для сканування.
+msg_empty_picture	Зображення порожнє.
+msg_file_path_not_allowed	Цей шлях до файлу заборонено.
+msg_chosen_file_too_large	Вибраний файл більший за {mb} MB
+msg_file_queued	Файл у черзі на надсилання
+msg_downloading	Завантаження
+msg_resent	Надіслано повторно
+msg_opened	Відкрито
+msg_playing	Відтворення
+msg_stopped	Зупинено
+msg_saved_to	Збережено в {path}
+msg_saved_to_downloads_as	Збережено в «Завантаження» як {name}
+msg_could_not_save_attachment	Не вдалося зберегти вкладення: {error}
+msg_attachment_missing	Файл вкладення відсутній
+msg_attachment_too_large_to_save	Файл вкладення завеликий для збереження
+msg_attachment_too_large	Файл вкладення завеликий.
+msg_attachment_empty	Вкладення порожнє.
+msg_attachment_offer_expired	Термін дії вкладення минув.
+msg_attachment_offer_not_found	Вкладення не знайдено.
+msg_attachment_fetch_in_progress	Вкладення вже завантажується.
+msg_file_not_on_device	Цього файлу ще немає на пристрої.
+msg_no_failed_to_resend	Немає ненадісланих повідомлень для повторного надсилання.
+msg_recording_too_short	Запис закороткий
+msg_recording_discarded	Запис видалено
+msg_recording_empty	Запис порожній.
+msg_voice_note_sent	Голосове повідомлення надіслано
+msg_microphone_on	Мікрофон увімкнено
+msg_microphone_off	Мікрофон вимкнено
+msg_microphone_unavailable	Мікрофон недоступний
+msg_no_microphone	Мікрофон не знайдено.
+msg_no_speaker	Динамік не знайдено.
+msg_no_output_device	Не знайдено пристрій виведення звуку.
+msg_no_camera	Камеру не знайдено.
+msg_camera_still_stopping	Камера ще вимикається — спробуйте знову
+msg_camera_flip_android_only	Перемикання камери доступне лише на Android під час відеодзвінка
+msg_no_video_camera_to_flip	Немає активної камери для перемикання
+msg_no_active_call	Немає активного дзвінка
+msg_no_active_call_lower	Немає активного дзвінка.
+msg_no_incoming_call	Немає вхідного дзвінка
+msg_no_call_to_accept	Немає дзвінка, який можна прийняти.
+msg_no_outgoing_call	Немає вихідного дзвінка.
+msg_call_already_active	З цим контактом уже триває дзвінок.
+msg_too_many_calls	Забагато одночасних дзвінків.
+msg_peer_busy	Співрозмовник зайнятий.
+msg_no_connect_session	З’єднання зі співрозмовником ще немає.
+msg_no_connect_session_wait	З’єднання зі співрозмовником ще немає — дочекайтеся підключення.
+msg_message_empty	Повідомлення порожнє.
+msg_message_body_empty	Текст повідомлення порожній.
+msg_public_key_invalid	Відкритий ключ недійсний.
+msg_invalid_peer	Недійсний співрозмовник.
+msg_invalid_recipient	Недійсний одержувач.
+msg_peer_is_self	Не можна використати власний профіль як співрозмовника.
+msg_not_an_invite	Це не запрошення Ghal Bol.
+msg_invite_too_long	Посилання-запрошення задовге.
+msg_not_unlocked	Застосунок не розблоковано.
+msg_identity_not_unlocked	Профіль не розблоковано.
+msg_delivery_stopped	Доставку зупинено.
+msg_p2p_not_running	Пряме з’єднання не запущено.
+msg_not_available	Недоступно.
+msg_status_cleared	Статус очищено
+msg_status_saved	Статус збережено: {status}
+msg_display_name_cleared	Відображуване ім’я очищено
+msg_display_name_saved	Ім’я збережено — воно буде в нових запрошеннях
+msg_ttl_extended	TTL продовжено
+msg_no_log_lines	У журналі ще немає записів.
+msg_delivery_mailbox	Поштова скринька доставки
+msg_delivery_connected	Підключено: {connected}
+msg_delivery_url	Адреса: {url}
+msg_delivery_quota	Квота: {used} / {total} ({percent}%)
+msg_delivery_stored	Збережених повідомлень: {count}
+msg_alternate_path	Використовується обхідний шлях до Ghal Bol.
+msg_no_network	Немає мережі — повідомлення чекають у черзі, доки пристрій не з’явиться в мережі.
+msg_network_blocked_locally	Схоже, цю мережу заблоковано локально (вхід у Wi‑Fi або DNS). Повідомлення чекають у черзі.
+msg_hosts_blocked	Схоже, сервери Ghal Bol заблоковано в цій мережі. Пробуємо обхідний шлях, якщо доступний Tor.
+msg_delivery_offline	Доставка недоступна — повідомлення в черзі; співрозмовник отримає його, коли поштова скринька стане доступною.
+msg_delivery_offline_error	Доставка недоступна — повідомлення в черзі. {error}
+msg_queued_until_online	У черзі до підключення до мережі
+msg_banner_incoming	Вхідний дзвінок · {name}
+msg_banner_calling	Виклик: {name}…
+msg_banner_connecting	З’єднання · {name}
+msg_banner_voice	Голосовий дзвінок · {name} · Наскрізне шифрування
+msg_banner_video	Відеодзвінок · {name} · Наскрізне шифрування
+msg_calling	Виклик…
+msg_preview_voice	Голосове повідомлення {time}
+msg_preview_available	На зв’язку
+msg_preview_busy	Зайнятий
+msg_preview_away	Відійшов
+msg_preview_in_call	Розмовляє
+msg_call_voice	Голосовий дзвінок
+msg_call_video	Відеодзвінок
+msg_call_missed_voice	Пропущений голосовий дзвінок
+msg_call_missed_video	Пропущений відеодзвінок
+msg_call_cancelled	{kind} · скасовано
+msg_call_duration	{kind} · {time}

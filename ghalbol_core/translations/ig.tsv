@@ -1,0 +1,385 @@
+# Igbo — Asụsụ Igbo (ig). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Kpọghee
+new_chat	Nkata ọhụrụ
+my_invitation	Ọkpụkpọ m
+join	Sonye
+contacts	Kọntaktị
+blocked_short	Egbochiri
+delivery_short	Nnyefe
+app_log	Ndekọ ngwa
+private_key	Igodo nzuzo
+backup_short	Ndabere
+password_short	Okwuntughe
+about_short	Maka
+language	Asụsụ
+lock	Kpọchie
+log_out	Pụọ
+older_messages	Ozi ochie
+voice_call	Oku olu
+video_call	Oku vidiyo
+accept	Nabata
+mute	Gbachie olu
+end_call	Kwụsị oku
+block	Gbochie
+voice_note	Ndekọ olu
+choose_file_short	Họrọ faịlụ
+send	Ziga
+scan_qr	Nyochaa QR
+qr_picture	Foto QR
+chats	Nkata
+invite	Kpọọ
+settings	Ntọala
+
+# ——— Sheets ———
+remove	Wepụ
+share	Kesaa ọkpụkpọ
+paste	Mado njikọ ọkpụkpọ
+paste_body	Mado njikọ ghalbol:// ma ọ bụ https://ghalbol.com/connect/.
+add	Tinye kọntaktị site na igodo ọha
+add_body	Ọbịa na-echekwa igodo ọha nke onye ọkpụkpọ. Onye ọkpụkpọ achọghị nke gị na mbụ.
+none	Enweghị kọntaktị ka ugbu a
+blocked	Kọntaktị egbochiri
+blocked_empty	Enweghị kọntaktị egbochiri. Mado igodo ọha n'okpuru ka ị gbochie onye nọbu na ndepụta gị.
+blocked_help	Mado igodo ọha n'okpuru wee pịa Gbochie/kwe ka ị kwụsị igbochi.
+tap_to_resend	Pịa ka i zigaghachi
+decline	Jụ
+flip_camera	Tụgharịa kamera
+camera_on	Kamera gbanyere
+camera_off	Kamera gbanyụrụ
+delivery	Nchekwa nnyefe
+log	Ndekọ ngwa
+key	Igodo nzuzo
+key_body	Tinye okwuntughe ngwa gị n'okpuru, wee gosi igodo. Mee nke a naanị n'ebe nzuzo.
+backup	Bupụ ndabere
+backup_body	Na-echekwa ebe nchekwa igodo ezoro ezo. Ị ka chọrọ okwuntughe ngwa gị iji kpọghee ya na ngwaọrụ ọzọ.
+password	Gbanwee okwuntughe
+password_body	Pịnye okwuntughe ngwa gị ugbu a, wee pịnye nke ọhụrụ ugboro abụọ. Ndabere ochie ka na-eji okwuntughe ochie, ya mere bupụ ndabere ọhụrụ mgbe nke a gasịrị.
+about	Maka Ghal Bol
+about_body	Ngwa ozi ezoro ezo site na njedebe ruo njedebe. Ngwaọrụ ọ bụla na-edebe akụkọ nkata nke ya.
+no_status	Ọ dịghị ọnọdụ etinyere
+save_backup	Chekwaa ndabere gị
+save_backup_body	Chekwaa ndabere ezoro ezo tupu i jiri nkata. Enweghị ike iweghachi njirimara a na-enweghị ya na okwuntughe ngwa gị.
+back	Azụ
+join_go	Sonye
+add_go	Tinye kọntaktị
+add_short	Tinye
+toggle	Gbochie/kwe
+refresh	Mee ọhụrụ
+show_key	Gosi igodo
+save	Chekwaa ndabere
+change	Gbanwee okwuntughe
+save_status	Chekwaa ọnọdụ
+speaker	Ụda ekwentị
+speaker_off	Ụda ekwentị gbanyụrụ
+must_save	Chekwaa ndabere tupu ị gaa n'ihu.
+enter_password	Buru ụzọ tinye okwuntughe ngwa maka ndabere a.
+choose_file	Họrọ faịlụ ndabere ebe nchekwa igodo.
+press_back_again_exit	Pịa Azụ ọzọ ka ị pụọ
+added	Etinyela kọntaktị
+saved_prefix	Echekwara
+
+# ——— Identity screen ———
+create_identity	Mepụta njirimara
+import_identity	Bubata njirimara
+hint_unlock	Tinye okwuntughe gị ka ị kpọghee ngwaọrụ a.
+hint_unlock_long	Tinye okwuntughe gị ka ị kpọghee ngwaọrụ a. Okwuntughe ngwa na-ezo njirimara gị na ngwaọrụ a, a naghịkwa eziga ya na sava.
+hint_create	Họrọ okwuntughe na algọridim. Okwuntughe ngwa na-ezo njirimara gị na ngwaọrụ a, a naghịkwa eziga ya na sava.
+hint_import_key	Mado igodo nzuzo wee họrọ algọridim ya (secp256k1, ed25519, ma ọ bụ ecdsa-p256).
+import_existing_key	Bubata igodo dị adị
+create_new_identity	Mepụta njirimara ọhụrụ
+password_hint	Okwuntughe
+private_key_hex	Igodo nzuzo (hex)
+show	Gosi
+hide	Zoo
+unlock_with_biometrics	Kpọghee site na biometrik
+delete_identity	Hichapụ njirimara na ngwaọrụ a
+import_keystore_backup	Bubata ndabere ebe nchekwa igodo
+import_backup_body	Mado JSON zuru oke nke ebe nchekwa igodo (faịlụ echekwara dịka ghalbol-keystore.json). Jiri otu okwuntughe ngwa ahụ ị na-etinye na ihuenyo mkpọghe.
+import	Bubata
+choose_keystore_backup	Họrọ ndabere ebe nchekwa igodo gị
+still_unlocking	Ọ ka na-akpọghe…
+unlocking	Na-akpọghe…
+waiting_for_biometrics	Na-eche biometrik…
+locked_hint	Tinye okwuntughe gị ka ị hụ nkata. Netwọk ka jikọrọ.
+save_backup_first_body	Njirimara a dị naanị na ngwaọrụ a ruo mgbe ị bupụrụ ndabere ezoro ezo. Chekwaa ya, wee debe faịlụ ahụ na okwuntughe ngwa gị ọnụ.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Chọọ kọntaktị…
+no_chats_yet	Enweghị nkata ka ugbu a
+no_chats_body	Nyochaa QR ma ọ bụ mado ọkpụkpọ ka ịmalite nkata 1:1.
+no_matches	Ọ dịghị ihe dabara
+try_different_search	Nwaa ọchụchọ ọzọ.
+select_a_chat	Họrọ nkata
+tap_to_open_chat	Pịa ka i mepee nkata
+you_key	Gị  {key}
+you	Gị
+contact	Kọntaktị
+unknown	Amaghị
+message	Ozi
+no_messages_yet	Enweghị ozi ka ugbu a
+scan	Nyochaa
+trust_unknown_text	Ị tinyebeghị onye a.
+download	Budata
+open	Mepee
+save_short	Chekwaa
+file	Faịlụ
+downloaded	Ebudatara
+downloading	Na-ebudata…
+tap_download	Pịa Budata
+playing	Na-akpọ
+voice_note_secs	Ndekọ olu  {secs}s
+voice_note_progress	Ndekọ olu  {elapsed} / {total}
+release_to_send	{time} · hapụ ka i ziga
+unmute	Meghee olu
+send_a_file	Ziga faịlụ
+joining	Na-esonye…
+contacts_pane_body	Ndị gị na ha na-akparịta ụka. Tinye site na igodo ọha, gbanwee aha, ma ọ bụ wepụ. Igbochi na-arụ ọrụ naanị na ngwaọrụ a.
+nav_contacts	Kọntaktị — tinye, gbanwee aha, ma ọ bụ wepụ site na igodo ọha
+nav_blocked	Kọntaktị egbochiri — ndị i gbochiri na ngwaọrụ a
+contacts_help_no_chat	Buru ụzọ mepee nkata ka ị gbanwee aha ma ọ bụ wepụ kọntaktị ahụ. Pịnye aha ọhụrụ na Aha ngosi, wee pịa Chekwaa ka ị gbanwee aha; hapụ aha ahụ efu wee pịa Chekwaa ka i wepụ.
+contacts_help_open_chat	Nkata mepere emepe: {key}\nPịnye aha ọhụrụ na Aha ngosi → Chekwaa ka ị gbanwee aha.\nHichapụ aha ahụ wee pịa Chekwaa ka i wepụ.
+
+# ——— Invite ———
+invite_pane_body	Kesaa ọkpụkpọ gị ka ọbịa nwee ike ichekwa igodo ọha gị wee kpọọ gị oku. Ị chọghị nke ha na mbụ.
+show_qr_invitation	Gosi ọkpụkpọ QR
+copy_invitation_link	Detuo njikọ ọkpụkpọ
+copy_public_key	Detuo igodo ọha
+join_someone	Sonyere mmadụ
+nav_paste_invite	Mado njikọ ọkpụkpọ ma ọ bụ URI ghalbol://
+nav_scan_invite	Nyochaa QR ọkpụkpọ site na kamera
+nav_qr_picture	Sonye site na foto QR — PNG ma ọ bụ JPEG
+your_qr_invitation	Ọkpụkpọ QR gị
+invite_qr_body	QR ahụ nwere ọkpụkpọ https://ghalbol.com gị (igodo ọha na aha ngosi). Onye nke ọzọ na-apị Sonye wee nyochaa koodu a, ma ọ bụ mado njikọ ahụ.
+copy_link	Detuo njikọ
+invitation_link	Njikọ ọkpụkpọ
+scan_body	Tụọ kamera na QR ọkpụkpọ Ghal Bol (https://ghalbol.com/connect/… ma ọ bụ ghalbol://). Nlele ndụ dị n'okpuru; nyocha na-aga n'ihu ruo mgbe a gụrụ ọkpụkpọ ma ọ bụ ị laghachi Azụ.
+scan_again	Nyochaa ọzọ
+choose_qr_picture	Họrọ foto QR
+pictures	Foto
+
+# ——— Settings ———
+your_identity	Njirimara gị
+identity_blurb	QR na njikọ ọkpụkpọ nwere igodo ọha nke njirimara gị — ọ bụghị adreesị IP. Mgbe mmadụ tinyere gị, ngwa ahụ na-achọta gị site na nhazi, otu Wi‑Fi ahụ, ma ọ bụ mgbe ị jikọrọ na ha.
+identity_detail	Oghere aha: {namespace}\nNjirimara (kesaa nke a):\n{key}
+display_name_title	Aha ngosi na ọkpụkpọ
+display_name_help	Aha nhọrọ ndị ọbịa na-ahụ mgbe ha nyochara QR gị. Echekwara ya na ngwaọrụ a.
+your_name_optional	Aha gị (nhọrọ)
+save_display_name	Chekwaa aha ngosi
+backup_title	Ndabere na igodo nzuzo
+nav_show_key	Gosi igodo nzuzo
+nav_export_backup	Bupụ ndabere
+nav_change_password	Gbanwee okwuntughe
+enable_biometric_unlock	Gbanye mkpọghe biometrik
+disable_biometric_unlock	Gbanyụọ mkpọghe biometrik
+secret_help	A chọrọ okwuntughe ngwa iji hụ ihe nzuzo ahụ. Debe ndabere na okwuntughe gị ọnụ.
+nav_language	Asụsụ — asụsụ ngosi maka ngwa a
+nav_delivery	Nchekwa nnyefe
+nav_log	Ndekọ ngwa — nchọpụta nsogbu nke oge a
+nav_about	Ọnọdụ na Maka
+language_body	Họrọ asụsụ maka ngwa a. Aha obodo chọrọ mkpụrụedemede ndị etinyere n'ime ngwa.
+current_password	Okwuntughe ugbu a
+new_password	Okwuntughe ọhụrụ
+confirm_new_password	Kwado okwuntughe ọhụrụ
+paste_keystore_backup	Mado ndabere JSON nke ebe nchekwa igodo
+public_key	Igodo ọha
+display_name	Aha ngosi
+custom_status	Ọnọdụ nke gị
+status_available	Ọ dị njikere
+status_busy	Ọ na-arụsi ọrụ
+status_away	Ọ nọghị
+status_in_call	Ọ nọ n'oku
+clear	Hichapụ
+biometric_unlock	Mkpọghe biometrik
+biometric_body	Tinye okwuntughe ngwa gị, wee kwado site na mkpịsị aka ma ọ bụ ihu. Okwuntughe gị na-anọgide na-ezoro ezo na Android Keystore; ị ka nwere ike iji okwuntughe gị kpọghee mgbe ọ bụla.
+enable	Gbanye
+loading_delivery_mailbox	Na-ebuli igbe ozi nnyefe…
+extending_ttl	Na-agbatị TTL…
+changing_password	Na-agbanwe okwuntughe…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Ozi ọhụrụ
+notify_voice_message	Ozi olu
+notify_file	Faịlụ
+notify_open_app	Mepee Ghal Bol
+notify_incoming_call	Oku na-abata
+notify_calling	{name} na-akpọ gị
+notify_calling_tap_desktop	{name} na-akpọ gị — pịa ka ị zaa na Ghal Bol
+notify_unlock_to_receive	Tinye okwuntughe gị ka ị nata ozi
+notify_boot_title	Ghal Bol anọghị — ị pụghị ịnata ozi ma ọ bụ oku
+notify_boot_body	Ekwentị gị malitere ọzọ, ya mere Ghal Bol kwụsịrị. Pịa ebe a ka i mepee ma kpọghee ya. Ruo mgbe ị mere nke ahụ, ozi na oku ọhụrụ agaghị eru gị aka.
+notify_update_title	Emelitere Ghal Bol — mepee ya ka ị nọgide na-anata ozi
+notify_update_body	Mmelite ahụ mechiri Ghal Bol. Pịa ebe a ka i mepee ma kpọghee ya. Ruo mgbe ị mere nke ahụ, ozi na oku ọhụrụ agaghị eru gị aka.
+biometric_prompt_title	Kpọghee Ghal Bol
+biometric_prompt_subtitle	Kwado site na biometrik
+biometric_use_password	Jiri okwuntughe
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Enweghị ike iji kamera ahụ.
+err_video	Enweghị ike iziga ma ọ bụ igosi vidiyo ahụ.
+err_sound	Enweghị ike idekọ ma ọ bụ ịkpọ ụda ahụ.
+err_voice_note	Enweghị ike idekọ, iziga ma ọ bụ ịkpọ ozi olu ahụ.
+err_call	Oku ahụ enweghị ike ijikọ ma ọ bụ ịga n'ihu.
+err_file	Enweghị ike iziga, ịnata ma ọ bụ ichekwa faịlụ ahụ.
+err_picture	Enweghị ike ịgụ foto ahụ.
+err_invite	Enweghị ike ịgụ ọkpụkpọ a.
+err_identity	Enweghị ike imepe ma ọ bụ ichekwa njirimara gị.
+err_security	Nlele nchekwa dara.
+err_network	Enweghị ike iru netwọk Ghal Bol.
+err_message	Enweghị ike ịhazi ozi ahụ.
+err_storage	Enweghị ike ịgụ ma ọ bụ ide data na ngwaọrụ a.
+err_other	Ihe adịghị mma mere.
+
+# ——— Messages ———
+msg_algorithm_line	Algọridim: {name}
+msg_app_password_required	A chọrọ okwuntughe ngwa.
+msg_app_password_too_long	Okwuntughe ngwa dị ogologo nke ukwuu.
+msg_app_namespace_required	A chọrọ oghere aha ngwa.
+msg_invalid_app_namespace	Oghere aha ngwa ezighị ezi.
+msg_too_many_unlock_attempts	Mgbalị mkpọghe adịla ọtụtụ. Nwaa ọzọ n'oge na-adịghị anya.
+msg_wrong_password	Okwuntughe ezighị ezi, ma ọ bụ data echekwara emebiela.
+msg_biometric_not_available	Mkpọghe biometrik adịghị.
+msg_biometric_enabled	Agbanyela mkpọghe biometrik. Ị nwere ike ịkpọghe site na ihuenyo njirimara.
+msg_identity_deleted	Ehichapụla njirimara na ngwaọrụ a
+msg_backup_imported	Ebubatala ndabere
+msg_backup_saved_path	Echekwara {path}. Debe faịlụ a na okwuntughe ngwa gị. Ndabere ochie ka na-eji okwuntughe e ji bupụ ha.
+msg_backup_saved_downloads	Echekwara na Nbudata dịka ghalbol-keystore.json (edebekwara ya na faịlụ ngwa). Debe faịlụ a na okwuntughe ngwa gị. Ndabere ochie ka na-eji okwuntughe e ji bupụ ha.
+msg_backup_file_too_large	Faịlụ ndabere karịrị {mb} MB
+msg_backup_paste_too_large	Ndabere a madoro karịrị {mb} MB
+msg_paste_keystore_backup	Mado ndabere JSON nke ebe nchekwa igodo.
+msg_not_a_backup_json	Nke ahụ adịghị ka ndabere JSON nke ebe nchekwa igodo Ghal Bol.
+msg_not_a_backup_file	Faịlụ ahụ abụghị ndabere JSON nke ebe nchekwa igodo.
+msg_reveal_key_warning	Onye ọ bụla nwere igodo a na okwuntughe gị nwere ike ịchịkwa njirimara a.
+msg_password_changed	Agbanweela okwuntughe. Bupụ ndabere ọhụrụ. Ndabere ochie ka na-eji okwuntughe ochie.
+msg_enter_current_and_new	Tinye okwuntughe ugbu a na okwuntughe ọhụrụ.
+msg_passwords_do_not_match	Okwuntughe ọhụrụ na nkwado ya adabaghị.
+msg_choose_different_password	Họrọ okwuntughe ọzọ.
+msg_still_changing_password	Ọ ka na-agbanwe okwuntughe…
+msg_unlock_to_send	Kpọghee ka i ziga ozi.
+msg_unlock_app_to_send	Kpọghee ngwa ahụ ka i ziga ozi.
+msg_select_chat_first	Buru ụzọ họrọ nkata
+msg_message_too_long	Ozi ahụ dị ogologo nke ukwuu (kacha {kb} KB).
+msg_could_not_load_chat	Enweghị ike ibuli nkata: {error}
+msg_network_error	Netwọk: {error}
+msg_paste_invitation	Mado njikọ ọkpụkpọ.
+msg_join_in_progress	Isonye na-aga n'ihu.
+msg_could_not_start_join	Enweghị ike ịmalite isonye.
+msg_joined	Esonyela {key}
+msg_contact_added	Etinyela kọntaktị
+msg_added	Etinyela
+msg_removed	Ewepụla
+msg_renamed	Agbanweela aha
+msg_blocked	Egbochiela
+msg_unblocked	Akwụsịla igbochi
+msg_open_chat_first	Buru ụzọ mepee nkata, wee gbanwee aha ma ọ bụ wepụ kọntaktị ahụ.
+msg_invitation_link_empty	Njikọ ọkpụkpọ ahụ tọgbọ chakoo.
+msg_invitation_copied	Edetuola ọkpụkpọ
+msg_invitation_copied_join	Edetuola ọkpụkpọ. Mado ya na ngwaọrụ nke ọzọ n'okpuru Sonye.
+msg_public_key_copied	Edetuola igodo ọha
+msg_point_camera	Tụọ kamera na QR ọkpụkpọ…
+msg_scan_stopped	Nyocha kwụsịrị
+msg_no_picture_chosen	Ahọrọghị foto ọ bụla
+msg_no_picture_was_chosen	Ahọrọghị foto ọ bụla.
+msg_no_file_chosen	Ahọrọghị faịlụ ọ bụla.
+msg_no_qr_in_picture	Enweghị koodu QR na foto ahụ
+msg_qr_scan_not_available	Nyocha QR site na kamera adịghị na ngwaọrụ a
+msg_qr_picture_not_available	Ịgụ QR site na foto adịghị na ngwaọrụ a
+msg_picture_too_large	Foto ahụ buru oke ibu inyocha.
+msg_picture_resolution_too_high	Nkọwa foto ahụ dị elu nke ukwuu inyocha.
+msg_empty_picture	Foto ahụ tọgbọ chakoo.
+msg_file_path_not_allowed	Anabataghị ụzọ faịlụ ahụ.
+msg_chosen_file_too_large	Faịlụ a họọrọ karịrị {mb} MB
+msg_file_queued	Faịlụ nọ n'ahịrị
+msg_downloading	Na-ebudata
+msg_resent	Ezigaghachiri
+msg_opened	Emepere
+msg_playing	Na-akpọ
+msg_stopped	Kwụsịrị
+msg_saved_to	Echekwara na {path}
+msg_saved_to_downloads_as	Echekwara na Nbudata dịka {name}
+msg_could_not_save_attachment	Enweghị ike ichekwa ihe nnyonye: {error}
+msg_attachment_missing	Faịlụ nnyonye adịghị
+msg_attachment_too_large_to_save	Faịlụ nnyonye buru oke ibu ichekwa
+msg_attachment_too_large	Faịlụ nnyonye buru oke ibu.
+msg_attachment_empty	Ihe nnyonye ahụ tọgbọ chakoo.
+msg_attachment_offer_expired	Ihe nnyonye ahụ adịkwaghị.
+msg_attachment_offer_not_found	Ahụghị ihe nnyonye ahụ.
+msg_attachment_fetch_in_progress	A na-ebudata ihe nnyonye ahụ ugbu a.
+msg_file_not_on_device	Faịlụ ahụ adịbeghị na ngwaọrụ a.
+msg_no_failed_to_resend	Enweghị ozi dara ada a ga-ezigaghachi.
+msg_recording_too_short	Ndekọ dị mkpụmkpụ nke ukwuu
+msg_recording_discarded	Atụfuola ndekọ
+msg_recording_empty	Ndekọ ahụ tọgbọ chakoo.
+msg_voice_note_sent	Ezigala ndekọ olu
+msg_microphone_on	Maikrofon gbanyere
+msg_microphone_off	Maikrofon gbanyụrụ
+msg_microphone_unavailable	Maikrofon adịghị
+msg_no_microphone	Ahụghị maikrofon ọ bụla.
+msg_no_speaker	Ahụghị ụda ekwentị ọ bụla.
+msg_no_output_device	Ahụghị ngwaọrụ ụda ọ bụla.
+msg_no_camera	Ahụghị kamera ọ bụla.
+msg_camera_still_stopping	Kamera ka na-akwụsị — nwaa ọzọ
+msg_camera_flip_android_only	Ịtụgharị kamera dị naanị na Android n'oge oku vidiyo
+msg_no_video_camera_to_flip	Enweghị kamera vidiyo na-arụ ọrụ a ga-atụgharị
+msg_no_active_call	Enweghị oku na-aga
+msg_no_active_call_lower	Enweghị oku na-aga.
+msg_no_incoming_call	Enweghị oku na-abata
+msg_no_call_to_accept	Enweghị oku a ga-anabata.
+msg_no_outgoing_call	Enweghị oku na-apụ apụ.
+msg_call_already_active	Oku na kọntaktị a na-aga ugbu a.
+msg_too_many_calls	Oku na-aga dị ọtụtụ nke ukwuu.
+msg_peer_busy	Onye nke ọzọ na-arụsi ọrụ.
+msg_no_connect_session	Ejikọbeghị gị na onye nke ọzọ.
+msg_no_connect_session_wait	Ejikọbeghị gị na onye nke ọzọ — chere ruo mgbe unu jikọrọ.
+msg_message_empty	Ozi ahụ tọgbọ chakoo.
+msg_message_body_empty	Ozi ahụ enweghị ederede.
+msg_public_key_invalid	Igodo ọha ahụ ezighị ezi.
+msg_invalid_peer	Kọntaktị ezighị ezi.
+msg_invalid_recipient	Onye nnata ezighị ezi.
+msg_peer_is_self	Ị pụghị iji onwe gị dịka kọntaktị.
+msg_not_an_invite	Nke a abụghị ọkpụkpọ Ghal Bol.
+msg_invite_too_long	Njikọ ọkpụkpọ ahụ dị ogologo nke ukwuu.
+msg_not_unlocked	Akpọgheghị ngwa ahụ.
+msg_identity_not_unlocked	Akpọgheghị njirimara gị.
+msg_delivery_stopped	Nnyefe kwụsịrị.
+msg_p2p_not_running	Njikọ na ngwaọrụ ndị ọzọ anaghị arụ ọrụ.
+msg_not_available	Adịghị.
+msg_status_cleared	Ehichapụla ọnọdụ
+msg_status_saved	Echekwara ọnọdụ: {status}
+msg_display_name_cleared	Ehichapụla aha ngosi
+msg_display_name_saved	Echekwara aha ngosi — ọkpụkpọ ọhụrụ ga-etinye ya
+msg_ttl_extended	Agbatịla TTL
+msg_no_log_lines	Enweghị ahịrị ndekọ ka ugbu a.
+msg_delivery_mailbox	Igbe ozi nnyefe
+msg_delivery_connected	Ejikọrọ: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Oke: {used} / {total} ({percent}%)
+msg_delivery_stored	Ozi echekwara: {count}
+msg_alternate_path	Na-eji ụzọ ọzọ iru Ghal Bol.
+msg_no_network	Enweghị netwọk — ozi ga-anọ n'ahịrị ruo mgbe ngwaọrụ jikọrọ na ịntanetị.
+msg_network_blocked_locally	Netwọk a yiri ka egbochiri ya ebe a (nbanye Wi‑Fi ma ọ bụ DNS). Ozi ga-anọ n'ahịrị.
+msg_hosts_blocked	Sava Ghal Bol yiri ka egbochiri ha na netwọk a. Na-anwa ụzọ ọzọ ma ọ bụrụ na Tor dị.
+msg_delivery_offline	Nnyefe anọghị n'ịntanetị — ozi nọ n'ahịrị; onye nke ọzọ ga-enweta ya mgbe igbe ozi ruru.
+msg_delivery_offline_error	Nnyefe anọghị n'ịntanetị — ozi nọ n'ahịrị. {error}
+msg_queued_until_online	Nọ n'ahịrị ruo mgbe ị jikọrọ
+msg_banner_incoming	Oku na-abata · {name}
+msg_banner_calling	Na-akpọ {name}…
+msg_banner_connecting	Na-ejikọ · {name}
+msg_banner_voice	Oku olu · {name} · Ezoro ezo site na njedebe ruo njedebe
+msg_banner_video	Oku vidiyo · {name} · Ezoro ezo site na njedebe ruo njedebe
+msg_calling	Na-akpọ…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Ozi olu {time}
+msg_preview_available	Ọ dị njikere
+msg_preview_busy	Ọ na-arụsi ọrụ
+msg_preview_away	Ọ nọghị
+msg_preview_in_call	Ọ nọ n'oku
+msg_call_voice	Oku olu
+msg_call_video	Oku vidiyo
+msg_call_missed_voice	Oku olu a zaghị
+msg_call_missed_video	Oku vidiyo a zaghị
+msg_call_cancelled	{kind} · a kagburu
+msg_call_duration	{kind} · {time}

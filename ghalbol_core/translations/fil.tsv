@@ -1,0 +1,365 @@
+# Filipino — Filipino (fil). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	I-unlock
+new_chat	Bagong chat
+my_invitation	Aking imbitasyon
+join	Sumali
+contacts	Mga contact
+blocked_short	Naka-block
+delivery_short	Paghahatid
+app_log	Log ng app
+private_key	Pribadong key
+backup_short	Backup
+password_short	Password
+about_short	Tungkol
+language	Wika
+lock	I-lock
+log_out	Mag-log out
+older_messages	Mas lumang mensahe
+voice_call	Tawag
+video_call	Video call
+accept	Tanggapin
+mute	I-mute
+end_call	Tapusin
+block	I-block
+voice_note	Mensaheng boses
+choose_file_short	Pumili ng file
+send	Ipadala
+scan_qr	I-scan ang QR
+qr_picture	Larawan ng QR
+chats	Mga chat
+invite	Mag-imbita
+settings	Mga setting
+remove	Alisin
+share	Ibahagi ang imbitasyon
+paste	I-paste ang link ng imbitasyon
+paste_body	Mag-paste ng link na ghalbol:// o https://ghalbol.com/connect/.
+add	Magdagdag ng contact gamit ang pampublikong key
+add_body	Itinatago ng bisita ang pampublikong key ng host. Hindi kailangan ng host ang sa iyo muna.
+none	Wala pang contact
+blocked	Mga naka-block na contact
+blocked_empty	Walang naka-block na contact. Mag-paste ng pampublikong key sa ibaba para i-block ang taong nasa listahan mo na.
+blocked_help	Mag-paste ng pampublikong key sa ibaba at i-tap ang I-block/I-unblock para i-unblock.
+tap_to_resend	I-tap para ipadala muli
+decline	Tanggihan
+flip_camera	Ibaligtad ang camera
+camera_on	Bukas ang camera
+camera_off	Sarado ang camera
+delivery	Storage ng delivery
+log	Log ng app
+key	Pribadong key
+key_body	Ilagay ang password ng app sa ibaba, saka ipakita ang key. Gawin lang ito sa pribadong lugar.
+backup	I-export ang backup
+backup_body	Sine-save ang naka-encrypt na keystore. Kailangan mo pa rin ang password ng app para i-unlock ito sa ibang device.
+password	Palitan ang password
+password_body	I-type ang kasalukuyang password ng app, saka ang bagong password nang dalawang beses. Ginagamit pa rin ng mga lumang backup ang lumang password, kaya mag-export ng bagong backup pagkatapos nito.
+about	Tungkol sa Ghal Bol
+about_body	Messenger na naka-encrypt mula dulo hanggang dulo. Bawat device ay may sariling kopya ng usapan.
+no_status	Walang nakatakdang status
+save_backup	I-save ang iyong backup
+save_backup_body	I-save ang naka-encrypt na backup bago gumamit ng chat. Hindi na mababawi ang identity na ito kung wala ito at ang password ng app mo.
+back	Bumalik
+join_go	Sumali
+add_go	Idagdag ang contact
+add_short	Idagdag
+toggle	I-block/I-unblock
+refresh	I-refresh
+show_key	Ipakita ang key
+save	I-save ang backup
+change	Palitan ang password
+save_status	I-save ang status
+speaker	Speaker
+speaker_off	Patay ang speaker
+must_save	I-save muna ang backup bago magpatuloy.
+enter_password	Ilagay muna ang password ng app para sa backup na ito.
+choose_file	Pumili ng backup file ng keystore.
+press_back_again_exit	Pindutin ulit ang Bumalik para lumabas
+added	Naidagdag ang contact
+saved_prefix	Na-save
+create_identity	Gumawa ng identity
+import_identity	Mag-import ng identity
+hint_unlock	Ilagay ang password mo para i-unlock ang device na ito.
+hint_unlock_long	Ilagay ang password mo para i-unlock ang device na ito. Ini-encrypt ng password ng app ang iyong identity sa device na ito at hindi ito kailanman ipinapadala sa server.
+hint_create	Pumili ng password at algorithm. Ini-encrypt ng password ng app ang iyong identity sa device na ito at hindi ito kailanman ipinapadala sa server.
+hint_import_key	Mag-paste ng pribadong key at piliin ang algorithm nito (secp256k1, ed25519, o ecdsa-p256).
+import_existing_key	Mag-import ng dati nang key
+create_new_identity	Gumawa ng bagong identity
+password_hint	Password
+private_key_hex	Pribadong key (hex)
+show	Ipakita
+hide	Itago
+unlock_with_biometrics	I-unlock gamit ang biometrics
+delete_identity	Burahin ang identity sa device na ito
+import_keystore_backup	Mag-import ng backup ng keystore
+import_backup_body	I-paste ang buong JSON ng keystore (ang file na na-save bilang ghalbol-keystore.json). Gamitin ang parehong password ng app na inilalagay mo sa screen ng pag-unlock.
+import	I-import
+choose_keystore_backup	Piliin ang backup ng iyong keystore
+still_unlocking	Nag-a-unlock pa…
+unlocking	Nag-a-unlock…
+waiting_for_biometrics	Hinihintay ang biometrics…
+locked_hint	Ilagay ang password mo para ipakita ang mga chat. Nananatiling nakakonekta ang network.
+save_backup_first_body	Nasa device lang na ito ang identity na ito hangga't hindi ka nag-e-export ng naka-encrypt na backup. I-save ito, saka itabi nang magkasama ang file at ang password ng app mo.
+search_contacts	Maghanap ng contact…
+no_chats_yet	Wala pang chat
+no_chats_body	Mag-scan ng QR o mag-paste ng imbitasyon para magsimula ng 1:1 na chat.
+no_matches	Walang tugma
+try_different_search	Subukan ang ibang paghahanap.
+select_a_chat	Pumili ng chat
+tap_to_open_chat	I-tap para buksan ang chat
+you_key	Ikaw  {key}
+you	Ikaw
+contact	Contact
+unknown	Hindi kilala
+message	Mensahe
+no_messages_yet	Wala pang mensahe
+scan	I-scan
+trust_unknown_text	Hindi mo pa naidadagdag ang taong ito.
+download	I-download
+open	Buksan
+save_short	I-save
+file	File
+downloaded	Na-download
+downloading	Dina-download…
+tap_download	I-tap ang I-download
+playing	Nagpe-play
+voice_note_secs	Mensaheng boses  {secs} seg
+voice_note_progress	Mensaheng boses  {elapsed} / {total}
+release_to_send	{time} · bitawan para ipadala
+unmute	I-unmute
+send_a_file	Magpadala ng file
+joining	Sumasali…
+contacts_pane_body	Mga taong kausap mo. Magdagdag gamit ang pampublikong key, palitan ang pangalan, o alisin. Sa device na ito lang ang pag-block.
+nav_contacts	Mga contact — magdagdag, palitan ang pangalan, o alisin gamit ang pampublikong key
+nav_blocked	Mga naka-block na contact — mga taong na-block mo sa device na ito
+contacts_help_no_chat	Magbukas muna ng chat para palitan ang pangalan o alisin ang contact na iyon. Mag-type ng bagong pangalan sa Pangalang ipinapakita, saka I-save para palitan; burahin ang pangalan at I-save para alisin.
+contacts_help_open_chat	Bukas na chat: {key}\nMag-type ng bagong pangalan sa Pangalang ipinapakita → I-save para palitan.\nBurahin ang pangalan at I-save para alisin.
+invite_pane_body	Ibahagi ang imbitasyon mo para maitabi ng bisita ang iyong pampublikong key at makatawag. Hindi mo kailangan ang sa kanila muna.
+show_qr_invitation	Ipakita ang QR na imbitasyon
+copy_invitation_link	Kopyahin ang link ng imbitasyon
+copy_public_key	Kopyahin ang pampublikong key
+join_someone	Sumali sa iba
+nav_paste_invite	I-paste ang link ng imbitasyon o ghalbol:// URI
+nav_scan_invite	I-scan ang QR ng imbitasyon gamit ang camera
+nav_qr_picture	Sumali mula sa larawan ng QR — PNG o JPEG
+your_qr_invitation	Ang iyong QR na imbitasyon
+invite_qr_body	Nasa QR ang iyong imbitasyong https://ghalbol.com (pampublikong key at pangalang ipinapakita). I-ta-tap ng kausap mo ang Sumali at isa-scan ang code na ito, o ipe-paste ang link.
+copy_link	Kopyahin ang link
+invitation_link	Link ng imbitasyon
+scan_body	Itutok ang camera sa QR ng imbitasyon ng Ghal Bol (https://ghalbol.com/connect/… o ghalbol://). Live na preview sa ibaba; tuloy ang pag-scan hanggang mabasa ang imbitasyon o pumindot ka ng Bumalik.
+scan_again	I-scan ulit
+choose_qr_picture	Pumili ng larawan ng QR
+pictures	Mga larawan
+your_identity	Ang iyong identity
+identity_blurb	Nasa QR at mga link ng imbitasyon ang pampublikong key ng iyong identity — hindi IP address. Pagkatapos kang idagdag ng isang tao, hahanapin ka ng app sa pamamagitan ng coordination, parehong Wi‑Fi, o kapag kumonekta ka sa kanila.
+identity_detail	Namespace: {namespace}\nIdentity (ibahagi ito):\n{key}
+display_name_title	Pangalang ipinapakita sa mga imbitasyon
+display_name_help	Opsyonal na pangalang makikita ng bisita kapag na-scan ang iyong QR. Naka-save sa device na ito.
+your_name_optional	Pangalan mo (opsyonal)
+save_display_name	I-save ang pangalang ipinapakita
+backup_title	Backup at pribadong key
+nav_show_key	Ipakita ang pribadong key
+nav_export_backup	I-export ang backup
+nav_change_password	Palitan ang password
+enable_biometric_unlock	I-on ang biometric unlock
+disable_biometric_unlock	I-off ang biometric unlock
+secret_help	Kailangan ang password ng app para makita ang lihim na ito. Itabi ang mga backup kasama ng iyong password.
+nav_language	Wika — wikang ipinapakita ng app na ito
+nav_delivery	Storage ng delivery
+nav_log	Log ng app — diagnostics ng session
+nav_about	Availability at Tungkol
+language_body	Piliin ang wika ng app na ito. Kailangan ng mga katutubong pangalan ang mga kasamang font ng sulat.
+current_password	Kasalukuyang password
+new_password	Bagong password
+confirm_new_password	Kumpirmahin ang bagong password
+paste_keystore_backup	I-paste ang JSON backup ng keystore
+public_key	Pampublikong key
+display_name	Pangalang ipinapakita
+custom_status	Custom na status
+status_available	Available
+status_busy	Abala
+status_away	Wala
+status_in_call	Nasa tawag
+clear	I-clear
+biometric_unlock	Pag-unlock gamit ang biometrics
+biometric_body	Ilagay ang password ng app, saka kumpirmahin gamit ang fingerprint o mukha. Nananatiling naka-encrypt ang password mo sa Android Keystore; puwede ka pa ring mag-unlock gamit ang password anumang oras.
+enable	I-on
+loading_delivery_mailbox	Nilo-load ang mailbox ng delivery…
+extending_ttl	Pinahahaba ang TTL…
+changing_password	Pinapalitan ang password…
+notify_new_message	Bagong mensahe
+notify_voice_message	Mensaheng boses
+notify_file	File
+notify_open_app	Buksan ang Ghal Bol
+notify_incoming_call	Papasok na tawag
+notify_calling	Tumatawag si {name}
+notify_calling_tap_desktop	Tumatawag si {name} — i-tap para sagutin sa Ghal Bol
+notify_unlock_to_receive	Ilagay ang password mo para makatanggap ng mga mensahe
+notify_boot_title	Naka-off ang Ghal Bol — hindi ka makakatanggap ng mensahe o tawag
+notify_boot_body	Nag-restart ang phone mo, kaya huminto ang Ghal Bol. I-tap dito para buksan at i-unlock ito. Hangga't hindi mo ito ginagawa, hindi makakarating sa iyo ang mga bagong mensahe at tawag.
+notify_update_title	Na-update ang Ghal Bol — buksan ito para patuloy na makatanggap ng mensahe
+notify_update_body	Isinara ng update ang Ghal Bol. I-tap dito para buksan at i-unlock ito. Hangga't hindi mo ito ginagawa, hindi makakarating sa iyo ang mga bagong mensahe at tawag.
+biometric_prompt_title	I-unlock ang Ghal Bol
+biometric_prompt_subtitle	Kumpirmahin gamit ang biometrics
+biometric_use_password	Gamitin ang password
+fmt_error_detail	{reason} ({detail})
+err_camera	Hindi magamit ang camera.
+err_video	Hindi maipadala o maipakita ang video.
+err_sound	Hindi ma-record o ma-play ang tunog.
+err_voice_note	Hindi ma-record, maipadala, o ma-play ang mensaheng boses.
+err_call	Hindi makakonekta o maituloy ang tawag.
+err_file	Hindi maipadala, matanggap, o ma-save ang file.
+err_picture	Hindi mabasa ang larawan.
+err_invite	Hindi mabasa ang imbitasyong ito.
+err_identity	Hindi mabuksan o ma-save ang iyong identity.
+err_security	Pumalya ang isang security check.
+err_network	Hindi maabot ang network ng Ghal Bol.
+err_message	Hindi maproseso ang mensahe.
+err_storage	Hindi makabasa o makasulat ng data sa device na ito.
+err_other	Nagkaroon ng problema.
+msg_algorithm_line	Algoritmo: {name}
+msg_app_password_required	Kailangan ang password ng app.
+msg_app_password_too_long	Masyadong mahaba ang password ng app.
+msg_app_namespace_required	Kailangan ang namespace ng app.
+msg_invalid_app_namespace	Hindi valid ang namespace ng app.
+msg_too_many_unlock_attempts	Masyadong maraming pagsubok na mag-unlock. Subukan ulit mamaya.
+msg_wrong_password	Mali ang password, o sira ang naka-save na data.
+msg_biometric_not_available	Hindi available ang biometric unlock.
+msg_biometric_enabled	Naka-on na ang biometric unlock. Puwede kang mag-unlock mula sa screen ng identity.
+msg_identity_deleted	Nabura ang identity sa device na ito
+msg_backup_imported	Na-import ang backup
+msg_backup_saved_path	Na-save sa {path}. Itabi ang file na ito at ang password ng app mo. Ginagamit pa rin ng mga lumang backup ang password noong in-export ang mga ito.
+msg_backup_saved_downloads	Na-save sa Downloads bilang ghalbol-keystore.json (nakatabi rin sa mga file ng app). Itabi ang file na ito at ang password ng app mo. Ginagamit pa rin ng mga lumang backup ang password noong in-export ang mga ito.
+msg_backup_file_too_large	Mas malaki sa {mb} MB ang backup file
+msg_backup_paste_too_large	Mas malaki sa {mb} MB ang na-paste na backup
+msg_paste_keystore_backup	I-paste ang JSON backup ng keystore.
+msg_not_a_backup_json	Mukhang hindi ito JSON backup ng keystore ng Ghal Bol.
+msg_not_a_backup_file	Hindi JSON backup ng keystore ang file na iyon.
+msg_reveal_key_warning	Sinumang may key na ito at ang iyong password ay makokontrol ang identity na ito.
+msg_password_changed	Napalitan ang password. Mag-export ng bagong backup. Ginagamit pa rin ng mga lumang backup ang lumang password.
+msg_enter_current_and_new	Ilagay ang kasalukuyang password at ang bagong password.
+msg_passwords_do_not_match	Hindi magkatugma ang bagong password at ang kumpirmasyon.
+msg_choose_different_password	Pumili ng ibang password.
+msg_still_changing_password	Pinapalitan pa ang password…
+msg_unlock_to_send	Mag-unlock para makapagpadala ng mensahe.
+msg_unlock_app_to_send	I-unlock ang app para makapagpadala ng mensahe.
+msg_select_chat_first	Pumili muna ng chat
+msg_message_too_long	Masyadong mahaba ang mensahe (max {kb} KB).
+msg_could_not_load_chat	Hindi ma-load ang chat: {error}
+msg_network_error	Network: {error}
+msg_paste_invitation	Mag-paste ng link ng imbitasyon.
+msg_join_in_progress	Kasalukuyan nang sumasali.
+msg_could_not_start_join	Hindi masimulan ang pagsali.
+msg_joined	Sumali kay {key}
+msg_contact_added	Naidagdag ang contact
+msg_added	Naidagdag
+msg_removed	Naalis
+msg_renamed	Napalitan ang pangalan
+msg_blocked	Na-block
+msg_unblocked	Na-unblock
+msg_open_chat_first	Magbukas muna ng chat, saka palitan ang pangalan o alisin ang contact na iyon.
+msg_invitation_link_empty	Walang laman ang link ng imbitasyon.
+msg_invitation_copied	Nakopya ang imbitasyon
+msg_invitation_copied_join	Nakopya ang imbitasyon. I-paste ito sa kabilang device sa ilalim ng Sumali.
+msg_public_key_copied	Nakopya ang pampublikong key
+msg_point_camera	Itutok ang camera sa QR ng imbitasyon…
+msg_scan_stopped	Huminto ang pag-scan
+msg_no_picture_chosen	Walang napiling larawan
+msg_no_picture_was_chosen	Walang napiling larawan.
+msg_no_file_chosen	Walang napiling file.
+msg_no_qr_in_picture	Walang QR code sa larawang iyon
+msg_qr_scan_not_available	Hindi available sa device na ito ang pag-scan ng QR gamit ang camera
+msg_qr_picture_not_available	Hindi available sa device na ito ang pagbasa ng QR mula sa larawan
+msg_picture_too_large	Masyadong malaki ang larawan para i-scan.
+msg_picture_resolution_too_high	Masyadong mataas ang resolution ng larawan para i-scan.
+msg_empty_picture	Walang laman ang larawan.
+msg_file_path_not_allowed	Hindi pinapayagan ang lokasyon ng file na iyon.
+msg_chosen_file_too_large	Mas malaki sa {mb} MB ang napiling file
+msg_file_queued	Nakapila ang file
+msg_downloading	Dina-download
+msg_resent	Naipadala muli
+msg_opened	Nabuksan
+msg_playing	Nagpe-play
+msg_stopped	Huminto
+msg_saved_to	Na-save sa {path}
+msg_saved_to_downloads_as	Na-save sa Downloads bilang {name}
+msg_could_not_save_attachment	Hindi ma-save ang attachment: {error}
+msg_attachment_missing	Nawawala ang file ng attachment
+msg_attachment_too_large_to_save	Masyadong malaki ang attachment para i-save
+msg_attachment_too_large	Masyadong malaki ang file ng attachment.
+msg_attachment_empty	Walang laman ang attachment.
+msg_attachment_offer_expired	Nag-expire na ang attachment.
+msg_attachment_offer_not_found	Hindi nakita ang attachment.
+msg_attachment_fetch_in_progress	Dina-download na ang attachment.
+msg_file_not_on_device	Wala pa sa device na ito ang file na iyon.
+msg_no_failed_to_resend	Walang pumalyang mensahe na ipapadala muli.
+msg_recording_too_short	Masyadong maikli ang recording
+msg_recording_discarded	Itinapon ang recording
+msg_recording_empty	Walang laman ang recording.
+msg_voice_note_sent	Naipadala ang mensaheng boses
+msg_microphone_on	Bukas ang mikropono
+msg_microphone_off	Sarado ang mikropono
+msg_microphone_unavailable	Hindi available ang mikropono
+msg_no_microphone	Walang mikropono.
+msg_no_speaker	Walang speaker.
+msg_no_output_device	Walang device na mapaglalabasan ng tunog.
+msg_no_camera	Walang camera.
+msg_camera_still_stopping	Humihinto pa ang camera — subukan ulit
+msg_camera_flip_android_only	Sa Android lang puwedeng ibaligtad ang camera habang nasa video call
+msg_no_video_camera_to_flip	Walang aktibong video camera na maibabaligtad
+msg_no_active_call	Walang aktibong tawag
+msg_no_active_call_lower	Walang aktibong tawag.
+msg_no_incoming_call	Walang papasok na tawag
+msg_no_call_to_accept	Walang tawag na tatanggapin.
+msg_no_outgoing_call	Walang papalabas na tawag.
+msg_call_already_active	May aktibo nang tawag sa contact na ito.
+msg_too_many_calls	Masyadong maraming aktibong tawag.
+msg_peer_busy	Abala ang kausap mo.
+msg_no_connect_session	Hindi pa nakakonekta sa taong ito.
+msg_no_connect_session_wait	Hindi pa nakakonekta sa taong ito — maghintay hanggang makakonekta.
+msg_message_empty	Walang laman ang mensahe.
+msg_message_body_empty	Walang laman ang mensahe.
+msg_public_key_invalid	Hindi valid ang pampublikong key.
+msg_invalid_peer	Hindi valid ang contact.
+msg_invalid_recipient	Hindi valid ang tatanggap.
+msg_peer_is_self	Hindi mo puwedeng idagdag ang sarili mong identity.
+msg_not_an_invite	Hindi ito imbitasyon ng Ghal Bol.
+msg_invite_too_long	Masyadong mahaba ang link ng imbitasyon.
+msg_not_unlocked	Hindi pa naka-unlock ang app.
+msg_identity_not_unlocked	Hindi pa naka-unlock ang identity.
+msg_delivery_stopped	Huminto ang delivery.
+msg_p2p_not_running	Hindi tumatakbo ang direktang koneksyon.
+msg_not_available	Hindi available.
+msg_status_cleared	Na-clear ang status
+msg_status_saved	Na-save ang status: {status}
+msg_display_name_cleared	Na-clear ang pangalang ipinapakita
+msg_display_name_saved	Na-save ang pangalang ipinapakita — kasama na ito sa mga bagong imbitasyon
+msg_ttl_extended	Napahaba ang TTL
+msg_no_log_lines	Wala pang linya ng log.
+msg_delivery_mailbox	Mailbox ng delivery
+msg_delivery_connected	Nakakonekta: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kota: {used} / {total} ({percent}%)
+msg_delivery_stored	Mga nakatabing mensahe: {count}
+msg_alternate_path	Gumagamit ng ibang daan para maabot ang Ghal Bol.
+msg_no_network	Walang network — nakapila ang mga mensahe hanggang mag-online ang device.
+msg_network_blocked_locally	Mukhang naka-block ang network na ito sa lokal (Wi‑Fi login o DNS). Nakapila ang mga mensahe.
+msg_hosts_blocked	Mukhang naka-block ang mga server ng Ghal Bol sa network na ito. Susubok ng ibang daan kung available ang Tor.
+msg_delivery_offline	Offline ang delivery — nakapila ang mensahe; matatanggap ito ng kausap mo kapag naabot na ang mailbox.
+msg_delivery_offline_error	Offline ang delivery — nakapila ang mensahe. {error}
+msg_queued_until_online	Nakapila hanggang mag-online
+msg_banner_incoming	Papasok na tawag · {name}
+msg_banner_calling	Tinatawagan si {name}…
+msg_banner_connecting	Kumokonekta · {name}
+msg_banner_voice	Tawag · {name} · Naka-encrypt mula dulo hanggang dulo
+msg_banner_video	Video call · {name} · Naka-encrypt mula dulo hanggang dulo
+msg_calling	Tumatawag…
+msg_preview_voice	Mensaheng boses {time}
+msg_preview_available	Available
+msg_preview_busy	Abala
+msg_preview_away	Wala
+msg_preview_in_call	Nasa tawag
+msg_call_voice	Tawag
+msg_call_video	Video call
+msg_call_missed_voice	Hindi nasagot na tawag
+msg_call_missed_video	Hindi nasagot na video call
+msg_call_cancelled	{kind} · kinansela
+msg_call_duration	{kind} · {time}

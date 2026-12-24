@@ -1,0 +1,365 @@
+# Indonesian — Bahasa Indonesia (id). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Buka kunci
+new_chat	Obrolan baru
+my_invitation	Undangan saya
+join	Gabung
+contacts	Kontak
+blocked_short	Diblokir
+delivery_short	Pengiriman
+app_log	Log aplikasi
+private_key	Kunci pribadi
+backup_short	Cadangan
+password_short	Kata sandi
+about_short	Tentang
+language	Bahasa
+lock	Kunci
+log_out	Keluar
+older_messages	Pesan lama
+voice_call	Panggilan suara
+video_call	Panggilan video
+accept	Terima
+mute	Bisukan
+end_call	Akhiri
+block	Blokir
+voice_note	Pesan suara
+choose_file_short	Pilih file
+send	Kirim
+scan_qr	Pindai QR
+qr_picture	Gambar QR
+chats	Obrolan
+invite	Undang
+settings	Pengaturan
+remove	Hapus
+share	Bagikan undangan
+paste	Tempel tautan undangan
+paste_body	Tempel tautan ghalbol:// atau https://ghalbol.com/connect/.
+add	Tambah kontak dengan kunci publik
+add_body	Tamu menyimpan kunci publik tuan rumah. Tuan rumah tidak perlu kunci Anda lebih dulu.
+none	Belum ada kontak
+blocked	Kontak yang diblokir
+blocked_empty	Tidak ada kontak yang diblokir. Tempel kunci publik di bawah untuk memblokir seseorang yang sudah ada di daftar Anda.
+blocked_help	Tempel kunci publik di bawah, lalu ketuk Ubah blokir untuk membuka blokir.
+tap_to_resend	Ketuk untuk kirim ulang
+decline	Tolak
+flip_camera	Balik kamera
+camera_on	Kamera nyala
+camera_off	Kamera mati
+delivery	Penyimpanan pengiriman
+log	Log aplikasi
+key	Kunci pribadi
+key_body	Masukkan kata sandi aplikasi di bawah, lalu tampilkan kuncinya. Lakukan ini hanya di tempat yang privat.
+backup	Ekspor cadangan
+backup_body	Menyimpan keystore terenkripsi. Anda tetap perlu kata sandi aplikasi untuk membukanya di perangkat lain.
+password	Ubah kata sandi
+password_body	Ketik kata sandi aplikasi saat ini, lalu kata sandi baru dua kali. Cadangan lama tetap memakai kata sandi lama, jadi ekspor cadangan baru setelah ini.
+about	Tentang Ghal Bol
+about_body	Messenger terenkripsi end-to-end. Setiap perangkat menyimpan riwayat obrolannya sendiri.
+no_status	Belum ada status
+save_backup	Simpan cadangan Anda
+save_backup_body	Simpan cadangan terenkripsi sebelum memakai obrolan. Identitas ini tidak bisa dipulihkan tanpa cadangan itu dan kata sandi aplikasi Anda.
+back	Kembali
+join_go	Gabung
+add_go	Tambah kontak
+add_short	Tambah
+toggle	Ubah blokir
+refresh	Muat ulang
+show_key	Tampilkan kunci
+save	Simpan cadangan
+change	Ubah kata sandi
+save_status	Simpan status
+speaker	Speaker
+speaker_off	Speaker mati
+must_save	Simpan cadangan sebelum melanjutkan.
+enter_password	Masukkan dulu kata sandi aplikasi untuk cadangan ini.
+choose_file	Pilih file cadangan keystore.
+press_back_again_exit	Tekan Kembali sekali lagi untuk keluar
+added	Kontak ditambahkan
+saved_prefix	Disimpan
+create_identity	Buat identitas
+import_identity	Impor identitas
+hint_unlock	Masukkan kata sandi untuk membuka kunci perangkat ini.
+hint_unlock_long	Masukkan kata sandi untuk membuka kunci perangkat ini. Kata sandi aplikasi mengenkripsi identitas Anda di perangkat ini dan tidak pernah dikirim ke server.
+hint_create	Pilih kata sandi dan algoritma. Kata sandi aplikasi mengenkripsi identitas Anda di perangkat ini dan tidak pernah dikirim ke server.
+hint_import_key	Tempel kunci pribadi dan pilih algoritmanya (secp256k1, ed25519, atau ecdsa-p256).
+import_existing_key	Impor kunci yang sudah ada
+create_new_identity	Buat identitas baru
+password_hint	Kata sandi
+private_key_hex	Kunci pribadi (hex)
+show	Tampilkan
+hide	Sembunyikan
+unlock_with_biometrics	Buka dengan biometrik
+delete_identity	Hapus identitas di perangkat ini
+import_keystore_backup	Impor cadangan keystore
+import_backup_body	Tempel seluruh JSON keystore (file yang disimpan sebagai ghalbol-keystore.json). Gunakan kata sandi aplikasi yang sama dengan yang Anda masukkan di layar buka kunci.
+import	Impor
+choose_keystore_backup	Pilih cadangan keystore Anda
+still_unlocking	Masih membuka kunci…
+unlocking	Membuka kunci…
+waiting_for_biometrics	Menunggu biometrik…
+locked_hint	Masukkan kata sandi untuk menampilkan obrolan. Jaringan tetap terhubung.
+save_backup_first_body	Identitas ini hanya ada di perangkat ini sampai Anda mengekspor cadangan terenkripsi. Simpan cadangannya, lalu simpan file itu bersama kata sandi aplikasi Anda.
+search_contacts	Cari kontak…
+no_chats_yet	Belum ada obrolan
+no_chats_body	Pindai QR atau tempel undangan untuk memulai obrolan 1:1.
+no_matches	Tidak ada yang cocok
+try_different_search	Coba kata pencarian lain.
+select_a_chat	Pilih obrolan
+tap_to_open_chat	Ketuk untuk membuka obrolan
+you_key	Anda  {key}
+you	Anda
+contact	Kontak
+unknown	Tidak dikenal
+message	Pesan
+no_messages_yet	Belum ada pesan
+scan	Pindai
+trust_unknown_text	Anda belum menambahkan orang ini.
+download	Unduh
+open	Buka
+save_short	Simpan
+file	File
+downloaded	Terunduh
+downloading	Mengunduh…
+tap_download	Ketuk Unduh
+playing	Memutar
+voice_note_secs	Pesan suara  {secs} dtk
+voice_note_progress	Pesan suara  {elapsed} / {total}
+release_to_send	{time} · lepas untuk mengirim
+unmute	Bunyikan
+send_a_file	Kirim file
+joining	Bergabung…
+contacts_pane_body	Orang yang Anda ajak mengobrol. Tambah dengan kunci publik, ganti nama, atau hapus. Pemblokiran hanya berlaku di perangkat ini.
+nav_contacts	Kontak — tambah, ganti nama, atau hapus dengan kunci publik
+nav_blocked	Kontak yang diblokir — orang yang Anda blokir di perangkat ini
+contacts_help_no_chat	Buka obrolan dulu untuk mengganti nama atau menghapus kontak itu. Ketik nama baru di Nama tampilan, lalu Simpan untuk mengganti nama; kosongkan nama lalu Simpan untuk menghapus.
+contacts_help_open_chat	Obrolan terbuka: {key}\nKetik nama baru di Nama tampilan → Simpan untuk mengganti nama.\nKosongkan nama lalu Simpan untuk menghapus.
+invite_pane_body	Bagikan undangan Anda agar tamu dapat menyimpan kunci publik Anda dan menelepon. Anda tidak perlu kunci mereka lebih dulu.
+show_qr_invitation	Tampilkan undangan QR
+copy_invitation_link	Salin tautan undangan
+copy_public_key	Salin kunci publik
+join_someone	Gabung ke seseorang
+nav_paste_invite	Tempel tautan undangan atau URI ghalbol://
+nav_scan_invite	Pindai QR undangan dengan kamera
+nav_qr_picture	Gabung dari gambar QR — PNG atau JPEG
+your_qr_invitation	Undangan QR Anda
+invite_qr_body	QR ini berisi undangan https://ghalbol.com Anda (kunci publik dan nama tampilan). Orang lain mengetuk Gabung lalu memindai kode ini, atau menempelkan tautannya.
+copy_link	Salin tautan
+invitation_link	Tautan undangan
+scan_body	Arahkan kamera ke QR undangan Ghal Bol (https://ghalbol.com/connect/… atau ghalbol://). Pratinjau langsung ada di bawah; pemindaian berlanjut sampai undangan terbaca atau Anda menekan Kembali.
+scan_again	Pindai lagi
+choose_qr_picture	Pilih gambar QR
+pictures	Gambar
+your_identity	Identitas Anda
+identity_blurb	QR dan tautan undangan berisi kunci publik identitas Anda — bukan alamat IP. Setelah seseorang menambahkan Anda, aplikasi menemukan Anda lewat koordinasi, Wi‑Fi yang sama, atau saat Anda terhubung ke mereka.
+identity_detail	Namespace: {namespace}\nIdentitas (bagikan ini):\n{key}
+display_name_title	Nama tampilan di undangan
+display_name_help	Nama opsional yang dilihat tamu saat memindai QR Anda. Disimpan di perangkat ini.
+your_name_optional	Nama Anda (opsional)
+save_display_name	Simpan nama tampilan
+backup_title	Cadangan dan kunci pribadi
+nav_show_key	Tampilkan kunci pribadi
+nav_export_backup	Ekspor cadangan
+nav_change_password	Ubah kata sandi
+enable_biometric_unlock	Aktifkan buka kunci biometrik
+disable_biometric_unlock	Nonaktifkan buka kunci biometrik
+secret_help	Kata sandi aplikasi diperlukan untuk melihat rahasia ini. Simpan cadangan bersama kata sandi Anda.
+nav_language	Bahasa — bahasa tampilan aplikasi ini
+nav_delivery	Penyimpanan pengiriman
+nav_log	Log aplikasi — diagnostik sesi
+nav_about	Ketersediaan dan Tentang
+language_body	Pilih bahasa untuk aplikasi ini. Nama asli bahasa memerlukan font aksara yang disertakan.
+current_password	Kata sandi saat ini
+new_password	Kata sandi baru
+confirm_new_password	Konfirmasi kata sandi baru
+paste_keystore_backup	Tempel cadangan JSON keystore
+public_key	Kunci publik
+display_name	Nama tampilan
+custom_status	Status khusus
+status_available	Tersedia
+status_busy	Sibuk
+status_away	Tidak di tempat
+status_in_call	Sedang menelepon
+clear	Hapus
+biometric_unlock	Buka kunci biometrik
+biometric_body	Masukkan kata sandi aplikasi, lalu konfirmasi dengan sidik jari atau wajah. Kata sandi Anda tetap terenkripsi di Android Keystore; Anda tetap bisa membuka kunci dengan kata sandi kapan saja.
+enable	Aktifkan
+loading_delivery_mailbox	Memuat kotak surat pengiriman…
+extending_ttl	Memperpanjang TTL…
+changing_password	Mengubah kata sandi…
+notify_new_message	Pesan baru
+notify_voice_message	Pesan suara
+notify_file	File
+notify_open_app	Buka Ghal Bol
+notify_incoming_call	Panggilan masuk
+notify_calling	{name} menelepon
+notify_calling_tap_desktop	{name} menelepon — ketuk untuk menjawab di Ghal Bol
+notify_unlock_to_receive	Masukkan kata sandi untuk menerima pesan
+notify_boot_title	Ghal Bol mati — Anda tidak bisa menerima pesan atau panggilan
+notify_boot_body	Ponsel Anda dimulai ulang, jadi Ghal Bol berhenti. Ketuk di sini untuk membuka dan membuka kuncinya. Sampai Anda melakukannya, pesan dan panggilan baru tidak akan sampai ke Anda.
+notify_update_title	Ghal Bol diperbarui — buka agar tetap menerima pesan
+notify_update_body	Pembaruan menutup Ghal Bol. Ketuk di sini untuk membuka dan membuka kuncinya. Sampai Anda melakukannya, pesan dan panggilan baru tidak akan sampai ke Anda.
+biometric_prompt_title	Buka kunci Ghal Bol
+biometric_prompt_subtitle	Konfirmasi dengan biometrik
+biometric_use_password	Pakai kata sandi
+fmt_error_detail	{reason} ({detail})
+err_camera	Kamera tidak dapat digunakan.
+err_video	Video tidak dapat dikirim atau ditampilkan.
+err_sound	Suara tidak dapat direkam atau diputar.
+err_voice_note	Pesan suara tidak dapat direkam, dikirim, atau diputar.
+err_call	Panggilan tidak dapat tersambung atau berlanjut.
+err_file	File tidak dapat dikirim, diterima, atau disimpan.
+err_picture	Gambar tidak dapat dibaca.
+err_invite	Undangan ini tidak dapat dibaca.
+err_identity	Identitas Anda tidak dapat dibuka atau disimpan.
+err_security	Pemeriksaan keamanan gagal.
+err_network	Tidak dapat menjangkau jaringan Ghal Bol.
+err_message	Pesan tidak dapat diproses.
+err_storage	Tidak dapat membaca atau menulis data di perangkat ini.
+err_other	Terjadi kesalahan.
+msg_algorithm_line	Algoritma: {name}
+msg_app_password_required	Kata sandi aplikasi wajib diisi.
+msg_app_password_too_long	Kata sandi aplikasi terlalu panjang.
+msg_app_namespace_required	Namespace aplikasi wajib diisi.
+msg_invalid_app_namespace	Namespace aplikasi tidak valid.
+msg_too_many_unlock_attempts	Terlalu banyak percobaan membuka kunci. Coba lagi sebentar lagi.
+msg_wrong_password	Kata sandi salah, atau data yang tersimpan rusak.
+msg_biometric_not_available	Buka kunci biometrik tidak tersedia.
+msg_biometric_enabled	Buka kunci biometrik diaktifkan. Anda dapat membuka kunci dari layar identitas.
+msg_identity_deleted	Identitas dihapus dari perangkat ini
+msg_backup_imported	Cadangan diimpor
+msg_backup_saved_path	Disimpan di {path}. Simpan file ini dan kata sandi aplikasi Anda. Cadangan lama tetap memakai kata sandi saat cadangan itu diekspor.
+msg_backup_saved_downloads	Disimpan ke Unduhan sebagai ghalbol-keystore.json (juga disimpan di file aplikasi). Simpan file ini dan kata sandi aplikasi Anda. Cadangan lama tetap memakai kata sandi saat cadangan itu diekspor.
+msg_backup_file_too_large	File cadangan lebih besar dari {mb} MB
+msg_backup_paste_too_large	Cadangan yang ditempel lebih besar dari {mb} MB
+msg_paste_keystore_backup	Tempel cadangan JSON keystore.
+msg_not_a_backup_json	Itu tidak terlihat seperti JSON cadangan keystore Ghal Bol.
+msg_not_a_backup_file	File itu bukan JSON cadangan keystore.
+msg_reveal_key_warning	Siapa pun yang memiliki kunci ini dan kata sandi Anda dapat mengendalikan identitas ini.
+msg_password_changed	Kata sandi diubah. Ekspor cadangan baru. Cadangan lama tetap memakai kata sandi lama.
+msg_enter_current_and_new	Masukkan kata sandi saat ini dan kata sandi baru.
+msg_passwords_do_not_match	Kata sandi baru dan konfirmasinya tidak cocok.
+msg_choose_different_password	Pilih kata sandi yang berbeda.
+msg_still_changing_password	Masih mengubah kata sandi…
+msg_unlock_to_send	Buka kunci untuk mengirim pesan.
+msg_unlock_app_to_send	Buka kunci aplikasi untuk mengirim pesan.
+msg_select_chat_first	Pilih obrolan dulu
+msg_message_too_long	Pesan terlalu panjang (maks. {kb} KB).
+msg_could_not_load_chat	Tidak dapat memuat obrolan: {error}
+msg_network_error	Jaringan: {error}
+msg_paste_invitation	Tempel tautan undangan.
+msg_join_in_progress	Proses bergabung sedang berjalan.
+msg_could_not_start_join	Tidak dapat mulai bergabung.
+msg_joined	Bergabung dengan {key}
+msg_contact_added	Kontak ditambahkan
+msg_added	Ditambahkan
+msg_removed	Dihapus
+msg_renamed	Nama diubah
+msg_blocked	Diblokir
+msg_unblocked	Blokir dibuka
+msg_open_chat_first	Buka obrolan dulu, lalu ganti nama atau hapus kontak itu.
+msg_invitation_link_empty	Tautan undangan kosong.
+msg_invitation_copied	Undangan disalin
+msg_invitation_copied_join	Undangan disalin. Tempel di perangkat lain pada menu Gabung.
+msg_public_key_copied	Kunci publik disalin
+msg_point_camera	Arahkan kamera ke QR undangan…
+msg_scan_stopped	Pemindaian dihentikan
+msg_no_picture_chosen	Tidak ada gambar yang dipilih
+msg_no_picture_was_chosen	Tidak ada gambar yang dipilih.
+msg_no_file_chosen	Tidak ada file yang dipilih.
+msg_no_qr_in_picture	Tidak ada kode QR di gambar itu
+msg_qr_scan_not_available	Pindai QR dengan kamera tidak tersedia di perangkat ini
+msg_qr_picture_not_available	Membaca QR dari gambar tidak tersedia di perangkat ini
+msg_picture_too_large	Gambar terlalu besar untuk dipindai.
+msg_picture_resolution_too_high	Resolusi gambar terlalu tinggi untuk dipindai.
+msg_empty_picture	Gambar kosong.
+msg_file_path_not_allowed	Lokasi file itu tidak diizinkan.
+msg_chosen_file_too_large	File yang dipilih lebih besar dari {mb} MB
+msg_file_queued	File masuk antrean
+msg_downloading	Mengunduh
+msg_resent	Dikirim ulang
+msg_opened	Dibuka
+msg_playing	Memutar
+msg_stopped	Dihentikan
+msg_saved_to	Disimpan ke {path}
+msg_saved_to_downloads_as	Disimpan ke Unduhan sebagai {name}
+msg_could_not_save_attachment	Tidak dapat menyimpan lampiran: {error}
+msg_attachment_missing	File lampiran tidak ditemukan
+msg_attachment_too_large_to_save	File lampiran terlalu besar untuk disimpan
+msg_attachment_too_large	File lampiran terlalu besar.
+msg_attachment_empty	Lampiran kosong.
+msg_attachment_offer_expired	Lampiran sudah kedaluwarsa.
+msg_attachment_offer_not_found	Lampiran tidak ditemukan.
+msg_attachment_fetch_in_progress	Lampiran sedang diunduh.
+msg_file_not_on_device	File itu belum ada di perangkat ini.
+msg_no_failed_to_resend	Tidak ada pesan gagal yang perlu dikirim ulang.
+msg_recording_too_short	Rekaman terlalu pendek
+msg_recording_discarded	Rekaman dibuang
+msg_recording_empty	Rekaman kosong.
+msg_voice_note_sent	Pesan suara terkirim
+msg_microphone_on	Mikrofon nyala
+msg_microphone_off	Mikrofon mati
+msg_microphone_unavailable	Mikrofon tidak tersedia
+msg_no_microphone	Tidak ada mikrofon.
+msg_no_speaker	Tidak ada speaker.
+msg_no_output_device	Tidak ada perangkat output suara.
+msg_no_camera	Tidak ada kamera.
+msg_camera_still_stopping	Kamera masih berhenti — coba lagi
+msg_camera_flip_android_only	Balik kamera hanya tersedia di Android saat panggilan video
+msg_no_video_camera_to_flip	Tidak ada kamera video aktif untuk dibalik
+msg_no_active_call	Tidak ada panggilan aktif
+msg_no_active_call_lower	Tidak ada panggilan aktif.
+msg_no_incoming_call	Tidak ada panggilan masuk
+msg_no_call_to_accept	Tidak ada panggilan untuk diterima.
+msg_no_outgoing_call	Tidak ada panggilan keluar.
+msg_call_already_active	Sudah ada panggilan aktif dengan kontak ini.
+msg_too_many_calls	Terlalu banyak panggilan aktif.
+msg_peer_busy	Orang tersebut sedang sibuk.
+msg_no_connect_session	Belum terhubung dengan orang ini.
+msg_no_connect_session_wait	Belum terhubung dengan orang ini — tunggu sampai terhubung.
+msg_message_empty	Pesan kosong.
+msg_message_body_empty	Isi pesan kosong.
+msg_public_key_invalid	Kunci publik tidak valid.
+msg_invalid_peer	Kontak tidak valid.
+msg_invalid_recipient	Penerima tidak valid.
+msg_peer_is_self	Anda tidak dapat menambahkan identitas Anda sendiri.
+msg_not_an_invite	Ini bukan undangan Ghal Bol.
+msg_invite_too_long	Tautan undangan terlalu panjang.
+msg_not_unlocked	Aplikasi belum dibuka kuncinya.
+msg_identity_not_unlocked	Identitas belum dibuka kuncinya.
+msg_delivery_stopped	Pengiriman dihentikan.
+msg_p2p_not_running	Koneksi langsung tidak berjalan.
+msg_not_available	Tidak tersedia.
+msg_status_cleared	Status dihapus
+msg_status_saved	Status disimpan: {status}
+msg_display_name_cleared	Nama tampilan dihapus
+msg_display_name_saved	Nama tampilan disimpan — undangan baru menyertakannya
+msg_ttl_extended	TTL diperpanjang
+msg_no_log_lines	Belum ada baris log.
+msg_delivery_mailbox	Kotak surat pengiriman
+msg_delivery_connected	Terhubung: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kuota: {used} / {total} ({percent}%)
+msg_delivery_stored	Pesan tersimpan: {count}
+msg_alternate_path	Memakai jalur alternatif untuk menjangkau Ghal Bol.
+msg_no_network	Tidak ada jaringan — pesan tetap dalam antrean sampai perangkat online.
+msg_network_blocked_locally	Jaringan ini tampaknya diblokir secara lokal (login Wi‑Fi atau DNS). Pesan tetap dalam antrean.
+msg_hosts_blocked	Server Ghal Bol tampaknya diblokir di jaringan ini. Mencoba jalur alternatif jika Tor tersedia.
+msg_delivery_offline	Pengiriman offline — pesan masuk antrean; penerima akan mendapatkannya saat kotak surat dapat dijangkau.
+msg_delivery_offline_error	Pengiriman offline — pesan masuk antrean. {error}
+msg_queued_until_online	Dalam antrean sampai online
+msg_banner_incoming	Panggilan masuk · {name}
+msg_banner_calling	Menelepon {name}…
+msg_banner_connecting	Menyambungkan · {name}
+msg_banner_voice	Panggilan suara · {name} · Terenkripsi end-to-end
+msg_banner_video	Panggilan video · {name} · Terenkripsi end-to-end
+msg_calling	Menelepon…
+msg_preview_voice	Pesan suara {time}
+msg_preview_available	Tersedia
+msg_preview_busy	Sibuk
+msg_preview_away	Tidak di tempat
+msg_preview_in_call	Sedang menelepon
+msg_call_voice	Panggilan suara
+msg_call_video	Panggilan video
+msg_call_missed_voice	Panggilan suara tak terjawab
+msg_call_missed_video	Panggilan video tak terjawab
+msg_call_cancelled	{kind} · dibatalkan
+msg_call_duration	{kind} · {time}

@@ -1,0 +1,365 @@
+# Chhattisgarhi — छत्तीसगढ़ी (hne). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	अनलॉक
+new_chat	नवा चैट
+my_invitation	मोर नेवता
+join	जुड़व
+contacts	संपर्क
+blocked_short	ब्लॉक करे
+delivery_short	डिलीवरी
+app_log	ऐप लॉग
+private_key	निजी चाबी
+backup_short	बैकअप
+password_short	पासवर्ड
+about_short	जानकारी
+language	भाषा
+lock	लॉक
+log_out	लॉग आउट
+older_messages	जुन्ना संदेस
+voice_call	वॉइस कॉल
+video_call	वीडियो कॉल
+accept	उठावव
+mute	म्यूट
+end_call	कॉल काटव
+block	ब्लॉक करव
+voice_note	वॉइस नोट
+choose_file_short	फाइल चुनव
+send	भेजव
+scan_qr	QR स्कैन करव
+qr_picture	QR फोटू
+chats	चैट
+invite	नेवता
+settings	सेटिंग
+remove	हटावव
+share	नेवता भेजव
+paste	नेवता लिंक चिपकावव
+paste_body	ghalbol:// या https://ghalbol.com/connect/ लिंक चिपकावव।
+add	सार्वजनिक चाबी ले संपर्क जोड़व
+add_body	पहुना ह मेजबान के सार्वजनिक चाबी ला सहेजथे। मेजबान ला पहिली तुंहर चाबी के जरूरत नइ हे।
+none	अभी कोनो संपर्क नइ हे
+blocked	ब्लॉक करे संपर्क
+blocked_empty	कोनो संपर्क ब्लॉक नइ हे। तुंहर सूची के कोनो ला ब्लॉक करे बर खाल्हे ओकर सार्वजनिक चाबी चिपकावव।
+blocked_help	अनब्लॉक करे बर खाल्हे सार्वजनिक चाबी चिपकावव अउ «ब्लॉक बदलव» दबावव।
+tap_to_resend	फेर भेजे बर दबावव
+decline	मना करव
+flip_camera	कैमरा पलटव
+camera_on	कैमरा चालू
+camera_off	कैमरा बंद
+delivery	डिलीवरी स्टोरेज
+log	ऐप लॉग
+key	निजी चाबी
+key_body	खाल्हे अपन ऐप पासवर्ड लिखव, फेर चाबी देखावव। ए ला सिरिफ अकेल्ला जघा म करव।
+backup	बैकअप एक्सपोर्ट करव
+backup_body	एन्क्रिप्टेड कीस्टोर ला सहेजथे। दूसर डिवाइस म अनलॉक करे बर तभो तुंहर ऐप पासवर्ड लागही।
+password	पासवर्ड बदलव
+password_body	अभी के ऐप पासवर्ड लिखव, फेर नवा पासवर्ड दू बेर। जुन्ना बैकअप म जुन्ना पासवर्डे चलही, एकरे सेती एकर बाद नवा बैकअप एक्सपोर्ट करव।
+about	Ghal Bol के बारे म
+about_body	एंड-टू-एंड एन्क्रिप्टेड मैसेंजर। हर डिवाइस अपन गोठ-बात अलगे रखथे।
+no_status	कोनो स्टेटस नइ हे
+save_backup	अपन बैकअप सहेजव
+save_backup_body	चैट ले पहिली एन्क्रिप्टेड बैकअप सहेजव। बैकअप अउ ऐप पासवर्ड बिना ए पहचान फेर नइ मिलय।
+back	पाछू
+join_go	जुड़व
+add_go	संपर्क जोड़व
+add_short	जोड़व
+toggle	ब्लॉक बदलव
+refresh	ताजा करव
+show_key	चाबी देखावव
+save	बैकअप सहेजव
+change	पासवर्ड बदलव
+save_status	स्टेटस सहेजव
+speaker	स्पीकर
+speaker_off	स्पीकर बंद
+must_save	आघू बढ़े ले पहिली बैकअप सहेजव।
+enter_password	पहिली ए बैकअप के ऐप पासवर्ड लिखव।
+choose_file	कीस्टोर बैकअप फाइल चुनव।
+press_back_again_exit	बाहिर निकले बर फेर पाछू दबावव
+added	संपर्क जुड़गे
+saved_prefix	सहेजा गे
+create_identity	पहचान बनावव
+import_identity	पहचान इंपोर्ट करव
+hint_unlock	ए डिवाइस ला अनलॉक करे बर अपन पासवर्ड लिखव।
+hint_unlock_long	ए डिवाइस ला अनलॉक करे बर अपन पासवर्ड लिखव। ऐप पासवर्ड ए डिवाइस म तुंहर पहचान ला एन्क्रिप्ट करथे अउ कभू सर्वर म नइ भेजे जाय।
+hint_create	पासवर्ड अउ एल्गोरिदम चुनव। ऐप पासवर्ड ए डिवाइस म तुंहर पहचान ला एन्क्रिप्ट करथे अउ कभू सर्वर म नइ भेजे जाय।
+hint_import_key	निजी चाबी चिपकावव अउ ओकर एल्गोरिदम चुनव (secp256k1, ed25519 या ecdsa-p256)।
+import_existing_key	पहिली ले बने चाबी इंपोर्ट करव
+create_new_identity	नवा पहचान बनावव
+password_hint	पासवर्ड
+private_key_hex	निजी चाबी (हेक्स)
+show	देखावव
+hide	लुकावव
+unlock_with_biometrics	बायोमेट्रिक ले अनलॉक करव
+delete_identity	ए डिवाइस ले पहचान मिटावव
+import_keystore_backup	कीस्टोर बैकअप इंपोर्ट करव
+import_backup_body	पूरा कीस्टोर JSON चिपकावव (जऊन फाइल ghalbol-keystore.json नाव ले सहेजे हे)। उहीच ऐप पासवर्ड लगावव जऊन अनलॉक स्क्रीन म लिखथव।
+import	इंपोर्ट करव
+choose_keystore_backup	अपन कीस्टोर बैकअप चुनव
+still_unlocking	अभी घलो अनलॉक होवत हे…
+unlocking	अनलॉक होवत हे…
+waiting_for_biometrics	बायोमेट्रिक के अगोरा हे…
+locked_hint	चैट देखे बर अपन पासवर्ड लिखव। नेटवर्क जुड़े रहिथे।
+save_backup_first_body	जब तक तुमन एन्क्रिप्टेड बैकअप एक्सपोर्ट नइ करहू, ए पहचान सिरिफ इही डिवाइस म रइही। बैकअप सहेजव, फेर फाइल अउ ऐप पासवर्ड संगे-संग सम्हाल के रखव।
+search_contacts	संपर्क खोजव…
+no_chats_yet	अभी कोनो चैट नइ हे
+no_chats_body	1:1 चैट सुरू करे बर QR स्कैन करव या नेवता चिपकावव।
+no_matches	कुछु नइ मिलिस
+try_different_search	कोनो दूसर खोज आजमावव।
+select_a_chat	कोनो चैट चुनव
+tap_to_open_chat	चैट खोले बर दबावव
+you_key	तुमन  {key}
+you	तुमन
+contact	संपर्क
+unknown	अनचिन्हार
+message	संदेस
+no_messages_yet	अभी कोनो संदेस नइ हे
+scan	स्कैन
+trust_unknown_text	तुमन अभी ए मनखे ला नइ जोड़े हव।
+download	डाउनलोड
+open	खोलव
+save_short	सहेजव
+file	फाइल
+downloaded	डाउनलोड होगे
+downloading	डाउनलोड होवत हे…
+tap_download	डाउनलोड दबावव
+playing	बाजत हे
+voice_note_secs	वॉइस नोट  {secs} सेकंड
+voice_note_progress	वॉइस नोट  {elapsed} / {total}
+release_to_send	{time} · भेजे बर छोड़व
+unmute	म्यूट हटावव
+send_a_file	फाइल भेजव
+joining	जुड़त हे…
+contacts_pane_body	जेकर संग तुमन गोठियाथव। सार्वजनिक चाबी ले जोड़व, नाव बदलव या हटावव। ब्लॉक करना सिरिफ इही डिवाइस म लागू होथे।
+nav_contacts	संपर्क — सार्वजनिक चाबी ले जोड़व, नाव बदलव या हटावव
+nav_blocked	ब्लॉक करे संपर्क — जेमन ला तुमन ए डिवाइस म ब्लॉक करे हव
+contacts_help_no_chat	नाव बदले या संपर्क हटाए बर पहिली ओकर चैट खोलव। नाव बदले बर «देखाए के नाव» म नवा नाव लिखव अउ सहेजव; हटाए बर नाव खाली छोड़ के सहेजव।
+contacts_help_open_chat	खुले चैट: {key}\n«देखाए के नाव» म नवा नाव लिखव → नाव बदले बर सहेजव।\nहटाए बर नाव मिटा के सहेजव।
+invite_pane_body	अपन नेवता भेजव, ताकि पहुना तुंहर सार्वजनिक चाबी सहेज के तुंहर ले जुड़ सकय। तुमन ला पहिली ओकर चाबी के जरूरत नइ हे।
+show_qr_invitation	QR नेवता देखावव
+copy_invitation_link	नेवता लिंक कॉपी करव
+copy_public_key	सार्वजनिक चाबी कॉपी करव
+join_someone	कोनो ले जुड़व
+nav_paste_invite	नेवता लिंक या ghalbol:// पता चिपकावव
+nav_scan_invite	कैमरा ले नेवता QR स्कैन करव
+nav_qr_picture	QR फोटू ले जुड़व — PNG या JPEG
+your_qr_invitation	तुंहर QR नेवता
+invite_qr_body	QR म तुंहर https://ghalbol.com नेवता हे (सार्वजनिक चाबी अउ देखाए के नाव)। दूसर मनखे «जुड़व» दबा के ए कोड ला स्कैन करय, या लिंक चिपकावय।
+copy_link	लिंक कॉपी करव
+invitation_link	नेवता लिंक
+scan_body	कैमरा ला Ghal Bol नेवता QR (https://ghalbol.com/connect/… या ghalbol://) कोती करव। खाल्हे सीधा झलक हे; जब तक नेवता पढ़े नइ जाय या तुमन पाछू नइ जाव, स्कैन चलत रइही।
+scan_again	फेर स्कैन करव
+choose_qr_picture	QR फोटू चुनव
+pictures	फोटू
+your_identity	तुंहर पहचान
+identity_blurb	QR अउ नेवता लिंक म तुंहर पहचान के सार्वजनिक चाबी रहिथे — आईपी पता नइ। जब कोनो तुमन ला जोड़ लेथे, त ऐप तुमन ला कोऑर्डिनेशन सर्वर ले, एके Wi‑Fi म, या जब तुमन ओकर ले जुड़थव तब खोज लेथे।
+identity_detail	नेमस्पेस: {namespace}\nपहचान (एला बाँटव):\n{key}
+display_name_title	नेवता म देखाए के नाव
+display_name_help	मरजी के नाव, जऊन पहुना मन तुंहर QR स्कैन करे म देखहीं। इही डिवाइस म सहेजे रहिथे।
+your_name_optional	तुंहर नाव (मरजी ले)
+save_display_name	देखाए के नाव सहेजव
+backup_title	बैकअप अउ निजी चाबी
+nav_show_key	निजी चाबी देखावव
+nav_export_backup	बैकअप एक्सपोर्ट करव
+nav_change_password	पासवर्ड बदलव
+enable_biometric_unlock	बायोमेट्रिक अनलॉक चालू करव
+disable_biometric_unlock	बायोमेट्रिक अनलॉक बंद करव
+secret_help	गुप्त चाबी देखे बर ऐप पासवर्ड लागथे। बैकअप ला अपन पासवर्ड संग रखव।
+nav_language	भाषा — ए ऐप के देखाए के भाषा
+nav_delivery	डिलीवरी स्टोरेज
+nav_log	ऐप लॉग — ए सत्र के जाँच
+nav_about	उपलब्धता अउ जानकारी
+language_body	ए ऐप बर भाषा चुनव। अपन लिपि म नाव देखाए बर ऐप संग आए फॉन्ट लागथे।
+current_password	अभी के पासवर्ड
+new_password	नवा पासवर्ड
+confirm_new_password	नवा पासवर्ड पक्का करव
+paste_keystore_backup	कीस्टोर JSON बैकअप चिपकावव
+public_key	सार्वजनिक चाबी
+display_name	देखाए के नाव
+custom_status	अपन स्टेटस
+status_available	उपलब्ध
+status_busy	व्यस्त
+status_away	दूर
+status_in_call	कॉल म
+clear	मिटावव
+biometric_unlock	बायोमेट्रिक अनलॉक
+biometric_body	अपन ऐप पासवर्ड लिखव, फेर फिंगरप्रिंट या चेहरा ले पक्का करव। तुंहर पासवर्ड Android Keystore म एन्क्रिप्ट होके रहिथे; तुमन कभू घलो पासवर्ड ले अनलॉक कर सकथव।
+enable	चालू करव
+loading_delivery_mailbox	डिलीवरी मेलबॉक्स लोड होवत हे…
+extending_ttl	TTL बढ़त हे…
+changing_password	पासवर्ड बदलत हे…
+notify_new_message	नवा संदेस
+notify_voice_message	वॉइस संदेस
+notify_file	फाइल
+notify_open_app	Ghal Bol खोलव
+notify_incoming_call	आवत कॉल
+notify_calling	{name} कॉल करत हे
+notify_calling_tap_desktop	{name} कॉल करत हे — Ghal Bol म उठाए बर दबावव
+notify_unlock_to_receive	संदेस पाए बर अपन पासवर्ड लिखव
+notify_boot_title	Ghal Bol बंद हे — तुमन संदेस या कॉल नइ पा सकव
+notify_boot_body	तुंहर फोन फेर चालू होइस, एकरे सेती Ghal Bol रुकगे। खोल के अनलॉक करे बर इहाँ दबावव। तब तक नवा संदेस अउ कॉल तुंहर तीर नइ पहुँचही।
+notify_update_title	Ghal Bol अपडेट होगे — संदेस मिलत रहय, एकर बर एला खोलव
+notify_update_body	अपडेट ह Ghal Bol ला बंद कर दिस। खोल के अनलॉक करे बर इहाँ दबावव। तब तक नवा संदेस अउ कॉल तुंहर तीर नइ पहुँचही।
+biometric_prompt_title	Ghal Bol अनलॉक करव
+biometric_prompt_subtitle	बायोमेट्रिक ले पक्का करव
+biometric_use_password	पासवर्ड लगावव
+fmt_error_detail	{reason} ({detail})
+err_camera	कैमरा नइ चल सकिस।
+err_video	वीडियो भेजे या देखाए नइ जा सकिस।
+err_sound	आवाज रिकॉर्ड या बजाए नइ जा सकिस।
+err_voice_note	वॉइस संदेस रिकॉर्ड, भेजे या बजाए नइ जा सकिस।
+err_call	कॉल नइ जुड़ सकिस या चालू नइ रह सकिस।
+err_file	फाइल भेजे, पाए या सहेजे नइ जा सकिस।
+err_picture	फोटू पढ़े नइ जा सकिस।
+err_invite	ए नेवता पढ़े नइ जा सकिस।
+err_identity	तुंहर पहचान खोले या सहेजे नइ जा सकिस।
+err_security	सुरक्षा जाँच म गड़बड़ी मिलिस।
+err_network	Ghal Bol नेटवर्क तक नइ पहुँच सकिस।
+err_message	संदेस म काम नइ हो सकिस।
+err_storage	ए डिवाइस म डेटा पढ़े या लिखे नइ जा सकिस।
+err_other	कुछु गड़बड़ होगे।
+msg_algorithm_line	एल्गोरिदम: {name}
+msg_app_password_required	ऐप पासवर्ड जरूरी हे।
+msg_app_password_too_long	ऐप पासवर्ड बहुत लंबा हे।
+msg_app_namespace_required	ऐप नेमस्पेस जरूरी हे।
+msg_invalid_app_namespace	ऐप नेमस्पेस सही नइ हे।
+msg_too_many_unlock_attempts	अनलॉक करे के बहुत कोसिस होगे। थोरिक बेरा बाद फेर आजमावव।
+msg_wrong_password	पासवर्ड गलत हे, या सहेजे डेटा खराब होगे हे।
+msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नइ हे।
+msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू होगे। तुमन पहचान वाले स्क्रीन ले अनलॉक कर सकथव।
+msg_identity_deleted	पहचान ए डिवाइस ले मिटा दे गिस
+msg_backup_imported	बैकअप इंपोर्ट होगे
+msg_backup_saved_path	{path} म सहेजा गे। ए फाइल अउ अपन ऐप पासवर्ड सम्हाल के रखव। जुन्ना बैकअप उहीच पासवर्ड ले खुलही जेकर ले ओमन एक्सपोर्ट होए रिहिन।
+msg_backup_saved_downloads	डाउनलोड म ghalbol-keystore.json नाव ले सहेजा गे (ऐप के फाइल म घलो रखे हे)। ए फाइल अउ अपन ऐप पासवर्ड सम्हाल के रखव। जुन्ना बैकअप उहीच पासवर्ड ले खुलही जेकर ले ओमन एक्सपोर्ट होए रिहिन।
+msg_backup_file_too_large	बैकअप फाइल {mb} MB ले बड़े हे
+msg_backup_paste_too_large	चिपकाए बैकअप {mb} MB ले बड़े हे
+msg_paste_keystore_backup	कीस्टोर JSON बैकअप चिपकावव।
+msg_not_a_backup_json	ए ह Ghal Bol कीस्टोर बैकअप JSON कस नइ लागत हे।
+msg_not_a_backup_file	ए फाइल ह कीस्टोर बैकअप JSON नो हे।
+msg_reveal_key_warning	जेकर तीर ए चाबी अउ तुंहर पासवर्ड होही, ओ ह ए पहचान ला चला सकथे।
+msg_password_changed	पासवर्ड बदलगे। नवा बैकअप एक्सपोर्ट करव। जुन्ना बैकअप म अभी घलो जुन्ना पासवर्डे चलही।
+msg_enter_current_and_new	अभी के पासवर्ड अउ नवा पासवर्ड लिखव।
+msg_passwords_do_not_match	नवा पासवर्ड अउ पक्का करे पासवर्ड मेल नइ खावत हे।
+msg_choose_different_password	कोनो दूसर पासवर्ड चुनव।
+msg_still_changing_password	अभी घलो पासवर्ड बदलत हे…
+msg_unlock_to_send	संदेस भेजे बर अनलॉक करव।
+msg_unlock_app_to_send	संदेस भेजे बर ऐप अनलॉक करव।
+msg_select_chat_first	पहिली कोनो चैट चुनव
+msg_message_too_long	संदेस बहुत लंबा हे (जादा ले जादा {kb} KB)।
+msg_could_not_load_chat	चैट लोड नइ हो सकिस: {error}
+msg_network_error	नेटवर्क: {error}
+msg_paste_invitation	नेवता लिंक चिपकावव।
+msg_join_in_progress	जुड़े के काम पहिली ले चलत हे।
+msg_could_not_start_join	जुड़े के काम सुरू नइ हो सकिस।
+msg_joined	{key} ले जुड़गे
+msg_contact_added	संपर्क जुड़गे
+msg_added	जुड़गे
+msg_removed	हटा दे गिस
+msg_renamed	नाव बदलगे
+msg_blocked	ब्लॉक होगे
+msg_unblocked	अनब्लॉक होगे
+msg_open_chat_first	पहिली चैट खोलव, फेर ओ संपर्क के नाव बदलव या हटावव।
+msg_invitation_link_empty	नेवता लिंक खाली हे।
+msg_invitation_copied	नेवता कॉपी होगे
+msg_invitation_copied_join	नेवता कॉपी होगे। दूसर डिवाइस म «जुड़व» म जा के चिपकावव।
+msg_public_key_copied	सार्वजनिक चाबी कॉपी होगे
+msg_point_camera	कैमरा ला नेवता QR कोती करव…
+msg_scan_stopped	स्कैन रुकगे
+msg_no_picture_chosen	कोनो फोटू नइ चुने गिस
+msg_no_picture_was_chosen	कोनो फोटू नइ चुने गिस।
+msg_no_file_chosen	कोनो फाइल नइ चुने गिस।
+msg_no_qr_in_picture	ए फोटू म कोनो QR कोड नइ हे
+msg_qr_scan_not_available	ए डिवाइस म कैमरा ले QR स्कैन नइ हो सकय
+msg_qr_picture_not_available	ए डिवाइस म QR फोटू पढ़े नइ जा सकय
+msg_picture_too_large	फोटू स्कैन करे बर बहुत बड़े हे।
+msg_picture_resolution_too_high	फोटू के रिजॉल्यूशन स्कैन करे बर बहुत जादा हे।
+msg_empty_picture	फोटू खाली हे।
+msg_file_path_not_allowed	ए फाइल पथ के इजाजत नइ हे।
+msg_chosen_file_too_large	चुने फाइल {mb} MB ले बड़े हे
+msg_file_queued	फाइल कतार म हे
+msg_downloading	डाउनलोड होवत हे
+msg_resent	फेर भेजे गिस
+msg_opened	खुलगे
+msg_playing	बाजत हे
+msg_stopped	रुकगे
+msg_saved_to	{path} म सहेजा गे
+msg_saved_to_downloads_as	डाउनलोड म {name} नाव ले सहेजा गे
+msg_could_not_save_attachment	अटैचमेंट सहेजे नइ जा सकिस: {error}
+msg_attachment_missing	अटैचमेंट फाइल नइ मिलत हे
+msg_attachment_too_large_to_save	अटैचमेंट फाइल सहेजे बर बहुत बड़े हे
+msg_attachment_too_large	अटैचमेंट फाइल बहुत बड़े हे।
+msg_attachment_empty	अटैचमेंट खाली हे।
+msg_attachment_offer_expired	भेजे फाइल के समे खतम होगे।
+msg_attachment_offer_not_found	भेजे फाइल नइ मिलिस।
+msg_attachment_fetch_in_progress	ए फाइल पहिली ले डाउनलोड होवत हे।
+msg_file_not_on_device	ए फाइल अभी ए डिवाइस म नइ हे।
+msg_no_failed_to_resend	फेर भेजे बर कोनो अटके संदेस नइ हे।
+msg_recording_too_short	रिकॉर्डिंग बहुत छोटे हे
+msg_recording_discarded	रिकॉर्डिंग हटा दे गिस
+msg_recording_empty	रिकॉर्डिंग खाली हे।
+msg_voice_note_sent	वॉइस नोट भेजा गे
+msg_microphone_on	माइक चालू
+msg_microphone_off	माइक बंद
+msg_microphone_unavailable	माइक उपलब्ध नइ हे
+msg_no_microphone	कोनो माइक नइ मिलिस।
+msg_no_speaker	कोनो स्पीकर नइ मिलिस।
+msg_no_output_device	आवाज निकाले के कोनो डिवाइस नइ हे।
+msg_no_camera	कोनो कैमरा नइ मिलिस।
+msg_camera_still_stopping	कैमरा अभी घलो बंद होवत हे — फेर आजमावव
+msg_camera_flip_android_only	कैमरा पलटना सिरिफ Android म वीडियो कॉल के बेरा हो सकथे
+msg_no_video_camera_to_flip	पलटे बर कोनो चालू वीडियो कैमरा नइ हे
+msg_no_active_call	कोनो चालू कॉल नइ हे
+msg_no_active_call_lower	कोनो चालू कॉल नइ हे।
+msg_no_incoming_call	कोनो आवत कॉल नइ हे
+msg_no_call_to_accept	उठाए बर कोनो कॉल नइ हे।
+msg_no_outgoing_call	कोनो जावत कॉल नइ हे।
+msg_call_already_active	ए संपर्क संग पहिली ले कॉल चलत हे।
+msg_too_many_calls	एके संग बहुत अकन कॉल चलत हे।
+msg_peer_busy	दूसर मनखे व्यस्त हे।
+msg_no_connect_session	ए संपर्क ले अभी जुड़ाव नइ होए हे।
+msg_no_connect_session_wait	ए संपर्क ले अभी जुड़ाव नइ होए हे — जुड़त तक रुकव।
+msg_message_empty	संदेस खाली हे।
+msg_message_body_empty	संदेस म कुछु लिखाय नइ हे।
+msg_public_key_invalid	सार्वजनिक चाबी सही नइ हे।
+msg_invalid_peer	ए संपर्क सही नइ हे।
+msg_invalid_recipient	पाने वाला सही नइ हे।
+msg_peer_is_self	तुमन अपनेच आप ला नइ जोड़ सकव — संपर्क के पहचान तुंहर पहचान ले अलग होना चाही।
+msg_not_an_invite	ए ह Ghal Bol के नेवता नो हे।
+msg_invite_too_long	नेवता के पता बहुत लंबा हे।
+msg_not_unlocked	ऐप अनलॉक नइ हे।
+msg_identity_not_unlocked	पहचान अनलॉक नइ हे।
+msg_delivery_stopped	डिलीवरी रुके हे।
+msg_p2p_not_running	सीधा जुड़ाव चालू नइ हे।
+msg_not_available	ए उपलब्ध नइ हे।
+msg_status_cleared	स्टेटस मिटा दे गिस
+msg_status_saved	स्टेटस सहेजा गे: {status}
+msg_display_name_cleared	देखाए के नाव मिटा दे गिस
+msg_display_name_saved	देखाए के नाव सहेजा गे — नवा नेवता म ए रइही
+msg_ttl_extended	TTL बढ़ा दे गिस
+msg_no_log_lines	अभी कोनो लॉग नइ हे।
+msg_delivery_mailbox	डिलीवरी मेलबॉक्स
+msg_delivery_connected	जुड़े: {connected}
+msg_delivery_url	पता: {url}
+msg_delivery_quota	कोटा: {used} / {total} ({percent}%)
+msg_delivery_stored	सहेजे संदेस: {count}
+msg_alternate_path	Ghal Bol तक पहुँचे बर दूसर रद्दा लगाए जावत हे।
+msg_no_network	नेटवर्क नइ हे — डिवाइस ऑनलाइन होवत तक संदेस कतार म रइही।
+msg_network_blocked_locally	ए नेटवर्क इहें रुके कस लागत हे (Wi‑Fi लॉगिन या DNS)। संदेस कतार म रइही।
+msg_hosts_blocked	ए नेटवर्क म Ghal Bol के सर्वर रुके कस लागत हे। Tor मिलही त दूसर रद्दा आजमाए जाही।
+msg_delivery_offline	डिलीवरी ऑफलाइन हे — संदेस कतार म हे; मेलबॉक्स तक पहुँच होतेच सामने वाले ला मिल जाही।
+msg_delivery_offline_error	डिलीवरी ऑफलाइन हे — संदेस कतार म हे। {error}
+msg_queued_until_online	ऑनलाइन होवत तक कतार म
+msg_banner_incoming	आवत कॉल · {name}
+msg_banner_calling	{name} ला कॉल लगत हे…
+msg_banner_connecting	जुड़त हे · {name}
+msg_banner_voice	वॉइस कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
+msg_banner_video	वीडियो कॉल · {name} · एंड-टू-एंड एन्क्रिप्टेड
+msg_calling	कॉल लगत हे…
+msg_preview_voice	वॉइस संदेस {time}
+msg_preview_available	उपलब्ध
+msg_preview_busy	व्यस्त
+msg_preview_away	दूर
+msg_preview_in_call	कॉल म
+msg_call_voice	वॉइस कॉल
+msg_call_video	वीडियो कॉल
+msg_call_missed_voice	छूटे वॉइस कॉल
+msg_call_missed_video	छूटे वीडियो कॉल
+msg_call_cancelled	{kind} · रद्द
+msg_call_duration	{kind} · {time}

@@ -1,0 +1,385 @@
+# Khasi — Ka ktien Khasi (kha). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Plie
+new_chat	Jingiakren thymmai
+my_invitation	Ka jingkhot jong nga
+join	Iasoh
+contacts	Ki kontak
+blocked_short	La pynkhang
+delivery_short	Jingpynpoi
+app_log	Ka log app
+private_key	Kunji shimet
+backup_short	Jingpynneh
+password_short	Ktien rieh
+about_short	Shaphang
+language	Ka ktien
+lock	Khang
+log_out	Mih noh
+older_messages	Ki jingthoh barim
+voice_call	Khot da sur
+video_call	Khot da video
+accept	Kdew
+mute	Pyntlot sur
+end_call	Kut ia ka khot
+block	Pynkhang
+voice_note	Jingthoh sur
+choose_file_short	Jied file
+send	Phah
+scan_qr	Scan QR
+qr_picture	Dur QR
+chats	Ki jingiakren
+invite	Jingkhot
+settings	Ki jingpynbeit
+
+# ——— Sheets ———
+remove	Pynduh noh
+share	Iasam ia ka jingkhot
+paste	Pynshong link jingkhot
+paste_body	Pynshong ka link ghalbol:// ne https://ghalbol.com/connect/.
+add	Pyndap kontak da ka kunji paidbah
+add_body	U jaid u buh ia ka kunji paidbah jong u nongkhot. U nongkhot um donkam ia ka jong phi shuwa.
+none	Ym pat don kontak
+blocked	Ki kontak ba la pynkhang
+blocked_empty	Ym don kontak ba la pynkhang. Pynshong ka kunji paidbah harum ban pynkhang ia uwei uba la don ha ka list jong phi.
+blocked_help	Pynshong ka kunji paidbah harum bad nion «Kylla pynkhang» ban pynplie biang.
+tap_to_resend	Nion ban phah biang
+decline	Ym kdew
+flip_camera	Kylla kamera
+camera_on	Kamera la pynlong
+camera_off	Kamera la pyniap
+delivery	Ka jaka jingpynpoi
+log	Ka log app
+key	Ka kunji shimet
+key_body	Thoh ka ktien rieh app harum, nangta pyni ia ka kunji. Leh kane tang ha ka jaka ba marwei.
+backup	Pynmih jingpynneh
+backup_body	Ka pynsah ia ka kot kunji ba la pynrieh. Phi dang donkam ia ka ktien rieh app ban plie ia ka ha kawei pat ka tiar.
+password	Kylla ktien rieh
+password_body	Thoh ka ktien rieh app kaba mynta, nangta ka ktien rieh thymmai arsien. Ki jingpynneh barim ki dang pyndonkam ia ka ktien rieh barim, te pynmih ia ka jingpynneh thymmai hadien kane.
+about	Shaphang Ghal Bol
+about_body	Ka jingiakren ba la pynrieh na u nongphah haduh u nongioh. Man la ka tiar ka buh ia ki jingthoh jong ka hi.
+no_status	Ym don status
+save_backup	Pynsah ia ka jingpynneh
+save_backup_body	Pynsah ia ka jingpynneh ba la pynrieh shuwa ban iakren. Kane ka jingithuh kam lah ban ioh biang khlem kane bad ka ktien rieh app jong phi.
+back	Phai
+join_go	Iasoh
+add_go	Pyndap kontak
+add_short	Pyndap
+toggle	Kylla pynkhang
+refresh	Pynthymmai
+show_key	Pyni kunji
+save	Pynsah jingpynneh
+change	Kylla ktien rieh
+save_status	Pynsah status
+speaker	Ka speaker
+speaker_off	Speaker la pyniap
+must_save	Pynsah shuwa ia ka jingpynneh ban bteng.
+enter_password	Thoh shuwa ka ktien rieh app jong kane ka jingpynneh.
+choose_file	Jied ka file jingpynneh kunji.
+press_back_again_exit	Nion Phai biang ban mih
+added	La pyndap ia ka kontak
+saved_prefix	La pynsah
+
+# ——— Identity screen ———
+create_identity	Pynlong jingithuh
+import_identity	Wallam jingithuh
+hint_unlock	Thoh ka ktien rieh jong phi ban plie ia kane ka tiar.
+hint_unlock_long	Thoh ka ktien rieh jong phi ban plie ia kane ka tiar. Ka ktien rieh app ka pynrieh ia ka jingithuh jong phi ha kane ka tiar bad yn ym phah ia ka sha ka server.
+hint_create	Jied ka ktien rieh bad ka algorithm. Ka ktien rieh app ka pynrieh ia ka jingithuh jong phi ha kane ka tiar bad yn ym phah ia ka sha ka server.
+hint_import_key	Pynshong ka kunji shimet bad jied ia ka algorithm jong ka (secp256k1, ed25519 ne ecdsa-p256).
+import_existing_key	Wallam ia ka kunji ba la don
+create_new_identity	Pynlong ka jingithuh thymmai
+password_hint	Ktien rieh
+private_key_hex	Kunji shimet (hex)
+show	Pyni
+hide	Buhrieh
+unlock_with_biometrics	Plie da ka shaphlang ne ka khmat
+delete_identity	Pyndam ia ka jingithuh na kane ka tiar
+import_keystore_backup	Wallam ia ka jingpynneh kunji
+import_backup_body	Pynshong ka JSON kunji baroh (ka file ba la pynsah kum ghalbol-keystore.json). Pyndonkam ia ka ktien rieh app ba phi thoh ha ka jaka plie.
+import	Wallam
+choose_keystore_backup	Jied ia ka jingpynneh kunji jong phi
+still_unlocking	Dang plie…
+unlocking	Dang plie…
+waiting_for_biometrics	Dang ap ia ka shaphlang…
+locked_hint	Thoh ka ktien rieh jong phi ban pyni ia ki jingiakren. Ka network ka dang iasoh.
+save_backup_first_body	Kane ka jingithuh ka don tang ha kane ka tiar haduh ba phi pynmih ia ka jingpynneh ba la pynrieh. Pynsah ia ka, nangta buh lang ia ka file bad ka ktien rieh app jong phi.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Wad kontak…
+no_chats_yet	Ym pat don jingiakren
+no_chats_body	Scan ia ka QR ne pynshong ka jingkhot ban sdang ia ka jingiakren 1:1.
+no_matches	Ym shem ei ei
+try_different_search	Pynkylla ia kaei ba phi wad.
+select_a_chat	Jied ia ka jingiakren
+tap_to_open_chat	Nion ban plie ia ka jingiakren
+you_key	Phi  {key}
+you	Phi
+contact	Kontak
+unknown	Ym tip
+message	Jingthoh
+no_messages_yet	Ym pat don jingthoh
+scan	Scan
+trust_unknown_text	Phi ym pat pyndap ia une u briew.
+download	Download
+open	Plie
+save_short	Pynsah
+file	File
+downloaded	La download
+downloading	Dang download…
+tap_download	Nion Download
+playing	Dang sawa
+voice_note_secs	Jingthoh sur  {secs} sekond
+voice_note_progress	Jingthoh sur  {elapsed} / {total}
+release_to_send	{time} · ailad ban phah
+unmute	Pynwan sur
+send_a_file	Phah ka file
+joining	Dang iasoh…
+contacts_pane_body	Ki briew ba phi iakren bad ki. Pyndap da ka kunji paidbah, kylla kyrteng, ne pynduh noh. Ka jingpynkhang ka long tang ha kane ka tiar.
+nav_contacts	Ki kontak — pyndap, kylla kyrteng ne pynduh da ka kunji paidbah
+nav_blocked	Ki kontak ba la pynkhang — ki briew ba phi la pynkhang ha kane ka tiar
+contacts_help_no_chat	Plie shuwa ia ka jingiakren ban kylla kyrteng ne pynduh ia kata ka kontak. Thoh kyrteng thymmai ha «Kyrteng ban pyni», nangta Pynsah ban kylla; ieh ia ka kyrteng ba kyllain bad Pynsah ban pynduh noh.
+contacts_help_open_chat	Jingiakren ba plie: {key}\nThoh kyrteng thymmai ha «Kyrteng ban pyni» → Pynsah ban kylla.\nPynkhuid ia ka kyrteng bad Pynsah ban pynduh noh.
+
+# ——— Invite ———
+invite_pane_body	Iasam ia ka jingkhot jong phi ba u jaid un buh ia ka kunji paidbah jong phi bad un khot. Phi ym donkam ia ka jong u shuwa.
+show_qr_invitation	Pyni ka jingkhot QR
+copy_invitation_link	Kopi ia ka link jingkhot
+copy_public_key	Kopi ia ka kunji paidbah
+join_someone	Iasoh bad uwei
+nav_paste_invite	Pynshong ka link jingkhot ne ka ghalbol:// URI
+nav_scan_invite	Scan ia ka QR jingkhot da ka kamera
+nav_qr_picture	Iasoh na ka dur QR — PNG ne JPEG
+your_qr_invitation	Ka jingkhot QR jong phi
+invite_qr_body	Ka QR ka kynthup ia ka jingkhot https://ghalbol.com jong phi (ka kunji paidbah bad ka kyrteng). Uwei pat u nion Iasoh bad u scan ia kane ka code, ne u pynshong ia ka link.
+copy_link	Kopi ia ka link
+invitation_link	Ka link jingkhot
+scan_body	Pyntrai ia ka kamera sha ka QR jingkhot Ghal Bol (https://ghalbol.com/connect/… ne ghalbol://). Ka dur ka paw harum; ka scan ka bteng haduh ba la pule ia ka jingkhot ne phi phai.
+scan_again	Scan biang
+choose_qr_picture	Jied ka dur QR
+pictures	Ki dur
+
+# ——— Settings ———
+your_identity	Ka jingithuh jong phi
+identity_blurb	Ka QR bad ki link jingkhot ki kynthup ia ka kunji paidbah jong ka jingithuh jong phi — ym ki address IP. Hadien ba uwei u pyndap ia phi, ka app ka shem ia phi lyngba ka server pyniasoh, ka Wi‑Fi kajuh, ne haba phi iasoh bad ki.
+identity_detail	Namespace: {namespace}\nJingithuh (iasam ia kane):\n{key}
+display_name_title	Kyrteng ha ki jingkhot
+display_name_help	Kyrteng ba ki jaid kin ioh iohi haba ki scan ia ka QR jong phi, lada phi kwah. La pynsah ha kane ka tiar.
+your_name_optional	Kyrteng jong phi (lada kwah)
+save_display_name	Pynsah ia ka kyrteng
+backup_title	Jingpynneh bad kunji shimet
+nav_show_key	Pyni ka kunji shimet
+nav_export_backup	Pynmih jingpynneh
+nav_change_password	Kylla ktien rieh
+enable_biometric_unlock	Pynlong ka jingplie da ka shaphlang
+disable_biometric_unlock	Pyniap ka jingplie da ka shaphlang
+secret_help	Donkam ka ktien rieh app ban peit ia kaei kaba rieh. Buh ia ki jingpynneh lang bad ka ktien rieh jong phi.
+nav_language	Ka ktien — ka ktien ba pyni ha kane ka app
+nav_delivery	Ka jaka jingpynpoi
+nav_log	Ka log app — ka jingpeit bniah jong kane ka por
+nav_about	Ka jingdon bad Shaphang
+language_body	Jied ia ka ktien na ka bynta kane ka app. Ki kyrteng ha la ka ktien ki donkam ia ki font ba wan lang.
+current_password	Ktien rieh kaba mynta
+new_password	Ktien rieh thymmai
+confirm_new_password	Pynshisha ia ka ktien rieh thymmai
+paste_keystore_backup	Pynshong ka jingpynneh kunji JSON
+public_key	Kunji paidbah
+display_name	Kyrteng ban pyni
+custom_status	Status jong phi hi
+status_available	Don
+status_busy	Ym lah
+status_away	Ym don hangne
+status_in_call	Dang khot
+clear	Pynkhuid
+biometric_unlock	Jingplie da ka shaphlang
+biometric_body	Thoh ka ktien rieh app jong phi, nangta pynshisha da ka shaphlang ne ka khmat. Ka ktien rieh jong phi ka sah ba la pynrieh ha Android Keystore; phi lah ban plie da ka ktien rieh man ka por.
+enable	Pynlong
+loading_delivery_mailbox	Dang plie ia ka mailbox jingpynpoi…
+extending_ttl	Dang pynjrong TTL…
+changing_password	Dang kylla ia ka ktien rieh…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Jingthoh thymmai
+notify_voice_message	Jingthoh sur
+notify_file	File
+notify_open_app	Plie Ghal Bol
+notify_incoming_call	Khot ba wan
+notify_calling	{name} u dang khot
+notify_calling_tap_desktop	{name} u dang khot — nion ban jubab ha Ghal Bol
+notify_unlock_to_receive	Thoh ka ktien rieh jong phi ban ioh ia ki jingthoh
+notify_boot_title	Ghal Bol ka iap — phi ym lah ban ioh jingthoh ne khot
+notify_boot_body	Ka phone jong phi ka la sdang biang, te Ghal Bol ka la ieng. Nion hangne ban plie ia ka. Haduh ba phi leh kumta, ki jingthoh bad ki khot thymmai kin ym poi sha phi.
+notify_update_title	Ghal Bol ka la pynthymmai — plie ia ka ban bteng ioh jingthoh
+notify_update_body	Ka jingpynthymmai ka la khang ia Ghal Bol. Nion hangne ban plie ia ka. Haduh ba phi leh kumta, ki jingthoh bad ki khot thymmai kin ym poi sha phi.
+biometric_prompt_title	Plie ia Ghal Bol
+biometric_prompt_subtitle	Pynshisha da ka shaphlang
+biometric_use_password	Pyndonkam ka ktien rieh
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Ym lah ban pyndonkam ia ka kamera.
+err_video	Ym lah ban phah ne pyni ia ka video.
+err_sound	Ym lah ban rekod ne sawa ia ka sur.
+err_voice_note	Ym lah ban rekod, phah ne sawa ia ka jingthoh sur.
+err_call	Ka khot kam lah ban iasoh ne ban bteng.
+err_file	Ym lah ban phah, ioh ne pynsah ia ka file.
+err_picture	Ym lah ban pule ia ka dur.
+err_invite	Ym lah ban pule ia kane ka jingkhot.
+err_identity	Ym lah ban plie ne pynsah ia ka jingithuh jong phi.
+err_security	Ka jingpeit shaphang ka jingshngain ka la kyllon.
+err_network	Ym lah ban poi sha ka network Ghal Bol.
+err_message	Ym lah ban pyntreikam ia ka jingthoh.
+err_storage	Ym lah ban pule ne thoh ia ki data ha kane ka tiar.
+err_other	Don kaei kaei ba la bakla.
+
+# ——— Messages ———
+msg_algorithm_line	Algorithm: {name}
+msg_app_password_required	Donkam ka ktien rieh app.
+msg_app_password_too_long	Ka ktien rieh app ka jrong palat.
+msg_app_namespace_required	Donkam ka namespace app.
+msg_invalid_app_namespace	Ka namespace app kam biang.
+msg_too_many_unlock_attempts	Phi la pruh plie palat ki sien. Pruh biang shiphang.
+msg_wrong_password	Ka ktien rieh kam biang, ne ki data ba la pynsah ki la jot.
+msg_biometric_not_available	Ka jingplie da ka shaphlang kam don.
+msg_biometric_enabled	La pynlong ia ka jingplie da ka shaphlang. Phi lah ban plie na ka jaka jingithuh.
+msg_identity_deleted	La pyndam ia ka jingithuh na kane ka tiar
+msg_backup_imported	La wallam ia ka jingpynneh
+msg_backup_saved_path	La pynsah ha {path}. Buh ia kane ka file bad ka ktien rieh app jong phi. Ki jingpynneh barim ki dang pyndonkam ia ka ktien rieh ba ki la pynmih da ka.
+msg_backup_saved_downloads	La pynsah ha Downloads kum ghalbol-keystore.json (la buh ruh ha ki file jong ka app). Buh ia kane ka file bad ka ktien rieh app jong phi. Ki jingpynneh barim ki dang pyndonkam ia ka ktien rieh ba ki la pynmih da ka.
+msg_backup_file_too_large	Ka file jingpynneh ka khraw palat ia {mb} MB
+msg_backup_paste_too_large	Ka jingpynneh ba la pynshong ka khraw palat ia {mb} MB
+msg_paste_keystore_backup	Pynshong ia ka jingpynneh kunji JSON.
+msg_not_a_backup_json	Kane kam long kum ka jingpynneh kunji JSON jong Ghal Bol.
+msg_not_a_backup_file	Kata ka file kam long ka jingpynneh kunji JSON.
+msg_reveal_key_warning	Uno uno uba don ia kane ka kunji bad ka ktien rieh jong phi u lah ban synshar ia kane ka jingithuh.
+msg_password_changed	La kylla ia ka ktien rieh. Pynmih ia ka jingpynneh thymmai. Ki jingpynneh barim ki dang pyndonkam ia ka ktien rieh barim.
+msg_enter_current_and_new	Thoh ka ktien rieh kaba mynta bad ka ktien rieh thymmai.
+msg_passwords_do_not_match	Ka ktien rieh thymmai bad ka jingpynshisha kim iadei.
+msg_choose_different_password	Jied kawei pat ka ktien rieh.
+msg_still_changing_password	Dang kylla ia ka ktien rieh…
+msg_unlock_to_send	Plie ban phah jingthoh.
+msg_unlock_app_to_send	Plie ia ka app ban phah jingthoh.
+msg_select_chat_first	Jied shuwa ia ka jingiakren
+msg_message_too_long	Ka jingthoh ka jrong palat (haduh {kb} KB).
+msg_could_not_load_chat	Ym lah ban plie ia ka jingiakren: {error}
+msg_network_error	Network: {error}
+msg_paste_invitation	Pynshong ka link jingkhot.
+msg_join_in_progress	Ka jingiasoh ka dang iaid.
+msg_could_not_start_join	Ym lah ban sdang ia ka jingiasoh.
+msg_joined	La iasoh bad {key}
+msg_contact_added	La pyndap ia ka kontak
+msg_added	La pyndap
+msg_removed	La pynduh noh
+msg_renamed	La kylla kyrteng
+msg_blocked	La pynkhang
+msg_unblocked	La pynplie biang
+msg_open_chat_first	Plie shuwa ia ka jingiakren, nangta kylla kyrteng ne pynduh ia kata ka kontak.
+msg_invitation_link_empty	Ka link jingkhot ka kyllain.
+msg_invitation_copied	La kopi ia ka jingkhot
+msg_invitation_copied_join	La kopi ia ka jingkhot. Pynshong ia ka ha kawei pat ka tiar hapoh Iasoh.
+msg_public_key_copied	La kopi ia ka kunji paidbah
+msg_point_camera	Pyntrai ia ka kamera sha ka QR jingkhot…
+msg_scan_stopped	Ka scan ka la ieng
+msg_no_picture_chosen	Ym shym la jied dur
+msg_no_picture_was_chosen	Ym shym la jied ei ei ka dur.
+msg_no_file_chosen	Ym shym la jied ei ei ka file.
+msg_no_qr_in_picture	Ym don ka code QR ha kata ka dur
+msg_qr_scan_not_available	Ka scan QR da ka kamera kam don ha kane ka tiar
+msg_qr_picture_not_available	Ka jingpule dur QR kam don ha kane ka tiar
+msg_picture_too_large	Ka dur ka khraw palat ban scan.
+msg_picture_resolution_too_high	Ka resolution jong ka dur ka khraw palat ban scan.
+msg_empty_picture	Ka dur ka kyllain.
+msg_file_path_not_allowed	Ym ailad ia kata ka lynti file.
+msg_chosen_file_too_large	Ka file ba la jied ka khraw palat ia {mb} MB
+msg_file_queued	Ka file ka dang ap ban phah
+msg_downloading	Dang download
+msg_resent	La phah biang
+msg_opened	La plie
+msg_playing	Dang sawa
+msg_stopped	La ieng
+msg_saved_to	La pynsah ha {path}
+msg_saved_to_downloads_as	La pynsah ha Downloads kum {name}
+msg_could_not_save_attachment	Ym lah ban pynsah ia ka file: {error}
+msg_attachment_missing	Ka file kam don
+msg_attachment_too_large_to_save	Ka file ka khraw palat ban pynsah
+msg_attachment_too_large	Ka file ka khraw palat.
+msg_attachment_empty	Ka file ka kyllain.
+msg_attachment_offer_expired	Kane ka file kam lah ban ioh shuh — ka por jong ka ka la kut.
+msg_attachment_offer_not_found	Ym shem ia kane ka file.
+msg_attachment_fetch_in_progress	Kane ka file ka dang download.
+msg_file_not_on_device	Kata ka file ka ym pat don ha kane ka tiar.
+msg_no_failed_to_resend	Ym don jingthoh ba kyllon ban phah biang.
+msg_recording_too_short	Ka jingrekod ka lyngkot palat
+msg_recording_discarded	La weng ia ka jingrekod
+msg_recording_empty	Ka jingrekod ka kyllain.
+msg_voice_note_sent	La phah ia ka jingthoh sur
+msg_microphone_on	Ka mic la pynlong
+msg_microphone_off	Ka mic la pyniap
+msg_microphone_unavailable	Ka mic kam don
+msg_no_microphone	Ym shem ia ka mic.
+msg_no_speaker	Ym shem ia ka speaker.
+msg_no_output_device	Ym shem ia ka tiar ban pynsawa.
+msg_no_camera	Ym shem ia ka kamera.
+msg_camera_still_stopping	Ka kamera ka dang ieng — pruh biang
+msg_camera_flip_android_only	Ka jingkylla kamera ka don tang ha Android ha ka por khot da video
+msg_no_video_camera_to_flip	Ym don ka kamera video ba dang trei ban kylla
+msg_no_active_call	Ym don khot ba dang iaid
+msg_no_active_call_lower	Ym don khot ba dang iaid.
+msg_no_incoming_call	Ym don khot ba wan
+msg_no_call_to_accept	Ym don khot ban kdew.
+msg_no_outgoing_call	Ym don khot ba phi khot.
+msg_call_already_active	Ka khot bad kane ka kontak ka dang iaid.
+msg_too_many_calls	Bun palat ki khot ba dang iaid.
+msg_peer_busy	U briew u ym lah mynta.
+msg_no_connect_session	Ym pat iasoh bad uta u briew.
+msg_no_connect_session_wait	Ym pat iasoh bad uta u briew — ap haduh ba la iasoh.
+msg_message_empty	Ka jingthoh ka kyllain.
+msg_message_body_empty	Ym don ei ei ha ka jingthoh.
+msg_public_key_invalid	Ka kunji paidbah kam biang.
+msg_invalid_peer	Kane ka kontak kam biang.
+msg_invalid_recipient	U nongioh um biang.
+msg_peer_is_self	Phi ym lah ban pyndap ia lade — donkam ka jingithuh kawei pat.
+msg_not_an_invite	Kane kam long ka jingkhot Ghal Bol.
+msg_invite_too_long	Ka link jingkhot ka jrong palat.
+msg_not_unlocked	Ym pat plie.
+msg_identity_not_unlocked	Ka jingithuh ka ym pat plie.
+msg_delivery_stopped	Ka jingpynpoi ka la ieng.
+msg_p2p_not_running	Ka jingiasoh beit kam dang trei.
+msg_not_available	Kam don.
+msg_status_cleared	La pynkhuid ia ka status
+msg_status_saved	La pynsah ia ka status: {status}
+msg_display_name_cleared	La pynkhuid ia ka kyrteng
+msg_display_name_saved	La pynsah ia ka kyrteng — ki jingkhot thymmai kin kynthup ia ka
+msg_ttl_extended	La pynjrong ia ka TTL
+msg_no_log_lines	Ym pat don log.
+msg_delivery_mailbox	Ka mailbox jingpynpoi
+msg_delivery_connected	La iasoh: {connected}
+msg_delivery_url	Address: {url}
+msg_delivery_quota	Ka jaka: {used} / {total} ({percent}%)
+msg_delivery_stored	Ki jingthoh ba la buh: {count}
+msg_alternate_path	Dang pyndonkam kawei pat ka lynti ban poi sha Ghal Bol.
+msg_no_network	Ym don network — ki jingthoh kin ap haduh ba ka tiar ka iasoh.
+msg_network_blocked_locally	Kane ka network ka paw kum ba la khang hangne (login Wi‑Fi ne DNS). Ki jingthoh kin ap.
+msg_hosts_blocked	Ki server Ghal Bol ki paw kum ba la khang ha kane ka network. Dang pruh kawei pat ka lynti lada Tor ka don.
+msg_delivery_offline	Ka jingpynpoi kam iasoh — ka jingthoh ka ap; u briew un ioh ia ka haba ka mailbox ka lah ban poi.
+msg_delivery_offline_error	Ka jingpynpoi kam iasoh — ka jingthoh ka ap. {error}
+msg_queued_until_online	Ka ap haduh ba ka iasoh
+msg_banner_incoming	Khot ba wan · {name}
+msg_banner_calling	Dang khot ia {name}…
+msg_banner_connecting	Dang iasoh · {name}
+msg_banner_voice	Khot da sur · {name} · Pynrieh na u nongphah haduh u nongioh
+msg_banner_video	Khot da video · {name} · Pynrieh na u nongphah haduh u nongioh
+msg_calling	Dang khot…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Jingthoh sur {time}
+msg_preview_available	Don
+msg_preview_busy	Ym lah
+msg_preview_away	Ym don hangne
+msg_preview_in_call	Dang khot
+msg_call_voice	Khot da sur
+msg_call_video	Khot da video
+msg_call_missed_voice	Khot da sur ba la duh
+msg_call_missed_video	Khot da video ba la duh
+msg_call_cancelled	{kind} · la pynsangeh
+msg_call_duration	{kind} · {time}

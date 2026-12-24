@@ -1,0 +1,128 @@
+# tg. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Меню
+close	Пӯшидан
+nav_site	Сайт
+nav_messenger	Паёмрасон
+nav_linux	Linux
+privacy	Махфият
+nav_play	Play Store
+login	Воридшавӣ
+play	Play
+home	Асосӣ
+account	Аккаунт
+logout	Баромадан
+terms	Шартҳо
+support	Дастгирӣ
+data_deletion	Нест кардани додаҳо
+cancellation	Бекоркунӣ
+about	Дар бораи мо
+back_home	Бозгашт ба асосӣ
+anonymous	Беном
+home_title	Ghal Bol — паёмрасони рамзгузорӣ
+hero_title	Сӯҳбати рамзгузоришуда, ки аз они шумост.
+hero_lede	Матн ва зангҳои овоз/видеои 1:1 — бе рақами телефон, калидҳо ва транскриптҳо дар дастгоҳи шумо.
+cta_see	Паёмрасонро бинед
+cta_play	Дар Play гиред
+hero_alt	Ghal Bol: дар вақти воқеӣ, хусусӣ, паём ва занг аз дастгоҳ ба дастгоҳ
+product_eyebrow	Маҳсул
+product_title	Паёмрасони Ghal Bol
+product_lead	Маҳсуле, ки зери бренди Ghal Bol мебарояд — матни рамзгузорӣ аз дастгоҳ ба дастгоҳ, тасдиқи расонидан ва хондан, ва зангҳои зотии овоз ва видео байни ҳамсолони онлайн. Номи оммавии барнома Ghal Bol (com.ghalbol) аст.
+feat_e2e_title	Сӯҳбат аз канор то канор
+feat_e2e_body	Паёмҳо дар дастгоҳи шумо мӯҳр мешаванд. Қуттии расонидан то тасдиқи гиранда танҳо матни ношаффофи рамзро нигоҳ медорад.
+feat_call_title	Зангҳои овоз ва видео
+feat_call_body	Зангҳо ҳангоми имкон аз дастгоҳ ба дастгоҳ дар LAN мепайванданд, вагарна тавассути пули сабуки ҳамоҳангӣ, ки медиаро ҳеҷ гоҳ рамзкушоӣ намекунад.
+feat_id_title	Ҳувияти дастгоҳ
+feat_id_body	Ҳар насб ҳувияти криптографии маҳаллӣ месозад. Бо QR ё пайванд даъват кунед — бе рақами телефон ва бе вуруди иҷтимоӣ.
+cta_google_play	Google Play
+cta_linux_dl	Боргирии Linux
+invite_eyebrow	Ghal Bol · Даъватҳо
+invite_band_title	Як бор скан кунед. Вақте онлайн ҳастед, пайванд шавед.
+invite_lead	Меҳмон QR-и мизбонро скан мекунад (ё пайванди даъватро мекушояд). Меҳмон калиди оммавии мизбонро нигоҳ медорад ва занг мезанад. QR аз ҳар ду тараф ҳеҷ гоҳ лозим нест.
+invite_step1	Пайванди https://ghalbol.com/connect/… ё QR-ро аз Даъват дар Ghal Bol мубодила кунед.
+invite_step2	Онҳо онро дар Ghal Bol мекушоянд (ё аввал аз Play / Linux насб мекунанд).
+invite_step3	Вақте ҳар ду дастрасанд, сӯҳбат ва зангҳо мепайванданд — барои зангҳо роҳҳои LAN ва WAN мувозӣ мераванд.
+plat_eyebrow	Ghal Bol · Платформаҳо
+plat_title	Имрӯз Android ва Linux
+plat_lead	Бастаҳои Windows аз ҳамон фазои корӣ сохта мешаванд. Боргирии оммавӣ дар ин сайт бастаи мизи кории Linux аст; Android дар Google Play ҳамчун com.ghalbol мебарояд.
+plat_android	Android
+plat_android_body	Ghal Bol-ро аз Play насб кунед. App Links тасдиқшуда даъватҳоро ҳангоми имкон рост ба барнома мекушоянд.
+cta_open_play	Кушодани Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Бойгонии нашрро кушоед, баъд ./install.sh (барои ҳар корбар) ё ./run.sh барои озмоиш дар ҷо.
+names_eyebrow	Номҳо
+names_title	Нишони тиҷоратӣ, ширкат, бренд
+names_body	Gotigin нишони тиҷоратӣ аст (Ҷое, ки технология бо кашфиёт вомехӯрад). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ширкат аст. Ghal Bol бренди маҳсулоти муошират аст; ин сайт ghalbol.com аст. Паёмрасон он чизест, ки имрӯз мебарояд. Номҳои баста ва домен ghalbol мемонанд — як калима. Бренди ҷудогонаи camel-case нест.
+linux_eyebrow	Мизи корӣ
+linux_title	Ghal Bol барои Linux
+linux_lead	Бастаи истеҳсолии x86_64. Бойгониро кушоед ва ./install.sh (барои ҳар корбар, ба ~/.local) ё ./run.sh-ро барои озмоиш дар ҷо иҷро кунед.
+linux_download	Бастаи Linux-ро боргирӣ кунед
+invite_kicker	Даъват
+invite_h1	Ба Ghal Bol ҳамроҳ шавед
+invite_embedded_title	Дар дохили барномаи дигар кушода шуд (масалан WhatsApp)
+invite_embedded_body	Ин мурургари дарунсохт Ghal Bol-ро кушода наметавонад. Менюро пахш кунед ва ин саҳифаро дар Chrome кушоед, ё пайванди барномаро нусха бардошта дар Ghal Bol → Ҳамроҳ шавед гузоред.
+invite_hint	Дар поён Кушодан дар Ghal Bol-ро пахш кунед. Агар чизе нашавад, пайванди барномаро нусха бардошта дар Ghal Bol (Ҳамроҳ шавед) гузоред.
+invite_open	Кушодан дар Ghal Bol
+copy_web	Пайванди веб нусха бардоштан
+copy_app	Пайванди барнома нусха бардоштан
+invite_install	Барномаро насб кардан
+invite_bad	Пайванде мисли https://ghalbol.com/connect/<public_key_hex> истифода баред
+copy_done	{label} нусха бардошта шуд
+copy_prompt	Ин {label} нусха бардоред
+label_web	Пайванди веб
+label_app	Пайванди барнома
+acct_page_title	Аккаунт — Ghal Bol
+acct_home_aria	Асосии Ghal Bol
+acct_nav_aria	Асосӣ
+acct_lede	Барои Ghal Bol ворид шавед. Имконоти пурра — почтаи электронӣ, Google, Microsoft, GitHub ё телефон.
+acct_continue_with	Бо почтаи электронӣ, провайдер ё телефон давом диҳед.
+email	Почтаи электронӣ
+acct_name_optional	Ном (ихтиёрӣ)
+acct_password	Парол
+acct_continue	Давом додан
+acct_or_continue	ё бо ин давом диҳед
+acct_federated	Воридшавии муттаҳид
+acct_phone	Телефон
+acct_mobile	Рақами мобилӣ
+acct_phone_placeholder	+91…
+acct_send_sms	Фиристодани рамзи SMS
+acct_sms_code	Рамзи SMS
+acct_confirm_code	Тасдиқи рамз
+acct_signed_in	Ворид шудед
+acct_signed_in_as	Ворид шуда ҳамчун
+acct_status_label	Ҳолат
+acct_resend_verify	Номаи тасдиқро бори дигар фиристед
+acct_sign_out	Баромадан
+err_invalid_email	Суроғаи дурусти почтаи электрониро ворид кунед.
+err_weak_password	Паролеро истифода баред, ки на камтар аз 6 аломат дошта бошад.
+err_wrong_password	Парол нодуруст аст.
+err_invalid_credential	Почта ё парол нодуруст аст.
+err_popup_closed	Равзанаи воридшавӣ баста шуд.
+err_cancelled	Воридшавӣ бекор карда шуд.
+err_unauthorized_domain	Ин домен барои Firebase Auth иҷозат надорад.
+err_not_allowed	Ин усули воридшавӣ ҳоло фаъол нашудааст.
+err_too_many	Кӯшишҳо аз ҳад зиёданд. Баъдтар боз кӯшиш кунед.
+err_invalid_phone	Рақами пурраи телефонро бо рамзи кишвар истифода баред (масалан +91…).
+err_bad_code	Ин рамзи SMS нодуруст аст ё мӯҳлаташ гузаштааст.
+err_generic	Хатое рух дод.
+acct_no_email	(почтаи электронӣ нест)
+acct_email_verified	Почта тасдиқ шуд
+acct_email_unverified	Почта ҳанӯз тасдиқ нашудааст — қуттии воридотиро санҷед
+acct_phone_signed_in	Бо телефон ворид шуд
+acct_you_are_in	Шумо ворид шудед.
+acct_verify_sent	Номаи тасдиқ фиристода шуд — қуттии воридотро бинед
+notfound_title	Саҳифа ёфт нашуд — Ghal Bol
+notfound_h1	Саҳифа ёфт нашуд
+notfound_body	Дар ин нишонӣ чизе нест. Пайванди даъват мисли ghalbol.com/connect/… менамояд — тафтиш кунед, ки пурра нусха бардошта шудааст.
+acct_auth_timeout	Ба хадамоти воридшавӣ пайваст шудан нашуд. Пайвасти интернетро санҷед ва саҳифаро нав кунед.
+acct_sms_expired	Сессияи SMS ба охир расид — рамзи нав дархост кунед.
+lang_search_placeholder	Ҷустуҷӯ дар {n} забон…
+lang_search_label	Ҷустуҷӯи забонҳо
+lang_no_match	Натиҷаи мувофиқ нест
+boot_loading	Бор карда мешавад…
+boot_loading_pct	Бор карда мешавад {n}%
+boot_starting	Оғоз мешавад…
+boot_slow	Бо пайвасти суст ин метавонад каме бештар вақт гирад.
+boot_failed	Ин саҳифаро бор кардан нашуд. Пайвастро санҷед.
+boot_failed_start	Ин саҳифаро оғоз кардан нашуд. Саҳифаро бе кэш пурра аз нав бор карда бинед.
+boot_no_webgl	Ин саҳифа ба WebGL ниёз дорад, аммо он дар ин браузер хомӯш карда шудааст.
+boot_reload	Аз нав бор кардан

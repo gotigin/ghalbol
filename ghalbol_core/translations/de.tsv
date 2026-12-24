@@ -1,0 +1,365 @@
+# German — Deutsch (de). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Entsperren
+new_chat	Neuer Chat
+my_invitation	Meine Einladung
+join	Beitreten
+contacts	Kontakte
+blocked_short	Blockiert
+delivery_short	Zustellung
+app_log	App-Protokoll
+private_key	Privater Schlüssel
+backup_short	Sicherung
+password_short	Passwort
+about_short	Info
+language	Sprache
+lock	Sperren
+log_out	Abmelden
+older_messages	Ältere Nachrichten
+voice_call	Sprachanruf
+video_call	Videoanruf
+accept	Annehmen
+mute	Stumm
+end_call	Auflegen
+block	Blockieren
+voice_note	Sprachnachricht
+choose_file_short	Datei wählen
+send	Senden
+scan_qr	QR scannen
+qr_picture	QR-Bild
+chats	Chats
+invite	Einladen
+settings	Einstellungen
+remove	Entfernen
+share	Einladung teilen
+paste	Einladungslink einfügen
+paste_body	Fügen Sie einen ghalbol://- oder https://ghalbol.com/connect/-Link ein.
+add	Kontakt per öffentlichem Schlüssel hinzufügen
+add_body	Der Gast speichert den öffentlichen Schlüssel des Gastgebers. Der Gastgeber braucht Ihren nicht zuerst.
+none	Noch keine Kontakte
+blocked	Blockierte Kontakte
+blocked_empty	Keine blockierten Kontakte. Fügen Sie unten einen öffentlichen Schlüssel ein, um jemanden aus Ihrer Liste zu blockieren.
+blocked_help	Fügen Sie unten einen öffentlichen Schlüssel ein und tippen Sie auf „Blockierung umschalten“, um die Blockierung aufzuheben.
+tap_to_resend	Zum erneuten Senden tippen
+decline	Ablehnen
+flip_camera	Kamera wechseln
+camera_on	Kamera an
+camera_off	Kamera aus
+delivery	Zustellspeicher
+log	App-Protokoll
+key	Privater Schlüssel
+key_body	Geben Sie unten Ihr App-Passwort ein und zeigen Sie dann den Schlüssel an. Tun Sie das nur, wenn niemand zusieht.
+backup	Sicherung exportieren
+backup_body	Speichert den verschlüsselten Schlüsselspeicher. Zum Entsperren auf einem anderen Gerät brauchen Sie weiterhin Ihr App-Passwort.
+password	Passwort ändern
+password_body	Geben Sie Ihr aktuelles App-Passwort und dann zweimal das neue Passwort ein. Ältere Sicherungen nutzen weiterhin das alte Passwort – exportieren Sie danach eine neue Sicherung.
+about	Über Ghal Bol
+about_body	Ende-zu-Ende-verschlüsselter Messenger. Jedes Gerät speichert seinen eigenen Verlauf.
+no_status	Kein Status festgelegt
+save_backup	Sicherung speichern
+save_backup_body	Speichern Sie die verschlüsselte Sicherung, bevor Sie chatten. Ohne sie und Ihr App-Passwort lässt sich diese Identität nicht wiederherstellen.
+back	Zurück
+join_go	Beitreten
+add_go	Kontakt hinzufügen
+add_short	Hinzufügen
+toggle	Blockierung umschalten
+refresh	Aktualisieren
+show_key	Schlüssel anzeigen
+save	Sicherung speichern
+change	Passwort ändern
+save_status	Status speichern
+speaker	Lautsprecher
+speaker_off	Lautsprecher aus
+must_save	Speichern Sie die Sicherung, bevor Sie fortfahren.
+enter_password	Geben Sie zuerst das App-Passwort für diese Sicherung ein.
+choose_file	Wählen Sie eine Sicherungsdatei des Schlüsselspeichers.
+press_back_again_exit	Zum Beenden erneut „Zurück“ drücken
+added	Kontakt hinzugefügt
+saved_prefix	Gespeichert
+create_identity	Identität erstellen
+import_identity	Identität importieren
+hint_unlock	Geben Sie Ihr Passwort ein, um dieses Gerät zu entsperren.
+hint_unlock_long	Geben Sie Ihr Passwort ein, um dieses Gerät zu entsperren. Das App-Passwort verschlüsselt Ihre Identität auf diesem Gerät und wird nie an einen Server gesendet.
+hint_create	Wählen Sie ein Passwort und einen Algorithmus. Das App-Passwort verschlüsselt Ihre Identität auf diesem Gerät und wird nie an einen Server gesendet.
+hint_import_key	Fügen Sie einen privaten Schlüssel ein und wählen Sie seinen Algorithmus (secp256k1, ed25519 oder ecdsa-p256).
+import_existing_key	Vorhandenen Schlüssel importieren
+create_new_identity	Neue Identität erstellen
+password_hint	Passwort
+private_key_hex	Privater Schlüssel (Hex)
+show	Anzeigen
+hide	Ausblenden
+unlock_with_biometrics	Mit Biometrie entsperren
+delete_identity	Identität auf diesem Gerät löschen
+import_keystore_backup	Sicherung des Schlüsselspeichers importieren
+import_backup_body	Fügen Sie das vollständige JSON des Schlüsselspeichers ein (die als ghalbol-keystore.json gespeicherte Datei). Verwenden Sie dasselbe App-Passwort wie beim Entsperren.
+import	Importieren
+choose_keystore_backup	Sicherung des Schlüsselspeichers wählen
+still_unlocking	Wird noch entsperrt…
+unlocking	Wird entsperrt…
+waiting_for_biometrics	Warte auf Biometrie…
+locked_hint	Geben Sie Ihr Passwort ein, um die Chats anzuzeigen. Die Netzwerkverbindung bleibt bestehen.
+save_backup_first_body	Diese Identität existiert nur auf diesem Gerät, bis Sie eine verschlüsselte Sicherung exportieren. Speichern Sie sie und bewahren Sie die Datei zusammen mit Ihrem App-Passwort auf.
+search_contacts	Kontakte suchen…
+no_chats_yet	Noch keine Chats
+no_chats_body	Scannen Sie einen QR-Code oder fügen Sie eine Einladung ein, um einen 1:1-Chat zu beginnen.
+no_matches	Keine Treffer
+try_different_search	Versuchen Sie eine andere Suche.
+select_a_chat	Chat auswählen
+tap_to_open_chat	Zum Öffnen tippen
+you_key	Sie  {key}
+you	Sie
+contact	Kontakt
+unknown	Unbekannt
+message	Nachricht
+no_messages_yet	Noch keine Nachrichten
+scan	Scannen
+trust_unknown_text	Sie haben diese Person noch nicht hinzugefügt.
+download	Herunterladen
+open	Öffnen
+save_short	Speichern
+file	Datei
+downloaded	Heruntergeladen
+downloading	Wird heruntergeladen…
+tap_download	Auf „Herunterladen“ tippen
+playing	Wird abgespielt
+voice_note_secs	Sprachnachricht  {secs} s
+voice_note_progress	Sprachnachricht  {elapsed} / {total}
+release_to_send	{time} · zum Senden loslassen
+unmute	Ton an
+send_a_file	Datei senden
+joining	Beitritt läuft…
+contacts_pane_body	Personen, mit denen Sie chatten. Per öffentlichem Schlüssel hinzufügen, umbenennen oder entfernen. Blockieren gilt nur auf diesem Gerät.
+nav_contacts	Kontakte — per öffentlichem Schlüssel hinzufügen, umbenennen oder entfernen
+nav_blocked	Blockierte Kontakte — Personen, die Sie auf diesem Gerät blockiert haben
+contacts_help_no_chat	Öffnen Sie zuerst einen Chat, um diesen Kontakt umzubenennen oder zu entfernen. Geben Sie unter Anzeigename einen neuen Namen ein und tippen Sie zum Umbenennen auf Speichern; lassen Sie den Namen leer und tippen Sie auf Speichern, um ihn zu entfernen.
+contacts_help_open_chat	Offener Chat: {key}\nNeuen Namen unter Anzeigename eingeben → Speichern zum Umbenennen.\nNamen löschen und Speichern zum Entfernen.
+invite_pane_body	Teilen Sie Ihre Einladung, damit ein Gast Ihren öffentlichen Schlüssel speichern und Sie anrufen kann. Sie brauchen seinen nicht zuerst.
+show_qr_invitation	QR-Einladung anzeigen
+copy_invitation_link	Einladungslink kopieren
+copy_public_key	Öffentlichen Schlüssel kopieren
+join_someone	Jemandem beitreten
+nav_paste_invite	Einladungslink oder ghalbol://-URI einfügen
+nav_scan_invite	Einladungs-QR mit der Kamera scannen
+nav_qr_picture	Über ein QR-Bild beitreten — PNG oder JPEG
+your_qr_invitation	Ihre QR-Einladung
+invite_qr_body	Der QR-Code enthält Ihre https://ghalbol.com-Einladung (öffentlicher Schlüssel und Anzeigename). Die andere Person tippt auf Beitreten und scannt diesen Code oder fügt den Link ein.
+copy_link	Link kopieren
+invitation_link	Einladungslink
+scan_body	Richten Sie die Kamera auf einen Ghal Bol-Einladungs-QR (https://ghalbol.com/connect/… oder ghalbol://). Unten sehen Sie die Vorschau; der Scan läuft, bis eine Einladung erkannt wird oder Sie auf Zurück tippen.
+scan_again	Erneut scannen
+choose_qr_picture	QR-Bild wählen
+pictures	Bilder
+your_identity	Ihre Identität
+identity_blurb	QR-Codes und Einladungslinks enthalten den öffentlichen Schlüssel Ihrer Identität — keine IP-Adressen. Nachdem jemand Sie hinzugefügt hat, findet die App Sie über den Koordinationsdienst, dasselbe WLAN oder wenn Sie sich mit der Person verbinden.
+identity_detail	Namensraum: {namespace}\nIdentität (zum Teilen):\n{key}
+display_name_title	Anzeigename in Einladungen
+display_name_help	Optionaler Name, den Gäste sehen, wenn sie Ihren QR-Code scannen. Wird auf diesem Gerät gespeichert.
+your_name_optional	Ihr Name (optional)
+save_display_name	Anzeigenamen speichern
+backup_title	Sicherung und privater Schlüssel
+nav_show_key	Privaten Schlüssel anzeigen
+nav_export_backup	Sicherung exportieren
+nav_change_password	Passwort ändern
+enable_biometric_unlock	Biometrisches Entsperren aktivieren
+disable_biometric_unlock	Biometrisches Entsperren deaktivieren
+secret_help	Zum Anzeigen des Geheimnisses ist das App-Passwort nötig. Bewahren Sie Sicherungen zusammen mit Ihrem Passwort auf.
+nav_language	Sprache — Anzeigesprache dieser App
+nav_delivery	Zustellspeicher
+nav_log	App-Protokoll — Diagnose dieser Sitzung
+nav_about	Erreichbarkeit und Info
+language_body	Wählen Sie die Sprache dieser App. Für die Namen in Originalschrift werden die mitgelieferten Schriftarten benötigt.
+current_password	Aktuelles Passwort
+new_password	Neues Passwort
+confirm_new_password	Neues Passwort bestätigen
+paste_keystore_backup	JSON-Sicherung des Schlüsselspeichers einfügen
+public_key	Öffentlicher Schlüssel
+display_name	Anzeigename
+custom_status	Eigener Status
+status_available	Verfügbar
+status_busy	Beschäftigt
+status_away	Abwesend
+status_in_call	Im Gespräch
+clear	Löschen
+biometric_unlock	Biometrisches Entsperren
+biometric_body	Geben Sie Ihr App-Passwort ein und bestätigen Sie dann mit Fingerabdruck oder Gesicht. Ihr Passwort bleibt verschlüsselt im Android Keystore; Sie können jederzeit auch mit Ihrem Passwort entsperren.
+enable	Aktivieren
+loading_delivery_mailbox	Zustellpostfach wird geladen…
+extending_ttl	TTL wird verlängert…
+changing_password	Passwort wird geändert…
+notify_new_message	Neue Nachricht
+notify_voice_message	Sprachnachricht
+notify_file	Datei
+notify_open_app	Ghal Bol öffnen
+notify_incoming_call	Eingehender Anruf
+notify_calling	{name} ruft an
+notify_calling_tap_desktop	{name} ruft an — tippen, um in Ghal Bol anzunehmen
+notify_unlock_to_receive	Geben Sie Ihr Passwort ein, um Nachrichten zu empfangen
+notify_boot_title	Ghal Bol ist aus — Sie können keine Nachrichten oder Anrufe empfangen
+notify_boot_body	Ihr Telefon wurde neu gestartet, daher wurde Ghal Bol beendet. Tippen Sie hier, um es zu öffnen und zu entsperren. Bis dahin erreichen Sie keine neuen Nachrichten und Anrufe.
+notify_update_title	Ghal Bol wurde aktualisiert — öffnen Sie es, um weiter Nachrichten zu erhalten
+notify_update_body	Das Update hat Ghal Bol geschlossen. Tippen Sie hier, um es zu öffnen und zu entsperren. Bis dahin erreichen Sie keine neuen Nachrichten und Anrufe.
+biometric_prompt_title	Ghal Bol entsperren
+biometric_prompt_subtitle	Mit Biometrie bestätigen
+biometric_use_password	Passwort verwenden
+fmt_error_detail	{reason} ({detail})
+err_camera	Die Kamera konnte nicht verwendet werden.
+err_video	Das Video konnte nicht gesendet oder angezeigt werden.
+err_sound	Ton konnte nicht aufgenommen oder abgespielt werden.
+err_voice_note	Die Sprachnachricht konnte nicht aufgenommen, gesendet oder abgespielt werden.
+err_call	Der Anruf konnte nicht verbunden oder fortgesetzt werden.
+err_file	Die Datei konnte nicht gesendet, empfangen oder gespeichert werden.
+err_picture	Das Bild konnte nicht gelesen werden.
+err_invite	Diese Einladung konnte nicht gelesen werden.
+err_identity	Ihre Identität konnte nicht geöffnet oder gespeichert werden.
+err_security	Eine Sicherheitsprüfung ist fehlgeschlagen.
+err_network	Das Ghal Bol-Netzwerk ist nicht erreichbar.
+err_message	Die Nachricht konnte nicht verarbeitet werden.
+err_storage	Daten auf diesem Gerät konnten nicht gelesen oder geschrieben werden.
+err_other	Etwas ist schiefgelaufen.
+msg_algorithm_line	Algorithmus: {name}
+msg_app_password_required	Das App-Passwort ist erforderlich.
+msg_app_password_too_long	Das App-Passwort ist zu lang.
+msg_app_namespace_required	Der App-Namensraum ist erforderlich.
+msg_invalid_app_namespace	Ungültiger App-Namensraum.
+msg_too_many_unlock_attempts	Zu viele Entsperrversuche. Versuchen Sie es gleich noch einmal.
+msg_wrong_password	Falsches Passwort oder die gespeicherten Daten sind beschädigt.
+msg_biometric_not_available	Biometrisches Entsperren ist nicht verfügbar.
+msg_biometric_enabled	Biometrisches Entsperren ist aktiviert. Sie können es auf dem Identitätsbildschirm nutzen.
+msg_identity_deleted	Identität von diesem Gerät gelöscht
+msg_backup_imported	Sicherung importiert
+msg_backup_saved_path	Gespeichert unter {path}. Bewahren Sie diese Datei und Ihr App-Passwort auf. Ältere Sicherungen nutzen weiterhin das Passwort, mit dem sie exportiert wurden.
+msg_backup_saved_downloads	Als ghalbol-keystore.json in „Downloads“ gespeichert (auch in den App-Dateien). Bewahren Sie diese Datei und Ihr App-Passwort auf. Ältere Sicherungen nutzen weiterhin das Passwort, mit dem sie exportiert wurden.
+msg_backup_file_too_large	Die Sicherungsdatei ist größer als {mb} MB
+msg_backup_paste_too_large	Die eingefügte Sicherung ist größer als {mb} MB
+msg_paste_keystore_backup	Fügen Sie die JSON-Sicherung des Schlüsselspeichers ein.
+msg_not_a_backup_json	Das sieht nicht nach einer JSON-Sicherung eines Ghal Bol-Schlüsselspeichers aus.
+msg_not_a_backup_file	Diese Datei ist keine JSON-Sicherung eines Schlüsselspeichers.
+msg_reveal_key_warning	Wer diesen Schlüssel und Ihr Passwort hat, kann diese Identität kontrollieren.
+msg_password_changed	Passwort geändert. Exportieren Sie eine neue Sicherung. Ältere Sicherungen nutzen weiterhin das alte Passwort.
+msg_enter_current_and_new	Geben Sie das aktuelle und ein neues Passwort ein.
+msg_passwords_do_not_match	Neues Passwort und Bestätigung stimmen nicht überein.
+msg_choose_different_password	Wählen Sie ein anderes Passwort.
+msg_still_changing_password	Passwort wird noch geändert…
+msg_unlock_to_send	Entsperren Sie, um Nachrichten zu senden.
+msg_unlock_app_to_send	Entsperren Sie die App, um Nachrichten zu senden.
+msg_select_chat_first	Wählen Sie zuerst einen Chat
+msg_message_too_long	Die Nachricht ist zu lang (max. {kb} KB).
+msg_could_not_load_chat	Chat konnte nicht geladen werden: {error}
+msg_network_error	Netzwerk: {error}
+msg_paste_invitation	Fügen Sie einen Einladungslink ein.
+msg_join_in_progress	Der Beitritt läuft bereits.
+msg_could_not_start_join	Beitritt konnte nicht gestartet werden.
+msg_joined	Beigetreten: {key}
+msg_contact_added	Kontakt hinzugefügt
+msg_added	Hinzugefügt
+msg_removed	Entfernt
+msg_renamed	Umbenannt
+msg_blocked	Blockiert
+msg_unblocked	Blockierung aufgehoben
+msg_open_chat_first	Öffnen Sie zuerst einen Chat, um diesen Kontakt umzubenennen oder zu entfernen.
+msg_invitation_link_empty	Der Einladungslink ist leer.
+msg_invitation_copied	Einladung kopiert
+msg_invitation_copied_join	Einladung kopiert. Fügen Sie sie auf dem anderen Gerät unter Beitreten ein.
+msg_public_key_copied	Öffentlicher Schlüssel kopiert
+msg_point_camera	Richten Sie die Kamera auf einen Einladungs-QR…
+msg_scan_stopped	Scan beendet
+msg_no_picture_chosen	Kein Bild ausgewählt
+msg_no_picture_was_chosen	Es wurde kein Bild ausgewählt.
+msg_no_file_chosen	Es wurde keine Datei ausgewählt.
+msg_no_qr_in_picture	Kein QR-Code in diesem Bild
+msg_qr_scan_not_available	QR-Scan mit der Kamera ist auf diesem Gerät nicht verfügbar
+msg_qr_picture_not_available	QR-Codes aus Bildern lesen ist auf diesem Gerät nicht verfügbar
+msg_picture_too_large	Das Bild ist zu groß zum Scannen.
+msg_picture_resolution_too_high	Die Bildauflösung ist zu hoch zum Scannen.
+msg_empty_picture	Das Bild ist leer.
+msg_file_path_not_allowed	Dieser Dateipfad ist nicht erlaubt.
+msg_chosen_file_too_large	Die gewählte Datei ist größer als {mb} MB
+msg_file_queued	Datei in der Warteschlange
+msg_downloading	Wird heruntergeladen
+msg_resent	Erneut gesendet
+msg_opened	Geöffnet
+msg_playing	Wird abgespielt
+msg_stopped	Gestoppt
+msg_saved_to	Gespeichert unter {path}
+msg_saved_to_downloads_as	In „Downloads“ gespeichert als {name}
+msg_could_not_save_attachment	Anhang konnte nicht gespeichert werden: {error}
+msg_attachment_missing	Die Anhangsdatei fehlt
+msg_attachment_too_large_to_save	Der Anhang ist zu groß zum Speichern
+msg_attachment_too_large	Die Anhangsdatei ist zu groß.
+msg_attachment_empty	Der Anhang ist leer.
+msg_attachment_offer_expired	Das Dateiangebot ist abgelaufen.
+msg_attachment_offer_not_found	Das Dateiangebot wurde nicht gefunden.
+msg_attachment_fetch_in_progress	Der Anhang wird bereits abgerufen.
+msg_file_not_on_device	Diese Datei ist noch nicht auf diesem Gerät.
+msg_no_failed_to_resend	Es gibt keine fehlgeschlagene Nachricht zum erneuten Senden.
+msg_recording_too_short	Aufnahme zu kurz
+msg_recording_discarded	Aufnahme verworfen
+msg_recording_empty	Die Aufnahme ist leer.
+msg_voice_note_sent	Sprachnachricht gesendet
+msg_microphone_on	Mikrofon an
+msg_microphone_off	Mikrofon aus
+msg_microphone_unavailable	Mikrofon nicht verfügbar
+msg_no_microphone	Kein Mikrofon gefunden.
+msg_no_speaker	Kein Lautsprecher gefunden.
+msg_no_output_device	Kein Standard-Audioausgang gefunden.
+msg_no_camera	Keine Kamera gefunden.
+msg_camera_still_stopping	Die Kamera wird noch beendet — versuchen Sie es erneut
+msg_camera_flip_android_only	Kamerawechsel ist nur unter Android während eines Videoanrufs möglich
+msg_no_video_camera_to_flip	Keine aktive Videokamera zum Wechseln
+msg_no_active_call	Kein aktiver Anruf
+msg_no_active_call_lower	Es gibt keinen aktiven Anruf.
+msg_no_incoming_call	Kein eingehender Anruf
+msg_no_call_to_accept	Es gibt keinen Anruf zum Annehmen.
+msg_no_outgoing_call	Es gibt keinen ausgehenden Anruf.
+msg_call_already_active	Mit diesem Kontakt läuft bereits ein Anruf.
+msg_too_many_calls	Zu viele aktive Anrufe.
+msg_peer_busy	Die andere Person ist beschäftigt.
+msg_no_connect_session	Noch keine Verbindung zu dieser Person.
+msg_no_connect_session_wait	Noch keine Verbindung zu dieser Person — warten Sie, bis sie besteht.
+msg_message_empty	Die Nachricht ist leer.
+msg_message_body_empty	Der Nachrichtentext ist leer.
+msg_public_key_invalid	Der öffentliche Schlüssel ist ungültig.
+msg_invalid_peer	Ungültiger Kontakt.
+msg_invalid_recipient	Ungültiger Empfänger.
+msg_peer_is_self	Sie können sich nicht selbst als Kontakt hinzufügen.
+msg_not_an_invite	Das ist keine Ghal Bol-Einladung.
+msg_invite_too_long	Der Einladungslink ist zu lang.
+msg_not_unlocked	Die App ist nicht entsperrt.
+msg_identity_not_unlocked	Die Identität ist nicht entsperrt.
+msg_delivery_stopped	Die Zustellung ist angehalten.
+msg_p2p_not_running	Die direkte Verbindung (P2P) läuft nicht.
+msg_not_available	Nicht verfügbar.
+msg_status_cleared	Status gelöscht
+msg_status_saved	Status gespeichert: {status}
+msg_display_name_cleared	Anzeigename gelöscht
+msg_display_name_saved	Anzeigename gespeichert — neue Einladungen enthalten ihn
+msg_ttl_extended	TTL verlängert
+msg_no_log_lines	Noch keine Protokollzeilen.
+msg_delivery_mailbox	Zustellpostfach
+msg_delivery_connected	Verbunden: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kontingent: {used} / {total} ({percent} %)
+msg_delivery_stored	Gespeicherte Nachrichten: {count}
+msg_alternate_path	Ghal Bol wird über einen alternativen Weg erreicht.
+msg_no_network	Kein Netzwerk — Nachrichten warten, bis das Gerät online ist.
+msg_network_blocked_locally	Dieses Netzwerk scheint lokal gesperrt zu sein (WLAN-Anmeldung oder DNS). Nachrichten warten in der Warteschlange.
+msg_hosts_blocked	Ghal Bol-Server scheinen in diesem Netzwerk gesperrt zu sein. Ein alternativer Weg wird versucht, falls Tor verfügbar ist.
+msg_delivery_offline	Zustellung offline — Nachricht wartet; der Kontakt erhält sie, sobald das Postfach erreichbar ist.
+msg_delivery_offline_error	Zustellung offline — Nachricht wartet. {error}
+msg_queued_until_online	Wartet, bis eine Verbindung besteht
+msg_banner_incoming	Eingehender Anruf · {name}
+msg_banner_calling	{name} wird angerufen…
+msg_banner_connecting	Verbindung wird hergestellt · {name}
+msg_banner_voice	Sprachanruf · {name} · Ende-zu-Ende-verschlüsselt
+msg_banner_video	Videoanruf · {name} · Ende-zu-Ende-verschlüsselt
+msg_calling	Anruf wird aufgebaut…
+msg_preview_voice	Sprachnachricht {time}
+msg_preview_available	Verfügbar
+msg_preview_busy	Beschäftigt
+msg_preview_away	Abwesend
+msg_preview_in_call	Im Gespräch
+msg_call_voice	Sprachanruf
+msg_call_video	Videoanruf
+msg_call_missed_voice	Verpasster Sprachanruf
+msg_call_missed_video	Verpasster Videoanruf
+msg_call_cancelled	{kind} · abgebrochen
+msg_call_duration	{kind} · {time}

@@ -1,0 +1,385 @@
+# Korean — 한국어 (ko). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	잠금 해제
+new_chat	새 채팅
+my_invitation	내 초대
+join	참여
+contacts	연락처
+blocked_short	차단됨
+delivery_short	전달
+app_log	앱 로그
+private_key	개인 키
+backup_short	백업
+password_short	비밀번호
+about_short	정보
+language	언어
+lock	잠금
+log_out	로그아웃
+older_messages	이전 메시지
+voice_call	음성 통화
+video_call	영상 통화
+accept	받기
+mute	음소거
+end_call	통화 종료
+block	차단
+voice_note	음성 메시지
+choose_file_short	파일 선택
+send	보내기
+scan_qr	QR 스캔
+qr_picture	QR 사진
+chats	채팅
+invite	초대
+settings	설정
+
+# ——— Sheets ———
+remove	삭제
+share	초대 공유
+paste	초대 링크 붙여넣기
+paste_body	ghalbol:// 또는 https://ghalbol.com/connect/ 링크를 붙여넣으세요.
+add	공개 키로 연락처 추가
+add_body	게스트가 호스트의 공개 키를 저장합니다. 호스트가 먼저 내 공개 키를 가지고 있을 필요는 없습니다.
+none	아직 연락처가 없습니다
+blocked	차단한 연락처
+blocked_empty	차단한 연락처가 없습니다. 목록에 있는 사람을 차단하려면 아래에 공개 키를 붙여넣으세요.
+blocked_help	차단을 해제하려면 아래에 공개 키를 붙여넣고 '차단 전환'을 탭하세요.
+tap_to_resend	탭하여 다시 보내기
+decline	거절
+flip_camera	카메라 전환
+camera_on	카메라 켜기
+camera_off	카메라 끄기
+delivery	전달 저장소
+log	앱 로그
+key	개인 키
+key_body	아래에 앱 비밀번호를 입력한 다음 키를 표시하세요. 다른 사람이 볼 수 없는 곳에서만 하세요.
+backup	백업 내보내기
+backup_body	암호화된 키 저장소를 저장합니다. 다른 기기에서 잠금을 해제하려면 여전히 앱 비밀번호가 필요합니다.
+password	비밀번호 변경
+password_body	현재 앱 비밀번호를 입력한 다음 새 비밀번호를 두 번 입력하세요. 이전 백업은 계속 예전 비밀번호를 사용하므로, 변경한 뒤 새 백업을 내보내세요.
+about	Ghal Bol 정보
+about_body	종단 간 암호화 메신저입니다. 각 기기는 자체 대화 기록을 보관합니다.
+no_status	상태 없음
+save_backup	백업 저장하기
+save_backup_body	채팅을 사용하기 전에 암호화된 백업을 저장하세요. 백업과 앱 비밀번호가 없으면 이 신원을 복구할 수 없습니다.
+back	뒤로
+join_go	참여
+add_go	연락처 추가
+add_short	추가
+toggle	차단 전환
+refresh	새로고침
+show_key	키 표시
+save	백업 저장
+change	비밀번호 변경
+save_status	상태 저장
+speaker	스피커
+speaker_off	스피커 끄기
+must_save	계속하기 전에 백업을 저장하세요.
+enter_password	먼저 이 백업의 앱 비밀번호를 입력하세요.
+choose_file	키 저장소 백업 파일을 선택하세요.
+press_back_again_exit	한 번 더 누르면 종료됩니다
+added	연락처를 추가했습니다
+saved_prefix	저장됨
+
+# ——— Identity screen ———
+create_identity	신원 만들기
+import_identity	신원 가져오기
+hint_unlock	이 기기의 잠금을 해제하려면 비밀번호를 입력하세요.
+hint_unlock_long	이 기기의 잠금을 해제하려면 비밀번호를 입력하세요. 앱 비밀번호는 이 기기에서 내 신원을 암호화하며 서버로 전송되지 않습니다.
+hint_create	비밀번호와 알고리즘을 선택하세요. 앱 비밀번호는 이 기기에서 내 신원을 암호화하며 서버로 전송되지 않습니다.
+hint_import_key	개인 키를 붙여넣고 알고리즘(secp256k1, ed25519 또는 ecdsa-p256)을 선택하세요.
+import_existing_key	기존 키 가져오기
+create_new_identity	새 신원 만들기
+password_hint	비밀번호
+private_key_hex	개인 키(16진수)
+show	보기
+hide	숨기기
+unlock_with_biometrics	생체 인증으로 잠금 해제
+delete_identity	이 기기에서 신원 삭제
+import_keystore_backup	키 저장소 백업 가져오기
+import_backup_body	전체 키 저장소 JSON(ghalbol-keystore.json으로 저장한 파일)을 붙여넣으세요. 잠금 해제 화면에서 입력하는 것과 같은 앱 비밀번호를 사용하세요.
+import	가져오기
+choose_keystore_backup	키 저장소 백업 선택
+still_unlocking	아직 잠금 해제 중…
+unlocking	잠금 해제 중…
+waiting_for_biometrics	생체 인증 대기 중…
+locked_hint	채팅을 보려면 비밀번호를 입력하세요. 네트워크 연결은 유지됩니다.
+save_backup_first_body	암호화된 백업을 내보내기 전까지 이 신원은 이 기기에만 있습니다. 백업을 저장하고 파일과 앱 비밀번호를 함께 보관하세요.
+
+# ——— Hub, chats and contacts ———
+search_contacts	연락처 검색…
+no_chats_yet	아직 채팅이 없습니다
+no_chats_body	QR을 스캔하거나 초대를 붙여넣어 1:1 채팅을 시작하세요.
+no_matches	일치하는 항목 없음
+try_different_search	다른 검색어를 입력해 보세요.
+select_a_chat	채팅 선택
+tap_to_open_chat	탭하여 채팅 열기
+you_key	나  {key}
+you	나
+contact	연락처
+unknown	알 수 없음
+message	메시지
+no_messages_yet	아직 메시지가 없습니다
+scan	스캔
+trust_unknown_text	아직 이 사람을 연락처에 추가하지 않았습니다.
+download	다운로드
+open	열기
+save_short	저장
+file	파일
+downloaded	다운로드됨
+downloading	다운로드 중…
+tap_download	'다운로드'를 탭하세요
+playing	재생 중
+voice_note_secs	음성 메시지  {secs}초
+voice_note_progress	음성 메시지  {elapsed} / {total}
+release_to_send	{time} · 손을 떼면 전송
+unmute	음소거 해제
+send_a_file	파일 보내기
+joining	참여 중…
+contacts_pane_body	채팅하는 사람들입니다. 공개 키로 추가하고, 이름을 바꾸거나 삭제할 수 있습니다. 차단은 이 기기에서만 적용됩니다.
+nav_contacts	연락처 — 공개 키로 추가, 이름 변경, 삭제
+nav_blocked	차단한 연락처 — 이 기기에서 차단한 사람
+contacts_help_no_chat	연락처의 이름을 바꾸거나 삭제하려면 먼저 해당 채팅을 여세요. '표시 이름'에 새 이름을 입력하고 '저장'하면 이름이 바뀌고, 이름을 비우고 '저장'하면 삭제됩니다.
+contacts_help_open_chat	열린 채팅: {key}\n'표시 이름'에 새 이름 입력 → '저장'하면 이름 변경.\n이름을 비우고 '저장'하면 삭제.
+
+# ——— Invite ———
+invite_pane_body	초대를 공유하면 게스트가 내 공개 키를 저장하고 전화를 걸 수 있습니다. 상대의 공개 키를 먼저 가지고 있을 필요는 없습니다.
+show_qr_invitation	QR 초대 보기
+copy_invitation_link	초대 링크 복사
+copy_public_key	공개 키 복사
+join_someone	초대로 참여
+nav_paste_invite	초대 링크 또는 ghalbol:// 주소 붙여넣기
+nav_scan_invite	카메라로 초대 QR 스캔
+nav_qr_picture	QR 사진으로 참여 — PNG 또는 JPEG
+your_qr_invitation	내 QR 초대
+invite_qr_body	QR에는 내 https://ghalbol.com 초대(공개 키와 표시 이름)가 담겨 있습니다. 상대방이 '참여'를 탭하고 이 코드를 스캔하거나 링크를 붙여넣으면 됩니다.
+copy_link	링크 복사
+invitation_link	초대 링크
+scan_body	카메라를 Ghal Bol 초대 QR(https://ghalbol.com/connect/… 또는 ghalbol://)에 맞추세요. 아래에 실시간 화면이 표시되며, 초대를 읽거나 '뒤로'를 누를 때까지 스캔이 계속됩니다.
+scan_again	다시 스캔
+choose_qr_picture	QR 사진 선택
+pictures	사진
+
+# ——— Settings ———
+your_identity	내 신원
+identity_blurb	QR과 초대 링크에는 IP 주소가 아니라 내 신원 공개 키가 담깁니다. 누군가 나를 추가하면, 앱은 조정 서버나 같은 Wi‑Fi를 통해, 또는 내가 상대에게 연결할 때 나를 찾습니다.
+identity_detail	네임스페이스: {namespace}\n신원(이것을 공유하세요):\n{key}
+display_name_title	초대에 표시할 이름
+display_name_help	게스트가 내 QR을 스캔할 때 보이는 이름(선택 사항). 이 기기에 저장됩니다.
+your_name_optional	이름(선택 사항)
+save_display_name	표시 이름 저장
+backup_title	백업 및 개인 키
+nav_show_key	개인 키 보기
+nav_export_backup	백업 내보내기
+nav_change_password	비밀번호 변경
+enable_biometric_unlock	생체 인증 잠금 해제 켜기
+disable_biometric_unlock	생체 인증 잠금 해제 끄기
+secret_help	개인 키를 보려면 앱 비밀번호가 필요합니다. 백업은 비밀번호와 함께 보관하세요.
+nav_language	언어 — 이 앱의 표시 언어
+nav_delivery	전달 저장소
+nav_log	앱 로그 — 이번 세션의 진단 정보
+nav_about	접속 상태 및 정보
+language_body	이 앱의 언어를 선택하세요. 각 언어의 고유 이름을 표시하려면 내장된 문자 글꼴이 필요합니다.
+current_password	현재 비밀번호
+new_password	새 비밀번호
+confirm_new_password	새 비밀번호 확인
+paste_keystore_backup	키 저장소 JSON 백업 붙여넣기
+public_key	공개 키
+display_name	표시 이름
+custom_status	사용자 지정 상태
+status_available	대화 가능
+status_busy	바쁨
+status_away	자리 비움
+status_in_call	통화 중
+clear	지우기
+biometric_unlock	생체 인증 잠금 해제
+biometric_body	앱 비밀번호를 입력한 다음 지문이나 얼굴로 확인하세요. 비밀번호는 Android Keystore에 암호화되어 보관되며, 언제든지 비밀번호로도 잠금을 해제할 수 있습니다.
+enable	켜기
+loading_delivery_mailbox	전달 메일함 불러오는 중…
+extending_ttl	TTL 연장 중…
+changing_password	비밀번호 변경 중…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	새 메시지
+notify_voice_message	음성 메시지
+notify_file	파일
+notify_open_app	Ghal Bol 열기
+notify_incoming_call	수신 전화
+notify_calling	{name} 님의 전화
+notify_calling_tap_desktop	{name} 님의 전화 — 탭하여 Ghal Bol에서 받기
+notify_unlock_to_receive	메시지를 받으려면 비밀번호를 입력하세요
+notify_boot_title	Ghal Bol이 꺼져 있습니다 — 메시지와 전화를 받을 수 없습니다
+notify_boot_body	휴대전화가 다시 시작되어 Ghal Bol이 중지되었습니다. 여기를 탭하여 열고 잠금을 해제하세요. 그 전까지는 새 메시지와 전화가 도착하지 않습니다.
+notify_update_title	Ghal Bol이 업데이트되었습니다 — 계속 메시지를 받으려면 여세요
+notify_update_body	업데이트로 Ghal Bol이 종료되었습니다. 여기를 탭하여 열고 잠금을 해제하세요. 그 전까지는 새 메시지와 전화가 도착하지 않습니다.
+biometric_prompt_title	Ghal Bol 잠금 해제
+biometric_prompt_subtitle	생체 인증으로 확인
+biometric_use_password	비밀번호 사용
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	카메라를 사용할 수 없습니다.
+err_video	영상을 보내거나 표시할 수 없습니다.
+err_sound	소리를 녹음하거나 재생할 수 없습니다.
+err_voice_note	음성 메시지를 녹음하거나 보내거나 재생할 수 없습니다.
+err_call	통화를 연결하거나 이어갈 수 없습니다.
+err_file	파일을 보내거나 받거나 저장할 수 없습니다.
+err_picture	사진을 읽을 수 없습니다.
+err_invite	이 초대를 읽을 수 없습니다.
+err_identity	내 신원을 열거나 저장할 수 없습니다.
+err_security	보안 확인에 실패했습니다.
+err_network	Ghal Bol 네트워크에 연결할 수 없습니다.
+err_message	메시지를 처리할 수 없습니다.
+err_storage	이 기기에서 데이터를 읽거나 쓸 수 없습니다.
+err_other	문제가 발생했습니다.
+
+# ——— Messages ———
+msg_algorithm_line	알고리즘: {name}
+msg_app_password_required	앱 비밀번호가 필요합니다.
+msg_app_password_too_long	앱 비밀번호가 너무 깁니다.
+msg_app_namespace_required	앱 네임스페이스가 필요합니다.
+msg_invalid_app_namespace	앱 네임스페이스가 올바르지 않습니다.
+msg_too_many_unlock_attempts	잠금 해제 시도가 너무 많습니다. 잠시 후 다시 시도하세요.
+msg_wrong_password	비밀번호가 틀렸거나 저장된 데이터가 손상되었습니다.
+msg_biometric_not_available	생체 인증 잠금 해제를 사용할 수 없습니다.
+msg_biometric_enabled	생체 인증 잠금 해제를 켰습니다. 신원 화면에서 잠금을 해제할 수 있습니다.
+msg_identity_deleted	이 기기에서 신원을 삭제했습니다
+msg_backup_imported	백업을 가져왔습니다
+msg_backup_saved_path	{path}에 저장했습니다. 이 파일과 앱 비밀번호를 잘 보관하세요. 이전 백업은 내보낼 당시의 비밀번호를 계속 사용합니다.
+msg_backup_saved_downloads	다운로드 폴더에 ghalbol-keystore.json으로 저장했습니다(앱 파일에도 보관됨). 이 파일과 앱 비밀번호를 잘 보관하세요. 이전 백업은 내보낼 당시의 비밀번호를 계속 사용합니다.
+msg_backup_file_too_large	백업 파일이 {mb} MB보다 큽니다
+msg_backup_paste_too_large	붙여넣은 백업이 {mb} MB보다 큽니다
+msg_paste_keystore_backup	키 저장소 JSON 백업을 붙여넣으세요.
+msg_not_a_backup_json	Ghal Bol 키 저장소 백업 JSON이 아닌 것 같습니다.
+msg_not_a_backup_file	이 파일은 키 저장소 백업 JSON이 아닙니다.
+msg_reveal_key_warning	이 키와 내 비밀번호를 가진 사람은 누구나 이 신원을 제어할 수 있습니다.
+msg_password_changed	비밀번호를 변경했습니다. 새 백업을 내보내세요. 이전 백업은 계속 예전 비밀번호를 사용합니다.
+msg_enter_current_and_new	현재 비밀번호와 새 비밀번호를 입력하세요.
+msg_passwords_do_not_match	새 비밀번호와 확인 비밀번호가 일치하지 않습니다.
+msg_choose_different_password	다른 비밀번호를 선택하세요.
+msg_still_changing_password	아직 비밀번호 변경 중…
+msg_unlock_to_send	메시지를 보내려면 잠금을 해제하세요.
+msg_unlock_app_to_send	메시지를 보내려면 앱 잠금을 해제하세요.
+msg_select_chat_first	먼저 채팅을 선택하세요
+msg_message_too_long	메시지가 너무 깁니다(최대 {kb} KB).
+msg_could_not_load_chat	채팅을 불러올 수 없습니다: {error}
+msg_network_error	네트워크: {error}
+msg_paste_invitation	초대 링크를 붙여넣으세요.
+msg_join_in_progress	이미 참여하는 중입니다.
+msg_could_not_start_join	참여를 시작할 수 없습니다.
+msg_joined	{key}에 참여했습니다
+msg_contact_added	연락처를 추가했습니다
+msg_added	추가했습니다
+msg_removed	삭제했습니다
+msg_renamed	이름을 변경했습니다
+msg_blocked	차단했습니다
+msg_unblocked	차단을 해제했습니다
+msg_open_chat_first	먼저 채팅을 연 다음 해당 연락처의 이름을 바꾸거나 삭제하세요.
+msg_invitation_link_empty	초대 링크가 비어 있습니다.
+msg_invitation_copied	초대를 복사했습니다
+msg_invitation_copied_join	초대를 복사했습니다. 다른 기기의 '참여'에서 붙여넣으세요.
+msg_public_key_copied	공개 키를 복사했습니다
+msg_point_camera	카메라를 초대 QR에 맞추세요…
+msg_scan_stopped	스캔을 중지했습니다
+msg_no_picture_chosen	선택한 사진 없음
+msg_no_picture_was_chosen	사진을 선택하지 않았습니다.
+msg_no_file_chosen	파일을 선택하지 않았습니다.
+msg_no_qr_in_picture	이 사진에는 QR 코드가 없습니다
+msg_qr_scan_not_available	이 기기에서는 카메라 QR 스캔을 사용할 수 없습니다
+msg_qr_picture_not_available	이 기기에서는 QR 사진 인식을 사용할 수 없습니다
+msg_picture_too_large	사진이 너무 커서 스캔할 수 없습니다.
+msg_picture_resolution_too_high	사진 해상도가 너무 높아 스캔할 수 없습니다.
+msg_empty_picture	사진이 비어 있습니다.
+msg_file_path_not_allowed	이 파일 경로는 사용할 수 없습니다.
+msg_chosen_file_too_large	선택한 파일이 {mb} MB보다 큽니다
+msg_file_queued	파일 전송 대기 중
+msg_downloading	다운로드 중
+msg_resent	다시 보냈습니다
+msg_opened	열었습니다
+msg_playing	재생 중
+msg_stopped	중지됨
+msg_saved_to	{path}에 저장했습니다
+msg_saved_to_downloads_as	다운로드 폴더에 {name}(으)로 저장했습니다
+msg_could_not_save_attachment	첨부 파일을 저장할 수 없습니다: {error}
+msg_attachment_missing	첨부 파일이 없습니다
+msg_attachment_too_large_to_save	첨부 파일이 너무 커서 저장할 수 없습니다
+msg_attachment_too_large	첨부 파일이 너무 큽니다.
+msg_attachment_empty	첨부 파일이 비어 있습니다.
+msg_attachment_offer_expired	파일이 만료되어 더 이상 받을 수 없습니다.
+msg_attachment_offer_not_found	파일을 찾을 수 없습니다.
+msg_attachment_fetch_in_progress	이 파일은 이미 받는 중입니다.
+msg_file_not_on_device	이 파일은 아직 이 기기에 없습니다.
+msg_no_failed_to_resend	다시 보낼 실패한 메시지가 없습니다.
+msg_recording_too_short	녹음이 너무 짧습니다
+msg_recording_discarded	녹음을 취소했습니다
+msg_recording_empty	녹음이 비어 있습니다.
+msg_voice_note_sent	음성 메시지를 보냈습니다
+msg_microphone_on	마이크 켜짐
+msg_microphone_off	마이크 꺼짐
+msg_microphone_unavailable	마이크를 사용할 수 없습니다
+msg_no_microphone	마이크를 찾을 수 없습니다.
+msg_no_speaker	스피커를 찾을 수 없습니다.
+msg_no_output_device	기본 오디오 출력 장치를 찾을 수 없습니다.
+msg_no_camera	카메라를 찾을 수 없습니다.
+msg_camera_still_stopping	카메라가 아직 꺼지는 중입니다 — 다시 시도하세요
+msg_camera_flip_android_only	카메라 전환은 Android에서 영상 통화 중에만 사용할 수 있습니다
+msg_no_video_camera_to_flip	전환할 영상 카메라가 없습니다
+msg_no_active_call	진행 중인 통화 없음
+msg_no_active_call_lower	진행 중인 통화가 없습니다.
+msg_no_incoming_call	수신 전화 없음
+msg_no_call_to_accept	받을 전화가 없습니다.
+msg_no_outgoing_call	거는 중인 통화가 없습니다.
+msg_call_already_active	이 연락처와 이미 통화 중입니다.
+msg_too_many_calls	동시에 진행 중인 통화가 너무 많습니다.
+msg_peer_busy	상대방이 통화 중입니다.
+msg_no_connect_session	아직 상대방과 연결되지 않았습니다.
+msg_no_connect_session_wait	아직 상대방과 연결되지 않았습니다 — 연결될 때까지 기다리세요.
+msg_message_empty	메시지가 비어 있습니다.
+msg_message_body_empty	메시지 내용이 비어 있습니다.
+msg_public_key_invalid	공개 키가 올바르지 않습니다.
+msg_invalid_peer	연락처가 올바르지 않습니다.
+msg_invalid_recipient	받는 사람이 올바르지 않습니다.
+msg_peer_is_self	내 신원은 추가할 수 없습니다.
+msg_not_an_invite	Ghal Bol 연결 초대가 아닙니다.
+msg_invite_too_long	초대 링크가 너무 깁니다.
+msg_not_unlocked	잠금이 해제되지 않았습니다.
+msg_identity_not_unlocked	신원의 잠금이 해제되지 않았습니다.
+msg_delivery_stopped	메시지 전달이 중지되었습니다.
+msg_p2p_not_running	P2P 연결이 실행되고 있지 않습니다.
+msg_not_available	사용할 수 없습니다.
+msg_status_cleared	상태를 지웠습니다
+msg_status_saved	상태를 저장했습니다: {status}
+msg_display_name_cleared	표시 이름을 지웠습니다
+msg_display_name_saved	표시 이름을 저장했습니다 — 새 초대에 포함됩니다
+msg_ttl_extended	TTL을 연장했습니다
+msg_no_log_lines	아직 로그가 없습니다.
+msg_delivery_mailbox	전달 메일함
+msg_delivery_connected	연결됨: {connected}
+msg_delivery_url	주소: {url}
+msg_delivery_quota	용량: {used} / {total} ({percent}%)
+msg_delivery_stored	저장된 메시지: {count}
+msg_alternate_path	다른 경로로 Ghal Bol에 연결하고 있습니다.
+msg_no_network	네트워크 없음 — 기기가 온라인 상태가 될 때까지 메시지는 대기열에 남습니다.
+msg_network_blocked_locally	이 네트워크가 로컬에서 차단된 것 같습니다(Wi‑Fi 로그인 또는 DNS). 메시지는 대기열에 남습니다.
+msg_hosts_blocked	이 네트워크에서 Ghal Bol 서버가 차단된 것 같습니다. Tor를 사용할 수 있으면 다른 경로를 시도합니다.
+msg_delivery_offline	전달 서비스 오프라인 — 메시지가 대기열에 있습니다. 메일함에 연결되면 상대방이 받게 됩니다.
+msg_delivery_offline_error	전달 서비스 오프라인 — 메시지가 대기열에 있습니다. {error}
+msg_queued_until_online	온라인이 될 때까지 대기 중
+msg_banner_incoming	수신 전화 · {name}
+msg_banner_calling	{name} 님에게 거는 중…
+msg_banner_connecting	연결 중 · {name}
+msg_banner_voice	음성 통화 · {name} · 종단 간 암호화
+msg_banner_video	영상 통화 · {name} · 종단 간 암호화
+msg_calling	거는 중…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	음성 메시지 {time}
+msg_preview_available	대화 가능
+msg_preview_busy	바쁨
+msg_preview_away	자리 비움
+msg_preview_in_call	통화 중
+msg_call_voice	음성 통화
+msg_call_video	영상 통화
+msg_call_missed_voice	부재중 음성 통화
+msg_call_missed_video	부재중 영상 통화
+msg_call_cancelled	{kind} · 취소됨
+msg_call_duration	{kind} · {time}

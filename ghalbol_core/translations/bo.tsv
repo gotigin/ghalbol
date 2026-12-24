@@ -1,0 +1,385 @@
+# Tibetan — བོད་ཡིག (bo). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	ཟྭ་འབྱེད
+new_chat	གླེང་མོལ་གསར་པ
+my_invitation	ངའི་གདན་འདྲེན
+join	མཉམ་ཞུགས
+contacts	འབྲེལ་མི
+blocked_short	བཀག་ཟིན
+delivery_short	སྐྱེལ་འདྲེན
+app_log	མཉེན་ཆས་ཉིན་ཐོ
+private_key	སྒེར་གྱི་ལྡེ་མིག
+backup_short	རྗེས་གྲབས
+password_short	གསང་གྲངས
+about_short	སྐོར
+language	སྐད་ཡིག
+lock	ཟྭ་རྒྱག
+log_out	ཕྱིར་ཐོན
+older_messages	འཕྲིན་ཡིག་རྙིང་པ
+voice_call	སྒྲ་ཁ་པར
+video_call	བརྙན་ཁ་པར
+accept	དང་ལེན
+mute	སྒྲ་སྐྱིལ
+end_call	ཁ་པར་མཇུག་སྒྲིལ
+block	བཀག་འགོག
+voice_note	སྒྲ་འཕྲིན
+choose_file_short	ཡིག་ཆ་འདེམས
+send	གཏོང་
+scan_qr	QR བཤེར་འབེབས
+qr_picture	QR པར
+chats	གླེང་མོལ
+invite	གདན་འདྲེན
+settings	སྒྲིག་འགོད
+
+# ——— Sheets ———
+remove	ཕྱིར་འཐེན
+share	གདན་འདྲེན་མཉམ་སྤྱོད
+paste	གདན་འདྲེན་སྦྲེལ་མཐུད་སྦྱར
+paste_body	ghalbol:// ཡང་ན་ https://ghalbol.com/connect/ སྦྲེལ་མཐུད་ཅིག་སྦྱར་རོགས།
+add	སྤྱི་ཡི་ལྡེ་མིག་གིས་འབྲེལ་མི་སྣོན
+add_body	མགྲོན་པོས་གདན་འདྲེན་པའི་སྤྱི་ཡི་ལྡེ་མིག་ཉར་ཚགས་བྱེད། གདན་འདྲེན་པར་སྔོན་ལ་ཁྱེད་ཀྱི་ལྡེ་མིག་མི་དགོས།
+none	ད་དུང་འབྲེལ་མི་མེད
+blocked	བཀག་ཟིན་པའི་འབྲེལ་མི
+blocked_empty	བཀག་ཟིན་པའི་འབྲེལ་མི་མེད། ཁྱེད་ཀྱི་ཐོ་གཞུང་ནང་ཡོད་པའི་མི་ཞིག་བཀག་འགོག་བྱེད་པར་གཤམ་དུ་ཁོང་གི་སྤྱི་ཡི་ལྡེ་མིག་སྦྱར་རོགས།
+blocked_help	བཀག་འགོག་མེད་པར་བཟོ་བར་གཤམ་དུ་སྤྱི་ཡི་ལྡེ་མིག་སྦྱར་ནས་«བཀག་འགོག་བརྗེ»ལ་མནན་རོགས།
+tap_to_resend	ཡང་བསྐྱར་གཏོང་བར་མནན་རོགས
+decline	དང་མི་ལེན
+flip_camera	པར་ཆས་བརྗེ
+camera_on	པར་ཆས་ཁ་ཕྱེ་ཡོད
+camera_off	པར་ཆས་བཀག་ཡོད
+delivery	སྐྱེལ་འདྲེན་ཉར་ཚགས
+log	མཉེན་ཆས་ཉིན་ཐོ
+key	སྒེར་གྱི་ལྡེ་མིག
+key_body	གཤམ་དུ་ཁྱེད་ཀྱི་མཉེན་ཆས་གསང་གྲངས་འཇུག་ནས་ལྡེ་མིག་སྟོན་རོགས། འདི་ས་གནས་གསང་བ་ཞིག་ཏུ་ཁོ་ན་བྱེད་རོགས།
+backup	རྗེས་གྲབས་ཕྱིར་འདྲེན
+backup_body	གསང་སྣོན་བྱས་པའི་ལྡེ་མིག་མཛོད་ཉར་ཚགས་བྱེད། སྒྲིག་ཆས་གཞན་ཞིག་ཏུ་དེ་ཁ་འབྱེད་པར་ད་དུང་ཁྱེད་ཀྱི་མཉེན་ཆས་གསང་གྲངས་དགོས།
+password	གསང་གྲངས་བརྗེ
+password_body	ད་ལྟའི་མཉེན་ཆས་གསང་གྲངས་འཇུག་ནས་གསང་གྲངས་གསར་པ་ཐེངས་གཉིས་འཇུག་རོགས། རྗེས་གྲབས་རྙིང་པས་ད་དུང་གསང་གྲངས་རྙིང་པ་བེད་སྤྱོད་བྱེད་པས་འདིའི་རྗེས་སུ་རྗེས་གྲབས་གསར་པ་ཞིག་ཕྱིར་འདྲེན་བྱེད་རོགས།
+about	Ghal Bol གྱི་སྐོར
+about_body	མཐའ་ནས་མཐའ་བར་གསང་སྣོན་བྱས་པའི་འཕྲིན་ཡིག་མཉེན་ཆས། སྒྲིག་ཆས་རེ་རེས་རང་གི་གླེང་མོལ་ཟིན་ཐོ་སོ་སོར་ཉར།
+no_status	གནས་སྟངས་བཀོད་མེད
+save_backup	ཁྱེད་ཀྱི་རྗེས་གྲབས་ཉར་ཚགས་བྱེད
+save_backup_body	གླེང་མོལ་བེད་སྤྱོད་མ་བྱས་གོང་ལ་གསང་སྣོན་བྱས་པའི་རྗེས་གྲབས་ཉར་ཚགས་བྱེད་རོགས། དེ་དང་ཁྱེད་ཀྱི་མཉེན་ཆས་གསང་གྲངས་མེད་ན་ངོ་རྟགས་འདི་སླར་གསོ་བྱེད་མི་ཐུབ།
+back	ཕྱིར་ལོག
+join_go	མཉམ་ཞུགས
+add_go	འབྲེལ་མི་སྣོན
+add_short	སྣོན
+toggle	བཀག་འགོག་བརྗེ
+refresh	གསར་བརྗེ
+show_key	ལྡེ་མིག་སྟོན
+save	རྗེས་གྲབས་ཉར
+change	གསང་གྲངས་བརྗེ
+save_status	གནས་སྟངས་ཉར
+speaker	སྒྲ་སྐྱེད
+speaker_off	སྒྲ་སྐྱེད་བཀག་ཡོད
+must_save	མུ་མཐུད་མ་བྱས་གོང་ལ་རྗེས་གྲབས་ཉར་ཚགས་བྱེད་རོགས།
+enter_password	སྔོན་ལ་རྗེས་གྲབས་འདིའི་མཉེན་ཆས་གསང་གྲངས་འཇུག་རོགས།
+choose_file	ལྡེ་མིག་མཛོད་ཀྱི་རྗེས་གྲབས་ཡིག་ཆ་ཞིག་འདེམས་རོགས།
+press_back_again_exit	ཕྱིར་ཐོན་པར་ཡང་བསྐྱར་ཕྱིར་ལོག་མནན་རོགས
+added	འབྲེལ་མི་སྣོན་ཟིན
+saved_prefix	ཉར་ཟིན
+
+# ——— Identity screen ———
+create_identity	ངོ་རྟགས་བཟོ
+import_identity	ངོ་རྟགས་ནང་འདྲེན
+hint_unlock	སྒྲིག་ཆས་འདིའི་ཟྭ་འབྱེད་པར་ཁྱེད་ཀྱི་གསང་གྲངས་འཇུག་རོགས།
+hint_unlock_long	སྒྲིག་ཆས་འདིའི་ཟྭ་འབྱེད་པར་ཁྱེད་ཀྱི་གསང་གྲངས་འཇུག་རོགས། མཉེན་ཆས་གསང་གྲངས་ཀྱིས་ཁྱེད་ཀྱི་ངོ་རྟགས་སྒྲིག་ཆས་འདིའི་སྟེང་གསང་སྣོན་བྱེད་ཅིང་། དེ་ནམ་ཡང་ཞབས་ཞུ་འཕྲུལ་ཆས་ལ་མི་གཏོང་།
+hint_create	གསང་གྲངས་དང་རྩིས་ཐབས་འདེམས་རོགས། མཉེན་ཆས་གསང་གྲངས་ཀྱིས་ཁྱེད་ཀྱི་ངོ་རྟགས་སྒྲིག་ཆས་འདིའི་སྟེང་གསང་སྣོན་བྱེད་ཅིང་། དེ་ནམ་ཡང་ཞབས་ཞུ་འཕྲུལ་ཆས་ལ་མི་གཏོང་།
+hint_import_key	སྒེར་གྱི་ལྡེ་མིག་ཅིག་སྦྱར་ནས་དེའི་རྩིས་ཐབས་འདེམས་རོགས། (secp256k1, ed25519 ཡང་ན་ ecdsa-p256)
+import_existing_key	ཡོད་བཞིན་པའི་ལྡེ་མིག་ནང་འདྲེན
+create_new_identity	ངོ་རྟགས་གསར་པ་བཟོ
+password_hint	གསང་གྲངས
+private_key_hex	སྒེར་གྱི་ལྡེ་མིག (ཧེག་ས)
+show	སྟོན
+hide	སྦས
+unlock_with_biometrics	སྐྱེ་དངོས་ངོས་འཛིན་གྱིས་ཟྭ་འབྱེད
+delete_identity	སྒྲིག་ཆས་འདིའི་ངོ་རྟགས་སུབ
+import_keystore_backup	ལྡེ་མིག་མཛོད་ཀྱི་རྗེས་གྲབས་ནང་འདྲེན
+import_backup_body	ལྡེ་མིག་མཛོད་ཀྱི་ JSON ཆ་ཚང་སྦྱར་རོགས། (ghalbol-keystore.json ཞེས་ཉར་བའི་ཡིག་ཆ) ཟྭ་འབྱེད་ངོས་སུ་འཇུག་པའི་མཉེན་ཆས་གསང་གྲངས་དེ་ཉིད་བེད་སྤྱོད་གནང་རོགས།
+import	ནང་འདྲེན
+choose_keystore_backup	ཁྱེད་ཀྱི་ལྡེ་མིག་མཛོད་རྗེས་གྲབས་འདེམས
+still_unlocking	ད་དུང་ཟྭ་འབྱེད་བཞིན་པ…
+unlocking	ཟྭ་འབྱེད་བཞིན་པ…
+waiting_for_biometrics	སྐྱེ་དངོས་ངོས་འཛིན་ལ་སྒུག་བཞིན་པ…
+locked_hint	གླེང་མོལ་སྟོན་པར་ཁྱེད་ཀྱི་གསང་གྲངས་འཇུག་རོགས། དྲ་རྒྱ་མཐུད་ནས་སྡོད།
+save_backup_first_body	གསང་སྣོན་བྱས་པའི་རྗེས་གྲབས་ཕྱིར་འདྲེན་མ་བྱས་བར་དུ་ངོ་རྟགས་འདི་སྒྲིག་ཆས་འདིའི་སྟེང་ཁོ་ནར་ཡོད། དེ་ཉར་ཚགས་བྱས་ནས་ཡིག་ཆ་དང་ཁྱེད་ཀྱི་མཉེན་ཆས་གསང་གྲངས་མཉམ་དུ་ཉར་རོགས།
+
+# ——— Hub, chats and contacts ———
+search_contacts	འབྲེལ་མི་འཚོལ…
+no_chats_yet	ད་དུང་གླེང་མོལ་མེད
+no_chats_body	1:1 གླེང་མོལ་འགོ་འཛུགས་པར་ QR ཞིག་བཤེར་འབེབས་བྱེད་པའམ་གདན་འདྲེན་ཞིག་སྦྱར་རོགས།
+no_matches	མཐུན་པ་མ་རྙེད
+try_different_search	འཚོལ་ཚིག་གཞན་ཞིག་ཚོད་ལྟ་བྱེད་རོགས།
+select_a_chat	གླེང་མོལ་ཞིག་འདེམས
+tap_to_open_chat	གླེང་མོལ་ཁ་འབྱེད་པར་མནན་རོགས
+you_key	ཁྱེད  {key}
+you	ཁྱེད
+contact	འབྲེལ་མི
+unknown	ངོ་མི་ཤེས
+message	འཕྲིན་ཡིག
+no_messages_yet	ད་དུང་འཕྲིན་ཡིག་མེད
+scan	བཤེར་འབེབས
+trust_unknown_text	ཁྱེད་ཀྱིས་མི་འདི་ད་དུང་འབྲེལ་མིར་བསྣན་མེད།
+download	ཕབ་ལེན
+open	ཁ་ཕྱེ
+save_short	ཉར
+file	ཡིག་ཆ
+downloaded	ཕབ་ལེན་ཟིན
+downloading	ཕབ་ལེན་བྱེད་བཞིན་པ…
+tap_download	«ཕབ་ལེན»ལ་མནན་རོགས
+playing	གཏོང་བཞིན་པ
+voice_note_secs	སྒྲ་འཕྲིན  སྐར་ཆ་ {secs}
+voice_note_progress	སྒྲ་འཕྲིན  {elapsed} / {total}
+release_to_send	{time} · གཏོང་བར་ལག་པ་ཐོང་
+unmute	སྒྲ་ཁ་ཕྱེ
+send_a_file	ཡིག་ཆ་གཏོང་
+joining	མཉམ་ཞུགས་བྱེད་བཞིན་པ…
+contacts_pane_body	ཁྱེད་དང་གླེང་མོལ་བྱེད་མཁན། སྤྱི་ཡི་ལྡེ་མིག་གིས་སྣོན་པ་དང་། མིང་བརྗེ་བ། ཡང་ན་ཕྱིར་འཐེན་བྱེད་ཆོག བཀག་འགོག་ནི་སྒྲིག་ཆས་འདི་ཁོ་ནར་ཕན།
+nav_contacts	འབྲེལ་མི — སྤྱི་ཡི་ལྡེ་མིག་གིས་སྣོན། མིང་བརྗེ། ཡང་ན་ཕྱིར་འཐེན
+nav_blocked	བཀག་ཟིན་པའི་འབྲེལ་མི — ཁྱེད་ཀྱིས་སྒྲིག་ཆས་འདིའི་སྟེང་བཀག་པའི་མི
+contacts_help_no_chat	འབྲེལ་མི་ཞིག་གི་མིང་བརྗེ་བའམ་ཕྱིར་འཐེན་བྱེད་པར་སྔོན་ལ་དེའི་གླེང་མོལ་ཁ་ཕྱེ་རོགས། མིང་བརྗེ་བར་«མངོན་རྒྱུའི་མིང་»ནང་མིང་གསར་པ་བྲིས་ནས་«ཉར»ལ་མནན། ཕྱིར་འཐེན་པར་མིང་སྟོང་པར་བཞག་ནས་«ཉར»ལ་མནན།
+contacts_help_open_chat	ཁ་ཕྱེ་བའི་གླེང་མོལ། {key}\nམིང་བརྗེ་བར་«མངོན་རྒྱུའི་མིང་»ནང་མིང་གསར་པ་བྲིས → «ཉར»།\nཕྱིར་འཐེན་པར་མིང་སུབ་ནས་«ཉར»།
+
+# ——— Invite ———
+invite_pane_body	མགྲོན་པོས་ཁྱེད་ཀྱི་སྤྱི་ཡི་ལྡེ་མིག་ཉར་ནས་ཁ་པར་གཏོང་ཐུབ་པར་ཁྱེད་ཀྱི་གདན་འདྲེན་མཉམ་སྤྱོད་བྱེད་རོགས། སྔོན་ལ་ཁོང་གི་ལྡེ་མིག་མི་དགོས།
+show_qr_invitation	QR གདན་འདྲེན་སྟོན
+copy_invitation_link	གདན་འདྲེན་སྦྲེལ་མཐུད་འདྲ་བཤུས
+copy_public_key	སྤྱི་ཡི་ལྡེ་མིག་འདྲ་བཤུས
+join_someone	མི་ཞིག་དང་མཉམ་ཞུགས
+nav_paste_invite	གདན་འདྲེན་སྦྲེལ་མཐུད་དམ་ ghalbol:// URI སྦྱར
+nav_scan_invite	གདན་འདྲེན་ QR པར་ཆས་ཀྱིས་བཤེར་འབེབས
+nav_qr_picture	QR པར་ནས་མཉམ་ཞུགས — PNG ཡང་ན་ JPEG
+your_qr_invitation	ཁྱེད་ཀྱི་ QR གདན་འདྲེན
+invite_qr_body	QR ནང་ཁྱེད་ཀྱི་ https://ghalbol.com གདན་འདྲེན་ཡོད། (སྤྱི་ཡི་ལྡེ་མིག་དང་མངོན་རྒྱུའི་མིང་) མི་གཞན་གྱིས་«མཉམ་ཞུགས»ལ་མནན་ནས་ཨང་རྟགས་འདི་བཤེར་འབེབས་བྱེད་པའམ་སྦྲེལ་མཐུད་སྦྱར་ཆོག
+copy_link	སྦྲེལ་མཐུད་འདྲ་བཤུས
+invitation_link	གདན་འདྲེན་སྦྲེལ་མཐུད
+scan_body	པར་ཆས་ Ghal Bol གདན་འདྲེན་ QR ཞིག་ལ་ཁ་ཕྱོགས་རོགས། (https://ghalbol.com/connect/… ཡང་ན་ ghalbol://) ཐད་གཏོང་སྔོན་ལྟ་གཤམ་དུ་ཡོད། གདན་འདྲེན་ཀློག་ཐུབ་བར་རམ་ཁྱེད་ཕྱིར་ལོག་བར་དུ་བཤེར་འབེབས་མུ་མཐུད་ཡོང་།
+scan_again	ཡང་བསྐྱར་བཤེར་འབེབས
+choose_qr_picture	QR པར་ཞིག་འདེམས
+pictures	པར་རིས
+
+# ——— Settings ———
+your_identity	ཁྱེད་ཀྱི་ངོ་རྟགས
+identity_blurb	QR དང་གདན་འདྲེན་སྦྲེལ་མཐུད་ནང་ཁྱེད་ཀྱི་ངོ་རྟགས་སྤྱི་ཡི་ལྡེ་མིག་ཡོད — དྲ་ཤུལ་ཨང་གྲངས་མིན། མི་ཞིག་གིས་ཁྱེད་བསྣན་རྗེས། མཉེན་ཆས་ཀྱིས་མཐུན་སྒྲིག་ཞབས་ཞུ་དང་། Wi‑Fi གཅིག་པ། ཡང་ན་ཁྱེད་ཀྱིས་ཁོང་ལ་མཐུད་དུས་ཁྱེད་རྙེད་ཐུབ།
+identity_detail	མིང་གི་ཁོངས། {namespace}\nངོ་རྟགས (འདི་མཉམ་སྤྱོད་བྱེད)\n{key}
+display_name_title	གདན་འདྲེན་སྟེང་གི་མངོན་རྒྱུའི་མིང
+display_name_help	ཁྱེད་ཀྱི་ QR བཤེར་འབེབས་བྱེད་པའི་མགྲོན་པོས་མཐོང་རྒྱུའི་མིང་། (རང་མོས) སྒྲིག་ཆས་འདིའི་སྟེང་ཉར་ཡོད།
+your_name_optional	ཁྱེད་ཀྱི་མིང (རང་མོས)
+save_display_name	མངོན་རྒྱུའི་མིང་ཉར
+backup_title	རྗེས་གྲབས་དང་སྒེར་གྱི་ལྡེ་མིག
+nav_show_key	སྒེར་གྱི་ལྡེ་མིག་སྟོན
+nav_export_backup	རྗེས་གྲབས་ཕྱིར་འདྲེན
+nav_change_password	གསང་གྲངས་བརྗེ
+enable_biometric_unlock	སྐྱེ་དངོས་ཟྭ་འབྱེད་ཁ་ཕྱེ
+disable_biometric_unlock	སྐྱེ་དངོས་ཟྭ་འབྱེད་བཀག
+secret_help	གསང་བ་ལྟ་བར་མཉེན་ཆས་གསང་གྲངས་དགོས། རྗེས་གྲབས་ཁྱེད་ཀྱི་གསང་གྲངས་དང་མཉམ་དུ་ཉར་རོགས།
+nav_language	སྐད་ཡིག — མཉེན་ཆས་འདིའི་མངོན་རྒྱུའི་སྐད་ཡིག
+nav_delivery	སྐྱེལ་འདྲེན་ཉར་ཚགས
+nav_log	མཉེན་ཆས་ཉིན་ཐོ — སྐབས་འདིའི་དཔྱད་ཞིབ
+nav_about	བསྡད་ཡོད་མེད་དང་སྐོར
+language_body	མཉེན་ཆས་འདིའི་སྐད་ཡིག་འདེམས་རོགས། སྐད་ཡིག་རང་མིང་སྟོན་པར་མཉེན་ཆས་དང་མཉམ་དུ་ཡོད་པའི་ཡིག་གཟུགས་དགོས།
+current_password	ད་ལྟའི་གསང་གྲངས
+new_password	གསང་གྲངས་གསར་པ
+confirm_new_password	གསང་གྲངས་གསར་པ་གཏན་འཁེལ
+paste_keystore_backup	ལྡེ་མིག་མཛོད་ JSON རྗེས་གྲབས་སྦྱར
+public_key	སྤྱི་ཡི་ལྡེ་མིག
+display_name	མངོན་རྒྱུའི་མིང
+custom_status	རང་བཟོས་གནས་སྟངས
+status_available	ཡོད
+status_busy	བྲེལ་བ
+status_away	མེད
+status_in_call	ཁ་པར་ནང
+clear	གཙང་སེལ
+biometric_unlock	སྐྱེ་དངོས་ཟྭ་འབྱེད
+biometric_body	ཁྱེད་ཀྱི་མཉེན་ཆས་གསང་གྲངས་འཇུག་ནས་མཛུབ་རིས་སམ་གདོང་གིས་གཏན་འཁེལ་བྱེད་རོགས། ཁྱེད་ཀྱི་གསང་གྲངས་ Android Keystore ནང་གསང་སྣོན་ངང་ཉར། ནམ་ཡིན་ཡང་གསང་གྲངས་ཀྱིས་ཟྭ་འབྱེད་ཆོག
+enable	ཁ་ཕྱེ
+loading_delivery_mailbox	སྐྱེལ་འདྲེན་སྦྲག་སྒམ་འཇུག་བཞིན་པ…
+extending_ttl	TTL རིང་དུ་གཏོང་བཞིན་པ…
+changing_password	གསང་གྲངས་བརྗེ་བཞིན་པ…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	འཕྲིན་ཡིག་གསར་པ
+notify_voice_message	སྒྲ་འཕྲིན
+notify_file	ཡིག་ཆ
+notify_open_app	Ghal Bol ཁ་ཕྱེ
+notify_incoming_call	ཁ་པར་ཡོང་བཞིན་པ
+notify_calling	{name} ཡིས་ཁ་པར་གཏོང་བཞིན་པ
+notify_calling_tap_desktop	{name} ཡིས་ཁ་པར་གཏོང་བཞིན་པ — Ghal Bol ནང་ལན་འདེབས་པར་མནན
+notify_unlock_to_receive	འཕྲིན་ཡིག་ལེན་པར་ཁྱེད་ཀྱི་གསང་གྲངས་འཇུག་རོགས
+notify_boot_title	Ghal Bol བཀག་ཡོད — འཕྲིན་ཡིག་དང་ཁ་པར་ལེན་མི་ཐུབ
+notify_boot_body	ཁྱེད་ཀྱི་ཁ་པར་བསྐྱར་འགོ་བྱས་པས་ Ghal Bol མཚམས་ཆད། དེ་ཁ་ཕྱེ་ནས་ཟྭ་འབྱེད་པར་འདིར་མནན་རོགས། དེ་མ་བྱས་བར་དུ་འཕྲིན་ཡིག་དང་ཁ་པར་གསར་པ་ཁྱེད་ལ་མི་འབྱོར།
+notify_update_title	Ghal Bol གསར་སྒྱུར་བྱས་ཟིན — འཕྲིན་ཡིག་མུ་མཐུད་ལེན་པར་དེ་ཁ་ཕྱེ་རོགས
+notify_update_body	གསར་སྒྱུར་གྱིས་ Ghal Bol ཁ་བརྒྱབ། དེ་ཁ་ཕྱེ་ནས་ཟྭ་འབྱེད་པར་འདིར་མནན་རོགས། དེ་མ་བྱས་བར་དུ་འཕྲིན་ཡིག་དང་ཁ་པར་གསར་པ་ཁྱེད་ལ་མི་འབྱོར།
+biometric_prompt_title	Ghal Bol ཟྭ་འབྱེད
+biometric_prompt_subtitle	སྐྱེ་དངོས་ངོས་འཛིན་གྱིས་གཏན་འཁེལ
+biometric_use_password	གསང་གྲངས་བེད་སྤྱོད
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	པར་ཆས་བེད་སྤྱོད་བྱེད་མ་ཐུབ།
+err_video	བརྙན་འཕྲིན་གཏོང་བའམ་སྟོན་མ་ཐུབ།
+err_sound	སྒྲ་ཕབ་པའམ་གཏོང་མ་ཐུབ།
+err_voice_note	སྒྲ་འཕྲིན་ཕབ་པ་དང་། གཏོང་བ། ཡང་ན་གཏོང་སྒྲོག་བྱེད་མ་ཐུབ།
+err_call	ཁ་པར་མཐུད་པའམ་མུ་མཐུད་མ་ཐུབ།
+err_file	ཡིག་ཆ་གཏོང་བ་དང་། ལེན་པ། ཡང་ན་ཉར་ཚགས་བྱེད་མ་ཐུབ།
+err_picture	པར་ཀློག་མ་ཐུབ།
+err_invite	གདན་འདྲེན་འདི་ཀློག་མ་ཐུབ།
+err_identity	ཁྱེད་ཀྱི་ངོ་རྟགས་ཁ་ཕྱེ་བའམ་ཉར་ཚགས་བྱེད་མ་ཐུབ།
+err_security	བདེ་འཇགས་ཞིབ་བཤེར་ཞིག་ཕམ་སོང་།
+err_network	Ghal Bol དྲ་རྒྱར་སླེབས་མ་ཐུབ།
+err_message	འཕྲིན་ཡིག་ཐག་གཅོད་བྱེད་མ་ཐུབ།
+err_storage	སྒྲིག་ཆས་འདིའི་སྟེང་གཞི་གྲངས་ཀློག་པའམ་འབྲི་མ་ཐུབ།
+err_other	ནོར་འཁྲུལ་ཞིག་བྱུང་།
+
+# ——— Messages ———
+msg_algorithm_line	རྩིས་ཐབས། {name}
+msg_app_password_required	མཉེན་ཆས་གསང་གྲངས་དགོས།
+msg_app_password_too_long	མཉེན་ཆས་གསང་གྲངས་རིང་དྲགས་འདུག
+msg_app_namespace_required	མཉེན་ཆས་ཀྱི་མིང་གི་ཁོངས་དགོས།
+msg_invalid_app_namespace	མཉེན་ཆས་ཀྱི་མིང་གི་ཁོངས་ནོར་འདུག
+msg_too_many_unlock_attempts	ཟྭ་འབྱེད་ཚོད་ལྟ་མང་དྲགས་སོང་། ཅུང་ཙམ་རྗེས་སུ་ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད་རོགས།
+msg_wrong_password	གསང་གྲངས་ནོར་འདུག ཡང་ན་ཉར་བའི་གཞི་གྲངས་ལ་གནོད་སྐྱོན་ཕོག་འདུག
+msg_biometric_not_available	སྐྱེ་དངོས་ཟྭ་འབྱེད་མེད།
+msg_biometric_enabled	སྐྱེ་དངོས་ཟྭ་འབྱེད་ཁ་ཕྱེ་ཟིན། ངོ་རྟགས་ངོས་ནས་ཟྭ་འབྱེད་ཆོག
+msg_identity_deleted	ངོ་རྟགས་སྒྲིག་ཆས་འདི་ནས་སུབ་ཟིན
+msg_backup_imported	རྗེས་གྲབས་ནང་འདྲེན་ཟིན
+msg_backup_saved_path	{path} ལ་ཉར་ཟིན། ཡིག་ཆ་འདི་དང་ཁྱེད་ཀྱི་མཉེན་ཆས་གསང་གྲངས་ཉར་རོགས། རྗེས་གྲབས་རྙིང་པས་ཕྱིར་འདྲེན་དུས་ཀྱི་གསང་གྲངས་དེ་ཉིད་བེད་སྤྱོད་བྱེད།
+msg_backup_saved_downloads	ཕབ་ལེན་ཡིག་སྣོད་ནང་ ghalbol-keystore.json ཞེས་ཉར་ཟིན། (མཉེན་ཆས་ཀྱི་ཡིག་ཆའི་ནང་ཡང་ཉར་ཡོད) ཡིག་ཆ་འདི་དང་ཁྱེད་ཀྱི་མཉེན་ཆས་གསང་གྲངས་ཉར་རོགས། རྗེས་གྲབས་རྙིང་པས་ཕྱིར་འདྲེན་དུས་ཀྱི་གསང་གྲངས་དེ་ཉིད་བེད་སྤྱོད་བྱེད།
+msg_backup_file_too_large	རྗེས་གྲབས་ཡིག་ཆ་ {mb} MB ལས་ཆེ་བ་འདུག
+msg_backup_paste_too_large	སྦྱར་བའི་རྗེས་གྲབས་ {mb} MB ལས་ཆེ་བ་འདུག
+msg_paste_keystore_backup	ལྡེ་མིག་མཛོད་ JSON རྗེས་གྲབས་སྦྱར་རོགས།
+msg_not_a_backup_json	དེ་ Ghal Bol ལྡེ་མིག་མཛོད་ཀྱི་རྗེས་གྲབས་ JSON ཞིག་འདྲ་མི་འདུག
+msg_not_a_backup_file	ཡིག་ཆ་དེ་ལྡེ་མིག་མཛོད་ཀྱི་རྗེས་གྲབས་ JSON མིན།
+msg_reveal_key_warning	ལྡེ་མིག་འདི་དང་ཁྱེད་ཀྱི་གསང་གྲངས་ཡོད་པའི་མི་སུ་ཡིན་ཡང་ངོ་རྟགས་འདི་ཚོད་འཛིན་བྱེད་ཐུབ།
+msg_password_changed	གསང་གྲངས་བརྗེས་ཟིན། རྗེས་གྲབས་གསར་པ་ཞིག་ཕྱིར་འདྲེན་བྱེད་རོགས། རྗེས་གྲབས་རྙིང་པས་ད་དུང་གསང་གྲངས་རྙིང་པ་བེད་སྤྱོད་བྱེད།
+msg_enter_current_and_new	ད་ལྟའི་གསང་གྲངས་དང་གསང་གྲངས་གསར་པ་འཇུག་རོགས།
+msg_passwords_do_not_match	གསང་གྲངས་གསར་པ་དང་གཏན་འཁེལ་གཉིས་མི་མཐུན།
+msg_choose_different_password	གསང་གྲངས་གཞན་ཞིག་འདེམས་རོགས།
+msg_still_changing_password	ད་དུང་གསང་གྲངས་བརྗེ་བཞིན་པ…
+msg_unlock_to_send	འཕྲིན་ཡིག་གཏོང་བར་ཟྭ་འབྱེད་རོགས།
+msg_unlock_app_to_send	འཕྲིན་ཡིག་གཏོང་བར་མཉེན་ཆས་ཟྭ་འབྱེད་རོགས།
+msg_select_chat_first	སྔོན་ལ་གླེང་མོལ་ཞིག་འདེམས་རོགས
+msg_message_too_long	འཕྲིན་ཡིག་རིང་དྲགས་འདུག (མང་མཐའ་ {kb} KB)
+msg_could_not_load_chat	གླེང་མོལ་འཇུག་མ་ཐུབ། {error}
+msg_network_error	དྲ་རྒྱ། {error}
+msg_paste_invitation	གདན་འདྲེན་སྦྲེལ་མཐུད་ཅིག་སྦྱར་རོགས།
+msg_join_in_progress	མཉམ་ཞུགས་བྱེད་བཞིན་ཡོད།
+msg_could_not_start_join	མཉམ་ཞུགས་འགོ་འཛུགས་མ་ཐུབ།
+msg_joined	{key} དང་མཉམ་ཞུགས་ཟིན
+msg_contact_added	འབྲེལ་མི་སྣོན་ཟིན
+msg_added	སྣོན་ཟིན
+msg_removed	ཕྱིར་འཐེན་ཟིན
+msg_renamed	མིང་བརྗེས་ཟིན
+msg_blocked	བཀག་ཟིན
+msg_unblocked	བཀག་འགོག་མེད་པར་བཟོས་ཟིན
+msg_open_chat_first	སྔོན་ལ་གླེང་མོལ་ཞིག་ཁ་ཕྱེ་ནས་འབྲེལ་མི་དེའི་མིང་བརྗེ་བའམ་ཕྱིར་འཐེན་བྱེད་རོགས།
+msg_invitation_link_empty	གདན་འདྲེན་སྦྲེལ་མཐུད་སྟོང་པ་རེད།
+msg_invitation_copied	གདན་འདྲེན་འདྲ་བཤུས་ཟིན
+msg_invitation_copied_join	གདན་འདྲེན་འདྲ་བཤུས་ཟིན། སྒྲིག་ཆས་གཞན་དེའི་«མཉམ་ཞུགས»འོག་ཏུ་སྦྱར་རོགས།
+msg_public_key_copied	སྤྱི་ཡི་ལྡེ་མིག་འདྲ་བཤུས་ཟིན
+msg_point_camera	པར་ཆས་གདན་འདྲེན་ QR ཞིག་ལ་ཁ་ཕྱོགས་རོགས…
+msg_scan_stopped	བཤེར་འབེབས་མཚམས་བཞག
+msg_no_picture_chosen	པར་འདེམས་མེད
+msg_no_picture_was_chosen	པར་གང་ཡང་འདེམས་མེད།
+msg_no_file_chosen	ཡིག་ཆ་གང་ཡང་འདེམས་མེད།
+msg_no_qr_in_picture	པར་དེའི་ནང་ QR ཨང་རྟགས་མེད
+msg_qr_scan_not_available	སྒྲིག་ཆས་འདིའི་སྟེང་ QR པར་ཆས་བཤེར་འབེབས་མེད
+msg_qr_picture_not_available	སྒྲིག་ཆས་འདིའི་སྟེང་ QR པར་ཀློག་ཐབས་མེད
+msg_picture_too_large	པར་བཤེར་འབེབས་བྱེད་པར་ཆེ་དྲགས་འདུག
+msg_picture_resolution_too_high	པར་གྱི་གསལ་ཚད་བཤེར་འབེབས་བྱེད་པར་མཐོ་དྲགས་འདུག
+msg_empty_picture	པར་སྟོང་པ་རེད།
+msg_file_path_not_allowed	ཡིག་ཆའི་ལམ་བུ་དེ་ལ་ཆོག་མཆན་མེད།
+msg_chosen_file_too_large	འདེམས་པའི་ཡིག་ཆ་ {mb} MB ལས་ཆེ་བ་འདུག
+msg_file_queued	ཡིག་ཆ་གཏོང་རྒྱུའི་གྲལ་དུ་བཞག
+msg_downloading	ཕབ་ལེན་བྱེད་བཞིན་པ
+msg_resent	ཡང་བསྐྱར་བཏང་ཟིན
+msg_opened	ཁ་ཕྱེ་ཟིན
+msg_playing	གཏོང་བཞིན་པ
+msg_stopped	མཚམས་བཞག
+msg_saved_to	{path} ལ་ཉར་ཟིན
+msg_saved_to_downloads_as	ཕབ་ལེན་ཡིག་སྣོད་ནང་ {name} ཞེས་ཉར་ཟིན
+msg_could_not_save_attachment	མཉམ་སྦྱར་ཡིག་ཆ་ཉར་མ་ཐུབ། {error}
+msg_attachment_missing	མཉམ་སྦྱར་ཡིག་ཆ་མི་འདུག
+msg_attachment_too_large_to_save	མཉམ་སྦྱར་ཡིག་ཆ་ཉར་བར་ཆེ་དྲགས་འདུག
+msg_attachment_too_large	མཉམ་སྦྱར་ཡིག་ཆ་ཆེ་དྲགས་འདུག
+msg_attachment_empty	མཉམ་སྦྱར་ཡིག་ཆ་སྟོང་པ་རེད།
+msg_attachment_offer_expired	ཡིག་ཆ་འདི་ལེན་པའི་དུས་ཚོད་ཡོལ་ཟིན།
+msg_attachment_offer_not_found	ཡིག་ཆ་འདི་ད་ནས་ལེན་ཐབས་མེད།
+msg_attachment_fetch_in_progress	ཡིག་ཆ་འདི་ཕབ་ལེན་བྱེད་བཞིན་ཡོད།
+msg_file_not_on_device	ཡིག་ཆ་དེ་ད་དུང་སྒྲིག་ཆས་འདིའི་སྟེང་མི་འདུག
+msg_no_failed_to_resend	ཡང་བསྐྱར་གཏོང་དགོས་པའི་ཕམ་པའི་འཕྲིན་ཡིག་མེད།
+msg_recording_too_short	སྒྲ་ཕབ་ཐུང་དྲགས་འདུག
+msg_recording_discarded	སྒྲ་ཕབ་དོར་ཟིན
+msg_recording_empty	སྒྲ་ཕབ་སྟོང་པ་རེད།
+msg_voice_note_sent	སྒྲ་འཕྲིན་བཏང་ཟིན
+msg_microphone_on	སྐད་སྒྲ་ལེན་ཆས་ཁ་ཕྱེ་ཡོད
+msg_microphone_off	སྐད་སྒྲ་ལེན་ཆས་བཀག་ཡོད
+msg_microphone_unavailable	སྐད་སྒྲ་ལེན་ཆས་བེད་སྤྱོད་བྱེད་ཐབས་མེད
+msg_no_microphone	སྐད་སྒྲ་ལེན་ཆས་མི་འདུག
+msg_no_speaker	སྒྲ་སྐྱེད་མི་འདུག
+msg_no_output_device	སྒྲ་ཕྱིར་གཏོང་སྒྲིག་ཆས་མི་འདུག
+msg_no_camera	པར་ཆས་མི་འདུག
+msg_camera_still_stopping	པར་ཆས་ད་དུང་མཚམས་འཇོག་བཞིན་པ — ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད་རོགས
+msg_camera_flip_android_only	པར་ཆས་བརྗེ་བ་ནི་བརྙན་ཁ་པར་སྐབས་ Android སྟེང་ཁོ་ནར་ཐུབ
+msg_no_video_camera_to_flip	བརྗེ་རྒྱུའི་བཀོལ་བཞིན་པའི་བརྙན་པར་ཆས་མེད
+msg_no_active_call	ད་ལྟ་ཁ་པར་མེད
+msg_no_active_call_lower	ད་ལྟ་ཁ་པར་མེད།
+msg_no_incoming_call	ཡོང་བཞིན་པའི་ཁ་པར་མེད
+msg_no_call_to_accept	དང་ལེན་བྱ་རྒྱུའི་ཁ་པར་མེད།
+msg_no_outgoing_call	གཏོང་བཞིན་པའི་ཁ་པར་མེད།
+msg_call_already_active	འབྲེལ་མི་འདི་དང་ཁ་པར་ཞིག་སྔ་ནས་འགྲོ་བཞིན་ཡོད།
+msg_too_many_calls	ཁ་པར་མང་དྲགས་འགྲོ་བཞིན་ཡོད།
+msg_peer_busy	ཕ་རོལ་པོ་བྲེལ་བ་འདུག
+msg_no_connect_session	མི་འདི་དང་ད་དུང་མཐུད་མེད།
+msg_no_connect_session_wait	མི་འདི་དང་ད་དུང་མཐུད་མེད — མཐུད་པའི་བར་སྒུག་རོགས།
+msg_message_empty	འཕྲིན་ཡིག་སྟོང་པ་རེད།
+msg_message_body_empty	འཕྲིན་ཡིག་ནང་ཡི་གེ་མེད།
+msg_public_key_invalid	སྤྱི་ཡི་ལྡེ་མིག་ནོར་འདུག
+msg_invalid_peer	འབྲེལ་མི་འདི་ནོར་འདུག
+msg_invalid_recipient	ལེན་མཁན་ནོར་འདུག
+msg_peer_is_self	ཁྱེད་རང་ཉིད་འབྲེལ་མིར་སྣོན་མི་ཆོག
+msg_not_an_invite	འདི་ Ghal Bol གདན་འདྲེན་མིན།
+msg_invite_too_long	གདན་འདྲེན་སྦྲེལ་མཐུད་རིང་དྲགས་འདུག
+msg_not_unlocked	མཉེན་ཆས་ད་དུང་ཟྭ་འབྱེད་མེད།
+msg_identity_not_unlocked	ངོ་རྟགས་ད་དུང་ཟྭ་འབྱེད་མེད།
+msg_delivery_stopped	སྐྱེལ་འདྲེན་མཚམས་ཆད་འདུག
+msg_p2p_not_running	ཐད་ཀར་མཐུད་ལམ་འཁོར་མེད།
+msg_not_available	བེད་སྤྱོད་བྱེད་ཐབས་མེད།
+msg_status_cleared	གནས་སྟངས་གཙང་སེལ་ཟིན
+msg_status_saved	གནས་སྟངས་ཉར་ཟིན། {status}
+msg_display_name_cleared	མངོན་རྒྱུའི་མིང་གཙང་སེལ་ཟིན
+msg_display_name_saved	མངོན་རྒྱུའི་མིང་ཉར་ཟིན — གདན་འདྲེན་གསར་པའི་ནང་དེ་ཚུད་ཡོང་
+msg_ttl_extended	TTL རིང་དུ་བཏང་ཟིན
+msg_no_log_lines	ད་དུང་ཉིན་ཐོའི་ཕྲེང་མེད།
+msg_delivery_mailbox	སྐྱེལ་འདྲེན་སྦྲག་སྒམ
+msg_delivery_connected	མཐུད་ཡོད་མེད། {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	ཚད་གཞི། {used} / {total} ({percent}%)
+msg_delivery_stored	ཉར་བའི་འཕྲིན་ཡིག {count}
+msg_alternate_path	Ghal Bol ལ་སླེབས་པར་ལམ་གཞན་ཞིག་བེད་སྤྱོད་བྱེད་བཞིན་པ།
+msg_no_network	དྲ་རྒྱ་མེད — སྒྲིག་ཆས་དྲ་ཐོག་ཏུ་མ་ཡོང་བར་འཕྲིན་ཡིག་གྲལ་དུ་སྒུག
+msg_network_blocked_locally	དྲ་རྒྱ་འདི་ས་གནས་ནས་བཀག་ཡོད་པ་འདྲ། (Wi‑Fi ནང་འཛུལ་ལམ་ DNS) འཕྲིན་ཡིག་གྲལ་དུ་སྒུག
+msg_hosts_blocked	དྲ་རྒྱ་འདིའི་སྟེང་ Ghal Bol ཞབས་ཞུ་འཕྲུལ་ཆས་བཀག་ཡོད་པ་འདྲ། Tor ཡོད་ན་ལམ་གཞན་ཞིག་ཚོད་ལྟ་བྱེད་བཞིན་པ།
+msg_delivery_offline	སྐྱེལ་འདྲེན་དྲ་མེད — འཕྲིན་ཡིག་གྲལ་དུ་སྒུག སྦྲག་སྒམ་ལ་སླེབས་ཐུབ་དུས་ལེན་མཁན་ལ་འབྱོར་ཡོང་།
+msg_delivery_offline_error	སྐྱེལ་འདྲེན་དྲ་མེད — འཕྲིན་ཡིག་གྲལ་དུ་སྒུག {error}
+msg_queued_until_online	དྲ་ཐོག་ཏུ་མ་ཡོང་བར་གྲལ་དུ་སྒུག
+msg_banner_incoming	ཁ་པར་ཡོང་བཞིན་པ · {name}
+msg_banner_calling	{name} ལ་ཁ་པར་གཏོང་བཞིན་པ…
+msg_banner_connecting	མཐུད་བཞིན་པ · {name}
+msg_banner_voice	སྒྲ་ཁ་པར · {name} · མཐའ་ནས་མཐའ་བར་གསང་སྣོན་བྱས་ཡོད
+msg_banner_video	བརྙན་ཁ་པར · {name} · མཐའ་ནས་མཐའ་བར་གསང་སྣོན་བྱས་ཡོད
+msg_calling	ཁ་པར་གཏོང་བཞིན་པ…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	སྒྲ་འཕྲིན {time}
+msg_preview_available	ཡོད
+msg_preview_busy	བྲེལ་བ
+msg_preview_away	མེད
+msg_preview_in_call	ཁ་པར་ནང
+msg_call_voice	སྒྲ་ཁ་པར
+msg_call_video	བརྙན་ཁ་པར
+msg_call_missed_voice	ལེན་མ་ཐུབ་པའི་སྒྲ་ཁ་པར
+msg_call_missed_video	ལེན་མ་ཐུབ་པའི་བརྙན་ཁ་པར
+msg_call_cancelled	{kind} · ཆ་མེད་བཏང
+msg_call_duration	{kind} · {time}

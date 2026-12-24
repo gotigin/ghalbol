@@ -1,0 +1,248 @@
+# Coordination server (`ghalbol_coord`)
+
+**Tier 1** — signed peer **presence**, **endpoint lookup**, and a co-located **WAN call byte bridge**. No message bodies, transcripts, or DM mailboxes.
+
+| Tier | Role | Product path |
+|------|------|----------------|
+| **1 — coord** | Who is online, dialable public TCP (when any), pair outbound WSS for calls | This doc |
+| **2 — delivery** | **Text** mailbox (E2E, offline) | [GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md) |
+| **3 — premium relay** | Optional paid backup (not shipping) | [PREMIUM_SERVICES.md](PREMIUM_SERVICES.md) |
+
+The Makepad app (`ghalbol_app`) calls **`ghalbol_core::host`** in-process. After unlock, **`host::start_network`** starts native connect (calls) and delivery (text); **`coord_runtime`** talks to coord over HTTPS. **Text** always uses the delivery server when configured; **voice/video calls** use native connect (LAN or coord bridge). See [DESIGN.md](DESIGN.md), [AGENTS.md](../AGENTS.md), and [TRANSPORT.md](TRANSPORT.md).
+
+**Blocked domains:** keep this coord role; make it **reachable** (direct first, then Tor + WebTunnel when classification says so) rather than inventing a different discovery product — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md).
+
+```text
+                    ┌─────────────────────────────────────┐
+                    │ ghalbol_coord (SQLite + in-memory) │
+                    │  POST register / heartbeat          │
+                    │  GET  /v1/peers/{identity}          │
+                    │  WSS  /v1/bridge/connect (calls)    │
+                    └──────────────▲──────────────────────┘
+           register / lookup      │        bridge request + WSS
+                                  │
+              ┌───────────────────┴───────────────────┐
+              │ ghalbol_core (coord_runtime,       │
+              │ connect bridge_ws, p2p_runtime)     │
+              └───────────────────▲─────────────────┘
+                                  │ host::
+              ┌───────────────────┴───────────────────┐
+              │ ghalbol_app (Makepad 2)                │
+              └─────────────────────────────────────────┘
+```
+
+---
+
+## Client configuration
+
+Set coord base URLs in `apps/ghalbol/env/development.env` / `production.env` (baked into the app — see [env/README.md](../env/README.md)). **Dev = local, release = production:**
+
+```bash
+# development.env — the local dev stack (scripts/dev-servers.sh up)
+GHALBOL_COORD_URLS=["http://127.0.0.1:18865"]
+# production.env — only https on *.ghalbol.com
+GHALBOL_COORD_URLS=["https://coord.ghalbol.com"]
+```
+
+JSON array or comma-separated list; no hardcoded URLs in the app binary. `apps/ghalbol/build.rs` refuses to bake anything else (production: `https://*.ghalbol.com` only and no `GHALBOL_COORD_DIAL` / `GHALBOL_DELIVERY_URL_LOCAL` / `GHALBOL_COORD_INSECURE_TLS` / `GHALBOL_COORD_URL` / `GHALBOL_COORD_BASE`; development: plain `http://` on loopback / RFC 1918 addresses only). At run time core applies the same rule (`ghalbol_core/src/endpoint_policy.rs`, `endpoint_guard.rs`) with the profile the app was compiled with: a release build ignores process-env / `env/.env.production` URL overrides, the override knobs above and stored coord settings that break the rule; a development build never uses a production URL. A bridge `connect_url` whose host is not the coord host it came from is refused. `GHALBOL_COORD_INSECURE_TLS=1` (development only) still exists for a local HTTPS coord with a self-signed cert.
+
+**Multi-server policy:** register and heartbeat on **every** URL in the list. **Lookup** (`GET /v1/peers/…`) tries servers **in order** and stops on the first success for that dial attempt; after a disconnect, repeat from the first server.
+
+Broader connectivity rules: [TRANSPORT.md](TRANSPORT.md) § Connectivity lifecycle.
+
+### Register and heartbeat (`coord_runtime.rs`)
+
+**Goal:** stay present on coord with a **correct** row when the device has publishable endpoints — steady, not spam. **`coord_registered`** in logs means a recent successful register or heartbeat on at least one configured server.
+
+| Trigger | Action |
+|---------|--------|
+| Publishable **public TCP** endpoint set **changed** | Full `POST /v1/register` on **all** coord URLs (`schedule_register_presence_force`) |
+| Last register **failed** or never succeeded | Retry register (min gap **2 s**) |
+| **Network handover** (endpoints invalidated) | Re-register when a new publishable set is known |
+| **Presence stale** — no successful heartbeat in **~70 s** (`PRESENCE_STALE_MS`; server TTL **90 s**) | Force re-register |
+| **`host::start_network`** | Register when listen endpoints are known; do not trust a prior process |
+| Endpoints **unchanged** and recently registered | **Throttle** full register (min gap **10 s** when registered); **`POST /v1/heartbeat` every 25 s** |
+
+Implementation: `should_throttle_register`, `spawn_register_presence_inner`, `coord_register_tick` in `ghalbol_core/src/coord_runtime.rs`.
+
+**CGNAT / mobile-only peers** often have **no** public routable IPv4 to post. They still place **WAN calls** via `POST /v1/bridge/*` + WSS; **text** uses delivery only.
+
+---
+
+## Presence model
+
+| Source | Stored in SQLite | Removed |
+|--------|------------------|---------|
+| Client `POST /v1/register` | **Public routable IPv4** `tcp`/`quic` endpoints (peer inbound DM listen), capabilities, optional `ipv4`/`ipv6` hints | Heartbeat TTL expiry (~90 s without heartbeat) |
+| **Rejected at POST** | RFC1918 LAN, loopback, CGNAT-only hosts posted as “public”, empty endpoint list | — |
+
+Server validation mirrors the client: `tcp` and `quic` require a globally routable IPv4 host ([`routes.rs`](../ghalbol_coord/src/routes.rs) `validate_endpoints`). Stored rows are filtered again in [`presence.rs`](../ghalbol_coord/src/presence.rs).
+
+**Heartbeat does not resurrect an expired row.** `POST /v1/heartbeat` updates `last_heartbeat_unix_ms` only while that row is still inside the TTL and still has a dialable endpoint. After expiry the response is **404**; the client signs `POST /v1/register` again. A slower in-flight register cannot move the stored heartbeat backwards (`MAX` of the stored stamp and the writer’s stamp). Purge deletes rows whose heartbeat is **strictly older** than the cutoff. Heartbeats are limited to 8 per 20 seconds per identity (**429**).
+
+---
+
+## WAN call bridge
+
+Opaque byte pipe: coord pairs two **outbound** WebSocket connections; peers run the same Noise XX + mux as LAN inside the tunnel. Full pairing flow, Noise roles, and limits: [GHALBOL_CONNECT_V1.md](GHALBOL_CONNECT_V1.md) § WAN call bridge.
+
+Summary:
+
+1. Caller: `POST /v1/bridge/challenge` → `POST /v1/bridge/request` (signed).
+2. Callee learns the offer via delivery push and/or `GET /v1/bridge/pending?identity_wire=…`.
+3. Both dial `GET /v1/bridge/connect?bridge_id=…&token=…` (WebSocket upgrade).
+4. Coord forwards binary frames until hangup, idle timeout, session max, or byte cap.
+
+Bridge **`connect_url`** in JSON responses uses `GHALBOL_COORD_PUBLIC_URL` / `GHALBOL_COORD_BASE_URL` on the server (must match what clients use for HTTPS/WSS).
+
+### Bridge limits (server env)
+
+| Parameter | Default | Env |
+|-----------|---------|-----|
+| Session max duration | 4 h | `GHALBOL_BRIDGE_MAX_SECS` |
+| Unpaired pending TTL | 90 s | `GHALBOL_BRIDGE_PENDING_SECS` |
+| Max relayed bytes | unlimited (`0`) | `GHALBOL_BRIDGE_MAX_BYTES` |
+| Max concurrent bridges per identity | 4 | `GHALBOL_BRIDGE_MAX_PER_PEER` |
+| Idle timeout | 120 s | `GHALBOL_BRIDGE_IDLE_SECS` |
+| Unpaired pre-pair buffer | 256 KiB / 64 frames | fixed |
+| WebSocket message | 8 MiB | fixed |
+| Pending poll | 40 / 10 s per identity | fixed |
+| Pending poll response | 32 items per request | fixed |
+| Global unpaired pending | 4096 | fixed |
+| HTTP JSON body | 64 KiB | fixed |
+| In-flight HTTP | 512 | fixed |
+| Stored peers (SQLite) | 50 000 distinct rows | fixed |
+
+The per-identity cap counts each bridge **once**, whether it is still pending or already active, and it applies to both caller and callee. Check-and-insert is one critical section. A new `POST /v1/bridge/request` for the same caller→callee (or same `call_id`) **replaces** an unpaired pending entry and any half-open socket so WSS retries are not blocked. When that pending TTL passes, the half-open socket is closed. A second connect for a role that is already attached is rejected. SIGINT/SIGTERM stops accepting and closes bridge sockets; a stuck connection is aborted after about 8 seconds.
+
+---
+
+## Run and smoke
+
+### Local dev stack
+
+```bash
+scripts/dev-servers.sh up        # coord 127.0.0.1:18865 + delivery 127.0.0.1:18870, data in .dev/
+curl -s http://127.0.0.1:18865/health | jq
+scripts/dev-servers.sh down
+```
+
+The dev coord always runs with `GHALBOL_COORD_PUBLIC_URL=http://${GHALBOL_DEV_HOST:-127.0.0.1}:18865`, an explicit `GHALBOL_COORD_DB` under `.dev/`, no TLS (`GHALBOL_DEV_LAN=1` binds `0.0.0.0` for Wi-Fi phones). `ghalbol_coord/deploy/run_server.sh` runs the coord alone and refuses to start without `GHALBOL_COORD_PUBLIC_URL` or with a DB under the production data roots.
+
+Binary defaults — **never run them on a production home server**: listen **`0.0.0.0:8765`** (`GHALBOL_COORD_LISTEN`; prod/home units use **`127.0.0.1:8765`** behind nginx); SQLite under `~/.local/share/com.ghalbol.coord/ghalbol_server/coord.db` (namespace **`com.ghalbol.coord`**, not the app `com.ghalbol`) — on a production server that is the live database; `GHALBOL_COORD_PUBLIC_URL` defaults to `https://coord.ghalbol.com`, so a coord without it hands clients the production bridge.
+
+### Automated smoke
+
+```bash
+./ghalbol_coord/deploy/smoke_coord.sh
+COORD_URL=http://127.0.0.1:18865 ./ghalbol_coord/deploy/smoke_coord.sh     # local dev coord
+```
+
+Runs the in-process API tests, builds `coord-client`, then `health` + `demo-two-peers` against `COORD_URL` when set (`demo-two-peers` registers two throwaway peers on that server).
+
+Manual CLI:
+
+```bash
+cargo build -p ghalbol_coord --release
+./target/release/coord-client http://127.0.0.1:18865 demo-two-peers
+```
+
+Development builds of the app already point at the local coord (`development.env`). For a phone or another PC, build with `GHALBOL_DEV_HOST=<LAN IP>` and run the servers with `GHALBOL_DEV_LAN=1 GHALBOL_DEV_HOST=<LAN IP>` (see [env/README.md](../env/README.md)).
+
+---
+
+## Production (`coord.ghalbol.com`)
+
+- **HTTPS:** nginx `:443` → `127.0.0.1:8765` ([`deploy/nginx-coord.conf`](../ghalbol_coord/deploy/nginx-coord.conf)).
+- **Install:** `./ghalbol_coord/deploy/deploy_server.sh` — see [deploy/GCP.md](../ghalbol_coord/deploy/GCP.md).
+
+```bash
+GHALBOL_COORD_URLS=["https://coord.ghalbol.com"]
+COORD_URL=https://coord.ghalbol.com ./ghalbol_coord/deploy/smoke_coord.sh
+```
+
+**nginx:** must proxy **`/v1/bridge/connect`** with WebSocket upgrade headers (`Upgrade`, `Connection`) on the same vhost as coord HTTP, or WSS dials fail with HTTP 400.
+
+---
+
+## DNS
+
+`coord.ghalbol.com` is a fixed A record pointing at the GCP VM's static IP, set by hand once. There is no home coord and no DNS automation any more — [SERVERS_AND_DNS.md](SERVERS_AND_DNS.md).
+
+---
+
+## HTTP API (v1)
+
+Routes: [`ghalbol_coord/src/routes.rs`](../ghalbol_coord/src/routes.rs).
+
+| Method | Path | Body / query | Purpose |
+|--------|------|--------------|---------|
+| GET | `/health` | — | `ok`, `service`, `database`, `bridge` |
+| POST | `/v1/register/challenge` | `{ "public_key_hex" }` | Nonce for register signature |
+| POST | `/v1/register` | `public_key_hex`, `nonce_hex`, `signature_hex`, `endpoints[]`, optional `ipv4` / `ipv6` / `transport_capabilities` | Upsert presence |
+| POST | `/v1/heartbeat` | `{ "public_key_hex" }` | Refresh `last_heartbeat` |
+| GET | `/v1/peers/{identity_wire}` | Path = identity wire (URL-encode `:` as `%3A`) | One online peer or **404** |
+| GET | `/v1/peers` | — | All peers within TTL |
+| POST | `/v1/bridge/challenge` | `{ "caller_identity_wire" }` | Nonce for bridge request |
+| POST | `/v1/bridge/request` | `caller_identity_wire`, `peer_identity_wire`, `call_id`, `nonce_hex`, `signature_hex` | Create bridge; returns `bridge_id`, `token`, `connect_url` |
+| GET | `/v1/bridge/pending` | `?identity_wire=` (callee) | Incoming bridge offers |
+| GET | `/v1/bridge/connect` | `?bridge_id=&token=` | **WebSocket upgrade** — opaque byte pipe |
+
+### Identity wire
+
+Same string in JSON (`public_key_hex`) and in `/v1/peers/{…}` paths. **Bare hex** (no `:`) means implicit **`secp256k1`**; other algorithms use `algorithm:hex` (e.g. `ed25519:…` → path `ed25519%3A…`). Server: `normalize_identity_wire()` in [`identity.rs`](../ghalbol_coord/src/identity.rs).
+
+**Register signature:** canonical message `ghalbol:register:v1\n<nonce_hex>\n<identity_wire>` (wire lowercased), signed with the device identity key — secp256k1 ECDSA DER, ed25519, or ecdsa-p256 DER per algorithm ([`auth.rs`](../ghalbol_coord/src/auth.rs)). Signing domains are not renamed.
+
+Register and bridge challenges are stored separately. Repeating a challenge request returns the current unexpired nonce, so a second request does not invalidate a signature already in flight. A wrong nonce or a bad signature does not consume the challenge.
+
+**Bridge request signature:** domain `ghalbol:bridge:request:v1` (see challenge response `message_domain`).
+
+**`endpoints[]`:** dial addresses `{ scheme, host, port }` — not identity strings. Default capabilities if omitted: `tcp`, `sync-v1`.
+
+---
+
+## Server environment
+
+| Variable | Purpose |
+|----------|---------|
+| `GHALBOL_COORD_LISTEN` / `GHALBOL_SERVER_LISTEN` | Bind address (default `0.0.0.0:8765`) |
+| `GHALBOL_COORD_DB` / `GHALBOL_SERVER_DB` | SQLite path or directory |
+| `GHALBOL_COORD_CHALLENGE_TTL_SECS` | Register/bridge challenge TTL (default 120 s) |
+| `GHALBOL_COORD_PRESENCE_TTL_SECS` | Offline threshold (default 90 s) |
+| `GHALBOL_COORD_PURGE_INTERVAL_SECS` | Background purge (default 30 s) |
+| `GHALBOL_COORD_PUBLIC_URL` / `GHALBOL_COORD_BASE_URL` | Public base for `connect_url` in bridge JSON (default `https://coord.ghalbol.com` — always set it; clients refuse a `connect_url` on another host) |
+| `GHALBOL_BRIDGE_*` | Bridge limits (table above) |
+
+Deploy walkthrough: [ghalbol_coord/deploy/README.md](../ghalbol_coord/deploy/README.md), [ghalbol_coord/README.md](../ghalbol_coord/README.md).
+
+---
+
+## Troubleshooting
+
+### HTTP access patterns
+
+| Pattern | Likely cause | Action |
+|---------|--------------|--------|
+| `GET /v1/bridge/connect` **400**, client logs missing `upgrade` | nginx not forwarding WebSocket | Add `Upgrade` / `Connection` on `/v1/bridge/connect` (`nginx-coord.conf`) |
+| `GET /v1/peers/…` **404** | Never registered, TTL expired, or wrong coord URL in app | Check register/heartbeat logs; verify `GHALBOL_COORD_URLS`; `curl /health` |
+| Register **400** on `endpoints` | LAN/CGNAT host posted as public TCP | Expected on mobile-only; use bridge for calls, delivery for text |
+| Heartbeat **404** / “peer not on coord” | Row expired or DB wiped | Client forces re-register; check server uptime and TTL |
+| Bridge **400** “bad token” / “unknown bridge” | Expired pending, wrong token side, or second leg too slow | Retry `bridge/request`; check `GHALBOL_BRIDGE_PENDING_SECS` |
+| Bridge **400** “bridge limit per identity” | Too many concurrent/pending bridges | Wait for idle close or hang up other calls |
+
+### Session checklist
+
+1. Coord process running (`ghalbol-coord` systemd unit on the GCP VM).
+2. `curl -s https://…/health | jq` — `database: true`, `bridge: true`.
+3. Smoke: `COORD_URL=… ./ghalbol_coord/deploy/smoke_coord.sh`.
+4. App rebuilt with correct `GHALBOL_COORD_URLS`; unlock → `start_network`.
+5. WSS reaches `/v1/bridge/connect` through nginx.
+
+### Tests
+
+```bash
+cargo test -p ghalbol_coord --test http_api
+cargo test -p ghalbol_coord --test e2e_production
+cargo test -p ghalbol_coord
+```

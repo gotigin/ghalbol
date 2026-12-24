@@ -1,0 +1,385 @@
+# Croatian — Hrvatski (hr). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Otključaj
+new_chat	Novi razgovor
+my_invitation	Moja pozivnica
+join	Pridruži se
+contacts	Kontakti
+blocked_short	Blokirani
+delivery_short	Dostava
+app_log	Zapisnik
+private_key	Privatni ključ
+backup_short	Kopija
+password_short	Lozinka
+about_short	O aplikaciji
+language	Jezik
+lock	Zaključaj
+log_out	Odjava
+older_messages	Starije poruke
+voice_call	Glasovni poziv
+video_call	Videopoziv
+accept	Prihvati
+mute	Utišaj
+end_call	Završi poziv
+block	Blokiraj
+voice_note	Glasovna poruka
+choose_file_short	Odaberi datoteku
+send	Pošalji
+scan_qr	Skeniraj QR
+qr_picture	Slika QR koda
+chats	Razgovori
+invite	Pozovi
+settings	Postavke
+
+# ——— Sheets ———
+remove	Ukloni
+share	Podijeli pozivnicu
+paste	Zalijepi poveznicu pozivnice
+paste_body	Zalijepite poveznicu ghalbol:// ili https://ghalbol.com/connect/.
+add	Dodaj kontakt putem javnog ključa
+add_body	Gost sprema javni ključ domaćina. Domaćinu vaš ključ ne treba unaprijed.
+none	Još nema kontakata
+blocked	Blokirani kontakti
+blocked_empty	Nema blokiranih kontakata. Zalijepite javni ključ u nastavku da biste blokirali nekoga tko je već na vašem popisu.
+blocked_help	Zalijepite javni ključ u nastavku i dodirnite Blokiraj / odblokiraj da biste ga odblokirali.
+tap_to_resend	Dodirnite za ponovno slanje
+decline	Odbij
+flip_camera	Okreni kameru
+camera_on	Kamera uključena
+camera_off	Kamera isključena
+delivery	Pohrana za dostavu
+log	Zapisnik aplikacije
+key	Privatni ključ
+key_body	Unesite lozinku aplikacije u nastavku, a zatim prikažite ključ. Učinite to samo na privatnom mjestu.
+backup	Izvezi sigurnosnu kopiju
+backup_body	Sprema šifrirano spremište ključeva. Za otključavanje na drugom uređaju i dalje vam treba lozinka aplikacije.
+password	Promijeni lozinku
+password_body	Upišite trenutačnu lozinku aplikacije, a zatim dvaput novu lozinku. Starije sigurnosne kopije i dalje koriste staru lozinku, pa nakon toga izvezite novu kopiju.
+about	O aplikaciji Ghal Bol
+about_body	Messenger sa šifriranjem s kraja na kraj. Svaki uređaj čuva vlastiti zapis razgovora.
+no_status	Status nije postavljen
+save_backup	Spremite sigurnosnu kopiju
+save_backup_body	Spremite šifriranu sigurnosnu kopiju prije korištenja razgovora. Bez nje i lozinke aplikacije ovaj se identitet ne može vratiti.
+back	Natrag
+join_go	Pridruži se
+add_go	Dodaj kontakt
+add_short	Dodaj
+toggle	Blokiraj / odblokiraj
+refresh	Osvježi
+show_key	Prikaži ključ
+save	Spremi kopiju
+change	Promijeni lozinku
+save_status	Spremi status
+speaker	Zvučnik
+speaker_off	Zvučnik isključen
+must_save	Prije nastavka spremite sigurnosnu kopiju.
+enter_password	Najprije unesite lozinku aplikacije za ovu kopiju.
+choose_file	Odaberite datoteku sigurnosne kopije spremišta ključeva.
+press_back_again_exit	Ponovno pritisnite Natrag za izlaz
+added	Kontakt dodan
+saved_prefix	Spremljeno
+
+# ——— Identity screen ———
+create_identity	Stvori identitet
+import_identity	Uvezi identitet
+hint_unlock	Unesite lozinku da biste otključali ovaj uređaj.
+hint_unlock_long	Unesite lozinku da biste otključali ovaj uređaj. Lozinka aplikacije šifrira vaš identitet na ovom uređaju i nikad se ne šalje na poslužitelj.
+hint_create	Odaberite lozinku i algoritam. Lozinka aplikacije šifrira vaš identitet na ovom uređaju i nikad se ne šalje na poslužitelj.
+hint_import_key	Zalijepite privatni ključ i odaberite njegov algoritam (secp256k1, ed25519 ili ecdsa-p256).
+import_existing_key	Uvezi postojeći ključ
+create_new_identity	Stvori novi identitet
+password_hint	Lozinka
+private_key_hex	Privatni ključ (hex)
+show	Prikaži
+hide	Sakrij
+unlock_with_biometrics	Otključaj biometrijom
+delete_identity	Izbriši identitet s ovog uređaja
+import_keystore_backup	Uvezi sigurnosnu kopiju spremišta ključeva
+import_backup_body	Zalijepite cijeli JSON spremišta ključeva (datoteka spremljena kao ghalbol-keystore.json). Koristite istu lozinku aplikacije koju unosite na zaslonu za otključavanje.
+import	Uvezi
+choose_keystore_backup	Odaberite sigurnosnu kopiju spremišta ključeva
+still_unlocking	Još se otključava…
+unlocking	Otključavanje…
+waiting_for_biometrics	Čeka se biometrija…
+locked_hint	Unesite lozinku za prikaz razgovora. Mreža ostaje povezana.
+save_backup_first_body	Ovaj identitet postoji samo na ovom uređaju dok ne izvezete šifriranu sigurnosnu kopiju. Spremite je, a datoteku i lozinku aplikacije čuvajte zajedno.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Pretraži kontakte…
+no_chats_yet	Još nema razgovora
+no_chats_body	Skenirajte QR ili zalijepite pozivnicu za početak razgovora 1:1.
+no_matches	Nema rezultata
+try_different_search	Pokušajte s drugim pojmom.
+select_a_chat	Odaberite razgovor
+tap_to_open_chat	Dodirnite za otvaranje razgovora
+you_key	Vi  {key}
+you	Vi
+contact	Kontakt
+unknown	Nepoznato
+message	Poruka
+no_messages_yet	Još nema poruka
+scan	Skeniraj
+trust_unknown_text	Ovu osobu još niste dodali.
+download	Preuzmi
+open	Otvori
+save_short	Spremi
+file	Datoteka
+downloaded	Preuzeto
+downloading	Preuzimanje…
+tap_download	Dodirnite Preuzmi
+playing	Reproducira se
+voice_note_secs	Glasovna poruka  {secs} s
+voice_note_progress	Glasovna poruka  {elapsed} / {total}
+release_to_send	{time} · otpustite za slanje
+unmute	Uključi zvuk
+send_a_file	Pošalji datoteku
+joining	Pridruživanje…
+contacts_pane_body	Osobe s kojima razgovarate. Dodajte ih putem javnog ključa, preimenujte ili uklonite. Blokiranje vrijedi samo na ovom uređaju.
+nav_contacts	Kontakti — dodavanje, preimenovanje ili uklanjanje putem javnog ključa
+nav_blocked	Blokirani kontakti — osobe koje ste blokirali na ovom uređaju
+contacts_help_no_chat	Najprije otvorite razgovor da biste preimenovali ili uklonili taj kontakt. Upišite novo ime u Ime za prikaz, zatim Spremi za preimenovanje; ostavite ime prazno i Spremi za uklanjanje.
+contacts_help_open_chat	Otvoren razgovor: {key}\nUpišite novo ime u Ime za prikaz → Spremi za preimenovanje.\nObrišite ime i Spremi za uklanjanje.
+
+# ——— Invite ———
+invite_pane_body	Podijelite svoju pozivnicu kako bi gost mogao spremiti vaš javni ključ i nazvati vas. Njegov ključ vam ne treba unaprijed.
+show_qr_invitation	Prikaži QR pozivnicu
+copy_invitation_link	Kopiraj poveznicu pozivnice
+copy_public_key	Kopiraj javni ključ
+join_someone	Pridruži se nekome
+nav_paste_invite	Zalijepi poveznicu pozivnice ili ghalbol:// URI
+nav_scan_invite	Skeniraj QR pozivnice kamerom
+nav_qr_picture	Pridruži se iz slike QR koda — PNG ili JPEG
+your_qr_invitation	Vaša QR pozivnica
+invite_qr_body	QR sadrži vašu pozivnicu https://ghalbol.com (javni ključ i ime za prikaz). Druga osoba dodirne Pridruži se i skenira ovaj kod ili zalijepi poveznicu.
+copy_link	Kopiraj poveznicu
+invitation_link	Poveznica pozivnice
+scan_body	Usmjerite kameru prema QR pozivnici za Ghal Bol (https://ghalbol.com/connect/… ili ghalbol://). Pregled uživo je ispod; skeniranje traje dok se pozivnica ne pročita ili dok ne odete Natrag.
+scan_again	Skeniraj ponovno
+choose_qr_picture	Odaberite sliku QR koda
+pictures	Slike
+
+# ——— Settings ———
+your_identity	Vaš identitet
+identity_blurb	QR i poveznice pozivnica sadrže javni ključ vašeg identiteta — ne IP adrese. Nakon što vas netko doda, aplikacija vas pronalazi putem koordinacije, iste Wi‑Fi mreže ili kad se vi povežete s njim.
+identity_detail	Prostor imena: {namespace}\nIdentitet (podijelite ovo):\n{key}
+display_name_title	Ime za prikaz u pozivnicama
+display_name_help	Neobavezno ime koje gosti vide kad skeniraju vaš QR. Sprema se na ovom uređaju.
+your_name_optional	Vaše ime (neobavezno)
+save_display_name	Spremi ime za prikaz
+backup_title	Sigurnosna kopija i privatni ključ
+nav_show_key	Prikaži privatni ključ
+nav_export_backup	Izvezi sigurnosnu kopiju
+nav_change_password	Promijeni lozinku
+enable_biometric_unlock	Uključi biometrijsko otključavanje
+disable_biometric_unlock	Isključi biometrijsko otključavanje
+secret_help	Za prikaz tajne potrebna je lozinka aplikacije. Sigurnosne kopije čuvajte zajedno s lozinkom.
+nav_language	Jezik — jezik prikaza ove aplikacije
+nav_delivery	Pohrana za dostavu
+nav_log	Zapisnik aplikacije — dijagnostika sesije
+nav_about	Dostupnost i O aplikaciji
+language_body	Odaberite jezik ove aplikacije. Izvorni nazivi trebaju ugrađene fontove pisama.
+current_password	Trenutačna lozinka
+new_password	Nova lozinka
+confirm_new_password	Potvrdite novu lozinku
+paste_keystore_backup	Zalijepite JSON sigurnosne kopije spremišta ključeva
+public_key	Javni ključ
+display_name	Ime za prikaz
+custom_status	Prilagođeni status
+status_available	Dostupan
+status_busy	Zauzet
+status_away	Odsutan
+status_in_call	U pozivu
+clear	Očisti
+biometric_unlock	Biometrijsko otključavanje
+biometric_body	Unesite lozinku aplikacije, a zatim potvrdite otiskom prsta ili licem. Lozinka ostaje šifrirana u Android Keystoreu; lozinkom uvijek možete otključati.
+enable	Uključi
+loading_delivery_mailbox	Učitavanje sandučića za dostavu…
+extending_ttl	Produljenje TTL-a…
+changing_password	Mijenjanje lozinke…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Nova poruka
+notify_voice_message	Glasovna poruka
+notify_file	Datoteka
+notify_open_app	Otvori Ghal Bol
+notify_incoming_call	Dolazni poziv
+notify_calling	{name} vas zove
+notify_calling_tap_desktop	{name} vas zove — dodirnite za odgovor u aplikaciji Ghal Bol
+notify_unlock_to_receive	Unesite lozinku za primanje poruka
+notify_boot_title	Ghal Bol je isključen — ne možete primati poruke ni pozive
+notify_boot_body	Telefon se ponovno pokrenuo pa se Ghal Bol zaustavio. Dodirnite ovdje da biste ga otvorili i otključali. Dok to ne učinite, nove poruke i pozivi neće stizati do vas.
+notify_update_title	Ghal Bol je ažuriran — otvorite ga da biste i dalje primali poruke
+notify_update_body	Ažuriranje je zatvorilo Ghal Bol. Dodirnite ovdje da biste ga otvorili i otključali. Dok to ne učinite, nove poruke i pozivi neće stizati do vas.
+biometric_prompt_title	Otključaj Ghal Bol
+biometric_prompt_subtitle	Potvrdite biometrijom
+biometric_use_password	Koristi lozinku
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Kamera se nije mogla koristiti.
+err_video	Video se nije mogao poslati ni prikazati.
+err_sound	Zvuk se nije mogao snimiti ni reproducirati.
+err_voice_note	Glasovna poruka nije se mogla snimiti, poslati ni reproducirati.
+err_call	Poziv se nije mogao uspostaviti ili nastaviti.
+err_file	Datoteka se nije mogla poslati, primiti ni spremiti.
+err_picture	Slika se nije mogla pročitati.
+err_invite	Ova se pozivnica nije mogla pročitati.
+err_identity	Vaš se identitet nije mogao otvoriti ni spremiti.
+err_security	Sigurnosna provjera nije uspjela.
+err_network	Nije moguće doći do mreže Ghal Bol.
+err_message	Poruka se nije mogla obraditi.
+err_storage	Nije moguće čitati ili pisati podatke na ovom uređaju.
+err_other	Nešto je pošlo po zlu.
+
+# ——— Messages ———
+msg_algorithm_line	Algoritam: {name}
+msg_app_password_required	Potrebna je lozinka aplikacije.
+msg_app_password_too_long	Lozinka aplikacije je preduga.
+msg_app_namespace_required	Potreban je prostor imena aplikacije.
+msg_invalid_app_namespace	Prostor imena aplikacije nije valjan.
+msg_too_many_unlock_attempts	Previše pokušaja otključavanja. Pokušajte ponovno uskoro.
+msg_wrong_password	Pogrešna lozinka ili su spremljeni podaci oštećeni.
+msg_biometric_not_available	Biometrijsko otključavanje nije dostupno.
+msg_biometric_enabled	Biometrijsko otključavanje je uključeno. Možete otključavati sa zaslona identiteta.
+msg_identity_deleted	Identitet je izbrisan s ovog uređaja
+msg_backup_imported	Sigurnosna kopija je uvezena
+msg_backup_saved_path	Spremljeno: {path}. Čuvajte ovu datoteku i lozinku aplikacije. Starije sigurnosne kopije i dalje koriste lozinku s kojom su izvezene.
+msg_backup_saved_downloads	Spremljeno u Preuzimanja kao ghalbol-keystore.json (kopija je i u datotekama aplikacije). Čuvajte ovu datoteku i lozinku aplikacije. Starije sigurnosne kopije i dalje koriste lozinku s kojom su izvezene.
+msg_backup_file_too_large	Datoteka sigurnosne kopije veća je od {mb} MB
+msg_backup_paste_too_large	Zalijepljena sigurnosna kopija veća je od {mb} MB
+msg_paste_keystore_backup	Zalijepite JSON sigurnosne kopije spremišta ključeva.
+msg_not_a_backup_json	To ne izgleda kao JSON sigurnosne kopije spremišta ključeva za Ghal Bol.
+msg_not_a_backup_file	Ta datoteka nije JSON sigurnosne kopije spremišta ključeva.
+msg_reveal_key_warning	Tko god ima ovaj ključ i vašu lozinku, može upravljati ovim identitetom.
+msg_password_changed	Lozinka je promijenjena. Izvezite novu sigurnosnu kopiju. Starije kopije i dalje koriste staru lozinku.
+msg_enter_current_and_new	Unesite trenutačnu i novu lozinku.
+msg_passwords_do_not_match	Nova lozinka i potvrda se ne podudaraju.
+msg_choose_different_password	Odaberite drugu lozinku.
+msg_still_changing_password	Lozinka se još mijenja…
+msg_unlock_to_send	Otključajte za slanje poruka.
+msg_unlock_app_to_send	Otključajte aplikaciju za slanje poruka.
+msg_select_chat_first	Najprije odaberite razgovor
+msg_message_too_long	Poruka je preduga (najviše {kb} KB).
+msg_could_not_load_chat	Razgovor se nije mogao učitati: {error}
+msg_network_error	Mreža: {error}
+msg_paste_invitation	Zalijepite poveznicu pozivnice.
+msg_join_in_progress	Pridruživanje je već u tijeku.
+msg_could_not_start_join	Pridruživanje nije moguće pokrenuti.
+msg_joined	Pridruženo: {key}
+msg_contact_added	Kontakt dodan
+msg_added	Dodano
+msg_removed	Uklonjeno
+msg_renamed	Preimenovano
+msg_blocked	Blokirano
+msg_unblocked	Odblokirano
+msg_open_chat_first	Najprije otvorite razgovor, a zatim preimenujte ili uklonite taj kontakt.
+msg_invitation_link_empty	Poveznica pozivnice je prazna.
+msg_invitation_copied	Pozivnica kopirana
+msg_invitation_copied_join	Pozivnica kopirana. Zalijepite je na drugom uređaju pod Pridruži se.
+msg_public_key_copied	Javni ključ kopiran
+msg_point_camera	Usmjerite kameru prema QR pozivnici…
+msg_scan_stopped	Skeniranje zaustavljeno
+msg_no_picture_chosen	Nije odabrana slika
+msg_no_picture_was_chosen	Nije odabrana nijedna slika.
+msg_no_file_chosen	Nije odabrana nijedna datoteka.
+msg_no_qr_in_picture	Na toj slici nema QR koda
+msg_qr_scan_not_available	Skeniranje QR koda kamerom nije dostupno na ovom uređaju
+msg_qr_picture_not_available	Čitanje QR koda sa slike nije dostupno na ovom uređaju
+msg_picture_too_large	Slika je prevelika za skeniranje.
+msg_picture_resolution_too_high	Razlučivost slike je previsoka za skeniranje.
+msg_empty_picture	Slika je prazna.
+msg_file_path_not_allowed	Ta putanja datoteke nije dopuštena.
+msg_chosen_file_too_large	Odabrana datoteka veća je od {mb} MB
+msg_file_queued	Datoteka je u redu za slanje
+msg_downloading	Preuzimanje
+msg_resent	Ponovno poslano
+msg_opened	Otvoreno
+msg_playing	Reproducira se
+msg_stopped	Zaustavljeno
+msg_saved_to	Spremljeno u {path}
+msg_saved_to_downloads_as	Spremljeno u Preuzimanja kao {name}
+msg_could_not_save_attachment	Privitak se nije mogao spremiti: {error}
+msg_attachment_missing	Datoteka privitka nedostaje
+msg_attachment_too_large_to_save	Datoteka privitka prevelika je za spremanje
+msg_attachment_too_large	Datoteka privitka je prevelika.
+msg_attachment_empty	Privitak je prazan.
+msg_attachment_offer_expired	Ponuda privitka je istekla.
+msg_attachment_offer_not_found	Ponuda privitka nije pronađena.
+msg_attachment_fetch_in_progress	Privitak se već preuzima.
+msg_file_not_on_device	Ta datoteka još nije na ovom uređaju.
+msg_no_failed_to_resend	Nema neuspjele poruke za ponovno slanje.
+msg_recording_too_short	Snimka je prekratka
+msg_recording_discarded	Snimka je odbačena
+msg_recording_empty	Snimka je prazna.
+msg_voice_note_sent	Glasovna poruka poslana
+msg_microphone_on	Mikrofon uključen
+msg_microphone_off	Mikrofon isključen
+msg_microphone_unavailable	Mikrofon nije dostupan
+msg_no_microphone	Nije pronađen mikrofon.
+msg_no_speaker	Nije pronađen zvučnik.
+msg_no_output_device	Nema zadanog izlaznog uređaja za zvuk.
+msg_no_camera	Nije pronađena kamera.
+msg_camera_still_stopping	Kamera se još zaustavlja — pokušajte ponovno
+msg_camera_flip_android_only	Okretanje kamere dostupno je samo na Androidu tijekom videopoziva
+msg_no_video_camera_to_flip	Nema aktivne kamere za okretanje
+msg_no_active_call	Nema aktivnog poziva
+msg_no_active_call_lower	Nema aktivnog poziva.
+msg_no_incoming_call	Nema dolaznog poziva
+msg_no_call_to_accept	Nema poziva za prihvaćanje.
+msg_no_outgoing_call	Nema odlaznog poziva.
+msg_call_already_active	S ovim kontaktom već je u tijeku poziv.
+msg_too_many_calls	Previše je aktivnih poziva.
+msg_peer_busy	Druga osoba je zauzeta.
+msg_no_connect_session	Veza s drugom osobom još nije uspostavljena.
+msg_no_connect_session_wait	Veza s drugom osobom još nije uspostavljena — pričekajte da se povežete.
+msg_message_empty	Poruka je prazna.
+msg_message_body_empty	Tekst poruke je prazan.
+msg_public_key_invalid	Javni ključ nije valjan.
+msg_invalid_peer	Kontakt nije valjan.
+msg_invalid_recipient	Primatelj nije valjan.
+msg_peer_is_self	Ne možete dodati vlastiti identitet kao kontakt.
+msg_not_an_invite	Ovo nije pozivnica za Ghal Bol.
+msg_invite_too_long	Poveznica pozivnice je preduga.
+msg_not_unlocked	Aplikacija nije otključana.
+msg_identity_not_unlocked	Identitet nije otključan.
+msg_delivery_stopped	Dostava je zaustavljena.
+msg_p2p_not_running	Izravna veza nije pokrenuta.
+msg_not_available	Nije dostupno.
+msg_status_cleared	Status je obrisan
+msg_status_saved	Status spremljen: {status}
+msg_display_name_cleared	Ime za prikaz je obrisano
+msg_display_name_saved	Ime za prikaz spremljeno — nove pozivnice ga sadrže
+msg_ttl_extended	TTL produljen
+msg_no_log_lines	Zapisnik je još prazan.
+msg_delivery_mailbox	Sandučić za dostavu
+msg_delivery_connected	Povezano: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kvota: {used} / {total} ({percent} %)
+msg_delivery_stored	Spremljene poruke: {count}
+msg_alternate_path	Koristi se zamjenski put do mreže Ghal Bol.
+msg_no_network	Nema mreže — poruke ostaju u redu dok uređaj ne bude na mreži.
+msg_network_blocked_locally	Čini se da je ova mreža lokalno blokirana (prijava na Wi‑Fi ili DNS). Poruke ostaju u redu.
+msg_hosts_blocked	Čini se da su poslužitelji Ghal Bol blokirani na ovoj mreži. Pokušava se zamjenski put ako je Tor dostupan.
+msg_delivery_offline	Dostava nije dostupna — poruka je u redu; druga osoba primit će je kad sandučić bude dostupan.
+msg_delivery_offline_error	Dostava nije dostupna — poruka je u redu. {error}
+msg_queued_until_online	U redu dok ne budete na mreži
+msg_banner_incoming	Dolazni poziv · {name}
+msg_banner_calling	Pozivanje: {name}…
+msg_banner_connecting	Povezivanje · {name}
+msg_banner_voice	Glasovni poziv · {name} · Šifrirano s kraja na kraj
+msg_banner_video	Videopoziv · {name} · Šifrirano s kraja na kraj
+msg_calling	Pozivanje…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Glasovna poruka {time}
+msg_preview_available	Dostupan
+msg_preview_busy	Zauzet
+msg_preview_away	Odsutan
+msg_preview_in_call	U pozivu
+msg_call_voice	Glasovni poziv
+msg_call_video	Videopoziv
+msg_call_missed_voice	Propušteni glasovni poziv
+msg_call_missed_video	Propušteni videopoziv
+msg_call_cancelled	{kind} · otkazan
+msg_call_duration	{kind} · {time}

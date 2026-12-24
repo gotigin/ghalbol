@@ -1,0 +1,171 @@
+#!/usr/bin/env bash
+# Android install+run. **Default is DEBUG** (apps/ghalbol/env/development.env → the local dev
+# stack, scripts/dev-servers.sh). Production (*.ghalbol.com) is opt-in via --release only.
+# Dev = local, release = production: a development build is installed as its own app —
+# package com.ghalbol.debug, label "Ghal Bol Dev" — so it never replaces com.ghalbol.
+#
+#   ./scripts/build_android_app.sh           # debug   → development.env
+#   ./scripts/build_android_app.sh --debug   # same
+#   ./scripts/build_android_app.sh --release # release → production.env
+#   ./scripts/build_android_app.sh --aab     # Play App Bundle (release → production.env)
+#
+# apps/ghalbol/build.rs bakes the env file named by GHALBOL_ENV. This script sets it from the
+# flag unless the caller already exported it (cargo ghalbol-android-dev exports development).
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REV="1f60033ed3b1158cb7bf93accf1c91e0166c9373"
+# cargo-makepad defaults to CARGO_MANIFEST_DIR (baked at install time). Always
+# pass --sdk-path so a path-install from another machine cannot poison the NDK.
+# Prefer a cache dir we own (some machines have a root-owned ~/.makepad).
+SDK_DIR="${GHALBOL_MAKEPAD_ANDROID_SDK:-$HOME/.cache/ghalbol/makepad-android_33_linux_x64}"
+NDK_DIR="$SDK_DIR/ndk/28.2.13676358"
+MODE="run"
+EXTRA=( )
+case "${1:-}" in
+  ""|--debug)
+    MODE="run"
+    EXTRA=( )
+    ;;
+  --release)
+    MODE="run"
+    EXTRA=(--release)
+    ;;
+  --aab|--apk)
+    MODE="build-aab"
+    EXTRA=(--release)
+    if [[ "${1}" == "--apk" ]]; then
+      MODE="build"
+    fi
+    ;;
+  *)
+    echo "usage: $0 [--debug|--release|--aab]" >&2
+    exit 1
+    ;;
+esac
+if [[ -z "${GHALBOL_ENV:-}" ]]; then
+  if [[ "${#EXTRA[@]}" -eq 0 ]]; then
+    export GHALBOL_ENV=development
+  else
+    export GHALBOL_ENV=production
+  fi
+fi
+ENV_FILE="$ROOT/apps/ghalbol/env/${GHALBOL_ENV}.env"
+if [[ ! -f "$ENV_FILE" ]]; then
+  echo "Missing Android env file: $ENV_FILE (GHALBOL_ENV=${GHALBOL_ENV})" >&2
+  exit 1
+fi
+
+if ! command -v cargo-makepad >/dev/null 2>&1; then
+  cargo install --git https://github.com/makepad/makepad --rev "$REV" cargo-makepad --locked
+fi
+
+# Soft Back → moveTaskToBack, cold-start compile cover, mouse-back / MSDF patches.
+"$ROOT/scripts/apply-android-ux-bridge.sh" || true
+
+# Stripped (default) NDK lacks cmake toolchain files; aws-lc-sys needs --full-ndk.
+if [[ ! -f "$NDK_DIR/source.properties" || ! -f "$NDK_DIR/build/cmake/android.toolchain.cmake" ]]; then
+  echo "Makepad full Android NDK missing under $SDK_DIR — running install-toolchain --full-ndk (once)." >&2
+  mkdir -p "$(dirname "$SDK_DIR")"
+  rm -rf "$SDK_DIR/ndk"
+  cargo makepad android --sdk-path="$SDK_DIR" install-toolchain --full-ndk
+fi
+
+# audiopus_sys cannot cross-compile Opus; prebuild static libopus.a for arm64.
+OPUS_LIB="$ROOT/build/android-opus/arm64-v8a/lib"
+if [[ ! -f "$OPUS_LIB/libopus.a" ]]; then
+  echo "Building static libopus.a for Android arm64-v8a…" >&2
+  ANDROID_NDK_HOME="$NDK_DIR" PACK_ANDROID_ARM64_ONLY=1 "$ROOT/scripts/build_android_opus.sh"
+fi
+
+# Do NOT source android-ndk-env.sh here — it points CC_* / AR_* at Studio's NDK and
+# fights cargo-makepad's ANDROID_NDK_ROOT / clang (breaks aws-lc-sys cmake).
+unset ANDROID_NDK_HOME ANDROID_NDK_ROOT ANDROID_NDK_TOOLCHAIN_BIN ANDROID_NDK_HOST_TAG || true
+unset CC_aarch64_linux_android CXX_aarch64_linux_android \
+  CC_armv7_linux_androideabi CXX_armv7_linux_androideabi \
+  CC_i686_linux_android CXX_i686_linux_android \
+  CC_x86_64_linux_android CXX_x86_64_linux_android \
+  AR_aarch64_linux_android AR_armv7_linux_androideabi \
+  AR_i686_linux_android AR_x86_64_linux_android \
+  RANLIB_aarch64_linux_android RANLIB_armv7_linux_androideabi \
+  RANLIB_i686_linux_android RANLIB_x86_64_linux_android \
+  CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER \
+  CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER \
+  CARGO_TARGET_I686_LINUX_ANDROID_LINKER \
+  CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER \
+  CARGO_TARGET_AARCH64_LINUX_ANDROID_AR \
+  CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_AR \
+  CARGO_TARGET_I686_LINUX_ANDROID_AR \
+  CARGO_TARGET_X86_64_LINUX_ANDROID_AR || true
+
+# Point audiopus_sys at the prebuilt static Opus (host-arch .so would fail link).
+export LIBOPUS_LIB_DIR="$OPUS_LIB"
+export LIBOPUS_STATIC=1
+export LIBOPUS_NO_PKG=1
+export OPUS_LIB_DIR="$OPUS_LIB"
+export OPUS_STATIC=1
+
+cd "$ROOT"
+# Agent shells may set CARGO_TARGET_DIR to a sandbox cache; keep the repo target/.
+unset CARGO_TARGET_DIR || true
+
+echo "Android build: ${EXTRA[*]:-debug} · env=$GHALBOL_ENV (apps/ghalbol/env/$GHALBOL_ENV.env)." >&2
+# A development APK is a separate app (package + label); production keeps the Cargo.toml
+# packager identity com.ghalbol / "Ghal Bol".
+ID_ARGS=()
+if [[ "$GHALBOL_ENV" == "development" ]]; then
+  ID_ARGS=(--package-name=com.ghalbol.debug "--app-label=Ghal Bol Dev")
+  echo "Development APK: package com.ghalbol.debug, label \"Ghal Bol Dev\" — talks only to the local dev stack (scripts/dev-servers.sh up)." >&2
+else
+  echo "Production APK: package com.ghalbol — production endpoints (*.ghalbol.com) only." >&2
+fi
+
+# Default mode is install+run. If nothing is plugged in, build the APK only —
+# do not fail the whole script after a successful compile.
+ADB_BIN="$SDK_DIR/platform-tools/adb"
+if [[ "$MODE" == "run" ]]; then
+  has_device=0
+  if [[ -x "$ADB_BIN" ]] && "$ADB_BIN" devices 2>/dev/null | awk 'NR>1 && $2=="device" { found=1 } END { exit !found }'; then
+    has_device=1
+  fi
+  if [[ "$has_device" -eq 0 ]]; then
+    echo "No Android device/emulator connected — building APK only (skipping adb install)." >&2
+    MODE="build"
+  fi
+fi
+
+export RUSTFLAGS="${RUSTFLAGS:--D warnings}"
+
+# Play upload key. Defaults match sibling Gotigin apps: $HOME/ghalbol-release.jks
+# plus a one-line ${keystore}.password (mode 600). Never print the password.
+# Debug installs stay debug-signed. Missing keystore still builds, and Play will reject it.
+SIGN_ARGS=()
+if [[ "$GHALBOL_ENV" == "production" && ( "$MODE" == "build" || "$MODE" == "build-aab" ) ]]; then
+  ks="${GHALBOL_ANDROID_KEYSTORE:-$HOME/ghalbol-release.jks}"
+  if [[ -f "$ks" ]]; then
+    if [[ -n "${GHALBOL_ANDROID_KEYSTORE_PASS:-}" ]]; then
+      export MAKEPAD_KEYSTORE_PASS="$GHALBOL_ANDROID_KEYSTORE_PASS"
+    elif [[ -f "${ks}.password" ]]; then
+      MAKEPAD_KEYSTORE_PASS="$(awk 'NR==1{sub(/\r$/,""); print; exit}' "${ks}.password")"
+      export MAKEPAD_KEYSTORE_PASS
+    else
+      echo "Release keystore at $ks has no password." >&2
+      echo "  put it in ${ks}.password (mode 600) or set GHALBOL_ANDROID_KEYSTORE_PASS" >&2
+      exit 1
+    fi
+    alias="${GHALBOL_ANDROID_KEY_ALIAS:-}"
+    if [[ -z "$alias" && -f "${ks}.makepad" ]]; then
+      alias="$(sed -n 's/^[[:space:]]*alias[[:space:]]*=[[:space:]]*"\{0,1\}\([^"]*\)"\{0,1\}[[:space:]]*$/\1/p' "${ks}.makepad" | head -1)"
+    fi
+    alias="${alias:-upload}"
+    SIGN_ARGS=(--keystore="$ks" --keystore-key-alias="$alias")
+    echo "Play signing: $ks alias=$alias" >&2
+  else
+    echo "NOTE: no release keystore at $ks — this package is debug-signed. Play rejects it." >&2
+    echo "      Create $ks and ${ks}.password, or set GHALBOL_ANDROID_KEYSTORE." >&2
+  fi
+fi
+
+cargo makepad android --sdk-path="$SDK_DIR" "${ID_ARGS[@]}" "$MODE" -p ghalbol_app "${EXTRA[@]}" "${SIGN_ARGS[@]}"
+if [[ "$MODE" == "build" || "$MODE" == "build-aab" ]]; then
+  echo "Finished. Artifacts under target/makepad-android-apk/."
+fi

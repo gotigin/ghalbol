@@ -1,0 +1,38 @@
+//! Blocking HTTPS clients for direct and SOCKS alternate paths.
+
+use std::net::SocketAddr;
+
+use crate::coord::webpki_client_config;
+use crate::rustls_init::ensure_rustls_crypto_provider;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum HttpDial {
+    Direct,
+    Socks(SocketAddr),
+}
+
+pub fn build_reqwest_blocking_client(
+    dial: HttpDial,
+    host: &str,
+    insecure_tls: bool,
+    resolve_override: Option<SocketAddr>,
+) -> Result<reqwest::blocking::Client, String> {
+    ensure_rustls_crypto_provider();
+    let mut b = reqwest::blocking::Client::builder()
+        .connect_timeout(std::time::Duration::from_secs(4))
+        .timeout(std::time::Duration::from_secs(25));
+    if let Some(addr) = resolve_override {
+        b = b.resolve(host, addr);
+    }
+    if let HttpDial::Socks(socks) = dial {
+        let proxy_url = format!("socks5://{socks}");
+        let proxy = reqwest::Proxy::all(&proxy_url).map_err(|e| e.to_string())?;
+        b = b.proxy(proxy);
+    }
+    if insecure_tls {
+        b = b.danger_accept_invalid_certs(true);
+    } else {
+        b = b.use_preconfigured_tls(webpki_client_config());
+    }
+    b.build().map_err(|e| e.to_string())
+}

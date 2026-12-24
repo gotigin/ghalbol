@@ -1,0 +1,385 @@
+# Norwegian Bokmål — Norsk bokmål (no). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Lås opp
+new_chat	Ny chat
+my_invitation	Min invitasjon
+join	Bli med
+contacts	Kontakter
+blocked_short	Blokkerte
+delivery_short	Levering
+app_log	Applogg
+private_key	Privat nøkkel
+backup_short	Sikkerhetskopi
+password_short	Passord
+about_short	Om
+language	Språk
+lock	Lås
+log_out	Logg ut
+older_messages	Eldre meldinger
+voice_call	Taleanrop
+video_call	Videoanrop
+accept	Svar
+mute	Lyd av
+end_call	Avslutt anrop
+block	Blokker
+voice_note	Talemelding
+choose_file_short	Velg fil
+send	Send
+scan_qr	Skann QR
+qr_picture	QR-bilde
+chats	Chatter
+invite	Inviter
+settings	Innstillinger
+
+# ——— Sheets ———
+remove	Fjern
+share	Del invitasjon
+paste	Lim inn invitasjonslenke
+paste_body	Lim inn en ghalbol://- eller https://ghalbol.com/connect/-lenke.
+add	Legg til kontakt med offentlig nøkkel
+add_body	Gjesten lagrer vertens offentlige nøkkel. Verten trenger ikke din først.
+none	Ingen kontakter ennå
+blocked	Blokkerte kontakter
+blocked_empty	Ingen blokkerte kontakter. Lim inn en offentlig nøkkel nedenfor for å blokkere noen som allerede er i listen din.
+blocked_help	Lim inn en offentlig nøkkel nedenfor og trykk Blokker/opphev for å oppheve blokkeringen.
+tap_to_resend	Trykk for å sende på nytt
+decline	Avvis
+flip_camera	Bytt kamera
+camera_on	Kamera på
+camera_off	Kamera av
+delivery	Leveringslager
+log	Applogg
+key	Privat nøkkel
+key_body	Skriv inn app-passordet nedenfor, og vis deretter nøkkelen. Gjør dette bare der ingen ser deg.
+backup	Eksporter sikkerhetskopi
+backup_body	Lagrer det krypterte nøkkellageret. Du trenger fortsatt app-passordet for å låse det opp på en annen enhet.
+password	Endre passord
+password_body	Skriv inn det nåværende app-passordet, og deretter det nye passordet to ganger. Eldre sikkerhetskopier bruker fortsatt det gamle passordet, så eksporter en ny sikkerhetskopi etterpå.
+about	Om Ghal Bol
+about_body	Ende-til-ende-kryptert meldingsapp. Hver enhet har sin egen meldingshistorikk.
+no_status	Ingen status angitt
+save_backup	Lagre sikkerhetskopien
+save_backup_body	Lagre den krypterte sikkerhetskopien før du chatter. Denne identiteten kan ikke gjenopprettes uten den og app-passordet ditt.
+back	Tilbake
+join_go	Bli med
+add_go	Legg til kontakt
+add_short	Legg til
+toggle	Blokker/opphev
+refresh	Oppdater
+show_key	Vis nøkkel
+save	Lagre sikkerhetskopi
+change	Endre passord
+save_status	Lagre status
+speaker	Høyttaler
+speaker_off	Høyttaler av
+must_save	Lagre sikkerhetskopien før du fortsetter.
+enter_password	Skriv først inn app-passordet for denne sikkerhetskopien.
+choose_file	Velg en sikkerhetskopi av nøkkellageret.
+press_back_again_exit	Trykk Tilbake igjen for å avslutte
+added	Kontakt lagt til
+saved_prefix	Lagret
+
+# ——— Identity screen ———
+create_identity	Opprett identitet
+import_identity	Importer identitet
+hint_unlock	Skriv inn passordet for å låse opp denne enheten.
+hint_unlock_long	Skriv inn passordet for å låse opp denne enheten. App-passordet krypterer identiteten din på denne enheten og sendes aldri til en server.
+hint_create	Velg et passord og en algoritme. App-passordet krypterer identiteten din på denne enheten og sendes aldri til en server.
+hint_import_key	Lim inn en privat nøkkel og velg algoritmen (secp256k1, ed25519 eller ecdsa-p256).
+import_existing_key	Importer en eksisterende nøkkel
+create_new_identity	Opprett en ny identitet
+password_hint	Passord
+private_key_hex	Privat nøkkel (hex)
+show	Vis
+hide	Skjul
+unlock_with_biometrics	Lås opp med biometri
+delete_identity	Slett identiteten på denne enheten
+import_keystore_backup	Importer sikkerhetskopi av nøkkellager
+import_backup_body	Lim inn hele JSON-innholdet i nøkkellageret (filen lagret som ghalbol-keystore.json). Bruk det samme app-passordet som du skriver inn på opplåsingsskjermen.
+import	Importer
+choose_keystore_backup	Velg sikkerhetskopien av nøkkellageret
+still_unlocking	Låser fortsatt opp…
+unlocking	Låser opp…
+waiting_for_biometrics	Venter på biometri…
+locked_hint	Skriv inn passordet for å vise chattene. Nettverket forblir tilkoblet.
+save_backup_first_body	Denne identiteten finnes bare på denne enheten til du eksporterer en kryptert sikkerhetskopi. Lagre den, og oppbevar filen sammen med app-passordet.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Søk i kontakter…
+no_chats_yet	Ingen chatter ennå
+no_chats_body	Skann en QR-kode eller lim inn en invitasjon for å starte en 1:1-chat.
+no_matches	Ingen treff
+try_different_search	Prøv et annet søk.
+select_a_chat	Velg en chat
+tap_to_open_chat	Trykk for å åpne chatten
+you_key	Du  {key}
+you	Du
+contact	Kontakt
+unknown	Ukjent
+message	Melding
+no_messages_yet	Ingen meldinger ennå
+scan	Skann
+trust_unknown_text	Du har ikke lagt til denne personen ennå.
+download	Last ned
+open	Åpne
+save_short	Lagre
+file	Fil
+downloaded	Lastet ned
+downloading	Laster ned…
+tap_download	Trykk Last ned
+playing	Spiller av
+voice_note_secs	Talemelding  {secs} s
+voice_note_progress	Talemelding  {elapsed} / {total}
+release_to_send	{time} · slipp for å sende
+unmute	Lyd på
+send_a_file	Send en fil
+joining	Blir med…
+contacts_pane_body	Personer du chatter med. Legg til med offentlig nøkkel, gi nytt navn eller fjern. Blokkering gjelder bare denne enheten.
+nav_contacts	Kontakter — legg til, gi nytt navn eller fjern med offentlig nøkkel
+nav_blocked	Blokkerte kontakter — personer du har blokkert på denne enheten
+contacts_help_no_chat	Åpne en chat først for å gi kontakten nytt navn eller fjerne den. Skriv et nytt navn i Visningsnavn og trykk Lagre for å endre navnet; la navnet stå tomt og trykk Lagre for å fjerne.
+contacts_help_open_chat	Åpen chat: {key}\nSkriv et nytt navn i Visningsnavn → Lagre for å endre navnet.\nTøm navnet og trykk Lagre for å fjerne.
+
+# ——— Invite ———
+invite_pane_body	Del invitasjonen din, så kan en gjest lagre den offentlige nøkkelen din og ringe deg. Du trenger ikke deres først.
+show_qr_invitation	Vis QR-invitasjon
+copy_invitation_link	Kopier invitasjonslenke
+copy_public_key	Kopier offentlig nøkkel
+join_someone	Bli med hos noen
+nav_paste_invite	Lim inn invitasjonslenke eller ghalbol://-adresse
+nav_scan_invite	Skann invitasjonens QR-kode med kameraet
+nav_qr_picture	Bli med fra QR-bilde — PNG eller JPEG
+your_qr_invitation	QR-invitasjonen din
+invite_qr_body	QR-koden inneholder https://ghalbol.com-invitasjonen din (offentlig nøkkel og visningsnavn). Den andre personen trykker Bli med og skanner koden, eller limer inn lenken.
+copy_link	Kopier lenke
+invitation_link	Invitasjonslenke
+scan_body	Rett kameraet mot en QR-invitasjon til Ghal Bol (https://ghalbol.com/connect/… eller ghalbol://). Forhåndsvisning nedenfor; skanningen fortsetter til en invitasjon er lest eller du trykker Tilbake.
+scan_again	Skann på nytt
+choose_qr_picture	Velg et QR-bilde
+pictures	Bilder
+
+# ——— Settings ———
+your_identity	Identiteten din
+identity_blurb	QR-koder og invitasjonslenker inneholder den offentlige nøkkelen til identiteten din — ikke IP-adresser. Når noen har lagt deg til, finner appen deg via koordinering, samme Wi‑Fi eller når du kobler til dem.
+identity_detail	Navnerom: {namespace}\nIdentitet (del denne):\n{key}
+display_name_title	Visningsnavn i invitasjoner
+display_name_help	Valgfritt navn som gjester ser når de skanner QR-koden din. Lagres på denne enheten.
+your_name_optional	Navnet ditt (valgfritt)
+save_display_name	Lagre visningsnavn
+backup_title	Sikkerhetskopi og privat nøkkel
+nav_show_key	Vis privat nøkkel
+nav_export_backup	Eksporter sikkerhetskopi
+nav_change_password	Endre passord
+enable_biometric_unlock	Slå på biometrisk opplåsing
+disable_biometric_unlock	Slå av biometrisk opplåsing
+secret_help	App-passordet kreves for å se hemmeligheten. Oppbevar sikkerhetskopier sammen med passordet.
+nav_language	Språk — visningsspråk for appen
+nav_delivery	Leveringslager
+nav_log	Applogg — diagnostikk for økten
+nav_about	Tilgjengelighet og Om
+language_body	Velg språk for appen. Navn på originalspråket krever de medfølgende skriftene.
+current_password	Nåværende passord
+new_password	Nytt passord
+confirm_new_password	Bekreft nytt passord
+paste_keystore_backup	Lim inn sikkerhetskopi av nøkkellager (JSON)
+public_key	Offentlig nøkkel
+display_name	Visningsnavn
+custom_status	Egendefinert status
+status_available	Tilgjengelig
+status_busy	Opptatt
+status_away	Borte
+status_in_call	I en samtale
+clear	Tøm
+biometric_unlock	Biometrisk opplåsing
+biometric_body	Skriv inn app-passordet, og bekreft deretter med fingeravtrykk eller ansikt. Passordet lagres kryptert i Android Keystore; du kan fortsatt låse opp med passordet når som helst.
+enable	Slå på
+loading_delivery_mailbox	Laster inn leveringspostkassen…
+extending_ttl	Forlenger TTL…
+changing_password	Endrer passord…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Ny melding
+notify_voice_message	Talemelding
+notify_file	Fil
+notify_open_app	Åpne Ghal Bol
+notify_incoming_call	Innkommende anrop
+notify_calling	{name} ringer
+notify_calling_tap_desktop	{name} ringer — trykk for å svare i Ghal Bol
+notify_unlock_to_receive	Skriv inn passordet for å motta meldinger
+notify_boot_title	Ghal Bol er av — du kan ikke motta meldinger eller anrop
+notify_boot_body	Telefonen ble startet på nytt, så Ghal Bol stoppet. Trykk her for å åpne og låse opp appen. Inntil du gjør det, når ikke nye meldinger og anrop frem til deg.
+notify_update_title	Ghal Bol er oppdatert — åpne appen for å fortsette å få meldinger
+notify_update_body	Oppdateringen lukket Ghal Bol. Trykk her for å åpne og låse opp appen. Inntil du gjør det, når ikke nye meldinger og anrop frem til deg.
+biometric_prompt_title	Lås opp Ghal Bol
+biometric_prompt_subtitle	Bekreft med biometri
+biometric_use_password	Bruk passord
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Kameraet kunne ikke brukes.
+err_video	Video kunne ikke sendes eller vises.
+err_sound	Lyd kunne ikke tas opp eller spilles av.
+err_voice_note	Talemeldingen kunne ikke tas opp, sendes eller spilles av.
+err_call	Anropet kunne ikke kobles til eller fortsette.
+err_file	Filen kunne ikke sendes, mottas eller lagres.
+err_picture	Bildet kunne ikke leses.
+err_invite	Invitasjonen kunne ikke leses.
+err_identity	Identiteten din kunne ikke åpnes eller lagres.
+err_security	En sikkerhetskontroll mislyktes.
+err_network	Kunne ikke nå Ghal Bol-nettverket.
+err_message	Meldingen kunne ikke behandles.
+err_storage	Kunne ikke lese eller skrive data på denne enheten.
+err_other	Noe gikk galt.
+
+# ——— Messages ———
+msg_algorithm_line	Algoritme: {name}
+msg_app_password_required	App-passord kreves.
+msg_app_password_too_long	App-passordet er for langt.
+msg_app_namespace_required	Appens navnerom kreves.
+msg_invalid_app_namespace	Ugyldig navnerom for appen.
+msg_too_many_unlock_attempts	For mange opplåsingsforsøk. Prøv igjen om litt.
+msg_wrong_password	Feil passord, eller de lagrede dataene er skadet.
+msg_biometric_not_available	Biometrisk opplåsing er ikke tilgjengelig.
+msg_biometric_enabled	Biometrisk opplåsing er slått på. Du kan låse opp fra identitetsskjermen.
+msg_identity_deleted	Identiteten er slettet fra denne enheten
+msg_backup_imported	Sikkerhetskopien er importert
+msg_backup_saved_path	Lagret {path}. Ta vare på filen og app-passordet. Eldre sikkerhetskopier bruker fortsatt passordet de ble eksportert med.
+msg_backup_saved_downloads	Lagret i Nedlastinger som ghalbol-keystore.json (beholdes også blant appens filer). Ta vare på filen og app-passordet. Eldre sikkerhetskopier bruker fortsatt passordet de ble eksportert med.
+msg_backup_file_too_large	Sikkerhetskopifilen er større enn {mb} MB
+msg_backup_paste_too_large	Den innlimte sikkerhetskopien er større enn {mb} MB
+msg_paste_keystore_backup	Lim inn sikkerhetskopien av nøkkellageret (JSON).
+msg_not_a_backup_json	Dette ser ikke ut som en sikkerhetskopi (JSON) av et Ghal Bol-nøkkellager.
+msg_not_a_backup_file	Filen er ikke en sikkerhetskopi (JSON) av et nøkkellager.
+msg_reveal_key_warning	Alle som har denne nøkkelen og passordet ditt, kan styre denne identiteten.
+msg_password_changed	Passordet er endret. Eksporter en ny sikkerhetskopi. Eldre sikkerhetskopier bruker fortsatt det gamle passordet.
+msg_enter_current_and_new	Skriv inn nåværende passord og et nytt passord.
+msg_passwords_do_not_match	Det nye passordet og bekreftelsen er ikke like.
+msg_choose_different_password	Velg et annet passord.
+msg_still_changing_password	Endrer fortsatt passord…
+msg_unlock_to_send	Lås opp for å sende meldinger.
+msg_unlock_app_to_send	Lås opp appen for å sende meldinger.
+msg_select_chat_first	Velg en chat først
+msg_message_too_long	Meldingen er for lang (maks {kb} KB).
+msg_could_not_load_chat	Kunne ikke laste inn chatten: {error}
+msg_network_error	Nettverk: {error}
+msg_paste_invitation	Lim inn en invitasjonslenke.
+msg_join_in_progress	Du holder allerede på å bli med.
+msg_could_not_start_join	Kunne ikke starte tilkoblingen.
+msg_joined	Koblet til {key}
+msg_contact_added	Kontakt lagt til
+msg_added	Lagt til
+msg_removed	Fjernet
+msg_renamed	Navn endret
+msg_blocked	Blokkert
+msg_unblocked	Blokkering opphevet
+msg_open_chat_first	Åpne en chat først, og gi deretter kontakten nytt navn eller fjern den.
+msg_invitation_link_empty	Invitasjonslenken er tom.
+msg_invitation_copied	Invitasjonen er kopiert
+msg_invitation_copied_join	Invitasjonen er kopiert. Lim den inn på den andre enheten under Bli med.
+msg_public_key_copied	Offentlig nøkkel kopiert
+msg_point_camera	Rett kameraet mot en QR-invitasjon…
+msg_scan_stopped	Skanningen er stoppet
+msg_no_picture_chosen	Ingen bilde valgt
+msg_no_picture_was_chosen	Ingen bilde ble valgt.
+msg_no_file_chosen	Ingen fil ble valgt.
+msg_no_qr_in_picture	Ingen QR-kode i bildet
+msg_qr_scan_not_available	QR-skanning med kamera er ikke tilgjengelig på denne enheten
+msg_qr_picture_not_available	Lesing av QR-bilder er ikke tilgjengelig på denne enheten
+msg_picture_too_large	Bildet er for stort til å skannes.
+msg_picture_resolution_too_high	Bildets oppløsning er for høy til å skannes.
+msg_empty_picture	Bildet er tomt.
+msg_file_path_not_allowed	Den filbanen er ikke tillatt.
+msg_chosen_file_too_large	Den valgte filen er større enn {mb} MB
+msg_file_queued	Filen er i kø
+msg_downloading	Laster ned
+msg_resent	Sendt på nytt
+msg_opened	Åpnet
+msg_playing	Spiller av
+msg_stopped	Stoppet
+msg_saved_to	Lagret i {path}
+msg_saved_to_downloads_as	Lagret i Nedlastinger som {name}
+msg_could_not_save_attachment	Kunne ikke lagre vedlegget: {error}
+msg_attachment_missing	Vedleggsfilen mangler
+msg_attachment_too_large_to_save	Vedleggsfilen er for stor til å lagres
+msg_attachment_too_large	Vedleggsfilen er for stor.
+msg_attachment_empty	Vedlegget er tomt.
+msg_attachment_offer_expired	Vedlegget er ikke lenger tilgjengelig.
+msg_attachment_offer_not_found	Fant ikke vedlegget.
+msg_attachment_fetch_in_progress	Vedlegget holder allerede på å hentes.
+msg_file_not_on_device	Filen finnes ikke på denne enheten ennå.
+msg_no_failed_to_resend	Det finnes ingen mislykket melding å sende på nytt.
+msg_recording_too_short	Opptaket er for kort
+msg_recording_discarded	Opptaket er forkastet
+msg_recording_empty	Opptaket er tomt.
+msg_voice_note_sent	Talemelding sendt
+msg_microphone_on	Mikrofon på
+msg_microphone_off	Mikrofon av
+msg_microphone_unavailable	Mikrofonen er ikke tilgjengelig
+msg_no_microphone	Fant ingen mikrofon.
+msg_no_speaker	Fant ingen høyttaler.
+msg_no_output_device	Fant ingen lydutgang.
+msg_no_camera	Fant ikke noe kamera.
+msg_camera_still_stopping	Kameraet holder fortsatt på å slå seg av — prøv igjen
+msg_camera_flip_android_only	Bytte av kamera er bare mulig på Android under et videoanrop
+msg_no_video_camera_to_flip	Ingen aktivt videokamera å bytte
+msg_no_active_call	Ingen aktive anrop
+msg_no_active_call_lower	Ingen aktive anrop.
+msg_no_incoming_call	Ingen innkommende anrop
+msg_no_call_to_accept	Det finnes ikke noe anrop å svare på.
+msg_no_outgoing_call	Ingen utgående anrop.
+msg_call_already_active	Du er allerede i et anrop med denne kontakten.
+msg_too_many_calls	For mange aktive anrop.
+msg_peer_busy	Den andre personen er opptatt.
+msg_no_connect_session	Ingen forbindelse til den andre personen ennå.
+msg_no_connect_session_wait	Ingen forbindelse til den andre personen ennå — vent til dere er tilkoblet.
+msg_message_empty	Meldingen er tom.
+msg_message_body_empty	Meldingsteksten er tom.
+msg_public_key_invalid	Den offentlige nøkkelen er ugyldig.
+msg_invalid_peer	Ugyldig kontakt.
+msg_invalid_recipient	Ugyldig mottaker.
+msg_peer_is_self	Du kan ikke legge til din egen identitet som kontakt.
+msg_not_an_invite	Dette er ikke en Ghal Bol-invitasjon.
+msg_invite_too_long	Invitasjonslenken er for lang.
+msg_not_unlocked	Appen er ikke låst opp.
+msg_identity_not_unlocked	Identiteten er ikke låst opp.
+msg_delivery_stopped	Leveringen er stoppet.
+msg_p2p_not_running	Direkteforbindelsen kjører ikke.
+msg_not_available	Ikke tilgjengelig.
+msg_status_cleared	Status fjernet
+msg_status_saved	Status lagret: {status}
+msg_display_name_cleared	Visningsnavn fjernet
+msg_display_name_saved	Visningsnavn lagret — nye invitasjoner inneholder det
+msg_ttl_extended	TTL forlenget
+msg_no_log_lines	Ingen logglinjer ennå.
+msg_delivery_mailbox	Leveringspostkasse
+msg_delivery_connected	Tilkoblet: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kvote: {used} / {total} ({percent} %)
+msg_delivery_stored	Lagrede meldinger: {count}
+msg_alternate_path	Bruker en alternativ vei for å nå Ghal Bol.
+msg_no_network	Ikke noe nettverk — meldinger venter i kø til enheten er på nett.
+msg_network_blocked_locally	Dette nettverket ser ut til å være blokkert lokalt (Wi‑Fi-pålogging eller DNS). Meldinger venter i kø.
+msg_hosts_blocked	Ghal Bols servere ser ut til å være blokkert på dette nettverket. Prøver en alternativ vei hvis Tor er tilgjengelig.
+msg_delivery_offline	Leveringen er frakoblet — meldingen er i kø; mottakeren får den når postkassen kan nås.
+msg_delivery_offline_error	Leveringen er frakoblet — meldingen er i kø. {error}
+msg_queued_until_online	I kø til enheten er på nett
+msg_banner_incoming	Innkommende anrop · {name}
+msg_banner_calling	Ringer {name}…
+msg_banner_connecting	Kobler til · {name}
+msg_banner_voice	Taleanrop · {name} · Ende-til-ende-kryptert
+msg_banner_video	Videoanrop · {name} · Ende-til-ende-kryptert
+msg_calling	Ringer…
+
+# ——— Chat lines ———
+msg_preview_voice	Talemelding {time}
+msg_preview_available	Tilgjengelig
+msg_preview_busy	Opptatt
+msg_preview_away	Borte
+msg_preview_in_call	I en samtale
+msg_call_voice	Taleanrop
+msg_call_video	Videoanrop
+msg_call_missed_voice	Tapt taleanrop
+msg_call_missed_video	Tapt videoanrop
+msg_call_cancelled	{kind} · avbrutt
+msg_call_duration	{kind} · {time}

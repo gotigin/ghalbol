@@ -1,0 +1,40 @@
+diff --git a/draw/src/shader/draw_text.rs b/draw/src/shader/draw_text.rs
+index 1b13865..a6d7d22 100644
+--- a/draw/src/shader/draw_text.rs
++++ b/draw/src/shader/draw_text.rs
+@@ -3568,7 +3568,12 @@ impl FontFamily {
+                             variations: Vec::new(),
+                         },
+                     );
+-                } else if fonts.note_missing_font(&member.resource_path) {
++                } else if !cx.resource_font_is_pending(&member.resource_path)
++                    && fonts.note_missing_font(&member.resource_path)
++                {
++                    // A web build fetches its fonts after start-up: one still
++                    // on its way is not missing (it is defined on the redraw
++                    // its arrival triggers), so only report the real misses.
+                     error!(
+                         "font {:?} (member {}) is not packaged with this app, so its text will show as boxes. \
+                         Declare it in `app_main!`, e.g. `font_assets: [MATH_VIEW_FONT_ASSET]`, \
+diff --git a/platform/src/cx_api.rs b/platform/src/cx_api.rs
+index e955ea1..07b154a 100644
+--- a/platform/src/cx_api.rs
++++ b/platform/src/cx_api.rs
+@@ -1044,6 +1044,17 @@ impl Cx {
+             .map(SharedBytes::from_owned)
+     }
+ 
++    /// Whether the font at `path` is a packaged resource whose fetch is in
++    /// flight (a web build fetches its resources after start-up), as opposed
++    /// to one that is not packaged at all or failed to load.
++    pub fn resource_font_is_pending(&self, path: &str) -> bool {
++        let resources = self.script_data.resources.resources.borrow();
++        resources.iter().any(|res| {
++            res.abs_path == path
++                && matches!(res.data, crate::script::res::CxScriptResourceData::Loading)
++        })
++    }
++
+     pub fn null_texture(&self) -> Texture {
+         self.null_texture.clone()
+     }

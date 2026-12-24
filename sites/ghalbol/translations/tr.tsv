@@ -1,0 +1,128 @@
+# tr. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Menü
+close	Kapat
+nav_site	Site
+nav_messenger	İleti
+nav_linux	Linux
+privacy	Gizlilik
+nav_play	Play Store
+login	Giriş
+play	Play
+home	Ana sayfa
+account	Hesap
+logout	Çıkış yap
+terms	Koşullar
+support	Destek
+data_deletion	Veri silme
+cancellation	İptal
+about	Hakkında
+back_home	Ana sayfaya dön
+anonymous	Anonim
+home_title	Ghal Bol — şifreli ileti uygulaması
+hero_title	Size ait şifreli sohbet.
+hero_lede	1:1 yazı ve ses/görüntü aramaları — telefon numarası yok; anahtarlar ve kayıtlar sizin aygıtınızda.
+cta_see	İleti uygulamasını görün
+cta_play	Play’den alın
+hero_alt	Ghal Bol: anlık, özel, aygıtlar arasında doğrudan iletiler ve aramalar
+product_eyebrow	Ürün
+product_title	Ghal Bol ileti uygulaması
+product_lead	Ghal Bol markası altında çıkan ürün — aygıtlar arasında doğrudan şifreli yazı, teslim ve okundu bildirimleri, çevrimiçi eşler arasında yerel ses/görüntü aramaları. Herkese açık uygulama adı Ghal Bol (com.ghalbol).
+feat_e2e_title	Uçtan uca sohbet
+feat_e2e_body	İletiler aygıtınızda mühürlenir. Teslim kutusu, alıcı onaylayana dek yalnızca opak şifreli metin tutar.
+feat_call_title	Ses ve görüntü aramaları
+feat_call_body	Aramalar mümkünse LAN üzerinde doğrudan bağlanır, yoksa medyayı asla çözmeyen hafif bir eşgüdüm köprüsünden.
+feat_id_title	Aygıtın kendi kimliği
+feat_id_body	Her kurulum yerel bir şifreleme kimliği oluşturur. QR veya bağlantıyla davet — telefon numarası ya da sosyal oturum yok.
+cta_google_play	Google Play
+cta_linux_dl	Linux indirmesi
+invite_eyebrow	Ghal Bol · Davetler
+invite_band_title	Bir kez tarayın. Çevrimiçi olunca bağlanın.
+invite_lead	Konuk, ev sahibinin QR kodunu tarar (ya da davet bağlantısını açar). Konuk, ev sahibinin açık anahtarını saklar ve arar. İki tarafın QR’ı hiç gerekmez.
+invite_step1	Ghal Bol içindeki Davet’ten https://ghalbol.com/connect/… bağlantınızı veya QR kodunu paylaşın.
+invite_step2	Karşı taraf onu Ghal Bol’da açar (ya da önce Play veya Linux’tan kurar).
+invite_step3	İkisi de erişilebilir olunca sohbet ve aramalar bağlanır — aramalarda LAN ve WAN yolları yan yana gider.
+plat_eyebrow	Ghal Bol · Platformlar
+plat_title	Bugün Android ve Linux
+plat_lead	Windows paketleri aynı çalışma alanından kurulur. Bu sitedeki herkese açık indirme Linux masaüstü paketidir; Android, Google Play’de com.ghalbol olarak çıkar.
+plat_android	Android
+plat_android_body	Ghal Bol’u Play’den kurun. Doğrulanmış App Links, mümkün olduğunda davetleri doğrudan uygulamada açar.
+cta_open_play	Play Store’u aç
+plat_linux	Linux x86_64
+plat_linux_body	Yayın arşivini açın, sonra ./install.sh (kullanıcı başına) veya yerinde denemek için ./run.sh.
+names_eyebrow	Adlar
+names_title	Ticari marka, şirket, marka
+names_body	Gotigin ticari markadır (Teknolojinin keşifle buluştuğu yer). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED şirkettir. Ghal Bol iletişim ürünlerinin markasıdır; bu site ghalbol.com’dur. İleti uygulaması bugün çıkan şeydir. Paket adları ve alan adı ghalbol kalır — tek sözcük. Ayrı bir camel case marka yoktur.
+linux_eyebrow	Masaüstü
+linux_title	Linux için Ghal Bol
+linux_lead	x86_64 üretim paketi. Arşivi açın, sonra ./install.sh çalıştırın (kullanıcı başına, ~/.local içine) veya yerinde denemek için ./run.sh.
+linux_download	Linux paketini indir
+invite_kicker	Davet
+invite_h1	Ghal Bol’da katılın
+invite_embedded_title	Başka bir uygulamanın içinde açıldı (ör. WhatsApp)
+invite_embedded_body	Bu yerleşik tarayıcı Ghal Bol’u açamaz. Menüye dokunup bu sayfayı Chrome’da açın veya uygulama bağlantısını kopyalayıp Ghal Bol → Katıl içine yapıştırın.
+invite_hint	Aşağıda Ghal Bol’da aç’a dokunun. Bir şey olmazsa uygulama bağlantısını kopyalayıp Ghal Bol (Katıl) içine yapıştırın.
+invite_open	Ghal Bol’da aç
+copy_web	Web bağlantısını kopyala
+copy_app	Uygulama bağlantısını kopyala
+invite_install	Uygulamayı kur
+invite_bad	Şuna benzer bir bağlantı kullanın: https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} kopyalandı
+copy_prompt	Bu {label} öğesini kopyala
+label_web	Web bağlantısı
+label_app	Uygulama bağlantısı
+acct_page_title	Hesap — Ghal Bol
+acct_home_aria	Ghal Bol ana sayfası
+acct_nav_aria	Birincil
+acct_lede	Ghal Bol için oturum açın. Tüm seçenekler — e-posta, Google, Microsoft, GitHub veya telefon.
+acct_continue_with	E-posta, bir sağlayıcı ya da telefonla devam edin.
+email	E-posta
+acct_name_optional	Ad (isteğe bağlı)
+acct_password	Parola
+acct_continue	Devam
+acct_or_continue	ya da şununla devam edin
+acct_federated	Birleşik giriş
+acct_phone	Telefon
+acct_mobile	Cep telefonu numarası
+acct_phone_placeholder	+91…
+acct_send_sms	SMS kodu gönder
+acct_sms_code	SMS kodu
+acct_confirm_code	Kodu onayla
+acct_signed_in	Giriş yapıldı
+acct_signed_in_as	Giriş yapan
+acct_status_label	Durum
+acct_resend_verify	Doğrulama e-postasını yeniden gönder
+acct_sign_out	Çıkış yap
+err_invalid_email	Geçerli bir e-posta adresi girin.
+err_weak_password	En az 6 karakterli bir parola kullanın.
+err_wrong_password	Parola yanlış.
+err_invalid_credential	E-posta ya da parola yanlış.
+err_popup_closed	Giriş penceresi kapatıldı.
+err_cancelled	Giriş iptal edildi.
+err_unauthorized_domain	Bu alan adı Firebase Auth için yetkili değil.
+err_not_allowed	Bu giriş yöntemi henüz etkin değil.
+err_too_many	Çok fazla deneme. Daha sonra yeniden deneyin.
+err_invalid_phone	Ülke koduyla birlikte tam telefon numarası kullanın (ör. +91…).
+err_bad_code	Bu SMS kodu yanlış ya da süresi dolmuş.
+err_generic	Bir şeyler ters gitti.
+acct_no_email	(e-posta yok)
+acct_email_verified	E-posta doğrulandı
+acct_email_unverified	E-posta henüz doğrulanmadı — gelen kutunuza bakın
+acct_phone_signed_in	Telefonla giriş yapıldı
+acct_you_are_in	Giriş yaptınız.
+acct_verify_sent	Doğrulama e-postası gönderildi — gelen kutunuza bakın
+notfound_title	Sayfa bulunamadı — Ghal Bol
+notfound_h1	Sayfa bulunamadı
+notfound_body	Bu adreste bir şey yok. Davet bağlantısı şöyle görünür: ghalbol.com/connect/… — tümünün kopyalandığını kontrol edin.
+acct_auth_timeout	Giriş hizmetlerine ulaşılamadı. İnternet bağlantınızı kontrol edip sayfayı yenileyin.
+acct_sms_expired	SMS oturumunun süresi doldu — yeni kod isteyin.
+lang_search_placeholder	{n} dilde arayın…
+lang_search_label	Dil arayın
+lang_no_match	Eşleşme yok
+boot_loading	Yükleniyor…
+boot_loading_pct	Yükleniyor %{n}
+boot_starting	Başlatılıyor…
+boot_slow	Yavaş bir bağlantıda bu biraz daha uzun sürebilir.
+boot_failed	Bu sayfa yüklenemedi. İnternet bağlantınızı kontrol edin.
+boot_failed_start	Bu sayfa başlatılamadı. Sayfayı önbelleği atlayarak yenilemeyi deneyin.
+boot_no_webgl	Bu sayfa için WebGL gerekli, ancak bu tarayıcıda kapalı.
+boot_reload	Yeniden yükle

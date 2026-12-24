@@ -1,0 +1,385 @@
+# Persian — فارسی (fa). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	باز کردن قفل
+new_chat	گفتگوی جدید
+my_invitation	دعوت من
+join	پیوستن
+contacts	مخاطبان
+blocked_short	مسدودشده‌ها
+delivery_short	تحویل
+app_log	گزارش برنامه
+private_key	کلید خصوصی
+backup_short	پشتیبان
+password_short	گذرواژه
+about_short	درباره
+language	زبان
+lock	قفل
+log_out	خروج
+older_messages	پیام‌های قدیمی‌تر
+voice_call	تماس صوتی
+video_call	تماس تصویری
+accept	پذیرفتن
+mute	بی‌صدا
+end_call	پایان تماس
+block	مسدود کردن
+voice_note	پیام صوتی
+choose_file_short	انتخاب پرونده
+send	ارسال
+scan_qr	اسکن QR
+qr_picture	تصویر QR
+chats	گفتگوها
+invite	دعوت
+settings	تنظیمات
+
+# ——— Sheets ———
+remove	حذف
+share	اشتراک‌گذاری دعوت
+paste	چسباندن پیوند دعوت
+paste_body	یک پیوند ghalbol:// یا https://ghalbol.com/connect/ بچسبانید.
+add	افزودن مخاطب با کلید عمومی
+add_body	مهمان کلید عمومی میزبان را ذخیره می‌کند. میزبان لازم نیست اول کلید شما را داشته باشد.
+none	هنوز مخاطبی ندارید
+blocked	مخاطبان مسدودشده
+blocked_empty	مخاطب مسدودشده‌ای نیست. برای مسدود کردن کسی که در فهرست شماست، کلید عمومی او را در پایین بچسبانید.
+blocked_help	برای رفع مسدودی، کلید عمومی را در پایین بچسبانید و «تغییر مسدودی» را بزنید.
+tap_to_resend	برای ارسال دوباره بزنید
+decline	رد کردن
+flip_camera	چرخاندن دوربین
+camera_on	روشن کردن دوربین
+camera_off	خاموش کردن دوربین
+delivery	فضای تحویل
+log	گزارش برنامه
+key	کلید خصوصی
+key_body	گذرواژه برنامه را در پایین وارد کنید و سپس کلید را نشان دهید. این کار را فقط در جایی خلوت انجام دهید.
+backup	صدور پشتیبان
+backup_body	انبار کلید رمزگذاری‌شده را ذخیره می‌کند. برای باز کردن آن در دستگاه دیگر همچنان به گذرواژه برنامه نیاز دارید.
+password	تغییر گذرواژه
+password_body	گذرواژه فعلی برنامه را بنویسید، سپس گذرواژه تازه را دو بار. پشتیبان‌های قدیمی‌تر همچنان با گذرواژه قبلی کار می‌کنند، پس پس از این کار یک پشتیبان تازه صادر کنید.
+about	درباره Ghal Bol
+about_body	پیام‌رسان با رمزگذاری سرتاسری. هر دستگاه سابقه گفتگوی خودش را نگه می‌دارد.
+no_status	وضعیتی تنظیم نشده
+save_backup	پشتیبان خود را ذخیره کنید
+save_backup_body	پیش از استفاده از گفتگو، پشتیبان رمزگذاری‌شده را ذخیره کنید. این هویت بدون آن و بدون گذرواژه برنامه قابل بازیابی نیست.
+back	بازگشت
+join_go	پیوستن
+add_go	افزودن مخاطب
+add_short	افزودن
+toggle	تغییر مسدودی
+refresh	تازه‌سازی
+show_key	نمایش کلید
+save	ذخیره پشتیبان
+change	تغییر گذرواژه
+save_status	ذخیره وضعیت
+speaker	بلندگو
+speaker_off	خاموش کردن بلندگو
+must_save	پیش از ادامه، پشتیبان را ذخیره کنید.
+enter_password	ابتدا گذرواژه برنامه را برای این پشتیبان وارد کنید.
+choose_file	یک پرونده پشتیبان انبار کلید انتخاب کنید.
+press_back_again_exit	برای خروج دوباره دکمه بازگشت را بزنید
+added	مخاطب افزوده شد
+saved_prefix	ذخیره شد
+
+# ——— Identity screen ———
+create_identity	ساخت هویت
+import_identity	وارد کردن هویت
+hint_unlock	برای باز کردن قفل این دستگاه گذرواژه خود را وارد کنید.
+hint_unlock_long	برای باز کردن قفل این دستگاه گذرواژه خود را وارد کنید. گذرواژه برنامه هویت شما را روی این دستگاه رمزگذاری می‌کند و هرگز به هیچ سروری فرستاده نمی‌شود.
+hint_create	یک گذرواژه و الگوریتم انتخاب کنید. گذرواژه برنامه هویت شما را روی این دستگاه رمزگذاری می‌کند و هرگز به هیچ سروری فرستاده نمی‌شود.
+hint_import_key	یک کلید خصوصی بچسبانید و الگوریتم آن را انتخاب کنید (secp256k1، ed25519 یا ecdsa-p256).
+import_existing_key	وارد کردن کلید موجود
+create_new_identity	ساخت هویت جدید
+password_hint	گذرواژه
+private_key_hex	کلید خصوصی (هگزادسیمال)
+show	نمایش
+hide	پنهان کردن
+unlock_with_biometrics	باز کردن با اثر انگشت یا چهره
+delete_identity	حذف هویت از این دستگاه
+import_keystore_backup	وارد کردن پشتیبان انبار کلید
+import_backup_body	متن کامل JSON انبار کلید را بچسبانید (پرونده‌ای که با نام ghalbol-keystore.json ذخیره شده). همان گذرواژه برنامه را که در صفحه باز کردن قفل وارد می‌کنید به کار ببرید.
+import	وارد کردن
+choose_keystore_backup	پشتیبان انبار کلید خود را انتخاب کنید
+still_unlocking	هنوز در حال باز کردن قفل…
+unlocking	در حال باز کردن قفل…
+waiting_for_biometrics	در انتظار اثر انگشت یا چهره…
+locked_hint	برای نمایش گفتگوها گذرواژه خود را وارد کنید. اتصال شبکه برقرار می‌ماند.
+save_backup_first_body	این هویت تا وقتی پشتیبان رمزگذاری‌شده صادر نکنید فقط روی همین دستگاه وجود دارد. آن را ذخیره کنید و پرونده و گذرواژه برنامه را با هم نگه دارید.
+
+# ——— Hub, chats and contacts ———
+search_contacts	جستجوی مخاطبان…
+no_chats_yet	هنوز گفتگویی ندارید
+no_chats_body	برای شروع گفتگوی 1:1 یک QR اسکن کنید یا دعوتی بچسبانید.
+no_matches	موردی یافت نشد
+try_different_search	جستجوی دیگری را امتحان کنید.
+select_a_chat	یک گفتگو انتخاب کنید
+tap_to_open_chat	برای باز کردن گفتگو بزنید
+you_key	شما  {key}
+you	شما
+contact	مخاطب
+unknown	ناشناس
+message	پیام
+no_messages_yet	هنوز پیامی نیست
+scan	اسکن
+trust_unknown_text	هنوز این شخص را اضافه نکرده‌اید.
+download	دریافت
+open	باز کردن
+save_short	ذخیره
+file	پرونده
+downloaded	دریافت شد
+downloading	در حال دریافت…
+tap_download	«دریافت» را بزنید
+playing	در حال پخش
+voice_note_secs	پیام صوتی  {secs} ثانیه
+voice_note_progress	پیام صوتی  {elapsed} / {total}
+release_to_send	{time} · برای ارسال رها کنید
+unmute	صدادار کردن
+send_a_file	ارسال پرونده
+joining	در حال پیوستن…
+contacts_pane_body	کسانی که با آن‌ها گفتگو می‌کنید. با کلید عمومی اضافه کنید، نامشان را تغییر دهید یا حذفشان کنید. مسدود کردن فقط روی همین دستگاه است.
+nav_contacts	مخاطبان — افزودن، تغییر نام یا حذف با کلید عمومی
+nav_blocked	مخاطبان مسدودشده — کسانی که روی این دستگاه مسدود کرده‌اید
+contacts_help_no_chat	برای تغییر نام یا حذف یک مخاطب، ابتدا گفتگوی او را باز کنید. برای تغییر نام، نام تازه را در «نام نمایشی» بنویسید و «ذخیره» را بزنید؛ برای حذف، نام را خالی بگذارید و «ذخیره» را بزنید.
+contacts_help_open_chat	گفتگوی باز: {key}\nنام تازه را در «نام نمایشی» بنویسید ← «ذخیره» برای تغییر نام.\nنام را پاک کنید و «ذخیره» را بزنید تا حذف شود.
+
+# ——— Invite ———
+invite_pane_body	دعوت خود را به اشتراک بگذارید تا مهمان کلید عمومی شما را ذخیره کند و تماس بگیرد. لازم نیست اول کلید او را داشته باشید.
+show_qr_invitation	نمایش دعوت QR
+copy_invitation_link	کپی پیوند دعوت
+copy_public_key	کپی کلید عمومی
+join_someone	پیوستن به کسی
+nav_paste_invite	چسباندن پیوند دعوت یا نشانی ghalbol://
+nav_scan_invite	اسکن QR دعوت با دوربین
+nav_qr_picture	پیوستن از تصویر QR — PNG یا JPEG
+your_qr_invitation	دعوت QR شما
+invite_qr_body	این QR دعوت https://ghalbol.com شما را در خود دارد (کلید عمومی و نام نمایشی). طرف مقابل «پیوستن» را می‌زند و این کد را اسکن می‌کند، یا پیوند را می‌چسباند.
+copy_link	کپی پیوند
+invitation_link	پیوند دعوت
+scan_body	دوربین را به سمت QR دعوت Ghal Bol بگیرید (https://ghalbol.com/connect/… یا ghalbol://). پیش‌نمایش زنده در پایین است؛ اسکن ادامه دارد تا دعوتی خوانده شود یا «بازگشت» را بزنید.
+scan_again	اسکن دوباره
+choose_qr_picture	انتخاب تصویر QR
+pictures	تصاویر
+
+# ——— Settings ———
+your_identity	هویت شما
+identity_blurb	QR و پیوندهای دعوت کلید عمومی هویت شما را در خود دارند — نه نشانی IP. پس از اینکه کسی شما را اضافه کند، برنامه شما را از راه سرور هماهنگی، همان Wi‑Fi یا هنگامی که شما به او وصل شوید پیدا می‌کند.
+identity_detail	فضای نام: {namespace}\nهویت (این را به اشتراک بگذارید):\n{key}
+display_name_title	نام نمایشی در دعوت‌ها
+display_name_help	نام اختیاری که مهمانان هنگام اسکن QR شما می‌بینند. روی همین دستگاه ذخیره می‌شود.
+your_name_optional	نام شما (اختیاری)
+save_display_name	ذخیره نام نمایشی
+backup_title	پشتیبان و کلید خصوصی
+nav_show_key	نمایش کلید خصوصی
+nav_export_backup	صدور پشتیبان
+nav_change_password	تغییر گذرواژه
+enable_biometric_unlock	فعال کردن باز کردن با اثر انگشت
+disable_biometric_unlock	غیرفعال کردن باز کردن با اثر انگشت
+secret_help	برای دیدن کلید محرمانه، گذرواژه برنامه لازم است. پشتیبان‌ها را همراه گذرواژه نگه دارید.
+nav_language	زبان — زبان نمایش این برنامه
+nav_delivery	فضای تحویل
+nav_log	گزارش برنامه — عیب‌یابی این نشست
+nav_about	در دسترس بودن و درباره
+language_body	زبان این برنامه را انتخاب کنید. نام‌های بومی به قلم‌های همراه برنامه نیاز دارند.
+current_password	گذرواژه فعلی
+new_password	گذرواژه جدید
+confirm_new_password	تکرار گذرواژه جدید
+paste_keystore_backup	چسباندن پشتیبان JSON انبار کلید
+public_key	کلید عمومی
+display_name	نام نمایشی
+custom_status	وضعیت دلخواه
+status_available	در دسترس
+status_busy	مشغول
+status_away	دور از دستگاه
+status_in_call	در حال تماس
+clear	پاک کردن
+biometric_unlock	باز کردن با اثر انگشت
+biometric_body	گذرواژه برنامه را وارد کنید، سپس با اثر انگشت یا چهره تأیید کنید. گذرواژه شما رمزگذاری‌شده در Android Keystore می‌ماند؛ همیشه می‌توانید با گذرواژه هم قفل را باز کنید.
+enable	فعال کردن
+loading_delivery_mailbox	در حال بارگیری صندوق تحویل…
+extending_ttl	در حال تمدید زمان نگهداری (TTL)…
+changing_password	در حال تغییر گذرواژه…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	پیام جدید
+notify_voice_message	پیام صوتی
+notify_file	پرونده
+notify_open_app	باز کردن Ghal Bol
+notify_incoming_call	تماس ورودی
+notify_calling	{name} در حال تماس است
+notify_calling_tap_desktop	{name} در حال تماس است — برای پاسخ در Ghal Bol بزنید
+notify_unlock_to_receive	برای دریافت پیام‌ها گذرواژه خود را وارد کنید
+notify_boot_title	Ghal Bol خاموش است — نمی‌توانید پیام یا تماس دریافت کنید
+notify_boot_body	گوشی شما دوباره راه‌اندازی شد و Ghal Bol متوقف شد. اینجا را بزنید تا باز شود و قفلش را باز کنید. تا این کار را نکنید، پیام‌ها و تماس‌های تازه به شما نمی‌رسند.
+notify_update_title	Ghal Bol به‌روز شد — بازش کنید تا پیام‌ها را دریافت کنید
+notify_update_body	به‌روزرسانی Ghal Bol را بست. اینجا را بزنید تا باز شود و قفلش را باز کنید. تا این کار را نکنید، پیام‌ها و تماس‌های تازه به شما نمی‌رسند.
+biometric_prompt_title	باز کردن قفل Ghal Bol
+biometric_prompt_subtitle	با اثر انگشت یا چهره تأیید کنید
+biometric_use_password	استفاده از گذرواژه
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	استفاده از دوربین ممکن نشد.
+err_video	ویدیو فرستاده یا نمایش داده نشد.
+err_sound	صدا ضبط یا پخش نشد.
+err_voice_note	پیام صوتی ضبط، فرستاده یا پخش نشد.
+err_call	تماس برقرار نشد یا ادامه پیدا نکرد.
+err_file	پرونده فرستاده، دریافت یا ذخیره نشد.
+err_picture	تصویر خوانده نشد.
+err_invite	این دعوت خوانده نشد.
+err_identity	هویت شما باز یا ذخیره نشد.
+err_security	یک بررسی امنیتی ناموفق بود.
+err_network	دسترسی به شبکه Ghal Bol ممکن نشد.
+err_message	پیام پردازش نشد.
+err_storage	خواندن یا نوشتن داده روی این دستگاه ممکن نشد.
+err_other	مشکلی پیش آمد.
+
+# ——— Messages ———
+msg_algorithm_line	الگوریتم: {name}
+msg_app_password_required	گذرواژه برنامه لازم است.
+msg_app_password_too_long	گذرواژه برنامه بیش از حد طولانی است.
+msg_app_namespace_required	فضای نام برنامه لازم است.
+msg_invalid_app_namespace	فضای نام برنامه نامعتبر است.
+msg_too_many_unlock_attempts	تلاش‌های زیادی برای باز کردن قفل شده است. کمی بعد دوباره امتحان کنید.
+msg_wrong_password	گذرواژه نادرست است، یا داده‌های ذخیره‌شده آسیب دیده‌اند.
+msg_biometric_not_available	باز کردن با اثر انگشت در دسترس نیست.
+msg_biometric_enabled	باز کردن با اثر انگشت فعال شد. می‌توانید از صفحه هویت قفل را باز کنید.
+msg_identity_deleted	هویت از این دستگاه حذف شد
+msg_backup_imported	پشتیبان وارد شد
+msg_backup_saved_path	در {path} ذخیره شد. این پرونده و گذرواژه برنامه را نگه دارید. پشتیبان‌های قدیمی‌تر همچنان با گذرواژه‌ای کار می‌کنند که هنگام صدورشان داشتید.
+msg_backup_saved_downloads	با نام ghalbol-keystore.json در «دانلودها» ذخیره شد (یک نسخه هم در پرونده‌های برنامه می‌ماند). این پرونده و گذرواژه برنامه را نگه دارید. پشتیبان‌های قدیمی‌تر همچنان با گذرواژه‌ای کار می‌کنند که هنگام صدورشان داشتید.
+msg_backup_file_too_large	پرونده پشتیبان بزرگ‌تر از {mb} MB است
+msg_backup_paste_too_large	متن چسبانده‌شده پشتیبان بزرگ‌تر از {mb} MB است
+msg_paste_keystore_backup	پشتیبان JSON انبار کلید را بچسبانید.
+msg_not_a_backup_json	این به پشتیبان JSON انبار کلید Ghal Bol شبیه نیست.
+msg_not_a_backup_file	این پرونده پشتیبان JSON انبار کلید نیست.
+msg_reveal_key_warning	هر کسی که این کلید و گذرواژه شما را داشته باشد می‌تواند این هویت را در اختیار بگیرد.
+msg_password_changed	گذرواژه تغییر کرد. یک پشتیبان تازه صادر کنید. پشتیبان‌های قدیمی‌تر همچنان با گذرواژه قبلی کار می‌کنند.
+msg_enter_current_and_new	گذرواژه فعلی و یک گذرواژه تازه وارد کنید.
+msg_passwords_do_not_match	گذرواژه جدید و تکرار آن یکسان نیستند.
+msg_choose_different_password	گذرواژه دیگری انتخاب کنید.
+msg_still_changing_password	هنوز در حال تغییر گذرواژه…
+msg_unlock_to_send	برای ارسال پیام قفل را باز کنید.
+msg_unlock_app_to_send	برای ارسال پیام قفل برنامه را باز کنید.
+msg_select_chat_first	ابتدا یک گفتگو انتخاب کنید
+msg_message_too_long	پیام بیش از حد طولانی است (حداکثر {kb} KB).
+msg_could_not_load_chat	گفتگو بارگیری نشد: {error}
+msg_network_error	شبکه: {error}
+msg_paste_invitation	یک پیوند دعوت بچسبانید.
+msg_join_in_progress	پیوستن از قبل در جریان است.
+msg_could_not_start_join	پیوستن آغاز نشد.
+msg_joined	به {key} پیوستید
+msg_contact_added	مخاطب افزوده شد
+msg_added	افزوده شد
+msg_removed	حذف شد
+msg_renamed	نام تغییر کرد
+msg_blocked	مسدود شد
+msg_unblocked	رفع مسدودی شد
+msg_open_chat_first	ابتدا یک گفتگو را باز کنید، سپس نام آن مخاطب را تغییر دهید یا حذفش کنید.
+msg_invitation_link_empty	پیوند دعوت خالی است.
+msg_invitation_copied	دعوت کپی شد
+msg_invitation_copied_join	دعوت کپی شد. آن را در دستگاه دیگر در بخش «پیوستن» بچسبانید.
+msg_public_key_copied	کلید عمومی کپی شد
+msg_point_camera	دوربین را به سمت QR دعوت بگیرید…
+msg_scan_stopped	اسکن متوقف شد
+msg_no_picture_chosen	تصویری انتخاب نشد
+msg_no_picture_was_chosen	هیچ تصویری انتخاب نشد.
+msg_no_file_chosen	هیچ پرونده‌ای انتخاب نشد.
+msg_no_qr_in_picture	در آن تصویر کد QR نیست
+msg_qr_scan_not_available	اسکن QR با دوربین در این دستگاه در دسترس نیست
+msg_qr_picture_not_available	خواندن QR از تصویر در این دستگاه در دسترس نیست
+msg_picture_too_large	تصویر برای اسکن بیش از حد بزرگ است.
+msg_picture_resolution_too_high	وضوح تصویر برای اسکن بیش از حد زیاد است.
+msg_empty_picture	تصویر خالی است.
+msg_file_path_not_allowed	این مسیر پرونده مجاز نیست.
+msg_chosen_file_too_large	پرونده انتخاب‌شده بزرگ‌تر از {mb} MB است
+msg_file_queued	پرونده در صف قرار گرفت
+msg_downloading	در حال دریافت
+msg_resent	دوباره ارسال شد
+msg_opened	باز شد
+msg_playing	در حال پخش
+msg_stopped	متوقف شد
+msg_saved_to	در {path} ذخیره شد
+msg_saved_to_downloads_as	با نام {name} در «دانلودها» ذخیره شد
+msg_could_not_save_attachment	پیوست ذخیره نشد: {error}
+msg_attachment_missing	پرونده پیوست پیدا نشد
+msg_attachment_too_large_to_save	پرونده پیوست برای ذخیره بیش از حد بزرگ است
+msg_attachment_too_large	پرونده پیوست بیش از حد بزرگ است.
+msg_attachment_empty	پیوست خالی است.
+msg_attachment_offer_expired	پیشنهاد پیوست منقضی شده است.
+msg_attachment_offer_not_found	پیوست پیشنهادشده پیدا نشد.
+msg_attachment_fetch_in_progress	دریافت پیوست از قبل در جریان است.
+msg_file_not_on_device	این پرونده هنوز روی این دستگاه نیست.
+msg_no_failed_to_resend	پیام ناموفقی برای ارسال دوباره نیست.
+msg_recording_too_short	ضبط بیش از حد کوتاه است
+msg_recording_discarded	ضبط کنار گذاشته شد
+msg_recording_empty	ضبط خالی است.
+msg_voice_note_sent	پیام صوتی ارسال شد
+msg_microphone_on	میکروفون روشن
+msg_microphone_off	میکروفون خاموش
+msg_microphone_unavailable	میکروفون در دسترس نیست
+msg_no_microphone	میکروفونی پیدا نشد.
+msg_no_speaker	بلندگویی پیدا نشد.
+msg_no_output_device	دستگاه خروجی صدای پیش‌فرضی نیست.
+msg_no_camera	دوربینی پیدا نشد.
+msg_camera_still_stopping	دوربین هنوز در حال توقف است — دوباره امتحان کنید
+msg_camera_flip_android_only	چرخاندن دوربین فقط در Android و هنگام تماس تصویری ممکن است
+msg_no_video_camera_to_flip	دوربین ویدیویی فعالی برای چرخاندن نیست
+msg_no_active_call	تماس فعالی نیست
+msg_no_active_call_lower	تماس فعالی نیست.
+msg_no_incoming_call	تماس ورودی‌ای نیست
+msg_no_call_to_accept	تماسی برای پذیرفتن نیست.
+msg_no_outgoing_call	تماس خروجی‌ای نیست.
+msg_call_already_active	از قبل با این مخاطب در تماس هستید.
+msg_too_many_calls	تعداد تماس‌های فعال بیش از حد است.
+msg_peer_busy	طرف مقابل مشغول است.
+msg_no_connect_session	هنوز اتصالی با طرف مقابل برقرار نشده است.
+msg_no_connect_session_wait	هنوز اتصالی با طرف مقابل برقرار نشده است — صبر کنید تا وصل شود.
+msg_message_empty	پیام خالی است.
+msg_message_body_empty	متن پیام خالی است.
+msg_public_key_invalid	کلید عمومی معتبر نیست.
+msg_invalid_peer	مخاطب نامعتبر است.
+msg_invalid_recipient	گیرنده نامعتبر است.
+msg_peer_is_self	نمی‌توانید هویت خودتان را به‌عنوان مخاطب اضافه کنید.
+msg_not_an_invite	این یک دعوت اتصال Ghal Bol نیست.
+msg_invite_too_long	پیوند دعوت بیش از حد طولانی است.
+msg_not_unlocked	قفل برنامه باز نیست.
+msg_identity_not_unlocked	قفل هویت باز نیست.
+msg_delivery_stopped	تحویل متوقف شده است.
+msg_p2p_not_running	اتصال مستقیم بین دستگاه‌ها فعال نیست.
+msg_not_available	در دسترس نیست.
+msg_status_cleared	وضعیت پاک شد
+msg_status_saved	وضعیت ذخیره شد: {status}
+msg_display_name_cleared	نام نمایشی پاک شد
+msg_display_name_saved	نام نمایشی ذخیره شد — دعوت‌های تازه آن را دارند
+msg_ttl_extended	زمان نگهداری (TTL) تمدید شد
+msg_no_log_lines	هنوز گزارشی ثبت نشده است.
+msg_delivery_mailbox	صندوق تحویل
+msg_delivery_connected	متصل: {connected}
+msg_delivery_url	نشانی: {url}
+msg_delivery_quota	سهمیه: {used} / {total} ({percent}%)
+msg_delivery_stored	پیام‌های ذخیره‌شده: {count}
+msg_alternate_path	از مسیر جایگزین برای دسترسی به Ghal Bol استفاده می‌شود.
+msg_no_network	شبکه در دسترس نیست — پیام‌ها تا آنلاین شدن دستگاه در صف می‌مانند.
+msg_network_blocked_locally	به نظر می‌رسد این شبکه به‌صورت محلی مسدود است (ورود به Wi‑Fi یا DNS). پیام‌ها در صف می‌مانند.
+msg_hosts_blocked	به نظر می‌رسد سرورهای Ghal Bol در این شبکه مسدودند. اگر Tor در دسترس باشد، مسیر جایگزین امتحان می‌شود.
+msg_delivery_offline	تحویل آفلاین است — پیام در صف قرار گرفت؛ وقتی صندوق تحویل در دسترس باشد، طرف مقابل آن را دریافت می‌کند.
+msg_delivery_offline_error	تحویل آفلاین است — پیام در صف قرار گرفت. {error}
+msg_queued_until_online	در صف تا آنلاین شدن
+msg_banner_incoming	تماس ورودی · {name}
+msg_banner_calling	در حال تماس با {name}…
+msg_banner_connecting	در حال اتصال · {name}
+msg_banner_voice	تماس صوتی · {name} · رمزگذاری سرتاسری
+msg_banner_video	تماس تصویری · {name} · رمزگذاری سرتاسری
+msg_calling	در حال تماس…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	پیام صوتی {time}
+msg_preview_available	در دسترس
+msg_preview_busy	مشغول
+msg_preview_away	دور از دستگاه
+msg_preview_in_call	در حال تماس
+msg_call_voice	تماس صوتی
+msg_call_video	تماس تصویری
+msg_call_missed_voice	تماس صوتی بی‌پاسخ
+msg_call_missed_video	تماس تصویری بی‌پاسخ
+msg_call_cancelled	{kind} · لغو شد
+msg_call_duration	{kind} · {time}

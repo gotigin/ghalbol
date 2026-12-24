@@ -1,0 +1,128 @@
+# hy. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Ընտրացանկ
+close	Փակել
+nav_site	Կայք
+nav_messenger	Սուրհանդակ
+nav_linux	Linux
+privacy	Գաղտնիություն
+nav_play	Play Store
+login	Մուտք
+play	Play
+home	Գլխավոր
+account	Հաշիվ
+logout	Ելք
+terms	Պայմաններ
+support	Աջակցություն
+data_deletion	Տվյալների ջնջում
+cancellation	Չեղարկում
+about	Մեր մասին
+back_home	Վերադառնալ գլխավոր
+anonymous	Անանուն
+home_title	Ghal Bol — գաղտնագրված սուրհանդակ
+hero_title	Գաղտնագրված զրույց, որ ձերն է.
+hero_lede	1:1 տեքստ և ձայն/վիդեո զանգեր — հեռախոսահամար չկա, բանալիներն ու արտագրումները ձեր սարքում.
+cta_see	Տեսնել սուրհանդակը
+cta_play	Վերցնել Play-ում
+hero_alt	Ghal Bol. իրական ժամանակ, մասնավոր, սարքից սարք հաղորդագրություններ և զանգեր
+product_eyebrow	Ապրանք
+product_title	Ghal Bol սուրհանդակ
+product_lead	Ghal Bol ապրանքանիշի ներքո դուրս եկող ապրանքը — սարքից սարք գաղտնագրված տեքստ, առաքման և կարդալու անդորրագրեր, և բնիկ ձայն/վիդեո զանգեր առցանց հասակակիցների միջև. Հանրային հավելվածի անունը Ghal Bol է (com.ghalbol).
+feat_e2e_title	Ծայրից ծայր զրույց
+feat_e2e_body	Հաղորդագրությունները կնքվում են ձեր սարքում. Առաքման արկղը պահում է միայն անթափանց գաղտնագիր, մինչև ստացողը հաստատի.
+feat_call_title	Ձայն և վիդեո զանգեր
+feat_call_body	Զանգերը հնարավորության դեպքում միանում են սարքից սարք LAN-ով, այլապես թեթև համակարգող կամրջով, որը երբեք չի վերծանում մեդիան.
+feat_id_title	Սարքին պատկանող ինքնություն
+feat_id_body	Յուրաքանչյուր տեղադրում ստեղծում է տեղական գաղտնագրային ինքնություն. Հրավիրեք QR-ով կամ հղումով — հեռախոսահամար կամ սոցիալական մուտք չկա.
+cta_google_play	Google Play
+cta_linux_dl	Linux ներբեռնում
+invite_eyebrow	Ghal Bol · Հրավերներ
+invite_band_title	Սկանավորեք մեկ անգամ. Միացեք, երբ առցանց եք.
+invite_lead	Հյուրը սկանավորում է հյուրընկալի QR-ը (կամ բացում է հրավերի հղումը). Հյուրը պահում է հյուրընկալի հանրային բանալին և զանգում. Փոխադարձ QR երբեք պարտադիր չէ.
+invite_step1	Կիսվեք ձեր https://ghalbol.com/connect/… հղումով կամ QR-ով Ghal Bol-ի Հրավերից.
+invite_step2	Նրանք այն բացում են Ghal Bol-ում (կամ նախ տեղադրում են Play-ից / Linux-ից).
+invite_step3	Երբ երկուսն էլ հասանելի են, զրույցն ու զանգերը միանում են — զանգերի համար LAN և WAN ուղիները զուգահեռ են աշխատում.
+plat_eyebrow	Ghal Bol · Հարթակներ
+plat_title	Այսօր Android և Linux
+plat_lead	Windows փաթեթները կառուցվում են նույն աշխատատարածքից. Այս կայքի հանրային ներբեռնումը Linux աշխատասեղանի փաթեթն է. Android-ը դուրս է գալիս Google Play-ում որպես com.ghalbol.
+plat_android	Android
+plat_android_body	Տեղադրեք Ghal Bol-ը Play-ից. Հաստատված App Links-ը հնարավորության դեպքում հրավերները բացում է ուղիղ հավելվածում.
+cta_open_play	Բացել Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Հանեք թողարկման արխիվը, ապա ./install.sh (յուրաքանչյուր օգտատիրոջ) կամ ./run.sh՝ տեղում փորձելու համար.
+names_eyebrow	Անուններ
+names_title	Ապրանքային նշան, ընկերություն, ապրանքանիշ
+names_body	Gotigin-ը ապրանքային նշանն է (Որտեղ տեխնոլոգիան հանդիպում է հայտնագործությանը). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED-ը ընկերությունն է. Ghal Bol-ը հաղորդակցման ապրանքների ապրանքանիշն է. այս կայքը ghalbol.com է. Սուրհանդակն այն է, ինչ դուրս է գալիս այսօր. Փաթեթների անուններն ու դոմենը մնում են ghalbol — մեկ բառ. Առանձին camel-case ապրանքանիշ չկա.
+linux_eyebrow	Աշխատասեղան
+linux_title	Ghal Bol Linux-ի համար
+linux_lead	x86_64 արտադրական փաթեթ. Հանեք արխիվը, ապա գործարկեք ./install.sh (յուրաքանչյուր օգտատիրոջ, ~/.local-ի մեջ) կամ ./run.sh՝ տեղում փորձելու համար.
+linux_download	Ներբեռնել Linux փաթեթը
+invite_kicker	Հրավեր
+invite_h1	Միանալ Ghal Bol-ում
+invite_embedded_title	Բացվել է այլ հավելվածի ներսում (օր. WhatsApp)
+invite_embedded_body	Այս ներկառուցված դիտարկիչը չի կարող բացել Ghal Bol-ը. Հպեք ընտրացանկին և բացեք այս էջը Chrome-ում, կամ պատճենեք հավելվածի հղումը և տեղադրեք այն Ghal Bol → Միանալ-ում.
+invite_hint	Հպեք ներքևի Բացել Ghal Bol-ում. Եթե ոչինչ չլինի, պատճենեք հավելվածի հղումը և տեղադրեք այն Ghal Bol-ի ներսում (Միանալ).
+invite_open	Բացել Ghal Bol-ում
+copy_web	Պատճենել վեբ հղումը
+copy_app	Պատճենել հավելվածի հղումը
+invite_install	Տեղադրել հավելվածը
+invite_bad	Օգտագործեք https://ghalbol.com/connect/<public_key_hex> նման հղում
+copy_done	{label} պատճենվեց
+copy_prompt	Պատճենել այս {label}-ը
+label_web	Վեբ հղում
+label_app	Հավելվածի հղում
+acct_page_title	Հաշիվ — Ghal Bol
+acct_home_aria	Ghal Bol գլխավոր
+acct_nav_aria	Հիմնական
+acct_lede	Մուտք գործեք Ghal Bol-ի համար. Լրիվ ընտրանքներ — էլ. փոստ, Google, Microsoft, GitHub կամ հեռախոս.
+acct_continue_with	Շարունակեք էլ. փոստով, մատակարարով կամ հեռախոսով։
+email	Էլ. փոստ
+acct_name_optional	Անուն (ըստ ցանկության)
+acct_password	Գաղտնաբառ
+acct_continue	Շարունակել
+acct_or_continue	կամ շարունակել
+acct_federated	Մուտք այլ հաշվով
+acct_phone	Հեռախոս
+acct_mobile	Բջջային համար
+acct_phone_placeholder	+91…
+acct_send_sms	Ուղարկել SMS կոդը
+acct_sms_code	SMS կոդ
+acct_confirm_code	Հաստատել կոդը
+acct_signed_in	Մուտք եք գործել
+acct_signed_in_as	Մուտք եք գործել որպես
+acct_status_label	Կարգավիճակ
+acct_resend_verify	Կրկին ուղարկել հաստատման նամակը
+acct_sign_out	Ելք
+err_invalid_email	Մուտքագրեք վավեր էլ. փոստի հասցե։
+err_weak_password	Օգտագործեք առնվազն 6 նիշից բաղկացած գաղտնաբառ։
+err_wrong_password	Սխալ գաղտնաբառ։
+err_invalid_credential	Էլ. փոստը կամ գաղտնաբառը սխալ է։
+err_popup_closed	Մուտքի պատուհանը փակվեց։
+err_cancelled	Մուտքը չեղարկվեց։
+err_unauthorized_domain	Այս տիրույթը թույլատրված չէ Firebase Auth-ի համար։
+err_not_allowed	Մուտքի այդ եղանակը դեռ միացված չէ։
+err_too_many	Չափազանց շատ փորձեր։ Փորձեք ավելի ուշ։
+err_invalid_phone	Օգտագործեք հեռախոսի ամբողջական համարը՝ երկրի կոդով (օրինակ՝ +91…)։
+err_bad_code	SMS կոդը սխալ է կամ ժամկետանց։
+err_generic	Ինչ-որ բան սխալ ընթացավ։
+acct_no_email	(էլ. փոստ չկա)
+acct_email_verified	Էլ. փոստը հաստատված է
+acct_email_unverified	Էլ. փոստը դեռ հաստատված չէ՝ ստուգեք մուտքային արկղը
+acct_phone_signed_in	Մուտք եք գործել հեռախոսով
+acct_you_are_in	Դուք մուտք եք գործել։
+acct_verify_sent	Հաստատման նամակն ուղարկվել է — ստուգեք մուտքային արկղը
+notfound_title	Էջը չի գտնվել — Ghal Bol
+notfound_h1	Էջը չի գտնվել
+notfound_body	Այս հասցեում ոչինչ չկա. Հրավերի հղումը նման է ghalbol.com/connect/… — ստուգեք, որ այն ամբողջությամբ է պատճենվել.
+acct_auth_timeout	Չհաջողվեց կապ հաստատել մուտքի ծառայությունների հետ։ Ստուգեք ինտերնետային կապը և թարմացրեք էջը։
+acct_sms_expired	SMS նստաշրջանը ավարտվել է — խնդրեք նոր կոդ։
+lang_search_placeholder	Որոնել {n} լեզուների մեջ…
+lang_search_label	Լեզուների որոնում
+lang_no_match	Համապատասխանություն չկա
+boot_loading	Բեռնվում է…
+boot_loading_pct	Բեռնվում է {n}%
+boot_starting	Գործարկվում է…
+boot_slow	Դանդաղ կապի դեպքում կարող է մի փոքր ավելի երկար տևել։
+boot_failed	Այս էջը չհաջողվեց բեռնել։ Ստուգեք կապը։
+boot_failed_start	Այս էջը չհաջողվեց գործարկել։ Փորձեք վերաբեռնել էջն առանց քեշի։
+boot_no_webgl	Այս էջին անհրաժեշտ է WebGL, որն այս դիտարկիչում անջատված է։
+boot_reload	Վերաբեռնել

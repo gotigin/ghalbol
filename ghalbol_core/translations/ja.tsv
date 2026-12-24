@@ -1,0 +1,385 @@
+# Japanese — 日本語 (ja). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	ロック解除
+new_chat	新しいチャット
+my_invitation	自分の招待
+join	参加
+contacts	連絡先
+blocked_short	ブロック中
+delivery_short	配信
+app_log	アプリログ
+private_key	秘密鍵
+backup_short	バックアップ
+password_short	パスワード
+about_short	情報
+language	言語
+lock	ロック
+log_out	ログアウト
+older_messages	以前のメッセージ
+voice_call	音声通話
+video_call	ビデオ通話
+accept	応答
+mute	ミュート
+end_call	通話終了
+block	ブロック
+voice_note	ボイスメッセージ
+choose_file_short	ファイルを選択
+send	送信
+scan_qr	QRをスキャン
+qr_picture	QR画像
+chats	チャット
+invite	招待
+settings	設定
+
+# ——— Sheets ———
+remove	削除
+share	招待を共有
+paste	招待リンクを貼り付け
+paste_body	ghalbol:// または https://ghalbol.com/connect/ のリンクを貼り付けてください。
+add	公開鍵で連絡先を追加
+add_body	ゲストがホストの公開鍵を保存します。ホストが先にあなたの公開鍵を持っている必要はありません。
+none	連絡先はまだありません
+blocked	ブロック中の連絡先
+blocked_empty	ブロック中の連絡先はありません。リスト内の相手をブロックするには、下に公開鍵を貼り付けてください。
+blocked_help	ブロックを解除するには、下に公開鍵を貼り付けて「ブロック切替」をタップしてください。
+tap_to_resend	タップして再送信
+decline	拒否
+flip_camera	カメラ切替
+camera_on	カメラ オン
+camera_off	カメラ オフ
+delivery	配信ストレージ
+log	アプリログ
+key	秘密鍵
+key_body	下にアプリのパスワードを入力してから鍵を表示します。人目のない場所でのみ行ってください。
+backup	バックアップを書き出す
+backup_body	暗号化されたキーストアを保存します。別の端末でロックを解除するには、引き続きアプリのパスワードが必要です。
+password	パスワードを変更
+password_body	現在のアプリのパスワードを入力し、新しいパスワードを2回入力してください。以前のバックアップは古いパスワードのままなので、変更後は新しいバックアップを書き出してください。
+about	Ghal Bol について
+about_body	エンドツーエンドで暗号化されたメッセンジャー。各端末がそれぞれ自分の会話履歴を保存します。
+no_status	ステータス未設定
+save_backup	バックアップを保存
+save_backup_body	チャットを始める前に、暗号化されたバックアップを保存してください。バックアップとアプリのパスワードがないと、このアイデンティティは復元できません。
+back	戻る
+join_go	参加
+add_go	連絡先を追加
+add_short	追加
+toggle	ブロック切替
+refresh	更新
+show_key	鍵を表示
+save	バックアップを保存
+change	パスワードを変更
+save_status	ステータスを保存
+speaker	スピーカー
+speaker_off	スピーカー オフ
+must_save	続行する前にバックアップを保存してください。
+enter_password	先にこのバックアップのアプリのパスワードを入力してください。
+choose_file	キーストアのバックアップファイルを選択してください。
+press_back_again_exit	もう一度戻るを押すと終了します
+added	連絡先を追加しました
+saved_prefix	保存しました
+
+# ——— Identity screen ———
+create_identity	アイデンティティを作成
+import_identity	アイデンティティを読み込む
+hint_unlock	この端末のロックを解除するにはパスワードを入力してください。
+hint_unlock_long	この端末のロックを解除するにはパスワードを入力してください。アプリのパスワードはこの端末上であなたのアイデンティティを暗号化し、サーバーに送信されることはありません。
+hint_create	パスワードとアルゴリズムを選んでください。アプリのパスワードはこの端末上であなたのアイデンティティを暗号化し、サーバーに送信されることはありません。
+hint_import_key	秘密鍵を貼り付けて、そのアルゴリズム（secp256k1、ed25519、ecdsa-p256）を選んでください。
+import_existing_key	既存の鍵を読み込む
+create_new_identity	新しいアイデンティティを作成
+password_hint	パスワード
+private_key_hex	秘密鍵（16進数）
+show	表示
+hide	非表示
+unlock_with_biometrics	生体認証でロック解除
+delete_identity	この端末のアイデンティティを削除
+import_keystore_backup	キーストアのバックアップを読み込む
+import_backup_body	キーストアの JSON 全体（ghalbol-keystore.json として保存したファイル）を貼り付けてください。ロック解除画面で入力するのと同じアプリのパスワードを使います。
+import	読み込む
+choose_keystore_backup	キーストアのバックアップを選択
+still_unlocking	ロック解除を続けています…
+unlocking	ロックを解除しています…
+waiting_for_biometrics	生体認証を待っています…
+locked_hint	チャットを表示するにはパスワードを入力してください。ネットワークは接続されたままです。
+save_backup_first_body	暗号化されたバックアップを書き出すまで、このアイデンティティはこの端末にしか存在しません。バックアップを保存し、ファイルとアプリのパスワードを一緒に保管してください。
+
+# ——— Hub, chats and contacts ———
+search_contacts	連絡先を検索…
+no_chats_yet	チャットはまだありません
+no_chats_body	QRをスキャンするか招待を貼り付けて、1:1 のチャットを始めましょう。
+no_matches	一致するものはありません
+try_different_search	別の言葉で検索してください。
+select_a_chat	チャットを選択
+tap_to_open_chat	タップしてチャットを開く
+you_key	自分  {key}
+you	自分
+contact	連絡先
+unknown	不明
+message	メッセージ
+no_messages_yet	メッセージはまだありません
+scan	スキャン
+trust_unknown_text	この人はまだ連絡先に追加されていません。
+download	ダウンロード
+open	開く
+save_short	保存
+file	ファイル
+downloaded	ダウンロード済み
+downloading	ダウンロード中…
+tap_download	「ダウンロード」をタップ
+playing	再生中
+voice_note_secs	ボイスメッセージ  {secs}秒
+voice_note_progress	ボイスメッセージ  {elapsed} / {total}
+release_to_send	{time} · 指を離すと送信
+unmute	ミュート解除
+send_a_file	ファイルを送信
+joining	参加しています…
+contacts_pane_body	チャットする相手です。公開鍵で追加したり、名前の変更や削除ができます。ブロックはこの端末内だけで有効です。
+nav_contacts	連絡先 — 公開鍵で追加、名前の変更、削除
+nav_blocked	ブロック中の連絡先 — この端末でブロックした相手
+contacts_help_no_chat	連絡先の名前を変更・削除するには、先にそのチャットを開いてください。「表示名」に新しい名前を入力して「保存」すると名前が変わります。名前を空にして「保存」すると削除されます。
+contacts_help_open_chat	開いているチャット：{key}\n「表示名」に新しい名前を入力 → 「保存」で名前を変更。\n名前を空にして「保存」で削除。
+
+# ——— Invite ———
+invite_pane_body	招待を共有すると、ゲストがあなたの公開鍵を保存して発信できます。先に相手の公開鍵を持っている必要はありません。
+show_qr_invitation	QR招待を表示
+copy_invitation_link	招待リンクをコピー
+copy_public_key	公開鍵をコピー
+join_someone	招待で参加
+nav_paste_invite	招待リンクまたは ghalbol:// アドレスを貼り付け
+nav_scan_invite	カメラで招待QRをスキャン
+nav_qr_picture	QR画像から参加 — PNG または JPEG
+your_qr_invitation	あなたのQR招待
+invite_qr_body	QRにはあなたの https://ghalbol.com 招待（公開鍵と表示名）が含まれています。相手は「参加」をタップしてこのコードをスキャンするか、リンクを貼り付けます。
+copy_link	リンクをコピー
+invitation_link	招待リンク
+scan_body	カメラを Ghal Bol の招待QR（https://ghalbol.com/connect/… または ghalbol://）に向けてください。下にライブ映像が表示されます。招待を読み取るか「戻る」を押すまでスキャンを続けます。
+scan_again	もう一度スキャン
+choose_qr_picture	QR画像を選択
+pictures	画像
+
+# ——— Settings ———
+your_identity	あなたのアイデンティティ
+identity_blurb	QRと招待リンクに含まれるのはアイデンティティの公開鍵で、IPアドレスではありません。誰かがあなたを追加すると、アプリは連携サーバー、同じ Wi‑Fi、またはあなたから相手への接続を通じてあなたを見つけます。
+identity_detail	名前空間：{namespace}\nアイデンティティ（これを共有）：\n{key}
+display_name_title	招待に表示する名前
+display_name_help	ゲストがあなたのQRをスキャンしたときに表示される名前（任意）。この端末に保存されます。
+your_name_optional	名前（任意）
+save_display_name	表示名を保存
+backup_title	バックアップと秘密鍵
+nav_show_key	秘密鍵を表示
+nav_export_backup	バックアップを書き出す
+nav_change_password	パスワードを変更
+enable_biometric_unlock	生体認証でのロック解除をオン
+disable_biometric_unlock	生体認証でのロック解除をオフ
+secret_help	秘密鍵を表示するにはアプリのパスワードが必要です。バックアップはパスワードと一緒に保管してください。
+nav_language	言語 — このアプリの表示言語
+nav_delivery	配信ストレージ
+nav_log	アプリログ — このセッションの診断情報
+nav_about	オンライン状態と情報
+language_body	このアプリの言語を選んでください。各言語の名前の表示には、同梱の文字フォントが必要です。
+current_password	現在のパスワード
+new_password	新しいパスワード
+confirm_new_password	新しいパスワード（確認）
+paste_keystore_backup	キーストアの JSON バックアップを貼り付け
+public_key	公開鍵
+display_name	表示名
+custom_status	カスタムステータス
+status_available	対応可能
+status_busy	取り込み中
+status_away	離席中
+status_in_call	通話中
+clear	クリア
+biometric_unlock	生体認証でロック解除
+biometric_body	アプリのパスワードを入力し、指紋または顔で確認してください。パスワードは Android Keystore に暗号化して保存されます。パスワードでのロック解除もいつでも使えます。
+enable	オンにする
+loading_delivery_mailbox	配信メールボックスを読み込んでいます…
+extending_ttl	TTL を延長しています…
+changing_password	パスワードを変更しています…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	新しいメッセージ
+notify_voice_message	ボイスメッセージ
+notify_file	ファイル
+notify_open_app	Ghal Bol を開く
+notify_incoming_call	着信
+notify_calling	{name} さんから着信
+notify_calling_tap_desktop	{name} さんから着信 — タップして Ghal Bol で応答
+notify_unlock_to_receive	メッセージを受信するにはパスワードを入力してください
+notify_boot_title	Ghal Bol が停止しています — メッセージや通話を受信できません
+notify_boot_body	スマートフォンが再起動したため、Ghal Bol が停止しました。ここをタップして開き、ロックを解除してください。それまでは新しいメッセージや通話が届きません。
+notify_update_title	Ghal Bol が更新されました — メッセージを受信し続けるには開いてください
+notify_update_body	アップデートにより Ghal Bol が終了しました。ここをタップして開き、ロックを解除してください。それまでは新しいメッセージや通話が届きません。
+biometric_prompt_title	Ghal Bol のロックを解除
+biometric_prompt_subtitle	生体認証で確認
+biometric_use_password	パスワードを使用
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason}（{detail}）
+err_camera	カメラを使用できませんでした。
+err_video	ビデオを送信または表示できませんでした。
+err_sound	音声を録音または再生できませんでした。
+err_voice_note	ボイスメッセージを録音、送信、または再生できませんでした。
+err_call	通話を接続または継続できませんでした。
+err_file	ファイルを送信、受信、または保存できませんでした。
+err_picture	画像を読み取れませんでした。
+err_invite	この招待を読み取れませんでした。
+err_identity	アイデンティティを開くか保存できませんでした。
+err_security	セキュリティチェックに失敗しました。
+err_network	Ghal Bol ネットワークに接続できませんでした。
+err_message	メッセージを処理できませんでした。
+err_storage	この端末でデータを読み書きできませんでした。
+err_other	問題が発生しました。
+
+# ——— Messages ———
+msg_algorithm_line	アルゴリズム：{name}
+msg_app_password_required	アプリのパスワードが必要です。
+msg_app_password_too_long	アプリのパスワードが長すぎます。
+msg_app_namespace_required	アプリの名前空間が必要です。
+msg_invalid_app_namespace	アプリの名前空間が無効です。
+msg_too_many_unlock_attempts	ロック解除の試行回数が多すぎます。しばらくしてからもう一度お試しください。
+msg_wrong_password	パスワードが違うか、保存されたデータが壊れています。
+msg_biometric_not_available	生体認証でのロック解除は利用できません。
+msg_biometric_enabled	生体認証でのロック解除をオンにしました。アイデンティティ画面からロックを解除できます。
+msg_identity_deleted	この端末からアイデンティティを削除しました
+msg_backup_imported	バックアップを読み込みました
+msg_backup_saved_path	{path} に保存しました。このファイルとアプリのパスワードを保管してください。以前のバックアップは、書き出したときのパスワードのままです。
+msg_backup_saved_downloads	ダウンロードに ghalbol-keystore.json として保存しました（アプリのファイルにも保存されています）。このファイルとアプリのパスワードを保管してください。以前のバックアップは、書き出したときのパスワードのままです。
+msg_backup_file_too_large	バックアップファイルが {mb} MB を超えています
+msg_backup_paste_too_large	貼り付けたバックアップが {mb} MB を超えています
+msg_paste_keystore_backup	キーストアの JSON バックアップを貼り付けてください。
+msg_not_a_backup_json	Ghal Bol のキーストアのバックアップ JSON ではないようです。
+msg_not_a_backup_file	このファイルはキーストアのバックアップ JSON ではありません。
+msg_reveal_key_warning	この鍵とあなたのパスワードを持つ人は誰でも、このアイデンティティを操作できます。
+msg_password_changed	パスワードを変更しました。新しいバックアップを書き出してください。以前のバックアップは古いパスワードのままです。
+msg_enter_current_and_new	現在のパスワードと新しいパスワードを入力してください。
+msg_passwords_do_not_match	新しいパスワードと確認用のパスワードが一致しません。
+msg_choose_different_password	別のパスワードを選んでください。
+msg_still_changing_password	パスワードの変更を続けています…
+msg_unlock_to_send	メッセージを送信するにはロックを解除してください。
+msg_unlock_app_to_send	メッセージを送信するにはアプリのロックを解除してください。
+msg_select_chat_first	先にチャットを選択してください
+msg_message_too_long	メッセージが長すぎます（最大 {kb} KB）。
+msg_could_not_load_chat	チャットを読み込めませんでした：{error}
+msg_network_error	ネットワーク：{error}
+msg_paste_invitation	招待リンクを貼り付けてください。
+msg_join_in_progress	すでに参加処理中です。
+msg_could_not_start_join	参加を開始できませんでした。
+msg_joined	{key} に参加しました
+msg_contact_added	連絡先を追加しました
+msg_added	追加しました
+msg_removed	削除しました
+msg_renamed	名前を変更しました
+msg_blocked	ブロックしました
+msg_unblocked	ブロックを解除しました
+msg_open_chat_first	先にチャットを開いてから、その連絡先の名前を変更または削除してください。
+msg_invitation_link_empty	招待リンクが空です。
+msg_invitation_copied	招待をコピーしました
+msg_invitation_copied_join	招待をコピーしました。もう一方の端末の「参加」で貼り付けてください。
+msg_public_key_copied	公開鍵をコピーしました
+msg_point_camera	カメラを招待QRに向けてください…
+msg_scan_stopped	スキャンを停止しました
+msg_no_picture_chosen	画像が選択されていません
+msg_no_picture_was_chosen	画像が選択されませんでした。
+msg_no_file_chosen	ファイルが選択されませんでした。
+msg_no_qr_in_picture	その画像にQRコードはありません
+msg_qr_scan_not_available	この端末ではカメラでのQRスキャンを利用できません
+msg_qr_picture_not_available	この端末ではQR画像の読み取りを利用できません
+msg_picture_too_large	画像が大きすぎてスキャンできません。
+msg_picture_resolution_too_high	画像の解像度が高すぎてスキャンできません。
+msg_empty_picture	画像が空です。
+msg_file_path_not_allowed	そのファイルの場所は使用できません。
+msg_chosen_file_too_large	選択したファイルが {mb} MB を超えています
+msg_file_queued	ファイルを送信待ちに追加しました
+msg_downloading	ダウンロード中
+msg_resent	再送信しました
+msg_opened	開きました
+msg_playing	再生中
+msg_stopped	停止しました
+msg_saved_to	{path} に保存しました
+msg_saved_to_downloads_as	ダウンロードに {name} として保存しました
+msg_could_not_save_attachment	添付ファイルを保存できませんでした：{error}
+msg_attachment_missing	添付ファイルが見つかりません
+msg_attachment_too_large_to_save	添付ファイルが大きすぎて保存できません
+msg_attachment_too_large	添付ファイルが大きすぎます。
+msg_attachment_empty	添付ファイルが空です。
+msg_attachment_offer_expired	このファイルは期限切れのため受け取れません。
+msg_attachment_offer_not_found	このファイルが見つかりません。
+msg_attachment_fetch_in_progress	このファイルはすでに受信中です。
+msg_file_not_on_device	そのファイルはまだこの端末にありません。
+msg_no_failed_to_resend	再送信する失敗したメッセージはありません。
+msg_recording_too_short	録音が短すぎます
+msg_recording_discarded	録音を破棄しました
+msg_recording_empty	録音が空です。
+msg_voice_note_sent	ボイスメッセージを送信しました
+msg_microphone_on	マイク オン
+msg_microphone_off	マイク オフ
+msg_microphone_unavailable	マイクを使用できません
+msg_no_microphone	マイクが見つかりません。
+msg_no_speaker	スピーカーが見つかりません。
+msg_no_output_device	既定の音声出力デバイスが見つかりません。
+msg_no_camera	カメラが見つかりません。
+msg_camera_still_stopping	カメラを停止しています — もう一度お試しください
+msg_camera_flip_android_only	カメラの切り替えは Android でのビデオ通話中のみ使えます
+msg_no_video_camera_to_flip	切り替えられるビデオカメラがありません
+msg_no_active_call	通話中ではありません
+msg_no_active_call_lower	通話中ではありません。
+msg_no_incoming_call	着信はありません
+msg_no_call_to_accept	応答できる着信はありません。
+msg_no_outgoing_call	発信中の通話はありません。
+msg_call_already_active	この連絡先とはすでに通話中です。
+msg_too_many_calls	同時に進行中の通話が多すぎます。
+msg_peer_busy	相手は取り込み中です。
+msg_no_connect_session	相手とはまだ接続されていません。
+msg_no_connect_session_wait	相手とはまだ接続されていません — 接続されるまでお待ちください。
+msg_message_empty	メッセージが空です。
+msg_message_body_empty	メッセージの本文が空です。
+msg_public_key_invalid	公開鍵が正しくありません。
+msg_invalid_peer	連絡先が正しくありません。
+msg_invalid_recipient	宛先が正しくありません。
+msg_peer_is_self	自分自身のアイデンティティは追加できません。
+msg_not_an_invite	Ghal Bol の接続招待ではありません。
+msg_invite_too_long	招待リンクが長すぎます。
+msg_not_unlocked	ロックが解除されていません。
+msg_identity_not_unlocked	アイデンティティのロックが解除されていません。
+msg_delivery_stopped	メッセージの配信が停止しています。
+msg_p2p_not_running	ピアツーピア接続が動作していません。
+msg_not_available	利用できません。
+msg_status_cleared	ステータスをクリアしました
+msg_status_saved	ステータスを保存しました：{status}
+msg_display_name_cleared	表示名をクリアしました
+msg_display_name_saved	表示名を保存しました — 新しい招待に含まれます
+msg_ttl_extended	TTL を延長しました
+msg_no_log_lines	ログはまだありません。
+msg_delivery_mailbox	配信メールボックス
+msg_delivery_connected	接続：{connected}
+msg_delivery_url	アドレス：{url}
+msg_delivery_quota	容量：{used} / {total}（{percent}%）
+msg_delivery_stored	保存中のメッセージ：{count}
+msg_alternate_path	別の経路で Ghal Bol に接続しています。
+msg_no_network	ネットワークがありません — 端末がオンラインになるまでメッセージは送信待ちになります。
+msg_network_blocked_locally	このネットワークはローカルで制限されているようです（Wi‑Fi のログインまたは DNS）。メッセージは送信待ちのままです。
+msg_hosts_blocked	このネットワークでは Ghal Bol のサーバーがブロックされているようです。Tor が使える場合は別の経路を試します。
+msg_delivery_offline	配信サービスがオフラインです — メッセージは送信待ちです。メールボックスに接続できるようになると相手に届きます。
+msg_delivery_offline_error	配信サービスがオフラインです — メッセージは送信待ちです。{error}
+msg_queued_until_online	オンラインになるまで送信待ち
+msg_banner_incoming	着信 · {name}
+msg_banner_calling	{name} さんに発信中…
+msg_banner_connecting	接続中 · {name}
+msg_banner_voice	音声通話 · {name} · エンドツーエンド暗号化
+msg_banner_video	ビデオ通話 · {name} · エンドツーエンド暗号化
+msg_calling	発信中…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	ボイスメッセージ {time}
+msg_preview_available	対応可能
+msg_preview_busy	取り込み中
+msg_preview_away	離席中
+msg_preview_in_call	通話中
+msg_call_voice	音声通話
+msg_call_video	ビデオ通話
+msg_call_missed_voice	不在着信（音声通話）
+msg_call_missed_video	不在着信（ビデオ通話）
+msg_call_cancelled	{kind} · キャンセル
+msg_call_duration	{kind} · {time}

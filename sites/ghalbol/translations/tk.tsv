@@ -1,0 +1,128 @@
+# tk. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Menýu
+close	Ýapmak
+nav_site	Sahypa
+nav_messenger	Habarçy
+nav_linux	Linux
+privacy	Gizlinlik
+nav_play	Play Store
+login	Giriş
+play	Play
+home	Baş sahypa
+account	Akkaunt
+logout	Çykmak
+terms	Şertler
+support	Goldaw
+data_deletion	Maglumatlary pozmak
+cancellation	Ýatyrmak
+about	Biz barada
+back_home	Baş sahypa gaýtmak
+anonymous	Näbelli
+home_title	Ghal Bol — şifrlenen habarçy
+hero_title	Size degişli şifrlenen söhbet.
+hero_lede	1:1 tekst we ses/wideo jaňlar — telefon belgisisiz, açarlar we transkriptler siziň enjamyňyzda.
+cta_see	Habarçyny görmek
+cta_play	Play arkaly almak
+hero_alt	Ghal Bol: hakyky wagtda, şahsy, enjamdan enjama habar we jaň
+product_eyebrow	Önüm
+product_title	Ghal Bol habarçysy
+product_lead	Ghal Bol brendiniň astynda çykýan önüm — enjamdan enjama şifrlenen tekst, eltip bermek we okalan tassyklamalary, we onlaýn taraplaryň arasyndaky ýerli ses we wideo jaňlar. Programmanyň açyk ady Ghal Bol (com.ghalbol).
+feat_e2e_title	Ujyndan ujuna söhbet
+feat_e2e_body	Habarlar siziň enjamyňyzda möhürlenýär. Eltip bermek gutusy kabul ediji tassyklanýança diňe dury däl şifr tekstini saklaýar.
+feat_call_title	Ses we wideo jaňlar
+feat_call_body	Jaňlar mümkin bolsa LAN arkaly enjamdan enjama birleşýär, ýogsam mediýany hiç haçan şifrden çykarmaýan ýeňil utgaşdyrma köprüsi arkaly.
+feat_id_title	Enjama degişli şahsyýet
+feat_id_body	Her gurnama ýerli kriptografik şahsyýet döredýär. QR ýa-da baglanyşyk bilen çagyryň — telefon belgisisiz we jemgyýetçilik girişi bolmazdan.
+cta_google_play	Google Play
+cta_linux_dl	Linux göçürip almak
+invite_eyebrow	Ghal Bol · Çakylyklar
+invite_band_title	Bir gezek skanerläň. Onlaýn bolanyňyzda birleşiň.
+invite_lead	Myhman eýesiniň QR koduny skanerleýär (ýa-da çakylyk baglanyşygyny açýar). Myhman eýesiniň açyk açaryny saklaýar we jaň edýär. Iki tarapdan QR hiç haçan şert däl.
+invite_step1	Ghal Bol daky Çakylykdan https://ghalbol.com/connect/… baglanyşygyňyzy ýa-da QR kodyňyzy paýlaşyň.
+invite_step2	Olar ony Ghal Bol da açýarlar (ýa-da ilki Play / Linux dan gurnaýarlar).
+invite_step3	Ikisi hem ýetişende söhbet we jaňlar birleşýär — jaňlar üçin LAN we WAN ýollary parallel gidýär.
+plat_eyebrow	Ghal Bol · Platformalar
+plat_title	Şu gün Android we Linux
+plat_lead	Windows paketleri şol iş giňişliginden gurlýar. Bu sahypadaky açyk göçürip almak Linux iş stolunyň toplumy; Android Google Play da com.ghalbol hökmünde çykýar.
+plat_android	Android
+plat_android_body	Ghal Bol programmasyny Play dan gurnaň. Tassyklanan App Links çakylyklary mümkin bolsa gönüden-göni programmada açýar.
+cta_open_play	Play Store açmak
+plat_linux	Linux x86_64
+plat_linux_body	Çykarylyş arhiwini açyň, soň ./install.sh (ulanyjy üçin) ýa-da ýerinde synamak üçin ./run.sh.
+names_eyebrow	Atlar
+names_title	Söwda belgisi, kompaniýa, brend
+names_body	Gotigin söwda belgisidir (Tehnologiýa açyş bilen duşýan ýer). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED kompaniýadyr. Ghal Bol aragatnaşyk önümleriniň brendidir; bu sahypa ghalbol.com. Habarçy şu gün çykýanydyr. Paket atlary we domen ghalbol bolup galýar — bir söz. Aýratyn camel-case brendi ýok.
+linux_eyebrow	Iş stoly
+linux_title	Linux üçin Ghal Bol
+linux_lead	x86_64 önümçilik toplumy. Arhiwi açyp, ./install.sh (ulanyjy üçin, ~/.local içine) ýa-da ýerinde synamak üçin ./run.sh işlediň.
+linux_download	Linux toplumyny göçürip almak
+invite_kicker	Çakylyk
+invite_h1	Ghal Bol a goşulmak
+invite_embedded_title	Başga programmanyň içinde açylan (mysal üçin WhatsApp)
+invite_embedded_body	Bu gurlan brauzer Ghal Bol programmasyny açyp bilmeýär. Menýuny basyň we bu sahypany Chrome da açyň, ýa-da programma baglanyşygyny göçürip Ghal Bol → Goşulmak içine goýuň.
+invite_hint	Aşakda Ghal Bol da açmak düwmesini basyň. Hiç zat bolmasa, programma baglanyşygyny göçürip Ghal Bol (Goşulmak) içine goýuň.
+invite_open	Ghal Bol da açmak
+copy_web	Web baglanyşygyny göçürmek
+copy_app	Programma baglanyşygyny göçürmek
+invite_install	Programmany gurnamak
+invite_bad	https://ghalbol.com/connect/<public_key_hex> ýaly baglanyşyk ulanyň
+copy_done	{label} göçürildi
+copy_prompt	Şu {label} göçüriň
+label_web	Web baglanyşygy
+label_app	Programma baglanyşygy
+acct_page_title	Akkaunt — Ghal Bol
+acct_home_aria	Ghal Bol baş sahypasy
+acct_nav_aria	Esasy
+acct_lede	Ghal Bol üçin giriň. Doly saýlawlar — e-poçta, Google, Microsoft, GitHub ýa-da telefon.
+acct_continue_with	E-poçta, prowaýder ýa-da telefon bilen dowam ediň.
+email	E-poçta
+acct_name_optional	Ady (hökmany däl)
+acct_password	Parol
+acct_continue	Dowam et
+acct_or_continue	ýa-da şunuň bilen dowam ediň
+acct_federated	Bilelikdäki giriş
+acct_phone	Telefon
+acct_mobile	Mobil belgi
+acct_phone_placeholder	+91…
+acct_send_sms	SMS koduny iber
+acct_sms_code	SMS kody
+acct_confirm_code	Kody tassykla
+acct_signed_in	Girildi
+acct_signed_in_as	Giren akkaunt
+acct_status_label	Ýagdaýy
+acct_resend_verify	Tassyklama hatyny gaýtadan iber
+acct_sign_out	Çykmak
+err_invalid_email	Dogry e-poçta salgysyny giriziň.
+err_weak_password	Azyndan 6 nyşanly parol ulanyň.
+err_wrong_password	Parol nädogry.
+err_invalid_credential	E-poçta ýa-da parol nädogry.
+err_popup_closed	Giriş penjiresi ýapyldy.
+err_cancelled	Giriş ýatyryldy.
+err_unauthorized_domain	Bu domene Firebase Auth üçin rugsat berilmedik.
+err_not_allowed	Bu giriş usuly entek açylmadyk.
+err_too_many	Synanyşyklar gaty köp. Soňrak gaýtadan synanyşyň.
+err_invalid_phone	Ýurt kody bilen doly telefon belgisini ulanyň (meselem +91…).
+err_bad_code	Bu SMS kody nädogry ýa-da möhleti geçen.
+err_generic	Bir zat ýalňyş boldy.
+acct_no_email	(e-poçta ýok)
+acct_email_verified	E-poçta tassyklandy
+acct_email_unverified	E-poçta entek tassyklanmady — gelen hatlaryňyzy barlaň
+acct_phone_signed_in	Telefon bilen girildi
+acct_you_are_in	Siz girdiňiz.
+acct_verify_sent	Tassyklama haty iberildi — gelen hatlaryňyzy barlaň
+notfound_title	Sahypa tapylmady — Ghal Bol
+notfound_h1	Sahypa tapylmady
+notfound_body	Bu salgyda hiç zat ýok. Çakylyk baglanyşygy ghalbol.com/connect/… ýaly görünýär — doly göçürilendigini barlaň.
+acct_auth_timeout	Giriş hyzmatlaryna birigip bolmady. Internet birikmäňizi barlaň we sahypany täzeläň.
+acct_sms_expired	SMS sessiýasynyň möhleti gutardy — täze kod soraň.
+lang_search_placeholder	{n} dilden gözläň…
+lang_search_label	Dil gözlegi
+lang_no_match	Laýyk gelýän netije ýok
+boot_loading	Ýüklenýär…
+boot_loading_pct	Ýüklenýär {n} %
+boot_starting	Işe girizilýär…
+boot_slow	Haýal birikmede biraz köpräk wagt gerek bolup biler.
+boot_failed	Bu sahypany ýükläp bolmady. Birikmäni barlaň.
+boot_failed_start	Bu sahypany işe girizip bolmady. Sahypany keşsiz doly täzeläp görüň.
+boot_no_webgl	Bu sahypa üçin WebGL gerek, ýöne ol bu brauzerde öçürilen.
+boot_reload	Gaýtadan ýükle

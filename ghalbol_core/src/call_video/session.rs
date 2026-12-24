@@ -1,0 +1,491 @@
+//! Real-time **video** session: glues a [`VideoEngine`] to a capture/render backend
+//! and a transport, both behind traits — mirroring `call_media::session`.
+//!
+//! Threading model:
+//! * the capture backend **pushes** raw camera frames (I420) onto `capture_rx`;
+//! * decoded frames are **pushed** to `render_tx` for the display backend;
+//! * the transport bridges sealed wire chunks via `wire_out` (engine → peer) and
+//!   `wire_in` (peer → engine).
+//!
+//! The session task owns the [`VideoEngine`] and runs the render clock; the codecs run on
+//! their own threads (`workers`), so a slow codec never holds up the network. Like the
+//! voice session, all device I/O (camera, display) lives in the backend, so the
+//! same loop runs on desktop (nokhwa), Android (Camera2), and headless tests.
+
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
+use std::time::Duration;
+
+use tokio::sync::mpsc;
+
+use super::quality::AdaptiveQuality;
+use super::workers::{DecodeWorker, EncodeWorker};
+use super::{RawVideoFrame, VideoDecoder, VideoEncoder, VideoEngine, i420_downscale_max_edge};
+
+/// Channels between capture, engine, and render for one video session.
+pub struct VideoStreams {
+    /// Raw camera frames (I420) from the capture device.
+    pub capture_rx: mpsc::Receiver<RawVideoFrame>,
+    /// Decoded frames to hand to the display/render surface.
+    pub render_tx: mpsc::Sender<RawVideoFrame>,
+}
+
+/// Shared control flags for one video session (observable by FFI/logs).
+#[derive(Clone, Default)]
+pub struct VideoControls {
+    /// When set, captured frames are dropped (camera off) — the peer simply
+    /// receives no new frames and holds the last one.
+    pub camera_off: Arc<AtomicBool>,
+    pub stop: Arc<AtomicBool>,
+    /// Forces the next captured frame to be encoded as a keyframe.
+    pub force_keyframe: Arc<AtomicBool>,
+    /// Set by the RX jitter when a peer keyframe is needed; drained to send `key_request`.
+    pub outbound_key_request: Arc<AtomicBool>,
+    /// Our dial has not been answered: show our own preview, but send no picture yet.
+    pub unanswered: Arc<AtomicBool>,
+    /// Negotiated encode max edge from peer `video_on` caps (0 = use local default).
+    pub remote_max_edge: Arc<AtomicU32>,
+    /// Source frames encoded+sent.
+    pub frames_sent: Arc<AtomicU64>,
+    /// Frames decoded+rendered.
+    pub frames_received: Arc<AtomicU64>,
+}
+
+impl VideoControls {
+    pub fn new() -> Self {
+        let c = Self::default();
+        // Camera off until the user toggles video on (receive-only decode still runs).
+        c.camera_off.store(true, Ordering::Relaxed);
+        c.force_keyframe.store(true, Ordering::Relaxed);
+        c
+    }
+    pub fn set_camera_off(&self, off: bool) {
+        self.camera_off.store(off, Ordering::Relaxed);
+    }
+    pub fn is_camera_off(&self) -> bool {
+        self.camera_off.load(Ordering::Relaxed)
+    }
+    pub fn set_unanswered(&self, unanswered: bool) {
+        self.unanswered.store(unanswered, Ordering::Relaxed);
+    }
+    pub fn set_remote_max_edge(&self, max_edge: u32) {
+        self.remote_max_edge.store(max_edge, Ordering::Relaxed);
+    }
+    pub fn remote_max_edge(&self) -> u32 {
+        self.remote_max_edge.load(Ordering::Relaxed)
+    }
+    pub fn request_stop(&self) {
+        self.stop.store(true, Ordering::Relaxed);
+    }
+    pub fn is_stopped(&self) -> bool {
+        self.stop.load(Ordering::Relaxed)
+    }
+    pub fn take_outbound_key_request(&self) -> bool {
+        self.outbound_key_request.swap(false, Ordering::Relaxed)
+    }
+    pub fn note_outbound_key_request(&self) {
+        self.outbound_key_request.store(true, Ordering::Relaxed);
+    }
+    #[cfg(test)]
+    pub fn sent(&self) -> u64 {
+        self.frames_sent.load(Ordering::Relaxed)
+    }
+}
+
+/// Poll interval for the render/decode clock (~60 Hz). Video is event-driven by
+/// arriving frames; this just drains the jitter buffer steadily.
+const RENDER_TICK_MS: u64 = 16;
+/// Largest side of our own preview: it is a small tile.
+const PREVIEW_MAX_EDGE: u32 = 640;
+
+/// What the user actually sees: frames shown per period and the longest freeze between them.
+struct PictureStats {
+    since: std::time::Instant,
+    last_shown: Option<std::time::Instant>,
+    shown: u32,
+    sent: u32,
+    decoded: u32,
+    decode_time: Duration,
+    /// How far behind the live picture this side was at worst.
+    longest_lag_ms: i64,
+    longest_freeze_ms: u128,
+}
+
+impl PictureStats {
+    const PERIOD: Duration = Duration::from_secs(10);
+
+    fn new() -> Self {
+        Self {
+            since: std::time::Instant::now(),
+            last_shown: None,
+            shown: 0,
+            sent: 0,
+            decoded: 0,
+            decode_time: Duration::ZERO,
+            longest_lag_ms: 0,
+            longest_freeze_ms: 0,
+        }
+    }
+
+    fn note_shown(&mut self) {
+        let now = std::time::Instant::now();
+        if let Some(last) = self.last_shown.replace(now) {
+            self.longest_freeze_ms = self.longest_freeze_ms.max((now - last).as_millis());
+        }
+        self.shown += 1;
+    }
+
+    fn log_if_due(&mut self, call_id: &str) {
+        if self.since.elapsed() < Self::PERIOD {
+            return;
+        }
+        // A freeze that is still going on has no later frame to end it.
+        let open_freeze = self.last_shown.map_or(0, |t| t.elapsed().as_millis());
+        crate::p2p::native_log::info(
+            "call_video",
+            format!(
+                "picture call_id={call_id} last {}s: shown={} longest_freeze_ms={} longest_lag_ms={} sent={} decoded={} decode_ms={}",
+                Self::PERIOD.as_secs(),
+                self.shown,
+                self.longest_freeze_ms.max(open_freeze),
+                self.longest_lag_ms,
+                self.sent,
+                self.decoded,
+                self.decode_time.as_millis() / u128::from(self.decoded.max(1))
+            ),
+        );
+        *self = Self {
+            last_shown: self.last_shown,
+            ..Self::new()
+        };
+    }
+}
+
+/// Run one call's video until `controls.stop` is set or a channel closes.
+pub async fn run_video_session(
+    mut engine: VideoEngine,
+    encoder: Box<dyn VideoEncoder>,
+    decoder: Box<dyn VideoDecoder>,
+    mut video: VideoStreams,
+    call_id: String,
+    wire_out: mpsc::Sender<Vec<u8>>,
+    mut wire_in: mpsc::Receiver<Vec<u8>>,
+    controls: VideoControls,
+) {
+    let mut render = tokio::time::interval(Duration::from_millis(RENDER_TICK_MS));
+    render.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+    let mut stop_poll = tokio::time::interval(Duration::from_millis(100));
+    let mut adaptive = AdaptiveQuality::new();
+    let mut logged_first = false;
+    // A picture was skipped because the encoder had not finished the one before.
+    let mut encoder_busy = false;
+    let stats = Arc::new(std::sync::Mutex::new(PictureStats::new()));
+    let note = |f: &dyn Fn(&mut PictureStats)| {
+        if let Ok(mut s) = stats.lock() {
+            f(&mut s);
+        }
+    };
+    let (shown, received, render_tx) = (
+        Arc::clone(&stats),
+        Arc::clone(&controls.frames_received),
+        video.render_tx,
+    );
+    let show = move |picture, took| {
+        let sent = render_tx.try_send(picture).is_ok();
+        if sent {
+            received.fetch_add(1, Ordering::Relaxed);
+        }
+        if let Ok(mut s) = shown.lock() {
+            s.decoded += 1;
+            s.decode_time += took;
+            if sent {
+                s.note_shown();
+            }
+        }
+    };
+    let workers = EncodeWorker::spawn(encoder)
+        .and_then(|encode| Ok((encode, DecodeWorker::spawn(decoder, show)?)));
+    let ((encode, mut encoded_rx), decode) = match workers {
+        Ok(w) => w,
+        Err(e) => {
+            crate::p2p::native_log::warn("call_video", e);
+            controls.request_stop();
+            return;
+        }
+    };
+    encode.set_bitrate_bps(adaptive.tier().bitrate_bps);
+    let mut ack = tokio::time::interval(super::flow::ACK_INTERVAL);
+    ack.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+
+    loop {
+        if controls.stop.load(Ordering::Relaxed) {
+            break;
+        }
+        adaptive.set_peer_max_edge(controls.remote_max_edge());
+        tokio::select! {
+            // Camera → encode/seal → transport (each frame may be several chunks).
+            cap = video.capture_rx.recv() => {
+                match cap {
+                    Some(frame) => {
+                        if controls.camera_off.load(Ordering::Relaxed) {
+                            continue;
+                        }
+                        crate::call_video::publish_local_preview(
+                            &call_id,
+                            i420_downscale_max_edge(&frame, PREVIEW_MAX_EDGE),
+                        );
+                        if controls.unanswered.load(Ordering::Relaxed)
+                            || !engine.can_send()
+                            || !adaptive.should_encode_frame()
+                        {
+                            continue;
+                        }
+                        let encode_frame = adaptive.frame_for_encode(&frame);
+                        if !std::mem::replace(&mut logged_first, true) {
+                            crate::p2p::native_log::info(
+                                "call_video",
+                                format!(
+                                    "first_local_frame call_id={call_id} cap={}x{} encode={}x{}",
+                                    frame.width,
+                                    frame.height,
+                                    encode_frame.width,
+                                    encode_frame.height
+                                ),
+                            );
+                        }
+                        let force = controls.force_keyframe.swap(false, Ordering::Relaxed);
+                        if !encode.encode(encode_frame, force, engine.capture_time()) {
+                            encoder_busy = true;
+                            if force {
+                                controls.force_keyframe.store(true, Ordering::Relaxed);
+                            }
+                        }
+                    }
+                    None => break, // capture ended
+                }
+            }
+            // Encoder → fragment/seal → transport (each frame may be several chunks).
+            coded = encoded_rx.recv() => {
+                let sealed = match coded {
+                    Some(Ok(coded)) => engine.seal_frame(&coded.frame, coded.captured),
+                    Some(Err(e)) => Err(e),
+                    None => break, // encoder thread ended
+                };
+                match sealed {
+                    Ok(wires) => {
+                        let mut drops = 0u32;
+                        let total = wires.len() as u32;
+                        for w in wires {
+                            // Drop if the transport is backed up — never block (latency control).
+                            if wire_out.try_send(w).is_err() {
+                                drops += 1;
+                            }
+                        }
+                        adaptive.note_wire_send(drops, total);
+                        controls.frames_sent.fetch_add(1, Ordering::Relaxed);
+                        note(&|s| s.sent += 1);
+                    }
+                    Err(_) => {
+                        // Encoder hiccup — force a keyframe on the next frame.
+                        controls.force_keyframe.store(true, Ordering::Relaxed);
+                    }
+                }
+            }
+            // Transport → open/unseal → reassemble → jitter.
+            w = wire_in.recv() => {
+                match w {
+                    Some(bytes) => { let _ = engine.on_wire(&bytes); }
+                    None => break, // transport closed
+                }
+            }
+            // Render clock: jitter → decode → display.
+            _ = render.tick() => {
+                while decode.has_room() {
+                    let Some(coded) = engine.next_due() else {
+                        break;
+                    };
+                    decode.decode(coded);
+                    let lag = engine.lag_ms();
+                    note(&|s| s.longest_lag_ms = s.longest_lag_ms.max(lag));
+                }
+                engine.note_decoder(decode.has_room());
+                // Ask the peer for a keyframe when the picture cannot recover without one.
+                if engine.take_keyframe_request() | decode.take_failure() {
+                    controls.note_outbound_key_request();
+                }
+            }
+            _ = ack.tick() => {
+                if let Some(wire) = engine.take_ack() {
+                    let _ = wire_out.try_send(wire);
+                }
+            }
+            _ = stop_poll.tick() => {
+                adaptive.note_queue(engine.queue_delay());
+                adaptive.note_device(std::mem::take(&mut encoder_busy) || engine.peer_behind());
+                note(&|s| s.log_if_due(&call_id));
+                if let Some(bps) = adaptive.tick() {
+                    encode.set_bitrate_bps(bps);
+                    controls.force_keyframe.store(true, Ordering::Relaxed);
+                }
+            }
+        }
+    }
+    #[cfg(target_os = "android")]
+    crate::call_video::android_video::stop_capture();
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+    crate::call_video::capture::reset_desktop_capture_backend();
+}
+
+/// Platform video capture + render surface. Headless/tests use [`MockVideoBackend`].
+#[cfg(test)]
+trait VideoCaptureBackend: Send {
+    fn start(&mut self) -> Result<VideoStreams, String>;
+}
+
+/// Test/headless backend: feeds preset capture frames, collects rendered frames.
+#[cfg(test)]
+pub struct MockVideoBackend {
+    capture_frames: Vec<RawVideoFrame>,
+    rendered: Arc<std::sync::Mutex<Vec<RawVideoFrame>>>,
+}
+
+#[cfg(test)]
+impl MockVideoBackend {
+    pub fn new(
+        capture_frames: Vec<RawVideoFrame>,
+    ) -> (Self, Arc<std::sync::Mutex<Vec<RawVideoFrame>>>) {
+        let rendered = Arc::new(std::sync::Mutex::new(Vec::new()));
+        (
+            Self {
+                capture_frames,
+                rendered: Arc::clone(&rendered),
+            },
+            rendered,
+        )
+    }
+}
+
+#[cfg(test)]
+impl VideoCaptureBackend for MockVideoBackend {
+    fn start(&mut self) -> Result<VideoStreams, String> {
+        let (cap_tx, capture_rx) = mpsc::channel::<RawVideoFrame>(8);
+        let (render_tx, mut render_rx) = mpsc::channel::<RawVideoFrame>(16);
+        let frames = std::mem::take(&mut self.capture_frames);
+        tokio::spawn(async move {
+            for f in frames {
+                if cap_tx.send(f).await.is_err() {
+                    break;
+                }
+                tokio::time::sleep(Duration::from_millis(33)).await;
+            }
+            tokio::time::sleep(Duration::from_millis(300)).await;
+            drop(cap_tx);
+        });
+        let rendered = Arc::clone(&self.rendered);
+        tokio::spawn(async move {
+            while let Some(f) = render_rx.recv().await {
+                if let Ok(mut g) = rendered.lock() {
+                    g.push(f);
+                }
+            }
+        });
+        Ok(VideoStreams {
+            capture_rx,
+            render_tx,
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::call_video::{NullVideoCodec, VideoEngine};
+
+    fn key() -> [u8; 32] {
+        let mut k = [0u8; 32];
+        for (i, b) in k.iter_mut().enumerate() {
+            *b = (i as u8).wrapping_mul(7).wrapping_add(1);
+        }
+        k
+    }
+
+    fn frame(tag: u8) -> RawVideoFrame {
+        RawVideoFrame {
+            width: 32,
+            height: 24,
+            data: vec![tag; 32 * 24],
+        }
+    }
+
+    fn engine(local_is_a: bool) -> VideoEngine {
+        VideoEngine::with_params(
+            &key(),
+            local_is_a,
+            64,
+            8,
+            16,
+        )
+    }
+
+    #[tokio::test]
+    async fn two_sessions_exchange_video_over_loopback() {
+        let (a2b_tx, a2b_rx) = mpsc::channel::<Vec<u8>>(256);
+        let (b2a_tx, b2a_rx) = mpsc::channel::<Vec<u8>>(256);
+
+        let a_frames: Vec<RawVideoFrame> = (1..=8).map(frame).collect();
+        let (mut a_backend, _a_rendered) = MockVideoBackend::new(a_frames);
+        let (mut b_backend, b_rendered) = MockVideoBackend::new(Vec::new());
+        let a_video = a_backend.start().unwrap();
+        let b_video = b_backend.start().unwrap();
+
+        let a_ctl = VideoControls::new();
+        a_ctl.set_camera_off(false);
+        let b_ctl = VideoControls::new();
+        let a = tokio::spawn(run_video_session(
+            engine(true),
+            Box::new(NullVideoCodec),
+            Box::new(NullVideoCodec),
+            a_video,
+            "test-a".to_string(),
+            a2b_tx,
+            b2a_rx,
+            a_ctl.clone(),
+        ));
+        let b = tokio::spawn(run_video_session(
+            engine(false),
+            Box::new(NullVideoCodec),
+            Box::new(NullVideoCodec),
+            b_video,
+            "test-b".to_string(),
+            b2a_tx,
+            a2b_rx,
+            b_ctl.clone(),
+        ));
+
+        // Wait for all 8 frames to arrive at B (deterministic instead of fixed sleep).
+        let deadline = tokio::time::Instant::now() + Duration::from_secs(5);
+        loop {
+            tokio::time::sleep(Duration::from_millis(50)).await;
+            let count = b_rendered.lock().unwrap().len();
+            if count >= 8 || tokio::time::Instant::now() >= deadline {
+                break;
+            }
+        }
+        a_ctl.request_stop();
+        b_ctl.request_stop();
+        let _ = tokio::time::timeout(Duration::from_secs(2), a).await;
+        let _ = tokio::time::timeout(Duration::from_secs(2), b).await;
+
+        let rendered = b_rendered.lock().unwrap();
+        assert!(!rendered.is_empty(), "B rendered no frames from A");
+        assert!(
+            rendered.iter().any(|f| *f == frame(1)),
+            "first frame missing"
+        );
+        assert!(
+            rendered.iter().any(|f| *f == frame(8)),
+            "later frame missing"
+        );
+        assert!(a_ctl.sent() >= 8, "A should have sent its captured frames");
+    }
+}

@@ -1,0 +1,385 @@
+# Macedonian — Македонски (mk). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Отклучи
+new_chat	Нов разговор
+my_invitation	Моја покана
+join	Приклучи се
+contacts	Контакти
+blocked_short	Блокирани
+delivery_short	Испорака
+app_log	Дневник
+private_key	Приватен клуч
+backup_short	Копија
+password_short	Лозинка
+about_short	За апликацијата
+language	Јазик
+lock	Заклучи
+log_out	Одјави се
+older_messages	Постари пораки
+voice_call	Гласовен повик
+video_call	Видеоповик
+accept	Прифати
+mute	Исклучи звук
+end_call	Заврши повик
+block	Блокирај
+voice_note	Гласовна порака
+choose_file_short	Избери датотека
+send	Испрати
+scan_qr	Скенирај QR
+qr_picture	Слика со QR-код
+chats	Разговори
+invite	Покани
+settings	Поставки
+
+# ——— Sheets ———
+remove	Отстрани
+share	Сподели покана
+paste	Залепи врска за покана
+paste_body	Залепете врска ghalbol:// или https://ghalbol.com/connect/.
+add	Додај контакт преку јавен клуч
+add_body	Гостинот го зачувува јавниот клуч на домаќинот. На домаќинот не му треба вашиот клуч однапред.
+none	Сè уште нема контакти
+blocked	Блокирани контакти
+blocked_empty	Нема блокирани контакти. Залепете јавен клуч подолу за да блокирате некого што е веќе на вашата листа.
+blocked_help	Залепете јавен клуч подолу и допрете Блокирај / одблокирај за да го одблокирате.
+tap_to_resend	Допрете за повторно испраќање
+decline	Одбиј
+flip_camera	Сврти камера
+camera_on	Камерата е вклучена
+camera_off	Камерата е исклучена
+delivery	Складиште за испорака
+log	Дневник на апликацијата
+key	Приватен клуч
+key_body	Внесете ја лозинката на апликацијата подолу, па прикажете го клучот. Правете го ова само на приватно место.
+backup	Извези резервна копија
+backup_body	Го зачувува шифрираното складиште на клучеви. За отклучување на друг уред сè уште ви треба лозинката на апликацијата.
+password	Промени лозинка
+password_body	Внесете ја сегашната лозинка на апликацијата, па новата лозинка двапати. Постарите резервни копии сè уште ја користат старата лозинка, па потоа извезете нова копија.
+about	За Ghal Bol
+about_body	Гласник со шифрирање од крај до крај. Секој уред чува свој запис на разговорите.
+no_status	Нема поставен статус
+save_backup	Зачувајте резервна копија
+save_backup_body	Зачувајте ја шифрираната резервна копија пред да користите разговори. Без неа и лозинката на апликацијата, овој идентитет не може да се врати.
+back	Назад
+join_go	Приклучи се
+add_go	Додај контакт
+add_short	Додај
+toggle	Блокирај / одблокирај
+refresh	Освежи
+show_key	Прикажи клуч
+save	Зачувај копија
+change	Промени лозинка
+save_status	Зачувај статус
+speaker	Звучник
+speaker_off	Звучникот е исклучен
+must_save	Зачувајте ја резервната копија пред да продолжите.
+enter_password	Прво внесете ја лозинката на апликацијата за оваа копија.
+choose_file	Изберете датотека со резервна копија на складиштето на клучеви.
+press_back_again_exit	Притиснете Назад уште еднаш за излез
+added	Контактот е додаден
+saved_prefix	Зачувано
+
+# ——— Identity screen ———
+create_identity	Создај идентитет
+import_identity	Увези идентитет
+hint_unlock	Внесете ја лозинката за да го отклучите овој уред.
+hint_unlock_long	Внесете ја лозинката за да го отклучите овој уред. Лозинката на апликацијата го шифрира вашиот идентитет на овој уред и никогаш не се испраќа на сервер.
+hint_create	Изберете лозинка и алгоритам. Лозинката на апликацијата го шифрира вашиот идентитет на овој уред и никогаш не се испраќа на сервер.
+hint_import_key	Залепете приватен клуч и изберете го неговиот алгоритам (secp256k1, ed25519 или ecdsa-p256).
+import_existing_key	Увези постоечки клуч
+create_new_identity	Создај нов идентитет
+password_hint	Лозинка
+private_key_hex	Приватен клуч (хекс)
+show	Прикажи
+hide	Скриј
+unlock_with_biometrics	Отклучи со биометрија
+delete_identity	Избриши го идентитетот од овој уред
+import_keystore_backup	Увези резервна копија на складиштето на клучеви
+import_backup_body	Залепете го целиот JSON на складиштето на клучеви (датотеката зачувана како ghalbol-keystore.json). Користете ја истата лозинка на апликацијата што ја внесувате на екранот за отклучување.
+import	Увези
+choose_keystore_backup	Изберете резервна копија на складиштето на клучеви
+still_unlocking	Сè уште се отклучува…
+unlocking	Се отклучува…
+waiting_for_biometrics	Се чека биометрија…
+locked_hint	Внесете ја лозинката за да се прикажат разговорите. Мрежата останува поврзана.
+save_backup_first_body	Овој идентитет постои само на овој уред сè додека не извезете шифрирана резервна копија. Зачувајте ја, а датотеката и лозинката на апликацијата чувајте ги заедно.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Пребарај контакти…
+no_chats_yet	Сè уште нема разговори
+no_chats_body	Скенирајте QR или залепете покана за да започнете разговор 1:1.
+no_matches	Нема резултати
+try_different_search	Обидете се со друго пребарување.
+select_a_chat	Изберете разговор
+tap_to_open_chat	Допрете за да го отворите разговорот
+you_key	Вие  {key}
+you	Вие
+contact	Контакт
+unknown	Непознат
+message	Порака
+no_messages_yet	Сè уште нема пораки
+scan	Скенирај
+trust_unknown_text	Сè уште не сте ја додале оваа личност.
+download	Преземи
+open	Отвори
+save_short	Зачувај
+file	Датотека
+downloaded	Преземено
+downloading	Се презема…
+tap_download	Допрете Преземи
+playing	Се репродуцира
+voice_note_secs	Гласовна порака  {secs} с
+voice_note_progress	Гласовна порака  {elapsed} / {total}
+release_to_send	{time} · пуштете за да испратите
+unmute	Вклучи звук
+send_a_file	Испрати датотека
+joining	Се приклучува…
+contacts_pane_body	Луѓе со кои разговарате. Додајте ги преку јавен клуч, преименувајте ги или отстранете ги. Блокирањето важи само на овој уред.
+nav_contacts	Контакти — додавање, преименување или отстранување преку јавен клуч
+nav_blocked	Блокирани контакти — луѓе што сте ги блокирале на овој уред
+contacts_help_no_chat	Прво отворете разговор за да го преименувате или отстраните тој контакт. Внесете ново име во Име за прикажување, па Зачувај за преименување; оставете го името празно и Зачувај за отстранување.
+contacts_help_open_chat	Отворен разговор: {key}\nВнесете ново име во Име за прикажување → Зачувај за преименување.\nИзбришете го името и Зачувај за отстранување.
+
+# ——— Invite ———
+invite_pane_body	Споделете ја вашата покана за гостинот да може да го зачува вашиот јавен клуч и да ве повика. Не ви треба неговиот клуч однапред.
+show_qr_invitation	Прикажи QR покана
+copy_invitation_link	Копирај врска за покана
+copy_public_key	Копирај јавен клуч
+join_someone	Приклучи се кон некого
+nav_paste_invite	Залепи врска за покана или ghalbol:// URI
+nav_scan_invite	Скенирај QR покана со камерата
+nav_qr_picture	Приклучи се од слика со QR-код — PNG или JPEG
+your_qr_invitation	Вашата QR покана
+invite_qr_body	QR-кодот ја содржи вашата покана https://ghalbol.com (јавен клуч и име за прикажување). Другата личност допира Приклучи се и го скенира овој код или ја залепува врската.
+copy_link	Копирај врска
+invitation_link	Врска за покана
+scan_body	Насочете ја камерата кон QR покана за Ghal Bol (https://ghalbol.com/connect/… или ghalbol://). Прегледот во живо е подолу; скенирањето трае додека не се прочита покана или додека не одите Назад.
+scan_again	Скенирај повторно
+choose_qr_picture	Изберете слика со QR-код
+pictures	Слики
+
+# ——— Settings ———
+your_identity	Вашиот идентитет
+identity_blurb	QR-кодот и врските за покана го содржат јавниот клуч на вашиот идентитет — не IP-адреси. Откако некој ќе ве додаде, апликацијата ве наоѓа преку координација, истата Wi‑Fi мрежа или кога вие ќе се поврзете со него.
+identity_detail	Именски простор: {namespace}\nИдентитет (споделете го ова):\n{key}
+display_name_title	Име за прикажување во поканите
+display_name_help	Изборно име што гостите го гледаат кога ќе го скенираат вашиот QR. Се зачувува на овој уред.
+your_name_optional	Вашето име (изборно)
+save_display_name	Зачувај име за прикажување
+backup_title	Резервна копија и приватен клуч
+nav_show_key	Прикажи приватен клуч
+nav_export_backup	Извези резервна копија
+nav_change_password	Промени лозинка
+enable_biometric_unlock	Вклучи биометриско отклучување
+disable_biometric_unlock	Исклучи биометриско отклучување
+secret_help	За прикажување на тајната е потребна лозинката на апликацијата. Чувајте ги резервните копии заедно со лозинката.
+nav_language	Јазик — јазик на приказ на апликацијата
+nav_delivery	Складиште за испорака
+nav_log	Дневник на апликацијата — дијагностика на сесијата
+nav_about	Достапност и За апликацијата
+language_body	Изберете го јазикот на апликацијата. За изворните имиња се потребни вградените фонтови за писмата.
+current_password	Сегашна лозинка
+new_password	Нова лозинка
+confirm_new_password	Потврдете ја новата лозинка
+paste_keystore_backup	Залепете JSON резервна копија на складиштето на клучеви
+public_key	Јавен клуч
+display_name	Име за прикажување
+custom_status	Сопствен статус
+status_available	Достапен
+status_busy	Зафатен
+status_away	Отсутен
+status_in_call	Во повик
+clear	Исчисти
+biometric_unlock	Биометриско отклучување
+biometric_body	Внесете ја лозинката на апликацијата, па потврдете со отпечаток од прст или лице. Лозинката останува шифрирана во Android Keystore; секогаш можете да отклучите и со лозинка.
+enable	Вклучи
+loading_delivery_mailbox	Се вчитува поштенското сандаче за испорака…
+extending_ttl	Се продолжува TTL…
+changing_password	Се менува лозинката…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Нова порака
+notify_voice_message	Гласовна порака
+notify_file	Датотека
+notify_open_app	Отвори Ghal Bol
+notify_incoming_call	Дојдовен повик
+notify_calling	{name} ве повикува
+notify_calling_tap_desktop	{name} ве повикува — допрете за да одговорите во Ghal Bol
+notify_unlock_to_receive	Внесете ја лозинката за да примате пораки
+notify_boot_title	Ghal Bol е исклучен — не можете да примате пораки или повици
+notify_boot_body	Телефонот се рестартираше, па Ghal Bol запре. Допрете тука за да го отворите и отклучите. Додека не го направите тоа, новите пораки и повици нема да стигнат до вас.
+notify_update_title	Ghal Bol е ажуриран — отворете го за да продолжите да примате пораки
+notify_update_body	Ажурирањето го затвори Ghal Bol. Допрете тука за да го отворите и отклучите. Додека не го направите тоа, новите пораки и повици нема да стигнат до вас.
+biometric_prompt_title	Отклучи Ghal Bol
+biometric_prompt_subtitle	Потврдете со биометрија
+biometric_use_password	Користи лозинка
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Камерата не можеше да се користи.
+err_video	Видеото не можеше да се испрати или прикаже.
+err_sound	Звукот не можеше да се сними или репродуцира.
+err_voice_note	Гласовната порака не можеше да се сними, испрати или репродуцира.
+err_call	Повикот не можеше да се поврзе или продолжи.
+err_file	Датотеката не можеше да се испрати, прими или зачува.
+err_picture	Сликата не можеше да се прочита.
+err_invite	Оваа покана не можеше да се прочита.
+err_identity	Вашиот идентитет не можеше да се отвори или зачува.
+err_security	Безбедносната проверка не успеа.
+err_network	Мрежата Ghal Bol не е достапна.
+err_message	Пораката не можеше да се обработи.
+err_storage	Не може да се читаат или запишуваат податоци на овој уред.
+err_other	Нешто тргна наопаку.
+
+# ——— Messages ———
+msg_algorithm_line	Алгоритам: {name}
+msg_app_password_required	Потребна е лозинка на апликацијата.
+msg_app_password_too_long	Лозинката на апликацијата е предолга.
+msg_app_namespace_required	Потребен е именски простор на апликацијата.
+msg_invalid_app_namespace	Именскиот простор на апликацијата не е важечки.
+msg_too_many_unlock_attempts	Премногу обиди за отклучување. Обидете се повторно наскоро.
+msg_wrong_password	Погрешна лозинка или зачуваните податоци се оштетени.
+msg_biometric_not_available	Биометриското отклучување не е достапно.
+msg_biometric_enabled	Биометриското отклучување е вклучено. Можете да отклучувате од екранот за идентитет.
+msg_identity_deleted	Идентитетот е избришан од овој уред
+msg_backup_imported	Резервната копија е увезена
+msg_backup_saved_path	Зачувано: {path}. Чувајте ја оваа датотека и лозинката на апликацијата. Постарите резервни копии сè уште ја користат лозинката со која се извезени.
+msg_backup_saved_downloads	Зачувано во Преземања како ghalbol-keystore.json (копија има и во датотеките на апликацијата). Чувајте ја оваа датотека и лозинката на апликацијата. Постарите резервни копии сè уште ја користат лозинката со која се извезени.
+msg_backup_file_too_large	Датотеката со резервна копија е поголема од {mb} MB
+msg_backup_paste_too_large	Залепената резервна копија е поголема од {mb} MB
+msg_paste_keystore_backup	Залепете ја JSON резервната копија на складиштето на клучеви.
+msg_not_a_backup_json	Ова не личи на JSON резервна копија на складиштето на клучеви за Ghal Bol.
+msg_not_a_backup_file	Таа датотека не е JSON резервна копија на складиштето на клучеви.
+msg_reveal_key_warning	Секој што го има овој клуч и вашата лозинка може да управува со овој идентитет.
+msg_password_changed	Лозинката е променета. Извезете нова резервна копија. Постарите копии сè уште ја користат старата лозинка.
+msg_enter_current_and_new	Внесете ја сегашната и новата лозинка.
+msg_passwords_do_not_match	Новата лозинка и потврдата не се совпаѓаат.
+msg_choose_different_password	Изберете друга лозинка.
+msg_still_changing_password	Лозинката сè уште се менува…
+msg_unlock_to_send	Отклучете за да испраќате пораки.
+msg_unlock_app_to_send	Отклучете ја апликацијата за да испраќате пораки.
+msg_select_chat_first	Прво изберете разговор
+msg_message_too_long	Пораката е предолга (најмногу {kb} KB).
+msg_could_not_load_chat	Разговорот не можеше да се вчита: {error}
+msg_network_error	Мрежа: {error}
+msg_paste_invitation	Залепете врска за покана.
+msg_join_in_progress	Приклучувањето е веќе во тек.
+msg_could_not_start_join	Приклучувањето не можеше да започне.
+msg_joined	Приклучено: {key}
+msg_contact_added	Контактот е додаден
+msg_added	Додадено
+msg_removed	Отстрането
+msg_renamed	Преименувано
+msg_blocked	Блокирано
+msg_unblocked	Одблокирано
+msg_open_chat_first	Прво отворете разговор, па преименувајте го или отстранете го тој контакт.
+msg_invitation_link_empty	Врската за покана е празна.
+msg_invitation_copied	Поканата е копирана
+msg_invitation_copied_join	Поканата е копирана. Залепете ја на другиот уред под Приклучи се.
+msg_public_key_copied	Јавниот клуч е копиран
+msg_point_camera	Насочете ја камерата кон QR покана…
+msg_scan_stopped	Скенирањето е запрено
+msg_no_picture_chosen	Не е избрана слика
+msg_no_picture_was_chosen	Не беше избрана слика.
+msg_no_file_chosen	Не беше избрана датотека.
+msg_no_qr_in_picture	Нема QR-код на таа слика
+msg_qr_scan_not_available	Скенирањето QR со камера не е достапно на овој уред
+msg_qr_picture_not_available	Читањето QR од слика не е достапно на овој уред
+msg_picture_too_large	Сликата е преголема за скенирање.
+msg_picture_resolution_too_high	Резолуцијата на сликата е превисока за скенирање.
+msg_empty_picture	Сликата е празна.
+msg_file_path_not_allowed	Таа патека до датотека не е дозволена.
+msg_chosen_file_too_large	Избраната датотека е поголема од {mb} MB
+msg_file_queued	Датотеката чека во редица
+msg_downloading	Се презема
+msg_resent	Повторно испратено
+msg_opened	Отворено
+msg_playing	Се репродуцира
+msg_stopped	Запрено
+msg_saved_to	Зачувано во {path}
+msg_saved_to_downloads_as	Зачувано во Преземања како {name}
+msg_could_not_save_attachment	Прилогот не можеше да се зачува: {error}
+msg_attachment_missing	Датотеката на прилогот недостасува
+msg_attachment_too_large_to_save	Датотеката на прилогот е преголема за зачувување
+msg_attachment_too_large	Датотеката на прилогот е преголема.
+msg_attachment_empty	Прилогот е празен.
+msg_attachment_offer_expired	Понудата за прилогот истече.
+msg_attachment_offer_not_found	Понудата за прилогот не е пронајдена.
+msg_attachment_fetch_in_progress	Прилогот веќе се презема.
+msg_file_not_on_device	Таа датотека сè уште не е на овој уред.
+msg_no_failed_to_resend	Нема неуспешна порака за повторно испраќање.
+msg_recording_too_short	Снимката е прекратка
+msg_recording_discarded	Снимката е отфрлена
+msg_recording_empty	Снимката е празна.
+msg_voice_note_sent	Гласовната порака е испратена
+msg_microphone_on	Микрофонот е вклучен
+msg_microphone_off	Микрофонот е исклучен
+msg_microphone_unavailable	Микрофонот не е достапен
+msg_no_microphone	Не е пронајден микрофон.
+msg_no_speaker	Не е пронајден звучник.
+msg_no_output_device	Нема стандарден излезен уред за звук.
+msg_no_camera	Не е пронајдена камера.
+msg_camera_still_stopping	Камерата сè уште запира — обидете се повторно
+msg_camera_flip_android_only	Свртувањето на камерата е достапно само на Android за време на видеоповик
+msg_no_video_camera_to_flip	Нема активна камера за свртување
+msg_no_active_call	Нема активен повик
+msg_no_active_call_lower	Нема активен повик.
+msg_no_incoming_call	Нема дојдовен повик
+msg_no_call_to_accept	Нема повик за прифаќање.
+msg_no_outgoing_call	Нема појдовен повик.
+msg_call_already_active	Со овој контакт веќе има активен повик.
+msg_too_many_calls	Има премногу активни повици.
+msg_peer_busy	Другата личност е зафатена.
+msg_no_connect_session	Врската со другата личност сè уште не е воспоставена.
+msg_no_connect_session_wait	Врската со другата личност сè уште не е воспоставена — почекајте да се поврзете.
+msg_message_empty	Пораката е празна.
+msg_message_body_empty	Текстот на пораката е празен.
+msg_public_key_invalid	Јавниот клуч не е важечки.
+msg_invalid_peer	Контактот не е важечки.
+msg_invalid_recipient	Примачот не е важечки.
+msg_peer_is_self	Не можете да го додадете својот идентитет како контакт.
+msg_not_an_invite	Ова не е покана за Ghal Bol.
+msg_invite_too_long	Врската за покана е предолга.
+msg_not_unlocked	Апликацијата не е отклучена.
+msg_identity_not_unlocked	Идентитетот не е отклучен.
+msg_delivery_stopped	Испораката е запрена.
+msg_p2p_not_running	Директната врска не е активна.
+msg_not_available	Не е достапно.
+msg_status_cleared	Статусот е избришан
+msg_status_saved	Статусот е зачуван: {status}
+msg_display_name_cleared	Името за прикажување е избришано
+msg_display_name_saved	Името за прикажување е зачувано — новите покани го содржат
+msg_ttl_extended	TTL е продолжен
+msg_no_log_lines	Дневникот сè уште е празен.
+msg_delivery_mailbox	Поштенско сандаче за испорака
+msg_delivery_connected	Поврзано: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Квота: {used} / {total} ({percent}%)
+msg_delivery_stored	Зачувани пораки: {count}
+msg_alternate_path	Се користи алтернативен пат до мрежата Ghal Bol.
+msg_no_network	Нема мрежа — пораките чекаат во редица додека уредот не се поврзе.
+msg_network_blocked_locally	Оваа мрежа изгледа локално блокирана (најава на Wi‑Fi или DNS). Пораките чекаат во редица.
+msg_hosts_blocked	Серверите на Ghal Bol изгледаат блокирани на оваа мрежа. Се обидува алтернативен пат ако Tor е достапен.
+msg_delivery_offline	Испораката не е достапна — пораката чека во редица; другата личност ќе ја добие кога сандачето ќе биде достапно.
+msg_delivery_offline_error	Испораката не е достапна — пораката чека во редица. {error}
+msg_queued_until_online	Во редица додека не се поврзете
+msg_banner_incoming	Дојдовен повик · {name}
+msg_banner_calling	Се повикува {name}…
+msg_banner_connecting	Се поврзува · {name}
+msg_banner_voice	Гласовен повик · {name} · Шифрирано од крај до крај
+msg_banner_video	Видеоповик · {name} · Шифрирано од крај до крај
+msg_calling	Се повикува…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Гласовна порака {time}
+msg_preview_available	Достапен
+msg_preview_busy	Зафатен
+msg_preview_away	Отсутен
+msg_preview_in_call	Во повик
+msg_call_voice	Гласовен повик
+msg_call_video	Видеоповик
+msg_call_missed_voice	Пропуштен гласовен повик
+msg_call_missed_video	Пропуштен видеоповик
+msg_call_cancelled	{kind} · откажан
+msg_call_duration	{kind} · {time}

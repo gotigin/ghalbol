@@ -1,0 +1,155 @@
+# Production release
+
+Checklist for shipping Ghal Bol. The UI is `ghalbol_app` (Makepad 2). It links `ghalbol_core` in-process. Hub peers: **Chats · Contacts · Invite · Settings** (+ Lock) — see [MAKEPAD_UI.md](MAKEPAD_UI.md).
+
+**Live coord:** `https://coord.ghalbol.com`  
+**Live delivery:** `wss://delivery.ghalbol.com:55003`
+
+The production app talks to those Ghal Bol servers. It does **not** need a customer cloud plan, premium relay, or self-hosted coord. Premium / customer cloud stay in [PREMIUM_SERVICES.md](PREMIUM_SERVICES.md) for later.
+
+Reachability: always direct first; Tor/WebTunnel only after a classified block — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md). Desktop packages copy `tor` / WebTunnel sidecars when they exist on the build host. Without sidecars the app is still a complete production client on clearnet.
+
+---
+
+## P0 — Desktop release
+
+### P0.1 Build and pack
+
+On x86_64 Linux, with the Makepad system libraries installed (X11, Wayland, EGL/GL, ALSA):
+
+```bash
+./scripts/package_linux_release.sh
+```
+
+That builds with the production env and `MAKEPAD_PACKAGE_DIR=.`, and writes `sites/ghalbol/static/downloads/ghalbol-linux-x64.tar.gz` (gitignored): the binary, `ghalbol_app/resources/`, `makepad_widgets/resources/` (icon, CJK and emoji fonts), `install.sh`, `uninstall.sh` and `run.sh`. If the pack machine has `tor` (and optionally `webtunnel-client`), those files are copied beside the binary so a later classified block can start a local Tor. Extract it, then `./install.sh` (per-user, into `~/.local/lib/ghalbol/` with a menu entry) or `./run.sh` to try it in place.
+
+Debug data directory: `~/.local/share/com.ghalbol.debug/`. Release: `~/.local/share/com.ghalbol/`.
+
+On first launch a **release** build writes a login autostart entry, a desktop menu file and the `ghalbol://` handler for the binary you started (development builds never do). If a keystore already exists and the session is locked, it posts an unlock notification.
+
+### P0.1b Windows package
+
+```bash
+./scripts/package-windows.sh        # production folder → dist/windows/
+./apps/ghalbol/scripts/msi.sh       # production MSI → dist/Ghal Bol-<ver>.msi
+./apps/ghalbol/scripts/msix.sh      # Store MSIX → dist/Ghal Bol-<ver>.msix
+cargo ghalbol-windows-dev           # development (com.ghalbol.debug, local dev stack only) → dist/windows-dev/
+```
+
+The development package reaches the dev servers of the machine that built it only when built with `GHALBOL_DEV_HOST=<that machine's LAN IP>` and the servers run with `GHALBOL_DEV_LAN=1` and the same `GHALBOL_DEV_HOST` (see [env/README.md](../env/README.md)); with the default `127.0.0.1` it looks for them on the Windows PC itself.
+
+Cross-builds `x86_64-pc-windows-gnu` with mingw. Opus is linked statically (`scripts/build_windows_opus.sh`) so the pack host’s Linux `libopus` is never used. The production exe has no console window and carries the Store/WACK manifest, version info and icon. Sideload with the MSI (per-user, no admin, `%LOCALAPPDATA%\Programs\Ghal Bol\`, Start Menu + Desktop, `ghalbol://`, sign-in autostart). The folder + **Setup.bat** path is still there for USB. **Uninstall** deletes identity/contacts/chats only if you confirm. Microsoft Store upload is the MSIX — [PUBLISH_WINDOWS_STORE.md](PUBLISH_WINDOWS_STORE.md).
+
+### P0.2 Two-device test
+
+Use two machines that are not on the same LAN (or one on mobile data via the Android build below).
+
+| # | Step |
+|---|------|
+| 1 | A: create identity and save the encrypted backup |
+| 2 | A: My invitation, share the link or QR |
+| 3 | B: Scan QR, QR picture, or Join → paste |
+| 4 | A sees B after connect |
+| 5 | A sends text → B receives |
+| 6 | B: single tick on A (`ack_received`) |
+| 7 | B opens the room → A gets the read tick (`ack_read`) |
+| 8 | Voice call connects; video call shows local and remote pictures |
+| 9 | Quit and reopen — transcript is still there |
+
+Coord smoke from a laptop:
+
+```bash
+COORD_URL=https://coord.ghalbol.com ./ghalbol_coord/deploy/smoke_coord.sh
+```
+
+---
+
+## P0 — Android package
+
+The phone UI is the same `ghalbol_app` binary, built by cargo-makepad. Package id `com.ghalbol`. The manifest template is `apps/ghalbol/resources/android/AndroidManifest.xml.template` (camera, microphone, network, notifications, `ghalbol://` and `https://ghalbol.com/connect/`).
+
+```bash
+./scripts/build_android_app.sh            # debug: install + launch
+./scripts/build_android_app.sh --release  # release APK
+./scripts/build_android_app.sh --aab      # Play App Bundle
+```
+
+Signing for Play uses cargo-makepad’s `--keystore` on `build-aab` (see `cargo makepad android --help`).
+
+**Version code:** Play already has the Flutter app up to version code 9 (1.0.1). `[package.metadata.makepad.android]` in `apps/ghalbol/Cargo.toml` is at **10 / 1.1.0**; bump it for every upload. The upload must be signed with the same Play upload key as the Flutter releases.
+
+After `--release`, install with:
+
+```bash
+adb install -r target/makepad-android-apk/ghalbol_app/apk/app-release.apk
+```
+
+(Plain `./scripts/build_android_app.sh` already installs and launches.)
+
+The exact APK path is printed by the build. Repeat the two-device table with one phone on mobile data.
+
+The Makepad Android activity is the process. Messages while the screen is off depend on the OS keeping that process alive. **`GhalbolBootReceiver`** (injected via `scripts/apply-android-ux-bridge.sh` into cargo-makepad’s Java sources) receives `BOOT_COMPLETED` and `MY_PACKAGE_REPLACED` and posts a firm notification (channel `ghalbol`, id 71002 = native `UNLOCK_ID`) whose tap opens the app. Android 10+ blocks apps from opening their own screen from the background, and the identity is locked until the person unlocks it anyway, so the app cannot come back on its own. `dismiss_unlock_prompt()` clears the notification once the network starts after unlock. This does not replace a long-running foreground service; OEM battery policies may still delay delivery until the app is opened.
+
+---
+
+## P1 — Repo and servers
+
+### P1.1 CI
+
+`.github/workflows/ci.yml` (warnings are errors):
+
+| Job | What |
+|-----|------|
+| Rust tests (Linux) | `cargo test` for core, coord, delivery and the app; `cargo check --workspace --all-targets` |
+| Windows cross-check | `cargo check -p ghalbol_app --target x86_64-pc-windows-gnu` |
+| Android check | `./scripts/check_android.sh` — app + core the way cargo-makepad compiles them (needs only the NDK) |
+| Packaging scripts | `bash -n` on every script; PowerShell parse of `scripts/windows/*.ps1` |
+
+Local checks for the UI contract:
+
+```bash
+cargo test -p ghalbol_core --lib -- --test-threads=1 identity_invite_password_and_locale outbound_send_marks_an_unknown_contact_known availability_presets_persist_and_cap_at_64 transcript_page_keeps_delivery_and_has_more hidden_room_does_not_send_a_new_read_ack qr_png_roundtrip set_contact_trust_updates_flags
+cargo test -p ghalbol_app
+```
+
+Those cover create/unlock, backup reveal, invite join, block, password change, locale, QR decode, contact trust, availability, transcript pages, the hidden-room read gate, delivery ticks, and every language catalog.
+
+### P1.2 Coord survives reboot
+
+See [ghalbol_coord/deploy/README.md](../ghalbol_coord/deploy/README.md). After reboot, `curl -s https://coord.ghalbol.com/health` must return `"service":"ghalbol_coord"`. Deploy with `./ghalbol_coord/deploy/deploy_server.sh` (the script stops the pre-rename `ghal-bol-server` unit so port 8765 is free).
+
+Delivery is the home mailbox: [ghalbol_delivery/deploy/README.md](../ghalbol_delivery/deploy/README.md). `curl -sk https://127.0.0.1:55003/health` on the home host must return `"service":"ghalbol_delivery"`. WAN clients also need a current Let’s Encrypt cert on the GCP front, DNS A for `delivery.ghalbol.com` pointing at that front, and the home reverse tunnel (`ghalbol-delivery-tunnel.service`) connected.
+
+---
+
+## P2 — Site and store
+
+### P2.1 Privacy and store URLs
+
+Served from `sites/ghalbol/static/index.html`. Canonical Markdown: [PRIVACY_POLICY.md](PRIVACY_POLICY.md) and [legal/README.md](legal/README.md).
+
+| URL | Use |
+| --- | --- |
+| https://ghalbol.com/privacy | Play and Microsoft Store privacy policy |
+| https://ghalbol.com/terms | Terms |
+| https://ghalbol.com/support | Support URL |
+| https://ghalbol.com/data-deletion | Data deletion |
+| https://ghalbol.com/about | Names |
+
+Play packaging: [PUBLISH_PLAY_STORE.md](PUBLISH_PLAY_STORE.md). Windows: [PUBLISH_WINDOWS_STORE.md](PUBLISH_WINDOWS_STORE.md). Preview: `./sites/ghalbol/scripts/preview-web.sh`.
+
+### P2.2 Linux download and deploy
+
+```bash
+./scripts/package_linux_release.sh
+./sites/ghalbol/scripts/preview-web.sh    # local check
+./sites/ghalbol/scripts/deploy-firebase.sh
+```
+
+Confirm `/`, `/download/linux`, `/privacy`, `/terms`, `/support`, `/data-deletion`, `/about`, `/downloads/ghalbol-linux-x64.tar.gz`, and `/.well-known/assetlinks.json`.
+
+### P2.3 Play listing
+
+Use [PLAY_STORE_LISTING.md](PLAY_STORE_LISTING.md). Icon source: `docs/assets/app_icon.png`. Upload the AAB from P0 Android, set the privacy URL, and roll out internal testing.
+
+Store screenshots are taken from the running app (phone or desktop) and uploaded in Play Console. They are not generated in this repo.

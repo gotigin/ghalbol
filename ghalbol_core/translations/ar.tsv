@@ -1,0 +1,385 @@
+# Arabic — العربية (ar). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	فتح القفل
+new_chat	محادثة جديدة
+my_invitation	دعوتي
+join	انضمام
+contacts	جهات الاتصال
+blocked_short	المحظورون
+delivery_short	التسليم
+app_log	سجل التطبيق
+private_key	المفتاح الخاص
+backup_short	النسخ الاحتياطي
+password_short	كلمة المرور
+about_short	حول
+language	اللغة
+lock	قفل
+log_out	تسجيل الخروج
+older_messages	رسائل أقدم
+voice_call	مكالمة صوتية
+video_call	مكالمة فيديو
+accept	قبول
+mute	كتم
+end_call	إنهاء المكالمة
+block	حظر
+voice_note	رسالة صوتية
+choose_file_short	اختيار ملف
+send	إرسال
+scan_qr	مسح QR
+qr_picture	صورة QR
+chats	المحادثات
+invite	دعوة
+settings	الإعدادات
+
+# ——— Sheets ———
+remove	إزالة
+share	مشاركة الدعوة
+paste	لصق رابط الدعوة
+paste_body	الصق رابط ghalbol:// أو https://ghalbol.com/connect/.
+add	إضافة جهة اتصال بالمفتاح العام
+add_body	يحفظ الضيف المفتاح العام للمضيف. لا يحتاج المضيف إلى مفتاحك أولًا.
+none	لا توجد جهات اتصال بعد
+blocked	جهات الاتصال المحظورة
+blocked_empty	لا توجد جهات اتصال محظورة. الصق مفتاحًا عامًا أدناه لحظر شخص موجود في قائمتك.
+blocked_help	الصق مفتاحًا عامًا أدناه واضغط «تبديل الحظر» لإلغاء الحظر.
+tap_to_resend	اضغط لإعادة الإرسال
+decline	رفض
+flip_camera	قلب الكاميرا
+camera_on	تشغيل الكاميرا
+camera_off	إيقاف الكاميرا
+delivery	تخزين التسليم
+log	سجل التطبيق
+key	المفتاح الخاص
+key_body	أدخل كلمة مرور التطبيق أدناه، ثم اعرض المفتاح. افعل ذلك في مكان خاص فقط.
+backup	تصدير نسخة احتياطية
+backup_body	يحفظ مخزن المفاتيح المشفّر. ستحتاج إلى كلمة مرور التطبيق لفتحه على جهاز آخر.
+password	تغيير كلمة المرور
+password_body	اكتب كلمة مرور التطبيق الحالية، ثم كلمة المرور الجديدة مرتين. النسخ الاحتياطية القديمة تبقى بكلمة المرور القديمة، لذا صدّر نسخة احتياطية جديدة بعد ذلك.
+about	حول Ghal Bol
+about_body	تطبيق مراسلة مشفّر من طرف إلى طرف. يحتفظ كل جهاز بسجل محادثاته الخاص.
+no_status	لم تُحدَّد حالة
+save_backup	احفظ نسختك الاحتياطية
+save_backup_body	احفظ النسخة الاحتياطية المشفّرة قبل استخدام المحادثة. لا يمكن استعادة هذه الهوية بدونها وبدون كلمة مرور التطبيق.
+back	رجوع
+join_go	انضمام
+add_go	إضافة جهة اتصال
+add_short	إضافة
+toggle	تبديل الحظر
+refresh	تحديث
+show_key	عرض المفتاح
+save	حفظ النسخة الاحتياطية
+change	تغيير كلمة المرور
+save_status	حفظ الحالة
+speaker	مكبّر الصوت
+speaker_off	إيقاف مكبّر الصوت
+must_save	احفظ النسخة الاحتياطية قبل المتابعة.
+enter_password	أدخل أولًا كلمة مرور التطبيق لهذه النسخة الاحتياطية.
+choose_file	اختر ملف نسخة احتياطية لمخزن المفاتيح.
+press_back_again_exit	اضغط رجوع مرة أخرى للخروج
+added	تمت إضافة جهة الاتصال
+saved_prefix	تم الحفظ
+
+# ——— Identity screen ———
+create_identity	إنشاء هوية
+import_identity	استيراد هوية
+hint_unlock	أدخل كلمة المرور لفتح قفل هذا الجهاز.
+hint_unlock_long	أدخل كلمة المرور لفتح قفل هذا الجهاز. كلمة مرور التطبيق تشفّر هويتك على هذا الجهاز ولا تُرسَل إلى أي خادم أبدًا.
+hint_create	اختر كلمة مرور وخوارزمية. كلمة مرور التطبيق تشفّر هويتك على هذا الجهاز ولا تُرسَل إلى أي خادم أبدًا.
+hint_import_key	الصق مفتاحًا خاصًا واختر خوارزميته (secp256k1 أو ed25519 أو ecdsa-p256).
+import_existing_key	استيراد مفتاح موجود
+create_new_identity	إنشاء هوية جديدة
+password_hint	كلمة المرور
+private_key_hex	المفتاح الخاص (ست عشري)
+show	إظهار
+hide	إخفاء
+unlock_with_biometrics	الفتح بالبصمة
+delete_identity	حذف الهوية من هذا الجهاز
+import_keystore_backup	استيراد نسخة احتياطية لمخزن المفاتيح
+import_backup_body	الصق محتوى JSON الكامل لمخزن المفاتيح (الملف المحفوظ باسم ghalbol-keystore.json). استخدم كلمة مرور التطبيق نفسها التي تدخلها في شاشة فتح القفل.
+import	استيراد
+choose_keystore_backup	اختر نسختك الاحتياطية لمخزن المفاتيح
+still_unlocking	ما زال فتح القفل جاريًا…
+unlocking	جارٍ فتح القفل…
+waiting_for_biometrics	في انتظار البصمة…
+locked_hint	أدخل كلمة المرور لعرض المحادثات. يبقى الاتصال بالشبكة قائمًا.
+save_backup_first_body	هذه الهوية موجودة على هذا الجهاز فقط حتى تصدّر نسخة احتياطية مشفّرة. احفظها، ثم احتفظ بالملف وبكلمة مرور التطبيق معًا.
+
+# ——— Hub, chats and contacts ———
+search_contacts	البحث في جهات الاتصال…
+no_chats_yet	لا توجد محادثات بعد
+no_chats_body	امسح رمز QR أو الصق دعوة لبدء محادثة 1:1.
+no_matches	لا توجد نتائج
+try_different_search	جرّب بحثًا مختلفًا.
+select_a_chat	اختر محادثة
+tap_to_open_chat	اضغط لفتح المحادثة
+you_key	أنت  {key}
+you	أنت
+contact	جهة اتصال
+unknown	مجهول
+message	رسالة
+no_messages_yet	لا توجد رسائل بعد
+scan	مسح
+trust_unknown_text	لم تُضِف هذا الشخص بعد.
+download	تنزيل
+open	فتح
+save_short	حفظ
+file	ملف
+downloaded	تم التنزيل
+downloading	جارٍ التنزيل…
+tap_download	اضغط «تنزيل»
+playing	قيد التشغيل
+voice_note_secs	رسالة صوتية  {secs} ث
+voice_note_progress	رسالة صوتية  {elapsed} / {total}
+release_to_send	{time} · أفلِت للإرسال
+unmute	إلغاء الكتم
+send_a_file	إرسال ملف
+joining	جارٍ الانضمام…
+contacts_pane_body	الأشخاص الذين تحادثهم. أضف بالمفتاح العام، أو أعد التسمية، أو أزل. الحظر يقتصر على هذا الجهاز.
+nav_contacts	جهات الاتصال — أضف أو أعد التسمية أو أزل بالمفتاح العام
+nav_blocked	جهات الاتصال المحظورة — أشخاص حظرتهم على هذا الجهاز
+contacts_help_no_chat	افتح محادثة أولًا لإعادة تسمية جهة الاتصال تلك أو إزالتها. اكتب اسمًا جديدًا في «الاسم المعروض» ثم اضغط «حفظ» لإعادة التسمية؛ اترك الاسم فارغًا واضغط «حفظ» للإزالة.
+contacts_help_open_chat	المحادثة المفتوحة: {key}\nاكتب اسمًا جديدًا في «الاسم المعروض» ← «حفظ» لإعادة التسمية.\nامسح الاسم واضغط «حفظ» للإزالة.
+
+# ——— Invite ———
+invite_pane_body	شارك دعوتك ليحفظ الضيف مفتاحك العام ويتصل بك. لا تحتاج إلى مفتاحه أولًا.
+show_qr_invitation	عرض دعوة QR
+copy_invitation_link	نسخ رابط الدعوة
+copy_public_key	نسخ المفتاح العام
+join_someone	الانضمام إلى شخص
+nav_paste_invite	لصق رابط دعوة أو عنوان ghalbol://
+nav_scan_invite	مسح رمز QR للدعوة بالكاميرا
+nav_qr_picture	الانضمام من صورة QR — PNG أو JPEG
+your_qr_invitation	دعوة QR الخاصة بك
+invite_qr_body	يحمل رمز QR دعوتك على https://ghalbol.com (المفتاح العام والاسم المعروض). يضغط الشخص الآخر «انضمام» ويمسح هذا الرمز، أو يلصق الرابط.
+copy_link	نسخ الرابط
+invitation_link	رابط الدعوة
+scan_body	وجّه الكاميرا نحو رمز QR لدعوة Ghal Bol (https://ghalbol.com/connect/… أو ghalbol://). المعاينة المباشرة أدناه؛ يستمر المسح حتى تُقرأ دعوة أو تضغط «رجوع».
+scan_again	المسح مرة أخرى
+choose_qr_picture	اختر صورة QR
+pictures	الصور
+
+# ——— Settings ———
+your_identity	هويتك
+identity_blurb	رمز QR وروابط الدعوة تحمل المفتاح العام لهويتك — لا عناوين IP. بعد أن يضيفك أحد، يجدك التطبيق عبر خادم التنسيق أو شبكة Wi‑Fi نفسها أو عندما تتصل أنت به.
+identity_detail	مساحة الاسم: {namespace}\nالهوية (شاركها):\n{key}
+display_name_title	الاسم المعروض في الدعوات
+display_name_help	اسم اختياري يراه الضيوف عند مسح رمز QR الخاص بك. يُحفظ على هذا الجهاز.
+your_name_optional	اسمك (اختياري)
+save_display_name	حفظ الاسم المعروض
+backup_title	النسخة الاحتياطية والمفتاح الخاص
+nav_show_key	عرض المفتاح الخاص
+nav_export_backup	تصدير نسخة احتياطية
+nav_change_password	تغيير كلمة المرور
+enable_biometric_unlock	تفعيل الفتح بالبصمة
+disable_biometric_unlock	تعطيل الفتح بالبصمة
+secret_help	كلمة مرور التطبيق مطلوبة لعرض المفتاح السري. احتفظ بالنسخ الاحتياطية مع كلمة المرور.
+nav_language	اللغة — لغة عرض هذا التطبيق
+nav_delivery	تخزين التسليم
+nav_log	سجل التطبيق — تشخيص الجلسة
+nav_about	التوفر وحول التطبيق
+language_body	اختر لغة هذا التطبيق. تحتاج الأسماء الأصلية إلى خطوط الكتابة المضمّنة.
+current_password	كلمة المرور الحالية
+new_password	كلمة المرور الجديدة
+confirm_new_password	تأكيد كلمة المرور الجديدة
+paste_keystore_backup	الصق نسخة JSON الاحتياطية لمخزن المفاتيح
+public_key	المفتاح العام
+display_name	الاسم المعروض
+custom_status	حالة مخصصة
+status_available	متاح
+status_busy	مشغول
+status_away	غير موجود
+status_in_call	في مكالمة
+clear	مسح
+biometric_unlock	الفتح بالبصمة
+biometric_body	أدخل كلمة مرور التطبيق، ثم أكّد ببصمة الإصبع أو الوجه. تبقى كلمة المرور مشفّرة في Android Keystore؛ ويمكنك دائمًا الفتح بكلمة المرور.
+enable	تفعيل
+loading_delivery_mailbox	جارٍ تحميل صندوق التسليم…
+extending_ttl	جارٍ تمديد مدة الاحتفاظ (TTL)…
+changing_password	جارٍ تغيير كلمة المرور…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	رسالة جديدة
+notify_voice_message	رسالة صوتية
+notify_file	ملف
+notify_open_app	افتح Ghal Bol
+notify_incoming_call	مكالمة واردة
+notify_calling	{name} يتصل بك
+notify_calling_tap_desktop	{name} يتصل بك — اضغط للرد في Ghal Bol
+notify_unlock_to_receive	أدخل كلمة المرور لاستلام الرسائل
+notify_boot_title	Ghal Bol متوقف — لا يمكنك استلام الرسائل أو المكالمات
+notify_boot_body	أُعيد تشغيل هاتفك، فتوقف Ghal Bol. اضغط هنا لفتحه وفتح قفله. إلى أن تفعل ذلك، لن تصلك الرسائل والمكالمات الجديدة.
+notify_update_title	تم تحديث Ghal Bol — افتحه لتستمر في تلقي الرسائل
+notify_update_body	أغلق التحديث Ghal Bol. اضغط هنا لفتحه وفتح قفله. إلى أن تفعل ذلك، لن تصلك الرسائل والمكالمات الجديدة.
+biometric_prompt_title	فتح قفل Ghal Bol
+biometric_prompt_subtitle	أكّد بالبصمة
+biometric_use_password	استخدام كلمة المرور
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	تعذّر استخدام الكاميرا.
+err_video	تعذّر إرسال الفيديو أو عرضه.
+err_sound	تعذّر تسجيل الصوت أو تشغيله.
+err_voice_note	تعذّر تسجيل الرسالة الصوتية أو إرسالها أو تشغيلها.
+err_call	تعذّر اتصال المكالمة أو استمرارها.
+err_file	تعذّر إرسال الملف أو استلامه أو حفظه.
+err_picture	تعذّرت قراءة الصورة.
+err_invite	تعذّرت قراءة هذه الدعوة.
+err_identity	تعذّر فتح هويتك أو حفظها.
+err_security	فشل فحص أمني.
+err_network	تعذّر الوصول إلى شبكة Ghal Bol.
+err_message	تعذّرت معالجة الرسالة.
+err_storage	تعذّرت قراءة البيانات أو كتابتها على هذا الجهاز.
+err_other	حدث خطأ ما.
+
+# ——— Messages ———
+msg_algorithm_line	الخوارزمية: {name}
+msg_app_password_required	كلمة مرور التطبيق مطلوبة.
+msg_app_password_too_long	كلمة مرور التطبيق طويلة جدًا.
+msg_app_namespace_required	مساحة اسم التطبيق مطلوبة.
+msg_invalid_app_namespace	مساحة اسم التطبيق غير صالحة.
+msg_too_many_unlock_attempts	محاولات فتح كثيرة جدًا. حاول مرة أخرى بعد قليل.
+msg_wrong_password	كلمة المرور خاطئة، أو البيانات المحفوظة تالفة.
+msg_biometric_not_available	الفتح بالبصمة غير متاح.
+msg_biometric_enabled	تم تفعيل الفتح بالبصمة. يمكنك فتح القفل من شاشة الهوية.
+msg_identity_deleted	حُذفت الهوية من هذا الجهاز
+msg_backup_imported	تم استيراد النسخة الاحتياطية
+msg_backup_saved_path	حُفظت في {path}. احتفظ بهذا الملف وبكلمة مرور التطبيق. النسخ الاحتياطية القديمة تبقى بكلمة المرور التي صُدّرت بها.
+msg_backup_saved_downloads	حُفظت في التنزيلات باسم ghalbol-keystore.json (ونسخة أيضًا في ملفات التطبيق). احتفظ بهذا الملف وبكلمة مرور التطبيق. النسخ الاحتياطية القديمة تبقى بكلمة المرور التي صُدّرت بها.
+msg_backup_file_too_large	ملف النسخة الاحتياطية أكبر من {mb} MB
+msg_backup_paste_too_large	النص الملصوق للنسخة الاحتياطية أكبر من {mb} MB
+msg_paste_keystore_backup	الصق نسخة JSON الاحتياطية لمخزن المفاتيح.
+msg_not_a_backup_json	لا يبدو هذا نسخة JSON احتياطية لمخزن مفاتيح Ghal Bol.
+msg_not_a_backup_file	هذا الملف ليس نسخة JSON احتياطية لمخزن المفاتيح.
+msg_reveal_key_warning	أي شخص يملك هذا المفتاح وكلمة مرورك يمكنه التحكم بهذه الهوية.
+msg_password_changed	تم تغيير كلمة المرور. صدّر نسخة احتياطية جديدة. النسخ الاحتياطية القديمة تبقى بكلمة المرور القديمة.
+msg_enter_current_and_new	أدخل كلمة المرور الحالية وكلمة مرور جديدة.
+msg_passwords_do_not_match	كلمة المرور الجديدة وتأكيدها غير متطابقين.
+msg_choose_different_password	اختر كلمة مرور مختلفة.
+msg_still_changing_password	ما زال تغيير كلمة المرور جاريًا…
+msg_unlock_to_send	افتح القفل لإرسال الرسائل.
+msg_unlock_app_to_send	افتح قفل التطبيق لإرسال الرسائل.
+msg_select_chat_first	اختر محادثة أولًا
+msg_message_too_long	الرسالة طويلة جدًا (الحد الأقصى {kb} KB).
+msg_could_not_load_chat	تعذّر تحميل المحادثة: {error}
+msg_network_error	الشبكة: {error}
+msg_paste_invitation	الصق رابط دعوة.
+msg_join_in_progress	الانضمام جارٍ بالفعل.
+msg_could_not_start_join	تعذّر بدء الانضمام.
+msg_joined	تم الانضمام إلى {key}
+msg_contact_added	تمت إضافة جهة الاتصال
+msg_added	تمت الإضافة
+msg_removed	تمت الإزالة
+msg_renamed	تمت إعادة التسمية
+msg_blocked	تم الحظر
+msg_unblocked	تم إلغاء الحظر
+msg_open_chat_first	افتح محادثة أولًا، ثم أعد تسمية جهة الاتصال تلك أو أزلها.
+msg_invitation_link_empty	رابط الدعوة فارغ.
+msg_invitation_copied	تم نسخ الدعوة
+msg_invitation_copied_join	تم نسخ الدعوة. الصقها على الجهاز الآخر في «انضمام».
+msg_public_key_copied	تم نسخ المفتاح العام
+msg_point_camera	وجّه الكاميرا نحو رمز QR لدعوة…
+msg_scan_stopped	توقف المسح
+msg_no_picture_chosen	لم تُختر صورة
+msg_no_picture_was_chosen	لم يتم اختيار أي صورة.
+msg_no_file_chosen	لم يتم اختيار أي ملف.
+msg_no_qr_in_picture	لا يوجد رمز QR في تلك الصورة
+msg_qr_scan_not_available	مسح QR بالكاميرا غير متاح على هذا الجهاز
+msg_qr_picture_not_available	قراءة QR من الصور غير متاحة على هذا الجهاز
+msg_picture_too_large	الصورة كبيرة جدًا بحيث لا يمكن مسحها.
+msg_picture_resolution_too_high	دقة الصورة عالية جدًا بحيث لا يمكن مسحها.
+msg_empty_picture	الصورة فارغة.
+msg_file_path_not_allowed	مسار الملف هذا غير مسموح به.
+msg_chosen_file_too_large	الملف المختار أكبر من {mb} MB
+msg_file_queued	الملف في قائمة الانتظار
+msg_downloading	جارٍ التنزيل
+msg_resent	أُعيد الإرسال
+msg_opened	تم الفتح
+msg_playing	قيد التشغيل
+msg_stopped	توقف
+msg_saved_to	حُفظ في {path}
+msg_saved_to_downloads_as	حُفظ في التنزيلات باسم {name}
+msg_could_not_save_attachment	تعذّر حفظ المرفق: {error}
+msg_attachment_missing	ملف المرفق مفقود
+msg_attachment_too_large_to_save	ملف المرفق كبير جدًا بحيث لا يمكن حفظه
+msg_attachment_too_large	ملف المرفق كبير جدًا.
+msg_attachment_empty	المرفق فارغ.
+msg_attachment_offer_expired	انتهت صلاحية عرض المرفق.
+msg_attachment_offer_not_found	لم يُعثر على المرفق المعروض.
+msg_attachment_fetch_in_progress	تنزيل المرفق جارٍ بالفعل.
+msg_file_not_on_device	هذا الملف ليس على هذا الجهاز بعد.
+msg_no_failed_to_resend	لا توجد رسالة فاشلة لإعادة إرسالها.
+msg_recording_too_short	التسجيل قصير جدًا
+msg_recording_discarded	تم تجاهل التسجيل
+msg_recording_empty	التسجيل فارغ.
+msg_voice_note_sent	أُرسلت الرسالة الصوتية
+msg_microphone_on	الميكروفون يعمل
+msg_microphone_off	الميكروفون متوقف
+msg_microphone_unavailable	الميكروفون غير متاح
+msg_no_microphone	لا يوجد ميكروفون.
+msg_no_speaker	لا يوجد مكبّر صوت.
+msg_no_output_device	لا يوجد جهاز إخراج صوت افتراضي.
+msg_no_camera	لا توجد كاميرا.
+msg_camera_still_stopping	ما زالت الكاميرا تتوقف — حاول مرة أخرى
+msg_camera_flip_android_only	قلب الكاميرا متاح فقط على Android أثناء مكالمة فيديو
+msg_no_video_camera_to_flip	لا توجد كاميرا فيديو نشطة لقلبها
+msg_no_active_call	لا توجد مكالمة نشطة
+msg_no_active_call_lower	لا توجد مكالمة نشطة.
+msg_no_incoming_call	لا توجد مكالمة واردة
+msg_no_call_to_accept	لا توجد مكالمة لقبولها.
+msg_no_outgoing_call	لا توجد مكالمة صادرة.
+msg_call_already_active	توجد مكالمة نشطة بالفعل مع جهة الاتصال هذه.
+msg_too_many_calls	عدد المكالمات النشطة كبير جدًا.
+msg_peer_busy	الطرف الآخر مشغول.
+msg_no_connect_session	لا يوجد اتصال بالطرف الآخر بعد.
+msg_no_connect_session_wait	لا يوجد اتصال بالطرف الآخر بعد — انتظر حتى يتم الاتصال.
+msg_message_empty	الرسالة فارغة.
+msg_message_body_empty	نص الرسالة فارغ.
+msg_public_key_invalid	المفتاح العام غير صالح.
+msg_invalid_peer	جهة الاتصال غير صالحة.
+msg_invalid_recipient	المستلم غير صالح.
+msg_peer_is_self	لا يمكنك إضافة هويتك أنت كجهة اتصال.
+msg_not_an_invite	هذه ليست دعوة اتصال من Ghal Bol.
+msg_invite_too_long	رابط الدعوة طويل جدًا.
+msg_not_unlocked	التطبيق غير مفتوح القفل.
+msg_identity_not_unlocked	الهوية غير مفتوحة القفل.
+msg_delivery_stopped	توقف التسليم.
+msg_p2p_not_running	الاتصال المباشر بين الأجهزة لا يعمل.
+msg_not_available	غير متاح.
+msg_status_cleared	تم مسح الحالة
+msg_status_saved	حُفظت الحالة: {status}
+msg_display_name_cleared	تم مسح الاسم المعروض
+msg_display_name_saved	حُفظ الاسم المعروض — الدعوات الجديدة تتضمنه
+msg_ttl_extended	تم تمديد مدة الاحتفاظ (TTL)
+msg_no_log_lines	لا توجد أسطر في السجل بعد.
+msg_delivery_mailbox	صندوق التسليم
+msg_delivery_connected	متصل: {connected}
+msg_delivery_url	العنوان: {url}
+msg_delivery_quota	الحصة: {used} / {total} ({percent}%)
+msg_delivery_stored	الرسائل المخزّنة: {count}
+msg_alternate_path	يُستخدم مسار بديل للوصول إلى Ghal Bol.
+msg_no_network	لا توجد شبكة — تبقى الرسائل في قائمة الانتظار حتى يتصل الجهاز.
+msg_network_blocked_locally	يبدو أن هذه الشبكة محجوبة محليًا (تسجيل دخول Wi‑Fi أو DNS). تبقى الرسائل في قائمة الانتظار.
+msg_hosts_blocked	يبدو أن خوادم Ghal Bol محجوبة على هذه الشبكة. تجري محاولة مسار بديل إن كان Tor متاحًا.
+msg_delivery_offline	التسليم غير متصل — الرسالة في قائمة الانتظار؛ سيستلمها الطرف الآخر عندما يصبح صندوق التسليم متاحًا.
+msg_delivery_offline_error	التسليم غير متصل — الرسالة في قائمة الانتظار. {error}
+msg_queued_until_online	في الانتظار حتى الاتصال
+msg_banner_incoming	مكالمة واردة · {name}
+msg_banner_calling	جارٍ الاتصال بـ{name}…
+msg_banner_connecting	جارٍ التوصيل · {name}
+msg_banner_voice	مكالمة صوتية · {name} · مشفّرة من طرف إلى طرف
+msg_banner_video	مكالمة فيديو · {name} · مشفّرة من طرف إلى طرف
+msg_calling	جارٍ الاتصال…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	رسالة صوتية {time}
+msg_preview_available	متاح
+msg_preview_busy	مشغول
+msg_preview_away	غير موجود
+msg_preview_in_call	في مكالمة
+msg_call_voice	مكالمة صوتية
+msg_call_video	مكالمة فيديو
+msg_call_missed_voice	مكالمة صوتية فائتة
+msg_call_missed_video	مكالمة فيديو فائتة
+msg_call_cancelled	{kind} · أُلغيت
+msg_call_duration	{kind} · {time}

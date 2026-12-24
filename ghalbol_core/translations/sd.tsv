@@ -1,0 +1,365 @@
+# Sindhi — سنڌي (sd). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	ان لاڪ
+new_chat	نئين چيٽ
+my_invitation	منهنجي دعوت
+join	شامل ٿيو
+contacts	رابطا
+blocked_short	بلاڪ ٿيل
+delivery_short	پهچ
+app_log	ايپ لاگ
+private_key	نجي چاٻي
+backup_short	بيڪ اپ
+password_short	پاسورڊ
+about_short	بابت
+language	ٻولي
+lock	لاڪ
+log_out	لاگ آئوٽ
+older_messages	پراڻا پيغام
+voice_call	آواز ڪال
+video_call	وڊيو ڪال
+accept	قبول ڪريو
+mute	خاموش
+end_call	ڪال ختم ڪريو
+block	بلاڪ
+voice_note	آواز نوٽ
+choose_file_short	فائل چونڊيو
+send	موڪليو
+scan_qr	QR اسڪين ڪريو
+qr_picture	QR تصوير
+chats	چيٽون
+invite	دعوت
+settings	سيٽنگون
+remove	هٽايو
+share	دعوت شيئر ڪريو
+paste	دعوت جي لنڪ پيسٽ ڪريو
+paste_body	ghalbol:// يا https://ghalbol.com/connect/ لنڪ پيسٽ ڪريو.
+add	عوامي چاٻي سان رابطو شامل ڪريو
+add_body	مهمان ميزبان جي عوامي چاٻي محفوظ ڪري ٿو. ميزبان کي پهريان اوهان جي چاٻي جي ضرورت ناهي.
+none	اڃا ڪو رابطو ناهي
+blocked	بلاڪ ٿيل رابطا
+blocked_empty	ڪو بلاڪ ٿيل رابطو ناهي. پنهنجي فهرست مان ڪنهن کي بلاڪ ڪرڻ لاءِ هيٺ ان جي عوامي چاٻي پيسٽ ڪريو.
+blocked_help	ان بلاڪ ڪرڻ لاءِ هيٺ عوامي چاٻي پيسٽ ڪريو ۽ بلاڪ آن/آف تي ٽيپ ڪريو.
+tap_to_resend	ٻيهر موڪلڻ لاءِ ٽيپ ڪريو
+decline	رد ڪريو
+flip_camera	ڪئميرا بدلايو
+camera_on	ڪئميرا آن
+camera_off	ڪئميرا آف
+delivery	پهچ جو اسٽوريج
+log	ايپ لاگ
+key	نجي چاٻي
+key_body	هيٺ پنهنجو ايپ پاسورڊ لکو، پوءِ چاٻي ڏيکاريو. اهو رڳو اڪيلائي ۾ ڪريو.
+backup	بيڪ اپ برآمد ڪريو
+backup_body	انڪرپٽ ٿيل ڪي اسٽور محفوظ ڪري ٿو. ٻئي ڊوائيس تي ان کي ان لاڪ ڪرڻ لاءِ اوهان کي اڃا به پنهنجو ايپ پاسورڊ گهربو.
+password	پاسورڊ بدلايو
+password_body	پنهنجو موجوده ايپ پاسورڊ لکو، پوءِ نئون پاسورڊ ٻه ڀيرا لکو. پراڻا بيڪ اپ اڃا به پراڻو پاسورڊ استعمال ڪن ٿا، تنهن ڪري ان کان پوءِ نئون بيڪ اپ برآمد ڪريو.
+about	Ghal Bol بابت
+about_body	آخر کان آخر تائين انڪرپٽ ٿيل ميسينجر. هر ڊوائيس ڳالهه ٻولهه جو پنهنجو رڪارڊ رکي ٿي.
+no_status	ڪو اسٽيٽس ناهي
+save_backup	پنهنجو بيڪ اپ محفوظ ڪريو
+save_backup_body	چيٽ استعمال ڪرڻ کان اڳ انڪرپٽ ٿيل بيڪ اپ محفوظ ڪريو. ان ۽ اوهان جي ايپ پاسورڊ کان سواءِ هي سڃاڻپ واپس نٿي ملي سگهي.
+back	پوئتي
+join_go	شامل ٿيو
+add_go	رابطو شامل ڪريو
+add_short	شامل ڪريو
+toggle	بلاڪ آن/آف
+refresh	تازو ڪريو
+show_key	چاٻي ڏيکاريو
+save	بيڪ اپ محفوظ ڪريو
+change	پاسورڊ بدلايو
+save_status	اسٽيٽس محفوظ ڪريو
+speaker	اسپيڪر
+speaker_off	اسپيڪر بند
+must_save	اڳتي وڌڻ کان اڳ بيڪ اپ محفوظ ڪريو.
+enter_password	پهريان هن بيڪ اپ جو ايپ پاسورڊ لکو.
+choose_file	ڪي اسٽور بيڪ اپ فائل چونڊيو.
+press_back_again_exit	ٻاهر نڪرڻ لاءِ ٻيهر پوئتي دٻايو
+added	رابطو شامل ٿي ويو
+saved_prefix	محفوظ ٿيو
+create_identity	سڃاڻپ ٺاهيو
+import_identity	سڃاڻپ درآمد ڪريو
+hint_unlock	هن ڊوائيس کي ان لاڪ ڪرڻ لاءِ پنهنجو پاسورڊ لکو.
+hint_unlock_long	هن ڊوائيس کي ان لاڪ ڪرڻ لاءِ پنهنجو پاسورڊ لکو. ايپ پاسورڊ هن ڊوائيس تي اوهان جي سڃاڻپ کي انڪرپٽ ڪري ٿو ۽ ڪڏهن به سرور ڏانهن نه موڪليو ويندو آهي.
+hint_create	پاسورڊ ۽ الگورتهم چونڊيو. ايپ پاسورڊ هن ڊوائيس تي اوهان جي سڃاڻپ کي انڪرپٽ ڪري ٿو ۽ ڪڏهن به سرور ڏانهن نه موڪليو ويندو آهي.
+hint_import_key	نجي چاٻي پيسٽ ڪريو ۽ ان جو الگورتهم چونڊيو (secp256k1، ed25519 يا ecdsa-p256).
+import_existing_key	موجوده چاٻي درآمد ڪريو
+create_new_identity	نئين سڃاڻپ ٺاهيو
+password_hint	پاسورڊ
+private_key_hex	نجي چاٻي (هيڪس)
+show	ڏيکاريو
+hide	لڪايو
+unlock_with_biometrics	بائيوميٽرڪس سان ان لاڪ ڪريو
+delete_identity	هن ڊوائيس تان سڃاڻپ ختم ڪريو
+import_keystore_backup	ڪي اسٽور بيڪ اپ درآمد ڪريو
+import_backup_body	پورو ڪي اسٽور JSON پيسٽ ڪريو (ghalbol-keystore.json نالي سان محفوظ ٿيل فائل). ساڳيو ايپ پاسورڊ استعمال ڪريو جيڪو اوهان ان لاڪ اسڪرين تي لکو ٿا.
+import	درآمد ڪريو
+choose_keystore_backup	پنهنجو ڪي اسٽور بيڪ اپ چونڊيو
+still_unlocking	اڃا ان لاڪ ٿي رهيو آهي…
+unlocking	ان لاڪ ٿي رهيو آهي…
+waiting_for_biometrics	بائيوميٽرڪس جو انتظار…
+locked_hint	چيٽون ڏسڻ لاءِ پنهنجو پاسورڊ لکو. نيٽ ورڪ ڳنڍيل رهي ٿو.
+save_backup_first_body	جيستائين اوهان انڪرپٽ ٿيل بيڪ اپ برآمد نٿا ڪريو، هي سڃاڻپ رڳو هن ڊوائيس تي آهي. ان کي محفوظ ڪريو، پوءِ فائل ۽ پنهنجو ايپ پاسورڊ گڏ رکو.
+search_contacts	رابطا ڳوليو…
+no_chats_yet	اڃا ڪا چيٽ ناهي
+no_chats_body	1:1 چيٽ شروع ڪرڻ لاءِ QR اسڪين ڪريو يا دعوت پيسٽ ڪريو.
+no_matches	ڪجهه نه مليو
+try_different_search	ڪجهه ٻيو ڳولي ڏسو.
+select_a_chat	چيٽ چونڊيو
+tap_to_open_chat	چيٽ کولڻ لاءِ ٽيپ ڪريو
+you_key	اوهان  {key}
+you	اوهان
+contact	رابطو
+unknown	اڻڄاتل
+message	پيغام
+no_messages_yet	اڃا ڪو پيغام ناهي
+scan	اسڪين ڪريو
+trust_unknown_text	اوهان اڃا هن شخص کي شامل نه ڪيو آهي.
+download	ڊائونلوڊ
+open	کوليو
+save_short	محفوظ ڪريو
+file	فائل
+downloaded	ڊائونلوڊ ٿي وئي
+downloading	ڊائونلوڊ ٿي رهي آهي…
+tap_download	ڊائونلوڊ تي ٽيپ ڪريو
+playing	هلي رهيو آهي
+voice_note_secs	آواز نوٽ  {secs} سيڪنڊ
+voice_note_progress	آواز نوٽ  {elapsed} / {total}
+release_to_send	{time} · موڪلڻ لاءِ ڇڏيو
+unmute	آواز کوليو
+send_a_file	فائل موڪليو
+joining	شامل ٿي رهيو آهي…
+contacts_pane_body	اهي ماڻهو جن سان اوهان چيٽ ڪريو ٿا. عوامي چاٻي سان شامل ڪريو، نالو بدلايو يا هٽايو. بلاڪ ڪرڻ رڳو هن ڊوائيس تائين محدود آهي.
+nav_contacts	رابطا — عوامي چاٻي سان شامل ڪريو، نالو بدلايو يا هٽايو
+nav_blocked	بلاڪ ٿيل رابطا — اهي ماڻهو جن کي اوهان هن ڊوائيس تي بلاڪ ڪيو
+contacts_help_no_chat	ان رابطي جو نالو بدلائڻ يا هٽائڻ لاءِ پهريان ان جي چيٽ کوليو. نالو بدلائڻ لاءِ ڏيکاريل نالو ۾ نئون نالو لکي محفوظ ڪريو دٻايو؛ هٽائڻ لاءِ نالو خالي ڇڏي محفوظ ڪريو دٻايو.
+contacts_help_open_chat	کليل چيٽ: {key}\nنالو بدلائڻ لاءِ ڏيکاريل نالو ۾ نئون نالو لکو ← محفوظ ڪريو.\nهٽائڻ لاءِ نالو ميٽيو ۽ محفوظ ڪريو.
+invite_pane_body	پنهنجي دعوت شيئر ڪريو ته جيئن مهمان اوهان جي عوامي چاٻي محفوظ ڪري اوهان کي ڪال ڪري سگهي. اوهان کي پهريان ان جي چاٻي جي ضرورت ناهي.
+show_qr_invitation	QR دعوت ڏيکاريو
+copy_invitation_link	دعوت جي لنڪ ڪاپي ڪريو
+copy_public_key	عوامي چاٻي ڪاپي ڪريو
+join_someone	ڪنهن سان ڳنڍيو
+nav_paste_invite	دعوت جي لنڪ يا ghalbol:// لنڪ پيسٽ ڪريو
+nav_scan_invite	ڪئميرا سان دعوت جو QR اسڪين ڪريو
+nav_qr_picture	QR تصوير مان شامل ٿيو — PNG يا JPEG
+your_qr_invitation	اوهان جي QR دعوت
+invite_qr_body	QR ۾ اوهان جي https://ghalbol.com دعوت آهي (عوامي چاٻي ۽ ڏيکاريل نالو). ٻيو شخص شامل ٿيو تي ٽيپ ڪري هي ڪوڊ اسڪين ڪري، يا لنڪ پيسٽ ڪري.
+copy_link	لنڪ ڪاپي ڪريو
+invitation_link	دعوت جي لنڪ
+scan_body	ڪئميرا کي Ghal Bol دعوت جي QR (https://ghalbol.com/connect/… يا ghalbol://) ڏانهن ڪريو. هيٺ سڌو منظر آهي؛ دعوت پڙهجڻ يا اوهان جي پوئتي وڃڻ تائين اسڪيننگ جاري رهي ٿي.
+scan_again	ٻيهر اسڪين ڪريو
+choose_qr_picture	QR تصوير چونڊيو
+pictures	تصويرون
+your_identity	اوهان جي سڃاڻپ
+identity_blurb	QR ۽ دعوت جي لنڪ ۾ اوهان جي سڃاڻپ جي عوامي چاٻي هوندي آهي — آءِ پي پتا نه. ڪنهن جي اوهان کي شامل ڪرڻ کان پوءِ ايپ اوهان کي ڪوآرڊينيشن سرور، ساڳي Wi‑Fi، يا اوهان جي انهن سان ڳنڍجڻ تي ڳولي وٺي ٿي.
+identity_detail	نيم اسپيس: {namespace}\nسڃاڻپ (هي شيئر ڪريو):\n{key}
+display_name_title	دعوتن تي ڏيکاريل نالو
+display_name_help	اختياري نالو جيڪو اوهان جو QR اسڪين ڪندڙ مهمانن کي نظر اچي ٿو. هن ڊوائيس تي محفوظ رهي ٿو.
+your_name_optional	اوهان جو نالو (اختياري)
+save_display_name	ڏيکاريل نالو محفوظ ڪريو
+backup_title	بيڪ اپ ۽ نجي چاٻي
+nav_show_key	نجي چاٻي ڏيکاريو
+nav_export_backup	بيڪ اپ برآمد ڪريو
+nav_change_password	پاسورڊ بدلايو
+enable_biometric_unlock	بائيوميٽرڪ ان لاڪ آن ڪريو
+disable_biometric_unlock	بائيوميٽرڪ ان لاڪ بند ڪريو
+secret_help	ڳجهي چاٻي ڏسڻ لاءِ ايپ پاسورڊ ضروري آهي. بيڪ اپ پنهنجي پاسورڊ سان گڏ رکو.
+nav_language	ٻولي — هن ايپ جي ڏيکاءَ واري ٻولي
+nav_delivery	پهچ جو اسٽوريج
+nav_log	ايپ لاگ — سيشن جي جاچ جي معلومات
+nav_about	دستيابي ۽ بابت
+language_body	هن ايپ جي ٻولي چونڊيو. مقامي نالا ڏيکارڻ لاءِ ايپ سان آيل لپي جا فونٽ گهربل آهن.
+current_password	موجوده پاسورڊ
+new_password	نئون پاسورڊ
+confirm_new_password	نئون پاسورڊ ٻيهر لکو
+paste_keystore_backup	ڪي اسٽور JSON بيڪ اپ پيسٽ ڪريو
+public_key	عوامي چاٻي
+display_name	ڏيکاريل نالو
+custom_status	اوهان جو اسٽيٽس
+status_available	دستياب
+status_busy	مصروف
+status_away	پري
+status_in_call	ڪال تي
+clear	صاف ڪريو
+biometric_unlock	بائيوميٽرڪ ان لاڪ
+biometric_body	پنهنجو ايپ پاسورڊ لکو، پوءِ آڱر جي نشان يا چهري سان تصديق ڪريو. اوهان جو پاسورڊ Android Keystore ۾ انڪرپٽ ٿيل رهي ٿو؛ اوهان ڪنهن به وقت پاسورڊ سان به ان لاڪ ڪري سگهو ٿا.
+enable	آن ڪريو
+loading_delivery_mailbox	پهچ جو ميل باڪس لوڊ ٿي رهيو آهي…
+extending_ttl	TTL وڌايو پيو وڃي…
+changing_password	پاسورڊ بدلايو پيو وڃي…
+notify_new_message	نئون پيغام
+notify_voice_message	آواز پيغام
+notify_file	فائل
+notify_open_app	Ghal Bol کوليو
+notify_incoming_call	ايندڙ ڪال
+notify_calling	{name} ڪال ڪري رهيو آهي
+notify_calling_tap_desktop	{name} ڪال ڪري رهيو آهي — Ghal Bol ۾ جواب ڏيڻ لاءِ ٽيپ ڪريو
+notify_unlock_to_receive	پيغام وصول ڪرڻ لاءِ پنهنجو پاسورڊ لکو
+notify_boot_title	Ghal Bol بند آهي — اوهان کي پيغام يا ڪالون نه ملنديون
+notify_boot_body	اوهان جو فون ٻيهر شروع ٿيو، تنهن ڪري Ghal Bol بند ٿي ويو. ان کي کولڻ ۽ ان لاڪ ڪرڻ لاءِ هتي ٽيپ ڪريو. جيستائين اوهان ائين نٿا ڪريو، نوان پيغام ۽ ڪالون اوهان تائين نه پهچنديون.
+notify_update_title	Ghal Bol اپڊيٽ ٿيو — پيغام ملندا رهن، ان لاءِ ان کي کوليو
+notify_update_body	اپڊيٽ Ghal Bol کي بند ڪري ڇڏيو. ان کي کولڻ ۽ ان لاڪ ڪرڻ لاءِ هتي ٽيپ ڪريو. جيستائين اوهان ائين نٿا ڪريو، نوان پيغام ۽ ڪالون اوهان تائين نه پهچنديون.
+biometric_prompt_title	Ghal Bol ان لاڪ ڪريو
+biometric_prompt_subtitle	بائيوميٽرڪس سان تصديق ڪريو
+biometric_use_password	پاسورڊ استعمال ڪريو
+fmt_error_detail	{reason} ({detail})
+err_camera	ڪئميرا استعمال نه ٿي سگهيو.
+err_video	وڊيو موڪلي يا ڏيکاري نه سگهي.
+err_sound	آواز رڪارڊ يا هلائي نه سگهيو.
+err_voice_note	آواز پيغام رڪارڊ، موڪلي يا هلائي نه سگهيو.
+err_call	ڪال ڳنڍجي يا جاري رهي نه سگهي.
+err_file	فائل موڪلي، وصول يا محفوظ ڪري نه سگهي.
+err_picture	تصوير پڙهي نه سگهي.
+err_invite	هي دعوت پڙهي نه سگهي.
+err_identity	اوهان جي سڃاڻپ کولي يا محفوظ ڪري نه سگهي.
+err_security	سيڪيورٽي جاچ ناڪام ٿي.
+err_network	Ghal Bol نيٽ ورڪ تائين پهچي نه سگهيو.
+err_message	پيغام تي عمل نه ٿي سگهيو.
+err_storage	هن ڊوائيس تي ڊيٽا پڙهي يا لکي نه سگهي.
+err_other	ڪجهه غلط ٿي ويو.
+msg_algorithm_line	الگورتهم: {name}
+msg_app_password_required	ايپ پاسورڊ ضروري آهي.
+msg_app_password_too_long	ايپ پاسورڊ تمام ڊگهو آهي.
+msg_app_namespace_required	ايپ نيم اسپيس ضروري آهي.
+msg_invalid_app_namespace	ايپ نيم اسپيس صحيح ناهي.
+msg_too_many_unlock_attempts	ان لاڪ جون تمام گهڻيون ڪوششون ٿي ويون. ٿوري دير کان پوءِ ٻيهر ڪوشش ڪريو.
+msg_wrong_password	پاسورڊ غلط آهي، يا محفوظ ٿيل ڊيٽا خراب ٿي وئي آهي.
+msg_biometric_not_available	بائيوميٽرڪ ان لاڪ دستياب ناهي.
+msg_biometric_enabled	بائيوميٽرڪ ان لاڪ آن ٿي ويو. اوهان سڃاڻپ واري اسڪرين تان ان لاڪ ڪري سگهو ٿا.
+msg_identity_deleted	هن ڊوائيس تان سڃاڻپ ختم ڪئي وئي
+msg_backup_imported	بيڪ اپ درآمد ٿي ويو
+msg_backup_saved_path	{path} محفوظ ٿيو. هي فائل ۽ پنهنجو ايپ پاسورڊ سنڀالي رکو. پراڻا بيڪ اپ اڃا به اهو ئي پاسورڊ استعمال ڪن ٿا جنهن سان اهي برآمد ڪيا ويا هئا.
+msg_backup_saved_downloads	ڊائونلوڊز ۾ ghalbol-keystore.json نالي سان محفوظ ٿيو (ايپ جي فائلن ۾ به رکيو ويو). هي فائل ۽ پنهنجو ايپ پاسورڊ سنڀالي رکو. پراڻا بيڪ اپ اڃا به اهو ئي پاسورڊ استعمال ڪن ٿا جنهن سان اهي برآمد ڪيا ويا هئا.
+msg_backup_file_too_large	بيڪ اپ فائل {mb} MB کان وڏي آهي
+msg_backup_paste_too_large	پيسٽ ڪيل بيڪ اپ {mb} MB کان وڏو آهي
+msg_paste_keystore_backup	ڪي اسٽور JSON بيڪ اپ پيسٽ ڪريو.
+msg_not_a_backup_json	هي Ghal Bol ڪي اسٽور بيڪ اپ JSON نٿو لڳي.
+msg_not_a_backup_file	هي فائل ڪي اسٽور بيڪ اپ JSON ناهي.
+msg_reveal_key_warning	جنهن وٽ به هي چاٻي ۽ اوهان جو پاسورڊ هجي، اهو هن سڃاڻپ کي استعمال ڪري سگهي ٿو.
+msg_password_changed	پاسورڊ بدلجي ويو. نئون بيڪ اپ برآمد ڪريو. پراڻا بيڪ اپ اڃا به پراڻو پاسورڊ استعمال ڪن ٿا.
+msg_enter_current_and_new	موجوده پاسورڊ ۽ نئون پاسورڊ لکو.
+msg_passwords_do_not_match	نئون پاسورڊ ۽ تصديقي پاسورڊ ساڳيا ناهن.
+msg_choose_different_password	ڪو ٻيو پاسورڊ چونڊيو.
+msg_still_changing_password	اڃا پاسورڊ بدلايو پيو وڃي…
+msg_unlock_to_send	پيغام موڪلڻ لاءِ ان لاڪ ڪريو.
+msg_unlock_app_to_send	پيغام موڪلڻ لاءِ ايپ ان لاڪ ڪريو.
+msg_select_chat_first	پهريان چيٽ چونڊيو
+msg_message_too_long	پيغام تمام ڊگهو آهي (وڌ ۾ وڌ {kb} KB).
+msg_could_not_load_chat	چيٽ لوڊ نه ٿي سگهي: {error}
+msg_network_error	نيٽ ورڪ: {error}
+msg_paste_invitation	دعوت جي لنڪ پيسٽ ڪريو.
+msg_join_in_progress	شامل ٿيڻ جو عمل اڳ ئي جاري آهي.
+msg_could_not_start_join	شامل ٿيڻ جو عمل شروع نه ٿي سگهيو.
+msg_joined	{key} سان ڳنڍجي ويا
+msg_contact_added	رابطو شامل ٿي ويو
+msg_added	شامل ٿي ويو
+msg_removed	هٽايو ويو
+msg_renamed	نالو بدلايو ويو
+msg_blocked	بلاڪ ڪيو ويو
+msg_unblocked	ان بلاڪ ڪيو ويو
+msg_open_chat_first	پهريان چيٽ کوليو، پوءِ ان رابطي جو نالو بدلايو يا ان کي هٽايو.
+msg_invitation_link_empty	دعوت جي لنڪ خالي آهي.
+msg_invitation_copied	دعوت ڪاپي ٿي وئي
+msg_invitation_copied_join	دعوت ڪاپي ٿي وئي. ٻئي ڊوائيس تي شامل ٿيو ۾ ان کي پيسٽ ڪريو.
+msg_public_key_copied	عوامي چاٻي ڪاپي ٿي وئي
+msg_point_camera	ڪئميرا کي دعوت جي QR ڏانهن ڪريو…
+msg_scan_stopped	اسڪيننگ بند ٿي وئي
+msg_no_picture_chosen	ڪا تصوير نه چونڊي وئي
+msg_no_picture_was_chosen	ڪا تصوير نه چونڊي وئي.
+msg_no_file_chosen	ڪا فائل نه چونڊي وئي.
+msg_no_qr_in_picture	ان تصوير ۾ ڪو QR ڪوڊ ناهي
+msg_qr_scan_not_available	هن ڊوائيس تي ڪئميرا سان QR اسڪين دستياب ناهي
+msg_qr_picture_not_available	هن ڊوائيس تي QR تصوير پڙهڻ جي سهولت دستياب ناهي
+msg_picture_too_large	تصوير اسڪين ڪرڻ لاءِ تمام وڏي آهي.
+msg_picture_resolution_too_high	تصوير جو ريزوليوشن اسڪين ڪرڻ لاءِ تمام گهڻو آهي.
+msg_empty_picture	تصوير خالي آهي.
+msg_file_path_not_allowed	هن فائل جي رستي جي اجازت ناهي.
+msg_chosen_file_too_large	چونڊيل فائل {mb} MB کان وڏي آهي
+msg_file_queued	فائل قطار ۾ آهي
+msg_downloading	ڊائونلوڊ ٿي رهي آهي
+msg_resent	ٻيهر موڪليو ويو
+msg_opened	کوليو ويو
+msg_playing	هلي رهيو آهي
+msg_stopped	بند ٿي ويو
+msg_saved_to	{path} ۾ محفوظ ٿيو
+msg_saved_to_downloads_as	ڊائونلوڊز ۾ {name} نالي سان محفوظ ٿيو
+msg_could_not_save_attachment	منسلڪ فائل محفوظ نه ٿي سگهي: {error}
+msg_attachment_missing	منسلڪ فائل نٿي ملي
+msg_attachment_too_large_to_save	منسلڪ فائل محفوظ ڪرڻ لاءِ تمام وڏي آهي
+msg_attachment_too_large	منسلڪ فائل تمام وڏي آهي.
+msg_attachment_empty	منسلڪ فائل خالي آهي.
+msg_attachment_offer_expired	هي فائل هاڻي دستياب ناهي؛ ان جي مدت ختم ٿي وئي.
+msg_attachment_offer_not_found	هي فائل نه ملي.
+msg_attachment_fetch_in_progress	هي فائل اڳ ئي ڊائونلوڊ ٿي رهي آهي.
+msg_file_not_on_device	هي فائل اڃا هن ڊوائيس تي ناهي.
+msg_no_failed_to_resend	ٻيهر موڪلڻ لاءِ ڪو ناڪام پيغام ناهي.
+msg_recording_too_short	رڪارڊنگ تمام ننڍي آهي
+msg_recording_discarded	رڪارڊنگ رد ڪئي وئي
+msg_recording_empty	رڪارڊنگ خالي آهي.
+msg_voice_note_sent	آواز نوٽ موڪليو ويو
+msg_microphone_on	مائڪروفون آن
+msg_microphone_off	مائڪروفون بند
+msg_microphone_unavailable	مائڪروفون دستياب ناهي
+msg_no_microphone	ڪو مائڪروفون نه مليو.
+msg_no_speaker	ڪو اسپيڪر نه مليو.
+msg_no_output_device	آواز هلائڻ لاءِ ڪا ڊوائيس نه ملي.
+msg_no_camera	ڪو ڪئميرا نه مليو.
+msg_camera_still_stopping	ڪئميرا اڃا بند ٿي رهيو آهي — ٻيهر ڪوشش ڪريو
+msg_camera_flip_android_only	ڪئميرا بدلائڻ رڳو Android تي وڊيو ڪال دوران دستياب آهي
+msg_no_video_camera_to_flip	بدلائڻ لاءِ ڪو هلندڙ وڊيو ڪئميرا ناهي
+msg_no_active_call	ڪا جاري ڪال ناهي
+msg_no_active_call_lower	ڪا جاري ڪال ناهي.
+msg_no_incoming_call	ڪا ايندڙ ڪال ناهي
+msg_no_call_to_accept	قبول ڪرڻ لاءِ ڪا ڪال ناهي.
+msg_no_outgoing_call	ڪا ويندڙ ڪال ناهي.
+msg_call_already_active	هن رابطي سان ڪال اڳ ئي جاري آهي.
+msg_too_many_calls	هڪ ئي وقت تمام گهڻيون ڪالون جاري آهن.
+msg_peer_busy	ٻيو شخص مصروف آهي.
+msg_no_connect_session	ٻئي شخص سان اڃا ڪنيڪشن نه ٿيو آهي.
+msg_no_connect_session_wait	ٻئي شخص سان اڃا ڪنيڪشن نه ٿيو آهي — ڳنڍجڻ تائين انتظار ڪريو.
+msg_message_empty	پيغام خالي آهي.
+msg_message_body_empty	پيغام ۾ ڪو لکت ناهي.
+msg_public_key_invalid	عوامي چاٻي صحيح ناهي.
+msg_invalid_peer	هي رابطو صحيح ناهي.
+msg_invalid_recipient	وصول ڪندڙ صحيح ناهي.
+msg_peer_is_self	اوهان پاڻ کي رابطي طور شامل نٿا ڪري سگهو.
+msg_not_an_invite	هي Ghal Bol دعوت ناهي.
+msg_invite_too_long	دعوت جي لنڪ تمام ڊگهي آهي.
+msg_not_unlocked	ايپ ان لاڪ ناهي.
+msg_identity_not_unlocked	سڃاڻپ ان لاڪ ناهي.
+msg_delivery_stopped	پهچ بند آهي.
+msg_p2p_not_running	ڪالن لاءِ ڪنيڪشن هلي نٿو رهيو.
+msg_not_available	دستياب ناهي.
+msg_status_cleared	اسٽيٽس صاف ڪيو ويو
+msg_status_saved	اسٽيٽس محفوظ ٿيو: {status}
+msg_display_name_cleared	ڏيکاريل نالو صاف ڪيو ويو
+msg_display_name_saved	ڏيکاريل نالو محفوظ ٿيو — نين دعوتن ۾ اهو شامل هوندو
+msg_ttl_extended	TTL وڌايو ويو
+msg_no_log_lines	اڃا ڪو لاگ ناهي.
+msg_delivery_mailbox	پهچ جو ميل باڪس
+msg_delivery_connected	ڳنڍيل: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	حد: {used} / {total} ({percent}%)
+msg_delivery_stored	محفوظ ٿيل پيغام: {count}
+msg_alternate_path	Ghal Bol تائين پهچڻ لاءِ ٻيو رستو استعمال ٿي رهيو آهي.
+msg_no_network	نيٽ ورڪ ناهي — ڊوائيس آن لائن ٿيڻ تائين پيغام قطار ۾ رهندا.
+msg_network_blocked_locally	هي نيٽ ورڪ مقامي طور بلاڪ لڳي ٿو (Wi‑Fi لاگ ان يا DNS). پيغام قطار ۾ رهندا.
+msg_hosts_blocked	هن نيٽ ورڪ تي Ghal Bol سرور بلاڪ لڳن ٿا. جيڪڏهن Tor دستياب آهي ته ٻيو رستو آزمايو پيو وڃي.
+msg_delivery_offline	پهچ آف لائن — پيغام قطار ۾ آهي؛ ميل باڪس تائين پهچ ٿيڻ تي ٻئي شخص کي ملي ويندو.
+msg_delivery_offline_error	پهچ آف لائن — پيغام قطار ۾ آهي. {error}
+msg_queued_until_online	آن لائن ٿيڻ تائين قطار ۾
+msg_banner_incoming	ايندڙ ڪال · {name}
+msg_banner_calling	{name} کي ڪال ٿي رهي آهي…
+msg_banner_connecting	ڳنڍجي رهيو آهي · {name}
+msg_banner_voice	آواز ڪال · {name} · آخر کان آخر تائين انڪرپٽ ٿيل
+msg_banner_video	وڊيو ڪال · {name} · آخر کان آخر تائين انڪرپٽ ٿيل
+msg_calling	ڪال ٿي رهي آهي…
+msg_preview_voice	آواز پيغام {time}
+msg_preview_available	دستياب
+msg_preview_busy	مصروف
+msg_preview_away	پري
+msg_preview_in_call	ڪال تي
+msg_call_voice	آواز ڪال
+msg_call_video	وڊيو ڪال
+msg_call_missed_voice	مس ٿيل آواز ڪال
+msg_call_missed_video	مس ٿيل وڊيو ڪال
+msg_call_cancelled	{kind} · منسوخ
+msg_call_duration	{kind} · {time}

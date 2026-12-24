@@ -1,0 +1,386 @@
+# English — the source of every UI text (Ghal Bol). One key<TAB>text per line; {name} is a value the code puts in; \n is a line break.
+# Every other pack in this folder has exactly these keys, same placeholders. Keep Ghal Bol and ghalbol:// / URLs as written.
+
+# ——— Chrome ———
+unlock	Unlock
+new_chat	New chat
+my_invitation	My invitation
+join	Join
+contacts	Contacts
+blocked_short	Blocked
+delivery_short	Delivery
+app_log	App log
+private_key	Private key
+backup_short	Backup
+password_short	Password
+about_short	About
+language	Language
+lock	Lock
+log_out	Log out
+older_messages	Older messages
+voice_call	Voice call
+video_call	Video call
+accept	Accept
+mute	Mute
+end_call	End call
+block	Block
+voice_note	Voice note
+choose_file_short	Choose file
+send	Send
+scan_qr	Scan QR
+qr_picture	QR picture
+chats	Chats
+invite	Invite
+settings	Settings
+
+# ——— Sheets ———
+remove	Remove
+share	Share invitation
+paste	Paste invitation link
+paste_body	Paste a ghalbol:// or https://ghalbol.com/connect/ link.
+add	Add contact by public key
+add_body	The guest stores the host public key. The host does not need yours first.
+none	No contacts yet
+blocked	Blocked contacts
+blocked_empty	No blocked contacts. Paste a public key below to block someone already in your list.
+blocked_help	Paste a public key below and tap Toggle block to unblock.
+tap_to_resend	Tap to resend
+decline	Decline
+flip_camera	Flip camera
+camera_on	Camera on
+camera_off	Camera off
+delivery	Delivery storage
+log	App log
+key	Private key
+key_body	Enter your app password below, then show the key. Do this only in a private place.
+backup	Export backup
+backup_body	Saves the encrypted keystore. You still need your app password to unlock it on another device.
+password	Change password
+password_body	Type your current app password, then the new password twice. Older backups still use the old password, so export a new backup after this.
+about	About Ghal Bol
+about_body	End-to-end encrypted messenger. Each device keeps its own transcript.
+no_status	No status set
+save_backup	Save your backup
+save_backup_body	Save the encrypted backup before using chat. This identity cannot be recovered without it and your app password.
+back	Back
+join_go	Join
+add_go	Add contact
+add_short	Add
+toggle	Toggle block
+refresh	Refresh
+show_key	Show key
+save	Save backup
+change	Change password
+save_status	Save status
+speaker	Speaker
+speaker_off	Speaker off
+must_save	Save the backup before continuing.
+enter_password	Enter the app password for this backup first.
+choose_file	Choose a keystore backup file.
+press_back_again_exit	Press back again to exit
+added	Contact added
+saved_prefix	Saved
+
+# ——— Identity screen ———
+create_identity	Create identity
+import_identity	Import identity
+hint_unlock	Enter your password to unlock this device.
+hint_unlock_long	Enter your password to unlock this device. An app password encrypts your identity on this device and is never sent to a server.
+hint_create	Choose a password and algorithm. An app password encrypts your identity on this device and is never sent to a server.
+hint_import_key	Paste a private key and choose its algorithm (secp256k1, ed25519, or ecdsa-p256).
+import_existing_key	Import an existing key
+create_new_identity	Create a new identity
+password_hint	Password
+private_key_hex	Private key hex
+show	Show
+hide	Hide
+unlock_with_biometrics	Unlock with biometrics
+delete_identity	Delete identity on this device
+import_keystore_backup	Import keystore backup
+import_backup_body	Paste the full keystore JSON (the file saved as ghalbol-keystore.json). Use the same app password you enter on the unlock screen.
+import	Import
+choose_keystore_backup	Choose your keystore backup
+still_unlocking	Still unlocking…
+unlocking	Unlocking…
+waiting_for_biometrics	Waiting for biometrics…
+locked_hint	Enter your password to show chats. The network stays connected.
+save_backup_first_body	This identity exists only on this device until you export an encrypted backup. Save it, then keep the file and your app password together.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Search contacts…
+no_chats_yet	No chats yet
+no_chats_body	Scan a QR or paste an invitation to start a 1:1 chat.
+no_matches	No matches
+try_different_search	Try a different search.
+select_a_chat	Select a chat
+tap_to_open_chat	Tap to open chat
+you_key	You  {key}
+you	You
+contact	Contact
+unknown	Unknown
+message	Message
+no_messages_yet	No messages yet
+scan	Scan
+trust_unknown_text	You have not added this person yet.
+download	Download
+open	Open
+save_short	Save
+file	File
+downloaded	Downloaded
+downloading	Downloading…
+tap_download	Tap Download
+playing	Playing
+voice_note_secs	Voice note  {secs}s
+voice_note_progress	Voice note  {elapsed} / {total}
+release_to_send	{time} · release to send
+unmute	Unmute
+send_a_file	Send a file
+joining	Joining…
+contacts_pane_body	People you chat with. Add by public key, rename, or remove. Blocking is local to this device.
+nav_contacts	Contacts — add, rename, or remove by public key
+nav_blocked	Blocked contacts — people you blocked on this device
+contacts_help_no_chat	Open a chat first to rename or remove that contact. Type a new name in Display name, then Save to rename; leave the name empty and Save to remove.
+contacts_help_open_chat	Open chat: {key}\nType a new name in Display name → Save to rename.\nClear the name and Save to remove.
+
+# ——— Invite ———
+invite_pane_body	Share your invitation so a guest can store your public key and dial. You do not need theirs first.
+show_qr_invitation	Show QR invitation
+copy_invitation_link	Copy invitation link
+copy_public_key	Copy public key
+join_someone	Join someone
+nav_paste_invite	Paste invitation link or ghalbol:// URI
+nav_scan_invite	Scan invitation QR with camera
+nav_qr_picture	Join from QR picture — PNG or JPEG
+your_qr_invitation	Your QR invitation
+invite_qr_body	QR encodes your https://ghalbol.com invite (public key and display name). The other person taps Join and scans this code, or pastes the link.
+copy_link	Copy link
+invitation_link	Invitation link
+scan_body	Point the camera at a Ghal Bol invitation QR (https://ghalbol.com/connect/… or ghalbol://). Live preview below; scanning continues until an invite is read or you go Back.
+scan_again	Scan again
+choose_qr_picture	Choose a QR picture
+pictures	Pictures
+
+# ——— Settings ———
+your_identity	Your identity
+identity_blurb	QR and invitation links encode your identity public key — not IP addresses. After someone adds you, the app finds you via coordination, same Wi‑Fi, or when you connect to them.
+identity_detail	Namespace: {namespace}\nIdentity (share this):\n{key}
+display_name_title	Display name on invitations
+display_name_help	Optional name guests see when they scan your QR. Saved on this device.
+your_name_optional	Your name (optional)
+save_display_name	Save display name
+backup_title	Backup and private key
+nav_show_key	Show private key
+nav_export_backup	Export backup
+nav_change_password	Change password
+enable_biometric_unlock	Enable biometric unlock
+disable_biometric_unlock	Disable biometric unlock
+secret_help	App password is required to view the secret. Keep backups with your password.
+nav_language	Language — display language for this app
+nav_delivery	Delivery storage
+nav_log	App log — session diagnostics
+nav_about	Availability and About
+language_body	Choose the language for this app. Native names need the bundled script fonts.
+current_password	Current password
+new_password	New password
+confirm_new_password	Confirm new password
+paste_keystore_backup	Paste keystore JSON backup
+public_key	Public key
+display_name	Display name
+custom_status	Custom status
+status_available	Available
+status_busy	Busy
+status_away	Away
+status_in_call	In a call
+clear	Clear
+biometric_unlock	Biometric unlock
+biometric_body	Enter your app password, then confirm with fingerprint or face. Your password stays encrypted in Android Keystore; you can still unlock with your password any time.
+enable	Enable
+loading_delivery_mailbox	Loading delivery mailbox…
+extending_ttl	Extending TTL…
+changing_password	Changing password…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	New message
+notify_voice_message	Voice message
+notify_file	File
+notify_open_app	Open Ghal Bol
+notify_incoming_call	Incoming call
+notify_calling	{name} is calling
+notify_calling_tap_desktop	{name} is calling — tap to answer in Ghal Bol
+notify_unlock_to_receive	Enter your password to receive messages
+notify_boot_title	Ghal Bol is off — you can't receive messages or calls
+notify_boot_body	Your phone restarted, so Ghal Bol stopped. Tap here to open and unlock it. Until you do, new messages and calls will not reach you.
+notify_update_title	Ghal Bol was updated — open it to keep getting messages
+notify_update_body	The update closed Ghal Bol. Tap here to open and unlock it. Until you do, new messages and calls will not reach you.
+biometric_prompt_title	Unlock Ghal Bol
+biometric_prompt_subtitle	Confirm with biometrics
+biometric_use_password	Use password
+
+# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
+fmt_error_detail	{reason} ({detail})
+err_camera	The camera could not be used.
+err_video	Video could not be sent or shown.
+err_sound	Sound could not be recorded or played.
+err_voice_note	The voice message could not be recorded, sent or played.
+err_call	The call could not connect or continue.
+err_file	The file could not be sent, received or saved.
+err_picture	The picture could not be read.
+err_invite	This invitation could not be read.
+err_identity	Your identity could not be opened or saved.
+err_security	A security check failed.
+err_network	Could not reach the Ghal Bol network.
+err_message	The message could not be processed.
+err_storage	Could not read or write data on this device.
+err_other	Something went wrong.
+
+# ——— Messages: each text is the exact English the app or engine writes; {name} is a value ———
+msg_algorithm_line	Algorithm: {name}
+msg_app_password_required	App password is required.
+msg_app_password_too_long	App password is too long.
+msg_app_namespace_required	App namespace is required.
+msg_invalid_app_namespace	Invalid app namespace.
+msg_too_many_unlock_attempts	Too many unlock attempts. Try again shortly.
+msg_wrong_password	keystore crypto: decrypt failed (wrong password or corrupted data)
+msg_biometric_not_available	Biometric unlock is not available.
+msg_biometric_enabled	Biometric unlock enabled. You can unlock from the identity screen.
+msg_identity_deleted	Identity deleted from this device
+msg_backup_imported	Backup imported
+msg_backup_saved_path	Saved {path}. Keep this file and your app password. Older backups still use the password they were exported with.
+msg_backup_saved_downloads	Saved to Downloads as ghalbol-keystore.json (also kept under app files). Keep this file and your app password. Older backups still use the password they were exported with.
+msg_backup_file_too_large	Backup file is larger than {mb} MB
+msg_backup_paste_too_large	Backup paste is larger than {mb} MB
+msg_paste_keystore_backup	Paste the keystore JSON backup.
+msg_not_a_backup_json	That does not look like a Ghal Bol keystore backup JSON.
+msg_not_a_backup_file	That file is not a keystore backup JSON.
+msg_reveal_key_warning	Anyone with this key and your password can control this identity.
+msg_password_changed	Password changed. Export a new backup. Older backups still use the old password.
+msg_enter_current_and_new	Enter the current password and a new password.
+msg_passwords_do_not_match	New password and confirmation do not match.
+msg_choose_different_password	Choose a different password.
+msg_still_changing_password	Still changing password…
+msg_unlock_to_send	Unlock to send messages.
+msg_unlock_app_to_send	Unlock the app to send messages.
+msg_select_chat_first	Select a chat first
+msg_message_too_long	Message is too long (max {kb} KB).
+msg_could_not_load_chat	Could not load chat: {error}
+msg_network_error	Network: {error}
+msg_paste_invitation	Paste an invitation link.
+msg_join_in_progress	Join already in progress.
+msg_could_not_start_join	Could not start join.
+msg_joined	Joined {key}
+msg_contact_added	Contact added
+msg_added	Added
+msg_removed	Removed
+msg_renamed	Renamed
+msg_blocked	Blocked
+msg_unblocked	Unblocked
+msg_open_chat_first	Open a chat first, then rename or remove that contact.
+msg_invitation_link_empty	Invitation link is empty.
+msg_invitation_copied	Invitation copied
+msg_invitation_copied_join	Invitation copied. Paste it on the other device under Join.
+msg_public_key_copied	Public key copied
+msg_point_camera	Point the camera at an invitation QR…
+msg_scan_stopped	Scan stopped
+msg_no_picture_chosen	No picture chosen
+msg_no_picture_was_chosen	No picture was chosen.
+msg_no_file_chosen	No file was chosen.
+msg_no_qr_in_picture	No QR code in that picture
+msg_qr_scan_not_available	QR camera scan is not available on this device
+msg_qr_picture_not_available	QR picture decode is not available on this device
+msg_picture_too_large	picture is too large to scan
+msg_picture_resolution_too_high	picture resolution is too high to scan
+msg_empty_picture	empty picture
+msg_file_path_not_allowed	That file path is not allowed.
+msg_chosen_file_too_large	The chosen file is larger than {mb} MB
+msg_file_queued	File queued
+msg_downloading	Downloading
+msg_resent	Resent
+msg_opened	Opened
+msg_playing	Playing
+msg_stopped	Stopped
+msg_saved_to	Saved to {path}
+msg_saved_to_downloads_as	Saved to Downloads as {name}
+msg_could_not_save_attachment	Could not save attachment: {error}
+msg_attachment_missing	Attachment file is missing
+msg_attachment_too_large_to_save	Attachment file is too large to save
+msg_attachment_too_large	attachment file is too large
+msg_attachment_empty	attachment is empty
+msg_attachment_offer_expired	attachment offer expired
+msg_attachment_offer_not_found	attachment offer not found
+msg_attachment_fetch_in_progress	attachment fetch already in progress
+msg_file_not_on_device	That file is not on this device yet.
+msg_no_failed_to_resend	no failed message to resend
+msg_recording_too_short	Recording too short
+msg_recording_discarded	Recording discarded
+msg_recording_empty	recording is empty
+msg_voice_note_sent	Voice note sent
+msg_microphone_on	Microphone on
+msg_microphone_off	Microphone off
+msg_microphone_unavailable	Microphone unavailable
+msg_no_microphone	no microphone
+msg_no_speaker	no speaker
+msg_no_output_device	no default output device
+msg_no_camera	no camera
+msg_camera_still_stopping	Camera is still stopping — try again
+msg_camera_flip_android_only	Camera flip is only available on Android during a video call
+msg_no_video_camera_to_flip	No active video camera to flip
+msg_no_active_call	No active call
+msg_no_active_call_lower	no active call
+msg_no_incoming_call	No incoming call
+msg_no_call_to_accept	no call to accept
+msg_no_outgoing_call	no outgoing call
+msg_call_already_active	call already active with this contact
+msg_too_many_calls	too many active calls
+msg_peer_busy	busy
+msg_no_connect_session	no connect session to peer yet
+msg_no_connect_session_wait	no connect session to peer yet — wait until connected
+msg_message_empty	message is empty
+msg_message_body_empty	message body empty
+msg_public_key_invalid	public key is not valid
+msg_invalid_peer	invalid peer
+msg_invalid_recipient	invalid recipient
+msg_peer_is_self	peer identity must differ from local identity
+msg_not_an_invite	not a Ghal Bol connect invite
+msg_invite_too_long	invite URI too long
+msg_not_unlocked	not unlocked
+msg_identity_not_unlocked	identity not unlocked
+msg_delivery_stopped	delivery stopped
+msg_p2p_not_running	p2p not running
+msg_not_available	not available
+msg_status_cleared	Status cleared
+msg_status_saved	Status saved: {status}
+msg_display_name_cleared	Display name cleared
+msg_display_name_saved	Display name saved — new invitations include it
+msg_ttl_extended	TTL extended
+msg_no_log_lines	No log lines yet.
+msg_delivery_mailbox	Delivery mailbox
+msg_delivery_connected	Connected: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Quota: {used} / {total} ({percent}%)
+msg_delivery_stored	Stored messages: {count}
+msg_alternate_path	Using an alternate path to reach Ghal Bol.
+msg_no_network	No network — messages stay queued until the device is online.
+msg_network_blocked_locally	This network looks blocked locally (Wi‑Fi login or DNS). Messages stay queued.
+msg_hosts_blocked	Ghal Bol hosts look blocked on this network. Trying an alternate path if Tor is available.
+msg_delivery_offline	Delivery offline — message queued; peer will get it when the mailbox is reachable.
+msg_delivery_offline_error	Delivery offline — message queued. {error}
+msg_queued_until_online	Queued until online
+msg_banner_incoming	Incoming call · {name}
+msg_banner_calling	Calling {name}…
+msg_banner_connecting	Connecting · {name}
+msg_banner_voice	Voice call · {name} · End-to-end encrypted
+msg_banner_video	Video call · {name} · End-to-end encrypted
+msg_calling	Calling…
+
+# ——— Chat lines the engine writes (previews, call history, availability) ———
+msg_preview_voice	Voice message {time}
+msg_preview_available	Available
+msg_preview_busy	Busy
+msg_preview_away	Away
+msg_preview_in_call	In a call
+msg_call_voice	Voice call
+msg_call_video	Video call
+msg_call_missed_voice	Missed Voice call
+msg_call_missed_video	Missed Video call
+msg_call_cancelled	{kind} · cancelled
+msg_call_duration	{kind} · {time}

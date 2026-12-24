@@ -1,0 +1,385 @@
+# Xhosa — isiXhosa (xh). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Vula
+new_chat	Incoko entsha
+my_invitation	Isimemo sam
+join	Joyina
+contacts	Abaqhagamshelwano
+blocked_short	Ababhlokiweyo
+delivery_short	Ukuhanjiswa
+app_log	Ilog yosetyenziso
+private_key	Isitshixo sabucala
+backup_short	Ikopi yogcino
+password_short	Iphasiwedi
+about_short	Malunga
+language	Ulwimi
+lock	Tshixa
+log_out	Phuma
+older_messages	Imiyalezo emidala
+voice_call	Umnxeba welizwi
+video_call	Umnxeba wevidiyo
+accept	Yamkela
+mute	Thulisa
+end_call	Phelisa umnxeba
+block	Bhloka
+voice_note	Inowuthi yelizwi
+choose_file_short	Khetha ifayile
+send	Thumela
+scan_qr	Skena i-QR
+qr_picture	Umfanekiso we-QR
+chats	Iincoko
+invite	Mema
+settings	Iisetingi
+
+# ——— Sheets ———
+remove	Susa
+share	Yabelana ngesimemo
+paste	Ncamathisela ikhonkco lesimemo
+paste_body	Ncamathisela ikhonkco le-ghalbol:// okanye le-https://ghalbol.com/connect/.
+add	Yongeza umqhagamshelwano ngesitshixo sikawonke-wonke
+add_body	Undwendwe lugcina isitshixo sikawonke-wonke somamkeli. Umamkeli akasidingi esakho kuqala.
+none	Akukabikho baqhagamshelwano
+blocked	Abaqhagamshelwano ababhlokiweyo
+blocked_empty	Akukho baqhagamshelwano babhlokiweyo. Ncamathisela isitshixo sikawonke-wonke apha ngezantsi ukuze ubhloke umntu osele ekuluhlu lwakho.
+blocked_help	Ncamathisela isitshixo sikawonke-wonke apha ngezantsi uze ucofe Bhloka/vula ukuze uvule.
+tap_to_resend	Cofa ukuze uthumele kwakhona
+decline	Yala
+flip_camera	Jika ikhamera
+camera_on	Ikhamera ivuliwe
+camera_off	Ikhamera icinyiwe
+delivery	Ugcino lokuhanjiswa
+log	Ilog yosetyenziso
+key	Isitshixo sabucala
+key_body	Faka iphasiwedi yosetyenziso apha ngezantsi, uze ubonise isitshixo. Yenza oku kuphela kwindawo efihlakeleyo.
+backup	Thumela ngaphandle ikopi yogcino
+backup_body	Igcina indawo yezitshixo efihliweyo. Usayidinga iphasiwedi yosetyenziso ukuze uyivule kwesinye isixhobo.
+password	Tshintsha iphasiwedi
+password_body	Chwetheza iphasiwedi yosetyenziso yangoku, uze uchwetheze entsha kabini. Iikopi zogcino ezindala zisasebenzisa iphasiwedi endala, ngoko thumela ngaphandle ikopi yogcino entsha emva koku.
+about	Malunga ne-Ghal Bol
+about_body	Inkqubo yemiyalezo efihliweyo ukusuka esiphelweni ukuya esiphelweni. Isixhobo ngasinye sigcina imbali yaso yencoko.
+no_status	Akukho meko imisiweyo
+save_backup	Gcina ikopi yogcino yakho
+save_backup_body	Gcina ikopi yogcino efihliweyo phambi kokusebenzisa incoko. Esi sazisi asinakubuyiselwa ngaphandle kwayo kunye nephasiwedi yosetyenziso.
+back	Emva
+join_go	Joyina
+add_go	Yongeza umqhagamshelwano
+add_short	Yongeza
+toggle	Bhloka/vula
+refresh	Hlaziya
+show_key	Bonisa isitshixo
+save	Gcina ikopi yogcino
+change	Tshintsha iphasiwedi
+save_status	Gcina imeko
+speaker	Isandisi-lizwi
+speaker_off	Isandisi-lizwi sicinyiwe
+must_save	Gcina ikopi yogcino phambi kokuqhubeka.
+enter_password	Faka kuqala iphasiwedi yosetyenziso yale kopi yogcino.
+choose_file	Khetha ifayile yekopi yogcino yezitshixo.
+press_back_again_exit	Cofa Emva kwakhona ukuze uphume
+added	Umqhagamshelwano wongeziwe
+saved_prefix	Kugciniwe
+
+# ——— Identity screen ———
+create_identity	Yenza isazisi
+import_identity	Ngenisa isazisi
+hint_unlock	Faka iphasiwedi yakho ukuze uvule esi sixhobo.
+hint_unlock_long	Faka iphasiwedi yakho ukuze uvule esi sixhobo. Iphasiwedi yosetyenziso ifihla isazisi sakho kwesi sixhobo kwaye ayize ithunyelwe kwiseva.
+hint_create	Khetha iphasiwedi kunye ne-algorithm. Iphasiwedi yosetyenziso ifihla isazisi sakho kwesi sixhobo kwaye ayize ithunyelwe kwiseva.
+hint_import_key	Ncamathisela isitshixo sabucala uze ukhethe i-algorithm yaso (secp256k1, ed25519, okanye ecdsa-p256).
+import_existing_key	Ngenisa isitshixo esele sikhona
+create_new_identity	Yenza isazisi esitsha
+password_hint	Iphasiwedi
+private_key_hex	Isitshixo sabucala (hex)
+show	Bonisa
+hide	Fihla
+unlock_with_biometrics	Vula nge-biometric
+delete_identity	Cima isazisi kwesi sixhobo
+import_keystore_backup	Ngenisa ikopi yogcino yezitshixo
+import_backup_body	Ncamathisela yonke i-JSON yezitshixo (ifayile egcinwe njenge-ghalbol-keystore.json). Sebenzisa iphasiwedi yosetyenziso efanayo oyifaka kwiskrini sokuvula.
+import	Ngenisa
+choose_keystore_backup	Khetha ikopi yogcino yezitshixo
+still_unlocking	Kusavulwa…
+unlocking	Kuyavulwa…
+waiting_for_biometrics	Kulindwe i-biometric…
+locked_hint	Faka iphasiwedi yakho ukuze ubone iincoko. Inethiwekhi ihlala iqhagamshelwe.
+save_backup_first_body	Esi sazisi sikhona kwesi sixhobo kuphela de uthumele ngaphandle ikopi yogcino efihliweyo. Yigcine, uze ugcine ifayile kunye nephasiwedi yosetyenziso ndawonye.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Khangela abaqhagamshelwano…
+no_chats_yet	Akukabikho ncoko
+no_chats_body	Skena i-QR okanye uncamathisele isimemo ukuze uqale incoko ye-1:1.
+no_matches	Akukho zifanayo
+try_different_search	Zama ukukhangela okwahlukileyo.
+select_a_chat	Khetha incoko
+tap_to_open_chat	Cofa ukuze uvule incoko
+you_key	Wena  {key}
+you	Wena
+contact	Umqhagamshelwano
+unknown	Akaziwa
+message	Umyalezo
+no_messages_yet	Akukabikho miyalezo
+scan	Skena
+trust_unknown_text	Akukamongezi lo mntu.
+download	Khuphela
+open	Vula
+save_short	Gcina
+file	Ifayile
+downloaded	Kukhutshelwe
+downloading	Kuyakhutshelwa…
+tap_download	Cofa Khuphela
+playing	Kuyadlala
+voice_note_secs	Inowuthi yelizwi  {secs}s
+voice_note_progress	Inowuthi yelizwi  {elapsed} / {total}
+release_to_send	{time} · yeka ukuze uthumele
+unmute	Susa ukuthulisa
+send_a_file	Thumela ifayile
+joining	Kuyajoyinwa…
+contacts_pane_body	Abantu oncokola nabo. Yongeza ngesitshixo sikawonke-wonke, thiya ngokutsha, okanye susa. Ukubhloka kusebenza kwesi sixhobo kuphela.
+nav_contacts	Abaqhagamshelwano — yongeza, thiya ngokutsha, okanye susa ngesitshixo sikawonke-wonke
+nav_blocked	Abaqhagamshelwano ababhlokiweyo — abantu obabhlokileyo kwesi sixhobo
+contacts_help_no_chat	Vula incoko kuqala ukuze uthiye ngokutsha okanye ususe loo mqhagamshelwano. Chwetheza igama elitsha kwi-Igama eliboniswayo, uze ucofe Gcina ukuze uthiye ngokutsha; shiya igama lingenanto uze ucofe Gcina ukuze ususe.
+contacts_help_open_chat	Incoko evuliweyo: {key}\nChwetheza igama elitsha kwi-Igama eliboniswayo → Gcina ukuze uthiye ngokutsha.\nCima igama uze ucofe Gcina ukuze ususe.
+
+# ——— Invite ———
+invite_pane_body	Yabelana ngesimemo sakho ukuze undwendwe lugcine isitshixo sakho sikawonke-wonke kwaye lukutsalele umnxeba. Akusidingi esabo kuqala.
+show_qr_invitation	Bonisa isimemo se-QR
+copy_invitation_link	Kopa ikhonkco lesimemo
+copy_public_key	Kopa isitshixo sikawonke-wonke
+join_someone	Joyina umntu
+nav_paste_invite	Ncamathisela ikhonkco lesimemo okanye i-ghalbol:// URI
+nav_scan_invite	Skena i-QR yesimemo ngekhamera
+nav_qr_picture	Joyina ngomfanekiso we-QR — PNG okanye JPEG
+your_qr_invitation	Isimemo sakho se-QR
+invite_qr_body	I-QR iqulathe isimemo sakho se-https://ghalbol.com (isitshixo sikawonke-wonke kunye negama eliboniswayo). Omnye umntu ucofa Joyina aze askene le khowudi, okanye ancamathisele ikhonkco.
+copy_link	Kopa ikhonkco
+invitation_link	Ikhonkco lesimemo
+scan_body	Jolisa ikhamera kwi-QR yesimemo se-Ghal Bol (https://ghalbol.com/connect/… okanye ghalbol://). Umboniso ngqo ungezantsi; ukuskena kuyaqhubeka de kufundwe isimemo okanye ubuyele Emva.
+scan_again	Skena kwakhona
+choose_qr_picture	Khetha umfanekiso we-QR
+pictures	Imifanekiso
+
+# ——— Settings ———
+your_identity	Isazisi sakho
+identity_blurb	I-QR namakhonkco ezimemo aqulathe isitshixo sikawonke-wonke sesazisi sakho — hayi iidilesi ze-IP. Emva kokuba umntu ekongezile, usetyenziso lukufumana ngolungelelwaniso, nge-Wi‑Fi enye, okanye xa uqhagamshela kubo.
+identity_detail	Indawo yegama: {namespace}\nIsazisi (yabelana ngesi):\n{key}
+display_name_title	Igama eliboniswayo kwizimemo
+display_name_help	Igama ongalikhetha elibonwa ziindwendwe xa zisekena i-QR yakho. Ligcinwe kwesi sixhobo.
+your_name_optional	Igama lakho (ukhetho)
+save_display_name	Gcina igama eliboniswayo
+backup_title	Ikopi yogcino nesitshixo sabucala
+nav_show_key	Bonisa isitshixo sabucala
+nav_export_backup	Thumela ngaphandle ikopi yogcino
+nav_change_password	Tshintsha iphasiwedi
+enable_biometric_unlock	Vula ukuvula nge-biometric
+disable_biometric_unlock	Cima ukuvula nge-biometric
+secret_help	Iphasiwedi yosetyenziso iyafuneka ukuze ubone imfihlo. Gcina iikopi zogcino kunye nephasiwedi yakho.
+nav_language	Ulwimi — ulwimi lokubonisa losetyenziso
+nav_delivery	Ugcino lokuhanjiswa
+nav_log	Ilog yosetyenziso — uhlolo lweseshoni
+nav_about	Ukufumaneka kunye Malunga
+language_body	Khetha ulwimi losetyenziso. Amagama emveli afuna iifonti zemibhalo ezifakiweyo.
+current_password	Iphasiwedi yangoku
+new_password	Iphasiwedi entsha
+confirm_new_password	Qinisekisa iphasiwedi entsha
+paste_keystore_backup	Ncamathisela ikopi yogcino ye-JSON yezitshixo
+public_key	Isitshixo sikawonke-wonke
+display_name	Igama eliboniswayo
+custom_status	Imeko yakho
+status_available	Ukhona
+status_busy	Uxakekile
+status_away	Akakho
+status_in_call	Usemnxebeni
+clear	Cima
+biometric_unlock	Ukuvula nge-biometric
+biometric_body	Faka iphasiwedi yosetyenziso, uze uqinisekise ngomnwe okanye ngobuso. Iphasiwedi yakho ihlala ifihliwe kwi-Android Keystore; usenokuvula ngephasiwedi yakho nanini na.
+enable	Vula
+loading_delivery_mailbox	Ilayisha ibhokisi leposi lokuhanjiswa…
+extending_ttl	Yandisa i-TTL…
+changing_password	Itshintsha iphasiwedi…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Umyalezo omtsha
+notify_voice_message	Umyalezo welizwi
+notify_file	Ifayile
+notify_open_app	Vula i-Ghal Bol
+notify_incoming_call	Umnxeba ongenayo
+notify_calling	U-{name} uyakufowunela
+notify_calling_tap_desktop	U-{name} uyakufowunela — cofa ukuze uphendule kwi-Ghal Bol
+notify_unlock_to_receive	Faka iphasiwedi yakho ukuze ufumane imiyalezo
+notify_boot_title	I-Ghal Bol icinyiwe — awunakufumana miyalezo okanye minxeba
+notify_boot_body	Ifowuni yakho iqalise kwakhona, ngoko i-Ghal Bol imile. Cofa apha ukuze uyivule uze uyivule ngephasiwedi. Ude ukwenze oko, imiyalezo emitsha neminxeba ayizukufika kuwe.
+notify_update_title	I-Ghal Bol ihlaziyiwe — yivule ukuze uqhubeke ufumana imiyalezo
+notify_update_body	Uhlaziyo luvale i-Ghal Bol. Cofa apha ukuze uyivule uze uyivule ngephasiwedi. Ude ukwenze oko, imiyalezo emitsha neminxeba ayizukufika kuwe.
+biometric_prompt_title	Vula i-Ghal Bol
+biometric_prompt_subtitle	Qinisekisa nge-biometric
+biometric_use_password	Sebenzisa iphasiwedi
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Ikhamera ayikwazanga ukusetyenziswa.
+err_video	Ividiyo ayikwazanga ukuthunyelwa okanye ukuboniswa.
+err_sound	Isandi asikwazanga ukurekhodwa okanye ukudlalwa.
+err_voice_note	Umyalezo welizwi awukwazanga ukurekhodwa, ukuthunyelwa okanye ukudlalwa.
+err_call	Umnxeba awukwazanga ukuqhagamshela okanye ukuqhubeka.
+err_file	Ifayile ayikwazanga ukuthunyelwa, ukufunyanwa okanye ukugcinwa.
+err_picture	Umfanekiso awukwazanga ukufundwa.
+err_invite	Esi simemo asikwazanga ukufundwa.
+err_identity	Isazisi sakho asikwazanga ukuvulwa okanye ukugcinwa.
+err_security	Uhlolo lokhuseleko aluphumelelanga.
+err_network	Ayikwazanga ukufikelela kwinethiwekhi ye-Ghal Bol.
+err_message	Umyalezo awukwazanga ukuqhutyelwa.
+err_storage	Ayikwazanga ukufunda okanye ukubhala idatha kwesi sixhobo.
+err_other	Kukho into engahambanga kakuhle.
+
+# ——— Messages ———
+msg_algorithm_line	I-algorithm: {name}
+msg_app_password_required	Iphasiwedi yosetyenziso iyafuneka.
+msg_app_password_too_long	Iphasiwedi yosetyenziso inde kakhulu.
+msg_app_namespace_required	Indawo yegama yosetyenziso iyafuneka.
+msg_invalid_app_namespace	Indawo yegama yosetyenziso engasebenziyo.
+msg_too_many_unlock_attempts	Imizamo yokuvula mininzi kakhulu. Zama kwakhona kungekudala.
+msg_wrong_password	Iphasiwedi engalunganga, okanye idatha egciniweyo yonakele.
+msg_biometric_not_available	Ukuvula nge-biometric akufumaneki.
+msg_biometric_enabled	Ukuvula nge-biometric kuvuliwe. Ungavula kwiskrini sesazisi.
+msg_identity_deleted	Isazisi sicinyiwe kwesi sixhobo
+msg_backup_imported	Ikopi yogcino ingenisiwe
+msg_backup_saved_path	Kugcinwe ku-{path}. Gcina le fayile kunye nephasiwedi yosetyenziso. Iikopi zogcino ezindala zisasebenzisa iphasiwedi ezathunyelwa ngayo.
+msg_backup_saved_downloads	Kugcinwe kwi-Okukhutshelweyo njenge-ghalbol-keystore.json (kwagcinwa nakwiifayile zosetyenziso). Gcina le fayile kunye nephasiwedi yosetyenziso. Iikopi zogcino ezindala zisasebenzisa iphasiwedi ezathunyelwa ngayo.
+msg_backup_file_too_large	Ifayile yekopi yogcino inkulu kune-{mb} MB
+msg_backup_paste_too_large	Ikopi yogcino encamathiselweyo inkulu kune-{mb} MB
+msg_paste_keystore_backup	Ncamathisela ikopi yogcino ye-JSON yezitshixo.
+msg_not_a_backup_json	Oko akubonakali njengekopi yogcino ye-JSON yezitshixo ze-Ghal Bol.
+msg_not_a_backup_file	Loo fayile ayiyokopi yogcino ye-JSON yezitshixo.
+msg_reveal_key_warning	Nabani na onesi sitshixo nephasiwedi yakho angalawula esi sazisi.
+msg_password_changed	Iphasiwedi itshintshiwe. Thumela ngaphandle ikopi yogcino entsha. Iikopi zogcino ezindala zisasebenzisa iphasiwedi endala.
+msg_enter_current_and_new	Faka iphasiwedi yangoku kunye nephasiwedi entsha.
+msg_passwords_do_not_match	Iphasiwedi entsha kunye nesiqinisekiso azifani.
+msg_choose_different_password	Khetha iphasiwedi eyahlukileyo.
+msg_still_changing_password	Isatshintsha iphasiwedi…
+msg_unlock_to_send	Vula ukuze uthumele imiyalezo.
+msg_unlock_app_to_send	Vula usetyenziso ukuze uthumele imiyalezo.
+msg_select_chat_first	Khetha incoko kuqala
+msg_message_too_long	Umyalezo mde kakhulu (ubuninzi yi-{kb} KB).
+msg_could_not_load_chat	Ayikwazanga ukulayisha incoko: {error}
+msg_network_error	Inethiwekhi: {error}
+msg_paste_invitation	Ncamathisela ikhonkco lesimemo.
+msg_join_in_progress	Ukujoyina sele kuqhubeka.
+msg_could_not_start_join	Ayikwazanga ukuqalisa ukujoyina.
+msg_joined	Ujoyine {key}
+msg_contact_added	Umqhagamshelwano wongeziwe
+msg_added	Kongeziwe
+msg_removed	Kususiwe
+msg_renamed	Kuthiywe ngokutsha
+msg_blocked	Ubhlokiwe
+msg_unblocked	Akasabhlokwanga
+msg_open_chat_first	Vula incoko kuqala, uze uthiye ngokutsha okanye ususe loo mqhagamshelwano.
+msg_invitation_link_empty	Ikhonkco lesimemo alinanto.
+msg_invitation_copied	Isimemo sikopiwe
+msg_invitation_copied_join	Isimemo sikopiwe. Sincamathisele kwesinye isixhobo phantsi kwe-Joyina.
+msg_public_key_copied	Isitshixo sikawonke-wonke sikopiwe
+msg_point_camera	Jolisa ikhamera kwi-QR yesimemo…
+msg_scan_stopped	Ukuskena kumisiwe
+msg_no_picture_chosen	Akukho mfanekiso ukhethiweyo
+msg_no_picture_was_chosen	Akukho mfanekiso ukhethiweyo.
+msg_no_file_chosen	Akukho fayile ikhethiweyo.
+msg_no_qr_in_picture	Akukho khowudi ye-QR kuloo mfanekiso
+msg_qr_scan_not_available	Ukuskena i-QR ngekhamera akufumaneki kwesi sixhobo
+msg_qr_picture_not_available	Ukufunda i-QR emfanekisweni akufumaneki kwesi sixhobo
+msg_picture_too_large	Umfanekiso mkhulu kakhulu ukuba uskenwe.
+msg_picture_resolution_too_high	Ucaco lomfanekiso luphezulu kakhulu ukuba uskenwe.
+msg_empty_picture	Umfanekiso awunanto.
+msg_file_path_not_allowed	Loo ndlela yefayile ayivumelekanga.
+msg_chosen_file_too_large	Ifayile ekhethiweyo inkulu kune-{mb} MB
+msg_file_queued	Ifayile isemgceni
+msg_downloading	Kuyakhutshelwa
+msg_resent	Kuthunyelwe kwakhona
+msg_opened	Kuvuliwe
+msg_playing	Kuyadlala
+msg_stopped	Kumisiwe
+msg_saved_to	Kugcinwe ku-{path}
+msg_saved_to_downloads_as	Kugcinwe kwi-Okukhutshelweyo njenge-{name}
+msg_could_not_save_attachment	Ayikwazanga ukugcina isincamathiselo: {error}
+msg_attachment_missing	Ifayile encamathiselweyo ayifumaneki
+msg_attachment_too_large_to_save	Ifayile encamathiselweyo inkulu kakhulu ukuba igcinwe
+msg_attachment_too_large	Ifayile encamathiselweyo inkulu kakhulu.
+msg_attachment_empty	Isincamathiselo asinanto.
+msg_attachment_offer_expired	Isincamathiselo asisafumaneki.
+msg_attachment_offer_not_found	Isincamathiselo asifunyanwanga.
+msg_attachment_fetch_in_progress	Isincamathiselo sele sikhutshelwa.
+msg_file_not_on_device	Loo fayile ayikabikho kwesi sixhobo.
+msg_no_failed_to_resend	Akukho myalezo usileleyo onokuthunyelwa kwakhona.
+msg_recording_too_short	Okurekhodiweyo kufutshane kakhulu
+msg_recording_discarded	Okurekhodiweyo kulahliwe
+msg_recording_empty	Okurekhodiweyo akunanto.
+msg_voice_note_sent	Inowuthi yelizwi ithunyelwe
+msg_microphone_on	Imayikrofoni ivuliwe
+msg_microphone_off	Imayikrofoni icinyiwe
+msg_microphone_unavailable	Imayikrofoni ayifumaneki
+msg_no_microphone	Akukho mayikrofoni ifunyenweyo.
+msg_no_speaker	Akukho sandisi-lizwi sifunyenweyo.
+msg_no_output_device	Akukho sixhobo sesandi sifunyenweyo.
+msg_no_camera	Akukho khamera ifunyenweyo.
+msg_camera_still_stopping	Ikhamera isamiswa — zama kwakhona
+msg_camera_flip_android_only	Ukujika ikhamera kufumaneka kwi-Android kuphela ngexesha lomnxeba wevidiyo
+msg_no_video_camera_to_flip	Akukho khamera yevidiyo esebenzayo onokuyijika
+msg_no_active_call	Akukho mnxeba usebenzayo
+msg_no_active_call_lower	Akukho mnxeba usebenzayo.
+msg_no_incoming_call	Akukho mnxeba ungenayo
+msg_no_call_to_accept	Akukho mnxeba onokuwamkela.
+msg_no_outgoing_call	Akukho mnxeba uphumayo.
+msg_call_already_active	Sele kukho umnxeba nalo mqhagamshelwano.
+msg_too_many_calls	Iminxeba esebenzayo mininzi kakhulu.
+msg_peer_busy	Omnye umntu uxakekile.
+msg_no_connect_session	Akukaqhagamshelani nomnye umntu.
+msg_no_connect_session_wait	Akukaqhagamshelani nomnye umntu — linda de niqhagamshelane.
+msg_message_empty	Umyalezo awunanto.
+msg_message_body_empty	Umyalezo awunambhalo.
+msg_public_key_invalid	Isitshixo sikawonke-wonke asisebenzi.
+msg_invalid_peer	Umqhagamshelwano ongasebenziyo.
+msg_invalid_recipient	Umamkeli ongasebenziyo.
+msg_peer_is_self	Akunakuzisebenzisa wena njengomqhagamshelwano.
+msg_not_an_invite	Esi ayisosimemo se-Ghal Bol.
+msg_invite_too_long	Ikhonkco lesimemo lide kakhulu.
+msg_not_unlocked	Usetyenziso aluvulwanga.
+msg_identity_not_unlocked	Isazisi sakho asivulwanga.
+msg_delivery_stopped	Ukuhanjiswa kumisiwe.
+msg_p2p_not_running	Uqhagamshelwano nezinye izixhobo alusebenzi.
+msg_not_available	Akufumaneki.
+msg_status_cleared	Imeko icinyiwe
+msg_status_saved	Imeko igciniwe: {status}
+msg_display_name_cleared	Igama eliboniswayo licinyiwe
+msg_display_name_saved	Igama eliboniswayo ligciniwe — izimemo ezitsha ziya kuliquka
+msg_ttl_extended	I-TTL yandisiwe
+msg_no_log_lines	Akukabikho migca yelog.
+msg_delivery_mailbox	Ibhokisi leposi lokuhanjiswa
+msg_delivery_connected	Kuqhagamshelwe: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Isabelo: {used} / {total} ({percent}%)
+msg_delivery_stored	Imiyalezo egciniweyo: {count}
+msg_alternate_path	Kusetyenziswa enye indlela yokufikelela kwi-Ghal Bol.
+msg_no_network	Akukho nethiwekhi — imiyalezo ihlala emgceni de isixhobo siqhagamshelwe.
+msg_network_blocked_locally	Le nethiwekhi ibonakala ibhlokiwe apha (ukungena kwi-Wi‑Fi okanye i-DNS). Imiyalezo ihlala emgceni.
+msg_hosts_blocked	Iiseva ze-Ghal Bol zibonakala zibhlokiwe kule nethiwekhi. Kuzanywa enye indlela ukuba i-Tor iyafumaneka.
+msg_delivery_offline	Ukuhanjiswa akuqhagamshelwanga — umyalezo usemgceni; omnye umntu uya kuwufumana xa ibhokisi leposi lifikeleleka.
+msg_delivery_offline_error	Ukuhanjiswa akuqhagamshelwanga — umyalezo usemgceni. {error}
+msg_queued_until_online	Usemgceni de uqhagamshelwe
+msg_banner_incoming	Umnxeba ongenayo · {name}
+msg_banner_calling	Ifowunela u-{name}…
+msg_banner_connecting	Iyaqhagamshela · {name}
+msg_banner_voice	Umnxeba welizwi · {name} · Ufihliwe ukusuka esiphelweni ukuya esiphelweni
+msg_banner_video	Umnxeba wevidiyo · {name} · Ufihliwe ukusuka esiphelweni ukuya esiphelweni
+msg_calling	Iyafowuna…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Umyalezo welizwi {time}
+msg_preview_available	Ukhona
+msg_preview_busy	Uxakekile
+msg_preview_away	Akakho
+msg_preview_in_call	Usemnxebeni
+msg_call_voice	Umnxeba welizwi
+msg_call_video	Umnxeba wevidiyo
+msg_call_missed_voice	Umnxeba welizwi ongaphendulwanga
+msg_call_missed_video	Umnxeba wevidiyo ongaphendulwanga
+msg_call_cancelled	{kind} · urhoxisiwe
+msg_call_duration	{kind} · {time}

@@ -1,0 +1,150 @@
+//! H.264 Annex-B helpers for platform codecs: find NAL units, read the picture size.
+
+fn find_start_code(data: &[u8], from: usize) -> Option<(usize, usize)> {
+    let at = data.get(from..)?.windows(3).position(|w| w == [0, 0, 1])? + from;
+    // The four-byte form has one more zero in front.
+    if at > from && data[at - 1] == 0 {
+        Some((at - 1, 4))
+    } else {
+        Some((at, 3))
+    }
+}
+
+/// First NAL unit of type `wanted` (header byte + payload, no start code).
+pub fn find_nal(annexb: &[u8], wanted: u8) -> Option<&[u8]> {
+    let (mut at, mut len) = find_start_code(annexb, 0)?;
+    loop {
+        let start = at + len;
+        let next = find_start_code(annexb, start);
+        let nal = &annexb[start..next.map_or(annexb.len(), |(p, _)| p)];
+        if nal.first().is_some_and(|b| b & 0x1F == wanted) {
+            return Some(nal);
+        }
+        (at, len) = next?;
+    }
+}
+
+struct Bits {
+    data: Vec<u8>,
+    at: usize,
+}
+
+impl Bits {
+    fn bit(&mut self) -> Option<u32> {
+        let byte = *self.data.get(self.at / 8)?;
+        let bit = (byte >> (7 - self.at % 8)) & 1;
+        self.at += 1;
+        Some(u32::from(bit))
+    }
+
+    fn bits(&mut self, n: u32) -> Option<u32> {
+        (0..n).try_fold(0, |v, _| Some(v << 1 | self.bit()?))
+    }
+
+    /// Exp-Golomb, unsigned. The signed form has the same length.
+    fn ue(&mut self) -> Option<u32> {
+        let mut zeros = 0;
+        while self.bit()? == 0 {
+            zeros += 1;
+            if zeros > 31 {
+                return None;
+            }
+        }
+        Some((1u32 << zeros) - 1 + self.bits(zeros)?)
+    }
+}
+
+/// Picture size (after cropping) in a sequence parameter set, for 4:2:0 video.
+pub fn sps_picture_size(sps: &[u8]) -> Option<(usize, usize)> {
+    let mut data = Vec::with_capacity(sps.len());
+    for &b in sps.get(1..)? {
+        // `00 00 03` escapes a start code inside the payload.
+        if b == 3 && data.ends_with(&[0, 0]) {
+            continue;
+        }
+        data.push(b);
+    }
+    let mut r = Bits { data, at: 0 };
+    let profile = r.bits(8)?;
+    r.bits(16)?;
+    r.ue()?;
+    if matches!(profile, 100 | 110 | 122 | 244 | 44 | 83 | 86 | 118 | 128 | 138 | 139 | 134 | 135) {
+        let chroma = r.ue()?;
+        r.ue()?;
+        r.ue()?;
+        r.bit()?;
+        // Calls use 4:2:0 without custom scaling lists.
+        if chroma != 1 || r.bit()? == 1 {
+            return None;
+        }
+    }
+    r.ue()?;
+    match r.ue()? {
+        0 => {
+            r.ue()?;
+        }
+        1 => {
+            r.bit()?;
+            r.ue()?;
+            r.ue()?;
+            for _ in 0..r.ue()?.min(255) {
+                r.ue()?;
+            }
+        }
+        _ => {}
+    }
+    r.ue()?;
+    r.bit()?;
+    let width_mbs = r.ue()?.checked_add(1)?;
+    let height_units = r.ue()?.checked_add(1)?;
+    let fields = 2 - r.bit()?;
+    if fields == 2 {
+        r.bit()?;
+    }
+    r.bit()?;
+    let mut crop = [0u32; 4];
+    if r.bit()? == 1 {
+        for c in &mut crop {
+            *c = r.ue()?;
+        }
+    }
+    let [left, right, top, bottom] = crop;
+    let width = width_mbs
+        .checked_mul(16)?
+        .checked_sub(left.checked_add(right)?.checked_mul(2)?)?;
+    let height = height_units
+        .checked_mul(16 * fields)?
+        .checked_sub(top.checked_add(bottom)?.checked_mul(2 * fields)?)?;
+    (width > 0 && height > 0 && width.max(height) <= 4096)
+        .then_some((width as usize, height as usize))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::codec::{RawVideoFrame, VideoEncoder};
+    use super::super::codec_h264::H264Encoder;
+    use super::*;
+
+    #[test]
+    fn reads_the_size_the_encoder_wrote() {
+        for (w, h) in [(640usize, 480usize), (1280, 720), (720, 1280), (640, 360)] {
+            let frame = RawVideoFrame {
+                width: w as u32,
+                height: h as u32,
+                data: vec![128; w * h * 3 / 2],
+            };
+            let coded = H264Encoder::new().unwrap().encode(&frame, true).unwrap();
+            let sps = find_nal(&coded[0].data, 7).unwrap();
+            assert_eq!(sps_picture_size(sps), Some((w, h)));
+            assert!(find_nal(&coded[0].data, 8).is_some());
+        }
+    }
+
+    #[test]
+    fn broken_input_is_no_size() {
+        assert_eq!(find_nal(&[], 7), None);
+        assert_eq!(find_nal(&[0, 0, 1], 7), None);
+        assert_eq!(sps_picture_size(&[0x67]), None);
+        assert_eq!(sps_picture_size(&[0x67, 66, 0, 30, 0, 0, 0, 0, 0]), None);
+    }
+}

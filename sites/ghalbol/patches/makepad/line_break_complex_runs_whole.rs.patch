@@ -1,0 +1,104 @@
+--- a/draw/src/text/layouter.rs
++++ b/draw/src/text/layouter.rs
+@@ -883,6 +883,8 @@
+ /// punctuation (`(` `[` etc.) is merged into the following segment so it
+ /// won't be stranded at the end of a line.
+ fn merge_segments_for_line_breaking(text: &str, lens: &mut Vec<usize>) {
++    merge_complex_context_runs(text, lens);
++
+     // Pass 1: Merge "no-break-before" segments (trailing/closing punctuation)
+     // into the preceding segment.
+     if lens.len() >= 2 {
+@@ -920,6 +922,38 @@
+     }
+ }
+ 
++/// Keeps a run of a script written without spaces between words (Thai, Lao,
++/// Khmer, Burmese: UAX #14 class SA) whole between its spaces and zero-width
++/// spaces, like any word. Word bounds (UAX #29) have no word dictionary and
++/// split such a run between every two grapheme clusters, so a row could end
++/// inside a word (`ไม่มีเบอ` / `ร์โทร`). A zero-width space stays with the
++/// segment before it: the break it marks comes after it (UAX #14 LB7), not
++/// at the start of the next row. A run wider than a whole row still breaks
++/// between grapheme clusters: `layout_by_word` falls back to
++/// `layout_by_grapheme` for a segment an empty row cannot hold.
++fn merge_complex_context_runs(text: &str, lens: &mut Vec<usize>) {
++    use unicode_linebreak::{break_property, BreakClass};
++
++    let is_complex =
++        |c: Option<char>| c.is_some_and(|c| break_property(c as u32) == BreakClass::ComplexContext);
++    let mut i = 1;
++    let mut byte_offset = lens.first().copied().unwrap_or(0);
++    while i < lens.len() {
++        let seg_end = byte_offset + lens[i];
++        let prev_text = &text[byte_offset - lens[i - 1]..byte_offset];
++        let seg_text = &text[byte_offset..seg_end];
++        if seg_text.chars().all(|c| c == '\u{200B}')
++            || (is_complex(prev_text.chars().next_back()) && is_complex(seg_text.chars().next()))
++        {
++            lens[i - 1] += lens[i];
++            lens.remove(i);
++        } else {
++            i += 1;
++        }
++        byte_offset = seg_end;
++    }
++}
++
+ /// Characters before which a line break should not occur (UAX#14 classes
+ /// CL, CP, EX, IS and common typographic conventions).
+ fn is_no_break_before_char(c: char) -> bool {
+@@ -1571,6 +1605,53 @@
+         assert_eq!(merged_segments(""), Vec::<String>::new());
+     }
+ 
++    #[test]
++    fn a_complex_script_run_stays_whole_between_spaces() {
++        // Word bounds split Thai between every two grapheme clusters.
++        assert_eq!(merged_segments("สวัสดี"), vec!["สวัสดี"]);
++        assert_eq!(
++            merged_segments("0.5 kg แรก"),
++            vec!["0.5", " ", "kg", " ", "แรก"]
++        );
++        // A zero-width space marks a break and stays with the run before it.
++        assert_eq!(
++            merged_segments("ສະບາຍດີ\u{200B}ເຈົ້າ"),
++            vec!["ສະບາຍດີ\u{200B}", "ເຈົ້າ"]
++        );
++        assert_eq!(
++            merged_segments("ไม่มี\u{200B}เบอร์โทร."),
++            vec!["ไม่มี\u{200B}", "เบอร์โทร."]
++        );
++        // Other scripts keep their word bounds.
++        assert_eq!(merged_segments("中文字"), vec!["中", "文", "字"]);
++    }
++
++    #[test]
++    fn a_thai_word_wraps_whole_and_an_overlong_run_still_breaks() {
++        let mut layouter = real_font_layouter();
++        // The Latin test font draws Thai as .notdef boxes; their advances are
++        // all the wrapping needs. Room for "0.5 kg แร", not for "0.5 kg แรก".
++        let width_of = |layouter: &mut Layouter, text: &str| {
++            wrapped_layout(layouter, LATIN_FAMILY, text, 10_000.0, None, false).rows[0]
++                .width_in_lpxs
++        };
++        let max_width = width_of(&mut layouter, "0.5 kg แร") + 0.5;
++        assert!(max_width < width_of(&mut layouter, "0.5 kg แรก"));
++        let laidout =
++            wrapped_layout(&mut layouter, LATIN_FAMILY, "0.5 kg แรก", max_width, None, false);
++        let rows: Vec<&str> = laidout.rows.iter().map(|row| &*row.text).collect();
++        assert_eq!(rows, vec!["0.5 kg ", "แรก"]);
++        // A run wider than a row still wraps, between grapheme clusters, and
++        // no row is wider than the bound.
++        let run = "สวัสดีครับสวัสดีครับสวัสดีครับ";
++        let narrow = width_of(&mut layouter, "สวัสดี");
++        let laidout = wrapped_layout(&mut layouter, LATIN_FAMILY, run, narrow, None, false);
++        assert!(laidout.rows.len() > 2);
++        assert!(laidout.rows.iter().all(|row| row.width_in_lpxs <= narrow + 0.01));
++        let joined: String = laidout.rows.iter().map(|row| &*row.text).collect();
++        assert_eq!(joined, run);
++    }
++
+     fn cache_test_params(text: &str) -> OwnedLayoutParams {
+         OwnedLayoutParams {
+             text: text.into(),

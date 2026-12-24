@@ -1,0 +1,365 @@
+# Latvian — latviešu (lv). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Atbloķēt
+new_chat	Jauna tērzēšana
+my_invitation	Mans uzaicinājums
+join	Pievienoties
+contacts	Kontakti
+blocked_short	Bloķētie
+delivery_short	Piegāde
+app_log	Lietotnes žurnāls
+private_key	Privātā atslēga
+backup_short	Rezerves kopija
+password_short	Parole
+about_short	Par lietotni
+language	Valoda
+lock	Bloķēt
+log_out	Izrakstīties
+older_messages	Vecākas ziņas
+voice_call	Balss zvans
+video_call	Videozvans
+accept	Pieņemt
+mute	Izslēgt skaņu
+end_call	Beigt zvanu
+block	Bloķēt
+voice_note	Balss ziņa
+choose_file_short	Izvēlēties failu
+send	Sūtīt
+scan_qr	Skenēt QR
+qr_picture	QR attēls
+chats	Tērzēšanas
+invite	Uzaicināt
+settings	Iestatījumi
+remove	Noņemt
+share	Kopīgot uzaicinājumu
+paste	Ielīmēt uzaicinājuma saiti
+paste_body	Ielīmējiet ghalbol:// vai https://ghalbol.com/connect/ saiti.
+add	Pievienot kontaktu pēc publiskās atslēgas
+add_body	Viesis saglabā saimnieka publisko atslēgu. Saimniekam jūsu atslēga sākumā nav vajadzīga.
+none	Vēl nav kontaktu
+blocked	Bloķētie kontakti
+blocked_empty	Nav bloķētu kontaktu. Ielīmējiet publisko atslēgu zemāk, lai bloķētu kādu, kas jau ir jūsu sarakstā.
+blocked_help	Ielīmējiet publisko atslēgu zemāk un pieskarieties “Bloķēt/atbloķēt”, lai atbloķētu.
+tap_to_resend	Pieskarieties, lai sūtītu vēlreiz
+decline	Noraidīt
+flip_camera	Apgriezt kameru
+camera_on	Kamera ieslēgta
+camera_off	Kamera izslēgta
+delivery	Piegādes krātuve
+log	Lietotnes žurnāls
+key	Privātā atslēga
+key_body	Ievadiet lietotnes paroli zemāk un pēc tam parādiet atslēgu. Dariet to tikai privātā vietā.
+backup	Eksportēt rezerves kopiju
+backup_body	Saglabā šifrēto atslēgu krātuvi. Lai to atbloķētu citā ierīcē, joprojām būs vajadzīga lietotnes parole.
+password	Mainīt paroli
+password_body	Ievadiet pašreizējo lietotnes paroli un pēc tam divreiz jauno paroli. Vecākās rezerves kopijas joprojām izmanto veco paroli, tāpēc pēc tam eksportējiet jaunu rezerves kopiju.
+about	Par Ghal Bol
+about_body	Pilnībā šifrēta ziņapmaiņas lietotne. Katra ierīce glabā savu sarakstes vēsturi.
+no_status	Statuss nav iestatīts
+save_backup	Saglabājiet rezerves kopiju
+save_backup_body	Pirms tērzēšanas saglabājiet šifrēto rezerves kopiju. Bez tās un lietotnes paroles šo identitāti nevar atjaunot.
+back	Atpakaļ
+join_go	Pievienoties
+add_go	Pievienot kontaktu
+add_short	Pievienot
+toggle	Bloķēt/atbloķēt
+refresh	Atsvaidzināt
+show_key	Rādīt atslēgu
+save	Saglabāt rezerves kopiju
+change	Mainīt paroli
+save_status	Saglabāt statusu
+speaker	Skaļrunis
+speaker_off	Skaļrunis izslēgts
+must_save	Pirms turpināt, saglabājiet rezerves kopiju.
+enter_password	Vispirms ievadiet šīs rezerves kopijas lietotnes paroli.
+choose_file	Izvēlieties atslēgu krātuves rezerves kopijas failu.
+press_back_again_exit	Nospiediet “Atpakaļ” vēlreiz, lai izietu
+added	Kontakts pievienots
+saved_prefix	Saglabāts
+create_identity	Izveidot identitāti
+import_identity	Importēt identitāti
+hint_unlock	Ievadiet paroli, lai atbloķētu šo ierīci.
+hint_unlock_long	Ievadiet paroli, lai atbloķētu šo ierīci. Lietotnes parole šifrē jūsu identitāti šajā ierīcē un nekad netiek sūtīta uz serveri.
+hint_create	Izvēlieties paroli un algoritmu. Lietotnes parole šifrē jūsu identitāti šajā ierīcē un nekad netiek sūtīta uz serveri.
+hint_import_key	Ielīmējiet privāto atslēgu un izvēlieties tās algoritmu (secp256k1, ed25519 vai ecdsa-p256).
+import_existing_key	Importēt esošu atslēgu
+create_new_identity	Izveidot jaunu identitāti
+password_hint	Parole
+private_key_hex	Privātā atslēga (hex)
+show	Rādīt
+hide	Slēpt
+unlock_with_biometrics	Atbloķēt ar biometriju
+delete_identity	Dzēst identitāti šajā ierīcē
+import_keystore_backup	Importēt atslēgu krātuves rezerves kopiju
+import_backup_body	Ielīmējiet visu atslēgu krātuves JSON (failu, kas saglabāts kā ghalbol-keystore.json). Izmantojiet to pašu lietotnes paroli, ko ievadāt atbloķēšanas ekrānā.
+import	Importēt
+choose_keystore_backup	Izvēlieties atslēgu krātuves rezerves kopiju
+still_unlocking	Joprojām atbloķē…
+unlocking	Atbloķē…
+waiting_for_biometrics	Gaida biometriju…
+locked_hint	Ievadiet paroli, lai parādītu tērzēšanas. Tīkla savienojums saglabājas.
+save_backup_first_body	Šī identitāte pastāv tikai šajā ierīcē, līdz eksportējat šifrētu rezerves kopiju. Saglabājiet to un glabājiet failu kopā ar lietotnes paroli.
+search_contacts	Meklēt kontaktus…
+no_chats_yet	Vēl nav tērzēšanu
+no_chats_body	Noskenējiet QR vai ielīmējiet uzaicinājumu, lai sāktu 1:1 tērzēšanu.
+no_matches	Nav atbilstību
+try_different_search	Mēģiniet meklēt citādi.
+select_a_chat	Izvēlieties tērzēšanu
+tap_to_open_chat	Pieskarieties, lai atvērtu tērzēšanu
+you_key	Jūs  {key}
+you	Jūs
+contact	Kontakts
+unknown	Nezināms
+message	Ziņa
+no_messages_yet	Vēl nav ziņu
+scan	Skenēt
+trust_unknown_text	Šī persona vēl nav jūsu kontaktos.
+download	Lejupielādēt
+open	Atvērt
+save_short	Saglabāt
+file	Fails
+downloaded	Lejupielādēts
+downloading	Lejupielādē…
+tap_download	Pieskarieties “Lejupielādēt”
+playing	Atskaņo
+voice_note_secs	Balss ziņa  {secs} s
+voice_note_progress	Balss ziņa  {elapsed} / {total}
+release_to_send	{time} · atlaidiet, lai nosūtītu
+unmute	Ieslēgt skaņu
+send_a_file	Sūtīt failu
+joining	Pievienojas…
+contacts_pane_body	Cilvēki, ar kuriem tērzējat. Pievienojiet pēc publiskās atslēgas, pārdēvējiet vai noņemiet. Bloķēšana attiecas tikai uz šo ierīci.
+nav_contacts	Kontakti — pievienot, pārdēvēt vai noņemt pēc publiskās atslēgas
+nav_blocked	Bloķētie kontakti — cilvēki, kurus bloķējāt šajā ierīcē
+contacts_help_no_chat	Vispirms atveriet tērzēšanu, lai pārdēvētu vai noņemtu šo kontaktu. Ierakstiet jaunu vārdu laukā “Parādāmais vārds” un nospiediet “Saglabāt”, lai pārdēvētu; atstājiet vārdu tukšu un nospiediet “Saglabāt”, lai noņemtu.
+contacts_help_open_chat	Atvērta tērzēšana: {key}\nIerakstiet jaunu vārdu laukā “Parādāmais vārds” → “Saglabāt”, lai pārdēvētu.\nNotīriet vārdu un nospiediet “Saglabāt”, lai noņemtu.
+invite_pane_body	Kopīgojiet savu uzaicinājumu, lai viesis varētu saglabāt jūsu publisko atslēgu un piezvanīt. Jums viesa atslēga sākumā nav vajadzīga.
+show_qr_invitation	Rādīt QR uzaicinājumu
+copy_invitation_link	Kopēt uzaicinājuma saiti
+copy_public_key	Kopēt publisko atslēgu
+join_someone	Pievienoties kādam
+nav_paste_invite	Ielīmēt uzaicinājuma saiti vai ghalbol:// URI
+nav_scan_invite	Skenēt uzaicinājuma QR ar kameru
+nav_qr_picture	Pievienoties no QR attēla — PNG vai JPEG
+your_qr_invitation	Jūsu QR uzaicinājums
+invite_qr_body	QR satur jūsu https://ghalbol.com uzaicinājumu (publisko atslēgu un parādāmo vārdu). Otra persona pieskaras “Pievienoties” un noskenē šo kodu vai ielīmē saiti.
+copy_link	Kopēt saiti
+invitation_link	Uzaicinājuma saite
+scan_body	Pavērsiet kameru pret Ghal Bol uzaicinājuma QR (https://ghalbol.com/connect/… vai ghalbol://). Priekšskatījums ir zemāk; skenēšana turpinās, līdz tiek nolasīts uzaicinājums vai nospiežat “Atpakaļ”.
+scan_again	Skenēt vēlreiz
+choose_qr_picture	Izvēlieties QR attēlu
+pictures	Attēli
+your_identity	Jūsu identitāte
+identity_blurb	QR un uzaicinājuma saites satur jūsu identitātes publisko atslēgu — nevis IP adreses. Kad kāds jūs pievieno, lietotne jūs atrod ar koordinācijas palīdzību, tajā pašā Wi‑Fi tīklā vai kad jūs sazināties ar viņu.
+identity_detail	Nosaukumvieta: {namespace}\nIdentitāte (kopīgojiet šo):\n{key}
+display_name_title	Parādāmais vārds uzaicinājumos
+display_name_help	Neobligāts vārds, ko viesi redz, noskenējot jūsu QR. Saglabāts šajā ierīcē.
+your_name_optional	Jūsu vārds (neobligāti)
+save_display_name	Saglabāt parādāmo vārdu
+backup_title	Rezerves kopija un privātā atslēga
+nav_show_key	Rādīt privāto atslēgu
+nav_export_backup	Eksportēt rezerves kopiju
+nav_change_password	Mainīt paroli
+enable_biometric_unlock	Ieslēgt biometrisko atbloķēšanu
+disable_biometric_unlock	Izslēgt biometrisko atbloķēšanu
+secret_help	Lai skatītu noslēpumu, vajadzīga lietotnes parole. Glabājiet rezerves kopijas kopā ar paroli.
+nav_language	Valoda — šīs lietotnes saskarnes valoda
+nav_delivery	Piegādes krātuve
+nav_log	Lietotnes žurnāls — sesijas diagnostika
+nav_about	Pieejamība un par lietotni
+language_body	Izvēlieties šīs lietotnes valodu. Valodu nosaukumiem oriģinālrakstībā vajadzīgi iekļautie fonti.
+current_password	Pašreizējā parole
+new_password	Jaunā parole
+confirm_new_password	Apstipriniet jauno paroli
+paste_keystore_backup	Ielīmējiet atslēgu krātuves JSON rezerves kopiju
+public_key	Publiskā atslēga
+display_name	Parādāmais vārds
+custom_status	Pielāgots statuss
+status_available	Pieejams
+status_busy	Aizņemts
+status_away	Prom
+status_in_call	Zvanā
+clear	Notīrīt
+biometric_unlock	Biometriskā atbloķēšana
+biometric_body	Ievadiet lietotnes paroli un apstipriniet ar pirksta nospiedumu vai seju. Jūsu parole paliek šifrēta Android Keystore; ar paroli joprojām varat atbloķēt jebkurā laikā.
+enable	Ieslēgt
+loading_delivery_mailbox	Ielādē piegādes pastkastīti…
+extending_ttl	Pagarina TTL…
+changing_password	Maina paroli…
+notify_new_message	Jauna ziņa
+notify_voice_message	Balss ziņa
+notify_file	Fails
+notify_open_app	Atvērt Ghal Bol
+notify_incoming_call	Ienākošais zvans
+notify_calling	{name} zvana
+notify_calling_tap_desktop	{name} zvana — pieskarieties, lai atbildētu Ghal Bol
+notify_unlock_to_receive	Ievadiet paroli, lai saņemtu ziņas
+notify_boot_title	Ghal Bol ir izslēgts — jūs nevarat saņemt ziņas un zvanus
+notify_boot_body	Tālrunis tika restartēts, tāpēc Ghal Bol apstājās. Pieskarieties šeit, lai to atvērtu un atbloķētu. Līdz tam jaunas ziņas un zvani jūs nesasniegs.
+notify_update_title	Ghal Bol tika atjaunināts — atveriet to, lai turpinātu saņemt ziņas
+notify_update_body	Atjauninājums aizvēra Ghal Bol. Pieskarieties šeit, lai to atvērtu un atbloķētu. Līdz tam jaunas ziņas un zvani jūs nesasniegs.
+biometric_prompt_title	Atbloķēt Ghal Bol
+biometric_prompt_subtitle	Apstipriniet ar biometriju
+biometric_use_password	Izmantot paroli
+fmt_error_detail	{reason} ({detail})
+err_camera	Kameru nevarēja izmantot.
+err_video	Video nevarēja nosūtīt vai parādīt.
+err_sound	Skaņu nevarēja ierakstīt vai atskaņot.
+err_voice_note	Balss ziņu nevarēja ierakstīt, nosūtīt vai atskaņot.
+err_call	Zvanu nevarēja savienot vai turpināt.
+err_file	Failu nevarēja nosūtīt, saņemt vai saglabāt.
+err_picture	Attēlu nevarēja nolasīt.
+err_invite	Šo uzaicinājumu nevarēja nolasīt.
+err_identity	Jūsu identitāti nevarēja atvērt vai saglabāt.
+err_security	Drošības pārbaude neizdevās.
+err_network	Nevarēja sasniegt Ghal Bol tīklu.
+err_message	Ziņu nevarēja apstrādāt.
+err_storage	Nevarēja nolasīt vai ierakstīt datus šajā ierīcē.
+err_other	Kaut kas nogāja greizi.
+msg_algorithm_line	Algoritms: {name}
+msg_app_password_required	Nepieciešama lietotnes parole.
+msg_app_password_too_long	Lietotnes parole ir pārāk gara.
+msg_app_namespace_required	Nepieciešama lietotnes nosaukumvieta.
+msg_invalid_app_namespace	Nederīga lietotnes nosaukumvieta.
+msg_too_many_unlock_attempts	Pārāk daudz atbloķēšanas mēģinājumu. Drīz mēģiniet vēlreiz.
+msg_wrong_password	Nepareiza parole, vai arī saglabātie dati ir bojāti.
+msg_biometric_not_available	Biometriskā atbloķēšana nav pieejama.
+msg_biometric_enabled	Biometriskā atbloķēšana ieslēgta. Varat atbloķēt identitātes ekrānā.
+msg_identity_deleted	Identitāte izdzēsta no šīs ierīces
+msg_backup_imported	Rezerves kopija importēta
+msg_backup_saved_path	Saglabāts: {path}. Glabājiet šo failu un lietotnes paroli. Vecākās rezerves kopijas joprojām izmanto paroli, ar kuru tās tika eksportētas.
+msg_backup_saved_downloads	Saglabāts mapē “Lejupielādes” kā ghalbol-keystore.json (kopija arī lietotnes failos). Glabājiet šo failu un lietotnes paroli. Vecākās rezerves kopijas joprojām izmanto paroli, ar kuru tās tika eksportētas.
+msg_backup_file_too_large	Rezerves kopijas fails ir lielāks par {mb} MB
+msg_backup_paste_too_large	Ielīmētā rezerves kopija ir lielāka par {mb} MB
+msg_paste_keystore_backup	Ielīmējiet atslēgu krātuves JSON rezerves kopiju.
+msg_not_a_backup_json	Tas neizskatās pēc Ghal Bol atslēgu krātuves JSON rezerves kopijas.
+msg_not_a_backup_file	Šis fails nav atslēgu krātuves JSON rezerves kopija.
+msg_reveal_key_warning	Ikviens, kam ir šī atslēga un jūsu parole, var pārvaldīt šo identitāti.
+msg_password_changed	Parole nomainīta. Eksportējiet jaunu rezerves kopiju. Vecākās rezerves kopijas joprojām izmanto veco paroli.
+msg_enter_current_and_new	Ievadiet pašreizējo paroli un jaunu paroli.
+msg_passwords_do_not_match	Jaunā parole un apstiprinājums nesakrīt.
+msg_choose_different_password	Izvēlieties citu paroli.
+msg_still_changing_password	Joprojām maina paroli…
+msg_unlock_to_send	Atbloķējiet, lai sūtītu ziņas.
+msg_unlock_app_to_send	Atbloķējiet lietotni, lai sūtītu ziņas.
+msg_select_chat_first	Vispirms izvēlieties tērzēšanu
+msg_message_too_long	Ziņa ir pārāk gara (maks. {kb} KB).
+msg_could_not_load_chat	Nevarēja ielādēt tērzēšanu: {error}
+msg_network_error	Tīkls: {error}
+msg_paste_invitation	Ielīmējiet uzaicinājuma saiti.
+msg_join_in_progress	Pievienošanās jau notiek.
+msg_could_not_start_join	Nevarēja sākt pievienošanos.
+msg_joined	Pievienots: {key}
+msg_contact_added	Kontakts pievienots
+msg_added	Pievienots
+msg_removed	Noņemts
+msg_renamed	Pārdēvēts
+msg_blocked	Bloķēts
+msg_unblocked	Atbloķēts
+msg_open_chat_first	Vispirms atveriet tērzēšanu, pēc tam pārdēvējiet vai noņemiet šo kontaktu.
+msg_invitation_link_empty	Uzaicinājuma saite ir tukša.
+msg_invitation_copied	Uzaicinājums nokopēts
+msg_invitation_copied_join	Uzaicinājums nokopēts. Ielīmējiet to otrā ierīcē sadaļā “Pievienoties”.
+msg_public_key_copied	Publiskā atslēga nokopēta
+msg_point_camera	Pavērsiet kameru pret uzaicinājuma QR…
+msg_scan_stopped	Skenēšana apturēta
+msg_no_picture_chosen	Nav izvēlēts attēls
+msg_no_picture_was_chosen	Attēls netika izvēlēts.
+msg_no_file_chosen	Fails netika izvēlēts.
+msg_no_qr_in_picture	Šajā attēlā nav QR koda
+msg_qr_scan_not_available	QR skenēšana ar kameru šajā ierīcē nav pieejama
+msg_qr_picture_not_available	QR nolasīšana no attēla šajā ierīcē nav pieejama
+msg_picture_too_large	Attēls ir pārāk liels, lai to skenētu.
+msg_picture_resolution_too_high	Attēla izšķirtspēja ir pārāk augsta, lai to skenētu.
+msg_empty_picture	Attēls ir tukšs.
+msg_file_path_not_allowed	Šis faila ceļš nav atļauts.
+msg_chosen_file_too_large	Izvēlētais fails ir lielāks par {mb} MB
+msg_file_queued	Fails ievietots rindā
+msg_downloading	Lejupielādē
+msg_resent	Nosūtīts vēlreiz
+msg_opened	Atvērts
+msg_playing	Atskaņo
+msg_stopped	Apturēts
+msg_saved_to	Saglabāts: {path}
+msg_saved_to_downloads_as	Saglabāts mapē “Lejupielādes” kā {name}
+msg_could_not_save_attachment	Nevarēja saglabāt pielikumu: {error}
+msg_attachment_missing	Pielikuma fails nav atrasts
+msg_attachment_too_large_to_save	Pielikuma fails ir pārāk liels, lai to saglabātu
+msg_attachment_too_large	Pielikuma fails ir pārāk liels.
+msg_attachment_empty	Pielikums ir tukšs.
+msg_attachment_offer_expired	Pielikums vairs nav pieejams (derīgums beidzies).
+msg_attachment_offer_not_found	Pielikums nav atrasts.
+msg_attachment_fetch_in_progress	Pielikums jau tiek lejupielādēts.
+msg_file_not_on_device	Šis fails vēl nav šajā ierīcē.
+msg_no_failed_to_resend	Nav neizdevušos ziņu, ko sūtīt vēlreiz.
+msg_recording_too_short	Ieraksts ir pārāk īss
+msg_recording_discarded	Ieraksts atmests
+msg_recording_empty	Ieraksts ir tukšs.
+msg_voice_note_sent	Balss ziņa nosūtīta
+msg_microphone_on	Mikrofons ieslēgts
+msg_microphone_off	Mikrofons izslēgts
+msg_microphone_unavailable	Mikrofons nav pieejams
+msg_no_microphone	Mikrofons nav atrasts.
+msg_no_speaker	Skaļrunis nav atrasts.
+msg_no_output_device	Nav noklusējuma skaņas izvades ierīces.
+msg_no_camera	Kamera nav atrasta.
+msg_camera_still_stopping	Kamera vēl tiek apturēta — mēģiniet vēlreiz
+msg_camera_flip_android_only	Kameras apgriešana pieejama tikai Android ierīcēs videozvana laikā
+msg_no_video_camera_to_flip	Nav aktīvas videokameras, ko apgriezt
+msg_no_active_call	Nav aktīva zvana
+msg_no_active_call_lower	Nav aktīva zvana.
+msg_no_incoming_call	Nav ienākoša zvana
+msg_no_call_to_accept	Nav zvana, ko pieņemt.
+msg_no_outgoing_call	Nav izejoša zvana.
+msg_call_already_active	Ar šo kontaktu jau notiek zvans.
+msg_too_many_calls	Pārāk daudz aktīvu zvanu.
+msg_peer_busy	Otra persona ir aizņemta.
+msg_no_connect_session	Savienojums ar otru personu vēl nav izveidots.
+msg_no_connect_session_wait	Savienojums ar otru personu vēl nav izveidots — uzgaidiet, līdz tas izveidojas.
+msg_message_empty	Ziņa ir tukša.
+msg_message_body_empty	Ziņas teksts ir tukšs.
+msg_public_key_invalid	Publiskā atslēga nav derīga.
+msg_invalid_peer	Nederīgs kontakts.
+msg_invalid_recipient	Nederīgs saņēmējs.
+msg_peer_is_self	Savu identitāti nevar izmantot kā kontaktu.
+msg_not_an_invite	Tas nav Ghal Bol uzaicinājums.
+msg_invite_too_long	Uzaicinājuma saite ir pārāk gara.
+msg_not_unlocked	Lietotne nav atbloķēta.
+msg_identity_not_unlocked	Identitāte nav atbloķēta.
+msg_delivery_stopped	Piegāde ir apturēta.
+msg_p2p_not_running	Tiešais savienojums nedarbojas.
+msg_not_available	Nav pieejams.
+msg_status_cleared	Statuss notīrīts
+msg_status_saved	Statuss saglabāts: {status}
+msg_display_name_cleared	Parādāmais vārds notīrīts
+msg_display_name_saved	Parādāmais vārds saglabāts — jaunie uzaicinājumi to ietvers
+msg_ttl_extended	TTL pagarināts
+msg_no_log_lines	Žurnālā vēl nav ierakstu.
+msg_delivery_mailbox	Piegādes pastkastīte
+msg_delivery_connected	Savienots: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kvota: {used} / {total} ({percent}%)
+msg_delivery_stored	Saglabātās ziņas: {count}
+msg_alternate_path	Ghal Bol tiek sasniegts pa alternatīvu ceļu.
+msg_no_network	Nav tīkla — ziņas gaida rindā, līdz ierīce būs tiešsaistē.
+msg_network_blocked_locally	Šķiet, ka šis tīkls ir bloķēts lokāli (Wi‑Fi pieteikšanās vai DNS). Ziņas gaida rindā.
+msg_hosts_blocked	Šķiet, ka Ghal Bol serveri šajā tīklā ir bloķēti. Tiek mēģināts alternatīvs ceļš, ja ir pieejams Tor.
+msg_delivery_offline	Piegāde bezsaistē — ziņa ir rindā; adresāts to saņems, kad pastkastīte būs sasniedzama.
+msg_delivery_offline_error	Piegāde bezsaistē — ziņa ir rindā. {error}
+msg_queued_until_online	Rindā, līdz būs tiešsaiste
+msg_banner_incoming	Ienākošais zvans · {name}
+msg_banner_calling	Zvana kontaktam {name}…
+msg_banner_connecting	Savieno · {name}
+msg_banner_voice	Balss zvans · {name} · Pilnībā šifrēts
+msg_banner_video	Videozvans · {name} · Pilnībā šifrēts
+msg_calling	Zvana…
+msg_preview_voice	Balss ziņa {time}
+msg_preview_available	Pieejams
+msg_preview_busy	Aizņemts
+msg_preview_away	Prom
+msg_preview_in_call	Zvanā
+msg_call_voice	Balss zvans
+msg_call_video	Videozvans
+msg_call_missed_voice	Neatbildēts balss zvans
+msg_call_missed_video	Neatbildēts videozvans
+msg_call_cancelled	{kind} · atcelts
+msg_call_duration	{kind} · {time}

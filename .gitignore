@@ -1,0 +1,63 @@
+# Cargo — workspace build output (default layout)
+/target/
+**/target/
+
+/build/
+/dist/
+
+# Microsoft MSIX SDK build (scripts/msix/ensure-makemsix.sh) + installed tool
+/vendor/msix-packaging/
+/tools/makemsix/
+
+
+# Local secrets
+.env
+.env.local
+.env.*.local
+env/.env.production
+env/.env.development
+ghalbol_coord/.env.development
+ghalbol_coord/.env.production
+ghalbol_coord/deploy/*.service.rendered
+# Retired GoDaddy DDNS files: may still sit in old checkouts and hold a token — keep ignored
+ghalbol_coord/deploy/godaddy-ddns-coord1.credentials
+ghalbol_coord/deploy/.godaddy-ddns-coord1.last_ip
+ghalbol_delivery/deploy/*.service.rendered
+ghalbol_delivery/deploy/godaddy-ddns-delivery.credentials
+ghalbol_delivery/deploy/.godaddy-ddns-delivery.last_ip
+ghalbol_coord/deploy/.godaddy-ddns-*.lock
+ghalbol_delivery/deploy/.godaddy-ddns-*.lock
+
+# Backup / editor swap files
+*.rs.bk
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+
+# Firebase CLI (site-local .firebaserc under sites/*/ is committed, like Wadhu)
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+/.firebaserc
+
+# Logs and profiling dumps
+*.log
+*.profraw
+
+# Built by scripts/package_linux_release.sh for Firebase deploy; never committed.
+/sites/ghalbol/static/downloads/*.tar.gz
+
+# Local dev stack state (sites/*/scripts/dev-stack.sh): emulator accounts, logs, PIDs
+sites/*/.dev/
+
+# Messenger dev servers (scripts/dev-servers.sh): coord DB, delivery mailbox, logs, PIDs,
+# backups of env/.env.* made before local edits
+/.dev/

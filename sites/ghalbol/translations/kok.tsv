@@ -1,0 +1,128 @@
+# kok. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	मेनू
+close	बंद
+nav_site	साइट
+nav_messenger	निमाणो
+nav_linux	Linux
+privacy	खाजगीपण
+nav_play	Play Store
+login	लॉगिन
+play	Play
+home	घर
+account	खातें
+logout	साइन आउट
+terms	अटी
+support	आदार
+data_deletion	डेटा काडून उडोवप
+cancellation	रद्द करपाचें धोरण
+about	आमचें विशीं
+back_home	घरा परत
+anonymous	अज्ञात
+home_title	Ghal Bol — गुप्त निमाणो
+hero_title	तुमचो गुप्त गप्पां.
+hero_lede	1:1 मजकूर आनी आवाज/व्हिडियो कॉल — फोन नंबर ना, किल्ली आनी उताऱो तुमच्या उपकरणार.
+cta_see	निमाणो पळयात
+cta_play	Play चेर मेळयात
+hero_alt	Ghal Bol: खऱ्या वेळार, खाजगी, उपकरणा सावन उपकरणा मेरेन संदेश आनी कॉल
+product_eyebrow	उत्पाद
+product_title	Ghal Bol निमाणो
+product_lead	Ghal Bol ब्रांडा खाला भायर सरपी उत्पाद — उपकरणा सावन उपकरणा मेरेन गुप्त मजकूर, वितरण आनी वाचपाची पावती, आनी ऑनलाइन वांगड्यां मदली स्थानिक आवाज/व्हिडियो कॉल. सार्वजनिक ॲपाचें नांव Ghal Bol (com.ghalbol).
+feat_e2e_title	देगे सावन देगे मेरेन गप्पां
+feat_e2e_body	संदेश तुमच्या उपकरणार शिक्का मारतात. वितरण पेटींत घेवपी मान्य करचो मेरेन फकत अपारदर्शक गुप्त मजकूर उरता.
+feat_call_title	आवाज आनी व्हिडियो कॉल
+feat_call_body	कॉल शक्य आसल्यार LAN चेर उपकरणा सावन उपकरण जोडटात, नाजाल्यार माध्यम केन्नाच डिक्रिप्ट करिना असो हलको समन्वय पूल.
+feat_id_title	उपकरणाची स्वताची वळख
+feat_id_body	दर एक इंस्टॉल थळावी क्रिप्टोग्राफिक वळख तयार करता. QR वा लिंकान आपोवप — फोन नंबर वा सामाजिक लॉगिन ना.
+cta_google_play	Google Play
+cta_linux_dl	Linux डाउनलोड
+invite_eyebrow	Ghal Bol · आमंत्रणां
+invite_band_title	एक फावट स्कॅन करात. ऑनलाइन आसल्यार जोडात.
+invite_lead	पाहुणो यजमानाचो QR स्कॅन करता (वा आमंत्रण लिंक उगडटा). पाहुणो यजमानाची सार्वजनिक किल्ली दवरता आनी डायल करता. दोनूय वटेन QR केन्नाच गरजेचो ना.
+invite_step1	Ghal Bol च्या आमंत्रणांतले https://ghalbol.com/connect/… लिंक वा QR वांटून घेयात.
+invite_step2	ते Ghal Bol ॲपांत उगडटात (वा पयलीं Play / Linux सावन इंस्टॉल करतात).
+invite_step3	दोगांय पावंक शकल्यार गप्पां आनी कॉल जोडटात — कॉल खातीर LAN आनी WAN वाटो समानांतर चलतात.
+plat_eyebrow	Ghal Bol · प्लॅटफॉर्म
+plat_title	आयज Android आनी Linux
+plat_lead	Windows पॅकेज त्याच कामाच्या जाग्या सावन तयार जातात. ह्या साइटचो सार्वजनिक डाउनलोड Linux डेस्कटॉप बंडल; Android Google Play चेर com.ghalbol म्हणून भायर सरता.
+plat_android	Android
+plat_android_body	Play सावन Ghal Bol इंस्टॉल करात. तपासिल्लीं App Links आमंत्रणां शक्य आसल्यार थेट ॲपांत उगडटात.
+cta_open_play	Play Store उगडात
+plat_linux	Linux x86_64
+plat_linux_body	रिलीज आर्काईव्ह काडून, उपरांत ./install.sh (वापरप्या खातीर) वा थळार प्रयत्न करपाक ./run.sh.
+names_eyebrow	नांवां
+names_title	ट्रेडमार्क, कंपनी, ब्रांड
+names_body	Gotigin हो ट्रेडमार्क (जंय तंत्रज्ञान सोद मेळटा). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ही कंपनी. Ghal Bol हो संवाद उत्पाद ब्रांड; ही साइट ghalbol.com. निमाणो आयज भायर सरता. पॅकेज नांवां आनी डोमेन ghalbol उरतात — एक उतरां. वेगळो camel-case ब्रांड ना.
+linux_eyebrow	डेस्कटॉप
+linux_title	Linux खातीर Ghal Bol
+linux_lead	x86_64 उत्पादन बंडल. आर्काईव्ह काडून ./install.sh (वापरप्या खातीर, ~/.local भितर) वा थळार प्रयत्न करपाक ./run.sh चलाईत.
+linux_download	Linux बंडल डाउनलोड करात
+invite_kicker	आमंत्रण
+invite_h1	Ghal Bol ॲपांत जोडात
+invite_embedded_title	हेर ॲपांत उगडलें (देखीक WhatsApp)
+invite_embedded_body	हो आंतलो ब्राउझर Ghal Bol उगडूंक शकत ना. मेनू दाबून हें पान Chrome ब्राउझरांत उगडात, वा ॲप लिंक कॉपी करून Ghal Bol → जोडात हातूंत पेस्ट करात.
+invite_hint	सकयल Ghal Bol ॲपांत उगडात दाबात. कितेंच जावंक ना जाल्यार ॲप लिंक कॉपी करून Ghal Bol (जोडात) हातूंत पेस्ट करात.
+invite_open	Ghal Bol ॲपांत उगडात
+copy_web	वेब लिंक कॉपी करात
+copy_app	ॲप लिंक कॉपी करात
+invite_install	ॲप इंस्टॉल करात
+invite_bad	https://ghalbol.com/connect/<public_key_hex> सारखी लिंक वापरात
+copy_done	{label} कॉपी जालां
+copy_prompt	हो {label} कॉपी करात
+label_web	वेब लिंक
+label_app	ॲप लिंक
+acct_page_title	खातें — Ghal Bol
+acct_home_aria	Ghal Bol घर
+acct_nav_aria	मुख्य
+acct_lede	Ghal Bol खातीर साइन इन करात. पुराय पर्याय — ईमेल, Google, Microsoft, GitHub वा फोन.
+acct_continue_with	ईमेल, पुरवणदार वा फोना वरवीं फुडें वचात।
+email	ईमेल
+acct_name_optional	नांव (पर्यायी)
+acct_password	पासवर्ड
+acct_continue	फुडें व्हरप
+acct_or_continue	वा हाचे वांगडा फुडें वचात
+acct_federated	फेडरेटेड साइन-इन
+acct_phone	फोन
+acct_mobile	मोबायल क्रमांक
+acct_phone_placeholder	+91…
+acct_send_sms	SMS कोड धाडात
+acct_sms_code	SMS कोड
+acct_confirm_code	कोड थारावात
+acct_signed_in	साइन इन जालें
+acct_signed_in_as	ह्या रुपान साइन इन
+acct_status_label	स्थिती
+acct_resend_verify	पडताळणी ईमेल परत धाडात
+acct_sign_out	साइन आउट
+err_invalid_email	योग्य ईमेल पत्तो बरयात।
+err_weak_password	उणांत उणें 6 अक्षरांचो पासवर्ड वापरात।
+err_wrong_password	चुकीचो पासवर्ड।
+err_invalid_credential	ईमेल वा पासवर्ड चुकीचो आसा।
+err_popup_closed	साइन-इन जनेल बंद जालें।
+err_cancelled	साइन-इन रद्द जालें।
+err_unauthorized_domain	हें डोमेन Firebase Auth खातीर अधिकृत ना।
+err_not_allowed	ही साइन-इन पद्दत अजून सुरू ना।
+err_too_many	खूब यत्न जाले। उपरांत परत यत्न करात।
+err_invalid_phone	देशाच्या कोडा वांगडा पुराय फोन क्रमांक वापरात (देखीक +91…)।
+err_bad_code	तो SMS कोड चुकीचो वा ताची मुदत सोंपल्या।
+err_generic	कांय तरी चुकलें।
+acct_no_email	(ईमेल ना)
+acct_email_verified	ईमेल पडताळलो
+acct_email_unverified	ईमेल अजून पडताळूंक ना — तुमचो इनबॉक्स पळयात
+acct_phone_signed_in	फोना वरवीं साइन इन
+acct_you_are_in	तुमी साइन इन आसात।
+acct_verify_sent	खात्री ईमेल धाडला — इनबॉक्स पळयात
+notfound_title	पान मेळूंक ना — Ghal Bol
+notfound_h1	पान मेळूंक ना
+notfound_body	ह्या नाम्याचेर कितेंच ना. आमंत्रण लिंक ghalbol.com/connect/… सारकी दिसता — पुराय कॉपी जाल्या काय पळयात.
+acct_auth_timeout	साइन-इन सेवांकडेन संपर्क जावंक ना। तुमची इंटरनेट जोडणी तपासात आनी पान ताजें करात।
+acct_sms_expired	एसएमएस सेशन सोंपलें — नवो कोड मागचो.
+lang_search_placeholder	{n} भासो सोदात…
+lang_search_label	भासो सोदात
+lang_no_match	कांयच जुळना
+boot_loading	लोड जाता…
+boot_loading_pct	लोड जाता {n}%
+boot_starting	सुरू जाता…
+boot_slow	जोडणी मंद आसल्यार अजून कांय वेळ लागूं शकता।
+boot_failed	हें पान लोड जावंक ना। जोडणी तपासात।
+boot_failed_start	हें पान सुरू जावंक ना। पान पुरायपणान ताजें करून पळयात।
+boot_no_webgl	ह्या पानाक WebGL जाय, पूण ह्या ब्राउझरांत तें बंद आसा।
+boot_reload	परत लोड करात

@@ -1,0 +1,385 @@
+# Thai — ไทย (th). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	ปลด​ล็อก
+new_chat	แชท​ใหม่
+my_invitation	คำ​เชิญ​ของ​ฉัน
+join	เข้า​ร่วม
+contacts	รายชื่อ​ติดต่อ
+blocked_short	ที่​บล็อก
+delivery_short	การ​นำ​ส่ง
+app_log	บันทึก​แอป
+private_key	คีย์​ส่วนตัว
+backup_short	สำรอง
+password_short	รหัสผ่าน
+about_short	เกี่ยวกับ
+language	ภาษา
+lock	ล็อก
+log_out	ออก​จาก​ระบบ
+older_messages	ข้อความ​เก่า​กว่า
+voice_call	โทร​ด้วย​เสียง
+video_call	วิดีโอ​คอล
+accept	รับสาย
+mute	ปิด​ไมค์
+end_call	วางสาย
+block	บล็อก
+voice_note	ข้อความ​เสียง
+choose_file_short	เลือก​ไฟล์
+send	ส่ง
+scan_qr	สแกน QR
+qr_picture	รูป QR
+chats	แชท
+invite	เชิญ
+settings	การ​ตั้ง​ค่า
+
+# ——— Sheets ———
+remove	ลบ
+share	แชร์​คำ​เชิญ
+paste	วาง​ลิงก์​คำ​เชิญ
+paste_body	วาง​ลิงก์ ghalbol:// หรือ https://ghalbol.com/connect/
+add	เพิ่ม​รายชื่อ​ด้วย​คีย์​สาธารณะ
+add_body	ผู้​ได้​รับ​เชิญ​จะ​เก็บ​คีย์​สาธารณะ​ของ​ผู้​เชิญ ผู้​เชิญ​ไม่​ต้อง​มี​คีย์​ของ​คุณ​ก่อน
+none	ยัง​ไม่​มี​รายชื่อ​ติดต่อ
+blocked	รายชื่อ​ที่​บล็อก
+blocked_empty	ไม่​มี​รายชื่อ​ที่​บล็อก วาง​คีย์​สาธารณะ​ด้านล่าง​เพื่อ​บล็อก​คน​ที่​อยู่​ใน​รายชื่อ​แล้ว
+blocked_help	วาง​คีย์​สาธารณะ​ด้านล่าง​แล้ว​แตะ​สลับ​การ​บล็อก​เพื่อ​เลิก​บล็อก
+tap_to_resend	แตะ​เพื่อ​ส่ง​อีกครั้ง
+decline	ปฏิเสธ
+flip_camera	สลับ​กล้อง
+camera_on	เปิด​กล้อง
+camera_off	ปิด​กล้อง
+delivery	ที่​เก็บ​การ​นำ​ส่ง
+log	บันทึก​แอป
+key	คีย์​ส่วนตัว
+key_body	ใส่​รหัสผ่าน​แอป​ด้านล่าง แล้ว​จึง​แสดง​คีย์ ทำ​เฉพาะ​ใน​ที่​ส่วนตัว​เท่านั้น
+backup	ส่ง​ออก​ข้อมูลสำรอง
+backup_body	บันทึก​คลัง​คีย์​ที่​เข้า​รหัส คุณ​ยัง​ต้อง​ใช้​รหัสผ่าน​แอป​เพื่อ​ปลด​ล็อก​บน​อุปกรณ์​อื่น
+password	เปลี่ยน​รหัสผ่าน
+password_body	พิมพ์​รหัสผ่าน​แอป​ปัจจุบัน แล้ว​พิมพ์​รหัสผ่าน​ใหม่​สอง​ครั้ง ข้อมูลสำรอง​เก่า​ยัง​ใช้​รหัสผ่าน​เดิม จึง​ควร​ส่ง​ออก​ข้อมูลสำรอง​ใหม่​หลัง​จาก​นี้
+about	เกี่ยวกับ Ghal Bol
+about_body	แอป​ส่ง​ข้อความ​ที่​เข้า​รหัส​ตั้งแต่​ต้นทาง​ถึง​ปลายทาง แต่ละ​อุปกรณ์​เก็บ​ประวัติ​แชท​ของ​ตัว​เอง
+no_status	ยัง​ไม่​ได้​ตั้ง​สถานะ
+save_backup	บันทึก​ข้อมูลสำรอง
+save_backup_body	บันทึก​ข้อมูลสำรอง​ที่​เข้า​รหัส​ก่อน​เริ่ม​แชท ตัวตน​นี้​กู้​คืน​ไม่​ได้​หาก​ไม่​มี​ข้อมูลสำรอง​และ​รหัสผ่าน​แอป
+back	กลับ
+join_go	เข้า​ร่วม
+add_go	เพิ่ม​รายชื่อ
+add_short	เพิ่ม
+toggle	สลับ​การ​บล็อก
+refresh	รีเฟรช
+show_key	แสดง​คีย์
+save	บันทึก​ข้อมูลสำรอง
+change	เปลี่ยน​รหัสผ่าน
+save_status	บันทึก​สถานะ
+speaker	ลำโพง
+speaker_off	ปิด​ลำโพง
+must_save	บันทึก​ข้อมูลสำรอง​ก่อน​ดำเนินการ​ต่อ
+enter_password	ใส่​รหัสผ่าน​แอป​ของ​ข้อมูลสำรอง​นี้​ก่อน
+choose_file	เลือก​ไฟล์​สำรอง​คลัง​คีย์
+press_back_again_exit	กด​กลับ​อีกครั้ง​เพื่อ​ออก
+added	เพิ่ม​รายชื่อ​แล้ว
+saved_prefix	บันทึก​แล้ว
+
+# ——— Identity screen ———
+create_identity	สร้าง​ตัวตน
+import_identity	นำ​เข้า​ตัวตน
+hint_unlock	ใส่​รหัสผ่าน​เพื่อ​ปลด​ล็อก​อุปกรณ์​นี้
+hint_unlock_long	ใส่​รหัสผ่าน​เพื่อ​ปลด​ล็อก​อุปกรณ์​นี้ รหัสผ่าน​แอป​จะ​เข้า​รหัส​ตัวตน​ของ​คุณ​บน​อุปกรณ์​นี้ และ​จะ​ไม่​ถูก​ส่ง​ไป​ยัง​เซิร์ฟเวอร์
+hint_create	เลือก​รหัสผ่าน​และ​อัลกอริทึม รหัสผ่าน​แอป​จะ​เข้า​รหัส​ตัวตน​ของ​คุณ​บน​อุปกรณ์​นี้ และ​จะ​ไม่​ถูก​ส่ง​ไป​ยัง​เซิร์ฟเวอร์
+hint_import_key	วาง​คีย์​ส่วนตัว​แล้ว​เลือก​อัลกอริทึม (secp256k1, ed25519 หรือ ecdsa-p256)
+import_existing_key	นำ​เข้า​คีย์​ที่​มี​อยู่
+create_new_identity	สร้าง​ตัวตน​ใหม่
+password_hint	รหัสผ่าน
+private_key_hex	คีย์​ส่วนตัว (ฐานสิบหก)
+show	แสดง
+hide	ซ่อน
+unlock_with_biometrics	ปลด​ล็อก​ด้วย​ไบโอเมตริก
+delete_identity	ลบ​ตัวตน​บน​อุปกรณ์​นี้
+import_keystore_backup	นำ​เข้า​ข้อมูลสำรอง​คลัง​คีย์
+import_backup_body	วาง JSON คลัง​คีย์​ทั้งหมด (ไฟล์​ที่​บันทึก​ไว้​ชื่อ ghalbol-keystore.json) ใช้​รหัสผ่าน​แอป​เดียว​กับ​ที่​ใส่​ใน​หน้า​ปลด​ล็อก
+import	นำ​เข้า
+choose_keystore_backup	เลือก​ข้อมูลสำรอง​คลัง​คีย์
+still_unlocking	ยัง​ปลด​ล็อก​อยู่…
+unlocking	กำลัง​ปลด​ล็อก…
+waiting_for_biometrics	กำลัง​รอ​ไบโอเมตริก…
+locked_hint	ใส่​รหัสผ่าน​เพื่อ​แสดง​แชท เครือข่าย​ยัง​เชื่อมต่อ​อยู่
+save_backup_first_body	ตัวตน​นี้​มี​อยู่​บน​อุปกรณ์​นี้​เท่านั้น​จนกว่า​คุณ​จะ​ส่ง​ออก​ข้อมูลสำรอง​ที่​เข้า​รหัส บันทึก​ไว้ แล้ว​เก็บ​ไฟล์​ไว้​คู่​กับ​รหัสผ่าน​แอป
+
+# ——— Hub, chats and contacts ———
+search_contacts	ค้นหา​รายชื่อ…
+no_chats_yet	ยัง​ไม่​มี​แชท
+no_chats_body	สแกน QR หรือ​วาง​คำ​เชิญ​เพื่อ​เริ่ม​แชท 1:1
+no_matches	ไม่​พบ​ผลลัพธ์
+try_different_search	ลอง​ค้นหา​คำ​อื่น
+select_a_chat	เลือก​แชท
+tap_to_open_chat	แตะ​เพื่อ​เปิด​แชท
+you_key	คุณ  {key}
+you	คุณ
+contact	รายชื่อ​ติดต่อ
+unknown	ไม่​ทราบ
+message	ข้อความ
+no_messages_yet	ยัง​ไม่​มี​ข้อความ
+scan	สแกน
+trust_unknown_text	คุณ​ยัง​ไม่​ได้​เพิ่ม​บุคคล​นี้
+download	ดาวน์โหลด
+open	เปิด
+save_short	บันทึก
+file	ไฟล์
+downloaded	ดาวน์โหลด​แล้ว
+downloading	กำลัง​ดาวน์โหลด…
+tap_download	แตะ​ดาวน์โหลด
+playing	กำลัง​เล่น
+voice_note_secs	ข้อความ​เสียง  {secs} วินาที
+voice_note_progress	ข้อความ​เสียง  {elapsed} / {total}
+release_to_send	{time} · ปล่อย​เพื่อ​ส่ง
+unmute	เปิด​ไมค์
+send_a_file	ส่ง​ไฟล์
+joining	กำลัง​เข้า​ร่วม…
+contacts_pane_body	คน​ที่​คุณ​แชท​ด้วย เพิ่ม​ด้วย​คีย์​สาธารณะ เปลี่ยน​ชื่อ หรือ​ลบ การ​บล็อก​มี​ผล​เฉพาะ​บน​อุปกรณ์​นี้
+nav_contacts	รายชื่อ​ติดต่อ — เพิ่ม เปลี่ยน​ชื่อ หรือ​ลบ​ด้วย​คีย์​สาธารณะ
+nav_blocked	รายชื่อ​ที่​บล็อก — คน​ที่​คุณ​บล็อก​บน​อุปกรณ์​นี้
+contacts_help_no_chat	เปิด​แชท​ก่อน​เพื่อ​เปลี่ยน​ชื่อ​หรือ​ลบ​รายชื่อ​นั้น พิมพ์​ชื่อ​ใหม่​ใน​ชื่อ​ที่​แสดง แล้ว​กด​บันทึก​เพื่อ​เปลี่ยน​ชื่อ เว้น​ชื่อ​ว่าง​แล้ว​กด​บันทึก​เพื่อ​ลบ
+contacts_help_open_chat	แชท​ที่​เปิด: {key}\nพิมพ์​ชื่อ​ใหม่​ใน​ชื่อ​ที่​แสดง → บันทึก​เพื่อ​เปลี่ยน​ชื่อ\nล้าง​ชื่อ​แล้ว​บันทึก​เพื่อ​ลบ
+
+# ——— Invite ———
+invite_pane_body	แชร์​คำ​เชิญ​เพื่อ​ให้​ผู้​ได้​รับ​เชิญ​เก็บ​คีย์​สาธารณะ​ของ​คุณ​และ​โทร​หา​คุณ​ได้ คุณ​ไม่​ต้อง​มี​คีย์​ของ​เขา​ก่อน
+show_qr_invitation	แสดง QR คำ​เชิญ
+copy_invitation_link	คัดลอก​ลิงก์​คำ​เชิญ
+copy_public_key	คัดลอก​คีย์​สาธารณะ
+join_someone	เข้า​ร่วม​กับ​ผู้​อื่น
+nav_paste_invite	วาง​ลิงก์​คำ​เชิญ​หรือ URI ghalbol://
+nav_scan_invite	สแกน QR คำ​เชิญ​ด้วย​กล้อง
+nav_qr_picture	เข้า​ร่วม​จาก​รูป QR — PNG หรือ JPEG
+your_qr_invitation	QR คำ​เชิญ​ของ​คุณ
+invite_qr_body	QR นี้​เก็บ​คำ​เชิญ https://ghalbol.com ของ​คุณ (คีย์​สาธารณะ​และ​ชื่อ​ที่​แสดง) อีก​ฝ่าย​แตะ​เข้า​ร่วม​แล้ว​สแกน​โค้ด​นี้ หรือ​วาง​ลิงก์
+copy_link	คัดลอก​ลิงก์
+invitation_link	ลิงก์​คำ​เชิญ
+scan_body	หัน​กล้อง​ไป​ที่ QR คำ​เชิญ Ghal Bol (https://ghalbol.com/connect/… หรือ ghalbol://) ภาพ​สด​อยู่​ด้านล่าง การ​สแกน​จะ​ดำเนิน​ต่อ​จนกว่า​จะ​อ่าน​คำ​เชิญ​ได้​หรือ​คุณ​กด​กลับ
+scan_again	สแกน​อีกครั้ง
+choose_qr_picture	เลือก​รูป QR
+pictures	รูปภาพ
+
+# ——— Settings ———
+your_identity	ตัวตน​ของ​คุณ
+identity_blurb	QR และ​ลิงก์​คำ​เชิญ​เก็บ​คีย์​สาธารณะ​ของ​ตัวตน​คุณ — ไม่​ใช่​ที่​อยู่ IP เมื่อ​มี​คน​เพิ่ม​คุณ​แล้ว แอป​จะ​หา​คุณ​ผ่าน​เซิร์ฟเวอร์​ประสานงาน Wi‑Fi เดียว​กัน หรือ​เมื่อ​คุณ​เชื่อมต่อ​หา​เขา
+identity_detail	เนมสเปซ: {namespace}\nตัวตน (แชร์​อัน​นี้):\n{key}
+display_name_title	ชื่อ​ที่​แสดง​บน​คำ​เชิญ
+display_name_help	ชื่อ​ที่​ผู้​ได้​รับ​เชิญ​เห็น​เมื่อ​สแกน QR ของ​คุณ (ไม่​บังคับ) บันทึก​ไว้​บน​อุปกรณ์​นี้
+your_name_optional	ชื่อ​ของ​คุณ (ไม่​บังคับ)
+save_display_name	บันทึก​ชื่อ​ที่​แสดง
+backup_title	ข้อมูลสำรอง​และ​คีย์​ส่วนตัว
+nav_show_key	แสดง​คีย์​ส่วนตัว
+nav_export_backup	ส่ง​ออก​ข้อมูลสำรอง
+nav_change_password	เปลี่ยน​รหัสผ่าน
+enable_biometric_unlock	เปิด​ใช้​การ​ปลด​ล็อก​ด้วย​ไบโอเมตริก
+disable_biometric_unlock	ปิด​การ​ปลด​ล็อก​ด้วย​ไบโอเมตริก
+secret_help	ต้อง​ใช้​รหัสผ่าน​แอป​เพื่อ​ดู​คีย์​ลับ เก็บ​ข้อมูลสำรอง​ไว้​คู่​กับ​รหัสผ่าน
+nav_language	ภาษา — ภาษา​ที่​แสดง​ใน​แอป​นี้
+nav_delivery	ที่​เก็บ​การ​นำ​ส่ง
+nav_log	บันทึก​แอป — ข้อมูล​วินิจฉัย​ของ​เซสชัน
+nav_about	สถานะ​และ​เกี่ยวกับ
+language_body	เลือก​ภาษา​ของ​แอป​นี้ ชื่อ​ภาษา​ใน​อักษร​ของ​ตัว​เอง​ต้อง​ใช้​ฟอนต์​ที่​มา​กับ​แอป
+current_password	รหัสผ่าน​ปัจจุบัน
+new_password	รหัสผ่าน​ใหม่
+confirm_new_password	ยืนยัน​รหัสผ่าน​ใหม่
+paste_keystore_backup	วาง​ข้อมูลสำรอง JSON คลัง​คีย์
+public_key	คีย์​สาธารณะ
+display_name	ชื่อ​ที่​แสดง
+custom_status	สถานะ​ที่​กำหนด​เอง
+status_available	ว่าง
+status_busy	ไม่​ว่าง
+status_away	ไม่​อยู่
+status_in_call	กำลัง​โทร
+clear	ล้าง
+biometric_unlock	ปลด​ล็อก​ด้วย​ไบโอเมตริก
+biometric_body	ใส่​รหัสผ่าน​แอป แล้ว​ยืนยัน​ด้วย​ลายนิ้วมือ​หรือ​ใบหน้า รหัสผ่าน​ของ​คุณ​ถูก​เข้า​รหัส​ไว้​ใน Android Keystore คุณ​ยัง​ปลด​ล็อก​ด้วย​รหัสผ่าน​ได้​ทุก​เมื่อ
+enable	เปิด​ใช้
+loading_delivery_mailbox	กำลัง​โหลด​กล่อง​ข้อความ​นำ​ส่ง…
+extending_ttl	กำลัง​ขยาย TTL…
+changing_password	กำลัง​เปลี่ยน​รหัสผ่าน…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	ข้อความ​ใหม่
+notify_voice_message	ข้อความ​เสียง
+notify_file	ไฟล์
+notify_open_app	เปิด Ghal Bol
+notify_incoming_call	สาย​เรียก​เข้า
+notify_calling	{name} กำลัง​โทร​มา
+notify_calling_tap_desktop	{name} กำลัง​โทร​มา — แตะ​เพื่อ​รับสาย​ใน Ghal Bol
+notify_unlock_to_receive	ใส่​รหัสผ่าน​เพื่อ​รับ​ข้อความ
+notify_boot_title	Ghal Bol ปิด​อยู่ — คุณ​จะ​ไม่​ได้​รับ​ข้อความ​หรือ​สาย
+notify_boot_body	โทรศัพท์​รีสตาร์ต Ghal Bol จึง​หยุด​ทำงาน แตะ​ที่​นี่​เพื่อ​เปิด​และ​ปลด​ล็อก ระหว่าง​นี้​ข้อความ​และ​สาย​ใหม่​จะ​ไม่​ถึง​คุณ
+notify_update_title	Ghal Bol อัปเดต​แล้ว — เปิด​แอป​เพื่อ​รับ​ข้อความ​ต่อ
+notify_update_body	การ​อัปเดต​ปิด Ghal Bol แตะ​ที่​นี่​เพื่อ​เปิด​และ​ปลด​ล็อก ระหว่าง​นี้​ข้อความ​และ​สาย​ใหม่​จะ​ไม่​ถึง​คุณ
+biometric_prompt_title	ปลด​ล็อก Ghal Bol
+biometric_prompt_subtitle	ยืนยัน​ด้วย​ไบโอเมตริก
+biometric_use_password	ใช้​รหัสผ่าน
+
+# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
+fmt_error_detail	{reason} ({detail})
+err_camera	ใช้​กล้อง​ไม่​ได้
+err_video	ส่ง​หรือ​แสดง​วิดีโอ​ไม่​ได้
+err_sound	บันทึก​หรือ​เล่น​เสียง​ไม่​ได้
+err_voice_note	บันทึก ส่ง หรือ​เล่น​ข้อความ​เสียง​ไม่​ได้
+err_call	การ​โทร​เชื่อมต่อ​หรือ​ดำเนิน​ต่อ​ไม่​ได้
+err_file	ส่ง รับ หรือ​บันทึก​ไฟล์​ไม่​ได้
+err_picture	อ่าน​รูปภาพ​ไม่​ได้
+err_invite	อ่าน​คำ​เชิญ​นี้​ไม่​ได้
+err_identity	เปิด​หรือ​บันทึก​ตัวตน​ของ​คุณ​ไม่​ได้
+err_security	การ​ตรวจสอบ​ความปลอดภัย​ไม่​ผ่าน
+err_network	เชื่อมต่อ​เครือข่าย Ghal Bol ไม่​ได้
+err_message	ประมวลผล​ข้อความ​ไม่​ได้
+err_storage	อ่าน​หรือ​เขียน​ข้อมูล​บน​อุปกรณ์​นี้​ไม่​ได้
+err_other	เกิด​ข้อผิดพลาด
+
+# ——— Messages: each text is the exact English the app or engine writes; {name} is a value ———
+msg_algorithm_line	อัลกอริทึม: {name}
+msg_app_password_required	ต้อง​ใส่​รหัสผ่าน​แอป
+msg_app_password_too_long	รหัสผ่าน​แอป​ยาว​เกินไป
+msg_app_namespace_required	ต้อง​มี​เนมสเปซ​ของ​แอป
+msg_invalid_app_namespace	เนมสเปซ​ของ​แอป​ไม่​ถูก​ต้อง
+msg_too_many_unlock_attempts	ลอง​ปลด​ล็อก​หลาย​ครั้ง​เกินไป โปรด​ลอง​ใหม่​ใน​อีก​สัก​ครู่
+msg_wrong_password	รหัสผ่าน​ไม่​ถูก​ต้อง หรือ​ข้อมูล​ที่​บันทึก​ไว้​เสีย​หาย
+msg_biometric_not_available	ไม่​สามารถ​ปลด​ล็อก​ด้วย​ไบโอเมตริก​ได้
+msg_biometric_enabled	เปิด​ใช้​การ​ปลด​ล็อก​ด้วย​ไบโอเมตริก​แล้ว คุณ​ปลด​ล็อก​ได้​จาก​หน้า​ตัวตน
+msg_identity_deleted	ลบ​ตัวตน​ออก​จาก​อุปกรณ์​นี้​แล้ว
+msg_backup_imported	นำ​เข้า​ข้อมูลสำรอง​แล้ว
+msg_backup_saved_path	บันทึก {path} แล้ว เก็บ​ไฟล์​นี้​และ​รหัสผ่าน​แอป​ไว้ ข้อมูลสำรอง​เก่า​ยัง​ใช้​รหัสผ่าน​ตอน​ที่​ส่ง​ออก
+msg_backup_saved_downloads	บันทึก​ลง​ดาวน์โหลด​เป็น ghalbol-keystore.json แล้ว (มี​สำเนา​ใน​ไฟล์​ของ​แอป​ด้วย) เก็บ​ไฟล์​นี้​และ​รหัสผ่าน​แอป​ไว้ ข้อมูลสำรอง​เก่า​ยัง​ใช้​รหัสผ่าน​ตอน​ที่​ส่ง​ออก
+msg_backup_file_too_large	ไฟล์​สำรอง​ใหญ่​กว่า {mb} MB
+msg_backup_paste_too_large	ข้อมูลสำรอง​ที่​วาง​ใหญ่​กว่า {mb} MB
+msg_paste_keystore_backup	วาง​ข้อมูลสำรอง JSON คลัง​คีย์
+msg_not_a_backup_json	นี่​ไม่​ใช่​ข้อมูลสำรอง JSON คลัง​คีย์​ของ Ghal Bol
+msg_not_a_backup_file	ไฟล์​นั้น​ไม่​ใช่​ข้อมูลสำรอง JSON คลัง​คีย์
+msg_reveal_key_warning	ใครก็ตาม​ที่​มี​คีย์​นี้​และ​รหัสผ่าน​ของ​คุณ​จะ​ควบคุม​ตัวตน​นี้​ได้
+msg_password_changed	เปลี่ยน​รหัสผ่าน​แล้ว ส่ง​ออก​ข้อมูลสำรอง​ใหม่ ข้อมูลสำรอง​เก่า​ยัง​ใช้​รหัสผ่าน​เดิม
+msg_enter_current_and_new	ใส่​รหัสผ่าน​ปัจจุบัน​และ​รหัสผ่าน​ใหม่
+msg_passwords_do_not_match	รหัสผ่าน​ใหม่​และ​การ​ยืนยัน​ไม่​ตรง​กัน
+msg_choose_different_password	เลือก​รหัสผ่าน​อื่น
+msg_still_changing_password	ยัง​เปลี่ยน​รหัสผ่าน​อยู่…
+msg_unlock_to_send	ปลด​ล็อก​เพื่อ​ส่ง​ข้อความ
+msg_unlock_app_to_send	ปลด​ล็อก​แอป​เพื่อ​ส่ง​ข้อความ
+msg_select_chat_first	เลือก​แชท​ก่อน
+msg_message_too_long	ข้อความ​ยาว​เกินไป (สูงสุด {kb} KB)
+msg_could_not_load_chat	โหลด​แชท​ไม่​ได้: {error}
+msg_network_error	เครือข่าย: {error}
+msg_paste_invitation	วาง​ลิงก์​คำ​เชิญ
+msg_join_in_progress	กำลัง​เข้า​ร่วม​อยู่​แล้ว
+msg_could_not_start_join	เริ่ม​เข้า​ร่วม​ไม่​ได้
+msg_joined	เข้า​ร่วม {key} แล้ว
+msg_contact_added	เพิ่ม​รายชื่อ​แล้ว
+msg_added	เพิ่ม​แล้ว
+msg_removed	ลบ​แล้ว
+msg_renamed	เปลี่ยน​ชื่อ​แล้ว
+msg_blocked	บล็อก​แล้ว
+msg_unblocked	เลิก​บล็อก​แล้ว
+msg_open_chat_first	เปิด​แชท​ก่อน แล้ว​จึง​เปลี่ยน​ชื่อ​หรือ​ลบ​รายชื่อ​นั้น
+msg_invitation_link_empty	ลิงก์​คำ​เชิญ​ว่างเปล่า
+msg_invitation_copied	คัดลอก​คำ​เชิญ​แล้ว
+msg_invitation_copied_join	คัดลอก​คำ​เชิญ​แล้ว วาง​ใน​เมนู​เข้า​ร่วม​บน​อุปกรณ์​อีก​เครื่อง
+msg_public_key_copied	คัดลอก​คีย์​สาธารณะ​แล้ว
+msg_point_camera	หัน​กล้อง​ไป​ที่ QR คำ​เชิญ…
+msg_scan_stopped	หยุด​สแกน​แล้ว
+msg_no_picture_chosen	ไม่​ได้​เลือก​รูป
+msg_no_picture_was_chosen	ไม่​ได้​เลือก​รูปภาพ
+msg_no_file_chosen	ไม่​ได้​เลือก​ไฟล์
+msg_no_qr_in_picture	ไม่​พบ QR ใน​รูป​นั้น
+msg_qr_scan_not_available	อุปกรณ์​นี้​สแกน QR ด้วย​กล้อง​ไม่​ได้
+msg_qr_picture_not_available	อุปกรณ์​นี้​อ่าน QR จาก​รูป​ไม่​ได้
+msg_picture_too_large	รูป​ใหญ่​เกิน​กว่า​จะ​สแกน​ได้
+msg_picture_resolution_too_high	ความละเอียด​ของ​รูป​สูง​เกิน​กว่า​จะ​สแกน​ได้
+msg_empty_picture	รูป​ว่างเปล่า
+msg_file_path_not_allowed	ไม่​อนุญาต​เส้นทาง​ไฟล์​นั้น
+msg_chosen_file_too_large	ไฟล์​ที่​เลือก​ใหญ่​กว่า {mb} MB
+msg_file_queued	ไฟล์​อยู่​ใน​คิว
+msg_downloading	กำลัง​ดาวน์โหลด
+msg_resent	ส่ง​อีกครั้ง​แล้ว
+msg_opened	เปิด​แล้ว
+msg_playing	กำลัง​เล่น
+msg_stopped	หยุด​แล้ว
+msg_saved_to	บันทึก​ไว้​ที่ {path}
+msg_saved_to_downloads_as	บันทึก​ลง​ดาวน์โหลด​เป็น {name}
+msg_could_not_save_attachment	บันทึก​ไฟล์​แนบ​ไม่​ได้: {error}
+msg_attachment_missing	ไม่​พบ​ไฟล์​แนบ
+msg_attachment_too_large_to_save	ไฟล์​แนบ​ใหญ่​เกิน​กว่า​จะ​บันทึก​ได้
+msg_attachment_too_large	ไฟล์​แนบ​ใหญ่​เกินไป
+msg_attachment_empty	ไฟล์​แนบ​ว่างเปล่า
+msg_attachment_offer_expired	ไฟล์​แนบ​หมดอายุ​แล้ว
+msg_attachment_offer_not_found	ไม่​พบ​ไฟล์​แนบ​นี้
+msg_attachment_fetch_in_progress	กำลัง​ดาวน์โหลด​ไฟล์​แนบ​นี้​อยู่​แล้ว
+msg_file_not_on_device	ไฟล์​นั้น​ยัง​ไม่​อยู่​บน​อุปกรณ์​นี้
+msg_no_failed_to_resend	ไม่​มี​ข้อความ​ที่​ส่ง​ไม่​สำเร็จ​ให้​ส่ง​ซ้ำ
+msg_recording_too_short	การ​บันทึก​เสียง​สั้น​เกินไป
+msg_recording_discarded	ทิ้ง​การ​บันทึก​เสียง​แล้ว
+msg_recording_empty	การ​บันทึก​เสียง​ว่างเปล่า
+msg_voice_note_sent	ส่ง​ข้อความ​เสียง​แล้ว
+msg_microphone_on	เปิด​ไมโครโฟน​แล้ว
+msg_microphone_off	ปิด​ไมโครโฟน​แล้ว
+msg_microphone_unavailable	ใช้​ไมโครโฟน​ไม่​ได้
+msg_no_microphone	ไม่​พบ​ไมโครโฟน
+msg_no_speaker	ไม่​พบ​ลำโพง
+msg_no_output_device	ไม่​มี​อุปกรณ์​เสียง​ออก​หลัก
+msg_no_camera	ไม่​พบ​กล้อง
+msg_camera_still_stopping	กล้อง​ยัง​ปิด​ไม่​เสร็จ — ลอง​อีกครั้ง
+msg_camera_flip_android_only	สลับ​กล้อง​ได้​เฉพาะ​บน Android ระหว่าง​วิดีโอ​คอล
+msg_no_video_camera_to_flip	ไม่​มี​กล้อง​วิดีโอ​ที่​ใช้​อยู่​ให้​สลับ
+msg_no_active_call	ไม่​มี​สาย​ที่​กำลัง​โทร
+msg_no_active_call_lower	ไม่​มี​สาย​ที่​กำลัง​โทร​อยู่
+msg_no_incoming_call	ไม่​มี​สาย​เรียก​เข้า
+msg_no_call_to_accept	ไม่​มี​สาย​ให้​รับ
+msg_no_outgoing_call	ไม่​มี​สาย​โทร​ออก
+msg_call_already_active	กำลัง​โทร​กับ​รายชื่อ​นี้​อยู่​แล้ว
+msg_too_many_calls	มี​สาย​ที่​กำลัง​โทร​มาก​เกินไป
+msg_peer_busy	อีก​ฝ่าย​ไม่​ว่าง
+msg_no_connect_session	ยัง​ไม่​ได้​เชื่อมต่อ​กับ​อีก​ฝ่าย
+msg_no_connect_session_wait	ยัง​ไม่​ได้​เชื่อมต่อ​กับ​อีก​ฝ่าย — รอ​จน​เชื่อมต่อ​แล้ว
+msg_message_empty	ข้อความ​ว่างเปล่า
+msg_message_body_empty	เนื้อหา​ข้อความ​ว่างเปล่า
+msg_public_key_invalid	คีย์​สาธารณะ​ไม่​ถูก​ต้อง
+msg_invalid_peer	ผู้​ติดต่อ​ไม่​ถูก​ต้อง
+msg_invalid_recipient	ผู้​รับ​ไม่​ถูก​ต้อง
+msg_peer_is_self	ใช้​ตัวตน​ของ​คุณ​เอง​เป็น​ผู้​ติดต่อ​ไม่​ได้
+msg_not_an_invite	นี่​ไม่​ใช่​คำ​เชิญ​เชื่อมต่อ​ของ Ghal Bol
+msg_invite_too_long	ลิงก์​คำ​เชิญ​ยาว​เกินไป
+msg_not_unlocked	แอป​ยัง​ไม่​ได้​ปลด​ล็อก
+msg_identity_not_unlocked	ตัวตน​ยัง​ไม่​ได้​ปลด​ล็อก
+msg_delivery_stopped	การ​นำ​ส่ง​หยุด​ทำงาน
+msg_p2p_not_running	การ​เชื่อมต่อ​โดยตรง​ยัง​ไม่​ทำงาน
+msg_not_available	ไม่​พร้อม​ใช้​งาน
+msg_status_cleared	ล้าง​สถานะ​แล้ว
+msg_status_saved	บันทึก​สถานะ​แล้ว: {status}
+msg_display_name_cleared	ล้าง​ชื่อ​ที่​แสดง​แล้ว
+msg_display_name_saved	บันทึก​ชื่อ​ที่​แสดง​แล้ว — คำ​เชิญ​ใหม่​จะ​มี​ชื่อ​นี้
+msg_ttl_extended	ขยาย TTL แล้ว
+msg_no_log_lines	ยัง​ไม่​มี​บันทึก
+msg_delivery_mailbox	กล่อง​ข้อความ​นำ​ส่ง
+msg_delivery_connected	เชื่อมต่อ​แล้ว: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	โควตา: {used} / {total} ({percent}%)
+msg_delivery_stored	ข้อความ​ที่​เก็บ​ไว้: {count}
+msg_alternate_path	กำลัง​ใช้​เส้นทาง​สำรอง​เพื่อ​เชื่อมต่อ Ghal Bol
+msg_no_network	ไม่​มี​เครือข่าย — ข้อความ​จะ​รอ​ใน​คิว​จนกว่า​อุปกรณ์​จะ​ออนไลน์
+msg_network_blocked_locally	เครือข่าย​นี้​ดู​เหมือน​ถูก​บล็อก​ใน​พื้นที่ (การ​ลง​ชื่อ​เข้า Wi‑Fi หรือ DNS) ข้อความ​จะ​รอ​ใน​คิว
+msg_hosts_blocked	โฮสต์ Ghal Bol ดู​เหมือน​ถูก​บล็อก​ใน​เครือข่าย​นี้ กำลัง​ลอง​เส้นทาง​สำรอง​หาก​มี Tor
+msg_delivery_offline	การ​นำ​ส่ง​ออฟไลน์ — ข้อความ​อยู่​ใน​คิว อีก​ฝ่าย​จะ​ได้​รับ​เมื่อ​เชื่อมต่อ​กล่อง​ข้อความ​ได้
+msg_delivery_offline_error	การ​นำ​ส่ง​ออฟไลน์ — ข้อความ​อยู่​ใน​คิว {error}
+msg_queued_until_online	รอ​ใน​คิว​จนกว่า​จะ​ออนไลน์
+msg_banner_incoming	สาย​เรียก​เข้า · {name}
+msg_banner_calling	กำลัง​โทร​หา {name}…
+msg_banner_connecting	กำลัง​เชื่อมต่อ · {name}
+msg_banner_voice	โทร​ด้วย​เสียง · {name} · เข้า​รหัส​ต้นทาง​ถึง​ปลายทาง
+msg_banner_video	วิดีโอ​คอล · {name} · เข้า​รหัส​ต้นทาง​ถึง​ปลายทาง
+msg_calling	กำลัง​โทร…
+
+# ——— Chat lines the engine writes (previews, call history, availability) ———
+msg_preview_voice	ข้อความ​เสียง {time}
+msg_preview_available	ว่าง
+msg_preview_busy	ไม่​ว่าง
+msg_preview_away	ไม่​อยู่
+msg_preview_in_call	กำลัง​โทร
+msg_call_voice	โทร​ด้วย​เสียง
+msg_call_video	วิดีโอ​คอล
+msg_call_missed_voice	สาย​ที่​ไม่​ได้​รับ (โทร​ด้วย​เสียง)
+msg_call_missed_video	สาย​ที่​ไม่​ได้​รับ (วิดีโอ​คอล)
+msg_call_cancelled	{kind} · ยกเลิก​แล้ว
+msg_call_duration	{kind} · {time}

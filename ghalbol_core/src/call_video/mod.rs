@@ -1,0 +1,1022 @@
+//! Native call **video** media engine (codec-agnostic, transport-agnostic).
+//!
+//! Pipeline (see `docs/GHALBOL_VIDEO_NATIVE_V1.md`):
+//! ```text
+//! camera frame ─▶ encode(keyframe/delta) ─▶ fragment ─▶ seal (identity key)
+//!              ─▶ wire chunks ─▶ [transport]
+//! [transport]  ─▶ wire chunks ─▶ open ─▶ reassemble ─▶ jitter(keyframe-aware)
+//!              ─▶ decode ─▶ render frame
+//! ```
+//! This module owns encode/decode, per-frame crypto, fragmentation/reassembly, and
+//! the keyframe-aware jitter buffer. Camera capture, the render surface, and the
+//! transport (libp2p substream `/ghalbol/call-video/1.0.0` or QUIC datagrams) live
+//! in separate layers and drive this engine — exactly mirroring the voice engine in
+//! `call_media`.
+//!
+//! Crypto reuses `call_media::MediaCrypto` (AES-256-GCM, per-direction nonce) but is
+//! keyed by a **distinct** video media key (different HKDF `info`), so audio and
+//! video never share a `(key, nonce)` space.
+
+mod android_video;
+mod capture;
+mod codec;
+#[cfg(not(target_arch = "wasm32"))]
+mod codec_h264;
+#[cfg(target_os = "android")]
+mod codec_mediacodec;
+mod flow;
+#[cfg(any(target_os = "android", test))]
+mod h264_nal;
+mod jitter;
+mod packet;
+mod playout;
+mod quality;
+mod session;
+mod workers;
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+mod test_pattern;
+
+pub use capture::{desktop_capture_backend, spawn_gated_camera};
+#[cfg(test)]
+pub use codec::NullVideoCodec;
+pub use codec::{RawVideoFrame, VideoDecoder, VideoEncoder};
+#[cfg(target_os = "android")]
+use codec_mediacodec::{AndroidDecoder, AndroidEncoder};
+pub use quality::{CAP_HEIGHT, CAP_WIDTH};
+pub use session::{VideoControls, VideoStreams, run_video_session};
+#[cfg(target_os = "android")]
+pub use android_video::flip_camera;
+
+use codec::EncodedVideoFrame;
+use crate::call_media::{MediaCrypto, MediaFrame};
+use jitter::VideoJitter;
+use packet::{
+    Reassembler, VideoChunk, fragment_frame, MAX_VIDEO_MEDIA_PLAINTEXT,
+};
+pub(crate) use packet::MAX_VIDEO_MEDIA_WIRE;
+
+use std::collections::HashMap;
+use std::sync::{Mutex as StdMutex, OnceLock};
+
+/// Latest decoded **remote** frame per active call, for the FFI render pull.
+struct FrameSlot {
+    frame: RawVideoFrame,
+    generation: u64,
+}
+
+/// Frames are large; keep at most a handful of call_ids (matches session call media cap).
+const MAX_FRAME_REGISTRY_ENTRIES: usize = 8;
+
+fn remote_registry() -> &'static StdMutex<HashMap<String, FrameSlot>> {
+    static REG: OnceLock<StdMutex<HashMap<String, FrameSlot>>> = OnceLock::new();
+    REG.get_or_init(|| StdMutex::new(HashMap::new()))
+}
+
+fn local_registry() -> &'static StdMutex<HashMap<String, FrameSlot>> {
+    static REG: OnceLock<StdMutex<HashMap<String, FrameSlot>>> = OnceLock::new();
+    REG.get_or_init(|| StdMutex::new(HashMap::new()))
+}
+
+fn cap_frame_registry(m: &mut HashMap<String, FrameSlot>, call_id: &str) {
+    if m.contains_key(call_id) || m.len() < MAX_FRAME_REGISTRY_ENTRIES {
+        return;
+    }
+    if let Some(old) = m.keys().find(|k| k.as_str() != call_id).cloned() {
+        m.remove(&old);
+    }
+}
+
+/// Publish a freshly decoded **remote** frame for `call_id` (session render loop).
+pub fn publish_decoded_frame(call_id: &str, frame: RawVideoFrame) {
+    let (width, height) = (frame.width, frame.height);
+    let first = remote_registry()
+        .lock()
+        .ok()
+        .map(|m| !m.contains_key(call_id))
+        .unwrap_or(false);
+    if let Ok(mut m) = remote_registry().lock() {
+        cap_frame_registry(&mut m, call_id);
+        let next_gen = m.get(call_id).map(|s| s.generation).unwrap_or(0) + 1;
+        m.insert(
+            call_id.to_string(),
+            FrameSlot {
+                frame,
+                generation: next_gen,
+            },
+        );
+    } else {
+        return;
+    };
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+    crate::call_pictures::picture_ready();
+    if first {
+        crate::p2p::native_log::info(
+            "call_video",
+            format!(
+                "first_remote_frame call_id={call_id} {width}x{height}"
+            ),
+        );
+    }
+}
+
+/// Publish the latest **local** camera preview frame (before encode).
+pub fn publish_local_preview(call_id: &str, frame: RawVideoFrame) {
+    let (width, height) = (frame.width, frame.height);
+    let first = local_registry()
+        .lock()
+        .ok()
+        .map(|m| !m.contains_key(call_id))
+        .unwrap_or(false);
+    if let Ok(mut m) = local_registry().lock() {
+        cap_frame_registry(&mut m, call_id);
+        let frame_gen = m.get(call_id).map(|s| s.generation).unwrap_or(0) + 1;
+        m.insert(
+            call_id.to_string(),
+            FrameSlot {
+                frame,
+                generation: frame_gen,
+            },
+        );
+    } else {
+        return;
+    };
+    #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+    crate::call_pictures::picture_ready();
+    if first {
+        crate::p2p::native_log::info(
+            "call_video",
+            format!(
+                "first_local_preview call_id={call_id} {width}x{height}"
+            ),
+        );
+    }
+}
+
+/// Pull the latest decoded **remote** frame if newer than `since_generation`.
+pub fn latest_decoded_frame(call_id: &str, since_generation: u64) -> Option<(RawVideoFrame, u64)> {
+    pull_frame(remote_registry(), call_id, since_generation)
+}
+
+/// Pull the latest **local** preview frame if newer than `since_generation`.
+pub fn latest_local_preview(call_id: &str, since_generation: u64) -> Option<(RawVideoFrame, u64)> {
+    pull_frame(local_registry(), call_id, since_generation)
+}
+
+fn pull_frame(
+    reg: &StdMutex<HashMap<String, FrameSlot>>,
+    call_id: &str,
+    since_generation: u64,
+) -> Option<(RawVideoFrame, u64)> {
+    let m = reg.lock().ok()?;
+    let slot = m.get(call_id)?;
+    if slot.generation <= since_generation {
+        return None;
+    }
+    Some((slot.frame.clone(), slot.generation))
+}
+
+/// Hard ceiling for downscale — pathological width×height must not OOM.
+const MAX_I420_CONVERT_DIM: u32 = 4_096;
+const MAX_I420_CONVERT_PIXELS: u64 = 8 * 1024 * 1024;
+
+fn i420_dims_safe(width: u32, height: u32) -> bool {
+    width > 0
+        && height > 0
+        && width <= MAX_I420_CONVERT_DIM
+        && height <= MAX_I420_CONVERT_DIM
+        && (u64::from(width) * u64::from(height)) <= MAX_I420_CONVERT_PIXELS
+}
+
+/// Downscale planar I420 so the longest edge is at most `max_edge`.
+pub fn i420_downscale_max_edge(frame: &RawVideoFrame, max_edge: u32) -> RawVideoFrame {
+    let w = frame.width as usize;
+    let h = frame.height as usize;
+    if !i420_dims_safe(frame.width, frame.height) {
+        return RawVideoFrame {
+            width: 0,
+            height: 0,
+            data: Vec::new(),
+        };
+    }
+    if max_edge == 0 || frame.width.max(frame.height) <= max_edge {
+        return frame.clone();
+    }
+    let edge = frame.width.max(frame.height) as usize;
+    let max_edge = max_edge as usize;
+    // Multiples of 4 keep the chroma planes even.
+    let (dw, dh) = (w * max_edge / edge & !3, h * max_edge / edge & !3);
+    if dw == 0 || dh == 0 {
+        return frame.clone();
+    }
+    let y_size = w * h;
+    let uv_w = w / 2;
+    let uv_h = h / 2;
+    let u_off = y_size;
+    let v_off = y_size + uv_w * uv_h;
+    if frame.data.len() < y_size + 2 * uv_w * uv_h {
+        return RawVideoFrame {
+            width: dw as u32,
+            height: dh as u32,
+            data: vec![0u8; dw * dh + 2 * (dw / 2) * (dh / 2)],
+        };
+    }
+    let d = &frame.data;
+    let d_uv_w = dw / 2;
+    let d_uv_h = dh / 2;
+    let mut out = vec![0u8; dw * dh + 2 * d_uv_w * d_uv_h];
+    let out_u = dw * dh;
+    let out_v = out_u + d_uv_w * d_uv_h;
+    // Average all source pixels an output pixel covers: skipping some would make edges jagged
+    // and motion shimmer.
+    let shrink = |src: &[u8], sw: usize, dst: &mut [u8], dw: usize| {
+        let (sh, dh) = (src.len() / sw, dst.len() / dw);
+        let spans = |from: usize, to: usize| -> Vec<(usize, usize)> {
+            (0..to)
+                .map(|i| (i * from / to, ((i + 1) * from).div_ceil(to)))
+                .collect()
+        };
+        let columns = spans(sw, dw);
+        let mut sums = vec![0u32; sw];
+        for (line, (top, bottom)) in dst.chunks_exact_mut(dw).zip(spans(sh, dh)) {
+            sums.fill(0);
+            for row in src[top * sw..bottom * sw].chunks_exact(sw) {
+                for (sum, &p) in sums.iter_mut().zip(row) {
+                    *sum += u32::from(p);
+                }
+            }
+            for (out, &(left, right)) in line.iter_mut().zip(&columns) {
+                let area = ((right - left) * (bottom - top)) as u32;
+                let sum: u32 = sums[left..right].iter().sum();
+                *out = ((sum + area / 2) / area) as u8;
+            }
+        }
+    };
+    shrink(&d[..y_size], w, &mut out[..out_u], dw);
+    shrink(&d[u_off..v_off], uv_w, &mut out[out_u..out_v], d_uv_w);
+    shrink(&d[v_off..v_off + uv_w * uv_h], uv_w, &mut out[out_v..], d_uv_w);
+    RawVideoFrame {
+        width: dw as u32,
+        height: dh as u32,
+        data: out,
+    }
+}
+
+/// Max in-flight partial frames during reassembly, and max buffered complete frames
+/// in the jitter buffer. Video tolerates more buffering than audio but we keep this
+/// bounded for latency + memory.
+pub const DEFAULT_REASSEMBLY_PENDING: usize = 8;
+/// Room for a burst after a network stall (~4 s). This adds no delay: every render tick decodes
+/// all that is ready and shows the newest. A small cap would drop frames that did arrive, and
+/// each drop freezes the picture until the next keyframe.
+pub const DEFAULT_VIDEO_JITTER_MAX: usize = 120;
+/// Lag at which a slow decoder skips ahead. Above what playout and flow control allow by design.
+const MAX_LAG_MS: i64 = 900;
+/// `MediaFrame.flags` for an acknowledgement; its payload is the newest complete frame sequence.
+/// Too short to be a video chunk, so versions that do not know it drop it.
+const FLAG_ACK: u8 = 0x01;
+/// With [`FLAG_ACK`]: the decoder cannot keep up. Versions that do not know it ignore it.
+const FLAG_BEHIND: u8 = 0x04;
+/// `MediaFrame.ts` is the capture time in milliseconds of the sender's clock.
+const FLAG_CAPTURE_TIME: u8 = 0x02;
+
+/// The video engine for one active call. Not internally locked — the owner drives it
+/// from the capture, network, and render paths (typically one task), like
+/// `call_media::MediaEngine`. The codecs run beside it, on their own threads (`workers`).
+pub struct VideoEngine {
+    crypto: MediaCrypto,
+    reasm: Reassembler,
+    jitter: VideoJitter,
+    chunk_data_bytes: usize,
+    /// Monotonic per-direction chunk counter — the AES-GCM nonce counter.
+    tx_chunk_seq: u64,
+    /// Monotonic frame counter for ordering/reassembly.
+    tx_frame_seq: u32,
+    flow: flow::SendFlow,
+    playout: playout::Playout,
+    /// Newest complete frame received, and the newest one acknowledged.
+    rx_newest: Option<u32>,
+    rx_acked: Option<u32>,
+    /// Render ticks since the last acknowledgement: with a due frame waiting for a full
+    /// decoder, and all.
+    decoder_full: (u32, u32),
+    /// The last acknowledgement said that our decoder is behind.
+    rx_told_behind: bool,
+    /// The peer says so about its decoder.
+    peer_behind: bool,
+    /// How late the newest decoded frame was.
+    rx_lag_ms: i64,
+    #[cfg(test)]
+    rx_open_failures: u64,
+}
+
+impl VideoEngine {
+    pub fn with_params(
+        frame_key: &[u8; 32],
+        local_is_a: bool,
+        chunk_data_bytes: usize,
+        reassembly_pending: usize,
+        jitter_max: usize,
+    ) -> Self {
+        Self {
+            crypto: MediaCrypto::with_limits(
+                frame_key,
+                local_is_a,
+                MAX_VIDEO_MEDIA_WIRE,
+                MAX_VIDEO_MEDIA_PLAINTEXT,
+            ),
+            reasm: Reassembler::new(reassembly_pending),
+            jitter: VideoJitter::new(jitter_max),
+            chunk_data_bytes: chunk_data_bytes.max(1),
+            tx_chunk_seq: 0,
+            tx_frame_seq: 0,
+            flow: flow::SendFlow::default(),
+            playout: playout::Playout::new(),
+            rx_newest: None,
+            rx_acked: None,
+            decoder_full: (0, 0),
+            rx_told_behind: false,
+            peer_behind: false,
+            rx_lag_ms: 0,
+            #[cfg(test)]
+            rx_open_failures: 0,
+        }
+    }
+
+    /// Capture time to pass with a frame to [`Self::seal_frame`].
+    pub fn capture_time(&self) -> u32 {
+        self.playout.capture_time(std::time::Instant::now())
+    }
+
+    /// Send path: fragment one coded picture and seal each chunk into a wire packet.
+    pub fn seal_frame(
+        &mut self,
+        encoded: &EncodedVideoFrame,
+        captured: u32,
+    ) -> Result<Vec<Vec<u8>>, String> {
+        let frame_seq = self.tx_frame_seq;
+        self.tx_frame_seq = self.tx_frame_seq.wrapping_add(1);
+        let chunks = fragment_frame(frame_seq, encoded, self.chunk_data_bytes);
+        let mut wires = Vec::with_capacity(chunks.len());
+        for chunk in chunks {
+            if self.tx_chunk_seq == u64::MAX {
+                return Err("video tx counter exhausted".to_string());
+            }
+            let media = MediaFrame {
+                seq: self.tx_chunk_seq,
+                ts: captured,
+                flags: FLAG_CAPTURE_TIME,
+                payload: chunk.to_payload(),
+            };
+            self.tx_chunk_seq += 1;
+            wires.push(self.crypto.seal(&media)?);
+        }
+        self.flow.on_sent(frame_seq, std::time::Instant::now());
+        Ok(wires)
+    }
+
+    /// Sealed acknowledgement for the peer, when there is something new to report: the newest
+    /// complete frame, and whether our decoder keeps up. The two are separate on purpose: a slow
+    /// path comes and goes, a slow decoder needs a smaller picture for good.
+    pub fn take_ack(&mut self) -> Option<Vec<u8>> {
+        let (full, ticks) = std::mem::take(&mut self.decoder_full);
+        let behind = full * 2 > ticks;
+        let newest = self.rx_newest?;
+        let news = self.rx_acked != Some(newest) || self.rx_told_behind != behind;
+        if !news || self.tx_chunk_seq == u64::MAX {
+            return None;
+        }
+        self.rx_told_behind = behind;
+        let media = MediaFrame {
+            seq: self.tx_chunk_seq,
+            ts: newest,
+            flags: if behind { FLAG_ACK | FLAG_BEHIND } else { FLAG_ACK },
+            payload: newest.to_le_bytes().to_vec(),
+        };
+        self.tx_chunk_seq += 1;
+        self.rx_acked = Some(newest);
+        self.crypto.seal(&media).ok()
+    }
+
+    /// The peer cannot decode as fast as we send.
+    pub fn peer_behind(&self) -> bool {
+        self.peer_behind
+    }
+
+    /// False while the path to the peer or its decoder is backed up: skip capture frames before encoding.
+    pub fn can_send(&mut self) -> bool {
+        !self.peer_behind && self.flow.can_send(std::time::Instant::now())
+    }
+
+    pub fn queue_delay(&self) -> std::time::Duration {
+        self.flow.queue_delay(std::time::Instant::now())
+    }
+
+    /// Network path: open one received wire chunk and feed it to reassembly. When a
+    /// frame completes it is queued in the jitter buffer. Decrypt failures are
+    /// counted and dropped (no plaintext leakage), matching the voice engine.
+    pub fn on_wire(&mut self, wire: &[u8]) -> Result<(), String> {
+        let media = match self.crypto.open(wire) {
+            Ok(m) => m,
+            Err(e) => {
+                #[cfg(test)]
+                {
+                    self.rx_open_failures += 1;
+                }
+                return Err(e);
+            }
+        };
+        if media.flags & FLAG_ACK != 0 {
+            self.peer_behind = media.flags & FLAG_BEHIND != 0;
+            let seq = media.payload.as_slice().try_into().map_err(|_| "bad video ack")?;
+            self.flow
+                .on_ack(u32::from_le_bytes(seq), std::time::Instant::now());
+            return Ok(());
+        }
+        let chunk = VideoChunk::from_payload(&media.payload)?;
+        if let Some((frame_seq, encoded)) = self.reasm.push(chunk) {
+            self.rx_newest = Some(self.rx_newest.map_or(frame_seq, |n| n.max(frame_seq)));
+            if media.flags & FLAG_CAPTURE_TIME != 0 {
+                self.playout
+                    .on_frame(frame_seq, media.ts, std::time::Instant::now());
+            }
+            self.jitter.push(frame_seq, encoded);
+        }
+        Ok(())
+    }
+
+    /// Next coded picture whose turn has come, for the decoder. `None` when nothing is due, or
+    /// a frame is missing, or a keyframe is needed first.
+    pub fn next_due(&mut self) -> Option<EncodedVideoFrame> {
+        if let Some(seq) = self.jitter.next_ready() {
+            if !self.playout.is_due(seq, std::time::Instant::now()) {
+                return None;
+            }
+            let now = std::time::Instant::now();
+            self.rx_lag_ms = self.playout.lag_ms(seq, now);
+            self.playout.on_shown(seq);
+        }
+        self.jitter.pop()
+    }
+
+    /// How late the newest decoded frame was, compared with the best path so far.
+    pub fn lag_ms(&self) -> i64 {
+        self.rx_lag_ms
+    }
+
+    /// Call once per render tick with whether the decoder has room for another frame. A decoder
+    /// that is full while the next frame is due is behind. Once that is visible lag, the backlog
+    /// is dropped and the picture goes on from a keyframe: a call shows what happens now, not
+    /// everything that happened.
+    pub fn note_decoder(&mut self, has_room: bool) {
+        let now = std::time::Instant::now();
+        let waiting = self
+            .jitter
+            .next_ready()
+            .filter(|&seq| !has_room && self.playout.is_due(seq, now));
+        self.decoder_full.0 += u32::from(waiting.is_some());
+        self.decoder_full.1 += 1;
+        if waiting.is_some_and(|seq| self.playout.lag_ms(seq, now) > MAX_LAG_MS) {
+            self.jitter.skip_to_newest_keyframe();
+        }
+    }
+
+    /// True when the jitter buffer needs a peer keyframe (loss / late join).
+    pub fn take_keyframe_request(&mut self) -> bool {
+        self.jitter.take_keyframe_request()
+    }
+
+    #[cfg(test)]
+    pub fn open_failures(&self) -> u64 {
+        self.rx_open_failures
+    }
+
+    #[cfg(test)]
+    pub(crate) fn set_tx_chunk_seq_for_test(&mut self, v: u64) {
+        self.tx_chunk_seq = v;
+    }
+}
+
+/// H.264 encoder/decoder pair for calls: the phone's video hardware on Android (with OpenH264
+/// behind it), OpenH264 elsewhere.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn create_h264_codecs() -> Result<(Box<dyn VideoEncoder>, Box<dyn VideoDecoder>), String> {
+    #[cfg(target_os = "android")]
+    return Ok((
+        Box::new(AndroidEncoder::new()?),
+        Box::new(AndroidDecoder::new()?),
+    ));
+    #[cfg(not(target_os = "android"))]
+    Ok((
+        Box::new(codec_h264::H264Encoder::new()?),
+        Box::new(codec_h264::H264Decoder::new()?),
+    ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// An engine with its codecs, run in step.
+    struct Rig {
+        engine: VideoEngine,
+        encoder: Box<dyn VideoEncoder>,
+        decoder: Box<dyn VideoDecoder>,
+    }
+
+    impl Rig {
+        fn new(
+            key: &[u8; 32],
+            local_is_a: bool,
+            encoder: Box<dyn VideoEncoder>,
+            decoder: Box<dyn VideoDecoder>,
+            chunk_data_bytes: usize,
+            reassembly_pending: usize,
+            jitter_max: usize,
+        ) -> Self {
+            Self {
+                engine: VideoEngine::with_params(
+                    key,
+                    local_is_a,
+                    chunk_data_bytes,
+                    reassembly_pending,
+                    jitter_max,
+                ),
+                encoder,
+                decoder,
+            }
+        }
+
+        fn new_h264(local_is_a: bool) -> Result<Self, String> {
+            let (encoder, decoder) = create_h264_codecs()?;
+            Ok(Self::new(&key(), local_is_a, encoder, decoder, 1024, 8, 16))
+        }
+
+        fn on_capture(&mut self, f: &RawVideoFrame, key: bool) -> Result<Vec<Vec<u8>>, String> {
+            let mut wires = Vec::new();
+            for coded in self.encoder.encode(f, key)? {
+                wires.extend(self.engine.seal_frame(&coded, self.engine.capture_time())?);
+            }
+            Ok(wires)
+        }
+
+        /// Decode all that is due; the newest picture is the one shown.
+        fn on_render(&mut self) -> Result<Option<RawVideoFrame>, String> {
+            let mut newest = None;
+            while let Some(coded) = self.engine.next_due() {
+                newest = self.decoder.decode(&coded)?.or(newest);
+            }
+            Ok(newest)
+        }
+    }
+
+    impl std::ops::Deref for Rig {
+        type Target = VideoEngine;
+        fn deref(&self) -> &VideoEngine {
+            &self.engine
+        }
+    }
+
+    impl std::ops::DerefMut for Rig {
+        fn deref_mut(&mut self) -> &mut VideoEngine {
+            &mut self.engine
+        }
+    }
+
+    fn key() -> [u8; 32] {
+        let mut k = [0u8; 32];
+        for (i, b) in k.iter_mut().enumerate() {
+            *b = (i as u8).wrapping_mul(7).wrapping_add(1);
+        }
+        k
+    }
+
+    fn frame(w: u32, h: u32, fill: u8, len: usize) -> RawVideoFrame {
+        RawVideoFrame {
+            width: w,
+            height: h,
+            data: vec![fill; len],
+        }
+    }
+
+    #[test]
+    fn i420_convert_rejects_pathological_dimensions() {
+        let down = i420_downscale_max_edge(
+            &RawVideoFrame {
+                width: 4096,
+                height: 4096,
+                data: vec![0u8; 4],
+            },
+            320,
+        );
+        assert!(down.data.is_empty());
+        let down = i420_downscale_max_edge(
+            &RawVideoFrame {
+                width: MAX_I420_CONVERT_DIM + 1,
+                height: 32,
+                data: vec![0u8; 4],
+            },
+            320,
+        );
+        assert_eq!((down.width, down.height), (0, 0));
+        assert!(down.data.is_empty());
+    }
+
+    #[test]
+    fn downscale_keeps_shape_and_averages() {
+        let (w, h) = (1280usize, 720usize);
+        let mut data = vec![90u8; w * h * 3 / 2];
+        for (i, y) in data[..w * h].iter_mut().enumerate() {
+            *y = if i % w % 2 == 0 { 0 } else { 200 };
+        }
+        let full = RawVideoFrame { width: 1280, height: 720, data };
+        for (edge, size) in [(960, (960, 540)), (640, (640, 360)), (320, (320, 180))] {
+            let small = i420_downscale_max_edge(&full, edge);
+            assert_eq!((small.width, small.height), size);
+            let luma = (size.0 * size.1) as usize;
+            assert_eq!(small.data.len(), luma * 3 / 2);
+            assert!(small.data[luma..].iter().all(|&c| c == 90));
+        }
+        let half = i420_downscale_max_edge(&full, 640);
+        assert!(half.data[..640 * 360].iter().all(|&y| y == 100));
+    }
+
+    fn engine_a() -> Rig {
+        // Small chunk size so multi-chunk frames are exercised.
+        Rig::new(
+            &key(),
+            true,
+            Box::new(NullVideoCodec),
+            Box::new(NullVideoCodec),
+            16,
+            8,
+            16,
+        )
+    }
+    fn engine_b() -> Rig {
+        Rig::new(
+            &key(),
+            false,
+            Box::new(NullVideoCodec),
+            Box::new(NullVideoCodec),
+            16,
+            8,
+            16,
+        )
+    }
+
+    #[test]
+    fn production_chunk_bytes_round_trip() {
+        let mut a = Rig::new(
+            &key(),
+            true,
+            Box::new(NullVideoCodec),
+            Box::new(NullVideoCodec),
+            16 * 1024,
+            8,
+            16,
+        );
+        let mut b = Rig::new(
+            &key(),
+            false,
+            Box::new(NullVideoCodec),
+            Box::new(NullVideoCodec),
+            16 * 1024,
+            8,
+            16,
+        );
+        let f = frame(640, 480, 0xCD, 48 * 1024);
+        for w in a.on_capture(&f, true).unwrap() {
+            b.on_wire(&w).unwrap();
+        }
+        assert_eq!(b.on_render().unwrap().unwrap(), f);
+        assert_eq!(b.open_failures(), 0);
+    }
+
+    #[test]
+    fn round_trip_multichunk_frame() {
+        let mut a = engine_a();
+        let mut b = engine_b();
+        // 100-byte payload at 16 bytes/chunk → 7 chunks (plus 8-byte null header).
+        let f = frame(640, 480, 0xAB, 100);
+        let wires = a.on_capture(&f, true).unwrap();
+        assert!(wires.len() > 1, "frame must fragment into multiple chunks");
+        for w in &wires {
+            b.on_wire(w).unwrap();
+        }
+        let got = b.on_render().unwrap().expect("a frame should render");
+        assert_eq!(got, f, "reassembled+decoded frame must match the original");
+        assert_eq!(b.open_failures(), 0);
+    }
+
+    #[test]
+    fn chunks_out_of_order_still_reassemble() {
+        let mut a = engine_a();
+        let mut b = engine_b();
+        let f = frame(320, 240, 0x5C, 70);
+        let mut wires = a.on_capture(&f, true).unwrap();
+        wires.reverse(); // deliver chunks last-first
+        for w in &wires {
+            b.on_wire(w).unwrap();
+        }
+        assert_eq!(b.on_render().unwrap().unwrap(), f);
+    }
+
+    #[test]
+    fn frames_render_in_order() {
+        let mut a = engine_a();
+        let mut b = engine_b();
+        let f0 = frame(16, 16, 1, 20);
+        let f1 = frame(16, 16, 2, 20);
+        let f2 = frame(16, 16, 3, 20);
+        for f in [&f0, &f1, &f2] {
+            for w in &a.on_capture(f, true).unwrap() {
+                b.on_wire(w).unwrap();
+            }
+        }
+        // Everything that is ready is decoded; only the newest picture is shown.
+        assert_eq!(b.on_render().unwrap().unwrap(), f2);
+        assert!(b.on_render().unwrap().is_none());
+        for w in &a.on_capture(&f0, false).unwrap() {
+            b.on_wire(w).unwrap();
+        }
+        assert_eq!(b.on_render().unwrap().unwrap(), f0);
+    }
+
+    #[test]
+    fn burst_after_a_stall_is_all_decoded() {
+        let mut a = engine_a();
+        let mut b = Rig::new(
+            &key(),
+            false,
+            Box::new(NullVideoCodec),
+            Box::new(NullVideoCodec),
+            64,
+            DEFAULT_REASSEMBLY_PENDING,
+            DEFAULT_VIDEO_JITTER_MAX,
+        );
+        for i in 0..100u8 {
+            for w in &a.on_capture(&frame(16, 16, i, 20), i == 0).unwrap() {
+                b.on_wire(w).unwrap();
+            }
+        }
+        let mut last = None;
+        while let Some(f) = b.on_render().unwrap() {
+            last = Some(f);
+        }
+        assert_eq!(last.unwrap(), frame(16, 16, 99, 20));
+        assert!(!b.take_keyframe_request());
+    }
+
+    #[test]
+    fn acknowledgement_reaches_the_sender_once() {
+        let mut a = engine_a();
+        let mut b = engine_b();
+        assert!(b.take_ack().is_none());
+        for w in &a.on_capture(&frame(16, 16, 1, 20), true).unwrap() {
+            b.on_wire(w).unwrap();
+        }
+        let ack = b.take_ack().unwrap();
+        assert!(b.take_ack().is_none());
+        a.on_wire(&ack).unwrap();
+        assert!(a.can_send());
+        assert!(a.on_render().unwrap().is_none());
+    }
+
+    #[test]
+    fn slow_decoder_is_reported_to_the_sender() {
+        let mut a = engine_a();
+        let mut b = engine_b();
+        let send = |a: &mut Rig, b: &mut Rig, captured: u32| {
+            let coded = a.encoder.encode(&frame(16, 16, 1, 20), true).unwrap();
+            for w in &a.engine.seal_frame(&coded[0], captured).unwrap() {
+                b.on_wire(w).unwrap();
+            }
+        };
+        send(&mut a, &mut b, 5_000);
+        b.next_due().unwrap();
+        b.note_decoder(false);
+        a.on_wire(&b.take_ack().unwrap()).unwrap();
+        assert!(!a.peer_behind(), "full, but nothing is waiting");
+        send(&mut a, &mut b, 5_000);
+        b.note_decoder(true);
+        b.note_decoder(false);
+        a.on_wire(&b.take_ack().unwrap()).unwrap();
+        assert!(!a.peer_behind(), "full for a moment only");
+        b.note_decoder(false);
+        a.on_wire(&b.take_ack().unwrap()).unwrap();
+        assert!(a.peer_behind() && !a.can_send());
+        b.note_decoder(true);
+        a.on_wire(&b.take_ack().unwrap()).unwrap();
+        assert!(!a.peer_behind() && a.can_send());
+        assert!(b.take_ack().is_none());
+    }
+
+    #[test]
+    fn dropped_chunk_drops_only_that_frame() {
+        let mut a = engine_a();
+        let mut b = engine_b();
+        let f0 = frame(16, 16, 7, 50); // multi-chunk
+        let f1 = frame(16, 16, 8, 50);
+        let w0 = a.on_capture(&f0, true).unwrap();
+        let w1 = a.on_capture(&f1, true).unwrap();
+        // Deliver f0 missing its 2nd chunk; deliver all of f1.
+        for (i, w) in w0.iter().enumerate() {
+            if i == 1 {
+                continue;
+            }
+            b.on_wire(w).unwrap();
+        }
+        for w in &w1 {
+            b.on_wire(w).unwrap();
+        }
+        // f0 never completes; the buffer recovers to the next keyframe (f1).
+        let rendered = b
+            .on_render()
+            .unwrap()
+            .expect("f1 should render after f0 loss");
+        assert_eq!(rendered, f1);
+    }
+
+    #[test]
+    fn waits_for_keyframe_before_first_render() {
+        // A real codec: only the first frame is a keyframe; the rest are deltas.
+        struct DeltaCodec {
+            sent_keyframe: bool,
+        }
+        impl VideoEncoder for DeltaCodec {
+            fn encode(
+                &mut self,
+                frame: &RawVideoFrame,
+                force: bool,
+            ) -> Result<Vec<EncodedVideoFrame>, String> {
+                let keyframe = force || !self.sent_keyframe;
+                self.sent_keyframe = true;
+                let mut data = Vec::new();
+                data.extend_from_slice(&frame.width.to_le_bytes());
+                data.extend_from_slice(&frame.height.to_le_bytes());
+                data.extend_from_slice(&frame.data);
+                Ok(vec![EncodedVideoFrame { keyframe, data }])
+            }
+        }
+        impl VideoDecoder for DeltaCodec {
+            fn decode(&mut self, f: &EncodedVideoFrame) -> Result<Option<RawVideoFrame>, String> {
+                let w = u32::from_le_bytes(f.data[0..4].try_into().unwrap());
+                let h = u32::from_le_bytes(f.data[4..8].try_into().unwrap());
+                Ok(Some(RawVideoFrame {
+                    width: w,
+                    height: h,
+                    data: f.data[8..].to_vec(),
+                }))
+            }
+        }
+        let mut a = Rig::new(
+            &key(),
+            true,
+            Box::new(DeltaCodec {
+                sent_keyframe: false,
+            }),
+            Box::new(DeltaCodec {
+                sent_keyframe: false,
+            }),
+            64,
+            8,
+            16,
+        );
+        let mut b = Rig::new(
+            &key(),
+            false,
+            Box::new(DeltaCodec {
+                sent_keyframe: false,
+            }),
+            Box::new(DeltaCodec {
+                sent_keyframe: false,
+            }),
+            64,
+            8,
+            16,
+        );
+        let kf = frame(16, 16, 1, 10); // keyframe
+        let delta = frame(16, 16, 2, 10); // delta
+        let wkf = a.on_capture(&kf, false).unwrap();
+        let wdelta = a.on_capture(&delta, false).unwrap();
+        // Deliver only the delta first → nothing renders (no keyframe yet) + request raised.
+        for w in &wdelta {
+            b.on_wire(w).unwrap();
+        }
+        assert!(
+            b.on_render().unwrap().is_none(),
+            "must not render a delta before a keyframe"
+        );
+        assert!(
+            b.take_keyframe_request(),
+            "should request a keyframe while stalled"
+        );
+        // Now deliver the keyframe → both decode, and the newer picture shows.
+        for w in &wkf {
+            b.on_wire(w).unwrap();
+        }
+        assert_eq!(b.on_render().unwrap().unwrap(), delta);
+    }
+
+    #[test]
+    fn tampered_wire_is_rejected() {
+        let mut a = engine_a();
+        let mut b = engine_b();
+        let mut wires = a.on_capture(&frame(8, 8, 4, 10), true).unwrap();
+        let last = wires[0].len() - 1;
+        wires[0][last] ^= 0xFF; // corrupt GCM tag of the first chunk
+        assert!(b.on_wire(&wires[0]).is_err());
+        assert_eq!(b.open_failures(), 1);
+    }
+
+    /// Full pipeline with the real H.264 codec across two engines: encode → fragment
+    /// → seal → wire → open → reassemble → keyframe-aware jitter → decode → render.
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn h264_full_pipeline_two_engines() {
+        let (w, h) = (96u32, 64u32);
+        fn i420(w: u32, h: u32, t: u8) -> RawVideoFrame {
+            let (w, h) = (w as usize, h as usize);
+            let mut data = vec![128u8; w * h + 2 * ((w / 2) * (h / 2))];
+            for (i, b) in data[..w * h].iter_mut().enumerate() {
+                *b = (i as u8).wrapping_add(t);
+            }
+            RawVideoFrame {
+                width: w as u32,
+                height: h as u32,
+                data,
+            }
+        }
+        let mut a = Rig::new_h264(true).expect("h264 a");
+        let mut b = Rig::new_h264(false).expect("h264 b");
+
+        let mut rendered = None;
+        for t in 0..3u8 {
+            // First frame forces a keyframe so the receiver can start.
+            let wires = a.on_capture(&i420(w, h, t * 20), t == 0).unwrap();
+            for wire in &wires {
+                b.on_wire(wire).unwrap();
+            }
+            if let Some(frame) = b.on_render().unwrap() {
+                rendered = Some(frame);
+            }
+        }
+        let frame = rendered.expect("a frame should decode through the full pipeline");
+        assert_eq!((frame.width, frame.height), (w, h));
+        assert_eq!(b.open_failures(), 0);
+    }
+
+    #[test]
+    fn wrong_key_cannot_open() {
+        let mut a = engine_a();
+        let mut other = key();
+        other[0] ^= 0xFF;
+        let mut b = Rig::new(
+            &other,
+            false,
+            Box::new(NullVideoCodec),
+            Box::new(NullVideoCodec),
+            16,
+            8,
+            16,
+        );
+        let wires = a.on_capture(&frame(8, 8, 9, 10), true).unwrap();
+        for w in &wires {
+            assert!(b.on_wire(w).is_err());
+        }
+    }
+
+    #[test]
+    fn tx_chunk_counter_exhaustion_rejects_capture() {
+        let mut a = engine_a();
+        a.set_tx_chunk_seq_for_test(u64::MAX);
+        assert!(
+            a.on_capture(&frame(8, 8, 1, 10), true)
+                .unwrap_err()
+                .contains("counter exhausted")
+        );
+    }
+
+    #[test]
+    fn frame_registry_evicts_when_capped() {
+        if let Ok(mut m) = remote_registry().lock() {
+            m.clear();
+        }
+        let tiny = RawVideoFrame {
+            width: 2,
+            height: 2,
+            data: vec![0u8; 6],
+        };
+        for i in 0..(MAX_FRAME_REGISTRY_ENTRIES + 5) {
+            publish_decoded_frame(&format!("call-{i}"), tiny.clone());
+        }
+        let len = remote_registry().lock().map(|g| g.len()).unwrap_or(usize::MAX);
+        assert!(
+            len <= MAX_FRAME_REGISTRY_ENTRIES,
+            "remote frame registry grew past cap: {len}"
+        );
+        if let Ok(mut m) = remote_registry().lock() {
+            m.clear();
+        }
+    }
+}

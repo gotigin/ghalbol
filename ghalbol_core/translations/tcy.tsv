@@ -1,0 +1,365 @@
+# Tulu — ತುಳು (tcy). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	ಅನ್‌ಲಾಕ್
+new_chat	ಪೊಸ ಚಾಟ್
+my_invitation	ಎನ್ನ ಆಹ್ವಾನ
+join	ಸೇರ್ಲೆ
+contacts	ಸಂಪರ್ಕೊಲು
+blocked_short	ಬ್ಲಾಕ್ ಆಯಿನಕುಲು
+delivery_short	ಡೆಲಿವರಿ
+app_log	ಆ್ಯಪ್ ಲಾಗ್
+private_key	ಖಾಸಗಿ ಕೀ
+backup_short	ಬ್ಯಾಕಪ್
+password_short	ಪಾಸ್‌ವರ್ಡ್
+about_short	ವಿವರ
+language	ಬಾಸೆ
+lock	ಲಾಕ್
+log_out	ಲಾಗ್ ಔಟ್
+older_messages	ಪರತ್ತ್ ಸಂದೇಶೊಲು
+voice_call	ವಾಯ್ಸ್ ಕಾಲ್
+video_call	ವೀಡಿಯೊ ಕಾಲ್
+accept	ಸ್ವೀಕಾರ
+mute	ಮ್ಯೂಟ್
+end_call	ಕಾಲ್ ಮುಗಿಪುಲೆ
+block	ಬ್ಲಾಕ್ ಮಲ್ಪುಲೆ
+voice_note	ವಾಯ್ಸ್ ನೋಟ್
+choose_file_short	ಫೈಲ್ ಆಯ್ಕೆ
+send	ಕಡಪುಡುಲೆ
+scan_qr	QR ಸ್ಕ್ಯಾನ್
+qr_picture	QR ಪಟ
+chats	ಚಾಟ್‌ಲು
+invite	ಆಹ್ವಾನ
+settings	ಸೆಟ್ಟಿಂಗ್ಸ್
+remove	ದೆಪ್ಪುಲೆ
+share	ಆಹ್ವಾನ ಶೇರ್ ಮಲ್ಪುಲೆ
+paste	ಆಹ್ವಾನ ಲಿಂಕ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ
+paste_body	ghalbol:// ಅತ್ತ್ಂಡ https://ghalbol.com/connect/ ಲಿಂಕ್‌ನ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
+add	ಸಾರ್ವಜನಿಕ ಕೀಡ್ದ್ ಸಂಪರ್ಕ ಸೇರ್ಪಾಲೆ
+add_body	ಅತಿಥಿ ಆತಿಥೇಯೆರೆನ ಸಾರ್ವಜನಿಕ ಕೀನ್ ಸೇವ್ ಮಲ್ಪುವೆರ್. ಆತಿಥೇಯೆರೆಗ್ ಸುರುಕು ನಿಕ್ಲೆನ ಕೀ ಬೋಡಾಂದ್ ಇಜ್ಜಿ.
+none	ನನಲಾ ಸಂಪರ್ಕೊಲು ಇಜ್ಜಿ
+blocked	ಬ್ಲಾಕ್ ಆಯಿನ ಸಂಪರ್ಕೊಲು
+blocked_empty	ಬ್ಲಾಕ್ ಆಯಿನ ಸಂಪರ್ಕೊಲು ಇಜ್ಜಿ. ನಿಕ್ಲೆನ ಪಟ್ಟಿಡ್ ಉಪ್ಪುನಕುಲೆನ್ ಬ್ಲಾಕ್ ಮಲ್ಪೆರೆ ತಿರ್ತ್ ಸಾರ್ವಜನಿಕ ಕೀನ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
+blocked_help	ಅನ್‌ಬ್ಲಾಕ್ ಮಲ್ಪೆರೆ ತಿರ್ತ್ ಸಾರ್ವಜನಿಕ ಕೀನ್ ಪೇಸ್ಟ್ ಮಲ್ತ್ «ಬ್ಲಾಕ್ / ಅನ್‌ಬ್ಲಾಕ್» ಒತ್ತುಲೆ.
+tap_to_resend	ಕುಡ ಕಡಪುಡೆರೆ ಒತ್ತುಲೆ
+decline	ನಿರಾಕರಣೆ
+flip_camera	ಕ್ಯಾಮೆರಾ ಬದಲ್
+camera_on	ಕ್ಯಾಮೆರಾ ಆನ್
+camera_off	ಕ್ಯಾಮೆರಾ ಆಫ್
+delivery	ಡೆಲಿವರಿ ಸಂಗ್ರಹ
+log	ಆ್ಯಪ್ ಲಾಗ್
+key	ಖಾಸಗಿ ಕೀ
+key_body	ತಿರ್ತ್ ನಿಕ್ಲೆನ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ, ಬೊಕ್ಕ ಕೀನ್ ತೋಜಾಲೆ. ಉಂದೆನ್ ಏರ್‌ಲಾ ಇಜ್ಜಂದಿನ ಜಾಗೆಡ್ ಮಾತ್ರ ಮಲ್ಪುಲೆ.
+backup	ಬ್ಯಾಕಪ್ ರಫ್ತು
+backup_body	ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಯಿನ ಕೀಸ್ಟೋರ್‌ನ್ ಸೇವ್ ಮಲ್ಪುಂಡು. ಬೇತೆ ಸಾಧನೊಡು ಅನ್‌ಲಾಕ್ ಮಲ್ಪೆರೆ ನಿಕ್ಲೆನ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್‌ಲಾ ಬೋಡು.
+password	ಪಾಸ್‌ವರ್ಡ್ ಬದಲ್ ಮಲ್ಪುಲೆ
+password_body	ನಿಕ್ಲೆನ ಇತ್ತೆದ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ, ಬೊಕ್ಕ ಪೊಸ ಪಾಸ್‌ವರ್ಡ್‌ನ್ ರಡ್ಡ್ ಸರ್ತಿ ಟೈಪ್ ಮಲ್ಪುಲೆ. ಪರತ್ತ್ ಬ್ಯಾಕಪ್‌ಲು ಪರತ್ತ್ ಪಾಸ್‌ವರ್ಡ್‌ಡೇ ಉಪ್ಪುವ, ಅಂಚಾದ್ ಉಂದೆತ ಬೊಕ್ಕ ಪೊಸ ಬ್ಯಾಕಪ್ ರಫ್ತು ಮಲ್ಪುಲೆ.
+about	Ghal Bol ದ ವಿವರ
+about_body	ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಯಿನ ಮೆಸೆಂಜರ್. ಪ್ರತಿ ಸಾಧನೊಲಾ ಅಯಿತ್ತ ಸಂಭಾಷಣೆದ ದಾಖಲೆನ್ ಅವೇ ಒರಿಪಾವುಂಡು.
+no_status	ಸ್ಥಿತಿ ಸೆಟ್ ಮಲ್ತ್‌ಜಿ
+save_backup	ನಿಕ್ಲೆನ ಬ್ಯಾಕಪ್ ಸೇವ್ ಮಲ್ಪುಲೆ
+save_backup_body	ಚಾಟ್ ಉಪಯೋಗ ಮಲ್ಪುನ ದುಂಬು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಯಿನ ಬ್ಯಾಕಪ್ ಸೇವ್ ಮಲ್ಪುಲೆ. ಅವು ಬೊಕ್ಕ ನಿಕ್ಲೆನ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಇಜ್ಜಾಂಡ ಈ ಗುರುತುನ್ ಪಿರ ಪಡೆಯೆರೆ ಆಪುಜಿ.
+back	ಪಿರ
+join_go	ಸೇರ್ಲೆ
+add_go	ಸಂಪರ್ಕ ಸೇರ್ಪಾಲೆ
+add_short	ಸೇರ್ಪಾಲೆ
+toggle	ಬ್ಲಾಕ್ / ಅನ್‌ಬ್ಲಾಕ್
+refresh	ರಿಫ್ರೆಶ್
+show_key	ಕೀ ತೋಜಾಲೆ
+save	ಬ್ಯಾಕಪ್ ಸೇವ್
+change	ಪಾಸ್‌ವರ್ಡ್ ಬದಲ್
+save_status	ಸ್ಥಿತಿ ಸೇವ್
+speaker	ಸ್ಪೀಕರ್
+speaker_off	ಸ್ಪೀಕರ್ ಆಫ್
+must_save	ಮುಂದುವರಿಯೆರೆ ದುಂಬು ಬ್ಯಾಕಪ್ ಸೇವ್ ಮಲ್ಪುಲೆ.
+enter_password	ಸುರುಕು ಈ ಬ್ಯಾಕಪ್‌ದ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ.
+choose_file	ಕೀಸ್ಟೋರ್ ಬ್ಯಾಕಪ್ ಫೈಲ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.
+press_back_again_exit	ಪಿದಾಯಿ ಪೋಯೆರೆ ಕುಡ «ಪಿರ» ಒತ್ತುಲೆ
+added	ಸಂಪರ್ಕ ಸೇರ್ಪಡೆ ಆಂಡ್
+saved_prefix	ಸೇವ್ ಆಂಡ್
+create_identity	ಗುರುತು ರಚನೆ ಮಲ್ಪುಲೆ
+import_identity	ಗುರುತು ಆಮದು ಮಲ್ಪುಲೆ
+hint_unlock	ಈ ಸಾಧನೊನು ಅನ್‌ಲಾಕ್ ಮಲ್ಪೆರೆ ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ.
+hint_unlock_long	ಈ ಸಾಧನೊನು ಅನ್‌ಲಾಕ್ ಮಲ್ಪೆರೆ ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ. ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಈ ಸಾಧನೊಡು ನಿಕ್ಲೆನ ಗುರುತುನ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಲ್ಪುಂಡು; ಅವು ಏಪಲಾ ಸರ್ವರ್‌ಗ್ ಪೋಪುಜಿ.
+hint_create	ಪಾಸ್‌ವರ್ಡ್ ಬೊಕ್ಕ ಅಲ್ಗಾರಿದಮ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ. ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಈ ಸಾಧನೊಡು ನಿಕ್ಲೆನ ಗುರುತುನ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಲ್ಪುಂಡು; ಅವು ಏಪಲಾ ಸರ್ವರ್‌ಗ್ ಪೋಪುಜಿ.
+hint_import_key	ಖಾಸಗಿ ಕೀನ್ ಪೇಸ್ಟ್ ಮಲ್ತ್ ಅಯಿತ್ತ ಅಲ್ಗಾರಿದಮ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ (secp256k1, ed25519 ಅತ್ತ್ಂಡ ecdsa-p256).
+import_existing_key	ಉಪ್ಪುನ ಕೀನ್ ಆಮದು ಮಲ್ಪುಲೆ
+create_new_identity	ಪೊಸ ಗುರುತು ರಚನೆ ಮಲ್ಪುಲೆ
+password_hint	ಪಾಸ್‌ವರ್ಡ್
+private_key_hex	ಖಾಸಗಿ ಕೀ (ಹೆಕ್ಸ್)
+show	ತೋಜಾಲೆ
+hide	ದೆಂಗಾಲೆ
+unlock_with_biometrics	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ಡ್ದ್ ಅನ್‌ಲಾಕ್
+delete_identity	ಈ ಸಾಧನೊಡ್ದ್ ಗುರುತುನ್ ಡಿಲೀಟ್ ಮಲ್ಪುಲೆ
+import_keystore_backup	ಕೀಸ್ಟೋರ್ ಬ್ಯಾಕಪ್ ಆಮದು
+import_backup_body	ಪೂರ್ತಿ ಕೀಸ್ಟೋರ್ JSON ನ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ (ghalbol-keystore.json ಪಂಡ್ದ್ ಸೇವ್ ಆಯಿನ ಫೈಲ್). ಅನ್‌ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ಡ್ ಟೈಪ್ ಮಲ್ಪುನ ಅವ್ವೇ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಉಪಯೋಗ ಮಲ್ಪುಲೆ.
+import	ಆಮದು
+choose_keystore_backup	ನಿಕ್ಲೆನ ಕೀಸ್ಟೋರ್ ಬ್ಯಾಕಪ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ
+still_unlocking	ನನಲಾ ಅನ್‌ಲಾಕ್ ಆವೊಂದುಂಡು…
+unlocking	ಅನ್‌ಲಾಕ್ ಆವೊಂದುಂಡು…
+waiting_for_biometrics	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ಗಾದ್ ಕಾತೊಂದುಂಡು…
+locked_hint	ಚಾಟ್‌ಲೆನ್ ತೂಯೆರೆ ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ. ನೆಟ್‌ವರ್ಕ್ ಸಂಪರ್ಕೊಡೇ ಉಪ್ಪುಂಡು.
+save_backup_first_body	ಈರ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಯಿನ ಬ್ಯಾಕಪ್ ರಫ್ತು ಮಲ್ಪುನ ಮುಟ್ಟ ಈ ಗುರುತು ಈ ಸಾಧನೊಡು ಮಾತ್ರ ಉಪ್ಪುಂಡು. ಅವೆನ್ ಸೇವ್ ಮಲ್ಪುಲೆ, ಫೈಲ್ ಬೊಕ್ಕ ನಿಕ್ಲೆನ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್‌ನ್ ಒಟ್ಟುಗು ಒರಿಪಾಲೆ.
+search_contacts	ಸಂಪರ್ಕೊಲೆನ್ ನಾಡ್ಲೆ…
+no_chats_yet	ನನಲಾ ಚಾಟ್‌ಲು ಇಜ್ಜಿ
+no_chats_body	1:1 ಚಾಟ್ ಸುರು ಮಲ್ಪೆರೆ QR ಸ್ಕ್ಯಾನ್ ಮಲ್ಪುಲೆ ಅತ್ತ್ಂಡ ಆಹ್ವಾನೊನು ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
+no_matches	ಒಂಜಿಲಾ ತಿಕ್ಕಿಜಿ
+try_different_search	ಬೇತೆ ಪದೊಡು ನಾಡ್ಲೆ.
+select_a_chat	ಒಂಜಿ ಚಾಟ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ
+tap_to_open_chat	ಚಾಟ್ ತೆರೆಯೆರೆ ಒತ್ತುಲೆ
+you_key	ಈರ್  {key}
+you	ಈರ್
+contact	ಸಂಪರ್ಕ
+unknown	ಗೊತ್ತಿಜ್ಜಂದಿನಕುಲು
+message	ಸಂದೇಶ
+no_messages_yet	ನನಲಾ ಸಂದೇಶೊಲು ಇಜ್ಜಿ
+scan	ಸ್ಕ್ಯಾನ್
+trust_unknown_text	ಈರ್ ನನಲಾ ಈ ವ್ಯಕ್ತಿನ್ ಸೇರ್ಪಾದಿಜಾರ್.
+download	ಡೌನ್‌ಲೋಡ್
+open	ತೆರೆಲೆ
+save_short	ಸೇವ್
+file	ಫೈಲ್
+downloaded	ಡೌನ್‌ಲೋಡ್ ಆಂಡ್
+downloading	ಡೌನ್‌ಲೋಡ್ ಆವೊಂದುಂಡು…
+tap_download	«ಡೌನ್‌ಲೋಡ್» ಒತ್ತುಲೆ
+playing	ಪ್ಲೇ ಆವೊಂದುಂಡು
+voice_note_secs	ವಾಯ್ಸ್ ನೋಟ್  {secs} ಸೆ
+voice_note_progress	ವಾಯ್ಸ್ ನೋಟ್  {elapsed} / {total}
+release_to_send	{time} · ಕಡಪುಡೆರೆ ಬುಡ್ಲೆ
+unmute	ಅನ್‌ಮ್ಯೂಟ್
+send_a_file	ಫೈಲ್ ಕಡಪುಡುಲೆ
+joining	ಸೇರೊಂದುಂಡು…
+contacts_pane_body	ಈರ್ ಚಾಟ್ ಮಲ್ಪುನ ಜನಕುಲು. ಸಾರ್ವಜನಿಕ ಕೀಡ್ದ್ ಸೇರ್ಪಾಲೆ, ಪುದರ್ ಬದಲ್ ಮಲ್ಪುಲೆ ಅತ್ತ್ಂಡ ದೆಪ್ಪುಲೆ. ಬ್ಲಾಕ್ ಈ ಸಾಧನೊಗು ಮಾತ್ರ.
+nav_contacts	ಸಂಪರ್ಕೊಲು — ಸಾರ್ವಜನಿಕ ಕೀಡ್ದ್ ಸೇರ್ಪಾಲೆ, ಪುದರ್ ಬದಲ್ ಮಲ್ಪುಲೆ ಅತ್ತ್ಂಡ ದೆಪ್ಪುಲೆ
+nav_blocked	ಬ್ಲಾಕ್ ಆಯಿನ ಸಂಪರ್ಕೊಲು — ಈ ಸಾಧನೊಡು ಈರ್ ಬ್ಲಾಕ್ ಮಲ್ತಿನಕುಲು
+contacts_help_no_chat	ಆ ಸಂಪರ್ಕದ ಪುದರ್ ಬದಲ್ ಮಲ್ಪೆರೆ ಅತ್ತ್ಂಡ ದೆಪ್ಪೆರೆ ಸುರುಕು ಚಾಟ್ ತೆರೆಲೆ. «ತೋಜುನ ಪುದರ್»ಡ್ ಪೊಸ ಪುದರ್ ಟೈಪ್ ಮಲ್ತ್ ಸೇವ್ ಮಲ್ತ್ಂಡ ಪುದರ್ ಬದಲ್ ಆಪುಂಡು; ಪುದರ್ ಖಾಲಿ ಬುಡ್ದು ಸೇವ್ ಮಲ್ತ್ಂಡ ಸಂಪರ್ಕ ದೆಪ್ಪಾವುಂಡು.
+contacts_help_open_chat	ತೆರೆತಿನ ಚಾಟ್: {key}\n«ತೋಜುನ ಪುದರ್»ಡ್ ಪೊಸ ಪುದರ್ ಟೈಪ್ ಮಲ್ಪುಲೆ → ಪುದರ್ ಬದಲ್ ಮಲ್ಪೆರೆ ಸೇವ್.\nಪುದರ್ ತೆರಿಪಾದ್ ಸೇವ್ ಮಲ್ತ್ಂಡ ಸಂಪರ್ಕ ದೆಪ್ಪಾವುಂಡು.
+invite_pane_body	ಅತಿಥಿ ನಿಕ್ಲೆನ ಸಾರ್ವಜನಿಕ ಕೀನ್ ಸೇವ್ ಮಲ್ತ್ ನಿಕ್ಲೆನ್ ಸಂಪರ್ಕ ಮಲ್ಪೆರೆ ನಿಕ್ಲೆನ ಆಹ್ವಾನೊನು ಶೇರ್ ಮಲ್ಪುಲೆ. ಸುರುಕು ಅಕುಲೆನ ಕೀ ನಿಕ್ಲೆಗ್ ಬೋಡಾಂದ್ ಇಜ್ಜಿ.
+show_qr_invitation	QR ಆಹ್ವಾನ ತೋಜಾಲೆ
+copy_invitation_link	ಆಹ್ವಾನ ಲಿಂಕ್ ಕಾಪಿ
+copy_public_key	ಸಾರ್ವಜನಿಕ ಕೀ ಕಾಪಿ
+join_someone	ಓಲುಂಡಲಾ ಸೇರ್ಲೆ
+nav_paste_invite	ಆಹ್ವಾನ ಲಿಂಕ್ ಅತ್ತ್ಂಡ ghalbol:// URI ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ
+nav_scan_invite	ಕ್ಯಾಮೆರಾಡ್ದ್ ಆಹ್ವಾನ QR ಸ್ಕ್ಯಾನ್ ಮಲ್ಪುಲೆ
+nav_qr_picture	QR ಪಟೊಡ್ದ್ ಸೇರ್ಲೆ — PNG ಅತ್ತ್ಂಡ JPEG
+your_qr_invitation	ನಿಕ್ಲೆನ QR ಆಹ್ವಾನ
+invite_qr_body	ಈ QR ಡ್ ನಿಕ್ಲೆನ https://ghalbol.com ಆಹ್ವಾನ (ಸಾರ್ವಜನಿಕ ಕೀ ಬೊಕ್ಕ ತೋಜುನ ಪುದರ್) ಉಂಡು. ಬೇತೆ ವ್ಯಕ್ತಿ «ಸೇರ್ಲೆ» ಒತ್ತುದು ಈ ಕೋಡ್‌ನ್ ಸ್ಕ್ಯಾನ್ ಮಲ್ಪುವೆರ್, ಅತ್ತ್ಂಡ ಲಿಂಕ್ ಪೇಸ್ಟ್ ಮಲ್ಪುವೆರ್.
+copy_link	ಲಿಂಕ್ ಕಾಪಿ
+invitation_link	ಆಹ್ವಾನ ಲಿಂಕ್
+scan_body	ಕ್ಯಾಮೆರಾನ್ Ghal Bol ಆಹ್ವಾನ QR (https://ghalbol.com/connect/… ಅತ್ತ್ಂಡ ghalbol://) ದ ಮೂಲೆಗ್ ಪತ್ತ್‌ಲೆ. ತಿರ್ತ್ ನೇರ ಮುನ್ನೋಟ ಉಂಡು; ಆಹ್ವಾನ ಓದುನ ಮುಟ್ಟ ಅತ್ತ್ಂಡ ಈರ್ ಪಿರ ಪೋಪಿನ ಮುಟ್ಟ ಸ್ಕ್ಯಾನ್ ನಡತೊಂದೇ ಉಪ್ಪುಂಡು.
+scan_again	ಕುಡ ಸ್ಕ್ಯಾನ್
+choose_qr_picture	QR ಪಟ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ
+pictures	ಪಟೊಲು
+your_identity	ನಿಕ್ಲೆನ ಗುರುತು
+identity_blurb	QR ಬೊಕ್ಕ ಆಹ್ವಾನ ಲಿಂಕ್‌ಲೆಡ್ ನಿಕ್ಲೆನ ಗುರುತುದ ಸಾರ್ವಜನಿಕ ಕೀ ಉಪ್ಪುಂಡು — ಐಪಿ ವಿಳಾಸೊಲು ಅತ್ತ್. ಓಲುಲಾ ನಿಕ್ಲೆನ್ ಸೇರ್ಪಾಯಿನ ಬೊಕ್ಕ, ಆ್ಯಪ್ ಸಮನ್ವಯ ಸರ್ವರ್‌ಡ್ದ್, ಒಂಜೇ ವೈ-ಫೈಡ್ದ್, ಅತ್ತ್ಂಡ ಈರ್ ಅಕುಲೆಗ್ ಸಂಪರ್ಕ ಮಲ್ಪುನಗ ನಿಕ್ಲೆನ್ ನಾಡುಂಡು.
+identity_detail	ನೇಮ್‌ಸ್ಪೇಸ್: {namespace}\nಗುರುತು (ಉಂದೆನ್ ಶೇರ್ ಮಲ್ಪುಲೆ):\n{key}
+display_name_title	ಆಹ್ವಾನೊಡು ತೋಜುನ ಪುದರ್
+display_name_help	ನಿಕ್ಲೆನ QR ಸ್ಕ್ಯಾನ್ ಮಲ್ಪುನಗ ಅತಿಥಿಲು ತೂಪಿನ ಪುದರ್ (ಐಚ್ಛಿಕ). ಈ ಸಾಧನೊಡು ಸೇವ್ ಆಪುಂಡು.
+your_name_optional	ನಿಕ್ಲೆನ ಪುದರ್ (ಐಚ್ಛಿಕ)
+save_display_name	ತೋಜುನ ಪುದರ್ ಸೇವ್
+backup_title	ಬ್ಯಾಕಪ್ ಬೊಕ್ಕ ಖಾಸಗಿ ಕೀ
+nav_show_key	ಖಾಸಗಿ ಕೀ ತೋಜಾಲೆ
+nav_export_backup	ಬ್ಯಾಕಪ್ ರಫ್ತು
+nav_change_password	ಪಾಸ್‌ವರ್ಡ್ ಬದಲ್ ಮಲ್ಪುಲೆ
+enable_biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಆನ್ ಮಲ್ಪುಲೆ
+disable_biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಆಫ್ ಮಲ್ಪುಲೆ
+secret_help	ರಹಸ್ಯ ಕೀನ್ ತೂಯೆರೆ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಬೋಡು. ಬ್ಯಾಕಪ್‌ಲೆನ್ ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್‌ದೊಟ್ಟುಗು ಒರಿಪಾಲೆ.
+nav_language	ಬಾಸೆ — ಈ ಆ್ಯಪ್‌ದ ಬಾಸೆ
+nav_delivery	ಡೆಲಿವರಿ ಸಂಗ್ರಹ
+nav_log	ಆ್ಯಪ್ ಲಾಗ್ — ಸೆಷನ್ ಡಯಾಗ್ನಾಸ್ಟಿಕ್ಸ್
+nav_about	ಲಭ್ಯತೆ ಬೊಕ್ಕ ವಿವರ
+language_body	ಈ ಆ್ಯಪ್‌ದ ಬಾಸೆನ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ. ಬಾಸೆಲೆನ ಸ್ಥಳೀಯ ಪುದರ್‌ಲೆಗ್ ಆ್ಯಪ್‌ದೊಟ್ಟುಗು ಬರ್ಪಿನ ಲಿಪಿ ಫಾಂಟ್‌ಲು ಬೋಡು.
+current_password	ಇತ್ತೆದ ಪಾಸ್‌ವರ್ಡ್
+new_password	ಪೊಸ ಪಾಸ್‌ವರ್ಡ್
+confirm_new_password	ಪೊಸ ಪಾಸ್‌ವರ್ಡ್ ಖಚಿತ ಮಲ್ಪುಲೆ
+paste_keystore_backup	ಕೀಸ್ಟೋರ್ JSON ಬ್ಯಾಕಪ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ
+public_key	ಸಾರ್ವಜನಿಕ ಕೀ
+display_name	ತೋಜುನ ಪುದರ್
+custom_status	ಸ್ವಂತ ಸ್ಥಿತಿ
+status_available	ಲಭ್ಯ ಉಲ್ಲೆರ್
+status_busy	ಬ್ಯುಸಿ
+status_away	ದೂರ ಉಲ್ಲೆರ್
+status_in_call	ಕಾಲ್‌ಡ್ ಉಲ್ಲೆರ್
+clear	ತೆರಿಪಾಲೆ
+biometric_unlock	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್
+biometric_body	ನಿಕ್ಲೆನ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ, ಬೊಕ್ಕ ಬೆರಳಚ್ಚು ಅತ್ತ್ಂಡ ಮೋನೆಡ್ದ್ ಖಚಿತ ಮಲ್ಪುಲೆ. ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್ Android Keystore ಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆದ್ ಉಪ್ಪುಂಡು; ಏಪಲಾ ಪಾಸ್‌ವರ್ಡ್‌ಡ್ದ್‌ಲಾ ಅನ್‌ಲಾಕ್ ಮಲ್ಪೊಲಿ.
+enable	ಆನ್ ಮಲ್ಪುಲೆ
+loading_delivery_mailbox	ಡೆಲಿವರಿ ಮೇಲ್‌ಬಾಕ್ಸ್ ಲೋಡ್ ಆವೊಂದುಂಡು…
+extending_ttl	TTL ಎಚ್ಚ ಮಲ್ತೊಂದುಂಡು…
+changing_password	ಪಾಸ್‌ವರ್ಡ್ ಬದಲ್ ಆವೊಂದುಂಡು…
+notify_new_message	ಪೊಸ ಸಂದೇಶ
+notify_voice_message	ವಾಯ್ಸ್ ಸಂದೇಶ
+notify_file	ಫೈಲ್
+notify_open_app	Ghal Bol ತೆರೆಲೆ
+notify_incoming_call	ಬರ್ಪಿನ ಕಾಲ್
+notify_calling	{name} ಕಾಲ್ ಮಲ್ತೊಂದುಲ್ಲೆರ್
+notify_calling_tap_desktop	{name} ಕಾಲ್ ಮಲ್ತೊಂದುಲ್ಲೆರ್ — Ghal Bol ಡ್ ಉತ್ತರ ಕೊರಿಯೆರೆ ಒತ್ತುಲೆ
+notify_unlock_to_receive	ಸಂದೇಶೊಲೆನ್ ಪಡೆಯೆರೆ ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ
+notify_boot_title	Ghal Bol ಉಂತ್ಂಡ್ — ಸಂದೇಶೊಲು ಅತ್ತ್ಂಡ ಕಾಲ್‌ಲು ಬರ್ಪುಜಿ
+notify_boot_body	ನಿಕ್ಲೆನ ಫೋನ್ ರೀಸ್ಟಾರ್ಟ್ ಆಂಡ್, ಅಂಚಾದ್ Ghal Bol ಉಂತ್ಂಡ್. ತೆರೆದ್ ಅನ್‌ಲಾಕ್ ಮಲ್ಪೆರೆ ಮುಲ್ಪ ಒತ್ತುಲೆ. ಅಂಚ ಮಲ್ಪುನ ಮುಟ್ಟ ಪೊಸ ಸಂದೇಶೊಲು ಬೊಕ್ಕ ಕಾಲ್‌ಲು ನಿಕ್ಲೆಗ್ ಎತ್ತುಜಿ.
+notify_update_title	Ghal Bol ಅಪ್‌ಡೇಟ್ ಆಂಡ್ — ಸಂದೇಶೊಲು ಬರೊಂದೇ ಉಪ್ಪೆರೆ ತೆರೆಲೆ
+notify_update_body	ಅಪ್‌ಡೇಟ್‌ಡ್ದ್ Ghal Bol ಬಂದ್ ಆಂಡ್. ತೆರೆದ್ ಅನ್‌ಲಾಕ್ ಮಲ್ಪೆರೆ ಮುಲ್ಪ ಒತ್ತುಲೆ. ಅಂಚ ಮಲ್ಪುನ ಮುಟ್ಟ ಪೊಸ ಸಂದೇಶೊಲು ಬೊಕ್ಕ ಕಾಲ್‌ಲು ನಿಕ್ಲೆಗ್ ಎತ್ತುಜಿ.
+biometric_prompt_title	Ghal Bol ಅನ್‌ಲಾಕ್ ಮಲ್ಪುಲೆ
+biometric_prompt_subtitle	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ಡ್ದ್ ಖಚಿತ ಮಲ್ಪುಲೆ
+biometric_use_password	ಪಾಸ್‌ವರ್ಡ್ ಉಪಯೋಗ ಮಲ್ಪುಲೆ
+fmt_error_detail	{reason} ({detail})
+err_camera	ಕ್ಯಾಮೆರಾನ್ ಉಪಯೋಗ ಮಲ್ಪೆರೆ ಆಯಿಜಿ.
+err_video	ವೀಡಿಯೊನ್ ಕಡಪುಡೆರೆ ಅತ್ತ್ಂಡ ತೋಜಾಯೆರೆ ಆಯಿಜಿ.
+err_sound	ಸ್ವರೊನು ರೆಕಾರ್ಡ್ ಮಲ್ಪೆರೆ ಅತ್ತ್ಂಡ ಪ್ಲೇ ಮಲ್ಪೆರೆ ಆಯಿಜಿ.
+err_voice_note	ವಾಯ್ಸ್ ಸಂದೇಶೊನು ರೆಕಾರ್ಡ್ ಮಲ್ಪೆರೆ, ಕಡಪುಡೆರೆ ಅತ್ತ್ಂಡ ಪ್ಲೇ ಮಲ್ಪೆರೆ ಆಯಿಜಿ.
+err_call	ಕಾಲ್ ಕನೆಕ್ಟ್ ಆಯಿಜಿ ಅತ್ತ್ಂಡ ಮುಂದುವರಿಯಿಜಿ.
+err_file	ಫೈಲ್‌ನ್ ಕಡಪುಡೆರೆ, ಪಡೆಯೆರೆ ಅತ್ತ್ಂಡ ಸೇವ್ ಮಲ್ಪೆರೆ ಆಯಿಜಿ.
+err_picture	ಪಟೊನು ಓದೆರೆ ಆಯಿಜಿ.
+err_invite	ಈ ಆಹ್ವಾನೊನು ಓದೆರೆ ಆಯಿಜಿ.
+err_identity	ನಿಕ್ಲೆನ ಗುರುತುನ್ ತೆರೆಯೆರೆ ಅತ್ತ್ಂಡ ಸೇವ್ ಮಲ್ಪೆರೆ ಆಯಿಜಿ.
+err_security	ಭದ್ರತಾ ಪರಿಶೀಲನೆ ವಿಫಲ ಆಂಡ್.
+err_network	Ghal Bol ನೆಟ್‌ವರ್ಕ್‌ಗ್ ಎತ್ತೆರೆ ಆಯಿಜಿ.
+err_message	ಸಂದೇಶೊನು ಪ್ರಕ್ರಿಯೆ ಮಲ್ಪೆರೆ ಆಯಿಜಿ.
+err_storage	ಈ ಸಾಧನೊಡು ಡೇಟಾ ಓದೆರೆ ಅತ್ತ್ಂಡ ಬರೆಯೆರೆ ಆಯಿಜಿ.
+err_other	ಏದೋ ತಪ್ಪಾಂಡ್.
+msg_algorithm_line	ಅಲ್ಗಾರಿದಮ್: {name}
+msg_app_password_required	ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಬೋಡು.
+msg_app_password_too_long	ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಮಸ್ತ್ ಉದ್ದ ಉಂಡು.
+msg_app_namespace_required	ಆ್ಯಪ್ ನೇಮ್‌ಸ್ಪೇಸ್ ಬೋಡು.
+msg_invalid_app_namespace	ಆ್ಯಪ್ ನೇಮ್‌ಸ್ಪೇಸ್ ಸರಿ ಇಜ್ಜಿ.
+msg_too_many_unlock_attempts	ಮಸ್ತ್ ಸರ್ತಿ ಅನ್‌ಲಾಕ್ ಪ್ರಯತ್ನ ಆಂಡ್. ಒಂತೆ ಪೊರ್ತು ಬೊಕ್ಕ ಕುಡ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.
+msg_wrong_password	ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪು, ಅತ್ತ್ಂಡ ಸೇವ್ ಆಯಿನ ಡೇಟಾ ಪಾಳ್ ಆತ್ಂಡ್.
+msg_biometric_not_available	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಲಭ್ಯ ಇಜ್ಜಿ.
+msg_biometric_enabled	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಆನ್ ಆಂಡ್. ಗುರುತು ಸ್ಕ್ರೀನ್‌ಡ್ದ್ ಅನ್‌ಲಾಕ್ ಮಲ್ಪೊಲಿ.
+msg_identity_deleted	ಈ ಸಾಧನೊಡ್ದ್ ಗುರುತು ಡಿಲೀಟ್ ಆಂಡ್
+msg_backup_imported	ಬ್ಯಾಕಪ್ ಆಮದು ಆಂಡ್
+msg_backup_saved_path	{path} ಡ್ ಸೇವ್ ಆಂಡ್. ಈ ಫೈಲ್ ಬೊಕ್ಕ ನಿಕ್ಲೆನ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್‌ನ್ ಜಾಗ್ರತೆಡ್ ಒರಿಪಾಲೆ. ಪರತ್ತ್ ಬ್ಯಾಕಪ್‌ಲು ಅವು ರಫ್ತು ಆಯಿನಗದ ಪಾಸ್‌ವರ್ಡ್‌ನೇ ಉಪಯೋಗ ಮಲ್ಪುವ.
+msg_backup_saved_downloads	ಡೌನ್‌ಲೋಡ್ಸ್‌ಡ್ ghalbol-keystore.json ಪಂಡ್ದ್ ಸೇವ್ ಆಂಡ್ (ಆ್ಯಪ್ ಫೈಲ್‌ಲೆಡ್‌ಲಾ ಉಂಡು). ಈ ಫೈಲ್ ಬೊಕ್ಕ ನಿಕ್ಲೆನ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್‌ನ್ ಜಾಗ್ರತೆಡ್ ಒರಿಪಾಲೆ. ಪರತ್ತ್ ಬ್ಯಾಕಪ್‌ಲು ಅವು ರಫ್ತು ಆಯಿನಗದ ಪಾಸ್‌ವರ್ಡ್‌ನೇ ಉಪಯೋಗ ಮಲ್ಪುವ.
+msg_backup_file_too_large	ಬ್ಯಾಕಪ್ ಫೈಲ್ {mb} MB ಡ್ದ್ ಮಲ್ಲ ಉಂಡು
+msg_backup_paste_too_large	ಪೇಸ್ಟ್ ಮಲ್ತಿನ ಬ್ಯಾಕಪ್ {mb} MB ಡ್ದ್ ಮಲ್ಲ ಉಂಡು
+msg_paste_keystore_backup	ಕೀಸ್ಟೋರ್ JSON ಬ್ಯಾಕಪ್‌ನ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
+msg_not_a_backup_json	ಉಂದು Ghal Bol ಕೀಸ್ಟೋರ್ ಬ್ಯಾಕಪ್ JSON ಲೆಕ್ಕ ತೋಜುಜಿ.
+msg_not_a_backup_file	ಆ ಫೈಲ್ ಕೀಸ್ಟೋರ್ ಬ್ಯಾಕಪ್ JSON ಅತ್ತ್.
+msg_reveal_key_warning	ಈ ಕೀ ಬೊಕ್ಕ ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್ ಉಪ್ಪುನ ಏರ್ ಬೇಲೆ ಈ ಗುರುತುನ್ ನಿಯಂತ್ರಣ ಮಲ್ಪೊಲಿ.
+msg_password_changed	ಪಾಸ್‌ವರ್ಡ್ ಬದಲ್ ಆಂಡ್. ಪೊಸ ಬ್ಯಾಕಪ್ ರಫ್ತು ಮಲ್ಪುಲೆ. ಪರತ್ತ್ ಬ್ಯಾಕಪ್‌ಲು ನನಲಾ ಪರತ್ತ್ ಪಾಸ್‌ವರ್ಡ್‌ನೇ ಉಪಯೋಗ ಮಲ್ಪುವ.
+msg_enter_current_and_new	ಇತ್ತೆದ ಪಾಸ್‌ವರ್ಡ್ ಬೊಕ್ಕ ಪೊಸ ಪಾಸ್‌ವರ್ಡ್ ಟೈಪ್ ಮಲ್ಪುಲೆ.
+msg_passwords_do_not_match	ಪೊಸ ಪಾಸ್‌ವರ್ಡ್ ಬೊಕ್ಕ ಖಚಿತ ಪಾಸ್‌ವರ್ಡ್ ಒಂಜೇ ಆತಿಜಿ.
+msg_choose_different_password	ಬೇತೆ ಪಾಸ್‌ವರ್ಡ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.
+msg_still_changing_password	ನನಲಾ ಪಾಸ್‌ವರ್ಡ್ ಬದಲ್ ಆವೊಂದುಂಡು…
+msg_unlock_to_send	ಸಂದೇಶ ಕಡಪುಡೆರೆ ಅನ್‌ಲಾಕ್ ಮಲ್ಪುಲೆ.
+msg_unlock_app_to_send	ಸಂದೇಶ ಕಡಪುಡೆರೆ ಆ್ಯಪ್‌ನ್ ಅನ್‌ಲಾಕ್ ಮಲ್ಪುಲೆ.
+msg_select_chat_first	ಸುರುಕು ಒಂಜಿ ಚಾಟ್ ಆಯ್ಕೆ ಮಲ್ಪುಲೆ
+msg_message_too_long	ಸಂದೇಶ ಮಸ್ತ್ ಉದ್ದ ಉಂಡು (ಗರಿಷ್ಠ {kb} KB).
+msg_could_not_load_chat	ಚಾಟ್ ಲೋಡ್ ಆಯಿಜಿ: {error}
+msg_network_error	ನೆಟ್‌ವರ್ಕ್: {error}
+msg_paste_invitation	ಆಹ್ವಾನ ಲಿಂಕ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
+msg_join_in_progress	ಸೇರುನ ಕೆಲಸ ದುಂಬೇ ನಡತೊಂದುಂಡು.
+msg_could_not_start_join	ಸೇರುನ ಕೆಲಸ ಸುರು ಮಲ್ಪೆರೆ ಆಯಿಜಿ.
+msg_joined	{key} ದೊಟ್ಟುಗು ಸೇರಿಯರ್
+msg_contact_added	ಸಂಪರ್ಕ ಸೇರ್ಪಡೆ ಆಂಡ್
+msg_added	ಸೇರ್ಪಡೆ ಆಂಡ್
+msg_removed	ದೆಪ್ಪಾಂಡ್
+msg_renamed	ಪುದರ್ ಬದಲ್ ಆಂಡ್
+msg_blocked	ಬ್ಲಾಕ್ ಆಂಡ್
+msg_unblocked	ಅನ್‌ಬ್ಲಾಕ್ ಆಂಡ್
+msg_open_chat_first	ಸುರುಕು ಚಾಟ್ ತೆರೆಲೆ, ಬೊಕ್ಕ ಆ ಸಂಪರ್ಕದ ಪುದರ್ ಬದಲ್ ಮಲ್ಪುಲೆ ಅತ್ತ್ಂಡ ದೆಪ್ಪುಲೆ.
+msg_invitation_link_empty	ಆಹ್ವಾನ ಲಿಂಕ್ ಖಾಲಿ ಉಂಡು.
+msg_invitation_copied	ಆಹ್ವಾನ ಕಾಪಿ ಆಂಡ್
+msg_invitation_copied_join	ಆಹ್ವಾನ ಕಾಪಿ ಆಂಡ್. ಬೇತೆ ಸಾಧನೊಡು «ಸೇರ್ಲೆ» ತಿರ್ತ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
+msg_public_key_copied	ಸಾರ್ವಜನಿಕ ಕೀ ಕಾಪಿ ಆಂಡ್
+msg_point_camera	ಕ್ಯಾಮೆರಾನ್ ಆಹ್ವಾನ QR ದ ಮೂಲೆಗ್ ಪತ್ತ್‌ಲೆ…
+msg_scan_stopped	ಸ್ಕ್ಯಾನ್ ಉಂತ್ಂಡ್
+msg_no_picture_chosen	ಪಟ ಆಯ್ಕೆ ಮಲ್ತ್‌ಜಿ
+msg_no_picture_was_chosen	ಒಂಜಿಲಾ ಪಟ ಆಯ್ಕೆ ಮಲ್ತ್‌ಜಿ.
+msg_no_file_chosen	ಒಂಜಿಲಾ ಫೈಲ್ ಆಯ್ಕೆ ಮಲ್ತ್‌ಜಿ.
+msg_no_qr_in_picture	ಆ ಪಟೊಡು QR ಕೋಡ್ ಇಜ್ಜಿ
+msg_qr_scan_not_available	ಈ ಸಾಧನೊಡು ಕ್ಯಾಮೆರಾ QR ಸ್ಕ್ಯಾನ್ ಲಭ್ಯ ಇಜ್ಜಿ
+msg_qr_picture_not_available	ಈ ಸಾಧನೊಡು QR ಪಟ ಓದುನ ಸೌಲಭ್ಯ ಇಜ್ಜಿ
+msg_picture_too_large	ಸ್ಕ್ಯಾನ್ ಮಲ್ಪೆರೆ ಪಟ ಮಸ್ತ್ ಮಲ್ಲ ಉಂಡು.
+msg_picture_resolution_too_high	ಸ್ಕ್ಯಾನ್ ಮಲ್ಪೆರೆ ಪಟೊದ ರೆಸಲ್ಯೂಶನ್ ಮಸ್ತ್ ಎಚ್ಚ ಉಂಡು.
+msg_empty_picture	ಪಟ ಖಾಲಿ ಉಂಡು.
+msg_file_path_not_allowed	ಆ ಫೈಲ್ ದಾರಿಗ್ ಅನುಮತಿ ಇಜ್ಜಿ.
+msg_chosen_file_too_large	ಆಯ್ಕೆ ಮಲ್ತಿನ ಫೈಲ್ {mb} MB ಡ್ದ್ ಮಲ್ಲ ಉಂಡು
+msg_file_queued	ಫೈಲ್ ಕಡಪುಡೆರೆ ಸಾಲ್‌ಡ್ ಉಂಡು
+msg_downloading	ಡೌನ್‌ಲೋಡ್ ಆವೊಂದುಂಡು
+msg_resent	ಕುಡ ಕಡಪುಡ್ದುಂಡು
+msg_opened	ತೆರೆತ್ಂಡ್
+msg_playing	ಪ್ಲೇ ಆವೊಂದುಂಡು
+msg_stopped	ಉಂತ್ಂಡ್
+msg_saved_to	{path} ಡ್ ಸೇವ್ ಆಂಡ್
+msg_saved_to_downloads_as	ಡೌನ್‌ಲೋಡ್ಸ್‌ಡ್ {name} ಪಂಡ್ದ್ ಸೇವ್ ಆಂಡ್
+msg_could_not_save_attachment	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಸೇವ್ ಆಯಿಜಿ: {error}
+msg_attachment_missing	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಫೈಲ್ ತಿಕ್ಕೊಂದಿಜ್ಜಿ
+msg_attachment_too_large_to_save	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಫೈಲ್ ಸೇವ್ ಮಲ್ಪೆರೆ ಮಸ್ತ್ ಮಲ್ಲ ಉಂಡು
+msg_attachment_too_large	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಫೈಲ್ ಮಸ್ತ್ ಮಲ್ಲ ಉಂಡು.
+msg_attachment_empty	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಖಾಲಿ ಉಂಡು.
+msg_attachment_offer_expired	ಈ ಫೈಲ್ ಪಡೆಯುನ ಸಮಯ ಮುಗಿಂಡ್.
+msg_attachment_offer_not_found	ಈ ಫೈಲ್ ಇಂಚಿ ಲಭ್ಯ ಇಜ್ಜಿ.
+msg_attachment_fetch_in_progress	ಈ ಫೈಲ್ ದುಂಬೇ ಡೌನ್‌ಲೋಡ್ ಆವೊಂದುಂಡು.
+msg_file_not_on_device	ಆ ಫೈಲ್ ನನಲಾ ಈ ಸಾಧನೊಡು ಇಜ್ಜಿ.
+msg_no_failed_to_resend	ಕುಡ ಕಡಪುಡೆರೆ ವಿಫಲ ಆಯಿನ ಸಂದೇಶ ಒಂಜಿಲಾ ಇಜ್ಜಿ.
+msg_recording_too_short	ರೆಕಾರ್ಡಿಂಗ್ ಮಸ್ತ್ ಎಲ್ಯ ಉಂಡು
+msg_recording_discarded	ರೆಕಾರ್ಡಿಂಗ್ ರದ್ದ್ ಆಂಡ್
+msg_recording_empty	ರೆಕಾರ್ಡಿಂಗ್ ಖಾಲಿ ಉಂಡು.
+msg_voice_note_sent	ವಾಯ್ಸ್ ನೋಟ್ ಕಡಪುಡ್ದುಂಡು
+msg_microphone_on	ಮೈಕ್ರೊಫೋನ್ ಆನ್
+msg_microphone_off	ಮೈಕ್ರೊಫೋನ್ ಆಫ್
+msg_microphone_unavailable	ಮೈಕ್ರೊಫೋನ್ ಲಭ್ಯ ಇಜ್ಜಿ
+msg_no_microphone	ಮೈಕ್ರೊಫೋನ್ ತಿಕ್ಕಿಜಿ.
+msg_no_speaker	ಸ್ಪೀಕರ್ ತಿಕ್ಕಿಜಿ.
+msg_no_output_device	ಸ್ವರ ಕೇನುನ ಸಾಧನ ತಿಕ್ಕಿಜಿ.
+msg_no_camera	ಕ್ಯಾಮೆರಾ ತಿಕ್ಕಿಜಿ.
+msg_camera_still_stopping	ಕ್ಯಾಮೆರಾ ನನಲಾ ಉಂತೊಂದುಂಡು — ಕುಡ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ
+msg_camera_flip_android_only	ಕ್ಯಾಮೆರಾ ಬದಲ್ ಮಲ್ಪುನವು Android ಡ್ ವೀಡಿಯೊ ಕಾಲ್‌ದ ಪೊರ್ತುಡು ಮಾತ್ರ ಸಾಧ್ಯ
+msg_no_video_camera_to_flip	ಬದಲ್ ಮಲ್ಪೆರೆ ಒಂಜಿಲಾ ವೀಡಿಯೊ ಕ್ಯಾಮೆರಾ ಆನ್ ಇಜ್ಜಿ
+msg_no_active_call	ಒಂಜಿಲಾ ಕಾಲ್ ನಡತೊಂದಿಜ್ಜಿ
+msg_no_active_call_lower	ಒಂಜಿಲಾ ಕಾಲ್ ನಡತೊಂದಿಜ್ಜಿ.
+msg_no_incoming_call	ಬರ್ಪಿನ ಕಾಲ್ ಇಜ್ಜಿ
+msg_no_call_to_accept	ಸ್ವೀಕಾರ ಮಲ್ಪೆರೆ ಒಂಜಿಲಾ ಕಾಲ್ ಇಜ್ಜಿ.
+msg_no_outgoing_call	ಈರ್ ಮಲ್ಪುನ ಕಾಲ್ ಒಂಜಿಲಾ ಇಜ್ಜಿ.
+msg_call_already_active	ಈ ಸಂಪರ್ಕದೊಟ್ಟುಗು ದುಂಬೇ ಕಾಲ್ ನಡತೊಂದುಂಡು.
+msg_too_many_calls	ಒಂಜೇ ಪೊರ್ತುಗು ಮಸ್ತ್ ಕಾಲ್‌ಲು ನಡತೊಂದುಂಡು.
+msg_peer_busy	ಬೇತೆ ವ್ಯಕ್ತಿ ಬ್ಯುಸಿ ಉಲ್ಲೆರ್.
+msg_no_connect_session	ಈ ವ್ಯಕ್ತಿನೊಟ್ಟುಗು ನನಲಾ ಸಂಪರ್ಕ ಆಯಿಜಿ.
+msg_no_connect_session_wait	ಈ ವ್ಯಕ್ತಿನೊಟ್ಟುಗು ನನಲಾ ಸಂಪರ್ಕ ಆಯಿಜಿ — ಸಂಪರ್ಕ ಆಪಿನ ಮುಟ್ಟ ಕಾಪುಲೆ.
+msg_message_empty	ಸಂದೇಶ ಖಾಲಿ ಉಂಡು.
+msg_message_body_empty	ಸಂದೇಶೊಡು ಒಂಜಿಲಾ ಇಜ್ಜಿ.
+msg_public_key_invalid	ಸಾರ್ವಜನಿಕ ಕೀ ಸರಿ ಇಜ್ಜಿ.
+msg_invalid_peer	ಈ ಸಂಪರ್ಕ ಸರಿ ಇಜ್ಜಿ.
+msg_invalid_recipient	ಪಡೆಯುನಾಯೆ ಸರಿ ಇಜ್ಜಿ.
+msg_peer_is_self	ಈರ್ ನಿಕ್ಲೆನ್ ನಿಕ್ಲೇ ಸಂಪರ್ಕ ಆದ್ ಸೇರ್ಪಾಯೆರೆ ಆಪುಜಿ.
+msg_not_an_invite	ಉಂದು Ghal Bol ಆಹ್ವಾನ ಅತ್ತ್.
+msg_invite_too_long	ಆಹ್ವಾನ ಲಿಂಕ್ ಮಸ್ತ್ ಉದ್ದ ಉಂಡು.
+msg_not_unlocked	ಆ್ಯಪ್ ಅನ್‌ಲಾಕ್ ಆತಿಜಿ.
+msg_identity_not_unlocked	ಗುರುತು ಅನ್‌ಲಾಕ್ ಆತಿಜಿ.
+msg_delivery_stopped	ಸಂದೇಶ ಡೆಲಿವರಿ ಉಂತ್ಂಡ್.
+msg_p2p_not_running	ನೇರ ಸಂಪರ್ಕ ಸೇವೆ ನಡತೊಂದಿಜ್ಜಿ.
+msg_not_available	ಲಭ್ಯ ಇಜ್ಜಿ.
+msg_status_cleared	ಸ್ಥಿತಿ ತೆರಿಪಾಂಡ್
+msg_status_saved	ಸ್ಥಿತಿ ಸೇವ್ ಆಂಡ್: {status}
+msg_display_name_cleared	ತೋಜುನ ಪುದರ್ ತೆರಿಪಾಂಡ್
+msg_display_name_saved	ತೋಜುನ ಪುದರ್ ಸೇವ್ ಆಂಡ್ — ಪೊಸ ಆಹ್ವಾನೊಲೆಡ್ ಉಂದು ಉಪ್ಪುಂಡು
+msg_ttl_extended	TTL ಎಚ್ಚ ಆಂಡ್
+msg_no_log_lines	ನನಲಾ ಲಾಗ್ ಸಾಲ್‌ಲು ಇಜ್ಜಿ.
+msg_delivery_mailbox	ಡೆಲಿವರಿ ಮೇಲ್‌ಬಾಕ್ಸ್
+msg_delivery_connected	ಸಂಪರ್ಕ: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	ಕೋಟಾ: {used} / {total} ({percent}%)
+msg_delivery_stored	ಸಂಗ್ರಹ ಆಯಿನ ಸಂದೇಶೊಲು: {count}
+msg_alternate_path	Ghal Bol ಗ್ ಎತ್ತೆರೆ ಬೇತೆ ದಾರಿ ಉಪಯೋಗ ಮಲ್ತೊಂದುಂಡು.
+msg_no_network	ನೆಟ್‌ವರ್ಕ್ ಇಜ್ಜಿ — ಸಾಧನ ಆನ್‌ಲೈನ್ ಆಪಿನ ಮುಟ್ಟ ಸಂದೇಶೊಲು ಸಾಲ್‌ಡ್ ಉಪ್ಪುಂಡು.
+msg_network_blocked_locally	ಈ ನೆಟ್‌ವರ್ಕ್ ಮುಲ್ಪನೇ ಬ್ಲಾಕ್ ಆತಿಲೆಕ್ಕ ತೋಜುಂಡು (ವೈ-ಫೈ ಲಾಗಿನ್ ಅತ್ತ್ಂಡ DNS). ಸಂದೇಶೊಲು ಸಾಲ್‌ಡ್ ಉಪ್ಪುಂಡು.
+msg_hosts_blocked	ಈ ನೆಟ್‌ವರ್ಕ್‌ಡ್ Ghal Bol ಸರ್ವರ್‌ಲು ಬ್ಲಾಕ್ ಆತಿಲೆಕ್ಕ ತೋಜುಂಡು. Tor ಲಭ್ಯ ಉಂಡಂಡ ಬೇತೆ ದಾರಿ ಪ್ರಯತ್ನ ಮಲ್ತೊಂದುಂಡು.
+msg_delivery_offline	ಡೆಲಿವರಿ ಆಫ್‌ಲೈನ್ ಉಂಡು — ಸಂದೇಶ ಸಾಲ್‌ಡ್ ಉಂಡು; ಮೇಲ್‌ಬಾಕ್ಸ್ ಎತ್ತುನಗ ಬೇತೆ ವ್ಯಕ್ತಿಗ್ ಎತ್ತುಂಡು.
+msg_delivery_offline_error	ಡೆಲಿವರಿ ಆಫ್‌ಲೈನ್ ಉಂಡು — ಸಂದೇಶ ಸಾಲ್‌ಡ್ ಉಂಡು. {error}
+msg_queued_until_online	ಆನ್‌ಲೈನ್ ಆಪಿನ ಮುಟ್ಟ ಸಾಲ್‌ಡ್ ಉಂಡು
+msg_banner_incoming	ಬರ್ಪಿನ ಕಾಲ್ · {name}
+msg_banner_calling	{name} ಗ್ ಕಾಲ್ ಮಲ್ತೊಂದುಂಡು…
+msg_banner_connecting	ಕನೆಕ್ಟ್ ಆವೊಂದುಂಡು · {name}
+msg_banner_voice	ವಾಯ್ಸ್ ಕಾಲ್ · {name} · ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆತ್ಂಡ್
+msg_banner_video	ವೀಡಿಯೊ ಕಾಲ್ · {name} · ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆತ್ಂಡ್
+msg_calling	ಕಾಲ್ ಮಲ್ತೊಂದುಂಡು…
+msg_preview_voice	ವಾಯ್ಸ್ ಸಂದೇಶ {time}
+msg_preview_available	ಲಭ್ಯ ಉಲ್ಲೆರ್
+msg_preview_busy	ಬ್ಯುಸಿ
+msg_preview_away	ದೂರ ಉಲ್ಲೆರ್
+msg_preview_in_call	ಕಾಲ್‌ಡ್ ಉಲ್ಲೆರ್
+msg_call_voice	ವಾಯ್ಸ್ ಕಾಲ್
+msg_call_video	ವೀಡಿಯೊ ಕಾಲ್
+msg_call_missed_voice	ತಪ್ಪಿನ ವಾಯ್ಸ್ ಕಾಲ್
+msg_call_missed_video	ತಪ್ಪಿನ ವೀಡಿಯೊ ಕಾಲ್
+msg_call_cancelled	{kind} · ರದ್ದ್ ಆಂಡ್
+msg_call_duration	{kind} · {time}

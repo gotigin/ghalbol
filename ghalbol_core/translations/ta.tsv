@@ -1,0 +1,385 @@
+# Tamil — தமிழ் (ta). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	திற
+new_chat	புதிய அரட்டை
+my_invitation	என் அழைப்பிதழ்
+join	இணை
+contacts	தொடர்புகள்
+blocked_short	தடுக்கப்பட்டவை
+delivery_short	டெலிவரி
+app_log	செயலி பதிவு
+private_key	தனிப்பட்ட சாவி
+backup_short	காப்புப்பிரதி
+password_short	கடவுச்சொல்
+about_short	பற்றி
+language	மொழி
+lock	பூட்டு
+log_out	வெளியேறு
+older_messages	பழைய செய்திகள்
+voice_call	குரல் அழைப்பு
+video_call	வீடியோ அழைப்பு
+accept	ஏற்கவும்
+mute	ஒலியடக்கு
+end_call	அழைப்பை முடி
+block	தடு
+voice_note	குரல் குறிப்பு
+choose_file_short	கோப்பைத் தேர்
+send	அனுப்பு
+scan_qr	QR ஸ்கேன்
+qr_picture	QR படம்
+chats	அரட்டைகள்
+invite	அழை
+settings	அமைப்புகள்
+
+# ——— Sheets ———
+remove	நீக்கு
+share	அழைப்பிதழைப் பகிர்
+paste	அழைப்பிதழ் இணைப்பை ஒட்டு
+paste_body	ghalbol:// அல்லது https://ghalbol.com/connect/ இணைப்பை ஒட்டவும்.
+add	பொதுச் சாவி மூலம் தொடர்பைச் சேர்
+add_body	விருந்தினர் ஹோஸ்டின் பொதுச் சாவியைச் சேமிப்பார். ஹோஸ்டுக்கு முதலில் உங்களுடையது தேவையில்லை.
+none	இன்னும் தொடர்புகள் இல்லை
+blocked	தடுக்கப்பட்ட தொடர்புகள்
+blocked_empty	தடுக்கப்பட்ட தொடர்புகள் இல்லை. உங்கள் பட்டியலில் ஏற்கனவே உள்ள ஒருவரைத் தடுக்க, கீழே அவரது பொதுச் சாவியை ஒட்டவும்.
+blocked_help	கீழே பொதுச் சாவியை ஒட்டி, தடையை நீக்க «தடுப்பை மாற்று» என்பதைத் தட்டவும்.
+tap_to_resend	மீண்டும் அனுப்பத் தட்டவும்
+decline	நிராகரி
+flip_camera	கேமராவை மாற்று
+camera_on	கேமரா இயக்கத்தில்
+camera_off	கேமரா அணைப்பில்
+delivery	டெலிவரி சேமிப்பகம்
+log	செயலி பதிவு
+key	தனிப்பட்ட சாவி
+key_body	கீழே உங்கள் செயலி கடவுச்சொல்லை உள்ளிட்டு, பிறகு சாவியைக் காட்டவும். தனிமையான இடத்தில் மட்டும் இதைச் செய்யவும்.
+backup	காப்புப்பிரதியை ஏற்றுமதி செய்
+backup_body	மறையாக்கப்பட்ட சாவிக் களஞ்சியத்தைச் சேமிக்கிறது. வேறு சாதனத்தில் அதைத் திறக்க உங்கள் செயலி கடவுச்சொல் இன்னும் தேவை.
+password	கடவுச்சொல்லை மாற்று
+password_body	தற்போதைய செயலி கடவுச்சொல்லை உள்ளிட்டு, பிறகு புதிய கடவுச்சொல்லை இருமுறை உள்ளிடவும். பழைய காப்புப்பிரதிகள் பழைய கடவுச்சொல்லையே பயன்படுத்தும், எனவே இதன் பிறகு புதிய காப்புப்பிரதியை ஏற்றுமதி செய்யவும்.
+about	Ghal Bol பற்றி
+about_body	முனையிலிருந்து முனை வரை மறையாக்கப்பட்ட மெசேஞ்சர். ஒவ்வொரு சாதனமும் தனது உரையாடல் பதிவைத் தானே வைத்திருக்கும்.
+no_status	நிலை அமைக்கப்படவில்லை
+save_backup	உங்கள் காப்புப்பிரதியைச் சேமிக்கவும்
+save_backup_body	அரட்டையைப் பயன்படுத்தும் முன் மறையாக்கப்பட்ட காப்புப்பிரதியைச் சேமிக்கவும். அதுவும் உங்கள் செயலி கடவுச்சொல்லும் இல்லாமல் இந்த அடையாளத்தை மீட்க முடியாது.
+back	பின்செல்
+join_go	இணை
+add_go	தொடர்பைச் சேர்
+add_short	சேர்
+toggle	தடுப்பை மாற்று
+refresh	புதுப்பி
+show_key	சாவியைக் காட்டு
+save	காப்புப்பிரதியைச் சேமி
+change	கடவுச்சொல்லை மாற்று
+save_status	நிலையைச் சேமி
+speaker	ஸ்பீக்கர்
+speaker_off	ஸ்பீக்கர் அணைப்பில்
+must_save	தொடரும் முன் காப்புப்பிரதியைச் சேமிக்கவும்.
+enter_password	முதலில் இந்தக் காப்புப்பிரதிக்கான செயலி கடவுச்சொல்லை உள்ளிடவும்.
+choose_file	சாவிக் களஞ்சியக் காப்புப்பிரதிக் கோப்பைத் தேர்ந்தெடுக்கவும்.
+press_back_again_exit	வெளியேற மீண்டும் பின் பொத்தானை அழுத்தவும்
+added	தொடர்பு சேர்க்கப்பட்டது
+saved_prefix	சேமிக்கப்பட்டது
+
+# ——— Identity screen ———
+create_identity	அடையாளத்தை உருவாக்கு
+import_identity	அடையாளத்தை இறக்குமதி செய்
+hint_unlock	இந்தச் சாதனத்தைத் திறக்க உங்கள் கடவுச்சொல்லை உள்ளிடவும்.
+hint_unlock_long	இந்தச் சாதனத்தைத் திறக்க உங்கள் கடவுச்சொல்லை உள்ளிடவும். செயலி கடவுச்சொல் உங்கள் அடையாளத்தை இந்தச் சாதனத்தில் மறையாக்குகிறது; அது ஒருபோதும் சர்வருக்கு அனுப்பப்படாது.
+hint_create	கடவுச்சொல்லையும் அல்காரிதத்தையும் தேர்ந்தெடுக்கவும். செயலி கடவுச்சொல் உங்கள் அடையாளத்தை இந்தச் சாதனத்தில் மறையாக்குகிறது; அது ஒருபோதும் சர்வருக்கு அனுப்பப்படாது.
+hint_import_key	தனிப்பட்ட சாவியை ஒட்டி அதன் அல்காரிதத்தைத் தேர்ந்தெடுக்கவும் (secp256k1, ed25519 அல்லது ecdsa-p256).
+import_existing_key	ஏற்கனவே உள்ள சாவியை இறக்குமதி செய்
+create_new_identity	புதிய அடையாளத்தை உருவாக்கு
+password_hint	கடவுச்சொல்
+private_key_hex	தனிப்பட்ட சாவி (ஹெக்ஸ்)
+show	காட்டு
+hide	மறை
+unlock_with_biometrics	பயோமெட்ரிக் மூலம் திற
+delete_identity	இந்தச் சாதனத்திலுள்ள அடையாளத்தை நீக்கு
+import_keystore_backup	சாவிக் களஞ்சியக் காப்புப்பிரதியை இறக்குமதி செய்
+import_backup_body	முழு சாவிக் களஞ்சிய JSON-ஐ ஒட்டவும் (ghalbol-keystore.json எனச் சேமிக்கப்பட்ட கோப்பு). திறக்கும் திரையில் உள்ளிடும் அதே செயலி கடவுச்சொல்லைப் பயன்படுத்தவும்.
+import	இறக்குமதி
+choose_keystore_backup	உங்கள் சாவிக் களஞ்சியக் காப்புப்பிரதியைத் தேர்ந்தெடுக்கவும்
+still_unlocking	இன்னும் திறக்கிறது…
+unlocking	திறக்கிறது…
+waiting_for_biometrics	பயோமெட்ரிக்கிற்காகக் காத்திருக்கிறது…
+locked_hint	அரட்டைகளைக் காட்ட உங்கள் கடவுச்சொல்லை உள்ளிடவும். நெட்வொர்க் இணைப்பில் இருக்கும்.
+save_backup_first_body	மறையாக்கப்பட்ட காப்புப்பிரதியை ஏற்றுமதி செய்யும் வரை இந்த அடையாளம் இந்தச் சாதனத்தில் மட்டுமே இருக்கும். அதைச் சேமித்து, கோப்பையும் உங்கள் செயலி கடவுச்சொல்லையும் சேர்த்து வைத்திருங்கள்.
+
+# ——— Hub, chats and contacts ———
+search_contacts	தொடர்புகளைத் தேடு…
+no_chats_yet	இன்னும் அரட்டைகள் இல்லை
+no_chats_body	1:1 அரட்டையைத் தொடங்க QR-ஐ ஸ்கேன் செய்யவும் அல்லது அழைப்பிதழை ஒட்டவும்.
+no_matches	பொருத்தங்கள் இல்லை
+try_different_search	வேறு சொல்லால் தேடவும்.
+select_a_chat	ஓர் அரட்டையைத் தேர்ந்தெடுக்கவும்
+tap_to_open_chat	அரட்டையைத் திறக்கத் தட்டவும்
+you_key	நீங்கள்  {key}
+you	நீங்கள்
+contact	தொடர்பு
+unknown	தெரியாதவர்
+message	செய்தி
+no_messages_yet	இன்னும் செய்திகள் இல்லை
+scan	ஸ்கேன்
+trust_unknown_text	இவரை நீங்கள் இன்னும் தொடர்பாகச் சேர்க்கவில்லை.
+download	பதிவிறக்கு
+open	திற
+save_short	சேமி
+file	கோப்பு
+downloaded	பதிவிறக்கப்பட்டது
+downloading	பதிவிறக்குகிறது…
+tap_download	«பதிவிறக்கு» என்பதைத் தட்டவும்
+playing	இயங்குகிறது
+voice_note_secs	குரல் குறிப்பு  {secs} வி
+voice_note_progress	குரல் குறிப்பு  {elapsed} / {total}
+release_to_send	{time} · அனுப்ப விடுவிக்கவும்
+unmute	ஒலியை இயக்கு
+send_a_file	கோப்பை அனுப்பு
+joining	இணைகிறது…
+contacts_pane_body	நீங்கள் அரட்டையடிக்கும் நபர்கள். பொதுச் சாவி மூலம் சேர்க்கலாம், பெயர் மாற்றலாம் அல்லது நீக்கலாம். தடுப்பது இந்தச் சாதனத்தில் மட்டுமே.
+nav_contacts	தொடர்புகள் — பொதுச் சாவி மூலம் சேர், பெயர் மாற்று அல்லது நீக்கு
+nav_blocked	தடுக்கப்பட்ட தொடர்புகள் — இந்தச் சாதனத்தில் நீங்கள் தடுத்தவர்கள்
+contacts_help_no_chat	ஒரு தொடர்பின் பெயரை மாற்ற அல்லது நீக்க, முதலில் அதன் அரட்டையைத் திறக்கவும். பெயர் மாற்ற «காட்சிப் பெயர்» இல் புதிய பெயரை எழுதி «சேமி» அழுத்தவும்; நீக்க பெயரைக் காலியாக விட்டு «சேமி» அழுத்தவும்.
+contacts_help_open_chat	திறந்த அரட்டை: {key}\nபெயர் மாற்ற «காட்சிப் பெயர்» இல் புதிய பெயரை எழுதி → «சேமி».\nநீக்க பெயரை அழித்து «சேமி».
+
+# ——— Invite ———
+invite_pane_body	விருந்தினர் உங்கள் பொதுச் சாவியைச் சேமித்து அழைக்கும்படி உங்கள் அழைப்பிதழைப் பகிரவும். முதலில் அவருடையது உங்களுக்குத் தேவையில்லை.
+show_qr_invitation	QR அழைப்பிதழைக் காட்டு
+copy_invitation_link	அழைப்பிதழ் இணைப்பை நகலெடு
+copy_public_key	பொதுச் சாவியை நகலெடு
+join_someone	ஒருவருடன் இணை
+nav_paste_invite	அழைப்பிதழ் இணைப்பு அல்லது ghalbol:// URI-ஐ ஒட்டு
+nav_scan_invite	அழைப்பிதழ் QR-ஐ கேமராவால் ஸ்கேன் செய்
+nav_qr_picture	QR படத்திலிருந்து இணை — PNG அல்லது JPEG
+your_qr_invitation	உங்கள் QR அழைப்பிதழ்
+invite_qr_body	QR உங்கள் https://ghalbol.com அழைப்பிதழைக் கொண்டுள்ளது (பொதுச் சாவியும் காட்சிப் பெயரும்). மற்றவர் «இணை» என்பதைத் தட்டி இந்தக் குறியீட்டை ஸ்கேன் செய்யலாம், அல்லது இணைப்பை ஒட்டலாம்.
+copy_link	இணைப்பை நகலெடு
+invitation_link	அழைப்பிதழ் இணைப்பு
+scan_body	கேமராவை ஒரு Ghal Bol அழைப்பிதழ் QR-ஐ நோக்கிக் காட்டவும் (https://ghalbol.com/connect/… அல்லது ghalbol://). நேரடி முன்னோட்டம் கீழே உள்ளது; அழைப்பிதழ் படிக்கப்படும் வரை அல்லது நீங்கள் பின்செல்லும் வரை ஸ்கேன் தொடரும்.
+scan_again	மீண்டும் ஸ்கேன் செய்
+choose_qr_picture	QR படத்தைத் தேர்ந்தெடு
+pictures	படங்கள்
+
+# ——— Settings ———
+your_identity	உங்கள் அடையாளம்
+identity_blurb	QR-உம் அழைப்பிதழ் இணைப்புகளும் உங்கள் அடையாளப் பொதுச் சாவியைக் கொண்டுள்ளன — ஐபி முகவரிகளை அல்ல. யாராவது உங்களைச் சேர்த்த பிறகு, ஒருங்கிணைப்பு சர்வர், அதே Wi‑Fi, அல்லது நீங்கள் அவருடன் இணையும்போது செயலி உங்களைக் கண்டறியும்.
+identity_detail	பெயர்வெளி: {namespace}\nஅடையாளம் (இதைப் பகிரவும்):\n{key}
+display_name_title	அழைப்பிதழ்களில் காட்சிப் பெயர்
+display_name_help	உங்கள் QR-ஐ ஸ்கேன் செய்யும் விருந்தினர்கள் பார்க்கும் விருப்பப் பெயர். இந்தச் சாதனத்தில் சேமிக்கப்படும்.
+your_name_optional	உங்கள் பெயர் (விருப்பம்)
+save_display_name	காட்சிப் பெயரைச் சேமி
+backup_title	காப்புப்பிரதியும் தனிப்பட்ட சாவியும்
+nav_show_key	தனிப்பட்ட சாவியைக் காட்டு
+nav_export_backup	காப்புப்பிரதியை ஏற்றுமதி செய்
+nav_change_password	கடவுச்சொல்லை மாற்று
+enable_biometric_unlock	பயோமெட்ரிக் திறப்பை இயக்கு
+disable_biometric_unlock	பயோமெட்ரிக் திறப்பை முடக்கு
+secret_help	ரகசியத்தைப் பார்க்க செயலி கடவுச்சொல் தேவை. காப்புப்பிரதிகளை உங்கள் கடவுச்சொல்லுடன் வைத்திருங்கள்.
+nav_language	மொழி — இந்தச் செயலியின் காட்சி மொழி
+nav_delivery	டெலிவரி சேமிப்பகம்
+nav_log	செயலி பதிவு — அமர்வுக் கண்டறிதல்கள்
+nav_about	கிடைக்கும் நிலை மற்றும் பற்றி
+language_body	இந்தச் செயலிக்கான மொழியைத் தேர்ந்தெடுக்கவும். தாய்மொழிப் பெயர்களுக்கு உள்ளிணைந்த எழுத்துருக்கள் தேவை.
+current_password	தற்போதைய கடவுச்சொல்
+new_password	புதிய கடவுச்சொல்
+confirm_new_password	புதிய கடவுச்சொல்லை உறுதிப்படுத்து
+paste_keystore_backup	சாவிக் களஞ்சிய JSON காப்புப்பிரதியை ஒட்டு
+public_key	பொதுச் சாவி
+display_name	காட்சிப் பெயர்
+custom_status	தனிப்பயன் நிலை
+status_available	கிடைப்பில்
+status_busy	பிஸி
+status_away	வெளியே
+status_in_call	அழைப்பில்
+clear	அழி
+biometric_unlock	பயோமெட்ரிக் திறப்பு
+biometric_body	உங்கள் செயலி கடவுச்சொல்லை உள்ளிட்டு, கைரேகை அல்லது முகம் மூலம் உறுதிப்படுத்தவும். உங்கள் கடவுச்சொல் Android Keystore-இல் மறையாக்கப்பட்டு இருக்கும்; எப்போது வேண்டுமானாலும் கடவுச்சொல்லாலும் திறக்கலாம்.
+enable	இயக்கு
+loading_delivery_mailbox	டெலிவரி அஞ்சல்பெட்டியை ஏற்றுகிறது…
+extending_ttl	TTL-ஐ நீட்டிக்கிறது…
+changing_password	கடவுச்சொல்லை மாற்றுகிறது…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	புதிய செய்தி
+notify_voice_message	குரல் செய்தி
+notify_file	கோப்பு
+notify_open_app	Ghal Bol-ஐத் திற
+notify_incoming_call	உள்வரும் அழைப்பு
+notify_calling	{name} அழைக்கிறார்
+notify_calling_tap_desktop	{name} அழைக்கிறார் — Ghal Bol-இல் பதிலளிக்கத் தட்டவும்
+notify_unlock_to_receive	செய்திகளைப் பெற உங்கள் கடவுச்சொல்லை உள்ளிடவும்
+notify_boot_title	Ghal Bol நின்றுள்ளது — செய்திகளையோ அழைப்புகளையோ பெற முடியாது
+notify_boot_body	உங்கள் தொலைபேசி மறுதொடக்கம் ஆனதால் Ghal Bol நின்றுவிட்டது. அதைத் திறந்து பூட்டை நீக்க இங்கே தட்டவும். அதுவரை புதிய செய்திகளும் அழைப்புகளும் உங்களை அடையாது.
+notify_update_title	Ghal Bol புதுப்பிக்கப்பட்டது — செய்திகளைத் தொடர்ந்து பெற அதைத் திறக்கவும்
+notify_update_body	புதுப்பிப்பு Ghal Bol-ஐ மூடிவிட்டது. அதைத் திறந்து பூட்டை நீக்க இங்கே தட்டவும். அதுவரை புதிய செய்திகளும் அழைப்புகளும் உங்களை அடையாது.
+biometric_prompt_title	Ghal Bol-ஐத் திற
+biometric_prompt_subtitle	பயோமெட்ரிக் மூலம் உறுதிப்படுத்தவும்
+biometric_use_password	கடவுச்சொல்லைப் பயன்படுத்து
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	கேமராவைப் பயன்படுத்த முடியவில்லை.
+err_video	வீடியோவை அனுப்பவோ காட்டவோ முடியவில்லை.
+err_sound	ஒலியைப் பதிவு செய்யவோ இயக்கவோ முடியவில்லை.
+err_voice_note	குரல் செய்தியைப் பதிவு செய்யவோ, அனுப்பவோ, இயக்கவோ முடியவில்லை.
+err_call	அழைப்பை இணைக்கவோ தொடரவோ முடியவில்லை.
+err_file	கோப்பை அனுப்பவோ, பெறவோ, சேமிக்கவோ முடியவில்லை.
+err_picture	படத்தைப் படிக்க முடியவில்லை.
+err_invite	இந்த அழைப்பிதழைப் படிக்க முடியவில்லை.
+err_identity	உங்கள் அடையாளத்தைத் திறக்கவோ சேமிக்கவோ முடியவில்லை.
+err_security	பாதுகாப்புச் சோதனை தோல்வியடைந்தது.
+err_network	Ghal Bol நெட்வொர்க்கை அடைய முடியவில்லை.
+err_message	செய்தியைச் செயலாக்க முடியவில்லை.
+err_storage	இந்தச் சாதனத்தில் தரவைப் படிக்கவோ எழுதவோ முடியவில்லை.
+err_other	ஏதோ தவறு நடந்தது.
+
+# ——— Messages ———
+msg_algorithm_line	அல்காரிதம்: {name}
+msg_app_password_required	செயலி கடவுச்சொல் தேவை.
+msg_app_password_too_long	செயலி கடவுச்சொல் மிக நீளமாக உள்ளது.
+msg_app_namespace_required	செயலிப் பெயர்வெளி தேவை.
+msg_invalid_app_namespace	செயலிப் பெயர்வெளி தவறானது.
+msg_too_many_unlock_attempts	திறக்க அதிக முயற்சிகள். சிறிது நேரம் கழித்து மீண்டும் முயலவும்.
+msg_wrong_password	கடவுச்சொல் தவறு, அல்லது சேமித்த தரவு சேதமடைந்துள்ளது.
+msg_biometric_not_available	பயோமெட்ரிக் திறப்பு கிடைக்கவில்லை.
+msg_biometric_enabled	பயோமெட்ரிக் திறப்பு இயக்கப்பட்டது. அடையாளத் திரையிலிருந்து திறக்கலாம்.
+msg_identity_deleted	இந்தச் சாதனத்திலிருந்து அடையாளம் நீக்கப்பட்டது
+msg_backup_imported	காப்புப்பிரதி இறக்குமதி செய்யப்பட்டது
+msg_backup_saved_path	{path} இல் சேமிக்கப்பட்டது. இந்தக் கோப்பையும் உங்கள் செயலி கடவுச்சொல்லையும் வைத்திருங்கள். பழைய காப்புப்பிரதிகள் அவை ஏற்றுமதி செய்யப்பட்டபோது இருந்த கடவுச்சொல்லையே பயன்படுத்தும்.
+msg_backup_saved_downloads	பதிவிறக்கங்கள் கோப்புறையில் ghalbol-keystore.json எனச் சேமிக்கப்பட்டது (செயலிக் கோப்புகளிலும் வைக்கப்பட்டுள்ளது). இந்தக் கோப்பையும் உங்கள் செயலி கடவுச்சொல்லையும் வைத்திருங்கள். பழைய காப்புப்பிரதிகள் அவை ஏற்றுமதி செய்யப்பட்டபோது இருந்த கடவுச்சொல்லையே பயன்படுத்தும்.
+msg_backup_file_too_large	காப்புப்பிரதிக் கோப்பு {mb} MB-ஐ விடப் பெரியது
+msg_backup_paste_too_large	ஒட்டிய காப்புப்பிரதி {mb} MB-ஐ விடப் பெரியது
+msg_paste_keystore_backup	சாவிக் களஞ்சிய JSON காப்புப்பிரதியை ஒட்டவும்.
+msg_not_a_backup_json	இது Ghal Bol சாவிக் களஞ்சியக் காப்புப்பிரதி JSON போலத் தெரியவில்லை.
+msg_not_a_backup_file	அந்தக் கோப்பு சாவிக் களஞ்சியக் காப்புப்பிரதி JSON அல்ல.
+msg_reveal_key_warning	இந்தச் சாவியும் உங்கள் கடவுச்சொல்லும் உள்ள எவரும் இந்த அடையாளத்தைக் கட்டுப்படுத்த முடியும்.
+msg_password_changed	கடவுச்சொல் மாற்றப்பட்டது. புதிய காப்புப்பிரதியை ஏற்றுமதி செய்யவும். பழைய காப்புப்பிரதிகள் பழைய கடவுச்சொல்லையே பயன்படுத்தும்.
+msg_enter_current_and_new	தற்போதைய கடவுச்சொல்லையும் புதிய கடவுச்சொல்லையும் உள்ளிடவும்.
+msg_passwords_do_not_match	புதிய கடவுச்சொல்லும் உறுதிப்படுத்தலும் பொருந்தவில்லை.
+msg_choose_different_password	வேறு கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்.
+msg_still_changing_password	இன்னும் கடவுச்சொல்லை மாற்றுகிறது…
+msg_unlock_to_send	செய்திகளை அனுப்பத் திறக்கவும்.
+msg_unlock_app_to_send	செய்திகளை அனுப்ப செயலியைத் திறக்கவும்.
+msg_select_chat_first	முதலில் ஓர் அரட்டையைத் தேர்ந்தெடுக்கவும்
+msg_message_too_long	செய்தி மிக நீளமாக உள்ளது (அதிகபட்சம் {kb} KB).
+msg_could_not_load_chat	அரட்டையை ஏற்ற முடியவில்லை: {error}
+msg_network_error	நெட்வொர்க்: {error}
+msg_paste_invitation	அழைப்பிதழ் இணைப்பை ஒட்டவும்.
+msg_join_in_progress	இணைதல் ஏற்கனவே நடைபெறுகிறது.
+msg_could_not_start_join	இணைதலைத் தொடங்க முடியவில்லை.
+msg_joined	{key} உடன் இணைந்தது
+msg_contact_added	தொடர்பு சேர்க்கப்பட்டது
+msg_added	சேர்க்கப்பட்டது
+msg_removed	நீக்கப்பட்டது
+msg_renamed	பெயர் மாற்றப்பட்டது
+msg_blocked	தடுக்கப்பட்டது
+msg_unblocked	தடை நீக்கப்பட்டது
+msg_open_chat_first	முதலில் ஓர் அரட்டையைத் திறந்து, பிறகு அந்தத் தொடர்பின் பெயரை மாற்றவும் அல்லது நீக்கவும்.
+msg_invitation_link_empty	அழைப்பிதழ் இணைப்பு காலியாக உள்ளது.
+msg_invitation_copied	அழைப்பிதழ் நகலெடுக்கப்பட்டது
+msg_invitation_copied_join	அழைப்பிதழ் நகலெடுக்கப்பட்டது. மற்றச் சாதனத்தில் «இணை» என்பதில் அதை ஒட்டவும்.
+msg_public_key_copied	பொதுச் சாவி நகலெடுக்கப்பட்டது
+msg_point_camera	கேமராவை அழைப்பிதழ் QR-ஐ நோக்கிக் காட்டவும்…
+msg_scan_stopped	ஸ்கேன் நிறுத்தப்பட்டது
+msg_no_picture_chosen	படம் எதுவும் தேர்ந்தெடுக்கப்படவில்லை
+msg_no_picture_was_chosen	படம் எதுவும் தேர்ந்தெடுக்கப்படவில்லை.
+msg_no_file_chosen	கோப்பு எதுவும் தேர்ந்தெடுக்கப்படவில்லை.
+msg_no_qr_in_picture	அந்தப் படத்தில் QR குறியீடு இல்லை
+msg_qr_scan_not_available	இந்தச் சாதனத்தில் QR கேமரா ஸ்கேன் கிடைக்கவில்லை
+msg_qr_picture_not_available	இந்தச் சாதனத்தில் QR படத்தைப் படிக்கும் வசதி இல்லை
+msg_picture_too_large	ஸ்கேன் செய்ய படம் மிகப் பெரியது.
+msg_picture_resolution_too_high	ஸ்கேன் செய்ய படத்தின் தெளிவுத்திறன் மிக அதிகம்.
+msg_empty_picture	படம் காலியாக உள்ளது.
+msg_file_path_not_allowed	அந்தக் கோப்புப் பாதை அனுமதிக்கப்படவில்லை.
+msg_chosen_file_too_large	தேர்ந்தெடுத்த கோப்பு {mb} MB-ஐ விடப் பெரியது
+msg_file_queued	கோப்பு வரிசையில் சேர்க்கப்பட்டது
+msg_downloading	பதிவிறக்குகிறது
+msg_resent	மீண்டும் அனுப்பப்பட்டது
+msg_opened	திறக்கப்பட்டது
+msg_playing	இயங்குகிறது
+msg_stopped	நிறுத்தப்பட்டது
+msg_saved_to	{path} இல் சேமிக்கப்பட்டது
+msg_saved_to_downloads_as	பதிவிறக்கங்களில் {name} எனச் சேமிக்கப்பட்டது
+msg_could_not_save_attachment	இணைப்புக் கோப்பைச் சேமிக்க முடியவில்லை: {error}
+msg_attachment_missing	இணைப்புக் கோப்பு காணவில்லை
+msg_attachment_too_large_to_save	இணைப்புக் கோப்பு சேமிக்க முடியாத அளவு பெரியது
+msg_attachment_too_large	இணைப்புக் கோப்பு மிகப் பெரியது.
+msg_attachment_empty	இணைப்புக் கோப்பு காலியாக உள்ளது.
+msg_attachment_offer_expired	இந்தக் கோப்பைப் பெறும் காலம் முடிந்துவிட்டது.
+msg_attachment_offer_not_found	இந்தக் கோப்பு இனி கிடைக்கவில்லை.
+msg_attachment_fetch_in_progress	இந்தக் கோப்பு ஏற்கனவே பதிவிறக்கப்படுகிறது.
+msg_file_not_on_device	அந்தக் கோப்பு இன்னும் இந்தச் சாதனத்தில் இல்லை.
+msg_no_failed_to_resend	மீண்டும் அனுப்ப தோல்வியடைந்த செய்தி எதுவும் இல்லை.
+msg_recording_too_short	பதிவு மிகக் குறுகியது
+msg_recording_discarded	பதிவு கைவிடப்பட்டது
+msg_recording_empty	பதிவு காலியாக உள்ளது.
+msg_voice_note_sent	குரல் குறிப்பு அனுப்பப்பட்டது
+msg_microphone_on	மைக்ரோஃபோன் இயக்கப்பட்டது
+msg_microphone_off	மைக்ரோஃபோன் அணைக்கப்பட்டது
+msg_microphone_unavailable	மைக்ரோஃபோன் கிடைக்கவில்லை
+msg_no_microphone	மைக்ரோஃபோன் இல்லை.
+msg_no_speaker	ஸ்பீக்கர் இல்லை.
+msg_no_output_device	ஒலி வெளியீட்டுச் சாதனம் இல்லை.
+msg_no_camera	கேமரா இல்லை.
+msg_camera_still_stopping	கேமரா இன்னும் நின்றுகொண்டிருக்கிறது — மீண்டும் முயலவும்
+msg_camera_flip_android_only	வீடியோ அழைப்பின்போது Android-இல் மட்டுமே கேமராவை மாற்ற முடியும்
+msg_no_video_camera_to_flip	மாற்றுவதற்கு இயங்கும் வீடியோ கேமரா இல்லை
+msg_no_active_call	செயலில் உள்ள அழைப்பு இல்லை
+msg_no_active_call_lower	செயலில் உள்ள அழைப்பு இல்லை.
+msg_no_incoming_call	உள்வரும் அழைப்பு இல்லை
+msg_no_call_to_accept	ஏற்க எந்த அழைப்பும் இல்லை.
+msg_no_outgoing_call	வெளிச்செல்லும் அழைப்பு இல்லை.
+msg_call_already_active	இந்தத் தொடர்புடன் ஏற்கனவே ஓர் அழைப்பு நடைபெறுகிறது.
+msg_too_many_calls	ஒரே நேரத்தில் அதிக அழைப்புகள் உள்ளன.
+msg_peer_busy	மற்றவர் பிஸியாக உள்ளார்.
+msg_no_connect_session	இவருடன் இன்னும் இணைப்பு ஏற்படவில்லை.
+msg_no_connect_session_wait	இவருடன் இன்னும் இணைப்பு ஏற்படவில்லை — இணையும் வரை காத்திருக்கவும்.
+msg_message_empty	செய்தி காலியாக உள்ளது.
+msg_message_body_empty	செய்தியில் உரை இல்லை.
+msg_public_key_invalid	பொதுச் சாவி சரியானதல்ல.
+msg_invalid_peer	இந்தத் தொடர்பு சரியானதல்ல.
+msg_invalid_recipient	பெறுநர் சரியானவர் அல்ல.
+msg_peer_is_self	உங்களை நீங்களே சேர்க்க முடியாது.
+msg_not_an_invite	இது Ghal Bol அழைப்பிதழ் அல்ல.
+msg_invite_too_long	அழைப்பிதழ் இணைப்பு மிக நீளமாக உள்ளது.
+msg_not_unlocked	செயலி இன்னும் திறக்கப்படவில்லை.
+msg_identity_not_unlocked	அடையாளம் இன்னும் திறக்கப்படவில்லை.
+msg_delivery_stopped	டெலிவரி நிறுத்தப்பட்டுள்ளது.
+msg_p2p_not_running	நேரடி இணைப்பு இயங்கவில்லை.
+msg_not_available	கிடைக்கவில்லை.
+msg_status_cleared	நிலை அழிக்கப்பட்டது
+msg_status_saved	நிலை சேமிக்கப்பட்டது: {status}
+msg_display_name_cleared	காட்சிப் பெயர் அழிக்கப்பட்டது
+msg_display_name_saved	காட்சிப் பெயர் சேமிக்கப்பட்டது — புதிய அழைப்பிதழ்களில் அது இருக்கும்
+msg_ttl_extended	TTL நீட்டிக்கப்பட்டது
+msg_no_log_lines	இன்னும் பதிவு வரிகள் இல்லை.
+msg_delivery_mailbox	டெலிவரி அஞ்சல்பெட்டி
+msg_delivery_connected	இணைப்பு: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	ஒதுக்கீடு: {used} / {total} ({percent}%)
+msg_delivery_stored	சேமிக்கப்பட்ட செய்திகள்: {count}
+msg_alternate_path	Ghal Bol-ஐ அடைய மாற்றுப் பாதையைப் பயன்படுத்துகிறது.
+msg_no_network	நெட்வொர்க் இல்லை — சாதனம் ஆன்லைனுக்கு வரும் வரை செய்திகள் வரிசையில் இருக்கும்.
+msg_network_blocked_locally	இந்த நெட்வொர்க் உள்ளூரிலேயே தடுக்கப்பட்டதாகத் தெரிகிறது (Wi‑Fi உள்நுழைவு அல்லது DNS). செய்திகள் வரிசையில் இருக்கும்.
+msg_hosts_blocked	இந்த நெட்வொர்க்கில் Ghal Bol சர்வர்கள் தடுக்கப்பட்டதாகத் தெரிகிறது. Tor கிடைத்தால் மாற்றுப் பாதையை முயல்கிறது.
+msg_delivery_offline	டெலிவரி ஆஃப்லைனில் — செய்தி வரிசையில் உள்ளது; அஞ்சல்பெட்டியை அடைய முடிந்ததும் பெறுநருக்குக் கிடைக்கும்.
+msg_delivery_offline_error	டெலிவரி ஆஃப்லைனில் — செய்தி வரிசையில் உள்ளது. {error}
+msg_queued_until_online	ஆன்லைன் ஆகும் வரை வரிசையில்
+msg_banner_incoming	உள்வரும் அழைப்பு · {name}
+msg_banner_calling	{name}-ஐ அழைக்கிறது…
+msg_banner_connecting	இணைக்கிறது · {name}
+msg_banner_voice	குரல் அழைப்பு · {name} · முனையிலிருந்து முனை வரை மறையாக்கப்பட்டது
+msg_banner_video	வீடியோ அழைப்பு · {name} · முனையிலிருந்து முனை வரை மறையாக்கப்பட்டது
+msg_calling	அழைக்கிறது…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	குரல் செய்தி {time}
+msg_preview_available	கிடைப்பில்
+msg_preview_busy	பிஸி
+msg_preview_away	வெளியே
+msg_preview_in_call	அழைப்பில்
+msg_call_voice	குரல் அழைப்பு
+msg_call_video	வீடியோ அழைப்பு
+msg_call_missed_voice	தவறிய குரல் அழைப்பு
+msg_call_missed_video	தவறிய வீடியோ அழைப்பு
+msg_call_cancelled	{kind} · ரத்து செய்யப்பட்டது
+msg_call_duration	{kind} · {time}

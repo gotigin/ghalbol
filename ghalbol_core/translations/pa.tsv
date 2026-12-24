@@ -1,0 +1,365 @@
+# Punjabi — ਪੰਜਾਬੀ (pa). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	ਅਨਲਾਕ
+new_chat	ਨਵੀਂ ਚੈਟ
+my_invitation	ਮੇਰਾ ਸੱਦਾ
+join	ਜੁੜੋ
+contacts	ਸੰਪਰਕ
+blocked_short	ਬਲਾਕ ਕੀਤੇ
+delivery_short	ਡਿਲਿਵਰੀ
+app_log	ਐਪ ਲੌਗ
+private_key	ਨਿੱਜੀ ਕੁੰਜੀ
+backup_short	ਬੈਕਅੱਪ
+password_short	ਪਾਸਵਰਡ
+about_short	ਬਾਰੇ
+language	ਭਾਸ਼ਾ
+lock	ਲਾਕ
+log_out	ਲੌਗ ਆਉਟ
+older_messages	ਪੁਰਾਣੇ ਸੁਨੇਹੇ
+voice_call	ਵੌਇਸ ਕਾਲ
+video_call	ਵੀਡੀਓ ਕਾਲ
+accept	ਸਵੀਕਾਰ ਕਰੋ
+mute	ਮਿਊਟ
+end_call	ਕਾਲ ਖਤਮ ਕਰੋ
+block	ਬਲਾਕ
+voice_note	ਵੌਇਸ ਨੋਟ
+choose_file_short	ਫ਼ਾਈਲ ਚੁਣੋ
+send	ਭੇਜੋ
+scan_qr	QR ਸਕੈਨ ਕਰੋ
+qr_picture	QR ਤਸਵੀਰ
+chats	ਚੈਟਾਂ
+invite	ਸੱਦਾ
+settings	ਸੈਟਿੰਗਾਂ
+remove	ਹਟਾਓ
+share	ਸੱਦਾ ਸਾਂਝਾ ਕਰੋ
+paste	ਸੱਦਾ ਲਿੰਕ ਪੇਸਟ ਕਰੋ
+paste_body	ghalbol:// ਜਾਂ https://ghalbol.com/connect/ ਲਿੰਕ ਪੇਸਟ ਕਰੋ।
+add	ਜਨਤਕ ਕੁੰਜੀ ਨਾਲ ਸੰਪਰਕ ਜੋੜੋ
+add_body	ਮਹਿਮਾਨ ਮੇਜ਼ਬਾਨ ਦੀ ਜਨਤਕ ਕੁੰਜੀ ਸੰਭਾਲਦਾ ਹੈ। ਮੇਜ਼ਬਾਨ ਨੂੰ ਪਹਿਲਾਂ ਤੁਹਾਡੀ ਕੁੰਜੀ ਦੀ ਲੋੜ ਨਹੀਂ।
+none	ਅਜੇ ਕੋਈ ਸੰਪਰਕ ਨਹੀਂ
+blocked	ਬਲਾਕ ਕੀਤੇ ਸੰਪਰਕ
+blocked_empty	ਕੋਈ ਬਲਾਕ ਕੀਤਾ ਸੰਪਰਕ ਨਹੀਂ। ਆਪਣੀ ਸੂਚੀ ਵਿੱਚੋਂ ਕਿਸੇ ਨੂੰ ਬਲਾਕ ਕਰਨ ਲਈ ਹੇਠਾਂ ਉਸਦੀ ਜਨਤਕ ਕੁੰਜੀ ਪੇਸਟ ਕਰੋ।
+blocked_help	ਅਨਬਲਾਕ ਕਰਨ ਲਈ ਹੇਠਾਂ ਜਨਤਕ ਕੁੰਜੀ ਪੇਸਟ ਕਰੋ ਅਤੇ ਬਲਾਕ ਚਾਲੂ/ਬੰਦ 'ਤੇ ਟੈਪ ਕਰੋ।
+tap_to_resend	ਦੁਬਾਰਾ ਭੇਜਣ ਲਈ ਟੈਪ ਕਰੋ
+decline	ਇਨਕਾਰ ਕਰੋ
+flip_camera	ਕੈਮਰਾ ਬਦਲੋ
+camera_on	ਕੈਮਰਾ ਚਾਲੂ
+camera_off	ਕੈਮਰਾ ਬੰਦ
+delivery	ਡਿਲਿਵਰੀ ਸਟੋਰੇਜ
+log	ਐਪ ਲੌਗ
+key	ਨਿੱਜੀ ਕੁੰਜੀ
+key_body	ਹੇਠਾਂ ਆਪਣਾ ਐਪ ਪਾਸਵਰਡ ਲਿਖੋ, ਫਿਰ ਕੁੰਜੀ ਦਿਖਾਓ। ਇਹ ਸਿਰਫ਼ ਇਕਾਂਤ ਥਾਂ 'ਤੇ ਕਰੋ।
+backup	ਬੈਕਅੱਪ ਨਿਰਯਾਤ ਕਰੋ
+backup_body	ਇਨਕ੍ਰਿਪਟਡ ਕੀ-ਸਟੋਰ ਸੇਵ ਕਰਦਾ ਹੈ। ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ 'ਤੇ ਇਸਨੂੰ ਅਨਲਾਕ ਕਰਨ ਲਈ ਤੁਹਾਨੂੰ ਫਿਰ ਵੀ ਆਪਣੇ ਐਪ ਪਾਸਵਰਡ ਦੀ ਲੋੜ ਪਵੇਗੀ।
+password	ਪਾਸਵਰਡ ਬਦਲੋ
+password_body	ਆਪਣਾ ਮੌਜੂਦਾ ਐਪ ਪਾਸਵਰਡ ਲਿਖੋ, ਫਿਰ ਨਵਾਂ ਪਾਸਵਰਡ ਦੋ ਵਾਰ ਲਿਖੋ। ਪੁਰਾਣੇ ਬੈਕਅੱਪ ਅਜੇ ਵੀ ਪੁਰਾਣਾ ਪਾਸਵਰਡ ਵਰਤਦੇ ਹਨ, ਇਸ ਲਈ ਇਸ ਤੋਂ ਬਾਅਦ ਨਵਾਂ ਬੈਕਅੱਪ ਨਿਰਯਾਤ ਕਰੋ।
+about	Ghal Bol ਬਾਰੇ
+about_body	ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਇਨਕ੍ਰਿਪਟਡ ਮੈਸੇਂਜਰ। ਹਰ ਡਿਵਾਈਸ ਗੱਲਬਾਤ ਦਾ ਆਪਣਾ ਰਿਕਾਰਡ ਰੱਖਦੀ ਹੈ।
+no_status	ਕੋਈ ਸਟੇਟਸ ਨਹੀਂ
+save_backup	ਆਪਣਾ ਬੈਕਅੱਪ ਸੇਵ ਕਰੋ
+save_backup_body	ਚੈਟ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਇਨਕ੍ਰਿਪਟਡ ਬੈਕਅੱਪ ਸੇਵ ਕਰੋ। ਇਸ ਅਤੇ ਤੁਹਾਡੇ ਐਪ ਪਾਸਵਰਡ ਤੋਂ ਬਿਨਾਂ ਇਹ ਪਛਾਣ ਵਾਪਸ ਨਹੀਂ ਮਿਲ ਸਕਦੀ।
+back	ਪਿੱਛੇ
+join_go	ਜੁੜੋ
+add_go	ਸੰਪਰਕ ਜੋੜੋ
+add_short	ਜੋੜੋ
+toggle	ਬਲਾਕ ਚਾਲੂ/ਬੰਦ
+refresh	ਤਾਜ਼ਾ ਕਰੋ
+show_key	ਕੁੰਜੀ ਦਿਖਾਓ
+save	ਬੈਕਅੱਪ ਸੇਵ ਕਰੋ
+change	ਪਾਸਵਰਡ ਬਦਲੋ
+save_status	ਸਟੇਟਸ ਸੇਵ ਕਰੋ
+speaker	ਸਪੀਕਰ
+speaker_off	ਸਪੀਕਰ ਬੰਦ
+must_save	ਅੱਗੇ ਵਧਣ ਤੋਂ ਪਹਿਲਾਂ ਬੈਕਅੱਪ ਸੇਵ ਕਰੋ।
+enter_password	ਪਹਿਲਾਂ ਇਸ ਬੈਕਅੱਪ ਦਾ ਐਪ ਪਾਸਵਰਡ ਲਿਖੋ।
+choose_file	ਕੀ-ਸਟੋਰ ਬੈਕਅੱਪ ਫ਼ਾਈਲ ਚੁਣੋ।
+press_back_again_exit	ਬਾਹਰ ਜਾਣ ਲਈ ਦੁਬਾਰਾ ਪਿੱਛੇ ਦਬਾਓ
+added	ਸੰਪਰਕ ਜੁੜ ਗਿਆ
+saved_prefix	ਸੇਵ ਹੋਇਆ
+create_identity	ਪਛਾਣ ਬਣਾਓ
+import_identity	ਪਛਾਣ ਆਯਾਤ ਕਰੋ
+hint_unlock	ਇਸ ਡਿਵਾਈਸ ਨੂੰ ਅਨਲਾਕ ਕਰਨ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਲਿਖੋ।
+hint_unlock_long	ਇਸ ਡਿਵਾਈਸ ਨੂੰ ਅਨਲਾਕ ਕਰਨ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਲਿਖੋ। ਐਪ ਪਾਸਵਰਡ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਤੁਹਾਡੀ ਪਛਾਣ ਨੂੰ ਇਨਕ੍ਰਿਪਟ ਕਰਦਾ ਹੈ ਅਤੇ ਕਦੇ ਵੀ ਸਰਵਰ ਨੂੰ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।
+hint_create	ਪਾਸਵਰਡ ਅਤੇ ਐਲਗੋਰਿਦਮ ਚੁਣੋ। ਐਪ ਪਾਸਵਰਡ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਤੁਹਾਡੀ ਪਛਾਣ ਨੂੰ ਇਨਕ੍ਰਿਪਟ ਕਰਦਾ ਹੈ ਅਤੇ ਕਦੇ ਵੀ ਸਰਵਰ ਨੂੰ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।
+hint_import_key	ਨਿੱਜੀ ਕੁੰਜੀ ਪੇਸਟ ਕਰੋ ਅਤੇ ਉਸਦਾ ਐਲਗੋਰਿਦਮ ਚੁਣੋ (secp256k1, ed25519 ਜਾਂ ecdsa-p256)।
+import_existing_key	ਮੌਜੂਦਾ ਕੁੰਜੀ ਆਯਾਤ ਕਰੋ
+create_new_identity	ਨਵੀਂ ਪਛਾਣ ਬਣਾਓ
+password_hint	ਪਾਸਵਰਡ
+private_key_hex	ਨਿੱਜੀ ਕੁੰਜੀ (ਹੈਕਸ)
+show	ਦਿਖਾਓ
+hide	ਲੁਕਾਓ
+unlock_with_biometrics	ਬਾਇਓਮੈਟ੍ਰਿਕਸ ਨਾਲ ਅਨਲਾਕ ਕਰੋ
+delete_identity	ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਪਛਾਣ ਮਿਟਾਓ
+import_keystore_backup	ਕੀ-ਸਟੋਰ ਬੈਕਅੱਪ ਆਯਾਤ ਕਰੋ
+import_backup_body	ਪੂਰਾ ਕੀ-ਸਟੋਰ JSON ਪੇਸਟ ਕਰੋ (ghalbol-keystore.json ਵਜੋਂ ਸੇਵ ਕੀਤੀ ਫ਼ਾਈਲ)। ਉਹੀ ਐਪ ਪਾਸਵਰਡ ਵਰਤੋ ਜੋ ਤੁਸੀਂ ਅਨਲਾਕ ਸਕ੍ਰੀਨ 'ਤੇ ਲਿਖਦੇ ਹੋ।
+import	ਆਯਾਤ ਕਰੋ
+choose_keystore_backup	ਆਪਣਾ ਕੀ-ਸਟੋਰ ਬੈਕਅੱਪ ਚੁਣੋ
+still_unlocking	ਅਜੇ ਅਨਲਾਕ ਹੋ ਰਿਹਾ ਹੈ…
+unlocking	ਅਨਲਾਕ ਹੋ ਰਿਹਾ ਹੈ…
+waiting_for_biometrics	ਬਾਇਓਮੈਟ੍ਰਿਕਸ ਦੀ ਉਡੀਕ…
+locked_hint	ਚੈਟਾਂ ਦੇਖਣ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਲਿਖੋ। ਨੈੱਟਵਰਕ ਜੁੜਿਆ ਰਹਿੰਦਾ ਹੈ।
+save_backup_first_body	ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਇਨਕ੍ਰਿਪਟਡ ਬੈਕਅੱਪ ਨਿਰਯਾਤ ਨਹੀਂ ਕਰਦੇ, ਇਹ ਪਛਾਣ ਸਿਰਫ਼ ਇਸੇ ਡਿਵਾਈਸ 'ਤੇ ਹੈ। ਇਸਨੂੰ ਸੇਵ ਕਰੋ, ਫਿਰ ਫ਼ਾਈਲ ਅਤੇ ਆਪਣਾ ਐਪ ਪਾਸਵਰਡ ਇਕੱਠੇ ਰੱਖੋ।
+search_contacts	ਸੰਪਰਕ ਖੋਜੋ…
+no_chats_yet	ਅਜੇ ਕੋਈ ਚੈਟ ਨਹੀਂ
+no_chats_body	1:1 ਚੈਟ ਸ਼ੁਰੂ ਕਰਨ ਲਈ QR ਸਕੈਨ ਕਰੋ ਜਾਂ ਸੱਦਾ ਪੇਸਟ ਕਰੋ।
+no_matches	ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ
+try_different_search	ਕੁਝ ਹੋਰ ਖੋਜ ਕੇ ਦੇਖੋ।
+select_a_chat	ਚੈਟ ਚੁਣੋ
+tap_to_open_chat	ਚੈਟ ਖੋਲ੍ਹਣ ਲਈ ਟੈਪ ਕਰੋ
+you_key	ਤੁਸੀਂ  {key}
+you	ਤੁਸੀਂ
+contact	ਸੰਪਰਕ
+unknown	ਅਣਜਾਣ
+message	ਸੁਨੇਹਾ
+no_messages_yet	ਅਜੇ ਕੋਈ ਸੁਨੇਹਾ ਨਹੀਂ
+scan	ਸਕੈਨ ਕਰੋ
+trust_unknown_text	ਤੁਸੀਂ ਅਜੇ ਇਸ ਵਿਅਕਤੀ ਨੂੰ ਨਹੀਂ ਜੋੜਿਆ।
+download	ਡਾਊਨਲੋਡ
+open	ਖੋਲ੍ਹੋ
+save_short	ਸੇਵ ਕਰੋ
+file	ਫ਼ਾਈਲ
+downloaded	ਡਾਊਨਲੋਡ ਹੋ ਗਈ
+downloading	ਡਾਊਨਲੋਡ ਹੋ ਰਹੀ ਹੈ…
+tap_download	ਡਾਊਨਲੋਡ 'ਤੇ ਟੈਪ ਕਰੋ
+playing	ਚੱਲ ਰਿਹਾ ਹੈ
+voice_note_secs	ਵੌਇਸ ਨੋਟ  {secs} ਸਕਿੰਟ
+voice_note_progress	ਵੌਇਸ ਨੋਟ  {elapsed} / {total}
+release_to_send	{time} · ਭੇਜਣ ਲਈ ਛੱਡੋ
+unmute	ਅਨਮਿਊਟ
+send_a_file	ਫ਼ਾਈਲ ਭੇਜੋ
+joining	ਜੁੜ ਰਿਹਾ ਹੈ…
+contacts_pane_body	ਉਹ ਲੋਕ ਜਿਨ੍ਹਾਂ ਨਾਲ ਤੁਸੀਂ ਚੈਟ ਕਰਦੇ ਹੋ। ਜਨਤਕ ਕੁੰਜੀ ਨਾਲ ਜੋੜੋ, ਨਾਮ ਬਦਲੋ ਜਾਂ ਹਟਾਓ। ਬਲਾਕ ਕਰਨਾ ਸਿਰਫ਼ ਇਸ ਡਿਵਾਈਸ ਤੱਕ ਸੀਮਤ ਹੈ।
+nav_contacts	ਸੰਪਰਕ — ਜਨਤਕ ਕੁੰਜੀ ਨਾਲ ਜੋੜੋ, ਨਾਮ ਬਦਲੋ ਜਾਂ ਹਟਾਓ
+nav_blocked	ਬਲਾਕ ਕੀਤੇ ਸੰਪਰਕ — ਉਹ ਲੋਕ ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਸੀਂ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਬਲਾਕ ਕੀਤਾ
+contacts_help_no_chat	ਉਸ ਸੰਪਰਕ ਦਾ ਨਾਮ ਬਦਲਣ ਜਾਂ ਹਟਾਉਣ ਲਈ ਪਹਿਲਾਂ ਉਸਦੀ ਚੈਟ ਖੋਲ੍ਹੋ। ਨਾਮ ਬਦਲਣ ਲਈ ਡਿਸਪਲੇ ਨਾਮ ਵਿੱਚ ਨਵਾਂ ਨਾਮ ਲਿਖ ਕੇ ਸੇਵ ਕਰੋ ਦਬਾਓ; ਹਟਾਉਣ ਲਈ ਨਾਮ ਖਾਲੀ ਛੱਡ ਕੇ ਸੇਵ ਕਰੋ ਦਬਾਓ।
+contacts_help_open_chat	ਖੁੱਲ੍ਹੀ ਚੈਟ: {key}\nਨਾਮ ਬਦਲਣ ਲਈ ਡਿਸਪਲੇ ਨਾਮ ਵਿੱਚ ਨਵਾਂ ਨਾਮ ਲਿਖੋ → ਸੇਵ ਕਰੋ।\nਹਟਾਉਣ ਲਈ ਨਾਮ ਮਿਟਾਓ ਅਤੇ ਸੇਵ ਕਰੋ।
+invite_pane_body	ਆਪਣਾ ਸੱਦਾ ਸਾਂਝਾ ਕਰੋ ਤਾਂ ਜੋ ਮਹਿਮਾਨ ਤੁਹਾਡੀ ਜਨਤਕ ਕੁੰਜੀ ਸੰਭਾਲ ਕੇ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰ ਸਕੇ। ਤੁਹਾਨੂੰ ਪਹਿਲਾਂ ਉਸਦੀ ਕੁੰਜੀ ਦੀ ਲੋੜ ਨਹੀਂ।
+show_qr_invitation	QR ਸੱਦਾ ਦਿਖਾਓ
+copy_invitation_link	ਸੱਦਾ ਲਿੰਕ ਕਾਪੀ ਕਰੋ
+copy_public_key	ਜਨਤਕ ਕੁੰਜੀ ਕਾਪੀ ਕਰੋ
+join_someone	ਕਿਸੇ ਨਾਲ ਜੁੜੋ
+nav_paste_invite	ਸੱਦਾ ਲਿੰਕ ਜਾਂ ghalbol:// ਲਿੰਕ ਪੇਸਟ ਕਰੋ
+nav_scan_invite	ਕੈਮਰੇ ਨਾਲ ਸੱਦਾ QR ਸਕੈਨ ਕਰੋ
+nav_qr_picture	QR ਤਸਵੀਰ ਤੋਂ ਜੁੜੋ — PNG ਜਾਂ JPEG
+your_qr_invitation	ਤੁਹਾਡਾ QR ਸੱਦਾ
+invite_qr_body	QR ਵਿੱਚ ਤੁਹਾਡਾ https://ghalbol.com ਸੱਦਾ ਹੈ (ਜਨਤਕ ਕੁੰਜੀ ਅਤੇ ਡਿਸਪਲੇ ਨਾਮ)। ਦੂਜਾ ਵਿਅਕਤੀ ਜੁੜੋ 'ਤੇ ਟੈਪ ਕਰਕੇ ਇਹ ਕੋਡ ਸਕੈਨ ਕਰੇ, ਜਾਂ ਲਿੰਕ ਪੇਸਟ ਕਰੇ।
+copy_link	ਲਿੰਕ ਕਾਪੀ ਕਰੋ
+invitation_link	ਸੱਦਾ ਲਿੰਕ
+scan_body	ਕੈਮਰੇ ਨੂੰ Ghal Bol ਸੱਦਾ QR (https://ghalbol.com/connect/… ਜਾਂ ghalbol://) ਵੱਲ ਕਰੋ। ਹੇਠਾਂ ਲਾਈਵ ਝਲਕ ਹੈ; ਸੱਦਾ ਪੜ੍ਹੇ ਜਾਣ ਜਾਂ ਤੁਹਾਡੇ ਪਿੱਛੇ ਜਾਣ ਤੱਕ ਸਕੈਨਿੰਗ ਚੱਲਦੀ ਰਹਿੰਦੀ ਹੈ।
+scan_again	ਦੁਬਾਰਾ ਸਕੈਨ ਕਰੋ
+choose_qr_picture	QR ਤਸਵੀਰ ਚੁਣੋ
+pictures	ਤਸਵੀਰਾਂ
+your_identity	ਤੁਹਾਡੀ ਪਛਾਣ
+identity_blurb	QR ਅਤੇ ਸੱਦਾ ਲਿੰਕ ਵਿੱਚ ਤੁਹਾਡੀ ਪਛਾਣ ਦੀ ਜਨਤਕ ਕੁੰਜੀ ਹੁੰਦੀ ਹੈ — ਆਈਪੀ ਪਤੇ ਨਹੀਂ। ਕਿਸੇ ਦੇ ਤੁਹਾਨੂੰ ਜੋੜਨ ਤੋਂ ਬਾਅਦ ਐਪ ਤੁਹਾਨੂੰ ਕੋਆਰਡੀਨੇਸ਼ਨ ਸਰਵਰ, ਇੱਕੋ Wi‑Fi, ਜਾਂ ਤੁਹਾਡੇ ਉਨ੍ਹਾਂ ਨਾਲ ਜੁੜਨ 'ਤੇ ਲੱਭ ਲੈਂਦੀ ਹੈ।
+identity_detail	ਨੇਮਸਪੇਸ: {namespace}\nਪਛਾਣ (ਇਹ ਸਾਂਝੀ ਕਰੋ):\n{key}
+display_name_title	ਸੱਦਿਆਂ 'ਤੇ ਡਿਸਪਲੇ ਨਾਮ
+display_name_help	ਤੁਹਾਡਾ QR ਸਕੈਨ ਕਰਨ ਵਾਲੇ ਮਹਿਮਾਨਾਂ ਨੂੰ ਦਿਸਣ ਵਾਲਾ ਵਿਕਲਪਿਕ ਨਾਮ। ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸੇਵ ਹੁੰਦਾ ਹੈ।
+your_name_optional	ਤੁਹਾਡਾ ਨਾਮ (ਵਿਕਲਪਿਕ)
+save_display_name	ਡਿਸਪਲੇ ਨਾਮ ਸੇਵ ਕਰੋ
+backup_title	ਬੈਕਅੱਪ ਅਤੇ ਨਿੱਜੀ ਕੁੰਜੀ
+nav_show_key	ਨਿੱਜੀ ਕੁੰਜੀ ਦਿਖਾਓ
+nav_export_backup	ਬੈਕਅੱਪ ਨਿਰਯਾਤ ਕਰੋ
+nav_change_password	ਪਾਸਵਰਡ ਬਦਲੋ
+enable_biometric_unlock	ਬਾਇਓਮੈਟ੍ਰਿਕ ਅਨਲਾਕ ਚਾਲੂ ਕਰੋ
+disable_biometric_unlock	ਬਾਇਓਮੈਟ੍ਰਿਕ ਅਨਲਾਕ ਬੰਦ ਕਰੋ
+secret_help	ਗੁਪਤ ਕੁੰਜੀ ਦੇਖਣ ਲਈ ਐਪ ਪਾਸਵਰਡ ਲਾਜ਼ਮੀ ਹੈ। ਬੈਕਅੱਪ ਆਪਣੇ ਪਾਸਵਰਡ ਨਾਲ ਰੱਖੋ।
+nav_language	ਭਾਸ਼ਾ — ਇਸ ਐਪ ਦੀ ਡਿਸਪਲੇ ਭਾਸ਼ਾ
+nav_delivery	ਡਿਲਿਵਰੀ ਸਟੋਰੇਜ
+nav_log	ਐਪ ਲੌਗ — ਸੈਸ਼ਨ ਜਾਂਚ ਜਾਣਕਾਰੀ
+nav_about	ਉਪਲਬਧਤਾ ਅਤੇ ਬਾਰੇ
+language_body	ਇਸ ਐਪ ਦੀ ਭਾਸ਼ਾ ਚੁਣੋ। ਮੂਲ ਨਾਮ ਦਿਖਾਉਣ ਲਈ ਨਾਲ ਆਏ ਲਿਪੀ ਫੌਂਟਾਂ ਦੀ ਲੋੜ ਹੈ।
+current_password	ਮੌਜੂਦਾ ਪਾਸਵਰਡ
+new_password	ਨਵਾਂ ਪਾਸਵਰਡ
+confirm_new_password	ਨਵਾਂ ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਲਿਖੋ
+paste_keystore_backup	ਕੀ-ਸਟੋਰ JSON ਬੈਕਅੱਪ ਪੇਸਟ ਕਰੋ
+public_key	ਜਨਤਕ ਕੁੰਜੀ
+display_name	ਡਿਸਪਲੇ ਨਾਮ
+custom_status	ਤੁਹਾਡਾ ਸਟੇਟਸ
+status_available	ਉਪਲਬਧ
+status_busy	ਰੁੱਝਿਆ
+status_away	ਦੂਰ
+status_in_call	ਕਾਲ 'ਤੇ
+clear	ਸਾਫ਼ ਕਰੋ
+biometric_unlock	ਬਾਇਓਮੈਟ੍ਰਿਕ ਅਨਲਾਕ
+biometric_body	ਆਪਣਾ ਐਪ ਪਾਸਵਰਡ ਲਿਖੋ, ਫਿਰ ਫਿੰਗਰਪ੍ਰਿੰਟ ਜਾਂ ਚਿਹਰੇ ਨਾਲ ਪੁਸ਼ਟੀ ਕਰੋ। ਤੁਹਾਡਾ ਪਾਸਵਰਡ Android Keystore ਵਿੱਚ ਇਨਕ੍ਰਿਪਟਡ ਰਹਿੰਦਾ ਹੈ; ਤੁਸੀਂ ਕਦੇ ਵੀ ਪਾਸਵਰਡ ਨਾਲ ਵੀ ਅਨਲਾਕ ਕਰ ਸਕਦੇ ਹੋ।
+enable	ਚਾਲੂ ਕਰੋ
+loading_delivery_mailbox	ਡਿਲਿਵਰੀ ਮੇਲਬਾਕਸ ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…
+extending_ttl	TTL ਵਧਾਇਆ ਜਾ ਰਿਹਾ ਹੈ…
+changing_password	ਪਾਸਵਰਡ ਬਦਲਿਆ ਜਾ ਰਿਹਾ ਹੈ…
+notify_new_message	ਨਵਾਂ ਸੁਨੇਹਾ
+notify_voice_message	ਵੌਇਸ ਸੁਨੇਹਾ
+notify_file	ਫ਼ਾਈਲ
+notify_open_app	Ghal Bol ਖੋਲ੍ਹੋ
+notify_incoming_call	ਆ ਰਹੀ ਕਾਲ
+notify_calling	{name} ਕਾਲ ਕਰ ਰਿਹਾ ਹੈ
+notify_calling_tap_desktop	{name} ਕਾਲ ਕਰ ਰਿਹਾ ਹੈ — Ghal Bol ਵਿੱਚ ਜਵਾਬ ਦੇਣ ਲਈ ਟੈਪ ਕਰੋ
+notify_unlock_to_receive	ਸੁਨੇਹੇ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਲਿਖੋ
+notify_boot_title	Ghal Bol ਬੰਦ ਹੈ — ਤੁਹਾਨੂੰ ਸੁਨੇਹੇ ਜਾਂ ਕਾਲਾਂ ਨਹੀਂ ਮਿਲਣਗੀਆਂ
+notify_boot_body	ਤੁਹਾਡਾ ਫ਼ੋਨ ਮੁੜ ਚਾਲੂ ਹੋਇਆ, ਇਸ ਲਈ Ghal Bol ਰੁਕ ਗਿਆ। ਇਸਨੂੰ ਖੋਲ੍ਹ ਕੇ ਅਨਲਾਕ ਕਰਨ ਲਈ ਇੱਥੇ ਟੈਪ ਕਰੋ। ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਇਹ ਨਹੀਂ ਕਰਦੇ, ਨਵੇਂ ਸੁਨੇਹੇ ਅਤੇ ਕਾਲਾਂ ਤੁਹਾਡੇ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚਣਗੀਆਂ।
+notify_update_title	Ghal Bol ਅੱਪਡੇਟ ਹੋਇਆ — ਸੁਨੇਹੇ ਮਿਲਦੇ ਰਹਿਣ ਲਈ ਇਸਨੂੰ ਖੋਲ੍ਹੋ
+notify_update_body	ਅੱਪਡੇਟ ਨੇ Ghal Bol ਬੰਦ ਕਰ ਦਿੱਤਾ। ਇਸਨੂੰ ਖੋਲ੍ਹ ਕੇ ਅਨਲਾਕ ਕਰਨ ਲਈ ਇੱਥੇ ਟੈਪ ਕਰੋ। ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਇਹ ਨਹੀਂ ਕਰਦੇ, ਨਵੇਂ ਸੁਨੇਹੇ ਅਤੇ ਕਾਲਾਂ ਤੁਹਾਡੇ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚਣਗੀਆਂ।
+biometric_prompt_title	Ghal Bol ਅਨਲਾਕ ਕਰੋ
+biometric_prompt_subtitle	ਬਾਇਓਮੈਟ੍ਰਿਕਸ ਨਾਲ ਪੁਸ਼ਟੀ ਕਰੋ
+biometric_use_password	ਪਾਸਵਰਡ ਵਰਤੋ
+fmt_error_detail	{reason} ({detail})
+err_camera	ਕੈਮਰਾ ਵਰਤਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।
+err_video	ਵੀਡੀਓ ਭੇਜੀ ਜਾਂ ਦਿਖਾਈ ਨਹੀਂ ਜਾ ਸਕੀ।
+err_sound	ਆਵਾਜ਼ ਰਿਕਾਰਡ ਜਾਂ ਚਲਾਈ ਨਹੀਂ ਜਾ ਸਕੀ।
+err_voice_note	ਵੌਇਸ ਸੁਨੇਹਾ ਰਿਕਾਰਡ, ਭੇਜਿਆ ਜਾਂ ਚਲਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।
+err_call	ਕਾਲ ਜੁੜ ਜਾਂ ਜਾਰੀ ਨਹੀਂ ਰਹਿ ਸਕੀ।
+err_file	ਫ਼ਾਈਲ ਭੇਜੀ, ਪ੍ਰਾਪਤ ਜਾਂ ਸੇਵ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।
+err_picture	ਤਸਵੀਰ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ।
+err_invite	ਇਹ ਸੱਦਾ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।
+err_identity	ਤੁਹਾਡੀ ਪਛਾਣ ਖੋਲ੍ਹੀ ਜਾਂ ਸੇਵ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।
+err_security	ਸੁਰੱਖਿਆ ਜਾਂਚ ਅਸਫਲ ਰਹੀ।
+err_network	Ghal Bol ਨੈੱਟਵਰਕ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ।
+err_message	ਸੁਨੇਹੇ 'ਤੇ ਕਾਰਵਾਈ ਨਹੀਂ ਹੋ ਸਕੀ।
+err_storage	ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਡਾਟਾ ਪੜ੍ਹਿਆ ਜਾਂ ਲਿਖਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।
+err_other	ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ।
+msg_algorithm_line	ਐਲਗੋਰਿਦਮ: {name}
+msg_app_password_required	ਐਪ ਪਾਸਵਰਡ ਲਾਜ਼ਮੀ ਹੈ।
+msg_app_password_too_long	ਐਪ ਪਾਸਵਰਡ ਬਹੁਤ ਲੰਮਾ ਹੈ।
+msg_app_namespace_required	ਐਪ ਨੇਮਸਪੇਸ ਲਾਜ਼ਮੀ ਹੈ।
+msg_invalid_app_namespace	ਐਪ ਨੇਮਸਪੇਸ ਗਲਤ ਹੈ।
+msg_too_many_unlock_attempts	ਅਨਲਾਕ ਦੀਆਂ ਬਹੁਤ ਕੋਸ਼ਿਸ਼ਾਂ ਹੋ ਗਈਆਂ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+msg_wrong_password	ਪਾਸਵਰਡ ਗਲਤ ਹੈ, ਜਾਂ ਸੇਵ ਕੀਤਾ ਡਾਟਾ ਖਰਾਬ ਹੋ ਗਿਆ ਹੈ।
+msg_biometric_not_available	ਬਾਇਓਮੈਟ੍ਰਿਕ ਅਨਲਾਕ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।
+msg_biometric_enabled	ਬਾਇਓਮੈਟ੍ਰਿਕ ਅਨਲਾਕ ਚਾਲੂ ਹੋ ਗਿਆ। ਤੁਸੀਂ ਪਛਾਣ ਸਕ੍ਰੀਨ ਤੋਂ ਅਨਲਾਕ ਕਰ ਸਕਦੇ ਹੋ।
+msg_identity_deleted	ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਪਛਾਣ ਮਿਟਾ ਦਿੱਤੀ ਗਈ
+msg_backup_imported	ਬੈਕਅੱਪ ਆਯਾਤ ਹੋ ਗਿਆ
+msg_backup_saved_path	{path} ਸੇਵ ਹੋ ਗਿਆ। ਇਹ ਫ਼ਾਈਲ ਅਤੇ ਆਪਣਾ ਐਪ ਪਾਸਵਰਡ ਸੰਭਾਲ ਕੇ ਰੱਖੋ। ਪੁਰਾਣੇ ਬੈਕਅੱਪ ਅਜੇ ਵੀ ਉਹੀ ਪਾਸਵਰਡ ਵਰਤਦੇ ਹਨ ਜਿਸ ਨਾਲ ਉਹ ਨਿਰਯਾਤ ਕੀਤੇ ਗਏ ਸਨ।
+msg_backup_saved_downloads	ਡਾਊਨਲੋਡਜ਼ ਵਿੱਚ ghalbol-keystore.json ਵਜੋਂ ਸੇਵ ਹੋਇਆ (ਐਪ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਵੀ ਰੱਖਿਆ)। ਇਹ ਫ਼ਾਈਲ ਅਤੇ ਆਪਣਾ ਐਪ ਪਾਸਵਰਡ ਸੰਭਾਲ ਕੇ ਰੱਖੋ। ਪੁਰਾਣੇ ਬੈਕਅੱਪ ਅਜੇ ਵੀ ਉਹੀ ਪਾਸਵਰਡ ਵਰਤਦੇ ਹਨ ਜਿਸ ਨਾਲ ਉਹ ਨਿਰਯਾਤ ਕੀਤੇ ਗਏ ਸਨ।
+msg_backup_file_too_large	ਬੈਕਅੱਪ ਫ਼ਾਈਲ {mb} MB ਤੋਂ ਵੱਡੀ ਹੈ
+msg_backup_paste_too_large	ਪੇਸਟ ਕੀਤਾ ਬੈਕਅੱਪ {mb} MB ਤੋਂ ਵੱਡਾ ਹੈ
+msg_paste_keystore_backup	ਕੀ-ਸਟੋਰ JSON ਬੈਕਅੱਪ ਪੇਸਟ ਕਰੋ।
+msg_not_a_backup_json	ਇਹ Ghal Bol ਕੀ-ਸਟੋਰ ਬੈਕਅੱਪ JSON ਨਹੀਂ ਲੱਗਦਾ।
+msg_not_a_backup_file	ਇਹ ਫ਼ਾਈਲ ਕੀ-ਸਟੋਰ ਬੈਕਅੱਪ JSON ਨਹੀਂ ਹੈ।
+msg_reveal_key_warning	ਜਿਸ ਕੋਲ ਵੀ ਇਹ ਕੁੰਜੀ ਅਤੇ ਤੁਹਾਡਾ ਪਾਸਵਰਡ ਹੋਵੇ, ਉਹ ਇਸ ਪਛਾਣ ਨੂੰ ਵਰਤ ਸਕਦਾ ਹੈ।
+msg_password_changed	ਪਾਸਵਰਡ ਬਦਲ ਗਿਆ। ਨਵਾਂ ਬੈਕਅੱਪ ਨਿਰਯਾਤ ਕਰੋ। ਪੁਰਾਣੇ ਬੈਕਅੱਪ ਅਜੇ ਵੀ ਪੁਰਾਣਾ ਪਾਸਵਰਡ ਵਰਤਦੇ ਹਨ।
+msg_enter_current_and_new	ਮੌਜੂਦਾ ਪਾਸਵਰਡ ਅਤੇ ਨਵਾਂ ਪਾਸਵਰਡ ਲਿਖੋ।
+msg_passwords_do_not_match	ਨਵਾਂ ਪਾਸਵਰਡ ਅਤੇ ਪੁਸ਼ਟੀ ਵਾਲਾ ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।
+msg_choose_different_password	ਕੋਈ ਹੋਰ ਪਾਸਵਰਡ ਚੁਣੋ।
+msg_still_changing_password	ਅਜੇ ਪਾਸਵਰਡ ਬਦਲਿਆ ਜਾ ਰਿਹਾ ਹੈ…
+msg_unlock_to_send	ਸੁਨੇਹੇ ਭੇਜਣ ਲਈ ਅਨਲਾਕ ਕਰੋ।
+msg_unlock_app_to_send	ਸੁਨੇਹੇ ਭੇਜਣ ਲਈ ਐਪ ਅਨਲਾਕ ਕਰੋ।
+msg_select_chat_first	ਪਹਿਲਾਂ ਚੈਟ ਚੁਣੋ
+msg_message_too_long	ਸੁਨੇਹਾ ਬਹੁਤ ਲੰਮਾ ਹੈ (ਵੱਧ ਤੋਂ ਵੱਧ {kb} KB)।
+msg_could_not_load_chat	ਚੈਟ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ: {error}
+msg_network_error	ਨੈੱਟਵਰਕ: {error}
+msg_paste_invitation	ਸੱਦਾ ਲਿੰਕ ਪੇਸਟ ਕਰੋ।
+msg_join_in_progress	ਜੁੜਨਾ ਪਹਿਲਾਂ ਹੀ ਜਾਰੀ ਹੈ।
+msg_could_not_start_join	ਜੁੜਨਾ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ।
+msg_joined	{key} ਨਾਲ ਜੁੜ ਗਏ
+msg_contact_added	ਸੰਪਰਕ ਜੁੜ ਗਿਆ
+msg_added	ਜੋੜਿਆ ਗਿਆ
+msg_removed	ਹਟਾਇਆ ਗਿਆ
+msg_renamed	ਨਾਮ ਬਦਲਿਆ ਗਿਆ
+msg_blocked	ਬਲਾਕ ਕੀਤਾ
+msg_unblocked	ਅਨਬਲਾਕ ਕੀਤਾ
+msg_open_chat_first	ਪਹਿਲਾਂ ਚੈਟ ਖੋਲ੍ਹੋ, ਫਿਰ ਉਸ ਸੰਪਰਕ ਦਾ ਨਾਮ ਬਦਲੋ ਜਾਂ ਉਸਨੂੰ ਹਟਾਓ।
+msg_invitation_link_empty	ਸੱਦਾ ਲਿੰਕ ਖਾਲੀ ਹੈ।
+msg_invitation_copied	ਸੱਦਾ ਕਾਪੀ ਹੋ ਗਿਆ
+msg_invitation_copied_join	ਸੱਦਾ ਕਾਪੀ ਹੋ ਗਿਆ। ਦੂਜੀ ਡਿਵਾਈਸ 'ਤੇ ਜੁੜੋ ਵਿੱਚ ਇਸਨੂੰ ਪੇਸਟ ਕਰੋ।
+msg_public_key_copied	ਜਨਤਕ ਕੁੰਜੀ ਕਾਪੀ ਹੋ ਗਈ
+msg_point_camera	ਕੈਮਰੇ ਨੂੰ ਸੱਦਾ QR ਵੱਲ ਕਰੋ…
+msg_scan_stopped	ਸਕੈਨਿੰਗ ਰੁਕ ਗਈ
+msg_no_picture_chosen	ਕੋਈ ਤਸਵੀਰ ਨਹੀਂ ਚੁਣੀ
+msg_no_picture_was_chosen	ਕੋਈ ਤਸਵੀਰ ਨਹੀਂ ਚੁਣੀ ਗਈ।
+msg_no_file_chosen	ਕੋਈ ਫ਼ਾਈਲ ਨਹੀਂ ਚੁਣੀ ਗਈ।
+msg_no_qr_in_picture	ਉਸ ਤਸਵੀਰ ਵਿੱਚ ਕੋਈ QR ਕੋਡ ਨਹੀਂ
+msg_qr_scan_not_available	ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਕੈਮਰੇ ਨਾਲ QR ਸਕੈਨ ਉਪਲਬਧ ਨਹੀਂ
+msg_qr_picture_not_available	ਇਸ ਡਿਵਾਈਸ 'ਤੇ QR ਤਸਵੀਰ ਪੜ੍ਹਨ ਦੀ ਸਹੂਲਤ ਉਪਲਬਧ ਨਹੀਂ
+msg_picture_too_large	ਤਸਵੀਰ ਸਕੈਨ ਕਰਨ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੈ।
+msg_picture_resolution_too_high	ਤਸਵੀਰ ਦਾ ਰੈਜ਼ੋਲਿਊਸ਼ਨ ਸਕੈਨ ਕਰਨ ਲਈ ਬਹੁਤ ਜ਼ਿਆਦਾ ਹੈ।
+msg_empty_picture	ਤਸਵੀਰ ਖਾਲੀ ਹੈ।
+msg_file_path_not_allowed	ਇਸ ਫ਼ਾਈਲ ਪਾਥ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ।
+msg_chosen_file_too_large	ਚੁਣੀ ਗਈ ਫ਼ਾਈਲ {mb} MB ਤੋਂ ਵੱਡੀ ਹੈ
+msg_file_queued	ਫ਼ਾਈਲ ਕਤਾਰ ਵਿੱਚ ਹੈ
+msg_downloading	ਡਾਊਨਲੋਡ ਹੋ ਰਹੀ ਹੈ
+msg_resent	ਦੁਬਾਰਾ ਭੇਜਿਆ
+msg_opened	ਖੋਲ੍ਹਿਆ
+msg_playing	ਚੱਲ ਰਿਹਾ ਹੈ
+msg_stopped	ਰੁਕ ਗਿਆ
+msg_saved_to	{path} ਵਿੱਚ ਸੇਵ ਹੋਇਆ
+msg_saved_to_downloads_as	ਡਾਊਨਲੋਡਜ਼ ਵਿੱਚ {name} ਵਜੋਂ ਸੇਵ ਹੋਇਆ
+msg_could_not_save_attachment	ਅਟੈਚਮੈਂਟ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕੀ: {error}
+msg_attachment_missing	ਅਟੈਚਮੈਂਟ ਫ਼ਾਈਲ ਨਹੀਂ ਮਿਲ ਰਹੀ
+msg_attachment_too_large_to_save	ਅਟੈਚਮੈਂਟ ਫ਼ਾਈਲ ਸੇਵ ਕਰਨ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੈ
+msg_attachment_too_large	ਅਟੈਚਮੈਂਟ ਫ਼ਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ।
+msg_attachment_empty	ਅਟੈਚਮੈਂਟ ਖਾਲੀ ਹੈ।
+msg_attachment_offer_expired	ਇਹ ਫ਼ਾਈਲ ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ; ਇਸਦੀ ਮਿਆਦ ਖਤਮ ਹੋ ਗਈ।
+msg_attachment_offer_not_found	ਇਹ ਫ਼ਾਈਲ ਨਹੀਂ ਮਿਲੀ।
+msg_attachment_fetch_in_progress	ਇਹ ਫ਼ਾਈਲ ਪਹਿਲਾਂ ਹੀ ਡਾਊਨਲੋਡ ਹੋ ਰਹੀ ਹੈ।
+msg_file_not_on_device	ਇਹ ਫ਼ਾਈਲ ਅਜੇ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਨਹੀਂ ਹੈ।
+msg_no_failed_to_resend	ਦੁਬਾਰਾ ਭੇਜਣ ਲਈ ਕੋਈ ਅਸਫਲ ਸੁਨੇਹਾ ਨਹੀਂ।
+msg_recording_too_short	ਰਿਕਾਰਡਿੰਗ ਬਹੁਤ ਛੋਟੀ ਹੈ
+msg_recording_discarded	ਰਿਕਾਰਡਿੰਗ ਰੱਦ ਕੀਤੀ
+msg_recording_empty	ਰਿਕਾਰਡਿੰਗ ਖਾਲੀ ਹੈ।
+msg_voice_note_sent	ਵੌਇਸ ਨੋਟ ਭੇਜਿਆ ਗਿਆ
+msg_microphone_on	ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਚਾਲੂ
+msg_microphone_off	ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਬੰਦ
+msg_microphone_unavailable	ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਉਪਲਬਧ ਨਹੀਂ
+msg_no_microphone	ਕੋਈ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਨਹੀਂ ਮਿਲਿਆ।
+msg_no_speaker	ਕੋਈ ਸਪੀਕਰ ਨਹੀਂ ਮਿਲਿਆ।
+msg_no_output_device	ਆਵਾਜ਼ ਚਲਾਉਣ ਲਈ ਕੋਈ ਡਿਵਾਈਸ ਨਹੀਂ ਮਿਲੀ।
+msg_no_camera	ਕੋਈ ਕੈਮਰਾ ਨਹੀਂ ਮਿਲਿਆ।
+msg_camera_still_stopping	ਕੈਮਰਾ ਅਜੇ ਬੰਦ ਹੋ ਰਿਹਾ ਹੈ — ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ
+msg_camera_flip_android_only	ਕੈਮਰਾ ਬਦਲਣਾ ਸਿਰਫ਼ Android 'ਤੇ ਵੀਡੀਓ ਕਾਲ ਦੌਰਾਨ ਉਪਲਬਧ ਹੈ
+msg_no_video_camera_to_flip	ਬਦਲਣ ਲਈ ਕੋਈ ਚਾਲੂ ਵੀਡੀਓ ਕੈਮਰਾ ਨਹੀਂ
+msg_no_active_call	ਕੋਈ ਚਾਲੂ ਕਾਲ ਨਹੀਂ
+msg_no_active_call_lower	ਕੋਈ ਚਾਲੂ ਕਾਲ ਨਹੀਂ।
+msg_no_incoming_call	ਕੋਈ ਆ ਰਹੀ ਕਾਲ ਨਹੀਂ
+msg_no_call_to_accept	ਸਵੀਕਾਰ ਕਰਨ ਲਈ ਕੋਈ ਕਾਲ ਨਹੀਂ।
+msg_no_outgoing_call	ਕੋਈ ਜਾ ਰਹੀ ਕਾਲ ਨਹੀਂ।
+msg_call_already_active	ਇਸ ਸੰਪਰਕ ਨਾਲ ਕਾਲ ਪਹਿਲਾਂ ਹੀ ਚੱਲ ਰਹੀ ਹੈ।
+msg_too_many_calls	ਇੱਕੋ ਸਮੇਂ ਬਹੁਤ ਸਾਰੀਆਂ ਕਾਲਾਂ ਚੱਲ ਰਹੀਆਂ ਹਨ।
+msg_peer_busy	ਦੂਜਾ ਵਿਅਕਤੀ ਰੁੱਝਿਆ ਹੋਇਆ ਹੈ।
+msg_no_connect_session	ਦੂਜੇ ਵਿਅਕਤੀ ਨਾਲ ਅਜੇ ਕੁਨੈਕਸ਼ਨ ਨਹੀਂ ਬਣਿਆ।
+msg_no_connect_session_wait	ਦੂਜੇ ਵਿਅਕਤੀ ਨਾਲ ਅਜੇ ਕੁਨੈਕਸ਼ਨ ਨਹੀਂ ਬਣਿਆ — ਜੁੜਨ ਤੱਕ ਉਡੀਕ ਕਰੋ।
+msg_message_empty	ਸੁਨੇਹਾ ਖਾਲੀ ਹੈ।
+msg_message_body_empty	ਸੁਨੇਹੇ ਵਿੱਚ ਕੋਈ ਲਿਖਤ ਨਹੀਂ।
+msg_public_key_invalid	ਜਨਤਕ ਕੁੰਜੀ ਸਹੀ ਨਹੀਂ ਹੈ।
+msg_invalid_peer	ਇਹ ਸੰਪਰਕ ਸਹੀ ਨਹੀਂ ਹੈ।
+msg_invalid_recipient	ਪ੍ਰਾਪਤਕਰਤਾ ਸਹੀ ਨਹੀਂ ਹੈ।
+msg_peer_is_self	ਤੁਸੀਂ ਆਪਣੇ ਆਪ ਨੂੰ ਸੰਪਰਕ ਵਜੋਂ ਨਹੀਂ ਜੋੜ ਸਕਦੇ।
+msg_not_an_invite	ਇਹ Ghal Bol ਸੱਦਾ ਨਹੀਂ ਹੈ।
+msg_invite_too_long	ਸੱਦਾ ਲਿੰਕ ਬਹੁਤ ਲੰਮਾ ਹੈ।
+msg_not_unlocked	ਐਪ ਅਨਲਾਕ ਨਹੀਂ ਹੈ।
+msg_identity_not_unlocked	ਪਛਾਣ ਅਨਲਾਕ ਨਹੀਂ ਹੈ।
+msg_delivery_stopped	ਡਿਲਿਵਰੀ ਰੁਕੀ ਹੋਈ ਹੈ।
+msg_p2p_not_running	ਕਾਲਾਂ ਲਈ ਕੁਨੈਕਸ਼ਨ ਚਾਲੂ ਨਹੀਂ ਹੈ।
+msg_not_available	ਉਪਲਬਧ ਨਹੀਂ ਹੈ।
+msg_status_cleared	ਸਟੇਟਸ ਸਾਫ਼ ਕੀਤਾ
+msg_status_saved	ਸਟੇਟਸ ਸੇਵ ਹੋਇਆ: {status}
+msg_display_name_cleared	ਡਿਸਪਲੇ ਨਾਮ ਸਾਫ਼ ਕੀਤਾ
+msg_display_name_saved	ਡਿਸਪਲੇ ਨਾਮ ਸੇਵ ਹੋਇਆ — ਨਵੇਂ ਸੱਦਿਆਂ ਵਿੱਚ ਇਹ ਸ਼ਾਮਲ ਹੋਵੇਗਾ
+msg_ttl_extended	TTL ਵਧਾਇਆ ਗਿਆ
+msg_no_log_lines	ਅਜੇ ਕੋਈ ਲੌਗ ਨਹੀਂ।
+msg_delivery_mailbox	ਡਿਲਿਵਰੀ ਮੇਲਬਾਕਸ
+msg_delivery_connected	ਜੁੜਿਆ: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	ਸੀਮਾ: {used} / {total} ({percent}%)
+msg_delivery_stored	ਸਟੋਰ ਕੀਤੇ ਸੁਨੇਹੇ: {count}
+msg_alternate_path	Ghal Bol ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਹੋਰ ਰਸਤਾ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ।
+msg_no_network	ਨੈੱਟਵਰਕ ਨਹੀਂ — ਡਿਵਾਈਸ ਦੇ ਔਨਲਾਈਨ ਹੋਣ ਤੱਕ ਸੁਨੇਹੇ ਕਤਾਰ ਵਿੱਚ ਰਹਿਣਗੇ।
+msg_network_blocked_locally	ਇਹ ਨੈੱਟਵਰਕ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਬਲਾਕ ਲੱਗਦਾ ਹੈ (Wi‑Fi ਲੌਗਇਨ ਜਾਂ DNS)। ਸੁਨੇਹੇ ਕਤਾਰ ਵਿੱਚ ਰਹਿਣਗੇ।
+msg_hosts_blocked	ਇਸ ਨੈੱਟਵਰਕ 'ਤੇ Ghal Bol ਸਰਵਰ ਬਲਾਕ ਲੱਗਦੇ ਹਨ। Tor ਉਪਲਬਧ ਹੋਵੇ ਤਾਂ ਹੋਰ ਰਸਤਾ ਅਜ਼ਮਾਇਆ ਜਾ ਰਿਹਾ ਹੈ।
+msg_delivery_offline	ਡਿਲਿਵਰੀ ਔਫਲਾਈਨ — ਸੁਨੇਹਾ ਕਤਾਰ ਵਿੱਚ ਹੈ; ਮੇਲਬਾਕਸ ਤੱਕ ਪਹੁੰਚ ਹੋਣ 'ਤੇ ਦੂਜੇ ਵਿਅਕਤੀ ਨੂੰ ਮਿਲ ਜਾਵੇਗਾ।
+msg_delivery_offline_error	ਡਿਲਿਵਰੀ ਔਫਲਾਈਨ — ਸੁਨੇਹਾ ਕਤਾਰ ਵਿੱਚ ਹੈ। {error}
+msg_queued_until_online	ਔਨਲਾਈਨ ਹੋਣ ਤੱਕ ਕਤਾਰ ਵਿੱਚ
+msg_banner_incoming	ਆ ਰਹੀ ਕਾਲ · {name}
+msg_banner_calling	{name} ਨੂੰ ਕਾਲ ਕਰ ਰਹੇ ਹਾਂ…
+msg_banner_connecting	ਜੁੜ ਰਿਹਾ ਹੈ · {name}
+msg_banner_voice	ਵੌਇਸ ਕਾਲ · {name} · ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਇਨਕ੍ਰਿਪਟਡ
+msg_banner_video	ਵੀਡੀਓ ਕਾਲ · {name} · ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਇਨਕ੍ਰਿਪਟਡ
+msg_calling	ਕਾਲ ਕਰ ਰਹੇ ਹਾਂ…
+msg_preview_voice	ਵੌਇਸ ਸੁਨੇਹਾ {time}
+msg_preview_available	ਉਪਲਬਧ
+msg_preview_busy	ਰੁੱਝਿਆ
+msg_preview_away	ਦੂਰ
+msg_preview_in_call	ਕਾਲ 'ਤੇ
+msg_call_voice	ਵੌਇਸ ਕਾਲ
+msg_call_video	ਵੀਡੀਓ ਕਾਲ
+msg_call_missed_voice	ਮਿਸ ਹੋਈ ਵੌਇਸ ਕਾਲ
+msg_call_missed_video	ਮਿਸ ਹੋਈ ਵੀਡੀਓ ਕਾਲ
+msg_call_cancelled	{kind} · ਰੱਦ ਹੋਈ
+msg_call_duration	{kind} · {time}

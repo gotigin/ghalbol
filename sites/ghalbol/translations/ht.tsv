@@ -1,0 +1,128 @@
+# ht. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Meni
+close	Fèmen
+nav_site	Sit
+nav_messenger	Mesaje
+nav_linux	Linux
+privacy	Konfidansyalite
+nav_play	Play Store
+login	Konekte
+play	Play
+home	Akèy
+account	Kont
+logout	Dekonekte
+terms	Kondisyon
+support	Sipò
+data_deletion	Efase done
+cancellation	Anilasyon
+about	Sou nou
+back_home	Retounen lakay
+anonymous	Anonim
+home_title	Ghal Bol — mesaje chifre
+hero_title	Chat chifre ki pou ou.
+hero_lede	Tèks ak apèl vwa/videyo 1:1 — san nimewo telefòn, kle ak transkripsyon sou aparèy ou.
+cta_see	Gade mesaje a
+cta_play	Jwenn li sou Play
+hero_alt	Ghal Bol: an tan reyèl, prive, mesaj ak apèl ant aparèy
+product_eyebrow	Pwodwi
+product_title	Mesaje Ghal Bol
+product_lead	Pwodwi ki soti anba mak Ghal Bol — tèks chifre ant aparèy, resi livrezon ak lekti, ak apèl vwa ak videyo natif natal ant moun ki an liy. Non piblik aplikasyon an se Ghal Bol (com.ghalbol).
+feat_e2e_title	Chat bout-a-bout
+feat_e2e_body	Mesaj yo sele sou aparèy ou. Bwat livrezon an kenbe sèlman tèks chifre ki pa klè jiskaske moun k ap resevwa a konfime.
+feat_call_title	Apèl vwa ak videyo
+feat_call_body	Apèl yo konekte ant aparèy sou LAN lè sa posib, sinon atravè yon pon kowòdinasyon lejè ki pa janm dechifre medya.
+feat_id_title	Idantite ki pou aparèy la
+feat_id_body	Chak enstalasyon kreye yon idantite kriptografik lokal. Envite ak QR oswa lyen — san nimewo telefòn epi san koneksyon sosyal.
+cta_google_play	Google Play
+cta_linux_dl	Telechajman Linux
+invite_eyebrow	Ghal Bol · Envitasyon
+invite_band_title	Eskane yon fwa. Konekte lè w sou entènèt.
+invite_lead	Envite a eskane QR mèt kay la (oswa li louvri yon lyen envitasyon). Envite a sere kle piblik mèt kay la epi li rele. QR sou toude bò pa janm obligatwa.
+invite_step1	Pataje lyen https://ghalbol.com/connect/… ou QR nan Envite nan Ghal Bol.
+invite_step2	Yo louvri li nan Ghal Bol (oswa yo enstale l an premye depi Play / Linux).
+invite_step3	Lè toude ka jwenn youn lòt, chat ak apèl yo konekte — pou apèl yo chemen LAN ak WAN mache an paralèl.
+plat_eyebrow	Ghal Bol · Platfòm
+plat_title	Jodi a Android ak Linux
+plat_lead	Pakè Windows yo bati nan menm espas travay la. Telechajman piblik sou sit sa a se pake biwo Linux; Android soti sou Google Play kòm com.ghalbol.
+plat_android	Android
+plat_android_body	Enstale Ghal Bol depi Play. App Links verifye yo louvri envitasyon yo dwat nan aplikasyon an lè sa posib.
+cta_open_play	Louvri Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Dekonprese achiv lansman an, apre ./install.sh (pa itilizatè) oswa ./run.sh pou eseye sou plas.
+names_eyebrow	Non
+names_title	Mak komèsyal, konpayi, mak
+names_body	Gotigin se mak komèsyal la (Kote teknoloji rankontre dekouvèt). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED se konpayi an. Ghal Bol se mak pou pwodwi kominikasyon; sit sa a se ghalbol.com. Mesaje a se sa ki soti jodi a. Non pake yo ak domèn nan rete ghalbol — yon mo. Pa gen mak camel-case apa.
+linux_eyebrow	Biwo
+linux_title	Ghal Bol pou Linux
+linux_lead	Pake pwodiksyon x86_64. Dekonprese achiv la, epi kouri ./install.sh (pa itilizatè, nan ~/.local) oswa ./run.sh pou eseye sou plas.
+linux_download	Telechaje pake Linux la
+invite_kicker	Envitasyon
+invite_h1	Antre nan Ghal Bol
+invite_embedded_title	Louvri anndan yon lòt aplikasyon (pa egzanp WhatsApp)
+invite_embedded_body	Navigatè entegre sa a pa ka louvri Ghal Bol. Peze meni an epi louvri paj sa a nan Chrome, oswa kopye lyen aplikasyon an epi kole li nan Ghal Bol → Antre.
+invite_hint	Peze Louvri nan Ghal Bol anba a. Si anyen pa rive, kopye lyen aplikasyon an epi kole li nan Ghal Bol (Antre).
+invite_open	Louvri nan Ghal Bol
+copy_web	Kopye lyen wèb la
+copy_app	Kopye lyen aplikasyon an
+invite_install	Enstale aplikasyon an
+invite_bad	Sèvi ak yon lyen tankou https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} kopye
+copy_prompt	Kopye {label} sa a
+label_web	Lyen wèb
+label_app	Lyen aplikasyon
+acct_page_title	Kont — Ghal Bol
+acct_home_aria	Akèy Ghal Bol
+acct_nav_aria	Prensipal
+acct_lede	Konekte pou Ghal Bol. Tout opsyon — imèl, Google, Microsoft, GitHub, oswa telefòn.
+acct_continue_with	Kontinye ak imèl, yon founisè oswa telefòn.
+email	Imèl
+acct_name_optional	Non (opsyonèl)
+acct_password	Modpas
+acct_continue	Kontinye
+acct_or_continue	oswa kontinye ak
+acct_federated	Koneksyon federe
+acct_phone	Telefòn
+acct_mobile	Nimewo selilè
+acct_phone_placeholder	+91…
+acct_send_sms	Voye kòd SMS
+acct_sms_code	Kòd SMS
+acct_confirm_code	Konfime kòd la
+acct_signed_in	Ou konekte
+acct_signed_in_as	Konekte kòm
+acct_status_label	Estati
+acct_resend_verify	Revoye imèl verifikasyon an
+acct_sign_out	Dekonekte
+err_invalid_email	Antre yon adrès imèl ki valab.
+err_weak_password	Sèvi ak yon modpas ki gen omwen 6 karaktè.
+err_wrong_password	Modpas la pa bon.
+err_invalid_credential	Imèl la oswa modpas la pa bon.
+err_popup_closed	Fenèt koneksyon an fèmen.
+err_cancelled	Koneksyon an anile.
+err_unauthorized_domain	Domèn sa a pa otorize pou Firebase Auth.
+err_not_allowed	Fason koneksyon sa a poko aktive.
+err_too_many	Twòp esè. Eseye ankò pita.
+err_invalid_phone	Sèvi ak yon nimewo telefòn konplè ak kòd peyi a (pa egzanp +91…).
+err_bad_code	Kòd SMS sa a pa bon oswa li ekspire.
+err_generic	Gen yon bagay ki mal pase.
+acct_no_email	(pa gen imèl)
+acct_email_verified	Imèl verifye
+acct_email_unverified	Imèl la poko verifye — gade bwat resepsyon ou
+acct_phone_signed_in	Konekte ak telefòn
+acct_you_are_in	Ou konekte.
+acct_verify_sent	Imèl verifikasyon an voye — tcheke bwat resepsyon ou
+notfound_title	Paj la pa jwenn — Ghal Bol
+notfound_h1	Paj la pa jwenn
+notfound_body	Pa gen anyen nan adrès sa a. Yon lyen envitasyon sanble ak ghalbol.com/connect/… — verifye li te kopye nèt.
+acct_auth_timeout	Nou pa t ka jwenn sèvis koneksyon yo. Verifye koneksyon entènèt ou epi rafrechi paj la.
+acct_sms_expired	Sesyon SMS la fini — mande yon nouvo kòd.
+lang_search_placeholder	Chèche nan {n} lang…
+lang_search_label	Chèche lang
+lang_no_match	Pa gen anyen ki koresponn
+boot_loading	Ap chaje…
+boot_loading_pct	Ap chaje {n}%
+boot_starting	Ap demare…
+boot_slow	Yon koneksyon ki lan ka pran yon ti tan anplis.
+boot_failed	Paj sa a pa t ka chaje. Verifye koneksyon entènèt ou.
+boot_failed_start	Paj sa a pa t ka demare. Eseye rafrechi paj la nèt.
+boot_no_webgl	Paj sa a bezwen WebGL, men navigatè sa a dezaktive l.
+boot_reload	Rechaje

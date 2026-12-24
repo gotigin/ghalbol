@@ -1,0 +1,385 @@
+# Kinyarwanda — Ikinyarwanda (rw). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Fungura
+new_chat	Ikiganiro gishya
+my_invitation	Ubutumire bwanjye
+join	Injira
+contacts	Abo tuvugana
+blocked_short	Abahagaritswe
+delivery_short	Itangwa
+app_log	Inyandiko za porogaramu
+private_key	Urufunguzo bwite
+backup_short	Kopi
+password_short	Ijambobanga
+about_short	Ibyerekeye
+language	Ururimi
+lock	Funga
+log_out	Sohoka
+older_messages	Ubutumwa bwa kera
+voice_call	Guhamagara mu ijwi
+video_call	Guhamagara kuri videwo
+accept	Emera
+mute	Cecekesha
+end_call	Rangiza guhamagara
+block	Hagarika
+voice_note	Ubutumwa bw'ijwi
+choose_file_short	Hitamo dosiye
+send	Ohereza
+scan_qr	Sikana QR
+qr_picture	Ifoto ya QR
+chats	Ibiganiro
+invite	Tumira
+settings	Igenamiterere
+
+# ——— Sheets ———
+remove	Kuraho
+share	Sangiza ubutumire
+paste	Shyiramo umurongo w'ubutumire
+paste_body	Shyiramo umurongo wa ghalbol:// cyangwa https://ghalbol.com/connect/.
+add	Ongeraho uwo tuvugana ukoresheje urufunguzo rusange
+add_body	Umushyitsi abika urufunguzo rusange rw'uwakiriye. Uwakiriye ntabanza gukenera urwawe.
+none	Nta wo muvugana urahari
+blocked	Abo wahagaritse
+blocked_empty	Nta wo wahagaritse. Shyira urufunguzo rusange hepfo kugira ngo uhagarike umuntu usanzwe uri ku rutonde rwawe.
+blocked_help	Shyira urufunguzo rusange hepfo hanyuma ukande Hagarika/Fungura kugira ngo umukureho ihagarikwa.
+tap_to_resend	Kanda wongere wohereze
+decline	Anga
+flip_camera	Hindura kamera
+camera_on	Kamera irakora
+camera_off	Kamera irazimye
+delivery	Ububiko bw'itangwa
+log	Inyandiko za porogaramu
+key	Urufunguzo bwite
+key_body	Andika ijambobanga rya porogaramu hepfo, hanyuma werekane urufunguzo. Bikore gusa uri ahantu hiherereye.
+backup	Ohereza kopi
+backup_body	Ibika ububiko bw'imfunguzo buhishe. Uzakomeza gukenera ijambobanga rya porogaramu kugira ngo ubufungure ku kindi gikoresho.
+password	Hindura ijambobanga
+password_body	Andika ijambobanga ryawe ry'ubu, hanyuma irishya kabiri. Kopi za kera ziracyakoresha ijambobanga rya kera, bityo nyuma y'ibi ohereza kopi nshya.
+about	Ibyerekeye Ghal Bol
+about_body	Porogaramu y'ubutumwa buhishe kuva ku wohereza kugeza ku wakira. Buri gikoresho kibika amateka yacyo y'ibiganiro.
+no_status	Nta miterere yashyizweho
+save_backup	Bika kopi yawe
+save_backup_body	Bika kopi ihishe mbere yo gutangira kuganira. Uyu mwirondoro ntushobora kugarurwa utayifite n'ijambobanga rya porogaramu.
+back	Subira inyuma
+join_go	Injira
+add_go	Ongeraho uwo tuvugana
+add_short	Ongeraho
+toggle	Hagarika/Fungura
+refresh	Vugurura
+show_key	Erekana urufunguzo
+save	Bika kopi
+change	Hindura ijambobanga
+save_status	Bika imiterere
+speaker	Indangururamajwi
+speaker_off	Indangururamajwi irazimye
+must_save	Bika kopi mbere yo gukomeza.
+enter_password	Banza wandike ijambobanga rya porogaramu ry'iyi kopi.
+choose_file	Hitamo dosiye ya kopi y'ububiko bw'imfunguzo.
+press_back_again_exit	Kanda Subira inyuma nanone kugira ngo usohoke
+added	Uwo tuvugana yongeweho
+saved_prefix	Byabitswe
+
+# ——— Identity screen ———
+create_identity	Kora umwirondoro
+import_identity	Injiza umwirondoro
+hint_unlock	Andika ijambobanga kugira ngo ufungure iki gikoresho.
+hint_unlock_long	Andika ijambobanga kugira ngo ufungure iki gikoresho. Ijambobanga rya porogaramu rihisha umwirondoro wawe kuri iki gikoresho kandi ntiryoherezwa kuri seriveri.
+hint_create	Hitamo ijambobanga n'uburyo bwo guhisha. Ijambobanga rya porogaramu rihisha umwirondoro wawe kuri iki gikoresho kandi ntiryoherezwa kuri seriveri.
+hint_import_key	Shyiramo urufunguzo bwite hanyuma uhitemo uburyo bwarwo (secp256k1, ed25519, cyangwa ecdsa-p256).
+import_existing_key	Injiza urufunguzo rusanzwe
+create_new_identity	Kora umwirondoro mushya
+password_hint	Ijambobanga
+private_key_hex	Urufunguzo bwite (hex)
+show	Erekana
+hide	Hisha
+unlock_with_biometrics	Fungura ukoresheje igikumwe cyangwa isura
+delete_identity	Siba umwirondoro kuri iki gikoresho
+import_keystore_backup	Injiza kopi y'ububiko bw'imfunguzo
+import_backup_body	Shyiramo JSON yose y'ububiko bw'imfunguzo (dosiye yabitswe nka ghalbol-keystore.json). Koresha ijambobanga rimwe wandika kuri ecran yo gufungura.
+import	Injiza
+choose_keystore_backup	Hitamo kopi y'ububiko bw'imfunguzo yawe
+still_unlocking	Biracyafungurwa…
+unlocking	Birafungurwa…
+waiting_for_biometrics	Dutegereje igikumwe cyangwa isura…
+locked_hint	Andika ijambobanga kugira ngo ubone ibiganiro. Umuyoboro ukomeza gukora.
+save_backup_first_body	Uyu mwirondoro uri kuri iki gikoresho gusa kugeza wohereje kopi ihishe. Yibike, hanyuma ubike dosiye n'ijambobanga rya porogaramu hamwe.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Shakisha abo tuvugana…
+no_chats_yet	Nta biganiro birahari
+no_chats_body	Sikana QR cyangwa ushyiremo ubutumire kugira ngo utangire ikiganiro cya 1:1.
+no_matches	Nta bihuye byabonetse
+try_different_search	Gerageza gushakisha ukundi.
+select_a_chat	Hitamo ikiganiro
+tap_to_open_chat	Kanda ufungure ikiganiro
+you_key	Wowe  {key}
+you	Wowe
+contact	Uwo tuvugana
+unknown	Ntazwi
+message	Ubutumwa
+no_messages_yet	Nta butumwa burahari
+scan	Sikana
+trust_unknown_text	Ntabwo uramwongera mu bo muvugana.
+download	Kuramo
+open	Fungura
+save_short	Bika
+file	Dosiye
+downloaded	Byakuweho
+downloading	Birimo gukurwaho…
+tap_download	Kanda Kuramo
+playing	Birimo gukina
+voice_note_secs	Ubutumwa bw'ijwi  {secs}s
+voice_note_progress	Ubutumwa bw'ijwi  {elapsed} / {total}
+release_to_send	{time} · rekura wohereze
+unmute	Kuraho guceceka
+send_a_file	Ohereza dosiye
+joining	Birimo kwinjira…
+contacts_pane_body	Abantu muganira. Ongeraho ukoresheje urufunguzo rusange, hindura izina, cyangwa ukureho. Guhagarika bireba iki gikoresho gusa.
+nav_contacts	Abo tuvugana — ongeraho, hindura izina, cyangwa ukureho ukoresheje urufunguzo rusange
+nav_blocked	Abo wahagaritse — abantu wahagaritse kuri iki gikoresho
+contacts_help_no_chat	Banza ufungure ikiganiro kugira ngo uhindure izina cyangwa ukureho uwo muvugana. Andika izina rishya muri Izina rigaragara, hanyuma Bika kugira ngo uhindure; siga izina ritarimo ikintu hanyuma Bika kugira ngo umukureho.
+contacts_help_open_chat	Ikiganiro gifunguye: {key}\nAndika izina rishya muri Izina rigaragara → Bika kugira ngo uhindure.\nSiba izina hanyuma Bika kugira ngo umukureho.
+
+# ——— Invite ———
+invite_pane_body	Sangiza ubutumire bwawe kugira ngo umushyitsi abike urufunguzo rwawe rusange maze aguhamagare. Ntukeneye urwe mbere.
+show_qr_invitation	Erekana ubutumire bwa QR
+copy_invitation_link	Koporora umurongo w'ubutumire
+copy_public_key	Koporora urufunguzo rusange
+join_someone	Injira kwa runaka
+nav_paste_invite	Shyiramo umurongo w'ubutumire cyangwa ghalbol:// URI
+nav_scan_invite	Sikana QR y'ubutumire ukoresheje kamera
+nav_qr_picture	Injira ukoresheje ifoto ya QR — PNG cyangwa JPEG
+your_qr_invitation	Ubutumire bwawe bwa QR
+invite_qr_body	QR ikubiyemo ubutumire bwawe bwa https://ghalbol.com (urufunguzo rusange n'izina rigaragara). Undi muntu akanda Injira agasikana iyi kode, cyangwa agashyiramo umurongo.
+copy_link	Koporora umurongo
+invitation_link	Umurongo w'ubutumire
+scan_body	Erekeza kamera kuri QR y'ubutumire bwa Ghal Bol (https://ghalbol.com/connect/… cyangwa ghalbol://). Ishusho iri hepfo; gusikana birakomeza kugeza ubutumire busomwe cyangwa ukanze Subira inyuma.
+scan_again	Ongera usikane
+choose_qr_picture	Hitamo ifoto ya QR
+pictures	Amafoto
+
+# ——— Settings ———
+your_identity	Umwirondoro wawe
+identity_blurb	QR n'imirongo y'ubutumire bikubiyemo urufunguzo rusange rw'umwirondoro wawe — si aderesi za IP. Iyo umuntu amaze kukongeraho, porogaramu ikubona binyuze mu guhuza, Wi‑Fi imwe, cyangwa iyo umuhamagaye.
+identity_detail	Umwanya w'izina: {namespace}\nUmwirondoro (sangiza uyu):\n{key}
+display_name_title	Izina rigaragara ku butumire
+display_name_help	Izina ritari ngombwa abashyitsi babona iyo basikanye QR yawe. Ribikwa kuri iki gikoresho.
+your_name_optional	Izina ryawe (si ngombwa)
+save_display_name	Bika izina rigaragara
+backup_title	Kopi n'urufunguzo bwite
+nav_show_key	Erekana urufunguzo bwite
+nav_export_backup	Ohereza kopi
+nav_change_password	Hindura ijambobanga
+enable_biometric_unlock	Emerera gufungura n'igikumwe cyangwa isura
+disable_biometric_unlock	Hagarika gufungura n'igikumwe cyangwa isura
+secret_help	Ijambobanga rya porogaramu rirakenewe kugira ngo urebe ibanga. Bika kopi hamwe n'ijambobanga ryawe.
+nav_language	Ururimi — ururimi rw'iyi porogaramu
+nav_delivery	Ububiko bw'itangwa
+nav_log	Inyandiko za porogaramu — isuzuma ry'iki gihe
+nav_about	Kuboneka n'Ibyerekeye
+language_body	Hitamo ururimi rw'iyi porogaramu. Amazina mu ndimi kavukire akenera imyandikire yashyizwemo.
+current_password	Ijambobanga ry'ubu
+new_password	Ijambobanga rishya
+confirm_new_password	Emeza ijambobanga rishya
+paste_keystore_backup	Shyiramo kopi ya JSON y'ububiko bw'imfunguzo
+public_key	Urufunguzo rusange
+display_name	Izina rigaragara
+custom_status	Imiterere yihariye
+status_available	Ndahari
+status_busy	Mfite akazi
+status_away	Sindi hafi
+status_in_call	Ndi kuri telefoni
+clear	Siba
+biometric_unlock	Gufungura n'igikumwe cyangwa isura
+biometric_body	Andika ijambobanga rya porogaramu, hanyuma wemeze ukoresheje igikumwe cyangwa isura. Ijambobanga ryawe riguma rihishe muri Android Keystore; ushobora gukomeza gufungura ukoresheje ijambobanga igihe cyose.
+enable	Emerera
+loading_delivery_mailbox	Turimo gufungura agasanduku k'itangwa…
+extending_ttl	Turimo kongera TTL…
+changing_password	Turimo guhindura ijambobanga…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Ubutumwa bushya
+notify_voice_message	Ubutumwa bw'ijwi
+notify_file	Dosiye
+notify_open_app	Fungura Ghal Bol
+notify_incoming_call	Uguhamagaye
+notify_calling	{name} arakuhamagara
+notify_calling_tap_desktop	{name} arakuhamagara — kanda witabe muri Ghal Bol
+notify_unlock_to_receive	Andika ijambobanga kugira ngo wakire ubutumwa
+notify_boot_title	Ghal Bol irazimye — ntushobora kwakira ubutumwa cyangwa guhamagarwa
+notify_boot_body	Telefoni yawe yongeye gutangira, bityo Ghal Bol irahagarara. Kanda hano kugira ngo uyifungure. Kugeza ubikoze, ubutumwa bushya n'abaguhamagara ntibizakugeraho.
+notify_update_title	Ghal Bol yavuguruwe — yifungure kugira ngo ukomeze kwakira ubutumwa
+notify_update_body	Ivugurura ryafunze Ghal Bol. Kanda hano kugira ngo uyifungure. Kugeza ubikoze, ubutumwa bushya n'abaguhamagara ntibizakugeraho.
+biometric_prompt_title	Fungura Ghal Bol
+biometric_prompt_subtitle	Emeza ukoresheje igikumwe cyangwa isura
+biometric_use_password	Koresha ijambobanga
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Kamera ntiyashoboye gukoreshwa.
+err_video	Videwo ntiyashoboye koherezwa cyangwa kugaragazwa.
+err_sound	Ijwi ntiryashoboye gufatwa cyangwa gukinwa.
+err_voice_note	Ubutumwa bw'ijwi ntibwashoboye gufatwa, koherezwa cyangwa gukinwa.
+err_call	Guhamagara ntikwashoboye guhuza cyangwa gukomeza.
+err_file	Dosiye ntiyashoboye koherezwa, kwakirwa cyangwa kubikwa.
+err_picture	Ifoto ntiyashoboye gusomwa.
+err_invite	Ubu butumire ntibwashoboye gusomwa.
+err_identity	Umwirondoro wawe ntiwashoboye gufungurwa cyangwa kubikwa.
+err_security	Igenzura ry'umutekano ryanze.
+err_network	Ntibyashobotse kugera ku muyoboro wa Ghal Bol.
+err_message	Ubutumwa ntibwashoboye gutunganywa.
+err_storage	Ntibyashobotse gusoma cyangwa kwandika amakuru kuri iki gikoresho.
+err_other	Hari ikitagenze neza.
+
+# ——— Messages ———
+msg_algorithm_line	Uburyo: {name}
+msg_app_password_required	Ijambobanga rya porogaramu rirakenewe.
+msg_app_password_too_long	Ijambobanga rya porogaramu ni rirerire cyane.
+msg_app_namespace_required	Umwanya w'izina wa porogaramu urakenewe.
+msg_invalid_app_namespace	Umwanya w'izina wa porogaramu ntukwiye.
+msg_too_many_unlock_attempts	Wagerageje gufungura inshuro nyinshi cyane. Ongera ugerageze mu kanya.
+msg_wrong_password	Ijambobanga si ryo, cyangwa amakuru yabitswe yangiritse.
+msg_biometric_not_available	Gufungura n'igikumwe cyangwa isura ntibiboneka.
+msg_biometric_enabled	Gufungura n'igikumwe cyangwa isura byemerewe. Ushobora gufungura uhereye kuri ecran y'umwirondoro.
+msg_identity_deleted	Umwirondoro wasibwe kuri iki gikoresho
+msg_backup_imported	Kopi yinjijwe
+msg_backup_saved_path	Byabitswe muri {path}. Bika iyi dosiye n'ijambobanga rya porogaramu. Kopi za kera ziracyakoresha ijambobanga zoherejweho.
+msg_backup_saved_downloads	Byabitswe muri Downloads nka ghalbol-keystore.json (binabikwa mu madosiye ya porogaramu). Bika iyi dosiye n'ijambobanga rya porogaramu. Kopi za kera ziracyakoresha ijambobanga zoherejweho.
+msg_backup_file_too_large	Dosiye ya kopi irenze {mb} MB
+msg_backup_paste_too_large	Kopi washyizemo irenze {mb} MB
+msg_paste_keystore_backup	Shyiramo kopi ya JSON y'ububiko bw'imfunguzo.
+msg_not_a_backup_json	Ibyo ntibisa na kopi ya JSON y'ububiko bw'imfunguzo bwa Ghal Bol.
+msg_not_a_backup_file	Iyo dosiye si kopi ya JSON y'ububiko bw'imfunguzo.
+msg_reveal_key_warning	Umuntu wese ufite uru rufunguzo n'ijambobanga ryawe ashobora kugenzura uyu mwirondoro.
+msg_password_changed	Ijambobanga ryahinduwe. Ohereza kopi nshya. Kopi za kera ziracyakoresha ijambobanga rya kera.
+msg_enter_current_and_new	Andika ijambobanga ry'ubu n'irishya.
+msg_passwords_do_not_match	Ijambobanga rishya n'iryemeza ntibihuye.
+msg_choose_different_password	Hitamo irindi jambobanga.
+msg_still_changing_password	Turacyahindura ijambobanga…
+msg_unlock_to_send	Fungura kugira ngo wohereze ubutumwa.
+msg_unlock_app_to_send	Fungura porogaramu kugira ngo wohereze ubutumwa.
+msg_select_chat_first	Banza uhitemo ikiganiro
+msg_message_too_long	Ubutumwa ni burebure cyane (ntibugomba kurenza {kb} KB).
+msg_could_not_load_chat	Ikiganiro ntigishoboye gufunguka: {error}
+msg_network_error	Umuyoboro: {error}
+msg_paste_invitation	Shyiramo umurongo w'ubutumire.
+msg_join_in_progress	Kwinjira birakomeje.
+msg_could_not_start_join	Ntibyashobotse gutangira kwinjira.
+msg_joined	Winjiye kwa {key}
+msg_contact_added	Uwo tuvugana yongeweho
+msg_added	Byongeweho
+msg_removed	Byakuweho
+msg_renamed	Izina ryahinduwe
+msg_blocked	Yahagaritswe
+msg_unblocked	Yakuriweho ihagarikwa
+msg_open_chat_first	Banza ufungure ikiganiro, hanyuma uhindure izina cyangwa ukureho uwo muvugana.
+msg_invitation_link_empty	Umurongo w'ubutumire nta kintu urimo.
+msg_invitation_copied	Ubutumire bwakoporowe
+msg_invitation_copied_join	Ubutumire bwakoporowe. Bushyire ku kindi gikoresho muri Injira.
+msg_public_key_copied	Urufunguzo rusange rwakoporowe
+msg_point_camera	Erekeza kamera kuri QR y'ubutumire…
+msg_scan_stopped	Gusikana byahagaze
+msg_no_picture_chosen	Nta foto yatoranyijwe
+msg_no_picture_was_chosen	Nta foto yatoranyijwe.
+msg_no_file_chosen	Nta dosiye yatoranyijwe.
+msg_no_qr_in_picture	Nta QR iri kuri iyo foto
+msg_qr_scan_not_available	Gusikana QR na kamera ntibiboneka kuri iki gikoresho
+msg_qr_picture_not_available	Gusoma ifoto ya QR ntibiboneka kuri iki gikoresho
+msg_picture_too_large	Ifoto ni nini cyane ku buryo idashobora gusikanwa.
+msg_picture_resolution_too_high	Ubwiza bw'ifoto buri hejuru cyane ku buryo idashobora gusikanwa.
+msg_empty_picture	Ifoto nta kintu irimo.
+msg_file_path_not_allowed	Iyo nzira ya dosiye ntiyemewe.
+msg_chosen_file_too_large	Dosiye wahisemo irenze {mb} MB
+msg_file_queued	Dosiye iri ku murongo
+msg_downloading	Birimo gukurwaho
+msg_resent	Byongeye koherezwa
+msg_opened	Byafunguwe
+msg_playing	Birimo gukina
+msg_stopped	Byahagaze
+msg_saved_to	Byabitswe muri {path}
+msg_saved_to_downloads_as	Byabitswe muri Downloads nka {name}
+msg_could_not_save_attachment	Umugereka ntiwashoboye kubikwa: {error}
+msg_attachment_missing	Dosiye y'umugereka ntiboneka
+msg_attachment_too_large_to_save	Dosiye y'umugereka ni nini cyane ku buryo itabikwa
+msg_attachment_too_large	Dosiye y'umugereka ni nini cyane.
+msg_attachment_empty	Umugereka nta kintu urimo.
+msg_attachment_offer_expired	Igihe cy'umugereka cyarangiye.
+msg_attachment_offer_not_found	Umugereka ntiwabonetse.
+msg_attachment_fetch_in_progress	Umugereka uracyakurwaho.
+msg_file_not_on_device	Iyo dosiye ntiragera kuri iki gikoresho.
+msg_no_failed_to_resend	Nta butumwa bwanze buri bwongere koherezwa.
+msg_recording_too_short	Ijwi ryafashwe ni rigufi cyane
+msg_recording_discarded	Ijwi ryafashwe ryajugunywe
+msg_recording_empty	Ijwi ryafashwe nta kintu ririmo.
+msg_voice_note_sent	Ubutumwa bw'ijwi bwoherejwe
+msg_microphone_on	Mikoro irakora
+msg_microphone_off	Mikoro irazimye
+msg_microphone_unavailable	Mikoro ntiboneka
+msg_no_microphone	Nta mikoro ibonetse.
+msg_no_speaker	Nta ndangururamajwi ibonetse.
+msg_no_output_device	Nta gikoresho gisohora ijwi kibonetse.
+msg_no_camera	Nta kamera ibonetse.
+msg_camera_still_stopping	Kamera iracyahagarara — ongera ugerageze
+msg_camera_flip_android_only	Guhindura kamera biboneka kuri Android gusa mu gihe cyo guhamagara kuri videwo
+msg_no_video_camera_to_flip	Nta kamera ya videwo ikora yo guhindura
+msg_no_active_call	Nta guhamagara kuriho
+msg_no_active_call_lower	Nta guhamagara kuriho.
+msg_no_incoming_call	Nta muntu uguhamagara
+msg_no_call_to_accept	Nta guhamagara ko kwemera.
+msg_no_outgoing_call	Nta guhamagara wohereje.
+msg_call_already_active	Usanzwe uvugana n'uyu muntu kuri telefoni.
+msg_too_many_calls	Guhamagara kuriho ni kwinshi cyane.
+msg_peer_busy	Undi muntu afite akazi.
+msg_no_connect_session	Ntiwari wahuzwa n'undi muntu.
+msg_no_connect_session_wait	Ntiwari wahuzwa n'undi muntu — tegereza kugeza muhujwe.
+msg_message_empty	Ubutumwa nta kintu burimo.
+msg_message_body_empty	Inyandiko y'ubutumwa nta kintu irimo.
+msg_public_key_invalid	Urufunguzo rusange si rwo.
+msg_invalid_peer	Undi muntu ntiyemewe.
+msg_invalid_recipient	Uwakira ntiyemewe.
+msg_peer_is_self	Ntushobora kwivugisha; umwirondoro w'undi muntu ugomba gutandukana n'uwawe.
+msg_not_an_invite	Ubu si ubutumire bwa Ghal Bol.
+msg_invite_too_long	Umurongo w'ubutumire ni muremure cyane.
+msg_not_unlocked	Porogaramu ntirafungurwa.
+msg_identity_not_unlocked	Umwirondoro ntarafungurwa.
+msg_delivery_stopped	Itangwa ryahagaze.
+msg_p2p_not_running	Guhuza bitaziguye ntibikora.
+msg_not_available	Ntibiboneka.
+msg_status_cleared	Imiterere yasibwe
+msg_status_saved	Imiterere yabitswe: {status}
+msg_display_name_cleared	Izina rigaragara ryasibwe
+msg_display_name_saved	Izina rigaragara ryabitswe — ubutumire bushya buzaba burimo
+msg_ttl_extended	TTL yongerewe
+msg_no_log_lines	Nta nyandiko zirahari.
+msg_delivery_mailbox	Agasanduku k'itangwa
+msg_delivery_connected	Bihujwe: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Umugabane: {used} / {total} ({percent}%)
+msg_delivery_stored	Ubutumwa bwabitswe: {count}
+msg_alternate_path	Turimo gukoresha indi nzira yo kugera kuri Ghal Bol.
+msg_no_network	Nta murandasi — ubutumwa burategereza kugeza igikoresho kibonye murandasi.
+msg_network_blocked_locally	Uyu muyoboro usa n'uwahagaritswe aho uri (kwinjira muri Wi‑Fi cyangwa DNS). Ubutumwa burategereza.
+msg_hosts_blocked	Seriveri za Ghal Bol zisa n'izahagaritswe kuri uyu muyoboro. Turagerageza indi nzira niba Tor iboneka.
+msg_delivery_offline	Itangwa ntirikora — ubutumwa burategereje; undi muntu azabubona agasanduku nikaboneka.
+msg_delivery_offline_error	Itangwa ntirikora — ubutumwa burategereje. {error}
+msg_queued_until_online	Burategereje murandasi
+msg_banner_incoming	Uguhamagaye · {name}
+msg_banner_calling	Turimo guhamagara {name}…
+msg_banner_connecting	Turimo guhuza · {name}
+msg_banner_voice	Guhamagara mu ijwi · {name} · Bihishe kuva ku mpande zombi
+msg_banner_video	Guhamagara kuri videwo · {name} · Bihishe kuva ku mpande zombi
+msg_calling	Turimo guhamagara…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Ubutumwa bw'ijwi {time}
+msg_preview_available	Ndahari
+msg_preview_busy	Mfite akazi
+msg_preview_away	Sindi hafi
+msg_preview_in_call	Ndi kuri telefoni
+msg_call_voice	Guhamagara mu ijwi
+msg_call_video	Guhamagara kuri videwo
+msg_call_missed_voice	Guhamagara mu ijwi kutitabwe
+msg_call_missed_video	Guhamagara kuri videwo kutitabwe
+msg_call_cancelled	{kind} · byahagaritswe
+msg_call_duration	{kind} · {time}

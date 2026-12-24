@@ -1,0 +1,128 @@
+# lv. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Izvēlne
+close	Aizvērt
+nav_site	Vietne
+nav_messenger	Ziņotājs
+nav_linux	Linux
+privacy	Privātums
+nav_play	Play Store
+login	Pieteikties
+play	Play
+home	Sākums
+account	Konts
+logout	Izrakstīties
+terms	Noteikumi
+support	Atbalsts
+data_deletion	Datu dzēšana
+cancellation	Atcelšana
+about	Par mums
+back_home	Atpakaļ uz sākumu
+anonymous	Anonīms
+home_title	Ghal Bol — šifrēts ziņotājs
+hero_title	Šifrēta saruna, kas pieder jums.
+hero_lede	1:1 teksts un balss/video zvani — bez tālruņa numura, atslēgas un transkripti jūsu ierīcē.
+cta_see	Skatīt ziņotāju
+cta_play	Iegūstiet Play veikalā
+hero_alt	Ghal Bol: reāllaikā, privāti, ziņas un zvani no ierīces uz ierīci
+product_eyebrow	Produkts
+product_title	Ghal Bol ziņotājs
+product_lead	Produkts, kas iznāk ar zīmolu Ghal Bol — šifrēts teksts no ierīces uz ierīci, piegādes un izlasīšanas apliecinājumi un vietējie balss un video zvani starp tiem, kas ir tiešsaistē. Lietotnes publiskais nosaukums ir Ghal Bol (com.ghalbol).
+feat_e2e_title	Saruna no gala līdz galam
+feat_e2e_body	Ziņas tiek aizzīmogotas jūsu ierīcē. Piegādes pastkaste glabā tikai necaurspīdīgu šifru, līdz saņēmējs apstiprina.
+feat_call_title	Balss un video zvani
+feat_call_body	Zvani savienojas no ierīces uz ierīci LAN, kad iespējams, citādi caur vieglu koordinācijas tiltu, kas mediju nekad neatšifrē.
+feat_id_title	Identitāte, kas pieder ierīcei
+feat_id_body	Katra instalācija izveido vietējo kriptogrāfisko identitāti. Uzaiciniet ar QR vai saiti — bez tālruņa numura un bez sociālās pieteikšanās.
+cta_google_play	Google Play
+cta_linux_dl	Linux lejupielāde
+invite_eyebrow	Ghal Bol · Uzaicinājumi
+invite_band_title	Skenējiet vienreiz. Savienojieties, kad esat tiešsaistē.
+invite_lead	Viesis skenē saimnieka QR (vai atver uzaicinājuma saiti). Viesis saglabā saimnieka publisko atslēgu un zvana. QR no abām pusēm nekad nav vajadzīgs.
+invite_step1	Dalieties ar saiti https://ghalbol.com/connect/… vai QR no Uzaicinājuma lietotnē Ghal Bol.
+invite_step2	Viņi to atver Ghal Bol (vai vispirms instalē no Play / Linux).
+invite_step3	Kad abi ir sasniedzami, saruna un zvani savienojas — zvaniem LAN un WAN ceļi iet paralēli.
+plat_eyebrow	Ghal Bol · Platformas
+plat_title	Šodien Android un Linux
+plat_lead	Windows pakotnes tiek būvētas no tās pašas darbvietas. Publiskā lejupielāde šajā vietnē ir Linux darbvirsmas pakotne; Android iznāk Google Play kā com.ghalbol.
+plat_android	Android
+plat_android_body	Instalējiet Ghal Bol no Play. Pārbaudītās App Links atver uzaicinājumus tieši lietotnē, kad iespējams.
+cta_open_play	Atvērt Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Atpakojiet laidiena arhīvu, tad ./install.sh (katram lietotājam) vai ./run.sh, lai izmēģinātu uz vietas.
+names_eyebrow	Nosaukumi
+names_title	Preču zīme, uzņēmums, zīmols
+names_body	Gotigin ir preču zīme (Kur tehnoloģija satiek atklājumu). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED ir uzņēmums. Ghal Bol ir zīmols saziņas produktiem; šī vietne ir ghalbol.com. Ziņotājs ir tas, kas iznāk šodien. Pakotņu nosaukumi un domēns paliek ghalbol — viens vārds. Atsevišķa camel-case zīmola nav.
+linux_eyebrow	Darbvirsma
+linux_title	Ghal Bol Linux ierīcēm
+linux_lead	x86_64 ražošanas pakotne. Atpakojiet arhīvu un palaidiet ./install.sh (katram lietotājam, mapē ~/.local) vai ./run.sh, lai izmēģinātu uz vietas.
+linux_download	Lejupielādēt Linux pakotni
+invite_kicker	Uzaicinājums
+invite_h1	Pievienojieties Ghal Bol
+invite_embedded_title	Atvērts citā lietotnē (piem. WhatsApp)
+invite_embedded_body	Šis iebūvētais pārlūks nevar atvērt Ghal Bol. Pieskarieties izvēlnei un atveriet šo lapu Chrome, vai kopējiet lietotnes saiti un ielīmējiet to Ghal Bol → Pievienoties.
+invite_hint	Zemāk pieskarieties Atvērt Ghal Bol. Ja nekas nenotiek, kopējiet lietotnes saiti un ielīmējiet to Ghal Bol (Pievienoties).
+invite_open	Atvērt Ghal Bol
+copy_web	Kopēt tīmekļa saiti
+copy_app	Kopēt lietotnes saiti
+invite_install	Instalēt lietotni
+invite_bad	Izmantojiet saiti, piemēram, https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} ir nokopēts
+copy_prompt	Kopēt šo {label}
+label_web	Tīmekļa saite
+label_app	Lietotnes saite
+acct_page_title	Konts — Ghal Bol
+acct_home_aria	Ghal Bol sākums
+acct_nav_aria	Primārais
+acct_lede	Piesakieties Ghal Bol. Pilnas iespējas — e-pasts, Google, Microsoft, GitHub vai tālrunis.
+acct_continue_with	Turpiniet ar e-pastu, pakalpojuma sniedzēju vai tālruni.
+email	E-pasts
+acct_name_optional	Vārds (nav obligāts)
+acct_password	Parole
+acct_continue	Turpināt
+acct_or_continue	vai turpiniet ar
+acct_federated	Federētā pieteikšanās
+acct_phone	Tālrunis
+acct_mobile	Mobilā tālruņa numurs
+acct_phone_placeholder	+91…
+acct_send_sms	Nosūtīt SMS kodu
+acct_sms_code	SMS kods
+acct_confirm_code	Apstiprināt kodu
+acct_signed_in	Pieteicies
+acct_signed_in_as	Pieteicies kā
+acct_status_label	Statuss
+acct_resend_verify	Atkārtoti nosūtīt apstiprinājuma e-pastu
+acct_sign_out	Izrakstīties
+err_invalid_email	Ievadiet derīgu e-pasta adresi.
+err_weak_password	Izmantojiet paroli ar vismaz 6 rakstzīmēm.
+err_wrong_password	Nepareiza parole.
+err_invalid_credential	Nepareizs e-pasts vai parole.
+err_popup_closed	Pieteikšanās logs tika aizvērts.
+err_cancelled	Pieteikšanās tika atcelta.
+err_unauthorized_domain	Šis domēns nav autorizēts Firebase Auth.
+err_not_allowed	Šis pieteikšanās veids vēl nav iespējots.
+err_too_many	Pārāk daudz mēģinājumu. Mēģiniet vēlāk vēlreiz.
+err_invalid_phone	Izmantojiet pilnu tālruņa numuru ar valsts kodu (piem., +91…).
+err_bad_code	Šis SMS kods ir nepareizs, vai tā derīgums ir beidzies.
+err_generic	Kaut kas nogāja greizi.
+acct_no_email	(nav e-pasta)
+acct_email_verified	E-pasts apstiprināts
+acct_email_unverified	E-pasts vēl nav apstiprināts — pārbaudiet iesūtni
+acct_phone_signed_in	Pieteicies ar tālruni
+acct_you_are_in	Jūs esat pieteicies.
+acct_verify_sent	Apstiprinājuma e-pasts nosūtīts — pārbaudiet iesūtni
+notfound_title	Lapa nav atrasta — Ghal Bol
+notfound_h1	Lapa nav atrasta
+notfound_body	Šajā adresē nekā nav. Uzaicinājuma saite izskatās kā ghalbol.com/connect/… — pārbaudiet, vai tā nokopēta pilnībā.
+acct_auth_timeout	Neizdevās sazināties ar pieteikšanās pakalpojumiem. Pārbaudiet interneta savienojumu un atsvaidziniet lapu.
+acct_sms_expired	SMS sesija ir beigusies — pieprasiet jaunu kodu.
+lang_search_placeholder	Meklējiet starp {n} valodām…
+lang_search_label	Valodu meklēšana
+lang_no_match	Neatbilst neviena valoda
+boot_loading	Notiek ielāde…
+boot_loading_pct	Notiek ielāde: {n}%
+boot_starting	Notiek palaišana…
+boot_slow	Lēna savienojuma gadījumā tas var aizņemt nedaudz ilgāku laiku.
+boot_failed	Šo lapu neizdevās ielādēt. Pārbaudiet savienojumu.
+boot_failed_start	Šo lapu neizdevās palaist. Mēģiniet to atkārtoti ielādēt, apejot kešatmiņu.
+boot_no_webgl	Šai lapai ir nepieciešams WebGL, bet šajā pārlūkprogrammā tas ir izslēgts.
+boot_reload	Pārlādēt

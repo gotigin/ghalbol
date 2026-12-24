@@ -1,0 +1,365 @@
+# Kashmiri — کٲشُر (ks). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	ان لاک کٔرِو
+new_chat	نٔو چیٹ
+my_invitation	میٲنۍ دعوت
+join	شٲمِل گژھِو
+contacts	رابطہٕ
+blocked_short	بلاک
+delivery_short	ڈیلیوری
+app_log	ایپ لاگ
+private_key	پرائیویٹ کی
+backup_short	بیک اپ
+password_short	پاس ورڈ
+about_short	بابت
+language	زبان
+lock	لاک کٔرِو
+log_out	لاگ آؤٹ
+older_messages	پرٛانۍ پیغام
+voice_call	وائس کال
+video_call	ویڈیو کال
+accept	قبول کٔرِو
+mute	میوٹ
+end_call	کال ختم کٔرِو
+block	بلاک کٔرِو
+voice_note	وائس نوٹ
+choose_file_short	فائل ژٲرِو
+send	سوزِو
+scan_qr	QR سکین کٔرِو
+qr_picture	QR تصویر
+chats	چیٹ
+invite	دعوت
+settings	سیٹنگ
+remove	ہٹٲوِو
+share	دعوت شیئر کٔرِو
+paste	دعوت لِنک پیسٹ کٔرِو
+paste_body	اکھ ghalbol:// یا https://ghalbol.com/connect/ لِنک پیسٹ کٔرِو۔
+add	پبلک کی سٟتؠ رابطہٕ جوڑِو
+add_body	مہمان چھُ میزبانٕنۍ پبلک کی محفوظ تھاوان۔ میزبانس چھےٚ نہٕ گۄڈٕ تُہٕنٛز کی ضروٗرت۔
+none	وُنی چھُ نہٕ کانٛہہ رابطہٕ
+blocked	بلاک کرنہٕ آمٕتۍ رابطہٕ
+blocked_empty	کانٛہہ رابطہٕ چھُ نہٕ بلاک۔ پنٕنہِ لِسٹہِ منٛزٕ کٲنٛسہِ بلاک کرنہٕ خٲطرٕ تلہٕ پبلک کی پیسٹ کٔرِو۔
+blocked_help	انبلاک کرنہٕ خٲطرٕ تلہٕ پبلک کی پیسٹ کٔرِو تہٕ «بلاک بدلٲوِو» دبٲوِو۔
+tap_to_resend	دوبارٕ سوزنہٕ خٲطرٕ دبٲوِو
+decline	نامنظور
+flip_camera	کیمرہ بدلٲوِو
+camera_on	کیمرہ آن
+camera_off	کیمرہ آف
+delivery	ڈیلیوری سٹوریج
+log	ایپ لاگ
+key	پرائیویٹ کی
+key_body	تلہٕ لیٚکھِو پنُن ایپ پاس ورڈ، پتہٕ ہٲوِو کی۔ یہ کٔرِو صرف کُنہِ پرائیویٹ جایہِ۔
+backup	بیک اپ ایکسپورٹ کٔرِو
+backup_body	یہ چھُ انکرپٹڈ کی سٹور محفوظ کران۔ بیٚیِس ڈیوائسس پیٹھ ان لاک کرنہٕ خٲطرٕ چھُ تُہُنٛد ایپ پاس ورڈ تہِ ضروٗری۔
+password	پاس ورڈ بدلٲوِو
+password_body	گۄڈٕ لیٚکھِو موجودٕ ایپ پاس ورڈ، پتہٕ نوٚو پاس ورڈ زٕ لٹہٕ۔ پرٛانۍ بیک اپ چھِ پرٛون پاس ورڈ ورتاوان، امہِ پتہٕ کٔرِو نوٚو بیک اپ ایکسپورٹ۔
+about	Ghal Bol بابت
+about_body	اینڈ ٹو اینڈ انکرپٹڈ میسنجر۔ پرٛتھ ڈیوائس چھُ پنُن چیٹ ریکارڈ پانہٕ تھاوان۔
+no_status	کانٛہہ سٹیٹس نہٕ
+save_backup	پنُن بیک اپ محفوظ کٔرِو
+save_backup_body	چیٹ ورتاونہٕ برونٛہہ کٔرِو انکرپٹڈ بیک اپ محفوظ۔ یہ شناخت ہیٚکہِ نہٕ امہِ بیک اپ تہٕ تُہٕنٛدِس ایپ پاس ورڈس ورٲے واپس یِتھ۔
+back	واپس
+join_go	شٲمِل گژھِو
+add_go	رابطہٕ جوڑِو
+add_short	جوڑِو
+toggle	بلاک بدلٲوِو
+refresh	تازہ کٔرِو
+show_key	کی ہٲوِو
+save	بیک اپ محفوظ کٔرِو
+change	پاس ورڈ بدلٲوِو
+save_status	سٹیٹس محفوظ کٔرِو
+speaker	سپیکر
+speaker_off	سپیکر آف
+must_save	اَگہٕ پکنہٕ برونٛہہ کٔرِو بیک اپ محفوظ۔
+enter_password	گۄڈٕ لیٚکھِو امہِ بیک اپ ہُند ایپ پاس ورڈ۔
+choose_file	کی سٹور بیک اپ فائل ژٲرِو۔
+press_back_again_exit	نیرنہٕ خٲطرٕ دبٲوِو بیٚیہِ واپس
+added	رابطہٕ جوڑنہٕ آو
+saved_prefix	محفوظ
+create_identity	شناخت بنٲوِو
+import_identity	شناخت امپورٹ کٔرِو
+hint_unlock	یہ ڈیوائس ان لاک کرنہٕ خٲطرٕ لیٚکھِو پنُن پاس ورڈ۔
+hint_unlock_long	یہ ڈیوائس ان لاک کرنہٕ خٲطرٕ لیٚکھِو پنُن پاس ورڈ۔ ایپ پاس ورڈ چھُ تُہٕنٛز شناخت یتھ ڈیوائسس پیٹھ انکرپٹ کران تہٕ چھُ نہٕ زانٛہہ کُنہِ سرورس سوزنہٕ یِوان۔
+hint_create	اکھ پاس ورڈ تہٕ الگورتھم ژٲرِو۔ ایپ پاس ورڈ چھُ تُہٕنٛز شناخت یتھ ڈیوائسس پیٹھ انکرپٹ کران تہٕ چھُ نہٕ زانٛہہ کُنہِ سرورس سوزنہٕ یِوان۔
+hint_import_key	اکھ پرائیویٹ کی پیسٹ کٔرِو تہٕ امیُک الگورتھم ژٲرِو (secp256k1، ed25519 یا ecdsa-p256)۔
+import_existing_key	موجودٕ کی امپورٹ کٔرِو
+create_new_identity	نٔو شناخت بنٲوِو
+password_hint	پاس ورڈ
+private_key_hex	پرائیویٹ کی (ہیکس)
+show	ہٲوِو
+hide	ژھپٲوِو
+unlock_with_biometrics	بایومیٹرکس سٟتؠ ان لاک کٔرِو
+delete_identity	یتھ ڈیوائسس پیٹھ شناخت ڈیلیٹ کٔرِو
+import_keystore_backup	کی سٹور بیک اپ امپورٹ کٔرِو
+import_backup_body	مکمل کی سٹور JSON پیسٹ کٔرِو (یُس فائل ghalbol-keystore.json ناوس تحت محفوظ آیہ)۔ سُے ایپ پاس ورڈ ورتٲوِو یُس تُہۍ ان لاک سکرینہِ پیٹھ لیٚکھان چھِو۔
+import	امپورٹ
+choose_keystore_backup	پنُن کی سٹور بیک اپ ژٲرِو
+still_unlocking	وُنی چھُ ان لاک گژھان…
+unlocking	ان لاک گژھان…
+waiting_for_biometrics	بایومیٹرکس پرٛاران…
+locked_hint	چیٹ وُچھنہٕ خٲطرٕ لیٚکھِو پنُن پاس ورڈ۔ نیٹ ورک روزِ جُڑِتھ۔
+save_backup_first_body	یہ شناخت چھےٚ صرف یتھ ڈیوائسس پیٹھ، یوٚت تام نہٕ تُہۍ انکرپٹڈ بیک اپ ایکسپورٹ کٔرِو۔ امہِ کٔرِو محفوظ، پتہٕ تھٲوِو فائل تہٕ ایپ پاس ورڈ اکھٕے جایہِ۔
+search_contacts	رابطہٕ ژھانٛڈِو…
+no_chats_yet	وُنی چھُ نہٕ کانٛہہ چیٹ
+no_chats_body	1:1 چیٹ شروٗع کرنہٕ خٲطرٕ QR سکین کٔرِو یا دعوت پیسٹ کٔرِو۔
+no_matches	کینٛہہ میلیوو نہٕ
+try_different_search	بیٚیہِ پٲٹھۍ ژھانٛڈِو۔
+select_a_chat	اکھ چیٹ ژٲرِو
+tap_to_open_chat	چیٹ کھولنہٕ خٲطرٕ دبٲوِو
+you_key	تُہۍ  {key}
+you	تُہۍ
+contact	رابطہٕ
+unknown	نامعلوٗم
+message	پیغام
+no_messages_yet	وُنی چھُ نہٕ کانٛہہ پیغام
+scan	سکین
+trust_unknown_text	تُہۍ چھِوٕ نہٕ یہ شخص وُنی رابطن منٛز جوڑمُت۔
+download	ڈاؤن لوڈ
+open	کھولِو
+save_short	محفوظ کٔرِو
+file	فائل
+downloaded	ڈاؤن لوڈ گوو
+downloading	ڈاؤن لوڈ گژھان…
+tap_download	«ڈاؤن لوڈ» دبٲوِو
+playing	چلان
+voice_note_secs	وائس نوٹ  {secs} سیکنڈ
+voice_note_progress	وائس نوٹ  {elapsed} / {total}
+release_to_send	{time} · سوزنہٕ خٲطرٕ ترٛٲوِو
+unmute	انمیوٹ
+send_a_file	فائل سوزِو
+joining	شٲمِل گژھان…
+contacts_pane_body	یِم لُکھ یِمن سٟتؠ تُہۍ چیٹ کران چھِو۔ پبلک کی سٟتؠ جوڑِو، ناو بدلٲوِو یا ہٹٲوِو۔ بلاک کرُن چھُ صرف یتھ ڈیوائسس پیٹھ۔
+nav_contacts	رابطہٕ — پبلک کی سٟتؠ جوڑِو، ناو بدلٲوِو یا ہٹٲوِو
+nav_blocked	بلاک کرنہٕ آمٕتۍ رابطہٕ — یِم تُہۍ یتھ ڈیوائسس پیٹھ بلاک کٔرۍ
+contacts_help_no_chat	سُہ رابطہٕ ناو بدلاونہٕ یا ہٹاونہٕ خٲطرٕ کھولِو گۄڈٕ تٔمۍ سُنٛد چیٹ۔ ناو بدلاونہٕ خٲطرٕ «ڈسپلے ناو» منٛز لیٚکھِو نوٚو ناو تہٕ دبٲوِو «محفوظ کٔرِو»؛ ہٹاونہٕ خٲطرٕ تھٲوِو ناو خٲلی تہٕ دبٲوِو «محفوظ کٔرِو»۔
+contacts_help_open_chat	کھولمُت چیٹ: {key}\n«ڈسپلے ناو» منٛز نوٚو ناو لیٚکھِو → ناو بدلاونہٕ خٲطرٕ «محفوظ کٔرِو»۔\nناو صاف کٔرِتھ «محفوظ کٔرِو» دبٲوِو، رابطہٕ ہٹِ۔
+invite_pane_body	پنٕنۍ دعوت شیئر کٔرِو تاکہ مہمان ہیٚکہِ تُہٕنٛز پبلک کی محفوظ کٔرِتھ تۄہہِ کال کٔرِتھ۔ تۄہہِ چھےٚ نہٕ گۄڈٕ تٔمِس سٕنٛز کی ضروٗرت۔
+show_qr_invitation	QR دعوت ہٲوِو
+copy_invitation_link	دعوت لِنک کاپی کٔرِو
+copy_public_key	پبلک کی کاپی کٔرِو
+join_someone	کٲنٛسہِ سٟتؠ جُڑِو
+nav_paste_invite	دعوت لِنک یا ghalbol:// URI پیسٹ کٔرِو
+nav_scan_invite	کیمرہ سٟتؠ دعوت QR سکین کٔرِو
+nav_qr_picture	QR تصویرِ سٟتؠ شٲمِل گژھِو — PNG یا JPEG
+your_qr_invitation	تُہٕنٛز QR دعوت
+invite_qr_body	QR منٛز چھُ تُہُنٛد https://ghalbol.com دعوت لِنک (پبلک کی تہٕ ڈسپلے ناو)۔ بیٚیُم شخص دبٲوِ «شٲمِل گژھِو» تہٕ کرِ یہ کوڈ سکین، یا کرِ لِنک پیسٹ۔
+copy_link	لِنک کاپی کٔرِو
+invitation_link	دعوت لِنک
+scan_body	کیمرہ کٔرِو Ghal Bol دعوت QR کُن (https://ghalbol.com/connect/… یا ghalbol://)۔ لائیو پریویو چھُ تلہٕ؛ سکین روزِ جٲری یوٚت تام نہٕ دعوت پرنہٕ یِیہِ یا تُہۍ «واپس» گژھِو۔
+scan_again	بیٚیہِ سکین کٔرِو
+choose_qr_picture	QR تصویر ژٲرِو
+pictures	تصویرٕ
+your_identity	تُہٕنٛز شناخت
+identity_blurb	QR تہٕ دعوت لِنکن منٛز چھےٚ تُہٕنٛز شناختٕچ پبلک کی — آئی پی ایڈریس نہٕ۔ کٲنٛسہِ تُہۍ جوڑنہٕ پتہٕ چھُ ایپ تۄہہِ کوآرڈینیشن، اکٕے Wi‑Fi، یا تُہٕنٛدِ تِمن سٟتؠ جُڑنہٕ سٟتؠ ژھانٛڈان۔
+identity_detail	نیم سپیس: {namespace}\nشناخت (یہ شیئر کٔرِو):\n{key}
+display_name_title	دعوتن پیٹھ ڈسپلے ناو
+display_name_help	اختیٲری ناو یُس مہمان تُہُنٛد QR سکین کرنس پیٹھ وُچھن۔ یتھ ڈیوائسس پیٹھ محفوظ۔
+your_name_optional	تُہُنٛد ناو (اختیٲری)
+save_display_name	ڈسپلے ناو محفوظ کٔرِو
+backup_title	بیک اپ تہٕ پرائیویٹ کی
+nav_show_key	پرائیویٹ کی ہٲوِو
+nav_export_backup	بیک اپ ایکسپورٹ کٔرِو
+nav_change_password	پاس ورڈ بدلٲوِو
+enable_biometric_unlock	بایومیٹرک ان لاک آن کٔرِو
+disable_biometric_unlock	بایومیٹرک ان لاک آف کٔرِو
+secret_help	راز وُچھنہٕ خٲطرٕ چھُ ایپ پاس ورڈ ضروٗری۔ بیک اپ تھٲوِو پنٕنِس پاس ورڈس سٟتؠ۔
+nav_language	زبان — یتھ ایپ ہٕنٛز ڈسپلے زبان
+nav_delivery	ڈیلیوری سٹوریج
+nav_log	ایپ لاگ — سیشن تشخیص
+nav_about	دستیٲبی تہٕ بابت
+language_body	یتھ ایپ خٲطرٕ زبان ژٲرِو۔ مقٲمی ناو ہاونہٕ خٲطرٕ چھِ ایپس منٛز شٲمِل رسم الخط فونٹ ضروٗری۔
+current_password	موجودٕ پاس ورڈ
+new_password	نوٚو پاس ورڈ
+confirm_new_password	نوٚو پاس ورڈ دوبارٕ لیٚکھِو
+paste_keystore_backup	کی سٹور JSON بیک اپ پیسٹ کٔرِو
+public_key	پبلک کی
+display_name	ڈسپلے ناو
+custom_status	پنُن سٹیٹس
+status_available	دستیاب
+status_busy	مصروف
+status_away	دوٗر
+status_in_call	کالہِ منٛز
+clear	صاف کٔرِو
+biometric_unlock	بایومیٹرک ان لاک
+biometric_body	پنُن ایپ پاس ورڈ لیٚکھِو، پتہٕ اوٚنٛگجِ نِشانہٕ یا بُتھِ سٟتؠ تصدیق کٔرِو۔ تُہُنٛد پاس ورڈ روزِ Android Keystore منٛز انکرپٹڈ؛ تُہۍ ہیٚکِو ہر وِزِ پاس ورڈ سٟتؠ تہِ ان لاک کٔرِتھ۔
+enable	آن کٔرِو
+loading_delivery_mailbox	ڈیلیوری میل باکس لوڈ گژھان…
+extending_ttl	TTL بڑاونہٕ یِوان…
+changing_password	پاس ورڈ بدلاونہٕ یِوان…
+notify_new_message	نوٚو پیغام
+notify_voice_message	وائس پیغام
+notify_file	فائل
+notify_open_app	Ghal Bol کھولِو
+notify_incoming_call	اِنکمنگ کال
+notify_calling	{name} چھُ کال کران
+notify_calling_tap_desktop	{name} چھُ کال کران — Ghal Bol منٛز جواب دِنہٕ خٲطرٕ دبٲوِو
+notify_unlock_to_receive	پیغام حٲصِل کرنہٕ خٲطرٕ لیٚکھِو پنُن پاس ورڈ
+notify_boot_title	Ghal Bol چھُ بند — تُہۍ ہیٚکِو نہٕ پیغام یا کال حٲصِل کٔرِتھ
+notify_boot_body	تُہُنٛد فون گوو دوبارٕ شروٗع، امہِ کِنۍ گوو Ghal Bol بند۔ کھولنہٕ تہٕ ان لاک کرنہٕ خٲطرٕ دبٲوِو یتھ۔ یوٚت تام نہٕ تُہۍ یہ کٔرِو، نوٚو پیغام تہٕ کال واتن نہٕ تۄہہِ تام۔
+notify_update_title	Ghal Bol گوو اپ ڈیٹ — پیغام حٲصِل کرنہٕ خٲطرٕ کھولِو
+notify_update_body	اپ ڈیٹن کوٚر Ghal Bol بند۔ کھولنہٕ تہٕ ان لاک کرنہٕ خٲطرٕ دبٲوِو یتھ۔ یوٚت تام نہٕ تُہۍ یہ کٔرِو، نوٚو پیغام تہٕ کال واتن نہٕ تۄہہِ تام۔
+biometric_prompt_title	Ghal Bol ان لاک کٔرِو
+biometric_prompt_subtitle	بایومیٹرکس سٟتؠ تصدیق کٔرِو
+biometric_use_password	پاس ورڈ ورتٲوِو
+fmt_error_detail	{reason} ({detail})
+err_camera	کیمرہ ہیوٚک نہٕ ورتاونہٕ یِتھ۔
+err_video	ویڈیو ہیوٚک نہٕ سوزنہٕ یا ہاونہٕ یِتھ۔
+err_sound	آواز ہیچ نہٕ ریکارڈ کرنہٕ یا چلاونہٕ یِتھ۔
+err_voice_note	وائس پیغام ہیوٚک نہٕ ریکارڈ کرنہٕ، سوزنہٕ یا چلاونہٕ یِتھ۔
+err_call	کال ہیچ نہٕ جُڑِتھ یا جٲری رٲوِتھ۔
+err_file	فائل ہیچ نہٕ سوزنہٕ، حٲصِل کرنہٕ یا محفوظ کرنہٕ یِتھ۔
+err_picture	تصویر ہیچ نہٕ پرنہٕ یِتھ۔
+err_invite	یہ دعوت ہیچ نہٕ پرنہٕ یِتھ۔
+err_identity	تُہٕنٛز شناخت ہیچ نہٕ کھولنہٕ یا محفوظ کرنہٕ یِتھ۔
+err_security	اکھ سیکیورٹی جانٛچ گیہ ناکام۔
+err_network	Ghal Bol نیٹ ورکس تام ہیوٚک نہٕ وٲتِتھ۔
+err_message	پیغام ہیوٚک نہٕ پروسیس گٔژھِتھ۔
+err_storage	یتھ ڈیوائسس پیٹھ ہیوٚک نہٕ ڈیٹا پٔرِتھ یا لیٚکِھتھ۔
+err_other	کینٛہہ گوو غلط۔
+msg_algorithm_line	الگورتھم: {name}
+msg_app_password_required	ایپ پاس ورڈ چھُ ضروٗری۔
+msg_app_password_too_long	ایپ پاس ورڈ چھُ واریاہ زیوٚٹھ۔
+msg_app_namespace_required	ایپ نیم سپیس چھُ ضروٗری۔
+msg_invalid_app_namespace	ایپ نیم سپیس چھُ غلط۔
+msg_too_many_unlock_attempts	ان لاک کرنٕچ واریاہ کوششہٕ۔ کینٛہہ کالہٕ پتہٕ کٔرِو بیٚیہِ کوشش۔
+msg_wrong_password	غلط پاس ورڈ، یا محفوظ ڈیٹا چھُ خراب۔
+msg_biometric_not_available	بایومیٹرک ان لاک چھُ نہٕ دستیاب۔
+msg_biometric_enabled	بایومیٹرک ان لاک گوو آن۔ تُہۍ ہیٚکِو شناختٕچ سکرینہِ پیٹھٕ ان لاک کٔرِتھ۔
+msg_identity_deleted	شناخت آیہ یتھ ڈیوائسہِ پیٹھٕ ڈیلیٹ کرنہٕ
+msg_backup_imported	بیک اپ گوو امپورٹ
+msg_backup_saved_path	{path} منٛز محفوظ۔ یہ فائل تہٕ پنُن ایپ پاس ورڈ تھٲوِو سمبٲلِتھ۔ پرٛانۍ بیک اپ چھِ تمی پاس ورڈ سٟتؠ کھلان یَتھ سٟتؠ تِم ایکسپورٹ آیہٕ کرنہٕ۔
+msg_backup_saved_downloads	ڈاؤن لوڈس منٛز ghalbol-keystore.json ناوس تحت محفوظ (ایپ فائلن منٛز تہِ تھاونہٕ آمُت)۔ یہ فائل تہٕ پنُن ایپ پاس ورڈ تھٲوِو سمبٲلِتھ۔ پرٛانۍ بیک اپ چھِ تمی پاس ورڈ سٟتؠ کھلان یَتھ سٟتؠ تِم ایکسپورٹ آیہٕ کرنہٕ۔
+msg_backup_file_too_large	بیک اپ فائل چھےٚ {mb} MB کھوتہٕ بٔڑ
+msg_backup_paste_too_large	پیسٹ کرنہٕ آمُت بیک اپ چھُ {mb} MB کھوتہٕ بوڑ
+msg_paste_keystore_backup	کی سٹور JSON بیک اپ پیسٹ کٔرِو۔
+msg_not_a_backup_json	یہ چھُ نہٕ Ghal Bol کی سٹور بیک اپ JSON باسان۔
+msg_not_a_backup_file	یہ فائل چھےٚ نہٕ کی سٹور بیک اپ JSON۔
+msg_reveal_key_warning	یٕمِس نِش یہ کی تہٕ تُہُنٛد پاس ورڈ آسہِ، سُہ ہیٚکہِ یہ شناخت قابوٗ کٔرِتھ۔
+msg_password_changed	پاس ورڈ گوو تبدیل۔ نوٚو بیک اپ ایکسپورٹ کٔرِو۔ پرٛانۍ بیک اپ چھِ پرٛون پاس ورڈ ورتاوان۔
+msg_enter_current_and_new	موجودٕ پاس ورڈ تہٕ اکھ نوٚو پاس ورڈ لیٚکھِو۔
+msg_passwords_do_not_match	نوٚو پاس ورڈ تہٕ تصدیق چھِ نہٕ میلان۔
+msg_choose_different_password	بیٚیہِ کانٛہہ پاس ورڈ ژٲرِو۔
+msg_still_changing_password	وُنی چھُ پاس ورڈ بدلاونہٕ یِوان…
+msg_unlock_to_send	پیغام سوزنہٕ خٲطرٕ ان لاک کٔرِو۔
+msg_unlock_app_to_send	پیغام سوزنہٕ خٲطرٕ ایپ ان لاک کٔرِو۔
+msg_select_chat_first	گۄڈٕ اکھ چیٹ ژٲرِو
+msg_message_too_long	پیغام چھُ واریاہ زیوٚٹھ (زیادٕ سٕ زیادٕ {kb} KB)۔
+msg_could_not_load_chat	چیٹ ہیوٚک نہٕ لوڈ گٔژھِتھ: {error}
+msg_network_error	نیٹ ورک: {error}
+msg_paste_invitation	اکھ دعوت لِنک پیسٹ کٔرِو۔
+msg_join_in_progress	شٲمِل گژھُن چھُ پیٚلے جٲری۔
+msg_could_not_start_join	شٲمِل گژھُن ہیوٚک نہٕ شروٗع گٔژھِتھ۔
+msg_joined	{key} سٟتؠ جُڑیوو
+msg_contact_added	رابطہٕ جوڑنہٕ آو
+msg_added	جوڑنہٕ آو
+msg_removed	ہٹاونہٕ آو
+msg_renamed	ناو بدلاونہٕ آو
+msg_blocked	بلاک کرنہٕ آو
+msg_unblocked	انبلاک کرنہٕ آو
+msg_open_chat_first	گۄڈٕ کھولِو چیٹ، پتہٕ بدلٲوِو سُہ رابطہٕ سُنٛد ناو یا ہٹٲوِو سُہ۔
+msg_invitation_link_empty	دعوت لِنک چھُ خٲلی۔
+msg_invitation_copied	دعوت آیہ کاپی کرنہٕ
+msg_invitation_copied_join	دعوت آیہ کاپی کرنہٕ۔ بیٚیِس ڈیوائسس پیٹھ «شٲمِل گژھِو» منٛز کٔرِو پیسٹ۔
+msg_public_key_copied	پبلک کی آیہ کاپی کرنہٕ
+msg_point_camera	کیمرہ کٔرِو دعوت QR کُن…
+msg_scan_stopped	سکین رُکیوو
+msg_no_picture_chosen	کانٛہہ تصویر آیہ نہٕ ژٲرنہٕ
+msg_no_picture_was_chosen	کانٛہہ تصویر آیہ نہٕ ژٲرنہٕ۔
+msg_no_file_chosen	کانٛہہ فائل آیہ نہٕ ژٲرنہٕ۔
+msg_no_qr_in_picture	یتھ تصویرِ منٛز چھُ نہٕ کانٛہہ QR کوڈ
+msg_qr_scan_not_available	یتھ ڈیوائسس پیٹھ چھُ نہٕ QR کیمرہ سکین دستیاب
+msg_qr_picture_not_available	یتھ ڈیوائسس پیٹھ ہیٚکہِ نہٕ QR تصویر پٔرِتھ
+msg_picture_too_large	تصویر چھےٚ سکین کرنہٕ خٲطرٕ واریاہ بٔڑ۔
+msg_picture_resolution_too_high	تصویرِ ہُند ریزولیوشن چھُ سکین کرنہٕ خٲطرٕ واریاہ زیادٕ۔
+msg_empty_picture	تصویر چھےٚ خٲلی۔
+msg_file_path_not_allowed	یتھ فائلٕچ وَتھ چھےٚ نہٕ اجازت۔
+msg_chosen_file_too_large	ژٲرنہٕ آمٕژ فائل چھےٚ {mb} MB کھوتہٕ بٔڑ
+msg_file_queued	فائل آیہ قطارِ منٛز تھاونہٕ
+msg_downloading	ڈاؤن لوڈ گژھان
+msg_resent	دوبارٕ سوزنہٕ آو
+msg_opened	کھولنہٕ آو
+msg_playing	چلان
+msg_stopped	رُکیوو
+msg_saved_to	{path} منٛز محفوظ
+msg_saved_to_downloads_as	ڈاؤن لوڈس منٛز {name} ناوس تحت محفوظ
+msg_could_not_save_attachment	اٹیچمنٹ ہیوٚک نہٕ محفوظ گٔژھِتھ: {error}
+msg_attachment_missing	اٹیچمنٹ فائل چھےٚ نہٕ موجوٗد
+msg_attachment_too_large_to_save	اٹیچمنٹ فائل چھےٚ محفوظ کرنہٕ خٲطرٕ واریاہ بٔڑ
+msg_attachment_too_large	اٹیچمنٹ فائل چھےٚ واریاہ بٔڑ۔
+msg_attachment_empty	اٹیچمنٹ چھُ خٲلی۔
+msg_attachment_offer_expired	اٹیچمنٹٕچ پیشکش گیہ ختم۔
+msg_attachment_offer_not_found	اٹیچمنٹٕچ پیشکش میلیہ نہٕ۔
+msg_attachment_fetch_in_progress	اٹیچمنٹ چھُ پیٚلے ڈاؤن لوڈ گژھان۔
+msg_file_not_on_device	یہ فائل چھےٚ نہٕ وُنی یتھ ڈیوائسس پیٹھ۔
+msg_no_failed_to_resend	دوبارٕ سوزنہٕ خٲطرٕ چھُ نہٕ کانٛہہ ناکام پیغام۔
+msg_recording_too_short	ریکارڈنگ چھےٚ واریاہ لۄکٕٹ
+msg_recording_discarded	ریکارڈنگ آیہ ترٛاونہٕ
+msg_recording_empty	ریکارڈنگ چھےٚ خٲلی۔
+msg_voice_note_sent	وائس نوٹ آو سوزنہٕ
+msg_microphone_on	مائیکروفون آن
+msg_microphone_off	مائیکروفون آف
+msg_microphone_unavailable	مائیکروفون چھُ نہٕ دستیاب
+msg_no_microphone	کانٛہہ مائیکروفون میلیوو نہٕ۔
+msg_no_speaker	کانٛہہ سپیکر میلیوو نہٕ۔
+msg_no_output_device	آواز بوزناونہٕ خٲطرٕ میلیوو نہٕ کانٛہہ آلہٕ۔
+msg_no_camera	کانٛہہ کیمرہ میلیوو نہٕ۔
+msg_camera_still_stopping	کیمرہ چھُ وُنی بند گژھان — بیٚیہِ کوشش کٔرِو
+msg_camera_flip_android_only	کیمرہ بدلاوُن چھُ صرف Android پیٹھ ویڈیو کالہِ دوران دستیاب
+msg_no_video_camera_to_flip	بدلاونہٕ خٲطرٕ چھُ نہٕ کانٛہہ چلان ویڈیو کیمرہ
+msg_no_active_call	کانٛہہ کال چھےٚ نہٕ جٲری
+msg_no_active_call_lower	کانٛہہ کال چھےٚ نہٕ جٲری۔
+msg_no_incoming_call	کانٛہہ اِنکمنگ کال چھےٚ نہٕ
+msg_no_call_to_accept	قبول کرنہٕ خٲطرٕ چھےٚ نہٕ کانٛہہ کال۔
+msg_no_outgoing_call	کانٛہہ آؤٹ گوئنگ کال چھےٚ نہٕ۔
+msg_call_already_active	یتھ رابطس سٟتؠ چھےٚ پیٚلے کال جٲری۔
+msg_too_many_calls	اکی وِزِ چھےٚ واریاہ کالہٕ جٲری۔
+msg_peer_busy	بیٚیُم شخص چھُ مصروف۔
+msg_no_connect_session	بیٚیِس شخصس سٟتؠ چھُ نہٕ وُنی کنکشن بنیوومُت۔
+msg_no_connect_session_wait	بیٚیِس شخصس سٟتؠ چھُ نہٕ وُنی کنکشن بنیوومُت — جُڑنَس تام پرٛارِو۔
+msg_message_empty	پیغام چھُ خٲلی۔
+msg_message_body_empty	پیغامس منٛز چھُ نہٕ کینٛہہ۔
+msg_public_key_invalid	پبلک کی چھےٚ نہٕ صحیح۔
+msg_invalid_peer	یہ رابطہٕ چھُ نہٕ صحیح۔
+msg_invalid_recipient	وصول کرن وول چھُ نہٕ صحیح۔
+msg_peer_is_self	تُہۍ ہیٚکِو نہٕ پانس سٟتؠ رابطہٕ جوڑِتھ۔
+msg_not_an_invite	یہ چھےٚ نہٕ Ghal Bol دعوت۔
+msg_invite_too_long	دعوت لِنک چھُ واریاہ زیوٚٹھ۔
+msg_not_unlocked	ایپ چھُ نہٕ ان لاک۔
+msg_identity_not_unlocked	شناخت چھےٚ نہٕ ان لاک۔
+msg_delivery_stopped	ڈیلیوری چھےٚ رُکمٕژ۔
+msg_p2p_not_running	کنکشن سروس چھےٚ نہٕ چلان۔
+msg_not_available	یہ چھُ نہٕ دستیاب۔
+msg_status_cleared	سٹیٹس گوو صاف
+msg_status_saved	سٹیٹس محفوظ: {status}
+msg_display_name_cleared	ڈسپلے ناو گوو صاف
+msg_display_name_saved	ڈسپلے ناو محفوظ — نٔوۍ دعوتن منٛز آسہِ یہ شٲمِل
+msg_ttl_extended	TTL آو بڑاونہٕ
+msg_no_log_lines	وُنی چھےٚ نہٕ کانٛہہ لاگ لائن۔
+msg_delivery_mailbox	ڈیلیوری میل باکس
+msg_delivery_connected	جُڑِتھ: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	کوٹا: {used} / {total} ({percent}%)
+msg_delivery_stored	محفوظ پیغام: {count}
+msg_alternate_path	Ghal Bol تام واتنہٕ خٲطرٕ چھےٚ بیٚیہِ وَتھ ورتاونہٕ یِوان۔
+msg_no_network	نیٹ ورک نہٕ — پیغام روزن قطارِ منٛز یوٚت تام نہٕ ڈیوائس آن لائن گژھِ۔
+msg_network_blocked_locally	یہ نیٹ ورک چھُ مقٲمی طور بلاک باسان (Wi‑Fi لاگ اِن یا DNS)۔ پیغام روزن قطارِ منٛز۔
+msg_hosts_blocked	یتھ نیٹ ورکس پیٹھ چھِ Ghal Bol سرور بلاک باسان۔ اگر Tor دستیاب آسہِ، بیٚیہِ وَتھ چھےٚ آزماونہٕ یِوان۔
+msg_delivery_offline	ڈیلیوری آف لائن — پیغام قطارِ منٛز؛ میل باکس واتنہٕ پتہٕ میلہِ یہ بیٚیِس شخصس۔
+msg_delivery_offline_error	ڈیلیوری آف لائن — پیغام قطارِ منٛز۔ {error}
+msg_queued_until_online	آن لائن گژھنَس تام قطارِ منٛز
+msg_banner_incoming	اِنکمنگ کال · {name}
+msg_banner_calling	{name} کال لگاونہٕ یِوان…
+msg_banner_connecting	جُڑان · {name}
+msg_banner_voice	وائس کال · {name} · اینڈ ٹو اینڈ انکرپٹڈ
+msg_banner_video	ویڈیو کال · {name} · اینڈ ٹو اینڈ انکرپٹڈ
+msg_calling	کال لگاونہٕ یِوان…
+msg_preview_voice	وائس پیغام {time}
+msg_preview_available	دستیاب
+msg_preview_busy	مصروف
+msg_preview_away	دوٗر
+msg_preview_in_call	کالہِ منٛز
+msg_call_voice	وائس کال
+msg_call_video	ویڈیو کال
+msg_call_missed_voice	مِس گٔمٕژ وائس کال
+msg_call_missed_video	مِس گٔمٕژ ویڈیو کال
+msg_call_cancelled	{kind} · منسوخ
+msg_call_duration	{kind} · {time}

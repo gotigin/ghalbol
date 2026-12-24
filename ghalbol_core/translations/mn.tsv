@@ -1,0 +1,365 @@
+# Mongolian — Монгол (mn). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Түгжээ тайлах
+new_chat	Шинэ чат
+my_invitation	Миний урилга
+join	Нэгдэх
+contacts	Харилцагчид
+blocked_short	Блоклосон
+delivery_short	Хүргэлт
+app_log	Лог
+private_key	Хувийн түлхүүр
+backup_short	Нөөц хуулбар
+password_short	Нууц үг
+about_short	Тухай
+language	Хэл
+lock	Түгжих
+log_out	Гарах
+older_messages	Өмнөх мессежүүд
+voice_call	Дуут дуудлага
+video_call	Видео дуудлага
+accept	Хүлээн авах
+mute	Дуу хаах
+end_call	Дуудлага дуусгах
+block	Блоклох
+voice_note	Дуут мессеж
+choose_file_short	Файл сонгох
+send	Илгээх
+scan_qr	QR уншуулах
+qr_picture	QR зураг
+chats	Чатууд
+invite	Урих
+settings	Тохиргоо
+remove	Хасах
+share	Урилга хуваалцах
+paste	Урилгын холбоос буулгах
+paste_body	ghalbol:// эсвэл https://ghalbol.com/connect/ холбоос буулгана уу.
+add	Нийтийн түлхүүрээр харилцагч нэмэх
+add_body	Зочин хүлээн авагчийн нийтийн түлхүүрийг хадгална. Хүлээн авагчид эхлээд таны түлхүүр хэрэггүй.
+none	Одоогоор харилцагч алга
+blocked	Блоклосон харилцагчид
+blocked_empty	Блоклосон харилцагч алга. Жагсаалтанд байгаа хэн нэгнийг блоклохын тулд доор нийтийн түлхүүрийг нь буулгана уу.
+blocked_help	Блокоос гаргахын тулд доор нийтийн түлхүүрийг буулгаад «Блоклох / гаргах»-г дарна уу.
+tap_to_resend	Дахин илгээхийн тулд дарна уу
+decline	Татгалзах
+flip_camera	Камер солих
+camera_on	Камер асаалттай
+camera_off	Камер унтраалттай
+delivery	Хүргэлтийн сан
+log	Аппын лог
+key	Хувийн түлхүүр
+key_body	Доор аппын нууц үгээ оруулаад түлхүүрийг харуулна уу. Үүнийг зөвхөн ганцаараа байхдаа хийнэ үү.
+backup	Нөөц хуулбар экспортлох
+backup_body	Шифрлэгдсэн түлхүүрийн санг хадгална. Өөр төхөөрөмж дээр нээхэд аппын нууц үг дахин хэрэгтэй.
+password	Нууц үг солих
+password_body	Одоогийн нууц үгээ, дараа нь шинэ нууц үгээ хоёр удаа бичнэ үү. Хуучин нөөц хуулбарууд хуучин нууц үгээ хэвээр ашиглана, тиймээс дараа нь шинэ нөөц хуулбар экспортлоорой.
+about	Ghal Bol-ын тухай
+about_body	Төгсгөл хүртэл шифрлэгдсэн мессенжер. Төхөөрөмж бүр өөрийн чатын түүхийг хадгална.
+no_status	Төлөв тохируулаагүй
+save_backup	Нөөц хуулбараа хадгална уу
+save_backup_body	Чат ашиглахаасаа өмнө шифрлэгдсэн нөөц хуулбараа хадгална уу. Түүнгүйгээр болон аппын нууц үггүйгээр энэ таних тэмдгийг сэргээх боломжгүй.
+back	Буцах
+join_go	Нэгдэх
+add_go	Харилцагч нэмэх
+add_short	Нэмэх
+toggle	Блоклох / гаргах
+refresh	Шинэчлэх
+show_key	Түлхүүр харуулах
+save	Нөөц хадгалах
+change	Нууц үг солих
+save_status	Төлөв хадгалах
+speaker	Чанга яригч
+speaker_off	Чанга яригч унтраалттай
+must_save	Үргэлжлүүлэхээсээ өмнө нөөц хуулбараа хадгална уу.
+enter_password	Эхлээд энэ нөөцийн аппын нууц үгийг оруулна уу.
+choose_file	Түлхүүрийн сангийн нөөц файлыг сонгоно уу.
+press_back_again_exit	Гарахын тулд «Буцах»-г дахин дарна уу
+added	Харилцагч нэмэгдлээ
+saved_prefix	Хадгалсан
+create_identity	Таних тэмдэг үүсгэх
+import_identity	Таних тэмдэг импортлох
+hint_unlock	Энэ төхөөрөмжийн түгжээг тайлахын тулд нууц үгээ оруулна уу.
+hint_unlock_long	Энэ төхөөрөмжийн түгжээг тайлахын тулд нууц үгээ оруулна уу. Аппын нууц үг таны таних тэмдгийг энэ төхөөрөмж дээр шифрлэх ба хэзээ ч сервер рүү илгээгдэхгүй.
+hint_create	Нууц үг болон алгоритм сонгоно уу. Аппын нууц үг таны таних тэмдгийг энэ төхөөрөмж дээр шифрлэх ба хэзээ ч сервер рүү илгээгдэхгүй.
+hint_import_key	Хувийн түлхүүрээ буулгаад алгоритмыг нь сонгоно уу (secp256k1, ed25519 эсвэл ecdsa-p256).
+import_existing_key	Байгаа түлхүүр импортлох
+create_new_identity	Шинэ таних тэмдэг үүсгэх
+password_hint	Нууц үг
+private_key_hex	Хувийн түлхүүр (арван зургаатын)
+show	Харуулах
+hide	Нуух
+unlock_with_biometrics	Биометрээр тайлах
+delete_identity	Энэ төхөөрөмж дээрх таних тэмдгийг устгах
+import_keystore_backup	Түлхүүрийн сангийн нөөц импортлох
+import_backup_body	Түлхүүрийн сангийн бүтэн JSON-г буулгана уу (ghalbol-keystore.json нэрээр хадгалсан файл). Түгжээ тайлах дэлгэц дээр оруулдаг аппын нууц үгээ ашиглана уу.
+import	Импортлох
+choose_keystore_backup	Түлхүүрийн сангийн нөөцөө сонгоно уу
+still_unlocking	Түгжээ тайлсаар байна…
+unlocking	Түгжээ тайлж байна…
+waiting_for_biometrics	Биометрийг хүлээж байна…
+locked_hint	Чатуудыг харахын тулд нууц үгээ оруулна уу. Сүлжээ холбогдсон хэвээр байна.
+save_backup_first_body	Шифрлэгдсэн нөөц хуулбар экспортлох хүртэл энэ таних тэмдэг зөвхөн энэ төхөөрөмж дээр байна. Үүнийг хадгалаад файл болон аппын нууц үгээ хамт хадгална уу.
+search_contacts	Харилцагч хайх…
+no_chats_yet	Одоогоор чат алга
+no_chats_body	1:1 чат эхлүүлэхийн тулд QR уншуулах эсвэл урилга буулгана уу.
+no_matches	Илэрц алга
+try_different_search	Өөрөөр хайж үзнэ үү.
+select_a_chat	Чат сонгоно уу
+tap_to_open_chat	Чат нээхийн тулд дарна уу
+you_key	Та  {key}
+you	Та
+contact	Харилцагч
+unknown	Тодорхойгүй
+message	Мессеж
+no_messages_yet	Одоогоор мессеж алга
+scan	Уншуулах
+trust_unknown_text	Та энэ хүнийг хараахан нэмээгүй байна.
+download	Татах
+open	Нээх
+save_short	Хадгалах
+file	Файл
+downloaded	Татсан
+downloading	Татаж байна…
+tap_download	«Татах»-г дарна уу
+playing	Тоглуулж байна
+voice_note_secs	Дуут мессеж  {secs} сек
+voice_note_progress	Дуут мессеж  {elapsed} / {total}
+release_to_send	{time} · илгээхийн тулд суллана уу
+unmute	Дуу нээх
+send_a_file	Файл илгээх
+joining	Нэгдэж байна…
+contacts_pane_body	Таны чатладаг хүмүүс. Нийтийн түлхүүрээр нэмэх, нэр солих эсвэл хасах. Блоклолт зөвхөн энэ төхөөрөмж дээр үйлчилнэ.
+nav_contacts	Харилцагчид — нийтийн түлхүүрээр нэмэх, нэр солих, хасах
+nav_blocked	Блоклосон харилцагчид — энэ төхөөрөмж дээр блоклосон хүмүүс
+contacts_help_no_chat	Харилцагчийн нэрийг солих эсвэл хасахын тулд эхлээд түүний чатыг нээнэ үү. «Харагдах нэр» хэсэгт шинэ нэр бичээд «Хадгалах»-г дарна уу; хасахын тулд нэрийг хоосон үлдээгээд «Хадгалах»-г дарна уу.
+contacts_help_open_chat	Нээлттэй чат: {key}\n«Харагдах нэр» хэсэгт шинэ нэр бичнэ үү → нэр солихын тулд «Хадгалах».\nХасахын тулд нэрийг арилгаад «Хадгалах»-г дарна уу.
+invite_pane_body	Зочин таны нийтийн түлхүүрийг хадгалж, залгах боломжтой болохын тулд урилгаа хуваалцана уу. Танд эхлээд түүний түлхүүр хэрэггүй.
+show_qr_invitation	QR урилга харуулах
+copy_invitation_link	Урилгын холбоос хуулах
+copy_public_key	Нийтийн түлхүүр хуулах
+join_someone	Хэн нэгэнтэй нэгдэх
+nav_paste_invite	Урилгын холбоос эсвэл ghalbol:// хаяг буулгах
+nav_scan_invite	Урилгын QR-г камераар уншуулах
+nav_qr_picture	QR зурагаас нэгдэх — PNG эсвэл JPEG
+your_qr_invitation	Таны QR урилга
+invite_qr_body	QR нь таны https://ghalbol.com урилгыг агуулна (нийтийн түлхүүр ба харагдах нэр). Нөгөө хүн «Нэгдэх»-г дараад энэ кодыг уншуулах эсвэл холбоосыг буулгана.
+copy_link	Холбоос хуулах
+invitation_link	Урилгын холбоос
+scan_body	Камераа Ghal Bol урилгын QR руу (https://ghalbol.com/connect/… эсвэл ghalbol://) чиглүүлнэ үү. Доор шууд дүрс харагдана; урилга уншигдах эсвэл «Буцах»-г дарах хүртэл уншуулалт үргэлжилнэ.
+scan_again	Дахин уншуулах
+choose_qr_picture	QR зураг сонгох
+pictures	Зургууд
+your_identity	Таны таних тэмдэг
+identity_blurb	QR болон урилгын холбоос нь сүлжээний хаяг биш, таны таних тэмдгийн нийтийн түлхүүрийг агуулна. Хэн нэгэн таныг нэмсний дараа апп таныг зохицуулах сервер, ижил Wi‑Fi-аар эсвэл та түүнтэй холбогдох үед олно.
+identity_detail	Нэрийн орон зай: {namespace}\nТаних тэмдэг (үүнийг хуваалцана уу):\n{key}
+display_name_title	Урилга дээрх харагдах нэр
+display_name_help	Таны QR-г уншуулах үед зочдод харагдах нэр (заавал биш). Энэ төхөөрөмж дээр хадгалагдана.
+your_name_optional	Таны нэр (заавал биш)
+save_display_name	Нэр хадгалах
+backup_title	Нөөц хуулбар ба хувийн түлхүүр
+nav_show_key	Хувийн түлхүүр харуулах
+nav_export_backup	Нөөц хуулбар экспортлох
+nav_change_password	Нууц үг солих
+enable_biometric_unlock	Биометр тайлалт асаах
+disable_biometric_unlock	Биометр тайлалт унтраах
+secret_help	Нууц түлхүүрийг харахад аппын нууц үг шаардлагатай. Нөөц хуулбараа нууц үгтэйгээ хамт хадгална уу.
+nav_language	Хэл — аппын дэлгэцийн хэл
+nav_delivery	Хүргэлтийн сан
+nav_log	Аппын лог — сессийн оношлогоо
+nav_about	Төлөв ба аппын тухай
+language_body	Энэ аппын хэлийг сонгоно уу. Хэлний өөрийн нэрийг харуулахад суулгасан фонт хэрэгтэй.
+current_password	Одоогийн нууц үг
+new_password	Шинэ нууц үг
+confirm_new_password	Шинэ нууц үгээ баталгаажуулах
+paste_keystore_backup	Түлхүүрийн сангийн JSON нөөцийг буулгана уу
+public_key	Нийтийн түлхүүр
+display_name	Харагдах нэр
+custom_status	Өөрийн төлөв
+status_available	Боломжтой
+status_busy	Завгүй
+status_away	Холдсон
+status_in_call	Дуудлагатай
+clear	Арилгах
+biometric_unlock	Биометр тайлалт
+biometric_body	Аппын нууц үгээ оруулаад хурууны хээ эсвэл царайгаар баталгаажуулна уу. Таны нууц үг Android Keystore-д шифрлэгдсэн хэвээр байна; хүссэн үедээ нууц үгээрээ ч тайлж болно.
+enable	Асаах
+loading_delivery_mailbox	Хүргэлтийн шуудангийн хайрцгийг ачаалж байна…
+extending_ttl	TTL сунгаж байна…
+changing_password	Нууц үг сольж байна…
+notify_new_message	Шинэ мессеж
+notify_voice_message	Дуут мессеж
+notify_file	Файл
+notify_open_app	Ghal Bol нээх
+notify_incoming_call	Ирж буй дуудлага
+notify_calling	{name} залгаж байна
+notify_calling_tap_desktop	{name} залгаж байна — Ghal Bol-д хариулахын тулд дарна уу
+notify_unlock_to_receive	Мессеж хүлээн авахын тулд нууц үгээ оруулна уу
+notify_boot_title	Ghal Bol унтарсан — мессеж, дуудлага ирэхгүй
+notify_boot_body	Утас тань дахин асч, Ghal Bol зогссон. Нээж, түгжээг нь тайлахын тулд энд дарна уу. Тэр хүртэл шинэ мессеж, дуудлага танд ирэхгүй.
+notify_update_title	Ghal Bol шинэчлэгдлээ — мессеж авсаар байхын тулд нээнэ үү
+notify_update_body	Шинэчлэлт Ghal Bol-г хаасан. Нээж, түгжээг нь тайлахын тулд энд дарна уу. Тэр хүртэл шинэ мессеж, дуудлага танд ирэхгүй.
+biometric_prompt_title	Ghal Bol-ын түгжээ тайлах
+biometric_prompt_subtitle	Биометрээр баталгаажуулна уу
+biometric_use_password	Нууц үг ашиглах
+fmt_error_detail	{reason} ({detail})
+err_camera	Камер ашиглаж чадсангүй.
+err_video	Видео илгээх эсвэл харуулж чадсангүй.
+err_sound	Дуу бичих эсвэл тоглуулж чадсангүй.
+err_voice_note	Дуут мессежийг бичих, илгээх эсвэл тоглуулж чадсангүй.
+err_call	Дуудлага холбогдсонгүй эсвэл тасарсан.
+err_file	Файлыг илгээх, хүлээн авах эсвэл хадгалж чадсангүй.
+err_picture	Зургийг уншиж чадсангүй.
+err_invite	Энэ урилгыг уншиж чадсангүй.
+err_identity	Таны таних тэмдгийг нээх эсвэл хадгалж чадсангүй.
+err_security	Аюулгүй байдлын шалгалт амжилтгүй боллоо.
+err_network	Ghal Bol сүлжээнд холбогдож чадсангүй.
+err_message	Мессежийг боловсруулж чадсангүй.
+err_storage	Энэ төхөөрөмж дээр өгөгдөл уншиж эсвэл бичиж чадсангүй.
+err_other	Ямар нэг алдаа гарлаа.
+msg_algorithm_line	Алгоритм: {name}
+msg_app_password_required	Аппын нууц үг шаардлагатай.
+msg_app_password_too_long	Аппын нууц үг хэт урт байна.
+msg_app_namespace_required	Аппын нэрийн орон зай шаардлагатай.
+msg_invalid_app_namespace	Аппын нэрийн орон зай буруу байна.
+msg_too_many_unlock_attempts	Түгжээ тайлах оролдлого хэт олон боллоо. Түр хүлээгээд дахин оролдоно уу.
+msg_wrong_password	Нууц үг буруу, эсвэл хадгалсан өгөгдөл гэмтсэн байна.
+msg_biometric_not_available	Биометр тайлалт боломжгүй.
+msg_biometric_enabled	Биометр тайлалт асаалаа. Таних тэмдгийн дэлгэцээс тайлж болно.
+msg_identity_deleted	Таних тэмдгийг энэ төхөөрөмжөөс устгалаа
+msg_backup_imported	Нөөц хуулбар импортлогдлоо
+msg_backup_saved_path	Хадгалсан: {path}. Энэ файл болон аппын нууц үгээ хадгална уу. Хуучин нөөцүүд экспортлох үеийн нууц үгээ хэвээр ашиглана.
+msg_backup_saved_downloads	«Татсан файлууд»-д ghalbol-keystore.json нэрээр хадгаллаа (аппын файлд ч бас бий). Энэ файл болон аппын нууц үгээ хадгална уу. Хуучин нөөцүүд экспортлох үеийн нууц үгээ хэвээр ашиглана.
+msg_backup_file_too_large	Нөөц файл {mb} MB-аас том байна
+msg_backup_paste_too_large	Буулгасан нөөц {mb} MB-аас том байна
+msg_paste_keystore_backup	Түлхүүрийн сангийн JSON нөөцийг буулгана уу.
+msg_not_a_backup_json	Энэ нь Ghal Bol-ын түлхүүрийн сангийн JSON нөөц биш бололтой.
+msg_not_a_backup_file	Энэ файл түлхүүрийн сангийн JSON нөөц биш.
+msg_reveal_key_warning	Энэ түлхүүр болон таны нууц үгийг мэдэх хэн ч энэ таних тэмдгийг удирдаж чадна.
+msg_password_changed	Нууц үг солигдлоо. Шинэ нөөц хуулбар экспортлоно уу. Хуучин нөөцүүд хуучин нууц үгээ хэвээр ашиглана.
+msg_enter_current_and_new	Одоогийн болон шинэ нууц үгээ оруулна уу.
+msg_passwords_do_not_match	Шинэ нууц үг баталгаажуулалттай таарахгүй байна.
+msg_choose_different_password	Өөр нууц үг сонгоно уу.
+msg_still_changing_password	Нууц үг сольсоор байна…
+msg_unlock_to_send	Мессеж илгээхийн тулд түгжээг тайлна уу.
+msg_unlock_app_to_send	Мессеж илгээхийн тулд аппын түгжээг тайлна уу.
+msg_select_chat_first	Эхлээд чат сонгоно уу
+msg_message_too_long	Мессеж хэт урт байна (дээд тал нь {kb} KB).
+msg_could_not_load_chat	Чатыг ачаалж чадсангүй: {error}
+msg_network_error	Сүлжээ: {error}
+msg_paste_invitation	Урилгын холбоос буулгана уу.
+msg_join_in_progress	Нэгдэх үйлдэл аль хэдийн явагдаж байна.
+msg_could_not_start_join	Нэгдэх үйлдлийг эхлүүлж чадсангүй.
+msg_joined	Нэгдлээ: {key}
+msg_contact_added	Харилцагч нэмэгдлээ
+msg_added	Нэмэгдлээ
+msg_removed	Хасагдлаа
+msg_renamed	Нэр солигдлоо
+msg_blocked	Блоклогдлоо
+msg_unblocked	Блокоос гарлаа
+msg_open_chat_first	Эхлээд чатыг нээгээд, дараа нь тэр харилцагчийн нэрийг солих эсвэл хасна уу.
+msg_invitation_link_empty	Урилгын холбоос хоосон байна.
+msg_invitation_copied	Урилга хуулагдлаа
+msg_invitation_copied_join	Урилга хуулагдлаа. Нөгөө төхөөрөмж дээр «Нэгдэх» хэсэгт буулгана уу.
+msg_public_key_copied	Нийтийн түлхүүр хуулагдлаа
+msg_point_camera	Камераа урилгын QR руу чиглүүлнэ үү…
+msg_scan_stopped	Уншуулалт зогслоо
+msg_no_picture_chosen	Зураг сонгоогүй
+msg_no_picture_was_chosen	Ямар ч зураг сонгоогүй байна.
+msg_no_file_chosen	Ямар ч файл сонгоогүй байна.
+msg_no_qr_in_picture	Энэ зурагт QR код алга
+msg_qr_scan_not_available	Энэ төхөөрөмж дээр камераар QR уншуулах боломжгүй
+msg_qr_picture_not_available	Энэ төхөөрөмж дээр QR зураг унших боломжгүй
+msg_picture_too_large	Зураг уншуулахад хэт том байна.
+msg_picture_resolution_too_high	Зургийн нягтрал уншуулахад хэт өндөр байна.
+msg_empty_picture	Зураг хоосон байна.
+msg_file_path_not_allowed	Энэ файлын замыг зөвшөөрөхгүй.
+msg_chosen_file_too_large	Сонгосон файл {mb} MB-аас том байна
+msg_file_queued	Файл дараалалд орлоо
+msg_downloading	Татаж байна
+msg_resent	Дахин илгээлээ
+msg_opened	Нээгдлээ
+msg_playing	Тоглуулж байна
+msg_stopped	Зогслоо
+msg_saved_to	Хадгалсан: {path}
+msg_saved_to_downloads_as	«Татсан файлууд»-д {name} нэрээр хадгаллаа
+msg_could_not_save_attachment	Хавсралтыг хадгалж чадсангүй: {error}
+msg_attachment_missing	Хавсралт файл алга
+msg_attachment_too_large_to_save	Хавсралт файл хадгалахад хэт том байна
+msg_attachment_too_large	Хавсралт файл хэт том байна.
+msg_attachment_empty	Хавсралт хоосон байна.
+msg_attachment_offer_expired	Хавсралт авах хугацаа дууссан.
+msg_attachment_offer_not_found	Хавсралт олдсонгүй.
+msg_attachment_fetch_in_progress	Хавсралтыг аль хэдийн татаж байна.
+msg_file_not_on_device	Энэ файл энэ төхөөрөмж дээр хараахан алга.
+msg_no_failed_to_resend	Дахин илгээх мессеж алга.
+msg_recording_too_short	Бичлэг хэт богино
+msg_recording_discarded	Бичлэгийг цуцаллаа
+msg_recording_empty	Бичлэг хоосон байна.
+msg_voice_note_sent	Дуут мессеж илгээгдлээ
+msg_microphone_on	Микрофон асаалттай
+msg_microphone_off	Микрофон унтраалттай
+msg_microphone_unavailable	Микрофон боломжгүй
+msg_no_microphone	Микрофон олдсонгүй.
+msg_no_speaker	Чанга яригч олдсонгүй.
+msg_no_output_device	Дуу гаргах төхөөрөмж олдсонгүй.
+msg_no_camera	Камер олдсонгүй.
+msg_camera_still_stopping	Камер зогссоор байна — дахин оролдоно уу
+msg_camera_flip_android_only	Камер солих нь зөвхөн Android дээр видео дуудлагын үед боломжтой
+msg_no_video_camera_to_flip	Солих идэвхтэй видео камер алга
+msg_no_active_call	Идэвхтэй дуудлага алга
+msg_no_active_call_lower	Идэвхтэй дуудлага алга.
+msg_no_incoming_call	Ирж буй дуудлага алга
+msg_no_call_to_accept	Хүлээн авах дуудлага алга.
+msg_no_outgoing_call	Гарах дуудлага алга.
+msg_call_already_active	Энэ харилцагчтай дуудлага аль хэдийн явагдаж байна.
+msg_too_many_calls	Идэвхтэй дуудлага хэт олон байна.
+msg_peer_busy	Нөгөө хүн завгүй байна.
+msg_no_connect_session	Энэ хүнтэй хараахан холболт үүсээгүй байна.
+msg_no_connect_session_wait	Энэ хүнтэй хараахан холболт үүсээгүй байна — холбогдох хүртэл хүлээнэ үү.
+msg_message_empty	Мессеж хоосон байна.
+msg_message_body_empty	Мессежийн текст хоосон байна.
+msg_public_key_invalid	Нийтийн түлхүүр буруу байна.
+msg_invalid_peer	Харилцагч буруу байна.
+msg_invalid_recipient	Хүлээн авагч буруу байна.
+msg_peer_is_self	Та өөрийгөө харилцагчаар нэмэх боломжгүй.
+msg_not_an_invite	Энэ нь Ghal Bol урилга биш.
+msg_invite_too_long	Урилгын холбоос хэт урт байна.
+msg_not_unlocked	Аппын түгжээ хараахан тайлагдаагүй байна.
+msg_identity_not_unlocked	Таних тэмдгийн түгжээ хараахан тайлагдаагүй байна.
+msg_delivery_stopped	Хүргэлт зогссон.
+msg_p2p_not_running	Шууд холболт ажиллахгүй байна.
+msg_not_available	Боломжгүй байна.
+msg_status_cleared	Төлөв арилгагдлаа
+msg_status_saved	Төлөв хадгалагдлаа: {status}
+msg_display_name_cleared	Харагдах нэр арилгагдлаа
+msg_display_name_saved	Харагдах нэр хадгалагдлаа — шинэ урилгад орно
+msg_ttl_extended	TTL сунгагдлаа
+msg_no_log_lines	Одоогоор логийн бичлэг алга.
+msg_delivery_mailbox	Хүргэлтийн шуудангийн хайрцаг
+msg_delivery_connected	Холбогдсон: {connected}
+msg_delivery_url	Хаяг: {url}
+msg_delivery_quota	Хязгаар: {used} / {total} ({percent}%)
+msg_delivery_stored	Хадгалсан мессеж: {count}
+msg_alternate_path	Ghal Bol-д хүрэхийн тулд өөр зам ашиглаж байна.
+msg_no_network	Сүлжээ алга — төхөөрөмж сүлжээнд холбогдох хүртэл мессежүүд дараалалд хүлээнэ.
+msg_network_blocked_locally	Энэ сүлжээ дотоодоос хаагдсан бололтой (Wi‑Fi нэвтрэх хуудас эсвэл DNS). Мессежүүд дараалалд хүлээнэ.
+msg_hosts_blocked	Энэ сүлжээнд Ghal Bol серверүүд хаагдсан бололтой. Tor боломжтой бол өөр замаар оролдож байна.
+msg_delivery_offline	Хүргэлтийн үйлчилгээ холбогдохгүй байна — мессеж дараалалд байна; шуудангийн хайрцаг холбогдоход хүлээн авагч авна.
+msg_delivery_offline_error	Хүргэлтийн үйлчилгээ холбогдохгүй байна — мессеж дараалалд байна. {error}
+msg_queued_until_online	Сүлжээнд холбогдох хүртэл дараалалд
+msg_banner_incoming	Ирж буй дуудлага · {name}
+msg_banner_calling	{name} руу залгаж байна…
+msg_banner_connecting	Холбогдож байна · {name}
+msg_banner_voice	Дуут дуудлага · {name} · Төгсгөл хүртэл шифрлэгдсэн
+msg_banner_video	Видео дуудлага · {name} · Төгсгөл хүртэл шифрлэгдсэн
+msg_calling	Залгаж байна…
+msg_preview_voice	Дуут мессеж {time}
+msg_preview_available	Боломжтой
+msg_preview_busy	Завгүй
+msg_preview_away	Холдсон
+msg_preview_in_call	Дуудлагатай
+msg_call_voice	Дуут дуудлага
+msg_call_video	Видео дуудлага
+msg_call_missed_voice	Аваагүй дуут дуудлага
+msg_call_missed_video	Аваагүй видео дуудлага
+msg_call_cancelled	{kind} · цуцлагдсан
+msg_call_duration	{kind} · {time}

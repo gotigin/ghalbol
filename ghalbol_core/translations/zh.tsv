@@ -1,0 +1,385 @@
+# Chinese (Simplified) — 简体中文 (zh). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	解锁
+new_chat	新聊天
+my_invitation	我的邀请
+join	加入
+contacts	联系人
+blocked_short	已屏蔽
+delivery_short	投递
+app_log	应用日志
+private_key	私钥
+backup_short	备份
+password_short	密码
+about_short	关于
+language	语言
+lock	锁定
+log_out	退出登录
+older_messages	更早的消息
+voice_call	语音通话
+video_call	视频通话
+accept	接听
+mute	静音
+end_call	挂断
+block	屏蔽
+voice_note	语音消息
+choose_file_short	选择文件
+send	发送
+scan_qr	扫描二维码
+qr_picture	二维码图片
+chats	聊天
+invite	邀请
+settings	设置
+
+# ——— Sheets ———
+remove	移除
+share	分享邀请
+paste	粘贴邀请链接
+paste_body	粘贴 ghalbol:// 或 https://ghalbol.com/connect/ 链接。
+add	通过公钥添加联系人
+add_body	访客保存邀请方的公钥。邀请方无需先拥有你的公钥。
+none	还没有联系人
+blocked	已屏蔽的联系人
+blocked_empty	没有已屏蔽的联系人。在下方粘贴公钥，即可屏蔽联系人列表中的人。
+blocked_help	在下方粘贴公钥，然后点按“切换屏蔽”即可取消屏蔽。
+tap_to_resend	点按重新发送
+decline	拒绝
+flip_camera	切换摄像头
+camera_on	开启摄像头
+camera_off	关闭摄像头
+delivery	投递存储
+log	应用日志
+key	私钥
+key_body	请在下方输入应用密码，然后显示私钥。请只在无人旁观的地方操作。
+backup	导出备份
+backup_body	保存加密的密钥库。在其他设备上解锁时仍需要你的应用密码。
+password	更改密码
+password_body	输入当前应用密码，再输入两次新密码。旧备份仍使用旧密码，因此更改后请导出新的备份。
+about	关于 Ghal Bol
+about_body	端到端加密的通讯应用。每台设备各自保存自己的聊天记录。
+no_status	未设置状态
+save_backup	保存你的备份
+save_backup_body	开始聊天前请先保存加密备份。没有备份和应用密码，此身份将无法恢复。
+back	返回
+join_go	加入
+add_go	添加联系人
+add_short	添加
+toggle	切换屏蔽
+refresh	刷新
+show_key	显示私钥
+save	保存备份
+change	更改密码
+save_status	保存状态
+speaker	扬声器
+speaker_off	关闭扬声器
+must_save	请先保存备份再继续。
+enter_password	请先输入此备份的应用密码。
+choose_file	请选择密钥库备份文件。
+press_back_again_exit	再按一次返回键退出
+added	已添加联系人
+saved_prefix	已保存
+
+# ——— Identity screen ———
+create_identity	创建身份
+import_identity	导入身份
+hint_unlock	输入密码以解锁此设备。
+hint_unlock_long	输入密码以解锁此设备。应用密码用于在此设备上加密你的身份，绝不会发送到服务器。
+hint_create	请设置密码并选择算法。应用密码用于在此设备上加密你的身份，绝不会发送到服务器。
+hint_import_key	粘贴私钥并选择其算法（secp256k1、ed25519 或 ecdsa-p256）。
+import_existing_key	导入现有私钥
+create_new_identity	创建新身份
+password_hint	密码
+private_key_hex	私钥（十六进制）
+show	显示
+hide	隐藏
+unlock_with_biometrics	使用生物识别解锁
+delete_identity	删除此设备上的身份
+import_keystore_backup	导入密钥库备份
+import_backup_body	粘贴完整的密钥库 JSON（保存为 ghalbol-keystore.json 的文件）。请使用你在解锁界面输入的同一个应用密码。
+import	导入
+choose_keystore_backup	选择你的密钥库备份
+still_unlocking	仍在解锁…
+unlocking	正在解锁…
+waiting_for_biometrics	正在等待生物识别…
+locked_hint	输入密码以显示聊天。网络仍保持连接。
+save_backup_first_body	在你导出加密备份之前，此身份只存在于这台设备上。请保存备份，并将文件与应用密码一起妥善保管。
+
+# ——— Hub, chats and contacts ———
+search_contacts	搜索联系人…
+no_chats_yet	还没有聊天
+no_chats_body	扫描二维码或粘贴邀请，即可开始 1:1 聊天。
+no_matches	没有匹配结果
+try_different_search	请换个关键词搜索。
+select_a_chat	选择一个聊天
+tap_to_open_chat	点按打开聊天
+you_key	你  {key}
+you	你
+contact	联系人
+unknown	未知
+message	消息
+no_messages_yet	还没有消息
+scan	扫描
+trust_unknown_text	你还没有添加此人为联系人。
+download	下载
+open	打开
+save_short	保存
+file	文件
+downloaded	已下载
+downloading	正在下载…
+tap_download	点按“下载”
+playing	正在播放
+voice_note_secs	语音消息  {secs} 秒
+voice_note_progress	语音消息  {elapsed} / {total}
+release_to_send	{time} · 松开发送
+unmute	取消静音
+send_a_file	发送文件
+joining	正在加入…
+contacts_pane_body	与你聊天的人。可通过公钥添加、重命名或移除。屏蔽仅在此设备上生效。
+nav_contacts	联系人 — 通过公钥添加、重命名或移除
+nav_blocked	已屏蔽的联系人 — 你在此设备上屏蔽的人
+contacts_help_no_chat	请先打开聊天，才能重命名或移除该联系人。在“显示名称”中输入新名称后点按“保存”即可重命名；清空名称后点按“保存”即可移除。
+contacts_help_open_chat	已打开聊天：{key}\n在“显示名称”中输入新名称 → 点按“保存”即可重命名。\n清空名称后点按“保存”即可移除。
+
+# ——— Invite ———
+invite_pane_body	分享你的邀请，访客即可保存你的公钥并呼叫你。你无需先拥有对方的公钥。
+show_qr_invitation	显示二维码邀请
+copy_invitation_link	复制邀请链接
+copy_public_key	复制公钥
+join_someone	通过邀请加入
+nav_paste_invite	粘贴邀请链接或 ghalbol:// 地址
+nav_scan_invite	用摄像头扫描邀请二维码
+nav_qr_picture	通过二维码图片加入 — PNG 或 JPEG
+your_qr_invitation	你的二维码邀请
+invite_qr_body	二维码包含你的 https://ghalbol.com 邀请（公钥和显示名称）。对方点按“加入”并扫描此码，或粘贴链接即可。
+copy_link	复制链接
+invitation_link	邀请链接
+scan_body	将摄像头对准 Ghal Bol 邀请二维码（https://ghalbol.com/connect/… 或 ghalbol://）。下方显示实时画面；在读取到邀请或你点按“返回”之前会持续扫描。
+scan_again	重新扫描
+choose_qr_picture	选择二维码图片
+pictures	图片
+
+# ——— Settings ———
+your_identity	你的身份
+identity_blurb	二维码和邀请链接包含的是你的身份公钥，而不是 IP 地址。别人添加你之后，应用会通过协调服务器、同一 Wi‑Fi 或你主动连接对方来找到你。
+identity_detail	命名空间：{namespace}\n身份（分享这个）：\n{key}
+display_name_title	邀请中的显示名称
+display_name_help	访客扫描你的二维码时看到的名称，可不填。保存在此设备上。
+your_name_optional	你的名称（可选）
+save_display_name	保存显示名称
+backup_title	备份与私钥
+nav_show_key	显示私钥
+nav_export_backup	导出备份
+nav_change_password	更改密码
+enable_biometric_unlock	启用生物识别解锁
+disable_biometric_unlock	停用生物识别解锁
+secret_help	查看私钥需要应用密码。请将备份和密码一起保管好。
+nav_language	语言 — 此应用的显示语言
+nav_delivery	投递存储
+nav_log	应用日志 — 本次会话的诊断信息
+nav_about	在线状态与关于
+language_body	选择此应用的语言。各语言的本地名称需要内置的文字字体才能显示。
+current_password	当前密码
+new_password	新密码
+confirm_new_password	确认新密码
+paste_keystore_backup	粘贴密钥库 JSON 备份
+public_key	公钥
+display_name	显示名称
+custom_status	自定义状态
+status_available	有空
+status_busy	忙碌
+status_away	离开
+status_in_call	通话中
+clear	清除
+biometric_unlock	生物识别解锁
+biometric_body	输入应用密码，然后用指纹或面容确认。你的密码会加密保存在 Android Keystore 中；你随时仍可使用密码解锁。
+enable	启用
+loading_delivery_mailbox	正在加载投递邮箱…
+extending_ttl	正在延长 TTL…
+changing_password	正在更改密码…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	新消息
+notify_voice_message	语音消息
+notify_file	文件
+notify_open_app	打开 Ghal Bol
+notify_incoming_call	来电
+notify_calling	{name} 来电
+notify_calling_tap_desktop	{name} 来电 — 点按在 Ghal Bol 中接听
+notify_unlock_to_receive	输入密码以接收消息
+notify_boot_title	Ghal Bol 已关闭 — 你无法接收消息或来电
+notify_boot_body	手机已重启，Ghal Bol 因此停止运行。点按此处打开并解锁。在此之前，新消息和来电都无法送达。
+notify_update_title	Ghal Bol 已更新 — 请打开以继续接收消息
+notify_update_body	更新关闭了 Ghal Bol。点按此处打开并解锁。在此之前，新消息和来电都无法送达。
+biometric_prompt_title	解锁 Ghal Bol
+biometric_prompt_subtitle	使用生物识别确认
+biometric_use_password	使用密码
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason}（{detail}）
+err_camera	无法使用摄像头。
+err_video	无法发送或显示视频。
+err_sound	无法录制或播放声音。
+err_voice_note	无法录制、发送或播放语音消息。
+err_call	通话无法接通或继续。
+err_file	无法发送、接收或保存文件。
+err_picture	无法读取图片。
+err_invite	无法读取此邀请。
+err_identity	无法打开或保存你的身份。
+err_security	安全检查未通过。
+err_network	无法连接到 Ghal Bol 网络。
+err_message	无法处理此消息。
+err_storage	无法在此设备上读写数据。
+err_other	出了点问题。
+
+# ——— Messages ———
+msg_algorithm_line	算法：{name}
+msg_app_password_required	需要输入应用密码。
+msg_app_password_too_long	应用密码太长。
+msg_app_namespace_required	需要应用命名空间。
+msg_invalid_app_namespace	应用命名空间无效。
+msg_too_many_unlock_attempts	解锁尝试次数过多，请稍后再试。
+msg_wrong_password	密码错误，或保存的数据已损坏。
+msg_biometric_not_available	生物识别解锁不可用。
+msg_biometric_enabled	已启用生物识别解锁。你可以在身份界面解锁。
+msg_identity_deleted	已从此设备删除身份
+msg_backup_imported	已导入备份
+msg_backup_saved_path	已保存到 {path}。请保管好此文件和应用密码。旧备份仍使用导出时的密码。
+msg_backup_saved_downloads	已保存到“下载”，文件名为 ghalbol-keystore.json（应用文件中也保留了一份）。请保管好此文件和应用密码。旧备份仍使用导出时的密码。
+msg_backup_file_too_large	备份文件超过 {mb} MB
+msg_backup_paste_too_large	粘贴的备份超过 {mb} MB
+msg_paste_keystore_backup	请粘贴密钥库 JSON 备份。
+msg_not_a_backup_json	这看起来不是 Ghal Bol 密钥库备份 JSON。
+msg_not_a_backup_file	该文件不是密钥库备份 JSON。
+msg_reveal_key_warning	任何人只要拥有此私钥和你的密码，就能控制这个身份。
+msg_password_changed	密码已更改。请导出新的备份。旧备份仍使用旧密码。
+msg_enter_current_and_new	请输入当前密码和新密码。
+msg_passwords_do_not_match	新密码与确认密码不一致。
+msg_choose_different_password	请选择一个不同的密码。
+msg_still_changing_password	仍在更改密码…
+msg_unlock_to_send	解锁后才能发送消息。
+msg_unlock_app_to_send	请解锁应用以发送消息。
+msg_select_chat_first	请先选择一个聊天
+msg_message_too_long	消息太长（最多 {kb} KB）。
+msg_could_not_load_chat	无法加载聊天：{error}
+msg_network_error	网络：{error}
+msg_paste_invitation	请粘贴邀请链接。
+msg_join_in_progress	正在加入中。
+msg_could_not_start_join	无法开始加入。
+msg_joined	已加入 {key}
+msg_contact_added	已添加联系人
+msg_added	已添加
+msg_removed	已移除
+msg_renamed	已重命名
+msg_blocked	已屏蔽
+msg_unblocked	已取消屏蔽
+msg_open_chat_first	请先打开聊天，然后再重命名或移除该联系人。
+msg_invitation_link_empty	邀请链接为空。
+msg_invitation_copied	已复制邀请
+msg_invitation_copied_join	已复制邀请。请在另一台设备的“加入”中粘贴。
+msg_public_key_copied	已复制公钥
+msg_point_camera	请将摄像头对准邀请二维码…
+msg_scan_stopped	已停止扫描
+msg_no_picture_chosen	未选择图片
+msg_no_picture_was_chosen	没有选择图片。
+msg_no_file_chosen	没有选择文件。
+msg_no_qr_in_picture	该图片中没有二维码
+msg_qr_scan_not_available	此设备不支持用摄像头扫描二维码
+msg_qr_picture_not_available	此设备不支持识别二维码图片
+msg_picture_too_large	图片太大，无法扫描。
+msg_picture_resolution_too_high	图片分辨率太高，无法扫描。
+msg_empty_picture	图片是空的。
+msg_file_path_not_allowed	不允许使用该文件路径。
+msg_chosen_file_too_large	所选文件超过 {mb} MB
+msg_file_queued	文件已排队
+msg_downloading	正在下载
+msg_resent	已重新发送
+msg_opened	已打开
+msg_playing	正在播放
+msg_stopped	已停止
+msg_saved_to	已保存到 {path}
+msg_saved_to_downloads_as	已保存到“下载”，文件名为 {name}
+msg_could_not_save_attachment	无法保存附件：{error}
+msg_attachment_missing	附件文件不存在
+msg_attachment_too_large_to_save	附件文件太大，无法保存
+msg_attachment_too_large	附件文件太大。
+msg_attachment_empty	附件是空的。
+msg_attachment_offer_expired	文件已过期，无法再获取。
+msg_attachment_offer_not_found	找不到该文件。
+msg_attachment_fetch_in_progress	该文件已在获取中。
+msg_file_not_on_device	该文件尚未保存到此设备。
+msg_no_failed_to_resend	没有需要重新发送的失败消息。
+msg_recording_too_short	录音太短
+msg_recording_discarded	已丢弃录音
+msg_recording_empty	录音是空的。
+msg_voice_note_sent	语音消息已发送
+msg_microphone_on	麦克风已开启
+msg_microphone_off	麦克风已关闭
+msg_microphone_unavailable	麦克风不可用
+msg_no_microphone	未找到麦克风。
+msg_no_speaker	未找到扬声器。
+msg_no_output_device	未找到默认音频输出设备。
+msg_no_camera	未找到摄像头。
+msg_camera_still_stopping	摄像头仍在关闭中 — 请再试一次
+msg_camera_flip_android_only	只有在 Android 上进行视频通话时才能切换摄像头
+msg_no_video_camera_to_flip	没有可切换的视频摄像头
+msg_no_active_call	当前没有通话
+msg_no_active_call_lower	当前没有通话。
+msg_no_incoming_call	没有来电
+msg_no_call_to_accept	没有可接听的来电。
+msg_no_outgoing_call	没有正在拨出的通话。
+msg_call_already_active	已在与此联系人通话。
+msg_too_many_calls	同时进行的通话太多。
+msg_peer_busy	对方正忙。
+msg_no_connect_session	尚未与对方建立连接。
+msg_no_connect_session_wait	尚未与对方建立连接 — 请等待连接成功。
+msg_message_empty	消息是空的。
+msg_message_body_empty	消息内容为空。
+msg_public_key_invalid	公钥无效。
+msg_invalid_peer	联系人无效。
+msg_invalid_recipient	收件人无效。
+msg_peer_is_self	不能添加你自己的身份。
+msg_not_an_invite	这不是 Ghal Bol 连接邀请。
+msg_invite_too_long	邀请链接太长。
+msg_not_unlocked	尚未解锁。
+msg_identity_not_unlocked	身份尚未解锁。
+msg_delivery_stopped	消息投递已停止。
+msg_p2p_not_running	点对点连接未运行。
+msg_not_available	不可用。
+msg_status_cleared	已清除状态
+msg_status_saved	已保存状态：{status}
+msg_display_name_cleared	已清除显示名称
+msg_display_name_saved	已保存显示名称 — 新的邀请将包含此名称
+msg_ttl_extended	已延长 TTL
+msg_no_log_lines	还没有日志。
+msg_delivery_mailbox	投递邮箱
+msg_delivery_connected	已连接：{connected}
+msg_delivery_url	网址：{url}
+msg_delivery_quota	配额：{used} / {total}（{percent}%）
+msg_delivery_stored	已存储的消息：{count}
+msg_alternate_path	正在使用备用线路连接 Ghal Bol。
+msg_no_network	没有网络 — 消息会排队，直到设备联网。
+msg_network_blocked_locally	此网络似乎在本地受到限制（Wi‑Fi 登录或 DNS）。消息会继续排队。
+msg_hosts_blocked	Ghal Bol 的服务器在此网络上似乎被屏蔽。如果 Tor 可用，将尝试备用线路。
+msg_delivery_offline	投递服务离线 — 消息已排队；投递邮箱恢复后对方会收到。
+msg_delivery_offline_error	投递服务离线 — 消息已排队。{error}
+msg_queued_until_online	排队中，联网后发送
+msg_banner_incoming	来电 · {name}
+msg_banner_calling	正在呼叫 {name}…
+msg_banner_connecting	正在连接 · {name}
+msg_banner_voice	语音通话 · {name} · 端到端加密
+msg_banner_video	视频通话 · {name} · 端到端加密
+msg_calling	正在呼叫…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	语音消息 {time}
+msg_preview_available	有空
+msg_preview_busy	忙碌
+msg_preview_away	离开
+msg_preview_in_call	通话中
+msg_call_voice	语音通话
+msg_call_video	视频通话
+msg_call_missed_voice	未接语音通话
+msg_call_missed_video	未接视频通话
+msg_call_cancelled	{kind} · 已取消
+msg_call_duration	{kind} · {time}

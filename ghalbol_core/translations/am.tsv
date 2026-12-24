@@ -1,0 +1,385 @@
+# Amharic — አማርኛ (am). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	ክፈት
+new_chat	አዲስ ውይይት
+my_invitation	የእኔ ግብዣ
+join	ተቀላቀል
+contacts	እውቂያዎች
+blocked_short	የታገዱ
+delivery_short	ማድረሻ
+app_log	የመተግበሪያ ምዝግብ
+private_key	የግል ቁልፍ
+backup_short	ምትኬ
+password_short	የይለፍ ቃል
+about_short	ስለ
+language	ቋንቋ
+lock	ቆልፍ
+log_out	ውጣ
+older_messages	የቆዩ መልዕክቶች
+voice_call	የድምፅ ጥሪ
+video_call	የቪዲዮ ጥሪ
+accept	ተቀበል
+mute	ድምፅ አጥፋ
+end_call	ጥሪ ጨርስ
+block	አግድ
+voice_note	የድምፅ መልዕክት
+choose_file_short	ፋይል ምረጥ
+send	ላክ
+scan_qr	QR ቃኝ
+qr_picture	የQR ምስል
+chats	ውይይቶች
+invite	ጋብዝ
+settings	ቅንብሮች
+
+# ——— Sheets ———
+remove	አስወግድ
+share	ግብዣ አጋራ
+paste	የግብዣ አገናኝ ለጥፍ
+paste_body	የghalbol:// ወይም የhttps://ghalbol.com/connect/ አገናኝ ይለጥፉ።
+add	እውቂያን በይፋዊ ቁልፍ አክል
+add_body	እንግዳው የአስተናጋጁን ይፋዊ ቁልፍ ያስቀምጣል። አስተናጋጁ መጀመሪያ የእርስዎን አያስፈልገውም።
+none	እስካሁን እውቂያ የለም
+blocked	የታገዱ እውቂያዎች
+blocked_empty	የታገደ እውቂያ የለም። በዝርዝርዎ ውስጥ ያለን ሰው ለማገድ ይፋዊ ቁልፉን ከታች ይለጥፉ።
+blocked_help	እገዳን ለማንሳት ይፋዊ ቁልፉን ከታች ይለጥፉና አግድ/እገዳ አንሳ የሚለውን ይንኩ።
+tap_to_resend	እንደገና ለመላክ ይንኩ
+decline	አትቀበል
+flip_camera	ካሜራ ቀይር
+camera_on	ካሜራ አብራ
+camera_off	ካሜራ አጥፋ
+delivery	የማድረሻ ማከማቻ
+log	የመተግበሪያ ምዝግብ
+key	የግል ቁልፍ
+key_body	የመተግበሪያ የይለፍ ቃልዎን ከታች ያስገቡ፣ ከዚያ ቁልፉን ያሳዩ። ይህን የሚያደርጉት ማንም በማያይበት ቦታ ብቻ ይሁን።
+backup	ምትኬ ላክ
+backup_body	የተመሰጠረውን የቁልፍ ማከማቻ ያስቀምጣል። በሌላ መሣሪያ ላይ ለመክፈት አሁንም የመተግበሪያ የይለፍ ቃልዎ ያስፈልግዎታል።
+password	የይለፍ ቃል ቀይር
+password_body	የአሁኑን የመተግበሪያ የይለፍ ቃል ይተይቡ፣ ከዚያ አዲሱን ሁለት ጊዜ። የቆዩ ምትኬዎች አሁንም አሮጌውን የይለፍ ቃል ይጠቀማሉ፤ ስለዚህ ከዚህ በኋላ አዲስ ምትኬ ይላኩ።
+about	ስለ Ghal Bol
+about_body	ከጫፍ እስከ ጫፍ የተመሰጠረ የመልዕክት መተግበሪያ። እያንዳንዱ መሣሪያ የራሱን የውይይት ታሪክ ይይዛል።
+no_status	ሁኔታ አልተቀመጠም
+save_backup	ምትኬዎን ያስቀምጡ
+save_backup_body	ውይይት ከመጠቀምዎ በፊት የተመሰጠረውን ምትኬ ያስቀምጡ። ያለ እሱና ያለ መተግበሪያ የይለፍ ቃልዎ ይህ ማንነት ሊመለስ አይችልም።
+back	ተመለስ
+join_go	ተቀላቀል
+add_go	እውቂያ አክል
+add_short	አክል
+toggle	አግድ/እገዳ አንሳ
+refresh	አድስ
+show_key	ቁልፍ አሳይ
+save	ምትኬ አስቀምጥ
+change	የይለፍ ቃል ቀይር
+save_status	ሁኔታ አስቀምጥ
+speaker	ድምፅ ማጉያ
+speaker_off	ድምፅ ማጉያ አጥፋ
+must_save	ከመቀጠልዎ በፊት ምትኬውን ያስቀምጡ።
+enter_password	መጀመሪያ የዚህን ምትኬ የመተግበሪያ የይለፍ ቃል ያስገቡ።
+choose_file	የቁልፍ ማከማቻ ምትኬ ፋይል ይምረጡ።
+press_back_again_exit	ለመውጣት እንደገና ተመለስን ይጫኑ
+added	እውቂያ ታክሏል
+saved_prefix	ተቀምጧል
+
+# ——— Identity screen ———
+create_identity	ማንነት ፍጠር
+import_identity	ማንነት አስገባ
+hint_unlock	ይህን መሣሪያ ለመክፈት የይለፍ ቃልዎን ያስገቡ።
+hint_unlock_long	ይህን መሣሪያ ለመክፈት የይለፍ ቃልዎን ያስገቡ። የመተግበሪያ የይለፍ ቃል ማንነትዎን በዚህ መሣሪያ ላይ ያመሰጥራል፤ ወደ አገልጋይ በፍጹም አይላክም።
+hint_create	የይለፍ ቃልና ስልተ ቀመር ይምረጡ። የመተግበሪያ የይለፍ ቃል ማንነትዎን በዚህ መሣሪያ ላይ ያመሰጥራል፤ ወደ አገልጋይ በፍጹም አይላክም።
+hint_import_key	የግል ቁልፍ ይለጥፉና ስልተ ቀመሩን ይምረጡ (secp256k1፣ ed25519 ወይም ecdsa-p256)።
+import_existing_key	ያለ ቁልፍ አስገባ
+create_new_identity	አዲስ ማንነት ፍጠር
+password_hint	የይለፍ ቃል
+private_key_hex	የግል ቁልፍ (ሄክስ)
+show	አሳይ
+hide	ደብቅ
+unlock_with_biometrics	በባዮሜትሪክ ክፈት
+delete_identity	በዚህ መሣሪያ ላይ ያለውን ማንነት ሰርዝ
+import_keystore_backup	የቁልፍ ማከማቻ ምትኬ አስገባ
+import_backup_body	ሙሉውን የቁልፍ ማከማቻ JSON ይለጥፉ (ghalbol-keystore.json ተብሎ የተቀመጠው ፋይል)። በመክፈቻ ገጹ ላይ የሚያስገቡትን ተመሳሳይ የመተግበሪያ የይለፍ ቃል ይጠቀሙ።
+import	አስገባ
+choose_keystore_backup	የቁልፍ ማከማቻ ምትኬዎን ይምረጡ
+still_unlocking	አሁንም በመክፈት ላይ…
+unlocking	በመክፈት ላይ…
+waiting_for_biometrics	ባዮሜትሪክን በመጠበቅ ላይ…
+locked_hint	ውይይቶችን ለማሳየት የይለፍ ቃልዎን ያስገቡ። አውታረ መረቡ እንደተገናኘ ይቆያል።
+save_backup_first_body	የተመሰጠረ ምትኬ እስኪልኩ ድረስ ይህ ማንነት ያለው በዚህ መሣሪያ ላይ ብቻ ነው። ያስቀምጡት፣ ከዚያ ፋይሉንና የመተግበሪያ የይለፍ ቃልዎን አብረው ይያዙ።
+
+# ——— Hub, chats and contacts ———
+search_contacts	እውቂያዎችን ፈልግ…
+no_chats_yet	እስካሁን ውይይት የለም
+no_chats_body	የ1:1 ውይይት ለመጀመር QR ይቃኙ ወይም ግብዣ ይለጥፉ።
+no_matches	ምንም የሚዛመድ የለም
+try_different_search	ሌላ ፍለጋ ይሞክሩ።
+select_a_chat	ውይይት ይምረጡ
+tap_to_open_chat	ውይይት ለመክፈት ይንኩ
+you_key	እርስዎ  {key}
+you	እርስዎ
+contact	እውቂያ
+unknown	ያልታወቀ
+message	መልዕክት
+no_messages_yet	እስካሁን መልዕክት የለም
+scan	ቃኝ
+trust_unknown_text	ይህን ሰው እስካሁን አላከሉትም።
+download	አውርድ
+open	ክፈት
+save_short	አስቀምጥ
+file	ፋይል
+downloaded	ወርዷል
+downloading	በማውረድ ላይ…
+tap_download	አውርድን ይንኩ
+playing	በመጫወት ላይ
+voice_note_secs	የድምፅ መልዕክት  {secs} ሰ
+voice_note_progress	የድምፅ መልዕክት  {elapsed} / {total}
+release_to_send	{time} · ለመላክ ይልቀቁ
+unmute	ድምፅ አብራ
+send_a_file	ፋይል ላክ
+joining	በመቀላቀል ላይ…
+contacts_pane_body	የሚወያዩዋቸው ሰዎች። በይፋዊ ቁልፍ ያክሉ፣ ስም ይቀይሩ ወይም ያስወግዱ። ማገድ የሚሠራው በዚህ መሣሪያ ላይ ብቻ ነው።
+nav_contacts	እውቂያዎች — በይፋዊ ቁልፍ አክል፣ ስም ቀይር ወይም አስወግድ
+nav_blocked	የታገዱ እውቂያዎች — በዚህ መሣሪያ ላይ ያገዷቸው ሰዎች
+contacts_help_no_chat	የዚያን እውቂያ ስም ለመቀየር ወይም ለማስወገድ መጀመሪያ ውይይቱን ይክፈቱ። በማሳያ ስም ውስጥ አዲስ ስም ይተይቡና ስም ለመቀየር አስቀምጥን ይንኩ፤ ለማስወገድ ስሙን ባዶ ትተው አስቀምጥን ይንኩ።
+contacts_help_open_chat	ክፍት ውይይት፦ {key}\nበማሳያ ስም ውስጥ አዲስ ስም ይተይቡ → ስም ለመቀየር አስቀምጥ።\nለማስወገድ ስሙን ያጥፉና አስቀምጥ።
+
+# ——— Invite ———
+invite_pane_body	እንግዳው ይፋዊ ቁልፍዎን አስቀምጦ እንዲደውልልዎ ግብዣዎን ያጋሩ። መጀመሪያ የእሱን አያስፈልግዎትም።
+show_qr_invitation	የQR ግብዣ አሳይ
+copy_invitation_link	የግብዣ አገናኝ ቅዳ
+copy_public_key	ይፋዊ ቁልፍ ቅዳ
+join_someone	ሰውን ተቀላቀል
+nav_paste_invite	የግብዣ አገናኝ ወይም የghalbol:// አድራሻ ለጥፍ
+nav_scan_invite	የግብዣ QR በካሜራ ቃኝ
+nav_qr_picture	ከQR ምስል ተቀላቀል — PNG ወይም JPEG
+your_qr_invitation	የእርስዎ የQR ግብዣ
+invite_qr_body	QR ኮዱ የhttps://ghalbol.com ግብዣዎን (ይፋዊ ቁልፍና የማሳያ ስም) ይይዛል። ሌላው ሰው ተቀላቀልን ነክቶ ይህን ኮድ ይቃኛል፣ ወይም አገናኙን ይለጥፋል።
+copy_link	አገናኝ ቅዳ
+invitation_link	የግብዣ አገናኝ
+scan_body	ካሜራውን ወደ Ghal Bol የግብዣ QR (https://ghalbol.com/connect/… ወይም ghalbol://) ያዙሩ። ቀጥታ ቅድመ እይታ ከታች ነው፤ ግብዣ እስኪነበብ ወይም ተመለስ እስኪሉ ድረስ መቃኘቱ ይቀጥላል።
+scan_again	እንደገና ቃኝ
+choose_qr_picture	የQR ምስል ይምረጡ
+pictures	ምስሎች
+
+# ——— Settings ———
+your_identity	የእርስዎ ማንነት
+identity_blurb	QR እና የግብዣ አገናኞች የማንነትዎን ይፋዊ ቁልፍ ይይዛሉ — የአይፒ አድራሻ አይደለም። አንድ ሰው ካከለዎት በኋላ መተግበሪያው በማስተባበሪያ፣ በተመሳሳይ Wi‑Fi፣ ወይም እርስዎ ሲገናኙት ያገኝዎታል።
+identity_detail	የስም ቦታ፦ {namespace}\nማንነት (ይህን ያጋሩ)፦\n{key}
+display_name_title	በግብዣዎች ላይ የሚታይ ስም
+display_name_help	እንግዶች QRዎን ሲቃኙ የሚያዩት አማራጭ ስም። በዚህ መሣሪያ ላይ ይቀመጣል።
+your_name_optional	ስምዎ (አማራጭ)
+save_display_name	የማሳያ ስም አስቀምጥ
+backup_title	ምትኬ እና የግል ቁልፍ
+nav_show_key	የግል ቁልፍ አሳይ
+nav_export_backup	ምትኬ ላክ
+nav_change_password	የይለፍ ቃል ቀይር
+enable_biometric_unlock	በባዮሜትሪክ መክፈትን አንቃ
+disable_biometric_unlock	በባዮሜትሪክ መክፈትን አሰናክል
+secret_help	ሚስጥሩን ለማየት የመተግበሪያ የይለፍ ቃል ያስፈልጋል። ምትኬዎችን ከይለፍ ቃልዎ ጋር ያስቀምጡ።
+nav_language	ቋንቋ — የዚህ መተግበሪያ ማሳያ ቋንቋ
+nav_delivery	የማድረሻ ማከማቻ
+nav_log	የመተግበሪያ ምዝግብ — የዚህ ክፍለ ጊዜ ምርመራ
+nav_about	ተገኝነት እና ስለ
+language_body	የዚህን መተግበሪያ ቋንቋ ይምረጡ። የቋንቋዎቹ ስሞች በራሳቸው ፊደል እንዲታዩ የተካተቱት ቅርጸ ቁምፊዎች ያስፈልጋሉ።
+current_password	የአሁኑ የይለፍ ቃል
+new_password	አዲስ የይለፍ ቃል
+confirm_new_password	አዲሱን የይለፍ ቃል ያረጋግጡ
+paste_keystore_backup	የቁልፍ ማከማቻ JSON ምትኬ ለጥፍ
+public_key	ይፋዊ ቁልፍ
+display_name	የማሳያ ስም
+custom_status	የራስ ሁኔታ
+status_available	አለሁ
+status_busy	ሥራ ላይ ነኝ
+status_away	የለሁም
+status_in_call	ጥሪ ላይ ነኝ
+clear	አጽዳ
+biometric_unlock	በባዮሜትሪክ መክፈት
+biometric_body	የመተግበሪያ የይለፍ ቃልዎን ያስገቡ፣ ከዚያ በጣት አሻራ ወይም በፊት ያረጋግጡ። የይለፍ ቃልዎ በAndroid Keystore ውስጥ እንደተመሰጠረ ይቆያል፤ በማንኛውም ጊዜ በይለፍ ቃልዎ መክፈት ይችላሉ።
+enable	አንቃ
+loading_delivery_mailbox	የማድረሻ የመልዕክት ሳጥን በመጫን ላይ…
+extending_ttl	TTL በማራዘም ላይ…
+changing_password	የይለፍ ቃል በመቀየር ላይ…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	አዲስ መልዕክት
+notify_voice_message	የድምፅ መልዕክት
+notify_file	ፋይል
+notify_open_app	Ghal Bolን ክፈት
+notify_incoming_call	ገቢ ጥሪ
+notify_calling	{name} እየደወለ ነው
+notify_calling_tap_desktop	{name} እየደወለ ነው — በGhal Bol ለመመለስ ይንኩ
+notify_unlock_to_receive	መልዕክቶችን ለመቀበል የይለፍ ቃልዎን ያስገቡ
+notify_boot_title	Ghal Bol ጠፍቷል — መልዕክቶችን ወይም ጥሪዎችን መቀበል አይችሉም
+notify_boot_body	ስልክዎ እንደገና ስለጀመረ Ghal Bol ቆሟል። ለመክፈት እዚህ ይንኩ። ይህን እስኪያደርጉ ድረስ አዲስ መልዕክቶችና ጥሪዎች አይደርሱዎትም።
+notify_update_title	Ghal Bol ተዘምኗል — መልዕክቶችን መቀበል ለመቀጠል ይክፈቱት
+notify_update_body	ዝማኔው Ghal Bolን ዘግቶታል። ለመክፈት እዚህ ይንኩ። ይህን እስኪያደርጉ ድረስ አዲስ መልዕክቶችና ጥሪዎች አይደርሱዎትም።
+biometric_prompt_title	Ghal Bolን ክፈት
+biometric_prompt_subtitle	በባዮሜትሪክ ያረጋግጡ
+biometric_use_password	የይለፍ ቃል ተጠቀም
+
+# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
+fmt_error_detail	{reason} ({detail})
+err_camera	ካሜራውን መጠቀም አልተቻለም።
+err_video	ቪዲዮውን መላክ ወይም ማሳየት አልተቻለም።
+err_sound	ድምፅ መቅዳት ወይም ማጫወት አልተቻለም።
+err_voice_note	የድምፅ መልዕክቱን መቅዳት፣ መላክ ወይም ማጫወት አልተቻለም።
+err_call	ጥሪው መገናኘት ወይም መቀጠል አልቻለም።
+err_file	ፋይሉን መላክ፣ መቀበል ወይም ማስቀመጥ አልተቻለም።
+err_picture	ምስሉን ማንበብ አልተቻለም።
+err_invite	ይህን ግብዣ ማንበብ አልተቻለም።
+err_identity	ማንነትዎን መክፈት ወይም ማስቀመጥ አልተቻለም።
+err_security	የደህንነት ፍተሻ አልተሳካም።
+err_network	ወደ Ghal Bol አውታረ መረብ መድረስ አልተቻለም።
+err_message	መልዕክቱን ማስኬድ አልተቻለም።
+err_storage	በዚህ መሣሪያ ላይ ውሂብ ማንበብ ወይም መጻፍ አልተቻለም።
+err_other	የሆነ ችግር ተፈጥሯል።
+
+# ——— Messages: each text is the exact English the app or engine writes; {name} is a value ———
+msg_algorithm_line	ስልተ ቀመር፦ {name}
+msg_app_password_required	የመተግበሪያ የይለፍ ቃል ያስፈልጋል።
+msg_app_password_too_long	የመተግበሪያ የይለፍ ቃሉ በጣም ረጅም ነው።
+msg_app_namespace_required	የመተግበሪያ የስም ቦታ ያስፈልጋል።
+msg_invalid_app_namespace	የመተግበሪያ የስም ቦታው ትክክል አይደለም።
+msg_too_many_unlock_attempts	በጣም ብዙ የመክፈት ሙከራዎች። ትንሽ ቆይተው እንደገና ይሞክሩ።
+msg_wrong_password	የይለፍ ቃሉ የተሳሳተ ነው፣ ወይም የተቀመጠው ውሂብ ተበላሽቷል።
+msg_biometric_not_available	በባዮሜትሪክ መክፈት አይገኝም።
+msg_biometric_enabled	በባዮሜትሪክ መክፈት ነቅቷል። ከማንነት ገጹ መክፈት ይችላሉ።
+msg_identity_deleted	ማንነቱ ከዚህ መሣሪያ ተሰርዟል
+msg_backup_imported	ምትኬው ገብቷል
+msg_backup_saved_path	በ{path} ተቀምጧል። ይህን ፋይልና የመተግበሪያ የይለፍ ቃልዎን ይያዙ። የቆዩ ምትኬዎች አሁንም የተላኩበትን የይለፍ ቃል ይጠቀማሉ።
+msg_backup_saved_downloads	ወደ ውርዶች እንደ ghalbol-keystore.json ተቀምጧል (በመተግበሪያ ፋይሎች ውስጥም ተይዟል)። ይህን ፋይልና የመተግበሪያ የይለፍ ቃልዎን ይያዙ። የቆዩ ምትኬዎች አሁንም የተላኩበትን የይለፍ ቃል ይጠቀማሉ።
+msg_backup_file_too_large	የምትኬ ፋይሉ ከ{mb} MB በላይ ነው
+msg_backup_paste_too_large	የተለጠፈው ምትኬ ከ{mb} MB በላይ ነው
+msg_paste_keystore_backup	የቁልፍ ማከማቻ JSON ምትኬውን ይለጥፉ።
+msg_not_a_backup_json	ይህ የGhal Bol የቁልፍ ማከማቻ JSON ምትኬ አይመስልም።
+msg_not_a_backup_file	ያ ፋይል የቁልፍ ማከማቻ JSON ምትኬ አይደለም።
+msg_reveal_key_warning	ይህ ቁልፍና የይለፍ ቃልዎ ያለው ማንኛውም ሰው ይህን ማንነት መቆጣጠር ይችላል።
+msg_password_changed	የይለፍ ቃሉ ተቀይሯል። አዲስ ምትኬ ይላኩ። የቆዩ ምትኬዎች አሁንም አሮጌውን የይለፍ ቃል ይጠቀማሉ።
+msg_enter_current_and_new	የአሁኑንና አዲስ የይለፍ ቃል ያስገቡ።
+msg_passwords_do_not_match	አዲሱ የይለፍ ቃልና ማረጋገጫው አይዛመዱም።
+msg_choose_different_password	የተለየ የይለፍ ቃል ይምረጡ።
+msg_still_changing_password	አሁንም የይለፍ ቃል በመቀየር ላይ…
+msg_unlock_to_send	መልዕክቶችን ለመላክ ይክፈቱ።
+msg_unlock_app_to_send	መልዕክቶችን ለመላክ መተግበሪያውን ይክፈቱ።
+msg_select_chat_first	መጀመሪያ ውይይት ይምረጡ
+msg_message_too_long	መልዕክቱ በጣም ረጅም ነው (ከፍተኛው {kb} KB)።
+msg_could_not_load_chat	ውይይቱን መጫን አልተቻለም፦ {error}
+msg_network_error	አውታረ መረብ፦ {error}
+msg_paste_invitation	የግብዣ አገናኝ ይለጥፉ።
+msg_join_in_progress	መቀላቀል አስቀድሞ በሂደት ላይ ነው።
+msg_could_not_start_join	መቀላቀል መጀመር አልተቻለም።
+msg_joined	{key} ተቀላቅለዋል
+msg_contact_added	እውቂያ ታክሏል
+msg_added	ታክሏል
+msg_removed	ተወግዷል
+msg_renamed	ስሙ ተቀይሯል
+msg_blocked	ታግዷል
+msg_unblocked	እገዳው ተነስቷል
+msg_open_chat_first	መጀመሪያ ውይይቱን ይክፈቱ፣ ከዚያ የዚያን እውቂያ ስም ይቀይሩ ወይም ያስወግዱ።
+msg_invitation_link_empty	የግብዣ አገናኙ ባዶ ነው።
+msg_invitation_copied	ግብዣው ተቀድቷል
+msg_invitation_copied_join	ግብዣው ተቀድቷል። በሌላው መሣሪያ ላይ በተቀላቀል ስር ይለጥፉት።
+msg_public_key_copied	ይፋዊ ቁልፉ ተቀድቷል
+msg_point_camera	ካሜራውን ወደ የግብዣ QR ያዙሩ…
+msg_scan_stopped	መቃኘት ቆሟል
+msg_no_picture_chosen	ምንም ምስል አልተመረጠም
+msg_no_picture_was_chosen	ምንም ምስል አልተመረጠም።
+msg_no_file_chosen	ምንም ፋይል አልተመረጠም።
+msg_no_qr_in_picture	በዚያ ምስል ውስጥ የQR ኮድ የለም
+msg_qr_scan_not_available	በዚህ መሣሪያ ላይ QRን በካሜራ መቃኘት አይገኝም
+msg_qr_picture_not_available	በዚህ መሣሪያ ላይ QRን ከምስል ማንበብ አይገኝም
+msg_picture_too_large	ምስሉ ለመቃኘት በጣም ትልቅ ነው።
+msg_picture_resolution_too_high	የምስሉ ጥራት ለመቃኘት በጣም ከፍተኛ ነው።
+msg_empty_picture	ምስሉ ባዶ ነው።
+msg_file_path_not_allowed	ያ የፋይል ዱካ አይፈቀድም።
+msg_chosen_file_too_large	የተመረጠው ፋይል ከ{mb} MB በላይ ነው
+msg_file_queued	ፋይሉ ወረፋ ላይ ነው
+msg_downloading	በማውረድ ላይ
+msg_resent	እንደገና ተልኳል
+msg_opened	ተከፍቷል
+msg_playing	በመጫወት ላይ
+msg_stopped	ቆሟል
+msg_saved_to	ወደ {path} ተቀምጧል
+msg_saved_to_downloads_as	ወደ ውርዶች እንደ {name} ተቀምጧል
+msg_could_not_save_attachment	አባሪውን ማስቀመጥ አልተቻለም፦ {error}
+msg_attachment_missing	የአባሪ ፋይሉ የለም
+msg_attachment_too_large_to_save	የአባሪ ፋይሉ ለማስቀመጥ በጣም ትልቅ ነው
+msg_attachment_too_large	የአባሪ ፋይሉ በጣም ትልቅ ነው።
+msg_attachment_empty	አባሪው ባዶ ነው።
+msg_attachment_offer_expired	አባሪውን የማውረጃ ጊዜ አልፏል።
+msg_attachment_offer_not_found	አባሪው አልተገኘም።
+msg_attachment_fetch_in_progress	አባሪው አስቀድሞ በመውረድ ላይ ነው።
+msg_file_not_on_device	ያ ፋይል እስካሁን በዚህ መሣሪያ ላይ የለም።
+msg_no_failed_to_resend	እንደገና የሚላክ ያልተሳካ መልዕክት የለም።
+msg_recording_too_short	ቅጂው በጣም አጭር ነው
+msg_recording_discarded	ቅጂው ተጥሏል
+msg_recording_empty	ቅጂው ባዶ ነው።
+msg_voice_note_sent	የድምፅ መልዕክት ተልኳል
+msg_microphone_on	ማይክሮፎን በርቷል
+msg_microphone_off	ማይክሮፎን ጠፍቷል
+msg_microphone_unavailable	ማይክሮፎን አይገኝም
+msg_no_microphone	ማይክሮፎን የለም።
+msg_no_speaker	ድምፅ ማጉያ የለም።
+msg_no_output_device	የድምፅ ማውጫ መሣሪያ የለም።
+msg_no_camera	ካሜራ የለም።
+msg_camera_still_stopping	ካሜራው አሁንም በመቆም ላይ ነው — እንደገና ይሞክሩ
+msg_camera_flip_android_only	ካሜራ መቀየር የሚገኘው በAndroid ላይ በቪዲዮ ጥሪ ጊዜ ብቻ ነው
+msg_no_video_camera_to_flip	የሚቀየር ንቁ የቪዲዮ ካሜራ የለም
+msg_no_active_call	ንቁ ጥሪ የለም
+msg_no_active_call_lower	ንቁ ጥሪ የለም።
+msg_no_incoming_call	ገቢ ጥሪ የለም
+msg_no_call_to_accept	የሚቀበሉት ጥሪ የለም።
+msg_no_outgoing_call	ወጪ ጥሪ የለም።
+msg_call_already_active	ከዚህ እውቂያ ጋር አስቀድሞ ንቁ ጥሪ አለ።
+msg_too_many_calls	በጣም ብዙ ንቁ ጥሪዎች አሉ።
+msg_peer_busy	ሌላው ሰው ሥራ ላይ ነው።
+msg_no_connect_session	ከዚህ ሰው ጋር እስካሁን ግንኙነት የለም።
+msg_no_connect_session_wait	ከዚህ ሰው ጋር እስካሁን ግንኙነት የለም — እስኪገናኝ ይጠብቁ።
+msg_message_empty	መልዕክቱ ባዶ ነው።
+msg_message_body_empty	የመልዕክቱ ጽሑፍ ባዶ ነው።
+msg_public_key_invalid	ይፋዊ ቁልፉ ትክክል አይደለም።
+msg_invalid_peer	ይህ ሰው ትክክል አይደለም።
+msg_invalid_recipient	ተቀባዩ ትክክል አይደለም።
+msg_peer_is_self	ራስዎን ማከል አይችሉም።
+msg_not_an_invite	ይህ የGhal Bol ግብዣ አይደለም።
+msg_invite_too_long	የግብዣ አገናኙ በጣም ረጅም ነው።
+msg_not_unlocked	መተግበሪያው አልተከፈተም።
+msg_identity_not_unlocked	ማንነቱ አልተከፈተም።
+msg_delivery_stopped	ማድረሻው ቆሟል።
+msg_p2p_not_running	ቀጥታ ግንኙነቱ እየሠራ አይደለም።
+msg_not_available	አይገኝም።
+msg_status_cleared	ሁኔታው ጸድቷል
+msg_status_saved	ሁኔታው ተቀምጧል፦ {status}
+msg_display_name_cleared	የማሳያ ስሙ ጸድቷል
+msg_display_name_saved	የማሳያ ስሙ ተቀምጧል — አዳዲስ ግብዣዎች ያካትቱታል
+msg_ttl_extended	TTL ተራዝሟል
+msg_no_log_lines	እስካሁን ምዝግብ የለም።
+msg_delivery_mailbox	የማድረሻ የመልዕክት ሳጥን
+msg_delivery_connected	ተገናኝቷል፦ {connected}
+msg_delivery_url	አድራሻ፦ {url}
+msg_delivery_quota	ኮታ፦ {used} / {total} ({percent}%)
+msg_delivery_stored	የተቀመጡ መልዕክቶች፦ {count}
+msg_alternate_path	ወደ Ghal Bol ለመድረስ አማራጭ መንገድ በመጠቀም ላይ።
+msg_no_network	አውታረ መረብ የለም — መሣሪያው መስመር ላይ እስኪሆን ድረስ መልዕክቶች ወረፋ ላይ ይቆያሉ።
+msg_network_blocked_locally	ይህ አውታረ መረብ በአካባቢው የታገደ ይመስላል (የWi‑Fi መግቢያ ወይም DNS)። መልዕክቶች ወረፋ ላይ ይቆያሉ።
+msg_hosts_blocked	የGhal Bol አገልጋዮች በዚህ አውታረ መረብ ላይ የታገዱ ይመስላሉ። Tor ካለ አማራጭ መንገድ በመሞከር ላይ።
+msg_delivery_offline	ማድረሻው ከመስመር ውጭ ነው — መልዕክቱ ወረፋ ላይ ነው፤ የመልዕክት ሳጥኑ ሲገኝ ሌላው ሰው ይደርሰዋል።
+msg_delivery_offline_error	ማድረሻው ከመስመር ውጭ ነው — መልዕክቱ ወረፋ ላይ ነው። {error}
+msg_queued_until_online	መስመር ላይ እስኪሆን ወረፋ ላይ
+msg_banner_incoming	ገቢ ጥሪ · {name}
+msg_banner_calling	ወደ {name} በመደወል ላይ…
+msg_banner_connecting	በመገናኘት ላይ · {name}
+msg_banner_voice	የድምፅ ጥሪ · {name} · ከጫፍ እስከ ጫፍ የተመሰጠረ
+msg_banner_video	የቪዲዮ ጥሪ · {name} · ከጫፍ እስከ ጫፍ የተመሰጠረ
+msg_calling	በመደወል ላይ…
+
+# ——— Chat lines the engine writes (previews, call history, availability) ———
+msg_preview_voice	የድምፅ መልዕክት {time}
+msg_preview_available	አለ
+msg_preview_busy	ሥራ ላይ ነው
+msg_preview_away	የለም
+msg_preview_in_call	ጥሪ ላይ ነው
+msg_call_voice	የድምፅ ጥሪ
+msg_call_video	የቪዲዮ ጥሪ
+msg_call_missed_voice	ያመለጠ የድምፅ ጥሪ
+msg_call_missed_video	ያመለጠ የቪዲዮ ጥሪ
+msg_call_cancelled	{kind} · ተሰርዟል
+msg_call_duration	{kind} · {time}

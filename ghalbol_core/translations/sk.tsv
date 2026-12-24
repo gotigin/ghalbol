@@ -1,0 +1,385 @@
+# Slovak — slovenčina (sk). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Odomknúť
+new_chat	Nový chat
+my_invitation	Moja pozvánka
+join	Pripojiť sa
+contacts	Kontakty
+blocked_short	Blokovaní
+delivery_short	Doručovanie
+app_log	Denník aplikácie
+private_key	Súkromný kľúč
+backup_short	Záloha
+password_short	Heslo
+about_short	O aplikácii
+language	Jazyk
+lock	Zamknúť
+log_out	Odhlásiť sa
+older_messages	Staršie správy
+voice_call	Hlasový hovor
+video_call	Videohovor
+accept	Prijať
+mute	Stlmiť
+end_call	Ukončiť hovor
+block	Blokovať
+voice_note	Hlasová správa
+choose_file_short	Vybrať súbor
+send	Odoslať
+scan_qr	Skenovať QR
+qr_picture	Obrázok s QR
+chats	Chaty
+invite	Pozvať
+settings	Nastavenia
+
+# ——— Sheets ———
+remove	Odstrániť
+share	Zdieľať pozvánku
+paste	Vložiť odkaz na pozvánku
+paste_body	Vložte odkaz ghalbol:// alebo https://ghalbol.com/connect/.
+add	Pridať kontakt podľa verejného kľúča
+add_body	Hosť si uloží verejný kľúč hostiteľa. Hostiteľ nepotrebuje najprv ten váš.
+none	Zatiaľ žiadne kontakty
+blocked	Blokované kontakty
+blocked_empty	Žiadne blokované kontakty. Nižšie vložte verejný kľúč a zablokujte niekoho, kto už je vo vašom zozname.
+blocked_help	Nižšie vložte verejný kľúč a ťuknutím na Prepnúť blokovanie ho odblokujte.
+tap_to_resend	Ťuknutím odošlete znova
+decline	Odmietnuť
+flip_camera	Otočiť kameru
+camera_on	Zapnúť kameru
+camera_off	Vypnúť kameru
+delivery	Schránka doručovania
+log	Denník aplikácie
+key	Súkromný kľúč
+key_body	Nižšie zadajte heslo aplikácie a potom zobrazte kľúč. Robte to len v súkromí.
+backup	Exportovať zálohu
+backup_body	Uloží zašifrované úložisko kľúčov. Na jeho odomknutie na inom zariadení budete stále potrebovať heslo aplikácie.
+password	Zmeniť heslo
+password_body	Zadajte súčasné heslo aplikácie a potom dvakrát nové heslo. Staršie zálohy naďalej používajú staré heslo, preto potom exportujte novú zálohu.
+about	O aplikácii Ghal Bol
+about_body	Komunikátor s koncovým šifrovaním. Každé zariadenie si uchováva vlastnú históriu konverzácií.
+no_status	Stav nie je nastavený
+save_backup	Uložte si zálohu
+save_backup_body	Skôr ako začnete chatovať, uložte zašifrovanú zálohu. Bez nej a bez hesla aplikácie túto identitu nemožno obnoviť.
+back	Späť
+join_go	Pripojiť sa
+add_go	Pridať kontakt
+add_short	Pridať
+toggle	Prepnúť blokovanie
+refresh	Obnoviť
+show_key	Zobraziť kľúč
+save	Uložiť zálohu
+change	Zmeniť heslo
+save_status	Uložiť stav
+speaker	Reproduktor
+speaker_off	Reproduktor vyp.
+must_save	Skôr ako budete pokračovať, uložte zálohu.
+enter_password	Najprv zadajte heslo aplikácie k tejto zálohe.
+choose_file	Vyberte súbor so zálohou úložiska kľúčov.
+press_back_again_exit	Ďalším stlačením Späť aplikáciu ukončíte
+added	Kontakt pridaný
+saved_prefix	Uložené
+
+# ——— Identity screen ———
+create_identity	Vytvoriť identitu
+import_identity	Importovať identitu
+hint_unlock	Zadajte heslo a odomknite toto zariadenie.
+hint_unlock_long	Zadajte heslo a odomknite toto zariadenie. Heslo aplikácie šifruje vašu identitu na tomto zariadení a nikdy sa neposiela na server.
+hint_create	Zvoľte heslo a algoritmus. Heslo aplikácie šifruje vašu identitu na tomto zariadení a nikdy sa neposiela na server.
+hint_import_key	Vložte súkromný kľúč a vyberte jeho algoritmus (secp256k1, ed25519 alebo ecdsa-p256).
+import_existing_key	Importovať existujúci kľúč
+create_new_identity	Vytvoriť novú identitu
+password_hint	Heslo
+private_key_hex	Súkromný kľúč (hex)
+show	Zobraziť
+hide	Skryť
+unlock_with_biometrics	Odomknúť biometrikou
+delete_identity	Odstrániť identitu z tohto zariadenia
+import_keystore_backup	Importovať zálohu úložiska kľúčov
+import_backup_body	Vložte celý JSON úložiska kľúčov (súbor uložený ako ghalbol-keystore.json). Použite rovnaké heslo aplikácie, aké zadávate na obrazovke odomknutia.
+import	Importovať
+choose_keystore_backup	Vyberte zálohu úložiska kľúčov
+still_unlocking	Stále sa odomyká…
+unlocking	Odomykanie…
+waiting_for_biometrics	Čaká sa na biometriku…
+locked_hint	Zadajte heslo a zobrazte chaty. Sieť zostáva pripojená.
+save_backup_first_body	Táto identita existuje len na tomto zariadení, kým neexportujete zašifrovanú zálohu. Uložte ju a súbor uchovávajte spolu s heslom aplikácie.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Hľadať kontakty…
+no_chats_yet	Zatiaľ žiadne chaty
+no_chats_body	Naskenujte QR kód alebo vložte pozvánku a začnite chat 1:1.
+no_matches	Žiadne výsledky
+try_different_search	Skúste hľadať niečo iné.
+select_a_chat	Vyberte chat
+tap_to_open_chat	Ťuknutím otvoríte chat
+you_key	Vy  {key}
+you	Vy
+contact	Kontakt
+unknown	Neznámy
+message	Správa
+no_messages_yet	Zatiaľ žiadne správy
+scan	Skenovať
+trust_unknown_text	Túto osobu ste si zatiaľ nepridali.
+download	Stiahnuť
+open	Otvoriť
+save_short	Uložiť
+file	Súbor
+downloaded	Stiahnuté
+downloading	Sťahovanie…
+tap_download	Ťuknite na Stiahnuť
+playing	Prehráva sa
+voice_note_secs	Hlasová správa  {secs} s
+voice_note_progress	Hlasová správa  {elapsed} / {total}
+release_to_send	{time} · pustite na odoslanie
+unmute	Zrušiť stlmenie
+send_a_file	Odoslať súbor
+joining	Pripájanie…
+contacts_pane_body	Ľudia, s ktorými chatujete. Pridávajte podľa verejného kľúča, premenúvajte alebo odstraňujte. Blokovanie platí len na tomto zariadení.
+nav_contacts	Kontakty — pridanie, premenovanie alebo odstránenie podľa verejného kľúča
+nav_blocked	Blokované kontakty — ľudia, ktorých ste na tomto zariadení zablokovali
+contacts_help_no_chat	Ak chcete kontakt premenovať alebo odstrániť, najprv otvorte jeho chat. Napíšte nové meno do poľa Zobrazované meno a dajte Uložiť; na odstránenie nechajte meno prázdne a dajte Uložiť.
+contacts_help_open_chat	Otvorený chat: {key}\nNapíšte nové meno do poľa Zobrazované meno → Uložiť na premenovanie.\nVymažte meno a dajte Uložiť na odstránenie.
+
+# ——— Invite ———
+invite_pane_body	Zdieľajte svoju pozvánku, aby si hosť mohol uložiť váš verejný kľúč a zavolať vám. Jeho kľúč najprv nepotrebujete.
+show_qr_invitation	Zobraziť QR pozvánku
+copy_invitation_link	Kopírovať odkaz na pozvánku
+copy_public_key	Kopírovať verejný kľúč
+join_someone	Pripojiť sa k niekomu
+nav_paste_invite	Vložiť odkaz na pozvánku alebo URI ghalbol://
+nav_scan_invite	Naskenovať QR pozvánku fotoaparátom
+nav_qr_picture	Pripojiť sa z obrázka s QR — PNG alebo JPEG
+your_qr_invitation	Vaša QR pozvánka
+invite_qr_body	QR kód obsahuje vašu pozvánku https://ghalbol.com (verejný kľúč a zobrazované meno). Druhá osoba ťukne na Pripojiť sa a naskenuje tento kód, alebo vloží odkaz.
+copy_link	Kopírovať odkaz
+invitation_link	Odkaz na pozvánku
+scan_body	Namierte fotoaparát na QR pozvánku Ghal Bol (https://ghalbol.com/connect/… alebo ghalbol://). Živý náhľad je nižšie; skenovanie pokračuje, kým sa pozvánka nenačíta alebo nedáte Späť.
+scan_again	Skenovať znova
+choose_qr_picture	Vyberte obrázok s QR kódom
+pictures	Obrázky
+
+# ——— Settings ———
+your_identity	Vaša identita
+identity_blurb	QR kódy a odkazy na pozvánky obsahujú verejný kľúč vašej identity — nie IP adresy. Keď si vás niekto pridá, aplikácia vás nájde cez koordinačný server, rovnakú sieť Wi‑Fi alebo keď sa k nemu pripojíte.
+identity_detail	Menný priestor: {namespace}\nIdentita (zdieľajte ju):\n{key}
+display_name_title	Zobrazované meno v pozvánkach
+display_name_help	Voliteľné meno, ktoré hostia uvidia po naskenovaní vášho QR kódu. Ukladá sa na tomto zariadení.
+your_name_optional	Vaše meno (voliteľné)
+save_display_name	Uložiť zobrazované meno
+backup_title	Záloha a súkromný kľúč
+nav_show_key	Zobraziť súkromný kľúč
+nav_export_backup	Exportovať zálohu
+nav_change_password	Zmeniť heslo
+enable_biometric_unlock	Zapnúť biometrické odomykanie
+disable_biometric_unlock	Vypnúť biometrické odomykanie
+secret_help	Na zobrazenie tajného kľúča je potrebné heslo aplikácie. Zálohy uchovávajte spolu s heslom.
+nav_language	Jazyk — jazyk zobrazenia tejto aplikácie
+nav_delivery	Schránka doručovania
+nav_log	Denník aplikácie — diagnostika relácie
+nav_about	Dostupnosť a o aplikácii
+language_body	Vyberte jazyk tejto aplikácie. Názvy v pôvodných jazykoch potrebujú pribalené písma.
+current_password	Súčasné heslo
+new_password	Nové heslo
+confirm_new_password	Potvrďte nové heslo
+paste_keystore_backup	Vložte zálohu úložiska kľúčov (JSON)
+public_key	Verejný kľúč
+display_name	Zobrazované meno
+custom_status	Vlastný stav
+status_available	Dostupný
+status_busy	Zaneprázdnený
+status_away	Preč
+status_in_call	Počas hovoru
+clear	Vymazať
+biometric_unlock	Biometrické odomykanie
+biometric_body	Zadajte heslo aplikácie a potvrďte odtlačkom prsta alebo tvárou. Heslo zostáva zašifrované v Android Keystore; heslom môžete odomknúť kedykoľvek.
+enable	Zapnúť
+loading_delivery_mailbox	Načítava sa schránka doručovania…
+extending_ttl	Predlžovanie TTL…
+changing_password	Mení sa heslo…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Nová správa
+notify_voice_message	Hlasová správa
+notify_file	Súbor
+notify_open_app	Otvoriť Ghal Bol
+notify_incoming_call	Prichádzajúci hovor
+notify_calling	Volá {name}
+notify_calling_tap_desktop	Volá {name} — ťuknutím prijmete v Ghal Bol
+notify_unlock_to_receive	Zadajte heslo, aby ste mohli prijímať správy
+notify_boot_title	Ghal Bol je vypnutý — neprijímate správy ani hovory
+notify_boot_body	Telefón sa reštartoval, takže sa Ghal Bol zastavil. Ťuknutím sem ho otvorte a odomknite. Dovtedy k vám nové správy ani hovory nedorazia.
+notify_update_title	Ghal Bol bol aktualizovaný — otvorte ho, aby ste naďalej dostávali správy
+notify_update_body	Aktualizácia Ghal Bol zatvorila. Ťuknutím sem ho otvorte a odomknite. Dovtedy k vám nové správy ani hovory nedorazia.
+biometric_prompt_title	Odomknúť Ghal Bol
+biometric_prompt_subtitle	Potvrďte biometrikou
+biometric_use_password	Použiť heslo
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Fotoaparát sa nedá použiť.
+err_video	Video sa nepodarilo odoslať ani zobraziť.
+err_sound	Zvuk sa nepodarilo nahrať ani prehrať.
+err_voice_note	Hlasovú správu sa nepodarilo nahrať, odoslať ani prehrať.
+err_call	Hovor sa nepodarilo spojiť ani udržať.
+err_file	Súbor sa nepodarilo odoslať, prijať ani uložiť.
+err_picture	Obrázok sa nepodarilo prečítať.
+err_invite	Túto pozvánku sa nepodarilo prečítať.
+err_identity	Vašu identitu sa nepodarilo otvoriť ani uložiť.
+err_security	Bezpečnostná kontrola zlyhala.
+err_network	Nepodarilo sa spojiť so sieťou Ghal Bol.
+err_message	Správu sa nepodarilo spracovať.
+err_storage	Údaje na tomto zariadení sa nedajú čítať ani zapisovať.
+err_other	Niečo sa pokazilo.
+
+# ——— Messages ———
+msg_algorithm_line	Algoritmus: {name}
+msg_app_password_required	Heslo aplikácie je povinné.
+msg_app_password_too_long	Heslo aplikácie je príliš dlhé.
+msg_app_namespace_required	Menný priestor aplikácie je povinný.
+msg_invalid_app_namespace	Neplatný menný priestor aplikácie.
+msg_too_many_unlock_attempts	Príliš veľa pokusov o odomknutie. Skúste to znova o chvíľu.
+msg_wrong_password	Nesprávne heslo, alebo sú uložené údaje poškodené.
+msg_biometric_not_available	Biometrické odomykanie nie je k dispozícii.
+msg_biometric_enabled	Biometrické odomykanie je zapnuté. Môžete odomykať na obrazovke identity.
+msg_identity_deleted	Identita bola z tohto zariadenia odstránená
+msg_backup_imported	Záloha importovaná
+msg_backup_saved_path	Uložené: {path}. Uchovajte tento súbor a heslo aplikácie. Staršie zálohy naďalej používajú heslo, s ktorým boli exportované.
+msg_backup_saved_downloads	Uložené do Stiahnutých ako ghalbol-keystore.json (kópia zostáva aj v súboroch aplikácie). Uchovajte tento súbor a heslo aplikácie. Staršie zálohy naďalej používajú heslo, s ktorým boli exportované.
+msg_backup_file_too_large	Súbor zálohy je väčší ako {mb} MB
+msg_backup_paste_too_large	Vložená záloha je väčšia ako {mb} MB
+msg_paste_keystore_backup	Vložte zálohu úložiska kľúčov (JSON).
+msg_not_a_backup_json	Toto nevyzerá ako záloha úložiska kľúčov Ghal Bol (JSON).
+msg_not_a_backup_file	Tento súbor nie je záloha úložiska kľúčov (JSON).
+msg_reveal_key_warning	Ktokoľvek s týmto kľúčom a vaším heslom môže túto identitu ovládať.
+msg_password_changed	Heslo zmenené. Exportujte novú zálohu. Staršie zálohy naďalej používajú staré heslo.
+msg_enter_current_and_new	Zadajte súčasné heslo a nové heslo.
+msg_passwords_do_not_match	Nové heslo a potvrdenie sa nezhodujú.
+msg_choose_different_password	Zvoľte iné heslo.
+msg_still_changing_password	Heslo sa stále mení…
+msg_unlock_to_send	Na odosielanie správ odomknite.
+msg_unlock_app_to_send	Na odosielanie správ odomknite aplikáciu.
+msg_select_chat_first	Najprv vyberte chat
+msg_message_too_long	Správa je príliš dlhá (max. {kb} KB).
+msg_could_not_load_chat	Chat sa nepodarilo načítať: {error}
+msg_network_error	Sieť: {error}
+msg_paste_invitation	Vložte odkaz na pozvánku.
+msg_join_in_progress	Pripájanie už prebieha.
+msg_could_not_start_join	Pripojenie sa nepodarilo spustiť.
+msg_joined	Pripojené: {key}
+msg_contact_added	Kontakt pridaný
+msg_added	Pridané
+msg_removed	Odstránené
+msg_renamed	Premenované
+msg_blocked	Zablokované
+msg_unblocked	Odblokované
+msg_open_chat_first	Najprv otvorte chat, potom kontakt premenujte alebo odstráňte.
+msg_invitation_link_empty	Odkaz na pozvánku je prázdny.
+msg_invitation_copied	Pozvánka skopírovaná
+msg_invitation_copied_join	Pozvánka skopírovaná. Vložte ju na druhom zariadení v časti Pripojiť sa.
+msg_public_key_copied	Verejný kľúč skopírovaný
+msg_point_camera	Namierte fotoaparát na QR pozvánku…
+msg_scan_stopped	Skenovanie zastavené
+msg_no_picture_chosen	Nie je vybraný žiadny obrázok
+msg_no_picture_was_chosen	Nebol vybraný žiadny obrázok.
+msg_no_file_chosen	Nebol vybraný žiadny súbor.
+msg_no_qr_in_picture	Na obrázku nie je žiadny QR kód
+msg_qr_scan_not_available	Skenovanie QR fotoaparátom nie je na tomto zariadení k dispozícii
+msg_qr_picture_not_available	Čítanie QR z obrázka nie je na tomto zariadení k dispozícii
+msg_picture_too_large	Obrázok je na skenovanie príliš veľký.
+msg_picture_resolution_too_high	Rozlíšenie obrázka je na skenovanie príliš vysoké.
+msg_empty_picture	Obrázok je prázdny.
+msg_file_path_not_allowed	Táto cesta k súboru nie je povolená.
+msg_chosen_file_too_large	Vybraný súbor je väčší ako {mb} MB
+msg_file_queued	Súbor v poradí
+msg_downloading	Sťahovanie
+msg_resent	Odoslané znova
+msg_opened	Otvorené
+msg_playing	Prehráva sa
+msg_stopped	Zastavené
+msg_saved_to	Uložené do {path}
+msg_saved_to_downloads_as	Uložené do Stiahnutých ako {name}
+msg_could_not_save_attachment	Prílohu sa nepodarilo uložiť: {error}
+msg_attachment_missing	Súbor prílohy chýba
+msg_attachment_too_large_to_save	Súbor prílohy je príliš veľký na uloženie
+msg_attachment_too_large	Súbor prílohy je príliš veľký.
+msg_attachment_empty	Príloha je prázdna.
+msg_attachment_offer_expired	Platnosť prílohy vypršala a už sa nedá stiahnuť.
+msg_attachment_offer_not_found	Príloha sa nenašla.
+msg_attachment_fetch_in_progress	Sťahovanie prílohy už prebieha.
+msg_file_not_on_device	Tento súbor ešte nie je na tomto zariadení.
+msg_no_failed_to_resend	Nie je žiadna neodoslaná správa na opätovné odoslanie.
+msg_recording_too_short	Nahrávka je príliš krátka
+msg_recording_discarded	Nahrávka zahodená
+msg_recording_empty	Nahrávka je prázdna.
+msg_voice_note_sent	Hlasová správa odoslaná
+msg_microphone_on	Mikrofón zapnutý
+msg_microphone_off	Mikrofón vypnutý
+msg_microphone_unavailable	Mikrofón nie je k dispozícii
+msg_no_microphone	Nenašiel sa žiadny mikrofón.
+msg_no_speaker	Nenašiel sa žiadny reproduktor.
+msg_no_output_device	Nenašlo sa predvolené zvukové výstupné zariadenie.
+msg_no_camera	Nenašiel sa žiadny fotoaparát.
+msg_camera_still_stopping	Fotoaparát sa ešte vypína — skúste to znova
+msg_camera_flip_android_only	Otočenie kamery je dostupné len v Androide počas videohovoru
+msg_no_video_camera_to_flip	Nie je aktívna kamera, ktorú by sa dalo otočiť
+msg_no_active_call	Žiadny aktívny hovor
+msg_no_active_call_lower	Žiadny aktívny hovor.
+msg_no_incoming_call	Žiadny prichádzajúci hovor
+msg_no_call_to_accept	Nie je žiadny hovor na prijatie.
+msg_no_outgoing_call	Žiadny odchádzajúci hovor.
+msg_call_already_active	S týmto kontaktom už hovor prebieha.
+msg_too_many_calls	Príliš veľa aktívnych hovorov.
+msg_peer_busy	Druhá strana je zaneprázdnená.
+msg_no_connect_session	S touto osobou zatiaľ nie je spojenie.
+msg_no_connect_session_wait	S touto osobou zatiaľ nie je spojenie — počkajte, kým sa spojí.
+msg_message_empty	Správa je prázdna.
+msg_message_body_empty	Text správy je prázdny.
+msg_public_key_invalid	Verejný kľúč nie je platný.
+msg_invalid_peer	Neplatný kontakt.
+msg_invalid_recipient	Neplatný príjemca.
+msg_peer_is_self	Nemôžete pridať vlastnú identitu ako kontakt.
+msg_not_an_invite	Toto nie je pozvánka Ghal Bol.
+msg_invite_too_long	Odkaz na pozvánku je príliš dlhý.
+msg_not_unlocked	Aplikácia nie je odomknutá.
+msg_identity_not_unlocked	Identita nie je odomknutá.
+msg_delivery_stopped	Doručovanie bolo zastavené.
+msg_p2p_not_running	Priame spojenia nebežia.
+msg_not_available	Nie je k dispozícii.
+msg_status_cleared	Stav vymazaný
+msg_status_saved	Stav uložený: {status}
+msg_display_name_cleared	Zobrazované meno vymazané
+msg_display_name_saved	Zobrazované meno uložené — nové pozvánky ho budú obsahovať
+msg_ttl_extended	TTL predĺžené
+msg_no_log_lines	Zatiaľ žiadne záznamy v denníku.
+msg_delivery_mailbox	Schránka doručovania
+msg_delivery_connected	Pripojené: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kvóta: {used} / {total} ({percent} %)
+msg_delivery_stored	Uložené správy: {count}
+msg_alternate_path	K Ghal Bol sa pripájame inou cestou.
+msg_no_network	Žiadna sieť — správy čakajú v poradí, kým zariadenie nebude online.
+msg_network_blocked_locally	Táto sieť vyzerá lokálne blokovaná (prihlásenie do Wi‑Fi alebo DNS). Správy čakajú v poradí.
+msg_hosts_blocked	Servery Ghal Bol vyzerajú v tejto sieti blokované. Skúšame inú cestu, ak je k dispozícii Tor.
+msg_delivery_offline	Doručovanie je offline — správa čaká v poradí; príjemca ju dostane, keď bude schránka dostupná.
+msg_delivery_offline_error	Doručovanie je offline — správa čaká v poradí. {error}
+msg_queued_until_online	V poradí do pripojenia
+msg_banner_incoming	Prichádzajúci hovor · {name}
+msg_banner_calling	Volanie: {name}…
+msg_banner_connecting	Spájanie · {name}
+msg_banner_voice	Hlasový hovor · {name} · Koncovo šifrované
+msg_banner_video	Videohovor · {name} · Koncovo šifrované
+msg_calling	Volanie…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Hlasová správa {time}
+msg_preview_available	Dostupný
+msg_preview_busy	Zaneprázdnený
+msg_preview_away	Preč
+msg_preview_in_call	Počas hovoru
+msg_call_voice	Hlasový hovor
+msg_call_video	Videohovor
+msg_call_missed_voice	Zmeškaný hlasový hovor
+msg_call_missed_video	Zmeškaný videohovor
+msg_call_cancelled	{kind} · zrušený
+msg_call_duration	{kind} · {time}

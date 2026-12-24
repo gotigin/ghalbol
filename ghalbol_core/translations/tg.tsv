@@ -1,0 +1,365 @@
+# Tajik — Тоҷикӣ (tg). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+unlock	Кушодан
+new_chat	Сӯҳбати нав
+my_invitation	Даъватномаи ман
+join	Пайвастан
+contacts	Тамосҳо
+blocked_short	Манъшуда
+delivery_short	Расонидан
+app_log	Сабт
+private_key	Калиди махфӣ
+backup_short	Нусхаи эҳтиётӣ
+password_short	Парол
+about_short	Дар бораи барнома
+language	Забон
+lock	Пӯшидан
+log_out	Баромадан
+older_messages	Паёмҳои пештара
+voice_call	Занги овозӣ
+video_call	Занги видеоӣ
+accept	Қабул
+mute	Хомӯш кардан
+end_call	Анҷоми занг
+block	Манъ кардан
+voice_note	Паёми овозӣ
+choose_file_short	Интихоби файл
+send	Фиристодан
+scan_qr	Скани QR
+qr_picture	Расми QR
+chats	Сӯҳбатҳо
+invite	Даъват
+settings	Танзимот
+remove	Нест кардан
+share	Фиристодани даъватнома
+paste	Гузоштани пайванди даъват
+paste_body	Пайванди ghalbol:// ё https://ghalbol.com/connect/-ро гузоред.
+add	Илова кардани тамос бо калиди оммавӣ
+add_body	Меҳмон калиди оммавии соҳибро нигоҳ медорад. Ба соҳиб аввал калиди шумо лозим нест.
+none	Ҳоло тамосҳо нестанд
+blocked	Тамосҳои манъшуда
+blocked_empty	Тамосҳои манъшуда нестанд. Барои манъ кардани касе аз рӯйхататон калиди оммавии ӯро дар поён гузоред.
+blocked_help	Калиди оммавиро дар поён гузоред ва барои аз манъ баровардан «Манъ / иҷозат»-ро пахш кунед.
+tap_to_resend	Барои аз нав фиристодан пахш кунед
+decline	Рад кардан
+flip_camera	Гардондани камера
+camera_on	Камера фаъол
+camera_off	Камера хомӯш
+delivery	Анбори расонидан
+log	Сабти барнома
+key	Калиди махфӣ
+key_body	Пароли барномаро дар поён ворид кунед, сипас калидро нишон диҳед. Инро танҳо дар ҷои хилват кунед.
+backup	Содироти нусхаи эҳтиётӣ
+backup_body	Анбори рамзгузоришудаи калидҳоро нигоҳ медорад. Барои кушодани он дар дастгоҳи дигар боз пароли барнома лозим аст.
+password	Иваз кардани парол
+password_body	Пароли ҷориро ворид кунед, сипас пароли навро ду бор. Нусхаҳои эҳтиётии кӯҳна пароли кӯҳнаро истифода мебаранд, бинобар ин баъд аз ин нусхаи нав содир кунед.
+about	Дар бораи Ghal Bol
+about_body	Паёмрасони пурра рамзгузоришуда. Ҳар дастгоҳ таърихи сӯҳбати худро нигоҳ медорад.
+no_status	Ҳолат муқаррар нашудааст
+save_backup	Нусхаи эҳтиётиро нигоҳ доред
+save_backup_body	Пеш аз истифодаи сӯҳбат нусхаи эҳтиётии рамзгузоришударо нигоҳ доред. Бе он ва пароли барнома ин ҳувиятро барқарор кардан ғайриимкон аст.
+back	Бозгашт
+join_go	Пайвастан
+add_go	Илова кардани тамос
+add_short	Илова
+toggle	Манъ / иҷозат
+refresh	Навсозӣ
+show_key	Нишон додани калид
+save	Нигоҳ доштани нусха
+change	Иваз кардани парол
+save_status	Нигоҳ доштани ҳолат
+speaker	Баландгӯяк
+speaker_off	Баландгӯяк хомӯш
+must_save	Пеш аз идома нусхаи эҳтиётиро нигоҳ доред.
+enter_password	Аввал пароли барномаро барои ин нусха ворид кунед.
+choose_file	Файли нусхаи эҳтиётии анбори калидҳоро интихоб кунед.
+press_back_again_exit	Барои баромадан боз «Бозгашт»-ро пахш кунед
+added	Тамос илова шуд
+saved_prefix	Нигоҳ дошта шуд
+create_identity	Сохтани ҳувият
+import_identity	Воридоти ҳувият
+hint_unlock	Барои кушодани ин дастгоҳ паролро ворид кунед.
+hint_unlock_long	Барои кушодани ин дастгоҳ паролро ворид кунед. Пароли барнома ҳувияти шуморо дар ин дастгоҳ рамзгузорӣ мекунад ва ҳеҷ гоҳ ба сервер фиристода намешавад.
+hint_create	Парол ва алгоритмро интихоб кунед. Пароли барнома ҳувияти шуморо дар ин дастгоҳ рамзгузорӣ мекунад ва ҳеҷ гоҳ ба сервер фиристода намешавад.
+hint_import_key	Калиди махфиро гузоред ва алгоритми онро интихоб кунед (secp256k1, ed25519 ё ecdsa-p256).
+import_existing_key	Воридоти калиди мавҷуда
+create_new_identity	Сохтани ҳувияти нав
+password_hint	Парол
+private_key_hex	Калиди махфӣ (шонздаҳӣ)
+show	Нишон додан
+hide	Пинҳон кардан
+unlock_with_biometrics	Кушодан бо биометрия
+delete_identity	Нест кардани ҳувият дар ин дастгоҳ
+import_keystore_backup	Воридоти нусхаи анбори калидҳо
+import_backup_body	Матни пурраи JSON-и анбори калидҳоро гузоред (файле, ки ҳамчун ghalbol-keystore.json нигоҳ дошта шудааст). Ҳамон пароли барномаро истифода баред, ки дар экрани кушодан ворид мекунед.
+import	Ворид кардан
+choose_keystore_backup	Нусхаи эҳтиётии анбори калидҳоро интихоб кунед
+still_unlocking	Ҳанӯз кушода мешавад…
+unlocking	Кушода мешавад…
+waiting_for_biometrics	Интизори биометрия…
+locked_hint	Барои дидани сӯҳбатҳо паролро ворид кунед. Шабака пайваст мемонад.
+save_backup_first_body	То содир кардани нусхаи эҳтиётии рамзгузоришуда ин ҳувият танҳо дар ҳамин дастгоҳ мавҷуд аст. Онро нигоҳ доред ва файлу пароли барномаро якҷоя нигоҳ доред.
+search_contacts	Ҷустуҷӯи тамосҳо…
+no_chats_yet	Ҳоло сӯҳбатҳо нестанд
+no_chats_body	Барои оғози сӯҳбати 1:1 QR-ро скан кунед ё даъватномаро гузоред.
+no_matches	Чизе ёфт нашуд
+try_different_search	Ба тарзи дигар ҷустуҷӯ кунед.
+select_a_chat	Сӯҳбатро интихоб кунед
+tap_to_open_chat	Барои кушодани сӯҳбат пахш кунед
+you_key	Шумо  {key}
+you	Шумо
+contact	Тамос
+unknown	Номаълум
+message	Паём
+no_messages_yet	Ҳоло паёмҳо нестанд
+scan	Скан
+trust_unknown_text	Шумо ин шахсро ҳанӯз илова накардаед.
+download	Боргирӣ
+open	Кушодан
+save_short	Нигоҳ доштан
+file	Файл
+downloaded	Боргирӣ шуд
+downloading	Боргирӣ мешавад…
+tap_download	«Боргирӣ»-ро пахш кунед
+playing	Пахш мешавад
+voice_note_secs	Паёми овозӣ  {secs} сон.
+voice_note_progress	Паёми овозӣ  {elapsed} / {total}
+release_to_send	{time} · барои фиристодан раҳо кунед
+unmute	Фаъол кардани садо
+send_a_file	Фиристодани файл
+joining	Пайваст мешавад…
+contacts_pane_body	Одамоне, ки бо онҳо сӯҳбат мекунед. Бо калиди оммавӣ илова кунед, номашонро иваз кунед ё нест кунед. Манъ кардан танҳо дар ҳамин дастгоҳ амал мекунад.
+nav_contacts	Тамосҳо — илова, иваз кардани ном ё нест кардан бо калиди оммавӣ
+nav_blocked	Тамосҳои манъшуда — одамоне, ки дар ин дастгоҳ манъ кардаед
+contacts_help_no_chat	Барои иваз кардани ном ё нест кардани тамос аввал сӯҳбати онро кушоед. Дар «Номи намоишӣ» номи нав нависед ва «Нигоҳ доштан»-ро пахш кунед; барои нест кардан номро холӣ гузоред ва «Нигоҳ доштан»-ро пахш кунед.
+contacts_help_open_chat	Сӯҳбати кушода: {key}\nДар «Номи намоишӣ» номи нав нависед → «Нигоҳ доштан» барои иваз кардани ном.\nНомро тоза кунед ва «Нигоҳ доштан»-ро пахш кунед, то нест шавад.
+invite_pane_body	Даъватномаи худро фиристед, то меҳмон калиди оммавии шуморо нигоҳ дорад ва занг занад. Ба шумо аввал калиди ӯ лозим нест.
+show_qr_invitation	Нишон додани даъватномаи QR
+copy_invitation_link	Нусха бардоштани пайванди даъват
+copy_public_key	Нусха бардоштани калиди оммавӣ
+join_someone	Пайвастан ба касе
+nav_paste_invite	Гузоштани пайванди даъват ё суроғаи ghalbol://
+nav_scan_invite	Скан кардани QR-и даъват бо камера
+nav_qr_picture	Пайвастан аз расми QR — PNG ё JPEG
+your_qr_invitation	Даъватномаи QR-и шумо
+invite_qr_body	QR даъватномаи https://ghalbol.com-и шуморо дар бар мегирад (калиди оммавӣ ва номи намоишӣ). Шахси дигар «Пайвастан»-ро пахш карда, ин кодро скан мекунад ё пайвандро мегузорад.
+copy_link	Нусха бардоштани пайванд
+invitation_link	Пайванди даъват
+scan_body	Камераро ба QR-и даъватномаи Ghal Bol (https://ghalbol.com/connect/… ё ghalbol://) равона кунед. Тасвири зинда дар поён; скан то хондани даъватнома ё пахши «Бозгашт» идома меёбад.
+scan_again	Боз скан кардан
+choose_qr_picture	Интихоби расми QR
+pictures	Расмҳо
+your_identity	Ҳувияти шумо
+identity_blurb	QR ва пайвандҳои даъват калиди оммавии ҳувияти шуморо дар бар мегиранд, на суроғаҳои шабакавиро. Пас аз он ки касе шуморо илова кунад, барнома шуморо тавассути сервери ҳамоҳангсозӣ, ҳамон Wi‑Fi ё ҳангоми пайвастани шумо ба ӯ меёбад.
+identity_detail	Фазои ном: {namespace}\nҲувият (инро фиристед):\n{key}
+display_name_title	Номи намоишӣ дар даъватномаҳо
+display_name_help	Номи ихтиёрӣ, ки меҳмонон ҳангоми скани QR-и шумо мебинанд. Дар ҳамин дастгоҳ нигоҳ дошта мешавад.
+your_name_optional	Номи шумо (ихтиёрӣ)
+save_display_name	Нигоҳ доштани ном
+backup_title	Нусхаи эҳтиётӣ ва калиди махфӣ
+nav_show_key	Нишон додани калиди махфӣ
+nav_export_backup	Содироти нусхаи эҳтиётӣ
+nav_change_password	Иваз кардани парол
+enable_biometric_unlock	Фаъол кардани кушодани биометрӣ
+disable_biometric_unlock	Хомӯш кардани кушодани биометрӣ
+secret_help	Барои дидани калиди махфӣ пароли барнома лозим аст. Нусхаҳои эҳтиётиро бо пароли худ нигоҳ доред.
+nav_language	Забон — забони намоиши барнома
+nav_delivery	Анбори расонидан
+nav_log	Сабти барнома — ташхиси ҷаласа
+nav_about	Ҳолат ва дар бораи барнома
+language_body	Забони ин барномаро интихоб кунед. Барои номҳои аслии забонҳо ҳуруфи дарунсохт лозим аст.
+current_password	Пароли ҷорӣ
+new_password	Пароли нав
+confirm_new_password	Тасдиқи пароли нав
+paste_keystore_backup	Нусхаи JSON-и анбори калидҳоро гузоред
+public_key	Калиди оммавӣ
+display_name	Номи намоишӣ
+custom_status	Ҳолати шахсӣ
+status_available	Дастрас
+status_busy	Банд
+status_away	Дар ҷой нест
+status_in_call	Дар занг
+clear	Тоза кардан
+biometric_unlock	Кушодани биометрӣ
+biometric_body	Пароли барномаро ворид кунед, сипас бо изи ангушт ё рӯй тасдиқ кунед. Пароли шумо дар Android Keystore рамзгузоришуда мемонад; ҳар вақт метавонед бо парол низ кушоед.
+enable	Фаъол кардан
+loading_delivery_mailbox	Қуттии почтаи расонидан бор мешавад…
+extending_ttl	TTL дароз карда мешавад…
+changing_password	Парол иваз мешавад…
+notify_new_message	Паёми нав
+notify_voice_message	Паёми овозӣ
+notify_file	Файл
+notify_open_app	Кушодани Ghal Bol
+notify_incoming_call	Занги воридотӣ
+notify_calling	{name} занг мезанад
+notify_calling_tap_desktop	{name} занг мезанад — барои ҷавоб дар Ghal Bol пахш кунед
+notify_unlock_to_receive	Барои гирифтани паёмҳо паролро ворид кунед
+notify_boot_title	Ghal Bol хомӯш аст — паёмҳо ва зангҳо намерасанд
+notify_boot_body	Телефони шумо аз нав оғоз шуд, бинобар ин Ghal Bol қатъ гардид. Барои кушодан ва аз қулф баровардани он ин ҷоро пахш кунед. То он вақт паёмҳо ва зангҳои нав ба шумо намерасанд.
+notify_update_title	Ghal Bol навсозӣ шуд — барои гирифтани паёмҳо онро кушоед
+notify_update_body	Навсозӣ Ghal Bol-ро баст. Барои кушодан ва аз қулф баровардани он ин ҷоро пахш кунед. То он вақт паёмҳо ва зангҳои нав ба шумо намерасанд.
+biometric_prompt_title	Кушодани Ghal Bol
+biometric_prompt_subtitle	Бо биометрия тасдиқ кунед
+biometric_use_password	Истифодаи парол
+fmt_error_detail	{reason} ({detail})
+err_camera	Камераро истифода бурдан нашуд.
+err_video	Видеоро фиристодан ё нишон додан нашуд.
+err_sound	Садоро сабт ё пахш кардан нашуд.
+err_voice_note	Паёми овозиро сабт, фиристодан ё пахш кардан нашуд.
+err_call	Занг пайваст нашуд ё қатъ гардид.
+err_file	Файлро фиристодан, гирифтан ё нигоҳ доштан нашуд.
+err_picture	Расмро хондан нашуд.
+err_invite	Ин даъватномаро хондан нашуд.
+err_identity	Ҳувияти шуморо кушодан ё нигоҳ доштан нашуд.
+err_security	Санҷиши амният нагузашт.
+err_network	Ба шабакаи Ghal Bol пайваст шудан нашуд.
+err_message	Паёмро коркард кардан нашуд.
+err_storage	Дар ин дастгоҳ хондан ё навиштани маълумот нашуд.
+err_other	Чизе хато шуд.
+msg_algorithm_line	Алгоритм: {name}
+msg_app_password_required	Пароли барнома лозим аст.
+msg_app_password_too_long	Пароли барнома хеле дароз аст.
+msg_app_namespace_required	Фазои номи барнома лозим аст.
+msg_invalid_app_namespace	Фазои номи барнома нодуруст аст.
+msg_too_many_unlock_attempts	Кӯшишҳои кушодан хеле зиёд шуданд. Каме баъд боз кӯшиш кунед.
+msg_wrong_password	Парол нодуруст аст ё маълумоти нигоҳдошташуда вайрон шудааст.
+msg_biometric_not_available	Кушодани биометрӣ дастрас нест.
+msg_biometric_enabled	Кушодани биометрӣ фаъол шуд. Шумо метавонед аз экрани ҳувият кушоед.
+msg_identity_deleted	Ҳувият аз ин дастгоҳ нест карда шуд
+msg_backup_imported	Нусхаи эҳтиётӣ ворид шуд
+msg_backup_saved_path	Нигоҳ дошта шуд: {path}. Ин файл ва пароли барномаро нигоҳ доред. Нусхаҳои кӯҳна пароли ҳангоми содирашон бударо истифода мебаранд.
+msg_backup_saved_downloads	Дар «Боргириҳо» ҳамчун ghalbol-keystore.json нигоҳ дошта шуд (дар файлҳои барнома низ ҳаст). Ин файл ва пароли барномаро нигоҳ доред. Нусхаҳои кӯҳна пароли ҳангоми содирашон бударо истифода мебаранд.
+msg_backup_file_too_large	Файли нусхаи эҳтиётӣ аз {mb} MB калонтар аст
+msg_backup_paste_too_large	Нусхаи гузошташуда аз {mb} MB калонтар аст
+msg_paste_keystore_backup	Нусхаи JSON-и анбори калидҳоро гузоред.
+msg_not_a_backup_json	Ин ба нусхаи JSON-и анбори калидҳои Ghal Bol монанд нест.
+msg_not_a_backup_file	Ин файл нусхаи JSON-и анбори калидҳо нест.
+msg_reveal_key_warning	Ҳар кас, ки ин калид ва пароли шуморо дорад, метавонад ин ҳувиятро идора кунад.
+msg_password_changed	Парол иваз шуд. Нусхаи эҳтиётии нав содир кунед. Нусхаҳои кӯҳна пароли кӯҳнаро истифода мебаранд.
+msg_enter_current_and_new	Пароли ҷорӣ ва пароли навро ворид кунед.
+msg_passwords_do_not_match	Пароли нав ва тасдиқи он мувофиқ нестанд.
+msg_choose_different_password	Пароли дигар интихоб кунед.
+msg_still_changing_password	Парол ҳанӯз иваз мешавад…
+msg_unlock_to_send	Барои фиристодани паём қулфро кушоед.
+msg_unlock_app_to_send	Барои фиристодани паём барномаро кушоед.
+msg_select_chat_first	Аввал сӯҳбатро интихоб кунед
+msg_message_too_long	Паём хеле дароз аст (ҳадди аксар {kb} KB).
+msg_could_not_load_chat	Сӯҳбатро бор кардан нашуд: {error}
+msg_network_error	Шабака: {error}
+msg_paste_invitation	Пайванди даъватро гузоред.
+msg_join_in_progress	Пайвастан аллакай идома дорад.
+msg_could_not_start_join	Пайвастанро оғоз кардан нашуд.
+msg_joined	Пайваст шуд: {key}
+msg_contact_added	Тамос илова шуд
+msg_added	Илова шуд
+msg_removed	Нест шуд
+msg_renamed	Ном иваз шуд
+msg_blocked	Манъ шуд
+msg_unblocked	Аз манъ бароварда шуд
+msg_open_chat_first	Аввал сӯҳбатро кушоед, сипас номи он тамосро иваз кунед ё нест кунед.
+msg_invitation_link_empty	Пайванди даъват холӣ аст.
+msg_invitation_copied	Даъватнома нусха бардошта шуд
+msg_invitation_copied_join	Даъватнома нусха бардошта шуд. Онро дар дастгоҳи дигар дар бахши «Пайвастан» гузоред.
+msg_public_key_copied	Калиди оммавӣ нусха бардошта шуд
+msg_point_camera	Камераро ба QR-и даъватнома равона кунед…
+msg_scan_stopped	Скан қатъ шуд
+msg_no_picture_chosen	Расм интихоб нашуд
+msg_no_picture_was_chosen	Ягон расм интихоб нашуд.
+msg_no_file_chosen	Ягон файл интихоб нашуд.
+msg_no_qr_in_picture	Дар ин расм коди QR нест
+msg_qr_scan_not_available	Скани QR бо камера дар ин дастгоҳ дастрас нест
+msg_qr_picture_not_available	Хондани расми QR дар ин дастгоҳ дастрас нест
+msg_picture_too_large	Расм барои скан хеле калон аст.
+msg_picture_resolution_too_high	Ҳалли расм барои скан хеле баланд аст.
+msg_empty_picture	Расм холӣ аст.
+msg_file_path_not_allowed	Ин роҳи файл иҷозат дода намешавад.
+msg_chosen_file_too_large	Файли интихобшуда аз {mb} MB калонтар аст
+msg_file_queued	Файл ба навбат гузошта шуд
+msg_downloading	Боргирӣ мешавад
+msg_resent	Аз нав фиристода шуд
+msg_opened	Кушода шуд
+msg_playing	Пахш мешавад
+msg_stopped	Қатъ шуд
+msg_saved_to	Нигоҳ дошта шуд: {path}
+msg_saved_to_downloads_as	Дар «Боргириҳо» ҳамчун {name} нигоҳ дошта шуд
+msg_could_not_save_attachment	Замимаро нигоҳ доштан нашуд: {error}
+msg_attachment_missing	Файли замима мавҷуд нест
+msg_attachment_too_large_to_save	Файли замима барои нигоҳ доштан хеле калон аст
+msg_attachment_too_large	Файли замима хеле калон аст.
+msg_attachment_empty	Замима холӣ аст.
+msg_attachment_offer_expired	Мӯҳлати гирифтани замима гузашт.
+msg_attachment_offer_not_found	Замима ёфт нашуд.
+msg_attachment_fetch_in_progress	Замима аллакай боргирӣ мешавад.
+msg_file_not_on_device	Ин файл ҳанӯз дар ин дастгоҳ нест.
+msg_no_failed_to_resend	Паёме барои аз нав фиристодан нест.
+msg_recording_too_short	Сабт хеле кӯтоҳ аст
+msg_recording_discarded	Сабт бекор карда шуд
+msg_recording_empty	Сабт холӣ аст.
+msg_voice_note_sent	Паёми овозӣ фиристода шуд
+msg_microphone_on	Микрофон фаъол
+msg_microphone_off	Микрофон хомӯш
+msg_microphone_unavailable	Микрофон дастрас нест
+msg_no_microphone	Микрофон ёфт нашуд.
+msg_no_speaker	Баландгӯяк ёфт нашуд.
+msg_no_output_device	Дастгоҳи баромади садо ёфт нашуд.
+msg_no_camera	Камера ёфт нашуд.
+msg_camera_still_stopping	Камера ҳанӯз қатъ мешавад — боз кӯшиш кунед
+msg_camera_flip_android_only	Гардондани камера танҳо дар Android ҳангоми занги видеоӣ дастрас аст
+msg_no_video_camera_to_flip	Камераи фаъоли видео барои гардондан нест
+msg_no_active_call	Занги фаъол нест
+msg_no_active_call_lower	Занги фаъол нест.
+msg_no_incoming_call	Занги воридотӣ нест
+msg_no_call_to_accept	Занге барои қабул нест.
+msg_no_outgoing_call	Занги содиротӣ нест.
+msg_call_already_active	Бо ин тамос аллакай занг идома дорад.
+msg_too_many_calls	Зангҳои фаъол хеле зиёданд.
+msg_peer_busy	Шахси дигар банд аст.
+msg_no_connect_session	Бо ин шахс ҳанӯз пайвастшавӣ нест.
+msg_no_connect_session_wait	Бо ин шахс ҳанӯз пайвастшавӣ нест — то пайваст шудан интизор шавед.
+msg_message_empty	Паём холӣ аст.
+msg_message_body_empty	Матни паём холӣ аст.
+msg_public_key_invalid	Калиди оммавӣ нодуруст аст.
+msg_invalid_peer	Тамос нодуруст аст.
+msg_invalid_recipient	Гиранда нодуруст аст.
+msg_peer_is_self	Шумо худатонро ҳамчун тамос илова карда наметавонед.
+msg_not_an_invite	Ин даъватномаи Ghal Bol нест.
+msg_invite_too_long	Пайванди даъват хеле дароз аст.
+msg_not_unlocked	Барнома ҳанӯз кушода нашудааст.
+msg_identity_not_unlocked	Ҳувият ҳанӯз кушода нашудааст.
+msg_delivery_stopped	Расонидан қатъ шуд.
+msg_p2p_not_running	Пайвасти мустақим кор намекунад.
+msg_not_available	Дастрас нест.
+msg_status_cleared	Ҳолат тоза шуд
+msg_status_saved	Ҳолат нигоҳ дошта шуд: {status}
+msg_display_name_cleared	Номи намоишӣ тоза шуд
+msg_display_name_saved	Номи намоишӣ нигоҳ дошта шуд — даъватномаҳои нав онро дар бар мегиранд
+msg_ttl_extended	TTL дароз карда шуд
+msg_no_log_lines	Ҳоло сабтҳо нестанд.
+msg_delivery_mailbox	Қуттии почтаи расонидан
+msg_delivery_connected	Пайваст: {connected}
+msg_delivery_url	Суроға: {url}
+msg_delivery_quota	Ҳаҷм: {used} / {total} ({percent}%)
+msg_delivery_stored	Паёмҳои нигоҳдошташуда: {count}
+msg_alternate_path	Барои расидан ба Ghal Bol роҳи дигар истифода мешавад.
+msg_no_network	Шабака нест — паёмҳо то пайваст шудани дастгоҳ дар навбат мемонанд.
+msg_network_blocked_locally	Ба назар ин шабака дар маҳал баста шудааст (вуруд ба Wi‑Fi ё DNS). Паёмҳо дар навбат мемонанд.
+msg_hosts_blocked	Ба назар серверҳои Ghal Bol дар ин шабака баста шудаанд. Агар Tor дастрас бошад, роҳи дигар санҷида мешавад.
+msg_delivery_offline	Хидмати расонидан дастрас нест — паём дар навбат аст; вақте ки қуттии почта дастрас шавад, гиранда онро мегирад.
+msg_delivery_offline_error	Хидмати расонидан дастрас нест — паём дар навбат аст. {error}
+msg_queued_until_online	То пайваст шудан дар навбат
+msg_banner_incoming	Занги воридотӣ · {name}
+msg_banner_calling	Занг ба {name}…
+msg_banner_connecting	Пайваст мешавад · {name}
+msg_banner_voice	Занги овозӣ · {name} · Пурра рамзгузоришуда
+msg_banner_video	Занги видеоӣ · {name} · Пурра рамзгузоришуда
+msg_calling	Занг зада мешавад…
+msg_preview_voice	Паёми овозӣ {time}
+msg_preview_available	Дастрас
+msg_preview_busy	Банд
+msg_preview_away	Дар ҷой нест
+msg_preview_in_call	Дар занг
+msg_call_voice	Занги овозӣ
+msg_call_video	Занги видеоӣ
+msg_call_missed_voice	Занги овозии ҷавобнадода
+msg_call_missed_video	Занги видеоии ҷавобнадода
+msg_call_cancelled	{kind} · бекор шуд
+msg_call_duration	{kind} · {time}

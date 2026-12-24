@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+# Apply Gotigin Android UX bridges onto the Makepad git checkout used by Ghalbol
+# (rev 1f60033 under ~/.cargo/git/checkouts). Idempotent.
+# Called from build_android_app.sh / android-dev before cargo-makepad packages.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REV="${GHALBOL_MAKEPAD_REV:-1f60033ed3b1158cb7bf93accf1c91e0166c9373}"
+PATCHES="$ROOT/patches/makepad"
+CHECKOUTS="${CARGO_HOME:-$HOME/.cargo}/git/checkouts"
+
+MAKEPAD_ROOT=""
+for d in "$CHECKOUTS"/makepad-*/"${REV:0:7}"*; do
+  if [[ -d "$d/platform" ]]; then
+    MAKEPAD_ROOT="$d"
+    break
+  fi
+done
+# Prefer exact short hash folder name used by cargo
+if [[ -z "$MAKEPAD_ROOT" && -d "$CHECKOUTS/makepad-ec2f134f34cd9f98/1f60033" ]]; then
+  MAKEPAD_ROOT="$CHECKOUTS/makepad-ec2f134f34cd9f98/1f60033"
+fi
+if [[ -z "$MAKEPAD_ROOT" || ! -d "$MAKEPAD_ROOT" ]]; then
+  echo "warn: Makepad checkout for $REV not found — skip UX bridge" >&2
+  exit 0
+fi
+
+echo "Ghalbol Android UX bridge → $MAKEPAD_ROOT"
+
+# Rust patches (best-effort; may already be applied by hand)
+# rtl_cluster_order_layouter: right-to-left text (Arabic, Urdu, Persian, Hebrew…) must not panic in
+# Selectable / TextInput cursor maths (glyph clusters come in visual, descending order).
+for name in mouse_back_button android_slug_msdf_first_paint android_back_and_shader_ghalbol_1f60033 rtl_cluster_order_layouter; do
+  p="$PATCHES/${name}.rs.patch"
+  [[ -f "$p" ]] || continue
+  if git -C "$MAKEPAD_ROOT" apply --reverse --check "$p" >/dev/null 2>&1; then
+    echo "  $name already applied"
+  elif git -C "$MAKEPAD_ROOT" apply --check "$p" >/dev/null 2>&1; then
+    git -C "$MAKEPAD_ROOT" apply "$p"
+    echo "  applied $name"
+  else
+    echo "  warn: $name does not apply cleanly (may already be hand-ported)" >&2
+  fi
+done
+
+JAVA="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadActivity.java"
+[[ -f "$JAVA" ]] || { echo "warn: MakepadActivity.java missing" >&2; exit 0; }
+
+# moveTaskToBackFromNative
+if ! grep -qF 'moveTaskToBackFromNative' "$JAVA"; then
+  # Insert after onBackPressed (its closing brace follows the MakepadNative call).
+  if grep -qF '        MakepadNative.onBackPressed();' "$JAVA"; then
+    awk -v snip="$PATCHES/MakepadActivity-move-task-back.java" '
+      { print }
+      /^        MakepadNative\.onBackPressed\(\);$/ { armed = 1; next }
+      armed && /^    }$/ { while ((getline l < snip) > 0) print l; armed = 0 }
+    ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
+    echo "  injected moveTaskToBackFromNative"
+  else
+    echo "  warn: onBackPressed anchor missing" >&2
+  fi
+else
+  echo "  moveTaskToBackFromNative already present"
+fi
+
+# Shader compile screen Java + register
+SHADER_DST="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadShaderCompileScreen.java"
+if [[ -f "$PATCHES/MakepadShaderCompileScreen.java" ]]; then
+  cp "$PATCHES/MakepadShaderCompileScreen.java" "$SHADER_DST"
+fi
+RES_VALUES="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/res/values"
+mkdir -p "$RES_VALUES"
+for xml in makepad_shader_compile_colors.xml makepad_shader_compile_strings.xml; do
+  [[ -f "$PATCHES/$xml" ]] && cp "$PATCHES/$xml" "$RES_VALUES/$xml"
+done
+COMPILE_RS="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/compile.rs"
+if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'MakepadShaderCompileScreen.java' "$COMPILE_RS"; then
+  sed -i 's|makepad_java_classes_dir.join("MakepadActivity.java"),|makepad_java_classes_dir.join("MakepadActivity.java"),\n        makepad_java_classes_dir.join("MakepadShaderCompileScreen.java"),|' "$COMPILE_RS"
+  echo "  registered MakepadShaderCompileScreen.java"
+fi
+
+# Minimal showShaderCompileScreen if missing (full Kumkaj latch may need newer Activity)
+if ! grep -qF 'showShaderCompileScreen' "$JAVA"; then
+  # Fields beside the cover overlay, then the methods before onBackPressed.
+  if ! grep -qF mIsCoverWaitingForFirstFrame "$JAVA" && grep -qF '    private FrameLayout mSurfaceCoverOverlay;' "$JAVA"; then
+    sed -i 's|^    private FrameLayout mSurfaceCoverOverlay;$|    private FrameLayout mSurfaceCoverOverlay;\n    private boolean mIsCoverWaitingForFirstFrame = false;\n    private MakepadShaderCompileScreen mShaderCompileScreen;\n    private int mAppBackgroundColor = 0xFFF5F5F5;|' "$JAVA"
+  fi
+  if grep -qF '    public void onBackPressed()' "$JAVA"; then
+    awk -v snip="$PATCHES/MakepadActivity-shader-compile-minimal.java" '
+      index($0, "    public void onBackPressed()") == 1 && !done { while ((getline l < snip) > 0) print l; done = 1 }
+      { print }
+    ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
+    echo "  injected showShaderCompileScreen"
+  else
+    echo "  showShaderCompileScreen skip/present"
+  fi
+else
+  echo "  showShaderCompileScreen already present"
+fi
+
+# Ensure cover starts visible for cold first frame when possible
+if grep -qF 'mSurfaceCoverOverlay.setVisibility(View.GONE);' "$JAVA" \
+  && ! grep -qF 'mIsCoverWaitingForFirstFrame = true;' "$JAVA"; then
+  sed -i 's|mSurfaceCoverOverlay.setVisibility(View.GONE);|mSurfaceCoverOverlay.setVisibility(View.VISIBLE);\n        mIsCoverWaitingForFirstFrame = true;|' "$JAVA" || true
+  echo "  armed cover VISIBLE on create (best-effort)"
+fi
+
+# Biometric helper + boot receiver
+for j in GhalbolBiometricHelper.java GhalbolBootReceiver.java; do
+  if [[ -f "$PATCHES/$j" ]]; then
+    cp "$PATCHES/$j" "$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/$j"
+    echo "  copied $j"
+  fi
+done
+if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'GhalbolBiometricHelper.java' "$COMPILE_RS"; then
+  sed -i 's|makepad_java_classes_dir.join("MakepadActivity.java"),|makepad_java_classes_dir.join("MakepadActivity.java"),\n        makepad_java_classes_dir.join("GhalbolBiometricHelper.java"),\n        makepad_java_classes_dir.join("GhalbolBootReceiver.java"),|' "$COMPILE_RS"
+  echo "  registered Ghalbol biometric + boot Java"
+fi
+
+echo "Ghalbol Android UX bridge done."

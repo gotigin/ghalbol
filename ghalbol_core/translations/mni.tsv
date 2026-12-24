@@ -1,0 +1,385 @@
+# Manipuri — ꯃꯤꯇꯩꯂꯣꯟ (mni). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	ꯍꯥꯡꯗꯣꯛꯎ
+new_chat	ꯑꯅꯧꯕ ꯆꯦꯠ
+my_invitation	ꯑꯩꯒꯤ ꯏꯅꯚꯥꯏꯠ
+join	ꯁꯔꯨꯛ ꯌꯥꯎ
+contacts	ꯀꯟꯇꯦꯛꯁꯤꯡ
+blocked_short	ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕ
+delivery_short	ꯗꯦꯂꯤꯚꯔꯤ
+app_log	ꯑꯦꯞ ꯂꯣꯒ
+private_key	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ
+backup_short	ꯕꯦꯛꯑꯞ
+password_short	ꯄꯥꯁꯋꯥꯔꯗ
+about_short	ꯃꯔꯃꯗ
+language	ꯂꯣꯟ
+lock	ꯊꯤꯡꯕꯤꯌꯨ
+log_out	ꯂꯣꯒ ꯑꯥꯎꯠ
+older_messages	ꯑꯔꯤꯕ ꯃꯦꯁꯦꯖꯁꯤꯡ
+voice_call	ꯚꯣꯏꯁ ꯀꯣꯜ
+video_call	ꯚꯤꯗꯤꯑꯣ ꯀꯣꯜ
+accept	ꯂꯧꯎ
+mute	ꯈꯣꯟꯖꯦꯜ ꯊꯤꯡꯎ
+end_call	ꯀꯣꯜ ꯂꯣꯏꯁꯤꯟꯎ
+block	ꯕ꯭ꯂꯣꯛ ꯇꯧ
+voice_note	ꯚꯣꯏꯁ ꯅꯣꯠ
+choose_file_short	ꯐꯥꯏꯜ ꯈꯅꯎ
+send	ꯊꯥꯎ
+scan_qr	QR ꯁ꯭ꯀꯦꯟ
+qr_picture	QR ꯃꯃꯤ
+chats	ꯆꯦꯠꯁꯤꯡ
+invite	ꯏꯅꯚꯥꯏꯠ
+settings	ꯁꯦꯝꯐꯝ
+
+# ——— Sheets ———
+remove	ꯂꯧꯊꯣꯛꯎ
+share	ꯏꯅꯚꯥꯏꯠ ꯁꯦꯌꯔ ꯇꯧ
+paste	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯄꯦꯁ꯭ꯠ ꯇꯧ
+paste_body	ghalbol:// ꯅꯠꯇ꯭ꯔꯒ https://ghalbol.com/connect/ ꯂꯤꯡꯛ ꯑꯃ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
+add	ꯄꯕ꯭ꯂꯤꯛ ꯀꯤꯅ ꯀꯟꯇꯦꯛ ꯍꯥꯞꯆꯤꯟꯎ
+add_body	ꯒꯦꯁ꯭ꯠꯅ ꯍꯣꯁ꯭ꯠꯀꯤ ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯊꯝꯃꯤ꯫ ꯍꯣꯁ꯭ꯠꯅ ꯅꯍꯥꯛꯀꯤ ꯀꯤ ꯃꯃꯥꯡꯗ ꯃꯊꯧ ꯇꯥꯗꯦ꯫
+none	ꯀꯟꯇꯦꯛ ꯑꯃꯠꯇ ꯂꯩꯗ꯭ꯔꯤ
+blocked	ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕ ꯀꯟꯇꯦꯛꯁꯤꯡ
+blocked_empty	ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕ ꯀꯟꯇꯦꯛ ꯑꯃꯠꯇ ꯂꯩꯇꯦ꯫ ꯅꯍꯥꯛꯀꯤ ꯂꯤꯁ꯭ꯇꯇ ꯂꯩꯔꯕ ꯃꯤ ꯑꯃ ꯕ꯭ꯂꯣꯛ ꯇꯧꯅꯕ ꯃꯈꯥꯗ ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯑꯃ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
+blocked_help	ꯃꯈꯥꯗ ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯑꯃ ꯄꯦꯁ꯭ꯠ ꯇꯧꯔꯒ ꯕ꯭ꯂꯣꯛ ꯂꯧꯊꯣꯛꯅꯕ ꯕ꯭ꯂꯣꯛ / ꯍꯥꯡꯗꯣꯛ ꯅꯝꯃꯨ꯫
+tap_to_resend	ꯑꯃꯨꯛ ꯍꯟꯅ ꯊꯥꯅꯕ ꯅꯝꯃꯨ
+decline	ꯌꯥꯗꯦ
+flip_camera	ꯀꯦꯃꯦꯔꯥ ꯍꯣꯡꯎ
+camera_on	ꯀꯦꯃꯦꯔꯥ ꯍꯥꯡꯗꯣꯛꯎ
+camera_off	ꯀꯦꯃꯦꯔꯥ ꯊꯤꯡꯎ
+delivery	ꯗꯦꯂꯤꯚꯔꯤ ꯊꯝꯐꯝ
+log	ꯑꯦꯞ ꯂꯣꯒ
+key	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ
+key_body	ꯃꯈꯥꯗ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯀꯤ ꯎꯠꯎ꯫ ꯃꯁꯤ ꯑꯇꯣꯞꯄ ꯃꯤ ꯂꯩꯇꯕ ꯃꯐꯃꯗꯈꯛ ꯇꯧ꯫
+backup	ꯕꯦꯛꯑꯞ ꯊꯣꯛꯎ
+backup_body	ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ ꯀꯤꯁ꯭ꯇꯣꯔ ꯊꯝꯃꯤ꯫ ꯑꯇꯣꯞꯄ ꯗꯤꯚꯥꯏꯁꯇ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯍꯧꯖꯤꯛꯁꯨ ꯃꯊꯧ ꯇꯥꯏ꯫
+password	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯎ
+password_body	ꯍꯧꯖꯤꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯅꯤꯔꯛ ꯏꯕꯤꯌꯨ꯫ ꯑꯔꯤꯕ ꯕꯦꯛꯑꯞꯁꯤꯡ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯑꯔꯤꯕ ꯄꯥꯁꯋꯥꯔꯗꯃꯛ ꯃꯊꯧ ꯇꯥꯔꯤ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯃꯁꯤꯒꯤ ꯃꯇꯨꯡꯗ ꯑꯅꯧꯕ ꯕꯦꯛꯑꯞ ꯊꯣꯛꯎ꯫
+about	Ghal Bol ꯒꯤ ꯃꯔꯃꯗ
+about_body	ꯑꯦꯟꯗ-ꯇꯨ-ꯑꯦꯟꯗ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ ꯃꯦꯁꯦꯟꯖꯔ꯫ ꯗꯤꯚꯥꯏꯁ ꯈꯨꯗꯤꯡꯃꯛꯅ ꯃꯁꯥꯒꯤ ꯆꯦꯠꯀꯤ ꯔꯦꯀꯣꯔꯗ ꯃꯁꯥꯅ ꯊꯝꯃꯤ꯫
+no_status	ꯁ꯭ꯇꯦꯇꯁ ꯂꯩꯇꯦ
+save_backup	ꯅꯍꯥꯛꯀꯤ ꯕꯦꯛꯑꯞ ꯊꯝꯃꯨ
+save_backup_body	ꯆꯦꯠ ꯁꯤꯖꯤꯟꯅꯗ꯭ꯔꯤꯉꯩꯗ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ ꯕꯦꯛꯑꯞ ꯊꯝꯃꯨ꯫ ꯃꯁꯤ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯌꯥꯎꯗꯅ ꯃꯁꯛ ꯑꯁꯤ ꯑꯃꯨꯛ ꯍꯟꯅ ꯐꯪꯕ ꯉꯃꯗꯦ꯫
+back	ꯍꯟꯖꯤꯜꯂꯨ
+join_go	ꯁꯔꯨꯛ ꯌꯥꯎ
+add_go	ꯀꯟꯇꯦꯛ ꯍꯥꯞꯆꯤꯟꯎ
+add_short	ꯍꯥꯞꯆꯤꯟꯎ
+toggle	ꯕ꯭ꯂꯣꯛ / ꯍꯥꯡꯗꯣꯛ
+refresh	ꯑꯅꯧ ꯇꯧꯕꯤꯌꯨ
+show_key	ꯀꯤ ꯎꯠꯎ
+save	ꯕꯦꯛꯑꯞ ꯊꯝꯃꯨ
+change	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯎ
+save_status	ꯁ꯭ꯇꯦꯇꯁ ꯊꯝꯃꯨ
+speaker	ꯁ꯭ꯄꯤꯀꯔ
+speaker_off	ꯁ꯭ꯄꯤꯀꯔ ꯊꯤꯡꯎ
+must_save	ꯃꯈꯥ ꯆꯠꯊꯗ꯭ꯔꯤꯉꯩꯗ ꯕꯦꯛꯑꯞ ꯊꯝꯃꯨ꯫
+enter_password	ꯕꯦꯛꯑꯞ ꯑꯁꯤꯒꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯍꯥꯅꯕꯗ ꯏꯕꯤꯌꯨ꯫
+choose_file	ꯀꯤꯁ꯭ꯇꯣꯔ ꯕꯦꯛꯑꯞ ꯐꯥꯏꯜ ꯑꯃ ꯈꯅꯕꯤꯌꯨ꯫
+press_back_again_exit	ꯊꯣꯛꯅꯕ ꯍꯟꯖꯤꯜꯂꯨ ꯑꯃꯨꯛ ꯅꯝꯃꯨ
+added	ꯀꯟꯇꯦꯛ ꯍꯥꯞꯆꯤꯟꯂꯦ
+saved_prefix	ꯊꯃꯂꯦ
+
+# ——— Identity screen ———
+create_identity	ꯃꯁꯛ ꯁꯦꯝꯕꯤꯌꯨ
+import_identity	ꯃꯁꯛ ꯏꯝꯄꯣꯔꯠ ꯇꯧ
+hint_unlock	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫
+hint_unlock_long	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗꯅ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯏ ꯑꯃꯁꯨꯡ ꯁꯥꯔꯚꯔ ꯑꯃꯠꯇꯗ ꯊꯥꯗꯦ꯫
+hint_create	ꯄꯥꯁꯋꯥꯔꯗ ꯑꯃꯁꯨꯡ ꯑꯦꯂꯒꯣꯔꯤꯊꯝ ꯈꯅꯕꯤꯌꯨ꯫ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗꯅ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯏ ꯑꯃꯁꯨꯡ ꯁꯥꯔꯚꯔ ꯑꯃꯠꯇꯗ ꯊꯥꯗꯦ꯫
+hint_import_key	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ ꯑꯃ ꯄꯦꯁ꯭ꯠ ꯇꯧꯔꯒ ꯃꯁꯤꯒꯤ ꯑꯦꯂꯒꯣꯔꯤꯊꯝ (secp256k1, ed25519, ꯅꯠꯇ꯭ꯔꯒ ecdsa-p256) ꯈꯅꯕꯤꯌꯨ꯫
+import_existing_key	ꯂꯩꯔꯤꯕ ꯀꯤ ꯏꯝꯄꯣꯔꯠ ꯇꯧ
+create_new_identity	ꯑꯅꯧꯕ ꯃꯁꯛ ꯁꯦꯝꯕꯤꯌꯨ
+password_hint	ꯄꯥꯁꯋꯥꯔꯗ
+private_key_hex	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ (ꯍꯦꯛꯁ)
+show	ꯎꯠꯎ
+hide	ꯂꯣꯠꯎ
+unlock_with_biometrics	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛꯅ ꯍꯥꯡꯗꯣꯛꯎ
+delete_identity	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯃꯁꯛ ꯂꯧꯊꯣꯛꯎ
+import_keystore_backup	ꯀꯤꯁ꯭ꯇꯣꯔ ꯕꯦꯛꯑꯞ ꯏꯝꯄꯣꯔꯠ ꯇꯧ
+import_backup_body	ꯀꯤꯁ꯭ꯇꯣꯔ JSON ꯄꯨꯝꯅꯃꯛ (ghalbol-keystore.json ꯍꯥꯌꯅ ꯊꯃꯈꯤꯕ ꯐꯥꯏꯜ ꯑꯗꯨ) ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫ ꯍꯥꯡꯗꯣꯛꯄꯒꯤ ꯁ꯭ꯀ꯭ꯔꯤꯟꯗ ꯏꯕ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯗꯨꯃꯛ ꯁꯤꯖꯤꯟꯅꯕꯤꯌꯨ꯫
+import	ꯏꯝꯄꯣꯔꯠ
+choose_keystore_backup	ꯅꯍꯥꯛꯀꯤ ꯀꯤꯁ꯭ꯇꯣꯔ ꯕꯦꯛꯑꯞ ꯈꯅꯕꯤꯌꯨ
+still_unlocking	ꯍꯧꯖꯤꯛꯁꯨ ꯍꯥꯡꯗꯣꯛꯂꯤ…
+unlocking	ꯍꯥꯡꯗꯣꯛꯂꯤ…
+waiting_for_biometrics	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯉꯥꯏꯔꯤ…
+locked_hint	ꯆꯦꯠꯁꯤꯡ ꯎꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫ ꯅꯦꯠꯋꯥꯔꯛ ꯃꯈꯥ ꯆꯠꯂꯤ꯫
+save_backup_first_body	ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ ꯕꯦꯛꯑꯞ ꯊꯣꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯃꯁꯛ ꯑꯁꯤ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯈꯛꯇ ꯂꯩ꯫ ꯃꯁꯤ ꯊꯝꯃꯨ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯐꯥꯏꯜ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯄꯨꯟꯅ ꯊꯝꯃꯨ꯫
+
+# ——— Hub, chats and contacts ———
+search_contacts	ꯀꯟꯇꯦꯛ ꯊꯤꯕꯤꯌꯨ…
+no_chats_yet	ꯆꯦꯠ ꯑꯃꯠꯇ ꯂꯩꯗ꯭ꯔꯤ
+no_chats_body	1:1 ꯆꯦꯠ ꯍꯧꯅꯕ QR ꯑꯃ ꯁ꯭ꯀꯦꯟ ꯇꯧ ꯅꯠꯇ꯭ꯔꯒ ꯏꯅꯚꯥꯏꯠ ꯑꯃ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
+no_matches	ꯃꯥꯟꯅꯕ ꯑꯃꯠꯇ ꯂꯩꯇꯦ
+try_different_search	ꯑꯇꯣꯞꯄ ꯋꯥꯍꯩ ꯑꯃꯅ ꯊꯤꯕꯤꯌꯨ꯫
+select_a_chat	ꯆꯦꯠ ꯑꯃ ꯈꯅꯕꯤꯌꯨ
+tap_to_open_chat	ꯆꯦꯠ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯅꯝꯃꯨ
+you_key	ꯅꯍꯥꯛ  {key}
+you	ꯅꯍꯥꯛ
+contact	ꯀꯟꯇꯦꯛ
+unknown	ꯈꯪꯗꯕ
+message	ꯃꯦꯁꯦꯖ
+no_messages_yet	ꯃꯦꯁꯦꯖ ꯑꯃꯠꯇ ꯂꯩꯗ꯭ꯔꯤ
+scan	ꯁ꯭ꯀꯦꯟ
+trust_unknown_text	ꯅꯍꯥꯛꯅ ꯃꯤ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕ ꯍꯥꯞꯆꯤꯟꯗ꯭ꯔꯤ꯫
+download	ꯗꯥꯎꯅꯂꯣꯗ
+open	ꯍꯥꯡꯗꯣꯛꯎ
+save_short	ꯊꯝꯃꯨ
+file	ꯐꯥꯏꯜ
+downloaded	ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯔꯦ
+downloading	ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯔꯤ…
+tap_download	ꯗꯥꯎꯅꯂꯣꯗ ꯅꯝꯃꯨ
+playing	ꯄ꯭ꯂꯦ ꯇꯧꯔꯤ
+voice_note_secs	ꯚꯣꯏꯁ ꯅꯣꯠ  {secs}s
+voice_note_progress	ꯚꯣꯏꯁ ꯅꯣꯠ  {elapsed} / {total}
+release_to_send	{time} · ꯊꯥꯅꯕ ꯊꯥꯗꯣꯛꯎ
+unmute	ꯈꯣꯟꯖꯦꯜ ꯍꯥꯡꯗꯣꯛꯎ
+send_a_file	ꯐꯥꯏꯜ ꯊꯥꯎ
+joining	ꯁꯔꯨꯛ ꯌꯥꯔꯤ…
+contacts_pane_body	ꯅꯍꯥꯛꯅ ꯆꯦꯠ ꯇꯧꯃꯤꯟꯅꯕ ꯃꯤꯁꯤꯡ꯫ ꯄꯕ꯭ꯂꯤꯛ ꯀꯤꯅ ꯍꯥꯞꯆꯤꯟꯎ, ꯃꯃꯤꯡ ꯍꯣꯡꯎ, ꯅꯠꯇ꯭ꯔꯒ ꯂꯧꯊꯣꯛꯎ꯫ ꯕ꯭ꯂꯣꯛ ꯇꯧꯕ ꯑꯁꯤ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯈꯛꯇ ꯂꯩ꯫
+nav_contacts	ꯀꯟꯇꯦꯛꯁꯤꯡ — ꯄꯕ꯭ꯂꯤꯛ ꯀꯤꯅ ꯍꯥꯞꯆꯤꯟꯎ, ꯃꯃꯤꯡ ꯍꯣꯡꯎ, ꯅꯠꯇ꯭ꯔꯒ ꯂꯧꯊꯣꯛꯎ
+nav_blocked	ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕ ꯀꯟꯇꯦꯛꯁꯤꯡ — ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯅꯍꯥꯛꯅ ꯕ꯭ꯂꯣꯛ ꯇꯧꯈꯤꯕ ꯃꯤꯁꯤꯡ
+contacts_help_no_chat	ꯀꯟꯇꯦꯛ ꯑꯗꯨꯒꯤ ꯃꯃꯤꯡ ꯍꯣꯡꯅꯕ ꯅꯠꯇ꯭ꯔꯒ ꯂꯧꯊꯣꯛꯅꯕ ꯃꯃꯥꯡꯗ ꯃꯍꯥꯛꯀꯤ ꯆꯦꯠ ꯍꯥꯡꯗꯣꯛꯎ꯫ ꯎꯠꯄ ꯃꯃꯤꯡꯗ ꯑꯅꯧꯕ ꯃꯃꯤꯡ ꯏꯔꯒ ꯊꯝꯃꯨ ꯅꯝꯂꯕꯗꯤ ꯃꯃꯤꯡ ꯍꯣꯡꯒꯅꯤ; ꯃꯃꯤꯡ ꯑꯍꯥꯡꯕ ꯊꯃꯗꯨꯅ ꯊꯝꯃꯨ ꯅꯝꯂꯕꯗꯤ ꯂꯧꯊꯣꯛꯒꯅꯤ꯫
+contacts_help_open_chat	ꯍꯥꯡꯗꯣꯛꯂꯕ ꯆꯦꯠ: {key}\nꯎꯠꯄ ꯃꯃꯤꯡꯗ ꯑꯅꯧꯕ ꯃꯃꯤꯡ ꯏꯌꯨ → ꯃꯃꯤꯡ ꯍꯣꯡꯅꯕ ꯊꯝꯃꯨ꯫\nꯃꯃꯤꯡ ꯂꯧꯊꯣꯛꯇꯨꯅ ꯊꯝꯃꯨ ꯅꯝꯂꯕꯗꯤ ꯂꯧꯊꯣꯛꯒꯅꯤ꯫
+
+# ——— Invite ———
+invite_pane_body	ꯒꯦꯁ꯭ꯠꯅ ꯅꯍꯥꯛꯀꯤ ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯊꯝꯗꯨꯅ ꯀꯣꯜ ꯇꯧꯕ ꯉꯝꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯏꯅꯚꯥꯏꯠ ꯁꯦꯌꯔ ꯇꯧ꯫ ꯃꯈꯣꯌꯒꯤ ꯀꯤ ꯃꯃꯥꯡꯗ ꯃꯊꯧ ꯇꯥꯗꯦ꯫
+show_qr_invitation	QR ꯏꯅꯚꯥꯏꯠ ꯎꯠꯎ
+copy_invitation_link	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯀꯣꯄꯤ ꯇꯧ
+copy_public_key	ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯀꯣꯄꯤ ꯇꯧ
+join_someone	ꯀꯅꯥꯒꯨꯝꯕ ꯑꯃꯒ ꯁꯔꯨꯛ ꯌꯥꯎ
+nav_paste_invite	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯅꯠꯇ꯭ꯔꯒ ghalbol:// URI ꯄꯦꯁ꯭ꯠ ꯇꯧ
+nav_scan_invite	ꯀꯦꯃꯦꯔꯥꯅ ꯏꯅꯚꯥꯏꯠ QR ꯁ꯭ꯀꯦꯟ ꯇꯧ
+nav_qr_picture	QR ꯃꯃꯤꯗꯒꯤ ꯁꯔꯨꯛ ꯌꯥꯎ — PNG ꯅꯠꯇ꯭ꯔꯒ JPEG
+your_qr_invitation	ꯅꯍꯥꯛꯀꯤ QR ꯏꯅꯚꯥꯏꯠ
+invite_qr_body	QR ꯑꯁꯤꯗ ꯅꯍꯥꯛꯀꯤ https://ghalbol.com ꯏꯅꯚꯥꯏꯠ (ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯑꯃꯁꯨꯡ ꯎꯠꯄ ꯃꯃꯤꯡ) ꯌꯥꯎꯏ꯫ ꯑꯇꯣꯞꯄ ꯃꯤꯅ ꯁꯔꯨꯛ ꯌꯥꯎ ꯅꯝꯗꯨꯅ ꯀꯣꯗ ꯑꯁꯤ ꯁ꯭ꯀꯦꯟ ꯇꯧꯏ, ꯅꯠꯇ꯭ꯔꯒ ꯂꯤꯡꯛ ꯄꯦꯁ꯭ꯠ ꯇꯧꯏ꯫
+copy_link	ꯂꯤꯡꯛ ꯀꯣꯄꯤ ꯇꯧ
+invitation_link	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ
+scan_body	ꯀꯦꯃꯦꯔꯥ ꯑꯗꯨ Ghal Bol ꯏꯅꯚꯥꯏꯠ QR (https://ghalbol.com/connect/… ꯅꯠꯇ꯭ꯔꯒ ghalbol://) ꯑꯃꯗ ꯌꯦꯡꯍꯟꯕꯤꯌꯨ꯫ ꯃꯈꯥꯗ ꯂꯥꯏꯚ ꯎꯕ ꯐꯪꯒꯅꯤ; ꯏꯅꯚꯥꯏꯠ ꯑꯃ ꯄꯥꯕ ꯅꯠꯇ꯭ꯔꯒ ꯅꯍꯥꯛꯅ ꯍꯟꯖꯤꯜꯂꯨ ꯅꯝꯕ ꯐꯥꯑꯣꯕ ꯁ꯭ꯀꯦꯟ ꯇꯧꯕ ꯃꯈꯥ ꯆꯠꯂꯒꯅꯤ꯫
+scan_again	ꯑꯃꯨꯛ ꯍꯟꯅ ꯁ꯭ꯀꯦꯟ ꯇꯧ
+choose_qr_picture	QR ꯃꯃꯤ ꯑꯃ ꯈꯅꯕꯤꯌꯨ
+pictures	ꯃꯃꯤꯁꯤꯡ
+
+# ——— Settings ———
+your_identity	ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛ
+identity_blurb	QR ꯑꯃꯁꯨꯡ ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛꯁꯤꯡꯗ ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛꯀꯤ ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯌꯥꯎꯏ — IP ꯑꯦꯗ꯭ꯔꯦꯁ ꯅꯠꯇꯦ꯫ ꯀꯅꯥꯒꯨꯝꯕ ꯑꯃꯅ ꯅꯍꯥꯛꯄꯨ ꯍꯥꯞꯆꯤꯟꯂꯕ ꯃꯇꯨꯡꯗ, ꯑꯦꯞꯅ ꯀꯣꯑꯣꯔꯗꯤꯅꯦꯁꯟ, ꯃꯥꯟꯅꯕ Wi‑Fi, ꯅꯠꯇ꯭ꯔꯒ ꯅꯍꯥꯛꯅ ꯃꯈꯣꯌꯗ ꯀꯅꯦꯛꯇ ꯇꯧꯕ ꯃꯇꯃꯗ ꯅꯍꯥꯛꯄꯨ ꯊꯤꯗꯣꯛꯏ꯫
+identity_detail	ꯅꯦꯃꯁ꯭ꯄꯦꯁ: {namespace}\nꯃꯁꯛ (ꯃꯁꯤ ꯁꯦꯌꯔ ꯇꯧ):\n{key}
+display_name_title	ꯏꯅꯚꯥꯏꯠꯇ ꯎꯠꯄ ꯃꯃꯤꯡ
+display_name_help	ꯅꯍꯥꯛꯀꯤ QR ꯁ꯭ꯀꯦꯟ ꯇꯧꯕ ꯃꯇꯃꯗ ꯒꯦꯁ꯭ꯠꯅ ꯎꯒꯗꯕ ꯃꯃꯤꯡ (ꯄꯥꯝꯂꯕꯗꯤ)꯫ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯊꯝꯃꯤ꯫
+your_name_optional	ꯅꯍꯥꯛꯀꯤ ꯃꯃꯤꯡ (ꯄꯥꯝꯂꯕꯗꯤ)
+save_display_name	ꯎꯠꯄ ꯃꯃꯤꯡ ꯊꯝꯃꯨ
+backup_title	ꯕꯦꯛꯑꯞ ꯑꯃꯁꯨꯡ ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ
+nav_show_key	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ ꯎꯠꯎ
+nav_export_backup	ꯕꯦꯛꯑꯞ ꯊꯣꯛꯎ
+nav_change_password	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯎ
+enable_biometric_unlock	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯆꯂꯨ ꯇꯧ
+disable_biometric_unlock	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯕꯟꯗ ꯇꯧ
+secret_help	ꯒꯨꯞꯇ ꯀꯤ ꯎꯅꯕ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯃꯊꯧ ꯇꯥꯏ꯫ ꯕꯦꯛꯑꯞꯁꯤꯡ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗꯒ ꯄꯨꯟꯅ ꯊꯝꯃꯨ꯫
+nav_language	ꯂꯣꯟ — ꯑꯦꯞ ꯑꯁꯤꯒꯤ ꯎꯠꯄ ꯂꯣꯟ
+nav_delivery	ꯗꯦꯂꯤꯚꯔꯤ ꯊꯝꯐꯝ
+nav_log	ꯑꯦꯞ ꯂꯣꯒ — ꯁꯦꯁꯟꯒꯤ ꯌꯦꯡꯁꯤꯟꯕ
+nav_about	ꯐꯪꯕ ꯑꯃꯁꯨꯡ ꯃꯔꯃꯗ
+language_body	ꯑꯦꯞ ꯑꯁꯤꯒꯤꯗꯃꯛ ꯂꯣꯟ ꯈꯅꯕꯤꯌꯨ꯫ ꯂꯣꯟ ꯈꯨꯗꯤꯡꯃꯛꯀꯤ ꯃꯁꯥꯒꯤ ꯃꯌꯦꯛꯇ ꯃꯃꯤꯡ ꯎꯠꯅꯕ ꯑꯦꯞꯇ ꯌꯥꯎꯔꯤꯕ ꯐꯣꯟꯠ ꯃꯊꯧ ꯇꯥꯏ꯫
+current_password	ꯍꯧꯖꯤꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ
+new_password	ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ
+confirm_new_password	ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯁꯣꯏꯗꯅ ꯇꯧ
+paste_keystore_backup	ꯀꯤꯁ꯭ꯇꯣꯔ JSON ꯕꯦꯛꯑꯞ ꯄꯦꯁ꯭ꯠ ꯇꯧ
+public_key	ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ
+display_name	ꯎꯠꯄ ꯃꯃꯤꯡ
+custom_status	ꯃꯁꯥꯒꯤ ꯁ꯭ꯇꯦꯇꯁ
+status_available	ꯂꯩꯔꯤ
+status_busy	ꯃꯇꯝ ꯂꯩꯇꯦ
+status_away	ꯂꯥꯞꯅ ꯂꯩꯔꯤ
+status_in_call	ꯀꯣꯜꯗ ꯂꯩꯔꯤ
+clear	ꯁꯦꯡꯗꯣꯛꯎ
+biometric_unlock	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ
+biometric_body	ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯈꯨꯠꯌꯦꯛ ꯅꯠꯇ꯭ꯔꯒ ꯃꯃꯥꯏꯅ ꯁꯣꯏꯗꯅ ꯇꯧ꯫ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ Android Keystore ꯗ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯒ ꯂꯩ; ꯅꯍꯥꯛꯅ ꯃꯇꯝ ꯄꯨꯝꯅꯃꯛꯇ ꯄꯥꯁꯋꯥꯔꯗꯅ ꯍꯥꯡꯗꯣꯛꯄ ꯌꯥꯒꯅꯤ꯫
+enable	ꯆꯂꯨ ꯇꯧ
+loading_delivery_mailbox	ꯗꯦꯂꯤꯚꯔꯤ ꯃꯦꯂꯕꯣꯛꯁ ꯂꯣꯗ ꯇꯧꯔꯤ…
+extending_ttl	TTL ꯁꯥꯡꯍꯜꯂꯤ…
+changing_password	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯂꯤ…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	ꯑꯅꯧꯕ ꯃꯦꯁꯦꯖ
+notify_voice_message	ꯚꯣꯏꯁ ꯃꯦꯁꯦꯖ
+notify_file	ꯐꯥꯏꯜ
+notify_open_app	Ghal Bol ꯍꯥꯡꯗꯣꯛꯎ
+notify_incoming_call	ꯂꯥꯛꯂꯤꯕ ꯀꯣꯜ
+notify_calling	{name} ꯅ ꯀꯣꯜ ꯇꯧꯔꯤ
+notify_calling_tap_desktop	{name} ꯅ ꯀꯣꯜ ꯇꯧꯔꯤ — Ghal Bol ꯗ ꯄꯥꯎꯈꯨꯝ ꯄꯤꯅꯕ ꯅꯝꯃꯨ
+notify_unlock_to_receive	ꯃꯦꯁꯦꯖ ꯐꯪꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ
+notify_boot_title	Ghal Bol ꯂꯦꯞꯂꯦ — ꯅꯍꯥꯛꯅ ꯃꯦꯁꯦꯖ ꯅꯠꯇ꯭ꯔꯒ ꯀꯣꯜ ꯐꯪꯕ ꯉꯃꯗꯦ
+notify_boot_body	ꯅꯍꯥꯛꯀꯤ ꯐꯣꯟ ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯧꯔꯀꯈꯤꯕꯅ Ghal Bol ꯂꯦꯞꯂꯦ꯫ ꯃꯁꯤ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯃꯐꯝ ꯑꯁꯤꯗ ꯅꯝꯃꯨ꯫ ꯅꯍꯥꯛꯅ ꯍꯥꯡꯗꯣꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯑꯅꯧꯕ ꯃꯦꯁꯦꯖ ꯑꯃꯁꯨꯡ ꯀꯣꯜꯁꯤꯡ ꯅꯍꯥꯛꯇ ꯌꯧꯔꯣꯏ꯫
+notify_update_title	Ghal Bol ꯑꯞꯗꯦꯠ ꯇꯧꯔꯦ — ꯃꯦꯁꯦꯖ ꯐꯪꯂꯛꯅꯕ ꯍꯥꯡꯗꯣꯛꯎ
+notify_update_body	ꯑꯞꯗꯦꯠꯅ Ghal Bol ꯊꯤꯡꯖꯤꯜꯂꯦ꯫ ꯃꯁꯤ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯃꯐꯝ ꯑꯁꯤꯗ ꯅꯝꯃꯨ꯫ ꯅꯍꯥꯛꯅ ꯍꯥꯡꯗꯣꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯑꯅꯧꯕ ꯃꯦꯁꯦꯖ ꯑꯃꯁꯨꯡ ꯀꯣꯜꯁꯤꯡ ꯅꯍꯥꯛꯇ ꯌꯧꯔꯣꯏ꯫
+biometric_prompt_title	Ghal Bol ꯍꯥꯡꯗꯣꯛꯎ
+biometric_prompt_subtitle	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛꯅ ꯁꯣꯏꯗꯅ ꯇꯧ
+biometric_use_password	ꯄꯥꯁꯋꯥꯔꯗ ꯁꯤꯖꯤꯟꯅꯎ
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	ꯀꯦꯃꯦꯔꯥ ꯁꯤꯖꯤꯟꯅꯕ ꯉꯃꯈꯤꯗꯦ꯫
+err_video	ꯚꯤꯗꯤꯑꯣ ꯊꯥꯕ ꯅꯠꯇ꯭ꯔꯒ ꯎꯠꯄ ꯉꯃꯈꯤꯗꯦ꯫
+err_sound	ꯈꯣꯟꯖꯦꯜ ꯔꯦꯀꯣꯔꯗ ꯇꯧꯕ ꯅꯠꯇ꯭ꯔꯒ ꯄ꯭ꯂꯦ ꯇꯧꯕ ꯉꯃꯈꯤꯗꯦ꯫
+err_voice_note	ꯚꯣꯏꯁ ꯃꯦꯁꯦꯖ ꯔꯦꯀꯣꯔꯗ ꯇꯧꯕ, ꯊꯥꯕ ꯅꯠꯇ꯭ꯔꯒ ꯄ꯭ꯂꯦ ꯇꯧꯕ ꯉꯃꯈꯤꯗꯦ꯫
+err_call	ꯀꯣꯜ ꯀꯅꯦꯛꯇ ꯇꯧꯕ ꯅꯠꯇ꯭ꯔꯒ ꯃꯈꯥ ꯆꯠꯊꯕ ꯉꯃꯈꯤꯗꯦ꯫
+err_file	ꯐꯥꯏꯜ ꯊꯥꯕ, ꯐꯪꯕ ꯅꯠꯇ꯭ꯔꯒ ꯊꯝꯕ ꯉꯃꯈꯤꯗꯦ꯫
+err_picture	ꯃꯃꯤ ꯄꯥꯕ ꯉꯃꯈꯤꯗꯦ꯫
+err_invite	ꯏꯅꯚꯥꯏꯠ ꯑꯁꯤ ꯄꯥꯕ ꯉꯃꯈꯤꯗꯦ꯫
+err_identity	ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯅꯠꯇ꯭ꯔꯒ ꯊꯝꯕ ꯉꯃꯈꯤꯗꯦ꯫
+err_security	ꯉꯥꯀꯁꯦꯟꯕꯒꯤ ꯆꯦꯛ ꯑꯃ ꯃꯥꯌ ꯄꯥꯛꯈꯤꯗꯦ꯫
+err_network	Ghal Bol ꯅꯦꯠꯋꯥꯔꯛꯇ ꯌꯧꯕ ꯉꯃꯈꯤꯗꯦ꯫
+err_message	ꯃꯦꯁꯦꯖ ꯑꯁꯤ ꯄ꯭ꯔꯣꯁꯦꯁ ꯇꯧꯕ ꯉꯃꯈꯤꯗꯦ꯫
+err_storage	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯗꯦꯇꯥ ꯄꯥꯕ ꯅꯠꯇ꯭ꯔꯒ ꯏꯕ ꯉꯃꯈꯤꯗꯦ꯫
+err_other	ꯑꯔꯥꯟꯕ ꯑꯃ ꯊꯣꯛꯂꯦ꯫
+
+# ——— Messages ———
+msg_algorithm_line	ꯑꯦꯂꯒꯣꯔꯤꯊꯝ: {name}
+msg_app_password_required	ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯃꯊꯧ ꯇꯥꯏ꯫
+msg_app_password_too_long	ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯌꯥꯝꯅ ꯁꯥꯡꯏ꯫
+msg_app_namespace_required	ꯑꯦꯞ ꯅꯦꯃꯁ꯭ꯄꯦꯁ ꯃꯊꯧ ꯇꯥꯏ꯫
+msg_invalid_app_namespace	ꯑꯦꯞ ꯅꯦꯃꯁ꯭ꯄꯦꯁ ꯆꯨꯃꯗꯦ꯫
+msg_too_many_unlock_attempts	ꯍꯥꯡꯗꯣꯛꯅꯕ ꯌꯥꯝꯅ ꯍꯣꯠꯅꯔꯦ꯫ ꯈꯔ ꯉꯥꯏꯔꯒ ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯣꯠꯅꯕꯤꯌꯨ꯫
+msg_wrong_password	ꯄꯥꯁꯋꯥꯔꯗ ꯑꯔꯥꯟꯕ, ꯅꯠꯇ꯭ꯔꯒ ꯊꯝꯂꯕ ꯗꯦꯇꯥ ꯃꯥꯡꯈ꯭ꯔꯦ꯫
+msg_biometric_not_available	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯐꯪꯗꯦ꯫
+msg_biometric_enabled	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯆꯂꯨ ꯇꯧꯔꯦ꯫ ꯅꯍꯥꯛꯅ ꯃꯁꯛꯀꯤ ꯁ꯭ꯀ꯭ꯔꯤꯟꯗꯒꯤ ꯍꯥꯡꯗꯣꯛꯄ ꯌꯥꯒꯅꯤ꯫
+msg_identity_deleted	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯃꯁꯛ ꯂꯧꯊꯣꯛꯂꯦ
+msg_backup_imported	ꯕꯦꯛꯑꯞ ꯏꯝꯄꯣꯔꯠ ꯇꯧꯔꯦ
+msg_backup_saved_path	{path} ꯊꯃꯂꯦ꯫ ꯐꯥꯏꯜ ꯑꯁꯤ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯉꯥꯛꯅ ꯊꯝꯃꯨ꯫ ꯑꯔꯤꯕ ꯕꯦꯛꯑꯞꯁꯤꯡꯅ ꯃꯈꯣꯌ ꯊꯣꯀꯈꯤꯕ ꯃꯇꯃꯒꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯗꯨꯃꯛ ꯁꯤꯖꯤꯟꯅꯔꯤ꯫
+msg_backup_saved_downloads	ꯗꯥꯎꯅꯂꯣꯗꯁꯇ ghalbol-keystore.json ꯍꯥꯌꯅ ꯊꯃꯂꯦ (ꯑꯦꯞꯀꯤ ꯐꯥꯏꯂꯁꯤꯡꯗꯁꯨ ꯊꯝꯃꯤ)꯫ ꯐꯥꯏꯜ ꯑꯁꯤ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯉꯥꯛꯅ ꯊꯝꯃꯨ꯫ ꯑꯔꯤꯕ ꯕꯦꯛꯑꯞꯁꯤꯡꯅ ꯃꯈꯣꯌ ꯊꯣꯀꯈꯤꯕ ꯃꯇꯃꯒꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯗꯨꯃꯛ ꯁꯤꯖꯤꯟꯅꯔꯤ꯫
+msg_backup_file_too_large	ꯕꯦꯛꯑꯞ ꯐꯥꯏꯜ {mb} MB ꯗꯒꯤ ꯆꯥꯎꯏ
+msg_backup_paste_too_large	ꯄꯦꯁ꯭ꯠ ꯇꯧꯔꯕ ꯕꯦꯛꯑꯞ {mb} MB ꯗꯒꯤ ꯆꯥꯎꯏ
+msg_paste_keystore_backup	ꯀꯤꯁ꯭ꯇꯣꯔ JSON ꯕꯦꯛꯑꯞ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
+msg_not_a_backup_json	ꯃꯁꯤ Ghal Bol ꯀꯤꯁ꯭ꯇꯣꯔ ꯕꯦꯛꯑꯞ JSON ꯑꯃꯒꯨꯝ ꯎꯗꯦ꯫
+msg_not_a_backup_file	ꯐꯥꯏꯜ ꯑꯁꯤ ꯀꯤꯁ꯭ꯇꯣꯔ ꯕꯦꯛꯑꯞ JSON ꯅꯠꯇꯦ꯫
+msg_reveal_key_warning	ꯀꯤ ꯑꯁꯤ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯂꯩꯕ ꯀꯅꯥꯒꯨꯝꯕ ꯑꯃꯅ ꯃꯁꯛ ꯑꯁꯤ ꯀꯟꯠꯔꯣꯜ ꯇꯧꯕ ꯌꯥꯏ꯫
+msg_password_changed	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯂꯦ꯫ ꯑꯅꯧꯕ ꯕꯦꯛꯑꯞ ꯊꯣꯛꯎ꯫ ꯑꯔꯤꯕ ꯕꯦꯛꯑꯞꯁꯤꯡꯅ ꯑꯔꯤꯕ ꯄꯥꯁꯋꯥꯔꯗꯃꯛ ꯁꯤꯖꯤꯟꯅꯔꯤ꯫
+msg_enter_current_and_new	ꯍꯧꯖꯤꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯃꯁꯨꯡ ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫
+msg_passwords_do_not_match	ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯃꯁꯨꯡ ꯁꯣꯏꯗꯅ ꯇꯧꯕ ꯃꯥꯟꯅꯗꯦ꯫
+msg_choose_different_password	ꯑꯇꯣꯞꯄ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯃ ꯈꯅꯕꯤꯌꯨ꯫
+msg_still_changing_password	ꯍꯧꯖꯤꯛꯁꯨ ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯂꯤ…
+msg_unlock_to_send	ꯃꯦꯁꯦꯖ ꯊꯥꯅꯕ ꯍꯥꯡꯗꯣꯛꯎ꯫
+msg_unlock_app_to_send	ꯃꯦꯁꯦꯖ ꯊꯥꯅꯕ ꯑꯦꯞ ꯍꯥꯡꯗꯣꯛꯎ꯫
+msg_select_chat_first	ꯑꯍꯥꯅꯕꯗ ꯆꯦꯠ ꯑꯃ ꯈꯅꯕꯤꯌꯨ
+msg_message_too_long	ꯃꯦꯁꯦꯖ ꯌꯥꯝꯅ ꯁꯥꯡꯏ (ꯈ꯭ꯕꯥꯏꯗꯒꯤ ꯌꯥꯝꯕ {kb} KB)꯫
+msg_could_not_load_chat	ꯆꯦꯠ ꯂꯣꯗ ꯇꯧꯕ ꯉꯃꯈꯤꯗꯦ: {error}
+msg_network_error	ꯅꯦꯠꯋꯥꯔꯛ: {error}
+msg_paste_invitation	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯑꯃ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
+msg_join_in_progress	ꯁꯔꯨꯛ ꯌꯥꯕ ꯍꯧꯖꯤꯛ ꯆꯠꯂꯤ꯫
+msg_could_not_start_join	ꯁꯔꯨꯛ ꯌꯥꯕ ꯍꯧꯕ ꯉꯃꯈꯤꯗꯦ꯫
+msg_joined	{key} ꯒ ꯁꯔꯨꯛ ꯌꯥꯔꯦ
+msg_contact_added	ꯀꯟꯇꯦꯛ ꯍꯥꯞꯆꯤꯟꯂꯦ
+msg_added	ꯍꯥꯞꯆꯤꯟꯂꯦ
+msg_removed	ꯂꯧꯊꯣꯛꯂꯦ
+msg_renamed	ꯃꯃꯤꯡ ꯍꯣꯡꯂꯦ
+msg_blocked	ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯦ
+msg_unblocked	ꯕ꯭ꯂꯣꯛ ꯂꯧꯊꯣꯛꯂꯦ
+msg_open_chat_first	ꯑꯍꯥꯅꯕꯗ ꯆꯦꯠ ꯑꯃ ꯍꯥꯡꯗꯣꯛꯎ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯀꯟꯇꯦꯛ ꯑꯗꯨꯒꯤ ꯃꯃꯤꯡ ꯍꯣꯡꯎ ꯅꯠꯇ꯭ꯔꯒ ꯂꯧꯊꯣꯛꯎ꯫
+msg_invitation_link_empty	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯑꯍꯥꯡꯕ ꯑꯣꯏꯔꯤ꯫
+msg_invitation_copied	ꯏꯅꯚꯥꯏꯠ ꯀꯣꯄꯤ ꯇꯧꯔꯦ
+msg_invitation_copied_join	ꯏꯅꯚꯥꯏꯠ ꯀꯣꯄꯤ ꯇꯧꯔꯦ꯫ ꯑꯇꯣꯞꯄ ꯗꯤꯚꯥꯏꯁꯇ ꯁꯔꯨꯛ ꯌꯥꯎꯒꯤ ꯃꯈꯥꯗ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
+msg_public_key_copied	ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯀꯣꯄꯤ ꯇꯧꯔꯦ
+msg_point_camera	ꯀꯦꯃꯦꯔꯥ ꯑꯗꯨ ꯏꯅꯚꯥꯏꯠ QR ꯑꯃꯗ ꯌꯦꯡꯍꯟꯕꯤꯌꯨ…
+msg_scan_stopped	ꯁ꯭ꯀꯦꯟ ꯂꯦꯞꯂꯦ
+msg_no_picture_chosen	ꯃꯃꯤ ꯈꯟꯗꯦ
+msg_no_picture_was_chosen	ꯃꯃꯤ ꯑꯃꯠꯇ ꯈꯟꯈꯤꯗꯦ꯫
+msg_no_file_chosen	ꯐꯥꯏꯜ ꯑꯃꯠꯇ ꯈꯟꯈꯤꯗꯦ꯫
+msg_no_qr_in_picture	ꯃꯃꯤ ꯑꯗꯨꯗ QR ꯀꯣꯗ ꯂꯩꯇꯦ
+msg_qr_scan_not_available	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯀꯦꯃꯦꯔꯥꯅ QR ꯁ꯭ꯀꯦꯟ ꯇꯧꯕ ꯌꯥꯗꯦ
+msg_qr_picture_not_available	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ QR ꯃꯃꯤ ꯄꯥꯕ ꯌꯥꯗꯦ
+msg_picture_too_large	ꯃꯃꯤ ꯑꯁꯤ ꯁ꯭ꯀꯦꯟ ꯇꯧꯅꯕ ꯌꯥꯝꯅ ꯆꯥꯎꯏ꯫
+msg_picture_resolution_too_high	ꯃꯃꯤꯒꯤ ꯔꯦꯖꯣꯂꯨꯁꯟ ꯁ꯭ꯀꯦꯟ ꯇꯧꯅꯕ ꯌꯥꯝꯅ ꯋꯥꯡꯏ꯫
+msg_empty_picture	ꯃꯃꯤ ꯑꯍꯥꯡꯕ ꯑꯣꯏꯔꯤ꯫
+msg_file_path_not_allowed	ꯐꯥꯏꯜ ꯄꯥꯊ ꯑꯁꯤ ꯌꯥꯍꯟꯗꯦ꯫
+msg_chosen_file_too_large	ꯈꯅꯈꯤꯕ ꯐꯥꯏꯜ {mb} MB ꯗꯒꯤ ꯆꯥꯎꯏ
+msg_file_queued	ꯐꯥꯏꯜ ꯊꯥꯅꯕ ꯂꯥꯏꯟꯗ ꯂꯩꯔꯦ
+msg_downloading	ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯔꯤ
+msg_resent	ꯑꯃꯨꯛ ꯍꯟꯅ ꯊꯥꯔꯦ
+msg_opened	ꯍꯥꯡꯗꯣꯛꯂꯦ
+msg_playing	ꯄ꯭ꯂꯦ ꯇꯧꯔꯤ
+msg_stopped	ꯂꯦꯞꯂꯦ
+msg_saved_to	{path} ꯗ ꯊꯃꯂꯦ
+msg_saved_to_downloads_as	ꯗꯥꯎꯅꯂꯣꯗꯁꯇ {name} ꯍꯥꯌꯅ ꯊꯃꯂꯦ
+msg_could_not_save_attachment	ꯐꯥꯏꯜ ꯊꯝꯕ ꯉꯃꯈꯤꯗꯦ: {error}
+msg_attachment_missing	ꯐꯥꯏꯜ ꯃꯥꯡꯈ꯭ꯔꯦ
+msg_attachment_too_large_to_save	ꯐꯥꯏꯜ ꯑꯁꯤ ꯊꯝꯅꯕ ꯌꯥꯝꯅ ꯆꯥꯎꯏ
+msg_attachment_too_large	ꯐꯥꯏꯜ ꯑꯁꯤ ꯌꯥꯝꯅ ꯆꯥꯎꯏ꯫
+msg_attachment_empty	ꯐꯥꯏꯜ ꯑꯍꯥꯡꯕ ꯑꯣꯏꯔꯤ꯫
+msg_attachment_offer_expired	ꯐꯥꯏꯜ ꯂꯧꯕ ꯌꯥꯕꯒꯤ ꯃꯇꯝ ꯂꯣꯏꯔꯦ꯫
+msg_attachment_offer_not_found	ꯐꯥꯏꯜ ꯑꯁꯤ ꯊꯤꯕ ꯐꯪꯗꯦ꯫
+msg_attachment_fetch_in_progress	ꯐꯥꯏꯜ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯂꯧꯔꯤ꯫
+msg_file_not_on_device	ꯐꯥꯏꯜ ꯑꯁꯤ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕ ꯂꯩꯗ꯭ꯔꯤ꯫
+msg_no_failed_to_resend	ꯑꯃꯨꯛ ꯍꯟꯅ ꯊꯥꯅꯕ ꯃꯥꯌ ꯄꯥꯛꯇꯕ ꯃꯦꯁꯦꯖ ꯂꯩꯇꯦ꯫
+msg_recording_too_short	ꯔꯦꯀꯣꯔꯗꯤꯡ ꯌꯥꯝꯅ ꯈꯔ ꯑꯣꯏꯔꯦ
+msg_recording_discarded	ꯔꯦꯀꯣꯔꯗꯤꯡ ꯂꯧꯊꯣꯛꯂꯦ
+msg_recording_empty	ꯔꯦꯀꯣꯔꯗꯤꯡ ꯑꯍꯥꯡꯕ ꯑꯣꯏꯔꯤ꯫
+msg_voice_note_sent	ꯚꯣꯏꯁ ꯅꯣꯠ ꯊꯥꯔꯦ
+msg_microphone_on	ꯃꯥꯏꯛ ꯍꯥꯡꯗꯣꯛꯂꯦ
+msg_microphone_off	ꯃꯥꯏꯛ ꯊꯤꯡꯂꯦ
+msg_microphone_unavailable	ꯃꯥꯏꯛ ꯁꯤꯖꯤꯟꯅꯕ ꯌꯥꯗꯦ
+msg_no_microphone	ꯃꯥꯏꯛ ꯂꯩꯇꯦ꯫
+msg_no_speaker	ꯁ꯭ꯄꯤꯀꯔ ꯂꯩꯇꯦ꯫
+msg_no_output_device	ꯈꯣꯟꯖꯦꯜ ꯊꯣꯛꯍꯟꯕ ꯗꯤꯚꯥꯏꯁ ꯂꯩꯇꯦ꯫
+msg_no_camera	ꯀꯦꯃꯦꯔꯥ ꯂꯩꯇꯦ꯫
+msg_camera_still_stopping	ꯀꯦꯃꯦꯔꯥ ꯍꯧꯖꯤꯛ ꯂꯦꯞꯂꯤ — ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯣꯠꯅꯕꯤꯌꯨ
+msg_camera_flip_android_only	ꯚꯤꯗꯤꯑꯣ ꯀꯣꯜ ꯇꯧꯔꯤꯉꯩꯗꯈꯛꯇ Android ꯗ ꯀꯦꯃꯦꯔꯥ ꯍꯣꯡꯕ ꯌꯥꯏ
+msg_no_video_camera_to_flip	ꯍꯣꯡꯅꯕ ꯆꯠꯂꯤꯕ ꯚꯤꯗꯤꯑꯣ ꯀꯦꯃꯦꯔꯥ ꯂꯩꯇꯦ
+msg_no_active_call	ꯆꯠꯂꯤꯕ ꯀꯣꯜ ꯂꯩꯇꯦ
+msg_no_active_call_lower	ꯆꯠꯂꯤꯕ ꯀꯣꯜ ꯂꯩꯇꯦ꯫
+msg_no_incoming_call	ꯂꯥꯛꯂꯤꯕ ꯀꯣꯜ ꯂꯩꯇꯦ
+msg_no_call_to_accept	ꯂꯧꯅꯕ ꯀꯣꯜ ꯂꯩꯇꯦ꯫
+msg_no_outgoing_call	ꯅꯍꯥꯛꯅ ꯇꯧꯔꯤꯕ ꯀꯣꯜ ꯂꯩꯇꯦ꯫
+msg_call_already_active	ꯀꯟꯇꯦꯛ ꯑꯁꯤꯒ ꯀꯣꯜ ꯍꯧꯖꯤꯛ ꯆꯠꯂꯤ꯫
+msg_too_many_calls	ꯆꯠꯂꯤꯕ ꯀꯣꯜ ꯌꯥꯝꯅ ꯌꯥꯝꯏ꯫
+msg_peer_busy	ꯑꯇꯣꯞꯄ ꯃꯤ ꯑꯗꯨꯒꯤ ꯍꯧꯖꯤꯛ ꯃꯇꯝ ꯂꯩꯇꯦ꯫
+msg_no_connect_session	ꯑꯇꯣꯞꯄ ꯃꯤ ꯑꯗꯨꯒ ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕ ꯀꯅꯦꯛꯇ ꯇꯧꯗ꯭ꯔꯤ꯫
+msg_no_connect_session_wait	ꯑꯇꯣꯞꯄ ꯃꯤ ꯑꯗꯨꯒ ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕ ꯀꯅꯦꯛꯇ ꯇꯧꯗ꯭ꯔꯤ — ꯀꯅꯦꯛꯇ ꯑꯣꯏꯔꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯉꯥꯏꯕꯤꯌꯨ꯫
+msg_message_empty	ꯃꯦꯁꯦꯖ ꯑꯍꯥꯡꯕ ꯑꯣꯏꯔꯤ꯫
+msg_message_body_empty	ꯃꯦꯁꯦꯖꯒꯤ ꯃꯅꯨꯡ ꯑꯍꯥꯡꯕ ꯑꯣꯏꯔꯤ꯫
+msg_public_key_invalid	ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯆꯨꯃꯗꯦ꯫
+msg_invalid_peer	ꯀꯟꯇꯦꯛ ꯆꯨꯃꯗꯦ꯫
+msg_invalid_recipient	ꯐꯪꯒꯗꯕ ꯃꯤ ꯆꯨꯃꯗꯦ꯫
+msg_peer_is_self	ꯅꯍꯥꯛ ꯏꯁꯥꯒ ꯀꯅꯦꯛꯇ ꯇꯧꯕ ꯌꯥꯗꯦ — ꯑꯇꯣꯞꯄ ꯃꯁꯛ ꯃꯊꯧ ꯇꯥꯏ꯫
+msg_not_an_invite	ꯃꯁꯤ Ghal Bol ꯏꯅꯚꯥꯏꯠ ꯅꯠꯇꯦ꯫
+msg_invite_too_long	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯌꯥꯝꯅ ꯁꯥꯡꯏ꯫
+msg_not_unlocked	ꯑꯦꯞ ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕ ꯍꯥꯡꯗꯣꯛꯇ꯭ꯔꯤ꯫
+msg_identity_not_unlocked	ꯃꯁꯛ ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕ ꯍꯥꯡꯗꯣꯛꯇ꯭ꯔꯤ꯫
+msg_delivery_stopped	ꯗꯦꯂꯤꯚꯔꯤ ꯂꯦꯞꯂꯦ꯫
+msg_p2p_not_running	ꯀꯅꯦꯛꯁꯟ ꯆꯠꯂꯤꯗꯦ꯫
+msg_not_available	ꯐꯪꯗꯦ꯫
+msg_status_cleared	ꯁ꯭ꯇꯦꯇꯁ ꯂꯧꯊꯣꯛꯂꯦ
+msg_status_saved	ꯁ꯭ꯇꯦꯇꯁ ꯊꯃꯂꯦ: {status}
+msg_display_name_cleared	ꯎꯠꯄ ꯃꯃꯤꯡ ꯂꯧꯊꯣꯛꯂꯦ
+msg_display_name_saved	ꯎꯠꯄ ꯃꯃꯤꯡ ꯊꯃꯂꯦ — ꯑꯅꯧꯕ ꯏꯅꯚꯥꯏꯠꯁꯤꯡꯗ ꯌꯥꯎꯒꯅꯤ
+msg_ttl_extended	TTL ꯁꯥꯡꯍꯜꯂꯦ
+msg_no_log_lines	ꯂꯣꯒ ꯑꯃꯠꯇ ꯂꯩꯗ꯭ꯔꯤ꯫
+msg_delivery_mailbox	ꯗꯦꯂꯤꯚꯔꯤ ꯃꯦꯂꯕꯣꯛꯁ
+msg_delivery_connected	ꯀꯅꯦꯛꯇ: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	ꯃꯐꯝ: {used} / {total} ({percent}%)
+msg_delivery_stored	ꯊꯝꯂꯤꯕ ꯃꯦꯁꯦꯖ: {count}
+msg_alternate_path	Ghal Bol ꯗ ꯌꯧꯅꯕ ꯑꯇꯣꯞꯄ ꯂꯝꯕꯤ ꯑꯃ ꯁꯤꯖꯤꯟꯅꯔꯤ꯫
+msg_no_network	ꯅꯦꯠꯋꯥꯔꯛ ꯂꯩꯇꯦ — ꯗꯤꯚꯥꯏꯁ ꯑꯣꯅꯂꯥꯏꯟ ꯑꯣꯏꯔꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯂꯥꯏꯟꯗ ꯂꯩꯒꯅꯤ꯫
+msg_network_blocked_locally	ꯅꯦꯠꯋꯥꯔꯛ ꯑꯁꯤ ꯃꯐꯝ ꯑꯁꯤꯗꯃꯛ ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕꯒꯨꯝ ꯎꯏ (Wi‑Fi ꯂꯣꯒꯏꯟ ꯅꯠꯇ꯭ꯔꯒ DNS)꯫ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯂꯥꯏꯟꯗ ꯂꯩꯒꯅꯤ꯫
+msg_hosts_blocked	ꯅꯦꯠꯋꯥꯔꯛ ꯑꯁꯤꯗ Ghal Bol ꯍꯣꯁ꯭ꯠꯁꯤꯡ ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕꯒꯨꯝ ꯎꯏ꯫ Tor ꯂꯩꯔꯕꯗꯤ ꯑꯇꯣꯞꯄ ꯂꯝꯕꯤ ꯑꯃ ꯍꯣꯠꯅꯒꯅꯤ꯫
+msg_delivery_offline	ꯗꯦꯂꯤꯚꯔꯤ ꯑꯣꯐꯂꯥꯏꯟ — ꯃꯦꯁꯦꯖ ꯂꯥꯏꯟꯗ ꯂꯩꯔꯦ; ꯃꯦꯂꯕꯣꯛꯁꯇ ꯌꯧꯕ ꯌꯥꯔꯀꯄꯥ ꯃꯇꯃꯗ ꯑꯇꯣꯞꯄ ꯃꯤꯅ ꯐꯪꯒꯅꯤ꯫
+msg_delivery_offline_error	ꯗꯦꯂꯤꯚꯔꯤ ꯑꯣꯐꯂꯥꯏꯟ — ꯃꯦꯁꯦꯖ ꯂꯥꯏꯟꯗ ꯂꯩꯔꯦ꯫ {error}
+msg_queued_until_online	ꯑꯣꯅꯂꯥꯏꯟ ꯑꯣꯏꯔꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯂꯥꯏꯟꯗ ꯂꯩꯔꯤ
+msg_banner_incoming	ꯂꯥꯛꯂꯤꯕ ꯀꯣꯜ · {name}
+msg_banner_calling	{name} ꯕꯨ ꯀꯣꯜ ꯇꯧꯔꯤ…
+msg_banner_connecting	ꯀꯅꯦꯛꯇ ꯇꯧꯔꯤ · {name}
+msg_banner_voice	ꯚꯣꯏꯁ ꯀꯣꯜ · {name} · ꯑꯦꯟꯗ-ꯇꯨ-ꯑꯦꯟꯗ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ
+msg_banner_video	ꯚꯤꯗꯤꯑꯣ ꯀꯣꯜ · {name} · ꯑꯦꯟꯗ-ꯇꯨ-ꯑꯦꯟꯗ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ
+msg_calling	ꯀꯣꯜ ꯇꯧꯔꯤ…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	ꯚꯣꯏꯁ ꯃꯦꯁꯦꯖ {time}
+msg_preview_available	ꯂꯩꯔꯤ
+msg_preview_busy	ꯃꯇꯝ ꯂꯩꯇꯦ
+msg_preview_away	ꯂꯥꯞꯅ ꯂꯩꯔꯤ
+msg_preview_in_call	ꯀꯣꯜꯗ ꯂꯩꯔꯤ
+msg_call_voice	ꯚꯣꯏꯁ ꯀꯣꯜ
+msg_call_video	ꯚꯤꯗꯤꯑꯣ ꯀꯣꯜ
+msg_call_missed_voice	ꯂꯧꯗꯕ ꯚꯣꯏꯁ ꯀꯣꯜ
+msg_call_missed_video	ꯂꯧꯗꯕ ꯚꯤꯗꯤꯑꯣ ꯀꯣꯜ
+msg_call_cancelled	{kind} · ꯀꯦꯟꯁꯦꯜ ꯇꯧꯔꯦ
+msg_call_duration	{kind} · {time}

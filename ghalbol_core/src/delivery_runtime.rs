@@ -1,0 +1,1713 @@
+//! Delivery-server text path (replaces P2P DM when `GHALBOL_DELIVERY_URL` is set).
+
+use std::collections::{HashMap, HashSet};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Mutex, OnceLock};
+use std::thread::JoinHandle;
+use std::time::Duration;
+
+use serde_json::{Value, json};
+
+use crate::contacts_v1::{is_valid_public_key_hex, record_thread_message_preview};
+use crate::delivery_client::{
+    DeliverySession, blocking_upload_attachment, blocking_upload_text, blocking_upload_voice,
+    connect_and_auth, ws_url_from_base,
+};
+use crate::delivery_msg_v1::{DeliveryOpenedMessage, open_message_from_envelope};
+use crate::delivery_played_acks::delivery_played_ack_upkeep;
+use crate::delivery_read_acks::{delivery_read_ack_upkeep, try_read_ack_after_inbound_async};
+use crate::dm_event_handler::active_app_namespace;
+use crate::endpoint_policy::EndpointKind;
+use crate::dm_event_handler::{
+    apply_p2p_event_json, persist_inbound_text_on_wire, persist_inbound_voice_on_wire,
+};
+use crate::dm_transcript_store::{
+    StoredChatLine, append_if_new, load_merged, patch_outgoing_delivery,
+};
+use crate::p2p::GossipChatEvent;
+use crate::p2p::native_log;
+use crate::p2p_runtime::enqueue_delivery_gossip_event;
+use crate::peer_id_util::peer_id_from_identity_wire;
+use crate::session_runtime::unlocked_identity_clone;
+
+#[derive(Clone, Debug, Default)]
+struct DeliveryMirror {
+    connected: bool,
+    last_error: Option<String>,
+    quota: Value,
+    policy: Value,
+    mailbox_rows: Vec<Value>,
+    /// Set when the server pushes `quota.warning`; cleared when the UI reads it.
+    quota_warning: Option<String>,
+}
+
+fn mirror_mx() -> &'static Mutex<DeliveryMirror> {
+    static M: OnceLock<Mutex<DeliveryMirror>> = OnceLock::new();
+    M.get_or_init(|| Mutex::new(DeliveryMirror::default()))
+}
+
+fn stop_flag() -> &'static AtomicBool {
+    static S: OnceLock<AtomicBool> = OnceLock::new();
+    S.get_or_init(|| AtomicBool::new(true))
+}
+
+fn worker_mx() -> &'static Mutex<Option<JoinHandle<()>>> {
+    static W: OnceLock<Mutex<Option<JoinHandle<()>>>> = OnceLock::new();
+    W.get_or_init(|| Mutex::new(None))
+}
+
+const DELIVERY_OUTBOX_RESEND_INTERVAL_MS: i64 = 1_000;
+const DELIVERY_OUTBOX_MAX_PER_TICK: usize = 16;
+/// Cap process-local outbox throttle entries (one row per attempted upload).
+const MAX_OUTBOX_LAST_ATTEMPT_TRACKED: usize = 4_096;
+
+fn outbox_last_attempt_mx() -> &'static Mutex<HashMap<String, i64>> {
+    static M: OnceLock<Mutex<HashMap<String, i64>>> = OnceLock::new();
+    M.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+fn outbox_in_flight_mx() -> &'static Mutex<HashSet<String>> {
+    static M: OnceLock<Mutex<HashSet<String>>> = OnceLock::new();
+    M.get_or_init(|| Mutex::new(HashSet::new()))
+}
+
+/// Process-local set of message_ids that failed open/decode permanently.
+/// Skips reconnect re-decrypt storms without sending a false `inbox.ack` delivery tick.
+fn inbound_poison_mx() -> &'static Mutex<HashSet<String>> {
+    static M: OnceLock<Mutex<HashSet<String>>> = OnceLock::new();
+    M.get_or_init(|| Mutex::new(HashSet::new()))
+}
+
+fn mark_inbound_poison(message_id: &str) {
+    let mid = message_id.trim();
+    if mid.is_empty() {
+        return;
+    }
+    if let Ok(mut g) = inbound_poison_mx().lock() {
+        g.insert(mid.to_string());
+    }
+}
+
+fn is_inbound_poison(message_id: &str) -> bool {
+    let mid = message_id.trim();
+    if mid.is_empty() {
+        return false;
+    }
+    inbound_poison_mx()
+        .lock()
+        .map(|g| g.contains(mid))
+        .unwrap_or(false)
+}
+
+fn is_permanent_inbound_open_error(err: &str) -> bool {
+    let e = err.to_ascii_lowercase();
+    e.contains("decrypt")
+        || e.contains("seal")
+        || e.contains("ciphertext")
+        || e.contains("inner json")
+        || e.contains("sha256")
+        || e.contains("unsupported")
+        || e.contains("size mismatch")
+        || e.contains("missing ")
+        || e.contains("hex:")
+        || e.contains("invalid")
+}
+
+fn is_hard_upload_error(err: &str) -> bool {
+    let e = err.to_ascii_lowercase();
+    e.contains("too large")
+        || e.contains("oversize")
+        || e.contains("401")
+        || e.contains("403")
+        || e.contains("unauthorized")
+        || e.contains("forbidden")
+        || e.contains("unsupported")
+        || e.contains("secp256k1")
+        || e.contains("seal")
+        || e.contains("quota")
+}
+
+fn delivery_url_mx() -> &'static Mutex<Option<String>> {
+    static U: OnceLock<Mutex<Option<String>>> = OnceLock::new();
+    U.get_or_init(|| Mutex::new(None))
+}
+
+/// Set delivery base URL from UI `p2p_start` config (`delivery_url` field).
+/// A URL the build profile's endpoint policy refuses is not kept (dev = local, release = production).
+pub fn set_delivery_url(url: Option<&str>) {
+    let val = url
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .filter(|s| match crate::endpoint_guard::allows(EndpointKind::Delivery, s) {
+            Ok(()) => true,
+            Err(e) => {
+                native_log::warn("policy", format!("ignored delivery URL: {e}"));
+                false
+            }
+        })
+        .map(str::to_string);
+    if let Ok(mut g) = delivery_url_mx().lock() {
+        *g = val;
+    }
+}
+
+/// Configured mailbox URL, else `GHALBOL_DELIVERY_URL` — only when the build profile allows it.
+pub fn delivery_url() -> Option<String> {
+    delivery_url_mx()
+        .lock()
+        .ok()
+        .and_then(|g| g.clone())
+        .or_else(|| {
+            std::env::var("GHALBOL_DELIVERY_URL")
+                .ok()
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+        })
+        .filter(|u| crate::endpoint_guard::allows(EndpointKind::Delivery, u).is_ok())
+}
+
+pub fn delivery_mode_enabled() -> bool {
+    delivery_url().is_some()
+}
+
+pub fn delivery_start() {
+    if !delivery_mode_enabled() {
+        return;
+    }
+    let Some(url) = delivery_url() else {
+        return;
+    };
+    if let Ok(mut g) = worker_mx().lock() {
+        if g.as_ref().is_some_and(|h| !h.is_finished()) {
+            return;
+        }
+        if let Some(h) = g.take() {
+            stop_flag().store(true, Ordering::SeqCst);
+            let _ = h.join();
+        }
+    }
+    stop_flag().store(false, Ordering::SeqCst);
+    let ws_url = ws_url_from_base(&url);
+    let ws_url_log = ws_url.clone();
+    let handle = std::thread::Builder::new()
+        .name("ghalbol_delivery".into())
+        .spawn(move || delivery_worker_loop(ws_url))
+        .expect("delivery worker thread");
+    if let Ok(mut g) = worker_mx().lock() {
+        *g = Some(handle);
+    }
+    native_log::info(
+        "delivery",
+        format!("delivery worker started url={ws_url_log}"),
+    );
+}
+
+/// Delivery WSS reconnect storm guardrail (TRANSPORT.md § Event-driven async).
+fn delivery_reconnect_backoff_step(secs: u64) -> (u64, u64) {
+    let wait = secs.min(60);
+    let next = secs.saturating_mul(2).min(60);
+    (wait, next)
+}
+
+fn is_delivery_stopped_err(err: &str) -> bool {
+    err == "delivery stopped"
+}
+
+/// After worker stop, drop stale upload claims so outbox upkeep is not blocked.
+pub(crate) fn clear_delivery_outbox_in_flight() {
+    if let Ok(mut g) = outbox_in_flight_mx().lock() {
+        g.clear();
+    }
+}
+
+pub fn delivery_stop() {
+    stop_flag().store(true, Ordering::SeqCst);
+    if let Ok(mut g) = worker_mx().lock() {
+        if let Some(h) = g.take() {
+            let _ = h.join();
+        }
+    }
+    crate::delivery_read_acks::clear_delivery_read_ack_in_flight();
+    crate::delivery_played_acks::clear_delivery_played_ack_in_flight();
+    clear_delivery_outbox_in_flight();
+    if let Ok(mut m) = mirror_mx().lock() {
+        m.connected = false;
+    }
+}
+
+fn delivery_worker_loop(ws_url: String) {
+    let rt = match tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build()
+    {
+        Ok(r) => r,
+        Err(e) => {
+            set_mirror_error(&format!("tokio runtime: {e}"));
+            return;
+        }
+    };
+    rt.block_on(async {
+        let mut reconnect_backoff_secs: u64 = 1;
+        let stop = stop_flag();
+        while !stop.load(Ordering::SeqCst) {
+            let ident = match unlocked_identity_clone() {
+                Ok(i) => i,
+                Err(_) => {
+                    sleep_secs_interruptible(2, stop).await;
+                    continue;
+                }
+            };
+            match connect_and_auth(&ws_url, &ident, Some(stop_flag())).await {
+                Ok(mut session) => {
+                    reconnect_backoff_secs = 1;
+                    update_mirror_connected(&session.quota, &session.policy);
+                    delivery_outbox_upkeep();
+                    let mut session_drop_err: Option<String> = None;
+                    loop {
+                        if stop.load(Ordering::SeqCst) {
+                            break;
+                        }
+                        match tokio::time::timeout(
+                            std::time::Duration::from_secs(1),
+                            session.recv_push(),
+                        )
+                        .await
+                        {
+                            Ok(Ok(Some(frame))) => {
+                                handle_push_frame(&ident, &mut session, &frame).await
+                            }
+                            Ok(Ok(None)) | Err(_) => {
+                                delivery_read_ack_upkeep();
+                                delivery_played_ack_upkeep();
+                                delivery_outbox_upkeep();
+                            }
+                            Ok(Err(e)) => {
+                                if is_delivery_stopped_err(&e) {
+                                    break;
+                                }
+                                set_mirror_error(&e);
+                                session_drop_err = Some(e);
+                                break;
+                            }
+                        }
+                    }
+                    if let Ok(mut m) = mirror_mx().lock() {
+                        m.connected = false;
+                    }
+                    // Previously reconnected immediately after a live session drop — storm.
+                    if session_drop_err.is_some() && !stop.load(Ordering::SeqCst) {
+                        let (wait, next) = delivery_reconnect_backoff_step(reconnect_backoff_secs);
+                        reconnect_backoff_secs = next;
+                        native_log::warn(
+                            "delivery",
+                            format!("session dropped; reconnect in {wait}s"),
+                        );
+                        sleep_secs_interruptible(wait, stop).await;
+                    }
+                }
+                Err(e) => {
+                    if is_delivery_stopped_err(&e) {
+                        break;
+                    }
+                    set_mirror_error(&e);
+                    let (wait, next) = delivery_reconnect_backoff_step(reconnect_backoff_secs);
+                    reconnect_backoff_secs = next;
+                    sleep_secs_interruptible(wait, stop).await;
+                }
+            }
+        }
+    });
+}
+
+async fn handle_push_frame(
+    ident: &crate::DecryptedIdentity,
+    session: &mut DeliverySession,
+    frame: &Value,
+) {
+    let ty = frame.get("type").and_then(|v| v.as_str()).unwrap_or("");
+    match ty {
+        "message.inbound" => {
+            let envelope = match frame.get("envelope") {
+                Some(e) => e,
+                None => {
+                    native_log::warn("delivery", "message.inbound missing envelope");
+                    return;
+                }
+            };
+            let frame_mid = frame
+                .get("message_id")
+                .and_then(|v| v.as_str())
+                .or_else(|| envelope.get("message_id").and_then(|v| v.as_str()))
+                .unwrap_or("")
+                .trim();
+            if is_inbound_poison(frame_mid) {
+                native_log::debug(
+                    "delivery",
+                    format!("message.inbound skip poison mid={frame_mid}"),
+                );
+                return;
+            }
+            match open_message_from_envelope(ident, envelope) {
+                Ok(DeliveryOpenedMessage::Text {
+                    message_id,
+                    sender_wire,
+                    text,
+                }) => {
+                    let now = now_ms();
+                    let created = envelope
+                        .get("created_at_ms")
+                        .and_then(|v| v.as_i64())
+                        .unwrap_or(now);
+                    let updated = persist_inbound_text_on_wire(
+                        "",
+                        &message_id,
+                        &text,
+                        &sender_wire,
+                        created,
+                        now,
+                    );
+                    if updated {
+                        enqueue_dm_poll(
+                            &sender_wire,
+                            &message_id,
+                            "text",
+                            Some(text),
+                            None,
+                            created,
+                            Some(now),
+                        );
+                    }
+                    if let Err(e) = session.inbox_ack(&message_id, &sender_wire).await {
+                        native_log::warn(
+                            "delivery",
+                            format!("inbox.ack failed message_id={message_id}: {e}"),
+                        );
+                    }
+                    try_read_ack_after_inbound_async(session, &message_id, &sender_wire).await;
+                }
+                Ok(DeliveryOpenedMessage::Voice {
+                    message_id,
+                    sender_wire,
+                    duration_ms,
+                    opus_blob,
+                }) => {
+                    let now = now_ms();
+                    let created = envelope
+                        .get("created_at_ms")
+                        .and_then(|v| v.as_i64())
+                        .unwrap_or(now);
+                    let Some(ns) = active_app_namespace() else {
+                        native_log::warn(
+                            "delivery",
+                            "voice inbound skipped: app namespace not set",
+                        );
+                        return;
+                    };
+                    let audio_path = match crate::voice_msg_v1::write_voice_audio_file(
+                        &ns,
+                        &message_id,
+                        &opus_blob,
+                    ) {
+                        Ok(p) => p,
+                        Err(e) => {
+                            native_log::warn(
+                                "delivery",
+                                format!(
+                                    "voice inbound audio persist failed message_id={message_id}: {e}"
+                                ),
+                            );
+                            return;
+                        }
+                    };
+                    let updated = persist_inbound_voice_on_wire(
+                        "",
+                        &message_id,
+                        duration_ms,
+                        &audio_path,
+                        &sender_wire,
+                        created,
+                        now,
+                    );
+                    if updated {
+                        enqueue_dm_poll(
+                            &sender_wire,
+                            &message_id,
+                            "voice",
+                            Some(crate::voice_msg_v1::voice_preview(duration_ms)),
+                            Some(duration_ms),
+                            created,
+                            Some(now),
+                        );
+                    }
+                    if let Err(e) = session.inbox_ack(&message_id, &sender_wire).await {
+                        native_log::warn(
+                            "delivery",
+                            format!("inbox.ack failed message_id={message_id}: {e}"),
+                        );
+                    }
+                    try_read_ack_after_inbound_async(session, &message_id, &sender_wire).await;
+                }
+                Ok(DeliveryOpenedMessage::Attachment {
+                    message_id,
+                    sender_wire,
+                    inner,
+                }) => {
+                    let now = now_ms();
+                    let created = envelope
+                        .get("created_at_ms")
+                        .and_then(|v| v.as_i64())
+                        .unwrap_or(now);
+                    let Some(ns) = active_app_namespace() else {
+                        native_log::warn(
+                            "delivery",
+                            "attachment inbound skipped: app namespace not set",
+                        );
+                        return;
+                    };
+                    let plain = match inner.file_bytes() {
+                        Ok(p) => p,
+                        Err(e) => {
+                            native_log::warn(
+                                "delivery",
+                                format!(
+                                    "attachment inbound decode failed message_id={message_id}: {e}"
+                                ),
+                            );
+                            if is_permanent_inbound_open_error(&e) {
+                                mark_inbound_poison(&message_id);
+                            }
+                            return;
+                        }
+                    };
+                    let local_path = match crate::attach_v1::write_attachment_file(
+                        &ns,
+                        &message_id,
+                        &inner.file_name,
+                        &plain,
+                    ) {
+                        Ok(p) => p,
+                        Err(e) => {
+                            native_log::warn(
+                                "delivery",
+                                format!(
+                                    "attachment inbound write failed message_id={message_id}: {e}"
+                                ),
+                            );
+                            return;
+                        }
+                    };
+                    let updated =
+                        crate::dm_event_handler::persist_inbound_attachment_offer_on_wire(
+                            "",
+                            &message_id,
+                            &inner.file_name,
+                            &inner.mime_type,
+                            inner.size_plaintext,
+                            &sender_wire,
+                            created,
+                            now,
+                            Some(&local_path),
+                        );
+                    if updated {
+                        enqueue_dm_poll(
+                            &sender_wire,
+                            &message_id,
+                            "attachment_offer",
+                            Some(crate::attach_v1::attachment_preview(&inner.file_name)),
+                            None,
+                            created,
+                            Some(now),
+                        );
+                    }
+                    if let Err(e) = session.inbox_ack(&message_id, &sender_wire).await {
+                        native_log::warn(
+                            "delivery",
+                            format!("inbox.ack failed message_id={message_id}: {e}"),
+                        );
+                    }
+                    try_read_ack_after_inbound_async(session, &message_id, &sender_wire).await;
+                }
+                Ok(DeliveryOpenedMessage::AvailabilityStatus {
+                    message_id,
+                    sender_wire,
+                    status,
+                    updated_at_ms,
+                }) => {
+                    // Control plane — apply to contacts, no transcript bubble / ticks.
+                    let ev = json!({
+                        "kind": "dm_message",
+                        "msg_kind": "availability_status",
+                        "id": message_id,
+                        "text": status,
+                        "status": status,
+                        "sender_public_key_hex": sender_wire,
+                        "public_key_hex": sender_wire,
+                        "created_at_ms": updated_at_ms,
+                    });
+                    let _ = apply_p2p_event_json(&ev);
+                    enqueue_dm_poll(
+                        &sender_wire,
+                        &message_id,
+                        "availability_status",
+                        Some(status.clone()),
+                        None,
+                        updated_at_ms,
+                        None,
+                    );
+                    if let Err(e) = session.inbox_ack(&message_id, &sender_wire).await {
+                        native_log::warn(
+                            "delivery",
+                            format!("inbox.ack failed message_id={message_id}: {e}"),
+                        );
+                    }
+                    // No read ack — availability is not a chat message.
+                }
+                Err(e) => {
+                    native_log::warn("delivery", format!("message.inbound decrypt failed: {e}"));
+                    if is_permanent_inbound_open_error(&e) {
+                        let mid = if frame_mid.is_empty() {
+                            envelope
+                                .get("message_id")
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("")
+                        } else {
+                            frame_mid
+                        };
+                        mark_inbound_poison(mid);
+                        native_log::warn(
+                            "delivery",
+                            format!(
+                                "message.inbound permanent open failure mid={mid}; skipping until process restart / TTL (no false delivery ack)"
+                            ),
+                        );
+                    }
+                }
+            }
+        }
+        "message.ack_to_sender" => {
+            let message_id = frame
+                .get("message_id")
+                .and_then(|v| v.as_str())
+                .map(str::trim)
+                .unwrap_or("");
+            let recipient = frame
+                .get("recipient_wire")
+                .and_then(|v| v.as_str())
+                .map(str::trim)
+                .unwrap_or("");
+            if message_id.is_empty() || !is_valid_public_key_hex(recipient) {
+                native_log::warn(
+                    "delivery",
+                    format!("message.ack_to_sender dropped: bad mid or recipient"),
+                );
+                return;
+            }
+            // Server field is `delivered_at_ms`; transcript/ack path uses `received_at_ms`
+            // (recipient-authoritative first-accept time).
+            let received_at_ms = frame
+                .get("delivered_at_ms")
+                .or_else(|| frame.get("received_at_ms"))
+                .and_then(|v| v.as_i64())
+                .filter(|&t| t > 0);
+            let mut ev = json!({
+                "kind": "dm_message",
+                "msg_kind": "ack_received",
+                "ref_id": message_id,
+                "id": format!("ack_received:{message_id}"),
+                "sender_public_key_hex": recipient,
+                "public_key_hex": recipient,
+            });
+            if let Some(at) = received_at_ms {
+                ev["received_at_ms"] = json!(at);
+            }
+            let _ = apply_p2p_event_json(&ev);
+            enqueue_delivery_ack_poll(recipient, message_id, "ack_received");
+        }
+        "message.read_to_sender" => {
+            let message_id = frame
+                .get("message_id")
+                .and_then(|v| v.as_str())
+                .map(str::trim)
+                .unwrap_or("");
+            let recipient = frame
+                .get("recipient_wire")
+                .and_then(|v| v.as_str())
+                .map(str::trim)
+                .unwrap_or("");
+            if message_id.is_empty() || !is_valid_public_key_hex(recipient) {
+                native_log::warn(
+                    "delivery",
+                    format!("message.read_to_sender dropped: bad mid or recipient"),
+                );
+                return;
+            }
+            let ev = json!({
+                "kind": "dm_message",
+                "msg_kind": "ack_read",
+                "ref_id": message_id,
+                "id": format!("ack_read:{message_id}"),
+                "sender_public_key_hex": recipient,
+                "public_key_hex": recipient,
+            });
+            let _ = apply_p2p_event_json(&ev);
+            enqueue_delivery_ack_poll(recipient, message_id, "ack_read");
+        }
+        "message.played_to_sender" => {
+            let message_id = frame
+                .get("message_id")
+                .and_then(|v| v.as_str())
+                .map(str::trim)
+                .unwrap_or("");
+            let recipient = frame
+                .get("recipient_wire")
+                .and_then(|v| v.as_str())
+                .map(str::trim)
+                .unwrap_or("");
+            if message_id.is_empty() || !is_valid_public_key_hex(recipient) {
+                native_log::warn(
+                    "delivery",
+                    format!("message.played_to_sender dropped: bad mid or recipient"),
+                );
+                return;
+            }
+            let ev = json!({
+                "kind": "dm_message",
+                "msg_kind": "ack_played",
+                "ref_id": message_id,
+                "id": format!("ack_played:{message_id}"),
+                "sender_public_key_hex": recipient,
+                "public_key_hex": recipient,
+            });
+            let _ = apply_p2p_event_json(&ev);
+            enqueue_delivery_ack_poll(recipient, message_id, "ack_played");
+        }
+        "message.expired" => {
+            let message_id = frame
+                .get("message_id")
+                .and_then(|v| v.as_str())
+                .unwrap_or("");
+            let recipient = frame
+                .get("recipient_wire")
+                .and_then(|v| v.as_str())
+                .or_else(|| frame.get("recipient").and_then(|v| v.as_str()))
+                .unwrap_or("");
+            if let Some(ns) = active_app_namespace() {
+                if !message_id.is_empty() && !recipient.is_empty() {
+                    let _ = crate::dm_transcript_store::patch_outgoing_failed(
+                        &ns, recipient, message_id,
+                    );
+                    native_log::info(
+                        "delivery",
+                        format!("message.expired → failed mid={message_id}"),
+                    );
+                }
+            }
+        }
+        "quota.status" | "quota.warning" => {
+            if let Ok(mut m) = mirror_mx().lock() {
+                m.quota = frame.clone();
+            }
+            if frame.get("type").and_then(|v| v.as_str()) == Some("quota.warning") {
+                let used = frame
+                    .get("used_bytes")
+                    .or_else(|| frame.get("used"))
+                    .cloned()
+                    .unwrap_or(Value::Null);
+                let alloc = frame
+                    .get("allocated_bytes")
+                    .or_else(|| frame.get("allocated"))
+                    .cloned()
+                    .unwrap_or(Value::Null);
+                let warn = format!("Delivery quota warning — used {used} of {alloc}");
+                native_log::warn("delivery", warn.clone());
+                if let Ok(mut m) = mirror_mx().lock() {
+                    m.quota_warning = Some(warn);
+                }
+            }
+        }
+        _ => {}
+    }
+}
+
+fn update_mirror_connected(quota: &Value, policy: &Value) {
+    if let Ok(mut m) = mirror_mx().lock() {
+        m.connected = true;
+        m.last_error = None;
+        m.quota = quota.clone();
+        m.policy = policy.clone();
+    }
+}
+
+fn set_mirror_error(err: &str) {
+    if let Ok(mut m) = mirror_mx().lock() {
+        m.connected = false;
+        m.last_error = Some(err.to_string());
+    }
+    native_log::warn("delivery", format!("delivery worker: {err}"));
+}
+
+fn peer_id_for_sender_wire(sender_wire: &str) -> Option<String> {
+    peer_id_from_identity_wire(sender_wire)
+        .ok()
+        .or_else(|| crate::p2p::libp2p_peer_for_contact_identity(sender_wire))
+}
+
+fn enqueue_dm_poll(
+    sender_wire: &str,
+    message_id: &str,
+    msg_kind: &str,
+    text: Option<String>,
+    duration_ms: Option<u32>,
+    created_at_ms: i64,
+    received_at_ms: Option<i64>,
+) {
+    let Some(from) = peer_id_for_sender_wire(sender_wire) else {
+        native_log::warn(
+            "delivery",
+            format!("poll enqueue skipped: no peer id for sender wire"),
+        );
+        return;
+    };
+    enqueue_delivery_gossip_event(GossipChatEvent::DmMessage {
+        from,
+        id: message_id.to_string(),
+        msg_kind: msg_kind.to_string(),
+        text,
+        ref_id: None,
+        sender_public_key_hex: sender_wire.to_string(),
+        created_at_ms,
+        received_at_ms,
+        duration_ms,
+    });
+}
+
+fn enqueue_delivery_ack_poll(sender_wire: &str, ref_message_id: &str, msg_kind: &str) {
+    let Some(from) = peer_id_for_sender_wire(sender_wire) else {
+        native_log::warn(
+            "delivery",
+            format!("ack poll enqueue skipped: no peer id for sender wire"),
+        );
+        return;
+    };
+    let mid = ref_message_id.trim();
+    if mid.is_empty() {
+        return;
+    }
+    enqueue_delivery_gossip_event(GossipChatEvent::DmMessage {
+        from,
+        id: format!("{msg_kind}:{mid}"),
+        msg_kind: msg_kind.to_string(),
+        text: None,
+        ref_id: Some(mid.to_string()),
+        sender_public_key_hex: sender_wire.to_string(),
+        created_at_ms: now_ms(),
+        received_at_ms: None,
+        duration_ms: None,
+    });
+}
+
+fn now_ms() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_millis() as i64)
+        .unwrap_or(0)
+}
+
+fn existing_outbound_created_at_ms(ns: &str, conv_key: &str, message_id: &str) -> Option<i64> {
+    if message_id.trim().is_empty() {
+        return None;
+    }
+    load_merged(ns, &[conv_key.to_string()], None)
+        .ok()?
+        .into_iter()
+        .find(|row| row.outgoing && row.message_id.as_deref() == Some(message_id.trim()))
+        .and_then(|row| row.created_at_ms)
+}
+
+fn append_outbound_transcript(ns: &str, recipient_wire: &str, message_id: &str, text: &str) {
+    let conv_key = recipient_wire.trim().to_string();
+    if !is_valid_public_key_hex(&conv_key) {
+        return;
+    }
+    let now = now_ms();
+    // Preserve existing timestamp if message already persisted (Makepad saves before calling Rust)
+    // This ensures timestamps are immutable - once set, never changed
+    let created_at_ms = existing_outbound_created_at_ms(ns, &conv_key, message_id).unwrap_or(now);
+    let line = StoredChatLine {
+        local_id: message_id.to_string(),
+        text: text.to_string(),
+        outgoing: true,
+        from: None,
+        message_id: Some(message_id.to_string()),
+        delivery: "pending".to_string(),
+        created_at_ms: Some(created_at_ms),
+        received_at_ms: None,
+        read_ack_sent: false,
+        played_ack_sent: false,
+        msg_kind: "text".to_string(),
+        duration_ms: None,
+        audio_path: None,
+        file_name: None,
+        mime_type: None,
+        size_bytes: None,
+        local_path: None,
+    };
+    let _ = append_if_new(ns, &conv_key, line);
+    let _ = record_thread_message_preview(ns, &conv_key, text, false, Some(now));
+}
+
+fn append_outbound_voice_transcript(
+    ns: &str,
+    recipient_wire: &str,
+    message_id: &str,
+    duration_ms: u32,
+    opus_blob: &[u8],
+) -> Option<String> {
+    let conv_key = recipient_wire.trim().to_string();
+    if !is_valid_public_key_hex(&conv_key) {
+        return None;
+    }
+    let now = now_ms();
+    let created_at_ms = existing_outbound_created_at_ms(ns, &conv_key, message_id).unwrap_or(now);
+    let preview = crate::voice_msg_v1::voice_preview(duration_ms);
+    let audio_path = match crate::voice_msg_v1::write_voice_audio_file(ns, message_id, opus_blob) {
+        Ok(p) => Some(p),
+        Err(e) => {
+            native_log::warn(
+                "delivery",
+                format!("outbound voice audio persist failed message_id={message_id}: {e}"),
+            );
+            None
+        }
+    };
+    let line = StoredChatLine {
+        local_id: message_id.to_string(),
+        text: preview.clone(),
+        outgoing: true,
+        from: None,
+        message_id: Some(message_id.to_string()),
+        delivery: "pending".to_string(),
+        created_at_ms: Some(created_at_ms),
+        received_at_ms: None,
+        read_ack_sent: false,
+        played_ack_sent: false,
+        msg_kind: "voice".to_string(),
+        duration_ms: Some(duration_ms),
+        audio_path: audio_path.clone(),
+        file_name: None,
+        mime_type: Some("audio/opus".to_string()),
+        size_bytes: Some(opus_blob.len() as u64),
+        local_path: audio_path.clone(),
+    };
+    let _ = append_if_new(ns, &conv_key, line);
+    let _ = record_thread_message_preview(ns, &conv_key, &preview, false, Some(now));
+    audio_path
+}
+
+fn prune_outbox_last_attempt_map(m: &mut HashMap<String, i64>) {
+    while m.len() > MAX_OUTBOX_LAST_ATTEMPT_TRACKED {
+        let Some(oldest_key) = m
+            .iter()
+            .min_by_key(|(_, t)| *t)
+            .map(|(k, _)| k.clone())
+        else {
+            break;
+        };
+        m.remove(&oldest_key);
+    }
+}
+
+fn mark_outbox_attempt(message_id: &str, now: i64) {
+    if let Ok(mut m) = outbox_last_attempt_mx().lock() {
+        m.insert(message_id.to_string(), now);
+        prune_outbox_last_attempt_map(&mut m);
+    }
+}
+
+fn clear_outbox_attempt(message_id: &str) {
+    if let Ok(mut m) = outbox_last_attempt_mx().lock() {
+        m.remove(message_id);
+    }
+}
+
+fn outbox_upload_in_flight(message_id: &str) -> bool {
+    outbox_in_flight_mx()
+        .lock()
+        .map(|g| g.contains(message_id))
+        .unwrap_or(false)
+}
+
+fn outbox_due_for_retry(message_id: &str, now: i64) -> bool {
+    let Ok(m) = outbox_last_attempt_mx().lock() else {
+        return true;
+    };
+    match m.get(message_id) {
+        None => true,
+        Some(last) => now.saturating_sub(*last) >= DELIVERY_OUTBOX_RESEND_INTERVAL_MS,
+    }
+}
+
+/// Outbox burst/resync may retry after [`DELIVERY_OUTBOX_RESEND_INTERVAL_MS`], but not while an
+/// upload thread still holds the in-flight claim (mirrors native `on_wire` throttling).
+fn outbox_row_eligible_for_resync(message_id: &str, now: i64) -> bool {
+    if outbox_upload_in_flight(message_id) {
+        return false;
+    }
+    outbox_due_for_retry(message_id, now)
+}
+
+fn try_claim_outbox_upload(message_id: &str) -> bool {
+    let Ok(mut g) = outbox_in_flight_mx().lock() else {
+        return false;
+    };
+    if g.contains(message_id) {
+        return false;
+    }
+    g.insert(message_id.to_string());
+    true
+}
+
+fn release_outbox_upload(message_id: &str) {
+    if let Ok(mut g) = outbox_in_flight_mx().lock() {
+        g.remove(message_id);
+    }
+}
+
+struct OutboxUploadGuard {
+    message_id: String,
+}
+
+impl OutboxUploadGuard {
+    fn new(message_id: &str) -> Self {
+        Self {
+            message_id: message_id.to_string(),
+        }
+    }
+}
+
+impl Drop for OutboxUploadGuard {
+    fn drop(&mut self) {
+        release_outbox_upload(&self.message_id);
+    }
+}
+
+/// Backoff sleep that returns promptly when [`delivery_stop`] sets the stop flag.
+async fn sleep_secs_interruptible(secs: u64, stop: &AtomicBool) {
+    for _ in 0..secs {
+        if stop.load(Ordering::SeqCst) {
+            return;
+        }
+        tokio::time::sleep(Duration::from_secs(1)).await;
+    }
+}
+
+fn apply_delivery_upload_ok(recipient: &str, message_id: &str, resp: &Value) {
+    clear_outbox_attempt(message_id);
+    if let Some(ns) = active_app_namespace() {
+        let _ = patch_outgoing_delivery(&ns, recipient, message_id, "sent");
+    }
+    enqueue_delivery_gossip_event(GossipChatEvent::OutboundSent {
+        message_id: message_id.to_string(),
+    });
+    if let Ok(mut m) = mirror_mx().lock() {
+        if let Some(q) = resp.get("quota") {
+            m.quota = q.clone();
+        }
+    }
+    native_log::info("delivery", format!("upload ok message_id={message_id}"));
+}
+
+fn spawn_delivery_upload(recipient: String, text: String, message_id: String) {
+    let Some(url) = delivery_url() else {
+        return;
+    };
+    if !try_claim_outbox_upload(&message_id) {
+        return;
+    }
+    mark_outbox_attempt(&message_id, now_ms());
+    let mid = message_id.clone();
+    match std::thread::Builder::new()
+        .name("delivery_upload".into())
+        .spawn(move || {
+            let _guard = OutboxUploadGuard::new(&mid);
+            let result = blocking_upload_text(&url, &recipient, &text, &mid, None);
+            match result {
+                Ok(resp) => apply_delivery_upload_ok(&recipient, &mid, &resp),
+                Err(e) => {
+                    native_log::warn(
+                        "delivery",
+                        format!("upload failed message_id={mid}: {e}"),
+                    );
+                    // Permanent client/auth/size errors — stop retrying as pending.
+                    if is_hard_upload_error(&e) {
+                        if let Some(ns) = active_app_namespace() {
+                            let _ = crate::dm_transcript_store::patch_outgoing_failed(
+                                &ns, &recipient, &mid,
+                            );
+                        }
+                    }
+                }
+            }
+        }) {
+        Ok(_) => {}
+        Err(e) => {
+            release_outbox_upload(&message_id);
+            native_log::warn(
+                "delivery",
+                format!("upload thread spawn failed message_id={message_id}: {e}"),
+            );
+        }
+    }
+}
+
+fn spawn_delivery_voice_upload(
+    recipient: String,
+    duration_ms: u32,
+    opus_blob: Vec<u8>,
+    message_id: String,
+) {
+    let Some(url) = delivery_url() else {
+        return;
+    };
+    if !try_claim_outbox_upload(&message_id) {
+        return;
+    }
+    mark_outbox_attempt(&message_id, now_ms());
+    let mid = message_id.clone();
+    match std::thread::Builder::new()
+        .name("delivery_upload".into())
+        .spawn(move || {
+            let _guard = OutboxUploadGuard::new(&mid);
+            let result =
+                blocking_upload_voice(&url, &recipient, duration_ms, &opus_blob, &mid, None);
+            match result {
+                Ok(resp) => apply_delivery_upload_ok(&recipient, &mid, &resp),
+                Err(e) => {
+                    native_log::warn(
+                        "delivery",
+                        format!("voice upload failed message_id={mid}: {e}"),
+                    );
+                    if is_hard_upload_error(&e) {
+                        if let Some(ns) = active_app_namespace() {
+                            let _ = crate::dm_transcript_store::patch_outgoing_failed(
+                                &ns, &recipient, &mid,
+                            );
+                        }
+                    }
+                }
+            }
+        }) {
+        Ok(_) => {}
+        Err(e) => {
+            release_outbox_upload(&message_id);
+            native_log::warn(
+                "delivery",
+                format!("voice upload thread spawn failed message_id={message_id}: {e}"),
+            );
+        }
+    }
+}
+
+fn spawn_delivery_attachment_upload(
+    recipient: String,
+    inner: crate::attach_v1::AttachmentInner,
+    message_id: String,
+) {
+    let Some(url) = delivery_url() else {
+        return;
+    };
+    if !try_claim_outbox_upload(&message_id) {
+        return;
+    }
+    mark_outbox_attempt(&message_id, now_ms());
+    let mid = message_id.clone();
+    match std::thread::Builder::new()
+        .name("delivery_upload".into())
+        .spawn(move || {
+            let _guard = OutboxUploadGuard::new(&mid);
+            let result = blocking_upload_attachment(&url, &recipient, &inner, &mid, None);
+            match result {
+                Ok(resp) => apply_delivery_upload_ok(&recipient, &mid, &resp),
+                Err(e) => {
+                    native_log::warn(
+                        "delivery",
+                        format!("attachment upload failed message_id={mid}: {e}"),
+                    );
+                    if is_hard_upload_error(&e) {
+                        if let Some(ns) = active_app_namespace() {
+                            let _ = crate::dm_transcript_store::patch_outgoing_failed(
+                                &ns, &recipient, &mid,
+                            );
+                        }
+                    }
+                }
+            }
+        }) {
+        Ok(_) => {}
+        Err(e) => {
+            release_outbox_upload(&message_id);
+            native_log::warn(
+                "delivery",
+                format!("attachment upload thread spawn failed message_id={message_id}: {e}"),
+            );
+        }
+    }
+}
+
+/// Retry outbound transcript rows stuck at `delivery=pending` (failed one-shot uploads).
+pub fn delivery_outbox_upkeep() {
+    if !delivery_mode_enabled() {
+        return;
+    }
+    let Some(ns) = active_app_namespace() else {
+        return;
+    };
+    let contacts = match crate::contacts_v1::list_contacts(&ns) {
+        Ok(c) => c,
+        Err(_) => return,
+    };
+    let now = now_ms();
+    let mut due_text = Vec::new();
+    let mut spawned = 0usize;
+    for contact in contacts {
+        let pk = contact.public_key_hex.trim();
+        if !is_valid_public_key_hex(pk) {
+            continue;
+        }
+        let rows = match load_merged(&ns, &[pk.to_string()], None) {
+            Ok(r) => r,
+            Err(_) => continue,
+        };
+        for row in rows {
+            if !row.outgoing || row.delivery != "pending" {
+                continue;
+            }
+            let Some(mid) = row
+                .message_id
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+            else {
+                continue;
+            };
+            if !outbox_row_eligible_for_resync(mid, now) {
+                continue;
+            }
+            if spawned + due_text.len() >= DELIVERY_OUTBOX_MAX_PER_TICK {
+                break;
+            }
+            match row.msg_kind.trim() {
+                "voice" => {
+                    let path = row
+                        .audio_path
+                        .as_deref()
+                        .or(row.local_path.as_deref())
+                        .map(str::to_string);
+                    let Some(path) = path else {
+                        native_log::warn(
+                            "delivery",
+                            format!("voice outbox missing audio_path message_id={mid}"),
+                        );
+                        continue;
+                    };
+                    let Ok(opus) = std::fs::read(&path) else {
+                        native_log::warn(
+                            "delivery",
+                            format!("voice outbox read failed message_id={mid} path={path}"),
+                        );
+                        continue;
+                    };
+                    let duration_ms = row.duration_ms.unwrap_or(1);
+                    spawn_delivery_voice_upload(pk.to_string(), duration_ms, opus, mid.to_string());
+                    spawned += 1;
+                }
+                "attachment_offer" => {
+                    let Some(path) = row.local_path.as_deref().map(str::trim).filter(|s| !s.is_empty())
+                    else {
+                        native_log::warn(
+                            "delivery",
+                            format!("attachment outbox missing local_path message_id={mid}"),
+                        );
+                        continue;
+                    };
+                    let file_name = row
+                        .file_name
+                        .as_deref()
+                        .map(str::trim)
+                        .filter(|s| !s.is_empty())
+                        .unwrap_or("file");
+                    let mime = row
+                        .mime_type
+                        .as_deref()
+                        .map(str::trim)
+                        .filter(|s| !s.is_empty())
+                        .unwrap_or("application/octet-stream");
+                    match crate::attach_v1::pack_attachment_for_mailbox(
+                        std::path::Path::new(path),
+                        file_name,
+                        mime,
+                    ) {
+                        Ok(inner) => {
+                            spawn_delivery_attachment_upload(
+                                pk.to_string(),
+                                inner,
+                                mid.to_string(),
+                            );
+                            spawned += 1;
+                        }
+                        Err(e) => {
+                            native_log::warn(
+                                "delivery",
+                                format!(
+                                    "attachment outbox repack failed message_id={mid}: {e}"
+                                ),
+                            );
+                            if e.contains("not a file")
+                                || e.contains("No such file")
+                                || e.contains("empty")
+                                || e.contains("too large")
+                            {
+                                let _ = crate::dm_transcript_store::patch_outgoing_failed(
+                                    &ns, pk, mid,
+                                );
+                            }
+                        }
+                    }
+                }
+                "text" | "" => {
+                    due_text.push((pk.to_string(), mid.to_string(), row.text.clone()));
+                }
+                // call_event / availability_status / unknown — never re-upload as text.
+                other => {
+                    native_log::debug(
+                        "delivery",
+                        format!("outbox skip non-uploadable msg_kind={other} mid={mid}"),
+                    );
+                }
+            }
+        }
+    }
+    if due_text.is_empty() && spawned == 0 {
+        return;
+    }
+    native_log::debug(
+        "delivery",
+        format!(
+            "outbox resync {} text + {} media pending upload(s)",
+            due_text.len(),
+            spawned
+        ),
+    );
+    for (recipient, message_id, text) in due_text
+        .into_iter()
+        .take(DELIVERY_OUTBOX_MAX_PER_TICK.saturating_sub(spawned))
+    {
+        spawn_delivery_upload(recipient, text, message_id);
+    }
+}
+
+pub fn delivery_send_text_dm(recipient: &str, text: &str, message_id: &str) -> Value {
+    if delivery_url().is_none() {
+        return json!({ "ok": false, "error": "GHALBOL_DELIVERY_URL not set" });
+    }
+    if text.len() > crate::host::MAX_TEXT_DM_BYTES {
+        return json!({
+            "ok": false,
+            "error": format!(
+                "message longer than {} bytes",
+                crate::host::MAX_TEXT_DM_BYTES
+            ),
+        });
+    }
+    let recipient_trim = recipient.trim().to_lowercase();
+    if let Ok(ident) = unlocked_identity_clone() {
+        let my_pk = ident.public_key_hex().trim().to_lowercase();
+        if recipient_trim == my_pk {
+            return json!({ "ok": false, "error": "cannot send DM to own identity" });
+        }
+    }
+    if let Some(ns) = active_app_namespace() {
+        append_outbound_transcript(&ns, recipient, message_id, text);
+    }
+    spawn_delivery_upload(
+        recipient.to_string(),
+        text.to_string(),
+        message_id.to_string(),
+    );
+    json!({
+        "ok": true,
+        "message_id": message_id,
+        "delivery": true,
+        "queued": true,
+    })
+}
+
+pub fn delivery_send_voice_dm(
+    recipient: &str,
+    duration_ms: u32,
+    opus_blob: Vec<u8>,
+    message_id: &str,
+) -> Value {
+    if delivery_url().is_none() {
+        return json!({ "ok": false, "error": "GHALBOL_DELIVERY_URL not set" });
+    }
+    let recipient_trim = recipient.trim().to_lowercase();
+    if let Ok(ident) = unlocked_identity_clone() {
+        let my_pk = ident.public_key_hex().trim().to_lowercase();
+        if recipient_trim == my_pk {
+            return json!({ "ok": false, "error": "cannot send DM to own identity" });
+        }
+    }
+    if let Some(ns) = active_app_namespace() {
+        let _ =
+            append_outbound_voice_transcript(&ns, recipient, message_id, duration_ms, &opus_blob);
+    }
+    spawn_delivery_voice_upload(
+        recipient.to_string(),
+        duration_ms,
+        opus_blob,
+        message_id.to_string(),
+    );
+    json!({
+        "ok": true,
+        "message_id": message_id,
+        "delivery": true,
+        "queued": true,
+    })
+}
+
+pub fn delivery_send_attachment(
+    recipient: &str,
+    inner: crate::attach_v1::AttachmentInner,
+    message_id: &str,
+) -> Value {
+    if delivery_url().is_none() {
+        return json!({ "ok": false, "error": "GHALBOL_DELIVERY_URL not set" });
+    }
+    let recipient_trim = recipient.trim().to_lowercase();
+    if let Ok(ident) = unlocked_identity_clone() {
+        let my_pk = ident.public_key_hex().trim().to_lowercase();
+        if recipient_trim == my_pk {
+            return json!({ "ok": false, "error": "cannot send DM to own identity" });
+        }
+    }
+    spawn_delivery_attachment_upload(recipient.to_string(), inner, message_id.to_string());
+    json!({
+        "ok": true,
+        "message_id": message_id,
+        "delivery": true,
+        "queued": true,
+    })
+}
+
+/// Broadcast availability over the mailbox (short TTL) to every contact with a key.
+/// Call alongside native-connect status sync so text-only peers still see it.
+pub fn delivery_broadcast_availability(status: &str, updated_at_ms: i64) -> usize {
+    let Some(url) = delivery_url() else {
+        return 0;
+    };
+    let Some(ns) = active_app_namespace() else {
+        return 0;
+    };
+    let Ok(contacts) = crate::contacts_v1::list_contacts(&ns) else {
+        return 0;
+    };
+    let status = status.to_string();
+    let mut sent = 0usize;
+    for c in contacts {
+        if !c.has_public_key() {
+            continue;
+        }
+        let peer = c.public_key_hex.clone();
+        let message_id = format!(
+            "avail-{}-{}",
+            updated_at_ms,
+            &peer.chars().take(12).collect::<String>()
+        );
+        let url = url.clone();
+        let status = status.clone();
+        let peer_u = peer.clone();
+        let _ = std::thread::Builder::new()
+            .name("delivery_avail".into())
+            .spawn(move || {
+                match crate::delivery_client::blocking_upload_availability(
+                    &url,
+                    &peer_u,
+                    &status,
+                    updated_at_ms,
+                    &message_id,
+                    Some(24 * 3600),
+                ) {
+                    Ok(_) => native_log::debug(
+                        "delivery",
+                        format!(
+                            "availability uploaded peer={}…",
+                            peer_u.chars().take(8).collect::<String>()
+                        ),
+                    ),
+                    Err(e) => native_log::warn(
+                        "delivery",
+                        format!(
+                            "availability upload failed peer={}…: {e}",
+                            peer_u.chars().take(8).collect::<String>()
+                        ),
+                    ),
+                }
+            });
+        sent += 1;
+    }
+    sent
+}
+
+/// Take and clear a pending quota-warning banner for the UI (one-shot).
+pub fn take_quota_warning() -> Option<String> {
+    mirror_mx()
+        .lock()
+        .ok()
+        .and_then(|mut m| m.quota_warning.take())
+}
+
+pub fn delivery_connection_status() -> Value {
+    if let Ok(m) = mirror_mx().lock() {
+        return json!({
+            "ok": true,
+            "connected": m.connected,
+            "last_error": m.last_error,
+            "quota": m.quota,
+            "policy": m.policy,
+            "delivery_url": delivery_url(),
+            "quota_warning": m.quota_warning,
+        });
+    }
+    json!({ "ok": true, "connected": false, "delivery_url": delivery_url() })
+}
+
+
+/// Extend a still-queued mailbox row's TTL (server rejects once expired).
+pub fn delivery_extend_ttl(message_id: &str, extend_secs: u64) -> Value {
+    let mid = message_id.trim();
+    if mid.is_empty() {
+        return json!({ "ok": false, "error": "message_id empty" });
+    }
+    let Some(url) = delivery_url() else {
+        return json!({ "ok": false, "error": "GHALBOL_DELIVERY_URL not set" });
+    };
+    let ident = match unlocked_identity_clone() {
+        Ok(i) => i,
+        Err(e) => return json!({ "ok": false, "error": e }),
+    };
+    let ws_url = ws_url_from_base(&url);
+    let mid = mid.to_string();
+    let rt = match tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build()
+    {
+        Ok(r) => r,
+        Err(e) => return json!({ "ok": false, "error": e.to_string() }),
+    };
+    match rt.block_on(async {
+        let mut session = connect_and_auth(&ws_url, &ident, None).await?;
+        session.extend_ttl(&ident, &mid, extend_secs).await
+    }) {
+        Ok(resp) => json!({ "ok": true, "extended": resp }),
+        Err(e) => json!({ "ok": false, "error": e }),
+    }
+}
+
+pub fn delivery_mailbox_list(include_expired: bool) -> Value {
+    let Some(url) = delivery_url() else {
+        return json!({ "ok": false, "error": "GHALBOL_DELIVERY_URL not set" });
+    };
+    let ident = match unlocked_identity_clone() {
+        Ok(i) => i,
+        Err(e) => return json!({ "ok": false, "error": e }),
+    };
+    let ws_url = ws_url_from_base(&url);
+    let rt = match tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build()
+    {
+        Ok(r) => r,
+        Err(e) => return json!({ "ok": false, "error": e.to_string() }),
+    };
+    match rt.block_on(async {
+        let mut session = connect_and_auth(&ws_url, &ident, None).await?;
+        session.mailbox_list(include_expired).await
+    }) {
+        Ok(snapshot) => {
+            if let Ok(mut m) = mirror_mx().lock() {
+                m.mailbox_rows = snapshot
+                    .get("rows")
+                    .and_then(|v| v.as_array())
+                    .cloned()
+                    .unwrap_or_default();
+            }
+            json!({ "ok": true, "snapshot": snapshot })
+        }
+        Err(e) => json!({ "ok": false, "error": e }),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::{Mutex, OnceLock};
+
+    fn outbox_test_lock() -> std::sync::MutexGuard<'static, ()> {
+        static LOCK: OnceLock<Mutex<()>> = OnceLock::new();
+        LOCK.get_or_init(|| Mutex::new(()))
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+    }
+
+    #[test]
+    fn delivery_reconnect_backoff_doubles_to_cap() {
+        assert_eq!(delivery_reconnect_backoff_step(1), (1, 2));
+        assert_eq!(delivery_reconnect_backoff_step(32), (32, 60));
+        assert_eq!(delivery_reconnect_backoff_step(60), (60, 60));
+    }
+
+    #[test]
+    fn delivery_stopped_err_is_recognized() {
+        assert!(is_delivery_stopped_err("delivery stopped"));
+        assert!(!is_delivery_stopped_err("ws closed"));
+    }
+
+    #[test]
+    fn hard_upload_errors_are_classified() {
+        assert!(is_hard_upload_error("payload too large"));
+        assert!(is_hard_upload_error("HTTP 401 unauthorized"));
+        assert!(is_hard_upload_error("quota exceeded"));
+        assert!(!is_hard_upload_error("connection reset"));
+        assert!(!is_hard_upload_error("timeout waiting for upload.ok"));
+        // Avoid matching the substring "auth" inside unrelated words like "author".
+        assert!(!is_hard_upload_error("authoritative relay unavailable"));
+    }
+
+    #[test]
+    fn permanent_inbound_open_errors_are_classified() {
+        assert!(is_permanent_inbound_open_error("aes-gcm decrypt failed"));
+        assert!(is_permanent_inbound_open_error("attachment sha256 mismatch"));
+        assert!(is_permanent_inbound_open_error("unsupported attachment_version=1"));
+        assert!(!is_permanent_inbound_open_error("disk full writing attach dir"));
+        assert!(!is_permanent_inbound_open_error("app namespace not set"));
+    }
+
+    #[test]
+    fn outbox_last_attempt_evicts_oldest_when_capped() {
+        let _serial = outbox_test_lock();
+        let mut m = HashMap::new();
+        for i in 0..MAX_OUTBOX_LAST_ATTEMPT_TRACKED {
+            m.insert(format!("cap-mid-{i}"), i as i64);
+        }
+        m.insert("cap-mid-newest".into(), i64::MAX);
+        prune_outbox_last_attempt_map(&mut m);
+        assert_eq!(m.len(), MAX_OUTBOX_LAST_ATTEMPT_TRACKED);
+        assert!(!m.contains_key("cap-mid-0"));
+        assert!(m.contains_key("cap-mid-newest"));
+    }
+
+    #[test]
+    fn clear_outbox_attempt_removes_throttle_entry() {
+        let _serial = outbox_test_lock();
+        let mid = "clear-attempt-mid";
+        mark_outbox_attempt(mid, 42);
+        clear_outbox_attempt(mid);
+        let Ok(m) = outbox_last_attempt_mx().lock() else {
+            return;
+        };
+        assert!(!m.contains_key(mid));
+    }
+
+    #[test]
+    fn outbox_resync_throttle_skips_in_flight_and_recent_attempts() {
+        let _serial = outbox_test_lock();
+        let mid = "outbox-eligible-resync-mid";
+        let now = 10_000i64;
+        if let Ok(mut g) = outbox_in_flight_mx().lock() {
+            g.insert(mid.to_string());
+        }
+        if let Ok(mut m) = outbox_last_attempt_mx().lock() {
+            m.insert(mid.to_string(), now - DELIVERY_OUTBOX_RESEND_INTERVAL_MS);
+        }
+        assert!(!outbox_row_eligible_for_resync(mid, now));
+        release_outbox_upload(mid);
+        assert!(outbox_row_eligible_for_resync(mid, now));
+        if let Ok(mut m) = outbox_last_attempt_mx().lock() {
+            m.insert(mid.to_string(), now);
+        }
+        assert!(!outbox_row_eligible_for_resync(mid, now));
+        if let Ok(mut m) = outbox_last_attempt_mx().lock() {
+            m.remove(mid);
+        }
+    }
+
+    #[test]
+    fn outbox_upload_guard_releases_in_flight_on_drop() {
+        let _serial = outbox_test_lock();
+        let mid = "outbox-guard-drop-test-mid";
+        if let Ok(mut g) = outbox_in_flight_mx().lock() {
+            g.remove(mid);
+        }
+        assert!(try_claim_outbox_upload(mid));
+        {
+            let _guard = OutboxUploadGuard::new(mid);
+            assert!(!try_claim_outbox_upload(mid));
+        }
+        assert!(try_claim_outbox_upload(mid));
+        release_outbox_upload(mid);
+    }
+
+    #[tokio::test]
+    async fn interruptible_sleep_stops_when_flag_set() {
+        let stop = std::sync::Arc::new(AtomicBool::new(false));
+        let stop_in_task = stop.clone();
+        let handle = tokio::spawn(async move {
+            sleep_secs_interruptible(60, &stop_in_task).await;
+        });
+        tokio::time::sleep(Duration::from_millis(30)).await;
+        stop.store(true, Ordering::SeqCst);
+        tokio::time::timeout(Duration::from_secs(3), handle)
+            .await
+            .expect("sleep did not exit after stop")
+            .expect("join");
+    }
+
+    #[test]
+    fn delivery_tick_push_rejects_empty_mid_or_bad_recipient() {
+        assert!(!is_valid_public_key_hex(""));
+        assert!(!is_valid_public_key_hex("not-a-key"));
+        let secret = crate::identity::generate_secret(crate::identity::IdentityAlgorithm::Secp256k1)
+            .expect("secret");
+        let pk = crate::identity::public_key_from_secret(
+            crate::identity::IdentityAlgorithm::Secp256k1,
+            &secret,
+        )
+        .expect("pk");
+        let valid = hex::encode(pk);
+        assert!(is_valid_public_key_hex(&valid));
+    }
+
+    #[test]
+    fn clear_outbox_in_flight_unblocks_resync() {
+        let _serial = outbox_test_lock();
+        let mid = "clear-outbox-flight-mid";
+        assert!(try_claim_outbox_upload(mid));
+        clear_delivery_outbox_in_flight();
+        assert!(try_claim_outbox_upload(mid));
+        release_outbox_upload(mid);
+    }
+
+    #[test]
+    fn poison_set_is_idempotent() {
+        let mid = "poison-test-mid-unique";
+        assert!(!is_inbound_poison(mid));
+        mark_inbound_poison(mid);
+        assert!(is_inbound_poison(mid));
+        mark_inbound_poison(mid);
+        assert!(is_inbound_poison(mid));
+        if let Ok(mut g) = inbound_poison_mx().lock() {
+            g.remove(mid);
+        }
+    }
+}

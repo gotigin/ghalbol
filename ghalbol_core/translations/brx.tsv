@@ -1,0 +1,385 @@
+# Bodo — बड़ो (brx). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	खुलि हो
+new_chat	गोदान चेट
+my_invitation	आंनि निमन्त्रण
+join	फोनांजाब
+contacts	कन्टेक्टफोर
+blocked_short	ब्लक
+delivery_short	डेलिभारि
+app_log	एप लग
+private_key	प्राइभेट कि
+backup_short	ब्याकआप
+password_short	पासवार्ड
+about_short	सोमोन्दै
+language	राव
+lock	लक
+log_out	लग आउट
+older_messages	गोजाम खौरांफोर
+voice_call	भइस कल
+video_call	भिडिअ कल
+accept	लाबो
+mute	म्युट
+end_call	कल जोबहो
+block	ब्लक खालाम
+voice_note	भइस नट
+choose_file_short	फाइल सायख
+send	हर
+scan_qr	QR स्केन
+qr_picture	QR सावगारि
+chats	चेटफोर
+invite	निमन्त्रण
+settings	सेटिं
+
+# ——— Sheets ———
+remove	बोखार
+share	निमन्त्रण रान
+paste	निमन्त्रणनि लिंक फजं
+paste_body	ghalbol:// एबा https://ghalbol.com/connect/ लिंक फजं।
+add	पाब्लिक किजों कन्टेक्ट दाजाब
+add_body	हाजिराव फैनाय मानसिआ होस्टनि पाब्लिक कि थिना दोनो। होस्टआ नोंनि कि सिगांनाव नांथाव नङा।
+none	दासिम कन्टेक्ट गैया
+blocked	ब्लक खालामनाय कन्टेक्टफोर
+blocked_empty	ब्लक खालामनाय कन्टेक्ट गैया। नोंनि लिस्टआव दङा मानसिखौ ब्लक खालामनो सिंथाराव मोनसे पाब्लिक कि फजं।
+blocked_help	सिंथाराव मोनसे पाब्लिक कि फजं आरो ब्लक खुलि होनो ब्लक / खुलि सुदुं।
+tap_to_resend	फिन हरनो सुदुं
+decline	नेवसि
+flip_camera	केमेरा सोलाय
+camera_on	केमेरा खेव
+camera_off	केमेरा बन्द
+delivery	डेलिभारि जमा थाननाय
+log	एप लग
+key	प्राइभेट कि
+key_body	सिंथाराव नोंनि एप पासवार्ड लिर, बेनि उनाव कि दिन्थि। बेखौ गावसिगोनलाय जायगायाव खालाम।
+backup	ब्याकआप बारहो
+backup_body	एनक्रिप्ट खालामनाय कीस्टर थिना दोनो। गुबुन डिभाइसआव खुलि होनो नोंनि एप पासवार्ड दानो नांगोन।
+password	पासवार्ड सोलाय
+password_body	नोंनि दानोनि एप पासवार्ड लिर, उनाव गोदान पासवार्डखौ खेबनै लिर। गोजाम ब्याकआपफोरा दानो गोजाम पासवार्डखौ बाहायो, बेनि थाखाय बेनि उनाव गोदान ब्याकआप बारहो।
+about	Ghal Bol नि सोमोन्दै
+about_body	एन्ड-टु-एन्ड एनक्रिप्ट खालामनाय खौरां हरनाय एप। डिभाइस गासैबो गावनि चेटनि लिरथाय गावनो दोनो।
+no_status	स्टेटास गैया
+save_backup	नोंनि ब्याकआप थिना दोन
+save_backup_body	चेट बाहायनायनि सिगां एनक्रिप्ट खालामनाय ब्याकआप थिना दोन। बे आरो नोंनि एप पासवार्ड गैयाब्ला बे सिनायथिखौ फिन मोननो हाया।
+back	उनफिन
+join_go	फोनांजाब
+add_go	कन्टेक्ट दाजाब
+add_short	दाजाब
+toggle	ब्लक / खुलि
+refresh	फिन नुजा
+show_key	कि दिन्थि
+save	ब्याकआप थिना दोन
+change	पासवार्ड सोलाय
+save_status	स्टेटास थिना दोन
+speaker	स्पिकार
+speaker_off	स्पिकार बन्द
+must_save	सिगाङाव थांनायनि सिगां ब्याकआप थिना दोन।
+enter_password	बे ब्याकआपनि थाखाय सिगां एप पासवार्ड लिर।
+choose_file	मोनसे कीस्टर ब्याकआप फाइल सायख।
+press_back_again_exit	ओंखारनो फिन उनफिन सुदुं
+added	कन्टेक्ट दाजाबबाय
+saved_prefix	थिना दोनबाय
+
+# ——— Identity screen ———
+create_identity	सिनायथि सोरजि
+import_identity	सिनायथि लाबो
+hint_unlock	बे डिभाइसखौ खुलि होनो नोंनि पासवार्ड लिर।
+hint_unlock_long	बे डिभाइसखौ खुलि होनो नोंनि पासवार्ड लिर। एप पासवार्डआ बे डिभाइसआव नोंनि सिनायथिखौ एनक्रिप्ट खालामो आरो बेखौ जेबो सार्भारआव हरा।
+hint_create	मोनसे पासवार्ड आरो एलगरिदम सायख। एप पासवार्डआ बे डिभाइसआव नोंनि सिनायथिखौ एनक्रिप्ट खालामो आरो बेखौ जेबो सार्भारआव हरा।
+hint_import_key	मोनसे प्राइभेट कि फजं आरो बेनि एलगरिदम (secp256k1, ed25519, एबा ecdsa-p256) सायख।
+import_existing_key	दङा कि लाबो
+create_new_identity	गोदान सिनायथि सोरजि
+password_hint	पासवार्ड
+private_key_hex	प्राइभेट कि (हेक्स)
+show	दिन्थि
+hide	दोबथि
+unlock_with_biometrics	बायअमेट्रिकजों खुलि हो
+delete_identity	बे डिभाइसनि सिनायथि बोखार
+import_keystore_backup	कीस्टर ब्याकआप लाबो
+import_backup_body	आबुं कीस्टर JSON (ghalbol-keystore.json मुंआव थिना दोननाय फाइलखौ) फजं। खुलि होनाय स्क्रिनआव लिरनाय एप पासवार्डखौनो बाहाय।
+import	लाबो
+choose_keystore_backup	नोंनि कीस्टर ब्याकआप सायख
+still_unlocking	दानो खुलि होगासिनो दं…
+unlocking	खुलि होगासिनो दं…
+waiting_for_biometrics	बायअमेट्रिकनि थाखाय नेथ' दं…
+locked_hint	चेटफोर नुनो नोंनि पासवार्ड लिर। नेटवार्कआ फोनांजाबनानै थागोन।
+save_backup_first_body	नों एनक्रिप्ट खालामनाय ब्याकआप बारहोनायनि सिम बे सिनायथिआ बे डिभाइसआवल' दं। बेखौ थिना दोन, उनाव फाइल आरो नोंनि एप पासवार्डखौ लोगोसे दोन।
+
+# ——— Hub, chats and contacts ———
+search_contacts	कन्टेक्ट नागिर…
+no_chats_yet	दासिम चेट गैया
+no_chats_body	1:1 चेट जागायनो मोनसे QR स्केन खालाम एबा निमन्त्रण फजं।
+no_matches	मिलानाय गैया
+try_different_search	गुबुन मोनसे नागिरनाय नाजा।
+select_a_chat	मोनसे चेट सायख
+tap_to_open_chat	चेट खेवनो सुदुं
+you_key	नों  {key}
+you	नों
+contact	कन्टेक्ट
+unknown	सिनायि
+message	खौरां
+no_messages_yet	दासिम खौरां गैया
+scan	स्केन
+trust_unknown_text	नों बे मानसिखौ दासिम दाजाबाखै।
+download	डाउनल'ड
+open	खेव
+save_short	थिना दोन
+file	फाइल
+downloaded	डाउनल'ड जाबाय
+downloading	डाउनल'ड जागासिनो दं…
+tap_download	डाउनल'ड सुदुं
+playing	बाजिगासिनो दं
+voice_note_secs	भइस नट  {secs}s
+voice_note_progress	भइस नट  {elapsed} / {total}
+release_to_send	{time} · हरनो आगान्थि बोखार
+unmute	म्युट बोखार
+send_a_file	फाइल हर
+joining	फोनांजाबगासिनो दं…
+contacts_pane_body	नों जाखोनाल चेट खालामो मानसिफोर। पाब्लिक किजों दाजाब, मुं सोलाय, एबा बोखार। ब्लक खालामनाया बे डिभाइसआवल' थायो।
+nav_contacts	कन्टेक्टफोर — पाब्लिक किजों दाजाब, मुं सोलाय, एबा बोखार
+nav_blocked	ब्लक खालामनाय कन्टेक्टफोर — बे डिभाइसआव नों ब्लक खालामनाय मानसिफोर
+contacts_help_no_chat	बे कन्टेक्टनि मुं सोलायनो एबा बोखारनो सिगां बेनि चेट खेव। दिन्थिनाय मुंआव गोदान मुं लिर, उनाव मुं सोलायनो थिना दोन; मुंखौ लांदा दोनना थिना दोनब्ला बोखारगोन।
+contacts_help_open_chat	खेवनाय चेट: {key}\nदिन्थिनाय मुंआव गोदान मुं लिर → मुं सोलायनो थिना दोन।\nमुंखौ बोखारना थिना दोनब्ला बोखारगोन।
+
+# ——— Invite ———
+invite_pane_body	हाजिराव फैनाय मानसिआ नोंनि पाब्लिक कि थिना दोननो आरो कल खालामनो हानो थाखाय नोंनि निमन्त्रण रान। नोंहा बिसोरनि कि सिगांनाव नांथाव नङा।
+show_qr_invitation	QR निमन्त्रण दिन्थि
+copy_invitation_link	निमन्त्रणनि लिंक कपि खालाम
+copy_public_key	पाब्लिक कि कपि खालाम
+join_someone	गुबुन मानसिजों फोनांजाब
+nav_paste_invite	निमन्त्रणनि लिंक एबा ghalbol:// URI फजं
+nav_scan_invite	केमेराजों निमन्त्रणनि QR स्केन खालाम
+nav_qr_picture	QR सावगारिनिफ्राय फोनांजाब — PNG एबा JPEG
+your_qr_invitation	नोंनि QR निमन्त्रण
+invite_qr_body	QR आव नोंनि https://ghalbol.com निमन्त्रण (पाब्लिक कि आरो दिन्थिनाय मुं) दं। गुबुन मानसिआ फोनांजाब सुदुंना बे कडखौ स्केन खालामगोन, एबा लिंकखौ फजंगोन।
+copy_link	लिंक कपि खालाम
+invitation_link	निमन्त्रणनि लिंक
+scan_body	केमेराखौ मोनसे Ghal Bol निमन्त्रण QR (https://ghalbol.com/connect/… एबा ghalbol://) आव फोनां। सिंथाराव लाइभ नुथायनाय दं; निमन्त्रण फरायनाय एबा नों उनफिन सुदुंनायनि सिम स्केन खालामनाया सोलिगोन।
+scan_again	फिन स्केन खालाम
+choose_qr_picture	मोनसे QR सावगारि सायख
+pictures	सावगारिफोर
+
+# ——— Settings ———
+your_identity	नोंनि सिनायथि
+identity_blurb	QR आरो निमन्त्रणनि लिंकआव नोंनि सिनायथिनि पाब्लिक कि दं — IP एड्रेस नङा। मानसिआ नोंखौ दाजाबनायनि उनाव, एपआ नोंखौ क'अर्डिनेसन, रोखोमसे Wi‑Fi, एबा नों बिसोरजों फोनांजाबनाय समाव मोनो।
+identity_detail	नेमस्पेस: {namespace}\nसिनायथि (बेखौ रान):\n{key}
+display_name_title	निमन्त्रणआव दिन्थिनाय मुं
+display_name_help	नोंनि QR स्केन खालामनाय समाव हाजिराव फैनाय मानसिआ नुनाय मुं (नोंनि गोसो)। बे डिभाइसआव थिना दोननाय।
+your_name_optional	नोंनि मुं (नोंनि गोसो)
+save_display_name	दिन्थिनाय मुं थिना दोन
+backup_title	ब्याकआप आरो प्राइभेट कि
+nav_show_key	प्राइभेट कि दिन्थि
+nav_export_backup	ब्याकआप बारहो
+nav_change_password	पासवार्ड सोलाय
+enable_biometric_unlock	बायअमेट्रिक खुलि होनाय अन खालाम
+disable_biometric_unlock	बायअमेट्रिक खुलि होनाय अफ खालाम
+secret_help	गुप्त कि नुनो एप पासवार्ड नांगौ। ब्याकआपफोरखौ नोंनि पासवार्डजों लोगोसे दोन।
+nav_language	राव — बे एपनि दिन्थिनाय राव
+nav_delivery	डेलिभारि जमा थाननाय
+nav_log	एप लग — सेसननि जांखान्थि
+nav_about	थानाय आरो सोमोन्दै
+language_body	बे एपनि थाखाय राव सायख। गावनि हांखोआव मुंफोर दिन्थिनो एपजों लोगोसे फैनाय फन्ट नांगौ।
+current_password	दानोनि पासवार्ड
+new_password	गोदान पासवार्ड
+confirm_new_password	गोदान पासवार्ड थार खालाम
+paste_keystore_backup	कीस्टर JSON ब्याकआप फजं
+public_key	पाब्लिक कि
+display_name	दिन्थिनाय मुं
+custom_status	गावनि स्टेटास
+status_available	थादों
+status_busy	बिजि
+status_away	गोजानाव
+status_in_call	कलआव दं
+clear	बोखार
+biometric_unlock	बायअमेट्रिक खुलि होनाय
+biometric_body	नोंनि एप पासवार्ड लिर, उनाव आसिनि दाग एबा मोखांजों थार खालाम। नोंनि पासवार्डआ Android Keystore आव एनक्रिप्ट जानानै थायो; नों जेसिमबो नोंनि पासवार्डजों खुलि होनो हागोन।
+enable	अन खालाम
+loading_delivery_mailbox	डेलिभारि मेइलबक्स ल'ड जागासिनो दं…
+extending_ttl	TTL गोलाव खालामगासिनो दं…
+changing_password	पासवार्ड सोलायगासिनो दं…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	गोदान खौरां
+notify_voice_message	भइस खौरां
+notify_file	फाइल
+notify_open_app	Ghal Bol खेव
+notify_incoming_call	फैगासिनो थानाय कल
+notify_calling	{name} आ कल खालामगासिनो दं
+notify_calling_tap_desktop	{name} आ कल खालामगासिनो दं — Ghal Bol आव फिन होनो सुदुं
+notify_unlock_to_receive	खौरां मोननो नोंनि पासवार्ड लिर
+notify_boot_title	Ghal Bol बन्द जाबाय — नों खौरां एबा कल मोननो हाया
+notify_boot_body	नोंनि फोनआ फिन जागायनाय थाखाय Ghal Bol थाबाय। बेखौ खेवनो आरो खुलि होनो बेयाव सुदुं। नों खुलि होनायनि सिम गोदान खौरां आरो कलफोरा नोंनाव सौहाया।
+notify_update_title	Ghal Bol आपडेट जाबाय — खौरां मोनथानो बेखौ खेव
+notify_update_body	आपडेटआ Ghal Bol खौ बन्द खालामबाय। बेखौ खेवनो आरो खुलि होनो बेयाव सुदुं। नों खुलि होनायनि सिम गोदान खौरां आरो कलफोरा नोंनाव सौहाया।
+biometric_prompt_title	Ghal Bol खुलि हो
+biometric_prompt_subtitle	बायअमेट्रिकजों थार खालाम
+biometric_use_password	पासवार्ड बाहाय
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	केमेरा बाहायनो हायाखै।
+err_video	भिडिअ हरनो एबा दिन्थिनो हायाखै।
+err_sound	सोदोब रेकर्ड खालामनो एबा बाजिनो हायाखै।
+err_voice_note	भइस खौरां रेकर्ड खालामनो, हरनो एबा बाजिनो हायाखै।
+err_call	कलआ फोनांजाबनो एबा सोलिनो हायाखै।
+err_file	फाइलखौ हरनो, मोननो एबा थिना दोननो हायाखै।
+err_picture	सावगारिखौ फरायनो हायाखै।
+err_invite	बे निमन्त्रणखौ फरायनो हायाखै।
+err_identity	नोंनि सिनायथिखौ खेवनो एबा थिना दोननो हायाखै।
+err_security	मोनसे रैखाथि आनजादनाया फेलें जाबाय।
+err_network	Ghal Bol नेटवार्कआव सौनो हायाखै।
+err_message	खौरांखौ प्रसेस खालामनो हायाखै।
+err_storage	बे डिभाइसआव डाटा फरायनो एबा लिरनो हायाखै।
+err_other	मोनसे जेंना जाबाय।
+
+# ——— Messages ———
+msg_algorithm_line	एलगरिदम: {name}
+msg_app_password_required	एप पासवार्ड नांगौ।
+msg_app_password_too_long	एप पासवार्डआ जोबोद गोलाव।
+msg_app_namespace_required	एप नेमस्पेस नांगौ।
+msg_invalid_app_namespace	एप नेमस्पेस थार नङा।
+msg_too_many_unlock_attempts	खुलि होनो जोबोद बांसिन नाजाबाय। खारसे उनाव फिन नाजा।
+msg_wrong_password	पासवार्ड भुल, एबा थिना दोननाय डाटा गाज्रि जाबाय।
+msg_biometric_not_available	बायअमेट्रिक खुलि होनाया गैया।
+msg_biometric_enabled	बायअमेट्रिक खुलि होनाय अन जाबाय। नों सिनायथि स्क्रिननिफ्राय खुलि होनो हागोन।
+msg_identity_deleted	बे डिभाइसनिफ्राय सिनायथि बोखारबाय
+msg_backup_imported	ब्याकआप लाबोबाय
+msg_backup_saved_path	{path} थिना दोनबाय। बे फाइल आरो नोंनि एप पासवार्डखौ रैखा खालाम। गोजाम ब्याकआपफोरा बिसोरखौ बारहोनाय समनि पासवार्डखौनो बाहायो।
+msg_backup_saved_downloads	डाउनल'डस आव ghalbol-keystore.json मुंआव थिना दोनबाय (एप फाइलआवबो दं)। बे फाइल आरो नोंनि एप पासवार्डखौ रैखा खालाम। गोजाम ब्याकआपफोरा बिसोरखौ बारहोनाय समनि पासवार्डखौनो बाहायो।
+msg_backup_file_too_large	ब्याकआप फाइलआ {mb} MB निख्रुय गेदेर
+msg_backup_paste_too_large	फजंनाय ब्याकआपआ {mb} MB निख्रुय गेदेर
+msg_paste_keystore_backup	कीस्टर JSON ब्याकआप फजं।
+msg_not_a_backup_json	बेखौ Ghal Bol कीस्टर ब्याकआप JSON बादि नुजाया।
+msg_not_a_backup_file	बे फाइलआ कीस्टर ब्याकआप JSON नङा।
+msg_reveal_key_warning	बे कि आरो नोंनि पासवार्ड जाय गिबियाव दं, बियो बे सिनायथिखौ सिमांनो हागोन।
+msg_password_changed	पासवार्ड सोलायबाय। गोदान ब्याकआप बारहो। गोजाम ब्याकआपफोरा दानो गोजाम पासवार्डखौ बाहायो।
+msg_enter_current_and_new	दानोनि पासवार्ड आरो गोदान पासवार्ड लिर।
+msg_passwords_do_not_match	गोदान पासवार्ड आरो थार खालामनाया मिलाया।
+msg_choose_different_password	गुबुन पासवार्ड सायख।
+msg_still_changing_password	दानो पासवार्ड सोलायगासिनो दं…
+msg_unlock_to_send	खौरां हरनो खुलि हो।
+msg_unlock_app_to_send	खौरां हरनो एपखौ खुलि हो।
+msg_select_chat_first	सिगां मोनसे चेट सायख
+msg_message_too_long	खौरांआ जोबोद गोलाव (गोबां {kb} KB)।
+msg_could_not_load_chat	चेट ल'ड खालामनो हायाखै: {error}
+msg_network_error	नेटवार्क: {error}
+msg_paste_invitation	मोनसे निमन्त्रणनि लिंक फजं।
+msg_join_in_progress	फोनांजाबनाया दानो सोलिगासिनो दं।
+msg_could_not_start_join	फोनांजाबनाय जागायनो हायाखै।
+msg_joined	{key} जों फोनांजाबबाय
+msg_contact_added	कन्टेक्ट दाजाबबाय
+msg_added	दाजाबबाय
+msg_removed	बोखारबाय
+msg_renamed	मुं सोलायबाय
+msg_blocked	ब्लक खालामबाय
+msg_unblocked	ब्लक खुलि होबाय
+msg_open_chat_first	सिगां मोनसे चेट खेव, उनाव बे कन्टेक्टनि मुं सोलाय एबा बोखार।
+msg_invitation_link_empty	निमन्त्रणनि लिंकआ लांदा।
+msg_invitation_copied	निमन्त्रण कपि जाबाय
+msg_invitation_copied_join	निमन्त्रण कपि जाबाय। बेखौ गुबुन डिभाइसआव फोनांजाबनि सिंआव फजं।
+msg_public_key_copied	पाब्लिक कि कपि जाबाय
+msg_point_camera	केमेराखौ मोनसे निमन्त्रण QR आव फोनां…
+msg_scan_stopped	स्केन थाबाय
+msg_no_picture_chosen	जेबो सावगारि सायखाखै
+msg_no_picture_was_chosen	जेबो सावगारि सायखाखै।
+msg_no_file_chosen	जेबो फाइल सायखाखै।
+msg_no_qr_in_picture	बे सावगारियाव QR कड गैया
+msg_qr_scan_not_available	बे डिभाइसआव केमेराजों QR स्केन खालामनाय गैया
+msg_qr_picture_not_available	बे डिभाइसआव QR सावगारि फरायनाय गैया
+msg_picture_too_large	सावगारिआ स्केन खालामनो जोबोद गेदेर।
+msg_picture_resolution_too_high	सावगारिनि रेज'लिउसनआ स्केन खालामनो जोबोद गोजौ।
+msg_empty_picture	सावगारिआ लांदा।
+msg_file_path_not_allowed	बे फाइल पाथखौ गनायथि होआ।
+msg_chosen_file_too_large	सायखनाय फाइलआ {mb} MB निख्रुय गेदेर
+msg_file_queued	फाइल हरनो लाइनआव दं
+msg_downloading	डाउनल'ड जागासिनो दं
+msg_resent	फिन हरबाय
+msg_opened	खेवबाय
+msg_playing	बाजिगासिनो दं
+msg_stopped	थाबाय
+msg_saved_to	{path} आव थिना दोनबाय
+msg_saved_to_downloads_as	डाउनल'डस आव {name} मुंआव थिना दोनबाय
+msg_could_not_save_attachment	फाइल थिना दोननो हायाखै: {error}
+msg_attachment_missing	फाइलआ गोमानाय
+msg_attachment_too_large_to_save	फाइलआ थिना दोननो जोबोद गेदेर
+msg_attachment_too_large	फाइलआ जोबोद गेदेर।
+msg_attachment_empty	फाइलआ लांदा।
+msg_attachment_offer_expired	फाइल लानायनि सम जोबबाय।
+msg_attachment_offer_not_found	फाइलखौ मोनाखै।
+msg_attachment_fetch_in_progress	बे फाइलखौ दानो लाबोगासिनो दं।
+msg_file_not_on_device	बे फाइलआ दासिम बे डिभाइसआव गैया।
+msg_no_failed_to_resend	फिन हरनो फेलें जानाय खौरां गैया।
+msg_recording_too_short	रेकर्डिंआ जोबोद गुसुङ
+msg_recording_discarded	रेकर्डिं बोखारबाय
+msg_recording_empty	रेकर्डिंआ लांदा।
+msg_voice_note_sent	भइस नट हरबाय
+msg_microphone_on	माइक्रफन अन
+msg_microphone_off	माइक्रफन अफ
+msg_microphone_unavailable	माइक्रफन बाहायनो हाया
+msg_no_microphone	माइक्रफन गैया।
+msg_no_speaker	स्पिकार गैया।
+msg_no_output_device	सोदोब ओंखारनाय डिभाइस गैया।
+msg_no_camera	केमेरा गैया।
+msg_camera_still_stopping	केमेराआ दानो थागासिनो दं — फिन नाजा
+msg_camera_flip_android_only	भिडिअ कलनि समावल' Android आव केमेरा सोलायनो हायो
+msg_no_video_camera_to_flip	सोलायनो थाखाय सोलिगासिनो थानाय भिडिअ केमेरा गैया
+msg_no_active_call	सोलिगासिनो थानाय कल गैया
+msg_no_active_call_lower	सोलिगासिनो थानाय कल गैया।
+msg_no_incoming_call	फैगासिनो थानाय कल गैया
+msg_no_call_to_accept	लाबोनो कल गैया।
+msg_no_outgoing_call	नों खालामगासिनो थानाय कल गैया।
+msg_call_already_active	बे कन्टेक्टजों दानो कल सोलिगासिनो दं।
+msg_too_many_calls	जोबोद बांसिन कल सोलिगासिनो दं।
+msg_peer_busy	गुबुन मानसिआ बिजि।
+msg_no_connect_session	गुबुन मानसिजों दासिम फोनांजाबाखै।
+msg_no_connect_session_wait	गुबुन मानसिजों दासिम फोनांजाबाखै — फोनांजाबनायनि सिम नेथ'।
+msg_message_empty	खौरांआ लांदा।
+msg_message_body_empty	खौरांआ लांदा।
+msg_public_key_invalid	पाब्लिक कि थार नङा।
+msg_invalid_peer	कन्टेक्ट थार नङा।
+msg_invalid_recipient	मोननाय गिरि थार नङा।
+msg_peer_is_self	नों गावजोंनो फोनांजाबनो हाया — गुबुन सिनायथि नांगौ।
+msg_not_an_invite	बेयो Ghal Bol निमन्त्रण नङा।
+msg_invite_too_long	निमन्त्रणनि लिंकआ जोबोद गोलाव।
+msg_not_unlocked	एपआ दासिम खुलि जायाखै।
+msg_identity_not_unlocked	सिनायथिआ दासिम खुलि जायाखै।
+msg_delivery_stopped	डेलिभारि थाबाय।
+msg_p2p_not_running	फोनांजाबनाया सोलिगासिनो गैया।
+msg_not_available	गैया।
+msg_status_cleared	स्टेटास बोखारबाय
+msg_status_saved	स्टेटास थिना दोनबाय: {status}
+msg_display_name_cleared	दिन्थिनाय मुं बोखारबाय
+msg_display_name_saved	दिन्थिनाय मुं थिना दोनबाय — गोदान निमन्त्रणफोराव बेयो थागोन
+msg_ttl_extended	TTL गोलाव खालामबाय
+msg_no_log_lines	दासिम लग गैया।
+msg_delivery_mailbox	डेलिभारि मेइलबक्स
+msg_delivery_connected	फोनांजाबबाय: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	जायगा: {used} / {total} ({percent}%)
+msg_delivery_stored	जमा थानाय खौरां: {count}
+msg_alternate_path	Ghal Bol आव सौनो गुबुन लामा बाहायगासिनो दं।
+msg_no_network	नेटवार्क गैया — डिभाइसआ अनलाइन जानायनि सिम खौरांफोरा लाइनआव थागोन।
+msg_network_blocked_locally	बे नेटवार्कआ बेयावनो होबथानाय बादि नुजायो (Wi‑Fi लगइन एबा DNS)। खौरांफोरा लाइनआव थागोन।
+msg_hosts_blocked	बे नेटवार्कआव Ghal Bol नि होस्टफोरा होबथानाय बादि नुजायो। Tor थाब्ला गुबुन लामा नाजागोन।
+msg_delivery_offline	डेलिभारि अफलाइन — खौरांआ लाइनआव दं; मेइलबक्सआव सौनो हायोब्ला गुबुन मानसिआ बेखौ मोनगोन।
+msg_delivery_offline_error	डेलिभारि अफलाइन — खौरांआ लाइनआव दं। {error}
+msg_queued_until_online	अनलाइन जानायनि सिम लाइनआव दं
+msg_banner_incoming	फैगासिनो थानाय कल · {name}
+msg_banner_calling	{name} खौ कल खालामगासिनो दं…
+msg_banner_connecting	फोनांजाबगासिनो दं · {name}
+msg_banner_voice	भइस कल · {name} · एन्ड-टु-एन्ड एनक्रिप्ट खालामनाय
+msg_banner_video	भिडिअ कल · {name} · एन्ड-टु-एन्ड एनक्रिप्ट खालामनाय
+msg_calling	कल खालामगासिनो दं…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	भइस खौरां {time}
+msg_preview_available	थादों
+msg_preview_busy	बिजि
+msg_preview_away	गोजानाव
+msg_preview_in_call	कलआव दं
+msg_call_voice	भइस कल
+msg_call_video	भिडिअ कल
+msg_call_missed_voice	मोनाखै भइस कल
+msg_call_missed_video	मोनाखै भिडिअ कल
+msg_call_cancelled	{kind} · केन्सेल जाबाय
+msg_call_duration	{kind} · {time}

@@ -1,0 +1,128 @@
+# eu. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Menua
+close	Itxi
+nav_site	Gunea
+nav_messenger	Mezularia
+nav_linux	Linux
+privacy	Pribatutasuna
+nav_play	Play Store
+login	Hasi saioa
+play	Play
+home	Hasiera
+account	Kontua
+logout	Amaitu saioa
+terms	Baldintzak
+support	Euskarria
+data_deletion	Datuen ezabatzea
+cancellation	Ezeztapena
+about	Guri buruz
+back_home	Itzuli hasierara
+anonymous	Anonimoa
+home_title	Ghal Bol — mezularia zifratua
+hero_title	Zure txat zifratua.
+hero_lede	1:1 testua eta ahots/bideo deiak — telefono-zenbakirik gabe, gakoak eta transkripzioak zure gailuan.
+cta_see	Ikusi mezularia
+cta_play	Eskuratu Playen
+hero_alt	Ghal Bol: denbora errealean, pribatua, mezuak eta deiak gailutik gailura
+product_eyebrow	Produktua
+product_title	Ghal Bol mezularia
+product_lead	Ghal Bol markaren pean ateratzen den produktua — gailutik gailurako testu zifratua, entregaren eta irakurketaren agiriak, eta linean daudenen arteko ahots- eta bideo-dei jatorrizkoak. Aplikazioaren izen publikoa Ghal Bol da (com.ghalbol).
+feat_e2e_title	Muturretik muturrerako txata
+feat_e2e_body	Mezuak zure gailuan zigilatzen dira. Entrega-postontziak testu zifratu opakua bakarrik gordetzen du hartzaileak baieztatu arte.
+feat_call_title	Ahots- eta bideo-deiak
+feat_call_body	Deiak gailutik gailura konektatzen dira LAN sarean ahal denean, bestela koordinazio-zubi arin baten bidez, mediak inoiz deszifratzen ez dituena.
+feat_id_title	Gailuaren identitatea
+feat_id_body	Instalazio bakoitzak identitate kriptografiko lokal bat sortzen du. Gonbidatu QR edo esteka bidez — telefono-zenbakirik eta saio sozialik gabe.
+cta_google_play	Google Play
+cta_linux_dl	Linux deskarga
+invite_eyebrow	Ghal Bol · Gonbidapenak
+invite_band_title	Eskaneatu behin. Konektatu linean zaudenean.
+invite_lead	Gonbidatuak anfitrioiaren QR eskaneatzen du (edo gonbidapen-esteka bat irekitzen du). Gonbidatuak anfitrioiaren gako publikoa gordetzen du eta deitzen du. Bi aldeetako QR ez da inoiz beharrezkoa.
+invite_step1	Partekatu https://ghalbol.com/connect/… esteka edo QR Ghal Boleko Gonbidapenetik.
+invite_step2	Ghal Bolen irekitzen dute (edo lehenik Play / Linux bidez instalatzen dute).
+invite_step3	Biak eskuragarri daudenean, txata eta deiak konektatzen dira — deietarako LAN eta WAN bideak paraleloan doaz.
+plat_eyebrow	Ghal Bol · Plataformak
+plat_title	Gaur Android eta Linux
+plat_lead	Windows paketeak lan-eremu beretik eraikitzen dira. Gune honetako deskarga publikoa Linux mahaigaineko paketea da; Android Google Playen ateratzen da com.ghalbol gisa.
+plat_android	Android
+plat_android_body	Instalatu Ghal Bol Playtik. Egiaztatutako App Links gonbidapenak aplikazioan zuzenean irekitzen dituzte ahal denean.
+cta_open_play	Ireki Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Atera argitalpen-artxiboa, gero ./install.sh (erabiltzaileko) edo ./run.sh bertan probatzeko.
+names_eyebrow	Izenak
+names_title	Marka erregistratua, enpresa, marka
+names_body	Gotigin marka erregistratua da (Teknologia aurkikuntzarekin elkartzen den tokia). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED enpresa da. Ghal Bol komunikazio-produktuen marka da; gune hau ghalbol.com da. Mezularia da gaur ateratzen dena. Pakete-izenak eta domeinua ghalbol geratzen dira — hitz bat. Ez dago camel-case marka bereizirik.
+linux_eyebrow	Mahaigaina
+linux_title	Ghal Bol Linuxerako
+linux_lead	x86_64 ekoizpen-paketea. Atera artxiboa eta exekutatu ./install.sh (erabiltzaileko, ~/.local barruan) edo ./run.sh bertan probatzeko.
+linux_download	Deskargatu Linux paketea
+invite_kicker	Gonbidapena
+invite_h1	Bat egin Ghal Bolen
+invite_embedded_title	Beste aplikazio baten barruan irekita (adib. WhatsApp)
+invite_embedded_body	Nabigatzaile txertatu honek ezin du Ghal Bol ireki. Ukitu menua eta ireki orri hau Chrome-n, edo kopiatu aplikazioaren esteka eta itsatsi Ghal Bol → Bat egin atalean.
+invite_hint	Ukitu behean Ireki Ghal Bolen. Ez bada ezer gertatzen, kopiatu aplikazioaren esteka eta itsatsi Ghal Bol (Bat egin) barruan.
+invite_open	Ireki Ghal Bolen
+copy_web	Kopiatu web esteka
+copy_app	Kopiatu aplikazioaren esteka
+invite_install	Instalatu aplikazioa
+invite_bad	Erabili honelako esteka bat: https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} kopiatu da
+copy_prompt	Kopiatu {label} hau
+label_web	Web esteka
+label_app	Aplikazioaren esteka
+acct_page_title	Kontua — Ghal Bol
+acct_home_aria	Ghal Bol hasiera
+acct_nav_aria	Nagusia
+acct_lede	Hasi saioa Ghal Bolentzat. Aukera osoak — posta elektronikoa, Google, Microsoft, GitHub edo telefonoa.
+acct_continue_with	Jarraitu posta elektronikoarekin, hornitzaile batekin edo telefonoarekin.
+email	Posta elektronikoa
+acct_name_optional	Izena (aukerakoa)
+acct_password	Pasahitza
+acct_continue	Jarraitu
+acct_or_continue	edo jarraitu honekin
+acct_federated	Saio-hasiera federatua
+acct_phone	Telefonoa
+acct_mobile	Mugikorreko zenbakia
+acct_phone_placeholder	+91…
+acct_send_sms	Bidali SMS kodea
+acct_sms_code	SMS kodea
+acct_confirm_code	Berretsi kodea
+acct_signed_in	Saioa hasita
+acct_signed_in_as	Saioa hasita honela:
+acct_status_label	Egoera
+acct_resend_verify	Bidali berriro egiaztapen-mezua
+acct_sign_out	Amaitu saioa
+err_invalid_email	Idatzi baliozko helbide elektroniko bat.
+err_weak_password	Erabili gutxienez 6 karaktereko pasahitz bat.
+err_wrong_password	Pasahitz okerra.
+err_invalid_credential	Posta edo pasahitza okerra da.
+err_popup_closed	Saioa hasteko leihoa itxi da.
+err_cancelled	Saio-hasiera bertan behera utzi da.
+err_unauthorized_domain	Domeinu honek ez du Firebase Auth erabiltzeko baimenik.
+err_not_allowed	Saioa hasteko metodo hori ez dago gaituta oraindik.
+err_too_many	Saiakera gehiegi. Saiatu berriro geroago.
+err_invalid_phone	Erabili telefono-zenbaki osoa herrialde-kodearekin (adib. +91…).
+err_bad_code	SMS kode hori okerra da edo iraungi da.
+err_generic	Zerbait gaizki atera da.
+acct_no_email	(posta elektronikorik ez)
+acct_email_verified	Posta egiaztatuta
+acct_email_unverified	Posta ez dago egiaztatuta oraindik — begiratu sarrera-ontzia
+acct_phone_signed_in	Saioa telefonoz hasita
+acct_you_are_in	Saioa hasi duzu.
+acct_verify_sent	Egiaztapen-mezua bidali da — begiratu sarrera-ontzia
+notfound_title	Orria ez da aurkitu — Ghal Bol
+notfound_h1	Orria ez da aurkitu
+notfound_body	Ez dago ezer helbide honetan. Gonbidapen-esteka batek itxura hau du: ghalbol.com/connect/… — egiaztatu osorik kopiatu dela.
+acct_auth_timeout	Ezin izan da saioa hasteko zerbitzuekin konektatu. Egiaztatu Interneteko konexioa eta freskatu orria.
+acct_sms_expired	SMS saioa iraungi da — eskatu kode berri bat.
+lang_search_placeholder	Bilatu {n} hizkuntzen artean…
+lang_search_label	Bilatu hizkuntzak
+lang_no_match	Ez dago bat datorrenik
+boot_loading	Kargatzen…
+boot_loading_pct	Kargatzen: %{n}
+boot_starting	Abiarazten…
+boot_slow	Konexio motel batekin pixka bat gehiago tarda dezake.
+boot_failed	Ezin izan da orri hau kargatu. Egiaztatu konexioa.
+boot_failed_start	Ezin izan da orri hau abiarazi. Saiatu berriro kargatzea behartzen.
+boot_no_webgl	Orri honek WebGL behar du, baina nabigatzaile honek desaktibatuta dauka.
+boot_reload	Kargatu berriro

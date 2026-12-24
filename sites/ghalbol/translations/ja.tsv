@@ -1,0 +1,128 @@
+# ja. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	メニュー
+close	閉じる
+nav_site	サイト
+nav_messenger	メッセンジャー
+nav_linux	Linux
+privacy	プライバシー
+nav_play	Play ストア
+login	ログイン
+play	Play
+home	ホーム
+account	アカウント
+logout	ログアウト
+terms	利用規約
+support	サポート
+data_deletion	データの削除
+cancellation	キャンセル
+about	概要
+back_home	ホームに戻る
+anonymous	匿名
+home_title	Ghal Bol — 暗号化メッセンジャー
+hero_title	自分のものである暗号化チャット。
+hero_lede	1:1 のテキストと音声・ビデオ通話 — 電話番号は不要。鍵と記録は自分の機器にあります。
+cta_see	メッセンジャーを見る
+cta_play	Play で入手
+hero_alt	Ghal Bol: リアルタイム、非公開、機器どうしが直接やりとりするメッセージと通話
+product_eyebrow	製品
+product_title	Ghal Bol メッセンジャー
+product_lead	Ghal Bol ブランドで出している製品 — 機器どうしを直接つなぐ暗号化テキスト、配信と既読の通知、オンラインの相手どうしのネイティブな音声・ビデオ通話。公開アプリ名は Ghal Bol（com.ghalbol）です。
+feat_e2e_title	エンドツーエンドのチャット
+feat_e2e_body	メッセージは自分の機器で封をされます。配送メールボックスには、受信者が確認するまで不透明な暗号文だけが入ります。
+feat_call_title	音声とビデオの通話
+feat_call_body	通話は可能なとき LAN 上で直接つながり、そうでなければメディアを決して復号しない軽い調整橋を通ります。
+feat_id_title	機器が持つ身元
+feat_id_body	インストールごとにローカルな暗号の身元が作られます。QR またはリンクで招待 — 電話番号もソーシャルログインも不要です。
+cta_google_play	Google Play
+cta_linux_dl	Linux のダウンロード
+invite_eyebrow	Ghal Bol · 招待
+invite_band_title	一度スキャン。オンラインになったらつながる。
+invite_lead	客はホストの QR を読み取る（または招待リンクを開く）。客はホストの公開鍵を保存して呼び出します。双方の QR は不要です。
+invite_step1	Ghal Bol の招待から、https://ghalbol.com/connect/… のリンクまたは QR を共有します。
+invite_step2	相手はそれを Ghal Bol で開きます（または先に Play か Linux からインストールします）。
+invite_step3	双方が届く状態になると、チャットと通話がつながります — 通話では LAN と WAN の経路が並行します。
+plat_eyebrow	Ghal Bol · プラットフォーム
+plat_title	いまは Android と Linux
+plat_lead	Windows のパッケージは同じワークスペースから作られます。このサイトの公開ダウンロードは Linux のデスクトップ一式です。Android は Google Play で com.ghalbol として出ます。
+plat_android	Android
+plat_android_body	Play から Ghal Bol をインストールします。確認済みの App Links は、可能なとき招待をアプリへ直接開きます。
+cta_open_play	Play ストアを開く
+plat_linux	Linux x86_64
+plat_linux_body	リリースの書庫を展開し、./install.sh（ユーザーごと）または ./run.sh でその場で試します。
+names_eyebrow	名称
+names_title	商標、会社、ブランド
+names_body	Gotigin は商標です（技術が発見と出会う場所）。GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED が会社です。Ghal Bol はコミュニケーション製品のブランドで、このサイトは ghalbol.com です。メッセンジャーが、いま出しているものです。パッケージ名とドメインは ghalbol のまま — 一語です。別のキャメルケースのブランドはありません。
+linux_eyebrow	デスクトップ
+linux_title	Linux 向け Ghal Bol
+linux_lead	x86_64 の製品版一式。書庫を展開し、./install.sh（ユーザーごと、~/.local へ）または ./run.sh でその場で試します。
+linux_download	Linux 一式をダウンロード
+invite_kicker	招待
+invite_h1	Ghal Bol に参加
+invite_embedded_title	別のアプリの中で開かれた（例: WhatsApp）
+invite_embedded_body	この内蔵ブラウザは Ghal Bol を開けません。メニューからこのページを Chrome で開くか、アプリのリンクをコピーして Ghal Bol → 参加 に貼り付けてください。
+invite_hint	下の「Ghal Bol で開く」を押します。何も起きなければ、アプリのリンクをコピーして Ghal Bol（参加）に貼り付けてください。
+invite_open	Ghal Bol で開く
+copy_web	ウェブリンクをコピー
+copy_app	アプリのリンクをコピー
+invite_install	アプリをインストール
+invite_bad	次のようなリンクを使います: https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} をコピーしました
+copy_prompt	この {label} をコピー
+label_web	ウェブリンク
+label_app	アプリのリンク
+acct_page_title	アカウント — Ghal Bol
+acct_home_aria	Ghal Bol のホーム
+acct_nav_aria	メイン
+acct_lede	Ghal Bol にサインインします。すべての方法 — メール、Google、Microsoft、GitHub、または電話。
+acct_continue_with	メール、外部サービス、または電話番号で続行します。
+email	メール
+acct_name_optional	名前（任意）
+acct_password	パスワード
+acct_continue	続ける
+acct_or_continue	または次の方法で続行
+acct_federated	フェデレーションログイン
+acct_phone	電話
+acct_mobile	携帯電話番号
+acct_phone_placeholder	+91…
+acct_send_sms	SMS コードを送信
+acct_sms_code	SMS コード
+acct_confirm_code	コードを確認
+acct_signed_in	ログイン済み
+acct_signed_in_as	ログイン中のアカウント
+acct_status_label	状態
+acct_resend_verify	確認メールを再送信
+acct_sign_out	ログアウト
+err_invalid_email	有効なメールアドレスを入力してください。
+err_weak_password	6 文字以上のパスワードを使ってください。
+err_wrong_password	パスワードが違います。
+err_invalid_credential	メールまたはパスワードが違います。
+err_popup_closed	ログイン画面が閉じられました。
+err_cancelled	ログインはキャンセルされました。
+err_unauthorized_domain	このドメインは Firebase Auth で許可されていません。
+err_not_allowed	そのログイン方法はまだ有効になっていません。
+err_too_many	試行回数が多すぎます。しばらくしてからもう一度お試しください。
+err_invalid_phone	国番号付きの電話番号を入力してください（例：+91…）。
+err_bad_code	その SMS コードは間違っているか、有効期限が切れています。
+err_generic	問題が発生しました。
+acct_no_email	（メールなし）
+acct_email_verified	メール確認済み
+acct_email_unverified	メールが未確認です——受信トレイをご確認ください
+acct_phone_signed_in	電話番号でログイン中
+acct_you_are_in	ログインしました。
+acct_verify_sent	確認メールを送信しました——受信トレイをご確認ください
+notfound_title	ページが見つかりません — Ghal Bol
+notfound_h1	ページが見つかりません
+notfound_body	このアドレスには何もありません。招待リンクは ghalbol.com/connect/… のような形です — すべてコピーされたか確認してください。
+acct_auth_timeout	ログインサービスに接続できませんでした。インターネット接続を確認して、ページを再読み込みしてください。
+acct_sms_expired	SMS セッションの有効期限が切れました。新しいコードを請求してください。
+lang_search_placeholder	{n} 言語を検索…
+lang_search_label	言語を検索
+lang_no_match	該当なし
+boot_loading	読み込み中…
+boot_loading_pct	読み込み中 {n}%
+boot_starting	起動中…
+boot_slow	接続が遅いと、少し時間がかかる場合があります。
+boot_failed	このページを読み込めませんでした。接続を確認してください。
+boot_failed_start	このページを起動できませんでした。強制再読み込みをお試しください。
+boot_no_webgl	このページには WebGL が必要ですが、このブラウザでは無効になっています。
+boot_reload	再読み込み

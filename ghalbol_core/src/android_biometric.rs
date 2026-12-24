@@ -1,0 +1,303 @@
+//! Android Keystore + BiometricPrompt wrapping for optional app-password unlock.
+//!
+//! Password bytes are encrypted with an AES-GCM key in Android Keystore that requires
+//! recent biometric auth. Ciphertext lives under the app files dir (`biometric_unlock.v1`).
+
+use zeroize::Zeroizing;
+
+#[cfg(target_os = "android")]
+use serde::{Deserialize, Serialize};
+
+#[cfg(target_os = "android")]
+const VAULT_FILE: &str = "biometric_unlock.v1";
+#[cfg(target_os = "android")]
+const WRAP_VERSION: u32 = 1;
+
+#[cfg(target_os = "android")]
+#[derive(Serialize, Deserialize)]
+struct VaultV1 {
+    v: u32,
+    ns: String,
+    iv: String,
+    ct: String,
+}
+
+#[cfg(target_os = "android")]
+mod imp {
+    use super::*;
+    use jni::objects::{JByteArray, JObject, JValue};
+    use jni::{JavaVM, jni_sig, jni_str};
+
+    fn with_activity<F, T>(f: F) -> Result<T, String>
+    where
+        F: for<'local> FnOnce(
+            &mut jni::Env<'local>,
+            &JObject<'local>,
+        ) -> Result<T, jni::errors::Error>,
+    {
+        if !crate::call_media::android_p2p_context_ready() {
+            return Err("android context is not installed".into());
+        }
+        let ctx = ndk_context::android_context();
+        let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
+        vm.attach_current_thread(|env| {
+            let activity = unsafe {
+                JObject::from_raw(env, ctx.context() as jni::sys::jobject)
+            };
+            let local = env.new_local_ref(&activity)?;
+            std::mem::forget(activity);
+            f(env, &local)
+        })
+        .map_err(|e| e.to_string())
+    }
+
+    fn read_jbytes(env: &mut jni::Env<'_>, obj: JObject<'_>) -> Result<Vec<u8>, jni::errors::Error> {
+        let arr = JByteArray::cast_local(env, obj)?;
+        let len = arr.len(env)? as usize;
+        let mut buf = vec![0i8; len];
+        arr.get_region(env, 0, &mut buf)?;
+        Ok(buf.into_iter().map(|b| b as u8).collect())
+    }
+
+    pub fn biometric_hardware_available() -> Result<bool, String> {
+        with_activity(|env, activity| {
+            let helper =
+                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let avail = env
+                .call_static_method(
+                    &helper,
+                    jni_str!("isBiometricAvailable"),
+                    jni_sig!("(Landroid/content/Context;)Z"),
+                    &[JValue::Object(activity)],
+                )?
+                .z()?;
+            Ok(avail)
+        })
+    }
+
+    pub fn keystore_key_present(namespace: &str) -> Result<bool, String> {
+        let ns = namespace.to_string();
+        with_activity(|env, activity| {
+            let helper =
+                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let jns = env.new_string(&ns)?;
+            let present = env
+                .call_static_method(
+                    &helper,
+                    jni_str!("hasKey"),
+                    jni_sig!("(Landroid/content/Context;Ljava/lang/String;)Z"),
+                    &[JValue::Object(activity), JValue::Object(&jns)],
+                )?
+                .z()?;
+            Ok(present)
+        })
+    }
+
+    pub fn delete_keystore_key(namespace: &str) -> Result<(), String> {
+        let ns = namespace.to_string();
+        with_activity(|env, activity| {
+            let helper =
+                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let jns = env.new_string(&ns)?;
+            env.call_static_method(
+                &helper,
+                jni_str!("deleteKey"),
+                jni_sig!("(Landroid/content/Context;Ljava/lang/String;)V"),
+                &[JValue::Object(activity), JValue::Object(&jns)],
+            )?;
+            Ok(())
+        })
+    }
+
+    fn wrap_password(namespace: &str, password: &[u8]) -> Result<(Vec<u8>, Vec<u8>), String> {
+        let ns = namespace.to_string();
+        let pwd = password.to_vec();
+        with_activity(|env, activity| {
+            let helper =
+                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let jns = env.new_string(&ns)?;
+            let jpwd = env.byte_array_from_slice(&pwd)?;
+            let packed = env
+                .call_static_method(
+                    &helper,
+                    jni_str!("enableWrap"),
+                    jni_sig!("(Landroid/app/Activity;Ljava/lang/String;[B)[B"),
+                    &[
+                        JValue::Object(activity),
+                        JValue::Object(&jns),
+                        JValue::Object(&jpwd),
+                    ],
+                )?
+                .l()?;
+            if packed.is_null() {
+                return Err(jni::errors::Error::NullPtr("enableWrap returned null"));
+            }
+            let out = read_jbytes(env, packed)?;
+            if out.len() < 13 {
+                return Err(jni::errors::Error::ParseFailed("bad wrap blob".into()));
+            }
+            let iv_len = out[0] as usize;
+            if iv_len + 1 >= out.len() {
+                return Err(jni::errors::Error::ParseFailed("bad iv length".into()));
+            }
+            let iv = out[1..1 + iv_len].to_vec();
+            let ct = out[1 + iv_len..].to_vec();
+            Ok((iv, ct))
+        })
+    }
+
+    fn unwrap_password(namespace: &str, iv: &[u8], ct: &[u8]) -> Result<Vec<u8>, String> {
+        let ns = namespace.to_string();
+        with_activity(|env, activity| {
+            let helper =
+                env.find_class(jni_str!("dev/makepad/android/GhalbolBiometricHelper"))?;
+            let jns = env.new_string(&ns)?;
+            let jiv = env.byte_array_from_slice(iv)?;
+            let jct = env.byte_array_from_slice(ct)?;
+            let jpwd = env
+                .call_static_method(
+                    &helper,
+                    jni_str!("unlockUnwrap"),
+                    jni_sig!("(Landroid/app/Activity;Ljava/lang/String;[B[B)[B"),
+                    &[
+                        JValue::Object(activity),
+                        JValue::Object(&jns),
+                        JValue::Object(&jiv),
+                        JValue::Object(&jct),
+                    ],
+                )?
+                .l()?;
+            if jpwd.is_null() {
+                return Err(jni::errors::Error::NullPtr("unlockUnwrap returned null"));
+            }
+            read_jbytes(env, jpwd)
+        })
+    }
+
+    pub fn vault_path() -> Result<std::path::PathBuf, String> {
+        let dir = crate::incoming_call_android::android_files_dir()?;
+        Ok(std::path::PathBuf::from(dir).join(VAULT_FILE))
+    }
+
+    fn read_vault(namespace: &str) -> Result<VaultV1, String> {
+        let path = vault_path()?;
+        let raw = std::fs::read_to_string(&path).map_err(|e| format!("read vault: {e}"))?;
+        let vault: VaultV1 =
+            serde_json::from_str(&raw).map_err(|e| format!("parse vault: {e}"))?;
+        if vault.v != WRAP_VERSION || vault.ns != namespace {
+            return Err("biometric vault mismatch".into());
+        }
+        Ok(vault)
+    }
+
+    fn write_vault(namespace: &str, iv: &[u8], ct: &[u8]) -> Result<(), String> {
+        let vault = VaultV1 {
+            v: WRAP_VERSION,
+            ns: namespace.to_string(),
+            iv: base64::Engine::encode(
+                &base64::engine::general_purpose::STANDARD,
+                iv,
+            ),
+            ct: base64::Engine::encode(
+                &base64::engine::general_purpose::STANDARD,
+                ct,
+            ),
+        };
+        let json = serde_json::to_string(&vault).map_err(|e| e.to_string())?;
+        let path = vault_path()?;
+        let tmp = path.with_extension("v1.tmp");
+        std::fs::write(&tmp, json.as_bytes()).map_err(|e| format!("write vault: {e}"))?;
+        std::fs::rename(&tmp, &path).map_err(|e| format!("commit vault: {e}"))?;
+        Ok(())
+    }
+
+    fn remove_vault_file() {
+        if let Ok(path) = vault_path() {
+            let _ = std::fs::remove_file(path);
+        }
+    }
+
+    pub fn biometric_unlock_available(namespace: &str) -> bool {
+        let Ok(path) = vault_path() else {
+            return false;
+        };
+        if std::fs::metadata(&path).is_err() {
+            return false;
+        }
+        if !keystore_key_present(namespace).unwrap_or(false) {
+            return false;
+        }
+        biometric_hardware_available().unwrap_or(false)
+    }
+
+    pub fn enable_biometric_after_unlock(namespace: &str, password: &str) -> Result<(), String> {
+        let pwd = Zeroizing::new(password.as_bytes().to_vec());
+        let (iv, ct) = wrap_password(namespace, &pwd)?;
+        write_vault(namespace, &iv, &ct)?;
+        Ok(())
+    }
+
+    pub fn disable_biometric(namespace: &str) {
+        remove_vault_file();
+        let _ = delete_keystore_key(namespace);
+    }
+
+    pub fn biometric_unlock_password(namespace: &str) -> Result<Zeroizing<String>, String> {
+        let vault = read_vault(namespace)?;
+        let iv = base64::Engine::decode(
+            &base64::engine::general_purpose::STANDARD,
+            vault.iv.as_bytes(),
+        )
+        .map_err(|e| format!("vault iv: {e}"))?;
+        let ct = base64::Engine::decode(
+            &base64::engine::general_purpose::STANDARD,
+            vault.ct.as_bytes(),
+        )
+        .map_err(|e| format!("vault ct: {e}"))?;
+        let pwd_bytes = unwrap_password(namespace, &iv, &ct)?;
+        let password = String::from_utf8(pwd_bytes).map_err(|_| "bad password utf8".to_string())?;
+        Ok(Zeroizing::new(password))
+    }
+}
+
+#[cfg(target_os = "android")]
+pub use imp::{
+    biometric_unlock_available, biometric_unlock_password, disable_biometric,
+    enable_biometric_after_unlock,
+};
+
+#[cfg(not(target_os = "android"))]
+pub fn biometric_hardware_available() -> bool {
+    false
+}
+
+#[cfg(target_os = "android")]
+pub fn biometric_hardware_available() -> bool {
+    imp::biometric_hardware_available().unwrap_or(false)
+}
+
+#[cfg(not(target_os = "android"))]
+pub fn biometric_unlock_available(_namespace: &str) -> bool {
+    false
+}
+
+#[cfg(not(target_os = "android"))]
+pub fn enable_biometric_after_unlock(_namespace: &str, _password: &str) -> Result<(), String> {
+    Err("not available".into())
+}
+
+#[cfg(not(target_os = "android"))]
+pub fn disable_biometric(_namespace: &str) {}
+
+#[cfg(not(target_os = "android"))]
+pub fn biometric_unlock_password(_namespace: &str) -> Result<Zeroizing<String>, String> {
+    Err("not available".into())
+}
+
+pub(crate) fn on_identity_removed(namespace: &str) {
+    disable_biometric(namespace);
+}
+
+pub(crate) fn on_password_changed(namespace: &str) {
+    disable_biometric(namespace);
+}

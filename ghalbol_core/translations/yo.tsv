@@ -1,0 +1,385 @@
+# Yoruba — Yorùbá (yo). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Ṣí sílẹ̀
+new_chat	Ìjíròrò tuntun
+my_invitation	Ìfiwépè mi
+join	Darapọ̀
+contacts	Olùbásọ̀rọ̀
+blocked_short	Tí a dènà
+delivery_short	Ìfiránṣẹ́
+app_log	Àkọsílẹ̀ áàpù
+private_key	Kọ́kọ́rọ́ àdáni
+backup_short	Àfẹ̀yìntì
+password_short	Ọ̀rọ̀ ìgbaniwọlé
+about_short	Nípa
+language	Èdè
+lock	Tìpa
+log_out	Jáde
+older_messages	Àtẹ̀jíṣẹ́ àtijọ́
+voice_call	Ìpè ohùn
+video_call	Ìpè fídíò
+accept	Gbà
+mute	Pa ohùn
+end_call	Parí ìpè
+block	Dènà
+voice_note	Àtẹ̀jíṣẹ́ ohùn
+choose_file_short	Yan fáìlì
+send	Fi ránṣẹ́
+scan_qr	Ṣàyẹ̀wò QR
+qr_picture	Àwòrán QR
+chats	Ìjíròrò
+invite	Ìfiwépè
+settings	Ètò
+
+# ——— Sheets ———
+remove	Yọ kúrò
+share	Pín ìfiwépè
+paste	Lẹ ìlujá ìfiwépè
+paste_body	Lẹ ìlujá ghalbol:// tàbí https://ghalbol.com/connect/.
+add	Ṣàfikún olùbásọ̀rọ̀ pẹ̀lú kọ́kọ́rọ́ gbangba
+add_body	Àlejò máa ń pa kọ́kọ́rọ́ gbangba ti olùgbàlejò mọ́. Olùgbàlejò kò nílò tìrẹ ní àkọ́kọ́.
+none	Kò sí olùbásọ̀rọ̀ síbẹ̀
+blocked	Olùbásọ̀rọ̀ tí a dènà
+blocked_empty	Kò sí olùbásọ̀rọ̀ tí a dènà. Lẹ kọ́kọ́rọ́ gbangba sí ìsàlẹ̀ láti dènà ẹnì kan tí ó ti wà nínú àkọsílẹ̀ rẹ.
+blocked_help	Lẹ kọ́kọ́rọ́ gbangba sí ìsàlẹ̀, lẹ́yìn náà tẹ Dènà/Ṣí ìdènà láti mú ìdènà kúrò.
+tap_to_resend	Tẹ̀ láti fi ránṣẹ́ lẹ́ẹ̀kan sí i
+decline	Kọ̀
+flip_camera	Yí kámẹ́rà padà
+camera_on	Tan kámẹ́rà
+camera_off	Pa kámẹ́rà
+delivery	Ibi ìpamọ́ ìfiránṣẹ́
+log	Àkọsílẹ̀ áàpù
+key	Kọ́kọ́rọ́ àdáni
+key_body	Tẹ ọ̀rọ̀ ìgbaniwọlé áàpù rẹ sí ìsàlẹ̀, lẹ́yìn náà fi kọ́kọ́rọ́ hàn. Ṣe èyí ní ibi ìkọ̀kọ̀ nìkan.
+backup	Gbé àfẹ̀yìntì jáde
+backup_body	Ó ń fi ibi ìpamọ́ kọ́kọ́rọ́ tí a ti fi àṣírí dì pamọ́. O ṣì nílò ọ̀rọ̀ ìgbaniwọlé áàpù rẹ láti ṣí i lórí ẹ̀rọ mìíràn.
+password	Yí ọ̀rọ̀ ìgbaniwọlé padà
+password_body	Tẹ ọ̀rọ̀ ìgbaniwọlé áàpù rẹ lọ́wọ́lọ́wọ́, lẹ́yìn náà ọ̀rọ̀ ìgbaniwọlé tuntun lẹ́ẹ̀mejì. Àwọn àfẹ̀yìntì àtijọ́ ṣì ń lo ọ̀rọ̀ ìgbaniwọlé àtijọ́, nítorí náà gbé àfẹ̀yìntì tuntun jáde lẹ́yìn èyí.
+about	Nípa Ghal Bol
+about_body	Áàpù àtẹ̀jíṣẹ́ tí a fi àṣírí dì láti òpin dé òpin. Ẹ̀rọ kọ̀ọ̀kan ń tọ́jú ìtàn ìjíròrò tirẹ̀.
+no_status	Kò sí ipò tí a ṣètò
+save_backup	Fi àfẹ̀yìntì rẹ pamọ́
+save_backup_body	Fi àfẹ̀yìntì tí a fi àṣírí dì pamọ́ kí o tó lo ìjíròrò. A kò lè gba ìdánimọ̀ yìí padà láìsí rẹ̀ àti ọ̀rọ̀ ìgbaniwọlé áàpù rẹ.
+back	Padà
+join_go	Darapọ̀
+add_go	Ṣàfikún olùbásọ̀rọ̀
+add_short	Ṣàfikún
+toggle	Dènà/Ṣí ìdènà
+refresh	Sọ di tuntun
+show_key	Fi kọ́kọ́rọ́ hàn
+save	Fi àfẹ̀yìntì pamọ́
+change	Yí ọ̀rọ̀ ìgbaniwọlé padà
+save_status	Fi ipò pamọ́
+speaker	Gbohùngbohùn
+speaker_off	Pa gbohùngbohùn
+must_save	Fi àfẹ̀yìntì pamọ́ kí o tó tẹ̀síwájú.
+enter_password	Kọ́kọ́ tẹ ọ̀rọ̀ ìgbaniwọlé áàpù fún àfẹ̀yìntì yìí.
+choose_file	Yan fáìlì àfẹ̀yìntì ibi ìpamọ́ kọ́kọ́rọ́.
+press_back_again_exit	Tẹ Padà lẹ́ẹ̀kan sí i láti jáde
+added	A ti ṣàfikún olùbásọ̀rọ̀
+saved_prefix	A ti fi pamọ́
+
+# ——— Identity screen ———
+create_identity	Ṣẹ̀dá ìdánimọ̀
+import_identity	Mú ìdánimọ̀ wọlé
+hint_unlock	Tẹ ọ̀rọ̀ ìgbaniwọlé rẹ láti ṣí ẹ̀rọ yìí sílẹ̀.
+hint_unlock_long	Tẹ ọ̀rọ̀ ìgbaniwọlé rẹ láti ṣí ẹ̀rọ yìí sílẹ̀. Ọ̀rọ̀ ìgbaniwọlé áàpù ń fi àṣírí di ìdánimọ̀ rẹ lórí ẹ̀rọ yìí, a kì í sì í fi ránṣẹ́ sí sáfà.
+hint_create	Yan ọ̀rọ̀ ìgbaniwọlé àti àlùgórídìmù. Ọ̀rọ̀ ìgbaniwọlé áàpù ń fi àṣírí di ìdánimọ̀ rẹ lórí ẹ̀rọ yìí, a kì í sì í fi ránṣẹ́ sí sáfà.
+hint_import_key	Lẹ kọ́kọ́rọ́ àdáni kan, kí o sì yan àlùgórídìmù rẹ̀ (secp256k1, ed25519, tàbí ecdsa-p256).
+import_existing_key	Mú kọ́kọ́rọ́ tí ó wà tẹ́lẹ̀ wọlé
+create_new_identity	Ṣẹ̀dá ìdánimọ̀ tuntun
+password_hint	Ọ̀rọ̀ ìgbaniwọlé
+private_key_hex	Kọ́kọ́rọ́ àdáni (hex)
+show	Fihàn
+hide	Má fihàn
+unlock_with_biometrics	Ṣí pẹ̀lú ìka tàbí ojú
+delete_identity	Pa ìdánimọ̀ rẹ́ lórí ẹ̀rọ yìí
+import_keystore_backup	Mú àfẹ̀yìntì ibi ìpamọ́ kọ́kọ́rọ́ wọlé
+import_backup_body	Lẹ JSON ibi ìpamọ́ kọ́kọ́rọ́ ní kíkún (fáìlì tí a fi pamọ́ gẹ́gẹ́ bí ghalbol-keystore.json). Lo ọ̀rọ̀ ìgbaniwọlé áàpù kan náà tí o ń tẹ̀ lójú ìṣísílẹ̀.
+import	Mú wọlé
+choose_keystore_backup	Yan àfẹ̀yìntì ibi ìpamọ́ kọ́kọ́rọ́ rẹ
+still_unlocking	Ó ṣì ń ṣí sílẹ̀…
+unlocking	Ó ń ṣí sílẹ̀…
+waiting_for_biometrics	Ó ń dúró de ìka tàbí ojú…
+locked_hint	Tẹ ọ̀rọ̀ ìgbaniwọlé rẹ láti fi àwọn ìjíròrò hàn. Nẹ́tíwọ́ọ̀kì ṣì wà ní ìsopọ̀.
+save_backup_first_body	Ìdánimọ̀ yìí wà lórí ẹ̀rọ yìí nìkan títí tí o fi gbé àfẹ̀yìntì tí a fi àṣírí dì jáde. Fi í pamọ́, lẹ́yìn náà tọ́jú fáìlì náà pẹ̀lú ọ̀rọ̀ ìgbaniwọlé áàpù rẹ.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Wá olùbásọ̀rọ̀…
+no_chats_yet	Kò sí ìjíròrò síbẹ̀
+no_chats_body	Ṣàyẹ̀wò QR kan tàbí lẹ ìfiwépè láti bẹ̀rẹ̀ ìjíròrò 1:1.
+no_matches	Kò sí èyí tó bá a mu
+try_different_search	Gbìyànjú ìwádìí mìíràn.
+select_a_chat	Yan ìjíròrò kan
+tap_to_open_chat	Tẹ̀ láti ṣí ìjíròrò
+you_key	Ìwọ  {key}
+you	Ìwọ
+contact	Olùbásọ̀rọ̀
+unknown	Àìmọ̀
+message	Àtẹ̀jíṣẹ́
+no_messages_yet	Kò sí àtẹ̀jíṣẹ́ síbẹ̀
+scan	Ṣàyẹ̀wò
+trust_unknown_text	O kò tíì ṣàfikún ẹni yìí.
+download	Gbà sílẹ̀
+open	Ṣí
+save_short	Fi pamọ́
+file	Fáìlì
+downloaded	A ti gbà á sílẹ̀
+downloading	Ó ń gbà sílẹ̀…
+tap_download	Tẹ Gbà sílẹ̀
+playing	Ó ń dún
+voice_note_secs	Àtẹ̀jíṣẹ́ ohùn  ìṣẹ́jú-àáyá {secs}
+voice_note_progress	Àtẹ̀jíṣẹ́ ohùn  {elapsed} / {total}
+release_to_send	{time} · fi sílẹ̀ láti fi ránṣẹ́
+unmute	Ṣí ohùn
+send_a_file	Fi fáìlì ránṣẹ́
+joining	Ó ń darapọ̀…
+contacts_pane_body	Àwọn ènìyàn tí o ń bá sọ̀rọ̀. Ṣàfikún pẹ̀lú kọ́kọ́rọ́ gbangba, yí orúkọ padà, tàbí yọ kúrò. Ìdènà wà lórí ẹ̀rọ yìí nìkan.
+nav_contacts	Olùbásọ̀rọ̀ — ṣàfikún, yí orúkọ padà, tàbí yọ kúrò pẹ̀lú kọ́kọ́rọ́ gbangba
+nav_blocked	Olùbásọ̀rọ̀ tí a dènà — àwọn ènìyàn tí o dènà lórí ẹ̀rọ yìí
+contacts_help_no_chat	Kọ́kọ́ ṣí ìjíròrò kan láti yí orúkọ olùbásọ̀rọ̀ náà padà tàbí yọ ọ́ kúrò. Tẹ orúkọ tuntun sí Orúkọ ìfihàn, lẹ́yìn náà Fi pamọ́ láti yí orúkọ padà; fi orúkọ sílẹ̀ ní òfo kí o sì Fi pamọ́ láti yọ ọ́ kúrò.
+contacts_help_open_chat	Ìjíròrò tí ó ṣí: {key}\nTẹ orúkọ tuntun sí Orúkọ ìfihàn → Fi pamọ́ láti yí orúkọ padà.\nPa orúkọ rẹ́ kí o sì Fi pamọ́ láti yọ ọ́ kúrò.
+
+# ——— Invite ———
+invite_pane_body	Pín ìfiwépè rẹ kí àlejò lè pa kọ́kọ́rọ́ gbangba rẹ mọ́ kí ó sì pè ọ́. O kò nílò tirẹ̀ ní àkọ́kọ́.
+show_qr_invitation	Fi ìfiwépè QR hàn
+copy_invitation_link	Da ìlujá ìfiwépè kọ
+copy_public_key	Da kọ́kọ́rọ́ gbangba kọ
+join_someone	Darapọ̀ mọ́ ẹnì kan
+nav_paste_invite	Lẹ ìlujá ìfiwépè tàbí URI ghalbol://
+nav_scan_invite	Ṣàyẹ̀wò QR ìfiwépè pẹ̀lú kámẹ́rà
+nav_qr_picture	Darapọ̀ láti inú àwòrán QR — PNG tàbí JPEG
+your_qr_invitation	Ìfiwépè QR rẹ
+invite_qr_body	QR náà gbé ìfiwépè https://ghalbol.com rẹ (kọ́kọ́rọ́ gbangba àti orúkọ ìfihàn). Ẹnì kejì yóò tẹ Darapọ̀ kí ó sì ṣàyẹ̀wò kóòdù yìí, tàbí lẹ ìlujá náà.
+copy_link	Da ìlujá kọ
+invitation_link	Ìlujá ìfiwépè
+scan_body	Dojú kámẹ́rà kọ QR ìfiwépè Ghal Bol (https://ghalbol.com/connect/… tàbí ghalbol://). Àwòrán ààyè wà nísàlẹ̀; àyẹ̀wò ń bá a lọ títí a ó fi ka ìfiwépè kan tàbí tí o bá Padà.
+scan_again	Ṣàyẹ̀wò lẹ́ẹ̀kan sí i
+choose_qr_picture	Yan àwòrán QR kan
+pictures	Àwọn àwòrán
+
+# ——— Settings ———
+your_identity	Ìdánimọ̀ rẹ
+identity_blurb	QR àti àwọn ìlujá ìfiwépè gbé kọ́kọ́rọ́ gbangba ìdánimọ̀ rẹ — kì í ṣe àdírẹ́sì IP. Lẹ́yìn tí ẹnì kan bá ṣàfikún rẹ, áàpù náà máa ń rí ọ nípasẹ̀ ìṣàkóso, Wi‑Fi kan náà, tàbí nígbà tí o bá sopọ̀ mọ́ wọn.
+identity_detail	Ààyè orúkọ: {namespace}\nÌdánimọ̀ (pín èyí):\n{key}
+display_name_title	Orúkọ ìfihàn lórí ìfiwépè
+display_name_help	Orúkọ àṣàyàn tí àwọn àlejò máa ń rí nígbà tí wọ́n bá ṣàyẹ̀wò QR rẹ. A fi pamọ́ sórí ẹ̀rọ yìí.
+your_name_optional	Orúkọ rẹ (àṣàyàn)
+save_display_name	Fi orúkọ ìfihàn pamọ́
+backup_title	Àfẹ̀yìntì àti kọ́kọ́rọ́ àdáni
+nav_show_key	Fi kọ́kọ́rọ́ àdáni hàn
+nav_export_backup	Gbé àfẹ̀yìntì jáde
+nav_change_password	Yí ọ̀rọ̀ ìgbaniwọlé padà
+enable_biometric_unlock	Tan ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú
+disable_biometric_unlock	Pa ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú
+secret_help	A nílò ọ̀rọ̀ ìgbaniwọlé áàpù láti rí àṣírí náà. Tọ́jú àwọn àfẹ̀yìntì pẹ̀lú ọ̀rọ̀ ìgbaniwọlé rẹ.
+nav_language	Èdè — èdè ìfihàn fún áàpù yìí
+nav_delivery	Ibi ìpamọ́ ìfiránṣẹ́
+nav_log	Àkọsílẹ̀ áàpù — àyẹ̀wò ìgbà yìí
+nav_about	Wíwà àti Nípa
+language_body	Yan èdè fún áàpù yìí. Orúkọ èdè ní ìkọ̀wé tiwọn nílò àwọn fọ́ǹtì tí a fi kún un.
+current_password	Ọ̀rọ̀ ìgbaniwọlé lọ́wọ́lọ́wọ́
+new_password	Ọ̀rọ̀ ìgbaniwọlé tuntun
+confirm_new_password	Jẹ́rìí ọ̀rọ̀ ìgbaniwọlé tuntun
+paste_keystore_backup	Lẹ àfẹ̀yìntì JSON ibi ìpamọ́ kọ́kọ́rọ́
+public_key	Kọ́kọ́rọ́ gbangba
+display_name	Orúkọ ìfihàn
+custom_status	Ipò àdáni
+status_available	Mo wà
+status_busy	Ọwọ́ mi dí
+status_away	Mi ò sí nítòsí
+status_in_call	Mo wà lórí ìpè
+clear	Pa rẹ́
+biometric_unlock	Ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú
+biometric_body	Tẹ ọ̀rọ̀ ìgbaniwọlé áàpù rẹ, lẹ́yìn náà jẹ́rìí pẹ̀lú ìtẹ̀ka tàbí ojú. Ọ̀rọ̀ ìgbaniwọlé rẹ ṣì wà ní àṣírí nínú Android Keystore; o ṣì lè ṣí sílẹ̀ pẹ̀lú ọ̀rọ̀ ìgbaniwọlé rẹ nígbàkígbà.
+enable	Tan
+loading_delivery_mailbox	Ó ń gbé àpótí ìfiránṣẹ́ wọlé…
+extending_ttl	Ó ń fa TTL gùn…
+changing_password	Ó ń yí ọ̀rọ̀ ìgbaniwọlé padà…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Àtẹ̀jíṣẹ́ tuntun
+notify_voice_message	Àtẹ̀jíṣẹ́ ohùn
+notify_file	Fáìlì
+notify_open_app	Ṣí Ghal Bol
+notify_incoming_call	Ìpè tó ń wọlé
+notify_calling	{name} ń pè ọ́
+notify_calling_tap_desktop	{name} ń pè ọ́ — tẹ̀ láti dáhùn nínú Ghal Bol
+notify_unlock_to_receive	Tẹ ọ̀rọ̀ ìgbaniwọlé rẹ láti gba àtẹ̀jíṣẹ́
+notify_boot_title	Ghal Bol ti wà ní pípa — o kò lè gba àtẹ̀jíṣẹ́ tàbí ìpè
+notify_boot_body	Fóònù rẹ tún bẹ̀rẹ̀, nítorí náà Ghal Bol dúró. Tẹ ibí láti ṣí i. Títí tí o fi ṣe bẹ́ẹ̀, àtẹ̀jíṣẹ́ àti ìpè tuntun kò ní dé ọ̀dọ̀ rẹ.
+notify_update_title	A ti ṣe àtúnṣe Ghal Bol — ṣí i láti máa gba àtẹ̀jíṣẹ́
+notify_update_body	Àtúnṣe náà ti Ghal Bol pa. Tẹ ibí láti ṣí i. Títí tí o fi ṣe bẹ́ẹ̀, àtẹ̀jíṣẹ́ àti ìpè tuntun kò ní dé ọ̀dọ̀ rẹ.
+biometric_prompt_title	Ṣí Ghal Bol sílẹ̀
+biometric_prompt_subtitle	Jẹ́rìí pẹ̀lú ìka tàbí ojú
+biometric_use_password	Lo ọ̀rọ̀ ìgbaniwọlé
+
+# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
+fmt_error_detail	{reason} ({detail})
+err_camera	A kò lè lo kámẹ́rà náà.
+err_video	A kò lè fi fídíò ránṣẹ́ tàbí fi hàn.
+err_sound	A kò lè gba ohùn sílẹ̀ tàbí dún un.
+err_voice_note	A kò lè gba àtẹ̀jíṣẹ́ ohùn sílẹ̀, fi ránṣẹ́ tàbí dún un.
+err_call	Ìpè náà kò lè sopọ̀ tàbí tẹ̀síwájú.
+err_file	A kò lè fi fáìlì náà ránṣẹ́, gbà á tàbí fi í pamọ́.
+err_picture	A kò lè ka àwòrán náà.
+err_invite	A kò lè ka ìfiwépè yìí.
+err_identity	A kò lè ṣí ìdánimọ̀ rẹ tàbí fi í pamọ́.
+err_security	Àyẹ̀wò ààbò kùnà.
+err_network	A kò lè dé nẹ́tíwọ́ọ̀kì Ghal Bol.
+err_message	A kò lè ṣe iṣẹ́ lórí àtẹ̀jíṣẹ́ náà.
+err_storage	A kò lè ka tàbí kọ dátà sórí ẹ̀rọ yìí.
+err_other	Nǹkan kan ti ṣàṣìṣe.
+
+# ——— Messages: each text is the exact English the app or engine writes; {name} is a value ———
+msg_algorithm_line	Àlùgórídìmù: {name}
+msg_app_password_required	A nílò ọ̀rọ̀ ìgbaniwọlé áàpù.
+msg_app_password_too_long	Ọ̀rọ̀ ìgbaniwọlé áàpù ti gùn jù.
+msg_app_namespace_required	A nílò ààyè orúkọ áàpù.
+msg_invalid_app_namespace	Ààyè orúkọ áàpù kò tọ́.
+msg_too_many_unlock_attempts	Ìgbìyànjú ìṣísílẹ̀ ti pọ̀ jù. Gbìyànjú lẹ́ẹ̀kan sí i láìpẹ́.
+msg_wrong_password	Ọ̀rọ̀ ìgbaniwọlé kò tọ́, tàbí dátà tí a fi pamọ́ ti bàjẹ́.
+msg_biometric_not_available	Ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú kò sí.
+msg_biometric_enabled	A ti tan ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú. O lè ṣí sílẹ̀ láti ojú ìdánimọ̀.
+msg_identity_deleted	A ti pa ìdánimọ̀ rẹ́ lórí ẹ̀rọ yìí
+msg_backup_imported	A ti mú àfẹ̀yìntì wọlé
+msg_backup_saved_path	A ti fi pamọ́ sí {path}. Tọ́jú fáìlì yìí àti ọ̀rọ̀ ìgbaniwọlé áàpù rẹ. Àwọn àfẹ̀yìntì àtijọ́ ṣì ń lo ọ̀rọ̀ ìgbaniwọlé tí a fi gbé wọn jáde.
+msg_backup_saved_downloads	A ti fi pamọ́ sí Àwọn ìgbàsílẹ̀ gẹ́gẹ́ bí ghalbol-keystore.json (ó tún wà nínú fáìlì áàpù). Tọ́jú fáìlì yìí àti ọ̀rọ̀ ìgbaniwọlé áàpù rẹ. Àwọn àfẹ̀yìntì àtijọ́ ṣì ń lo ọ̀rọ̀ ìgbaniwọlé tí a fi gbé wọn jáde.
+msg_backup_file_too_large	Fáìlì àfẹ̀yìntì tóbi ju {mb} MB lọ
+msg_backup_paste_too_large	Àfẹ̀yìntì tí a lẹ̀ tóbi ju {mb} MB lọ
+msg_paste_keystore_backup	Lẹ àfẹ̀yìntì JSON ibi ìpamọ́ kọ́kọ́rọ́.
+msg_not_a_backup_json	Èyí kò dàbí àfẹ̀yìntì JSON ibi ìpamọ́ kọ́kọ́rọ́ Ghal Bol.
+msg_not_a_backup_file	Fáìlì yẹn kì í ṣe àfẹ̀yìntì JSON ibi ìpamọ́ kọ́kọ́rọ́.
+msg_reveal_key_warning	Ẹnikẹ́ni tí ó bá ní kọ́kọ́rọ́ yìí àti ọ̀rọ̀ ìgbaniwọlé rẹ lè ṣàkóso ìdánimọ̀ yìí.
+msg_password_changed	A ti yí ọ̀rọ̀ ìgbaniwọlé padà. Gbé àfẹ̀yìntì tuntun jáde. Àwọn àfẹ̀yìntì àtijọ́ ṣì ń lo ọ̀rọ̀ ìgbaniwọlé àtijọ́.
+msg_enter_current_and_new	Tẹ ọ̀rọ̀ ìgbaniwọlé lọ́wọ́lọ́wọ́ àti tuntun kan.
+msg_passwords_do_not_match	Ọ̀rọ̀ ìgbaniwọlé tuntun àti ìjẹ́rìí kò bára mu.
+msg_choose_different_password	Yan ọ̀rọ̀ ìgbaniwọlé mìíràn.
+msg_still_changing_password	Ó ṣì ń yí ọ̀rọ̀ ìgbaniwọlé padà…
+msg_unlock_to_send	Ṣí sílẹ̀ láti fi àtẹ̀jíṣẹ́ ránṣẹ́.
+msg_unlock_app_to_send	Ṣí áàpù sílẹ̀ láti fi àtẹ̀jíṣẹ́ ránṣẹ́.
+msg_select_chat_first	Kọ́kọ́ yan ìjíròrò kan
+msg_message_too_long	Àtẹ̀jíṣẹ́ ti gùn jù (ó pọ̀ jù {kb} KB).
+msg_could_not_load_chat	A kò lè gbé ìjíròrò wọlé: {error}
+msg_network_error	Nẹ́tíwọ́ọ̀kì: {error}
+msg_paste_invitation	Lẹ ìlujá ìfiwépè kan.
+msg_join_in_progress	Ìdarapọ̀ ti ń lọ lọ́wọ́.
+msg_could_not_start_join	A kò lè bẹ̀rẹ̀ ìdarapọ̀.
+msg_joined	O ti darapọ̀ mọ́ {key}
+msg_contact_added	A ti ṣàfikún olùbásọ̀rọ̀
+msg_added	A ti ṣàfikún
+msg_removed	A ti yọ ọ́ kúrò
+msg_renamed	A ti yí orúkọ padà
+msg_blocked	A ti dènà
+msg_unblocked	A ti mú ìdènà kúrò
+msg_open_chat_first	Kọ́kọ́ ṣí ìjíròrò kan, lẹ́yìn náà yí orúkọ olùbásọ̀rọ̀ náà padà tàbí yọ ọ́ kúrò.
+msg_invitation_link_empty	Ìlujá ìfiwépè ṣófo.
+msg_invitation_copied	A ti da ìfiwépè kọ
+msg_invitation_copied_join	A ti da ìfiwépè kọ. Lẹ ẹ́ sórí ẹ̀rọ kejì lábẹ́ Darapọ̀.
+msg_public_key_copied	A ti da kọ́kọ́rọ́ gbangba kọ
+msg_point_camera	Dojú kámẹ́rà kọ QR ìfiwépè kan…
+msg_scan_stopped	Àyẹ̀wò ti dúró
+msg_no_picture_chosen	A kò yan àwòrán kankan
+msg_no_picture_was_chosen	A kò yan àwòrán kankan.
+msg_no_file_chosen	A kò yan fáìlì kankan.
+msg_no_qr_in_picture	Kò sí kóòdù QR nínú àwòrán yẹn
+msg_qr_scan_not_available	Àyẹ̀wò QR pẹ̀lú kámẹ́rà kò sí lórí ẹ̀rọ yìí
+msg_qr_picture_not_available	Kíka QR láti inú àwòrán kò sí lórí ẹ̀rọ yìí
+msg_picture_too_large	Àwòrán náà ti tóbi jù láti ṣàyẹ̀wò.
+msg_picture_resolution_too_high	Ìpéye àwòrán náà ti ga jù láti ṣàyẹ̀wò.
+msg_empty_picture	Àwòrán náà ṣófo.
+msg_file_path_not_allowed	A kò gba ọ̀nà fáìlì yẹn láàyè.
+msg_chosen_file_too_large	Fáìlì tí o yàn tóbi ju {mb} MB lọ
+msg_file_queued	Fáìlì wà ní ìlà ìdúró
+msg_downloading	Ó ń gbà sílẹ̀
+msg_resent	A ti tún un fi ránṣẹ́
+msg_opened	A ti ṣí i
+msg_playing	Ó ń dún
+msg_stopped	Ó ti dúró
+msg_saved_to	A ti fi pamọ́ sí {path}
+msg_saved_to_downloads_as	A ti fi pamọ́ sí Àwọn ìgbàsílẹ̀ gẹ́gẹ́ bí {name}
+msg_could_not_save_attachment	A kò lè fi àsomọ́ pamọ́: {error}
+msg_attachment_missing	Fáìlì àsomọ́ kò sí
+msg_attachment_too_large_to_save	Fáìlì àsomọ́ ti tóbi jù láti fi pamọ́
+msg_attachment_too_large	Fáìlì àsomọ́ ti tóbi jù.
+msg_attachment_empty	Àsomọ́ náà ṣófo.
+msg_attachment_offer_expired	Àkókò láti gba àsomọ́ náà ti kọjá.
+msg_attachment_offer_not_found	A kò rí àsomọ́ náà.
+msg_attachment_fetch_in_progress	A ti ń gba àsomọ́ náà sílẹ̀ lọ́wọ́.
+msg_file_not_on_device	Fáìlì yẹn kò tíì sí lórí ẹ̀rọ yìí.
+msg_no_failed_to_resend	Kò sí àtẹ̀jíṣẹ́ tí ó kùnà láti tún fi ránṣẹ́.
+msg_recording_too_short	Ohùn tí a gbà sílẹ̀ ti kúrú jù
+msg_recording_discarded	A ti pa ohùn tí a gbà sílẹ̀ tì
+msg_recording_empty	Ohùn tí a gbà sílẹ̀ ṣófo.
+msg_voice_note_sent	A ti fi àtẹ̀jíṣẹ́ ohùn ránṣẹ́
+msg_microphone_on	Máíkì wà ní títan
+msg_microphone_off	Máíkì wà ní pípa
+msg_microphone_unavailable	Máíkì kò sí
+msg_no_microphone	Kò sí máíkì.
+msg_no_speaker	Kò sí gbohùngbohùn.
+msg_no_output_device	Kò sí ẹ̀rọ tí ó ń gbé ohùn jáde.
+msg_no_camera	Kò sí kámẹ́rà.
+msg_camera_still_stopping	Kámẹ́rà ṣì ń dúró — gbìyànjú lẹ́ẹ̀kan sí i
+msg_camera_flip_android_only	Yíyí kámẹ́rà padà wà lórí Android nìkan nígbà ìpè fídíò
+msg_no_video_camera_to_flip	Kò sí kámẹ́rà fídíò tí ń ṣiṣẹ́ láti yí padà
+msg_no_active_call	Kò sí ìpè tí ń lọ lọ́wọ́
+msg_no_active_call_lower	Kò sí ìpè tí ń lọ lọ́wọ́.
+msg_no_incoming_call	Kò sí ìpè tó ń wọlé
+msg_no_call_to_accept	Kò sí ìpè láti gbà.
+msg_no_outgoing_call	Kò sí ìpè tó ń jáde.
+msg_call_already_active	Ìpè kan ti ń lọ lọ́wọ́ pẹ̀lú olùbásọ̀rọ̀ yìí.
+msg_too_many_calls	Ìpè tí ń lọ lọ́wọ́ ti pọ̀ jù.
+msg_peer_busy	Ọwọ́ ẹnì kejì dí.
+msg_no_connect_session	Kò tíì sí ìsopọ̀ pẹ̀lú ẹni yìí.
+msg_no_connect_session_wait	Kò tíì sí ìsopọ̀ pẹ̀lú ẹni yìí — dúró títí ẹ ó fi sopọ̀.
+msg_message_empty	Àtẹ̀jíṣẹ́ náà ṣófo.
+msg_message_body_empty	Ọ̀rọ̀ inú àtẹ̀jíṣẹ́ náà ṣófo.
+msg_public_key_invalid	Kọ́kọ́rọ́ gbangba náà kò tọ́.
+msg_invalid_peer	Ẹni yìí kò tọ́.
+msg_invalid_recipient	Olùgbà náà kò tọ́.
+msg_peer_is_self	O kò lè ṣàfikún ara rẹ.
+msg_not_an_invite	Èyí kì í ṣe ìfiwépè Ghal Bol.
+msg_invite_too_long	Ìlujá ìfiwépè ti gùn jù.
+msg_not_unlocked	A kò tíì ṣí áàpù sílẹ̀.
+msg_identity_not_unlocked	A kò tíì ṣí ìdánimọ̀ sílẹ̀.
+msg_delivery_stopped	Ìfiránṣẹ́ ti dúró.
+msg_p2p_not_running	Ìsopọ̀ tààrà kò ṣiṣẹ́.
+msg_not_available	Kò sí.
+msg_status_cleared	A ti pa ipò rẹ́
+msg_status_saved	A ti fi ipò pamọ́: {status}
+msg_display_name_cleared	A ti pa orúkọ ìfihàn rẹ́
+msg_display_name_saved	A ti fi orúkọ ìfihàn pamọ́ — àwọn ìfiwépè tuntun yóò ní in
+msg_ttl_extended	A ti fa TTL gùn
+msg_no_log_lines	Kò sí àkọsílẹ̀ síbẹ̀.
+msg_delivery_mailbox	Àpótí ìfiránṣẹ́
+msg_delivery_connected	Ó ti sopọ̀: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Ìpín: {used} / {total} ({percent}%)
+msg_delivery_stored	Àtẹ̀jíṣẹ́ tí a fi pamọ́: {count}
+msg_alternate_path	Ó ń lo ọ̀nà mìíràn láti dé Ghal Bol.
+msg_no_network	Kò sí nẹ́tíwọ́ọ̀kì — àtẹ̀jíṣẹ́ wà ní ìlà ìdúró títí ẹ̀rọ yóò fi wà lórí ayélujára.
+msg_network_blocked_locally	Ó dàbí pé a dènà nẹ́tíwọ́ọ̀kì yìí níbí (ìwọlé Wi‑Fi tàbí DNS). Àtẹ̀jíṣẹ́ wà ní ìlà ìdúró.
+msg_hosts_blocked	Ó dàbí pé a dènà àwọn sáfà Ghal Bol lórí nẹ́tíwọ́ọ̀kì yìí. Ó ń gbìyànjú ọ̀nà mìíràn bí Tor bá wà.
+msg_delivery_offline	Ìfiránṣẹ́ kò sí lórí ayélujára — àtẹ̀jíṣẹ́ wà ní ìlà ìdúró; ẹnì kejì yóò rí i nígbà tí àpótí bá wà.
+msg_delivery_offline_error	Ìfiránṣẹ́ kò sí lórí ayélujára — àtẹ̀jíṣẹ́ wà ní ìlà ìdúró. {error}
+msg_queued_until_online	Ní ìlà ìdúró títí ayélujára yóò fi dé
+msg_banner_incoming	Ìpè tó ń wọlé · {name}
+msg_banner_calling	Ó ń pe {name}…
+msg_banner_connecting	Ó ń sopọ̀ · {name}
+msg_banner_voice	Ìpè ohùn · {name} · A fi àṣírí dì láti òpin dé òpin
+msg_banner_video	Ìpè fídíò · {name} · A fi àṣírí dì láti òpin dé òpin
+msg_calling	Ó ń pè…
+
+# ——— Chat lines the engine writes (previews, call history, availability) ———
+msg_preview_voice	Àtẹ̀jíṣẹ́ ohùn {time}
+msg_preview_available	Ó wà
+msg_preview_busy	Ọwọ́ rẹ̀ dí
+msg_preview_away	Kò sí nítòsí
+msg_preview_in_call	Ó wà lórí ìpè
+msg_call_voice	Ìpè ohùn
+msg_call_video	Ìpè fídíò
+msg_call_missed_voice	Ìpè ohùn tí ó fò
+msg_call_missed_video	Ìpè fídíò tí ó fò
+msg_call_cancelled	{kind} · a ti fagilé
+msg_call_duration	{kind} · {time}

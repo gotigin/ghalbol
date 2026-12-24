@@ -1,0 +1,128 @@
+# ig. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Ndepụta
+close	Mechie
+nav_site	Saịtị
+nav_messenger	Onye ozi
+nav_linux	Linux
+privacy	Nzuzo
+nav_play	Play Store
+login	Banye
+play	Play
+home	Ụlọ
+account	Akaụntụ
+logout	Pụọ
+terms	Usoro
+support	Nkwado
+data_deletion	Ihichapụ data
+cancellation	Nkagbu
+about	Gbasara anyị
+back_home	Laghachi n'ụlọ
+anonymous	A na-amaghị
+home_title	Ghal Bol — onye ozi ezoro ezo
+hero_title	Mkparịta ụka ezoro ezo nke gị.
+hero_lede	Ederede na oku olu/vidiyo 1:1 — enweghị nọmba ekwentị, igodo na ederede dị na ngwaọrụ gị.
+cta_see	Hụ onye ozi
+cta_play	Nweta ya na Play
+hero_alt	Ghal Bol: n'oge n'ezie, nzuzo, ozi na oku site na ngwaọrụ gaa na ngwaọrụ
+product_eyebrow	Ngwaahịa
+product_title	Onye ozi Ghal Bol
+product_lead	Ngwaahịa na-apụta n'okpuru akara Ghal Bol — ederede ezoro ezo site na ngwaọrụ gaa na ngwaọrụ, nkwenye nnyefe na ọgụgụ, na oku olu na vidiyo e kere eke n'etiti ndị nọ n'ịntanetị. Aha ọha ngwa bụ Ghal Bol (com.ghalbol).
+feat_e2e_title	Mkparịta ụka site n'ọnụ ruo n'ọnụ
+feat_e2e_body	A na-emechi ozi na ngwaọrụ gị. Igbe nnyefe na-ejide naanị ederede ezoro ezo na-adịghị doo anya ruo mgbe onye nnata kwadoro.
+feat_call_title	Oku olu na vidiyo
+feat_call_body	Oku na-ejikọ site na ngwaọrụ gaa na ngwaọrụ na LAN mgbe o kwere omume, ma ọ bụghị ya site na àkwà mmiri nhazi dị mfe nke na-adịghị edozi mgbasa ozi.
+feat_id_title	Njirimara nke ngwaọrụ
+feat_id_body	Ntinye ọ bụla na-emepụta njirimara nzuzo mpaghara. Kpọọ site na QR ma ọ bụ njikọ — enweghị nọmba ekwentị na enweghị nbanye mmekọrịta.
+cta_google_play	Google Play
+cta_linux_dl	Nbudata Linux
+invite_eyebrow	Ghal Bol · Ịkpọ
+invite_band_title	Nyochaa otu ugboro. Jikọọ mgbe ị nọ n'ịntanetị.
+invite_lead	Onye ọbịa na-enyocha QR onye ọbịa (ma ọ bụ na-emepe njikọ ịkpọ). Onye ọbịa na-echekwa igodo ọha onye ọbịa ma na-akpọ. QR n'akụkụ abụọ adịghị mkpa.
+invite_step1	Kekọrịta njikọ gị https://ghalbol.com/connect/… ma ọ bụ QR site na Ịkpọ na Ghal Bol.
+invite_step2	Ha na-emepe ya na Ghal Bol (ma ọ bụ ha buru ụzọ tinye site na Play / Linux).
+invite_step3	Mgbe ha abụọ nwere ike iru, mkparịta ụka na oku na-ejikọ — maka oku ụzọ LAN na WAN na-aga n'otu oge.
+plat_eyebrow	Ghal Bol · Ikpo okwu
+plat_title	Taa Android na Linux
+plat_lead	Ngwugwu Windows na-ewu site n'otu ebe ọrụ. Nbudata ọha na saịtị a bụ ngwugwu desktọpụ Linux; Android na-apụta na Google Play dị ka com.ghalbol.
+plat_android	Android
+plat_android_body	Tinye Ghal Bol site na Play. App Links e kwadoro na-emepe ịkpọ ozugbo na ngwa mgbe o kwere omume.
+cta_open_play	Mepee Play Store
+plat_linux	Linux x86_64
+plat_linux_body	Wepụta ebe nchekwa mwepụta, wee ./install.sh (maka onye ọrụ) ma ọ bụ ./run.sh iji nwaa n'ebe ahụ.
+names_eyebrow	Aha
+names_title	Akara ahịa, ụlọ ọrụ, akara
+names_body	Gotigin bụ akara ahịa (Ebe teknụzụ na nchọpụta na-ezute). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED bụ ụlọ ọrụ. Ghal Bol bụ akara maka ngwaahịa nkwukọrịta; saịtị a bụ ghalbol.com. Onye ozi bụ ihe na-apụta taa. Aha ngwugwu na ngalaba na-anọgide ghalbol — otu okwu. Enweghị akara camel-case dị iche.
+linux_eyebrow	Desktọpụ
+linux_title	Ghal Bol maka Linux
+linux_lead	Ngwugwu mmepụta x86_64. Wepụta ebe nchekwa wee mee ./install.sh (maka onye ọrụ, n'ime ~/.local) ma ọ bụ ./run.sh iji nwaa n'ebe ahụ.
+linux_download	Budata ngwugwu Linux
+invite_kicker	Ịkpọ
+invite_h1	Sonye na Ghal Bol
+invite_embedded_title	Emepere n'ime ngwa ọzọ (dịka WhatsApp)
+invite_embedded_body	Ihe nchọgharị a arụnyere enweghị ike imepe Ghal Bol. Kpatụ ndepụta ma mepee ibe a na Chrome, ma ọ bụ detuo njikọ ngwa tinye ya na Ghal Bol → Sonye.
+invite_hint	N'okpuru kpatụ Mepee na Ghal Bol. Ọ bụrụ na ọ nweghị ihe mere, detuo njikọ ngwa tinye ya na Ghal Bol (Sonye).
+invite_open	Mepee na Ghal Bol
+copy_web	Detuo njikọ webụ
+copy_app	Detuo njikọ ngwa
+invite_install	Tinye ngwa
+invite_bad	Jiri njikọ dị ka https://ghalbol.com/connect/<public_key_hex>
+copy_done	E deturu {label}
+copy_prompt	Detuo {label} a
+label_web	Njikọ webụ
+label_app	Njikọ ngwa
+acct_page_title	Akaụntụ — Ghal Bol
+acct_home_aria	Ụlọ Ghal Bol
+acct_nav_aria	Isi
+acct_lede	Banye maka Ghal Bol. Nhọrọ zuru ezu — ozi-e, Google, Microsoft, GitHub, ma ọ bụ ekwentị.
+acct_continue_with	Gaa n’ihu site n’ozi-e, onye na-enye ọrụ ịbanye, ma ọ bụ ekwentị.
+email	Ozi-e
+acct_name_optional	Aha (nhọrọ)
+acct_password	Okwuntughe
+acct_continue	Gaa n’ihu
+acct_or_continue	ma ọ bụ gaa n’ihu na
+acct_federated	Ịbanye site n’akaụntụ ọzọ
+acct_phone	Ekwentị
+acct_mobile	Nọmba ekwentị
+acct_phone_placeholder	+91…
+acct_send_sms	Ziga koodu SMS
+acct_sms_code	Koodu SMS
+acct_confirm_code	Kwado koodu
+acct_signed_in	Ị banyela
+acct_signed_in_as	Ị banyere dịka
+acct_status_label	Ọnọdụ
+acct_resend_verify	Ziga ozi-e nkwenye ọzọ
+acct_sign_out	Pụọ
+err_invalid_email	Tinye adreesị ozi-e ziri ezi.
+err_weak_password	Jiri okwuntughe nwere opekata mpe mkpụrụedemede 6.
+err_wrong_password	Okwuntughe ezighị ezi.
+err_invalid_credential	Ozi-e ma ọ bụ okwuntughe ezighị ezi.
+err_popup_closed	E mechiri windo ịbanye.
+err_cancelled	A kagburu ịbanye.
+err_unauthorized_domain	A kwadoghị ngalaba a maka Firebase Auth.
+err_not_allowed	A gbanyebeghị ụzọ ịbanye ahụ.
+err_too_many	Ị nwaala ọtụtụ ugboro. Nwaa ọzọ emechaa.
+err_invalid_phone	Jiri nọmba ekwentị zuru oke ya na koodu mba (dịka +91…).
+err_bad_code	Koodu SMS ahụ ezighị ezi ma ọ bụ agwụla.
+err_generic	Ihe ezighị ezi mere.
+acct_no_email	(enweghị ozi-e)
+acct_email_verified	E kwadoro ozi-e
+acct_email_unverified	A kwadobeghị ozi-e — lee igbe ozi gị
+acct_phone_signed_in	Ị banyere site n’ekwentị
+acct_you_are_in	Ị banyela.
+acct_verify_sent	E zigara ozi-e nkwenye — lelee igbe ozi gị
+notfound_title	Ahụghị ibe — Ghal Bol
+notfound_h1	Ahụghị ibe
+notfound_body	Ọ nweghị ihe n'adreesị a. Njikọ ịkpọ dị ka ghalbol.com/connect/… — lelee na e deturu ya n'uju.
+acct_auth_timeout	Anyị enweghị ike iru ọrụ ịbanye. Lelee njikọ ịntanetị gị, wee mee ka ibe a dị ọhụrụ.
+acct_sms_expired	Oge SMS agwụla — rịọ koodu ọhụrụ.
+lang_search_placeholder	Chọọ n’ime asụsụ {n}…
+lang_search_label	Chọọ asụsụ
+lang_no_match	Ọ dịghị ihe dabara
+boot_loading	Na-ebu…
+boot_loading_pct	Na-ebu {n}%
+boot_starting	Na-amalite…
+boot_slow	Njikọ dị nwayọọ nwere ike iwe obere oge karịa.
+boot_failed	Enweghị ike ibu ibe a. Lelee njikọ ịntanetị gị.
+boot_failed_start	Ibe a enweghị ike ịmalite. Nwaa ime ka ọ dị ọhụrụ kpamkpam.
+boot_no_webgl	Ibe a chọrọ WebGL, nke a gbanyụrụ na ihe nchọgharị a.
+boot_reload	Buo ọzọ

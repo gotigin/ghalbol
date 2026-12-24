@@ -1,0 +1,348 @@
+//! Voice-note inner schema + Opus pack/unpack for DM `MsgKind::Voice`.
+//!
+//! Same rail as text (transport KEM seal in `msg_v1`). **Not** call media keys.
+//! Limits: ≤120 s, sealed envelope budget ≤3 MB (see [VOICE_MESSAGES_PLAN.md]).
+
+use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
+use serde::{Deserialize, Serialize};
+
+#[cfg(not(target_arch = "wasm32"))]
+use crate::call_media::{
+    AudioCodec, FRAME_SAMPLES, OpusDecoderCodec, OpusEncoderCodec, SAMPLE_RATE_HZ,
+};
+
+/// Product max duration for a voice note (2 minutes).
+pub const VOICE_MAX_DURATION_MS: u32 = 120_000;
+
+/// Hard stop before seal — leave headroom under DM 4 MB frame limit.
+pub const VOICE_MAX_SEALED_INNER_BYTES: usize = 3 * 1024 * 1024;
+
+/// Max decoded Opus payload bytes (`audio_b64` budget inside sealed inner JSON).
+const VOICE_MAX_OPUS_BLOB_BYTES: usize = VOICE_MAX_SEALED_INNER_BYTES * 3 / 4;
+
+/// Opus length-prefixed packets per voice note (reassembly / decode DoS).
+const VOICE_MAX_OPUS_PACKETS: usize = 6_000;
+
+/// 20 ms frame at 48 kHz (matches native Opus engine).
+const OPUS_FRAME_SAMPLES: usize = 960;
+
+pub const VOICE_MSG_VERSION: u32 = 1;
+pub const VOICE_CODEC: &str = "opus";
+pub const VOICE_CHANNELS: u8 = 1;
+
+#[cfg(target_arch = "wasm32")]
+const SAMPLE_RATE_HZ: u32 = 48_000;
+
+/// Inner plaintext JSON before transport KEM seal.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct VoiceInner {
+    pub voice_msg_version: u32,
+    pub codec: String,
+    pub duration_ms: u32,
+    pub sample_rate_hz: u32,
+    pub channels: u8,
+    pub audio_b64: String,
+}
+
+impl VoiceInner {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.voice_msg_version != VOICE_MSG_VERSION {
+            return Err(format!(
+                "unsupported voice_msg_version={}",
+                self.voice_msg_version
+            ));
+        }
+        if self.codec != VOICE_CODEC {
+            return Err(format!("unsupported voice codec={}", self.codec));
+        }
+        if self.channels != VOICE_CHANNELS {
+            return Err("voice channels must be 1".to_string());
+        }
+        if self.sample_rate_hz != SAMPLE_RATE_HZ {
+            return Err(format!(
+                "voice sample_rate_hz must be {SAMPLE_RATE_HZ}, got {}",
+                self.sample_rate_hz
+            ));
+        }
+        if self.duration_ms == 0 {
+            return Err("voice duration_ms must be > 0".to_string());
+        }
+        if self.duration_ms > VOICE_MAX_DURATION_MS {
+            return Err(format!("voice duration exceeds {VOICE_MAX_DURATION_MS} ms"));
+        }
+        if self.audio_b64.trim().is_empty() {
+            return Err("voice audio_b64 empty".to_string());
+        }
+        if self.audio_b64.trim().len() > VOICE_MAX_OPUS_BLOB_BYTES * 2 {
+            return Err("voice audio_b64 too large".to_string());
+        }
+        Ok(())
+    }
+
+    pub fn opus_bytes(&self) -> Result<Vec<u8>, String> {
+        let b64 = self.audio_b64.trim();
+        if b64.len() > VOICE_MAX_OPUS_BLOB_BYTES * 2 {
+            return Err("voice audio_b64 too large".to_string());
+        }
+        let decoded = B64.decode(b64).map_err(|e| format!("audio_b64: {e}"))?;
+        if decoded.len() > VOICE_MAX_OPUS_BLOB_BYTES {
+            return Err("voice audio payload too large".to_string());
+        }
+        Ok(decoded)
+    }
+
+    pub fn to_json_bytes(&self) -> Result<Vec<u8>, String> {
+        self.validate()?;
+        let bytes = serde_json::to_vec(self).map_err(|e| format!("voice inner json: {e}"))?;
+        if bytes.len() > VOICE_MAX_SEALED_INNER_BYTES {
+            return Err(format!(
+                "voice inner exceeds {VOICE_MAX_SEALED_INNER_BYTES} bytes"
+            ));
+        }
+        Ok(bytes)
+    }
+
+    pub fn from_json_bytes(bytes: &[u8]) -> Result<Self, String> {
+        if bytes.len() > VOICE_MAX_SEALED_INNER_BYTES {
+            return Err("voice inner too large".to_string());
+        }
+        let inner: Self =
+            serde_json::from_slice(bytes).map_err(|e| format!("voice inner json: {e}"))?;
+        inner.validate()?;
+        let opus_len = inner.opus_bytes().map_err(|_| "voice audio payload too large")?.len();
+        let max_samples =
+            (VOICE_MAX_DURATION_MS as usize / 1000) * SAMPLE_RATE_HZ as usize + OPUS_FRAME_SAMPLES;
+        let max_opus = max_samples * 4;
+        if opus_len > max_opus.min(VOICE_MAX_OPUS_BLOB_BYTES) {
+            return Err("voice audio payload too large".to_string());
+        }
+        Ok(inner)
+    }
+}
+
+/// Pack PCM i16 mono 48 kHz into length-prefixed Opus packets: `[u16 LE len][packet]…`
+#[cfg(not(target_arch = "wasm32"))]
+pub fn encode_pcm_to_opus_blob(pcm: &[i16]) -> Result<Vec<u8>, String> {
+    if pcm.is_empty() {
+        return Err("empty pcm".to_string());
+    }
+    let max_samples =
+        (VOICE_MAX_DURATION_MS as usize / 1000) * SAMPLE_RATE_HZ as usize + FRAME_SAMPLES;
+    if pcm.len() > max_samples {
+        return Err(format!("pcm exceeds max duration ({} samples)", pcm.len()));
+    }
+    let mut enc = OpusEncoderCodec::new()?;
+    let mut out = Vec::new();
+    let mut offset = 0usize;
+    let mut frame = vec![0i16; FRAME_SAMPLES];
+    while offset < pcm.len() {
+        let end = (offset + FRAME_SAMPLES).min(pcm.len());
+        frame.fill(0);
+        frame[..end - offset].copy_from_slice(&pcm[offset..end]);
+        let pkt = enc.encode(&frame)?;
+        if pkt.len() > u16::MAX as usize {
+            return Err("opus packet too large".to_string());
+        }
+        out.extend_from_slice(&(pkt.len() as u16).to_le_bytes());
+        out.extend_from_slice(&pkt);
+        offset += FRAME_SAMPLES;
+    }
+    Ok(out)
+}
+
+/// Decode length-prefixed Opus blob back to PCM i16 mono 48 kHz.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn decode_opus_blob_to_pcm(blob: &[u8]) -> Result<Vec<i16>, String> {
+    if blob.len() > VOICE_MAX_OPUS_BLOB_BYTES {
+        return Err("opus blob too large".to_string());
+    }
+    let max_pcm =
+        (VOICE_MAX_DURATION_MS as usize / 1000) * SAMPLE_RATE_HZ as usize + FRAME_SAMPLES;
+    let mut dec = OpusDecoderCodec::new()?;
+    let mut out = Vec::new();
+    let mut frame = Vec::new();
+    let mut i = 0usize;
+    let mut packets = 0usize;
+    while i + 2 <= blob.len() {
+        let len = u16::from_le_bytes([blob[i], blob[i + 1]]) as usize;
+        i += 2;
+        if len == 0 {
+            return Err("empty opus packet".to_string());
+        }
+        if i + len > blob.len() {
+            return Err("truncated opus blob".to_string());
+        }
+        packets += 1;
+        if packets > VOICE_MAX_OPUS_PACKETS {
+            return Err("opus blob too many packets".to_string());
+        }
+        let pkt = &blob[i..i + len];
+        i += len;
+        dec.decode(Some(pkt), &mut frame)?;
+        if out.len().saturating_add(frame.len()) > max_pcm {
+            return Err("opus decode exceeds max duration".to_string());
+        }
+        out.extend_from_slice(&frame);
+    }
+    if out.is_empty() {
+        return Err("empty opus decode".to_string());
+    }
+    Ok(out)
+}
+
+pub fn duration_ms_from_pcm_len(pcm_samples: usize) -> u32 {
+    let ms = (pcm_samples as u64 * 1000) / SAMPLE_RATE_HZ as u64;
+    ms.min(u64::from(VOICE_MAX_DURATION_MS)) as u32
+}
+
+pub fn build_voice_inner(duration_ms: u32, opus_blob: &[u8]) -> Result<VoiceInner, String> {
+    if duration_ms == 0 || duration_ms > VOICE_MAX_DURATION_MS {
+        return Err(format!("duration_ms must be 1..={VOICE_MAX_DURATION_MS}"));
+    }
+    if opus_blob.is_empty() {
+        return Err("opus blob empty".to_string());
+    }
+    if opus_blob.len() > VOICE_MAX_OPUS_BLOB_BYTES {
+        return Err("opus blob too large".to_string());
+    }
+    let inner = VoiceInner {
+        voice_msg_version: VOICE_MSG_VERSION,
+        codec: VOICE_CODEC.to_string(),
+        duration_ms,
+        sample_rate_hz: SAMPLE_RATE_HZ,
+        channels: VOICE_CHANNELS,
+        audio_b64: B64.encode(opus_blob),
+    };
+    let _ = inner.to_json_bytes()?;
+    Ok(inner)
+}
+
+pub fn voice_preview(duration_ms: u32) -> String {
+    let total_secs = (duration_ms.saturating_add(999) / 1000).max(1);
+    format!(
+        "Voice message {mins}:{secs:02}",
+        mins = total_secs / 60,
+        secs = total_secs % 60
+    )
+}
+
+
+/// Persist Opus blob under `{ui_data_dir}/voice/{message_id}.opus`.
+pub fn voice_audio_path(
+    app_namespace: &str,
+    message_id: &str,
+) -> Result<std::path::PathBuf, String> {
+    let cfg = crate::app_paths::storage_config_for_namespace(app_namespace);
+    let mut dir = crate::app_paths::ui_data_dir(&cfg).map_err(|e| format!("{e}"))?;
+    dir.push("voice");
+    std::fs::create_dir_all(&dir).map_err(|e| format!("voice dir: {e}"))?;
+    let mid = message_id.trim();
+    if mid.is_empty() || mid.contains('/') || mid.contains('\\') || mid.contains("..") {
+        return Err("invalid message_id for voice path".to_string());
+    }
+    dir.push(format!("{mid}.opus"));
+    Ok(dir)
+}
+
+pub fn write_voice_audio_file(
+    app_namespace: &str,
+    message_id: &str,
+    opus_blob: &[u8],
+) -> Result<String, String> {
+    let path = voice_audio_path(app_namespace, message_id)?;
+    std::fs::write(&path, opus_blob).map_err(|e| format!("write voice: {e}"))?;
+    // Also write a WAV sidecar for Makepad `audioplayers` (raw Opus is not playable there).
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        if let Ok(pcm) = decode_opus_blob_to_pcm(opus_blob) {
+            let wav_path = path.with_extension("wav");
+            let _ = write_wav_mono_i16(&wav_path, SAMPLE_RATE_HZ, &pcm);
+        }
+    }
+    Ok(path.to_string_lossy().into_owned())
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn write_wav_mono_i16(path: &std::path::Path, sample_rate: u32, pcm: &[i16]) -> Result<(), String> {
+    let data_len = (pcm.len() * 2) as u32;
+    let mut out = Vec::with_capacity(44 + pcm.len() * 2);
+    out.extend_from_slice(b"RIFF");
+    out.extend_from_slice(&(36 + data_len).to_le_bytes());
+    out.extend_from_slice(b"WAVEfmt ");
+    out.extend_from_slice(&16u32.to_le_bytes()); // fmt chunk size
+    out.extend_from_slice(&1u16.to_le_bytes()); // PCM
+    out.extend_from_slice(&1u16.to_le_bytes()); // mono
+    out.extend_from_slice(&sample_rate.to_le_bytes());
+    out.extend_from_slice(&(sample_rate * 2).to_le_bytes()); // byte rate
+    out.extend_from_slice(&2u16.to_le_bytes()); // block align
+    out.extend_from_slice(&16u16.to_le_bytes()); // bits
+    out.extend_from_slice(b"data");
+    out.extend_from_slice(&data_len.to_le_bytes());
+    for s in pcm {
+        out.extend_from_slice(&s.to_le_bytes());
+    }
+    std::fs::write(path, out).map_err(|e| format!("write wav: {e}"))
+}
+
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn pcm_roundtrip_opus_blob() {
+        let pcm = vec![0i16; FRAME_SAMPLES * 5];
+        let blob = encode_pcm_to_opus_blob(&pcm).unwrap();
+        assert!(!blob.is_empty());
+        let decoded = decode_opus_blob_to_pcm(&blob).unwrap();
+        assert_eq!(decoded.len(), FRAME_SAMPLES * 5);
+    }
+
+    #[test]
+    fn duration_cap_rejects() {
+        let err = build_voice_inner(VOICE_MAX_DURATION_MS + 1, &[1, 2, 3]).unwrap_err();
+        assert!(err.contains("duration"));
+    }
+
+    #[test]
+    fn inner_json_roundtrip() {
+        let pcm = vec![100i16; FRAME_SAMPLES];
+        let blob = encode_pcm_to_opus_blob(&pcm).unwrap();
+        let inner = build_voice_inner(20, &blob).unwrap();
+        let bytes = inner.to_json_bytes().unwrap();
+        let parsed = VoiceInner::from_json_bytes(&bytes).unwrap();
+        assert_eq!(parsed.duration_ms, 20);
+        assert_eq!(parsed.opus_bytes().unwrap(), blob);
+    }
+
+    #[test]
+    fn from_json_rejects_oversized_audio_b64() {
+        let inner = VoiceInner {
+            voice_msg_version: VOICE_MSG_VERSION,
+            codec: VOICE_CODEC.to_string(),
+            duration_ms: 1000,
+            sample_rate_hz: SAMPLE_RATE_HZ,
+            channels: VOICE_CHANNELS,
+            audio_b64: "A".repeat(VOICE_MAX_OPUS_BLOB_BYTES * 2 + 1),
+        };
+        let bytes = serde_json::to_vec(&inner).unwrap();
+        assert!(VoiceInner::from_json_bytes(&bytes).is_err());
+    }
+
+    #[test]
+    fn decode_rejects_huge_fake_opus_blob() {
+        let mut blob = Vec::new();
+        blob.extend_from_slice(&30000u16.to_le_bytes());
+        blob.extend_from_slice(&[0u8; 30000]);
+        assert!(decode_opus_blob_to_pcm(&blob).is_err());
+    }
+
+    #[test]
+    fn decode_rejects_too_many_packets() {
+        let mut blob = Vec::new();
+        for _ in 0..=VOICE_MAX_OPUS_PACKETS {
+            blob.extend_from_slice(&1u16.to_le_bytes());
+            blob.push(0);
+        }
+        assert!(decode_opus_blob_to_pcm(&blob).is_err());
+    }
+}

@@ -1,0 +1,385 @@
+# Maltese — Malti (mt). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Iftaħ
+new_chat	Chat ġdid
+my_invitation	L-istedina tiegħi
+join	Ingħaqad
+contacts	Kuntatti
+blocked_short	Imblukkati
+delivery_short	Kunsinna
+app_log	Reġistru
+private_key	Ċavetta privata
+backup_short	Backup
+password_short	Password
+about_short	Dwar
+language	Lingwa
+lock	Sakkar
+log_out	Oħroġ
+older_messages	Messaġġi eqdem
+voice_call	Sejħa bil-vuċi
+video_call	Sejħa bil-vidjo
+accept	Aċċetta
+mute	Itfi l-ħoss
+end_call	Agħlaq is-sejħa
+block	Imblokka
+voice_note	Nota bil-vuċi
+choose_file_short	Agħżel fajl
+send	Ibgħat
+scan_qr	Skennja QR
+qr_picture	Stampa QR
+chats	Chats
+invite	Stieden
+settings	Għażliet
+
+# ——— Sheets ———
+remove	Neħħi
+share	Aqsam l-istedina
+paste	Waħħal il-link tal-istedina
+paste_body	Waħħal link ghalbol:// jew https://ghalbol.com/connect/.
+add	Żid kuntatt biċ-ċavetta pubblika
+add_body	Il-mistieden iżomm iċ-ċavetta pubblika tal-ospitant. L-ospitant m'għandux bżonn tiegħek l-ewwel.
+none	Għad m'hemm l-ebda kuntatt
+blocked	Kuntatti mblukkati
+blocked_empty	L-ebda kuntatt imblukkat. Waħħal ċavetta pubblika hawn taħt biex timblokka lil xi ħadd li diġà jinsab fil-lista tiegħek.
+blocked_help	Waħħal ċavetta pubblika hawn taħt u agħfas «Aqleb l-imblokk» biex tneħħi l-imblokk.
+tap_to_resend	Agħfas biex terġa' tibgħat
+decline	Irrifjuta
+flip_camera	Aqleb il-kamera
+camera_on	Kamera mixgħula
+camera_off	Kamera mitfija
+delivery	Ħażna tal-kunsinna
+log	Reġistru tal-app
+key	Ċavetta privata
+key_body	Daħħal il-password tal-app hawn taħt, imbagħad uri ċ-ċavetta. Agħmel dan biss f'post privat.
+backup	Esporta l-backup
+backup_body	Isalva l-maħżen taċ-ċwievet ikkriptat. Xorta għandek bżonn il-password tal-app biex tiftħu fuq apparat ieħor.
+password	Ibdel il-password
+password_body	Ikteb il-password attwali tal-app, imbagħad il-password il-ġdida darbtejn. Il-backups qodma jibqgħu bil-password l-antika, għalhekk esporta backup ġdid wara dan.
+about	Dwar Ghal Bol
+about_body	App tal-messaġġi kkriptata minn tarf għal tarf. Kull apparat iżomm l-istorja tal-chats tiegħu.
+no_status	L-ebda status
+save_backup	Salva l-backup tiegħek
+save_backup_body	Salva l-backup ikkriptat qabel tuża ċ-chat. Din l-identità ma tistax tiġi rkuprata mingħajru u mingħajr il-password tal-app.
+back	Lura
+join_go	Ingħaqad
+add_go	Żid kuntatt
+add_short	Żid
+toggle	Aqleb l-imblokk
+refresh	Aġġorna
+show_key	Uri ċ-ċavetta
+save	Salva l-backup
+change	Ibdel il-password
+save_status	Salva l-istatus
+speaker	Spiker
+speaker_off	Spiker mitfi
+must_save	Salva l-backup qabel tkompli.
+enter_password	L-ewwel daħħal il-password tal-app għal dan il-backup.
+choose_file	Agħżel fajl tal-backup tal-maħżen taċ-ċwievet.
+press_back_again_exit	Agħfas Lura darb'oħra biex toħroġ
+added	Kuntatt miżjud
+saved_prefix	Salvat
+
+# ——— Identity screen ———
+create_identity	Oħloq identità
+import_identity	Importa identità
+hint_unlock	Daħħal il-password biex tiftaħ dan l-apparat.
+hint_unlock_long	Daħħal il-password biex tiftaħ dan l-apparat. Il-password tal-app tikkripta l-identità tiegħek fuq dan l-apparat u qatt ma tintbagħat lil server.
+hint_create	Agħżel password u algoritmu. Il-password tal-app tikkripta l-identità tiegħek fuq dan l-apparat u qatt ma tintbagħat lil server.
+hint_import_key	Waħħal ċavetta privata u agħżel l-algoritmu tagħha (secp256k1, ed25519 jew ecdsa-p256).
+import_existing_key	Importa ċavetta eżistenti
+create_new_identity	Oħloq identità ġdida
+password_hint	Password
+private_key_hex	Ċavetta privata (eżadeċimali)
+show	Uri
+hide	Aħbi
+unlock_with_biometrics	Iftaħ bil-bijometrika
+delete_identity	Ħassar l-identità minn dan l-apparat
+import_keystore_backup	Importa l-backup taċ-ċwievet
+import_backup_body	Waħħal il-JSON kollu tal-maħżen taċ-ċwievet (il-fajl salvat bħala ghalbol-keystore.json). Uża l-istess password tal-app li tdaħħal fl-iskrin tal-ftuħ.
+import	Importa
+choose_keystore_backup	Agħżel il-backup taċ-ċwievet tiegħek
+still_unlocking	Għadu qed jinfetaħ…
+unlocking	Qed jinfetaħ…
+waiting_for_biometrics	Qed nistennew il-bijometrika…
+locked_hint	Daħħal il-password biex tara ċ-chats. In-netwerk jibqa' konness.
+save_backup_first_body	Din l-identità teżisti biss fuq dan l-apparat sakemm tesporta backup ikkriptat. Salvah, imbagħad żomm il-fajl u l-password tal-app flimkien.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Fittex kuntatti…
+no_chats_yet	Għad m'hemm l-ebda chat
+no_chats_body	Skennja QR jew waħħal stedina biex tibda chat 1:1.
+no_matches	L-ebda riżultat
+try_different_search	Ipprova tfittxija oħra.
+select_a_chat	Agħżel chat
+tap_to_open_chat	Agħfas biex tiftaħ iċ-chat
+you_key	Int  {key}
+you	Int
+contact	Kuntatt
+unknown	Mhux magħruf
+message	Messaġġ
+no_messages_yet	Għad m'hemm l-ebda messaġġ
+scan	Skennja
+trust_unknown_text	Għadek ma żidtx lil din il-persuna.
+download	Niżżel
+open	Iftaħ
+save_short	Salva
+file	Fajl
+downloaded	Imniżżel
+downloading	Qed jitniżżel…
+tap_download	Agħfas Niżżel
+playing	Qed jindaqq
+voice_note_secs	Nota bil-vuċi  {secs} s
+voice_note_progress	Nota bil-vuċi  {elapsed} / {total}
+release_to_send	{time} · itlaq biex tibgħat
+unmute	Ixgħel il-ħoss
+send_a_file	Ibgħat fajl
+joining	Qed jingħaqad…
+contacts_pane_body	Nies li tagħmel chat magħhom. Żid biċ-ċavetta pubblika, ibdel l-isem jew neħħi. L-imblokk japplika biss għal dan l-apparat.
+nav_contacts	Kuntatti — żid, ibdel l-isem jew neħħi biċ-ċavetta pubblika
+nav_blocked	Kuntatti mblukkati — nies li imblukkajt fuq dan l-apparat
+contacts_help_no_chat	L-ewwel iftaħ chat biex tibdel l-isem jew tneħħi dak il-kuntatt. Ikteb isem ġdid f'Isem muri, imbagħad Salva biex tibdel l-isem; ħalli l-isem vojt u Salva biex tneħħi.
+contacts_help_open_chat	Chat miftuħ: {key}\nIkteb isem ġdid f'Isem muri → Salva biex tibdel l-isem.\nĦassar l-isem u Salva biex tneħħi.
+
+# ——— Invite ———
+invite_pane_body	Aqsam l-istedina tiegħek biex mistieden iżomm iċ-ċavetta pubblika tiegħek u jċemplek. M'għandekx bżonn tiegħu l-ewwel.
+show_qr_invitation	Uri l-istedina QR
+copy_invitation_link	Ikkopja l-link tal-istedina
+copy_public_key	Ikkopja ċ-ċavetta pubblika
+join_someone	Ingħaqad ma' xi ħadd
+nav_paste_invite	Waħħal il-link tal-istedina jew URI ghalbol://
+nav_scan_invite	Skennja l-QR tal-istedina bil-kamera
+nav_qr_picture	Ingħaqad minn stampa QR — PNG jew JPEG
+your_qr_invitation	L-istedina QR tiegħek
+invite_qr_body	Il-QR fih l-istedina tiegħek https://ghalbol.com (ċavetta pubblika u isem muri). Il-persuna l-oħra tagħfas Ingħaqad u tiskennja dan il-kodiċi, jew twaħħal il-link.
+copy_link	Ikkopja l-link
+invitation_link	Link tal-istedina
+scan_body	Ipponta l-kamera lejn QR ta' stedina ta' Ghal Bol (https://ghalbol.com/connect/… jew ghalbol://). Il-preview tidher hawn taħt; l-iskennjar ikompli sakemm tinqara stedina jew tagħfas Lura.
+scan_again	Skennja mill-ġdid
+choose_qr_picture	Agħżel stampa QR
+pictures	Stampi
+
+# ——— Settings ———
+your_identity	L-identità tiegħek
+identity_blurb	Il-QR u l-links tal-istedina fihom iċ-ċavetta pubblika tal-identità tiegħek — mhux indirizzi IP. Wara li xi ħadd iżidek, l-app issibek permezz tas-server tal-koordinazzjoni, l-istess Wi‑Fi, jew meta tikkonnettja int magħhom.
+identity_detail	Spazju tal-ismijiet: {namespace}\nIdentità (aqsam din):\n{key}
+display_name_title	Isem muri fl-istediniet
+display_name_help	Isem mhux obbligatorju li l-mistednin jaraw meta jiskennjaw il-QR tiegħek. Salvat fuq dan l-apparat.
+your_name_optional	Ismek (mhux obbligatorju)
+save_display_name	Salva l-isem muri
+backup_title	Backup u ċavetta privata
+nav_show_key	Uri ċ-ċavetta privata
+nav_export_backup	Esporta l-backup
+nav_change_password	Ibdel il-password
+enable_biometric_unlock	Attiva l-ftuħ bil-bijometrika
+disable_biometric_unlock	Itfi l-ftuħ bil-bijometrika
+secret_help	Il-password tal-app hija meħtieġa biex tara s-sigriet. Żomm il-backups flimkien mal-password tiegħek.
+nav_language	Lingwa — il-lingwa tal-app
+nav_delivery	Ħażna tal-kunsinna
+nav_log	Reġistru tal-app — dijanjostika tas-sessjoni
+nav_about	Disponibbiltà u Dwar
+language_body	Agħżel il-lingwa ta' din l-app. L-ismijiet nattivi jeħtieġu t-tipi tal-ittri inklużi.
+current_password	Password attwali
+new_password	Password ġdida
+confirm_new_password	Ikkonferma l-password il-ġdida
+paste_keystore_backup	Waħħal il-backup JSON taċ-ċwievet
+public_key	Ċavetta pubblika
+display_name	Isem muri
+custom_status	Status personalizzat
+status_available	Disponibbli
+status_busy	Okkupat
+status_away	Barra
+status_in_call	F'sejħa
+clear	Ħassar
+biometric_unlock	Ftuħ bil-bijometrika
+biometric_body	Daħħal il-password tal-app, imbagħad ikkonferma bil-marka tas-saba' jew bil-wiċċ. Il-password tiegħek tibqa' kkriptata f'Android Keystore; xorta tista' tiftaħ bil-password meta trid.
+enable	Attiva
+loading_delivery_mailbox	Qed titgħabba l-kaxxa postali tal-kunsinna…
+extending_ttl	Qed jiġi estiż it-TTL…
+changing_password	Qed tinbidel il-password…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Messaġġ ġdid
+notify_voice_message	Messaġġ bil-vuċi
+notify_file	Fajl
+notify_open_app	Iftaħ Ghal Bol
+notify_incoming_call	Sejħa dieħla
+notify_calling	{name} qed iċemplek
+notify_calling_tap_desktop	{name} qed iċemplek — agħfas biex twieġeb f'Ghal Bol
+notify_unlock_to_receive	Daħħal il-password biex tirċievi l-messaġġi
+notify_boot_title	Ghal Bol huwa mitfi — ma tistax tirċievi messaġġi jew sejħiet
+notify_boot_body	It-telefon reġa' beda, u għalhekk Ghal Bol waqaf. Agħfas hawn biex tiftħu u tħollu. Sakemm tagħmel dan, messaġġi u sejħiet ġodda mhux se jaslulek.
+notify_update_title	Ghal Bol ġie aġġornat — iftħu biex tibqa' tirċievi l-messaġġi
+notify_update_body	L-aġġornament għalaq Ghal Bol. Agħfas hawn biex tiftħu u tħollu. Sakemm tagħmel dan, messaġġi u sejħiet ġodda mhux se jaslulek.
+biometric_prompt_title	Iftaħ Ghal Bol
+biometric_prompt_subtitle	Ikkonferma bil-bijometrika
+biometric_use_password	Uża l-password
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Il-kamera ma setgħetx tintuża.
+err_video	Il-vidjo ma setax jintbagħat jew jintwera.
+err_sound	Il-ħoss ma setax jiġi rrekordjat jew jindaqq.
+err_voice_note	In-nota bil-vuċi ma setgħetx tiġi rrekordjata, mibgħuta jew mdoqqa.
+err_call	Is-sejħa ma setgħetx tikkonnettja jew tkompli.
+err_file	Il-fajl ma setax jintbagħat, jasal jew jiġi salvat.
+err_picture	L-istampa ma setgħetx tinqara.
+err_invite	Din l-istedina ma setgħetx tinqara.
+err_identity	L-identità tiegħek ma setgħetx tinfetaħ jew tiġi salvata.
+err_security	Kontroll tas-sigurtà falla.
+err_network	Ma setax jintlaħaq in-netwerk ta' Ghal Bol.
+err_message	Il-messaġġ ma setax jiġi pproċessat.
+err_storage	Ma setgħetx tinqara jew tinkiteb dejta fuq dan l-apparat.
+err_other	Xi ħaġa marret ħażin.
+
+# ——— Messages ———
+msg_algorithm_line	Algoritmu: {name}
+msg_app_password_required	Il-password tal-app hija meħtieġa.
+msg_app_password_too_long	Il-password tal-app hija twila wisq.
+msg_app_namespace_required	L-ispazju tal-ismijiet tal-app huwa meħtieġ.
+msg_invalid_app_namespace	Spazju tal-ismijiet tal-app mhux validu.
+msg_too_many_unlock_attempts	Wisq tentattivi biex tiftaħ. Erġa' pprova ftit wara.
+msg_wrong_password	Password ħażina, jew id-dejta salvata ġiet imħassra.
+msg_biometric_not_available	Il-ftuħ bil-bijometrika mhux disponibbli.
+msg_biometric_enabled	Il-ftuħ bil-bijometrika ġie attivat. Tista' tiftaħ mill-iskrin tal-identità.
+msg_identity_deleted	L-identità tħassret minn dan l-apparat
+msg_backup_imported	Il-backup ġie importat
+msg_backup_saved_path	Salvat {path}. Żomm dan il-fajl u l-password tal-app. Il-backups qodma jibqgħu bil-password li ġew esportati biha.
+msg_backup_saved_downloads	Salvat f'Downloads bħala ghalbol-keystore.json (miżmum ukoll fil-fajls tal-app). Żomm dan il-fajl u l-password tal-app. Il-backups qodma jibqgħu bil-password li ġew esportati biha.
+msg_backup_file_too_large	Il-fajl tal-backup huwa akbar minn {mb} MB
+msg_backup_paste_too_large	Il-backup imwaħħal huwa akbar minn {mb} MB
+msg_paste_keystore_backup	Waħħal il-backup JSON taċ-ċwievet.
+msg_not_a_backup_json	Dan ma jidhirx backup JSON taċ-ċwievet ta' Ghal Bol.
+msg_not_a_backup_file	Dan il-fajl mhuwiex backup JSON taċ-ċwievet.
+msg_reveal_key_warning	Kull min għandu din iċ-ċavetta u l-password tiegħek jista' jikkontrolla din l-identità.
+msg_password_changed	Il-password inbidlet. Esporta backup ġdid. Il-backups qodma jibqgħu bil-password l-antika.
+msg_enter_current_and_new	Daħħal il-password attwali u password ġdida.
+msg_passwords_do_not_match	Il-password il-ġdida u l-konferma ma jaqblux.
+msg_choose_different_password	Agħżel password differenti.
+msg_still_changing_password	Għadha qed tinbidel il-password…
+msg_unlock_to_send	Iftaħ biex tibgħat messaġġi.
+msg_unlock_app_to_send	Iftaħ l-app biex tibgħat messaġġi.
+msg_select_chat_first	L-ewwel agħżel chat
+msg_message_too_long	Il-messaġġ huwa twil wisq (massimu {kb} KB).
+msg_could_not_load_chat	Iċ-chat ma setax jitgħabba: {error}
+msg_network_error	Netwerk: {error}
+msg_paste_invitation	Waħħal link ta' stedina.
+msg_join_in_progress	L-għaqda diġà għaddejja.
+msg_could_not_start_join	L-għaqda ma setgħetx tibda.
+msg_joined	Ingħaqadt ma' {key}
+msg_contact_added	Kuntatt miżjud
+msg_added	Miżjud
+msg_removed	Imneħħi
+msg_renamed	L-isem inbidel
+msg_blocked	Imblukkat
+msg_unblocked	L-imblokk tneħħa
+msg_open_chat_first	L-ewwel iftaħ chat, imbagħad ibdel l-isem jew neħħi dak il-kuntatt.
+msg_invitation_link_empty	Il-link tal-istedina huwa vojt.
+msg_invitation_copied	L-istedina ġiet ikkupjata
+msg_invitation_copied_join	L-istedina ġiet ikkupjata. Waħħalha fl-apparat l-ieħor taħt Ingħaqad.
+msg_public_key_copied	Iċ-ċavetta pubblika ġiet ikkupjata
+msg_point_camera	Ipponta l-kamera lejn QR ta' stedina…
+msg_scan_stopped	L-iskennjar waqaf
+msg_no_picture_chosen	L-ebda stampa magħżula
+msg_no_picture_was_chosen	Ma ntgħażlet l-ebda stampa.
+msg_no_file_chosen	Ma ntgħażel l-ebda fajl.
+msg_no_qr_in_picture	M'hemm l-ebda kodiċi QR f'dik l-istampa
+msg_qr_scan_not_available	L-iskennjar tal-QR bil-kamera mhux disponibbli fuq dan l-apparat
+msg_qr_picture_not_available	Il-qari tal-QR minn stampa mhux disponibbli fuq dan l-apparat
+msg_picture_too_large	L-istampa hija kbira wisq biex tiġi skennjata.
+msg_picture_resolution_too_high	Ir-riżoluzzjoni tal-istampa hija għolja wisq biex tiġi skennjata.
+msg_empty_picture	L-istampa hija vojta.
+msg_file_path_not_allowed	Dik il-mogħdija tal-fajl mhijiex permessa.
+msg_chosen_file_too_large	Il-fajl magħżul huwa akbar minn {mb} MB
+msg_file_queued	Il-fajl tpoġġa fil-kju
+msg_downloading	Qed jitniżżel
+msg_resent	Reġa' ntbagħat
+msg_opened	Miftuħ
+msg_playing	Qed jindaqq
+msg_stopped	Waqaf
+msg_saved_to	Salvat f'{path}
+msg_saved_to_downloads_as	Salvat f'Downloads bħala {name}
+msg_could_not_save_attachment	L-anness ma setax jiġi salvat: {error}
+msg_attachment_missing	Il-fajl tal-anness nieqes
+msg_attachment_too_large_to_save	L-anness huwa kbir wisq biex jiġi salvat
+msg_attachment_too_large	L-anness huwa kbir wisq.
+msg_attachment_empty	L-anness huwa vojt.
+msg_attachment_offer_expired	L-anness m'għadux disponibbli.
+msg_attachment_offer_not_found	L-anness ma nstabx.
+msg_attachment_fetch_in_progress	It-tniżżil tal-anness diġà għaddej.
+msg_file_not_on_device	Dan il-fajl għadu mhux fuq dan l-apparat.
+msg_no_failed_to_resend	M'hemm l-ebda messaġġ fallut biex terġa' tibgħat.
+msg_recording_too_short	Ir-reġistrazzjoni qasira wisq
+msg_recording_discarded	Ir-reġistrazzjoni twarrbet
+msg_recording_empty	Ir-reġistrazzjoni hija vojta.
+msg_voice_note_sent	In-nota bil-vuċi ntbagħtet
+msg_microphone_on	Mikrofonu mixgħul
+msg_microphone_off	Mikrofonu mitfi
+msg_microphone_unavailable	Il-mikrofonu mhux disponibbli
+msg_no_microphone	Ma nstab l-ebda mikrofonu.
+msg_no_speaker	Ma nstab l-ebda spiker.
+msg_no_output_device	Ma nstab l-ebda apparat tal-ħoss.
+msg_no_camera	Ma nstabet l-ebda kamera.
+msg_camera_still_stopping	Il-kamera għadha qed tieqaf — erġa' pprova
+msg_camera_flip_android_only	Il-qlib tal-kamera huwa disponibbli biss fuq Android waqt sejħa bil-vidjo
+msg_no_video_camera_to_flip	M'hemm l-ebda kamera attiva biex taqleb
+msg_no_active_call	L-ebda sejħa attiva
+msg_no_active_call_lower	M'hemm l-ebda sejħa attiva.
+msg_no_incoming_call	L-ebda sejħa dieħla
+msg_no_call_to_accept	M'hemm l-ebda sejħa biex taċċetta.
+msg_no_outgoing_call	M'hemm l-ebda sejħa ħierġa.
+msg_call_already_active	Diġà hemm sejħa attiva ma' dan il-kuntatt.
+msg_too_many_calls	Wisq sejħiet attivi.
+msg_peer_busy	Il-persuna l-oħra hija okkupata.
+msg_no_connect_session	Għad m'hemm l-ebda konnessjoni ma' dan il-kuntatt.
+msg_no_connect_session_wait	Għad m'hemm l-ebda konnessjoni ma' dan il-kuntatt — stenna sakemm jikkonnettja.
+msg_message_empty	Il-messaġġ huwa vojt.
+msg_message_body_empty	It-test tal-messaġġ huwa vojt.
+msg_public_key_invalid	Iċ-ċavetta pubblika mhijiex valida.
+msg_invalid_peer	Kuntatt mhux validu.
+msg_invalid_recipient	Riċevitur mhux validu.
+msg_peer_is_self	Ma tistax tuża l-identità tiegħek stess bħala kuntatt.
+msg_not_an_invite	Din mhijiex stedina ta' Ghal Bol.
+msg_invite_too_long	Il-link tal-istedina huwa twil wisq.
+msg_not_unlocked	L-app mhijiex miftuħa.
+msg_identity_not_unlocked	L-identità mhijiex miftuħa.
+msg_delivery_stopped	Il-kunsinna tal-messaġġi waqfet.
+msg_p2p_not_running	Il-konnessjoni diretta mhix qed taħdem.
+msg_not_available	Mhux disponibbli.
+msg_status_cleared	L-istatus tħassar
+msg_status_saved	Status salvat: {status}
+msg_display_name_cleared	L-isem muri tħassar
+msg_display_name_saved	L-isem muri ġie salvat — l-istediniet ġodda jinkluduh
+msg_ttl_extended	It-TTL ġie estiż
+msg_no_log_lines	Għad m'hemm l-ebda linja fir-reġistru.
+msg_delivery_mailbox	Kaxxa postali tal-kunsinna
+msg_delivery_connected	Konness: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kwota: {used} / {total} ({percent}%)
+msg_delivery_stored	Messaġġi maħżuna: {count}
+msg_alternate_path	Qed tintuża triq alternattiva biex jintlaħaq Ghal Bol.
+msg_no_network	M'hemmx netwerk — il-messaġġi jibqgħu fil-kju sakemm l-apparat jikkonnettja.
+msg_network_blocked_locally	Dan in-netwerk jidher imblukkat lokalment (dħul fil-Wi‑Fi jew DNS). Il-messaġġi jibqgħu fil-kju.
+msg_hosts_blocked	Is-servers ta' Ghal Bol jidhru mblukkati fuq dan in-netwerk. Qed tiġi ppruvata triq alternattiva jekk Tor ikun disponibbli.
+msg_delivery_offline	Il-kunsinna mhix konnessa — il-messaġġ tpoġġa fil-kju; il-kuntatt jirċevih meta l-kaxxa postali tkun tista' tintlaħaq.
+msg_delivery_offline_error	Il-kunsinna mhix konnessa — il-messaġġ tpoġġa fil-kju. {error}
+msg_queued_until_online	Fil-kju sakemm jikkonnettja
+msg_banner_incoming	Sejħa dieħla · {name}
+msg_banner_calling	Qed iċċempel lil {name}…
+msg_banner_connecting	Qed jikkonnettja · {name}
+msg_banner_voice	Sejħa bil-vuċi · {name} · Ikkriptata minn tarf għal tarf
+msg_banner_video	Sejħa bil-vidjo · {name} · Ikkriptata minn tarf għal tarf
+msg_calling	Qed iċċempel…
+
+# ——— Chat lines ———
+msg_preview_voice	Messaġġ bil-vuċi {time}
+msg_preview_available	Disponibbli
+msg_preview_busy	Okkupat
+msg_preview_away	Barra
+msg_preview_in_call	F'sejħa
+msg_call_voice	Sejħa bil-vuċi
+msg_call_video	Sejħa bil-vidjo
+msg_call_missed_voice	Sejħa bil-vuċi mitlufa
+msg_call_missed_video	Sejħa bil-vidjo mitlufa
+msg_call_cancelled	{kind} · ikkanċellata
+msg_call_duration	{kind} · {time}

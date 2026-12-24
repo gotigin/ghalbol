@@ -1,0 +1,128 @@
+# af. key<TAB>text. Keep {placeholders}. \n = line break.
+menu	Kieslys
+close	Maak toe
+nav_site	Werf
+nav_messenger	Boodskapper
+nav_linux	Linux
+privacy	Privaatheid
+nav_play	Play Store
+login	Meld aan
+play	Play
+home	Tuis
+account	Rekening
+logout	Meld af
+terms	Bepalings
+support	Ondersteuning
+data_deletion	Dataskrapping
+cancellation	Kansellasie
+about	Oor ons
+back_home	Terug na tuis
+anonymous	Anoniem
+home_title	Ghal Bol — geënkripteerde boodskapper
+hero_title	Geënkripteerde klets wat aan jou behoort.
+hero_lede	1:1-teks en stem-/video-oproepe — geen telefoonnommer nie, sleutels en transkripsies op jou toestel.
+cta_see	Sien die boodskapper
+cta_play	Kry dit op Play
+hero_alt	Ghal Bol: intyds, privaat, eweknie-boodskappe en oproepe
+product_eyebrow	Produk
+product_title	Ghal Bol-boodskapper
+product_lead	Die produk wat onder die handelsmerk Ghal Bol uitkom — geënkripteerde eweknie-teks, aflewerings- en leesbewyse, en inheemse stem- en video-oproepe tussen mense wat aanlyn is. Die openbare toepassingsnaam is Ghal Bol (com.ghalbol).
+feat_e2e_title	End-tot-end-klets
+feat_e2e_body	Boodskappe word op jou toestel verseël. Die afleweringsbus hou net ondeursigtige syferteks totdat die ontvanger dit bevestig.
+feat_call_title	Stem- en video-oproepe
+feat_call_body	Oproepe verbind waar moontlik eweknie-tot-eweknie op LAN, anders deur ’n ligte koördinasiebrug wat media nooit ontsyfer nie.
+feat_id_title	Identiteit op die toestel
+feat_id_body	Elke installasie skep ’n plaaslike kriptografiese identiteit. Nooi met QR of ’n skakel — geen telefoonnommer of sosiale aanmelding nie.
+cta_google_play	Google Play
+cta_linux_dl	Linux-aflaai
+invite_eyebrow	Ghal Bol · Uitnodigings
+invite_band_title	Skandeer een keer. Koppel wanneer julle aanlyn is.
+invite_lead	Die gas skandeer die gasheer se QR (of maak ’n uitnodigingskakel oop). Die gas bêre die gasheer se openbare sleutel en bel. QR aan albei kante is nooit nodig nie.
+invite_step1	Deel jou skakel https://ghalbol.com/connect/… of QR vanuit Nooi in Ghal Bol.
+invite_step2	Hulle maak dit in Ghal Bol oop (of installeer eers vanaf Play / Linux).
+invite_step3	Wanneer albei bereikbaar is, koppel klets en oproepe — vir oproepe loop LAN- en WAN-roetes gelyktydig.
+plat_eyebrow	Ghal Bol · Platforme
+plat_title	Vandag Android en Linux
+plat_lead	Windows-pakkette word uit dieselfde werkruimte gebou. Die openbare aflaai op hierdie werf is die Linux-werkskermbondel; Android verskyn op Google Play as com.ghalbol.
+plat_android	Android
+plat_android_body	Installeer Ghal Bol vanaf Play. Geverifieerde App Links maak uitnodigings reguit in die toepassing oop wanneer dit kan.
+cta_open_play	Maak Play Store oop
+plat_linux	Linux x86_64
+plat_linux_body	Pak die vrystellingsargief uit, dan ./install.sh (per gebruiker) of ./run.sh om dit daar te probeer.
+names_eyebrow	Name
+names_title	Handelsmerk, maatskappy, merk
+names_body	Gotigin is die handelsmerk (Waar tegnologie ontdekking ontmoet). GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED is die maatskappy. Ghal Bol is die merk vir kommunikasieprodukte; hierdie werf is ghalbol.com. Die boodskapper is wat vandag uitkom. Pakketname en die domein bly ghalbol — een woord. Daar is nie ’n aparte camel-case-merk nie.
+linux_eyebrow	Werkskerm
+linux_title	Ghal Bol vir Linux
+linux_lead	x86_64-produksiebondel. Pak die argief uit en laat loop ./install.sh (per gebruiker, na ~/.local) of ./run.sh om dit daar te probeer.
+linux_download	Laai die Linux-bondel af
+invite_kicker	Uitnodiging
+invite_h1	Sluit by Ghal Bol aan
+invite_embedded_title	Oopgemaak binne ’n ander toepassing (bv. WhatsApp)
+invite_embedded_body	Hierdie ingeboude blaaier kan nie Ghal Bol oopmaak nie. Tik die kieslys en maak hierdie bladsy in Chrome oop, of kopieer die toepassingskakel en plak dit in Ghal Bol → Sluit aan.
+invite_hint	Tik hier onder op Maak in Ghal Bol oop. As niks gebeur nie, kopieer die toepassingskakel en plak dit in Ghal Bol (Sluit aan).
+invite_open	Maak in Ghal Bol oop
+copy_web	Kopieer webskakel
+copy_app	Kopieer toepassingskakel
+invite_install	Installeer die toepassing
+invite_bad	Gebruik ’n skakel soos https://ghalbol.com/connect/<public_key_hex>
+copy_done	{label} gekopieer
+copy_prompt	Kopieer hierdie {label}
+label_web	Webskakel
+label_app	Toepassingskakel
+acct_page_title	Rekening — Ghal Bol
+acct_home_aria	Ghal Bol-tuis
+acct_nav_aria	Primêr
+acct_lede	Meld aan vir Ghal Bol. Volle keuses — e-pos, Google, Microsoft, GitHub of telefoon.
+acct_continue_with	Gaan voort met e-pos, ’n verskaffer of foon.
+email	E-pos
+acct_name_optional	Naam (opsioneel)
+acct_password	Wagwoord
+acct_continue	Gaan voort
+acct_or_continue	of gaan voort met
+acct_federated	Gefedereerde aanmelding
+acct_phone	Telefoon
+acct_mobile	Selfoonnommer
+acct_phone_placeholder	+91…
+acct_send_sms	Stuur SMS-kode
+acct_sms_code	SMS-kode
+acct_confirm_code	Bevestig kode
+acct_signed_in	Aangemeld
+acct_signed_in_as	Aangemeld as
+acct_status_label	Stand
+acct_resend_verify	Stuur verifikasie-e-pos weer
+acct_sign_out	Meld af
+err_invalid_email	Voer ’n geldige e-posadres in.
+err_weak_password	Gebruik ’n wagwoord met minstens 6 karakters.
+err_wrong_password	Verkeerde wagwoord.
+err_invalid_credential	E-pos of wagwoord is verkeerd.
+err_popup_closed	Aanmeldvenster is toegemaak.
+err_cancelled	Aanmelding is gekanselleer.
+err_unauthorized_domain	Hierdie domein is nie vir Firebase Auth gemagtig nie.
+err_not_allowed	Daardie aanmeldmetode is nog nie geaktiveer nie.
+err_too_many	Te veel pogings. Probeer later weer.
+err_invalid_phone	Gebruik ’n volledige foonnommer met landkode (bv. +91…).
+err_bad_code	Daardie SMS-kode is verkeerd of het verval.
+err_generic	Iets het verkeerd geloop.
+acct_no_email	(geen e-pos)
+acct_email_verified	E-pos geverifieer
+acct_email_unverified	E-pos nog nie geverifieer nie — kyk in jou inkassie
+acct_phone_signed_in	Met foon aangemeld
+acct_you_are_in	Jy is aangemeld.
+acct_verify_sent	Bevestigings-e-pos gestuur — kyk in jou inkassie
+notfound_title	Bladsy nie gevind nie — Ghal Bol
+notfound_h1	Bladsy nie gevind nie
+notfound_body	Daar is niks by hierdie adres nie. ’n Uitnodigingskakel lyk soos ghalbol.com/connect/… — maak seker dit is volledig gekopieer.
+acct_auth_timeout	Kon nie die aanmelddienste bereik nie. Gaan jou internetverbinding na en herlaai die bladsy.
+acct_sms_expired	SMS-sessie het verval — vra 'n nuwe kode aan.
+lang_search_placeholder	Deursoek {n} tale…
+lang_search_label	Soek tale
+lang_no_match	Niks pas nie
+boot_loading	Laai tans…
+boot_loading_pct	Laai tans {n}%
+boot_starting	Begin tans…
+boot_slow	’n Stadige verbinding kan ’n bietjie langer neem.
+boot_failed	Hierdie bladsy kon nie gelaai word nie. Gaan die verbinding na.
+boot_failed_start	Hierdie bladsy kon nie begin nie. Probeer ’n harde herlaai.
+boot_no_webgl	Hierdie bladsy het WebGL nodig, maar dit is in hierdie blaaier afgeskakel.
+boot_reload	Herlaai

@@ -1,0 +1,162 @@
+# Ghal Bol app — language packs: what a native speaker should check
+
+All 113 packs in `ghalbol_core/translations/` were written on 2026-12-19 by Claude (no human
+translator). They pass the format tests (every key, placeholders, nothing left in English), but
+wording has not been read by native speakers. Notes below are the translators' own doubts, per pack.
+
+**Most in need of a native rewrite or full review:** `lep` (Lepcha, Latin transliteration; no
+Lepcha-script font in the app), `trp` (Kokborok), `sat` (Santali), `tcy` (Tulu), `qu` (Quechua),
+`gn` (Guarani), `grt` (Garo), `kha` (Khasi), `xh` (Xhosa), `mni` (Manipuri), `brx` (Bodo).
+
+**Right-to-left:** every line of Arabic, Urdu, Persian, Hebrew, Pashto, Sindhi, Kashmiri and
+Dhivehi text starts with U+200F (`i18n::rtl_marks`), so Makepad lays the paragraph out right to
+left: the full stop sits on the left and "label: value" reads in RTL order (checked on screen in
+Arabic and Urdu). This depends on the patched Makepad copy on the build machine: the shared
+`~/.cargo/git/checkouts/makepad-*/1f60033` checkout already carries the `rtl_paragraph_direction` /
+`rtl_row_hanging_space` changes from the Kumkaj/Wadhu patch series. Those patches are not in this
+repo's apply scripts because they need the rest of that series; on a clean Makepad checkout the
+mark is ignored and these languages lay out left to right (still readable). The crash fix for RTL
+text in fields, `patches/makepad/rtl_cluster_order_layouter.rs.patch`, is in this repo and applies
+to a clean checkout.
+The Android first-launch "Compiling shaders" screen is Makepad's and stays English.
+
+**Status (2026-12-20):**
+- Done: all 113 packs written and passing the tests; engine errors, status lines and notifications
+  translated; right-to-left paragraphs (see above); Makepad crash on RTL text fixed.
+- Khaynjo glossary issues found here were fixed on Khaynjo `main` (ce1d21e; recorded in Khaynjo
+  `docs/DEV.md` § Languages): sr, ps, ms, tk, si, trp, and Unlock = Open in bho/awa/mai/kok.
+  Still open there: kha "Badien" for Back (needs a Khasi speaker), yo tone marks (full rewrite).
+- Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
+  settings screens have not been checked on screen in other languages (only the first screen was);
+  the Android first-launch shader screen stays English.
+
+### zh, zh-Hant, ja, ko
+- IP and QR left in Latin (zh uses 二维码). zh: 屏蔽 (block), 投递 (delivery), 身份. zh-Hant: 遞送, 擴音, 輕觸 — check; Taiwan wording also read by Cantonese.
+- ja: identity = アイデンティティ (long; 身元/アカウント alternatives); 配信; statuses 対応可能/取り込み中/離席中.
+- ko: 신원, 전달, 차단; msg_peer_busy = "on a call"; P2P in Latin.
+### es, fr, pt, pt-BR
+- es: Ajustes; Bloquear (lock) vs Bloquear contacto (block); almacén de claves; Buzón de entrega; Colgar.
+- fr: Discussion, Réglages, Remise (Delivery — maybe Distribution/Messagerie), coffre de clés, Couper/Réactiver le micro.
+- pt (PT): Aderir for Join (or Entrar?); "Eu" for You; no Khaynjo pt-PT reference.
+- pt-BR: keeps backup/log/namespace loanwords; Atender for Accept.
+### de, it, nl, ro
+- de: Sie; WLAN; Schlüsselspeicher; Stumm / Ton an.
+- it: Blocca contatto vs Blocca (lock); archivio chiavi; Unisciti / Connessione…; Chiudi for End call.
+- nl: wifi; sleutelopslag; Spraakoproep; "Blokkering wisselen", "Deelgenomen: {key}".
+- ro: Blochează contactul; "Copie de rezervă" long on tabs; depozit de chei; Descărcări folder name.
+### pl, cs, sk, hu
+- pl: Skrzynka doręczeń / Doręczanie; magazyn kluczy; "Szyfrowanie end-to-end"; Zaraz wracam.
+- cs: úložiště klíčů; Schránka doručování; Koncově šifrováno.
+- sk: "v poradí" for queue; Denník aplikácie; Koncovo šifrované.
+- hu: Ön form; Névjegyek (contacts) vs Névjegy (about) clash; Feloldás; brand case endings (Ghal Bolban…).
+### hy, sv, no, da
+- hy: name case suffixes {name}-ը; Դուրս գալ vs Khaynjo Ելք; Armenian full stop.
+- sv: totalsträckskrypterad; publik nyckel; Säkerhetskopia (Khaynjo: Säkerhetskopiering); Hämtade filer.
+- no: anrop; Blokker/opphev; Nedlastinger.
+- da: adgangskode; Hent; Overførsler folder name; end-to-end-krypteret.
+### sr, hr, bs, sl, mk
+- Khaynjo sr "Бацкуп" is wrong (Khaynjo fix for its owner) — Ghal Bol uses Резервна копија.
+- bs derived from hr — check for Croatian-only words; sr converted from Latin draft — check for hr/bs wording; Разговор vs Ћаскање.
+- sl: Sporočilnik (coinage) for Messenger; Stanje for status. mk: Гласник; "Исклучи звук" long for call bar.
+### tr, az, kk, uz
+- tr: İletim / İletim deposu; Sesi kapat; Müsait.
+- az: şəxsiyyət for identity (unsure); Ghal Bol-u hyphen suffixes.
+- kk: идентификатор (loan); Уақытша жоқ.
+- uz: ʻ U+02BB; identifikator; Aloqada / Joyida yoʻq.
+### so, rw, mg (no seed, no Khaynjo reference — written from scratch)
+- so: "Fur" for both open and unlock; coined "Magac-meeleed" (namespace).
+- rw: first-person statuses (Ndahari…) may read oddly beside a contact; coined namespace term.
+- mg: "lakile ampahibemaso" for public key; coined namespace term.
+### ps, fa, ar, he
+- ps: no seed; loanword/native mix; قلف for Lock (Khaynjo's تاالشي looks wrong — Khaynjo issue); keystore/namespace/mailbox terms unsure.
+- fa: گذرواژه (vs رمز عبور); پرونده; Iran Persian (Dari may differ).
+- ar: مخزن المفاتيح; صندوق التسليم; TTL wording; غير موجود for Away.
+- he: plural instructions, אתם; מתקשר/ת; פתח for Unlock (ביטול נעילה clearer?).
+### ru, uk, be, bg
+- Identity = профиль/профіль/профил; masculine default statuses; "Вызов: {name}…".
+- ru: Хранилище доставки, почтовый ящик (literal). uk: застосунок. be: відарыс, далучэнне (attachment == joining word), Мэсэнджар.
+- bg: линк, ви търси, Затвори, Набиране…
+### hi, mr, ne, mai
+- hi: loanwords चैट/पासवर्ड/बैकअप; प्रदर्शित नाम (formal); निर्यात/आयात vs एक्सपोर्ट.
+- mr: की for key; दिसणारे नाव.
+- ne: खोल्नुहोस् for unlock (many apps say अनलक); सेभ; च्याट.
+- mai: honorific imperatives; long "देखाइ देबए बला नाम"; reviewer from Darbhanga/Madhubani.
+### my, id, ms, fil
+- my: coined ကီးသိမ်းဖိုင် (keystore), ဆဋ္ဌဒသမ (hex); Khaynjo Unlock အဖွင့်ချိတ်ပါ looked odd.
+- id: keystore/Namespace/Speaker/log/end-to-end kept English.
+- ms: Malaysian; Khaynjo "belakang" for Back is wrong (Khaynjo issue).
+- fil: Taglish, but the 12% "still English" limit pushed some terms to Tagalog (Pribadong key, Tawag) — natural Filipino apps use more English; maybe relax the limit for fil.
+### el, sq, mt, ka
+- el: κωδικός; θυρίδα; "Ο/Η {name} σας καλεί".
+- sq: Kyç, Dil, Hiq zërin, Kopje rezervë in short tab.
+- mt: password/backup/chat kept English (everyday Maltese); Iftaħ = Unlock = Open clash.
+- ka: იდენტობა vs ვინაობა; long Away chip "არ ვარ ადგილზე".
+### ig, zu, xh, af (no seed/Khaynjo)
+- af: Klets/Kletse; Toepassingslog.
+- zu: long encryption banner wording; Downloads "ku-Okulandiwe".
+- xh: least sure; Bhloka/iphasiwedi loans.
+- ig: no tone marks; ọkpụkpọ (invitation) / Kpọọ (Invite tab) to avoid clash with oku (call).
+- all Bantu: i-biometric kept.
+### sw, am, ha, yo
+- sw: Anwani, Gumzo, nakala rudufu; statuses Nipo/Nina shughuli/Sipo.
+- am: masculine "{name} እየደወለ ነው".
+- ha: masculine second person throughout — owner decision on default.
+- yo: full tone marks need proofreading; Khaynjo yo pack lacks tone marks (Khaynjo issue).
+### bho, awa, mag, hne
+- Unlock = अनलॉक in all (Khaynjo uses खोलीं/खोलौ which clashes with Open).
+- awa: verb endings may be too eastern. mag: नञ vs न. hne: past forms; व्यस्त for Busy.
+### eu, gl, ht, qu, gn (no seed/Khaynjo)
+- eu: fixed "{name}-ri" case ending → "Deitzen · {name}…"; check Aldatu blokeoa, Bidalketa-biltegia.
+- gl: RAG norm; Alternar bloqueo, Unirse.
+- ht: Antre for Join; Paramèt.
+- qu: many coined terms (pakasqa simi, runa kay…) — needs native review most.
+- gn: coined key/identity/backup terms; first-person statuses.
+### raj, kha, grt, lep — LOW CONFIDENCE for kha/grt, lep needs full native rewrite
+- raj: Marwari-leaning; QR in Latin; न्यूतो.
+- kha: Back = Phai (Khaynjo "Badien" may mean "after" — Khaynjo issue?); Pynkhang (block) close to Khang (lock).
+- grt: "invitation" left English; loan mix.
+- lep: low confidence, needs native rewrite before release.
+### vi, th, lo, km
+- vi: Chuyển tin / Kho chuyển tin; kho khóa; Loa ngoài.
+- th: คีย์ (not กุญแจ); loanwords วิดีโอคอล, ไบโอเมตริก.
+- lo: ກະແຈ; loan ແຊັດ, ໂຮສ.
+- km: Speaker ឧបករណ៍បំពងសំឡេង may be too wide for a button.
+### gu, pa, ur, sd
+- gu: સાર્વજનિક/ખાનગી કી; દેખાતું નામ. pa: masculine "{name} ਕਾਲ ਕਰ ਰਿਹਾ ਹੈ". ur: respectful plural. sd: آواز ڪال vs وائيس ڪال; masculine verbs.
+- Brand now in Latin "Ghal Bol" (old seeds transliterated it).
+### ky, tg, tk, mn
+- ky: маек, инсандык; Ордунда жок.
+- tg: Пӯшидан/Кушодан (Khaynjo) also mean close/open — "Қулф кардан" clearer?
+- tk: Ätiýaçlyk nusga (Khaynjo "Uptiýaçlyk" looks misspelled — Khaynjo issue).
+- mn: Блоклох (Хаах = close); Холдсон.
+### ks, doi, kok, sa
+- ks: gender/number agreement and vowel marks.
+- doi: future/continuous forms, ह् spellings.
+- kok: अनलॉक करात (Khaynjo उगडात = Open clash).
+- sa: coined कुञ्चिका, सञ्चिका, आह्वानम्, अवारोपयतु; निर्गच्छतु for Log out.
+### bn, as, or, trp — trp needs full native review
+- bn: মেসেজ vs বার্তা; পরিচিতি. as: ভইচ/ভিডিঅ' spellings, শাৰী. or: ଧାଡ଼ି, ଉଠାନ୍ତୁ.
+- trp: weakest pack, rewritten in Bengali script; Khaynjo trp has letter-by-letter transliterations (বাচকুপ, পাসুওরদ) — Khaynjo issue.
+### fi, is, et, lt (no seed/Khaynjo)
+- fi: Toimitus*; "Ghal Bol -sovellus" to avoid case endings.
+- is: dreifilykill; Upptekin(n); Opna for unlock.
+- et: long hex label "(kuueteistkümnendsüsteemis)".
+- lt: feminine "Ghal Bol išjungta" (implied programa).
+### lv, ga, cy, ca (no seed/Khaynjo)
+- lv: nosaukumvieta; "Zvana kontaktam {name}…".
+- ga: Irish mutations next to Ghal Bol/{name} need native eye.
+- cy: Lawrlwythiadau; "e" for seconds.
+- ca: Softcatalà style; "Espai usat:" (checker refused "Quota:" which is valid Catalan — checker too strict).
+### te, kn, tcy, ml — tcy needs most review
+- te: కాంటాక్ట్ vs పరిచయం. kn: ಸಂಪರ್ಕ = contact & connection; ನಿರ್ಬಂಧಿಸಿ vs ಬ್ಲಾಕ್.
+- tcy: many uncertain forms; Khaynjo tcy uneven.
+- ml: ഐഡന്റിറ്റി vs തിരിച്ചറിയൽ; ക്യൂവിൽ.
+### ta, si, dv, bo
+- ta: அழைப்பு (call) vs அழைப்பிதழ் (invitation); many loans.
+- si: Khaynjo si looks machine-made (අනලොක්, පැහැදිලියි) — Khaynjo issue.
+- dv: ޕާސްވަރޑް spelling (Khaynjo); loans.
+- bo: coined terms; shad/tsheg handling; terse statuses.
+### mni, sat, brx, lus — sat needs most review
+- mni: loans in Meetei Mayek; ꯊꯤꯡ verb shared by lock/mute/camera off.
+- sat: approximate grammar; long password phrase; transliterated keys.
+- brx: uncertain verbs/status words. lus: Khap / Hlih.

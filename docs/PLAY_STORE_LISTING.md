@@ -1,0 +1,79 @@
+# Play Store listing — draft
+
+Use in [Google Play Console](https://play.google.com/console) for `com.ghalbol`.
+
+## App name
+
+**Ghal Bol**
+
+## Short description (≤80 chars)
+
+Encrypted 1:1 chat & voice/video calls. No phone number. You own your identity.
+
+## Full description
+
+Ghal Bol is encrypted 1:1 messaging. Chat history stays on your device. You do not need a phone number or a customer cloud plan.
+
+**What you get**
+- Encrypted 1:1 text, voice notes, and files with delivery, read, and played receipts
+- Voice/video calls that prefer a direct peer connection
+- Connect via QR code or invite link — no phone number or cloud account
+- Your identity and chat history stay on your device
+
+**How it works**
+- Each install creates a local cryptographic identity you control
+- Text, voice notes, and files are end-to-end encrypted and held in a delivery mailbox until the recipient acknowledges them — servers never see plaintext
+- Voice and video calls connect peer-to-peer on the same network when possible, otherwise through a lightweight coordination bridge that never decrypts your media
+- The app always tries Ghal Bol servers directly. If the network looks like it is blocking those hosts, it can use Tor when Tor is available
+
+**Who it’s for**
+- People who want private, direct messaging without a central chat cloud
+- Developers and early adopters comfortable with peer-to-peer networking
+
+Ghal Bol is a brand of GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED. Gotigin is the trademark. Feedback: support@gotigin.com or ghalbol.com.
+
+## Category
+
+**Communication**
+
+## Tags / keywords (internal notes)
+
+P2P, encrypted chat, private messenger, QR invite, voice/video call, decentralized
+
+## Content rating
+
+Expect **Everyone** or **Teen** depending on questionnaire answers. No user-generated public content feeds; 1:1 chat only.
+
+## Data safety (Play Console form — guidance)
+
+| Question | Answer |
+|----------|--------|
+| Collects data? | Yes — limited technical data |
+| Personal info | Public key / device endpoints sent to coordination server for presence |
+| Messages | Not collected as plaintext; text/voice notes/files are end-to-end sealed and stored only as opaque ciphertext on the delivery mailbox until the recipient acknowledges them |
+| Encrypted in transit | Yes (peer encryption + HTTPS to coord) |
+| Users can request deletion | Coord presence expires automatically; local data deleted on uninstall |
+| Data shared with third parties | No sale; QR scanning is on-device (no ML Kit / Play Services scanner dependency) |
+| Device or other IDs / backups | No Android Auto Backup of app data (`allowBackup=false`); identity lives only in app-private storage until the user exports a keystore backup |
+
+Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https://ghalbol.com/support`, terms `https://ghalbol.com/terms`, and data deletion `https://ghalbol.com/data-deletion`. Paste answers from [DATA_SAFETY.md](DATA_SAFETY.md). Upload steps: [PUBLISH_PLAY_STORE.md](PUBLISH_PLAY_STORE.md).
+
+## Contact details
+
+- Developer / publisher: GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED
+- Website: `https://ghalbol.com`
+- Email: support@gotigin.com
+
+## Release notes (v1.1.0 build 10)
+
+- Native encrypted voice and video calls (OpenH264 on desktop and Android)
+- Multi-algorithm identity (secp256k1, ed25519, ecdsa-p256)
+- Improved LAN and WAN connectivity, Wi‑Fi handover, and coord bridge stability
+- Delivery / read receipts; call history lines; RGBA call tiles
+- No Android Auto Backup of keystore/chat (`allowBackup=false`)
+
+Previous: v1.0.1 — native calls and connectivity fixes. v1.0.0 — initial release (P2P encrypted chat, QR invites, coordination at coord.ghalbol.com).
+
+## Android process
+
+Native connect runs in the app process. The manifest does not declare a foreground service for networking. Microphone and camera are used while a call is on screen. An incoming call posts a notification. After a reboot or an app update, a notification asks the person to open and unlock the app; until then no messages or calls arrive.

@@ -1,0 +1,385 @@
+# Hausa — Hausa (ha). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Buɗe
+new_chat	Sabuwar hira
+my_invitation	Gayyatata
+join	Shiga
+contacts	Lambobin sadarwa
+blocked_short	An toshe
+delivery_short	Isarwa
+app_log	Bayanan manhaja
+private_key	Maɓallin sirri
+backup_short	Madadi
+password_short	Kalmar wucewa
+about_short	Game da
+language	Harshe
+lock	Kulle
+log_out	Fita
+older_messages	Tsofaffin saƙonni
+voice_call	Kiran murya
+video_call	Kiran bidiyo
+accept	Amsa
+mute	Kashe murya
+end_call	Kashe kira
+block	Toshe
+voice_note	Saƙon murya
+choose_file_short	Zaɓi fayil
+send	Aika
+scan_qr	Duba QR
+qr_picture	Hoton QR
+chats	Hirarraki
+invite	Gayyata
+settings	Saituna
+
+# ——— Sheets ———
+remove	Cire
+share	Raba gayyata
+paste	Liƙa hanyar gayyata
+paste_body	Liƙa hanyar ghalbol:// ko https://ghalbol.com/connect/.
+add	Ƙara lambar sadarwa da maɓallin jama'a
+add_body	Baƙo yana ajiye maɓallin jama'a na mai masauki. Mai masauki ba ya buƙatar naka da farko.
+none	Babu lambobin sadarwa tukuna
+blocked	Lambobin da aka toshe
+blocked_empty	Babu lambar da aka toshe. Liƙa maɓallin jama'a a ƙasa don toshe wani da ke cikin jerinka.
+blocked_help	Liƙa maɓallin jama'a a ƙasa sannan ka taɓa Toshe/cire toshe don cire toshewa.
+tap_to_resend	Taɓa don sake aikawa
+decline	Ƙi
+flip_camera	Juya kyamara
+camera_on	Kunna kyamara
+camera_off	Kashe kyamara
+delivery	Ma'ajiyar isarwa
+log	Bayanan manhaja
+key	Maɓallin sirri
+key_body	Shigar da kalmar wucewar manhaja a ƙasa, sannan ka nuna maɓallin. Ka yi haka a wuri na sirri kawai.
+backup	Fitar da madadi
+backup_body	Yana ajiye ma'ajiyar maɓallai da aka ɓoye. Har yanzu kana buƙatar kalmar wucewar manhaja don buɗe ta a wata na'ura.
+password	Canza kalmar wucewa
+password_body	Rubuta kalmar wucewar manhaja ta yanzu, sannan sabuwar sau biyu. Tsofaffin madadi suna amfani da tsohuwar kalmar wucewa, don haka ka fitar da sabon madadi bayan wannan.
+about	Game da Ghal Bol
+about_body	Manhajar saƙonni da aka ɓoye daga farko zuwa ƙarshe. Kowace na'ura tana ajiye tarihin hirarta.
+no_status	Ba a saita matsayi ba
+save_backup	Ajiye madadinka
+save_backup_body	Ajiye madadin da aka ɓoye kafin amfani da hira. Ba za a iya dawo da wannan shaida ba sai da shi da kalmar wucewar manhaja.
+back	Baya
+join_go	Shiga
+add_go	Ƙara lamba
+add_short	Ƙara
+toggle	Toshe/cire toshe
+refresh	Sabunta
+show_key	Nuna maɓalli
+save	Ajiye madadi
+change	Canza kalmar wucewa
+save_status	Ajiye matsayi
+speaker	Lasifika
+speaker_off	Kashe lasifika
+must_save	Ajiye madadi kafin ci gaba.
+enter_password	Da farko shigar da kalmar wucewar manhaja ta wannan madadin.
+choose_file	Zaɓi fayil ɗin madadin ma'ajiyar maɓallai.
+press_back_again_exit	Sake danna Baya don fita
+added	An ƙara lambar sadarwa
+saved_prefix	An ajiye
+
+# ——— Identity screen ———
+create_identity	Ƙirƙiri shaida
+import_identity	Shigo da shaida
+hint_unlock	Shigar da kalmar wucewarka don buɗe wannan na'ura.
+hint_unlock_long	Shigar da kalmar wucewarka don buɗe wannan na'ura. Kalmar wucewar manhaja tana ɓoye shaidarka a wannan na'ura kuma ba a taɓa aika ta zuwa sabar ba.
+hint_create	Zaɓi kalmar wucewa da algoridim. Kalmar wucewar manhaja tana ɓoye shaidarka a wannan na'ura kuma ba a taɓa aika ta zuwa sabar ba.
+hint_import_key	Liƙa maɓallin sirri ka zaɓi algoridim ɗinsa (secp256k1, ed25519, ko ecdsa-p256).
+import_existing_key	Shigo da maɓallin da ke akwai
+create_new_identity	Ƙirƙiri sabuwar shaida
+password_hint	Kalmar wucewa
+private_key_hex	Maɓallin sirri (hex)
+show	Nuna
+hide	Ɓoye
+unlock_with_biometrics	Buɗe da yatsa ko fuska
+delete_identity	Share shaida a wannan na'ura
+import_keystore_backup	Shigo da madadin ma'ajiyar maɓallai
+import_backup_body	Liƙa cikakken JSON na ma'ajiyar maɓallai (fayil ɗin da aka ajiye a matsayin ghalbol-keystore.json). Yi amfani da kalmar wucewar manhaja da kake shigarwa a allon buɗewa.
+import	Shigo da shi
+choose_keystore_backup	Zaɓi madadin ma'ajiyar maɓallanka
+still_unlocking	Har yanzu ana buɗewa…
+unlocking	Ana buɗewa…
+waiting_for_biometrics	Ana jiran yatsa ko fuska…
+locked_hint	Shigar da kalmar wucewarka don nuna hirarraki. Hanyar sadarwa tana nan a haɗe.
+save_backup_first_body	Wannan shaida tana a wannan na'ura kawai har sai ka fitar da madadin da aka ɓoye. Ajiye shi, sannan ka adana fayil ɗin tare da kalmar wucewar manhaja.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Nemi lambobin sadarwa…
+no_chats_yet	Babu hira tukuna
+no_chats_body	Duba QR ko liƙa gayyata don fara hira ta 1:1.
+no_matches	Babu abin da ya dace
+try_different_search	Gwada wani bincike.
+select_a_chat	Zaɓi hira
+tap_to_open_chat	Taɓa don buɗe hira
+you_key	Kai  {key}
+you	Kai
+contact	Lambar sadarwa
+unknown	Ba a sani ba
+message	Saƙo
+no_messages_yet	Babu saƙo tukuna
+scan	Duba
+trust_unknown_text	Har yanzu ba ka ƙara wannan mutumin ba.
+download	Sauke
+open	Buɗe
+save_short	Ajiye
+file	Fayil
+downloaded	An sauke
+downloading	Ana saukewa…
+tap_download	Taɓa Sauke
+playing	Ana kunnawa
+voice_note_secs	Saƙon murya  daƙ. {secs}
+voice_note_progress	Saƙon murya  {elapsed} / {total}
+release_to_send	{time} · saki don aikawa
+unmute	Kunna murya
+send_a_file	Aika fayil
+joining	Ana shiga…
+contacts_pane_body	Mutanen da kake hira da su. Ƙara da maɓallin jama'a, canza suna, ko cire. Toshewa a wannan na'ura kawai take.
+nav_contacts	Lambobin sadarwa — ƙara, canza suna, ko cire da maɓallin jama'a
+nav_blocked	Lambobin da aka toshe — mutanen da ka toshe a wannan na'ura
+contacts_help_no_chat	Da farko buɗe hira don canza suna ko cire wannan lambar. Rubuta sabon suna a Sunan nuni, sannan Ajiye don canza suna; bar sunan babu komai ka Ajiye don cire.
+contacts_help_open_chat	Hira a buɗe: {key}\nRubuta sabon suna a Sunan nuni → Ajiye don canza suna.\nGoge sunan ka Ajiye don cire.
+
+# ——— Invite ———
+invite_pane_body	Raba gayyatarka don baƙo ya ajiye maɓallin jama'arka ya kira ka. Ba ka buƙatar nasa da farko.
+show_qr_invitation	Nuna gayyatar QR
+copy_invitation_link	Kwafi hanyar gayyata
+copy_public_key	Kwafi maɓallin jama'a
+join_someone	Shiga wurin wani
+nav_paste_invite	Liƙa hanyar gayyata ko URI na ghalbol://
+nav_scan_invite	Duba QR na gayyata da kyamara
+nav_qr_picture	Shiga daga hoton QR — PNG ko JPEG
+your_qr_invitation	Gayyatarka ta QR
+invite_qr_body	QR ɗin yana ɗauke da gayyatarka ta https://ghalbol.com (maɓallin jama'a da sunan nuni). Ɗayan mutumin zai taɓa Shiga ya duba wannan lamba, ko ya liƙa hanyar.
+copy_link	Kwafi hanya
+invitation_link	Hanyar gayyata
+scan_body	Nuna kyamara ga QR na gayyatar Ghal Bol (https://ghalbol.com/connect/… ko ghalbol://). Hoton kai tsaye yana ƙasa; ana ci gaba da dubawa har sai an karanta gayyata ko ka koma Baya.
+scan_again	Sake dubawa
+choose_qr_picture	Zaɓi hoton QR
+pictures	Hotuna
+
+# ——— Settings ———
+your_identity	Shaidarka
+identity_blurb	QR da hanyoyin gayyata suna ɗauke da maɓallin jama'a na shaidarka — ba adireshin IP ba. Bayan wani ya ƙara ka, manhajar tana samunka ta hanyar daidaitawa, Wi‑Fi ɗaya, ko lokacin da ka haɗu da su.
+identity_detail	Sararin suna: {namespace}\nShaida (raba wannan):\n{key}
+display_name_title	Sunan nuni a gayyata
+display_name_help	Suna na zaɓi da baƙi ke gani idan sun duba QR ɗinka. An ajiye a wannan na'ura.
+your_name_optional	Sunanka (na zaɓi)
+save_display_name	Ajiye sunan nuni
+backup_title	Madadi da maɓallin sirri
+nav_show_key	Nuna maɓallin sirri
+nav_export_backup	Fitar da madadi
+nav_change_password	Canza kalmar wucewa
+enable_biometric_unlock	Kunna buɗewa da yatsa ko fuska
+disable_biometric_unlock	Kashe buɗewa da yatsa ko fuska
+secret_help	Ana buƙatar kalmar wucewar manhaja don ganin sirrin. Ajiye madadi tare da kalmar wucewarka.
+nav_language	Harshe — harshen nuni na wannan manhaja
+nav_delivery	Ma'ajiyar isarwa
+nav_log	Bayanan manhaja — binciken wannan zama
+nav_about	Samuwa da Game da
+language_body	Zaɓi harshen wannan manhaja. Sunayen asali suna buƙatar rubutun haruffan da aka haɗa.
+current_password	Kalmar wucewa ta yanzu
+new_password	Sabuwar kalmar wucewa
+confirm_new_password	Tabbatar da sabuwar kalmar wucewa
+paste_keystore_backup	Liƙa madadin JSON na ma'ajiyar maɓallai
+public_key	Maɓallin jama'a
+display_name	Sunan nuni
+custom_status	Matsayi na musamman
+status_available	Ina nan
+status_busy	Ina aiki
+status_away	Ba na nan
+status_in_call	Ina cikin kira
+clear	Goge
+biometric_unlock	Buɗewa da yatsa ko fuska
+biometric_body	Shigar da kalmar wucewar manhaja, sannan ka tabbatar da sawun yatsa ko fuska. Kalmar wucewarka tana nan a ɓoye a Android Keystore; har yanzu kana iya buɗewa da kalmar wucewarka a kowane lokaci.
+enable	Kunna
+loading_delivery_mailbox	Ana loda akwatin isarwa…
+extending_ttl	Ana tsawaita TTL…
+changing_password	Ana canza kalmar wucewa…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Sabon saƙo
+notify_voice_message	Saƙon murya
+notify_file	Fayil
+notify_open_app	Buɗe Ghal Bol
+notify_incoming_call	Kira mai shigowa
+notify_calling	{name} yana kira
+notify_calling_tap_desktop	{name} yana kira — taɓa don amsawa a Ghal Bol
+notify_unlock_to_receive	Shigar da kalmar wucewarka don karɓar saƙonni
+notify_boot_title	Ghal Bol a kashe yake — ba za ka iya karɓar saƙonni ko kira ba
+notify_boot_body	Wayarka ta sake kunnawa, don haka Ghal Bol ta tsaya. Taɓa nan don buɗe ta. Har sai ka yi haka, sababbin saƙonni da kira ba za su iso gare ka ba.
+notify_update_title	An sabunta Ghal Bol — buɗe ta don ci gaba da karɓar saƙonni
+notify_update_body	Sabuntawar ta rufe Ghal Bol. Taɓa nan don buɗe ta. Har sai ka yi haka, sababbin saƙonni da kira ba za su iso gare ka ba.
+biometric_prompt_title	Buɗe Ghal Bol
+biometric_prompt_subtitle	Tabbatar da yatsa ko fuska
+biometric_use_password	Yi amfani da kalmar wucewa
+
+# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Ba a iya amfani da kyamara ba.
+err_video	Ba a iya aika ko nuna bidiyo ba.
+err_sound	Ba a iya ɗaukar ko kunna sauti ba.
+err_voice_note	Ba a iya ɗaukar, aika ko kunna saƙon murya ba.
+err_call	Kiran bai iya haɗuwa ko ci gaba ba.
+err_file	Ba a iya aika, karɓa ko ajiye fayil ɗin ba.
+err_picture	Ba a iya karanta hoton ba.
+err_invite	Ba a iya karanta wannan gayyata ba.
+err_identity	Ba a iya buɗe ko ajiye shaidarka ba.
+err_security	Binciken tsaro ya kasa.
+err_network	Ba a iya isa ga hanyar sadarwar Ghal Bol ba.
+err_message	Ba a iya sarrafa saƙon ba.
+err_storage	Ba a iya karantawa ko rubuta bayanai a wannan na'ura ba.
+err_other	Wani abu ya faru ba daidai ba.
+
+# ——— Messages: each text is the exact English the app or engine writes; {name} is a value ———
+msg_algorithm_line	Algoridim: {name}
+msg_app_password_required	Ana buƙatar kalmar wucewar manhaja.
+msg_app_password_too_long	Kalmar wucewar manhaja ta yi tsawo da yawa.
+msg_app_namespace_required	Ana buƙatar sararin sunan manhaja.
+msg_invalid_app_namespace	Sararin sunan manhaja bai dace ba.
+msg_too_many_unlock_attempts	Ƙoƙarin buɗewa ya yi yawa. Sake gwadawa nan ba da daɗewa ba.
+msg_wrong_password	Kalmar wucewa ba daidai ba ce, ko bayanan da aka ajiye sun lalace.
+msg_biometric_not_available	Buɗewa da yatsa ko fuska ba ya samuwa.
+msg_biometric_enabled	An kunna buɗewa da yatsa ko fuska. Kana iya buɗewa daga allon shaida.
+msg_identity_deleted	An share shaida daga wannan na'ura
+msg_backup_imported	An shigo da madadi
+msg_backup_saved_path	An ajiye {path}. Adana wannan fayil da kalmar wucewar manhaja. Tsofaffin madadi suna amfani da kalmar wucewar da aka fitar da su da ita.
+msg_backup_saved_downloads	An ajiye a Saukarwa a matsayin ghalbol-keystore.json (an kuma adana a fayilolin manhaja). Adana wannan fayil da kalmar wucewar manhaja. Tsofaffin madadi suna amfani da kalmar wucewar da aka fitar da su da ita.
+msg_backup_file_too_large	Fayil ɗin madadi ya fi MB {mb}
+msg_backup_paste_too_large	Madadin da aka liƙa ya fi MB {mb}
+msg_paste_keystore_backup	Liƙa madadin JSON na ma'ajiyar maɓallai.
+msg_not_a_backup_json	Wannan bai yi kama da madadin JSON na ma'ajiyar maɓallan Ghal Bol ba.
+msg_not_a_backup_file	Wannan fayil ba madadin JSON na ma'ajiyar maɓallai ba ne.
+msg_reveal_key_warning	Duk wanda ke da wannan maɓalli da kalmar wucewarka zai iya sarrafa wannan shaida.
+msg_password_changed	An canza kalmar wucewa. Fitar da sabon madadi. Tsofaffin madadi suna amfani da tsohuwar kalmar wucewa.
+msg_enter_current_and_new	Shigar da kalmar wucewa ta yanzu da sabuwa.
+msg_passwords_do_not_match	Sabuwar kalmar wucewa da tabbatarwa ba su yi daidai ba.
+msg_choose_different_password	Zaɓi wata kalmar wucewa daban.
+msg_still_changing_password	Har yanzu ana canza kalmar wucewa…
+msg_unlock_to_send	Buɗe don aika saƙonni.
+msg_unlock_app_to_send	Buɗe manhajar don aika saƙonni.
+msg_select_chat_first	Da farko zaɓi hira
+msg_message_too_long	Saƙon ya yi tsawo da yawa (iyaka KB {kb}).
+msg_could_not_load_chat	Ba a iya loda hira ba: {error}
+msg_network_error	Hanyar sadarwa: {error}
+msg_paste_invitation	Liƙa hanyar gayyata.
+msg_join_in_progress	Ana kan shiga tuni.
+msg_could_not_start_join	Ba a iya fara shiga ba.
+msg_joined	An shiga {key}
+msg_contact_added	An ƙara lambar sadarwa
+msg_added	An ƙara
+msg_removed	An cire
+msg_renamed	An canza suna
+msg_blocked	An toshe
+msg_unblocked	An cire toshewa
+msg_open_chat_first	Da farko buɗe hira, sannan ka canza suna ko cire wannan lambar.
+msg_invitation_link_empty	Hanyar gayyata babu komai.
+msg_invitation_copied	An kwafi gayyata
+msg_invitation_copied_join	An kwafi gayyata. Liƙa ta a ɗayan na'urar ƙarƙashin Shiga.
+msg_public_key_copied	An kwafi maɓallin jama'a
+msg_point_camera	Nuna kyamara ga QR na gayyata…
+msg_scan_stopped	An dakatar da dubawa
+msg_no_picture_chosen	Ba a zaɓi hoto ba
+msg_no_picture_was_chosen	Ba a zaɓi hoto ba.
+msg_no_file_chosen	Ba a zaɓi fayil ba.
+msg_no_qr_in_picture	Babu lambar QR a wannan hoton
+msg_qr_scan_not_available	Duba QR da kyamara ba ya samuwa a wannan na'ura
+msg_qr_picture_not_available	Karanta QR daga hoto ba ya samuwa a wannan na'ura
+msg_picture_too_large	Hoton ya yi girma da yawa don a duba.
+msg_picture_resolution_too_high	Ingancin hoton ya yi yawa don a duba.
+msg_empty_picture	Hoton babu komai.
+msg_file_path_not_allowed	Ba a yarda da wannan hanyar fayil ba.
+msg_chosen_file_too_large	Fayil ɗin da aka zaɓa ya fi MB {mb}
+msg_file_queued	Fayil yana jira a layi
+msg_downloading	Ana saukewa
+msg_resent	An sake aikawa
+msg_opened	An buɗe
+msg_playing	Ana kunnawa
+msg_stopped	An tsayar
+msg_saved_to	An ajiye a {path}
+msg_saved_to_downloads_as	An ajiye a Saukarwa a matsayin {name}
+msg_could_not_save_attachment	Ba a iya ajiye abin da aka haɗa ba: {error}
+msg_attachment_missing	Fayil ɗin da aka haɗa ba ya nan
+msg_attachment_too_large_to_save	Fayil ɗin da aka haɗa ya yi girma da yawa don ajiyewa
+msg_attachment_too_large	Fayil ɗin da aka haɗa ya yi girma da yawa.
+msg_attachment_empty	Abin da aka haɗa babu komai.
+msg_attachment_offer_expired	Lokacin sauke abin da aka haɗa ya ƙare.
+msg_attachment_offer_not_found	Ba a sami abin da aka haɗa ba.
+msg_attachment_fetch_in_progress	Ana kan sauke abin da aka haɗa tuni.
+msg_file_not_on_device	Wannan fayil bai iso wannan na'ura ba tukuna.
+msg_no_failed_to_resend	Babu saƙon da ya kasa da za a sake aikawa.
+msg_recording_too_short	Rikodin ya yi gajarta da yawa
+msg_recording_discarded	An watsar da rikodin
+msg_recording_empty	Rikodin babu komai.
+msg_voice_note_sent	An aika saƙon murya
+msg_microphone_on	An kunna makirufo
+msg_microphone_off	An kashe makirufo
+msg_microphone_unavailable	Makirufo ba ya samuwa
+msg_no_microphone	Babu makirufo.
+msg_no_speaker	Babu lasifika.
+msg_no_output_device	Babu na'urar fitar da sauti.
+msg_no_camera	Babu kyamara.
+msg_camera_still_stopping	Kyamara tana kan tsayawa — sake gwadawa
+msg_camera_flip_android_only	Juya kyamara yana samuwa a Android kawai yayin kiran bidiyo
+msg_no_video_camera_to_flip	Babu kyamarar bidiyo mai aiki da za a juya
+msg_no_active_call	Babu kira mai gudana
+msg_no_active_call_lower	Babu kira mai gudana.
+msg_no_incoming_call	Babu kira mai shigowa
+msg_no_call_to_accept	Babu kiran da za a amsa.
+msg_no_outgoing_call	Babu kira mai fita.
+msg_call_already_active	Akwai kira mai gudana da wannan lambar tuni.
+msg_too_many_calls	Kira masu gudana sun yi yawa.
+msg_peer_busy	Ɗayan mutumin yana aiki.
+msg_no_connect_session	Babu haɗi da wannan mutumin tukuna.
+msg_no_connect_session_wait	Babu haɗi da wannan mutumin tukuna — jira har sai an haɗa.
+msg_message_empty	Saƙon babu komai.
+msg_message_body_empty	Rubutun saƙon babu komai.
+msg_public_key_invalid	Maɓallin jama'a bai dace ba.
+msg_invalid_peer	Wannan mutumin bai dace ba.
+msg_invalid_recipient	Mai karɓa bai dace ba.
+msg_peer_is_self	Ba za ka iya ƙara kanka ba.
+msg_not_an_invite	Wannan ba gayyatar Ghal Bol ba ce.
+msg_invite_too_long	Hanyar gayyata ta yi tsawo da yawa.
+msg_not_unlocked	Ba a buɗe manhajar ba.
+msg_identity_not_unlocked	Ba a buɗe shaida ba.
+msg_delivery_stopped	Isarwa ta tsaya.
+msg_p2p_not_running	Haɗin kai tsaye ba ya aiki.
+msg_not_available	Ba ya samuwa.
+msg_status_cleared	An goge matsayi
+msg_status_saved	An ajiye matsayi: {status}
+msg_display_name_cleared	An goge sunan nuni
+msg_display_name_saved	An ajiye sunan nuni — sababbin gayyata za su ƙunshe shi
+msg_ttl_extended	An tsawaita TTL
+msg_no_log_lines	Babu bayanai tukuna.
+msg_delivery_mailbox	Akwatin isarwa
+msg_delivery_connected	An haɗa: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Iyaka: {used} / {total} ({percent}%)
+msg_delivery_stored	Saƙonnin da aka ajiye: {count}
+msg_alternate_path	Ana amfani da wata hanya dabam don isa ga Ghal Bol.
+msg_no_network	Babu hanyar sadarwa — saƙonni suna jira a layi har na'urar ta shiga yanar gizo.
+msg_network_blocked_locally	Wannan hanyar sadarwa kamar an toshe ta a nan (shiga Wi‑Fi ko DNS). Saƙonni suna jira a layi.
+msg_hosts_blocked	Sabobin Ghal Bol kamar an toshe su a wannan hanyar sadarwa. Ana gwada wata hanya dabam idan Tor yana samuwa.
+msg_delivery_offline	Isarwa ba ta kan layi — saƙo yana jira; ɗayan mutumin zai same shi idan akwatin ya samu.
+msg_delivery_offline_error	Isarwa ba ta kan layi — saƙo yana jira. {error}
+msg_queued_until_online	Yana jira har a dawo kan layi
+msg_banner_incoming	Kira mai shigowa · {name}
+msg_banner_calling	Ana kiran {name}…
+msg_banner_connecting	Ana haɗawa · {name}
+msg_banner_voice	Kiran murya · {name} · An ɓoye daga farko zuwa ƙarshe
+msg_banner_video	Kiran bidiyo · {name} · An ɓoye daga farko zuwa ƙarshe
+msg_calling	Ana kira…
+
+# ——— Chat lines the engine writes (previews, call history, availability) ———
+msg_preview_voice	Saƙon murya {time}
+msg_preview_available	Yana nan
+msg_preview_busy	Yana aiki
+msg_preview_away	Ba ya nan
+msg_preview_in_call	Yana cikin kira
+msg_call_voice	Kiran murya
+msg_call_video	Kiran bidiyo
+msg_call_missed_voice	Kiran murya da aka rasa
+msg_call_missed_video	Kiran bidiyo da aka rasa
+msg_call_cancelled	{kind} · an soke
+msg_call_duration	{kind} · {time}

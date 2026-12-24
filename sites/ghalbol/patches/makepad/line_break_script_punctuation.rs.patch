@@ -1,0 +1,19 @@
+diff --git a/draw/src/text/layouter.rs b/draw/src/text/layouter.rs
+index b259419..f132392 100644
+--- a/draw/src/text/layouter.rs
++++ b/draw/src/text/layouter.rs
+@@ -887,6 +887,14 @@ fn is_no_break_before_char(c: char) -> bool {
+         | '\u{2026}' // …
+         | '%'
+         | '\u{00B0}' // °
++        // The same marks in other scripts: Arabic / Urdu comma, semicolon,
++        // question mark and full stop, the Devanagari dandas, and the
++        // CJK / full-width closing punctuation. Without them a sentence's
++        // last mark can wrap onto a row of its own.
++        | '\u{060C}' | '\u{061B}' | '\u{061F}' | '\u{06D4}'
++        | '\u{0964}' | '\u{0965}'
++        | '\u{3001}' | '\u{3002}' | '\u{3009}' | '\u{300B}' | '\u{300D}' | '\u{300F}' | '\u{3011}'
++        | '\u{FF01}' | '\u{FF09}' | '\u{FF0C}' | '\u{FF0E}' | '\u{FF1A}' | '\u{FF1B}' | '\u{FF1F}'
+     )
+ }
+ 

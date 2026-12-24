@@ -1,0 +1,385 @@
+# Basque — Euskara (eu). One key<TAB>text per line, in en.tsv order; keep {placeholders}.
+
+# ——— Chrome ———
+unlock	Desblokeatu
+new_chat	Txat berria
+my_invitation	Nire gonbidapena
+join	Batu
+contacts	Kontaktuak
+blocked_short	Blokeatuak
+delivery_short	Bidalketa
+app_log	Aplikazioaren erregistroa
+private_key	Gako pribatua
+backup_short	Babeskopia
+password_short	Pasahitza
+about_short	Honi buruz
+language	Hizkuntza
+lock	Blokeatu
+log_out	Saioa itxi
+older_messages	Mezu zaharragoak
+voice_call	Ahots-deia
+video_call	Bideo-deia
+accept	Onartu
+mute	Isilarazi
+end_call	Amaitu deia
+block	Blokeatu
+voice_note	Ahots-oharra
+choose_file_short	Aukeratu fitxategia
+send	Bidali
+scan_qr	Eskaneatu QR
+qr_picture	QR irudia
+chats	Txatak
+invite	Gonbidatu
+settings	Ezarpenak
+
+# ——— Sheets ———
+remove	Kendu
+share	Partekatu gonbidapena
+paste	Itsatsi gonbidapen-esteka
+paste_body	Itsatsi ghalbol:// edo https://ghalbol.com/connect/ esteka bat.
+add	Gehitu kontaktua gako publikoaren bidez
+add_body	Gonbidatuak ostalariaren gako publikoa gordetzen du. Ostalariak ez du zurea behar lehenik.
+none	Oraindik ez dago kontakturik
+blocked	Blokeatutako kontaktuak
+blocked_empty	Ez dago blokeatutako kontakturik. Itsatsi gako publiko bat behean, zure zerrendan dagoen norbait blokeatzeko.
+blocked_help	Itsatsi gako publiko bat behean eta sakatu Aldatu blokeoa desblokeatzeko.
+tap_to_resend	Sakatu berriro bidaltzeko
+decline	Ukatu
+flip_camera	Aldatu kamera
+camera_on	Kamera piztuta
+camera_off	Kamera itzalita
+delivery	Bidalketa-biltegia
+log	Aplikazioaren erregistroa
+key	Gako pribatua
+key_body	Idatzi aplikazioaren pasahitza behean, eta erakutsi gakoa. Egin hau leku pribatu batean soilik.
+backup	Esportatu babeskopia
+backup_body	Gako-biltegi zifratua gordetzen du. Aplikazioaren pasahitza beharko duzu beste gailu batean desblokeatzeko.
+password	Aldatu pasahitza
+password_body	Idatzi aplikazioaren uneko pasahitza, eta gero pasahitz berria bi aldiz. Babeskopia zaharrek pasahitz zaharra erabiltzen dute oraindik; beraz, esportatu babeskopia berri bat ondoren.
+about	Ghal Bol-i buruz
+about_body	Muturretik muturrera zifratutako mezularitza. Gailu bakoitzak bere elkarrizketa-historia gordetzen du.
+no_status	Egoerarik ez
+save_backup	Gorde babeskopia
+save_backup_body	Gorde babeskopia zifratua txata erabili aurretik. Identitate hau ezin da berreskuratu hura eta aplikazioaren pasahitza gabe.
+back	Atzera
+join_go	Batu
+add_go	Gehitu kontaktua
+add_short	Gehitu
+toggle	Aldatu blokeoa
+refresh	Freskatu
+show_key	Erakutsi gakoa
+save	Gorde babeskopia
+change	Aldatu pasahitza
+save_status	Gorde egoera
+speaker	Bozgorailua
+speaker_off	Bozgorailua itzalita
+must_save	Gorde babeskopia jarraitu aurretik.
+enter_password	Idatzi lehenik babeskopia honen aplikazio-pasahitza.
+choose_file	Aukeratu gako-biltegiaren babeskopia-fitxategi bat.
+press_back_again_exit	Sakatu Atzera berriro irteteko
+added	Kontaktua gehitu da
+saved_prefix	Gordeta
+
+# ——— Identity screen ———
+create_identity	Sortu identitatea
+import_identity	Inportatu identitatea
+hint_unlock	Idatzi pasahitza gailu hau desblokeatzeko.
+hint_unlock_long	Idatzi pasahitza gailu hau desblokeatzeko. Aplikazioaren pasahitzak zure identitatea zifratzen du gailu honetan, eta ez da inoiz zerbitzari batera bidaltzen.
+hint_create	Aukeratu pasahitz bat eta algoritmo bat. Aplikazioaren pasahitzak zure identitatea zifratzen du gailu honetan, eta ez da inoiz zerbitzari batera bidaltzen.
+hint_import_key	Itsatsi gako pribatu bat eta aukeratu haren algoritmoa (secp256k1, ed25519 edo ecdsa-p256).
+import_existing_key	Inportatu lehendik dagoen gako bat
+create_new_identity	Sortu identitate berria
+password_hint	Pasahitza
+private_key_hex	Gako pribatua (hex)
+show	Erakutsi
+hide	Ezkutatu
+unlock_with_biometrics	Desblokeatu biometriaz
+delete_identity	Ezabatu identitatea gailu honetatik
+import_keystore_backup	Inportatu gako-biltegiaren babeskopia
+import_backup_body	Itsatsi gako-biltegiaren JSON osoa (ghalbol-keystore.json izenarekin gordetako fitxategia). Erabili desblokeatzeko pantailan idazten duzun aplikazio-pasahitz bera.
+import	Inportatu
+choose_keystore_backup	Aukeratu gako-biltegiaren babeskopia
+still_unlocking	Oraindik desblokeatzen…
+unlocking	Desblokeatzen…
+waiting_for_biometrics	Biometriaren zain…
+locked_hint	Idatzi pasahitza txatak erakusteko. Sarea konektatuta geratzen da.
+save_backup_first_body	Identitate hau gailu honetan bakarrik dago babeskopia zifratu bat esportatu arte. Gorde ezazu, eta gorde fitxategia eta aplikazioaren pasahitza batera.
+
+# ——— Hub, chats and contacts ———
+search_contacts	Bilatu kontaktuak…
+no_chats_yet	Oraindik ez dago txatik
+no_chats_body	Eskaneatu QR bat edo itsatsi gonbidapen bat 1:1 txat bat hasteko.
+no_matches	Ez dago emaitzarik
+try_different_search	Saiatu beste bilaketa batekin.
+select_a_chat	Hautatu txat bat
+tap_to_open_chat	Sakatu txata irekitzeko
+you_key	Zu  {key}
+you	Zu
+contact	Kontaktua
+unknown	Ezezaguna
+message	Mezua
+no_messages_yet	Oraindik ez dago mezurik
+scan	Eskaneatu
+trust_unknown_text	Oraindik ez duzu pertsona hau gehitu.
+download	Deskargatu
+open	Ireki
+save_short	Gorde
+file	Fitxategia
+downloaded	Deskargatuta
+downloading	Deskargatzen…
+tap_download	Sakatu Deskargatu
+playing	Erreproduzitzen
+voice_note_secs	Ahots-oharra  {secs} s
+voice_note_progress	Ahots-oharra  {elapsed} / {total}
+release_to_send	{time} · askatu bidaltzeko
+unmute	Aktibatu soinua
+send_a_file	Bidali fitxategi bat
+joining	Batzen…
+contacts_pane_body	Zurekin txateatzen duten pertsonak. Gehitu gako publikoaren bidez, aldatu izena edo kendu. Blokeoa gailu honetan bakarrik aplikatzen da.
+nav_contacts	Kontaktuak — gehitu, aldatu izena edo kendu gako publikoaren bidez
+nav_blocked	Blokeatutako kontaktuak — gailu honetan blokeatu dituzun pertsonak
+contacts_help_no_chat	Ireki txat bat lehenik kontaktu horren izena aldatzeko edo kentzeko. Idatzi izen berria Bistaratzeko izena eremuan eta sakatu Gorde izena aldatzeko; utzi izena hutsik eta sakatu Gorde kentzeko.
+contacts_help_open_chat	Txat irekia: {key}\nIdatzi izen berria Bistaratzeko izena eremuan → Gorde izena aldatzeko.\nGarbitu izena eta sakatu Gorde kentzeko.
+
+# ——— Invite ———
+invite_pane_body	Partekatu zure gonbidapena, gonbidatu batek zure gako publikoa gorde eta dei zaitzan. Ez duzu haren gakoa behar lehenik.
+show_qr_invitation	Erakutsi QR gonbidapena
+copy_invitation_link	Kopiatu gonbidapen-esteka
+copy_public_key	Kopiatu gako publikoa
+join_someone	Batu norbaitekin
+nav_paste_invite	Itsatsi gonbidapen-esteka edo ghalbol:// URI-a
+nav_scan_invite	Eskaneatu gonbidapen-QR-a kamerarekin
+nav_qr_picture	Batu QR irudi batetik — PNG edo JPEG
+your_qr_invitation	Zure QR gonbidapena
+invite_qr_body	QR-ak zure https://ghalbol.com gonbidapena dauka (gako publikoa eta bistaratzeko izena). Beste pertsonak Batu sakatu eta kode hau eskaneatzen du, edo esteka itsasten du.
+copy_link	Kopiatu esteka
+invitation_link	Gonbidapen-esteka
+scan_body	Zuzendu kamera Ghal Bol gonbidapen-QR batera (https://ghalbol.com/connect/… edo ghalbol://). Aurrebista behean dago; eskaneatzen jarraituko du gonbidapen bat irakurri arte edo Atzera sakatu arte.
+scan_again	Eskaneatu berriro
+choose_qr_picture	Aukeratu QR irudi bat
+pictures	Irudiak
+
+# ——— Settings ———
+your_identity	Zure identitatea
+identity_blurb	QR-ek eta gonbidapen-estekek zure identitatearen gako publikoa daukate, ez IP helbideak. Norbaitek gehitzen zaituenean, aplikazioak koordinazioaren bidez, Wi‑Fi sare beraren bidez edo zu haiekin konektatzean aurkitzen zaitu.
+identity_detail	Izen-eremua: {namespace}\nIdentitatea (partekatu hau):\n{key}
+display_name_title	Gonbidapenetako bistaratzeko izena
+display_name_help	Gonbidatuek zure QR-a eskaneatzean ikusten duten aukerako izena. Gailu honetan gordetzen da.
+your_name_optional	Zure izena (aukerakoa)
+save_display_name	Gorde bistaratzeko izena
+backup_title	Babeskopia eta gako pribatua
+nav_show_key	Erakutsi gako pribatua
+nav_export_backup	Esportatu babeskopia
+nav_change_password	Aldatu pasahitza
+enable_biometric_unlock	Gaitu desblokeo biometrikoa
+disable_biometric_unlock	Desgaitu desblokeo biometrikoa
+secret_help	Aplikazioaren pasahitza behar da sekretua ikusteko. Gorde babeskopiak pasahitzarekin batera.
+nav_language	Hizkuntza — aplikazio honen bistaratze-hizkuntza
+nav_delivery	Bidalketa-biltegia
+nav_log	Aplikazioaren erregistroa — saioaren diagnostikoa
+nav_about	Erabilgarritasuna eta Honi buruz
+language_body	Aukeratu aplikazio honen hizkuntza. Jatorrizko izenek aplikazioarekin datozen idazkera-letra-tipoak behar dituzte.
+current_password	Uneko pasahitza
+new_password	Pasahitz berria
+confirm_new_password	Berretsi pasahitz berria
+paste_keystore_backup	Itsatsi gako-biltegiaren JSON babeskopia
+public_key	Gako publikoa
+display_name	Bistaratzeko izena
+custom_status	Egoera pertsonalizatua
+status_available	Erabilgarri
+status_busy	Lanpetuta
+status_away	Kanpoan
+status_in_call	Dei batean
+clear	Garbitu
+biometric_unlock	Desblokeo biometrikoa
+biometric_body	Idatzi aplikazioaren pasahitza, eta berretsi hatz-markarekin edo aurpegiarekin. Zure pasahitza zifratuta geratzen da Android Keystore-n; edonoiz desblokeatu dezakezu pasahitzarekin.
+enable	Gaitu
+loading_delivery_mailbox	Bidalketa-postontzia kargatzen…
+extending_ttl	TTL luzatzen…
+changing_password	Pasahitza aldatzen…
+
+# ——— Phone and desktop notifications ———
+notify_new_message	Mezu berria
+notify_voice_message	Ahots-mezua
+notify_file	Fitxategia
+notify_open_app	Ireki Ghal Bol
+notify_incoming_call	Sarrerako deia
+notify_calling	{name} deitzen ari da
+notify_calling_tap_desktop	{name} deitzen ari da — sakatu Ghal Bol-en erantzuteko
+notify_unlock_to_receive	Idatzi pasahitza mezuak jasotzeko
+notify_boot_title	Ghal Bol itzalita dago — ezin duzu mezurik edo deirik jaso
+notify_boot_body	Telefonoa berrabiarazi da, eta Ghal Bol gelditu egin da. Sakatu hemen ireki eta desblokeatzeko. Hori egin arte, mezu eta dei berriak ez zaizkizu iritsiko.
+notify_update_title	Ghal Bol eguneratu da — ireki mezuak jasotzen jarraitzeko
+notify_update_body	Eguneratzeak Ghal Bol itxi du. Sakatu hemen ireki eta desblokeatzeko. Hori egin arte, mezu eta dei berriak ez zaizkizu iritsiko.
+biometric_prompt_title	Desblokeatu Ghal Bol
+biometric_prompt_subtitle	Berretsi biometriaz
+biometric_use_password	Erabili pasahitza
+
+# ——— Kinds of technical error ———
+fmt_error_detail	{reason} ({detail})
+err_camera	Ezin izan da kamera erabili.
+err_video	Ezin izan da bideoa bidali edo erakutsi.
+err_sound	Ezin izan da soinua grabatu edo erreproduzitu.
+err_voice_note	Ezin izan da ahots-mezua grabatu, bidali edo erreproduzitu.
+err_call	Deiak ezin izan du konektatu edo jarraitu.
+err_file	Ezin izan da fitxategia bidali, jaso edo gorde.
+err_picture	Ezin izan da irudia irakurri.
+err_invite	Ezin izan da gonbidapen hau irakurri.
+err_identity	Ezin izan da zure identitatea ireki edo gorde.
+err_security	Segurtasun-egiaztapen batek huts egin du.
+err_network	Ezin izan da Ghal Bol sarera iritsi.
+err_message	Ezin izan da mezua prozesatu.
+err_storage	Ezin izan da gailu honetako datuak irakurri edo idatzi.
+err_other	Zerbaitek huts egin du.
+
+# ——— Messages ———
+msg_algorithm_line	Algoritmoa: {name}
+msg_app_password_required	Aplikazioaren pasahitza behar da.
+msg_app_password_too_long	Aplikazioaren pasahitza luzeegia da.
+msg_app_namespace_required	Aplikazioaren izen-eremua behar da.
+msg_invalid_app_namespace	Aplikazioaren izen-eremua ez da baliozkoa.
+msg_too_many_unlock_attempts	Desblokeatzeko saiakera gehiegi. Saiatu berriro laster.
+msg_wrong_password	Pasahitz okerra, edo gordetako datuak hondatuta daude.
+msg_biometric_not_available	Desblokeo biometrikoa ez dago erabilgarri.
+msg_biometric_enabled	Desblokeo biometrikoa gaituta. Identitate-pantailatik desblokeatu dezakezu.
+msg_identity_deleted	Identitatea gailu honetatik ezabatu da
+msg_backup_imported	Babeskopia inportatu da
+msg_backup_saved_path	{path} gordeta. Gorde fitxategi hau eta aplikazioaren pasahitza. Babeskopia zaharrek esportatu zirenean zuten pasahitza erabiltzen dute oraindik.
+msg_backup_saved_downloads	Deskargak karpetan gorde da ghalbol-keystore.json izenarekin (aplikazioaren fitxategietan ere gordeta). Gorde fitxategi hau eta aplikazioaren pasahitza. Babeskopia zaharrek esportatu zirenean zuten pasahitza erabiltzen dute oraindik.
+msg_backup_file_too_large	Babeskopia-fitxategia {mb} MB baino handiagoa da
+msg_backup_paste_too_large	Itsatsitako babeskopia {mb} MB baino handiagoa da
+msg_paste_keystore_backup	Itsatsi gako-biltegiaren JSON babeskopia.
+msg_not_a_backup_json	Hori ez dirudi Ghal Bol gako-biltegiaren JSON babeskopia bat.
+msg_not_a_backup_file	Fitxategi hori ez da gako-biltegiaren JSON babeskopia bat.
+msg_reveal_key_warning	Gako hau eta zure pasahitza dituen edonork kontrola dezake identitate hau.
+msg_password_changed	Pasahitza aldatu da. Esportatu babeskopia berri bat. Babeskopia zaharrek pasahitz zaharra erabiltzen dute oraindik.
+msg_enter_current_and_new	Idatzi uneko pasahitza eta pasahitz berri bat.
+msg_passwords_do_not_match	Pasahitz berria eta berrespena ez datoz bat.
+msg_choose_different_password	Aukeratu beste pasahitz bat.
+msg_still_changing_password	Oraindik pasahitza aldatzen…
+msg_unlock_to_send	Desblokeatu mezuak bidaltzeko.
+msg_unlock_app_to_send	Desblokeatu aplikazioa mezuak bidaltzeko.
+msg_select_chat_first	Hautatu txat bat lehenik
+msg_message_too_long	Mezua luzeegia da (gehienez {kb} KB).
+msg_could_not_load_chat	Ezin izan da txata kargatu: {error}
+msg_network_error	Sarea: {error}
+msg_paste_invitation	Itsatsi gonbidapen-esteka bat.
+msg_join_in_progress	Batzea abian da dagoeneko.
+msg_could_not_start_join	Ezin izan da batzea hasi.
+msg_joined	Batuta: {key}
+msg_contact_added	Kontaktua gehitu da
+msg_added	Gehituta
+msg_removed	Kenduta
+msg_renamed	Izena aldatuta
+msg_blocked	Blokeatuta
+msg_unblocked	Desblokeatuta
+msg_open_chat_first	Ireki txat bat lehenik, eta gero aldatu kontaktu horren izena edo kendu.
+msg_invitation_link_empty	Gonbidapen-esteka hutsik dago.
+msg_invitation_copied	Gonbidapena kopiatu da
+msg_invitation_copied_join	Gonbidapena kopiatu da. Itsatsi beste gailuan, Batu atalean.
+msg_public_key_copied	Gako publikoa kopiatu da
+msg_point_camera	Zuzendu kamera gonbidapen-QR batera…
+msg_scan_stopped	Eskaneatzea gelditu da
+msg_no_picture_chosen	Ez da irudirik aukeratu
+msg_no_picture_was_chosen	Ez da irudirik aukeratu.
+msg_no_file_chosen	Ez da fitxategirik aukeratu.
+msg_no_qr_in_picture	Irudi horretan ez dago QR koderik
+msg_qr_scan_not_available	QR eskaneatzea kamerarekin ez dago erabilgarri gailu honetan
+msg_qr_picture_not_available	QR irudiak deskodetzea ez dago erabilgarri gailu honetan
+msg_picture_too_large	Irudia handiegia da eskaneatzeko.
+msg_picture_resolution_too_high	Irudiaren bereizmena altuegia da eskaneatzeko.
+msg_empty_picture	Irudia hutsik dago.
+msg_file_path_not_allowed	Fitxategi-bide hori ez dago baimenduta.
+msg_chosen_file_too_large	Aukeratutako fitxategia {mb} MB baino handiagoa da
+msg_file_queued	Fitxategia ilaran
+msg_downloading	Deskargatzen
+msg_resent	Berriro bidalita
+msg_opened	Irekita
+msg_playing	Erreproduzitzen
+msg_stopped	Geldituta
+msg_saved_to	Hemen gordeta: {path}
+msg_saved_to_downloads_as	Deskargak karpetan gordeta, izen honekin: {name}
+msg_could_not_save_attachment	Ezin izan da eranskina gorde: {error}
+msg_attachment_missing	Eranskinaren fitxategia falta da
+msg_attachment_too_large_to_save	Eranskinaren fitxategia handiegia da gordetzeko
+msg_attachment_too_large	Eranskinaren fitxategia handiegia da.
+msg_attachment_empty	Eranskina hutsik dago.
+msg_attachment_offer_expired	Eranskina jada ez dago eskuragarri (iraungita).
+msg_attachment_offer_not_found	Ez da eranskina aurkitu.
+msg_attachment_fetch_in_progress	Eranskina deskargatzen ari da dagoeneko.
+msg_file_not_on_device	Fitxategi hori ez dago oraindik gailu honetan.
+msg_no_failed_to_resend	Ez dago berriro bidaltzeko huts egindako mezurik.
+msg_recording_too_short	Grabazioa laburregia da
+msg_recording_discarded	Grabazioa baztertu da
+msg_recording_empty	Grabazioa hutsik dago.
+msg_voice_note_sent	Ahots-oharra bidali da
+msg_microphone_on	Mikrofonoa piztuta
+msg_microphone_off	Mikrofonoa itzalita
+msg_microphone_unavailable	Mikrofonoa ez dago erabilgarri
+msg_no_microphone	Ez da mikrofonorik aurkitu.
+msg_no_speaker	Ez da bozgorailurik aurkitu.
+msg_no_output_device	Ez dago audio-irteerako gailu lehenetsirik.
+msg_no_camera	Ez da kamerarik aurkitu.
+msg_camera_still_stopping	Kamera oraindik gelditzen ari da — saiatu berriro
+msg_camera_flip_android_only	Kamera aldatzea Android-en bakarrik dago erabilgarri, bideo-dei batean
+msg_no_video_camera_to_flip	Ez dago aldatzeko bideo-kamera aktiborik
+msg_no_active_call	Ez dago dei aktiborik
+msg_no_active_call_lower	Ez dago dei aktiborik.
+msg_no_incoming_call	Ez dago sarrerako deirik
+msg_no_call_to_accept	Ez dago onartzeko deirik.
+msg_no_outgoing_call	Ez dago irteerako deirik.
+msg_call_already_active	Dagoeneko dei bat duzu kontaktu honekin.
+msg_too_many_calls	Dei aktibo gehiegi daude.
+msg_peer_busy	Beste pertsona lanpetuta dago.
+msg_no_connect_session	Oraindik ez dago konexiorik pertsona honekin.
+msg_no_connect_session_wait	Oraindik ez dago konexiorik pertsona honekin — itxaron konektatu arte.
+msg_message_empty	Mezua hutsik dago.
+msg_message_body_empty	Mezuaren edukia hutsik dago.
+msg_public_key_invalid	Gako publikoa ez da baliozkoa.
+msg_invalid_peer	Kontaktua ez da baliozkoa.
+msg_invalid_recipient	Hartzailea ez da baliozkoa.
+msg_peer_is_self	Ezin duzu zeure burua kontaktu gisa erabili.
+msg_not_an_invite	Hau ez da Ghal Bol gonbidapen bat.
+msg_invite_too_long	Gonbidapen-esteka luzeegia da.
+msg_not_unlocked	Aplikazioa ez dago desblokeatuta.
+msg_identity_not_unlocked	Identitatea ez dago desblokeatuta.
+msg_delivery_stopped	Bidalketa gelditu da.
+msg_p2p_not_running	Konexio zuzena ez dago martxan.
+msg_not_available	Ez dago erabilgarri.
+msg_status_cleared	Egoera garbitu da
+msg_status_saved	Egoera gordeta: {status}
+msg_display_name_cleared	Bistaratzeko izena garbitu da
+msg_display_name_saved	Bistaratzeko izena gordeta — gonbidapen berriek izen hori izango dute
+msg_ttl_extended	TTL luzatu da
+msg_no_log_lines	Oraindik ez dago erregistro-lerrorik.
+msg_delivery_mailbox	Bidalketa-postontzia
+msg_delivery_connected	Konektatuta: {connected}
+msg_delivery_url	URL: {url}
+msg_delivery_quota	Kuota: {used} / {total} (%{percent})
+msg_delivery_stored	Gordetako mezuak: {count}
+msg_alternate_path	Beste bide bat erabiltzen Ghal Bol-era iristeko.
+msg_no_network	Ez dago sarerik — mezuak ilaran geratzen dira gailua linean egon arte.
+msg_network_blocked_locally	Sare hau lokalki blokeatuta dagoela dirudi (Wi‑Fi saio-hasiera edo DNS). Mezuak ilaran geratzen dira.
+msg_hosts_blocked	Ghal Bol zerbitzariak blokeatuta daudela dirudi sare honetan. Beste bide bat probatzen, Tor erabilgarri badago.
+msg_delivery_offline	Bidalketa lineaz kanpo — mezua ilaran; beste pertsonak jasoko du postontzia eskuragarri dagoenean.
+msg_delivery_offline_error	Bidalketa lineaz kanpo — mezua ilaran. {error}
+msg_queued_until_online	Ilaran, linean egon arte
+msg_banner_incoming	Sarrerako deia · {name}
+msg_banner_calling	Deitzen · {name}…
+msg_banner_connecting	Konektatzen · {name}
+msg_banner_voice	Ahots-deia · {name} · Muturretik muturrera zifratua
+msg_banner_video	Bideo-deia · {name} · Muturretik muturrera zifratua
+msg_calling	Deitzen…
+
+# ——— Chat lines the engine writes ———
+msg_preview_voice	Ahots-mezua {time}
+msg_preview_available	Erabilgarri
+msg_preview_busy	Lanpetuta
+msg_preview_away	Kanpoan
+msg_preview_in_call	Dei batean
+msg_call_voice	Ahots-deia
+msg_call_video	Bideo-deia
+msg_call_missed_voice	Galdutako ahots-deia
+msg_call_missed_video	Galdutako bideo-deia
+msg_call_cancelled	{kind} · bertan behera utzia
+msg_call_duration	{kind} · {time}
