@@ -37,12 +37,9 @@ remove	Pynduh noh
 share	Iasam ia ka jingkhot
 paste	Pynshong link jingkhot
 paste_body	Pynshong ka link ghalbol:// ne https://ghalbol.com/connect/.
-add	Pyndap kontak da ka kunji paidbah
-add_body	U jaid u buh ia ka kunji paidbah jong u nongkhot. U nongkhot um donkam ia ka jong phi shuwa.
 none	Ym pat don kontak
 blocked	Ki kontak ba la pynkhang
-blocked_empty	Ym don kontak ba la pynkhang. Pynshong ka kunji paidbah harum ban pynkhang ia uwei uba la don ha ka list jong phi.
-blocked_help	Pynshong ka kunji paidbah harum bad nion «Kylla pynkhang» ban pynplie biang.
+blocked_empty	Ym don kontak ba la pynkhang.
 tap_to_resend	Nion ban phah biang
 decline	Ym kdew
 flip_camera	Kylla kamera
@@ -138,34 +135,25 @@ release_to_send	{time} · ailad ban phah
 unmute	Pynwan sur
 send_a_file	Phah ka file
 joining	Dang iasoh…
-contacts_pane_body	Ki briew ba phi iakren bad ki. Pyndap da ka kunji paidbah, kylla kyrteng, ne pynduh noh. Ka jingpynkhang ka long tang ha kane ka tiar.
-nav_contacts	Ki kontak — pyndap, kylla kyrteng ne pynduh da ka kunji paidbah
 nav_blocked	Ki kontak ba la pynkhang — ki briew ba phi la pynkhang ha kane ka tiar
 contacts_help_no_chat	Plie shuwa ia ka jingiakren ban kylla kyrteng ne pynduh ia kata ka kontak. Thoh kyrteng thymmai ha «Kyrteng ban pyni», nangta Pynsah ban kylla; ieh ia ka kyrteng ba kyllain bad Pynsah ban pynduh noh.
 contacts_help_open_chat	Jingiakren ba plie: {key}\nThoh kyrteng thymmai ha «Kyrteng ban pyni» → Pynsah ban kylla.\nPynkhuid ia ka kyrteng bad Pynsah ban pynduh noh.
 
 # ——— Invite ———
-invite_pane_body	Iasam ia ka jingkhot jong phi ba u jaid un buh ia ka kunji paidbah jong phi bad un khot. Phi ym donkam ia ka jong u shuwa.
 show_qr_invitation	Pyni ka jingkhot QR
 copy_invitation_link	Kopi ia ka link jingkhot
 copy_public_key	Kopi ia ka kunji paidbah
 join_someone	Iasoh bad uwei
-nav_paste_invite	Pynshong ka link jingkhot ne ka ghalbol:// URI
 nav_scan_invite	Scan ia ka QR jingkhot da ka kamera
 nav_qr_picture	Iasoh na ka dur QR — PNG ne JPEG
 your_qr_invitation	Ka jingkhot QR jong phi
-invite_qr_body	Ka QR ka kynthup ia ka jingkhot https://ghalbol.com jong phi (ka kunji paidbah bad ka kyrteng). Uwei pat u nion Iasoh bad u scan ia kane ka code, ne u pynshong ia ka link.
 copy_link	Kopi ia ka link
 invitation_link	Ka link jingkhot
-scan_body	Pyntrai ia ka kamera sha ka QR jingkhot Ghal Bol (https://ghalbol.com/connect/… ne ghalbol://). Ka dur ka paw harum; ka scan ka bteng haduh ba la pule ia ka jingkhot ne phi phai.
 scan_again	Scan biang
 choose_qr_picture	Jied ka dur QR
 pictures	Ki dur
 
 # ——— Settings ———
-your_identity	Ka jingithuh jong phi
-identity_blurb	Ka QR bad ki link jingkhot ki kynthup ia ka kunji paidbah jong ka jingithuh jong phi — ym ki address IP. Hadien ba uwei u pyndap ia phi, ka app ka shem ia phi lyngba ka server pyniasoh, ka Wi‑Fi kajuh, ne haba phi iasoh bad ki.
-identity_detail	Namespace: {namespace}\nJingithuh (iasam ia kane):\n{key}
 display_name_title	Kyrteng ha ki jingkhot
 display_name_help	Kyrteng ba ki jaid kin ioh iohi haba ki scan ia ka QR jong phi, lada phi kwah. La pynsah ha kane ka tiar.
 your_name_optional	Kyrteng jong phi (lada kwah)
@@ -186,7 +174,6 @@ current_password	Ktien rieh kaba mynta
 new_password	Ktien rieh thymmai
 confirm_new_password	Pynshisha ia ka ktien rieh thymmai
 paste_keystore_backup	Pynshong ka jingpynneh kunji JSON
-public_key	Kunji paidbah
 display_name	Kyrteng ban pyni
 custom_status	Status jong phi hi
 status_available	Don
@@ -419,3 +406,6 @@ report	Ujor
 report_body	Thoh sha {email} aiu ka la jia. Phi lah ruh ban pynkhang ia une u briew.
 problem_nav	Ghal Bol ka la ioh jingeh — phah ia ka report
 problem_body	Ka report ka ong haei ka app ka la bakla. Ym don jingthoh, kyrteng ne kunji hapoh.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol ka trei — phi lah ban ioh jingthoh bad khot

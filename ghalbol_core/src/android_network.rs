@@ -54,7 +54,7 @@ mod imp {
         } else if !crate::call_media::android_p2p_context_ready() {
             return;
         }
-        let ctx = ndk_context::android_context();
+        let ctx = crate::android_app::current();
         let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
         let result = vm.attach_current_thread(|env| -> jni::errors::Result<()> {
             let mut slot = MULTICAST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
@@ -208,7 +208,7 @@ mod imp {
             if self.0.is_empty() || !crate::call_media::android_p2p_context_ready() {
                 return;
             }
-            let vm = unsafe { JavaVM::from_raw(ndk_context::android_context().vm().cast()) };
+            let vm = unsafe { JavaVM::from_raw(crate::android_app::current().vm().cast()) };
             for lock in self.0.drain(..) {
                 let released = vm.attach_current_thread(|env| -> jni::errors::Result<()> {
                     env.call_method(&lock, jni_str!("release"), jni_sig!("()V"), &[])?;
@@ -229,7 +229,7 @@ mod imp {
         if !crate::call_media::android_p2p_context_ready() {
             return Err(jni::errors::Error::NullPtr("no android context"));
         }
-        let ctx = ndk_context::android_context();
+        let ctx = crate::android_app::current();
         let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
         vm.attach_current_thread(|env| {
             if mode == LOW_LATENCY {
@@ -263,7 +263,7 @@ mod imp {
     where
         F: FnOnce(&mut Env, &JObject) -> jni::errors::Result<OsNetworkSnapshot>,
     {
-        let ctx = ndk_context::android_context();
+        let ctx = crate::android_app::current();
         let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
         vm.attach_current_thread(|env| -> jni::errors::Result<OsNetworkSnapshot> {
             let context = unsafe { JObject::from_raw(env, ctx.context() as jni::sys::jobject) };

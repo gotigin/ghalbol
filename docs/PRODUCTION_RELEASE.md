@@ -5,7 +5,7 @@ Checklist for shipping Ghal Bol. The UI is `ghalbol_app` (Makepad 2). It links `
 **Live coord:** `https://coord.ghalbol.com`  
 **Live delivery:** `wss://delivery.ghalbol.com:55003`
 
-The production app talks to those Ghal Bol servers. It does **not** need a customer cloud plan, premium relay, or self-hosted coord. Premium / customer cloud stay in [PREMIUM_SERVICES.md](PREMIUM_SERVICES.md) for later.
+The production app talks to those Ghal Bol servers. It does **not** need a self-hosted coord. Paid services and storage on our servers were dropped ([PREMIUM_SERVICES.md](PREMIUM_SERVICES.md)).
 
 Reachability: always direct first; Tor/WebTunnel only after a classified block — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md). Desktop packages copy `tor` / WebTunnel sidecars when they exist on the build host. Without sidecars the app is still a complete production client on clearnet.
 
@@ -25,7 +25,7 @@ That builds with the production env and `MAKEPAD_PACKAGE_DIR=.`, and writes `sit
 
 The Linux and Windows packages need `patches/makepad/rtl_cluster_order_layouter.rs.patch` in the Makepad checkout for right-to-left languages. `scripts/makepad-rtl-patch.sh` applies it before the build and stops the packaging when it is missing. A plain `cargo run` does not: run `./apps/ghalbol/scripts/dev.sh` once first.
 
-The version of every package is `version` in `apps/ghalbol/Cargo.toml`; Android's `version_name` must be the same (a test checks it). After a change to `Cargo.lock`, run `scripts/third_party_licences.py`; the packaging scripts stop when the licence file misses a package.
+The version of every package is `version` in `apps/ghalbol/Cargo.toml`; Android's `version_name` must be the same (a test checks it). After a change to `Cargo.lock`, run `cargo run -p third-party-licences`; the packaging scripts stop when the licence file misses a package.
 
 Debug data directory: `~/.local/share/com.ghalbol.debug/`. Release: `~/.local/share/com.ghalbol/`.
 
@@ -78,9 +78,11 @@ The phone UI is the same `ghalbol_app` binary, built by cargo-makepad. Package i
 ./scripts/build_android_app.sh --aab      # Play App Bundle
 ```
 
+`build_android_app.sh` builds its own cargo-makepad from the patched Makepad source into `target/cargo-makepad`: the tool lists the Java files it compiles by name, and one installed from the unpatched source leaves out ours (ringing, restart notice, fingerprint).
+
 Signing for Play uses cargo-makepad’s `--keystore` on `build-aab` (see `cargo makepad android --help`).
 
-**Version code:** Play already has the Flutter app up to version code 9 (1.0.1). `[package.metadata.makepad.android]` in `apps/ghalbol/Cargo.toml` is at **10 / 1.1.0**; bump it for every upload. The upload must be signed with the same Play upload key as the Flutter releases.
+**Version code:** Play already has the Flutter app up to version code 9 (1.0.1). `[package.metadata.makepad.android]` in `apps/ghalbol/Cargo.toml` is at **10 / 1.1.0**; bump it for every upload. The upload must be signed with the same Play upload key as the Flutter releases. On the first start after that update, `ghalbol_core/src/flutter_upgrade.rs` copies the account, settings, contacts and chats of the Flutter app from its `app_flutter/` folder into `files/` and compares the copies, so people keep them and sign in with the password they had. The old folder is deleted only after that sign-in, once every contact and message is in the encrypted stores. The test uses files that the real 1.0.1 wrote (`ghalbol_core/tests/data/flutter_1.0.1`).
 
 After `--release`, install with:
 
@@ -92,7 +94,7 @@ adb install -r target/makepad-android-apk/ghalbol_app/apk/app-release.apk
 
 The exact APK path is printed by the build. Repeat the two-device table with one phone on mobile data.
 
-The Makepad Android activity is the process. Messages while the screen is off depend on the OS keeping that process alive. **`GhalbolBootReceiver`** (injected via `scripts/apply-android-ux-bridge.sh` into cargo-makepad’s Java sources) receives `BOOT_COMPLETED` and `MY_PACKAGE_REPLACED` and posts a firm notification (channel `ghalbol`, id 71002 = native `UNLOCK_ID`) whose tap opens the app. Android 10+ blocks apps from opening their own screen from the background, and the identity is locked until the person unlocks it anyway, so the app cannot come back on its own. `dismiss_unlock_prompt()` clears the notification once the network starts after unlock. This does not replace a long-running foreground service; OEM battery policies may still delay delivery until the app is opened.
+**`GhalbolOnlineService`** keeps the process from unlock to log out, with a quiet notice (channel `ghalbol_online`, id 71003), so messages and calls arrive while the app is not on the screen or was swiped away. Its types are `remoteMessaging`, and `microphone` during a call; Play wants a declaration for each ([PLAY_STORE_LISTING.md](PLAY_STORE_LISTING.md)). When Android ends the process anyway and starts the service again, the identity is locked, so it posts the unlock notice instead. Opening the app again after a swipe makes a new activity in the same process: our own Java calls take it from `ghalbol_core::android_app`, not from `ndk_context`, and the app asks for the password. **`GhalbolBootReceiver`** (injected via `scripts/apply-android-ux-bridge.sh` into cargo-makepad’s Java sources) receives `BOOT_COMPLETED` and `MY_PACKAGE_REPLACED` and posts a firm notification (channel `ghalbol`, id 71002 = native `UNLOCK_ID`) whose tap opens the app. Android 10+ blocks apps from opening their own screen from the background, and the identity is locked until the person unlocks it anyway, so the app cannot come back on its own. `dismiss_unlock_prompt()` clears the notification once the network starts after unlock. OEM battery policies may still delay delivery until the app is opened.
 
 ---
 

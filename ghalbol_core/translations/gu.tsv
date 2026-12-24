@@ -33,12 +33,9 @@ remove	દૂર કરો
 share	આમંત્રણ શેર કરો
 paste	આમંત્રણ લિંક પેસ્ટ કરો
 paste_body	ghalbol:// અથવા https://ghalbol.com/connect/ લિંક પેસ્ટ કરો.
-add	સાર્વજનિક કી વડે સંપર્ક ઉમેરો
-add_body	મહેમાન યજમાનની સાર્વજનિક કી સાચવે છે. યજમાનને પહેલાં તમારી કીની જરૂર નથી.
 none	હજી કોઈ સંપર્ક નથી
 blocked	બ્લૉક કરેલા સંપર્કો
-blocked_empty	કોઈ બ્લૉક કરેલો સંપર્ક નથી. તમારી યાદીમાંના કોઈને બ્લૉક કરવા નીચે તેની સાર્વજનિક કી પેસ્ટ કરો.
-blocked_help	અનબ્લૉક કરવા નીચે સાર્વજનિક કી પેસ્ટ કરો અને બ્લૉક ચાલુ/બંધ પર ટૅપ કરો.
+blocked_empty	કોઈ બ્લૉક કરેલો સંપર્ક નથી.
 tap_to_resend	ફરી મોકલવા ટૅપ કરો
 decline	નકારો
 flip_camera	કૅમેરા ફેરવો
@@ -130,30 +127,21 @@ release_to_send	{time} · મોકલવા છોડો
 unmute	અનમ્યૂટ
 send_a_file	ફાઇલ મોકલો
 joining	જોડાય છે…
-contacts_pane_body	જેમની સાથે તમે ચેટ કરો છો તે લોકો. સાર્વજનિક કી વડે ઉમેરો, નામ બદલો અથવા દૂર કરો. બ્લૉક કરવું ફક્ત આ ડિવાઇસ પૂરતું છે.
-nav_contacts	સંપર્કો — સાર્વજનિક કી વડે ઉમેરો, નામ બદલો અથવા દૂર કરો
 nav_blocked	બ્લૉક કરેલા સંપર્કો — આ ડિવાઇસ પર તમે બ્લૉક કરેલા લોકો
 contacts_help_no_chat	એ સંપર્કનું નામ બદલવા કે દૂર કરવા પહેલાં તેની ચેટ ખોલો. નામ બદલવા દેખાતું નામમાં નવું નામ લખી સાચવો દબાવો; દૂર કરવા નામ ખાલી રાખી સાચવો દબાવો.
 contacts_help_open_chat	ખુલેલી ચેટ: {key}\nનામ બદલવા દેખાતું નામમાં નવું નામ લખો → સાચવો.\nદૂર કરવા નામ ખાલી કરો અને સાચવો.
-invite_pane_body	તમારું આમંત્રણ શેર કરો, જેથી મહેમાન તમારી સાર્વજનિક કી સાચવીને તમને કૉલ કરી શકે. તમને પહેલાં તેમની કીની જરૂર નથી.
 show_qr_invitation	QR આમંત્રણ બતાવો
 copy_invitation_link	આમંત્રણ લિંક કૉપિ કરો
 copy_public_key	સાર્વજનિક કી કૉપિ કરો
 join_someone	કોઈની સાથે જોડાઓ
-nav_paste_invite	આમંત્રણ લિંક અથવા ghalbol:// લિંક પેસ્ટ કરો
 nav_scan_invite	કૅમેરાથી આમંત્રણ QR સ્કૅન કરો
 nav_qr_picture	QR ચિત્રથી જોડાઓ — PNG અથવા JPEG
 your_qr_invitation	તમારું QR આમંત્રણ
-invite_qr_body	QR માં તમારું https://ghalbol.com આમંત્રણ છે (સાર્વજનિક કી અને દેખાતું નામ). બીજી વ્યક્તિ જોડાઓ પર ટૅપ કરીને આ કોડ સ્કૅન કરે અથવા લિંક પેસ્ટ કરે.
 copy_link	લિંક કૉપિ કરો
 invitation_link	આમંત્રણ લિંક
-scan_body	કૅમેરાને Ghal Bol આમંત્રણ QR (https://ghalbol.com/connect/… અથવા ghalbol://) તરફ રાખો. નીચે લાઇવ પ્રિવ્યૂ છે; આમંત્રણ વંચાય અથવા તમે પાછળ જાઓ ત્યાં સુધી સ્કૅનિંગ ચાલુ રહે છે.
 scan_again	ફરી સ્કૅન કરો
 choose_qr_picture	QR ચિત્ર પસંદ કરો
 pictures	ચિત્રો
-your_identity	તમારી ઓળખ
-identity_blurb	QR અને આમંત્રણ લિંકમાં તમારી ઓળખની સાર્વજનિક કી હોય છે — આઇપી સરનામાં નહીં. કોઈ તમને ઉમેરે પછી ઍપ તમને કોઓર્ડિનેશન સર્વર, એક જ Wi‑Fi, અથવા તમે તેમની સાથે જોડાઓ ત્યારે શોધી લે છે.
-identity_detail	નેમસ્પેસ: {namespace}\nઓળખ (આ શેર કરો):\n{key}
 display_name_title	આમંત્રણ પર દેખાતું નામ
 display_name_help	તમારો QR સ્કૅન કરનાર મહેમાનને દેખાતું વૈકલ્પિક નામ. આ ડિવાઇસ પર સચવાય છે.
 your_name_optional	તમારું નામ (વૈકલ્પિક)
@@ -174,7 +162,6 @@ current_password	હાલનો પાસવર્ડ
 new_password	નવો પાસવર્ડ
 confirm_new_password	નવો પાસવર્ડ ફરી લખો
 paste_keystore_backup	કીસ્ટોર JSON બૅકઅપ પેસ્ટ કરો
-public_key	સાર્વજનિક કી
 display_name	દેખાતું નામ
 custom_status	તમારું સ્ટેટસ
 status_available	ઉપલબ્ધ
@@ -397,3 +384,6 @@ report	ફરિયાદ કરો
 report_body	શું થયું તે {email} પર લખો. તમે આ વ્યક્તિને બ્લૉક પણ કરી શકો છો.
 problem_nav	Ghal Bol માં સમસ્યા આવી હતી — રિપોર્ટ મોકલો
 problem_body	ઍપ ક્યાં નિષ્ફળ ગઈ તે રિપોર્ટ જણાવે છે. તેમાં કોઈ સંદેશ, નામ કે કી નથી.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol ચાલુ છે — તમને સંદેશા અને કૉલ મળી શકે છે

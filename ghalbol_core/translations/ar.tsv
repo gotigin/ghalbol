@@ -37,12 +37,9 @@ remove	إزالة
 share	مشاركة الدعوة
 paste	لصق رابط الدعوة
 paste_body	الصق رابط ghalbol:// أو https://ghalbol.com/connect/.
-add	إضافة جهة اتصال بالمفتاح العام
-add_body	يحفظ الضيف المفتاح العام للمضيف. لا يحتاج المضيف إلى مفتاحك أولًا.
 none	لا توجد جهات اتصال بعد
 blocked	جهات الاتصال المحظورة
-blocked_empty	لا توجد جهات اتصال محظورة. الصق مفتاحًا عامًا أدناه لحظر شخص موجود في قائمتك.
-blocked_help	الصق مفتاحًا عامًا أدناه واضغط «تبديل الحظر» لإلغاء الحظر.
+blocked_empty	لا توجد جهات اتصال محظورة.
 tap_to_resend	اضغط لإعادة الإرسال
 decline	رفض
 flip_camera	قلب الكاميرا
@@ -138,34 +135,25 @@ release_to_send	{time} · أفلِت للإرسال
 unmute	إلغاء الكتم
 send_a_file	إرسال ملف
 joining	جارٍ الانضمام…
-contacts_pane_body	الأشخاص الذين تحادثهم. أضف بالمفتاح العام، أو أعد التسمية، أو أزل. الحظر يقتصر على هذا الجهاز.
-nav_contacts	جهات الاتصال — أضف أو أعد التسمية أو أزل بالمفتاح العام
 nav_blocked	جهات الاتصال المحظورة — أشخاص حظرتهم على هذا الجهاز
 contacts_help_no_chat	افتح محادثة أولًا لإعادة تسمية جهة الاتصال تلك أو إزالتها. اكتب اسمًا جديدًا في «الاسم المعروض» ثم اضغط «حفظ» لإعادة التسمية؛ اترك الاسم فارغًا واضغط «حفظ» للإزالة.
 contacts_help_open_chat	المحادثة المفتوحة: {key}\nاكتب اسمًا جديدًا في «الاسم المعروض» ← «حفظ» لإعادة التسمية.\nامسح الاسم واضغط «حفظ» للإزالة.
 
 # ——— Invite ———
-invite_pane_body	شارك دعوتك ليحفظ الضيف مفتاحك العام ويتصل بك. لا تحتاج إلى مفتاحه أولًا.
 show_qr_invitation	عرض دعوة QR
 copy_invitation_link	نسخ رابط الدعوة
 copy_public_key	نسخ المفتاح العام
 join_someone	الانضمام إلى شخص
-nav_paste_invite	لصق رابط دعوة أو عنوان ghalbol://
 nav_scan_invite	مسح رمز QR للدعوة بالكاميرا
 nav_qr_picture	الانضمام من صورة QR — PNG أو JPEG
 your_qr_invitation	دعوة QR الخاصة بك
-invite_qr_body	يحمل رمز QR دعوتك على https://ghalbol.com (المفتاح العام والاسم المعروض). يضغط الشخص الآخر «انضمام» ويمسح هذا الرمز، أو يلصق الرابط.
 copy_link	نسخ الرابط
 invitation_link	رابط الدعوة
-scan_body	وجّه الكاميرا نحو رمز QR لدعوة Ghal Bol (https://ghalbol.com/connect/… أو ghalbol://). المعاينة المباشرة أدناه؛ يستمر المسح حتى تُقرأ دعوة أو تضغط «رجوع».
 scan_again	المسح مرة أخرى
 choose_qr_picture	اختر صورة QR
 pictures	الصور
 
 # ——— Settings ———
-your_identity	هويتك
-identity_blurb	رمز QR وروابط الدعوة تحمل المفتاح العام لهويتك — لا عناوين IP. بعد أن يضيفك أحد، يجدك التطبيق عبر خادم التنسيق أو شبكة Wi‑Fi نفسها أو عندما تتصل أنت به.
-identity_detail	مساحة الاسم: {namespace}\nالهوية (شاركها):\n{key}
 display_name_title	الاسم المعروض في الدعوات
 display_name_help	اسم اختياري يراه الضيوف عند مسح رمز QR الخاص بك. يُحفظ على هذا الجهاز.
 your_name_optional	اسمك (اختياري)
@@ -186,7 +174,6 @@ current_password	كلمة المرور الحالية
 new_password	كلمة المرور الجديدة
 confirm_new_password	تأكيد كلمة المرور الجديدة
 paste_keystore_backup	الصق نسخة JSON الاحتياطية لمخزن المفاتيح
-public_key	المفتاح العام
 display_name	الاسم المعروض
 custom_status	حالة مخصصة
 status_available	متاح
@@ -419,3 +406,6 @@ report	إبلاغ
 report_body	اكتب إلى {email} ما حدث. يمكنك أيضًا حظر هذا الشخص.
 problem_nav	واجه Ghal Bol مشكلة — أرسل تقريرًا
 problem_body	يوضح التقرير أين تعطل التطبيق. لا يحتوي على رسائل أو أسماء أو مفاتيح.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol يعمل — يمكنك تلقي الرسائل والمكالمات

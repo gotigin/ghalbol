@@ -1,0 +1,32 @@
+{
+  "com.ghalbol": {
+    "03d3856e6be336307e9a45268449d10d8c44ff2aa90649121e87a438f21f94eb19": [
+      {
+        "created_at_ms": 1798125221221,
+        "delivery": "read",
+        "local_id": "395ba8a5b52786b77d623eddbc9b023b",
+        "message_id": "395ba8a5b52786b77d623eddbc9b023b",
+        "outgoing": true,
+        "text": "Hello Asha 👋 नमस्ते"
+      },
+      {
+        "created_at_ms": 1798125281221,
+        "delivery": "pending",
+        "from": "16Uiu2HAmStgP7zB4HL4J35vRsR2ud8x52BsBCWNgpKe29mVDirCG",
+        "local_id": "bg-1798125281221-66",
+        "message_id": "0064a7078f363db4cb552be206c0cf36",
+        "outgoing": false,
+        "read_ack_sent": true,
+        "text": "Hi! See you at the river."
+      },
+      {
+        "created_at_ms": 1798125341221,
+        "delivery": "pending",
+        "local_id": "348e30e641c0e1aee757af9ae39fca92",
+        "message_id": "348e30e641c0e1aee757af9ae39fca92",
+        "outgoing": true,
+        "text": "On my way\nसाथ में चाय ☕"
+      }
+    ]
+  }
+}

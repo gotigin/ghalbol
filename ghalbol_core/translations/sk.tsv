@@ -37,12 +37,9 @@ remove	Odstrániť
 share	Zdieľať pozvánku
 paste	Vložiť odkaz na pozvánku
 paste_body	Vložte odkaz ghalbol:// alebo https://ghalbol.com/connect/.
-add	Pridať kontakt podľa verejného kľúča
-add_body	Hosť si uloží verejný kľúč hostiteľa. Hostiteľ nepotrebuje najprv ten váš.
 none	Zatiaľ žiadne kontakty
 blocked	Blokované kontakty
-blocked_empty	Žiadne blokované kontakty. Nižšie vložte verejný kľúč a zablokujte niekoho, kto už je vo vašom zozname.
-blocked_help	Nižšie vložte verejný kľúč a ťuknutím na Prepnúť blokovanie ho odblokujte.
+blocked_empty	Žiadne blokované kontakty.
 tap_to_resend	Ťuknutím odošlete znova
 decline	Odmietnuť
 flip_camera	Otočiť kameru
@@ -138,34 +135,25 @@ release_to_send	{time} · pustite na odoslanie
 unmute	Zrušiť stlmenie
 send_a_file	Odoslať súbor
 joining	Pripájanie…
-contacts_pane_body	Ľudia, s ktorými chatujete. Pridávajte podľa verejného kľúča, premenúvajte alebo odstraňujte. Blokovanie platí len na tomto zariadení.
-nav_contacts	Kontakty — pridanie, premenovanie alebo odstránenie podľa verejného kľúča
 nav_blocked	Blokované kontakty — ľudia, ktorých ste na tomto zariadení zablokovali
 contacts_help_no_chat	Ak chcete kontakt premenovať alebo odstrániť, najprv otvorte jeho chat. Napíšte nové meno do poľa Zobrazované meno a dajte Uložiť; na odstránenie nechajte meno prázdne a dajte Uložiť.
 contacts_help_open_chat	Otvorený chat: {key}\nNapíšte nové meno do poľa Zobrazované meno → Uložiť na premenovanie.\nVymažte meno a dajte Uložiť na odstránenie.
 
 # ——— Invite ———
-invite_pane_body	Zdieľajte svoju pozvánku, aby si hosť mohol uložiť váš verejný kľúč a zavolať vám. Jeho kľúč najprv nepotrebujete.
 show_qr_invitation	Zobraziť QR pozvánku
 copy_invitation_link	Kopírovať odkaz na pozvánku
 copy_public_key	Kopírovať verejný kľúč
 join_someone	Pripojiť sa k niekomu
-nav_paste_invite	Vložiť odkaz na pozvánku alebo URI ghalbol://
 nav_scan_invite	Naskenovať QR pozvánku fotoaparátom
 nav_qr_picture	Pripojiť sa z obrázka s QR — PNG alebo JPEG
 your_qr_invitation	Vaša QR pozvánka
-invite_qr_body	QR kód obsahuje vašu pozvánku https://ghalbol.com (verejný kľúč a zobrazované meno). Druhá osoba ťukne na Pripojiť sa a naskenuje tento kód, alebo vloží odkaz.
 copy_link	Kopírovať odkaz
 invitation_link	Odkaz na pozvánku
-scan_body	Namierte fotoaparát na QR pozvánku Ghal Bol (https://ghalbol.com/connect/… alebo ghalbol://). Živý náhľad je nižšie; skenovanie pokračuje, kým sa pozvánka nenačíta alebo nedáte Späť.
 scan_again	Skenovať znova
 choose_qr_picture	Vyberte obrázok s QR kódom
 pictures	Obrázky
 
 # ——— Settings ———
-your_identity	Vaša identita
-identity_blurb	QR kódy a odkazy na pozvánky obsahujú verejný kľúč vašej identity — nie IP adresy. Keď si vás niekto pridá, aplikácia vás nájde cez koordinačný server, rovnakú sieť Wi‑Fi alebo keď sa k nemu pripojíte.
-identity_detail	Menný priestor: {namespace}\nIdentita (zdieľajte ju):\n{key}
 display_name_title	Zobrazované meno v pozvánkach
 display_name_help	Voliteľné meno, ktoré hostia uvidia po naskenovaní vášho QR kódu. Ukladá sa na tomto zariadení.
 your_name_optional	Vaše meno (voliteľné)
@@ -186,7 +174,6 @@ current_password	Súčasné heslo
 new_password	Nové heslo
 confirm_new_password	Potvrďte nové heslo
 paste_keystore_backup	Vložte zálohu úložiska kľúčov (JSON)
-public_key	Verejný kľúč
 display_name	Zobrazované meno
 custom_status	Vlastný stav
 status_available	Dostupný
@@ -419,3 +406,6 @@ report	Nahlásiť
 report_body	Napíšte na {email}, čo sa stalo. Túto osobu môžete aj zablokovať.
 problem_nav	Ghal Bol mal problém — odoslať hlásenie
 problem_body	Hlásenie hovorí, kde aplikácia zlyhala. Neobsahuje správy, mená ani kľúče.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol je zapnutý — môžete prijímať správy a hovory
