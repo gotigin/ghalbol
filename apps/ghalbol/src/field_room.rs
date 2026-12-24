@@ -32,17 +32,25 @@ impl App {
     /// window are above the keyboard.
     pub(crate) fn make_room_for_field(&mut self, cx: &mut Cx, free: f64) {
         let searching = cx.has_key_focus(self.ui.text_input(cx, ids!(search_input)).area());
-        let sheet_button = !self.keyboard_up || free >= MIN_HEIGHT_FOR_SHEET_BUTTON;
         for (id, shown) in [
             (ids!(roster_actions), !(self.cramped && searching)),
             (ids!(sheet_back_row), !self.cramped),
-            (ids!(sheet_action), sheet_button),
         ] {
             self.ui.widget(cx, id).set_visible(cx, shown);
         }
+        self.show_sheet_button(cx, free);
         self.apply_shell_layout(cx);
         self.field_draws = if self.keyboard_up { SETTLE_DRAWS } else { 0 };
         self.ui.redraw(cx);
+    }
+
+    /// A page that is a list to choose from has no button at the bottom.
+    pub(crate) fn show_sheet_button(&mut self, cx: &mut Cx, free: f64) {
+        let is_list = matches!(self.page.as_str(), "contacts" | "blocked" | "lang");
+        let room = !self.keyboard_up || free >= MIN_HEIGHT_FOR_SHEET_BUTTON;
+        self.ui
+            .widget(cx, ids!(sheet_action))
+            .set_visible(cx, room && !is_list);
     }
 
     /// After a draw: scroll the page so that the field in use is on it.

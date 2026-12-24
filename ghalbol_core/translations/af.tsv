@@ -23,6 +23,7 @@ accept	Aanvaar
 mute	Demp
 end_call	Beëindig oproep
 block	Blokkeer
+unblock	Deblokkeer
 voice_note	Stemnota
 choose_file_short	Kies lêer
 send	Stuur
@@ -65,7 +66,6 @@ back	Terug
 join_go	Sluit aan
 add_go	Voeg kontak by
 add_short	Voeg by
-toggle	Wissel blokkering
 refresh	Herlaai
 show_key	Wys sleutel
 save	Stoor rugsteun
@@ -139,8 +139,6 @@ unmute	Ontdemp
 send_a_file	Stuur ’n lêer
 joining	Sluit tans aan…
 nav_blocked	Geblokkeerde kontakte — mense wat jy op hierdie toestel geblokkeer het
-contacts_help_no_chat	Maak eers ’n klets oop om daardie kontak te hernoem of te verwyder. Tik ’n nuwe naam in Vertoonnaam en dan Stoor om te hernoem; laat die naam leeg en Stoor om te verwyder.
-contacts_help_open_chat	Oop klets: {key}\nTik ’n nuwe naam in Vertoonnaam → Stoor om te hernoem.\nMaak die naam leeg en Stoor om te verwyder.
 
 # ——— Invite ———
 show_qr_invitation	Wys QR-uitnodiging
@@ -264,11 +262,7 @@ msg_could_not_start_join	Kon nie aansluiting begin nie.
 msg_joined	Aangesluit by {key}
 msg_contact_added	Kontak bygevoeg
 msg_added	Bygevoeg
-msg_removed	Verwyder
-msg_renamed	Hernoem
 msg_blocked	Geblokkeer
-msg_unblocked	Gedeblokkeer
-msg_open_chat_first	Maak eers ’n klets oop en hernoem of verwyder dan daardie kontak.
 msg_invitation_link_empty	Die uitnodigingskakel is leeg.
 msg_own_invitation	Dit is jou eie uitnodiging. Stuur dit vir die persoon met wie jy wil gesels.
 msg_invitation_copied	Uitnodiging gekopieer

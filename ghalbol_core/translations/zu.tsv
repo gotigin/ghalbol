@@ -23,6 +23,7 @@ accept	Yamukela
 mute	Thulisa
 end_call	Qeda ikholi
 block	Vimba
+unblock	Yeka ukuvimba
 voice_note	Inothi lezwi
 choose_file_short	Khetha ifayela
 send	Thumela
@@ -65,7 +66,6 @@ back	Emuva
 join_go	Joyina
 add_go	Engeza oxhumana naye
 add_short	Engeza
-toggle	Vimba/vula
 refresh	Vuselela
 show_key	Bonisa ukhiye
 save	Londoloza isipele
@@ -139,8 +139,6 @@ unmute	Susa ukuthulisa
 send_a_file	Thumela ifayela
 joining	Kuyajoyinwa…
 nav_blocked	Oxhumana nabo abavinjiwe — abantu obavimbile kule divayisi
-contacts_help_no_chat	Vula ingxoxo kuqala ukuze uqambe kabusha noma ususe lowo oxhumana naye. Thayipha igama elisha ku-Igama lokubonisa, bese u-Londoloza ukuze uqambe kabusha; shiya igama lingenalutho bese u-Londoloza ukuze ususe.
-contacts_help_open_chat	Ingxoxo evuliwe: {key}\nThayipha igama elisha ku-Igama lokubonisa → Londoloza ukuze uqambe kabusha.\nSula igama bese u-Londoloza ukuze ususe.
 
 # ——— Invite ———
 show_qr_invitation	Bonisa isimemo se-QR
@@ -264,11 +262,7 @@ msg_could_not_start_join	Ayikwazanga ukuqala ukujoyina.
 msg_joined	Ujoyine {key}
 msg_contact_added	Oxhumana naye wengeziwe
 msg_added	Kwengeziwe
-msg_removed	Kususiwe
-msg_renamed	Kuqanjwe kabusha
 msg_blocked	Uvinjiwe
-msg_unblocked	Akasavinjiwe
-msg_open_chat_first	Vula ingxoxo kuqala, bese uqamba kabusha noma ususa lowo oxhumana naye.
 msg_invitation_link_empty	Ilinki yesimemo ayinalutho.
 msg_own_invitation	Lesi yisimemo sakho. Sithumele umuntu ofuna ukukhuluma naye.
 msg_invitation_copied	Isimemo sikopishiwe

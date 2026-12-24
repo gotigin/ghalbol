@@ -21,6 +21,7 @@ accept	Tanggapin
 mute	I-mute
 end_call	Tapusin
 block	I-block
+unblock	I-unblock
 voice_note	Mensaheng boses
 choose_file_short	Pumili ng file
 send	Ipadala
@@ -61,7 +62,6 @@ back	Bumalik
 join_go	Sumali
 add_go	Idagdag ang contact
 add_short	Idagdag
-toggle	I-block/I-unblock
 refresh	I-refresh
 show_key	Ipakita ang key
 save	I-save ang backup
@@ -131,8 +131,6 @@ unmute	I-unmute
 send_a_file	Magpadala ng file
 joining	Sumasali…
 nav_blocked	Mga naka-block na contact — mga taong na-block mo sa device na ito
-contacts_help_no_chat	Magbukas muna ng chat para palitan ang pangalan o alisin ang contact na iyon. Mag-type ng bagong pangalan sa Pangalang ipinapakita, saka I-save para palitan; burahin ang pangalan at I-save para alisin.
-contacts_help_open_chat	Bukas na chat: {key}\nMag-type ng bagong pangalan sa Pangalang ipinapakita → I-save para palitan.\nBurahin ang pangalan at I-save para alisin.
 show_qr_invitation	Ipakita ang QR na imbitasyon
 copy_invitation_link	Kopyahin ang link ng imbitasyon
 copy_public_key	Kopyahin ang pampublikong key
@@ -246,11 +244,7 @@ msg_could_not_start_join	Hindi masimulan ang pagsali.
 msg_joined	Sumali kay {key}
 msg_contact_added	Naidagdag ang contact
 msg_added	Naidagdag
-msg_removed	Naalis
-msg_renamed	Napalitan ang pangalan
 msg_blocked	Na-block
-msg_unblocked	Na-unblock
-msg_open_chat_first	Magbukas muna ng chat, saka palitan ang pangalan o alisin ang contact na iyon.
 msg_invitation_link_empty	Walang laman ang link ng imbitasyon.
 msg_own_invitation	Ito ang sarili mong imbitasyon. Ipadala ito sa taong gusto mong kausapin.
 msg_invitation_copied	Nakopya ang imbitasyon

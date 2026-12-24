@@ -23,6 +23,7 @@ accept	स्वीकारें
 mute	म्यूट
 end_call	कॉल समाप्त
 block	ब्लॉक करें
+unblock	अनब्लॉक करें
 voice_note	वॉइस नोट
 choose_file_short	फ़ाइल चुनें
 send	भेजें
@@ -65,7 +66,6 @@ back	वापस
 join_go	जुड़ें
 add_go	संपर्क जोड़ें
 add_short	जोड़ें
-toggle	ब्लॉक बदलें
 refresh	ताज़ा करें
 show_key	कुंजी दिखाएँ
 save	बैकअप सहेजें
@@ -139,8 +139,6 @@ unmute	अनम्यूट
 send_a_file	फ़ाइल भेजें
 joining	जुड़ रहे हैं…
 nav_blocked	ब्लॉक किए गए संपर्क — जिन्हें आपने इस डिवाइस पर ब्लॉक किया
-contacts_help_no_chat	उस संपर्क का नाम बदलने या उसे हटाने के लिए पहले उसकी चैट खोलें। प्रदर्शित नाम में नया नाम लिखें, फिर नाम बदलने के लिए सहेजें दबाएँ; हटाने के लिए नाम खाली छोड़कर सहेजें दबाएँ।
-contacts_help_open_chat	खुली चैट: {key}\nनाम बदलने के लिए प्रदर्शित नाम में नया नाम लिखें → सहेजें।\nहटाने के लिए नाम मिटाएँ और सहेजें।
 
 # ——— Invite ———
 show_qr_invitation	QR आमंत्रण दिखाएँ
@@ -264,11 +262,7 @@ msg_could_not_start_join	जुड़ना शुरू नहीं हो स
 msg_joined	{key} से जुड़ गए
 msg_contact_added	संपर्क जोड़ा गया
 msg_added	जोड़ा गया
-msg_removed	हटाया गया
-msg_renamed	नाम बदला गया
 msg_blocked	ब्लॉक किया गया
-msg_unblocked	अनब्लॉक किया गया
-msg_open_chat_first	पहले चैट खोलें, फिर उस संपर्क का नाम बदलें या उसे हटाएँ।
 msg_invitation_link_empty	आमंत्रण लिंक खाली है।
 msg_own_invitation	यह आपका अपना आमंत्रण है। इसे उस व्यक्ति को भेजें जिससे आप बात करना चाहते हैं।
 msg_invitation_copied	आमंत्रण कॉपी हो गया

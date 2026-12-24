@@ -104,7 +104,7 @@ pub struct App {
     session: Option<UnlockedSession>,
     #[rust]
     open_peer: String,
-    /// The contact that the open "contacts", "rename", "remove_contact" or "report" sheet is about.
+    /// The contact that the open "rename", "remove_contact" or "report" sheet is about.
     #[rust]
     sheet_peer: String,
     /// Frames until the name field of the "rename" sheet is drawn and can take the cursor.
@@ -204,6 +204,8 @@ pub struct App {
     seen_play: f64,
     #[rust]
     seen_lang: f64,
+    #[rust]
+    seen_person: f64,
     #[rust]
     seen_algo: f64,
     #[rust]
@@ -367,6 +369,10 @@ impl AppMain for App {
                     algo_line: "Algorithm: secp256k1"
                     algo_gen: 0
                     languages: []
+                    people: []
+                    people_action: ""
+                    person: ""
+                    person_gen: 0
                     // Words inside list templates; apply_language translates them.
                     t_download: "Download"
                     t_open: "Open"
@@ -565,6 +571,7 @@ impl App {
         // script (`on_click`) are the same.
         self.sync_open_chat(cx);
         self.sync_message_option(cx);
+        self.sync_person(cx);
         self.sync_play(cx);
         if let Event::Signal = event {
             // Pictures come up to 60 times a second: draw them without the full poll.

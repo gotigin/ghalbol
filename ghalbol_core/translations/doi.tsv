@@ -21,6 +21,7 @@ accept	मंजूर करो
 mute	म्यूट
 end_call	कॉल बंद करो
 block	ब्लॉक करो
+unblock	अनब्लॉक करो
 voice_note	वॉइस नोट
 choose_file_short	फाइल चुनो
 send	भेजो
@@ -61,7 +62,6 @@ back	वापस
 join_go	जुड़ो
 add_go	संपर्क जोड़ो
 add_short	जोड़ो
-toggle	ब्लॉक बदलो
 refresh	ताज़ा करो
 show_key	की दस्सो
 save	बैकअप सेव करो
@@ -131,8 +131,6 @@ unmute	अनम्यूट
 send_a_file	फाइल भेजो
 joining	जुड़ा करदा ऐ…
 nav_blocked	ब्लॉक कीते गेदे संपर्क — जिनेंगी तुसें इस डिवाइस पर ब्लॉक कीता
-contacts_help_no_chat	उस संपर्क दा नां बदलने जां उसगी हटाने आस्तै पैह्लें उसदी चैट खोह्लो। नां बदलने आस्तै «डिस्प्ले नां» च नमां नां लिखो ते «सेव करो» दबाओ; हटाने आस्तै नां खाली छोड़ियै «सेव करो» दबाओ।
-contacts_help_open_chat	खुल्ली दी चैट: {key}\n«डिस्प्ले नां» च नमां नां लिखो → नां बदलने आस्तै «सेव करो»।\nनां मटाइयै «सेव करो» दबाओ तां संपर्क हटी जाग।
 show_qr_invitation	QR न्योता दस्सो
 copy_invitation_link	न्योते दा लिंक कॉपी करो
 copy_public_key	पब्लिक की कॉपी करो
@@ -246,11 +244,7 @@ msg_could_not_start_join	जुड़ना शुरू नेईं होई 
 msg_joined	{key} कन्नै जुड़ी गे
 msg_contact_added	संपर्क जोड़ी दित्ता
 msg_added	जोड़ी दित्ता
-msg_removed	हटाई दित्ता
-msg_renamed	नां बदली दित्ता
 msg_blocked	ब्लॉक करी दित्ता
-msg_unblocked	अनब्लॉक करी दित्ता
-msg_open_chat_first	पैह्लें चैट खोह्लो, फ्ही उस संपर्क दा नां बदलो जां उसगी हटाओ।
 msg_invitation_link_empty	न्योते दा लिंक खाली ऐ।
 msg_own_invitation	एह् तुंदा अपना न्योता ऐ। जिसदे कन्नै गल्ल करना चांह्दे ओ, उसी भेजो।
 msg_invitation_copied	न्योता कॉपी होई गेआ

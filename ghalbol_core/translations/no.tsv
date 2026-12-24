@@ -23,6 +23,7 @@ accept	Svar
 mute	Lyd av
 end_call	Avslutt anrop
 block	Blokker
+unblock	Opphev blokkering
 voice_note	Talemelding
 choose_file_short	Velg fil
 send	Send
@@ -65,7 +66,6 @@ back	Tilbake
 join_go	Bli med
 add_go	Legg til kontakt
 add_short	Legg til
-toggle	Blokker/opphev
 refresh	Oppdater
 show_key	Vis nøkkel
 save	Lagre sikkerhetskopi
@@ -139,8 +139,6 @@ unmute	Lyd på
 send_a_file	Send en fil
 joining	Blir med…
 nav_blocked	Blokkerte kontakter — personer du har blokkert på denne enheten
-contacts_help_no_chat	Åpne en chat først for å gi kontakten nytt navn eller fjerne den. Skriv et nytt navn i Visningsnavn og trykk Lagre for å endre navnet; la navnet stå tomt og trykk Lagre for å fjerne.
-contacts_help_open_chat	Åpen chat: {key}\nSkriv et nytt navn i Visningsnavn → Lagre for å endre navnet.\nTøm navnet og trykk Lagre for å fjerne.
 
 # ——— Invite ———
 show_qr_invitation	Vis QR-invitasjon
@@ -264,11 +262,7 @@ msg_could_not_start_join	Kunne ikke starte tilkoblingen.
 msg_joined	Koblet til {key}
 msg_contact_added	Kontakt lagt til
 msg_added	Lagt til
-msg_removed	Fjernet
-msg_renamed	Navn endret
 msg_blocked	Blokkert
-msg_unblocked	Blokkering opphevet
-msg_open_chat_first	Åpne en chat først, og gi deretter kontakten nytt navn eller fjern den.
 msg_invitation_link_empty	Invitasjonslenken er tom.
 msg_own_invitation	Dette er din egen invitasjon. Send den til personen du vil snakke med.
 msg_invitation_copied	Invitasjonen er kopiert

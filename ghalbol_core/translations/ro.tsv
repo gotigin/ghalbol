@@ -21,6 +21,7 @@ accept	Răspunde
 mute	Fără sunet
 end_call	Închide
 block	Blochează contactul
+unblock	Deblochează
 voice_note	Mesaj vocal
 choose_file_short	Alege fișier
 send	Trimite
@@ -61,7 +62,6 @@ back	Înapoi
 join_go	Alătură-te
 add_go	Adaugă contact
 add_short	Adaugă
-toggle	Comută blocarea
 refresh	Reîmprospătează
 show_key	Afișează cheia
 save	Salvează copia
@@ -131,8 +131,6 @@ unmute	Pornește sunetul
 send_a_file	Trimite un fișier
 joining	Se alătură…
 nav_blocked	Contacte blocate — persoane pe care le-ai blocat pe acest dispozitiv
-contacts_help_no_chat	Deschide mai întâi un chat pentru a redenumi sau elimina acel contact. Scrie un nume nou la Nume afișat, apoi Salvează pentru a redenumi; lasă numele gol și Salvează pentru a elimina.
-contacts_help_open_chat	Chat deschis: {key}\nScrie un nume nou la Nume afișat → Salvează pentru a redenumi.\nȘterge numele și Salvează pentru a elimina.
 show_qr_invitation	Afișează invitația QR
 copy_invitation_link	Copiază linkul de invitație
 copy_public_key	Copiază cheia publică
@@ -246,11 +244,7 @@ msg_could_not_start_join	Alăturarea nu a putut porni.
 msg_joined	Te-ai alăturat: {key}
 msg_contact_added	Contact adăugat
 msg_added	Adăugat
-msg_removed	Eliminat
-msg_renamed	Redenumit
 msg_blocked	Blocat
-msg_unblocked	Deblocat
-msg_open_chat_first	Deschide mai întâi un chat, apoi redenumește sau elimină acel contact.
 msg_invitation_link_empty	Linkul de invitație este gol.
 msg_own_invitation	Aceasta este propria ta invitație. Trimite-o persoanei cu care vrei să vorbești.
 msg_invitation_copied	Invitație copiată

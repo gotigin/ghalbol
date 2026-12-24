@@ -23,6 +23,7 @@ accept	پذیرفتن
 mute	بی‌صدا
 end_call	پایان تماس
 block	مسدود کردن
+unblock	رفع مسدودی
 voice_note	پیام صوتی
 choose_file_short	انتخاب پرونده
 send	ارسال
@@ -65,7 +66,6 @@ back	بازگشت
 join_go	پیوستن
 add_go	افزودن مخاطب
 add_short	افزودن
-toggle	تغییر مسدودی
 refresh	تازه‌سازی
 show_key	نمایش کلید
 save	ذخیره پشتیبان
@@ -139,8 +139,6 @@ unmute	صدادار کردن
 send_a_file	ارسال پرونده
 joining	در حال پیوستن…
 nav_blocked	مخاطبان مسدودشده — کسانی که روی این دستگاه مسدود کرده‌اید
-contacts_help_no_chat	برای تغییر نام یا حذف یک مخاطب، ابتدا گفتگوی او را باز کنید. برای تغییر نام، نام تازه را در «نام نمایشی» بنویسید و «ذخیره» را بزنید؛ برای حذف، نام را خالی بگذارید و «ذخیره» را بزنید.
-contacts_help_open_chat	گفتگوی باز: {key}\nنام تازه را در «نام نمایشی» بنویسید ← «ذخیره» برای تغییر نام.\nنام را پاک کنید و «ذخیره» را بزنید تا حذف شود.
 
 # ——— Invite ———
 show_qr_invitation	نمایش دعوت QR
@@ -264,11 +262,7 @@ msg_could_not_start_join	پیوستن آغاز نشد.
 msg_joined	به {key} پیوستید
 msg_contact_added	مخاطب افزوده شد
 msg_added	افزوده شد
-msg_removed	حذف شد
-msg_renamed	نام تغییر کرد
 msg_blocked	مسدود شد
-msg_unblocked	رفع مسدودی شد
-msg_open_chat_first	ابتدا یک گفتگو را باز کنید، سپس نام آن مخاطب را تغییر دهید یا حذفش کنید.
 msg_invitation_link_empty	پیوند دعوت خالی است.
 msg_own_invitation	این دعوت خود شماست. آن را برای کسی بفرستید که می‌خواهید با او صحبت کنید.
 msg_invitation_copied	دعوت کپی شد

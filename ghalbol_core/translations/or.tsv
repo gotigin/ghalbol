@@ -21,6 +21,7 @@ accept	ଉଠାନ୍ତୁ
 mute	ମ୍ୟୁଟ୍
 end_call	କଲ୍ କାଟନ୍ତୁ
 block	ବ୍ଲକ୍
+unblock	ଅନବ୍ଲକ୍ କରନ୍ତୁ
 voice_note	ଭଏସ୍ ନୋଟ୍
 choose_file_short	ଫାଇଲ୍ ବାଛନ୍ତୁ
 send	ପଠାନ୍ତୁ
@@ -61,7 +62,6 @@ back	ପଛକୁ
 join_go	ଯୋଗ ଦିଅନ୍ତୁ
 add_go	ଯୋଗାଯୋଗ ଯୋଡ଼ନ୍ତୁ
 add_short	ଯୋଡ଼ନ୍ତୁ
-toggle	ବ୍ଲକ୍ ଅନ୍/ଅଫ୍
 refresh	ରିଫ୍ରେଶ
 show_key	କି ଦେଖାନ୍ତୁ
 save	ବ୍ୟାକଅପ୍ ସେଭ କରନ୍ତୁ
@@ -131,8 +131,6 @@ unmute	ଅନମ୍ୟୁଟ୍
 send_a_file	ଫାଇଲ୍ ପଠାନ୍ତୁ
 joining	ଯୋଗ ଦିଆଯାଉଛି…
 nav_blocked	ବ୍ଲକ୍ କରାଯାଇଥିବା ଯୋଗାଯୋଗ — ଏହି ଡିଭାଇସରେ ଆପଣ ବ୍ଲକ୍ କରିଥିବା ଲୋକ
-contacts_help_no_chat	କୌଣସି ଯୋଗାଯୋଗର ନାମ ବଦଳାଇବାକୁ କିମ୍ବା ହଟାଇବାକୁ ପ୍ରଥମେ ତାଙ୍କ ଚାଟ୍ ଖୋଲନ୍ତୁ। ନାମ ବଦଳାଇବାକୁ «ଡିସପ୍ଲେ ନାମ»ରେ ନୂଆ ନାମ ଲେଖି ସେଭ କରନ୍ତୁ; ହଟାଇବାକୁ ନାମ ଖାଲି ରଖି ସେଭ କରନ୍ତୁ।
-contacts_help_open_chat	ଖୋଲା ଚାଟ୍: {key}\nନାମ ବଦଳାଇବାକୁ «ଡିସପ୍ଲେ ନାମ»ରେ ନୂଆ ନାମ ଲେଖନ୍ତୁ → ସେଭ।\nହଟାଇବାକୁ ନାମ ଲିଭାଇ ସେଭ କରନ୍ତୁ।
 show_qr_invitation	QR ନିମନ୍ତ୍ରଣ ଦେଖାନ୍ତୁ
 copy_invitation_link	ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ କପି କରନ୍ତୁ
 copy_public_key	ପବ୍ଲିକ୍ କି କପି କରନ୍ତୁ
@@ -246,11 +244,7 @@ msg_could_not_start_join	ଯୋଗଦାନ ଆରମ୍ଭ କରିହେଲ�
 msg_joined	{key} ସହ ଯୋଗ ଦିଆଗଲା
 msg_contact_added	ଯୋଗାଯୋଗ ଯୋଡ଼ାଗଲା
 msg_added	ଯୋଡ଼ାଗଲା
-msg_removed	ହଟାଗଲା
-msg_renamed	ନାମ ବଦଳାଗଲା
 msg_blocked	ବ୍ଲକ୍ କରାଗଲା
-msg_unblocked	ଅନବ୍ଲକ୍ କରାଗଲା
-msg_open_chat_first	ପ୍ରଥମେ ଚାଟ୍ ଖୋଲନ୍ତୁ, ତା'ପରେ ସେହି ଯୋଗାଯୋଗର ନାମ ବଦଳାନ୍ତୁ କିମ୍ବା ହଟାନ୍ତୁ।
 msg_invitation_link_empty	ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ ଖାଲି ଅଛି।
 msg_own_invitation	ଏହା ଆପଣଙ୍କ ନିଜର ନିମନ୍ତ୍ରଣ। ଆପଣ ଯାହାଙ୍କ ସହ କଥା ହେବାକୁ ଚାହାଁନ୍ତି ତାଙ୍କୁ ପଠାନ୍ତୁ।
 msg_invitation_copied	ନିମନ୍ତ୍ରଣ କପି ହେଲା

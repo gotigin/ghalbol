@@ -23,6 +23,7 @@ accept	Prano
 mute	Hiq zërin
 end_call	Mbyll thirrjen
 block	Blloko
+unblock	Zhblloko
 voice_note	Mesazh zanor
 choose_file_short	Zgjidh skedar
 send	Dërgo
@@ -65,7 +66,6 @@ back	Prapa
 join_go	Bashkohu
 add_go	Shto kontaktin
 add_short	Shto
-toggle	Ndrysho bllokimin
 refresh	Rifresko
 show_key	Shfaq çelësin
 save	Ruaj kopjen rezervë
@@ -139,8 +139,6 @@ unmute	Rikthe zërin
 send_a_file	Dërgo një skedar
 joining	Po bashkohet…
 nav_blocked	Kontaktet e bllokuara — njerëz që ke bllokuar në këtë pajisje
-contacts_help_no_chat	Hap fillimisht një bisedë për ta riemërtuar ose hequr atë kontakt. Shkruaj një emër të ri te Emri i shfaqur, pastaj Ruaj për ta riemërtuar; lëre emrin bosh dhe Ruaj për ta hequr.
-contacts_help_open_chat	Biseda e hapur: {key}\nShkruaj një emër të ri te Emri i shfaqur → Ruaj për ta riemërtuar.\nFshi emrin dhe Ruaj për ta hequr.
 
 # ——— Invite ———
 show_qr_invitation	Shfaq ftesën QR
@@ -264,11 +262,7 @@ msg_could_not_start_join	Bashkimi nuk mund të nisej.
 msg_joined	U bashkove me {key}
 msg_contact_added	Kontakti u shtua
 msg_added	U shtua
-msg_removed	U hoq
-msg_renamed	U riemërtua
 msg_blocked	U bllokua
-msg_unblocked	U zhbllokua
-msg_open_chat_first	Hap fillimisht një bisedë, pastaj riemërto ose hiq atë kontakt.
 msg_invitation_link_empty	Lidhja e ftesës është bosh.
 msg_own_invitation	Kjo është ftesa juaj. Dërgojani personit me të cilin doni të flisni.
 msg_invitation_copied	Ftesa u kopjua

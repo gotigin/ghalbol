@@ -23,6 +23,7 @@ accept	Prihvati
 mute	Utišaj
 end_call	Završi poziv
 block	Blokiraj
+unblock	Odblokiraj
 voice_note	Glasovna poruka
 choose_file_short	Izaberi datoteku
 send	Pošalji
@@ -65,7 +66,6 @@ back	Nazad
 join_go	Pridruži se
 add_go	Dodaj kontakt
 add_short	Dodaj
-toggle	Blokiraj / odblokiraj
 refresh	Osvježi
 show_key	Prikaži ključ
 save	Sačuvaj kopiju
@@ -139,8 +139,6 @@ unmute	Uključi zvuk
 send_a_file	Pošalji datoteku
 joining	Pridruživanje…
 nav_blocked	Blokirani kontakti — osobe koje ste blokirali na ovom uređaju
-contacts_help_no_chat	Prvo otvorite razgovor da biste preimenovali ili uklonili taj kontakt. Upišite novo ime u Ime za prikaz, zatim Sačuvaj za preimenovanje; ostavite ime prazno i Sačuvaj za uklanjanje.
-contacts_help_open_chat	Otvoren razgovor: {key}\nUpišite novo ime u Ime za prikaz → Sačuvaj za preimenovanje.\nObrišite ime i Sačuvaj za uklanjanje.
 
 # ——— Invite ———
 show_qr_invitation	Prikaži QR pozivnicu
@@ -264,11 +262,7 @@ msg_could_not_start_join	Pridruživanje nije moguće pokrenuti.
 msg_joined	Pridruženo: {key}
 msg_contact_added	Kontakt dodan
 msg_added	Dodano
-msg_removed	Uklonjeno
-msg_renamed	Preimenovano
 msg_blocked	Blokirano
-msg_unblocked	Odblokirano
-msg_open_chat_first	Prvo otvorite razgovor, a zatim preimenujte ili uklonite taj kontakt.
 msg_invitation_link_empty	Link pozivnice je prazan.
 msg_own_invitation	Ovo je vaša vlastita pozivnica. Pošaljite je osobi s kojom želite razgovarati.
 msg_invitation_copied	Pozivnica kopirana

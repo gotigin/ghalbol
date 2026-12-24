@@ -23,6 +23,7 @@ accept	接听
 mute	静音
 end_call	挂断
 block	屏蔽
+unblock	取消屏蔽
 voice_note	语音消息
 choose_file_short	选择文件
 send	发送
@@ -65,7 +66,6 @@ back	返回
 join_go	加入
 add_go	添加联系人
 add_short	添加
-toggle	切换屏蔽
 refresh	刷新
 show_key	显示私钥
 save	保存备份
@@ -139,8 +139,6 @@ unmute	取消静音
 send_a_file	发送文件
 joining	正在加入…
 nav_blocked	已屏蔽的联系人 — 你在此设备上屏蔽的人
-contacts_help_no_chat	请先打开聊天，才能重命名或移除该联系人。在“显示名称”中输入新名称后点按“保存”即可重命名；清空名称后点按“保存”即可移除。
-contacts_help_open_chat	已打开聊天：{key}\n在“显示名称”中输入新名称 → 点按“保存”即可重命名。\n清空名称后点按“保存”即可移除。
 
 # ——— Invite ———
 show_qr_invitation	显示二维码邀请
@@ -264,11 +262,7 @@ msg_could_not_start_join	无法开始加入。
 msg_joined	已加入 {key}
 msg_contact_added	已添加联系人
 msg_added	已添加
-msg_removed	已移除
-msg_renamed	已重命名
 msg_blocked	已屏蔽
-msg_unblocked	已取消屏蔽
-msg_open_chat_first	请先打开聊天，然后再重命名或移除该联系人。
 msg_invitation_link_empty	邀请链接为空。
 msg_own_invitation	这是你自己的邀请。请把它发送给你想聊天的人。
 msg_invitation_copied	已复制邀请

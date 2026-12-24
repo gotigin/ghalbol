@@ -23,6 +23,7 @@ accept	ຮັບ​ສາຍ
 mute	ປິດ​ໄມ
 end_call	ວາງ​ສາຍ
 block	ບລັອກ
+unblock	ເຊົາ​ບລັອກ
 voice_note	ຂໍ້ຄວາມ​ສຽງ
 choose_file_short	ເລືອກ​ໄຟລ໌
 send	ສົ່ງ
@@ -65,7 +66,6 @@ back	ກັບຄືນ
 join_go	ເຂົ້າຮ່ວມ
 add_go	ເພີ່ມ​ລາຍຊື່
 add_short	ເພີ່ມ
-toggle	ສະຫຼັບ​ການ​ບລັອກ
 refresh	ໂຫຼດ​ຄືນ
 show_key	ສະແດງ​ກະແຈ
 save	ບັນທຶກ​ຂໍ້ມູນ​ສຳຮອງ
@@ -139,8 +139,6 @@ unmute	ເປີດ​ໄມ
 send_a_file	ສົ່ງ​ໄຟລ໌
 joining	ກຳລັງ​ເຂົ້າຮ່ວມ…
 nav_blocked	ລາຍຊື່​ທີ່​ບລັອກ — ຄົນ​ທີ່​ທ່ານ​ບລັອກ​ໃນ​ອຸປະກອນ​ນີ້
-contacts_help_no_chat	ເປີດ​ແຊັດ​ກ່ອນ​ເພື່ອ​ປ່ຽນ​ຊື່​ຫຼື​ລຶບ​ລາຍຊື່​ນັ້ນ ພິມ​ຊື່​ໃໝ່​ໃນ​ຊື່​ທີ່​ສະແດງ ແລ້ວ​ກົດ​ບັນທຶກ​ເພື່ອ​ປ່ຽນ​ຊື່ ປະ​ຊື່​ຫວ່າງ​ແລ້ວ​ກົດ​ບັນທຶກ​ເພື່ອ​ລຶບ
-contacts_help_open_chat	ແຊັດ​ທີ່​ເປີດ: {key}\nພິມ​ຊື່​ໃໝ່​ໃນ​ຊື່​ທີ່​ສະແດງ → ບັນທຶກ​ເພື່ອ​ປ່ຽນ​ຊື່\nລ້າງ​ຊື່​ແລ້ວ​ບັນທຶກ​ເພື່ອ​ລຶບ
 
 # ——— Invite ———
 show_qr_invitation	ສະແດງ QR ຄຳເຊີນ
@@ -264,11 +262,7 @@ msg_could_not_start_join	ບໍ່​ສາມາດ​ເລີ່ມ​ເຂ�
 msg_joined	ເຂົ້າຮ່ວມ {key} ແລ້ວ
 msg_contact_added	ເພີ່ມ​ລາຍຊື່​ແລ້ວ
 msg_added	ເພີ່ມ​ແລ້ວ
-msg_removed	ລຶບ​ແລ້ວ
-msg_renamed	ປ່ຽນ​ຊື່​ແລ້ວ
 msg_blocked	ບລັອກ​ແລ້ວ
-msg_unblocked	ເຊົາ​ບລັອກ​ແລ້ວ
-msg_open_chat_first	ເປີດ​ແຊັດ​ກ່ອນ ແລ້ວ​ຈຶ່ງ​ປ່ຽນ​ຊື່​ຫຼື​ລຶບ​ລາຍຊື່​ນັ້ນ
 msg_invitation_link_empty	ລິ້ງ​ຄຳເຊີນ​ຫວ່າງ​ເປົ່າ
 msg_own_invitation	ນີ້​ແມ່ນ​ຄຳເຊີນ​ຂອງ​ທ່ານ​ເອງ. ສົ່ງ​ໃຫ້​ຄົນ​ທີ່​ທ່ານ​ຢາກ​ລົມ​ນຳ.
 msg_invitation_copied	ສຳເນົາ​ຄຳເຊີນ​ແລ້ວ

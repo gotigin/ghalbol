@@ -23,6 +23,7 @@ accept	Amsa
 mute	Kashe murya
 end_call	Kashe kira
 block	Toshe
+unblock	Cire toshewa
 voice_note	Saƙon murya
 choose_file_short	Zaɓi fayil
 send	Aika
@@ -65,7 +66,6 @@ back	Baya
 join_go	Shiga
 add_go	Ƙara lamba
 add_short	Ƙara
-toggle	Toshe/cire toshe
 refresh	Sabunta
 show_key	Nuna maɓalli
 save	Ajiye madadi
@@ -139,8 +139,6 @@ unmute	Kunna murya
 send_a_file	Aika fayil
 joining	Ana shiga…
 nav_blocked	Lambobin da aka toshe — mutanen da ka toshe a wannan na'ura
-contacts_help_no_chat	Da farko buɗe hira don canza suna ko cire wannan lambar. Rubuta sabon suna a Sunan nuni, sannan Ajiye don canza suna; bar sunan babu komai ka Ajiye don cire.
-contacts_help_open_chat	Hira a buɗe: {key}\nRubuta sabon suna a Sunan nuni → Ajiye don canza suna.\nGoge sunan ka Ajiye don cire.
 
 # ——— Invite ———
 show_qr_invitation	Nuna gayyatar QR
@@ -264,11 +262,7 @@ msg_could_not_start_join	Ba a iya fara shiga ba.
 msg_joined	An shiga {key}
 msg_contact_added	An ƙara lambar sadarwa
 msg_added	An ƙara
-msg_removed	An cire
-msg_renamed	An canza suna
 msg_blocked	An toshe
-msg_unblocked	An cire toshewa
-msg_open_chat_first	Da farko buɗe hira, sannan ka canza suna ko cire wannan lambar.
 msg_invitation_link_empty	Hanyar gayyata babu komai.
 msg_own_invitation	Wannan gayyatarka ce. Aika ta ga wanda kake son magana da shi.
 msg_invitation_copied	An kwafi gayyata

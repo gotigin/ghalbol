@@ -21,6 +21,7 @@ accept	Derbyn
 mute	Tewi
 end_call	Gorffen galwad
 block	Rhwystro
+unblock	Dadrwystro
 voice_note	Nodyn llais
 choose_file_short	Dewis ffeil
 send	Anfon
@@ -61,7 +62,6 @@ back	Nôl
 join_go	Ymuno
 add_go	Ychwanegu cyswllt
 add_short	Ychwanegu
-toggle	Rhwystro/dadrwystro
 refresh	Adnewyddu
 show_key	Dangos allwedd
 save	Cadw copi wrth gefn
@@ -131,8 +131,6 @@ unmute	Dad-dewi
 send_a_file	Anfon ffeil
 joining	Yn ymuno…
 nav_blocked	Cysylltiadau wedi'u rhwystro — pobl rydych chi wedi'u rhwystro ar y ddyfais hon
-contacts_help_no_chat	Agorwch sgwrs yn gyntaf i ailenwi neu dynnu'r cyswllt hwnnw. Teipiwch enw newydd yn Enw dangos, yna Cadw i ailenwi; gadewch yr enw'n wag a Cadw i'w dynnu.
-contacts_help_open_chat	Sgwrs ar agor: {key}\nTeipiwch enw newydd yn Enw dangos → Cadw i ailenwi.\nCliriwch yr enw a Cadw i'w dynnu.
 show_qr_invitation	Dangos gwahoddiad QR
 copy_invitation_link	Copïo dolen gwahoddiad
 copy_public_key	Copïo allwedd gyhoeddus
@@ -246,11 +244,7 @@ msg_could_not_start_join	Doedd dim modd dechrau ymuno.
 msg_joined	Wedi ymuno â {key}
 msg_contact_added	Cyswllt wedi'i ychwanegu
 msg_added	Wedi'i ychwanegu
-msg_removed	Wedi'i dynnu
-msg_renamed	Wedi'i ailenwi
 msg_blocked	Wedi'i rwystro
-msg_unblocked	Wedi'i ddadrwystro
-msg_open_chat_first	Agorwch sgwrs yn gyntaf, yna ailenwch neu tynnwch y cyswllt hwnnw.
 msg_invitation_link_empty	Mae'r ddolen gwahoddiad yn wag.
 msg_own_invitation	Eich gwahoddiad chi eich hun yw hwn. Anfonwch ef at y person rydych am siarad ag ef.
 msg_invitation_copied	Gwahoddiad wedi'i gopïo

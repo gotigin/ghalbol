@@ -23,6 +23,7 @@ accept	Qəbul et
 mute	Səsi bağla
 end_call	Zəngi bitir
 block	Blokla
+unblock	Blokdan çıxar
 voice_note	Səsli mesaj
 choose_file_short	Fayl seç
 send	Göndər
@@ -65,7 +66,6 @@ back	Geri
 join_go	Qoşul
 add_go	Kontakt əlavə et
 add_short	Əlavə et
-toggle	Bloku dəyiş
 refresh	Yenilə
 show_key	Açarı göstər
 save	Ehtiyat nüsxəni saxla
@@ -139,8 +139,6 @@ unmute	Səsi aç
 send_a_file	Fayl göndər
 joining	Qoşulur…
 nav_blocked	Bloklanmış kontaktlar — bu cihazda blokladığınız şəxslər
-contacts_help_no_chat	Kontaktın adını dəyişmək və ya onu silmək üçün əvvəlcə onunla söhbəti açın. Ad dəyişmək üçün Görünən ad sahəsinə yeni ad yazıb Saxla düyməsinə toxunun; silmək üçün adı boş qoyub Saxla düyməsinə toxunun.
-contacts_help_open_chat	Açıq söhbət: {key}\nAd dəyişmək üçün Görünən ad sahəsinə yeni ad yazın → Saxla.\nSilmək üçün adı təmizləyin və Saxla düyməsinə toxunun.
 
 # ——— Invite ———
 show_qr_invitation	QR dəvəti göstər
@@ -264,11 +262,7 @@ msg_could_not_start_join	Qoşulmanı başlatmaq mümkün olmadı.
 msg_joined	Qoşuldunuz: {key}
 msg_contact_added	Kontakt əlavə edildi
 msg_added	Əlavə edildi
-msg_removed	Silindi
-msg_renamed	Adı dəyişdirildi
 msg_blocked	Bloklandı
-msg_unblocked	Blok açıldı
-msg_open_chat_first	Əvvəlcə söhbəti açın, sonra həmin kontaktın adını dəyişin və ya onu silin.
 msg_invitation_link_empty	Dəvət linki boşdur.
 msg_own_invitation	Bu, sizin öz dəvətinizdir. Onu danışmaq istədiyiniz şəxsə göndərin.
 msg_invitation_copied	Dəvət kopyalandı

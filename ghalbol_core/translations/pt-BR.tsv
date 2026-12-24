@@ -23,6 +23,7 @@ accept	Atender
 mute	Silenciar
 end_call	Encerrar
 block	Bloquear contato
+unblock	Desbloquear
 voice_note	Mensagem de voz
 choose_file_short	Escolher arquivo
 send	Enviar
@@ -65,7 +66,6 @@ back	Voltar
 join_go	Entrar
 add_go	Adicionar contato
 add_short	Adicionar
-toggle	Bloquear/desbloquear
 refresh	Atualizar
 show_key	Mostrar chave
 save	Salvar backup
@@ -139,8 +139,6 @@ unmute	Ativar som
 send_a_file	Enviar um arquivo
 joining	Entrando…
 nav_blocked	Contatos bloqueados — pessoas que você bloqueou neste dispositivo
-contacts_help_no_chat	Abra uma conversa primeiro para renomear ou remover esse contato. Digite um novo nome em Nome de exibição e toque em Salvar para renomear; deixe o nome vazio e toque em Salvar para remover.
-contacts_help_open_chat	Conversa aberta: {key}\nDigite um novo nome em Nome de exibição → Salvar para renomear.\nApague o nome e toque em Salvar para remover.
 
 # ——— Invite ———
 show_qr_invitation	Mostrar convite QR
@@ -264,11 +262,7 @@ msg_could_not_start_join	Não foi possível iniciar a entrada.
 msg_joined	Conectado a {key}
 msg_contact_added	Contato adicionado
 msg_added	Adicionado
-msg_removed	Removido
-msg_renamed	Renomeado
 msg_blocked	Bloqueado
-msg_unblocked	Desbloqueado
-msg_open_chat_first	Abra uma conversa primeiro e depois renomeie ou remova esse contato.
 msg_invitation_link_empty	O link de convite está vazio.
 msg_own_invitation	Este é o seu próprio convite. Envie-o para a pessoa com quem você quer conversar.
 msg_invitation_copied	Convite copiado

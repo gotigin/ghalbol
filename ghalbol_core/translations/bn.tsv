@@ -21,6 +21,7 @@ accept	ধরুন
 mute	মিউট
 end_call	কল কাটুন
 block	ব্লক
+unblock	আনব্লক
 voice_note	ভয়েস নোট
 choose_file_short	ফাইল বাছুন
 send	পাঠান
@@ -61,7 +62,6 @@ back	ফিরে যান
 join_go	যোগ দিন
 add_go	পরিচিতি যোগ করুন
 add_short	যোগ করুন
-toggle	ব্লক চালু/বন্ধ
 refresh	রিফ্রেশ
 show_key	কী দেখান
 save	ব্যাকআপ সেভ করুন
@@ -131,8 +131,6 @@ unmute	আনমিউট
 send_a_file	ফাইল পাঠান
 joining	যোগ দেওয়া হচ্ছে…
 nav_blocked	ব্লক করা পরিচিতি — এই ডিভাইসে যাঁদের ব্লক করেছেন
-contacts_help_no_chat	কোনো পরিচিতির নাম বদলাতে বা সরাতে আগে তাঁর চ্যাট খুলুন। নাম বদলাতে «প্রদর্শিত নাম»-এ নতুন নাম লিখে সেভ করুন; সরাতে নাম খালি রেখে সেভ করুন।
-contacts_help_open_chat	খোলা চ্যাট: {key}\nনাম বদলাতে «প্রদর্শিত নাম»-এ নতুন নাম লিখুন → সেভ।\nসরাতে নাম মুছে সেভ করুন।
 show_qr_invitation	QR আমন্ত্রণ দেখান
 copy_invitation_link	আমন্ত্রণ লিঙ্ক কপি করুন
 copy_public_key	পাবলিক কী কপি করুন
@@ -246,11 +244,7 @@ msg_could_not_start_join	যোগ দেওয়া শুরু করা য
 msg_joined	{key}-এর সঙ্গে যোগ দেওয়া হয়েছে
 msg_contact_added	পরিচিতি যোগ হয়েছে
 msg_added	যোগ হয়েছে
-msg_removed	সরানো হয়েছে
-msg_renamed	নাম বদলানো হয়েছে
 msg_blocked	ব্লক করা হয়েছে
-msg_unblocked	আনব্লক করা হয়েছে
-msg_open_chat_first	আগে চ্যাট খুলুন, তারপর সেই পরিচিতির নাম বদলান বা সরান।
 msg_invitation_link_empty	আমন্ত্রণ লিঙ্ক খালি।
 msg_own_invitation	এটি আপনার নিজের আমন্ত্রণ। যাঁর সঙ্গে কথা বলতে চান তাঁকে এটি পাঠান।
 msg_invitation_copied	আমন্ত্রণ কপি হয়েছে

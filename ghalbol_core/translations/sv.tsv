@@ -23,6 +23,7 @@ accept	Svara
 mute	Ljud av
 end_call	Avsluta samtal
 block	Blockera
+unblock	Avblockera
 voice_note	Röstmeddelande
 choose_file_short	Välj fil
 send	Skicka
@@ -65,7 +66,6 @@ back	Tillbaka
 join_go	Gå med
 add_go	Lägg till kontakt
 add_short	Lägg till
-toggle	Blockera/avblockera
 refresh	Uppdatera
 show_key	Visa nyckel
 save	Spara säkerhetskopia
@@ -139,8 +139,6 @@ unmute	Ljud på
 send_a_file	Skicka en fil
 joining	Går med…
 nav_blocked	Blockerade kontakter — personer du har blockerat på den här enheten
-contacts_help_no_chat	Öppna först en chatt för att byta namn på eller ta bort den kontakten. Skriv ett nytt namn i Visningsnamn och tryck Spara för att byta namn; lämna namnet tomt och tryck Spara för att ta bort.
-contacts_help_open_chat	Öppen chatt: {key}\nSkriv ett nytt namn i Visningsnamn → Spara för att byta namn.\nTöm namnet och tryck Spara för att ta bort.
 
 # ——— Invite ———
 show_qr_invitation	Visa QR-inbjudan
@@ -264,11 +262,7 @@ msg_could_not_start_join	Kunde inte börja gå med.
 msg_joined	Ansluten till {key}
 msg_contact_added	Kontakt tillagd
 msg_added	Tillagd
-msg_removed	Borttagen
-msg_renamed	Namnet ändrat
 msg_blocked	Blockerad
-msg_unblocked	Avblockerad
-msg_open_chat_first	Öppna en chatt först och byt sedan namn på eller ta bort kontakten.
 msg_invitation_link_empty	Inbjudningslänken är tom.
 msg_own_invitation	Det här är din egen inbjudan. Skicka den till personen du vill prata med.
 msg_invitation_copied	Inbjudan kopierad

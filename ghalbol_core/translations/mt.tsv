@@ -23,6 +23,7 @@ accept	Aċċetta
 mute	Itfi l-ħoss
 end_call	Agħlaq is-sejħa
 block	Imblokka
+unblock	Neħħi l-imblokk
 voice_note	Nota bil-vuċi
 choose_file_short	Agħżel fajl
 send	Ibgħat
@@ -65,7 +66,6 @@ back	Lura
 join_go	Ingħaqad
 add_go	Żid kuntatt
 add_short	Żid
-toggle	Aqleb l-imblokk
 refresh	Aġġorna
 show_key	Uri ċ-ċavetta
 save	Salva l-backup
@@ -139,8 +139,6 @@ unmute	Ixgħel il-ħoss
 send_a_file	Ibgħat fajl
 joining	Qed jingħaqad…
 nav_blocked	Kuntatti mblukkati — nies li imblukkajt fuq dan l-apparat
-contacts_help_no_chat	L-ewwel iftaħ chat biex tibdel l-isem jew tneħħi dak il-kuntatt. Ikteb isem ġdid f'Isem muri, imbagħad Salva biex tibdel l-isem; ħalli l-isem vojt u Salva biex tneħħi.
-contacts_help_open_chat	Chat miftuħ: {key}\nIkteb isem ġdid f'Isem muri → Salva biex tibdel l-isem.\nĦassar l-isem u Salva biex tneħħi.
 
 # ——— Invite ———
 show_qr_invitation	Uri l-istedina QR
@@ -264,11 +262,7 @@ msg_could_not_start_join	L-għaqda ma setgħetx tibda.
 msg_joined	Ingħaqadt ma' {key}
 msg_contact_added	Kuntatt miżjud
 msg_added	Miżjud
-msg_removed	Imneħħi
-msg_renamed	L-isem inbidel
 msg_blocked	Imblukkat
-msg_unblocked	L-imblokk tneħħa
-msg_open_chat_first	L-ewwel iftaħ chat, imbagħad ibdel l-isem jew neħħi dak il-kuntatt.
 msg_invitation_link_empty	Il-link tal-istedina huwa vojt.
 msg_own_invitation	Din hija l-istedina tiegħek stess. Ibgħatha lill-persuna li trid titkellem magħha.
 msg_invitation_copied	L-istedina ġiet ikkupjata

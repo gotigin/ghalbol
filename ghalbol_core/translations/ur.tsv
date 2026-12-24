@@ -21,6 +21,7 @@ accept	قبول کریں
 mute	خاموش
 end_call	کال ختم کریں
 block	بلاک
+unblock	ان بلاک کریں
 voice_note	وائس نوٹ
 choose_file_short	فائل منتخب کریں
 send	بھیجیں
@@ -61,7 +62,6 @@ back	واپس
 join_go	شامل ہوں
 add_go	رابطہ شامل کریں
 add_short	شامل کریں
-toggle	بلاک آن/آف
 refresh	تازہ کریں
 show_key	کلید دکھائیں
 save	بیک اپ محفوظ کریں
@@ -131,8 +131,6 @@ unmute	آواز کھولیں
 send_a_file	فائل بھیجیں
 joining	شامل ہو رہا ہے…
 nav_blocked	بلاک شدہ رابطے — وہ لوگ جنہیں آپ نے اس ڈیوائس پر بلاک کیا
-contacts_help_no_chat	اس رابطے کا نام بدلنے یا ہٹانے کے لیے پہلے اس کی چیٹ کھولیں۔ نام بدلنے کے لیے ڈسپلے نام میں نیا نام لکھ کر محفوظ کریں دبائیں؛ ہٹانے کے لیے نام خالی چھوڑ کر محفوظ کریں دبائیں۔
-contacts_help_open_chat	کھلی چیٹ: {key}\nنام بدلنے کے لیے ڈسپلے نام میں نیا نام لکھیں ← محفوظ کریں۔\nہٹانے کے لیے نام مٹائیں اور محفوظ کریں۔
 show_qr_invitation	QR دعوت نامہ دکھائیں
 copy_invitation_link	دعوت کا لنک کاپی کریں
 copy_public_key	عوامی کلید کاپی کریں
@@ -246,11 +244,7 @@ msg_could_not_start_join	شامل ہونے کا عمل شروع نہیں ہو س
 msg_joined	{key} سے جڑ گئے
 msg_contact_added	رابطہ شامل ہو گیا
 msg_added	شامل ہو گیا
-msg_removed	ہٹا دیا گیا
-msg_renamed	نام بدل دیا گیا
 msg_blocked	بلاک کر دیا
-msg_unblocked	ان بلاک کر دیا
-msg_open_chat_first	پہلے چیٹ کھولیں، پھر اس رابطے کا نام بدلیں یا اسے ہٹائیں۔
 msg_invitation_link_empty	دعوت کا لنک خالی ہے۔
 msg_own_invitation	یہ آپ کا اپنا دعوت نامہ ہے۔ اسے اس شخص کو بھیجیں جس سے آپ بات کرنا چاہتے ہیں۔
 msg_invitation_copied	دعوت نامہ کاپی ہو گیا

@@ -23,6 +23,7 @@ accept	قبول
 mute	كتم
 end_call	إنهاء المكالمة
 block	حظر
+unblock	إلغاء الحظر
 voice_note	رسالة صوتية
 choose_file_short	اختيار ملف
 send	إرسال
@@ -65,7 +66,6 @@ back	رجوع
 join_go	انضمام
 add_go	إضافة جهة اتصال
 add_short	إضافة
-toggle	تبديل الحظر
 refresh	تحديث
 show_key	عرض المفتاح
 save	حفظ النسخة الاحتياطية
@@ -139,8 +139,6 @@ unmute	إلغاء الكتم
 send_a_file	إرسال ملف
 joining	جارٍ الانضمام…
 nav_blocked	جهات الاتصال المحظورة — أشخاص حظرتهم على هذا الجهاز
-contacts_help_no_chat	افتح محادثة أولًا لإعادة تسمية جهة الاتصال تلك أو إزالتها. اكتب اسمًا جديدًا في «الاسم المعروض» ثم اضغط «حفظ» لإعادة التسمية؛ اترك الاسم فارغًا واضغط «حفظ» للإزالة.
-contacts_help_open_chat	المحادثة المفتوحة: {key}\nاكتب اسمًا جديدًا في «الاسم المعروض» ← «حفظ» لإعادة التسمية.\nامسح الاسم واضغط «حفظ» للإزالة.
 
 # ——— Invite ———
 show_qr_invitation	عرض دعوة QR
@@ -264,11 +262,7 @@ msg_could_not_start_join	تعذّر بدء الانضمام.
 msg_joined	تم الانضمام إلى {key}
 msg_contact_added	تمت إضافة جهة الاتصال
 msg_added	تمت الإضافة
-msg_removed	تمت الإزالة
-msg_renamed	تمت إعادة التسمية
 msg_blocked	تم الحظر
-msg_unblocked	تم إلغاء الحظر
-msg_open_chat_first	افتح محادثة أولًا، ثم أعد تسمية جهة الاتصال تلك أو أزلها.
 msg_invitation_link_empty	رابط الدعوة فارغ.
 msg_own_invitation	هذه دعوتك أنت. أرسلها إلى الشخص الذي تريد التحدث معه.
 msg_invitation_copied	تم نسخ الدعوة

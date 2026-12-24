@@ -21,6 +21,7 @@ accept	उठावव
 mute	म्यूट
 end_call	कॉल काटव
 block	ब्लॉक करव
+unblock	अनब्लॉक करव
 voice_note	वॉइस नोट
 choose_file_short	फाइल चुनव
 send	भेजव
@@ -61,7 +62,6 @@ back	पाछू
 join_go	जुड़व
 add_go	संपर्क जोड़व
 add_short	जोड़व
-toggle	ब्लॉक बदलव
 refresh	ताजा करव
 show_key	चाबी देखावव
 save	बैकअप सहेजव
@@ -131,8 +131,6 @@ unmute	म्यूट हटावव
 send_a_file	फाइल भेजव
 joining	जुड़त हे…
 nav_blocked	ब्लॉक करे संपर्क — जेमन ला तुमन ए डिवाइस म ब्लॉक करे हव
-contacts_help_no_chat	नाव बदले या संपर्क हटाए बर पहिली ओकर चैट खोलव। नाव बदले बर «देखाए के नाव» म नवा नाव लिखव अउ सहेजव; हटाए बर नाव खाली छोड़ के सहेजव।
-contacts_help_open_chat	खुले चैट: {key}\n«देखाए के नाव» म नवा नाव लिखव → नाव बदले बर सहेजव।\nहटाए बर नाव मिटा के सहेजव।
 show_qr_invitation	QR नेवता देखावव
 copy_invitation_link	नेवता लिंक कॉपी करव
 copy_public_key	सार्वजनिक चाबी कॉपी करव
@@ -246,11 +244,7 @@ msg_could_not_start_join	जुड़े के काम सुरू नइ �
 msg_joined	{key} ले जुड़गे
 msg_contact_added	संपर्क जुड़गे
 msg_added	जुड़गे
-msg_removed	हटा दे गिस
-msg_renamed	नाव बदलगे
 msg_blocked	ब्लॉक होगे
-msg_unblocked	अनब्लॉक होगे
-msg_open_chat_first	पहिली चैट खोलव, फेर ओ संपर्क के नाव बदलव या हटावव।
 msg_invitation_link_empty	नेवता लिंक खाली हे।
 msg_own_invitation	ए तुंहर अपन नेवता आय। जेकर संग गोठियाना हे, ओला भेजव।
 msg_invitation_copied	नेवता कॉपी होगे

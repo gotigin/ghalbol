@@ -23,6 +23,7 @@ accept	Aqbal
 mute	Aamusi
 end_call	Dhammee wicitaanka
 block	Xannib
+unblock	Ka qaad xannibaadda
 voice_note	Fariin cod
 choose_file_short	Dooro fayl
 send	Dir
@@ -65,7 +66,6 @@ back	Dib u noqo
 join_go	Ku biir
 add_go	Ku dar xiriir
 add_short	Ku dar
-toggle	Beddel xannibaadda
 refresh	Cusbooneysii
 show_key	Muuji furaha
 save	Kaydi kaydka
@@ -139,8 +139,6 @@ unmute	Ka qaad aamusnaanta
 send_a_file	Dir fayl
 joining	Waa lagu biirayaa…
 nav_blocked	Xiriirada la xannibay — dadka aad ku xannibtay qalabkan
-contacts_help_no_chat	Marka hore fur sheeko si aad u beddesho magaca ama uga saarto xiriirkaas. Ku qor magac cusub Magaca muuqda, kadibna Kaydi si aad u beddesho; magaca madhan ka tag oo Kaydi si aad uga saarto.
-contacts_help_open_chat	Sheekada furan: {key}\nKu qor magac cusub Magaca muuqda → Kaydi si aad u beddesho.\nTirtir magaca oo Kaydi si aad uga saarto.
 
 # ——— Invite ———
 show_qr_invitation	Muuji casuumadda QR
@@ -264,11 +262,7 @@ msg_could_not_start_join	Ku biirista lama bilaabi karin.
 msg_joined	Waa lagu biiray {key}
 msg_contact_added	Xiriirka waa la daray
 msg_added	Waa la daray
-msg_removed	Waa laga saaray
-msg_renamed	Magaca waa la beddelay
 msg_blocked	Waa la xannibay
-msg_unblocked	Xannibaadda waa laga qaaday
-msg_open_chat_first	Marka hore fur sheeko, kadibna beddel magaca ama ka saar xiriirkaas.
 msg_invitation_link_empty	Xiriirka casuumaddu waa madhan yahay.
 msg_own_invitation	Tani waa casuumaddaada. U dir qofka aad rabto inaad la hadasho.
 msg_invitation_copied	Casuumadda waa la koobiyay

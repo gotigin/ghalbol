@@ -23,6 +23,7 @@ accept	Ekeo
 mute	Ampangino
 end_call	Atsaharo ny antso
 block	Sakano
+unblock	Esory ny fanakanana
 voice_note	Hafatra am-peo
 choose_file_short	Misafidiana rakitra
 send	Alefaso
@@ -65,7 +66,6 @@ back	Hiverina
 join_go	Hiditra
 add_go	Hanampy mpifandray
 add_short	Hanampy
-toggle	Sakano/Avelao
 refresh	Havaozina
 show_key	Asehoy ny lakile
 save	Tehirizo ny tahiry
@@ -139,8 +139,6 @@ unmute	Avereno ny feo
 send_a_file	Handefa rakitra
 joining	Miditra…
 nav_blocked	Mpifandray voasakana — olona nosakananao tamin'ity fitaovana ity
-contacts_help_no_chat	Sokafy aloha ny resaka vao afaka manova anarana na manala io mpifandray io. Soraty anarana vaovao ao amin'ny Anarana aseho, dia Tehirizo raha hanova; avelao ho foana ny anarana dia Tehirizo raha hanala.
-contacts_help_open_chat	Resaka misokatra: {key}\nSoraty anarana vaovao ao amin'ny Anarana aseho → Tehirizo raha hanova.\nFafao ny anarana dia Tehirizo raha hanala.
 
 # ——— Invite ———
 show_qr_invitation	Asehoy ny fanasana QR
@@ -264,11 +262,7 @@ msg_could_not_start_join	Tsy azo natomboka ny fidirana.
 msg_joined	Niditra tao amin'i {key}
 msg_contact_added	Voampiana ny mpifandray
 msg_added	Voampiana
-msg_removed	Voaesotra
-msg_renamed	Voaova ny anarana
 msg_blocked	Voasakana
-msg_unblocked	Nesorina ny fanakanana
-msg_open_chat_first	Sokafy aloha ny resaka, dia ovay ny anarana na esory io mpifandray io.
 msg_invitation_link_empty	Foana ny rohy fanasana.
 msg_own_invitation	Ity ny fanasanao manokana. Alefaso any amin'ilay olona tianao hiresahana.
 msg_invitation_copied	Voadika ny fanasana

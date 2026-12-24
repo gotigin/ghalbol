@@ -21,6 +21,7 @@ accept	સ્વીકારો
 mute	મ્યૂટ
 end_call	કૉલ બંધ કરો
 block	બ્લૉક
+unblock	અનબ્લૉક કરો
 voice_note	વૉઇસ નોટ
 choose_file_short	ફાઇલ પસંદ કરો
 send	મોકલો
@@ -61,7 +62,6 @@ back	પાછળ
 join_go	જોડાઓ
 add_go	સંપર્ક ઉમેરો
 add_short	ઉમેરો
-toggle	બ્લૉક ચાલુ/બંધ
 refresh	તાજું કરો
 show_key	કી બતાવો
 save	બૅકઅપ સાચવો
@@ -131,8 +131,6 @@ unmute	અનમ્યૂટ
 send_a_file	ફાઇલ મોકલો
 joining	જોડાય છે…
 nav_blocked	બ્લૉક કરેલા સંપર્કો — આ ડિવાઇસ પર તમે બ્લૉક કરેલા લોકો
-contacts_help_no_chat	એ સંપર્કનું નામ બદલવા કે દૂર કરવા પહેલાં તેની ચેટ ખોલો. નામ બદલવા દેખાતું નામમાં નવું નામ લખી સાચવો દબાવો; દૂર કરવા નામ ખાલી રાખી સાચવો દબાવો.
-contacts_help_open_chat	ખુલેલી ચેટ: {key}\nનામ બદલવા દેખાતું નામમાં નવું નામ લખો → સાચવો.\nદૂર કરવા નામ ખાલી કરો અને સાચવો.
 show_qr_invitation	QR આમંત્રણ બતાવો
 copy_invitation_link	આમંત્રણ લિંક કૉપિ કરો
 copy_public_key	સાર્વજનિક કી કૉપિ કરો
@@ -246,11 +244,7 @@ msg_could_not_start_join	જોડાવાનું શરૂ થઈ શક્�
 msg_joined	{key} સાથે જોડાયા
 msg_contact_added	સંપર્ક ઉમેરાયો
 msg_added	ઉમેરાયું
-msg_removed	દૂર કર્યું
-msg_renamed	નામ બદલાયું
 msg_blocked	બ્લૉક કર્યું
-msg_unblocked	અનબ્લૉક કર્યું
-msg_open_chat_first	પહેલાં ચેટ ખોલો, પછી એ સંપર્કનું નામ બદલો કે તેને દૂર કરો.
 msg_invitation_link_empty	આમંત્રણ લિંક ખાલી છે.
 msg_own_invitation	આ તમારું પોતાનું આમંત્રણ છે. તમે જેની સાથે વાત કરવા માંગો છો તેને મોકલો.
 msg_invitation_copied	આમંત્રણ કૉપિ થયું

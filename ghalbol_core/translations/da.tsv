@@ -23,6 +23,7 @@ accept	Besvar
 mute	Lyd fra
 end_call	Afslut opkald
 block	Bloker
+unblock	Ophæv blokering
 voice_note	Talebesked
 choose_file_short	Vælg fil
 send	Send
@@ -65,7 +66,6 @@ back	Tilbage
 join_go	Deltag
 add_go	Tilføj kontakt
 add_short	Tilføj
-toggle	Bloker/ophæv
 refresh	Opdater
 show_key	Vis nøgle
 save	Gem sikkerhedskopi
@@ -139,8 +139,6 @@ unmute	Lyd til
 send_a_file	Send en fil
 joining	Deltager…
 nav_blocked	Blokerede kontakter — personer, du har blokeret på denne enhed
-contacts_help_no_chat	Åbn først en chat for at omdøbe eller fjerne den kontakt. Skriv et nyt navn i Visningsnavn, og tryk på Gem for at omdøbe; lad navnet være tomt, og tryk på Gem for at fjerne.
-contacts_help_open_chat	Åben chat: {key}\nSkriv et nyt navn i Visningsnavn → Gem for at omdøbe.\nRyd navnet, og tryk på Gem for at fjerne.
 
 # ——— Invite ———
 show_qr_invitation	Vis QR-invitation
@@ -264,11 +262,7 @@ msg_could_not_start_join	Kunne ikke begynde at deltage.
 msg_joined	Forbundet med {key}
 msg_contact_added	Kontakt tilføjet
 msg_added	Tilføjet
-msg_removed	Fjernet
-msg_renamed	Omdøbt
 msg_blocked	Blokeret
-msg_unblocked	Blokering ophævet
-msg_open_chat_first	Åbn først en chat, og omdøb eller fjern derefter kontakten.
 msg_invitation_link_empty	Invitationslinket er tomt.
 msg_own_invitation	Det er din egen invitation. Send den til den person, du vil tale med.
 msg_invitation_copied	Invitation kopieret

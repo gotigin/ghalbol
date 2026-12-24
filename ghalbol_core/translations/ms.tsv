@@ -21,6 +21,7 @@ accept	Terima
 mute	Senyap
 end_call	Tamatkan
 block	Sekat
+unblock	Buka sekatan
 voice_note	Nota suara
 choose_file_short	Pilih fail
 send	Hantar
@@ -61,7 +62,6 @@ back	Kembali
 join_go	Sertai
 add_go	Tambah kenalan
 add_short	Tambah
-toggle	Togol sekatan
 refresh	Muat semula
 show_key	Tunjukkan kunci
 save	Simpan sandaran
@@ -131,8 +131,6 @@ unmute	Nyahsenyap
 send_a_file	Hantar fail
 joining	Menyertai…
 nav_blocked	Kenalan disekat — orang yang anda sekat pada peranti ini
-contacts_help_no_chat	Buka sembang dahulu untuk menamakan semula atau mengalih keluar kenalan itu. Taip nama baharu dalam Nama paparan, kemudian Simpan untuk menamakan semula; kosongkan nama dan Simpan untuk mengalih keluar.
-contacts_help_open_chat	Sembang terbuka: {key}\nTaip nama baharu dalam Nama paparan → Simpan untuk menamakan semula.\nKosongkan nama dan Simpan untuk mengalih keluar.
 show_qr_invitation	Tunjukkan jemputan QR
 copy_invitation_link	Salin pautan jemputan
 copy_public_key	Salin kunci awam
@@ -246,11 +244,7 @@ msg_could_not_start_join	Tidak dapat mula menyertai.
 msg_joined	Menyertai {key}
 msg_contact_added	Kenalan ditambah
 msg_added	Ditambah
-msg_removed	Dialih keluar
-msg_renamed	Dinamakan semula
 msg_blocked	Disekat
-msg_unblocked	Sekatan dibuka
-msg_open_chat_first	Buka sembang dahulu, kemudian namakan semula atau alih keluar kenalan itu.
 msg_invitation_link_empty	Pautan jemputan kosong.
 msg_own_invitation	Ini jemputan anda sendiri. Hantarkannya kepada orang yang anda ingin berbual.
 msg_invitation_copied	Jemputan disalin

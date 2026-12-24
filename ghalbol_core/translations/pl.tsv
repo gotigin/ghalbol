@@ -23,6 +23,7 @@ accept	Odbierz
 mute	Wycisz
 end_call	Zakończ
 block	Zablokuj
+unblock	Odblokuj
 voice_note	Wiadomość głosowa
 choose_file_short	Wybierz plik
 send	Wyślij
@@ -65,7 +66,6 @@ back	Wstecz
 join_go	Dołącz
 add_go	Dodaj kontakt
 add_short	Dodaj
-toggle	Przełącz blokadę
 refresh	Odśwież
 show_key	Pokaż klucz
 save	Zapisz kopię
@@ -139,8 +139,6 @@ unmute	Wyłącz wyciszenie
 send_a_file	Wyślij plik
 joining	Dołączanie…
 nav_blocked	Zablokowane kontakty — osoby zablokowane na tym urządzeniu
-contacts_help_no_chat	Najpierw otwórz czat, aby zmienić nazwę kontaktu lub go usunąć. Wpisz nową nazwę w polu Nazwa wyświetlana i Zapisz, aby zmienić nazwę; zostaw pole puste i Zapisz, aby usunąć.
-contacts_help_open_chat	Otwarty czat: {key}\nWpisz nową nazwę w polu Nazwa wyświetlana → Zapisz, aby zmienić nazwę.\nWyczyść nazwę i Zapisz, aby usunąć.
 
 # ——— Invite ———
 show_qr_invitation	Pokaż zaproszenie QR
@@ -264,11 +262,7 @@ msg_could_not_start_join	Nie udało się rozpocząć dołączania.
 msg_joined	Dołączono: {key}
 msg_contact_added	Dodano kontakt
 msg_added	Dodano
-msg_removed	Usunięto
-msg_renamed	Zmieniono nazwę
 msg_blocked	Zablokowano
-msg_unblocked	Odblokowano
-msg_open_chat_first	Najpierw otwórz czat, a potem zmień nazwę kontaktu lub go usuń.
 msg_invitation_link_empty	Link z zaproszeniem jest pusty.
 msg_own_invitation	To Twoje własne zaproszenie. Wyślij je osobie, z którą chcesz rozmawiać.
 msg_invitation_copied	Skopiowano zaproszenie

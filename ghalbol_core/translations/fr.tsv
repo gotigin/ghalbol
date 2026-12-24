@@ -23,6 +23,7 @@ accept	Accepter
 mute	Couper le micro
 end_call	Raccrocher
 block	Bloquer
+unblock	Débloquer
 voice_note	Message vocal
 choose_file_short	Choisir un fichier
 send	Envoyer
@@ -65,7 +66,6 @@ back	Retour
 join_go	Rejoindre
 add_go	Ajouter le contact
 add_short	Ajouter
-toggle	Bloquer/débloquer
 refresh	Actualiser
 show_key	Afficher la clé
 save	Enregistrer la sauvegarde
@@ -139,8 +139,6 @@ unmute	Réactiver le micro
 send_a_file	Envoyer un fichier
 joining	Connexion…
 nav_blocked	Contacts bloqués — personnes bloquées sur cet appareil
-contacts_help_no_chat	Ouvrez d’abord une discussion pour renommer ou supprimer ce contact. Saisissez un nouveau nom dans Nom affiché, puis Enregistrer pour renommer ; laissez le nom vide et Enregistrer pour supprimer.
-contacts_help_open_chat	Discussion ouverte : {key}\nSaisissez un nouveau nom dans Nom affiché → Enregistrer pour renommer.\nEffacez le nom et Enregistrer pour supprimer.
 
 # ——— Invite ———
 show_qr_invitation	Afficher l’invitation QR
@@ -264,11 +262,7 @@ msg_could_not_start_join	Impossible de lancer la connexion.
 msg_joined	Connecté à {key}
 msg_contact_added	Contact ajouté
 msg_added	Ajouté
-msg_removed	Supprimé
-msg_renamed	Renommé
 msg_blocked	Bloqué
-msg_unblocked	Débloqué
-msg_open_chat_first	Ouvrez d’abord une discussion, puis renommez ou supprimez ce contact.
 msg_invitation_link_empty	Le lien d’invitation est vide.
 msg_own_invitation	C’est votre propre invitation. Envoyez-la à la personne avec qui vous voulez parler.
 msg_invitation_copied	Invitation copiée

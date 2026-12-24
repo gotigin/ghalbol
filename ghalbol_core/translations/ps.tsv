@@ -23,6 +23,7 @@ accept	منل
 mute	غلی کول
 end_call	زنګ پای ته ورسوئ
 block	بلاک
+unblock	بلاک لرې کړئ
 voice_note	غږیز پیغام
 choose_file_short	فایل وټاکئ
 send	ولېږئ
@@ -65,7 +66,6 @@ back	شاته
 join_go	ګډون وکړئ
 add_go	اړیکه زیاته کړئ
 add_short	زیات کړئ
-toggle	بلاک بدل کړئ
 refresh	تازه کړئ
 show_key	کیلي وښایئ
 save	بیک اپ خوندي کړئ
@@ -139,8 +139,6 @@ unmute	غږ خلاص کړئ
 send_a_file	فایل ولېږئ
 joining	ګډون کېږي…
 nav_blocked	بلاک شوې اړیکې — هغه کسان چې په دې وسیله کې مو بلاک کړي
-contacts_help_no_chat	د یوې اړیکې د نوم بدلولو یا لرې کولو لپاره لومړی د هغې چیټ خلاص کړئ. د نوم بدلولو لپاره په «ښکاره نوم» کې نوی نوم ولیکئ او «خوندي کړئ» ټک کړئ؛ د لرې کولو لپاره نوم تش پرېږدئ او «خوندي کړئ» ټک کړئ.
-contacts_help_open_chat	خلاص چیټ: {key}\nپه «ښکاره نوم» کې نوی نوم ولیکئ ← «خوندي کړئ» د نوم بدلولو لپاره.\nنوم پاک کړئ او «خوندي کړئ» ټک کړئ ترڅو لرې شي.
 
 # ——— Invite ———
 show_qr_invitation	د QR بلنه وښایئ
@@ -264,11 +262,7 @@ msg_could_not_start_join	ګډون پیل نه شو.
 msg_joined	له {key} سره ګډون وشو
 msg_contact_added	اړیکه زیاته شوه
 msg_added	زیات شو
-msg_removed	لرې شو
-msg_renamed	نوم بدل شو
 msg_blocked	بلاک شو
-msg_unblocked	بلاک لرې شو
-msg_open_chat_first	لومړی یو چیټ خلاص کړئ، بیا د هغې اړیکې نوم بدل کړئ یا یې لرې کړئ.
 msg_invitation_link_empty	د بلنې لینک تش دی.
 msg_own_invitation	دا ستاسو خپله بلنه ده. هغه چا ته یې ولېږئ چې خبرې ورسره کول غواړئ.
 msg_invitation_copied	بلنه کاپي شوه

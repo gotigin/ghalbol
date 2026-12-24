@@ -23,6 +23,7 @@ accept	Fogadás
 mute	Némítás
 end_call	Hívás vége
 block	Letiltás
+unblock	Letiltás feloldása
 voice_note	Hangüzenet
 choose_file_short	Fájl választása
 send	Küldés
@@ -65,7 +66,6 @@ back	Vissza
 join_go	Csatlakozás
 add_go	Névjegy hozzáadása
 add_short	Hozzáadás
-toggle	Letiltás be/ki
 refresh	Frissítés
 show_key	Kulcs megjelenítése
 save	Mentés készítése
@@ -139,8 +139,6 @@ unmute	Némítás feloldása
 send_a_file	Fájl küldése
 joining	Csatlakozás…
 nav_blocked	Letiltott névjegyek — akiket ezen az eszközön letiltott
-contacts_help_no_chat	Egy névjegy átnevezéséhez vagy eltávolításához előbb nyissa meg a csevegést. Írjon új nevet a Megjelenített név mezőbe, majd Mentés az átnevezéshez; hagyja üresen a nevet és Mentés az eltávolításhoz.
-contacts_help_open_chat	Megnyitott csevegés: {key}\nÍrjon új nevet a Megjelenített név mezőbe → Mentés az átnevezéshez.\nTörölje a nevet és Mentés az eltávolításhoz.
 
 # ——— Invite ———
 show_qr_invitation	QR-meghívó megjelenítése
@@ -264,11 +262,7 @@ msg_could_not_start_join	Nem sikerült elindítani a csatlakozást.
 msg_joined	Csatlakozva: {key}
 msg_contact_added	Névjegy hozzáadva
 msg_added	Hozzáadva
-msg_removed	Eltávolítva
-msg_renamed	Átnevezve
 msg_blocked	Letiltva
-msg_unblocked	Letiltás feloldva
-msg_open_chat_first	Előbb nyisson meg egy csevegést, majd nevezze át vagy távolítsa el a névjegyet.
 msg_invitation_link_empty	A meghívólink üres.
 msg_own_invitation	Ez a saját meghívója. Küldje el annak, akivel beszélni szeretne.
 msg_invitation_copied	Meghívó másolva

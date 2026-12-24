@@ -1276,6 +1276,7 @@ impl App {
             mod.state.selected_title = ""
             mod.state.sheet_title = ""
             mod.state.sheet_body = ""
+            mod.state.people = []
             ui.chat_title_label.set_text("")
             ui.roster_list.render()
             ui.chat_log.render()
@@ -1393,8 +1394,8 @@ impl App {
             page,
             "join" | "key" | "password" | "invite" | "import_backup" | "delivery" | "biometric"
         );
-        let show_pk = matches!(page, "blocked" | "password");
-        let show_alias = matches!(page, "about" | "password" | "contacts" | "rename");
+        let show_pk = page == "password";
+        let show_alias = matches!(page, "about" | "password" | "rename");
         let paste_secret = matches!(page, "key" | "password" | "biometric");
         let pk_secret = page == "password";
         let alias_secret = page == "password";
@@ -1404,6 +1405,7 @@ impl App {
             mod.state.sheet_title = #(title)
             mod.state.sheet_body = #(body)
             mod.state.languages = []
+            mod.state.people = []
             ui.sheet_action.set_text(#(action))
             ui.status_row.set_visible(false)
             ui.invite_frame.set_visible(#(show_invite))
@@ -1416,6 +1418,7 @@ impl App {
             ui.sheet_copy.render()
         });
         self.sync_sheet_copy_text(cx, &title_sync, &body_sync);
+        self.show_sheet_button(cx, self.keyboard_free);
         self.ui.widget(cx, ids!(status_row)).set_visible(cx, false);
         self.ui.widget(cx, ids!(invite_frame)).set_visible(cx, show_invite);
         self.ui.widget(cx, ids!(scan_frame)).set_visible(cx, show_scan);
@@ -1496,7 +1499,6 @@ impl App {
             return;
         };
         let lang = self.lang.clone();
-        let roster = host::list_roster(&self.namespace).unwrap_or_default();
         match page {
             "invite" => {
                 let alias = host::local_display_name(&self.namespace);
@@ -1556,52 +1558,7 @@ impl App {
                 });
                 self.sync_sheet_body_text(cx, &msg);
             }
-            "contacts" => {
-                let body = roster
-                    .iter()
-                    .filter(|r| !r.is_blocked)
-                    .map(|r| r.title.clone())
-                    .collect::<Vec<_>>()
-                    .join("\n");
-                let body = if body.is_empty() {
-                    i18n::phrase(&lang, "none")
-                } else {
-                    body
-                };
-                self.sheet_peer = self.open_peer.clone();
-                let target = roster_title_for_key(&self.roster_rows, &self.sheet_peer)
-                    .unwrap_or_else(|| short_key(&self.sheet_peer));
-                let body = if self.sheet_peer.is_empty() {
-                    format!("{body}\n\n{}", i18n::tr("contacts_help_no_chat"))
-                } else {
-                    format!(
-                        "{body}\n\n{}",
-                        i18n::trf("contacts_help_open_chat", &[("key", &target)])
-                    )
-                };
-                self.show_sheet(
-                    cx,
-                    page,
-                    &i18n::phrase(&lang, "contacts"),
-                    body,
-                    &i18n::tr("save_short"),
-                );
-                self.fill_contact_name(cx);
-            }
-            "blocked" => {
-                let body = roster
-                    .iter()
-                    .filter(|r| r.is_blocked)
-                    .map(|r| r.title.clone())
-                    .collect::<Vec<_>>()
-                    .join("\n");
-                let body = if body.is_empty() {
-                    i18n::phrase(&lang, "blocked_empty")
-                } else {
-                    body
-                };
-                self.show_sheet(cx, page, &i18n::phrase(&lang, "blocked"), body, &i18n::phrase(&lang, "toggle"));
-            }
+            "contacts" | "blocked" => self.show_people(cx, page),
             "delivery" => {
                 let body = if crate::bg_jobs::delivery_busy() {
                     i18n::tr("loading_delivery_mailbox")

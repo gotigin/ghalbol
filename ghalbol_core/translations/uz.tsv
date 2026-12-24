@@ -23,6 +23,7 @@ accept	Qabul qilish
 mute	Ovozni oʻchirish
 end_call	Qoʻngʻiroqni tugatish
 block	Bloklash
+unblock	Blokdan chiqarish
 voice_note	Ovozli xabar
 choose_file_short	Fayl tanlash
 send	Yuborish
@@ -65,7 +66,6 @@ back	Orqaga
 join_go	Qoʻshilish
 add_go	Kontakt qoʻshish
 add_short	Qoʻshish
-toggle	Blokni almashtirish
 refresh	Yangilash
 show_key	Kalitni koʻrsatish
 save	Zaxira nusxani saqlash
@@ -139,8 +139,6 @@ unmute	Ovozni yoqish
 send_a_file	Fayl yuborish
 joining	Qoʻshilmoqda…
 nav_blocked	Bloklangan kontaktlar — shu qurilmada bloklagan odamlaringiz
-contacts_help_no_chat	Kontakt nomini oʻzgartirish yoki uni oʻchirish uchun avval u bilan chatni oching. Nomini oʻzgartirish uchun «Koʻrsatiladigan ism» maydoniga yangi ism yozing va «Saqlash»ni bosing; oʻchirish uchun ismni boʻsh qoldirib, «Saqlash»ni bosing.
-contacts_help_open_chat	Ochiq chat: {key}\nNomini oʻzgartirish uchun «Koʻrsatiladigan ism» maydoniga yangi ism yozing → Saqlash.\nOʻchirish uchun ismni tozalang va «Saqlash»ni bosing.
 
 # ——— Invite ———
 show_qr_invitation	QR taklifni koʻrsatish
@@ -264,11 +262,7 @@ msg_could_not_start_join	Qoʻshilishni boshlab boʻlmadi.
 msg_joined	Qoʻshildingiz: {key}
 msg_contact_added	Kontakt qoʻshildi
 msg_added	Qoʻshildi
-msg_removed	Oʻchirildi
-msg_renamed	Nomi oʻzgartirildi
 msg_blocked	Bloklandi
-msg_unblocked	Blokdan chiqarildi
-msg_open_chat_first	Avval chatni oching, soʻng oʻsha kontakt nomini oʻzgartiring yoki uni oʻchiring.
 msg_invitation_link_empty	Taklif havolasi boʻsh.
 msg_own_invitation	Bu sizning oʻz taklifingiz. Uni gaplashmoqchi boʻlgan odamingizga yuboring.
 msg_invitation_copied	Taklif nusxalandi

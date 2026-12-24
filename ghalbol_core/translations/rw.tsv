@@ -23,6 +23,7 @@ accept	Emera
 mute	Cecekesha
 end_call	Rangiza guhamagara
 block	Hagarika
+unblock	Kuraho ihagarikwa
 voice_note	Ubutumwa bw'ijwi
 choose_file_short	Hitamo dosiye
 send	Ohereza
@@ -65,7 +66,6 @@ back	Subira inyuma
 join_go	Injira
 add_go	Ongeraho uwo tuvugana
 add_short	Ongeraho
-toggle	Hagarika/Fungura
 refresh	Vugurura
 show_key	Erekana urufunguzo
 save	Bika kopi
@@ -139,8 +139,6 @@ unmute	Kuraho guceceka
 send_a_file	Ohereza dosiye
 joining	Birimo kwinjira…
 nav_blocked	Abo wahagaritse — abantu wahagaritse kuri iki gikoresho
-contacts_help_no_chat	Banza ufungure ikiganiro kugira ngo uhindure izina cyangwa ukureho uwo muvugana. Andika izina rishya muri Izina rigaragara, hanyuma Bika kugira ngo uhindure; siga izina ritarimo ikintu hanyuma Bika kugira ngo umukureho.
-contacts_help_open_chat	Ikiganiro gifunguye: {key}\nAndika izina rishya muri Izina rigaragara → Bika kugira ngo uhindure.\nSiba izina hanyuma Bika kugira ngo umukureho.
 
 # ——— Invite ———
 show_qr_invitation	Erekana ubutumire bwa QR
@@ -264,11 +262,7 @@ msg_could_not_start_join	Ntibyashobotse gutangira kwinjira.
 msg_joined	Winjiye kwa {key}
 msg_contact_added	Uwo tuvugana yongeweho
 msg_added	Byongeweho
-msg_removed	Byakuweho
-msg_renamed	Izina ryahinduwe
 msg_blocked	Yahagaritswe
-msg_unblocked	Yakuriweho ihagarikwa
-msg_open_chat_first	Banza ufungure ikiganiro, hanyuma uhindure izina cyangwa ukureho uwo muvugana.
 msg_invitation_link_empty	Umurongo w'ubutumire nta kintu urimo.
 msg_own_invitation	Ubu ni ubutumire bwawe bwite. Bwoherereze umuntu ushaka kuvugana na we.
 msg_invitation_copied	Ubutumire bwakoporowe

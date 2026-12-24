@@ -1,10 +1,11 @@
-//! Rename and remove the open contact, from the ⋮ menu of its chat.
+//! Contacts: the lists of people and of blocked people, and renaming or removing the open contact
+//! from the ⋮ menu of its chat.
 use makepad_widgets::makepad_draw::text::selection::Cursor;
 use makepad_widgets::*;
 use ghalbol_core::host::{self, RosterEntry};
 use crate::App;
 use crate::chat_helpers::*;
-use crate::{i18n, short_key};
+use crate::{i18n, short_key, splash_f64, splash_string};
 
 /// The name a person gave to this contact. Without one the list shows a short key, which is no
 /// name to start editing from.
@@ -14,6 +15,16 @@ fn given_name(contact: &RosterEntry) -> String {
     } else {
         contact.title.clone()
     }
+}
+
+/// The contacts, or the blocked people, by name.
+fn people_of(roster: Vec<RosterEntry>, blocked: bool) -> Vec<RosterEntry> {
+    let mut people: Vec<_> = roster
+        .into_iter()
+        .filter(|r| if blocked { r.is_blocked } else { r.is_known && !r.is_blocked })
+        .collect();
+    people.sort_by_cached_key(|r| r.title.to_lowercase());
+    people
 }
 
 impl App {
@@ -69,6 +80,52 @@ impl App {
             self.ui
                 .text_input(cx, ids!(contact_hide_address_warning_lbl))
                 .set_text(cx, &warning);
+        }
+    }
+
+    /// The page "contacts" (a tap opens the chat) or "blocked" (each with its own Unblock).
+    pub(crate) fn show_people(&mut self, cx: &mut Cx, page: &str) {
+        let blocked = page == "blocked";
+        let people = people_of(host::list_roster(&self.namespace).unwrap_or_default(), blocked);
+        let body = match (people.is_empty(), blocked) {
+            (false, _) => String::new(),
+            (true, true) => i18n::tr("blocked_empty"),
+            (true, false) => i18n::tr("none"),
+        };
+        self.show_sheet(cx, page, &i18n::tr(page), body, "");
+        let action = if blocked { i18n::tr("unblock") } else { String::new() };
+        script_eval!(cx, {
+            mod.state.people_action = #(action)
+            true
+        });
+        for person in people {
+            let (name, pk) = (person.title, person.public_key_hex);
+            script_eval!(cx, {
+                mod.state.people.push({ name: #(name) pk: #(pk) })
+                true
+            });
+        }
+        script_eval!(cx, { ui.sheet_copy.render() });
+    }
+
+    /// Somebody was chosen on one of the pages of [`Self::show_people`].
+    pub(crate) fn sync_person(&mut self, cx: &mut Cx) {
+        let gen_val = script_eval!(cx, { mod.state.person_gen });
+        let chosen = splash_f64(cx, gen_val);
+        if chosen == self.seen_person || chosen == 0.0 {
+            return;
+        }
+        self.seen_person = chosen;
+        let peer = script_eval!(cx, { mod.state.person });
+        let peer = splash_string(cx, peer);
+        if self.page == "contacts" {
+            self.close_sheet(cx);
+            self.open_joined_peer_chat(cx, &peer);
+        } else if self.page == "blocked" {
+            match host::set_blocked(&self.namespace, &peer, false) {
+                Ok(()) => self.open_page(cx, "blocked"),
+                Err(e) => self.sync_sheet_body_text(cx, &i18n::shown_error(&e)),
+            }
         }
     }
 
@@ -158,19 +215,39 @@ impl App {
 mod tests {
     use super::*;
 
-    #[test]
-    fn a_short_key_is_not_offered_as_a_name() {
-        let key = "02".repeat(33);
-        let contact = |title: &str| RosterEntry {
-            public_key_hex: key.clone(),
+    fn person(key: &str, title: &str, is_known: bool, is_blocked: bool) -> RosterEntry {
+        RosterEntry {
+            public_key_hex: key.into(),
             title: title.into(),
             preview: String::new(),
             unread: 0,
-            is_known: true,
-            is_blocked: false,
+            is_known,
+            is_blocked,
             availability: String::new(),
             hide_address: false,
+        }
+    }
+
+    #[test]
+    fn a_blocked_or_unknown_person_is_not_among_the_contacts() {
+        let roster = vec![
+            person("02aa", "ravi", true, false),
+            person("02bb", "Asha", true, false),
+            person("02cc", "Kim", true, true),
+            person("02dd", "Lee", false, false),
+            person("02ee", "Bo", false, true),
+        ];
+        let names = |blocked| {
+            people_of(roster.clone(), blocked).into_iter().map(|r| r.title).collect::<Vec<_>>()
         };
+        assert_eq!(names(false), ["Asha", "ravi"]);
+        assert_eq!(names(true), ["Bo", "Kim"]);
+    }
+
+    #[test]
+    fn a_short_key_is_not_offered_as_a_name() {
+        let key = "02".repeat(33);
+        let contact = |title: &str| person(&key, title, true, false);
         assert_eq!(given_name(&contact("Sam")), "Sam");
         assert_eq!(given_name(&contact(&short_key(&key))), "");
     }

@@ -21,6 +21,7 @@ accept	Vastaa
 mute	Mykistä
 end_call	Lopeta puhelu
 block	Estä
+unblock	Poista esto
 voice_note	Ääniviesti
 choose_file_short	Valitse tiedosto
 send	Lähetä
@@ -61,7 +62,6 @@ back	Takaisin
 join_go	Liity
 add_go	Lisää yhteystieto
 add_short	Lisää
-toggle	Vaihda esto
 refresh	Päivitä
 show_key	Näytä avain
 save	Tallenna varmuuskopio
@@ -131,8 +131,6 @@ unmute	Poista mykistys
 send_a_file	Lähetä tiedosto
 joining	Liitytään…
 nav_blocked	Estetyt yhteystiedot — henkilöt, jotka estit tällä laitteella
-contacts_help_no_chat	Avaa ensin keskustelu, jos haluat nimetä yhteystiedon uudelleen tai poistaa sen. Kirjoita uusi nimi kenttään Näyttönimi ja valitse Tallenna; jos jätät nimen tyhjäksi ja valitset Tallenna, yhteystieto poistetaan.
-contacts_help_open_chat	Avoin keskustelu: {key}\nKirjoita uusi nimi kenttään Näyttönimi → Tallenna nimeää uudelleen.\nTyhjennä nimi ja valitse Tallenna, niin yhteystieto poistetaan.
 show_qr_invitation	Näytä QR-kutsu
 copy_invitation_link	Kopioi kutsulinkki
 copy_public_key	Kopioi julkinen avain
@@ -246,11 +244,7 @@ msg_could_not_start_join	Liittymistä ei voitu aloittaa.
 msg_joined	Liitytty: {key}
 msg_contact_added	Yhteystieto lisätty
 msg_added	Lisätty
-msg_removed	Poistettu
-msg_renamed	Nimetty uudelleen
 msg_blocked	Estetty
-msg_unblocked	Esto poistettu
-msg_open_chat_first	Avaa ensin keskustelu ja nimeä sitten yhteystieto uudelleen tai poista se.
 msg_invitation_link_empty	Kutsulinkki on tyhjä.
 msg_own_invitation	Tämä on oma kutsusi. Lähetä se henkilölle, jonka kanssa haluat keskustella.
 msg_invitation_copied	Kutsu kopioitu

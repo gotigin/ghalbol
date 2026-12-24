@@ -1465,6 +1465,44 @@ script_mod! {
                                         text: state.sheet_body
                                         draw_text.color: #5A6B7D
                                     }
+                                    // One button a person: the name opens the chat; with an
+                                    // action the name stands beside the button for it.
+                                    for i, row in state.people {
+                                        if state.people_action == ""
+                                            Quiet{
+                                                width: Fill
+                                                align: Align{x: 0 y: 0.5}
+                                                label_walk: Walk{width: Fill, height: Fit}
+                                                text: row.name
+                                                on_click: ||{
+                                                    mod.state.person = row.pk
+                                                    mod.state.person_gen = mod.state.person_gen + 1
+                                                }
+                                            }
+                                        else
+                                            View{
+                                                width: Fill
+                                                height: Fit
+                                                flow: Right
+                                                spacing: 8
+                                                align: Align{y: 0.5}
+                                                Label{
+                                                    width: Fill
+                                                    text: row.name
+                                                    max_lines: 2
+                                                    text_overflow: Ellipsis
+                                                    draw_text.color: #0B1220
+                                                    draw_text.text_style.font_size: 14
+                                                }
+                                                Quiet{
+                                                    text: state.people_action
+                                                    on_click: ||{
+                                                        mod.state.person = row.pk
+                                                        mod.state.person_gen = mod.state.person_gen + 1
+                                                    }
+                                                }
+                                            }
+                                    }
                                     if state.languages.len() > 0
                                         for i, row in state.languages {
                                             if row.code == ""

@@ -24,6 +24,7 @@ accept	Accept
 mute	Mute
 end_call	End call
 block	Block
+unblock	Unblock
 voice_note	Voice note
 choose_file_short	Choose file
 send	Send
@@ -66,7 +67,6 @@ back	Back
 join_go	Join
 add_go	Add contact
 add_short	Add
-toggle	Toggle block
 refresh	Refresh
 show_key	Show key
 save	Save backup
@@ -140,8 +140,6 @@ unmute	Unmute
 send_a_file	Send a file
 joining	Joining…
 nav_blocked	Blocked contacts — people you blocked on this device
-contacts_help_no_chat	Open a chat first to rename or remove that contact. Type a new name in Display name, then Save to rename; leave the name empty and Save to remove.
-contacts_help_open_chat	Open chat: {key}\nType a new name in Display name → Save to rename.\nClear the name and Save to remove.
 
 # ——— Invite ———
 show_qr_invitation	Show QR invitation
@@ -265,11 +263,7 @@ msg_could_not_start_join	Could not start join.
 msg_joined	Joined {key}
 msg_contact_added	Contact added
 msg_added	Added
-msg_removed	Removed
-msg_renamed	Renamed
 msg_blocked	Blocked
-msg_unblocked	Unblocked
-msg_open_chat_first	Open a chat first, then rename or remove that contact.
 msg_invitation_link_empty	Invitation link is empty.
 msg_own_invitation	This is your own invitation. Send it to the person you want to talk to.
 msg_invitation_copied	Invitation copied

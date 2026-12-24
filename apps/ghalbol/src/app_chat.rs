@@ -105,7 +105,6 @@ impl App {
         if !alias.is_empty()
             || self.page == "about"
             || self.page == "password"
-            || self.page == "contacts"
             || self.page == "rename"
         {
             self.add_alias = alias;
@@ -131,38 +130,10 @@ impl App {
                     Err("Could not start join.".into())
                 }
             }
-            "contacts" => {
-                let pk = self.sheet_peer.trim().to_string();
-                if pk.is_empty() {
-                    Err("Open a chat first, then rename or remove that contact.".into())
-                } else if self.add_alias.trim().is_empty() {
-                    self.open_page(cx, "remove_contact");
-                    return;
-                } else {
-                    host::rename_contact(&ns, &pk, self.add_alias.trim())
-                        .map(|()| "Renamed".into())
-                }
-            }
             "rename" | "remove_contact" => match self.contact_sheet_go(cx, &page) {
                 Ok(()) => return,
                 Err(e) => Err(e),
             },
-            "blocked" => {
-                let roster = host::list_roster(&ns).unwrap_or_default();
-                match contact_to_block(&roster, &self.add_pk) {
-                    Some(contact) => {
-                        let blocked = contact.is_blocked;
-                        host::set_blocked(&ns, &contact.public_key_hex, !blocked).map(|()| {
-                            if blocked {
-                                "Unblocked".into()
-                            } else {
-                                "Blocked".into()
-                            }
-                        })
-                    }
-                    None => Err(i18n::tr("no_matches")),
-                }
-            }
             "about" => {
                 let status = self.add_alias.trim().to_string();
                 self.save_availability(&status)
@@ -274,10 +245,6 @@ impl App {
                 } else if page == "backup" {
                     self.finish_backup(cx, msg);
                 } else {
-                    if page == "contacts" {
-                        self.set_open_peer(cx, String::new());
-                        self.roster_ver = u64::MAX;
-                    }
                     self.close_sheet(cx);
                 }
             }
@@ -477,6 +444,7 @@ impl App {
             mod.state.sheet_title = #(lang_title)
             mod.state.sheet_body = #(lang_body)
             mod.state.languages = []
+            mod.state.people = []
             ui.hub_view.set_visible(false)
             ui.sheet_view.set_visible(true)
             true
@@ -504,6 +472,7 @@ impl App {
         }
         script_eval!(cx, { ui.sheet_copy.render() });
         self.sync_sheet_copy_text(cx, &lang_title_sync, &lang_body_sync);
+        self.show_sheet_button(cx, self.keyboard_free);
         self.ui.widget(cx, ids!(invite_frame)).set_visible(cx, false);
         self.ui.widget(cx, ids!(scan_frame)).set_visible(cx, false);
         self.ui.widget(cx, ids!(paste_row)).set_visible(cx, false);

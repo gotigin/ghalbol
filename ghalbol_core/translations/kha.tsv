@@ -23,6 +23,7 @@ accept	Kdew
 mute	Pyntlot sur
 end_call	Kut ia ka khot
 block	Pynkhang
+unblock	Pynplie biang
 voice_note	Jingthoh sur
 choose_file_short	Jied file
 send	Phah
@@ -65,7 +66,6 @@ back	Phai
 join_go	Iasoh
 add_go	Pyndap kontak
 add_short	Pyndap
-toggle	Kylla pynkhang
 refresh	Pynthymmai
 show_key	Pyni kunji
 save	Pynsah jingpynneh
@@ -139,8 +139,6 @@ unmute	Pynwan sur
 send_a_file	Phah ka file
 joining	Dang iasoh…
 nav_blocked	Ki kontak ba la pynkhang — ki briew ba phi la pynkhang ha kane ka tiar
-contacts_help_no_chat	Plie shuwa ia ka jingiakren ban kylla kyrteng ne pynduh ia kata ka kontak. Thoh kyrteng thymmai ha «Kyrteng ban pyni», nangta Pynsah ban kylla; ieh ia ka kyrteng ba kyllain bad Pynsah ban pynduh noh.
-contacts_help_open_chat	Jingiakren ba plie: {key}\nThoh kyrteng thymmai ha «Kyrteng ban pyni» → Pynsah ban kylla.\nPynkhuid ia ka kyrteng bad Pynsah ban pynduh noh.
 
 # ——— Invite ———
 show_qr_invitation	Pyni ka jingkhot QR
@@ -264,11 +262,7 @@ msg_could_not_start_join	Ym lah ban sdang ia ka jingiasoh.
 msg_joined	La iasoh bad {key}
 msg_contact_added	La pyndap ia ka kontak
 msg_added	La pyndap
-msg_removed	La pynduh noh
-msg_renamed	La kylla kyrteng
 msg_blocked	La pynkhang
-msg_unblocked	La pynplie biang
-msg_open_chat_first	Plie shuwa ia ka jingiakren, nangta kylla kyrteng ne pynduh ia kata ka kontak.
 msg_invitation_link_empty	Ka link jingkhot ka kyllain.
 msg_own_invitation	Kane ka dei ka jingkhot jong phi hi. Phah ia ka sha u briew uba phi kwah ban kren.
 msg_invitation_copied	La kopi ia ka jingkhot

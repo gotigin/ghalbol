@@ -23,6 +23,7 @@ accept	Prijať
 mute	Stlmiť
 end_call	Ukončiť hovor
 block	Blokovať
+unblock	Odblokovať
 voice_note	Hlasová správa
 choose_file_short	Vybrať súbor
 send	Odoslať
@@ -65,7 +66,6 @@ back	Späť
 join_go	Pripojiť sa
 add_go	Pridať kontakt
 add_short	Pridať
-toggle	Prepnúť blokovanie
 refresh	Obnoviť
 show_key	Zobraziť kľúč
 save	Uložiť zálohu
@@ -139,8 +139,6 @@ unmute	Zrušiť stlmenie
 send_a_file	Odoslať súbor
 joining	Pripájanie…
 nav_blocked	Blokované kontakty — ľudia, ktorých ste na tomto zariadení zablokovali
-contacts_help_no_chat	Ak chcete kontakt premenovať alebo odstrániť, najprv otvorte jeho chat. Napíšte nové meno do poľa Zobrazované meno a dajte Uložiť; na odstránenie nechajte meno prázdne a dajte Uložiť.
-contacts_help_open_chat	Otvorený chat: {key}\nNapíšte nové meno do poľa Zobrazované meno → Uložiť na premenovanie.\nVymažte meno a dajte Uložiť na odstránenie.
 
 # ——— Invite ———
 show_qr_invitation	Zobraziť QR pozvánku
@@ -264,11 +262,7 @@ msg_could_not_start_join	Pripojenie sa nepodarilo spustiť.
 msg_joined	Pripojené: {key}
 msg_contact_added	Kontakt pridaný
 msg_added	Pridané
-msg_removed	Odstránené
-msg_renamed	Premenované
 msg_blocked	Zablokované
-msg_unblocked	Odblokované
-msg_open_chat_first	Najprv otvorte chat, potom kontakt premenujte alebo odstráňte.
 msg_invitation_link_empty	Odkaz na pozvánku je prázdny.
 msg_own_invitation	Toto je vaša vlastná pozvánka. Pošlite ju človeku, s ktorým sa chcete rozprávať.
 msg_invitation_copied	Pozvánka skopírovaná
