@@ -272,6 +272,8 @@ pub fn lock() {
     #[cfg(target_os = "android")]
     crate::android_network::hold_multicast_lock(false);
     lock_identity();
+    #[cfg(target_os = "android")]
+    crate::incoming_call_android::cancel_all();
 }
 
 pub fn session_unlocked() -> bool {

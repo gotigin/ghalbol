@@ -334,6 +334,14 @@ mod imp {
         })
     }
 
+    pub fn cancel_all() -> Result<(), String> {
+        with_context(|env, context| {
+            let nm = notification_manager(env, context)?;
+            env.call_method(&nm, jni_str!("cancelAll"), jni_sig!(() -> void), &[])?;
+            Ok(())
+        })
+    }
+
     pub fn view_url() -> Option<String> {
         let mut url = String::new();
         let ok = with_context(|env, context| {
@@ -1040,6 +1048,12 @@ pub fn post_message(peer_public_key_hex: &str, title: &str, body: &str) -> Resul
 pub fn cancel_message(peer_public_key_hex: &str) {
     let id = crate::message_notify::android_message_notification_id(peer_public_key_hex);
     let _ = imp::cancel(id);
+}
+
+/// After signing out no notice may show who wrote.
+#[cfg(target_os = "android")]
+pub fn cancel_all() {
+    let _ = imp::cancel_all();
 }
 
 #[cfg(target_os = "android")]
