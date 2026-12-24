@@ -24,6 +24,7 @@ mod codec;
 mod codec_h264;
 #[cfg(target_os = "android")]
 mod codec_mediacodec;
+mod backlog;
 mod flow;
 #[cfg(any(target_os = "android", test))]
 mod h264_nal;
@@ -43,6 +44,7 @@ pub use codec::{RawVideoFrame, VideoDecoder, VideoEncoder};
 #[cfg(target_os = "android")]
 use codec_mediacodec::{AndroidDecoder, AndroidEncoder};
 pub use quality::{CAP_HEIGHT, CAP_WIDTH};
+pub(crate) use backlog::{Backlog, PathTime, Waiting};
 pub use session::{VideoControls, VideoStreams, run_video_session};
 #[cfg(target_os = "android")]
 pub use android_video::{flip_camera, front_camera};
@@ -376,7 +378,8 @@ impl VideoEngine {
             self.tx_chunk_seq += 1;
             wires.push(self.crypto.seal(&media)?);
         }
-        self.flow.on_sent(frame_seq, std::time::Instant::now());
+        let bytes = wires.iter().map(Vec::len).sum();
+        self.flow.on_sent(frame_seq, bytes, std::time::Instant::now());
         Ok(wires)
     }
 
@@ -417,6 +420,22 @@ impl VideoEngine {
 
     pub fn queue_delay(&self) -> std::time::Duration {
         self.flow.queue_delay(std::time::Instant::now())
+    }
+
+    /// The connect session's best time to the peer and back while it carries the pictures, and
+    /// how much longer it takes now.
+    pub fn set_session_path(&mut self, path: Option<(std::time::Duration, std::time::Duration)>) {
+        self.flow.set_path(path);
+    }
+
+    /// What the path has been able to carry lately, in bits per second. `None`: not known yet.
+    pub fn delivered_bps(&self) -> Option<u32> {
+        self.flow.delivered_bps(std::time::Instant::now())
+    }
+
+    /// Codec bytes per packet for the frames that follow.
+    pub fn set_chunk_bytes(&mut self, bytes: usize) {
+        self.chunk_data_bytes = bytes.max(1);
     }
 
     /// Network path: open one received wire chunk and feed it to reassembly. When a
@@ -565,8 +584,8 @@ mod tests {
 
         fn on_capture(&mut self, f: &RawVideoFrame, key: bool) -> Result<Vec<Vec<u8>>, String> {
             let mut wires = Vec::new();
-            for coded in self.encoder.encode(f, key)? {
-                wires.extend(self.engine.seal_frame(&coded, self.engine.capture_time())?);
+            for (captured, coded) in self.encoder.encode(f, key, self.engine.capture_time())? {
+                wires.extend(self.engine.seal_frame(&coded, captured)?);
             }
             Ok(wires)
         }
@@ -819,8 +838,8 @@ mod tests {
         let mut a = engine_a();
         let mut b = engine_b();
         let send = |a: &mut Rig, b: &mut Rig, captured: u32| {
-            let coded = a.encoder.encode(&frame(16, 16, 1, 20), true).unwrap();
-            for w in &a.engine.seal_frame(&coded[0], captured).unwrap() {
+            let coded = a.encoder.encode(&frame(16, 16, 1, 20), true, captured).unwrap();
+            for w in &a.engine.seal_frame(&coded[0].1, captured).unwrap() {
                 b.on_wire(w).unwrap();
             }
         };
@@ -890,14 +909,15 @@ mod tests {
                 &mut self,
                 frame: &RawVideoFrame,
                 force: bool,
-            ) -> Result<Vec<EncodedVideoFrame>, String> {
+                captured: u32,
+            ) -> Result<Vec<(u32, EncodedVideoFrame)>, String> {
                 let keyframe = force || !self.sent_keyframe;
                 self.sent_keyframe = true;
                 let mut data = Vec::new();
                 data.extend_from_slice(&frame.width.to_le_bytes());
                 data.extend_from_slice(&frame.height.to_le_bytes());
                 data.extend_from_slice(&frame.data);
-                Ok(vec![EncodedVideoFrame { keyframe, data }])
+                Ok(vec![(captured, EncodedVideoFrame { keyframe, data })])
             }
         }
         impl VideoDecoder for DeltaCodec {
