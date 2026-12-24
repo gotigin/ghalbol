@@ -47,6 +47,8 @@ pub(crate) enum SessionWireItem {
     Mux { channel: u32, payload: Vec<u8> },
     /// A call's picture packet; `waiting` ends when it has been written.
     Video { payload: Vec<u8>, waiting: Waiting },
+    /// A call invitation went out: find out soon whether the peer still hears us.
+    StillThere,
 }
 
 /// What waits for the socket. The stream keeps its order, so a packet that is behind a picture
@@ -56,6 +58,7 @@ struct Outbox {
     signals: VecDeque<(u32, Vec<u8>)>,
     voice: VecDeque<(Instant, Vec<u8>)>,
     bulk: VecDeque<(u32, Vec<u8>, Option<Waiting>)>,
+    still_there: Option<Instant>,
 }
 
 /// Voice that has waited longer is left out: it would be heard late, or not at all.
@@ -64,6 +67,7 @@ const MAX_VOICE_WAIT: Duration = Duration::from_millis(400);
 impl Outbox {
     fn push(&mut self, item: SessionWireItem) {
         match item {
+            SessionWireItem::StillThere => self.still_there = Some(Instant::now()),
             SessionWireItem::Channel0(frame) => self.signals.push_back((CHANNEL_MSG, frame)),
             SessionWireItem::Video { payload, waiting } => {
                 self.bulk.push_back((CHANNEL_CALL_VIDEO, payload, Some(waiting)));
@@ -102,6 +106,13 @@ const UNCONFIRMED_LIMIT: Duration = Duration::from_secs(4);
 /// While pictures go out, ask this often how long the way takes. Every version answers.
 const PATH_CHECK: Duration = Duration::from_millis(500);
 const PATH_CHECK_FOR: Duration = Duration::from_secs(2);
+
+/// After a call invitation the same question is asked for this long. The peer's system may have
+/// confirmed the invitation and left the network before its app read it, and then nothing is left
+/// that the system could report as unconfirmed.
+const STILL_THERE_FOR: Duration = Duration::from_secs(10);
+/// Without an answer for this long, the connection is closed and the invitation takes a new one.
+const NO_ANSWER_LIMIT: Duration = Duration::from_secs(3);
 
 /// For connections that carry calls: send small packets at once, and keep little in the system.
 pub(crate) fn tune_for_calls(stream: &TcpStream) {
@@ -325,6 +336,11 @@ pub(crate) fn queue_mux_for_peer(
 }
 
 /// Queue one picture packet and count it in `backlog` until it is written.
+/// Ask a peer that has just been sent a call invitation whether it is still there.
+pub(crate) fn ask_still_there(writers: &SessionWriters, peer: &SessionPeer) {
+    let _ = queue_item_for_peer(writers, peer, SessionWireItem::StillThere);
+}
+
 pub(crate) fn queue_video_for_peer(
     writers: &SessionWriters,
     peer: &SessionPeer,
@@ -665,7 +681,14 @@ pub(crate) async fn start_session_io<R, W>(
             while let Ok(item) = wire_rx.try_recv() {
                 outbox.push(item);
             }
-            if path_check_at <= Instant::now() && pictures_at.is_none_or(|t| t.elapsed() < PATH_CHECK_FOR) {
+            outbox.still_there.take_if(|since| since.elapsed() >= STILL_THERE_FOR);
+            let still_there = outbox.still_there.is_some();
+            if still_there && path_w.unanswered(Instant::now()) >= NO_ANSWER_LIMIT {
+                native_log::info("connect", "no answer after a call invitation".to_string());
+                break;
+            }
+            let pictures = pictures_at.is_none_or(|t| t.elapsed() < PATH_CHECK_FOR);
+            if path_check_at <= Instant::now() && (pictures || still_there) {
                 path_check_at = Instant::now() + PATH_CHECK;
                 outbox.push(SessionWireItem::Mux { channel: CHANNEL_KEEPALIVE, payload: Vec::new() });
             }
@@ -691,7 +714,7 @@ pub(crate) async fn start_session_io<R, W>(
                     let Some(item) = item else { break };
                     outbox.push(item);
                 }
-                _ = tokio::time::sleep(std::time::Duration::from_secs(20)) => {
+                _ = tokio::time::sleep(if still_there { PATH_CHECK } else { Duration::from_secs(20) }) => {
                     if chrono_now_ms().saturating_sub(last_write) >= 20_000 {
                         path_w.asked(Instant::now());
                         if write_noise_mux(&noise_w, &mut write, CHANNEL_KEEPALIVE, &[])
@@ -1088,5 +1111,59 @@ mod mux_parse_tests {
         assert!(!writer_open_for_peer(&writers, &peer));
         prune_closed_writers(&writers);
         assert!(writers.read().unwrap().is_empty());
+    }
+
+    /// Two devices with a network between them that can swallow everything without an error.
+    #[tokio::test]
+    async fn a_call_invitation_finds_a_silent_connection() {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+
+        let side = || {
+            let id = crate::create_keystore_v1("pw", None).unwrap().1;
+            let session = Arc::new(SessionState::new(id.clone(), &[], None).unwrap());
+            (Arc::new(PeerSessionRegistry::new(id.identity_wire())), session, id)
+        };
+        let ((ours, our_session, our_id), (theirs, their_session, their_id)) = (side(), side());
+        let (us, friend) = (our_id.identity_wire(), their_id.identity_wire());
+        let cut = Arc::new(AtomicBool::new(false));
+        let (a, near) = tokio::io::duplex(1 << 16);
+        let (far, b) = tokio::io::duplex(1 << 16);
+        let (near_r, near_w) = tokio::io::split(near);
+        let (far_r, far_w) = tokio::io::split(far);
+        for (mut from, mut to) in [(near_r, far_w), (far_r, near_w)] {
+            let cut = Arc::clone(&cut);
+            tokio::spawn(async move {
+                let mut buf = [0u8; 4096];
+                while let Ok(n @ 1..) = from.read(&mut buf).await {
+                    if !cut.load(Ordering::SeqCst) && to.write_all(&buf[..n]).await.is_err() {
+                        break;
+                    }
+                }
+            });
+        }
+        let (ar, aw) = tokio::io::split(a);
+        let (br, bw) = tokio::io::split(b);
+        let (tx, _rx) = std::sync::mpsc::channel();
+        tokio::join!(
+            start_session_io(
+                Arc::clone(&ours), our_session, our_id, tx.clone(), friend.clone(), true, false, ar, aw,
+            ),
+            start_session_io(theirs, their_session, their_id, tx, us, false, false, br, bw),
+        );
+        assert!(ours.writer_open(&friend));
+
+        ask_still_there(&ours.writers, &friend);
+        tokio::time::sleep(NO_ANSWER_LIMIT + Duration::from_secs(1)).await;
+        assert!(ours.has_session(&friend), "the friend answers");
+
+        cut.store(true, Ordering::SeqCst);
+        ask_still_there(&ours.writers, &friend);
+        let closed = async {
+            while ours.has_session(&friend) {
+                tokio::time::sleep(Duration::from_millis(50)).await;
+            }
+        };
+        let limit = NO_ANSWER_LIMIT + Duration::from_secs(5);
+        assert!(tokio::time::timeout(limit, closed).await.is_ok(), "nobody answers");
     }
 }

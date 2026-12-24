@@ -494,6 +494,7 @@ pub(crate) async fn flush_pending_call_signals(
                     });
                 }
                 if call.signal_kind == CallSigKind::Invite {
+                    super::peer_session::ask_still_there(&writers, &call.peer);
                     session.note_invite_sent(call);
                 }
             }
