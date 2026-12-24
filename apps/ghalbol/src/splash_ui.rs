@@ -621,7 +621,16 @@ script_mod! {
                                                     flow: Right
                                                     align: Align{x: 1.0}
                                                     padding: Inset{left: 48. right: 8. top: 0. bottom: 0.}
-                                                    if line.action != ""
+                                                    if line.action == "photo"
+                                                        PhotoBubble{
+                                                            draw_bg.color: #D6E8FF
+                                                            photo.path: line.path
+                                                            meta.caption.text: line.caption
+                                                            meta.tick.text: line.tick
+                                                            if line.read == "1"
+                                                                meta.tick.draw_text.color: #34B7F1
+                                                        }
+                                                    else if line.action != ""
                                                         View{
                                                             width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                             height: Fit
@@ -704,7 +713,14 @@ script_mod! {
                                                     flow: Right
                                                     align: Align{x: 0.0}
                                                     padding: Inset{left: 8. right: 48. top: 0. bottom: 0.}
-                                                    if line.action == "fetch"
+                                                    if line.action == "photo"
+                                                        PhotoBubble{
+                                                            draw_bg.color: #FFFFFF
+                                                            photo.path: line.path
+                                                            meta.caption.text: line.caption
+                                                            meta.tick.visible: false
+                                                        }
+                                                    else if line.action == "fetch"
                                                         View{
                                                             width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                             height: Fit
@@ -1304,6 +1320,41 @@ script_mod! {
                         }
                         sheet_action := StackPrimaryBtn{ text: "Save" }
                         }
+                    }
+                    // One photo of the chat, full screen, without leaving the app.
+                    photo_view := SolidView{
+                        visible: false
+                        show_bg: true
+                        draw_bg.color: #000000
+                        width: Fill
+                        height: Fill
+                        flow: Down
+                        padding: Inset{
+                            top: (mod.widgets.SAFE_INSET_PAD_TOP)
+                            bottom: (mod.widgets.SAFE_INSET_PAD_BOTTOM)
+                            left: (mod.widgets.SAFE_INSET_PAD_LEFT)
+                            right: (mod.widgets.SAFE_INSET_PAD_RIGHT)
+                        }
+                        View{
+                            width: Fill
+                            height: Fit
+                            flow: Right
+                            spacing: 8
+                            padding: 10
+                            align: Align{y: 0.5}
+                            photo_back_button := IconBtn{ text: "\u{f060}" }
+                            photo_note := Label{
+                                width: Fill
+                                text: ""
+                                draw_text.color: #FFFFFF
+                                draw_text.text_style.font_size: 13
+                                max_lines: 2
+                                text_overflow: Ellipsis
+                                flow: Right{wrap: true}
+                            }
+                            photo_save_button := IconBtn{ text: "\u{f019}" }
+                        }
+                        photo_full := ChatPhoto{ full: true width: Fill height: Fill }
                     }
                     // Voice-first call chrome: peer avatar + name + status. Video tiles
                     // stay hidden until a video call is actually active (empty Image

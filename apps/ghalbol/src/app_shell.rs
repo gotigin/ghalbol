@@ -4,6 +4,7 @@ use makepad_widgets::makepad_platform::event::{ScrollEvent, ScrollPhase, TouchSt
 use ghalbol_core::host::{self};
 use crate::App;
 use crate::chat_helpers::*;
+use crate::chat_photo;
 use crate::hub_history::*;
 use crate::env_load::*;
 use crate::i18n;
@@ -219,6 +220,7 @@ impl App {
     }
 
     pub(crate) fn set_screen(&mut self, cx: &mut Cx, screen: &str) {
+        self.close_photo(cx);
         self.ui.widget(cx, ids!(identity_view)).set_visible(cx, screen == "identity");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, screen == "hub");
         self.ui.widget(cx, ids!(sheet_view)).set_visible(cx, screen == "sheet");
@@ -385,6 +387,10 @@ impl App {
                 }
                 host::CallBackNav::None => {}
             }
+        }
+        if self.close_photo(cx) {
+            clear_exit_back_arm();
+            return true;
         }
         // First-time backup is required — back cannot leave until Save succeeds.
         if self.needs_backup {
@@ -1082,6 +1088,7 @@ impl App {
 
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.ui_locked = true;
+        chat_photo::forget_all();
         host::remove_opened_copies();
         self.clear_unlock_fields(cx);
         self.release_composer_key_focus(cx);
@@ -1106,6 +1113,7 @@ impl App {
         }
         self.page.clear();
         host::lock();
+        chat_photo::forget_all();
         self.session = None;
         self.ui_locked = false;
         self.open_peer.clear();

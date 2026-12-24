@@ -70,7 +70,7 @@ cpal = "0.15"
 openh264 = "0.9"
 nokhwa = { version = "0.10", default-features = false, features = ["input-native", "decoding"] }
 rqrr = "0.9"
-image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
 
 [features]
 default = []
@@ -89,7 +89,7 @@ ndk-context = "0.1"
 oboe = { version = "0.6", features = ["java-interface", "shared-stdcxx"] }
 openh264 = "0.9"
 rqrr = "0.9"
-image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
 
 [build-dependencies]
 flate2 = "1"

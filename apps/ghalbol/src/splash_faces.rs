@@ -635,6 +635,42 @@ script_mod! {
         draw_text.text_overflow: Ellipsis
         draw_text.text_style.font_size: 14
     }
+    // A photo with its time, in a thin frame.
+    let PhotoBubble = RoundedView{
+        width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+        height: Fit
+        flow: Down
+        align: Align{x: 1.0}
+        spacing: 2
+        padding: 4
+        margin: Inset{left: 0. right: 0. top: 2. bottom: 2.}
+        draw_bg.border_size: 0.0
+        draw_bg.border_radius: 12.0
+        draw_bg.color: #FFFFFF
+        photo := mod.widgets.ChatPhoto{}
+        meta := View{
+            width: Fit
+            height: Fit
+            flow: Right
+            spacing: 4
+            align: Align{y: 0.5}
+            padding: Inset{left: 6. right: 6. top: 0. bottom: 2.}
+            caption := Label{
+                width: Fit
+                text: ""
+                draw_text.color: #7A8B9C
+                draw_text.text_style.font_size: 11
+                max_lines: 1
+            }
+            tick := Label{
+                width: Fit
+                text: ""
+                draw_text.color: #7A8B9C
+                draw_text.text_style.font_size: 12
+                draw_text.text_style.font_family: WorldFonts
+            }
+        }
+    }
     // Day separator between messages.
     let DayMark = View{
         width: Fill
@@ -756,6 +792,7 @@ script_mod! {
     mod.widgets.Selectable = Selectable
     mod.widgets.TextBubble = TextBubble
     mod.widgets.DayMark = DayMark
+    mod.widgets.PhotoBubble = PhotoBubble
     mod.widgets.Panel = Panel
     mod.widgets.Bar = Bar
     mod.widgets.RailTab = RailTab

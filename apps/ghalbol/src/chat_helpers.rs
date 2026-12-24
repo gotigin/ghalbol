@@ -450,6 +450,7 @@ mod bubble_tests {
             local_path: String::new(),
             message_id: String::new(),
             size_bytes: 0,
+            is_photo: false,
             at_ms: 0,
         }
     }

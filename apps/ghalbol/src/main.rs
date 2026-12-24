@@ -11,6 +11,7 @@ mod i18n;
 mod splash_faces;
 mod splash_ui;
 mod call_picture;
+mod chat_photo;
 mod chat_helpers;
 mod hub_history;
 mod env_load;
@@ -177,6 +178,9 @@ pub struct App {
     /// Day the open room was painted; "Today" is wrong after midnight.
     #[rust]
     painted_day: i32,
+    /// Photo open full screen, by its path; empty when none is.
+    #[rust]
+    open_photo: String,
     /// Room ⋮ menu is open.
     #[rust]
     chat_menu_open: bool,
@@ -208,6 +212,7 @@ pub struct App {
 impl AppMain for App {
     fn script_mod(vm: &mut ScriptVm) -> ScriptValue {
         crate::makepad_widgets::script_mod(vm);
+        crate::chat_photo::script_mod(vm);
         crate::splash_faces::script_mod(vm);
         crate::call_picture::script_mod(vm);
         // Before the first namespace read: `GHALBOL_APP_ID` picks the data directory.
@@ -413,6 +418,7 @@ impl AppMain for App {
             if picture_only {
                 self.refresh_pictures(cx);
             } else {
+                self.show_decoded_photos(cx);
                 self.drain_events(cx);
                 // Poll may join via QR / roster bumps — open the room same frame.
                 self.sync_open_chat(cx);

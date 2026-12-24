@@ -115,6 +115,7 @@ mod multiaddr_local;
 #[cfg(not(target_arch = "wasm32"))]
 mod p2p_runtime;
 mod peer_id_util;
+pub mod photo;
 mod preferences_v1;
 mod public_key_util;
 #[cfg(not(target_arch = "wasm32"))]

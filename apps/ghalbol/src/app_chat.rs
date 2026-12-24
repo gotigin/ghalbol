@@ -5,6 +5,7 @@ use ghalbol_core::host::{self, RosterEntry};
 use crate::App;
 use crate::call_picture::CallPicture;
 use crate::chat_helpers::*;
+use crate::chat_photo::{self, ChatPhoto, ChatPhotoAction};
 use crate::env_load::*;
 use crate::i18n;
 
@@ -540,6 +541,62 @@ impl App {
             } else {
                 self.show_call_line(cx, note);
             }
+        }
+    }
+
+    pub(crate) fn on_photo_actions(&mut self, cx: &mut Cx, actions: &Actions) {
+        for action in actions {
+            if let Some(action) = action.as_widget_action()
+                && let ChatPhotoAction::Tapped(path) = action.cast()
+                && self.open_photo.is_empty()
+            {
+                self.show_photo(cx, path);
+            }
+        }
+        if self.ui.button(cx, ids!(photo_back_button)).clicked(actions) {
+            self.close_photo(cx);
+        }
+        if self.ui.button(cx, ids!(photo_save_button)).clicked(actions) {
+            let note = match host::save_attachment(&self.open_photo) {
+                Ok(done) => i18n::shown(&done),
+                Err(e) => i18n::shown_error(&e),
+            };
+            self.ui.label(cx, ids!(photo_note)).set_text(cx, &note);
+        }
+    }
+
+    fn show_photo(&mut self, cx: &mut Cx, path: String) {
+        self.release_composer_key_focus(cx);
+        if let Some(mut photo) = self.ui.widget(cx, ids!(photo_full)).borrow_mut::<ChatPhoto>() {
+            photo.show(cx, &path);
+        }
+        self.open_photo = path;
+        self.ui.label(cx, ids!(photo_note)).set_text(cx, "");
+        self.ui.widget(cx, ids!(hub_view)).set_visible(cx, false);
+        self.ui.widget(cx, ids!(photo_view)).set_visible(cx, true);
+        self.ui.widget(cx, ids!(photo_view)).redraw(cx);
+    }
+
+    /// False when no photo was open.
+    pub(crate) fn close_photo(&mut self, cx: &mut Cx) -> bool {
+        if std::mem::take(&mut self.open_photo).is_empty() {
+            return false;
+        }
+        self.ui.widget(cx, ids!(photo_view)).set_visible(cx, false);
+        self.ui.widget(cx, ids!(hub_view)).set_visible(cx, true);
+        self.ui.redraw(cx);
+        true
+    }
+
+    /// Draw photos that a worker has finished; the chat stays at its end if it was there.
+    pub(crate) fn show_decoded_photos(&mut self, cx: &mut Cx) {
+        let at_end = self.chat_log_near_bottom(cx);
+        if !chat_photo::take_decoded(cx) {
+            return;
+        }
+        self.ui.redraw(cx);
+        if at_end && !self.open_peer.is_empty() {
+            self.pin_chat_bottom(cx);
         }
     }
 
@@ -1098,6 +1155,8 @@ impl App {
                 (open, "voice".to_string())
             } else if line.kind == "attachment_offer" && line.local_path.is_empty() && !line.message_id.is_empty() {
                 (line.message_id.clone(), "fetch".to_string())
+            } else if line.is_photo {
+                (open, "photo".to_string())
             } else if line.kind == "attachment_offer" && !line.local_path.is_empty() {
                 (open, "file".to_string())
             } else if !open.is_empty() && line.kind != "text" {

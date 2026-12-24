@@ -417,6 +417,8 @@ pub struct ChatLine {
     pub message_id: String,
     /// Attachment size when known (offer / downloaded), else 0.
     pub size_bytes: u64,
+    /// A picture on this device that the app shows itself.
+    pub is_photo: bool,
     /// When it was sent, else 0.
     pub at_ms: i64,
 }
@@ -470,6 +472,11 @@ pub fn load_transcript(
         lines: lines
             .into_iter()
             .map(|line| ChatLine {
+                is_photo: line.get("msg_kind").and_then(|x| x.as_str()) == Some("attachment_offer")
+                    && line
+                        .get("local_path")
+                        .and_then(|x| x.as_str())
+                        .is_some_and(crate::photo::is_photo_name),
                 outgoing: line
                     .get("outgoing")
                     .and_then(|x| x.as_bool())
