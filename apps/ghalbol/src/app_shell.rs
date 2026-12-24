@@ -684,6 +684,9 @@ impl App {
         self.ui.widget(cx, ids!(bottom_nav)).set_visible(cx, show_bottom);
         self.ui.widget(cx, ids!(roster_col)).set_visible(cx, show_roster);
         self.ui.widget(cx, ids!(chat_col)).set_visible(cx, show_chat);
+        self.ui
+            .widget(cx, ids!(chat_divider))
+            .set_visible(cx, show_chat && show_roster);
         if !show_chat {
             self.release_composer_key_focus(cx);
         }

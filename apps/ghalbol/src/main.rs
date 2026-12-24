@@ -435,6 +435,17 @@ impl App {
             self.ui.widget(cx, idle).set_visible(cx, !selected);
             self.ui.widget(cx, on).set_visible(cx, selected);
         }
+        let marks: [(&[LiveId], bool); 4] = [
+            (ids!(mark_chats), tab == 0),
+            (ids!(mark_contacts), tab == 1),
+            (ids!(mark_invite), tab == 2),
+            (ids!(mark_settings), tab == 3),
+        ];
+        for (path, selected) in marks {
+            let lit = if selected { 1.0 } else { 0.0 };
+            let mut mark = self.ui.widget(cx, path);
+            script_apply_eval!(cx, mark, { draw_bg +: { lit: #(lit) } });
+        }
         self.ensure_nav_icons(cx);
     }
 
