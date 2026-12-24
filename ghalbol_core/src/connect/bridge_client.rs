@@ -8,6 +8,8 @@ pub struct BridgeRequestResult {
     pub bridge_id: String,
     pub token: String,
     pub connect_url: String,
+    /// The server also passes on this bridge's media over UDP, on this port.
+    pub relay_udp_port: Option<u16>,
 }
 
 /// Match coord `handle_bridge_socket` query limits.
@@ -24,6 +26,12 @@ pub(crate) fn validate_bridge_id(id: &str) -> Result<(), String> {
         return Err("bridge_id invalid".into());
     }
     Ok(())
+}
+
+/// Servers without the UDP relay do not name a port.
+pub(crate) fn relay_udp_port(answer: &serde_json::Value) -> Option<u16> {
+    let port = answer.get("relay_udp_port")?.as_u64()?;
+    u16::try_from(port).ok().filter(|p| *p != 0)
 }
 
 pub(crate) fn validate_bridge_token(token: &str) -> Result<(), String> {
@@ -103,6 +111,7 @@ pub fn bridge_request(
         bridge_id: bridge_id.to_string(),
         token: token.to_string(),
         connect_url: connect_url.to_string(),
+        relay_udp_port: relay_udp_port(&resp),
     })
 }
 

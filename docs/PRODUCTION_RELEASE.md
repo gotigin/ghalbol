@@ -63,7 +63,7 @@ Use two machines that are not on the same LAN (or one on mobile data via the And
 Coord smoke from a laptop:
 
 ```bash
-COORD_URL=https://coord.ghalbol.com ./ghalbol_coord/deploy/smoke_coord.sh
+curl -fsS https://coord.ghalbol.com/health
 ```
 
 ---

@@ -125,6 +125,6 @@ echo "== verify ${COORD_URL} =="
 health="$(curl -fsS "${COORD_URL}/health")"
 echo "health: ${health}"
 
-LIVE_ONLY=1 COORD_URL="${COORD_URL}" "${DEPLOY_DIR}/smoke_coord.sh"
+# Nothing more here: smoke_coord.sh registers two throwaway peers, so it is for a local coord only.
 
 echo "OK — ${REMOTE} @ ${COORD_URL}"
