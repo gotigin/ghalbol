@@ -487,9 +487,18 @@ fn with_store<T>(
     Ok(out)
 }
 
-/// Add contacts from a copy of this account. Those here already are kept and completed.
-pub(crate) fn merge_contacts(app_namespace: &str, contacts: Vec<SavedContact>) -> Result<(), ContactsError> {
-    with_store(app_namespace, |_, all| {
+/// Add contacts from a copy of this account. Those here already are kept and completed. Whoever is
+/// blocked here or in the copy stays blocked: a copy must never let somebody back in.
+pub(crate) fn merge_contacts(app_namespace: &str, mut contacts: Vec<SavedContact>) -> Result<(), ContactsError> {
+    with_store(app_namespace, |_, mut all| {
+        for here in all.entry(app_namespace.to_string()).or_default() {
+            for copied in &mut contacts {
+                if contacts_share_identity(here, copied) {
+                    let blocked = here.is_blocked || copied.is_blocked;
+                    (here.is_blocked, copied.is_blocked) = (blocked, blocked);
+                }
+            }
+        }
         Ok(((), merge_rosters(all, HashMap::from([(app_namespace.to_string(), contacts)]))))
     })
 }

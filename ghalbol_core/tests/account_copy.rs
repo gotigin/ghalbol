@@ -145,13 +145,43 @@ fn an_account_comes_back_on_a_new_device() {
     new_device(&home);
     host::open_copy(NS, CopySource::File(full_file), PASSWORD).unwrap();
     assert_eq!(texts(), ["see you at noon", "yes"]);
-    let data = new_device(&home);
+    new_device(&home);
     let old = host::open_copy(NS, CopySource::File(old_backup.into_bytes()), "a new lamp sofa").unwrap();
     assert_eq!(old.identity_wire, session.identity_wire);
     new_device(&home);
     assert!(host::open_copy(NS, CopySource::File(b"a picture".to_vec()), PASSWORD).is_err());
 
+    // Somebody who is blocked comes back blocked, from both copies.
+    let data = new_device(&home);
+    host::open_copy(NS, CopySource::File(small_file.clone()), PASSWORD).unwrap();
+    assert!(!friend().is_blocked);
+    host::set_blocked(NS, FRIEND, true).unwrap();
+    host::set_copies(NS, true, true).unwrap();
+    let blocked_google = ["account", "messages"].map(|n| (n, fs::read(data.join("copy").join(n)).unwrap_or_default()));
+    let blocked_file = host::account_file(NS).unwrap();
+    let data = new_device(&home);
+    google_gives_back(&data, &blocked_google);
+    host::open_copy(NS, CopySource::Google, PASSWORD).unwrap();
+    assert!(friend().is_blocked);
+    new_device(&home);
+    host::open_copy(NS, CopySource::File(blocked_file.clone()), PASSWORD).unwrap();
+    assert!(friend().is_blocked);
+    // Also where the contact is here already: a block on either side stays.
+    let keystore_is_lost = |data: &Path| {
+        host::lock();
+        fs::remove_file(data.join("keystore_v1.json")).unwrap();
+        assert!(!host::keystore_exists(NS));
+    };
+    keystore_is_lost(&data);
+    host::open_copy(NS, CopySource::File(small_file.clone()), PASSWORD).unwrap();
+    assert!(friend().is_blocked);
+    host::set_blocked(NS, FRIEND, false).unwrap();
+    keystore_is_lost(&data);
+    host::open_copy(NS, CopySource::File(blocked_file), PASSWORD).unwrap();
+    assert!(friend().is_blocked);
+
     // Deleting the account takes the copy out of the Google backup.
+    let data = new_device(&home);
     host::unlock_with_options(NS, PASSWORD, None, None).unwrap();
     host::set_copies(NS, true, true).unwrap();
     assert!(data.join("copy/account").exists());

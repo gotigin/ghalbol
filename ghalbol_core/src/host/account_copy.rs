@@ -1,5 +1,6 @@
 //! Copies of the account: the choice, the Google backup, the account file, and getting back in.
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
@@ -193,6 +194,13 @@ pub(super) fn drop_google_copy(app_namespace: &str) {
 const MESSAGES_EVERY: Duration = Duration::from_secs(60 * 60);
 const LOOK_EVERY: Duration = Duration::from_secs(60);
 
+/// Somebody was blocked or unblocked since the last copy: that one must not wait.
+static BLOCKS_CHANGED: AtomicBool = AtomicBool::new(false);
+
+pub(super) fn blocks_changed() {
+    BLOCKS_CHANGED.store(true, Ordering::Relaxed);
+}
+
 #[derive(Default)]
 struct LastCopy {
     contacts: u64,
@@ -238,10 +246,15 @@ fn refresh_google_copy(app_namespace: &str, last: &mut LastCopy) -> Result<(), S
     let chats = crate::dm_transcript_store::chats_stamp(app_namespace);
     // Every message changes the contact list too, so the time counts for both.
     let unchanged = contacts == last.contacts && (chats == last.chats || !settings.messages);
-    if last.at.is_some_and(|at| unchanged || at.elapsed() < MESSAGES_EVERY) {
+    let blocks_changed = BLOCKS_CHANGED.swap(false, Ordering::Relaxed);
+    if !blocks_changed && last.at.is_some_and(|at| unchanged || at.elapsed() < MESSAGES_EVERY) {
         return Ok(());
     }
-    GoogleFiles::new(&cfg)?.write(&cfg, &ident, settings.messages, now_ms())?;
+    let written = GoogleFiles::new(&cfg)?.write(&cfg, &ident, settings.messages, now_ms());
+    if written.is_err() {
+        BLOCKS_CHANGED.fetch_or(blocks_changed, Ordering::Relaxed);
+    }
+    written?;
     *last = LastCopy { contacts, chats, at: Some(Instant::now()) };
     tell_backup_service();
     Ok(())
