@@ -6,6 +6,7 @@ use serde_json::Value;
 
 use crate::app_paths::{chat_transcript_v1_path, contacts_v1_path, storage_config_for_namespace};
 use crate::chat_about::{About, AboutKind};
+use crate::message_proof::Proof;
 use crate::session_runtime::unlocked_identity_clone;
 use crate::contacts_v1::{
     SavedContact, find_by_peer_id, find_by_public_key, is_valid_public_key_hex,
@@ -174,6 +175,7 @@ pub fn persist_inbound_text_on_wire(
     message_id: &str,
     text: &str,
     about: Option<&About>,
+    proof: Option<&Proof>,
     sender_public_key_hex: &str,
     created_at_ms: i64,
     received_at_ms: i64,
@@ -185,6 +187,7 @@ pub fn persist_inbound_text_on_wire(
         "msg_kind": "text",
         "text": text,
         "about": about.map(About::to_json),
+        "proof": proof.map(Proof::to_json),
         "sender_public_key_hex": sender_public_key_hex,
         "created_at_ms": created_at_ms,
         "received_at_ms": received_at_ms,
@@ -198,6 +201,7 @@ pub fn persist_inbound_voice_on_wire(
     message_id: &str,
     duration_ms: u32,
     audio_path: &str,
+    proof: Option<&Proof>,
     sender_public_key_hex: &str,
     created_at_ms: i64,
     received_at_ms: i64,
@@ -211,6 +215,7 @@ pub fn persist_inbound_voice_on_wire(
         "text": preview,
         "duration_ms": duration_ms,
         "audio_path": audio_path,
+        "proof": proof.map(Proof::to_json),
         "sender_public_key_hex": sender_public_key_hex,
         "created_at_ms": created_at_ms,
         "received_at_ms": received_at_ms,
@@ -226,6 +231,7 @@ pub fn persist_inbound_attachment_offer_on_wire(
     file_name: &str,
     mime_type: &str,
     size_bytes: u64,
+    proof: Option<&Proof>,
     sender_public_key_hex: &str,
     created_at_ms: i64,
     received_at_ms: i64,
@@ -241,6 +247,7 @@ pub fn persist_inbound_attachment_offer_on_wire(
         "file_name": file_name,
         "mime_type": mime_type,
         "size_bytes": size_bytes,
+        "proof": proof.map(Proof::to_json),
         "sender_public_key_hex": sender_public_key_hex,
         "created_at_ms": created_at_ms,
         "received_at_ms": received_at_ms,
@@ -600,6 +607,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
         received_at_ms: Some(received_at_ms),
         read_ack_sent: false,
         played_ack_sent: false,
+        proof: ev.get("proof").and_then(Proof::from_json),
         about: about.clone(),
         msg_kind: "text".to_string(),
         duration_ms: None,
@@ -794,6 +802,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
         received_at_ms: Some(received_at_ms),
         read_ack_sent: false,
         played_ack_sent: false,
+        proof: ev.get("proof").and_then(Proof::from_json),
         about: None,
         msg_kind: "voice".to_string(),
         duration_ms,
@@ -961,6 +970,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
         received_at_ms: Some(received_at_ms),
         read_ack_sent: false,
         played_ack_sent: false,
+        proof: ev.get("proof").and_then(Proof::from_json),
         about: None,
         msg_kind: "attachment_offer".to_string(),
         duration_ms: None,
@@ -1272,6 +1282,50 @@ mod tests {
     }
 
     #[test]
+    fn signatures_are_kept_for_every_version_and_go_with_a_deletion() {
+        use crate::chat_about::text_inner;
+        use crate::message_proof::{Content, row_is_proven};
+        const NS: &str = "test.proof.kept";
+        let _store = isolated_store(NS);
+        let (_, own) = crate::create_keystore_v1("pw", None).unwrap();
+        let me = own.identity_wire();
+        crate::session_runtime::install_unlocked_identity(own).unwrap();
+        let (_, peer) = crate::create_keystore_v1("pw2", None).unwrap();
+        let peer_wire = peer.identity_wire();
+        let from_peer = |id: &str, text: &str, about: Option<About>, at: i64| {
+            let said = Content::text(text, about.as_ref());
+            let proof = Proof::sign(&peer, &me, id, at, &said).unwrap();
+            let sealed = proof.add_to(text_inner(text, about.as_ref()).to_string().into_bytes()).unwrap();
+            let inner: Value = serde_json::from_slice(&sealed).unwrap();
+            let kept = Proof::of_inbound(&inner, &peer_wire, &me, id, &said).unwrap();
+            assert!(persist_inbound_text_on_wire("", id, text, about.as_ref(), kept.as_ref(), &peer_wire, at + 9, at + 10));
+        };
+        let keys = [peer_wire.clone()];
+        let rows = || crate::dm_transcript_store::load_merged(NS, &keys, None).unwrap();
+        from_peer("m1", "at noon", None, 1000);
+        from_peer("e1", "at one", About::new(AboutKind::Edit, "m1"), 2000);
+        crate::delivery_runtime::append_outbound_transcript(NS, &peer_wire, "o1", "fine", None);
+        crate::delivery_runtime::append_outbound_voice_transcript(NS, &peer_wire, "v1", 700, b"opus");
+        assert_eq!(rows().len(), 4);
+        for row in rows() {
+            let (from, to) = if row.outgoing { (&me, &peer_wire) } else { (&peer_wire, &me) };
+            assert!(row_is_proven(&row, from, to), "{row:?}");
+            assert!(!row_is_proven(&row, to, from));
+            let changed = StoredChatLine { text: "other".into(), duration_ms: Some(1), ..row };
+            assert!(!row_is_proven(&changed, from, to));
+        }
+
+        from_peer("d1", "", About::new(AboutKind::Delete, "m1"), 3000);
+        for row in rows().into_iter().filter(|r| !r.outgoing) {
+            let is_deletion = row.message_id.as_deref() == Some("d1");
+            assert_eq!(row.proof.is_some(), is_deletion, "{row:?}");
+            assert_eq!(row_is_proven(&row, &peer_wire, &me), is_deletion);
+        }
+        crate::session_runtime::lock_identity();
+        clear_p2p_handler_context();
+    }
+
+    #[test]
     fn peer_cannot_delete_our_message() {
         const NS: &str = "test.about.foreign";
         let _store = isolated_store(NS);
@@ -1329,6 +1383,7 @@ mod tests {
             received_at_ms: Some(1000),
             read_ack_sent: false,
             played_ack_sent: false,
+            proof: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -1458,6 +1513,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                proof: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -1523,6 +1579,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            proof: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -1591,6 +1648,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                proof: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -1649,6 +1707,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                proof: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -1735,6 +1794,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                proof: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,

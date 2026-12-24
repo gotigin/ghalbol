@@ -110,7 +110,7 @@ Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `pub
 |------|----------|
 | Keystore | Encrypted identity |
 | `ghalbol/contacts-{key id}.sealed` | Roster, alias, preview, unread, trust, `chat_room_exit_at_ms` |
-| `ghalbol/chats-{key id}.sealed` | Lines, `delivery`, `received_at_ms`, `read_ack_sent` |
+| `ghalbol/chats-{key id}.sealed` | Lines, `delivery`, `received_at_ms`, `read_ack_sent`, and the sender's signature of each message (`proof`; [GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md) § Lasting signature) |
 | `ghalbol/media/{hidden name}.sealed` | Voice notes, photos and files |
 | `ghalbol/open/` | Unencrypted copy of the one file another app is showing (**Open**). Never used on Android; on Linux only without `XDG_RUNTIME_DIR` |
 | `preferences_v1.json` | Locale and coord URL, readable before unlock. Display name, availability and "Hide my address", sealed in `sealed_private`. If they do not open, the address stays hidden |

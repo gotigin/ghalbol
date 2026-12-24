@@ -445,6 +445,8 @@ pub struct ChatLine {
     pub earlier: Vec<Version>,
     /// What `resend_failed` takes: the message, or its last edit.
     pub resend_id: String,
+    /// It came without a signature although the sender's app signs messages.
+    pub unsigned: bool,
 }
 
 pub struct TranscriptPage {
@@ -567,6 +569,7 @@ pub fn load_transcript(
                     .to_string(),
                 size_bytes: line.get("size_bytes").and_then(|x| x.as_u64()).unwrap_or(0),
                 at_ms: line.get("created_at_ms").and_then(|x| x.as_i64()).unwrap_or(0),
+                unsigned: line.get("unsigned").and_then(|x| x.as_bool()) == Some(true),
                 edited_ms: line.get("edited_ms").and_then(|x| x.as_i64()).unwrap_or(0),
                 earlier: versions_of(&line),
                 resend_id: text_of(&line, "resend_id"),

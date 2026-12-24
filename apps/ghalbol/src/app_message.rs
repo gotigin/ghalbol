@@ -635,6 +635,7 @@ mod tests {
             is_photo: false,
             at_ms: 0,
             edited_ms: 0,
+            unsigned: false,
             earlier: Vec::new(),
             resend_id: String::new(),
         };

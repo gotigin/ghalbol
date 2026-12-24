@@ -25,7 +25,7 @@ async fn start_delivery_server(cfg: DeliveryConfig) -> String {
 async fn client_reuses_op_nonce_after_quota_rejected_upload() {
     let mut cfg = DeliveryConfig::default();
     // Room for one small mailbox row; oversize plaintext fails after op-nonce consume + restore.
-    cfg.quota_bytes_per_peer = 900;
+    cfg.quota_bytes_per_peer = 2_000;
     let url = start_delivery_server(cfg).await;
     let (_ks_a, sender) = ghalbol_core::create_keystore_v1("pw", None).unwrap();
     let (_ks_b, recipient) = ghalbol_core::create_keystore_v1("pw2", None).unwrap();
@@ -39,6 +39,7 @@ async fn client_reuses_op_nonce_after_quota_rejected_upload() {
             &recipient.identity_wire(),
             &oversized,
             None,
+            1_000,
             None,
         )
         .await;
@@ -55,6 +56,7 @@ async fn client_reuses_op_nonce_after_quota_rejected_upload() {
             &recipient.identity_wire(),
             "ok",
             None,
+            1_000,
             None,
         )
         .await
