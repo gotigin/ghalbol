@@ -1084,11 +1084,11 @@ pub(crate) async fn on_session_ready(
 }
 
 /// Consecutive packets that fail to queue after this call's media has already been delivered.
-/// Replacing a connect session removes the old writer and inserts the new one in the same turn,
-/// so a few misses cover that gap. Eight packets is 160 ms of 20 ms voice frames. Past that the
-/// peer session is gone and the pump returns; the caller ends the call. Packets dropped before
-/// any media has been delivered (dial, before the bridge exists) do not count.
-pub(crate) const CALL_MEDIA_SESSION_LOSS_GRACE: u64 = 8;
+/// Mobile networks drop for some seconds, and a new session or direct path then carries the call
+/// on. A thousand packets is 20 s of voice: longer than [`PEER_QUIET_LIMIT`], which normally ends
+/// the call first. Packets dropped before any media has been delivered (dial, before the bridge
+/// exists) do not count.
+pub(crate) const CALL_MEDIA_SESSION_LOSS_GRACE: u64 = 1_000;
 
 pub(crate) struct CallMediaPumpOutcome {
     pub sent: u64,
@@ -1237,7 +1237,7 @@ fn record_undelivered(
 }
 
 /// The connect session that was carrying this call is gone, so hangup cannot be delivered and
-/// a new bridge is not opened. The first pump to take the active-call snapshot ends the call;
+/// none came back in time. The first pump to take the active-call snapshot ends the call;
 /// the other pump's call is a no-op.
 fn end_call_without_signal(
     session: &SessionState,
@@ -1327,6 +1327,23 @@ pub(crate) async fn start_call_media_for_peer(
             move || stop.is_stopped(),
         )
         .await;
+        // Nobody asked for the end, so our own sound broke. The direct path closes with it, and
+        // the peer ends the call: end it here too, and tell the peer in case there is no path.
+        if !ctl.is_stopped() && !outcome.peer_session_lost {
+            let _ = crate::p2p_runtime::p2p_call_signal(&serde_json::json!({
+                "recipient_public_key_hex": pk_end,
+                "call_id": call_id_end,
+                "signal": "hangup",
+                "payload": {},
+            }));
+            end_call_without_signal(
+                session_end.as_ref(),
+                &call_id_end,
+                &pk_end,
+                &events_end,
+                "media_failed",
+            );
+        }
         ctl.request_stop();
         if outcome.peer_session_lost {
             native_log::info(
@@ -1354,7 +1371,10 @@ pub(crate) async fn start_call_media_for_peer(
     let (quiet_session, quiet_controls) = (Arc::clone(&session), controls.clone());
     let (quiet_call, quiet_pk, quiet_events) = (call_id.clone(), pk.clone(), events_tx.clone());
     tokio::spawn(async move {
-        if peer_went_quiet(&quiet_controls, PEER_QUIET_LIMIT).await {
+        if peer_went_quiet(&quiet_controls, PEER_QUIET_LIMIT, |quiet| {
+            crate::p2p::call_active::set_quiet(&quiet_call, quiet);
+        })
+        .await {
             end_call_without_signal(
                 quiet_session.as_ref(),
                 &quiet_call,
@@ -1371,13 +1391,18 @@ pub(crate) async fn start_call_media_for_peer(
 }
 
 /// How long the peer may be silent before the call ends. A muted peer still sends packets, so
-/// silence means that its app or its network is gone. A lost direct path (5 s to notice) has
-/// time to continue through the server or to be set up again.
-const PEER_QUIET_LIMIT: Duration = Duration::from_secs(12);
+/// silence means that its app or its network is gone. A short network change must not end the call.
+const PEER_QUIET_LIMIT: Duration = Duration::from_secs(15);
+/// After this much silence the call screen says that it is connecting.
+const PEER_QUIET_NOTICE: Duration = Duration::from_secs(2);
 
 /// Wait until voice packets that were arriving have stopped for `limit` (true), or until the
-/// call's media ends (false).
-async fn peer_went_quiet(controls: &crate::call_media::MediaControls, limit: Duration) -> bool {
+/// call's media ends (false). `on_quiet` hears on every tick whether the peer is quiet now.
+async fn peer_went_quiet(
+    controls: &crate::call_media::MediaControls,
+    limit: Duration,
+    on_quiet: impl Fn(bool),
+) -> bool {
     let mut tick = tokio::time::interval(Duration::from_millis(500));
     tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
     let mut heard = 0;
@@ -1393,7 +1418,10 @@ async fn peer_went_quiet(controls: &crate::call_media::MediaControls, limit: Dur
         if now_heard != heard {
             heard = now_heard;
             heard_at = tokio::time::Instant::now();
-        } else if heard > 0 && heard_at.elapsed() >= limit {
+        }
+        let quiet = if heard > 0 { heard_at.elapsed() } else { Duration::ZERO };
+        on_quiet(quiet >= PEER_QUIET_NOTICE);
+        if quiet >= limit {
             return true;
         }
     }
@@ -1905,7 +1933,7 @@ mod call_media_pump_tests {
         use std::time::Duration;
         let limit = Duration::from_millis(1_200);
         let controls = crate::call_media::MediaControls::new();
-        let wait = tokio::time::timeout(limit * 2, super::peer_went_quiet(&controls, limit));
+        let wait = tokio::time::timeout(limit * 2, super::peer_went_quiet(&controls, limit, |_| {}));
         assert!(wait.await.is_err(), "ringing, nothing heard yet");
 
         let talking = controls.clone();
@@ -1916,11 +1944,11 @@ mod call_media_pump_tests {
             }
         });
         let started = std::time::Instant::now();
-        assert!(super::peer_went_quiet(&controls, limit).await);
+        assert!(super::peer_went_quiet(&controls, limit, |_| {}).await);
         assert!(started.elapsed() >= Duration::from_millis(2_900));
         talk.await.unwrap();
 
         controls.request_stop();
-        assert!(!super::peer_went_quiet(&controls, limit).await);
+        assert!(!super::peer_went_quiet(&controls, limit, |_| {}).await);
     }
 }

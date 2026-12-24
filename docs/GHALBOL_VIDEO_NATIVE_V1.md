@@ -163,7 +163,7 @@ The quality is measured during each call. Nothing is chosen by device model.
   waits on the way. A growing queue lowers the quality one step, then waits for the queue to
   drain. A clear link raises it again, first as a trial.
 - **Decoder:** each acknowledgement says whether the receiver's decoder was full while a frame
-  was due. The sender skips captures then. If it keeps happening, the picture gets smaller and
+  was due. The sender skips captures then, for as long as the receiver keeps repeating it. If it keeps happening, the picture gets smaller and
   stays so for 30 seconds before a larger one is tried again (doubling to 4 minutes).
 - **Encoder:** captures skipped because our own encoder is busy count the same way.
 - **Late pictures are never played out.** More than 900 ms behind, the receiver drops the

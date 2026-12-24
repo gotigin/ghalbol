@@ -270,7 +270,10 @@ pub fn call_banner() -> String {
         let voice = status.get("voice_active").and_then(|v| v.as_bool()) == Some(true);
         let video = call_shows_video_from(&status);
         let e2e = " · End-to-end encrypted";
-        return if video {
+        let quiet = crate::p2p::call_active::snapshot().is_some_and(|s| s.quiet);
+        return if quiet {
+            format!("Connecting · {peer_label}")
+        } else if video {
             format!("Video call · {peer_label}{e2e}")
         } else if voice {
             format!("Voice call · {peer_label}{e2e}")

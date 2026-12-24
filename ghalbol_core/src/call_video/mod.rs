@@ -271,6 +271,9 @@ pub const DEFAULT_REASSEMBLY_PENDING: usize = 8;
 pub const DEFAULT_VIDEO_JITTER_MAX: usize = 120;
 /// Lag at which a slow decoder skips ahead. Above what playout and flow control allow by design.
 const MAX_LAG_MS: i64 = 900;
+/// How long one "decoder is behind" counts. It is repeated every [`flow::ACK_INTERVAL`], so a lost
+/// "not behind any more" cannot stop the picture.
+const BEHIND_FOR: std::time::Duration = std::time::Duration::from_millis(350);
 /// `MediaFrame.flags` for an acknowledgement; its payload is the newest complete frame sequence.
 /// Too short to be a video chunk, so versions that do not know it drop it.
 const FLAG_ACK: u8 = 0x01;
@@ -301,8 +304,10 @@ pub struct VideoEngine {
     decoder_full: (u32, u32),
     /// The last acknowledgement said that our decoder is behind.
     rx_told_behind: bool,
-    /// The peer says so about its decoder.
-    peer_behind: bool,
+    /// When the peer last said so about its decoder.
+    peer_behind_at: Option<std::time::Instant>,
+    /// Newest acknowledgement seen. They travel separately, so an older one can come later.
+    peer_ack_seq: Option<u64>,
     /// How late the newest decoded frame was.
     rx_lag_ms: i64,
     #[cfg(test)]
@@ -335,7 +340,8 @@ impl VideoEngine {
             rx_acked: None,
             decoder_full: (0, 0),
             rx_told_behind: false,
-            peer_behind: false,
+            peer_behind_at: None,
+            peer_ack_seq: None,
             rx_lag_ms: 0,
             #[cfg(test)]
             rx_open_failures: 0,
@@ -381,7 +387,8 @@ impl VideoEngine {
         let (full, ticks) = std::mem::take(&mut self.decoder_full);
         let behind = full * 2 > ticks;
         let newest = self.rx_newest?;
-        let news = self.rx_acked != Some(newest) || self.rx_told_behind != behind;
+        // Repeated while behind: the sender stops believing it when it is not renewed.
+        let news = self.rx_acked != Some(newest) || self.rx_told_behind != behind || behind;
         if !news || self.tx_chunk_seq == u64::MAX {
             return None;
         }
@@ -399,12 +406,13 @@ impl VideoEngine {
 
     /// The peer cannot decode as fast as we send.
     pub fn peer_behind(&self) -> bool {
-        self.peer_behind
+        self.peer_behind_at
+            .is_some_and(|at| at.elapsed() < BEHIND_FOR)
     }
 
     /// False while the path to the peer or its decoder is backed up: skip capture frames before encoding.
     pub fn can_send(&mut self) -> bool {
-        !self.peer_behind && self.flow.can_send(std::time::Instant::now())
+        !self.peer_behind() && self.flow.can_send(std::time::Instant::now())
     }
 
     pub fn queue_delay(&self) -> std::time::Duration {
@@ -426,7 +434,11 @@ impl VideoEngine {
             }
         };
         if media.flags & FLAG_ACK != 0 {
-            self.peer_behind = media.flags & FLAG_BEHIND != 0;
+            if self.peer_ack_seq.is_none_or(|newest| media.seq > newest) {
+                self.peer_ack_seq = Some(media.seq);
+                self.peer_behind_at =
+                    (media.flags & FLAG_BEHIND != 0).then(std::time::Instant::now);
+            }
             let seq = media.payload.as_slice().try_into().map_err(|_| "bad video ack")?;
             self.flow
                 .on_ack(u32::from_le_bytes(seq), std::time::Instant::now());
@@ -805,10 +817,20 @@ mod tests {
         b.note_decoder(false);
         a.on_wire(&b.take_ack().unwrap()).unwrap();
         assert!(a.peer_behind() && !a.can_send());
+        b.note_decoder(false);
+        let still_behind = b.take_ack().expect("repeated while behind");
         b.note_decoder(true);
         a.on_wire(&b.take_ack().unwrap()).unwrap();
         assert!(!a.peer_behind() && a.can_send());
         assert!(b.take_ack().is_none());
+        a.on_wire(&still_behind).unwrap();
+        assert!(!a.peer_behind(), "an older report that comes late changes nothing");
+        // The report that it caught up is lost.
+        b.note_decoder(false);
+        a.on_wire(&b.take_ack().unwrap()).unwrap();
+        assert!(!a.can_send());
+        std::thread::sleep(BEHIND_FOR);
+        assert!(a.can_send());
     }
 
     #[test]

@@ -9,13 +9,22 @@
 //!   - **voice**: QUIC datagrams (RFC 9221), each repeating the packet before it, so a single
 //!     loss is not heard.
 //!
-//! Media is sealed end to end before it gets here. The TLS certificate is pinned to the
-//! fingerprint in the sealed signal. When there is no direct path, or it breaks, media continues
-//! on the connect session and another attempt follows. No third-party server is involved, so a
-//! pair with neither IPv6 nor a shared local network stays on the bridge.
+//! Who is on the other end: each side makes a certificate for one attempt and sends its fingerprint
+//! in the `ice` signal, which is signed with the sender's identity and travels in the encrypted
+//! connect session. Both sides of the QUIC connection must then show exactly that certificate; there
+//! is no exception for older versions, which stay on the connect session. When there is no direct path, or it breaks, media continues
+//! on the connect session and another attempt follows, for as long as the call lasts.
+//!
+//! Over IPv4 most devices share a public address with others. Our own coord server tells each side
+//! what its address looks like from outside ([`crate::call_addr`]); no third party is asked. Order:
+//! IPv6, then IPv4, then the connect session. A device with only IPv6 reaches one with only IPv4
+//! through its network's translator (464XLAT in the system, or NAT64 here). Two devices without
+//! any common protocol or translator, or both behind routers with unpredictable ports, cannot
+//! connect directly.
 
 use std::collections::HashMap;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, UdpSocket as StdUdpSocket};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
@@ -26,6 +35,7 @@ use sha2::{Digest, Sha256};
 use tokio::net::UdpSocket;
 use tokio::sync::watch;
 
+use crate::call_addr::{Mapped, Nat64};
 use crate::call_media::{MediaCrypto, MediaFrame};
 use crate::p2p::native_log;
 
@@ -39,19 +49,24 @@ const PUNCH_TIMEOUT: Duration = Duration::from_secs(10);
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(6);
 const OFFER_RESEND: Duration = Duration::from_secs(3);
 const RETRY_FIRST: Duration = Duration::from_secs(2);
-const RETRY_MAX: Duration = Duration::from_secs(60);
+const RETRY_MAX: Duration = Duration::from_secs(20);
+/// While waiting for the next attempt, look this often whether our network has changed.
+const NETWORK_CHECK: Duration = Duration::from_secs(1);
+/// Addresses tried for one peer, including those its probes come from.
+const MAX_CANDIDATES: usize = 32;
+/// Without any packet for this long, media tries the way through the server. Voice packets and
+/// keep-alives normally arrive all the time.
+const SILENT_AFTER: Duration = Duration::from_millis(1_500);
 const STATS_PERIOD: Duration = Duration::from_secs(10);
 
 const PING: u8 = 1;
 const PONG: u8 = 2;
 /// The connecting side has chosen this address.
 const PICK: u8 = 3;
-/// First bytes of the QUIC connection: proves that the connecting side is the caller's peer.
-const HELLO: u8 = 4;
 
 const STREAM_VIDEO: u8 = 2;
 const MAX_STREAM: usize = 1 + crate::call_video::MAX_VIDEO_MEDIA_WIRE;
-const ALPN: &[u8] = b"ghalbol-call/1";
+const ALPN: &[u8] = b"ghalbol-call/2";
 /// Close code: the call has ended (not just this path).
 const CLOSE_CALL_ENDED: u32 = 1;
 
@@ -61,6 +76,9 @@ struct Offer {
     attempt: u32,
     addrs: Vec<SocketAddr>,
     cert_sha256: String,
+    /// Our public IPv4 address, when the server could tell it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    mapped: Option<Mapped>,
 }
 
 struct Slot {
@@ -72,6 +90,8 @@ struct Slot {
 struct Link {
     conn: Connection,
     last_voice: Mutex<Vec<u8>>,
+    /// Nothing arrives at the moment, not even keep-alives.
+    silent: AtomicBool,
 }
 
 fn slots() -> &'static Mutex<HashMap<String, Slot>> {
@@ -122,6 +142,10 @@ pub async fn send(call_id: &str, video: bool, wire: Vec<u8>) -> Result<(), Vec<u
     let Some(link) = link_for(call_id) else {
         return Err(wire);
     };
+    // It may come back, and then it is used again. Until then try the other way.
+    if link.silent.load(Ordering::Relaxed) {
+        return Err(wire);
+    }
     let sent = if video {
         send_video(&link.conn, &wire).await
     } else {
@@ -228,12 +252,23 @@ pub async fn run(hooks: CallHooks) {
         if started.elapsed() > RETRY_MAX {
             retry = RETRY_FIRST;
         }
-        // Wait, unless the other side already started the next attempt.
+        // Wait, unless the other side already started the next attempt or our network changed: a
+        // new network may allow what the last one did not.
         let until = Instant::now() + retry;
+        retry = (retry * 2).min(RETRY_MAX);
+        let addrs = local_addrs(1);
+        let mut checked = Instant::now();
         while Instant::now() < until && peer_attempt(&offers) <= attempt && !(hooks.ended)() {
             tokio::time::sleep(Duration::from_millis(100)).await;
+            if checked.elapsed() > NETWORK_CHECK {
+                checked = Instant::now();
+                let now = local_addrs(1);
+                if !now.is_empty() && now != addrs {
+                    retry = RETRY_FIRST;
+                    break;
+                }
+            }
         }
-        retry = (retry * 2).min(RETRY_MAX);
     }
     if let Ok(mut g) = slots().lock() {
         g.remove(&hooks.call_id);
@@ -254,15 +289,23 @@ async fn run_attempt(
     attempt: u32,
     offers: &mut watch::Receiver<Option<Offer>>,
 ) -> Result<End, String> {
-    let mut probes = Probes::new(&(hooks.key)(attempt)?, hooks.connects);
     let (cert, key) = make_cert()?;
-    let socket = bind_socket()?;
+    let socket = UdpSocket::from_std(bind_socket()?).map_err(|e| e.to_string())?;
     let port = socket.local_addr().map_err(|e| e.to_string())?.port();
+    let own = local_addrs(port);
+    // Without IPv4 of our own, reach IPv4 through the network's translator.
+    let nat64 = if own.iter().any(SocketAddr::is_ipv4) { None } else { Nat64::find().await };
+    let mapped = match crate::call_addr::servers().await {
+        Some(s) => crate::call_addr::find(&socket, s.map(|a| via(nat64, a))).await,
+        None => None,
+    };
     let offer = Offer {
         attempt,
-        addrs: local_addrs(port),
+        addrs: own,
         cert_sha256: fingerprint(&cert),
+        mapped,
     };
+    let own_cert = offer.cert_sha256.clone();
     let payload = serde_json::json!({ OFFER_FIELD: offer });
     let peer = loop {
         (hooks.signal)(payload.clone());
@@ -280,32 +323,49 @@ async fn run_attempt(
             _ => {}
         }
     };
-    let candidates = usable_addrs(&peer.addrs);
+    let candidates: Vec<SocketAddr> =
+        candidates(&peer).into_iter().map(|a| via(nat64, a)).collect();
+    native_log::info(
+        "call_direct",
+        format!(
+            "call_id={} attempt {attempt}: {} address(es) to try, nat64={}, public ipv4 here={} there={}",
+            hooks.call_id,
+            candidates.len(),
+            nat64.is_some(),
+            describe(mapped),
+            describe(peer.mapped)
+        ),
+    );
+    let key_base = (hooks.key)(attempt)?;
+    let mut probes = Probes::new(
+        &probe_key(&key_base, &own_cert, &peer.cert_sha256),
+        hooks.connects,
+    );
     let (socket, addr) = punch(socket, &mut probes, &candidates, hooks.connects)
         .await?
         .ok_or_else(|| format!("no direct path to {} address(es)", candidates.len()))?;
     let (endpoint, conn) = if hooks.connects {
-        connect(socket, addr, &peer.cert_sha256, &mut probes).await?
+        connect(socket, addr, cert, key, &peer.cert_sha256).await?
     } else {
-        accept(socket, cert, key, &probes).await?
+        accept(socket, cert, key, &peer.cert_sha256).await?
     };
     native_log::info(
         "call_direct",
         format!(
-            "connected call_id={} attempt={attempt} ipv6={} rtt_ms={}",
+            "connected call_id={} attempt={attempt} connects={} ipv6={} rtt_ms={}",
             hooks.call_id,
-            matches!(addr.ip(), IpAddr::V6(v6) if v6.to_ipv4_mapped().is_none()),
+            hooks.connects,
+            is_ipv6(addr),
             conn.rtt().as_millis()
         ),
     );
-    set_link(
-        &hooks.call_id,
-        Some(Arc::new(Link {
-            conn: conn.clone(),
-            last_voice: Mutex::new(Vec::new()),
-        })),
-    );
-    let end = receive(hooks, &conn, attempt, offers).await;
+    let link = Arc::new(Link {
+        conn: conn.clone(),
+        last_voice: Mutex::new(Vec::new()),
+        silent: AtomicBool::new(false),
+    });
+    set_link(&hooks.call_id, Some(Arc::clone(&link)));
+    let end = receive(hooks, &link, attempt, offers, port).await;
     if matches!(end, Ok(End::Call)) {
         conn.close(VarInt::from_u32(CLOSE_CALL_ENDED), b"");
     } else {
@@ -317,10 +377,15 @@ async fn run_attempt(
 
 async fn receive(
     hooks: &CallHooks,
-    conn: &Connection,
+    link: &Link,
     attempt: u32,
     offers: &watch::Receiver<Option<Offer>>,
+    port: u16,
 ) -> Result<End, String> {
+    let conn = &link.conn;
+    let our_addrs = local_addrs(port);
+    let mut heard = conn.stats().udp_rx.datagrams;
+    let mut heard_at = Instant::now();
     let mut tick = tokio::time::interval(Duration::from_millis(100));
     let mut stats_at = Instant::now();
     loop {
@@ -356,6 +421,26 @@ async fn receive(
                 if peer_attempt(offers) > attempt {
                     return Err("peer lost the path".into());
                 }
+                let now_heard = conn.stats().udp_rx.datagrams;
+                if now_heard != heard {
+                    heard = now_heard;
+                    heard_at = Instant::now();
+                }
+                let silent = heard_at.elapsed() > SILENT_AFTER;
+                if link.silent.swap(silent, Ordering::Relaxed) != silent {
+                    native_log::info(
+                        "call_direct",
+                        format!("path call_id={} silent={silent}", hooks.call_id),
+                    );
+                }
+                // The peer follows the connecting side to a new address by itself (QUIC
+                // migration). The other side has to tell its new one.
+                if silent && !hooks.connects {
+                    let now = local_addrs(port);
+                    if !now.is_empty() && now != our_addrs {
+                        return Err("own network changed".into());
+                    }
+                }
                 if stats_at.elapsed() >= STATS_PERIOD {
                     stats_at = Instant::now();
                     let p = conn.stats().path;
@@ -383,6 +468,22 @@ async fn receive(
             e => Err(format!("path lost: {e}")),
         };
     }
+}
+
+/// Probes are sealed with something only the two devices know: the certificate fingerprints, which
+/// are random and only travel encrypted. `base` alone can be computed from public ids.
+fn probe_key(base: &[u8; 32], own_cert: &str, peer_cert: &str) -> [u8; 32] {
+    let (first, second) = if own_cert < peer_cert {
+        (own_cert, peer_cert)
+    } else {
+        (peer_cert, own_cert)
+    };
+    let mut h = Sha256::new();
+    h.update(b"ghalbol call probe v2");
+    h.update(base);
+    h.update(Sha256::digest(first));
+    h.update(Sha256::digest(second));
+    h.finalize().into()
 }
 
 /// Sealed probe packets: only the other side of this call can make or answer them.
@@ -423,16 +524,16 @@ impl Probes {
 
 /// Probe until both sides agree on an address. `None`: nothing got through.
 async fn punch(
-    socket: StdUdpSocket,
+    socket: UdpSocket,
     probes: &mut Probes,
     candidates: &[SocketAddr],
     connects: bool,
 ) -> Result<Option<(StdUdpSocket, SocketAddr)>, String> {
-    let socket = UdpSocket::from_std(socket).map_err(|e| e.to_string())?;
+    let mut candidates = candidates.to_vec();
     let started = Instant::now();
     let mut tick = tokio::time::interval(PROBE_INTERVAL);
     let mut buf = [0u8; 2048];
-    let mut best: Option<(u32, SocketAddr)> = None;
+    let mut best: Option<((bool, u32), SocketAddr)> = None;
     let mut decide_at: Option<Instant> = None;
     let picked = loop {
         tokio::select! {
@@ -441,7 +542,7 @@ async fn punch(
                     return Ok(None);
                 }
                 let ping = probes.seal(PING, probes.now_ms());
-                for c in candidates {
+                for c in &candidates {
                     let _ = socket.send_to(&ping, c).await;
                 }
             }
@@ -452,11 +553,20 @@ async fn punch(
                     Some((PING, ts)) => {
                         let pong = probes.seal(PONG, ts);
                         let _ = socket.send_to(&pong, from).await;
+                        // It came through from an address that was not in the offer: go back the
+                        // same way.
+                        if candidates.len() < MAX_CANDIDATES && !candidates.contains(&from) {
+                            candidates.push(from);
+                            let ping = probes.seal(PING, probes.now_ms());
+                            let _ = socket.send_to(&ping, from).await;
+                        }
                     }
                     Some((PONG, ts)) if connects => {
-                        let rtt = probes.now_ms().saturating_sub(ts);
-                        if best.is_none_or(|(b, _)| rtt < b) {
-                            best = Some((rtt, from));
+                        // IPv6 first: it has no router table entry that can run out. Then the
+                        // fastest.
+                        let rank = (!is_ipv6(from), probes.now_ms().saturating_sub(ts));
+                        if best.is_none_or(|(b, _)| rank < b) {
+                            best = Some((rank, from));
                         }
                         decide_at.get_or_insert_with(|| Instant::now() + GATHER);
                     }
@@ -485,7 +595,8 @@ async fn punch(
 fn transport_config() -> quinn::TransportConfig {
     let mut t = quinn::TransportConfig::default();
     t.keep_alive_interval(Some(Duration::from_secs(1)));
-    t.max_idle_timeout(Some(VarInt::from_u32(5_000).into()));
+    // Long enough for a mobile network change; see also [`SILENT_AFTER`].
+    t.max_idle_timeout(Some(VarInt::from_u32(10_000).into()));
     // Probes just measured the way: the 333 ms default only delays the first resends.
     t.initial_rtt(Duration::from_millis(100));
     t.max_concurrent_uni_streams(VarInt::from_u32(1024));
@@ -498,18 +609,17 @@ fn transport_config() -> quinn::TransportConfig {
 async fn connect(
     socket: StdUdpSocket,
     addr: SocketAddr,
-    cert_sha256: &str,
-    probes: &mut Probes,
+    cert: CertificateDer<'static>,
+    key: PrivatePkcs8KeyDer<'static>,
+    peer_sha256: &str,
 ) -> Result<(Endpoint, Connection), String> {
     let mut tls = rustls::ClientConfig::builder_with_provider(provider())
         .with_protocol_versions(&[&rustls::version::TLS13])
         .map_err(|e| e.to_string())?
         .dangerous()
-        .with_custom_certificate_verifier(Arc::new(PinnedCert {
-            sha256: cert_sha256.to_string(),
-            provider: provider(),
-        }))
-        .with_no_client_auth();
+        .with_custom_certificate_verifier(Arc::new(PinnedCert::new(peer_sha256)))
+        .with_client_auth_cert(vec![cert], key.into())
+        .map_err(|e| e.to_string())?;
     tls.alpn_protocols = vec![ALPN.to_vec()];
     let tls = quinn::crypto::rustls::QuicClientConfig::try_from(tls).map_err(|e| e.to_string())?;
     let mut config = quinn::ClientConfig::new(Arc::new(tls));
@@ -528,12 +638,6 @@ async fn connect(
         .await
         .map_err(|_| "connect timed out".to_string())?
         .map_err(|e| format!("connect: {e}"))?;
-    let mut hello = conn.open_uni().await.map_err(|e| e.to_string())?;
-    hello
-        .write_all(&probes.seal(HELLO, 0))
-        .await
-        .map_err(|e| e.to_string())?;
-    hello.finish().map_err(|e| e.to_string())?;
     Ok((endpoint, conn))
 }
 
@@ -541,12 +645,12 @@ async fn accept(
     socket: StdUdpSocket,
     cert: CertificateDer<'static>,
     key: PrivatePkcs8KeyDer<'static>,
-    probes: &Probes,
+    peer_sha256: &str,
 ) -> Result<(Endpoint, Connection), String> {
     let mut tls = rustls::ServerConfig::builder_with_provider(provider())
         .with_protocol_versions(&[&rustls::version::TLS13])
         .map_err(|e| e.to_string())?
-        .with_no_client_auth()
+        .with_client_cert_verifier(Arc::new(PinnedCert::new(peer_sha256)))
         .with_single_cert(vec![cert], key.into())
         .map_err(|e| e.to_string())?;
     tls.alpn_protocols = vec![ALPN.to_vec()];
@@ -561,17 +665,9 @@ async fn accept(
     )
     .map_err(|e| e.to_string())?;
     let conn = tokio::time::timeout(CONNECT_TIMEOUT, async {
-        // A stranger's connection is dropped and the wait goes on.
+        // A handshake without the peer's certificate fails, and the wait goes on.
         while let Some(incoming) = endpoint.accept().await {
-            let Ok(conn) = incoming.await else { continue };
-            let hello = async { conn.accept_uni().await.ok()?.read_to_end(256).await.ok() };
-            let known = tokio::time::timeout(Duration::from_secs(2), hello)
-                .await
-                .ok()
-                .flatten()
-                .and_then(|h| probes.open(&h))
-                .is_some_and(|(kind, _)| kind == HELLO);
-            if known {
+            if let Ok(conn) = incoming.await {
                 return Ok(conn);
             }
         }
@@ -604,20 +700,48 @@ struct PinnedCert {
     provider: Arc<rustls::crypto::CryptoProvider>,
 }
 
+impl PinnedCert {
+    fn new(sha256: &str) -> Self {
+        Self {
+            sha256: sha256.to_string(),
+            provider: provider(),
+        }
+    }
+
+    fn check(&self, cert: &CertificateDer<'_>) -> Result<(), rustls::Error> {
+        if fingerprint(cert) == self.sha256 {
+            Ok(())
+        } else {
+            Err(rustls::Error::General("not the peer's certificate".into()))
+        }
+    }
+
+    fn check_signature(
+        &self,
+        message: &[u8],
+        cert: &CertificateDer<'_>,
+        dss: &rustls::DigitallySignedStruct,
+    ) -> Result<rustls::client::danger::HandshakeSignatureValid, rustls::Error> {
+        rustls::crypto::verify_tls13_signature(
+            message,
+            cert,
+            dss,
+            &self.provider.signature_verification_algorithms,
+        )
+    }
+}
+
 impl rustls::client::danger::ServerCertVerifier for PinnedCert {
     fn verify_server_cert(
         &self,
         end_entity: &CertificateDer<'_>,
         _intermediates: &[CertificateDer<'_>],
         _server_name: &ServerName<'_>,
-        _ocsp_response: &[u8],
+        _ocsp: &[u8],
         _now: UnixTime,
     ) -> Result<rustls::client::danger::ServerCertVerified, rustls::Error> {
-        if fingerprint(end_entity) == self.sha256 {
-            Ok(rustls::client::danger::ServerCertVerified::assertion())
-        } else {
-            Err(rustls::Error::General("not the peer's certificate".into()))
-        }
+        self.check(end_entity)?;
+        Ok(rustls::client::danger::ServerCertVerified::assertion())
     }
 
     fn verify_tls12_signature(
@@ -635,12 +759,48 @@ impl rustls::client::danger::ServerCertVerifier for PinnedCert {
         cert: &CertificateDer<'_>,
         dss: &rustls::DigitallySignedStruct,
     ) -> Result<rustls::client::danger::HandshakeSignatureValid, rustls::Error> {
-        rustls::crypto::verify_tls13_signature(
-            message,
-            cert,
-            dss,
-            &self.provider.signature_verification_algorithms,
-        )
+        self.check_signature(message, cert, dss)
+    }
+
+    fn supported_verify_schemes(&self) -> Vec<rustls::SignatureScheme> {
+        self.provider
+            .signature_verification_algorithms
+            .supported_schemes()
+    }
+}
+
+/// Showing a certificate is mandatory: that is the trait's default.
+impl rustls::server::danger::ClientCertVerifier for PinnedCert {
+    fn root_hint_subjects(&self) -> &[rustls::DistinguishedName] {
+        &[]
+    }
+
+    fn verify_client_cert(
+        &self,
+        end_entity: &CertificateDer<'_>,
+        _intermediates: &[CertificateDer<'_>],
+        _now: UnixTime,
+    ) -> Result<rustls::server::danger::ClientCertVerified, rustls::Error> {
+        self.check(end_entity)?;
+        Ok(rustls::server::danger::ClientCertVerified::assertion())
+    }
+
+    fn verify_tls12_signature(
+        &self,
+        _message: &[u8],
+        _cert: &CertificateDer<'_>,
+        _dss: &rustls::DigitallySignedStruct,
+    ) -> Result<rustls::client::danger::HandshakeSignatureValid, rustls::Error> {
+        Err(rustls::Error::General("TLS 1.3 only".into()))
+    }
+
+    fn verify_tls13_signature(
+        &self,
+        message: &[u8],
+        cert: &CertificateDer<'_>,
+        dss: &rustls::DigitallySignedStruct,
+    ) -> Result<rustls::client::danger::HandshakeSignatureValid, rustls::Error> {
+        self.check_signature(message, cert, dss)
     }
 
     fn supported_verify_schemes(&self) -> Vec<rustls::SignatureScheme> {
@@ -711,6 +871,33 @@ fn usable_ip(ip: IpAddr) -> bool {
     }
 }
 
+/// Everything to try for the peer. Both sides use the same order: where both routers count their
+/// ports up, the n-th address here then meets the n-th port there.
+fn candidates(peer: &Offer) -> Vec<SocketAddr> {
+    let mut out = usable_addrs(&peer.addrs);
+    for a in peer.mapped.map(|m| m.candidates()).unwrap_or_default() {
+        for a in usable_addrs(&[a]) {
+            if !out.contains(&a) {
+                out.push(a);
+            }
+        }
+    }
+    out
+}
+
+fn is_ipv6(addr: SocketAddr) -> bool {
+    addr.ip().to_canonical().is_ipv6()
+}
+
+fn via(nat64: Option<Nat64>, addr: SocketAddr) -> SocketAddr {
+    nat64.map_or(addr, |n| n.reach(addr))
+}
+
+/// For the log: how the router behaves, without the address.
+fn describe(mapped: Option<Mapped>) -> String {
+    mapped.map_or_else(|| "unknown".into(), |m| format!("port step {}", m.step))
+}
+
 /// The peer's addresses in the form our socket sends to.
 fn usable_addrs(addrs: &[SocketAddr]) -> Vec<SocketAddr> {
     addrs
@@ -759,29 +946,35 @@ mod tests {
         vec![SocketAddr::new(Ipv4Addr::LOCALHOST.to_ipv6_mapped().into(), port)]
     }
 
-    async fn pair(pin: Option<&str>) -> Result<((Endpoint, Connection), (Endpoint, Connection)), String> {
+    /// `client_pin` / `server_pin`: what each side was told about the other; `None`: the truth.
+    async fn pair(
+        client_pin: Option<&str>,
+        server_pin: Option<&str>,
+    ) -> (Result<(Endpoint, Connection), String>, Result<(Endpoint, Connection), String>) {
         let key = [7u8; 32];
-        let (a, b) = (bind_socket()?, bind_socket()?);
+        let tokio_socket = || UdpSocket::from_std(bind_socket().unwrap()).unwrap();
+        let (a, b) = (tokio_socket(), tokio_socket());
         let (pa, pb) = (a.local_addr().unwrap().port(), b.local_addr().unwrap().port());
-        let (cert, cert_key) = make_cert()?;
-        let pin = pin.map_or_else(|| fingerprint(&cert), str::to_string);
+        let ((ca, ka), (cb, kb)) = (make_cert().unwrap(), make_cert().unwrap());
+        let pin_b = client_pin.map_or_else(|| fingerprint(&cb), str::to_string);
+        let pin_a = server_pin.map_or_else(|| fingerprint(&ca), str::to_string);
         let client = async {
             let mut probes = Probes::new(&key, true);
             let (s, addr) = punch(a, &mut probes, &loopback(pb), true).await?.ok_or("client punch")?;
-            connect(s, addr, &pin, &mut probes).await
+            connect(s, addr, ca, ka, &pin_b).await
         };
         let server = async {
             let mut probes = Probes::new(&key, false);
             let (s, _) = punch(b, &mut probes, &loopback(pa), false).await?.ok_or("server punch")?;
-            accept(s, cert, cert_key, &probes).await
+            accept(s, cb, kb, &pin_a).await
         };
-        let (c, s) = tokio::join!(client, server);
-        Ok((c?, s?))
+        tokio::join!(client, server)
     }
 
     #[tokio::test(flavor = "multi_thread")]
     async fn punch_connect_and_carry_media() {
-        let ((_ea, a), (_eb, b)) = pair(None).await.unwrap();
+        let (a, b) = pair(None, None).await;
+        let ((_ea, a), (_eb, b)) = (a.unwrap(), b.unwrap());
         send_video(&a, b"frame").await.unwrap();
         let got = b.accept_uni().await.unwrap().read_to_end(MAX_STREAM).await.unwrap();
         assert_eq!(got, b"\x02frame");
@@ -791,6 +984,80 @@ mod tests {
 
     #[tokio::test(flavor = "multi_thread")]
     async fn wrong_certificate_is_refused() {
-        assert!(pair(Some("00")).await.is_err());
+        assert!(pair(Some("00"), None).await.0.is_err());
+    }
+
+    /// Someone who knows both ids, the call id and the port, and so passes every probe, but does
+    /// not have the certificate named in the peer's signed offer.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn an_impostor_who_connects_is_refused() {
+        let (client, server) = pair(None, Some("00")).await;
+        assert!(server.is_err());
+        // The connecting side may think it is connected for a moment, then it is turned away.
+        if let Ok((_endpoint, conn)) = client {
+            let closed = tokio::time::timeout(Duration::from_secs(5), conn.closed()).await;
+            assert!(closed.is_ok());
+        }
+    }
+
+    /// As before certificates were required on both sides: no fallback for it.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_connection_without_a_certificate_is_refused() {
+        let ((ca, _), (cb, kb)) = (make_cert().unwrap(), make_cert().unwrap());
+        let (a, b) = (bind_socket().unwrap(), bind_socket().unwrap());
+        let addr = loopback(b.local_addr().unwrap().port())[0];
+        let mut tls = rustls::ClientConfig::builder_with_provider(provider())
+            .with_protocol_versions(&[&rustls::version::TLS13])
+            .unwrap()
+            .dangerous()
+            .with_custom_certificate_verifier(Arc::new(PinnedCert::new(&fingerprint(&cb))))
+            .with_no_client_auth();
+        tls.alpn_protocols = vec![ALPN.to_vec()];
+        let tls = quinn::crypto::rustls::QuicClientConfig::try_from(tls).unwrap();
+        let endpoint =
+            Endpoint::new(EndpointConfig::default(), None, a, Arc::new(TokioRuntime)).unwrap();
+        let config = quinn::ClientConfig::new(Arc::new(tls));
+        let client = async {
+            if let Ok(conn) = endpoint.connect_with(config, addr, "ghalbol").unwrap().await {
+                conn.closed().await;
+            }
+        };
+        let pin = fingerprint(&ca);
+        let (_, server) = tokio::join!(client, accept(b, cb, kb, &pin));
+        assert!(server.is_err());
+    }
+
+    #[test]
+    fn probe_keys_need_both_certificates() {
+        let base = [7u8; 32];
+        assert_eq!(probe_key(&base, "a", "b"), probe_key(&base, "b", "a"));
+        assert_ne!(probe_key(&base, "a", "b"), probe_key(&base, "a", "c"));
+        assert_ne!(probe_key(&base, "a", "b"), base);
+    }
+
+    /// One side learns the other's address only from its probes, as behind a router that uses
+    /// an unexpected port.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_probe_from_an_unknown_address_is_followed() {
+        let key = [7u8; 32];
+        let a = UdpSocket::from_std(bind_socket().unwrap()).unwrap();
+        let b = UdpSocket::from_std(bind_socket().unwrap()).unwrap();
+        let (pa, pb) = (a.local_addr().unwrap().port(), b.local_addr().unwrap().port());
+        let (mut ka, mut kb) = (Probes::new(&key, true), Probes::new(&key, false));
+        let to_a = loopback(pa);
+        let (got_a, got_b) =
+            tokio::join!(punch(a, &mut ka, &[], true), punch(b, &mut kb, &to_a, false));
+        assert_eq!(got_a.unwrap().unwrap().1.port(), pb);
+        assert_eq!(got_b.unwrap().unwrap().1.port(), pa);
+    }
+
+    #[test]
+    fn offers_without_a_public_address_are_still_read() {
+        let old = r#"{"attempt":1,"addrs":["192.168.1.4:5"],"cert_sha256":"x"}"#;
+        let mut offer: Offer = serde_json::from_str(old).unwrap();
+        assert_eq!(candidates(&offer).len(), 1);
+        offer.mapped = Some(Mapped { addr: "203.0.113.7:500".parse().unwrap(), step: 1 });
+        let all = candidates(&offer);
+        assert_eq!((all.len(), all[1]), (17, "[::ffff:203.0.113.7]:501".parse().unwrap()));
     }
 }

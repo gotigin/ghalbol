@@ -28,6 +28,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let purge = spawn_purge_task(Arc::clone(&state), Arc::clone(&shutdown));
     let bridge_sweep = spawn_bridge_sweep_task(Arc::clone(&state), Arc::clone(&shutdown));
     let app = app(state);
+    let addr_service = ghalbol_coord::addr::spawn(&config.addr_ports);
 
     let counterpart = bind_counterpart_listener(config.listen).await;
 
@@ -61,6 +62,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 
     purge.abort();
     bridge_sweep.abort();
+    for task in addr_service {
+        task.abort();
+    }
     tracing::info!("ghalbol_coord stopped");
     Ok(())
 }
