@@ -101,7 +101,7 @@ const RENDER_TICK_MS: u64 = 16;
 /// full, and more would only come later.
 const MAX_BACKLOG: Duration = Duration::from_millis(100);
 /// Codec bytes per packet: on the connect session, voice has to wait for one that is being sent.
-const CHUNK_BYTES_DIRECT: usize = 16 * 1024;
+const CHUNK_BYTES_UDP: usize = 16 * 1024;
 const CHUNK_BYTES_SESSION: usize = 4 * 1024;
 /// Largest side of our own preview: it is a small tile.
 const PREVIEW_MAX_EDGE: u32 = 640;
@@ -275,8 +275,8 @@ pub async fn run_video_session(
             }
             // Encoder → fragment/seal → transport (each frame may be several chunks).
             coded = encoded_rx.recv() => {
-                engine.set_chunk_bytes(if crate::call_direct::is_direct(&call_id) {
-                    CHUNK_BYTES_DIRECT
+                engine.set_chunk_bytes(if crate::call_direct::has_link(&call_id) {
+                    CHUNK_BYTES_UDP
                 } else {
                     CHUNK_BYTES_SESSION
                 });
@@ -334,12 +334,13 @@ pub async fn run_video_session(
                 }
             }
             _ = stop_poll.tick() => {
-                let direct = crate::call_direct::is_direct(&call_id);
-                engine.set_session_path(if direct { None } else { controls.backlog.path() });
+                let udp = crate::call_direct::has_link(&call_id);
+                engine.set_session_path(if udp { None } else { controls.backlog.path() });
                 adaptive.note_queue(
                     engine.queue_delay().max(controls.backlog.oldest()),
                     engine.delivered_bps(),
                 );
+                adaptive.note_twice(crate::call_direct::sends_twice(&call_id));
                 adaptive.note_device(std::mem::take(&mut encoder_busy) || engine.peer_behind());
                 note(&|s| s.log_if_due(&call_id));
                 if let Some(tier) = adaptive.tick() {

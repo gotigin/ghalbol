@@ -28,6 +28,7 @@ pub use app_paths::detect_keystore_app_namespace;
 mod call_addr;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_direct;
+mod call_relay;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_history;
 #[cfg(not(target_arch = "wasm32"))]

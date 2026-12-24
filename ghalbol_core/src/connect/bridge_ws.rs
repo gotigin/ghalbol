@@ -1,5 +1,6 @@
 //! WAN call bridge — outbound WSS client (coord pairs opaque bytes).
 
+use std::net::SocketAddr;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -14,7 +15,7 @@ use tokio_tungstenite::{
 };
 
 use super::bridge_client::{
-    validate_bridge_connect_url, validate_bridge_id, validate_bridge_token, BridgeRequestResult,
+    relay_udp_port, validate_bridge_connect_url, validate_bridge_id, validate_bridge_token, BridgeRequestResult,
 };
 use super::types::session_peer_from_identity_wire;
 use super::peer_session::{PeerSessionRegistry, start_session_io};
@@ -63,6 +64,7 @@ pub struct BridgePendingItem {
     pub caller_identity_wire: String,
     pub token: String,
     pub connect_url: String,
+    pub relay_udp_port: Option<u16>,
 }
 
 const WS_CONNECT_TIMEOUT: Duration = Duration::from_secs(12);
@@ -111,21 +113,30 @@ async fn open_bridge_ws_via_socks(url: &str, socks: std::net::SocketAddr) -> Res
     let ws = crate::reachability::open_wss_via_socks(url, socks, Some(bridge_ws_config()))
         .await
         .map_err(|e| format!("bridge wss via socks: {e}"))?;
-    if let MaybeTlsStream::Plain(tcp) = ws.get_ref() {
+    if let Some(tcp) = tcp_of(&ws) {
         super::peer_session::tune_for_calls(tcp);
-    } else if let MaybeTlsStream::Rustls(tls) = ws.get_ref() {
-        super::peer_session::tune_for_calls(tls.get_ref().0);
     }
     native_log::info("bridge", format!("wss connected via alternate SOCKS {socks}"));
     Ok(ws)
 }
 
+fn tcp_of(ws: &BridgeWs) -> Option<&TcpStream> {
+    match ws.get_ref() {
+        MaybeTlsStream::Plain(tcp) => Some(tcp),
+        MaybeTlsStream::Rustls(tls) => Some(tls.get_ref().0),
+        _ => None,
+    }
+}
+
 /// Dial LAN / loopback overrides before public DNS (home hairpin breaks calls otherwise).
-async fn open_bridge_ws(url: &str) -> Result<BridgeWs, String> {
+///
+/// Also returns the server's address, but not when the way there hides ours (SOCKS): then nothing
+/// else may go to the server directly either.
+async fn open_bridge_ws(url: &str) -> Result<(BridgeWs, Option<SocketAddr>), String> {
     if crate::reachability::ws_connect_prefer_socks_first() {
         if let Some(socks) = crate::reachability::alternate_socks_for_dial().await {
             if let Ok(ws) = open_bridge_ws_via_socks(url, socks).await {
-                return Ok(ws);
+                return Ok((ws, None));
             }
             native_log::debug("bridge", "alternate wss failed; falling back to direct dials");
         }
@@ -143,7 +154,8 @@ async fn open_bridge_ws(url: &str) -> Result<BridgeWs, String> {
             Ok(Ok(ws)) => {
                 native_log::info("bridge", format!("wss connected dial={dial}"));
                 crate::reachability::reset_to_direct_on_success();
-                return Ok(ws);
+                let server = tcp_of(&ws).and_then(|tcp| tcp.peer_addr().ok());
+                return Ok((ws, server));
             }
             Ok(Err(e)) => {
                 last = e;
@@ -164,7 +176,7 @@ async fn open_bridge_ws(url: &str) -> Result<BridgeWs, String> {
             Ok(socks) => match open_bridge_ws_via_socks(url, socks).await {
                 Ok(ws) => {
                     crate::reachability::enter_alternate(socks);
-                    return Ok(ws);
+                    return Ok((ws, None));
                 }
                 Err(e) => last = e,
             },
@@ -201,7 +213,7 @@ pub async fn connect_bridge_session(
             }
         ),
     );
-    let ws = tokio::time::timeout(WS_CONNECT_TIMEOUT, open_bridge_ws(&url))
+    let (ws, server) = tokio::time::timeout(WS_CONNECT_TIMEOUT, open_bridge_ws(&url))
         .await
         .map_err(|_| "bridge ws connect timeout".to_string())?
         .map_err(|e| {
@@ -214,12 +226,18 @@ pub async fn connect_bridge_session(
                 format!("bridge ws connect: {msg}")
             }
         })?;
+    let relay = server.zip(bridge.relay_udp_port).map(|(server, port)| {
+        let server = SocketAddr::new(server.ip(), port);
+        crate::call_relay::hold(&peer_wire, server, &bridge.bridge_id, &bridge.token)
+    });
     let (mut ws_write, mut ws_read) = ws.split();
 
     let (noise_io, bridge_io) = tokio::io::duplex(BRIDGE_PIPE_BYTES);
     let (mut bridge_read, mut bridge_write) = tokio::io::split(bridge_io);
 
     let relay_ws_in = tokio::spawn(async move {
+        // Given back when the bridge ends.
+        let _relay = relay;
         while let Some(msg) = ws_read.next().await {
             match msg {
                 Ok(Message::Binary(b)) if b.is_empty() => continue,
@@ -321,6 +339,7 @@ pub(crate) fn bridge_pending_item_from_json(
         caller_identity_wire,
         token: token.trim().to_string(),
         connect_url: connect_url.trim().to_string(),
+        relay_udp_port: relay_udp_port(item),
     })
 }
 
@@ -359,6 +378,7 @@ pub async fn accept_bridge_pending(
         bridge_id: pending.bridge_id,
         token: pending.token,
         connect_url: pending.connect_url,
+        relay_udp_port: pending.relay_udp_port,
     };
     connect_bridge_session(
         registry,

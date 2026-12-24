@@ -22,14 +22,20 @@
 //! through its network's translator (464XLAT in the system, or NAT64 here). Two devices without
 //! any common protocol or translator, or both behind routers with unpredictable ports, cannot
 //! connect directly.
+//!
+//! The same connection can also run through the coord server ([`Way::Relay`], [`crate::call_relay`]),
+//! for calls that have no direct path or may not use one. Its offer names no address, and its packets
+//! are only taken from, and only go to, the server. A direct path is always preferred.
 
-use std::collections::{HashMap, VecDeque};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, UdpSocket as StdUdpSocket};
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
-use quinn::{Connection, ConnectionError, Endpoint, EndpointConfig, TokioRuntime, VarInt};
+use quinn::{
+    AsyncUdpSocket, Connection, ConnectionError, Endpoint, EndpointConfig, Runtime, TokioRuntime, VarInt,
+};
 use rustls::pki_types::{CertificateDer, PrivatePkcs8KeyDer, ServerName, UnixTime};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -38,10 +44,42 @@ use tokio::sync::watch;
 
 use crate::call_addr::{Mapped, Nat64};
 use crate::call_media::{MediaCrypto, MediaFrame};
+use crate::call_relay::{Joiner, RelaySocket};
 use crate::p2p::native_log;
 
-/// Key of the offer inside the `ice` signal payload.
-const OFFER_FIELD: &str = "direct_v1";
+/// How the connection reaches the peer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+enum Way {
+    Direct,
+    /// Through the coord server, which passes the packets on.
+    Relay,
+}
+
+impl Way {
+    /// Key of the offer inside the `ice` signal payload.
+    fn offer_field(self) -> &'static str {
+        match self {
+            Self::Direct => "direct_v1",
+            Self::Relay => "relay_v1",
+        }
+    }
+
+    /// Attempts of the two ways are counted separately, but never share a key.
+    fn key_number(self, attempt: u32) -> u32 {
+        match self {
+            Self::Direct => attempt,
+            Self::Relay => attempt | 1 << 31,
+        }
+    }
+}
+
+/// Where a direct path is allowed, it gets this long before the relay is asked for.
+const DIRECT_FIRST: Duration = Duration::from_secs(3);
+/// Tell the relay this often where we are, and more often while nothing arrives.
+const REJOIN: Duration = Duration::from_secs(3);
+const REJOIN_SILENT: Duration = Duration::from_millis(500);
+/// Joining again did not help for this long: the bridge itself may be a new one.
+const RELAY_LOST: Duration = Duration::from_secs(6);
 const MAX_ADDRS: usize = 8;
 const PROBE_INTERVAL: Duration = Duration::from_millis(150);
 /// After the first answer, wait this long for a faster address.
@@ -66,6 +104,15 @@ const TICK: Duration = Duration::from_millis(100);
 /// How far back the older voice copy may lie, in packets of 20 ms. The listener's sound is delayed
 /// by as much while such copies are needed.
 const MAX_COPY_BACK: usize = 6;
+/// Where a lost packet is only replaced after a long round trip, every picture is sent a second time
+/// this much later: long enough for a short outage to be over, short enough to come in time.
+const SECOND_COPY_AFTER: Duration = Duration::from_millis(70);
+const COPIES_FROM_RTT: Duration = Duration::from_millis(150);
+const COPIES_FROM_LOST_PERMILLE: u32 = 5;
+/// How many earlier video packets a copy is compared with.
+const COPY_MEMORY: usize = 1_024;
+/// How long a loss counts for sending copies.
+const LOSS_WINDOW: Duration = Duration::from_secs(10);
 /// How long a group of lost packets counts.
 const LOSS_MEMORY: Duration = Duration::from_secs(30);
 
@@ -89,6 +136,9 @@ struct Offer {
     /// Our public IPv4 address, when the server could tell it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     mapped: Option<Mapped>,
+    /// This side leaves out pictures that come twice ([`SECOND_COPY_AFTER`]).
+    #[serde(default)]
+    takes_copies: bool,
 }
 
 struct Slot {
@@ -105,23 +155,64 @@ struct Link {
     copy_back: AtomicUsize,
     /// Nothing arrives at the moment, not even keep-alives.
     silent: AtomicBool,
+    /// Packets lost per thousand, over the last [`LOSS_WINDOW`] or so.
+    lost_permille: AtomicU32,
+    peer_takes_copies: bool,
 }
 
-fn slots() -> &'static Mutex<HashMap<String, Slot>> {
-    static SLOTS: OnceLock<Mutex<HashMap<String, Slot>>> = OnceLock::new();
+impl Link {
+    fn wants_copies(&self) -> bool {
+        self.peer_takes_copies
+            && self.lost_permille.load(Ordering::Relaxed) >= COPIES_FROM_LOST_PERMILLE
+            && self.conn.rtt() >= COPIES_FROM_RTT
+    }
+}
+
+/// Finds packets that came before, by the tag that seals them.
+#[derive(Default)]
+struct SeenPackets {
+    order: VecDeque<[u8; 16]>,
+    known: HashSet<[u8; 16]>,
+}
+
+impl SeenPackets {
+    fn is_new(&mut self, wire: &[u8]) -> bool {
+        let Some(tag) = wire.last_chunk::<16>().copied() else { return true };
+        if !self.known.insert(tag) {
+            return false;
+        }
+        self.order.push_back(tag);
+        if self.order.len() > COPY_MEMORY {
+            if let Some(old) = self.order.pop_front() {
+                self.known.remove(&old);
+            }
+        }
+        true
+    }
+}
+
+type Slots = HashMap<(String, Way), Slot>;
+
+fn slots() -> &'static Mutex<Slots> {
+    static SLOTS: OnceLock<Mutex<Slots>> = OnceLock::new();
     SLOTS.get_or_init(Default::default)
 }
 
 /// An `ice` signal arrived for this call. Signals for calls we are not in are ignored.
 pub fn on_signal(peer: &str, call_id: &str, payload: &serde_json::Value) {
-    let Some(offer) = payload
-        .get(OFFER_FIELD)
-        .and_then(|v| serde_json::from_value::<Offer>(v.clone()).ok())
-    else {
-        return;
-    };
+    for way in [Way::Direct, Way::Relay] {
+        let offer = payload
+            .get(way.offer_field())
+            .and_then(|v| serde_json::from_value::<Offer>(v.clone()).ok());
+        if let Some(offer) = offer {
+            on_offer(peer, call_id, way, offer);
+        }
+    }
+}
+
+fn on_offer(peer: &str, call_id: &str, way: Way, offer: Offer) {
     if let Ok(g) = slots().lock() {
-        if let Some(slot) = g.get(call_id) {
+        if let Some(slot) = g.get(&(call_id.to_string(), way)) {
             if crate::public_key_util::same_contact_pk(peer, &slot.peer) {
                 slot.offer.send_if_modified(|cur| {
                     let changed = cur.as_ref() != Some(&offer);
@@ -133,34 +224,56 @@ pub fn on_signal(peer: &str, call_id: &str, payload: &serde_json::Value) {
     }
 }
 
-fn link_for(call_id: &str) -> Option<Arc<Link>> {
-    slots().lock().ok()?.get(call_id)?.link.clone()
+/// The link, unless nothing arrives on it at the moment. It may come back, and then it is used
+/// again.
+fn link_for(call_id: &str, way: Way) -> Option<Arc<Link>> {
+    let link = slots().lock().ok()?.get(&(call_id.to_string(), way))?.link.clone()?;
+    (!link.silent.load(Ordering::Relaxed)).then_some(link)
 }
 
-fn set_link(call_id: &str, link: Option<Arc<Link>>) {
+fn set_link(call_id: &str, way: Way, link: Option<Arc<Link>>) {
     if let Ok(mut g) = slots().lock() {
-        if let Some(slot) = g.get_mut(call_id) {
+        if let Some(slot) = g.get_mut(&(call_id.to_string(), way)) {
             slot.link = link;
         }
     }
 }
 
-/// The call's media goes straight to the other device right now, not through the bridge.
+/// The call's media goes straight to the other device right now, not through the server.
 pub fn is_direct(call_id: &str) -> bool {
-    link_for(call_id).is_some_and(|link| !link.silent.load(Ordering::Relaxed))
+    link_for(call_id, Way::Direct).is_some()
 }
 
-/// Send one sealed media packet on the direct path. Gives it back when there is none.
+/// The call's media goes over UDP right now, directly or through the server.
+pub fn has_link(call_id: &str) -> bool {
+    is_direct(call_id) || link_for(call_id, Way::Relay).is_some()
+}
+
+/// Each picture is sent a second time at the moment ([`SECOND_COPY_AFTER`]).
+pub fn sends_twice(call_id: &str) -> bool {
+    link_for(call_id, Way::Direct)
+        .or_else(|| link_for(call_id, Way::Relay))
+        .is_some_and(|link| link.wants_copies())
+}
+
+/// Send one sealed media packet over UDP. Gives it back when there is no such way.
 pub async fn send(call_id: &str, video: bool, wire: Vec<u8>) -> Result<(), Vec<u8>> {
-    let Some(link) = link_for(call_id) else {
+    let Some(link) =
+        link_for(call_id, Way::Direct).or_else(|| link_for(call_id, Way::Relay))
+    else {
         return Err(wire);
     };
-    // It may come back, and then it is used again. Until then try the other way.
-    if link.silent.load(Ordering::Relaxed) {
-        return Err(wire);
-    }
     let sent = if video {
-        send_video(&link.conn, &wire).await
+        let sent = send_video(&link.conn, &wire).await;
+        if sent.is_ok() && link.wants_copies() {
+            let link = Arc::clone(&link);
+            tokio::spawn(async move {
+                tokio::time::sleep(SECOND_COPY_AFTER).await;
+                let _ = send_video(&link.conn, &wire).await;
+            });
+            return Ok(());
+        }
+        sent
     } else {
         let datagram = {
             let mut recent = link.recent_voice.lock().unwrap_or_else(|e| e.into_inner());
@@ -285,12 +398,31 @@ pub struct CallHooks {
     pub peer_ended: Box<dyn Fn() + Send + Sync>,
 }
 
-/// Keep a direct path up for as long as the call lasts.
+/// Keep a path over UDP up for as long as the call lasts, a direct one whenever possible.
 pub async fn run(hooks: CallHooks) {
+    tokio::join!(run_way(&hooks, Way::Direct), run_way(&hooks, Way::Relay));
+}
+
+/// Wait until the relay is of use: not while a direct path carries the call or may still come up,
+/// unless the peer asks for the relay.
+async fn relay_wanted(hooks: &CallHooks, offers: &watch::Receiver<Option<Offer>>, attempt: u32) {
+    let direct_until = Instant::now() + DIRECT_FIRST;
+    while !(hooks.ended)() {
+        let wanted = peer_attempt(offers) > attempt
+            || !(hooks.allowed)()
+            || (Instant::now() > direct_until && !is_direct(&hooks.call_id));
+        if wanted && crate::call_relay::ticket_for(&hooks.peer).is_some() {
+            return;
+        }
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+}
+
+async fn run_way(hooks: &CallHooks, way: Way) {
     let (offer_tx, mut offers) = watch::channel(None);
     if let Ok(mut g) = slots().lock() {
         g.insert(
-            hooks.call_id.clone(),
+            (hooks.call_id.clone(), way),
             Slot {
                 peer: hooks.peer.clone(),
                 offer: offer_tx,
@@ -305,10 +437,12 @@ pub async fn run(hooks: CallHooks) {
     let mut attempt = 0;
     let mut retry = RETRY_FIRST;
     while !(hooks.ended)() {
-        if !(hooks.allowed)() {
+        if way == Way::Relay {
+            relay_wanted(hooks, &offers, attempt).await;
+        } else if !(hooks.allowed)() {
             native_log::info(
                 "call_direct",
-                format!("call_id={} stays on the connect session", hooks.call_id),
+                format!("call_id={} stays off the direct path", hooks.call_id),
             );
             break;
         }
@@ -316,13 +450,13 @@ pub async fn run(hooks: CallHooks) {
         let started = Instant::now();
         // Dropping the attempt closes its socket and connection.
         let outcome = tokio::select! {
-            o = run_attempt(&hooks, attempt, &mut offers) => o,
-            () = until_not_allowed(&hooks) => {
-                set_link(&hooks.call_id, None);
+            o = run_attempt(hooks, way, attempt, &mut offers) => o,
+            () = until_not_allowed(hooks), if way == Way::Direct => {
+                set_link(&hooks.call_id, way, None);
                 continue;
             }
         };
-        set_link(&hooks.call_id, None);
+        set_link(&hooks.call_id, way, None);
         match outcome {
             Ok(End::Call) => break,
             Ok(End::PeerCall) => {
@@ -331,7 +465,7 @@ pub async fn run(hooks: CallHooks) {
             }
             Err(e) => native_log::info(
                 "call_direct",
-                format!("call_id={} attempt {attempt}: {e}", hooks.call_id),
+                format!("call_id={} {way:?} attempt {attempt}: {e}", hooks.call_id),
             ),
         }
         if started.elapsed() > RETRY_MAX {
@@ -356,7 +490,7 @@ pub async fn run(hooks: CallHooks) {
         }
     }
     if let Ok(mut g) = slots().lock() {
-        g.remove(&hooks.call_id);
+        g.remove(&(hooks.call_id.clone(), way));
     }
 }
 
@@ -377,16 +511,19 @@ enum End {
 
 async fn run_attempt(
     hooks: &CallHooks,
+    way: Way,
     attempt: u32,
     offers: &mut watch::Receiver<Option<Offer>>,
 ) -> Result<End, String> {
     let (cert, key) = make_cert()?;
     let socket = UdpSocket::from_std(bind_socket()?).map_err(|e| e.to_string())?;
     let port = socket.local_addr().map_err(|e| e.to_string())?.port();
-    let own = local_addrs(port);
+    let relay = way == Way::Relay;
+    let own = if relay { Vec::new() } else { local_addrs(port) };
     // Without IPv4 of our own, reach IPv4 through the network's translator.
-    let nat64 = if own.iter().any(SocketAddr::is_ipv4) { None } else { Nat64::find().await };
-    let mapped = match crate::call_addr::servers().await {
+    let nat64 = if relay || own.iter().any(SocketAddr::is_ipv4) { None } else { Nat64::find().await };
+    let servers = if relay { None } else { crate::call_addr::servers().await };
+    let mapped = match servers {
         Some(s) => crate::call_addr::find(&socket, s.map(|a| via(nat64, a))).await,
         None => None,
     };
@@ -395,9 +532,10 @@ async fn run_attempt(
         addrs: own,
         cert_sha256: fingerprint(&cert),
         mapped,
+        takes_copies: true,
     };
     let own_cert = offer.cert_sha256.clone();
-    let payload = serde_json::json!({ OFFER_FIELD: offer });
+    let payload = serde_json::json!({ way.offer_field(): offer });
     let peer = loop {
         (hooks.signal)(payload.clone());
         let resend = Instant::now() + OFFER_RESEND;
@@ -414,12 +552,23 @@ async fn run_attempt(
             _ => {}
         }
     };
-    let candidates: Vec<SocketAddr> =
-        candidates(&peer).into_iter().map(|a| via(nat64, a)).collect();
+    let joiner = if relay {
+        let ticket = crate::call_relay::ticket_for(&hooks.peer).ok_or("the bridge has ended")?;
+        let joiner = Joiner::new(ticket, &socket);
+        joiner.join(&socket).await?;
+        Some(joiner)
+    } else {
+        None
+    };
+    // Whatever addresses a peer names, a relayed call only talks to our own server.
+    let candidates: Vec<SocketAddr> = match &joiner {
+        Some(j) => vec![j.server()],
+        None => candidates(&peer).into_iter().map(|a| via(nat64, a)).collect(),
+    };
     native_log::info(
         "call_direct",
         format!(
-            "call_id={} attempt {attempt}: {} address(es) to try, nat64={}, public ipv4 here={} there={}",
+            "call_id={} {way:?} attempt {attempt}: {} address(es) to try, nat64={}, public ipv4 here={} there={}",
             hooks.call_id,
             candidates.len(),
             nat64.is_some(),
@@ -427,23 +576,26 @@ async fn run_attempt(
             describe(peer.mapped)
         ),
     );
-    let key_base = (hooks.key)(attempt)?;
+    let key_base = (hooks.key)(way.key_number(attempt))?;
     let mut probes = Probes::new(
         &probe_key(&key_base, &own_cert, &peer.cert_sha256),
         hooks.connects,
     );
-    let (socket, addr) = punch(socket, &mut probes, &candidates, hooks.connects)
+    let (socket, addr) = punch(socket, &mut probes, &candidates, hooks.connects, way)
         .await?
-        .ok_or_else(|| format!("no direct path to {} address(es)", candidates.len()))?;
+        .ok_or_else(|| format!("no way to {} address(es)", candidates.len()))?;
+    let socket = TokioRuntime.wrap_udp_socket(socket).map_err(|e| e.to_string())?;
+    let relay_socket = joiner.map(|j| Arc::new(RelaySocket::new(Arc::clone(&socket), j)));
+    let socket = relay_socket.clone().map_or(socket, |s| s as Arc<dyn AsyncUdpSocket>);
     let (endpoint, conn) = if hooks.connects {
         connect(socket, addr, cert, key, &peer.cert_sha256).await?
     } else {
-        accept(socket, cert, key, &peer.cert_sha256).await?
+        accept(socket, cert, key, &peer.cert_sha256, way).await?
     };
     native_log::info(
         "call_direct",
         format!(
-            "connected call_id={} attempt={attempt} connects={} ipv6={} rtt_ms={}",
+            "connected {way:?} call_id={} attempt={attempt} connects={} ipv6={} rtt_ms={}",
             hooks.call_id,
             hooks.connects,
             is_ipv6(addr),
@@ -455,9 +607,11 @@ async fn run_attempt(
         recent_voice: Mutex::new(VecDeque::new()),
         copy_back: AtomicUsize::new(0),
         silent: AtomicBool::new(false),
+        lost_permille: AtomicU32::new(0),
+        peer_takes_copies: peer.takes_copies,
     });
-    set_link(&hooks.call_id, Some(Arc::clone(&link)));
-    let end = receive(hooks, &link, attempt, offers, port).await;
+    set_link(&hooks.call_id, way, Some(Arc::clone(&link)));
+    let end = receive(hooks, relay_socket.as_deref(), &link, attempt, offers, port).await;
     if matches!(end, Ok(End::Call)) {
         conn.close(VarInt::from_u32(CLOSE_CALL_ENDED), b"");
     } else {
@@ -469,28 +623,37 @@ async fn run_attempt(
 
 async fn receive(
     hooks: &CallHooks,
+    relay: Option<&RelaySocket>,
     link: &Link,
     attempt: u32,
     offers: &watch::Receiver<Option<Offer>>,
     port: u16,
 ) -> Result<End, String> {
     let conn = &link.conn;
+    let way = if relay.is_some() { Way::Relay } else { Way::Direct };
+    let mut joined_at = Instant::now();
     let our_addrs = local_addrs(port);
     let mut heard = conn.stats().udp_rx.datagrams;
     let mut heard_at = Instant::now();
     let mut tick = tokio::time::interval(TICK);
     let mut stats_at = Instant::now();
     let mut losses = LossGroups::default();
+    // Packets sent and lost, each fading over [`LOSS_WINDOW`].
+    let mut recent = (0.0, 0.0);
+    let mut before = (0, 0);
+    let seen = Arc::new(Mutex::new(SeenPackets::default()));
     loop {
         let lost = tokio::select! {
             s = conn.accept_uni() => match s {
                 Ok(mut s) => {
-                    let deliver = Arc::clone(&hooks.deliver);
+                    let (deliver, seen) = (Arc::clone(&hooks.deliver), Arc::clone(&seen));
                     // Its own task: a stream waiting for a resend must not hold up the others.
                     tokio::spawn(async move {
                         if let Ok(data) = s.read_to_end(MAX_STREAM).await {
                             if let Some((&STREAM_VIDEO, wire)) = data.split_first() {
-                                deliver(true, wire.to_vec());
+                                if seen.lock().unwrap_or_else(|e| e.into_inner()).is_new(wire) {
+                                    deliver(true, wire.to_vec());
+                                }
                             }
                         }
                     });
@@ -517,6 +680,14 @@ async fn receive(
                 let stats = conn.stats();
                 let back = losses.tick(Instant::now(), stats.path.sent_packets, stats.path.lost_packets);
                 link.copy_back.store(back, Ordering::Relaxed);
+                let now = (stats.path.sent_packets, stats.path.lost_packets);
+                let keep = 1.0 - TICK.as_secs_f64() / LOSS_WINDOW.as_secs_f64();
+                recent.0 = recent.0 * keep + now.0.saturating_sub(before.0) as f64;
+                recent.1 = recent.1 * keep + now.1.saturating_sub(before.1) as f64;
+                before = now;
+                // Too few packets say nothing yet.
+                let lost = if recent.0 < 100.0 { 0.0 } else { recent.1 / recent.0 };
+                link.lost_permille.store((lost * 1_000.0) as u32, Ordering::Relaxed);
                 let now_heard = stats.udp_rx.datagrams;
                 if now_heard != heard {
                     heard = now_heard;
@@ -526,12 +697,21 @@ async fn receive(
                 if link.silent.swap(silent, Ordering::Relaxed) != silent {
                     native_log::info(
                         "call_direct",
-                        format!("path call_id={} silent={silent}", hooks.call_id),
+                        format!("path {way:?} call_id={} silent={silent}", hooks.call_id),
                     );
+                }
+                if let Some(relay) = relay {
+                    if heard_at.elapsed() > RELAY_LOST {
+                        return Err("the bridge passes nothing on over UDP".into());
+                    }
+                    if joined_at.elapsed() > if silent { REJOIN_SILENT } else { REJOIN } {
+                        joined_at = Instant::now();
+                        relay.rejoin();
+                    }
                 }
                 // The peer follows the connecting side to a new address by itself (QUIC
                 // migration). The other side has to tell its new one.
-                if silent && !hooks.connects {
+                if silent && way == Way::Direct && !hooks.connects {
                     let now = local_addrs(port);
                     if !now.is_empty() && now != our_addrs {
                         return Err("own network changed".into());
@@ -543,7 +723,7 @@ async fn receive(
                     native_log::info(
                         "call_direct",
                         format!(
-                            "path call_id={} rtt_ms={} sent={} lost={} received={} cwnd={} copy_back={back}",
+                            "path {way:?} call_id={} rtt_ms={} sent={} lost={} received={} cwnd={} copy_back={back}",
                             hooks.call_id,
                             p.rtt.as_millis(),
                             p.sent_packets,
@@ -625,6 +805,7 @@ async fn punch(
     probes: &mut Probes,
     candidates: &[SocketAddr],
     connects: bool,
+    way: Way,
 ) -> Result<Option<(StdUdpSocket, SocketAddr)>, String> {
     let mut candidates: Vec<SocketAddr> =
         candidates.iter().map(|c| crate::call_addr::sendable(&socket, *c)).collect();
@@ -647,6 +828,9 @@ async fn punch(
             r = socket.recv_from(&mut buf) => {
                 // Errors here are earlier probes bouncing back; the timeout ends the attempt.
                 let Ok((n, from)) = r else { continue };
+                if way == Way::Relay && !candidates.contains(&from) {
+                    continue;
+                }
                 match probes.open(&buf[..n]) {
                     Some((PING, ts)) => {
                         let pong = probes.seal(PONG, ts);
@@ -705,7 +889,7 @@ fn transport_config() -> quinn::TransportConfig {
 }
 
 async fn connect(
-    socket: StdUdpSocket,
+    socket: Arc<dyn AsyncUdpSocket>,
     addr: SocketAddr,
     cert: CertificateDer<'static>,
     key: PrivatePkcs8KeyDer<'static>,
@@ -722,7 +906,7 @@ async fn connect(
     let tls = quinn::crypto::rustls::QuicClientConfig::try_from(tls).map_err(|e| e.to_string())?;
     let mut config = quinn::ClientConfig::new(Arc::new(tls));
     config.transport_config(Arc::new(transport_config()));
-    let endpoint = Endpoint::new(
+    let endpoint = Endpoint::new_with_abstract_socket(
         EndpointConfig::default(),
         None,
         socket,
@@ -740,10 +924,11 @@ async fn connect(
 }
 
 async fn accept(
-    socket: StdUdpSocket,
+    socket: Arc<dyn AsyncUdpSocket>,
     cert: CertificateDer<'static>,
     key: PrivatePkcs8KeyDer<'static>,
     peer_sha256: &str,
+    way: Way,
 ) -> Result<(Endpoint, Connection), String> {
     let mut tls = rustls::ServerConfig::builder_with_provider(provider())
         .with_protocol_versions(&[&rustls::version::TLS13])
@@ -755,7 +940,9 @@ async fn accept(
     let tls = quinn::crypto::rustls::QuicServerConfig::try_from(tls).map_err(|e| e.to_string())?;
     let mut config = quinn::ServerConfig::with_crypto(Arc::new(tls));
     config.transport_config(Arc::new(transport_config()));
-    let endpoint = Endpoint::new(
+    // The server's address stays the same: packets from elsewhere are not the peer's.
+    config.migration(way == Way::Direct);
+    let endpoint = Endpoint::new_with_abstract_socket(
         EndpointConfig::default(),
         Some(config),
         socket,
@@ -1014,6 +1201,18 @@ mod tests {
     use super::*;
 
     #[test]
+    fn copies_are_left_out() {
+        let mut seen = SeenPackets::default();
+        let packet = |n: usize| [vec![1; 40], n.to_be_bytes().repeat(2)].concat();
+        assert!(seen.is_new(&packet(0)));
+        assert!(!seen.is_new(&packet(0)));
+        for n in 1..3 * COPY_MEMORY {
+            assert!(seen.is_new(&packet(n)));
+        }
+        assert_eq!(seen.known.len(), COPY_MEMORY);
+    }
+
+    #[test]
     fn voice_datagram_carries_copies_that_fit() {
         let copies = [b"two".to_vec(), b"one".to_vec()];
         let all = [b"one".to_vec(), b"two".to_vec(), b"three".to_vec()];
@@ -1102,26 +1301,34 @@ mod tests {
     #[tokio::test]
     async fn no_address_leaves_when_it_is_hidden() {
         let (allowed, signals) = (Arc::new(AtomicBool::new(false)), Arc::default());
-        let run = run(quiet_hooks("hidden-1", allowed, Arc::clone(&signals)));
+        let hooks = quiet_hooks("hidden-1", allowed, Arc::clone(&signals));
+        let run = run_way(&hooks, Way::Direct);
         tokio::time::timeout(Duration::from_secs(5), run).await.expect("does not wait for the call to end");
         assert!(signals.lock().unwrap().is_empty());
-        assert!(slots().lock().unwrap().get("hidden-1").is_none(), "the peer's offers are ignored");
+        assert!(slots().lock().unwrap().get(&("hidden-1".into(), Way::Direct)).is_none(), "the peer's offers are ignored");
     }
 
     #[tokio::test]
     async fn hiding_the_address_during_a_call_ends_the_attempt() {
         let (allowed, signals) = (Arc::new(AtomicBool::new(true)), Arc::default());
-        let task = tokio::spawn(run(quiet_hooks("hidden-2", Arc::clone(&allowed), Arc::clone(&signals))));
+        let task = tokio::spawn({
+            let hooks = quiet_hooks("hidden-2", Arc::clone(&allowed), Arc::clone(&signals));
+            async move { run_way(&hooks, Way::Direct).await }
+        });
         tokio::time::sleep(Duration::from_millis(300)).await;
         assert!(!task.is_finished());
         allowed.store(false, Ordering::Relaxed);
         tokio::time::timeout(Duration::from_secs(5), task).await.expect("stops").unwrap();
         allowed.store(true, Ordering::Relaxed);
-        assert!(slots().lock().unwrap().get("hidden-2").is_none());
+        assert!(slots().lock().unwrap().get(&("hidden-2".into(), Way::Direct)).is_none());
     }
 
     fn loopback(port: u16) -> Vec<SocketAddr> {
         vec![SocketAddr::new(Ipv4Addr::LOCALHOST.to_ipv6_mapped().into(), port)]
+    }
+
+    fn wrap(s: StdUdpSocket) -> Arc<dyn AsyncUdpSocket> {
+        TokioRuntime.wrap_udp_socket(s).unwrap()
     }
 
     /// `client_pin` / `server_pin`: what each side was told about the other; `None`: the truth.
@@ -1145,13 +1352,13 @@ mod tests {
         let pin_a = server_pin.map_or_else(|| fingerprint(&ca), str::to_string);
         let client = async {
             let mut probes = Probes::new(&key, true);
-            let (s, addr) = punch(a, &mut probes, &loopback(pb), true).await?.ok_or("client punch")?;
-            connect(s, addr, ca, ka, &pin_b).await
+            let (s, addr) = punch(a, &mut probes, &loopback(pb), true, Way::Direct).await?.ok_or("client punch")?;
+            connect(wrap(s), addr, ca, ka, &pin_b).await
         };
         let server = async {
             let mut probes = Probes::new(&key, false);
-            let (s, _) = punch(b, &mut probes, &loopback(pa), false).await?.ok_or("server punch")?;
-            accept(s, cb, kb, &pin_a).await
+            let (s, _) = punch(b, &mut probes, &loopback(pa), false, Way::Direct).await?.ok_or("server punch")?;
+            accept(wrap(s), cb, kb, &pin_a, Way::Direct).await
         };
         tokio::join!(client, server)
     }
@@ -1225,7 +1432,7 @@ mod tests {
             }
         };
         let pin = fingerprint(&ca);
-        let (_, server) = tokio::join!(client, accept(b, cb, kb, &pin));
+        let (_, server) = tokio::join!(client, accept(wrap(b), cb, kb, &pin, Way::Direct));
         assert!(server.is_err());
     }
 
@@ -1256,7 +1463,7 @@ mod tests {
         let (mut ka, mut kb) = (Probes::new(&key, true), Probes::new(&key, false));
         let to_a = loopback(pa);
         let (got_a, got_b) =
-            tokio::join!(punch(a, &mut ka, &[], true), punch(b, &mut kb, &to_a, false));
+            tokio::join!(punch(a, &mut ka, &[], true, Way::Direct), punch(b, &mut kb, &to_a, false, Way::Direct));
         assert_eq!(got_a.unwrap().unwrap().1.port(), pb);
         assert_eq!(got_b.unwrap().unwrap().1.port(), pa);
     }
@@ -1269,5 +1476,177 @@ mod tests {
         offer.mapped = Some(Mapped { addr: "203.0.113.7:500".parse().unwrap(), step: 1 });
         let all = candidates(&offer);
         assert_eq!((all.len(), all[1]), (17, "[::ffff:203.0.113.7]:501".parse().unwrap()));
+    }
+
+    /// A bridged call's two sides in this process, with the real server between them.
+    struct Relayed {
+        calls: [String; 2],
+        signals: Arc<Mutex<Vec<serde_json::Value>>>,
+        got: Arc<Mutex<Vec<(usize, bool, Vec<u8>)>>>,
+        ended: Arc<AtomicBool>,
+        sides: Vec<tokio::task::JoinHandle<()>>,
+        place: Option<ghalbol_coord::relay::RelayPlace>,
+        _tickets: [crate::call_relay::Held; 2],
+    }
+
+    fn free_port() -> u16 {
+        StdUdpSocket::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port()
+    }
+
+    /// `near`: what the first side takes for the server.
+    fn relayed(name: &str, port: u16, near: u16) -> Relayed {
+        let relay = Arc::default();
+        ghalbol_coord::addr::spawn(&[port], &relay);
+        let tokens = [format!("{name}-a"), format!("{name}-b")];
+        let place = relay.open([&tokens[0], &tokens[1]], 0);
+        let peers = [0, 1].map(|i| {
+            let secret: [u8; 32] = Sha256::digest(format!("{name}{i}")).into();
+            let secret = secp256k1::SecretKey::from_byte_array(secret).unwrap();
+            hex::encode(secret.public_key(&secp256k1::Secp256k1::new()).serialize())
+        });
+        let calls = [0, 1].map(|i| format!("{name}-{i}"));
+        let held = [0, 1].map(|i| {
+            let server = ([127, 0, 0, 1], [near, port][i]).into();
+            crate::call_relay::hold(&peers[i], server, &tokens[i], &tokens[i])
+        });
+        let signals: Arc<Mutex<Vec<serde_json::Value>>> = Arc::default();
+        let got: Arc<Mutex<Vec<(usize, bool, Vec<u8>)>>> = Arc::default();
+        let ended = Arc::new(AtomicBool::new(false));
+        let sides = [0, 1].map(|i| {
+            let (sent, to, from) = (Arc::clone(&signals), calls[1 - i].clone(), peers[1 - i].clone());
+            let (sink, over) = (Arc::clone(&got), Arc::clone(&ended));
+            let hooks = CallHooks {
+                call_id: calls[i].clone(),
+                peer: peers[i].clone(),
+                connects: i == 0,
+                key: Box::new(|_| Ok([7u8; 32])),
+                signal: Box::new(move |v| {
+                    on_signal(&from, &to, &v);
+                    sent.lock().unwrap().push(v);
+                }),
+                deliver: Arc::new(move |video, wire| sink.lock().unwrap().push((i, video, wire))),
+                ended: Box::new(move || over.load(Ordering::Relaxed)),
+                allowed: Box::new(|| false),
+                peer_ended: Box::new(|| {}),
+            };
+            tokio::spawn(run(hooks))
+        });
+        Relayed { calls, signals, got, ended, sides: sides.into(), place, _tickets: held }
+    }
+
+    async fn within(secs: u64, what: &str, mut done: impl FnMut() -> bool) {
+        let until = Instant::now() + Duration::from_secs(secs);
+        while !done() {
+            assert!(Instant::now() < until, "{what}");
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+    }
+
+    impl Relayed {
+        /// Sent again until one arrives, as the call's own voice would be.
+        async fn voice_arrives(&self, from: usize, secs: u64) {
+            self.got.lock().unwrap().clear();
+            let until = Instant::now() + Duration::from_secs(secs);
+            while !self.got.lock().unwrap().iter().any(|(to, ..)| *to != from) {
+                assert!(Instant::now() < until, "nothing arrived from side {from}");
+                let _ = send(&self.calls[from], false, b"voice".to_vec()).await;
+                tokio::time::sleep(Duration::from_millis(20)).await;
+            }
+        }
+
+        async fn finish(self) {
+            self.ended.store(true, Ordering::Relaxed);
+            for side in self.sides {
+                tokio::time::timeout(Duration::from_secs(5), side).await.expect("ends").unwrap();
+            }
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_hidden_call_runs_through_the_server_and_names_no_address() {
+        let port = free_port();
+        let mut call = relayed("relay-1", port, port);
+        within(8, "both linked", || call.calls.iter().all(|c| has_link(c))).await;
+        assert!(!is_direct(&call.calls[0]), "the screen must not say that it is direct");
+        call.voice_arrives(0, 3).await;
+        call.voice_arrives(1, 3).await;
+        send(&call.calls[0], true, vec![5; 40_000]).await.unwrap();
+        within(3, "the picture", || {
+            call.got.lock().unwrap().iter().any(|(to, video, w)| *to == 1 && *video && w.len() == 40_000)
+        })
+        .await;
+        for signal in call.signals.lock().unwrap().iter() {
+            let fields = signal.as_object().unwrap();
+            assert_eq!(fields.keys().collect::<Vec<_>>(), ["relay_v1"]);
+            let offer = fields["relay_v1"].as_object().unwrap();
+            assert_eq!(offer["addrs"], serde_json::json!([]));
+            assert!(!offer.contains_key("mapped"));
+        }
+        // The end of the bridge ends it.
+        drop(call.place.take());
+        within(5, "silent after the bridge", || call.calls.iter().all(|c| !has_link(c))).await;
+        call.finish().await;
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_new_address_during_a_relayed_call_is_followed() {
+        let (port, near) = (free_port(), free_port());
+        // A router in front of the first side, which later gives it another address.
+        let inside = Arc::new(UdpSocket::bind(("127.0.0.1", near)).await.unwrap());
+        let outside = || async { Arc::new(UdpSocket::bind("127.0.0.1:0").await.unwrap()) };
+        let (now, mut current) = watch::channel(outside().await);
+        let router = tokio::spawn(async move {
+            let mut client = None;
+            let (mut a, mut b) = ([0u8; 2048], [0u8; 2048]);
+            loop {
+                let out = current.borrow_and_update().clone();
+                tokio::select! {
+                    r = inside.recv_from(&mut a) => if let Ok((n, from)) = r {
+                        client = Some(from);
+                        let _ = out.send_to(&a[..n], ("127.0.0.1", port)).await;
+                    },
+                    r = out.recv_from(&mut b) => if let (Ok((n, _)), Some(to)) = (r, client) {
+                        let _ = inside.send_to(&b[..n], to).await;
+                    },
+                    _ = current.changed() => {}
+                }
+            }
+        });
+        let call = relayed("relay-2", port, near);
+        within(8, "both linked", || call.calls.iter().all(|c| has_link(c))).await;
+        call.voice_arrives(1, 3).await;
+        let offers = call.signals.lock().unwrap().len();
+        now.send(outside().await).unwrap();
+        call.voice_arrives(1, 5).await;
+        call.voice_arrives(0, 3).await;
+        assert_eq!(call.signals.lock().unwrap().len(), offers, "the same connection goes on");
+        call.finish().await;
+        router.abort();
+    }
+
+    /// The accepting side does not follow a relayed connection to another address, and probes from
+    /// elsewhere are not answered.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_relayed_call_talks_to_the_server_only() {
+        let key = [7u8; 32];
+        let a = UdpSocket::from_std(bind_socket().unwrap()).unwrap();
+        let b = UdpSocket::bind("127.0.0.1:0").await.unwrap();
+        let to_a = ("127.0.0.1", a.local_addr().unwrap().port());
+        let mut keys = Probes::new(&key, true);
+        let server = loopback(free_port());
+        let punching = punch(a, &mut keys, &server, true, Way::Relay);
+        let probing = async {
+            let mut probes = Probes::new(&key, false);
+            let mut buf = [0u8; 256];
+            for _ in 0..5 {
+                b.send_to(&probes.seal(PING, 0), to_a).await.unwrap();
+                let got = tokio::time::timeout(Duration::from_millis(100), b.recv_from(&mut buf));
+                assert!(got.await.is_err(), "answered a direct probe");
+            }
+        };
+        tokio::select! {
+            _ = punching => panic!("nobody was there"),
+            () = probing => {}
+        }
     }
 }

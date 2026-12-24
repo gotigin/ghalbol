@@ -213,6 +213,9 @@ the rule changes to the bridge, its direct path is closed and not tried again in
 settings switch on, the device also stops announcing itself on the local network. Media stays
 encrypted end to end on every path.
 
+"The bridge" here includes [UDP through the coord server](COORDINATION_SERVER.md#bridged-media-over-udp): the
+peer sees only the server's address there too.
+
 ---
 
 ## WAN call bridge (coord)
