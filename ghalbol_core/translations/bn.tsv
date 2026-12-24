@@ -69,6 +69,7 @@ change	পাসওয়ার্ড বদলান
 save_status	স্ট্যাটাস সেভ করুন
 speaker	স্পিকার
 speaker_off	স্পিকার বন্ধ
+call_direct	সরাসরি
 must_save	এগোনোর আগে ব্যাকআপ সেভ করুন।
 enter_password	আগে এই ব্যাকআপের অ্যাপ পাসওয়ার্ড দিন।
 choose_file	একটি কী-স্টোর ব্যাকআপ ফাইল বাছুন।

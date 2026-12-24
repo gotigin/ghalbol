@@ -124,7 +124,8 @@ impl App {
     fn in_chat_log(&self, cx: &mut Cx, at: DVec2) -> bool {
         self.page.is_empty()
             && self.open_photo.is_empty()
-            && !self.call_open
+            && !self.call_covers_app()
+            && !self.call_holds_pointer(cx, at)
             && !self.ui_locked
             && !self.open_peer.is_empty()
             && self.ui.view(cx, ids!(chat_log)).area().rect(cx).contains(at)

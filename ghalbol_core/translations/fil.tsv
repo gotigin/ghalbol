@@ -69,6 +69,7 @@ change	Palitan ang password
 save_status	I-save ang status
 speaker	Speaker
 speaker_off	Patay ang speaker
+call_direct	Direkta
 must_save	I-save muna ang backup bago magpatuloy.
 enter_password	Ilagay muna ang password ng app para sa backup na ito.
 choose_file	Pumili ng backup file ng keystore.

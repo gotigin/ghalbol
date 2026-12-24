@@ -73,6 +73,7 @@ change	Password phyó
 save_status	Status zóm
 speaker	Aw pe
 speaker_off	Aw pe chót
+call_direct	Direct
 must_save	Kathóm backup zóm.
 enter_password	Kathóm áre backup sá app password brí.
 choose_file	Keystore backup file select zuk.

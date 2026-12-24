@@ -42,7 +42,7 @@ transport as native voice.
 | **Jitter / sync** | `call_media/jitter.rs` (20 ms audio frames) | **New frame-aware video jitter** (keyframe/delta aware) + A/V sync using `MediaFrame.ts` (already reserved, `mod.rs`). |
 | **Capture / render** | `nokhwa` on desktop; Camera2 on Android | Camera frames stay in Rust. On Android a camera is closed only after the picture being read is done, so switching cameras or ending a call cannot freeze the app. The call screen shows I420 pictures from `host::call_pictures`. |
 | **Controls** | `host::start_video_call`, `host::end_call` | The UI does not pass pixel buffers. |
-| **Call UI** | `call_view` in `ghalbol_app` | Local preview and remote picture. |
+| **Call UI** | `call_view` in `ghalbol_app` | Local and remote picture, either one big (`CallStage`). |
 
 ---
 
@@ -130,7 +130,7 @@ native connect/QUIC connection. Two phases, same as voice's Option A → Option 
 - **Phase-1 transport — native connect substream `/ghalbol/call-video/1.0.0`** — a third
   protocol on the same native connection (`connect/`), opened/accepted exactly
   like `/ghalbol/call/1.0.0` (CALL_STREAM_PROTOCOL): each side **opens TX** and
-  **accepts RX**, first message is a `{"call_id"}` header, then length-prefixed sealed
+  **accepts RX**, first message is a `{"call_id"}` header (with `"receive_only": true` from a side that only watches, so it does not count as a camera that is on; a header repeated after a lost connection carries the present camera state), then length-prefixed sealed
   packets. Register in a `SessionState::call_video` map keyed by `call_id` (parallel to
   `call_media`), peer-verified inbound. Keeps a large I-frame off the audio + DM streams
   (no HOL blocking of a 20 ms voice packet or an ack); audio + DM behaviour untouched.
@@ -222,7 +222,7 @@ parse remote → decide `_willUseNativeVideo`).
 
 ## Call screen
 
-`host::start_video_call` starts the camera and the video substream. `host::call_pictures` returns the local and remote pictures (I420) that changed. `host::end_call` stops both video and voice. The call banner is the truthful status line.
+`host::start_video_call` starts the camera and the video substream. `host::call_pictures` returns the local and remote pictures (I420) that changed. `host::end_call` stops both video and voice. `host::call_view` says what the call screen shows (phase, camera, remote video, direct path, start time). The gestures are in [MAKEPAD_UI.md](MAKEPAD_UI.md#call-screen).
 
 ---
 
@@ -298,7 +298,7 @@ tests.
 
 | Rule | Detail |
 |------|--------|
-| **Pictures** | In-memory frames. `host::call_pictures` returns a track only when it changed; the picture's arrival wakes the UI, which uploads the three I420 planes and converts them on the GPU (`CallPicture`). |
+| **Pictures** | In-memory frames. `host::call_pictures` returns a track only when it changed; the picture's arrival wakes the UI, which uploads the three I420 planes and converts them on the GPU (`CallStage`). |
 | **End** | `host::end_call` stops video and voice; Decline on an incoming ring sends `reject`, otherwise `hangup`. Quit and shutdown call it too. |
 
 **Current shipping reality:** native **voice** (`native_v2`) + **native video** (`native_v1`) when both peers negotiate the tags. Voice detail: [GHALBOL_CALL_NATIVE_V2.md](GHALBOL_CALL_NATIVE_V2.md).

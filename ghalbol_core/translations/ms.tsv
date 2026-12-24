@@ -69,6 +69,7 @@ change	Tukar kata laluan
 save_status	Simpan status
 speaker	Pembesar suara
 speaker_off	Pembesar suara mati
+call_direct	Terus
 must_save	Simpan sandaran sebelum meneruskan.
 enter_password	Masukkan kata laluan apl untuk sandaran ini dahulu.
 choose_file	Pilih fail sandaran keystore.

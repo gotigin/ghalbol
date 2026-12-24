@@ -69,6 +69,7 @@ change	Breyta lykilorði
 save_status	Vista stöðu
 speaker	Hátalari
 speaker_off	Slökkt á hátalara
+call_direct	Beint
 must_save	Vistaðu öryggisafritið áður en þú heldur áfram.
 enter_password	Sláðu fyrst inn lykilorð forritsins fyrir þetta öryggisafrit.
 choose_file	Veldu skrá með öryggisafriti lyklageymslu.

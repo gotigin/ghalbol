@@ -63,6 +63,8 @@ script_mod! {
                 // does not also shrink the surface — that double-count hid the
                 // transcript and made the keyboard dance on scroll.
                 body +: {
+                    // One screen shows at a time; the shrunk call lies over it.
+                    flow: Overlay
                     keyboard_resize: true
                     identity_view := Panel{
                         draw_bg.color: #EEF2F8
@@ -1505,121 +1507,142 @@ script_mod! {
                         }
                         photo_full := ChatPhoto{ full: true width: Fill height: Fill }
                     }
-                    // Voice-first call chrome: peer avatar + name + status. Video tiles
-                    // stay hidden until a video call is actually active (empty Image
-                    // widgets were the two black rectangles on every voice dial).
-                    call_view := SolidView{
+                    // The call. `call_stage` draws the pictures (`call_stage.rs`), on a voice call
+                    // the avatar block takes their place; the bars lie over both and slide away.
+                    // Shrunk, only the stage is left and the app below it stays in use.
+                    call_view := View{
                         visible: false
-                        show_bg: true
-                        draw_bg.color: #0B1220
+                        new_batch: true
                         width: Fill
                         height: Fill
                         flow: Overlay
-                        // The other person's picture fills the screen; our own sits in the
-                        // corner. Neither is ever cropped (`CallPicture` fits the whole frame).
-                        video_row := View{
-                            visible: false
-                            width: Fill
-                            height: Fill
-                            flow: Overlay
-                            remote_video := CallPicture{}
-                            View{
-                                width: Fill
-                                height: Fill
-                                align: Align{x: 1.0, y: 0.0}
-                                padding: Inset{
-                                    top: (mod.widgets.SAFE_INSET_PAD_TOP + 92)
-                                    right: (mod.widgets.SAFE_INSET_PAD_RIGHT + 16)
-                                }
-                                local_video := CallPicture{ width: 128 height: 128 place: vec2(1.0, 0.0) }
+                        call_stage := CallStage{
+                            padding: Inset{
+                                top: (mod.widgets.SAFE_INSET_PAD_TOP)
+                                bottom: (mod.widgets.SAFE_INSET_PAD_BOTTOM)
+                                left: (mod.widgets.SAFE_INSET_PAD_LEFT)
+                                right: (mod.widgets.SAFE_INSET_PAD_RIGHT)
                             }
                         }
                         call_front := View{
-                        width: Fill
-                        height: Fill
-                        flow: Down
-                        spacing: 0
-                        padding: Inset{
-                            top: (mod.widgets.SAFE_INSET_PAD_TOP)
-                            bottom: (mod.widgets.SAFE_INSET_PAD_BOTTOM)
-                            left: (mod.widgets.SAFE_INSET_PAD_LEFT)
-                            right: (mod.widgets.SAFE_INSET_PAD_RIGHT)
-                        }
-                        call_body := View{
+                            new_batch: true
                             width: Fill
                             height: Fill
-                            flow: Down
-                            spacing: 20
-                            padding: 28
-                            align: Align{x: 0.5, y: 0.0}
-                            call_top_space := View{ width: Fill height: Fill }
+                            flow: Overlay
                             call_peer_block := View{
                                 width: Fill
-                                height: Fit
+                                height: Fill
                                 flow: Down
-                                spacing: 14
                                 align: Center
                                 call_avatar := RoundedView{
-                                    width: 112
-                                    height: 112
+                                    width: 128
+                                    height: 128
                                     align: Center
-                                    draw_bg.border_radius: 56.0
+                                    draw_bg.border_radius: 64.0
                                     draw_bg.border_size: 0.0
                                     draw_bg.color: #0183FB
                                     call_initial := Label{
                                         text: "?"
                                         draw_text.color: #FFFFFF
-                                        draw_text.text_style.font_size: 42
+                                        draw_text.text_style.font_size: 44
                                     }
                                 }
-                                call_peer_name := Label{
-                                    width: Fill
-                                    text: ""
-                                    draw_text.color: #FFFFFF
-                                    draw_text.text_style.font_size: 24
-                                    max_lines: 2
-                                    text_overflow: Ellipsis
-                                }
                             }
-                            // Shaded, so the status stays readable over a bright picture.
-                            call_copy := RoundedView{
+                            call_bars := View{
                                 width: Fill
-                                height: Fit
-                                padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
-                                draw_bg.color: #0A1220B0
-                                draw_bg.border_radius: 12.0
-                                draw_bg.border_size: 0.0
+                                height: Fill
                                 flow: Down
-                                spacing: 8
-                                align: Center
-                                on_render: ||{
-                                    // Label — not Selectable (that looked like a text field).
-                                    call_screen_title := Label{
+                                call_top := View{
+                                    width: Fill
+                                    height: Fit
+                                    flow: Down
+                                    padding: Inset{
+                                        top: (mod.widgets.SAFE_INSET_PAD_TOP + 10)
+                                        bottom: 10
+                                        left: (mod.widgets.SAFE_INSET_PAD_LEFT + 10)
+                                        right: (mod.widgets.SAFE_INSET_PAD_RIGHT + 10)
+                                    }
+                                    View{
                                         width: Fill
-                                        text: state.call_line
-                                        if state.call_line_is_error == "1"
-                                            draw_text.color: #FF8A80
-                                        else
-                                            draw_text.color: #AEC4CF
-                                        draw_text.text_style.font_size: 16
-                                        max_lines: 3
-                                        text_overflow: Ellipsis
+                                        height: Fit
+                                        flow: Right
+                                        spacing: 8
+                                        align: Align{x: 0.0, y: 0.5}
+                                        call_shrink_button := CallTool{ text: "\u{f078}" }
+                                        call_peer_name := Label{
+                                            width: Fill
+                                            text: ""
+                                            draw_text.color: #FFFFFF
+                                            draw_text.text_style.font_size: 15
+                                            max_lines: 1
+                                            text_overflow: Ellipsis
+                                        }
+                                        call_layout_button := CallTool{ visible: false text: "\u{f0db}" }
+                                        call_full_button := CallTool{ visible: false text: "\u{f065}" }
+                                        flip_camera_button := CallTool{ visible: false text: "\u{e0d8}" }
+                                    }
+                                    // Under the buttons, not between them: on a phone they leave
+                                    // too little room for the line that says the call is direct.
+                                    View{
+                                        width: Fill
+                                        height: Fit
+                                        flow: Down
+                                        padding: Inset{left: 52. right: 4. top: 0. bottom: 0.}
+                                        call_state_line := Label{
+                                            width: Fill
+                                            text: ""
+                                            draw_text.color: #D5E0EE
+                                            draw_text.text_style.font_size: 11
+                                            flow: Right{wrap: true}
+                                            max_lines: 2
+                                            text_overflow: Ellipsis
+                                        }
+                                        call_error_line := Label{
+                                            visible: false
+                                            width: Fill
+                                            text: ""
+                                            draw_text.color: #FFB4AB
+                                            draw_text.text_style.font_size: 11
+                                            flow: Right{wrap: true}
+                                            max_lines: 3
+                                            text_overflow: Ellipsis
+                                        }
+                                    }
+                                }
+                                View{ width: Fill height: Fill }
+                                call_bottom := View{
+                                    width: Fill
+                                    height: Fit
+                                    flow: Down
+                                    align: Align{x: 0.5, y: 1.0}
+                                    padding: Inset{
+                                        top: 14
+                                        bottom: (mod.widgets.SAFE_INSET_PAD_BOTTOM + 14)
+                                        left: (mod.widgets.SAFE_INSET_PAD_LEFT + 8)
+                                        right: (mod.widgets.SAFE_INSET_PAD_RIGHT + 8)
+                                    }
+                                    // Equal columns: every button fits the narrowest phone, and
+                                    // End call keeps its place.
+                                    call_actions := View{
+                                        width: Fill{max: 460}
+                                        height: Fit
+                                        flow: Right
+                                        spacing: 4
+                                        mute_button := CallButton{ sign: "\u{f130}" }
+                                        camera_button := CallButton{ sign: "\u{f03d}" }
+                                        speaker_button := CallButton{ sign: "\u{f028}" }
+                                        end_call_button := CallButton{
+                                            sign: "\u{f3dd}"
+                                            draw_bg +: { color: #E5383B }
+                                        }
+                                        accept_call_button := CallButton{
+                                            visible: false
+                                            sign: "\u{f095}"
+                                            draw_bg +: { color: #1FA855 }
+                                        }
                                     }
                                 }
                             }
-                            View{ width: Fill height: Fill }
-                        }
-                        // Labeled controls; HScroll when the row overflows.
-                        call_actions := HScroll{
-                            width: Fill
-                            spacing: 12
-                            accept_call_button := Go{ text: "Accept" height: Fit }
-                            mute_button := Quiet{ text: "Mute" height: Fit }
-                            speaker_button := Quiet{ text: "Speaker" height: Fit }
-                            camera_button := Quiet{ text: "Camera on" height: Fit }
-                            flip_camera_button := Quiet{ text: "Flip camera" height: Fit }
-                            end_call_button := Stop{ text: "End call" height: Fit }
-                        }
                         }
                     }
                 }

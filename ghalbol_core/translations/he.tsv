@@ -73,6 +73,7 @@ change	שנה סיסמה
 save_status	שמור סטטוס
 speaker	רמקול
 speaker_off	כבה רמקול
+call_direct	ישיר
 must_save	שמרו את הגיבוי לפני שממשיכים.
 enter_password	קודם הזינו את סיסמת האפליקציה של הגיבוי הזה.
 choose_file	בחרו קובץ גיבוי של מאגר המפתחות.

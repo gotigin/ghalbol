@@ -73,6 +73,7 @@ change	Skift adgangskode
 save_status	Gem status
 speaker	Højttaler
 speaker_off	Højttaler fra
+call_direct	Direkte
 must_save	Gem sikkerhedskopien, før du fortsætter.
 enter_password	Indtast først app-adgangskoden til denne sikkerhedskopi.
 choose_file	Vælg en sikkerhedskopi af nøglelageret.

@@ -73,6 +73,7 @@ change	Spremeni geslo
 save_status	Shrani stanje
 speaker	Zvočnik
 speaker_off	Zvočnik izklopljen
+call_direct	Neposredno
 must_save	Pred nadaljevanjem shranite varnostno kopijo.
 enter_password	Najprej vnesite geslo aplikacije za to kopijo.
 choose_file	Izberite datoteko varnostne kopije shrambe ključev.

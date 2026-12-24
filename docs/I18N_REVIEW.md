@@ -34,6 +34,8 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   the plain word also means tomorrow. Month and weekday names come from `chrono`'s locales.
 - 2026-12-24: options for a message (`reply` to `saved_not_encrypted`) added to every pack by Claude. Least
   sure: lep, grt, trp, kha, sat, mni, brx, gn, qu, bo, ks, dv, lus. "Encrypted" is a loanword in many packs.
+- 2026-12-24: new word `call_direct` ("Direct": the call goes straight between the two devices) added
+  to every pack by Claude. Not reviewed. `lep`, `grt` and `lus` still say "Direct".
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

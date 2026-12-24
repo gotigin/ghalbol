@@ -29,7 +29,8 @@ echo "Ghalbol Android UX bridge → $MAKEPAD_ROOT"
 # Rust patches (best-effort; may already be applied by hand)
 # rtl_cluster_order_layouter: right-to-left text (Arabic, Urdu, Persian, Hebrew…) must not panic in
 # Selectable / TextInput cursor maths (glyph clusters come in visual, descending order).
-for name in mouse_back_button android_slug_msdf_first_paint android_back_and_shader_ghalbol_1f60033 rtl_cluster_order_layouter; do
+# android_stale_show_ime: a keyboard closed with Back must not be raised again by a queued request.
+for name in mouse_back_button android_slug_msdf_first_paint android_back_and_shader_ghalbol_1f60033 android_stale_show_ime rtl_cluster_order_layouter; do
   p="$PATCHES/${name}.rs.patch"
   [[ -f "$p" ]] || continue
   if git -C "$MAKEPAD_ROOT" apply --reverse --check "$p" >/dev/null 2>&1; then
@@ -62,6 +63,19 @@ else
   echo "  moveTaskToBackFromNative already present"
 fi
 
+# Back key: the surface answers "handled" for every key while it has key focus, and the Rust side
+# leaves Back to onBackPressed (one Back, one step). Without this, Back does nothing at all.
+if ! grep -qF 'Ghalbol: Back goes to onBackPressed' "$JAVA"; then
+  if grep -qF '    public boolean onKey(View v, int keyCode, KeyEvent event) {' "$JAVA"; then
+    sed -i 's|^    public boolean onKey(View v, int keyCode, KeyEvent event) {$|&\n        // Ghalbol: Back goes to onBackPressed\n        if (keyCode == KeyEvent.KEYCODE_BACK) {\n            return false;\n        }|' "$JAVA"
+    echo "  Back key goes to onBackPressed"
+  else
+    echo "  warn: onKey anchor missing" >&2
+  fi
+else
+  echo "  Back key already goes to onBackPressed"
+fi
+
 # Shader compile screen Java + register
 SHADER_DST="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadShaderCompileScreen.java"
 if [[ -f "$PATCHES/MakepadShaderCompileScreen.java" ]]; then
@@ -78,6 +92,24 @@ if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'MakepadShaderCompileScreen.java' "$COMP
   echo "  registered MakepadShaderCompileScreen.java"
 fi
 
+# Repair copies patched before 2026-12-24: the methods went in between onBackPressed and its
+# annotations, and javac refuses @Override on showShaderCompileScreen.
+if awk '
+    /^    @/ { note = 1; next }
+    /^    public void showShaderCompileScreen\(\)/ && note { bad = 1 }
+    NF { note = 0 }
+    END { exit !bad }
+  ' "$JAVA"; then
+  awk '
+    /^    @/ { held = held $0 "\n"; next }
+    /^    public void showShaderCompileScreen\(\)/ && held != "" { moved = held; held = ""; print; next }
+    index($0, "    public void onBackPressed()") == 1 && moved != "" { printf "%s", moved; moved = "" }
+    held != "" && NF == 0 { gap = gap "\n"; next }
+    { printf "%s%s", held, gap; held = ""; gap = ""; print }
+  ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
+  echo "  moved the annotations back to onBackPressed"
+fi
+
 # Minimal showShaderCompileScreen if missing (full Kumkaj latch may need newer Activity)
 if ! grep -qF 'showShaderCompileScreen' "$JAVA"; then
   # Fields beside the cover overlay, then the methods before onBackPressed.
@@ -85,9 +117,11 @@ if ! grep -qF 'showShaderCompileScreen' "$JAVA"; then
     sed -i 's|^    private FrameLayout mSurfaceCoverOverlay;$|    private FrameLayout mSurfaceCoverOverlay;\n    private boolean mIsCoverWaitingForFirstFrame = false;\n    private MakepadShaderCompileScreen mShaderCompileScreen;\n    private int mAppBackgroundColor = 0xFFF5F5F5;|' "$JAVA"
   fi
   if grep -qF '    public void onBackPressed()' "$JAVA"; then
+    # Above the annotations of onBackPressed: they must stay on that method.
     awk -v snip="$PATCHES/MakepadActivity-shader-compile-minimal.java" '
+      /^    @/ { held = held $0 "\n"; next }
       index($0, "    public void onBackPressed()") == 1 && !done { while ((getline l < snip) > 0) print l; done = 1 }
-      { print }
+      { printf "%s", held; held = ""; print }
     ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
     echo "  injected showShaderCompileScreen"
   else

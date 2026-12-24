@@ -73,6 +73,7 @@ change	パスワードを変更
 save_status	ステータスを保存
 speaker	スピーカー
 speaker_off	スピーカー オフ
+call_direct	直接接続
 must_save	続行する前にバックアップを保存してください。
 enter_password	先にこのバックアップのアプリのパスワードを入力してください。
 choose_file	キーストアのバックアップファイルを選択してください。

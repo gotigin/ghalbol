@@ -69,6 +69,7 @@ change	Muuda parooli
 save_status	Salvesta olek
 speaker	Kõlar
 speaker_off	Kõlar väljas
+call_direct	Otse
 must_save	Enne jätkamist salvesta varukoopia.
 enter_password	Sisesta esmalt selle varukoopia rakenduse parool.
 choose_file	Vali võtmehoidla varukoopia fail.

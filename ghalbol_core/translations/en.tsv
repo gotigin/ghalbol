@@ -74,6 +74,7 @@ change	Change password
 save_status	Save status
 speaker	Speaker
 speaker_off	Speaker off
+call_direct	Direct
 must_save	Save the backup before continuing.
 enter_password	Enter the app password for this backup first.
 choose_file	Choose a keystore backup file.
