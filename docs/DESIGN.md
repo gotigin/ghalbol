@@ -111,7 +111,7 @@ Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `pub
 | `ghalbol/contacts-{key id}.sealed` | Roster, alias, preview, unread, trust, `chat_room_exit_at_ms` |
 | `ghalbol/chats-{key id}.sealed` | Lines, `delivery`, `received_at_ms`, `read_ack_sent` |
 | `ghalbol/media/{hidden name}.sealed` | Voice notes, photos and files |
-| `ghalbol/open/` | Unencrypted copy of the one file another app is showing (**Open**). On Android the other app reads it through `OpenFileProvider` (`patches/makepad/MakepadActivity-open-file.java`), which gives out only that file |
+| `ghalbol/open/` | Unencrypted copy of the one file another app is showing (**Open**). Never used on Android; on Linux only without `XDG_RUNTIME_DIR` |
 | `preferences_v1.json` | Locale and coord URL, readable before unlock. Display name and availability, sealed in `sealed_private` |
 
 ### Encrypted storage
@@ -124,7 +124,7 @@ Everything a person wrote, received or named is encrypted on the device. Code: `
 - **One set of files per identity.** The key id in the name comes from the key. After **Delete identity** the files stay and only that identity's backup opens them; a new identity starts empty.
 - **Logged out** (`host::lock`) nothing can be read or written. Hiding the hub does not log out, so messages keep arriving.
 - **Media paths.** Transcript rows hold the path a file would have without encryption (`…/voice/{id}.opus`, `…/attach/downloads/{id}-{name}`). Never open such a path directly: use `local_media::read`, `write` and `len`. The name on disk is derived from the key, so it does not give the file name away. A path from the device the data was moved from still finds its file.
-- **Open and Save.** **Save** writes an ordinary file to Downloads, as asked. **Open** needs an unencrypted copy for the other app; it is removed when the next file is opened, on lock, on log out and when the app starts, before any password is entered.
+- **Open and Save.** **Save** writes an ordinary file to Downloads, as asked. On Android **Open** writes nothing: `OpenFileProvider` (`patches/makepad/MakepadActivity-open-file.java`) gives that one file from memory to the one app that shows it, until the next file is opened, on lock or on log out, or until the app ends. Desktop apps need a real file, so there an unencrypted copy is made, on Linux in `XDG_RUNTIME_DIR` (memory, this user only); it is removed at the same moments and when the app starts, before any password is entered.
 - **A file that does not open** is moved aside (`.damaged-…`), never overwritten.
 - **Data of earlier versions** (`contacts_v1.json`, `chat_transcript_v1.json`, plain media, a leftover `ghal_bol/` folder) is taken in on unlock: write the sealed file, read it back, then remove the old one. Each step can be repeated after a crash, and data in both places is merged. An old file that cannot be parsed is kept, sealed (`.unreadable.sealed`). Removing a file does not wipe flash memory; what earlier versions wrote may be recoverable by specialists until the space is reused.
 

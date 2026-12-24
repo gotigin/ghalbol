@@ -558,7 +558,7 @@ pub fn voice_note_toggle() -> Result<Option<(u32, Vec<u8>)>, String> {
     crate::voice_note::voice_note_toggle()
 }
 
-/// Remove the unencrypted copy made for another app by [`open_local_file`]. Needs no password, so
+/// End other apps' access to the file given to them by [`open_local_file`]. Needs no password, so
 /// the app calls it when it starts and when it is locked.
 pub fn remove_opened_copies() {
     crate::local_media::remove_open_copies();
@@ -655,42 +655,29 @@ pub fn voice_play_progress() -> Option<(String, u32, u32)> {
     crate::voice_note::voice_play_progress()
 }
 
+/// Show a photo or file in another app.
+#[cfg(target_os = "android")]
+pub fn open_local_file(path: &str) -> Result<(), String> {
+    crate::local_media::open_in_viewer(&crate::local_media::active_config(), path)
+}
+
+/// Show a photo or file in another app.
+#[cfg(not(target_os = "android"))]
 pub fn open_local_file(path: &str) -> Result<(), String> {
     let path = crate::local_media::copy_for_viewer(&crate::local_media::active_config(), path)
         .map_err(|_| "That file is not on this device yet.".to_string())?;
-    let path = path.to_string_lossy();
-    #[cfg(target_os = "android")]
-    {
-        return crate::incoming_call_android::open_file(path.as_ref());
-    }
     #[cfg(target_os = "windows")]
-    {
-        std::process::Command::new("cmd")
-            .args(["/C", "start", "", path.as_ref()])
-            .spawn()
-            .map_err(|e| e.to_string())?;
-        return Ok(());
-    }
+    let mut opener = {
+        let mut c = std::process::Command::new("cmd");
+        c.args(["/C", "start", ""]);
+        c
+    };
     #[cfg(target_os = "macos")]
-    {
-        std::process::Command::new("open")
-            .arg(path.as_ref())
-            .spawn()
-            .map_err(|e| e.to_string())?;
-        return Ok(());
-    }
-    #[cfg(all(
-        not(target_os = "android"),
-        not(target_os = "windows"),
-        not(target_os = "macos")
-    ))]
-    {
-        std::process::Command::new("xdg-open")
-            .arg(path.as_ref())
-            .spawn()
-            .map_err(|e| e.to_string())?;
-        Ok(())
-    }
+    let mut opener = std::process::Command::new("open");
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    let mut opener = std::process::Command::new("xdg-open");
+    opener.arg(path).spawn().map_err(|e| e.to_string())?;
+    Ok(())
 }
 
 /// Soft UI/API ceiling — sealed delivery blobs stay well under the 4 MiB ciphertext cap.

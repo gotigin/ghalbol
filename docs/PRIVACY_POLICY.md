@@ -48,7 +48,7 @@ The app keeps data **locally** under your control, including:
 
 - **Cryptographic identity** — a local key pair (`secp256k1`, `ed25519`, or `ecdsa-p256`). The private key is stored in an encrypted **keystore** (`keystore_v1.json`, protected with your **app password** using Argon2id and ChaCha20-Poly1305).
 - **Contacts** — names, public keys, chat previews, unread counts, and trust/block flags, encrypted on the device.
-- **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device only**, encrypted. They open with your app password. If you **open** a file in another app, an unencrypted copy is made for that app and removed when you open another file, lock the app or log out, and when the app next starts; if you **save** a file, it goes to your Downloads unencrypted.
+- **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device only**, encrypted. They open with your app password. If you **open** a file in another app, that app can read that one file until you open another file, lock the app or log out. On Android nothing unencrypted is written for this; on a computer a temporary unencrypted copy is made, and also removed when the app next starts; if you **save** a file, it goes to your Downloads unencrypted.
 - **Preferences** — including the coordination server URL you use.
 - **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory and exportable **only if you choose** to share it (e.g. via the system share sheet).
 

@@ -239,16 +239,19 @@ mod imp {
         Some(url)
     }
 
-    pub fn open_file(path: &str) -> Result<(), String> {
+    pub fn open_file(name: &str, content: &mut [u8]) -> Result<(), String> {
         let mut opened = false;
         with_context(|env, context| {
-            let jpath = env.new_string(path)?;
+            let jname = env.new_string(name)?;
+            // SAFETY: Java copies the bytes before the call returns and keeps no reference.
+            let buffer =
+                unsafe { env.new_direct_byte_buffer(content.as_mut_ptr(), content.len()) }?;
             let answer = env
                 .call_method(
                     context,
                     jni_str!("openPrivateFile"),
-                    jni_sig!("(Ljava/lang/String;)Z"),
-                    &[JValue::Object(&jpath)],
+                    jni_sig!("(Ljava/lang/String;Ljava/nio/ByteBuffer;)Z"),
+                    &[JValue::Object(&jname), JValue::Object(&buffer)],
                 )
                 .and_then(|v| v.z());
             // A Java error left pending would stop the app at its next call.
@@ -263,6 +266,21 @@ mod imp {
         } else {
             Err("no app on this device opens this kind of file".into())
         }
+    }
+
+    pub fn close_opened_file() -> Result<(), String> {
+        with_context(|env, context| {
+            let done = env.call_method(
+                context,
+                jni_str!("closePrivateFile"),
+                jni_sig!("()V"),
+                &[],
+            );
+            if done.is_err() {
+                env.exception_clear();
+            }
+            done.map(|_| ())
+        })
     }
 
     pub fn files_dir() -> Result<String, String> {
@@ -857,9 +875,16 @@ pub fn view_intent_url() -> Option<String> {
     imp::view_url()
 }
 
+/// Show a file in another app, from memory.
 #[cfg(target_os = "android")]
-pub fn open_file(path: &str) -> Result<(), String> {
-    imp::open_file(path)
+pub fn open_file(name: &str, content: &mut [u8]) -> Result<(), String> {
+    imp::open_file(name, content)
+}
+
+/// End the other app's access to the file given to [`open_file`].
+#[cfg(target_os = "android")]
+pub fn close_opened_file() -> Result<(), String> {
+    imp::close_opened_file()
 }
 
 #[cfg(target_os = "android")]

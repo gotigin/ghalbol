@@ -8,6 +8,7 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
+#[cfg(not(target_os = "android"))]
 use rand_core::{OsRng, RngCore};
 use zeroize::Zeroizing;
 
@@ -16,7 +17,7 @@ use crate::local_store::{self, StoreKey};
 use crate::storage::StorageConfig;
 
 const MEDIA_DIR: &str = "media";
-/// Unencrypted copies made only so another app can show a file.
+/// Unencrypted copies made only so another app can show a file. Never written on Android.
 const OPEN_DIR: &str = "open";
 
 /// Store of the app that is running (or installed, before it is unlocked).
@@ -124,16 +125,50 @@ pub(crate) fn seal_plain_file(cfg: &StorageConfig, key: &StoreKey, path: &Path) 
     fs::remove_file(path).map_err(|e| e.to_string())
 }
 
-/// Unencrypted copy for another app to show. Every earlier copy is removed first; this one goes
-/// with the next file opened, on lock, on log out, and when the app starts.
-pub(crate) fn copy_for_viewer(cfg: &StorageConfig, path: &str) -> Result<PathBuf, String> {
-    let bytes = Zeroizing::new(read_own_file(cfg, path)?);
-    remove_open_copies_in(cfg);
+/// Name another app sees for a file it is given.
+fn viewer_name(path: &str) -> String {
     let name = Path::new(path.trim())
         .file_name()
         .and_then(|n| n.to_str())
         .unwrap_or("file");
-    let root = ui_data_dir(cfg).map_err(|e| e.to_string())?.join(OPEN_DIR);
+    crate::attach_v1::sanitize_file_name(name)
+}
+
+/// Show a file in another app straight from memory: nothing unencrypted is written.
+#[cfg(target_os = "android")]
+pub(crate) fn open_in_viewer(cfg: &StorageConfig, path: &str) -> Result<(), String> {
+    let mut bytes = Zeroizing::new(
+        read_own_file(cfg, path).map_err(|_| "That file is not on this device yet.".to_string())?,
+    );
+    crate::incoming_call_android::open_file(&viewer_name(path), &mut bytes)
+}
+
+/// Folders that may hold unencrypted copies, the one to use first. Linux has a folder in memory
+/// that only this user can read and that is emptied at log out.
+fn open_dirs(cfg: &StorageConfig) -> Vec<PathBuf> {
+    let mut dirs = Vec::new();
+    #[cfg(target_os = "linux")]
+    if cfg.override_data_dir.is_none() {
+        if let Some(run) = std::env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from) {
+            if run.is_absolute() && run.is_dir() {
+                dirs.push(run.join(format!("{}-{OPEN_DIR}", cfg.app_namespace.trim())));
+            }
+        }
+    }
+    if let Ok(root) = ui_data_dir(cfg) {
+        dirs.push(root.join(OPEN_DIR));
+    }
+    dirs
+}
+
+/// Unencrypted copy for another app to show, on systems where it needs a real file. Every earlier
+/// copy is removed first; this one goes with the next file opened, on lock, on log out, and when
+/// the app starts.
+#[cfg(not(target_os = "android"))]
+pub(crate) fn copy_for_viewer(cfg: &StorageConfig, path: &str) -> Result<PathBuf, String> {
+    let bytes = Zeroizing::new(read_own_file(cfg, path)?);
+    remove_open_copies_in(cfg);
+    let root = open_dirs(cfg).into_iter().next().ok_or("no folder to open files from")?;
     let dir = root.join(format!("{:016x}", OsRng.next_u64()));
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     #[cfg(unix)]
@@ -141,7 +176,7 @@ pub(crate) fn copy_for_viewer(cfg: &StorageConfig, path: &str) -> Result<PathBuf
         use std::os::unix::fs::PermissionsExt;
         fs::set_permissions(&root, fs::Permissions::from_mode(0o700)).map_err(|e| e.to_string())?;
     }
-    let out = dir.join(crate::attach_v1::sanitize_file_name(name));
+    let out = dir.join(viewer_name(path));
     fs::write(&out, &*bytes).map_err(|e| e.to_string())?;
     Ok(out)
 }
@@ -150,15 +185,19 @@ pub(crate) fn remove_open_copies() {
     remove_open_copies_in(&active_config());
 }
 
+/// End other apps' access to opened files. Also clears what an earlier version or a killed run left.
 pub(crate) fn remove_open_copies_in(cfg: &StorageConfig) {
-    let Ok(root) = ui_data_dir(cfg) else {
-        return;
-    };
-    match fs::remove_dir_all(root.join(OPEN_DIR)) {
-        Err(e) if e.kind() != std::io::ErrorKind::NotFound => {
-            crate::flow_log::warn("Storage", format!("opened copies not removed: {e}"));
+    #[cfg(target_os = "android")]
+    if let Err(e) = crate::incoming_call_android::close_opened_file() {
+        crate::flow_log::warn("Storage", format!("opened file not closed: {e}"));
+    }
+    for dir in open_dirs(cfg) {
+        match fs::remove_dir_all(dir) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => {
+                crate::flow_log::warn("Storage", format!("opened copies not removed: {e}"));
+            }
+            _ => {}
         }
-        _ => {}
     }
 }
 
