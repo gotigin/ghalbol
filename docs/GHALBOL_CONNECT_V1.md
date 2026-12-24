@@ -67,7 +67,7 @@ Name, host name, port and mDNS daemon are new whenever the device's LAN addresse
 dropped without a goodbye, which would name it on the new network. With "Hide my address" on for
 everyone there is no announcement and no search.
 
-Events drive dial policy (never timers):
+Only contacts who are announced now are dialed, never cached addresses:
 
 - `ServiceResolved` for the name of a contact → open one LAN TCP connection (in-flight
   guard per identity; no parallel dial storm).

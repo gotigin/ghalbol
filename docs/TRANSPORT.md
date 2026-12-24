@@ -63,7 +63,7 @@ A user may have **thousands of contacts**, most **stale** (offline, never regist
 
 - **Do not stop coord register/heartbeat** because mDNS found a contact on LAN.
 - **Do not stop mDNS browse/listen** because coord registered or a WAN call used the bridge. Only "Hide my address" for everyone stops it: the app then neither announces itself nor searches the local network (`LanDiscovery::disappear`).
-- **LAN connect is mDNS event-driven** — not a timer re-dial from cached ports (§ **Ephemeral LAN TCP ports**).
+- **LAN connect is mDNS event-driven** — a contact is dialed only while announced, never from cached ports (§ **Ephemeral LAN TCP ports**).
 - **Calls:** prefer live LAN writer; if none, `POST /v1/bridge/request` + outbound WSS (`connect/bridge_ws.rs`, `outbound.rs`).
 - **Text:** never gated on native connect `chat_ready`; delivery worker owns send/recv.
 
