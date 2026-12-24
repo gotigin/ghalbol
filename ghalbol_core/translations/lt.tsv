@@ -363,6 +363,8 @@ day_yesterday	Vakar
 # ——— Options for a message ———
 reply	Atsakyti
 copy	Kopijuoti
+edit	Redaguoti
+edited	Redaguota
 pin	Prisegti
 unpin	Atsegti
 delete_for_me	Ištrinti man

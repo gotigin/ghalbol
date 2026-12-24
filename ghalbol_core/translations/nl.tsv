@@ -363,6 +363,8 @@ day_yesterday	Gisteren
 # ——— Options for a message ———
 reply	Beantwoorden
 copy	Kopiëren
+edit	Bewerken
+edited	Bewerkt
 pin	Vastzetten
 unpin	Losmaken
 delete_for_me	Voor mij verwijderen

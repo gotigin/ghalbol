@@ -991,13 +991,34 @@ fn settle_deletions(
         .filter_map(StoredChatLine::from_json)
         .filter_map(|l| l.about.filter(|a| a.kind == AboutKind::Delete).map(|a| (a.id, l.outgoing)))
         .collect();
-    if gone.is_empty() {
-        return Vec::new();
+    let files = if gone.is_empty() {
+        Vec::new()
+    } else {
+        erase_rows(threads, &keys, |line| {
+            let id = line.message_id.clone()?;
+            gone.contains(&(id, line.outgoing)).then_some(DELETED)
+        })
+    };
+    erase_edits_of_erased(threads, &keys);
+    files
+}
+
+/// Nothing that an erased message ever said may stay, whichever of its edits comes when.
+fn erase_edits_of_erased(threads: &mut serde_json::Map<String, Value>, keys: &[String]) {
+    let erased: HashSet<String> = keys
+        .iter()
+        .filter_map(|k| threads.get(k)?.as_array())
+        .flatten()
+        .filter(|item| matches!(item.get("msg_kind").and_then(Value::as_str), Some(DELETED | HIDDEN)))
+        .filter_map(|item| Some(item.get("message_id")?.as_str()?.to_string()))
+        .collect();
+    if erased.is_empty() {
+        return;
     }
-    erase_rows(threads, &keys, |line| {
-        let id = line.message_id.clone()?;
-        gone.contains(&(id, line.outgoing)).then_some(DELETED)
-    })
+    erase_rows(threads, keys, |line| {
+        let about = line.about.as_ref().filter(|a| a.kind == AboutKind::Edit)?;
+        erased.contains(&about.id).then_some(HIDDEN)
+    });
 }
 
 /// Remove one message on this device only.
@@ -1018,6 +1039,7 @@ pub(crate) fn hide_message(
         found.set(found.get() || hit);
         hit.then_some(HIDDEN)
     });
+    erase_edits_of_erased(threads, &keys);
     if found.get() {
         write_root_unlocked(&path, &all)?;
         bump_transcript_revision(app_namespace, conversation_key);

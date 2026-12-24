@@ -385,6 +385,8 @@ day_yesterday	دیروز
 # ——— Options for a message ———
 reply	پاسخ
 copy	کپی
+edit	ویرایش
+edited	ویرایش‌شده
 pin	سنجاق کردن
 unpin	برداشتن سنجاق
 delete_for_me	حذف برای من

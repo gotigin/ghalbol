@@ -80,7 +80,7 @@ Inner JSON `{"text":"…"}` is AES-256-GCM via `ghalbol_core::symmetric_seal`. A
 
 ### Messages about a message
 
-A reply, a reaction, a pin and a deletion are normal **`text`** messages. Their sealed inner JSON has one
+A reply, a reaction, an edit, a pin and a deletion are normal **`text`** messages. Their sealed inner JSON has one
 more field, so no server and no one on the network can see what they are:
 
 ```json
@@ -91,16 +91,19 @@ more field, so no server and no one on the network can see what they are:
 |--------|--------|--------|
 | `reply` | the answer | Shown with a quote of the message `id`. |
 | `react` | one emoji, empty to take it back | The latest one of each person stands on the message. |
-| `delete` | empty | Erases the text, voice or file of `id` on both devices. |
+| `edit` | the new version | Shown in place of the text of `id`; every earlier version stays and both people can open it. |
+| `delete` | empty | Erases the text, voice or file of `id` on both devices, with all its versions. |
 | `pin` | `📌` | `id` is the pinned message of the chat; the latest pin wins. |
 | `unpin` | empty | Takes the pin of `id` away. |
 
 - They are queued, resent, acknowledged and deduplicated exactly like any text.
+- `edit` counts only for a **text of the same sender**. The versions are ordered by the sender's time, the
+  tick shows how far the newest one got, and a new version is neither unread nor notified.
 - `delete` counts only for a message **of the same sender**, and works when it arrives before the message.
-  The row stays with its id and no content, so a resent original does not come back.
+  The row stays with its id and no content, so a resent original does not come back, nor does an edit.
 - Only a reply counts as unread, changes the chat list or notifies.
 - A version that does not know `about` shows a reply, a reaction or a pin as plain text and drops an empty one.
-  An unknown `kind` reads as a plain message.
+  An unknown `kind` reads as a plain message: a version without `edit` shows the new text as one more message.
 - Deleting for oneself sends nothing: the row is emptied and hidden on this device only.
 
 Code: `ghalbol_core/src/chat_about.rs`.

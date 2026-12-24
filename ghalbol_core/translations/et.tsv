@@ -363,6 +363,8 @@ day_yesterday	Eile
 # ——— Options for a message ———
 reply	Vasta
 copy	Kopeeri
+edit	Muuda
+edited	Muudetud
 pin	Kinnita
 unpin	Vabasta
 delete_for_me	Kustuta minu jaoks

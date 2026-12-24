@@ -385,6 +385,8 @@ day_yesterday	Onte
 # ——— Options for a message ———
 reply	Responder
 copy	Copiar
+edit	Editar
+edited	Editado
 pin	Fixar
 unpin	Deixar de fixar
 delete_for_me	Eliminar para min

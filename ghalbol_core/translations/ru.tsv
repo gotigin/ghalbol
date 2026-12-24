@@ -363,6 +363,8 @@ day_yesterday	Вчера
 # ——— Options for a message ———
 reply	Ответить
 copy	Копировать
+edit	Изменить
+edited	Изменено
 pin	Закрепить
 unpin	Открепить
 delete_for_me	Удалить у меня

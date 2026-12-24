@@ -385,6 +385,8 @@ day_yesterday	გუშინ
 # ——— Options for a message ———
 reply	პასუხი
 copy	კოპირება
+edit	რედაქტირება
+edited	რედაქტირებულია
 pin	მიმაგრება
 unpin	მოხსნა
 delete_for_me	წაშლა ჩემთვის

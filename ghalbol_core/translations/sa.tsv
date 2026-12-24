@@ -363,6 +363,8 @@ day_yesterday	ह्यः
 # ——— Options for a message ———
 reply	उत्तरं ददातु
 copy	प्रतिलिखतु
+edit	सम्पादयतु
+edited	सम्पादितम्
 pin	बध्नातु
 unpin	बन्धनम् अपनयतु
 delete_for_me	मम कृते विलोपयतु

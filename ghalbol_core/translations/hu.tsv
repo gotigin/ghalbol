@@ -385,6 +385,8 @@ day_yesterday	Tegnap
 # ——— Options for a message ———
 reply	Válasz
 copy	Másolás
+edit	Szerkesztés
+edited	Szerkesztve
 pin	Kitűzés
 unpin	Kitűzés megszüntetése
 delete_for_me	Törlés nálam

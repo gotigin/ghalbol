@@ -385,6 +385,8 @@ day_yesterday	Вчера
 # ——— Options for a message ———
 reply	Одговори
 copy	Копирај
+edit	Уреди
+edited	Изменето
 pin	Закачи
 unpin	Откачи
 delete_for_me	Избриши кај мене

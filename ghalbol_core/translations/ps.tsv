@@ -385,6 +385,8 @@ day_yesterday	پرون
 # ——— Options for a message ———
 reply	ځواب ورکړئ
 copy	کاپي کړئ
+edit	سمول
+edited	سم شوی
 pin	پن کړئ
 unpin	پن لرې کړئ
 delete_for_me	زما لپاره ړنګ کړئ

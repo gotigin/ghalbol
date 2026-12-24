@@ -385,6 +385,8 @@ day_yesterday	Tasó
 # ——— Options for a message ———
 reply	Jawab bo
 copy	Copy zuk
+edit	Edit zuk
+edited	Edit zuk-á
 pin	Pin zuk
 unpin	Pin phyung
 delete_for_me	Kasu re phyung

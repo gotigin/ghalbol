@@ -385,6 +385,8 @@ day_yesterday	Včera
 # ——— Options for a message ———
 reply	Odpovedať
 copy	Kopírovať
+edit	Upraviť
+edited	Upravené
 pin	Pripnúť
 unpin	Odopnúť
 delete_for_me	Odstrániť u mňa

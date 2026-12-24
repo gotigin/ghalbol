@@ -385,6 +385,8 @@ day_yesterday	Gister
 # ——— Options for a message ———
 reply	Antwoord
 copy	Kopieer
+edit	Wysig
+edited	Gewysig
 pin	Speld vas
 unpin	Maak los
 delete_for_me	Skrap vir my

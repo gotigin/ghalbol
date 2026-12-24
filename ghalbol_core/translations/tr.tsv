@@ -385,6 +385,8 @@ day_yesterday	Dün
 # ——— Options for a message ———
 reply	Yanıtla
 copy	Kopyala
+edit	Düzenle
+edited	Düzenlendi
 pin	Sabitle
 unpin	Sabitlemeyi kaldır
 delete_for_me	Benden sil

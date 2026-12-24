@@ -385,6 +385,8 @@ day_yesterday	އިއްޔެ
 # ——— Options for a message ———
 reply	ޖަވާބުދޭ
 copy	ކޮޕީކުރޭ
+edit	އެޑިޓް
+edited	އެޑިޓްކުރެވިފައި
 pin	ޕިންކުރޭ
 unpin	ޕިން ނައްތާ
 delete_for_me	އަހަންނަށް ފޮހެލާ

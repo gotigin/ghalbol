@@ -363,6 +363,8 @@ day_yesterday	কালি
 # ——— Options for a message ———
 reply	উত্তৰ দিয়ক
 copy	কপি কৰক
+edit	সম্পাদনা কৰক
+edited	সম্পাদিত
 pin	পিন কৰক
 unpin	আনপিন কৰক
 delete_for_me	মোৰ বাবে মচক

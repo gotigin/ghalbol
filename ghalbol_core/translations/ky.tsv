@@ -363,6 +363,8 @@ day_yesterday	Кечээ
 # ——— Options for a message ———
 reply	Жооп берүү
 copy	Көчүрүү
+edit	Түзөтүү
+edited	Түзөтүлдү
 pin	Кадап коюу
 unpin	Кадоону алуу
 delete_for_me	Менден өчүрүү

@@ -1111,6 +1111,12 @@ impl App {
                 previous_ms = Some(line.at_ms);
             }
             let mut bubble = bubble_of(&line, &peer_title);
+            let mut earlier = String::new();
+            if !line.earlier.is_empty() && line.message_id == self.history_of {
+                earlier = earlier_of(&self.lang, &line);
+                let written = day_and_clock(&self.lang, line.at_ms, line.edited_ms);
+                bubble.caption = format!("{} · {written}", i18n::tr("edited"));
+            }
             let reactions = reactions_of(&line);
             self.chat_rows.push(crate::app_message::Row::new(&line, !day.is_empty(), !reactions.is_empty()));
             let (quote_who, quote) = match &line.reply_to {
@@ -1163,7 +1169,7 @@ impl App {
                     || line.kind == "voice"
                     || (line.kind == "attachment_offer" && !line.local_path.is_empty()))
             {
-                (line.message_id.clone(), "resend".to_string())
+                (line.resend_id.clone(), "resend".to_string())
             } else if line.kind == "voice" && !line.audio_path.is_empty() {
                 (open, "voice".to_string())
             } else if line.kind == "attachment_offer" && line.local_path.is_empty() && !line.message_id.is_empty() {
@@ -1204,6 +1210,7 @@ impl App {
                     day: #(day)
                     quote_who: #(quote_who)
                     quote: #(quote)
+                    earlier: #(earlier)
                     reactions: #(reactions)
                 })
                 true
@@ -1369,6 +1376,18 @@ impl App {
                     &[("kb", &(host::MAX_TEXT_DM_BYTES / 1024).to_string())],
                 ),
             );
+            return;
+        }
+        if let Some(editing) = &self.editing {
+            match host::edit_message(&peer, &editing.id, &text) {
+                Ok(()) => {
+                    // The draft that was there before comes back.
+                    self.set_reply(cx, None);
+                    self.clear_chat_notice();
+                    self.refresh_transcript(cx);
+                }
+                Err(e) => self.show_chat_error(cx, e),
+            }
             return;
         }
         let sent = match &self.reply_to {

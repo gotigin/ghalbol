@@ -224,6 +224,7 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
     } else {
         peer_title.to_string()
     };
+    let caption = if line.edited_ms > 0 { format!("{} · {caption}", tr("edited")) } else { caption };
     let (body, detail) = if line.kind == "deleted" {
         (tr("msg_preview_deleted"), String::new())
     } else if line.kind == "call_event" {
@@ -306,6 +307,23 @@ pub(crate) fn reactions_of(line: &ChatLine) -> String {
         return format!("{mine} 2");
     }
     format!("{theirs} {mine}").trim().to_string()
+}
+
+/// What an edited message said before, and when each version was written.
+pub(crate) fn earlier_of(lang: &str, line: &ChatLine) -> String {
+    let mut out = Vec::new();
+    let mut previous = line.at_ms;
+    for version in &line.earlier {
+        out.push(format!("{}\n{}", day_and_clock(lang, previous, version.at_ms), version.text));
+        previous = version.at_ms;
+    }
+    out.join("\n\n")
+}
+
+/// The time, with its day when that is another one than that of `previous_ms`.
+pub(crate) fn day_and_clock(lang: &str, previous_ms: i64, at_ms: i64) -> String {
+    let day = chat_time::day_separator(lang, Some(previous_ms), at_ms).unwrap_or_default();
+    format!("{day} {}", chat_time::clock(at_ms)).trim().to_string()
 }
 
 pub(crate) fn quote_author(quote: &host::Quote, peer_title: &str) -> String {
@@ -497,6 +515,9 @@ mod bubble_tests {
             my_reaction: String::new(),
             their_reaction: String::new(),
             at_ms: 0,
+            edited_ms: 0,
+            earlier: Vec::new(),
+            resend_id: String::new(),
         }
     }
 

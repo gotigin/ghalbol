@@ -385,6 +385,8 @@ day_yesterday	Atzo
 # ——— Options for a message ———
 reply	Erantzun
 copy	Kopiatu
+edit	Editatu
+edited	Editatua
 pin	Finkatu
 unpin	Utzi finkatzeari
 delete_for_me	Ezabatu niretzat

@@ -385,6 +385,8 @@ day_yesterday	Jučer
 # ——— Options for a message ———
 reply	Odgovori
 copy	Kopiraj
+edit	Uredi
+edited	Uređeno
 pin	Prikači
 unpin	Otkači
 delete_for_me	Izbriši za mene

@@ -363,6 +363,8 @@ day_yesterday	Өчигдөр
 # ——— Options for a message ———
 reply	Хариулах
 copy	Хуулах
+edit	Засах
+edited	Зассан
 pin	Бэхлэх
 unpin	Бэхэлгээг авах
 delete_for_me	Надаас устгах
