@@ -4,7 +4,7 @@ Public site at **https://ghalbol.com** and **https://www.ghalbol.com** (Firebase
 Hosting). The home `/` is a **Makepad 2 wasm page** (`sites/ghalbol/src/`,
 package `ghalbol-site`): marketing, the messenger, platforms, names. Beside it,
 plain HTML pages: **Linux desktop download**, **invite handoff** for
-`/connect/…` links, account, legal text and the 404 page. Chat runs in the
+`/connect/…` links, legal text and the 404 page. Chat runs in the
 desktop app (`ghalbol_app`) or the Android app — not in the browser.
 
 ## Languages + countries (hard rule)
@@ -13,7 +13,7 @@ Same Gotigin product floor: every Ghal Bol **app and website** supports the
 full language catalogue (**115+ languages**) and **199 countries**.
 The Makepad home reads the language packs itself (`#l=<code>`, else the stored
 choice); `src/locale.rs` mirrors `i18n/en.tsv` for English. The HTML pages
-(Linux download, invite handoff, account, 404, the shared nav/footer)
+(Linux download, invite handoff, 404, the shared nav/footer)
 translate via `lang-nav.js` (`#l=`) then `site-i18n.js`. Privacy, terms,
 support, data deletion, cancellation, and about **bodies** stay English
 (marked `lang="en" dir="ltr"`). See `.cursor/rules/languages-countries-floor.mdc`.
@@ -45,7 +45,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8765/i18n/hi.tsv   # 2
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8765/i18n/ur.tsv   # 200
 ```
 
-Open `http://127.0.0.1:8765/#l=hi` and `http://127.0.0.1:8765/account#l=ur`.
+Open `http://127.0.0.1:8765/#l=hi` and `http://127.0.0.1:8765/support#l=ur`.
 Hindi must paint in Devanagari and Urdu in Arabic script, right to left.
 `#l=` wins over the stored choice. Legal pages (`/privacy`) keep English
 bodies; the nav can change.
@@ -60,9 +60,9 @@ Layout follows Kumkaj/Wadhu: everything lives under **`sites/ghalbol/`**
 |-------|----------|
 | Home `/` | `sites/ghalbol/src/` (`main.rs`, `ui.rs`, `locale.rs`) → Makepad wasm, built single-threaded (`cargo makepad wasm --no-threads --strip build -p ghalbol-site --release`) |
 | Start-up screen | `sites/ghalbol/shell/` (`boot.html`, `boot.css`, `boot.js`, `logo.webp`, `mobile-viewport-guard.js`), put into the wasm `index.html` by `scripts/patch-web-shell.sh` |
-| HTML pages | `sites/ghalbol/static/` (`privacy/`, `terms/`, `support/`, `data-deletion/`, `cancellation/`, `about/`, `account/`, `connect/`, `download/linux/`, `404.html`), laid over the wasm package by `scripts/overlay-legal-onto-pkg.sh`. `static/index.html` must not exist (the home is the wasm) |
+| HTML pages | `sites/ghalbol/static/` (`privacy/`, `terms/`, `support/`, `data-deletion/`, `cancellation/`, `about/`, `licences/`, `connect/`, `download/linux/`, `404.html`), laid over the wasm package by `scripts/overlay-legal-onto-pkg.sh`. `static/index.html` must not exist (the home is the wasm) |
 | Media | `sites/ghalbol/static/media/` — app icon, feature graphic, `link-preview.jpg` (from `apps/ghalbol/resources` / `docs/assets`) |
-| Firebase JS | `sites/ghalbol/client/` → `static/js/firebase-init.js`, `account.js` (esbuild). The HTML pages load Analytics; the Makepad home does not |
+| Firebase JS | `sites/ghalbol/client/` → `static/js/firebase-init.js` (esbuild), Analytics only: the site has no accounts and no sign-in. The HTML pages load Analytics; the Makepad home does not |
 | Hosting config | `sites/ghalbol/firebase.json` → staged `public/` |
 | Project | `sites/ghalbol/.firebaserc` → **`ghalbol`** |
 | Android App Links | `sites/ghalbol/static/.well-known/assetlinks.json` |
@@ -80,9 +80,7 @@ bands + platforms + footer) with the Ghal Bol palette from
 1. esbuild bundles `client/` into `static/js/`.
 2. `cargo makepad wasm --no-threads --strip build -p ghalbol-site --release`
    through `scripts/makepad-tools.sh`, which first applies the Makepad
-   patches. Single-threaded: the threaded build panics on 1f60033 and needs
-   COOP/COEP headers, which would break popup sign-in and reCAPTCHA on
-   `/account`.
+   patches. Single-threaded: the threaded build panics on 1f60033.
 3. `public/` = the wasm package + the start-up screen + `static/`. The
    `makepad_widgets` font tree cargo-makepad copies (~48 MB: LXGW WenKai,
    colour emoji, icon fonts) is dropped: the page never loads it. Packs, nav
@@ -93,8 +91,7 @@ bands + platforms + footer) with the Ghal Bol palette from
 
 Firebase serves real files first (tarball, `assetlinks.json`). Rewrites:
 `/connect` and `/connect/**` → `/connect/index.html`, `/download/linux` →
-`/download/linux/index.html`, each legal page and `/account` → its
-`index.html`, `/favicon.ico` → `/favicon.png`. Any other unknown path gets
+`/download/linux/index.html`, each legal page → its `index.html`, `/favicon.ico` → `/favicon.png`. Any other unknown path gets
 `404.html` with a real 404 status (until 2026-11-22 it answered with the home
 page, a soft 404 that search engines index as a duplicate).
 
@@ -112,13 +109,13 @@ microphone=(), geolocation=()`, `X-Frame-Options: SAMEORIGIN`.
 | Path | Policy | Why |
 |------|--------|-----|
 | `/` (Makepad home) | `default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'` | `'wasm-unsafe-eval'` compiles the wasm; `'unsafe-eval'` is `wasm_bridge.js` (it builds its message readers with `new Function`); `'unsafe-inline'` is the inlined start-up screen and Makepad's module loader. Everything the home fetches (wasm, fonts, packs, pictures) is same-origin |
-| Every other path except Firebase's own `/__/…` (regex `^/(?:[^_]\|_[^_]).*$`) | `'self'` plus Google Analytics, Google sign-in (`apis.google.com`, `accounts.google.com`), reCAPTCHA (`www.google.com/recaptcha/`, `www.gstatic.com/recaptcha/`, `recaptcha.google.com` frames), Google Fonts, Firebase / Google APIs for `connect-src`. The OAuth callback is `https://ghalbol.com/__/auth/handler`, not `*.firebaseapp.com`. | Analytics on the HTML pages, sign-in on `/account` |
+| Every other path except Firebase's own `/__/…` (regex `^/(?:[^_]\|_[^_]).*$`) | `'self'` plus Google Analytics (`*.googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com`, `firebase.googleapis.com`, `firebaseinstallations.googleapis.com`) and Google Fonts | Analytics and fonts on the HTML pages |
 
 **Caching:**
 
 | What | Cache-Control |
 |------|---------------|
-| `/`, `*.html`, `/account`, `/connect/**`, `/download/**` | `public, max-age=0, must-revalidate` |
+| `/`, `*.html`, `/connect/**`, `/download/**` | `public, max-age=0, must-revalidate` |
 | `*.wasm` (hashed name + `?v=<build id>`) | `public, max-age=31536000, immutable` |
 | `/makepad_platform/**`, `/makepad_wasm_bridge/**`, `/makepad_widgets/**`, `/ghalbol_site/**` (Makepad JS, site fonts and pictures) | `public, max-age=0, must-revalidate` |
 | `/i18n/**`, `/js/**`, `/css/**` | `public, max-age=0, must-revalidate` |
@@ -207,7 +204,7 @@ hide/show, blur/focus and external links on the home run without a panic.
 | `/download/linux` | Linux instructions + link to the tarball |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file (when present under `static/downloads/`) |
 | `/connect/<public-key-hex>` | Invite handoff — `ghalbol://connect/…`, copy web / app link |
-| `/account` | Account (Firebase Auth) |
+| `/licences` | Open-source licences |
 | `/privacy` | Privacy policy (keep in sync with [PRIVACY_POLICY.md](PRIVACY_POLICY.md)) |
 | `/terms` | Terms ([legal/TERMS.md](legal/TERMS.md)) |
 | `/support` | Support URL for Play and Microsoft Store |
@@ -231,8 +228,7 @@ PORT=8090 ./sites/ghalbol/scripts/preview-web.sh --no-build   # serve the last s
 Serves the staged `public/` tree on **http://127.0.0.1:8080/** (or `PORT`)
 with the same rewrites Hosting uses (`/connect/…` → `/connect/index.html`).
 If that port is taken it stops with an error (it never stops another program).
-While it serves, it runs the site's Firebase Auth Emulator on :9180, so pages
-served here sign in locally, never in production (site README § Local preview).
+Pages served here load no Analytics (`client/site-env.js`).
 
 | Page | Example URL |
 |------|-------------|
@@ -243,13 +239,11 @@ served here sign in locally, never in production (site README § Local preview).
 **Dev loop:** `./sites/ghalbol/scripts/run-web.sh` builds the debug wasm
 (`--no-threads`, same patches), lays the HTML pages over it and serves it on
 **http://127.0.0.1:8080/** (or `PORT`; 8030 is gotigin.com's preview), accepting
-Makepad's `POST /api/crash`. Like `preview-web.sh` it starts the site's Auth
-Emulator (:9180) and stops what it started on Ctrl+C or a TERM; a port already in
-use is refused before any build, never taken over.
+Makepad's `POST /api/crash`. A port already in use is refused before any build, never taken over.
 
 **Guard:** `./scripts/check-site-dev-prod.sh` (static; `deploy-firebase.sh` runs it
-before every deploy) fails if the local/production switch, its ports, the bundles in
-`static/js/` or the local servers drift.
+before every deploy) fails if the local/production switch or the bundles in
+`static/js/` drift, or if the site starts using a Firebase service other than Analytics.
 
 ## Checks before a deploy
 
@@ -309,8 +303,9 @@ cd sites/ghalbol && npm install
 |------|--------|
 | Local preview | `./sites/ghalbol/scripts/preview-web.sh` looks right; [checks](#checks-before-a-deploy) pass |
 | `assetlinks.json` | Play app-signing SHA-256 in `sites/ghalbol/static/.well-known/assetlinks.json` |
-| Linux tarball | Present under `static/downloads/` if the download button should work |
-| Verify live | `/build-id.txt`, `/`, `/download/linux`, `/privacy`, `/terms`, `/support`, `/data-deletion`, `/cancellation`, `/about`, `/robots.txt`, `/sitemap.xml`, the tarball URL, `/.well-known/assetlinks.json` |
+| Linux tarball | Present under `static/downloads/`; a real deploy stops without it |
+| Way back | Copy what is online first: `firebase hosting:channel:create before --expires 30d --project ghalbol`, then `firebase hosting:clone ghalbol:live ghalbol:before --project ghalbol`. To go back: `firebase hosting:clone ghalbol:before ghalbol:live --project ghalbol`, or **Roll back** in the console's release history |
+| Verify live | `/build-id.txt`, `/`, `/download/linux`, `/privacy`, `/terms`, `/licences`, `/support`, `/data-deletion`, `/cancellation`, `/about`, `/robots.txt`, `/sitemap.xml`, the tarball URL, `/.well-known/assetlinks.json` |
 
 ## Analytics
 

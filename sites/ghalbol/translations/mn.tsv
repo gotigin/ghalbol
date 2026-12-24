@@ -6,18 +6,14 @@ nav_messenger	Зурвасчин
 nav_linux	Linux
 privacy	Нууцлал
 nav_play	Play Store
-login	Нэвтрэх
 play	Play
 home	Нүүр
-account	Бүртгэл
-logout	Гарах
 terms	Нөхцөл
 support	Дэмжлэг
 data_deletion	Өгөгдөл устгах
 cancellation	Цуцлалт
 about	Бидний тухай
 back_home	Нүүр лүү буцах
-anonymous	Нэргүй
 home_title	Ghal Bol — шифрлэсэн зурвасчин
 hero_title	Танд хамаарах шифрлэсэн чат.
 hero_lede	1:1 текст ба дуу/видео дуудлага — утасны дугааргүй, түлхүүр ба транскрипт таны төхөөрөмж дээр.
@@ -26,24 +22,21 @@ cta_play	Play дээр авах
 hero_alt	Ghal Bol: бодит цагт, хувийн, төхөөрөмжөөс төхөөрөмж рүү зурвас ба дуудлага
 product_eyebrow	Бүтээгдэхүүн
 product_title	Ghal Bol зурвасчин
-product_lead	Ghal Bol брэнд дор гарч буй бүтээгдэхүүн — төхөөрөмжөөс төхөөрөмж рүү шифрлэсэн текст, хүргэлт ба уншсан баримт, онлайн талуудын хоорондох уугуул дуу/видео дуудлага. Аппын нийтийн нэр нь Ghal Bol (com.ghalbol).
 feat_e2e_title	Төгсгөлөөс төгсгөл хүртэлх чат
 feat_e2e_body	Зурвасууд таны төхөөрөмж дээр лацдана. Хүргэлтийн хайрцаг хүлээн авагч батлах хүртэл зөвхөн тунгалаг бус шифр текст хадгална.
 feat_call_title	Дуу ба видео дуудлага
-feat_call_body	Дуудлага боломжтой үед LAN дээр төхөөрөмжөөс төхөөрөмж рүү холбогдоно, үгүй бол медиаг хэзээ ч тайлахгүй хөнгөн зохицуулалтын гүүрээр.
+feat_call_body	Дуудлага боломжтой үед төхөөрөмжөөс төхөөрөмж рүү холбогдоно, үгүй бол медиаг хэзээ ч тайлахгүй хөнгөн зохицуулалтын гүүрээр.
 feat_id_title	Төхөөрөмжийн өөрийн биеийн байцаалт
 feat_id_body	Суулгалт бүр орон нутгийн криптограф биеийн байцаалт үүсгэнэ. QR эсвэл холбоосоор урина — утасны дугааргүй, нийгмийн нэвтрэлтгүй.
 cta_google_play	Google Play
 cta_linux_dl	Linux таталт
 invite_eyebrow	Ghal Bol · Урилга
 invite_band_title	Нэг удаа скан хийнэ үү. Онлайн болоход холбогдоно уу.
-invite_lead	Зочин хостын QR-г скан хийнэ (эсвэл урилгын холбоос нээнэ). Зочин хостын нийтийн түлхүүрийг хадгалаад залгана. Хоёр талын QR хэзээ ч шаардлагагүй.
 invite_step1	Ghal Bol дахь Урилгаас https://ghalbol.com/connect/… холбоос эсвэл QR-аа хуваалцана уу.
 invite_step2	Тэд үүнийг Ghal Bol дээр нээнэ (эсвэл эхлээд Play / Linux-ээс суулгана).
-invite_step3	Хоёул хүрч болоход чат ба дуудлага холбогдоно — дуудлагад LAN ба WAN замууд зэрэгцэнэ.
+invite_step3	Хоёул хүрч болоход чат ба дуудлага холбогдоно.
 plat_eyebrow	Ghal Bol · Платформууд
 plat_title	Өнөөдөр Android ба Linux
-plat_lead	Windows багцууд нэг ажлын талбараас бүтнэ. Энэ сайтын нийтийн таталт нь Linux ширээний багц; Android Google Play дээр com.ghalbol нэрээр гарна.
 plat_android	Android
 plat_android_body	Ghal Bol-г Play-ээс суулгана уу. Баталгаажсан App Links урилгыг боломжтой үед шууд апп руу нээнэ.
 cta_open_play	Play Store нээх
@@ -70,51 +63,9 @@ copy_done	{label} хуулагдлаа
 copy_prompt	Энэ {label} хуулах
 label_web	Вэб холбоос
 label_app	Апп холбоос
-acct_page_title	Бүртгэл — Ghal Bol
-acct_home_aria	Ghal Bol нүүр
-acct_nav_aria	Үндсэн
-acct_lede	Ghal Bol-д нэвтэрнэ үү. Бүтэн сонголт — и-мэйл, Google, Microsoft, GitHub эсвэл утас.
-acct_continue_with	И-мэйл, үйлчилгээ үзүүлэгч эсвэл утсаар үргэлжлүүлнэ үү.
-email	И-мэйл
-acct_name_optional	Нэр (заавал биш)
-acct_password	Нууц үг
-acct_continue	Үргэлжлүүлэх
-acct_or_continue	эсвэл үүгээр үргэлжлүүлэх
-acct_federated	Нэгдсэн нэвтрэлт
-acct_phone	Утас
-acct_mobile	Гар утасны дугаар
-acct_phone_placeholder	+91…
-acct_send_sms	SMS код илгээх
-acct_sms_code	SMS код
-acct_confirm_code	Код баталгаажуулах
-acct_signed_in	Нэвтэрсэн
-acct_signed_in_as	Нэвтэрсэн бүртгэл
-acct_status_label	Төлөв
-acct_resend_verify	Баталгаажуулах и-мэйлийг дахин илгээх
-acct_sign_out	Гарах
-err_invalid_email	Зөв и-мэйл хаяг оруулна уу.
-err_weak_password	Хамгийн багадаа 6 тэмдэгттэй нууц үг ашиглана уу.
-err_wrong_password	Нууц үг буруу.
-err_invalid_credential	И-мэйл эсвэл нууц үг буруу.
-err_popup_closed	Нэвтрэх цонх хаагдсан.
-err_cancelled	Нэвтрэлт цуцлагдсан.
-err_unauthorized_domain	Энэ домэйнд Firebase Auth зөвшөөрөл олгоогүй.
-err_not_allowed	Энэ нэвтрэх арга одоогоор идэвхжээгүй.
-err_too_many	Хэт олон оролдлого. Дараа дахин оролдоно уу.
-err_invalid_phone	Улсын кодтой бүтэн утасны дугаар ашиглана уу (ж.нь +91…).
-err_bad_code	Энэ SMS код буруу эсвэл хугацаа нь дууссан.
-err_generic	Ямар нэг алдаа гарлаа.
-acct_no_email	(и-мэйл байхгүй)
-acct_email_verified	И-мэйл баталгаажсан
-acct_email_unverified	И-мэйл хараахан баталгаажаагүй — ирсэн шуудангаа шалгаарай
-acct_phone_signed_in	Утсаар нэвтэрсэн
-acct_you_are_in	Та нэвтэрлээ.
-acct_verify_sent	Баталгаажуулах и-мэйл илгээгдлээ — ирсэн хайрцгаа шалгана уу
 notfound_title	Хуудас олдсонгүй — Ghal Bol
 notfound_h1	Хуудас олдсонгүй
 notfound_body	Энэ хаяг дээр юу ч байхгүй. Урилгын холбоос ghalbol.com/connect/… мэт харагдана — бүтнээр хуулагдсан эсэхийг шалгана уу.
-acct_auth_timeout	Нэвтрэх үйлчилгээнд холбогдож чадсангүй. Интернэт холболтоо шалгаад хуудсаа дахин ачаална уу.
-acct_sms_expired	SMS сешн дууссан — шинэ код хүснэ үү.
 lang_search_placeholder	{n} хэлнээс хайх…
 lang_search_label	Хэл хайх
 lang_no_match	Тохирох зүйл алга

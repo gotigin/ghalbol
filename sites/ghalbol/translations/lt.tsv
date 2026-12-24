@@ -6,18 +6,14 @@ nav_messenger	Žinučių programa
 nav_linux	Linux
 privacy	Privatumas
 nav_play	Play Store
-login	Prisijungti
 play	Play
 home	Pradžia
-account	Paskyra
-logout	Atsijungti
 terms	Sąlygos
 support	Palaikymas
 data_deletion	Duomenų ištrynimas
 cancellation	Atšaukimas
 about	Apie
 back_home	Atgal į pradžią
-anonymous	Anoniminis
 home_title	Ghal Bol — šifruota žinučių programa
 hero_title	Šifruotas pokalbis, kuris yra jūsų.
 hero_lede	1:1 tekstas ir balso/vaizdo skambučiai — be telefono numerio, raktai ir nuorašai jūsų įrenginyje.
@@ -26,24 +22,21 @@ cta_play	Gaukite per Play
 hero_alt	Ghal Bol: realiu laiku, privatu, žinutės ir skambučiai tarp įrenginių
 product_eyebrow	Produktas
 product_title	Ghal Bol žinučių programa
-product_lead	Produktas, kuris išeina su prekės ženklu Ghal Bol — šifruotas tekstas tarp įrenginių, pristatymo ir perskaitymo patvirtinimai bei savi balso ir vaizdo skambučiai tarp prisijungusių. Viešas programos vardas yra Ghal Bol (com.ghalbol).
 feat_e2e_title	Pokalbiai nuo galo iki galo
 feat_e2e_body	Žinutės užantspauduojamos jūsų įrenginyje. Pristatymo dėžutė laiko tik neskaidrų šifrą, kol gavėjas patvirtina.
 feat_call_title	Balso ir vaizdo skambučiai
-feat_call_body	Skambučiai jungiasi tarp įrenginių per LAN, kai galima, kitaip per lengvą koordinavimo tiltą, kuris niekada neiššifruoja medijos.
+feat_call_body	Skambučiai jungiasi tarp įrenginių, kai galima, kitaip per lengvą koordinavimo tiltą, kuris niekada neiššifruoja medijos.
 feat_id_title	Įrenginiui priklausanti tapatybė
 feat_id_body	Kiekvienas diegimas sukuria vietinę kriptografinę tapatybę. Kvieskite per QR arba nuorodą — be telefono numerio ir be socialinio prisijungimo.
 cta_google_play	Google Play
 cta_linux_dl	Linux atsisiuntimas
 invite_eyebrow	Ghal Bol · Kvietimai
 invite_band_title	Nuskaitykite kartą. Prisijunkite, kai esate tinkle.
-invite_lead	Svečias nuskaito šeimininko QR (arba atidaro kvietimo nuorodą). Svečias išsaugo šeimininko viešąjį raktą ir skambina. QR iš abiejų pusių niekada nereikia.
 invite_step1	Pasidalykite nuoroda https://ghalbol.com/connect/… arba QR iš Kvietimo programoje Ghal Bol.
 invite_step2	Jie atidaro ją Ghal Bol (arba pirmiausia įdiegia iš Play / Linux).
-invite_step3	Kai abu pasiekiami, pokalbis ir skambučiai susijungia — skambučiams LAN ir WAN keliai eina lygiagrečiai.
+invite_step3	Kai abu pasiekiami, pokalbis ir skambučiai susijungia.
 plat_eyebrow	Ghal Bol · Platformos
 plat_title	Šiandien Android ir Linux
-plat_lead	Windows paketai kuriami iš tos pačios darbo erdvės. Viešas atsisiuntimas šioje svetainėje yra Linux darbalaukio paketas; Android išeina Google Play kaip com.ghalbol.
 plat_android	Android
 plat_android_body	Įdiekite Ghal Bol iš Play. Patvirtintos App Links atidaro kvietimus tiesiai programoje, kai galima.
 cta_open_play	Atidaryti Play Store
@@ -70,51 +63,9 @@ copy_done	{label} nukopijuota
 copy_prompt	Kopijuoti šį {label}
 label_web	Žiniatinklio nuoroda
 label_app	Programos nuoroda
-acct_page_title	Paskyra — Ghal Bol
-acct_home_aria	Ghal Bol pradžia
-acct_nav_aria	Pagrindinis
-acct_lede	Prisijunkite prie Ghal Bol. Visos parinktys — el. paštas, Google, Microsoft, GitHub arba telefonas.
-acct_continue_with	Tęskite el. paštu, per paslaugų teikėją arba telefonu.
-email	El. paštas
-acct_name_optional	Vardas (neprivaloma)
-acct_password	Slaptažodis
-acct_continue	Tęsti
-acct_or_continue	arba tęskite su
-acct_federated	Federacinis prisijungimas
-acct_phone	Telefonas
-acct_mobile	Mobiliojo telefono numeris
-acct_phone_placeholder	+91…
-acct_send_sms	Siųsti SMS kodą
-acct_sms_code	SMS kodas
-acct_confirm_code	Patvirtinti kodą
-acct_signed_in	Prisijungta
-acct_signed_in_as	Prisijungta kaip
-acct_status_label	Būsena
-acct_resend_verify	Iš naujo siųsti patvirtinimo laišką
-acct_sign_out	Atsijungti
-err_invalid_email	Įveskite galiojantį el. pašto adresą.
-err_weak_password	Naudokite bent 6 simbolių slaptažodį.
-err_wrong_password	Neteisingas slaptažodis.
-err_invalid_credential	Neteisingas el. paštas arba slaptažodis.
-err_popup_closed	Prisijungimo langas buvo uždarytas.
-err_cancelled	Prisijungimas atšauktas.
-err_unauthorized_domain	Šis domenas neautorizuotas Firebase Auth.
-err_not_allowed	Šis prisijungimo būdas dar neįjungtas.
-err_too_many	Per daug bandymų. Bandykite vėliau.
-err_invalid_phone	Naudokite visą telefono numerį su šalies kodu (pvz., +91…).
-err_bad_code	Šis SMS kodas neteisingas arba nebegalioja.
-err_generic	Kažkas nepavyko.
-acct_no_email	(nėra el. pašto)
-acct_email_verified	El. paštas patvirtintas
-acct_email_unverified	El. paštas dar nepatvirtintas — patikrinkite pašto dėžutę
-acct_phone_signed_in	Prisijungta telefonu
-acct_you_are_in	Esate prisijungę.
-acct_verify_sent	Patvirtinimo el. laiškas išsiųstas — patikrinkite pašto dėžutę
 notfound_title	Puslapis nerastas — Ghal Bol
 notfound_h1	Puslapis nerastas
 notfound_body	Šiuo adresu nieko nėra. Kvietimo nuoroda atrodo kaip ghalbol.com/connect/… — patikrinkite, ar nukopijuota visa.
-acct_auth_timeout	Nepavyko susisiekti su prisijungimo paslaugomis. Patikrinkite interneto ryšį ir atnaujinkite puslapį.
-acct_sms_expired	SMS seansas baigėsi — paprašykite naujo kodo.
 lang_search_placeholder	Ieškokite tarp {n} kalbų…
 lang_search_label	Kalbų paieška
 lang_no_match	Neatitinka jokia kalba

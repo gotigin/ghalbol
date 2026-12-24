@@ -6,18 +6,14 @@ nav_messenger	Willaq
 nav_linux	Linux
 privacy	Pakasqa kay
 nav_play	Play Store
-login	Yaykuy
 play	Play
 home	Wasi
-account	Cuenta
-logout	Lluqsiy
 terms	Kamachikuykuna
 support	Yanapakuy
 data_deletion	Willayta pichay
 cancellation	Chinkachiy
 about	Ñuqaykumanta
 back_home	Wasiman kutiy
-anonymous	Mana sutiyuq
 home_title	Ghal Bol — pakasqa willaq
 hero_title	Qampa pakasqa rimanakuyki.
 hero_lede	Qillqa wan kunka/widiyu waqyaykuna 1:1 — mana teléfono yupay, llawikuna wan qillqakuna qampa llamk'anaykipi.
@@ -26,24 +22,21 @@ cta_play	Playpi hap'iy
 hero_alt	Ghal Bol: chiqap pachapi, pakasqa, willaykuna wan waqyaykuna llamk'anamanta llamk'anaman
 product_eyebrow	Ruru
 product_title	Willaq Ghal Bol
-product_lead	Ghal Bol rikch'a uraypi lluqsiq ruru — pakasqa qillqa llamk'anamanta llamk'anaman, apachiy wan ñawiriy chiqaqchaykuna, intirnitpi kaqkunapura kikin kunka wan widi yu waqyaykuna. Sapsi app sutinqa Ghal Bol (com.ghalbol).
 feat_e2e_title	Rimanakuy manyamanta manyakama
 feat_e2e_body	Willaykuna qampa llamk'anaykipi sellakun. Apachiy qillqa chaskiq chiqaqchaykama mana sut'i pakasqa qillqata waqaychan.
 feat_call_title	Kunka wan widi yu waqyaykuna
-feat_call_body	Waqyaykuna llamk'anamanta llamk'anaman LAN patapi tinkukunku atikuptin, manchayqa llamp'u tinkuchiy chaka rupaypi, chayqa manam media pakayta kichanchu.
+feat_call_body	Waqyaykuna llamk'anamanta llamk'anaman tinkukunku atikuptin, manchayqa llamp'u tinkuchiy chaka rupaypi, chayqa manam media pakayta kichanchu.
 feat_id_title	Llamk'anapaq kikin sut'i
 feat_id_body	Sapa churay kaylla pakasqa sut'ita paqarichin. QR icha t'inkiywan waqyay — mana teléfono yupay, mana ayllu yaykuy.
 cta_google_play	Google Play
 cta_linux_dl	Linux uraykachiy
 invite_eyebrow	Ghal Bol · Waqyaykuna
 invite_band_title	Huk kuti qhaway. Intirnitpi kaspa tinkukuy.
-invite_lead	Wasiyuqpa QR ninta watukuq qhawan (icha waqyay t'inkiyta kichan). Watukuq wasiyuqpa sapsi llawinta waqaychan chaymanta waqyan. Iskay kinraypi QR manam hayk'aq munanmanchu.
 invite_step1	https://ghalbol.com/connect/… t'inkiykita icha QR ta Waqyaymanta Ghal Bol ukhupi rakinakuy.
 invite_step2	Paykuna Ghal Bol ukhupi kichanku (icha ñawpaqta Play / Linuxmanta churanku).
-invite_step3	Iskaynin chayanakuptin, rimanakuy wan waqyaykuna tinkukunku — waqyaykunapaq LAN wan WAN ñankuna kuskan purinku.
+invite_step3	Iskaynin chayanakuptin, rimanakuy wan waqyaykuna tinkukunku.
 plat_eyebrow	Ghal Bol · Pata
 plat_title	Kunan Android wan Linux
-plat_lead	Windows q'ipikuna huk llamk'ana wasillamanta ruwasqa. Kay tiyanapi sapsi uraykachiyqa Linux mesa q'ipim; Android Google Playpi com.ghalbol hina lluqsin.
 plat_android	Android
 plat_android_body	Ghal Bol ta Playmanta churay. Chiqaqchasqa App Links waqyaykunata app ukhupi kichan atikuptin.
 cta_open_play	Play Store kichay
@@ -70,51 +63,9 @@ copy_done	{label} kikinchasqa
 copy_prompt	Kay {label} ta kikinchay
 label_web	Web t'inkiy
 label_app	App t'inkiy
-acct_page_title	Cuenta — Ghal Bol
-acct_home_aria	Wasi Ghal Bol
-acct_nav_aria	Ñawpaq
-acct_lede	Ghal Bolpaq yaykuy. Hunt'a akllanakuna — correo, Google, Microsoft, GitHub, icha teléfono.
-acct_continue_with	Correowan, yaykuchiqwan, utaq teléfonowan qatiy.
-email	Correo
-acct_name_optional	Suti (akllana)
-acct_password	Yaykuna rimay
-acct_continue	Hinallayá ruway
-acct_or_continue	utaq kaywan qatiy
-acct_federated	Huk cuentawan yaykuy
-acct_phone	Teléfono
-acct_mobile	Celular yupay
-acct_phone_placeholder	+91…
-acct_send_sms	SMS unanchata kachay
-acct_sms_code	SMS unancha
-acct_confirm_code	Unanchata takyachiy
-acct_signed_in	Yaykusqaña
-acct_signed_in_as	Kay cuentawan yaykusqa
-acct_status_label	Imayna kasqan
-acct_resend_verify	Takyachina correota yapamanta kachay
-acct_sign_out	Lluqsiy
-err_invalid_email	Allin correota qillqay.
-err_weak_password	Aswan pisimanta 6 sananchayuq yaykuna rimayta llamk’achiy.
-err_wrong_password	Yaykuna rimayqa pantasqam.
-err_invalid_credential	Correo utaq yaykuna rimayqa pantasqam.
-err_popup_closed	Yaykuna t’uqu wichq’asqa.
-err_cancelled	Yaykuyqa chinkachisqa.
-err_unauthorized_domain	Kay dominioqa manan Firebase Auth-paq saqisqachu.
-err_not_allowed	Chay yaykuna ñanqa manaraq kicharisqachu.
-err_too_many	Ancha askha kuti malliykuna. Qhipaman yapamanta malliy.
-err_invalid_phone	Suyup unanchanwan hunt’asqa teléfono yupayta llamk’achiy (kayhina +91…).
-err_bad_code	Chay SMS unanchaqa pantasqam utaq tukukapunña.
-err_generic	Imapas mana allinchu karqan.
-acct_no_email	(mana correo kanchu)
-acct_email_verified	Correo takyachisqa
-acct_email_unverified	Correoqa manaraq takyachisqachu — willakuy waqaychanaykita qhaway
-acct_phone_signed_in	Teléfonowan yaykusqa
-acct_you_are_in	Yaykusqañam kanki.
-acct_verify_sent	Chiqa correo apachisqa — yaykuna qillqata qhaway
 notfound_title	Raphi mana tarisqachu — Ghal Bol
 notfound_h1	Raphi mana tarisqachu
 notfound_body	Kay tiyanapi manam imapas kanchu. Waqyay t'inkiyqa ghalbol.com/connect/… hina rikukun — hunt'a kikinchasqachu qhaway.
-acct_auth_timeout	Yaykuna yanapakuykunaman mana chayayta atikurqanchu. Internet t’inkiyniykita qhaway, chaymanta kay p’anqata musuqyachiy.
-acct_sms_expired	SMS tiyay tukukurqa — musuq código mañakuy.
 lang_search_placeholder	{n} simikunapi maskay…
 lang_search_label	Simikunata maskay
 lang_no_match	Manan imapas tupanchu

@@ -552,7 +552,10 @@ pub fn apply_inbound_ex(
 #[cfg(test)]
 pub(crate) fn lock_call_state_tests() -> std::sync::MutexGuard<'static, ()> {
     static L: OnceLock<Mutex<()>> = OnceLock::new();
-    L.get_or_init(|| Mutex::new(())).lock().unwrap()
+    // A failed test must not fail the ones waiting behind it.
+    L.get_or_init(|| Mutex::new(()))
+        .lock()
+        .unwrap_or_else(|failed| failed.into_inner())
 }
 
 #[cfg(test)]

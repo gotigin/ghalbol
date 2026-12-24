@@ -6,18 +6,14 @@ nav_messenger	Хабаршы
 nav_linux	Linux
 privacy	Құпиялылық
 nav_play	Play Store
-login	Кіру
 play	Play
 home	Басты бет
-account	Аккаунт
-logout	Шығу
 terms	Шарттар
 support	Қолдау
 data_deletion	Деректерді жою
 cancellation	Бас тарту
 about	Біз туралы
 back_home	Басты бетке оралу
-anonymous	Анонимді
 home_title	Ghal Bol — шифрланған хабаршы
 hero_title	Сізге тиесілі шифрланған чат.
 hero_lede	1:1 мәтін және дауыс/бейне қоңыраулар — телефон нөмірінсіз, кілттер мен транскрипттер сіздің құрылғыңызда.
@@ -26,24 +22,21 @@ cta_play	Play арқылы алу
 hero_alt	Ghal Bol: нақты уақытта, жеке, құрылғыдан құрылғыға хабарлама мен қоңырау
 product_eyebrow	Өнім
 product_title	Ghal Bol хабаршысы
-product_lead	Ghal Bol брендінің астында шығатын өнім — құрылғыдан құрылғыға шифрланған мәтін, жеткізу және оқу растаулары және желідегі тараптар арасындағы жергілікті дауыс пен бейне қоңыраулар. Қолданбаның жария атауы — Ghal Bol (com.ghalbol).
 feat_e2e_title	Шетінен шетіне чат
 feat_e2e_body	Хабарламалар сіздің құрылғыңызда мөрленеді. Жеткізу жәшігі алушы растағанша тек мөлдір емес шифрмәтін сақтайды.
 feat_call_title	Дауыс және бейне қоңыраулар
-feat_call_body	Қоңыраулар мүмкін болғанда LAN бойынша құрылғыдан құрылғыға қосылады, әйтпесе медианы ешқашан дешифрламайтын жеңіл үйлестіру көпірі арқылы.
+feat_call_body	Қоңыраулар мүмкін болғанда құрылғыдан құрылғыға қосылады, әйтпесе медианы ешқашан дешифрламайтын жеңіл үйлестіру көпірі арқылы.
 feat_id_title	Құрылғыға тиесілі жеке бас
 feat_id_body	Әр орнату жергілікті криптографиялық жеке бас жасайды. QR немесе сілтемемен шақырыңыз — телефон нөмірінсіз және әлеуметтік кірусіз.
 cta_google_play	Google Play
 cta_linux_dl	Linux жүктеуі
 invite_eyebrow	Ghal Bol · Шақырулар
 invite_band_title	Бір рет сканерлеңіз. Желіде болғанда қосылыңыз.
-invite_lead	Қонақ хосттың QR кодын сканерлейді (немесе шақыру сілтемесін ашады). Қонақ хосттың ашық кілтін сақтайды және қоңырау шалады. Екі жақтан QR ешқашан керек емес.
 invite_step1	Ghal Bol ішіндегі Шақырудан https://ghalbol.com/connect/… сілтемесін немесе QR кодын бөлісіңіз.
 invite_step2	Олар оны Ghal Bol ішінде ашады (немесе алдымен Play / Linux арқылы орнатады).
-invite_step3	Екеуі де қолжетімді болғанда, чат пен қоңыраулар қосылады — қоңыраулар үшін LAN және WAN жолдары қатар жүреді.
+invite_step3	Екеуі де қолжетімді болғанда, чат пен қоңыраулар қосылады.
 plat_eyebrow	Ghal Bol · Платформалар
 plat_title	Бүгін Android және Linux
-plat_lead	Windows бумалары сол жұмыс кеңістігінен құрастырылады. Осы сайттағы жария жүктеу — Linux жұмыс үстелі бумасы; Android Google Play арқылы com.ghalbol ретінде шығады.
 plat_android	Android
 plat_android_body	Ghal Bol қолданбасын Play арқылы орнатыңыз. Тексерілген App Links шақыруларды мүмкін болғанда тікелей қолданбада ашады.
 cta_open_play	Play Store ашу
@@ -70,51 +63,9 @@ copy_done	{label} көшірілді
 copy_prompt	Осы {label} көшіру
 label_web	Веб сілтемесі
 label_app	Қолданба сілтемесі
-acct_page_title	Аккаунт — Ghal Bol
-acct_home_aria	Ghal Bol басты беті
-acct_nav_aria	Негізгі
-acct_lede	Ghal Bol үшін кіріңіз. Толық нұсқалар — электрондық пошта, Google, Microsoft, GitHub немесе телефон.
-acct_continue_with	Электрондық пошта, провайдер немесе телефонмен жалғастырыңыз.
-email	Электрондық пошта
-acct_name_optional	Аты (міндетті емес)
-acct_password	Құпиясөз
-acct_continue	Жалғастыру
-acct_or_continue	немесе мынамен жалғастырыңыз
-acct_federated	Біріктірілген кіру
-acct_phone	Телефон
-acct_mobile	Ұялы телефон нөмірі
-acct_phone_placeholder	+91…
-acct_send_sms	SMS кодын жіберу
-acct_sms_code	SMS коды
-acct_confirm_code	Кодты растау
-acct_signed_in	Кірді
-acct_signed_in_as	Кірген аккаунт
-acct_status_label	Күйі
-acct_resend_verify	Растау хатын қайта жіберу
-acct_sign_out	Шығу
-err_invalid_email	Дұрыс электрондық пошта мекенжайын енгізіңіз.
-err_weak_password	Кемінде 6 таңбалы құпиясөз қолданыңыз.
-err_wrong_password	Құпиясөз қате.
-err_invalid_credential	Электрондық пошта немесе құпиясөз қате.
-err_popup_closed	Кіру терезесі жабылды.
-err_cancelled	Кіруден бас тартылды.
-err_unauthorized_domain	Бұл доменге Firebase Auth рұқсат бермеген.
-err_not_allowed	Бұл кіру тәсілі әлі қосылмаған.
-err_too_many	Әрекет тым көп. Кейінірек қайталаңыз.
-err_invalid_phone	Ел кодымен толық телефон нөмірін қолданыңыз (мыс. +91…).
-err_bad_code	Бұл SMS коды қате немесе мерзімі өткен.
-err_generic	Бірдеңе дұрыс болмады.
-acct_no_email	(электрондық пошта жоқ)
-acct_email_verified	Пошта расталды
-acct_email_unverified	Пошта әлі расталмаған — кіріс жәшігін тексеріңіз
-acct_phone_signed_in	Телефонмен кірді
-acct_you_are_in	Сіз кірдіңіз.
-acct_verify_sent	Растау хаты жіберілді — кіріс жәшігін тексеріңіз
 notfound_title	Бет табылмады — Ghal Bol
 notfound_h1	Бет табылмады
 notfound_body	Бұл мекенжайда ештеңе жоқ. Шақыру сілтемесі ghalbol.com/connect/… сияқты көрінеді — толық көшірілгенін тексеріңіз.
-acct_auth_timeout	Кіру қызметтеріне қосылу мүмкін болмады. Интернет байланысын тексеріп, бетті жаңартыңыз.
-acct_sms_expired	SMS сеансының мерзімі аяқталды — жаңа код сұраңыз.
 lang_search_placeholder	{n} тілден іздеу…
 lang_search_label	Тілдерді іздеу
 lang_no_match	Сәйкес нәтиже жоқ

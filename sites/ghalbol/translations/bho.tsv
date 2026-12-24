@@ -6,18 +6,14 @@ nav_messenger	संदेशवाहक
 nav_linux	Linux
 privacy	गोपनीयता
 nav_play	Play Store
-login	लॉगिन
 play	Play
 home	घर
-account	खाता
-logout	साइन आउट
 terms	शर्त
 support	सहयोग
 data_deletion	डेटा मिटावल
 cancellation	रद्द करे के नियम
 about	हमनी के बारे
 back_home	घर वापस
-anonymous	अज्ञात
 home_title	Ghal Bol — गुप्त संदेशवाहक
 hero_title	राउर गुप्त गप्प.
 hero_lede	1:1 पाठ आ आवाज/वीडियो कॉल — फोन नंबर नइखे, चाभी आ प्रतिलिपि राउर उपकरण पर.
@@ -26,24 +22,21 @@ cta_play	Play पर पावीं
 hero_alt	Ghal Bol: असली समय, निजी, उपकरण से उपकरण तक संदेश आ कॉल
 product_eyebrow	उत्पाद
 product_title	Ghal Bol संदेशवाहक
-product_lead	Ghal Bol ब्रांड के नीचे निकले वाला उत्पाद — उपकरण से उपकरण तक गुप्त पाठ, पहुँच आ पढ़ला के रसीद, आ ऑनलाइन संगी बीच स्थानीय आवाज/वीडियो कॉल. सार्वजनिक ऐप के नाम Ghal Bol (com.ghalbol) बा.
 feat_e2e_title	दुनू छोर से गप्प
 feat_e2e_body	संदेश राउर उपकरण पर मोहर लागे ला. डिलीवरी पेटी में प्राप्तकर्ता स्वीकार नइ करे तक खाली अपारदर्शी गुप्त पाठ रहे ला.
 feat_call_title	आवाज आ वीडियो कॉल
-feat_call_body	कॉल संभव होखला पर LAN पर उपकरण से उपकरण जुड़े ला, नइ त मीडिया के कहियो डिक्रिप्ट नइ करे वाला हल्लुक समन्वय पुल से.
+feat_call_body	कॉल संभव होखला पर उपकरण से उपकरण जुड़े ला, नइ त मीडिया के कहियो डिक्रिप्ट नइ करे वाला हल्लुक समन्वय पुल से.
 feat_id_title	उपकरण के आपन पहचान
 feat_id_body	हर इंस्टॉल स्थानीय क्रिप्टोग्राफिक पहचान बनावे ला. QR वा लिंक से निमंत्रण — फोन नंबर वा सामाजिक लॉगिन नइखे.
 cta_google_play	Google Play
 cta_linux_dl	Linux डाउनलोड
 invite_eyebrow	Ghal Bol · निमंत्रण
 invite_band_title	एक बेर स्कैन करीं. ऑनलाइन होखला पर जुड़ीं.
-invite_lead	पाहुन होस्ट के QR स्कैन करे ला (वा निमंत्रण लिंक खोले ला). पाहुन होस्ट के सार्वजनिक चाभी राखे ला आ डायल करे ला. दुनू दिस QR कहियो जरूरी नइखे.
 invite_step1	Ghal Bol के निमंत्रण से https://ghalbol.com/connect/… लिंक वा QR बाँटीं.
 invite_step2	ऊ Ghal Bol में खोले ला (वा पहिले Play / Linux से इंस्टॉल करे ला).
-invite_step3	दुनू पहुँच में होखला पर गप्प आ कॉल जुड़े ला — कॉल खातिर LAN आ WAN रास्ता समानांतर चले ला.
+invite_step3	दुनू पहुँच में होखला पर गप्प आ कॉल जुड़े ला.
 plat_eyebrow	Ghal Bol · मंच
 plat_title	आज Android आ Linux
-plat_lead	Windows पैकेज ओही काज-जगह से बने ला. एहि साइट के सार्वजनिक डाउनलोड Linux डेस्कटॉप बंडल बा; Android Google Play पर com.ghalbol रूप में निकले ला.
 plat_android	Android
 plat_android_body	Play से Ghal Bol इंस्टॉल करीं. जाँचल App Links निमंत्रण के संभव होखला पर सीधे ऐप में खोले ला.
 cta_open_play	Play Store खोलीं
@@ -70,51 +63,9 @@ copy_done	{label} कॉपी हो गइल
 copy_prompt	ई {label} कॉपी करीं
 label_web	वेब लिंक
 label_app	ऐप लिंक
-acct_page_title	खाता — Ghal Bol
-acct_home_aria	Ghal Bol घर
-acct_nav_aria	मुख्य
-acct_lede	Ghal Bol खातिर साइन इन करीं. पूरा विकल्प — ईमेल, Google, Microsoft, GitHub वा फोन.
-acct_continue_with	ईमेल, प्रोवाइडर भा फोन से आगे बढ़ीं।
-email	ईमेल
-acct_name_optional	नाम (मरजी के)
-acct_password	पासवर्ड
-acct_continue	आगे बढ़ीं
-acct_or_continue	भा एकरा से आगे बढ़ीं
-acct_federated	फेडरेटेड साइन-इन
-acct_phone	फोन
-acct_mobile	मोबाइल नंबर
-acct_phone_placeholder	+91…
-acct_send_sms	SMS कोड भेजीं
-acct_sms_code	SMS कोड
-acct_confirm_code	कोड पक्का करीं
-acct_signed_in	साइन इन हो गइल
-acct_signed_in_as	एह रूप में साइन इन
-acct_status_label	स्थिति
-acct_resend_verify	पुष्टि ईमेल फेर से भेजीं
-acct_sign_out	साइन आउट
-err_invalid_email	सही ईमेल पता लिखीं।
-err_weak_password	कम से कम 6 अक्षर के पासवर्ड रखीं।
-err_wrong_password	गलत पासवर्ड।
-err_invalid_credential	ईमेल भा पासवर्ड गलत बा।
-err_popup_closed	साइन-इन विंडो बंद हो गइल।
-err_cancelled	साइन-इन रद्द हो गइल।
-err_unauthorized_domain	ई डोमेन Firebase Auth खातिर मंजूर नइखे।
-err_not_allowed	ई साइन-इन तरीका अबहीं चालू नइखे।
-err_too_many	बहुते कोसिस हो गइल। बाद में फेर कोसिस करीं।
-err_invalid_phone	देस के कोड के साथे पूरा फोन नंबर लिखीं (जइसे +91…)।
-err_bad_code	ई SMS कोड गलत बा भा एकर समय खतम हो गइल।
-err_generic	कुछ गड़बड़ हो गइल।
-acct_no_email	(ईमेल नइखे)
-acct_email_verified	ईमेल पक्का हो गइल
-acct_email_unverified	ईमेल अबहीं पक्का नइखे — आपन इनबॉक्स देखीं
-acct_phone_signed_in	फोन से साइन इन भइल
-acct_you_are_in	रउआ साइन इन बानी।
-acct_verify_sent	सत्यापन ईमेल भेज दिहल गइल — आपन इनबॉक्स देखीं
 notfound_title	पृष्ठ नइ भेटल — Ghal Bol
 notfound_h1	पृष्ठ नइ भेटल
 notfound_body	एहि पता पर किछु नइखे. निमंत्रण लिंक ghalbol.com/connect/… जइसन बुझात बा — पूरा कॉपी होल बा कि देखीं.
-acct_auth_timeout	साइन-इन सेवा से संपर्क ना हो पावल। आपन इंटरनेट संपर्क जांचीं आ पन्ना ताजा करीं।
-acct_sms_expired	एसएमएस सत्र खतम हो गइल — नया कोड मांगीं।
 lang_search_placeholder	{n} भाषा में खोजीं…
 lang_search_label	भाषा खोजीं
 lang_no_match	कुछ ना मिलल

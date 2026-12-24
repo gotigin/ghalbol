@@ -6,18 +6,14 @@ nav_messenger	Manzo
 nav_linux	Linux
 privacy	Sirri
 nav_play	Play Store
-login	Shiga
 play	Play
 home	Gida
-account	Asusu
-logout	Fita
 terms	Sharuɗɗa
 support	Tallafi
 data_deletion	Share bayanai
 cancellation	Sokewa
 about	Game da mu
 back_home	Koma gida
-anonymous	Ba a san shi ba
 home_title	Ghal Bol — manzo mai ɓoye saƙo
 hero_title	Tattaunawa mai ɓoye, naka.
 hero_lede	Rubutu 1:1 da kiraye-kirayen murya/bidiyo — ba tare da lambar waya ba; makullai da rubuce-rubuce a na'urarka.
@@ -26,24 +22,21 @@ cta_play	Samu a Play
 hero_alt	Ghal Bol: nan take, na sirri, saƙonni da kiraye-kiraye kai tsaye tsakanin na'urori
 product_eyebrow	Kaya
 product_title	Manzon Ghal Bol
-product_lead	Kayan da ke fitowa ƙarƙashin alamar Ghal Bol — rubutu mai ɓoye kai tsaye tsakanin na'urori, rasitocin isarwa da karatu, da kiraye-kirayen murya/bidiyo na asali tsakanin abokan hulɗa da ke kan layi. Sunan manhajar jama'a shine Ghal Bol (com.ghalbol).
 feat_e2e_title	Tattaunawa daga ƙarshe zuwa ƙarshe
 feat_e2e_body	Ana rufe saƙonni a na'urarka. Akwatin isarwa yana riƙe da rubutun ɓoye mara haske kawai har sai mai karɓa ya yarda.
 feat_call_title	Kiraye-kirayen murya da bidiyo
-feat_call_body	Kiraye-kiraye suna haɗuwa kai tsaye a LAN idan ya yiwu, in ba haka ba ta hanyar gada mai sauƙi ta daidaitawa wadda ba ta buɗe midiya ba.
+feat_call_body	Kiraye-kiraye suna haɗuwa kai tsaye idan ya yiwu, in ba haka ba ta hanyar gada mai sauƙi ta daidaitawa wadda ba ta buɗe midiya ba.
 feat_id_title	Shaidar da na'ura ke da ita
 feat_id_body	Kowane shigarwa yana ƙirƙirar shaidar ɓoye ta gida. Gayyata da QR ko mahaɗi — ba tare da lambar waya ko shiga ta hanyar zamantakewa ba.
 cta_google_play	Google Play
 cta_linux_dl	Zazzage Linux
 invite_eyebrow	Ghal Bol · Gayyatoci
 invite_band_title	Duba sau ɗaya. Haɗa idan kana kan layi.
-invite_lead	Baƙo yana duba QR na mai masauki (ko ya buɗe mahaɗin gayyata). Baƙo yana ajiye maɓallin jama'a na mai masauki kuma ya buga. QR na bangarori biyu ba a buƙata ba.
 invite_step1	Raba mahaɗinka https://ghalbol.com/connect/… ko QR daga Gayyata a cikin Ghal Bol.
 invite_step2	Suna buɗe shi a cikin Ghal Bol (ko su shigar da farko daga Play ko Linux).
-invite_step3	Idan duka biyu ana iya isa gare su, tattaunawa da kiraye-kiraye suna haɗuwa — ga kiraye-kiraye, hanyoyin LAN da WAN suna tafiya tare.
+invite_step3	Idan duka biyu ana iya isa gare su, tattaunawa da kiraye-kiraye suna haɗuwa.
 plat_eyebrow	Ghal Bol · Dandamali
 plat_title	Yau Android da Linux
-plat_lead	Fakitocin Windows ana gina su daga wurin aiki ɗaya. Zazzagewar jama'a a wannan shafi ita ce damfarin tebur na Linux; Android yana fitowa a Google Play a matsayin com.ghalbol.
 plat_android	Android
 plat_android_body	Shigar da Ghal Bol daga Play. App Links da aka tabbatar suna buɗe gayyatoci kai tsaye cikin manhaja idan ya yiwu.
 cta_open_play	Buɗe Play Store
@@ -70,51 +63,9 @@ copy_done	An kwafi {label}
 copy_prompt	Kwafi wannan {label}
 label_web	Mahaɗin yanar gizo
 label_app	Mahaɗin manhaja
-acct_page_title	Asusu — Ghal Bol
-acct_home_aria	Gidan Ghal Bol
-acct_nav_aria	Babba
-acct_lede	Shiga don Ghal Bol. Duk zaɓuɓɓuka — imel, Google, Microsoft, GitHub, ko waya.
-acct_continue_with	Ci gaba da imel, mai samar da sabis, ko waya.
-email	Imel
-acct_name_optional	Suna (zaɓi ne)
-acct_password	Kalmar sirri
-acct_continue	Ci gaba
-acct_or_continue	ko ci gaba da
-acct_federated	Shiga ta wani asusu
-acct_phone	Waya
-acct_mobile	Lambar waya
-acct_phone_placeholder	+91…
-acct_send_sms	Aika lambar SMS
-acct_sms_code	Lambar SMS
-acct_confirm_code	Tabbatar da lamba
-acct_signed_in	An shiga
-acct_signed_in_as	An shiga a matsayin
-acct_status_label	Matsayi
-acct_resend_verify	Sake aika imel na tabbatarwa
-acct_sign_out	Fita
-err_invalid_email	Shigar da ingantaccen adireshin imel.
-err_weak_password	Yi amfani da kalmar sirri mai haruffa 6 aƙalla.
-err_wrong_password	Kalmar sirri ba daidai ba ce.
-err_invalid_credential	Imel ko kalmar sirri ba daidai ba ne.
-err_popup_closed	An rufe tagar shiga.
-err_cancelled	An soke shiga.
-err_unauthorized_domain	Ba a ba wannan yanki izini don Firebase Auth ba.
-err_not_allowed	Ba a kunna wannan hanyar shiga ba tukuna.
-err_too_many	Ƙoƙari ya yi yawa. Sake gwadawa daga baya.
-err_invalid_phone	Yi amfani da cikakkiyar lambar waya tare da lambar ƙasa (misali +91…).
-err_bad_code	Lambar SMS ɗin ba daidai ba ce ko ta ƙare.
-err_generic	An samu matsala.
-acct_no_email	(babu imel)
-acct_email_verified	An tabbatar da imel
-acct_email_unverified	Ba a tabbatar da imel ba tukuna — duba akwatin saƙonku
-acct_phone_signed_in	An shiga da waya
-acct_you_are_in	Kun shiga.
-acct_verify_sent	An aika imel na tabbatarwa — duba akwatin saƙonku
 notfound_title	Ba a sami shafi ba — Ghal Bol
 notfound_h1	Ba a sami shafi ba
 notfound_body	Babu komai a wannan adireshin. Mahaɗin gayyata yana kama da haka: ghalbol.com/connect/… — duba an kwafa shi gaba ɗaya.
-acct_auth_timeout	Ba a iya kaiwa ga ayyukan shiga ba. Ku duba haɗin intanet ɗinku, sannan ku sabunta shafin.
-acct_sms_expired	Zaman SMS ya ƙare — nemi sabon lamba.
 lang_search_placeholder	Bincika harsuna {n}…
 lang_search_label	Bincika harsuna
 lang_no_match	Babu wanda ya dace

@@ -229,6 +229,10 @@ Opaque byte pipe: coord pairs two **outbound** WebSocket connections; peers run 
 3. Both dial `connect_url` as **WSS** with `bridge_id` + `token`.
 4. Coord forwards binary frames until hangup, idle timeout, or server caps.
 
+Requests to coord share one open connection (`WARM` in `coord.rs`), so the two requests of step 1 cost
+one round trip each instead of three. It is dropped after 30 idle seconds, on a network change, and
+when it does not answer within 4 seconds; then a new one is made.
+
 **nginx / home coord:** same vhost must proxy **`/v1/bridge/connect`** with WebSocket upgrade headers.
 
 ---
