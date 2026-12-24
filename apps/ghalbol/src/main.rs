@@ -20,6 +20,7 @@ mod app_actions;
 mod app_call;
 mod app_chat;
 mod app_shell;
+mod page_drag;
 
 use makepad_widgets::*;
 
@@ -136,6 +137,9 @@ pub struct App {
     /// Touch that may be dragging a horizontal button strip.
     #[rust]
     strip_touch: Option<crate::app_shell::StripTouch>,
+    /// Finger on a page that may still become a scroll.
+    #[rust]
+    page_touch: Option<crate::page_drag::PageTouch>,
     /// Mirrors whether `call_view` is the active shell (for stale-call recovery).
     #[rust]
     call_view_visible: bool,
@@ -395,6 +399,8 @@ impl App {
         }
         let panned = self.strip_pan(cx, event);
         let event = panned.as_ref().unwrap_or(event);
+        let held = self.page_drag(cx, event);
+        let event = held.as_ref().unwrap_or(event);
         // Edge swipe: left → back, right → forward (Android + desktop).
         if self.edge_swipe_pointer(cx, event) {
             return;
