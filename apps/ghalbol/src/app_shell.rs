@@ -1391,6 +1391,10 @@ impl App {
         if self.page == "scan" && page != "scan" {
             self.end_qr_scan_ui();
         }
+        if self.page != page {
+            // Pages share one scroller: a short page after a long, scrolled one would look empty.
+            self.ui.view(cx, ids!(sheet_scroll)).set_scroll_pos(cx, dvec2(0.0, 0.0));
+        }
         self.page = page.to_string();
         if page == "scan" {
             host::set_qr_scan_ui_active(true);
