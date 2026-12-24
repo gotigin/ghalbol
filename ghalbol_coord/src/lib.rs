@@ -2,6 +2,7 @@
 //!
 //! Does not store message content or transcripts. See workspace `README.md`.
 
+pub mod addr;
 mod auth;
 mod bridge;
 mod bridge_auth;
