@@ -6,7 +6,6 @@ use ghalbol_delivery::{
 };
 use std::sync::Arc;
 use std::time::Duration;
-use tokio::net::TcpListener;
 use tracing_subscriber::EnvFilter;
 
 #[tokio::main]
@@ -100,13 +99,13 @@ async fn run_server() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
                 signal_state.shutdown.signal();
                 signal_handle.graceful_shutdown(Some(Duration::from_secs(15)));
             });
-            axum_server::bind_rustls(config.listen, tls_config)
+            axum_server::from_tcp_rustls(ghalbol_delivery::listen(config.listen)?.into_std()?, tls_config)
                 .handle(handle)
                 .serve(router.into_make_service())
                 .await
                 .map_err(|e| e.into())
         } else {
-            let listener = TcpListener::bind(config.listen).await?;
+            let listener = ghalbol_delivery::listen(config.listen)?;
             let signal_state = Arc::clone(&state);
             axum::serve(listener, router)
                 .with_graceful_shutdown(async move {

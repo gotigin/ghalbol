@@ -20,7 +20,7 @@ async fn start_server(cfg: DeliveryConfig) -> String {
 }
 
 async fn start_server_with_state(state: Arc<AppState>) -> String {
-    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let listener = ghalbol_delivery::listen("127.0.0.1:0".parse().unwrap()).unwrap();
     let addr = listener.local_addr().unwrap();
     let router = app(state);
     tokio::spawn(async move {
@@ -721,4 +721,28 @@ async fn a_large_message_before_sign_in_closes_the_socket() {
         Some(Ok(tokio_tungstenite::tungstenite::Message::Close(_))) | Some(Err(_)) | None => {}
         Some(Ok(other)) => panic!("expected the socket to close, got {other:?}"),
     }
+}
+
+/// A steadily slow device may not look stuck: the server must notice what it takes, so little may
+/// wait in the network's buffers. The message is taken away while the device doesn't read, so
+/// what still arrives is what had left the server.
+#[tokio::test(flavor = "multi_thread")]
+async fn little_of_a_large_message_leaves_before_the_device_takes_it() {
+    let state = AppState::new_in_memory(DeliveryConfig::default()).unwrap();
+    let (_ks_a, sender) = ghalbol_core::create_keystore_v1("pw", None).unwrap();
+    let (_ks_b, device) = ghalbol_core::create_keystore_v1("pw", None).unwrap();
+    let wire = device.identity_wire();
+    store_message(&state, &sender, &wire, "large", &"a".repeat(1_900_000));
+    let url = start_server_with_state(Arc::clone(&state)).await;
+    let (write, read, _op) = sign_in(connect_narrow(&url).await, &device).await;
+    tokio::time::sleep(Duration::from_secs(1)).await;
+    state.store.ack_deliver(&wire, "large", &sender.identity_wire()).unwrap();
+
+    let tokio_tungstenite::MaybeTlsStream::Plain(mut stream) = write.reunite(read).unwrap().into_inner() else {
+        panic!("plain connection");
+    };
+    let mut left = Vec::new();
+    let read = tokio::io::AsyncReadExt::read_to_end(&mut stream, &mut left);
+    let _ = tokio::time::timeout(Duration::from_secs(10), read).await.expect("the connection ends");
+    assert!(left.len() < 1_000_000, "{} bytes had left the server", left.len());
 }

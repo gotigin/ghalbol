@@ -13,10 +13,12 @@ use futures::SinkExt;
 use hyper::upgrade::{OnUpgrade, Upgraded};
 use hyper_util::rt::TokioIo;
 use std::io;
+use std::net::SocketAddr;
 use std::pin::Pin;
 use std::task::{Context, Poll, ready};
 use std::time::Instant;
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
+use tokio::net::{TcpListener, TcpSocket};
 use tokio_tungstenite::WebSocketStream;
 use tokio_tungstenite::tungstenite::handshake::server::create_response;
 use tokio_tungstenite::tungstenite::protocol::frame::Frame;
@@ -33,6 +35,21 @@ const TINY_FRAMES: u64 = 1000;
 const TINY_FRAMES_PER_SEC: u64 = 100;
 /// Contents that pay for one frame.
 const FRAME_PAID_BY: u64 = 64;
+
+/// Listens with small network buffers, which accepted connections inherit. What waits in them for
+/// a slow device looks as if it had arrived, and all connections of a machine share the memory.
+pub fn listen(addr: SocketAddr) -> io::Result<TcpListener> {
+    const SEND_BUFFER_BYTES: u32 = 64 * 1024;
+    const RECEIVE_BUFFER_BYTES: u32 = 128 * 1024;
+    let socket = if addr.is_ipv4() { TcpSocket::new_v4()? } else { TcpSocket::new_v6()? };
+    // As `TcpListener::bind` does; on Windows it would let another program take the port.
+    #[cfg(not(windows))]
+    socket.set_reuseaddr(true)?;
+    socket.set_send_buffer_size(SEND_BUFFER_BYTES)?;
+    socket.set_recv_buffer_size(RECEIVE_BUFFER_BYTES)?;
+    socket.bind(addr)?;
+    socket.listen(1024)
+}
 
 pub(crate) type WebSocket = WebSocketStream<SmallFrames<TokioIo<Upgraded>>>;
 
