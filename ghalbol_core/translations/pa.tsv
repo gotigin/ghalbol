@@ -385,3 +385,6 @@ problem_body	ਰਿਪੋਰਟ ਦੱਸਦੀ ਹੈ ਕਿ ਐਪ ਕਿੱ�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ਚਾਲੂ ਹੈ — ਤੁਹਾਨੂੰ ਸੁਨੇਹੇ ਅਤੇ ਕਾਲਾਂ ਮਿਲ ਸਕਦੀਆਂ ਹਨ
+
+# ——— First start ———
+first_start_note	ਐਪ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ। ਇਹ ਸਿਰਫ਼ ਇੰਸਟਾਲ ਜਾਂ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਲੋੜੀਂਦਾ ਹੈ।

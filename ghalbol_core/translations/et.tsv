@@ -385,3 +385,6 @@ problem_body	Aruanne ütleb, kus rakendus tõrkus. Selles pole sõnumeid, nimesi
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol töötab — saad sõnumeid ja kõnesid vastu võtta
+
+# ——— First start ———
+first_start_note	Rakendust valmistatakse ette. See on vajalik ainult pärast paigaldamist või uuendamist.

@@ -407,3 +407,6 @@ problem_body	گزارش می‌گوید برنامه کجا از کار افتا
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol روشن است — می‌توانید پیام و تماس دریافت کنید
+
+# ——— First start ———
+first_start_note	برنامه در حال آماده شدن است. این کار فقط پس از نصب یا به‌روزرسانی لازم است.

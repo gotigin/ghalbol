@@ -407,3 +407,6 @@ problem_body	Rapporten siger, hvor appen fejlede. Den indeholder ingen beskeder,
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol er tændt — du kan modtage beskeder og opkald
+
+# ——— First start ———
+first_start_note	Appen gøres klar. Det er kun nødvendigt efter installation eller opdatering.

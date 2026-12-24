@@ -407,3 +407,6 @@ problem_body	अ‍ॅप कुठे बंद पडले ते अहव�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol सुरू आहे — तुम्हाला संदेश आणि कॉल मिळू शकतात
+
+# ——— First start ———
+first_start_note	ॲप तयार होत आहे. हे फक्त इन्स्टॉल किंवा अपडेट केल्यानंतरच लागते.

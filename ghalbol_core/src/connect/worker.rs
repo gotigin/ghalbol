@@ -20,13 +20,67 @@ use super::types::{
 };
 use crate::p2p::native_log;
 
-static LAST_BRIDGE_PENDING_POLL_MS: std::sync::atomic::AtomicI64 =
-    std::sync::atomic::AtomicI64::new(0);
+/// A question without an answer after this long is not coming back.
+const BRIDGE_QUESTION_LOST_MS: i64 = 60_000;
+
+/// The question for bridge offers. One is open at a time, but one from before a network change or
+/// a new sign-in doesn't hold up the next.
+struct BridgeQuestion {
+    number: u64,
+    open: bool,
+    /// The last one stayed open to its end, or the network is new: ask again at once.
+    follow_up: bool,
+    asked_at_ms: i64,
+}
+
+static BRIDGE_QUESTION: std::sync::Mutex<BridgeQuestion> = std::sync::Mutex::new(BridgeQuestion {
+    number: 0,
+    open: false,
+    follow_up: false,
+    asked_at_ms: 0,
+});
+
+impl BridgeQuestion {
+    fn with<R>(f: impl FnOnce(&mut Self) -> R) -> R {
+        f(&mut BRIDGE_QUESTION.lock().unwrap_or_else(|e| e.into_inner()))
+    }
+
+    /// Don't wait for the open question any longer.
+    fn give_up(&mut self) {
+        self.number += 1;
+        self.open = false;
+        self.follow_up = true;
+    }
+
+    /// The number of the next question, if it is time for it.
+    fn next(&mut self, now_ms: i64, poll_every_ms: i64) -> Option<u64> {
+        let early = now_ms.saturating_sub(self.asked_at_ms) < poll_every_ms;
+        let open = self.open && now_ms.saturating_sub(self.asked_at_ms) < BRIDGE_QUESTION_LOST_MS;
+        if open || (early && !self.follow_up) {
+            return None;
+        }
+        self.number += 1;
+        self.open = true;
+        self.follow_up = false;
+        self.asked_at_ms = now_ms;
+        Some(self.number)
+    }
+
+    fn answered(&mut self, number: u64, waited: bool) {
+        if self.number == number {
+            self.open = false;
+            self.follow_up = waited;
+        }
+    }
+}
+
 const BRIDGE_PENDING_POLL_MS: i64 = 3_000;
 /// The same while a call has lost its session: every second of silence counts.
 const BRIDGE_PENDING_POLL_LOST_MS: i64 = 1_000;
 /// One attempt at a time to bring back the session of a running call.
 static CALL_SESSION_REOPENING: AtomicBool = AtomicBool::new(false);
+static CALL_SIGNAL_RETRYING: AtomicBool = AtomicBool::new(false);
+const CALL_SIGNAL_RETRY_PAUSE: std::time::Duration = std::time::Duration::from_secs(2);
 const CALL_SESSION_REOPEN_LIMIT: std::time::Duration = std::time::Duration::from_secs(8);
 /// A connected call in which nothing has arrived for this long gets a new session, also when the
 /// old one still looks open: after a network change nothing tells us that its TCP is dead. The
@@ -74,6 +128,7 @@ pub async fn run_connect_node_with_std_io(
     config.cap_dm_peers();
     let ident_wire = identity.identity_wire();
     native_log::info("connect", "starting native connect worker");
+    BridgeQuestion::with(BridgeQuestion::give_up);
 
     let session = Arc::new(
         SessionState::new(
@@ -362,6 +417,11 @@ fn run_connect_upkeep(
             ),
         );
         crate::coord_runtime::coord_invalidate_presence_on_network_change();
+        // A session of the old network looks open for a long time, and nothing arrives on it.
+        for peer in registry.session_peers() {
+            super::peer_session::ask_still_there(&registry.writers, &peer);
+        }
+        BridgeQuestion::with(BridgeQuestion::give_up);
     }
     crate::coord_runtime::coord_register_tick(&[]);
 
@@ -380,30 +440,33 @@ fn run_connect_upkeep(
         );
     }
 
-    resend_lost_invite(identity, &registry, &session, &events_tx);
+    resend_lost_call_signal(&registry, &session, &events_tx);
+    retry_waiting_call_signal(identity, &registry, &session, &events_tx);
     let lost = reopen_call_session(identity, &registry, &session, &events_tx);
     let poll_every = if lost { BRIDGE_PENDING_POLL_LOST_MS } else { BRIDGE_PENDING_POLL_MS };
-    let now = chrono_now_ms();
-    let last = LAST_BRIDGE_PENDING_POLL_MS.load(std::sync::atomic::Ordering::Relaxed);
-    if now.saturating_sub(last) < poll_every {
-        return;
-    }
-    LAST_BRIDGE_PENDING_POLL_MS.store(now, std::sync::atomic::Ordering::Relaxed);
     if !crate::coord_runtime::coord_is_configured() {
         return;
     }
+    let Some(number) = BridgeQuestion::with(|q| q.next(chrono_now_ms(), poll_every)) else {
+        return;
+    };
     let poll_id = identity.clone();
     let reg = Arc::clone(&registry);
     let sess = Arc::clone(&session);
     let id = identity.clone();
     let ev = events_tx;
+    // A thread of its own: the runtime waits for its blocking tasks when it stops, and a question
+    // can be open for a long time.
+    let (tell, answer) = tokio::sync::oneshot::channel();
+    std::thread::spawn(move || {
+        let answer = super::bridge_ws::poll_bridge_pending_blocking(&poll_id);
+        let waited = answer.as_ref().is_ok_and(|(_, waited)| *waited);
+        BridgeQuestion::with(|q| q.answered(number, waited));
+        let _ = tell.send(answer);
+    });
     tokio::spawn(async move {
-        let pending = match tokio::task::spawn_blocking(move || {
-            super::bridge_ws::poll_bridge_pending_blocking(&poll_id)
-        })
-        .await
-        {
-            Ok(Ok(p)) => p,
+        let pending = match answer.await {
+            Ok(Ok((pending, _))) => pending,
             Ok(Err(e)) => {
                 native_log::debug("bridge", format!("pending poll: {e}"));
                 return;
@@ -422,6 +485,8 @@ fn run_connect_upkeep(
             // Skip only when a live writer exists — a stale registry entry must not
             // block WAN bridge accept (cell↔Wi‑Fi calls).
             if super::peer_session::writer_open_for_peer(&reg.writers, &caller) {
+                // They ask because they have none: ours may be dead without our knowing.
+                super::peer_session::ask_still_there(&reg.writers, &caller);
                 continue;
             }
             let now_ms = chrono_now_ms();
@@ -529,32 +594,63 @@ fn reopen_call_session(
     true
 }
 
-/// Send the invitation of a ringing call again when the connection it went out on is gone.
-fn resend_lost_invite(
-    identity: &crate::DecryptedIdentity,
+/// Send the invitation or the end of a call again when the connection it went out on is gone.
+/// What has no connection goes out in [`retry_waiting_call_signal`].
+fn resend_lost_call_signal(
     registry: &Arc<PeerSessionRegistry>,
     session: &Arc<SessionState>,
     events_tx: &std::sync::mpsc::Sender<GossipChatEvent>,
 ) {
     super::peer_session::prune_closed_writers(&registry.writers);
-    let Some(invite) = session.take_lost_invite(|peer| registry.writer_open(peer)) else {
+    let age = |p: &SessionPeer| registry.writer_open(p).then(|| registry.session_age(p)).flatten();
+    let Some(signal) = session.take_lost_call_signal(age) else {
         return;
     };
-    native_log::info("connect", format!("invite again call_id={}", invite.call_id));
-    let (peer, pk) = (invite.peer.clone(), invite.recipient_public_key_hex.clone());
-    let call_id = invite.call_id.clone();
-    session.enqueue_pending_call_signal(invite);
-    if crate::coord_runtime::coord_is_configured() {
-        tokio::spawn(super::outbound::open_wan_session(
-            Arc::clone(registry),
+    let kind = signal.signal_kind.wire_name();
+    native_log::info("connect", format!("{kind} again call_id={}", signal.call_id));
+    let peer = signal.peer.clone();
+    session.enqueue_pending_call_signal(signal);
+    if registry.writer_open(&peer) {
+        tokio::spawn(super::outbox_acks::flush_pending_call_signals(
             Arc::clone(session),
-            identity.clone(),
-            events_tx.clone(),
-            peer,
-            pk,
-            call_id,
+            Arc::clone(&registry.writers),
+            vec![peer],
+            Some(events_tx.clone()),
         ));
     }
+}
+
+/// Connect again for a call signal that found no way out, such as a hangup right after the peer
+/// changed networks.
+fn retry_waiting_call_signal(
+    identity: &crate::DecryptedIdentity,
+    registry: &Arc<PeerSessionRegistry>,
+    session: &Arc<SessionState>,
+    events_tx: &std::sync::mpsc::Sender<GossipChatEvent>,
+) {
+    let waiting = session.waiting_call_signal(chrono_now_ms(), |p| registry.writer_open(p));
+    let Some(signal) = waiting else {
+        return;
+    };
+    if !crate::coord_runtime::coord_is_configured()
+        || CALL_SIGNAL_RETRYING.swap(true, Ordering::SeqCst)
+    {
+        return;
+    }
+    let open = super::outbound::open_wan_session(
+        Arc::clone(registry),
+        Arc::clone(session),
+        identity.clone(),
+        events_tx.clone(),
+        signal.peer,
+        signal.recipient_public_key_hex,
+        signal.call_id,
+    );
+    tokio::spawn(async move {
+        open.await;
+        tokio::time::sleep(CALL_SIGNAL_RETRY_PAUSE).await;
+        CALL_SIGNAL_RETRYING.store(false, Ordering::SeqCst);
+    });
 }
 
 /// Whether an open session of a running call is to be replaced. `silence`: how long nothing has
@@ -758,5 +854,32 @@ mod call_session_tests {
         assert!(call_session_is_dead(secs(3), secs(60)));
         assert!(!call_session_is_dead(secs(10), secs(1)), "opened during the silence");
         assert!(call_session_is_dead(secs(15), secs(6)));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{BRIDGE_PENDING_POLL_MS, BRIDGE_QUESTION_LOST_MS, BridgeQuestion};
+
+    #[test]
+    fn one_bridge_question_at_a_time() {
+        let mut q = BridgeQuestion { number: 0, open: false, follow_up: false, asked_at_ms: 0 };
+        let mut now = 1_000_000;
+        let first = q.next(now, BRIDGE_PENDING_POLL_MS).unwrap();
+        now += BRIDGE_PENDING_POLL_MS * 2;
+        assert_eq!(q.next(now, BRIDGE_PENDING_POLL_MS), None, "still open");
+
+        q.answered(first, true);
+        let second = q.next(now, BRIDGE_PENDING_POLL_MS).expect("follows an open one at once");
+        q.answered(second, false);
+        assert_eq!(q.next(now + 1, BRIDGE_PENDING_POLL_MS), None, "a coord that never waits");
+        now += BRIDGE_PENDING_POLL_MS;
+        let third = q.next(now, BRIDGE_PENDING_POLL_MS).unwrap();
+
+        q.give_up();
+        let fourth = q.next(now, BRIDGE_PENDING_POLL_MS).expect("a new network");
+        q.answered(third, true);
+        assert_eq!(q.next(now, BRIDGE_PENDING_POLL_MS), None, "an old answer changes nothing");
+        assert!(q.next(now + BRIDGE_QUESTION_LOST_MS, BRIDGE_PENDING_POLL_MS) > Some(fourth));
     }
 }

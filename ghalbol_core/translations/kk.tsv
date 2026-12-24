@@ -407,3 +407,6 @@ problem_body	Есеп қолданбаның қай жерде істен шық
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol қосулы — хабарлама мен қоңырау қабылдай аласыз
+
+# ——— First start ———
+first_start_note	Қолданба дайындалып жатыр. Бұл тек орнатқаннан немесе жаңартқаннан кейін қажет.

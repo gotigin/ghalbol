@@ -407,3 +407,6 @@ problem_body	يوضح التقرير أين تعطل التطبيق. لا يحت
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol يعمل — يمكنك تلقي الرسائل والمكالمات
+
+# ——— First start ———
+first_start_note	يجري تجهيز التطبيق. هذا لازم فقط بعد التثبيت أو التحديث.

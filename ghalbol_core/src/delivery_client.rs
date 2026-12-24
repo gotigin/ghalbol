@@ -819,34 +819,48 @@ where
         .map_err(|_| "delivery_io thread panicked".to_string())?
 }
 
-/// Blocking upload for sync RPC paths (spawns short-lived connection).
-pub fn blocking_upload_text(
+/// A text on its way to the mailbox.
+pub(crate) struct TextUpload {
+    pub message_id: String,
+    pub text: String,
+    pub about: Option<crate::chat_about::About>,
+    pub written_at_ms: i64,
+}
+
+/// Upload texts for one person over one short-lived connection, one after another. `next` gives
+/// the text to send; `done` gets its result and says whether to go on. An error when connecting
+/// belongs to the first text.
+pub(crate) fn blocking_upload_texts(
     url: &str,
     recipient_wire: &str,
-    text: &str,
-    about: Option<crate::chat_about::About>,
-    message_id: &str,
-    written_at_ms: i64,
-    ttl_secs: Option<u64>,
-) -> Result<Value, String> {
-    let url = url.to_string();
+    mut next: impl FnMut() -> Option<TextUpload> + Send + 'static,
+    mut done: impl FnMut(TextUpload, Result<Value, String>) -> bool + Send + 'static,
+) -> Result<(), String> {
+    let ws_url = ws_url_from_base(url);
     let recipient_wire = recipient_wire.to_string();
-    let text = text.to_string();
-    let message_id = message_id.to_string();
     on_delivery_io_thread(move || {
         crate::rustls_init::ensure_rustls_crypto_provider();
-        let ws_url = ws_url_from_base(&url);
         let ident = unlocked_identity_clone().map_err(|e| e.to_string())?;
         let rt = tokio::runtime::Builder::new_multi_thread()
             .enable_all()
             .build()
             .map_err(|e| format!("tokio: {e}"))?;
         rt.block_on(async {
-            let mut session = connect_and_auth(&ws_url, &ident, None).await?;
-            session
-                .upload_text(&ident, &message_id, &recipient_wire, &text, about.as_ref(), written_at_ms, ttl_secs)
-                .await
-        })
+            let mut session = connect_and_auth(&ws_url, &ident, None).await;
+            while let Some(t) = next() {
+                let sent = match &mut session {
+                    Ok(s) => {
+                        s.upload_text(&ident, &t.message_id, &recipient_wire, &t.text, t.about.as_ref(), t.written_at_ms, None)
+                            .await
+                    }
+                    Err(e) => Err(e.clone()),
+                };
+                if !done(t, sent) {
+                    break;
+                }
+            }
+        });
+        Ok(())
     })
 }
 

@@ -385,3 +385,6 @@ problem_body	अनुप्रयोगः कुत्र विफलः इ�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol सक्रियम् अस्ति — भवान् सन्देशान् आह्वानानि च प्राप्तुं शक्नोति
+
+# ——— First start ———
+first_start_note	अनुप्रयोगः सज्जीक्रियते। एतत् केवलं स्थापनात् नवीकरणात् वा परम् आवश्यकम्।

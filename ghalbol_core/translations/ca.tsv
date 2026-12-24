@@ -385,3 +385,6 @@ problem_body	L'informe diu on ha fallat l'aplicació. No conté missatges, noms 
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol està actiu — pots rebre missatges i trucades
+
+# ——— First start ———
+first_start_note	S'està preparant l'aplicació. Això només cal després d'instal·lar-la o actualitzar-la.

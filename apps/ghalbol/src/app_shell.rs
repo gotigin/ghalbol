@@ -1226,6 +1226,7 @@ impl App {
             self.ask_to_join(cx, &raw);
         }
         self.reopen_read_gate_if_needed();
+        host::ask_for_notices();
     }
 
     /// Lock: only the password screen may show until the password, key or fingerprint opens it
@@ -1548,15 +1549,8 @@ impl App {
                         .image(cx, ids!(scan_preview))
                         .load_png_from_data(cx, &png);
                 }
-                let msg = match self.start_qr_scan() {
-                    Ok(()) => i18n::tr("msg_point_camera"),
-                    Err(e) => i18n::shown_error(&e),
-                };
-                script_eval!(cx, {
-                    mod.state.sheet_body = #(msg.clone())
-                    ui.sheet_copy.render()
-                });
-                self.sync_sheet_body_text(cx, &msg);
+                let started = self.start_qr_scan();
+                self.show_scan(cx, started);
             }
             "contacts" | "blocked" => self.show_people(cx, page),
             "delivery" => {

@@ -407,3 +407,6 @@ problem_body	Hisobot ilova qayerda ishdan chiqqanini aytadi. Unda xabar, ism yok
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol yoniq — xabar va qoʻngʻiroqlarni qabul qila olasiz
+
+# ——— First start ———
+first_start_note	Ilova tayyorlanmoqda. Bu faqat oʻrnatilgandan yoki yangilangandan keyin kerak boʻladi.

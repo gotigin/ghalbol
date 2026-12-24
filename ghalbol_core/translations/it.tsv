@@ -385,3 +385,6 @@ problem_body	Il rapporto dice dove l'app ha avuto l'errore. Non contiene messagg
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol è attivo: puoi ricevere messaggi e chiamate
+
+# ——— First start ———
+first_start_note	Preparazione dell'app in corso. Serve solo dopo l'installazione o un aggiornamento.

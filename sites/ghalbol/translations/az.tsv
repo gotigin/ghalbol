@@ -6,18 +6,14 @@ nav_messenger	Mesencer
 nav_linux	Linux
 privacy	Məxfilik
 nav_play	Play Store
-login	Giriş
 play	Play
 home	Ana səhifə
-account	Hesab
-logout	Çıxış
 terms	Şərtlər
 support	Dəstək
 data_deletion	Verilənlərin silinməsi
 cancellation	Ləğvetmə
 about	Haqqımızda
 back_home	Ana səhifəyə qayıt
-anonymous	Anonim
 home_title	Ghal Bol — şifrələnmiş mesencer
 hero_title	Sizə məxsus şifrələnmiş söhbət.
 hero_lede	1:1 mətn və səs/video zəngləri — telefon nömrəsi yoxdur, açarlar və transkriptlər cihazınızdadır.
@@ -26,24 +22,21 @@ cta_play	Play üzərindən əldə edin
 hero_alt	Ghal Bol: real vaxtda, özəl, cihazdan cihaza mesaj və zənglər
 product_eyebrow	Məhsul
 product_title	Ghal Bol mesenceri
-product_lead	Ghal Bol brendi altında çıxan məhsul — cihazdan cihaza şifrələnmiş mətn, çatdırılma və oxunma bildirişləri və onlayn tərəflər arasında yerli səs və video zənglər. İctimai tətbiq adı Ghal Bol-dur (com.ghalbol).
 feat_e2e_title	Ucdan uca söhbət
 feat_e2e_body	Mesajlar cihazınızda möhürlənir. Çatdırılma qutusu alıcı təsdiqləyənədək yalnız qeyri-şəffaf şifrəli mətn saxlayır.
 feat_call_title	Səs və video zənglər
-feat_call_body	Zənglər mümkün olanda LAN üzərində birbaşa bağlanır, əks halda medianı heç vaxt deşifrə etməyən yüngül koordinasiya körpüsü ilə.
+feat_call_body	Zənglər mümkün olanda birbaşa bağlanır, əks halda medianı heç vaxt deşifrə etməyən yüngül koordinasiya körpüsü ilə.
 feat_id_title	Cihaza məxsus kimlik
 feat_id_body	Hər quraşdırma yerli kriptoqrafik kimlik yaradır. QR və ya keçidlə dəvət — telefon nömrəsi və sosial giriş yoxdur.
 cta_google_play	Google Play
 cta_linux_dl	Linux endirməsi
 invite_eyebrow	Ghal Bol · Dəvətlər
 invite_band_title	Bir dəfə skan edin. Onlayn olanda qoşulun.
-invite_lead	Qonaq ev sahibinin QR kodunu skan edir (və ya dəvət keçidini açır). Qonaq ev sahibinin açıq açarını saxlayır və zəng edir. Hər iki tərəfdən QR heç vaxt tələb olunmur.
 invite_step1	Ghal Bol-da Dəvətdən https://ghalbol.com/connect/… keçidinizi və ya QR kodunu paylaşın.
 invite_step2	Onu Ghal Bol-da açırlar (və ya əvvəl Play / Linux üzərindən quraşdırırlar).
-invite_step3	Hər ikisi əlçatan olanda söhbət və zənglər qoşulur — zənglər üçün LAN və WAN yolları paralel işləyir.
+invite_step3	Hər ikisi əlçatan olanda söhbət və zənglər qoşulur.
 plat_eyebrow	Ghal Bol · Platformalar
 plat_title	Bu gün Android və Linux
-plat_lead	Windows paketləri eyni iş məkanından qurulur. Bu saytdakı ictimai endirmə Linux iş masası paketidir; Android Google Play-də com.ghalbol kimi çıxır.
 plat_android	Android
 plat_android_body	Ghal Bol-u Play üzərindən quraşdırın. Təsdiqlənmiş App Links dəvətləri mümkün olanda birbaşa tətbiqdə açır.
 cta_open_play	Play Store açın
@@ -70,51 +63,9 @@ copy_done	{label} kopyalandı
 copy_prompt	Bu {label} kopyalayın
 label_web	Veb keçidi
 label_app	Tətbiq keçidi
-acct_page_title	Hesab — Ghal Bol
-acct_home_aria	Ghal Bol ana səhifəsi
-acct_nav_aria	Əsas
-acct_lede	Ghal Bol üçün daxil olun. Tam seçimlər — e-poçt, Google, Microsoft, GitHub və ya telefon.
-acct_continue_with	E-poçt, provayder və ya telefonla davam edin.
-email	E-poçt
-acct_name_optional	Ad (istəyə bağlı)
-acct_password	Parol
-acct_continue	Davam et
-acct_or_continue	və ya bununla davam edin
-acct_federated	Birləşmiş giriş
-acct_phone	Telefon
-acct_mobile	Mobil nömrə
-acct_phone_placeholder	+91…
-acct_send_sms	SMS kodu göndər
-acct_sms_code	SMS kodu
-acct_confirm_code	Kodu təsdiqlə
-acct_signed_in	Daxil olunub
-acct_signed_in_as	Daxil olan
-acct_status_label	Vəziyyət
-acct_resend_verify	Təsdiq məktubunu yenidən göndər
-acct_sign_out	Çıxış
-err_invalid_email	Düzgün e-poçt ünvanı daxil edin.
-err_weak_password	Ən azı 6 simvollu parol istifadə edin.
-err_wrong_password	Parol səhvdir.
-err_invalid_credential	E-poçt və ya parol səhvdir.
-err_popup_closed	Giriş pəncərəsi bağlandı.
-err_cancelled	Giriş ləğv olundu.
-err_unauthorized_domain	Bu domen Firebase Auth üçün icazəli deyil.
-err_not_allowed	Bu giriş üsulu hələ aktiv deyil.
-err_too_many	Həddən çox cəhd. Sonra yenidən cəhd edin.
-err_invalid_phone	Ölkə kodu ilə tam telefon nömrəsi istifadə edin (məs. +91…).
-err_bad_code	Bu SMS kodu səhvdir və ya vaxtı keçib.
-err_generic	Nəsə səhv getdi.
-acct_no_email	(e-poçt yoxdur)
-acct_email_verified	E-poçt təsdiqlənib
-acct_email_unverified	E-poçt hələ təsdiqlənməyib — gələnlər qutusuna baxın
-acct_phone_signed_in	Telefonla daxil olunub
-acct_you_are_in	Daxil oldunuz.
-acct_verify_sent	Təsdiq e-poçtu göndərildi — gələnlər qutusuna baxın
 notfound_title	Səhifə tapılmadı — Ghal Bol
 notfound_h1	Səhifə tapılmadı
 notfound_body	Bu ünvanda heç nə yoxdur. Dəvət keçidi ghalbol.com/connect/… kimi görünür — tam kopyalandığını yoxlayın.
-acct_auth_timeout	Giriş xidmətlərinə qoşulmaq mümkün olmadı. İnternet bağlantınızı yoxlayın və səhifəni yeniləyin.
-acct_sms_expired	SMS sessiyasının vaxtı bitdi — yeni kod istəyin.
 lang_search_placeholder	{n} dildə axtarın…
 lang_search_label	Dil axtarın
 lang_no_match	Uyğun dil yoxdur

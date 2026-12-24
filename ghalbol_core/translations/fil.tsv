@@ -385,3 +385,6 @@ problem_body	Sinasabi ng ulat kung saan pumalya ang app. Wala itong mga mensahe,
 
 # ——— Android: the notice of the background service ———
 notify_on	Naka-on ang Ghal Bol — makakatanggap ka ng mga mensahe at tawag
+
+# ——— First start ———
+first_start_note	Inihahanda ang app. Kailangan lang ito pagkatapos mag-install o mag-update.

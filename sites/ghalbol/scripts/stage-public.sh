@@ -100,12 +100,8 @@ mkdir -p "$OUT/i18n" "$OUT/js" "$OUT/css"
 cp "$SITE"/translations/*.tsv "$OUT/i18n/"
 cp "$SITE/static/js/lang-nav.js" "$OUT/js/lang-nav.js"
 cp "$SITE/static/js/site-i18n.js" "$OUT/js/site-i18n.js"
-cp "$SITE/static/js/auth-nav.js" "$OUT/js/auth-nav.js"
-cp "$SITE/static/css/auth-nav.css" "$OUT/css/auth-nav.css"
+cp "$SITE/static/css/lang-nav.css" "$OUT/css/lang-nav.css"
 cp "$SITE/static/js/firebase-init.js" "$OUT/js/firebase-init.js"
-if [[ -f "$SITE/static/js/account.js" ]]; then
-  cp "$SITE/static/js/account.js" "$OUT/js/account.js"
-fi
 
 BUILD_ID="$(date -u +%Y%m%d%H%M%S)-$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo local)"
 INDEX="$OUT/index.html"
@@ -142,7 +138,6 @@ for html in \
   "$OUT/about/index.html" \
   "$OUT/data-deletion/index.html" \
   "$OUT/cancellation/index.html" \
-  "$OUT/account/index.html" \
   "$OUT/connect/index.html" \
   "$OUT/download/linux/index.html"; do
   if [[ ! -f "$html" ]]; then
@@ -152,7 +147,7 @@ for html in \
   if grep -q 'firebase-init\.js' "$html"; then
     sed -i -E "s#(/js/firebase-init\\.js)\\?v=[^\"]*#\\1?v=${BUILD_ID}#g; s#src=\"(/js/firebase-init\\.js)\"#src=\"\\1?v=${BUILD_ID}\"#" "$html"
   fi
-  for asset in auth-nav.js lang-nav.js site-i18n.js; do
+  for asset in lang-nav.js site-i18n.js; do
     if grep -q "$asset" "$html"; then
       sed -i -E "s#(/js/${asset})\\?v=[^\"]*#\\1?v=${BUILD_ID}#g; s#src=\"(/js/${asset})\"#src=\"\\1?v=${BUILD_ID}\"#" "$html"
     fi
@@ -173,7 +168,6 @@ for html in "$INDEX" \
   "$OUT/about/index.html" \
   "$OUT/data-deletion/index.html" \
   "$OUT/cancellation/index.html" \
-  "$OUT/account/index.html" \
   "$OUT/connect/index.html" \
   "$OUT/download/linux/index.html"; do
   sed -i -E "s#(https://ghalbol\\.com/media/link-preview\\.jpg)(\\?v=[0-9a-f]+)?\"#\\1?v=${PREVIEW_V}\"#g" "$html"
@@ -194,16 +188,8 @@ if [[ ! -f "$OUT/.well-known/assetlinks.json" ]]; then
   echo "error: missing $OUT/.well-known/assetlinks.json" >&2
   exit 1
 fi
-if [[ ! -f "$OUT/js/site-i18n.js" || ! -f "$OUT/js/lang-nav.js" || ! -f "$OUT/js/auth-nav.js" ]]; then
-  echo "error: missing lang-nav.js, site-i18n.js, or auth-nav.js in $OUT/js" >&2
-  exit 1
-fi
-if ! grep -q 'firebase-init.js' "$OUT/index.html"; then
-  echo "error: wasm shell missing firebase-init.js" >&2
-  exit 1
-fi
-if ! grep -q 'auth-nav.js' "$OUT/index.html"; then
-  echo "error: wasm shell missing auth-nav.js" >&2
+if [[ ! -f "$OUT/js/site-i18n.js" || ! -f "$OUT/js/lang-nav.js" ]]; then
+  echo "error: missing lang-nav.js or site-i18n.js in $OUT/js" >&2
   exit 1
 fi
 

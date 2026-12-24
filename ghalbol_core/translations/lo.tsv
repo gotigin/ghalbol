@@ -407,3 +407,6 @@ problem_body	ລາຍງານບອກວ່າແອັບຂັດຂ້ອ�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ເປີດຢູ່ — ທ່ານຮັບຂໍ້ຄວາມ ແລະ ສາຍໂທໄດ້
+
+# ——— First start ———
+first_start_note	ກຳລັງ​ກຽມ​ແອັບ ຈຳເປັນ​ສະເພາະ​ຫຼັງ​ຈາກ​ຕິດຕັ້ງ​ຫຼື​ອັບເດດ​ເທົ່າ​ນັ້ນ

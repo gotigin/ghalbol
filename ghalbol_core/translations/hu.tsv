@@ -407,3 +407,6 @@ problem_body	A jelentés megmondja, hol hibázott az alkalmazás. Nincsenek benn
 
 # ——— Android: the notice of the background service ———
 notify_on	A Ghal Bol be van kapcsolva — fogadhat üzeneteket és hívásokat
+
+# ——— First start ———
+first_start_note	Az alkalmazás előkészítése folyik. Erre csak telepítés vagy frissítés után van szükség.

@@ -407,3 +407,6 @@ problem_body	Akụkọ ahụ na-ekwu ebe ngwa ahụ dara. O nweghị ozi, aha ma
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol na-arụ ọrụ — ị nwere ike ịnata ozi na oku
+
+# ——— First start ———
+first_start_note	A na-akwadebe ngwa ahụ. A na-achọ nke a naanị mgbe etinyechara ma ọ bụ melitechara ya.

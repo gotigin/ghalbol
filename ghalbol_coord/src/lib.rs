@@ -13,6 +13,7 @@ pub mod identity;
 mod json_extract;
 mod limits;
 mod presence;
+pub mod relay;
 mod routes;
 mod session;
 

@@ -6,18 +6,14 @@ nav_messenger	Mesager
 nav_linux	Linux
 privacy	Confidențialitate
 nav_play	Play Store
-login	Autentificare
 play	Play
 home	Acasă
-account	Cont
-logout	Deconectare
 terms	Termeni
 support	Asistență
 data_deletion	Ștergerea datelor
 cancellation	Anulare
 about	Despre
 back_home	Înapoi acasă
-anonymous	Anonim
 home_title	Ghal Bol — mesager cifrat
 hero_title	Chat cifrat, al tău.
 hero_lede	Text 1:1 și apeluri voce/video — fără număr de telefon; cheile și transcrierile pe dispozitivul tău.
@@ -26,24 +22,21 @@ cta_play	Ia-l de pe Play
 hero_alt	Ghal Bol: în timp real, privat, mesaje și apeluri direct între dispozitive
 product_eyebrow	Produs
 product_title	Mesagerul Ghal Bol
-product_lead	Produsul care apare sub marca Ghal Bol — text cifrat direct între dispozitive, confirmări de livrare și de citire și apeluri native de voce și video între cei care sunt online. Numele public al aplicației este Ghal Bol (com.ghalbol).
 feat_e2e_title	Chat de la un capăt la altul
 feat_e2e_body	Mesajele sunt sigilate pe dispozitivul tău. Cutia de livrare ține doar text cifrat opac până când destinatarul confirmă.
 feat_call_title	Apeluri voce și video
-feat_call_body	Apelurile se leagă direct pe LAN când se poate, altfel printr-un pod ușor de coordonare care nu decriptează niciodată media.
+feat_call_body	Apelurile se leagă direct când se poate, altfel printr-un pod ușor de coordonare care nu decriptează niciodată media.
 feat_id_title	Identitatea deținută de dispozitiv
 feat_id_body	Fiecare instalare creează o identitate criptografică locală. Invitație cu QR sau link — fără număr de telefon și fără autentificare socială.
 cta_google_play	Google Play
 cta_linux_dl	Descărcare Linux
 invite_eyebrow	Ghal Bol · Invitații
 invite_band_title	O scanare. Conectare când ești online.
-invite_lead	Oaspetele scanează QR-ul gazdei (sau deschide un link de invitație). Oaspetele păstrează cheia publică a gazdei și sună. QR de ambele părți nu e niciodată necesar.
 invite_step1	Împarte linkul https://ghalbol.com/connect/… sau QR-ul din Invită în Ghal Bol.
 invite_step2	Celălalt îl deschide în Ghal Bol (sau instalează mai întâi din Play sau Linux).
-invite_step3	Când amândoi sunt accesibili, chatul și apelurile se conectează — pentru apeluri, căile LAN și WAN merg în paralel.
+invite_step3	Când amândoi sunt accesibili, chatul și apelurile se conectează.
 plat_eyebrow	Ghal Bol · Platforme
 plat_title	Azi Android și Linux
-plat_lead	Pachetele Windows se construiesc din același spațiu de lucru. Descărcarea publică de pe acest site este pachetul desktop Linux; Android apare pe Google Play ca com.ghalbol.
 plat_android	Android
 plat_android_body	Instalează Ghal Bol din Play. App Links verificate deschid invitațiile direct în aplicație când se poate.
 cta_open_play	Deschide Play Store
@@ -70,51 +63,9 @@ copy_done	{label} copiat
 copy_prompt	Copiază acest {label}
 label_web	Link web
 label_app	Linkul aplicației
-acct_page_title	Cont — Ghal Bol
-acct_home_aria	Pagina de start Ghal Bol
-acct_nav_aria	Principal
-acct_lede	Autentifică-te pentru Ghal Bol. Toate opțiunile — e-mail, Google, Microsoft, GitHub sau telefon.
-acct_continue_with	Continuă cu e-mailul, un furnizor sau telefonul.
-email	E-mail
-acct_name_optional	Nume (opțional)
-acct_password	Parolă
-acct_continue	Continuă
-acct_or_continue	sau continuă cu
-acct_federated	Autentificare federată
-acct_phone	Telefon
-acct_mobile	Număr de mobil
-acct_phone_placeholder	+91…
-acct_send_sms	Trimite codul prin SMS
-acct_sms_code	Cod SMS
-acct_confirm_code	Confirmă codul
-acct_signed_in	Autentificat
-acct_signed_in_as	Autentificat ca
-acct_status_label	Stare
-acct_resend_verify	Retrimite e-mailul de verificare
-acct_sign_out	Deconectare
-err_invalid_email	Introdu o adresă de e-mail validă.
-err_weak_password	Folosește o parolă de cel puțin 6 caractere.
-err_wrong_password	Parolă greșită.
-err_invalid_credential	E-mailul sau parola sunt greșite.
-err_popup_closed	Fereastra de autentificare a fost închisă.
-err_cancelled	Autentificarea a fost anulată.
-err_unauthorized_domain	Acest domeniu nu este autorizat pentru Firebase Auth.
-err_not_allowed	Această metodă de autentificare nu este încă activată.
-err_too_many	Prea multe încercări. Încearcă din nou mai târziu.
-err_invalid_phone	Folosește numărul de telefon complet, cu prefixul țării (de ex. +91…).
-err_bad_code	Codul SMS e greșit sau a expirat.
-err_generic	Ceva n-a mers bine.
-acct_no_email	(fără e-mail)
-acct_email_verified	E-mail verificat
-acct_email_unverified	E-mailul nu e încă verificat — verifică-ți căsuța de e-mail
-acct_phone_signed_in	Autentificat cu telefonul
-acct_you_are_in	Ești autentificat.
-acct_verify_sent	E-mailul de verificare a fost trimis — verifică-ți căsuța de e-mail
 notfound_title	Pagina nu a fost găsită — Ghal Bol
 notfound_h1	Pagina nu a fost găsită
 notfound_body	La această adresă nu este nimic. Un link de invitație arată așa: ghalbol.com/connect/… — verifică să fi fost copiat întreg.
-acct_auth_timeout	Nu s-au putut accesa serviciile de autentificare. Verifică-ți conexiunea la internet și reîncarcă pagina.
-acct_sms_expired	Sesiunea SMS a expirat — solicită un cod nou.
 lang_search_placeholder	Caută printre {n} limbi…
 lang_search_label	Căutare limbi
 lang_no_match	Nicio limbă nu se potrivește

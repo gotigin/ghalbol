@@ -385,3 +385,6 @@ problem_body	অ্যাপটি কোথায় ব্যর্থ হয�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol চালু আছে — আপনি বার্তা ও কল পেতে পারেন
+
+# ——— First start ———
+first_start_note	অ্যাপটি প্রস্তুত হচ্ছে। এটি শুধু ইনস্টল বা আপডেটের পরে দরকার হয়।

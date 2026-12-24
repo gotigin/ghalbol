@@ -62,6 +62,7 @@ impl App {
     }
 
     /// The rows of the ⋮ menu that are only for a contact: rename, remove, and "Hide my address".
+    /// "Add" is only for the others.
     /// People outside the contacts never see the address, so there is nothing to switch for them.
     pub(crate) fn sync_contact_rows(&mut self, cx: &mut Cx) {
         let contact = self.roster_entry_of(&self.open_peer).filter(|r| r.is_known);
@@ -72,6 +73,9 @@ impl App {
         ] {
             self.ui.widget(cx, id).set_visible(cx, contact.is_some());
         }
+        self.ui
+            .widget(cx, ids!(menu_add_button))
+            .set_visible(cx, contact.is_none());
         if let Some(c) = contact {
             self.ui
                 .check_box(cx, ids!(contact_hide_address_switch))

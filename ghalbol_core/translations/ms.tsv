@@ -385,3 +385,6 @@ problem_body	Laporan menyatakan di mana aplikasi gagal. Tiada mesej, nama atau k
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol dihidupkan — anda boleh menerima mesej dan panggilan
+
+# ——— First start ———
+first_start_note	Apl sedang disediakan. Ini hanya perlu selepas pemasangan atau kemas kini.

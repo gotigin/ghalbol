@@ -385,3 +385,6 @@ problem_body	رپورٽ ٻڌائي ٿي ته ايپ ڪٿي ناڪام ٿي. ان
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol هلي رهيو آهي — اوهان کي پيغام ۽ ڪالون ملي سگهن ٿيون
+
+# ——— First start ———
+first_start_note	ايپ تيار ٿي رهي آهي. اهو صرف انسٽال يا اپڊيٽ کان پوءِ گهربل آهي.

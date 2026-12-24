@@ -6,18 +6,14 @@ nav_messenger	پیام‌رسان
 nav_linux	Linux
 privacy	حریم خصوصی
 nav_play	Play Store
-login	ورود
 play	Play
 home	خانه
-account	حساب
-logout	خروج
 terms	شرایط
 support	پشتیبانی
 data_deletion	حذف داده‌ها
 cancellation	لغو
 about	درباره
 back_home	بازگشت به خانه
-anonymous	ناشناس
 home_title	Ghal Bol — پیام‌رسان رمزشده
 hero_title	گفت‌وگوی رمزشده که مال شماست.
 hero_lede	متن ۱:۱ و تماس صوتی/تصویری — بدون شمارهٔ تلفن؛ کلیدها و رونوشت‌ها روی دستگاه شما.
@@ -26,24 +22,21 @@ cta_play	از Play بگیرید
 hero_alt	Ghal Bol: بی‌درنگ، خصوصی، پیام و تماس مستقیم میان دستگاه‌ها
 product_eyebrow	محصول
 product_title	پیام‌رسان Ghal Bol
-product_lead	محصولی که زیر نشان Ghal Bol منتشر می‌شود — متن رمزشدهٔ مستقیم میان دستگاه‌ها، رسید تحویل و خواندن، و تماس صوتی/تصویری بومی میان همتایان آنلاین. نام عمومی اپ Ghal Bol (com.ghalbol) است.
 feat_e2e_title	گفت‌وگو از سر تا سر
 feat_e2e_body	پیام‌ها روی دستگاه شما مُهر می‌شوند. صندوق تحویل تا وقتی گیرنده تأیید کند فقط متن رمزِ مات نگه می‌دارد.
 feat_call_title	تماس صوتی و تصویری
-feat_call_body	تماس‌ها هرگاه ممکن باشد روی LAN مستقیم وصل می‌شوند، وگرنه از پل هماهنگی سبکی که هرگز رسانه را رمزگشایی نمی‌کند.
+feat_call_body	تماس‌ها هرگاه ممکن باشد مستقیم وصل می‌شوند، وگرنه از پل هماهنگی سبکی که هرگز رسانه را رمزگشایی نمی‌کند.
 feat_id_title	هویتِ خودِ دستگاه
 feat_id_body	هر نصب یک هویت رمزنگاری محلی می‌سازد. دعوت با QR یا پیوند — بدون شمارهٔ تلفن یا ورود اجتماعی.
 cta_google_play	Google Play
 cta_linux_dl	بارگیری Linux
 invite_eyebrow	Ghal Bol · دعوت‌ها
 invite_band_title	یک بار اسکن. وصل شدن وقتی آنلاین هستید.
-invite_lead	مهمان QR میزبان را اسکن می‌کند (یا پیوند دعوت را باز می‌کند). مهمان کلید عمومی میزبان را نگه می‌دارد و شماره‌گیری می‌کند. QR دو طرف هرگز لازم نیست.
 invite_step1	پیوند https://ghalbol.com/connect/… یا QR را از دعوت در Ghal Bol هم‌رسانی کنید.
 invite_step2	طرف دیگر آن را در Ghal Bol باز می‌کند (یا نخست از Play یا Linux نصب می‌کند).
-invite_step3	وقتی هر دو در دسترس باشند، گفت‌وگو و تماس وصل می‌شوند — برای تماس مسیرهای LAN و WAN هم‌زمان پیش می‌روند.
+invite_step3	وقتی هر دو در دسترس باشند، گفت‌وگو و تماس وصل می‌شوند.
 plat_eyebrow	Ghal Bol · سکّوها
 plat_title	امروز Android و Linux
-plat_lead	بسته‌های Windows از همان فضای کار ساخته می‌شوند. بارگیری عمومی این سایت بستهٔ دسکتاپ Linux است؛ Android در Google Play با نام com.ghalbol منتشر می‌شود.
 plat_android	Android
 plat_android_body	Ghal Bol را از Play نصب کنید. App Links تأییدشده در صورت امکان دعوت‌ها را مستقیم در اپ باز می‌کنند.
 cta_open_play	Play Store را باز کنید
@@ -70,51 +63,9 @@ copy_done	{label} کپی شد
 copy_prompt	این {label} را کپی کنید
 label_web	پیوند وب
 label_app	پیوند اپ
-acct_page_title	حساب — Ghal Bol
-acct_home_aria	خانهٔ Ghal Bol
-acct_nav_aria	اصلی
-acct_lede	برای Ghal Bol وارد شوید. همهٔ گزینه‌ها — ایمیل، Google، Microsoft، GitHub یا تلفن.
-acct_continue_with	با ایمیل، یک ارائه‌دهنده یا تلفن ادامه دهید.
-email	ایمیل
-acct_name_optional	نام (اختیاری)
-acct_password	گذرواژه
-acct_continue	ادامه
-acct_or_continue	یا ادامه با
-acct_federated	ورود فدرال
-acct_phone	تلفن
-acct_mobile	شماره موبایل
-acct_phone_placeholder	+91…
-acct_send_sms	ارسال کد پیامکی
-acct_sms_code	کد پیامکی
-acct_confirm_code	تأیید کد
-acct_signed_in	وارد شده
-acct_signed_in_as	وارد شده با نام
-acct_status_label	وضعیت
-acct_resend_verify	ارسال دوباره ایمیل تأیید
-acct_sign_out	خروج
-err_invalid_email	یک نشانی ایمیل معتبر وارد کنید.
-err_weak_password	گذرواژه‌ای با دست‌کم 6 نویسه به کار ببرید.
-err_wrong_password	گذرواژه نادرست است.
-err_invalid_credential	ایمیل یا گذرواژه نادرست است.
-err_popup_closed	پنجره ورود بسته شد.
-err_cancelled	ورود لغو شد.
-err_unauthorized_domain	این دامنه برای Firebase Auth مجاز نیست.
-err_not_allowed	این روش ورود هنوز فعال نشده است.
-err_too_many	تلاش‌ها بیش از حد است. بعداً دوباره امتحان کنید.
-err_invalid_phone	شماره تلفن کامل با کد کشور به کار ببرید (مثلاً +91…).
-err_bad_code	این کد پیامکی نادرست یا منقضی است.
-err_generic	مشکلی پیش آمد.
-acct_no_email	(بدون ایمیل)
-acct_email_verified	ایمیل تأیید شد
-acct_email_unverified	ایمیل هنوز تأیید نشده — صندوق ورودی را بررسی کنید
-acct_phone_signed_in	با تلفن وارد شده
-acct_you_are_in	وارد شده‌اید.
-acct_verify_sent	ایمیل تأیید فرستاده شد — صندوق ورودی را بررسی کنید
 notfound_title	صفحه پیدا نشد — Ghal Bol
 notfound_h1	صفحه پیدا نشد
 notfound_body	در این نشانی چیزی نیست. پیوند دعوت این‌گونه است: ghalbol.com/connect/… — بررسی کنید کامل کپی شده باشد.
-acct_auth_timeout	دسترسی به خدمات ورود ممکن نشد. اتصال اینترنت خود را بررسی کنید و صفحه را بازخوانی کنید.
-acct_sms_expired	نشست پیامک منقضی شد — کد جدید درخواست کنید.
 lang_search_placeholder	جستجو در {n} زبان…
 lang_search_label	جستجوی زبان‌ها
 lang_no_match	هیچ زبانی پیدا نشد

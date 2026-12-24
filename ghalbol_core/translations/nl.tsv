@@ -385,3 +385,6 @@ problem_body	Het rapport zegt waar de app is vastgelopen. Er staan geen berichte
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol staat aan — je kunt berichten en oproepen ontvangen
+
+# ——— First start ———
+first_start_note	De app wordt klaargemaakt. Dit is alleen nodig na het installeren of bijwerken.

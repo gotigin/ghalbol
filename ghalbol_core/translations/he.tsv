@@ -407,3 +407,6 @@ problem_body	הדוח אומר היכן האפליקציה נכשלה. אין ב
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol פועל — אפשר לקבל הודעות ושיחות
+
+# ——— First start ———
+first_start_note	האפליקציה מתכוננת. זה נדרש רק אחרי התקנה או עדכון.

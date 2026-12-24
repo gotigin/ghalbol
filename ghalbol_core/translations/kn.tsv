@@ -385,3 +385,6 @@ problem_body	ಆ್ಯಪ್ ಎಲ್ಲಿ ವಿಫಲವಾಯಿತು ಎ�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ಚಾಲನೆಯಲ್ಲಿದೆ — ನೀವು ಸಂದೇಶ ಮತ್ತು ಕರೆಗಳನ್ನು ಸ್ವೀಕರಿಸಬಹುದು
+
+# ——— First start ———
+first_start_note	ಆ್ಯಪ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ. ಇದು ಇನ್‌ಸ್ಟಾಲ್ ಅಥವಾ ಅಪ್‌ಡೇಟ್ ಮಾಡಿದ ನಂತರ ಮಾತ್ರ ಬೇಕಾಗುತ್ತದೆ.

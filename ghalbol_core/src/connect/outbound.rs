@@ -484,7 +484,8 @@ async fn process_one(
 }
 
 /// Reach the peer of a call over the internet: public TCP first, then the coord bridge.
-/// Returns when a session is up or nothing worked.
+/// Returns when a session is up or nothing worked, and at once while another task already opens
+/// one: what waits for the peer goes out on that.
 pub(crate) async fn open_wan_session(
     reg: Arc<PeerSessionRegistry>,
     sess: Arc<SessionState>,
@@ -494,6 +495,10 @@ pub(crate) async fn open_wan_session(
     peer_hex: String,
     cid: String,
 ) {
+    let Some(_opening) = sess.begin_wan_opening(&pw) else {
+        native_log::info("connect", format!("already connecting, call_id={cid} waits for it"));
+        return;
+    };
     // Call intent beats 404 backoff (TRANSPORT.md scale invariant).
     crate::coord_runtime::clear_coord_lookup_backoff_for_pk(&peer_hex);
 

@@ -2,6 +2,7 @@
 use makepad_widgets::*;
 use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, RosterEntry};
+use crate::app_call::AfterQuestion;
 use crate::App;
 use crate::app_message::Fresh;
 use crate::chat_helpers::*;
@@ -277,6 +278,9 @@ impl App {
         // The microphone is the call's: a note would also be heard by the other person.
         if self.call_open {
             self.show_chat_error(cx, i18n::tr("msg_microphone_unavailable"));
+            return;
+        }
+        if self.ask_first(true, false, AfterQuestion::VoiceNote) {
             return;
         }
         match host::voice_note_toggle() {
@@ -1588,11 +1592,27 @@ impl App {
     }
 
     /// The camera has one user: a video call keeps it.
-    pub(crate) fn start_qr_scan(&self) -> Result<(), String> {
+    pub(crate) fn start_qr_scan(&mut self) -> Result<(), String> {
         if self.call_open && self.call.view.video {
             return Err(i18n::tr("err_camera"));
         }
+        if self.ask_first(false, true, AfterQuestion::Scan) {
+            return Ok(());
+        }
         host::start_qr_scan()
+    }
+
+    /// The open scan page says what to do, or why there is no picture.
+    pub(crate) fn show_scan(&mut self, cx: &mut Cx, started: Result<(), String>) {
+        let msg = match started {
+            Ok(()) => i18n::tr("msg_point_camera"),
+            Err(e) => i18n::shown_error(&e),
+        };
+        script_eval!(cx, {
+            mod.state.sheet_body = #(msg.clone())
+            ui.sheet_copy.render()
+        });
+        self.sync_sheet_body_text(cx, &msg);
     }
 
     pub(crate) fn end_qr_scan_ui(&mut self) {

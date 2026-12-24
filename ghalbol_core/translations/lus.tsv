@@ -407,3 +407,6 @@ problem_body	App-in khawiah nge a tlin loh tih report hian a sawi. Thuchah, hmin
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol a nung — thuchah leh call i dawng thei
+
+# ——— First start ———
+first_start_note	App buatsaih mek a ni. Hei hi install emaw update zawh chauhin a ngai.

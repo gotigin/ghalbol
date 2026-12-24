@@ -34,7 +34,7 @@ use std::collections::HashMap;
 use makepad_widgets::*;
 
 use ghalbol_core::host::{self, UnlockedSession};
-use app_call::CallScreen;
+use app_call::{AfterQuestion, CallScreen};
 use hub_history::*;
 use env_load::*;
 
@@ -165,6 +165,9 @@ pub struct App {
     speaker_on: bool,
     #[rust]
     call_open: bool,
+    /// What goes on once Android's question about the microphone or camera is answered.
+    #[rust]
+    after_question: Option<AfterQuestion>,
     #[rust]
     call: CallScreen,
     /// Touch that may be dragging a horizontal button strip.
@@ -399,7 +402,6 @@ impl App {
             self.algorithm = "secp256k1".into();
             #[cfg(not(target_os = "android"))]
             ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
-            self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);
             self.speaker_on = true;
             self.roster_ver = u64::MAX;
             #[cfg(target_os = "android")]
@@ -411,10 +413,10 @@ impl App {
                     // The data directory is known only now.
                     ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
                 }
-                host::ask_android_permissions();
             }
-            // After the Android context: the language also writes the restart
-            // notice's words for the Java receiver.
+            // After the Android context: the choice is read from the data directory,
+            // and the language also writes the restart notice's words for the Java receiver.
+            self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);
             i18n::set_lang(&self.lang);
             if self.pending_invite.is_empty() {
                 if let Some(url) = host::take_view_invite() {
@@ -558,6 +560,9 @@ impl App {
                 }
             }
             _ => {}
+        }
+        if let Event::PermissionResult(_) = event {
+            self.question_answered(cx);
         }
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());

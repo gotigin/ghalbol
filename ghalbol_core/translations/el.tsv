@@ -407,3 +407,6 @@ problem_body	Η αναφορά λέει πού απέτυχε η εφαρμογ�
 
 # ——— Android: the notice of the background service ———
 notify_on	Το Ghal Bol λειτουργεί — μπορείτε να λαμβάνετε μηνύματα και κλήσεις
+
+# ——— First start ———
+first_start_note	Η εφαρμογή ετοιμάζεται. Αυτό χρειάζεται μόνο μετά την εγκατάσταση ή μια ενημέρωση.

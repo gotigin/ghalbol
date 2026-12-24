@@ -407,3 +407,6 @@ problem_body	Warbixintu waxay sheegaysaa meesha uu app-ku ku fashilmay. Kuma jir
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol wuu shidan yahay — waad heli kartaa farriimo iyo wicitaanno
+
+# ——— First start ———
+first_start_note	App-ka waa la diyaarinayaa. Tani waxay lagama maarmaan tahay oo keliya kadib rakibidda ama cusboonaysiinta.

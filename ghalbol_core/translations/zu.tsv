@@ -407,3 +407,6 @@ problem_body	Umbiko usho lapho uhlelo luhluleke khona. Awunamilayezo, magama nom
 
 # ——— Android: the notice of the background service ———
 notify_on	I-Ghal Bol ivuliwe — ungathola imilayezo nezingcingo
+
+# ——— First start ———
+first_start_note	Uhlelo lokusebenza luyalungiswa. Lokhu kudingeka kuphela ngemva kokufaka noma ukubuyekeza.

@@ -385,3 +385,6 @@ problem_body	Der Bericht sagt, wo die App versagt hat. Er enthält keine Nachric
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ist an — Sie können Nachrichten und Anrufe empfangen
+
+# ——— First start ———
+first_start_note	Die App wird vorbereitet. Das ist nur nach dem Installieren oder Aktualisieren nötig.

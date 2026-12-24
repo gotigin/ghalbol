@@ -407,3 +407,6 @@ problem_body	Txostenak aplikazioak non huts egin duen esaten du. Ez dauka mezuri
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol piztuta dago — mezuak eta deiak jaso ditzakezu
+
+# ——— First start ———
+first_start_note	Aplikazioa prestatzen ari da. Instalatu edo eguneratu ondoren bakarrik behar da.

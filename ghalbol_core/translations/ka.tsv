@@ -407,3 +407,6 @@ problem_body	ანგარიში აჩვენებს, სად შე
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ჩართულია — შეგიძლიათ მიიღოთ შეტყობინებები და ზარები
+
+# ——— First start ———
+first_start_note	აპი მზადდება. ეს საჭიროა მხოლოდ დაყენების ან განახლების შემდეგ.

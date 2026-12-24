@@ -407,3 +407,6 @@ problem_body	Հաշվետվությունը ցույց է տալիս, թե որ�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol-ը միացված է — կարող եք ստանալ հաղորդագրություններ և զանգեր
+
+# ——— First start ———
+first_start_note	Հավելվածը պատրաստվում է։ Սա անհրաժեշտ է միայն տեղադրումից կամ թարմացումից հետո։

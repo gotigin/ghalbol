@@ -407,3 +407,6 @@ problem_body	El informe dice dónde falló la aplicación. No contiene mensajes,
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol está activo: puedes recibir mensajes y llamadas
+
+# ——— First start ———
+first_start_note	Preparando la aplicación. Esto solo hace falta después de instalarla o actualizarla.

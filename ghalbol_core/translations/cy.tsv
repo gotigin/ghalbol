@@ -385,3 +385,6 @@ problem_body	Mae'r adroddiad yn dweud ble methodd yr ap. Nid oes ynddo negeseuon
 
 # ——— Android: the notice of the background service ———
 notify_on	Mae Ghal Bol ymlaen — gallwch dderbyn negeseuon a galwadau
+
+# ——— First start ———
+first_start_note	Mae'r ap yn cael ei baratoi. Dim ond ar ôl gosod neu ddiweddaru y mae angen hyn.

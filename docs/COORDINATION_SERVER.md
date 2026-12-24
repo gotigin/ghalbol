@@ -96,6 +96,33 @@ Summary:
 
 Bridge **`connect_url`** in JSON responses uses `GHALBOL_COORD_PUBLIC_URL` / `GHALBOL_COORD_BASE_URL` on the server (must match what clients use for HTTPS/WSS).
 
+### Bridged media over UDP
+
+The bridge is one ordered TCP stream, so one lost packet holds up everything behind it. The two sides
+of a paired bridge may therefore also send UDP packets to the first port of the
+[address service](#address-service-udp), and coord passes each one on to the other side unchanged
+([`relay.rs`](../ghalbol_coord/src/relay.rs), client
+[`call_relay.rs`](../ghalbol_core/src/call_relay.rs)). `relay_udp_port` in the bridge answers says
+that a server does this; apps and servers without it stay on the TCP bridge.
+
+- **Who:** only the two holders of a bridge's tokens, while the bridge is paired. A request carries an
+  id made from the token, a rising number, a cookie and an HMAC with the token. The first answer
+  brings the cookie for the sender's address and port; only a request that covers it takes the
+  place. Forged source addresses, recorded requests and strangers get nowhere.
+- **What the server sees:** the same as on the bridge. The apps run QUIC through it, with the
+  certificates pinned in the signed call signal. Packets and addresses are not logged. The two ids
+  differ, so they do not show who talks to whom.
+- **Limits:** at most one packet out for one in; answers (49 bytes) are shorter than requests (64).
+  700 KB/s per direction and 12.5 MB/s for all calls. Above 7.5 MB/s new bridges get no place here and
+  keep their media on TCP. Every join number counts once. `GHALBOL_BRIDGE_MAX_BYTES` counts both ways of
+  the bridge together. A peer's packet that looks like one of the server's own answers is dropped.
+- UDP on port 3478 is easier to recognise as a call than the bridge on 443. Where it is blocked,
+  media stays on the bridge.
+- The server must answer from the address that was asked, so give it one address per IP version.
+
+A slow receiver makes the bridge wait and the sender notice; the bridge closes only when nothing is
+taken for 20 seconds.
+
 ### Bridge limits (server env)
 
 | Parameter | Default | Env |
@@ -172,7 +199,7 @@ Development builds of the app already point at the local coord (`development.env
 
 ```bash
 GHALBOL_COORD_URLS=["https://coord.ghalbol.com"]
-COORD_URL=https://coord.ghalbol.com ./ghalbol_coord/deploy/smoke_coord.sh
+curl -fsS https://coord.ghalbol.com/health
 ```
 
 **nginx:** must proxy **`/v1/bridge/connect`** with WebSocket upgrade headers (`Upgrade`, `Connection`) on the same vhost as coord HTTP, or WSS dials fail with HTTP 400.
@@ -199,8 +226,8 @@ Routes: [`ghalbol_coord/src/routes.rs`](../ghalbol_coord/src/routes.rs).
 | POST | `/v1/heartbeat` | `{ "public_key_hex" }` + session | Refresh own `last_heartbeat` |
 | GET | `/v1/peers/{identity_wire}` | Path = identity wire (URL-encode `:` as `%3A`) + session | One online peer or **404** |
 | POST | `/v1/bridge/challenge` | `{ "caller_identity_wire" }` | Nonce for bridge request |
-| POST | `/v1/bridge/request` | `caller_identity_wire`, `peer_identity_wire`, `call_id`, `nonce_hex`, `signature_hex` | Create bridge; returns `bridge_id`, `token`, `connect_url` |
-| GET | `/v1/bridge/pending` | session; optional `?identity_wire=` must be the caller's own | Incoming bridge offers |
+| POST | `/v1/bridge/request` | `caller_identity_wire`, `peer_identity_wire`, `call_id`, `nonce_hex`, `signature_hex` | Create bridge; returns `bridge_id`, `token`, `connect_url`, `relay_udp_port` |
+| GET | `/v1/bridge/pending` | session; optional `?identity_wire=` must be the caller's own | Incoming bridge offers. With `?wait=<seconds>` (at most 50) the answer comes when there is an offer or the time is over (`waited: true`) |
 | GET | `/v1/bridge/connect` | `?bridge_id=&token=` | **WebSocket upgrade** — opaque byte pipe |
 | GET | `/internal/online` | — | Number of peers online, for the operator on the server itself; **404** through nginx |
 
@@ -234,7 +261,7 @@ Register and bridge challenges are stored separately. Repeating a challenge requ
 | `GHALBOL_COORD_PRESENCE_TTL_SECS` | Offline threshold (default 90 s) |
 | `GHALBOL_COORD_REQUIRE_SESSION` | `1` (default): lookup, heartbeat and pending offers need a session; `0`: old apps may do without |
 | `GHALBOL_COORD_PURGE_INTERVAL_SECS` | Background purge (default 30 s) |
-| `GHALBOL_COORD_ADDR_PORTS` | UDP ports of the address service (default `3478,3479`; empty: off) |
+| `GHALBOL_COORD_ADDR_PORTS` | UDP ports of the address service (default `3478,3479`; empty: off). The first also carries [bridged media](#bridged-media-over-udp) |
 | `GHALBOL_COORD_PUBLIC_URL` / `GHALBOL_COORD_BASE_URL` | Public base for `connect_url` in bridge JSON (default `https://coord.ghalbol.com` — always set it; clients refuse a `connect_url` on another host) |
 | `GHALBOL_BRIDGE_*` | Bridge limits (table above) |
 
@@ -259,7 +286,7 @@ Deploy walkthrough: [ghalbol_coord/deploy/README.md](../ghalbol_coord/deploy/REA
 
 1. Coord process running (`ghalbol-coord` systemd unit on the GCP VM).
 2. `curl -s https://…/health | jq` — `database: true`, `bridge: true`.
-3. Smoke: `COORD_URL=… ./ghalbol_coord/deploy/smoke_coord.sh`.
+3. Before a deploy, smoke test on a local coord: `COORD_URL=http://127.0.0.1:18865 ./ghalbol_coord/deploy/smoke_coord.sh`.
 4. App rebuilt with correct `GHALBOL_COORD_URLS`; unlock → `start_network`.
 5. WSS reaches `/v1/bridge/connect` through nginx.
 

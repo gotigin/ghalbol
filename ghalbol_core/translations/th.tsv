@@ -407,3 +407,6 @@ problem_body	รายงานบอกว่าแอปขัดข้อง�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol เปิดอยู่ — คุณรับข้อความและสายโทรได้
+
+# ——— First start ———
+first_start_note	กำลัง​เตรียม​แอป จำเป็น​เฉพาะ​หลัง​ติดตั้ง​หรือ​อัปเดต​เท่านั้น

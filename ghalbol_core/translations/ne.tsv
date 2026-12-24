@@ -407,3 +407,6 @@ problem_body	एप कहाँ बिग्रियो भन्ने रि
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol चालु छ — तपाईं सन्देश र कल पाउन सक्नुहुन्छ
+
+# ——— First start ———
+first_start_note	एप तयार हुँदै छ। यो इन्स्टल वा अपडेट गरेपछि मात्र चाहिन्छ।

@@ -6,18 +6,14 @@ nav_messenger	通訊
 nav_linux	Linux
 privacy	隱私權
 nav_play	Play 商店
-login	登入
 play	Play
 home	首頁
-account	帳戶
-logout	登出
 terms	條款
 support	支援
 data_deletion	資料刪除
 cancellation	取消政策
 about	關於
 back_home	返回首頁
-anonymous	匿名
 home_title	Ghal Bol — 加密通訊
 hero_title	屬於你的加密聊天。
 hero_lede	1:1 文字以及語音和視訊通話——無需手機號碼；金鑰和記錄留在你的裝置上。
@@ -26,24 +22,21 @@ cta_play	在 Play 取得
 hero_alt	Ghal Bol：即時、私密、裝置之間直接傳送的訊息和通話
 product_eyebrow	產品
 product_title	Ghal Bol 通訊
-product_lead	以 Ghal Bol 品牌發布的產品——裝置之間直接加密的文字、送達和已讀回執，以及線上對端之間的原生語音和視訊通話。公開的應用名稱是 Ghal Bol（com.ghalbol）。
 feat_e2e_title	端對端聊天
 feat_e2e_body	訊息在你的裝置上封存。投遞信箱只保存不透明的密文，直到接收方確認。
 feat_call_title	語音和視訊通話
-feat_call_body	通話盡可能在 LAN 上直接相連，否則經過一座從不解密媒體的輕量協調橋。
+feat_call_body	通話盡可能直接相連，否則經過一座從不解密媒體的輕量協調橋。
 feat_id_title	裝置自有身分
 feat_id_body	每次安裝都會建立本機加密身分。用 QR 或連結邀請——無需手機號碼，也無需社群帳號登入。
 cta_google_play	Google Play
 cta_linux_dl	Linux 下載
 invite_eyebrow	Ghal Bol · 邀請
 invite_band_title	掃一次。上線後再連接。
-invite_lead	訪客掃描主人的 QR（或開啟邀請連結）。訪客保存主人的公開金鑰並撥出。從不要求雙方都出示 QR。
 invite_step1	從 Ghal Bol 的邀請裡分享你的 https://ghalbol.com/connect/… 連結或 QR。
 invite_step2	對方在 Ghal Bol 中開啟（或先從 Play 或 Linux 安裝）。
-invite_step3	雙方都可達時，聊天和通話就會連上——通話時 LAN 與 WAN 路徑並行。
+invite_step3	雙方都可達時，聊天和通話就會連上。
 plat_eyebrow	Ghal Bol · 平臺
 plat_title	目前有 Android 和 Linux
-plat_lead	Windows 安裝包從同一工作區構建。本站的公開下載是 Linux 桌面套件；Android 以 com.ghalbol 在 Google Play 上發布。
 plat_android	Android
 plat_android_body	從 Play 安裝 Ghal Bol。經核驗的 App Links 會在可以時把邀請直接開啟到應用裡。
 cta_open_play	開啟 Play 商店
@@ -70,51 +63,9 @@ copy_done	已複製{label}
 copy_prompt	複製此{label}
 label_web	網頁連結
 label_app	應用連結
-acct_page_title	帳戶 — Ghal Bol
-acct_home_aria	Ghal Bol 首頁
-acct_nav_aria	主導覽
-acct_lede	登入 Ghal Bol。全部方式——電子郵件、Google、Microsoft、GitHub 或手機。
-acct_continue_with	透過電子郵件、第三方帳戶或手機繼續。
-email	電子郵件
-acct_name_optional	姓名（選填）
-acct_password	密碼
-acct_continue	繼續
-acct_or_continue	或透過以下方式繼續
-acct_federated	聯合登入
-acct_phone	電話
-acct_mobile	手機號碼
-acct_phone_placeholder	+91…
-acct_send_sms	傳送簡訊驗證碼
-acct_sms_code	簡訊驗證碼
-acct_confirm_code	確認驗證碼
-acct_signed_in	已登入
-acct_signed_in_as	目前登入的帳戶
-acct_status_label	狀態
-acct_resend_verify	重新寄送驗證信
-acct_sign_out	登出
-err_invalid_email	請輸入有效的電子郵件地址。
-err_weak_password	密碼至少需要 6 個字元。
-err_wrong_password	密碼錯誤。
-err_invalid_credential	電子郵件或密碼錯誤。
-err_popup_closed	登入視窗已關閉。
-err_cancelled	登入已取消。
-err_unauthorized_domain	此網域未獲 Firebase Auth 授權。
-err_not_allowed	該登入方式尚未啟用。
-err_too_many	嘗試次數過多，請稍後再試。
-err_invalid_phone	請輸入含國碼的完整電話號碼（例如 +91…）。
-err_bad_code	該簡訊驗證碼錯誤或已過期。
-err_generic	發生了一些問題。
-acct_no_email	（沒有電子郵件）
-acct_email_verified	電子郵件已驗證
-acct_email_unverified	電子郵件尚未驗證——請查看收件匣
-acct_phone_signed_in	已透過手機登入
-acct_you_are_in	您已登入。
-acct_verify_sent	驗證郵件已寄出——請查看收件匣
 notfound_title	找不到頁面 — Ghal Bol
 notfound_h1	找不到頁面
 notfound_body	這個位址上什麼也沒有。邀請連結形如 ghalbol.com/connect/…——請確認已完整複製。
-acct_auth_timeout	無法連線至登入服務。請檢查網路連線並重新整理頁面。
-acct_sms_expired	簡訊工作階段已過期，請重新索取驗證碼。
 lang_search_placeholder	搜尋 {n} 種語言…
 lang_search_label	搜尋語言
 lang_no_match	沒有符合的結果

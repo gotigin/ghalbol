@@ -407,3 +407,6 @@ problem_body	Hlášení říká, kde aplikace selhala. Neobsahuje zprávy, jmén
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol je zapnutý — můžete přijímat zprávy a hovory
+
+# ——— First start ———
+first_start_note	Aplikace se připravuje. Je to potřeba jen po instalaci nebo aktualizaci.

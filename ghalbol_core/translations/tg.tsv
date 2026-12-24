@@ -385,3 +385,6 @@ problem_body	Гузориш мегӯяд, ки барнома дар куҷо а
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol фаъол аст — шумо метавонед паём ва занг гиред
+
+# ——— First start ———
+first_start_note	Барнома омода мешавад. Ин танҳо пас аз насб ё навсозӣ лозим аст.

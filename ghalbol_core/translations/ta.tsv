@@ -407,3 +407,6 @@ problem_body	செயலி எங்கே தோல்வியடைந்�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol இயங்குகிறது — செய்திகளையும் அழைப்புகளையும் பெறலாம்
+
+# ——— First start ———
+first_start_note	செயலி தயாராகிறது. நிறுவிய பிறகோ புதுப்பித்த பிறகோ மட்டுமே இது தேவை.

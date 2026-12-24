@@ -77,9 +77,10 @@ pub(super) fn lookup_backoff_map() -> &'static Mutex<HashMap<String, CoordLookup
     COORD_LOOKUP_BACKOFF.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
-/// Serializes unit tests that mutate the process-global lookup backoff map.
+/// Serializes unit tests that mutate the process-global lookup backoff map, or that a network change
+/// in another test would disturb.
 #[cfg(test)]
-pub(super) fn lookup_backoff_test_lock() -> std::sync::MutexGuard<'static, ()> {
+pub(crate) fn lookup_backoff_test_lock() -> std::sync::MutexGuard<'static, ()> {
     static LOCK: OnceLock<Mutex<()>> = OnceLock::new();
     let m = LOCK.get_or_init(|| Mutex::new(()));
     match m.lock() {

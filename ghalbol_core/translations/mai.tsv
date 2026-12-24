@@ -407,3 +407,6 @@ problem_body	रिपोर्ट बतबैत अछि जे ऐप क�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol चालू अछि — अहाँ संदेश आ कॉल पाबि सकैत छी
+
+# ——— First start ———
+first_start_note	ऐप तैयार भऽ रहल अछि। ई केवल इंस्टॉल वा अपडेटक बाद आवश्यक होइत अछि।

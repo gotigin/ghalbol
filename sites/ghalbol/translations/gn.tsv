@@ -6,18 +6,14 @@ nav_messenger	Ñe'ẽmondoha
 nav_linux	Linux
 privacy	Ñemigua
 nav_play	Play Store
-login	Eike
 play	Play
 home	Ñepyrũ
-account	Kuénta
-logout	Esẽ
 terms	Ñemboguata rape
 support	Ñepytyvõ
 data_deletion	Mba'ekuaarã mbogue
 cancellation	Jeheja rei
 about	Ore rehegua
 back_home	Ejevy ñepyrũme
-anonymous	Hera'ỹva
 home_title	Ghal Bol — ñe'ẽmondoha ñemi
 hero_title	Ñemongeta ñemi nde mba'éva.
 hero_lede	Jehaipy ha ñehenói ayvu/ta'ãngamýi 1:1 — ndaipóri papapy pumbyry, ñe'ẽñemi ha jehaipy oĩ nde mba'e'okápe.
@@ -26,24 +22,21 @@ cta_play	Egueru Play-pe
 hero_alt	Ghal Bol: ára pukukue, ñemi, marandu ha ñehenói mba'e'oka guive mba'e'okápe
 product_eyebrow	Mba'e
 product_title	Ñe'ẽmondoha Ghal Bol
-product_lead	Mba'e osẽva Ghal Bol terañemi guýpe — jehaipy ñemi mba'e'oka guive mba'e'okápe, kuatia ñeme'ẽ ha moñe'ẽ, ha ñehenói ayvu ha ta'ãngamýi tee umi oĩva ñandutípe apytépe. Téra opavavépe ojehecháva ha'e Ghal Bol (com.ghalbol).
 feat_e2e_title	Ñemongeta tembe'ýgui tembe'ýpe
 feat_e2e_body	Marandu oñemohenda nde mba'e'okápe. Kasilla ñeme'ẽ oguereko jehaipy ñemi ndojehechái peve ohupytyva omoneĩ.
 feat_call_title	Ñehenói ayvu ha ta'ãngamýi
-feat_call_body	Ñehenói ojoaju mba'e'oka guive mba'e'okápe LAN-pe ikatúramo, térã jepokuaa mbarete'ỹ rupive nomoĩri marandu.
+feat_call_body	Ñehenói ojoaju mba'e'oka guive mba'e'okápe ikatúramo, térã jepokuaa mbarete'ỹ rupive nomoĩri marandu.
 feat_id_title	Téra mba'e'oka mba'éva
 feat_id_body	Peteĩteĩ ñemoĩ omoheñói téra ñemi tendagua. Ehenói QR térã joaju rupive — ndaipóri papapy pumbyry térã jeike atyguasu.
 cta_google_play	Google Play
 cta_linux_dl	Linux ñemboguejy
 invite_eyebrow	Ghal Bol · Ñehenói
 invite_band_title	Ema'ẽ peteĩ jey. Ejuaju reime jave ñandutípe.
-invite_lead	Pehẽngue oma'ẽ pe QR pe motenondehára (térã oipe'a joaju ñehenói). Pehẽngue oñongatu pe ñe'ẽñemi opavavépe pe motenondehára ha ohenói. QR mokõive yképe araka'eve ndoikotevẽi.
 invite_step1	Emoherakuã nde joaju https://ghalbol.com/connect/… térã QR Ñehenóigui Ghal Bol-pe.
 invite_step2	Ha'ekuéra oipe'a Ghal Bol-pe (térã oñepyrũ omoĩ Play / Linux guive).
-invite_step3	Mokõive ojehupyty jave, ñemongeta ha ñehenói ojoaju — ñehenóipe tape LAN ha WAN oho jojaha.
+invite_step3	Mokõive ojehupyty jave, ñemongeta ha ñehenói ojoaju.
 plat_eyebrow	Ghal Bol · Tenda
 plat_title	Ko árape Android ha Linux
-plat_lead	Windows mbyaty ojejapo tenda mba'apo peteĩvagui. Ñemboguejy opavavépe ko tendápe ha'e Linux mesa mbyaty; Android osẽ Google Play-pe com.ghalbol ramo.
 plat_android	Android
 plat_android_body	Emoĩ Ghal Bol Play guive. App Links ojehechapyréva oipe'a ñehenói pya'e tembipuru'ípe ikatúramo.
 cta_open_play	Eipe'a Play Store
@@ -70,51 +63,9 @@ copy_done	{label} oñemonguatia
 copy_prompt	Emonguatia ko {label}
 label_web	Joaju ñanduti
 label_app	Joaju tembipuru'i
-acct_page_title	Kuénta — Ghal Bol
-acct_home_aria	Ñepyrũ Ghal Bol
-acct_nav_aria	Tenondegua
-acct_lede	Eike Ghal Bol peg̃uarã. Opa ojeporavóva — ñanduti veve, Google, Microsoft, GitHub, térã pumbyry.
-acct_continue_with	Eho tenonde ñandutiveve, me’ẽhára térã pumbyry rupive.
-email	Ñandutiveve
-acct_name_optional	Téra (reiporavóramo)
-acct_password	Ñe’ẽñemi
-acct_continue	Eho tenonde
-acct_or_continue	térã eho tenonde ko’ãva ndive
-acct_federated	Jeike ambue kuénta rupive
-acct_phone	Pumbyry
-acct_mobile	Pumbyry popegua papapy
-acct_phone_placeholder	+91…
-acct_send_sms	Emondo SMS papapy
-acct_sms_code	SMS papapy
-acct_confirm_code	Emoneĩ papapy
-acct_signed_in	Reike
-acct_signed_in_as	Reikéma ko kuénta rupive
-acct_status_label	Mba’éichapa oĩ
-acct_resend_verify	Emondo jey ñandutiveve ñemoneĩrã
-acct_sign_out	Esẽ
-err_invalid_email	Emoinge ñandutiveve oikóva.
-err_weak_password	Eiporu ñe’ẽñemi orekóva 6 tai sa’ivéramo.
-err_wrong_password	Ñe’ẽñemi ndaha’éi hekopete.
-err_invalid_credential	Ñandutiveve térã ñe’ẽñemi ndaha’éi hekopete.
-err_popup_closed	Jeike ovetã oñembotýma.
-err_cancelled	Jeike ojeheja rei.
-err_unauthorized_domain	Ko dominio noñemoneĩri Firebase Auth-pe g̃uarã.
-err_not_allowed	Upe jeike rape noñemyendýi gueteri.
-err_too_many	Heta ñeha’ã. Eha’ã jey upéi.
-err_invalid_phone	Eiporu pumbyry papapy henyhẽva tetã papapy ndive (techapyrã +91…).
-err_bad_code	Upe SMS papapy ndaha’éi hekopete térã opáma.
-err_generic	Oiko peteĩ mba’e vai.
-acct_no_email	(ndaipóri ñanduti veve)
-acct_email_verified	Ñandutiveve oñemoneĩma
-acct_email_unverified	Ñandutiveve noñemoneĩri gueteri — ehecha nde marandu ryru
-acct_phone_signed_in	Reike pumbyry rupive
-acct_you_are_in	Reikéma.
-acct_verify_sent	Oñemondo ñanduti veve ñemoneĩ — ehecha nde kasilla
 notfound_title	Ndojejuhúi kuatiarogue — Ghal Bol
 notfound_h1	Ndojejuhúi kuatiarogue
 notfound_body	Ndaipóri mba'eve ko tendápe. Joaju ñehenói ojehecha ghalbol.com/connect/…icha — ehecha oñemonguatiaha'e opaite.
-acct_auth_timeout	Ndaikatúi ojehupyty jeike mba’epytyvõ. Ehecha nde ñanduti ñembojoaju ha embopyahu ko kuatiarogue.
-acct_sms_expired	SMS jehecha opa — eju'i peteĩ código pyahu.
 lang_search_placeholder	Eheka {n} ñe’ẽ apytépe…
 lang_search_label	Eheka ñe’ẽ
 lang_no_match	Ndaipóri ojojoguáva

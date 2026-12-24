@@ -6,18 +6,14 @@ nav_messenger	Mensahero
 nav_linux	Linux
 privacy	Pagkapribado
 nav_play	Play Store
-login	Mag-log in
 play	Play
 home	Tahanan
-account	Akawnt
-logout	Mag-sign out
 terms	Mga tuntunin
 support	Suporta
 data_deletion	Pagbura ng data
 cancellation	Pagkansela
 about	Tungkol
 back_home	Bumalik sa tahanan
-anonymous	Hindi kilala
 home_title	Ghal Bol — naka-encrypt na mensahero
 hero_title	Naka-encrypt na chat na sa iyo.
 hero_lede	Teksto at tawag na boses/video na 1:1 — walang numero ng telepono, mga susi at transcript sa iyong device.
@@ -26,24 +22,21 @@ cta_play	Kunin ito sa Play
 hero_alt	Ghal Bol: sa tunay na oras, pribado, mga mensahe at tawag mula device patungo sa device
 product_eyebrow	Produkto
 product_title	Mensaherong Ghal Bol
-product_lead	Ang produktong lumalabas sa ilalim ng tatar na Ghal Bol — naka-encrypt na teksto mula device patungo sa device, mga resibo ng paghahatid at pagbasa, at katutubong tawag na boses at video sa pagitan ng mga kasamang online. Ang pampublikong pangalan ng app ay Ghal Bol (com.ghalbol).
 feat_e2e_title	Chat mula dulo hanggang dulo
 feat_e2e_body	Sinaselyuhan ang mga mensahe sa iyong device. Tanging tekstong sikreto at malabo ang hawak ng mailbox ng paghahatid hanggang kumpirmahin ng tatanggap.
 feat_call_title	Mga tawag na boses at video
-feat_call_body	Kumokonekta ang mga tawag mula device patungo sa device sa LAN kung maaari, kung hindi ay sa magaan na tulay ng koordinasyon na hindi kailanman nagde-decrypt ng media.
+feat_call_body	Kumokonekta ang mga tawag mula device patungo sa device kung maaari, kung hindi ay sa magaan na tulay ng koordinasyon na hindi kailanman nagde-decrypt ng media.
 feat_id_title	Pagkakakilanlang pag-aari ng device
 feat_id_body	Bawat install ay lumilikha ng lokal na pagkakakilanlang kriptograpiko. Mag-imbita gamit ang QR o link — walang numero ng telepono at walang social na pag-login.
 cta_google_play	Google Play
 cta_linux_dl	Download ng Linux
 invite_eyebrow	Ghal Bol · Mga imbitasyon
 invite_band_title	I-scan nang isang beses. Kumonekta kapag online.
-invite_lead	Ini-scan ng bisita ang QR ng host (o binubuksan ang link ng imbitasyon). Iniimbak ng bisita ang pampublikong susi ng host at tumatawag. Hindi kailanman kailangan ang QR sa magkabilang panig.
 invite_step1	Ibahagi ang link na https://ghalbol.com/connect/… o ang QR mula sa Imbitasyon sa Ghal Bol.
 invite_step2	Binubuksan nila ito sa Ghal Bol (o ini-install muna mula sa Play / Linux).
-invite_step3	Kapag parehong abot, kumokonekta ang chat at ang mga tawag — para sa mga tawag magkasabay ang mga daan ng LAN at WAN.
+invite_step3	Kapag parehong abot, kumokonekta ang chat at ang mga tawag.
 plat_eyebrow	Ghal Bol · Mga plataporma
 plat_title	Android at Linux ngayon
-plat_lead	Ang mga package ng Windows ay binubuo mula sa iisang workspace. Ang pampublikong download sa site na ito ay ang bundle ng desktop na Linux; lumalabas ang Android sa Google Play bilang com.ghalbol.
 plat_android	Android
 plat_android_body	I-install ang Ghal Bol mula sa Play. Binubuksan ng napatunayang App Links ang mga imbitasyon diretso sa app kung maaari.
 cta_open_play	Buksan ang Play Store
@@ -70,51 +63,9 @@ copy_done	Nakopya ang {label}
 copy_prompt	Kopyahin ang {label} na ito
 label_web	Link sa web
 label_app	Link ng app
-acct_page_title	Akawnt — Ghal Bol
-acct_home_aria	Tahanan ng Ghal Bol
-acct_nav_aria	Pangunahin
-acct_lede	Mag-sign in para sa Ghal Bol. Buong mga opsyon — e-mail, Google, Microsoft, GitHub, o telepono.
-acct_continue_with	Magpatuloy gamit ang e-mail, isang provider, o telepono.
-email	E-mail
-acct_name_optional	Pangalan (opsyonal)
-acct_password	Kontrasenyas
-acct_continue	Magpatuloy
-acct_or_continue	o magpatuloy gamit ang
-acct_federated	Pinagsanib na pag-sign in
-acct_phone	Telepono
-acct_mobile	Numero ng mobile
-acct_phone_placeholder	+91…
-acct_send_sms	Ipadala ang SMS code
-acct_sms_code	Code sa SMS
-acct_confirm_code	Kumpirmahin ang code
-acct_signed_in	Naka-sign in
-acct_signed_in_as	Naka-sign in bilang
-acct_status_label	Katayuan
-acct_resend_verify	Ipadala muli ang e-mail ng beripikasyon
-acct_sign_out	Mag-sign out
-err_invalid_email	Maglagay ng wastong e-mail address.
-err_weak_password	Gumamit ng kontrasenyas na may hindi bababa sa 6 na karakter.
-err_wrong_password	Mali ang kontrasenyas.
-err_invalid_credential	Mali ang e-mail o kontrasenyas.
-err_popup_closed	Nasara ang window ng pag-sign in.
-err_cancelled	Kinansela ang pag-sign in.
-err_unauthorized_domain	Hindi awtorisado ang domain na ito para sa Firebase Auth.
-err_not_allowed	Hindi pa naka-enable ang paraang iyon ng pag-sign in.
-err_too_many	Masyadong maraming pagsubok. Subukang muli mamaya.
-err_invalid_phone	Gumamit ng buong numero ng telepono na may code ng bansa (hal. +91…).
-err_bad_code	Mali o expired na ang SMS code na iyon.
-err_generic	May nangyaring mali.
-acct_no_email	(walang e-mail)
-acct_email_verified	Na-verify ang e-mail
-acct_email_unverified	Hindi pa na-verify ang e-mail — tingnan ang inbox mo
-acct_phone_signed_in	Naka-sign in gamit ang telepono
-acct_you_are_in	Naka-sign in ka na.
-acct_verify_sent	Naipadala ang e-mail sa pag-verify — tingnan ang inbox mo
 notfound_title	Hindi natagpuan ang pahina — Ghal Bol
 notfound_h1	Hindi natagpuan ang pahina
 notfound_body	Walang anuman sa adres na ito. Ang link ng imbitasyon ay mukhang ghalbol.com/connect/… — tiyaking nakopya nang buo.
-acct_auth_timeout	Hindi makakonekta sa mga serbisyo ng pag-sign in. Tingnan ang koneksyon mo sa internet at i-refresh ang pahina.
-acct_sms_expired	Nag-expire na ang SMS session — humingi ng bagong code.
 lang_search_placeholder	Maghanap sa {n} wika…
 lang_search_label	Maghanap ng wika
 lang_no_match	Walang tumutugma

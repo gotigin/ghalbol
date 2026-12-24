@@ -60,6 +60,8 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   same packs.
 - 2026-12-24: new word `unblock` written by Claude in all packs. Not reviewed. Least sure: the same packs. The
   texts of the old contacts form (`contacts_help_*`, `toggle`) are gone.
+- 2026-12-24: `first_start_note` (under the app's icon while the first start after an install or update
+  gets ready) added to every pack by Claude. Not reviewed. Least sure: the same packs, and `brx`, `tcy`, `qu`.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

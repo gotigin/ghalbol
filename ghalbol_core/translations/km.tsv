@@ -407,3 +407,6 @@ problem_body	របាយការណ៍ប្រាប់ថាកម្មវ�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol កំពុងដំណើរការ — អ្នកអាចទទួលសារ និងការហៅ
+
+# ——— First start ———
+first_start_note	កំពុង​រៀបចំ​កម្មវិធី។ ការ​នេះ​ត្រូវការ​តែ​ក្រោយ​ពេល​ដំឡើង ឬ​ធ្វើ​បច្ចុប្បន្នភាព​ប៉ុណ្ណោះ។
