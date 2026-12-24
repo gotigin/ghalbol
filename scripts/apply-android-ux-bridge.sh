@@ -30,7 +30,8 @@ echo "Ghalbol Android UX bridge → $MAKEPAD_ROOT"
 # rtl_cluster_order_layouter: right-to-left text (Arabic, Urdu, Persian, Hebrew…) must not panic in
 # Selectable / TextInput cursor maths (glyph clusters come in visual, descending order).
 # android_stale_show_ime: a keyboard closed with Back must not be raised again by a queued request.
-for name in mouse_back_button android_slug_msdf_first_paint android_back_and_shader_ghalbol_1f60033 android_stale_show_ime rtl_cluster_order_layouter; do
+# text_input_focus_on_tap: a finger that scrolls from a text field must not open the keyboard.
+for name in mouse_back_button android_slug_msdf_first_paint android_back_and_shader_ghalbol_1f60033 android_stale_show_ime rtl_cluster_order_layouter text_input_focus_on_tap; do
   p="$PATCHES/${name}.rs.patch"
   [[ -f "$p" ]] || continue
   if git -C "$MAKEPAD_ROOT" apply --reverse --check "$p" >/dev/null 2>&1; then
