@@ -198,8 +198,13 @@ fn play_opus_file_inner(
         // A played receipt means the person heard it: never send one when no output
         // device opened (or `play()` failed) and nothing came out of the speaker.
         let mut audible = false;
-        if let Ok(stream) = start_output(pcm) {
-            audible = stream.play().is_ok();
+        let output = start_output(pcm)
+            .and_then(|s| s.play().map(|()| s).map_err(|e| format!("speaker start: {e}")));
+        if let Err(e) = &output {
+            crate::flow_log::warn("Voice", format!("voice note not played: {e}"));
+        }
+        if let Ok(stream) = output {
+            audible = true;
             // Whole note in 100 ms ticks (+ a little tail). Whole seconds alone cut a
             // 1.9 s note off after 1.2 s.
             let play_ms = samples.saturating_mul(1000) / SAMPLE_RATE_HZ.max(1) as usize;

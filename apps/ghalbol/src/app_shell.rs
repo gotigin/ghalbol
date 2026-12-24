@@ -201,12 +201,14 @@ impl App {
             self.algorithm == "ecdsa-p256",
         );
         script_eval!(cx, {
-            mod.state.algo_line = #(algo_line)
+            mod.state.algo_line = #(algo_line.clone())
             ui.algo_secp.set_text(#(secp))
             ui.algo_ed.set_text(#(ed))
             ui.algo_p256.set_text(#(p256))
             ui.identity_copy.render()
         });
+        // Like `status_label`: a line that is already there keeps its old words.
+        self.ui.text_input(cx, ids!(algo_label)).set_text(cx, &algo_line);
         self.style_algo_chip(cx, ids!(algo_secp), secp_on);
         self.style_algo_chip(cx, ids!(algo_ed), ed_on);
         self.style_algo_chip(cx, ids!(algo_p256), p256_on);
@@ -1034,12 +1036,18 @@ impl App {
         let pending_invite = self.take_pending_invite_raw();
         let status = crate::chat_helpers::clamp_ui_display_line(&i18n::shown(status));
         let self_line = i18n::trf("you_key", &[("key", &short_key(public_key_hex))]);
-        let select_chat = i18n::tr("select_a_chat");
-        let select_chat_label = select_chat.clone();
         let roster = host::list_roster(&self.namespace).unwrap_or_else(|_| {
             // First hub paint after unlock — keep empty until poll can list contacts.
             Vec::new()
         });
+        // A chat stays open while the app is locked.
+        let select_chat = if self.open_peer.is_empty() {
+            i18n::tr("select_a_chat")
+        } else {
+            roster_title_for_key(&self.roster_rows, &self.open_peer)
+                .unwrap_or_else(|| short_key(&self.open_peer))
+        };
+        let select_chat_label = select_chat.clone();
         script_eval!(cx, {
             mod.state.screen = "hub"
             mod.state.status = #(status)

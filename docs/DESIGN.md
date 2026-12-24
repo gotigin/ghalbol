@@ -111,7 +111,7 @@ Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `pub
 | `ghalbol/contacts-{key id}.sealed` | Roster, alias, preview, unread, trust, `chat_room_exit_at_ms` |
 | `ghalbol/chats-{key id}.sealed` | Lines, `delivery`, `received_at_ms`, `read_ack_sent` |
 | `ghalbol/media/{hidden name}.sealed` | Voice notes, photos and files |
-| `ghalbol/open/` | Unencrypted copy of the one file another app is showing (**Open**) |
+| `ghalbol/open/` | Unencrypted copy of the one file another app is showing (**Open**). On Android the other app reads it through `OpenFileProvider` (`patches/makepad/MakepadActivity-open-file.java`), which gives out only that file |
 | `preferences_v1.json` | Locale and coord URL, readable before unlock. Display name and availability, sealed in `sealed_private` |
 
 ### Encrypted storage

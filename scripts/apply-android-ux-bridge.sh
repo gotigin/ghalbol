@@ -134,4 +134,20 @@ else
   echo "  leaveSecretField already present"
 fi
 
+# openPrivateFile + its content provider (named in AndroidManifest.xml.template)
+if ! grep -qF 'openPrivateFile' "$JAVA"; then
+  if grep -qF '        MakepadNative.onBackPressed();' "$JAVA"; then
+    awk -v snip="$PATCHES/MakepadActivity-open-file.java" '
+      { print }
+      /^        MakepadNative\.onBackPressed\(\);$/ { armed = 1; next }
+      armed && /^    }$/ { while ((getline l < snip) > 0) print l; armed = 0 }
+    ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
+    echo "  injected openPrivateFile"
+  else
+    echo "  warn: openPrivateFile anchor missing; the app would stop at launch" >&2
+  fi
+else
+  echo "  openPrivateFile already present"
+fi
+
 echo "Ghalbol Android UX bridge done."

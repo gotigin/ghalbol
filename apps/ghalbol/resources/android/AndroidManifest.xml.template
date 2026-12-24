@@ -54,6 +54,12 @@
                 <data android:scheme="https" android:host="www.ghalbol.com" android:pathPrefix="/connect" />
             </intent-filter>
         </activity>
+        <!-- "Open": lets another app read the one file opened last. -->
+        <provider
+            android:name="dev.makepad.android.MakepadActivity$OpenFileProvider"
+            android:authorities="{package_id}.openfile"
+            android:exported="false"
+            android:grantUriPermissions="true" />
         <receiver
             android:name="dev.makepad.android.GhalbolBootReceiver"
             android:exported="true"

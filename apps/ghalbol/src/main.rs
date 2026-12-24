@@ -400,8 +400,10 @@ impl AppMain for App {
         self.ui.handle_event(cx, event, &mut Scope::empty());
         // `roster_list.on_item_tap` bumps `open_gen` during the FingerUp above;
         // that path does not always emit a WidgetAction, so open the room here
-        // rather than waiting for a later Event::Actions.
+        // rather than waiting for a later Event::Actions. Buttons in a chat that call the
+        // script (`on_click`) are the same.
         self.sync_open_chat(cx);
+        self.sync_play(cx);
         if let Event::Signal = event {
             // Pictures come up to 60 times a second: draw them without the full poll.
             let picture_only = take_picture_signal();

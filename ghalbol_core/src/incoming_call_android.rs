@@ -239,55 +239,30 @@ mod imp {
         Some(url)
     }
 
-    pub fn view_file(path: &str, mime: &str) -> Result<(), String> {
-        let path = path.to_string();
-        let mime = mime.to_string();
+    pub fn open_file(path: &str) -> Result<(), String> {
+        let mut opened = false;
         with_context(|env, context| {
-            let uri_class = env.find_class(jni_str!("android/net/Uri"))?;
-            let file_uri = format!("file://{path}");
-            let juri = env.new_string(&file_uri)?;
-            let uri = env
-                .call_static_method(
-                    &uri_class,
-                    jni_str!("parse"),
-                    jni_sig!("(Ljava/lang/String;)Landroid/net/Uri;"),
-                    &[JValue::Object(&juri)],
-                )?
-                .l()?;
-            let intent_class = env.find_class(jni_str!("android/content/Intent"))?;
-            let action = env
-                .get_static_field(
-                    &intent_class,
-                    jni_str!("ACTION_VIEW"),
-                    jni_sig!("Ljava/lang/String;"),
-                )?
-                .l()?;
-            let intent = env.new_object(
-                &intent_class,
-                jni_sig!("(Ljava/lang/String;)V"),
-                &[JValue::Object(&action)],
-            )?;
-            let jmime = env.new_string(&mime)?;
-            env.call_method(
-                &intent,
-                jni_str!("setDataAndType"),
-                jni_sig!("(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;"),
-                &[JValue::Object(&uri), JValue::Object(&jmime)],
-            )?;
-            env.call_method(
-                &intent,
-                jni_str!("addFlags"),
-                jni_sig!("(I)Landroid/content/Intent;"),
-                &[JValue::Int(0x10000000)],
-            )?;
-            env.call_method(
-                context,
-                jni_str!("startActivity"),
-                jni_sig!("(Landroid/content/Intent;)V"),
-                &[JValue::Object(&intent)],
-            )?;
+            let jpath = env.new_string(path)?;
+            let answer = env
+                .call_method(
+                    context,
+                    jni_str!("openPrivateFile"),
+                    jni_sig!("(Ljava/lang/String;)Z"),
+                    &[JValue::Object(&jpath)],
+                )
+                .and_then(|v| v.z());
+            // A Java error left pending would stop the app at its next call.
+            if answer.is_err() {
+                env.exception_clear();
+            }
+            opened = answer?;
             Ok(())
-        })
+        })?;
+        if opened {
+            Ok(())
+        } else {
+            Err("no app on this device opens this kind of file".into())
+        }
     }
 
     pub fn files_dir() -> Result<String, String> {
@@ -884,19 +859,7 @@ pub fn view_intent_url() -> Option<String> {
 
 #[cfg(target_os = "android")]
 pub fn open_file(path: &str) -> Result<(), String> {
-    let mime = match std::path::Path::new(path)
-        .extension()
-        .and_then(|e| e.to_str())
-        .unwrap_or("")
-    {
-        "png" => "image/png",
-        "jpg" | "jpeg" => "image/jpeg",
-        "pdf" => "application/pdf",
-        "txt" => "text/plain",
-        "opus" | "ogg" => "audio/ogg",
-        _ => "application/octet-stream",
-    };
-    imp::view_file(path, mime)
+    imp::open_file(path)
 }
 
 #[cfg(target_os = "android")]
