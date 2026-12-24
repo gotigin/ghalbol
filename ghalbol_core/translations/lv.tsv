@@ -363,3 +363,5 @@ msg_call_missed_voice	Neatbildēts balss zvans
 msg_call_missed_video	Neatbildēts videozvans
 msg_call_cancelled	{kind} · atcelts
 msg_call_duration	{kind} · {time}
+hide_address	Slēpt manu adresi
+hide_address_warning	Tas izslēdz tiešos (p2p) zvanus. Zvani iet caur mūsu serveri, tāpēc var būt lēnāki. Tie paliek šifrēti.

@@ -383,3 +383,5 @@ msg_call_missed_voice	ያመለጠ የድምፅ ጥሪ
 msg_call_missed_video	ያመለጠ የቪዲዮ ጥሪ
 msg_call_cancelled	{kind} · ተሰርዟል
 msg_call_duration	{kind} · {time}
+hide_address	አድራሻዬን ደብቅ
+hide_address_warning	ይህ ቀጥታ (p2p) ጥሪዎችን ያጠፋል። ጥሪዎች በአገልጋያችን በኩል ያልፋሉ፣ ስለዚህ ሊዘገዩ ይችላሉ። እንደተመሰጠሩ ይቆያሉ።

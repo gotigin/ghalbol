@@ -383,3 +383,5 @@ msg_call_missed_voice	부재중 음성 통화
 msg_call_missed_video	부재중 영상 통화
 msg_call_cancelled	{kind} · 취소됨
 msg_call_duration	{kind} · {time}
+hide_address	내 주소 숨기기
+hide_address_warning	직접 (p2p) 통화가 꺼집니다. 통화가 저희 서버를 거치므로 더 느릴 수 있습니다. 암호화는 유지됩니다.

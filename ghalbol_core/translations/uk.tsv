@@ -363,3 +363,5 @@ msg_call_missed_voice	Пропущений голосовий дзвінок
 msg_call_missed_video	Пропущений відеодзвінок
 msg_call_cancelled	{kind} · скасовано
 msg_call_duration	{kind} · {time}
+hide_address	Приховати мою адресу
+hide_address_warning	Це вимикає прямі (p2p) дзвінки. Дзвінки йдуть через наш сервер, тому можуть бути повільнішими. Вони залишаються зашифрованими.

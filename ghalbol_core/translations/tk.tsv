@@ -363,3 +363,5 @@ msg_call_missed_voice	Jogapsyz sesli jaň
 msg_call_missed_video	Jogapsyz wideo jaň
 msg_call_cancelled	{kind} · ýatyryldy
 msg_call_duration	{kind} · {time}
+hide_address	Salgymy gizle
+hide_address_warning	Bu göni (p2p) jaňlary öçürýär. Jaňlar serwerimiziň üsti bilen geçýär, şonuň üçin haýalrak bolup biler. Olar şifrlenen bolup galýar.

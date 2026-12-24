@@ -363,3 +363,5 @@ msg_call_missed_voice	Gemiste spraakoproep
 msg_call_missed_video	Gemiste video-oproep
 msg_call_cancelled	{kind} · geannuleerd
 msg_call_duration	{kind} · {time}
+hide_address	Mijn adres verbergen
+hide_address_warning	Dit schakelt directe (p2p) oproepen uit. Oproepen lopen via onze server en kunnen daardoor trager zijn. Ze blijven versleuteld.

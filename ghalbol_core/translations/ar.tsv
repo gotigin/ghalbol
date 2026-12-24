@@ -383,3 +383,5 @@ msg_call_missed_voice	مكالمة صوتية فائتة
 msg_call_missed_video	مكالمة فيديو فائتة
 msg_call_cancelled	{kind} · أُلغيت
 msg_call_duration	{kind} · {time}
+hide_address	إخفاء عنواني
+hide_address_warning	يوقف هذا المكالمات المباشرة (p2p). تمر المكالمات عبر خادمنا، لذلك قد تكون أبطأ. وتبقى مشفّرة.

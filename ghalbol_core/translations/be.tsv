@@ -363,3 +363,5 @@ msg_call_missed_voice	Прапушчаны галасавы званок
 msg_call_missed_video	Прапушчаны відэазванок
 msg_call_cancelled	{kind} · адменены
 msg_call_duration	{kind} · {time}
+hide_address	Схаваць мой адрас
+hide_address_warning	Гэта адключае прамыя (p2p) званкі. Званкі ідуць праз наш сервер, таму могуць быць павольнейшымі. Яны застаюцца зашыфраванымі.

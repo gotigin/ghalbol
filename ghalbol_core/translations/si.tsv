@@ -383,3 +383,5 @@ msg_call_missed_voice	මඟ හැරුණු හඬ ඇමතුම
 msg_call_missed_video	මඟ හැරුණු වීඩියෝ ඇමතුම
 msg_call_cancelled	{kind} · අවලංගු කළා
 msg_call_duration	{kind} · {time}
+hide_address	මගේ ලිපිනය සඟවන්න
+hide_address_warning	මෙය සෘජු (p2p) ඇමතුම් අක්‍රිය කරයි. ඇමතුම් අපගේ සේවාදායකය හරහා යන බැවින් මන්දගාමී විය හැක. ඒවා සංකේතනය වී පවතී.

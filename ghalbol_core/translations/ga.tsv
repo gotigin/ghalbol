@@ -363,3 +363,5 @@ msg_call_missed_voice	Glao gutha caillte
 msg_call_missed_video	Glao físe caillte
 msg_call_cancelled	{kind} · curtha ar ceal
 msg_call_duration	{kind} · {time}
+hide_address	Folaigh mo sheoladh
+hide_address_warning	Múchann sé seo glaonna díreacha (p2p). Téann glaonna tríd ár bhfreastalaí, mar sin d'fhéadfadh siad a bheith níos moille. Fanann siad criptithe.

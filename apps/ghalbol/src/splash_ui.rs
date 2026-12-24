@@ -564,6 +564,16 @@ script_mod! {
                                         menu_share_button := MenuRow{ text: "Share invitation" }
                                         menu_join_button := MenuRow{ text: "Join someone" }
                                         menu_add_button := MenuRow{ text: "Add contact" }
+                                        // This contact only; the switch in Settings covers everyone.
+                                        menu_hide_address := View{
+                                            visible: false
+                                            width: Fill
+                                            height: Fit
+                                            flow: Down
+                                            padding: Inset{left: 16. right: 16. top: 4. bottom: 8.}
+                                            contact_hide_address_switch := Switch{ text: "Hide my address" }
+                                            contact_hide_address_warning_lbl := WarningText{ text: "" }
+                                        }
                                         menu_block_button := MenuRow{ text: "Block" }
                                         menu_lock_button := MenuRow{ text: "Lock" }
                                     }
@@ -1076,6 +1086,10 @@ script_mod! {
                                     width: Fill
                                 }
                                 save_display_name_button := StackSecondaryBtn{ text: "Save display name" }
+                                hide_address_switch := Switch{ text: "Hide my address" }
+                                hide_address_warning_lbl := WarningText{
+                                    text: "This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted."
+                                }
                                 backup_title_lbl := Selectable{
                                     text: "Backup and private key"
                                     draw_text.color: #0B1220

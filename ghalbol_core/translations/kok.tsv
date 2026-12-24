@@ -363,3 +363,5 @@ msg_call_missed_voice	चुकिल्लो व्हॉयस कॉल
 msg_call_missed_video	चुकिल्लो व्हिडिओ कॉल
 msg_call_cancelled	{kind} · रद्द
 msg_call_duration	{kind} · {time}
+hide_address	म्हजो पत्तो लिपय
+hide_address_warning	हाका लागून थेट (p2p) कॉल बंद जातात. कॉल आमच्या सर्वरांतल्यान वतात, देखून ते मंद आसूं येतात. ते एन्क्रिप्टेड उरतात.

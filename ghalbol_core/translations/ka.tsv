@@ -383,3 +383,5 @@ msg_call_missed_voice	გამოტოვებული ხმოვანი
 msg_call_missed_video	გამოტოვებული ვიდეოზარი
 msg_call_cancelled	{kind} · გაუქმდა
 msg_call_duration	{kind} · {time}
+hide_address	ჩემი მისამართის დამალვა
+hide_address_warning	ეს თიშავს პირდაპირ (p2p) ზარებს. ზარები ჩვენი სერვერით გადის, ამიტომ შეიძლება უფრო ნელი იყოს. ისინი დაშიფრული რჩება.

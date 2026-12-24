@@ -363,3 +363,5 @@ msg_call_missed_voice	Пропущенный голосовой звонок
 msg_call_missed_video	Пропущенный видеозвонок
 msg_call_cancelled	{kind} · отменён
 msg_call_duration	{kind} · {time}
+hide_address	Скрыть мой адрес
+hide_address_warning	Это отключает прямые (p2p) звонки. Звонки идут через наш сервер, поэтому могут быть медленнее. Они остаются зашифрованными.

@@ -383,3 +383,5 @@ msg_call_missed_voice	Ubesvaret taleopkald
 msg_call_missed_video	Ubesvaret videoopkald
 msg_call_cancelled	{kind} · annulleret
 msg_call_duration	{kind} · {time}
+hide_address	Skjul min adresse
+hide_address_warning	Dette slår direkte (p2p) opkald fra. Opkald går gennem vores server og kan derfor være langsommere. De forbliver krypterede.

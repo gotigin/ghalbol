@@ -383,3 +383,5 @@ msg_call_missed_voice	Zmeškaný hlasový hovor
 msg_call_missed_video	Zmeškaný videohovor
 msg_call_cancelled	{kind} · zrušený
 msg_call_duration	{kind} · {time}
+hide_address	Skryť moju adresu
+hide_address_warning	Toto vypne priame (p2p) hovory. Hovory idú cez náš server, takže môžu byť pomalšie. Zostávajú šifrované.

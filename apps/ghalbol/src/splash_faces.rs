@@ -204,6 +204,48 @@ script_mod! {
         draw_text.text_overflow: Ellipsis
         draw_text.text_style.font_size: 14
     }
+    let Switch = Toggle{
+        width: Fill
+        height: Fit
+        padding: Inset{left: 4. right: 4. top: 12. bottom: 12.}
+        align: Align{x: 0. y: 0.5}
+        label_walk +: {width: Fill margin: Inset{left: 48. right: 2. top: 0. bottom: 0.}}
+        draw_bg +: {
+            size: 24.0
+            border_size: 1.0
+            border_radius: 12.0
+            color: #FFFFFF
+            color_hover: #EEF2F8
+            color_down: #DCE4F0
+            color_focus: #FFFFFF
+            color_active: #0183FB
+            border_color: #7A8B9C
+            border_color_hover: #7A8B9C
+            border_color_down: #7A8B9C
+            border_color_focus: #0183FB
+            border_color_active: #015CB5
+            mark_color: #5A6B7D
+            mark_color_hover: #5A6B7D
+            mark_color_down: #5A6B7D
+            mark_color_active: #FFFFFF
+            mark_color_active_hover: #FFFFFF
+        }
+        draw_text +: {
+            color: #0B1220
+            color_hover: #0B1220
+            color_down: #0B1220
+            color_focus: #0B1220
+            color_active: #0B1220
+        }
+        draw_text.text_style.font_family: WorldFonts
+        draw_text.text_style.font_size: 14
+    }
+    // Red on every light panel of the app (at least 4.5:1).
+    let WarningText = Label{
+        width: Fill
+        draw_text.color: #C62828
+        draw_text.text_style.font_size: 13
+    }
     let Field = TextInput{
         width: Fill
         height: Fit
@@ -682,6 +724,8 @@ script_mod! {
     mod.widgets.StackSecondaryBtn = StackSecondaryBtn
     mod.widgets.ActionStack = ActionStack
     mod.widgets.HubDestBtn = HubDestBtn
+    mod.widgets.Switch = Switch
+    mod.widgets.WarningText = WarningText
     mod.widgets.Field = Field
     mod.widgets.IconBtn = IconBtn
     mod.widgets.IconGo = IconGo

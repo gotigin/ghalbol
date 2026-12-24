@@ -363,3 +363,5 @@ msg_call_missed_voice	مس ٿيل آواز ڪال
 msg_call_missed_video	مس ٿيل وڊيو ڪال
 msg_call_cancelled	{kind} · منسوخ
 msg_call_duration	{kind} · {time}
+hide_address	منهنجو پتو لڪايو
+hide_address_warning	هي سڌيون (p2p) ڪالون بند ڪري ٿو. ڪالون اسان جي سرور ذريعي وڃن ٿيون، تنهنڪري سست ٿي سگهن ٿيون. اهي انڪرپٽ ٿيل رهن ٿيون.

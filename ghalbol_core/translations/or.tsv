@@ -363,3 +363,5 @@ msg_call_missed_voice	ମିସ୍‌ଡ ଭଏସ୍ କଲ୍
 msg_call_missed_video	ମିସ୍‌ଡ ଭିଡିଓ କଲ୍
 msg_call_cancelled	{kind} · ବାତିଲ୍
 msg_call_duration	{kind} · {time}
+hide_address	ମୋ ଠିକଣା ଲୁଚାନ୍ତୁ
+hide_address_warning	ଏହା ସିଧାସଳଖ (p2p) କଲ୍ ବନ୍ଦ କରେ। କଲ୍ ଆମ ସର୍ଭର ଦେଇ ଯାଏ, ତେଣୁ ଧୀର ହୋଇପାରେ। ସେଗୁଡ଼ିକ ଏନକ୍ରିପ୍ଟେଡ୍ ରହେ।

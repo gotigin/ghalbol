@@ -363,3 +363,5 @@ msg_call_missed_voice	Verpasster Sprachanruf
 msg_call_missed_video	Verpasster Videoanruf
 msg_call_cancelled	{kind} · abgebrochen
 msg_call_duration	{kind} · {time}
+hide_address	Meine Adresse verbergen
+hide_address_warning	Das schaltet direkte Anrufe (p2p) aus. Anrufe laufen über unseren Server und können daher langsamer sein. Sie bleiben verschlüsselt.

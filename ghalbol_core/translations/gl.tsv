@@ -383,3 +383,5 @@ msg_call_missed_voice	Chamada de voz perdida
 msg_call_missed_video	Videochamada perdida
 msg_call_cancelled	{kind} · cancelada
 msg_call_duration	{kind} · {time}
+hide_address	Agochar o meu enderezo
+hide_address_warning	Isto desactiva as chamadas directas (p2p). As chamadas pasan polo noso servidor e poden ser máis lentas. Seguen cifradas.

@@ -363,3 +363,5 @@ msg_call_missed_voice	Кабыл алынбаган үн чалуу
 msg_call_missed_video	Кабыл алынбаган видео чалуу
 msg_call_cancelled	{kind} · жокко чыгарылды
 msg_call_duration	{kind} · {time}
+hide_address	Дарегимди жашыруу
+hide_address_warning	Бул түз (p2p) чалууларды өчүрөт. Чалуулар серверибиз аркылуу өтөт, ошондуктан жайыраак болушу мүмкүн. Алар шифрленген бойдон калат.

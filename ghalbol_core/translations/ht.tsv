@@ -383,3 +383,5 @@ msg_call_missed_voice	Apèl vwa rate
 msg_call_missed_video	Apèl videyo rate
 msg_call_cancelled	{kind} · anile
 msg_call_duration	{kind} · {time}
+hide_address	Kache adrès mwen
+hide_address_warning	Sa etenn apèl dirèk (p2p) yo. Apèl yo pase sou sèvè nou an, kidonk yo ka pi dousman. Yo rete chifre.

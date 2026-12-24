@@ -383,3 +383,5 @@ msg_call_missed_voice	Propušteni glasovni poziv
 msg_call_missed_video	Propušteni video poziv
 msg_call_cancelled	{kind} · otkazan
 msg_call_duration	{kind} · {time}
+hide_address	Sakrij moju adresu
+hide_address_warning	Ovo isključuje direktne (p2p) pozive. Pozivi idu preko našeg servera, pa mogu biti sporiji. Ostaju šifrirani.

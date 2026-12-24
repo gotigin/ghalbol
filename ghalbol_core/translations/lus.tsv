@@ -383,3 +383,5 @@ msg_call_missed_voice	Aw call chhan loh
 msg_call_missed_video	Video call chhan loh
 msg_call_cancelled	{kind} · tihtawp
 msg_call_duration	{kind} · {time}
+hide_address	Ka address thup rawh
+hide_address_warning	Hei hian call direct (p2p) a titawp. Call te chu kan server atangin a kal a, chuvangin a muang deuh thei. Encrypt-in an awm reng.

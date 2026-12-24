@@ -383,3 +383,5 @@ msg_call_missed_voice	Tapt taleanrop
 msg_call_missed_video	Tapt videoanrop
 msg_call_cancelled	{kind} · avbrutt
 msg_call_duration	{kind} · {time}
+hide_address	Skjul adressen min
+hide_address_warning	Dette slår av direkte (p2p) samtaler. Samtaler går gjennom serveren vår og kan derfor være tregere. De forblir kryptert.

@@ -363,3 +363,5 @@ msg_call_missed_voice	ચૂકી ગયેલો વૉઇસ કૉલ
 msg_call_missed_video	ચૂકી ગયેલો વીડિયો કૉલ
 msg_call_cancelled	{kind} · રદ થયો
 msg_call_duration	{kind} · {time}
+hide_address	મારું સરનામું છુપાવો
+hide_address_warning	આ સીધા (p2p) કૉલ બંધ કરે છે. કૉલ અમારા સર્વર દ્વારા જાય છે, તેથી ધીમા હોઈ શકે. તે એન્ક્રિપ્ટેડ રહે છે.

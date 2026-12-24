@@ -383,3 +383,5 @@ msg_call_missed_voice	不在着信（音声通話）
 msg_call_missed_video	不在着信（ビデオ通話）
 msg_call_cancelled	{kind} · キャンセル
 msg_call_duration	{kind} · {time}
+hide_address	自分のアドレスを隠す
+hide_address_warning	直接 (p2p) 通話がオフになります。通話は当社のサーバーを経由するため、遅くなることがあります。暗号化は保たれます。

@@ -383,3 +383,5 @@ msg_call_missed_voice	Appel vocal manqué
 msg_call_missed_video	Appel vidéo manqué
 msg_call_cancelled	{kind} · annulé
 msg_call_duration	{kind} · {time}
+hide_address	Masquer mon adresse
+hide_address_warning	Cela désactive les appels directs (p2p). Les appels passent par notre serveur et peuvent donc être plus lents. Ils restent chiffrés.

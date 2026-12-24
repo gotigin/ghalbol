@@ -383,3 +383,5 @@ msg_call_missed_voice	Chinkachisqa kunka waqyay
 msg_call_missed_video	Chinkachisqa video waqyay
 msg_call_cancelled	{kind} · saqisqa
 msg_call_duration	{kind} · {time}
+hide_address	Direccionniyta pakay
+hide_address_warning	Kayqa chiqan (p2p) waqyaykunata wañuchin. Waqyaykunaqa servidorniykuta pasan, chayrayku aswan allilla kanman. Pakasqa kachkanku.

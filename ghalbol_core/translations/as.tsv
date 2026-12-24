@@ -363,3 +363,5 @@ msg_call_missed_voice	মিছড ভইচ কল
 msg_call_missed_video	মিছড ভিডিঅ' কল
 msg_call_cancelled	{kind} · বাতিল
 msg_call_duration	{kind} · {time}
+hide_address	মোৰ ঠিকনা লুকুৱাওক
+hide_address_warning	ইয়ে পোনপটীয়া (p2p) কল বন্ধ কৰে। কলবোৰ আমাৰ চাৰ্ভাৰৰ মাজেৰে যায়, সেয়ে লেহেমীয়া হ'ব পাৰে। সেইবোৰ এনক্ৰিপ্টেড হৈয়ে থাকে।

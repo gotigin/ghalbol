@@ -363,3 +363,5 @@ msg_call_missed_voice	Аваагүй дуут дуудлага
 msg_call_missed_video	Аваагүй видео дуудлага
 msg_call_cancelled	{kind} · цуцлагдсан
 msg_call_duration	{kind} · {time}
+hide_address	Миний хаягийг нуух
+hide_address_warning	Энэ нь шууд (p2p) дуудлагыг унтраана. Дуудлага манай серверээр дамждаг тул удаан байж магадгүй. Шифрлэгдсэн хэвээр байна.

@@ -383,3 +383,5 @@ msg_call_missed_voice	Thop mányó-sá aw call
 msg_call_missed_video	Thop mányó-sá video sá call
 msg_call_cancelled	{kind} · chót-á
 msg_call_duration	{kind} · {time}
+hide_address	Ká-sá address mát
+hide_address_warning	Áre direct (p2p) call-rem dyep. Call-rem ká-yú-sá server lam nóng, áre-ren nyóm khu. Ho-rem encrypt mát-tet nyí.

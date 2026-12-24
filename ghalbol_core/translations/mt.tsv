@@ -383,3 +383,5 @@ msg_call_missed_voice	Sejħa bil-vuċi mitlufa
 msg_call_missed_video	Sejħa bil-vidjo mitlufa
 msg_call_cancelled	{kind} · ikkanċellata
 msg_call_duration	{kind} · {time}
+hide_address	Aħbi l-indirizz tiegħi
+hide_address_warning	Dan jitfi t-telefonati diretti (p2p). It-telefonati jgħaddu mis-server tagħna, għalhekk jistgħu jkunu aktar bil-mod. Jibqgħu kriptati.

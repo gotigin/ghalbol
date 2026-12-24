@@ -383,3 +383,5 @@ msg_call_missed_voice	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ 
 msg_call_missed_video	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ (ໂທ​ວິດີໂອ)
 msg_call_cancelled	{kind} · ຍົກເລີກ​ແລ້ວ
 msg_call_duration	{kind} · {time}
+hide_address	ເຊື່ອງທີ່ຢູ່ຂອງຂ້ອຍ
+hide_address_warning	ນີ້ຈະປິດການໂທໂດຍກົງ (p2p). ການໂທຜ່ານເຊີບເວີຂອງພວກເຮົາ ຈຶ່ງອາດຊ້າລົງ. ການໂທຍັງຖືກເຂົ້າລະຫັດຢູ່.

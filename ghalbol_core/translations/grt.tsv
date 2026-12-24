@@ -383,3 +383,5 @@ msg_call_missed_voice	Ra·jagipa ku·rang call
 msg_call_missed_video	Ra·jagipa video-chi call
 msg_call_cancelled	{kind} · bon·aha
 msg_call_duration	{kind} · {time}
+hide_address	Ang·ni address-ko donnubo
+hide_address_warning	Ia direct (p2p) callrang-ko chipa. Callrang ching·ni server-chi re·anga, uni gimin ka·sinbata ong·na man·gen. Uarang encrypt ka·gipa-n dongenga.
