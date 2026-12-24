@@ -145,9 +145,14 @@ Recipient acknowledges delivery (deletes ciphertext, retains metadata for 30 day
 {
   "type": "inbox.ack",
   "message_id": "…",
-  "sender_wire": "…"
+  "sender_wire": "…",
+  "receipt": { "at_ms": 1710000001000, "sig": "<hex>" }
 }
 ```
+
+`receipt` is the recipient's signature ([GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md) § Signed receipts). It is optional
+in `inbox.ack`, `inbox.read` and `inbox.played`. The server checks only its shape, keeps the furthest one with the
+row and passes it on; the sender's app checks the signature. A malformed one is `bad_request`.
 
 Scoped: `recipient_wire == session identity` and the row matches `(recipient_wire, message_id, sender_wire)` (two senders may reuse the same `message_id` for one recipient). Wrong `sender_wire` → `not_found` (no row leak).
 
@@ -168,6 +173,8 @@ Sender views **own** pending + recent metadata (no ciphertext).
 ```json
 { "type": "mailbox.outbox.list", "include_expired": true }
 ```
+
+A row has `receipt` (`state`, `at_ms`, `sig`) if the recipient signed one. Its `state` can be behind the row's `state`.
 
 ### `mailbox.ttl.extend`
 
@@ -222,13 +229,17 @@ Push to **sender** when recipient acks.
   "type": "message.ack_to_sender",
   "message_id": "…",
   "recipient_wire": "…",
-  "delivered_at_ms": 1710000001000
+  "delivered_at_ms": 1710000001000,
+  "receipt": { "state": "delivered", "at_ms": 1710000001000, "sig": "<hex>" }
 }
 ```
 
+`receipt` is in all three `message.*_to_sender` frames when the recipient signed one.
+
 Client patches outbound transcript `delivery=delivered`, mapping `delivered_at_ms` →
-transcript `received_at_ms` (first value wins). Replayed `inbox.ack` after the row is
-already `delivered`/`read` is idempotent: `inbox.ack.ok` with **no** second push.
+transcript `received_at_ms` (first value wins, but the signed time of a receipt replaces it). Replayed `inbox.ack` after the row is
+already `delivered`/`read` is idempotent: `inbox.ack.ok` with **no** second push,
+except once when the signature comes only with the replay.
 
 ### `message.read_to_sender` (read receipt)
 
@@ -290,7 +301,8 @@ Recipient read receipt (scoped like `inbox.ack`):
 {
   "type": "inbox.read",
   "message_id": "…",
-  "sender_wire": "…"
+  "sender_wire": "…",
+  "receipt": { "at_ms": 1710000002000, "sig": "<hex>" }
 }
 ```
 

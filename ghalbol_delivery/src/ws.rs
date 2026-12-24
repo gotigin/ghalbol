@@ -8,18 +8,122 @@ use crate::config::DeliveryConfig;
 use crate::envelope::{parse_wire_message_id, validate_envelope};
 use crate::error::DeliveryError;
 use crate::policy::PolicyLimits;
-use crate::store::{MailboxStore, QuotaStatus};
+use crate::store::{MailboxStore, PendingRef, QuotaStatus, Receipt};
 use crate::OpsCounters;
 use axum::extract::ws::{Message, WebSocket};
 use futures::{SinkExt, StreamExt};
 use serde_json::{Value, json};
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use tokio::sync::{RwLock, mpsc};
 
-type WsSender = mpsc::UnboundedSender<String>;
+/// New messages stop waiting in memory for a slow device above this; they stay in the mailbox.
+const MAX_QUEUED_PUSH_BYTES: usize = 4 * 1024 * 1024;
+/// Waiting messages looked up at a time (without their contents).
+const REPLAY_PAGE: i64 = 256;
+
+enum Push {
+    Frame(String),
+    /// Something was left in the mailbox: send what is waiting there.
+    CheckMailbox,
+}
+
+/// Frames on their way to one socket, and how many bytes of them are waiting.
+#[derive(Clone)]
+struct WsSender {
+    tx: mpsc::UnboundedSender<Push>,
+    queued_bytes: Arc<AtomicUsize>,
+}
+
+struct WsReceiver {
+    rx: mpsc::UnboundedReceiver<Push>,
+    queued_bytes: Arc<AtomicUsize>,
+}
+
+fn push_channel() -> (WsSender, WsReceiver) {
+    let (tx, rx) = mpsc::unbounded_channel();
+    let queued_bytes = Arc::new(AtomicUsize::new(0));
+    (WsSender { tx, queued_bytes: queued_bytes.clone() }, WsReceiver { rx, queued_bytes })
+}
+
+impl WsSender {
+    /// `false` when the socket is gone.
+    fn send(&self, msg: &str, in_mailbox: bool) -> bool {
+        if in_mailbox && self.queued_bytes.load(Ordering::Relaxed) > MAX_QUEUED_PUSH_BYTES {
+            return self.tx.send(Push::CheckMailbox).is_ok();
+        }
+        self.queued_bytes.fetch_add(msg.len(), Ordering::Relaxed);
+        self.tx.send(Push::Frame(msg.to_string())).is_ok()
+    }
+
+    fn same_channel(&self, other: &Self) -> bool {
+        self.tx.same_channel(&other.tx)
+    }
+}
+
+impl WsReceiver {
+    async fn recv(&mut self) -> Option<Push> {
+        let push = self.rx.recv().await;
+        if let Some(Push::Frame(msg)) = &push {
+            self.queued_bytes.fetch_sub(msg.len(), Ordering::Relaxed);
+        }
+        push
+    }
+
+    fn is_empty(&self) -> bool {
+        self.rx.is_empty()
+    }
+}
+
+/// Sends a device its waiting messages one after the other, each read from the mailbox only when
+/// the one before has left. So a full mailbox never sits in memory.
+struct Replay {
+    recipient_wire: String,
+    after: (i64, String),
+    page: VecDeque<PendingRef>,
+}
+
+impl Replay {
+    fn new(recipient_wire: String) -> Self {
+        Self { recipient_wire, after: (-1, String::new()), page: VecDeque::new() }
+    }
+
+    /// The next waiting message, or `None` at the end.
+    fn next(&mut self, store: &MailboxStore) -> Result<Option<Value>, DeliveryError> {
+        loop {
+            let Some(row) = self.page.pop_front() else {
+                let page =
+                    store.pending_refs(&self.recipient_wire, self.after.0, &self.after.1, REPLAY_PAGE)?;
+                let Some(last) = page.last() else {
+                    return Ok(None);
+                };
+                self.after = (last.uploaded_at_ms, last.message_id.clone());
+                self.page = page.into();
+                continue;
+            };
+            // Gone when the device confirmed it in the meantime.
+            let Some((blob, expires_at_ms)) = store.queued_envelope(&row.sender_wire, &row.message_id)? else {
+                continue;
+            };
+            let Some(envelope) = envelope_for_pending_replay(&blob) else {
+                tracing::warn!("skipped pending replay: corrupt or invalid stored envelope");
+                continue;
+            };
+            return Ok(Some(inbound_frame(&row.message_id, envelope, expires_at_ms)));
+        }
+    }
+}
+
+fn inbound_frame(message_id: &str, envelope: Value, expires_at_ms: i64) -> Value {
+    json!({
+        "type": "message.inbound",
+        "message_id": message_id,
+        "envelope": envelope,
+        "expires_at_ms": expires_at_ms,
+    })
+}
 
 /// Per-socket limits copied from [`DeliveryConfig`].
 #[derive(Clone, Debug)]
@@ -45,8 +149,6 @@ pub struct SessionRegistry {
     connected_count: Arc<AtomicUsize>,
     live_sockets: Arc<AtomicUsize>,
     max_connections: usize,
-    /// Bumped on each `session.ready`; cancels stale `deliver_pending_inbound` tasks.
-    inbound_gen: Arc<RwLock<HashMap<String, u64>>>,
 }
 
 impl SessionRegistry {
@@ -59,24 +161,7 @@ impl SessionRegistry {
             connected_count: Arc::new(AtomicUsize::new(0)),
             live_sockets: Arc::new(AtomicUsize::new(0)),
             max_connections: max_connections.max(1),
-            inbound_gen: Arc::new(RwLock::new(HashMap::new())),
         }
-    }
-
-    pub async fn bump_inbound_generation(&self, identity_wire: &str) -> u64 {
-        let mut g = self.inbound_gen.write().await;
-        let entry = g.entry(identity_wire.to_string()).or_insert(0);
-        *entry = entry.saturating_add(1);
-        *entry
-    }
-
-    pub async fn inbound_generation(&self, identity_wire: &str) -> u64 {
-        self.inbound_gen
-            .read()
-            .await
-            .get(identity_wire)
-            .copied()
-            .unwrap_or(0)
     }
 
     pub fn live_sockets(&self) -> usize {
@@ -120,7 +205,7 @@ impl SessionRegistry {
         }
     }
 
-    pub async fn register(&self, identity_wire: &str, tx: WsSender) {
+    async fn register(&self, identity_wire: &str, tx: WsSender) {
         let mut g = self.inner.write().await;
         let already = g
             .get(identity_wire)
@@ -135,7 +220,7 @@ impl SessionRegistry {
         Self::refresh_connected_count(&self.connected_count, &g);
     }
 
-    pub async fn unregister(&self, identity_wire: &str, tx: &WsSender) {
+    async fn unregister(&self, identity_wire: &str, tx: &WsSender) {
         let mut g = self.inner.write().await;
         if let Some(v) = g.get_mut(identity_wire) {
             v.retain(|s| !s.same_channel(tx));
@@ -144,7 +229,6 @@ impl SessionRegistry {
             }
         }
         Self::refresh_connected_count(&self.connected_count, &g);
-        self.drop_inbound_gen_if_idle(identity_wire, &g).await;
     }
 
     fn refresh_connected_count(counter: &AtomicUsize, sessions: &HashMap<String, Vec<WsSender>>) {
@@ -154,24 +238,23 @@ impl SessionRegistry {
         );
     }
 
-    async fn drop_inbound_gen_if_idle(&self, identity_wire: &str, sessions: &HashMap<String, Vec<WsSender>>) {
-        if !sessions.contains_key(identity_wire) {
-            self.inbound_gen.write().await.remove(identity_wire);
-        }
-    }
-
     pub async fn connected_count(&self) -> usize {
         self.connected_count.load(Ordering::Relaxed)
     }
 
     pub async fn push(&self, identity_wire: &str, frame: Value) {
+        self.push_frame(identity_wire, frame, false).await;
+    }
+
+    /// `in_mailbox`: the message is stored, so a device that is behind can get it from there.
+    async fn push_frame(&self, identity_wire: &str, frame: Value, in_mailbox: bool) {
         let msg = frame.to_string();
         let mut dead: Vec<WsSender> = Vec::new();
         {
             let g = self.inner.read().await;
             if let Some(senders) = g.get(identity_wire) {
                 for tx in senders {
-                    if tx.send(msg.clone()).is_err() {
+                    if !tx.send(&msg, in_mailbox) {
                         dead.push(tx.clone());
                     }
                 }
@@ -188,7 +271,6 @@ impl SessionRegistry {
             }
         }
         Self::refresh_connected_count(&self.connected_count, &g);
-        self.drop_inbound_gen_if_idle(identity_wire, &g).await;
     }
 }
 
@@ -239,7 +321,8 @@ async fn handle_socket_inner(
     state: Arc<WsState>,
 ) -> Result<(), DeliveryError> {
     let (mut ws_tx, mut ws_rx) = socket.split();
-    let (push_tx, mut push_rx) = mpsc::unbounded_channel::<String>();
+    let (push_tx, mut push_rx) = push_channel();
+    let mut replay: Option<Replay> = None;
     let mut authenticated: Option<String> = None;
     let mut op_nonce_hex: Option<String> = None;
     // Per-connection challenge store: parallel sockets must not clobber each other.
@@ -277,8 +360,31 @@ async fn handle_socket_inner(
                 break;
             }
             Some(push) = push_rx.recv() => {
-                if ws_tx.send(Message::Text(push.into())).await.is_err() {
-                    break;
+                match push {
+                    Push::Frame(msg) => {
+                        if ws_tx.send(Message::Text(msg.into())).await.is_err() {
+                            break;
+                        }
+                    }
+                    Push::CheckMailbox => replay = authenticated.clone().map(Replay::new),
+                }
+            }
+            _ = std::future::ready(()), if replay.is_some() && push_rx.is_empty() => {
+                let next = match replay.as_mut() {
+                    Some(r) => r.next(&state.store),
+                    None => Ok(None),
+                };
+                match next {
+                    Ok(Some(frame)) => {
+                        if ws_tx.send(Message::Text(frame.to_string().into())).await.is_err() {
+                            break;
+                        }
+                    }
+                    Ok(None) => replay = None,
+                    Err(e) => {
+                        tracing::warn!(error = %e, "reading waiting messages failed");
+                        replay = None;
+                    }
                 }
             }
             msg = ws_rx.next() => {
@@ -332,20 +438,7 @@ async fn handle_socket_inner(
                                 break;
                             }
                             if resp.get("type").and_then(|v| v.as_str()) == Some("session.ready") {
-                                if let Some(id) = authenticated.as_ref() {
-                                    let norm = id.clone();
-                                    let inbound_gen =
-                                        state.registry.bump_inbound_generation(&norm).await;
-                                    let state_inbound = state.clone();
-                                    tokio::spawn(async move {
-                                        deliver_pending_inbound(
-                                            &norm,
-                                            &state_inbound,
-                                            inbound_gen,
-                                        )
-                                        .await;
-                                    });
-                                }
+                                replay = authenticated.clone().map(Replay::new);
                             }
                         }
                     }
@@ -453,9 +546,9 @@ async fn process_frame(
         "message.upload" => {
             handle_upload(frame, state, authenticated, op_nonce_hex, challenges).await
         }
-        "inbox.ack" => handle_inbox_ack(frame, state, authenticated).await,
-        "inbox.read" => handle_inbox_read(frame, state, authenticated).await,
-        "inbox.played" => handle_inbox_played(frame, state, authenticated).await,
+        "inbox.ack" | "inbox.read" | "inbox.played" => {
+            handle_inbox_receipt(frame, state, authenticated).await
+        }
         "mailbox.outbox.list" => handle_outbox_list(frame, state, authenticated).await,
         "mailbox.ttl.extend" => {
             handle_extend(frame, state, authenticated, op_nonce_hex, challenges).await
@@ -576,37 +669,6 @@ fn envelope_for_pending_replay(blob: &str) -> Option<Value> {
     Some(envelope)
 }
 
-async fn deliver_pending_inbound(recipient_wire: &str, state: &Arc<WsState>, generation: u64) {
-    if state.registry.inbound_generation(recipient_wire).await != generation {
-        return;
-    }
-    if let Ok(rows) = state.store.pending_for_recipient(recipient_wire) {
-        for (blob, message_id, expires_at_ms) in rows {
-            if state.registry.inbound_generation(recipient_wire).await != generation {
-                return;
-            }
-            let Some(envelope) = envelope_for_pending_replay(&blob) else {
-                tracing::warn!(
-                    "skipped pending replay: corrupt or invalid stored envelope"
-                );
-                continue;
-            };
-            state
-                .registry
-                .push(
-                    recipient_wire,
-                    json!({
-                        "type": "message.inbound",
-                        "message_id": message_id,
-                        "envelope": envelope,
-                        "expires_at_ms": expires_at_ms,
-                    }),
-                )
-                .await;
-        }
-    }
-}
-
 async fn handle_upload(
     frame: Value,
     state: &Arc<WsState>,
@@ -669,14 +731,10 @@ async fn handle_upload(
 
     state
         .registry
-        .push(
+        .push_frame(
             &recipient_wire,
-            json!({
-                "type": "message.inbound",
-                "message_id": message_id,
-                "envelope": envelope_push,
-                "expires_at_ms": expires_at_ms,
-            }),
+            inbound_frame(&message_id, envelope_push, expires_at_ms),
+            true,
         )
         .await;
     push_quota_warning(state, session, &quota).await;
@@ -718,7 +776,9 @@ async fn push_quota_warning(state: &Arc<WsState>, sender: &str, quota: &QuotaSta
         .await;
 }
 
-async fn handle_inbox_ack(
+/// `inbox.ack`, `inbox.read` and `inbox.played`: the recipient says how far a message got.
+/// The sender hears of it once, and once more if the signature comes only later.
+async fn handle_inbox_receipt(
     frame: Value,
     state: &Arc<WsState>,
     authenticated: &Option<String>,
@@ -736,136 +796,63 @@ async fn handle_inbox_ack(
         .get("sender_wire")
         .and_then(|v| v.as_str())
         .ok_or_else(|| DeliveryError::BadRequest("missing sender_wire".into()))?;
-    let sender_norm = crate::identity::normalize_identity_wire(sender_wire)?;
+    let sender = crate::identity::normalize_identity_wire(sender_wire)?;
 
-    let (_sender, newly) = state
-        .store
-        .ack_deliver(session, &message_id, &sender_norm)?;
+    let store = &state.store;
+    let (reached, push_type, at_field, ok_type) = match frame["type"].as_str() {
+        Some("inbox.ack") => ("delivered", "message.ack_to_sender", "delivered_at_ms", "inbox.ack.ok"),
+        Some("inbox.read") => ("read", "message.read_to_sender", "read_at_ms", "inbox.read.ok"),
+        _ => ("played", "message.played_to_sender", "played_at_ms", "inbox.played.ok"),
+    };
+    let receipt = signed_receipt(&frame, reached)?;
+    let (_sender, newly) = match reached {
+        "delivered" => store.ack_deliver(session, &message_id, &sender)?,
+        "read" => store.ack_read(session, &message_id, &sender)?,
+        _ => store.ack_played(session, &message_id, &sender)?,
+    };
+    let kept = match &receipt {
+        Some(receipt) => store.keep_receipt(session, &message_id, &sender, receipt)?,
+        None => false,
+    };
 
-    if newly {
+    if newly || kept {
         let now = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_millis() as i64)
             .unwrap_or(0);
-
-        state
-            .registry
-            .push(
-                &sender_norm,
-                json!({
-                    "type": "message.ack_to_sender",
-                    "message_id": message_id,
-                    "recipient_wire": session,
-                    "delivered_at_ms": now,
-                }),
-            )
-            .await;
+        let mut push = json!({
+            "type": push_type,
+            "message_id": message_id,
+            "recipient_wire": session,
+        });
+        push[at_field] = json!(now);
+        if let Some(receipt) = receipt {
+            push["receipt"] = json!(receipt);
+        }
+        state.registry.push(&sender, push).await;
     }
 
     Ok(Some(json!({
-        "type": "inbox.ack.ok",
+        "type": ok_type,
         "message_id": message_id,
     })))
 }
 
-async fn handle_inbox_read(
-    frame: Value,
-    state: &Arc<WsState>,
-    authenticated: &Option<String>,
-) -> Result<Option<Value>, DeliveryError> {
-    let session = authenticated
-        .as_ref()
-        .ok_or_else(|| DeliveryError::Unauthorized("session not ready".into()))?;
-    let message_id = parse_wire_message_id(
-        frame
-            .get("message_id")
-            .and_then(|v| v.as_str())
-            .ok_or_else(|| DeliveryError::BadRequest("missing message_id".into()))?,
-    )?;
-    let sender_wire = frame
-        .get("sender_wire")
-        .and_then(|v| v.as_str())
-        .ok_or_else(|| DeliveryError::BadRequest("missing sender_wire".into()))?;
-    let sender_norm = crate::identity::normalize_identity_wire(sender_wire)?;
-
-    let (_sender, newly) = state
-        .store
-        .ack_read(session, &message_id, &sender_norm)?;
-
-    if newly {
-        let now = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_millis() as i64)
-            .unwrap_or(0);
-
-        state
-            .registry
-            .push(
-                &sender_norm,
-                json!({
-                    "type": "message.read_to_sender",
-                    "message_id": message_id,
-                    "recipient_wire": session,
-                    "read_at_ms": now,
-                }),
-            )
-            .await;
+/// The recipient's signature in a receipt frame. Earlier apps send none.
+fn signed_receipt(frame: &Value, reached: &str) -> Result<Option<Receipt>, DeliveryError> {
+    const MAX_SIGNATURE_HEX: usize = 256;
+    let Some(raw) = frame.get("receipt") else {
+        return Ok(None);
+    };
+    let at_ms = raw.get("at_ms").and_then(Value::as_i64).filter(|t| *t > 0);
+    let sig = raw
+        .get("sig")
+        .and_then(Value::as_str)
+        .filter(|s| !s.is_empty() && s.len() <= MAX_SIGNATURE_HEX && s.bytes().all(|b| b.is_ascii_hexdigit()));
+    match (at_ms, sig) {
+        (Some(at_ms), Some(sig)) => Ok(Some(Receipt { state: reached.into(), at_ms, sig: sig.into() })),
+        _ => Err(DeliveryError::BadRequest("invalid receipt".into())),
     }
-
-    Ok(Some(json!({
-        "type": "inbox.read.ok",
-        "message_id": message_id,
-    })))
-}
-
-async fn handle_inbox_played(
-    frame: Value,
-    state: &Arc<WsState>,
-    authenticated: &Option<String>,
-) -> Result<Option<Value>, DeliveryError> {
-    let session = authenticated
-        .as_ref()
-        .ok_or_else(|| DeliveryError::Unauthorized("session not ready".into()))?;
-    let message_id = parse_wire_message_id(
-        frame
-            .get("message_id")
-            .and_then(|v| v.as_str())
-            .ok_or_else(|| DeliveryError::BadRequest("missing message_id".into()))?,
-    )?;
-    let sender_wire = frame
-        .get("sender_wire")
-        .and_then(|v| v.as_str())
-        .ok_or_else(|| DeliveryError::BadRequest("missing sender_wire".into()))?;
-    let sender_norm = crate::identity::normalize_identity_wire(sender_wire)?;
-
-    let (_sender, newly) = state
-        .store
-        .ack_played(session, &message_id, &sender_norm)?;
-
-    if newly {
-        let now = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_millis() as i64)
-            .unwrap_or(0);
-
-        state
-            .registry
-            .push(
-                &sender_norm,
-                json!({
-                    "type": "message.played_to_sender",
-                    "message_id": message_id,
-                    "recipient_wire": session,
-                    "played_at_ms": now,
-                }),
-            )
-            .await;
-    }
-
-    Ok(Some(json!({
-        "type": "inbox.played.ok",
-        "message_id": message_id,
-    })))
 }
 
 async fn handle_outbox_list(
@@ -1067,41 +1054,32 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn inbound_generation_invalidates_stale_reconnect_tasks() {
-        let reg = SessionRegistry::with_limit(4);
-        let wire = "02".repeat(33);
-        let g1 = reg.bump_inbound_generation(&wire).await;
-        assert_eq!(g1, 1);
-        let g2 = reg.bump_inbound_generation(&wire).await;
-        assert_eq!(g2, 2);
-        assert_eq!(reg.inbound_generation(&wire).await, 2);
-        assert_ne!(g1, g2);
-    }
-
-    #[tokio::test]
-    async fn unregister_drops_inbound_gen_when_last_session_gone() {
-        let reg = SessionRegistry::with_limit(4);
-        let wire = "02".repeat(33);
-        reg.bump_inbound_generation(&wire).await;
-        let (tx, _rx) = mpsc::unbounded_channel();
-        reg.register(&wire, tx.clone()).await;
-        reg.unregister(&wire, &tx).await;
-        assert_eq!(reg.inbound_generation(&wire).await, 0);
-        assert_eq!(reg.connected_count().await, 0);
-    }
-
-    #[tokio::test]
     async fn push_prunes_disconnected_senders_from_registry() {
         let reg = SessionRegistry::with_limit(8);
         let wire = "02".repeat(33);
-        let (live_tx, mut live_rx) = mpsc::unbounded_channel();
-        let (dead_tx, dead_rx) = mpsc::unbounded_channel();
+        let (live_tx, mut live_rx) = push_channel();
+        let (dead_tx, dead_rx) = push_channel();
         reg.register(&wire, live_tx).await;
         reg.register(&wire, dead_tx).await;
         drop(dead_rx);
         reg.push(&wire, json!({"type": "ping"})).await;
         assert_eq!(reg.connected_count().await, 1);
-        let _ = live_rx.try_recv().expect("live session receives push");
+        assert!(matches!(live_rx.recv().await, Some(Push::Frame(_))));
+    }
+
+    #[tokio::test]
+    async fn a_device_that_is_behind_gets_new_messages_from_the_mailbox() {
+        let reg = SessionRegistry::with_limit(8);
+        let wire = "02".repeat(33);
+        let (tx, mut rx) = push_channel();
+        reg.register(&wire, tx).await;
+        let big = json!({ "type": "message.inbound", "x": "a".repeat(MAX_QUEUED_PUSH_BYTES) });
+        reg.push_frame(&wire, big.clone(), true).await;
+        reg.push_frame(&wire, big.clone(), true).await;
+        assert!(matches!(rx.recv().await, Some(Push::Frame(_))));
+        assert!(matches!(rx.recv().await, Some(Push::CheckMailbox)));
+        reg.push_frame(&wire, big, true).await;
+        assert!(matches!(rx.recv().await, Some(Push::Frame(_))), "caught up again");
     }
 
     #[test]

@@ -113,6 +113,7 @@ mod linux_network;
 #[cfg(any(target_os = "windows", test))]
 mod windows_network;
 pub mod message_proof;
+pub mod receipt;
 mod msg_v1;
 mod multiaddr_local;
 #[cfg(not(target_arch = "wasm32"))]

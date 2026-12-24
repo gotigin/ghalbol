@@ -22,7 +22,7 @@ pub use instance::instance_id;
 pub use mailbox_ops::{export_mailbox, import_mailbox, mailbox_stats, MailboxStats};
 pub use policy::PolicyLimits;
 pub use routes::{router, spawn_background_tasks};
-pub use store::MailboxStore;
+pub use store::{MailboxStore, Receipt};
 
 use axum::Router;
 use std::path::PathBuf;

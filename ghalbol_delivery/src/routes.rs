@@ -70,6 +70,8 @@ async fn ws_upgrade(
     });
     ws.max_message_size(max_bytes)
         .max_frame_size(max_bytes)
+        // Every connected device holds one of these; the default is 128 KB.
+        .read_buffer_size(8 * 1024)
         .on_upgrade(move |socket| handle_socket(socket, ws_state))
 }
 

@@ -226,6 +226,7 @@ pub fn dispatch_delivery_leave_drain(left_pk: &str) {
 
 /// After inbound delivery ack — send read receipt on the worker session when read gate is open.
 pub async fn try_read_ack_after_inbound_async(
+    ident: &crate::DecryptedIdentity,
     session: &mut crate::delivery_client::DeliverySession,
     message_id: &str,
     sender_wire: &str,
@@ -252,7 +253,7 @@ pub async fn try_read_ack_after_inbound_async(
         return;
     }
     let _guard = ReadAckInFlightGuard::new(message_id);
-    let result = session.inbox_read(message_id, &sender).await;
+    let result = session.inbox_read(ident, message_id, &sender).await;
     match result {
         Ok(()) => {
             if !patch_read_ack_sent(message_id) {
@@ -577,6 +578,7 @@ mod tests {
                     read_ack_sent: false,
                     played_ack_sent: false,
                     proof: None,
+                    receipt: None,
                     about: None,
                     msg_kind: "text".into(),
                     duration_ms: None,
@@ -714,6 +716,7 @@ mod tests {
                 read_ack_sent: false,
                 played_ack_sent: false,
                 proof: None,
+                receipt: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -881,6 +884,7 @@ mod tests {
                 read_ack_sent: true,
                 played_ack_sent: false,
                 proof: None,
+                receipt: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -973,6 +977,7 @@ mod tests {
                 read_ack_sent: false,
                 played_ack_sent: false,
                 proof: None,
+                receipt: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -1066,6 +1071,7 @@ mod tests {
                 read_ack_sent: true,
                 played_ack_sent: false,
                 proof: None,
+                receipt: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,

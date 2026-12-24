@@ -141,6 +141,26 @@ with its length in front (8 bytes, big-endian):
 
 Code: `ghalbol_core/src/message_proof.rs`.
 
+### Signed receipts
+
+Delivered, read and played receipts that go through the mailbox are signed by the recipient, so the sender's app
+does not depend on what the server says. `sig` is an identity signature over these fields, written as above:
+
+1. `ghalbol:receipt:v1`
+2. recipient identity wire (who signs), sender identity wire, message id
+3. `delivered`, `read` or `played`; `at_ms` (decimal), when it happened by the recipient's clock
+
+- The sender's app checks the signature. A receipt that does not fit is ignored as a whole.
+- The furthest one is kept in the sender's transcript row (`receipt`), and the signed time of delivery becomes
+  `received_at_ms`.
+- Earlier apps sign nothing and earlier servers drop the signature, so a state without one is accepted. Once a
+  recipient's signed receipt has arrived for a message, a state without one is ignored for that message and all
+  later ones to them.
+- It says nothing about the text. Which text the id stands for is what the sender signed.
+- On the local network a receipt is a signed envelope of its own (`ack_*`), checked on arrival and not kept.
+
+Code: `ghalbol_core/src/receipt.rs`, `dm_transcript_store::patch_outgoing_from_mailbox`.
+
 ### Voice messages
 
 `kind: voice` uses the same signed envelope, transport KEM v2 seal, outbox retry, transcript patch, and `ack_received` / `ack_read` authority as native-connect text. The sealed inner JSON carries one Opus voice-note payload and metadata such as `duration_ms`, `sample_rate_hz`, and `channels`; poll/transcript rows expose only playback metadata (`msg_kind: "voice"`, `duration_ms`, `audio_path` / `local_path`) after native persists the local audio file.

@@ -62,6 +62,7 @@ fn append_outbound_attachment_transcript(
         read_ack_sent: false,
         played_ack_sent: false,
         proof: Proof::for_own_row(&conv_key, message_id, created_at_ms, &file),
+        receipt: None,
         about: None,
         msg_kind: "attachment_offer".to_string(),
         duration_ms: None,

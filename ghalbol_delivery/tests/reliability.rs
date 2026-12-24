@@ -381,6 +381,35 @@ async fn inbox_ack_rejects_oversized_message_id() {
 }
 
 #[tokio::test]
+async fn reconnect_delivers_a_long_queue_in_order() {
+    let state = Arc::new(AppState::new_in_memory(DeliveryConfig::default()).expect("state"));
+    let (_ks_a, sender) = ghalbol_core::create_keystore_v1("pw", None).unwrap();
+    let (_ks_b, recipient) = ghalbol_core::create_keystore_v1("pw2", None).unwrap();
+    let ids: Vec<String> = (0..600).map(|i| format!("m{i:04}")).collect();
+    for id in &ids {
+        let json = build_text_envelope(&sender, id, &recipient.identity_wire(), "hi", None, 1_000, 1_000).unwrap();
+        let env = validate_envelope(&json, &sender.identity_wire()).unwrap();
+        state.store.upload(env, 3600, &state.policy).unwrap();
+    }
+
+    let url = start_server_with_state(Arc::clone(&state)).await;
+    let (_write, mut read, _) = session_ready(&url, &recipient).await;
+    let got = tokio::time::timeout(Duration::from_secs(20), async {
+        let mut got = Vec::new();
+        while got.len() < ids.len() {
+            let frame = next_json(&mut read).await;
+            if frame["type"] == "message.inbound" {
+                got.push(frame["message_id"].as_str().unwrap().to_string());
+            }
+        }
+        got
+    })
+    .await
+    .expect("every waiting message arrives");
+    assert_eq!(got, ids);
+}
+
+#[tokio::test]
 async fn reconnect_delivers_only_valid_pending_after_corrupt_blob() {
     let state = Arc::new(AppState::new_in_memory(DeliveryConfig::default()).expect("state"));
     let store = Arc::clone(&state.store);

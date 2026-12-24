@@ -4,7 +4,7 @@ use crate::config::DeliveryConfig;
 use crate::envelope::ValidatedEnvelope;
 use crate::error::{DeliveryError, Result};
 use crate::policy::PolicyLimits;
-use rusqlite::{Connection, params};
+use rusqlite::{Connection, OptionalExtension, params};
 use std::sync::{Arc, Mutex};
 
 #[derive(Clone, Debug, serde::Serialize)]
@@ -30,6 +30,37 @@ pub struct MailboxRow {
     pub uploaded_at_ms: i64,
     pub expires_at_ms: i64,
     pub state: String,
+    /// The recipient's signed receipt for the furthest state they signed.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub receipt: Option<Receipt>,
+}
+
+/// A receipt as the recipient signed it. The server keeps and passes it on; the sender's app
+/// checks the signature.
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct Receipt {
+    /// `delivered`, `read` or `played`.
+    pub state: String,
+    pub at_ms: i64,
+    pub sig: String,
+}
+
+/// How far a message got. Anything that is not a receipt state is 0.
+fn receipt_rank(state: &str) -> u8 {
+    match state {
+        "delivered" => 1,
+        "read" => 2,
+        "played" => 3,
+        _ => 0,
+    }
+}
+
+/// Which message is waiting, without its contents.
+#[derive(Clone, Debug)]
+pub(crate) struct PendingRef {
+    pub sender_wire: String,
+    pub message_id: String,
+    pub uploaded_at_ms: i64,
 }
 
 #[derive(Clone, Debug)]
@@ -129,11 +160,11 @@ impl MailboxStore {
             DeliveryError::Internal("store mutex poisoned".into())
         })?;
         let sql = if include_expired {
-            "SELECT message_id, recipient_wire, size_bytes, uploaded_at_ms, expires_at_ms, state
+            "SELECT message_id, recipient_wire, size_bytes, uploaded_at_ms, expires_at_ms, state, receipt
              FROM pending_messages WHERE sender_wire = ?1
              ORDER BY uploaded_at_ms DESC"
         } else {
-            "SELECT message_id, recipient_wire, size_bytes, uploaded_at_ms, expires_at_ms, state
+            "SELECT message_id, recipient_wire, size_bytes, uploaded_at_ms, expires_at_ms, state, receipt
              FROM pending_messages WHERE sender_wire = ?1 AND state = 'queued'
              ORDER BY uploaded_at_ms DESC"
         };
@@ -147,6 +178,7 @@ impl MailboxStore {
                     uploaded_at_ms: r.get(3)?,
                     expires_at_ms: r.get(4)?,
                     state: r.get(5)?,
+                    receipt: r.get::<_, Option<String>>(6)?.and_then(|raw| serde_json::from_str(&raw).ok()),
                 })
             })?
             .collect::<std::result::Result<Vec<_>, _>>()?;
@@ -224,7 +256,8 @@ impl MailboxStore {
                     "UPDATE pending_messages SET
                         recipient_wire = ?3, envelope_blob = ?4, size_bytes = ?5,
                         uploaded_at_ms = ?6, expires_at_ms = ?7, state = 'queued',
-                        delivered_at_ms = NULL, expired_at_ms = NULL, read_at_ms = NULL
+                        delivered_at_ms = NULL, expired_at_ms = NULL, read_at_ms = NULL,
+                        receipt = NULL
                      WHERE sender_wire = ?1 AND message_id = ?2",
                     params![
                         env.sender_wire,
@@ -241,7 +274,8 @@ impl MailboxStore {
                     "UPDATE pending_messages SET
                         recipient_wire = ?3, envelope_blob = ?4, size_bytes = ?5,
                         uploaded_at_ms = ?6, expires_at_ms = ?7, state = 'queued',
-                        delivered_at_ms = NULL, expired_at_ms = NULL, read_at_ms = NULL
+                        delivered_at_ms = NULL, expired_at_ms = NULL, read_at_ms = NULL,
+                        receipt = NULL
                      WHERE sender_wire = ?1 AND message_id = ?2",
                     params![
                         env.sender_wire,
@@ -305,6 +339,7 @@ impl MailboxStore {
                         uploaded_at_ms: r.get(3)?,
                         expires_at_ms: r.get(4)?,
                         state: r.get(5)?,
+                        receipt: None,
                     })
                 },
             )
@@ -540,6 +575,45 @@ impl MailboxStore {
         Ok((sender_wire.to_string(), true))
     }
 
+    /// Keep the recipient's signed receipt unless one that goes at least as far is there already.
+    /// Returns whether it was kept. It never goes further than the state of the message.
+    pub fn keep_receipt(
+        &self,
+        recipient_wire: &str,
+        message_id: &str,
+        sender_wire: &str,
+        receipt: &Receipt,
+    ) -> Result<bool> {
+        let mut conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        let (state, kept): (String, Option<String>) = tx
+            .query_row(
+                "SELECT state, receipt FROM pending_messages
+                 WHERE recipient_wire = ?1 AND message_id = ?2 AND sender_wire = ?3",
+                params![recipient_wire, message_id, sender_wire],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .map_err(|_| DeliveryError::NotFound("message metadata not found".into()))?;
+        let kept_rank = kept
+            .and_then(|raw| serde_json::from_str::<Receipt>(&raw).ok())
+            .map_or(0, |r| receipt_rank(&r.state));
+        let rank = receipt_rank(&receipt.state);
+        if rank <= kept_rank || rank > receipt_rank(&state) {
+            return Ok(false);
+        }
+        let raw = serde_json::to_string(receipt)
+            .map_err(|e| DeliveryError::Internal(format!("receipt json: {e}")))?;
+        tx.execute(
+            "UPDATE pending_messages SET receipt = ?4
+             WHERE recipient_wire = ?1 AND message_id = ?2 AND sender_wire = ?3",
+            params![recipient_wire, message_id, sender_wire, raw],
+        )?;
+        tx.commit()?;
+        Ok(true)
+    }
+
     pub fn pending_for_recipient(&self, recipient_wire: &str) -> Result<Vec<(String, String, i64)>> {
         let mut out = Vec::new();
         let mut after_ms = -1i64;
@@ -561,6 +635,48 @@ impl MailboxStore {
             }
         }
         Ok(out)
+    }
+
+    /// The next waiting messages of a recipient, oldest first, without their contents.
+    pub(crate) fn pending_refs(
+        &self,
+        recipient_wire: &str,
+        after_uploaded_at_ms: i64,
+        after_message_id: &str,
+        limit: i64,
+    ) -> Result<Vec<PendingRef>> {
+        let conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        let mut stmt = conn.prepare_cached(
+            "SELECT sender_wire, message_id, uploaded_at_ms
+             FROM pending_messages
+             WHERE recipient_wire = ?1 AND state = 'queued'
+               AND (uploaded_at_ms > ?2 OR (uploaded_at_ms = ?2 AND message_id > ?3))
+             ORDER BY uploaded_at_ms ASC, message_id ASC
+             LIMIT ?4",
+        )?;
+        let rows = stmt
+            .query_map(params![recipient_wire, after_uploaded_at_ms, after_message_id, limit], |r| {
+                Ok(PendingRef { sender_wire: r.get(0)?, message_id: r.get(1)?, uploaded_at_ms: r.get(2)? })
+            })?
+            .collect::<std::result::Result<Vec<_>, _>>()?;
+        Ok(rows)
+    }
+
+    /// `(envelope_blob, expires_at_ms)` of a message that is still waiting.
+    pub(crate) fn queued_envelope(&self, sender_wire: &str, message_id: &str) -> Result<Option<(String, i64)>> {
+        let conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        let mut stmt = conn.prepare_cached(
+            "SELECT envelope_blob, expires_at_ms FROM pending_messages
+             WHERE sender_wire = ?1 AND message_id = ?2 AND state = 'queued'
+               AND envelope_blob IS NOT NULL AND expires_at_ms > ?3",
+        )?;
+        Ok(stmt
+            .query_row(params![sender_wire, message_id, Self::now_ms()], |r| Ok((r.get(0)?, r.get(1)?)))
+            .optional()?)
     }
 
     /// `(envelope_blob, message_id, expires_at_ms, uploaded_at_ms)`.
@@ -831,6 +947,42 @@ mod tests {
         assert_eq!(rows[0].state, "read");
         let (_who, again) = store.ack_read(&recipient, "m-read", &sender).unwrap();
         assert!(!again);
+    }
+
+    #[test]
+    fn a_receipt_is_kept_with_its_state_and_forgotten_when_sent_again() {
+        let cfg = DeliveryConfig::default();
+        let store = MailboxStore::new(db::open_memory().unwrap(), &cfg);
+        let policy = PolicyLimits::from_config(&cfg);
+        let (sender, recipient) = ("02".repeat(33), "03".repeat(33));
+        let upload = || {
+            let env = ValidatedEnvelope {
+                message_id: "m".into(),
+                sender_wire: sender.clone(),
+                recipient_wire: recipient.clone(),
+                envelope_blob: "{}".into(),
+                size_bytes: 2,
+            };
+            store.upload(env, 3600, &policy).unwrap();
+        };
+        let receipt = |state: &str| Receipt { state: state.into(), at_ms: 7, sig: "ab".into() };
+        let keep = |state| store.keep_receipt(&recipient, "m", &sender, &receipt(state)).unwrap();
+        let listed = || store.list_outbox(&sender, true).unwrap().remove(0).receipt;
+        upload();
+        assert!(!keep("delivered"), "still waiting for the recipient");
+        store.ack_deliver(&recipient, "m", &sender).unwrap();
+        assert_eq!(listed(), None);
+        assert!(!keep("read"), "not read yet");
+        assert!(keep("delivered"));
+        assert!(!keep("delivered"));
+        store.ack_read(&recipient, "m", &sender).unwrap();
+        assert_eq!(listed(), Some(receipt("delivered")));
+        assert!(keep("read"));
+        assert!(!keep("delivered"));
+        assert_eq!(listed(), Some(receipt("read")));
+        assert!(store.keep_receipt(&sender, "m", &recipient, &receipt("read")).is_err());
+        upload();
+        assert_eq!(listed(), None);
     }
 
     #[test]
