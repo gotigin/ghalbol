@@ -97,6 +97,7 @@ hide	Ficha
 unlock_with_biometrics	Fungua kwa bayometriki
 forgot_password	Umesahau nenosiri?
 delete_identity	Futa utambulisho kwenye kifaa hiki
+delete_identity_warning	Hii inafuta utambulisho wako kwenye kifaa hiki. Bila ufunguo wako binafsi na algoriti yake, ujumbe na anwani zako haziwezi kufunguliwa tena kamwe. Hifadhi kwanza ufunguo na algoriti.
 import_keystore_backup	Leta nakala rudufu ya hifadhi ya funguo
 import_backup_body	Bandika JSON kamili ya hifadhi ya funguo (faili iliyohifadhiwa kama ghalbol-keystore.json). Tumia nenosiri lile lile la programu unaloweka kwenye skrini ya kufungua.
 import	Leta

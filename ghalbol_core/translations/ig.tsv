@@ -97,6 +97,7 @@ hide	Zoo
 unlock_with_biometrics	Kpọghee site na biometrik
 forgot_password	Ichefuru okwuntughe?
 delete_identity	Hichapụ njirimara na ngwaọrụ a
+delete_identity_warning	Nke a na-ehichapụ njirimara gị na ngwaọrụ a. Na-enweghị igodo nzuzo gị na algọridim ya, a gaghị emepenwu ozi gị na kọntaktị gị ọzọ ma ọlị. Buru ụzọ chekwaa igodo ahụ na algọridim ya.
 import_keystore_backup	Bubata ndabere ebe nchekwa igodo
 import_backup_body	Mado JSON zuru oke nke ebe nchekwa igodo (faịlụ echekwara dịka ghalbol-keystore.json). Jiri otu okwuntughe ngwa ahụ ị na-etinye na ihuenyo mkpọghe.
 import	Bubata

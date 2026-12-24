@@ -91,6 +91,7 @@ hide	Verbergen
 unlock_with_biometrics	Ontgrendelen met biometrie
 forgot_password	Wachtwoord vergeten?
 delete_identity	Identiteit op dit apparaat verwijderen
+delete_identity_warning	Hiermee wordt je identiteit van dit apparaat verwijderd. Zonder je privésleutel en het bijbehorende algoritme kunnen je berichten en contacten nooit meer worden geopend. Bewaar eerst de sleutel en het algoritme.
 import_keystore_backup	Back-up van sleutelopslag importeren
 import_backup_body	Plak de volledige JSON van de sleutelopslag (het bestand dat is opgeslagen als ghalbol-keystore.json). Gebruik hetzelfde app-wachtwoord als op het ontgrendelscherm.
 import	Importeren

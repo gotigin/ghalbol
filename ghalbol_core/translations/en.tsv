@@ -98,6 +98,7 @@ hide	Hide
 unlock_with_biometrics	Unlock with biometrics
 forgot_password	Forgot password?
 delete_identity	Delete identity on this device
+delete_identity_warning	This deletes your identity from this device. Without your private key and its algorithm, your messages and contacts can never be opened again. Save the key and the algorithm first.
 import_keystore_backup	Import keystore backup
 import_backup_body	Paste the full keystore JSON (the file saved as ghalbol-keystore.json). Use the same app password you enter on the unlock screen.
 import	Import

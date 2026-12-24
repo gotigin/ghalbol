@@ -97,6 +97,7 @@ hide	Hisha
 unlock_with_biometrics	Fungura ukoresheje igikumwe cyangwa isura
 forgot_password	Wibagiwe ijambobanga?
 delete_identity	Siba umwirondoro kuri iki gikoresho
+delete_identity_warning	Ibi bisiba umwirondoro wawe kuri iki gikoresho. Udafite urufunguzo rwawe bwite n'uburyo bwarwo, ubutumwa bwawe n'abo muvugana ntibizongera gufunguka na rimwe. Banza ubike urufunguzo n'uburyo bwarwo.
 import_keystore_backup	Injiza kopi y'ububiko bw'imfunguzo
 import_backup_body	Shyiramo JSON yose y'ububiko bw'imfunguzo (dosiye yabitswe nka ghalbol-keystore.json). Koresha ijambobanga rimwe wandika kuri ecran yo gufungura.
 import	Injiza

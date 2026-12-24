@@ -91,6 +91,7 @@ hide	Itago
 unlock_with_biometrics	I-unlock gamit ang biometrics
 forgot_password	Nakalimutan ang password?
 delete_identity	Burahin ang identity sa device na ito
+delete_identity_warning	Buburahin nito ang iyong identity sa device na ito. Kung wala ang iyong pribadong key at ang algoritmo nito, hindi na mabubuksan kailanman ang iyong mga mensahe at contact. I-save muna ang key at ang algoritmo.
 import_keystore_backup	Mag-import ng backup ng keystore
 import_backup_body	I-paste ang buong JSON ng keystore (ang file na na-save bilang ghalbol-keystore.json). Gamitin ang parehong password ng app na inilalagay mo sa screen ng pag-unlock.
 import	I-import

@@ -97,6 +97,7 @@ hide	Ocultar
 unlock_with_biometrics	Desbloquear com biometria
 forgot_password	Esqueceu a senha?
 delete_identity	Excluir a identidade deste dispositivo
+delete_identity_warning	Isso exclui sua identidade deste dispositivo. Sem a chave privada e o algoritmo dela, suas mensagens e contatos nunca mais poderão ser abertos. Salve primeiro a chave e o algoritmo.
 import_keystore_backup	Importar backup do cofre de chaves
 import_backup_body	Cole o JSON completo do cofre de chaves (o arquivo salvo como ghalbol-keystore.json). Use a mesma senha do app que você digita na tela de desbloqueio.
 import	Importar

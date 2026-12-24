@@ -655,6 +655,10 @@ pub fn voice_play_progress() -> Option<(String, u32, u32)> {
     crate::voice_note::voice_play_progress()
 }
 
+pub fn stop_voice_play() {
+    crate::voice_note::stop_voice_play();
+}
+
 /// File types that can run as a program on a computer when they are opened. **Open** never starts
 /// them; the person can still save such a file and decide outside the app.
 pub fn file_can_run(path: &str) -> bool {
