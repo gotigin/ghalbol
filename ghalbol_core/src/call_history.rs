@@ -130,7 +130,7 @@ pub fn record_ring_outcome(call_id: &str, peer_public_key_hex: &str, video: bool
         camera_on: false,
         remote_video_on: false,
         had_video: video,
-        quiet: false,
+        quiet_since: None,
     };
     record_call_ended(&snap, reason);
 }

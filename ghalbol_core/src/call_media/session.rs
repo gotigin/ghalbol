@@ -11,6 +11,7 @@
 //! The session task owns the [`MediaEngine`]. The speaker sets the playout pace, so its clock and
 //! ours cannot drift apart.
 
+use std::collections::VecDeque;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::Duration;
@@ -24,8 +25,10 @@ const REPORT_PERIOD: Duration = Duration::from_secs(10);
 /// How late the microphone may be before silence is sent in its place. Longer than the bursts in
 /// which slow devices deliver sound.
 const MIC_LATE: Duration = Duration::from_millis(100);
-/// How long the speaker may ask for nothing before received voice is skipped.
-const SPEAKER_LATE: Duration = Duration::from_millis(250);
+/// How late the speaker may be before frames are taken from the jitter buffer without it.
+const SPEAKER_LATE: Duration = Duration::from_millis(40);
+/// Frames kept for a speaker that is late. Older ones are dropped.
+const MAX_AHEAD: usize = 12;
 
 /// Channels handed back by an [`AudioBackend`] when capture/playback start.
 pub struct AudioStreams {
@@ -41,7 +44,7 @@ pub struct AudioStreams {
 pub enum PlayoutWant {
     /// The next frame.
     Frame,
-    /// The speaker starts only now: skip what it should have played since the last frame.
+    /// The speaker starts only now: skip what it should have played until then.
     CatchUp,
 }
 
@@ -127,6 +130,9 @@ pub async fn run_media_session(
     let mut mic_limit = mic_due + MIC_LATE;
     let mut play_due = mic_due;
     let mut play_limit = play_due + SPEAKER_LATE;
+    // Frames the speaker did not ask for in time. The jitter buffer measures time by the frames
+    // taken from it, so a pause here would look to it like a network that has become slower.
+    let mut ahead: VecDeque<Vec<i16>> = VecDeque::with_capacity(MAX_AHEAD);
     let (mut mic_gap, mut speaker_gap, mut wire_gap) =
         (LongestGap::new(), LongestGap::new(), LongestGap::new());
     let send = |engine: &mut MediaEngine, pcm: &[i16]| {
@@ -189,8 +195,7 @@ pub async fn run_media_session(
                 match want {
                     Some(PlayoutWant::Frame) => {}
                     Some(PlayoutWant::CatchUp) => {
-                        play_due = skip_playout(&mut engine, &mut out, play_due);
-                        play_limit = play_due + SPEAKER_LATE;
+                        ahead.clear();
                         continue;
                     }
                     None => break, // speaker closed
@@ -198,7 +203,10 @@ pub async fn run_media_session(
                 speaker_gap.event();
                 play_due = Instant::now() + frame_time;
                 play_limit = play_due + SPEAKER_LATE;
-                engine.on_playout(&mut out);
+                match ahead.pop_front() {
+                    Some(frame) => out = frame,
+                    None => engine.on_playout(&mut out),
+                }
                 #[cfg(not(target_os = "android"))]
                 if !crate::call_media::desktop_speaker_on() {
                     out.fill(0);
@@ -206,10 +214,17 @@ pub async fn run_media_session(
                 aec.observe_playout(&out);
                 let _ = audio.playout_tx.try_send(out.clone());
             }
-            // The speaker is being opened again. Skip what it cannot play, or the call would be
-            // late by that much when it is back.
+            // The speaker is late, or it is being opened again.
             _ = tokio::time::sleep_until(play_limit) => {
-                play_due = skip_playout(&mut engine, &mut out, play_due);
+                while play_due <= Instant::now() {
+                    if ahead.len() == MAX_AHEAD {
+                        ahead.pop_front();
+                    }
+                    let mut frame = Vec::with_capacity(FRAME_SAMPLES);
+                    engine.on_playout(&mut frame);
+                    ahead.push_back(frame);
+                    play_due += frame_time;
+                }
                 play_limit = play_due;
             }
             _ = report.tick() => log_audio_info(format!(
@@ -227,15 +242,6 @@ pub async fn run_media_session(
     // Drop our sender so we never block teardown waiting on `closed()` while we
     // still hold this `Sender` handle.
     drop(audio.playout_tx);
-}
-
-/// Drop the voice that was due from `due` until now. Returns when the next frame is due.
-fn skip_playout(engine: &mut MediaEngine, out: &mut Vec<i16>, mut due: Instant) -> Instant {
-    while due <= Instant::now() {
-        engine.on_playout(out);
-        due += Duration::from_millis(super::FRAME_MS as u64);
-    }
-    due
 }
 
 /// Asks for a frame every 20 ms, for backends without a real speaker.
@@ -431,6 +437,58 @@ mod tests {
         let sent = sent();
         assert!((149..=151).contains(&sent), "{sent} frames for 3 s");
         ctl.request_stop();
+    }
+
+    /// How late a call is after the speaker was away, in frames: before, and 10 s later.
+    async fn lateness_around(away: u64) -> (i64, i64) {
+        let (audio, _cap_tx, want_tx, mut playout_rx) = idle_audio();
+        let (out_tx, _out_rx) = mpsc::channel(1024);
+        let (in_tx, in_rx) = mpsc::channel(1024);
+        let ctl = MediaControls::new();
+        tokio::spawn(run_media_session(
+            engine(false),
+            audio,
+            out_tx,
+            in_rx,
+            ctl.clone(),
+        ));
+        let mut peer = engine(true);
+        // The level tells how old the sound is.
+        let mut now = 0i16;
+        let mut late = [0; 2];
+        for (speaker, frames) in [(true, 500), (false, away), (true, 500)] {
+            if speaker {
+                want_tx.send(PlayoutWant::CatchUp).await.unwrap();
+            }
+            for _ in 0..frames {
+                now += 20;
+                let wire = peer.on_capture(&vec![now; FRAME_SAMPLES]).unwrap();
+                in_tx.send(wire).await.unwrap();
+                if speaker {
+                    want_tx.send(PlayoutWant::Frame).await.unwrap();
+                }
+                tokio::time::sleep(Duration::from_millis(20)).await;
+                while let Ok(f) = playout_rx.try_recv() {
+                    late[1] = i64::from(now - f[0]) / 20;
+                }
+            }
+            if late[0] == 0 {
+                late[0] = late[1];
+            }
+        }
+        ctl.request_stop();
+        (late[0], late[1])
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn a_speaker_switch_leaves_no_delay_behind() {
+        for away in [5, 12, 40] {
+            let (before, after) = lateness_around(away).await;
+            assert!(
+                after <= before + 3,
+                "away for {away} frames: {before} frames late before, {after} after"
+            );
+        }
     }
 
     #[tokio::test(start_paused = true)]

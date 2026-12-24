@@ -4,6 +4,7 @@
 //! shell restore the call screen instead of leaving the user unaware of an ongoing call.
 
 use std::sync::{Mutex, OnceLock};
+use std::time::{Duration, Instant};
 
 #[derive(Debug, Clone)]
 pub struct ActiveCallSnapshot {
@@ -15,14 +16,21 @@ pub struct ActiveCallSnapshot {
     pub remote_video_on: bool,
     /// Either camera was on at some point in this call.
     pub had_video: bool,
-    /// Nothing has arrived from the peer for a moment.
-    pub quiet: bool,
+    /// Since when nothing arrives from the peer, once that has been noticed.
+    pub quiet_since: Option<Instant>,
 }
 
-pub fn set_quiet(call_id: &str, quiet: bool) {
+impl ActiveCallSnapshot {
+    pub fn quiet(&self) -> bool {
+        self.quiet_since.is_some()
+    }
+}
+
+/// `silence`: how long nothing has arrived from the peer, or `None` while it is heard.
+pub fn set_quiet(call_id: &str, silence: Option<Duration>) {
     if let Ok(mut g) = slot().lock() {
         if let Some(snap) = g.as_mut().filter(|s| s.call_id == call_id) {
-            snap.quiet = quiet;
+            snap.quiet_since = silence.and_then(|s| Instant::now().checked_sub(s));
         }
     }
 }
@@ -73,7 +81,7 @@ pub fn on_voice_start(call_id: &str, peer_public_key_hex: &str) {
         camera_on: false,
         remote_video_on: false,
         had_video: false,
-        quiet: false,
+        quiet_since: None,
     });
     snap.had_video &= snap.call_id == call_id;
     snap.call_id = call_id.to_string();
@@ -110,7 +118,7 @@ pub fn on_video_start(call_id: &str, peer_public_key_hex: &str, camera_enabled: 
         camera_on: false,
         remote_video_on: false,
         had_video: false,
-        quiet: false,
+        quiet_since: None,
     });
     snap.had_video &= snap.call_id == call_id;
     snap.call_id = call_id.to_string();
