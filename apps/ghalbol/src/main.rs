@@ -121,9 +121,9 @@ pub struct App {
     camera_on: bool,
     #[rust]
     call_open: bool,
-    /// Touch that may be dragging the call controls.
+    /// Touch that may be dragging a horizontal button strip.
     #[rust]
-    call_strip_touch: Option<crate::app_shell::CallStripTouch>,
+    strip_touch: Option<crate::app_shell::StripTouch>,
     /// Mirrors whether `call_view` is the active shell (for stale-call recovery).
     #[rust]
     call_view_visible: bool,
@@ -362,7 +362,7 @@ impl AppMain for App {
             }
             _ => {}
         }
-        let panned = self.call_strip_pan(cx, event);
+        let panned = self.strip_pan(cx, event);
         let event = panned.as_ref().unwrap_or(event);
         // Edge swipe: left → back, right → forward (Android + desktop).
         if self.edge_swipe_pointer(cx, event) {
@@ -439,6 +439,17 @@ impl App {
             self.ui.button(cx, on).reset_hover(cx);
             self.ui.widget(cx, idle).set_visible(cx, !selected);
             self.ui.widget(cx, on).set_visible(cx, selected);
+        }
+        let marks: [(&[LiveId], bool); 4] = [
+            (ids!(mark_chats), tab == 0),
+            (ids!(mark_contacts), tab == 1),
+            (ids!(mark_invite), tab == 2),
+            (ids!(mark_settings), tab == 3),
+        ];
+        for (path, selected) in marks {
+            let lit = if selected { 1.0 } else { 0.0 };
+            let mut mark = self.ui.widget(cx, path);
+            script_apply_eval!(cx, mark, { draw_bg +: { lit: #(lit) } });
         }
         self.ensure_nav_icons(cx);
     }

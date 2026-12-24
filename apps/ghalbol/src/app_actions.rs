@@ -517,7 +517,10 @@ impl MatchEvent for App {
                 }
                 Err(e) => i18n::shown_error(&e),
             };
-            script_eval!(cx, { mod.state.identity_blurb = #(msg) });
+            script_eval!(cx, {
+                mod.state.identity_blurb = #(msg.clone())
+                ui.identity_blurb_lbl.set_text(#(msg))
+            });
         }
         if self.ui.button(cx, ids!(lock_button)).clicked(actions) {
             self.submit_lock(cx);
