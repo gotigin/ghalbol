@@ -6,18 +6,14 @@ nav_messenger	Месинджър
 nav_linux	Linux
 privacy	Поверителност
 nav_play	Play Store
-login	Вход
 play	Play
 home	Начало
-account	Профил
-logout	Изход
 terms	Условия
 support	Поддръжка
 data_deletion	Изтриване на данни
 cancellation	Анулиране
 about	За нас
 back_home	Обратно към началото
-anonymous	Анонимно
 home_title	Ghal Bol — шифрован месинджър
 hero_title	Шифрован разговор, който е ваш.
 hero_lede	Текст и гласови/видео обаждания 1:1 — без телефонен номер, ключове и преписи на вашето устройство.
@@ -26,24 +22,21 @@ cta_play	Вземете го в Play
 hero_alt	Ghal Bol: в реално време, частно, съобщения и обаждания от устройство до устройство
 product_eyebrow	Продукт
 product_title	Месинджър Ghal Bol
-product_lead	Продуктът, който излиза под марката Ghal Bol — шифрован текст от устройство до устройство, потвърждения за доставка и прочит и собствени гласови и видео обаждания между свързани. Публичното име на приложението е Ghal Bol (com.ghalbol).
 feat_e2e_title	Разговор от край до край
 feat_e2e_body	Съобщенията се запечатват на вашето устройство. Кутията за доставка държи само непрозрачен шифрован текст, докато получателят потвърди.
 feat_call_title	Гласови и видео обаждания
-feat_call_body	Обажданията се свързват от устройство до устройство в LAN, когато е възможно, иначе през лек координационен мост, който никога не дешифрира медията.
+feat_call_body	Обажданията се свързват от устройство до устройство, когато е възможно, иначе през лек координационен мост, който никога не дешифрира медията.
 feat_id_title	Самоличност на устройството
 feat_id_body	Всяка инсталация създава локална криптографска самоличност. Поканете с QR или връзка — без телефонен номер и без социален вход.
 cta_google_play	Google Play
 cta_linux_dl	Изтегляне за Linux
 invite_eyebrow	Ghal Bol · Покани
 invite_band_title	Сканирайте веднъж. Свържете се, когато сте онлайн.
-invite_lead	Гостът сканира QR на домакина (или отваря връзка за покана). Гостът пази публичния ключ на домакина и се обажда. QR от двете страни никога не е нужен.
 invite_step1	Споделете връзката https://ghalbol.com/connect/… или QR от Покана в Ghal Bol.
 invite_step2	Те я отварят в Ghal Bol (или първо я инсталират от Play / Linux).
-invite_step3	Когато и двамата са достъпни, разговорът и обажданията се свързват — за обажданията пътищата LAN и WAN вървят успоредно.
+invite_step3	Когато и двамата са достъпни, разговорът и обажданията се свързват.
 plat_eyebrow	Ghal Bol · Платформи
 plat_title	Днес Android и Linux
-plat_lead	Пакетите за Windows се изграждат от същото работно пространство. Публичното изтегляне на този сайт е пакетът за работен плот Linux; Android излиза в Google Play като com.ghalbol.
 plat_android	Android
 plat_android_body	Инсталирайте Ghal Bol от Play. Проверените App Links отварят поканите направо в приложението, когато е възможно.
 cta_open_play	Отвори Play Store
@@ -70,51 +63,9 @@ copy_done	{label} е копиран
 copy_prompt	Копирай този {label}
 label_web	Уеб връзка
 label_app	Връзка на приложението
-acct_page_title	Профил — Ghal Bol
-acct_home_aria	Начало на Ghal Bol
-acct_nav_aria	Основно
-acct_lede	Влезте за Ghal Bol. Пълни възможности — имейл, Google, Microsoft, GitHub или телефон.
-acct_continue_with	Продължете с имейл, доставчик или телефон.
-email	Имейл
-acct_name_optional	Име (по желание)
-acct_password	Парола
-acct_continue	Продължи
-acct_or_continue	или продължете чрез
-acct_federated	Федеративен вход
-acct_phone	Телефон
-acct_mobile	Мобилен номер
-acct_phone_placeholder	+91…
-acct_send_sms	Изпрати SMS код
-acct_sms_code	SMS код
-acct_confirm_code	Потвърди кода
-acct_signed_in	Влезли сте
-acct_signed_in_as	Влезли сте като
-acct_status_label	Статус
-acct_resend_verify	Изпрати отново имейла за потвърждение
-acct_sign_out	Изход
-err_invalid_email	Въведете валиден имейл адрес.
-err_weak_password	Използвайте парола с поне 6 знака.
-err_wrong_password	Грешна парола.
-err_invalid_credential	Грешен имейл или парола.
-err_popup_closed	Прозорецът за вход беше затворен.
-err_cancelled	Входът беше отменен.
-err_unauthorized_domain	Този домейн не е оторизиран за Firebase Auth.
-err_not_allowed	Този начин за вход още не е включен.
-err_too_many	Твърде много опити. Опитайте по-късно.
-err_invalid_phone	Използвайте пълен телефонен номер с код на държавата (напр. +91…).
-err_bad_code	Този SMS код е грешен или е изтекъл.
-err_generic	Нещо се обърка.
-acct_no_email	(няма имейл)
-acct_email_verified	Имейлът е потвърден
-acct_email_unverified	Имейлът още не е потвърден — проверете входящата поща
-acct_phone_signed_in	Влезли сте с телефон
-acct_you_are_in	Влязохте.
-acct_verify_sent	Имейлът за потвърждение е изпратен — проверете входящата поща
 notfound_title	Страницата не е намерена — Ghal Bol
 notfound_h1	Страницата не е намерена
 notfound_body	На този адрес няма нищо. Връзка за покана изглежда като ghalbol.com/connect/… — проверете дали е копирана цялата.
-acct_auth_timeout	Не успяхме да се свържем с услугите за вход. Проверете връзката си и презаредете страницата.
-acct_sms_expired	Сесията за SMS изтече — поискайте нов код.
 lang_search_placeholder	Търсене сред {n} езика…
 lang_search_label	Търсене на език
 lang_no_match	Няма съвпадения

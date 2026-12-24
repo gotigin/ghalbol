@@ -6,18 +6,14 @@ nav_messenger	Viestit
 nav_linux	Linux
 privacy	Tietosuoja
 nav_play	Play Store
-login	Kirjaudu
 play	Play
 home	Etusivu
-account	Tili
-logout	Kirjaudu ulos
 terms	Ehdot
 support	Tuki
 data_deletion	Tietojen poisto
 cancellation	Peruutus
 about	Tietoa
 back_home	Takaisin etusivulle
-anonymous	Nimetön
 home_title	Ghal Bol — salattu viestiohjelma
 hero_title	Salattu keskustelu, joka on sinun.
 hero_lede	1:1-teksti sekä ääni- ja videopuhelut — ei puhelinnumeroa; avaimet ja litteroinnit laitteellasi.
@@ -26,24 +22,21 @@ cta_play	Hae Playsta
 hero_alt	Ghal Bol: reaaliaikainen, yksityinen, viestit ja puhelut suoraan laitteiden välillä
 product_eyebrow	Tuote
 product_title	Ghal Bol -viestiohjelma
-product_lead	Tuote, joka julkaistaan Ghal Bol -tuotemerkin alla — suoraan laitteiden välinen salattu teksti, toimitus- ja lukukuittaukset sekä omat ääni- ja videopuhelut verkossa olevien välillä. Julkinen sovelluksen nimi on Ghal Bol (com.ghalbol).
 feat_e2e_title	Päästä päähän -keskustelu
 feat_e2e_body	Viestit sinetöidään laitteellasi. Toimituslaatikko säilyttää vain läpinäkymätöntä salatekstiä, kunnes vastaanottaja vahvistaa.
 feat_call_title	Ääni- ja videopuhelut
-feat_call_body	Puhelut yhdistyvät suoraan LANissa kun se on mahdollista, muuten kevyen yhteensovitussillan kautta, joka ei koskaan pura mediaa.
+feat_call_body	Puhelut yhdistyvät suoraan kun se on mahdollista, muuten kevyen yhteensovitussillan kautta, joka ei koskaan pura mediaa.
 feat_id_title	Laitteen oma henkilöllisyys
 feat_id_body	Jokainen asennus luo paikallisen salaushenkilöllisyyden. Kutsu QR:llä tai linkillä — ei puhelinnumeroa eikä sosiaalista kirjautumista.
 cta_google_play	Google Play
 cta_linux_dl	Linux-lataus
 invite_eyebrow	Ghal Bol · Kutsut
 invite_band_title	Skannaa kerran. Yhdistä kun olet verkossa.
-invite_lead	Vieras skannaa isännän QR:n (tai avaa kutsulinkin). Vieras tallentaa isännän julkisen avaimen ja soittaa. Molempien QR:ää ei koskaan tarvita.
 invite_step1	Jaa linkkisi https://ghalbol.com/connect/… tai QR kutsusta Ghal Bolissa.
 invite_step2	Toinen avaa sen Ghal Bolissa (tai asentaa ensin Playsta tai Linuxista).
-invite_step3	Kun molemmat ovat tavoitettavissa, keskustelu ja puhelut yhdistyvät — puheluissa LAN- ja WAN-reitit kulkevat rinnakkain.
+invite_step3	Kun molemmat ovat tavoitettavissa, keskustelu ja puhelut yhdistyvät.
 plat_eyebrow	Ghal Bol · Alustat
 plat_title	Tänään Android ja Linux
-plat_lead	Windows-paketit rakennetaan samasta työtilasta. Julkinen lataus tällä sivustolla on Linux-työpöytäpaketti; Android julkaistaan Google Playssa nimellä com.ghalbol.
 plat_android	Android
 plat_android_body	Asenna Ghal Bol Playsta. Vahvistetut App Links avaavat kutsut suoraan sovellukseen kun se on mahdollista.
 cta_open_play	Avaa Play Store
@@ -70,51 +63,9 @@ copy_done	{label} kopioitu
 copy_prompt	Kopioi tämä {label}
 label_web	Verkkolinkki
 label_app	Sovelluslinkki
-acct_page_title	Tili — Ghal Bol
-acct_home_aria	Ghal Bolin etusivu
-acct_nav_aria	Ensisijainen
-acct_lede	Kirjaudu Ghal Boliin. Kaikki vaihtoehdot — sähköposti, Google, Microsoft, GitHub tai puhelin.
-acct_continue_with	Jatka sähköpostilla, palveluntarjoajalla tai puhelimella.
-email	Sähköposti
-acct_name_optional	Nimi (valinnainen)
-acct_password	Salasana
-acct_continue	Jatka
-acct_or_continue	tai jatka käyttäen
-acct_federated	Federoitu kirjautuminen
-acct_phone	Puhelin
-acct_mobile	Matkapuhelinnumero
-acct_phone_placeholder	+91…
-acct_send_sms	Lähetä tekstiviestikoodi
-acct_sms_code	Tekstiviestikoodi
-acct_confirm_code	Vahvista koodi
-acct_signed_in	Kirjautunut
-acct_signed_in_as	Kirjautuneena
-acct_status_label	Tila
-acct_resend_verify	Lähetä vahvistusviesti uudelleen
-acct_sign_out	Kirjaudu ulos
-err_invalid_email	Anna kelvollinen sähköpostiosoite.
-err_weak_password	Käytä vähintään 6 merkin salasanaa.
-err_wrong_password	Väärä salasana.
-err_invalid_credential	Sähköposti tai salasana on väärin.
-err_popup_closed	Kirjautumisikkuna suljettiin.
-err_cancelled	Kirjautuminen peruttiin.
-err_unauthorized_domain	Tätä verkkotunnusta ei ole valtuutettu Firebase Authille.
-err_not_allowed	Tätä kirjautumistapaa ei ole vielä otettu käyttöön.
-err_too_many	Liian monta yritystä. Yritä myöhemmin uudelleen.
-err_invalid_phone	Käytä koko puhelinnumeroa maatunnuksen kanssa (esim. +91…).
-err_bad_code	Tekstiviestikoodi on väärä tai vanhentunut.
-err_generic	Jokin meni pieleen.
-acct_no_email	(ei sähköpostia)
-acct_email_verified	Sähköposti vahvistettu
-acct_email_unverified	Sähköpostia ei ole vielä vahvistettu — tarkista saapuneet viestit
-acct_phone_signed_in	Kirjautunut puhelimella
-acct_you_are_in	Olet kirjautunut sisään.
-acct_verify_sent	Vahvistusviesti lähetetty — tarkista saapuneet
 notfound_title	Sivua ei löydy — Ghal Bol
 notfound_h1	Sivua ei löydy
 notfound_body	Tässä osoitteessa ei ole mitään. Kutsulinkki näyttää tältä: ghalbol.com/connect/… — tarkista, että se kopioitiin kokonaan.
-acct_auth_timeout	Kirjautumispalveluihin ei saatu yhteyttä. Tarkista nettiyhteys ja päivitä sivu.
-acct_sms_expired	Tekstiviestiistunto on vanhentunut — pyydä uusi koodi.
 lang_search_placeholder	Hae {n} kielestä…
 lang_search_label	Kielihaku
 lang_no_match	Mikään kieli ei vastaa hakua

@@ -6,18 +6,14 @@ nav_messenger	Beskeder
 nav_linux	Linux
 privacy	Privatliv
 nav_play	Play Store
-login	Log ind
 play	Play
 home	Hjem
-account	Konto
-logout	Log ud
 terms	Vilkår
 support	Support
 data_deletion	Sletning af data
 cancellation	Opsigelse
 about	Om os
 back_home	Tilbage til hjem
-anonymous	Anonym
 home_title	Ghal Bol — krypteret beskedtjeneste
 hero_title	Krypteret chat, der er din.
 hero_lede	Tekst 1:1 og tale-/videoopkald — intet telefonnummer; nøgler og udskrifter på din enhed.
@@ -26,24 +22,21 @@ cta_play	Hent den på Play
 hero_alt	Ghal Bol: i realtid, privat, beskeder og opkald direkte mellem enheder
 product_eyebrow	Produkt
 product_title	Ghal Bols beskedtjeneste
-product_lead	Produktet, der udgives under mærket Ghal Bol — krypteret tekst direkte mellem enheder, kvitteringer for levering og læsning og indbyggede tale- og videoopkald mellem dem, der er online. Det offentlige appnavn er Ghal Bol (com.ghalbol).
 feat_e2e_title	Chat fra ende til ende
 feat_e2e_body	Beskeder forsegles på din enhed. Leveringspostkassen holder kun uigennemsigtig chiffertekst, indtil modtageren bekræfter.
 feat_call_title	Tale- og videoopkald
-feat_call_body	Opkald forbindes direkte på LAN, når det kan lade sig gøre, ellers via en let koordinationsbro, der aldrig dekrypterer medier.
+feat_call_body	Opkald forbindes direkte, når det kan lade sig gøre, ellers via en let koordinationsbro, der aldrig dekrypterer medier.
 feat_id_title	Identitet, enheden ejer
 feat_id_body	Hver installation skaber en lokal kryptografisk identitet. Inviter med QR eller link — intet telefonnummer og intet login via sociale netværk.
 cta_google_play	Google Play
 cta_linux_dl	Linux-hentning
 invite_eyebrow	Ghal Bol · Invitationer
 invite_band_title	Skan én gang. Forbind, når du er online.
-invite_lead	Gæsten scanner værtens QR (eller åbner et invitationslink). Gæsten gemmer værtens offentlige nøgle og ringer op. QR fra begge sider kræves aldrig.
 invite_step1	Del dit link https://ghalbol.com/connect/… eller QR fra Inviter i Ghal Bol.
 invite_step2	Den anden åbner det i Ghal Bol (eller installerer først fra Play eller Linux).
-invite_step3	Når begge kan nås, forbindes chat og opkald — for opkald løber veje via LAN og WAN sideløbende.
+invite_step3	Når begge kan nås, forbindes chat og opkald.
 plat_eyebrow	Ghal Bol · Platforme
 plat_title	I dag Android og Linux
-plat_lead	Windows-pakker bygges fra det samme arbejdsrum. Den offentlige hentning på dette websted er Linux-skrivebordspakken; Android udgives på Google Play som com.ghalbol.
 plat_android	Android
 plat_android_body	Installer Ghal Bol fra Play. Bekræftede App Links åbner invitationer direkte i appen, når det kan lade sig gøre.
 cta_open_play	Åbn Play Store
@@ -70,51 +63,9 @@ copy_done	{label} kopieret
 copy_prompt	Kopiér denne {label}
 label_web	Weblink
 label_app	Applink
-acct_page_title	Konto — Ghal Bol
-acct_home_aria	Ghal Bols startside
-acct_nav_aria	Primær
-acct_lede	Log ind til Ghal Bol. Alle valg — e-mail, Google, Microsoft, GitHub eller telefon.
-acct_continue_with	Fortsæt med e-mail, en udbyder eller telefon.
-email	E-mail
-acct_name_optional	Navn (valgfrit)
-acct_password	Adgangskode
-acct_continue	Fortsæt
-acct_or_continue	eller fortsæt med
-acct_federated	Fødereret login
-acct_phone	Telefon
-acct_mobile	Mobilnummer
-acct_phone_placeholder	+91…
-acct_send_sms	Send SMS-kode
-acct_sms_code	SMS-kode
-acct_confirm_code	Bekræft kode
-acct_signed_in	Logget ind
-acct_signed_in_as	Logget ind som
-acct_status_label	Kontostatus
-acct_resend_verify	Send bekræftelsesmail igen
-acct_sign_out	Log ud
-err_invalid_email	Indtast en gyldig e-mailadresse.
-err_weak_password	Brug en adgangskode på mindst 6 tegn.
-err_wrong_password	Forkert adgangskode.
-err_invalid_credential	E-mail eller adgangskode er forkert.
-err_popup_closed	Login-vinduet blev lukket.
-err_cancelled	Login blev annulleret.
-err_unauthorized_domain	Dette domæne er ikke godkendt til Firebase Auth.
-err_not_allowed	Den login-metode er ikke slået til endnu.
-err_too_many	For mange forsøg. Prøv igen senere.
-err_invalid_phone	Brug et fuldt telefonnummer med landekode (f.eks. +91…).
-err_bad_code	Den SMS-kode er forkert eller udløbet.
-err_generic	Noget gik galt.
-acct_no_email	(ingen e-mail)
-acct_email_verified	E-mail bekræftet
-acct_email_unverified	E-mail ikke bekræftet endnu — tjek din indbakke
-acct_phone_signed_in	Logget ind med telefon
-acct_you_are_in	Du er logget ind.
-acct_verify_sent	Bekræftelsesmail sendt — tjek din indbakke
 notfound_title	Siden blev ikke fundet — Ghal Bol
 notfound_h1	Siden blev ikke fundet
 notfound_body	Der er intet på denne adresse. Et invitationslink ser sådan ud: ghalbol.com/connect/… — tjek, at det blev kopieret helt.
-acct_auth_timeout	Kunne ikke kontakte login-tjenesterne. Tjek din internetforbindelse, og genindlæs siden.
-acct_sms_expired	SMS-sessionen er udløbet — anmod om en ny kode.
 lang_search_placeholder	Søg i {n} sprog…
 lang_search_label	Søg efter sprog
 lang_no_match	Ingen match

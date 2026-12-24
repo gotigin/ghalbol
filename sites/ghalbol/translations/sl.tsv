@@ -6,18 +6,14 @@ nav_messenger	Glasnik
 nav_linux	Linux
 privacy	Zasebnost
 nav_play	Play Store
-login	Prijava
 play	Play
 home	Domov
-account	Moj račun
-logout	Odjava
 terms	Pogoji
 support	Podpora
 data_deletion	Izbris podatkov
 cancellation	Odpoved
 about	O nas
 back_home	Nazaj na domov
-anonymous	Anonimno
 home_title	Ghal Bol — šifrirani glasnik
 hero_title	Šifriran pogovor, ki je vaš.
 hero_lede	1:1 besedilo ter glasovni/video klici — brez telefonske številke, ključi in prepisi na vaši napravi.
@@ -26,24 +22,21 @@ cta_play	Prenesite na Play
 hero_alt	Ghal Bol: v realnem času, zasebno, sporočila in klici od naprave do naprave
 product_eyebrow	Izdelek
 product_title	Glasnik Ghal Bol
-product_lead	Izdelek, ki izide pod znamko Ghal Bol — šifrirano besedilo od naprave do naprave, potrdila o dostavi in branju ter izvirni glasovni in video klici med tistimi, ki so na spletu. Javno ime aplikacije je Ghal Bol (com.ghalbol).
 feat_e2e_title	Pogovor od konca do konca
 feat_e2e_body	Sporočila se zapečatijo na vaši napravi. Predal za dostavo hrani le neprozorno šifro, dokler prejemnik ne potrdi.
 feat_call_title	Glasovni in video klici
-feat_call_body	Klici se povežejo od naprave do naprave v LAN, ko je mogoče, sicer prek lahkega usklajevalnega mostu, ki medija nikoli ne dešifrira.
+feat_call_body	Klici se povežejo od naprave do naprave, ko je mogoče, sicer prek lahkega usklajevalnega mostu, ki medija nikoli ne dešifrira.
 feat_id_title	Identiteta na napravi
 feat_id_body	Vsaka namestitev ustvari lokalno kriptografsko identiteto. Povabite z QR ali povezavo — brez telefonske številke in brez družabne prijave.
 cta_google_play	Google Play
 cta_linux_dl	Prenos za Linux
 invite_eyebrow	Ghal Bol · Vabila
 invite_band_title	Skenirajte enkrat. Povežite se, ko ste na spletu.
-invite_lead	Gost skenira QR gostitelja (ali odpre povezavo vabila). Gost shrani javni ključ gostitelja in pokliče. QR na obeh straneh ni nikoli potreben.
 invite_step1	Delite povezavo https://ghalbol.com/connect/… ali QR iz Vabila v Ghal Bol.
 invite_step2	Odprejo jo v Ghal Bol (ali jo najprej namestijo iz Play / Linux).
-invite_step3	Ko sta oba dosegljiva, se pogovor in klici povežejo — za klice poti LAN in WAN tečeta vzporedno.
+invite_step3	Ko sta oba dosegljiva, se pogovor in klici povežejo.
 plat_eyebrow	Ghal Bol · Platforme
 plat_title	Danes Android in Linux
-plat_lead	Paketi Windows se gradijo iz istega delovnega prostora. Javni prenos na tem mestu je namizni paket Linux; Android izide v Google Play kot com.ghalbol.
 plat_android	Android
 plat_android_body	Namestite Ghal Bol iz Play. Preverjene App Links odprejo vabila naravnost v aplikaciji, ko je mogoče.
 cta_open_play	Odpri Play Store
@@ -70,51 +63,9 @@ copy_done	{label} je kopiran
 copy_prompt	Kopiraj ta {label}
 label_web	Spletna povezava
 label_app	Povezava aplikacije
-acct_page_title	Račun — Ghal Bol
-acct_home_aria	Domov Ghal Bol
-acct_nav_aria	Primarno
-acct_lede	Prijavite se za Ghal Bol. Vse možnosti — e-pošta, Google, Microsoft, GitHub ali telefon.
-acct_continue_with	Nadaljujte z e-pošto, prek ponudnika ali s telefonom.
-email	E-pošta
-acct_name_optional	Ime (neobvezno)
-acct_password	Geslo
-acct_continue	Nadaljuj
-acct_or_continue	ali nadaljujte prek
-acct_federated	Federirana prijava
-acct_phone	Telefon
-acct_mobile	Mobilna številka
-acct_phone_placeholder	+91…
-acct_send_sms	Pošlji kodo SMS
-acct_sms_code	Koda SMS
-acct_confirm_code	Potrdi kodo
-acct_signed_in	Prijavljeni ste
-acct_signed_in_as	Prijavljeni račun
-acct_status_label	Stanje
-acct_resend_verify	Znova pošlji potrditveno e-pošto
-acct_sign_out	Odjava
-err_invalid_email	Vnesite veljaven e-poštni naslov.
-err_weak_password	Uporabite geslo z vsaj 6 znaki.
-err_wrong_password	Napačno geslo.
-err_invalid_credential	Napačna e-pošta ali geslo.
-err_popup_closed	Okno za prijavo je bilo zaprto.
-err_cancelled	Prijava je bila preklicana.
-err_unauthorized_domain	Ta domena ni pooblaščena za Firebase Auth.
-err_not_allowed	Ta način prijave še ni vklopljen.
-err_too_many	Preveč poskusov. Poskusite pozneje.
-err_invalid_phone	Uporabite celotno telefonsko številko s kodo države (npr. +91…).
-err_bad_code	Ta koda SMS je napačna ali je potekla.
-err_generic	Nekaj je šlo narobe.
-acct_no_email	(ni e-pošte)
-acct_email_verified	E-pošta potrjena
-acct_email_unverified	E-pošta še ni potrjena — preverite prejeto pošto
-acct_phone_signed_in	Prijavljeni s telefonom
-acct_you_are_in	Prijavljeni ste.
-acct_verify_sent	Potrditveno e-poštno sporočilo je poslano — preverite prejeto pošto
 notfound_title	Stran ni najdena — Ghal Bol
 notfound_h1	Stran ni najdena
 notfound_body	Na tem naslovu ni ničesar. Povezava vabila je videti kot ghalbol.com/connect/… — preverite, ali je kopirana v celoti.
-acct_auth_timeout	Storitve za prijavo niso dosegljive. Preverite povezavo in osvežite stran.
-acct_sms_expired	Seja SMS je potekla — zahtevajte novo kodo.
 lang_search_placeholder	Preiščite {n} jezikov…
 lang_search_label	Iskanje jezikov
 lang_no_match	Noben jezik ne ustreza

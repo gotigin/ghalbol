@@ -6,18 +6,14 @@ nav_messenger	বাৰ্তাবাহক
 nav_linux	Linux
 privacy	গোপনীয়তা
 nav_play	Play Store
-login	লগ ইন
 play	Play
 home	ঘৰ
-account	একাউণ্ট
-logout	ছাইন আউট
 terms	চৰ্তাৱলী
 support	সহযোগ
 data_deletion	ডাটা মচি পেলোৱা
 cancellation	বাতিল নীতি
 about	আমাৰ বিষয়ে
 back_home	ঘৰলৈ উভতি যাওক
-anonymous	অজ্ঞাত
 home_title	Ghal Bol — গোপন বাৰ্তাবাহক
 hero_title	আপোনাৰ গোপন কথা.
 hero_lede	1:1 পাঠ আৰু মাত/ভিডিঅ' কল — ফোন নম্বৰ নাই, চাবি আৰু প্ৰতিলিপি আপোনাৰ সঁজুলিত.
@@ -26,24 +22,21 @@ cta_play	Play ত পাওক
 hero_alt	Ghal Bol: প্ৰকৃত সময়ত, ব্যক্তিগত, সঁজুলিৰ পৰা সঁজুলিলৈ বাৰ্তা আৰু কল
 product_eyebrow	সামগ্ৰী
 product_title	Ghal Bol বাৰ্তাবাহক
-product_lead	Ghal Bol ব্ৰেণ্ডৰ তলত ওলোৱা সামগ্ৰী — সঁজুলিৰ পৰা সঁজুলিলৈ গোপন পাঠ, ডেলিভাৰী আৰু পঢ়াৰ ৰচিদ, আৰু অনলাইন সংগীৰ মাজত স্থানীয় মাত/ভিডিঅ' কল. ৰাজহুৱা এপৰ নাম Ghal Bol (com.ghalbol).
 feat_e2e_title	দুয়ো মূৰৰ পৰা কথা
 feat_e2e_body	বাৰ্তা আপোনাৰ সঁজুলিত মোহৰ লগাই. ডেলিভাৰী বাকচত প্ৰাপ্তকাৰীয়ে মানি নোলোৱালৈকে কেৱল অস্বচ্ছ গোপন পাঠ থাকে.
 feat_call_title	মাত আৰু ভিডিঅ' কল
-feat_call_body	কল সম্ভৱ হ'লে LAN ত সঁজুলিৰ পৰা সঁজুলি সংযোগ হয়, নহ'লে মাধ্যম কেতিয়াও ডিক্ৰিপ্ট নকৰা লঘু সমন্বয় দলঙেৰে.
+feat_call_body	কল সম্ভৱ হ'লে সঁজুলিৰ পৰা সঁজুলি সংযোগ হয়, নহ'লে মাধ্যম কেতিয়াও ডিক্ৰিপ্ট নকৰা লঘু সমন্বয় দলঙেৰে.
 feat_id_title	সঁজুলিৰ নিজৰ পৰিচয়
 feat_id_body	প্ৰতিটো ইনষ্টলে স্থানীয় ক্ৰিপ্টোগ্ৰাফিক পৰিচয় সৃষ্টি কৰে. QR বা লিংকৰে নিমন্ত্ৰণ — ফোন নম্বৰ বা সামাজিক লগইন নাই.
 cta_google_play	Google Play
 cta_linux_dl	Linux ডাউনলোড
 invite_eyebrow	Ghal Bol · নিমন্ত্ৰণ
 invite_band_title	এবাৰ স্কেন কৰক. অনলাইন হ'লে সংযোগ কৰক.
-invite_lead	অতিথিয়ে হ'ষ্টৰ QR স্কেন কৰে (বা নিমন্ত্ৰণ লিংক খোলে). অতিথিয়ে হ'ষ্টৰ ৰাজহুৱা চাবি ৰাখে আৰু ডায়েল কৰে. দুয়োফালে QR কেতিয়াও লাগিব নালাগে.
 invite_step1	Ghal Bol ৰ নিমন্ত্ৰণৰ পৰা https://ghalbol.com/connect/… লিংক বা QR বিতৰণ কৰক.
 invite_step2	সিহঁতে Ghal Bol ত খোলে (বা প্ৰথমে Play / Linux ৰ পৰা ইনষ্টল কৰে).
-invite_step3	দুয়ো গৈ পালে কথা আৰু কল সংযোগ হয় — কলৰ বাবে LAN আৰু WAN বাট সমান্তৰাল চলে.
+invite_step3	দুয়ো গৈ পালে কথা আৰু কল সংযোগ হয়.
 plat_eyebrow	Ghal Bol · মঞ্চ
 plat_title	আজি Android আৰু Linux
-plat_lead	Windows পেকেজ একে কামঠাইৰ পৰা গঢ়ে. এই ছাইটৰ ৰাজহুৱা ডাউনলোড Linux ডেস্কটপ বাণ্ডল; Android Google Play ত com.ghalbol হিচাপে ওলায়.
 plat_android	Android
 plat_android_body	Play ৰ পৰা Ghal Bol ইনষ্টল কৰক. পৰীক্ষিত App Links এ নিমন্ত্ৰণ সম্ভৱ হ'লে পোনপটীয়াকৈ এপত খোলে.
 cta_open_play	Play Store খোলক
@@ -70,51 +63,9 @@ copy_done	{label} কপি হ'ল
 copy_prompt	এই {label} কপি কৰক
 label_web	ৱেব লিংক
 label_app	এপ লিংক
-acct_page_title	একাউণ্ট — Ghal Bol
-acct_home_aria	Ghal Bol ঘৰ
-acct_nav_aria	মুখ্য
-acct_lede	Ghal Bol ৰ বাবে ছাইন ইন কৰক. সম্পূৰ্ণ বিকল্প — ইমেইল, Google, Microsoft, GitHub বা ফোন.
-acct_continue_with	ইমেইল, প্ৰভাইডাৰ বা ফোনেৰে আগবাঢ়ক।
-email	ইমেইল
-acct_name_optional	নাম (ঐচ্ছিক)
-acct_password	পাছৱৰ্ড
-acct_continue	আগবাঢ়ক
-acct_or_continue	বা ইয়াৰে আগবাঢ়ক
-acct_federated	ফেডাৰেটেড ছাইন-ইন
-acct_phone	ফোন
-acct_mobile	মোবাইল নম্বৰ
-acct_phone_placeholder	+91…
-acct_send_sms	SMS ক’ড পঠিয়াওক
-acct_sms_code	SMS ক’ড
-acct_confirm_code	ক’ড নিশ্চিত কৰক
-acct_signed_in	ছাইন ইন হৈ আছে
-acct_signed_in_as	ছাইন ইন কৰা একাউণ্ট
-acct_status_label	স্থিতি
-acct_resend_verify	সত্যাপন ইমেইল আকৌ পঠিয়াওক
-acct_sign_out	ছাইন আউট
-err_invalid_email	সঠিক ইমেইল ঠিকনা দিয়ক।
-err_weak_password	অন্ততঃ 6টা আখৰৰ পাছৱৰ্ড ব্যৱহাৰ কৰক।
-err_wrong_password	ভুল পাছৱৰ্ড।
-err_invalid_credential	ইমেইল বা পাছৱৰ্ড ভুল।
-err_popup_closed	ছাইন-ইন উইণ্ড’ বন্ধ হ’ল।
-err_cancelled	ছাইন-ইন বাতিল হ’ল।
-err_unauthorized_domain	এই ড’মেইন Firebase Auth-ৰ বাবে অনুমোদিত নহয়।
-err_not_allowed	এই ছাইন-ইন উপায় এতিয়াও সক্ৰিয় হোৱা নাই।
-err_too_many	বহুত বেছি চেষ্টা। পিছত আকৌ চেষ্টা কৰক।
-err_invalid_phone	দেশৰ ক’ডৰ সৈতে সম্পূৰ্ণ ফোন নম্বৰ দিয়ক (যেনে +91…)।
-err_bad_code	সেই SMS ক’ড ভুল বা ম্যাদ উকলিছে।
-err_generic	কিবা এটা ভুল হ’ল।
-acct_no_email	(ইমেইল নাই)
-acct_email_verified	ইমেইল সত্যাপিত
-acct_email_unverified	ইমেইল এতিয়াও সত্যাপিত হোৱা নাই — আপোনাৰ ইনবক্স চাওক
-acct_phone_signed_in	ফোনেৰে ছাইন ইন কৰা হৈছে
-acct_you_are_in	আপুনি ছাইন ইন কৰিছে।
-acct_verify_sent	সত্যাপন ইমেইল পঠিওৱা হ'ল — ইনবক্স চাওক
 notfound_title	পৃষ্ঠা পোৱা নগ'ল — Ghal Bol
 notfound_h1	পৃষ্ঠা পোৱা নগ'ল
 notfound_body	এই ঠিকনাত একো নাই. নিমন্ত্ৰণ লিংক ghalbol.com/connect/… ৰ দৰে দেখা যায় — সম্পূৰ্ণকৈ কপি হ'ল নে চাওক.
-acct_auth_timeout	ছাইন-ইন সেৱাসমূহৰ সৈতে সংযোগ কৰিব পৰা নগ’ল। আপোনাৰ ইণ্টাৰনেট সংযোগ পৰীক্ষা কৰি পৃষ্ঠাটো পুনৰ লোড কৰক।
-acct_sms_expired	এছএমএছ ছেছন শেষ হৈছে — নতুন ক'ড অনুৰোধ কৰক।
 lang_search_placeholder	{n}টা ভাষাত বিচাৰক…
 lang_search_label	ভাষা বিচাৰক
 lang_no_match	একো নিমিলিল
