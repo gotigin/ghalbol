@@ -82,7 +82,7 @@ analysis fed the render (playback) stream as the echo reference.
 | Concern | Crate | Notes |
 |---------|-------|-------|
 | Codec | `audiopus` / `opus` (libopus) | FEC, DTX, PLC built in. **Shipped.** |
-| AEC / NS / AGC | **`sonora`** (pure-Rust AEC3 + NS + AGC2, [crates.io](https://crates.io/crates/sonora) v0.1.0, Feb 2026, MSRV 1.91) — optional C++ APM bindings fallback | `sonora` is benchmarked at **C++ parity** (≈13 µs per 48 kHz mono frame) and is **pure Rust → no C++/NDK dep**, so it cross-compiles cleanly for the Android NDK builds. Prefer the OS voice-comm AEC on mobile where available; `sonora` is the desktop + fallback canceller. |
+| AEC / NS / AGC | **`sonora`** (pure-Rust AEC3 + NS + AGC2, [crates.io](https://crates.io/crates/sonora) v0.3; 0.1 panicked when the echo delay changed, MSRV 1.91) — optional C++ APM bindings fallback | `sonora` is benchmarked at **C++ parity** (≈13 µs per 48 kHz mono frame) and is **pure Rust → no C++/NDK dep**, so it cross-compiles cleanly for the Android NDK builds. Prefer the OS voice-comm AEC on mobile where available; `sonora` is the desktop + fallback canceller. |
 | Desktop capture/playback | `cpal` | Linux/macOS/Windows. **Shipped.** |
 | Lock-free buffers | `ringbuf` | SPSC mic/speaker rings off the realtime thread |
 | Jitter buffer | small in-house | seq/ts reorder + PLC trigger (modeled on `voicemcu`). **Shipped.** |
@@ -255,7 +255,7 @@ every 20 ms). Audio I/O and transport are the only platform-specific pieces.
 ## References (June 2026)
 
 - **1:1 P2P-call-over-QUIC stacks (proven):** `voicemcu` (Opus over **unreliable QUIC datagrams**, `quinn` + `ringbuf` + jitter/PLC), `proscenium` (P2P 1:1 voice over a dedicated QUIC protocol, `cpal`+Opus 48 kHz mono 20 ms, length-prefixed streams), `aura`, `occupyashanti/echo`.
-- **Rust audio processing (AEC/NS/AGC):** **`sonora`** (pure-Rust AEC3 + NS + AGC2, v0.1.0 Feb 2026, ≈C++ parity) — fallback C++ AEC bindings (v2.1.0 May 2026).
+- **Rust audio processing (AEC/NS/AGC):** **`sonora`** (pure-Rust AEC3 + NS + AGC2, ≈C++ parity) — fallback C++ AEC bindings (v2.1.0 May 2026).
 - **Codec:** Opus (FEC/DTX/PLC) via `audiopus`. **Transport shape:** QUIC unreliable datagrams (RFC 9221).
 - **Reference architecture for the broader pipeline** (camera, HW codecs, adaptive bitrate, per-track streams): the iroh team's **`iroh-live`** (`moq-media` / `rusty-codecs` / `rusty-capture`) — see [GHALBOL_VIDEO_NATIVE_V1.md](GHALBOL_VIDEO_NATIVE_V1.md).
 - **Why not MoQ/CDN for 1:1:** industry writeups on MoQ vs interactive 1:1 calls; Cloudflare MoQ. (We borrow MoQ's *per-track independent stream* idea but run it over our **own direct** connection — no relay/CDN fan-out.)

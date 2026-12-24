@@ -1,6 +1,8 @@
 //! Echo cancellation for call audio. Sonora processes 10 ms frames. The call
 //! engine uses 20 ms frames, so each frame is two chunks.
 
+use std::panic::{AssertUnwindSafe, catch_unwind};
+
 use sonora::config::EchoCanceller;
 use sonora::{AudioProcessing, Config, StreamConfig};
 
@@ -19,23 +21,37 @@ pub struct CallAec {
 
 impl CallAec {
     pub fn new() -> Self {
-        let stream = StreamConfig::new(SAMPLE_RATE_HZ, 1);
-        let config = Config {
-            echo_canceller: Some(EchoCanceller::default()),
-            ..Config::default()
-        };
         Self {
-            apm: AudioProcessing::builder()
-                .config(config)
-                .capture_config(stream)
-                .render_config(stream)
-                .build(),
+            apm: Self::canceller(),
             render: vec![0.0; CHUNK],
             capture: vec![0.0; CHUNK],
             render_out: vec![0.0; CHUNK],
             capture_out: vec![0.0; CHUNK],
             cleaned: Vec::new(),
         }
+    }
+
+    fn canceller() -> AudioProcessing {
+        let stream = StreamConfig::new(SAMPLE_RATE_HZ, 1);
+        let config = Config {
+            echo_canceller: Some(EchoCanceller::default()),
+            ..Config::default()
+        };
+        AudioProcessing::builder()
+            .config(config)
+            .capture_config(stream)
+            .render_config(stream)
+            .build()
+    }
+
+    /// Run one step of the canceller. If it panics, the call goes on with a new one: a moment of
+    /// echo is better than a call without sound.
+    fn guarded(&mut self, step: impl FnOnce(&mut Self) -> bool) -> bool {
+        catch_unwind(AssertUnwindSafe(|| step(self))).unwrap_or_else(|_| {
+            crate::p2p::native_log::error("call_audio", "echo canceller failed, starting a new one");
+            self.apm = Self::canceller();
+            false
+        })
     }
 
     /// Tell the canceller what the speaker just played.
@@ -62,14 +78,16 @@ impl CallAec {
             }
             if render {
                 self.render.copy_from_slice(&self.capture);
-                let _ = self
-                    .apm
-                    .process_render_f32(&[&self.render], &mut [&mut self.render_out]);
-            } else if self
-                .apm
-                .process_capture_f32(&[&self.capture], &mut [&mut self.capture_out])
-                .is_ok()
-            {
+                self.guarded(|s| {
+                    s.apm
+                        .process_render_f32(&[&s.render], &mut [&mut s.render_out])
+                        .is_ok()
+                });
+            } else if self.guarded(|s| {
+                s.apm
+                    .process_capture_f32(&[&s.capture], &mut [&mut s.capture_out])
+                    .is_ok()
+            }) {
                 for sample in &self.capture_out {
                     let scaled = (sample.clamp(-1.0, 1.0) * 32767.0) as i16;
                     self.cleaned.push(scaled);
@@ -113,6 +131,37 @@ mod tests {
             rms(&last),
             rms(&tone)
         );
+    }
+
+    /// A jump in the speaker delay resets the adaptive filter. sonora 0.1 panicked there.
+    #[test]
+    fn delay_jumps_do_not_stop_the_canceller() {
+        let mut aec = CallAec::new();
+        let mut seed = 1u32;
+        let mut played: Vec<Vec<i16>> = Vec::new();
+        for i in 0..3_000usize {
+            let frame: Vec<i16> = (0..CHUNK * 2)
+                .map(|_| {
+                    seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                    ((seed >> 16) as i16) / 4
+                })
+                .collect();
+            aec.observe_playout(&frame);
+            played.push(frame);
+            let delay = [2, 9, 4, 12, 1][i / 600];
+            let mic = played.get(i.wrapping_sub(delay)).unwrap_or(&played[0]);
+            let echo: Vec<i16> = mic.iter().map(|s| s / 2).collect();
+            assert_eq!(aec.clean_capture(&echo).len(), echo.len());
+        }
+    }
+
+    #[test]
+    fn a_panic_is_contained_and_sound_goes_on() {
+        let mut aec = CallAec::new();
+        assert!(!aec.guarded(|_| panic!("canceller bug")));
+        let frame = vec![100i16; CHUNK * 2];
+        aec.observe_playout(&frame);
+        assert_eq!(aec.clean_capture(&frame).len(), frame.len());
     }
 
     #[test]

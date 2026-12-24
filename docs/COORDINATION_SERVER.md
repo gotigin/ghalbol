@@ -117,6 +117,19 @@ The per-identity cap counts each bridge **once**, whether it is still pending or
 
 ---
 
+## Address service (UDP)
+
+Tells a device the public address and port of the packet it just sent, so that calls can go
+directly over IPv4 through home routers and mobile carriers ([`addr.rs`](../ghalbol_coord/src/addr.rs),
+client [`call_addr.rs`](../ghalbol_core/src/call_addr.rs)).
+
+- Ports **3478 and 3479** (`GHALBOL_COORD_ADDR_PORTS`, comma separated; empty turns it off), open in the firewall
+  for UDP. Two ports show whether the router uses a new port for each destination.
+- Question 48 bytes, answer 42 bytes, so it cannot amplify a flood. No identity, storage or logging.
+- When it does not answer, calls still try IPv6 and the local network, then the bridge.
+
+---
+
 ## Run and smoke
 
 ### Local dev stack
@@ -211,6 +224,7 @@ Register and bridge challenges are stored separately. Repeating a challenge requ
 | `GHALBOL_COORD_CHALLENGE_TTL_SECS` | Register/bridge challenge TTL (default 120 s) |
 | `GHALBOL_COORD_PRESENCE_TTL_SECS` | Offline threshold (default 90 s) |
 | `GHALBOL_COORD_PURGE_INTERVAL_SECS` | Background purge (default 30 s) |
+| `GHALBOL_COORD_ADDR_PORTS` | UDP ports of the address service (default `3478,3479`; empty: off) |
 | `GHALBOL_COORD_PUBLIC_URL` / `GHALBOL_COORD_BASE_URL` | Public base for `connect_url` in bridge JSON (default `https://coord.ghalbol.com` — always set it; clients refuse a `connect_url` on another host) |
 | `GHALBOL_BRIDGE_*` | Bridge limits (table above) |
 

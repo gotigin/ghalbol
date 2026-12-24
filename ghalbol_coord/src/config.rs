@@ -41,6 +41,8 @@ pub struct ServerConfig {
     pub purge_interval: Duration,
     /// Public HTTPS base for bridge connect URLs (e.g. `https://coord.ghalbol.com`).
     pub public_base_url: String,
+    /// UDP ports of the address service ([`crate::addr`]); empty turns it off.
+    pub addr_ports: Vec<u16>,
 }
 
 impl Default for ServerConfig {
@@ -52,6 +54,7 @@ impl Default for ServerConfig {
             presence_ttl: Duration::from_secs(90),
             purge_interval: Duration::from_secs(30),
             public_base_url: "https://coord.ghalbol.com".to_string(),
+            addr_ports: vec![3478, 3479],
         }
     }
 }
@@ -111,6 +114,34 @@ impl ServerConfig {
                 cfg.public_base_url = t.to_string();
             }
         }
+        if let Ok(s) = std::env::var("GHALBOL_COORD_ADDR_PORTS") {
+            match parse_ports(&s) {
+                Some(ports) => cfg.addr_ports = ports,
+                None => tracing::warn!(ports = %s, "GHALBOL_COORD_ADDR_PORTS invalid; using default"),
+            }
+        }
         cfg
+    }
+}
+
+/// `3478,3479`; an empty value means none.
+fn parse_ports(s: &str) -> Option<Vec<u16>> {
+    s.split(',')
+        .map(str::trim)
+        .filter(|p| !p.is_empty())
+        .map(|p| p.parse().ok().filter(|p| *p != 0))
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::parse_ports;
+
+    #[test]
+    fn address_ports_are_read_from_the_environment() {
+        assert_eq!(parse_ports("3478, 3479"), Some(vec![3478, 3479]));
+        assert_eq!(parse_ports(""), Some(vec![]));
+        assert_eq!(parse_ports("0"), None);
+        assert_eq!(parse_ports("x"), None);
     }
 }

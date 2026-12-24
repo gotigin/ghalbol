@@ -177,18 +177,32 @@ engines may keep smaller frames for latency.
 
 The caller's media pump starts on dial, before the coord bridge exists. Packets with no
 session yet are dropped and the call stays up. Once a packet has been delivered, a missing
-session is a gap: the pump keeps dropping for eight packets (a writer replacement inserts
-the new sender in the same turn) and resends the stream header on the next session. If the
+session is a gap: the pump keeps dropping for up to 1000 packets (20 s of voice) and resends the stream header on the next session. If the
 session is still gone after that, the pump stops and the call ends locally
-(`peer_session_lost`). Hangup is not sent — there is no session to carry it, and this path
-does not open a new bridge.
+(`peer_session_lost`). Hangup is not sent — there is no session to carry it. Meanwhile one fixed
+side (the one that sorts first, as for the media keys) asks for a new bridge and the other accepts
+it, so that the call goes on and can set up its next direct path.
+
+Order of paths for media, checked again for as long as the call lasts (`call_direct.rs`): direct
+IPv6, direct IPv4 (local network, or through routers with the coord
+[address service](COORDINATION_SERVER.md#address-service-udp)), then the connect session, which is
+the bridge on WAN. The bridge carries media only until a direct path is up, or while there is none.
+
+Each side makes a new certificate for every attempt and names its fingerprint in the `ice` signal,
+which is signed with the identity key and sent inside the Noise session. The direct connection (TLS
+1.3) comes up only when **both** sides show exactly that certificate. Versions without this stay on
+the connect session.
 
 A call also ends when the other side goes away without a hangup:
 
 - The direct path closes with "call ended" as soon as the peer hangs up. That ends the call at
   once (`remote_hangup`), without waiting for the hangup signal through the server.
-- No voice packet for 12 seconds after some had arrived (`peer_session_lost`): the peer's app or
-  network is gone. Muted peers still send packets, and a lost direct path has time to recover.
+- No voice packet for 15 seconds after some had arrived (`peer_session_lost`): the peer's app or
+  network is gone. Muted peers still send packets, and a lost network has time to come back. The call screen says
+  "Connecting" after 2 seconds. A direct path that is silent for 1.5 seconds is set aside: media goes
+  through the server until packets arrive on it again.
+- Our own audio session stopped without being asked to (`media_failed`). A hangup is sent and the
+  call ends here too, so neither side stays on the call screen.
 
 ---
 

@@ -22,6 +22,11 @@ use crate::p2p::native_log;
 static LAST_BRIDGE_PENDING_POLL_MS: std::sync::atomic::AtomicI64 =
     std::sync::atomic::AtomicI64::new(0);
 const BRIDGE_PENDING_POLL_MS: i64 = 3_000;
+/// The same while a call has lost its session: every second of silence counts.
+const BRIDGE_PENDING_POLL_LOST_MS: i64 = 1_000;
+/// One attempt at a time to bring back the session of a running call.
+static CALL_SESSION_REOPENING: AtomicBool = AtomicBool::new(false);
+const CALL_SESSION_REOPEN_LIMIT: std::time::Duration = std::time::Duration::from_secs(8);
 static LAST_COORD_DIAL_SWEEP_MS: std::sync::atomic::AtomicI64 =
     std::sync::atomic::AtomicI64::new(0);
 /// Last observed OS default transport discriminant for handover detection.
@@ -320,9 +325,11 @@ fn run_connect_upkeep(
         );
     }
 
+    let lost = reopen_call_session(identity, &registry, &session, &events_tx);
+    let poll_every = if lost { BRIDGE_PENDING_POLL_LOST_MS } else { BRIDGE_PENDING_POLL_MS };
     let now = chrono_now_ms();
     let last = LAST_BRIDGE_PENDING_POLL_MS.load(std::sync::atomic::Ordering::Relaxed);
-    if now.saturating_sub(last) < BRIDGE_PENDING_POLL_MS {
+    if now.saturating_sub(last) < poll_every {
         return;
     }
     LAST_BRIDGE_PENDING_POLL_MS.store(now, std::sync::atomic::Ordering::Relaxed);
@@ -409,6 +416,52 @@ fn run_connect_upkeep(
             }
         }
     });
+}
+
+/// A running call whose session is gone gets a new one. It carries the signals that set up the
+/// next direct path, and the media until that path is there. One fixed side asks for the bridge,
+/// so that two bridges do not cross; the other finds it as pending. Returns true while the
+/// session is missing.
+fn reopen_call_session(
+    identity: &crate::DecryptedIdentity,
+    registry: &Arc<PeerSessionRegistry>,
+    session: &Arc<SessionState>,
+    events_tx: &std::sync::mpsc::Sender<GossipChatEvent>,
+) -> bool {
+    let Some(call) = crate::p2p::call_active::snapshot() else {
+        return false;
+    };
+    let pk = call.peer_public_key_hex;
+    if crate::call_state::peer_call_phase(&pk) != crate::call_state::CallPhase::Connected {
+        return false;
+    }
+    let Some(peer) = session.resolve_send_peer(&pk) else {
+        return false;
+    };
+    super::peer_session::prune_closed_writers(&registry.writers);
+    if super::peer_session::writer_open_for_peer(&registry.writers, &peer) {
+        return false;
+    }
+    if crate::coord_runtime::coord_is_configured()
+        && crate::call_media::local_is_a(&identity.identity_wire(), &pk)
+        && !CALL_SESSION_REOPENING.swap(true, Ordering::SeqCst)
+    {
+        native_log::info("connect", format!("reopen session call_id={}", call.call_id));
+        let open = super::outbound::open_wan_session(
+            Arc::clone(registry),
+            Arc::clone(session),
+            identity.clone(),
+            events_tx.clone(),
+            peer,
+            pk,
+            call.call_id,
+        );
+        tokio::spawn(async move {
+            let _ = tokio::time::timeout(CALL_SESSION_REOPEN_LIMIT, open).await;
+            CALL_SESSION_REOPENING.store(false, Ordering::SeqCst);
+        });
+    }
+    true
 }
 
 fn spawn_scheduled_coord_dials(
@@ -528,7 +581,7 @@ mod dial_policy_tests {
     }
 
     #[test]
-    fn lan_mdns_dial_backoff_per_endpoint() {
+    fn lan_mdns_dial_backoff_per_endpoint_and_capped() {
         let peer = "0220899663decabbb1b9f19c2e7baa610e123badd98cfe6e43484f941c45a36d0c".to_string();
         if let Ok(mut g) = LAN_MDNS_DIAL_BACKOFF.lock() {
             g.clear();
@@ -537,6 +590,14 @@ mod dial_policy_tests {
         assert!(lan_mdns_dial_backoff_active(&peer, "10.0.0.2", 9000, 3_000));
         assert!(!lan_mdns_dial_backoff_active(&peer, "10.0.0.2", 9000, 6_001));
         assert!(!lan_mdns_dial_backoff_active(&peer, "10.0.0.3", 9000, 3_000));
+
+        // Same test: the map is shared, so a second test would clear it under this one.
+        // All timestamps "fresh" so retain alone would not shrink.
+        for i in 0..300 {
+            record_lan_mdns_dial_attempt(&peer, &format!("10.0.0.{i}"), 9000, 1_000_000);
+        }
+        let len = LAN_MDNS_DIAL_BACKOFF.lock().map(|g| g.len()).unwrap_or(0);
+        assert!(len <= 256, "backoff map grew to {len}");
     }
 
     #[test]
@@ -558,19 +619,5 @@ mod dial_policy_tests {
         assert!(!inflight.contains(&next));
         assert!(inflight.len() >= MAX_BRIDGE_ACCEPT_INFLIGHT);
         inflight.clear();
-    }
-
-    #[test]
-    fn lan_mdns_dial_backoff_hard_caps_map_size() {
-        if let Ok(mut g) = LAN_MDNS_DIAL_BACKOFF.lock() {
-            g.clear();
-        }
-        let peer = "0220899663decabbb1b9f19c2e7baa610e123badd98cfe6e43484f941c45a36d0c".to_string();
-        // All timestamps "fresh" so retain alone would not shrink.
-        for i in 0..300 {
-            record_lan_mdns_dial_attempt(&peer, &format!("10.0.0.{i}"), 9000, 1_000_000);
-        }
-        let len = LAN_MDNS_DIAL_BACKOFF.lock().map(|g| g.len()).unwrap_or(0);
-        assert!(len <= 256, "backoff map grew to {len}");
     }
 }

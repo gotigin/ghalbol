@@ -106,7 +106,7 @@ Registration uses a **challenge–response**: you sign a server nonce with your 
 
 Calls use **native encrypted media** over native connect (`/ghalbol/call/1.0.0` for voice, `/ghalbol/call-video/1.0.0` for video). **Call signaling** (invite, accept, hangup, video on/off) is exchanged over the **native connect** path, not through the delivery mailbox. **Chat text** uses the delivery server.
 
-Media is intended to flow **peer-to-peer** (direct LAN, or through the coord byte bridge when NAT requires it). We do not operate a media server that decrypts call content.
+Media is intended to flow **peer-to-peer** (direct over the internet or LAN, or through the coord byte bridge when no direct path works). To find a direct path, the two devices of an answered call exchange their IP addresses in an encrypted message, and each asks the coordination server which public address it is seen at. The server does not store that question. We do not operate a media server that decrypts call content.
 
 ---
 

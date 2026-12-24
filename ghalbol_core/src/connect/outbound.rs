@@ -11,11 +11,11 @@ use super::frames::{
 use super::outbox_acks::{
     flush_pending_call_signals, handle_run_read_ack_catchup, handle_send_ack_cmd,
 };
-use super::peer_session::{dial_peer_tcp, prune_closed_writers, writer_open_for_peer};
+use super::peer_session::{PeerSessionRegistry, dial_peer_tcp, prune_closed_writers, writer_open_for_peer};
 use super::prelude::*;
-use super::session::chrono_now_ms;
+use super::session::{SessionState, chrono_now_ms};
 use super::types::{
-    GossipChatEvent, OutboundCmd, PendingCallSignal, PendingOutbound,
+    GossipChatEvent, OutboundCmd, PendingCallSignal, PendingOutbound, SessionPeer,
     session_peer_from_identity_wire,
 };
 use super::ui_session::{emit_call_media, on_local_call_signal_sent};
@@ -365,127 +365,11 @@ async fn process_one(
                     let pw = peer.clone();
                     let peer_hex = recipient_hex.clone();
                     let cid = call_id.clone();
-                    let writers_flush = Arc::clone(&writers);
-                    let events_flush = events_tx.clone();
                     native_log::info(
                         "connect",
                         format!("wan call path: public TCP dial then bridge call_id={cid}"),
                     );
-                    tokio::spawn(async move {
-                        // Call intent beats 404 backoff (TRANSPORT.md scale invariant).
-                        crate::coord_runtime::clear_coord_lookup_backoff_for_pk(&peer_hex);
-
-                        // Prefer public TCP when the peer registered dialable endpoints.
-                        match crate::coord_runtime::lookup_dial_addrs_for_public_key_async(
-                            &peer_hex,
-                        )
-                        .await
-                        {
-                            Ok(addrs) if !addrs.is_empty() => {
-                                for addr in addrs.into_iter().take(3) {
-                                    prune_closed_writers(&reg.writers);
-                                    if writer_open_for_peer(&reg.writers, &pw) {
-                                        break;
-                                    }
-                                    native_log::info(
-                                        "connect",
-                                        format!(
-                                            "wan public TCP dial {}:{} peer={}",
-                                            addr.host,
-                                            addr.port,
-                                            &pw[..pw.len().min(16)]
-                                        ),
-                                    );
-                                    let reg_d = Arc::clone(&reg);
-                                    let sess_d = Arc::clone(&sess);
-                                    let id_d = id.clone();
-                                    let ev_d = ev.clone();
-                                    let pw_d = pw.clone();
-                                    tokio::spawn(dial_peer_tcp(
-                                        reg_d,
-                                        sess_d,
-                                        id_d,
-                                        ev_d,
-                                        pw_d,
-                                        addr.host,
-                                        addr.port,
-                                    ));
-                                    for _ in 0..DIAL_ADDR_ATTEMPT_WAIT_ITERS {
-                                        if writer_open_for_peer(&reg.writers, &pw) {
-                                            break;
-                                        }
-                                        tokio::time::sleep(std::time::Duration::from_millis(100))
-                                            .await;
-                                    }
-                                    if writer_open_for_peer(&reg.writers, &pw) {
-                                        break;
-                                    }
-                                }
-                            }
-                            Ok(_) => {
-                                native_log::debug(
-                                    "connect",
-                                    "coord lookup ok but no dialable public TCP; bridge next",
-                                );
-                            }
-                            Err(e) => {
-                                native_log::debug(
-                                    "connect",
-                                    format!("coord public TCP lookup: {e}; bridge next"),
-                                );
-                            }
-                        }
-
-                        if writer_open_for_peer(&reg.writers, &pw) {
-                            flush_pending_call_signals(
-                                Arc::clone(&sess),
-                                writers_flush,
-                                vec![pw.clone()],
-                                events_flush,
-                            )
-                            .await;
-                            native_log::info(
-                                "connect",
-                                format!("wan public TCP up for call_id={cid}; skip bridge"),
-                            );
-                            return;
-                        }
-
-                        native_log::info(
-                            "bridge",
-                            format!("wan call bridge requesting call_id={cid}"),
-                        );
-                        let peer_hex_b = peer_hex.clone();
-                        let cid_b = cid.clone();
-                        let bridge = match tokio::task::spawn_blocking(move || {
-                            bridge_request_for_call(&peer_hex_b, &cid_b)
-                        })
-                        .await
-                        {
-                            Ok(Ok(b)) => b,
-                            Ok(Err(e)) => {
-                                native_log::warn(
-                                    "bridge",
-                                    format!("wan call bridge request failed: {e}"),
-                                );
-                                return;
-                            }
-                            Err(e) => {
-                                native_log::warn(
-                                    "bridge",
-                                    format!("wan call bridge request task: {e}"),
-                                );
-                                return;
-                            }
-                        };
-                        if let Err(e) = connect_bridge_session(
-                            reg, sess, id, ev, pw, bridge, true, // caller = Noise initiator
-                        )
-                        .await
-                        {
-                            native_log::warn("bridge", format!("wan call bridge failed: {e}"));
-                        }
-                    });
+                    tokio::spawn(open_wan_session(reg, sess, id, ev, pw, peer_hex, cid));
                 }
             }
         }
@@ -587,5 +471,131 @@ async fn process_one(
                 }
             }
         }
+    }
+}
+
+/// Reach the peer of a call over the internet: public TCP first, then the coord bridge.
+/// Returns when a session is up or nothing worked.
+pub(crate) async fn open_wan_session(
+    reg: Arc<PeerSessionRegistry>,
+    sess: Arc<SessionState>,
+    id: crate::DecryptedIdentity,
+    ev: std::sync::mpsc::Sender<GossipChatEvent>,
+    pw: SessionPeer,
+    peer_hex: String,
+    cid: String,
+) {
+    // Call intent beats 404 backoff (TRANSPORT.md scale invariant).
+    crate::coord_runtime::clear_coord_lookup_backoff_for_pk(&peer_hex);
+
+    // Prefer public TCP when the peer registered dialable endpoints.
+    match crate::coord_runtime::lookup_dial_addrs_for_public_key_async(
+        &peer_hex,
+    )
+    .await
+    {
+        Ok(addrs) if !addrs.is_empty() => {
+            for addr in addrs.into_iter().take(3) {
+                prune_closed_writers(&reg.writers);
+                if writer_open_for_peer(&reg.writers, &pw) {
+                    break;
+                }
+                native_log::info(
+                    "connect",
+                    format!(
+                        "wan public TCP dial {}:{} peer={}",
+                        addr.host,
+                        addr.port,
+                        &pw[..pw.len().min(16)]
+                    ),
+                );
+                let reg_d = Arc::clone(&reg);
+                let sess_d = Arc::clone(&sess);
+                let id_d = id.clone();
+                let ev_d = ev.clone();
+                let pw_d = pw.clone();
+                tokio::spawn(dial_peer_tcp(
+                    reg_d,
+                    sess_d,
+                    id_d,
+                    ev_d,
+                    pw_d,
+                    addr.host,
+                    addr.port,
+                ));
+                for _ in 0..DIAL_ADDR_ATTEMPT_WAIT_ITERS {
+                    if writer_open_for_peer(&reg.writers, &pw) {
+                        break;
+                    }
+                    tokio::time::sleep(std::time::Duration::from_millis(100))
+                        .await;
+                }
+                if writer_open_for_peer(&reg.writers, &pw) {
+                    break;
+                }
+            }
+        }
+        Ok(_) => {
+            native_log::debug(
+                "connect",
+                "coord lookup ok but no dialable public TCP; bridge next",
+            );
+        }
+        Err(e) => {
+            native_log::debug(
+                "connect",
+                format!("coord public TCP lookup: {e}; bridge next"),
+            );
+        }
+    }
+
+    if writer_open_for_peer(&reg.writers, &pw) {
+        flush_pending_call_signals(
+            Arc::clone(&sess),
+            Arc::clone(&reg.writers),
+            vec![pw.clone()],
+            Some(ev.clone()),
+        )
+        .await;
+        native_log::info(
+            "connect",
+            format!("wan public TCP up for call_id={cid}; skip bridge"),
+        );
+        return;
+    }
+
+    native_log::info(
+        "bridge",
+        format!("wan call bridge requesting call_id={cid}"),
+    );
+    let peer_hex_b = peer_hex.clone();
+    let cid_b = cid.clone();
+    let bridge = match tokio::task::spawn_blocking(move || {
+        bridge_request_for_call(&peer_hex_b, &cid_b)
+    })
+    .await
+    {
+        Ok(Ok(b)) => b,
+        Ok(Err(e)) => {
+            native_log::warn(
+                "bridge",
+                format!("wan call bridge request failed: {e}"),
+            );
+            return;
+        }
+        Err(e) => {
+            native_log::warn(
+                "bridge",
+                format!("wan call bridge request task: {e}"),
+            );
+            return;
+        }
+    };
+    if let Err(e) = connect_bridge_session(
+        reg, sess, id, ev, pw, bridge, true, // caller = Noise initiator
+    )
+    .await
+    {
+        native_log::warn("bridge", format!("wan call bridge failed: {e}"));
     }
 }
