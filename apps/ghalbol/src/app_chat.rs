@@ -466,7 +466,7 @@ impl App {
     }
 
     /// "Hide my address" in the ⋮ menu, for the open contact. People outside the contacts never see
-    /// the address, so there is nothing to switch for them.
+    /// the address, so there is nothing to switch for them; they can be added instead.
     pub(crate) fn sync_contact_hide_address(&mut self, cx: &mut Cx) {
         let contact = host::list_roster(&self.namespace)
             .unwrap_or_default()
@@ -475,6 +475,9 @@ impl App {
         self.ui
             .widget(cx, ids!(menu_hide_address))
             .set_visible(cx, contact.is_some());
+        self.ui
+            .widget(cx, ids!(menu_add_button))
+            .set_visible(cx, contact.is_none());
         if let Some(c) = contact {
             self.ui
                 .check_box(cx, ids!(contact_hide_address_switch))
