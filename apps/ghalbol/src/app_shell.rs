@@ -1310,6 +1310,8 @@ impl App {
         self.ui_locked = false;
         self.open_peer.clear();
         self.composer.clear();
+        self.drafts.clear();
+        self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
         self.password.clear();
         self.delivery_hint.clear();
         self.clear_chat_notice();

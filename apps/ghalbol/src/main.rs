@@ -27,6 +27,7 @@ mod app_message;
 mod app_shell;
 mod page_drag;
 
+use std::collections::HashMap;
 use makepad_widgets::*;
 
 use ghalbol_core::host::{self, UnlockedSession};
@@ -69,6 +70,9 @@ app_main!(
 );
 
 
+/// Room above the keyboard, in layout points, from which a chat keeps its call buttons.
+const MIN_HEIGHT_FOR_CHAT_ACTIONS: f64 = 320.0;
+
 #[derive(Script, ScriptHook)]
 pub struct App {
     #[live]
@@ -77,6 +81,12 @@ pub struct App {
     password: String,
     #[rust]
     composer: String,
+    /// Frames still to draw after the app's start, see `on_event`.
+    #[rust]
+    first_frames: u8,
+    /// Text typed but not sent, for each chat that is not open.
+    #[rust]
+    drafts: HashMap<String, String>,
     /// Shown above the transcript when the delivery mailbox is down after a send.
     #[rust]
     delivery_hint: String,
@@ -151,6 +161,8 @@ pub struct App {
     /// The soft keyboard is on the screen: Back closes it first.
     #[rust]
     keyboard_up: bool,
+    #[rust]
+    window_height: f64,
     #[rust]
     ui_locked: bool,
     #[rust]
@@ -394,14 +406,24 @@ impl App {
                 let _ = host::end_call();
                 self.call_open = false;
             }
+            // What the first two frames show can be the bare background: a new device draws a third
+            // one by itself when Android reports the screen's edges, Android 8 has no such report.
+            Event::Startup => {
+                self.first_frames = 4;
+                let _ = cx.new_next_frame();
+            }
             Event::WindowGeomChange(change) => {
                 self.apply_shell_widths(cx, change.new_geom.inner_size.x);
+                self.window_height = change.new_geom.inner_size.y;
             }
             // After IME reflow shrinks chat_log, pin to the latest messages so
             // they stay above the keyboard — never left scrolled under it.
-            Event::VirtualKeyboard(VirtualKeyboardEvent::DidShow { .. })
-            | Event::VirtualKeyboard(VirtualKeyboardEvent::WillShow { .. }) => {
+            Event::VirtualKeyboard(VirtualKeyboardEvent::DidShow { height, .. })
+            | Event::VirtualKeyboard(VirtualKeyboardEvent::WillShow { height, .. }) => {
                 self.keyboard_up = true;
+                // In landscape the bars would push the message box under the keyboard.
+                let roomy = self.window_height - height >= MIN_HEIGHT_FOR_CHAT_ACTIONS;
+                self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, roomy);
                 if !self.open_peer.is_empty() {
                     self.pin_chat_bottom(cx);
                 }
@@ -414,6 +436,7 @@ impl App {
             // hides the soft keyboard on its own while typing continues.
             Event::VirtualKeyboard(VirtualKeyboardEvent::DidHide { .. }) => {
                 self.keyboard_up = false;
+                self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, true);
                 if !cx.keyboard.has_physical_keyboard() {
                     self.release_composer_key_focus(cx);
                 }
@@ -422,6 +445,11 @@ impl App {
                 self.settle_chat(cx);
                 self.apply_reveal(cx);
                 self.slide_call_bars(cx, event);
+                if self.first_frames > 0 {
+                    self.first_frames -= 1;
+                    cx.redraw_all();
+                    let _ = cx.new_next_frame();
+                }
             }
             Event::MouseDown(mouse) if mouse.button.is_back() => {
                 if self.navigate_back(cx, true) {
