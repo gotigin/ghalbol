@@ -6,18 +6,14 @@ nav_messenger	U messenger
 nav_linux	Linux
 privacy	Ka jingrieh
 nav_play	Play Store
-login	Rung
 play	Play
 home	Ka iing
-account	Ka account
-logout	Mih
 terms	Ki kyndon
 support	Jingiarap
 data_deletion	Pynjot data
 cancellation	Ka jingpynsangeh
 about	Shaphang jong ngi
 back_home	Phai sha ka iing
-anonymous	Uba khlem kyrteng
 home_title	Ghal Bol — u messenger ba la encrypt
 hero_title	Ka jingiakren ba la encrypt kaba jong phi.
 hero_lede	Ka ktien bad ki jingkren sur/video 1:1 — khlem number phone, ki key bad ki transcript ha ka device jong phi.
@@ -26,24 +22,21 @@ cta_play	Ioh ia ka ha Play
 hero_alt	Ghal Bol: ha ka por shisha, private, ki khubor bad ki jingkren na ka device sha ka device
 product_eyebrow	Ka jingpule
 product_title	U messenger Ghal Bol
-product_lead	Ka jingpule kaba mih hapoh ka mar Ghal Bol — ka ktien ba la encrypt na ka device sha ka device, ki receipt pynpoi bad pule, bad ki jingkren sur bad video kiba long na ka bynta ki ba don ha ka internet. Ka kyrteng pule ka app ka long Ghal Bol (com.ghalbol).
 feat_e2e_title	Ka jingiakren na ka dur sha ka dur
 feat_e2e_body	Ki khubor ki long ba la seal ha ka device jong phi. Ka synduk pynpoi ka bat tang ka ktien ba la encrypt kaba khlem jingshai haduh ba u nongioh u pynskhem.
 feat_call_title	Ki jingkren sur bad video
-feat_call_body	Ki jingkren ki iasoh na ka device sha ka device ha LAN haba lah, lane da ka jingkynthup ba kham kham kaba khlem pynphai media.
+feat_call_body	Ki jingkren ki iasoh na ka device sha ka device haba lah, lane da ka jingkynthup ba kham kham kaba khlem pynphai media.
 feat_id_title	Ka jinglong ba ka device ka ioh
 feat_id_body	Ka install baroh ka thaw ka jinglong ba la encrypt na ka jaka. Khot da QR ne ka link — khlem number phone bad khlem login social.
 cta_google_play	Google Play
 cta_linux_dl	Download Linux
 invite_eyebrow	Ghal Bol · Ki khot
 invite_band_title	Scan shisien. Iasoh haba phi don ha ka internet.
-invite_lead	U nongwan u scan QR u nongshong (ne u plie ka link khot). U nongwan u thap ka public key u nongshong bad u phone. QR na ki arli khlem donkam.
 invite_step1	Iasam ka link jong phi https://ghalbol.com/connect/… ne QR na Khot ha Ghal Bol.
 invite_step2	Ki plie ia ka ha Ghal Bol (ne ki install shwa na Play / Linux).
-invite_step3	Haba ki ar ngut ki lah ban poi, ka jingiakren bad ki jingkren ki iasoh — na ka bynta ki jingkren ki lynti LAN bad WAN ki iaid lang.
+invite_step3	Haba ki ar ngut ki lah ban poi, ka jingiakren bad ki jingkren ki iasoh.
 plat_eyebrow	Ghal Bol · Ki platform
 plat_title	Mynta Android bad Linux
-plat_lead	Ki package Windows ki long ba la tei na ka jaka kam kaba dei. Ka download pule ha kane ka jaka ka long ka package desktop Linux; Android ka mih ha Google Play kum com.ghalbol.
 plat_android	Android
 plat_android_body	Install Ghal Bol na Play. Ki App Links ba la pynskhem ki plie ki khot beit ha ka app haba lah.
 cta_open_play	Plie Play Store
@@ -70,51 +63,9 @@ copy_done	La copy {label}
 copy_prompt	Copy ia kane {label}
 label_web	Ka link web
 label_app	Ka link ka app
-acct_page_title	Ka account — Ghal Bol
-acct_home_aria	Ka iing Ghal Bol
-acct_nav_aria	Ka ba kongsan
-acct_lede	Rung na ka bynta Ghal Bol. Ki jingsynshar baroh — ka email, Google, Microsoft, GitHub, ne ka phone.
-acct_continue_with	Bteng da ka email, u nongai, lane ka phone.
-email	Ka email
-acct_name_optional	Ka kyrteng (lada phi kwah)
-acct_password	Ka ktien rieh
-acct_continue	Bteng
-acct_or_continue	lane bteng da
-acct_federated	Ka jingrung ba iasoh
-acct_phone	Ka phone
-acct_mobile	U nombar mobile
-acct_phone_placeholder	+91…
-acct_send_sms	Phah ia u code SMS
-acct_sms_code	U code SMS
-acct_confirm_code	Pynshisha ia u code
-acct_signed_in	La rung
-acct_signed_in_as	La rung kum
-acct_status_label	Ka jinglong
-acct_resend_verify	Phah biang ia ka email jingpynshisha
-acct_sign_out	Mih
-err_invalid_email	Thoh ia ka address email ba dei.
-err_weak_password	Pyndonkam ia ka ktien rieh ba don 6 ki dak lane kham bun.
-err_wrong_password	Ka ktien rieh ka bakla.
-err_invalid_credential	Ka email lane ka ktien rieh ka bakla.
-err_popup_closed	La khang ia ka window jingrung.
-err_cancelled	La pynsangeh ia ka jingrung.
-err_unauthorized_domain	Kane ka domain kam don jingbit na ka bynta Firebase Auth.
-err_not_allowed	Kata ka lad ban rung kam pat sdang.
-err_too_many	Bun palat ki jingpyrshang. Pyrshang biang hadien.
-err_invalid_phone	Pyndonkam ia u nombar phone baroh bad u code ri (kum +91…).
-err_bad_code	Uta u code SMS u bakla lane u la kut ka por.
-err_generic	Don ei ei kaba la bakla.
-acct_no_email	(ym don email)
-acct_email_verified	La pynshisha ia ka email
-acct_email_unverified	Ym pat pynshisha ia ka email — peit ia ka inbox jong phi
-acct_phone_signed_in	La rung da ka phone
-acct_you_are_in	Phi la rung.
-acct_verify_sent	La phah ka email pynskhem — peit ia ka inbox jong phi
 notfound_title	Ym shem ka slaid — Ghal Bol
 notfound_h1	Ym shem ka slaid
 notfound_body	Ym don eiei ha kane ka address. Ka link khot ka ieng kum ghalbol.com/connect/… — peit ba la copy baroh.
-acct_auth_timeout	Ym lah ban kynduh ia ki jingshakri jingrung. Khmih ia ka internet jong phi bad pynthymmai ia kane ka sla.
-acct_sms_expired	Ka sesen SMS ka la tam — kylli ia ka code kaba thymmai.
 lang_search_placeholder	Wad ha {n} ki ktien…
 lang_search_label	Wad ia ki ktien
 lang_no_match	Ym don ba iadei

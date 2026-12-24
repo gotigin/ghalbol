@@ -6,20 +6,17 @@
 #   scripts/check-site-dev-prod.sh
 #
 # 1. The shared rule (sites/_shared/client/dev-mode.js) passes its test.
-# 2. client/site-env.js: SITE.productionHosts holds firebase-init's authDomain, SITE.firebaseProject
-#    is its projectId, and the emulator port equals sites/ghalbol/scripts/dev-stack.sh's.
-# 3. firebase-init.js uses the switch (emulator on local pages, Analytics only on production);
-#    no other client file starts Firebase or names an endpoint.
+# 2. client/site-env.js: SITE.productionHosts holds the host of the pages' canonical links;
+#    SITE.firebaseProject is firebase-init's projectId and .firebaserc's project.
+# 3. firebase-init.js uses the switch (Analytics only on production) and starts nothing but
+#    Analytics: the site has no accounts; no other client file starts Firebase or names an endpoint.
 # 4. static/js/*.js are exactly what client/ builds (previews serve them as they are).
-# 5. preview-web.sh and run-web.sh start this site's emulator and stop only what they started;
-#    no site script kills by name or port; the emulator runs offline, on 127.0.0.1 by default;
-#    its data (.dev/) is git-ignored.
+# 5. No site script kills by name or port.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SITE="$ROOT/sites/ghalbol"
 ENVF="$SITE/client/site-env.js"
 INIT="$SITE/client/firebase-init.js"
-STACK="$SITE/scripts/dev-stack.sh"
 fail=0
 bad() { echo "FAIL $*"; fail=1; }
 
@@ -27,20 +24,18 @@ bad() { echo "FAIL $*"; fail=1; }
 node "$ROOT/sites/_shared/client/dev-mode.test.mjs" >/dev/null || bad "sites/_shared/client/dev-mode.test.mjs"
 
 # 2.
-auth_domain="$(sed -n 's/.*authDomain: *"\([^"]*\)".*/\1/p' "$INIT" | head -1)"
+host="$(sed -nE 's#.*rel="canonical" href="https://([^/"]+).*#\1#p' "$SITE/static/privacy/index.html" | head -1)"
 project="$(sed -n 's/.*projectId: *"\([^"]*\)".*/\1/p' "$INIT" | head -1)"
-grep -qE "productionHosts: \[[^]]*\"${auth_domain//./\\.}\"" "$ENVF" \
-  || bad "authDomain ${auth_domain:-?} is not in SITE.productionHosts ($ENVF)"
+[[ -n "$host" ]] && grep -qE "productionHosts: \[[^]]*\"${host//./\\.}\"" "$ENVF" \
+  || bad "${host:-canonical host} is not in SITE.productionHosts ($ENVF)"
 grep -q "firebaseProject: \"$project\"" "$ENVF" || bad "SITE.firebaseProject is not the projectId ${project:-?}"
-port="$(sed -nE 's/.*authEmulatorOrigin\(SITE, *([0-9]+)\).*/\1/p' "$ENVF")"
-stack_port="$(sed -n 's/^AUTH_PORT=\([0-9]*\).*/\1/p' "$STACK")"
-[[ -n "$port" && "$port" == "$stack_port" ]] \
-  || bad "emulator port in site-env.js (${port:-none}) ≠ dev-stack.sh (${stack_port:-none})"
-[[ "$(sed -n 's/^PROJECT=\(.*\)$/\1/p' "$STACK")" == "$project" ]] || bad "dev-stack.sh PROJECT is not the projectId ${project:-?}"
+grep -q "\"default\": \"$project\"" "$SITE/.firebaserc" || bad ".firebaserc's project is not the projectId ${project:-?}"
 
 # 3.
 grep -q 'from "./site-env.js"' "$INIT" || bad "firebase-init.js does not import ./site-env.js"
-grep -q 'connectAuthEmulator(auth, AUTH_EMULATOR' "$INIT" || bad "firebase-init.js does not connect the Auth Emulator"
+if grep -rqE 'firebase/(auth|firestore|database|functions|storage)' "$SITE/client/"; then
+  bad "client/ uses a Firebase service other than Analytics"
+fi
 if grep -q 'getAnalytics(' "$INIT"; then
   grep -qE 'if \(!LOCAL_DEV( &&|\))' "$INIT" || bad "Analytics in firebase-init.js is not limited to production pages (!LOCAL_DEV)"
 fi
@@ -75,21 +70,11 @@ done < <(node -e '
 (( n > 0 )) || bad "no esbuild bundle found in $SITE/package.json"
 
 # 5.
-for s in preview-web.sh run-web.sh; do
-  f="$SITE/scripts/$s"
-  [[ -f "$f" ]] || continue
-  grep -q 'DEV_STACK_RECORD="$STACK_RECORD" "$STACK" up' "$f" || bad "$s does not start this site's emulator"
-  grep -q '"$STACK" stop-recorded "$STACK_RECORD"' "$f" || bad "$s does not stop only what it started"
-done
 hits="$(grep -nE '^[^#]*(pkill -f|killall|fuser -k)' "$SITE/scripts/"*.sh 2>/dev/null || true)"
 [[ -z "$hits" ]] || bad "site scripts kill by name or port: $hits"
-grep -q 'METADATA_SERVER_DETECTION=none' "$STACK" && grep -q 'XDG_CONFIG_HOME=' "$STACK" && grep -q ' CI=1' "$STACK" \
-  || bad "dev-stack.sh does not run the Firebase CLI offline"
-grep -q 'else AUTH_HOST=127.0.0.1' "$STACK" || bad "dev-stack.sh: the emulator does not listen on 127.0.0.1 by default"
-git -C "$ROOT" check-ignore -q "$SITE/.dev/probe" || bad "$SITE/.dev/ is not git-ignored"
 
 if [[ "$fail" -ne 0 ]]; then
   echo "check-site-dev-prod: FAILED"
   exit 1
 fi
-echo "check-site-dev-prod: ok (ghalbol.com: switch, ports, bundles, local servers)"
+echo "check-site-dev-prod: ok (ghalbol.com: switch, bundles, scripts)"

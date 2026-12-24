@@ -111,11 +111,6 @@
     } catch (_) {}
   }
 
-  function isAccountPath() {
-    var p = (location.pathname || "").replace(/\/+$/, "") || "/";
-    return p === "/account" || /\/account$/.test(p);
-  }
-
   function navSlot(elNode) {
     if (!elNode) return null;
     return elNode.closest && (elNode.closest(".topnav") || elNode.closest(".topbar"));
@@ -125,8 +120,6 @@
     var existing = document.getElementById("site-lang-chrome");
     if (existing && navSlot(existing)) return existing;
     if (existing) existing.textContent = "";
-    var dead = document.getElementById("site-auth-chrome-overlay");
-    if (dead && dead.parentNode) dead.parentNode.removeChild(dead);
     return null;
   }
 
@@ -529,7 +522,7 @@
   }
 
   function onHash() {
-    // `#lang` opens the picker (Makepad EN chip); `l=` and `auth=` stay.
+    // `#lang` opens the picker (Makepad EN chip); `l=` stays.
     var parts = String(location.hash || "")
       .replace(/^#/, "")
       .split("&")

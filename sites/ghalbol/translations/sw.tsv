@@ -6,18 +6,14 @@ nav_messenger	Mjumbe
 nav_linux	Linux
 privacy	Faragha
 nav_play	Play Store
-login	Ingia
 play	Play
 home	Mwanzo
-account	Akaunti
-logout	Toka
 terms	Masharti
 support	Msaada
 data_deletion	Kufuta data
 cancellation	Ughairi
 about	Kuhusu
 back_home	Rudi mwanzo
-anonymous	Bila jina
 home_title	Ghal Bol — mjumbe aliyewekwa siri
 hero_title	Soga iliyowekwa siri, yako.
 hero_lede	Maandishi 1:1 na simu za sauti/video — bila namba ya simu; funguo na nakala kwenye kifaa chako.
@@ -26,24 +22,21 @@ cta_play	Ipate kwenye Play
 hero_alt	Ghal Bol: papo hapo, binafsi, ujumbe na simu moja kwa moja kati ya vifaa
 product_eyebrow	Bidhaa
 product_title	Mjumbe wa Ghal Bol
-product_lead	Bidhaa inayotoka chini ya chapa ya Ghal Bol — maandishi yaliyowekwa siri moja kwa moja kati ya vifaa, risiti za kufika na kusomwa, na simu asilia za sauti/video kati ya wenzao walio mtandaoni. Jina la programu la umma ni Ghal Bol (com.ghalbol).
 feat_e2e_title	Soga kutoka mwisho hadi mwisho
 feat_e2e_body	Ujumbe hutiwa muhuri kwenye kifaa chako. Sanduku la uwasilishaji hushika maandishi fiche yasiyo wazi tu mpaka mpokeaji athibitishe.
 feat_call_title	Simu za sauti na video
-feat_call_body	Simu huungana moja kwa moja kwenye LAN inapowezekana, vinginevyo kupitia daraja jepesi la uratibu ambalo halifungui media kamwe.
+feat_call_body	Simu huungana moja kwa moja inapowezekana, vinginevyo kupitia daraja jepesi la uratibu ambalo halifungui media kamwe.
 feat_id_title	Utambulisho wa kifaa chenyewe
 feat_id_body	Kila usakinishaji huunda utambulisho wa siri wa karibu. Alika kwa QR au kiungo — bila namba ya simu wala kuingia kwa mtandao wa kijamii.
 cta_google_play	Google Play
 cta_linux_dl	Upakuaji wa Linux
 invite_eyebrow	Ghal Bol · Mialiko
 invite_band_title	Changanua mara moja. Ungana ukiwa mtandaoni.
-invite_lead	Mgeni huchanganua QR ya mwenyeji (au kufungua kiungo cha mwaliko). Mgeni huhifadhi ufunguo wa umma wa mwenyeji na kupiga. QR ya pande zote mbili haihitajiki kamwe.
 invite_step1	Shiriki kiungo chako https://ghalbol.com/connect/… au QR kutoka Alika ndani ya Ghal Bol.
 invite_step2	Wao hukifungua ndani ya Ghal Bol (au kusakinisha kwanza kutoka Play au Linux).
-invite_step3	Wote wawili wanapofikika, soga na simu huungana — kwa simu, njia za LAN na WAN huenda pamoja.
+invite_step3	Wote wawili wanapofikika, soga na simu huungana.
 plat_eyebrow	Ghal Bol · Majukwaa
 plat_title	Leo Android na Linux
-plat_lead	Vifurushi vya Windows hujengwa kutoka eneo moja la kazi. Upakuaji wa umma kwenye tovuti hii ni fungu la kompyuta ya mezani la Linux; Android hutoka kwenye Google Play kama com.ghalbol.
 plat_android	Android
 plat_android_body	Sakinisha Ghal Bol kutoka Play. App Links zilizothibitishwa hufungua mialiko moja kwa moja kwenye programu inapowezekana.
 cta_open_play	Fungua Play Store
@@ -70,51 +63,9 @@ copy_done	{label} imenakiliwa
 copy_prompt	Nakili {label} hii
 label_web	Kiungo cha wavuti
 label_app	Kiungo cha programu
-acct_page_title	Akaunti — Ghal Bol
-acct_home_aria	Mwanzo wa Ghal Bol
-acct_nav_aria	Kuu
-acct_lede	Ingia kwa Ghal Bol. Chaguo zote — barua pepe, Google, Microsoft, GitHub, au simu.
-acct_continue_with	Endelea kwa barua pepe, mtoa huduma au simu.
-email	Barua pepe
-acct_name_optional	Jina (hiari)
-acct_password	Nenosiri
-acct_continue	Endelea
-acct_or_continue	au endelea na
-acct_federated	Kuingia kwa shirikisho
-acct_phone	Simu
-acct_mobile	Nambari ya simu ya mkononi
-acct_phone_placeholder	+91…
-acct_send_sms	Tuma msimbo wa SMS
-acct_sms_code	Msimbo wa SMS
-acct_confirm_code	Thibitisha msimbo
-acct_signed_in	Umeingia
-acct_signed_in_as	Umeingia kama
-acct_status_label	Hali
-acct_resend_verify	Tuma tena barua pepe ya uthibitisho
-acct_sign_out	Toka
-err_invalid_email	Weka anwani sahihi ya barua pepe.
-err_weak_password	Tumia nenosiri lenye herufi angalau 6.
-err_wrong_password	Nenosiri si sahihi.
-err_invalid_credential	Barua pepe au nenosiri si sahihi.
-err_popup_closed	Dirisha la kuingia lilifungwa.
-err_cancelled	Kuingia kulighairiwa.
-err_unauthorized_domain	Kikoa hiki hakijaidhinishwa kwa Firebase Auth.
-err_not_allowed	Njia hiyo ya kuingia bado haijawashwa.
-err_too_many	Majaribio mengi mno. Jaribu tena baadaye.
-err_invalid_phone	Tumia nambari kamili ya simu yenye msimbo wa nchi (mf. +91…).
-err_bad_code	Msimbo huo wa SMS si sahihi au umeisha muda.
-err_generic	Hitilafu imetokea.
-acct_no_email	(hakuna barua pepe)
-acct_email_verified	Barua pepe imethibitishwa
-acct_email_unverified	Barua pepe bado haijathibitishwa — angalia kikasha chako
-acct_phone_signed_in	Umeingia kwa simu
-acct_you_are_in	Umeingia.
-acct_verify_sent	Barua pepe ya uthibitisho imetumwa — angalia kikasha chako
 notfound_title	Ukurasa haujapatikana — Ghal Bol
 notfound_h1	Ukurasa haujapatikana
 notfound_body	Hakuna kitu kwenye anwani hii. Kiungo cha mwaliko kinaonekana hivi: ghalbol.com/connect/… — angalia kimenakiliwa kizima.
-acct_auth_timeout	Imeshindwa kufikia huduma za kuingia. Angalia muunganisho wako wa intaneti kisha upakie upya ukurasa.
-acct_sms_expired	Kipindi cha SMS kimeisha — omba msimbo mpya.
 lang_search_placeholder	Tafuta kati ya lugha {n}…
 lang_search_label	Tafuta lugha
 lang_no_match	Hakuna kinacholingana

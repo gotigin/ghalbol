@@ -6,18 +6,14 @@ nav_messenger	বার্তাবাহক
 nav_linux	Linux
 privacy	গোপনীয়তা
 nav_play	Play স্টোর
-login	লগ ইন
 play	Play
 home	হোম
-account	অ্যাকাউন্ট
-logout	সাইন আউট
 terms	শর্তাবলি
 support	সহায়তা
 data_deletion	ডেটা মুছে ফেলা
 cancellation	বাতিলের নীতি
 about	পরিচিতি
 back_home	হোমে ফিরুন
-anonymous	অজ্ঞাত
 home_title	Ghal Bol — গুপ্ত বার্তাবাহক
 hero_title	গুপ্ত চ্যাট, আপনার নিজের।
 hero_lede	1:1 লেখা ও কণ্ঠ/ভিডিও কল — ফোন নম্বর ছাড়া; চাবি ও কথা আপনার ডিভাইসে।
@@ -26,24 +22,21 @@ cta_play	Play-তে নিন
 hero_alt	Ghal Bol: তাৎক্ষণিক, ব্যক্তিগত, ডিভাইসের মধ্যে সরাসরি বার্তা ও কল
 product_eyebrow	পণ্য
 product_title	Ghal Bol বার্তাবাহক
-product_lead	Ghal Bol ব্র্যান্ডে যে পণ্য বেরোয় — ডিভাইসের মধ্যে সরাসরি গুপ্ত লেখা, পৌঁছানো ও পড়ার রসিদ, এবং অনলাইন সঙ্গীর মধ্যে নিজস্ব কণ্ঠ/ভিডিও কল। প্রকাশ্য অ্যাপের নাম Ghal Bol (com.ghalbol)।
 feat_e2e_title	প্রান্ত থেকে প্রান্ত চ্যাট
 feat_e2e_body	বার্তা আপনার ডিভাইসে সিল হয়। পৌঁছানোর বাক্সে কেবল অস্বচ্ছ সাইফারটেক্সট থাকে, যতক্ষণ না গ্রহীতা স্বীকার করে।
 feat_call_title	কণ্ঠ ও ভিডিও কল
-feat_call_body	কল সম্ভব হলে LAN-এ সরাসরি জোড়ে, নইলে একটি হালকা সমন্বয় সেতু দিয়ে, যা মিডিয়া কখনও ডিক্রিপ্ট করে না।
+feat_call_body	কল সম্ভব হলে সরাসরি জোড়ে, নইলে একটি হালকা সমন্বয় সেতু দিয়ে, যা মিডিয়া কখনও ডিক্রিপ্ট করে না।
 feat_id_title	ডিভাইসের নিজস্ব পরিচয়
 feat_id_body	প্রতিটি ইনস্টল একটি স্থানীয় ক্রিপ্টোগ্রাফিক পরিচয় বানায়। QR বা লিঙ্কে আমন্ত্রণ — ফোন নম্বর বা সামাজিক লগইন ছাড়া।
 cta_google_play	Google Play
 cta_linux_dl	Linux ডাউনলোড
 invite_eyebrow	Ghal Bol · আমন্ত্রণ
 invite_band_title	একবার স্ক্যান। অনলাইনে এলে জুড়ুন।
-invite_lead	অতিথি হোস্টের QR স্ক্যান করে (বা আমন্ত্রণ লিঙ্ক খোলে)। অতিথি হোস্টের পাবলিক কী রাখে ও ডায়াল করে। দুদিকের QR কখনও লাগে না।
 invite_step1	Ghal Bol-এর আমন্ত্রণ থেকে আপনার https://ghalbol.com/connect/… লিঙ্ক বা QR ভাগ করুন।
 invite_step2	তারা এটি Ghal Bol-এ খোলে (বা আগে Play / Linux থেকে ইনস্টল করে)।
-invite_step3	দুজনে পৌঁছানো গেলে চ্যাট ও কল জোড়ে — কলে LAN ও WAN পথ একসঙ্গে চলে।
+invite_step3	দুজনে পৌঁছানো গেলে চ্যাট ও কল জোড়ে।
 plat_eyebrow	Ghal Bol · প্ল্যাটফর্ম
 plat_title	আজ Android ও Linux
-plat_lead	Windows প্যাকেজ একই কর্মক্ষেত্র থেকে বানে। এই সাইটের প্রকাশ্য ডাউনলোড Linux ডেস্কটপ বান্ডিল; Android, Google Play-তে com.ghalbol হিসেবে বেরোয়।
 plat_android	Android
 plat_android_body	Play থেকে Ghal Bol ইনস্টল করুন। যাচাই করা App Links সম্ভব হলে আমন্ত্রণ সরাসরি অ্যাপে খোলে।
 cta_open_play	Play স্টোর খুলুন
@@ -70,51 +63,9 @@ copy_done	{label} কপি হয়েছে
 copy_prompt	এই {label} কপি করুন
 label_web	ওয়েব লিঙ্ক
 label_app	অ্যাপ লিঙ্ক
-acct_page_title	অ্যাকাউন্ট — Ghal Bol
-acct_home_aria	Ghal Bol হোম
-acct_nav_aria	প্রধান
-acct_lede	Ghal Bol-এ সাইন ইন করুন। সব বিকল্প — ইমেইল, Google, Microsoft, GitHub, বা ফোন।
-acct_continue_with	ইমেইল, কোনো প্রোভাইডার বা ফোন দিয়ে এগিয়ে যান।
-email	ইমেইল
-acct_name_optional	নাম (ঐচ্ছিক)
-acct_password	পাসওয়ার্ড
-acct_continue	এগিয়ে যান
-acct_or_continue	অথবা এভাবে এগিয়ে যান
-acct_federated	ফেডারেটেড সাইন-ইন
-acct_phone	ফোন
-acct_mobile	মোবাইল নম্বর
-acct_phone_placeholder	+91…
-acct_send_sms	SMS কোড পাঠান
-acct_sms_code	SMS কোড
-acct_confirm_code	কোড নিশ্চিত করুন
-acct_signed_in	সাইন ইন করা আছে
-acct_signed_in_as	যে অ্যাকাউন্টে সাইন ইন
-acct_status_label	অবস্থা
-acct_resend_verify	যাচাইয়ের ইমেইল আবার পাঠান
-acct_sign_out	সাইন আউট
-err_invalid_email	সঠিক ইমেইল ঠিকানা দিন।
-err_weak_password	কমপক্ষে 6 অক্ষরের পাসওয়ার্ড দিন।
-err_wrong_password	পাসওয়ার্ড ভুল।
-err_invalid_credential	ইমেইল বা পাসওয়ার্ড ভুল।
-err_popup_closed	সাইন-ইনের উইন্ডো বন্ধ হয়ে গেছে।
-err_cancelled	সাইন-ইন বাতিল হয়েছে।
-err_unauthorized_domain	এই ডোমেইন Firebase Auth-এর জন্য অনুমোদিত নয়।
-err_not_allowed	সাইন-ইনের এই উপায় এখনো চালু হয়নি।
-err_too_many	অনেকবার চেষ্টা হয়েছে। পরে আবার চেষ্টা করুন।
-err_invalid_phone	দেশের কোডসহ পুরো ফোন নম্বর দিন (যেমন +91…)।
-err_bad_code	এই SMS কোড ভুল বা মেয়াদ শেষ।
-err_generic	কিছু একটা ভুল হয়েছে।
-acct_no_email	(ইমেইল নেই)
-acct_email_verified	ইমেইল যাচাই হয়েছে
-acct_email_unverified	ইমেইল এখনো যাচাই হয়নি — আপনার ইনবক্স দেখুন
-acct_phone_signed_in	ফোন দিয়ে সাইন ইন করা
-acct_you_are_in	আপনি সাইন ইন করেছেন।
-acct_verify_sent	যাচাইয়ের ইমেইল পাঠানো হয়েছে — আপনার ইনবক্স দেখুন
 notfound_title	পাতা পাওয়া যায়নি — Ghal Bol
 notfound_h1	পাতা পাওয়া যায়নি
 notfound_body	এই ঠিকানায় কিছু নেই। আমন্ত্রণ লিঙ্ক এমন দেখায়: ghalbol.com/connect/… — পুরোটা কপি হয়েছে কিনা দেখুন।
-acct_auth_timeout	সাইন-ইনের পরিষেবার সঙ্গে যোগাযোগ করা যায়নি। আপনার ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি রিফ্রেশ করুন।
-acct_sms_expired	এসএমএস সেশনের মেয়াদ শেষ — নতুন কোড চান।
 lang_search_placeholder	{n}টি ভাষায় খুঁজুন…
 lang_search_label	ভাষা খুঁজুন
 lang_no_match	কিছু মেলেনি

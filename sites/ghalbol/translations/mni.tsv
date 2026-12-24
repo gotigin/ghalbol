@@ -6,18 +6,14 @@ nav_messenger	ꯃꯦꯁꯦꯟꯖꯔ
 nav_linux	Linux
 privacy	ꯄ꯭ꯔꯥꯏꯚꯦꯁꯤ
 nav_play	Play Store
-login	ꯂꯣꯒꯏꯟ
 play	Play
 home	ꯌꯨꯝ
-account	ꯑꯦꯀꯥꯎꯟꯠ
-logout	ꯁꯥꯏꯟ ꯑꯥꯎꯠ
 terms	ꯆꯠꯅꯕꯤꯁꯤꯡ
 support	ꯉꯥꯛꯊꯣꯛꯄ
 data_deletion	ꯗꯦꯇꯥ ꯃꯨꯠꯊꯠꯄ
 cancellation	ꯇꯣꯛꯄꯒꯤ ꯆꯠꯅꯕꯤ
 about	ꯃꯇꯥꯡꯗ
 back_home	ꯌꯨꯝꯗ ꯍꯜꯂꯛꯄꯤꯌꯨ
-anonymous	ꯃꯃꯤꯡ ꯂꯩꯇꯕ
 home_title	Ghal Bol — ꯉꯥꯛꯊꯣꯛꯄꯒꯤ ꯃꯦꯁꯦꯟꯖꯔ
 hero_title	ꯅꯍꯥꯛꯀꯤ ꯉꯥꯛꯊꯣꯛꯄꯒꯤ ꯋꯥꯔꯤ.
 hero_lede	1:1 ꯏꯕ ꯑꯃꯁꯨꯡ ꯈꯣꯟꯖꯦꯜ/ꯚꯤꯗꯤꯑꯣ ꯀꯣꯜ — ꯐꯣꯟ ꯅꯝꯕꯔ ꯂꯩꯇꯦ, ꯀꯤ ꯑꯃꯁꯨꯡ ꯀꯣꯄꯤ ꯅꯍꯥꯛꯀꯤ ꯗꯤꯚꯥꯏꯁꯇ.
@@ -26,24 +22,21 @@ cta_play	Play ꯗ ꯂꯧꯕꯤꯌꯨ
 hero_alt	Ghal Bol: ꯑꯆꯨꯝꯕ ꯃꯇꯝꯗ, ꯅꯤꯖ, ꯗꯤꯚꯥꯏꯁꯗꯒꯤ ꯗꯤꯚꯥꯏꯁꯇ ꯄꯥꯎ ꯑꯃꯁꯨꯡ ꯀꯣꯜ
 product_eyebrow	ꯄ꯭ꯔꯣꯗꯛꯇ
 product_title	Ghal Bol ꯃꯦꯁꯦꯟꯖꯔ
-product_lead	Ghal Bol ꯕ꯭ꯔꯥꯟꯗꯒꯤ ꯃꯈꯥꯗ ꯊꯣꯔꯛꯄ ꯄ꯭ꯔꯣꯗꯛꯇ — ꯗꯤꯚꯥꯏꯁꯗꯒꯤ ꯗꯤꯚꯥꯏꯁꯇ ꯉꯥꯛꯊꯣꯛꯄꯒꯤ ꯏꯕ, ꯌꯧꯔꯛꯄ ꯑꯃꯁꯨꯡ ꯄꯥꯕꯒꯤ ꯔꯁꯤꯗ, ꯑꯃꯁꯨꯡ ꯑꯣꯟꯂꯥꯏꯟ ꯃꯔꯨꯞꯁꯤꯡꯒꯤ ꯃꯔꯛꯇ ꯂꯣꯏꯁꯤꯟ ꯈꯣꯟꯖꯦꯜ/ꯚꯤꯗꯤꯑꯣ ꯀꯣꯜ. ꯃꯤꯌꯥꯝ ꯑꯦꯞ ꯃꯃꯤꯡ Ghal Bol (com.ghalbol) ꯅꯤ.
 feat_e2e_title	ꯃꯄꯥꯟꯗꯒꯤ ꯃꯄꯥꯟ ꯋꯥꯔꯤ
 feat_e2e_body	ꯄꯥꯎ ꯅꯍꯥꯛꯀꯤ ꯗꯤꯚꯥꯏꯁꯇ ꯁꯤꯜ ꯇꯧꯏ. ꯌꯧꯔꯛꯄ ꯄꯦꯇꯤꯅ ꯐꯪꯕ ꯃꯤꯑꯣꯏꯅ ꯌꯥꯔꯤꯐꯥꯑꯣꯕ ꯎꯕ ꯉꯝꯗꯕ ꯉꯥꯛꯊꯣꯛꯄꯒꯤ ꯏꯕ ꯈꯛꯇ ꯊꯝꯃꯤ.
 feat_call_title	ꯈꯣꯟꯖꯦꯜ ꯑꯃꯁꯨꯡ ꯚꯤꯗꯤꯑꯣ ꯀꯣꯜ
-feat_call_body	ꯀꯣꯜ ꯌꯥꯕ ꯃꯇꯝꯗ LAN ꯗ ꯗꯤꯚꯥꯏꯁꯗꯒꯤ ꯗꯤꯚꯥꯏꯁꯇ ꯌꯥꯎꯏ, ꯅꯠꯔꯕꯗꯤ ꯃꯤꯗꯤꯌꯥ ꯀꯩꯗꯧꯅꯨꯡꯗ ꯍꯥꯡꯗꯣꯛꯇꯕ ꯑꯄꯤꯛꯄ ꯃꯄꯨꯡ ꯐꯥꯕ ꯊꯣꯡ ꯑꯃꯒꯤ ꯈꯨꯠꯊꯥꯡꯗ.
+feat_call_body	ꯀꯣꯜ ꯌꯥꯕ ꯃꯇꯝꯗ ꯗꯤꯚꯥꯏꯁꯗꯒꯤ ꯗꯤꯚꯥꯏꯁꯇ ꯌꯥꯎꯏ, ꯅꯠꯔꯕꯗꯤ ꯃꯤꯗꯤꯌꯥ ꯀꯩꯗꯧꯅꯨꯡꯗ ꯍꯥꯡꯗꯣꯛꯇꯕ ꯑꯄꯤꯛꯄ ꯃꯄꯨꯡ ꯐꯥꯕ ꯊꯣꯡ ꯑꯃꯒꯤ ꯈꯨꯠꯊꯥꯡꯗ.
 feat_id_title	ꯗꯤꯚꯥꯏꯁꯀꯤ ꯃꯁꯥꯒꯤ ꯃꯃꯤꯡ
 feat_id_body	ꯏꯟꯁ꯭ꯇꯣꯜ ꯈꯨꯗꯤꯡꯃꯛꯅ ꯂꯣꯏꯁꯤꯟ ꯀ꯭ꯔꯤꯞꯇꯣ ꯃꯃꯤꯡ ꯁꯦꯝꯃꯤ. QR ꯅꯠꯔꯒꯥ ꯂꯤꯡꯛꯅ ꯀꯧꯕ — ꯐꯣꯟ ꯅꯝꯕꯔ ꯅꯠꯔꯒꯥ ꯁꯣꯁꯤꯑꯦꯜ ꯂꯣꯒꯏꯟ ꯂꯩꯇꯦ.
 cta_google_play	Google Play
 cta_linux_dl	Linux ꯗꯥꯎꯟꯂꯣꯗ
 invite_eyebrow	Ghal Bol · ꯀꯧꯕꯁꯤꯡ
 invite_band_title	ꯑꯃꯠꯇ ꯁ꯭ꯀꯦꯟ ꯇꯧꯕꯤꯌꯨ. ꯑꯣꯟꯂꯥꯏꯟ ꯑꯣꯏꯔꯛꯄ ꯃꯇꯝꯗ ꯌꯥꯎꯕꯤꯌꯨ.
-invite_lead	ꯃꯒꯨꯟ ꯍꯣꯁ꯭ꯠ QR ꯁ꯭ꯀꯦꯟ ꯇꯧꯏ (ꯅꯠꯔꯒꯥ ꯀꯧꯕ ꯂꯤꯡꯛ ꯍꯥꯡꯗꯣꯛꯏ). ꯃꯒꯨꯟ ꯍꯣꯁ꯭ꯠꯀꯤ ꯃꯤꯌꯥꯝ ꯀꯤ ꯊꯝꯃꯤ ꯑꯃꯁꯨꯡ ꯗꯥꯏꯜ ꯇꯧꯏ. ꯑꯅꯤꯃꯛꯀꯤ QR ꯀꯩꯗꯧꯅꯨꯡꯗ ꯃꯊꯧ ꯇꯥꯗꯦ.
 invite_step1	Ghal Bol ꯀꯧꯕꯗꯒꯤ ꯅꯍꯥꯛꯀꯤ https://ghalbol.com/connect/… ꯂꯤꯡꯛ ꯅꯠꯔꯒꯥ QR ꯁꯦꯌꯔ ꯇꯧꯕꯤꯌꯨ.
 invite_step2	ꯃꯈꯣꯏꯅ ꯃꯁꯤ Ghal Bol ꯗ ꯍꯥꯡꯗꯣꯛꯏ (ꯅꯠꯔꯒꯥ ꯍꯧꯖꯤꯛꯀꯤ ꯃꯃꯥꯡꯗ Play / Linux ꯗꯒꯤ ꯏꯟꯁ꯭ꯇꯣꯜ ꯇꯧꯏ).
-invite_step3	ꯑꯅꯤꯃꯛ ꯌꯧꯔꯛꯄ ꯃꯇꯝꯗ ꯋꯥꯔꯤ ꯑꯃꯁꯨꯡ ꯀꯣꯜ ꯌꯥꯎꯏ — ꯀꯣꯜꯒꯤꯗꯃꯛ LAN ꯑꯃꯁꯨꯡ WAN ꯂꯝ ꯃꯇꯝ ꯑꯃꯗ ꯆꯠꯂꯤ.
+invite_step3	ꯑꯅꯤꯃꯛ ꯌꯧꯔꯛꯄ ꯃꯇꯝꯗ ꯋꯥꯔꯤ ꯑꯃꯁꯨꯡ ꯀꯣꯜ ꯌꯥꯎꯏ.
 plat_eyebrow	Ghal Bol · ꯄ꯭ꯂꯦꯠꯐꯣꯔꯝ
 plat_title	ꯉꯁꯤ Android ꯑꯃꯁꯨꯡ Linux
-plat_lead	Windows ꯄꯦꯀꯦꯖ ꯀꯥꯡꯂꯨꯞ ꯑꯃꯒꯤ ꯊꯕꯛ ꯃꯐꯝꯗꯒꯤ ꯁꯦꯝꯃꯤ. ꯁꯥꯏꯠ ꯑꯁꯤꯒꯤ ꯃꯤꯌꯥꯝ ꯗꯥꯎꯟꯂꯣꯗ Linux ꯗꯦꯁ꯭ꯛꯇꯣꯞ ꯕꯟꯗꯜꯅꯤ. Android Google Play ꯗ com.ghalbol ꯍꯥꯏꯅ ꯊꯣꯔꯛꯏ.
 plat_android	Android
 plat_android_body	Play ꯗꯒꯤ Ghal Bol ꯏꯟꯁ꯭ꯇꯣꯜ ꯇꯧꯕꯤꯌꯨ. ꯆꯦꯛꯁꯤꯟꯔꯕ App Links ꯀꯧꯕ ꯌꯥꯕ ꯃꯇꯝꯗ ꯁꯤꯗ ꯑꯦꯞꯇ ꯍꯥꯡꯗꯣꯛꯏ.
 cta_open_play	Play Store ꯍꯥꯡꯗꯣꯛꯄꯤꯌꯨ
@@ -70,51 +63,9 @@ copy_done	{label} ꯀꯣꯄꯤ ꯇꯧꯈ꯭ꯔꯦ
 copy_prompt	ꯃꯁꯤꯒꯤ {label} ꯀꯣꯄꯤ ꯇꯧꯕꯤꯌꯨ
 label_web	ꯋꯦꯕ ꯂꯤꯡꯛ
 label_app	ꯑꯦꯞ ꯂꯤꯡꯛ
-acct_page_title	ꯑꯦꯀꯥꯎꯟꯠ — Ghal Bol
-acct_home_aria	Ghal Bol ꯌꯨꯝ
-acct_nav_aria	ꯃꯔꯨ
-acct_lede	Ghal Bol ꯒꯤꯗꯃꯛ ꯂꯣꯒꯏꯟ ꯇꯧꯕꯤꯌꯨ. ꯃꯄꯨꯡ ꯐꯥꯕ ꯃꯑꯣꯡ — ꯏꯃꯦꯏꯜ, Google, Microsoft, GitHub, ꯅꯠꯔꯒꯥ ꯐꯣꯟ.
-acct_continue_with	ꯏꯃꯦꯏꯜ, ꯄ꯭ꯔꯣꯚꯥꯏꯗꯔ ꯅꯠꯔꯒꯥ ꯐꯣꯅꯅꯥ ꯃꯈꯥ ꯆꯠꯂꯨ꯫
-email	ꯏꯃꯦꯏꯜ
-acct_name_optional	ꯃꯤꯡ (ꯄꯥꯝꯂꯕꯗꯤ)
-acct_password	ꯄꯥꯁꯋꯥꯔꯗ
-acct_continue	ꯃꯈꯥ ꯆꯠꯂꯨ
-acct_or_continue	ꯅꯠꯔꯒꯥ ꯃꯁꯤꯅꯥ ꯃꯈꯥ ꯆꯠꯂꯨ
-acct_federated	ꯐꯦꯗꯔꯦꯇꯦꯗ ꯁꯥꯏꯟ-ꯏꯟ
-acct_phone	ꯐꯣꯟ
-acct_mobile	ꯃꯣꯕꯥꯏꯜ ꯅꯝꯕꯔ
-acct_phone_placeholder	+91…
-acct_send_sms	SMS ꯀꯣꯗ ꯊꯥꯔꯛꯄꯤꯌꯨ
-acct_sms_code	SMS ꯀꯣꯗ
-acct_confirm_code	ꯀꯣꯗ ꯁꯣꯏꯗꯅꯥ ꯇꯧꯕꯤꯌꯨ
-acct_signed_in	ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯔꯦ
-acct_signed_in_as	ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯔꯕ ꯑꯦꯀꯥꯎꯟꯠ
-acct_status_label	ꯐꯤꯚꯝ
-acct_resend_verify	ꯆꯦꯛꯁꯤꯟꯅꯕꯒꯤ ꯏꯃꯦꯏꯜ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯊꯥꯔꯛꯄꯤꯌꯨ
-acct_sign_out	ꯁꯥꯏꯟ ꯑꯥꯎꯠ
-err_invalid_email	ꯆꯨꯝꯕ ꯏꯃꯦꯏꯜ ꯑꯦꯗ꯭ꯔꯦꯁ ꯏꯕꯤꯌꯨ꯫
-err_weak_password	ꯌꯥꯃꯗ꯭ꯔꯕꯗꯥ ꯃꯌꯦꯛ 6 ꯂꯩꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯁꯤꯖꯤꯟꯅꯕꯤꯌꯨ꯫
-err_wrong_password	ꯑꯔꯥꯟꯕ ꯄꯥꯁꯋꯥꯔꯗ꯫
-err_invalid_credential	ꯏꯃꯦꯏꯜ ꯅꯠꯔꯒꯥ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯔꯥꯟꯕꯅꯤ꯫
-err_popup_closed	ꯁꯥꯏꯟ-ꯏꯟ ꯋꯤꯟꯗꯣ ꯊꯤꯡꯖꯤꯜꯂꯦ꯫
-err_cancelled	ꯁꯥꯏꯟ-ꯏꯟ ꯇꯣꯛꯈ꯭ꯔꯦ꯫
-err_unauthorized_domain	ꯗꯣꯃꯦꯟ ꯑꯁꯤ Firebase Auth ꯒꯤꯗꯃꯛ ꯌꯥꯕ ꯄꯤꯗ꯭ꯔꯤ꯫
-err_not_allowed	ꯁꯥꯏꯟ-ꯏꯟꯒꯤ ꯃꯑꯣꯡ ꯑꯗꯨ ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕ ꯍꯥꯡꯗꯣꯛꯂꯃꯗ꯭ꯔꯤ꯫
-err_too_many	ꯍꯣꯠꯅꯕ ꯌꯥꯝꯅꯥ ꯇꯧꯔꯦ꯫ ꯃꯇꯨꯡꯗꯥ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯣꯠꯅꯕꯤꯌꯨ꯫
-err_invalid_phone	ꯂꯩꯕꯥꯛꯀꯤ ꯀꯣꯗ ꯌꯥꯎꯕ ꯃꯄꯨꯡ ꯐꯥꯕ ꯐꯣꯟ ꯅꯝꯕꯔ ꯁꯤꯖꯤꯟꯅꯕꯤꯌꯨ (ꯈꯨꯗꯝ +91…)꯫
-err_bad_code	SMS ꯀꯣꯗ ꯑꯗꯨ ꯑꯔꯥꯟꯕ ꯅꯠꯔꯒꯥ ꯃꯇꯝ ꯂꯣꯏꯔꯦ꯫
-err_generic	ꯀꯔꯤꯒꯨꯝꯕ ꯑꯃꯥ ꯑꯔꯥꯅꯕ ꯊꯣꯛꯂꯦ꯫
-acct_no_email	(ꯏꯃꯦꯏꯜ ꯂꯩꯇꯦ)
-acct_email_verified	ꯏꯃꯦꯏꯜ ꯆꯦꯛꯁꯤꯟꯔꯦ
-acct_email_unverified	ꯏꯃꯦꯏꯜ ꯍꯧꯖꯤꯛ ꯐꯥꯑꯣꯕ ꯆꯦꯛꯁꯤꯟꯗ꯭ꯔꯤ — ꯅꯍꯥꯛꯀꯤ ꯏꯅꯕꯣꯛꯁ ꯌꯦꯡꯕꯤꯌꯨ
-acct_phone_signed_in	ꯐꯣꯅꯅꯥ ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯔꯦ
-acct_you_are_in	ꯅꯍꯥꯛ ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯔꯦ꯫
-acct_verify_sent	ꯆꯦꯛꯁꯤꯟꯅꯕꯒꯤ ꯏꯃꯦꯏꯜ ꯊꯥꯔꯛꯈ꯭ꯔꯦ — ꯏꯅꯕꯣꯛꯁ ꯌꯦꯡꯕꯤꯌꯨ
 notfound_title	ꯂꯃꯥꯏ ꯐꯪꯗ꯭ꯔꯦ — Ghal Bol
 notfound_h1	ꯂꯃꯥꯏ ꯐꯪꯗ꯭ꯔꯦ
 notfound_body	ꯑꯦꯗ꯭ꯔꯦꯁ ꯑꯁꯤꯗ ꯀꯔꯤꯒꯨꯝꯕ ꯂꯩꯇꯦ. ꯀꯧꯕ ꯂꯤꯡꯛ ghalbol.com/connect/… ꯃꯈꯥ ꯆꯠꯅ ꯎꯏ — ꯃꯄꯨꯡ ꯐꯥꯅ ꯀꯣꯄꯤ ꯇꯧꯈꯤꯕ꯭ꯔꯥ ꯌꯦꯡꯕꯤꯌꯨ.
-acct_auth_timeout	ꯁꯥꯏꯟ-ꯏꯟ ꯁꯦꯕꯥꯁꯤꯡꯒꯥ ꯁꯝꯅꯕ ꯉꯝꯗꯦ꯫ ꯅꯍꯥꯛꯀꯤ ꯏꯟꯇꯔꯅꯦꯠ ꯁꯝꯅꯕ ꯌꯦꯡꯗꯨꯅꯥ ꯂꯃꯥꯏ ꯑꯁꯤ ꯑꯅꯧꯕ ꯑꯣꯏꯍꯟꯕꯤꯌꯨ꯫
-acct_sms_expired	ꯑꯦꯁꯑꯦꯝꯑꯦꯁ ꯁꯦꯁꯟ ꯂꯣꯏꯈ꯭ꯔꯦ — ꯀꯣꯗ ꯑꯅꯧꯕꯥ ꯍꯥꯌꯖꯧ꯫
 lang_search_placeholder	ꯂꯣꯟ {n} ꯊꯤꯕꯤꯌꯨ…
 lang_search_label	ꯂꯣꯟ ꯊꯤꯕꯤꯌꯨ
 lang_no_match	ꯃꯥꯟꯅꯕ ꯑꯃꯠꯇꯥ ꯂꯩꯇꯦ

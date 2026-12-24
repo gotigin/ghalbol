@@ -6,18 +6,14 @@ nav_messenger	Iraka
 nav_linux	Linux
 privacy	Fiainana manokana
 nav_play	Play Store
-login	Hiditra
 play	Play
 home	Fandraisana
-account	Kaonty
-logout	Hivoaka
 terms	Fepetra
 support	Fanohanana
 data_deletion	Famafana angona
 cancellation	Fanafoanana
 about	Momba anay
 back_home	Hiverina any amin'ny fandraisana
-anonymous	Tsy fantatra anarana
 home_title	Ghal Bol — iraka miafina
 hero_title	Resaka miafina anao.
 hero_lede	Soratra sy antso feo/horonan-tsary 1:1 — tsy misy laharan-telefaona, fanalahidy sy soratra ao amin'ny fitaovanao.
@@ -26,24 +22,21 @@ cta_play	Alao ao amin'ny Play
 hero_alt	Ghal Bol: amin'ny fotoana tena izy, manokana, hafatra sy antso avy amin'ny fitaovana mankany amin'ny fitaovana
 product_eyebrow	Vokatra
 product_title	Iraka Ghal Bol
-product_lead	Ny vokatra mivoaka eo ambanin'ny marika Ghal Bol — soratra miafina avy amin'ny fitaovana mankany amin'ny fitaovana, fanamarinana fandefasana sy famakiana, ary antso feo sy horonan-tsary teratany eo amin'ireo an-tserasera. Ny anaran'ny fampiharana ho an'ny besinimaro dia Ghal Bol (com.ghalbol).
 feat_e2e_title	Resaka hatramin'ny farany
 feat_e2e_body	Voaisy tombo-kase ao amin'ny fitaovanao ny hafatra. Ny boaty fandefasana dia mitana soratra miafina tsy mazava fotsiny mandra-panamarinana ny mpandray.
 feat_call_title	Antso feo sy horonan-tsary
-feat_call_body	Mifandray avy amin'ny fitaovana mankany amin'ny fitaovana amin'ny LAN ny antso rehefa azo atao, raha tsy izany dia amin'ny alalan'ny tetezana fandrindrana maivana izay tsy manala ny miafina amin'ny haino aman-jery.
+feat_call_body	Mifandray avy amin'ny fitaovana mankany amin'ny fitaovana ny antso rehefa azo atao, raha tsy izany dia amin'ny alalan'ny tetezana fandrindrana maivana izay tsy manala ny miafina amin'ny haino aman-jery.
 feat_id_title	Maha-izy ny fitaovana
 feat_id_body	Ny fametrahana tsirairay dia mamorona maha-izy miafina eo an-toerana. Asao amin'ny QR na rohy — tsy misy laharan-telefaona ary tsy misy fidirana sosialy.
 cta_google_play	Google Play
 cta_linux_dl	Fisintonana Linux
 invite_eyebrow	Ghal Bol · Fanasana
 invite_band_title	Scanina indray mandeha. Mifandraisa rehefa an-tserasera ianao.
-invite_lead	Ny vahiny dia manara-maso ny QR an'ny mpampiantrano (na manokatra rohy fanasana). Ny vahiny dia mitahiry ny fanalahidin'ny besinimaro an'ny mpampiantrano ary miantso. Tsy ilaina mihitsy ny QR amin'ny andaniny roa.
 invite_step1	Zarao ny rohy https://ghalbol.com/connect/… na ny QR avy amin'ny Fanasana ao amin'ny Ghal Bol.
 invite_step2	Sokafan'izy ireo ao amin'ny Ghal Bol izany (na apetrany aloha avy amin'ny Play / Linux).
-invite_step3	Rehefa tratra izy roa, mifandray ny resaka sy ny antso — ho an'ny antso dia miara-mandeha ny lalana LAN sy WAN.
+invite_step3	Rehefa tratra izy roa, mifandray ny resaka sy ny antso.
 plat_eyebrow	Ghal Bol · Lampihazo
 plat_title	Android sy Linux anio
-plat_lead	Ny fonosana Windows dia namboarina avy amin'ny toeram-piasana iray ihany. Ny fisintonana ho an'ny besinimaro ato amin'ity tranokala ity dia ny fonosana birao Linux; Android dia mivoaka ao amin'ny Google Play ho com.ghalbol.
 plat_android	Android
 plat_android_body	Apetraho ny Ghal Bol avy amin'ny Play. Ny App Links voamarina dia manokatra ny fanasana mivantana ao amin'ny fampiharana rehefa azo atao.
 cta_open_play	Sokafy ny Play Store
@@ -70,51 +63,9 @@ copy_done	{label} voadika
 copy_prompt	Adikao ity {label} ity
 label_web	Rohy tranonkala
 label_app	Rohy fampiharana
-acct_page_title	Kaonty — Ghal Bol
-acct_home_aria	Fandraisana Ghal Bol
-acct_nav_aria	Voalohany
-acct_lede	Midira ho an'ny Ghal Bol. Safidy feno — mailaka, Google, Microsoft, GitHub, na finday.
-acct_continue_with	Tohizo amin’ny mailaka, mpamatsy na finday.
-email	Mailaka
-acct_name_optional	Anarana (tsy voatery)
-acct_password	Tenimiafina
-acct_continue	Tohizo
-acct_or_continue	na tohizo amin’ny
-acct_federated	Fidirana mitambatra
-acct_phone	Finday
-acct_mobile	Laharan’ny finday
-acct_phone_placeholder	+91…
-acct_send_sms	Alefaso ny kaody SMS
-acct_sms_code	Kaody SMS
-acct_confirm_code	Hamafiso ny kaody
-acct_signed_in	Tafiditra
-acct_signed_in_as	Tafiditra amin’ny anarana
-acct_status_label	Toe-javatra
-acct_resend_verify	Avereno alefa ny mailaka fanamarinana
-acct_sign_out	Hivoaka
-err_invalid_email	Ampidiro adiresy mailaka manan-kery.
-err_weak_password	Ampiasao tenimiafina misy tarehin-tsoratra 6 farafahakeliny.
-err_wrong_password	Diso ny tenimiafina.
-err_invalid_credential	Diso ny mailaka na ny tenimiafina.
-err_popup_closed	Nakatona ny varavarankelin’ny fidirana.
-err_cancelled	Nofoanana ny fidirana.
-err_unauthorized_domain	Tsy nahazo alalana ho an’ny Firebase Auth ity sehatra ity.
-err_not_allowed	Mbola tsy alefa io fomba fidirana io.
-err_too_many	Andrana be loatra. Andramo indray any aoriana.
-err_invalid_phone	Ampiasao ny laharana finday feno miaraka amin’ny kaodin’ny firenena (ohatra +91…).
-err_bad_code	Diso na lany daty io kaody SMS io.
-err_generic	Nisy zavatra tsy nety.
-acct_no_email	(tsy misy mailaka)
-acct_email_verified	Voamarina ny mailaka
-acct_email_unverified	Mbola tsy voamarina ny mailaka — jereo ny boaty fandraisanao
-acct_phone_signed_in	Tafiditra tamin’ny finday
-acct_you_are_in	Tafiditra ianao.
-acct_verify_sent	Nalefa ny mailaka fanamarinana — jereo ny boaty fandraisanao
 notfound_title	Tsy hita ny pejy — Ghal Bol
 notfound_h1	Tsy hita ny pejy
 notfound_body	Tsy misy na inona na inona amin'ity adiresy ity. Ny rohy fanasana dia toy ny ghalbol.com/connect/… — jereo raha voadika manontolo.
-acct_auth_timeout	Tsy tratra ny serivisy fidirana. Hamarino ny fifandraisanao amin’ny internet ary avaozy ny pejy.
-acct_sms_expired	Tapitra ny session SMS — angataho kaody vaovao.
 lang_search_placeholder	Karohy amin’ny fiteny {n}…
 lang_search_label	Karohy fiteny
 lang_no_match	Tsy misy mifanaraka
