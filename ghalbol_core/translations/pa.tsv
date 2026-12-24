@@ -190,7 +190,6 @@ notify_update_body	ਅੱਪਡੇਟ ਨੇ Ghal Bol ਬੰਦ ਕਰ ਦਿੱ
 biometric_prompt_title	Ghal Bol ਅਨਲਾਕ ਕਰੋ
 biometric_prompt_subtitle	ਬਾਇਓਮੈਟ੍ਰਿਕਸ ਨਾਲ ਪੁਸ਼ਟੀ ਕਰੋ
 biometric_use_password	ਪਾਸਵਰਡ ਵਰਤੋ
-fmt_error_detail	{reason} ({detail})
 err_camera	ਕੈਮਰਾ ਵਰਤਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।
 err_video	ਵੀਡੀਓ ਭੇਜੀ ਜਾਂ ਦਿਖਾਈ ਨਹੀਂ ਜਾ ਸਕੀ।
 err_sound	ਆਵਾਜ਼ ਰਿਕਾਰਡ ਜਾਂ ਚਲਾਈ ਨਹੀਂ ਜਾ ਸਕੀ।
@@ -266,6 +265,7 @@ msg_empty_picture	ਤਸਵੀਰ ਖਾਲੀ ਹੈ।
 msg_file_path_not_allowed	ਇਸ ਫ਼ਾਈਲ ਪਾਥ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ।
 msg_chosen_file_too_large	ਚੁਣੀ ਗਈ ਫ਼ਾਈਲ {mb} MB ਤੋਂ ਵੱਡੀ ਹੈ
 msg_file_queued	ਫ਼ਾਈਲ ਕਤਾਰ ਵਿੱਚ ਹੈ
+msg_no_app_for_file	ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਇਸ ਫ਼ਾਈਲ ਨੂੰ ਖੋਲ੍ਹਣ ਵਾਲੀ ਕੋਈ ਐਪ ਨਹੀਂ ਹੈ।
 msg_downloading	ਡਾਊਨਲੋਡ ਹੋ ਰਹੀ ਹੈ
 msg_resent	ਦੁਬਾਰਾ ਭੇਜਿਆ
 msg_opened	ਖੋਲ੍ਹਿਆ

@@ -190,7 +190,6 @@ notify_update_body	नवीकरणेन Ghal Bol पिहितम्। �
 biometric_prompt_title	Ghal Bol अनलॉक करोतु
 biometric_prompt_subtitle	बायोमेट्रिक-द्वारा पुष्टिं करोतु
 biometric_use_password	गुप्तशब्दम् उपयुङ्क्ताम्
-fmt_error_detail	{reason} ({detail})
 err_camera	कैमरायाः उपयोगः कर्तुं न शक्यते स्म।
 err_video	चलचित्रं प्रेषयितुं दर्शयितुं वा न शक्यते स्म।
 err_sound	ध्वनिः अभिलेखयितुं वादयितुं वा न शक्यते स्म।
@@ -266,6 +265,7 @@ msg_empty_picture	चित्रं रिक्तम् अस्ति।
 msg_file_path_not_allowed	तस्याः सञ्चिकायाः मार्गः अनुमतः नास्ति।
 msg_chosen_file_too_large	चिता सञ्चिका {mb} MB तः बृहत्तरा अस्ति
 msg_file_queued	सञ्चिका पङ्क्तौ स्थापिता
+msg_no_app_for_file	अस्मिन् उपकरणे एतां सञ्चिकाम् उद्घाटयितुं समर्थः अनुप्रयोगः नास्ति।
 msg_downloading	अवारोप्यते
 msg_resent	पुनः प्रेषितम्
 msg_opened	उद्घाटितम्

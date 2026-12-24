@@ -205,8 +205,7 @@ biometric_prompt_title	Ghal Bol-ის განბლოკვა
 biometric_prompt_subtitle	დაადასტურეთ ბიომეტრიით
 biometric_use_password	პაროლის გამოყენება
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	კამერის გამოყენება ვერ მოხერხდა.
 err_video	ვიდეოს გაგზავნა ან ჩვენება ვერ მოხერხდა.
 err_sound	ხმის ჩაწერა ან დაკვრა ვერ მოხერხდა.
@@ -284,6 +283,7 @@ msg_empty_picture	სურათი ცარიელია.
 msg_file_path_not_allowed	ფაილის ეს მისამართი დაუშვებელია.
 msg_chosen_file_too_large	არჩეული ფაილი {mb} MB-ზე დიდია
 msg_file_queued	ფაილი რიგშია
+msg_no_app_for_file	ამ მოწყობილობაზე არ არის აპი, რომელსაც ამ ფაილის გახსნა შეუძლია.
 msg_downloading	იტვირთება
 msg_resent	ხელახლა გაიგზავნა
 msg_opened	გაიხსნა

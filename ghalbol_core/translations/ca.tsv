@@ -190,7 +190,6 @@ notify_update_body	L'actualització ha tancat Ghal Bol. Toca aquí per obrir-lo 
 biometric_prompt_title	Desbloqueja Ghal Bol
 biometric_prompt_subtitle	Confirma amb biometria
 biometric_use_password	Fes servir la contrasenya
-fmt_error_detail	{reason} ({detail})
 err_camera	No s'ha pogut fer servir la càmera.
 err_video	No s'ha pogut enviar ni mostrar el vídeo.
 err_sound	No s'ha pogut enregistrar ni reproduir el so.
@@ -266,6 +265,7 @@ msg_empty_picture	La imatge és buida.
 msg_file_path_not_allowed	Aquest camí de fitxer no està permès.
 msg_chosen_file_too_large	El fitxer triat supera els {mb} MB
 msg_file_queued	Fitxer a la cua
+msg_no_app_for_file	Cap aplicació d'aquest dispositiu pot obrir aquest fitxer.
 msg_downloading	S'està baixant
 msg_resent	Reenviat
 msg_opened	Obert

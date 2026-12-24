@@ -205,8 +205,7 @@ biometric_prompt_title	Odomknúť Ghal Bol
 biometric_prompt_subtitle	Potvrďte biometrikou
 biometric_use_password	Použiť heslo
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Fotoaparát sa nedá použiť.
 err_video	Video sa nepodarilo odoslať ani zobraziť.
 err_sound	Zvuk sa nepodarilo nahrať ani prehrať.
@@ -284,6 +283,7 @@ msg_empty_picture	Obrázok je prázdny.
 msg_file_path_not_allowed	Táto cesta k súboru nie je povolená.
 msg_chosen_file_too_large	Vybraný súbor je väčší ako {mb} MB
 msg_file_queued	Súbor v poradí
+msg_no_app_for_file	Žiadna aplikácia v tomto zariadení nedokáže otvoriť tento súbor.
 msg_downloading	Sťahovanie
 msg_resent	Odoslané znova
 msg_opened	Otvorené

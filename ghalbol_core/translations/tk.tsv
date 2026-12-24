@@ -190,7 +190,6 @@ notify_update_body	Täzelenme Ghal Bol-y ýapdy. Ony açmak we gulpuny açmak ü
 biometric_prompt_title	Ghal Bol gulpuny aç
 biometric_prompt_subtitle	Biometriýa bilen tassyklaň
 biometric_use_password	Paroly ulan
-fmt_error_detail	{reason} ({detail})
 err_camera	Kamerany ulanyp bolmady.
 err_video	Wideony iberip ýa-da görkezip bolmady.
 err_sound	Sesi ýazga alyp ýa-da oýnadyp bolmady.
@@ -266,6 +265,7 @@ msg_empty_picture	Surat boş.
 msg_file_path_not_allowed	Bu faýl ýoluna rugsat berilmeýär.
 msg_chosen_file_too_large	Saýlanan faýl {mb} MB-dan uly
 msg_file_queued	Faýl nobata goýuldy
+msg_no_app_for_file	Bu enjamda bu faýly açyp bilýän programma ýok.
 msg_downloading	Ýüklenýär
 msg_resent	Gaýtadan iberildi
 msg_opened	Açyldy

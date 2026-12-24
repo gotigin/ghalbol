@@ -205,8 +205,7 @@ biometric_prompt_title	Ghal Bol ހުޅުވާ
 biometric_prompt_subtitle	ބައިއޯމެޓްރިކްސް އިން ކަށަވަރުކުރޭ
 biometric_use_password	ޕާސްވަރޑް ބޭނުންކުރޭ
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	ކެމެރާ ބޭނުން ނުކުރެވުނު.
 err_video	ވީޑިއޯ ފޮނުވައެއް ނުވަތަ ދައްކައެއް ނުލެވުނު.
 err_sound	އަޑު ރެކޯޑެއް ނުވަތަ ޕްލޭއެއް ނުކުރެވުނު.
@@ -284,6 +283,7 @@ msg_empty_picture	ފޮޓޯ ހުސް.
 msg_file_path_not_allowed	އެ ފައިލް ޕާތަށް ހުއްދައެއް ނެތް.
 msg_chosen_file_too_large	ހޮވި ފައިލް {mb} MB އަށްވުރެ ބޮޑު
 msg_file_queued	ފައިލް ފޮނުވުމަށް ތައްޔާރުކުރެވިއްޖެ
+msg_no_app_for_file	މި ޑިވައިސްގައި މި ފައިލް ހުޅުވޭނެ އެޕެއް ނެތް.
 msg_downloading	ޑައުންލޯޑްކުރަނީ
 msg_resent	އަލުން ފޮނުވިއްޖެ
 msg_opened	ހުޅުވިއްޖެ

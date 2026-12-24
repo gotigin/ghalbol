@@ -205,8 +205,7 @@ biometric_prompt_title	ដោះ​សោ Ghal Bol
 biometric_prompt_subtitle	បញ្ជាក់​ដោយ​ជីវមាត្រ
 biometric_use_password	ប្រើ​ពាក្យ​សម្ងាត់
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	មិន​អាច​ប្រើ​កាមេរ៉ា​បាន​ទេ។
 err_video	មិន​អាច​ផ្ញើ​ឬ​បង្ហាញ​វីដេអូ​បាន​ទេ។
 err_sound	មិន​អាច​ថត​ឬ​ចាក់​សំឡេង​បាន​ទេ។
@@ -284,6 +283,7 @@ msg_empty_picture	រូប​ទទេ។
 msg_file_path_not_allowed	ផ្លូវ​ឯកសារ​នោះ​មិន​ត្រូវ​បាន​អនុញ្ញាត​ទេ។
 msg_chosen_file_too_large	ឯកសារ​ដែល​បាន​ជ្រើស​ធំ​ជាង {mb} MB
 msg_file_queued	ឯកសារ​កំពុង​រង់ចាំ​ក្នុង​ជួរ
+msg_no_app_for_file	គ្មានកម្មវិធីនៅលើឧបករណ៍នេះដែលអាចបើកឯកសារនេះបានទេ។
 msg_downloading	កំពុង​ទាញ​យក
 msg_resent	បាន​ផ្ញើ​ម្ដង​ទៀត
 msg_opened	បាន​បើក

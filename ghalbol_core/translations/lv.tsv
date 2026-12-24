@@ -190,7 +190,6 @@ notify_update_body	Atjauninājums aizvēra Ghal Bol. Pieskarieties šeit, lai to
 biometric_prompt_title	Atbloķēt Ghal Bol
 biometric_prompt_subtitle	Apstipriniet ar biometriju
 biometric_use_password	Izmantot paroli
-fmt_error_detail	{reason} ({detail})
 err_camera	Kameru nevarēja izmantot.
 err_video	Video nevarēja nosūtīt vai parādīt.
 err_sound	Skaņu nevarēja ierakstīt vai atskaņot.
@@ -266,6 +265,7 @@ msg_empty_picture	Attēls ir tukšs.
 msg_file_path_not_allowed	Šis faila ceļš nav atļauts.
 msg_chosen_file_too_large	Izvēlētais fails ir lielāks par {mb} MB
 msg_file_queued	Fails ievietots rindā
+msg_no_app_for_file	Šajā ierīcē nav lietotnes, kas var atvērt šo failu.
 msg_downloading	Lejupielādē
 msg_resent	Nosūtīts vēlreiz
 msg_opened	Atvērts

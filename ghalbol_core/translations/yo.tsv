@@ -205,8 +205,7 @@ biometric_prompt_title	Ṣí Ghal Bol sílẹ̀
 biometric_prompt_subtitle	Jẹ́rìí pẹ̀lú ìka tàbí ojú
 biometric_use_password	Lo ọ̀rọ̀ ìgbaniwọlé
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	A kò lè lo kámẹ́rà náà.
 err_video	A kò lè fi fídíò ránṣẹ́ tàbí fi hàn.
 err_sound	A kò lè gba ohùn sílẹ̀ tàbí dún un.
@@ -284,6 +283,7 @@ msg_empty_picture	Àwòrán náà ṣófo.
 msg_file_path_not_allowed	A kò gba ọ̀nà fáìlì yẹn láàyè.
 msg_chosen_file_too_large	Fáìlì tí o yàn tóbi ju {mb} MB lọ
 msg_file_queued	Fáìlì wà ní ìlà ìdúró
+msg_no_app_for_file	Kò sí áàpù lórí ẹ̀rọ yìí tó lè ṣí fáìlì yìí.
 msg_downloading	Ó ń gbà sílẹ̀
 msg_resent	A ti tún un fi ránṣẹ́
 msg_opened	A ti ṣí i

@@ -205,8 +205,7 @@ biometric_prompt_title	Desbloquear Ghal Bol
 biometric_prompt_subtitle	Confirma con biometría
 biometric_use_password	Usar contraseña
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	No se pudo usar la cámara.
 err_video	No se pudo enviar ni mostrar el video.
 err_sound	No se pudo grabar ni reproducir el sonido.
@@ -284,6 +283,7 @@ msg_empty_picture	La imagen está vacía.
 msg_file_path_not_allowed	Esa ruta de archivo no está permitida.
 msg_chosen_file_too_large	El archivo elegido supera los {mb} MB
 msg_file_queued	Archivo en cola
+msg_no_app_for_file	Ninguna aplicación de este dispositivo puede abrir este archivo.
 msg_downloading	Descargando
 msg_resent	Reenviado
 msg_opened	Abierto

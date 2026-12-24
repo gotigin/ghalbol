@@ -205,8 +205,7 @@ biometric_prompt_title	Sokafy ny Ghal Bol
 biometric_prompt_subtitle	Hamafiso amin'ny dian-tanana na tarehy
 biometric_use_password	Ampiasao ny teny miafina
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Tsy azo nampiasaina ny fakan-tsary.
 err_video	Tsy azo nalefa na naseho ny horonan-tsary.
 err_sound	Tsy azo noraketina na nalefa ny feo.
@@ -284,6 +283,7 @@ msg_empty_picture	Foana ny sary.
 msg_file_path_not_allowed	Tsy azo ampiasaina io lalan-drakitra io.
 msg_chosen_file_too_large	Mihoatra ny {mb} MB ny rakitra nofidiana
 msg_file_queued	Miandry ho alefa ny rakitra
+msg_no_app_for_file	Tsy misy app eto amin'ity fitaovana ity afaka manokatra ity rakitra ity.
 msg_downloading	Maka
 msg_resent	Nalefa indray
 msg_opened	Nosokafana

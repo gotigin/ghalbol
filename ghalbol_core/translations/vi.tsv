@@ -205,8 +205,7 @@ biometric_prompt_title	Mở khóa Ghal Bol
 biometric_prompt_subtitle	Xác nhận bằng sinh trắc học
 biometric_use_password	Dùng mật khẩu
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Không thể dùng camera.
 err_video	Không thể gửi hoặc hiển thị video.
 err_sound	Không thể ghi hoặc phát âm thanh.
@@ -284,6 +283,7 @@ msg_empty_picture	Ảnh trống.
 msg_file_path_not_allowed	Đường dẫn tệp đó không được phép.
 msg_chosen_file_too_large	Tệp đã chọn lớn hơn {mb} MB
 msg_file_queued	Tệp đang chờ gửi
+msg_no_app_for_file	Không có ứng dụng nào trên thiết bị này mở được tệp này.
 msg_downloading	Đang tải xuống
 msg_resent	Đã gửi lại
 msg_opened	Đã mở

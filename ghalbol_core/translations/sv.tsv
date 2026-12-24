@@ -205,8 +205,7 @@ biometric_prompt_title	Lås upp Ghal Bol
 biometric_prompt_subtitle	Bekräfta med biometri
 biometric_use_password	Använd lösenord
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kameran kunde inte användas.
 err_video	Video kunde inte skickas eller visas.
 err_sound	Ljud kunde inte spelas in eller spelas upp.
@@ -284,6 +283,7 @@ msg_empty_picture	Bilden är tom.
 msg_file_path_not_allowed	Den filsökvägen är inte tillåten.
 msg_chosen_file_too_large	Den valda filen är större än {mb} MB
 msg_file_queued	Filen står i kö
+msg_no_app_for_file	Ingen app på den här enheten kan öppna den här filen.
 msg_downloading	Laddar ner
 msg_resent	Skickat igen
 msg_opened	Öppnad

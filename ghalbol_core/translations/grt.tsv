@@ -205,8 +205,7 @@ biometric_prompt_title	Ghal Bol-ni tala ka·bo
 biometric_prompt_subtitle	Jakskil ba mikkang-chi bebe ka·bo
 biometric_use_password	Password ba·ra·bo
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Camera-ko ba·ra·na man·jaha.
 err_video	Video-ko watatna ba mesokna man·jaha.
 err_sound	Ku·rang-ko record ka·na ba bajina man·jaha.
@@ -284,6 +283,7 @@ msg_empty_picture	Sawi-o maiba dongja.
 msg_file_path_not_allowed	Uan file path-ko ka·na on·ja.
 msg_chosen_file_too_large	Segipa file-a {mb} MB-oni dal·bata
 msg_file_queued	File watatna sanenga
+msg_no_app_for_file	Ia device-o ia file-ko oprina man·gipa app dongja.
 msg_downloading	Download ka·enga
 msg_resent	Gimik watataha
 msg_opened	Ka·aha

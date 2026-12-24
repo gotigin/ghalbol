@@ -205,8 +205,7 @@ biometric_prompt_title	Iftaħ Ghal Bol
 biometric_prompt_subtitle	Ikkonferma bil-bijometrika
 biometric_use_password	Uża l-password
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Il-kamera ma setgħetx tintuża.
 err_video	Il-vidjo ma setax jintbagħat jew jintwera.
 err_sound	Il-ħoss ma setax jiġi rrekordjat jew jindaqq.
@@ -284,6 +283,7 @@ msg_empty_picture	L-istampa hija vojta.
 msg_file_path_not_allowed	Dik il-mogħdija tal-fajl mhijiex permessa.
 msg_chosen_file_too_large	Il-fajl magħżul huwa akbar minn {mb} MB
 msg_file_queued	Il-fajl tpoġġa fil-kju
+msg_no_app_for_file	M'hemm l-ebda app fuq dan l-apparat li tista' tiftaħ dan il-fajl.
 msg_downloading	Qed jitniżżel
 msg_resent	Reġa' ntbagħat
 msg_opened	Miftuħ

@@ -205,8 +205,7 @@ biometric_prompt_title	ປົດ​ລັອກ Ghal Bol
 biometric_prompt_subtitle	ຢືນຢັນ​ດ້ວຍ​ຊີວະມິຕິ
 biometric_use_password	ໃຊ້​ລະຫັດຜ່ານ
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	ບໍ່​ສາມາດ​ໃຊ້​ກ້ອງ​ໄດ້
 err_video	ບໍ່​ສາມາດ​ສົ່ງ​ຫຼື​ສະແດງ​ວິດີໂອ​ໄດ້
 err_sound	ບໍ່​ສາມາດ​ບັນທຶກ​ຫຼື​ຫຼິ້ນ​ສຽງ​ໄດ້
@@ -284,6 +283,7 @@ msg_empty_picture	ຮູບ​ຫວ່າງ​ເປົ່າ
 msg_file_path_not_allowed	ບໍ່​ອະນຸຍາດ​ເສັ້ນທາງ​ໄຟລ໌​ນັ້ນ
 msg_chosen_file_too_large	ໄຟລ໌​ທີ່​ເລືອກ​ໃຫຍ່​ກວ່າ {mb} MB
 msg_file_queued	ໄຟລ໌​ຢູ່​ໃນ​ຄິວ
+msg_no_app_for_file	ບໍ່ມີແອັບໃນອຸປະກອນນີ້ທີ່ສາມາດເປີດໄຟລ໌ນີ້ໄດ້.
 msg_downloading	ກຳລັງ​ດາວໂຫຼດ
 msg_resent	ສົ່ງ​ອີກ​ຄັ້ງ​ແລ້ວ
 msg_opened	ເປີດ​ແລ້ວ

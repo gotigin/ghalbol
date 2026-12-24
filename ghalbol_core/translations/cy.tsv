@@ -190,7 +190,6 @@ notify_update_body	Caeodd y diweddariad Ghal Bol. Tapiwch yma i'w agor a'i ddatg
 biometric_prompt_title	Datgloi Ghal Bol
 biometric_prompt_subtitle	Cadarnhewch â biometreg
 biometric_use_password	Defnyddio cyfrinair
-fmt_error_detail	{reason} ({detail})
 err_camera	Doedd dim modd defnyddio'r camera.
 err_video	Doedd dim modd anfon na dangos y fideo.
 err_sound	Doedd dim modd recordio na chwarae'r sain.
@@ -266,6 +265,7 @@ msg_empty_picture	Mae'r llun yn wag.
 msg_file_path_not_allowed	Dydy llwybr y ffeil honno ddim yn cael ei ganiatáu.
 msg_chosen_file_too_large	Mae'r ffeil a ddewiswyd yn fwy na {mb} MB
 msg_file_queued	Ffeil yn y ciw
+msg_no_app_for_file	Nid oes ap ar y ddyfais hon sy'n gallu agor y ffeil hon.
 msg_downloading	Yn llwytho i lawr
 msg_resent	Wedi'i ailanfon
 msg_opened	Wedi'i agor
