@@ -23,6 +23,8 @@ use crate::routes::RouteState;
 #[derive(Clone)]
 pub struct BridgeRegistry {
     inner: Arc<Mutex<BridgeInner>>,
+    /// Callees with an open question for offers, and how many questions.
+    waiting: WaitingCallees,
     max_secs: u64,
     /// Unpaired pending lifetime — short so failed dials do not fill `max_per_peer`
     /// for hours (docs: pairing completes in seconds; session TTL is separate).
@@ -30,6 +32,27 @@ pub struct BridgeRegistry {
     max_bytes: u64,
     max_per_peer: usize,
     idle_secs: u64,
+}
+
+type WaitingCallees = Arc<std::sync::Mutex<HashMap<String, (Arc<Notify>, usize)>>>;
+
+/// One open question for offers. Dropped with the request, also when the client goes away.
+struct OfferWait {
+    waiting: WaitingCallees,
+    callee: String,
+    offered: Arc<Notify>,
+}
+
+impl Drop for OfferWait {
+    fn drop(&mut self) {
+        let mut waiting = self.waiting.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some((_, questions)) = waiting.get_mut(&self.callee) {
+            *questions -= 1;
+            if *questions == 0 {
+                waiting.remove(&self.callee);
+            }
+        }
+    }
 }
 
 struct BridgeInner {
@@ -92,6 +115,7 @@ impl BridgeRegistry {
                 pending: HashMap::new(),
                 active: HashMap::new(),
             })),
+            waiting: WaitingCallees::default(),
             max_secs,
             pending_secs,
             max_bytes,
@@ -107,6 +131,38 @@ impl BridgeRegistry {
     pub async fn purge_expired(&self) {
         let mut g = self.inner.lock().await;
         purge_locked(&mut g);
+    }
+
+    fn wait_for_offers(&self, callee: &str) -> OfferWait {
+        let callee = callee.to_ascii_lowercase();
+        let mut waiting = self.waiting.lock().unwrap_or_else(|e| e.into_inner());
+        let (offered, questions) = waiting.entry(callee.clone()).or_default();
+        *questions += 1;
+        OfferWait { waiting: Arc::clone(&self.waiting), callee, offered: Arc::clone(offered) }
+    }
+
+    fn tell_waiting(&self, callee: &str) {
+        let waiting = self.waiting.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some((offered, _)) = waiting.get(&callee.to_ascii_lowercase()) {
+            offered.notify_waiters();
+        }
+    }
+
+    async fn offers_for(&self, callee: &str, connect_url: &str) -> Vec<BridgePendingItem> {
+        self.purge_expired().await;
+        let g = self.inner.lock().await;
+        g.pending
+            .values()
+            .filter(|b| same_party(&b.callee_wire, callee))
+            .take(MAX_BRIDGE_PENDING_RESPONSE)
+            .map(|b| BridgePendingItem {
+                bridge_id: b.bridge_id.clone(),
+                call_id: b.call_id.clone(),
+                caller_identity_wire: b.caller_wire.clone(),
+                token: b.callee_token.clone(),
+                connect_url: connect_url.to_string(),
+            })
+            .collect()
     }
 
     /// Drop stale unpaired entries for this caller so a new invite can proceed
@@ -253,6 +309,9 @@ pub(crate) const MAX_TOTAL_PENDING_BRIDGES: usize = 4_096;
 /// Max items returned per callee poll (many callers must not blow JSON).
 pub(crate) const MAX_BRIDGE_PENDING_RESPONSE: usize = 32;
 
+/// Below the 60 seconds after which nginx gives up on an answer.
+const MAX_PENDING_WAIT_SECS: u64 = 50;
+
 pub(crate) const MAX_CALL_ID_LEN: usize = 128;
 
 /// Bounds half-open and paired relay rows (pending has its own cap).
@@ -393,6 +452,9 @@ pub struct BridgePendingItem {
 #[derive(Serialize)]
 pub struct BridgePendingResponse {
     pub pending: Vec<BridgePendingItem>,
+    /// Nothing came in the whole time that the client let the question stay open, so it can ask
+    /// again at once.
+    pub waited: bool,
 }
 
 pub async fn post_bridge_request(
@@ -429,6 +491,7 @@ pub async fn post_bridge_request(
             return Err(e);
         }
     }
+    registry.tell_waiting(&callee);
     let connect_url = bridge_connect_ws_url(&state.app.config.public_base_url);
     Ok(axum::Json(BridgeRequestResponse {
         bridge_id,
@@ -455,7 +518,9 @@ pub async fn get_bridge_pending(
     headers: HeaderMap,
 ) -> ApiResult<axum::Json<BridgePendingResponse>> {
     // With a session the offers are always the caller's own; the query is for clients without one.
-    let wire = match (state.caller(&headers)?, q.identity_wire) {
+    let caller = state.caller(&headers)?;
+    let signed_in = caller.is_some();
+    let wire = match (caller, q.identity_wire) {
         (Some(caller), _) => caller,
         (None, Some(raw)) => {
             check_identity_param_len(&raw)?;
@@ -470,29 +535,33 @@ pub async fn get_bridge_pending(
         }
     }
     let registry = state.app.bridge.clone();
-    registry.purge_expired().await;
     let connect_url = bridge_connect_ws_url(&state.app.config.public_base_url);
-    let g = registry.inner.lock().await;
-    let w = wire.to_ascii_lowercase();
-    let pending: Vec<BridgePendingItem> = g
-        .pending
-        .values()
-        .filter(|b| b.callee_wire.to_ascii_lowercase() == w)
-        .take(MAX_BRIDGE_PENDING_RESPONSE)
-        .map(|b| BridgePendingItem {
-            bridge_id: b.bridge_id.clone(),
-            call_id: b.call_id.clone(),
-            caller_identity_wire: b.caller_wire.clone(),
-            token: b.callee_token.clone(),
-            connect_url: connect_url.clone(),
-        })
-        .collect();
-    Ok(axum::Json(BridgePendingResponse { pending }))
+    let wait = Duration::from_secs(q.wait.unwrap_or(0).min(MAX_PENDING_WAIT_SECS));
+    if !signed_in || wait.is_zero() {
+        let pending = registry.offers_for(&wire, &connect_url).await;
+        return Ok(axum::Json(BridgePendingResponse { pending, waited: false }));
+    }
+    let question = registry.wait_for_offers(&wire);
+    let until = tokio::time::Instant::now() + wait;
+    loop {
+        // Listens from here on, so an offer that comes in while we look is not missed.
+        let mut offered = std::pin::pin!(question.offered.notified());
+        offered.as_mut().enable();
+        let pending = registry.offers_for(&wire, &connect_url).await;
+        if !pending.is_empty() {
+            return Ok(axum::Json(BridgePendingResponse { pending, waited: false }));
+        }
+        if tokio::time::timeout_at(until, offered).await.is_err() {
+            return Ok(axum::Json(BridgePendingResponse { pending, waited: true }));
+        }
+    }
 }
 
 #[derive(Deserialize)]
 pub struct BridgePendingQuery {
     pub identity_wire: Option<String>,
+    /// Seconds that the question may stay open until there is an offer. Needs a session.
+    pub wait: Option<u64>,
 }
 
 pub async fn ws_bridge_connect(
@@ -760,12 +829,25 @@ mod tests {
                 pending: HashMap::new(),
                 active: HashMap::new(),
             })),
+            waiting: WaitingCallees::default(),
             max_secs: 3600,
             pending_secs,
             max_bytes: 0,
             max_per_peer,
             idle_secs: 120,
         }
+    }
+
+    #[test]
+    fn a_question_that_ends_leaves_nothing_behind() {
+        let reg = registry_for_test(4, 90);
+        let first = reg.wait_for_offers("AB");
+        let second = reg.wait_for_offers("ab");
+        assert_eq!(reg.waiting.lock().unwrap().len(), 1);
+        drop(first);
+        assert_eq!(reg.waiting.lock().unwrap().len(), 1);
+        drop(second);
+        assert!(reg.waiting.lock().unwrap().is_empty());
     }
 
     #[tokio::test]

@@ -27,6 +27,8 @@ Restart=on-failure
 RestartSec=5
 KillSignal=SIGTERM
 TimeoutStopSec=20
+# Every app that waits for calls holds a connection.
+LimitNOFILE=65536
 
 [Install]
 WantedBy=multi-user.target

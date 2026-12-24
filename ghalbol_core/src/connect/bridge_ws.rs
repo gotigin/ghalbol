@@ -331,12 +331,17 @@ pub(crate) fn bridge_pending_item_from_json(
     })
 }
 
-/// Poll coord for inbound bridge pairing (callee role). Blocking HTTP — call from `spawn_blocking`.
+/// Ask coord for inbound bridge pairing (callee role). Blocking HTTP, for up to half a minute where
+/// coord keeps the question open. Also returns whether it did, so that the next can follow at once.
 pub fn poll_bridge_pending_blocking(
     identity: &crate::DecryptedIdentity,
-) -> Result<Vec<BridgePendingItem>, String> {
+) -> Result<(Vec<BridgePendingItem>, bool), String> {
     let client = bridge_coord_client()?;
-    let v = client.bridge_pending(identity)?;
+    let v = match client.bridge_pending_open(identity) {
+        Some(v) => v,
+        None => client.bridge_pending(identity)?,
+    };
+    let waited = v["waited"].as_bool().unwrap_or(false);
     let mut out = Vec::new();
     let mut seen_ids = std::collections::HashSet::new();
     if let Some(items) = v.get("pending").and_then(|x| x.as_array()) {
@@ -350,7 +355,7 @@ pub fn poll_bridge_pending_blocking(
             out.push(parsed);
         }
     }
-    Ok(out)
+    Ok((out, waited))
 }
 
 /// Accept a pending bridge as callee (opens outbound WSS + Noise **responder**).

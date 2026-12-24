@@ -222,13 +222,14 @@ Opaque byte pipe: coord pairs two **outbound** WebSocket connections; peers run 
 **Client summary (`connect/bridge_client.rs`, `bridge_ws.rs`, `worker.rs`):**
 
 1. Caller: `POST /v1/bridge/challenge` → `POST /v1/bridge/request` (signed).
-2. Callee: delivery push and/or `GET /v1/bridge/pending` (signed in, polled ~3s in connect upkeep).
+2. Callee: delivery push and/or `GET /v1/bridge/pending` (signed in). Coord keeps this question open for 25 s and answers as soon as there is an offer; the app then asks again (`BridgeQuestion` in `worker.rs`). That needs HTTP/2; without it, or with a coord from before that, the app asks every 3 s.
 3. Both dial `connect_url` as **WSS** with `bridge_id` + `token`.
 4. Coord forwards binary frames until hangup, idle timeout, or server caps.
 
 Requests to coord share one open connection (`WARM` in `coord.rs`), so the two requests of step 1 cost
 one round trip each instead of three. It is dropped after 30 idle seconds, on a network change, and
-when it does not answer within 4 seconds; then a new one is made.
+when it does not answer within 4 seconds; then a new one is made. With HTTP/2 the open question of step
+2 and other requests share it too, and a ping every 10 seconds notices when it is dead.
 
 **nginx / home coord:** same vhost must proxy **`/v1/bridge/connect`** with WebSocket upgrade headers.
 
