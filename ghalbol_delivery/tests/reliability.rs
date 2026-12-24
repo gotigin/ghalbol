@@ -409,6 +409,123 @@ async fn reconnect_delivers_a_long_queue_in_order() {
     assert_eq!(got, ids);
 }
 
+/// Puts a message into the mailbox without going through a socket.
+fn store_message(state: &AppState, from: &ghalbol_core::DecryptedIdentity, to: &str, id: &str, text: &str) {
+    let json = build_text_envelope(from, id, to, text, None, 1_000, 1_000).unwrap();
+    let env = validate_envelope(&json, &from.identity_wire()).unwrap();
+    state.store.upload(env, 3600, &state.policy).unwrap();
+}
+
+#[tokio::test]
+async fn signed_ack_reaches_the_sender_when_the_row_is_pruned_at_once() {
+    let mut cfg = DeliveryConfig::default();
+    cfg.max_terminal_rows_per_peer = 1;
+    let state = AppState::new_in_memory(cfg).expect("state");
+    let (_ks_a, sender) = ghalbol_core::create_keystore_v1("pw", None).unwrap();
+    let (_ks_b, recipient) = ghalbol_core::create_keystore_v1("pw2", None).unwrap();
+    for id in ["older", "newer"] {
+        store_message(&state, &sender, &recipient.identity_wire(), id, "hi");
+        tokio::time::sleep(Duration::from_millis(3)).await;
+    }
+
+    let url = start_server_with_state(state).await;
+    let (_write_a, mut read_a, _) = session_ready(&url, &sender).await;
+    let (mut write_b, mut read_b, _) = session_ready(&url, &recipient).await;
+    for id in ["newer", "older"] {
+        let ack = json!({
+            "type": "inbox.ack",
+            "message_id": id,
+            "sender_wire": sender.identity_wire(),
+            "receipt": { "at_ms": 2_000, "sig": "ab".repeat(64) },
+        });
+        write_b
+            .send(tokio_tungstenite::tungstenite::Message::Text(ack.to_string().into()))
+            .await
+            .unwrap();
+        let answer = loop {
+            let frame = next_json(&mut read_b).await;
+            if frame["type"] != "message.inbound" {
+                break frame;
+            }
+        };
+        assert_eq!(answer["type"], "inbox.ack.ok", "{answer}");
+        let push = next_json(&mut read_a).await;
+        assert_eq!(push["type"], "message.ack_to_sender");
+        assert_eq!(push["message_id"], id);
+        assert_eq!(push["receipt"]["state"], "delivered");
+    }
+}
+
+#[tokio::test]
+async fn failed_read_closes_the_socket_and_the_next_one_gets_the_messages() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut cfg = DeliveryConfig::default();
+    cfg.data_dir = dir.path().to_path_buf();
+    let state = AppState::new(cfg).expect("state");
+    let (_ks_a, sender) = ghalbol_core::create_keystore_v1("pw", None).unwrap();
+    let (_ks_b, recipient) = ghalbol_core::create_keystore_v1("pw2", None).unwrap();
+    store_message(&state, &sender, &recipient.identity_wire(), "waiting", "hi");
+    let url = start_server_with_state(state).await;
+
+    // Only reading the contents fails; signing in still works.
+    let db = rusqlite::Connection::open(dir.path().join("mailbox.db")).unwrap();
+    db.execute_batch("ALTER TABLE pending_messages RENAME COLUMN envelope_blob TO away").unwrap();
+    let (_write, mut read, _) = session_ready(&url, &recipient).await;
+    let msg = tokio::time::timeout(Duration::from_secs(5), read.next())
+        .await
+        .expect("socket stayed open without the waiting message");
+    match msg {
+        Some(Ok(tokio_tungstenite::tungstenite::Message::Close(_))) | Some(Err(_)) | None => {}
+        Some(Ok(other)) => panic!("expected close, got {other:?}"),
+    }
+
+    db.execute_batch("ALTER TABLE pending_messages RENAME COLUMN away TO envelope_blob").unwrap();
+    let (_write, mut read, _) = session_ready(&url, &recipient).await;
+    assert_eq!(next_json(&mut read).await["message_id"], "waiting");
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn stuck_devices_stay_within_the_memory_limit_and_lose_nothing() {
+    const LIMIT: usize = 6 * 1024 * 1024;
+    let mut cfg = DeliveryConfig::default();
+    cfg.max_ws_message_bytes = 3 * 1024 * 1024;
+    cfg.max_held_bytes = LIMIT;
+    let state = AppState::new_in_memory(cfg).expect("state");
+    let (_ks_a, sender) = ghalbol_core::create_keystore_v1("pw", None).unwrap();
+    let text = "x".repeat(1_000_000);
+    let ids = ["m0", "m1", "m2", "m3", "m4"];
+    let mut devices = Vec::new();
+    for _ in 0..5 {
+        let (_ks, device) = ghalbol_core::create_keystore_v1("pw", None).unwrap();
+        for id in ids {
+            let id = format!("{}-{id}", devices.len());
+            store_message(&state, &sender, &device.identity_wire(), &id, &text);
+        }
+        devices.push(device);
+    }
+
+    let url = start_server_with_state(Arc::clone(&state)).await;
+    let mut stuck = Vec::new();
+    for device in &devices {
+        stuck.push(session_ready(&url, device).await);
+    }
+    tokio::time::timeout(Duration::from_secs(20), async {
+        while state.registry.closed_slow_sockets() == 0 || state.registry.held_bytes() > LIMIT {
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+    })
+    .await
+    .expect("the slowest are closed");
+    drop(stuck);
+
+    for (n, device) in devices.iter().enumerate() {
+        let (_write, mut read, _) = session_ready(&url, device).await;
+        for id in ids {
+            assert_eq!(next_json(&mut read).await["message_id"], format!("{n}-{id}"));
+        }
+    }
+}
+
 #[tokio::test]
 async fn reconnect_delivers_only_valid_pending_after_corrupt_blob() {
     let state = Arc::new(AppState::new_in_memory(DeliveryConfig::default()).expect("state"));

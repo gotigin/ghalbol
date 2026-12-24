@@ -12,6 +12,7 @@ mod instance;
 mod mailbox_ops;
 mod policy;
 mod routes;
+mod socket;
 mod store;
 mod ws;
 
@@ -93,7 +94,7 @@ fn assemble(mut config: DeliveryConfig, conn: rusqlite::Connection) -> Result<Ar
     config.normalize();
     let store = MailboxStore::shared(conn, &config);
     let policy = PolicyLimits::from_config(&config);
-    let registry = SessionRegistry::with_limit(config.max_connections);
+    let registry = SessionRegistry::with_limits(config.max_connections, config.max_held_bytes);
     Ok(Arc::new(AppState {
         config,
         store,

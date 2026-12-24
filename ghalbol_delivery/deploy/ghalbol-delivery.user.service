@@ -12,6 +12,11 @@ ExecStart=REPLACE_DELIVERY_BIN
 Environment=GHALBOL_DELIVERY_LISTEN=REPLACE_GHALBOL_DELIVERY_LISTEN
 Environment=GHALBOL_DELIVERY_DATA_DIR=/home/REPLACE_DELIVERY_USER/.local/share/com.ghalbol.delivery/ghalbol_delivery
 Environment=RUST_LOG=info
+# Large messages go back to the system at once, not into a reserve of the process.
+Environment=MALLOC_ARENA_MAX=2
+Environment=MALLOC_MMAP_THRESHOLD_=262144
+# Last safety net. Measured with 4,000 devices, 320 of them stuck with a full mailbox: under 400 MB.
+MemoryMax=600M
 UMask=0077
 # Clients reach delivery through the GCP front over the reverse tunnel: no home WAN port.
 Restart=on-failure
