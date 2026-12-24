@@ -11,44 +11,9 @@ use crate::i18n;
 
 impl App {
 
-    pub(crate) fn open_import_backup_sheet(&mut self, cx: &mut Cx) {
-        self.pull_password(cx);
-        let lang = self.lang.clone();
-        if self.password.is_empty() {
-            self.show_identity_status(cx, &i18n::phrase(&lang, "enter_password"));
-            return;
-        }
-        self.paste.clear();
-        self.show_sheet(
-            cx,
-            "import_backup",
-            &i18n::tr("import_keystore_backup"),
-            i18n::tr("import_backup_body"),
-            &i18n::tr("import"),
-        );
-        self.ui.text_input(cx, ids!(paste_input)).set_text(cx, "");
-    }
-
-    pub(crate) fn finish_import_backup(&mut self, cx: &mut Cx, session: host::UnlockedSession) {
-        self.password.clear();
-        let pk = session.public_key_hex.clone();
-        let ns = session.app_namespace.clone();
-        self.session = Some(session);
-        self.page.clear();
-        self.show_hub(cx, &pk, "Backup imported");
-        let _ = crate::bg_jobs::start_network_bg(ns);
-    }
-
     pub(crate) fn close_sheet(&mut self, cx: &mut Cx) {
-        let lang = self.lang.clone();
-        if self.needs_backup {
-            self.show_sheet(
-                cx,
-                "backup",
-                &i18n::phrase(&lang, "save_backup"),
-                i18n::phrase(&lang, "save_backup_body"),
-                &i18n::phrase(&lang, "save"),
-            );
+        if self.must_choose_copies {
+            self.open_page(cx, "copies");
             return;
         }
         if self.page == "scan" {
@@ -211,16 +176,9 @@ impl App {
                 }
                 msg
             }
-            "backup" => self.save_backup(),
-            "import_backup" => {
-                self.pull_password(cx);
-                match self.import_backup_from_paste() {
-                    Ok(session) => {
-                        self.finish_import_backup(cx, session);
-                        return;
-                    }
-                    Err(e) => Err(e),
-                }
+            "copies" | "no_copy" => {
+                self.answer_copies_page(cx, &page);
+                return;
             }
             "password" => {
                 let current = self.paste.trim();
@@ -271,8 +229,6 @@ impl App {
                     });
                     self.sync_sheet_body_text(cx, &msg);
                     self.key_shown = page == "key";
-                } else if page == "backup" {
-                    self.finish_backup(cx, msg);
                 } else {
                     if page == "contacts" {
                         self.set_open_peer(cx, String::new());
@@ -711,7 +667,6 @@ impl App {
         let delivery = i18n::text(lang, i18n::Key::Delivery).to_string();
         let log = i18n::text(lang, i18n::Key::AppLog).to_string();
         let key = i18n::text(lang, i18n::Key::PrivateKey).to_string();
-        let backup = i18n::text(lang, i18n::Key::Backup).to_string();
         let password = i18n::text(lang, i18n::Key::PasswordMenu).to_string();
         let about = i18n::text(lang, i18n::Key::About).to_string();
         let language = i18n::text(lang, i18n::Key::Language).to_string();
@@ -794,11 +749,10 @@ impl App {
             tx("display_name_title"),
             tx("display_name_help"),
         );
-        let (save_dn, backup_title, nav_key, nav_backup, nav_password) = (
+        let (save_dn, key_title, nav_key, nav_password) = (
             tx("save_display_name"),
-            tx("backup_title"),
+            tx("private_key"),
             tx("nav_show_key"),
-            tx("nav_export_backup"),
             tx("nav_change_password"),
         );
         let (bio_on, bio_off, secret_help) = (
@@ -810,12 +764,11 @@ impl App {
             (tx("nav_language"), tx("nav_delivery"), tx("nav_log"), tx("nav_about"));
         let (trust_text, trust_add, trust_block) =
             (tx("trust_unknown_text"), tx("add_short"), tx("block"));
-        let (show_label, back_label, bio_button, delete_label, import_label) = (
+        let (show_label, back_label, bio_button, delete_label) = (
             tx("show"),
             tx("back"),
             tx("unlock_with_biometrics"),
             tx("delete_identity"),
-            tx("import_keystore_backup"),
         );
         let (st_available, st_busy, st_away, st_call, st_clear) = (
             tx("status_available"),
@@ -826,6 +779,8 @@ impl App {
         );
         let secret_eye_label = show_label.clone();
         self.push_help_texts(cx);
+        self.push_copies_texts(cx);
+        self.ui.label(cx, ids!(message_unsigned)).set_text(cx, &tx("not_signed_why"));
         script_eval!(cx, {
             mod.state.t_download = #(t_download)
             mod.state.t_open = #(t_open)
@@ -835,7 +790,6 @@ impl App {
             ui.secret_eye.set_text(#(secret_eye_label))
             ui.biometric_button.set_text(#(bio_button))
             ui.delete_button.set_text(#(delete_label))
-            ui.import_backup_button.set_text(#(import_label))
             ui.back_button.set_text(#(back_label))
             ui.status_available.set_text(#(st_available))
             ui.status_busy.set_text(#(st_busy))
@@ -857,7 +811,7 @@ impl App {
             ui.display_name_title_lbl.set_text(#(dn_title))
             ui.display_name_help_lbl.set_text(#(dn_help))
             ui.save_display_name_button.set_text(#(save_dn))
-            ui.backup_title_lbl.set_text(#(backup_title))
+            ui.key_title_lbl.set_text(#(key_title))
             ui.biometric_enable_button.set_text(#(bio_on))
             ui.biometric_disable_button.set_text(#(bio_off))
             ui.secret_help_lbl.set_text(#(secret_help))
@@ -892,7 +846,6 @@ impl App {
             ui.delivery_button.set_text(#(delivery))
             ui.log_button.set_text(#(nav_log))
             ui.key_button.set_text(#(nav_key))
-            ui.backup_button.set_text(#(nav_backup))
             ui.password_button.set_text(#(nav_password))
             ui.about_button.set_text(#(nav_about))
             ui.language_button.set_text(#(nav_language))
@@ -931,7 +884,7 @@ impl App {
             ui.delivery_nav_button.set_text(#(nav_delivery))
             ui.invite_button_id.set_text(#(show_qr_full))
         });
-        let _ = (join_nav, scan_nav, delivery_nav, show_qr, blocked, log, key, backup, password);
+        let _ = (join_nav, scan_nav, delivery_nav, show_qr, blocked, log, key, password);
         let _ = (about, language, scan_file, contacts_menu);
         // Composer/mic/attach stay FA IconBtn glyphs — keep Key variants constructed
         // so catalogs stay complete without translating onto icon faces.
@@ -1143,12 +1096,14 @@ impl App {
             }
             let mut bubble = bubble_of(&line, &peer_title);
             let mut earlier = String::new();
-            if !line.earlier.is_empty() && line.message_id == self.history_of {
+            if !line.message_id.is_empty() && line.message_id == self.history_of {
                 earlier = earlier_of(&self.lang, &line);
-                let written = day_and_clock(&self.lang, line.at_ms, line.edited_ms);
-                bubble.caption = format!("{} · {written}", i18n::tr("edited"));
-                if line.unsigned {
-                    bubble.caption = format!("{} · {}", i18n::tr("not_signed"), bubble.caption);
+                if !line.earlier.is_empty() {
+                    let written = day_and_clock(&self.lang, line.at_ms, line.edited_ms);
+                    bubble.caption = format!("{} · {written}", i18n::tr("edited"));
+                    if line.unsigned {
+                        bubble.caption = format!("{} · {}", i18n::tr("not_signed"), bubble.caption);
+                    }
                 }
             }
             let reactions = reactions_of(&line);
@@ -1470,6 +1425,7 @@ impl App {
     pub(crate) fn drain_events(&mut self, cx: &mut Cx) {
         // Background jobs (Argon2 unlock, delivery RPC, password) finish here.
         self.apply_unlock_outcome(cx);
+        self.apply_copies_result(cx);
         if let Some(net) = crate::bg_jobs::take_start_network() {
             if let Err(e) = net {
                 self.show_call_line(cx, format!("Network: {e}"));

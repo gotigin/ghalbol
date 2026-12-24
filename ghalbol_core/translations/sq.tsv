@@ -10,7 +10,6 @@ blocked_short	Të bllokuar
 delivery_short	Dorëzimi
 app_log	Regjistri
 private_key	Çelësi privat
-backup_short	Kopje rezervë
 password_short	Fjalëkalimi
 about_short	Rreth
 language	Gjuha
@@ -52,15 +51,11 @@ delivery	Hapësira e dorëzimit
 log	Regjistri i aplikacionit
 key	Çelësi privat
 key_body	Shkruaj fjalëkalimin e aplikacionit më poshtë, pastaj shfaq çelësin. Bëje këtë vetëm në një vend privat.
-backup	Eksporto kopjen rezervë
-backup_body	Ruan depon e koduar të çelësave. Të duhet përsëri fjalëkalimi i aplikacionit për ta zhbllokuar në një pajisje tjetër.
 password	Ndrysho fjalëkalimin
 password_body	Shkruaj fjalëkalimin aktual të aplikacionit, pastaj fjalëkalimin e ri dy herë. Kopjet rezervë më të vjetra mbajnë fjalëkalimin e vjetër, prandaj eksporto një kopje të re pas kësaj.
 about	Rreth Ghal Bol
 about_body	Aplikacion mesazhesh me enkriptim nga skaji në skaj. Çdo pajisje mban historikun e vet të bisedave.
 no_status	Pa status
-save_backup	Ruaj kopjen rezervë
-save_backup_body	Ruaj kopjen rezervë të koduar para se të bisedosh.
 back	Prapa
 join_go	Bashkohu
 add_go	Shto kontaktin
@@ -68,15 +63,11 @@ add_short	Shto
 toggle	Ndrysho bllokimin
 refresh	Rifresko
 show_key	Shfaq çelësin
-save	Ruaj kopjen rezervë
 change	Ndrysho fjalëkalimin
 save_status	Ruaj statusin
 speaker	Altoparlanti
 speaker_off	Altoparlanti fikur
 call_direct	Drejtpërdrejt
-must_save	Ruaj kopjen rezervë para se të vazhdosh.
-enter_password	Shkruaj fillimisht fjalëkalimin e aplikacionit për këtë kopje rezervë.
-choose_file	Zgjidh një skedar kopjeje rezervë të depos së çelësave.
 press_back_again_exit	Shtyp sërish Prapa për të dalë
 added	Kontakti u shtua
 saved_prefix	U ruajt
@@ -98,15 +89,10 @@ unlock_with_biometrics	Zhblloko me biometrikë
 forgot_password	Ke harruar fjalëkalimin?
 delete_identity	Fshi identitetin në këtë pajisje
 delete_identity_warning	Kjo fshin identitetin tënd nga kjo pajisje. Pa çelësin privat dhe algoritmin e tij, mesazhet dhe kontaktet e tua nuk mund të hapen më kurrë. Ruaj më parë çelësin dhe algoritmin.
-import_keystore_backup	Importo kopjen rezervë të çelësave
-import_backup_body	Ngjit të gjithë JSON-in e depos së çelësave (skedari i ruajtur si ghalbol-keystore.json). Përdor të njëjtin fjalëkalim që shkruan në ekranin e zhbllokimit.
-import	Importo
-choose_keystore_backup	Zgjidh kopjen rezervë të çelësave
 still_unlocking	Ende po zhbllokohet…
 unlocking	Po zhbllokohet…
 waiting_for_biometrics	Në pritje të biometrikës…
 locked_hint	Shkruaj fjalëkalimin për të parë bisedat. Rrjeti mbetet i lidhur.
-save_backup_first_body	Ky identitet ekziston vetëm në këtë pajisje derisa të eksportosh një kopje rezervë të koduar. Ruaje, pastaj mbaji bashkë skedarin dhe fjalëkalimin e aplikacionit.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Kërko kontakte…
@@ -170,9 +156,7 @@ display_name_title	Emri i shfaqur në ftesa
 display_name_help	Emër opsional që të ftuarit e shohin kur skanojnë QR-në tënde. Ruhet në këtë pajisje.
 your_name_optional	Emri yt (opsional)
 save_display_name	Ruaj emrin e shfaqur
-backup_title	Kopja rezervë dhe çelësi privat
 nav_show_key	Shfaq çelësin privat
-nav_export_backup	Eksporto kopjen rezervë
 nav_change_password	Ndrysho fjalëkalimin
 enable_biometric_unlock	Aktivizo zhbllokimin biometrik
 disable_biometric_unlock	Çaktivizo zhbllokimin biometrik
@@ -185,7 +169,6 @@ language_body	Zgjidh gjuhën e aplikacionit. Emrat vendas kanë nevojë për shk
 current_password	Fjalëkalimi aktual
 new_password	Fjalëkalimi i ri
 confirm_new_password	Konfirmo fjalëkalimin e ri
-paste_keystore_backup	Ngjit kopjen rezervë JSON të çelësave
 public_key	Çelësi publik
 display_name	Emri i shfaqur
 custom_status	Status i personalizuar
@@ -247,14 +230,7 @@ msg_key_other_identity	Ky çelës privat i përket një identiteti tjetër.
 msg_biometric_not_available	Zhbllokimi biometrik nuk është i disponueshëm.
 msg_biometric_enabled	Zhbllokimi biometrik u aktivizua. Mund të zhbllokosh nga ekrani i identitetit.
 msg_identity_deleted	Identiteti u fshi nga kjo pajisje
-msg_backup_imported	Kopja rezervë u importua
-msg_backup_saved_path	U ruajt {path}. Mbaje këtë skedar dhe fjalëkalimin e aplikacionit. Kopjet rezervë më të vjetra mbajnë fjalëkalimin me të cilin u eksportuan.
-msg_backup_saved_downloads	U ruajt te Shkarkimet si ghalbol-keystore.json (ruhet edhe te skedarët e aplikacionit). Mbaje këtë skedar dhe fjalëkalimin e aplikacionit. Kopjet rezervë më të vjetra mbajnë fjalëkalimin me të cilin u eksportuan.
-msg_backup_file_too_large	Skedari i kopjes rezervë është më i madh se {mb} MB
-msg_backup_paste_too_large	Teksti i ngjitur i kopjes rezervë është më i madh se {mb} MB
-msg_paste_keystore_backup	Ngjit kopjen rezervë JSON të çelësave.
-msg_not_a_backup_json	Kjo nuk duket si kopje rezervë JSON e çelësave të Ghal Bol.
-msg_not_a_backup_file	Ky skedar nuk është kopje rezervë JSON e çelësave.
+msg_not_a_copy	Ai skedar nuk është llogari Ghal Bol.
 msg_reveal_key_warning	Kushdo që ka këtë çelës mund ta kontrollojë këtë identitet.
 msg_password_changed	Fjalëkalimi u ndryshua. Eksporto një kopje rezervë të re. Kopjet më të vjetra mbajnë fjalëkalimin e vjetër.
 msg_enter_current_and_new	Shkruaj fjalëkalimin aktual dhe një fjalëkalim të ri.
@@ -401,6 +377,7 @@ copy	Kopjo
 edit	Ndrysho
 edited	E ndryshuar
 not_signed	Pa nënshkrim
+not_signed_why	Ky mesazh nuk ka nënshkrim, ndaj askush nuk mund të vërtetojë më vonë kush e shkroi. Zakonisht do të thotë se u dërgua nga një version më i vjetër i Ghal Bol.
 pin	Fikso
 unpin	Hiq fiksimin
 delete_for_me	Fshi për mua
@@ -420,3 +397,44 @@ report	Raporto
 report_body	Shkruaj te {email} çfarë ndodhi. Mund ta bllokosh edhe këtë person.
 problem_nav	Ghal Bol pati një problem — dërgo një raport
 problem_body	Raporti tregon ku dështoi aplikacioni. Nuk përmban mesazhe, emra apo çelësa.
+
+# ——— Copies of the account ———
+copy_settings	Rimarrja e llogarisë suaj
+copy_title	Nëse humbni këtë pajisje ose hiqni aplikacionin
+copy_intro	Llogaria dhe kontaktet tuaja janë vetëm këtu. Askush tjetër nuk i ka, as ne. Mbani një kopje që t'i merrni dot përsëri.
+copy_google	Kopje në kopjen tuaj rezervë të Google
+copy_google_body	Kthehet vetë kur instaloni përsëri Ghal Bol.
+copy_need	Çfarë ju duhet
+copy_google_need	Fjalëkalimi juaj i Ghal Bol, një llogari Google dhe kyçje ekrani në këtë telefon.
+copy_who	Kush mund ta marrë
+copy_google_who	Google e ruan kopjen, por nuk e hap dot. Google sheh që përdorni Ghal Bol.
+copy_know	Mirë ta dini
+copy_google_know	Telefoni e bën kopjen vetë, e shumta çdo pak orë.
+copy_file	Një skedar që e mbani ju
+copy_file_body	E ruani ku të doni, për shembull në një kompjuter ose në një USB.
+copy_file_need	Skedari dhe fjalëkalimi juaj i Ghal Bol. Funksionon edhe në një telefon tjetër ose kompjuter.
+copy_file_who	Vetëm dikush që ka edhe skedarin, edhe fjalëkalimin tuaj.
+copy_file_know	Njerëzit që shtoni më vonë nuk janë në të. Ruani herë pas here një skedar të ri.
+copy_messages	Përfshi mesazhet tuaja
+copy_messages_body	Nëse nuk nxënë të gjitha, mbeten më të rejat. Fotot dhe mesazhet zanore nuk janë në kopje. Një mesazh i fshirë për të gjithë mbetet në të deri te kopja tjetër.
+copy_advice	Nuk jeni i sigurt? Merrini të dyja. Nëse humbet njëra, keni ende tjetrën.
+copy_password	Mbani mend fjalëkalimin. Ju duhet për të hapur një kopje.
+copy_later	Mund ta ndryshoni këtë në çdo kohë te Cilësimet.
+copy_keep	Mbaje kopjen time
+copy_none	Vazhdo pa kopje
+copy_none_title	Vazhdo pa kopje?
+copy_none_body	Nëse kjo pajisje humbet ose prishet, ose nëse aplikacioni hiqet, llogaria dhe kontaktet tuaja humbasin. Filloni me një llogari të re dhe kontaktet duhet t'ju shtojnë përsëri. Askush nuk jua kthen dot, as ne.
+copy_go_back	Kthehu dhe zgjidh një kopje
+copy_saved	Ruajtur së fundi: {when}
+copy_never	Ende asgjë e ruajtur
+copy_no_lock	Vendosni kyçje ekrani në këtë telefon. Pa të, asnjë kopje nuk shkon te Google.
+copy_new_contacts	Kontakte të shtuara që atëherë: {n}. Nuk janë në atë skedar.
+copy_save_file	Ruaj një skedar të ri
+copy_settings_note	Çdo kopje hapet vetëm me fjalëkalimin që kishit kur u bë.
+copy_explain	Lexo çfarë bën secila
+copy_welcome	Mirë se u kthyet
+copy_found	E gjetëm llogarinë tuaj në kopjen tuaj rezervë të Google. Shkruani fjalëkalimin e Ghal Bol për ta hapur.
+copy_file_found	Ky është skedari i llogarisë suaj. Shkruani fjalëkalimin që kishit kur e ruajtët.
+copy_open	Hap llogarinë time
+copy_use_file	Përdor skedarin e llogarisë sime
+copy_new_account	Fillo me një llogari të re

@@ -120,24 +120,17 @@ This limits exposure from casual device access or shoulder surfing.
 
 ---
 
-## Mandatory backup after Create new (implemented)
+## Choosing a copy after Create new
 
-When the app **generates** a new identity (first-time **Create new** only), a **blocking backup step** runs after unlock and **before** entering the chat shell (`ghalbol_app`, `host::export_keystore`):
-
-1. Explains the identity is device-owned with no cloud copy.
-2. User must **Export encrypted backup** (share + clipboard) at least once.
-3. User must tick **"I have saved my encrypted backup"**.
-4. Only then does **Continue** enable.
-
-**Skipped for** import paths (Import key, Import encrypted keystore backup) and normal unlock — those imply the user already holds a key/backup. No-op if native key management is unavailable (cannot force an export the native layer cannot produce).
+After a new identity is made, the app asks once how the person wants to get it back: a copy in their Google backup, a file they keep, both, or none. None needs a second yes. Later it is under Settings → **Getting your account back**. See [ACCOUNT_COPY.md](ACCOUNT_COPY.md).
 
 ## Export and import
 
-Export is **manual, explicit, and user-controlled** — no automatic cloud escrow.
+Nothing leaves the device unless the person chose it, and we never receive it.
 
 | Export type | Password to view/use | Contents |
 |-------------|----------------------|----------|
-| **Encrypted keystore backup** | Required to decrypt on another device | Full `keystore_v1.json` JSON (already encrypted) |
+| **Copy of the account** (Google backup or file) | The app password it was made with, or the private key and its algorithm | Identity, contacts, settings, and messages if included |
 | **Private key (hex)** | Required to reveal | 64-hex secret via **Show private key** |
 
 **Warning (show in UI and docs):**
@@ -149,7 +142,8 @@ Anyone with this identity backup or private key can fully control your communica
 **Import (implemented):**
 
 - 64-hex secret + new app password (first-time setup only)
-- Encrypted keystore JSON + backup password (first-time setup only)
+- A copy of the account + its password, or the private key, its algorithm and a new password (first-time setup only)
+- A keystore backup of earlier versions + its password (first-time setup only)
 
 Restores the same public key, peer identity, and sync authority on the new device.
 
@@ -173,9 +167,9 @@ Servers assist presence and endpoint discovery; they do not issue or own messagi
 | Action | UI | `host` |
 |--------|-----|--------|
 | Create / unlock | Unlock screen | `unlock` / `unlock_with_options` |
-| Import keystore file | Unlock → Import backup | `import_keystore` |
+| Open a copy | First screen → **Welcome back** or **Use my account file** | `open_copy`, `open_copy_with_private_key` |
 | Reveal private key | Private key sheet | `reveal_secret` |
-| Export backup | Backup sheet | `export_keystore` |
+| Choose copies, save a file | Settings → **Getting your account back** | `set_copies`, `account_file` |
 | Delete identity | Unlock | `delete_identity` |
 
 See `ghalbol_core/src/host.rs` and `apps/ghalbol/src/main.rs`.
@@ -186,7 +180,7 @@ See `ghalbol_core/src/host.rs` and `apps/ghalbol/src/main.rs`.
 
 **Local ownership** — Users own identities, private keys, transcripts, and sync state on device.
 
-**Explicit export** — No silent cloud upload of keys; export is user-initiated with clear warnings.
+**Explicit export** — No silent cloud upload of keys. A copy goes out only after the person chose it, and locked.
 
 **Secure local storage (today)** — Password-derived key encrypts the identity blob on disk. On Android, optional biometric unlock wraps the app password with an AES-GCM key in Android Keystore (`setUserAuthenticationRequired`); password unlock remains available. Desktop keeps the password-encrypted keystore. iOS is not a shipping surface.
 

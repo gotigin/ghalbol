@@ -1,0 +1,313 @@
+//! Copies of the account: choosing them, looking after them in Settings, and opening one after the
+//! app was installed again. See docs/ACCOUNT_COPY.md.
+use makepad_widgets::*;
+use ghalbol_core::host::{self, CopySource, CopyStatus, GoogleProblem};
+use crate::App;
+use crate::bg_jobs;
+use crate::chat_helpers::*;
+use crate::i18n;
+
+impl App {
+    /// The words of this module that never change, in the chosen language.
+    pub(crate) fn push_copies_texts(&self, cx: &mut Cx) {
+        let buttons = [
+            (ids!(copies_button), "copy_settings"),
+            (ids!(use_file_button), "copy_use_file"),
+            (ids!(new_account_button), "copy_new_account"),
+            (ids!(file_save_button), "copy_save_file"),
+            (ids!(copies_explain_button), "copy_explain"),
+            (ids!(no_copy_button), "copy_none"),
+        ];
+        for (id, key) in buttons {
+            self.ui.button(cx, id).set_text(cx, &i18n::tr(key));
+        }
+        let switches = [
+            (ids!(google_switch), "copy_google"),
+            (ids!(file_switch), "copy_file"),
+            (ids!(messages_switch), "copy_messages"),
+        ];
+        for (id, key) in switches {
+            self.ui.check_box(cx, id).set_text(&i18n::tr(key));
+        }
+        let texts: [(&[LiveId], &str); 16] = [
+            (ids!(google_body_lbl), "copy_google_body"),
+            (ids!(google_need.ask), "copy_need"),
+            (ids!(google_need.answer), "copy_google_need"),
+            (ids!(google_who.ask), "copy_who"),
+            (ids!(google_who.answer), "copy_google_who"),
+            (ids!(google_know.ask), "copy_know"),
+            (ids!(google_know.answer), "copy_google_know"),
+            (ids!(file_title_lbl), "copy_file"),
+            (ids!(file_body_lbl), "copy_file_body"),
+            (ids!(file_need.ask), "copy_need"),
+            (ids!(file_need.answer), "copy_file_need"),
+            (ids!(file_who.ask), "copy_who"),
+            (ids!(file_who.answer), "copy_file_who"),
+            (ids!(file_know.ask), "copy_know"),
+            (ids!(file_know.answer), "copy_file_know"),
+            (ids!(messages_body_lbl), "copy_messages_body"),
+        ];
+        for (id, key) in texts {
+            self.ui.text_input(cx, id).set_text(cx, &i18n::tr(key));
+        }
+    }
+
+    /// "copies" is the choice, "no_copy" the question after choosing none, "copies_kept" the page
+    /// in Settings.
+    pub(crate) fn open_copies_page(&mut self, cx: &mut Cx, page: &str) {
+        let (title, body, action) = match page {
+            "copies" => ("copy_title", "copy_intro", "copy_keep"),
+            "no_copy" => ("copy_none_title", "copy_none_body", "copy_go_back"),
+            _ => ("copy_settings", "", ""),
+        };
+        let body = if body.is_empty() { String::new() } else { i18n::tr(body) };
+        let mut action = if action.is_empty() { String::new() } else { i18n::tr(action) };
+        if page != "no_copy" {
+            let status = host::copy_status(&self.namespace);
+            for (id, on) in [
+                (ids!(google_switch), status.google),
+                // A file is a thing of the moment: every one is chosen anew.
+                (ids!(file_switch), false),
+                (ids!(messages_switch), status.messages),
+            ] {
+                self.ui.check_box(cx, id).set_active(cx, on, Animate::No);
+            }
+            if page == "copies" && !(status.google && host::google_copy_supported()) {
+                action = i18n::tr("copy_none");
+            }
+        }
+        self.show_sheet(cx, page, &i18n::tr(title), body, &action);
+    }
+
+    /// Show the parts of the sheet that `page` has, or hide them for a page of another kind.
+    pub(crate) fn show_copies_box(&mut self, cx: &mut Cx, page: &str) {
+        let choice = page == "copies";
+        let kept = page == "copies_kept";
+        let google = host::google_copy_supported();
+        for (id, show) in [
+            (ids!(copies_box), choice || kept),
+            (ids!(google_card), google),
+            (ids!(google_facts), choice),
+            (ids!(google_kept), kept),
+            (ids!(file_switch), choice),
+            (ids!(file_facts), choice),
+            (ids!(file_kept), kept),
+            (ids!(file_save_button), kept),
+            (ids!(copies_explain_button), kept),
+            (ids!(no_copy_button), page == "no_copy"),
+            (ids!(sheet_action), !kept),
+            // Nothing to go back to before the first choice is made.
+            (ids!(back_button), !(choice && self.must_choose_copies)),
+        ] {
+            self.ui.widget(cx, id).set_visible(cx, show);
+        }
+        if kept {
+            self.paint_kept_copies(cx, &host::copy_status(&self.namespace));
+        } else if choice {
+            let mut note = vec![i18n::tr("copy_password"), i18n::tr("copy_later")];
+            if google {
+                note.insert(0, i18n::tr("copy_advice"));
+            }
+            self.ui.text_input(cx, ids!(copies_note_lbl)).set_text(cx, &note.join("\n\n"));
+        }
+    }
+
+    fn paint_kept_copies(&self, cx: &mut Cx, status: &CopyStatus) {
+        let google = match (status.google_problem, status.google_at_ms) {
+            (Some(GoogleProblem::NoScreenLock), _) => i18n::tr("copy_no_lock"),
+            (None, at) => saved_line(at),
+        };
+        let mut file = saved_line(status.file_at_ms);
+        if status.contacts_since_file > 0 {
+            let n = status.contacts_since_file.to_string();
+            file = format!("{file}\n\n{}", i18n::trf("copy_new_contacts", &[("n", &n)]));
+        }
+        for (id, text) in [
+            (ids!(google_state_lbl), google),
+            (ids!(file_state_lbl), file),
+            (ids!(copies_note_lbl), i18n::tr("copy_settings_note")),
+        ] {
+            self.ui.text_input(cx, id).set_text(cx, &text);
+        }
+        self.ui.widget(cx, ids!(google_kept)).set_visible(cx, status.google);
+    }
+
+    fn ticked(&self, cx: &Cx, id: &[LiveId]) -> bool {
+        self.ui.check_box(cx, id).active(cx)
+    }
+
+    fn any_copy_ticked(&self, cx: &Cx) -> bool {
+        self.ticked(cx, ids!(google_switch)) || self.ticked(cx, ids!(file_switch))
+    }
+
+    fn name_copies_action(&self, cx: &mut Cx) {
+        let key = if self.any_copy_ticked(cx) { "copy_keep" } else { "copy_none" };
+        self.ui.button(cx, ids!(sheet_action)).set_text(cx, &i18n::tr(key));
+    }
+
+    pub(crate) fn on_copies_actions(&mut self, cx: &mut Cx, actions: &Actions) {
+        if self.ui.button(cx, ids!(copies_button)).clicked(actions) {
+            self.open_page(cx, "copies_kept");
+        }
+        if self.ui.button(cx, ids!(copies_explain_button)).clicked(actions) {
+            self.open_page(cx, "copies");
+        }
+        if self.ui.button(cx, ids!(no_copy_button)).clicked(actions) {
+            self.keep_copies(cx, false);
+        }
+        if self.ui.button(cx, ids!(file_save_button)).clicked(actions) {
+            self.keep_copies(cx, true);
+        }
+        let google = self.ui.check_box(cx, ids!(google_switch)).changed(actions).is_some();
+        let file = self.ui.check_box(cx, ids!(file_switch)).changed(actions).is_some();
+        let messages = self.ui.check_box(cx, ids!(messages_switch)).changed(actions).is_some();
+        if self.page == "copies" && (google || file) {
+            self.name_copies_action(cx);
+        } else if self.page == "copies_kept" && (google || messages) {
+            self.keep_copies(cx, false);
+        }
+        if self.ui.button(cx, ids!(use_file_button)).clicked(actions) {
+            #[cfg(target_os = "android")]
+            android_pick::open(cx, android_pick::ACCOUNT_FILE, &i18n::tr("copy_use_file"), None);
+            #[cfg(not(target_os = "android"))]
+            if let Some(path) = rfd::FileDialog::new().pick_file() {
+                self.use_account_file(cx, &path.display().to_string());
+            }
+        }
+        if self.ui.button(cx, ids!(new_account_button)).clicked(actions) {
+            self.account_file = None;
+            self.start_new = true;
+            self.create_new = true;
+            self.reset_unlock_screen(cx);
+        }
+    }
+
+    /// The button at the bottom of the choice, or of the question after it.
+    pub(crate) fn answer_copies_page(&mut self, cx: &mut Cx, page: &str) {
+        if page == "no_copy" {
+            self.open_page(cx, "copies");
+        } else if self.any_copy_ticked(cx) {
+            let file = self.ticked(cx, ids!(file_switch));
+            self.keep_copies(cx, file);
+        } else {
+            self.open_page(cx, "no_copy");
+        }
+    }
+
+    /// Do what the switches say, and make a file to save if `file`.
+    fn keep_copies(&mut self, cx: &mut Cx, file: bool) {
+        let google = host::google_copy_supported() && self.ticked(cx, ids!(google_switch));
+        let messages = self.ticked(cx, ids!(messages_switch));
+        bg_jobs::start_copies(self.namespace.clone(), google, messages, file);
+    }
+
+    pub(crate) fn apply_copies_result(&mut self, cx: &mut Cx) {
+        match bg_jobs::take_copies() {
+            None => {}
+            Some(Ok(None)) => self.copies_are_kept(cx),
+            Some(Ok(Some(bytes))) => self.save_account_file(cx, bytes),
+            Some(Err(e)) => self.show_copies_error(cx, &e),
+        }
+    }
+
+    #[cfg(target_os = "android")]
+    fn save_account_file(&mut self, cx: &mut Cx, bytes: Vec<u8>) {
+        self.file_to_save = bytes;
+        android_pick::save_account_file(cx, host::account_file_name());
+    }
+
+    #[cfg(not(target_os = "android"))]
+    fn save_account_file(&mut self, cx: &mut Cx, bytes: Vec<u8>) {
+        let place = rfd::FileDialog::new().set_file_name(host::account_file_name()).save_file();
+        // No place chosen: the page stays, and nothing counts as saved.
+        if let Some(path) = place {
+            self.write_account_file(cx, &path.display().to_string(), &bytes);
+        }
+    }
+
+    pub(crate) fn write_account_file(&mut self, cx: &mut Cx, place: &str, bytes: &[u8]) {
+        let saved = host::write_picked_file(place, bytes)
+            .and_then(|()| host::note_account_file_saved(&self.namespace));
+        match saved {
+            Ok(()) => self.copies_are_kept(cx),
+            Err(e) => self.show_copies_error(cx, &e),
+        }
+    }
+
+    /// Everything asked for is done: on to the chats for a new account, else show how things are.
+    fn copies_are_kept(&mut self, cx: &mut Cx) {
+        if std::mem::take(&mut self.must_choose_copies) {
+            let pk = self.session.as_ref().map(|s| s.public_key_hex.clone()).unwrap_or_default();
+            self.page.clear();
+            self.show_hub(cx, &pk, "");
+            let _ = bg_jobs::start_network_bg(self.namespace.clone());
+        } else if matches!(self.page.as_str(), "copies" | "no_copy") {
+            self.open_page(cx, "copies_kept");
+        } else if self.page == "copies_kept" {
+            self.paint_kept_copies(cx, &host::copy_status(&self.namespace));
+        }
+    }
+
+    fn show_copies_error(&mut self, cx: &mut Cx, error: &str) {
+        if !matches!(self.page.as_str(), "copies" | "no_copy" | "copies_kept") {
+            return;
+        }
+        let page = self.page.clone();
+        // The switches show what is kept, not what failed.
+        self.open_page(cx, &page);
+        self.sync_sheet_body_text(cx, &i18n::shown_error(error));
+    }
+
+    /// Nothing is on this device, but there is a copy whose password can be asked for.
+    pub(crate) fn has_copy_to_open(&self) -> bool {
+        !host::keystore_exists(&self.namespace)
+            && (self.account_file.is_some()
+                || (!self.start_new && host::found_copy(&self.namespace).is_some()))
+    }
+
+    pub(crate) fn copy_to_open(&self) -> Option<CopySource> {
+        self.has_copy_to_open()
+            .then(|| self.account_file.clone().map_or(CopySource::Google, CopySource::File))
+    }
+
+    /// The lines above the password when a copy is there.
+    pub(crate) fn copy_found_text(&self) -> String {
+        let found = if self.account_file.is_some() {
+            i18n::tr("copy_file_found")
+        } else {
+            format!("{}\n{}", i18n::tr("copy_found"), saved_line(host::found_copy(&self.namespace)))
+        };
+        format!("{}\n\n{found}", i18n::tr("copy_welcome"))
+    }
+
+    /// An account file was chosen: next its password is asked.
+    pub(crate) fn use_account_file(&mut self, cx: &mut Cx, picked: &str) {
+        let read = host::read_picked_file(picked, host::MAX_ACCOUNT_FILE_BYTES)
+            .and_then(|(_, bytes)| host::check_account_file(&bytes).map(|()| bytes));
+        match read {
+            Ok(bytes) => {
+                self.account_file = Some(bytes);
+                self.reset_unlock_screen(cx);
+            }
+            Err(e) => {
+                let e = clamp_ui_display_line(&i18n::shown_error(&e));
+                self.show_identity_status(cx, &e);
+            }
+        }
+    }
+}
+
+fn saved_line(at_ms: Option<i64>) -> String {
+    match at_ms {
+        Some(at) => {
+            let when = saved_when(at);
+            i18n::trf("copy_saved", &[("when", &when)])
+        }
+        None => i18n::tr("copy_never"),
+    }
+}
+
+/// `Yesterday 14:05`.
+fn saved_when(at_ms: i64) -> String {
+    day_and_clock(&ghalbol_core::i18n::current(), 0, at_ms)
+}

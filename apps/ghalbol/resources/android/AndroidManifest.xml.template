@@ -25,7 +25,10 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:theme="@style/MakepadAppTheme"
-        android:allowBackup="false"
+        android:allowBackup="true"
+        android:backupAgent="dev.makepad.android.GhalbolBackupAgent"
+        android:fullBackupOnly="false"
+        android:restoreAnyVersion="true"
         android:supportsRtl="true"
         android:debuggable="{debuggable}"
         android:largeHeap="true">

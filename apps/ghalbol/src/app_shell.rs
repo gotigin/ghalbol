@@ -98,13 +98,16 @@ impl App {
     pub(crate) fn push_identity_copy(&mut self, cx: &mut Cx) {
         let exists = host::keystore_exists(&self.namespace);
         // The private key opens the identity on this device when the password is forgotten.
-        let by_key = exists && self.use_key;
+        let copy = !exists && self.has_copy_to_open();
+        let by_key = (exists || copy) && self.use_key;
         // Deleting asks first: the private key must be saved, or nothing opens again.
         let deleting = exists && self.confirm_delete;
         let primary = i18n::tr(if deleting {
             "nav_show_key"
         } else if exists {
             "unlock"
+        } else if copy {
+            "copy_open"
         } else if self.create_new {
             "create_identity"
         } else {
@@ -119,23 +122,27 @@ impl App {
         } else {
             "hint_import_key"
         });
-        let hint = if exists && !by_key {
+        let hint = if copy && !by_key {
+            self.copy_found_text()
+        } else if exists && !by_key {
             hint
         } else {
             format!("{hint}\n\n{}", i18n::tr("msg_password_advice"))
         };
         let mode = i18n::tr(if by_key || deleting {
             "back"
-        } else if exists {
+        } else if exists || copy {
             "forgot_password"
         } else if self.create_new {
             "import_existing_key"
         } else {
             "create_new_identity"
         });
-        let setup = !exists && !self.ui_locked;
+        let setup = !exists && !copy && !self.ui_locked;
+        let show_file = !exists && !by_key && !self.ui_locked;
+        let show_new = copy && !by_key;
         let show_delete = exists && !by_key;
-        let show_mode = setup || exists;
+        let show_mode = setup || exists || copy;
         let show_algo = setup || by_key;
         let show_secret = by_key || (setup && !self.create_new);
         let password_hint = i18n::tr(if by_key { "new_password" } else { "password_hint" });
@@ -159,7 +166,8 @@ impl App {
             ui.secret_row.set_visible(#(show_secret))
             ui.algo_row.set_visible(#(show_algo))
             ui.delete_button.set_visible(#(show_delete))
-            ui.import_backup_button.set_visible(#(setup))
+            ui.use_file_button.set_visible(#(show_file))
+            ui.new_account_button.set_visible(#(show_new))
             ui.terms_row.set_visible(#(setup))
             ui.biometric_button.set_visible(#(show_biometric))
             ui.identity_copy.render()
@@ -170,7 +178,8 @@ impl App {
         self.ui.widget(cx, ids!(secret_row)).set_visible(cx, show_secret);
         self.ui.widget(cx, ids!(algo_row)).set_visible(cx, show_algo);
         self.ui.widget(cx, ids!(delete_button)).set_visible(cx, show_delete);
-        self.ui.widget(cx, ids!(import_backup_button)).set_visible(cx, setup);
+        self.ui.widget(cx, ids!(use_file_button)).set_visible(cx, show_file);
+        self.ui.widget(cx, ids!(new_account_button)).set_visible(cx, show_new);
         self.ui.widget(cx, ids!(terms_row)).set_visible(cx, setup);
         self.ui
             .widget(cx, ids!(biometric_button))
@@ -351,8 +360,6 @@ impl App {
             }
         } else if want_page == "lang" {
             self.open_languages(cx);
-        } else if want_page == "import_backup" {
-            self.open_import_backup_sheet(cx);
         } else if want_page != self.page {
             self.open_page(cx, &want_page);
         }
@@ -415,13 +422,21 @@ impl App {
             clear_exit_back_arm();
             return true;
         }
-        // First-time backup is required — back cannot leave until Save succeeds.
-        if self.needs_backup {
+        // The first choice of copies must be answered: Back only leaves the question after it.
+        if self.must_choose_copies {
+            if self.page == "no_copy" {
+                self.open_page(cx, "copies");
+            }
             return true;
         }
         if self.use_key || self.confirm_delete {
             clear_exit_back_arm();
             self.close_unlock_question(cx);
+            return true;
+        }
+        if self.session.is_none() && (self.account_file.take().is_some() || std::mem::take(&mut self.start_new)) {
+            clear_exit_back_arm();
+            self.reset_unlock_screen(cx);
             return true;
         }
         // Back never opens a locked app: there it only leaves the app.
@@ -477,7 +492,7 @@ impl App {
 
     /// Mouse forward / Alt+Right / browser-style forward through hub history.
     pub(crate) fn navigate_forward(&mut self, cx: &mut Cx) -> bool {
-        if self.call_covers_app() || self.ui_locked || self.needs_backup {
+        if self.call_covers_app() || self.ui_locked || self.must_choose_copies {
             return false;
         }
         if self.session.is_none() {
@@ -930,6 +945,11 @@ impl App {
         }
         let relock_only = self.ui_locked && self.session.is_some();
         self.show_identity_status(cx, &i18n::tr("unlocking"));
+        if !relock_only && let Some(copy) = self.copy_to_open() {
+            let by_key = self.use_key.then(|| (self.secret.clone(), self.algorithm.clone()));
+            crate::bg_jobs::start_open_copy(self.namespace.clone(), copy, password, by_key);
+            return;
+        }
         if !crate::bg_jobs::start_unlock(
             self.namespace.clone(),
             password,
@@ -1032,20 +1052,16 @@ impl App {
             } => {
                 self.use_key = false;
                 self.confirm_delete = false;
+                self.account_file = None;
+                self.start_new = false;
                 self.clear_unlock_fields(cx);
                 self.configure_secret_field(cx, ids!(password_input), ids!(password_eye), true);
                 self.configure_secret_field(cx, ids!(secret_input), ids!(secret_eye), true);
                 let pk = session.public_key_hex.clone();
                 self.session = Some(session);
                 if creating {
-                    self.needs_backup = true;
-                    self.show_sheet(
-                        cx,
-                        "backup",
-                        &i18n::tr("save_backup"),
-                        i18n::tr("save_backup_first_body"),
-                        &i18n::tr("save"),
-                    );
+                    self.must_choose_copies = true;
+                    self.open_page(cx, "copies");
                     return;
                 }
                 self.show_hub(cx, &pk, &net_status);
@@ -1374,7 +1390,7 @@ impl App {
         let show_scan = page == "scan";
         let show_paste = matches!(
             page,
-            "join" | "key" | "password" | "invite" | "import_backup" | "delivery" | "biometric"
+            "join" | "key" | "password" | "invite" | "delivery" | "biometric"
         );
         let show_pk = matches!(page, "add" | "blocked" | "password");
         let show_alias = matches!(page, "add" | "about" | "password" | "contacts");
@@ -1399,6 +1415,7 @@ impl App {
             ui.sheet_copy.render()
         });
         self.sync_sheet_copy_text(cx, &title_sync, &body_sync);
+        self.show_copies_box(cx, page);
         self.ui.widget(cx, ids!(status_row)).set_visible(cx, false);
         self.ui.widget(cx, ids!(invite_frame)).set_visible(cx, show_invite);
         self.ui.widget(cx, ids!(scan_frame)).set_visible(cx, show_scan);
@@ -1416,10 +1433,6 @@ impl App {
             self.ui
                 .text_input(cx, ids!(paste_input))
                 .set_empty_text(cx, i18n::tr("invitation_link"));
-        } else if page == "import_backup" {
-            self.ui
-                .text_input(cx, ids!(paste_input))
-                .set_empty_text(cx, i18n::tr("paste_keystore_backup"));
         }
         if pk_secret {
             self.ui
@@ -1621,13 +1634,7 @@ impl App {
                 i18n::phrase(&lang, "key_body"),
                 &i18n::phrase(&lang, "show_key"),
             ),
-            "backup" => self.show_sheet(
-                cx,
-                page,
-                &i18n::phrase(&lang, "backup"),
-                i18n::phrase(&lang, "backup_body"),
-                &i18n::phrase(&lang, "save"),
-            ),
+            "copies" | "copies_kept" | "no_copy" => self.open_copies_page(cx, page),
             "password" => self.show_sheet(
                 cx,
                 page,
@@ -1668,88 +1675,6 @@ impl App {
             }
             _ => {}
         }
-    }
-
-    pub(crate) fn save_backup(&self) -> Result<String, String> {
-        let json = host::export_keystore(&self.namespace)?;
-        #[cfg(target_os = "android")]
-        {
-            return host::android_save_backup_json(&json);
-        }
-        #[cfg(not(target_os = "android"))]
-        {
-            let lang = self.lang.clone();
-            let Some(path) = rfd::FileDialog::new()
-                .set_file_name("ghalbol-keystore.json")
-                .save_file()
-            else {
-                return Err(i18n::phrase(&lang, "must_save"));
-            };
-            std::fs::write(&path, json).map_err(|e| e.to_string())?;
-            Ok(i18n::trf("msg_backup_saved_path", &[("path", &path.display().to_string())]))
-        }
-    }
-
-    pub(crate) fn finish_backup(&mut self, cx: &mut Cx, msg: String) {
-        if !self.needs_backup {
-            script_eval!(cx, {
-                mod.state.sheet_body = #(msg.clone())
-                ui.sheet_copy.render()
-            });
-            self.sync_sheet_body_text(cx, &msg);
-            return;
-        }
-        self.needs_backup = false;
-        let ns = self.namespace.clone();
-        let pk = self
-            .session
-            .as_ref()
-            .map(|s| s.public_key_hex.clone())
-            .unwrap_or_default();
-        self.page.clear();
-        self.show_hub(cx, &pk, &msg);
-        let _ = crate::bg_jobs::start_network_bg(ns);
-    }
-
-    #[cfg(not(target_os = "android"))]
-    pub(crate) fn import_backup(&mut self) -> Result<host::UnlockedSession, String> {
-        let lang = self.lang.clone();
-        if self.password.is_empty() {
-            return Err(i18n::phrase(&lang, "enter_password"));
-        }
-        let Some(path) = rfd::FileDialog::new().pick_file() else {
-            return Err(i18n::phrase(&lang, "choose_file"));
-        };
-        let meta = std::fs::metadata(&path).map_err(|e| e.to_string())?;
-        if meta.len() > host::MAX_PICKED_BACKUP_BYTES as u64 {
-            return Err(i18n::trf(
-                "msg_backup_file_too_large",
-                &[("mb", &(host::MAX_PICKED_BACKUP_BYTES / (1024 * 1024)).to_string())],
-            ));
-        }
-        let json = std::fs::read_to_string(&path).map_err(|e| e.to_string())?;
-        host::import_keystore(&self.namespace, &self.password, &json)
-    }
-
-    pub(crate) fn import_backup_from_paste(&mut self) -> Result<host::UnlockedSession, String> {
-        let lang = self.lang.clone();
-        if self.password.is_empty() {
-            return Err(i18n::phrase(&lang, "enter_password"));
-        }
-        let json = self.paste.trim();
-        if json.is_empty() {
-            return Err(i18n::tr("msg_paste_keystore_backup"));
-        }
-        if json.len() > host::MAX_PICKED_BACKUP_BYTES {
-            return Err(i18n::trf(
-                "msg_backup_paste_too_large",
-                &[("mb", &(host::MAX_PICKED_BACKUP_BYTES / (1024 * 1024)).to_string())],
-            ));
-        }
-        if !(json.starts_with('{') && json.contains("identity_ciphertext")) {
-            return Err(i18n::tr("msg_not_a_backup_json"));
-        }
-        host::import_keystore(&self.namespace, &self.password, json)
     }
 
     pub(crate) fn clear_chat_notice(&mut self) {
@@ -1884,30 +1809,15 @@ impl App {
                 let sent = host::send_picked_attachment(&self.namespace, &peer, &uri);
                 self.show_attach_result(cx, sent);
             }
-            Answer::Picked(id, uri) if id == android_pick::BACKUP => {
-                let imported = host::read_picked_file(&uri, host::MAX_PICKED_BACKUP_BYTES)
-                    .and_then(|(_, bytes)| {
-                        String::from_utf8(bytes)
-                            .map_err(|_| i18n::tr("msg_not_a_backup_file"))
-                    })
-                    .and_then(|json| {
-                        self.paste = json;
-                        self.import_backup_from_paste()
-                    });
-                match imported {
-                    Ok(session) => self.finish_import_backup(cx, session),
-                    Err(e) => {
-                        let e = crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e));
-                        self.show_identity_status(cx, &e);
-                    }
-                }
+            Answer::Picked(id, uri) if id == android_pick::ACCOUNT_FILE => {
+                self.use_account_file(cx, &uri);
+            }
+            Answer::SaveTo(uri) => {
+                let bytes = std::mem::take(&mut self.file_to_save);
+                self.write_account_file(cx, &uri, &bytes);
             }
             Answer::Picked(id, uri) if id == android_pick::QR_PICTURE => {
                 self.join_from_qr_picture(cx, &uri);
-            }
-            // No file chosen: offer pasting the backup JSON instead.
-            Answer::Cancelled(id) if id == android_pick::BACKUP => {
-                self.open_import_backup_sheet(cx);
             }
             Answer::Cancelled(id) if id == android_pick::ATTACHMENT => {
                 let _ = android_pick::take_attach_peer();

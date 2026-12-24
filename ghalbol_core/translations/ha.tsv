@@ -10,7 +10,6 @@ blocked_short	An toshe
 delivery_short	Isarwa
 app_log	Bayanan manhaja
 private_key	Maɓallin sirri
-backup_short	Madadi
 password_short	Kalmar wucewa
 about_short	Game da
 language	Harshe
@@ -52,15 +51,11 @@ delivery	Ma'ajiyar isarwa
 log	Bayanan manhaja
 key	Maɓallin sirri
 key_body	Shigar da kalmar wucewar manhaja a ƙasa, sannan ka nuna maɓallin. Ka yi haka a wuri na sirri kawai.
-backup	Fitar da madadi
-backup_body	Yana ajiye ma'ajiyar maɓallai da aka ɓoye. Har yanzu kana buƙatar kalmar wucewar manhaja don buɗe ta a wata na'ura.
 password	Canza kalmar wucewa
 password_body	Rubuta kalmar wucewar manhaja ta yanzu, sannan sabuwar sau biyu. Tsofaffin madadi suna amfani da tsohuwar kalmar wucewa, don haka ka fitar da sabon madadi bayan wannan.
 about	Game da Ghal Bol
 about_body	Manhajar saƙonni da aka ɓoye daga farko zuwa ƙarshe. Kowace na'ura tana ajiye tarihin hirarta.
 no_status	Ba a saita matsayi ba
-save_backup	Ajiye madadinka
-save_backup_body	Ajiye madadin da aka ɓoye kafin amfani da hira.
 back	Baya
 join_go	Shiga
 add_go	Ƙara lamba
@@ -68,15 +63,11 @@ add_short	Ƙara
 toggle	Toshe/cire toshe
 refresh	Sabunta
 show_key	Nuna maɓalli
-save	Ajiye madadi
 change	Canza kalmar wucewa
 save_status	Ajiye matsayi
 speaker	Lasifika
 speaker_off	Kashe lasifika
 call_direct	Kai tsaye
-must_save	Ajiye madadi kafin ci gaba.
-enter_password	Da farko shigar da kalmar wucewar manhaja ta wannan madadin.
-choose_file	Zaɓi fayil ɗin madadin ma'ajiyar maɓallai.
 press_back_again_exit	Sake danna Baya don fita
 added	An ƙara lambar sadarwa
 saved_prefix	An ajiye
@@ -98,15 +89,10 @@ unlock_with_biometrics	Buɗe da yatsa ko fuska
 forgot_password	Ka manta kalmar wucewa?
 delete_identity	Share shaida a wannan na'ura
 delete_identity_warning	Wannan zai share shaidarka daga wannan na'ura. Ba tare da maɓallin sirrinka da algoridim ɗinsa ba, ba za a sake iya buɗe saƙonninka da lambobin sadarwarka ba har abada. Ka fara adana maɓallin da algoridim ɗin.
-import_keystore_backup	Shigo da madadin ma'ajiyar maɓallai
-import_backup_body	Liƙa cikakken JSON na ma'ajiyar maɓallai (fayil ɗin da aka ajiye a matsayin ghalbol-keystore.json). Yi amfani da kalmar wucewar manhaja da kake shigarwa a allon buɗewa.
-import	Shigo da shi
-choose_keystore_backup	Zaɓi madadin ma'ajiyar maɓallanka
 still_unlocking	Har yanzu ana buɗewa…
 unlocking	Ana buɗewa…
 waiting_for_biometrics	Ana jiran yatsa ko fuska…
 locked_hint	Shigar da kalmar wucewarka don nuna hirarraki. Hanyar sadarwa tana nan a haɗe.
-save_backup_first_body	Wannan shaida tana a wannan na'ura kawai har sai ka fitar da madadin da aka ɓoye. Ajiye shi, sannan ka adana fayil ɗin tare da kalmar wucewar manhaja.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Nemi lambobin sadarwa…
@@ -170,9 +156,7 @@ display_name_title	Sunan nuni a gayyata
 display_name_help	Suna na zaɓi da baƙi ke gani idan sun duba QR ɗinka. An ajiye a wannan na'ura.
 your_name_optional	Sunanka (na zaɓi)
 save_display_name	Ajiye sunan nuni
-backup_title	Madadi da maɓallin sirri
 nav_show_key	Nuna maɓallin sirri
-nav_export_backup	Fitar da madadi
 nav_change_password	Canza kalmar wucewa
 enable_biometric_unlock	Kunna buɗewa da yatsa ko fuska
 disable_biometric_unlock	Kashe buɗewa da yatsa ko fuska
@@ -185,7 +169,6 @@ language_body	Zaɓi harshen wannan manhaja. Sunayen asali suna buƙatar rubutun 
 current_password	Kalmar wucewa ta yanzu
 new_password	Sabuwar kalmar wucewa
 confirm_new_password	Tabbatar da sabuwar kalmar wucewa
-paste_keystore_backup	Liƙa madadin JSON na ma'ajiyar maɓallai
 public_key	Maɓallin jama'a
 display_name	Sunan nuni
 custom_status	Matsayi na musamman
@@ -247,14 +230,7 @@ msg_key_other_identity	Wannan maɓallin sirri na wata shaida ne daban.
 msg_biometric_not_available	Buɗewa da yatsa ko fuska ba ya samuwa.
 msg_biometric_enabled	An kunna buɗewa da yatsa ko fuska. Kana iya buɗewa daga allon shaida.
 msg_identity_deleted	An share shaida daga wannan na'ura
-msg_backup_imported	An shigo da madadi
-msg_backup_saved_path	An ajiye {path}. Adana wannan fayil da kalmar wucewar manhaja. Tsofaffin madadi suna amfani da kalmar wucewar da aka fitar da su da ita.
-msg_backup_saved_downloads	An ajiye a Saukarwa a matsayin ghalbol-keystore.json (an kuma adana a fayilolin manhaja). Adana wannan fayil da kalmar wucewar manhaja. Tsofaffin madadi suna amfani da kalmar wucewar da aka fitar da su da ita.
-msg_backup_file_too_large	Fayil ɗin madadi ya fi MB {mb}
-msg_backup_paste_too_large	Madadin da aka liƙa ya fi MB {mb}
-msg_paste_keystore_backup	Liƙa madadin JSON na ma'ajiyar maɓallai.
-msg_not_a_backup_json	Wannan bai yi kama da madadin JSON na ma'ajiyar maɓallan Ghal Bol ba.
-msg_not_a_backup_file	Wannan fayil ba madadin JSON na ma'ajiyar maɓallai ba ne.
+msg_not_a_copy	Wannan fayil ba asusun Ghal Bol ba ne.
 msg_reveal_key_warning	Duk wanda ke da wannan maɓalli zai iya sarrafa wannan shaida.
 msg_password_changed	An canza kalmar wucewa. Fitar da sabon madadi. Tsofaffin madadi suna amfani da tsohuwar kalmar wucewa.
 msg_enter_current_and_new	Shigar da kalmar wucewa ta yanzu da sabuwa.
@@ -401,6 +377,7 @@ copy	Kwafi
 edit	Gyara
 edited	An gyara
 not_signed	Babu sa hannu
+not_signed_why	Wannan saƙon ba shi da sa hannu, don haka daga baya babu wanda zai iya tabbatar da wanda ya rubuta shi. Yawanci hakan na nufin an aiko shi daga tsohon sigar Ghal Bol.
 pin	Liƙa
 unpin	Cire liƙawa
 delete_for_me	Share mini
@@ -420,3 +397,44 @@ report	Kai ƙara
 report_body	Rubuta wa {email} abin da ya faru. Za ka kuma iya toshe wannan mutum.
 problem_nav	Ghal Bol ta sami matsala — aika rahoto
 problem_body	Rahoton yana faɗin inda manhajar ta gaza. Babu saƙonni, sunaye ko maɓallai a ciki.
+
+# ——— Copies of the account ———
+copy_settings	Maido da asusunka
+copy_title	Idan ka rasa wannan na'ura ko ka cire manhajar
+copy_intro	Asusunka da lambobin sadarwarka suna nan kawai. Babu wani da yake da su, ko mu ma. Ajiye kwafi don ka iya maido da su.
+copy_google	Kwafi a madadin Google naka
+copy_google_body	Yana dawowa da kansa idan ka sake shigar da Ghal Bol.
+copy_need	Abin da kake buƙata
+copy_google_need	Kalmar wucewarka ta Ghal Bol, asusun Google, da makullin allo a wannan wayar.
+copy_who	Wa zai iya samunsa
+copy_google_who	Google na adana kwafin amma ba ya iya buɗe shi. Google na iya ganin kana amfani da Ghal Bol.
+copy_know	Yana da kyau ka sani
+copy_google_know	Wayar tana yin kwafin da kanta, a mafi yawa sau ɗaya cikin 'yan sa'o'i.
+copy_file	Fayil da kake ajiyewa
+copy_file_body	Kana ajiye shi inda kake so, misali a kwamfuta ko USB.
+copy_file_need	Fayil ɗin da kalmar wucewarka ta Ghal Bol. Yana aiki a wata waya ko kwamfuta ma.
+copy_file_who	Sai wanda yake da fayil ɗin da kuma kalmar wucewarka.
+copy_file_know	Mutanen da ka ƙara daga baya ba sa ciki. Riƙa ajiye sabon fayil lokaci zuwa lokaci.
+copy_messages	Haɗa da saƙonninka
+copy_messages_body	Idan ba duka suka shiga ba, ana riƙe sababbi. Hotuna da saƙonnin murya ba sa cikin kwafin. Saƙon da aka share wa kowa yana nan a ciki har zuwa kwafi na gaba.
+copy_advice	Ba ka da tabbas? Ɗauki duka biyun. Idan ɗaya ya ɓace, kana da ɗayan.
+copy_password	Ka tuna kalmar wucewarka. Kana buƙatarta don buɗe kwafi.
+copy_later	Kana iya canza wannan a kowane lokaci a Saituna.
+copy_keep	Ajiye kwafina
+copy_none	Ci gaba ba tare da kwafi ba
+copy_none_title	Ci gaba ba tare da kwafi ba?
+copy_none_body	Idan wannan na'ura ta ɓace ko ta lalace, ko aka cire manhajar, asusunka da lambobin sadarwarka sun tafi. Za ka fara da sabon asusu, kuma sai mutanenka sun sake ƙara ka. Babu wanda zai iya dawo maka da su, ko mu ma.
+copy_go_back	Koma ka zaɓi kwafi
+copy_saved	Ajiyewa ta ƙarshe: {when}
+copy_never	Ba a ajiye komai ba tukuna
+copy_no_lock	Saita makullin allo a wannan wayar. Idan babu shi, babu kwafin da ke zuwa Google.
+copy_new_contacts	Lambobin da aka ƙara tun daga lokacin: {n}. Ba sa cikin wannan fayil.
+copy_save_file	Ajiye sabon fayil
+copy_settings_note	Kowane kwafi yana buɗewa ne kawai da kalmar wucewar da kake da ita lokacin da aka yi shi.
+copy_explain	Karanta abin da kowanne yake yi
+copy_welcome	Barka da dawowa
+copy_found	Mun sami asusunka a madadin Google naka. Shigar da kalmar wucewarka ta Ghal Bol don buɗe shi.
+copy_file_found	Wannan shi ne fayil ɗin asusunka. Shigar da kalmar wucewar da kake da ita lokacin da ka ajiye shi.
+copy_open	Buɗe asusuna
+copy_use_file	Yi amfani da fayil ɗin asusuna
+copy_new_account	Fara da sabon asusu

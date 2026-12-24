@@ -1,0 +1,255 @@
+//! Copies of the account: the choice, the Google backup, the account file, and getting back in.
+
+use std::sync::{Mutex, OnceLock};
+use std::time::{Duration, Instant};
+
+use super::cfg;
+use super::identity::{
+    UnlockedSession, allow_unlock_attempt, install_unlocked, require_app_password, require_good_new_password,
+};
+use crate::account_copy::{self as copies, GoogleFiles, Opened, Opener};
+use crate::attach_v1::now_ms;
+use crate::contacts_v1;
+use crate::preferences_v1::{copies_get, copies_update};
+use crate::session_runtime::unlocked_identity_clone;
+
+pub use crate::account_copy::MAX_FILE_BYTES as MAX_ACCOUNT_FILE_BYTES;
+
+/// Why the phone could not put the copy in the Google backup.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum GoogleProblem {
+    /// Android encrypts a backup only on a phone with a screen lock, so nothing was handed over.
+    NoScreenLock,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct CopyStatus {
+    pub google: bool,
+    pub messages: bool,
+    /// When the phone last took the copy for the Google backup.
+    pub google_at_ms: Option<i64>,
+    pub google_problem: Option<GoogleProblem>,
+    pub file_at_ms: Option<i64>,
+    /// Contacts added after the account file was saved.
+    pub contacts_since_file: usize,
+}
+
+pub fn copy_status(app_namespace: &str) -> CopyStatus {
+    let cfg = cfg(app_namespace);
+    let settings = copies_get(&cfg).unwrap_or_default();
+    let agent = GoogleFiles::new(&cfg).ok().and_then(|f| f.status()).filter(|_| settings.google);
+    let contacts_since_file = settings.file_at_ms.map_or(0, |saved| {
+        let contacts = contacts_v1::list_contacts(app_namespace).unwrap_or_default();
+        contacts.iter().filter(|c| c.is_known && c.created_at_ms.unwrap_or(0) > saved).count()
+    });
+    CopyStatus {
+        google: settings.google,
+        messages: settings.messages,
+        google_at_ms: agent.as_ref().filter(|(_, what)| what == "ok").map(|(at, _)| *at),
+        google_problem: agent.filter(|(_, what)| what == "no_lock").map(|_| GoogleProblem::NoScreenLock),
+        file_at_ms: settings.file_at_ms,
+        contacts_since_file,
+    }
+}
+
+/// Android 9 and later encrypt the backup end to end, so only they are offered it.
+pub fn google_copy_supported() -> bool {
+    #[cfg(target_os = "android")]
+    {
+        crate::incoming_call_android::sdk_int().is_ok_and(|sdk| sdk >= 28)
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        false
+    }
+}
+
+/// Keep a copy in the Google backup or not, and take messages along or not (also in later files).
+/// Turning the copy off removes it from the backup.
+pub fn set_copies(app_namespace: &str, google: bool, messages: bool) -> Result<(), String> {
+    let cfg = cfg(app_namespace);
+    let files = GoogleFiles::new(&cfg)?;
+    if google {
+        files.write(&cfg, &unlocked_identity_clone()?, messages, now_ms())?;
+    } else {
+        files.clear()?;
+    }
+    copies_update(&cfg, |c| (c.google, c.messages) = (google, messages)).map_err(|e| e.to_string())?;
+    tell_backup_service();
+    Ok(())
+}
+
+/// The account file, with messages if they were chosen.
+pub fn account_file(app_namespace: &str) -> Result<Vec<u8>, String> {
+    let cfg = cfg(app_namespace);
+    let messages = copies_get(&cfg).map_err(|e| e.to_string())?.messages;
+    copies::account_file(&cfg, &unlocked_identity_clone()?, messages, now_ms())
+}
+
+/// The name offered when the file is saved.
+pub fn account_file_name() -> String {
+    format!("Ghal Bol account {}.ghalbol", chrono::Local::now().format("%Y-%m-%d"))
+}
+
+/// The person saved [`account_file`] somewhere.
+pub fn note_account_file_saved(app_namespace: &str) -> Result<(), String> {
+    copies_update(&cfg(app_namespace), |c| c.file_at_ms = Some(now_ms())).map_err(|e| e.to_string())
+}
+
+/// When the copy that came back with the app from the Google backup was made. `None` once there
+/// is an account on this device.
+pub fn found_copy(app_namespace: &str) -> Option<i64> {
+    if super::keystore_exists(app_namespace) {
+        return None;
+    }
+    copies::saved_at_ms(GoogleFiles::new(&cfg(app_namespace)).ok()?.found()?.first()?)
+}
+
+/// An error for a chosen file that no password could open.
+pub fn check_account_file(bytes: &[u8]) -> Result<(), String> {
+    let old_backup = || bytes.starts_with(b"{") && bytes.windows(19).any(|w| w == b"identity_ciphertext");
+    if copies::is_copy(bytes) || old_backup() { Ok(()) } else { Err(copies::NOT_A_COPY.into()) }
+}
+
+/// Where a copy to open comes from.
+#[derive(Clone)]
+pub enum CopySource {
+    /// [`found_copy`].
+    Google,
+    /// The bytes of an account file, or of a backup from earlier versions.
+    File(Vec<u8>),
+}
+
+/// Open a copy with the app password it was made with, and put everything back.
+pub fn open_copy(app_namespace: &str, source: CopySource, password: &str) -> Result<UnlockedSession, String> {
+    require_app_password(password)?;
+    if let CopySource::File(bytes) = &source {
+        if !copies::is_copy(bytes) {
+            let json = std::str::from_utf8(bytes).map_err(|_| copies::NOT_A_COPY)?;
+            return super::import_keystore(app_namespace, password, json);
+        }
+    }
+    allow_unlock_attempt(app_namespace)?;
+    open(app_namespace, source, &Opener::Password(password))
+}
+
+/// Open a copy without its password: the private key and its algorithm are enough.
+pub fn open_copy_with_private_key(
+    app_namespace: &str,
+    source: CopySource,
+    secret_hex: &str,
+    algorithm: &str,
+    new_password: &str,
+) -> Result<UnlockedSession, String> {
+    require_good_new_password(new_password)?;
+    if matches!(&source, CopySource::File(bytes) if !copies::is_copy(bytes)) {
+        // A backup of earlier versions holds nothing but the key.
+        return super::unlock_with_options(app_namespace, new_password, Some(algorithm), Some(secret_hex));
+    }
+    let algorithm = crate::IdentityAlgorithm::from_wire_id(algorithm)?;
+    open(app_namespace, source, &Opener::PrivateKey { secret_hex, algorithm, new_password })
+}
+
+fn open(app_namespace: &str, source: CopySource, opener: &Opener<'_>) -> Result<UnlockedSession, String> {
+    let cfg = cfg(app_namespace);
+    let google = GoogleFiles::new(&cfg)?;
+    let (files, from_google) = match source {
+        CopySource::Google => (google.found().ok_or(copies::NOT_A_COPY)?, true),
+        CopySource::File(bytes) => (vec![bytes], false),
+    };
+    let Opened { identity, account, messages } = copies::open_and_keep_identity(&cfg, &files, opener)?;
+    let session = install_unlocked(app_namespace, identity)?;
+    // The account is open now. Trouble with the rest must not look like a failure to get in, and
+    // what Google gave back is kept until everything of it is here.
+    match copies::put_back(&cfg, account, messages) {
+        Ok(()) if from_google => google.forget_found()?,
+        Ok(()) => {}
+        Err(e) => crate::flow_log::warn("Copy", format!("not everything was put back: {e}")),
+    }
+    Ok(session)
+}
+
+/// The password changed: the copy in the Google backup opens with the new one from now on.
+pub(super) fn relock_google_copy(app_namespace: &str) {
+    let settings = copies_get(&cfg(app_namespace)).unwrap_or_default();
+    if settings.google
+        && google_copy_supported()
+        && let Err(e) = set_copies(app_namespace, true, settings.messages)
+    {
+        crate::flow_log::warn("Copy", format!("copy keeps the old password for now: {e}"));
+    }
+}
+
+/// The account is deleted from this device: its copy in the Google backup goes too.
+pub(super) fn drop_google_copy(app_namespace: &str) {
+    let files = GoogleFiles::new(&cfg(app_namespace));
+    if let Err(e) = files.and_then(|f| f.clear().and_then(|()| f.forget_found())) {
+        crate::flow_log::warn("Copy", format!("copy not removed: {e}"));
+    }
+    tell_backup_service();
+}
+
+/// How often messages are taken along again. Android sends a copy every few hours at most.
+const MESSAGES_EVERY: Duration = Duration::from_secs(60 * 60);
+const LOOK_EVERY: Duration = Duration::from_secs(60);
+
+#[derive(Default)]
+struct LastCopy {
+    contacts: u64,
+    chats: Option<(std::time::SystemTime, u64)>,
+    at: Option<Instant>,
+}
+
+/// Keeps the copy for the Google backup current while the app is signed in.
+pub(super) fn keep_google_copy_current(app_namespace: &str) {
+    static NAMESPACE: Mutex<String> = Mutex::new(String::new());
+    static THREAD: OnceLock<()> = OnceLock::new();
+    if !google_copy_supported() {
+        return;
+    }
+    *NAMESPACE.lock().unwrap_or_else(|e| e.into_inner()) = app_namespace.to_string();
+    THREAD.get_or_init(|| {
+        let run = || {
+            let mut last = LastCopy::default();
+            loop {
+                std::thread::sleep(LOOK_EVERY);
+                let ns = NAMESPACE.lock().unwrap_or_else(|e| e.into_inner()).clone();
+                if let Err(e) = refresh_google_copy(&ns, &mut last) {
+                    crate::flow_log::warn("Copy", format!("copy for the Google backup: {e}"));
+                }
+            }
+        };
+        if let Err(e) = std::thread::Builder::new().name("account-copy".into()).spawn(run) {
+            crate::flow_log::warn("Copy", format!("no copies while running: {e}"));
+        }
+    });
+}
+
+fn refresh_google_copy(app_namespace: &str, last: &mut LastCopy) -> Result<(), String> {
+    let Ok(ident) = unlocked_identity_clone() else {
+        return Ok(());
+    };
+    let cfg = cfg(app_namespace);
+    let settings = copies_get(&cfg).map_err(|e| e.to_string())?;
+    if !settings.google {
+        return Ok(());
+    }
+    let contacts = contacts_v1::contacts_change_version();
+    let chats = crate::dm_transcript_store::chats_stamp(app_namespace);
+    // Every message changes the contact list too, so the time counts for both.
+    let unchanged = contacts == last.contacts && (chats == last.chats || !settings.messages);
+    if last.at.is_some_and(|at| unchanged || at.elapsed() < MESSAGES_EVERY) {
+        return Ok(());
+    }
+    GoogleFiles::new(&cfg)?.write(&cfg, &ident, settings.messages, now_ms())?;
+    *last = LastCopy { contacts, chats, at: Some(Instant::now()) };
+    tell_backup_service();
+    Ok(())
+}
+
+fn tell_backup_service() {
+    #[cfg(target_os = "android")]
+    if let Err(e) = crate::incoming_call_android::backup_data_changed() {
+        crate::flow_log::warn("Copy", format!("backup service not told: {e}"));
+    }
+}

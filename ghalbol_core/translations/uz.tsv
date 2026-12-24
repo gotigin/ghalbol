@@ -10,7 +10,6 @@ blocked_short	Bloklanganlar
 delivery_short	Yetkazish
 app_log	Ilova jurnali
 private_key	Shaxsiy kalit
-backup_short	Zaxira nusxa
 password_short	Parol
 about_short	Haqida
 language	Til
@@ -52,15 +51,11 @@ delivery	Yetkazish ombori
 log	Ilova jurnali
 key	Shaxsiy kalit
 key_body	Pastda ilova parolini kiriting, soʻng kalitni koʻrsating. Buni faqat hech kim koʻrmaydigan joyda qiling.
-backup	Zaxira nusxani eksport qilish
-backup_body	Shifrlangan kalitlar omborini saqlaydi. Uni boshqa qurilmada ochish uchun baribir ilova parolingiz kerak boʻladi.
 password	Parolni oʻzgartirish
 password_body	Joriy ilova parolini, soʻng yangi parolni ikki marta kiriting. Eski zaxira nusxalar eski parol bilan qoladi, shuning uchun keyin yangi zaxira nusxa oling.
 about	Ghal Bol haqida
 about_body	Boshdan-oxir shifrlangan messenjer. Har bir qurilma oʻz yozishmalar tarixini saqlaydi.
 no_status	Holat belgilanmagan
-save_backup	Zaxira nusxani saqlang
-save_backup_body	Chatdan foydalanishdan oldin shifrlangan zaxira nusxani saqlang.
 back	Orqaga
 join_go	Qoʻshilish
 add_go	Kontakt qoʻshish
@@ -68,15 +63,11 @@ add_short	Qoʻshish
 toggle	Blokni almashtirish
 refresh	Yangilash
 show_key	Kalitni koʻrsatish
-save	Zaxira nusxani saqlash
 change	Parolni oʻzgartirish
 save_status	Holatni saqlash
 speaker	Karnay
 speaker_off	Karnay oʻchirilgan
 call_direct	Toʻgʻridan-toʻgʻri
-must_save	Davom etishdan oldin zaxira nusxani saqlang.
-enter_password	Avval bu zaxira nusxaning ilova parolini kiriting.
-choose_file	Kalitlar omborining zaxira nusxa faylini tanlang.
 press_back_again_exit	Chiqish uchun «Orqaga»ni yana bosing
 added	Kontakt qoʻshildi
 saved_prefix	Saqlandi
@@ -98,15 +89,10 @@ unlock_with_biometrics	Biometriya bilan ochish
 forgot_password	Parolni unutdingizmi?
 delete_identity	Bu qurilmadagi identifikatorni oʻchirish
 delete_identity_warning	Bu identifikatoringizni ushbu qurilmadan oʻchiradi. Shaxsiy kalit va uning algoritmisiz xabarlaringiz va kontaktlaringizni boshqa hech qachon ochib boʻlmaydi. Avval kalit va algoritmni saqlab oling.
-import_keystore_backup	Kalitlar ombori zaxira nusxasini import qilish
-import_backup_body	Kalitlar omborining JSON matnini toʻliq qoʻying (ghalbol-keystore.json sifatida saqlangan fayl). Qulfni ochish ekranida kiritadigan ilova parolidan foydalaning.
-import	Import qilish
-choose_keystore_backup	Kalitlar ombori zaxira nusxasini tanlang
 still_unlocking	Qulf hali ochilmoqda…
 unlocking	Qulf ochilmoqda…
 waiting_for_biometrics	Biometriya kutilmoqda…
 locked_hint	Chatlarni koʻrsatish uchun parolingizni kiriting. Tarmoq ulangan holda qoladi.
-save_backup_first_body	Shifrlangan zaxira nusxani eksport qilmaguningizcha bu identifikator faqat shu qurilmada mavjud. Uni saqlang, faylni va ilova parolini birga asrang.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Kontaktlardan qidirish…
@@ -170,9 +156,7 @@ display_name_title	Takliflardagi koʻrsatiladigan ism
 display_name_help	QR kodingizni skanerlagan mehmonlar koʻradigan ixtiyoriy ism. Shu qurilmada saqlanadi.
 your_name_optional	Ismingiz (ixtiyoriy)
 save_display_name	Koʻrsatiladigan ismni saqlash
-backup_title	Zaxira nusxa va shaxsiy kalit
 nav_show_key	Shaxsiy kalitni koʻrsatish
-nav_export_backup	Zaxira nusxani eksport qilish
 nav_change_password	Parolni oʻzgartirish
 enable_biometric_unlock	Biometrik ochishni yoqish
 disable_biometric_unlock	Biometrik ochishni oʻchirish
@@ -185,7 +169,6 @@ language_body	Bu ilova tilini tanlang. Tillarning oʻz nomlarini koʻrsatish uch
 current_password	Joriy parol
 new_password	Yangi parol
 confirm_new_password	Yangi parolni tasdiqlang
-paste_keystore_backup	Kalitlar omborining JSON zaxira nusxasini qoʻying
 public_key	Ochiq kalit
 display_name	Koʻrsatiladigan ism
 custom_status	Shaxsiy holat
@@ -247,14 +230,7 @@ msg_key_other_identity	Bu maxfiy kalit boshqa identifikatorga tegishli.
 msg_biometric_not_available	Biometrik ochish mavjud emas.
 msg_biometric_enabled	Biometrik ochish yoqildi. Qulfni identifikator ekranidan ochishingiz mumkin.
 msg_identity_deleted	Identifikator bu qurilmadan oʻchirildi
-msg_backup_imported	Zaxira nusxa import qilindi
-msg_backup_saved_path	{path} saqlandi. Bu faylni va ilova parolini asrang. Eski zaxira nusxalar eksport qilingan paytdagi parol bilan qoladi.
-msg_backup_saved_downloads	«Yuklanmalar» jildiga ghalbol-keystore.json sifatida saqlandi (ilova fayllarida ham bor). Bu faylni va ilova parolini asrang. Eski zaxira nusxalar eksport qilingan paytdagi parol bilan qoladi.
-msg_backup_file_too_large	Zaxira nusxa fayli {mb} MB dan katta
-msg_backup_paste_too_large	Qoʻyilgan zaxira nusxa {mb} MB dan katta
-msg_paste_keystore_backup	Kalitlar omborining JSON zaxira nusxasini qoʻying.
-msg_not_a_backup_json	Bu Ghal Bol kalitlar omborining JSON zaxira nusxasiga oʻxshamaydi.
-msg_not_a_backup_file	Bu fayl kalitlar omborining JSON zaxira nusxasi emas.
+msg_not_a_copy	Bu fayl Ghal Bol hisobi emas.
 msg_reveal_key_warning	Bu kalitga ega boʻlgan har kim bu identifikatorni boshqara oladi.
 msg_password_changed	Parol oʻzgartirildi. Yangi zaxira nusxani eksport qiling. Eski zaxira nusxalar eski parol bilan qoladi.
 msg_enter_current_and_new	Joriy parolni va yangi parolni kiriting.
@@ -401,6 +377,7 @@ copy	Nusxalash
 edit	Tahrirlash
 edited	Tahrirlangan
 not_signed	Imzosiz
+not_signed_why	Bu xabarda imzo yoʻq, shuning uchun uni kim yozganini keyin hech kim isbotlay olmaydi. Odatda bu uning Ghal Bolning eski versiyasidan yuborilganini bildiradi.
 pin	Qadash
 unpin	Qadashni bekor qilish
 delete_for_me	Menda oʻchirish
@@ -420,3 +397,44 @@ report	Shikoyat qilish
 report_body	Nima boʻlganini {email} manziliga yozing. Bu odamni bloklashingiz ham mumkin.
 problem_nav	Ghal Bol’da muammo yuz berdi — hisobot yuborish
 problem_body	Hisobot ilova qayerda ishdan chiqqanini aytadi. Unda xabar, ism yoki kalit yoʻq.
+
+# ——— Copies of the account ———
+copy_settings	Hisobingizni qaytarib olish
+copy_title	Agar bu qurilmani yoʻqotsangiz yoki ilovani oʻchirsangiz
+copy_intro	Hisobingiz va kontaktlaringiz faqat shu yerda. Ular boshqa hech kimda, hatto bizda ham yoʻq. Qaytarib olish uchun nusxasini saqlang.
+copy_google	Google zaxirangizdagi nusxa
+copy_google_body	Ghal Bolni qayta oʻrnatganingizda oʻzi qaytadi.
+copy_need	Sizga nima kerak
+copy_google_need	Ghal Bol parolingiz, Google hisobi va shu telefonda ekran qulfi.
+copy_who	Unga kim yeta oladi
+copy_google_who	Google nusxani saqlaydi, lekin ocha olmaydi. Google Ghal Bol ishlatishingizni koʻradi.
+copy_know	Bilib qoʻying
+copy_google_know	Telefon nusxani oʻzi yaratadi, koʻpi bilan bir necha soatda bir marta.
+copy_file	Oʻzingiz saqlaydigan fayl
+copy_file_body	Xohlagan joyingizga saqlaysiz, masalan, kompyuterga yoki USB xotiraga.
+copy_file_need	Fayl va Ghal Bol parolingiz. Boshqa telefonda yoki kompyuterda ham ishlaydi.
+copy_file_who	Faqat ham fayl, ham parolingizga ega boʻlgan odam.
+copy_file_know	Keyin qoʻshgan odamlaringiz unda yoʻq. Vaqti-vaqti bilan yangi fayl saqlang.
+copy_messages	Xabarlaringizni ham qoʻshish
+copy_messages_body	Hammasi sigʻmasa, eng yangilari qoladi. Suratlar va ovozli xabarlar nusxada yoʻq. Hammada oʻchirilgan xabar keyingi nusxagacha unda qoladi.
+copy_advice	Ishonchingiz komil emasmi? Ikkalasini ham tanlang. Biri yoʻqolsa, ikkinchisi qoladi.
+copy_password	Parolingizni eslab qoling. Nusxani ochish uchun kerak boʻladi.
+copy_later	Buni istalgan vaqtda Sozlamalarda oʻzgartirishingiz mumkin.
+copy_keep	Nusxamni saqlash
+copy_none	Nusxasiz davom etish
+copy_none_title	Nusxasiz davom etilsinmi?
+copy_none_body	Bu qurilma yoʻqolsa yoki buzilsa yoxud ilova oʻchirilsa, hisobingiz va kontaktlaringiz yoʻqoladi. Yangi hisob bilan boshlaysiz va kontaktlaringiz sizni qayta qoʻshishi kerak boʻladi. Ularni hech kim qaytarib bera olmaydi, biz ham.
+copy_go_back	Orqaga qaytib, nusxa tanlash
+copy_saved	Oxirgi saqlangan: {when}
+copy_never	Hali hech narsa saqlanmagan
+copy_no_lock	Shu telefonda ekran qulfini oʻrnating. Usiz Googlega nusxa yuborilmaydi.
+copy_new_contacts	Shundan beri qoʻshilgan kontaktlar: {n}. Ular oʻsha faylda yoʻq.
+copy_save_file	Yangi fayl saqlash
+copy_settings_note	Har bir nusxa faqat yaratilgan paytdagi parolingiz bilan ochiladi.
+copy_explain	Har biri nima qilishini oʻqish
+copy_welcome	Xush kelibsiz, qaytganingiz bilan
+copy_found	Hisobingizni Google zaxirangizdan topdik. Uni ochish uchun Ghal Bol parolingizni kiriting.
+copy_file_found	Bu hisob faylingiz. Uni saqlagan paytdagi parolingizni kiriting.
+copy_open	Hisobimni ochish
+copy_use_file	Hisob faylimdan foydalanish
+copy_new_account	Yangi hisob bilan boshlash

@@ -10,7 +10,6 @@ blocked_short	Bloqueados
 delivery_short	Entrega
 app_log	Registro
 private_key	Clave privada
-backup_short	Copia
 password_short	Contraseña
 about_short	Acerca de
 language	Idioma
@@ -52,15 +51,11 @@ delivery	Almacenamiento de entrega
 log	Registro de la app
 key	Clave privada
 key_body	Escribe la contraseña de la app abajo y luego muestra la clave. Hazlo solo en un lugar privado.
-backup	Exportar copia de seguridad
-backup_body	Guarda el almacén de claves cifrado. Para desbloquearlo en otro dispositivo necesitarás también la contraseña de la app.
 password	Cambiar contraseña
 password_body	Escribe tu contraseña actual de la app y luego la nueva dos veces. Las copias anteriores siguen usando la contraseña antigua, así que exporta una copia nueva después.
 about	Acerca de Ghal Bol
 about_body	Mensajería cifrada de extremo a extremo. Cada dispositivo guarda su propio historial.
 no_status	Sin estado
-save_backup	Guarda tu copia de seguridad
-save_backup_body	Guarda la copia de seguridad cifrada antes de chatear.
 back	Atrás
 join_go	Unirse
 add_go	Añadir contacto
@@ -68,15 +63,11 @@ add_short	Añadir
 toggle	Bloquear/desbloquear
 refresh	Actualizar
 show_key	Mostrar clave
-save	Guardar copia
 change	Cambiar contraseña
 save_status	Guardar estado
 speaker	Altavoz
 speaker_off	Altavoz desactivado
 call_direct	Directo
-must_save	Guarda la copia de seguridad antes de continuar.
-enter_password	Primero escribe la contraseña de la app de esta copia.
-choose_file	Elige un archivo de copia del almacén de claves.
 press_back_again_exit	Pulsa Atrás otra vez para salir
 added	Contacto añadido
 saved_prefix	Guardado
@@ -98,15 +89,10 @@ unlock_with_biometrics	Desbloquear con biometría
 forgot_password	¿Olvidaste la contraseña?
 delete_identity	Eliminar la identidad de este dispositivo
 delete_identity_warning	Esto elimina tu identidad de este dispositivo. Sin tu clave privada y su algoritmo, tus mensajes y contactos no podrán volver a abrirse nunca. Guarda primero la clave y el algoritmo.
-import_keystore_backup	Importar copia del almacén de claves
-import_backup_body	Pega el JSON completo del almacén de claves (el archivo guardado como ghalbol-keystore.json). Usa la misma contraseña de la app que escribes en la pantalla de desbloqueo.
-import	Importar
-choose_keystore_backup	Elige tu copia del almacén de claves
 still_unlocking	Todavía desbloqueando…
 unlocking	Desbloqueando…
 waiting_for_biometrics	Esperando la biometría…
 locked_hint	Escribe tu contraseña para ver los chats. La red sigue conectada.
-save_backup_first_body	Esta identidad solo existe en este dispositivo hasta que exportes una copia de seguridad cifrada. Guárdala y conserva el archivo junto con tu contraseña de la app.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Buscar contactos…
@@ -170,9 +156,7 @@ display_name_title	Nombre visible en las invitaciones
 display_name_help	Nombre opcional que ven los invitados al escanear tu QR. Se guarda en este dispositivo.
 your_name_optional	Tu nombre (opcional)
 save_display_name	Guardar nombre visible
-backup_title	Copia de seguridad y clave privada
 nav_show_key	Mostrar clave privada
-nav_export_backup	Exportar copia de seguridad
 nav_change_password	Cambiar contraseña
 enable_biometric_unlock	Activar desbloqueo biométrico
 disable_biometric_unlock	Desactivar desbloqueo biométrico
@@ -185,7 +169,6 @@ language_body	Elige el idioma de esta app. Los nombres nativos necesitan las fue
 current_password	Contraseña actual
 new_password	Contraseña nueva
 confirm_new_password	Confirmar contraseña nueva
-paste_keystore_backup	Pegar copia JSON del almacén de claves
 public_key	Clave pública
 display_name	Nombre visible
 custom_status	Estado personalizado
@@ -247,14 +230,7 @@ msg_key_other_identity	Esta clave privada pertenece a otra identidad.
 msg_biometric_not_available	El desbloqueo biométrico no está disponible.
 msg_biometric_enabled	Desbloqueo biométrico activado. Puedes desbloquear desde la pantalla de identidad.
 msg_identity_deleted	Identidad eliminada de este dispositivo
-msg_backup_imported	Copia de seguridad importada
-msg_backup_saved_path	Guardado en {path}. Conserva este archivo y tu contraseña de la app. Las copias anteriores siguen usando la contraseña con la que se exportaron.
-msg_backup_saved_downloads	Guardado en Descargas como ghalbol-keystore.json (también se conserva en los archivos de la app). Conserva este archivo y tu contraseña de la app. Las copias anteriores siguen usando la contraseña con la que se exportaron.
-msg_backup_file_too_large	El archivo de copia supera los {mb} MB
-msg_backup_paste_too_large	La copia pegada supera los {mb} MB
-msg_paste_keystore_backup	Pega la copia JSON del almacén de claves.
-msg_not_a_backup_json	Eso no parece una copia JSON del almacén de claves de Ghal Bol.
-msg_not_a_backup_file	Ese archivo no es una copia JSON del almacén de claves.
+msg_not_a_copy	Ese archivo no es una cuenta de Ghal Bol.
 msg_reveal_key_warning	Cualquiera que tenga esta clave puede controlar esta identidad.
 msg_password_changed	Contraseña cambiada. Exporta una copia nueva. Las copias anteriores siguen usando la contraseña antigua.
 msg_enter_current_and_new	Escribe la contraseña actual y una nueva.
@@ -401,6 +377,7 @@ copy	Copiar
 edit	Editar
 edited	Editado
 not_signed	Sin firma
+not_signed_why	Este mensaje no tiene firma, así que nadie podrá demostrar después quién lo escribió. Normalmente significa que se envió desde una versión anterior de Ghal Bol.
 pin	Fijar
 unpin	Dejar de fijar
 delete_for_me	Eliminar para mí
@@ -420,3 +397,44 @@ report	Denunciar
 report_body	Escribe a {email} qué pasó. También puedes bloquear a esta persona.
 problem_nav	Ghal Bol tuvo un problema: enviar un informe
 problem_body	El informe dice dónde falló la aplicación. No contiene mensajes, nombres ni claves.
+
+# ——— Copies of the account ———
+copy_settings	Recuperar tu cuenta
+copy_title	Si pierdes este dispositivo o quitas la app
+copy_intro	Tu cuenta y tus contactos solo existen aquí. Nadie más los tiene, ni siquiera nosotros. Guarda una copia para poder recuperarlos.
+copy_google	Copia en tu copia de seguridad de Google
+copy_google_body	Vuelve sola cuando instalas Ghal Bol otra vez.
+copy_need	Qué necesitas
+copy_google_need	Tu contraseña de Ghal Bol, una cuenta de Google y un bloqueo de pantalla en este teléfono.
+copy_who	Quién podría acceder
+copy_google_who	Google guarda la copia, pero no puede abrirla. Google puede ver que usas Ghal Bol.
+copy_know	Conviene saber
+copy_google_know	El teléfono hace la copia solo, como mucho cada pocas horas.
+copy_file	Un archivo que guardas tú
+copy_file_body	Lo guardas donde quieras, por ejemplo en un ordenador o una memoria USB.
+copy_file_need	El archivo y tu contraseña de Ghal Bol. También sirve en otro teléfono o en un ordenador.
+copy_file_who	Solo alguien que tenga el archivo y tu contraseña.
+copy_file_know	Las personas que añadas después no están en él. Guarda un archivo nuevo de vez en cuando.
+copy_messages	Incluir tus mensajes
+copy_messages_body	Si no caben todos, se guardan los más nuevos. Las fotos y los mensajes de voz no están en la copia. Un mensaje eliminado para todos sigue en ella hasta la próxima copia.
+copy_advice	¿No lo tienes claro? Elige las dos. Si pierdes una, aún tienes la otra.
+copy_password	Recuerda tu contraseña. La necesitas para abrir una copia.
+copy_later	Puedes cambiar esto cuando quieras en Ajustes.
+copy_keep	Guardar mi copia
+copy_none	Continuar sin copia
+copy_none_title	¿Continuar sin copia?
+copy_none_body	Si este dispositivo se pierde o se rompe, o si se quita la app, tu cuenta y tus contactos desaparecen. Empiezas con una cuenta nueva y tus contactos tienen que añadirte otra vez. Nadie puede devolvértelos, ni siquiera nosotros.
+copy_go_back	Volver y elegir una copia
+copy_saved	Guardado por última vez: {when}
+copy_never	Aún no hay nada guardado
+copy_no_lock	Pon un bloqueo de pantalla en este teléfono. Sin él, no se envía ninguna copia a Google.
+copy_new_contacts	Contactos añadidos desde entonces: {n}. No están en ese archivo.
+copy_save_file	Guardar un archivo nuevo
+copy_settings_note	Cada copia solo se abre con la contraseña que tenías cuando se hizo.
+copy_explain	Leer qué hace cada una
+copy_welcome	Hola de nuevo
+copy_found	Encontramos tu cuenta en tu copia de seguridad de Google. Escribe tu contraseña de Ghal Bol para abrirla.
+copy_file_found	Este es el archivo de tu cuenta. Escribe la contraseña que tenías cuando lo guardaste.
+copy_open	Abrir mi cuenta
+copy_use_file	Usar el archivo de mi cuenta
+copy_new_account	Empezar con una cuenta nueva

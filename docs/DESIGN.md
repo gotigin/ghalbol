@@ -119,10 +119,10 @@ Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `pub
 
 Everything a person wrote, received or named is encrypted on the device. Code: `local_store.rs` (key, file format), `local_media.rs` (photos, files, voice notes), `local_upgrade.rs` (data of earlier versions).
 
-- **Key.** HKDF-SHA256 of the identity secret, which only the app password opens (Argon2id keystore). Changing the password or restoring a keystore backup keeps the key. Nothing else has to be kept safe, and there is no way in without the password or the private key.
+- **Key.** HKDF-SHA256 of the identity secret, which only the app password opens (Argon2id keystore). Changing the password or opening a copy of the account keeps the key. Nothing else has to be kept safe, and there is no way in without the password or the private key.
 - **The owner is never locked out.** The private key and its algorithm always open everything that is theirs. Forgotten password: `host::unlock_with_private_key` (**Forgot password?** on the unlock screen) checks that the key belongs to the identity on the device and sets a new password; a keystore too damaged to read is kept aside and replaced. New device or reinstall: import the key, and copied app data opens as before. Never bind stored data to anything else, such as the device, the password or a key that changes.
 - **Format.** `GBSEAL1\0 ‖ nonce24 ‖ ciphertext ‖ tag16`, XChaCha20-Poly1305, with the file's purpose authenticated.
-- **One set of files per identity.** The key id in the name comes from the key. After **Delete identity** the files stay and only that identity's backup opens them; a new identity starts empty.
+- **One set of files per identity.** The key id in the name comes from the key. After **Delete identity** the files stay and only that identity opens them again; a new identity starts empty.
 - **Logged out** (`host::lock`) nothing can be read or written. Hiding the hub does not log out, so messages keep arriving.
 - **Media paths.** Transcript rows hold the path a file would have without encryption (`…/voice/{id}.opus`, `…/attach/downloads/{id}-{name}`). Never open such a path directly: use `local_media::read`, `write` and `len`. The name on disk is derived from the key, so it does not give the file name away. A path from the device the data was moved from still finds its file.
 - **Photos** are shown by the app itself, decoded in memory (`ghalbol_core::photo`), with no unencrypted copy.

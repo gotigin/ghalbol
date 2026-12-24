@@ -10,7 +10,6 @@ blocked_short	Blokerede
 delivery_short	Levering
 app_log	App-log
 private_key	Privat nøgle
-backup_short	Sikkerhedskopi
 password_short	Adgangskode
 about_short	Om
 language	Sprog
@@ -52,15 +51,11 @@ delivery	Leveringslager
 log	App-log
 key	Privat nøgle
 key_body	Indtast din app-adgangskode nedenfor, og vis derefter nøglen. Gør det kun, hvor ingen kan se med.
-backup	Eksportér sikkerhedskopi
-backup_body	Gemmer det krypterede nøglelager. Du skal stadig bruge din app-adgangskode for at låse det op på en anden enhed.
 password	Skift adgangskode
 password_body	Skriv din nuværende app-adgangskode og derefter den nye adgangskode to gange. Ældre sikkerhedskopier bruger stadig den gamle adgangskode, så eksportér en ny sikkerhedskopi bagefter.
 about	Om Ghal Bol
 about_body	End-to-end-krypteret beskedapp. Hver enhed har sin egen beskedhistorik.
 no_status	Ingen status angivet
-save_backup	Gem din sikkerhedskopi
-save_backup_body	Gem den krypterede sikkerhedskopi, før du chatter.
 back	Tilbage
 join_go	Deltag
 add_go	Tilføj kontakt
@@ -68,15 +63,11 @@ add_short	Tilføj
 toggle	Bloker/ophæv
 refresh	Opdater
 show_key	Vis nøgle
-save	Gem sikkerhedskopi
 change	Skift adgangskode
 save_status	Gem status
 speaker	Højttaler
 speaker_off	Højttaler fra
 call_direct	Direkte
-must_save	Gem sikkerhedskopien, før du fortsætter.
-enter_password	Indtast først app-adgangskoden til denne sikkerhedskopi.
-choose_file	Vælg en sikkerhedskopi af nøglelageret.
 press_back_again_exit	Tryk på Tilbage igen for at afslutte
 added	Kontakt tilføjet
 saved_prefix	Gemt
@@ -98,15 +89,10 @@ unlock_with_biometrics	Lås op med biometri
 forgot_password	Glemt adgangskoden?
 delete_identity	Slet identiteten på denne enhed
 delete_identity_warning	Dette sletter din identitet fra denne enhed. Uden din private nøgle og dens algoritme kan dine beskeder og kontakter aldrig åbnes igen. Gem først nøglen og algoritmen.
-import_keystore_backup	Importér sikkerhedskopi af nøglelager
-import_backup_body	Indsæt hele nøglelagerets JSON (filen gemt som ghalbol-keystore.json). Brug den samme app-adgangskode, som du indtaster på oplåsningsskærmen.
-import	Importér
-choose_keystore_backup	Vælg din sikkerhedskopi af nøglelageret
 still_unlocking	Låser stadig op…
 unlocking	Låser op…
 waiting_for_biometrics	Venter på biometri…
 locked_hint	Indtast din adgangskode for at se chats. Netværket forbliver forbundet.
-save_backup_first_body	Denne identitet findes kun på denne enhed, indtil du eksporterer en krypteret sikkerhedskopi. Gem den, og opbevar filen sammen med din app-adgangskode.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Søg i kontakter…
@@ -170,9 +156,7 @@ display_name_title	Visningsnavn i invitationer
 display_name_help	Valgfrit navn, som gæster ser, når de scanner din QR-kode. Gemmes på denne enhed.
 your_name_optional	Dit navn (valgfrit)
 save_display_name	Gem visningsnavn
-backup_title	Sikkerhedskopi og privat nøgle
 nav_show_key	Vis privat nøgle
-nav_export_backup	Eksportér sikkerhedskopi
 nav_change_password	Skift adgangskode
 enable_biometric_unlock	Slå biometrisk oplåsning til
 disable_biometric_unlock	Slå biometrisk oplåsning fra
@@ -185,7 +169,6 @@ language_body	Vælg sproget for appen. Navne på originalsproget kræver de medf
 current_password	Nuværende adgangskode
 new_password	Ny adgangskode
 confirm_new_password	Bekræft ny adgangskode
-paste_keystore_backup	Indsæt sikkerhedskopi af nøglelager (JSON)
 public_key	Offentlig nøgle
 display_name	Visningsnavn
 custom_status	Tilpasset status
@@ -247,14 +230,7 @@ msg_key_other_identity	Denne private nøgle hører til en anden identitet.
 msg_biometric_not_available	Biometrisk oplåsning er ikke tilgængelig.
 msg_biometric_enabled	Biometrisk oplåsning er slået til. Du kan låse op fra identitetsskærmen.
 msg_identity_deleted	Identiteten er slettet fra denne enhed
-msg_backup_imported	Sikkerhedskopien er importeret
-msg_backup_saved_path	Gemt {path}. Behold filen og din app-adgangskode. Ældre sikkerhedskopier bruger stadig den adgangskode, de blev eksporteret med.
-msg_backup_saved_downloads	Gemt i Overførsler som ghalbol-keystore.json (gemmes også blandt appens filer). Behold filen og din app-adgangskode. Ældre sikkerhedskopier bruger stadig den adgangskode, de blev eksporteret med.
-msg_backup_file_too_large	Sikkerhedskopien er større end {mb} MB
-msg_backup_paste_too_large	Den indsatte sikkerhedskopi er større end {mb} MB
-msg_paste_keystore_backup	Indsæt sikkerhedskopien af nøglelageret (JSON).
-msg_not_a_backup_json	Det ligner ikke en sikkerhedskopi (JSON) af et Ghal Bol-nøglelager.
-msg_not_a_backup_file	Filen er ikke en sikkerhedskopi (JSON) af et nøglelager.
+msg_not_a_copy	Filen er ikke en Ghal Bol-konto.
 msg_reveal_key_warning	Alle, der har denne nøgle, kan styre denne identitet.
 msg_password_changed	Adgangskoden er skiftet. Eksportér en ny sikkerhedskopi. Ældre sikkerhedskopier bruger stadig den gamle adgangskode.
 msg_enter_current_and_new	Indtast den nuværende adgangskode og en ny adgangskode.
@@ -401,6 +377,7 @@ copy	Kopiér
 edit	Rediger
 edited	Redigeret
 not_signed	Ikke underskrevet
+not_signed_why	Denne besked har ingen signatur, så ingen kan senere bevise, hvem der skrev den. Som regel betyder det, at den er sendt fra en ældre version af Ghal Bol.
 pin	Fastgør
 unpin	Frigør
 delete_for_me	Slet for mig
@@ -420,3 +397,44 @@ report	Anmeld
 report_body	Skriv til {email}, hvad der skete. Du kan også blokere personen.
 problem_nav	Ghal Bol havde et problem — send en rapport
 problem_body	Rapporten siger, hvor appen fejlede. Den indeholder ingen beskeder, navne eller nøgler.
+
+# ——— Copies of the account ———
+copy_settings	Få din konto tilbage
+copy_title	Hvis du mister denne enhed eller fjerner appen
+copy_intro	Din konto og dine kontakter findes kun her. Ingen andre har dem, heller ikke os. Behold en kopi, så du kan få dem tilbage.
+copy_google	Kopi i din Google-sikkerhedskopi
+copy_google_body	Kommer tilbage af sig selv, når du installerer Ghal Bol igen.
+copy_need	Det skal du bruge
+copy_google_need	Din Ghal Bol-adgangskode, en Google-konto og en skærmlås på denne telefon.
+copy_who	Hvem kan få fat i den
+copy_google_who	Google gemmer kopien, men kan ikke åbne den. Google kan se, at du bruger Ghal Bol.
+copy_know	Godt at vide
+copy_google_know	Telefonen laver selv kopien, højst med få timers mellemrum.
+copy_file	En fil, du selv gemmer
+copy_file_body	Du gemmer den, hvor du vil, for eksempel på en computer eller et USB-stik.
+copy_file_need	Filen og din Ghal Bol-adgangskode. Den virker også på en anden telefon eller en computer.
+copy_file_who	Kun en, der har både filen og din adgangskode.
+copy_file_know	Personer, du tilføjer senere, er ikke med. Gem en ny fil en gang imellem.
+copy_messages	Tag dine beskeder med
+copy_messages_body	Hvis der ikke er plads til alt, beholdes de nyeste. Fotos og talebeskeder er ikke med i kopien. En besked, der er slettet for alle, bliver i den indtil næste kopi.
+copy_advice	I tvivl? Vælg begge. Mister du den ene, har du stadig den anden.
+copy_password	Husk din adgangskode. Du skal bruge den for at åbne en kopi.
+copy_later	Du kan altid ændre det i Indstillinger.
+copy_keep	Behold min kopi
+copy_none	Fortsæt uden kopi
+copy_none_title	Fortsæt uden kopi?
+copy_none_body	Hvis enheden bliver væk eller går i stykker, eller hvis appen fjernes, er din konto og dine kontakter væk. Du starter med en ny konto, og dine kontakter skal tilføje dig igen. Ingen kan hente dem tilbage til dig, heller ikke os.
+copy_go_back	Gå tilbage og vælg en kopi
+copy_saved	Sidst gemt: {when}
+copy_never	Intet gemt endnu
+copy_no_lock	Slå en skærmlås til på denne telefon. Uden den sendes ingen kopi til Google.
+copy_new_contacts	Kontakter tilføjet siden: {n}. De er ikke i den fil.
+copy_save_file	Gem en ny fil
+copy_settings_note	Hver kopi åbnes kun med den adgangskode, du havde, da den blev lavet.
+copy_explain	Læs, hvad de to gør
+copy_welcome	Velkommen tilbage
+copy_found	Vi fandt din konto i din Google-sikkerhedskopi. Indtast din Ghal Bol-adgangskode for at åbne den.
+copy_file_found	Dette er din kontofil. Indtast den adgangskode, du havde, da du gemte den.
+copy_open	Åbn min konto
+copy_use_file	Brug min kontofil
+copy_new_account	Start med en ny konto

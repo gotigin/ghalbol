@@ -10,7 +10,6 @@ blocked_short	Blokirani
 delivery_short	Dostava
 app_log	Dnevnik
 private_key	Zasebni ključ
-backup_short	Kopija
 password_short	Geslo
 about_short	O aplikaciji
 language	Jezik
@@ -52,15 +51,11 @@ delivery	Shramba za dostavo
 log	Dnevnik aplikacije
 key	Zasebni ključ
 key_body	Spodaj vnesite geslo aplikacije, nato prikažite ključ. To storite samo na zasebnem mestu.
-backup	Izvozi varnostno kopijo
-backup_body	Shrani šifrirano shrambo ključev. Za odklepanje v drugi napravi še vedno potrebujete geslo aplikacije.
 password	Spremeni geslo
 password_body	Vnesite trenutno geslo aplikacije, nato dvakrat novo geslo. Starejše varnostne kopije še vedno uporabljajo staro geslo, zato nato izvozite novo kopijo.
 about	O aplikaciji Ghal Bol
 about_body	Sporočilnik s šifriranjem od konca do konca. Vsaka naprava hrani svoj zapis pogovorov.
 no_status	Stanje ni nastavljeno
-save_backup	Shranite varnostno kopijo
-save_backup_body	Pred uporabo klepeta shranite šifrirano varnostno kopijo.
 back	Nazaj
 join_go	Pridruži se
 add_go	Dodaj stik
@@ -68,15 +63,11 @@ add_short	Dodaj
 toggle	Blokiraj / odblokiraj
 refresh	Osveži
 show_key	Prikaži ključ
-save	Shrani kopijo
 change	Spremeni geslo
 save_status	Shrani stanje
 speaker	Zvočnik
 speaker_off	Zvočnik izklopljen
 call_direct	Neposredno
-must_save	Pred nadaljevanjem shranite varnostno kopijo.
-enter_password	Najprej vnesite geslo aplikacije za to kopijo.
-choose_file	Izberite datoteko varnostne kopije shrambe ključev.
 press_back_again_exit	Za izhod znova pritisnite Nazaj
 added	Stik dodan
 saved_prefix	Shranjeno
@@ -98,15 +89,10 @@ unlock_with_biometrics	Odkleni z biometrijo
 forgot_password	Ste pozabili geslo?
 delete_identity	Izbriši identiteto iz te naprave
 delete_identity_warning	S tem izbrišete svojo identiteto iz te naprave. Brez zasebnega ključa in njegovega algoritma vaših sporočil in stikov ne bo nikoli več mogoče odpreti. Najprej shranite ključ in algoritem.
-import_keystore_backup	Uvozi varnostno kopijo shrambe ključev
-import_backup_body	Prilepite celoten JSON shrambe ključev (datoteka, shranjena kot ghalbol-keystore.json). Uporabite isto geslo aplikacije, kot ga vnašate na zaslonu za odklepanje.
-import	Uvozi
-choose_keystore_backup	Izberite varnostno kopijo shrambe ključev
 still_unlocking	Še odklepam…
 unlocking	Odklepanje…
 waiting_for_biometrics	Čakanje na biometrijo…
 locked_hint	Vnesite geslo za prikaz klepetov. Omrežje ostane povezano.
-save_backup_first_body	Ta identiteta obstaja samo v tej napravi, dokler ne izvozite šifrirane varnostne kopije. Shranite jo, datoteko in geslo aplikacije pa hranite skupaj.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Iskanje stikov…
@@ -170,9 +156,7 @@ display_name_title	Prikazno ime v povabilih
 display_name_help	Neobvezno ime, ki ga gostje vidijo, ko skenirajo vašo QR kodo. Shrani se v tej napravi.
 your_name_optional	Vaše ime (neobvezno)
 save_display_name	Shrani prikazno ime
-backup_title	Varnostna kopija in zasebni ključ
 nav_show_key	Prikaži zasebni ključ
-nav_export_backup	Izvozi varnostno kopijo
 nav_change_password	Spremeni geslo
 enable_biometric_unlock	Vklopi biometrično odklepanje
 disable_biometric_unlock	Izklopi biometrično odklepanje
@@ -185,7 +169,6 @@ language_body	Izberite jezik te aplikacije. Izvirna imena potrebujejo vgrajene p
 current_password	Trenutno geslo
 new_password	Novo geslo
 confirm_new_password	Potrdite novo geslo
-paste_keystore_backup	Prilepite JSON varnostne kopije shrambe ključev
 public_key	Javni ključ
 display_name	Prikazno ime
 custom_status	Stanje po meri
@@ -247,14 +230,7 @@ msg_key_other_identity	Ta zasebni ključ pripada drugi identiteti.
 msg_biometric_not_available	Biometrično odklepanje ni na voljo.
 msg_biometric_enabled	Biometrično odklepanje je vklopljeno. Odklenete lahko z zaslona identitete.
 msg_identity_deleted	Identiteta je izbrisana iz te naprave
-msg_backup_imported	Varnostna kopija je uvožena
-msg_backup_saved_path	Shranjeno: {path}. Hranite to datoteko in geslo aplikacije. Starejše varnostne kopije še vedno uporabljajo geslo, s katerim so bile izvožene.
-msg_backup_saved_downloads	Shranjeno v Prenose kot ghalbol-keystore.json (kopija je tudi med datotekami aplikacije). Hranite to datoteko in geslo aplikacije. Starejše varnostne kopije še vedno uporabljajo geslo, s katerim so bile izvožene.
-msg_backup_file_too_large	Datoteka varnostne kopije je večja od {mb} MB
-msg_backup_paste_too_large	Prilepljena varnostna kopija je večja od {mb} MB
-msg_paste_keystore_backup	Prilepite JSON varnostne kopije shrambe ključev.
-msg_not_a_backup_json	To ni videti kot JSON varnostne kopije shrambe ključev za Ghal Bol.
-msg_not_a_backup_file	Ta datoteka ni JSON varnostne kopije shrambe ključev.
+msg_not_a_copy	Ta datoteka ni račun Ghal Bol.
 msg_reveal_key_warning	Kdor ima ta ključ, lahko upravlja to identiteto.
 msg_password_changed	Geslo je spremenjeno. Izvozite novo varnostno kopijo. Starejše kopije še vedno uporabljajo staro geslo.
 msg_enter_current_and_new	Vnesite trenutno in novo geslo.
@@ -401,6 +377,7 @@ copy	Kopiraj
 edit	Uredi
 edited	Urejeno
 not_signed	Brez podpisa
+not_signed_why	To sporočilo nima podpisa, zato pozneje nihče ne more dokazati, kdo ga je napisal. Običajno to pomeni, da je bilo poslano iz starejše različice Ghal Bol.
 pin	Pripni
 unpin	Odpni
 delete_for_me	Izbriši zame
@@ -420,3 +397,44 @@ report	Prijavi
 report_body	Na {email} napišite, kaj se je zgodilo. Osebo lahko tudi blokirate.
 problem_nav	Ghal Bol je imel težavo — pošljite poročilo
 problem_body	Poročilo pove, kje je aplikacija odpovedala. Ne vsebuje sporočil, imen ali ključev.
+
+# ——— Copies of the account ———
+copy_settings	Povrnitev vašega računa
+copy_title	Če izgubite to napravo ali odstranite aplikacijo
+copy_intro	Vaš račun in stiki obstajajo samo tukaj. Nihče drug jih nima, niti mi ne. Shranite kopijo, da jih boste lahko dobili nazaj.
+copy_google	Kopija v vaši varnostni kopiji Google
+copy_google_body	Vrne se sama, ko znova namestite Ghal Bol.
+copy_need	Kaj potrebujete
+copy_google_need	Svoje geslo za Ghal Bol, račun Google in zaklepanje zaslona na tem telefonu.
+copy_who	Kdo bi lahko prišel do nje
+copy_google_who	Google hrani kopijo, a je ne more odpreti. Google vidi, da uporabljate Ghal Bol.
+copy_know	Dobro je vedeti
+copy_google_know	Telefon naredi kopijo sam, največ vsakih nekaj ur.
+copy_file	Datoteka, ki jo hranite vi
+copy_file_body	Shranite jo, kamor želite, na primer na računalnik ali ključek USB.
+copy_file_need	Datoteko in svoje geslo za Ghal Bol. Deluje tudi na drugem telefonu ali računalniku.
+copy_file_who	Samo nekdo, ki ima datoteko in vaše geslo.
+copy_file_know	Oseb, ki jih dodate pozneje, ni v njej. Občasno shranite novo datoteko.
+copy_messages	Vključi vaša sporočila
+copy_messages_body	Če ne gre vse vanjo, ostanejo najnovejša. Fotografij in glasovnih sporočil ni v kopiji. Sporočilo, izbrisano za vse, ostane v njej do naslednje kopije.
+copy_advice	Niste prepričani? Vzemite obe. Če eno izgubite, imate še drugo.
+copy_password	Zapomnite si geslo. Potrebujete ga, da odprete kopijo.
+copy_later	To lahko kadar koli spremenite v nastavitvah.
+copy_keep	Ohrani mojo kopijo
+copy_none	Nadaljuj brez kopije
+copy_none_title	Nadaljuj brez kopije?
+copy_none_body	Če se ta naprava izgubi ali pokvari ali če se aplikacija odstrani, vašega računa in stikov ni več. Začnete z novim računom in stiki vas morajo znova dodati. Nihče vam jih ne more vrniti, niti mi ne.
+copy_go_back	Nazaj na izbiro kopije
+copy_saved	Nazadnje shranjeno: {when}
+copy_never	Nič še ni shranjeno
+copy_no_lock	Nastavite zaklepanje zaslona na tem telefonu. Brez njega kopija ne gre v Google.
+copy_new_contacts	Stiki, dodani od takrat: {n}. V tej datoteki jih ni.
+copy_save_file	Shrani novo datoteko
+copy_settings_note	Vsaka kopija se odpre samo z geslom, ki ste ga imeli, ko je nastala.
+copy_explain	Preberite, kaj naredi vsaka
+copy_welcome	Dobrodošli nazaj
+copy_found	Vaš račun smo našli v vaši varnostni kopiji Google. Vnesite geslo za Ghal Bol, da ga odprete.
+copy_file_found	To je datoteka vašega računa. Vnesite geslo, ki ste ga imeli, ko ste jo shranili.
+copy_open	Odpri moj račun
+copy_use_file	Uporabi datoteko mojega računa
+copy_new_account	Začni z novim računom

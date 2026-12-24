@@ -10,7 +10,6 @@ blocked_short	Geblokkeer
 delivery_short	Aflewering
 app_log	Toepassingslog
 private_key	Privaat sleutel
-backup_short	Rugsteun
 password_short	Wagwoord
 about_short	Oor
 language	Taal
@@ -52,15 +51,11 @@ delivery	Afleweringsberging
 log	Toepassingslog
 key	Privaat sleutel
 key_body	Voer hieronder jou toepassingswagwoord in en wys dan die sleutel. Doen dit net op ’n privaat plek.
-backup	Voer rugsteun uit
-backup_body	Stoor die geënkripteerde sleutelstoor. Jy het steeds jou toepassingswagwoord nodig om dit op ’n ander toestel te ontsluit.
 password	Verander wagwoord
 password_body	Tik jou huidige toepassingswagwoord, dan die nuwe wagwoord twee keer. Ouer rugsteune gebruik steeds die ou wagwoord, so voer hierna ’n nuwe rugsteun uit.
 about	Oor Ghal Bol
 about_body	End-tot-end-geënkripteerde boodskapper. Elke toestel hou sy eie geskiedenis.
 no_status	Geen status gestel nie
-save_backup	Stoor jou rugsteun
-save_backup_body	Stoor die geënkripteerde rugsteun voordat jy klets.
 back	Terug
 join_go	Sluit aan
 add_go	Voeg kontak by
@@ -68,15 +63,11 @@ add_short	Voeg by
 toggle	Wissel blokkering
 refresh	Herlaai
 show_key	Wys sleutel
-save	Stoor rugsteun
 change	Verander wagwoord
 save_status	Stoor status
 speaker	Luidspreker
 speaker_off	Luidspreker af
 call_direct	Direk
-must_save	Stoor die rugsteun voordat jy voortgaan.
-enter_password	Voer eers die toepassingswagwoord vir hierdie rugsteun in.
-choose_file	Kies ’n sleutelstoor-rugsteunlêer.
 press_back_again_exit	Druk weer Terug om uit te gaan
 added	Kontak bygevoeg
 saved_prefix	Gestoor
@@ -98,15 +89,10 @@ unlock_with_biometrics	Ontsluit met biometrie
 forgot_password	Wagwoord vergeet?
 delete_identity	Skrap identiteit op hierdie toestel
 delete_identity_warning	Dit skrap jou identiteit van hierdie toestel. Sonder jou privaat sleutel en sy algoritme kan jou boodskappe en kontakte nooit weer oopgemaak word nie. Stoor eers die sleutel en die algoritme.
-import_keystore_backup	Voer sleutelstoor-rugsteun in
-import_backup_body	Plak die volledige sleutelstoor-JSON (die lêer gestoor as ghalbol-keystore.json). Gebruik dieselfde toepassingswagwoord wat jy op die ontsluitskerm invoer.
-import	Voer in
-choose_keystore_backup	Kies jou sleutelstoor-rugsteun
 still_unlocking	Ontsluit nog…
 unlocking	Ontsluit tans…
 waiting_for_biometrics	Wag vir biometrie…
 locked_hint	Voer jou wagwoord in om kletse te wys. Die netwerk bly gekoppel.
-save_backup_first_body	Hierdie identiteit bestaan net op hierdie toestel totdat jy ’n geënkripteerde rugsteun uitvoer. Stoor dit en hou die lêer en jou toepassingswagwoord saam.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Soek kontakte…
@@ -170,9 +156,7 @@ display_name_title	Vertoonnaam op uitnodigings
 display_name_help	Opsionele naam wat gaste sien wanneer hulle jou QR skandeer. Op hierdie toestel gestoor.
 your_name_optional	Jou naam (opsioneel)
 save_display_name	Stoor vertoonnaam
-backup_title	Rugsteun en privaat sleutel
 nav_show_key	Wys privaat sleutel
-nav_export_backup	Voer rugsteun uit
 nav_change_password	Verander wagwoord
 enable_biometric_unlock	Skakel biometriese ontsluiting aan
 disable_biometric_unlock	Skakel biometriese ontsluiting af
@@ -185,7 +169,6 @@ language_body	Kies die taal vir hierdie toepassing. Inheemse name benodig die in
 current_password	Huidige wagwoord
 new_password	Nuwe wagwoord
 confirm_new_password	Bevestig nuwe wagwoord
-paste_keystore_backup	Plak sleutelstoor-JSON-rugsteun
 public_key	Publieke sleutel
 display_name	Vertoonnaam
 custom_status	Eie status
@@ -247,14 +230,7 @@ msg_key_other_identity	Hierdie privaat sleutel behoort aan ’n ander identiteit
 msg_biometric_not_available	Biometriese ontsluiting is nie beskikbaar nie.
 msg_biometric_enabled	Biometriese ontsluiting is aangeskakel. Jy kan vanaf die identiteitskerm ontsluit.
 msg_identity_deleted	Identiteit van hierdie toestel geskrap
-msg_backup_imported	Rugsteun ingevoer
-msg_backup_saved_path	{path} gestoor. Hou hierdie lêer en jou toepassingswagwoord. Ouer rugsteune gebruik steeds die wagwoord waarmee hulle uitgevoer is.
-msg_backup_saved_downloads	In Aflaaie gestoor as ghalbol-keystore.json (ook onder toepassingslêers gehou). Hou hierdie lêer en jou toepassingswagwoord. Ouer rugsteune gebruik steeds die wagwoord waarmee hulle uitgevoer is.
-msg_backup_file_too_large	Die rugsteunlêer is groter as {mb} MB
-msg_backup_paste_too_large	Die geplakte rugsteun is groter as {mb} MB
-msg_paste_keystore_backup	Plak die sleutelstoor-JSON-rugsteun.
-msg_not_a_backup_json	Dit lyk nie soos ’n Ghal Bol-sleutelstoor-rugsteun-JSON nie.
-msg_not_a_backup_file	Daardie lêer is nie ’n sleutelstoor-rugsteun-JSON nie.
+msg_not_a_copy	Daardie lêer is nie 'n Ghal Bol-rekening nie.
 msg_reveal_key_warning	Enigiemand met hierdie sleutel kan hierdie identiteit beheer.
 msg_password_changed	Wagwoord verander. Voer ’n nuwe rugsteun uit. Ouer rugsteune gebruik steeds die ou wagwoord.
 msg_enter_current_and_new	Voer die huidige wagwoord en ’n nuwe wagwoord in.
@@ -401,6 +377,7 @@ copy	Kopieer
 edit	Wysig
 edited	Gewysig
 not_signed	Nie onderteken nie
+not_signed_why	Hierdie boodskap het geen handtekening nie, dus kan niemand later bewys wie dit geskryf het nie. Gewoonlik beteken dit dat dit van 'n ouer weergawe van Ghal Bol gestuur is.
 pin	Speld vas
 unpin	Maak los
 delete_for_me	Skrap vir my
@@ -420,3 +397,44 @@ report	Rapporteer
 report_body	Skryf aan {email} wat gebeur het. Jy kan hierdie persoon ook blokkeer.
 problem_nav	Ghal Bol het 'n probleem gehad — stuur 'n verslag
 problem_body	Die verslag sê waar die app misluk het. Dit bevat geen boodskappe, name of sleutels nie.
+
+# ——— Copies of the account ———
+copy_settings	Kry jou rekening terug
+copy_title	As jy hierdie toestel verloor of die app verwyder
+copy_intro	Jou rekening en kontakte bestaan net hier. Niemand anders het dit nie, ook nie ons nie. Hou 'n kopie sodat jy dit kan terugkry.
+copy_google	Kopie in jou Google-rugsteun
+copy_google_body	Kom vanself terug wanneer jy Ghal Bol weer installeer.
+copy_need	Wat jy nodig het
+copy_google_need	Jou Ghal Bol-wagwoord, 'n Google-rekening en 'n skermslot op hierdie foon.
+copy_who	Wie daarby kan uitkom
+copy_google_who	Google bewaar die kopie, maar kan dit nie oopmaak nie. Google kan sien dat jy Ghal Bol gebruik.
+copy_know	Goed om te weet
+copy_google_know	Die foon maak die kopie vanself, hoogstens elke paar uur.
+copy_file	'n Lêer wat jy hou
+copy_file_body	Jy stoor dit waar jy wil, byvoorbeeld op 'n rekenaar of 'n USB-stokkie.
+copy_file_need	Die lêer en jou Ghal Bol-wagwoord. Dit werk ook op 'n ander foon of 'n rekenaar.
+copy_file_who	Net iemand wat die lêer én jou wagwoord het.
+copy_file_know	Mense wat jy later byvoeg, is nie daarin nie. Stoor nou en dan 'n nuwe lêer.
+copy_messages	Sluit jou boodskappe in
+copy_messages_body	As alles nie pas nie, bly die nuutstes. Foto's en stemboodskappe is nie in die kopie nie. 'n Boodskap wat vir almal geskrap is, bly daarin tot die volgende kopie.
+copy_advice	Nie seker nie? Neem albei. As een verlore raak, het jy nog die ander.
+copy_password	Onthou jou wagwoord. Jy het dit nodig om 'n kopie oop te maak.
+copy_later	Jy kan dit enige tyd in Instellings verander.
+copy_keep	Hou my kopie
+copy_none	Gaan voort sonder 'n kopie
+copy_none_title	Gaan voort sonder 'n kopie?
+copy_none_body	As hierdie toestel verlore raak of breek, of as die app verwyder word, is jou rekening en kontakte weg. Jy begin met 'n nuwe rekening, en jou kontakte moet jou weer byvoeg. Niemand kan dit vir jou terugbring nie, ook nie ons nie.
+copy_go_back	Gaan terug en kies 'n kopie
+copy_saved	Laas gestoor: {when}
+copy_never	Nog niks gestoor nie
+copy_no_lock	Stel 'n skermslot op hierdie foon. Daarsonder gaan geen kopie na Google nie.
+copy_new_contacts	Kontakte sedertdien bygevoeg: {n}. Hulle is nie in daardie lêer nie.
+copy_save_file	Stoor 'n nuwe lêer
+copy_settings_note	Elke kopie maak net oop met die wagwoord wat jy gehad het toe dit gemaak is.
+copy_explain	Lees wat elkeen doen
+copy_welcome	Welkom terug
+copy_found	Ons het jou rekening in jou Google-rugsteun gevind. Voer jou Ghal Bol-wagwoord in om dit oop te maak.
+copy_file_found	Dit is jou rekeninglêer. Voer die wagwoord in wat jy gehad het toe jy dit gestoor het.
+copy_open	Maak my rekening oop
+copy_use_file	Gebruik my rekeninglêer
+copy_new_account	Begin met 'n nuwe rekening

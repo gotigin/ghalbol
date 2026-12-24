@@ -22,6 +22,7 @@ mod bg_jobs;
 mod app_actions;
 mod app_call;
 mod app_chat;
+mod app_copies;
 mod app_help;
 mod app_message;
 mod app_shell;
@@ -181,8 +182,19 @@ pub struct App {
     window_height: f64,
     #[rust]
     ui_locked: bool,
+    /// A new account: the choice of copies must be answered once.
     #[rust]
-    needs_backup: bool,
+    must_choose_copies: bool,
+    /// Account file chosen to open, before its password is given.
+    #[rust]
+    account_file: Option<Vec<u8>>,
+    /// "Start with a new account" was tapped although the Google backup gave a copy back.
+    #[rust]
+    start_new: bool,
+    /// Account file that waits for the place chosen in Android's save dialog.
+    #[cfg(target_os = "android")]
+    #[rust]
+    file_to_save: Vec<u8>,
     #[rust]
     window_limit: usize,
     #[rust]

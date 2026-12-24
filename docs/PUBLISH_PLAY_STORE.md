@@ -48,7 +48,7 @@ Play App Signing uses the **app signing** certificate in `sites/ghalbol/static/.
 
 `minSdkVersion` is **26** (Cargo). `targetSdkVersion` is **35**, set by the pinned cargo-makepad (`rev 1f60033`), not by Cargo.toml. Confirm Play’s current target-API rule at upload time. Raising it is a toolchain bump.
 
-Manifest already sets `android:allowBackup="false"`, camera/mic as optional features, `ghalbol://connect`, and verified `https://ghalbol.com/connect`.
+Manifest already sets `GhalbolBackupAgent` for Android's backup ([ACCOUNT_COPY.md](ACCOUNT_COPY.md)), camera/mic as optional features, `ghalbol://connect`, and verified `https://ghalbol.com/connect`.
 
 ## Console checklist
 

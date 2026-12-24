@@ -10,7 +10,6 @@ blocked_short	Waliozuiwa
 delivery_short	Uwasilishaji
 app_log	Kumbukumbu za programu
 private_key	Ufunguo binafsi
-backup_short	Nakala rudufu
 password_short	Nenosiri
 about_short	Kuhusu
 language	Lugha
@@ -52,15 +51,11 @@ delivery	Hifadhi ya uwasilishaji
 log	Kumbukumbu za programu
 key	Ufunguo binafsi
 key_body	Weka nenosiri la programu hapa chini, kisha onyesha ufunguo. Fanya hivi mahali pa faragha tu.
-backup	Hamisha nakala rudufu
-backup_body	Huhifadhi hifadhi ya funguo iliyosimbwa. Bado utahitaji nenosiri la programu ili kuifungua kwenye kifaa kingine.
 password	Badilisha nenosiri
 password_body	Andika nenosiri la sasa la programu, kisha nenosiri jipya mara mbili. Nakala rudufu za zamani bado zinatumia nenosiri la zamani, kwa hivyo hamisha nakala mpya baada ya hapa.
 about	Kuhusu Ghal Bol
 about_body	Programu ya ujumbe iliyosimbwa kwa njia fiche mwanzo hadi mwisho. Kila kifaa huhifadhi historia yake ya mazungumzo.
 no_status	Hakuna hali iliyowekwa
-save_backup	Hifadhi nakala rudufu yako
-save_backup_body	Hifadhi nakala rudufu iliyosimbwa kabla ya kutumia gumzo.
 back	Rudi
 join_go	Jiunge
 add_go	Ongeza anwani
@@ -68,15 +63,11 @@ add_short	Ongeza
 toggle	Zuia/ondoa kizuizi
 refresh	Onyesha upya
 show_key	Onyesha ufunguo
-save	Hifadhi nakala
 change	Badilisha nenosiri
 save_status	Hifadhi hali
 speaker	Spika
 speaker_off	Zima spika
 call_direct	Moja kwa moja
-must_save	Hifadhi nakala rudufu kabla ya kuendelea.
-enter_password	Kwanza weka nenosiri la programu la nakala hii.
-choose_file	Chagua faili ya nakala rudufu ya hifadhi ya funguo.
 press_back_again_exit	Bonyeza Rudi tena ili kutoka
 added	Anwani imeongezwa
 saved_prefix	Imehifadhiwa
@@ -98,15 +89,10 @@ unlock_with_biometrics	Fungua kwa bayometriki
 forgot_password	Umesahau nenosiri?
 delete_identity	Futa utambulisho kwenye kifaa hiki
 delete_identity_warning	Hii inafuta utambulisho wako kwenye kifaa hiki. Bila ufunguo wako binafsi na algoriti yake, ujumbe na anwani zako haziwezi kufunguliwa tena kamwe. Hifadhi kwanza ufunguo na algoriti.
-import_keystore_backup	Leta nakala rudufu ya hifadhi ya funguo
-import_backup_body	Bandika JSON kamili ya hifadhi ya funguo (faili iliyohifadhiwa kama ghalbol-keystore.json). Tumia nenosiri lile lile la programu unaloweka kwenye skrini ya kufungua.
-import	Leta
-choose_keystore_backup	Chagua nakala rudufu ya hifadhi ya funguo
 still_unlocking	Bado inafungua…
 unlocking	Inafungua…
 waiting_for_biometrics	Inasubiri bayometriki…
 locked_hint	Weka nenosiri lako ili kuonyesha gumzo. Mtandao unabaki umeunganishwa.
-save_backup_first_body	Utambulisho huu upo kwenye kifaa hiki tu hadi uhamishe nakala rudufu iliyosimbwa. Ihifadhi, kisha weka faili hiyo pamoja na nenosiri la programu.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Tafuta anwani…
@@ -170,9 +156,7 @@ display_name_title	Jina la kuonyesha kwenye mialiko
 display_name_help	Jina la hiari ambalo wageni huona wanapochanganua QR yako. Linahifadhiwa kwenye kifaa hiki.
 your_name_optional	Jina lako (hiari)
 save_display_name	Hifadhi jina la kuonyesha
-backup_title	Nakala rudufu na ufunguo binafsi
 nav_show_key	Onyesha ufunguo binafsi
-nav_export_backup	Hamisha nakala rudufu
 nav_change_password	Badilisha nenosiri
 enable_biometric_unlock	Washa kufungua kwa bayometriki
 disable_biometric_unlock	Zima kufungua kwa bayometriki
@@ -185,7 +169,6 @@ language_body	Chagua lugha ya programu hii. Majina asilia yanahitaji fonti za ma
 current_password	Nenosiri la sasa
 new_password	Nenosiri jipya
 confirm_new_password	Thibitisha nenosiri jipya
-paste_keystore_backup	Bandika nakala rudufu ya JSON ya hifadhi ya funguo
 public_key	Ufunguo wa umma
 display_name	Jina la kuonyesha
 custom_status	Hali maalum
@@ -247,14 +230,7 @@ msg_key_other_identity	Ufunguo huu binafsi ni wa utambulisho mwingine.
 msg_biometric_not_available	Kufungua kwa bayometriki hakupatikani.
 msg_biometric_enabled	Kufungua kwa bayometriki kumewashwa. Unaweza kufungua kutoka skrini ya utambulisho.
 msg_identity_deleted	Utambulisho umefutwa kwenye kifaa hiki
-msg_backup_imported	Nakala rudufu imeletwa
-msg_backup_saved_path	Imehifadhiwa {path}. Weka faili hii na nenosiri la programu. Nakala rudufu za zamani bado zinatumia nenosiri zilizohamishwa nalo.
-msg_backup_saved_downloads	Imehifadhiwa kwenye Vipakuliwa kama ghalbol-keystore.json (pia imewekwa kwenye faili za programu). Weka faili hii na nenosiri la programu. Nakala rudufu za zamani bado zinatumia nenosiri zilizohamishwa nalo.
-msg_backup_file_too_large	Faili ya nakala rudufu ni kubwa kuliko MB {mb}
-msg_backup_paste_too_large	Nakala rudufu iliyobandikwa ni kubwa kuliko MB {mb}
-msg_paste_keystore_backup	Bandika nakala rudufu ya JSON ya hifadhi ya funguo.
-msg_not_a_backup_json	Hii haionekani kuwa nakala rudufu ya JSON ya hifadhi ya funguo ya Ghal Bol.
-msg_not_a_backup_file	Faili hiyo si nakala rudufu ya JSON ya hifadhi ya funguo.
+msg_not_a_copy	Faili hiyo si akaunti ya Ghal Bol.
 msg_reveal_key_warning	Yeyote mwenye ufunguo huu anaweza kudhibiti utambulisho huu.
 msg_password_changed	Nenosiri limebadilishwa. Hamisha nakala rudufu mpya. Nakala za zamani bado zinatumia nenosiri la zamani.
 msg_enter_current_and_new	Weka nenosiri la sasa na nenosiri jipya.
@@ -401,6 +377,7 @@ copy	Nakili
 edit	Hariri
 edited	Imehaririwa
 not_signed	Haijasainiwa
+not_signed_why	Ujumbe huu hauna sahihi, kwa hiyo baadaye hakuna anayeweza kuthibitisha nani aliuandika. Kwa kawaida ina maana ulitumwa kutoka toleo la zamani la Ghal Bol.
 pin	Bandika
 unpin	Bandua
 delete_for_me	Futa kwangu
@@ -420,3 +397,44 @@ report	Ripoti
 report_body	Andika kwa {email} kilichotokea. Unaweza pia kumzuia mtu huyu.
 problem_nav	Ghal Bol ilipata tatizo — tuma ripoti
 problem_body	Ripoti inasema programu ilishindwa wapi. Haina ujumbe, majina wala funguo.
+
+# ——— Copies of the account ———
+copy_settings	Kurudisha akaunti yako
+copy_title	Ukipoteza kifaa hiki au ukiondoa programu
+copy_intro	Akaunti yako na anwani zako ziko hapa tu. Hakuna mwingine aliye nazo, hata sisi. Weka nakala ili uweze kuzirudisha.
+copy_google	Nakala katika hifadhi yako ya Google
+copy_google_body	Hurudi yenyewe unaposakinisha Ghal Bol tena.
+copy_need	Unachohitaji
+copy_google_need	Nenosiri lako la Ghal Bol, akaunti ya Google na kifunga skrini kwenye simu hii.
+copy_who	Nani anaweza kuipata
+copy_google_who	Google huhifadhi nakala lakini haiwezi kuifungua. Google inaweza kuona kwamba unatumia Ghal Bol.
+copy_know	Vizuri kujua
+copy_google_know	Simu hutengeneza nakala yenyewe, mara moja kila baada ya saa chache kwa wingi.
+copy_file	Faili unayoitunza
+copy_file_body	Unaihifadhi popote upendapo, kwa mfano kwenye kompyuta au USB.
+copy_file_need	Faili na nenosiri lako la Ghal Bol. Inafanya kazi pia kwenye simu nyingine au kompyuta.
+copy_file_who	Mtu mwenye faili pamoja na nenosiri lako tu.
+copy_file_know	Watu unaoongeza baadaye hawamo. Hifadhi faili mpya mara kwa mara.
+copy_messages	Jumuisha ujumbe wako
+copy_messages_body	Zote zisipotosha, mpya zaidi ndizo huwekwa. Picha na ujumbe wa sauti hazimo kwenye nakala. Ujumbe uliofutwa kwa wote hubaki humo hadi nakala inayofuata.
+copy_advice	Huna uhakika? Chukua zote mbili. Ukipoteza moja, bado una nyingine.
+copy_password	Kumbuka nenosiri lako. Unalihitaji kufungua nakala.
+copy_later	Unaweza kubadilisha hii wakati wowote kwenye Mipangilio.
+copy_keep	Weka nakala yangu
+copy_none	Endelea bila nakala
+copy_none_title	Endelea bila nakala?
+copy_none_body	Kifaa hiki kikipotea au kuharibika, au programu ikiondolewa, akaunti yako na anwani zako zitapotea. Utaanza na akaunti mpya, na watu wako watalazimika kukuongeza tena. Hakuna anayeweza kukurudishia, hata sisi.
+copy_go_back	Rudi uchague nakala
+copy_saved	Ilihifadhiwa mwisho: {when}
+copy_never	Hakuna kilichohifadhiwa bado
+copy_no_lock	Weka kifunga skrini kwenye simu hii. Bila hicho, hakuna nakala inayoenda Google.
+copy_new_contacts	Anwani zilizoongezwa tangu hapo: {n}. Hazimo kwenye faili hiyo.
+copy_save_file	Hifadhi faili mpya
+copy_settings_note	Kila nakala hufunguka tu kwa nenosiri ulilokuwa nalo ilipotengenezwa.
+copy_explain	Soma kila moja inafanya nini
+copy_welcome	Karibu tena
+copy_found	Tumepata akaunti yako katika hifadhi yako ya Google. Weka nenosiri lako la Ghal Bol ili kuifungua.
+copy_file_found	Hii ni faili ya akaunti yako. Weka nenosiri ulilokuwa nalo ulipoihifadhi.
+copy_open	Fungua akaunti yangu
+copy_use_file	Tumia faili ya akaunti yangu
+copy_new_account	Anza na akaunti mpya

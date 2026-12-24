@@ -10,7 +10,6 @@ blocked_short	بلاک شوي
 delivery_short	رسول
 app_log	د اپ لاګ
 private_key	خصوصي کیلي
-backup_short	بیک اپ
 password_short	پټنوم
 about_short	په اړه
 language	ژبه
@@ -52,15 +51,11 @@ delivery	د رسولو زېرمه
 log	د اپ لاګ
 key	خصوصي کیلي
 key_body	لاندې د اپ پټنوم ولیکئ، بیا کیلي وښایئ. دا کار یوازې په یوه خصوصي ځای کې وکړئ.
-backup	بیک اپ صادر کړئ
-backup_body	کوډ شوې د کیليو زېرمه خوندي کوي. په بل وسیله کې د خلاصولو لپاره به بیا هم د اپ پټنوم ته اړتیا ولرئ.
 password	پټنوم بدل کړئ
 password_body	د اپ اوسنی پټنوم ولیکئ، بیا نوی پټنوم دوه ځله. زاړه بیک اپونه لا هم په زاړه پټنوم خلاصېږي، نو له دې وروسته نوی بیک اپ صادر کړئ.
 about	د Ghal Bol په اړه
 about_body	له سر تر سره کوډ شوی پیغام رسوونکی. هره وسیله د خبرو خپل ریکارډ ساتي.
 no_status	هېڅ حالت نه دی ټاکل شوی
-save_backup	خپل بیک اپ خوندي کړئ
-save_backup_body	د چیټ له کارولو مخکې کوډ شوی بیک اپ خوندي کړئ.
 back	شاته
 join_go	ګډون وکړئ
 add_go	اړیکه زیاته کړئ
@@ -68,15 +63,11 @@ add_short	زیات کړئ
 toggle	بلاک بدل کړئ
 refresh	تازه کړئ
 show_key	کیلي وښایئ
-save	بیک اپ خوندي کړئ
 change	پټنوم بدل کړئ
 save_status	حالت خوندي کړئ
 speaker	سپیکر
 speaker_off	سپیکر بند
 call_direct	مستقیم
-must_save	له دوام مخکې بیک اپ خوندي کړئ.
-enter_password	لومړی د دې بیک اپ لپاره د اپ پټنوم ولیکئ.
-choose_file	د کیليو زېرمې د بیک اپ فایل وټاکئ.
 press_back_again_exit	د وتلو لپاره بیا «شاته» کېکاږئ
 added	اړیکه زیاته شوه
 saved_prefix	خوندي شو
@@ -98,15 +89,10 @@ unlock_with_biometrics	د ګوتې نښې یا مخ په واسطه خلاصول
 forgot_password	پټنوم مو هېر دی؟
 delete_identity	له دې وسیلې هویت ړنګ کړئ
 delete_identity_warning	دا به ستاسو هویت له دې وسیلې ړنګ کړي. د خصوصي کیلي او د هغې له الګوریتم پرته به ستاسو پیغامونه او اړیکې بیا هېڅکله خلاص نه شي. لومړی کیلي او الګوریتم خوندي کړئ.
-import_keystore_backup	د کیليو زېرمې بیک اپ راوړئ
-import_backup_body	د کیليو زېرمې بشپړ JSON پېست کړئ (هغه فایل چې د ghalbol-keystore.json په نوم خوندي شوی). هماغه د اپ پټنوم وکاروئ چې د خلاصولو په پاڼه کې یې لیکئ.
-import	راوړل
-choose_keystore_backup	د خپلې کیليو زېرمې بیک اپ وټاکئ
 still_unlocking	لا خلاصېږي…
 unlocking	خلاصېږي…
 waiting_for_biometrics	د ګوتې نښې یا مخ په تمه…
 locked_hint	د چیټونو د لیدو لپاره خپل پټنوم ولیکئ. شبکه نښلول شوې پاتې کېږي.
-save_backup_first_body	دا هویت تر هغه وخته یوازې په دې وسیله کې شته چې کوډ شوی بیک اپ صادر نه کړئ. هغه خوندي کړئ، بیا فایل او د اپ پټنوم یوځای وساتئ.
 
 # ——— Hub, chats and contacts ———
 search_contacts	اړیکې ولټوئ…
@@ -170,9 +156,7 @@ display_name_title	په بلنو کې ښکاره نوم
 display_name_help	اختیاري نوم چې مېلمانه یې ستاسو د QR د سکین پر وخت ویني. په دې وسیله کې خوندي کېږي.
 your_name_optional	ستاسو نوم (اختیاري)
 save_display_name	ښکاره نوم خوندي کړئ
-backup_title	بیک اپ او خصوصي کیلي
 nav_show_key	خصوصي کیلي وښایئ
-nav_export_backup	بیک اپ صادر کړئ
 nav_change_password	پټنوم بدل کړئ
 enable_biometric_unlock	د ګوتې نښې خلاصول فعال کړئ
 disable_biometric_unlock	د ګوتې نښې خلاصول غیرفعال کړئ
@@ -185,7 +169,6 @@ language_body	د دې اپ ژبه وټاکئ. اصلي نومونه د اپ سر
 current_password	اوسنی پټنوم
 new_password	نوی پټنوم
 confirm_new_password	نوی پټنوم تایید کړئ
-paste_keystore_backup	د کیليو زېرمې JSON بیک اپ پېست کړئ
 public_key	عامه کیلي
 display_name	ښکاره نوم
 custom_status	خپل حالت
@@ -247,14 +230,7 @@ msg_key_other_identity	دا خصوصي کیلي د بل هویت ده.
 msg_biometric_not_available	د ګوتې نښې خلاصول شتون نه لري.
 msg_biometric_enabled	د ګوتې نښې خلاصول فعال شو. د هویت له پاڼې یې خلاصولی شئ.
 msg_identity_deleted	هویت له دې وسیلې ړنګ شو
-msg_backup_imported	بیک اپ راوړل شو
-msg_backup_saved_path	په {path} کې خوندي شو. دا فایل او د اپ پټنوم وساتئ. زاړه بیک اپونه لا هم په هغه پټنوم خلاصېږي چې پرې صادر شوي وو.
-msg_backup_saved_downloads	په ډاونلوډونو کې د ghalbol-keystore.json په نوم خوندي شو (د اپ په فایلونو کې هم ساتل کېږي). دا فایل او د اپ پټنوم وساتئ. زاړه بیک اپونه لا هم په هغه پټنوم خلاصېږي چې پرې صادر شوي وو.
-msg_backup_file_too_large	د بیک اپ فایل له {mb} MB لوی دی
-msg_backup_paste_too_large	پېست شوی بیک اپ له {mb} MB لوی دی
-msg_paste_keystore_backup	د کیليو زېرمې JSON بیک اپ پېست کړئ.
-msg_not_a_backup_json	دا د Ghal Bol د کیليو زېرمې JSON بیک اپ ته ورته نه ښکاري.
-msg_not_a_backup_file	دا فایل د کیليو زېرمې JSON بیک اپ نه دی.
+msg_not_a_copy	هغه فایل د Ghal Bol حساب نه دی.
 msg_reveal_key_warning	هر څوک چې دا کیلي ولري، کولی شي دا هویت کنټرول کړي.
 msg_password_changed	پټنوم بدل شو. نوی بیک اپ صادر کړئ. زاړه بیک اپونه لا هم په زاړه پټنوم خلاصېږي.
 msg_enter_current_and_new	اوسنی پټنوم او یو نوی پټنوم ولیکئ.
@@ -401,6 +377,7 @@ copy	کاپي کړئ
 edit	سمول
 edited	سم شوی
 not_signed	بې لاسلیکه
+not_signed_why	دا پیغام لاسلیک نه لري، نو وروسته هېڅوک نه شي ثابتولی چې چا لیکلی دی. معمولاً دا مانا لري چې د Ghal Bol له زړې نسخې لېږل شوی دی.
 pin	پن کړئ
 unpin	پن لرې کړئ
 delete_for_me	زما لپاره ړنګ کړئ
@@ -420,3 +397,44 @@ report	راپور ورکړئ
 report_body	څه چې پېښ شوي، {email} ته یې ولیکئ. تاسو دا کس بندولی هم شئ.
 problem_nav	Ghal Bol له ستونزې سره مخ شو — راپور ولېږئ
 problem_body	راپور وايي چې اپلیکېشن چېرته پاتې راغی. پیغامونه، نومونه یا کیلي پکې نشته.
+
+# ——— Copies of the account ———
+copy_settings	خپل حساب بېرته ترلاسه کول
+copy_title	که دا وسیله ورکه کړئ یا اپ لرې کړئ
+copy_intro	ستاسو حساب او اړیکې یوازې دلته دي. بل هېڅوک یې نه لري، موږ یې هم نه لرو. یوه کاپي وساتئ چې بېرته یې ترلاسه کړای شئ.
+copy_google	ستاسو په Google بک اپ کې کاپي
+copy_google_body	کله چې Ghal Bol بیا نصب کړئ، پخپله بېرته راځي.
+copy_need	څه ته اړتیا لرئ
+copy_google_need	ستاسو د Ghal Bol پټنوم، د Google حساب او په دې تلیفون کې د سکرین قفل.
+copy_who	څوک ورته رسېدای شي
+copy_google_who	Google کاپي ساتي خو خلاصولی یې نه شي. Google لیدلی شي چې تاسو Ghal Bol کاروئ.
+copy_know	ښه ده پوه شئ
+copy_google_know	تلیفون پخپله کاپي جوړوي، ډېر تر ډېره په هرو څو ساعتونو کې.
+copy_file	یو فایل چې تاسو یې ساتئ
+copy_file_body	هر چېرې چې غواړئ خوندي یې کړئ، لکه په کمپیوټر یا USB کې.
+copy_file_need	فایل او ستاسو د Ghal Bol پټنوم. په بل تلیفون یا کمپیوټر کې هم کار کوي.
+copy_file_who	یوازې هغه څوک چې فایل او ستاسو پټنوم دواړه ولري.
+copy_file_know	هغه کسان چې وروسته یې زیاتوئ پکې نه وي. کله ناکله نوی فایل خوندي کړئ.
+copy_messages	خپل پیغامونه هم شامل کړئ
+copy_messages_body	که ټول ځای نه شي، تر ټولو نوي ساتل کېږي. انځورونه او غږیز پیغامونه په کاپي کې نه وي. هغه پیغام چې د ټولو لپاره ړنګ شوی وي، تر بلې کاپي پورې پکې پاتې کېږي.
+copy_advice	ډاډه نه یاست؟ دواړه واخلئ. که یوه ورکه شي، بله لا لرئ.
+copy_password	خپل پټنوم په یاد ولرئ. د کاپي خلاصولو لپاره ورته اړتیا لرئ.
+copy_later	دا هر وخت په ترتیباتو کې بدلولی شئ.
+copy_keep	زما کاپي وساته
+copy_none	بې کاپي دوام ورکړئ
+copy_none_title	بې کاپي دوام ورکړئ؟
+copy_none_body	که دا وسیله ورکه یا ماته شي، یا اپ لرې شي، ستاسو حساب او اړیکې له منځه ځي. تاسو له نوي حساب سره پیل کوئ او اړیکې مو باید تاسو بیا زیات کړي. هېڅوک یې بېرته نه شي راوستلی، موږ هم نه.
+copy_go_back	بېرته لاړ شئ او کاپي وټاکئ
+copy_saved	وروستی ځل خوندي شوي: {when}
+copy_never	لا هېڅ نه دي خوندي شوي
+copy_no_lock	په دې تلیفون کې د سکرین قفل وټاکئ. له هغه پرته هېڅ کاپي Google ته نه ځي.
+copy_new_contacts	له هغې راهیسې زیاتې شوې اړیکې: {n}. په هغه فایل کې نه دي.
+copy_save_file	نوی فایل خوندي کړئ
+copy_settings_note	هره کاپي یوازې په هغه پټنوم خلاصېږي چې د جوړېدو پر وخت مو درلود.
+copy_explain	ولولئ چې هره یوه څه کوي
+copy_welcome	بېرته ښه راغلاست
+copy_found	ستاسو حساب مو ستاسو په Google بک اپ کې وموند. د خلاصولو لپاره یې خپل د Ghal Bol پټنوم ولیکئ.
+copy_file_found	دا ستاسو د حساب فایل دی. هغه پټنوم ولیکئ چې د خوندي کولو پر وخت مو درلود.
+copy_open	زما حساب خلاص کړئ
+copy_use_file	زما د حساب فایل وکاروئ
+copy_new_account	له نوي حساب سره پیل وکړئ

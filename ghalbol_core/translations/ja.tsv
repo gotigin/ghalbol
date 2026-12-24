@@ -10,7 +10,6 @@ blocked_short	ブロック中
 delivery_short	配信
 app_log	アプリログ
 private_key	秘密鍵
-backup_short	バックアップ
 password_short	パスワード
 about_short	情報
 language	言語
@@ -52,15 +51,11 @@ delivery	配信ストレージ
 log	アプリログ
 key	秘密鍵
 key_body	下にアプリのパスワードを入力してから鍵を表示します。人目のない場所でのみ行ってください。
-backup	バックアップを書き出す
-backup_body	暗号化されたキーストアを保存します。別の端末でロックを解除するには、引き続きアプリのパスワードが必要です。
 password	パスワードを変更
 password_body	現在のアプリのパスワードを入力し、新しいパスワードを2回入力してください。以前のバックアップは古いパスワードのままなので、変更後は新しいバックアップを書き出してください。
 about	Ghal Bol について
 about_body	エンドツーエンドで暗号化されたメッセンジャー。各端末がそれぞれ自分の会話履歴を保存します。
 no_status	ステータス未設定
-save_backup	バックアップを保存
-save_backup_body	チャットを始める前に、暗号化されたバックアップを保存してください。
 back	戻る
 join_go	参加
 add_go	連絡先を追加
@@ -68,15 +63,11 @@ add_short	追加
 toggle	ブロック切替
 refresh	更新
 show_key	鍵を表示
-save	バックアップを保存
 change	パスワードを変更
 save_status	ステータスを保存
 speaker	スピーカー
 speaker_off	スピーカー オフ
 call_direct	直接接続
-must_save	続行する前にバックアップを保存してください。
-enter_password	先にこのバックアップのアプリのパスワードを入力してください。
-choose_file	キーストアのバックアップファイルを選択してください。
 press_back_again_exit	もう一度戻るを押すと終了します
 added	連絡先を追加しました
 saved_prefix	保存しました
@@ -98,15 +89,10 @@ unlock_with_biometrics	生体認証でロック解除
 forgot_password	パスワードを忘れた場合
 delete_identity	この端末のアイデンティティを削除
 delete_identity_warning	この端末からあなたのアイデンティティを削除します。秘密鍵とそのアルゴリズムがなければ、メッセージと連絡先は二度と開けません。先に鍵とアルゴリズムを保存してください。
-import_keystore_backup	キーストアのバックアップを読み込む
-import_backup_body	キーストアの JSON 全体（ghalbol-keystore.json として保存したファイル）を貼り付けてください。ロック解除画面で入力するのと同じアプリのパスワードを使います。
-import	読み込む
-choose_keystore_backup	キーストアのバックアップを選択
 still_unlocking	ロック解除を続けています…
 unlocking	ロックを解除しています…
 waiting_for_biometrics	生体認証を待っています…
 locked_hint	チャットを表示するにはパスワードを入力してください。ネットワークは接続されたままです。
-save_backup_first_body	暗号化されたバックアップを書き出すまで、このアイデンティティはこの端末にしか存在しません。バックアップを保存し、ファイルとアプリのパスワードを一緒に保管してください。
 
 # ——— Hub, chats and contacts ———
 search_contacts	連絡先を検索…
@@ -170,9 +156,7 @@ display_name_title	招待に表示する名前
 display_name_help	ゲストがあなたのQRをスキャンしたときに表示される名前（任意）。この端末に保存されます。
 your_name_optional	名前（任意）
 save_display_name	表示名を保存
-backup_title	バックアップと秘密鍵
 nav_show_key	秘密鍵を表示
-nav_export_backup	バックアップを書き出す
 nav_change_password	パスワードを変更
 enable_biometric_unlock	生体認証でのロック解除をオン
 disable_biometric_unlock	生体認証でのロック解除をオフ
@@ -185,7 +169,6 @@ language_body	このアプリの言語を選んでください。各言語の名
 current_password	現在のパスワード
 new_password	新しいパスワード
 confirm_new_password	新しいパスワード（確認）
-paste_keystore_backup	キーストアの JSON バックアップを貼り付け
 public_key	公開鍵
 display_name	表示名
 custom_status	カスタムステータス
@@ -247,14 +230,7 @@ msg_key_other_identity	この秘密鍵は別のアイデンティティのもの
 msg_biometric_not_available	生体認証でのロック解除は利用できません。
 msg_biometric_enabled	生体認証でのロック解除をオンにしました。アイデンティティ画面からロックを解除できます。
 msg_identity_deleted	この端末からアイデンティティを削除しました
-msg_backup_imported	バックアップを読み込みました
-msg_backup_saved_path	{path} に保存しました。このファイルとアプリのパスワードを保管してください。以前のバックアップは、書き出したときのパスワードのままです。
-msg_backup_saved_downloads	ダウンロードに ghalbol-keystore.json として保存しました（アプリのファイルにも保存されています）。このファイルとアプリのパスワードを保管してください。以前のバックアップは、書き出したときのパスワードのままです。
-msg_backup_file_too_large	バックアップファイルが {mb} MB を超えています
-msg_backup_paste_too_large	貼り付けたバックアップが {mb} MB を超えています
-msg_paste_keystore_backup	キーストアの JSON バックアップを貼り付けてください。
-msg_not_a_backup_json	Ghal Bol のキーストアのバックアップ JSON ではないようです。
-msg_not_a_backup_file	このファイルはキーストアのバックアップ JSON ではありません。
+msg_not_a_copy	このファイルは Ghal Bol のアカウントではありません。
 msg_reveal_key_warning	この鍵を持つ人は誰でも、このアイデンティティを操作できます。
 msg_password_changed	パスワードを変更しました。新しいバックアップを書き出してください。以前のバックアップは古いパスワードのままです。
 msg_enter_current_and_new	現在のパスワードと新しいパスワードを入力してください。
@@ -401,6 +377,7 @@ copy	コピー
 edit	編集
 edited	編集済み
 not_signed	署名なし
+not_signed_why	このメッセージには署名がないため、誰が書いたかを後から証明できません。多くの場合、古いバージョンの Ghal Bol から送信されたものです。
 pin	ピン留め
 unpin	ピン留めを外す
 delete_for_me	自分の画面から削除
@@ -420,3 +397,44 @@ report	報告
 report_body	何があったかを {email} にお知らせください。この相手をブロックすることもできます。
 problem_nav	Ghal Bol に問題が発生しました — レポートを送信
 problem_body	レポートには、アプリのどこで問題が起きたかが書かれています。メッセージ、名前、鍵は含まれません。
+
+# ——— Copies of the account ———
+copy_settings	アカウントを取り戻す
+copy_title	この端末をなくしたり、アプリを削除したりしたら
+copy_intro	アカウントと連絡先はここにしかありません。ほかの誰も、私たちも持っていません。取り戻せるように、コピーを残しておきましょう。
+copy_google	Google バックアップ内のコピー
+copy_google_body	Ghal Bol をもう一度インストールすると自動で戻ります。
+copy_need	必要なもの
+copy_google_need	Ghal Bol のパスワード、Google アカウント、この電話の画面ロック。
+copy_who	アクセスできる可能性のある人
+copy_google_who	Google はコピーを保管しますが、開くことはできません。あなたが Ghal Bol を使っていることは Google にわかります。
+copy_know	知っておくこと
+copy_google_know	コピーは電話が自動で作ります。多くても数時間に1回です。
+copy_file	自分で保管するファイル
+copy_file_body	パソコンや USB メモリなど、好きな場所に保存できます。
+copy_file_need	ファイルと Ghal Bol のパスワード。別の電話やパソコンでも使えます。
+copy_file_who	ファイルとあなたのパスワードの両方を持つ人だけです。
+copy_file_know	後から追加した人は含まれません。ときどき新しいファイルを保存してください。
+copy_messages	メッセージも含める
+copy_messages_body	すべて入らない場合は、新しいものが残ります。写真と音声メッセージはコピーに含まれません。全員から削除したメッセージは、次のコピーまで残ります。
+copy_advice	迷ったら両方を選んでください。片方をなくしても、もう片方が残ります。
+copy_password	パスワードを覚えておいてください。コピーを開くときに必要です。
+copy_later	設定からいつでも変更できます。
+copy_keep	コピーを残す
+copy_none	コピーなしで続ける
+copy_none_title	コピーなしで続けますか？
+copy_none_body	この端末をなくしたり壊れたり、アプリが削除されたりすると、アカウントと連絡先は失われます。新しいアカウントで始めることになり、連絡先の相手にもう一度追加してもらう必要があります。誰にも、私たちにも元に戻せません。
+copy_go_back	戻ってコピーを選ぶ
+copy_saved	最後の保存：{when}
+copy_never	まだ保存されていません
+copy_no_lock	この電話に画面ロックを設定してください。設定しないと、コピーは Google に送られません。
+copy_new_contacts	その後に追加した連絡先：{n}。そのファイルには含まれていません。
+copy_save_file	新しいファイルを保存
+copy_settings_note	どのコピーも、作成したときのパスワードでしか開けません。
+copy_explain	それぞれの働きを読む
+copy_welcome	おかえりなさい
+copy_found	Google バックアップにあなたのアカウントが見つかりました。Ghal Bol のパスワードを入力して開いてください。
+copy_file_found	これはあなたのアカウントファイルです。保存したときのパスワードを入力してください。
+copy_open	アカウントを開く
+copy_use_file	アカウントファイルを使う
+copy_new_account	新しいアカウントで始める

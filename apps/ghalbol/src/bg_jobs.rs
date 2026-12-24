@@ -177,6 +177,43 @@ pub fn start_unlock(
     true
 }
 
+/// Open a copy of the account in the unlock slot: with its password, or with the private key and
+/// its algorithm, and `password` as the new one.
+pub fn start_open_copy(
+    namespace: String,
+    source: host::CopySource,
+    password: String,
+    by_key: Option<(String, String)>,
+) {
+    {
+        let mut s = lock_slot(unlock_slot());
+        s.busy = true;
+        s.result = None;
+    }
+    let _ = std::thread::Builder::new().name("ghalbol-open-copy".into()).spawn(move || {
+        let opened = match by_key {
+            Some((secret, algorithm)) => {
+                host::open_copy_with_private_key(&namespace, source, &secret, &algorithm, &password)
+            }
+            None => host::open_copy(&namespace, source, &password),
+        };
+        let outcome = match opened {
+            Ok(session) => UnlockOutcome::Session {
+                net_status: network_status(&session.app_namespace),
+                session,
+                creating: false,
+            },
+            Err(e) => UnlockOutcome::Err(e),
+        };
+        {
+            let mut s = lock_slot(unlock_slot());
+            s.result = Some(outcome);
+            s.busy = false;
+        }
+        wake_ui();
+    });
+}
+
 pub fn take_unlock_result() -> Option<UnlockOutcome> {
     lock_slot(unlock_slot()).result.take()
 }
@@ -232,6 +269,45 @@ pub fn start_delivery_summary() -> bool {
 
 pub fn take_delivery_summary() -> Option<String> {
     lock_slot(delivery_slot()).result.take()
+}
+
+// --- Copies of the account ------------------------------------------------
+
+/// What was asked for is done, with the account file if one was wanted.
+type CopiesResult = Result<Option<Vec<u8>>, String>;
+
+struct CopiesSlot {
+    busy: bool,
+    result: Option<CopiesResult>,
+}
+
+static COPIES: Mutex<CopiesSlot> = Mutex::new(CopiesSlot { busy: false, result: None });
+
+/// Keep these copies from now on, and make an account file if `file`. A long chat history takes a
+/// moment. False while the last request still runs.
+pub fn start_copies(namespace: String, google: bool, messages: bool, file: bool) -> bool {
+    {
+        let mut s = lock_slot(&COPIES);
+        if s.busy {
+            return false;
+        }
+        s.busy = true;
+    }
+    let _ = std::thread::Builder::new().name("ghalbol-copies".into()).spawn(move || {
+        let result = host::set_copies(&namespace, google, messages)
+            .and_then(|()| file.then(|| host::account_file(&namespace)).transpose());
+        {
+            let mut s = lock_slot(&COPIES);
+            s.result = Some(result);
+            s.busy = false;
+        }
+        wake_ui();
+    });
+    true
+}
+
+pub fn take_copies() -> Option<CopiesResult> {
+    lock_slot(&COPIES).result.take()
 }
 
 // --- Password change ------------------------------------------------------

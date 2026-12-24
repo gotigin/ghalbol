@@ -10,7 +10,6 @@ blocked_short	已屏蔽
 delivery_short	投递
 app_log	应用日志
 private_key	私钥
-backup_short	备份
 password_short	密码
 about_short	关于
 language	语言
@@ -52,15 +51,11 @@ delivery	投递存储
 log	应用日志
 key	私钥
 key_body	请在下方输入应用密码，然后显示私钥。请只在无人旁观的地方操作。
-backup	导出备份
-backup_body	保存加密的密钥库。在其他设备上解锁时仍需要你的应用密码。
 password	更改密码
 password_body	输入当前应用密码，再输入两次新密码。旧备份仍使用旧密码，因此更改后请导出新的备份。
 about	关于 Ghal Bol
 about_body	端到端加密的通讯应用。每台设备各自保存自己的聊天记录。
 no_status	未设置状态
-save_backup	保存你的备份
-save_backup_body	开始聊天前请先保存加密备份。
 back	返回
 join_go	加入
 add_go	添加联系人
@@ -68,15 +63,11 @@ add_short	添加
 toggle	切换屏蔽
 refresh	刷新
 show_key	显示私钥
-save	保存备份
 change	更改密码
 save_status	保存状态
 speaker	扬声器
 speaker_off	关闭扬声器
 call_direct	直连
-must_save	请先保存备份再继续。
-enter_password	请先输入此备份的应用密码。
-choose_file	请选择密钥库备份文件。
 press_back_again_exit	再按一次返回键退出
 added	已添加联系人
 saved_prefix	已保存
@@ -98,15 +89,10 @@ unlock_with_biometrics	使用生物识别解锁
 forgot_password	忘记密码？
 delete_identity	删除此设备上的身份
 delete_identity_warning	这会从此设备删除你的身份。没有私钥及其算法，你的消息和联系人将永远无法再打开。请先保存私钥和算法。
-import_keystore_backup	导入密钥库备份
-import_backup_body	粘贴完整的密钥库 JSON（保存为 ghalbol-keystore.json 的文件）。请使用你在解锁界面输入的同一个应用密码。
-import	导入
-choose_keystore_backup	选择你的密钥库备份
 still_unlocking	仍在解锁…
 unlocking	正在解锁…
 waiting_for_biometrics	正在等待生物识别…
 locked_hint	输入密码以显示聊天。网络仍保持连接。
-save_backup_first_body	在你导出加密备份之前，此身份只存在于这台设备上。请保存备份，并将文件与应用密码一起妥善保管。
 
 # ——— Hub, chats and contacts ———
 search_contacts	搜索联系人…
@@ -170,9 +156,7 @@ display_name_title	邀请中的显示名称
 display_name_help	访客扫描你的二维码时看到的名称，可不填。保存在此设备上。
 your_name_optional	你的名称（可选）
 save_display_name	保存显示名称
-backup_title	备份与私钥
 nav_show_key	显示私钥
-nav_export_backup	导出备份
 nav_change_password	更改密码
 enable_biometric_unlock	启用生物识别解锁
 disable_biometric_unlock	停用生物识别解锁
@@ -185,7 +169,6 @@ language_body	选择此应用的语言。各语言的本地名称需要内置的
 current_password	当前密码
 new_password	新密码
 confirm_new_password	确认新密码
-paste_keystore_backup	粘贴密钥库 JSON 备份
 public_key	公钥
 display_name	显示名称
 custom_status	自定义状态
@@ -247,14 +230,7 @@ msg_key_other_identity	此私钥属于另一个身份。
 msg_biometric_not_available	生物识别解锁不可用。
 msg_biometric_enabled	已启用生物识别解锁。你可以在身份界面解锁。
 msg_identity_deleted	已从此设备删除身份
-msg_backup_imported	已导入备份
-msg_backup_saved_path	已保存到 {path}。请保管好此文件和应用密码。旧备份仍使用导出时的密码。
-msg_backup_saved_downloads	已保存到“下载”，文件名为 ghalbol-keystore.json（应用文件中也保留了一份）。请保管好此文件和应用密码。旧备份仍使用导出时的密码。
-msg_backup_file_too_large	备份文件超过 {mb} MB
-msg_backup_paste_too_large	粘贴的备份超过 {mb} MB
-msg_paste_keystore_backup	请粘贴密钥库 JSON 备份。
-msg_not_a_backup_json	这看起来不是 Ghal Bol 密钥库备份 JSON。
-msg_not_a_backup_file	该文件不是密钥库备份 JSON。
+msg_not_a_copy	该文件不是 Ghal Bol 账号。
 msg_reveal_key_warning	任何人只要拥有此私钥，就能控制这个身份。
 msg_password_changed	密码已更改。请导出新的备份。旧备份仍使用旧密码。
 msg_enter_current_and_new	请输入当前密码和新密码。
@@ -401,6 +377,7 @@ copy	复制
 edit	编辑
 edited	已编辑
 not_signed	未签名
+not_signed_why	这条消息没有签名，所以以后没人能证明是谁写的。通常这表示它是从旧版 Ghal Bol 发出的。
 pin	置顶
 unpin	取消置顶
 delete_for_me	为我删除
@@ -420,3 +397,44 @@ report	举报
 report_body	请写信到 {email} 说明发生了什么。你也可以屏蔽此人。
 problem_nav	Ghal Bol 出现问题 — 发送报告
 problem_body	报告会说明应用在哪里出错，不含消息、姓名或密钥。
+
+# ——— Copies of the account ———
+copy_settings	找回你的账号
+copy_title	如果你丢失此设备或卸载应用
+copy_intro	你的账号和联系人只存在这里。其他人都没有，我们也没有。请保留一份副本，以便找回。
+copy_google	Google 备份中的副本
+copy_google_body	重新安装 Ghal Bol 时会自动恢复。
+copy_need	你需要什么
+copy_google_need	你的 Ghal Bol 密码、一个 Google 账号，以及此手机上的锁屏。
+copy_who	谁可能拿到它
+copy_google_who	Google 保存副本，但无法打开。Google 能看到你在使用 Ghal Bol。
+copy_know	值得了解
+copy_google_know	手机会自动制作副本，最多每几小时一次。
+copy_file	由你保管的文件
+copy_file_body	你可以保存到任意位置，例如电脑或 U 盘。
+copy_file_need	该文件和你的 Ghal Bol 密码。在另一部手机或电脑上也能用。
+copy_file_who	只有同时拥有该文件和你的密码的人。
+copy_file_know	之后添加的人不在其中。请不时保存一个新文件。
+copy_messages	包含你的消息
+copy_messages_body	如果放不下全部，会保留最新的。照片和语音消息不在副本中。为所有人删除的消息会留在其中，直到下一次制作副本。
+copy_advice	拿不准？两个都选。丢了一个，还有另一个。
+copy_password	请记住你的密码。打开副本时需要它。
+copy_later	你可以随时在设置中更改。
+copy_keep	保留我的副本
+copy_none	不留副本，继续
+copy_none_title	不留副本就继续吗？
+copy_none_body	如果此设备丢失或损坏，或者应用被卸载，你的账号和联系人就没有了。你要用新账号重新开始，联系人也必须重新添加你。没有人能帮你找回，我们也不能。
+copy_go_back	返回并选择副本
+copy_saved	上次保存：{when}
+copy_never	尚未保存
+copy_no_lock	请在此手机上设置锁屏。没有锁屏，就不会向 Google 发送副本。
+copy_new_contacts	此后添加的联系人：{n}。他们不在那个文件中。
+copy_save_file	保存新文件
+copy_settings_note	每份副本只能用制作它时的密码打开。
+copy_explain	了解两者各有什么作用
+copy_welcome	欢迎回来
+copy_found	我们在你的 Google 备份中找到了你的账号。请输入 Ghal Bol 密码将其打开。
+copy_file_found	这是你的账号文件。请输入保存它时使用的密码。
+copy_open	打开我的账号
+copy_use_file	使用我的账号文件
+copy_new_account	使用新账号开始

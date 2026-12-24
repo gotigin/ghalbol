@@ -10,7 +10,6 @@ blocked_short	Blokeatuak
 delivery_short	Bidalketa
 app_log	Aplikazioaren erregistroa
 private_key	Gako pribatua
-backup_short	Babeskopia
 password_short	Pasahitza
 about_short	Honi buruz
 language	Hizkuntza
@@ -52,15 +51,11 @@ delivery	Bidalketa-biltegia
 log	Aplikazioaren erregistroa
 key	Gako pribatua
 key_body	Idatzi aplikazioaren pasahitza behean, eta erakutsi gakoa. Egin hau leku pribatu batean soilik.
-backup	Esportatu babeskopia
-backup_body	Gako-biltegi zifratua gordetzen du. Aplikazioaren pasahitza beharko duzu beste gailu batean desblokeatzeko.
 password	Aldatu pasahitza
 password_body	Idatzi aplikazioaren uneko pasahitza, eta gero pasahitz berria bi aldiz. Babeskopia zaharrek pasahitz zaharra erabiltzen dute oraindik; beraz, esportatu babeskopia berri bat ondoren.
 about	Ghal Bol-i buruz
 about_body	Muturretik muturrera zifratutako mezularitza. Gailu bakoitzak bere elkarrizketa-historia gordetzen du.
 no_status	Egoerarik ez
-save_backup	Gorde babeskopia
-save_backup_body	Gorde babeskopia zifratua txata erabili aurretik.
 back	Atzera
 join_go	Batu
 add_go	Gehitu kontaktua
@@ -68,15 +63,11 @@ add_short	Gehitu
 toggle	Aldatu blokeoa
 refresh	Freskatu
 show_key	Erakutsi gakoa
-save	Gorde babeskopia
 change	Aldatu pasahitza
 save_status	Gorde egoera
 speaker	Bozgorailua
 speaker_off	Bozgorailua itzalita
 call_direct	Zuzenean
-must_save	Gorde babeskopia jarraitu aurretik.
-enter_password	Idatzi lehenik babeskopia honen aplikazio-pasahitza.
-choose_file	Aukeratu gako-biltegiaren babeskopia-fitxategi bat.
 press_back_again_exit	Sakatu Atzera berriro irteteko
 added	Kontaktua gehitu da
 saved_prefix	Gordeta
@@ -98,15 +89,10 @@ unlock_with_biometrics	Desblokeatu biometriaz
 forgot_password	Pasahitza ahaztu duzu?
 delete_identity	Ezabatu identitatea gailu honetatik
 delete_identity_warning	Honek zure identitatea gailu honetatik ezabatzen du. Gako pribaturik eta haren algoritmorik gabe, zure mezuak eta kontaktuak ezingo dira inoiz berriro ireki. Gorde lehenik gakoa eta algoritmoa.
-import_keystore_backup	Inportatu gako-biltegiaren babeskopia
-import_backup_body	Itsatsi gako-biltegiaren JSON osoa (ghalbol-keystore.json izenarekin gordetako fitxategia). Erabili desblokeatzeko pantailan idazten duzun aplikazio-pasahitz bera.
-import	Inportatu
-choose_keystore_backup	Aukeratu gako-biltegiaren babeskopia
 still_unlocking	Oraindik desblokeatzen…
 unlocking	Desblokeatzen…
 waiting_for_biometrics	Biometriaren zain…
 locked_hint	Idatzi pasahitza txatak erakusteko. Sarea konektatuta geratzen da.
-save_backup_first_body	Identitate hau gailu honetan bakarrik dago babeskopia zifratu bat esportatu arte. Gorde ezazu, eta gorde fitxategia eta aplikazioaren pasahitza batera.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Bilatu kontaktuak…
@@ -170,9 +156,7 @@ display_name_title	Gonbidapenetako bistaratzeko izena
 display_name_help	Gonbidatuek zure QR-a eskaneatzean ikusten duten aukerako izena. Gailu honetan gordetzen da.
 your_name_optional	Zure izena (aukerakoa)
 save_display_name	Gorde bistaratzeko izena
-backup_title	Babeskopia eta gako pribatua
 nav_show_key	Erakutsi gako pribatua
-nav_export_backup	Esportatu babeskopia
 nav_change_password	Aldatu pasahitza
 enable_biometric_unlock	Gaitu desblokeo biometrikoa
 disable_biometric_unlock	Desgaitu desblokeo biometrikoa
@@ -185,7 +169,6 @@ language_body	Aukeratu aplikazio honen hizkuntza. Jatorrizko izenek aplikazioare
 current_password	Uneko pasahitza
 new_password	Pasahitz berria
 confirm_new_password	Berretsi pasahitz berria
-paste_keystore_backup	Itsatsi gako-biltegiaren JSON babeskopia
 public_key	Gako publikoa
 display_name	Bistaratzeko izena
 custom_status	Egoera pertsonalizatua
@@ -247,14 +230,7 @@ msg_key_other_identity	Gako pribatu hau beste identitate batena da.
 msg_biometric_not_available	Desblokeo biometrikoa ez dago erabilgarri.
 msg_biometric_enabled	Desblokeo biometrikoa gaituta. Identitate-pantailatik desblokeatu dezakezu.
 msg_identity_deleted	Identitatea gailu honetatik ezabatu da
-msg_backup_imported	Babeskopia inportatu da
-msg_backup_saved_path	{path} gordeta. Gorde fitxategi hau eta aplikazioaren pasahitza. Babeskopia zaharrek esportatu zirenean zuten pasahitza erabiltzen dute oraindik.
-msg_backup_saved_downloads	Deskargak karpetan gorde da ghalbol-keystore.json izenarekin (aplikazioaren fitxategietan ere gordeta). Gorde fitxategi hau eta aplikazioaren pasahitza. Babeskopia zaharrek esportatu zirenean zuten pasahitza erabiltzen dute oraindik.
-msg_backup_file_too_large	Babeskopia-fitxategia {mb} MB baino handiagoa da
-msg_backup_paste_too_large	Itsatsitako babeskopia {mb} MB baino handiagoa da
-msg_paste_keystore_backup	Itsatsi gako-biltegiaren JSON babeskopia.
-msg_not_a_backup_json	Hori ez dirudi Ghal Bol gako-biltegiaren JSON babeskopia bat.
-msg_not_a_backup_file	Fitxategi hori ez da gako-biltegiaren JSON babeskopia bat.
+msg_not_a_copy	Fitxategi hori ez da Ghal Bol kontu bat.
 msg_reveal_key_warning	Gako hau duen edonork kontrola dezake identitate hau.
 msg_password_changed	Pasahitza aldatu da. Esportatu babeskopia berri bat. Babeskopia zaharrek pasahitz zaharra erabiltzen dute oraindik.
 msg_enter_current_and_new	Idatzi uneko pasahitza eta pasahitz berri bat.
@@ -401,6 +377,7 @@ copy	Kopiatu
 edit	Editatu
 edited	Editatua
 not_signed	Sinadurarik gabe
+not_signed_why	Mezu honek ez du sinadurarik, beraz inork ezin izango du gero frogatu nork idatzi zuen. Normalean Ghal Bol-en bertsio zaharrago batetik bidali zela esan nahi du.
 pin	Finkatu
 unpin	Utzi finkatzeari
 delete_for_me	Ezabatu niretzat
@@ -420,3 +397,44 @@ report	Salatu
 report_body	Idatzi {email} helbidera zer gertatu den. Pertsona hau blokeatu ere egin dezakezu.
 problem_nav	Ghal Bol-ek arazo bat izan du — bidali txostena
 problem_body	Txostenak aplikazioak non huts egin duen esaten du. Ez dauka mezurik, izenik edo gakorik.
+
+# ——— Copies of the account ———
+copy_settings	Zure kontua berreskuratzea
+copy_title	Gailu hau galtzen baduzu edo aplikazioa kentzen baduzu
+copy_intro	Zure kontua eta kontaktuak hemen bakarrik daude. Beste inork ez ditu, guk ere ez. Gorde kopia bat, berreskuratu ahal izateko.
+copy_google	Kopia zure Google babeskopian
+copy_google_body	Berez itzultzen da Ghal Bol berriro instalatzean.
+copy_need	Zer behar duzun
+copy_google_need	Zure Ghal Bol pasahitza, Google kontu bat eta pantaila-blokeoa telefono honetan.
+copy_who	Nor irits liteke hara
+copy_google_who	Googlek kopia gordetzen du, baina ezin du ireki. Googlek ikus dezake Ghal Bol erabiltzen duzula.
+copy_know	Jakitea komeni da
+copy_google_know	Telefonoak berak egiten du kopia, gehienez ordu gutxiro.
+copy_file	Zuk gordetzen duzun fitxategia
+copy_file_body	Nahi duzun lekuan gordetzen duzu, adibidez ordenagailu batean edo USB memoria batean.
+copy_file_need	Fitxategia eta zure Ghal Bol pasahitza. Beste telefono edo ordenagailu batean ere balio du.
+copy_file_who	Fitxategia eta zure pasahitza dituenak bakarrik.
+copy_file_know	Geroago gehitutako pertsonak ez daude barruan. Gorde fitxategi berri bat noizean behin.
+copy_messages	Sartu zure mezuak
+copy_messages_body	Denak sartzen ez badira, berrienak gordetzen dira. Argazkiak eta ahots-mezuak ez daude kopian. Guztientzat ezabatutako mezu batek bertan jarraitzen du hurrengo kopiara arte.
+copy_advice	Ez zaude ziur? Hartu biak. Bat galduz gero, bestea duzu oraindik.
+copy_password	Gogoratu zure pasahitza. Kopia bat irekitzeko behar duzu.
+copy_later	Edozein unetan alda dezakezu Ezarpenetan.
+copy_keep	Gorde nire kopia
+copy_none	Jarraitu kopiarik gabe
+copy_none_title	Jarraitu kopiarik gabe?
+copy_none_body	Gailu hau galtzen edo hausten bada, edo aplikazioa kentzen bada, zure kontua eta kontaktuak galduko dira. Kontu berri batekin hasiko zara, eta kontaktuek berriro gehitu beharko zaituzte. Inork ezin dizkizu itzuli, guk ere ez.
+copy_go_back	Itzuli eta aukeratu kopia bat
+copy_saved	Azken gordetzea: {when}
+copy_never	Oraindik ez dago ezer gordeta
+copy_no_lock	Jarri pantaila-blokeoa telefono honetan. Hori gabe ez doa kopiarik Googlera.
+copy_new_contacts	Harrezkero gehitutako kontaktuak: {n}. Ez daude fitxategi horretan.
+copy_save_file	Gorde fitxategi berri bat
+copy_settings_note	Kopia bakoitza egin zenean zenuen pasahitzarekin bakarrik irekitzen da.
+copy_explain	Irakurri bakoitzak zer egiten duen
+copy_welcome	Ongi etorri berriro
+copy_found	Zure kontua aurkitu dugu zure Google babeskopian. Idatzi zure Ghal Bol pasahitza irekitzeko.
+copy_file_found	Hau zure kontuaren fitxategia da. Idatzi gorde zenuenean zenuen pasahitza.
+copy_open	Ireki nire kontua
+copy_use_file	Erabili nire kontuaren fitxategia
+copy_new_account	Hasi kontu berri batekin

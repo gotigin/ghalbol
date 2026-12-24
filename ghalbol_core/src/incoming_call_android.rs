@@ -486,128 +486,83 @@ mod imp {
     }
 
     /// Write keystore JSON to app files + MediaStore Downloads when possible.
-    pub fn save_keystore_backup(json: &str) -> Result<String, String> {
-        let json = json.to_string();
-        let files = files_dir()?;
-        let backup_dir = std::path::PathBuf::from(&files).join("backups");
-        std::fs::create_dir_all(&backup_dir).map_err(|e| format!("backup dir: {e}"))?;
-        let local = backup_dir.join("ghalbol-keystore.json");
-        std::fs::write(&local, json.as_bytes()).map_err(|e| format!("write backup: {e}"))?;
-
-        let mut downloads_ok = false;
-        let media_err = with_context(|env, context| {
-            let resolver = env
-                .call_method(
-                    context,
-                    jni_str!("getContentResolver"),
-                    jni_sig!(() -> android.content.ContentResolver),
-                    &[],
-                )?
-                .l()?;
-            let values_class = env.find_class(jni_str!("android/content/ContentValues"))?;
-            let values = env.new_object(&values_class, jni_sig!("()V"), &[])?;
-            let put_str = |env: &mut jni::Env, values: &JObject, key: &str, val: &str| {
-                let jkey = env.new_string(key)?;
-                let jval = env.new_string(val)?;
-                env.call_method(
-                    values,
-                    jni_str!("put"),
-                    jni_sig!("(Ljava/lang/String;Ljava/lang/String;)V"),
-                    &[JValue::Object(&jkey), JValue::Object(&jval)],
-                )?;
-                Ok::<(), jni::errors::Error>(())
-            };
-            let put_int = |env: &mut jni::Env, values: &JObject, key: &str, val: i32| {
-                let jkey = env.new_string(key)?;
-                let integer_class = env.find_class(jni_str!("java/lang/Integer"))?;
-                let boxed = env.new_object(
-                    &integer_class,
-                    jni_sig!("(I)V"),
-                    &[JValue::Int(val)],
-                )?;
-                env.call_method(
-                    values,
-                    jni_str!("put"),
-                    jni_sig!("(Ljava/lang/String;Ljava/lang/Integer;)V"),
-                    &[JValue::Object(&jkey), JValue::Object(&boxed)],
-                )?;
-                Ok::<(), jni::errors::Error>(())
-            };
-            put_str(env, &values, "_display_name", "ghalbol-keystore.json")?;
-            put_str(env, &values, "mime_type", "application/json")?;
-            put_str(env, &values, "relative_path", "Download/")?;
-            put_int(env, &values, "is_pending", 1)?;
-
-            let downloads = env.find_class(jni_str!("android/provider/MediaStore$Downloads"))?;
-            let collection = env
-                .get_static_field(
-                    &downloads,
-                    jni_str!("EXTERNAL_CONTENT_URI"),
-                    jni_sig!(android.net.Uri),
-                )?
-                .l()?;
-            let uri = env
-                .call_method(
-                    &resolver,
-                    jni_str!("insert"),
-                    jni_sig!("(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;"),
-                    &[JValue::Object(&collection), JValue::Object(&values)],
-                )?
-                .l()?;
-            if uri.is_null() {
-                return Err(jni::errors::Error::NullPtr("MediaStore insert returned null"));
-            }
-            let stream = env
-                .call_method(
-                    &resolver,
-                    jni_str!("openOutputStream"),
-                    jni_sig!("(Landroid/net/Uri;)Ljava/io/OutputStream;"),
-                    &[JValue::Object(&uri)],
-                )?
-                .l()?;
-            if stream.is_null() {
-                return Err(jni::errors::Error::NullPtr("openOutputStream returned null"));
-            }
-            let bytes = env.byte_array_from_slice(json.as_bytes())?;
-            env.call_method(
-                &stream,
-                jni_str!("write"),
-                jni_sig!("([B)V"),
-                &[JValue::Object(bytes.as_ref())],
-            )?;
-            env.call_method(&stream, jni_str!("flush"), jni_sig!("()V"), &[])?;
-            env.call_method(&stream, jni_str!("close"), jni_sig!("()V"), &[])?;
-
-            let done = env.new_object(&values_class, jni_sig!("()V"), &[])?;
-            put_int(env, &done, "is_pending", 0)?;
-            let null_obj = JObject::null();
-            env.call_method(
-                &resolver,
-                jni_str!("update"),
-                jni_sig!("(Landroid/net/Uri;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I"),
-                &[
-                    JValue::Object(&uri),
-                    JValue::Object(&done),
-                    JValue::Object(&null_obj),
-                    JValue::Object(&null_obj),
-                ],
-            )?;
-            downloads_ok = true;
+    pub fn sdk_int() -> Result<i32, String> {
+        let mut sdk = 0;
+        with_context(|env, _| {
+            let version = env.find_class(jni_str!("android/os/Build$VERSION"))?;
+            sdk = env.get_static_field(&version, jni_str!("SDK_INT"), jni_sig!(int))?.i()?;
             Ok(())
-        });
+        })?;
+        Ok(sdk)
+    }
 
-        if downloads_ok {
-            Ok(
-                "Saved to Downloads as ghalbol-keystore.json (also kept under app files). Keep this file and your app password. Older backups still use the password they were exported with."
-                    .into(),
-            )
-        } else {
-            let _ = media_err;
-            Ok(format!(
-                "Saved {}. Keep this file and your app password. Older backups still use the password they were exported with.",
-                local.display()
-            ))
+    /// Android calls `GhalbolBackupAgent` some time after this.
+    pub fn backup_data_changed() -> Result<(), String> {
+        with_context(|env, context| {
+            let class = env.find_class(jni_str!("android/app/backup/BackupManager"))?;
+            let manager =
+                env.new_object(&class, jni_sig!("(Landroid/content/Context;)V"), &[JValue::Object(context)])?;
+            env.call_method(&manager, jni_str!("dataChanged"), jni_sig!("()V"), &[])?;
+            Ok(())
+        })
+    }
+
+    /// Fill the document that the system's save dialog made at `uri`.
+    pub fn write_content_uri(uri: &str, bytes: &[u8]) -> Result<(), String> {
+        with_context(|env, context| {
+            let result = write_content_uri_jni(env, context, uri, bytes);
+            if env.exception_check() {
+                env.exception_clear();
+            }
+            result
+        })
+        .map_err(|e| format!("could not save the file: {e}"))
+    }
+
+    fn write_content_uri_jni<'a>(
+        env: &mut jni::Env<'a>,
+        context: &JObject<'a>,
+        uri: &str,
+        bytes: &[u8],
+    ) -> jni::errors::Result<()> {
+        let resolver = env
+            .call_method(
+                context,
+                jni_str!("getContentResolver"),
+                jni_sig!(() -> android.content.ContentResolver),
+                &[],
+            )?
+            .l()?;
+        let uri_class = env.find_class(jni_str!("android/net/Uri"))?;
+        let uri_text = env.new_string(uri)?;
+        let juri = env
+            .call_static_method(
+                &uri_class,
+                jni_str!("parse"),
+                jni_sig!("(Ljava/lang/String;)Landroid/net/Uri;"),
+                &[JValue::Object(&uri_text)],
+            )?
+            .l()?;
+        // "wt": an older and longer file under the same name is cut first.
+        let mode = env.new_string("wt")?;
+        let stream = env
+            .call_method(
+                &resolver,
+                jni_str!("openOutputStream"),
+                jni_sig!("(Landroid/net/Uri;Ljava/lang/String;)Ljava/io/OutputStream;"),
+                &[JValue::Object(&juri), JValue::Object(&mode)],
+            )?
+            .l()?;
+        if stream.is_null() {
+            return Err(jni::errors::Error::NullPtr("openOutputStream returned null"));
         }
+        for part in bytes.chunks(1024 * 1024) {
+            let part = env.byte_array_from_slice(part)?;
+            env.call_method(&stream, jni_str!("write"), jni_sig!("([B)V"), &[JValue::Object(part.as_ref())])?;
+            env.delete_local_ref(part);
+        }
+        env.call_method(&stream, jni_str!("close"), jni_sig!("()V"), &[])?;
+        Ok(())
     }
 
     /// Write `bytes` into MediaStore Downloads as `display_name` with `mime`.
@@ -893,8 +848,13 @@ pub fn android_files_dir() -> Result<String, String> {
 }
 
 #[cfg(target_os = "android")]
-pub fn save_keystore_backup(json: &str) -> Result<String, String> {
-    imp::save_keystore_backup(json)
+pub(crate) fn sdk_int() -> Result<i32, String> {
+    imp::sdk_int()
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn backup_data_changed() -> Result<(), String> {
+    imp::backup_data_changed()
 }
 
 /// Read a `content://` document from the system picker as (display name, bytes).
@@ -903,7 +863,12 @@ pub fn read_content_uri(uri: &str, max_bytes: usize) -> Result<(String, Vec<u8>)
     imp::read_content_uri(uri, max_bytes)
 }
 
-/// Write a file into MediaStore Downloads (same path as keystore backup).
+#[cfg(target_os = "android")]
+pub(crate) fn write_content_uri(uri: &str, bytes: &[u8]) -> Result<(), String> {
+    imp::write_content_uri(uri, bytes)
+}
+
+/// Write a file into MediaStore Downloads.
 #[cfg(target_os = "android")]
 pub fn save_file_to_downloads(bytes: &[u8], display_name: &str) -> Result<String, String> {
     let ext = std::path::Path::new(display_name)

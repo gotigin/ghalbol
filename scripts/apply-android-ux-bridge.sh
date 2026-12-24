@@ -149,17 +149,17 @@ if grep -qF 'mSurfaceCoverOverlay.setVisibility(View.GONE);' "$JAVA" \
   echo "  armed cover VISIBLE on create (best-effort)"
 fi
 
-# Biometric helper + boot receiver
-for j in GhalbolBiometricHelper.java GhalbolBootReceiver.java; do
+# Our own Java classes: biometric helper, boot receiver, backup agent
+for j in GhalbolBiometricHelper.java GhalbolBootReceiver.java GhalbolBackupAgent.java; do
   if [[ -f "$PATCHES/$j" ]]; then
     cp "$PATCHES/$j" "$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/$j"
     echo "  copied $j"
   fi
+  if [[ -f "$COMPILE_RS" ]] && ! grep -qF "$j" "$COMPILE_RS"; then
+    sed -i "s|makepad_java_classes_dir.join(\"MakepadActivity.java\"),|&\n        makepad_java_classes_dir.join(\"$j\"),|" "$COMPILE_RS"
+    echo "  registered $j"
+  fi
 done
-if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'GhalbolBiometricHelper.java' "$COMPILE_RS"; then
-  sed -i 's|makepad_java_classes_dir.join("MakepadActivity.java"),|makepad_java_classes_dir.join("MakepadActivity.java"),\n        makepad_java_classes_dir.join("GhalbolBiometricHelper.java"),\n        makepad_java_classes_dir.join("GhalbolBootReceiver.java"),|' "$COMPILE_RS"
-  echo "  registered Ghalbol biometric + boot Java"
-fi
 
 # leaveSecretField: one half in MakepadSurface (its fields are private), one in the activity
 if ! grep -qF 'leaveSecretField' "$JAVA"; then

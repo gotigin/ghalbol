@@ -8,7 +8,6 @@ blocked_short	Estetyt
 delivery_short	Toimitus
 app_log	Sovellusloki
 private_key	Yksityinen avain
-backup_short	Varmuuskopio
 password_short	Salasana
 about_short	Tietoja
 language	Kieli
@@ -48,15 +47,11 @@ delivery	Toimitusvarasto
 log	Sovellusloki
 key	Yksityinen avain
 key_body	Anna sovelluksen salasana alle ja näytä sitten avain. Tee tämä vain yksityisessä paikassa.
-backup	Vie varmuuskopio
-backup_body	Tallentaa salatun avainsäilön. Tarvitset silti sovelluksen salasanan, jotta voit avata sen toisella laitteella.
 password	Vaihda salasana
 password_body	Kirjoita nykyinen sovelluksen salasana ja sitten uusi salasana kahdesti. Vanhat varmuuskopiot käyttävät yhä vanhaa salasanaa, joten vie tämän jälkeen uusi varmuuskopio.
 about	Tietoja sovelluksesta Ghal Bol
 about_body	Päästä päähän salattu viestisovellus. Jokainen laite säilyttää oman keskusteluhistoriansa.
 no_status	Tilaa ei ole asetettu
-save_backup	Tallenna varmuuskopio
-save_backup_body	Tallenna salattu varmuuskopio ennen keskustelujen käyttöä.
 back	Takaisin
 join_go	Liity
 add_go	Lisää yhteystieto
@@ -64,15 +59,11 @@ add_short	Lisää
 toggle	Vaihda esto
 refresh	Päivitä
 show_key	Näytä avain
-save	Tallenna varmuuskopio
 change	Vaihda salasana
 save_status	Tallenna tila
 speaker	Kaiutin
 speaker_off	Kaiutin pois
 call_direct	Suora
-must_save	Tallenna varmuuskopio ennen kuin jatkat.
-enter_password	Anna ensin tämän varmuuskopion sovellussalasana.
-choose_file	Valitse avainsäilön varmuuskopiotiedosto.
 press_back_again_exit	Poistu painamalla Takaisin uudelleen
 added	Yhteystieto lisätty
 saved_prefix	Tallennettu
@@ -92,15 +83,10 @@ unlock_with_biometrics	Avaa biometriikalla
 forgot_password	Unohditko salasanan?
 delete_identity	Poista identiteetti tältä laitteelta
 delete_identity_warning	Tämä poistaa identiteettisi tältä laitteelta. Ilman yksityistä avaintasi ja sen algoritmia viestejäsi ja yhteystietojasi ei voi enää koskaan avata. Tallenna ensin avain ja algoritmi.
-import_keystore_backup	Tuo avainsäilön varmuuskopio
-import_backup_body	Liitä koko avainsäilön JSON (tiedosto, joka tallennettiin nimellä ghalbol-keystore.json). Käytä samaa sovelluksen salasanaa kuin lukitusnäytöllä.
-import	Tuo
-choose_keystore_backup	Valitse avainsäilön varmuuskopio
 still_unlocking	Avataan yhä…
 unlocking	Avataan…
 waiting_for_biometrics	Odotetaan biometriikkaa…
 locked_hint	Näytä keskustelut antamalla salasana. Verkkoyhteys pysyy päällä.
-save_backup_first_body	Tämä identiteetti on vain tällä laitteella, kunnes viet salatun varmuuskopion. Tallenna se ja säilytä tiedosto ja sovelluksen salasana yhdessä.
 search_contacts	Hae yhteystietoja…
 no_chats_yet	Ei vielä keskusteluja
 no_chats_body	Aloita 1:1-keskustelu skannaamalla QR tai liittämällä kutsu.
@@ -158,9 +144,7 @@ display_name_title	Näyttönimi kutsuissa
 display_name_help	Valinnainen nimi, jonka vieraat näkevät skannatessaan QR-koodisi. Tallennetaan tälle laitteelle.
 your_name_optional	Nimesi (valinnainen)
 save_display_name	Tallenna näyttönimi
-backup_title	Varmuuskopio ja yksityinen avain
 nav_show_key	Näytä yksityinen avain
-nav_export_backup	Vie varmuuskopio
 nav_change_password	Vaihda salasana
 enable_biometric_unlock	Ota biometrinen avaus käyttöön
 disable_biometric_unlock	Poista biometrinen avaus käytöstä
@@ -173,7 +157,6 @@ language_body	Valitse tämän sovelluksen kieli. Kielten omat nimet tarvitsevat 
 current_password	Nykyinen salasana
 new_password	Uusi salasana
 confirm_new_password	Vahvista uusi salasana
-paste_keystore_backup	Liitä avainsäilön JSON-varmuuskopio
 public_key	Julkinen avain
 display_name	Näyttönimi
 custom_status	Oma tila
@@ -229,14 +212,7 @@ msg_key_other_identity	Tämä yksityinen avain kuuluu toiselle identiteetille.
 msg_biometric_not_available	Biometrinen avaus ei ole käytettävissä.
 msg_biometric_enabled	Biometrinen avaus on otettu käyttöön. Voit avata lukituksen identiteettinäytöltä.
 msg_identity_deleted	Identiteetti poistettu tältä laitteelta
-msg_backup_imported	Varmuuskopio tuotu
-msg_backup_saved_path	Tallennettu: {path}. Säilytä tämä tiedosto ja sovelluksen salasana. Vanhat varmuuskopiot käyttävät yhä salasanaa, jolla ne vietiin.
-msg_backup_saved_downloads	Tallennettu Lataukset-kansioon nimellä ghalbol-keystore.json (myös sovelluksen tiedostoihin). Säilytä tämä tiedosto ja sovelluksen salasana. Vanhat varmuuskopiot käyttävät yhä salasanaa, jolla ne vietiin.
-msg_backup_file_too_large	Varmuuskopiotiedosto on suurempi kuin {mb} MB
-msg_backup_paste_too_large	Liitetty varmuuskopio on suurempi kuin {mb} MB
-msg_paste_keystore_backup	Liitä avainsäilön JSON-varmuuskopio.
-msg_not_a_backup_json	Tämä ei näytä Ghal Bol -avainsäilön JSON-varmuuskopiolta.
-msg_not_a_backup_file	Tämä tiedosto ei ole avainsäilön JSON-varmuuskopio.
+msg_not_a_copy	Tiedosto ei ole Ghal Bol -tili.
 msg_reveal_key_warning	Kuka tahansa, jolla on tämä avain, voi hallita tätä identiteettiä.
 msg_password_changed	Salasana vaihdettu. Vie uusi varmuuskopio. Vanhat varmuuskopiot käyttävät yhä vanhaa salasanaa.
 msg_enter_current_and_new	Anna nykyinen salasana ja uusi salasana.
@@ -379,6 +355,7 @@ copy	Kopioi
 edit	Muokkaa
 edited	Muokattu
 not_signed	Ei allekirjoitettu
+not_signed_why	Tässä viestissä ei ole allekirjoitusta, joten kukaan ei voi myöhemmin todistaa, kuka sen kirjoitti. Yleensä se on lähetetty Ghal Bolin vanhemmasta versiosta.
 pin	Kiinnitä
 unpin	Irrota
 delete_for_me	Poista minulta
@@ -398,3 +375,44 @@ report	Ilmoita
 report_body	Kirjoita osoitteeseen {email}, mitä tapahtui. Voit myös estää henkilön.
 problem_nav	Ghal Bolissa oli ongelma — lähetä raportti
 problem_body	Raportti kertoo, missä sovellus epäonnistui. Siinä ei ole viestejä, nimiä eikä avaimia.
+
+# ——— Copies of the account ———
+copy_settings	Tilin saaminen takaisin
+copy_title	Jos kadotat tämän laitteen tai poistat sovelluksen
+copy_intro	Tilisi ja yhteystietosi ovat vain täällä. Kenelläkään muulla ei ole niitä, ei edes meillä. Säilytä kopio, niin saat ne takaisin.
+copy_google	Kopio Google-varmuuskopiossasi
+copy_google_body	Palaa itsestään, kun asennat Ghal Bolin uudelleen.
+copy_need	Mitä tarvitset
+copy_google_need	Ghal Bol -salasanasi, Google-tilin ja näytön lukituksen tässä puhelimessa.
+copy_who	Kuka voisi päästä siihen käsiksi
+copy_google_who	Google säilyttää kopion mutta ei voi avata sitä. Google näkee, että käytät Ghal Bolia.
+copy_know	Hyvä tietää
+copy_google_know	Puhelin tekee kopion itse, enintään muutaman tunnin välein.
+copy_file	Tiedosto, jota säilytät itse
+copy_file_body	Tallennat sen minne haluat, esimerkiksi tietokoneelle tai USB-tikulle.
+copy_file_need	Tiedoston ja Ghal Bol -salasanasi. Toimii myös toisessa puhelimessa tai tietokoneella.
+copy_file_who	Vain joku, jolla on sekä tiedosto että salasanasi.
+copy_file_know	Myöhemmin lisäämäsi ihmiset eivät ole siinä. Tallenna silloin tällöin uusi tiedosto.
+copy_messages	Ota viestisi mukaan
+copy_messages_body	Jos kaikki ei mahdu, uusimmat säilyvät. Kuvat ja ääniviestit eivät ole kopiossa. Kaikilta poistettu viesti pysyy siinä seuraavaan kopioon asti.
+copy_advice	Etkö ole varma? Ota molemmat. Jos toinen katoaa, sinulla on vielä toinen.
+copy_password	Muista salasanasi. Tarvitset sitä kopion avaamiseen.
+copy_later	Voit muuttaa tätä milloin tahansa asetuksissa.
+copy_keep	Säilytä kopioni
+copy_none	Jatka ilman kopiota
+copy_none_title	Jatka ilman kopiota?
+copy_none_body	Jos tämä laite katoaa tai rikkoutuu tai sovellus poistetaan, tilisi ja yhteystietosi menetetään. Aloitat uudella tilillä, ja yhteystietojesi on lisättävä sinut uudelleen. Kukaan ei voi palauttaa niitä, emme edes me.
+copy_go_back	Palaa valitsemaan kopio
+copy_saved	Viimeksi tallennettu: {when}
+copy_never	Mitään ei ole vielä tallennettu
+copy_no_lock	Ota näytön lukitus käyttöön tässä puhelimessa. Ilman sitä kopiota ei lähetetä Googlelle.
+copy_new_contacts	Sen jälkeen lisättyjä yhteystietoja: {n}. Ne eivät ole siinä tiedostossa.
+copy_save_file	Tallenna uusi tiedosto
+copy_settings_note	Jokainen kopio avautuu vain sillä salasanalla, joka sinulla oli, kun se tehtiin.
+copy_explain	Lue, mitä kumpikin tekee
+copy_welcome	Tervetuloa takaisin
+copy_found	Löysimme tilisi Google-varmuuskopiostasi. Avaa se antamalla Ghal Bol -salasanasi.
+copy_file_found	Tämä on tilitiedostosi. Anna salasana, joka sinulla oli, kun tallensit sen.
+copy_open	Avaa tilini
+copy_use_file	Käytä tilitiedostoani
+copy_new_account	Aloita uudella tilillä

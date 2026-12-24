@@ -8,7 +8,6 @@ blocked_short	Diblokir
 delivery_short	Pengiriman
 app_log	Log aplikasi
 private_key	Kunci pribadi
-backup_short	Cadangan
 password_short	Kata sandi
 about_short	Tentang
 language	Bahasa
@@ -48,15 +47,11 @@ delivery	Penyimpanan pengiriman
 log	Log aplikasi
 key	Kunci pribadi
 key_body	Masukkan kata sandi aplikasi di bawah, lalu tampilkan kuncinya. Lakukan ini hanya di tempat yang privat.
-backup	Ekspor cadangan
-backup_body	Menyimpan keystore terenkripsi. Anda tetap perlu kata sandi aplikasi untuk membukanya di perangkat lain.
 password	Ubah kata sandi
 password_body	Ketik kata sandi aplikasi saat ini, lalu kata sandi baru dua kali. Cadangan lama tetap memakai kata sandi lama, jadi ekspor cadangan baru setelah ini.
 about	Tentang Ghal Bol
 about_body	Messenger terenkripsi end-to-end. Setiap perangkat menyimpan riwayat obrolannya sendiri.
 no_status	Belum ada status
-save_backup	Simpan cadangan Anda
-save_backup_body	Simpan cadangan terenkripsi sebelum memakai obrolan.
 back	Kembali
 join_go	Gabung
 add_go	Tambah kontak
@@ -64,15 +59,11 @@ add_short	Tambah
 toggle	Ubah blokir
 refresh	Muat ulang
 show_key	Tampilkan kunci
-save	Simpan cadangan
 change	Ubah kata sandi
 save_status	Simpan status
 speaker	Speaker
 speaker_off	Speaker mati
 call_direct	Langsung
-must_save	Simpan cadangan sebelum melanjutkan.
-enter_password	Masukkan dulu kata sandi aplikasi untuk cadangan ini.
-choose_file	Pilih file cadangan keystore.
 press_back_again_exit	Tekan Kembali sekali lagi untuk keluar
 added	Kontak ditambahkan
 saved_prefix	Disimpan
@@ -92,15 +83,10 @@ unlock_with_biometrics	Buka dengan biometrik
 forgot_password	Lupa kata sandi?
 delete_identity	Hapus identitas di perangkat ini
 delete_identity_warning	Ini menghapus identitas Anda dari perangkat ini. Tanpa kunci pribadi dan algoritmanya, pesan dan kontak Anda tidak akan pernah bisa dibuka lagi. Simpan dulu kunci dan algoritmanya.
-import_keystore_backup	Impor cadangan keystore
-import_backup_body	Tempel seluruh JSON keystore (file yang disimpan sebagai ghalbol-keystore.json). Gunakan kata sandi aplikasi yang sama dengan yang Anda masukkan di layar buka kunci.
-import	Impor
-choose_keystore_backup	Pilih cadangan keystore Anda
 still_unlocking	Masih membuka kunci…
 unlocking	Membuka kunci…
 waiting_for_biometrics	Menunggu biometrik…
 locked_hint	Masukkan kata sandi untuk menampilkan obrolan. Jaringan tetap terhubung.
-save_backup_first_body	Identitas ini hanya ada di perangkat ini sampai Anda mengekspor cadangan terenkripsi. Simpan cadangannya, lalu simpan file itu bersama kata sandi aplikasi Anda.
 search_contacts	Cari kontak…
 no_chats_yet	Belum ada obrolan
 no_chats_body	Pindai QR atau tempel undangan untuk memulai obrolan 1:1.
@@ -158,9 +144,7 @@ display_name_title	Nama tampilan di undangan
 display_name_help	Nama opsional yang dilihat tamu saat memindai QR Anda. Disimpan di perangkat ini.
 your_name_optional	Nama Anda (opsional)
 save_display_name	Simpan nama tampilan
-backup_title	Cadangan dan kunci pribadi
 nav_show_key	Tampilkan kunci pribadi
-nav_export_backup	Ekspor cadangan
 nav_change_password	Ubah kata sandi
 enable_biometric_unlock	Aktifkan buka kunci biometrik
 disable_biometric_unlock	Nonaktifkan buka kunci biometrik
@@ -173,7 +157,6 @@ language_body	Pilih bahasa untuk aplikasi ini. Nama asli bahasa memerlukan font 
 current_password	Kata sandi saat ini
 new_password	Kata sandi baru
 confirm_new_password	Konfirmasi kata sandi baru
-paste_keystore_backup	Tempel cadangan JSON keystore
 public_key	Kunci publik
 display_name	Nama tampilan
 custom_status	Status khusus
@@ -229,14 +212,7 @@ msg_key_other_identity	Kunci pribadi ini milik identitas lain.
 msg_biometric_not_available	Buka kunci biometrik tidak tersedia.
 msg_biometric_enabled	Buka kunci biometrik diaktifkan. Anda dapat membuka kunci dari layar identitas.
 msg_identity_deleted	Identitas dihapus dari perangkat ini
-msg_backup_imported	Cadangan diimpor
-msg_backup_saved_path	Disimpan di {path}. Simpan file ini dan kata sandi aplikasi Anda. Cadangan lama tetap memakai kata sandi saat cadangan itu diekspor.
-msg_backup_saved_downloads	Disimpan ke Unduhan sebagai ghalbol-keystore.json (juga disimpan di file aplikasi). Simpan file ini dan kata sandi aplikasi Anda. Cadangan lama tetap memakai kata sandi saat cadangan itu diekspor.
-msg_backup_file_too_large	File cadangan lebih besar dari {mb} MB
-msg_backup_paste_too_large	Cadangan yang ditempel lebih besar dari {mb} MB
-msg_paste_keystore_backup	Tempel cadangan JSON keystore.
-msg_not_a_backup_json	Itu tidak terlihat seperti JSON cadangan keystore Ghal Bol.
-msg_not_a_backup_file	File itu bukan JSON cadangan keystore.
+msg_not_a_copy	File itu bukan akun Ghal Bol.
 msg_reveal_key_warning	Siapa pun yang memiliki kunci ini dapat mengendalikan identitas ini.
 msg_password_changed	Kata sandi diubah. Ekspor cadangan baru. Cadangan lama tetap memakai kata sandi lama.
 msg_enter_current_and_new	Masukkan kata sandi saat ini dan kata sandi baru.
@@ -379,6 +355,7 @@ copy	Salin
 edit	Edit
 edited	Diedit
 not_signed	Tanpa tanda tangan
+not_signed_why	Pesan ini tidak bertanda tangan, jadi nanti tidak ada yang bisa membuktikan siapa yang menulisnya. Biasanya itu berarti pesan ini dikirim dari versi Ghal Bol yang lebih lama.
 pin	Sematkan
 unpin	Lepas sematan
 delete_for_me	Hapus untuk saya
@@ -398,3 +375,44 @@ report	Laporkan
 report_body	Tulis ke {email} apa yang terjadi. Anda juga dapat memblokir orang ini.
 problem_nav	Ghal Bol mengalami masalah — kirim laporan
 problem_body	Laporan menyebutkan di mana aplikasi gagal. Tidak ada pesan, nama, atau kunci di dalamnya.
+
+# ——— Copies of the account ———
+copy_settings	Mendapatkan akun Anda kembali
+copy_title	Jika perangkat ini hilang atau aplikasi dihapus
+copy_intro	Akun dan kontak Anda hanya ada di sini. Tidak ada orang lain yang memilikinya, kami pun tidak. Simpan salinannya agar bisa Anda dapatkan kembali.
+copy_google	Salinan di cadangan Google Anda
+copy_google_body	Kembali sendiri saat Anda memasang Ghal Bol lagi.
+copy_need	Yang Anda perlukan
+copy_google_need	Kata sandi Ghal Bol, akun Google, dan kunci layar di ponsel ini.
+copy_who	Siapa yang bisa mendapatkannya
+copy_google_who	Google menyimpan salinannya tetapi tidak bisa membukanya. Google bisa melihat bahwa Anda memakai Ghal Bol.
+copy_know	Perlu diketahui
+copy_google_know	Ponsel membuat salinannya sendiri, paling sering setiap beberapa jam.
+copy_file	File yang Anda simpan
+copy_file_body	Simpan di mana saja, misalnya di komputer atau USB.
+copy_file_need	File itu dan kata sandi Ghal Bol Anda. Bisa juga di ponsel lain atau komputer.
+copy_file_who	Hanya orang yang memiliki file itu dan kata sandi Anda.
+copy_file_know	Orang yang Anda tambahkan kemudian tidak ada di dalamnya. Simpan file baru sesekali.
+copy_messages	Sertakan pesan Anda
+copy_messages_body	Jika tidak semua muat, yang terbaru disimpan. Foto dan pesan suara tidak ada di salinan. Pesan yang dihapus untuk semua tetap ada di dalamnya sampai salinan berikutnya.
+copy_advice	Ragu? Ambil keduanya. Jika satu hilang, Anda masih punya yang lain.
+copy_password	Ingat kata sandi Anda. Anda memerlukannya untuk membuka salinan.
+copy_later	Anda bisa mengubahnya kapan saja di Pengaturan.
+copy_keep	Simpan salinan saya
+copy_none	Lanjut tanpa salinan
+copy_none_title	Lanjut tanpa salinan?
+copy_none_body	Jika perangkat ini hilang atau rusak, atau aplikasi dihapus, akun dan kontak Anda hilang. Anda mulai dengan akun baru, dan kontak harus menambahkan Anda lagi. Tidak ada yang bisa mengembalikannya, kami pun tidak.
+copy_go_back	Kembali dan pilih salinan
+copy_saved	Terakhir disimpan: {when}
+copy_never	Belum ada yang disimpan
+copy_no_lock	Pasang kunci layar di ponsel ini. Tanpa itu, tidak ada salinan yang dikirim ke Google.
+copy_new_contacts	Kontak yang ditambahkan sejak itu: {n}. Mereka tidak ada di file itu.
+copy_save_file	Simpan file baru
+copy_settings_note	Setiap salinan hanya terbuka dengan kata sandi yang Anda pakai saat salinan dibuat.
+copy_explain	Baca apa fungsi masing-masing
+copy_welcome	Selamat datang kembali
+copy_found	Kami menemukan akun Anda di cadangan Google Anda. Masukkan kata sandi Ghal Bol untuk membukanya.
+copy_file_found	Ini file akun Anda. Masukkan kata sandi yang Anda pakai saat menyimpannya.
+copy_open	Buka akun saya
+copy_use_file	Pakai file akun saya
+copy_new_account	Mulai dengan akun baru

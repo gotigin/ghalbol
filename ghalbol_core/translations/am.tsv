@@ -10,7 +10,6 @@ blocked_short	የታገዱ
 delivery_short	ማድረሻ
 app_log	የመተግበሪያ ምዝግብ
 private_key	የግል ቁልፍ
-backup_short	ምትኬ
 password_short	የይለፍ ቃል
 about_short	ስለ
 language	ቋንቋ
@@ -52,15 +51,11 @@ delivery	የማድረሻ ማከማቻ
 log	የመተግበሪያ ምዝግብ
 key	የግል ቁልፍ
 key_body	የመተግበሪያ የይለፍ ቃልዎን ከታች ያስገቡ፣ ከዚያ ቁልፉን ያሳዩ። ይህን የሚያደርጉት ማንም በማያይበት ቦታ ብቻ ይሁን።
-backup	ምትኬ ላክ
-backup_body	የተመሰጠረውን የቁልፍ ማከማቻ ያስቀምጣል። በሌላ መሣሪያ ላይ ለመክፈት አሁንም የመተግበሪያ የይለፍ ቃልዎ ያስፈልግዎታል።
 password	የይለፍ ቃል ቀይር
 password_body	የአሁኑን የመተግበሪያ የይለፍ ቃል ይተይቡ፣ ከዚያ አዲሱን ሁለት ጊዜ። የቆዩ ምትኬዎች አሁንም አሮጌውን የይለፍ ቃል ይጠቀማሉ፤ ስለዚህ ከዚህ በኋላ አዲስ ምትኬ ይላኩ።
 about	ስለ Ghal Bol
 about_body	ከጫፍ እስከ ጫፍ የተመሰጠረ የመልዕክት መተግበሪያ። እያንዳንዱ መሣሪያ የራሱን የውይይት ታሪክ ይይዛል።
 no_status	ሁኔታ አልተቀመጠም
-save_backup	ምትኬዎን ያስቀምጡ
-save_backup_body	ውይይት ከመጠቀምዎ በፊት የተመሰጠረውን ምትኬ ያስቀምጡ።
 back	ተመለስ
 join_go	ተቀላቀል
 add_go	እውቂያ አክል
@@ -68,15 +63,11 @@ add_short	አክል
 toggle	አግድ/እገዳ አንሳ
 refresh	አድስ
 show_key	ቁልፍ አሳይ
-save	ምትኬ አስቀምጥ
 change	የይለፍ ቃል ቀይር
 save_status	ሁኔታ አስቀምጥ
 speaker	ድምፅ ማጉያ
 speaker_off	ድምፅ ማጉያ አጥፋ
 call_direct	ቀጥታ
-must_save	ከመቀጠልዎ በፊት ምትኬውን ያስቀምጡ።
-enter_password	መጀመሪያ የዚህን ምትኬ የመተግበሪያ የይለፍ ቃል ያስገቡ።
-choose_file	የቁልፍ ማከማቻ ምትኬ ፋይል ይምረጡ።
 press_back_again_exit	ለመውጣት እንደገና ተመለስን ይጫኑ
 added	እውቂያ ታክሏል
 saved_prefix	ተቀምጧል
@@ -98,15 +89,10 @@ unlock_with_biometrics	በባዮሜትሪክ ክፈት
 forgot_password	የይለፍ ቃል ረሱ?
 delete_identity	በዚህ መሣሪያ ላይ ያለውን ማንነት ሰርዝ
 delete_identity_warning	ይህ ማንነትዎን ከዚህ መሣሪያ ይሰርዛል። ያለ የግል ቁልፍዎና ስልተ ቀመሩ መልእክቶችዎና እውቂያዎችዎ ዳግም ሊከፈቱ አይችሉም። መጀመሪያ ቁልፉንና ስልተ ቀመሩን ያስቀምጡ።
-import_keystore_backup	የቁልፍ ማከማቻ ምትኬ አስገባ
-import_backup_body	ሙሉውን የቁልፍ ማከማቻ JSON ይለጥፉ (ghalbol-keystore.json ተብሎ የተቀመጠው ፋይል)። በመክፈቻ ገጹ ላይ የሚያስገቡትን ተመሳሳይ የመተግበሪያ የይለፍ ቃል ይጠቀሙ።
-import	አስገባ
-choose_keystore_backup	የቁልፍ ማከማቻ ምትኬዎን ይምረጡ
 still_unlocking	አሁንም በመክፈት ላይ…
 unlocking	በመክፈት ላይ…
 waiting_for_biometrics	ባዮሜትሪክን በመጠበቅ ላይ…
 locked_hint	ውይይቶችን ለማሳየት የይለፍ ቃልዎን ያስገቡ። አውታረ መረቡ እንደተገናኘ ይቆያል።
-save_backup_first_body	የተመሰጠረ ምትኬ እስኪልኩ ድረስ ይህ ማንነት ያለው በዚህ መሣሪያ ላይ ብቻ ነው። ያስቀምጡት፣ ከዚያ ፋይሉንና የመተግበሪያ የይለፍ ቃልዎን አብረው ይያዙ።
 
 # ——— Hub, chats and contacts ———
 search_contacts	እውቂያዎችን ፈልግ…
@@ -170,9 +156,7 @@ display_name_title	በግብዣዎች ላይ የሚታይ ስም
 display_name_help	እንግዶች QRዎን ሲቃኙ የሚያዩት አማራጭ ስም። በዚህ መሣሪያ ላይ ይቀመጣል።
 your_name_optional	ስምዎ (አማራጭ)
 save_display_name	የማሳያ ስም አስቀምጥ
-backup_title	ምትኬ እና የግል ቁልፍ
 nav_show_key	የግል ቁልፍ አሳይ
-nav_export_backup	ምትኬ ላክ
 nav_change_password	የይለፍ ቃል ቀይር
 enable_biometric_unlock	በባዮሜትሪክ መክፈትን አንቃ
 disable_biometric_unlock	በባዮሜትሪክ መክፈትን አሰናክል
@@ -185,7 +169,6 @@ language_body	የዚህን መተግበሪያ ቋንቋ ይምረጡ። የቋ�
 current_password	የአሁኑ የይለፍ ቃል
 new_password	አዲስ የይለፍ ቃል
 confirm_new_password	አዲሱን የይለፍ ቃል ያረጋግጡ
-paste_keystore_backup	የቁልፍ ማከማቻ JSON ምትኬ ለጥፍ
 public_key	ይፋዊ ቁልፍ
 display_name	የማሳያ ስም
 custom_status	የራስ ሁኔታ
@@ -247,14 +230,7 @@ msg_key_other_identity	ይህ የግል ቁልፍ የሌላ ማንነት ነው�
 msg_biometric_not_available	በባዮሜትሪክ መክፈት አይገኝም።
 msg_biometric_enabled	በባዮሜትሪክ መክፈት ነቅቷል። ከማንነት ገጹ መክፈት ይችላሉ።
 msg_identity_deleted	ማንነቱ ከዚህ መሣሪያ ተሰርዟል
-msg_backup_imported	ምትኬው ገብቷል
-msg_backup_saved_path	በ{path} ተቀምጧል። ይህን ፋይልና የመተግበሪያ የይለፍ ቃልዎን ይያዙ። የቆዩ ምትኬዎች አሁንም የተላኩበትን የይለፍ ቃል ይጠቀማሉ።
-msg_backup_saved_downloads	ወደ ውርዶች እንደ ghalbol-keystore.json ተቀምጧል (በመተግበሪያ ፋይሎች ውስጥም ተይዟል)። ይህን ፋይልና የመተግበሪያ የይለፍ ቃልዎን ይያዙ። የቆዩ ምትኬዎች አሁንም የተላኩበትን የይለፍ ቃል ይጠቀማሉ።
-msg_backup_file_too_large	የምትኬ ፋይሉ ከ{mb} MB በላይ ነው
-msg_backup_paste_too_large	የተለጠፈው ምትኬ ከ{mb} MB በላይ ነው
-msg_paste_keystore_backup	የቁልፍ ማከማቻ JSON ምትኬውን ይለጥፉ።
-msg_not_a_backup_json	ይህ የGhal Bol የቁልፍ ማከማቻ JSON ምትኬ አይመስልም።
-msg_not_a_backup_file	ያ ፋይል የቁልፍ ማከማቻ JSON ምትኬ አይደለም።
+msg_not_a_copy	ያ ፋይል የGhal Bol መለያ አይደለም።
 msg_reveal_key_warning	ይህ ቁልፍ ያለው ማንኛውም ሰው ይህን ማንነት መቆጣጠር ይችላል።
 msg_password_changed	የይለፍ ቃሉ ተቀይሯል። አዲስ ምትኬ ይላኩ። የቆዩ ምትኬዎች አሁንም አሮጌውን የይለፍ ቃል ይጠቀማሉ።
 msg_enter_current_and_new	የአሁኑንና አዲስ የይለፍ ቃል ያስገቡ።
@@ -401,6 +377,7 @@ copy	ቅዳ
 edit	አርትዕ
 edited	የተስተካከለ
 not_signed	ያልተፈረመ
+not_signed_why	ይህ መልእክት ፊርማ የለውም፣ ስለዚህ ማን እንደጻፈው በኋላ ማንም ማረጋገጥ አይችልም። ብዙውን ጊዜ ከቀድሞ የGhal Bol ስሪት የተላከ ማለት ነው።
 pin	ሰካ
 unpin	ንቀል
 delete_for_me	ለእኔ ሰርዝ
@@ -420,3 +397,44 @@ report	ሪፖርት አድርግ
 report_body	የሆነውን ነገር ወደ {email} ይጻፉ። ይህን ሰው ማገድም ይችላሉ።
 problem_nav	Ghal Bol ችግር ገጥሞት ነበር — ሪፖርት ይላኩ
 problem_body	ሪፖርቱ መተግበሪያው የት እንደተበላሸ ይናገራል። መልዕክቶችን፣ ስሞችን ወይም ቁልፎችን አይይዝም።
+
+# ——— Copies of the account ———
+copy_settings	መለያዎን መልሶ ማግኘት
+copy_title	ይህ መሣሪያ ቢጠፋብዎ ወይም መተግበሪያውን ቢያስወግዱ
+copy_intro	መለያዎና እውቂያዎችዎ ያሉት እዚህ ብቻ ነው። ሌላ ማንም የለውም፣ እኛም እንኳ። መልሰው ለማግኘት ቅጂ ይያዙ።
+copy_google	በGoogle ምትኬዎ ውስጥ ያለ ቅጂ
+copy_google_body	Ghal Bolን እንደገና ሲጭኑ በራሱ ይመለሳል።
+copy_need	የሚያስፈልግዎ
+copy_google_need	የGhal Bol የይለፍ ቃልዎ፣ የGoogle መለያ እና በዚህ ስልክ ላይ የማያ ገጽ ቁልፍ።
+copy_who	ማን ሊያገኘው ይችላል
+copy_google_who	Google ቅጂውን ያስቀምጣል ነገር ግን ሊከፍተው አይችልም። Ghal Bolን እንደሚጠቀሙ Google ማየት ይችላል።
+copy_know	ማወቅ ጥሩ ነው
+copy_google_know	ስልኩ ቅጂውን በራሱ ይሠራል፣ ቢበዛ በየጥቂት ሰዓታት።
+copy_file	እርስዎ የሚይዙት ፋይል
+copy_file_body	በፈለጉት ቦታ ያስቀምጡት፣ ለምሳሌ በኮምፒውተር ወይም በUSB።
+copy_file_need	ፋይሉ እና የGhal Bol የይለፍ ቃልዎ። በሌላ ስልክ ወይም በኮምፒውተርም ይሠራል።
+copy_file_who	ፋይሉም የይለፍ ቃልዎም ያለው ሰው ብቻ።
+copy_file_know	በኋላ የሚጨምሯቸው ሰዎች በውስጡ የሉም። አልፎ አልፎ አዲስ ፋይል ያስቀምጡ።
+copy_messages	መልእክቶችዎንም ያካትቱ
+copy_messages_body	ሁሉም ካልገቡ አዲሶቹ ይቀመጣሉ። ፎቶዎችና የድምፅ መልእክቶች በቅጂው ውስጥ የሉም። ለሁሉም የተሰረዘ መልእክት እስከሚቀጥለው ቅጂ ድረስ በውስጡ ይቆያል።
+copy_advice	እርግጠኛ አይደሉም? ሁለቱንም ይውሰዱ። አንዱ ቢጠፋ ሌላው አለዎት።
+copy_password	የይለፍ ቃልዎን ያስታውሱ። ቅጂ ለመክፈት ያስፈልግዎታል።
+copy_later	ይህን በማንኛውም ጊዜ በቅንብሮች ውስጥ መቀየር ይችላሉ።
+copy_keep	ቅጂዬን አስቀምጥ
+copy_none	ያለ ቅጂ ቀጥል
+copy_none_title	ያለ ቅጂ ቀጥል?
+copy_none_body	ይህ መሣሪያ ቢጠፋ ወይም ቢበላሽ፣ ወይም መተግበሪያው ቢወገድ፣ መለያዎና እውቂያዎችዎ ይጠፋሉ። በአዲስ መለያ ይጀምራሉ፣ እውቂያዎችዎም እንደገና ሊጨምሩዎት ይገባል። ማንም ሊመልስልዎ አይችልም፣ እኛም እንኳ።
+copy_go_back	ተመልሰው ቅጂ ይምረጡ
+copy_saved	መጨረሻ የተቀመጠው፦ {when}
+copy_never	እስካሁን ምንም አልተቀመጠም
+copy_no_lock	በዚህ ስልክ ላይ የማያ ገጽ ቁልፍ ያዘጋጁ። ያለ እሱ ምንም ቅጂ ወደ Google አይሄድም።
+copy_new_contacts	ከዚያ ወዲህ የተጨመሩ እውቂያዎች፦ {n}። በዚያ ፋይል ውስጥ የሉም።
+copy_save_file	አዲስ ፋይል ያስቀምጡ
+copy_settings_note	እያንዳንዱ ቅጂ የሚከፈተው ሲሠራ በነበረዎት የይለፍ ቃል ብቻ ነው።
+copy_explain	እያንዳንዱ ምን እንደሚያደርግ ያንብቡ
+copy_welcome	እንኳን ደህና ተመለሱ
+copy_found	መለያዎን በGoogle ምትኬዎ ውስጥ አገኘነው። ለመክፈት የGhal Bol የይለፍ ቃልዎን ያስገቡ።
+copy_file_found	ይህ የመለያ ፋይልዎ ነው። ሲያስቀምጡት የነበረዎትን የይለፍ ቃል ያስገቡ።
+copy_open	መለያዬን ክፈት
+copy_use_file	የመለያ ፋይሌን ተጠቀም
+copy_new_account	በአዲስ መለያ ጀምር

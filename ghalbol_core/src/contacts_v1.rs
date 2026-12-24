@@ -487,6 +487,13 @@ fn with_store<T>(
     Ok(out)
 }
 
+/// Add contacts from a copy of this account. Those here already are kept and completed.
+pub(crate) fn merge_contacts(app_namespace: &str, contacts: Vec<SavedContact>) -> Result<(), ContactsError> {
+    with_store(app_namespace, |_, all| {
+        Ok(((), merge_rosters(all, HashMap::from([(app_namespace.to_string(), contacts)]))))
+    })
+}
+
 fn index_of(list: &[SavedContact], contact: &SavedContact) -> Option<usize> {
     if !contact.has_public_key() {
         return None;

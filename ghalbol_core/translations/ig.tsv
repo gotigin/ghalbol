@@ -10,7 +10,6 @@ blocked_short	Egbochiri
 delivery_short	Nnyefe
 app_log	Ndekọ ngwa
 private_key	Igodo nzuzo
-backup_short	Ndabere
 password_short	Okwuntughe
 about_short	Maka
 language	Asụsụ
@@ -52,15 +51,11 @@ delivery	Nchekwa nnyefe
 log	Ndekọ ngwa
 key	Igodo nzuzo
 key_body	Tinye okwuntughe ngwa gị n'okpuru, wee gosi igodo. Mee nke a naanị n'ebe nzuzo.
-backup	Bupụ ndabere
-backup_body	Na-echekwa ebe nchekwa igodo ezoro ezo. Ị ka chọrọ okwuntughe ngwa gị iji kpọghee ya na ngwaọrụ ọzọ.
 password	Gbanwee okwuntughe
 password_body	Pịnye okwuntughe ngwa gị ugbu a, wee pịnye nke ọhụrụ ugboro abụọ. Ndabere ochie ka na-eji okwuntughe ochie, ya mere bupụ ndabere ọhụrụ mgbe nke a gasịrị.
 about	Maka Ghal Bol
 about_body	Ngwa ozi ezoro ezo site na njedebe ruo njedebe. Ngwaọrụ ọ bụla na-edebe akụkọ nkata nke ya.
 no_status	Ọ dịghị ọnọdụ etinyere
-save_backup	Chekwaa ndabere gị
-save_backup_body	Chekwaa ndabere ezoro ezo tupu i jiri nkata.
 back	Azụ
 join_go	Sonye
 add_go	Tinye kọntaktị
@@ -68,15 +63,11 @@ add_short	Tinye
 toggle	Gbochie/kwe
 refresh	Mee ọhụrụ
 show_key	Gosi igodo
-save	Chekwaa ndabere
 change	Gbanwee okwuntughe
 save_status	Chekwaa ọnọdụ
 speaker	Ụda ekwentị
 speaker_off	Ụda ekwentị gbanyụrụ
 call_direct	Ozugbo
-must_save	Chekwaa ndabere tupu ị gaa n'ihu.
-enter_password	Buru ụzọ tinye okwuntughe ngwa maka ndabere a.
-choose_file	Họrọ faịlụ ndabere ebe nchekwa igodo.
 press_back_again_exit	Pịa Azụ ọzọ ka ị pụọ
 added	Etinyela kọntaktị
 saved_prefix	Echekwara
@@ -98,15 +89,10 @@ unlock_with_biometrics	Kpọghee site na biometrik
 forgot_password	Ichefuru okwuntughe?
 delete_identity	Hichapụ njirimara na ngwaọrụ a
 delete_identity_warning	Nke a na-ehichapụ njirimara gị na ngwaọrụ a. Na-enweghị igodo nzuzo gị na algọridim ya, a gaghị emepenwu ozi gị na kọntaktị gị ọzọ ma ọlị. Buru ụzọ chekwaa igodo ahụ na algọridim ya.
-import_keystore_backup	Bubata ndabere ebe nchekwa igodo
-import_backup_body	Mado JSON zuru oke nke ebe nchekwa igodo (faịlụ echekwara dịka ghalbol-keystore.json). Jiri otu okwuntughe ngwa ahụ ị na-etinye na ihuenyo mkpọghe.
-import	Bubata
-choose_keystore_backup	Họrọ ndabere ebe nchekwa igodo gị
 still_unlocking	Ọ ka na-akpọghe…
 unlocking	Na-akpọghe…
 waiting_for_biometrics	Na-eche biometrik…
 locked_hint	Tinye okwuntughe gị ka ị hụ nkata. Netwọk ka jikọrọ.
-save_backup_first_body	Njirimara a dị naanị na ngwaọrụ a ruo mgbe ị bupụrụ ndabere ezoro ezo. Chekwaa ya, wee debe faịlụ ahụ na okwuntughe ngwa gị ọnụ.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Chọọ kọntaktị…
@@ -170,9 +156,7 @@ display_name_title	Aha ngosi na ọkpụkpọ
 display_name_help	Aha nhọrọ ndị ọbịa na-ahụ mgbe ha nyochara QR gị. Echekwara ya na ngwaọrụ a.
 your_name_optional	Aha gị (nhọrọ)
 save_display_name	Chekwaa aha ngosi
-backup_title	Ndabere na igodo nzuzo
 nav_show_key	Gosi igodo nzuzo
-nav_export_backup	Bupụ ndabere
 nav_change_password	Gbanwee okwuntughe
 enable_biometric_unlock	Gbanye mkpọghe biometrik
 disable_biometric_unlock	Gbanyụọ mkpọghe biometrik
@@ -185,7 +169,6 @@ language_body	Họrọ asụsụ maka ngwa a. Aha obodo chọrọ mkpụrụedem
 current_password	Okwuntughe ugbu a
 new_password	Okwuntughe ọhụrụ
 confirm_new_password	Kwado okwuntughe ọhụrụ
-paste_keystore_backup	Mado ndabere JSON nke ebe nchekwa igodo
 public_key	Igodo ọha
 display_name	Aha ngosi
 custom_status	Ọnọdụ nke gị
@@ -247,14 +230,7 @@ msg_key_other_identity	Igodo nzuzo a bụ nke njirimara ọzọ.
 msg_biometric_not_available	Mkpọghe biometrik adịghị.
 msg_biometric_enabled	Agbanyela mkpọghe biometrik. Ị nwere ike ịkpọghe site na ihuenyo njirimara.
 msg_identity_deleted	Ehichapụla njirimara na ngwaọrụ a
-msg_backup_imported	Ebubatala ndabere
-msg_backup_saved_path	Echekwara {path}. Debe faịlụ a na okwuntughe ngwa gị. Ndabere ochie ka na-eji okwuntughe e ji bupụ ha.
-msg_backup_saved_downloads	Echekwara na Nbudata dịka ghalbol-keystore.json (edebekwara ya na faịlụ ngwa). Debe faịlụ a na okwuntughe ngwa gị. Ndabere ochie ka na-eji okwuntughe e ji bupụ ha.
-msg_backup_file_too_large	Faịlụ ndabere karịrị {mb} MB
-msg_backup_paste_too_large	Ndabere a madoro karịrị {mb} MB
-msg_paste_keystore_backup	Mado ndabere JSON nke ebe nchekwa igodo.
-msg_not_a_backup_json	Nke ahụ adịghị ka ndabere JSON nke ebe nchekwa igodo Ghal Bol.
-msg_not_a_backup_file	Faịlụ ahụ abụghị ndabere JSON nke ebe nchekwa igodo.
+msg_not_a_copy	Faịlụ ahụ abụghị akaụntụ Ghal Bol.
 msg_reveal_key_warning	Onye ọ bụla nwere igodo a nwere ike ịchịkwa njirimara a.
 msg_password_changed	Agbanweela okwuntughe. Bupụ ndabere ọhụrụ. Ndabere ochie ka na-eji okwuntughe ochie.
 msg_enter_current_and_new	Tinye okwuntughe ugbu a na okwuntughe ọhụrụ.
@@ -401,6 +377,7 @@ copy	Detuo
 edit	Dezie
 edited	Edeziela
 not_signed	Enweghị mbinye aka
+not_signed_why	Ozi a enweghị mbinye aka, ya mere ọ dịghị onye ga-enwe ike igosi ma emechaa onye dere ya. Ọtụtụ mgbe ọ pụtara na e si na ụdị Ghal Bol ochie zite ya.
 pin	Tụnye
 unpin	Wepụ ntụnye
 delete_for_me	Hichapụrụ m
@@ -420,3 +397,44 @@ report	Kpesa
 report_body	Degara {email} ihe mere. Ị nwekwara ike igbochi onye a.
 problem_nav	Ghal Bol nwere nsogbu — zipu akụkọ
 problem_body	Akụkọ ahụ na-ekwu ebe ngwa ahụ dara. O nweghị ozi, aha ma ọ bụ igodo.
+
+# ——— Copies of the account ———
+copy_settings	Ịnwetaghachi akaụntụ gị
+copy_title	Ọ bụrụ na ngwaọrụ a efuo ma ọ bụ ị wepụ ngwa a
+copy_intro	Naanị ebe a ka akaụntụ gị na kọntaktị gị dị. Onye ọzọ enweghị ha, anyị onwe anyị enweghịkwa. Debe otu nnomi ka i nwee ike inwetaghachi ha.
+copy_google	Nnomi na ndabere Google gị
+copy_google_body	Ọ na-alọta n'onwe ya mgbe ị wụnyeghachiri Ghal Bol.
+copy_need	Ihe ị chọrọ
+copy_google_need	Okwuntughe Ghal Bol gị, akaụntụ Google, na mkpọchi ihuenyo na ekwentị a.
+copy_who	Onye nwere ike inweta ya
+copy_google_who	Google na-edebe nnomi ahụ mana o nweghị ike imepe ya. Google nwere ike ịhụ na ị na-eji Ghal Bol.
+copy_know	Ọ dị mma ịmara
+copy_google_know	Ekwentị na-eme nnomi ahụ n'onwe ya, ọ kachasị otu ugboro n'awa ole na ole.
+copy_file	Faịlụ gị onwe gị na-edebe
+copy_file_body	Chekwaa ya ebe ọ bụla ịchọrọ, dịka na kọmputa ma ọ bụ USB.
+copy_file_need	Faịlụ ahụ na okwuntughe Ghal Bol gị. Ọ na-arụkwa ọrụ na ekwentị ọzọ ma ọ bụ kọmputa.
+copy_file_who	Naanị onye nwere ma faịlụ ahụ ma okwuntughe gị.
+copy_file_know	Ndị ị tinyere ma emechaa anọghị na ya. Chekwaa faịlụ ọhụrụ site n'oge ruo n'oge.
+copy_messages	Tinyekwa ozi gị
+copy_messages_body	Ọ bụrụ na ha niile abaghị, a na-edebe ndị kacha ọhụrụ. Foto na ozi olu anọghị na nnomi ahụ. Ozi e hichapụrụ onye ọ bụla ka nọ na ya ruo nnomi na-esote.
+copy_advice	O doghị gị anya? Were ha abụọ. Ọ bụrụ na otu efuo, i ka nwere nke ọzọ.
+copy_password	Cheta okwuntughe gị. Ị chọrọ ya iji mepee nnomi.
+copy_later	Ị nwere ike ịgbanwe nke a mgbe ọ bụla na Ntọala.
+copy_keep	Debe nnomi m
+copy_none	Gaa n'ihu na-enweghị nnomi
+copy_none_title	Gaa n'ihu na-enweghị nnomi?
+copy_none_body	Ọ bụrụ na ngwaọrụ a efuo ma ọ bụ mebie, ma ọ bụ e wepụ ngwa a, akaụntụ gị na kọntaktị gị agaala. Ị ga-eji akaụntụ ọhụrụ malite, kọntaktị gị ga-atinyekwa gị ọzọ. Ọ dịghị onye ga-eweghachiri gị ha, anyị onwe anyị agaghị.
+copy_go_back	Laghachi họrọ nnomi
+copy_saved	Nchekwa ikpeazụ: {when}
+copy_never	E chekwabeghị ihe ọ bụla
+copy_no_lock	Tinye mkpọchi ihuenyo na ekwentị a. Na-enweghị ya, ọ dịghị nnomi na-aga Google.
+copy_new_contacts	Kọntaktị e tinyere kemgbe ahụ: {n}. Ha anọghị na faịlụ ahụ.
+copy_save_file	Chekwaa faịlụ ọhụrụ
+copy_settings_note	Nnomi ọ bụla na-emepe naanị site na okwuntughe i nwere mgbe e mere ya.
+copy_explain	Gụọ ihe nke ọ bụla na-eme
+copy_welcome	Nnọọ ọzọ
+copy_found	Anyị hụrụ akaụntụ gị na ndabere Google gị. Tinye okwuntughe Ghal Bol gị iji mepee ya.
+copy_file_found	Nke a bụ faịlụ akaụntụ gị. Tinye okwuntughe i nwere mgbe i chekwara ya.
+copy_open	Mepee akaụntụ m
+copy_use_file	Jiri faịlụ akaụntụ m
+copy_new_account	Jiri akaụntụ ọhụrụ malite

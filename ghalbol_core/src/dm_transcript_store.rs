@@ -610,6 +610,31 @@ pub(crate) fn absorb_plain_transcript(
     Ok(())
 }
 
+/// Every chat as it is stored: `{conversation: [message, …]}`.
+pub(crate) fn export_chats(app_namespace: &str) -> Result<Value, TranscriptStoreError> {
+    let (_guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
+    Ok(read_root_unlocked(&path)?.get_mut(app_namespace).map(Value::take).unwrap_or_default())
+}
+
+/// Add chats from [`export_chats`]. Messages here already are kept.
+pub(crate) fn merge_chats(app_namespace: &str, chats: Value) -> Result<(), TranscriptStoreError> {
+    let (_guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
+    let conversations: Vec<String> = chats.as_object().into_iter().flat_map(|c| c.keys().cloned()).collect();
+    let merged = merge_roots(read_root_unlocked(&path)?, serde_json::json!({ app_namespace: chats }));
+    write_root_unlocked(&path, &merged)?;
+    for conversation in &conversations {
+        bump_transcript_revision(app_namespace, conversation);
+    }
+    Ok(())
+}
+
+/// Changes whenever the stored chats do.
+pub(crate) fn chats_stamp(app_namespace: &str) -> Option<(std::time::SystemTime, u64)> {
+    let path = chat_transcript_v1_path(&storage_config_for_namespace(app_namespace)).ok()?;
+    let meta = fs::metadata(chats_document(&path).sealed_path(&local_store::current_key().ok()?)).ok()?;
+    Some((meta.modified().ok()?, meta.len()))
+}
+
 fn delivery_rank(delivery: &str) -> i32 {
     match delivery {
         "pending" => 0,

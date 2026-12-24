@@ -10,7 +10,6 @@ blocked_short	Voasakana
 delivery_short	Fandefasana
 app_log	Diarin'ny app
 private_key	Lakile manokana
-backup_short	Tahiry
 password_short	Teny miafina
 about_short	Momba
 language	Fiteny
@@ -52,15 +51,11 @@ delivery	Fitahirizana fandefasana
 log	Diarin'ny app
 key	Lakile manokana
 key_body	Ampidiro eo ambany ny teny miafin'ny app, dia asehoy ny lakile. Ataovy any amin'ny toerana mitokana ihany izany.
-backup	Avoahy ny tahiry
-backup_body	Mitahiry ny fitahirizan-dakile voaaro. Mbola mila ny teny miafin'ny app ianao hanokafana azy amin'ny fitaovana hafa.
 password	Ovay ny teny miafina
 password_body	Soraty ny teny miafinao ankehitriny, dia ny vaovao indroa. Mbola mampiasa ny teny miafina taloha ny tahiry taloha, koa avoahy tahiry vaovao aorian'izao.
 about	Momba ny Ghal Bol
 about_body	Fifanakalozan-kafatra voaaro hatramin'ny mpandefa ka hatramin'ny mpandray. Samy mitahiry ny tantaran'ny resaka ho azy ny fitaovana tsirairay.
 no_status	Tsy misy sata voafaritra
-save_backup	Tehirizo ny tahirinao
-save_backup_body	Tehirizo ny tahiry voaaro alohan'ny hiresahana.
 back	Hiverina
 join_go	Hiditra
 add_go	Hanampy mpifandray
@@ -68,15 +63,11 @@ add_short	Hanampy
 toggle	Sakano/Avelao
 refresh	Havaozina
 show_key	Asehoy ny lakile
-save	Tehirizo ny tahiry
 change	Ovay ny teny miafina
 save_status	Tehirizo ny sata
 speaker	Fanamafisam-peo
 speaker_off	Maty ny fanamafisam-peo
 call_direct	Mivantana
-must_save	Tehirizo ny tahiry alohan'ny hanohizana.
-enter_password	Ampidiro aloha ny teny miafin'ny app ho an'ity tahiry ity.
-choose_file	Misafidiana rakitra tahirin'ny fitahirizan-dakile.
 press_back_again_exit	Tsindrio indray ny Hiverina raha hivoaka
 added	Voampiana ny mpifandray
 saved_prefix	Voatahiry
@@ -98,15 +89,10 @@ unlock_with_biometrics	Sokafy amin'ny dian-tanana na tarehy
 forgot_password	Hadino ny teny miafina?
 delete_identity	Fafao ny famantarana amin'ity fitaovana ity
 delete_identity_warning	Mamafa ny famantaranao amin'ity fitaovana ity izany. Raha tsy misy ny lakile manokana sy ny algorithm-ny dia tsy ho azo sokafana intsony mandrakizay ny hafatrao sy ny mpifandray aminao. Tehirizo aloha ny lakile sy ny algorithm.
-import_keystore_backup	Hampiditra tahirin'ny fitahirizan-dakile
-import_backup_body	Apetaho manontolo ny JSON an'ny fitahirizan-dakile (ilay rakitra voatahiry hoe ghalbol-keystore.json). Ampiasao ilay teny miafin'ny app ampidirinao eo amin'ny efijery fanokafana.
-import	Ampidiro
-choose_keystore_backup	Safidio ny tahirin'ny fitahirizan-dakilenao
 still_unlocking	Mbola sokafana…
 unlocking	Sokafana…
 waiting_for_biometrics	Miandry ny dian-tanana na tarehy…
 locked_hint	Ampidiro ny teny miafinao hahitana ny resaka. Mijanona mifandray ihany ny tambajotra.
-save_backup_first_body	Ao amin'ity fitaovana ity ihany ity famantarana ity raha tsy mbola mamoaka tahiry voaaro ianao. Tehirizo izany, dia tazomy miaraka ny rakitra sy ny teny miafin'ny app.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Hikaroka mpifandray…
@@ -170,9 +156,7 @@ display_name_title	Anarana aseho amin'ny fanasana
 display_name_help	Anarana tsy voatery hitan'ny vahiny rehefa manaskanea ny QR-nao izy. Voatahiry amin'ity fitaovana ity.
 your_name_optional	Ny anaranao (tsy voatery)
 save_display_name	Tehirizo ny anarana aseho
-backup_title	Tahiry sy lakile manokana
 nav_show_key	Asehoy ny lakile manokana
-nav_export_backup	Avoahy ny tahiry
 nav_change_password	Ovay ny teny miafina
 enable_biometric_unlock	Alefaso ny fanokafana amin'ny dian-tanana na tarehy
 disable_biometric_unlock	Ajanony ny fanokafana amin'ny dian-tanana na tarehy
@@ -185,7 +169,6 @@ language_body	Safidio ny fitenin'ity app ity. Mila ny endri-tsoratra natao ho an
 current_password	Teny miafina ankehitriny
 new_password	Teny miafina vaovao
 confirm_new_password	Hamafiso ny teny miafina vaovao
-paste_keystore_backup	Apetaho ny tahiry JSON an'ny fitahirizan-dakile
 public_key	Lakile ampahibemaso
 display_name	Anarana aseho
 custom_status	Sata manokana
@@ -247,14 +230,7 @@ msg_key_other_identity	An'ny famantarana hafa ity lakile manokana ity.
 msg_biometric_not_available	Tsy misy ny fanokafana amin'ny dian-tanana na tarehy.
 msg_biometric_enabled	Nalefa ny fanokafana amin'ny dian-tanana na tarehy. Afaka manokatra eo amin'ny efijery famantarana ianao.
 msg_identity_deleted	Voafafa tamin'ity fitaovana ity ny famantarana
-msg_backup_imported	Voampiditra ny tahiry
-msg_backup_saved_path	Voatahiry ao amin'ny {path}. Tazomy ity rakitra ity sy ny teny miafin'ny app. Mbola mampiasa ny teny miafina nanondranana azy ny tahiry taloha.
-msg_backup_saved_downloads	Voatahiry ao amin'ny Downloads ho ghalbol-keystore.json (voatahiry koa ao amin'ny rakitry ny app). Tazomy ity rakitra ity sy ny teny miafin'ny app. Mbola mampiasa ny teny miafina nanondranana azy ny tahiry taloha.
-msg_backup_file_too_large	Mihoatra ny {mb} MB ny rakitra tahiry
-msg_backup_paste_too_large	Mihoatra ny {mb} MB ny tahiry napetaka
-msg_paste_keystore_backup	Apetaho ny tahiry JSON an'ny fitahirizan-dakile.
-msg_not_a_backup_json	Tsy toa tahiry JSON an'ny fitahirizan-dakile Ghal Bol izany.
-msg_not_a_backup_file	Tsy tahiry JSON an'ny fitahirizan-dakile io rakitra io.
+msg_not_a_copy	Tsy kaonty Ghal Bol io rakitra io.
 msg_reveal_key_warning	Izay manana ity lakile ity dia afaka mifehy ity famantarana ity.
 msg_password_changed	Voaova ny teny miafina. Avoahy tahiry vaovao. Mbola mampiasa ny teny miafina taloha ny tahiry taloha.
 msg_enter_current_and_new	Ampidiro ny teny miafina ankehitriny sy teny miafina vaovao.
@@ -401,6 +377,7 @@ copy	Adikao
 edit	Hanova
 edited	Novaina
 not_signed	Tsy misy sonia
+not_signed_why	Tsy misy sonia ity hafatra ity, ka tsy hisy afaka hanaporofo any aoriana hoe iza no nanoratra azy. Matetika dia midika izany fa avy amin'ny kinova taloha an'ny Ghal Bol no nandefasana azy.
 pin	Apetaho
 unpin	Esory ny petaka
 delete_for_me	Fafao ho ahy
@@ -420,3 +397,44 @@ report	Hitatitra
 report_body	Soraty amin'ny {email} izay nitranga. Azonao sakanana koa io olona io.
 problem_nav	Nisy olana ny Ghal Bol — mandefasa tatitra
 problem_body	Milaza ny toerana nahatapaka ny app ny tatitra. Tsy misy hafatra, anarana na lakile ao.
+
+# ——— Copies of the account ———
+copy_settings	Famerenana ny kaontinao
+copy_title	Raha very ity fitaovana ity na esorinao ny fampiharana
+copy_intro	Eto ihany no misy ny kaontinao sy ny mpifandray aminao. Tsy misy olon-kafa manana azy, na izahay aza. Tehirizo ny dika mitovy mba hahafahanao mamerina azy.
+copy_google	Dika mitovy ao amin'ny tahirin'ny Google anao
+copy_google_body	Miverina ho azy rehefa mametraka Ghal Bol indray ianao.
+copy_need	Izay ilainao
+copy_google_need	Ny teny miafinao Ghal Bol, kaonty Google, ary hidin'ny efijery amin'ity finday ity.
+copy_who	Iza no mety hahazo azy
+copy_google_who	Mitahiry ny dika mitovy ny Google nefa tsy afaka manokatra azy. Hitan'ny Google fa mampiasa Ghal Bol ianao.
+copy_know	Tsara ho fantatra
+copy_google_know	Ny finday no manao ny dika mitovy ho azy, isaky ny ora vitsivitsy raha betsaka indrindra.
+copy_file	Rakitra tehirizinao
+copy_file_body	Tehirizinao izay tianao, ohatra amin'ny solosaina na USB.
+copy_file_need	Ny rakitra sy ny teny miafinao Ghal Bol. Mandeha amin'ny finday hafa na solosaina koa.
+copy_file_who	Izay manana ny rakitra sy ny teny miafinao ihany.
+copy_file_know	Tsy ao anatiny ny olona ampidirinao any aoriana. Mitahiria rakitra vaovao indraindray.
+copy_messages	Ampidiro ny hafatrao
+copy_messages_body	Raha tsy omby izy rehetra, ny vaovao indrindra no tazonina. Tsy ao amin'ny dika mitovy ny sary sy ny hafatra am-peo. Ny hafatra nofafana ho an'ny rehetra dia mijanona ao mandra-pahatongan'ny dika manaraka.
+copy_advice	Tsy azonao antoka? Raiso izy roa. Raha very ny iray, mbola anananao ny iray hafa.
+copy_password	Tadidio ny teny miafinao. Ilainao izany hanokafana dika mitovy.
+copy_later	Azonao ovaina amin'ny fotoana rehetra ao amin'ny Fikirana izany.
+copy_keep	Tehirizo ny dikako
+copy_none	Hanohy tsy misy dika mitovy
+copy_none_title	Hanohy tsy misy dika mitovy?
+copy_none_body	Raha very na simba ity fitaovana ity, na esorina ny fampiharana, dia very ny kaontinao sy ny mpifandray aminao. Manomboka amin'ny kaonty vaovao ianao, ary tsy maintsy manampy anao indray ny mpifandray aminao. Tsy misy afaka mamerina azy ho anao, na izahay aza.
+copy_go_back	Hiverina hisafidy dika mitovy
+copy_saved	Notehirizina farany: {when}
+copy_never	Mbola tsy misy voatahiry
+copy_no_lock	Asio hidin'ny efijery ity finday ity. Raha tsy misy izany dia tsy misy dika mitovy mankany amin'ny Google.
+copy_new_contacts	Mpifandray nampiana nanomboka tamin'izay: {n}. Tsy ao amin'io rakitra io izy ireo.
+copy_save_file	Hitahiry rakitra vaovao
+copy_settings_note	Ny dika tsirairay dia misokatra amin'ny teny miafina nanananao fony nanaovana azy ihany.
+copy_explain	Vakio ny asan'ny tsirairay
+copy_welcome	Tongasoa indray
+copy_found	Hitanay ao amin'ny tahirin'ny Google anao ny kaontinao. Ampidiro ny teny miafinao Ghal Bol hanokafana azy.
+copy_file_found	Ity ny rakitry ny kaontinao. Ampidiro ny teny miafina nanananao fony nitahiry azy.
+copy_open	Sokafy ny kaontiko
+copy_use_file	Ampiasao ny rakitry ny kaontiko
+copy_new_account	Manomboka amin'ny kaonty vaovao
