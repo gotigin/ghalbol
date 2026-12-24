@@ -226,4 +226,119 @@ mod tests {
         fs::write(&b, &bytes).unwrap();
         assert!(!same_content(&a, &b).unwrap());
     }
+
+    const NS: &str = "com.ghalbol";
+    const ASHA: &str = "03d3856e6be336307e9a45268449d10d8c44ff2aa90649121e87a438f21f94eb19";
+    const ASHA_PEER_ID: &str = "16Uiu2HAmStgP7zB4HL4J35vRsR2ud8x52BsBCWNgpKe29mVDirCG";
+    const OLD_PUBLIC_KEY: &str = "03396ea65e66139ea735265727e81b394e4a97edfd1bd820338229d724a666ce9f";
+
+    /// An app data directory holding what the last Flutter version wrote, after the first start.
+    struct Updated {
+        _lock: std::sync::MutexGuard<'static, ()>,
+        _td: TempDir,
+        old: PathBuf,
+        files: PathBuf,
+    }
+
+    impl Updated {
+        fn new(edit: impl FnOnce(&Path)) -> Self {
+            let lock = crate::app_paths::test_storage_isolation_lock()
+                .lock()
+                .unwrap_or_else(|e| e.into_inner());
+            let td = TempDir::new().unwrap();
+            let (old, files) = (td.path().join(OLD_DATA_DIR), td.path().join("files"));
+            let written = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/flutter_1.0.1");
+            copy_checked(&written, &old).unwrap();
+            edit(&old);
+            copy_old_data(&files).unwrap();
+            crate::app_paths::configure_android_data_directory(files.to_str().unwrap());
+            Self { _lock: lock, _td: td, old, files }
+        }
+
+        fn rows(&self, conversation: &str) -> Vec<crate::dm_transcript_store::StoredChatLine> {
+            crate::dm_transcript_store::load_merged(NS, &[conversation.to_string()], None).unwrap()
+        }
+    }
+
+    impl Drop for Updated {
+        fn drop(&mut self) {
+            crate::host::lock();
+            crate::app_paths::clear_test_data_directory();
+        }
+    }
+
+    #[test]
+    fn account_contacts_and_chats_of_the_real_flutter_version_are_there_after_the_update() {
+        let app = Updated::new(|_| {});
+        assert!(crate::host::keystore_exists(NS), "looks like a first start");
+        assert!(crate::host::unlock(NS, "wrong lamp").is_err());
+        assert!(app.old.join("ghal_bol/contacts_v1.json").is_file(), "deleted before the sign-in");
+
+        let session = crate::host::unlock(NS, "river lamp").unwrap();
+        assert_eq!(session.public_key_hex, OLD_PUBLIC_KEY);
+        assert_eq!(crate::host::local_display_name(NS), "Mira नदी");
+        let roster = crate::host::list_roster(NS).unwrap();
+        assert_eq!(roster.len(), 2);
+        let asha = roster.iter().find(|r| r.public_key_hex == ASHA).unwrap();
+        assert_eq!(asha.title, "Asha");
+        assert!(!asha.is_blocked);
+        assert!(roster.iter().any(|r| r.is_blocked));
+        let texts: Vec<_> = app.rows(ASHA).into_iter().map(|r| r.text).collect();
+        assert_eq!(
+            texts,
+            ["Hello Asha 👋 नमस्ते", "Hi! See you at the river.", "On my way\nसाथ में चाय ☕"]
+        );
+
+        // Nothing readable without the password is left.
+        assert!(!app.old.join(KEYSTORE).exists());
+        assert!(!app.old.join(LEGACY_UI_DATA_DIR_NAME).exists());
+        assert!(!app.files.join("ghalbol/contacts_v1.json").exists());
+        assert!(!app.files.join("ghalbol/chat_transcript_v1.json").exists());
+
+        // The next start changes nothing.
+        crate::host::lock();
+        copy_old_data(&app.files).unwrap();
+        crate::host::unlock(NS, "river lamp").unwrap();
+        assert_eq!(app.rows(ASHA).len(), 3);
+    }
+
+    /// Data that even older versions left: contacts and chats under a peer id, no `is_known`.
+    #[test]
+    fn contacts_and_chats_saved_under_a_peer_id_are_there_after_the_update() {
+        let app = Updated::new(|old| {
+            let stores = old.join(LEGACY_UI_DATA_DIR_NAME);
+            let contacts = serde_json::json!({ NS: [{
+                "libp2p_peer_id": ASHA_PEER_ID, "display_alias": "Asha",
+            }]});
+            fs::write(stores.join(CONTACTS_FILE), contacts.to_string()).unwrap();
+            let chats = text(stores.join(TRANSCRIPT_FILE)).replace(ASHA, ASHA_PEER_ID);
+            fs::write(stores.join(TRANSCRIPT_FILE), chats).unwrap();
+        });
+        crate::host::unlock(NS, "river lamp").unwrap();
+        let roster = crate::host::list_roster(NS).unwrap();
+        assert_eq!(roster.iter().map(|r| r.title.as_str()).collect::<Vec<_>>(), ["Asha"]);
+        assert_eq!(app.rows(ASHA).len(), 3);
+        assert!(!app.old.join(KEYSTORE).exists());
+    }
+
+    #[test]
+    fn unreadable_chats_are_kept() {
+        let app = Updated::new(|old| {
+            fs::write(old.join("ghal_bol/chat_transcript_v1.json"), "{ cut off").unwrap();
+        });
+        crate::host::unlock(NS, "river lamp").unwrap();
+        assert_eq!(crate::host::list_roster(NS).unwrap().len(), 2);
+        assert_eq!(text(app.old.join("ghal_bol/chat_transcript_v1.json")), "{ cut off");
+        assert!(app.old.join(KEYSTORE).is_file());
+    }
+
+    #[test]
+    fn a_deleted_identity_does_not_come_back() {
+        let app = Updated::new(|old| {
+            fs::write(old.join("ghal_bol/contacts_v1.json"), "{ cut off").unwrap();
+        });
+        crate::host::delete_identity(NS, "river lamp").unwrap();
+        copy_old_data(&app.files).unwrap();
+        assert!(!crate::host::keystore_exists(NS));
+    }
 }

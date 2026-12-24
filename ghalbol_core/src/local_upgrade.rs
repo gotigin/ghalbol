@@ -50,9 +50,13 @@ fn seal_documents(app_namespace: &str, cfg: &StorageConfig) {
             .map(|_| ())
             .map_err(|e| e.to_string()),
     );
+    let own_public_key = crate::session_runtime::unlocked_identity_clone()
+        .ok()
+        .map(|identity| identity.public_key_hex());
     report(
         "preferences",
-        crate::preferences_v1::seal_private_preferences(cfg).map_err(|e| e.to_string()),
+        crate::preferences_v1::seal_private_preferences(cfg, own_public_key.as_deref())
+            .map_err(|e| e.to_string()),
     );
     let Some(old) = app_paths::abandoned_ui_data_dir(cfg) else {
         return;
