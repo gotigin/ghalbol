@@ -147,6 +147,9 @@ native connect/QUIC connection. Two phases, same as voice's Option A → Option 
   into ordered chunks `{frame_seq, chunk_idx, chunk_cnt, keyframe, ts}`; reassemble on
   RX; drop the whole frame if any chunk is missing (then request a keyframe if it was a
   reference frame).
+- **Camera on again:** the peer's session may have run on meanwhile. Frame numbers and capture
+  times start at random values for each call. All senders of a call share them and go on from one
+  clock of the app run, so the peer does not take the new frames for old ones.
 - **Backpressure = drop-oldest** (same as voice `session.rs`): the encoder must never
   block on a slow link; a fresh frame supersedes a stuck one. Prefer dropping delta
   frames over keyframes.
@@ -216,7 +219,7 @@ Reuse `call_sig_v1.rs` / `call_state.rs`. Native video signaling:
 | Kind | Native v1 meaning |
 |------|-------------------|
 | `invite` / `accept` | Carry inner JSON `voice_engine`/`video_engine` capability tags (alongside `media`). Both sides supporting `video_engine: native_v1` ⇒ native video is available in-call. |
-| `video_on` | Start the native video substream + camera; payload negotiates `{w,h,fps,codec}` caps (peer takes the min edge; shipping codec `h264`). |
+| `video_on` | Start the native video substream + camera; payload negotiates `{w,h,fps,codec}` caps (peer takes the min edge; shipping codec `h264`). Switching the camera on again takes the same path, so it also works after both cameras were off and the substream was closed. |
 | `video_off` | Stop camera; tear down the video substream when the local camera is already off (receive-only), otherwise keep decode while voice continues. |
 | `key_request` (**new**) | RX → TX: force an immediate keyframe (after loss / late join). |
 

@@ -440,6 +440,7 @@ mod tests {
         VideoEngine::with_params(
             &key(),
             local_is_a,
+            "call",
             64,
             8,
             16,
