@@ -72,9 +72,9 @@ fn call_state_text(view: &CallView, connecting: Option<&str>, secs: u64) -> Stri
     }
 }
 
-/// The buttons may slide away only when there is a picture to look at.
+/// The buttons may slide away only when there is a live picture to look at.
 fn buttons_may_hide(view: &CallView) -> bool {
-    view.phase == CallPhase::Connected && view.video
+    view.phase == CallPhase::Connected && view.video && !view.quiet
 }
 
 impl App {
@@ -542,6 +542,9 @@ mod tests {
         assert!(!buttons_may_hide(&view));
         view.phase = CallPhase::Connected;
         assert!(buttons_may_hide(&view));
+        view.quiet = true;
+        assert!(!buttons_may_hide(&view), "the line that says it is reconnecting stays in sight");
+        view.quiet = false;
         view.video = false;
         assert!(!buttons_may_hide(&view));
     }

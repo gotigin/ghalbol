@@ -57,6 +57,7 @@ Rule: a gesture people know from other call apps does the same thing here. Anyth
 - `call_view` lies over the other screens (`body` is an `Overlay`). Shrunk, only the stage is shown, and it takes touches only on the small window.
 - The own picture is mirrored for the person themselves (front or desktop camera). The other person gets it unmirrored.
 - **Direct** stands in the status line when the media goes straight between the two devices, not over the bridge.
+- When nothing arrives from the other side the line says **Connecting** and the buttons stay in sight.
 - A voice call shows the avatar, and its buttons never hide. **Camera** turns it into a video call.
 - End call ignores presses for 0.8 s after Accept, so a double tap on Accept cannot hang up.
 - QR scanning is refused during a video call (one camera), and voice notes during any call (one microphone).

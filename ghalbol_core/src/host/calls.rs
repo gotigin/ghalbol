@@ -365,6 +365,8 @@ pub struct CallView {
     pub remote_video_on: bool,
     /// Media goes straight to the other device, not through the bridge.
     pub direct: bool,
+    /// Nothing has arrived from the other device for a moment.
+    pub quiet: bool,
     /// Our own picture is from the camera that faces us: it is shown as in a mirror.
     pub mirror_own: bool,
     /// Wall-clock ms when media first started (while dialing, before the answer).
@@ -381,7 +383,9 @@ pub fn call_view() -> CallView {
         _ => return CallView::default(),
     };
     let call_id = status.get("call_id").and_then(|v| v.as_str()).unwrap_or("").to_string();
+    let media = crate::p2p::call_active::snapshot().filter(|s| s.call_id == call_id);
     CallView {
+        quiet: media.as_ref().is_some_and(|s| s.quiet),
         phase,
         video: call_shows_video_from(&status),
         camera_on: flag("camera_on"),
@@ -391,9 +395,7 @@ pub fn call_view() -> CallView {
         mirror_own: crate::call_video::front_camera(),
         #[cfg(not(target_os = "android"))]
         mirror_own: true,
-        started_at_ms: crate::p2p::call_active::snapshot()
-            .filter(|s| s.call_id == call_id)
-            .map_or(0, |s| s.started_at_ms),
+        started_at_ms: media.map_or(0, |s| s.started_at_ms),
         call_id,
     }
 }
