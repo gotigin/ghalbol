@@ -1121,9 +1121,7 @@ impl App {
             String::new()
         };
         self.has_more = page.has_more;
-        self.ui
-            .widget(cx, ids!(older_button))
-            .set_visible(cx, self.has_more);
+        self.show_chat_rows(cx);
         self.chat_lines_peer = self.open_peer.clone();
         self.chat_lines_len = page.lines.len();
         let peer_title =
@@ -1392,6 +1390,15 @@ impl App {
     pub(crate) fn apply_shell_widths(&mut self, cx: &mut Cx, window_w: f64) {
         self.window_w = window_w;
         self.apply_shell_layout(cx);
+    }
+
+    /// The rows a chat gives up while the keyboard leaves little room.
+    pub(crate) fn show_chat_rows(&mut self, cx: &mut Cx) {
+        let roomy = !self.cramped;
+        self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, roomy);
+        self.ui
+            .widget(cx, ids!(older_button))
+            .set_visible(cx, roomy && self.has_more);
     }
 
     pub(crate) fn submit_send(&mut self, cx: &mut Cx) {

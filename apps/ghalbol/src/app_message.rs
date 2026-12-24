@@ -330,6 +330,7 @@ impl App {
             });
         }
         script_eval!(cx, { ui.message_choices.render() });
+        self.ui.view(cx, ids!(message_menu)).set_scroll_pos(cx, dvec2(0.0, 0.0));
     }
 
     /// False when no options were open.
