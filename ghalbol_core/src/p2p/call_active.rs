@@ -179,6 +179,7 @@ mod tests {
 
     #[test]
     fn a_call_remembers_that_it_had_video() {
+        let _lock = crate::call_state::lock_call_state_tests();
         let had = || snapshot().map(|s| s.had_video);
         clear();
         on_voice_start("one", "peer");
