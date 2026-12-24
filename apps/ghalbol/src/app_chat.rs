@@ -137,7 +137,7 @@ impl App {
             )
             .map(|()| "Contact added".into()),
             "contacts" => {
-                let pk = self.open_peer.trim().to_string();
+                let pk = self.sheet_peer.trim().to_string();
                 if pk.is_empty() {
                     Err("Open a chat first, then rename or remove that contact.".into())
                 } else if self.add_alias.trim().is_empty() {

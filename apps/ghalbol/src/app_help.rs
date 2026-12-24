@@ -70,6 +70,7 @@ impl App {
     /// The sheet of `page` ("report" or "problem"): what the mail will say, before it exists.
     pub(crate) fn show_mail_sheet(&mut self, cx: &mut Cx, page: &str) {
         let (title, body) = if page == "report" {
+            self.sheet_peer = self.open_peer.clone();
             (i18n::tr("report"), i18n::trf("report_body", &[("email", SUPPORT_EMAIL)]))
         } else {
             let note = problem_note::read().unwrap_or_default();
@@ -81,7 +82,7 @@ impl App {
     /// Hand the mail of the open sheet to the person's mail app.
     pub(crate) fn send_mail_sheet(&mut self, cx: &mut Cx, page: &str) -> Result<String, String> {
         if page == "report" {
-            let about = format!("{}: {}\n\n", i18n::tr("public_key"), self.open_peer);
+            let about = format!("{}: {}\n\n", i18n::tr("public_key"), self.sheet_peer);
             links::write_to_support(&i18n::tr("report"), &about)?;
         } else {
             links::write_to_support("Ghal Bol", &problem_note::read().unwrap_or_default())?;

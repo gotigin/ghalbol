@@ -102,6 +102,9 @@ pub struct App {
     session: Option<UnlockedSession>,
     #[rust]
     open_peer: String,
+    /// The contact that the open "contacts" or "report" sheet is about.
+    #[rust]
+    sheet_peer: String,
     #[rust]
     seen_open_gen: f64,
     /// Unlock screen: open with the private key because the app password is forgotten.

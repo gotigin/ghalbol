@@ -1559,8 +1559,9 @@ impl App {
                 } else {
                     body
                 };
-                let target = short_key(&self.open_peer);
-                let body = if self.open_peer.is_empty() {
+                self.sheet_peer = self.open_peer.clone();
+                let target = short_key(&self.sheet_peer);
+                let body = if self.sheet_peer.is_empty() {
                     format!("{body}\n\n{}", i18n::tr("contacts_help_no_chat"))
                 } else {
                     format!(
