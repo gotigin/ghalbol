@@ -97,6 +97,7 @@ hide	Skjul
 unlock_with_biometrics	Lås op med biometri
 forgot_password	Glemt adgangskoden?
 delete_identity	Slet identiteten på denne enhed
+delete_identity_warning	Dette sletter din identitet fra denne enhed. Uden din private nøgle og dens algoritme kan dine beskeder og kontakter aldrig åbnes igen. Gem først nøglen og algoritmen.
 import_keystore_backup	Importér sikkerhedskopi af nøglelager
 import_backup_body	Indsæt hele nøglelagerets JSON (filen gemt som ghalbol-keystore.json). Brug den samme app-adgangskode, som du indtaster på oplåsningsskærmen.
 import	Importér
@@ -259,6 +260,7 @@ msg_password_changed	Adgangskoden er skiftet. Eksportér en ny sikkerhedskopi. �
 msg_enter_current_and_new	Indtast den nuværende adgangskode og en ny adgangskode.
 msg_passwords_do_not_match	Den nye adgangskode og bekræftelsen er ikke ens.
 msg_choose_different_password	Vælg en anden adgangskode.
+msg_password_advice	Brug mindst 8 tegn. Et par ord uden sammenhæng er lette at huske og svære at gætte.
 msg_still_changing_password	Skifter stadig adgangskode…
 msg_unlock_to_send	Lås op for at sende beskeder.
 msg_unlock_app_to_send	Lås appen op for at sende beskeder.
@@ -385,4 +387,33 @@ msg_call_video	Videoopkald
 msg_call_missed_voice	Ubesvaret taleopkald
 msg_call_missed_video	Ubesvaret videoopkald
 msg_call_cancelled	{kind} · annulleret
+msg_call_no_answer	{kind} · intet svar
+msg_call_declined	{kind} · afvist
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	I dag
+day_yesterday	I går
+
+# ——— Options for a message ———
+reply	Svar
+copy	Kopiér
+pin	Fastgør
+unpin	Frigør
+delete_for_me	Slet for mig
+delete_for_everyone	Slet for alle
+msg_preview_deleted	Denne besked blev slettet
+saved_not_encrypted	Den gemte kopi er ikke krypteret.
+hide_address	Skjul min adresse
+hide_address_warning	Dette slår direkte (p2p) opkald fra. Opkald går gennem vores server og kan derfor være langsommere. De forbliver krypterede.
+
+# ——— Terms, help, reports ———
+terms_agree	Når du fortsætter, accepterer du vilkårene for brug og privatlivspolitikken.
+terms	Vilkår for brug
+privacy	Privatlivspolitik
+help	Hjælp
+licences	Open source-licenser
+report	Anmeld
+report_body	Skriv til {email}, hvad der skete. Du kan også blokere personen.
+problem_nav	Ghal Bol havde et problem — send en rapport
+problem_body	Rapporten siger, hvor appen fejlede. Den indeholder ingen beskeder, navne eller nøgler.

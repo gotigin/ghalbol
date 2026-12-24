@@ -262,12 +262,13 @@ impl DeliverySession {
         message_id: &str,
         recipient_wire: &str,
         text: &str,
+        about: Option<&crate::chat_about::About>,
         ttl_secs: Option<u64>,
     ) -> Result<Value, String> {
         let op_nonce_hex = self.op_nonce_hex.as_deref().ok_or("missing op_nonce_hex")?;
         let op_nonce = parse_nonce32(op_nonce_hex)?;
         let created_at_ms = now_ms();
-        let envelope = build_text_envelope(ident, message_id, recipient_wire, text, created_at_ms)?;
+        let envelope = build_text_envelope(ident, message_id, recipient_wire, text, about, created_at_ms)?;
         let recipient_norm = envelope
             .get("recipient_wire")
             .and_then(|v| v.as_str())
@@ -813,6 +814,7 @@ pub fn blocking_upload_text(
     url: &str,
     recipient_wire: &str,
     text: &str,
+    about: Option<crate::chat_about::About>,
     message_id: &str,
     ttl_secs: Option<u64>,
 ) -> Result<Value, String> {
@@ -831,7 +833,7 @@ pub fn blocking_upload_text(
         rt.block_on(async {
             let mut session = connect_and_auth(&ws_url, &ident, None).await?;
             session
-                .upload_text(&ident, &message_id, &recipient_wire, &text, ttl_secs)
+                .upload_text(&ident, &message_id, &recipient_wire, &text, about.as_ref(), ttl_secs)
                 .await
         })
     })

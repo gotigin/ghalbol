@@ -97,6 +97,7 @@ hide	Απόκρυψη
 unlock_with_biometrics	Ξεκλείδωμα με βιομετρικά
 forgot_password	Ξεχάσατε τον κωδικό;
 delete_identity	Διαγραφή ταυτότητας από αυτή τη συσκευή
+delete_identity_warning	Αυτό διαγράφει την ταυτότητά σας από αυτή τη συσκευή. Χωρίς το ιδιωτικό κλειδί και τον αλγόριθμό του, τα μηνύματα και οι επαφές σας δεν θα μπορέσουν ποτέ ξανά να ανοίξουν. Αποθηκεύστε πρώτα το κλειδί και τον αλγόριθμο.
 import_keystore_backup	Εισαγωγή αντιγράφου αποθήκης κλειδιών
 import_backup_body	Επικολλήστε ολόκληρο το JSON της αποθήκης κλειδιών (το αρχείο ghalbol-keystore.json). Χρησιμοποιήστε τον ίδιο κωδικό που εισάγετε στην οθόνη ξεκλειδώματος.
 import	Εισαγωγή
@@ -259,6 +260,7 @@ msg_password_changed	Ο κωδικός άλλαξε. Εξαγάγετε νέο �
 msg_enter_current_and_new	Εισαγάγετε τον τρέχοντα και έναν νέο κωδικό.
 msg_passwords_do_not_match	Ο νέος κωδικός και η επιβεβαίωση δεν ταιριάζουν.
 msg_choose_different_password	Επιλέξτε διαφορετικό κωδικό.
+msg_password_advice	Χρησιμοποιήστε τουλάχιστον 8 χαρακτήρες. Μερικές άσχετες μεταξύ τους λέξεις απομνημονεύονται εύκολα και μαντεύονται δύσκολα.
 msg_still_changing_password	Γίνεται ακόμη αλλαγή κωδικού…
 msg_unlock_to_send	Ξεκλειδώστε για να στείλετε μηνύματα.
 msg_unlock_app_to_send	Ξεκλειδώστε την εφαρμογή για να στείλετε μηνύματα.
@@ -385,4 +387,33 @@ msg_call_video	Βιντεοκλήση
 msg_call_missed_voice	Αναπάντητη φωνητική κλήση
 msg_call_missed_video	Αναπάντητη βιντεοκλήση
 msg_call_cancelled	{kind} · ακυρώθηκε
+msg_call_no_answer	{kind} · χωρίς απάντηση
+msg_call_declined	{kind} · απορρίφθηκε
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Σήμερα
+day_yesterday	Χθες
+
+# ——— Options for a message ———
+reply	Απάντηση
+copy	Αντιγραφή
+pin	Καρφίτσωμα
+unpin	Ξεκαρφίτσωμα
+delete_for_me	Διαγραφή για εμένα
+delete_for_everyone	Διαγραφή για όλους
+msg_preview_deleted	Αυτό το μήνυμα διαγράφηκε
+saved_not_encrypted	Το αποθηκευμένο αντίγραφο δεν είναι κρυπτογραφημένο.
+hide_address	Απόκρυψη της διεύθυνσής μου
+hide_address_warning	Αυτό απενεργοποιεί τις απευθείας (p2p) κλήσεις. Οι κλήσεις περνούν από τον διακομιστή μας και μπορεί να είναι πιο αργές. Παραμένουν κρυπτογραφημένες.
+
+# ——— Terms, help, reports ———
+terms_agree	Συνεχίζοντας, αποδέχεστε τους όρους χρήσης και την πολιτική απορρήτου.
+terms	Όροι χρήσης
+privacy	Πολιτική απορρήτου
+help	Βοήθεια
+licences	Άδειες ανοιχτού κώδικα
+report	Αναφορά
+report_body	Γράψτε στο {email} τι συνέβη. Μπορείτε επίσης να αποκλείσετε αυτό το άτομο.
+problem_nav	Το Ghal Bol είχε πρόβλημα — στείλτε αναφορά
+problem_body	Η αναφορά λέει πού απέτυχε η εφαρμογή. Δεν περιέχει μηνύματα, ονόματα ή κλειδιά.

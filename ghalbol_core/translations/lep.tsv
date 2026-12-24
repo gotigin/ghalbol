@@ -97,6 +97,7 @@ hide	Matón
 unlock_with_biometrics	Biometric ká unlock zuk
 forgot_password	Password mak-á?
 delete_identity	Áre device nun identity phyung
+delete_identity_warning	Áre ho sá identity áre device nun phyung. Ho sá go sá chabi sá algorithm mányin-ná, ho sá message sá contact-rem lóng-lá khulmá-khin. Chabi sá algorithm ótbú dop.
 import_keystore_backup	Keystore backup nyot-di
 import_backup_body	Keystore JSON gum paste zuk (ghalbol-keystore.json ming-ká zóm-á file). Unlock screen-ló brí-sá app password ót nyen.
 import	Nyot-di
@@ -259,6 +260,7 @@ msg_password_changed	Password phyó-á. Backup thóm thón. Backup nyim-rem pass
 msg_enter_current_and_new	Áre-sá password ká password thóm brí.
 msg_passwords_do_not_match	Password thóm ká kasu brí-sá password kát mányó.
 msg_choose_different_password	Password nyím select zuk.
+msg_password_advice	8 áming len nyung-ma zuk. Ring kát nyet ma-thóm-bo re sák-chíng ká jóng, tyak ká krám.
 msg_still_changing_password	Password phyó ka-nyí…
 msg_unlock_to_send	Message lyo-ná unlock zuk.
 msg_unlock_app_to_send	Message lyo-ná app unlock zuk.
@@ -385,4 +387,33 @@ msg_call_video	Video sá call
 msg_call_missed_voice	Thop mányó-sá aw call
 msg_call_missed_video	Thop mányó-sá video sá call
 msg_call_cancelled	{kind} · chót-á
+msg_call_no_answer	{kind} · lóng ma-nyin
+msg_call_declined	{kind} · mányen-á
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Sarong
+day_yesterday	Tasó
+
+# ——— Options for a message ———
+reply	Jawab bo
+copy	Copy zuk
+pin	Pin zuk
+unpin	Pin phyung
+delete_for_me	Kasu re phyung
+delete_for_everyone	Gun re phyung
+msg_preview_deleted	Áre message phyung-non
+saved_not_encrypted	Save zuk-bo copy encrypt ma-nin.
+hide_address	Ká-sá address mát
+hide_address_warning	Áre direct (p2p) call-rem dyep. Call-rem ká-yú-sá server lam nóng, áre-ren nyóm khu. Ho-rem encrypt mát-tet nyí.
+
+# ——— Terms, help, reports ———
+terms_agree	Áre nóng-sá ho zuk-bo thím-rem ká privacy policy lyo.
+terms	Zuk-bo thím-rem
+privacy	Privacy policy
+help	Rung
+licences	Open source license-rem
+report	Report zuk
+report_body	Shú ngún-bo {email} ká brí. Ho áre maró chót lá zuk khu.
+problem_nav	Ghal Bol ká problem ngún — report lyo
+problem_body	Report-re app sá-re mányó-bo dun. Áre ká message, bríyáng ká chabi mányó.

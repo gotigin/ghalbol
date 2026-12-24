@@ -15,7 +15,7 @@ Read first: [AGENTS.md](../AGENTS.md) (golden rules), [DESIGN.md](DESIGN.md) (la
 | **Golden rule #1** | `ghalbol_core` (Rust) owns product logic — capture, codec, transport, jitter, and E2E live in Rust (`call_media/`). |
 | **We already have the link** | native connect provides encrypted connections (Noise + mux; LAN direct or WAN coord bridge). Calls reuse that link via `/ghalbol/call/1.0.0`. |
 | **No new servers** | Direct when possible; coord bridge only as WAN fallback — same as other realtime paths. |
-| **One E2E story** | `derive_call_media_keys_from_transport` + per-frame AES-GCM seal (transport KEM after `TransportKemHello`). |
+| **One E2E story** | `derive_call_media_keys_from_transport` + per-frame AES-GCM seal (transport KEM with the keys from the handshake). |
 
 **Why not MoQ.** Media-over-QUIC broadcast protocols target one-to-many fan-out, not 1:1 interactive calls. Not used here.
 
@@ -132,7 +132,11 @@ Control/signaling stays on the reliable DM stream either way.
 ## End-to-end encryption
 
 - Media key = `derive_call_media_keys_from_transport(call_id, transport_kem)` — same
-  `TransportKemHello` session keys as DM text and call signaling (golden rule #7).
+  handshake keys as DM text and call signaling (golden rule #7).
+- The sound and picture engines start when we dial, but their key is set only once the peer has
+  answered (`CallKey`). Before that nothing can be sealed, so no sound or picture leaves the device.
+- The nonce holds the direction and a packet counter. The counter starts from the clock, so camera or
+  microphone switched off and on again in one call never uses a value twice.
 - **Option A:** the native stream is already Noise-encrypted peer-to-peer; we add
   a thin per-frame seal with the transport media key so a bridge/path never sees
   plaintext (defense in depth, matches chat's seal-then-transport model).

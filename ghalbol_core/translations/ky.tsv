@@ -91,6 +91,7 @@ hide	Жашыруу
 unlock_with_biometrics	Биометрия менен ачуу
 forgot_password	Сырсөздү унуттуңузбу?
 delete_identity	Бул түзмөктөгү инсандыкты өчүрүү
+delete_identity_warning	Бул инсандыгыңызды ушул түзмөктөн өчүрөт. Купуя ачкыч жана анын алгоритми жок болсо, билдирүүлөрүңүз менен байланыштарыңыз эми эч качан ачылбайт. Адегенде ачкычты жана алгоритмди сактап алыңыз.
 import_keystore_backup	Ачкыч сактагычтын көчүрмөсүн импорттоо
 import_backup_body	Ачкыч сактагычтын толук JSON текстин коюңуз (ghalbol-keystore.json деп сакталган файл). Кулпуну ачуу экранында жазган колдонмо сырсөзүн колдонуңуз.
 import	Импорттоо
@@ -241,6 +242,7 @@ msg_password_changed	Сырсөз өзгөртүлдү. Жаңы камдык к
 msg_enter_current_and_new	Учурдагы жана жаңы сырсөздү жазыңыз.
 msg_passwords_do_not_match	Жаңы сырсөз менен ырастоо дал келбейт.
 msg_choose_different_password	Башка сырсөз тандаңыз.
+msg_password_advice	Кеминде 8 белги колдонуңуз. Бири-бирине байланышпаган бир нече сөздү эстеп калуу оңой, табуу кыйын.
 msg_still_changing_password	Сырсөз дагы эле өзгөртүлүүдө…
 msg_unlock_to_send	Билдирүү жөнөтүү үчүн кулпуну ачыңыз.
 msg_unlock_app_to_send	Билдирүү жөнөтүү үчүн колдонмонун кулпусун ачыңыз.
@@ -365,4 +367,31 @@ msg_call_video	Видео чалуу
 msg_call_missed_voice	Кабыл алынбаган үн чалуу
 msg_call_missed_video	Кабыл алынбаган видео чалуу
 msg_call_cancelled	{kind} · жокко чыгарылды
+msg_call_no_answer	{kind} · жооп жок
+msg_call_declined	{kind} · четке кагылды
 msg_call_duration	{kind} · {time}
+day_today	Бүгүн
+day_yesterday	Кечээ
+
+# ——— Options for a message ———
+reply	Жооп берүү
+copy	Көчүрүү
+pin	Кадап коюу
+unpin	Кадоону алуу
+delete_for_me	Менден өчүрүү
+delete_for_everyone	Баарынан өчүрүү
+msg_preview_deleted	Бул билдирүү өчүрүлдү
+saved_not_encrypted	Сакталган көчүрмө шифрленген эмес.
+hide_address	Дарегимди жашыруу
+hide_address_warning	Бул түз (p2p) чалууларды өчүрөт. Чалуулар серверибиз аркылуу өтөт, ошондуктан жайыраак болушу мүмкүн. Алар шифрленген бойдон калат.
+
+# ——— Terms, help, reports ———
+terms_agree	Улантуу менен сиз колдонуу шарттарын жана купуялык саясатын кабыл аласыз.
+terms	Колдонуу шарттары
+privacy	Купуялык саясаты
+help	Жардам
+licences	Ачык код лицензиялары
+report	Арыздануу
+report_body	Эмне болгонун {email} дарегине жазыңыз. Бул адамды бөгөттөй да аласыз.
+problem_nav	Ghal Bol'до көйгөй болду — отчёт жөнөтүү
+problem_body	Отчёт колдонмо кайсы жерде иштебей калганын айтат. Анда билдирүү, ысым же ачкыч жок.

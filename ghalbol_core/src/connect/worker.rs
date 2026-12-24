@@ -16,7 +16,6 @@ use super::types::{
     ConnectConfig, ConnectError, GossipChatEvent, MAX_OUTBOUND_CMDS_PER_TICK, OutboundCmd,
     SessionPeer,
 };
-use crate::dm_transport::DmDialAddr;
 use crate::p2p::native_log;
 
 static LAST_BRIDGE_PENDING_POLL_MS: std::sync::atomic::AtomicI64 =
@@ -27,6 +26,13 @@ const BRIDGE_PENDING_POLL_LOST_MS: i64 = 1_000;
 /// One attempt at a time to bring back the session of a running call.
 static CALL_SESSION_REOPENING: AtomicBool = AtomicBool::new(false);
 const CALL_SESSION_REOPEN_LIMIT: std::time::Duration = std::time::Duration::from_secs(8);
+/// A connected call in which nothing has arrived for this long gets a new session, also when the
+/// old one still looks open: after a network change nothing tells us that its TCP is dead. The
+/// direct path is silent by then too, so a working session would have carried the voice.
+const CALL_SESSION_SILENT_LIMIT: std::time::Duration = std::time::Duration::from_secs(3);
+/// A new session has this long, handshake included, to bring the voice back. The silence it was
+/// opened for says nothing about it.
+const CALL_SESSION_START_LIMIT: std::time::Duration = std::time::Duration::from_secs(6);
 static LAST_COORD_DIAL_SWEEP_MS: std::sync::atomic::AtomicI64 =
     std::sync::atomic::AtomicI64::new(0);
 /// Last observed OS default transport discriminant for handover detection.
@@ -98,7 +104,7 @@ pub async fn run_connect_node_with_std_io(
     for p in &config.dm_peers {
         let _ = discovery.register_contact(&p.identity_wire);
     }
-    let _ = discovery.publish_listener(&ident_wire, local_addr.port());
+    let mut announced = false;
     let discovery = Arc::new(std::sync::Mutex::new(discovery));
     let (mdns_tx, mut mdns_rx) = tokio::sync::mpsc::unbounded_channel::<LanDiscoveryEvent>();
     spawn_event_forwarder(Arc::clone(&discovery), mdns_tx);
@@ -124,7 +130,6 @@ pub async fn run_connect_node_with_std_io(
         if super::notify::take_connect_upkeep_notify() {
             run_connect_upkeep(
                 &identity,
-                listen_port,
                 Arc::clone(&registry),
                 Arc::clone(&session),
                 events_tx.clone(),
@@ -199,12 +204,12 @@ pub async fn run_connect_node_with_std_io(
                 }
             }
             _ = upkeep.tick() => {
+                keep_address_private(&session, &registry, &discovery, listen_port, &mut announced);
                 // Here and not only when the app asks for the call's state: with the screen off
                 // nothing asks, and the microphone must still stop.
                 crate::p2p_runtime::end_unanswered_calls(crate::call_state::now_ms());
                 run_connect_upkeep(
                     &identity,
-                    listen_port,
                     Arc::clone(&registry),
                     Arc::clone(&session),
                     events_tx.clone(),
@@ -267,7 +272,7 @@ pub fn mark_peer_disconnected(
 ) {
     session.set_peer_connected(peer, false);
     session.set_stream_ready(peer, false);
-    session.clear_transport_kem_for_peer(peer);
+    session.clear_transport_hello_for_peer(peer);
     crate::coord_runtime::note_peer_disconnect_urgent(peer);
     let _ = events_tx.send(GossipChatEvent::PeerDisconnected(peer.clone()));
 }
@@ -284,9 +289,38 @@ fn os_default_transport_disc(
     }
 }
 
+/// Follow changes of the "Hide my address" switches and of the contacts while the app runs.
+fn keep_address_private(
+    session: &SessionState,
+    registry: &PeerSessionRegistry,
+    discovery: &std::sync::Mutex<LanDiscovery>,
+    listen_port: u16,
+    announced: &mut bool,
+) {
+    let hidden = crate::address_privacy::hidden_from_everyone(session.app_namespace.as_deref());
+    if *announced == hidden {
+        if let Ok(d) = discovery.lock() {
+            let changed = if hidden {
+                d.withdraw_listener(&registry.local_identity_wire)
+            } else {
+                d.publish_listener(&registry.local_identity_wire, listen_port)
+            };
+            match changed {
+                Ok(()) => *announced = !hidden,
+                Err(e) => native_log::warn("connect", format!("lan announcement: {e}")),
+            }
+        }
+    }
+    for peer in registry.direct_peers() {
+        if !session.may_show_address_to(&peer) {
+            native_log::info("connect", format!("close direct session with {peer}"));
+            registry.remove_session(&peer);
+        }
+    }
+}
+
 fn run_connect_upkeep(
     identity: &crate::DecryptedIdentity,
-    listen_port: u16,
     registry: Arc<PeerSessionRegistry>,
     session: Arc<SessionState>,
     events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
@@ -305,11 +339,6 @@ fn run_connect_upkeep(
             ),
         );
         crate::coord_runtime::coord_invalidate_presence_on_network_change();
-    }
-    if let Some(pub_ip) = net.primary_public_ipv4 {
-        if let Some(addr) = parse_listen_dm_addr(pub_ip, listen_port) {
-            crate::coord_runtime::on_listen_dm_addr(&addr);
-        }
     }
     crate::coord_runtime::coord_register_tick(&[]);
 
@@ -339,14 +368,14 @@ fn run_connect_upkeep(
     if !crate::coord_runtime::coord_is_configured() {
         return;
     }
-    let ident_wire = identity.identity_wire();
+    let poll_id = identity.clone();
     let reg = Arc::clone(&registry);
     let sess = Arc::clone(&session);
     let id = identity.clone();
     let ev = events_tx;
     tokio::spawn(async move {
         let pending = match tokio::task::spawn_blocking(move || {
-            super::bridge_ws::poll_bridge_pending_blocking(&ident_wire)
+            super::bridge_ws::poll_bridge_pending_blocking(&poll_id)
         })
         .await
         {
@@ -443,7 +472,12 @@ fn reopen_call_session(
     };
     super::peer_session::prune_closed_writers(&registry.writers);
     if super::peer_session::writer_open_for_peer(&registry.writers, &peer) {
-        return false;
+        let silence = call.quiet_since.map(|t| t.elapsed());
+        if !call_session_is_dead(silence, registry.session_age(&peer)) {
+            return false;
+        }
+        native_log::info("connect", format!("silent session closed call_id={}", call.call_id));
+        registry.remove_session(&peer);
     }
     if crate::coord_runtime::coord_is_configured()
         && crate::call_media::local_is_a(&identity.identity_wire(), &pk)
@@ -465,6 +499,16 @@ fn reopen_call_session(
         });
     }
     true
+}
+
+/// Whether an open session of a running call is to be replaced. `silence`: how long nothing has
+/// arrived from the peer; `age`: how long ago the session began.
+fn call_session_is_dead(
+    silence: Option<std::time::Duration>,
+    age: Option<std::time::Duration>,
+) -> bool {
+    silence.is_some_and(|s| s >= CALL_SESSION_SILENT_LIMIT)
+        && age.is_none_or(|a| a >= CALL_SESSION_START_LIMIT)
 }
 
 fn spawn_scheduled_coord_dials(
@@ -502,7 +546,9 @@ fn spawn_scheduled_coord_dials(
     }
     tokio::spawn(async move {
         for pk in targets {
-            if super::peer_session::writer_open_for_peer(&registry.writers, &pk) {
+            if super::peer_session::writer_open_for_peer(&registry.writers, &pk)
+                || !session.may_show_address_to(&pk)
+            {
                 continue;
             }
             let addrs =
@@ -568,20 +614,10 @@ fn record_lan_mdns_dial_attempt(peer: &SessionPeer, host: &str, port: u16, now_m
     }
 }
 
-fn parse_listen_dm_addr(pub_ip: std::net::Ipv4Addr, listen_port: u16) -> Option<DmDialAddr> {
-    DmDialAddr::parse(&format!("{pub_ip}:{listen_port}"))
-}
 
 #[cfg(test)]
 mod dial_policy_tests {
     use super::*;
-
-    #[test]
-    fn parse_listen_dm_addr_ipv4_host_port() {
-        let a = parse_listen_dm_addr("192.0.2.5".parse().unwrap(), 4242).unwrap();
-        assert_eq!(a.host, "192.0.2.5");
-        assert_eq!(a.port, 4242);
-    }
 
     #[test]
     fn lan_mdns_dial_backoff_per_endpoint_and_capped() {
@@ -622,5 +658,21 @@ mod dial_policy_tests {
         assert!(!inflight.contains(&next));
         assert!(inflight.len() >= MAX_BRIDGE_ACCEPT_INFLIGHT);
         inflight.clear();
+    }
+}
+
+#[cfg(test)]
+mod call_session_tests {
+    use super::*;
+    use std::time::Duration;
+
+    #[test]
+    fn only_a_silent_call_gets_a_new_session_and_a_new_one_may_start() {
+        let secs = |s| Some(Duration::from_secs(s));
+        assert!(!call_session_is_dead(None, secs(60)), "the peer is heard");
+        assert!(!call_session_is_dead(secs(2), secs(60)), "a short gap");
+        assert!(call_session_is_dead(secs(3), secs(60)));
+        assert!(!call_session_is_dead(secs(10), secs(1)), "opened during the silence");
+        assert!(call_session_is_dead(secs(15), secs(6)));
     }
 }

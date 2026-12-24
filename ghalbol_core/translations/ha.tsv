@@ -97,6 +97,7 @@ hide	Ɓoye
 unlock_with_biometrics	Buɗe da yatsa ko fuska
 forgot_password	Ka manta kalmar wucewa?
 delete_identity	Share shaida a wannan na'ura
+delete_identity_warning	Wannan zai share shaidarka daga wannan na'ura. Ba tare da maɓallin sirrinka da algoridim ɗinsa ba, ba za a sake iya buɗe saƙonninka da lambobin sadarwarka ba har abada. Ka fara adana maɓallin da algoridim ɗin.
 import_keystore_backup	Shigo da madadin ma'ajiyar maɓallai
 import_backup_body	Liƙa cikakken JSON na ma'ajiyar maɓallai (fayil ɗin da aka ajiye a matsayin ghalbol-keystore.json). Yi amfani da kalmar wucewar manhaja da kake shigarwa a allon buɗewa.
 import	Shigo da shi
@@ -259,6 +260,7 @@ msg_password_changed	An canza kalmar wucewa. Fitar da sabon madadi. Tsofaffin ma
 msg_enter_current_and_new	Shigar da kalmar wucewa ta yanzu da sabuwa.
 msg_passwords_do_not_match	Sabuwar kalmar wucewa da tabbatarwa ba su yi daidai ba.
 msg_choose_different_password	Zaɓi wata kalmar wucewa daban.
+msg_password_advice	Yi amfani da aƙalla haruffa 8. Wasu ’yan kalmomi marasa alaƙa suna da sauƙin tunawa da wuyar hasashe.
 msg_still_changing_password	Har yanzu ana canza kalmar wucewa…
 msg_unlock_to_send	Buɗe don aika saƙonni.
 msg_unlock_app_to_send	Buɗe manhajar don aika saƙonni.
@@ -385,4 +387,33 @@ msg_call_video	Kiran bidiyo
 msg_call_missed_voice	Kiran murya da aka rasa
 msg_call_missed_video	Kiran bidiyo da aka rasa
 msg_call_cancelled	{kind} · an soke
+msg_call_no_answer	{kind} · ba amsa
+msg_call_declined	{kind} · an ƙi
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Yau
+day_yesterday	Jiya
+
+# ——— Options for a message ———
+reply	Ba da amsa
+copy	Kwafi
+pin	Liƙa
+unpin	Cire liƙawa
+delete_for_me	Share mini
+delete_for_everyone	Share wa kowa
+msg_preview_deleted	An share wannan saƙon
+saved_not_encrypted	Kwafin da aka ajiye ba a ɓoye shi da sirri ba.
+hide_address	Ɓoye adireshina
+hide_address_warning	Wannan yana kashe kira kai tsaye (p2p). Kira na bi ta sabar mu, saboda haka zai iya yin jinkiri. Kiran yana nan a ɓoye.
+
+# ——— Terms, help, reports ———
+terms_agree	Ta ci gaba, ka amince da sharuɗɗan amfani da manufar sirri.
+terms	Sharuɗɗan amfani
+privacy	Manufar sirri
+help	Taimako
+licences	Lasisin buɗaɗɗen tushe
+report	Kai ƙara
+report_body	Rubuta wa {email} abin da ya faru. Za ka kuma iya toshe wannan mutum.
+problem_nav	Ghal Bol ta sami matsala — aika rahoto
+problem_body	Rahoton yana faɗin inda manhajar ta gaza. Babu saƙonni, sunaye ko maɓallai a ciki.

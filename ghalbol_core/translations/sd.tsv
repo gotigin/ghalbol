@@ -91,6 +91,7 @@ hide	لڪايو
 unlock_with_biometrics	بائيوميٽرڪس سان ان لاڪ ڪريو
 forgot_password	پاسورڊ وساري ڇڏيو؟
 delete_identity	هن ڊوائيس تان سڃاڻپ ختم ڪريو
+delete_identity_warning	هي هن ڊوائيس تان اوهان جي سڃاڻپ ختم ڪندو. نجي چاٻي ۽ ان جي الگورتهم کان سواءِ اوهان جا پيغام ۽ رابطا وري ڪڏهن به نه کلندا. پهرين چاٻي ۽ الگورتهم محفوظ ڪريو.
 import_keystore_backup	ڪي اسٽور بيڪ اپ درآمد ڪريو
 import_backup_body	پورو ڪي اسٽور JSON پيسٽ ڪريو (ghalbol-keystore.json نالي سان محفوظ ٿيل فائل). ساڳيو ايپ پاسورڊ استعمال ڪريو جيڪو اوهان ان لاڪ اسڪرين تي لکو ٿا.
 import	درآمد ڪريو
@@ -241,6 +242,7 @@ msg_password_changed	پاسورڊ بدلجي ويو. نئون بيڪ اپ برآ
 msg_enter_current_and_new	موجوده پاسورڊ ۽ نئون پاسورڊ لکو.
 msg_passwords_do_not_match	نئون پاسورڊ ۽ تصديقي پاسورڊ ساڳيا ناهن.
 msg_choose_different_password	ڪو ٻيو پاسورڊ چونڊيو.
+msg_password_advice	گهٽ ۾ گهٽ 8 اکر استعمال ڪريو. هڪ ٻئي سان لاڳاپو نہ رکندڙ ڪجهہ لفظ ياد رکڻ ۾ سولا ۽ اندازو لڳائڻ ۾ ڏکيا آهن.
 msg_still_changing_password	اڃا پاسورڊ بدلايو پيو وڃي…
 msg_unlock_to_send	پيغام موڪلڻ لاءِ ان لاڪ ڪريو.
 msg_unlock_app_to_send	پيغام موڪلڻ لاءِ ايپ ان لاڪ ڪريو.
@@ -365,4 +367,31 @@ msg_call_video	وڊيو ڪال
 msg_call_missed_voice	مس ٿيل آواز ڪال
 msg_call_missed_video	مس ٿيل وڊيو ڪال
 msg_call_cancelled	{kind} · منسوخ
+msg_call_no_answer	{kind} · ڪو جواب نه
+msg_call_declined	{kind} · رد ڪيل
 msg_call_duration	{kind} · {time}
+day_today	اڄ
+day_yesterday	ڪالهه
+
+# ——— Options for a message ———
+reply	جواب ڏيو
+copy	ڪاپي ڪريو
+pin	پن ڪريو
+unpin	پن هٽايو
+delete_for_me	منهنجي لاءِ ختم ڪريو
+delete_for_everyone	سڀني لاءِ ختم ڪريو
+msg_preview_deleted	هي پيغام ختم ڪيو ويو
+saved_not_encrypted	محفوظ ڪيل ڪاپي انڪرپٽ ٿيل ناهي.
+hide_address	منهنجو پتو لڪايو
+hide_address_warning	هي سڌيون (p2p) ڪالون بند ڪري ٿو. ڪالون اسان جي سرور ذريعي وڃن ٿيون، تنهنڪري سست ٿي سگهن ٿيون. اهي انڪرپٽ ٿيل رهن ٿيون.
+
+# ——— Terms, help, reports ———
+terms_agree	اڳتي وڌڻ سان اوهان استعمال جا شرط ۽ رازداري پاليسي قبول ڪريو ٿا.
+terms	استعمال جا شرط
+privacy	رازداري پاليسي
+help	مدد
+licences	اوپن سورس لائسنس
+report	شڪايت ڪريو
+report_body	ڇا ٿيو، {email} تي لکو. اوهان هن ماڻهوءَ کي بلاڪ به ڪري سگهو ٿا.
+problem_nav	Ghal Bol ۾ مسئلو ٿيو — رپورٽ موڪليو
+problem_body	رپورٽ ٻڌائي ٿي ته ايپ ڪٿي ناڪام ٿي. ان ۾ ڪو پيغام، نالو يا چاٻي ناهي.

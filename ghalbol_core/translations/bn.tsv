@@ -91,6 +91,7 @@ hide	লুকান
 unlock_with_biometrics	বায়োমেট্রিক দিয়ে আনলক
 forgot_password	পাসওয়ার্ড ভুলে গেছেন?
 delete_identity	এই ডিভাইস থেকে পরিচয় মুছুন
+delete_identity_warning	এতে এই ডিভাইস থেকে আপনার পরিচয় মুছে যাবে। আপনার প্রাইভেট কী ও তার অ্যালগরিদম ছাড়া বার্তা ও পরিচিতি আর কখনও খোলা যাবে না। আগে কী ও অ্যালগরিদম সংরক্ষণ করুন।
 import_keystore_backup	কী-স্টোর ব্যাকআপ ইমপোর্ট করুন
 import_backup_body	পুরো কী-স্টোর JSON পেস্ট করুন (যে ফাইলটি ghalbol-keystore.json নামে সেভ হয়েছিল)। আনলক স্ক্রিনে যে অ্যাপ পাসওয়ার্ড দেন, সেটিই দিন।
 import	ইমপোর্ট
@@ -241,6 +242,7 @@ msg_password_changed	পাসওয়ার্ড বদলানো হয়
 msg_enter_current_and_new	বর্তমান পাসওয়ার্ড আর একটি নতুন পাসওয়ার্ড দিন।
 msg_passwords_do_not_match	নতুন পাসওয়ার্ড আর নিশ্চিতকরণ মিলছে না।
 msg_choose_different_password	অন্য একটি পাসওয়ার্ড বাছুন।
+msg_password_advice	অন্তত 8টি অক্ষর ব্যবহার করুন। পরস্পর সম্পর্কহীন কয়েকটি শব্দ মনে রাখা সহজ, অনুমান করা কঠিন।
 msg_still_changing_password	এখনও পাসওয়ার্ড বদলানো হচ্ছে…
 msg_unlock_to_send	মেসেজ পাঠাতে আনলক করুন।
 msg_unlock_app_to_send	মেসেজ পাঠাতে অ্যাপ আনলক করুন।
@@ -365,4 +367,31 @@ msg_call_video	ভিডিও কল
 msg_call_missed_voice	মিসড ভয়েস কল
 msg_call_missed_video	মিসড ভিডিও কল
 msg_call_cancelled	{kind} · বাতিল
+msg_call_no_answer	{kind} · উত্তর নেই
+msg_call_declined	{kind} · প্রত্যাখ্যাত
 msg_call_duration	{kind} · {time}
+day_today	আজ
+day_yesterday	গতকাল
+
+# ——— Options for a message ———
+reply	উত্তর দিন
+copy	কপি করুন
+pin	পিন করুন
+unpin	আনপিন করুন
+delete_for_me	আমার জন্য মুছুন
+delete_for_everyone	সবার জন্য মুছুন
+msg_preview_deleted	এই মেসেজটি মুছে ফেলা হয়েছে
+saved_not_encrypted	সেভ করা কপিটি এনক্রিপ্ট করা নয়।
+hide_address	আমার ঠিকানা লুকান
+hide_address_warning	এটি সরাসরি (p2p) কল বন্ধ করে। কল আমাদের সার্ভারের মাধ্যমে যায়, তাই ধীর হতে পারে। সেগুলি এনক্রিপ্টেড থাকে।
+
+# ——— Terms, help, reports ———
+terms_agree	এগিয়ে গেলে আপনি ব্যবহারের শর্তাবলি ও গোপনীয়তা নীতি মেনে নিচ্ছেন।
+terms	ব্যবহারের শর্তাবলি
+privacy	গোপনীয়তা নীতি
+help	সাহায্য
+licences	ওপেন সোর্স লাইসেন্স
+report	অভিযোগ করুন
+report_body	কী হয়েছে তা {email} ঠিকানায় লিখুন। আপনি এই ব্যক্তিকে ব্লকও করতে পারেন।
+problem_nav	Ghal Bol-এ সমস্যা হয়েছিল — রিপোর্ট পাঠান
+problem_body	অ্যাপটি কোথায় ব্যর্থ হয়েছে তা রিপোর্টে থাকে। এতে কোনো বার্তা, নাম বা কী নেই।

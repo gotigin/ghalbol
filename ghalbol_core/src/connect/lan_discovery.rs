@@ -72,6 +72,16 @@ impl LanDiscovery {
         Ok(())
     }
 
+    /// Take back what [`Self::publish_listener`] announced.
+    pub fn withdraw_listener(&self, identity_wire: &str) -> Result<(), String> {
+        let wire = crate::public_key_util::normalize_contact_identity_wire(identity_wire)?;
+        let idc = identity_commitment_hex(&wire)?;
+        self.daemon
+            .unregister(&format!("{idc}.{CONNECT_MDNS_SERVICE}"))
+            .map(|_| ())
+            .map_err(|e| format!("mdns unregister: {e}"))
+    }
+
     /// Drain pending mDNS events into connect-layer discovery events (non-blocking).
     pub fn drain_events(&self) -> Vec<LanDiscoveryEvent> {
         let mut out = Vec::new();

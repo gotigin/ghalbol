@@ -97,6 +97,7 @@ hide	Ukryj
 unlock_with_biometrics	Odblokuj biometrią
 forgot_password	Nie pamiętasz hasła?
 delete_identity	Usuń tożsamość z tego urządzenia
+delete_identity_warning	To usunie Twoją tożsamość z tego urządzenia. Bez klucza prywatnego i jego algorytmu Twoich wiadomości i kontaktów nigdy więcej nie da się otworzyć. Najpierw zapisz klucz i algorytm.
 import_keystore_backup	Importuj kopię magazynu kluczy
 import_backup_body	Wklej cały JSON magazynu kluczy (plik zapisany jako ghalbol-keystore.json). Użyj tego samego hasła aplikacji, które wpisujesz na ekranie odblokowania.
 import	Importuj
@@ -259,6 +260,7 @@ msg_password_changed	Hasło zmienione. Wyeksportuj nową kopię zapasową. Stars
 msg_enter_current_and_new	Wpisz obecne hasło i nowe hasło.
 msg_passwords_do_not_match	Nowe hasło i potwierdzenie nie są takie same.
 msg_choose_different_password	Wybierz inne hasło.
+msg_password_advice	Użyj co najmniej 8 znaków. Kilka niepowiązanych słów łatwo zapamiętać, a trudno odgadnąć.
 msg_still_changing_password	Nadal zmienianie hasła…
 msg_unlock_to_send	Odblokuj, aby wysyłać wiadomości.
 msg_unlock_app_to_send	Odblokuj aplikację, aby wysyłać wiadomości.
@@ -385,4 +387,33 @@ msg_call_video	Połączenie wideo
 msg_call_missed_voice	Nieodebrane połączenie głosowe
 msg_call_missed_video	Nieodebrane połączenie wideo
 msg_call_cancelled	{kind} · anulowane
+msg_call_no_answer	{kind} · brak odpowiedzi
+msg_call_declined	{kind} · odrzucone
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Dzisiaj
+day_yesterday	Wczoraj
+
+# ——— Options for a message ———
+reply	Odpowiedz
+copy	Kopiuj
+pin	Przypnij
+unpin	Odepnij
+delete_for_me	Usuń u mnie
+delete_for_everyone	Usuń u wszystkich
+msg_preview_deleted	Ta wiadomość została usunięta
+saved_not_encrypted	Zapisana kopia nie jest zaszyfrowana.
+hide_address	Ukryj mój adres
+hide_address_warning	To wyłącza połączenia bezpośrednie (p2p). Połączenia idą przez nasz serwer, więc mogą być wolniejsze. Pozostają zaszyfrowane.
+
+# ——— Terms, help, reports ———
+terms_agree	Kontynuując, akceptujesz warunki korzystania i politykę prywatności.
+terms	Warunki korzystania
+privacy	Polityka prywatności
+help	Pomoc
+licences	Licencje open source
+report	Zgłoś
+report_body	Napisz na {email}, co się stało. Możesz też zablokować tę osobę.
+problem_nav	Ghal Bol napotkał problem — wyślij raport
+problem_body	Raport mówi, w którym miejscu aplikacja zawiodła. Nie zawiera wiadomości, imion ani kluczy.

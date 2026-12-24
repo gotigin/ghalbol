@@ -97,6 +97,7 @@ hide	Skrýt
 unlock_with_biometrics	Odemknout biometrikou
 forgot_password	Zapomněli jste heslo?
 delete_identity	Smazat identitu z tohoto zařízení
+delete_identity_warning	Tím smažete svou identitu z tohoto zařízení. Bez soukromého klíče a jeho algoritmu už vaše zprávy a kontakty nikdy nepůjde otevřít. Nejprve si uložte klíč a algoritmus.
 import_keystore_backup	Importovat zálohu úložiště klíčů
 import_backup_body	Vložte celý JSON úložiště klíčů (soubor uložený jako ghalbol-keystore.json). Použijte stejné heslo aplikace, které zadáváte na obrazovce odemknutí.
 import	Importovat
@@ -259,6 +260,7 @@ msg_password_changed	Heslo změněno. Exportujte novou zálohu. Starší zálohy
 msg_enter_current_and_new	Zadejte současné heslo a nové heslo.
 msg_passwords_do_not_match	Nové heslo a potvrzení se neshodují.
 msg_choose_different_password	Zvolte jiné heslo.
+msg_password_advice	Použijte aspoň 8 znaků. Několik nesouvisejících slov se snadno pamatuje a těžko uhodne.
 msg_still_changing_password	Heslo se stále mění…
 msg_unlock_to_send	Pro odesílání zpráv odemkněte.
 msg_unlock_app_to_send	Pro odesílání zpráv odemkněte aplikaci.
@@ -385,4 +387,33 @@ msg_call_video	Videohovor
 msg_call_missed_voice	Zmeškaný hlasový hovor
 msg_call_missed_video	Zmeškaný videohovor
 msg_call_cancelled	{kind} · zrušený
+msg_call_no_answer	{kind} · bez odpovědi
+msg_call_declined	{kind} · odmítnutý
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Dnes
+day_yesterday	Včera
+
+# ——— Options for a message ———
+reply	Odpovědět
+copy	Kopírovat
+pin	Připnout
+unpin	Odepnout
+delete_for_me	Smazat u mě
+delete_for_everyone	Smazat u všech
+msg_preview_deleted	Tato zpráva byla smazána
+saved_not_encrypted	Uložená kopie není šifrovaná.
+hide_address	Skrýt moji adresu
+hide_address_warning	Tím se vypnou přímé (p2p) hovory. Hovory jdou přes náš server, takže mohou být pomalejší. Zůstávají šifrované.
+
+# ——— Terms, help, reports ———
+terms_agree	Pokračováním přijímáte podmínky použití a zásady ochrany soukromí.
+terms	Podmínky použití
+privacy	Zásady ochrany soukromí
+help	Nápověda
+licences	Licence otevřeného softwaru
+report	Nahlásit
+report_body	Napište na {email}, co se stalo. Tuto osobu můžete také zablokovat.
+problem_nav	Ghal Bol měl problém — odeslat hlášení
+problem_body	Hlášení říká, kde aplikace selhala. Neobsahuje zprávy, jména ani klíče.

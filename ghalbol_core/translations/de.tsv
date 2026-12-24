@@ -91,6 +91,7 @@ hide	Ausblenden
 unlock_with_biometrics	Mit Biometrie entsperren
 forgot_password	Passwort vergessen?
 delete_identity	Identität auf diesem Gerät löschen
+delete_identity_warning	Damit wird Ihre Identität von diesem Gerät gelöscht. Ohne Ihren privaten Schlüssel und seinen Algorithmus lassen sich Ihre Nachrichten und Kontakte nie wieder öffnen. Sichern Sie zuerst Schlüssel und Algorithmus.
 import_keystore_backup	Sicherung des Schlüsselspeichers importieren
 import_backup_body	Fügen Sie das vollständige JSON des Schlüsselspeichers ein (die als ghalbol-keystore.json gespeicherte Datei). Verwenden Sie dasselbe App-Passwort wie beim Entsperren.
 import	Importieren
@@ -241,6 +242,7 @@ msg_password_changed	Passwort geändert. Exportieren Sie eine neue Sicherung. Ä
 msg_enter_current_and_new	Geben Sie das aktuelle und ein neues Passwort ein.
 msg_passwords_do_not_match	Neues Passwort und Bestätigung stimmen nicht überein.
 msg_choose_different_password	Wählen Sie ein anderes Passwort.
+msg_password_advice	Mindestens 8 Zeichen verwenden. Einige Wörter ohne Zusammenhang sind leicht zu merken und schwer zu erraten.
 msg_still_changing_password	Passwort wird noch geändert…
 msg_unlock_to_send	Entsperren Sie, um Nachrichten zu senden.
 msg_unlock_app_to_send	Entsperren Sie die App, um Nachrichten zu senden.
@@ -365,4 +367,31 @@ msg_call_video	Videoanruf
 msg_call_missed_voice	Verpasster Sprachanruf
 msg_call_missed_video	Verpasster Videoanruf
 msg_call_cancelled	{kind} · abgebrochen
+msg_call_no_answer	{kind} · keine Antwort
+msg_call_declined	{kind} · abgelehnt
 msg_call_duration	{kind} · {time}
+day_today	Heute
+day_yesterday	Gestern
+
+# ——— Options for a message ———
+reply	Antworten
+copy	Kopieren
+pin	Anheften
+unpin	Lösen
+delete_for_me	Für mich löschen
+delete_for_everyone	Für alle löschen
+msg_preview_deleted	Diese Nachricht wurde gelöscht
+saved_not_encrypted	Die gespeicherte Kopie ist nicht verschlüsselt.
+hide_address	Meine Adresse verbergen
+hide_address_warning	Das schaltet direkte Anrufe (p2p) aus. Anrufe laufen über unseren Server und können daher langsamer sein. Sie bleiben verschlüsselt.
+
+# ——— Terms, help, reports ———
+terms_agree	Wenn Sie fortfahren, akzeptieren Sie die Nutzungsbedingungen und die Datenschutzerklärung.
+terms	Nutzungsbedingungen
+privacy	Datenschutzerklärung
+help	Hilfe
+licences	Open-Source-Lizenzen
+report	Melden
+report_body	Schreiben Sie an {email}, was passiert ist. Sie können die Person auch blockieren.
+problem_nav	Ghal Bol hatte ein Problem — Bericht senden
+problem_body	Der Bericht sagt, wo die App versagt hat. Er enthält keine Nachrichten, Namen oder Schlüssel.

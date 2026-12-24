@@ -97,6 +97,7 @@ hide	Skjul
 unlock_with_biometrics	Lås opp med biometri
 forgot_password	Glemt passordet?
 delete_identity	Slett identiteten på denne enheten
+delete_identity_warning	Dette sletter identiteten din fra denne enheten. Uten den private nøkkelen og algoritmen kan meldingene og kontaktene dine aldri åpnes igjen. Lagre nøkkelen og algoritmen først.
 import_keystore_backup	Importer sikkerhetskopi av nøkkellager
 import_backup_body	Lim inn hele JSON-innholdet i nøkkellageret (filen lagret som ghalbol-keystore.json). Bruk det samme app-passordet som du skriver inn på opplåsingsskjermen.
 import	Importer
@@ -259,6 +260,7 @@ msg_password_changed	Passordet er endret. Eksporter en ny sikkerhetskopi. Eldre 
 msg_enter_current_and_new	Skriv inn nåværende passord og et nytt passord.
 msg_passwords_do_not_match	Det nye passordet og bekreftelsen er ikke like.
 msg_choose_different_password	Velg et annet passord.
+msg_password_advice	Bruk minst 8 tegn. Noen få ord uten sammenheng er lette å huske og vanskelige å gjette.
 msg_still_changing_password	Endrer fortsatt passord…
 msg_unlock_to_send	Lås opp for å sende meldinger.
 msg_unlock_app_to_send	Lås opp appen for å sende meldinger.
@@ -385,4 +387,33 @@ msg_call_video	Videoanrop
 msg_call_missed_voice	Tapt taleanrop
 msg_call_missed_video	Tapt videoanrop
 msg_call_cancelled	{kind} · avbrutt
+msg_call_no_answer	{kind} · ikke svar
+msg_call_declined	{kind} · avvist
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	I dag
+day_yesterday	I går
+
+# ——— Options for a message ———
+reply	Svar
+copy	Kopier
+pin	Fest
+unpin	Løsne
+delete_for_me	Slett for meg
+delete_for_everyone	Slett for alle
+msg_preview_deleted	Denne meldingen ble slettet
+saved_not_encrypted	Den lagrede kopien er ikke kryptert.
+hide_address	Skjul adressen min
+hide_address_warning	Dette slår av direkte (p2p) samtaler. Samtaler går gjennom serveren vår og kan derfor være tregere. De forblir kryptert.
+
+# ——— Terms, help, reports ———
+terms_agree	Ved å fortsette godtar du bruksvilkårene og personvernerklæringen.
+terms	Bruksvilkår
+privacy	Personvernerklæring
+help	Hjelp
+licences	Lisenser for åpen kildekode
+report	Rapporter
+report_body	Skriv til {email} hva som skjedde. Du kan også blokkere personen.
+problem_nav	Ghal Bol hadde et problem — send en rapport
+problem_body	Rapporten sier hvor appen sviktet. Den inneholder ingen meldinger, navn eller nøkler.

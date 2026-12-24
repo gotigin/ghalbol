@@ -18,11 +18,17 @@ const PAYLOAD_TYPE: u8 = 111;
 const MAX_PACKETS: usize = 50;
 /// NetEq hands out 10 ms at a time.
 const CHUNK: usize = FRAME_SAMPLES / 2;
+/// A counter this far ahead comes from a new sender ([`super::first_counter`]), not from losses.
+const NEW_SENDER: u64 = 1 << 31;
+/// Frames of a new sender that may arrive after a later one.
+const REORDER_ROOM: u64 = 8;
 
 pub struct VoiceReceiver {
     neteq: NetEq,
     clock: Arc<dyn Clock>,
     seen: SeenWindow,
+    /// Taken from the peer's counters to get the numbers NetEq and `seen` work with.
+    shift: u64,
     chunk: AudioFrame,
 }
 
@@ -47,6 +53,7 @@ impl VoiceReceiver {
             neteq,
             clock,
             seen: SeenWindow::default(),
+            shift: 0,
             chunk: AudioFrame::new(),
         })
     }
@@ -54,18 +61,28 @@ impl VoiceReceiver {
     /// Take in one received frame. Copies of a frame already taken in are ignored: the direct path
     /// sends every packet twice, and counting the second one would make the network look slow.
     pub fn push(&mut self, frame: &MediaFrame) -> Result<(), NetEqError> {
-        if !self.seen.insert(frame.seq) {
+        let Some(number) = self.number(frame.seq).filter(|&n| self.seen.insert(n)) else {
             return Ok(());
-        }
+        };
         let header = RtpHeader {
             marker_bit: false,
             payload_type: PAYLOAD_TYPE,
-            sequence_number: frame.seq as u16,
-            timestamp: (frame.seq as u32).wrapping_mul(FRAME_SAMPLES as u32),
+            sequence_number: number as u16,
+            timestamp: (number as u32).wrapping_mul(FRAME_SAMPLES as u32),
             ssrc: 1,
         };
         let info = RtpPacketInfo::new(&header, Some(self.clock.current_time_us()));
         self.neteq.insert_packet(&header, &frame.payload, info)
+    }
+
+    /// The frame's place in the voice stream. NetEq keeps 16 bits of it and would take a new sender's
+    /// frames for old ones, so they go on from the last. `None`: from an earlier sender.
+    fn number(&mut self, counter: u64) -> Option<u64> {
+        let newest = self.seen.newest;
+        if newest.is_none_or(|n| counter.saturating_sub(n + self.shift) >= NEW_SENDER) {
+            self.shift = counter.saturating_sub(newest.unwrap_or(0) + REORDER_ROOM);
+        }
+        counter.checked_sub(self.shift)
     }
 
     /// The next 20 ms for the speaker.
@@ -85,11 +102,12 @@ impl VoiceReceiver {
         let stats = self.neteq.lifetime_statistics();
         let per_ms = u64::from(SAMPLE_RATE_HZ) / 1000;
         format!(
-            "voice in: {} frames, {} missing, {} came twice, buffer_ms={} concealed_ms={} concealed_times={} breaks={}",
+            "voice in: {} frames, {} missing, {} came twice, buffer_ms={} target_ms={} concealed_ms={} concealed_times={} breaks={}",
             self.seen.frames,
             self.seen.missing(),
             self.seen.repeats,
             self.neteq.operations_and_state().current_buffer_size_ms,
+            self.neteq.target_delay_ms(),
             stats.concealed_samples / per_ms,
             stats.concealment_events,
             stats.interruption_count,
@@ -365,6 +383,26 @@ mod tests {
         }
         rig.steady(5_000, 50);
         assert!(rig.tick());
+    }
+
+    #[test]
+    fn voice_goes_on_with_a_new_sender() {
+        let mut rig = Rig::new();
+        let first = 7 << 40;
+        rig.steady(first, 500);
+        let second = first + (1 << 32);
+        // Its first two frames arrive in the wrong order.
+        rig.push(second + 1);
+        rig.push(second);
+        rig.steady(second + 2, 50);
+        assert!(rig.tick());
+        assert_eq!(rig.rx.seen.frames, 552);
+        assert!(rig.rx.seen.missing() < REORDER_ROOM);
+        // The earlier sender's frames do not play again.
+        for seq in first + 400..first + 500 {
+            rig.push(seq);
+        }
+        assert_eq!(rig.rx.seen.frames, 552);
     }
 
     #[test]

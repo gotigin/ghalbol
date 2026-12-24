@@ -133,6 +133,8 @@ fn messages_match_their_keys_and_carry_values() {
     assert_eq!(message_key("Voice call · Alice · End-to-end encrypted").unwrap().0, "msg_banner_voice");
     assert_eq!(message_key("Voice call · 1:05").unwrap().0, "msg_call_duration");
     assert_eq!(message_key("Missed Video call").unwrap().0, "msg_call_missed_video");
+    assert_eq!(message_key("Video call · no answer").unwrap().0, "msg_call_no_answer");
+    assert_eq!(message_key("Voice call · declined").unwrap().0, "msg_call_declined");
     assert!(message_key("hello there").is_none());
 }
 

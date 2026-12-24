@@ -108,6 +108,24 @@ pub(crate) fn len(cfg: &StorageConfig, path: &str) -> Option<u64> {
     file_len(Path::new(path.trim()))
 }
 
+/// Remove a file of the app's own store. A file the person sent from elsewhere is theirs: left alone.
+pub(crate) fn remove(cfg: &StorageConfig, path: &str) -> Result<(), String> {
+    let Some(name) = own_name(cfg, path) else {
+        return Ok(());
+    };
+    let key = local_store::current_key().map_err(|e| e.to_string())?;
+    let sealed = sealed_path(cfg, &key, &name)?;
+    // Not encrypted yet, from an earlier version. A path in another folder is not ours to remove.
+    let plain = store_relative_name(cfg, path).map(|_| PathBuf::from(path.trim()));
+    for file in std::iter::once(sealed).chain(plain) {
+        match fs::remove_file(&file) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e.to_string()),
+            _ => {}
+        }
+    }
+    Ok(())
+}
+
 /// Encrypt one file of an earlier version, check that it reads back, then remove the original.
 /// Repeating it after a crash is safe.
 pub(crate) fn seal_plain_file(cfg: &StorageConfig, key: &StoreKey, path: &Path) -> Result<(), String> {

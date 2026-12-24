@@ -42,10 +42,11 @@ script_mod! {
         meetei := FontMember{res: crate_resource("self:resources/fonts/NotoSansMeeteiMayek-Regular.ttf") asc: 0.0 desc: 0.0}
         olchiki := FontMember{res: crate_resource("self:resources/fonts/NotoSansOlChiki-Regular.ttf") asc: 0.0 desc: 0.0}
         chinese := FontMember{res: crate_resource("makepad_widgets:resources/LXGWWenKaiRegular.ttf") asc: 0.0 desc: 0.0}
+        // Before the icons, which have one-coloured shapes for many emoji.
+        emoji := FontMember{res: crate_resource("makepad_widgets:resources/NotoColorEmoji.ttf") asc: 0.0 desc: 0.0}
         // Packaged via International + font_assets (not self: copy — that was
         // missing from the APK and made every toolbar glyph a box).
         icons := FontMember{res: crate_resource("makepad_widgets:resources/fa-solid-900.ttf") asc: 0.0 desc: 0.0}
-        emoji := FontMember{res: crate_resource("makepad_widgets:resources/NotoColorEmoji.ttf") asc: 0.0 desc: 0.0}
     }
     let WorldFontsBold = FontFamily{
         latin := FontMember{res: crate_resource("self:resources/fonts/NotoSans-Regular.ttf") asc: -0.1 desc: 0.0}
@@ -73,8 +74,8 @@ script_mod! {
         meetei := FontMember{res: crate_resource("self:resources/fonts/NotoSansMeeteiMayek-Regular.ttf") asc: 0.0 desc: 0.0}
         olchiki := FontMember{res: crate_resource("self:resources/fonts/NotoSansOlChiki-Regular.ttf") asc: 0.0 desc: 0.0}
         chinese := FontMember{res: crate_resource("makepad_widgets:resources/LXGWWenKaiBold.ttf") asc: 0.0 desc: 0.0}
-        icons := FontMember{res: crate_resource("makepad_widgets:resources/fa-solid-900.ttf") asc: 0.0 desc: 0.0}
         emoji := FontMember{res: crate_resource("makepad_widgets:resources/NotoColorEmoji.ttf") asc: 0.0 desc: 0.0}
+        icons := FontMember{res: crate_resource("makepad_widgets:resources/fa-solid-900.ttf") asc: 0.0 desc: 0.0}
     }
     mod.theme.font_regular.font_family = WorldFonts
     mod.theme.font_label.font_family = WorldFonts
@@ -212,6 +213,16 @@ script_mod! {
         spacing: 10
     }
     // Navigate elsewhere (hub destination) — never filled primary.
+    // A page on the web, beside other text: no box, the colour says it can be tapped.
+    let LinkBtn = Quiet{
+        padding: Inset{left: 8. right: 8. top: 12. bottom: 12.}
+        draw_bg.border_size: 0.0
+        draw_bg.color: #EEF2F8
+        draw_bg.color_focus: #EEF2F8
+        draw_text.color: #0165C8
+        draw_text.color_hover: #0165C8
+        draw_text.color_down: #0165C8
+    }
     let HubDestBtn = Quiet{
         width: Fill
         height: Fit
@@ -223,6 +234,51 @@ script_mod! {
         label_walk: Walk{width: Fill, height: Fit, margin: Inset{left: 2. right: 2. top: 0. bottom: 0.}}
         draw_text.max_lines: 3
         draw_text.text_overflow: Ellipsis
+        draw_text.text_style.font_size: 14
+    }
+    let Switch = Toggle{
+        width: Fill
+        height: Fit
+        padding: Inset{left: 4. right: 4. top: 12. bottom: 12.}
+        align: Align{x: 0. y: 0.5}
+        label_walk +: {width: Fill margin: Inset{left: 48. right: 2. top: 0. bottom: 0.}}
+        draw_bg +: {
+            size: 24.0
+            border_size: 1.0
+            border_radius: 12.0
+            color: #FFFFFF
+            color_focus: #FFFFFF
+            color_active: #0183FB
+            border_color: #7A8B9C
+            border_color_focus: #0183FB
+            border_color_active: #015CB5
+            mark_color: #5A6B7D
+            mark_color_active: #FFFFFF
+        }
+        draw_text +: {
+            color: #0B1220
+            color_focus: #0B1220
+            color_active: #0B1220
+        }
+        // Makepad's hover colours cover the "on" colour, so a switch just tapped looked off.
+        animator +: {
+            hover: {
+                default: @off
+                off: AnimatorState{
+                    from: {all: Snap}
+                    apply: {draw_bg: {down: 0.0, hover: 0.0} draw_text: {down: 0.0, hover: 0.0}}
+                }
+                on: AnimatorState{
+                    from: {all: Snap}
+                    apply: {draw_bg: {down: 0.0, hover: 0.0} draw_text: {down: 0.0, hover: 0.0}}
+                }
+                down: AnimatorState{
+                    from: {all: Snap}
+                    apply: {draw_bg: {down: 0.0, hover: 0.0} draw_text: {down: 0.0, hover: 0.0}}
+                }
+            }
+        }
+        draw_text.text_style.font_family: WorldFonts
         draw_text.text_style.font_size: 14
     }
     let Field = TextInput{
@@ -339,6 +395,18 @@ script_mod! {
         draw_selection.color_down: #0183FB66
         blink_speed: 0.0
     }
+    // A warning that must be readable in full: wraps the same way as the help texts around it.
+    // Red on every light panel of the app (at least 4.5:1).
+    let WarningText = Selectable{
+        draw_text.color: #C62828
+        draw_text.color_hover: #C62828
+        draw_text.color_focus: #C62828
+        draw_text.color_down: #C62828
+        draw_text.color_empty: #C62828
+        draw_text.color_empty_hover: #C62828
+        draw_text.color_empty_focus: #C62828
+        draw_text.text_style.font_size: 13
+    }
     // Chat text bubble — Label in a rounded box. Deliberately NOT a TextInput:
     // a read-only TextInput takes key focus on the finger-down that starts a
     // scroll, which yanked focus (and the soft keyboard) off the composer and
@@ -353,7 +421,9 @@ script_mod! {
         width: Fit
         height: Fit
         flow: Down
-        spacing: 4
+        // The time sits at the end of the bubble.
+        align: Align{x: 1.0}
+        spacing: 0
         padding: Inset{left: 12. right: 12. top: 8. bottom: 6.}
         margin: Inset{left: 0. right: 0. top: 2. bottom: 2.}
         draw_bg.border_size: 0.0
@@ -364,13 +434,53 @@ script_mod! {
         // Label does nothing. Without them a Fit{max} label is laid out on
         // one line and clipped at the bound — a long message showed only its
         // first few words.
-        body := Label{
+        // Labels break lines only in a wrapping flow.
+        main := View{
             width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-            text: ""
-            draw_text.color: #0B1220
-            draw_text.text_style.font_size: 15
-            max_lines: 48
-            text_overflow: Ellipsis
+            height: Fit
+            flow: Down
+            spacing: 4
+            // The message this one answers.
+            quote := RoundedView{
+                visible: false
+                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                height: Fit
+                flow: Down
+                spacing: 1
+                margin: Inset{left: 0. right: 0. top: 2. bottom: 0.}
+                padding: Inset{left: 10. right: 0. top: 5. bottom: 5.}
+                draw_bg.border_size: 0.0
+                draw_bg.border_radius: 7.0
+                draw_bg.color: #0B122014
+                who := Label{
+                    margin: Inset{left: 0. right: 10.}
+                    width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                    text: ""
+                    draw_text.color: #0B6FD6
+                    draw_text.text_style.font_size: 12
+                    max_lines: 1
+                    text_overflow: Ellipsis
+                }
+                words := Label{
+                    margin: Inset{left: 0. right: 10.}
+                    width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                    flow: Right{wrap: true}
+                    text: ""
+                    draw_text.color: #5A6B7D
+                    draw_text.text_style.font_size: 13
+                    max_lines: 2
+                    text_overflow: Ellipsis
+                }
+            }
+            body := Label{
+                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                flow: Right{wrap: true}
+                text: ""
+                draw_text.color: #0B1220
+                draw_text.text_style.font_size: 15
+                max_lines: 48
+                text_overflow: Ellipsis
+            }
         }
         meta := View{
             width: Fit
@@ -648,6 +758,94 @@ script_mod! {
         draw_text.text_overflow: Ellipsis
         draw_text.text_style.font_size: 14
     }
+    // A photo with its time, in a thin frame.
+    let PhotoBubble = RoundedView{
+        width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+        height: Fit
+        flow: Down
+        align: Align{x: 1.0}
+        spacing: 2
+        padding: 4
+        margin: Inset{left: 0. right: 0. top: 2. bottom: 2.}
+        draw_bg.border_size: 0.0
+        draw_bg.border_radius: 12.0
+        draw_bg.color: #FFFFFF
+        photo := mod.widgets.ChatPhoto{}
+        meta := View{
+            width: Fit
+            height: Fit
+            flow: Right
+            spacing: 4
+            align: Align{y: 0.5}
+            padding: Inset{left: 6. right: 6. top: 0. bottom: 2.}
+            caption := Label{
+                width: Fit
+                text: ""
+                draw_text.color: #7A8B9C
+                draw_text.text_style.font_size: 11
+                max_lines: 1
+            }
+            tick := Label{
+                width: Fit
+                text: ""
+                draw_text.color: #7A8B9C
+                draw_text.text_style.font_size: 12
+                draw_text.text_style.font_family: WorldFonts
+            }
+        }
+    }
+    // What both people think of the message above; it touches that bubble.
+    // Rows of `chat_log`. A render reuses the row drawn at the same place before, and what the new
+    // one does not name keeps its old value: every kind of row names all of its layout.
+    let ReactionRow = View{
+        width: Fill
+        height: Fit
+        flow: Right
+        align: Align{x: 0.0}
+        margin: Inset{left: 0. right: 0. top: -22. bottom: 0.}
+        padding: Inset{left: 18. right: 18. top: 0. bottom: 0.}
+        chip := RoundedView{
+            width: Fit
+            height: Fit
+            padding: Inset{left: 8. right: 8. top: 3. bottom: 3.}
+            draw_bg.border_size: 1.0
+            draw_bg.border_color: #DCE4F0
+            draw_bg.border_radius: 11.0
+            draw_bg.color: #FFFFFF
+            faces := Label{
+                width: Fit
+                text: ""
+                draw_text.color: #5A6B7D
+                draw_text.text_style.font_size: 13
+                draw_text.text_style.font_family: WorldFonts
+                max_lines: 1
+            }
+        }
+    }
+    // Day separator between messages.
+    let DayMark = View{
+        width: Fill
+        height: Fit
+        flow: Right
+        align: Align{x: 0.5}
+        margin: 0
+        padding: 0
+        chip := RoundedView{
+            width: Fit
+            height: Fit
+            padding: Inset{left: 12. right: 12. top: 5. bottom: 5.}
+            draw_bg.border_size: 0.0
+            draw_bg.border_radius: 10.0
+            draw_bg.color: #F7F3EC
+            name := Label{
+                width: Fit
+                text: ""
+                draw_text.color: #5A6B7D
+                draw_text.text_style.font_size: 12
+                max_lines: 1
+            }
+        }
+    }
     // Bounded by its row (Base.Line), like TextBubble's body.
     let Bubble = Quiet{
         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
@@ -742,12 +940,18 @@ script_mod! {
     mod.widgets.StackStopBtn = StackStopBtn
     mod.widgets.ActionStack = ActionStack
     mod.widgets.HubDestBtn = HubDestBtn
+    mod.widgets.LinkBtn = LinkBtn
+    mod.widgets.Switch = Switch
+    mod.widgets.WarningText = WarningText
     mod.widgets.Field = Field
     mod.widgets.IconBtn = IconBtn
     mod.widgets.IconGo = IconGo
     mod.widgets.CallTool = CallTool
     mod.widgets.Selectable = Selectable
     mod.widgets.TextBubble = TextBubble
+    mod.widgets.DayMark = DayMark
+    mod.widgets.ReactionRow = ReactionRow
+    mod.widgets.PhotoBubble = PhotoBubble
     mod.widgets.Panel = Panel
     mod.widgets.Bar = Bar
     mod.widgets.RailTab = RailTab

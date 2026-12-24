@@ -53,12 +53,17 @@ const RETRY_FIRST: Duration = Duration::from_secs(2);
 const RETRY_MAX: Duration = Duration::from_secs(20);
 /// While waiting for the next attempt, look this often whether our network has changed.
 const NETWORK_CHECK: Duration = Duration::from_secs(1);
+/// During an attempt, look this often whether the peer may still see our address.
+const ALLOWED_CHECK: Duration = Duration::from_secs(1);
 /// Addresses tried for one peer, including those its probes come from.
 const MAX_CANDIDATES: usize = 32;
 /// Without any packet for this long, media tries the way through the server. Voice packets and
 /// keep-alives normally arrive all the time.
 const SILENT_AFTER: Duration = Duration::from_millis(1_500);
 const STATS_PERIOD: Duration = Duration::from_secs(10);
+/// After a network change QUIC moves the connecting side's path by itself. It cannot when the new
+/// network has no address of the kind in use (IPv6 or IPv4): then a new attempt is needed.
+const MOVE_LIMIT: Duration = Duration::from_secs(3);
 /// How often the path is looked at.
 const TICK: Duration = Duration::from_millis(100);
 /// How far back the older voice copy may lie, in packets of 20 ms. The listener's sound is delayed
@@ -276,6 +281,9 @@ pub struct CallHooks {
     /// A sealed packet arrived (`true`: video).
     pub deliver: Arc<dyn Fn(bool, Vec<u8>) + Send + Sync>,
     pub ended: Box<dyn Fn() -> bool + Send + Sync>,
+    /// The peer may see our address ([`crate::address_privacy`]). Once this is false, the call
+    /// stays on the connect session until its end.
+    pub allowed: Box<dyn Fn() -> bool + Send + Sync>,
     /// The other side closed the path because the call is over.
     pub peer_ended: Box<dyn Fn() + Send + Sync>,
 }
@@ -300,9 +308,23 @@ pub async fn run(hooks: CallHooks) {
     let mut attempt = 0;
     let mut retry = RETRY_FIRST;
     while !(hooks.ended)() {
+        if !(hooks.allowed)() {
+            native_log::info(
+                "call_direct",
+                format!("call_id={} stays on the connect session", hooks.call_id),
+            );
+            break;
+        }
         attempt = peer_attempt(&offers).max(attempt + 1);
         let started = Instant::now();
-        let outcome = run_attempt(&hooks, attempt, &mut offers).await;
+        // Dropping the attempt closes its socket and connection.
+        let outcome = tokio::select! {
+            o = run_attempt(&hooks, attempt, &mut offers) => o,
+            () = until_not_allowed(&hooks) => {
+                set_link(&hooks.call_id, None);
+                continue;
+            }
+        };
         set_link(&hooks.call_id, None);
         match outcome {
             Ok(End::Call) => break,
@@ -338,6 +360,12 @@ pub async fn run(hooks: CallHooks) {
     }
     if let Ok(mut g) = slots().lock() {
         g.remove(&hooks.call_id);
+    }
+}
+
+async fn until_not_allowed(hooks: &CallHooks) {
+    while (hooks.allowed)() {
+        tokio::time::sleep(ALLOWED_CHECK).await;
     }
 }
 
@@ -450,7 +478,7 @@ async fn receive(
     port: u16,
 ) -> Result<End, String> {
     let conn = &link.conn;
-    let our_addrs = local_addrs(port);
+    let mut network = WorkingNetwork::new(local_addrs(port));
     let mut heard = conn.stats().udp_rx.datagrams;
     let mut heard_at = Instant::now();
     let mut tick = tokio::time::interval(TICK);
@@ -496,6 +524,9 @@ async fn receive(
                 if now_heard != heard {
                     heard = now_heard;
                     heard_at = Instant::now();
+                    if network.seen_at.elapsed() >= NETWORK_CHECK {
+                        network.heard(local_addrs(port));
+                    }
                 }
                 let silent = heard_at.elapsed() > SILENT_AFTER;
                 if link.silent.swap(silent, Ordering::Relaxed) != silent {
@@ -506,11 +537,9 @@ async fn receive(
                 }
                 // The peer follows the connecting side to a new address by itself (QUIC
                 // migration). The other side has to tell its new one.
-                if silent && !hooks.connects {
-                    let now = local_addrs(port);
-                    if !now.is_empty() && now != our_addrs {
-                        return Err("own network changed".into());
-                    }
+                let limit = if hooks.connects { MOVE_LIMIT } else { SILENT_AFTER };
+                if heard_at.elapsed() > limit && network.changed_to(&local_addrs(port)) {
+                    return Err("own network changed".into());
                 }
                 if stats_at.elapsed() >= STATS_PERIOD {
                     stats_at = Instant::now();
@@ -539,6 +568,33 @@ async fn receive(
             }
             e => Err(format!("path lost: {e}")),
         };
+    }
+}
+
+/// The addresses this device had while packets still arrived. A call may have changed networks
+/// before without losing its path, so those from its start say nothing.
+struct WorkingNetwork {
+    worked: Vec<SocketAddr>,
+    seen: Vec<SocketAddr>,
+    seen_at: Instant,
+}
+
+impl WorkingNetwork {
+    fn new(now: Vec<SocketAddr>) -> Self {
+        Self { worked: now.clone(), seen: now, seen_at: Instant::now() }
+    }
+
+    /// Packets have arrived since the last look. The change may have come after the last of them,
+    /// so only the addresses of the look before are known to have worked.
+    fn heard(&mut self, now: Vec<SocketAddr>) {
+        self.worked = std::mem::replace(&mut self.seen, now);
+        self.seen_at = Instant::now();
+    }
+
+    /// True when this device is on another network now. Without any network it is not: an attempt
+    /// needs one.
+    fn changed_to(&self, now: &[SocketAddr]) -> bool {
+        !now.is_empty() && now != self.worked
     }
 }
 
@@ -989,6 +1045,23 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_network_change_is_measured_from_the_last_one_that_worked() {
+        let wifi: Vec<SocketAddr> = vec!["192.0.2.7:4000".parse().unwrap()];
+        let mobile: Vec<SocketAddr> = vec!["198.51.100.9:4000".parse().unwrap()];
+        let mut network = WorkingNetwork::new(mobile.clone());
+        // Moved to Wi-Fi and the path came along.
+        network.heard(wifi.clone());
+        network.heard(wifi.clone());
+        assert!(!network.changed_to(&wifi));
+        // Wi-Fi goes: back on the network of the call's start, which is a change all the same.
+        assert!(!network.changed_to(&[]));
+        assert!(network.changed_to(&mobile));
+        // The last packets arrived just before the change, and the look came just after it.
+        network.heard(mobile.clone());
+        assert!(network.changed_to(&mobile));
+    }
+
+    #[test]
     fn voice_datagram_carries_copies_that_fit() {
         let copies = [b"two".to_vec(), b"one".to_vec()];
         let all = [b"one".to_vec(), b"two".to_vec(), b"three".to_vec()];
@@ -1053,6 +1126,46 @@ mod tests {
         let got = usable_addrs(&addrs);
         assert_eq!(got.len(), 2);
         assert_eq!(got[0], "[::ffff:192.168.1.4]:5".parse().unwrap());
+    }
+
+    /// Hooks that only record what would go to the peer.
+    fn quiet_hooks(
+        call_id: &str,
+        allowed: Arc<AtomicBool>,
+        signals: Arc<Mutex<Vec<serde_json::Value>>>,
+    ) -> CallHooks {
+        CallHooks {
+            call_id: call_id.into(),
+            peer: "02".repeat(33),
+            connects: true,
+            key: Box::new(|_| Ok([7u8; 32])),
+            signal: Box::new(move |v| signals.lock().unwrap().push(v)),
+            deliver: Arc::new(|_, _| {}),
+            ended: Box::new(|| false),
+            allowed: Box::new(move || allowed.load(Ordering::Relaxed)),
+            peer_ended: Box::new(|| {}),
+        }
+    }
+
+    #[tokio::test]
+    async fn no_address_leaves_when_it_is_hidden() {
+        let (allowed, signals) = (Arc::new(AtomicBool::new(false)), Arc::default());
+        let run = run(quiet_hooks("hidden-1", allowed, Arc::clone(&signals)));
+        tokio::time::timeout(Duration::from_secs(5), run).await.expect("does not wait for the call to end");
+        assert!(signals.lock().unwrap().is_empty());
+        assert!(slots().lock().unwrap().get("hidden-1").is_none(), "the peer's offers are ignored");
+    }
+
+    #[tokio::test]
+    async fn hiding_the_address_during_a_call_ends_the_attempt() {
+        let (allowed, signals) = (Arc::new(AtomicBool::new(true)), Arc::default());
+        let task = tokio::spawn(run(quiet_hooks("hidden-2", Arc::clone(&allowed), Arc::clone(&signals))));
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        assert!(!task.is_finished());
+        allowed.store(false, Ordering::Relaxed);
+        tokio::time::timeout(Duration::from_secs(5), task).await.expect("stops").unwrap();
+        allowed.store(true, Ordering::Relaxed);
+        assert!(slots().lock().unwrap().get("hidden-2").is_none());
     }
 
     fn loopback(port: u16) -> Vec<SocketAddr> {
@@ -1170,6 +1283,14 @@ mod tests {
         assert_eq!(probe_key(&base, "a", "b"), probe_key(&base, "b", "a"));
         assert_ne!(probe_key(&base, "a", "b"), probe_key(&base, "a", "c"));
         assert_ne!(probe_key(&base, "a", "b"), base);
+    }
+
+    #[test]
+    fn every_attempt_has_its_own_probe_key() {
+        let base = [7u8; 32];
+        let own = || fingerprint(&make_cert().unwrap().0);
+        // Even with the same attempt number and the same offer from the other side.
+        assert_ne!(probe_key(&base, &own(), "peer"), probe_key(&base, &own(), "peer"));
     }
 
     /// One side learns the other's address only from its probes, as behind a router that uses

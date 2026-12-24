@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use x25519_dalek::StaticSecret;
 
+use crate::chat_about::About;
 use crate::identity::same_contact_identity;
 use crate::identity_sign::verify_identity_signature;
 use crate::keystore_v1::DecryptedIdentity;
@@ -110,6 +111,7 @@ pub struct ParsedText {
     pub sender_public_key_hex: String,
     pub created_at_ms: i64,
     pub text: String,
+    pub about: Option<About>,
 }
 
 #[derive(Clone, Debug)]
@@ -163,10 +165,8 @@ pub enum ParsedMsg {
     AttachmentOffer(ParsedAttachmentOffer),
     AvailabilityStatus(ParsedAvailabilityStatus),
     Ack(ParsedAck),
-    TransportKemHello {
-        sender_public_key_hex: String,
-        transport_pk: [u8; 32],
-    },
+    /// The peer is ready. Its key is checked for form only; keys come from the handshake.
+    TransportKemHello,
 }
 
 fn canonical_sign_bytes(env: &MsgEnvelope) -> Result<Vec<u8>, String> {
@@ -204,12 +204,13 @@ pub fn build_text_envelope(
     sender: &DecryptedIdentity,
     recipient_identity_wire: &str,
     text: &str,
+    about: Option<&About>,
     created_at_ms: i64,
     transport: DmSealTransportCtx<'_>,
 ) -> Result<MsgEnvelope, String> {
     let sender_hex = sender.identity_wire();
     let recipient_wire = normalize_contact_identity_wire(recipient_identity_wire)?;
-    let inner = serde_json::json!({ "text": text });
+    let inner = crate::chat_about::text_inner(text, about);
     let inner_bytes = serde_json::to_vec(&inner).map_err(|e| format!("inner json: {e}"))?;
     let sealed = seal_dm_ciphertext_outbound(sender, &recipient_wire, &inner_bytes, transport)?;
     let mut env = MsgEnvelope {
@@ -431,6 +432,7 @@ pub fn parse_envelope_with_transport(
                 sender_public_key_hex: env.sender_public_key_hex.trim().to_string(),
                 created_at_ms: env.created_at_ms,
                 text,
+                about: crate::chat_about::about_of(&v),
             }))
         }
         MsgKind::Voice => {
@@ -578,11 +580,8 @@ pub fn parse_envelope_with_transport(
                 .transport_x25519_hex
                 .as_deref()
                 .ok_or_else(|| "transport kem hello missing transport_x25519_hex".to_string())?;
-            let transport_pk = parse_transport_pubkey_hex(pk_hex)?;
-            Ok(ParsedMsg::TransportKemHello {
-                sender_public_key_hex: env.sender_public_key_hex.trim().to_string(),
-                transport_pk,
-            })
+            parse_transport_pubkey_hex(pk_hex)?;
+            Ok(ParsedMsg::TransportKemHello)
         }
     }
 }
@@ -674,11 +673,13 @@ mod tests {
         let (_ks_a, alice) = create_keystore_v1("pw", None).unwrap();
         let (_ks_b, bob) = create_keystore_v1("pw2", None).unwrap();
         let (sk_a, pk_a, sk_b, pk_b) = transport_pair();
+        let about = About::new(crate::chat_about::AboutKind::Reply, "msg-0");
         let env = build_text_envelope(
             "msg-1",
             &alice,
             &bob.identity_wire(),
             "hello",
+            about.as_ref(),
             1_700_000_000_000,
             DmSealTransportCtx {
                 local_sk: &sk_a,
@@ -696,7 +697,7 @@ mod tests {
         )
         .unwrap();
         match parsed {
-            ParsedMsg::Text(t) => assert_eq!(t.text, "hello"),
+            ParsedMsg::Text(t) => assert_eq!((t.text.as_str(), t.about), ("hello", about)),
             _ => panic!("expected text"),
         }
     }
@@ -815,11 +816,9 @@ mod tests {
         let hello =
             build_transport_kem_hello_envelope("tkem-1", &alice, &bob.identity_wire(), &sk_a, 1)
                 .unwrap();
+        assert_eq!(hello.transport_x25519_hex, Some(hex::encode(pk_a)));
         let parsed_hello = parse_envelope_with_transport(&hello, &bob, None).unwrap();
-        match parsed_hello {
-            ParsedMsg::TransportKemHello { transport_pk, .. } => assert_eq!(transport_pk, pk_a),
-            _ => panic!("expected transport hello"),
-        }
+        assert!(matches!(parsed_hello, ParsedMsg::TransportKemHello));
 
         let open_b = DmOpenTransportCtx {
             local_sk: &sk_b,
@@ -831,6 +830,7 @@ mod tests {
             &alice,
             &bob.identity_wire(),
             "transport-v2",
+            None,
             3,
             DmSealTransportCtx {
                 local_sk: &sk_a,
@@ -861,6 +861,7 @@ mod tests {
                 &alice,
                 &bob.identity_wire(),
                 "latency-canary",
+                None,
                 1_700_000_000_000 + i,
                 DmSealTransportCtx {
                     local_sk: &sk_a,

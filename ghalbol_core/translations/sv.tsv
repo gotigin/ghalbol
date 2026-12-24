@@ -97,6 +97,7 @@ hide	Dölj
 unlock_with_biometrics	Lås upp med biometri
 forgot_password	Glömt lösenordet?
 delete_identity	Radera identiteten på den här enheten
+delete_identity_warning	Detta raderar din identitet från den här enheten. Utan din privata nyckel och dess algoritm kan dina meddelanden och kontakter aldrig öppnas igen. Spara först nyckeln och algoritmen.
 import_keystore_backup	Importera säkerhetskopia av nyckellager
 import_backup_body	Klistra in hela nyckellagrets JSON (filen sparad som ghalbol-keystore.json). Använd samma applösenord som du anger på upplåsningsskärmen.
 import	Importera
@@ -259,6 +260,7 @@ msg_password_changed	Lösenordet har bytts. Exportera en ny säkerhetskopia. Äl
 msg_enter_current_and_new	Ange nuvarande lösenord och ett nytt lösenord.
 msg_passwords_do_not_match	Det nya lösenordet och bekräftelsen stämmer inte överens.
 msg_choose_different_password	Välj ett annat lösenord.
+msg_password_advice	Använd minst 8 tecken. Några ord utan samband är lätta att komma ihåg och svåra att gissa.
 msg_still_changing_password	Byter fortfarande lösenord…
 msg_unlock_to_send	Lås upp för att skicka meddelanden.
 msg_unlock_app_to_send	Lås upp appen för att skicka meddelanden.
@@ -385,4 +387,33 @@ msg_call_video	Videosamtal
 msg_call_missed_voice	Missat röstsamtal
 msg_call_missed_video	Missat videosamtal
 msg_call_cancelled	{kind} · avbrutet
+msg_call_no_answer	{kind} · inget svar
+msg_call_declined	{kind} · avvisat
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	I dag
+day_yesterday	I går
+
+# ——— Options for a message ———
+reply	Svara
+copy	Kopiera
+pin	Fäst
+unpin	Lossa
+delete_for_me	Radera för mig
+delete_for_everyone	Radera för alla
+msg_preview_deleted	Det här meddelandet raderades
+saved_not_encrypted	Den sparade kopian är inte krypterad.
+hide_address	Dölj min adress
+hide_address_warning	Detta stänger av direkta (p2p) samtal. Samtal går via vår server och kan därför vara långsammare. De förblir krypterade.
+
+# ——— Terms, help, reports ———
+terms_agree	Genom att fortsätta godkänner du användarvillkoren och integritetspolicyn.
+terms	Användarvillkor
+privacy	Integritetspolicy
+help	Hjälp
+licences	Licenser för öppen källkod
+report	Anmäl
+report_body	Skriv till {email} vad som hände. Du kan också blockera personen.
+problem_nav	Ghal Bol hade ett problem — skicka en rapport
+problem_body	Rapporten säger var appen misslyckades. Den innehåller inga meddelanden, namn eller nycklar.

@@ -10,7 +10,7 @@ use super::outbox_acks::{
     send_inbound_read_ack_if_possible,
 };
 use super::peer_session::{
-    SessionWriters, queue_frame_for_peer, queue_mux_for_peer, writer_open_for_peer,
+    SessionWriters, queue_frame_for_peer, queue_mux_for_peer, queue_video_for_peer, writer_open_for_peer,
 };
 use super::prelude::*;
 use super::session::{SessionState, chrono_now_ms};
@@ -73,15 +73,11 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
         return;
     }
     let identity = ctx.session.identity.clone();
-    let peer_transport_pk = ctx
-        .session
-        .peer_transport_pk(env.sender_public_key_hex.trim());
-    let open_transport = peer_transport_pk
-        .as_ref()
-        .map(|peer_pk| DmOpenTransportCtx {
-            local_sk: ctx.session.dm_local_transport_sk(),
-            peer_pk,
-        });
+    let keys = ctx.session.transport_keys(env.sender_public_key_hex.trim());
+    let open_transport = keys.as_ref().map(|k| DmOpenTransportCtx {
+        local_sk: k.local_sk,
+        peer_pk: &k.peer_pk,
+    });
     let parsed = match parse_envelope_with_transport(&env, &identity, open_transport) {
         Ok(p) => p,
         Err(e) => {
@@ -90,24 +86,13 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
         }
     };
     match parsed {
-        ParsedMsg::TransportKemHello {
-            sender_public_key_hex,
-            transport_pk,
-        } => {
-            ctx.session
-                .store_peer_transport_pk(&sender_public_key_hex, transport_pk);
-            super::transport_kem::set_peer_transport_pk(sender_public_key_hex.trim(), transport_pk);
+        ParsedMsg::TransportKemHello => {
             native_log::info(
                 "connect",
-                format!(
-                    "transport kem hello from {} pk stored — flushing deferred",
-                    ctx.peer
-                ),
+                format!("transport kem hello from {} — flushing deferred", ctx.peer),
             );
             // Ensure our hello is on the wire too (initiator often never saw responder hello).
             maybe_send_transport_kem_hello(ctx.session.as_ref(), &ctx.peer, &ctx.writers).await;
-            // Call invite (and sealed chat) wait on peer transport pk. Session-ready
-            // flush often races before inbound hello arrives — re-flush now.
             flush_pending_call_signals(
                 Arc::clone(&ctx.session),
                 Arc::clone(&ctx.writers),
@@ -149,6 +134,7 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                     &ctx.peer,
                     &t.id,
                     &t.text,
+                    t.about.as_ref(),
                     &t.sender_public_key_hex,
                     t.created_at_ms,
                     received_at_ms,
@@ -615,18 +601,14 @@ async fn handle_inbound_call_frame(frame: &[u8], ctx: &WireDispatchCtx) {
         }
     };
     let identity = ctx.session.identity.clone();
-    let peer_transport_pk = ctx
-        .session
-        .peer_transport_pk(env.sender_public_key_hex.trim());
+    let keys = ctx.session.transport_keys(env.sender_public_key_hex.trim());
     let parsed = match parse_call_envelope_with_transport(
         &env,
         &identity,
-        peer_transport_pk
-            .as_ref()
-            .map(|peer_pk| crate::call_sig_v1::CallOpenTransportCtx {
-                local_sk: ctx.session.dm_local_transport_sk(),
-                peer_pk,
-            }),
+        keys.as_ref().map(|k| crate::call_sig_v1::CallOpenTransportCtx {
+            local_sk: k.local_sk,
+            peer_pk: &k.peer_pk,
+        }),
     ) {
         Ok(p) => p,
         Err(e) => {
@@ -653,6 +635,18 @@ async fn handle_inbound_call_frame(frame: &[u8], ctx: &WireDispatchCtx) {
             platform_incoming_call_dismiss();
             return;
         }
+    }
+    // A late end of an earlier call must not end the one that rings or runs now.
+    if matches!(parsed.kind, CallSigKind::Hangup | CallSigKind::Reject)
+        && call_state::peer_in_other_call(&parsed.sender_public_key_hex, &parsed.call_id)
+        && !crate::p2p::call_active::snapshot().is_some_and(|s| s.call_id == parsed.call_id)
+    {
+        native_log::info(
+            "call",
+            format!("ignore {} of an earlier call_id={}", parsed.kind.wire_name(), parsed.call_id),
+        );
+        drop_pending_call_invite(&parsed.call_id);
+        return;
     }
     let invite_video = call_state::invite_payload_wants_video(&parsed.payload);
     // Capture before Hangup/Reject clears peer call state.
@@ -870,12 +864,12 @@ pub(crate) fn build_pending_outbound_frame(
 ) -> Result<Vec<u8>, String> {
     let recipient_wire =
         crate::public_key_util::normalize_contact_identity_wire(&p.recipient_public_key_hex)?;
-    let peer_transport_pk = session
-        .peer_transport_pk(&recipient_wire)
+    let keys = session
+        .transport_keys(&recipient_wire)
         .ok_or_else(|| "transport kem not ready for peer".to_string())?;
     let transport = DmSealTransportCtx {
-        local_sk: session.dm_local_transport_sk(),
-        peer_pk: &peer_transport_pk,
+        local_sk: keys.local_sk,
+        peer_pk: &keys.peer_pk,
     };
     let ts = if p.created_at_ms > 0 {
         p.created_at_ms
@@ -913,11 +907,16 @@ pub(crate) fn build_pending_outbound_frame(
             transport,
         )?
     } else {
+        // The transcript row is the source of truth for what a queued text is about.
+        let about = session.app_namespace.as_deref().and_then(|ns| {
+            crate::dm_transcript_store::outgoing_about(ns, &p.recipient_public_key_hex, &p.message_id)
+        });
         build_text_envelope(
             &p.message_id,
             &session.identity,
             &recipient_wire,
             &p.text,
+            about.as_ref(),
             ts,
             transport,
         )?
@@ -944,12 +943,12 @@ pub(crate) async fn send_availability_status_to_peer(
     updated_at_ms: i64,
 ) -> Result<(), String> {
     let recipient_wire = crate::public_key_util::normalize_contact_identity_wire(peer)?;
-    let peer_transport_pk = session
-        .peer_transport_pk(&recipient_wire)
+    let keys = session
+        .transport_keys(&recipient_wire)
         .ok_or_else(|| "transport kem not ready for peer".to_string())?;
     let transport = DmSealTransportCtx {
-        local_sk: session.dm_local_transport_sk(),
-        peer_pk: &peer_transport_pk,
+        local_sk: keys.local_sk,
+        peer_pk: &keys.peer_pk,
     };
     let env = build_availability_status_envelope(
         &format!(
@@ -1015,12 +1014,12 @@ pub(crate) fn build_call_signal_frame(
     };
     let recipient =
         crate::public_key_util::normalize_contact_identity_wire(&pending.recipient_public_key_hex)?;
-    let peer_pk = session
-        .peer_transport_pk(&recipient)
+    let keys = session
+        .transport_keys(&recipient)
         .ok_or_else(|| "transport kem not ready for peer".to_string())?;
     let transport = CallSealTransportCtx {
-        local_sk: session.dm_local_transport_sk(),
-        peer_pk: &peer_pk,
+        local_sk: keys.local_sk,
+        peer_pk: &keys.peer_pk,
     };
     let env = build_call_envelope(
         &pending.signal_id,
@@ -1058,7 +1057,7 @@ pub(crate) async fn on_session_ready(
     let peer2 = peer.clone();
     tokio::spawn(async move {
         maybe_send_transport_kem_hello(session2.as_ref(), &peer2, &writers2).await;
-        // Identity-derived peer pk is always available; flush invites immediately.
+        // The handshake brought the peer's key; flush invites immediately.
         flush_pending_call_signals(
             Arc::clone(&session2),
             writers2.clone(),
@@ -1125,7 +1124,8 @@ pub(crate) struct CallMediaPumpOutcome {
 /// `header` gives the stream header as it is now: a camera may have been switched since the last
 /// one went out. `header_on_wire` is true when the current connect session
 /// already received it (sent by the caller before this pump). After a gap, the next session gets
-/// the header again before the next media packet.
+/// the header again before the next media packet. `backlog` counts the picture packets that wait
+/// for the session's socket.
 pub(crate) async fn pump_call_media_out(
     mut wire_out_rx: mpsc::Receiver<Vec<u8>>,
     call_id: String,
@@ -1134,6 +1134,7 @@ pub(crate) async fn pump_call_media_out(
     channel: u32,
     header: impl Fn() -> Option<Vec<u8>>,
     mut header_on_wire: bool,
+    backlog: crate::call_video::Backlog,
     stopped: impl Fn() -> bool,
 ) -> CallMediaPumpOutcome {
     let tag = if channel == CHANNEL_CALL_VIDEO {
@@ -1175,7 +1176,12 @@ pub(crate) async fn pump_call_media_out(
                 }
             }
         }
-        match queue_mux_for_peer(&writers, &peer, channel, bytes) {
+        let queued = if video {
+            queue_video_for_peer(&writers, &peer, bytes, &backlog)
+        } else {
+            queue_mux_for_peer(&writers, &peer, channel, bytes)
+        };
+        match queued {
             Ok(()) => {
                 if sent == 0 {
                     native_log::info(
@@ -1306,22 +1312,15 @@ pub(crate) async fn start_call_media_for_peer(
         emit_call_media(&events_tx, &call_id, &pk, "voice_started", None);
         return Ok(());
     }
-    let keys = derive_call_media_keys(session.as_ref(), &pk, &call_id)?;
+    let key = call_key(&session, &pk, &call_id, call_id.clone());
     let local_is_a = crate::call_media::local_is_a(&session.identity.identity_wire(), &pk);
-    let engine = crate::call_media::MediaEngine::new_opus(&keys.frame_key, local_is_a)?;
-    #[cfg(target_os = "android")]
-    let route = (
-        crate::call_media::CallAudioRoute::start(),
-        crate::android_network::CallWifi::hold(),
-    );
-    let mut backend = crate::call_media::default_audio_backend();
-    let audio = backend
-        .start()
-        .map_err(|e| format!("call media: audio start: {e}"))?;
+    let engine = crate::call_media::MediaEngine::new_opus(key, local_is_a)?;
     let controls = crate::call_media::MediaControls::new();
     let (wire_out_tx, wire_out_rx) = mpsc::channel::<Vec<u8>>(256);
-    let (wire_in_tx, wire_in_rx) = mpsc::channel::<Vec<u8>>(256);
+    let (wire_in_tx, mut wire_in_rx) = mpsc::channel::<Vec<u8>>(256);
     session.call_media_register(call_id.clone(), peer.clone(), controls.clone(), wire_in_tx);
+    // Before the tasks below: one of them ends this call when the sound does not start.
+    crate::p2p::call_active::on_voice_start(&call_id, &pk);
     let header = serde_json::to_vec(&CallStreamHeader {
         call_id: call_id.clone(),
         receive_only: false,
@@ -1345,6 +1344,7 @@ pub(crate) async fn start_call_media_for_peer(
             CHANNEL_CALL_AUDIO,
             move || Some(header.clone()),
             header_sent,
+            Default::default(),
             move || stop.is_stopped(),
         )
         .await;
@@ -1385,19 +1385,46 @@ pub(crate) async fn start_call_media_for_peer(
     });
     let session_ctl = controls.clone();
     tokio::spawn(async move {
+        // The sound device may take seconds, and this must not hold up the connect worker. When
+        // it fails, `wire_out_tx` closes here, which ends the call on both sides (see above).
+        let opened = tokio::task::spawn_blocking(|| {
+            #[cfg(target_os = "android")]
+            let route = (
+                crate::call_media::CallAudioRoute::start(),
+                crate::android_network::CallWifi::hold(),
+            );
+            #[cfg(not(target_os = "android"))]
+            let route = ();
+            let mut backend = crate::call_media::default_audio_backend();
+            let audio = backend.start()?;
+            Ok::<_, String>((route, backend, audio))
+        })
+        .await
+        .unwrap_or_else(|e| Err(e.to_string()));
+        let (route, mut backend, audio) = match opened {
+            Ok(opened) => opened,
+            Err(e) => {
+                native_log::warn("call_media", format!("sound start: {e}"));
+                return;
+            }
+        };
+        // What arrived meanwhile is late already.
+        while wire_in_rx.try_recv().is_ok() {}
         crate::call_media::run_media_session(engine, audio, wire_out_tx, wire_in_rx, session_ctl)
             .await;
-        backend.stop();
-        #[cfg(target_os = "android")]
-        drop(route);
+        // Closing the device may take as long.
+        let _ = tokio::task::spawn_blocking(move || {
+            let _route = route;
+            backend.stop();
+        })
+        .await;
     });
     let (quiet_session, quiet_controls) = (Arc::clone(&session), controls.clone());
     let (quiet_call, quiet_pk, quiet_events) = (call_id.clone(), pk.clone(), events_tx.clone());
     tokio::spawn(async move {
-        if peer_went_quiet(&quiet_controls, PEER_QUIET_LIMIT, |quiet| {
-            crate::p2p::call_active::set_quiet(&quiet_call, quiet);
-        })
-        .await {
+        let on_quiet = |silence| crate::p2p::call_active::set_quiet(&quiet_call, silence);
+        let ringing = || call_state::is_dialing(&quiet_call);
+        if peer_went_quiet(&quiet_controls, PEER_QUIET_LIMIT, ringing, on_quiet).await {
             end_call_without_signal(
                 quiet_session.as_ref(),
                 &quiet_call,
@@ -1408,7 +1435,6 @@ pub(crate) async fn start_call_media_for_peer(
         }
     });
     spawn_direct_path(&session, &call_id, &pk, &peer, local_is_a, controls, &events_tx);
-    crate::p2p::call_active::on_voice_start(&call_id, &pk);
     emit_call_media(&events_tx, &call_id, &pk, "voice_started", None);
     Ok(())
 }
@@ -1416,15 +1442,20 @@ pub(crate) async fn start_call_media_for_peer(
 /// How long the peer may be silent before the call ends. A muted peer still sends packets, so
 /// silence means that its app or its network is gone. A short network change must not end the call.
 const PEER_QUIET_LIMIT: Duration = Duration::from_secs(15);
+/// The same for a peer that was never heard, counted from the answer: its sound and the way to it
+/// may need longer to start.
+const PEER_FIRST_LIMIT: Duration = Duration::from_secs(30);
 /// After this much silence the call screen says that it is connecting.
 const PEER_QUIET_NOTICE: Duration = Duration::from_secs(2);
 
-/// Wait until voice packets that were arriving have stopped for `limit` (true), or until the
-/// call's media ends (false). `on_quiet` hears on every tick whether the peer is quiet now.
+/// Wait until voice packets have stopped for `limit`, or none came for [`PEER_FIRST_LIMIT`] after
+/// the answer (true), or until the call's media ends (false). `on_quiet` hears on every tick how
+/// long a peer that was heard before has been quiet.
 async fn peer_went_quiet(
     controls: &crate::call_media::MediaControls,
     limit: Duration,
-    on_quiet: impl Fn(bool),
+    ringing: impl Fn() -> bool,
+    on_quiet: impl Fn(Option<Duration>),
 ) -> bool {
     let mut tick = tokio::time::interval(Duration::from_millis(500));
     tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
@@ -1438,13 +1469,13 @@ async fn peer_went_quiet(
         let now_heard = controls
             .frames_received
             .load(std::sync::atomic::Ordering::Relaxed);
-        if now_heard != heard {
+        if now_heard != heard || (heard == 0 && ringing()) {
             heard = now_heard;
             heard_at = tokio::time::Instant::now();
         }
-        let quiet = if heard > 0 { heard_at.elapsed() } else { Duration::ZERO };
-        on_quiet(quiet >= PEER_QUIET_NOTICE);
-        if quiet >= limit {
+        let quiet = heard_at.elapsed();
+        on_quiet((heard > 0 && quiet >= PEER_QUIET_NOTICE).then_some(quiet));
+        if quiet >= if heard > 0 { limit } else { limit.max(PEER_FIRST_LIMIT) } {
             return true;
         }
     }
@@ -1465,6 +1496,7 @@ fn spawn_direct_path(
     let (rx_session, rx_peer) = (Arc::clone(session), peer.clone());
     let (end_session, end_pk, end_call) = (Arc::clone(session), pk.to_string(), call_id.to_string());
     let end_events = events_tx.clone();
+    let (show_session, show_pk) = (Arc::clone(session), pk.to_string());
     tokio::spawn(crate::call_direct::run(crate::call_direct::CallHooks {
         call_id: call_id.to_string(),
         peer: pk.to_string(),
@@ -1492,6 +1524,7 @@ fn spawn_direct_path(
             }
         }),
         ended: Box::new(move || controls.is_stopped()),
+        allowed: Box::new(move || show_session.may_show_address_to(&show_pk)),
         peer_ended: Box::new(move || {
             // Says the same as the hangup signal, which goes through the server and may come
             // later or, if the app is closing, not at all.
@@ -1538,20 +1571,20 @@ pub(crate) async fn start_call_video_for_peer(
         crate::p2p::call_active::on_video_start(&call_id, &pk, camera_on);
         return Ok(());
     }
-    let video_key_id = format!("{call_id}:video");
-    let keys = derive_call_media_keys(session.as_ref(), &pk, &video_key_id)?;
+    let key = call_key(&session, &pk, &call_id, format!("{call_id}:video"));
     let local_is_a = crate::call_media::local_is_a(&session.identity.identity_wire(), &pk);
     let (enc, dec) = crate::call_video::create_h264_codecs()?;
     let engine = VideoEngine::with_params(
-        &keys.frame_key,
+        key,
         local_is_a,
-        16 * 1024,
+        &call_id,
+        4 * 1024,
         DEFAULT_REASSEMBLY_PENDING,
         DEFAULT_VIDEO_JITTER_MAX,
     );
     let controls = VideoControls::new();
-    let (wire_out_tx, wire_out_rx) = mpsc::channel::<Vec<u8>>(256);
-    let (wire_in_tx, wire_in_rx) = mpsc::channel::<Vec<u8>>(256);
+    let (wire_out_tx, wire_out_rx) = mpsc::channel::<Vec<u8>>(1024);
+    let (wire_in_tx, wire_in_rx) = mpsc::channel::<Vec<u8>>(1024);
     session.call_video_register(call_id.clone(), peer.clone(), controls.clone(), wire_in_tx);
     controls.set_unanswered(call_state::is_dialing(&call_id));
     if camera_enabled {
@@ -1579,6 +1612,7 @@ pub(crate) async fn start_call_video_for_peer(
             CHANNEL_CALL_VIDEO,
             move || Some(header()),
             header_sent,
+            ctl.backlog.clone(),
             move || stop.is_stopped(),
         )
         .await;
@@ -1699,18 +1733,45 @@ fn apply_remote_video_caps(session: &SessionState, call_id: &str, payload: &serd
     let _ = session.call_video_set_remote_max_edge(call_id, edge.max(160));
 }
 
+/// The key for a call's sound or picture. When we call, it is set once the peer has answered: only
+/// then has the current session brought the peer's part, which changes when their app starts again.
+fn call_key(
+    session: &Arc<SessionState>,
+    pk: &str,
+    call_id: &str,
+    key_id: String,
+) -> crate::call_media::CallKey {
+    let key = crate::call_media::CallKey::default();
+    let (session, pk, call_id) = (Arc::clone(session), pk.to_string(), call_id.to_string());
+    let ready = move |key: &crate::call_media::CallKey| {
+        !call_state::is_dialing(&call_id)
+            && derive_call_media_keys(session.as_ref(), &pk, &key_id)
+                .map(|k| key.set(&k.frame_key))
+                .is_ok()
+    };
+    if !ready(&key) {
+        let later = key.clone();
+        tokio::spawn(async move {
+            while !later.is_unused() && !ready(&later) {
+                tokio::time::sleep(Duration::from_millis(20)).await;
+            }
+        });
+    }
+    key
+}
+
 fn derive_call_media_keys(
     session: &SessionState,
     peer_identity_wire: &str,
     call_id: &str,
 ) -> Result<crate::call_media_key::CallMediaKeys, String> {
     let peer_wire = crate::public_key_util::normalize_contact_identity_wire(peer_identity_wire)?;
-    let peer_transport_pk = session
-        .peer_transport_pk(&peer_wire)
+    let keys = session
+        .transport_keys(&peer_wire)
         .ok_or_else(|| "call media: transport kem not ready for peer".to_string())?;
     crate::call_media_key::derive_call_media_keys_from_transport(
-        session.dm_local_transport_sk(),
-        &peer_transport_pk,
+        keys.local_sk,
+        &keys.peer_pk,
         &session.identity.identity_wire(),
         &peer_wire,
         call_id,
@@ -1766,6 +1827,7 @@ mod call_media_pump_tests {
     fn mux(item: SessionWireItem) -> (u32, Vec<u8>) {
         match item {
             SessionWireItem::Mux { channel, payload } => (channel, payload),
+            SessionWireItem::Video { payload, .. } => (CHANNEL_CALL_VIDEO, payload),
             other => panic!("not a mux item: {other:?}"),
         }
     }
@@ -1786,6 +1848,7 @@ mod call_media_pump_tests {
             CHANNEL_CALL_AUDIO,
             || Some(b"header".to_vec()),
             false,
+            Default::default(),
             || false,
         ));
         for i in 0..early {
@@ -1831,6 +1894,7 @@ mod call_media_pump_tests {
             CHANNEL_CALL_VIDEO,
             || None,
             true,
+            Default::default(),
             || false,
         )
         .await;
@@ -1856,6 +1920,7 @@ mod call_media_pump_tests {
                 CHANNEL_CALL_AUDIO,
                 || None,
                 true,
+                Default::default(),
                 || true,
             ),
         )
@@ -1882,6 +1947,7 @@ mod call_media_pump_tests {
             CHANNEL_CALL_AUDIO,
             || Some(b"header".to_vec()),
             true,
+            Default::default(),
             || false,
         ));
         wire_tx.send(vec![1]).await.unwrap();
@@ -1934,6 +2000,7 @@ mod call_media_pump_tests {
                 CHANNEL_CALL_VIDEO,
                 move || Some(super::video_stream_header("c", &header_controls)),
                 false,
+                Default::default(),
                 || false,
             ));
             for camera_off in [starts_off, !starts_off] {
@@ -1973,6 +2040,7 @@ mod call_media_pump_tests {
             CHANNEL_CALL_AUDIO,
             || Some(b"header".to_vec()),
             true,
+            Default::default(),
             || false,
         ));
         wire_tx.send(vec![1]).await.unwrap();
@@ -1992,13 +2060,27 @@ mod call_media_pump_tests {
         drop(wire_tx);
     }
 
+    #[tokio::test(start_paused = true)]
+    async fn a_peer_that_was_never_heard_ends_the_call_after_the_answer() {
+        use std::time::Duration;
+        let limit = Duration::from_secs(15);
+        let controls = crate::call_media::MediaControls::new();
+        let started = tokio::time::Instant::now();
+        let ringing = move || started.elapsed() < Duration::from_secs(40);
+        let never_quiet = |silence: Option<Duration>| assert_eq!(silence, None);
+        assert!(super::peer_went_quiet(&controls, limit, ringing, never_quiet).await);
+        let after_answer = started.elapsed() - Duration::from_secs(40);
+        assert!(after_answer >= super::PEER_FIRST_LIMIT - Duration::from_secs(1));
+        assert!(after_answer <= super::PEER_FIRST_LIMIT + Duration::from_secs(1));
+    }
+
     #[tokio::test]
     async fn silent_peer_is_noticed_only_after_it_was_heard() {
         use std::sync::atomic::Ordering::Relaxed;
         use std::time::Duration;
         let limit = Duration::from_millis(1_200);
         let controls = crate::call_media::MediaControls::new();
-        let wait = tokio::time::timeout(limit * 2, super::peer_went_quiet(&controls, limit, |_| {}));
+        let wait = tokio::time::timeout(limit * 2, super::peer_went_quiet(&controls, limit, || true, |_| {}));
         assert!(wait.await.is_err(), "ringing, nothing heard yet");
 
         let talking = controls.clone();
@@ -2009,12 +2091,12 @@ mod call_media_pump_tests {
             }
         });
         let started = std::time::Instant::now();
-        assert!(super::peer_went_quiet(&controls, limit, |_| {}).await);
+        assert!(super::peer_went_quiet(&controls, limit, || false, |_| {}).await);
         assert!(started.elapsed() >= Duration::from_millis(2_900));
         talk.await.unwrap();
 
         controls.request_stop();
-        assert!(!super::peer_went_quiet(&controls, limit, |_| {}).await);
+        assert!(!super::peer_went_quiet(&controls, limit, || false, |_| {}).await);
     }
 }
 

@@ -67,12 +67,13 @@ CGNAT/mobile peers reach each other for **calls** via the WAN bridge (`/v1/bridg
 | GET | `/health` | — (`database: true` when SQLite answers; `bridge: true`) |
 | POST | `/v1/register/challenge` | `{ "public_key_hex": "<identity wire>" }` |
 | POST | `/v1/register` | `public_key_hex`, `nonce_hex`, `signature_hex`, `endpoints[]`, optional `ipv4` / `ipv6` / `transport_capabilities` |
-| POST | `/v1/heartbeat` | `{ "public_key_hex": "<identity wire>" }` |
-| GET | `/v1/peers/{[algo:]public_key_hex}` | Identity wire in path (URL-encode `:` as `%3A`) |
-| GET | `/v1/peers` | — online peers (heartbeat within TTL) |
+| POST | `/v1/session/challenge` | `{ "identity_wire": "<identity wire>" }` |
+| POST | `/v1/session` | `identity_wire`, `nonce_hex`, `signature_hex`; returns the `token` for the requests marked "session" |
+| POST | `/v1/heartbeat` | `{ "public_key_hex": "<identity wire>" }`, session |
+| GET | `/v1/peers/{[algo:]public_key_hex}` | Identity wire in path (URL-encode `:` as `%3A`), session |
 | POST | `/v1/bridge/challenge` | Bridge auth challenge |
 | POST | `/v1/bridge/request` | Request a call bridge to a peer |
-| GET | `/v1/bridge/pending` | Pending bridge offers for this identity |
+| GET | `/v1/bridge/pending` | Pending bridge offers for the signed-in identity (session) |
 | GET | `/v1/bridge/connect` | WebSocket upgrade — opaque byte pipe |
 
 ## Environment

@@ -9,9 +9,9 @@ use super::types::{
     SEEN_INBOUND_MAX, SessionPeer, session_peer_from_identity_wire,
 };
 
-/// Same KDF as [`SessionState`] local DM transport secret — peer pk is deterministic
-/// from their identity wire (hello still exchanged for confirmation / future ephemerals).
-pub(crate) fn dm_transport_sk_for_identity_wire(identity_wire: &str) -> x25519_dalek::StaticSecret {
+/// Inner-layer secret for a peer whose app does not send a key in the handshake. It follows from the
+/// identity wire, so it adds nothing to the Noise session that carries the frames.
+fn legacy_transport_sk(identity_wire: &str) -> x25519_dalek::StaticSecret {
     use sha2::{Digest, Sha256};
     let mut h = Sha256::new();
     h.update(b"ghalbol_connect_v1/dm_transport_sk");
@@ -20,10 +20,14 @@ pub(crate) fn dm_transport_sk_for_identity_wire(identity_wire: &str) -> x25519_d
     x25519_dalek::StaticSecret::from(digest)
 }
 
-pub(crate) fn dm_transport_pk_for_identity_wire(identity_wire: &str) -> [u8; 32] {
-    let sk = dm_transport_sk_for_identity_wire(identity_wire);
-    *x25519_dalek::PublicKey::from(&sk).as_bytes()
+/// Both halves of the inner layer (call signals, call media) with one peer.
+pub(crate) struct TransportKeys<'a> {
+    pub(crate) local_sk: &'a x25519_dalek::StaticSecret,
+    pub(crate) peer_pk: [u8; 32],
 }
+
+/// Peers whose handshake key is remembered.
+const MAX_PEER_TRANSPORT_KEYS: usize = 1_024;
 
 /// Cap in-memory P2P outbox so a long offline window cannot unbounded-grow RAM.
 const MAX_PENDING_OUTBOX: usize = 2_048;
@@ -58,8 +62,11 @@ pub(crate) struct SessionState {
     delivery_ack_upkeep_attempt_ms: RwLock<HashMap<String, i64>>,
     foreground_peer: RwLock<Option<SessionPeer>>,
     pub(crate) app_namespace: Option<String>,
-    dm_transport_local_sk: x25519_dalek::StaticSecret,
-    dm_peer_transport_pks: RwLock<HashMap<String, [u8; 32]>>,
+    /// New for every start of the app, and never stored.
+    transport_sk: x25519_dalek::StaticSecret,
+    legacy_transport_sk: x25519_dalek::StaticSecret,
+    /// What each peer sent in its last handshake: its key, or `None` from an older app.
+    peer_transport_pks: RwLock<HashMap<SessionPeer, Option<[u8; 32]>>>,
     dm_transport_hello_sent: RwLock<HashSet<String>>,
     call_media: Mutex<HashMap<String, CallMediaEntry>>,
     call_video: Mutex<HashMap<String, CallVideoEntry>>,
@@ -84,7 +91,7 @@ impl SessionState {
         dm_peers: &[DmPeer],
         app_namespace: Option<String>,
     ) -> Result<Self, String> {
-        let sk = dm_transport_sk_for_identity_wire(&identity.identity_wire());
+        let legacy_transport_sk = legacy_transport_sk(&identity.identity_wire());
         let mut peers = HashMap::new();
         for p in dm_peers {
             if let Ok(w) = session_peer_from_identity_wire(&p.identity_wire) {
@@ -113,8 +120,9 @@ impl SessionState {
             delivery_ack_upkeep_attempt_ms: RwLock::new(HashMap::new()),
             foreground_peer: RwLock::new(None),
             app_namespace,
-            dm_transport_local_sk: sk,
-            dm_peer_transport_pks: RwLock::new(HashMap::new()),
+            transport_sk: x25519_dalek::StaticSecret::random_from_rng(rand_core::OsRng),
+            legacy_transport_sk,
+            peer_transport_pks: RwLock::new(HashMap::new()),
             dm_transport_hello_sent: RwLock::new(HashSet::new()),
             call_media: Mutex::new(HashMap::new()),
             call_video: Mutex::new(HashMap::new()),
@@ -128,6 +136,11 @@ impl SessionState {
                 g.entry(w.clone()).or_insert(DmPeer { identity_wire: w });
             }
         }
+    }
+
+    /// See [`crate::address_privacy`].
+    pub fn may_show_address_to(&self, peer: &str) -> bool {
+        crate::address_privacy::may_show_to(self.app_namespace.as_deref(), peer)
     }
 
     pub fn resolve_send_peer(&self, pk: &str) -> Option<SessionPeer> {
@@ -325,45 +338,54 @@ impl SessionState {
             .is_some_and(|g| g.contains_key(call_id))
     }
 
-    pub fn dm_local_transport_sk(&self) -> &x25519_dalek::StaticSecret {
-        &self.dm_transport_local_sk
+    /// Public key to send in handshakes.
+    pub(crate) fn transport_pk(&self) -> [u8; 32] {
+        crate::transport_kem_v1::transport_public_key_bytes(&self.transport_sk)
     }
 
-    pub fn store_peer_transport_pk(&self, peer_identity_wire: &str, pk: [u8; 32]) {
-        if let Ok(wire) = session_peer_from_identity_wire(peer_identity_wire) {
-            if let Ok(mut g) = self.dm_peer_transport_pks.write() {
-                g.insert(wire, pk);
+    /// Remember what `peer` sent in a completed handshake. It is kept when the session ends, so
+    /// that a call which goes on over a new session keeps its keys.
+    pub(crate) fn store_peer_transport_pk(&self, peer: &SessionPeer, pk: Option<[u8; 32]>) {
+        let Ok(mut g) = self.peer_transport_pks.write() else {
+            return;
+        };
+        if !g.contains_key(peer) && g.len() >= MAX_PEER_TRANSPORT_KEYS {
+            let connected = self.connected.read().ok();
+            let idle = g
+                .keys()
+                .find(|p| !connected.as_ref().is_some_and(|c| c.contains(*p)))
+                .cloned();
+            if let Some(idle) = idle {
+                g.remove(&idle);
             }
         }
+        g.insert(peer.clone(), pk);
     }
 
-    /// Peer X25519 transport public key for sealing.
+    /// Keys to use with a peer; `None` before the first handshake with it.
     ///
-    /// Prefers a key learned from `TransportKemHello`. Falls back to the same
-    /// identity-wire KDF used for the local transport secret — hello can be
-    /// one-sided on a fresh bridge (initiator never sees responder hello) and
-    /// call invites must not sit deferred forever.
-    pub fn peer_transport_pk(&self, peer_identity_wire: &str) -> Option<[u8; 32]> {
+    /// The handshake is authenticated, so only the peer itself can choose the older form.
+    pub(crate) fn transport_keys(&self, peer_identity_wire: &str) -> Option<TransportKeys<'_>> {
         let wire = session_peer_from_identity_wire(peer_identity_wire).ok()?;
-        if let Some(pk) = self
-            .dm_peer_transport_pks
-            .read()
-            .ok()
-            .and_then(|g| g.get(&wire).copied())
-        {
-            return Some(pk);
-        }
-        Some(dm_transport_pk_for_identity_wire(&wire))
+        let sent = *self.peer_transport_pks.read().ok()?.get(&wire)?;
+        Some(match sent {
+            Some(peer_pk) => TransportKeys {
+                local_sk: &self.transport_sk,
+                peer_pk,
+            },
+            None => TransportKeys {
+                local_sk: &self.legacy_transport_sk,
+                peer_pk: crate::transport_kem_v1::transport_public_key_bytes(
+                    &legacy_transport_sk(&wire),
+                ),
+            },
+        })
     }
 
-    pub(crate) fn clear_transport_kem_for_peer(&self, peer: &SessionPeer) {
-        if let Ok(mut g) = self.dm_peer_transport_pks.write() {
-            g.remove(peer);
-        }
+    pub(crate) fn clear_transport_hello_for_peer(&self, peer: &SessionPeer) {
         if let Ok(mut g) = self.dm_transport_hello_sent.write() {
             g.remove(peer);
         }
-        super::transport_kem::clear_peer_transport_pk(peer);
     }
 
     pub fn mark_seen_inbound(&self, id: &str, now_ms: i64) -> bool {
@@ -988,6 +1010,45 @@ mod bound_tests {
             first_on_wire_ms: 0,
             on_wire: false,
         }
+    }
+
+    fn call_key(from: &SessionState, to: &SessionState) -> [u8; 32] {
+        let (local, peer) = (from.identity.identity_wire(), to.identity.identity_wire());
+        let keys = from.transport_keys(&peer).expect("handshake done");
+        crate::call_media_key::derive_call_media_keys_from_transport(
+            keys.local_sk,
+            &keys.peer_pk,
+            &local,
+            &peer,
+            "call-1",
+        )
+        .unwrap()
+        .frame_key
+    }
+
+    fn handshake(a: &SessionState, b: &SessionState, new_app: bool) {
+        for (me, other) in [(a, b), (b, a)] {
+            let wire = session_peer_from_identity_wire(&other.identity.identity_wire()).unwrap();
+            me.store_peer_transport_pk(&wire, new_app.then(|| other.transport_pk()));
+        }
+    }
+
+    #[test]
+    fn call_keys_agree_and_change_with_every_start() {
+        let (a, b) = (test_session(), test_session());
+        assert!(a.transport_keys(&b.identity.identity_wire()).is_none());
+        handshake(&a, &b, true);
+        let key = call_key(&a, &b);
+        assert_eq!(key, call_key(&b, &a));
+
+        let restarted = SessionState::new(b.identity.clone(), &[], None).unwrap();
+        handshake(&a, &restarted, true);
+        assert_ne!(key, call_key(&a, &restarted));
+
+        // An older app still gets matching keys.
+        handshake(&a, &b, false);
+        assert_eq!(call_key(&a, &b), call_key(&b, &a));
+        assert_ne!(key, call_key(&a, &b));
     }
 
     #[test]

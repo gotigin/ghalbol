@@ -97,6 +97,7 @@ hide	숨기기
 unlock_with_biometrics	생체 인증으로 잠금 해제
 forgot_password	비밀번호를 잊으셨나요?
 delete_identity	이 기기에서 신원 삭제
+delete_identity_warning	이 기기에서 내 신원이 삭제됩니다. 개인 키와 해당 알고리즘이 없으면 메시지와 연락처를 다시는 열 수 없습니다. 먼저 키와 알고리즘을 저장하세요.
 import_keystore_backup	키 저장소 백업 가져오기
 import_backup_body	전체 키 저장소 JSON(ghalbol-keystore.json으로 저장한 파일)을 붙여넣으세요. 잠금 해제 화면에서 입력하는 것과 같은 앱 비밀번호를 사용하세요.
 import	가져오기
@@ -259,6 +260,7 @@ msg_password_changed	비밀번호를 변경했습니다. 새 백업을 내보내
 msg_enter_current_and_new	현재 비밀번호와 새 비밀번호를 입력하세요.
 msg_passwords_do_not_match	새 비밀번호와 확인 비밀번호가 일치하지 않습니다.
 msg_choose_different_password	다른 비밀번호를 선택하세요.
+msg_password_advice	8자 이상 사용하세요. 서로 관련 없는 단어 몇 개는 기억하기 쉽고 추측하기 어렵습니다.
 msg_still_changing_password	아직 비밀번호 변경 중…
 msg_unlock_to_send	메시지를 보내려면 잠금을 해제하세요.
 msg_unlock_app_to_send	메시지를 보내려면 앱 잠금을 해제하세요.
@@ -385,4 +387,33 @@ msg_call_video	영상 통화
 msg_call_missed_voice	부재중 음성 통화
 msg_call_missed_video	부재중 영상 통화
 msg_call_cancelled	{kind} · 취소됨
+msg_call_no_answer	{kind} · 응답 없음
+msg_call_declined	{kind} · 거절됨
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	오늘
+day_yesterday	어제
+
+# ——— Options for a message ———
+reply	답장
+copy	복사
+pin	고정
+unpin	고정 해제
+delete_for_me	나에게서 삭제
+delete_for_everyone	모두에게서 삭제
+msg_preview_deleted	삭제된 메시지입니다
+saved_not_encrypted	저장한 사본은 암호화되지 않습니다.
+hide_address	내 주소 숨기기
+hide_address_warning	직접 (p2p) 통화가 꺼집니다. 통화가 저희 서버를 거치므로 더 느릴 수 있습니다. 암호화는 유지됩니다.
+
+# ——— Terms, help, reports ———
+terms_agree	계속하면 이용약관과 개인정보 처리방침에 동의하게 됩니다.
+terms	이용약관
+privacy	개인정보 처리방침
+help	도움말
+licences	오픈 소스 라이선스
+report	신고
+report_body	무슨 일이 있었는지 {email}로 알려 주세요. 이 사람을 차단할 수도 있습니다.
+problem_nav	Ghal Bol에 문제가 있었습니다 — 보고서 보내기
+problem_body	보고서는 앱의 어느 부분에서 문제가 생겼는지 알려 줍니다. 메시지, 이름, 키는 들어 있지 않습니다.

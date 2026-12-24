@@ -15,7 +15,7 @@ The Makepad app (`ghalbol_app`) calls **`ghalbol_core::host`** in-process. After
 ```text
                     ┌─────────────────────────────────────┐
                     │ ghalbol_coord (SQLite + in-memory) │
-                    │  POST register / heartbeat          │
+                    │  POST session / register / heartbeat│
                     │  GET  /v1/peers/{identity}          │
                     │  WSS  /v1/bridge/connect (calls)    │
                     └──────────────▲──────────────────────┘
@@ -46,13 +46,15 @@ GHALBOL_COORD_URLS=["https://coord.ghalbol.com"]
 
 JSON array or comma-separated list; no hardcoded URLs in the app binary. `apps/ghalbol/build.rs` refuses to bake anything else (production: `https://*.ghalbol.com` only and no `GHALBOL_COORD_DIAL` / `GHALBOL_DELIVERY_URL_LOCAL` / `GHALBOL_COORD_INSECURE_TLS` / `GHALBOL_COORD_URL` / `GHALBOL_COORD_BASE`; development: plain `http://` on loopback / RFC 1918 addresses only). At run time core applies the same rule (`ghalbol_core/src/endpoint_policy.rs`, `endpoint_guard.rs`) with the profile the app was compiled with: a release build ignores process-env / `env/.env.production` URL overrides, the override knobs above and stored coord settings that break the rule; a development build never uses a production URL. A bridge `connect_url` whose host is not the coord host it came from is refused. `GHALBOL_COORD_INSECURE_TLS=1` (development only) still exists for a local HTTPS coord with a self-signed cert.
 
+**Which address:** where DNS gives IPv6 and IPv4, the app tries IPv6 first and IPv4 a quarter of a second later, uses the one that answers first, and keeps to it for a minute (`coord_dial::server_addrs`, for coord, bridge and mailbox server). Some networks hand out IPv6 addresses but carry nothing over them; waiting for that on each request made a call take 20 seconds to ring.
+
 **Multi-server policy:** register and heartbeat on **every** URL in the list. **Lookup** (`GET /v1/peers/…`) tries servers **in order** and stops on the first success for that dial attempt; after a disconnect, repeat from the first server.
 
 Broader connectivity rules: [TRANSPORT.md](TRANSPORT.md) § Connectivity lifecycle.
 
 ### Register and heartbeat (`coord_runtime.rs`)
 
-**Goal:** stay present on coord with a **correct** row when the device has publishable endpoints — steady, not spam. **`coord_registered`** in logs means a recent successful register or heartbeat on at least one configured server.
+**Goal:** stay present on coord with a **correct** row — steady, not spam. **The app no longer publishes its address** (see [TRANSPORT.md](TRANSPORT.md#who-may-see-this-devices-address)), so it has no endpoints and skips registration; rows come from older apps, and the table below applies only when there are endpoints. **`coord_registered`** in logs means a recent successful register or heartbeat on at least one configured server.
 
 | Trigger | Action |
 |---------|--------|
@@ -89,7 +91,7 @@ Opaque byte pipe: coord pairs two **outbound** WebSocket connections; peers run 
 Summary:
 
 1. Caller: `POST /v1/bridge/challenge` → `POST /v1/bridge/request` (signed).
-2. Callee learns the offer via delivery push and/or `GET /v1/bridge/pending?identity_wire=…`.
+2. Callee learns the offer via delivery push and/or `GET /v1/bridge/pending` (signed in; only its own offers).
 3. Both dial `GET /v1/bridge/connect?bridge_id=…&token=…` (WebSocket upgrade).
 4. Coord forwards binary frames until hangup, idle timeout, session max, or byte cap.
 
@@ -193,13 +195,21 @@ Routes: [`ghalbol_coord/src/routes.rs`](../ghalbol_coord/src/routes.rs).
 | GET | `/health` | — | `ok`, `service`, `database`, `bridge` |
 | POST | `/v1/register/challenge` | `{ "public_key_hex" }` | Nonce for register signature |
 | POST | `/v1/register` | `public_key_hex`, `nonce_hex`, `signature_hex`, `endpoints[]`, optional `ipv4` / `ipv6` / `transport_capabilities` | Upsert presence |
-| POST | `/v1/heartbeat` | `{ "public_key_hex" }` | Refresh `last_heartbeat` |
-| GET | `/v1/peers/{identity_wire}` | Path = identity wire (URL-encode `:` as `%3A`) | One online peer or **404** |
-| GET | `/v1/peers` | — | All peers within TTL |
+| POST | `/v1/session/challenge` | `{ "identity_wire" }` | Nonce for signing in |
+| POST | `/v1/session` | `identity_wire`, `nonce_hex`, `signature_hex` | Sign in; returns `token`, `expires_in_secs` |
+| POST | `/v1/heartbeat` | `{ "public_key_hex" }` + session | Refresh own `last_heartbeat` |
+| GET | `/v1/peers/{identity_wire}` | Path = identity wire (URL-encode `:` as `%3A`) + session | One online peer or **404** |
 | POST | `/v1/bridge/challenge` | `{ "caller_identity_wire" }` | Nonce for bridge request |
 | POST | `/v1/bridge/request` | `caller_identity_wire`, `peer_identity_wire`, `call_id`, `nonce_hex`, `signature_hex` | Create bridge; returns `bridge_id`, `token`, `connect_url` |
-| GET | `/v1/bridge/pending` | `?identity_wire=` (callee) | Incoming bridge offers |
+| GET | `/v1/bridge/pending` | session; optional `?identity_wire=` must be the caller's own | Incoming bridge offers |
 | GET | `/v1/bridge/connect` | `?bridge_id=&token=` | **WebSocket upgrade** — opaque byte pipe |
+| GET | `/internal/online` | — | Number of peers online, for the operator on the server itself; **404** through nginx |
+
+### Sessions
+
+"Session" in the table means the header `Authorization: Bearer <token>`. A device gets the token by signing `ghalbol:session:v1\n<nonce_hex>\n<identity_wire>` with its identity key. It lasts one hour. The server stores no sessions: the token carries the identity, the expiry and an HMAC with a key that is new at every server start ([`session.rs`](../ghalbol_coord/src/session.rs)). After a restart apps get **401** once and sign in again. `GHALBOL_COORD_REQUIRE_SESSION=0` also accepts requests without a token, for apps from before sessions. The app works with servers from before sessions too ([`coord.rs`](../ghalbol_core/src/coord.rs)).
+
+The server log and the nginx log do not name identities or addresses of users.
 
 ### Identity wire
 
@@ -223,6 +233,7 @@ Register and bridge challenges are stored separately. Repeating a challenge requ
 | `GHALBOL_COORD_DB` / `GHALBOL_SERVER_DB` | SQLite path or directory |
 | `GHALBOL_COORD_CHALLENGE_TTL_SECS` | Register/bridge challenge TTL (default 120 s) |
 | `GHALBOL_COORD_PRESENCE_TTL_SECS` | Offline threshold (default 90 s) |
+| `GHALBOL_COORD_REQUIRE_SESSION` | `1` (default): lookup, heartbeat and pending offers need a session; `0`: old apps may do without |
 | `GHALBOL_COORD_PURGE_INTERVAL_SECS` | Background purge (default 30 s) |
 | `GHALBOL_COORD_ADDR_PORTS` | UDP ports of the address service (default `3478,3479`; empty: off) |
 | `GHALBOL_COORD_PUBLIC_URL` / `GHALBOL_COORD_BASE_URL` | Public base for `connect_url` in bridge JSON (default `https://coord.ghalbol.com` — always set it; clients refuse a `connect_url` on another host) |

@@ -9,7 +9,9 @@ use crate::identity::{check_identity_param_len, normalize_identity_wire, percent
 use crate::json_extract::ApiJson;
 use crate::limits::{KeyedRateLimit, bridge_poll_limiter, heartbeat_limiter};
 use crate::presence::{PeerEndpoint, PeerRecord, is_public_routable_ipv4};
+use crate::session::{SessionKeys, open_session, session_challenge};
 use axum::extract::{Path, State};
+use axum::http::HeaderMap;
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::{Deserialize, Serialize};
@@ -27,6 +29,7 @@ pub struct RouteState {
     pub challenges: Mutex<ChallengeStore>,
     pub heartbeat_limits: Mutex<KeyedRateLimit>,
     pub bridge_poll_limits: Mutex<KeyedRateLimit>,
+    pub sessions: SessionKeys,
 }
 
 pub fn router(app: Arc<AppState>) -> Router {
@@ -35,15 +38,18 @@ pub fn router(app: Arc<AppState>) -> Router {
         challenges: Mutex::new(ChallengeStore::default()),
         heartbeat_limits: Mutex::new(heartbeat_limiter()),
         bridge_poll_limits: Mutex::new(bridge_poll_limiter()),
+        sessions: SessionKeys::default(),
     });
 
     Router::new()
         .route("/health", get(health))
+        .route("/internal/online", get(online_count))
+        .route("/v1/session/challenge", post(session_challenge))
+        .route("/v1/session", post(open_session))
         .route("/v1/register/challenge", post(register_challenge))
         .route("/v1/register", post(register))
         .route("/v1/heartbeat", post(heartbeat))
         .route("/v1/peers/{identity_wire}", get(get_peer))
-        .route("/v1/peers", get(list_peers))
         .route("/v1/bridge/challenge", post(bridge_challenge))
         .route("/v1/bridge/request", post(post_bridge_request))
         .route("/v1/bridge/pending", get(get_bridge_pending))
@@ -165,11 +171,6 @@ async fn register(
         ch.take_valid(ChallengePurpose::Register, &pk, &nonce)?;
     }
 
-    tracing::info!(
-        public_key = %peer.public_key_hex,
-        endpoints = peer.endpoints.len(),
-        "peer registered"
-    );
     Ok(Json(RegisterResponse { ok: true, peer }))
 }
 
@@ -186,29 +187,31 @@ struct HeartbeatResponse {
 
 async fn heartbeat(
     State(state): State<Arc<RouteState>>,
+    headers: HeaderMap,
     ApiJson(req): ApiJson<HeartbeatRequest>,
 ) -> ApiResult<Json<HeartbeatResponse>> {
     let wire = req.public_key_hex.trim();
     check_identity_param_len(wire)?;
+    let pk = normalize_identity_wire(wire)?;
+    state.caller_is(&headers, &pk)?;
     {
         let mut limits = state.heartbeat_limits.lock().await;
-        if !limits.allow(wire) {
+        if !limits.allow(&pk) {
             return Err(ServerError::RateLimited("heartbeat rate limit".into()));
         }
     }
-    let pk = normalize_identity_wire(wire)?;
     let store = Arc::clone(&state.app.presence);
     let ttl = state.app.config.presence_ttl;
     let peer = tokio::task::spawn_blocking(move || store.heartbeat(&pk, ttl))
         .await
         .map_err(spawn_join_err)??;
-    tracing::debug!(public_key = %peer.public_key_hex, "heartbeat");
     Ok(Json(HeartbeatResponse { ok: true, peer }))
 }
 
 async fn get_peer(
     State(state): State<Arc<RouteState>>,
     Path(identity_wire): Path<String>,
+    headers: HeaderMap,
 ) -> ApiResult<Json<PeerRecord>> {
     check_identity_param_len(&identity_wire)?;
     let store = Arc::clone(&state.app.presence);
@@ -219,6 +222,7 @@ async fn get_peer(
         return Err(ServerError::BadRequest("identity empty".into()));
     }
     let pk = normalize_identity_wire(&decoded)?;
+    state.caller(&headers)?;
     let peer = tokio::task::spawn_blocking(move || store.get(&pk, ttl))
         .await
         .map_err(spawn_join_err)??;
@@ -226,17 +230,25 @@ async fn get_peer(
 }
 
 #[derive(Serialize)]
-struct PeerListResponse {
-    peers: Vec<PeerRecord>,
+struct OnlineCount {
+    online: u64,
 }
 
-async fn list_peers(State(state): State<Arc<RouteState>>) -> ApiResult<Json<PeerListResponse>> {
+/// How many identities are online, for the capacity log on the server itself. nginx marks every
+/// request it forwards, so nobody outside the machine gets an answer.
+async fn online_count(
+    State(state): State<Arc<RouteState>>,
+    headers: HeaderMap,
+) -> ApiResult<Json<OnlineCount>> {
+    if headers.contains_key("x-forwarded-for") || headers.contains_key("x-real-ip") {
+        return Err(ServerError::NotFound("not found".into()));
+    }
     let store = Arc::clone(&state.app.presence);
     let ttl = state.app.config.presence_ttl;
-    let peers = tokio::task::spawn_blocking(move || store.list_online(ttl))
+    let online = tokio::task::spawn_blocking(move || store.count_online(ttl))
         .await
         .map_err(spawn_join_err)??;
-    Ok(Json(PeerListResponse { peers }))
+    Ok(Json(OnlineCount { online }))
 }
 
 fn clean_capabilities(caps: Vec<String>) -> ApiResult<Vec<String>> {

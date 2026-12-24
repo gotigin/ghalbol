@@ -97,6 +97,7 @@ hide	លាក់
 unlock_with_biometrics	ដោះ​សោ​ដោយ​ជីវមាត្រ
 forgot_password	ភ្លេច​ពាក្យ​សម្ងាត់?
 delete_identity	លុប​អត្តសញ្ញាណ​នៅ​លើ​ឧបករណ៍​នេះ
+delete_identity_warning	វា​នឹង​លុប​អត្តសញ្ញាណ​របស់​អ្នក​ពី​ឧបករណ៍​នេះ។ បើ​គ្មាន​សោ​ឯកជន និង​ក្បួន​ដោះស្រាយ​របស់​វា សារ និង​ទំនាក់ទំនង​របស់​អ្នក​នឹង​មិន​អាច​បើក​បាន​ទៀត​ឡើយ។ សូម​រក្សាទុក​សោ និង​ក្បួន​ដោះស្រាយ​ជា​មុន​សិន។
 import_keystore_backup	នាំ​ចូល​ការ​បម្រុង​ទុក​ឃ្លាំង​សោ
 import_backup_body	បិទ​ភ្ជាប់ JSON ឃ្លាំង​សោ​ទាំង​មូល (ឯកសារ​ដែល​បាន​រក្សា​ទុក​ជា ghalbol-keystore.json)។ ប្រើ​ពាក្យ​សម្ងាត់​កម្មវិធី​ដូច​ដែល​អ្នក​បញ្ចូល​នៅ​អេក្រង់​ដោះ​សោ។
 import	នាំ​ចូល
@@ -259,6 +260,7 @@ msg_password_changed	បាន​ប្ដូរ​ពាក្យ​សម្�
 msg_enter_current_and_new	បញ្ចូល​ពាក្យ​សម្ងាត់​បច្ចុប្បន្ន​និង​ពាក្យ​សម្ងាត់​ថ្មី។
 msg_passwords_do_not_match	ពាក្យ​សម្ងាត់​ថ្មី​និង​ការ​បញ្ជាក់​មិន​ដូច​គ្នា។
 msg_choose_different_password	ជ្រើស​ពាក្យ​សម្ងាត់​ផ្សេង។
+msg_password_advice	ប្រើយ៉ាងតិច 8 តួអក្សរ។ ពាក្យពីរបីដែលមិនទាក់ទងគ្នា ងាយចងចាំ ហើយពិបាកទាយ។
 msg_still_changing_password	នៅ​កំពុង​ប្ដូរ​ពាក្យ​សម្ងាត់…
 msg_unlock_to_send	ដោះ​សោ​ដើម្បី​ផ្ញើ​សារ។
 msg_unlock_app_to_send	ដោះ​សោ​កម្មវិធី​ដើម្បី​ផ្ញើ​សារ។
@@ -385,4 +387,33 @@ msg_call_video	ការ​ហៅ​ជា​វីដេអូ
 msg_call_missed_voice	ការ​ហៅ​ជា​សំឡេង​ដែល​ខកខាន
 msg_call_missed_video	ការ​ហៅ​ជា​វីដេអូ​ដែល​ខកខាន
 msg_call_cancelled	{kind} · បាន​បោះបង់
+msg_call_no_answer	{kind} · គ្មាន​ចម្លើយ
+msg_call_declined	{kind} · បាន​បដិសេធ
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	ថ្ងៃនេះ
+day_yesterday	ម្សិលមិញ
+
+# ——— Options for a message ———
+reply	ឆ្លើយតប
+copy	ចម្លង
+pin	ខ្ទាស់
+unpin	ដកខ្ទាស់
+delete_for_me	លុប​សម្រាប់​ខ្ញុំ
+delete_for_everyone	លុប​សម្រាប់​ទាំងអស់​គ្នា
+msg_preview_deleted	សារ​នេះ​ត្រូវ​បាន​លុប
+saved_not_encrypted	ច្បាប់​ចម្លង​ដែល​បាន​រក្សា​ទុក​មិន​បាន​អ៊ិនគ្រីប​ទេ។
+hide_address	លាក់អាសយដ្ឋានរបស់ខ្ញុំ
+hide_address_warning	វាបិទការហៅផ្ទាល់ (p2p)។ ការហៅឆ្លងកាត់ម៉ាស៊ីនមេរបស់យើង ដូច្នេះអាចយឺតជាង។ ការហៅនៅតែត្រូវបានអ៊ិនគ្រីប។
+
+# ——— Terms, help, reports ———
+terms_agree	ដោយបន្ត អ្នកយល់ព្រមតាមលក្ខខណ្ឌប្រើប្រាស់ និងគោលការណ៍ឯកជនភាព។
+terms	លក្ខខណ្ឌប្រើប្រាស់
+privacy	គោលការណ៍ឯកជនភាព
+help	ជំនួយ
+licences	អាជ្ញាបណ្ណប្រភពបើកចំហ
+report	រាយការណ៍
+report_body	សរសេរទៅ {email} អំពីអ្វីដែលបានកើតឡើង។ អ្នកក៏អាចទប់ស្កាត់បុគ្គលនេះបានដែរ។
+problem_nav	Ghal Bol មានបញ្ហា — ផ្ញើរបាយការណ៍
+problem_body	របាយការណ៍ប្រាប់ថាកម្មវិធីបរាជ័យនៅត្រង់ណា។ វាមិនមានសារ ឈ្មោះ ឬសោទេ។

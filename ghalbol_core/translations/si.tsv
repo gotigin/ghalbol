@@ -97,6 +97,7 @@ hide	සඟවන්න
 unlock_with_biometrics	ජෛවමිතික ලෙස අගුළු හරින්න
 forgot_password	මුරපදය අමතකද?
 delete_identity	මෙම උපාංගයේ අනන්‍යතාව මකන්න
+delete_identity_warning	මෙය ඔබේ අනන්‍යතාව මෙම උපාංගයෙන් මකා දමයි. ඔබේ පෞද්ගලික යතුර සහ එහි ඇල්ගොරිතමය නොමැතිව ඔබේ පණිවිඩ සහ සම්බන්ධතා නැවත කිසිදා විවෘත කළ නොහැක. පළමුව යතුර සහ ඇල්ගොරිතමය සුරකින්න.
 import_keystore_backup	යතුරු ගබඩා උපස්ථය ආයාත කරන්න
 import_backup_body	සම්පූර්ණ යතුරු ගබඩා JSON අලවන්න (ghalbol-keystore.json ලෙස සුරැකූ ගොනුව). අගුළු හැරීමේ තිරයේ ඔබ ඇතුළත් කරන එකම යෙදුම් මුරපදය භාවිත කරන්න.
 import	ආයාත කරන්න
@@ -259,6 +260,7 @@ msg_password_changed	මුරපදය වෙනස් කළා. නව උප
 msg_enter_current_and_new	වත්මන් මුරපදය සහ නව මුරපදයක් ඇතුළත් කරන්න.
 msg_passwords_do_not_match	නව මුරපදය සහ තහවුරු කිරීම නොගැළපේ.
 msg_choose_different_password	වෙනත් මුරපදයක් තෝරන්න.
+msg_password_advice	අවම වශයෙන් අකුරු 8ක් භාවිත කරන්න. එකිනෙකට සම්බන්ධ නැති වචන කිහිපයක් මතක තබා ගැනීමට පහසුයි, අනුමාන කිරීමට අපහසුයි.
 msg_still_changing_password	තවමත් මුරපදය වෙනස් කරමින්…
 msg_unlock_to_send	පණිවිඩ යැවීමට අගුළු හරින්න.
 msg_unlock_app_to_send	පණිවිඩ යැවීමට යෙදුමේ අගුළු හරින්න.
@@ -385,4 +387,33 @@ msg_call_video	වීඩියෝ ඇමතුම
 msg_call_missed_voice	මඟ හැරුණු හඬ ඇමතුම
 msg_call_missed_video	මඟ හැරුණු වීඩියෝ ඇමතුම
 msg_call_cancelled	{kind} · අවලංගු කළා
+msg_call_no_answer	{kind} · පිළිතුරක් නැත
+msg_call_declined	{kind} · ප්‍රතික්ෂේප කළා
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	අද
+day_yesterday	ඊයේ
+
+# ——— Options for a message ———
+reply	පිළිතුරු දෙන්න
+copy	පිටපත් කරන්න
+pin	අමුණන්න
+unpin	ඇමිණීම ඉවත් කරන්න
+delete_for_me	මට පමණක් මකන්න
+delete_for_everyone	සැමට මකන්න
+msg_preview_deleted	මෙම පණිවිඩය මකා ඇත
+saved_not_encrypted	සුරැකි පිටපත සංකේතනය කර නැත.
+hide_address	මගේ ලිපිනය සඟවන්න
+hide_address_warning	මෙය සෘජු (p2p) ඇමතුම් අක්‍රිය කරයි. ඇමතුම් අපගේ සේවාදායකය හරහා යන බැවින් මන්දගාමී විය හැක. ඒවා සංකේතනය වී පවතී.
+
+# ——— Terms, help, reports ———
+terms_agree	ඉදිරියට යාමෙන් ඔබ භාවිත කොන්දේසි සහ පෞද්ගලිකත්ව ප්‍රතිපත්තිය පිළිගනී.
+terms	භාවිත කොන්දේසි
+privacy	පෞද්ගලිකත්ව ප්‍රතිපත්තිය
+help	උදව්
+licences	විවෘත මූලාශ්‍ර බලපත්‍ර
+report	වාර්තා කරන්න
+report_body	සිදු වූ දේ {email} වෙත ලියන්න. ඔබට මෙම පුද්ගලයා අවහිර කිරීමටද හැකිය.
+problem_nav	Ghal Bol හි ගැටලුවක් ඇති විය — වාර්තාවක් යවන්න
+problem_body	යෙදුම අසාර්ථක වූ තැන වාර්තාව කියයි. එහි පණිවිඩ, නම් හෝ යතුරු නැත.

@@ -91,6 +91,7 @@ hide	Пинҳон кардан
 unlock_with_biometrics	Кушодан бо биометрия
 forgot_password	Паролро фаромӯш кардед?
 delete_identity	Нест кардани ҳувият дар ин дастгоҳ
+delete_identity_warning	Ин ҳувияти шуморо аз ин дастгоҳ нест мекунад. Бе калиди махфӣ ва алгоритми он паёмҳо ва тамосҳои шумо дигар ҳеҷ гоҳ кушода намешаванд. Аввал калид ва алгоритмро нигоҳ доред.
 import_keystore_backup	Воридоти нусхаи анбори калидҳо
 import_backup_body	Матни пурраи JSON-и анбори калидҳоро гузоред (файле, ки ҳамчун ghalbol-keystore.json нигоҳ дошта шудааст). Ҳамон пароли барномаро истифода баред, ки дар экрани кушодан ворид мекунед.
 import	Ворид кардан
@@ -241,6 +242,7 @@ msg_password_changed	Парол иваз шуд. Нусхаи эҳтиётии �
 msg_enter_current_and_new	Пароли ҷорӣ ва пароли навро ворид кунед.
 msg_passwords_do_not_match	Пароли нав ва тасдиқи он мувофиқ нестанд.
 msg_choose_different_password	Пароли дигар интихоб кунед.
+msg_password_advice	Ҳадди ақал 8 аломат истифода баред. Чанд калимаи ба ҳам алоқаманднабударо дар ёд доштан осон ва ёфтан душвор аст.
 msg_still_changing_password	Парол ҳанӯз иваз мешавад…
 msg_unlock_to_send	Барои фиристодани паём қулфро кушоед.
 msg_unlock_app_to_send	Барои фиристодани паём барномаро кушоед.
@@ -365,4 +367,31 @@ msg_call_video	Занги видеоӣ
 msg_call_missed_voice	Занги овозии ҷавобнадода
 msg_call_missed_video	Занги видеоии ҷавобнадода
 msg_call_cancelled	{kind} · бекор шуд
+msg_call_no_answer	{kind} · бе ҷавоб
+msg_call_declined	{kind} · рад шуд
 msg_call_duration	{kind} · {time}
+day_today	Имрӯз
+day_yesterday	Дирӯз
+
+# ——— Options for a message ———
+reply	Ҷавоб додан
+copy	Нусха бардоштан
+pin	Часпондан
+unpin	Ҷудо кардан
+delete_for_me	Нест кардан барои ман
+delete_for_everyone	Нест кардан барои ҳама
+msg_preview_deleted	Ин паём нест карда шуд
+saved_not_encrypted	Нусхаи нигоҳдошташуда рамзгузорӣ нашудааст.
+hide_address	Нишонии маро пинҳон кунед
+hide_address_warning	Ин зангҳои мустақимро (p2p) хомӯш мекунад. Зангҳо аз сервери мо мегузаранд, аз ин рӯ метавонанд сусттар бошанд. Онҳо рамзгузоришуда мемонанд.
+
+# ——— Terms, help, reports ———
+terms_agree	Бо идома додан шумо шартҳои истифода ва сиёсати махфиятро қабул мекунед.
+terms	Шартҳои истифода
+privacy	Сиёсати махфият
+help	Кӯмак
+licences	Литсензияҳои коди кушода
+report	Шикоят кардан
+report_body	Ба {email} нависед, ки чӣ рӯй дод. Шумо инчунин метавонед ин шахсро банд кунед.
+problem_nav	Дар Ghal Bol мушкилӣ рӯй дод — гузориш фиристед
+problem_body	Гузориш мегӯяд, ки барнома дар куҷо аз кор монд. Дар он паём, ном ё калид нест.

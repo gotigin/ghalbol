@@ -97,6 +97,7 @@ hide	Masquer
 unlock_with_biometrics	Déverrouiller par biométrie
 forgot_password	Mot de passe oublié ?
 delete_identity	Supprimer l’identité de cet appareil
+delete_identity_warning	Cela supprime votre identité de cet appareil. Sans votre clé privée et son algorithme, vos messages et contacts ne pourront plus jamais être ouverts. Enregistrez d’abord la clé et l’algorithme.
 import_keystore_backup	Importer une sauvegarde du coffre de clés
 import_backup_body	Collez tout le JSON du coffre de clés (le fichier enregistré sous ghalbol-keystore.json). Utilisez le même mot de passe de l’app que sur l’écran de déverrouillage.
 import	Importer
@@ -259,6 +260,7 @@ msg_password_changed	Mot de passe changé. Exportez une nouvelle sauvegarde. Les
 msg_enter_current_and_new	Saisissez le mot de passe actuel et un nouveau mot de passe.
 msg_passwords_do_not_match	Le nouveau mot de passe et la confirmation ne correspondent pas.
 msg_choose_different_password	Choisissez un autre mot de passe.
+msg_password_advice	Utilisez au moins 8 caractères. Quelques mots sans rapport entre eux sont faciles à retenir et difficiles à deviner.
 msg_still_changing_password	Changement du mot de passe en cours…
 msg_unlock_to_send	Déverrouillez pour envoyer des messages.
 msg_unlock_app_to_send	Déverrouillez l’app pour envoyer des messages.
@@ -385,4 +387,33 @@ msg_call_video	Appel vidéo
 msg_call_missed_voice	Appel vocal manqué
 msg_call_missed_video	Appel vidéo manqué
 msg_call_cancelled	{kind} · annulé
+msg_call_no_answer	{kind} · sans réponse
+msg_call_declined	{kind} · refusé
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Aujourd’hui
+day_yesterday	Hier
+
+# ——— Options for a message ———
+reply	Répondre
+copy	Copier
+pin	Épingler
+unpin	Désépingler
+delete_for_me	Supprimer pour moi
+delete_for_everyone	Supprimer pour tous
+msg_preview_deleted	Ce message a été supprimé
+saved_not_encrypted	La copie enregistrée n’est pas chiffrée.
+hide_address	Masquer mon adresse
+hide_address_warning	Cela désactive les appels directs (p2p). Les appels passent par notre serveur et peuvent donc être plus lents. Ils restent chiffrés.
+
+# ——— Terms, help, reports ———
+terms_agree	En continuant, vous acceptez les conditions d'utilisation et la politique de confidentialité.
+terms	Conditions d'utilisation
+privacy	Politique de confidentialité
+help	Aide
+licences	Licences open source
+report	Signaler
+report_body	Écrivez à {email} ce qui s'est passé. Vous pouvez aussi bloquer cette personne.
+problem_nav	Ghal Bol a rencontré un problème — envoyer un rapport
+problem_body	Le rapport indique où l'application a échoué. Il ne contient ni messages, ni noms, ni clés.

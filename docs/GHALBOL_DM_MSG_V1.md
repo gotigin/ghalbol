@@ -23,14 +23,14 @@ Ghal Bol uses **one-to-one framed streams** on native protocol **`/ghalbol/msg/1
 | **Identity key** (e.g. secp256k1 compressed, **66 hex**) | Contact **identity wire**, envelope **signatures**, Noise session binding |
 | **Transport key** (X25519, per DM stream) | Message **encryption** for text bodies (`DM_CIPHER_TRANSPORT_V2`) |
 
-Peers are keyed by normalized **identity wire** (`docs/MULTI_ALGO.md`). The keystore holds one logical identity; DM payload confidentiality uses **transport KEM keys** exchanged via `transport_kem_hello`, not the identity private key.
+Peers are keyed by normalized **identity wire** (`docs/MULTI_ALGO.md`). The keystore holds one logical identity; DM payload confidentiality uses **transport KEM keys** exchanged in the Noise handshake proof ([GHALBOL_CONNECT_V1.md](GHALBOL_CONNECT_V1.md)), not the identity private key.
 
 **Trust on the wire:** native connect **Noise** plus a detached identity signature prove the remote party. App-layer frames must additionally satisfy:
 
 - Valid identity signature on the envelope.
 - `sender_public_key_hex` must match the remote identity wire on that session (binding check in `connect/`).
 
-Remote keys are known from the **connect invite** (`public_key_hex`). After connect the node opens `/ghalbol/msg/1.0.0`, exchanges `transport_kem_hello`, then speaks signed `ghalbol_msg_v1` text frames.
+Remote keys are known from the **connect invite** (`public_key_hex`). After connect the node opens `/ghalbol/msg/1.0.0`, sends `transport_kem_hello` (ready), then speaks signed `ghalbol_msg_v1` text frames.
 
 ## Envelope (`ghalbol_msg_v1`)
 
@@ -43,7 +43,7 @@ Common fields:
 | `sender_public_key_hex` | Sender identity wire (bare secp256k1 hex or `algo:hex`) |
 | `recipient_public_key_hex` | Recipient identity wire |
 | `ciphertext_hex` | Sealed inner JSON for `text`, `voice`, and `attachment_offer`; empty for acks and `transport_kem_hello` |
-| `transport_x25519_hex` | On **`transport_kem_hello` only:** this node's X25519 transport public key (64 hex chars) |
+| `transport_x25519_hex` | On **`transport_kem_hello` only:** an X25519 public key (64 hex chars). Receivers do not use it; the key in the handshake proof counts |
 | `created_at_ms` | Unix milliseconds (frame construction time) |
 | `received_at_ms` | On **`ack_received` only:** when the recipient **first** accepted the referenced text (`ref_id`). Recipient authority; **stable on duplicate text retries**; omitted on `ack_read`. |
 | `signature_hex` | Signature over canonical JSON (all fields except `signature_hex`) |
@@ -74,9 +74,36 @@ Inner JSON `{"text":"…"}` is AES-256-GCM via `ghalbol_core::symmetric_seal`. A
 
 | Prefix | Path | When |
 |--------|------|------|
-| `0x03` | **Transport KEM v2** — X25519 ECDH + HKDF(`ghalbol_dm_transport_v2` + sorted identity wire pair) | After both peers exchanged `transport_kem_hello` on the DM stream |
+| `0x03` | **Transport KEM v2** — X25519 ECDH + HKDF(`ghalbol_dm_transport_v2` + sorted identity wire pair) | After the Noise handshake |
 
-**Transport hello:** on stream open each node sends one signed `transport_kem_hello` frame advertising `transport_x25519_hex`. Outbound text is queued until the peer's transport key is known. Payload confidentiality is decoupled from identity **private** keys (identity wires still bind HKDF `info`).
+**Transport hello:** on stream open each node sends one signed `transport_kem_hello` frame. It tells the peer that this side is ready, and the peer flushes what it had queued. The transport key itself comes from the handshake proof; it is new at every start of the app and never stored. Payload confidentiality is decoupled from identity **private** keys (identity wires still bind HKDF `info`).
+
+### Messages about a message
+
+A reply, a reaction, a pin and a deletion are normal **`text`** messages. Their sealed inner JSON has one
+more field, so no server and no one on the network can see what they are:
+
+```json
+{ "text": "👍", "about": { "kind": "react", "id": "<message id>" } }
+```
+
+| `kind` | `text` | Effect |
+|--------|--------|--------|
+| `reply` | the answer | Shown with a quote of the message `id`. |
+| `react` | one emoji, empty to take it back | The latest one of each person stands on the message. |
+| `delete` | empty | Erases the text, voice or file of `id` on both devices. |
+| `pin` | `📌` | `id` is the pinned message of the chat; the latest pin wins. |
+| `unpin` | empty | Takes the pin of `id` away. |
+
+- They are queued, resent, acknowledged and deduplicated exactly like any text.
+- `delete` counts only for a message **of the same sender**, and works when it arrives before the message.
+  The row stays with its id and no content, so a resent original does not come back.
+- Only a reply counts as unread, changes the chat list or notifies.
+- A version that does not know `about` shows a reply, a reaction or a pin as plain text and drops an empty one.
+  An unknown `kind` reads as a plain message.
+- Deleting for oneself sends nothing: the row is emptied and hidden on this device only.
+
+Code: `ghalbol_core/src/chat_about.rs`.
 
 ### Voice messages
 
@@ -286,7 +313,7 @@ Transcripts survive app restarts; **network delivery** and **read-ack retries** 
 | Area | Path |
 |------|------|
 | Stream + outbox + read acks | `ghalbol_core/src/connect/` |
-| Envelope crypto | `ghalbol_core/src/msg_v1.rs`, `ghalbol_core/src/transport_kem_v1.rs`, `ghalbol_core/src/connect/transport_kem.rs` |
+| Envelope crypto | `ghalbol_core/src/msg_v1.rs`, `ghalbol_core/src/transport_kem_v1.rs`, `ghalbol_core/src/connect/session.rs` |
 | Transcript helpers | `ghalbol_core/src/dm_transcript_v1.rs`, `dm_transcript_store.rs` |
 | Invite verify | `ghalbol_core/src/connect_invite_v1.rs` |
 | Network runtime | `ghalbol_core/src/p2p_runtime.rs` |

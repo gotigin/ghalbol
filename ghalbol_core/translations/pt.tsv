@@ -97,6 +97,7 @@ hide	Ocultar
 unlock_with_biometrics	Desbloquear com biometria
 forgot_password	Esqueceu-se da palavra-passe?
 delete_identity	Eliminar a identidade deste dispositivo
+delete_identity_warning	Isto elimina a sua identidade deste dispositivo. Sem a chave privada e o respetivo algoritmo, as suas mensagens e contactos nunca mais poderão ser abertos. Guarde primeiro a chave e o algoritmo.
 import_keystore_backup	Importar cópia do cofre de chaves
 import_backup_body	Cole o JSON completo do cofre de chaves (o ficheiro guardado como ghalbol-keystore.json). Use a mesma palavra-passe da app que introduz no ecrã de desbloqueio.
 import	Importar
@@ -259,6 +260,7 @@ msg_password_changed	Palavra-passe alterada. Exporte uma nova cópia. As cópias
 msg_enter_current_and_new	Introduza a palavra-passe atual e uma nova.
 msg_passwords_do_not_match	A nova palavra-passe e a confirmação não coincidem.
 msg_choose_different_password	Escolha outra palavra-passe.
+msg_password_advice	Utilize pelo menos 8 caracteres. Algumas palavras sem relação entre si são fáceis de memorizar e difíceis de adivinhar.
 msg_still_changing_password	Ainda a alterar a palavra-passe…
 msg_unlock_to_send	Desbloqueie para enviar mensagens.
 msg_unlock_app_to_send	Desbloqueie a app para enviar mensagens.
@@ -385,4 +387,33 @@ msg_call_video	Videochamada
 msg_call_missed_voice	Chamada de voz perdida
 msg_call_missed_video	Videochamada perdida
 msg_call_cancelled	{kind} · cancelada
+msg_call_no_answer	{kind} · sem resposta
+msg_call_declined	{kind} · recusada
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Hoje
+day_yesterday	Ontem
+
+# ——— Options for a message ———
+reply	Responder
+copy	Copiar
+pin	Afixar
+unpin	Desafixar
+delete_for_me	Eliminar para mim
+delete_for_everyone	Eliminar para todos
+msg_preview_deleted	Esta mensagem foi eliminada
+saved_not_encrypted	A cópia guardada não está encriptada.
+hide_address	Ocultar o meu endereço
+hide_address_warning	Isto desativa as chamadas diretas (p2p). As chamadas passam pelo nosso servidor e podem ser mais lentas. Continuam encriptadas.
+
+# ——— Terms, help, reports ———
+terms_agree	Ao continuar, aceita os termos de utilização e a política de privacidade.
+terms	Termos de utilização
+privacy	Política de privacidade
+help	Ajuda
+licences	Licenças de código aberto
+report	Denunciar
+report_body	Escreva para {email} a contar o que aconteceu. Também pode bloquear esta pessoa.
+problem_nav	O Ghal Bol teve um problema — enviar relatório
+problem_body	O relatório diz onde a aplicação falhou. Não contém mensagens, nomes nem chaves.

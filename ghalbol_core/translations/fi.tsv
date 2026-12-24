@@ -91,6 +91,7 @@ hide	Piilota
 unlock_with_biometrics	Avaa biometriikalla
 forgot_password	Unohditko salasanan?
 delete_identity	Poista identiteetti tältä laitteelta
+delete_identity_warning	Tämä poistaa identiteettisi tältä laitteelta. Ilman yksityistä avaintasi ja sen algoritmia viestejäsi ja yhteystietojasi ei voi enää koskaan avata. Tallenna ensin avain ja algoritmi.
 import_keystore_backup	Tuo avainsäilön varmuuskopio
 import_backup_body	Liitä koko avainsäilön JSON (tiedosto, joka tallennettiin nimellä ghalbol-keystore.json). Käytä samaa sovelluksen salasanaa kuin lukitusnäytöllä.
 import	Tuo
@@ -241,6 +242,7 @@ msg_password_changed	Salasana vaihdettu. Vie uusi varmuuskopio. Vanhat varmuusko
 msg_enter_current_and_new	Anna nykyinen salasana ja uusi salasana.
 msg_passwords_do_not_match	Uusi salasana ja vahvistus eivät täsmää.
 msg_choose_different_password	Valitse eri salasana.
+msg_password_advice	Käytä vähintään 8 merkkiä. Muutama toisiinsa liittymätön sana on helppo muistaa ja vaikea arvata.
 msg_still_changing_password	Salasanaa vaihdetaan yhä…
 msg_unlock_to_send	Avaa lukitus, jotta voit lähettää viestejä.
 msg_unlock_app_to_send	Avaa sovelluksen lukitus, jotta voit lähettää viestejä.
@@ -365,4 +367,31 @@ msg_call_video	Videopuhelu
 msg_call_missed_voice	Vastaamaton äänipuhelu
 msg_call_missed_video	Vastaamaton videopuhelu
 msg_call_cancelled	{kind} · peruttu
+msg_call_no_answer	{kind} · ei vastausta
+msg_call_declined	{kind} · hylätty
 msg_call_duration	{kind} · {time}
+day_today	Tänään
+day_yesterday	Eilen
+
+# ——— Options for a message ———
+reply	Vastaa
+copy	Kopioi
+pin	Kiinnitä
+unpin	Irrota
+delete_for_me	Poista minulta
+delete_for_everyone	Poista kaikilta
+msg_preview_deleted	Tämä viesti poistettiin
+saved_not_encrypted	Tallennettua kopiota ei ole salattu.
+hide_address	Piilota osoitteeni
+hide_address_warning	Tämä poistaa suorat (p2p) puhelut käytöstä. Puhelut kulkevat palvelimemme kautta, joten ne voivat olla hitaampia. Ne pysyvät salattuina.
+
+# ——— Terms, help, reports ———
+terms_agree	Jatkamalla hyväksyt käyttöehdot ja tietosuojakäytännön.
+terms	Käyttöehdot
+privacy	Tietosuojakäytäntö
+help	Ohje
+licences	Avoimen lähdekoodin lisenssit
+report	Ilmoita
+report_body	Kirjoita osoitteeseen {email}, mitä tapahtui. Voit myös estää henkilön.
+problem_nav	Ghal Bolissa oli ongelma — lähetä raportti
+problem_body	Raportti kertoo, missä sovellus epäonnistui. Siinä ei ole viestejä, nimiä eikä avaimia.

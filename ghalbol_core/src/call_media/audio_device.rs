@@ -17,7 +17,7 @@ use std::time::{Duration, Instant};
 use tokio::sync::mpsc;
 
 use super::FRAME_SAMPLES;
-use super::session::{AudioBackend, AudioStreams};
+use super::session::{AudioBackend, AudioStreams, PlayoutWant};
 use super::{log_audio_info, log_audio_warn};
 
 /// Engine sample rate (mono). The codec and jitter buffer all assume this.
@@ -271,6 +271,17 @@ mod device_backend {
             }
             waiting < largest_read + self.reserve
         }
+
+        /// How this speaker behaved, for the log.
+        fn report(&self, state: &SpeakerState) -> String {
+            let ms = |samples: usize| samples * super::super::FRAME_MS as usize / self.frame;
+            format!(
+                "speaker: block_ms={} reserve_ms={} underruns={}",
+                ms(state.largest_read.load(Ordering::Relaxed)),
+                ms(self.reserve),
+                self.underruns_seen,
+            )
+        }
     }
 
     pub struct DeviceAudioBackend {
@@ -297,7 +308,7 @@ mod device_backend {
         fn start(&mut self) -> Result<AudioStreams, String> {
             let (cap_tx, capture_rx) = mpsc::channel::<Vec<i16>>(64);
             let (playout_tx, playout_rx) = mpsc::channel::<Vec<i16>>(MAX_REQUESTED);
-            let (want_tx, playout_want) = mpsc::channel::<()>(MAX_REQUESTED);
+            let (want_tx, playout_want) = mpsc::channel::<PlayoutWant>(MAX_REQUESTED);
             let stop = Arc::clone(&self.stop);
             let stop_thread = Arc::clone(&stop);
 
@@ -326,8 +337,9 @@ mod device_backend {
                     Err(e)
                 }
                 Err(_) => {
+                    // The device hangs, so the thread cannot be waited for. It ends by itself
+                    // when the device answers after all.
                     stop.store(true, Ordering::Relaxed);
-                    let _ = thread.join();
                     Err("audio device init timed out".to_string())
                 }
             }
@@ -377,26 +389,35 @@ mod device_backend {
         resampler: LinearResampler,
         resampled: Vec<f32>,
         frame: Vec<i16>,
-        cap_tx: mpsc::Sender<Vec<i16>>,
+        out: MicOut,
+    }
+
+    /// Where the microphone's sound goes.
+    #[derive(Clone)]
+    pub(super) struct MicOut {
+        frames: mpsc::Sender<Vec<i16>>,
+        /// Set whenever sound arrives.
+        heard: Arc<AtomicBool>,
     }
 
     impl MicFeed {
-        pub(super) fn new(rate: u32, cap_tx: mpsc::Sender<Vec<i16>>) -> Self {
+        pub(super) fn new(rate: u32, out: MicOut) -> Self {
             Self {
                 resampler: LinearResampler::new(rate, ENGINE_RATE),
                 resampled: Vec::with_capacity(2048),
                 frame: Vec::with_capacity(FRAME_SAMPLES),
-                cap_tx,
+                out,
             }
         }
 
         pub(super) fn push(&mut self, mono: &[f32]) {
+            self.out.heard.store(true, Ordering::Relaxed);
             self.resampled.clear();
             self.resampler.process(mono, &mut self.resampled);
             for v in &self.resampled {
                 self.frame.push(f32_to_i16(*v));
                 if self.frame.len() == FRAME_SAMPLES {
-                    let _ = self.cap_tx.try_send(std::mem::take(&mut self.frame));
+                    let _ = self.out.frames.try_send(std::mem::take(&mut self.frame));
                     self.frame.reserve(FRAME_SAMPLES);
                 }
             }
@@ -435,6 +456,8 @@ mod device_backend {
     const REOPEN_WAIT: Duration = Duration::from_millis(200);
     /// Wait before looking for a microphone again.
     const MIC_RETRY: Duration = Duration::from_secs(2);
+    /// A microphone that delivers nothing for this long, not even silence, is opened again.
+    const MIC_STUCK: Duration = Duration::from_secs(3);
 
     /// Runs the speaker, and the microphone on a thread of its own: a new route (speaker button,
     /// headset) closes both, and neither should wait for the other to come back.
@@ -442,7 +465,7 @@ mod device_backend {
         stop: Arc<AtomicBool>,
         cap_tx: mpsc::Sender<Vec<i16>>,
         mut playout_rx: mpsc::Receiver<Vec<i16>>,
-        want_tx: mpsc::Sender<()>,
+        want_tx: mpsc::Sender<PlayoutWant>,
         ready_tx: std::sync::mpsc::Sender<Result<(), String>>,
     ) {
         // Set by a stream whose device went away.
@@ -497,15 +520,28 @@ mod device_backend {
     fn mic_thread_main(stop: &AtomicBool, cap_tx: &mpsc::Sender<Vec<i16>>) {
         const POLL: Duration = Duration::from_millis(10);
         let gone = Arc::new(AtomicBool::new(false));
+        let out = MicOut {
+            frames: cap_tx.clone(),
+            heard: Arc::new(AtomicBool::new(false)),
+        };
         let mut warned = false;
+        let mut follow_route = true;
         while !stop.load(Ordering::Relaxed) {
             gone.store(false, Ordering::Relaxed);
             let opened = Instant::now();
-            let wait = match open_mic(cap_tx, &gone) {
+            let wait = match open_mic(&out, &gone, follow_route) {
                 Ok(_mic) => {
                     warned = false;
+                    let mut heard_at = Instant::now();
                     while !stop.load(Ordering::Relaxed) && !gone.load(Ordering::Relaxed) {
                         std::thread::sleep(POLL);
+                        if out.heard.swap(false, Ordering::Relaxed) {
+                            heard_at = Instant::now();
+                        } else if heard_at.elapsed() > MIC_STUCK {
+                            log_audio_warn("mic delivers nothing, opening it again".to_string());
+                            follow_route = false;
+                            break;
+                        }
                     }
                     REOPEN_WAIT.saturating_sub(opened.elapsed())
                 }
@@ -531,7 +567,7 @@ mod device_backend {
         gone: &AtomicBool,
         speaker: OpenSpeaker<S>,
         playout_rx: &mut mpsc::Receiver<Vec<i16>>,
-        want_tx: &mpsc::Sender<()>,
+        want_tx: &mpsc::Sender<PlayoutWant>,
     ) -> bool {
         let OpenSpeaker {
             stream: _stream,
@@ -539,12 +575,20 @@ mod device_backend {
             queue: mut speaker,
             state,
         } = speaker;
+        let running = || !stop.load(Ordering::Relaxed) && !gone.load(Ordering::Relaxed);
+        while running() && state.largest_read.load(Ordering::Relaxed) == 0 {
+            std::thread::sleep(Duration::from_millis(2));
+        }
+        // Meant for the speaker before this one.
+        while playout_rx.try_recv().is_ok() {}
+        let _ = want_tx.try_send(PlayoutWant::CatchUp);
         let mut pacer = PlayoutPacer::new(rate);
         let mut requested = 0usize;
         let mut resampler = LinearResampler::new(ENGINE_RATE, rate);
         let mut mono_out: Vec<f32> = Vec::with_capacity(2048);
         while !stop.load(Ordering::Relaxed) {
             if gone.load(Ordering::Relaxed) {
+                log_audio_info(pacer.report(&state));
                 return true;
             }
             match playout_rx.try_recv() {
@@ -565,7 +609,7 @@ mod device_backend {
                     let largest_read = state.largest_read.load(Ordering::Relaxed);
                     let underruns = state.underruns.load(Ordering::Relaxed);
                     if pacer.wants_frame(waiting, largest_read, underruns)
-                        && want_tx.try_send(()).is_ok()
+                        && want_tx.try_send(PlayoutWant::Frame).is_ok()
                     {
                         requested += 1;
                     } else {
@@ -575,6 +619,7 @@ mod device_backend {
                 Err(mpsc::error::TryRecvError::Disconnected) => break,
             }
         }
+        log_audio_info(pacer.report(&state));
         false
     }
 }
@@ -582,7 +627,7 @@ mod device_backend {
 /// Desktop streams.
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod cpal_device {
-    use super::device_backend::{MicFeed, OpenSpeaker, SpeakerFeed, speaker_queue};
+    use super::device_backend::{MicFeed, MicOut, OpenSpeaker, SpeakerFeed, speaker_queue};
     use super::*;
 
     use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
@@ -640,8 +685,9 @@ mod cpal_device {
     }
 
     pub(super) fn open_mic(
-        cap_tx: &mpsc::Sender<Vec<i16>>,
+        out: &MicOut,
         gone: &Arc<AtomicBool>,
+        _follow_route: bool,
     ) -> Result<cpal::Stream, String> {
         let dev = cpal::default_host()
             .default_input_device()
@@ -653,7 +699,7 @@ mod cpal_device {
             Ok(ranges) => at_engine_rate(default, ranges),
             Err(_) => default,
         };
-        let feed = MicFeed::new(config.sample_rate().0, cap_tx.clone());
+        let feed = MicFeed::new(config.sample_rate().0, out.clone());
         let stream = match config.sample_format() {
             cpal::SampleFormat::F32 => build_input::<f32>(&dev, &config, feed, gone),
             cpal::SampleFormat::I16 => build_input::<i16>(&dev, &config, feed, gone),
@@ -739,14 +785,14 @@ mod cpal_device {
 /// microphone tuning, and the route that `CallAudioRoute` picks. cpal cannot ask for that.
 #[cfg(target_os = "android")]
 mod oboe_device {
-    use super::device_backend::{MicFeed, OpenSpeaker, SpeakerFeed, speaker_queue};
+    use super::device_backend::{MicFeed, MicOut, OpenSpeaker, SpeakerFeed, speaker_queue};
     use super::*;
 
     use oboe::{
-        AudioInputCallback, AudioInputStreamSafe, AudioOutputCallback, AudioOutputStreamSafe,
-        AudioStream, AudioStreamAsync, AudioStreamBase, AudioStreamBuilder, AudioStreamSafe,
-        ContentType, DataCallbackResult, Error, Input, InputPreset, Mono, Output, PerformanceMode,
-        SampleRateConversionQuality, Usage,
+        AudioApi, AudioInputCallback, AudioInputStreamSafe, AudioOutputCallback,
+        AudioOutputStreamSafe, AudioStream, AudioStreamAsync, AudioStreamBase, AudioStreamBuilder,
+        AudioStreamSafe, ContentType, DataCallbackResult, Error, Input, InputPreset, Mono, Output,
+        PerformanceMode, SampleRateConversionQuality, Usage,
     };
 
     pub(super) struct Speaker {
@@ -835,8 +881,25 @@ mod oboe_device {
         })
     }
 
+    /// `follow_route`: through OpenSL ES, which moves an open stream to the new microphone when the
+    /// route changes. AAudio closes it instead, and opening another takes most of a second.
     pub(super) fn open_mic(
-        cap_tx: &mpsc::Sender<Vec<i16>>,
+        out: &MicOut,
+        gone: &Arc<AtomicBool>,
+        follow_route: bool,
+    ) -> Result<AudioStreamAsync<Input, Mic>, String> {
+        if follow_route {
+            match open_mic_with(AudioApi::OpenSLES, out, gone) {
+                Ok(mic) => return Ok(mic),
+                Err(e) => log_audio_warn(format!("mic that follows the route: {e}")),
+            }
+        }
+        open_mic_with(AudioApi::Unspecified, out, gone)
+    }
+
+    fn open_mic_with(
+        api: AudioApi,
+        out: &MicOut,
         gone: &Arc<AtomicBool>,
     ) -> Result<AudioStreamAsync<Input, Mic>, String> {
         let mut mic = AudioStreamBuilder::default()
@@ -848,9 +911,10 @@ mod oboe_device {
             .set_channel_conversion_allowed(true)
             .set_format_conversion_allowed(true)
             .set_performance_mode(PerformanceMode::LowLatency)
+            .set_audio_api(api)
             .set_input_preset(InputPreset::VoiceCommunication)
             .set_callback(Mic {
-                feed: MicFeed::new(ENGINE_RATE, cap_tx.clone()),
+                feed: MicFeed::new(ENGINE_RATE, out.clone()),
                 gone: Arc::clone(gone),
             })
             .open_stream()

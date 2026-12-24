@@ -15,7 +15,6 @@ pub mod peer_session;
 pub mod prelude;
 pub mod runtime;
 pub mod session;
-pub mod transport_kem;
 pub mod types;
 pub mod ui_session;
 pub mod util;

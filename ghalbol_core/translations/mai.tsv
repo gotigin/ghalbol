@@ -97,6 +97,7 @@ hide	नुकाउ
 unlock_with_biometrics	बायोमेट्रिक सँ खोलू
 forgot_password	पासवर्ड बिसरि गेलहुँ?
 delete_identity	एहि डिवाइससँ पहिचान मेटाउ
+delete_identity_warning	एहिसँ अहाँक पहिचान एहि डिवाइससँ मेटा जाएत। निजी कुंजी आ ओकर एल्गोरिदम बिना अहाँक संदेश आ संपर्क फेर कहियो नहि खुजत। पहिने कुंजी आ एल्गोरिदम सहेजि लिअ।
 import_keystore_backup	कीस्टोर बैकअप आयात करू
 import_backup_body	पूरा कीस्टोर JSON चिपकाउ (ghalbol-keystore.json नामसँ सहेजल फाइल)। ओएह ऐप पासवर्ड उपयोग करू जे अहाँ खोलबाक स्क्रीनपर लिखैत छी।
 import	आयात करू
@@ -259,6 +260,7 @@ msg_password_changed	पासवर्ड बदलि गेल। नव ब�
 msg_enter_current_and_new	वर्तमान पासवर्ड आ नव पासवर्ड लिखू।
 msg_passwords_do_not_match	नव पासवर्ड आ पुष्टि मेल नहि खाइत अछि।
 msg_choose_different_password	दोसर पासवर्ड चुनू।
+msg_password_advice	कम सँ कम 8 अक्षर राखू। किछु असंबद्ध शब्द मोन राखब आसान आ अनुमान लगायब कठिन होइत अछि।
 msg_still_changing_password	एखनो पासवर्ड बदलल जा रहल अछि…
 msg_unlock_to_send	संदेश पठेबाक लेल खोलू।
 msg_unlock_app_to_send	संदेश पठेबाक लेल ऐप खोलू।
@@ -385,4 +387,33 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छूटल वॉइस कॉल
 msg_call_missed_video	छूटल वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कोनो उत्तर नहि
+msg_call_declined	{kind} · अस्वीकार कएल गेल
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	आइ
+day_yesterday	काल्हि
+
+# ——— Options for a message ———
+reply	उत्तर दिअ
+copy	कॉपी करू
+pin	पिन करू
+unpin	पिन हटाउ
+delete_for_me	हमरा लेल मेटाउ
+delete_for_everyone	सभक लेल मेटाउ
+msg_preview_deleted	ई संदेश मेटा देल गेल
+saved_not_encrypted	सहेजल कॉपी एन्क्रिप्टेड नहि अछि।
+hide_address	हमर पता नुकाउ
+hide_address_warning	एहिसँ सोझ (p2p) कॉल बन्न भऽ जाइत अछि। कॉल हमर सर्वर भऽ कऽ जाइत अछि, तेँ धीमा भऽ सकैत अछि। ओ एन्क्रिप्टेड रहैत अछि।
+
+# ——— Terms, help, reports ———
+terms_agree	आगाँ बढ़लासँ अहाँ उपयोगक शर्त आ गोपनीयता नीति स्वीकार करैत छी।
+terms	उपयोगक शर्त
+privacy	गोपनीयता नीति
+help	मदति
+licences	ओपन-सोर्स लाइसेंस
+report	शिकायत करू
+report_body	की भेल, से {email} पर लिखू। अहाँ एहि व्यक्तिकेँ ब्लॉक सेहो कऽ सकैत छी।
+problem_nav	Ghal Bol मे समस्या भेल छल — रिपोर्ट पठाउ
+problem_body	रिपोर्ट बतबैत अछि जे ऐप कतय बिगड़ल। एहिमे कोनो संदेश, नाम वा कुंजी नहि अछि।

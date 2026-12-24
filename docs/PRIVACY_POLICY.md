@@ -1,6 +1,6 @@
 # Ghal Bol — Privacy Policy
 
-**Last updated:** 18 December 2026
+**Last updated:** 24 December 2026
 
 | | |
 | --- | --- |
@@ -48,9 +48,10 @@ The app keeps data **locally** under your control, including:
 
 - **Cryptographic identity** — a local key pair (`secp256k1`, `ed25519`, or `ecdsa-p256`). The private key is stored in an encrypted **keystore** (`keystore_v1.json`, protected with your **app password** using Argon2id and ChaCha20-Poly1305).
 - **Contacts** — names, public keys, chat previews, unread counts, and trust/block flags, encrypted on the device.
-- **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device only**, encrypted. They open with your app password. If you **open** a file in another app, that app can read that one file until you open another file, lock the app or log out. On Android nothing unencrypted is written for this; on a computer a temporary unencrypted copy is made, and also removed when the app next starts; if you **save** a file, it goes to your Downloads unencrypted.
+- **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device only**, encrypted. They open with your app password. If you **open** a file in another app, that app can read that one file until you open another file, lock the app or log out. On Android nothing unencrypted is written for this; on a computer a temporary unencrypted copy is made, and also removed when the app next starts; if you **save** a file, it goes to your Downloads unencrypted. **Delete for everyone** erases your message from both devices once the other device gets the request; an old version of the app or a saved copy can still keep it.
 - **Preferences** — including the coordination server URL you use.
 - **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory and exportable **only if you choose** to share it (e.g. via the system share sheet).
+- **Problem note** — if the app fails, it writes down its version, your system, and the place in the program that failed. It holds no messages, names, or keys, and is never sent by itself: Settings offers to put it in an email to us, and it is deleted once you have done so.
 
 Your **app password** is used to unlock the keystore on the device. It is **not** transmitted to Ghal Bol servers. On Android you may enable biometric unlock; the password is then wrapped with a key in Android Keystore and still never sent to our servers.
 
@@ -90,13 +91,14 @@ When your app is online and registered, the server may store:
 | Data | Purpose |
 |------|---------|
 | **Public key** (66-character hex identity) | Identify your peer for lookup |
-| **Reachable endpoints** (e.g. IP addresses, ports, native endpoints, transport capabilities) | Allow other peers to dial you |
-| **Optional IPv4 / IPv6 hints** | Assist connection setup |
+| **Reachable endpoints and IP hints** — older versions of the app only | Allowed other peers to dial you |
 | **Last heartbeat timestamp** | Know whether you are currently reachable |
 
-Registration uses a **challenge–response**: you sign a server nonce with your private key so only the holder of that identity can register endpoints for that public key.
+Registration uses a **challenge–response**: you sign a server nonce with your private key so only the holder of that identity can register that public key. The current app no longer registers your IP address, so nobody can look it up there. It signs in with your public key to make and receive calls.
 
-**Retention:** Presence records are **ephemeral**. Entries expire after heartbeats stop (short TTL; stale peers are purged). There is **no** message archive on the server.
+**Retention:** Presence records are **ephemeral**. Entries expire after heartbeats stop (short TTL; stale peers are purged). There is **no** message archive on the server. The server does not log who asked for whom.
+
+**Who can ask:** Only a device that has signed in with its own identity can ask whether a given public key is online. There is no list of people who are online.
 
 **HTTPS:** Production coordination uses TLS. The app may be configured to use other URLs (including local development servers).
 
@@ -106,7 +108,9 @@ Registration uses a **challenge–response**: you sign a server nonce with your 
 
 Calls use **native encrypted media** over native connect (`/ghalbol/call/1.0.0` for voice, `/ghalbol/call-video/1.0.0` for video). **Call signaling** (invite, accept, hangup, video on/off) is exchanged over the **native connect** path, not through the delivery mailbox. **Chat text** uses the delivery server.
 
-Media is intended to flow **peer-to-peer** (direct over the internet or LAN, or through the coord byte bridge when no direct path works). To find a direct path, the two devices of an answered call exchange their IP addresses in an encrypted message, and each asks the coordination server which public address it is seen at. The server does not store that question. We do not operate a media server that decrypts call content.
+Media is intended to flow **peer-to-peer** (direct over the internet or LAN, or through the coord byte bridge when no direct path works). **Who sees your IP address:** only people in your contacts, during a call. Calls with anyone else go through our bridge, so they do not see it. **Hide my address** in Settings sends all calls through the bridge, and the same switch in a contact's menu does so for that contact; the contact is not told. Calls through the bridge stay end-to-end encrypted, and the bridge sees the IP address of both devices. On a shared Wi-Fi the app announces itself so that contacts there can connect directly, unless Hide my address in Settings is on.
+
+To find a direct path, the two devices of an answered call exchange their IP addresses in an encrypted message, and each asks the coordination server which public address it is seen at. The server does not store that question. We do not operate a media server that decrypts call content.
 
 ---
 
@@ -119,6 +123,12 @@ Invites (e.g. `https://ghalbol.com/connect/<public_key_hex>` or `ghalbol://conne
 ## Android background processing
 
 On Android, networking runs in the app process (there is no separate background service). Incoming calls, new messages and a locked keystore post notifications. A new-message notification shows the contact's name and only "New message", "Voice message" or "File" — never the message text. After a phone restart or an app update, `GhalbolBootReceiver` posts a notification saying Ghal Bol is off until you open and unlock it (it cannot open the app by itself on Android 10+); the notification holds no contact or message data. OEM battery limits may still delay mail until the process is running. The app sets `android:allowBackup="false"` so the OS does not include the encrypted keystore or chat stores in automatic cloud / adb backups.
+
+---
+
+## When you write to us
+
+Help, **Report** (in a chat's menu) and the problem report open your own mail app. Nothing goes out until you send the email. A report about a person names their public key, never your messages. We receive your email address and what you wrote, and keep it only as long as we need it to answer and to handle the report.
 
 ---
 
@@ -143,7 +153,7 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | Service | Role | Data involved |
 |---------|------|----------------|
 | **Ghal Bol coordination server** | Presence, endpoint lookup, WAN call byte bridge | Public key, endpoints, heartbeats; opaque bridged call bytes (not decrypted) |
-| **Ghal Bol delivery server** | Temporary text mailbox | Opaque E2E ciphertext until delivery ack; metadata for acks/TTL |
+| **Ghal Bol delivery server** | Temporary text mailbox | Opaque E2E ciphertext until delivery ack; metadata for acks/TTL, deleted 30 days after delivery or expiry |
 | **On-device camera / QR decode** | Decode invitation QR | Processing is **on-device** |
 | **Neutral connectivity probe** | `connectivitycheck.gstatic.com` when a Ghal Bol host failed | Whether general HTTPS works; not used for ads |
 | **Tor network** (only after a classified block, when Tor is available) | Alternate path to the **same** coord/delivery | Relays see encrypted Tor traffic, not chat plaintext |

@@ -30,3 +30,17 @@ async fn health_ok() {
     assert!(json["messages_expired"].is_number());
     assert!(json["live_sockets"].is_number());
 }
+
+#[tokio::test]
+async fn health_gives_no_numbers_to_forwarded_requests() {
+    let app = app(AppState::new_in_memory(DeliveryConfig::default()).unwrap());
+    let req = axum::http::Request::builder()
+        .uri("/health")
+        .header("x-forwarded-for", "203.0.113.9")
+        .body(Body::empty())
+        .unwrap();
+    let resp = app.oneshot(req).await.unwrap();
+    let bytes = axum::body::to_bytes(resp.into_body(), 4096).await.unwrap();
+    let v: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
+    assert_eq!(v, serde_json::json!({ "ok": true, "service": "ghalbol_delivery" }));
+}

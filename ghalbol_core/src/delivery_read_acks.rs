@@ -557,6 +557,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: Some(exit_ms),
+                hide_address: false,
             },
         )
         .unwrap();
@@ -575,6 +576,7 @@ mod tests {
                     received_at_ms: Some(at),
                     read_ack_sent: false,
                     played_ack_sent: false,
+                    about: None,
                     msg_kind: "text".into(),
                     duration_ms: None,
                     audio_path: None,
@@ -691,6 +693,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: Some(exit_ms),
+                hide_address: false,
             },
         )
         .unwrap();
@@ -709,6 +712,7 @@ mod tests {
                 received_at_ms: Some(6_000),
                 read_ack_sent: false,
                 played_ack_sent: false,
+                about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
                 audio_path: None,
@@ -855,6 +859,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();
@@ -873,6 +878,7 @@ mod tests {
                 received_at_ms: Some(1_000),
                 read_ack_sent: true,
                 played_ack_sent: false,
+                about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
                 audio_path: None,
@@ -943,6 +949,7 @@ mod tests {
                     is_known: true,
                     is_blocked: false,
                     chat_room_exit_at_ms: exit,
+                    hide_address: false,
                 },
             )
             .unwrap();
@@ -962,6 +969,7 @@ mod tests {
                 received_at_ms: Some(4_000),
                 read_ack_sent: false,
                 played_ack_sent: false,
+                about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
                 audio_path: None,
@@ -1034,6 +1042,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();
@@ -1052,6 +1061,7 @@ mod tests {
                 received_at_ms: Some(1_000),
                 read_ack_sent: true,
                 played_ack_sent: false,
+                about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
                 audio_path: None,

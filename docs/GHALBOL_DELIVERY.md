@@ -85,6 +85,7 @@ Server:
 
 - marks message as delivered
 - deletes the message but still keeps metadata to keep track of message state (recv ack and read ack)
+- deletes that metadata 30 days after delivery or expiry
 
 
 So 
@@ -324,6 +325,8 @@ Server stores:
 - encrypted payload
 - delivery metadata
 - expiry metadata
+
+Metadata of a finished message is deleted after 30 days. Logs do not name senders or recipients.
 
 Server never stores plaintext.
 

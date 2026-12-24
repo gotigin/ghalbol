@@ -90,7 +90,7 @@ restart the node to force re-discovery.
 ## Transport handshake (Noise + identity proof)
 
 Pattern: **`Noise_XX_25519_ChaChaPoly_BLAKE2s`** (`snow`), prologue bytes
-`"ghalbol_connect_v1"`. Static X25519 keys are generated **per process start** — they are
+`"ghalbol_connect_v1"`. Static X25519 keys are generated **for every handshake** — they are
 transport keys, not identity. Identity binding happens with an explicit proof inside the
 encrypted handshake payloads:
 
@@ -104,9 +104,15 @@ encrypted handshake payloads:
 ```json
 {
   "identity_wire": "<normalized contact identity wire>",
-  "sig_hex": "<identity signature over sign bytes>"
+  "sig_hex": "<identity signature over sign bytes>",
+  "transport_x25519_hex": "<X25519 public key for the inner layer of calls>"
 }
 ```
+
+`transport_x25519_hex` is new at every start of the app and never stored. Call signals, call media
+and `ghalbol_msg_v1` payloads on the session are sealed with keys derived from it. Apps from before
+this field leave it out. Nobody on the way can remove it, because the proof is inside the encrypted
+payload of a handshake that only the proven identity can complete.
 
 Sign bytes: `"ghalbol_connect_v1/proof" || noise_handshake_hash || x25519_static_public`.
 
@@ -154,7 +160,8 @@ ciphertext:
 Payloads larger than one Noise message (65519 bytes of plaintext) are split across consecutive
 Noise messages by the writer and reassembled by length before frame dispatch.
 
-Keepalive: ping every **20 s** of write inactivity; peer answers pong; session closed after
+Keepalive: ping every **20 s** of write inactivity (every **500 ms** while pictures are sent, to
+measure the path); peer answers pong; session closed after
 **120 s** without any inbound bytes. These are product-controlled guardrail timers, not policy
 timers (TRANSPORT.md "Event-driven async").
 
@@ -163,7 +170,7 @@ timers (TRANSPORT.md "Event-driven async").
 Channel 0 carries the **unchanged** envelopes:
 
 - `ghalbol_msg_v1` (text, `ack_received`, `ack_read`) — `docs/GHALBOL_DM_MSG_V1.md`,
-  including transport-KEM v2 sealing after `TransportKemHello`.
+  including transport-KEM v2 sealing with the keys from the handshake proof.
 - `ghalbol_call_v1` signaling — `docs/GHALBOL_VOICE_V1.md`.
 
 The connect layer moves bytes; message-level E2E, signatures, ack policy, outbox, and
@@ -187,6 +194,8 @@ Order of paths for media, checked again for as long as the call lasts (`call_dir
 IPv6, direct IPv4 (local network, or through routers with the coord
 [address service](COORDINATION_SERVER.md#address-service-udp)), then the connect session, which is
 the bridge on WAN. The bridge carries media only until a direct path is up, or while there is none.
+A direct path is tried only when [both sides may show their address](TRANSPORT.md#who-may-see-this-devices-address);
+otherwise no `ice` signal is sent and the call stays on the bridge.
 
 Where the system has no IPv6, the call socket is an IPv4 one and direct IPv4 still works.
 
@@ -199,12 +208,23 @@ A call also ends when the other side goes away without a hangup:
 
 - The direct path closes with "call ended" as soon as the peer hangs up. That ends the call at
   once (`remote_hangup`), without waiting for the hangup signal through the server.
-- No voice packet for 15 seconds after some had arrived (`peer_session_lost`): the peer's app or
+- No voice packet for 15 seconds after some had arrived, or none at all for 30 seconds after the
+  answer (`peer_session_lost`): the peer's app or
   network is gone. Muted peers still send packets, and a lost network has time to come back. The call screen says
   "Connecting" after 2 seconds. A direct path that is silent for 1.5 seconds is set aside: media goes
   through the server until packets arrive on it again.
-- Our own audio session stopped without being asked to (`media_failed`). A hangup is sent and the
+- Our own audio session stopped without being asked to, or the sound device did not start
+  (`media_failed`). A hangup is sent and the
   call ends here too, so neither side stays on the call screen.
+
+A network change during a call (`run_connect_upkeep`, `call_direct::receive`):
+
+- After 3 seconds in which nothing arrived, the call's session is closed although it still looks
+  open: nothing reports that its TCP connection went with the old network. A new one is asked for
+  at once. It has 6 seconds to bring the voice back before it is replaced as well.
+- The direct path follows the connecting side to a new address by itself. The other side starts a
+  new attempt after 1.5 seconds of silence when its addresses are no longer those it had while
+  packets still arrived, and so does the connecting side after 3 seconds.
 
 ---
 
@@ -243,6 +263,24 @@ The coord server pairs two **outbound** client connections and pipes opaque byte
 A new `POST /v1/bridge/request` for the same caller→callee (or same `call_id`) **replaces**
 prior unpaired pending entries so retries after a failed WSS connect are not blocked by
 `bridge limit per identity`.
+
+### Media over the bridge
+
+Everything in a bridged call shares one ordered byte stream, so whatever is queued in front of a
+packet delays it. The rules, for any device and network:
+
+- **Queue where it can be sorted.** The app keeps the socket's own buffers small (a 4 KB pipe to
+  the WebSocket, `TCP_NODELAY`, and `TCP_NOTSENT_LOWAT` on Linux and Android) and holds packets in
+  the session's outbox (`peer_session.rs`). Signals leave first, then voice, then pictures and files.
+  Voice older than 400 ms is dropped.
+- **Skip pictures before encoding, not after.** When pictures have waited 100 ms for the socket, the
+  camera's next ones are not encoded (`call_video/backlog.rs`).
+- **Small pieces.** Pictures are cut into 4 KB pieces, so that voice never waits long behind one.
+- **Know the path.** Pings give the round trip without a queue, also on long routes. See
+  [Congestion control](GHALBOL_VIDEO_NATIVE_V1.md#congestion-control--adaptive-quality).
+
+What this cannot change: one lost packet holds up everything behind it for a round trip, so on a
+network that loses packets a bridged call shows fewer pictures than a direct one.
 
 ---
 

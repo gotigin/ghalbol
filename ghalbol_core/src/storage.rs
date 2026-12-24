@@ -29,6 +29,8 @@ impl KeystoreIoGuard {
         let path = keystore_v1_path(cfg)?;
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent)?;
+            // Contacts, messages, voice notes and files live below it too.
+            let _ = restrict_private_dir(parent);
         }
         let lock_path = path.with_extension("json.lock");
         let lock_file = OpenOptions::new()
@@ -99,9 +101,17 @@ impl StorageConfig {
     }
 }
 
+/// A wrong password is everyday news: say it plainly (`msg_wrong_password`).
+fn keystore_error_text(e: &KeystoreError) -> String {
+    match e {
+        KeystoreError::Decrypt => e.to_string(),
+        _ => format!("keystore crypto: {e}"),
+    }
+}
+
 #[derive(Debug, Error)]
 pub enum KeystoreStorageError {
-    #[error("keystore crypto: {0}")]
+    #[error("{}", keystore_error_text(.0))]
     Crypto(#[from] KeystoreError),
 
     #[error("This private key belongs to a different identity.")]
@@ -120,6 +130,19 @@ pub enum KeystoreStorageError {
         "ANDROID_LIBRARY_NAMESPACE must be qualifier.org.application (three dot-separated segments)"
     )]
     InvalidLibraryNamespace,
+}
+
+/// Nobody else on this computer may look inside.
+#[cfg(unix)]
+fn restrict_private_dir(path: &Path) -> io::Result<()> {
+    use std::os::unix::fs::PermissionsExt;
+    fs::set_permissions(path, fs::Permissions::from_mode(0o700))
+}
+
+#[cfg(not(unix))]
+fn restrict_private_dir(path: &Path) -> io::Result<()> {
+    let _ = path;
+    Ok(())
 }
 
 #[derive(Clone, Debug)]
@@ -580,6 +603,19 @@ mod tests {
     };
     use tempfile::TempDir;
 
+    #[cfg(unix)]
+    #[test]
+    fn the_data_folder_is_closed_to_other_users() {
+        use std::os::unix::fs::PermissionsExt;
+        let td = TempDir::new().unwrap();
+        let cfg = StorageConfig::new("dev.private").with_override_data_dir(td.path());
+        let dir = namespace_data_dir(&cfg).unwrap();
+        fs::create_dir_all(&dir).unwrap();
+        fs::set_permissions(&dir, fs::Permissions::from_mode(0o755)).unwrap();
+        create_or_unlock_identity_v1(&cfg, "pw").unwrap();
+        assert_eq!(fs::metadata(&dir).unwrap().permissions().mode() & 0o777, 0o700);
+    }
+
     #[test]
     fn keystore_v1_file_exists_false_until_saved() {
         let td = TempDir::new().unwrap();
@@ -758,8 +794,7 @@ mod tests {
 
         let _ = create_or_unlock_identity_v1(&cfg, "pw").unwrap();
         let err = create_or_unlock_identity_v1(&cfg, "nope").unwrap_err();
-        let msg = err.to_string();
-        assert!(msg.contains("decrypt failed") || msg.contains("kdf failed"));
+        assert_eq!(err.to_string(), crate::i18n::t("en", "msg_wrong_password"));
     }
 
     #[test]

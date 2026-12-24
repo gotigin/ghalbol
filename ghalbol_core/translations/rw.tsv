@@ -97,6 +97,7 @@ hide	Hisha
 unlock_with_biometrics	Fungura ukoresheje igikumwe cyangwa isura
 forgot_password	Wibagiwe ijambobanga?
 delete_identity	Siba umwirondoro kuri iki gikoresho
+delete_identity_warning	Ibi bisiba umwirondoro wawe kuri iki gikoresho. Udafite urufunguzo rwawe bwite n'uburyo bwarwo, ubutumwa bwawe n'abo muvugana ntibizongera gufunguka na rimwe. Banza ubike urufunguzo n'uburyo bwarwo.
 import_keystore_backup	Injiza kopi y'ububiko bw'imfunguzo
 import_backup_body	Shyiramo JSON yose y'ububiko bw'imfunguzo (dosiye yabitswe nka ghalbol-keystore.json). Koresha ijambobanga rimwe wandika kuri ecran yo gufungura.
 import	Injiza
@@ -259,6 +260,7 @@ msg_password_changed	Ijambobanga ryahinduwe. Ohereza kopi nshya. Kopi za kera zi
 msg_enter_current_and_new	Andika ijambobanga ry'ubu n'irishya.
 msg_passwords_do_not_match	Ijambobanga rishya n'iryemeza ntibihuye.
 msg_choose_different_password	Hitamo irindi jambobanga.
+msg_password_advice	Koresha nibura inyuguti 8. Amagambo make adafitanye isano yoroshye kwibuka kandi agoye gukekeranya.
 msg_still_changing_password	Turacyahindura ijambobanga…
 msg_unlock_to_send	Fungura kugira ngo wohereze ubutumwa.
 msg_unlock_app_to_send	Fungura porogaramu kugira ngo wohereze ubutumwa.
@@ -385,4 +387,33 @@ msg_call_video	Guhamagara kuri videwo
 msg_call_missed_voice	Guhamagara mu ijwi kutitabwe
 msg_call_missed_video	Guhamagara kuri videwo kutitabwe
 msg_call_cancelled	{kind} · byahagaritswe
+msg_call_no_answer	{kind} · nta gisubizo
+msg_call_declined	{kind} · byanzwe
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Uyu munsi
+day_yesterday	Ejo hashize
+
+# ——— Options for a message ———
+reply	Subiza
+copy	Koporora
+pin	Pina
+unpin	Kuraho pini
+delete_for_me	Siba kuri njye
+delete_for_everyone	Siba kuri bose
+msg_preview_deleted	Ubu butumwa bwasibwe
+saved_not_encrypted	Kopi yabitswe ntirinzwe na encryption.
+hide_address	Hisha aderesi yanjye
+hide_address_warning	Ibi bizimya guhamagara mu buryo butaziguye (p2p). Guhamagara binyura kuri seriveri yacu, bityo bishobora gutinda. Bikomeza kuba bihishe mu ibanga.
+
+# ——— Terms, help, reports ———
+terms_agree	Ukomeje, uba wemeye amategeko agenga imikoreshereze na politiki y'ibanga.
+terms	Amategeko agenga imikoreshereze
+privacy	Politiki y'ibanga
+help	Ubufasha
+licences	Impushya za porogaramu zifunguye
+report	Tanga raporo
+report_body	Andikira {email} ibyabaye. Ushobora no guhagarika uyu muntu.
+problem_nav	Ghal Bol yagize ikibazo — ohereza raporo
+problem_body	Raporo ivuga aho porogaramu yananiriwe. Nta butumwa, amazina cyangwa imfunguzo birimo.

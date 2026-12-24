@@ -91,6 +91,7 @@ hide	Скрий
 unlock_with_biometrics	Отключи с биометрия
 forgot_password	Забравена парола?
 delete_identity	Изтрий профила от това устройство
+delete_identity_warning	Това изтрива профила ви от това устройство. Без частния ключ и неговия алгоритъм съобщенията и контактите ви никога повече няма да могат да се отворят. Първо запазете ключа и алгоритъма.
 import_keystore_backup	Импорт на резервно копие на ключовете
 import_backup_body	Поставете целия JSON на хранилището за ключове (файла, запазен като ghalbol-keystore.json). Използвайте същата парола на приложението, която въвеждате на екрана за отключване.
 import	Импортирай
@@ -241,6 +242,7 @@ msg_password_changed	Паролата е сменена. Експортирай�
 msg_enter_current_and_new	Въведете текущата и новата парола.
 msg_passwords_do_not_match	Новата парола и потвърждението не съвпадат.
 msg_choose_different_password	Изберете друга парола.
+msg_password_advice	Използвайте поне 8 знака. Няколко несвързани думи се помнят лесно и се отгатват трудно.
 msg_still_changing_password	Паролата още се сменя…
 msg_unlock_to_send	Отключете, за да изпращате съобщения.
 msg_unlock_app_to_send	Отключете приложението, за да изпращате съобщения.
@@ -365,4 +367,31 @@ msg_call_video	Видеообаждане
 msg_call_missed_voice	Пропуснато гласово обаждане
 msg_call_missed_video	Пропуснато видеообаждане
 msg_call_cancelled	{kind} · отменено
+msg_call_no_answer	{kind} · без отговор
+msg_call_declined	{kind} · отказано
 msg_call_duration	{kind} · {time}
+day_today	Днес
+day_yesterday	Вчера
+
+# ——— Options for a message ———
+reply	Отговори
+copy	Копирай
+pin	Закачи
+unpin	Откачи
+delete_for_me	Изтрий при мен
+delete_for_everyone	Изтрий при всички
+msg_preview_deleted	Това съобщение беше изтрито
+saved_not_encrypted	Запазеното копие не е шифровано.
+hide_address	Скрий адреса ми
+hide_address_warning	Това изключва директните (p2p) обаждания. Обажданията минават през нашия сървър и може да са по-бавни. Те остават шифровани.
+
+# ——— Terms, help, reports ———
+terms_agree	С продължаването приемате условията за ползване и политиката за поверителност.
+terms	Условия за ползване
+privacy	Политика за поверителност
+help	Помощ
+licences	Лицензи с отворен код
+report	Подаване на сигнал
+report_body	Пишете на {email} какво се случи. Можете и да блокирате този човек.
+problem_nav	Ghal Bol имаше проблем — изпратете отчет
+problem_body	Отчетът показва къде приложението се е повредило. В него няма съобщения, имена или ключове.

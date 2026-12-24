@@ -139,7 +139,7 @@ Responses: `message.upload.ok` or `error` (`quota_exceeded`, `invalid_envelope`,
 
 ### `inbox.ack`
 
-Recipient acknowledges delivery (deletes ciphertext, retains metadata).
+Recipient acknowledges delivery (deletes ciphertext, retains metadata for 30 days).
 
 ```json
 {
@@ -329,7 +329,7 @@ Response to `mailbox.outbox.list`:
 }
 ```
 
-`state`: `queued` | `delivered` | `read` | `expired` (metadata rows may remain after blob delete).
+`state`: `queued` | `delivered` | `read` | `expired` (metadata rows remain for 30 days after delivery or expiry).
 
 ### `quota.warning`
 

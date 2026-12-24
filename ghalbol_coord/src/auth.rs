@@ -18,6 +18,7 @@ use std::time::{Duration, Instant};
 pub enum ChallengePurpose {
     Register,
     Bridge,
+    Session,
 }
 
 impl ChallengePurpose {
@@ -25,6 +26,7 @@ impl ChallengePurpose {
         match self {
             Self::Register => "register",
             Self::Bridge => "bridge",
+            Self::Session => "session",
         }
     }
 }
@@ -232,13 +234,21 @@ pub fn verify_registration_signature(
     signature: &[u8],
 ) -> ApiResult<()> {
     let wire = normalize_identity_wire(identity_wire)?;
-    let id = Identity::parse(&wire)?;
-    let challenge = registration_challenge_bytes(nonce, &wire);
+    verify_identity_message(&wire, &registration_challenge_bytes(nonce, &wire), signature)
+}
+
+/// Check `signature` over `message` with the key named by `identity_wire`.
+pub(crate) fn verify_identity_message(
+    identity_wire: &str,
+    message: &[u8],
+    signature: &[u8],
+) -> ApiResult<()> {
+    let id = Identity::parse(identity_wire)?;
     match id.algorithm {
         IdentityAlgorithm::Secp256k1 => {
             let pk = PublicKey::from_slice(&id.public_key)
                 .map_err(|_| ServerError::BadRequest("secp256k1 public key invalid".into()))?;
-            let msg = registration_message_digest(nonce, &wire);
+            let msg = Message::from_digest(Sha256::digest(message).into());
             let sig = Signature::from_der(signature)
                 .map_err(|_| ServerError::Unauthorized("signature invalid".into()))?;
             Secp256k1::verification_only()
@@ -253,7 +263,7 @@ pub fn verify_registration_signature(
                 .map_err(|_| ServerError::BadRequest("ed25519 public key invalid".into()))?;
             let sig = Ed25519Sig::from_slice(signature)
                 .map_err(|_| ServerError::Unauthorized("signature invalid".into()))?;
-            vk.verify(&challenge, &sig)
+            vk.verify(message, &sig)
                 .map_err(|_| ServerError::Unauthorized("signature verify failed".into()))?;
         }
         IdentityAlgorithm::EcdsaP256 => {
@@ -262,7 +272,7 @@ pub fn verify_registration_signature(
             let sig = EcdsaSig::from_der(signature)
                 .or_else(|_| EcdsaSig::from_slice(signature))
                 .map_err(|_| ServerError::Unauthorized("signature invalid".into()))?;
-            EcdsaVerifier::verify(&vk, &challenge, &sig)
+            EcdsaVerifier::verify(&vk, message, &sig)
                 .map_err(|_| ServerError::Unauthorized("signature verify failed".into()))?;
         }
     }

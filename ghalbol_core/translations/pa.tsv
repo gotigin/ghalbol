@@ -91,6 +91,7 @@ hide	ਲੁਕਾਓ
 unlock_with_biometrics	ਬਾਇਓਮੈਟ੍ਰਿਕਸ ਨਾਲ ਅਨਲਾਕ ਕਰੋ
 forgot_password	ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?
 delete_identity	ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਪਛਾਣ ਮਿਟਾਓ
+delete_identity_warning	ਇਸ ਨਾਲ ਤੁਹਾਡੀ ਪਛਾਣ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਮਿਟ ਜਾਵੇਗੀ। ਨਿੱਜੀ ਕੁੰਜੀ ਅਤੇ ਉਸ ਦੇ ਐਲਗੋਰਿਦਮ ਤੋਂ ਬਿਨਾਂ ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਅਤੇ ਸੰਪਰਕ ਮੁੜ ਕਦੇ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਣਗੇ। ਪਹਿਲਾਂ ਕੁੰਜੀ ਅਤੇ ਐਲਗੋਰਿਦਮ ਸੰਭਾਲ ਲਓ।
 import_keystore_backup	ਕੀ-ਸਟੋਰ ਬੈਕਅੱਪ ਆਯਾਤ ਕਰੋ
 import_backup_body	ਪੂਰਾ ਕੀ-ਸਟੋਰ JSON ਪੇਸਟ ਕਰੋ (ghalbol-keystore.json ਵਜੋਂ ਸੇਵ ਕੀਤੀ ਫ਼ਾਈਲ)। ਉਹੀ ਐਪ ਪਾਸਵਰਡ ਵਰਤੋ ਜੋ ਤੁਸੀਂ ਅਨਲਾਕ ਸਕ੍ਰੀਨ 'ਤੇ ਲਿਖਦੇ ਹੋ।
 import	ਆਯਾਤ ਕਰੋ
@@ -241,6 +242,7 @@ msg_password_changed	ਪਾਸਵਰਡ ਬਦਲ ਗਿਆ। ਨਵਾਂ ਬ�
 msg_enter_current_and_new	ਮੌਜੂਦਾ ਪਾਸਵਰਡ ਅਤੇ ਨਵਾਂ ਪਾਸਵਰਡ ਲਿਖੋ।
 msg_passwords_do_not_match	ਨਵਾਂ ਪਾਸਵਰਡ ਅਤੇ ਪੁਸ਼ਟੀ ਵਾਲਾ ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।
 msg_choose_different_password	ਕੋਈ ਹੋਰ ਪਾਸਵਰਡ ਚੁਣੋ।
+msg_password_advice	ਘੱਟੋ-ਘੱਟ 8 ਅੱਖਰ ਵਰਤੋ। ਆਪਸ ਵਿੱਚ ਬਿਨਾਂ ਸੰਬੰਧ ਵਾਲੇ ਕੁਝ ਸ਼ਬਦ ਯਾਦ ਰੱਖਣੇ ਸੌਖੇ ਅਤੇ ਬੁੱਝਣੇ ਔਖੇ ਹੁੰਦੇ ਹਨ।
 msg_still_changing_password	ਅਜੇ ਪਾਸਵਰਡ ਬਦਲਿਆ ਜਾ ਰਿਹਾ ਹੈ…
 msg_unlock_to_send	ਸੁਨੇਹੇ ਭੇਜਣ ਲਈ ਅਨਲਾਕ ਕਰੋ।
 msg_unlock_app_to_send	ਸੁਨੇਹੇ ਭੇਜਣ ਲਈ ਐਪ ਅਨਲਾਕ ਕਰੋ।
@@ -365,4 +367,31 @@ msg_call_video	ਵੀਡੀਓ ਕਾਲ
 msg_call_missed_voice	ਮਿਸ ਹੋਈ ਵੌਇਸ ਕਾਲ
 msg_call_missed_video	ਮਿਸ ਹੋਈ ਵੀਡੀਓ ਕਾਲ
 msg_call_cancelled	{kind} · ਰੱਦ ਹੋਈ
+msg_call_no_answer	{kind} · ਕੋਈ ਜਵਾਬ ਨਹੀਂ
+msg_call_declined	{kind} · ਇਨਕਾਰ ਕੀਤੀ ਗਈ
 msg_call_duration	{kind} · {time}
+day_today	ਅੱਜ
+day_yesterday	ਬੀਤਿਆ ਕੱਲ੍ਹ
+
+# ——— Options for a message ———
+reply	ਜਵਾਬ ਦਿਓ
+copy	ਕਾਪੀ ਕਰੋ
+pin	ਪਿੰਨ ਕਰੋ
+unpin	ਪਿੰਨ ਹਟਾਓ
+delete_for_me	ਮੇਰੇ ਲਈ ਮਿਟਾਓ
+delete_for_everyone	ਸਭ ਲਈ ਮਿਟਾਓ
+msg_preview_deleted	ਇਹ ਸੁਨੇਹਾ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ
+saved_not_encrypted	ਸੰਭਾਲੀ ਗਈ ਕਾਪੀ ਇਨਕ੍ਰਿਪਟ ਨਹੀਂ ਹੈ।
+hide_address	ਮੇਰਾ ਪਤਾ ਲੁਕਾਓ
+hide_address_warning	ਇਸ ਨਾਲ ਸਿੱਧੀਆਂ (p2p) ਕਾਲਾਂ ਬੰਦ ਹੋ ਜਾਂਦੀਆਂ ਹਨ। ਕਾਲਾਂ ਸਾਡੇ ਸਰਵਰ ਰਾਹੀਂ ਜਾਂਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਹੌਲੀ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਉਹ ਇਨਕ੍ਰਿਪਟਡ ਰਹਿੰਦੀਆਂ ਹਨ।
+
+# ——— Terms, help, reports ———
+terms_agree	ਅੱਗੇ ਵਧ ਕੇ ਤੁਸੀਂ ਵਰਤੋਂ ਦੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਪਰਦੇਦਾਰੀ ਨੀਤੀ ਮੰਨਦੇ ਹੋ।
+terms	ਵਰਤੋਂ ਦੀਆਂ ਸ਼ਰਤਾਂ
+privacy	ਪਰਦੇਦਾਰੀ ਨੀਤੀ
+help	ਮਦਦ
+licences	ਓਪਨ-ਸੋਰਸ ਲਾਇਸੰਸ
+report	ਸ਼ਿਕਾਇਤ ਕਰੋ
+report_body	ਕੀ ਹੋਇਆ, {email} 'ਤੇ ਲਿਖੋ। ਤੁਸੀਂ ਇਸ ਵਿਅਕਤੀ ਨੂੰ ਬਲੌਕ ਵੀ ਕਰ ਸਕਦੇ ਹੋ।
+problem_nav	Ghal Bol ਵਿੱਚ ਸਮੱਸਿਆ ਆਈ ਸੀ — ਰਿਪੋਰਟ ਭੇਜੋ
+problem_body	ਰਿਪੋਰਟ ਦੱਸਦੀ ਹੈ ਕਿ ਐਪ ਕਿੱਥੇ ਰੁਕੀ। ਇਸ ਵਿੱਚ ਕੋਈ ਸੁਨੇਹਾ, ਨਾਂ ਜਾਂ ਕੁੰਜੀ ਨਹੀਂ ਹੈ।

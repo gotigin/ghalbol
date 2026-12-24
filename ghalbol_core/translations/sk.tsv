@@ -97,6 +97,7 @@ hide	Skryť
 unlock_with_biometrics	Odomknúť biometrikou
 forgot_password	Zabudli ste heslo?
 delete_identity	Odstrániť identitu z tohto zariadenia
+delete_identity_warning	Týmto odstránite svoju identitu z tohto zariadenia. Bez súkromného kľúča a jeho algoritmu sa vaše správy a kontakty už nikdy nebudú dať otvoriť. Najprv si uložte kľúč a algoritmus.
 import_keystore_backup	Importovať zálohu úložiska kľúčov
 import_backup_body	Vložte celý JSON úložiska kľúčov (súbor uložený ako ghalbol-keystore.json). Použite rovnaké heslo aplikácie, aké zadávate na obrazovke odomknutia.
 import	Importovať
@@ -259,6 +260,7 @@ msg_password_changed	Heslo zmenené. Exportujte novú zálohu. Staršie zálohy 
 msg_enter_current_and_new	Zadajte súčasné heslo a nové heslo.
 msg_passwords_do_not_match	Nové heslo a potvrdenie sa nezhodujú.
 msg_choose_different_password	Zvoľte iné heslo.
+msg_password_advice	Použite aspoň 8 znakov. Niekoľko nesúvisiacich slov sa ľahko pamätá a ťažko uhádne.
 msg_still_changing_password	Heslo sa stále mení…
 msg_unlock_to_send	Na odosielanie správ odomknite.
 msg_unlock_app_to_send	Na odosielanie správ odomknite aplikáciu.
@@ -385,4 +387,33 @@ msg_call_video	Videohovor
 msg_call_missed_voice	Zmeškaný hlasový hovor
 msg_call_missed_video	Zmeškaný videohovor
 msg_call_cancelled	{kind} · zrušený
+msg_call_no_answer	{kind} · bez odpovede
+msg_call_declined	{kind} · odmietnutý
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Dnes
+day_yesterday	Včera
+
+# ——— Options for a message ———
+reply	Odpovedať
+copy	Kopírovať
+pin	Pripnúť
+unpin	Odopnúť
+delete_for_me	Odstrániť u mňa
+delete_for_everyone	Odstrániť u všetkých
+msg_preview_deleted	Táto správa bola odstránená
+saved_not_encrypted	Uložená kópia nie je šifrovaná.
+hide_address	Skryť moju adresu
+hide_address_warning	Toto vypne priame (p2p) hovory. Hovory idú cez náš server, takže môžu byť pomalšie. Zostávajú šifrované.
+
+# ——— Terms, help, reports ———
+terms_agree	Pokračovaním prijímate podmienky používania a zásady ochrany súkromia.
+terms	Podmienky používania
+privacy	Zásady ochrany súkromia
+help	Pomoc
+licences	Licencie otvoreného softvéru
+report	Nahlásiť
+report_body	Napíšte na {email}, čo sa stalo. Túto osobu môžete aj zablokovať.
+problem_nav	Ghal Bol mal problém — odoslať hlásenie
+problem_body	Hlásenie hovorí, kde aplikácia zlyhala. Neobsahuje správy, mená ani kľúče.

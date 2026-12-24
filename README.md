@@ -167,6 +167,12 @@ When adding a new communication product under the Ghal Bol brand:
 
 See [`docs/GHALBOL_BRAND.md`](docs/GHALBOL_BRAND.md) for brand doctrine and naming conventions.
 
+## Licence
+
+The code is licensed under either [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your choice.
+The licences of everything the app is built from are in
+`apps/ghalbol/resources/licences/third-party.txt`, written by `scripts/third_party_licences.py`.
+
 ---
 
 **Current product:** Ghal Bol messenger — E2EE text plus voice/video calls (public app name Ghal Bol)

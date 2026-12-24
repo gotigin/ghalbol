@@ -97,6 +97,7 @@ hide	Թաքցնել
 unlock_with_biometrics	Ապակողպել կենսաչափությամբ
 forgot_password	Մոռացե՞լ եք գաղտնաբառը
 delete_identity	Ջնջել ինքնությունն այս սարքից
+delete_identity_warning	Սա ջնջում է ձեր ինքնությունն այս սարքից։ Առանց գաղտնի բանալու և դրա ալգորիթմի ձեր հաղորդագրություններն ու կոնտակտներն այլևս երբեք հնարավոր չի լինի բացել։ Նախ պահեք բանալին և ալգորիթմը։
 import_keystore_backup	Ներմուծել բանալիների պահոցի պահուստային պատճենը
 import_backup_body	Տեղադրեք բանալիների պահոցի ամբողջական JSON-ը (ghalbol-keystore.json անունով պահված ֆայլը)։ Օգտագործեք նույն հավելվածի գաղտնաբառը, որը մուտքագրում եք ապակողպման էկրանին։
 import	Ներմուծել
@@ -259,6 +260,7 @@ msg_password_changed	Գաղտնաբառը փոխվեց։ Արտահանեք նո
 msg_enter_current_and_new	Մուտքագրեք ներկայիս գաղտնաբառը և նոր գաղտնաբառ։
 msg_passwords_do_not_match	Նոր գաղտնաբառը և հաստատումը չեն համընկնում։
 msg_choose_different_password	Ընտրեք այլ գաղտնաբառ։
+msg_password_advice	Օգտագործեք առնվազն 8 նիշ։ Իրար հետ չկապված մի քանի բառը հեշտ է հիշել և դժվար է գուշակել։
 msg_still_changing_password	Գաղտնաբառը դեռ փոխվում է…
 msg_unlock_to_send	Ապակողպեք՝ հաղորդագրություններ ուղարկելու համար։
 msg_unlock_app_to_send	Ապակողպեք հավելվածը՝ հաղորդագրություններ ուղարկելու համար։
@@ -385,4 +387,33 @@ msg_call_video	Տեսազանգ
 msg_call_missed_voice	Բաց թողնված ձայնային զանգ
 msg_call_missed_video	Բաց թողնված տեսազանգ
 msg_call_cancelled	{kind} · չեղարկված
+msg_call_no_answer	{kind} · անպատասխան
+msg_call_declined	{kind} · մերժված
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Այսօր
+day_yesterday	Երեկ
+
+# ——— Options for a message ———
+reply	Պատասխանել
+copy	Պատճենել
+pin	Ամրացնել
+unpin	Ապամրացնել
+delete_for_me	Ջնջել ինձ մոտ
+delete_for_everyone	Ջնջել բոլորի մոտ
+msg_preview_deleted	Այս հաղորդագրությունը ջնջվել է
+saved_not_encrypted	Պահված պատճենը գաղտնագրված չէ։
+hide_address	Թաքցնել իմ հասցեն
+hide_address_warning	Սա անջատում է ուղիղ (p2p) զանգերը։ Զանգերն անցնում են մեր սերվերով, ուստի կարող են ավելի դանդաղ լինել։ Դրանք մնում են գաղտնագրված։
+
+# ——— Terms, help, reports ———
+terms_agree	Շարունակելով՝ դուք ընդունում եք օգտագործման պայմանները և գաղտնիության քաղաքականությունը։
+terms	Օգտագործման պայմաններ
+privacy	Գաղտնիության քաղաքականություն
+help	Օգնություն
+licences	Բաց կոդի լիցենզիաներ
+report	Բողոքել
+report_body	Գրեք {email} հասցեին, թե ինչ է պատահել։ Կարող եք նաև արգելափակել այս անձին։
+problem_nav	Ghal Bol-ում խնդիր է եղել — ուղարկել հաշվետվություն
+problem_body	Հաշվետվությունը ցույց է տալիս, թե որտեղ է հավելվածը խափանվել։ Այն չի պարունակում հաղորդագրություններ, անուններ կամ բանալիներ։

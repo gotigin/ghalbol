@@ -91,6 +91,7 @@ hide	Itago
 unlock_with_biometrics	I-unlock gamit ang biometrics
 forgot_password	Nakalimutan ang password?
 delete_identity	Burahin ang identity sa device na ito
+delete_identity_warning	Buburahin nito ang iyong identity sa device na ito. Kung wala ang iyong pribadong key at ang algoritmo nito, hindi na mabubuksan kailanman ang iyong mga mensahe at contact. I-save muna ang key at ang algoritmo.
 import_keystore_backup	Mag-import ng backup ng keystore
 import_backup_body	I-paste ang buong JSON ng keystore (ang file na na-save bilang ghalbol-keystore.json). Gamitin ang parehong password ng app na inilalagay mo sa screen ng pag-unlock.
 import	I-import
@@ -241,6 +242,7 @@ msg_password_changed	Napalitan ang password. Mag-export ng bagong backup. Ginaga
 msg_enter_current_and_new	Ilagay ang kasalukuyang password at ang bagong password.
 msg_passwords_do_not_match	Hindi magkatugma ang bagong password at ang kumpirmasyon.
 msg_choose_different_password	Pumili ng ibang password.
+msg_password_advice	Gumamit ng hindi bababa sa 8 character. Madaling tandaan at mahirap hulaan ang ilang salitang walang kaugnayan sa isa’t isa.
 msg_still_changing_password	Pinapalitan pa ang password…
 msg_unlock_to_send	Mag-unlock para makapagpadala ng mensahe.
 msg_unlock_app_to_send	I-unlock ang app para makapagpadala ng mensahe.
@@ -365,4 +367,31 @@ msg_call_video	Video call
 msg_call_missed_voice	Hindi nasagot na tawag
 msg_call_missed_video	Hindi nasagot na video call
 msg_call_cancelled	{kind} · kinansela
+msg_call_no_answer	{kind} · walang sagot
+msg_call_declined	{kind} · tinanggihan
 msg_call_duration	{kind} · {time}
+day_today	Ngayon
+day_yesterday	Kahapon
+
+# ——— Options for a message ———
+reply	Sumagot
+copy	Kopyahin
+pin	I-pin
+unpin	I-unpin
+delete_for_me	Burahin para sa akin
+delete_for_everyone	Burahin para sa lahat
+msg_preview_deleted	Binura ang mensaheng ito
+saved_not_encrypted	Hindi naka-encrypt ang na-save na kopya.
+hide_address	Itago ang address ko
+hide_address_warning	Pinapatay nito ang mga direktang (p2p) tawag. Dumadaan ang mga tawag sa server namin, kaya maaaring mas mabagal. Naka-encrypt pa rin ang mga ito.
+
+# ——— Terms, help, reports ———
+terms_agree	Sa pagpapatuloy, tinatanggap mo ang mga tuntunin ng paggamit at ang patakaran sa privacy.
+terms	Mga tuntunin ng paggamit
+privacy	Patakaran sa privacy
+help	Tulong
+licences	Mga lisensyang open source
+report	I-report
+report_body	Isulat sa {email} kung ano ang nangyari. Maaari mo ring i-block ang taong ito.
+problem_nav	Nagkaproblema ang Ghal Bol — magpadala ng ulat
+problem_body	Sinasabi ng ulat kung saan pumalya ang app. Wala itong mga mensahe, pangalan, o key.

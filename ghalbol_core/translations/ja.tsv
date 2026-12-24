@@ -97,6 +97,7 @@ hide	非表示
 unlock_with_biometrics	生体認証でロック解除
 forgot_password	パスワードを忘れた場合
 delete_identity	この端末のアイデンティティを削除
+delete_identity_warning	この端末からあなたのアイデンティティを削除します。秘密鍵とそのアルゴリズムがなければ、メッセージと連絡先は二度と開けません。先に鍵とアルゴリズムを保存してください。
 import_keystore_backup	キーストアのバックアップを読み込む
 import_backup_body	キーストアの JSON 全体（ghalbol-keystore.json として保存したファイル）を貼り付けてください。ロック解除画面で入力するのと同じアプリのパスワードを使います。
 import	読み込む
@@ -259,6 +260,7 @@ msg_password_changed	パスワードを変更しました。新しいバック�
 msg_enter_current_and_new	現在のパスワードと新しいパスワードを入力してください。
 msg_passwords_do_not_match	新しいパスワードと確認用のパスワードが一致しません。
 msg_choose_different_password	別のパスワードを選んでください。
+msg_password_advice	8文字以上にしてください。互いに関係のない単語をいくつか並べると、覚えやすく推測されにくくなります。
 msg_still_changing_password	パスワードの変更を続けています…
 msg_unlock_to_send	メッセージを送信するにはロックを解除してください。
 msg_unlock_app_to_send	メッセージを送信するにはアプリのロックを解除してください。
@@ -385,4 +387,33 @@ msg_call_video	ビデオ通話
 msg_call_missed_voice	不在着信（音声通話）
 msg_call_missed_video	不在着信（ビデオ通話）
 msg_call_cancelled	{kind} · キャンセル
+msg_call_no_answer	{kind} · 応答なし
+msg_call_declined	{kind} · 拒否されました
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	今日
+day_yesterday	昨日
+
+# ——— Options for a message ———
+reply	返信
+copy	コピー
+pin	ピン留め
+unpin	ピン留めを外す
+delete_for_me	自分の画面から削除
+delete_for_everyone	全員の画面から削除
+msg_preview_deleted	このメッセージは削除されました
+saved_not_encrypted	保存したコピーは暗号化されていません。
+hide_address	自分のアドレスを隠す
+hide_address_warning	直接 (p2p) 通話がオフになります。通話は当社のサーバーを経由するため、遅くなることがあります。暗号化は保たれます。
+
+# ——— Terms, help, reports ———
+terms_agree	続行すると、利用規約とプライバシーポリシーに同意したことになります。
+terms	利用規約
+privacy	プライバシーポリシー
+help	ヘルプ
+licences	オープンソースライセンス
+report	報告
+report_body	何があったかを {email} にお知らせください。この相手をブロックすることもできます。
+problem_nav	Ghal Bol に問題が発生しました — レポートを送信
+problem_body	レポートには、アプリのどこで問題が起きたかが書かれています。メッセージ、名前、鍵は含まれません。

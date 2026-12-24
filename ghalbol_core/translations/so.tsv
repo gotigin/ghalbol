@@ -97,6 +97,7 @@ hide	Qari
 unlock_with_biometrics	Ku fur far ama weji
 forgot_password	Ma ilowday erayga sirta?
 delete_identity	Tirtir aqoonsiga qalabkan
+delete_identity_warning	Tani waxay ka tirtiraysaa aqoonsigaaga qalabkan. La'aanta furahaaga gaarka ah iyo algorithm-kiisa, farriimahaaga iyo xiriiradaada mar dambe lama furi karo. Marka hore kaydi furaha iyo algorithm-ka.
 import_keystore_backup	Soo deji kaydka furayaasha
 import_backup_body	Ku dheji JSON-ka oo dhan ee kaydka furayaasha (faylka loo kaydiyay ghalbol-keystore.json). Isticmaal erayga sirta ee aad ku qorto shaashadda furitaanka.
 import	Soo deji
@@ -259,6 +260,7 @@ msg_password_changed	Erayga sirta waa la beddelay. Dhoofi kayd cusub. Kaydadkii 
 msg_enter_current_and_new	Qor erayga sirta ee hadda iyo mid cusub.
 msg_passwords_do_not_match	Erayga sirta cusub iyo xaqiijintu isma laha.
 msg_choose_different_password	Dooro eray sir ah oo kale.
+msg_password_advice	Isticmaal ugu yaraan 8 xaraf. Dhowr erey oo aan isku xidhnayn way fududdahay in la xasuusto, wayna adag tahay in la qiyaaso.
 msg_still_changing_password	Weli waa la beddelayaa erayga sirta…
 msg_unlock_to_send	Fur si aad fariimo u dirto.
 msg_unlock_app_to_send	Fur app-ka si aad fariimo u dirto.
@@ -385,4 +387,33 @@ msg_call_video	Wicitaan muuqaal
 msg_call_missed_voice	Wicitaan cod oo laga dhaafay
 msg_call_missed_video	Wicitaan muuqaal oo laga dhaafay
 msg_call_cancelled	{kind} · la joojiyay
+msg_call_no_answer	{kind} · jawaab ma jirto
+msg_call_declined	{kind} · waa la diiday
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Maanta
+day_yesterday	Shalay
+
+# ——— Options for a message ———
+reply	Ka jawaab
+copy	Koobi
+pin	Ku dheji
+unpin	Ka fuji
+delete_for_me	Iiga tirtir
+delete_for_everyone	U tirtir qof walba
+msg_preview_deleted	Fariintan waa la tirtiray
+saved_not_encrypted	Nuqulka la kaydiyay ma sirraysna.
+hide_address	Qari cinwaankayga
+hide_address_warning	Tani waxay demisaa wicitaannada tooska ah (p2p). Wicitaannadu waxay maraan server-keenna, markaa way ka gaabin karaan. Way sii sirsan yihiin.
+
+# ——— Terms, help, reports ———
+terms_agree	Markaad sii wadato, waxaad aqbashaa shuruudaha isticmaalka iyo siyaasadda asturnaanta.
+terms	Shuruudaha isticmaalka
+privacy	Siyaasadda asturnaanta
+help	Caawin
+licences	Shatiyada isha furan
+report	Soo sheeg
+report_body	U qor {email} waxa dhacay. Qofkan waad xannibi kartaa sidoo kale.
+problem_nav	Ghal Bol cillad ayaa ku dhacday — dir warbixin
+problem_body	Warbixintu waxay sheegaysaa meesha uu app-ku ku fashilmay. Kuma jiraan farriimo, magacyo ama furayaal.

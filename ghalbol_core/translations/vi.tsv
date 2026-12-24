@@ -97,6 +97,7 @@ hide	Ẩn
 unlock_with_biometrics	Mở khóa bằng sinh trắc học
 forgot_password	Quên mật khẩu?
 delete_identity	Xóa danh tính trên thiết bị này
+delete_identity_warning	Thao tác này xóa danh tính của bạn khỏi thiết bị này. Nếu không có khóa riêng tư và thuật toán của khóa, tin nhắn và danh bạ của bạn sẽ không bao giờ mở lại được. Hãy lưu khóa và thuật toán trước.
 import_keystore_backup	Nhập bản sao lưu kho khóa
 import_backup_body	Dán toàn bộ JSON kho khóa (tệp đã lưu với tên ghalbol-keystore.json). Dùng cùng mật khẩu ứng dụng bạn nhập ở màn hình mở khóa.
 import	Nhập
@@ -259,6 +260,7 @@ msg_password_changed	Đã đổi mật khẩu. Hãy xuất bản sao lưu mới.
 msg_enter_current_and_new	Nhập mật khẩu hiện tại và mật khẩu mới.
 msg_passwords_do_not_match	Mật khẩu mới và mật khẩu xác nhận không khớp.
 msg_choose_different_password	Hãy chọn mật khẩu khác.
+msg_password_advice	Dùng ít nhất 8 ký tự. Vài từ không liên quan đến nhau thì dễ nhớ và khó đoán.
 msg_still_changing_password	Vẫn đang đổi mật khẩu…
 msg_unlock_to_send	Mở khóa để gửi tin nhắn.
 msg_unlock_app_to_send	Mở khóa ứng dụng để gửi tin nhắn.
@@ -385,4 +387,33 @@ msg_call_video	Cuộc gọi video
 msg_call_missed_voice	Cuộc gọi thoại nhỡ
 msg_call_missed_video	Cuộc gọi video nhỡ
 msg_call_cancelled	{kind} · đã hủy
+msg_call_no_answer	{kind} · không trả lời
+msg_call_declined	{kind} · đã từ chối
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Hôm nay
+day_yesterday	Hôm qua
+
+# ——— Options for a message ———
+reply	Trả lời
+copy	Sao chép
+pin	Ghim
+unpin	Bỏ ghim
+delete_for_me	Xóa ở phía tôi
+delete_for_everyone	Xóa với mọi người
+msg_preview_deleted	Tin nhắn này đã bị xóa
+saved_not_encrypted	Bản đã lưu không được mã hóa.
+hide_address	Ẩn địa chỉ của tôi
+hide_address_warning	Tùy chọn này tắt cuộc gọi trực tiếp (p2p). Cuộc gọi đi qua máy chủ của chúng tôi nên có thể chậm hơn. Cuộc gọi vẫn được mã hóa.
+
+# ——— Terms, help, reports ———
+terms_agree	Khi tiếp tục, bạn chấp nhận điều khoản sử dụng và chính sách quyền riêng tư.
+terms	Điều khoản sử dụng
+privacy	Chính sách quyền riêng tư
+help	Trợ giúp
+licences	Giấy phép mã nguồn mở
+report	Báo cáo
+report_body	Viết cho {email} chuyện đã xảy ra. Bạn cũng có thể chặn người này.
+problem_nav	Ghal Bol đã gặp sự cố — gửi báo cáo
+problem_body	Báo cáo cho biết ứng dụng bị lỗi ở đâu. Trong đó không có tin nhắn, tên hay khóa.

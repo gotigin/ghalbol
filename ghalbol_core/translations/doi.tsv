@@ -91,6 +91,7 @@ hide	छपाओ
 unlock_with_biometrics	बायोमेट्रिक कन्नै अनलॉक करो
 forgot_password	पासवर्ड भुल्ली गे?
 delete_identity	इस डिवाइस परा पन्छान मटाओ
+delete_identity_warning	इसदे कन्नै तुंदी पन्छान इस डिवाइस परा मिटी जाग। प्राइवेट की ते उसदे एल्गोरिदम दे बगैर तुंदे सनेहे ते संपर्क फ्ही कदें नेईं खुल्लङन। पैह्लें की ते एल्गोरिदम सांभी लैओ।
 import_keystore_backup	कीस्टोर बैकअप इंपोर्ट करो
 import_backup_body	पूरा कीस्टोर JSON पेस्ट करो (ओह् फाइल जेह्ड़ी ghalbol-keystore.json नां कन्नै सेव होई ही)। उऐ ऐप पासवर्ड बरतो जेह्ड़ा तुस अनलॉक स्क्रीन पर लिखदे ओ।
 import	इंपोर्ट
@@ -241,6 +242,7 @@ msg_password_changed	पासवर्ड बदली गेआ। नमा�
 msg_enter_current_and_new	मौजूदा पासवर्ड ते इक नमां पासवर्ड लिखो।
 msg_passwords_do_not_match	नमां पासवर्ड ते पुश्टी आपूं-चें नेईं मिलदे।
 msg_choose_different_password	कोई होर पासवर्ड चुनो।
+msg_password_advice	घट्टो-घट्ट 8 अक्खर बरतो। किश बेमेल शब्द चेता रक्खना सौखा ऐ ते अंदाजा लाना औखा।
 msg_still_changing_password	पासवर्ड अजें बी बदलोआ करदा ऐ…
 msg_unlock_to_send	संदेश भेजने आस्तै अनलॉक करो।
 msg_unlock_app_to_send	संदेश भेजने आस्तै ऐप अनलॉक करो।
@@ -365,4 +367,31 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छुट्टी दी वॉइस कॉल
 msg_call_missed_video	छुट्टी दी वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कोई जवाब नेईं
+msg_call_declined	{kind} · नामंजूर कीती गेई
 msg_call_duration	{kind} · {time}
+day_today	अज्ज
+day_yesterday	कल
+
+# ——— Options for a message ———
+reply	जवाब देओ
+copy	कॉपी करो
+pin	पिन करो
+unpin	पिन हटाओ
+delete_for_me	मेरे आस्तै मटाओ
+delete_for_everyone	सारें आस्तै मटाओ
+msg_preview_deleted	एह् संदेश मटाई दित्ता गेदा ऐ
+saved_not_encrypted	सेव कीती दी कॉपी एन्क्रिप्ट नेईं ऐ।
+hide_address	मेरा पता छपाओ
+hide_address_warning	एह् सिद्धियां (p2p) कालां बंद करी दिंदा ऐ। कालां साढ़े सर्वर राहें जंदियां न, इस करी मठियां होई सकदियां न। ओह् एन्क्रिप्टेड रौंह्‌दियां न।
+
+# ——— Terms, help, reports ———
+terms_agree	अग्गें बधने कन्नै तुस बरतून दियां शर्तां ते गोपनीयता नीति मनदे ओ।
+terms	बरतून दियां शर्तां
+privacy	गोपनीयता नीति
+help	मदद
+licences	ओपन-सोर्स लाइसेंस
+report	शिकायत करो
+report_body	केह् होआ, {email} पर लिखो। तुस इस माह्नू गी ब्लॉक बी करी सकदे ओ।
+problem_nav	Ghal Bol च गड़बड़ होई ही — रिपोर्ट भेजो
+problem_body	रिपोर्ट दसदी ऐ जे ऐप कुत्थें खराब होआ। इस च कोई संदेश, नां जां की नेईं ऐ।

@@ -91,6 +91,7 @@ hide	Схаваць
 unlock_with_biometrics	Разблакіраваць па біяметрыі
 forgot_password	Забылі пароль?
 delete_identity	Выдаліць профіль з гэтай прылады
+delete_identity_warning	Гэта выдаліць ваш профіль з гэтай прылады. Без закрытага ключа і яго алгарытму вашы паведамленні і кантакты больш ніколі не адкрыюцца. Спачатку захавайце ключ і алгарытм.
 import_keystore_backup	Імпарт рэзервовай копіі ключоў
 import_backup_body	Устаўце ўвесь JSON сховішча ключоў (файл, захаваны як ghalbol-keystore.json). Выкарыстоўвайце той самы пароль праграмы, што і на экране разблакіроўкі.
 import	Імпартаваць
@@ -241,6 +242,7 @@ msg_password_changed	Пароль зменены. Экспартуйце нов�
 msg_enter_current_and_new	Увядзіце бягучы і новы пароль.
 msg_passwords_do_not_match	Новы пароль і пацвярджэнне не супадаюць.
 msg_choose_different_password	Выберыце іншы пароль.
+msg_password_advice	Выкарыстоўвайце не менш за 8 сімвалаў. Некалькі не звязаных паміж сабой слоў лёгка запомніць і цяжка адгадаць.
 msg_still_changing_password	Пароль яшчэ змяняецца…
 msg_unlock_to_send	Разблакіруйце, каб адпраўляць паведамленні.
 msg_unlock_app_to_send	Разблакіруйце праграму, каб адпраўляць паведамленні.
@@ -365,4 +367,31 @@ msg_call_video	Відэазванок
 msg_call_missed_voice	Прапушчаны галасавы званок
 msg_call_missed_video	Прапушчаны відэазванок
 msg_call_cancelled	{kind} · адменены
+msg_call_no_answer	{kind} · без адказу
+msg_call_declined	{kind} · адхілены
 msg_call_duration	{kind} · {time}
+day_today	Сёння
+day_yesterday	Учора
+
+# ——— Options for a message ———
+reply	Адказаць
+copy	Скапіяваць
+pin	Замацаваць
+unpin	Адмацаваць
+delete_for_me	Выдаліць у мяне
+delete_for_everyone	Выдаліць ва ўсіх
+msg_preview_deleted	Гэта паведамленне выдалена
+saved_not_encrypted	Захаваная копія не зашыфравана.
+hide_address	Схаваць мой адрас
+hide_address_warning	Гэта адключае прамыя (p2p) званкі. Званкі ідуць праз наш сервер, таму могуць быць павольнейшымі. Яны застаюцца зашыфраванымі.
+
+# ——— Terms, help, reports ———
+terms_agree	Працягваючы, вы прымаеце ўмовы выкарыстання і палітыку прыватнасці.
+terms	Умовы выкарыстання
+privacy	Палітыка прыватнасці
+help	Дапамога
+licences	Ліцэнзіі адкрытага кода
+report	Паскардзіцца
+report_body	Напішыце на {email}, што здарылася. Вы таксама можаце заблакіраваць гэтага чалавека.
+problem_nav	У Ghal Bol узнікла праблема — адправіць справаздачу
+problem_body	Справаздача паказвае, дзе ў праграме адбыўся збой. У ёй няма паведамленняў, імёнаў і ключоў.

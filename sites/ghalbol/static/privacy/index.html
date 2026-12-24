@@ -63,7 +63,7 @@
     <p class="eyebrow">Legal</p>
 
     <h1>Privacy policy</h1>
-<p><strong>Last updated:</strong> 18 December 2026</p>
+<p><strong>Last updated:</strong> 24 December 2026</p>
 <table>
 <tr><th>Trademark</th><td><strong>Gotigin</strong></td></tr>
 <tr><th>Company</th><td><strong>GOTIGIN SOFTWARE &amp; HARDWARE PRIVATE LIMITED</strong> (“we”, “us”)</td></tr>
@@ -81,7 +81,7 @@
 <tr><td>Account</td><td><strong>No</strong> phone number, email, or cloud account required</td></tr>
 <tr><td>Messages</td><td>End-to-end encrypted on your device; the delivery server holds only <strong>ciphertext it cannot read</strong>, until the recipient acknowledges it</td></tr>
 <tr><td>Identity</td><td><strong>Local</strong> cryptographic key on your device; public key used for invites and discovery</td></tr>
-<tr><td>Coordination server</td><td>Stores <strong>only</strong> presence and connection endpoints</td></tr>
+<tr><td>Coordination server</td><td>Stores <strong>only</strong> presence</td></tr>
 <tr><td>Ads / analytics</td><td><strong>No</strong> advertising SDKs; <strong>no</strong> third-party analytics in the core app. The public website may use Firebase Analytics for page metrics only</td></tr>
 <tr><td>Sale of data</td><td><strong>We do not sell</strong> your personal information</td></tr>
 </table>
@@ -94,18 +94,21 @@
 <ul>
 <li><strong>Cryptographic identity</strong> — a local key pair (<code>secp256k1</code>, <code>ed25519</code>, or <code>ecdsa-p256</code>). The private key is stored in an encrypted <strong>keystore</strong> (<code>keystore_v1.json</code>, protected with your <strong>app password</strong> using Argon2id and ChaCha20-Poly1305).</li>
 <li><strong>Contacts</strong> — names, public keys, chat previews, unread counts, and trust/block flags, encrypted on the device.</li>
-<li><strong>Chat transcripts</strong> — message text, voice notes, files, timestamps, and delivery state on <strong>your device only</strong>, encrypted. They open with your app password. If you <strong>open</strong> a file in another app, an unencrypted copy is made for that app and removed when you open another file, lock the app or log out, and when the app next starts; if you <strong>save</strong> a file, it goes to your Downloads unencrypted.</li>
+<li><strong>Chat transcripts</strong> — message text, voice notes, files, timestamps, and delivery state on <strong>your device only</strong>, encrypted. They open with your app password. If you <strong>open</strong> a file in another app, an unencrypted copy is made for that app and removed when you open another file, lock the app or log out, and when the app next starts; if you <strong>save</strong> a file, it goes to your Downloads unencrypted. <strong>Delete for everyone</strong> erases your message from both devices once the other device gets the request; an old version of the app or a saved copy can still keep it.</li>
 <li><strong>Preferences</strong> — including the coordination server URL you use.</li>
 <li><strong>In-app diagnostic log</strong> (optional, for troubleshooting) — kept in app memory and exportable <strong>only if you choose</strong> to share it.</li>
+<li><strong>Problem note</strong> — if the app fails, it writes down its version, your system, and the place in the program that failed. It holds no messages, names, or keys, and is never sent by itself: Settings offers to put it in an email to us, and it is deleted once you have done so.</li>
 </ul>
 <p>Your <strong>app password</strong> is used to unlock the keystore on the device. It is <strong>not</strong> transmitted to Ghal Bol servers. On Android you may enable biometric unlock; the password is then wrapped with a key in Android Keystore and still never sent to our servers.</p>
 <h2>How chat and calls move</h2>
-<p>When you send a <strong>chat message</strong>, voice note, or file, your device encrypts the payload; opaque ciphertext goes to the delivery mailbox; the recipient decrypts locally. <strong>Calls</strong> use native connect (LAN when possible, otherwise the coord byte bridge). Media remains end-to-end encrypted. Chat content uses the delivery mailbox, not the bridge.</p>
+<p>When you send a <strong>chat message</strong>, voice note, or file, your device encrypts the payload; opaque ciphertext goes to the delivery mailbox; the recipient decrypts locally. <strong>Calls</strong> use native connect (direct when possible, otherwise the coord byte bridge). Media remains end-to-end encrypted. Only people in your contacts can see your IP address, during a call; calls with anyone else use the bridge. <strong>Hide my address</strong> in Settings, or in one contact’s menu, sends those calls through the bridge too. On a shared Wi‑Fi the app announces itself so that contacts there can connect, unless Hide my address in Settings is on. Chat content uses the delivery mailbox, not the bridge.</p>
 <p>The app always tries Ghal Bol servers <strong>directly</strong> first. If the device is online, general internet works, and our hosts still look blocked, the app may open the same servers through <strong>Tor</strong> (and <strong>WebTunnel</strong> when that client is configured). Tor relays then see that a circuit exists, not your chat plaintext. Offline or local Wi‑Fi login failures do not start Tor.</p>
 <h2>Coordination server (presence only)</h2>
-<p>Default: <code>https://coord.ghalbol.com</code>. Stores public key, reachable endpoints, optional IP hints, and last heartbeat — with short TTL. No message archive.</p>
+<p>Default: <code>https://coord.ghalbol.com</code>. Your app signs in with its public key to make and receive calls. The app does not register your IP address there; older versions did, with a last heartbeat and a short TTL. No message archive. Only a signed-in device can ask whether a given public key is online, and there is no list of people who are online.</p>
 <h2>Invite links and QR codes</h2>
 <p>Invites contain your <strong>public key</strong> and optional display alias — never your private key.</p>
+<h2>When you write to us</h2>
+<p>Help, <strong>Report</strong> (in a chat’s menu) and the problem report open your own mail app. Nothing goes out until you send the email. A report about a person names their public key, never your messages. We receive your email address and what you wrote, and keep it only as long as we need it to answer and to handle the report.</p>
 <h2>Permissions</h2>
 <p>Internet / network state; Wi‑Fi multicast (LAN discovery); camera (QR + video); microphone (calls / voice notes); notifications (Android).</p>
 <h2>Children</h2>

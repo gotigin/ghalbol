@@ -91,6 +91,7 @@ hide	Folaigh
 unlock_with_biometrics	Díghlasáil le bithmhéadracht
 forgot_password	An ndearna tú dearmad ar an bpasfhocal?
 delete_identity	Scrios an t-aitheantas ar an ngléas seo
+delete_identity_warning	Scriosann sé seo d'aitheantas ón ngléas seo. Gan d'eochair phríobháideach agus a halgartam, ní féidir do theachtaireachtaí ná do theagmhálaithe a oscailt arís go deo. Sábháil an eochair agus an t-algartam ar dtús.
 import_keystore_backup	Iompórtáil cúltaca den stór eochracha
 import_backup_body	Greamaigh JSON iomlán an stóir eochracha (an comhad darb ainm ghalbol-keystore.json). Úsáid an pasfhocal aipe céanna a chuireann tú isteach ar an scáileán díghlasála.
 import	Iompórtáil
@@ -241,6 +242,7 @@ msg_password_changed	Pasfhocal athraithe. Easpórtáil cúltaca nua. Úsáideann
 msg_enter_current_and_new	Cuir isteach an pasfhocal reatha agus pasfhocal nua.
 msg_passwords_do_not_match	Ní hionann an pasfhocal nua agus an deimhniú.
 msg_choose_different_password	Roghnaigh pasfhocal eile.
+msg_password_advice	Úsáid 8 gcarachtar ar a laghad. Is furasta cúpla focal nach bhfuil baint acu lena chéile a mheabhrú agus is deacair iad a thomhas.
 msg_still_changing_password	Pasfhocal fós á athrú…
 msg_unlock_to_send	Díghlasáil chun teachtaireachtaí a sheoladh.
 msg_unlock_app_to_send	Díghlasáil an aip chun teachtaireachtaí a sheoladh.
@@ -365,4 +367,31 @@ msg_call_video	Glao físe
 msg_call_missed_voice	Glao gutha caillte
 msg_call_missed_video	Glao físe caillte
 msg_call_cancelled	{kind} · curtha ar ceal
+msg_call_no_answer	{kind} · gan freagra
+msg_call_declined	{kind} · diúltaithe
 msg_call_duration	{kind} · {time}
+day_today	Inniu
+day_yesterday	Inné
+
+# ——— Options for a message ———
+reply	Freagair
+copy	Cóipeáil
+pin	Pionnáil
+unpin	Díphionnáil
+delete_for_me	Scrios domsa
+delete_for_everyone	Scrios do chách
+msg_preview_deleted	Scriosadh an teachtaireacht seo
+saved_not_encrypted	Níl an chóip shábháilte criptithe.
+hide_address	Folaigh mo sheoladh
+hide_address_warning	Múchann sé seo glaonna díreacha (p2p). Téann glaonna tríd ár bhfreastalaí, mar sin d'fhéadfadh siad a bheith níos moille. Fanann siad criptithe.
+
+# ——— Terms, help, reports ———
+terms_agree	Trí leanúint ar aghaidh, glacann tú leis na téarmaí úsáide agus leis an bpolasaí príobháideachais.
+terms	Téarmaí úsáide
+privacy	Polasaí príobháideachais
+help	Cabhair
+licences	Ceadúnais foinse oscailte
+report	Tuairiscigh
+report_body	Scríobh chuig {email} faoinar tharla. Is féidir leat an duine seo a bhlocáil freisin.
+problem_nav	Bhí fadhb ag Ghal Bol — seol tuairisc
+problem_body	Deir an tuairisc cár theip ar an aip. Níl teachtaireachtaí, ainmneacha ná eochracha inti.

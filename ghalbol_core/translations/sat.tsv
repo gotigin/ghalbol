@@ -97,6 +97,7 @@ hide	ᱩᱠᱩ ᱢᱮ
 unlock_with_biometrics	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱛᱮ ᱡᱷᱤᱡᱽ ᱢᱮ
 forgot_password	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱦᱤᱲᱤᱧ ᱠᱮᱫᱼᱟᱢ?
 delete_identity	ᱱᱚᱶᱟ ᱰᱤᱵᱟᱭᱤᱥ ᱠᱷᱚᱱ ᱪᱤᱱᱦᱟᱹ ᱚᱪᱚᱜ ᱢᱮ
+delete_identity_warning	ᱱᱚᱶᱟ ᱫᱚ ᱱᱚᱶᱟ ᱰᱤᱵᱟᱭᱤᱥ ᱠᱷᱚᱱ ᱟᱢᱟᱜ ᱪᱤᱱᱦᱟᱹ ᱚᱪᱚᱜᱼᱟᱭ᱾ ᱯᱨᱟᱭᱣᱮᱴ ᱠᱤ ᱟᱨ ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱮᱞᱜᱚᱨᱤᱫᱢ ᱵᱟᱝ ᱛᱟᱦᱮᱱ ᱠᱷᱟᱱ ᱟᱢᱟᱜ ᱢᱮᱥᱮᱡᱽ ᱟᱨ ᱡᱚᱜᱟᱡᱚᱜ ᱠᱚ ᱟᱨ ᱛᱤᱥ ᱦᱚᱸ ᱵᱟᱝ ᱡᱷᱤᱡᱚᱜᱼᱟ᱾ ᱯᱟᱹᱦᱤᱞ ᱠᱤ ᱟᱨ ᱮᱞᱜᱚᱨᱤᱫᱢ ᱫᱚᱦᱚᱭ ᱢᱮ᱾
 import_keystore_backup	ᱠᱤᱥᱴᱚᱨ ᱵᱮᱠᱟᱯ ᱟᱹᱜᱩ ᱢᱮ
 import_backup_body	ᱯᱩᱨᱟᱹ ᱠᱤᱥᱴᱚᱨ JSON (ghalbol-keystore.json ᱧᱩᱛᱩᱢ ᱛᱮ ᱥᱟᱸᱪᱟᱣ ᱟᱠᱟᱱ ᱯᱷᱟᱭᱤᱞ) ᱯᱮᱥᱴ ᱢᱮ᱾ ᱡᱷᱤᱡᱽ ᱥᱠᱨᱤᱱ ᱨᱮ ᱚᱞ ᱠᱟᱱ ᱮᱯ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱜᱮ ᱵᱮᱵᱷᱟᱨ ᱢᱮ᱾
 import	ᱟᱹᱜᱩ ᱢᱮ
@@ -259,6 +260,7 @@ msg_password_changed	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱚᱫᱚᱞ ᱮᱱ�
 msg_enter_current_and_new	ᱱᱤᱛᱚᱜᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱟᱨ ᱱᱟᱶᱟ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱚᱞ ᱢᱮ᱾
 msg_passwords_do_not_match	ᱱᱟᱶᱟ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱟᱨ ᱥᱟᱹᱨᱤ ᱦᱚᱨᱟ ᱵᱟᱝ ᱢᱤᱞᱟᱹᱣ ᱠᱟᱱᱟ᱾
 msg_choose_different_password	ᱮᱴᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾
+msg_password_advice	ᱠᱚᱢ ᱥᱮ ᱠᱚᱢ 8 ᱟᱠᱷᱚᱨ ᱵᱮᱵᱷᱟᱨ ᱢᱮ᱾ ᱡᱚᱯᱲᱟᱣ ᱵᱟᱝ ᱢᱮᱱᱟᱜ ᱛᱤᱱᱟᱹᱜ ᱜᱟᱱ ᱟᱹᱲᱟᱹ ᱩᱭᱦᱟᱹᱨ ᱫᱚᱦᱚ ᱟᱞᱜᱟ ᱟᱨ ᱟᱱᱫᱟᱡᱽ ᱠᱟᱹᱴᱤᱡ ᱜᱮᱭᱟ᱾
 msg_still_changing_password	ᱱᱤᱛ ᱦᱚᱸ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱚᱫᱚᱞ ᱠᱟᱱᱟ…
 msg_unlock_to_send	ᱠᱷᱚᱵᱚᱨ ᱠᱩᱞ ᱞᱟᱹᱜᱤᱫ ᱡᱷᱤᱡᱽ ᱢᱮ᱾
 msg_unlock_app_to_send	ᱠᱷᱚᱵᱚᱨ ᱠᱩᱞ ᱞᱟᱹᱜᱤᱫ ᱮᱯ ᱡᱷᱤᱡᱽ ᱢᱮ᱾
@@ -385,4 +387,33 @@ msg_call_video	ᱣᱤᱰᱤᱭᱳ ᱠᱚᱞ
 msg_call_missed_voice	ᱵᱟᱝ ᱦᱟᱛᱟᱣ ᱟᱲᱟᱝ ᱠᱚᱞ
 msg_call_missed_video	ᱵᱟᱝ ᱦᱟᱛᱟᱣ ᱣᱤᱰᱤᱭᱳ ᱠᱚᱞ
 msg_call_cancelled	{kind} · ᱵᱟᱹᱛᱤᱞ ᱮᱱᱟ
+msg_call_no_answer	{kind} · ᱛᱮᱞᱟ ᱵᱟᱹᱱᱩᱜᱼᱟ
+msg_call_declined	{kind} · ᱵᱟᱝ ᱦᱟᱛᱟᱣ ᱮᱱᱟ
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	ᱛᱮᱦᱮᱧ
+day_yesterday	ᱦᱚᱞᱟ
+
+# ——— Options for a message ———
+reply	ᱛᱮᱞᱟ ᱮᱢ ᱢᱮ
+copy	ᱱᱚᱠᱚᱞ ᱢᱮ
+pin	ᱯᱤᱱ ᱢᱮ
+unpin	ᱯᱤᱱ ᱚᱪᱚᱜ ᱢᱮ
+delete_for_me	ᱤᱧ ᱞᱟᱹᱜᱤᱫ ᱢᱮᱴᱟᱣ ᱢᱮ
+delete_for_everyone	ᱡᱚᱛᱚ ᱦᱚᱲ ᱞᱟᱹᱜᱤᱫ ᱢᱮᱴᱟᱣ ᱢᱮ
+msg_preview_deleted	ᱱᱚᱶᱟ ᱠᱷᱚᱵᱚᱨ ᱢᱮᱴᱟᱣ ᱮᱱᱟ
+saved_not_encrypted	ᱥᱟᱺᱪᱟᱣ ᱠᱟᱱ ᱱᱚᱠᱚᱞ ᱫᱚ ᱮᱱᱠᱨᱤᱯᱴ ᱵᱟᱝ ᱠᱟᱱᱟ᱾
+hide_address	ᱤᱧᱟᱜ ᱴᱷᱤᱠᱟᱹᱱᱟ ᱫᱟᱱᱟᱝ ᱢᱮ
+hide_address_warning	ᱱᱚᱶᱟ ᱫᱚ ᱥᱚᱡᱷᱮ (p2p) ᱠᱚᱞ ᱵᱚᱸᱫᱚᱭᱟ᱾ ᱠᱚᱞ ᱠᱚ ᱟᱞᱮᱭᱟᱜ ᱥᱚᱨᱵᱷᱚᱨ ᱛᱮ ᱪᱟᱞᱟᱜᱼᱟ, ᱚᱱᱟᱛᱮ ᱵᱟᱹᱭ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾ ᱚᱱᱟ ᱠᱚ ᱮᱱᱠᱨᱤᱯᱴ ᱜᱮ ᱛᱟᱦᱮᱱᱟ᱾
+
+# ——— Terms, help, reports ———
+terms_agree	ᱞᱟᱦᱟ ᱪᱟᱞᱟᱜ ᱛᱮ ᱟᱢ ᱵᱮᱵᱷᱟᱨ ᱨᱮᱭᱟᱜ ᱥᱚᱨᱛᱚ ᱟᱨ ᱩᱠᱩ ᱱᱤᱛᱤ ᱮᱢ ᱢᱟᱱᱟᱣ ᱮᱫᱟ᱾
+terms	ᱵᱮᱵᱷᱟᱨ ᱨᱮᱭᱟᱜ ᱥᱚᱨᱛᱚ
+privacy	ᱩᱠᱩ ᱱᱤᱛᱤ
+help	ᱜᱚᱲᱚ
+licences	ᱡᱷᱤᱡᱽ ᱥᱚᱨᱥ ᱞᱟᱭᱥᱮᱱᱥ
+report	ᱞᱟᱹᱞᱤᱥ ᱢᱮ
+report_body	ᱪᱮᱫ ᱦᱩᱭ ᱮᱱᱟ, {email} ᱨᱮ ᱚᱞ ᱢᱮ᱾ ᱱᱩᱭ ᱦᱚᱲ ᱵᱞᱚᱠ ᱦᱚᱸ ᱮᱢ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾
+problem_nav	Ghal Bol ᱨᱮ ᱮᱴᱠᱮᱴᱚᱬᱮ ᱦᱩᱭ ᱞᱮᱱᱟ — ᱨᱤᱯᱚᱨᱴ ᱠᱩᱞ ᱢᱮ
+problem_body	ᱮᱯ ᱚᱠᱟ ᱨᱮ ᱵᱟᱹᱲᱤᱡ ᱮᱱᱟ, ᱨᱤᱯᱚᱨᱴ ᱞᱟᱹᱭᱟ᱾ ᱱᱚᱶᱟ ᱨᱮ ᱠᱷᱚᱵᱚᱨ, ᱧᱩᱛᱩᱢ ᱟᱨᱵᱟᱝ ᱠᱤ ᱵᱟᱱᱩᱜᱼᱟ᱾

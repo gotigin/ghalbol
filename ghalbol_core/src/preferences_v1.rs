@@ -59,6 +59,12 @@ pub struct PreferencesV1 {
     /// Optional name embedded in invitations (`global_alias`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub local_display_name: Option<String>,
+    /// All calls go through the bridge ([`crate::address_privacy`]).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub hide_address: bool,
+    /// The file or its sealed part does not open, so `hide_address` may be missing.
+    #[serde(skip)]
+    unreadable: bool,
 }
 
 const PRIVATE_LABEL: &str = "preferences";
@@ -72,6 +78,8 @@ struct PrivatePreferences {
     availability_status: Option<String>,
     #[serde(default)]
     local_display_name: Option<String>,
+    #[serde(default)]
+    hide_address: bool,
 }
 
 impl PreferencesV1 {
@@ -79,6 +87,12 @@ impl PreferencesV1 {
         !self.peer_display_aliases.is_empty()
             || self.availability_status.is_some()
             || self.local_display_name.is_some()
+            || self.hide_address
+    }
+
+    /// Hidden unless we know that it is not.
+    fn hides_address(&self) -> bool {
+        self.hide_address || self.unreadable
     }
 
     /// Fill in the private part. Without the key (logged out, or sealed by another identity) it
@@ -94,8 +108,10 @@ impl PreferencesV1 {
             .and_then(|(bytes, key)| key.open(PRIVATE_LABEL, bytes).ok())
             .and_then(|json| serde_json::from_slice::<PrivatePreferences>(&json).ok())
         else {
+            self.unreadable = true;
             return;
         };
+        self.hide_address |= private.hide_address;
         for (k, v) in private.peer_display_aliases {
             self.peer_display_aliases.entry(k).or_insert(v);
         }
@@ -109,6 +125,7 @@ impl PreferencesV1 {
             peer_display_aliases: self.peer_display_aliases.clone(),
             availability_status: self.availability_status.clone(),
             local_display_name: self.local_display_name.clone(),
+            hide_address: self.hides_address(),
         };
         let sealed_private = if private == PrivatePreferences::default() {
             None
@@ -147,6 +164,8 @@ impl Default for PreferencesV1 {
             coord_insecure_tls: false,
             ui_locale: None,
             local_display_name: None,
+            hide_address: false,
+            unreadable: false,
         }
     }
 }
@@ -251,7 +270,10 @@ fn read_preferences(cfg: &StorageConfig) -> Result<PreferencesV1, KeystoreStorag
     let tmp_s = read_preferences_utf8_capped(&tmp_path)?;
 
     if main_s.is_none() && tmp_s.is_none() {
-        return Ok(PreferencesV1::default());
+        return Ok(PreferencesV1 {
+            unreadable: path.exists() || tmp_path.exists(),
+            ..PreferencesV1::default()
+        });
     }
 
     let main_p = main_s.as_deref().and_then(|s| parse_preferences_json(s).ok());
@@ -307,7 +329,11 @@ fn save_preferences_v1(
     // Logged out, only settings outside the private part can have changed: keep it as it was read.
     let on_disk = match local_store::current_key() {
         Ok(key) => prefs.sealed(&key)?,
-        Err(_) => prefs.clone(),
+        Err(_) => PreferencesV1 {
+            // A sealed part keeps the switch itself.
+            hide_address: prefs.hide_address || (prefs.unreadable && prefs.sealed_private.is_none()),
+            ..prefs.clone()
+        },
     };
     let tmp_path = path.with_extension("json.tmp");
     let json = serde_json::to_string_pretty(&on_disk).map_err(|e| {
@@ -488,6 +514,20 @@ pub fn ui_locale_set(cfg: &StorageConfig, locale: &str) -> Result<(), KeystoreSt
     })
 }
 
+pub fn hide_address_get(cfg: &StorageConfig) -> Result<bool, KeystoreStorageError> {
+    with_prefs_io(|| Ok(load_preferences_v1(cfg)?.hides_address()))
+}
+
+pub fn hide_address_set(cfg: &StorageConfig, hide: bool) -> Result<(), KeystoreStorageError> {
+    with_prefs_io(|| {
+        let mut prefs = load_preferences_v1(cfg)?;
+        local_store::current_key()?;
+        prefs.hide_address = hide;
+        prefs.unreadable = false;
+        save_preferences_v1(cfg, &prefs)
+    })
+}
+
 pub fn local_display_name_get(cfg: &StorageConfig) -> Result<Option<String>, KeystoreStorageError> {
     with_prefs_io(|| Ok(load_preferences_v1(cfg)?.local_display_name))
 }
@@ -565,6 +605,48 @@ mod tests {
         let cleared = availability_status_set(&cfg, "   ").unwrap();
         assert_eq!(cleared, None);
         assert_eq!(availability_status_get(&cfg).unwrap(), None);
+    }
+
+    #[test]
+    fn address_stays_hidden_when_preferences_do_not_open() {
+        let td = TempDir::new().unwrap();
+        let cfg = StorageConfig::new("dev.prefs.hide").with_override_data_dir(td.path());
+        let path = preferences_v1_path(&cfg).unwrap();
+        let hidden = || hide_address_get(&cfg).unwrap_or(true);
+        assert!(!hidden(), "off by default");
+        hide_address_set(&cfg, false).unwrap();
+        ui_locale_set(&cfg, "hi").unwrap();
+        assert!(!hidden());
+
+        let sealed_by_another_key = r#"{"format_version":1,"sealed_private":"R0JTRUFMMQAAAAAA"}"#;
+        for damaged in [sealed_by_another_key.as_bytes(), &[0xff, 0xfe, 0x00]] {
+            fs::write(&path, damaged).unwrap();
+            assert!(hidden());
+            // Saving another setting must not make it look switched off.
+            ui_locale_set(&cfg, "en").unwrap();
+            assert!(hidden());
+            // The person decides again.
+            hide_address_set(&cfg, false).unwrap();
+            assert!(!hidden());
+        }
+        for damaged in ["", "{\"format_version\":1,", "{\"format_version\":2}"] {
+            fs::write(&path, damaged).unwrap();
+            assert!(hidden(), "{damaged}");
+        }
+    }
+
+    #[test]
+    fn the_switch_is_sealed() {
+        let td = TempDir::new().unwrap();
+        let cfg = StorageConfig::new("dev.prefs.hide.seal").with_override_data_dir(td.path());
+        let path = preferences_v1_path(&cfg).unwrap();
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(&path, r#"{"format_version":1,"hide_address":true}"#).unwrap();
+        seal_private_preferences(&cfg).unwrap();
+        assert!(!fs::read_to_string(&path).unwrap().contains("hide_address"));
+        assert!(hide_address_get(&cfg).unwrap());
+        hide_address_set(&cfg, false).unwrap();
+        assert!(!hide_address_get(&cfg).unwrap());
     }
 
     #[test]

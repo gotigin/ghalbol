@@ -55,6 +55,7 @@ The UI shows `delivery` only after the transcript on disk says so.
 - Tick authority is the **delivery** path ([GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md)). The sender never invents ticks.
 - Poll applies events for display. Poll does not send acks.
 - Outbound `pending` while the peer already has the text is normal. Devices do not sync transcripts.
+- Receipts are pushed only while the sender is connected. After every connect the client asks the mailbox for the state of its messages (`mailbox.outbox.list`), so receipts from while the app was closed still arrive.
 - State only moves forward: `pending` → `sent` → `delivered` → `read`. `read` never downgrades to `delivered`.
 
 | Text (`GHALBOL_DELIVERY_URL` set) | Transcript | Meaning |
@@ -101,7 +102,7 @@ New inbound text, voice notes and files post a notification when they bump unrea
 
 ## Invites
 
-Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `public_key_hex` still parses). Encode and decode live in `connect_invite_v1.rs`. The desktop app registers `ghalbol://`. A link passed on the command line is joined after unlock.
+Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `public_key_hex` still parses). Encode and decode live in `connect_invite_v1.rs`. The desktop app registers `ghalbol://`. A link opened from outside the app (web page, another app, command line) shows who it is for after unlock; nobody is added before **Join**. A link pasted or a code scanned in the app joins at once.
 
 ## Persistence
 
@@ -112,7 +113,7 @@ Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `pub
 | `ghalbol/chats-{key id}.sealed` | Lines, `delivery`, `received_at_ms`, `read_ack_sent` |
 | `ghalbol/media/{hidden name}.sealed` | Voice notes, photos and files |
 | `ghalbol/open/` | Unencrypted copy of the one file another app is showing (**Open**). Never used on Android; on Linux only without `XDG_RUNTIME_DIR` |
-| `preferences_v1.json` | Locale and coord URL, readable before unlock. Display name and availability, sealed in `sealed_private` |
+| `preferences_v1.json` | Locale and coord URL, readable before unlock. Display name, availability and "Hide my address", sealed in `sealed_private`. If they do not open, the address stays hidden |
 
 ### Encrypted storage
 
@@ -124,6 +125,7 @@ Everything a person wrote, received or named is encrypted on the device. Code: `
 - **One set of files per identity.** The key id in the name comes from the key. After **Delete identity** the files stay and only that identity's backup opens them; a new identity starts empty.
 - **Logged out** (`host::lock`) nothing can be read or written. Hiding the hub does not log out, so messages keep arriving.
 - **Media paths.** Transcript rows hold the path a file would have without encryption (`…/voice/{id}.opus`, `…/attach/downloads/{id}-{name}`). Never open such a path directly: use `local_media::read`, `write` and `len`. The name on disk is derived from the key, so it does not give the file name away. A path from the device the data was moved from still finds its file.
+- **Photos** are shown by the app itself, decoded in memory (`ghalbol_core::photo`), with no unencrypted copy.
 - **Open and Save.** **Save** writes an ordinary file to Downloads, as asked. On Android **Open** writes nothing: `OpenFileProvider` (`patches/makepad/MakepadActivity-open-file.java`) gives that one file from memory to the one app that shows it, until the next file is opened, on lock or on log out, or until the app ends. Desktop apps need a real file, so there an unencrypted copy is made, on Linux in `XDG_RUNTIME_DIR` (memory, this user only); it is removed at the same moments and when the app starts, before any password is entered.
 - **A file that does not open** is moved aside (`.damaged-…`), never overwritten.
 - **Data of earlier versions** (`contacts_v1.json`, `chat_transcript_v1.json`, plain media, a leftover `ghal_bol/` folder) is taken in on unlock: write the sealed file, read it back, then remove the old one. Each step can be repeated after a crash, and data in both places is merged. An old file that cannot be parsed is kept, sealed (`.unreadable.sealed`). Removing a file does not wipe flash memory; what earlier versions wrote may be recoverable by specialists until the space is reused.
@@ -133,6 +135,10 @@ Not encrypted, because it holds nothing private or is needed before unlock: loca
 Contacts, the transcript and media live in the `ghalbol/` subfolder of the data directory. Builds from before the `ghal_bol` → `ghalbol` rename wrote `ghal_bol/` and sealed the keystore with a `ghal_bol.keystore.v1` AAD; `app_paths.rs` moves the old folder on first use (leaving a `ghal_bol` symlink on Unix so stored file paths still open) and `keystore_v1.rs` still unlocks the old AAD. Peers and servers from before the rename do **not** interoperate with new builds (handshake, KDF and signing domains changed) — redeploy coord and delivery from the same commit as the apps.
 
 Do not cache live endpoints (coord presence, mDNS port, bridge tokens) on disk.
+
+### App password
+
+A password chosen now (new identity, imported private key, forgotten or changed password) needs 8 characters and must not be one of the first anyone would try (`require_good_new_password` in `host/identity.rs`). The advice next to the field suggests a few unrelated words. Unlocking and restoring a backup accept any password, so nobody with a shorter one from before is locked out.
 
 ## Process
 

@@ -444,22 +444,33 @@ async fn process_one(
             }
         }
         OutboundCmd::CallVideoSetCameraEnabled { call_id, enabled } => {
-            session.call_video_set_camera_off(&call_id, !enabled);
-            crate::p2p::call_active::set_camera_on(&call_id, enabled);
-            if let Some(pk) = crate::p2p::call_active::snapshot().map(|s| s.peer_public_key_hex) {
-                if enabled {
-                    let _ = crate::p2p_runtime::p2p_call_signal(&serde_json::json!({
-                        "recipient_public_key_hex": pk,
-                        "call_id": call_id,
-                        "signal": "video_on",
-                        "payload": {
-                            "w": crate::call_video::CAP_WIDTH,
-                            "h": crate::call_video::CAP_HEIGHT,
-                            "fps": 30,
-                            "codec": "h264",
-                        },
-                    }));
-                } else {
+            let peer_pk = crate::p2p::call_active::peer_of(&call_id);
+            if enabled {
+                // The video session is gone when both cameras were off, so this may have to
+                // open a new one, but never for a call that has ended meanwhile. The start also
+                // sends `video_on`.
+                let Some(pk) = peer_pk else {
+                    return;
+                };
+                if let Err(e) = start_call_video_for_peer(
+                    Arc::clone(&session),
+                    writers,
+                    call_id.clone(),
+                    pk,
+                    true,
+                    events_tx.clone(),
+                )
+                .await
+                {
+                    native_log::warn(
+                        "call_video",
+                        format!("camera on failed call_id={call_id}: {e}"),
+                    );
+                }
+            } else {
+                session.call_video_set_camera_off(&call_id, true);
+                crate::p2p::call_active::set_camera_on(&call_id, false);
+                if let Some(pk) = peer_pk {
                     let _ = crate::p2p_runtime::p2p_call_signal(&serde_json::json!({
                         "recipient_public_key_hex": pk,
                         "call_id": call_id,
@@ -486,65 +497,8 @@ pub(crate) async fn open_wan_session(
     // Call intent beats 404 backoff (TRANSPORT.md scale invariant).
     crate::coord_runtime::clear_coord_lookup_backoff_for_pk(&peer_hex);
 
-    // Prefer public TCP when the peer registered dialable endpoints.
-    match crate::coord_runtime::lookup_dial_addrs_for_public_key_async(
-        &peer_hex,
-    )
-    .await
-    {
-        Ok(addrs) if !addrs.is_empty() => {
-            for addr in addrs.into_iter().take(3) {
-                prune_closed_writers(&reg.writers);
-                if writer_open_for_peer(&reg.writers, &pw) {
-                    break;
-                }
-                native_log::info(
-                    "connect",
-                    format!(
-                        "wan public TCP dial {}:{} peer={}",
-                        addr.host,
-                        addr.port,
-                        &pw[..pw.len().min(16)]
-                    ),
-                );
-                let reg_d = Arc::clone(&reg);
-                let sess_d = Arc::clone(&sess);
-                let id_d = id.clone();
-                let ev_d = ev.clone();
-                let pw_d = pw.clone();
-                tokio::spawn(dial_peer_tcp(
-                    reg_d,
-                    sess_d,
-                    id_d,
-                    ev_d,
-                    pw_d,
-                    addr.host,
-                    addr.port,
-                ));
-                for _ in 0..DIAL_ADDR_ATTEMPT_WAIT_ITERS {
-                    if writer_open_for_peer(&reg.writers, &pw) {
-                        break;
-                    }
-                    tokio::time::sleep(std::time::Duration::from_millis(100))
-                        .await;
-                }
-                if writer_open_for_peer(&reg.writers, &pw) {
-                    break;
-                }
-            }
-        }
-        Ok(_) => {
-            native_log::debug(
-                "connect",
-                "coord lookup ok but no dialable public TCP; bridge next",
-            );
-        }
-        Err(e) => {
-            native_log::debug(
-                "connect",
-                format!("coord public TCP lookup: {e}; bridge next"),
-            );
-        }
+    if sess.may_show_address_to(&pw) {
+        dial_published_addrs(&reg, &sess, &id, &ev, &pw, &peer_hex).await;
     }
 
     if writer_open_for_peer(&reg.writers, &pw) {
@@ -595,5 +549,108 @@ pub(crate) async fn open_wan_session(
     .await
     {
         native_log::warn("bridge", format!("wan call bridge failed: {e}"));
+    }
+}
+
+/// Dial the public TCP addresses the peer registered, if any.
+async fn dial_published_addrs(
+    reg: &Arc<PeerSessionRegistry>,
+    sess: &Arc<SessionState>,
+    id: &crate::DecryptedIdentity,
+    ev: &std::sync::mpsc::Sender<GossipChatEvent>,
+    pw: &SessionPeer,
+    peer_hex: &str,
+) {
+    match crate::coord_runtime::lookup_dial_addrs_for_public_key_async(
+        peer_hex,
+    )
+    .await
+    {
+        Ok(addrs) if !addrs.is_empty() => {
+            for addr in addrs.into_iter().take(3) {
+                prune_closed_writers(&reg.writers);
+                if writer_open_for_peer(&reg.writers, pw) {
+                    break;
+                }
+                native_log::info(
+                    "connect",
+                    format!(
+                        "wan public TCP dial {}:{} peer={}",
+                        addr.host,
+                        addr.port,
+                        &pw[..pw.len().min(16)]
+                    ),
+                );
+                let reg_d = Arc::clone(reg);
+                let sess_d = Arc::clone(sess);
+                let id_d = id.clone();
+                let ev_d = ev.clone();
+                let pw_d = pw.clone();
+                tokio::spawn(dial_peer_tcp(
+                    reg_d,
+                    sess_d,
+                    id_d,
+                    ev_d,
+                    pw_d,
+                    addr.host,
+                    addr.port,
+                ));
+                for _ in 0..DIAL_ADDR_ATTEMPT_WAIT_ITERS {
+                    if writer_open_for_peer(&reg.writers, pw) {
+                        break;
+                    }
+                    tokio::time::sleep(std::time::Duration::from_millis(100))
+                        .await;
+                }
+                if writer_open_for_peer(&reg.writers, pw) {
+                    break;
+                }
+            }
+        }
+        Ok(_) => {
+            native_log::debug(
+                "connect",
+                "coord lookup ok but no dialable public TCP; bridge next",
+            );
+        }
+        Err(e) => {
+            native_log::debug(
+                "connect",
+                format!("coord public TCP lookup: {e}; bridge next"),
+            );
+        }
+    }
+}
+
+#[cfg(test)]
+mod camera_tests {
+    use super::*;
+
+    const PK: &str = "03b5b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+
+    #[tokio::test]
+    async fn camera_on_for_an_ended_call_opens_nothing() {
+        let _lock = crate::call_state::lock_call_state_tests();
+        let (_ks, identity) = crate::create_keystore_v1("pw", None).unwrap();
+        let session = Arc::new(SessionState::new(identity.clone(), &[], None).unwrap());
+        session.register_dm_peer_key(PK);
+        assert!(session.resolve_send_peer(PK).is_some());
+        let worker = Arc::new(ConnectWorkerState {
+            registry: Arc::new(PeerSessionRegistry::new(identity.identity_wire())),
+            session: Arc::clone(&session),
+            identity,
+            events_tx: std::sync::mpsc::channel().0,
+        });
+        crate::p2p::call_active::on_voice_start("next-call", PK);
+
+        let camera_on = OutboundCmd::CallVideoSetCameraEnabled {
+            call_id: "ended-call".into(),
+            enabled: true,
+        };
+        process_one(worker, &None, camera_on).await;
+
+        let active = crate::p2p::call_active::take_if_call("next-call");
+        assert!(!session.call_video_active("ended-call"));
+        assert!(active.is_some_and(|c| !c.camera_on), "the next call keeps its camera off");
     }
 }

@@ -91,6 +91,7 @@ hide	దాచు
 unlock_with_biometrics	బయోమెట్రిక్స్‌తో అన్‌లాక్
 forgot_password	పాస్‌వర్డ్ మర్చిపోయారా?
 delete_identity	ఈ పరికరంలో గుర్తింపు తొలగించు
+delete_identity_warning	ఇది ఈ పరికరం నుండి మీ గుర్తింపును తొలగిస్తుంది. మీ ప్రైవేట్ కీ, దాని అల్గారిథమ్ లేకుండా మీ సందేశాలు, కాంటాక్ట్‌లు మళ్లీ ఎప్పటికీ తెరవబడవు. ముందుగా కీని, అల్గారిథమ్‌ను భద్రపరచుకోండి.
 import_keystore_backup	కీస్టోర్ బ్యాకప్ దిగుమతి
 import_backup_body	పూర్తి కీస్టోర్ JSON ను పేస్ట్ చేయండి (ghalbol-keystore.json గా సేవ్ అయిన ఫైల్). అన్‌లాక్ స్క్రీన్‌లో ఇచ్చే అదే యాప్ పాస్‌వర్డ్ వాడండి.
 import	దిగుమతి
@@ -241,6 +242,7 @@ msg_password_changed	పాస్‌వర్డ్ మారింది. క�
 msg_enter_current_and_new	ప్రస్తుత పాస్‌వర్డ్, కొత్త పాస్‌వర్డ్ ఇవ్వండి.
 msg_passwords_do_not_match	కొత్త పాస్‌వర్డ్, నిర్ధారణ సరిపోలలేదు.
 msg_choose_different_password	వేరే పాస్‌వర్డ్ ఎంచుకోండి.
+msg_password_advice	కనీసం 8 అక్షరాలు వాడండి. ఒకదానితో ఒకటి సంబంధం లేని కొన్ని పదాలు గుర్తుంచుకోవడం తేలిక, ఊహించడం కష్టం.
 msg_still_changing_password	ఇంకా పాస్‌వర్డ్ మారుస్తోంది…
 msg_unlock_to_send	సందేశాలు పంపడానికి అన్‌లాక్ చేయండి.
 msg_unlock_app_to_send	సందేశాలు పంపడానికి యాప్‌ను అన్‌లాక్ చేయండి.
@@ -365,4 +367,31 @@ msg_call_video	వీడియో కాల్
 msg_call_missed_voice	మిస్డ్ వాయిస్ కాల్
 msg_call_missed_video	మిస్డ్ వీడియో కాల్
 msg_call_cancelled	{kind} · రద్దయింది
+msg_call_no_answer	{kind} · సమాధానం లేదు
+msg_call_declined	{kind} · తిరస్కరించబడింది
 msg_call_duration	{kind} · {time}
+day_today	ఈరోజు
+day_yesterday	నిన్న
+
+# ——— Options for a message ———
+reply	జవాబివ్వు
+copy	కాపీ
+pin	పిన్ చేయి
+unpin	పిన్ తీసివేయి
+delete_for_me	నాకు తొలగించు
+delete_for_everyone	అందరికీ తొలగించు
+msg_preview_deleted	ఈ సందేశం తొలగించబడింది
+saved_not_encrypted	సేవ్ చేసిన కాపీ ఎన్‌క్రిప్ట్ కాలేదు.
+hide_address	నా చిరునామాను దాచు
+hide_address_warning	ఇది నేరుగా వెళ్లే (p2p) కాల్స్‌ను ఆపివేస్తుంది. కాల్స్ మా సర్వర్ ద్వారా వెళ్తాయి, కాబట్టి నెమ్మదిగా ఉండవచ్చు. అవి ఎన్‌క్రిప్ట్ అయ్యే ఉంటాయి.
+
+# ——— Terms, help, reports ———
+terms_agree	కొనసాగించడం ద్వారా మీరు వినియోగ నిబంధనలు మరియు గోప్యతా విధానాన్ని అంగీకరిస్తున్నారు.
+terms	వినియోగ నిబంధనలు
+privacy	గోప్యతా విధానం
+help	సహాయం
+licences	ఓపెన్ సోర్స్ లైసెన్సులు
+report	ఫిర్యాదు చేయండి
+report_body	ఏమి జరిగిందో {email} కు రాయండి. మీరు ఈ వ్యక్తిని బ్లాక్ కూడా చేయవచ్చు.
+problem_nav	Ghal Bol లో సమస్య వచ్చింది — నివేదిక పంపండి
+problem_body	యాప్ ఎక్కడ విఫలమైందో నివేదిక చెబుతుంది. అందులో సందేశాలు, పేర్లు లేదా కీలు ఉండవు.

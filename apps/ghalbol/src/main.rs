@@ -10,16 +10,21 @@ pub use makepad_widgets;
 mod i18n;
 mod splash_faces;
 mod splash_ui;
+mod chat_photo;
 mod call_button;
 mod call_stage;
 mod chat_helpers;
+mod chat_scroll;
 mod hub_history;
 mod env_load;
 mod bg_jobs;
 mod app_actions;
 mod app_call;
 mod app_chat;
+mod app_help;
+mod app_message;
 mod app_shell;
+mod page_drag;
 
 use makepad_widgets::*;
 
@@ -90,6 +95,15 @@ pub struct App {
     /// Unlock screen: open with the private key because the app password is forgotten.
     #[rust]
     use_key: bool,
+    /// Unlock screen: "Delete identity" was tapped. Asks first, and offers to show the private key.
+    #[rust]
+    confirm_delete: bool,
+    /// The private key is on the screen (delete question or Settings).
+    #[rust]
+    key_shown: bool,
+    /// Sheet whose fields take app passwords; its fields are emptied when it closes.
+    #[rust]
+    password_page: String,
     #[rust]
     create_new: bool,
     #[rust]
@@ -127,6 +141,9 @@ pub struct App {
     /// Touch that may be dragging a horizontal button strip.
     #[rust]
     strip_touch: Option<crate::app_shell::StripTouch>,
+    /// Finger on a page that may still become a scroll.
+    #[rust]
+    page_touch: Option<crate::page_drag::PageTouch>,
     /// Mirrors whether `call_view` is the active shell (for stale-call recovery).
     #[rust]
     call_view_visible: bool,
@@ -166,20 +183,57 @@ pub struct App {
     /// `roster_list` children — maps a tapped child index back to a peer.
     #[rust]
     roster_rows: Vec<(String, String)>,
-    /// Frames left in which `chat_log` is re-pinned to its end. Set after a
-    /// transcript change while the user was near the bottom (Flutter
-    /// stick-to-bottom); applied on NextFrame once the new content height is laid out.
+    /// Set while `chat_log` goes to its end and its height still changes.
     #[rust]
-    pin_chat_frames: u8,
+    pin: Option<crate::chat_scroll::Settle>,
+    /// A message kept where it is while the chat around it changes.
+    #[rust]
+    held: Option<(crate::chat_scroll::Place, crate::chat_scroll::Settle)>,
+    /// Where the chat stood when a photo was opened over it; `None` at its end.
+    #[rust]
+    photo_place: Option<crate::chat_scroll::Place>,
+    /// A finger is on the screen.
+    #[rust]
+    chat_touched: bool,
     /// Line count of the last rendered transcript — growth + near-bottom ⇒ pin.
     #[rust]
     chat_lines_len: usize,
+    /// Messages that arrived below what is on screen, while scrolled up.
+    #[rust]
+    unseen: usize,
+    /// `unseen` as `newest_button` shows it; `None` while the button is hidden.
+    #[rust]
+    newest_button: Option<usize>,
     /// Peer whose transcript `chat_log` currently shows; a change forces a pin.
     #[rust]
     chat_lines_peer: String,
     /// `host::transcript_revision` at the last transcript load.
     #[rust]
     chat_rev: u64,
+    /// Day the open room was painted; "Today" is wrong after midnight.
+    #[rust]
+    painted_day: i32,
+    /// Photo open full screen, by its path; empty when none is.
+    #[rust]
+    open_photo: String,
+    /// Painted messages, same order as `chat_log`; what a hold or a swipe acts on.
+    #[rust]
+    chat_rows: Vec<crate::app_message::Row>,
+    /// Id of the message whose options are open; empty when none are.
+    #[rust]
+    message_menu: String,
+    #[rust]
+    seen_option: f64,
+    /// Message that the next text answers.
+    #[rust]
+    reply_to: Option<host::Quote>,
+    #[rust]
+    pinned: Option<host::Quote>,
+    #[rust]
+    swipe: Option<crate::app_message::Swipe>,
+    /// Message to bring into sight once the chat is laid out.
+    #[rust]
+    reveal: Option<crate::app_message::Reveal>,
     /// Room ⋮ menu is open.
     #[rust]
     chat_menu_open: bool,
@@ -211,6 +265,7 @@ pub struct App {
 impl AppMain for App {
     fn script_mod(vm: &mut ScriptVm) -> ScriptValue {
         crate::makepad_widgets::script_mod(vm);
+        crate::chat_photo::script_mod(vm);
         // Before the faces: they give these widgets the app's fonts too.
         crate::call_stage::script_mod(vm);
         crate::call_button::script_mod(vm);
@@ -253,6 +308,10 @@ impl AppMain for App {
                     play_action: ""
                     play_voice_mid: ""
                     lang_gen: 0
+                    message_faces: []
+                    message_options: []
+                    option: ""
+                    option_gen: 0
                     algo: "secp256k1"
                     algo_line: "Algorithm: secp256k1"
                     algo_gen: 0
@@ -272,10 +331,19 @@ impl AppMain for App {
     }
 
     fn handle_event(&mut self, cx: &mut Cx, event: &Event) {
+        self.on_event(cx, event);
+        self.hold_lock(cx);
+    }
+}
+
+impl App {
+    fn on_event(&mut self, cx: &mut Cx, event: &Event) {
         if self.namespace.is_empty() {
             self.namespace = host::default_app_namespace();
             self.create_new = true;
             self.algorithm = "secp256k1".into();
+            #[cfg(not(target_os = "android"))]
+            ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
             self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);
             self.speaker_on = true;
             self.roster_ver = u64::MAX;
@@ -285,6 +353,8 @@ impl AppMain for App {
                 let activity = makepad_android_state::get_activity();
                 if !vm.is_null() && !activity.is_null() {
                     host::install_android_context(vm.cast(), activity.cast());
+                    // The data directory is known only now.
+                    ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
                 }
                 let _ = cx.request_permission(makepad_platform::permission::Permission::Camera);
                 let _ = cx.request_permission(makepad_platform::permission::Permission::AudioInput);
@@ -341,7 +411,8 @@ impl AppMain for App {
                 }
             }
             Event::NextFrame(_) => {
-                self.apply_chat_pin_frame(cx);
+                self.settle_chat(cx);
+                self.apply_reveal(cx);
                 self.slide_call_bars(cx, event);
             }
             Event::MouseDown(mouse) if mouse.button.is_back() => {
@@ -374,10 +445,18 @@ impl AppMain for App {
             }
             _ => {}
         }
+        if matches!(event, Event::Background | Event::Pause) {
+            self.hide_shown_key(cx);
+        }
         let panned = self.strip_pan(cx, event);
         let event = panned.as_ref().unwrap_or(event);
+        let held = self.page_drag(cx, event);
+        let event = held.as_ref().unwrap_or(event);
         // Edge swipe: left → back, right → forward (Android + desktop).
         if self.edge_swipe_pointer(cx, event) {
+            return;
+        }
+        if self.message_pointer(cx, event) {
             return;
         }
         #[cfg(target_os = "android")]
@@ -387,20 +466,7 @@ impl AppMain for App {
                 host::set_app_visible(true);
                 if let Some(url) = host::take_view_invite() {
                     if self.session.is_some() && !self.ui_locked {
-                        if crate::bg_jobs::start_accept_invite(self.namespace.clone(), url.clone())
-                        {
-                            let joining = i18n::tr("joining");
-                            script_eval!(cx, {
-                                mod.state.call_line = #(joining)
-                                ui.chat_log.render()
-                            });
-                        } else if !crate::bg_jobs::invite_busy() {
-                            self.surface_invite_join_error(
-                                cx,
-                                "Could not start join.".into(),
-                                Some(&url),
-                            );
-                        }
+                        self.ask_to_join(cx, &url);
                     } else {
                         self.pending_invite = url;
                     }
@@ -415,6 +481,7 @@ impl AppMain for App {
         // rather than waiting for a later Event::Actions. Buttons in a chat that call the
         // script (`on_click`) are the same.
         self.sync_open_chat(cx);
+        self.sync_message_option(cx);
         self.sync_play(cx);
         if let Event::Signal = event {
             // Pictures come up to 60 times a second: draw them without the full poll.
@@ -422,6 +489,7 @@ impl AppMain for App {
             if picture_only {
                 self.refresh_pictures(cx);
             } else {
+                self.show_decoded_photos(cx);
                 self.drain_events(cx);
                 // Poll may join via QR / roster bumps — open the room same frame.
                 self.sync_open_chat(cx);

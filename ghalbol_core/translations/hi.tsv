@@ -97,6 +97,7 @@ hide	छिपाएँ
 unlock_with_biometrics	बायोमेट्रिक से अनलॉक करें
 forgot_password	पासवर्ड भूल गए?
 delete_identity	इस डिवाइस से पहचान मिटाएँ
+delete_identity_warning	इससे आपकी पहचान इस डिवाइस से मिट जाएगी। निजी कुंजी और उसके एल्गोरिदम के बिना आपके संदेश और संपर्क फिर कभी नहीं खुल सकेंगे। पहले कुंजी और एल्गोरिदम सहेज लें।
 import_keystore_backup	कीस्टोर बैकअप आयात करें
 import_backup_body	पूरा कीस्टोर JSON चिपकाएँ (ghalbol-keystore.json नाम से सहेजी गई फ़ाइल)। वही ऐप पासवर्ड इस्तेमाल करें जो आप अनलॉक स्क्रीन पर डालते हैं।
 import	आयात करें
@@ -259,6 +260,7 @@ msg_password_changed	पासवर्ड बदल गया। नया ब�
 msg_enter_current_and_new	मौजूदा पासवर्ड और नया पासवर्ड डालें।
 msg_passwords_do_not_match	नया पासवर्ड और पुष्टि मेल नहीं खाते।
 msg_choose_different_password	कोई दूसरा पासवर्ड चुनें।
+msg_password_advice	कम से कम 8 अक्षर रखें। आपस में असंबंधित कुछ शब्द याद रखने में आसान और अंदाज़ा लगाने में कठिन होते हैं।
 msg_still_changing_password	पासवर्ड अभी भी बदला जा रहा है…
 msg_unlock_to_send	संदेश भेजने के लिए अनलॉक करें।
 msg_unlock_app_to_send	संदेश भेजने के लिए ऐप अनलॉक करें।
@@ -385,4 +387,33 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	मिस्ड वॉइस कॉल
 msg_call_missed_video	मिस्ड वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कोई जवाब नहीं
+msg_call_declined	{kind} · अस्वीकृत
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	आज
+day_yesterday	बीता कल
+
+# ——— Options for a message ———
+reply	जवाब दें
+copy	कॉपी करें
+pin	पिन करें
+unpin	पिन हटाएँ
+delete_for_me	मेरे लिए मिटाएँ
+delete_for_everyone	सबके लिए मिटाएँ
+msg_preview_deleted	यह संदेश मिटा दिया गया
+saved_not_encrypted	सहेजी गई कॉपी एन्क्रिप्टेड नहीं है।
+hide_address	मेरा पता छिपाएँ
+hide_address_warning	इससे सीधी (p2p) कॉल बंद हो जाती हैं। कॉल हमारे सर्वर से होकर जाती हैं, इसलिए धीमी हो सकती हैं। वे एन्क्रिप्टेड रहती हैं।
+
+# ——— Terms, help, reports ———
+terms_agree	आगे बढ़कर आप उपयोग की शर्तें और गोपनीयता नीति स्वीकार करते हैं।
+terms	उपयोग की शर्तें
+privacy	गोपनीयता नीति
+help	मदद
+licences	ओपन-सोर्स लाइसेंस
+report	शिकायत करें
+report_body	क्या हुआ, यह {email} पर लिखें। आप इस व्यक्ति को ब्लॉक भी कर सकते हैं।
+problem_nav	Ghal Bol में समस्या आई थी — रिपोर्ट भेजें
+problem_body	रिपोर्ट बताती है कि ऐप कहाँ रुका। इसमें कोई संदेश, नाम या कुंजी नहीं है।

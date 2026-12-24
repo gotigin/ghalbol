@@ -97,6 +97,7 @@ hide	დამალვა
 unlock_with_biometrics	ბიომეტრიით განბლოკვა
 forgot_password	დაგავიწყდათ პაროლი?
 delete_identity	იდენტობის წაშლა ამ მოწყობილობიდან
+delete_identity_warning	ეს წაშლის თქვენს იდენტობას ამ მოწყობილობიდან. პირადი გასაღებისა და მისი ალგორითმის გარეშე თქვენი შეტყობინებები და კონტაქტები ვეღარასოდეს გაიხსნება. ჯერ შეინახეთ გასაღები და ალგორითმი.
 import_keystore_backup	გასაღებების საცავის ასლის იმპორტი
 import_backup_body	ჩასვით გასაღებების საცავის სრული JSON (ფაილი, შენახული როგორც ghalbol-keystore.json). გამოიყენეთ იგივე აპის პაროლი, რომელსაც განბლოკვის ეკრანზე შეიყვანთ.
 import	იმპორტი
@@ -259,6 +260,7 @@ msg_password_changed	პაროლი შეიცვალა. გაიტ�
 msg_enter_current_and_new	შეიყვანეთ მიმდინარე და ახალი პაროლი.
 msg_passwords_do_not_match	ახალი პაროლი და დადასტურება არ ემთხვევა.
 msg_choose_different_password	აირჩიეთ სხვა პაროლი.
+msg_password_advice	გამოიყენეთ მინიმუმ 8 სიმბოლო. რამდენიმე ერთმანეთთან დაუკავშირებელი სიტყვა ადვილი დასამახსოვრებელია და ძნელი გამოსაცნობი.
 msg_still_changing_password	პაროლი ჯერ კიდევ იცვლება…
 msg_unlock_to_send	შეტყობინებების გასაგზავნად განბლოკეთ.
 msg_unlock_app_to_send	შეტყობინებების გასაგზავნად განბლოკეთ აპი.
@@ -385,4 +387,33 @@ msg_call_video	ვიდეოზარი
 msg_call_missed_voice	გამოტოვებული ხმოვანი ზარი
 msg_call_missed_video	გამოტოვებული ვიდეოზარი
 msg_call_cancelled	{kind} · გაუქმდა
+msg_call_no_answer	{kind} · პასუხი არ არის
+msg_call_declined	{kind} · უარყოფილია
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	დღეს
+day_yesterday	გუშინ
+
+# ——— Options for a message ———
+reply	პასუხი
+copy	კოპირება
+pin	მიმაგრება
+unpin	მოხსნა
+delete_for_me	წაშლა ჩემთვის
+delete_for_everyone	წაშლა ყველასთვის
+msg_preview_deleted	ეს შეტყობინება წაიშალა
+saved_not_encrypted	შენახული ასლი დაშიფრული არ არის.
+hide_address	ჩემი მისამართის დამალვა
+hide_address_warning	ეს თიშავს პირდაპირ (p2p) ზარებს. ზარები ჩვენი სერვერით გადის, ამიტომ შეიძლება უფრო ნელი იყოს. ისინი დაშიფრული რჩება.
+
+# ——— Terms, help, reports ———
+terms_agree	გაგრძელებით თქვენ ეთანხმებით გამოყენების პირობებს და კონფიდენციალურობის პოლიტიკას.
+terms	გამოყენების პირობები
+privacy	კონფიდენციალურობის პოლიტიკა
+help	დახმარება
+licences	ღია კოდის ლიცენზიები
+report	გასაჩივრება
+report_body	მისწერეთ {email}-ს, რა მოხდა. შეგიძლიათ ეს ადამიანი დაბლოკოთ კიდეც.
+problem_nav	Ghal Bol-ს პრობლემა ჰქონდა — გაგზავნეთ ანგარიში
+problem_body	ანგარიში აჩვენებს, სად შეფერხდა აპი. მასში არ არის შეტყობინებები, სახელები ან გასაღებები.
