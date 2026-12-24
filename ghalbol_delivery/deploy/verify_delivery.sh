@@ -31,7 +31,7 @@ note "public https://${HOST}:${HTTPS_PORT}/health (GCP front -> tunnel -> this P
 if HEALTH_JSON="$(curl -fsS --connect-timeout 10 "https://${HOST}:${HTTPS_PORT}/health")"; then
   pass "https://${HOST}:${HTTPS_PORT}/health"
   if command -v jq >/dev/null 2>&1; then
-    echo "     $(echo "${HEALTH_JSON}" | jq -c '{ok, instance_id, schema_version, pending_messages}')"
+    echo "     $(echo "${HEALTH_JSON}" | jq -c '{ok, service}')"
   fi
 else
   fail "https://${HOST}:${HTTPS_PORT}/health - check the tunnel and setup_delivery_front_gcp.sh"

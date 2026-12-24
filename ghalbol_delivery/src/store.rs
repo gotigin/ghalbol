@@ -274,15 +274,7 @@ impl MailboxStore {
         Self::prune_excess_terminal_rows(&tx, &env.sender_wire, self.max_terminal_rows)?;
         tx.commit()?;
 
-        tracing::info!(
-            sender_wire = %env.sender_wire,
-            message_id = %env.message_id,
-            recipient_wire = %env.recipient_wire,
-            bytes = env.size_bytes,
-            state = "queued",
-            replaced,
-            "message uploaded"
-        );
+        tracing::debug!(message_id = %env.message_id, "message uploaded");
 
         let sender_wire = env.sender_wire.clone();
         drop(conn);
@@ -362,13 +354,6 @@ impl MailboxStore {
             )));
         }
 
-        tracing::info!(
-            sender_wire = %sender_wire,
-            message_id = %message_id,
-            new_expires_at_ms = new_expires,
-            "ttl extended"
-        );
-
         Ok(MailboxRow {
             expires_at_ms: new_expires,
             ..row
@@ -432,13 +417,7 @@ impl MailboxStore {
         Self::prune_excess_terminal_rows(&tx, sender_wire, self.max_terminal_rows)?;
         tx.commit()?;
 
-        tracing::info!(
-            recipient_wire = %recipient_wire,
-            sender_wire = %sender_wire,
-            message_id = %message_id,
-            state = "delivered",
-            "message acked"
-        );
+        tracing::debug!(message_id = %message_id, "message delivered");
 
         Ok((sender_wire.to_string(), true))
     }
@@ -497,14 +476,6 @@ impl MailboxStore {
         let tx = conn.transaction()?;
         Self::prune_excess_terminal_rows(&tx, sender_wire, self.max_terminal_rows)?;
         tx.commit()?;
-
-        tracing::info!(
-            recipient_wire = %recipient_wire,
-            sender_wire = %sender_wire,
-            message_id = %message_id,
-            state = "played",
-            "message played acked"
-        );
 
         Ok((sender_wire.to_string(), true))
     }
@@ -565,14 +536,6 @@ impl MailboxStore {
         let tx = conn.transaction()?;
         Self::prune_excess_terminal_rows(&tx, sender_wire, self.max_terminal_rows)?;
         tx.commit()?;
-
-        tracing::info!(
-            recipient_wire = %recipient_wire,
-            sender_wire = %sender_wire,
-            message_id = %message_id,
-            state = "read",
-            "message read acked"
-        );
 
         Ok((sender_wire.to_string(), true))
     }
@@ -682,12 +645,6 @@ impl MailboxStore {
                 let sender: String = row.get(0)?;
                 let message_id: String = row.get(1)?;
                 let recipient: String = row.get(2)?;
-                tracing::info!(
-                    sender_wire = %sender,
-                    message_id = %message_id,
-                    state = "expired",
-                    "message expired"
-                );
                 expired.push((sender, message_id, recipient));
             }
         }
@@ -702,6 +659,25 @@ impl MailboxStore {
             tx.commit()?;
         }
         Ok(expired)
+    }
+
+    /// Forget finished messages (who wrote to whom, when, how large) this long after they were
+    /// delivered or expired. Late read receipts still find their row until then.
+    pub(crate) fn purge_finished(&self, older_than: std::time::Duration) -> Result<usize> {
+        let conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        let cutoff = Self::now_ms().saturating_sub(older_than.as_millis() as i64);
+        // Bounded, so a large first run does not hold the lock for long; the sweeper comes back.
+        Ok(conn.execute(
+            "DELETE FROM pending_messages WHERE rowid IN (
+                SELECT rowid FROM pending_messages
+                WHERE state != 'queued'
+                  AND COALESCE(delivered_at_ms, expired_at_ms, uploaded_at_ms) < ?1
+                LIMIT 1000
+             )",
+            params![cutoff],
+        )?)
     }
 
     /// Fold the WAL into the main database file on process shutdown.
@@ -1033,6 +1009,33 @@ mod tests {
         store.upload(row("a", 40), 3600, &policy).unwrap();
         let err = store.upload(row("b", 30), 3600, &policy).unwrap_err();
         assert!(matches!(err, DeliveryError::QuotaExceeded(_)));
+    }
+
+    #[test]
+    fn finished_messages_are_forgotten_and_queued_ones_kept() {
+        let cfg = DeliveryConfig::default();
+        let store = MailboxStore::new(db::open_memory().unwrap(), &cfg);
+        let policy = PolicyLimits::from_config(&cfg);
+        let sender = "02".repeat(33);
+        let recipient = "03".repeat(33);
+        for id in ["queued", "delivered"] {
+            let env = ValidatedEnvelope {
+                message_id: id.into(),
+                sender_wire: sender.clone(),
+                recipient_wire: recipient.clone(),
+                envelope_blob: "{}".into(),
+                size_bytes: 2,
+            };
+            store.upload(env, 3600, &policy).unwrap();
+        }
+        store.ack_deliver(&recipient, "delivered", &sender).unwrap();
+        let hour = std::time::Duration::from_secs(3600);
+        assert_eq!(store.purge_finished(hour).unwrap(), 0);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+        assert_eq!(store.purge_finished(std::time::Duration::ZERO).unwrap(), 1);
+        let rows = store.list_outbox(&sender, true).unwrap();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].message_id, "queued");
     }
 
     #[test]
