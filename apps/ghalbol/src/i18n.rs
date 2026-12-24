@@ -5,7 +5,7 @@
 //! the phone notifications all read the same tables. This module keeps the
 //! app's short names for them.
 
-pub use ghalbol_core::i18n::{LANGUAGES, system_code};
+pub use ghalbol_core::i18n::{LANGUAGES, reads_right_to_left, system_code};
 #[cfg(test)]
 pub use ghalbol_core::i18n::{language_by_code, resolve_code};
 

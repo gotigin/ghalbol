@@ -51,7 +51,7 @@ fn travel_of(by: DVec2) -> Travel {
 impl App {
     fn page_at(&self, cx: &mut Cx, at: DVec2) -> Option<usize> {
         // The call lies over the pages.
-        if self.call_holds_pointer(cx, at) {
+        if self.call_holds_pointer(cx, at) || !self.open_photo.is_empty() {
             return None;
         }
         PAGES.iter().position(|path| {

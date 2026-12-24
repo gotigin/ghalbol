@@ -421,8 +421,8 @@ script_mod! {
         width: Fit
         height: Fit
         flow: Down
-        // The time sits at the end of the bubble.
-        align: Align{x: 1.0}
+        // The side its words start on: `x: 1.0` for a right-to-left message.
+        align: Align{x: 0.0}
         spacing: 0
         padding: Inset{left: 12. right: 12. top: 8. bottom: 6.}
         margin: Inset{left: 0. right: 0. top: 2. bottom: 2.}
@@ -501,9 +501,8 @@ script_mod! {
                 text_overflow: Ellipsis
             }
         }
-        meta := View{
-            width: Fit
-            height: Fit
+        // The time sits at the end of the bubble.
+        meta := mod.widgets.BubbleFoot{
             flow: Right
             spacing: 4
             align: Align{y: 0.5}
