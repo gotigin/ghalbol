@@ -161,6 +161,9 @@ pub struct App {
     /// The soft keyboard is on the screen: Back closes it first.
     #[rust]
     keyboard_up: bool,
+    /// It leaves too little room for every row of a chat.
+    #[rust]
+    cramped: bool,
     #[rust]
     window_height: f64,
     #[rust]
@@ -422,8 +425,8 @@ impl App {
             | Event::VirtualKeyboard(VirtualKeyboardEvent::WillShow { height, .. }) => {
                 self.keyboard_up = true;
                 // In landscape the bars would push the message box under the keyboard.
-                let roomy = self.window_height - height >= MIN_HEIGHT_FOR_CHAT_ACTIONS;
-                self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, roomy);
+                self.cramped = self.window_height - height < MIN_HEIGHT_FOR_CHAT_ACTIONS;
+                self.show_chat_rows(cx);
                 if !self.open_peer.is_empty() {
                     self.pin_chat_bottom(cx);
                 }
@@ -436,7 +439,8 @@ impl App {
             // hides the soft keyboard on its own while typing continues.
             Event::VirtualKeyboard(VirtualKeyboardEvent::DidHide { .. }) => {
                 self.keyboard_up = false;
-                self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, true);
+                self.cramped = false;
+                self.show_chat_rows(cx);
                 if !cx.keyboard.has_physical_keyboard() {
                     self.release_composer_key_focus(cx);
                 }
