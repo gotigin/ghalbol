@@ -43,6 +43,13 @@ pub fn snapshot() -> Option<ActiveCallSnapshot> {
     slot().lock().ok().and_then(|g| g.clone())
 }
 
+/// The other side of `call_id`, or `None` when that call is no longer the active one.
+pub fn peer_of(call_id: &str) -> Option<String> {
+    snapshot()
+        .filter(|s| s.call_id == call_id)
+        .map(|s| s.peer_public_key_hex)
+}
+
 pub fn clear() {
     if let Ok(mut g) = slot().lock() {
         *g = None;
