@@ -38,7 +38,7 @@ pub use recovery::{
     mark_coord_relay_hop_lost, note_remote_peer_circuit_stale, sync_coord_lookup_peer_not_found,
 };
 pub use register::{
-    coord_register_now_json, coord_register_tick, on_listen_dm_addr,
+    coord_register_now_json, coord_register_tick,
     rebuild_coord_endpoints_from_listen, schedule_register_presence, sync_published_listen_addrs,
 };
 pub use state::{coord_note_relay_bootstrap_addrs, coord_set_local_peer_id};

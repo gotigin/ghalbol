@@ -87,6 +87,9 @@ pub struct SavedContact {
     /// Last moment user was actively in the chat room with this peer (DESIGN.md). Updated in lockstep
     /// with the live session clock while the room is open; frozen on leave/switch/inactive.
     pub chat_room_exit_at_ms: Option<i64>,
+    /// Calls with this contact go through the bridge ([`crate::address_privacy`]). Changed only by
+    /// [`set_contact_hide_address`]; never sent to anyone.
+    pub hide_address: bool,
 }
 
 impl SavedContact {
@@ -103,6 +106,7 @@ impl SavedContact {
             "unread_count": self.unread_count,
             "is_known": self.is_known,
             "is_blocked": self.is_blocked,
+            "hide_address": self.hide_address,
         });
         if !self.public_key_hex.is_empty() {
             m["public_key_hex"] = Value::String(self.public_key_hex.clone());
@@ -189,6 +193,10 @@ impl SavedContact {
             is_known,
             is_blocked,
             chat_room_exit_at_ms: obj.get("chat_room_exit_at_ms").and_then(|v| v.as_i64()),
+            hide_address: obj
+                .get("hide_address")
+                .and_then(|v| v.as_bool())
+                .unwrap_or(false),
         })
     }
 }
@@ -315,6 +323,7 @@ fn merge_loaded_contacts(a: &SavedContact, b: &SavedContact) -> SavedContact {
             newer.is_blocked || older.is_blocked
         },
         chat_room_exit_at_ms: newer.chat_room_exit_at_ms.or(older.chat_room_exit_at_ms),
+        hide_address: newer.hide_address,
     }
 }
 
@@ -571,6 +580,7 @@ pub fn upsert_contact(
                 contact.is_blocked || base.is_blocked
             },
             chat_room_exit_at_ms: contact.chat_room_exit_at_ms.or(base.chat_room_exit_at_ms),
+            hide_address: base.hide_address,
         };
         if let Some(i) = idx {
             list[i] = next.clone();
@@ -625,6 +635,7 @@ pub fn merge_discovered_peer_id(
             is_known: false,
             is_blocked: false,
             chat_room_exit_at_ms: None,
+            hide_address: false,
         },
     )?;
     Ok(())
@@ -712,6 +723,26 @@ pub fn set_contact_trust(
     })
 }
 
+/// "Hide my address" for one contact.
+pub fn set_contact_hide_address(
+    app_namespace: &str,
+    public_key_hex: &str,
+    hide: bool,
+) -> Result<(), ContactsError> {
+    with_store(app_namespace, |_path, mut all| {
+        let list = all.entry(app_namespace.to_string()).or_default();
+        let Some(i) = index_of_public_key_hex(list, public_key_hex) else {
+            return Err(ContactsError::Io(std::io::Error::new(
+                std::io::ErrorKind::NotFound,
+                "contact not found",
+            )));
+        };
+        list[i].hide_address = hide;
+        list[i].updated_at_ms = Some(now_ms());
+        Ok(((), all))
+    })
+}
+
 /// Mirror the live chat-room session clock onto the foreground contact (DESIGN.md).
 pub fn sync_chat_room_exit_at_ms(
     app_namespace: &str,
@@ -788,6 +819,7 @@ pub fn record_inbound_preview(
                     unread_count: c.unread_count.saturating_add(1),
                     updated_at_ms: Some(now_ms()),
                     chat_room_exit_at_ms: c.chat_room_exit_at_ms,
+                    hide_address: c.hide_address,
                     ..c.clone()
                 };
             }
@@ -811,6 +843,7 @@ pub fn record_inbound_preview(
             is_known: c.is_known,
             is_blocked: c.is_blocked,
             chat_room_exit_at_ms: c.chat_room_exit_at_ms,
+            hide_address: c.hide_address,
         };
         Ok(((), all))
     })
@@ -912,6 +945,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();
@@ -930,6 +964,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();
@@ -950,6 +985,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();
@@ -978,6 +1014,7 @@ mod tests {
                 is_known: false,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();
@@ -1006,6 +1043,7 @@ mod tests {
                 is_known: false,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();
@@ -1039,6 +1077,7 @@ mod tests {
                 is_known: false,
                 is_blocked: true,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();
@@ -1059,6 +1098,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();
@@ -1081,6 +1121,7 @@ mod tests {
                 is_known: false,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();
@@ -1136,6 +1177,7 @@ mod tests {
                             is_known: true,
                             is_blocked: false,
                             chat_room_exit_at_ms: None,
+                            hide_address: false,
                         },
                     )
                 })
@@ -1171,6 +1213,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();
@@ -1191,6 +1234,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();
@@ -1268,6 +1312,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();
@@ -1316,6 +1361,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();

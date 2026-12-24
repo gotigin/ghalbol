@@ -52,6 +52,8 @@ const RETRY_FIRST: Duration = Duration::from_secs(2);
 const RETRY_MAX: Duration = Duration::from_secs(20);
 /// While waiting for the next attempt, look this often whether our network has changed.
 const NETWORK_CHECK: Duration = Duration::from_secs(1);
+/// During an attempt, look this often whether the peer may still see our address.
+const ALLOWED_CHECK: Duration = Duration::from_secs(1);
 /// Addresses tried for one peer, including those its probes come from.
 const MAX_CANDIDATES: usize = 32;
 /// Without any packet for this long, media tries the way through the server. Voice packets and
@@ -205,6 +207,9 @@ pub struct CallHooks {
     /// A sealed packet arrived (`true`: video).
     pub deliver: Arc<dyn Fn(bool, Vec<u8>) + Send + Sync>,
     pub ended: Box<dyn Fn() -> bool + Send + Sync>,
+    /// The peer may see our address ([`crate::address_privacy`]). Once this is false, the call
+    /// stays on the connect session until its end.
+    pub allowed: Box<dyn Fn() -> bool + Send + Sync>,
     /// The other side closed the path because the call is over.
     pub peer_ended: Box<dyn Fn() + Send + Sync>,
 }
@@ -229,9 +234,23 @@ pub async fn run(hooks: CallHooks) {
     let mut attempt = 0;
     let mut retry = RETRY_FIRST;
     while !(hooks.ended)() {
+        if !(hooks.allowed)() {
+            native_log::info(
+                "call_direct",
+                format!("call_id={} stays on the connect session", hooks.call_id),
+            );
+            break;
+        }
         attempt = peer_attempt(&offers).max(attempt + 1);
         let started = Instant::now();
-        let outcome = run_attempt(&hooks, attempt, &mut offers).await;
+        // Dropping the attempt closes its socket and connection.
+        let outcome = tokio::select! {
+            o = run_attempt(&hooks, attempt, &mut offers) => o,
+            () = until_not_allowed(&hooks) => {
+                set_link(&hooks.call_id, None);
+                continue;
+            }
+        };
         set_link(&hooks.call_id, None);
         match outcome {
             Ok(End::Call) => break,
@@ -267,6 +286,12 @@ pub async fn run(hooks: CallHooks) {
     }
     if let Ok(mut g) = slots().lock() {
         g.remove(&hooks.call_id);
+    }
+}
+
+async fn until_not_allowed(hooks: &CallHooks) {
+    while (hooks.allowed)() {
+        tokio::time::sleep(ALLOWED_CHECK).await;
     }
 }
 
@@ -935,6 +960,46 @@ mod tests {
         let got = usable_addrs(&addrs);
         assert_eq!(got.len(), 2);
         assert_eq!(got[0], "[::ffff:192.168.1.4]:5".parse().unwrap());
+    }
+
+    /// Hooks that only record what would go to the peer.
+    fn quiet_hooks(
+        call_id: &str,
+        allowed: Arc<AtomicBool>,
+        signals: Arc<Mutex<Vec<serde_json::Value>>>,
+    ) -> CallHooks {
+        CallHooks {
+            call_id: call_id.into(),
+            peer: "02".repeat(33),
+            connects: true,
+            key: Box::new(|_| Ok([7u8; 32])),
+            signal: Box::new(move |v| signals.lock().unwrap().push(v)),
+            deliver: Arc::new(|_, _| {}),
+            ended: Box::new(|| false),
+            allowed: Box::new(move || allowed.load(Ordering::Relaxed)),
+            peer_ended: Box::new(|| {}),
+        }
+    }
+
+    #[tokio::test]
+    async fn no_address_leaves_when_it_is_hidden() {
+        let (allowed, signals) = (Arc::new(AtomicBool::new(false)), Arc::default());
+        let run = run(quiet_hooks("hidden-1", allowed, Arc::clone(&signals)));
+        tokio::time::timeout(Duration::from_secs(5), run).await.expect("does not wait for the call to end");
+        assert!(signals.lock().unwrap().is_empty());
+        assert!(slots().lock().unwrap().get("hidden-1").is_none(), "the peer's offers are ignored");
+    }
+
+    #[tokio::test]
+    async fn hiding_the_address_during_a_call_ends_the_attempt() {
+        let (allowed, signals) = (Arc::new(AtomicBool::new(true)), Arc::default());
+        let task = tokio::spawn(run(quiet_hooks("hidden-2", Arc::clone(&allowed), Arc::clone(&signals))));
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        assert!(!task.is_finished());
+        allowed.store(false, Ordering::Relaxed);
+        tokio::time::timeout(Duration::from_secs(5), task).await.expect("stops").unwrap();
+        allowed.store(true, Ordering::Relaxed);
+        assert!(slots().lock().unwrap().get("hidden-2").is_none());
     }
 
     fn loopback(port: u16) -> Vec<SocketAddr> {

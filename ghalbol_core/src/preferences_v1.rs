@@ -52,6 +52,9 @@ pub struct PreferencesV1 {
     /// Optional name embedded in invitations (`global_alias`).
     #[serde(default)]
     pub local_display_name: Option<String>,
+    /// All calls go through the bridge ([`crate::address_privacy`]).
+    #[serde(default)]
+    pub hide_address: bool,
 }
 
 impl Default for PreferencesV1 {
@@ -64,6 +67,7 @@ impl Default for PreferencesV1 {
             coord_insecure_tls: false,
             ui_locale: None,
             local_display_name: None,
+            hide_address: false,
         }
     }
 }
@@ -388,6 +392,18 @@ pub fn ui_locale_set(cfg: &StorageConfig, locale: &str) -> Result<(), KeystoreSt
     with_prefs_io(|| {
         let mut prefs = load_preferences_v1(cfg)?;
         prefs.ui_locale = Some(locale);
+        save_preferences_v1(cfg, &prefs)
+    })
+}
+
+pub fn hide_address_get(cfg: &StorageConfig) -> Result<bool, KeystoreStorageError> {
+    with_prefs_io(|| Ok(load_preferences_v1(cfg)?.hide_address))
+}
+
+pub fn hide_address_set(cfg: &StorageConfig, hide: bool) -> Result<(), KeystoreStorageError> {
+    with_prefs_io(|| {
+        let mut prefs = load_preferences_v1(cfg)?;
+        prefs.hide_address = hide;
         save_preferences_v1(cfg, &prefs)
     })
 }

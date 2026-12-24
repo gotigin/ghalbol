@@ -262,6 +262,7 @@ pub async fn connect_bridge_session(
         events_tx,
         peer_wire,
         noise_initiator,
+        false,
         read,
         write,
     )

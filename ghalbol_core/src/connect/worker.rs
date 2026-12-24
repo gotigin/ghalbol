@@ -16,7 +16,6 @@ use super::types::{
     ConnectConfig, ConnectError, GossipChatEvent, MAX_OUTBOUND_CMDS_PER_TICK, OutboundCmd,
     SessionPeer,
 };
-use crate::dm_transport::DmDialAddr;
 use crate::p2p::native_log;
 
 static LAST_BRIDGE_PENDING_POLL_MS: std::sync::atomic::AtomicI64 =
@@ -98,7 +97,7 @@ pub async fn run_connect_node_with_std_io(
     for p in &config.dm_peers {
         let _ = discovery.register_contact(&p.identity_wire);
     }
-    let _ = discovery.publish_listener(&ident_wire, local_addr.port());
+    let mut announced = false;
     let discovery = Arc::new(std::sync::Mutex::new(discovery));
     let (mdns_tx, mut mdns_rx) = tokio::sync::mpsc::unbounded_channel::<LanDiscoveryEvent>();
     spawn_event_forwarder(Arc::clone(&discovery), mdns_tx);
@@ -124,7 +123,6 @@ pub async fn run_connect_node_with_std_io(
         if super::notify::take_connect_upkeep_notify() {
             run_connect_upkeep(
                 &identity,
-                listen_port,
                 Arc::clone(&registry),
                 Arc::clone(&session),
                 events_tx.clone(),
@@ -199,9 +197,9 @@ pub async fn run_connect_node_with_std_io(
                 }
             }
             _ = upkeep.tick() => {
+                keep_address_private(&session, &registry, &discovery, listen_port, &mut announced);
                 run_connect_upkeep(
                     &identity,
-                    listen_port,
                     Arc::clone(&registry),
                     Arc::clone(&session),
                     events_tx.clone(),
@@ -281,9 +279,38 @@ fn os_default_transport_disc(
     }
 }
 
+/// Follow changes of the "Hide my address" switches and of the contacts while the app runs.
+fn keep_address_private(
+    session: &SessionState,
+    registry: &PeerSessionRegistry,
+    discovery: &std::sync::Mutex<LanDiscovery>,
+    listen_port: u16,
+    announced: &mut bool,
+) {
+    let hidden = crate::address_privacy::hidden_from_everyone(session.app_namespace.as_deref());
+    if *announced == hidden {
+        if let Ok(d) = discovery.lock() {
+            let changed = if hidden {
+                d.withdraw_listener(&registry.local_identity_wire)
+            } else {
+                d.publish_listener(&registry.local_identity_wire, listen_port)
+            };
+            match changed {
+                Ok(()) => *announced = !hidden,
+                Err(e) => native_log::warn("connect", format!("lan announcement: {e}")),
+            }
+        }
+    }
+    for peer in registry.direct_peers() {
+        if !session.may_show_address_to(&peer) {
+            native_log::info("connect", format!("close direct session with {peer}"));
+            registry.remove_session(&peer);
+        }
+    }
+}
+
 fn run_connect_upkeep(
     identity: &crate::DecryptedIdentity,
-    listen_port: u16,
     registry: Arc<PeerSessionRegistry>,
     session: Arc<SessionState>,
     events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
@@ -302,11 +329,6 @@ fn run_connect_upkeep(
             ),
         );
         crate::coord_runtime::coord_invalidate_presence_on_network_change();
-    }
-    if let Some(pub_ip) = net.primary_public_ipv4 {
-        if let Some(addr) = parse_listen_dm_addr(pub_ip, listen_port) {
-            crate::coord_runtime::on_listen_dm_addr(&addr);
-        }
     }
     crate::coord_runtime::coord_register_tick(&[]);
 
@@ -499,7 +521,9 @@ fn spawn_scheduled_coord_dials(
     }
     tokio::spawn(async move {
         for pk in targets {
-            if super::peer_session::writer_open_for_peer(&registry.writers, &pk) {
+            if super::peer_session::writer_open_for_peer(&registry.writers, &pk)
+                || !session.may_show_address_to(&pk)
+            {
                 continue;
             }
             let addrs =
@@ -565,20 +589,10 @@ fn record_lan_mdns_dial_attempt(peer: &SessionPeer, host: &str, port: u16, now_m
     }
 }
 
-fn parse_listen_dm_addr(pub_ip: std::net::Ipv4Addr, listen_port: u16) -> Option<DmDialAddr> {
-    DmDialAddr::parse(&format!("{pub_ip}:{listen_port}"))
-}
 
 #[cfg(test)]
 mod dial_policy_tests {
     use super::*;
-
-    #[test]
-    fn parse_listen_dm_addr_ipv4_host_port() {
-        let a = parse_listen_dm_addr("192.0.2.5".parse().unwrap(), 4242).unwrap();
-        assert_eq!(a.host, "192.0.2.5");
-        assert_eq!(a.port, 4242);
-    }
 
     #[test]
     fn lan_mdns_dial_backoff_per_endpoint_and_capped() {

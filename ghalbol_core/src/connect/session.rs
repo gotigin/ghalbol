@@ -138,6 +138,11 @@ impl SessionState {
         }
     }
 
+    /// See [`crate::address_privacy`].
+    pub fn may_show_address_to(&self, peer: &str) -> bool {
+        crate::address_privacy::may_show_to(self.app_namespace.as_deref(), peer)
+    }
+
     pub fn resolve_send_peer(&self, pk: &str) -> Option<SessionPeer> {
         session_peer_from_identity_wire(pk).ok()
     }

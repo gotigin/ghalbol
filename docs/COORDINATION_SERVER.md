@@ -52,7 +52,7 @@ Broader connectivity rules: [TRANSPORT.md](TRANSPORT.md) § Connectivity lifecyc
 
 ### Register and heartbeat (`coord_runtime.rs`)
 
-**Goal:** stay present on coord with a **correct** row when the device has publishable endpoints — steady, not spam. **`coord_registered`** in logs means a recent successful register or heartbeat on at least one configured server.
+**Goal:** stay present on coord with a **correct** row — steady, not spam. **The app no longer publishes its address** (see [TRANSPORT.md](TRANSPORT.md#who-may-see-this-devices-address)), so it has no endpoints and skips registration; rows come from older apps, and the table below applies only when there are endpoints. **`coord_registered`** in logs means a recent successful register or heartbeat on at least one configured server.
 
 | Trigger | Action |
 |---------|--------|

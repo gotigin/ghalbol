@@ -190,12 +190,28 @@ Binding rules — if another doc disagrees, update it to match this section.
 
 | What | Who | How |
 |------|-----|-----|
-| **Public routable TCP** (`tcp://host:port`) | **Client** | `POST /v1/register` when the device has a **globally routable** inbound listen (UPnP / port-forward / public IP). Must be the peer’s own socket — **not** RFC1918/CGNAT LAN. |
+| **Public routable TCP** (`tcp://host:port`) | **Older apps only** | The app no longer registers its address, so nobody can look it up. It signs in and uses the bridge, as devices without a public address always did. |
 | **LAN TCP** | **Never on coord** | Same-subnet peers use mDNS only. |
 | **WAN call reachability (CGNAT)** | **Bridge** | `POST /v1/bridge/request` + both sides dial `GET /v1/bridge/connect` (WSS). No server-side circuit row. |
 | **Text (CGNAT / all)** | **Delivery** | Mailbox — not coord. |
 
-Server rejects non-routable “public” endpoints at `POST` ([`ghalbol_coord` routes/presence](../ghalbol_coord/src/routes.rs)). Client: `endpoints_for_coord_register`, `on_listen_dm_addr` in `coord_runtime.rs`.
+Server rejects non-routable “public” endpoints at `POST` ([`ghalbol_coord` routes/presence](../ghalbol_coord/src/routes.rs)). 
+### Who may see this device's address
+
+`ghalbol_core/src/address_privacy.rs` decides, on each device, before any address is sent or any
+direct connection is dialed or accepted, for calls made and received:
+
+1. "Hide my address" in Settings is on: the bridge, for everyone.
+2. The peer is not in the contacts, or is blocked: the bridge.
+3. "Hide my address" in that contact's ⋮ menu is on: the bridge.
+4. Otherwise: direct.
+
+Each side applies its own rule, so the call is direct only when both allow it. Both switches are off
+by default. The contact's switch is stored with the contact and is not sent to anyone. If the
+settings cannot be read, the address counts as hidden. A running call is checked every second: when
+the rule changes to the bridge, its direct path is closed and not tried again in that call. With the
+settings switch on, the device also stops announcing itself on the local network. Media stays
+encrypted end to end on every path.
 
 ---
 
@@ -298,12 +314,12 @@ When the phone leaves Wi‑Fi, the desktop may still show an old LAN session unt
 Typical flow ([GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md)):
 
 1. Guest scans host QR → stores `public_key_hex`.
-2. Both peers register on coord when they have publishable **public TCP** (optional for CGNAT-only).
-3. LAN: mDNS discovers configured contacts → direct TCP.
+2. Both peers sign in to coord. Neither registers an address.
+3. LAN: mDNS discovers configured contacts → direct TCP, if [the address may be shown](#who-may-see-this-devices-address).
 4. WAN calls: bridge when no LAN writer.
 5. text: delivery when configured.
 
-**Coord lookup** (`GET /v1/peers/{public_key_hex}`) returns online peers with routable TCP endpoints — used when dialing a peer’s **public** address (and for diagnostics). It does **not** replace mDNS on LAN.
+**Coord lookup** (`GET /v1/peers/{public_key_hex}`) returns online peers with routable TCP endpoints — only older apps still register one; dialed only if the address may be shown to that peer. It does **not** replace mDNS on LAN.
 
 ---
 

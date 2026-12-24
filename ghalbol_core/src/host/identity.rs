@@ -426,6 +426,15 @@ fn install_unlocked(
     })
 }
 
+/// "Hide my address" in settings: every call goes through the bridge.
+pub fn hide_address(app_namespace: &str) -> bool {
+    crate::address_privacy::hidden_from_everyone(Some(app_namespace))
+}
+
+pub fn set_hide_address(app_namespace: &str, hide: bool) -> Result<(), String> {
+    preferences_v1::hide_address_set(&cfg(app_namespace), hide).map_err(|e| e.to_string())
+}
+
 pub fn ui_locale(app_namespace: &str) -> Option<String> {
     preferences_v1::ui_locale_get(&cfg(app_namespace)).ok().flatten()
 }

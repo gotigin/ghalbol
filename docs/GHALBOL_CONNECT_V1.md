@@ -193,6 +193,8 @@ Order of paths for media, checked again for as long as the call lasts (`call_dir
 IPv6, direct IPv4 (local network, or through routers with the coord
 [address service](COORDINATION_SERVER.md#address-service-udp)), then the connect session, which is
 the bridge on WAN. The bridge carries media only until a direct path is up, or while there is none.
+A direct path is tried only when [both sides may show their address](TRANSPORT.md#who-may-see-this-devices-address);
+otherwise no `ice` signal is sent and the call stays on the bridge.
 
 Each side makes a new certificate for every attempt and names its fingerprint in the `ice` signal,
 which is signed with the identity key and sent inside the Noise session. The direct connection (TLS

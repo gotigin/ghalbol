@@ -15,6 +15,8 @@ pub struct RosterEntry {
     pub is_known: bool,
     pub is_blocked: bool,
     pub availability: String,
+    /// "Hide my address" for this contact.
+    pub hide_address: bool,
 }
 
 pub fn list_roster(app_namespace: &str) -> Result<Vec<RosterEntry>, String> {
@@ -44,6 +46,7 @@ pub fn add_contact(
         is_known: true,
         is_blocked: false,
         chat_room_exit_at_ms: None,
+        hide_address: false,
     };
     let saved = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
     let _ = p2p_runtime::p2p_register_dm_peer(&saved.public_key_hex);
@@ -72,6 +75,7 @@ pub fn rename_contact(
         is_known: true,
         is_blocked: false,
         chat_room_exit_at_ms: None,
+        hide_address: false,
     };
     let _ = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
     Ok(())
@@ -101,6 +105,7 @@ pub fn remove_contact(app_namespace: &str, public_key_hex: &str) -> Result<(), S
         is_known: false,
         is_blocked: false,
         chat_room_exit_at_ms: None,
+        hide_address: false,
     };
     contacts_v1::remove_contact(app_namespace, &contact).map_err(|e| e.to_string())
 }
@@ -110,6 +115,16 @@ pub fn set_blocked(app_namespace: &str, public_key_hex: &str, blocked: bool) -> 
     contacts_v1::set_contact_trust(app_namespace, &pk, None, Some(blocked))
         .map_err(|e| e.to_string())?;
     Ok(())
+}
+
+/// "Hide my address" for one contact: calls with them go through the bridge.
+pub fn set_contact_hide_address(
+    app_namespace: &str,
+    public_key_hex: &str,
+    hide: bool,
+) -> Result<(), String> {
+    let pk = super::require_contact_pk(public_key_hex)?;
+    contacts_v1::set_contact_hide_address(app_namespace, &pk, hide).map_err(|e| e.to_string())
 }
 
 pub fn invite_links(public_key_hex: &str, alias: Option<&str>) -> Result<(String, String), String> {
@@ -203,6 +218,7 @@ fn roster_entry(c: SavedContact) -> RosterEntry {
         is_known: c.is_known,
         is_blocked: c.is_blocked,
         availability: c.availability_status.unwrap_or_default(),
+        hide_address: c.hide_address,
     }
 }
 

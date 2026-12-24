@@ -84,6 +84,7 @@
                 is_known: false,
                 is_blocked: true,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         )
         .unwrap();

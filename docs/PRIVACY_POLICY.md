@@ -90,11 +90,10 @@ When your app is online and registered, the server may store:
 | Data | Purpose |
 |------|---------|
 | **Public key** (66-character hex identity) | Identify your peer for lookup |
-| **Reachable endpoints** (e.g. IP addresses, ports, native endpoints, transport capabilities) | Allow other peers to dial you |
-| **Optional IPv4 / IPv6 hints** | Assist connection setup |
+| **Reachable endpoints and IP hints** — older versions of the app only | Allowed other peers to dial you |
 | **Last heartbeat timestamp** | Know whether you are currently reachable |
 
-Registration uses a **challenge–response**: you sign a server nonce with your private key so only the holder of that identity can register endpoints for that public key.
+Registration uses a **challenge–response**: you sign a server nonce with your private key so only the holder of that identity can register that public key. The current app no longer registers your IP address, so nobody can look it up there. It signs in with your public key to make and receive calls.
 
 **Retention:** Presence records are **ephemeral**. Entries expire after heartbeats stop (short TTL; stale peers are purged). There is **no** message archive on the server. The server does not log who asked for whom.
 
@@ -108,7 +107,9 @@ Registration uses a **challenge–response**: you sign a server nonce with your 
 
 Calls use **native encrypted media** over native connect (`/ghalbol/call/1.0.0` for voice, `/ghalbol/call-video/1.0.0` for video). **Call signaling** (invite, accept, hangup, video on/off) is exchanged over the **native connect** path, not through the delivery mailbox. **Chat text** uses the delivery server.
 
-Media is intended to flow **peer-to-peer** (direct over the internet or LAN, or through the coord byte bridge when no direct path works). To find a direct path, the two devices of an answered call exchange their IP addresses in an encrypted message, and each asks the coordination server which public address it is seen at. The server does not store that question. We do not operate a media server that decrypts call content.
+Media is intended to flow **peer-to-peer** (direct over the internet or LAN, or through the coord byte bridge when no direct path works). **Who sees your IP address:** only people in your contacts, during a call. Calls with anyone else go through our bridge, so they do not see it. **Hide my address** in Settings sends all calls through the bridge, and the same switch in a contact's menu does so for that contact; the contact is not told. Calls through the bridge stay end-to-end encrypted, and the bridge sees the IP address of both devices. On a shared Wi-Fi the app announces itself so that contacts there can connect directly, unless Hide my address in Settings is on.
+
+To find a direct path, the two devices of an answered call exchange their IP addresses in an encrypted message, and each asks the coordination server which public address it is seen at. The server does not store that question. We do not operate a media server that decrypts call content.
 
 ---
 

@@ -1423,6 +1423,7 @@ fn spawn_direct_path(
     let (rx_session, rx_peer) = (Arc::clone(session), peer.clone());
     let (end_session, end_pk, end_call) = (Arc::clone(session), pk.to_string(), call_id.to_string());
     let end_events = events_tx.clone();
+    let (show_session, show_pk) = (Arc::clone(session), pk.to_string());
     tokio::spawn(crate::call_direct::run(crate::call_direct::CallHooks {
         call_id: call_id.to_string(),
         peer: pk.to_string(),
@@ -1450,6 +1451,7 @@ fn spawn_direct_path(
             }
         }),
         ended: Box::new(move || controls.is_stopped()),
+        allowed: Box::new(move || show_session.may_show_address_to(&show_pk)),
         peer_ended: Box::new(move || {
             // Says the same as the hangup signal, which goes through the server and may come
             // later or, if the app is closing, not at all.
