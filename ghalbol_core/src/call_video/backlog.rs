@@ -26,7 +26,12 @@ struct Times {
     asked: VecDeque<Instant>,
     best: Option<Duration>,
     last: Duration,
+    /// The latest times, up to [`RECENT_ANSWERS`].
+    recent: VecDeque<Duration>,
+    heard: Option<Instant>,
 }
+
+const RECENT_ANSWERS: usize = 8;
 
 impl PathTime {
     pub fn asked(&self, now: Instant) {
@@ -39,7 +44,28 @@ impl PathTime {
         if let Some(asked) = t.asked.pop_front() {
             t.last = now.saturating_duration_since(asked);
             t.best = Some(t.best.map_or(t.last, |best| best.min(t.last)));
+            if t.recent.len() == RECENT_ANSWERS {
+                t.recent.pop_front();
+            }
+            let last = t.last;
+            t.recent.push_back(last);
         }
+    }
+
+    /// Something arrived from the peer, whatever it was.
+    pub fn heard(&self, now: Instant) {
+        self.0.lock().unwrap_or_else(|e| e.into_inner()).heard = Some(now);
+    }
+
+    /// How long nothing has arrived, counted from `since` at the earliest.
+    pub fn silence(&self, since: Instant, now: Instant) -> Duration {
+        let t = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        now.saturating_duration_since(t.heard.map_or(since, |heard| heard.max(since)))
+    }
+
+    /// The slowest of the latest answers. `None` before the first one.
+    pub fn slowest_recent(&self) -> Option<Duration> {
+        self.0.lock().unwrap_or_else(|e| e.into_inner()).recent.iter().max().copied()
     }
 
     /// How long the oldest question has waited for its answer.

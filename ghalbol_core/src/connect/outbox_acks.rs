@@ -498,7 +498,7 @@ pub(crate) async fn flush_pending_call_signals(
                     call.signal_kind,
                     CallSigKind::Invite | CallSigKind::Hangup | CallSigKind::Reject
                 ) {
-                    super::peer_session::ask_still_there(&writers, &call.peer);
+                    super::peer_session::ask_still_there(&writers, &call.peer, false);
                     session.note_call_signal_sent(call);
                 }
             }
