@@ -436,10 +436,16 @@ impl App {
     }
 
     /// The ⋮ menu shows and changes settings of the open contact, so it closes with the chat it was
-    /// opened in. Beside the chat list the next chat opens without going back first.
+    /// opened in, and a voice note still being recorded for that contact is dropped. Beside the
+    /// chat list the next chat opens without going back first.
     pub(crate) fn set_open_peer(&mut self, cx: &mut Cx, peer: String) {
         if peer != self.open_peer {
             self.set_chat_menu_open(cx, false);
+            if self.recording_ui || self.voice_hold_active {
+                self.voice_hold_active = false;
+                let _ = host::voice_note_cancel();
+                self.sync_recording_bar(cx);
+            }
         }
         self.open_peer = peer;
     }
@@ -1026,11 +1032,6 @@ impl App {
         self.chat_lines_len = 0;
         self.clear_chat_notice();
         self.release_composer_key_focus(cx);
-        if self.recording_ui || self.voice_hold_active {
-            self.voice_hold_active = false;
-            let _ = host::voice_note_cancel();
-            self.sync_recording_bar(cx);
-        }
         let select_chat = i18n::tr("select_a_chat");
         let select_chat_label = select_chat.clone();
         script_eval!(cx, {
