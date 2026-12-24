@@ -436,6 +436,15 @@ Structured fields only: `identity_wire`, `message_id`, `bytes`, `state`, `reject
 
 WebSocket text frames larger than `GHALBOL_DELIVERY_MAX_WS_MESSAGE_BYTES` are rejected (and the socket is closed). Envelope ciphertext is capped at 4 MiB (8 MiB hex), matching the client. Unauthenticated sockets are closed after `GHALBOL_DELIVERY_AUTH_TIMEOUT_SECS`. Frames above `GHALBOL_DELIVERY_MAX_FRAMES_PER_SEC` get a `rate_limited` error and are dropped for that second; the socket stays open.
 
-`GHALBOL_DELIVERY_MAX_HELD_BYTES` limits what the server holds for all sockets together: frames a device has not taken yet, and messages a client has sent only in part. Above it, the sockets that have waited longest are closed. Their messages stay in the mailbox and come after the next connect. A socket is also closed (`1011`) if its waiting messages can't be read. The server may send a long message in several WebSocket frames.
+`GHALBOL_DELIVERY_MAX_HELD_BYTES` limits what the server holds for all sockets together: frames a device has not taken yet, and messages a client has sent until they are answered. A waiting message above 128 KiB is read from the mailbox in pieces, so that a slow device takes little of it. Above the limit, sockets are closed, first those that have gone longest without progress. Their messages stay in the mailbox and come after the next connect.
+
+A socket is also closed if
+
+- a message larger than 16 KiB comes before sign-in,
+- something waits for it, or it has sent part of a message, and nothing moved for 3 minutes,
+- it sends far more frames without contents than any client needs (1,000 at once, then 100 a second),
+- its waiting messages can't be read (`1011`).
+
+The server may send a long message in several WebSocket frames, and it reads while it writes, so a client may send a message before it takes the ones that wait for it.
 
 Client: `GHALBOL_DELIVERY_URL` (`ws://` or `wss://` base, path `/v1/ws`).

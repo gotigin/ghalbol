@@ -15,18 +15,24 @@ use hyper_util::rt::TokioIo;
 use std::io;
 use std::pin::Pin;
 use std::task::{Context, Poll, ready};
+use std::time::Instant;
 use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tokio_tungstenite::WebSocketStream;
 use tokio_tungstenite::tungstenite::handshake::server::create_response;
 use tokio_tungstenite::tungstenite::protocol::frame::Frame;
 use tokio_tungstenite::tungstenite::protocol::frame::coding::{Data, OpCode};
 use tokio_tungstenite::tungstenite::protocol::{Role, WebSocketConfig};
-use tokio_tungstenite::tungstenite::{Bytes, Error, Message, Utf8Bytes};
+use tokio_tungstenite::tungstenite::{Bytes, Error, Message};
 
 /// Payload of one frame.
-const FRAME_BYTES: usize = 8 * 1024;
+pub(crate) const FRAME_BYTES: usize = 8 * 1024;
 /// Two bytes, a long length and the mask.
 const MAX_HEADER: usize = 2 + 8 + 4;
+/// Frames with next to no contents that a client may send at once, and per second after that.
+const TINY_FRAMES: u64 = 1000;
+const TINY_FRAMES_PER_SEC: u64 = 100;
+/// Contents that pay for one frame.
+const FRAME_PAID_BY: u64 = 64;
 
 pub(crate) type WebSocket = WebSocketStream<SmallFrames<TokioIo<Upgraded>>>;
 
@@ -62,23 +68,55 @@ where
     response.map(|()| axum::body::Body::empty())
 }
 
-/// Sends a text message, a long one in several frames.
-pub(crate) async fn send_text(
+/// Sends a piece of a text message in small frames, and calls `progress` after each of them.
+/// `starts` and `ends`: it is the first and the last piece.
+pub(crate) async fn send_piece(
     ws_tx: &mut SplitSink<WebSocket, Message>,
-    text: String,
+    mut piece: Bytes,
+    starts: bool,
+    ends: bool,
+    progress: impl Fn(),
 ) -> Result<(), Error> {
-    if text.len() <= FRAME_BYTES {
-        return ws_tx.send(Message::Text(text.into())).await;
-    }
-    let mut rest: Bytes = Utf8Bytes::from(text).into();
-    let mut kind = Data::Text;
-    while !rest.is_empty() {
-        let part = rest.split_to(rest.len().min(FRAME_BYTES));
-        let frame = Frame::message(part, OpCode::Data(kind), rest.is_empty());
+    let mut kind = if starts { Data::Text } else { Data::Continue };
+    while !piece.is_empty() {
+        let part = piece.split_to(piece.len().min(FRAME_BYTES));
+        let frame = Frame::message(part, OpCode::Data(kind), ends && piece.is_empty());
         ws_tx.send(Message::Frame(frame)).await?;
+        progress();
         kind = Data::Continue;
     }
     Ok(())
+}
+
+/// Ends connections that keep the server busy with frames that carry next to nothing.
+struct FrameBudget {
+    left: u64,
+    refilled: Instant,
+}
+
+impl FrameBudget {
+    fn new() -> Self {
+        Self { left: TINY_FRAMES, refilled: Instant::now() }
+    }
+
+    /// `false` when the client has sent too many.
+    fn spend(&mut self, payload: u64) -> bool {
+        self.left = self.left.saturating_add(payload / FRAME_PAID_BY).min(TINY_FRAMES);
+        if self.left == 0 {
+            let earned = self.refilled.elapsed().as_millis() as u64 * TINY_FRAMES_PER_SEC / 1000;
+            if earned == 0 {
+                return false;
+            }
+            self.left = earned.min(TINY_FRAMES);
+            self.refilled = Instant::now();
+        }
+        self.left -= 1;
+        true
+    }
+}
+
+fn invalid(what: &'static str) -> io::Error {
+    io::Error::new(io::ErrorKind::InvalidData, what)
 }
 
 /// Passes a client's bytes on, with every long frame divided into short ones. The WebSocket
@@ -97,6 +135,7 @@ pub(crate) struct SmallFrames<S> {
     first: u8,
     mask: [u8; 4],
     incoming: Incoming,
+    budget: FrameBudget,
 }
 
 impl<S> SmallFrames<S> {
@@ -112,6 +151,7 @@ impl<S> SmallFrames<S> {
             first: 0,
             mask: [0; 4],
             incoming,
+            budget: FrameBudget::new(),
         }
     }
 
@@ -142,7 +182,10 @@ impl<S> SmallFrames<S> {
         let masked = h[1] & 0x80 != 0;
         let is_data = h[0] & 0x08 == 0;
         if !masked || (!is_data && length > 125) {
-            return Err(io::Error::new(io::ErrorKind::InvalidData, "invalid websocket frame"));
+            return Err(invalid("invalid websocket frame"));
+        }
+        if !self.budget.spend(if is_data { length } else { 0 }) {
+            return Err(invalid("too many websocket frames without contents"));
         }
         self.first = h[0];
         if length <= FRAME_BYTES as u64 {
@@ -154,7 +197,7 @@ impl<S> SmallFrames<S> {
             self.next_part(true);
         }
         if is_data {
-            self.incoming.add(self.part_left);
+            self.incoming.add(self.part_left)?;
         }
         Ok(())
     }
@@ -226,7 +269,7 @@ impl<S: AsyncRead + Unpin> AsyncRead for SmallFrames<S> {
         if this.header_passed == this.header_len && this.part_left == 0 {
             if this.frame_left > 0 {
                 this.next_part(false);
-                this.incoming.add(this.part_left);
+                this.incoming.add(this.part_left)?;
             } else {
                 this.frame_done();
             }
@@ -322,6 +365,28 @@ mod tests {
         sent.truncate(20_000);
         let (_, stream) = pass(sent, 1024).await;
         assert_eq!(stream.incoming.bytes(), 3 * FRAME_BYTES);
+    }
+
+    #[tokio::test]
+    async fn frames_without_contents_end_the_connection() {
+        const EMPTY_PART: [u8; 6] = [0x00, 0x80, 0, 0, 0, 0];
+        const PING: [u8; 6] = [0x89, 0x80, 0, 0, 0, 0];
+        for frame in [EMPTY_PART, PING] {
+            let few = frame.repeat(TINY_FRAMES as usize / 2);
+            let mut stream = SmallFrames::new(&few[..], Incoming::for_test());
+            assert!(stream.read_to_end(&mut Vec::new()).await.is_ok());
+            // Far more than the server's clock allows while they are read.
+            let many = frame.repeat(200_000);
+            let mut stream = SmallFrames::new(&many[..], Incoming::for_test());
+            assert!(stream.read_to_end(&mut Vec::new()).await.is_err());
+        }
+    }
+
+    #[tokio::test]
+    async fn short_messages_are_no_flood() {
+        let sent = client_bytes(vec![Message::Text(text(FRAME_PAID_BY as usize).into()); 20_000]).await;
+        let mut stream = SmallFrames::new(&sent[..], Incoming::for_test());
+        assert!(stream.read_to_end(&mut Vec::new()).await.is_ok());
     }
 
     #[tokio::test]

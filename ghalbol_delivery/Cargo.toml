@@ -21,7 +21,7 @@ hex = "0.4"
 hyper = "1"
 hyper-util = { version = "0.1", features = ["tokio"] }
 rand = "0.10"
-rusqlite = { version = "0.39", features = ["bundled"] }
+rusqlite = { version = "0.39", features = ["blob", "bundled"] }
 secp256k1 = { version = "0.31", features = ["rand", "serde"] }
 ed25519-dalek = { version = "2", features = ["rand_core"] }
 p256 = { version = "0.13", features = ["ecdsa"] }

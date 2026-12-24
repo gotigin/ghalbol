@@ -10,24 +10,37 @@ use crate::error::DeliveryError;
 use crate::policy::PolicyLimits;
 use crate::store::{MailboxStore, PendingRef, QuotaStatus, Receipt};
 use crate::OpsCounters;
-use crate::socket::{WebSocket, send_text, upgrade};
+use crate::socket::{FRAME_BYTES, WebSocket, send_piece, upgrade};
 use axum::extract::Request;
 use axum::response::Response;
-use futures::stream::SplitSink;
+use futures::stream::{SplitSink, SplitStream};
 use futures::{SinkExt, StreamExt};
 use serde_json::{Value, json};
 use std::collections::{HashMap, VecDeque};
+use std::io;
 use std::sync::atomic::{AtomicBool, AtomicI64, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 use tokio::sync::{RwLock, mpsc, watch};
-use tokio_tungstenite::tungstenite::Message;
+use tokio_tungstenite::tungstenite::{Bytes, Error, Message};
 use tokio_tungstenite::tungstenite::protocol::CloseFrame;
 
 /// New messages stop waiting in memory for a slow device above this; they stay in the mailbox.
 const MAX_HELD_PER_SOCKET: usize = 4 * 1024 * 1024;
 /// Waiting messages looked up at a time (without their contents).
 const REPLAY_PAGE: i64 = 256;
+/// A larger message is read from the mailbox and sent in pieces of this size, so that a slow
+/// device never has a whole one in memory.
+const PIECE_BYTES: usize = 128 * 1024;
+/// Before sign-in, a client has only an identity and a signature to send.
+const MAX_BYTES_BEFORE_SIGN_IN: usize = 16 * 1024;
+/// A socket that has moved nothing for this long is closed, although something waits for it.
+/// Long, because a slow device first takes what is in the network's buffers: 80 of them together
+/// went up to two minutes without visible progress.
+const MAX_STALL: Duration = Duration::from_secs(180);
+const STALL_CHECK_EVERY: Duration = Duration::from_secs(5);
+/// For the goodbye to a device that may not be reading.
+const CLOSE_TIMEOUT: Duration = Duration::from_secs(5);
 /// `SocketLoad::left_behind` when nothing was.
 const NOTHING_LEFT: i64 = i64::MAX;
 
@@ -37,8 +50,8 @@ enum Push {
     CheckMailbox,
 }
 
-/// Frames on their way to all devices. Above `max` bytes, the sockets that have waited longest
-/// are closed; their messages stay in the mailbox.
+/// Frames on their way to all devices, and what clients have sent. Above `max` bytes, sockets are closed, first the ones that have gone longest
+/// without progress; their messages stay in the mailbox.
 pub(crate) struct HeldMemory {
     total: AtomicUsize,
     max: usize,
@@ -58,6 +71,20 @@ impl HeldMemory {
 
     fn sockets(&self) -> MutexGuard<'_, Vec<Arc<SocketLoad>>> {
         self.sockets.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// Closes sockets that move nothing, and those that did not sign in in time.
+    fn close_stalled(&self, sign_in_within: Duration) {
+        for socket in self.sockets().iter().filter(|s| !s.is_closing()) {
+            let held = socket.held.load(Ordering::Relaxed);
+            if held > 0 && socket.waiting_since().elapsed() > MAX_STALL {
+                tracing::warn!(held_bytes = held, "ws closed: no progress");
+                self.closed_slow.fetch_add(1, Ordering::Relaxed);
+            } else if socket.signed_in() || socket.opened.elapsed() <= sign_in_within {
+                continue;
+            }
+            socket.closing.send_replace(true);
+        }
     }
 
     fn close_slowest(&self) {
@@ -86,7 +113,9 @@ impl HeldMemory {
 struct SocketLoad {
     memory: Arc<HeldMemory>,
     held: AtomicUsize,
-    /// When it last took a frame, or began to wait for one.
+    opened: Instant,
+    signed_in: AtomicBool,
+    /// When it last took or sent a part of a message, or began to wait for one.
     waiting_since: Mutex<Instant>,
     /// Upload time of the first message left in the mailbox.
     left_behind: AtomicI64,
@@ -123,6 +152,10 @@ impl SocketLoad {
         *self.waiting_since.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
+    fn signed_in(&self) -> bool {
+        self.signed_in.load(Ordering::Relaxed)
+    }
+
     fn is_closing(&self) -> bool {
         *self.closing.borrow()
     }
@@ -139,31 +172,50 @@ struct Hold {
 }
 
 /// The part of a message that a client has sent so far.
-pub(crate) struct Incoming(Hold);
+pub(crate) struct Incoming {
+    hold: Hold,
+    /// Bytes since the last time they counted as progress.
+    moved: usize,
+    finished: mpsc::UnboundedSender<Hold>,
+}
 
 impl Incoming {
-    fn new(load: &Arc<SocketLoad>) -> Self {
-        Self(load.hold(0))
+    /// The receiver gets the hold of every message that has arrived whole, in their order.
+    fn new(load: &Arc<SocketLoad>) -> (Self, mpsc::UnboundedReceiver<Hold>) {
+        let (finished, holds) = mpsc::unbounded_channel();
+        (Self { hold: load.hold(0), moved: 0, finished }, holds)
     }
 
-    pub(crate) fn add(&mut self, bytes: usize) {
-        self.0.bytes += bytes;
-        self.0.load.touch();
-        self.0.load.count(bytes);
+    pub(crate) fn add(&mut self, bytes: usize) -> io::Result<()> {
+        let load = &self.hold.load;
+        if !load.signed_in() && self.hold.bytes + bytes > MAX_BYTES_BEFORE_SIGN_IN {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "message too large before sign-in"));
+        }
+        self.moved += bytes;
+        if self.moved >= FRAME_BYTES {
+            self.moved = 0;
+            load.touch();
+        }
+        self.hold.bytes += bytes;
+        load.count(bytes);
+        Ok(())
     }
 
     pub(crate) fn done(&mut self) {
-        self.0.release();
+        let next = self.hold.load.hold(0);
+        let _ = self.finished.send(std::mem::replace(&mut self.hold, next));
     }
 
     #[cfg(test)]
     pub(crate) fn for_test() -> Self {
-        Self::new(&push_channel(&HeldMemory::new(usize::MAX)).0.load)
+        let load = push_channel(&HeldMemory::new(usize::MAX)).0.load;
+        load.signed_in.store(true, Ordering::Relaxed);
+        Self::new(&load).0
     }
 
     #[cfg(test)]
     pub(crate) fn bytes(&self) -> usize {
-        self.0.bytes
+        self.hold.bytes
     }
 }
 
@@ -210,6 +262,8 @@ fn push_channel(memory: &Arc<HeldMemory>) -> PushChannel {
     let load = Arc::new(SocketLoad {
         memory: Arc::clone(memory),
         held: AtomicUsize::new(0),
+        opened: Instant::now(),
+        signed_in: AtomicBool::new(false),
         waiting_since: Mutex::new(Instant::now()),
         left_behind: AtomicI64::new(NOTHING_LEFT),
         replaying: AtomicBool::new(false),
@@ -220,8 +274,8 @@ fn push_channel(memory: &Arc<HeldMemory>) -> PushChannel {
 }
 
 impl WsSender {
-    /// `stored_at_ms`: the message is in the mailbox since then, so a device that is behind can
-    /// get it from there. `false` when the socket is gone.
+    /// `stored_at_ms`: the message is in the mailbox since then. A large one, and one for a device
+    /// that is behind, comes from there. `false` when the socket is gone.
     fn send(&self, msg: &str, stored_at_ms: Option<i64>) -> bool {
         let load = &self.load;
         if load.is_closing() {
@@ -231,7 +285,7 @@ impl WsSender {
             let behind = load.replaying.load(Ordering::SeqCst)
                 || load.left_behind.load(Ordering::SeqCst) != NOTHING_LEFT
                 || load.held.load(Ordering::Relaxed) > MAX_HELD_PER_SOCKET;
-            if behind {
+            if behind || msg.len() > PIECE_BYTES {
                 return load.left_behind.fetch_min(at_ms, Ordering::SeqCst) != NOTHING_LEFT
                     || self.tx.send(Push::CheckMailbox).is_ok();
             }
@@ -244,6 +298,44 @@ impl WsSender {
     }
 }
 
+/// A message from the client, or how the connection ended. It counts as held while `_hold` lives.
+struct Received {
+    message: Option<Result<Message, Error>>,
+    _hold: Option<Hold>,
+}
+
+struct WsReader {
+    ws_rx: SplitStream<WebSocket>,
+    finished: mpsc::UnboundedReceiver<Hold>,
+    /// Arrived while the server was writing.
+    early: Option<Received>,
+}
+
+impl WsReader {
+    async fn next(&mut self) -> Received {
+        match self.early.take() {
+            Some(received) => received,
+            None => self.read().await,
+        }
+    }
+
+    async fn read(&mut self) -> Received {
+        loop {
+            let message = self.ws_rx.next().await;
+            let _hold = match &message {
+                Some(Ok(Message::Text(_) | Message::Binary(_))) => self.finished.try_recv().ok(),
+                Some(Ok(Message::Close(_)) | Err(_)) | None => None,
+                Some(Ok(_)) => continue,
+            };
+            return Received { message, _hold };
+        }
+    }
+
+    async fn read_early(&mut self) {
+        self.early = Some(self.read().await);
+    }
+}
+
 /// Writes to one socket, and stops waiting for it when it is to be closed.
 struct WsWriter {
     ws_tx: SplitSink<WebSocket, Message>,
@@ -251,31 +343,74 @@ struct WsWriter {
 }
 
 impl WsWriter {
-    /// `false` when the socket is gone.
-    async fn close(&mut self, code: u16, reason: &'static str) -> bool {
+    async fn close(&mut self, code: u16, reason: &'static str) {
         let frame = CloseFrame { code: code.into(), reason: reason.into() };
-        tokio::select! {
-            biased;
-            _ = self.load.closed() => false,
-            sent = self.ws_tx.send(Message::Close(Some(frame))) => sent.is_ok(),
-        }
+        let _ = tokio::time::timeout(CLOSE_TIMEOUT, self.ws_tx.send(Message::Close(Some(frame)))).await;
     }
 
     /// `false` when the socket is gone.
-    async fn frame(&mut self, frame: HeldFrame) -> bool {
+    async fn frame(&mut self, reader: &mut WsReader, frame: HeldFrame) -> bool {
         let HeldFrame { text, hold } = frame;
-        let sent = tokio::select! {
-            biased;
-            _ = self.load.closed() => false,
-            sent = send_text(&mut self.ws_tx, text) => sent.is_ok(),
+        self.piece(reader, text.into(), hold, true, true).await
+    }
+
+    /// Like [`send_piece`]; `false` when the socket is gone. Reads one message meanwhile: a client
+    /// that sends a large one may take nothing until that has left.
+    async fn piece(&mut self, reader: &mut WsReader, bytes: Bytes, hold: Hold, starts: bool, ends: bool) -> bool {
+        let load = &self.load;
+        let send = send_piece(&mut self.ws_tx, bytes, starts, ends, || load.touch());
+        tokio::pin!(send);
+        let sent = loop {
+            tokio::select! {
+                biased;
+                _ = load.closed() => break false,
+                sent = &mut send => break sent.is_ok(),
+                _ = reader.read_early(), if reader.early.is_none() => {}
+            }
         };
         drop(hold);
         sent
     }
 
-    async fn json(&mut self, frame: Value) -> bool {
-        let frame = self.load.frame(frame.to_string());
-        self.frame(frame).await
+    /// Sends a waiting message. `Ok(false)` when the socket is gone, or the message is, so that
+    /// the rest of it can't follow.
+    async fn waiting(
+        &mut self,
+        reader: &mut WsReader,
+        store: &MailboxStore,
+        message: Waiting,
+    ) -> Result<bool, DeliveryError> {
+        let (row, start) = match message {
+            Waiting::Small(text) => return Ok(self.frame(reader, self.load.frame(text)).await),
+            Waiting::Large { row, start } => (row, start),
+        };
+        let mut piece = start.into_bytes();
+        let mut offset = 0;
+        loop {
+            let Some(read) = store.envelope_piece(&row, offset, PIECE_BYTES)? else {
+                return Ok(false);
+            };
+            offset += read.len();
+            piece.extend(read);
+            let ends = offset as i64 >= row.bytes;
+            if ends {
+                piece.push(b'}');
+            }
+            let starts = offset <= PIECE_BYTES;
+            let hold = self.load.hold(piece.len());
+            if !self.piece(reader, std::mem::take(&mut piece).into(), hold, starts, ends).await {
+                return Ok(false);
+            }
+            if ends {
+                return Ok(true);
+            }
+        }
+    }
+
+    async fn json(&mut self, reader: &mut WsReader, frame: Value) -> bool {
+        let held = self.load.frame(frame.to_string());
+        drop(frame);
+        self.frame(reader, held).await
     }
 }
 
@@ -309,7 +444,7 @@ impl Replay {
     }
 
     /// The next waiting message, or `None` at the end.
-    fn next(&mut self, store: &MailboxStore) -> Result<Option<Value>, DeliveryError> {
+    fn next(&mut self, store: &MailboxStore) -> Result<Option<Waiting>, DeliveryError> {
         loop {
             let Some(row) = self.page.pop_front() else {
                 let page =
@@ -330,9 +465,29 @@ impl Replay {
                 tracing::warn!("skipped pending replay: corrupt or invalid stored envelope");
                 continue;
             };
-            return Ok(Some(inbound_frame(&row.message_id, envelope, expires_at_ms)));
+            if blob.len() <= PIECE_BYTES {
+                let frame = inbound_frame(&row.message_id, envelope, expires_at_ms);
+                return Ok(Some(Waiting::Small(frame.to_string())));
+            }
+            // The same frame without its envelope, which is JSON already.
+            let mut start = json!({
+                "type": "message.inbound",
+                "message_id": row.message_id,
+                "expires_at_ms": expires_at_ms,
+            })
+            .to_string();
+            start.pop();
+            start.push_str(r#","envelope":"#);
+            return Ok(Some(Waiting::Large { row, start }));
         }
     }
+}
+
+/// A message from the mailbox on its way to a device.
+enum Waiting {
+    Small(String),
+    /// `start` and the stored envelope make the frame, with a `}` at the end.
+    Large { row: PendingRef, start: String },
 }
 
 fn inbound_frame(message_id: &str, envelope: Value, expires_at_ms: i64) -> Value {
@@ -525,12 +680,17 @@ impl Drop for AdmitGuard<'_> {
 
 pub fn accept(request: Request, state: Arc<WsState>) -> Response {
     let channel = push_channel(&state.registry.memory);
-    let incoming = Incoming::new(&channel.0.load);
+    let (incoming, finished) = Incoming::new(&channel.0.load);
     let max_bytes = state.limits.max_ws_message_bytes;
-    upgrade(request, max_bytes, incoming, move |socket| handle_socket(socket, state, channel))
+    upgrade(request, max_bytes, incoming, move |socket| handle_socket(socket, state, channel, finished))
 }
 
-async fn handle_socket(socket: WebSocket, state: Arc<WsState>, channel: PushChannel) {
+async fn handle_socket(
+    socket: WebSocket,
+    state: Arc<WsState>,
+    channel: PushChannel,
+    finished: mpsc::UnboundedReceiver<Hold>,
+) {
     if !state.registry.try_admit() {
         state
             .ops
@@ -545,7 +705,7 @@ async fn handle_socket(socket: WebSocket, state: Arc<WsState>, channel: PushChan
     }
     let _admit = AdmitGuard(&state.registry);
 
-    let outcome = handle_socket_inner(socket, state.clone(), channel).await;
+    let outcome = handle_socket_inner(socket, state.clone(), channel, finished).await;
     if let Err(err) = outcome {
         tracing::debug!(error = %err, "ws socket ended with error");
     }
@@ -555,8 +715,10 @@ async fn handle_socket_inner(
     socket: WebSocket,
     state: Arc<WsState>,
     (push_tx, mut push_rx, load): PushChannel,
+    finished: mpsc::UnboundedReceiver<Hold>,
 ) -> Result<(), DeliveryError> {
-    let (ws_tx, mut ws_rx) = socket.split();
+    let (ws_tx, ws_rx) = socket.split();
+    let mut reader = WsReader { ws_rx, finished, early: None };
     let load = &load.0;
     let mut writer = WsWriter { ws_tx, load: Arc::clone(load) };
     let mut replay: Option<Replay> = None;
@@ -590,13 +752,13 @@ async fn handle_socket_inner(
             _ = &mut auth_deadline, if auth_deadline_armed && authenticated.is_none() => {
                 tracing::warn!("ws closed: auth timeout");
                 state.ops.auth_failures.fetch_add(1, Ordering::Relaxed);
-                let _ = writer.close(1008, "auth timeout").await;
+                writer.close(1008, "auth timeout").await;
                 break;
             }
             Some(push) = push_rx.recv() => {
                 match push {
                     Push::Frame(frame) => {
-                        if !writer.frame(frame).await {
+                        if !writer.frame(&mut reader, frame).await {
                             break;
                         }
                     }
@@ -614,23 +776,27 @@ async fn handle_socket_inner(
                     Some(r) => r.next(&state.store),
                     None => Ok(None),
                 };
-                match next {
-                    Ok(Some(frame)) => {
-                        if !writer.json(frame).await {
-                            break;
-                        }
+                let sent = match next {
+                    Ok(Some(message)) => writer.waiting(&mut reader, &state.store, message).await,
+                    Ok(None) => {
+                        replay = None;
+                        Ok(true)
                     }
-                    Ok(None) => replay = None,
+                    Err(e) => Err(e),
+                };
+                match sent {
+                    Ok(true) => {}
+                    Ok(false) => break,
                     // The device connects again and starts over; else the rest would wait until then.
                     Err(e) => {
                         tracing::warn!(error = %e, "ws closed: reading waiting messages failed");
-                        let _ = writer.close(1011, "mailbox unavailable").await;
+                        writer.close(1011, "mailbox unavailable").await;
                         break;
                     }
                 }
             }
-            msg = ws_rx.next() => {
-                match msg {
+            Received { message, _hold } = reader.next() => {
+                match message {
                     Some(Ok(Message::Text(text))) => {
                         if text.len() > state.limits.max_ws_message_bytes {
                             state.ops.rejected_frames.fetch_add(1, Ordering::Relaxed);
@@ -640,8 +806,8 @@ async fn handle_socket_inner(
                                 "ws text frame rejected: too large"
                             );
                             let err = error_frame("bad_request", "frame too large", None);
-                            let _ = writer.json(err).await;
-                            let _ = writer.close(1009, "frame too large").await;
+                            let _ = writer.json(&mut reader, err).await;
+                            writer.close(1009, "frame too large").await;
                             break;
                         }
                         if !allow_frame(
@@ -651,7 +817,7 @@ async fn handle_socket_inner(
                         ) {
                             state.ops.rejected_frames.fetch_add(1, Ordering::Relaxed);
                             let err = error_frame("rate_limited", "too many frames", None);
-                            let _ = writer.json(err).await;
+                            let _ = writer.json(&mut reader, err).await;
                             continue;
                         }
                         let response = process_frame(
@@ -663,12 +829,14 @@ async fn handle_socket_inner(
                             &push_tx,
                         )
                         .await;
+                        // The answer may take long to leave.
+                        drop((text, _hold));
                         if authenticated.is_some() {
                             auth_deadline_armed = false;
                         }
                         if let Some(resp) = response {
                             let ready = resp.get("type").and_then(|v| v.as_str()) == Some("session.ready");
-                            if !writer.json(resp).await {
+                            if !writer.json(&mut reader, resp).await {
                                 break;
                             }
                             if ready {
@@ -685,8 +853,8 @@ async fn handle_socket_inner(
                             "ws binary frame rejected"
                         );
                         let err = error_frame("bad_request", "binary frames not supported", None);
-                        let _ = writer.json(err).await;
-                        let _ = writer.close(1003, "unsupported data").await;
+                        let _ = writer.json(&mut reader, err).await;
+                        writer.close(1003, "unsupported data").await;
                         break;
                     }
                     _ => {}
@@ -860,6 +1028,7 @@ async fn handle_session_auth(
 
     let norm = crate::identity::normalize_identity_wire(identity_wire)?;
     *authenticated = Some(norm.clone());
+    push_tx.load.signed_in.store(true, Ordering::Relaxed);
     // What arrives from now on comes after the messages that are waiting already.
     push_tx.load.replaying.store(true, Ordering::SeqCst);
     state.registry.register(&norm, push_tx.clone()).await;
@@ -1202,6 +1371,22 @@ fn error_frame(code: &str, message: &str, request_id: Option<Value>) -> Value {
 /// As long as the longest time a message may wait for its recipient.
 const FINISHED_RETENTION: Duration = Duration::from_secs(30 * 24 * 3600);
 
+pub fn spawn_stall_sweeper(
+    registry: &SessionRegistry,
+    auth_timeout: Duration,
+    mut shutdown: watch::Receiver<bool>,
+) {
+    let memory = Arc::clone(&registry.memory);
+    tokio::spawn(async move {
+        let stopped = shutdown.wait_for(|stop| *stop);
+        tokio::pin!(stopped);
+        while tokio::time::timeout(STALL_CHECK_EVERY, &mut stopped).await.is_err() {
+            // The socket's own task closes it first, if it isn't stuck in a write.
+            memory.close_stalled(auth_timeout + CLOSE_TIMEOUT);
+        }
+    });
+}
+
 pub fn spawn_ttl_sweeper(
     store: Arc<MailboxStore>,
     registry: SessionRegistry,
@@ -1306,16 +1491,21 @@ mod tests {
         let wire = "02".repeat(33);
         let (tx, mut rx, load) = push_channel(&reg.memory);
         reg.register(&wire, tx).await;
-        let big = json!({ "type": "message.inbound", "x": "a".repeat(MAX_HELD_PER_SOCKET) });
-        for at_ms in [1, 2, 3] {
-            reg.push_frame(&wire, big.clone(), Some(at_ms)).await;
+        let message = json!({ "type": "message.inbound", "x": "a".repeat(PIECE_BYTES / 2) });
+        let fit = (MAX_HELD_PER_SOCKET / message.to_string().len()) as i64 + 1;
+        for at_ms in 1..=fit + 2 {
+            reg.push_frame(&wire, message.clone(), Some(at_ms)).await;
         }
-        assert!(matches!(rx.recv().await, Some(Push::Frame(_))));
+        for _ in 0..fit {
+            assert!(matches!(rx.recv().await, Some(Push::Frame(_))));
+        }
         assert!(matches!(rx.recv().await, Some(Push::CheckMailbox)));
         assert!(rx.is_empty(), "one reminder is enough");
-        assert_eq!(load.0.left_behind.swap(NOTHING_LEFT, Ordering::SeqCst), 2);
-        reg.push_frame(&wire, big, Some(4)).await;
+        assert_eq!(load.0.left_behind.swap(NOTHING_LEFT, Ordering::SeqCst), fit + 1);
+        reg.push_frame(&wire, message, Some(fit + 3)).await;
         assert!(matches!(rx.recv().await, Some(Push::Frame(_))), "caught up again");
+        reg.push_frame(&wire, json!({ "x": "a".repeat(PIECE_BYTES) }), Some(fit + 4)).await;
+        assert!(matches!(rx.recv().await, Some(Push::CheckMailbox)), "large ones always");
         assert_eq!(reg.held_bytes(), 0);
     }
 
@@ -1339,6 +1529,87 @@ mod tests {
         drop((slow_rx, slow));
         assert_eq!(reg.held_bytes(), 200);
         assert_eq!(reg.memory.sockets().len(), 1);
+    }
+
+    #[tokio::test]
+    async fn full_memory_spares_sockets_that_make_progress() {
+        let reg = SessionRegistry::with_limits(8, 250);
+        let (oldest_tx, _oldest_rx, oldest) = push_channel(&reg.memory);
+        let (stuck_tx, _stuck_rx, stuck) = push_channel(&reg.memory);
+        let (_new_tx, _new_rx, new) = push_channel(&reg.memory);
+        assert!(oldest_tx.send(&"a".repeat(100), None));
+        assert!(stuck_tx.send(&"b".repeat(100), None));
+        oldest.0.touch();
+        let _signing_in = new.0.hold(10);
+        assert!(oldest_tx.send(&"d".repeat(100), None));
+        assert!(stuck.0.is_closing());
+        assert!(!oldest.0.is_closing(), "part of its message has just left");
+        assert!(!new.0.is_closing());
+    }
+
+    #[tokio::test]
+    async fn only_sockets_without_progress_are_closed_as_stalled() {
+        let ago = |secs| Instant::now().checked_sub(Duration::from_secs(secs)).unwrap();
+        let reg = SessionRegistry::with_limits(8, 1000);
+        let new = |held: usize, moved_ago: u64| {
+            let (tx, rx, load) = push_channel(&reg.memory);
+            load.0.signed_in.store(true, Ordering::Relaxed);
+            let hold = load.0.hold(held);
+            *load.0.waiting_since.lock().unwrap() = ago(moved_ago);
+            (load, hold, tx, rx)
+        };
+        let idle = new(0, 1000);
+        let slow = new(100, 170);
+        let stuck = new(100, 181);
+        reg.memory.close_stalled(Duration::ZERO);
+        assert!(!idle.0.0.is_closing() && !slow.0.0.is_closing());
+        assert!(stuck.0.0.is_closing());
+        assert_eq!(reg.closed_slow_sockets(), 1);
+    }
+
+    #[tokio::test]
+    async fn sockets_that_never_sign_in_are_closed() {
+        let reg = SessionRegistry::with_limits(8, 1000);
+        let (_tx, _rx, guest) = push_channel(&reg.memory);
+        reg.memory.close_stalled(Duration::from_secs(30));
+        assert!(!guest.0.is_closing());
+        reg.memory.close_stalled(Duration::ZERO);
+        assert!(guest.0.is_closing());
+    }
+
+    #[tokio::test]
+    async fn a_request_counts_until_it_is_done_with_and_must_be_small_before_sign_in() {
+        let reg = SessionRegistry::with_limits(8, 1 << 20);
+        let (_tx, _rx, load) = push_channel(&reg.memory);
+        let (mut incoming, mut finished) = Incoming::new(&load.0);
+        incoming.add(MAX_BYTES_BEFORE_SIGN_IN).unwrap();
+        assert!(incoming.add(1).is_err());
+        load.0.signed_in.store(true, Ordering::Relaxed);
+        incoming.add(FRAME_BYTES).unwrap();
+        incoming.done();
+        incoming.add(5).unwrap();
+        let request = finished.recv().await;
+        assert_eq!(reg.held_bytes(), MAX_BYTES_BEFORE_SIGN_IN + FRAME_BYTES + 5);
+        drop(request);
+        assert_eq!(reg.held_bytes(), 5);
+        drop(incoming);
+        assert_eq!(reg.held_bytes(), 0);
+    }
+
+    #[tokio::test]
+    async fn a_trickle_is_no_progress() {
+        let reg = SessionRegistry::with_limits(8, 1 << 20);
+        let (_tx, _rx, load) = push_channel(&reg.memory);
+        load.0.signed_in.store(true, Ordering::Relaxed);
+        let (mut incoming, _finished) = Incoming::new(&load.0);
+        incoming.add(1).unwrap();
+        let since = load.0.waiting_since();
+        for _ in 0..100 {
+            incoming.add(1).unwrap();
+        }
+        assert_eq!(load.0.waiting_since(), since);
+        incoming.add(FRAME_BYTES).unwrap();
+        assert!(load.0.waiting_since() > since);
     }
 
     #[test]

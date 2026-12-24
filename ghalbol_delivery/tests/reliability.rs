@@ -4,7 +4,7 @@ use futures_util::{SinkExt, StreamExt};
 use ghalbol_core::delivery_auth::{
     session_challenge_bytes, sign_delivery_challenge, upload_challenge_bytes,
 };
-use ghalbol_core::delivery_msg_v1::build_text_envelope;
+use ghalbol_core::delivery_msg_v1::{build_text_envelope, open_text_from_envelope};
 use ghalbol_delivery::{AppState, DeliveryConfig, app, validate_envelope};
 use serde_json::{Value, json};
 use std::sync::Arc;
@@ -28,6 +28,10 @@ async fn start_server_with_state(state: Arc<AppState>) -> String {
     });
     format!("ws://{addr}/v1/ws")
 }
+
+type Ws = tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>;
+type WsWrite = futures_util::stream::SplitSink<Ws, tokio_tungstenite::tungstenite::Message>;
+type WsRead = futures_util::stream::SplitStream<Ws>;
 
 async fn connect(
     url: &str,
@@ -81,7 +85,24 @@ async fn session_ready(
     >,
     String,
 ) {
-    let (mut write, mut read) = connect(url).await;
+    sign_in(connect(url).await, ident).await
+}
+
+/// A device whose network holds little, so that the server notices when it doesn't read.
+async fn connect_narrow(url: &str) -> (WsWrite, WsRead) {
+    let addr = url.trim_start_matches("ws://").split('/').next().unwrap();
+    let socket = tokio::net::TcpSocket::new_v4().unwrap();
+    socket.set_recv_buffer_size(16 * 1024).unwrap();
+    socket.set_send_buffer_size(16 * 1024).unwrap();
+    let stream = socket.connect(addr.parse().unwrap()).await.unwrap();
+    let stream = tokio_tungstenite::MaybeTlsStream::Plain(stream);
+    tokio_tungstenite::client_async(url, stream).await.unwrap().0.split()
+}
+
+async fn sign_in(
+    (mut write, mut read): (WsWrite, WsRead),
+    ident: &ghalbol_core::DecryptedIdentity,
+) -> (WsWrite, WsRead, String) {
     let wire = ident.identity_wire();
     write
         .send(tokio_tungstenite::tungstenite::Message::Text(
@@ -509,13 +530,14 @@ async fn stuck_devices_stay_within_the_memory_limit_and_lose_nothing() {
     for device in &devices {
         stuck.push(session_ready(&url, device).await);
     }
-    tokio::time::timeout(Duration::from_secs(20), async {
-        while state.registry.closed_slow_sockets() == 0 || state.registry.held_bytes() > LIMIT {
-            tokio::time::sleep(Duration::from_millis(20)).await;
-        }
-    })
-    .await
-    .expect("the slowest are closed");
+    tokio::time::sleep(Duration::from_secs(1)).await;
+    assert!(state.registry.held_bytes() < LIMIT / 4, "only pieces of the large messages");
+    // Nobody else has to wait for them.
+    let (_ks, other) = ghalbol_core::create_keystore_v1("pw", None).unwrap();
+    store_message(&state, &sender, &other.identity_wire(), "short", "hi");
+    let (_write, mut read, _) = session_ready(&url, &other).await;
+    assert_eq!(next_json(&mut read).await["message_id"], "short");
+    assert_eq!(state.registry.closed_slow_sockets(), 0);
     drop(stuck);
 
     for (n, device) in devices.iter().enumerate() {
@@ -591,4 +613,112 @@ async fn max_connections_rejects_extra_socket() {
     let _ = write2.close().await;
     // Keep first socket alive until the end so the slot stays held.
     let _ = tokio::time::timeout(Duration::from_millis(10), read_keep.next()).await;
+}
+
+fn upload_frame(
+    sender: &ghalbol_core::DecryptedIdentity,
+    recipient: &str,
+    message_id: &str,
+    body: &str,
+    op: &str,
+) -> tokio_tungstenite::tungstenite::Message {
+    let envelope = build_text_envelope(sender, message_id, recipient, body, None, 1_000, 1_000).unwrap();
+    let challenge = upload_challenge_bytes(&parse_nonce(op), message_id, recipient).unwrap();
+    let sig = sign_delivery_challenge(sender, &challenge).unwrap();
+    let frame = json!({
+        "type": "message.upload",
+        "envelope": envelope,
+        "op_nonce_hex": op,
+        "signature_hex": hex::encode(sig),
+    });
+    tokio_tungstenite::tungstenite::Message::Text(frame.to_string().into())
+}
+
+async fn fill_mailbox(url: &str, recipient: &str, messages: usize, body: &str) {
+    let (_ks, sender) = ghalbol_core::create_keystore_v1("pw", None).unwrap();
+    let (mut write, mut read, mut op) = session_ready(url, &sender).await;
+    for i in 0..messages {
+        write.send(upload_frame(&sender, recipient, &format!("m{i}"), body, &op)).await.unwrap();
+        let ok = next_json(&mut read).await;
+        assert_eq!(ok["type"], "message.upload.ok", "{ok}");
+        op = ok["op_nonce_hex"].as_str().unwrap().to_string();
+    }
+}
+
+#[tokio::test]
+async fn a_large_upload_arrives_while_the_device_takes_none_of_its_messages() {
+    let url = start_server(DeliveryConfig::default()).await;
+    let (_ks, device) = ghalbol_core::create_keystore_v1("pw", None).unwrap();
+    let body = "a".repeat(2_000_000);
+    fill_mailbox(&url, &device.identity_wire(), 4, &body).await;
+    let (mut write, mut read, op) = sign_in(connect_narrow(&url).await, &device).await;
+    // The server is stuck in the first message by now.
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    let upload = upload_frame(&device, &device.identity_wire(), "up", &body, &op);
+    tokio::time::timeout(Duration::from_secs(10), write.send(upload))
+        .await
+        .expect("the upload is stuck")
+        .unwrap();
+    let mut inbound = 0;
+    loop {
+        let frame = next_json(&mut read).await;
+        match frame["type"].as_str().unwrap() {
+            "message.inbound" => inbound += 1,
+            "message.upload.ok" => break,
+            other => panic!("unexpected {other}"),
+        }
+    }
+    while inbound < 5 {
+        let frame = next_json(&mut read).await;
+        inbound += usize::from(frame["type"] == "message.inbound");
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn slow_devices_together_get_their_large_messages_without_being_closed() {
+    const DEVICES: usize = 6;
+    let cfg = DeliveryConfig {
+        max_ws_message_bytes: 4_500_000,
+        max_held_bytes: 9_000_000,
+        ..DeliveryConfig::default()
+    };
+    let state = AppState::new_in_memory(cfg).unwrap();
+    let url = start_server_with_state(Arc::clone(&state)).await;
+    let body = "a".repeat(1_900_000);
+    let mut devices = Vec::new();
+    for _ in 0..DEVICES {
+        let (_ks, device) = ghalbol_core::create_keystore_v1("pw", None).unwrap();
+        fill_mailbox(&url, &device.identity_wire(), 1, &body).await;
+        devices.push(device);
+    }
+    let mut readers = Vec::new();
+    for device in devices {
+        let (write, mut read, _op) = sign_in(connect_narrow(&url).await, &device).await;
+        readers.push(tokio::spawn(async move {
+            let _write = write;
+            tokio::time::sleep(Duration::from_millis(500)).await;
+            let message = tokio::time::timeout(Duration::from_secs(30), read.next()).await;
+            let text = message.expect("no message").expect("closed").unwrap().into_text().unwrap();
+            let frame: Value = serde_json::from_str(&text).unwrap();
+            assert!(frame["expires_at_ms"].as_i64().unwrap() > 0);
+            let opened = open_text_from_envelope(&device, &frame["envelope"]).unwrap();
+            assert!(format!("{opened:?}").contains(&"a".repeat(1_900_000)));
+        }));
+    }
+    for reader in readers {
+        reader.await.unwrap();
+    }
+    assert_eq!(state.registry.closed_slow_sockets(), 0);
+}
+
+#[tokio::test]
+async fn a_large_message_before_sign_in_closes_the_socket() {
+    let url = start_server(DeliveryConfig::default()).await;
+    let (mut write, mut read) = connect(&url).await;
+    let large = tokio_tungstenite::tungstenite::Message::Text("x".repeat(200_000).into());
+    let _ = write.send(large).await;
+    match tokio::time::timeout(Duration::from_secs(5), read.next()).await.expect("still open") {
+        Some(Ok(tokio_tungstenite::tungstenite::Message::Close(_))) | Some(Err(_)) | None => {}
+        Some(Ok(other)) => panic!("expected the socket to close, got {other:?}"),
+    }
 }

@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
 
-use crate::ws::{ConnLimits, WsState, accept, spawn_ttl_sweeper};
+use crate::ws::{ConnLimits, WsState, accept, spawn_stall_sweeper, spawn_ttl_sweeper};
 use crate::AppState;
 
 pub fn router(state: Arc<AppState>) -> Router {
@@ -78,5 +78,10 @@ pub fn spawn_background_tasks(state: Arc<AppState>) {
         state.registry.clone(),
         state.shutdown.subscribe(),
         state.ops.clone(),
+    );
+    spawn_stall_sweeper(
+        &state.registry,
+        ConnLimits::from_config(&state.config).auth_timeout,
+        state.shutdown.subscribe(),
     );
 }

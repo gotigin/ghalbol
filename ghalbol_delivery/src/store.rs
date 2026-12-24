@@ -61,6 +61,7 @@ pub(crate) struct PendingRef {
     pub sender_wire: String,
     pub message_id: String,
     pub uploaded_at_ms: i64,
+    pub bytes: i64,
 }
 
 #[derive(Clone, Debug)]
@@ -649,7 +650,7 @@ impl MailboxStore {
             DeliveryError::Internal("store mutex poisoned".into())
         })?;
         let mut stmt = conn.prepare_cached(
-            "SELECT sender_wire, message_id, uploaded_at_ms
+            "SELECT sender_wire, message_id, uploaded_at_ms, COALESCE(octet_length(envelope_blob), 0)
              FROM pending_messages
              WHERE recipient_wire = ?1 AND state = 'queued'
                AND (uploaded_at_ms > ?2 OR (uploaded_at_ms = ?2 AND message_id > ?3))
@@ -658,7 +659,12 @@ impl MailboxStore {
         )?;
         let rows = stmt
             .query_map(params![recipient_wire, after_uploaded_at_ms, after_message_id, limit], |r| {
-                Ok(PendingRef { sender_wire: r.get(0)?, message_id: r.get(1)?, uploaded_at_ms: r.get(2)? })
+                Ok(PendingRef {
+                    sender_wire: r.get(0)?,
+                    message_id: r.get(1)?,
+                    uploaded_at_ms: r.get(2)?,
+                    bytes: r.get(3)?,
+                })
             })?
             .collect::<std::result::Result<Vec<_>, _>>()?;
         Ok(rows)
@@ -677,6 +683,27 @@ impl MailboxStore {
         Ok(stmt
             .query_row(params![sender_wire, message_id, Self::now_ms()], |r| Ok((r.get(0)?, r.get(1)?)))
             .optional()?)
+    }
+
+    /// Up to `max` bytes of a waiting message's envelope from `offset` on. `None` when it isn't
+    /// waiting any more, or was uploaded again.
+    pub(crate) fn envelope_piece(&self, message: &PendingRef, offset: usize, max: usize) -> Result<Option<Vec<u8>>> {
+        let conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        let mut stmt = conn.prepare_cached(
+            "SELECT rowid FROM pending_messages
+             WHERE sender_wire = ?1 AND message_id = ?2 AND state = 'queued'
+               AND uploaded_at_ms = ?3 AND octet_length(envelope_blob) = ?4",
+        )?;
+        let key = params![message.sender_wire, message.message_id, message.uploaded_at_ms, message.bytes];
+        let Some(rowid) = stmt.query_row(key, |r| r.get::<_, i64>(0)).optional()? else {
+            return Ok(None);
+        };
+        let blob = conn.blob_open(rusqlite::MAIN_DB, "pending_messages", "envelope_blob", rowid, true)?;
+        let mut piece = vec![0; max.min(blob.len().saturating_sub(offset))];
+        blob.read_at_exact(&mut piece, offset)?;
+        Ok(Some(piece))
     }
 
     /// `(envelope_blob, message_id, expires_at_ms, uploaded_at_ms)`.
@@ -1245,5 +1272,39 @@ mod tests {
             .unwrap();
         store.ack_deliver(&recipient, "gone", &sender).unwrap();
         assert!(store.pending_for_recipient(&recipient).unwrap().is_empty());
+    }
+
+    #[test]
+    fn an_envelope_can_be_read_in_pieces_while_it_waits() {
+        let cfg = DeliveryConfig::default();
+        let store = MailboxStore::new(db::open_memory().unwrap(), &cfg);
+        let policy = PolicyLimits::from_config(&cfg);
+        let sender = "02".repeat(33);
+        let recipient = "03".repeat(33);
+        // Letters of several bytes, also where a piece ends.
+        let blob = "aé🙂ह".repeat(10_000);
+        let upload = |blob: &str| {
+            let envelope = ValidatedEnvelope {
+                message_id: "large".into(),
+                sender_wire: sender.clone(),
+                recipient_wire: recipient.clone(),
+                envelope_blob: blob.into(),
+                size_bytes: 7,
+            };
+            store.upload(envelope, 3600, &policy).unwrap();
+            store.pending_refs(&recipient, 0, "", 10).unwrap().remove(0)
+        };
+        let row = upload(&blob);
+        assert_eq!(row.bytes as usize, blob.len());
+        let mut read = Vec::new();
+        while read.len() < blob.len() {
+            read.extend(store.envelope_piece(&row, read.len(), 4099).unwrap().unwrap());
+        }
+        assert_eq!(read, blob.as_bytes());
+
+        let again = upload("shorter");
+        assert!(store.envelope_piece(&row, 4099, 4099).unwrap().is_none());
+        store.ack_deliver(&recipient, "large", &sender).unwrap();
+        assert!(store.envelope_piece(&again, 0, 4099).unwrap().is_none());
     }
 }
