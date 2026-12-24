@@ -24,6 +24,7 @@ mod app_message;
 mod app_shell;
 mod page_drag;
 
+use std::collections::HashMap;
 use makepad_widgets::*;
 
 use ghalbol_core::host::{self, UnlockedSession};
@@ -74,6 +75,9 @@ pub struct App {
     password: String,
     #[rust]
     composer: String,
+    /// Text typed but not sent, for each chat that is not open.
+    #[rust]
+    drafts: HashMap<String, String>,
     /// Shown above the transcript when the delivery mailbox is down after a send.
     #[rust]
     delivery_hint: String,
