@@ -133,6 +133,8 @@ fn messages_match_their_keys_and_carry_values() {
     assert_eq!(message_key("Voice call · Alice · End-to-end encrypted").unwrap().0, "msg_banner_voice");
     assert_eq!(message_key("Voice call · 1:05").unwrap().0, "msg_call_duration");
     assert_eq!(message_key("Missed Video call").unwrap().0, "msg_call_missed_video");
+    assert_eq!(message_key("Video call · no answer").unwrap().0, "msg_call_no_answer");
+    assert_eq!(message_key("Voice call · declined").unwrap().0, "msg_call_declined");
     assert!(message_key("hello there").is_none());
 }
 
@@ -219,6 +221,16 @@ fn every_engine_error_has_a_key_or_a_kind() {
     }
     assert!(seen > 150, "only {seen} error literals found");
     assert!(problems.is_empty(), "errors with no key or kind:\n{}", problems.join("\n"));
+}
+
+#[test]
+fn the_first_letter_decides_where_a_message_starts() {
+    for text in ["سلام", "12 😀 שלום Sam", "ދިވެހި", "\u{200F}Sam"] {
+        assert!(reads_right_to_left(text), "{text}");
+    }
+    for text in ["Sam سلام", "नमस्ते", "", "12 😀"] {
+        assert!(!reads_right_to_left(text), "{text}");
+    }
 }
 
 #[test]

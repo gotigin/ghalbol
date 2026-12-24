@@ -91,6 +91,7 @@ hide	Скрыть
 unlock_with_biometrics	Разблокировать по биометрии
 forgot_password	Забыли пароль?
 delete_identity	Удалить профиль с этого устройства
+delete_identity_warning	Это удалит ваш профиль с этого устройства. Без закрытого ключа и его алгоритма ваши сообщения и контакты больше никогда не удастся открыть. Сначала сохраните ключ и алгоритм.
 import_keystore_backup	Импорт резервной копии ключей
 import_backup_body	Вставьте весь JSON хранилища ключей (файл, сохранённый как ghalbol-keystore.json). Используйте тот же пароль приложения, что и на экране разблокировки.
 import	Импортировать
@@ -287,7 +288,6 @@ msg_saved_to	Сохранено в {path}
 msg_saved_to_downloads_as	Сохранено в «Загрузки» как {name}
 msg_could_not_save_attachment	Не удалось сохранить вложение: {error}
 msg_attachment_missing	Файл вложения отсутствует
-msg_attachment_too_large_to_save	Файл вложения слишком большой для сохранения
 msg_attachment_too_large	Файл вложения слишком большой.
 msg_attachment_empty	Вложение пустое.
 msg_attachment_offer_expired	Срок действия вложения истёк.
@@ -366,6 +366,34 @@ msg_call_video	Видеозвонок
 msg_call_missed_voice	Пропущенный голосовой звонок
 msg_call_missed_video	Пропущенный видеозвонок
 msg_call_cancelled	{kind} · отменён
+msg_call_no_answer	{kind} · без ответа
+msg_call_declined	{kind} · отклонён
 msg_call_duration	{kind} · {time}
+day_today	Сегодня
+day_yesterday	Вчера
+
+# ——— Options for a message ———
+reply	Ответить
+copy	Копировать
+edit	Изменить
+edited	Изменено
+not_signed	Без подписи
+pin	Закрепить
+unpin	Открепить
+delete_for_me	Удалить у меня
+delete_for_everyone	Удалить у всех
+msg_preview_deleted	Это сообщение удалено
+saved_not_encrypted	Сохранённая копия не зашифрована.
 hide_address	Скрыть мой адрес
 hide_address_warning	Это отключает прямые (p2p) звонки. Звонки идут через наш сервер, поэтому могут быть медленнее. Они остаются зашифрованными.
+
+# ——— Terms, help, reports ———
+terms_agree	Продолжая, вы принимаете условия использования и политику конфиденциальности.
+terms	Условия использования
+privacy	Политика конфиденциальности
+help	Помощь
+licences	Лицензии открытого ПО
+report	Пожаловаться
+report_body	Напишите на {email}, что произошло. Вы также можете заблокировать этого человека.
+problem_nav	В Ghal Bol произошёл сбой — отправить отчёт
+problem_body	Отчёт показывает, где в приложении произошёл сбой. В нём нет сообщений, имён и ключей.

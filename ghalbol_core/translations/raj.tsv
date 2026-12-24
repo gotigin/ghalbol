@@ -97,6 +97,7 @@ hide	छुपाओ
 unlock_with_biometrics	बायोमेट्रिक सूं ताळो खोलो
 forgot_password	पासवर्ड भूलग्या?
 delete_identity	इण डिवाइस सूं पहचाण मिटाओ
+delete_identity_warning	इण सूं थारी पहचाण इण डिवाइस सूं मिट जावैला। प्राइवेट की अर उणरै एल्गोरिदम बिना थारा संदेस अर संपर्क फेर कदैई कोनी खुलैला। पैली की अर एल्गोरिदम सांभ लो।
 import_keystore_backup	कीस्टोर बैकअप लाओ
 import_backup_body	पूरो कीस्टोर JSON चिपकाओ (ghalbol-keystore.json नांव सूं सेव करियोड़ी फाइल)। ताळो खोलबा वाळी स्क्रीन माथै भरो जिको ई ऐप पासवर्ड काम मांय लो।
 import	लाओ
@@ -305,7 +306,6 @@ msg_saved_to	{path} मांय सेव होग्यो
 msg_saved_to_downloads_as	डाउनलोड मांय {name} नांव सूं सेव होग्यो
 msg_could_not_save_attachment	अटैचमेंट सेव कोनी हो सक्यो: {error}
 msg_attachment_missing	अटैचमेंट फाइल कोनी मिली
-msg_attachment_too_large_to_save	अटैचमेंट फाइल सेव करबा सारू घणी मोटी है
 msg_attachment_too_large	अटैचमेंट फाइल घणी मोटी है।
 msg_attachment_empty	अटैचमेंट खाली है।
 msg_attachment_offer_expired	आ फाइल अबै कोनी मिल सकै — उणरो समै पूरो होग्यो।
@@ -386,6 +386,36 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छूटी वॉइस कॉल
 msg_call_missed_video	छूटी वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कोई जवाब कोनी
+msg_call_declined	{kind} · मना कर दियो
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	आज
+day_yesterday	काल
+
+# ——— Options for a message ———
+reply	जवाब दो
+copy	कॉपी करो
+edit	बदळो
+edited	बदळ्योड़ो
+not_signed	बिना दस्तखत रो
+pin	पिन करो
+unpin	पिन हटाओ
+delete_for_me	म्हारै खातर मिटाओ
+delete_for_everyone	सगळां खातर मिटाओ
+msg_preview_deleted	ओ संदेसो मिटा दियो गयो
+saved_not_encrypted	सेव करेड़ी कॉपी एन्क्रिप्ट कोनी।
 hide_address	म्हारो पतो लुकाओ
 hide_address_warning	इण सूं सीधी (p2p) कॉल बंद हुय जावै। कॉल म्हारै सर्वर सूं हुय'र जावै, इण वास्तै धीमी हुय सकै। वै एन्क्रिप्टेड रैवै।
+
+# ——— Terms, help, reports ———
+terms_agree	आगै बधबा सूं थे बरतबा री सरतां अर गोपनीयता नीति मानो हो।
+terms	बरतबा री सरतां
+privacy	गोपनीयता नीति
+help	मदद
+licences	ओपन-सोर्स लाइसेंस
+report	सिकायत करो
+report_body	कांई हुयो, {email} माथै लिखो। थे इण मिनख नै ब्लॉक ई कर सको हो।
+problem_nav	Ghal Bol में गड़बड़ हुई ही — रिपोर्ट भेजो
+problem_body	रिपोर्ट बतावै कै ऐप कठै बिगड़्यो। इण में कोई संदेसो, नांव या की कोनी।

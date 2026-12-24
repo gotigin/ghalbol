@@ -91,6 +91,7 @@ hide	മറയ്ക്കുക
 unlock_with_biometrics	ബയോമെട്രിക്സ് വഴി അൺലോക്ക്
 forgot_password	പാസ്‌വേഡ് മറന്നോ?
 delete_identity	ഈ ഉപകരണത്തിലെ ഐഡന്റിറ്റി ഇല്ലാതാക്കുക
+delete_identity_warning	ഇത് ഈ ഉപകരണത്തിൽ നിന്ന് നിങ്ങളുടെ ഐഡന്റിറ്റി ഇല്ലാതാക്കും. പ്രൈവറ്റ് കീയും അതിന്റെ അൽഗോരിതവും ഇല്ലാതെ നിങ്ങളുടെ സന്ദേശങ്ങളും കോൺടാക്റ്റുകളും പിന്നീട് ഒരിക്കലും തുറക്കാനാവില്ല. ആദ്യം കീയും അൽഗോരിതവും സൂക്ഷിക്കുക.
 import_keystore_backup	കീസ്റ്റോർ ബാക്കപ്പ് ഇമ്പോർട്ട്
 import_backup_body	മുഴുവൻ കീസ്റ്റോർ JSON ഒട്ടിക്കുക (ghalbol-keystore.json ആയി സേവ് ചെയ്ത ഫയൽ). അൺലോക്ക് സ്ക്രീനിൽ നൽകുന്ന അതേ ആപ്പ് പാസ്‌വേഡ് ഉപയോഗിക്കുക.
 import	ഇമ്പോർട്ട്
@@ -287,7 +288,6 @@ msg_saved_to	{path}-ൽ സേവ് ചെയ്തു
 msg_saved_to_downloads_as	ഡൗൺലോഡുകളിൽ {name} ആയി സേവ് ചെയ്തു
 msg_could_not_save_attachment	അറ്റാച്ച്‌മെന്റ് സേവ് ചെയ്യാനായില്ല: {error}
 msg_attachment_missing	അറ്റാച്ച്‌മെന്റ് ഫയൽ കാണാനില്ല
-msg_attachment_too_large_to_save	അറ്റാച്ച്‌മെന്റ് ഫയൽ സേവ് ചെയ്യാൻ വളരെ വലുതാണ്
 msg_attachment_too_large	അറ്റാച്ച്‌മെന്റ് ഫയൽ വളരെ വലുതാണ്.
 msg_attachment_empty	അറ്റാച്ച്‌മെന്റ് ശൂന്യമാണ്.
 msg_attachment_offer_expired	ഈ ഫയൽ സ്വീകരിക്കാനുള്ള സമയം കഴിഞ്ഞു.
@@ -366,6 +366,34 @@ msg_call_video	വീഡിയോ കോൾ
 msg_call_missed_voice	മിസ്ഡ് വോയ്‌സ് കോൾ
 msg_call_missed_video	മിസ്ഡ് വീഡിയോ കോൾ
 msg_call_cancelled	{kind} · റദ്ദാക്കി
+msg_call_no_answer	{kind} · മറുപടിയില്ല
+msg_call_declined	{kind} · നിരസിച്ചു
 msg_call_duration	{kind} · {time}
+day_today	ഇന്ന്
+day_yesterday	ഇന്നലെ
+
+# ——— Options for a message ———
+reply	മറുപടി നൽകുക
+copy	പകർത്തുക
+edit	തിരുത്തുക
+edited	തിരുത്തി
+not_signed	ഒപ്പില്ലാത്തത്
+pin	പിൻ ചെയ്യുക
+unpin	അൺപിൻ ചെയ്യുക
+delete_for_me	എനിക്കായി ഇല്ലാതാക്കുക
+delete_for_everyone	എല്ലാവർക്കുമായി ഇല്ലാതാക്കുക
+msg_preview_deleted	ഈ സന്ദേശം ഇല്ലാതാക്കി
+saved_not_encrypted	സംരക്ഷിച്ച പകർപ്പ് എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ല.
 hide_address	എന്റെ വിലാസം മറയ്ക്കുക
 hide_address_warning	ഇത് നേരിട്ടുള്ള (p2p) കോളുകൾ ഓഫാക്കുന്നു. കോളുകൾ ഞങ്ങളുടെ സെർവർ വഴി പോകുന്നതിനാൽ വേഗം കുറഞ്ഞേക്കാം. അവ എൻക്രിപ്റ്റ് ചെയ്ത നിലയിൽ തുടരും.
+
+# ——— Terms, help, reports ———
+terms_agree	തുടരുന്നതിലൂടെ നിങ്ങൾ ഉപയോഗ നിബന്ധനകളും സ്വകാര്യതാ നയവും അംഗീകരിക്കുന്നു.
+terms	ഉപയോഗ നിബന്ധനകൾ
+privacy	സ്വകാര്യതാ നയം
+help	സഹായം
+licences	ഓപ്പൺ സോഴ്സ് ലൈസൻസുകൾ
+report	പരാതിപ്പെടുക
+report_body	എന്താണ് സംഭവിച്ചതെന്ന് {email} എന്നതിലേക്ക് എഴുതുക. ഈ വ്യക്തിയെ ബ്ലോക്ക് ചെയ്യാനും കഴിയും.
+problem_nav	Ghal Bol-ൽ പ്രശ്നമുണ്ടായി — റിപ്പോർട്ട് അയയ്ക്കുക
+problem_body	ആപ്പ് എവിടെയാണ് പരാജയപ്പെട്ടതെന്ന് റിപ്പോർട്ട് പറയുന്നു. അതിൽ സന്ദേശങ്ങളോ പേരുകളോ കീകളോ ഇല്ല.

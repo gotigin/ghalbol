@@ -91,6 +91,7 @@ hide	Verbergen
 unlock_with_biometrics	Ontgrendelen met biometrie
 forgot_password	Wachtwoord vergeten?
 delete_identity	Identiteit op dit apparaat verwijderen
+delete_identity_warning	Hiermee wordt je identiteit van dit apparaat verwijderd. Zonder je privésleutel en het bijbehorende algoritme kunnen je berichten en contacten nooit meer worden geopend. Bewaar eerst de sleutel en het algoritme.
 import_keystore_backup	Back-up van sleutelopslag importeren
 import_backup_body	Plak de volledige JSON van de sleutelopslag (het bestand dat is opgeslagen als ghalbol-keystore.json). Gebruik hetzelfde app-wachtwoord als op het ontgrendelscherm.
 import	Importeren
@@ -287,7 +288,6 @@ msg_saved_to	Opgeslagen in {path}
 msg_saved_to_downloads_as	Opgeslagen in Downloads als {name}
 msg_could_not_save_attachment	Bijlage kon niet worden opgeslagen: {error}
 msg_attachment_missing	Het bijlagebestand ontbreekt
-msg_attachment_too_large_to_save	De bijlage is te groot om op te slaan
 msg_attachment_too_large	Het bijlagebestand is te groot.
 msg_attachment_empty	De bijlage is leeg.
 msg_attachment_offer_expired	Het aangeboden bestand is verlopen.
@@ -366,6 +366,34 @@ msg_call_video	Video-oproep
 msg_call_missed_voice	Gemiste spraakoproep
 msg_call_missed_video	Gemiste video-oproep
 msg_call_cancelled	{kind} · geannuleerd
+msg_call_no_answer	{kind} · geen antwoord
+msg_call_declined	{kind} · geweigerd
 msg_call_duration	{kind} · {time}
+day_today	Vandaag
+day_yesterday	Gisteren
+
+# ——— Options for a message ———
+reply	Beantwoorden
+copy	Kopiëren
+edit	Bewerken
+edited	Bewerkt
+not_signed	Niet ondertekend
+pin	Vastzetten
+unpin	Losmaken
+delete_for_me	Voor mij verwijderen
+delete_for_everyone	Voor iedereen verwijderen
+msg_preview_deleted	Dit bericht is verwijderd
+saved_not_encrypted	De opgeslagen kopie is niet versleuteld.
 hide_address	Mijn adres verbergen
 hide_address_warning	Dit schakelt directe (p2p) oproepen uit. Oproepen lopen via onze server en kunnen daardoor trager zijn. Ze blijven versleuteld.
+
+# ——— Terms, help, reports ———
+terms_agree	Door verder te gaan, ga je akkoord met de gebruiksvoorwaarden en het privacybeleid.
+terms	Gebruiksvoorwaarden
+privacy	Privacybeleid
+help	Hulp
+licences	Opensourcelicenties
+report	Melden
+report_body	Schrijf naar {email} wat er is gebeurd. Je kunt deze persoon ook blokkeren.
+problem_nav	Ghal Bol had een probleem — stuur een rapport
+problem_body	Het rapport zegt waar de app is vastgelopen. Er staan geen berichten, namen of sleutels in.

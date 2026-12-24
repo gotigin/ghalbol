@@ -97,6 +97,7 @@ hide	Zoo
 unlock_with_biometrics	Kpọghee site na biometrik
 forgot_password	Ichefuru okwuntughe?
 delete_identity	Hichapụ njirimara na ngwaọrụ a
+delete_identity_warning	Nke a na-ehichapụ njirimara gị na ngwaọrụ a. Na-enweghị igodo nzuzo gị na algọridim ya, a gaghị emepenwu ozi gị na kọntaktị gị ọzọ ma ọlị. Buru ụzọ chekwaa igodo ahụ na algọridim ya.
 import_keystore_backup	Bubata ndabere ebe nchekwa igodo
 import_backup_body	Mado JSON zuru oke nke ebe nchekwa igodo (faịlụ echekwara dịka ghalbol-keystore.json). Jiri otu okwuntughe ngwa ahụ ị na-etinye na ihuenyo mkpọghe.
 import	Bubata
@@ -305,7 +306,6 @@ msg_saved_to	Echekwara na {path}
 msg_saved_to_downloads_as	Echekwara na Nbudata dịka {name}
 msg_could_not_save_attachment	Enweghị ike ichekwa ihe nnyonye: {error}
 msg_attachment_missing	Faịlụ nnyonye adịghị
-msg_attachment_too_large_to_save	Faịlụ nnyonye buru oke ibu ichekwa
 msg_attachment_too_large	Faịlụ nnyonye buru oke ibu.
 msg_attachment_empty	Ihe nnyonye ahụ tọgbọ chakoo.
 msg_attachment_offer_expired	Ihe nnyonye ahụ adịkwaghị.
@@ -386,6 +386,36 @@ msg_call_video	Oku vidiyo
 msg_call_missed_voice	Oku olu a zaghị
 msg_call_missed_video	Oku vidiyo a zaghị
 msg_call_cancelled	{kind} · a kagburu
+msg_call_no_answer	{kind} · enweghị azịza
+msg_call_declined	{kind} · a jụrụ
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Taa
+day_yesterday	Ụnyaahụ
+
+# ——— Options for a message ———
+reply	Zaghachi
+copy	Detuo
+edit	Dezie
+edited	Edeziela
+not_signed	Enweghị mbinye aka
+pin	Tụnye
+unpin	Wepụ ntụnye
+delete_for_me	Hichapụrụ m
+delete_for_everyone	Hichapụrụ onye ọ bụla
+msg_preview_deleted	E hichapụla ozi a
+saved_not_encrypted	Ezoghị akwụkwọ nnomi echekwara na nzuzo.
 hide_address	Zoo adreesị m
 hide_address_warning	Nke a na-agbanyụ oku ozugbo (p2p). Oku na-agafe na sava anyị, ya mere ha nwere ike ịdị nwayọ. Ha na-anọgide na nzuzo ezoro ezo.
+
+# ——— Terms, help, reports ———
+terms_agree	Site n'ịga n'ihu, ị na-anabata usoro ojiji na iwu nzuzo.
+terms	Usoro ojiji
+privacy	Iwu nzuzo
+help	Enyemaka
+licences	Ikikere koodu mepere emepe
+report	Kpesa
+report_body	Degara {email} ihe mere. Ị nwekwara ike igbochi onye a.
+problem_nav	Ghal Bol nwere nsogbu — zipu akụkọ
+problem_body	Akụkọ ahụ na-ekwu ebe ngwa ahụ dara. O nweghị ozi, aha ma ọ bụ igodo.

@@ -6,10 +6,11 @@ use crate::call_state;
 use crate::p2p_runtime;
 
 use super::{json_error, require_contact_pk};
-use super::contacts::peer_display_name;
+use super::contacts::{may_reach, peer_display_name};
 
 pub fn start_voice_call(peer_public_key_hex: &str) -> Result<String, String> {
     let peer = require_contact_pk(peer_public_key_hex)?;
+    may_reach(&peer)?;
     let call_id = format!(
         "{:x}",
         std::time::SystemTime::now()
@@ -89,6 +90,7 @@ pub fn accept_incoming_call() -> Result<(), String> {
 
 pub fn start_video_call(peer_public_key_hex: &str) -> Result<String, String> {
     let dial_peer = require_contact_pk(peer_public_key_hex)?;
+    may_reach(&dial_peer)?;
     // Mid-call upgrade: if we already have this peer on the line, only start video.
     if let Ok((call_id, peer)) = current_call() {
         if call_is_live(&call_id) && crate::public_key_util::same_contact_pk(&peer, &dial_peer) {
@@ -237,6 +239,51 @@ pub fn end_call() -> Result<(), String> {
     Ok(())
 }
 
+/// End the call with one person, whether it rings or runs. A call with somebody else goes on.
+pub(crate) fn end_call_with(peer_public_key_hex: &str) {
+    let same = |pk: &str| crate::public_key_util::same_contact_pk(pk, peer_public_key_hex);
+    let media = crate::p2p::call_active::snapshot().filter(|s| same(&s.peer_public_key_hex));
+    let mut calls: Vec<(String, String)> = call_state::store_for_teardown()
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|(pk, _)| same(pk))
+        .collect();
+    if let Some(s) = &media {
+        if !calls.iter().any(|(_, id)| *id == s.call_id) {
+            calls.push((s.peer_public_key_hex.clone(), s.call_id.clone()));
+        }
+    }
+    for (peer, call_id) in calls {
+        let ringing = call_state::peer_call_phase(&peer) == call_state::CallPhase::IncomingRinging;
+        if ringing {
+            crate::incoming_call_notify::dismiss_incoming_call();
+        }
+        let video = call_state::peer_call_video_enabled(&peer);
+        let _ = p2p_runtime::p2p_call_signal(&json!({
+            "recipient_public_key_hex": peer,
+            "call_id": call_id,
+            "signal": if ringing { "reject" } else { "hangup" },
+            "payload": {},
+        }));
+        if media.as_ref().is_some_and(|s| s.call_id == call_id) {
+            crate::call_history::record_from_active("ui_hangup");
+            let _ = p2p_runtime::p2p_call_media(&json!({ "action": "stop", "call_id": call_id }));
+            let _ = p2p_runtime::p2p_call_video(&json!({ "action": "stop", "call_id": call_id }));
+            let _ = crate::p2p::call_active::take_if_call(&call_id);
+            #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+            crate::call_pictures::clear_call_pictures();
+        } else {
+            let reason = if ringing { "rejected" } else { "ui_hangup" };
+            crate::call_history::record_ring_outcome(&call_id, &peer, video, reason);
+        }
+        if let Ok(mut g) = active_call().lock() {
+            if g.as_ref().is_some_and(|(id, _)| *id == call_id) {
+                *g = None;
+            }
+        }
+    }
+}
+
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
 pub use crate::call_pictures::{CallPictureFrame, on_call_picture};
 
@@ -270,7 +317,7 @@ pub fn call_banner() -> String {
         let voice = status.get("voice_active").and_then(|v| v.as_bool()) == Some(true);
         let video = call_shows_video_from(&status);
         let e2e = " · End-to-end encrypted";
-        let quiet = crate::p2p::call_active::snapshot().is_some_and(|s| s.quiet);
+        let quiet = crate::p2p::call_active::snapshot().is_some_and(|s| s.quiet());
         return if quiet {
             format!("Connecting · {peer_label}")
         } else if video {
@@ -389,8 +436,8 @@ pub struct CallView {
     pub quiet: bool,
     /// Our own picture is from the camera that faces us: it is shown as in a mirror.
     pub mirror_own: bool,
-    /// Wall-clock ms when media first started (while dialing, before the answer).
-    pub started_at_ms: i64,
+    /// Wall-clock ms when the call was answered.
+    pub answered_at_ms: Option<i64>,
 }
 
 pub fn call_view() -> CallView {
@@ -405,7 +452,7 @@ pub fn call_view() -> CallView {
     let call_id = status.get("call_id").and_then(|v| v.as_str()).unwrap_or("").to_string();
     let media = crate::p2p::call_active::snapshot().filter(|s| s.call_id == call_id);
     CallView {
-        quiet: media.as_ref().is_some_and(|s| s.quiet),
+        quiet: media.as_ref().is_some_and(|s| s.quiet()),
         phase,
         video: call_shows_video_from(&status),
         camera_on: flag("camera_on"),
@@ -415,7 +462,7 @@ pub fn call_view() -> CallView {
         mirror_own: crate::call_video::front_camera(),
         #[cfg(not(target_os = "android"))]
         mirror_own: true,
-        started_at_ms: media.map_or(0, |s| s.started_at_ms),
+        answered_at_ms: call_state::call_facts(&call_id).and_then(|f| f.answered_at_ms),
         call_id,
     }
 }
@@ -449,34 +496,18 @@ fn accept_incoming_once() -> &'static std::sync::Mutex<()> {
     LOCK.get_or_init(|| std::sync::Mutex::new(()))
 }
 
-/// UI hangup target: host snapshot, native status, then in-memory ring phases (window close path).
+/// UI hangup target. The call as it is now comes first: the host's own note outlives a call that
+/// the other side ended, and would make Decline answer that old call instead of the ringing one.
 fn resolve_end_call_target() -> Option<(String, String)> {
-    if let Ok(g) = active_call().lock() {
-        if let Some(pair) = g.clone() {
-            return Some(pair);
-        }
-    }
     let status = p2p_runtime::p2p_call_status(&json!({}));
-    if status.get("ok").and_then(|v| v.as_bool()) == Some(true) {
-        let call_id = status
-            .get("call_id")
-            .and_then(|v| v.as_str())
-            .map(str::trim)
-            .filter(|s| !s.is_empty())?;
-        let peer = status
-            .get("peer_public_key_hex")
-            .and_then(|v| v.as_str())
-            .map(str::trim)
-            .filter(|s| !s.is_empty())?;
-        return Some((call_id.to_string(), peer.to_string()));
-    }
-    if let Some((peer, call_id)) = call_state::first_incoming_ringing() {
+    let field = |key: &str| {
+        let text = status.get(key).and_then(|v| v.as_str()).map(str::trim)?;
+        (!text.is_empty()).then(|| text.to_string())
+    };
+    if let (Some(call_id), Some(peer)) = (field("call_id"), field("peer_public_key_hex")) {
         return Some((call_id, peer));
     }
-    if let Some((peer, call_id)) = call_state::first_outgoing_ringing() {
-        return Some((call_id, peer));
-    }
-    None
+    active_call().lock().ok().and_then(|g| g.clone())
 }
 
 #[cfg(test)]
@@ -484,6 +515,26 @@ mod call_end_tests {
     use super::*;
 
     const PK: &str = "03b5b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+
+    #[test]
+    fn blocking_ends_the_call_with_that_person_only() {
+        use crate::call_sig_v1::CallSigKind;
+        const OTHER: &str = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+        let _lock = call_state::lock_call_state_tests();
+        call_state::clear_all_calls();
+        call_state::apply_inbound_ex(PK, "running", CallSigKind::Invite, false).unwrap();
+        call_state::apply_outbound_ex(PK, "running", CallSigKind::Accept, false).unwrap();
+        crate::p2p::call_active::on_voice_start("running", PK);
+        call_state::apply_inbound_ex(OTHER, "ringing", CallSigKind::Invite, false).unwrap();
+
+        end_call_with(OTHER);
+        assert_eq!(call_state::phase_for_peer(OTHER), call_state::CallPhase::Idle);
+        assert!(call_is_live("running"));
+        end_call_with(PK);
+        assert_eq!(call_state::phase_for_peer(PK), call_state::CallPhase::Idle);
+        assert!(!call_is_live("running"));
+        assert!(crate::p2p::call_active::snapshot().is_none());
+    }
 
     #[test]
     fn call_ended_by_peer_is_not_live() {
@@ -508,6 +559,20 @@ mod call_end_tests {
         assert_eq!(resolved.0, "ring-1");
         assert_eq!(resolved.1, PK);
         call_state::clear_all_calls();
+    }
+
+    #[test]
+    fn decline_answers_the_ringing_call_not_an_earlier_one() {
+        let _lock = call_state::lock_call_state_tests();
+        call_state::clear_all_calls();
+        crate::p2p::call_active::clear();
+        // Left over from a call that the other side ended.
+        *active_call().lock().unwrap() = Some(("earlier".into(), PK.into()));
+        call_state::apply_inbound_ex(PK, "ring-2", crate::call_sig_v1::CallSigKind::Invite, false)
+            .unwrap();
+        assert_eq!(resolve_end_call_target(), Some(("ring-2".into(), PK.into())));
+        call_state::clear_all_calls();
+        *active_call().lock().unwrap() = None;
     }
 }
 

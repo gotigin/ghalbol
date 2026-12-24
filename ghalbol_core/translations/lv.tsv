@@ -91,6 +91,7 @@ hide	Slēpt
 unlock_with_biometrics	Atbloķēt ar biometriju
 forgot_password	Aizmirsāt paroli?
 delete_identity	Dzēst identitāti šajā ierīcē
+delete_identity_warning	Tas dzēsīs jūsu identitāti no šīs ierīces. Bez privātās atslēgas un tās algoritma jūsu ziņas un kontaktus vairs nekad nevarēs atvērt. Vispirms saglabājiet atslēgu un algoritmu.
 import_keystore_backup	Importēt atslēgu krātuves rezerves kopiju
 import_backup_body	Ielīmējiet visu atslēgu krātuves JSON (failu, kas saglabāts kā ghalbol-keystore.json). Izmantojiet to pašu lietotnes paroli, ko ievadāt atbloķēšanas ekrānā.
 import	Importēt
@@ -287,7 +288,6 @@ msg_saved_to	Saglabāts: {path}
 msg_saved_to_downloads_as	Saglabāts mapē “Lejupielādes” kā {name}
 msg_could_not_save_attachment	Nevarēja saglabāt pielikumu: {error}
 msg_attachment_missing	Pielikuma fails nav atrasts
-msg_attachment_too_large_to_save	Pielikuma fails ir pārāk liels, lai to saglabātu
 msg_attachment_too_large	Pielikuma fails ir pārāk liels.
 msg_attachment_empty	Pielikums ir tukšs.
 msg_attachment_offer_expired	Pielikums vairs nav pieejams (derīgums beidzies).
@@ -366,6 +366,34 @@ msg_call_video	Videozvans
 msg_call_missed_voice	Neatbildēts balss zvans
 msg_call_missed_video	Neatbildēts videozvans
 msg_call_cancelled	{kind} · atcelts
+msg_call_no_answer	{kind} · bez atbildes
+msg_call_declined	{kind} · noraidīts
 msg_call_duration	{kind} · {time}
+day_today	Šodien
+day_yesterday	Vakar
+
+# ——— Options for a message ———
+reply	Atbildēt
+copy	Kopēt
+edit	Rediģēt
+edited	Rediģēts
+not_signed	Bez paraksta
+pin	Piespraust
+unpin	Atspraust
+delete_for_me	Dzēst man
+delete_for_everyone	Dzēst visiem
+msg_preview_deleted	Šī ziņa tika izdzēsta
+saved_not_encrypted	Saglabātā kopija nav šifrēta.
 hide_address	Slēpt manu adresi
 hide_address_warning	Tas izslēdz tiešos (p2p) zvanus. Zvani iet caur mūsu serveri, tāpēc var būt lēnāki. Tie paliek šifrēti.
+
+# ——— Terms, help, reports ———
+terms_agree	Turpinot jūs piekrītat lietošanas noteikumiem un privātuma politikai.
+terms	Lietošanas noteikumi
+privacy	Privātuma politika
+help	Palīdzība
+licences	Atvērtā koda licences
+report	Ziņot
+report_body	Rakstiet uz {email}, kas notika. Varat šo personu arī bloķēt.
+problem_nav	Ghal Bol radās problēma — nosūtīt atskaiti
+problem_body	Atskaite norāda, kur lietotne kļūdījās. Tajā nav ziņu, vārdu vai atslēgu.

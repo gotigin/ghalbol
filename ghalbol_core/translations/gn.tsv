@@ -97,6 +97,7 @@ hide	Mokañy
 unlock_with_biometrics	Pe'a biometría rupive
 forgot_password	Nderesarái ñe'ẽñemígui?
 delete_identity	Mboguete ñeikuaaukaha ko mba'e'okágui
+delete_identity_warning	Kóva omboguéta ne ñeikuaaukaha ko mba'e'okágui. Ndereguerekóiramo ne yave ñemi ha i'algoritmo, ne marandukuéra ha ne kontaktokuéra ndojepe'amo'ãvéima araka'eve. Eñongatu raẽ yave ha algoritmo.
 import_keystore_backup	Gueru yave ñongatuha ñongatujey
 import_backup_body	Emboja yave ñongatuha JSON tuichakue (marandurenda oñongatúva ghalbol-keystore.json hérape). Eipuru app ñe'ẽñemi rehaíva jepe'a mba'erechaukahápe.
 import	Gueru
@@ -305,7 +306,6 @@ msg_saved_to	Oñeñongatu {path}-pe
 msg_saved_to_downloads_as	Oñeñongatu Mboguejypyre-pe {name} hérape
 msg_could_not_save_attachment	Ndaikatúi oñeñongatu marandurenda mbojuajupyre: {error}
 msg_attachment_missing	Marandurenda mbojuajupyre ndaipóri
-msg_attachment_too_large_to_save	Marandurenda mbojuajupyre tuichaiterei oñeñongatu hag̃ua
 msg_attachment_too_large	Marandurenda mbojuajupyre tuichaiterei.
 msg_attachment_empty	Marandurenda mbojuajupyre nandi.
 msg_attachment_offer_expired	Marandurenda mbojuajupyre ndaipóriveíma (ohasáma ára).
@@ -386,6 +386,36 @@ msg_call_video	Ta'ãngamýi ñehenói
 msg_call_missed_voice	Ñe'ẽ ñehenói ojehupyty'ỹva
 msg_call_missed_video	Ta'ãngamýi ñehenói ojehupyty'ỹva
 msg_call_cancelled	{kind} · oñemboykéva
+msg_call_no_answer	{kind} · ndaipóri mbohovái
+msg_call_declined	{kind} · oñemboyke
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Ko ára
+day_yesterday	Kuehe
+
+# ——— Options for a message ———
+reply	Embohovái
+copy	Embohasa
+edit	Moambue
+edited	Oñemoambuéma
+not_signed	Ndoguerekói firma
+pin	Emopyta yvate
+unpin	Eipe'a yvategui
+delete_for_me	Embogue chéve g̃uarã
+delete_for_everyone	Embogue opavavépe g̃uarã
+msg_preview_deleted	Ko marandu oñembogue
+saved_not_encrypted	Pe kópia oñeñongatúva noñembokodigói.
 hide_address	Emoñemi che kundaharape
 hide_address_warning	Kóva ombogue umi ñehenói directo (p2p). Umi ñehenói ohasa ore servidor rupive, upévare ikatu imbegueve. Opyta ñemiguápe.
+
+# ——— Terms, help, reports ———
+terms_agree	Reku'ejeývo, remoneĩ umi jeporu rembiapoukapy ha ñemigua purureko.
+terms	Jeporu rembiapoukapy
+privacy	Ñemigua purureko
+help	Pytyvõ
+licences	Código abierto ñemoneĩ
+report	Momarandu
+report_body	Ehai {email}-pe mba'épa oiko. Ikatu avei rejoko ko tapicha.
+problem_nav	Ghal Bol oguereko peteĩ apañuãi — emondo marandu
+problem_body	Ko marandu he'i moõpa ojavy pe app. Ndoguerekói marandu, téra ni yave.

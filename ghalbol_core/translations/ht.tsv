@@ -97,6 +97,7 @@ hide	Kache
 unlock_with_biometrics	Debloke ak biyometri
 forgot_password	Ou bliye modpas la?
 delete_identity	Efase idantite sou aparèy sa a
+delete_identity_warning	Sa ap efase idantite w sou aparèy sa a. San kle prive w ak algoritm li, mesaj ou ak kontak ou yo p ap janm ka louvri ankò. Anrejistre kle a ak algoritm nan anvan.
 import_keystore_backup	Enpòte sovgad depo kle
 import_backup_body	Kole tout JSON depo kle a (fichye ki sere sou non ghalbol-keystore.json). Sèvi ak menm modpas aplikasyon ou tape sou ekran deblokaj la.
 import	Enpòte
@@ -305,7 +306,6 @@ msg_saved_to	Sere nan {path}
 msg_saved_to_downloads_as	Sere nan Telechajman sou non {name}
 msg_could_not_save_attachment	Pa t ka sere fichye tache a: {error}
 msg_attachment_missing	Fichye tache a manke
-msg_attachment_too_large_to_save	Fichye tache a twò gwo pou sere
 msg_attachment_too_large	Fichye tache a twò gwo.
 msg_attachment_empty	Fichye tache a vid.
 msg_attachment_offer_expired	Fichye tache a pa disponib ankò (li ekspire).
@@ -386,6 +386,36 @@ msg_call_video	Apèl videyo
 msg_call_missed_voice	Apèl vwa rate
 msg_call_missed_video	Apèl videyo rate
 msg_call_cancelled	{kind} · anile
+msg_call_no_answer	{kind} · pa gen repons
+msg_call_declined	{kind} · refize
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Jodi a
+day_yesterday	Yè
+
+# ——— Options for a message ———
+reply	Reponn
+copy	Kopye
+edit	Modifye
+edited	Modifye deja
+not_signed	San siyati
+pin	Epengle
+unpin	Retire epeng
+delete_for_me	Efase pou mwen
+delete_for_everyone	Efase pou tout moun
+msg_preview_deleted	Yo efase mesaj sa a
+saved_not_encrypted	Kopi ki anrejistre a pa chifre.
 hide_address	Kache adrès mwen
 hide_address_warning	Sa etenn apèl dirèk (p2p) yo. Apèl yo pase sou sèvè nou an, kidonk yo ka pi dousman. Yo rete chifre.
+
+# ——— Terms, help, reports ———
+terms_agree	Lè ou kontinye, ou aksepte kondisyon itilizasyon yo ak règleman sou vi prive a.
+terms	Kondisyon itilizasyon
+privacy	Règleman sou vi prive
+help	Èd
+licences	Lisans kòd sous lib
+report	Siyale
+report_body	Ekri {email} sa ki te pase. Ou ka bloke moun sa a tou.
+problem_nav	Ghal Bol te gen yon pwoblèm — voye yon rapò
+problem_body	Rapò a di ki kote aplikasyon an te echwe. Li pa gen mesaj, non oswa kle ladan l.

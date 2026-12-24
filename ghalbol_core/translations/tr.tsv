@@ -97,6 +97,7 @@ hide	Gizle
 unlock_with_biometrics	Biyometriyle kilidi aç
 forgot_password	Parolanızı mı unuttunuz?
 delete_identity	Bu cihazdaki kimliği sil
+delete_identity_warning	Bu işlem kimliğinizi bu cihazdan siler. Özel anahtarınız ve algoritması olmadan mesajlarınız ve kişileriniz bir daha asla açılamaz. Önce anahtarı ve algoritmayı kaydedin.
 import_keystore_backup	Anahtar deposu yedeğini içe aktar
 import_backup_body	Anahtar deposu JSON'unun tamamını yapıştırın (ghalbol-keystore.json olarak kaydedilen dosya). Kilit ekranında girdiğiniz uygulama parolasını kullanın.
 import	İçe aktar
@@ -305,7 +306,6 @@ msg_saved_to	Kaydedildi: {path}
 msg_saved_to_downloads_as	İndirilenler klasörüne {name} olarak kaydedildi
 msg_could_not_save_attachment	Ek kaydedilemedi: {error}
 msg_attachment_missing	Ek dosyası eksik
-msg_attachment_too_large_to_save	Ek dosyası kaydedilemeyecek kadar büyük
 msg_attachment_too_large	Ek dosyası çok büyük.
 msg_attachment_empty	Ek boş.
 msg_attachment_offer_expired	Dosyanın süresi doldu; artık indirilemez.
@@ -386,6 +386,36 @@ msg_call_video	Görüntülü arama
 msg_call_missed_voice	Cevapsız sesli arama
 msg_call_missed_video	Cevapsız görüntülü arama
 msg_call_cancelled	{kind} · iptal edildi
+msg_call_no_answer	{kind} · cevap yok
+msg_call_declined	{kind} · reddedildi
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Bugün
+day_yesterday	Dün
+
+# ——— Options for a message ———
+reply	Yanıtla
+copy	Kopyala
+edit	Düzenle
+edited	Düzenlendi
+not_signed	İmzasız
+pin	Sabitle
+unpin	Sabitlemeyi kaldır
+delete_for_me	Benden sil
+delete_for_everyone	Herkesten sil
+msg_preview_deleted	Bu mesaj silindi
+saved_not_encrypted	Kaydedilen kopya şifreli değil.
 hide_address	Adresimi gizle
 hide_address_warning	Bu, doğrudan (p2p) aramaları kapatır. Aramalar sunucumuzdan geçer, bu yüzden daha yavaş olabilir. Şifreli kalırlar.
+
+# ——— Terms, help, reports ———
+terms_agree	Devam ederek kullanım koşullarını ve gizlilik politikasını kabul edersiniz.
+terms	Kullanım koşulları
+privacy	Gizlilik politikası
+help	Yardım
+licences	Açık kaynak lisansları
+report	Şikâyet et
+report_body	Ne olduğunu {email} adresine yazın. Bu kişiyi engelleyebilirsiniz de.
+problem_nav	Ghal Bol bir sorun yaşadı — rapor gönder
+problem_body	Rapor, uygulamanın nerede hata verdiğini söyler. İçinde mesaj, ad veya anahtar yoktur.

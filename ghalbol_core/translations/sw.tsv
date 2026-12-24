@@ -97,6 +97,7 @@ hide	Ficha
 unlock_with_biometrics	Fungua kwa bayometriki
 forgot_password	Umesahau nenosiri?
 delete_identity	Futa utambulisho kwenye kifaa hiki
+delete_identity_warning	Hii inafuta utambulisho wako kwenye kifaa hiki. Bila ufunguo wako binafsi na algoriti yake, ujumbe na anwani zako haziwezi kufunguliwa tena kamwe. Hifadhi kwanza ufunguo na algoriti.
 import_keystore_backup	Leta nakala rudufu ya hifadhi ya funguo
 import_backup_body	Bandika JSON kamili ya hifadhi ya funguo (faili iliyohifadhiwa kama ghalbol-keystore.json). Tumia nenosiri lile lile la programu unaloweka kwenye skrini ya kufungua.
 import	Leta
@@ -305,7 +306,6 @@ msg_saved_to	Imehifadhiwa kwenye {path}
 msg_saved_to_downloads_as	Imehifadhiwa kwenye Vipakuliwa kama {name}
 msg_could_not_save_attachment	Imeshindwa kuhifadhi kiambatisho: {error}
 msg_attachment_missing	Faili ya kiambatisho haipo
-msg_attachment_too_large_to_save	Faili ya kiambatisho ni kubwa mno kuhifadhiwa
 msg_attachment_too_large	Faili ya kiambatisho ni kubwa mno.
 msg_attachment_empty	Kiambatisho ni tupu.
 msg_attachment_offer_expired	Muda wa kupakua kiambatisho umekwisha.
@@ -386,6 +386,36 @@ msg_call_video	Simu ya video
 msg_call_missed_voice	Simu ya sauti ambayo haikupokelewa
 msg_call_missed_video	Simu ya video ambayo haikupokelewa
 msg_call_cancelled	{kind} · imeghairiwa
+msg_call_no_answer	{kind} · haikujibiwa
+msg_call_declined	{kind} · imekataliwa
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Leo
+day_yesterday	Jana
+
+# ——— Options for a message ———
+reply	Jibu
+copy	Nakili
+edit	Hariri
+edited	Imehaririwa
+not_signed	Haijasainiwa
+pin	Bandika
+unpin	Bandua
+delete_for_me	Futa kwangu
+delete_for_everyone	Futa kwa wote
+msg_preview_deleted	Ujumbe huu umefutwa
+saved_not_encrypted	Nakala iliyohifadhiwa haijasimbwa kwa njia fiche.
 hide_address	Ficha anwani yangu
 hide_address_warning	Hii inazima simu za moja kwa moja (p2p). Simu hupitia seva yetu, kwa hivyo zinaweza kuwa polepole. Zinabaki zimesimbwa.
+
+# ——— Terms, help, reports ———
+terms_agree	Kwa kuendelea, unakubali masharti ya matumizi na sera ya faragha.
+terms	Masharti ya matumizi
+privacy	Sera ya faragha
+help	Msaada
+licences	Leseni za programu huria
+report	Ripoti
+report_body	Andika kwa {email} kilichotokea. Unaweza pia kumzuia mtu huyu.
+problem_nav	Ghal Bol ilipata tatizo — tuma ripoti
+problem_body	Ripoti inasema programu ilishindwa wapi. Haina ujumbe, majina wala funguo.

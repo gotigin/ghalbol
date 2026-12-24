@@ -95,6 +95,13 @@ fn unlock_rate_mx() -> &'static Mutex<HashMap<String, UnlockWindow>> {
     M.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
+/// The password or key was right: earlier wrong tries no longer count.
+fn forget_unlock_attempts(app_namespace: &str) {
+    if let Ok(mut g) = unlock_rate_mx().lock() {
+        g.remove(app_namespace.trim());
+    }
+}
+
 fn allow_unlock_attempt(app_namespace: &str) -> Result<(), String> {
     let key = app_namespace.trim().to_string();
     if key.is_empty() {
@@ -363,8 +370,10 @@ pub fn unlocked_algorithm() -> Option<String> {
 
 pub fn reveal_secret(app_namespace: &str, password: &str) -> Result<String, String> {
     require_app_password(password)?;
+    allow_unlock_attempt(app_namespace)?;
     let (hex, algo) = crate::reveal_secret_key_hex_v1(&cfg(app_namespace), password)
         .map_err(|e| e.to_string())?;
+    forget_unlock_attempts(app_namespace);
     Ok(format!(
         "Anyone with this key can control this identity.\n\nAlgorithm: {}\n\n{hex}",
         algo.wire_id()
@@ -523,6 +532,7 @@ fn install_unlocked(
     app_namespace: &str,
     ident: crate::DecryptedIdentity,
 ) -> Result<UnlockedSession, String> {
+    forget_unlock_attempts(app_namespace);
     let public_key_hex = ident.public_key_hex();
     let identity_wire = ident.identity_wire();
     crate::session_runtime::install_unlocked_identity(ident).map_err(|e| e.to_string())?;
@@ -543,6 +553,16 @@ pub fn hide_address(app_namespace: &str) -> bool {
 
 pub fn set_hide_address(app_namespace: &str, hide: bool) -> Result<(), String> {
     preferences_v1::hide_address_set(&cfg(app_namespace), hide).map_err(|e| e.to_string())
+}
+
+/// Width of the chat list beside an open room, if the person has set one.
+pub fn chat_list_width(app_namespace: &str) -> Option<f64> {
+    preferences_v1::chat_list_width_get(&cfg(app_namespace)).ok().flatten()
+}
+
+/// `None` goes back to the usual width.
+pub fn set_chat_list_width(app_namespace: &str, width: Option<f64>) -> Result<(), String> {
+    preferences_v1::chat_list_width_set(&cfg(app_namespace), width).map_err(|e| e.to_string())
 }
 
 pub fn ui_locale(app_namespace: &str) -> Option<String> {

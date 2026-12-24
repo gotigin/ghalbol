@@ -97,6 +97,7 @@ hide	སྦས
 unlock_with_biometrics	སྐྱེ་དངོས་ངོས་འཛིན་གྱིས་ཟྭ་འབྱེད
 forgot_password	གསང་གྲངས་བརྗེད་སོང་ངམ།
 delete_identity	སྒྲིག་ཆས་འདིའི་ངོ་རྟགས་སུབ
+delete_identity_warning	འདིས་ཁྱེད་ཀྱི་ངོ་རྟགས་སྒྲིག་ཆས་འདི་ནས་སུབ་ཀྱི་རེད། ཁྱེད་ཀྱི་སྒེར་གྱི་ལྡེ་མིག་དང་དེའི་རྩིས་ཐབས་མེད་ན། ཁྱེད་ཀྱི་འཕྲིན་དང་འབྲེལ་མི་ནམ་ཡང་ཁ་ཕྱེ་མི་ཐུབ། སྔོན་ལ་ལྡེ་མིག་དང་རྩིས་ཐབས་ཉར་རོགས།
 import_keystore_backup	ལྡེ་མིག་མཛོད་ཀྱི་རྗེས་གྲབས་ནང་འདྲེན
 import_backup_body	ལྡེ་མིག་མཛོད་ཀྱི་ JSON ཆ་ཚང་སྦྱར་རོགས། (ghalbol-keystore.json ཞེས་ཉར་བའི་ཡིག་ཆ) ཟྭ་འབྱེད་ངོས་སུ་འཇུག་པའི་མཉེན་ཆས་གསང་གྲངས་དེ་ཉིད་བེད་སྤྱོད་གནང་རོགས།
 import	ནང་འདྲེན
@@ -305,7 +306,6 @@ msg_saved_to	{path} ལ་ཉར་ཟིན
 msg_saved_to_downloads_as	ཕབ་ལེན་ཡིག་སྣོད་ནང་ {name} ཞེས་ཉར་ཟིན
 msg_could_not_save_attachment	མཉམ་སྦྱར་ཡིག་ཆ་ཉར་མ་ཐུབ། {error}
 msg_attachment_missing	མཉམ་སྦྱར་ཡིག་ཆ་མི་འདུག
-msg_attachment_too_large_to_save	མཉམ་སྦྱར་ཡིག་ཆ་ཉར་བར་ཆེ་དྲགས་འདུག
 msg_attachment_too_large	མཉམ་སྦྱར་ཡིག་ཆ་ཆེ་དྲགས་འདུག
 msg_attachment_empty	མཉམ་སྦྱར་ཡིག་ཆ་སྟོང་པ་རེད།
 msg_attachment_offer_expired	ཡིག་ཆ་འདི་ལེན་པའི་དུས་ཚོད་ཡོལ་ཟིན།
@@ -386,6 +386,36 @@ msg_call_video	བརྙན་ཁ་པར
 msg_call_missed_voice	ལེན་མ་ཐུབ་པའི་སྒྲ་ཁ་པར
 msg_call_missed_video	ལེན་མ་ཐུབ་པའི་བརྙན་ཁ་པར
 msg_call_cancelled	{kind} · ཆ་མེད་བཏང
+msg_call_no_answer	{kind} · ལན་མ་བྱུང
+msg_call_declined	{kind} · དང་ལེན་མ་བྱས
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	དེ་རིང་
+day_yesterday	ཁ་སང་
+
+# ——— Options for a message ———
+reply	ལན་འདེབས
+copy	འདྲ་བཤུས
+edit	བཟོ་བཅོས།
+edited	བཟོ་བཅོས་བྱས་པ།
+not_signed	མིང་རྟགས་མེད།
+pin	གཟེར་བརྒྱབ
+unpin	གཟེར་བཀྲོལ
+delete_for_me	ང་རང་ལ་སུབ
+delete_for_everyone	ཚང་མར་སུབ
+msg_preview_deleted	འཕྲིན་ཡིག་འདི་བསུབས་ཟིན
+saved_not_encrypted	ཉར་ཚགས་བྱས་པའི་འདྲ་བཤུས་ལ་གསང་སྡོམ་མེད།
 hide_address	ངའི་ཁ་བྱང་སྦས།
 hide_address_warning	འདིས་ཐད་ཀར་ (p2p) ཁ་པར་སྒོ་རྒྱག་གི་རེད། ཁ་པར་ཚོ་ང་ཚོའི་ཞབས་ཞུ་ཆས་བརྒྱུད་ནས་འགྲོ་བས་དལ་དུ་འགྲོ་སྲིད། དེ་ཚོ་གསང་སྦས་ཅན་དུ་གནས་ཀྱི་རེད།
+
+# ——— Terms, help, reports ———
+terms_agree	མུ་མཐུད་ན་ཁྱེད་ཀྱིས་བེད་སྤྱོད་ཀྱི་ཆ་རྐྱེན་དང་སྒེར་དོན་སྲིད་ཇུས་ལ་མོས་མཐུན་བྱེད་ཀྱི་ཡོད།
+terms	བེད་སྤྱོད་ཀྱི་ཆ་རྐྱེན།
+privacy	སྒེར་དོན་སྲིད་ཇུས།
+help	རོགས་རམ།
+licences	ཁ་ཕྱེའི་འབྱུང་ཁུངས་ཆོག་མཆན།
+report	སྙན་ཞུ།
+report_body	ག་རེ་བྱུང་བ་ {email} ལ་བྲིས་རོགས། མི་འདི་བཀག་འགོག་ཀྱང་བྱེད་ཐུབ།
+problem_nav	Ghal Bol ལ་དཀའ་ངལ་ཞིག་བྱུང་སོང་ — སྙན་ཞུ་གཏོང་རོགས།
+problem_body	སྙན་ཞུས་མཉེན་ཆས་ག་པར་སྐྱོན་ཤོར་བ་བཤད་ཀྱི་རེད། ནང་དུ་འཕྲིན་ཡིག་དང་མིང་། ལྡེ་མིག་བཅས་མེད།

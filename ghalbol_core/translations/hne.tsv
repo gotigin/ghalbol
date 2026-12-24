@@ -91,6 +91,7 @@ hide	लुकावव
 unlock_with_biometrics	बायोमेट्रिक ले अनलॉक करव
 forgot_password	पासवर्ड भुला गे?
 delete_identity	ए डिवाइस ले पहचान मिटावव
+delete_identity_warning	एकर ले तुंहर पहचान ए डिवाइस ले मिट जाही। निजी चाबी अउ ओकर एल्गोरिदम के बिना तुंहर संदेश अउ संपर्क फेर कभू नइ खुलय। पहिली चाबी अउ एल्गोरिदम ला सहेज लव।
 import_keystore_backup	कीस्टोर बैकअप इंपोर्ट करव
 import_backup_body	पूरा कीस्टोर JSON चिपकावव (जऊन फाइल ghalbol-keystore.json नाव ले सहेजे हे)। उहीच ऐप पासवर्ड लगावव जऊन अनलॉक स्क्रीन म लिखथव।
 import	इंपोर्ट करव
@@ -287,7 +288,6 @@ msg_saved_to	{path} म सहेजा गे
 msg_saved_to_downloads_as	डाउनलोड म {name} नाव ले सहेजा गे
 msg_could_not_save_attachment	अटैचमेंट सहेजे नइ जा सकिस: {error}
 msg_attachment_missing	अटैचमेंट फाइल नइ मिलत हे
-msg_attachment_too_large_to_save	अटैचमेंट फाइल सहेजे बर बहुत बड़े हे
 msg_attachment_too_large	अटैचमेंट फाइल बहुत बड़े हे।
 msg_attachment_empty	अटैचमेंट खाली हे।
 msg_attachment_offer_expired	भेजे फाइल के समे खतम होगे।
@@ -366,6 +366,34 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छूटे वॉइस कॉल
 msg_call_missed_video	छूटे वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कोनो जवाब नइ
+msg_call_declined	{kind} · मना करे गिस
 msg_call_duration	{kind} · {time}
+day_today	आज
+day_yesterday	काली
+
+# ——— Options for a message ———
+reply	जवाब देव
+copy	कॉपी करव
+edit	बदलव
+edited	बदले गे हे
+not_signed	बिना दस्तखत के
+pin	पिन करव
+unpin	पिन हटावव
+delete_for_me	मोर बर मिटावव
+delete_for_everyone	सबो बर मिटावव
+msg_preview_deleted	ए संदेस मिटा दे गे हे
+saved_not_encrypted	सेव करे कॉपी एन्क्रिप्ट नइ हे।
 hide_address	मोर पता लुकावव
 hide_address_warning	एखर ले सीधा (p2p) कॉल बंद हो जाथे। कॉल हमर सर्वर ले होके जाथे, तेखर सेती धीमा हो सकथे। ओमन एन्क्रिप्टेड रहिथें।
+
+# ——— Terms, help, reports ———
+terms_agree	आघू बढ़े ले तुमन उपयोग के सर्त अउ गोपनीयता नीति ला मानथव।
+terms	उपयोग के सर्त
+privacy	गोपनीयता नीति
+help	मदद
+licences	ओपन-सोर्स लाइसेंस
+report	सिकायत करव
+report_body	का होइस, {email} म लिखव। तुमन ए मनखे ला ब्लॉक घलो कर सकथव।
+problem_nav	Ghal Bol म गड़बड़ होय रिहिस — रिपोर्ट भेजव
+problem_body	रिपोर्ट बताथे कि ऐप कहाँ बिगड़िस। एमा कोनो संदेस, नाम या चाबी नइ हे।

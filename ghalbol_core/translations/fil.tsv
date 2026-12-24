@@ -91,6 +91,7 @@ hide	Itago
 unlock_with_biometrics	I-unlock gamit ang biometrics
 forgot_password	Nakalimutan ang password?
 delete_identity	Burahin ang identity sa device na ito
+delete_identity_warning	Buburahin nito ang iyong identity sa device na ito. Kung wala ang iyong pribadong key at ang algoritmo nito, hindi na mabubuksan kailanman ang iyong mga mensahe at contact. I-save muna ang key at ang algoritmo.
 import_keystore_backup	Mag-import ng backup ng keystore
 import_backup_body	I-paste ang buong JSON ng keystore (ang file na na-save bilang ghalbol-keystore.json). Gamitin ang parehong password ng app na inilalagay mo sa screen ng pag-unlock.
 import	I-import
@@ -287,7 +288,6 @@ msg_saved_to	Na-save sa {path}
 msg_saved_to_downloads_as	Na-save sa Downloads bilang {name}
 msg_could_not_save_attachment	Hindi ma-save ang attachment: {error}
 msg_attachment_missing	Nawawala ang file ng attachment
-msg_attachment_too_large_to_save	Masyadong malaki ang attachment para i-save
 msg_attachment_too_large	Masyadong malaki ang file ng attachment.
 msg_attachment_empty	Walang laman ang attachment.
 msg_attachment_offer_expired	Nag-expire na ang attachment.
@@ -366,6 +366,34 @@ msg_call_video	Video call
 msg_call_missed_voice	Hindi nasagot na tawag
 msg_call_missed_video	Hindi nasagot na video call
 msg_call_cancelled	{kind} · kinansela
+msg_call_no_answer	{kind} · walang sagot
+msg_call_declined	{kind} · tinanggihan
 msg_call_duration	{kind} · {time}
+day_today	Ngayon
+day_yesterday	Kahapon
+
+# ——— Options for a message ———
+reply	Sumagot
+copy	Kopyahin
+edit	I-edit
+edited	Na-edit
+not_signed	Walang pirma
+pin	I-pin
+unpin	I-unpin
+delete_for_me	Burahin para sa akin
+delete_for_everyone	Burahin para sa lahat
+msg_preview_deleted	Binura ang mensaheng ito
+saved_not_encrypted	Hindi naka-encrypt ang na-save na kopya.
 hide_address	Itago ang address ko
 hide_address_warning	Pinapatay nito ang mga direktang (p2p) tawag. Dumadaan ang mga tawag sa server namin, kaya maaaring mas mabagal. Naka-encrypt pa rin ang mga ito.
+
+# ——— Terms, help, reports ———
+terms_agree	Sa pagpapatuloy, tinatanggap mo ang mga tuntunin ng paggamit at ang patakaran sa privacy.
+terms	Mga tuntunin ng paggamit
+privacy	Patakaran sa privacy
+help	Tulong
+licences	Mga lisensyang open source
+report	I-report
+report_body	Isulat sa {email} kung ano ang nangyari. Maaari mo ring i-block ang taong ito.
+problem_nav	Nagkaproblema ang Ghal Bol — magpadala ng ulat
+problem_body	Sinasabi ng ulat kung saan pumalya ang app. Wala itong mga mensahe, pangalan, o key.

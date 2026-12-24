@@ -91,6 +91,7 @@ hide	Сховати
 unlock_with_biometrics	Розблокувати за біометрією
 forgot_password	Забули пароль?
 delete_identity	Видалити профіль із цього пристрою
+delete_identity_warning	Це видалить ваш профіль із цього пристрою. Без закритого ключа та його алгоритму ваші повідомлення й контакти більше ніколи не вдасться відкрити. Спочатку збережіть ключ і алгоритм.
 import_keystore_backup	Імпорт резервної копії ключів
 import_backup_body	Вставте весь JSON сховища ключів (файл, збережений як ghalbol-keystore.json). Використовуйте той самий пароль застосунку, що й на екрані розблокування.
 import	Імпортувати
@@ -287,7 +288,6 @@ msg_saved_to	Збережено в {path}
 msg_saved_to_downloads_as	Збережено в «Завантаження» як {name}
 msg_could_not_save_attachment	Не вдалося зберегти вкладення: {error}
 msg_attachment_missing	Файл вкладення відсутній
-msg_attachment_too_large_to_save	Файл вкладення завеликий для збереження
 msg_attachment_too_large	Файл вкладення завеликий.
 msg_attachment_empty	Вкладення порожнє.
 msg_attachment_offer_expired	Термін дії вкладення минув.
@@ -366,6 +366,34 @@ msg_call_video	Відеодзвінок
 msg_call_missed_voice	Пропущений голосовий дзвінок
 msg_call_missed_video	Пропущений відеодзвінок
 msg_call_cancelled	{kind} · скасовано
+msg_call_no_answer	{kind} · без відповіді
+msg_call_declined	{kind} · відхилено
 msg_call_duration	{kind} · {time}
+day_today	Сьогодні
+day_yesterday	Вчора
+
+# ——— Options for a message ———
+reply	Відповісти
+copy	Копіювати
+edit	Редагувати
+edited	Змінено
+not_signed	Без підпису
+pin	Закріпити
+unpin	Відкріпити
+delete_for_me	Видалити в мене
+delete_for_everyone	Видалити в усіх
+msg_preview_deleted	Це повідомлення видалено
+saved_not_encrypted	Збережена копія не зашифрована.
 hide_address	Приховати мою адресу
 hide_address_warning	Це вимикає прямі (p2p) дзвінки. Дзвінки йдуть через наш сервер, тому можуть бути повільнішими. Вони залишаються зашифрованими.
+
+# ——— Terms, help, reports ———
+terms_agree	Продовжуючи, ви приймаєте умови використання та політику приватності.
+terms	Умови використання
+privacy	Політика приватності
+help	Довідка
+licences	Ліцензії відкритого коду
+report	Поскаржитися
+report_body	Напишіть на {email}, що сталося. Ви також можете заблокувати цю людину.
+problem_nav	У Ghal Bol стався збій — надіслати звіт
+problem_body	Звіт показує, де в застосунку стався збій. У ньому немає повідомлень, імен чи ключів.

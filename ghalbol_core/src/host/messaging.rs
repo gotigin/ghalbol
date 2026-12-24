@@ -2,6 +2,8 @@
 
 use serde_json::{json, Value};
 
+pub use crate::chat_about::{Quote, Version};
+use crate::chat_about::{About, AboutKind};
 use crate::coord_runtime::parse_coord_urls;
 use crate::p2p_runtime::{self, p2p_poll_event, p2p_start, p2p_sync_ui_session};
 use crate::preferences_v1;
@@ -64,7 +66,7 @@ fn validate_outbound_attachment_path(file_path: &str) -> Result<String, String> 
 pub fn send_attachment(peer_public_key_hex: &str, file_path: &str) -> Result<(), String> {
     let peer = require_contact_pk(peer_public_key_hex)?;
     let path = validate_outbound_attachment_path(file_path)?;
-    note_outbound_trust(&peer);
+    note_outbound_trust(&peer)?;
     let cfg = json!({ "file_path": path });
     json_error(
         &p2p_runtime::p2p_send_attachment(&peer, &cfg),
@@ -72,17 +74,20 @@ pub fn send_attachment(peer_public_key_hex: &str, file_path: &str) -> Result<(),
     )
 }
 
-/// Android: send a file picked as a `content://` URI. The bytes are copied into app
-/// storage first, because the transcript keeps the sender's local path for **Open**.
+/// Android: send a file picked as a `content://` URI. It is copied into app storage first, because
+/// the picker gives access to it only for now, and because the transcript keeps the sender's local
+/// path for **Open**.
 #[cfg(target_os = "android")]
 pub fn send_picked_attachment(
     app_namespace: &str,
     peer_public_key_hex: &str,
     picked: &str,
 ) -> Result<(), String> {
-    let (name, bytes) =
-        super::read_picked_file(picked, crate::attach_v1::MAX_FILE_SIZE_BYTES as usize)?;
-    let path = crate::attach_v1::stage_picked_file(app_namespace, &name, &bytes)?;
+    let (name, size, mut file) = crate::incoming_call_android::open_content_uri(picked)?;
+    if size.is_some_and(|n| n > crate::attach_v1::MAX_FILE_SIZE_BYTES) {
+        return Err("attachment file is too large".into());
+    }
+    let path = crate::attach_v1::stage_picked_file(app_namespace, &name, &mut file)?;
     send_attachment(peer_public_key_hex, &path.display().to_string())
 }
 
@@ -200,20 +205,27 @@ pub fn resend_failed(peer_public_key_hex: &str, old_message_id: &str) -> Result<
     let lines = crate::dm_transcript_store::load_merged(&ns, &[peer.clone()], None)
         .map_err(|e| e.to_string())?;
     let line = lines
-        .into_iter()
+        .iter()
         .find(|l| {
             l.outgoing
                 && l.message_id.as_deref().unwrap_or("") == mid
                 && (l.delivery == "failed" || l.delivery == "pending")
         })
+        .cloned()
         .ok_or_else(|| "no failed message to resend".to_string())?;
     let kind = line.msg_kind.trim();
     if kind.is_empty() || kind == "text" {
-        let text = line.text.trim();
+        // A message that was edited before it got through goes out as it reads now.
+        let newest = crate::chat_about::shown(lines)
+            .lines
+            .into_iter()
+            .find(|l| l.line.message_id == line.message_id)
+            .map(|l| l.line.text);
+        let text = newest.as_deref().unwrap_or(&line.text).trim();
         if text.is_empty() {
             return Err("message body empty".into());
         }
-        return send_text(&peer, text);
+        return send_about(&peer, text, line.about.as_ref());
     }
     if kind == "voice" {
         let path = line
@@ -299,6 +311,11 @@ pub fn delivery_offline_hint() -> Option<String> {
     } else {
         Some(format!("Delivery offline — message queued. {err}"))
     }
+}
+
+/// A line of the app itself for the in-app log.
+pub fn log_warning(tag: &str, message: &str) {
+    crate::p2p::native_log::warn(tag, message);
 }
 
 pub fn app_log_text() -> String {
@@ -417,10 +434,27 @@ pub struct ChatLine {
     pub message_id: String,
     /// Attachment size when known (offer / downloaded), else 0.
     pub size_bytes: u64,
+    /// Quoted message, when this one answers another.
+    pub reply_to: Option<Quote>,
+    pub my_reaction: String,
+    pub their_reaction: String,
+    /// A picture on this device that the app shows itself.
+    pub is_photo: bool,
+    /// When it was sent, else 0.
+    pub at_ms: i64,
+    /// When the text shown was written, 0 when it was never edited.
+    pub edited_ms: i64,
+    /// What it said before it was edited, oldest first.
+    pub earlier: Vec<Version>,
+    /// What `resend_failed` takes: the message, or its last edit.
+    pub resend_id: String,
+    /// It came without a signature although the sender's app signs messages.
+    pub unsigned: bool,
 }
 
 pub struct TranscriptPage {
     pub lines: Vec<ChatLine>,
+    pub pinned: Option<Quote>,
     pub has_more: bool,
 }
 
@@ -437,6 +471,26 @@ pub fn transcript_revision(app_namespace: &str, peer_public_key_hex: &str) -> u6
 
 /// UI page size ceiling — larger requests still work but are clamped for responsiveness.
 const MAX_TRANSCRIPT_PAGE: usize = 500;
+
+fn text_of(raw: &Value, key: &str) -> String {
+    raw.get(key).and_then(|x| x.as_str()).unwrap_or("").to_string()
+}
+
+fn quote_of(raw: &Value) -> Option<Quote> {
+    Some(Quote {
+        id: raw.get("id")?.as_str()?.to_string(),
+        text: text_of(raw, "text"),
+        outgoing: raw.get("outgoing").and_then(|x| x.as_bool()) == Some(true),
+    })
+}
+
+fn versions_of(line: &Value) -> Vec<Version> {
+    let earlier = line.get("earlier").and_then(|x| x.as_array()).map(Vec::as_slice).unwrap_or_default();
+    earlier
+        .iter()
+        .map(|v| Version { text: text_of(v, "text"), at_ms: v.get("at_ms").and_then(|x| x.as_i64()).unwrap_or(0) })
+        .collect()
+}
 
 pub fn load_transcript(
     app_namespace: &str,
@@ -463,11 +517,21 @@ pub fn load_transcript(
         .cloned()
         .unwrap_or_default();
     let has_more = v.get("has_more").and_then(|x| x.as_bool()).unwrap_or(false);
+    let pinned = v.get("pinned").and_then(quote_of);
     Ok(TranscriptPage {
         has_more,
+        pinned,
         lines: lines
             .into_iter()
             .map(|line| ChatLine {
+                reply_to: line.get("reply_to").and_then(quote_of),
+                my_reaction: text_of(&line, "my_reaction"),
+                their_reaction: text_of(&line, "their_reaction"),
+                is_photo: line.get("msg_kind").and_then(|x| x.as_str()) == Some("attachment_offer")
+                    && line
+                        .get("local_path")
+                        .and_then(|x| x.as_str())
+                        .is_some_and(crate::photo::is_photo_name),
                 outgoing: line
                     .get("outgoing")
                     .and_then(|x| x.as_bool())
@@ -507,6 +571,11 @@ pub fn load_transcript(
                     .unwrap_or("")
                     .to_string(),
                 size_bytes: line.get("size_bytes").and_then(|x| x.as_u64()).unwrap_or(0),
+                at_ms: line.get("created_at_ms").and_then(|x| x.as_i64()).unwrap_or(0),
+                unsigned: line.get("unsigned").and_then(|x| x.as_bool()) == Some(true),
+                edited_ms: line.get("edited_ms").and_then(|x| x.as_i64()).unwrap_or(0),
+                earlier: versions_of(&line),
+                resend_id: text_of(&line, "resend_id"),
             })
             .collect(),
     })
@@ -527,7 +596,7 @@ pub fn send_voice_note(
             crate::voice_msg_v1::VOICE_MAX_DURATION_MS
         ));
     }
-    note_outbound_trust(&peer);
+    note_outbound_trust(&peer)?;
     let v = p2p_runtime::p2p_send_voice_dm(&peer, duration_ms, opus);
     if v.get("ok").and_then(|x| x.as_bool()) == Some(false) {
         let err = v
@@ -567,13 +636,7 @@ pub fn remove_opened_copies() {
 /// Copy a downloaded attachment into the user's Downloads folder.
 /// Returns a short status string suitable for the chat status line.
 pub fn save_attachment(local_path: &str) -> Result<String, String> {
-    let cfg = crate::local_media::active_config();
-    if crate::local_media::len(&cfg, local_path)
-        .is_some_and(|n| n > crate::attach_v1::MAX_FILE_SIZE_BYTES)
-    {
-        return Err("Attachment file is too large to save".into());
-    }
-    let bytes = crate::local_media::read_own_file(&cfg, local_path)
+    let content = crate::local_media::own_source(&crate::local_media::active_config(), local_path)
         .map_err(|_| "Attachment file is missing".to_string())?;
     let name = crate::attach_v1::sanitize_file_name(
         std::path::Path::new(local_path.trim())
@@ -583,7 +646,7 @@ pub fn save_attachment(local_path: &str) -> Result<String, String> {
     );
     #[cfg(target_os = "android")]
     {
-        return crate::incoming_call_android::save_file_to_downloads(&bytes, &name);
+        return crate::incoming_call_android::save_file_to_downloads(&|out| content.copy_to(out), &name);
     }
     #[cfg(not(target_os = "android"))]
     {
@@ -625,7 +688,14 @@ pub fn save_attachment(local_path: &str) -> Result<String, String> {
                 }
             }
         }
-        std::fs::write(&dest, &bytes).map_err(|e| format!("Could not save attachment: {e}"))?;
+        let saved = std::fs::File::create(&dest)
+            .map_err(|e| e.to_string())
+            .and_then(|mut file| content.copy_to(&mut file));
+        if let Err(e) = saved {
+            // Half a file would look like the whole one.
+            let _ = std::fs::remove_file(&dest);
+            return Err(format!("Could not save attachment: {e}"));
+        }
         Ok(format!("Saved to {}", dest.display()))
     }
 }
@@ -653,6 +723,10 @@ pub fn play_voice_note(
 /// Active voice-note playback `(path, elapsed_ms, duration_ms)`, if any.
 pub fn voice_play_progress() -> Option<(String, u32, u32)> {
     crate::voice_note::voice_play_progress()
+}
+
+pub fn stop_voice_play() {
+    crate::voice_note::stop_voice_play();
 }
 
 /// File types that can run as a program on a computer when they are opened. **Open** never starts
@@ -711,16 +785,88 @@ pub fn open_local_file(path: &str) -> Result<(), String> {
 pub const MAX_TEXT_DM_BYTES: usize = 64 * 1024;
 
 pub fn send_text(peer_public_key_hex: &str, text: &str) -> Result<(), String> {
+    send_about(&require_contact_pk(peer_public_key_hex)?, text, None)
+}
+
+/// Send a text that answers the message `reply_to`.
+pub fn send_reply(peer_public_key_hex: &str, text: &str, reply_to: &str) -> Result<(), String> {
+    send_change(peer_public_key_hex, text, AboutKind::Reply, reply_to)
+}
+
+/// Give one of our own texts a new version; both people can still see the earlier ones.
+pub fn edit_message(peer_public_key_hex: &str, message_id: &str, text: &str) -> Result<(), String> {
+    if text.trim().is_empty() {
+        return Err("message is empty".into());
+    }
+    send_change(peer_public_key_hex, text, AboutKind::Edit, message_id)?;
+    refresh_preview(peer_public_key_hex)
+}
+
+/// Put `emoji` on a message, in place of an earlier reaction. Empty takes it back.
+pub fn react(peer_public_key_hex: &str, message_id: &str, emoji: &str) -> Result<(), String> {
+    send_change(peer_public_key_hex, emoji, AboutKind::React, message_id)
+}
+
+/// Pin a message at the top of the chat for both people, or take the pin away.
+pub fn pin_message(peer_public_key_hex: &str, message_id: &str, pinned: bool) -> Result<(), String> {
+    let (kind, text) = if pinned { (AboutKind::Pin, "📌") } else { (AboutKind::Unpin, "") };
+    send_change(peer_public_key_hex, text, kind, message_id)
+}
+
+/// Remove one of our own messages here and on the other person's device.
+pub fn delete_for_everyone(peer_public_key_hex: &str, message_id: &str) -> Result<(), String> {
+    send_change(peer_public_key_hex, "", AboutKind::Delete, message_id)?;
+    refresh_preview(peer_public_key_hex)
+}
+
+/// Remove a message on this device only.
+pub fn delete_for_me(peer_public_key_hex: &str, message_id: &str) -> Result<(), String> {
     let peer = require_contact_pk(peer_public_key_hex)?;
+    let ns = crate::dm_event_handler::active_app_namespace().ok_or("not unlocked")?;
+    crate::dm_transcript_store::hide_message(&ns, &peer, message_id).map_err(|e| e.to_string())?;
+    refresh_preview(&peer)
+}
+
+fn refresh_preview(peer_public_key_hex: &str) -> Result<(), String> {
+    let peer = require_contact_pk(peer_public_key_hex)?;
+    let ns = crate::dm_event_handler::active_app_namespace().ok_or("not unlocked")?;
+    crate::dm_event_handler::refresh_preview(&ns, &peer, &peer);
+    Ok(())
+}
+
+fn send_change(
+    peer_public_key_hex: &str,
+    text: &str,
+    kind: AboutKind,
+    message_id: &str,
+) -> Result<(), String> {
+    let peer = require_contact_pk(peer_public_key_hex)?;
+    let about = About::new(kind, message_id).ok_or("message id invalid")?;
+    let ns = crate::dm_event_handler::active_app_namespace().ok_or("not unlocked")?;
+    let target = crate::dm_transcript_store::load_merged(&ns, &[peer.clone()], None)
+        .map_err(|e| e.to_string())?
+        .into_iter()
+        .find(|l| l.message_id.as_deref() == Some(about.id.as_str()))
+        .ok_or("That message is no longer here")?;
+    if kind == AboutKind::Delete && !target.outgoing {
+        return Err("Only your own message can be deleted for everyone".into());
+    }
+    if kind == AboutKind::Edit && !(target.outgoing && crate::chat_about::is_text(&target)) {
+        return Err("Only your own text can be edited".into());
+    }
+    send_about(&peer, text, Some(&about))
+}
+
+fn send_about(peer: &str, text: &str, about: Option<&About>) -> Result<(), String> {
     let text = text.trim();
-    if text.is_empty() {
+    if text.is_empty() && crate::chat_about::is_message(about) {
         return Err("message is empty".into());
     }
     if text.len() > MAX_TEXT_DM_BYTES {
         return Err(format!("message longer than {MAX_TEXT_DM_BYTES} bytes"));
     }
-    note_outbound_trust(&peer);
-    let v = p2p_runtime::p2p_send_text_dm(&peer, text);
+    note_outbound_trust(peer)?;
+    let v = p2p_runtime::p2p_send_text_dm(peer, text, about);
     if v.get("ok").and_then(|x| x.as_bool()) == Some(false) {
         let err = v
             .get("error")

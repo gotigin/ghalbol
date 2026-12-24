@@ -40,6 +40,7 @@ fn install_session(ident: crate::DecryptedIdentity) -> Result<(), &'static str> 
         .map(|mut g| {
             let _prev = g.replace(ident);
             drop(_prev);
+            crate::contacts_v1::forget_block_list();
         })
 }
 
@@ -107,6 +108,7 @@ mod lock_teardown_tests {
 
     #[test]
     fn lock_identity_clears_unlocked_session() {
+        let _guard = crate::app_paths::test_storage_isolation_lock().lock().unwrap_or_else(|e| e.into_inner());
         crate::p2p_runtime::p2p_stop();
         let (_ks, id) = create_keystore_v1("pw", None).unwrap();
         install_unlocked_identity(id).unwrap();

@@ -91,6 +91,7 @@ hide	Peida
 unlock_with_biometrics	Ava biomeetriaga
 forgot_password	Unustasid parooli?
 delete_identity	Kustuta identiteet sellest seadmest
+delete_identity_warning	See kustutab sinu identiteedi sellest seadmest. Ilma privaatvõtme ja selle algoritmita ei saa sinu sõnumeid ega kontakte enam kunagi avada. Salvesta enne võti ja algoritm.
 import_keystore_backup	Impordi võtmehoidla varukoopia
 import_backup_body	Kleebi kogu võtmehoidla JSON (fail, mis salvestati nimega ghalbol-keystore.json). Kasuta sama rakenduse parooli, mille sisestad lukustuskuval.
 import	Impordi
@@ -287,7 +288,6 @@ msg_saved_to	Salvestatud: {path}
 msg_saved_to_downloads_as	Salvestatud kausta Allalaadimised nimega {name}
 msg_could_not_save_attachment	Manust ei saanud salvestada: {error}
 msg_attachment_missing	Manuse fail puudub
-msg_attachment_too_large_to_save	Manuse fail on salvestamiseks liiga suur
 msg_attachment_too_large	Manuse fail on liiga suur.
 msg_attachment_empty	Manus on tühi.
 msg_attachment_offer_expired	Manus pole enam saadaval.
@@ -366,6 +366,34 @@ msg_call_video	Videokõne
 msg_call_missed_voice	Vastamata häälkõne
 msg_call_missed_video	Vastamata videokõne
 msg_call_cancelled	{kind} · tühistatud
+msg_call_no_answer	{kind} · ei vastatud
+msg_call_declined	{kind} · keelduti
 msg_call_duration	{kind} · {time}
+day_today	Täna
+day_yesterday	Eile
+
+# ——— Options for a message ———
+reply	Vasta
+copy	Kopeeri
+edit	Muuda
+edited	Muudetud
+not_signed	Allkirjastamata
+pin	Kinnita
+unpin	Vabasta
+delete_for_me	Kustuta minu jaoks
+delete_for_everyone	Kustuta kõigi jaoks
+msg_preview_deleted	See sõnum kustutati
+saved_not_encrypted	Salvestatud koopia ei ole krüptitud.
 hide_address	Peida minu aadress
 hide_address_warning	See lülitab otsekõned (p2p) välja. Kõned lähevad läbi meie serveri ja võivad seetõttu olla aeglasemad. Need jäävad krüpteerituks.
+
+# ——— Terms, help, reports ———
+terms_agree	Jätkates nõustud kasutustingimuste ja privaatsuspoliitikaga.
+terms	Kasutustingimused
+privacy	Privaatsuspoliitika
+help	Abi
+licences	Avatud lähtekoodi litsentsid
+report	Teata
+report_body	Kirjuta aadressile {email}, mis juhtus. Võid selle inimese ka blokeerida.
+problem_nav	Ghal Bolil oli probleem — saada aruanne
+problem_body	Aruanne ütleb, kus rakendus tõrkus. Selles pole sõnumeid, nimesid ega võtmeid.

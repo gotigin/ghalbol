@@ -97,6 +97,7 @@ hide	ފޮރުވާ
 unlock_with_biometrics	ބައިއޯމެޓްރިކްސް އިން ހުޅުވާ
 forgot_password	ޕާސްވަރޑް ހަނދާން ނެތުނީތަ؟
 delete_identity	މި ޑިވައިސްގައިވާ ހުވިއްޔަތު ފޮހެލާ
+delete_identity_warning	މިއީ ތިބާގެ ހުވިއްޔަތު މި ޑިވައިސްއިން ފޮހެލުމެކެވެ. ޕްރައިވެޓް ކީ އާއި އޭގެ އަލްގޮރިދަމް ނެތިއްޔާ ތިބާގެ މެސެޖުތަކާއި ކޮންޓެކްޓްތައް އަލުން ދުވަހަކުވެސް ނުހުޅުވޭނެ. ފުރަތަމަ ކީ އާއި އަލްގޮރިދަމް ރައްކާކުރައްވާ.
 import_keystore_backup	ކީސްޓޯރ ބެކަޕް އިމްޕޯޓްކުރޭ
 import_backup_body	ފުރިހަމަ ކީސްޓޯރ JSON ޕޭސްޓްކުރައްވާ (ghalbol-keystore.json ގެ ނަމުގައި ރައްކާކުރެވުނު ފައިލް). ހުޅުވާ ސްކްރީނުގައި ޖައްސަވާ އެއް އެޕް ޕާސްވަރޑް ބޭނުންކުރައްވާ.
 import	އިމްޕޯޓް
@@ -305,7 +306,6 @@ msg_saved_to	{path} ގައި ރައްކާކުރެވިއްޖެ
 msg_saved_to_downloads_as	ޑައުންލޯޑްސްގައި {name} ގެ ނަމުގައި ރައްކާކުރެވިއްޖެ
 msg_could_not_save_attachment	އެޓޭޗްމަންޓް ރައްކާއެއް ނުކުރެވުނު: {error}
 msg_attachment_missing	އެޓޭޗްމަންޓް ފައިލް ނެތް
-msg_attachment_too_large_to_save	އެޓޭޗްމަންޓް ފައިލް ރައްކާކުރުމަށް ވަރަށް ބޮޑު
 msg_attachment_too_large	އެޓޭޗްމަންޓް ފައިލް ވަރަށް ބޮޑު.
 msg_attachment_empty	އެޓޭޗްމަންޓް ހުސް.
 msg_attachment_offer_expired	މި ފައިލް ލިބެން ހުރި މުއްދަތު ހަމަވެއްޖެ.
@@ -386,6 +386,36 @@ msg_call_video	ވީޑިއޯ ކޯލް
 msg_call_missed_voice	ނުނެގުނު ވޮއިސް ކޯލް
 msg_call_missed_video	ނުނެގުނު ވީޑިއޯ ކޯލް
 msg_call_cancelled	{kind} · ކެންސަލްކުރެވިއްޖެ
+msg_call_no_answer	{kind} · ޖަވާބެއް ނުދެއޭ
+msg_call_declined	{kind} · ދެކޮޅުހެދިއްޖެ
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	މިއަދު
+day_yesterday	އިއްޔެ
+
+# ——— Options for a message ———
+reply	ޖަވާބުދޭ
+copy	ކޮޕީކުރޭ
+edit	އެޑިޓް
+edited	އެޑިޓްކުރެވިފައި
+not_signed	ސޮއެއް ނުކުރޭ
+pin	ޕިންކުރޭ
+unpin	ޕިން ނައްތާ
+delete_for_me	އަހަންނަށް ފޮހެލާ
+delete_for_everyone	އެންމެންނަށް ފޮހެލާ
+msg_preview_deleted	މި މެސެޖް ފޮހެލެވިއްޖެ
+saved_not_encrypted	ސޭވްކުރި ކޮޕީ އެންކްރިޕްޓެއް ނުކުރެވޭ.
 hide_address	އަހަރެންގެ އެޑްރެސް ފޮރުވާ
 hide_address_warning	މިއިން ސީދާ (p2p) ކޯލުތައް ނިވޭ. ކޯލުތައް ދަނީ އަހަރެމެންގެ ސަރވަރު މެދުވެރިކޮށެވެ. އެހެންވެ ލަސްވެދާނެ. އެ ކޯލުތައް އެންކްރިޕްޓްކޮށް ހުންނާނެ.
+
+# ——— Terms, help, reports ———
+terms_agree	ކުރިއަށް ދިޔުމުން ބޭނުންކުރުމުގެ ޝަރުޠުތަކާއި ޕްރައިވެސީ ޕޮލިސީ ގަބޫލުކުރައްވަނީއެވެ.
+terms	ބޭނުންކުރުމުގެ ޝަރުޠުތައް
+privacy	ޕްރައިވެސީ ޕޮލިސީ
+help	އެހީ
+licences	އޯޕަން ސޯސް ލައިސަންސްތައް
+report	ރިޕޯޓްކުރޭ
+report_body	ދިމާވި ކަމެއް {email} އަށް ލިޔުއްވާ. މި މީހާ ބްލޮކްވެސް ކުރެވިދާނެއެވެ.
+problem_nav	Ghal Bol އަށް މައްސަލައެއް ދިމާވި — ރިޕޯޓެއް ފޮނުވާ
+problem_body	އެޕް ފޭލްވި ތަން ރިޕޯޓުން އެނގެއެވެ. އޭގައި މެސެޖެއް، ނަމެއް ނުވަތަ ކީއެއް ނުހުންނާނެއެވެ.

@@ -97,6 +97,7 @@ hide	Versteek
 unlock_with_biometrics	Ontsluit met biometrie
 forgot_password	Wagwoord vergeet?
 delete_identity	Skrap identiteit op hierdie toestel
+delete_identity_warning	Dit skrap jou identiteit van hierdie toestel. Sonder jou privaat sleutel en sy algoritme kan jou boodskappe en kontakte nooit weer oopgemaak word nie. Stoor eers die sleutel en die algoritme.
 import_keystore_backup	Voer sleutelstoor-rugsteun in
 import_backup_body	Plak die volledige sleutelstoor-JSON (die lêer gestoor as ghalbol-keystore.json). Gebruik dieselfde toepassingswagwoord wat jy op die ontsluitskerm invoer.
 import	Voer in
@@ -305,7 +306,6 @@ msg_saved_to	Gestoor in {path}
 msg_saved_to_downloads_as	In Aflaaie gestoor as {name}
 msg_could_not_save_attachment	Kon nie aanhangsel stoor nie: {error}
 msg_attachment_missing	Die aanhangsellêer ontbreek
-msg_attachment_too_large_to_save	Die aanhangsellêer is te groot om te stoor
 msg_attachment_too_large	Die aanhangsellêer is te groot.
 msg_attachment_empty	Die aanhangsel is leeg.
 msg_attachment_offer_expired	Die aanhangsel is nie meer beskikbaar nie.
@@ -386,6 +386,36 @@ msg_call_video	Video-oproep
 msg_call_missed_voice	Gemiste stemoproep
 msg_call_missed_video	Gemiste video-oproep
 msg_call_cancelled	{kind} · gekanselleer
+msg_call_no_answer	{kind} · geen antwoord nie
+msg_call_declined	{kind} · geweier
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Vandag
+day_yesterday	Gister
+
+# ——— Options for a message ———
+reply	Antwoord
+copy	Kopieer
+edit	Wysig
+edited	Gewysig
+not_signed	Nie onderteken nie
+pin	Speld vas
+unpin	Maak los
+delete_for_me	Skrap vir my
+delete_for_everyone	Skrap vir almal
+msg_preview_deleted	Hierdie boodskap is geskrap
+saved_not_encrypted	Die gestoorde kopie is nie geënkripteer nie.
 hide_address	Versteek my adres
 hide_address_warning	Dit skakel direkte (p2p) oproepe af. Oproepe gaan deur ons bediener en kan dus stadiger wees. Hulle bly geënkripteer.
+
+# ——— Terms, help, reports ———
+terms_agree	Deur voort te gaan, aanvaar jy die gebruiksvoorwaardes en die privaatheidsbeleid.
+terms	Gebruiksvoorwaardes
+privacy	Privaatheidsbeleid
+help	Hulp
+licences	Oopbronlisensies
+report	Rapporteer
+report_body	Skryf aan {email} wat gebeur het. Jy kan hierdie persoon ook blokkeer.
+problem_nav	Ghal Bol het 'n probleem gehad — stuur 'n verslag
+problem_body	Die verslag sê waar die app misluk het. Dit bevat geen boodskappe, name of sleutels nie.

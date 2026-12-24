@@ -91,6 +91,7 @@ hide	Gizle
 unlock_with_biometrics	Biometriýa bilen aç
 forgot_password	Paroly unutdyňyzmy?
 delete_identity	Bu enjamdaky şahsyýeti poz
+delete_identity_warning	Bu şahsyýetiňizi şu enjamdan pozýar. Gizlin açaryňyz we onuň algoritmi bolmasa, habarlaryňyz we kontaktlaryňyz mundan beýläk hiç haçan açylmaz. Ilki açary we algoritmi saklaň.
 import_keystore_backup	Açar ammarynyň nusgasyny import et
 import_backup_body	Açar ammarynyň doly JSON tekstini goýuň (ghalbol-keystore.json diýip saklanan faýl). Gulpy açmak ekranynda girizýän programma parolyňyzy ulanyň.
 import	Import et
@@ -287,7 +288,6 @@ msg_saved_to	Saklandy: {path}
 msg_saved_to_downloads_as	«Ýüklenenler» bukjasyna {name} ady bilen saklandy
 msg_could_not_save_attachment	Goşundyny saklap bolmady: {error}
 msg_attachment_missing	Goşundy faýly ýok
-msg_attachment_too_large_to_save	Goşundy faýly saklamak üçin gaty uly
 msg_attachment_too_large	Goşundy faýly gaty uly.
 msg_attachment_empty	Goşundy boş.
 msg_attachment_offer_expired	Goşundyny almagyň möhleti geçdi.
@@ -366,6 +366,34 @@ msg_call_video	Wideo jaň
 msg_call_missed_voice	Jogapsyz sesli jaň
 msg_call_missed_video	Jogapsyz wideo jaň
 msg_call_cancelled	{kind} · ýatyryldy
+msg_call_no_answer	{kind} · jogap ýok
+msg_call_declined	{kind} · ret edildi
 msg_call_duration	{kind} · {time}
+day_today	Şu gün
+day_yesterday	Düýn
+
+# ——— Options for a message ———
+reply	Jogap ber
+copy	Göçür
+edit	Üýtget
+edited	Üýtgedildi
+not_signed	Gol çekilmedik
+pin	Berkit
+unpin	Berkitmäni aýyr
+delete_for_me	Mende poz
+delete_for_everyone	Hemmelerde poz
+msg_preview_deleted	Bu habar pozuldy
+saved_not_encrypted	Saklanan nusga şifrlenmedik.
 hide_address	Salgymy gizle
 hide_address_warning	Bu göni (p2p) jaňlary öçürýär. Jaňlar serwerimiziň üsti bilen geçýär, şonuň üçin haýalrak bolup biler. Olar şifrlenen bolup galýar.
+
+# ——— Terms, help, reports ———
+terms_agree	Dowam etmek bilen siz ulanyş şertlerini we gizlinlik syýasatyny kabul edýärsiňiz.
+terms	Ulanyş şertleri
+privacy	Gizlinlik syýasaty
+help	Kömek
+licences	Açyk kod ygtyýarnamalary
+report	Şikaýat et
+report_body	Näme bolandygyny {email} salgysyna ýazyň. Bu adamy petikläp hem bilersiňiz.
+problem_nav	Ghal Bol-da näsazlyk boldy — hasabat iberiň
+problem_body	Hasabat programmanyň nirede bozulandygyny aýdýar. Onda habar, at ýa-da açar ýok.

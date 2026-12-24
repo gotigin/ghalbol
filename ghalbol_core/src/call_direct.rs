@@ -99,6 +99,9 @@ const MAX_CANDIDATES: usize = 32;
 /// keep-alives normally arrive all the time.
 const SILENT_AFTER: Duration = Duration::from_millis(1_500);
 const STATS_PERIOD: Duration = Duration::from_secs(10);
+/// After a network change QUIC moves the connecting side's path by itself. It cannot when the new
+/// network has no address of the kind in use (IPv6 or IPv4): then a new attempt is needed.
+const MOVE_LIMIT: Duration = Duration::from_secs(3);
 /// How often the path is looked at.
 const TICK: Duration = Duration::from_millis(100);
 /// How far back the older voice copy may lie, in packets of 20 ms. The listener's sound is delayed
@@ -537,6 +540,7 @@ async fn run_attempt(
     let own_cert = offer.cert_sha256.clone();
     let payload = serde_json::json!({ way.offer_field(): offer });
     let peer = loop {
+        let peer_ready = peer_attempt(offers) >= attempt;
         (hooks.signal)(payload.clone());
         let resend = Instant::now() + OFFER_RESEND;
         while Instant::now() < resend && peer_attempt(offers) < attempt && !(hooks.ended)() {
@@ -547,7 +551,13 @@ async fn run_attempt(
         }
         let current = offers.borrow_and_update().clone();
         match current {
-            Some(o) if o.attempt == attempt => break o,
+            Some(o) if o.attempt == attempt => {
+                // Ours may have come before the peer was ready to take it.
+                if !peer_ready {
+                    (hooks.signal)(payload);
+                }
+                break o;
+            }
             Some(o) if o.attempt > attempt => return Err("peer is on a newer attempt".into()),
             _ => {}
         }
@@ -632,7 +642,7 @@ async fn receive(
     let conn = &link.conn;
     let way = if relay.is_some() { Way::Relay } else { Way::Direct };
     let mut joined_at = Instant::now();
-    let our_addrs = local_addrs(port);
+    let mut network = WorkingNetwork::new(local_addrs(port));
     let mut heard = conn.stats().udp_rx.datagrams;
     let mut heard_at = Instant::now();
     let mut tick = tokio::time::interval(TICK);
@@ -692,6 +702,9 @@ async fn receive(
                 if now_heard != heard {
                     heard = now_heard;
                     heard_at = Instant::now();
+                    if network.seen_at.elapsed() >= NETWORK_CHECK {
+                        network.heard(local_addrs(port));
+                    }
                 }
                 let silent = heard_at.elapsed() > SILENT_AFTER;
                 if link.silent.swap(silent, Ordering::Relaxed) != silent {
@@ -711,11 +724,12 @@ async fn receive(
                 }
                 // The peer follows the connecting side to a new address by itself (QUIC
                 // migration). The other side has to tell its new one.
-                if silent && way == Way::Direct && !hooks.connects {
-                    let now = local_addrs(port);
-                    if !now.is_empty() && now != our_addrs {
-                        return Err("own network changed".into());
-                    }
+                let limit = if hooks.connects { MOVE_LIMIT } else { SILENT_AFTER };
+                if way == Way::Direct
+                    && heard_at.elapsed() > limit
+                    && network.changed_to(&local_addrs(port))
+                {
+                    return Err("own network changed".into());
                 }
                 if stats_at.elapsed() >= STATS_PERIOD {
                     stats_at = Instant::now();
@@ -744,6 +758,33 @@ async fn receive(
             }
             e => Err(format!("path lost: {e}")),
         };
+    }
+}
+
+/// The addresses this device had while packets still arrived. A call may have changed networks
+/// before without losing its path, so those from its start say nothing.
+struct WorkingNetwork {
+    worked: Vec<SocketAddr>,
+    seen: Vec<SocketAddr>,
+    seen_at: Instant,
+}
+
+impl WorkingNetwork {
+    fn new(now: Vec<SocketAddr>) -> Self {
+        Self { worked: now.clone(), seen: now, seen_at: Instant::now() }
+    }
+
+    /// Packets have arrived since the last look. The change may have come after the last of them,
+    /// so only the addresses of the look before are known to have worked.
+    fn heard(&mut self, now: Vec<SocketAddr>) {
+        self.worked = std::mem::replace(&mut self.seen, now);
+        self.seen_at = Instant::now();
+    }
+
+    /// True when this device is on another network now. Without any network it is not: an attempt
+    /// needs one.
+    fn changed_to(&self, now: &[SocketAddr]) -> bool {
+        !now.is_empty() && now != self.worked
     }
 }
 
@@ -1213,6 +1254,23 @@ mod tests {
     }
 
     #[test]
+    fn a_network_change_is_measured_from_the_last_one_that_worked() {
+        let wifi: Vec<SocketAddr> = vec!["192.0.2.7:4000".parse().unwrap()];
+        let mobile: Vec<SocketAddr> = vec!["198.51.100.9:4000".parse().unwrap()];
+        let mut network = WorkingNetwork::new(mobile.clone());
+        // Moved to Wi-Fi and the path came along.
+        network.heard(wifi.clone());
+        network.heard(wifi.clone());
+        assert!(!network.changed_to(&wifi));
+        // Wi-Fi goes: back on the network of the call's start, which is a change all the same.
+        assert!(!network.changed_to(&[]));
+        assert!(network.changed_to(&mobile));
+        // The last packets arrived just before the change, and the look came just after it.
+        network.heard(mobile.clone());
+        assert!(network.changed_to(&mobile));
+    }
+
+    #[test]
     fn voice_datagram_carries_copies_that_fit() {
         let copies = [b"two".to_vec(), b"one".to_vec()];
         let all = [b"one".to_vec(), b"two".to_vec(), b"three".to_vec()];
@@ -1493,8 +1551,8 @@ mod tests {
         StdUdpSocket::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port()
     }
 
-    /// `near`: what the first side takes for the server.
-    fn relayed(name: &str, port: u16, near: u16) -> Relayed {
+    /// `near`: what the first side takes for the server. The second side starts `late`.
+    fn relayed(name: &str, port: u16, near: u16, late: Duration) -> Relayed {
         let relay = Arc::default();
         ghalbol_coord::addr::spawn(&[port], &relay);
         let tokens = [format!("{name}-a"), format!("{name}-b")];
@@ -1529,7 +1587,10 @@ mod tests {
                 allowed: Box::new(|| false),
                 peer_ended: Box::new(|| {}),
             };
-            tokio::spawn(run(hooks))
+            tokio::spawn(async move {
+                tokio::time::sleep(late * i as u32).await;
+                run(hooks).await;
+            })
         });
         Relayed { calls, signals, got, ended, sides: sides.into(), place, _tickets: held }
     }
@@ -1565,7 +1626,8 @@ mod tests {
     #[tokio::test(flavor = "multi_thread")]
     async fn a_hidden_call_runs_through_the_server_and_names_no_address() {
         let port = free_port();
-        let mut call = relayed("relay-1", port, port);
+        // The first side's offer comes before the second is there.
+        let mut call = relayed("relay-1", port, port, Duration::from_millis(500));
         within(8, "both linked", || call.calls.iter().all(|c| has_link(c))).await;
         assert!(!is_direct(&call.calls[0]), "the screen must not say that it is direct");
         call.voice_arrives(0, 3).await;
@@ -1612,7 +1674,7 @@ mod tests {
                 }
             }
         });
-        let call = relayed("relay-2", port, near);
+        let call = relayed("relay-2", port, near, Duration::ZERO);
         within(8, "both linked", || call.calls.iter().all(|c| has_link(c))).await;
         call.voice_arrives(1, 3).await;
         let offers = call.signals.lock().unwrap().len();

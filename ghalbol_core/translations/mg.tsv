@@ -97,6 +97,7 @@ hide	Afeno
 unlock_with_biometrics	Sokafy amin'ny dian-tanana na tarehy
 forgot_password	Hadino ny teny miafina?
 delete_identity	Fafao ny famantarana amin'ity fitaovana ity
+delete_identity_warning	Mamafa ny famantaranao amin'ity fitaovana ity izany. Raha tsy misy ny lakile manokana sy ny algorithm-ny dia tsy ho azo sokafana intsony mandrakizay ny hafatrao sy ny mpifandray aminao. Tehirizo aloha ny lakile sy ny algorithm.
 import_keystore_backup	Hampiditra tahirin'ny fitahirizan-dakile
 import_backup_body	Apetaho manontolo ny JSON an'ny fitahirizan-dakile (ilay rakitra voatahiry hoe ghalbol-keystore.json). Ampiasao ilay teny miafin'ny app ampidirinao eo amin'ny efijery fanokafana.
 import	Ampidiro
@@ -305,7 +306,6 @@ msg_saved_to	Voatahiry ao amin'ny {path}
 msg_saved_to_downloads_as	Voatahiry ao amin'ny Downloads ho {name}
 msg_could_not_save_attachment	Tsy azo notehirizina ny rakitra miaraka: {error}
 msg_attachment_missing	Tsy hita ny rakitra miaraka
-msg_attachment_too_large_to_save	Lehibe loatra ny rakitra miaraka ka tsy azo tehirizina
 msg_attachment_too_large	Lehibe loatra ny rakitra miaraka.
 msg_attachment_empty	Foana ny rakitra miaraka.
 msg_attachment_offer_expired	Lany daty ny rakitra miaraka natolotra.
@@ -386,6 +386,36 @@ msg_call_video	Antso an-tsary
 msg_call_missed_voice	Antso am-peo tsy voaray
 msg_call_missed_video	Antso an-tsary tsy voaray
 msg_call_cancelled	{kind} · nofoanana
+msg_call_no_answer	{kind} · tsy nisy valiny
+msg_call_declined	{kind} · nolavina
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Androany
+day_yesterday	Omaly
+
+# ——— Options for a message ———
+reply	Hamaly
+copy	Adikao
+edit	Hanova
+edited	Novaina
+not_signed	Tsy misy sonia
+pin	Apetaho
+unpin	Esory ny petaka
+delete_for_me	Fafao ho ahy
+delete_for_everyone	Fafao ho an'ny rehetra
+msg_preview_deleted	Voafafa ity hafatra ity
+saved_not_encrypted	Tsy voafehy miafina ny dika voatahiry.
 hide_address	Afeno ny adiresiko
 hide_address_warning	Mamono ny antso mivantana (p2p) ity. Mandalo amin'ny mpizaranay ny antso, ka mety ho miadana kokoa. Mijanona ho voafehy miafina izy ireo.
+
+# ——— Terms, help, reports ———
+terms_agree	Raha manohy ianao, dia manaiky ny fepetra fampiasana sy ny politikan'ny tsiambaratelo.
+terms	Fepetra fampiasana
+privacy	Politikan'ny tsiambaratelo
+help	Fanampiana
+licences	Lisansa loharano misokatra
+report	Hitatitra
+report_body	Soraty amin'ny {email} izay nitranga. Azonao sakanana koa io olona io.
+problem_nav	Nisy olana ny Ghal Bol — mandefasa tatitra
+problem_body	Milaza ny toerana nahatapaka ny app ny tatitra. Tsy misy hafatra, anarana na lakile ao.

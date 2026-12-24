@@ -97,6 +97,7 @@ hide	Ocultar
 unlock_with_biometrics	Desbloquear con biometría
 forgot_password	Esqueciches o contrasinal?
 delete_identity	Eliminar a identidade deste dispositivo
+delete_identity_warning	Isto elimina a túa identidade deste dispositivo. Sen a túa chave privada e o seu algoritmo, as túas mensaxes e contactos non se poderán abrir nunca máis. Garda primeiro a chave e o algoritmo.
 import_keystore_backup	Importar copia do almacén de chaves
 import_backup_body	Pega o JSON completo do almacén de chaves (o ficheiro gardado como ghalbol-keystore.json). Usa o mesmo contrasinal da app que escribes na pantalla de desbloqueo.
 import	Importar
@@ -305,7 +306,6 @@ msg_saved_to	Gardado en {path}
 msg_saved_to_downloads_as	Gardado en Descargas como {name}
 msg_could_not_save_attachment	Non se puido gardar o anexo: {error}
 msg_attachment_missing	Falta o ficheiro anexo
-msg_attachment_too_large_to_save	O ficheiro anexo é demasiado grande para gardalo
 msg_attachment_too_large	O ficheiro anexo é demasiado grande.
 msg_attachment_empty	O anexo está baleiro.
 msg_attachment_offer_expired	O anexo xa non está dispoñible (caducou).
@@ -386,6 +386,36 @@ msg_call_video	Videochamada
 msg_call_missed_voice	Chamada de voz perdida
 msg_call_missed_video	Videochamada perdida
 msg_call_cancelled	{kind} · cancelada
+msg_call_no_answer	{kind} · sen resposta
+msg_call_declined	{kind} · rexeitada
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Hoxe
+day_yesterday	Onte
+
+# ——— Options for a message ———
+reply	Responder
+copy	Copiar
+edit	Editar
+edited	Editado
+not_signed	Sen sinatura
+pin	Fixar
+unpin	Deixar de fixar
+delete_for_me	Eliminar para min
+delete_for_everyone	Eliminar para todos
+msg_preview_deleted	Eliminouse esta mensaxe
+saved_not_encrypted	A copia gardada non está cifrada.
 hide_address	Agochar o meu enderezo
 hide_address_warning	Isto desactiva as chamadas directas (p2p). As chamadas pasan polo noso servidor e poden ser máis lentas. Seguen cifradas.
+
+# ——— Terms, help, reports ———
+terms_agree	Ao continuar, aceptas as condicións de uso e a política de privacidade.
+terms	Condicións de uso
+privacy	Política de privacidade
+help	Axuda
+licences	Licenzas de código aberto
+report	Denunciar
+report_body	Escribe a {email} que pasou. Tamén podes bloquear esta persoa.
+problem_nav	Ghal Bol tivo un problema: enviar un informe
+problem_body	O informe di onde fallou a aplicación. Non contén mensaxes, nomes nin chaves.

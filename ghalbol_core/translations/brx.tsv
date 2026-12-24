@@ -97,6 +97,7 @@ hide	दोबथि
 unlock_with_biometrics	बायअमेट्रिकजों खुलि हो
 forgot_password	पासवार्ड बावगारबाय?
 delete_identity	बे डिभाइसनि सिनायथि बोखार
+delete_identity_warning	बेयो बे डिभाइसनिफ्राय नोंनि सिनायथिखौ बोखारगोन। नोंनि प्राइभेट कि आरो बेनि एलगरिदम गैयाब्ला नोंनि खौरां आरो कन्टेक्टफोरखौ माब्लाबाबो खुलिनो हानाय नङा। सिगां कि आरो एलगरिदमखौ थिना दोन।
 import_keystore_backup	कीस्टर ब्याकआप लाबो
 import_backup_body	आबुं कीस्टर JSON (ghalbol-keystore.json मुंआव थिना दोननाय फाइलखौ) फजं। खुलि होनाय स्क्रिनआव लिरनाय एप पासवार्डखौनो बाहाय।
 import	लाबो
@@ -305,7 +306,6 @@ msg_saved_to	{path} आव थिना दोनबाय
 msg_saved_to_downloads_as	डाउनल'डस आव {name} मुंआव थिना दोनबाय
 msg_could_not_save_attachment	फाइल थिना दोननो हायाखै: {error}
 msg_attachment_missing	फाइलआ गोमानाय
-msg_attachment_too_large_to_save	फाइलआ थिना दोननो जोबोद गेदेर
 msg_attachment_too_large	फाइलआ जोबोद गेदेर।
 msg_attachment_empty	फाइलआ लांदा।
 msg_attachment_offer_expired	फाइल लानायनि सम जोबबाय।
@@ -386,6 +386,36 @@ msg_call_video	भिडिअ कल
 msg_call_missed_voice	मोनाखै भइस कल
 msg_call_missed_video	मोनाखै भिडिअ कल
 msg_call_cancelled	{kind} · केन्सेल जाबाय
+msg_call_no_answer	{kind} · फिननाय गैया
+msg_call_declined	{kind} · नेवसिजाबाय
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	दिनै
+day_yesterday	मैया
+
+# ——— Options for a message ———
+reply	फिननाय हो
+copy	कपि खालाम
+edit	सुजुनाय खालाम
+edited	सुजुनाय
+not_signed	सनै गैयि
+pin	पिन खालाम
+unpin	पिन बोखार
+delete_for_me	आंनि थाखाय बोखार
+delete_for_everyone	गासैबोनि थाखाय बोखार
+msg_preview_deleted	बे खौराङा बोखारजाबाय
+saved_not_encrypted	थिना दोननाय कपिया एनक्रिप्ट नङा।
 hide_address	आंनि ठिकाना एरसो
 hide_address_warning	बेयो थोंजों (p2p) कलखौ बन्द खालामो। कलफोरा जोंनि सार्भारजों थाङो, बेनिखायनो लासै जानो हागौ। बेफोरा एनक्रिप्ट खालामनायैनो थायो।
+
+# ——— Terms, help, reports ———
+terms_agree	सिगाङाव थांनाय जों नों बाहायनायनि रादाइ आरो गुमुरथि नेमखौ मानियो।
+terms	बाहायनायनि रादाइ
+privacy	गुमुरथि नेम
+help	मदद
+licences	उदां फुंखानि लाइसेन्स
+report	दाय हर
+report_body	मा जाखो बेखौ {email} आव लिर। नों बे मानसिखौ ब्लक खालामनो बो हागोन।
+problem_nav	Ghal Bol आव जेंना जादोंमोन — रिपर्ट हर
+problem_body	एपआ बबेयाव फेल जाखो बेखौ रिपर्टआ बुङो। बेयाव खौरां, मुं एबा कि गैया।

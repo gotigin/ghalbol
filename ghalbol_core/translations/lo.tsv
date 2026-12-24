@@ -97,6 +97,7 @@ hide	ເຊື່ອງ
 unlock_with_biometrics	ປົດ​ລັອກ​ດ້ວຍ​ຊີວະມິຕິ
 forgot_password	ລືມ​ລະຫັດຜ່ານ?
 delete_identity	ລຶບ​ຕົວຕົນ​ໃນ​ອຸປະກອນ​ນີ້
+delete_identity_warning	ນີ້​ຈະ​ລຶບ​ຕົວຕົນ​ຂອງ​ທ່ານ​ອອກ​ຈາກ​ອຸປະກອນ​ນີ້. ຖ້າ​ບໍ່​ມີ​ກະແຈ​ສ່ວນຕົວ ແລະ ອັລກໍຣິທຶມ​ຂອງ​ມັນ ຂໍ້ຄວາມ ແລະ ລາຍຊື່​ຕິດຕໍ່​ຂອງ​ທ່ານ​ຈະ​ເປີດ​ບໍ່​ໄດ້​ອີກ​ເລີຍ. ບັນທຶກ​ກະແຈ ແລະ ອັລກໍຣິທຶມ​ໄວ້​ກ່ອນ.
 import_keystore_backup	ນຳເຂົ້າ​ຂໍ້ມູນ​ສຳຮອງ​ບ່ອນ​ເກັບ​ກະແຈ
 import_backup_body	ວາງ JSON ບ່ອນ​ເກັບ​ກະແຈ​ທັງໝົດ (ໄຟລ໌​ທີ່​ບັນທຶກ​ໄວ້​ຊື່ ghalbol-keystore.json) ໃຊ້​ລະຫັດຜ່ານ​ແອັບ​ດຽວ​ກັບ​ທີ່​ໃສ່​ໃນ​ໜ້າ​ປົດ​ລັອກ
 import	ນຳເຂົ້າ
@@ -305,7 +306,6 @@ msg_saved_to	ບັນທຶກ​ໄວ້​ທີ່ {path}
 msg_saved_to_downloads_as	ບັນທຶກ​ລົງ​ດາວໂຫຼດ​ເປັນ {name}
 msg_could_not_save_attachment	ບໍ່​ສາມາດ​ບັນທຶກ​ໄຟລ໌​ແນບ​ໄດ້: {error}
 msg_attachment_missing	ບໍ່​ພົບ​ໄຟລ໌​ແນບ
-msg_attachment_too_large_to_save	ໄຟລ໌​ແນບ​ໃຫຍ່​ເກີນ​ກວ່າ​ຈະ​ບັນທຶກ​ໄດ້
 msg_attachment_too_large	ໄຟລ໌​ແນບ​ໃຫຍ່​ເກີນ​ໄປ
 msg_attachment_empty	ໄຟລ໌​ແນບ​ຫວ່າງ​ເປົ່າ
 msg_attachment_offer_expired	ໄຟລ໌​ແນບ​ໝົດ​ອາຍຸ​ແລ້ວ
@@ -386,6 +386,36 @@ msg_call_video	ໂທ​ວິດີໂອ
 msg_call_missed_voice	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ (ໂທ​ດ້ວຍ​ສຽງ)
 msg_call_missed_video	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ (ໂທ​ວິດີໂອ)
 msg_call_cancelled	{kind} · ຍົກເລີກ​ແລ້ວ
+msg_call_no_answer	{kind} · ບໍ່​ມີ​ຄົນ​ຮັບ
+msg_call_declined	{kind} · ຖືກ​ປະຕິເສດ
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	ມື້ນີ້
+day_yesterday	ມື້ວານນີ້
+
+# ——— Options for a message ———
+reply	ຕອບ
+copy	ສຳເນົາ
+edit	ແກ້ໄຂ
+edited	ແກ້ໄຂແລ້ວ
+not_signed	ບໍ່ມີລາຍເຊັນ
+pin	ປັກໝຸດ
+unpin	ຖອນໝຸດ
+delete_for_me	ລຶບ​ສຳລັບ​ຂ້ອຍ
+delete_for_everyone	ລຶບ​ສຳລັບ​ທຸກ​ຄົນ
+msg_preview_deleted	ຂໍ້ຄວາມ​ນີ້​ຖືກ​ລຶບ​ແລ້ວ
+saved_not_encrypted	ສຳເນົາ​ທີ່​ບັນທຶກ​ໄວ້​ບໍ່​ໄດ້​ເຂົ້າ​ລະຫັດ.
 hide_address	ເຊື່ອງທີ່ຢູ່ຂອງຂ້ອຍ
 hide_address_warning	ນີ້ຈະປິດການໂທໂດຍກົງ (p2p). ການໂທຜ່ານເຊີບເວີຂອງພວກເຮົາ ຈຶ່ງອາດຊ້າລົງ. ການໂທຍັງຖືກເຂົ້າລະຫັດຢູ່.
+
+# ——— Terms, help, reports ———
+terms_agree	ເມື່ອດຳເນີນການຕໍ່ ທ່ານຍອມຮັບເງື່ອນໄຂການນຳໃຊ້ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ.
+terms	ເງື່ອນໄຂການນຳໃຊ້
+privacy	ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ
+help	ຊ່ວຍເຫຼືອ
+licences	ໃບອະນຸຍາດໂອເພນຊອດ
+report	ລາຍງານ
+report_body	ຂຽນຫາ {email} ວ່າເກີດຫຍັງຂຶ້ນ. ທ່ານຍັງສາມາດບລັອກຄົນນີ້ໄດ້.
+problem_nav	Ghal Bol ມີບັນຫາ — ສົ່ງລາຍງານ
+problem_body	ລາຍງານບອກວ່າແອັບຂັດຂ້ອງຢູ່ບ່ອນໃດ. ບໍ່ມີຂໍ້ຄວາມ, ຊື່ ຫຼື ກະແຈ.

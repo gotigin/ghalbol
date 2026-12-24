@@ -185,6 +185,7 @@ One-time: `npm i -g firebase-tools && firebase login`.
 | `/connect/<public-key-hex>` | Invite handoff (`ghalbol://`, copy links) |
 | `/privacy` | Privacy (mirrors `docs/PRIVACY_POLICY.md`) |
 | `/terms` | Terms (`docs/legal/TERMS.md`) |
+| `/licences` | Open-source licences; the text file is copied from the app's resources |
 | `/support` | Support (`docs/legal/SUPPORT.md`) |
 | `/data-deletion` | Data deletion (`docs/legal/DATA_DELETION.md`) |
 | `/cancellation` | No website subscription; store / local uninstall |

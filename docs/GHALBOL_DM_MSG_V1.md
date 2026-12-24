@@ -78,6 +78,69 @@ Inner JSON `{"text":"…"}` is AES-256-GCM via `ghalbol_core::symmetric_seal`. A
 
 **Transport hello:** on stream open each node sends one signed `transport_kem_hello` frame. It tells the peer that this side is ready, and the peer flushes what it had queued. The transport key itself comes from the handshake proof; it is new at every start of the app and never stored. Payload confidentiality is decoupled from identity **private** keys (identity wires still bind HKDF `info`).
 
+### Messages about a message
+
+A reply, a reaction, an edit, a pin and a deletion are normal **`text`** messages. Their sealed inner JSON has one
+more field, so no server and no one on the network can see what they are:
+
+```json
+{ "text": "👍", "about": { "kind": "react", "id": "<message id>" } }
+```
+
+| `kind` | `text` | Effect |
+|--------|--------|--------|
+| `reply` | the answer | Shown with a quote of the message `id`. |
+| `react` | one emoji, empty to take it back | The latest one of each person stands on the message. |
+| `edit` | the new version | Shown in place of the text of `id`; every earlier version stays and both people can open it. |
+| `delete` | empty | Erases the text, voice or file of `id` on both devices, with all its versions. |
+| `pin` | `📌` | `id` is the pinned message of the chat; the latest pin wins. |
+| `unpin` | empty | Takes the pin of `id` away. |
+
+- They are queued, resent, acknowledged and deduplicated exactly like any text.
+- `edit` counts only for a **text of the same sender**. The versions are ordered by the sender's time, the
+  tick shows how far the newest one got, and a new version is neither unread nor notified.
+- `delete` counts only for a message **of the same sender**, and works when it arrives before the message.
+  The row stays with its id and no content, so a resent original does not come back, nor does an edit.
+- Only a reply counts as unread, changes the chat list or notifies.
+- A version that does not know `about` shows a reply, a reaction or a pin as plain text and drops an empty one.
+  An unknown `kind` reads as a plain message: a version without `edit` shows the new text as one more message.
+- Deleting for oneself sends nothing: the row is emptied and hidden on this device only.
+
+Code: `ghalbol_core/src/chat_about.rs`.
+
+### Lasting signature
+
+The envelope signature covers a sealed package that cannot be checked again once it was opened. So the sender
+also signs **the message itself**. Text, voice and attachments, on the mailbox and on the local network, carry
+that signature inside the sealed inner JSON, where no server sees it:
+
+```json
+{ "text": "at one", "about": { "kind": "edit", "id": "…" }, "proof": { "at_ms": 1766588400000, "sig": "<hex>" } }
+```
+
+`sig` is an identity signature ([MULTI_ALGO.md](MULTI_ALGO.md)) over these fields in this order, each as UTF-8
+with its length in front (8 bytes, big-endian):
+
+1. `ghalbol:message:v1`
+2. sender identity wire, recipient identity wire, message id, `at_ms` (decimal)
+3. `text`, about kind, about id (both empty without `about`), the text; **or**
+   `voice`, SHA-256 of the Opus blob (hex), `duration_ms`; **or**
+   `file`, SHA-256 of the file (hex), file name, MIME type, size
+
+- A signature therefore fits one message, one sender, one recipient and one time. It is no use in another chat.
+- `at_ms` is when the message was written, by the sender's clock: the `created_at_ms` of the sender's row. An upload
+  may come later. The versions of an edited message are ordered by it.
+- The receiver checks it on arrival. **One that does not fit is refused** like a damaged envelope. A message without
+  one is accepted, because earlier versions send none, and earlier versions ignore the field.
+- Both devices keep it in the transcript row (`proof`, for voice and files with the SHA-256), so anyone with the two
+  public keys can check it later: `message_proof::row_is_proven`. Every edit is a row with a signature of its own.
+- Once a message with a signature came from somebody, a later one from them without it is marked **Not signed**.
+- **Deleting** a message erases its signature and hash with it, in every version: either would let someone
+  test guesses of what a short text said. The signature of the deletion itself stays.
+- A new field that changes what a message means must be signed too, under a new label.
+
+Code: `ghalbol_core/src/message_proof.rs`.
+
 ### Voice messages
 
 `kind: voice` uses the same signed envelope, transport KEM v2 seal, outbox retry, transcript patch, and `ack_received` / `ack_read` authority as native-connect text. The sealed inner JSON carries one Opus voice-note payload and metadata such as `duration_ms`, `sample_rate_hz`, and `channels`; poll/transcript rows expose only playback metadata (`msg_kind: "voice"`, `duration_ms`, `audio_path` / `local_path`) after native persists the local audio file.

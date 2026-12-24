@@ -91,6 +91,7 @@ hide	ದೆಂಗಾಲೆ
 unlock_with_biometrics	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ಡ್ದ್ ಅನ್‌ಲಾಕ್
 forgot_password	ಪಾಸ್‌ವರ್ಡ್ ಮರತ್ತರೆ?
 delete_identity	ಈ ಸಾಧನೊಡ್ದ್ ಗುರುತುನ್ ಡಿಲೀಟ್ ಮಲ್ಪುಲೆ
+delete_identity_warning	ಉಂದು ಈ ಸಾಧನೊಡ್ದ್ ಈರೆನ ಗುರುತುನ್ ಡಿಲೀಟ್ ಮಲ್ಪುಂಡು. ಖಾಸಗಿ ಕೀ ಬೊಕ್ಕ ಅಯಿತ ಅಲ್ಗಾರಿದಮ್ ಇಜ್ಜಾಂಡ ಈರೆನ ಸಂದೇಶೊಲು ಬೊಕ್ಕ ಸಂಪರ್ಕೊಲೆನ್ ನನ ಏಪಲಾ ತೆರಿಯರೆ ಆಪುಜಿ. ಸುರುಕು ಕೀ ಬೊಕ್ಕ ಅಲ್ಗಾರಿದಮ್ ಒರಿಪಾಲೆ.
 import_keystore_backup	ಕೀಸ್ಟೋರ್ ಬ್ಯಾಕಪ್ ಆಮದು
 import_backup_body	ಪೂರ್ತಿ ಕೀಸ್ಟೋರ್ JSON ನ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ (ghalbol-keystore.json ಪಂಡ್ದ್ ಸೇವ್ ಆಯಿನ ಫೈಲ್). ಅನ್‌ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ಡ್ ಟೈಪ್ ಮಲ್ಪುನ ಅವ್ವೇ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಉಪಯೋಗ ಮಲ್ಪುಲೆ.
 import	ಆಮದು
@@ -287,7 +288,6 @@ msg_saved_to	{path} ಡ್ ಸೇವ್ ಆಂಡ್
 msg_saved_to_downloads_as	ಡೌನ್‌ಲೋಡ್ಸ್‌ಡ್ {name} ಪಂಡ್ದ್ ಸೇವ್ ಆಂಡ್
 msg_could_not_save_attachment	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಸೇವ್ ಆಯಿಜಿ: {error}
 msg_attachment_missing	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಫೈಲ್ ತಿಕ್ಕೊಂದಿಜ್ಜಿ
-msg_attachment_too_large_to_save	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಫೈಲ್ ಸೇವ್ ಮಲ್ಪೆರೆ ಮಸ್ತ್ ಮಲ್ಲ ಉಂಡು
 msg_attachment_too_large	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಫೈಲ್ ಮಸ್ತ್ ಮಲ್ಲ ಉಂಡು.
 msg_attachment_empty	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಖಾಲಿ ಉಂಡು.
 msg_attachment_offer_expired	ಈ ಫೈಲ್ ಪಡೆಯುನ ಸಮಯ ಮುಗಿಂಡ್.
@@ -366,6 +366,34 @@ msg_call_video	ವೀಡಿಯೊ ಕಾಲ್
 msg_call_missed_voice	ತಪ್ಪಿನ ವಾಯ್ಸ್ ಕಾಲ್
 msg_call_missed_video	ತಪ್ಪಿನ ವೀಡಿಯೊ ಕಾಲ್
 msg_call_cancelled	{kind} · ರದ್ದ್ ಆಂಡ್
+msg_call_no_answer	{kind} · ಉತ್ತರ ಇಜ್ಜಿ
+msg_call_declined	{kind} · ನಿರಾಕರಣೆ ಆಂಡ್
 msg_call_duration	{kind} · {time}
+day_today	ಇನಿ
+day_yesterday	ಕೋಡೆ
+
+# ——— Options for a message ———
+reply	ಉತ್ತರ ಕೊರ್ಲೆ
+copy	ಕಾಪಿ ಮಲ್ಪುಲೆ
+edit	ತಿದ್ದ್‌ಲೆ
+edited	ತಿದ್ದ್‌ದ್ಂಡ್
+not_signed	ಸಹಿ ಇಜ್ಜಿ
+pin	ಪಿನ್ ಮಲ್ಪುಲೆ
+unpin	ಪಿನ್ ದೆಪ್ಪುಲೆ
+delete_for_me	ಎಂಕ್ ಡಿಲೀಟ್ ಮಲ್ಪುಲೆ
+delete_for_everyone	ಮಾತೆರೆಗ್ಲಾ ಡಿಲೀಟ್ ಮಲ್ಪುಲೆ
+msg_preview_deleted	ಈ ಸಂದೇಶ ಡಿಲೀಟ್ ಆತ್ಂಡ್
+saved_not_encrypted	ಒರಿಪಾಯಿನ ಕಾಪಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆತ್‌ಜಿ.
 hide_address	ಎನ್ನ ವಿಳಾಸೊನು ದೆಂಗಾಲೆ
 hide_address_warning	ಉಂದು ನೇರ (p2p) ಕಾಲ್‌ಲೆನ್ ಬಂದ್ ಮಲ್ಪುಂಡು. ಕಾಲ್‌ಲು ಎಂಕ್ಲೆನ ಸರ್ವರ್‌ದ ಮೂಲಕ ಪೋಪುಂಡು, ಅಂಚಾದ್ ನಿಧಾನ ಆವೊಲಿ. ಅವು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆದೇ ಉಪ್ಪುಂಡು.
+
+# ——— Terms, help, reports ———
+terms_agree	ದುಂಬು ಪೋಯರೆ ನಿಕುಲು ಬಳಕೆದ ನಿಯಮೊಲೆನ್ ಬೊಕ್ಕ ಗೌಪ್ಯತಾ ನೀತಿನ್ ಒಪ್ಪುವರ್.
+terms	ಬಳಕೆದ ನಿಯಮೊಲು
+privacy	ಗೌಪ್ಯತಾ ನೀತಿ
+help	ಸಹಾಯ
+licences	ಓಪನ್ ಸೋರ್ಸ್ ಲೈಸೆನ್ಸ್‌ಲು
+report	ದೂರು ಕೊರ್ಲೆ
+report_body	ದಾನೆ ಆಂಡ್ ಪಂದ್ {email} ಗ್ ಬರೆಲೆ. ನಿಕುಲು ಈ ಜನನ್ ಬ್ಲಾಕ್‌ಲಾ ಮಲ್ಪೊಲಿ.
+problem_nav	Ghal Bol ಡ್ ಸಮಸ್ಯೆ ಆಂಡ್ — ವರದಿ ಕಡಪುಡುಲೆ
+problem_body	ಆ್ಯಪ್ ಓಲು ತಪ್ಪಾಂಡ್ ಪಂದ್ ವರದಿ ಪನ್ಪುಂಡು. ಅಯಿಟ್ ಸಂದೇಶೊ, ಪುದರ್ ಅತ್ತ್ಂಡ ಕೀ ಇಜ್ಜಿ.

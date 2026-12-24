@@ -5,6 +5,7 @@ use std::time::Duration;
 use crate::connect::new_msg_id_for_ffi;
 use crate::contacts_v1::is_valid_public_key_hex;
 use crate::dm_event_handler::active_app_namespace;
+use crate::message_proof::{Content, Proof};
 use crate::msg_v1::MsgKind;
 use crate::p2p::{OutboundCmd, native_log};
 use crate::session_runtime::unlocked_identity_clone;
@@ -28,80 +29,27 @@ fn existing_outbound_created_at_ms(recipient: &str, message_id: &str) -> Option<
     None
 }
 
-fn append_outbound_voice_transcript(
-    recipient: &str,
-    message_id: &str,
-    duration_ms: u32,
-    opus_blob: &[u8],
-) -> Option<String> {
-    let Some(ns) = active_app_namespace() else {
-        return None;
-    };
-    let conv_key = recipient.trim().to_string();
-    if !is_valid_public_key_hex(&conv_key) {
-        return None;
-    }
-    let created_at_ms =
-        existing_outbound_created_at_ms(&conv_key, message_id).unwrap_or_else(now_ms);
-    let preview = crate::voice_msg_v1::voice_preview(duration_ms);
-    let audio_path = match crate::voice_msg_v1::write_voice_audio_file(&ns, message_id, opus_blob) {
-        Ok(p) => Some(p),
-        Err(e) => {
-            native_log::warn(
-                "outbound",
-                format!("voice audio persist failed msg_id={message_id}: {e}"),
-            );
-            None
-        }
-    };
-    let line = crate::dm_transcript_store::StoredChatLine {
-        local_id: message_id.to_string(),
-        text: preview.clone(),
-        outgoing: true,
-        from: None,
-        message_id: Some(message_id.to_string()),
-        delivery: "pending".to_string(),
-        created_at_ms: Some(created_at_ms),
-        received_at_ms: None,
-        read_ack_sent: false,
-        played_ack_sent: false,
-        msg_kind: "voice".to_string(),
-        duration_ms: Some(duration_ms),
-        audio_path: audio_path.clone(),
-        file_name: None,
-        mime_type: Some("audio/opus".to_string()),
-        size_bytes: Some(opus_blob.len() as u64),
-        local_path: audio_path.clone(),
-    };
-    let _ = crate::dm_transcript_store::append_if_new(&ns, &conv_key, line);
-    let _ = crate::contacts_v1::record_thread_message_preview(
-        &ns,
-        &conv_key,
-        &preview,
-        false,
-        Some(now_ms()),
-    );
-    audio_path
-}
-
+/// Returns when the message was written, which is what its signature says.
 fn append_outbound_attachment_transcript(
     recipient: &str,
     message_id: &str,
     file_name: &str,
     mime_type: &str,
     size_bytes: u64,
+    sha256: &str,
     local_path: &str,
     preview: &str,
-) {
+) -> i64 {
     let Some(ns) = active_app_namespace() else {
-        return;
+        return now_ms();
     };
     let conv_key = recipient.trim().to_string();
     if !is_valid_public_key_hex(&conv_key) {
-        return;
+        return now_ms();
     }
     let created_at_ms =
         existing_outbound_created_at_ms(&conv_key, message_id).unwrap_or_else(now_ms);
+    let file = Content::File { sha256, name: file_name, mime: mime_type, size: size_bytes };
     let line = crate::dm_transcript_store::StoredChatLine {
         local_id: message_id.to_string(),
         text: preview.to_string(),
@@ -113,6 +61,8 @@ fn append_outbound_attachment_transcript(
         received_at_ms: None,
         read_ack_sent: false,
         played_ack_sent: false,
+        proof: Proof::for_own_row(&conv_key, message_id, created_at_ms, &file),
+        about: None,
         msg_kind: "attachment_offer".to_string(),
         duration_ms: None,
         audio_path: None,
@@ -129,6 +79,7 @@ fn append_outbound_attachment_transcript(
         false,
         Some(created_at_ms),
     );
+    created_at_ms
 }
 
 fn enqueue_send_text_dm(
@@ -242,7 +193,15 @@ fn enqueue_send_voice_dm(
             return json_err("cannot send DM to your own identity (scan the other device's QR)");
         }
     }
-    let _ = append_outbound_voice_transcript(&recipient_trim, &message_id, duration_ms, &opus_blob);
+    if let Some(ns) = active_app_namespace() {
+        crate::delivery_runtime::append_outbound_voice_transcript(
+            &ns,
+            &recipient_trim,
+            &message_id,
+            duration_ms,
+            &opus_blob,
+        );
+    }
     let out_tx = {
         let g = match p2p_mx().lock() {
             Ok(g) => g,
@@ -444,10 +403,10 @@ fn maybe_mirror_text_on_lan_fast_path(message_id: &str, recipient: &str, text: &
     );
 }
 
-pub fn p2p_send_text_dm(recipient: &str, text: &str) -> Value {
+pub fn p2p_send_text_dm(recipient: &str, text: &str, about: Option<&crate::chat_about::About>) -> Value {
     let message_id = new_msg_id_for_ffi();
     if crate::text_transport::delivery_primary_text() {
-        let result = crate::delivery_runtime::delivery_send_text_dm(recipient, text, &message_id);
+        let result = crate::delivery_runtime::delivery_send_text_dm(recipient, text, about, &message_id);
         maybe_mirror_text_on_lan_fast_path(&message_id, recipient, text);
         return result;
     }
@@ -455,6 +414,10 @@ pub fn p2p_send_text_dm(recipient: &str, text: &str) -> Value {
         return json_err(
             "GHALBOL_DELIVERY_URL not set — WAN text requires delivery server; peer not on LAN",
         );
+    }
+    if let Some(ns) = active_app_namespace() {
+        // The row keeps the signature, and the frame builder reads from it what the text is about.
+        crate::delivery_runtime::append_outbound_transcript(&ns, recipient, &message_id, text, about);
     }
     enqueue_send_text_dm(message_id, recipient.to_string(), text.to_string(), false)
 }
@@ -525,12 +488,13 @@ pub fn p2p_send_attachment(recipient: &str, config: &Value) -> Value {
     ) {
         Ok(inner) => {
             let preview = crate::attach_v1::attachment_preview(&inner.file_name);
-            append_outbound_attachment_transcript(
+            let written_at_ms = append_outbound_attachment_transcript(
                 recipient,
                 &message_id,
                 &inner.file_name,
                 &inner.mime_type,
                 inner.size_plaintext,
+                &inner.sha256_plaintext,
                 file_path,
                 &preview,
             );
@@ -543,6 +507,7 @@ pub fn p2p_send_attachment(recipient: &str, config: &Value) -> Value {
                     recipient,
                     inner,
                     &message_id,
+                    written_at_ms,
                 );
                 maybe_mirror_attachment_on_lan_fast_path(
                     &message_id,
@@ -594,6 +559,7 @@ pub fn p2p_send_attachment(recipient: &str, config: &Value) -> Value {
                 &staged.file_name,
                 &staged.mime_type,
                 staged.size_plaintext,
+                &staged.sha256_plaintext,
                 file_path,
                 &staged.preview,
             );

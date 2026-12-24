@@ -97,6 +97,7 @@ hide	ꯂꯣꯠꯎ
 unlock_with_biometrics	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛꯅ ꯍꯥꯡꯗꯣꯛꯎ
 forgot_password	ꯄꯥꯁꯋꯥꯔꯗ ꯀꯥꯎꯈ꯭ꯔꯕꯔꯥ?
 delete_identity	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯃꯁꯛ ꯂꯧꯊꯣꯛꯎ
+delete_identity_warning	ꯃꯁꯤꯅ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛ ꯂꯧꯊꯣꯛꯀꯅꯤ꯫ ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ ꯑꯃꯁꯨꯡ ꯃꯁꯤꯒꯤ ꯑꯦꯂꯒꯣꯔꯤꯊꯝ ꯌꯥꯎꯗꯅ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯎꯖꯦꯜ ꯑꯃꯁꯨꯡ ꯀꯟꯇꯦꯛꯁꯤꯡ ꯑꯃꯨꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯌꯥꯔꯣꯏ꯫ ꯍꯥꯟꯅ ꯀꯤ ꯑꯃꯁꯨꯡ ꯑꯦꯂꯒꯣꯔꯤꯊꯝ ꯊꯝꯕꯤꯌꯨ꯫
 import_keystore_backup	ꯀꯤꯁ꯭ꯇꯣꯔ ꯕꯦꯛꯑꯞ ꯏꯝꯄꯣꯔꯠ ꯇꯧ
 import_backup_body	ꯀꯤꯁ꯭ꯇꯣꯔ JSON ꯄꯨꯝꯅꯃꯛ (ghalbol-keystore.json ꯍꯥꯌꯅ ꯊꯃꯈꯤꯕ ꯐꯥꯏꯜ ꯑꯗꯨ) ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫ ꯍꯥꯡꯗꯣꯛꯄꯒꯤ ꯁ꯭ꯀ꯭ꯔꯤꯟꯗ ꯏꯕ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯗꯨꯃꯛ ꯁꯤꯖꯤꯟꯅꯕꯤꯌꯨ꯫
 import	ꯏꯝꯄꯣꯔꯠ
@@ -305,7 +306,6 @@ msg_saved_to	{path} ꯗ ꯊꯃꯂꯦ
 msg_saved_to_downloads_as	ꯗꯥꯎꯅꯂꯣꯗꯁꯇ {name} ꯍꯥꯌꯅ ꯊꯃꯂꯦ
 msg_could_not_save_attachment	ꯐꯥꯏꯜ ꯊꯝꯕ ꯉꯃꯈꯤꯗꯦ: {error}
 msg_attachment_missing	ꯐꯥꯏꯜ ꯃꯥꯡꯈ꯭ꯔꯦ
-msg_attachment_too_large_to_save	ꯐꯥꯏꯜ ꯑꯁꯤ ꯊꯝꯅꯕ ꯌꯥꯝꯅ ꯆꯥꯎꯏ
 msg_attachment_too_large	ꯐꯥꯏꯜ ꯑꯁꯤ ꯌꯥꯝꯅ ꯆꯥꯎꯏ꯫
 msg_attachment_empty	ꯐꯥꯏꯜ ꯑꯍꯥꯡꯕ ꯑꯣꯏꯔꯤ꯫
 msg_attachment_offer_expired	ꯐꯥꯏꯜ ꯂꯧꯕ ꯌꯥꯕꯒꯤ ꯃꯇꯝ ꯂꯣꯏꯔꯦ꯫
@@ -386,6 +386,36 @@ msg_call_video	ꯚꯤꯗꯤꯑꯣ ꯀꯣꯜ
 msg_call_missed_voice	ꯂꯧꯗꯕ ꯚꯣꯏꯁ ꯀꯣꯜ
 msg_call_missed_video	ꯂꯧꯗꯕ ꯚꯤꯗꯤꯑꯣ ꯀꯣꯜ
 msg_call_cancelled	{kind} · ꯀꯦꯟꯁꯦꯜ ꯇꯧꯔꯦ
+msg_call_no_answer	{kind} · ꯄꯥꯎꯈꯨꯝ ꯂꯩꯇꯦ
+msg_call_declined	{kind} · ꯌꯥꯈꯤꯗꯦ
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	ꯉꯁꯤ
+day_yesterday	ꯉꯔꯥꯡ
+
+# ——— Options for a message ———
+reply	ꯄꯥꯎꯈꯨꯝ ꯄꯤꯌꯨ
+copy	ꯀꯣꯄꯤ ꯇꯧ
+edit	ꯁꯦꯝꯗꯣꯛꯎ
+edited	ꯁꯦꯝꯗꯣꯛꯂꯦ
+not_signed	ꯈꯨꯠꯌꯦꯛ ꯄꯤꯗꯕ
+pin	ꯄꯤꯟ ꯇꯧ
+unpin	ꯄꯤꯟ ꯂꯧꯊꯣꯛꯎ
+delete_for_me	ꯑꯩꯒꯤꯗꯃꯛ ꯃꯨꯠꯊꯠꯎ
+delete_for_everyone	ꯄꯨꯝꯅꯃꯛꯀꯤꯗꯃꯛ ꯃꯨꯠꯊꯠꯎ
+msg_preview_deleted	ꯃꯦꯁꯦꯖ ꯑꯁꯤ ꯃꯨꯠꯊꯠꯈ꯭ꯔꯦ
+saved_not_encrypted	ꯁꯦꯚ ꯇꯧꯔꯕ ꯀꯣꯄꯤ ꯑꯁꯤ ꯏꯟꯀ꯭ꯔꯤꯞꯇ ꯇꯧꯗꯦ꯫
 hide_address	ꯑꯩꯒꯤ ꯂꯩꯐꯝ ꯂꯣꯠꯂꯨ
 hide_address_warning	ꯃꯁꯤꯅ ꯗꯥꯏꯔꯦꯛꯠ (p2p) ꯀꯣꯜꯁꯤꯡ ꯊꯤꯡꯏ꯫ ꯀꯣꯜꯁꯤꯡ ꯑꯩꯈꯣꯏꯒꯤ ꯁꯔꯚꯔꯗꯒꯤ ꯆꯠꯂꯤ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯇꯞꯄ ꯌꯥꯏ꯫ ꯃꯈꯣꯏ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯒ ꯂꯩꯔꯤ꯫
+
+# ——— Terms, help, reports ———
+terms_agree	ꯃꯈꯥ ꯆꯠꯊꯕꯗ ꯅꯍꯥꯛꯅ ꯁꯤꯖꯤꯟꯅꯕꯒꯤ ꯀꯟꯗꯤꯁꯟ ꯑꯃꯁꯨꯡ ꯄ꯭ꯔꯥꯏꯚꯦꯁꯤ ꯄꯣꯂꯤꯁꯤ ꯌꯥꯔꯦ꯫
+terms	ꯁꯤꯖꯤꯟꯅꯕꯒꯤ ꯀꯟꯗꯤꯁꯟ
+privacy	ꯄ꯭ꯔꯥꯏꯚꯦꯁꯤ ꯄꯣꯂꯤꯁꯤ
+help	ꯃꯇꯦꯡ
+licences	ꯑꯣꯄꯟ ꯁꯣꯔꯁ ꯂꯥꯏꯁꯦꯟꯁ
+report	ꯔꯤꯄꯣꯔꯠ ꯇꯧ
+report_body	ꯀꯔꯤ ꯊꯣꯛꯈꯤꯕꯒꯦ {email} ꯗ ꯏꯕꯤꯌꯨ꯫ ꯃꯤ ꯑꯁꯤ ꯕ꯭ꯂꯣꯛꯁꯨ ꯇꯧꯕ ꯌꯥꯏ꯫
+problem_nav	Ghal Bol ꯗ ꯑꯋꯥꯕ ꯊꯣꯛꯈꯤ — ꯔꯤꯄꯣꯔꯠ ꯊꯥꯎ
+problem_body	ꯑꯦꯞ ꯑꯁꯤ ꯀꯗꯥꯏꯗ ꯁꯣꯏꯈꯤꯕꯒꯦ ꯔꯤꯄꯣꯔꯠꯅ ꯍꯥꯏ꯫ ꯃꯁꯤꯗ ꯃꯦꯁꯦꯖ, ꯃꯃꯤꯡ ꯅꯠꯇ꯭ꯔꯒ ꯀꯤ ꯌꯥꯎꯗꯦ꯫

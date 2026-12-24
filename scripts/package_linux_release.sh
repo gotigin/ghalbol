@@ -16,11 +16,14 @@ source "$ROOT/scripts/desktop-resources.sh"
 source "$ROOT/scripts/desktop-ids.sh"
 source "$ROOT/scripts/stage-desktop-package.sh"
 source "$ROOT/scripts/cargo-target-dir.sh"
+source "$ROOT/scripts/makepad-rtl-patch.sh"
 
 load_ghalbol_env production
 makepad_enable_package_dir
 export RUSTFLAGS="${RUSTFLAGS:--D warnings}"
 
+"$ROOT/scripts/third_party_licences.py" --check
+ensure_makepad_rtl_patch --release
 cargo build -p ghalbol_app --release
 
 STAGE="$(mktemp -d)"

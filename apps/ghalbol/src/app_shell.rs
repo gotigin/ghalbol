@@ -99,14 +99,20 @@ impl App {
         let exists = host::keystore_exists(&self.namespace);
         // The private key opens the identity on this device when the password is forgotten.
         let by_key = exists && self.use_key;
-        let primary = i18n::tr(if exists {
+        // Deleting asks first: the private key must be saved, or nothing opens again.
+        let deleting = exists && self.confirm_delete;
+        let primary = i18n::tr(if deleting {
+            "nav_show_key"
+        } else if exists {
             "unlock"
         } else if self.create_new {
             "create_identity"
         } else {
             "import_identity"
         });
-        let hint = i18n::tr(if exists && !by_key {
+        let hint = i18n::tr(if deleting {
+            "delete_identity_warning"
+        } else if exists && !by_key {
             "hint_unlock_long"
         } else if self.create_new && !by_key {
             "hint_create"
@@ -118,7 +124,7 @@ impl App {
         } else {
             format!("{hint}\n\n{}", i18n::tr("msg_password_advice"))
         };
-        let mode = i18n::tr(if by_key {
+        let mode = i18n::tr(if by_key || deleting {
             "back"
         } else if exists {
             "forgot_password"
@@ -135,7 +141,7 @@ impl App {
         let password_hint = i18n::tr(if by_key { "new_password" } else { "password_hint" });
         #[cfg(target_os = "android")]
         let show_biometric =
-            exists && !by_key && host::biometric_unlock_available(&self.namespace) && !self.ui_locked;
+            exists && !by_key && !deleting && host::biometric_unlock_available(&self.namespace) && !self.ui_locked;
         #[cfg(not(target_os = "android"))]
         let show_biometric = false;
         let algo_line = if show_algo {
@@ -154,6 +160,7 @@ impl App {
             ui.algo_row.set_visible(#(show_algo))
             ui.delete_button.set_visible(#(show_delete))
             ui.import_backup_button.set_visible(#(setup))
+            ui.terms_row.set_visible(#(setup))
             ui.biometric_button.set_visible(#(show_biometric))
             ui.identity_copy.render()
         });
@@ -164,6 +171,7 @@ impl App {
         self.ui.widget(cx, ids!(algo_row)).set_visible(cx, show_algo);
         self.ui.widget(cx, ids!(delete_button)).set_visible(cx, show_delete);
         self.ui.widget(cx, ids!(import_backup_button)).set_visible(cx, setup);
+        self.ui.widget(cx, ids!(terms_row)).set_visible(cx, setup);
         self.ui
             .widget(cx, ids!(biometric_button))
             .set_visible(cx, show_biometric);
@@ -220,6 +228,11 @@ impl App {
     }
 
     pub(crate) fn set_screen(&mut self, cx: &mut Cx, screen: &str) {
+        let screen = screen_allowed(self.ui_locked, screen);
+        self.hide_shown_key(cx);
+        self.forget_typed_passwords(cx);
+        self.close_photo(cx);
+        self.close_message_menu(cx);
         self.ui.widget(cx, ids!(identity_view)).set_visible(cx, screen == "identity");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, screen == "hub");
         self.ui.widget(cx, ids!(sheet_view)).set_visible(cx, screen == "sheet");
@@ -257,9 +270,9 @@ impl App {
                 host::set_open_room(None);
             }
         } else if self.shell_split && !self.open_peer.is_empty() {
-            host::set_open_room(Some(&self.open_peer));
+            self.enter_room(&self.open_peer);
         } else if !self.shell_split && self.narrow_show_room && !self.open_peer.is_empty() {
-            host::set_open_room(Some(&self.open_peer));
+            self.enter_room(&self.open_peer);
         }
         // 0 Chats · 1 Contacts · 2 Invite · 3 Settings (no More hub).
         let chats = tab == 0;
@@ -298,8 +311,8 @@ impl App {
 
     pub(crate) fn apply_hub_history(&mut self, cx: &mut Cx, entry: HubHistoryEntry) {
         self.history_suppress = true;
-        self.open_peer = canonical_peer_key(&entry.conversation_key);
-        let pk = self.open_peer.clone();
+        let pk = canonical_peer_key(&entry.conversation_key);
+        self.set_open_peer(cx, pk.clone());
         let title = if pk.is_empty() {
             "Select a chat".to_string()
         } else {
@@ -320,7 +333,7 @@ impl App {
             && !pk.is_empty()
             && (entry.narrow_show_room || self.shell_split)
         {
-            host::set_open_room(Some(&pk));
+            self.enter_room(&pk);
             self.refresh_transcript(cx);
         } else {
             host::set_open_room(None);
@@ -398,16 +411,21 @@ impl App {
                 host::CallBackNav::None => {}
             }
         }
+        if self.close_photo(cx) || self.close_message_menu(cx) || self.set_reply(cx, None) {
+            clear_exit_back_arm();
+            return true;
+        }
         // First-time backup is required — back cannot leave until Save succeeds.
         if self.needs_backup {
             return true;
         }
-        if self.ui_locked && self.session.is_some() {
+        if self.use_key || self.confirm_delete {
             clear_exit_back_arm();
-            self.dismiss_ui_lock(cx);
+            self.close_unlock_question(cx);
             return true;
         }
-        if self.hub_history.can_go_back() {
+        // Back never opens a locked app: there it only leaves the app.
+        if !self.ui_locked && self.hub_history.can_go_back() {
             let before = self.hub_snapshot();
             if let Some(prev) = self.hub_history.go_back() {
                 self.apply_hub_history(cx, prev);
@@ -437,7 +455,7 @@ impl App {
             match note_exit_back_press(cx) {
                 Ok(true) => {
                     let msg = i18n::phrase(&self.lang, "press_back_again_exit");
-                    if self.session.is_some() {
+                    if self.session.is_some() && !self.ui_locked {
                         self.show_call_line(cx, msg);
                     } else {
                         self.show_identity_status(cx, &msg);
@@ -655,23 +673,21 @@ impl App {
         }
     }
 
-    pub(crate) fn dismiss_ui_lock(&mut self, cx: &mut Cx) {
-        if !self.ui_locked || self.session.is_none() {
-            return;
+    /// Leave "Forgot password?" or the delete question for the plain password screen.
+    pub(crate) fn close_unlock_question(&mut self, cx: &mut Cx) {
+        self.use_key = false;
+        self.confirm_delete = false;
+        self.reset_unlock_screen(cx);
+    }
+
+    /// Show the password screen again for the current question, with nothing typed.
+    pub(crate) fn reset_unlock_screen(&mut self, cx: &mut Cx) {
+        self.clear_unlock_fields(cx);
+        self.show_identity_status(cx, "");
+        if let Some(algorithm) = host::stored_algorithm(&self.namespace) {
+            self.algorithm = algorithm;
         }
-        self.ui_locked = false;
-        self.password.clear();
-        script_eval!(cx, {
-            ui.password_input.set_text("")
-            ui.identity_view.set_visible(false)
-            ui.sheet_view.set_visible(false)
-            ui.call_view.set_visible(false)
-            ui.hub_view.set_visible(true)
-        });
-        self.configure_secret_field(cx, ids!(password_input), ids!(password_eye), true);
-        self.set_screen(cx, "hub");
-        self.refresh_roster(cx);
-        self.reopen_read_gate_if_needed();
+        self.push_identity_copy(cx);
     }
 
     pub(crate) fn apply_shell_layout(&mut self, cx: &mut Cx) {
@@ -691,7 +707,7 @@ impl App {
             host::set_open_room(None);
         }
         if !self.shell_split && split && !self.open_peer.is_empty() {
-            host::set_open_room(Some(&self.open_peer));
+            self.enter_room(&self.open_peer);
         }
         self.shell_split = split;
 
@@ -707,10 +723,11 @@ impl App {
         let form_w = (window_w - 48.0).clamp(240.0, 360.0);
         let rail = if window_w >= 1100.0 { 220.0 } else { 176.0 };
         let roster_w = if split && show_chat {
-            (window_w * 0.34).clamp(280.0, 400.0)
+            crate::pane_divider::list_width(window_w, rail, self.chosen_list_w)
         } else {
             0.0
         };
+        self.list_w = roster_w;
         // Cheap fingerprint — geom spam / no-op tab presses must not repaint hub+identity.
         let sig = (window_w as u64)
             ^ ((self.hub_tab as u64) << 40)
@@ -926,6 +943,67 @@ impl App {
         }
     }
 
+    /// Take the private key off the screen when another screen comes or the app goes to the
+    /// background. Showing it again needs the password again.
+    pub(crate) fn hide_shown_key(&mut self, cx: &mut Cx) {
+        if !std::mem::take(&mut self.key_shown) {
+            return;
+        }
+        if self.confirm_delete {
+            self.reset_unlock_screen(cx);
+            return;
+        }
+        // Another page has put its own text there already.
+        if !self.page.is_empty() && self.page != "key" {
+            return;
+        }
+        let body = if self.page == "key" { i18n::tr("key_body") } else { String::new() };
+        self.paste.clear();
+        self.ui.text_input(cx, ids!(paste_input)).set_text(cx, "");
+        script_eval!(cx, {
+            mod.state.sheet_body = #(body.clone())
+            ui.sheet_copy.render()
+        });
+        self.sync_sheet_body_text(cx, &body);
+    }
+
+    /// Empty the sheet fields when a page that takes passwords gives way to another one: the
+    /// other pages use the same fields, and opening the page again must ask again.
+    fn forget_typed_passwords(&mut self, cx: &mut Cx) {
+        if self.password_page.is_empty() || self.password_page == self.page {
+            return;
+        }
+        self.password_page.clear();
+        self.paste.clear();
+        self.add_pk.clear();
+        self.add_alias.clear();
+        for id in [ids!(paste_input), ids!(pk_input), ids!(alias_input)] {
+            self.ui.text_input(cx, id).set_text(cx, "");
+        }
+    }
+
+    /// "Show private key" on the delete question: the key and its algorithm in place of the
+    /// warning, to save them before the identity goes.
+    pub(crate) fn show_key_before_delete(&mut self, cx: &mut Cx) {
+        self.pull_password(cx);
+        match host::reveal_secret(&self.namespace, self.password.trim()) {
+            Ok(text) => {
+                let text = i18n::shown(&text);
+                self.show_identity_status(cx, "");
+                script_eval!(cx, {
+                    mod.state.hint = #(text.clone())
+                    ui.identity_copy.render()
+                });
+                self.ui.text_input(cx, ids!(hint_label)).set_text(cx, &text);
+                self.key_shown = true;
+            }
+            Err(e) => {
+                let e = clamp_ui_display_line(&i18n::shown_error(&e));
+                self.show_identity_status(cx, &e);
+            }
+        }
+    }
+
     /// Apply a finished unlock job from [`crate::bg_jobs`] (Signal / poll).
     pub(crate) fn apply_unlock_outcome(&mut self, cx: &mut Cx) {
         let Some(mut outcome) = crate::bg_jobs::take_unlock_result() else {
@@ -943,6 +1021,7 @@ impl App {
             crate::bg_jobs::UnlockOutcome::RelockOk { public_key_hex } => {
                 self.ui_locked = false;
                 self.use_key = false;
+                self.confirm_delete = false;
                 self.clear_unlock_fields(cx);
                 self.show_hub(cx, &public_key_hex, "");
             }
@@ -952,6 +1031,7 @@ impl App {
                 net_status,
             } => {
                 self.use_key = false;
+                self.confirm_delete = false;
                 self.clear_unlock_fields(cx);
                 self.configure_secret_field(cx, ids!(password_input), ids!(password_eye), true);
                 self.configure_secret_field(cx, ids!(secret_input), ids!(secret_eye), true);
@@ -1062,15 +1142,25 @@ impl App {
         self.sync_sheet_body_text(cx, &body);
     }
 
+    /// Tell the engine which room is read, for read receipts and the unread count. A locked app
+    /// reads none.
+    pub(crate) fn enter_room(&self, peer: &str) {
+        if !self.ui_locked {
+            host::set_open_room(Some(peer));
+            host::clear_unread(&self.namespace, peer);
+        }
+    }
+
     fn reopen_read_gate_if_needed(&mut self) {
         if self.ui_locked
             || self.open_peer.is_empty()
             || !self.page.is_empty()
             || self.hub_tab != 0
+            || !(self.shell_split || self.narrow_show_room)
         {
             return;
         }
-        host::set_open_room(Some(&self.open_peer));
+        self.enter_room(&self.open_peer);
     }
 
     pub(crate) fn show_hub(&mut self, cx: &mut Cx, public_key_hex: &str, status: &str) {
@@ -1081,12 +1171,14 @@ impl App {
             // First hub paint after unlock — keep empty until poll can list contacts.
             Vec::new()
         });
-        // A chat stays open while the app is locked.
+        // After a lock the same chat opens again.
         let select_chat = if self.open_peer.is_empty() {
             i18n::tr("select_a_chat")
         } else {
-            roster_title_for_key(&self.roster_rows, &self.open_peer)
-                .unwrap_or_else(|| short_key(&self.open_peer))
+            roster
+                .iter()
+                .find(|r| peer_public_key_eq(&r.public_key_hex, &self.open_peer))
+                .map_or_else(|| short_key(&self.open_peer), |r| r.title.clone())
         };
         let select_chat_label = select_chat.clone();
         script_eval!(cx, {
@@ -1102,6 +1194,7 @@ impl App {
             true
         });
         self.push_roster_rows(cx, roster);
+        self.chosen_list_w = host::chat_list_width(&self.namespace);
         script_eval!(cx, {
             ui.roster_list.render()
             ui.chat_log.render()
@@ -1115,26 +1208,93 @@ impl App {
         self.set_screen(cx, "hub");
         self.paint_nav_tabs(cx);
         self.apply_shell_layout(cx);
+        // Only a chat that was open before a lock is open here.
+        self.refresh_transcript(cx);
         if let Some(raw) = pending_invite {
             self.ask_to_join(cx, &raw);
         }
         self.reopen_read_gate_if_needed();
     }
 
+    /// Lock: only the password screen may show until the password, key or fingerprint opens it
+    /// (see [`Self::hold_lock`]), and what was readable leaves the screens' memory. The session
+    /// stays, because messages and calls keep coming in.
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.ui_locked = true;
+        self.forget_messages(cx);
+        self.use_key = false;
+        self.confirm_delete = false;
         host::remove_opened_copies();
+        host::stop_voice_play();
         self.clear_unlock_fields(cx);
         self.release_composer_key_focus(cx);
         host::set_open_room(None);
-        script_eval!(cx, {
-            ui.hub_view.set_visible(false)
-            ui.sheet_view.set_visible(false)
-            ui.identity_view.set_visible(true)
-        });
+        if self.recording_ui || self.voice_hold_active || host::voice_note_recording() {
+            self.voice_hold_active = false;
+            let _ = host::voice_note_cancel();
+            self.sync_recording_bar(cx);
+        }
+        if self.page == "scan" {
+            self.end_qr_scan_ui();
+        }
+        self.page.clear();
+        self.set_chat_menu_open(cx, false);
+        self.wipe_screens(cx);
         self.show_identity_status(cx, &i18n::tr("locked_hint"));
         self.push_identity_copy(cx);
         self.set_screen(cx, "identity");
+    }
+
+    /// Take chats, contacts and sheet texts out of the hidden screens. Unlocking loads them again.
+    fn wipe_screens(&mut self, cx: &mut Cx) {
+        self.clear_chat_notice();
+        self.chat_rev = 0;
+        self.chat_lines_peer.clear();
+        self.chat_lines_len = 0;
+        self.roster_ver = u64::MAX;
+        self.roster_rows.clear();
+        self.paste.clear();
+        self.add_pk.clear();
+        self.add_alias.clear();
+        self.search.clear();
+        script_eval!(cx, {
+            mod.state.roster = []
+            mod.state.lines = []
+            mod.state.transcript = ""
+            mod.state.selected_title = ""
+            mod.state.sheet_title = ""
+            mod.state.sheet_body = ""
+            ui.chat_title_label.set_text("")
+            ui.roster_list.render()
+            ui.chat_log.render()
+            ui.sheet_copy.render()
+        });
+        for id in [
+            ids!(sheet_title),
+            ids!(sheet_body),
+            ids!(paste_input),
+            ids!(pk_input),
+            ids!(alias_input),
+            ids!(search_input),
+            ids!(contact_hide_address_warning_lbl),
+        ] {
+            self.ui.text_input(cx, id).set_text(cx, "");
+        }
+    }
+
+    /// Runs after every event. Whatever happened (a link, a finished job, a key, a call that
+    /// ended), a locked app shows the password screen, or a call over it, and nothing else.
+    pub(crate) fn hold_lock(&mut self, cx: &mut Cx) {
+        if !self.ui_locked {
+            return;
+        }
+        let open = [ids!(hub_view), ids!(sheet_view)]
+            .into_iter()
+            .any(|id| self.ui.widget(cx, id).visible());
+        if open {
+            let screen = if self.call_covers_app() { "call" } else { "identity" };
+            self.set_screen(cx, screen);
+        }
     }
 
     pub(crate) fn submit_logout(&mut self, cx: &mut Cx) {
@@ -1147,10 +1307,13 @@ impl App {
         }
         self.page.clear();
         host::lock();
+        self.forget_messages(cx);
         self.session = None;
         self.ui_locked = false;
-        self.open_peer.clear();
+        self.set_open_peer(cx, String::new());
         self.composer.clear();
+        self.drafts.clear();
+        self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
         self.password.clear();
         self.delivery_hint.clear();
         self.clear_chat_notice();
@@ -1282,6 +1445,9 @@ impl App {
             }
         }
         self.set_screen(cx, "sheet");
+        if paste_secret {
+            self.password_page = page.to_string();
+        }
         self.record_hub_nav();
     }
 
@@ -1393,8 +1559,9 @@ impl App {
                 } else {
                     body
                 };
-                let target = short_key(&self.open_peer);
-                let body = if self.open_peer.is_empty() {
+                self.sheet_peer = self.open_peer.clone();
+                let target = short_key(&self.sheet_peer);
+                let body = if self.sheet_peer.is_empty() {
                     format!("{body}\n\n{}", i18n::tr("contacts_help_no_chat"))
                 } else {
                     format!(
@@ -1446,6 +1613,7 @@ impl App {
             "log" => {
                 self.show_sheet(cx, page, &i18n::phrase(&lang, "log"), host::app_log_text(), &i18n::phrase(&lang, "refresh"));
             }
+            "report" | "problem" => self.show_mail_sheet(cx, page),
             "key" => self.show_sheet(
                 cx,
                 page,
@@ -1706,6 +1874,9 @@ impl App {
 
     #[cfg(target_os = "android")]
     pub(crate) fn on_android_pick(&mut self, cx: &mut Cx, answer: android_pick::Answer) {
+        if self.ui_locked {
+            return;
+        }
         use android_pick::Answer;
         match answer {
             Answer::Picked(id, uri) if id == android_pick::ATTACHMENT => {
@@ -1746,6 +1917,11 @@ impl App {
     }
 }
 
+/// The screen to show for `screen`: a locked app has only the password screen and the call.
+fn screen_allowed(ui_locked: bool, screen: &str) -> &str {
+    if ui_locked && screen != "call" { "identity" } else { screen }
+}
+
 /// True when a join error should use the chat status strip (room visible).
 pub(crate) fn invite_join_error_targets_chat(
     open_peer: &str,
@@ -1779,7 +1955,16 @@ pub(crate) fn resolve_chat_status_line(
 
 #[cfg(test)]
 mod chat_status_tests {
-    use super::{invite_join_error_targets_chat, resolve_chat_status_line};
+    use super::{invite_join_error_targets_chat, resolve_chat_status_line, screen_allowed};
+
+    #[test]
+    fn a_locked_app_has_only_the_password_screen_and_the_call() {
+        for screen in ["hub", "sheet", "identity"] {
+            assert_eq!(screen_allowed(true, screen), "identity");
+            assert_eq!(screen_allowed(false, screen), screen);
+        }
+        assert_eq!(screen_allowed(true, "call"), "call");
+    }
 
     #[test]
     fn join_error_uses_chat_strip_only_with_open_room() {

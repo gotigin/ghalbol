@@ -97,6 +97,7 @@ hide	Ezkutatu
 unlock_with_biometrics	Desblokeatu biometriaz
 forgot_password	Pasahitza ahaztu duzu?
 delete_identity	Ezabatu identitatea gailu honetatik
+delete_identity_warning	Honek zure identitatea gailu honetatik ezabatzen du. Gako pribaturik eta haren algoritmorik gabe, zure mezuak eta kontaktuak ezingo dira inoiz berriro ireki. Gorde lehenik gakoa eta algoritmoa.
 import_keystore_backup	Inportatu gako-biltegiaren babeskopia
 import_backup_body	Itsatsi gako-biltegiaren JSON osoa (ghalbol-keystore.json izenarekin gordetako fitxategia). Erabili desblokeatzeko pantailan idazten duzun aplikazio-pasahitz bera.
 import	Inportatu
@@ -305,7 +306,6 @@ msg_saved_to	Hemen gordeta: {path}
 msg_saved_to_downloads_as	Deskargak karpetan gordeta, izen honekin: {name}
 msg_could_not_save_attachment	Ezin izan da eranskina gorde: {error}
 msg_attachment_missing	Eranskinaren fitxategia falta da
-msg_attachment_too_large_to_save	Eranskinaren fitxategia handiegia da gordetzeko
 msg_attachment_too_large	Eranskinaren fitxategia handiegia da.
 msg_attachment_empty	Eranskina hutsik dago.
 msg_attachment_offer_expired	Eranskina jada ez dago eskuragarri (iraungita).
@@ -386,6 +386,36 @@ msg_call_video	Bideo-deia
 msg_call_missed_voice	Galdutako ahots-deia
 msg_call_missed_video	Galdutako bideo-deia
 msg_call_cancelled	{kind} · bertan behera utzia
+msg_call_no_answer	{kind} · erantzunik ez
+msg_call_declined	{kind} · ukatua
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Gaur
+day_yesterday	Atzo
+
+# ——— Options for a message ———
+reply	Erantzun
+copy	Kopiatu
+edit	Editatu
+edited	Editatua
+not_signed	Sinadurarik gabe
+pin	Finkatu
+unpin	Utzi finkatzeari
+delete_for_me	Ezabatu niretzat
+delete_for_everyone	Ezabatu denentzat
+msg_preview_deleted	Mezu hau ezabatu egin da
+saved_not_encrypted	Gordetako kopia ez dago enkriptatuta.
 hide_address	Ezkutatu nire helbidea
 hide_address_warning	Honek zuzeneko (p2p) deiak desaktibatzen ditu. Deiak gure zerbitzaritik igarotzen dira, eta motelagoak izan daitezke. Zifratuta jarraitzen dute.
+
+# ——— Terms, help, reports ———
+terms_agree	Jarraituz gero, erabilera-baldintzak eta pribatutasun-politika onartzen dituzu.
+terms	Erabilera-baldintzak
+privacy	Pribatutasun-politika
+help	Laguntza
+licences	Kode irekiko lizentziak
+report	Salatu
+report_body	Idatzi {email} helbidera zer gertatu den. Pertsona hau blokeatu ere egin dezakezu.
+problem_nav	Ghal Bol-ek arazo bat izan du — bidali txostena
+problem_body	Txostenak aplikazioak non huts egin duen esaten du. Ez dauka mezurik, izenik edo gakorik.

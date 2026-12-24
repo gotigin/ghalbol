@@ -3,15 +3,6 @@
 #[cfg(target_os = "android")]
 use std::sync::atomic::{AtomicBool, Ordering};
 
-/// Provider-reported `OpenableColumns.SIZE` larger than the picker limit.
-#[cfg(any(test, target_os = "android"))]
-fn content_uri_reported_size_too_big(reported_size: i64, max_bytes: usize) -> bool {
-    if reported_size < 0 {
-        return false;
-    }
-    reported_size as usize > max_bytes
-}
-
 /// SAF display names must survive `Path::push` under app staging.
 #[cfg(any(test, target_os = "android"))]
 fn finalize_content_pick_name(raw: &str) -> String {
@@ -316,19 +307,30 @@ mod imp {
     /// Read a Storage Access Framework document (`content://…`) the user picked.
     /// Returns the provider's display name (empty when it reports none) and the bytes.
     pub fn read_content_uri(uri: &str, max_bytes: usize) -> Result<(String, Vec<u8>), String> {
-        let mut name = String::new();
+        use std::io::Read;
+        let (name, size, file) = open_content_uri(uri)?;
+        let max = max_bytes as u64;
         let mut data = Vec::new();
-        let mut too_big = false;
+        if size.is_none_or(|n| n <= max) {
+            file.take(max + 1)
+                .read_to_end(&mut data)
+                .map_err(|e| format!("could not read the chosen file: {e}"))?;
+        }
+        if size.is_some_and(|n| n > max) || data.len() > max_bytes {
+            return Err(format!(
+                "The chosen file is larger than {} MB",
+                max_bytes / (1024 * 1024)
+            ));
+        }
+        Ok((name, data))
+    }
+
+    /// Open a picked document for reading from its start to its end: its name, its size if the
+    /// provider tells it, and the file.
+    pub fn open_content_uri(uri: &str) -> Result<(String, Option<u64>, std::fs::File), String> {
+        let (mut name, mut size, mut file) = (String::new(), None, None);
         with_context(|env, context| {
-            let result = read_content_uri_jni(
-                env,
-                context,
-                uri,
-                max_bytes,
-                &mut name,
-                &mut data,
-                &mut too_big,
-            );
+            let result = open_content_uri_jni(env, context, uri, &mut name, &mut size, &mut file);
             if env.exception_check() {
                 // Leave no pending SecurityException / FileNotFoundException on this thread.
                 env.exception_clear();
@@ -336,25 +338,18 @@ mod imp {
             result
         })
         .map_err(|e| format!("could not read the chosen file: {e}"))?;
-        if too_big {
-            return Err(format!(
-                "The chosen file is larger than {} MB",
-                max_bytes / (1024 * 1024)
-            ));
-        }
         let name =
             super::finalize_content_pick_name(if name.is_empty() { "file" } else { &name });
-        Ok((name, data))
+        Ok((name, size, file.ok_or("could not read the chosen file")?))
     }
 
-    fn read_content_uri_jni<'a>(
+    fn open_content_uri_jni<'a>(
         env: &mut jni::Env<'a>,
         context: &JObject<'a>,
         uri: &str,
-        max_bytes: usize,
         name: &mut String,
-        data: &mut Vec<u8>,
-        too_big: &mut bool,
+        size: &mut Option<u64>,
+        file: &mut Option<std::fs::File>,
     ) -> jni::errors::Result<()> {
         let resolver = env
             .call_method(
@@ -436,53 +431,37 @@ mod imp {
                             &[JValue::Int(size_idx)],
                         )?
                         .j()?;
-                    if super::content_uri_reported_size_too_big(reported, max_bytes) {
-                        *too_big = true;
-                    }
+                    *size = u64::try_from(reported).ok();
                 }
             }
             env.call_method(&cursor, jni_str!("close"), jni_sig!("()V"), &[])?;
         }
-        if *too_big {
-            return Ok(());
-        }
-        let stream = env
+        *file = Some(open_descriptor(env, &resolver, &juri, "r")?);
+        Ok(())
+    }
+
+    /// The content behind a `content://` address as a file of our own. `mode`: `r` or `w`.
+    fn open_descriptor<'a>(
+        env: &mut jni::Env<'a>,
+        resolver: &JObject<'a>,
+        uri: &JObject<'a>,
+        mode: &str,
+    ) -> jni::errors::Result<std::fs::File> {
+        let mode = env.new_string(mode)?;
+        let descriptor = env
             .call_method(
-                &resolver,
-                jni_str!("openInputStream"),
-                jni_sig!("(Landroid/net/Uri;)Ljava/io/InputStream;"),
-                &[JValue::Object(&juri)],
+                resolver,
+                jni_str!("openFileDescriptor"),
+                jni_sig!("(Landroid/net/Uri;Ljava/lang/String;)Landroid/os/ParcelFileDescriptor;"),
+                &[JValue::Object(uri), JValue::Object(&mode)],
             )?
             .l()?;
-        if stream.is_null() {
-            return Err(jni::errors::Error::NullPtr("openInputStream returned null"));
+        if descriptor.is_null() {
+            return Err(jni::errors::Error::NullPtr("openFileDescriptor returned null"));
         }
-        const CHUNK: usize = 64 * 1024;
-        let buffer = env.new_byte_array(CHUNK)?;
-        let mut chunk = vec![0i8; CHUNK];
-        let read = loop {
-            let n = match env
-                .call_method(&stream, jni_str!("read"), jni_sig!("([B)I"), &[JValue::Object(buffer.as_ref())])
-                .and_then(|v| v.i())
-            {
-                Ok(n) => n,
-                Err(e) => break Err(e),
-            };
-            if n < 0 {
-                break Ok(());
-            }
-            let n = n as usize;
-            if data.len() + n > max_bytes {
-                *too_big = true;
-                break Ok(());
-            }
-            if let Err(e) = buffer.get_region(env, 0, &mut chunk[..n]) {
-                break Err(e);
-            }
-            data.extend(chunk[..n].iter().map(|b| *b as u8));
-        };
-        env.call_method(&stream, jni_str!("close"), jni_sig!("()V"), &[])?;
-        read
+        let fd = env.call_method(&descriptor, jni_str!("detachFd"), jni_sig!("()I"), &[])?.i()?;
+        // SAFETY: `detachFd` hands the open descriptor over to us.
+        Ok(unsafe { std::os::fd::FromRawFd::from_raw_fd(fd) })
     }
 
     /// Write keystore JSON to app files + MediaStore Downloads when possible.
@@ -610,9 +589,10 @@ mod imp {
         }
     }
 
-    /// Write `bytes` into MediaStore Downloads as `display_name` with `mime`.
-    pub fn save_bytes_to_downloads(
-        bytes: &[u8],
+    /// Write what `content` gives into MediaStore Downloads as `display_name` with `mime`. Other apps
+    /// see the file only once it is complete.
+    pub fn save_to_downloads(
+        content: &dyn Fn(&mut dyn std::io::Write) -> Result<(), String>,
         display_name: &str,
         mime: &str,
     ) -> Result<String, String> {
@@ -625,8 +605,8 @@ mod imp {
         } else {
             mime
         };
-        let bytes = bytes.to_vec();
         let mut downloads_ok = false;
+        let mut written = Ok(());
         let media_err = with_context(|env, context| {
             let resolver = env
                 .call_method(
@@ -689,26 +669,20 @@ mod imp {
             if uri.is_null() {
                 return Err(jni::errors::Error::NullPtr("MediaStore insert returned null"));
             }
-            let stream = env
-                .call_method(
+            let mut file = open_descriptor(env, &resolver, &uri, "w")?;
+            written = content(&mut file)
+                .and_then(|()| file.sync_all().map_err(|e| e.to_string()));
+            drop(file);
+            if written.is_err() {
+                let null_obj = JObject::null();
+                env.call_method(
                     &resolver,
-                    jni_str!("openOutputStream"),
-                    jni_sig!("(Landroid/net/Uri;)Ljava/io/OutputStream;"),
-                    &[JValue::Object(&uri)],
-                )?
-                .l()?;
-            if stream.is_null() {
-                return Err(jni::errors::Error::NullPtr("openOutputStream returned null"));
+                    jni_str!("delete"),
+                    jni_sig!("(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I"),
+                    &[JValue::Object(&uri), JValue::Object(&null_obj), JValue::Object(&null_obj)],
+                )?;
+                return Ok(());
             }
-            let jbytes = env.byte_array_from_slice(&bytes)?;
-            env.call_method(
-                &stream,
-                jni_str!("write"),
-                jni_sig!("([B)V"),
-                &[JValue::Object(jbytes.as_ref())],
-            )?;
-            env.call_method(&stream, jni_str!("flush"), jni_sig!("()V"), &[])?;
-            env.call_method(&stream, jni_str!("close"), jni_sig!("()V"), &[])?;
 
             let done = env.new_object(&values_class, jni_sig!("()V"), &[])?;
             put_int(env, &done, "is_pending", 0)?;
@@ -727,6 +701,9 @@ mod imp {
             downloads_ok = true;
             Ok(())
         });
+        if let Err(e) = written {
+            return Err(format!("Could not save attachment: {e}"));
+        }
         if downloads_ok {
             Ok(format!("Saved to Downloads as {display_name}"))
         } else {
@@ -776,18 +753,7 @@ mod notify_id_tests {
 
 #[cfg(test)]
 mod content_pick_tests {
-    use super::{content_uri_reported_size_too_big, finalize_content_pick_name};
-
-    #[test]
-    fn content_uri_size_unknown_is_not_too_big() {
-        assert!(!content_uri_reported_size_too_big(-1, 1024));
-    }
-
-    #[test]
-    fn content_uri_size_over_limit() {
-        assert!(content_uri_reported_size_too_big(1025, 1024));
-        assert!(!content_uri_reported_size_too_big(1024, 1024));
-    }
+    use super::finalize_content_pick_name;
 
     #[test]
     fn content_pick_name_sanitized_for_staging() {
@@ -903,9 +869,18 @@ pub fn read_content_uri(uri: &str, max_bytes: usize) -> Result<(String, Vec<u8>)
     imp::read_content_uri(uri, max_bytes)
 }
 
+/// Open a `content://` document from the system picker: display name, size if known, file.
+#[cfg(target_os = "android")]
+pub fn open_content_uri(uri: &str) -> Result<(String, Option<u64>, std::fs::File), String> {
+    imp::open_content_uri(uri)
+}
+
 /// Write a file into MediaStore Downloads (same path as keystore backup).
 #[cfg(target_os = "android")]
-pub fn save_file_to_downloads(bytes: &[u8], display_name: &str) -> Result<String, String> {
+pub fn save_file_to_downloads(
+    content: &dyn Fn(&mut dyn std::io::Write) -> Result<(), String>,
+    display_name: &str,
+) -> Result<String, String> {
     let ext = std::path::Path::new(display_name)
         .extension()
         .and_then(|e| e.to_str())
@@ -920,18 +895,11 @@ pub fn save_file_to_downloads(bytes: &[u8], display_name: &str) -> Result<String
         "json" => "application/json",
         _ => "application/octet-stream",
     };
-    imp::save_bytes_to_downloads(bytes, display_name, mime)
+    imp::save_to_downloads(content, display_name, mime)
 }
 
+/// The contact's name, else a short key.
 #[cfg(target_os = "android")]
 fn short_display_name(pk: &str) -> String {
-    let p = pk.trim();
-    if p.is_empty() {
-        return "Contact".into();
-    }
-    if p.len() >= 16 && p.is_ascii() {
-        format!("{}…", &p[..8])
-    } else {
-        p.chars().take(16).collect()
-    }
+    crate::host::peer_display_name(pk)
 }

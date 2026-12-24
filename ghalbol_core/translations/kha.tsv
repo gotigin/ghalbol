@@ -97,6 +97,7 @@ hide	Buhrieh
 unlock_with_biometrics	Plie da ka shaphlang ne ka khmat
 forgot_password	Phi klet ia ka ktien rieh?
 delete_identity	Pyndam ia ka jingithuh na kane ka tiar
+delete_identity_warning	Kane kan pyndam ia ka jingithuh jong phi na kane ka tiar. Khlem ka kunji shimet bad ka algorithm jong ka, ki message bad ki kontak jong phi kin ym lah shuh ban plie. Buh shwa ia ka kunji bad ka algorithm.
 import_keystore_backup	Wallam ia ka jingpynneh kunji
 import_backup_body	Pynshong ka JSON kunji baroh (ka file ba la pynsah kum ghalbol-keystore.json). Pyndonkam ia ka ktien rieh app ba phi thoh ha ka jaka plie.
 import	Wallam
@@ -305,7 +306,6 @@ msg_saved_to	La pynsah ha {path}
 msg_saved_to_downloads_as	La pynsah ha Downloads kum {name}
 msg_could_not_save_attachment	Ym lah ban pynsah ia ka file: {error}
 msg_attachment_missing	Ka file kam don
-msg_attachment_too_large_to_save	Ka file ka khraw palat ban pynsah
 msg_attachment_too_large	Ka file ka khraw palat.
 msg_attachment_empty	Ka file ka kyllain.
 msg_attachment_offer_expired	Kane ka file kam lah ban ioh shuh — ka por jong ka ka la kut.
@@ -386,6 +386,36 @@ msg_call_video	Khot da video
 msg_call_missed_voice	Khot da sur ba la duh
 msg_call_missed_video	Khot da video ba la duh
 msg_call_cancelled	{kind} · la pynsangeh
+msg_call_no_answer	{kind} · ym don jubab
+msg_call_declined	{kind} · la kyntait
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Mynta
+day_yesterday	Hynnin
+
+# ——— Options for a message ———
+reply	Jubab
+copy	Kopi
+edit	Pynkylla
+edited	La pynkylla
+not_signed	Khlem soi
+pin	Pin
+unpin	Weng ia ka pin
+delete_for_me	Pyndam na ka bynta nga
+delete_for_everyone	Pyndam na ka bynta baroh
+msg_preview_deleted	La pyndam ia kane ka jingthoh
+saved_not_encrypted	Ka kopi ba la buh kam dei kaba la encrypt.
 hide_address	Buhrieh ia ka address jong nga
 hide_address_warning	Kane ka pynlip ia ki khot beit (p2p). Ki khot ki leit lyngba ka server jong ngi, kumta ki lah ban suki. Ki dang sah kiba la encrypt.
+
+# ——— Terms, help, reports ———
+terms_agree	Haba phi bteng, phi pdiang ia ki kyndon pyndonkam bad ka polisi jingrieh.
+terms	Ki kyndon pyndonkam
+privacy	Ka polisi jingrieh
+help	Jingiarap
+licences	Ki license open source
+report	Ujor
+report_body	Thoh sha {email} aiu ka la jia. Phi lah ruh ban pynkhang ia une u briew.
+problem_nav	Ghal Bol ka la ioh jingeh — phah ia ka report
+problem_body	Ka report ka ong haei ka app ka la bakla. Ym don jingthoh, kyrteng ne kunji hapoh.

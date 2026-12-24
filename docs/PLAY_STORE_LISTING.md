@@ -42,7 +42,7 @@ P2P, encrypted chat, private messenger, QR invite, voice/video call, decentraliz
 
 ## Content rating
 
-Expect **Everyone** or **Teen** depending on questionnaire answers. No user-generated public content feeds; 1:1 chat only.
+Expect **Everyone** or **Teen** depending on questionnaire answers. No user-generated public content feeds; 1:1 chat only. For the user-content questions: terms are accepted on the first screen, and every chat has Block and Report in its menu.
 
 ## Data safety (Play Console form — guidance)
 

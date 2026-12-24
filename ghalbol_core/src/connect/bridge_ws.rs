@@ -22,7 +22,7 @@ use super::peer_session::{PeerSessionRegistry, start_session_io};
 use super::session::SessionState;
 use super::types::{GossipChatEvent, SessionPeer};
 use crate::coord::CoordHttpClient;
-use crate::coord_dial::{coord_dial_tcp_targets, parse_coord_authority};
+use crate::coord_dial::{coord_dial_tcp_targets, forget_answers, parse_coord_authority};
 use crate::p2p::native_log;
 
 /// Coord client for bridge HTTP: the live coord list (already policy-filtered), else the
@@ -148,7 +148,11 @@ async fn open_bridge_ws(url: &str) -> Result<(BridgeWs, Option<SocketAddr>), Str
             .replacen("ws://", "http://", 1),
     )?;
     let mut last = "bridge: no dial candidates".to_string();
-    for dial in coord_dial_tcp_targets(&host, port) {
+    let name = host.clone();
+    let targets = tokio::task::spawn_blocking(move || coord_dial_tcp_targets(&name, port))
+        .await
+        .map_err(|e| format!("bridge addresses: {e}"))?;
+    for dial in targets {
         match tokio::time::timeout(WS_DIAL_ATTEMPT_TIMEOUT, try_open_bridge_ws_dial(url, &dial)).await
         {
             Ok(Ok(ws)) => {
@@ -159,9 +163,11 @@ async fn open_bridge_ws(url: &str) -> Result<(BridgeWs, Option<SocketAddr>), Str
             }
             Ok(Err(e)) => {
                 last = e;
+                forget_answers();
                 native_log::debug("bridge", format!("wss dial miss dial={dial}: {last}"));
             }
             Err(_) => {
+                forget_answers();
                 last = format!(
                     "dial={dial}: timed out after {}s",
                     WS_DIAL_ATTEMPT_TIMEOUT.as_secs()
@@ -291,6 +297,7 @@ pub async fn connect_bridge_session(
         peer_wire,
         noise_initiator,
         false,
+        None,
         read,
         write,
     )

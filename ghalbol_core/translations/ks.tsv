@@ -91,6 +91,7 @@ hide	ژھپٲوِو
 unlock_with_biometrics	بایومیٹرکس سٟتؠ ان لاک کٔرِو
 forgot_password	پاس ورڈ مٔشِتھ گوو؟
 delete_identity	یتھ ڈیوائسس پیٹھ شناخت ڈیلیٹ کٔرِو
+delete_identity_warning	یمہِ سٟتؠ گژھہِ تُہٕنٛز شناخت یتھ ڈیوائسس پیٹھٕ ڈیلیٹ۔ پرائیویٹ کی تہٕ تمِکہِ الگورتھمہٕ ورٲے ہیٚکن نہٕ تُہٕنٛدؠ پیغام تہٕ رابطہٕ بیٚیہِ زانٛہہ کھُلِتھ۔ گۄڈٕ کٔرِو کی تہٕ الگورتھم محفوٗظ۔
 import_keystore_backup	کی سٹور بیک اپ امپورٹ کٔرِو
 import_backup_body	مکمل کی سٹور JSON پیسٹ کٔرِو (یُس فائل ghalbol-keystore.json ناوس تحت محفوظ آیہ)۔ سُے ایپ پاس ورڈ ورتٲوِو یُس تُہۍ ان لاک سکرینہِ پیٹھ لیٚکھان چھِو۔
 import	امپورٹ
@@ -287,7 +288,6 @@ msg_saved_to	{path} منٛز محفوظ
 msg_saved_to_downloads_as	ڈاؤن لوڈس منٛز {name} ناوس تحت محفوظ
 msg_could_not_save_attachment	اٹیچمنٹ ہیوٚک نہٕ محفوظ گٔژھِتھ: {error}
 msg_attachment_missing	اٹیچمنٹ فائل چھےٚ نہٕ موجوٗد
-msg_attachment_too_large_to_save	اٹیچمنٹ فائل چھےٚ محفوظ کرنہٕ خٲطرٕ واریاہ بٔڑ
 msg_attachment_too_large	اٹیچمنٹ فائل چھےٚ واریاہ بٔڑ۔
 msg_attachment_empty	اٹیچمنٹ چھُ خٲلی۔
 msg_attachment_offer_expired	اٹیچمنٹٕچ پیشکش گیہ ختم۔
@@ -366,6 +366,34 @@ msg_call_video	ویڈیو کال
 msg_call_missed_voice	مِس گٔمٕژ وائس کال
 msg_call_missed_video	مِس گٔمٕژ ویڈیو کال
 msg_call_cancelled	{kind} · منسوخ
+msg_call_no_answer	{kind} · کانٛہہ جواب نہٕ
+msg_call_declined	{kind} · نامنظور کرنہٕ آو
 msg_call_duration	{kind} · {time}
+day_today	اَز
+day_yesterday	راتھ
+
+# ——— Options for a message ———
+reply	جواب دِیو
+copy	کاپی کٔرِو
+edit	بدلاوِو
+edited	بدلاونہٕ آمُت
+not_signed	دستخط بغٲر
+pin	پِن کٔرِو
+unpin	پِن ہَٹٲوِو
+delete_for_me	میانہِ خٲطرٕ ڈیلیٹ کٔرِو
+delete_for_everyone	سارِنی خٲطرٕ ڈیلیٹ کٔرِو
+msg_preview_deleted	یہِ پیغام آو ڈیلیٹ کرنہٕ
+saved_not_encrypted	محفوظ کٔرمٕژ کاپی چھَنہٕ اِنکرِپٹ۔
 hide_address	میٚون پَتہٕ چھُپٲوِو
 hide_address_warning	یہِ چھُ براہِ راست (p2p) کال بند کران۔ کال چھِ سٲنِس سَروَرَس مَنٛزۍ گژھان، تَوَے ہیٚکن سُست ٲسِتھ۔ تِم چھِ اِنکرپٹڈ روزان۔
+
+# ——— Terms, help, reports ———
+terms_agree	برونٛہہ پکنہٕ سۭتۍ چھِو تُہۍ اِستعمالٕکؠ شرطہٕ تہٕ رازدٲری پالیسی مانان۔
+terms	اِستعمالٕکؠ شرطہٕ
+privacy	رازدٲری پالیسی
+help	مَدَتھ
+licences	اوپن سورس لائسنس
+report	شِکایت کٔرِو
+report_body	کیاہ گوو، {email} پؠٹھ لیٚکھِو۔ تُہۍ ہیٚکِو یہِ شخص بلاک تہِ کٔرِتھ۔
+problem_nav	Ghal Bol َس منٛز گوو مسلہٕ — رپورٹ سوزِو
+problem_body	رپورٹ چھِ وَنان زِ ایپ کتہِ گوو خراب۔ اَتھ منٛز چھُ نہٕ کانٛہہ پیغام، ناو یا کی۔

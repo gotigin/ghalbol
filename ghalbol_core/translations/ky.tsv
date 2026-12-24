@@ -91,6 +91,7 @@ hide	Жашыруу
 unlock_with_biometrics	Биометрия менен ачуу
 forgot_password	Сырсөздү унуттуңузбу?
 delete_identity	Бул түзмөктөгү инсандыкты өчүрүү
+delete_identity_warning	Бул инсандыгыңызды ушул түзмөктөн өчүрөт. Купуя ачкыч жана анын алгоритми жок болсо, билдирүүлөрүңүз менен байланыштарыңыз эми эч качан ачылбайт. Адегенде ачкычты жана алгоритмди сактап алыңыз.
 import_keystore_backup	Ачкыч сактагычтын көчүрмөсүн импорттоо
 import_backup_body	Ачкыч сактагычтын толук JSON текстин коюңуз (ghalbol-keystore.json деп сакталган файл). Кулпуну ачуу экранында жазган колдонмо сырсөзүн колдонуңуз.
 import	Импорттоо
@@ -287,7 +288,6 @@ msg_saved_to	Сакталды: {path}
 msg_saved_to_downloads_as	«Жүктөлүп алынгандар» папкасына {name} деп сакталды
 msg_could_not_save_attachment	Тиркемени сактоо мүмкүн болгон жок: {error}
 msg_attachment_missing	Тиркеме файлы жок
-msg_attachment_too_large_to_save	Тиркеме файлы сактоо үчүн өтө чоң
 msg_attachment_too_large	Тиркеме файлы өтө чоң.
 msg_attachment_empty	Тиркеме бош.
 msg_attachment_offer_expired	Тиркемени алуу мөөнөтү бүттү.
@@ -366,6 +366,34 @@ msg_call_video	Видео чалуу
 msg_call_missed_voice	Кабыл алынбаган үн чалуу
 msg_call_missed_video	Кабыл алынбаган видео чалуу
 msg_call_cancelled	{kind} · жокко чыгарылды
+msg_call_no_answer	{kind} · жооп жок
+msg_call_declined	{kind} · четке кагылды
 msg_call_duration	{kind} · {time}
+day_today	Бүгүн
+day_yesterday	Кечээ
+
+# ——— Options for a message ———
+reply	Жооп берүү
+copy	Көчүрүү
+edit	Түзөтүү
+edited	Түзөтүлдү
+not_signed	Кол тамгасыз
+pin	Кадап коюу
+unpin	Кадоону алуу
+delete_for_me	Менден өчүрүү
+delete_for_everyone	Баарынан өчүрүү
+msg_preview_deleted	Бул билдирүү өчүрүлдү
+saved_not_encrypted	Сакталган көчүрмө шифрленген эмес.
 hide_address	Дарегимди жашыруу
 hide_address_warning	Бул түз (p2p) чалууларды өчүрөт. Чалуулар серверибиз аркылуу өтөт, ошондуктан жайыраак болушу мүмкүн. Алар шифрленген бойдон калат.
+
+# ——— Terms, help, reports ———
+terms_agree	Улантуу менен сиз колдонуу шарттарын жана купуялык саясатын кабыл аласыз.
+terms	Колдонуу шарттары
+privacy	Купуялык саясаты
+help	Жардам
+licences	Ачык код лицензиялары
+report	Арыздануу
+report_body	Эмне болгонун {email} дарегине жазыңыз. Бул адамды бөгөттөй да аласыз.
+problem_nav	Ghal Bol'до көйгөй болду — отчёт жөнөтүү
+problem_body	Отчёт колдонмо кайсы жерде иштебей калганын айтат. Анда билдирүү, ысым же ачкыч жок.

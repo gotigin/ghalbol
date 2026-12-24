@@ -262,12 +262,14 @@ impl DeliverySession {
         message_id: &str,
         recipient_wire: &str,
         text: &str,
+        about: Option<&crate::chat_about::About>,
+        written_at_ms: i64,
         ttl_secs: Option<u64>,
     ) -> Result<Value, String> {
         let op_nonce_hex = self.op_nonce_hex.as_deref().ok_or("missing op_nonce_hex")?;
         let op_nonce = parse_nonce32(op_nonce_hex)?;
         let created_at_ms = now_ms();
-        let envelope = build_text_envelope(ident, message_id, recipient_wire, text, created_at_ms)?;
+        let envelope = build_text_envelope(ident, message_id, recipient_wire, text, about, written_at_ms, created_at_ms)?;
         let recipient_norm = envelope
             .get("recipient_wire")
             .and_then(|v| v.as_str())
@@ -309,6 +311,7 @@ impl DeliverySession {
         recipient_wire: &str,
         duration_ms: u32,
         opus_blob: &[u8],
+        written_at_ms: i64,
         ttl_secs: Option<u64>,
     ) -> Result<Value, String> {
         let op_nonce_hex = self.op_nonce_hex.as_deref().ok_or("missing op_nonce_hex")?;
@@ -320,6 +323,7 @@ impl DeliverySession {
             recipient_wire,
             duration_ms,
             opus_blob,
+            written_at_ms,
             created_at_ms,
         )?;
         let recipient_norm = envelope
@@ -362,13 +366,14 @@ impl DeliverySession {
         message_id: &str,
         recipient_wire: &str,
         inner: &crate::attach_v1::AttachmentInner,
+        written_at_ms: i64,
         ttl_secs: Option<u64>,
     ) -> Result<Value, String> {
         let op_nonce_hex = self.op_nonce_hex.as_deref().ok_or("missing op_nonce_hex")?;
         let op_nonce = parse_nonce32(op_nonce_hex)?;
         let created_at_ms = now_ms();
         let envelope =
-            build_attachment_envelope(ident, message_id, recipient_wire, inner, created_at_ms)?;
+            build_attachment_envelope(ident, message_id, recipient_wire, inner, written_at_ms, created_at_ms)?;
         let recipient_norm = envelope
             .get("recipient_wire")
             .and_then(|v| v.as_str())
@@ -787,6 +792,12 @@ fn parse_nonce32(hex_s: &str) -> Result<[u8; 32], String> {
         .map_err(|_| "nonce must be 32 bytes".to_string())
 }
 
+/// Wait before a receipt that failed is sent again: 1 s, doubling up to about 8 minutes. The server
+/// may refuse one for good, such as for a message that never went through it.
+pub(crate) fn receipt_retry_wait_ms(failed_tries: u32) -> i64 {
+    1_000 << failed_tries.min(9)
+}
+
 fn now_ms() -> i64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -813,7 +824,9 @@ pub fn blocking_upload_text(
     url: &str,
     recipient_wire: &str,
     text: &str,
+    about: Option<crate::chat_about::About>,
     message_id: &str,
+    written_at_ms: i64,
     ttl_secs: Option<u64>,
 ) -> Result<Value, String> {
     let url = url.to_string();
@@ -831,7 +844,7 @@ pub fn blocking_upload_text(
         rt.block_on(async {
             let mut session = connect_and_auth(&ws_url, &ident, None).await?;
             session
-                .upload_text(&ident, &message_id, &recipient_wire, &text, ttl_secs)
+                .upload_text(&ident, &message_id, &recipient_wire, &text, about.as_ref(), written_at_ms, ttl_secs)
                 .await
         })
     })
@@ -843,6 +856,7 @@ pub fn blocking_upload_voice(
     duration_ms: u32,
     opus_blob: &[u8],
     message_id: &str,
+    written_at_ms: i64,
     ttl_secs: Option<u64>,
 ) -> Result<Value, String> {
     let url = url.to_string();
@@ -866,6 +880,7 @@ pub fn blocking_upload_voice(
                     &recipient_wire,
                     duration_ms,
                     &opus_blob,
+                    written_at_ms,
                     ttl_secs,
                 )
                 .await
@@ -878,6 +893,7 @@ pub fn blocking_upload_attachment(
     recipient_wire: &str,
     inner: &crate::attach_v1::AttachmentInner,
     message_id: &str,
+    written_at_ms: i64,
     ttl_secs: Option<u64>,
 ) -> Result<Value, String> {
     let url = url.to_string();
@@ -895,7 +911,7 @@ pub fn blocking_upload_attachment(
         rt.block_on(async {
             let mut session = connect_and_auth(&ws_url, &ident, None).await?;
             session
-                .upload_attachment(&ident, &message_id, &recipient_wire, &inner, ttl_secs)
+                .upload_attachment(&ident, &message_id, &recipient_wire, &inner, written_at_ms, ttl_secs)
                 .await
         })
     })
@@ -933,46 +949,6 @@ pub fn blocking_upload_availability(
                     ttl_secs,
                 )
                 .await
-        })
-    })
-}
-
-/// Fire-and-forget inbox played receipt on a fresh connection.
-pub fn blocking_inbox_played(url: &str, message_id: &str, sender_wire: &str) -> Result<(), String> {
-    let url = url.to_string();
-    let message_id = message_id.to_string();
-    let sender_wire = sender_wire.to_string();
-    on_delivery_io_thread(move || {
-        crate::rustls_init::ensure_rustls_crypto_provider();
-        let ws_url = ws_url_from_base(&url);
-        let ident = unlocked_identity_clone().map_err(|e| e.to_string())?;
-        let rt = tokio::runtime::Builder::new_multi_thread()
-            .enable_all()
-            .build()
-            .map_err(|e| format!("tokio: {e}"))?;
-        rt.block_on(async {
-            let mut session = connect_and_auth(&ws_url, &ident, None).await?;
-            session.inbox_played(&message_id, &sender_wire).await
-        })
-    })
-}
-
-/// Fire-and-forget inbox read receipt on a fresh connection.
-pub fn blocking_inbox_read(url: &str, message_id: &str, sender_wire: &str) -> Result<(), String> {
-    let url = url.to_string();
-    let message_id = message_id.to_string();
-    let sender_wire = sender_wire.to_string();
-    on_delivery_io_thread(move || {
-        crate::rustls_init::ensure_rustls_crypto_provider();
-        let ws_url = ws_url_from_base(&url);
-        let ident = unlocked_identity_clone().map_err(|e| e.to_string())?;
-        let rt = tokio::runtime::Builder::new_multi_thread()
-            .enable_all()
-            .build()
-            .map_err(|e| format!("tokio: {e}"))?;
-        rt.block_on(async {
-            let mut session = connect_and_auth(&ws_url, &ident, None).await?;
-            session.inbox_read(&message_id, &sender_wire).await
         })
     })
 }

@@ -97,6 +97,7 @@ hide	Скриј
 unlock_with_biometrics	Отклучи со биометрија
 forgot_password	Ја заборавивте лозинката?
 delete_identity	Избриши го идентитетот од овој уред
+delete_identity_warning	Ова го брише вашиот идентитет од овој уред. Без приватниот клуч и неговиот алгоритам, вашите пораки и контакти никогаш повеќе нема да може да се отворат. Прво зачувајте ги клучот и алгоритамот.
 import_keystore_backup	Увези резервна копија на складиштето на клучеви
 import_backup_body	Залепете го целиот JSON на складиштето на клучеви (датотеката зачувана како ghalbol-keystore.json). Користете ја истата лозинка на апликацијата што ја внесувате на екранот за отклучување.
 import	Увези
@@ -305,7 +306,6 @@ msg_saved_to	Зачувано во {path}
 msg_saved_to_downloads_as	Зачувано во Преземања како {name}
 msg_could_not_save_attachment	Прилогот не можеше да се зачува: {error}
 msg_attachment_missing	Датотеката на прилогот недостасува
-msg_attachment_too_large_to_save	Датотеката на прилогот е преголема за зачувување
 msg_attachment_too_large	Датотеката на прилогот е преголема.
 msg_attachment_empty	Прилогот е празен.
 msg_attachment_offer_expired	Понудата за прилогот истече.
@@ -386,6 +386,36 @@ msg_call_video	Видеоповик
 msg_call_missed_voice	Пропуштен гласовен повик
 msg_call_missed_video	Пропуштен видеоповик
 msg_call_cancelled	{kind} · откажан
+msg_call_no_answer	{kind} · без одговор
+msg_call_declined	{kind} · одбиен
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Денес
+day_yesterday	Вчера
+
+# ——— Options for a message ———
+reply	Одговори
+copy	Копирај
+edit	Уреди
+edited	Изменето
+not_signed	Без потпис
+pin	Закачи
+unpin	Откачи
+delete_for_me	Избриши кај мене
+delete_for_everyone	Избриши кај сите
+msg_preview_deleted	Оваа порака е избришана
+saved_not_encrypted	Зачуваната копија не е шифрирана.
 hide_address	Сокриј ја мојата адреса
 hide_address_warning	Ова ги исклучува директните (p2p) повици. Повиците одат преку нашиот сервер, па може да бидат побавни. Тие остануваат шифрирани.
+
+# ——— Terms, help, reports ———
+terms_agree	Со продолжување ги прифаќате условите за користење и политиката за приватност.
+terms	Услови за користење
+privacy	Политика за приватност
+help	Помош
+licences	Лиценци со отворен код
+report	Пријави
+report_body	Пишете на {email} што се случило. Може и да го блокирате ова лице.
+problem_nav	Ghal Bol имаше проблем — испратете извештај
+problem_body	Извештајот кажува каде откажала апликацијата. Во него нема пораки, имиња или клучеви.

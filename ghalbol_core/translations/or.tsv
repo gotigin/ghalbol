@@ -91,6 +91,7 @@ hide	ଲୁଚାନ୍ତୁ
 unlock_with_biometrics	ବାୟୋମେଟ୍ରିକ୍ ଦ୍ୱାରା ଅନଲକ୍
 forgot_password	ପାସୱାର୍ଡ ଭୁଲିଗଲେ?
 delete_identity	ଏହି ଡିଭାଇସରୁ ପରିଚୟ ଡିଲିଟ୍ କରନ୍ତୁ
+delete_identity_warning	ଏହା ଏହି ଡିଭାଇସରୁ ଆପଣଙ୍କ ପରିଚୟ ଡିଲିଟ୍ କରିବ। ପ୍ରାଇଭେଟ୍ କି ଏବଂ ତାହାର ଆଲଗୋରିଦମ୍ ବିନା ଆପଣଙ୍କ ମେସେଜ୍ ଓ ଯୋଗାଯୋଗ ଆଉ କେବେ ଖୋଲିହେବ ନାହିଁ। ପ୍ରଥମେ କି ଓ ଆଲଗୋରିଦମ୍ ସେଭ୍ କରନ୍ତୁ।
 import_keystore_backup	କି-ଷ୍ଟୋର ବ୍ୟାକଅପ୍ ଇମ୍ପୋର୍ଟ କରନ୍ତୁ
 import_backup_body	ସମ୍ପୂର୍ଣ୍ଣ କି-ଷ୍ଟୋର JSON ପେଷ୍ଟ କରନ୍ତୁ (ghalbol-keystore.json ନାମରେ ସେଭ ହୋଇଥିବା ଫାଇଲ୍)। ଅନଲକ୍ ସ୍କ୍ରିନରେ ଦେଉଥିବା ଆପ୍ ପାସୱାର୍ଡ ହିଁ ଦିଅନ୍ତୁ।
 import	ଇମ୍ପୋର୍ଟ
@@ -287,7 +288,6 @@ msg_saved_to	{path}ରେ ସେଭ ହେଲା
 msg_saved_to_downloads_as	ଡାଉନଲୋଡ୍‌ସରେ {name} ନାମରେ ସେଭ ହେଲା
 msg_could_not_save_attachment	ସଂଲଗ୍ନ ଫାଇଲ୍ ସେଭ ହେଲା ନାହିଁ: {error}
 msg_attachment_missing	ସଂଲଗ୍ନ ଫାଇଲ୍ ମିଳୁନାହିଁ
-msg_attachment_too_large_to_save	ସଂଲଗ୍ନ ଫାଇଲ୍ ସେଭ କରିବା ପାଇଁ ବହୁତ ବଡ଼
 msg_attachment_too_large	ସଂଲଗ୍ନ ଫାଇଲ୍ ବହୁତ ବଡ଼।
 msg_attachment_empty	ସଂଲଗ୍ନ ଫାଇଲ୍ ଖାଲି।
 msg_attachment_offer_expired	ଫାଇଲ୍ ନେବାର ସମୟ ସରିଗଲା।
@@ -366,6 +366,34 @@ msg_call_video	ଭିଡିଓ କଲ୍
 msg_call_missed_voice	ମିସ୍‌ଡ ଭଏସ୍ କଲ୍
 msg_call_missed_video	ମିସ୍‌ଡ ଭିଡିଓ କଲ୍
 msg_call_cancelled	{kind} · ବାତିଲ୍
+msg_call_no_answer	{kind} · ଉତ୍ତର ନାହିଁ
+msg_call_declined	{kind} · ପ୍ରତ୍ୟାଖ୍ୟାତ
 msg_call_duration	{kind} · {time}
+day_today	ଆଜି
+day_yesterday	ଗତକାଲି
+
+# ——— Options for a message ———
+reply	ଉତ୍ତର ଦିଅନ୍ତୁ
+copy	କପି କରନ୍ତୁ
+edit	ସମ୍ପାଦନ କରନ୍ତୁ
+edited	ସମ୍ପାଦିତ
+not_signed	ବିନା ଦସ୍ତଖତ
+pin	ପିନ୍ କରନ୍ତୁ
+unpin	ପିନ୍ ହଟାନ୍ତୁ
+delete_for_me	ମୋ ପାଇଁ ଡିଲିଟ୍ କରନ୍ତୁ
+delete_for_everyone	ସମସ୍ତଙ୍କ ପାଇଁ ଡିଲିଟ୍ କରନ୍ତୁ
+msg_preview_deleted	ଏହି ମେସେଜ୍ ଡିଲିଟ୍ କରାଯାଇଛି
+saved_not_encrypted	ସେଭ୍ ହୋଇଥିବା କପି ଏନକ୍ରିପ୍ଟ ହୋଇନାହିଁ।
 hide_address	ମୋ ଠିକଣା ଲୁଚାନ୍ତୁ
 hide_address_warning	ଏହା ସିଧାସଳଖ (p2p) କଲ୍ ବନ୍ଦ କରେ। କଲ୍ ଆମ ସର୍ଭର ଦେଇ ଯାଏ, ତେଣୁ ଧୀର ହୋଇପାରେ। ସେଗୁଡ଼ିକ ଏନକ୍ରିପ୍ଟେଡ୍ ରହେ।
+
+# ——— Terms, help, reports ———
+terms_agree	ଆଗକୁ ବଢ଼ି ଆପଣ ବ୍ୟବହାର ସର୍ତ୍ତାବଳୀ ଓ ଗୋପନୀୟତା ନୀତି ସ୍ୱୀକାର କରୁଛନ୍ତି।
+terms	ବ୍ୟବହାର ସର୍ତ୍ତାବଳୀ
+privacy	ଗୋପନୀୟତା ନୀତି
+help	ସାହାଯ୍ୟ
+licences	ଓପନ୍-ସୋର୍ସ ଲାଇସେନ୍ସ
+report	ଅଭିଯୋଗ କରନ୍ତୁ
+report_body	କ'ଣ ହେଲା ତାହା {email} କୁ ଲେଖନ୍ତୁ। ଆପଣ ଏହି ବ୍ୟକ୍ତିଙ୍କୁ ବ୍ଲକ୍ ମଧ୍ୟ କରିପାରିବେ।
+problem_nav	Ghal Bol ରେ ସମସ୍ୟା ହୋଇଥିଲା — ରିପୋର୍ଟ ପଠାନ୍ତୁ
+problem_body	ଆପ୍ କେଉଁଠାରେ ବିଫଳ ହେଲା ତାହା ରିପୋର୍ଟ କହେ। ଏଥିରେ ବାର୍ତ୍ତା, ନାମ କିମ୍ବା କି ନାହିଁ।

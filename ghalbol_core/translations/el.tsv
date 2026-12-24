@@ -97,6 +97,7 @@ hide	Απόκρυψη
 unlock_with_biometrics	Ξεκλείδωμα με βιομετρικά
 forgot_password	Ξεχάσατε τον κωδικό;
 delete_identity	Διαγραφή ταυτότητας από αυτή τη συσκευή
+delete_identity_warning	Αυτό διαγράφει την ταυτότητά σας από αυτή τη συσκευή. Χωρίς το ιδιωτικό κλειδί και τον αλγόριθμό του, τα μηνύματα και οι επαφές σας δεν θα μπορέσουν ποτέ ξανά να ανοίξουν. Αποθηκεύστε πρώτα το κλειδί και τον αλγόριθμο.
 import_keystore_backup	Εισαγωγή αντιγράφου αποθήκης κλειδιών
 import_backup_body	Επικολλήστε ολόκληρο το JSON της αποθήκης κλειδιών (το αρχείο ghalbol-keystore.json). Χρησιμοποιήστε τον ίδιο κωδικό που εισάγετε στην οθόνη ξεκλειδώματος.
 import	Εισαγωγή
@@ -305,7 +306,6 @@ msg_saved_to	Αποθηκεύτηκε στο {path}
 msg_saved_to_downloads_as	Αποθηκεύτηκε στις Λήψεις ως {name}
 msg_could_not_save_attachment	Δεν ήταν δυνατή η αποθήκευση του συνημμένου: {error}
 msg_attachment_missing	Το συνημμένο αρχείο λείπει
-msg_attachment_too_large_to_save	Το συνημμένο είναι πολύ μεγάλο για αποθήκευση
 msg_attachment_too_large	Το συνημμένο είναι πολύ μεγάλο.
 msg_attachment_empty	Το συνημμένο είναι κενό.
 msg_attachment_offer_expired	Το συνημμένο δεν είναι πλέον διαθέσιμο.
@@ -386,6 +386,36 @@ msg_call_video	Βιντεοκλήση
 msg_call_missed_voice	Αναπάντητη φωνητική κλήση
 msg_call_missed_video	Αναπάντητη βιντεοκλήση
 msg_call_cancelled	{kind} · ακυρώθηκε
+msg_call_no_answer	{kind} · χωρίς απάντηση
+msg_call_declined	{kind} · απορρίφθηκε
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Σήμερα
+day_yesterday	Χθες
+
+# ——— Options for a message ———
+reply	Απάντηση
+copy	Αντιγραφή
+edit	Επεξεργασία
+edited	Επεξεργασμένο
+not_signed	Χωρίς υπογραφή
+pin	Καρφίτσωμα
+unpin	Ξεκαρφίτσωμα
+delete_for_me	Διαγραφή για εμένα
+delete_for_everyone	Διαγραφή για όλους
+msg_preview_deleted	Αυτό το μήνυμα διαγράφηκε
+saved_not_encrypted	Το αποθηκευμένο αντίγραφο δεν είναι κρυπτογραφημένο.
 hide_address	Απόκρυψη της διεύθυνσής μου
 hide_address_warning	Αυτό απενεργοποιεί τις απευθείας (p2p) κλήσεις. Οι κλήσεις περνούν από τον διακομιστή μας και μπορεί να είναι πιο αργές. Παραμένουν κρυπτογραφημένες.
+
+# ——— Terms, help, reports ———
+terms_agree	Συνεχίζοντας, αποδέχεστε τους όρους χρήσης και την πολιτική απορρήτου.
+terms	Όροι χρήσης
+privacy	Πολιτική απορρήτου
+help	Βοήθεια
+licences	Άδειες ανοιχτού κώδικα
+report	Αναφορά
+report_body	Γράψτε στο {email} τι συνέβη. Μπορείτε επίσης να αποκλείσετε αυτό το άτομο.
+problem_nav	Το Ghal Bol είχε πρόβλημα — στείλτε αναφορά
+problem_body	Η αναφορά λέει πού απέτυχε η εφαρμογή. Δεν περιέχει μηνύματα, ονόματα ή κλειδιά.

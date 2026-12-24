@@ -1,5 +1,6 @@
 //! Chat bubble + roster helpers.
 
+use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, ChatLine, RosterEntry};
 use makepad_widgets::*;
 
@@ -115,7 +116,7 @@ pub(crate) struct Bubble {
     pub(crate) body: String,
     /// Secondary line under the body (size / Downloaded / Downloading…).
     pub(crate) detail: String,
-    /// Flutter `_bubbleSenderCaption`: "You" or the peer title.
+    /// Time sent; "You" or the peer title on a row without a time.
     pub(crate) caption: String,
     pub(crate) tick: String,
     pub(crate) read: bool,
@@ -195,14 +196,21 @@ pub(crate) fn send_text_block_reason(
 
 pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
     use crate::i18n::{tr, trf};
-    let caption = if line.outgoing {
+    let time = chat_time::clock(line.at_ms);
+    let caption = if !time.is_empty() {
+        time
+    } else if line.outgoing {
         tr("you")
     } else if peer_title.is_empty() {
         tr("contact")
     } else {
         peer_title.to_string()
     };
-    let (body, detail) = if line.kind == "call_event" {
+    let caption = if line.edited_ms > 0 { format!("{} · {caption}", tr("edited")) } else { caption };
+    let caption = if line.unsigned { format!("{} · {caption}", tr("not_signed")) } else { caption };
+    let (body, detail) = if line.kind == "deleted" {
+        (tr("msg_preview_deleted"), String::new())
+    } else if line.kind == "call_event" {
         (crate::i18n::shown_preview(&line.text), String::new())
     } else if line.kind == "voice" {
         let secs = (line.duration_ms / 1000).max(1);
@@ -236,7 +244,7 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
     } else {
         (line.text.clone(), String::new())
     };
-    if !line.outgoing {
+    if !line.outgoing || line.kind == "deleted" {
         return Bubble {
             body,
             detail,
@@ -267,6 +275,45 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
         tick: tick.to_string(),
         read,
         failed,
+    }
+}
+
+/// Where a file went, and that the app no longer protects that copy.
+pub(crate) fn saved_note(done: &str) -> String {
+    format!("{}\n{}", crate::i18n::shown(done), crate::i18n::tr("saved_not_encrypted"))
+}
+
+/// "👍 ❤", or "👍 2" when both people chose the same.
+pub(crate) fn reactions_of(line: &ChatLine) -> String {
+    let (mine, theirs) = (line.my_reaction.as_str(), line.their_reaction.as_str());
+    if !mine.is_empty() && mine == theirs {
+        return format!("{mine} 2");
+    }
+    format!("{theirs} {mine}").trim().to_string()
+}
+
+/// What an edited message said before, and when each version was written.
+pub(crate) fn earlier_of(lang: &str, line: &ChatLine) -> String {
+    let mut out = Vec::new();
+    let mut previous = line.at_ms;
+    for version in &line.earlier {
+        out.push(format!("{}\n{}", day_and_clock(lang, previous, version.at_ms), version.text));
+        previous = version.at_ms;
+    }
+    out.join("\n\n")
+}
+
+/// The time, with its day when that is another one than that of `previous_ms`.
+pub(crate) fn day_and_clock(lang: &str, previous_ms: i64, at_ms: i64) -> String {
+    let day = chat_time::day_separator(lang, Some(previous_ms), at_ms).unwrap_or_default();
+    format!("{day} {}", chat_time::clock(at_ms)).trim().to_string()
+}
+
+pub(crate) fn quote_author(quote: &host::Quote, peer_title: &str) -> String {
+    if quote.outgoing {
+        crate::i18n::tr("you")
+    } else {
+        peer_title.to_string()
     }
 }
 
@@ -446,6 +493,15 @@ mod bubble_tests {
             local_path: String::new(),
             message_id: String::new(),
             size_bytes: 0,
+            is_photo: false,
+            reply_to: None,
+            my_reaction: String::new(),
+            their_reaction: String::new(),
+            at_ms: 0,
+            edited_ms: 0,
+            unsigned: false,
+            earlier: Vec::new(),
+            resend_id: String::new(),
         }
     }
 
@@ -476,6 +532,14 @@ mod bubble_tests {
         let failed = bubble_of(&line(true, "failed", "oops"), "Bob");
         assert!(failed.failed);
         assert_eq!(failed.tick, "!");
+    }
+
+    #[test]
+    fn unsigned_message_says_so() {
+        let mut from_bob = line(false, "read", "hi");
+        assert!(!bubble_of(&from_bob, "Bob").caption.contains(&crate::i18n::tr("not_signed")));
+        from_bob.unsigned = true;
+        assert!(bubble_of(&from_bob, "Bob").caption.starts_with(&crate::i18n::tr("not_signed")));
     }
 
     #[test]
@@ -616,5 +680,14 @@ mod bubble_tests {
         assert!(inbound.tick.is_empty());
         assert!(!inbound.read);
         assert_eq!(inbound.caption, "Alice");
+    }
+
+    #[test]
+    fn a_row_with_a_time_shows_it_in_place_of_the_name() {
+        let mut sent = line(true, "sent", "hi");
+        sent.at_ms = 1_798_000_000_000;
+        let caption = bubble_of(&sent, "Alice").caption;
+        assert_eq!(caption, ghalbol_core::chat_time::clock(sent.at_ms));
+        assert_eq!(caption.len(), 5);
     }
 }

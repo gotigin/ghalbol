@@ -97,6 +97,7 @@ hide	Жасыру
 unlock_with_biometrics	Биометрия арқылы ашу
 forgot_password	Құпиясөзді ұмыттыңыз ба?
 delete_identity	Осы құрылғыдағы идентификаторды жою
+delete_identity_warning	Бұл идентификаторыңызды осы құрылғыдан жояды. Жеке кілт пен оның алгоритмінсіз хабарларыңыз бен контактілеріңіз енді ешқашан ашылмайды. Алдымен кілт пен алгоритмді сақтап алыңыз.
 import_keystore_backup	Кілттер қоймасының сақтық көшірмесін импорттау
 import_backup_body	Кілттер қоймасының JSON мәтінін толық қойыңыз (ghalbol-keystore.json ретінде сақталған файл). Құлыпты ашу экранында енгізетін қолданба құпиясөзін пайдаланыңыз.
 import	Импорттау
@@ -305,7 +306,6 @@ msg_saved_to	Сақталды: {path}
 msg_saved_to_downloads_as	«Жүктеулер» қалтасына {name} ретінде сақталды
 msg_could_not_save_attachment	Тіркемені сақтау мүмкін болмады: {error}
 msg_attachment_missing	Тіркеме файлы жоқ
-msg_attachment_too_large_to_save	Тіркеме файлы сақтау үшін тым үлкен
 msg_attachment_too_large	Тіркеме файлы тым үлкен.
 msg_attachment_empty	Тіркеме бос.
 msg_attachment_offer_expired	Файлдың мерзімі өтті, оны енді жүктеп алу мүмкін емес.
@@ -386,6 +386,36 @@ msg_call_video	Бейнеқоңырау
 msg_call_missed_voice	Өткізіп алынған дауыстық қоңырау
 msg_call_missed_video	Өткізіп алынған бейнеқоңырау
 msg_call_cancelled	{kind} · бас тартылды
+msg_call_no_answer	{kind} · жауап жоқ
+msg_call_declined	{kind} · қабылданбады
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Бүгін
+day_yesterday	Кеше
+
+# ——— Options for a message ———
+reply	Жауап беру
+copy	Көшіру
+edit	Өңдеу
+edited	Өңделді
+not_signed	Қолтаңбасыз
+pin	Бекіту
+unpin	Бекітуді алу
+delete_for_me	Менде жою
+delete_for_everyone	Барлығында жою
+msg_preview_deleted	Бұл хабар жойылды
+saved_not_encrypted	Сақталған көшірме шифрланбаған.
 hide_address	Мекенжайымды жасыру
 hide_address_warning	Бұл тікелей (p2p) қоңырауларды өшіреді. Қоңыраулар серверіміз арқылы өтеді, сондықтан баяуырақ болуы мүмкін. Олар шифрланған күйде қалады.
+
+# ——— Terms, help, reports ———
+terms_agree	Жалғастыру арқылы сіз пайдалану шарттары мен құпиялылық саясатын қабылдайсыз.
+terms	Пайдалану шарттары
+privacy	Құпиялылық саясаты
+help	Көмек
+licences	Ашық код лицензиялары
+report	Шағымдану
+report_body	Не болғанын {email} мекенжайына жазыңыз. Бұл адамды бұғаттай аласыз.
+problem_nav	Ghal Bol-да ақау болды — есеп жіберу
+problem_body	Есеп қолданбаның қай жерде істен шыққанын айтады. Онда хабарлама, есім немесе кілт жоқ.

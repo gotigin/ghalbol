@@ -97,6 +97,7 @@ hide	ซ่อน
 unlock_with_biometrics	ปลด​ล็อก​ด้วย​ไบโอเมตริก
 forgot_password	ลืม​รหัสผ่าน?
 delete_identity	ลบ​ตัวตน​บน​อุปกรณ์​นี้
+delete_identity_warning	การดำเนินการ​นี้​จะ​ลบ​ตัวตน​ของ​คุณ​ออก​จาก​อุปกรณ์​นี้ หาก​ไม่​มี​คีย์​ส่วนตัว​และ​อัลกอริทึม​ของ​คีย์ จะ​เปิด​ข้อความ​และ​รายชื่อ​ติดต่อ​ของ​คุณ​ไม่​ได้​อีก​เลย โปรด​บันทึก​คีย์​และ​อัลกอริทึม​ก่อน
 import_keystore_backup	นำ​เข้า​ข้อมูลสำรอง​คลัง​คีย์
 import_backup_body	วาง JSON คลัง​คีย์​ทั้งหมด (ไฟล์​ที่​บันทึก​ไว้​ชื่อ ghalbol-keystore.json) ใช้​รหัสผ่าน​แอป​เดียว​กับ​ที่​ใส่​ใน​หน้า​ปลด​ล็อก
 import	นำ​เข้า
@@ -305,7 +306,6 @@ msg_saved_to	บันทึก​ไว้​ที่ {path}
 msg_saved_to_downloads_as	บันทึก​ลง​ดาวน์โหลด​เป็น {name}
 msg_could_not_save_attachment	บันทึก​ไฟล์​แนบ​ไม่​ได้: {error}
 msg_attachment_missing	ไม่​พบ​ไฟล์​แนบ
-msg_attachment_too_large_to_save	ไฟล์​แนบ​ใหญ่​เกิน​กว่า​จะ​บันทึก​ได้
 msg_attachment_too_large	ไฟล์​แนบ​ใหญ่​เกินไป
 msg_attachment_empty	ไฟล์​แนบ​ว่างเปล่า
 msg_attachment_offer_expired	ไฟล์​แนบ​หมดอายุ​แล้ว
@@ -386,6 +386,36 @@ msg_call_video	วิดีโอ​คอล
 msg_call_missed_voice	สาย​ที่​ไม่​ได้​รับ (โทร​ด้วย​เสียง)
 msg_call_missed_video	สาย​ที่​ไม่​ได้​รับ (วิดีโอ​คอล)
 msg_call_cancelled	{kind} · ยกเลิก​แล้ว
+msg_call_no_answer	{kind} · ไม่​มี​ผู้​รับ​สาย
+msg_call_declined	{kind} · ถูก​ปฏิเสธ
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	วันนี้
+day_yesterday	เมื่อวาน
+
+# ——— Options for a message ———
+reply	ตอบกลับ
+copy	คัดลอก
+edit	แก้ไข
+edited	แก้ไขแล้ว
+not_signed	ไม่มีลายเซ็น
+pin	ปักหมุด
+unpin	เลิกปักหมุด
+delete_for_me	ลบ​สำหรับ​ฉัน
+delete_for_everyone	ลบ​สำหรับ​ทุกคน
+msg_preview_deleted	ข้อความ​นี้​ถูก​ลบ​แล้ว
+saved_not_encrypted	สำเนา​ที่​บันทึก​ไว้​ไม่ได้​เข้ารหัส
 hide_address	ซ่อนที่อยู่ของฉัน
 hide_address_warning	การตั้งค่านี้จะปิดการโทรโดยตรง (p2p) การโทรจะผ่านเซิร์ฟเวอร์ของเรา จึงอาจช้าลง แต่ยังคงเข้ารหัสอยู่
+
+# ——— Terms, help, reports ———
+terms_agree	เมื่อดำเนินการต่อ แสดงว่าคุณยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว
+terms	ข้อกำหนดการใช้งาน
+privacy	นโยบายความเป็นส่วนตัว
+help	ความช่วยเหลือ
+licences	สัญญาอนุญาตโอเพนซอร์ส
+report	รายงาน
+report_body	เขียนถึง {email} ว่าเกิดอะไรขึ้น คุณยังบล็อกบุคคลนี้ได้ด้วย
+problem_nav	Ghal Bol พบปัญหา — ส่งรายงาน
+problem_body	รายงานบอกว่าแอปขัดข้องที่จุดใด ไม่มีข้อความ ชื่อ หรือคีย์

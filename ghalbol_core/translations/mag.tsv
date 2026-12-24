@@ -91,6 +91,7 @@ hide	नुकावऽ
 unlock_with_biometrics	बायोमेट्रिक से अनलॉक करऽ
 forgot_password	पासवर्ड भुला गेलइ?
 delete_identity	ई डिवाइस से पहचान मिटावऽ
+delete_identity_warning	एकरा से अपने के पहचान ई डिवाइस से मिट जइतइ। निजी चाबी आउ ओकर एल्गोरिदम के बिना अपने के संदेश आउ संपर्क फेर कभियो नञ खुलतइ। पहिले चाबी आउ एल्गोरिदम सहेज लऽ।
 import_keystore_backup	कीस्टोर बैकअप इंपोर्ट करऽ
 import_backup_body	पूरा कीस्टोर JSON चिपकावऽ (जे फाइल ghalbol-keystore.json नाम से सहेजल हे)। उहे ऐप पासवर्ड लगावऽ जे अनलॉक स्क्रीन पर लिखऽ हऽ।
 import	इंपोर्ट करऽ
@@ -287,7 +288,6 @@ msg_saved_to	{path} में सहेजल गेल
 msg_saved_to_downloads_as	डाउनलोड में {name} नाम से सहेजल गेल
 msg_could_not_save_attachment	अटैचमेंट सहेजल नञ जा सकल: {error}
 msg_attachment_missing	अटैचमेंट फाइल नञ मिल रहल हे
-msg_attachment_too_large_to_save	अटैचमेंट फाइल सहेजे ला बहुत बड़ हे
 msg_attachment_too_large	अटैचमेंट फाइल बहुत बड़ हे।
 msg_attachment_empty	अटैचमेंट खाली हे।
 msg_attachment_offer_expired	भेजल फाइल के समय खतम हो गेल।
@@ -366,6 +366,34 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छूटल वॉइस कॉल
 msg_call_missed_video	छूटल वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कोई जवाब नऽ
+msg_call_declined	{kind} · मना कइल गेल
 msg_call_duration	{kind} · {time}
+day_today	आज
+day_yesterday	कल्ह
+
+# ——— Options for a message ———
+reply	जवाब दऽ
+copy	कॉपी करऽ
+edit	बदलऽ
+edited	बदलल गेल
+not_signed	बिना दस्तखत के
+pin	पिन करऽ
+unpin	पिन हटावऽ
+delete_for_me	हमरा ला मिटावऽ
+delete_for_everyone	सबके ला मिटावऽ
+msg_preview_deleted	ई संदेश मिटा देल गेलइ
+saved_not_encrypted	सेव कइल कॉपी एन्क्रिप्ट नञ् हे।
 hide_address	हमर पता छिपावऽ
 hide_address_warning	एकरा से सीधा (p2p) कॉल बंद हो जा हइ। कॉल हमनी के सर्वर से होके जा हइ, एहिसे धीमा हो सकऽ हइ। ऊ एन्क्रिप्टेड रहऽ हइ।
+
+# ——— Terms, help, reports ———
+terms_agree	आगे बढ़े से अपने उपयोग के शर्त आउ गोपनीयता नीति माने हऽ।
+terms	उपयोग के शर्त
+privacy	गोपनीयता नीति
+help	मदद
+licences	ओपन-सोर्स लाइसेंस
+report	शिकायत करऽ
+report_body	का होलइ, {email} पर लिखऽ। अपने ई अदमी के ब्लॉक भी कर सकऽ हऽ।
+problem_nav	Ghal Bol में गड़बड़ होलइ हल — रिपोर्ट भेजऽ
+problem_body	रिपोर्ट बतावऽ हइ कि ऐप कहाँ बिगड़लइ। एकरा में कोई संदेश, नाम भा चाबी नञ हे।

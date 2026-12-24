@@ -97,6 +97,7 @@ hide	إخفاء
 unlock_with_biometrics	الفتح بالبصمة
 forgot_password	هل نسيت كلمة المرور؟
 delete_identity	حذف الهوية من هذا الجهاز
+delete_identity_warning	سيؤدي هذا إلى حذف هويتك من هذا الجهاز. بدون مفتاحك الخاص وخوارزميته لن يمكن فتح رسائلك وجهات اتصالك مرة أخرى أبدًا. احفظ المفتاح والخوارزمية أولًا.
 import_keystore_backup	استيراد نسخة احتياطية لمخزن المفاتيح
 import_backup_body	الصق محتوى JSON الكامل لمخزن المفاتيح (الملف المحفوظ باسم ghalbol-keystore.json). استخدم كلمة مرور التطبيق نفسها التي تدخلها في شاشة فتح القفل.
 import	استيراد
@@ -305,7 +306,6 @@ msg_saved_to	حُفظ في {path}
 msg_saved_to_downloads_as	حُفظ في التنزيلات باسم {name}
 msg_could_not_save_attachment	تعذّر حفظ المرفق: {error}
 msg_attachment_missing	ملف المرفق مفقود
-msg_attachment_too_large_to_save	ملف المرفق كبير جدًا بحيث لا يمكن حفظه
 msg_attachment_too_large	ملف المرفق كبير جدًا.
 msg_attachment_empty	المرفق فارغ.
 msg_attachment_offer_expired	انتهت صلاحية عرض المرفق.
@@ -386,6 +386,36 @@ msg_call_video	مكالمة فيديو
 msg_call_missed_voice	مكالمة صوتية فائتة
 msg_call_missed_video	مكالمة فيديو فائتة
 msg_call_cancelled	{kind} · أُلغيت
+msg_call_no_answer	{kind} · لا رد
+msg_call_declined	{kind} · مرفوضة
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	اليوم
+day_yesterday	أمس
+
+# ——— Options for a message ———
+reply	رد
+copy	نسخ
+edit	تعديل
+edited	معدّلة
+not_signed	غير موقّعة
+pin	تثبيت
+unpin	إلغاء التثبيت
+delete_for_me	حذف لديّ
+delete_for_everyone	حذف لدى الجميع
+msg_preview_deleted	تم حذف هذه الرسالة
+saved_not_encrypted	النسخة المحفوظة غير مشفّرة.
 hide_address	إخفاء عنواني
 hide_address_warning	يوقف هذا المكالمات المباشرة (p2p). تمر المكالمات عبر خادمنا، لذلك قد تكون أبطأ. وتبقى مشفّرة.
+
+# ——— Terms, help, reports ———
+terms_agree	بالمتابعة، فإنك توافق على شروط الاستخدام وسياسة الخصوصية.
+terms	شروط الاستخدام
+privacy	سياسة الخصوصية
+help	المساعدة
+licences	تراخيص المصادر المفتوحة
+report	إبلاغ
+report_body	اكتب إلى {email} ما حدث. يمكنك أيضًا حظر هذا الشخص.
+problem_nav	واجه Ghal Bol مشكلة — أرسل تقريرًا
+problem_body	يوضح التقرير أين تعطل التطبيق. لا يحتوي على رسائل أو أسماء أو مفاتيح.

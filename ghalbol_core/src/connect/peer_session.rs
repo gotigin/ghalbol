@@ -14,6 +14,7 @@ use super::channel_mux::{
     CHANNEL_CALL_AUDIO, CHANNEL_CALL_VIDEO, CHANNEL_KEEPALIVE, CHANNEL_MSG, MUX_HEADER_LEN,
 };
 use super::frames::{WireDispatchCtx, dispatch_mux_payload, on_session_ready};
+use super::lan_knock::{HandshakeKey, answer_knock, knock};
 use super::noise_session::ConnectNoiseSession;
 use super::session::{SessionState, chrono_now_ms};
 use super::types::{GossipChatEvent, SessionPeer};
@@ -23,6 +24,8 @@ use crate::p2p::native_log;
 
 /// Wall-clock guard for half-open TCP before transport mode (peer may stall mid-handshake).
 const NOISE_HANDSHAKE_TIMEOUT: Duration = Duration::from_secs(20);
+/// Two short messages on the local network.
+const KNOCK_TIMEOUT: Duration = Duration::from_secs(5);
 /// Cap parallel TCP dials so a coord addr list cannot pin unbounded `dial_inflight` entries.
 const MAX_DIAL_INFLIGHT: usize = 128;
 /// Cap live Noise/mux tasks (writers map mirrors this).
@@ -44,6 +47,8 @@ pub(crate) enum SessionWireItem {
     Mux { channel: u32, payload: Vec<u8> },
     /// A call's picture packet; `waiting` ends when it has been written.
     Video { payload: Vec<u8>, waiting: Waiting },
+    /// A call invitation went out: find out soon whether the peer still hears us.
+    StillThere,
 }
 
 /// What waits for the socket. The stream keeps its order, so a packet that is behind a picture
@@ -53,6 +58,7 @@ struct Outbox {
     signals: VecDeque<(u32, Vec<u8>)>,
     voice: VecDeque<(Instant, Vec<u8>)>,
     bulk: VecDeque<(u32, Vec<u8>, Option<Waiting>)>,
+    still_there: Option<Instant>,
 }
 
 /// Voice that has waited longer is left out: it would be heard late, or not at all.
@@ -61,6 +67,7 @@ const MAX_VOICE_WAIT: Duration = Duration::from_millis(400);
 impl Outbox {
     fn push(&mut self, item: SessionWireItem) {
         match item {
+            SessionWireItem::StillThere => self.still_there = Some(Instant::now()),
             SessionWireItem::Channel0(frame) => self.signals.push_back((CHANNEL_MSG, frame)),
             SessionWireItem::Video { payload, waiting } => {
                 self.bulk.push_back((CHANNEL_CALL_VIDEO, payload, Some(waiting)));
@@ -91,18 +98,39 @@ impl Outbox {
 #[cfg(any(target_os = "linux", target_os = "android"))]
 const MAX_UNSENT_BYTES: u32 = 4 * 1024;
 
+/// A connection on which the peer's system confirms nothing for this long is closed. When a peer
+/// changes networks its old connection stays open here, and a call sent into it would be lost.
+#[cfg(any(target_os = "linux", target_os = "android"))]
+const UNCONFIRMED_LIMIT: Duration = Duration::from_secs(4);
+
 /// While pictures go out, ask this often how long the way takes. Every version answers.
 const PATH_CHECK: Duration = Duration::from_millis(500);
 const PATH_CHECK_FOR: Duration = Duration::from_secs(2);
+
+/// After a call invitation the same question is asked for this long. The peer's system may have
+/// confirmed the invitation and left the network before its app read it, and then nothing is left
+/// that the system could report as unconfirmed.
+const STILL_THERE_FOR: Duration = Duration::from_secs(10);
+/// Without an answer for this long, the connection is closed and the invitation takes a new one.
+const NO_ANSWER_LIMIT: Duration = Duration::from_secs(3);
 
 /// For connections that carry calls: send small packets at once, and keep little in the system.
 pub(crate) fn tune_for_calls(stream: &TcpStream) {
     let _ = stream.set_nodelay(true);
     #[cfg(any(target_os = "linux", target_os = "android"))]
-    let _ = socket2::SockRef::from(stream).set_tcp_notsent_lowat(MAX_UNSENT_BYTES);
+    {
+        let socket = socket2::SockRef::from(stream);
+        let _ = socket.set_tcp_notsent_lowat(MAX_UNSENT_BYTES);
+        let _ = socket.set_tcp_user_timeout(Some(UNCONFIRMED_LIMIT));
+    }
 }
 
+/// Direct connections that come up within this time are taken for dialed at the same moment. An
+/// older one may be dead without our knowing, and gives way to any new one.
+const SAME_MOMENT: Duration = Duration::from_secs(10);
+
 struct ActiveSession {
+    since: std::time::Instant,
     is_outbound: bool,
     /// Without the bridge: the peer sees our address.
     direct: bool,
@@ -160,21 +188,38 @@ impl PeerSessionRegistry {
             .is_some_and(|g| g.contains_key(peer))
     }
 
-    fn should_drop_new_outbound(&self, peer_wire: &SessionPeer) -> bool {
-        self.has_session(peer_wire) && self.local_identity_wire.as_str() < peer_wire.as_str()
+    /// Whether a new session is not to take the place of the one that is there.
+    ///
+    /// Two devices that find each other on the local network often dial at the same moment. Both
+    /// must then keep the same connection: the one dialed by the larger identity. Otherwise each
+    /// may close the one that the other keeps.
+    fn is_duplicate(&self, old: &ActiveSession, peer: &SessionPeer, is_outbound: bool, direct: bool) -> bool {
+        let we_are_larger = self.local_identity_wire.as_str() > peer.as_str();
+        if direct && old.direct {
+            old.is_outbound != is_outbound
+                && is_outbound != we_are_larger
+                && old.since.elapsed() < SAME_MOMENT
+        } else {
+            is_outbound && !we_are_larger
+        }
     }
 
+    /// Give the peer's place to a new session. False: another one keeps it.
     pub fn register_session(
         &self,
         peer: SessionPeer,
         is_outbound: bool,
         direct: bool,
         abort: Arc<AtomicBool>,
-    ) {
+    ) -> bool {
         let replaced = if let Ok(mut g) = self.sessions.write() {
+            let old = g.get(&peer).filter(|old| !old.abort.load(Ordering::SeqCst));
+            if old.is_some_and(|old| self.is_duplicate(old, &peer, is_outbound, direct)) {
+                return false;
+            }
             match g.insert(
                 peer.clone(),
-                ActiveSession { is_outbound, direct, abort },
+                ActiveSession { since: Instant::now(), is_outbound, direct, abort },
             ) {
                 Some(old) => {
                     old.abort.store(true, Ordering::SeqCst);
@@ -183,7 +228,7 @@ impl PeerSessionRegistry {
                 None => false,
             }
         } else {
-            return;
+            return false;
         };
         if replaced {
             // Drop the dying task's sender so outbound cannot race the replacement handshake.
@@ -191,6 +236,12 @@ impl PeerSessionRegistry {
                 w.remove(&peer);
             }
         }
+        true
+    }
+
+    /// How long ago the session with `peer` began.
+    pub fn session_age(&self, peer: &SessionPeer) -> Option<std::time::Duration> {
+        self.sessions.read().ok()?.get(peer).map(|s| s.since.elapsed())
     }
 
     pub fn remove_session(&self, peer: &SessionPeer) {
@@ -228,19 +279,6 @@ impl PeerSessionRegistry {
         still_owner
     }
 
-    pub fn abort_outbound_duplicate(&self, peer: &SessionPeer) {
-        if self.local_identity_wire.as_str() >= peer.as_str() {
-            return;
-        }
-        if let Ok(g) = self.sessions.read() {
-            if let Some(s) = g.get(peer) {
-                if s.is_outbound {
-                    s.abort.store(true, Ordering::SeqCst);
-                }
-            }
-        }
-    }
-
     /// Peers that are connected without the bridge.
     pub fn direct_peers(&self) -> Vec<SessionPeer> {
         self.sessions
@@ -252,6 +290,11 @@ impl PeerSessionRegistry {
                     .collect()
             })
             .unwrap_or_default()
+    }
+
+    /// Everybody with an open session, whatever its path.
+    pub fn session_peers(&self) -> Vec<SessionPeer> {
+        self.sessions.read().map(|g| g.keys().cloned().collect()).unwrap_or_default()
     }
 
     /// Stop every live Noise/mux task (log out / worker shutdown).
@@ -298,6 +341,11 @@ pub(crate) fn queue_mux_for_peer(
 }
 
 /// Queue one picture packet and count it in `backlog` until it is written.
+/// Ask a peer that has just been sent a call invitation whether it is still there.
+pub(crate) fn ask_still_there(writers: &SessionWriters, peer: &SessionPeer) {
+    let _ = queue_item_for_peer(writers, peer, SessionWireItem::StillThere);
+}
+
 pub(crate) fn queue_video_for_peer(
     writers: &SessionWriters,
     peer: &SessionPeer,
@@ -323,6 +371,8 @@ fn queue_item_for_peer(
         .map_err(|_| "connect session closed".to_string())
 }
 
+/// Dial an address of `peer_wire`. `on_lan`: found by LAN discovery, where the device answers only
+/// after a knock. Addresses published through coord are those of older apps, which don't know it.
 pub(crate) async fn dial_peer_tcp(
     registry: Arc<PeerSessionRegistry>,
     session: Arc<SessionState>,
@@ -331,6 +381,7 @@ pub(crate) async fn dial_peer_tcp(
     peer_wire: SessionPeer,
     host: String,
     port: u16,
+    on_lan: bool,
 ) {
     if !session.may_show_address_to(&peer_wire) {
         return;
@@ -339,7 +390,7 @@ pub(crate) async fn dial_peer_tcp(
         return;
     }
     native_log::info("connect", format!("dial {peer_wire} at {host}:{port}"));
-    let stream = match tokio::time::timeout(
+    let mut stream = match tokio::time::timeout(
         Duration::from_secs(4),
         TcpStream::connect((host.as_str(), port)),
     )
@@ -368,8 +419,25 @@ pub(crate) async fn dial_peer_tcp(
             return;
         }
     };
+    let mut knock_key = None;
+    if on_lan {
+        let knocked = async { knock(&identity, &peer_wire, &mut stream).await };
+        match tokio::time::timeout(KNOCK_TIMEOUT, knocked).await {
+            Ok(Ok(key)) => knock_key = Some(key),
+            Ok(Err(e)) => {
+                registry.end_dial(&peer_wire);
+                native_log::warn("connect", format!("no answer from {peer_wire}: {e}"));
+                return;
+            }
+            Err(_) => {
+                registry.end_dial(&peer_wire);
+                native_log::warn("connect", format!("no answer from {peer_wire}: timed out"));
+                return;
+            }
+        }
+    }
     start_session(
-        registry, session, identity, events_tx, peer_wire, true, stream,
+        registry, session, identity, events_tx, peer_wire, true, knock_key, stream,
     )
     .await;
 }
@@ -379,20 +447,33 @@ pub(crate) async fn accept_inbound_tcp(
     session: Arc<SessionState>,
     identity: crate::DecryptedIdentity,
     events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
-    stream: TcpStream,
+    mut stream: TcpStream,
     remote_addr: std::net::SocketAddr,
 ) {
     if crate::address_privacy::hidden_from_everyone(session.app_namespace.as_deref()) {
         return;
     }
     native_log::info("connect", format!("inbound TCP from {remote_addr}"));
+    let knocked = answer_knock(&identity, |who| session.may_show_address_to(who), &mut stream);
+    let (knock_key, caller) = match tokio::time::timeout(KNOCK_TIMEOUT, knocked).await {
+        Ok(Ok(v)) => v,
+        Ok(Err(e)) => {
+            native_log::info("connect", format!("close {remote_addr}: {e}"));
+            return;
+        }
+        Err(_) => {
+            native_log::info("connect", format!("close {remote_addr}: no knock"));
+            return;
+        }
+    };
     start_session(
         registry,
         session,
         identity,
         events_tx,
-        String::new(),
+        caller,
         false,
+        Some(knock_key),
         stream,
     )
     .await;
@@ -405,6 +486,7 @@ async fn start_session(
     events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
     expected_peer: SessionPeer,
     is_outbound: bool,
+    knock_key: Option<HandshakeKey>,
     stream: TcpStream,
 ) {
     tune_for_calls(&stream);
@@ -417,6 +499,7 @@ async fn start_session(
         expected_peer,
         is_outbound,
         true,
+        knock_key,
         read,
         write,
     )
@@ -431,6 +514,7 @@ pub(crate) async fn start_session_io<R, W>(
     expected_peer: SessionPeer,
     is_outbound: bool,
     direct: bool,
+    knock_key: Option<HandshakeKey>,
     read: R,
     write: W,
 ) where
@@ -438,11 +522,15 @@ pub(crate) async fn start_session_io<R, W>(
     W: AsyncWrite + Unpin + Send + 'static,
 {
     let transport_pk = session.transport_pk();
+    let knock_key = knock_key.as_ref();
     let hs_fut = async {
         if is_outbound {
-            ConnectNoiseSession::initiator(&identity, &transport_pk, read, write).await
+            ConnectNoiseSession::initiator(
+                &identity, &transport_pk, &expected_peer, knock_key, read, write,
+            )
+            .await
         } else {
-            ConnectNoiseSession::responder(&identity, &transport_pk, read, write).await
+            ConnectNoiseSession::responder(&identity, &transport_pk, knock_key, read, write).await
         }
     };
     let hs = tokio::time::timeout(NOISE_HANDSHAKE_TIMEOUT, hs_fut).await;
@@ -497,25 +585,16 @@ pub(crate) async fn start_session_io<R, W>(
         });
         return;
     }
-    if direct && !session.may_show_address_to(&peer_wire) {
+    if session.is_blocked(&peer_wire) || (direct && !session.may_show_address_to(&peer_wire)) {
         if is_outbound {
             end_outbound_dial(&registry, &expected_peer, &peer_wire);
         }
-        native_log::info("connect", format!("no direct session with {peer_wire}"));
+        let path = if direct { "direct " } else { "" };
+        native_log::info("connect", format!("no {path}session with {peer_wire}"));
         return;
     }
     session.register_dm_peer_key(&peer_wire);
     session.store_peer_transport_pk(&peer_wire, remote.transport_pk);
-    if is_outbound && registry.should_drop_new_outbound(&peer_wire) {
-        end_outbound_dial(&registry, &expected_peer, &peer_wire);
-        native_log::info(
-            "connect",
-            format!("drop outbound duplicate to {peer_wire} (inbound wins)"),
-        );
-        return;
-    }
-    registry.abort_outbound_duplicate(&peer_wire);
-
     if !registry.has_session(&peer_wire) {
         let at_cap = registry
             .sessions
@@ -540,7 +619,16 @@ pub(crate) async fn start_session_io<R, W>(
 
     let (wire_tx, mut wire_rx) = mpsc::unbounded_channel::<SessionWireItem>();
     let abort_flag = Arc::new(AtomicBool::new(false));
-    registry.register_session(peer_wire.clone(), is_outbound, direct, Arc::clone(&abort_flag));
+    if !registry.register_session(peer_wire.clone(), is_outbound, direct, Arc::clone(&abort_flag)) {
+        if is_outbound {
+            end_outbound_dial(&registry, &expected_peer, &peer_wire);
+        }
+        native_log::info(
+            "connect",
+            format!("drop duplicate with {peer_wire} outbound={is_outbound}"),
+        );
+        return;
+    }
     let writer_registered = if let Ok(mut g) = registry.writers.write() {
         g.insert(peer_wire.clone(), wire_tx);
         true
@@ -599,7 +687,14 @@ pub(crate) async fn start_session_io<R, W>(
             while let Ok(item) = wire_rx.try_recv() {
                 outbox.push(item);
             }
-            if path_check_at <= Instant::now() && pictures_at.is_none_or(|t| t.elapsed() < PATH_CHECK_FOR) {
+            outbox.still_there.take_if(|since| since.elapsed() >= STILL_THERE_FOR);
+            let still_there = outbox.still_there.is_some();
+            if still_there && path_w.unanswered(Instant::now()) >= NO_ANSWER_LIMIT {
+                native_log::info("connect", "no answer after a call invitation".to_string());
+                break;
+            }
+            let pictures = pictures_at.is_none_or(|t| t.elapsed() < PATH_CHECK_FOR);
+            if path_check_at <= Instant::now() && (pictures || still_there) {
                 path_check_at = Instant::now() + PATH_CHECK;
                 outbox.push(SessionWireItem::Mux { channel: CHANNEL_KEEPALIVE, payload: Vec::new() });
             }
@@ -625,7 +720,7 @@ pub(crate) async fn start_session_io<R, W>(
                     let Some(item) = item else { break };
                     outbox.push(item);
                 }
-                _ = tokio::time::sleep(std::time::Duration::from_secs(20)) => {
+                _ = tokio::time::sleep(if still_there { PATH_CHECK } else { Duration::from_secs(20) }) => {
                     if chrono_now_ms().saturating_sub(last_write) >= 20_000 {
                         path_w.asked(Instant::now());
                         if write_noise_mux(&noise_w, &mut write, CHANNEL_KEEPALIVE, &[])
@@ -869,6 +964,47 @@ mod registry_tests {
     }
 
     #[test]
+    fn both_sides_keep_the_same_of_two_simultaneous_connections() {
+        let (small, large) = ("aa".repeat(32), "bb".repeat(32));
+        // Which connection each side completes first: the one that `small` or `large` dialed.
+        for (first_at_small, first_at_large) in [(0, 0), (0, 1), (1, 0), (1, 1)] {
+            let kept = |us: &String, peer: &String, first: usize| {
+                let reg = PeerSessionRegistry::new(us.clone());
+                let dialed_by = [&small, &large];
+                for i in [first, 1 - first] {
+                    let outbound = dialed_by[i] == us;
+                    reg.register_session(peer.clone(), outbound, true, Arc::default());
+                }
+                let outbound = reg.sessions.read().unwrap()[peer].is_outbound;
+                if outbound { us.clone() } else { peer.clone() }
+            };
+            assert_eq!(kept(&small, &large, first_at_small), large);
+            assert_eq!(kept(&large, &small, first_at_large), large);
+        }
+    }
+
+    #[test]
+    fn a_new_connection_replaces_one_that_may_be_dead() {
+        let (us, peer) = ("bb".repeat(32), "aa".repeat(32));
+        let reg = PeerSessionRegistry::new(us);
+        let old = Arc::new(AtomicBool::new(false));
+        assert!(reg.register_session(peer.clone(), true, true, Arc::clone(&old)));
+        assert!(!reg.register_session(peer.clone(), false, true, Arc::default()));
+        assert!(!old.load(Ordering::SeqCst));
+        // Through the bridge: the direct one no longer works for the peer.
+        assert!(reg.register_session(peer.clone(), false, false, Arc::default()));
+        assert!(old.load(Ordering::SeqCst));
+
+        assert!(reg.register_session(peer.clone(), true, true, Arc::default()));
+        reg.sessions.write().unwrap().get_mut(&peer).unwrap().since -= SAME_MOMENT;
+        assert!(reg.register_session(peer.clone(), false, true, Arc::default()));
+        // One that is being closed does not count.
+        let closing = Arc::new(AtomicBool::new(true));
+        assert!(reg.register_session(peer.clone(), true, true, closing));
+        assert!(reg.register_session(peer, false, true, Arc::default()));
+    }
+
+    #[test]
     fn remove_session_aborts_active() {
         let reg = PeerSessionRegistry::new("local".into());
         let peer: SessionPeer = "cc".repeat(32);
@@ -981,5 +1117,59 @@ mod mux_parse_tests {
         assert!(!writer_open_for_peer(&writers, &peer));
         prune_closed_writers(&writers);
         assert!(writers.read().unwrap().is_empty());
+    }
+
+    /// Two devices with a network between them that can swallow everything without an error.
+    #[tokio::test]
+    async fn a_call_invitation_finds_a_silent_connection() {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+
+        let side = || {
+            let id = crate::create_keystore_v1("pw", None).unwrap().1;
+            let session = Arc::new(SessionState::new(id.clone(), &[], None).unwrap());
+            (Arc::new(PeerSessionRegistry::new(id.identity_wire())), session, id)
+        };
+        let ((ours, our_session, our_id), (theirs, their_session, their_id)) = (side(), side());
+        let (us, friend) = (our_id.identity_wire(), their_id.identity_wire());
+        let cut = Arc::new(AtomicBool::new(false));
+        let (a, near) = tokio::io::duplex(1 << 16);
+        let (far, b) = tokio::io::duplex(1 << 16);
+        let (near_r, near_w) = tokio::io::split(near);
+        let (far_r, far_w) = tokio::io::split(far);
+        for (mut from, mut to) in [(near_r, far_w), (far_r, near_w)] {
+            let cut = Arc::clone(&cut);
+            tokio::spawn(async move {
+                let mut buf = [0u8; 4096];
+                while let Ok(n @ 1..) = from.read(&mut buf).await {
+                    if !cut.load(Ordering::SeqCst) && to.write_all(&buf[..n]).await.is_err() {
+                        break;
+                    }
+                }
+            });
+        }
+        let (ar, aw) = tokio::io::split(a);
+        let (br, bw) = tokio::io::split(b);
+        let (tx, _rx) = std::sync::mpsc::channel();
+        tokio::join!(
+            start_session_io(
+                Arc::clone(&ours), our_session, our_id, tx.clone(), friend.clone(), true, false, None, ar, aw,
+            ),
+            start_session_io(theirs, their_session, their_id, tx, us, false, false, None, br, bw),
+        );
+        assert!(ours.writer_open(&friend));
+
+        ask_still_there(&ours.writers, &friend);
+        tokio::time::sleep(NO_ANSWER_LIMIT + Duration::from_secs(1)).await;
+        assert!(ours.has_session(&friend), "the friend answers");
+
+        cut.store(true, Ordering::SeqCst);
+        ask_still_there(&ours.writers, &friend);
+        let closed = async {
+            while ours.has_session(&friend) {
+                tokio::time::sleep(Duration::from_millis(50)).await;
+            }
+        };
+        let limit = NO_ANSWER_LIMIT + Duration::from_secs(5);
+        assert!(tokio::time::timeout(limit, closed).await.is_ok(), "nobody answers");
     }
 }

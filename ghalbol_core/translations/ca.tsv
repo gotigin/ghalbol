@@ -91,6 +91,7 @@ hide	Amaga
 unlock_with_biometrics	Desbloqueja amb biometria
 forgot_password	Has oblidat la contrasenya?
 delete_identity	Suprimeix la identitat d'aquest dispositiu
+delete_identity_warning	Això suprimeix la teva identitat d'aquest dispositiu. Sense la clau privada i el seu algorisme, els teus missatges i contactes no es podran tornar a obrir mai més. Desa primer la clau i l'algorisme.
 import_keystore_backup	Importa una còpia del magatzem de claus
 import_backup_body	Enganxa el JSON complet del magatzem de claus (el fitxer desat com a ghalbol-keystore.json). Fes servir la mateixa contrasenya de l'aplicació que introdueixes a la pantalla de desbloqueig.
 import	Importa
@@ -287,7 +288,6 @@ msg_saved_to	S'ha desat a {path}
 msg_saved_to_downloads_as	S'ha desat a Baixades com a {name}
 msg_could_not_save_attachment	No s'ha pogut desar l'adjunt: {error}
 msg_attachment_missing	Falta el fitxer adjunt
-msg_attachment_too_large_to_save	El fitxer adjunt és massa gran per desar-lo
 msg_attachment_too_large	El fitxer adjunt és massa gran.
 msg_attachment_empty	L'adjunt és buit.
 msg_attachment_offer_expired	L'adjunt ha caducat.
@@ -366,6 +366,34 @@ msg_call_video	Videotrucada
 msg_call_missed_voice	Trucada de veu perduda
 msg_call_missed_video	Videotrucada perduda
 msg_call_cancelled	{kind} · cancel·lada
+msg_call_no_answer	{kind} · sense resposta
+msg_call_declined	{kind} · rebutjada
 msg_call_duration	{kind} · {time}
+day_today	Avui
+day_yesterday	Ahir
+
+# ——— Options for a message ———
+reply	Respon
+copy	Copia
+edit	Edita
+edited	Editat
+not_signed	Sense signatura
+pin	Fixa
+unpin	No fixis
+delete_for_me	Suprimeix per a mi
+delete_for_everyone	Suprimeix per a tothom
+msg_preview_deleted	Aquest missatge s'ha suprimit
+saved_not_encrypted	La còpia desada no està xifrada.
 hide_address	Amaga la meva adreça
 hide_address_warning	Això desactiva les trucades directes (p2p). Les trucades passen pel nostre servidor i poden ser més lentes. Continuen xifrades.
+
+# ——— Terms, help, reports ———
+terms_agree	En continuar, acceptes les condicions d'ús i la política de privadesa.
+terms	Condicions d'ús
+privacy	Política de privadesa
+help	Ajuda
+licences	Llicències de codi obert
+report	Denuncia
+report_body	Escriu a {email} què ha passat. També pots bloquejar aquesta persona.
+problem_nav	Ghal Bol ha tingut un problema — envia un informe
+problem_body	L'informe diu on ha fallat l'aplicació. No conté missatges, noms ni claus.

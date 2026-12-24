@@ -10,17 +10,25 @@ pub use makepad_widgets;
 mod i18n;
 mod splash_faces;
 mod splash_ui;
+mod chat_photo;
+mod bubble_foot;
 mod call_button;
 mod call_stage;
 mod chat_helpers;
+mod chat_scroll;
 mod hub_history;
 mod env_load;
 mod bg_jobs;
 mod app_actions;
 mod app_call;
 mod app_chat;
+mod app_help;
+mod app_message;
 mod app_shell;
+mod page_drag;
+mod pane_divider;
 
+use std::collections::HashMap;
 use makepad_widgets::*;
 
 use ghalbol_core::host::{self, UnlockedSession};
@@ -63,6 +71,9 @@ app_main!(
 );
 
 
+/// Room above the keyboard, in layout points, from which a chat keeps its call buttons.
+const MIN_HEIGHT_FOR_CHAT_ACTIONS: f64 = 320.0;
+
 #[derive(Script, ScriptHook)]
 pub struct App {
     #[live]
@@ -71,6 +82,12 @@ pub struct App {
     password: String,
     #[rust]
     composer: String,
+    /// Frames still to draw after the app's start, see `on_event`.
+    #[rust]
+    first_frames: u8,
+    /// Text typed but not sent, for each chat that is not open.
+    #[rust]
+    drafts: HashMap<String, String>,
     /// Shown above the transcript when the delivery mailbox is down after a send.
     #[rust]
     delivery_hint: String,
@@ -85,11 +102,23 @@ pub struct App {
     session: Option<UnlockedSession>,
     #[rust]
     open_peer: String,
+    /// The contact that the open "contacts" or "report" sheet is about.
+    #[rust]
+    sheet_peer: String,
     #[rust]
     seen_open_gen: f64,
     /// Unlock screen: open with the private key because the app password is forgotten.
     #[rust]
     use_key: bool,
+    /// Unlock screen: "Delete identity" was tapped. Asks first, and offers to show the private key.
+    #[rust]
+    confirm_delete: bool,
+    /// The private key is on the screen (delete question or Settings).
+    #[rust]
+    key_shown: bool,
+    /// Sheet whose fields take app passwords; its fields are emptied when it closes.
+    #[rust]
+    password_page: String,
     #[rust]
     create_new: bool,
     #[rust]
@@ -114,6 +143,15 @@ pub struct App {
     window_w: f64,
     #[rust]
     shell_split: bool,
+    /// Width of the chat list beside an open room, as laid out.
+    #[rust]
+    list_w: f64,
+    /// Width the person dragged the list to; `None` for the usual one.
+    #[rust]
+    chosen_list_w: Option<f64>,
+    /// `list_w` when the running drag of `chat_divider` began.
+    #[rust]
+    divider_from: Option<f64>,
     #[rust]
     narrow_show_room: bool,
     #[rust]
@@ -127,12 +165,20 @@ pub struct App {
     /// Touch that may be dragging a horizontal button strip.
     #[rust]
     strip_touch: Option<crate::app_shell::StripTouch>,
+    /// Finger on a page that may still become a scroll.
+    #[rust]
+    page_touch: Option<crate::page_drag::PageTouch>,
     /// Mirrors whether `call_view` is the active shell (for stale-call recovery).
     #[rust]
     call_view_visible: bool,
     /// The soft keyboard is on the screen: Back closes it first.
     #[rust]
     keyboard_up: bool,
+    /// It leaves too little room for every row of a chat.
+    #[rust]
+    cramped: bool,
+    #[rust]
+    window_height: f64,
     #[rust]
     ui_locked: bool,
     #[rust]
@@ -166,20 +212,66 @@ pub struct App {
     /// `roster_list` children — maps a tapped child index back to a peer.
     #[rust]
     roster_rows: Vec<(String, String)>,
-    /// Frames left in which `chat_log` is re-pinned to its end. Set after a
-    /// transcript change while the user was near the bottom (Flutter
-    /// stick-to-bottom); applied on NextFrame once the new content height is laid out.
+    /// Set while `chat_log` goes to its end and its height still changes.
     #[rust]
-    pin_chat_frames: u8,
+    pin: Option<crate::chat_scroll::Settle>,
+    /// A message kept where it is while the chat around it changes.
+    #[rust]
+    held: Option<(crate::chat_scroll::Place, crate::chat_scroll::Settle)>,
+    /// Height of the visible chat when it last stood at its end; `None` when it did not.
+    #[rust]
+    chat_end: Option<f64>,
+    /// Where the chat stood when a photo was opened over it; `None` at its end.
+    #[rust]
+    photo_place: Option<crate::chat_scroll::Place>,
+    /// A finger is on the screen.
+    #[rust]
+    chat_touched: bool,
     /// Line count of the last rendered transcript — growth + near-bottom ⇒ pin.
     #[rust]
     chat_lines_len: usize,
+    /// Messages that arrived below what is on screen, while scrolled up.
+    #[rust]
+    unseen: usize,
+    /// `unseen` as `newest_button` shows it; `None` while the button is hidden.
+    #[rust]
+    newest_button: Option<usize>,
     /// Peer whose transcript `chat_log` currently shows; a change forces a pin.
     #[rust]
     chat_lines_peer: String,
     /// `host::transcript_revision` at the last transcript load.
     #[rust]
     chat_rev: u64,
+    /// Day the open room was painted; "Today" is wrong after midnight.
+    #[rust]
+    painted_day: i32,
+    /// Photo open full screen, by its path; empty when none is.
+    #[rust]
+    open_photo: String,
+    /// Painted messages, same order as `chat_log`; what a hold or a swipe acts on.
+    #[rust]
+    chat_rows: Vec<crate::app_message::Row>,
+    /// Id of the message whose options are open; empty when none are.
+    #[rust]
+    message_menu: String,
+    #[rust]
+    seen_option: f64,
+    /// Message that the next text answers.
+    #[rust]
+    reply_to: Option<host::Quote>,
+    /// Own message whose new version is being written.
+    #[rust]
+    editing: Option<crate::app_message::Editing>,
+    /// Edited message that shows its earlier versions.
+    #[rust]
+    history_of: String,
+    #[rust]
+    pinned: Option<host::Quote>,
+    #[rust]
+    swipe: Option<crate::app_message::Swipe>,
+    /// Message to bring into sight once the chat is laid out.
+    #[rust]
+    reveal: Option<crate::app_message::Reveal>,
     /// Room ⋮ menu is open.
     #[rust]
     chat_menu_open: bool,
@@ -211,9 +303,12 @@ pub struct App {
 impl AppMain for App {
     fn script_mod(vm: &mut ScriptVm) -> ScriptValue {
         crate::makepad_widgets::script_mod(vm);
+        crate::chat_photo::script_mod(vm);
         // Before the faces: they give these widgets the app's fonts too.
         crate::call_stage::script_mod(vm);
         crate::call_button::script_mod(vm);
+        crate::pane_divider::script_mod(vm);
+        crate::bubble_foot::script_mod(vm);
         crate::splash_faces::script_mod(vm);
         // Before the first namespace read: `GHALBOL_APP_ID` picks the data directory.
         load_env_once();
@@ -253,6 +348,10 @@ impl AppMain for App {
                     play_action: ""
                     play_voice_mid: ""
                     lang_gen: 0
+                    message_faces: []
+                    message_options: []
+                    option: ""
+                    option_gen: 0
                     algo: "secp256k1"
                     algo_line: "Algorithm: secp256k1"
                     algo_gen: 0
@@ -272,10 +371,19 @@ impl AppMain for App {
     }
 
     fn handle_event(&mut self, cx: &mut Cx, event: &Event) {
+        self.on_event(cx, event);
+        self.hold_lock(cx);
+    }
+}
+
+impl App {
+    fn on_event(&mut self, cx: &mut Cx, event: &Event) {
         if self.namespace.is_empty() {
             self.namespace = host::default_app_namespace();
             self.create_new = true;
             self.algorithm = "secp256k1".into();
+            #[cfg(not(target_os = "android"))]
+            ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
             self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);
             self.speaker_on = true;
             self.roster_ver = u64::MAX;
@@ -285,6 +393,8 @@ impl AppMain for App {
                 let activity = makepad_android_state::get_activity();
                 if !vm.is_null() && !activity.is_null() {
                     host::install_android_context(vm.cast(), activity.cast());
+                    // The data directory is known only now.
+                    ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
                 }
                 let _ = cx.request_permission(makepad_platform::permission::Permission::Camera);
                 let _ = cx.request_permission(makepad_platform::permission::Permission::AudioInput);
@@ -316,14 +426,24 @@ impl AppMain for App {
                 let _ = host::end_call();
                 self.call_open = false;
             }
+            // What the first two frames show can be the bare background: a new device draws a third
+            // one by itself when Android reports the screen's edges, Android 8 has no such report.
+            Event::Startup => {
+                self.first_frames = 4;
+                let _ = cx.new_next_frame();
+            }
             Event::WindowGeomChange(change) => {
                 self.apply_shell_widths(cx, change.new_geom.inner_size.x);
+                self.window_height = change.new_geom.inner_size.y;
             }
             // After IME reflow shrinks chat_log, pin to the latest messages so
             // they stay above the keyboard — never left scrolled under it.
-            Event::VirtualKeyboard(VirtualKeyboardEvent::DidShow { .. })
-            | Event::VirtualKeyboard(VirtualKeyboardEvent::WillShow { .. }) => {
+            Event::VirtualKeyboard(VirtualKeyboardEvent::DidShow { height, .. })
+            | Event::VirtualKeyboard(VirtualKeyboardEvent::WillShow { height, .. }) => {
                 self.keyboard_up = true;
+                // In landscape the bars would push the message box under the keyboard.
+                self.cramped = self.window_height - height < MIN_HEIGHT_FOR_CHAT_ACTIONS;
+                self.show_chat_rows(cx);
                 if !self.open_peer.is_empty() {
                     self.pin_chat_bottom(cx);
                 }
@@ -336,13 +456,21 @@ impl AppMain for App {
             // hides the soft keyboard on its own while typing continues.
             Event::VirtualKeyboard(VirtualKeyboardEvent::DidHide { .. }) => {
                 self.keyboard_up = false;
+                self.cramped = false;
+                self.show_chat_rows(cx);
                 if !cx.keyboard.has_physical_keyboard() {
                     self.release_composer_key_focus(cx);
                 }
             }
             Event::NextFrame(_) => {
-                self.apply_chat_pin_frame(cx);
+                self.settle_chat(cx);
+                self.apply_reveal(cx);
                 self.slide_call_bars(cx, event);
+                if self.first_frames > 0 {
+                    self.first_frames -= 1;
+                    cx.redraw_all();
+                    let _ = cx.new_next_frame();
+                }
             }
             Event::MouseDown(mouse) if mouse.button.is_back() => {
                 if self.navigate_back(cx, true) {
@@ -374,10 +502,23 @@ impl AppMain for App {
             }
             _ => {}
         }
+        if matches!(event, Event::Background | Event::Pause) {
+            self.hide_shown_key(cx);
+        }
+        if self.divider_pointer(cx, event) {
+            return;
+        }
         let panned = self.strip_pan(cx, event);
         let event = panned.as_ref().unwrap_or(event);
+        let held = self.page_drag(cx, event);
+        let event = held.as_ref().unwrap_or(event);
+        let released = self.send_release(cx, event);
+        let event = released.as_ref().unwrap_or(event);
         // Edge swipe: left → back, right → forward (Android + desktop).
         if self.edge_swipe_pointer(cx, event) {
+            return;
+        }
+        if self.message_pointer(cx, event) {
             return;
         }
         #[cfg(target_os = "android")]
@@ -397,11 +538,15 @@ impl AppMain for App {
         }
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());
+        if let Event::Draw(_) = event {
+            self.stay_at_end(cx);
+        }
         // `roster_list.on_item_tap` bumps `open_gen` during the FingerUp above;
         // that path does not always emit a WidgetAction, so open the room here
         // rather than waiting for a later Event::Actions. Buttons in a chat that call the
         // script (`on_click`) are the same.
         self.sync_open_chat(cx);
+        self.sync_message_option(cx);
         self.sync_play(cx);
         if let Event::Signal = event {
             // Pictures come up to 60 times a second: draw them without the full poll.
@@ -409,6 +554,7 @@ impl AppMain for App {
             if picture_only {
                 self.refresh_pictures(cx);
             } else {
+                self.show_decoded_photos(cx);
                 self.drain_events(cx);
                 // Poll may join via QR / roster bumps — open the room same frame.
                 self.sync_open_chat(cx);

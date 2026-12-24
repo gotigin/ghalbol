@@ -62,6 +62,9 @@ pub struct PreferencesV1 {
     /// All calls go through the bridge ([`crate::address_privacy`]).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub hide_address: bool,
+    /// Chat list beside an open room, in layout pixels. `None`: the app decides.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chat_list_width: Option<f64>,
     /// The file or its sealed part does not open, so `hide_address` may be missing.
     #[serde(skip)]
     unreadable: bool,
@@ -80,6 +83,8 @@ struct PrivatePreferences {
     local_display_name: Option<String>,
     #[serde(default)]
     hide_address: bool,
+    #[serde(default)]
+    chat_list_width: Option<f64>,
 }
 
 impl PreferencesV1 {
@@ -88,6 +93,7 @@ impl PreferencesV1 {
             || self.availability_status.is_some()
             || self.local_display_name.is_some()
             || self.hide_address
+            || self.chat_list_width.is_some()
     }
 
     /// Hidden unless we know that it is not.
@@ -117,6 +123,7 @@ impl PreferencesV1 {
         }
         self.availability_status = self.availability_status.take().or(private.availability_status);
         self.local_display_name = self.local_display_name.take().or(private.local_display_name);
+        self.chat_list_width = self.chat_list_width.or(private.chat_list_width);
     }
 
     /// The form that goes to disk.
@@ -126,6 +133,7 @@ impl PreferencesV1 {
             availability_status: self.availability_status.clone(),
             local_display_name: self.local_display_name.clone(),
             hide_address: self.hides_address(),
+            chat_list_width: self.chat_list_width,
         };
         let sealed_private = if private == PrivatePreferences::default() {
             None
@@ -165,6 +173,7 @@ impl Default for PreferencesV1 {
             ui_locale: None,
             local_display_name: None,
             hide_address: false,
+            chat_list_width: None,
             unreadable: false,
         }
     }
@@ -528,6 +537,22 @@ pub fn hide_address_set(cfg: &StorageConfig, hide: bool) -> Result<(), KeystoreS
     })
 }
 
+pub fn chat_list_width_get(cfg: &StorageConfig) -> Result<Option<f64>, KeystoreStorageError> {
+    with_prefs_io(|| Ok(load_preferences_v1(cfg)?.chat_list_width))
+}
+
+pub fn chat_list_width_set(
+    cfg: &StorageConfig,
+    width: Option<f64>,
+) -> Result<(), KeystoreStorageError> {
+    with_prefs_io(|| {
+        let mut prefs = load_preferences_v1(cfg)?;
+        local_store::current_key()?;
+        prefs.chat_list_width = width.filter(|w| w.is_finite() && *w > 0.0);
+        save_preferences_v1(cfg, &prefs)
+    })
+}
+
 pub fn local_display_name_get(cfg: &StorageConfig) -> Result<Option<String>, KeystoreStorageError> {
     with_prefs_io(|| Ok(load_preferences_v1(cfg)?.local_display_name))
 }
@@ -647,6 +672,21 @@ mod tests {
         assert!(hide_address_get(&cfg).unwrap());
         hide_address_set(&cfg, false).unwrap();
         assert!(!hide_address_get(&cfg).unwrap());
+    }
+
+    #[test]
+    fn chat_list_width_is_sealed_and_comes_back() {
+        let td = TempDir::new().unwrap();
+        let cfg = StorageConfig::new("dev.prefs.list").with_override_data_dir(td.path());
+        let width = || chat_list_width_get(&cfg).unwrap();
+        assert_eq!(width(), None);
+        chat_list_width_set(&cfg, Some(312.0)).unwrap();
+        ui_locale_set(&cfg, "hi").unwrap();
+        assert_eq!(width(), Some(312.0));
+        let file = fs::read_to_string(preferences_v1_path(&cfg).unwrap()).unwrap();
+        assert!(!file.contains("chat_list_width"));
+        chat_list_width_set(&cfg, None).unwrap();
+        assert_eq!(width(), None);
     }
 
     #[test]

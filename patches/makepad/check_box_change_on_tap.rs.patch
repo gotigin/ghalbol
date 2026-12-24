@@ -1,0 +1,23 @@
+diff --git a/widgets/src/check_box.rs b/widgets/src/check_box.rs
+index cd08e66..bae51fe 100644
+--- a/widgets/src/check_box.rs
++++ b/widgets/src/check_box.rs
+@@ -544,7 +544,9 @@ impl Widget for CheckBox {
+             Hit::FingerHoverOut(_) => {
+                 self.animator_play(cx, ids!(hover.off));
+             }
+-            Hit::FingerDown(fe) if fe.is_primary_hit() => {
++            Hit::FingerDown(_fe) => {}
++            // A finger that lands here may be about to scroll the page: it changes when it is lifted.
++            Hit::FingerUp(fe) if fe.is_primary_hit() && fe.is_over => {
+                 self.set_key_focus(cx);
+                 let new_active = if self.animator_in_state(cx, ids!(active.on)) {
+                     self.animator_play(cx, ids!(active.off));
+@@ -571,7 +573,6 @@ impl Widget for CheckBox {
+                     &[ScriptValue::from_bool(new_active)],
+                 );
+             }
+-            Hit::FingerUp(_fe) => {}
+             Hit::FingerMove(_fe) => {}
+             _ => (),
+         }

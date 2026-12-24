@@ -97,6 +97,7 @@ hide	הסתר
 unlock_with_biometrics	פתיחה בזיהוי ביומטרי
 forgot_password	שכחתם את הסיסמה?
 delete_identity	מחיקת הזהות מהמכשיר הזה
+delete_identity_warning	הפעולה הזו מוחקת את הזהות שלכם מהמכשיר הזה. בלי המפתח הפרטי והאלגוריתם שלו לא ניתן יהיה לפתוח שוב לעולם את ההודעות ואנשי הקשר שלכם. שמרו קודם את המפתח ואת האלגוריתם.
 import_keystore_backup	ייבוא גיבוי של מאגר המפתחות
 import_backup_body	הדביקו את כל ה‑JSON של מאגר המפתחות (הקובץ שנשמר בשם ghalbol-keystore.json). השתמשו באותה סיסמת אפליקציה שאתם מזינים במסך הפתיחה.
 import	ייבא
@@ -305,7 +306,6 @@ msg_saved_to	נשמר ב‑{path}
 msg_saved_to_downloads_as	נשמר בהורדות בשם {name}
 msg_could_not_save_attachment	לא ניתן היה לשמור את הקובץ המצורף: {error}
 msg_attachment_missing	הקובץ המצורף חסר
-msg_attachment_too_large_to_save	הקובץ המצורף גדול מדי לשמירה
 msg_attachment_too_large	הקובץ המצורף גדול מדי.
 msg_attachment_empty	הקובץ המצורף ריק.
 msg_attachment_offer_expired	תוקף הקובץ המצורף פג.
@@ -386,6 +386,36 @@ msg_call_video	שיחת וידאו
 msg_call_missed_voice	שיחה קולית שלא נענתה
 msg_call_missed_video	שיחת וידאו שלא נענתה
 msg_call_cancelled	{kind} · בוטלה
+msg_call_no_answer	{kind} · אין מענה
+msg_call_declined	{kind} · נדחתה
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	היום
+day_yesterday	אתמול
+
+# ——— Options for a message ———
+reply	השב
+copy	העתק
+edit	עריכה
+edited	נערך
+not_signed	ללא חתימה
+pin	הצמד
+unpin	בטל הצמדה
+delete_for_me	מחק אצלי
+delete_for_everyone	מחק אצל כולם
+msg_preview_deleted	ההודעה הזאת נמחקה
+saved_not_encrypted	העותק השמור אינו מוצפן.
 hide_address	הסתר את הכתובת שלי
 hide_address_warning	זה מכבה שיחות ישירות (p2p). השיחות עוברות דרך השרת שלנו ולכן עלולות להיות איטיות יותר. הן נשארות מוצפנות.
+
+# ——— Terms, help, reports ———
+terms_agree	בהמשך השימוש אתם מסכימים לתנאי השימוש ולמדיניות הפרטיות.
+terms	תנאי שימוש
+privacy	מדיניות פרטיות
+help	עזרה
+licences	רישיונות קוד פתוח
+report	דיווח
+report_body	כתבו אל {email} מה קרה. אפשר גם לחסום אדם זה.
+problem_nav	הייתה בעיה ב-Ghal Bol — שליחת דוח
+problem_body	הדוח אומר היכן האפליקציה נכשלה. אין בו הודעות, שמות או מפתחות.

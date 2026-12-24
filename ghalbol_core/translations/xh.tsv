@@ -97,6 +97,7 @@ hide	Fihla
 unlock_with_biometrics	Vula nge-biometric
 forgot_password	Ulibele iphasiwedi?
 delete_identity	Cima isazisi kwesi sixhobo
+delete_identity_warning	Oku kucima isazisi sakho kwesi sixhobo. Ngaphandle kwesitshixo sakho sabucala ne-algorithm yaso, imiyalezo nabaqhagamshelwano bakho abasayi kuphinda bavuleke. Gcina kuqala isitshixo ne-algorithm.
 import_keystore_backup	Ngenisa ikopi yogcino yezitshixo
 import_backup_body	Ncamathisela yonke i-JSON yezitshixo (ifayile egcinwe njenge-ghalbol-keystore.json). Sebenzisa iphasiwedi yosetyenziso efanayo oyifaka kwiskrini sokuvula.
 import	Ngenisa
@@ -305,7 +306,6 @@ msg_saved_to	Kugcinwe ku-{path}
 msg_saved_to_downloads_as	Kugcinwe kwi-Okukhutshelweyo njenge-{name}
 msg_could_not_save_attachment	Ayikwazanga ukugcina isincamathiselo: {error}
 msg_attachment_missing	Ifayile encamathiselweyo ayifumaneki
-msg_attachment_too_large_to_save	Ifayile encamathiselweyo inkulu kakhulu ukuba igcinwe
 msg_attachment_too_large	Ifayile encamathiselweyo inkulu kakhulu.
 msg_attachment_empty	Isincamathiselo asinanto.
 msg_attachment_offer_expired	Isincamathiselo asisafumaneki.
@@ -386,6 +386,36 @@ msg_call_video	Umnxeba wevidiyo
 msg_call_missed_voice	Umnxeba welizwi ongaphendulwanga
 msg_call_missed_video	Umnxeba wevidiyo ongaphendulwanga
 msg_call_cancelled	{kind} · urhoxisiwe
+msg_call_no_answer	{kind} · akukho mpendulo
+msg_call_declined	{kind} · yaliwe
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Namhlanje
+day_yesterday	Izolo
+
+# ——— Options for a message ———
+reply	Phendula
+copy	Kopa
+edit	Hlela
+edited	Kuhleliwe
+not_signed	Akutyikitywanga
+pin	Qhobosha
+unpin	Susa ukuqhobosha
+delete_for_me	Cima kum
+delete_for_everyone	Cima kuye wonke umntu
+msg_preview_deleted	Lo myalezo ucinyiwe
+saved_not_encrypted	Ikopi egciniweyo ayifihlwanga ngekhowudi.
 hide_address	Fihla idilesi yam
 hide_address_warning	Oku kucima iminxeba ethe ngqo (p2p). Iminxeba ihamba ngeseva yethu, ngoko isenokucotha. Ihlala ifihliwe ngekhowudi.
+
+# ——— Terms, help, reports ———
+terms_agree	Ngokuqhubeka, wamkela imiqathango yokusebenzisa nomgaqo-nkqubo wabucala.
+terms	Imiqathango yokusebenzisa
+privacy	Umgaqo-nkqubo wabucala
+help	Uncedo
+licences	Iilayisenisi zomthombo ovulekileyo
+report	Xela
+report_body	Bhalela u-{email} ngento eyenzekileyo. Ungambhloka nokumbhloka lo mntu.
+problem_nav	I-Ghal Bol ibe nengxaki — thumela ingxelo
+problem_body	Ingxelo ichaza apho usetyenziso lusilele khona. Akukho miyalezo, magama okanye zitshixo kuyo.

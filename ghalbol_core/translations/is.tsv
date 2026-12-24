@@ -91,6 +91,7 @@ hide	Fela
 unlock_with_biometrics	Opna með lífkennum
 forgot_password	Gleymdirðu lykilorðinu?
 delete_identity	Eyða auðkenni af þessu tæki
+delete_identity_warning	Þetta eyðir auðkenninu þínu af þessu tæki. Án einkalykilsins og reikniritsins er aldrei aftur hægt að opna skilaboðin þín og tengiliði. Vistaðu fyrst lykilinn og reikniritið.
 import_keystore_backup	Flytja inn öryggisafrit lyklageymslu
 import_backup_body	Límdu allt JSON-efni lyklageymslunnar (skráin sem var vistuð sem ghalbol-keystore.json). Notaðu sama lykilorð forritsins og á opnunarskjánum.
 import	Flytja inn
@@ -287,7 +288,6 @@ msg_saved_to	Vistað í {path}
 msg_saved_to_downloads_as	Vistað í Niðurhal sem {name}
 msg_could_not_save_attachment	Ekki tókst að vista viðhengi: {error}
 msg_attachment_missing	Viðhengisskrá vantar
-msg_attachment_too_large_to_save	Viðhengisskráin er of stór til að vista
 msg_attachment_too_large	Viðhengisskráin er of stór.
 msg_attachment_empty	Viðhengið er autt.
 msg_attachment_offer_expired	Viðhengið er ekki lengur í boði.
@@ -366,6 +366,34 @@ msg_call_video	Myndsímtal
 msg_call_missed_voice	Ósvarað símtal
 msg_call_missed_video	Ósvarað myndsímtal
 msg_call_cancelled	{kind} · hætt við
+msg_call_no_answer	{kind} · ekkert svar
+msg_call_declined	{kind} · hafnað
 msg_call_duration	{kind} · {time}
+day_today	Í dag
+day_yesterday	Í gær
+
+# ——— Options for a message ———
+reply	Svara
+copy	Afrita
+edit	Breyta
+edited	Breytt
+not_signed	Óundirritað
+pin	Festa
+unpin	Losa
+delete_for_me	Eyða hjá mér
+delete_for_everyone	Eyða hjá öllum
+msg_preview_deleted	Þessum skilaboðum var eytt
+saved_not_encrypted	Vistaða afritið er ekki dulkóðað.
 hide_address	Fela vistfangið mitt
 hide_address_warning	Þetta slekkur á beinum (p2p) símtölum. Símtöl fara um netþjóninn okkar og geta því verið hægari. Þau haldast dulkóðuð.
+
+# ——— Terms, help, reports ———
+terms_agree	Með því að halda áfram samþykkir þú notkunarskilmálana og persónuverndarstefnuna.
+terms	Notkunarskilmálar
+privacy	Persónuverndarstefna
+help	Hjálp
+licences	Leyfi opins hugbúnaðar
+report	Tilkynna
+report_body	Skrifaðu til {email} hvað gerðist. Þú getur líka lokað á viðkomandi.
+problem_nav	Vandamál kom upp í Ghal Bol — senda skýrslu
+problem_body	Skýrslan segir hvar forritið bilaði. Í henni eru engin skilaboð, nöfn eða lyklar.
