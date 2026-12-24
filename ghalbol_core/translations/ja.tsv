@@ -387,6 +387,33 @@ msg_call_video	ビデオ通話
 msg_call_missed_voice	不在着信（音声通話）
 msg_call_missed_video	不在着信（ビデオ通話）
 msg_call_cancelled	{kind} · キャンセル
+msg_call_no_answer	{kind} · 応答なし
+msg_call_declined	{kind} · 拒否されました
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	今日
+day_yesterday	昨日
+
+# ——— Options for a message ———
+reply	返信
+copy	コピー
+pin	ピン留め
+unpin	ピン留めを外す
+delete_for_me	自分の画面から削除
+delete_for_everyone	全員の画面から削除
+msg_preview_deleted	このメッセージは削除されました
+saved_not_encrypted	保存したコピーは暗号化されていません。
 hide_address	自分のアドレスを隠す
 hide_address_warning	直接 (p2p) 通話がオフになります。通話は当社のサーバーを経由するため、遅くなることがあります。暗号化は保たれます。
+
+# ——— Terms, help, reports ———
+terms_agree	続行すると、利用規約とプライバシーポリシーに同意したことになります。
+terms	利用規約
+privacy	プライバシーポリシー
+help	ヘルプ
+licences	オープンソースライセンス
+report	報告
+report_body	何があったかを {email} にお知らせください。この相手をブロックすることもできます。
+problem_nav	Ghal Bol に問題が発生しました — レポートを送信
+problem_body	レポートには、アプリのどこで問題が起きたかが書かれています。メッセージ、名前、鍵は含まれません。

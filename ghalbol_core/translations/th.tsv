@@ -387,6 +387,33 @@ msg_call_video	วิดีโอ​คอล
 msg_call_missed_voice	สาย​ที่​ไม่​ได้​รับ (โทร​ด้วย​เสียง)
 msg_call_missed_video	สาย​ที่​ไม่​ได้​รับ (วิดีโอ​คอล)
 msg_call_cancelled	{kind} · ยกเลิก​แล้ว
+msg_call_no_answer	{kind} · ไม่​มี​ผู้​รับ​สาย
+msg_call_declined	{kind} · ถูก​ปฏิเสธ
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	วันนี้
+day_yesterday	เมื่อวาน
+
+# ——— Options for a message ———
+reply	ตอบกลับ
+copy	คัดลอก
+pin	ปักหมุด
+unpin	เลิกปักหมุด
+delete_for_me	ลบ​สำหรับ​ฉัน
+delete_for_everyone	ลบ​สำหรับ​ทุกคน
+msg_preview_deleted	ข้อความ​นี้​ถูก​ลบ​แล้ว
+saved_not_encrypted	สำเนา​ที่​บันทึก​ไว้​ไม่ได้​เข้ารหัส
 hide_address	ซ่อนที่อยู่ของฉัน
 hide_address_warning	การตั้งค่านี้จะปิดการโทรโดยตรง (p2p) การโทรจะผ่านเซิร์ฟเวอร์ของเรา จึงอาจช้าลง แต่ยังคงเข้ารหัสอยู่
+
+# ——— Terms, help, reports ———
+terms_agree	เมื่อดำเนินการต่อ แสดงว่าคุณยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว
+terms	ข้อกำหนดการใช้งาน
+privacy	นโยบายความเป็นส่วนตัว
+help	ความช่วยเหลือ
+licences	สัญญาอนุญาตโอเพนซอร์ส
+report	รายงาน
+report_body	เขียนถึง {email} ว่าเกิดอะไรขึ้น คุณยังบล็อกบุคคลนี้ได้ด้วย
+problem_nav	Ghal Bol พบปัญหา — ส่งรายงาน
+problem_body	รายงานบอกว่าแอปขัดข้องที่จุดใด ไม่มีข้อความ ชื่อ หรือคีย์

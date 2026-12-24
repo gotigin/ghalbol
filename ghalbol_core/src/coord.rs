@@ -194,8 +194,8 @@ impl CoordHttpClient {
         }
     }
 
-    /// Try pinned / IPv6-first dials before plain system DNS so a blackholed
-    /// public IPv4 cannot stall every bridge pending poll.
+    /// Try the address that answers before plain system DNS, so that one that stays silent cannot
+    /// stall every bridge pending poll.
     fn send_with_transport_retry(
         &self,
         build: impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
@@ -230,7 +230,13 @@ impl CoordHttpClient {
                     crate::reachability::reset_to_direct_on_success();
                     return Ok(resp);
                 }
-                Err(e) if e.is_connect() || e.is_timeout() || e.is_request() => {
+                // Silent for seconds: asking the same address again would only cost them twice.
+                Err(e) if e.is_timeout() => {
+                    crate::coord_dial::forget_answers();
+                    last = e.to_string();
+                }
+                Err(e) if e.is_connect() || e.is_request() => {
+                    crate::coord_dial::forget_answers();
                     std::thread::sleep(std::time::Duration::from_millis(80));
                     match build(&http).send() {
                         Ok(resp) => {

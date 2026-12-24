@@ -1,0 +1,602 @@
+//! What a person does with one message: hold it for options, swipe to answer, react, pin, delete.
+use std::collections::HashSet;
+
+use ghalbol_core::host::{self, ChatLine, Quote};
+use makepad_widgets::makepad_platform::event::TouchState;
+use makepad_widgets::*;
+
+use crate::App;
+use crate::chat_helpers::*;
+use crate::chat_photo;
+use crate::env_load::*;
+use crate::i18n;
+
+/// Offered above the options, the usual six.
+const FACES: [&str; 6] = ["👍", "❤", "😂", "😮", "😢", "🙏"];
+/// Sideways travel that answers a message, and the furthest a message moves with the finger.
+const SWIPE_REPLY: f64 = 56.0;
+const SWIPE_MAX: f64 = 72.0;
+/// Most messages loaded to find one that a quote or the pinned bar points to.
+const FIND_LIMIT: usize = 500;
+
+/// One painted message.
+pub(crate) struct Row {
+    id: String,
+    kind: String,
+    text: String,
+    outgoing: bool,
+    my_reaction: String,
+    reply_to: String,
+    /// Other children of `chat_log` that belong to it.
+    day_above: bool,
+    reactions_below: bool,
+}
+
+impl Row {
+    pub(crate) fn new(line: &ChatLine, day_above: bool, reactions_below: bool) -> Self {
+        Self {
+            id: line.message_id.clone(),
+            kind: line.kind.clone(),
+            text: line.text.clone(),
+            outgoing: line.outgoing,
+            my_reaction: line.my_reaction.clone(),
+            reply_to: line.reply_to.as_ref().map(|q| q.id.clone()).unwrap_or_default(),
+            day_above,
+            reactions_below,
+        }
+    }
+
+    pub(crate) fn id(&self) -> &str {
+        &self.id
+    }
+
+    fn is_text(&self) -> bool {
+        self.kind.is_empty() || self.kind == "text"
+    }
+
+    /// Still has content that can be answered, pinned or taken back.
+    fn is_live(&self) -> bool {
+        self.kind != "deleted" && self.kind != "call_event"
+    }
+
+    fn options(&self, pinned: bool) -> Vec<(&'static str, &'static str)> {
+        let mut out = Vec::new();
+        if self.is_live() {
+            out.push(("reply", "reply"));
+            if self.is_text() {
+                out.push(("copy", "copy"));
+            }
+            out.push(if pinned { ("unpin", "unpin") } else { ("pin", "pin") });
+        }
+        out.push(("remove", "remove"));
+        out
+    }
+
+    /// Asked after Remove: an erased message cannot come back.
+    fn remove_options(&self) -> Vec<(&'static str, &'static str)> {
+        let mut out = vec![("delete_for_me", "delete_for_me")];
+        if self.outgoing && self.is_live() {
+            out.push(("delete_for_everyone", "delete_for_everyone"));
+        }
+        out
+    }
+}
+
+/// What a transcript holds that was not painted before.
+#[derive(Default)]
+pub(crate) struct Fresh {
+    pub(crate) count: usize,
+    pub(crate) inbound: usize,
+    /// One of them was sent from here.
+    pub(crate) own: bool,
+}
+
+impl Fresh {
+    /// Lines above the first painted one are older messages that were loaded, not new ones.
+    pub(crate) fn of(painted: &[Row], lines: &[ChatLine]) -> Self {
+        let known: HashSet<&str> = painted.iter().map(|r| r.id.as_str()).filter(|id| !id.is_empty()).collect();
+        let start = lines.iter().position(|l| known.contains(l.message_id.as_str())).unwrap_or(0);
+        let mut fresh = Self::default();
+        for line in &lines[start..] {
+            if line.message_id.is_empty() || known.contains(line.message_id.as_str()) {
+                continue;
+            }
+            fresh.count += 1;
+            if line.outgoing {
+                fresh.own |= line.kind != "call_event";
+            } else {
+                fresh.inbound += 1;
+            }
+        }
+        fresh
+    }
+}
+
+/// Finger that may be answering a message.
+pub(crate) struct Swipe {
+    touch: u64,
+    start: DVec2,
+    row: usize,
+    moving: bool,
+}
+
+pub(crate) struct Reveal {
+    id: String,
+    frames: u8,
+    /// Bring it near the top, not only into sight.
+    jump: bool,
+}
+
+/// Child of `chat_log` that shows message `row`; the first child is the status line.
+fn child_of_row(rows: &[Row], row: usize) -> usize {
+    let above: usize = rows[..row]
+        .iter()
+        .map(|r| 1 + usize::from(r.day_above) + usize::from(r.reactions_below))
+        .sum();
+    1 + above + usize::from(rows[row].day_above)
+}
+
+impl App {
+    pub(crate) fn message_row(&self, id: &str) -> Option<usize> {
+        self.chat_rows.iter().position(|r| !id.is_empty() && r.id == id)
+    }
+
+    pub(crate) fn row_rect(&self, cx: &mut Cx, row: usize) -> Option<Rect> {
+        let log = self.ui.view(cx, ids!(chat_log));
+        let inner = log.borrow_mut()?;
+        let (_, child) = inner.children.get(child_of_row(&self.chat_rows, row))?;
+        let rect = child.area().rect(cx);
+        (rect.size.y > 0.0).then_some(rect)
+    }
+
+    fn row_at(&self, cx: &mut Cx, at: DVec2) -> Option<usize> {
+        if !self.in_chat_log(cx, at) {
+            return None;
+        }
+        (0..self.chat_rows.len())
+            .find(|&row| self.row_rect(cx, row).is_some_and(|r| r.contains(at)))
+            .filter(|&row| !self.chat_rows[row].id.is_empty())
+    }
+
+    pub(crate) fn in_chat_log(&self, cx: &mut Cx, at: DVec2) -> bool {
+        self.page.is_empty()
+            && self.open_photo.is_empty()
+            && !self.call_covers_app()
+            && !self.call_holds_pointer(cx, at)
+            && !self.ui_locked
+            && !self.open_peer.is_empty()
+            && self.ui.view(cx, ids!(chat_log)).area().rect(cx).contains(at)
+            && !(self.newest_button.is_some()
+                && self.ui.button(cx, ids!(newest_button)).area().rect(cx).contains(at))
+    }
+
+    /// Hold, right-click and swipe on a message. True when nothing else may see the event.
+    pub(crate) fn message_pointer(&mut self, cx: &mut Cx, event: &Event) -> bool {
+        self.chat_taken_hold_of(cx, event);
+        match event {
+            Event::LongPress(press) => {
+                self.end_swipe(cx);
+                if let Some(row) = self.row_at(cx, press.abs) {
+                    self.open_message_menu(cx, row);
+                }
+                false
+            }
+            Event::MouseDown(mouse) => {
+                if self.dismiss_message_menu(cx, mouse.abs) {
+                    return true;
+                }
+                if mouse.button.is_secondary()
+                    && let Some(row) = self.row_at(cx, mouse.abs)
+                {
+                    self.open_message_menu(cx, row);
+                    return true;
+                }
+                if mouse.button.is_primary() {
+                    self.tap_quote(cx, mouse.abs);
+                }
+                false
+            }
+            Event::TouchUpdate(update) => {
+                for touch in &update.touches {
+                    match touch.state {
+                        TouchState::Start => {
+                            if self.dismiss_message_menu(cx, touch.abs) {
+                                return true;
+                            }
+                            self.end_swipe(cx);
+                            self.swipe = self
+                                .row_at(cx, touch.abs)
+                                .filter(|&row| self.chat_rows[row].is_live())
+                                .map(|row| Swipe { touch: touch.uid, start: touch.abs, row, moving: false });
+                        }
+                        TouchState::Move => self.move_swipe(cx, touch.uid, touch.abs),
+                        TouchState::Stop => {
+                            let Some(swipe) = self.swipe.take_if(|s| s.touch == touch.uid) else {
+                                continue;
+                            };
+                            let travel = touch.abs - swipe.start;
+                            self.shift_row(cx, swipe.row, 0.0);
+                            if swipe.moving && travel.x > SWIPE_REPLY {
+                                self.reply_to_row(cx, swipe.row);
+                            } else if travel.length() < 5.0 && self.message_menu.is_empty() {
+                                self.tap_quote(cx, touch.abs);
+                            }
+                        }
+                        TouchState::Stable => {}
+                    }
+                }
+                false
+            }
+            _ => false,
+        }
+    }
+
+    fn move_swipe(&mut self, cx: &mut Cx, touch: u64, at: DVec2) {
+        let Some(swipe) = self.swipe.as_mut().filter(|s| s.touch == touch) else {
+            return;
+        };
+        let travel = at - swipe.start;
+        if !swipe.moving {
+            if travel.y.abs() > 10.0 || travel.x < -10.0 {
+                // The chat is being scrolled.
+                self.swipe = None;
+                return;
+            }
+            swipe.moving = travel.x > 14.0;
+        }
+        if swipe.moving {
+            let row = swipe.row;
+            self.shift_row(cx, row, travel.x.clamp(0.0, SWIPE_MAX));
+        }
+    }
+
+    fn end_swipe(&mut self, cx: &mut Cx) {
+        if let Some(swipe) = self.swipe.take() {
+            self.shift_row(cx, swipe.row, 0.0);
+        }
+    }
+
+    /// Move a message sideways with the finger.
+    fn shift_row(&mut self, cx: &mut Cx, row: usize, by: f64) {
+        if row >= self.chat_rows.len() {
+            return;
+        }
+        let log = self.ui.view(cx, ids!(chat_log));
+        if let Some(inner) = log.borrow_mut()
+            && let Some((_, child)) = inner.children.get(child_of_row(&self.chat_rows, row))
+            && let Some(mut view) = child.borrow_mut::<View>()
+        {
+            view.layout.scroll.x = -by;
+        }
+        log.redraw(cx);
+    }
+
+    fn open_message_menu(&mut self, cx: &mut Cx, row: usize) {
+        self.release_composer_key_focus(cx);
+        self.message_menu = self.chat_rows[row].id.clone();
+        let words = match self.chat_rows[row].kind.as_str() {
+            "deleted" => i18n::tr("msg_preview_deleted"),
+            _ => i18n::shown_preview(&self.chat_rows[row].text.replace('\n', " ")),
+        };
+        self.ui.label(cx, ids!(message_words)).set_text(cx, &words);
+        let pinned = self.pinned.as_ref().is_some_and(|p| p.id == self.message_menu);
+        let live = self.chat_rows[row].is_live();
+        let mine = self.chat_rows[row].my_reaction.clone();
+        script_eval!(cx, {
+            mod.state.message_faces = []
+            true
+        });
+        for face in FACES.iter().filter(|_| live) {
+            let on = if mine == *face { "1" } else { "0" };
+            script_eval!(cx, {
+                mod.state.message_faces.push({ text: #(*face) mine: #(on) })
+                true
+            });
+        }
+        self.ui.widget(cx, ids!(composer_bar)).set_visible(cx, false);
+        self.ui.widget(cx, ids!(message_menu)).set_visible(cx, true);
+        self.show_message_options(cx, self.chat_rows[row].options(pinned));
+        self.reveal_message(cx, self.message_menu.clone(), false);
+        self.ui.view(cx, ids!(chat_col)).redraw(cx);
+    }
+
+    fn show_message_options(&mut self, cx: &mut Cx, options: Vec<(&'static str, &'static str)>) {
+        script_eval!(cx, {
+            mod.state.message_options = []
+            true
+        });
+        for (action, key) in options {
+            let label = i18n::tr(key);
+            let risky = if action.starts_with("delete") || action == "remove" { "1" } else { "0" };
+            script_eval!(cx, {
+                mod.state.message_options.push({ action: #(action) label: #(label) risky: #(risky) })
+                true
+            });
+        }
+        script_eval!(cx, { ui.message_choices.render() });
+    }
+
+    /// False when no options were open.
+    pub(crate) fn close_message_menu(&mut self, cx: &mut Cx) -> bool {
+        if std::mem::take(&mut self.message_menu).is_empty() {
+            return false;
+        }
+        self.ui.widget(cx, ids!(message_menu)).set_visible(cx, false);
+        self.ui.widget(cx, ids!(composer_bar)).set_visible(cx, true);
+        self.ui.view(cx, ids!(chat_col)).redraw(cx);
+        true
+    }
+
+    /// A press on the chat closes the options and does nothing else.
+    fn dismiss_message_menu(&mut self, cx: &mut Cx, at: DVec2) -> bool {
+        !self.message_menu.is_empty() && self.in_chat_log(cx, at) && self.close_message_menu(cx)
+    }
+
+    /// The options are drawn by the script; a chosen one arrives as a count that moved.
+    pub(crate) fn sync_message_option(&mut self, cx: &mut Cx) {
+        let count = script_eval!(cx, { mod.state.option_gen });
+        let count = splash_f64(cx, count);
+        if count == self.seen_option {
+            return;
+        }
+        self.seen_option = count;
+        let option = script_eval!(cx, { mod.state.option });
+        let option = splash_string(cx, option);
+        let Some(row) = self.message_row(&self.message_menu) else {
+            self.close_message_menu(cx);
+            return;
+        };
+        if option == "remove" {
+            script_eval!(cx, {
+                mod.state.message_faces = []
+                true
+            });
+            self.show_message_options(cx, self.chat_rows[row].remove_options());
+            return;
+        }
+        self.close_message_menu(cx);
+        let (peer, id) = (self.open_peer.clone(), self.chat_rows[row].id.clone());
+        let done = match option.as_str() {
+            "reply" => {
+                self.reply_to_row(cx, row);
+                return;
+            }
+            "copy" => copy_to_clipboard(cx, &self.chat_rows[row].text),
+            "pin" | "unpin" => host::pin_message(&peer, &id, option == "pin"),
+            "delete_for_me" => host::delete_for_me(&peer, &id),
+            "delete_for_everyone" => host::delete_for_everyone(&peer, &id),
+            _ => match option.strip_prefix("react") {
+                // The same face again takes it back.
+                Some(face) if face == self.chat_rows[row].my_reaction => host::react(&peer, &id, ""),
+                Some(face) => host::react(&peer, &id, face),
+                None => return,
+            },
+        };
+        match done {
+            Ok(()) => {
+                if option.starts_with("delete") && self.reply_to.as_ref().is_some_and(|q| q.id == id) {
+                    self.set_reply(cx, None);
+                }
+                self.refresh_transcript(cx);
+            }
+            Err(e) => self.show_chat_error(cx, e),
+        }
+    }
+
+    fn reply_to_row(&mut self, cx: &mut Cx, row: usize) {
+        let row = &self.chat_rows[row];
+        let quote = Quote { id: row.id.clone(), text: row.text.replace('\n', " "), outgoing: row.outgoing };
+        self.set_reply(cx, Some(quote));
+        self.ui.text_input(cx, ids!(composer)).set_key_focus(cx);
+    }
+
+    /// Choose the message that the next text answers. True when there was one before.
+    pub(crate) fn set_reply(&mut self, cx: &mut Cx, quote: Option<Quote>) -> bool {
+        if let Some(quote) = &quote {
+            let title = roster_title_for_key(&self.roster_rows, &self.open_peer)
+                .unwrap_or_else(|| short_key(&self.open_peer));
+            self.ui.label(cx, ids!(reply_who)).set_text(cx, &quote_author(quote, &title));
+            self.ui.label(cx, ids!(reply_words)).set_text(cx, &i18n::shown_preview(&quote.text));
+        }
+        let show = quote.is_some();
+        let before = std::mem::replace(&mut self.reply_to, quote).is_some();
+        if show || before {
+            self.ui.widget(cx, ids!(reply_bar)).set_visible(cx, show);
+            self.ui.view(cx, ids!(chat_col)).redraw(cx);
+        }
+        before
+    }
+
+    pub(crate) fn on_message_actions(&mut self, cx: &mut Cx, actions: &Actions) {
+        if self.ui.button(cx, ids!(reply_cancel_button)).clicked(actions) {
+            self.set_reply(cx, None);
+        }
+        if self.ui.button(cx, ids!(newest_button)).clicked(actions) {
+            self.pin_chat_bottom(cx);
+            self.sync_newest_button(cx);
+        }
+        if self.ui.button(cx, ids!(pinned_button)).clicked(actions)
+            && let Some(pinned) = self.pinned.clone()
+        {
+            self.jump_to_message(cx, pinned.id);
+        }
+    }
+
+    /// Lock and logout: message texts and photos leave the screens' memory.
+    pub(crate) fn forget_messages(&mut self, cx: &mut Cx) {
+        chat_photo::forget_all();
+        self.close_message_menu(cx);
+        self.set_reply(cx, None);
+        self.show_pinned(cx, None);
+        self.chat_rows.clear();
+        self.ui.button(cx, ids!(pinned_button)).set_text(cx, "");
+        for id in [ids!(message_words), ids!(reply_who), ids!(reply_words)] {
+            self.ui.label(cx, id).set_text(cx, "");
+        }
+    }
+
+    pub(crate) fn show_pinned(&mut self, cx: &mut Cx, pinned: Option<Quote>) {
+        if pinned == self.pinned {
+            return;
+        }
+        if let Some(quote) = &pinned {
+            let text = format!("\u{f08d}   {}", i18n::shown_preview(&quote.text));
+            self.ui.button(cx, ids!(pinned_button)).set_text(cx, &text);
+        }
+        self.ui.widget(cx, ids!(pinned_button)).set_visible(cx, pinned.is_some());
+        self.ui.view(cx, ids!(chat_col)).redraw(cx);
+        self.pinned = pinned;
+    }
+
+    /// Another chat is opened, or none: nothing of this one may stay.
+    pub(crate) fn leave_messages(&mut self, cx: &mut Cx) {
+        self.close_message_menu(cx);
+        self.set_reply(cx, None);
+        self.show_pinned(cx, None);
+        self.swipe = None;
+        self.reveal = None;
+        self.pin = None;
+        self.held = None;
+        self.chat_rows.clear();
+    }
+
+    /// A tap on the quote in an answer goes to the message it quotes.
+    fn tap_quote(&mut self, cx: &mut Cx, at: DVec2) {
+        let Some(row) = self.row_at(cx, at).filter(|&r| !self.chat_rows[r].reply_to.is_empty()) else {
+            return;
+        };
+        let log = self.ui.view(cx, ids!(chat_log));
+        let hit = log.borrow_mut().is_some_and(|inner| {
+            inner
+                .children
+                .get(child_of_row(&self.chat_rows, row))
+                .is_some_and(|(_, child)| child.view(cx, ids!(quote)).area().rect(cx).contains(at))
+        });
+        if hit {
+            self.jump_to_message(cx, self.chat_rows[row].reply_to.clone());
+        }
+    }
+
+    fn jump_to_message(&mut self, cx: &mut Cx, id: String) {
+        if self.message_row(&id).is_none() && self.has_more {
+            self.window_limit = FIND_LIMIT;
+            self.refresh_transcript(cx);
+        }
+        self.pin = None;
+        self.held = None;
+        self.reveal_message(cx, id, true);
+    }
+
+    fn reveal_message(&mut self, cx: &mut Cx, id: String, jump: bool) {
+        self.reveal = Some(Reveal { id, frames: 2, jump });
+        self.ui.view(cx, ids!(chat_log)).redraw(cx);
+        let _ = cx.new_next_frame();
+    }
+
+    /// Scroll once the new layout is known.
+    pub(crate) fn apply_reveal(&mut self, cx: &mut Cx) {
+        let Some(mut reveal) = self.reveal.take() else {
+            return;
+        };
+        let log_rect = self.ui.view(cx, ids!(chat_log)).area().rect(cx);
+        if let Some(row) = self.message_row(&reveal.id)
+            && let Some(rect) = self.row_rect(cx, row)
+        {
+            let below = rect.pos.y + rect.size.y + 14.0 - (log_rect.pos.y + log_rect.size.y);
+            let by = if reveal.jump { rect.pos.y - log_rect.pos.y - 64.0 } else { below.max(0.0) };
+            if by != 0.0 {
+                self.scroll_chat_by(cx, by);
+            }
+        }
+        reveal.frames -= 1;
+        if reveal.frames > 0 {
+            self.reveal = Some(reveal);
+            let _ = cx.new_next_frame();
+        }
+    }
+
+    pub(crate) fn scroll_chat_by(&self, cx: &mut Cx, by: f64) {
+        let log = self.ui.view(cx, ids!(chat_log));
+        // The status line is the first child: how far it left its place is the scroll position.
+        let top = log.area().rect(cx).pos.y + 16.0;
+        let first = log.borrow().and_then(|inner| Some(inner.children.first()?.1.area().rect(cx).pos.y));
+        let now = top - first.unwrap_or(top);
+        log.set_scroll_pos(cx, dvec2(0.0, (now + by).max(0.0)));
+        log.redraw(cx);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn row(kind: &str, outgoing: bool, day_above: bool, reactions_below: bool) -> Row {
+        Row {
+            id: "m".into(),
+            kind: kind.into(),
+            text: String::new(),
+            outgoing,
+            my_reaction: String::new(),
+            reply_to: String::new(),
+            day_above,
+            reactions_below,
+        }
+    }
+
+    #[test]
+    fn row_is_found_past_day_marks_and_reactions() {
+        let rows = [
+            row("text", true, true, true),
+            row("text", true, false, false),
+            row("text", true, true, false),
+        ];
+        let found: Vec<usize> = (0..3).map(|i| child_of_row(&rows, i)).collect();
+        // 0 status, 1 day, 2 message, 3 reactions, 4 message, 5 day, 6 message
+        assert_eq!(found, [2, 4, 6]);
+    }
+
+    #[test]
+    fn new_messages_are_told_from_older_ones_that_were_loaded() {
+        let line = |id: &str, outgoing: bool, kind: &str| ChatLine {
+            outgoing,
+            text: String::new(),
+            delivery: String::new(),
+            kind: kind.into(),
+            duration_ms: 0,
+            audio_path: String::new(),
+            local_path: String::new(),
+            message_id: id.into(),
+            size_bytes: 0,
+            reply_to: None,
+            my_reaction: String::new(),
+            their_reaction: String::new(),
+            is_photo: false,
+            at_ms: 0,
+        };
+        let painted = [row("text", false, false, false)];
+        let told = |lines: &[ChatLine]| {
+            let f = Fresh::of(&painted, lines);
+            (f.count, f.inbound, f.own)
+        };
+        let m = || line("m", false, "text");
+        assert_eq!(told(&[line("old", true, "text"), m()]), (0, 0, false));
+        assert_eq!(told(&[m(), line("a", false, "text"), line("b", false, "voice")]), (2, 2, false));
+        assert_eq!(told(&[m(), line("a", true, "attachment_offer")]), (1, 0, true));
+        assert_eq!(told(&[m(), line("a", true, "call_event")]), (1, 0, false));
+    }
+
+    #[test]
+    fn only_our_own_message_can_be_deleted_for_everyone() {
+        let offers = |r: Row| r.remove_options().iter().any(|(a, _)| *a == "delete_for_everyone");
+        assert!(offers(row("text", true, false, false)));
+        assert!(offers(row("voice", true, false, false)));
+        assert!(!offers(row("text", false, false, false)));
+        assert!(!offers(row("deleted", true, false, false)));
+        assert!(!offers(row("call_event", true, false, false)));
+    }
+
+    #[test]
+    fn a_deleted_message_can_only_be_removed() {
+        assert_eq!(row("deleted", false, false, false).options(false), [("remove", "remove")]);
+    }
+}

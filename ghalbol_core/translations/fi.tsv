@@ -367,6 +367,31 @@ msg_call_video	Videopuhelu
 msg_call_missed_voice	Vastaamaton äänipuhelu
 msg_call_missed_video	Vastaamaton videopuhelu
 msg_call_cancelled	{kind} · peruttu
+msg_call_no_answer	{kind} · ei vastausta
+msg_call_declined	{kind} · hylätty
 msg_call_duration	{kind} · {time}
+day_today	Tänään
+day_yesterday	Eilen
+
+# ——— Options for a message ———
+reply	Vastaa
+copy	Kopioi
+pin	Kiinnitä
+unpin	Irrota
+delete_for_me	Poista minulta
+delete_for_everyone	Poista kaikilta
+msg_preview_deleted	Tämä viesti poistettiin
+saved_not_encrypted	Tallennettua kopiota ei ole salattu.
 hide_address	Piilota osoitteeni
 hide_address_warning	Tämä poistaa suorat (p2p) puhelut käytöstä. Puhelut kulkevat palvelimemme kautta, joten ne voivat olla hitaampia. Ne pysyvät salattuina.
+
+# ——— Terms, help, reports ———
+terms_agree	Jatkamalla hyväksyt käyttöehdot ja tietosuojakäytännön.
+terms	Käyttöehdot
+privacy	Tietosuojakäytäntö
+help	Ohje
+licences	Avoimen lähdekoodin lisenssit
+report	Ilmoita
+report_body	Kirjoita osoitteeseen {email}, mitä tapahtui. Voit myös estää henkilön.
+problem_nav	Ghal Bolissa oli ongelma — lähetä raportti
+problem_body	Raportti kertoo, missä sovellus epäonnistui. Siinä ei ole viestejä, nimiä eikä avaimia.

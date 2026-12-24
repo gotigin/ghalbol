@@ -367,6 +367,31 @@ msg_call_video	Videochiamata
 msg_call_missed_voice	Chiamata vocale persa
 msg_call_missed_video	Videochiamata persa
 msg_call_cancelled	{kind} · annullata
+msg_call_no_answer	{kind} · nessuna risposta
+msg_call_declined	{kind} · rifiutata
 msg_call_duration	{kind} · {time}
+day_today	Oggi
+day_yesterday	Ieri
+
+# ——— Options for a message ———
+reply	Rispondi
+copy	Copia
+pin	Fissa
+unpin	Non fissare più
+delete_for_me	Elimina per me
+delete_for_everyone	Elimina per tutti
+msg_preview_deleted	Questo messaggio è stato eliminato
+saved_not_encrypted	La copia salvata non è crittografata.
 hide_address	Nascondi il mio indirizzo
 hide_address_warning	Questo disattiva le chiamate dirette (p2p). Le chiamate passano dal nostro server e possono essere più lente. Restano crittografate.
+
+# ——— Terms, help, reports ———
+terms_agree	Continuando, accetti le condizioni d'uso e l'informativa sulla privacy.
+terms	Condizioni d'uso
+privacy	Informativa sulla privacy
+help	Aiuto
+licences	Licenze open source
+report	Segnala
+report_body	Scrivi a {email} cosa è successo. Puoi anche bloccare questa persona.
+problem_nav	Ghal Bol ha avuto un problema: invia un rapporto
+problem_body	Il rapporto dice dove l'app ha avuto l'errore. Non contiene messaggi, nomi o chiavi.

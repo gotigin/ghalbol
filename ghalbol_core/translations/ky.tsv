@@ -367,6 +367,31 @@ msg_call_video	Видео чалуу
 msg_call_missed_voice	Кабыл алынбаган үн чалуу
 msg_call_missed_video	Кабыл алынбаган видео чалуу
 msg_call_cancelled	{kind} · жокко чыгарылды
+msg_call_no_answer	{kind} · жооп жок
+msg_call_declined	{kind} · четке кагылды
 msg_call_duration	{kind} · {time}
+day_today	Бүгүн
+day_yesterday	Кечээ
+
+# ——— Options for a message ———
+reply	Жооп берүү
+copy	Көчүрүү
+pin	Кадап коюу
+unpin	Кадоону алуу
+delete_for_me	Менден өчүрүү
+delete_for_everyone	Баарынан өчүрүү
+msg_preview_deleted	Бул билдирүү өчүрүлдү
+saved_not_encrypted	Сакталган көчүрмө шифрленген эмес.
 hide_address	Дарегимди жашыруу
 hide_address_warning	Бул түз (p2p) чалууларды өчүрөт. Чалуулар серверибиз аркылуу өтөт, ошондуктан жайыраак болушу мүмкүн. Алар шифрленген бойдон калат.
+
+# ——— Terms, help, reports ———
+terms_agree	Улантуу менен сиз колдонуу шарттарын жана купуялык саясатын кабыл аласыз.
+terms	Колдонуу шарттары
+privacy	Купуялык саясаты
+help	Жардам
+licences	Ачык код лицензиялары
+report	Арыздануу
+report_body	Эмне болгонун {email} дарегине жазыңыз. Бул адамды бөгөттөй да аласыз.
+problem_nav	Ghal Bol'до көйгөй болду — отчёт жөнөтүү
+problem_body	Отчёт колдонмо кайсы жерде иштебей калганын айтат. Анда билдирүү, ысым же ачкыч жок.

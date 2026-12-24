@@ -106,6 +106,7 @@ pub(crate) fn tune_for_calls(stream: &TcpStream) {
 }
 
 struct ActiveSession {
+    since: std::time::Instant,
     is_outbound: bool,
     /// Without the bridge: the peer sees our address.
     direct: bool,
@@ -177,7 +178,7 @@ impl PeerSessionRegistry {
         let replaced = if let Ok(mut g) = self.sessions.write() {
             match g.insert(
                 peer.clone(),
-                ActiveSession { is_outbound, direct, abort },
+                ActiveSession { since: std::time::Instant::now(), is_outbound, direct, abort },
             ) {
                 Some(old) => {
                     old.abort.store(true, Ordering::SeqCst);
@@ -194,6 +195,11 @@ impl PeerSessionRegistry {
                 w.remove(&peer);
             }
         }
+    }
+
+    /// How long ago the session with `peer` began.
+    pub fn session_age(&self, peer: &SessionPeer) -> Option<std::time::Duration> {
+        self.sessions.read().ok()?.get(peer).map(|s| s.since.elapsed())
     }
 
     pub fn remove_session(&self, peer: &SessionPeer) {

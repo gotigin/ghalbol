@@ -25,6 +25,7 @@ mod attach_v1;
 #[cfg(not(target_arch = "wasm32"))]
 pub use app_paths::detect_keystore_app_namespace;
 #[cfg(not(target_arch = "wasm32"))]
+mod chat_about;
 mod call_addr;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_direct;
@@ -47,6 +48,7 @@ mod connect;
 mod connect_invite_v1;
 mod contacts_v1;
 #[cfg(not(target_arch = "wasm32"))]
+pub mod chat_time;
 pub mod coord;
 #[cfg(not(target_arch = "wasm32"))]
 mod coord_dial;
@@ -115,6 +117,11 @@ mod multiaddr_local;
 #[cfg(not(target_arch = "wasm32"))]
 mod p2p_runtime;
 mod peer_id_util;
+pub mod photo;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod links;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod problem_note;
 mod preferences_v1;
 mod public_key_util;
 #[cfg(not(target_arch = "wasm32"))]

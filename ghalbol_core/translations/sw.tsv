@@ -387,6 +387,33 @@ msg_call_video	Simu ya video
 msg_call_missed_voice	Simu ya sauti ambayo haikupokelewa
 msg_call_missed_video	Simu ya video ambayo haikupokelewa
 msg_call_cancelled	{kind} · imeghairiwa
+msg_call_no_answer	{kind} · haikujibiwa
+msg_call_declined	{kind} · imekataliwa
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Leo
+day_yesterday	Jana
+
+# ——— Options for a message ———
+reply	Jibu
+copy	Nakili
+pin	Bandika
+unpin	Bandua
+delete_for_me	Futa kwangu
+delete_for_everyone	Futa kwa wote
+msg_preview_deleted	Ujumbe huu umefutwa
+saved_not_encrypted	Nakala iliyohifadhiwa haijasimbwa kwa njia fiche.
 hide_address	Ficha anwani yangu
 hide_address_warning	Hii inazima simu za moja kwa moja (p2p). Simu hupitia seva yetu, kwa hivyo zinaweza kuwa polepole. Zinabaki zimesimbwa.
+
+# ——— Terms, help, reports ———
+terms_agree	Kwa kuendelea, unakubali masharti ya matumizi na sera ya faragha.
+terms	Masharti ya matumizi
+privacy	Sera ya faragha
+help	Msaada
+licences	Leseni za programu huria
+report	Ripoti
+report_body	Andika kwa {email} kilichotokea. Unaweza pia kumzuia mtu huyu.
+problem_nav	Ghal Bol ilipata tatizo — tuma ripoti
+problem_body	Ripoti inasema programu ilishindwa wapi. Haina ujumbe, majina wala funguo.

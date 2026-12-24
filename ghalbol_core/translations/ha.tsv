@@ -387,6 +387,33 @@ msg_call_video	Kiran bidiyo
 msg_call_missed_voice	Kiran murya da aka rasa
 msg_call_missed_video	Kiran bidiyo da aka rasa
 msg_call_cancelled	{kind} · an soke
+msg_call_no_answer	{kind} · ba amsa
+msg_call_declined	{kind} · an ƙi
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Yau
+day_yesterday	Jiya
+
+# ——— Options for a message ———
+reply	Ba da amsa
+copy	Kwafi
+pin	Liƙa
+unpin	Cire liƙawa
+delete_for_me	Share mini
+delete_for_everyone	Share wa kowa
+msg_preview_deleted	An share wannan saƙon
+saved_not_encrypted	Kwafin da aka ajiye ba a ɓoye shi da sirri ba.
 hide_address	Ɓoye adireshina
 hide_address_warning	Wannan yana kashe kira kai tsaye (p2p). Kira na bi ta sabar mu, saboda haka zai iya yin jinkiri. Kiran yana nan a ɓoye.
+
+# ——— Terms, help, reports ———
+terms_agree	Ta ci gaba, ka amince da sharuɗɗan amfani da manufar sirri.
+terms	Sharuɗɗan amfani
+privacy	Manufar sirri
+help	Taimako
+licences	Lasisin buɗaɗɗen tushe
+report	Kai ƙara
+report_body	Rubuta wa {email} abin da ya faru. Za ka kuma iya toshe wannan mutum.
+problem_nav	Ghal Bol ta sami matsala — aika rahoto
+problem_body	Rahoton yana faɗin inda manhajar ta gaza. Babu saƙonni, sunaye ko maɓallai a ciki.

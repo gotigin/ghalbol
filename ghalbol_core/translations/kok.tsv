@@ -367,6 +367,31 @@ msg_call_video	व्हिडिओ कॉल
 msg_call_missed_voice	चुकिल्लो व्हॉयस कॉल
 msg_call_missed_video	चुकिल्लो व्हिडिओ कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · जाप ना
+msg_call_declined	{kind} · न्हयकारलो
 msg_call_duration	{kind} · {time}
+day_today	आयज
+day_yesterday	काल
+
+# ——— Options for a message ———
+reply	जाप दियात
+copy	कॉपी करात
+pin	पिन करात
+unpin	पिन काडात
+delete_for_me	म्हजे खातीर काडून उडयात
+delete_for_everyone	सगळ्यां खातीर काडून उडयात
+msg_preview_deleted	हो संदेश काडून उडयला
+saved_not_encrypted	सांबाळिल्ली कॉपी एन्क्रिप्ट ना.
 hide_address	म्हजो पत्तो लिपय
 hide_address_warning	हाका लागून थेट (p2p) कॉल बंद जातात. कॉल आमच्या सर्वरांतल्यान वतात, देखून ते मंद आसूं येतात. ते एन्क्रिप्टेड उरतात.
+
+# ——— Terms, help, reports ———
+terms_agree	फुडें वचून तुमी वापराच्यो अटी आनी गुप्तताय धोरण मान्य करतात.
+terms	वापराच्यो अटी
+privacy	गुप्तताय धोरण
+help	मजत
+licences	ओपन-सोर्स परवाने
+report	कागाळ करात
+report_body	कितें घडलें तें {email} चेर बरयात. तुमी ह्या मनशाक ब्लॉकूय करूं येता.
+problem_nav	Ghal Bol हातूंत समस्या आयली — अहवाल धाडात
+problem_body	ॲप खंय बंद पडलें तें अहवाल सांगता. तातूंत संदेश, नांव वा की नासता.

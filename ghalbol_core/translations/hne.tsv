@@ -367,6 +367,31 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छूटे वॉइस कॉल
 msg_call_missed_video	छूटे वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कोनो जवाब नइ
+msg_call_declined	{kind} · मना करे गिस
 msg_call_duration	{kind} · {time}
+day_today	आज
+day_yesterday	काली
+
+# ——— Options for a message ———
+reply	जवाब देव
+copy	कॉपी करव
+pin	पिन करव
+unpin	पिन हटावव
+delete_for_me	मोर बर मिटावव
+delete_for_everyone	सबो बर मिटावव
+msg_preview_deleted	ए संदेस मिटा दे गे हे
+saved_not_encrypted	सेव करे कॉपी एन्क्रिप्ट नइ हे।
 hide_address	मोर पता लुकावव
 hide_address_warning	एखर ले सीधा (p2p) कॉल बंद हो जाथे। कॉल हमर सर्वर ले होके जाथे, तेखर सेती धीमा हो सकथे। ओमन एन्क्रिप्टेड रहिथें।
+
+# ——— Terms, help, reports ———
+terms_agree	आघू बढ़े ले तुमन उपयोग के सर्त अउ गोपनीयता नीति ला मानथव।
+terms	उपयोग के सर्त
+privacy	गोपनीयता नीति
+help	मदद
+licences	ओपन-सोर्स लाइसेंस
+report	सिकायत करव
+report_body	का होइस, {email} म लिखव। तुमन ए मनखे ला ब्लॉक घलो कर सकथव।
+problem_nav	Ghal Bol म गड़बड़ होय रिहिस — रिपोर्ट भेजव
+problem_body	रिपोर्ट बताथे कि ऐप कहाँ बिगड़िस। एमा कोनो संदेस, नाम या चाबी नइ हे।

@@ -243,7 +243,7 @@ msg_app_password_too_long	App password is too long.
 msg_app_namespace_required	App namespace is required.
 msg_invalid_app_namespace	Invalid app namespace.
 msg_too_many_unlock_attempts	Too many unlock attempts. Try again shortly.
-msg_wrong_password	keystore crypto: decrypt failed (wrong password or corrupted data)
+msg_wrong_password	Wrong password, or the saved data is damaged.
 msg_key_other_identity	This private key belongs to a different identity.
 msg_biometric_not_available	Biometric unlock is not available.
 msg_biometric_enabled	Biometric unlock enabled. You can unlock from the identity screen.
@@ -388,6 +388,33 @@ msg_call_video	Video call
 msg_call_missed_voice	Missed Voice call
 msg_call_missed_video	Missed Video call
 msg_call_cancelled	{kind} · cancelled
+msg_call_no_answer	{kind} · no answer
+msg_call_declined	{kind} · declined
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Today
+day_yesterday	Yesterday
+
+# ——— Options for a message ———
+reply	Reply
+copy	Copy
+pin	Pin
+unpin	Unpin
+delete_for_me	Delete for me
+delete_for_everyone	Delete for everyone
+msg_preview_deleted	This message was deleted
+saved_not_encrypted	The saved copy is not encrypted.
 hide_address	Hide my address
 hide_address_warning	This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted.
+
+# ——— Terms, help, reports ———
+terms_agree	By continuing, you accept the terms of use and the privacy policy.
+terms	Terms of use
+privacy	Privacy policy
+help	Help
+licences	Open-source licences
+report	Report
+report_body	Write to {email} what happened. You can also block this person.
+problem_nav	Ghal Bol had a problem — send a report
+problem_body	The report says where the app failed. It holds no messages, names or keys.

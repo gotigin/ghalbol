@@ -29,12 +29,23 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - Khaynjo glossary issues found here were fixed on Khaynjo `main` (ce1d21e; recorded in Khaynjo
   `docs/DEV.md` § Languages): sr, ps, ms, tk, si, trp, and Unlock = Open in bho/awa/mai/kok.
   Still open there: kha "Badien" for Back (needs a Khasi speaker), yo tone marks (full rewrite).
+- 2026-12-24: day separators (`day_today`, `day_yesterday`) added to every pack by Claude. Least sure:
+  lep, grt, trp, kha, sat, mni, brx, tcy, gn. `day_yesterday` in hi/pa/ur says "past" on purpose, because
+  the plain word also means tomorrow. Month and weekday names come from `chrono`'s locales.
+- 2026-12-24: options for a message (`reply` to `saved_not_encrypted`) added to every pack by Claude. Least
+  sure: lep, grt, trp, kha, sat, mni, brx, gn, qu, bo, ks, dv, lus. "Encrypted" is a loanword in many packs.
 - 2026-12-24: new texts `hide_address`, `hide_address_warning` and `msg_password_advice` written by Claude in all packs, not yet read by a
   native speaker.
 - 2026-12-24: new text `delete_identity_warning` written by Claude in all packs, not yet read by a
   native speaker.
 - 2026-12-24: new word `call_direct` ("Direct": the call goes straight between the two devices) added
   to every pack by Claude. Not reviewed. `lep`, `grt` and `lus` still say "Direct".
+- 2026-12-24: `msg_call_no_answer` and `msg_call_declined` (a call in the chat list that nobody
+  answered, or that was declined) added to every pack by Claude. Not reviewed. Least sure: `lep`,
+  `trp`, `brx`, `grt`, `sat`, `gn`, `kha`, `tcy`, `mni`, `dv`, `ks`.
+- 2026-12-24: new texts `terms_agree`, `terms`, `privacy`, `help`, `licences`, `report`, `report_body`,
+  `problem_nav` and `problem_body` written by Claude in all packs. Not reviewed. Least sure: `lep`, `trp`,
+  `brx`, `grt`, `sat`, `gn`, `qu`, `kha`, `tcy`, `mni`, `dv`, `ks`, `bo`, `doi`.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

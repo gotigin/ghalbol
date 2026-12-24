@@ -367,6 +367,31 @@ msg_call_video	Myndsímtal
 msg_call_missed_voice	Ósvarað símtal
 msg_call_missed_video	Ósvarað myndsímtal
 msg_call_cancelled	{kind} · hætt við
+msg_call_no_answer	{kind} · ekkert svar
+msg_call_declined	{kind} · hafnað
 msg_call_duration	{kind} · {time}
+day_today	Í dag
+day_yesterday	Í gær
+
+# ——— Options for a message ———
+reply	Svara
+copy	Afrita
+pin	Festa
+unpin	Losa
+delete_for_me	Eyða hjá mér
+delete_for_everyone	Eyða hjá öllum
+msg_preview_deleted	Þessum skilaboðum var eytt
+saved_not_encrypted	Vistaða afritið er ekki dulkóðað.
 hide_address	Fela vistfangið mitt
 hide_address_warning	Þetta slekkur á beinum (p2p) símtölum. Símtöl fara um netþjóninn okkar og geta því verið hægari. Þau haldast dulkóðuð.
+
+# ——— Terms, help, reports ———
+terms_agree	Með því að halda áfram samþykkir þú notkunarskilmálana og persónuverndarstefnuna.
+terms	Notkunarskilmálar
+privacy	Persónuverndarstefna
+help	Hjálp
+licences	Leyfi opins hugbúnaðar
+report	Tilkynna
+report_body	Skrifaðu til {email} hvað gerðist. Þú getur líka lokað á viðkomandi.
+problem_nav	Vandamál kom upp í Ghal Bol — senda skýrslu
+problem_body	Skýrslan segir hvar forritið bilaði. Í henni eru engin skilaboð, nöfn eða lyklar.

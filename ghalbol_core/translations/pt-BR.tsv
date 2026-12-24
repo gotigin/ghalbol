@@ -387,6 +387,33 @@ msg_call_video	Chamada de vídeo
 msg_call_missed_voice	Chamada de voz perdida
 msg_call_missed_video	Chamada de vídeo perdida
 msg_call_cancelled	{kind} · cancelada
+msg_call_no_answer	{kind} · sem resposta
+msg_call_declined	{kind} · recusada
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Hoje
+day_yesterday	Ontem
+
+# ——— Options for a message ———
+reply	Responder
+copy	Copiar
+pin	Fixar
+unpin	Desafixar
+delete_for_me	Apagar para mim
+delete_for_everyone	Apagar para todos
+msg_preview_deleted	Esta mensagem foi apagada
+saved_not_encrypted	A cópia salva não é criptografada.
 hide_address	Ocultar meu endereço
 hide_address_warning	Isso desativa as chamadas diretas (p2p). As chamadas passam pelo nosso servidor e podem ficar mais lentas. Elas continuam criptografadas.
+
+# ——— Terms, help, reports ———
+terms_agree	Ao continuar, você aceita os termos de uso e a política de privacidade.
+terms	Termos de uso
+privacy	Política de privacidade
+help	Ajuda
+licences	Licenças de código aberto
+report	Denunciar
+report_body	Escreva para {email} contando o que aconteceu. Você também pode bloquear esta pessoa.
+problem_nav	O Ghal Bol teve um problema — enviar relatório
+problem_body	O relatório diz onde o aplicativo falhou. Ele não contém mensagens, nomes nem chaves.

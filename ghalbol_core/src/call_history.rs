@@ -1,14 +1,8 @@
 //! Local call-history lines in the chat transcript (optional GHALBOL_VOICE_V1 follow-up).
 
+use crate::call_state::{CallFacts, call_facts, now_ms};
 use crate::dm_transcript_store::StoredChatLine;
 use crate::p2p::call_active::ActiveCallSnapshot;
-
-fn now_ms() -> i64 {
-    std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_millis() as i64)
-        .unwrap_or(0)
-}
 
 fn format_duration(ms: i64) -> String {
     let secs = (ms / 1000).max(0) as u32;
@@ -26,20 +20,49 @@ fn call_kind(snap: &ActiveCallSnapshot) -> &'static str {
     }
 }
 
-fn summary_text(kind: &str, reason: &str, elapsed: i64) -> String {
-    match reason {
-        "missed" | "rejected" | "remote_reject" => format!("Missed {kind}"),
-        "remote_hangup" if elapsed < 2_000 => format!("Missed {kind}"),
-        _ if elapsed < 2_000 => format!("{kind} · cancelled"),
-        _ => format!("{kind} · {}", format_duration(elapsed)),
-    }
+/// How a call ended, and whose call it was: the line stands on the caller's side of the chat.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Outcome {
+    outgoing: bool,
+    end: End,
 }
 
-fn call_event_outgoing(reason: &str, elapsed: i64) -> bool {
-    match reason {
-        "missed" | "rejected" | "remote_reject" => false,
-        "remote_hangup" if elapsed < 2_000 => false,
-        _ => true,
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum End {
+    /// Talked for this many milliseconds, counted from the answer.
+    Answered(i64),
+    Missed,
+    NoAnswer,
+    Declined,
+    Cancelled,
+}
+
+fn outcome(facts: Option<CallFacts>, reason: &str, now_ms: i64) -> Outcome {
+    let dialed = facts.map(|f| f.dialed);
+    if let Some(at) = facts.and_then(|f| f.answered_at_ms) {
+        let end = End::Answered(now_ms.saturating_sub(at).max(0));
+        return Outcome { outgoing: dialed == Some(true), end };
+    }
+    let (outgoing, end) = match reason {
+        "rejected" => (false, End::Declined),
+        "remote_reject" => (true, End::Declined),
+        "ui_hangup" => (true, End::Cancelled),
+        "no_answer" => (true, End::NoAnswer),
+        "missed" => (false, End::Missed),
+        // They hung up, or the connection went, while it rang.
+        _ if dialed == Some(true) => (true, End::NoAnswer),
+        _ => (false, End::Missed),
+    };
+    Outcome { outgoing, end }
+}
+
+fn summary_text(kind: &str, end: End) -> String {
+    match end {
+        End::Answered(ms) => format!("{kind} · {}", format_duration(ms)),
+        End::Missed => format!("Missed {kind}"),
+        End::NoAnswer => format!("{kind} · no answer"),
+        End::Declined => format!("{kind} · declined"),
+        End::Cancelled => format!("{kind} · cancelled"),
     }
 }
 
@@ -53,15 +76,10 @@ pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
         return;
     }
     let now = now_ms();
-    let elapsed = if snap.started_at_ms > 0 {
-        now.saturating_sub(snap.started_at_ms)
-    } else {
-        0
-    };
     let kind = call_kind(snap);
-    let text = summary_text(kind, reason, elapsed);
-    // Missed / rejected rings render as inbound; connected/cancelled hangups as outbound.
-    let outgoing = call_event_outgoing(reason, elapsed);
+    let Outcome { outgoing, end } = outcome(call_facts(&snap.call_id), reason, now);
+    let text = summary_text(kind, end);
+    let talked = if let End::Answered(ms) = end { ms } else { 0 };
     let line = StoredChatLine {
         local_id: format!("call-{}-{}", snap.call_id, now),
         text,
@@ -77,8 +95,9 @@ pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
         received_at_ms: if outgoing { None } else { Some(now) },
         read_ack_sent: true,
         played_ack_sent: false,
+        about: None,
         msg_kind: "call_event".into(),
-        duration_ms: Some(elapsed.max(0) as u32),
+        duration_ms: Some(u32::try_from(talked).unwrap_or(u32::MAX)),
         audio_path: None,
         file_name: None,
         mime_type: None,
@@ -111,8 +130,7 @@ pub fn record_ring_outcome(call_id: &str, peer_public_key_hex: &str, video: bool
         camera_on: false,
         remote_video_on: false,
         had_video: video,
-        started_at_ms: now_ms(),
-        quiet: false,
+        quiet_since: None,
     };
     record_call_ended(&snap, reason);
 }
@@ -121,51 +139,41 @@ pub fn record_ring_outcome(call_id: &str, peer_public_key_hex: &str, video: bool
 mod tests {
     use super::*;
 
-    #[test]
-    fn missed_and_reject_reasons_label_as_missed() {
-        assert_eq!(summary_text("Voice call", "missed", 0), "Missed Voice call");
-        assert_eq!(
-            summary_text("Voice call", "rejected", 500),
-            "Missed Voice call"
-        );
-        assert_eq!(
-            summary_text("Video call", "remote_reject", 1_000),
-            "Missed Video call"
-        );
+    fn facts(dialed: bool, answered_at_ms: Option<i64>) -> Option<CallFacts> {
+        Some(CallFacts { dialed, answered_at_ms })
     }
 
     #[test]
-    fn short_remote_hangup_counts_as_missed() {
-        assert_eq!(
-            summary_text("Voice call", "remote_hangup", 1_500),
-            "Missed Voice call"
-        );
+    fn an_answered_call_counts_from_the_answer_on_both_sides() {
+        for dialed in [true, false] {
+            for reason in ["ui_hangup", "remote_hangup", "peer_session_lost"] {
+                let o = outcome(facts(dialed, Some(100_000)), reason, 123_400);
+                assert_eq!(o, Outcome { outgoing: dialed, end: End::Answered(23_400) });
+                assert_eq!(summary_text("Video call", o.end), "Video call · 0:23");
+            }
+        }
+        // A short call that was answered is not a missed one.
+        let o = outcome(facts(false, Some(100_000)), "remote_hangup", 101_000);
+        assert_eq!(summary_text("Voice call", o.end), "Voice call · 0:01");
     }
 
     #[test]
-    fn connected_call_shows_duration() {
-        assert_eq!(
-            summary_text("Voice call", "ui_hangup", 65_000),
-            "Voice call · 1:05"
-        );
-    }
-
-    #[test]
-    fn short_local_cancel_label() {
-        assert_eq!(
-            summary_text("Voice call", "ui_hangup", 800),
-            "Voice call · cancelled"
-        );
-    }
-
-    #[test]
-    fn missed_reasons_are_inbound() {
-        assert!(!call_event_outgoing("missed", 0));
-        assert!(!call_event_outgoing("rejected", 500));
-        assert!(!call_event_outgoing("remote_reject", 1_000));
-        assert!(!call_event_outgoing("remote_hangup", 1_500));
-        assert!(call_event_outgoing("remote_hangup", 5_000));
-        assert!(call_event_outgoing("ui_hangup", 800));
+    fn an_unanswered_call_says_why_and_has_no_length() {
+        let line = |facts, reason| {
+            let o = outcome(facts, reason, 999_000);
+            (o.outgoing, summary_text("Voice call", o.end))
+        };
+        let caller = facts(true, None);
+        assert_eq!(line(caller, "no_answer"), (true, "Voice call · no answer".into()));
+        assert_eq!(line(caller, "peer_session_lost"), (true, "Voice call · no answer".into()));
+        assert_eq!(line(caller, "remote_reject"), (true, "Voice call · declined".into()));
+        assert_eq!(line(caller, "ui_hangup"), (true, "Voice call · cancelled".into()));
+        let called = facts(false, None);
+        assert_eq!(line(called, "missed"), (false, "Missed Voice call".into()));
+        assert_eq!(line(called, "remote_hangup"), (false, "Missed Voice call".into()));
+        assert_eq!(line(called, "rejected"), (false, "Voice call · declined".into()));
+        // Nothing known of the call, for example after a restart.
+        assert_eq!(line(None, "remote_hangup"), (false, "Missed Voice call".into()));
     }
 
     #[test]

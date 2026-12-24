@@ -387,6 +387,33 @@ msg_call_video	வீடியோ அழைப்பு
 msg_call_missed_voice	தவறிய குரல் அழைப்பு
 msg_call_missed_video	தவறிய வீடியோ அழைப்பு
 msg_call_cancelled	{kind} · ரத்து செய்யப்பட்டது
+msg_call_no_answer	{kind} · பதில் இல்லை
+msg_call_declined	{kind} · நிராகரிக்கப்பட்டது
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	இன்று
+day_yesterday	நேற்று
+
+# ——— Options for a message ———
+reply	பதிலளி
+copy	நகலெடு
+pin	பின் செய்
+unpin	பின்னை நீக்கு
+delete_for_me	எனக்கு மட்டும் நீக்கு
+delete_for_everyone	அனைவருக்கும் நீக்கு
+msg_preview_deleted	இந்தச் செய்தி நீக்கப்பட்டது
+saved_not_encrypted	சேமித்த நகல் குறியாக்கம் செய்யப்படவில்லை.
 hide_address	என் முகவரியை மறை
 hide_address_warning	இது நேரடி (p2p) அழைப்புகளை அணைக்கும். அழைப்புகள் எங்கள் சேவையகம் வழியாகச் செல்வதால் மெதுவாக இருக்கலாம். அவை குறியாக்கத்துடனே இருக்கும்.
+
+# ——— Terms, help, reports ———
+terms_agree	தொடர்வதன் மூலம் பயன்பாட்டு விதிமுறைகளையும் தனியுரிமைக் கொள்கையையும் ஏற்கிறீர்கள்.
+terms	பயன்பாட்டு விதிமுறைகள்
+privacy	தனியுரிமைக் கொள்கை
+help	உதவி
+licences	திறந்த மூல உரிமங்கள்
+report	புகாரளி
+report_body	என்ன நடந்தது என்பதை {email} க்கு எழுதுங்கள். இந்த நபரைத் தடுக்கவும் செய்யலாம்.
+problem_nav	Ghal Bol இல் சிக்கல் ஏற்பட்டது — அறிக்கை அனுப்பு
+problem_body	செயலி எங்கே தோல்வியடைந்தது என்பதை அறிக்கை சொல்கிறது. அதில் செய்திகள், பெயர்கள் அல்லது சாவிகள் இல்லை.

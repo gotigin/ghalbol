@@ -387,6 +387,33 @@ msg_call_video	Wicitaan muuqaal
 msg_call_missed_voice	Wicitaan cod oo laga dhaafay
 msg_call_missed_video	Wicitaan muuqaal oo laga dhaafay
 msg_call_cancelled	{kind} · la joojiyay
+msg_call_no_answer	{kind} · jawaab ma jirto
+msg_call_declined	{kind} · waa la diiday
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Maanta
+day_yesterday	Shalay
+
+# ——— Options for a message ———
+reply	Ka jawaab
+copy	Koobi
+pin	Ku dheji
+unpin	Ka fuji
+delete_for_me	Iiga tirtir
+delete_for_everyone	U tirtir qof walba
+msg_preview_deleted	Fariintan waa la tirtiray
+saved_not_encrypted	Nuqulka la kaydiyay ma sirraysna.
 hide_address	Qari cinwaankayga
 hide_address_warning	Tani waxay demisaa wicitaannada tooska ah (p2p). Wicitaannadu waxay maraan server-keenna, markaa way ka gaabin karaan. Way sii sirsan yihiin.
+
+# ——— Terms, help, reports ———
+terms_agree	Markaad sii wadato, waxaad aqbashaa shuruudaha isticmaalka iyo siyaasadda asturnaanta.
+terms	Shuruudaha isticmaalka
+privacy	Siyaasadda asturnaanta
+help	Caawin
+licences	Shatiyada isha furan
+report	Soo sheeg
+report_body	U qor {email} waxa dhacay. Qofkan waad xannibi kartaa sidoo kale.
+problem_nav	Ghal Bol cillad ayaa ku dhacday — dir warbixin
+problem_body	Warbixintu waxay sheegaysaa meesha uu app-ku ku fashilmay. Kuma jiraan farriimo, magacyo ama furayaal.

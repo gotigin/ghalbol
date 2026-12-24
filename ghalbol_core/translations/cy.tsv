@@ -367,6 +367,31 @@ msg_call_video	Galwad fideo
 msg_call_missed_voice	Galwad llais a gollwyd
 msg_call_missed_video	Galwad fideo a gollwyd
 msg_call_cancelled	{kind} · wedi'i chanslo
+msg_call_no_answer	{kind} · dim ateb
+msg_call_declined	{kind} · wedi'i gwrthod
 msg_call_duration	{kind} · {time}
+day_today	Heddiw
+day_yesterday	Ddoe
+
+# ——— Options for a message ———
+reply	Ateb
+copy	Copïo
+pin	Pinio
+unpin	Dadbinio
+delete_for_me	Dileu i mi
+delete_for_everyone	Dileu i bawb
+msg_preview_deleted	Cafodd y neges hon ei dileu
+saved_not_encrypted	Nid yw'r copi a gadwyd wedi'i amgryptio.
 hide_address	Cuddio fy nghyfeiriad
 hide_address_warning	Mae hyn yn diffodd galwadau uniongyrchol (p2p). Mae galwadau'n mynd trwy ein gweinydd, felly gallant fod yn arafach. Maent yn aros wedi'u hamgryptio.
+
+# ——— Terms, help, reports ———
+terms_agree	Drwy barhau, rydych yn derbyn y telerau defnyddio a'r polisi preifatrwydd.
+terms	Telerau defnyddio
+privacy	Polisi preifatrwydd
+help	Cymorth
+licences	Trwyddedau cod agored
+report	Adrodd
+report_body	Ysgrifennwch at {email} beth ddigwyddodd. Gallwch hefyd rwystro'r person hwn.
+problem_nav	Cafodd Ghal Bol broblem — anfonwch adroddiad
+problem_body	Mae'r adroddiad yn dweud ble methodd yr ap. Nid oes ynddo negeseuon, enwau nac allweddi.

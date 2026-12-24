@@ -387,6 +387,33 @@ msg_call_video	Video sá call
 msg_call_missed_voice	Thop mányó-sá aw call
 msg_call_missed_video	Thop mányó-sá video sá call
 msg_call_cancelled	{kind} · chót-á
+msg_call_no_answer	{kind} · lóng ma-nyin
+msg_call_declined	{kind} · mányen-á
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Sarong
+day_yesterday	Tasó
+
+# ——— Options for a message ———
+reply	Jawab bo
+copy	Copy zuk
+pin	Pin zuk
+unpin	Pin phyung
+delete_for_me	Kasu re phyung
+delete_for_everyone	Gun re phyung
+msg_preview_deleted	Áre message phyung-non
+saved_not_encrypted	Save zuk-bo copy encrypt ma-nin.
 hide_address	Ká-sá address mát
 hide_address_warning	Áre direct (p2p) call-rem dyep. Call-rem ká-yú-sá server lam nóng, áre-ren nyóm khu. Ho-rem encrypt mát-tet nyí.
+
+# ——— Terms, help, reports ———
+terms_agree	Áre nóng-sá ho zuk-bo thím-rem ká privacy policy lyo.
+terms	Zuk-bo thím-rem
+privacy	Privacy policy
+help	Rung
+licences	Open source license-rem
+report	Report zuk
+report_body	Shú ngún-bo {email} ká brí. Ho áre maró chót lá zuk khu.
+problem_nav	Ghal Bol ká problem ngún — report lyo
+problem_body	Report-re app sá-re mányó-bo dun. Áre ká message, bríyáng ká chabi mányó.

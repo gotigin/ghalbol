@@ -387,6 +387,33 @@ msg_call_video	Cuộc gọi video
 msg_call_missed_voice	Cuộc gọi thoại nhỡ
 msg_call_missed_video	Cuộc gọi video nhỡ
 msg_call_cancelled	{kind} · đã hủy
+msg_call_no_answer	{kind} · không trả lời
+msg_call_declined	{kind} · đã từ chối
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Hôm nay
+day_yesterday	Hôm qua
+
+# ——— Options for a message ———
+reply	Trả lời
+copy	Sao chép
+pin	Ghim
+unpin	Bỏ ghim
+delete_for_me	Xóa ở phía tôi
+delete_for_everyone	Xóa với mọi người
+msg_preview_deleted	Tin nhắn này đã bị xóa
+saved_not_encrypted	Bản đã lưu không được mã hóa.
 hide_address	Ẩn địa chỉ của tôi
 hide_address_warning	Tùy chọn này tắt cuộc gọi trực tiếp (p2p). Cuộc gọi đi qua máy chủ của chúng tôi nên có thể chậm hơn. Cuộc gọi vẫn được mã hóa.
+
+# ——— Terms, help, reports ———
+terms_agree	Khi tiếp tục, bạn chấp nhận điều khoản sử dụng và chính sách quyền riêng tư.
+terms	Điều khoản sử dụng
+privacy	Chính sách quyền riêng tư
+help	Trợ giúp
+licences	Giấy phép mã nguồn mở
+report	Báo cáo
+report_body	Viết cho {email} chuyện đã xảy ra. Bạn cũng có thể chặn người này.
+problem_nav	Ghal Bol đã gặp sự cố — gửi báo cáo
+problem_body	Báo cáo cho biết ứng dụng bị lỗi ở đâu. Trong đó không có tin nhắn, tên hay khóa.

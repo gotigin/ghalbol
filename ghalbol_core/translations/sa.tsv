@@ -367,6 +367,31 @@ msg_call_video	चलचित्र-आह्वानम्
 msg_call_missed_voice	अप्राप्तं ध्वनि-आह्वानम्
 msg_call_missed_video	अप्राप्तं चलचित्र-आह्वानम्
 msg_call_cancelled	{kind} · निरस्तम्
+msg_call_no_answer	{kind} · उत्तरं नास्ति
+msg_call_declined	{kind} · अस्वीकृतम्
 msg_call_duration	{kind} · {time}
+day_today	अद्य
+day_yesterday	ह्यः
+
+# ——— Options for a message ———
+reply	उत्तरं ददातु
+copy	प्रतिलिखतु
+pin	बध्नातु
+unpin	बन्धनम् अपनयतु
+delete_for_me	मम कृते विलोपयतु
+delete_for_everyone	सर्वेषां कृते विलोपयतु
+msg_preview_deleted	अयं सन्देशः विलोपितः
+saved_not_encrypted	रक्षिता प्रतिः गूढलेखिता नास्ति।
 hide_address	मम सङ्केतं गोपयतु
 hide_address_warning	एतेन साक्षात् (p2p) आह्वानानि निष्क्रियाणि भवन्ति। आह्वानानि अस्माकं सर्वर-द्वारा गच्छन्ति, अतः मन्दतराणि भवितुम् अर्हन्ति। तानि गूढीकृतानि एव तिष्ठन्ति।
+
+# ——— Terms, help, reports ———
+terms_agree	अग्रे गमनेन भवान् उपयोग-नियमान् गोपनीयता-नीतिं च स्वीकरोति।
+terms	उपयोग-नियमाः
+privacy	गोपनीयता-नीतिः
+help	साहाय्यम्
+licences	मुक्तस्रोत-अनुज्ञापत्राणि
+report	निवेदयतु
+report_body	किं जातम् इति {email} प्रति लिखतु। भवान् एतं जनम् अवरोद्धुम् अपि शक्नोति।
+problem_nav	Ghal Bol मध्ये समस्या जाता — विवरणं प्रेषयतु
+problem_body	अनुप्रयोगः कुत्र विफलः इति विवरणं वदति। तस्मिन् सन्देशाः नामानि कुञ्चिकाः वा न सन्ति।

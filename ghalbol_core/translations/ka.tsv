@@ -387,6 +387,33 @@ msg_call_video	ვიდეოზარი
 msg_call_missed_voice	გამოტოვებული ხმოვანი ზარი
 msg_call_missed_video	გამოტოვებული ვიდეოზარი
 msg_call_cancelled	{kind} · გაუქმდა
+msg_call_no_answer	{kind} · პასუხი არ არის
+msg_call_declined	{kind} · უარყოფილია
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	დღეს
+day_yesterday	გუშინ
+
+# ——— Options for a message ———
+reply	პასუხი
+copy	კოპირება
+pin	მიმაგრება
+unpin	მოხსნა
+delete_for_me	წაშლა ჩემთვის
+delete_for_everyone	წაშლა ყველასთვის
+msg_preview_deleted	ეს შეტყობინება წაიშალა
+saved_not_encrypted	შენახული ასლი დაშიფრული არ არის.
 hide_address	ჩემი მისამართის დამალვა
 hide_address_warning	ეს თიშავს პირდაპირ (p2p) ზარებს. ზარები ჩვენი სერვერით გადის, ამიტომ შეიძლება უფრო ნელი იყოს. ისინი დაშიფრული რჩება.
+
+# ——— Terms, help, reports ———
+terms_agree	გაგრძელებით თქვენ ეთანხმებით გამოყენების პირობებს და კონფიდენციალურობის პოლიტიკას.
+terms	გამოყენების პირობები
+privacy	კონფიდენციალურობის პოლიტიკა
+help	დახმარება
+licences	ღია კოდის ლიცენზიები
+report	გასაჩივრება
+report_body	მისწერეთ {email}-ს, რა მოხდა. შეგიძლიათ ეს ადამიანი დაბლოკოთ კიდეც.
+problem_nav	Ghal Bol-ს პრობლემა ჰქონდა — გაგზავნეთ ანგარიში
+problem_body	ანგარიში აჩვენებს, სად შეფერხდა აპი. მასში არ არის შეტყობინებები, სახელები ან გასაღებები.

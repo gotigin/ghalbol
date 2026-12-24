@@ -8,6 +8,7 @@ use std::time::Duration;
 
 use serde_json::{Value, json};
 
+use crate::chat_about::About;
 use crate::contacts_v1::{is_valid_public_key_hex, record_thread_message_preview};
 use crate::delivery_client::{
     DeliverySession, blocking_upload_attachment, blocking_upload_text, blocking_upload_voice,
@@ -40,6 +41,10 @@ struct DeliveryMirror {
     /// Set when the server pushes `quota.warning`; cleared when the UI reads it.
     quota_warning: Option<String>,
 }
+
+const MISSED_RECEIPT_TRIES: u32 = 3;
+/// Older messages no longer make the app ask for receipts.
+const MISSED_RECEIPT_MAX_AGE_MS: i64 = 30 * 24 * 60 * 60 * 1000;
 
 fn mirror_mx() -> &'static Mutex<DeliveryMirror> {
     static M: OnceLock<Mutex<DeliveryMirror>> = OnceLock::new();
@@ -262,6 +267,7 @@ fn delivery_worker_loop(ws_url: String) {
                     reconnect_backoff_secs = 1;
                     update_mirror_connected(&session.quota, &session.policy);
                     delivery_outbox_upkeep();
+                    let mut receipt_tries = MISSED_RECEIPT_TRIES;
                     let mut session_drop_err: Option<String> = None;
                     loop {
                         if stop.load(Ordering::SeqCst) {
@@ -280,6 +286,17 @@ fn delivery_worker_loop(ws_url: String) {
                                 delivery_read_ack_upkeep();
                                 delivery_played_ack_upkeep();
                                 delivery_outbox_upkeep();
+                                // Once per connection, after the waiting messages came in.
+                                if receipt_tries > 0 {
+                                    receipt_tries -= 1;
+                                    match fetch_missed_receipts(&mut session).await {
+                                        Ok(()) => receipt_tries = 0,
+                                        Err(e) => native_log::warn(
+                                            "delivery",
+                                            format!("missed receipts not read: {e}"),
+                                        ),
+                                    }
+                                }
                             }
                             Ok(Err(e)) => {
                                 if is_delivery_stopped_err(&e) {
@@ -319,6 +336,35 @@ fn delivery_worker_loop(ws_url: String) {
     });
 }
 
+/// The server pushes a receipt only to a sender who is connected at that moment, but it remembers
+/// the state of each message. Ask for it after connecting, or ticks stay behind for good.
+async fn fetch_missed_receipts(session: &mut DeliverySession) -> Result<(), String> {
+    let Some(ns) = active_app_namespace() else {
+        return Ok(());
+    };
+    let since = now_ms() - MISSED_RECEIPT_MAX_AGE_MS;
+    if !crate::dm_transcript_store::awaits_receipts(&ns, since).map_err(|e| e.to_string())? {
+        return Ok(());
+    }
+    let snapshot = session.mailbox_list(true).await?;
+    let states = snapshot
+        .get("rows")
+        .and_then(|v| v.as_array())
+        .into_iter()
+        .flatten()
+        .filter_map(|row| {
+            let field = |name| row.get(name).and_then(|v| v.as_str()).map(str::to_string);
+            Some((field("message_id")?, field("state")?))
+        })
+        .collect();
+    let changed = crate::dm_transcript_store::patch_outgoing_from_mailbox(&ns, &states)
+        .map_err(|e| e.to_string())?;
+    if changed > 0 {
+        native_log::info("delivery", format!("missed receipts applied: {changed}"));
+    }
+    Ok(())
+}
+
 async fn handle_push_frame(
     ident: &crate::DecryptedIdentity,
     session: &mut DeliverySession,
@@ -352,6 +398,7 @@ async fn handle_push_frame(
                     message_id,
                     sender_wire,
                     text,
+                    about,
                 }) => {
                     let now = now_ms();
                     let created = envelope
@@ -362,6 +409,7 @@ async fn handle_push_frame(
                         "",
                         &message_id,
                         &text,
+                        about.as_ref(),
                         &sender_wire,
                         created,
                         now,
@@ -824,7 +872,13 @@ fn existing_outbound_created_at_ms(ns: &str, conv_key: &str, message_id: &str) -
         .and_then(|row| row.created_at_ms)
 }
 
-fn append_outbound_transcript(ns: &str, recipient_wire: &str, message_id: &str, text: &str) {
+pub(crate) fn append_outbound_transcript(
+    ns: &str,
+    recipient_wire: &str,
+    message_id: &str,
+    text: &str,
+    about: Option<&About>,
+) {
     let conv_key = recipient_wire.trim().to_string();
     if !is_valid_public_key_hex(&conv_key) {
         return;
@@ -844,6 +898,7 @@ fn append_outbound_transcript(ns: &str, recipient_wire: &str, message_id: &str, 
         received_at_ms: None,
         read_ack_sent: false,
         played_ack_sent: false,
+        about: about.cloned(),
         msg_kind: "text".to_string(),
         duration_ms: None,
         audio_path: None,
@@ -853,7 +908,9 @@ fn append_outbound_transcript(ns: &str, recipient_wire: &str, message_id: &str, 
         local_path: None,
     };
     let _ = append_if_new(ns, &conv_key, line);
-    let _ = record_thread_message_preview(ns, &conv_key, text, false, Some(now));
+    if crate::chat_about::is_message(about) {
+        let _ = record_thread_message_preview(ns, &conv_key, text, false, Some(now));
+    }
 }
 
 fn append_outbound_voice_transcript(
@@ -891,6 +948,7 @@ fn append_outbound_voice_transcript(
         received_at_ms: None,
         read_ack_sent: false,
         played_ack_sent: false,
+        about: None,
         msg_kind: "voice".to_string(),
         duration_ms: Some(duration_ms),
         audio_path: audio_path.clone(),
@@ -1017,7 +1075,12 @@ fn apply_delivery_upload_ok(recipient: &str, message_id: &str, resp: &Value) {
     native_log::info("delivery", format!("upload ok message_id={message_id}"));
 }
 
-fn spawn_delivery_upload(recipient: String, text: String, message_id: String) {
+fn spawn_delivery_upload(
+    recipient: String,
+    text: String,
+    about: Option<About>,
+    message_id: String,
+) {
     let Some(url) = delivery_url() else {
         return;
     };
@@ -1030,7 +1093,7 @@ fn spawn_delivery_upload(recipient: String, text: String, message_id: String) {
         .name("delivery_upload".into())
         .spawn(move || {
             let _guard = OutboxUploadGuard::new(&mid);
-            let result = blocking_upload_text(&url, &recipient, &text, &mid, None);
+            let result = blocking_upload_text(&url, &recipient, &text, about, &mid, None);
             match result {
                 Ok(resp) => apply_delivery_upload_ok(&recipient, &mid, &resp),
                 Err(e) => {
@@ -1277,7 +1340,7 @@ pub fn delivery_outbox_upkeep() {
                     }
                 }
                 "text" | "" => {
-                    due_text.push((pk.to_string(), mid.to_string(), row.text.clone()));
+                    due_text.push((pk.to_string(), mid.to_string(), row.text.clone(), row.about.clone()));
                 }
                 // call_event / availability_status / unknown — never re-upload as text.
                 other => {
@@ -1300,15 +1363,20 @@ pub fn delivery_outbox_upkeep() {
             spawned
         ),
     );
-    for (recipient, message_id, text) in due_text
+    for (recipient, message_id, text, about) in due_text
         .into_iter()
         .take(DELIVERY_OUTBOX_MAX_PER_TICK.saturating_sub(spawned))
     {
-        spawn_delivery_upload(recipient, text, message_id);
+        spawn_delivery_upload(recipient, text, about, message_id);
     }
 }
 
-pub fn delivery_send_text_dm(recipient: &str, text: &str, message_id: &str) -> Value {
+pub fn delivery_send_text_dm(
+    recipient: &str,
+    text: &str,
+    about: Option<&About>,
+    message_id: &str,
+) -> Value {
     if delivery_url().is_none() {
         return json!({ "ok": false, "error": "GHALBOL_DELIVERY_URL not set" });
     }
@@ -1329,11 +1397,12 @@ pub fn delivery_send_text_dm(recipient: &str, text: &str, message_id: &str) -> V
         }
     }
     if let Some(ns) = active_app_namespace() {
-        append_outbound_transcript(&ns, recipient, message_id, text);
+        append_outbound_transcript(&ns, recipient, message_id, text, about);
     }
     spawn_delivery_upload(
         recipient.to_string(),
         text.to_string(),
+        about.cloned(),
         message_id.to_string(),
     );
     json!({

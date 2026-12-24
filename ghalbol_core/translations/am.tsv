@@ -387,6 +387,33 @@ msg_call_video	የቪዲዮ ጥሪ
 msg_call_missed_voice	ያመለጠ የድምፅ ጥሪ
 msg_call_missed_video	ያመለጠ የቪዲዮ ጥሪ
 msg_call_cancelled	{kind} · ተሰርዟል
+msg_call_no_answer	{kind} · መልስ የለም
+msg_call_declined	{kind} · ውድቅ ተደርጓል
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	ዛሬ
+day_yesterday	ትናንት
+
+# ——— Options for a message ———
+reply	መልስ ስጥ
+copy	ቅዳ
+pin	ሰካ
+unpin	ንቀል
+delete_for_me	ለእኔ ሰርዝ
+delete_for_everyone	ለሁሉም ሰርዝ
+msg_preview_deleted	ይህ መልዕክት ተሰርዟል
+saved_not_encrypted	የተቀመጠው ቅጂ አልተመሰጠረም።
 hide_address	አድራሻዬን ደብቅ
 hide_address_warning	ይህ ቀጥታ (p2p) ጥሪዎችን ያጠፋል። ጥሪዎች በአገልጋያችን በኩል ያልፋሉ፣ ስለዚህ ሊዘገዩ ይችላሉ። እንደተመሰጠሩ ይቆያሉ።
+
+# ——— Terms, help, reports ———
+terms_agree	በመቀጠልዎ የአጠቃቀም ደንቦቹን እና የግላዊነት ፖሊሲውን ይቀበላሉ።
+terms	የአጠቃቀም ደንቦች
+privacy	የግላዊነት ፖሊሲ
+help	እገዛ
+licences	የክፍት ምንጭ ፈቃዶች
+report	ሪፖርት አድርግ
+report_body	የሆነውን ነገር ወደ {email} ይጻፉ። ይህን ሰው ማገድም ይችላሉ።
+problem_nav	Ghal Bol ችግር ገጥሞት ነበር — ሪፖርት ይላኩ
+problem_body	ሪፖርቱ መተግበሪያው የት እንደተበላሸ ይናገራል። መልዕክቶችን፣ ስሞችን ወይም ቁልፎችን አይይዝም።

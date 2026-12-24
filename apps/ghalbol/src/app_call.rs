@@ -96,7 +96,7 @@ impl App {
         }
     }
 
-    /// A finger here moves a call picture (see `edge_swipe_pointer`).
+    /// A finger here moves a call picture (see `edge_swipe_pointer`, `in_chat_log`).
     pub(crate) fn call_holds_pointer(&self, cx: &mut Cx, abs: DVec2) -> bool {
         self.call_open && self.stage(cx, |stage, cx| stage.holds(cx, abs)) == Some(true)
     }
@@ -346,19 +346,13 @@ impl App {
     }
 
     fn read_call(&mut self) {
-        let was = self.call.view.phase;
         self.call.view = host::call_view();
         if self.call.view.phase == CallPhase::Connected && self.call.answered.is_none() {
-            // Seen from the start: the clock starts now. Found already running (the app was
-            // reopened): go by when its sound started.
-            let age = if was == CallPhase::None && self.call.view.started_at_ms > 0 {
-                let now = std::time::SystemTime::now()
-                    .duration_since(std::time::UNIX_EPOCH)
-                    .map_or(0, |d| d.as_millis() as i64);
-                (now - self.call.view.started_at_ms).max(0) as u64
-            } else {
-                0
-            };
+            // The same moment the chat's line counts from, also when the app was reopened.
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_or(0, |d| d.as_millis() as i64);
+            let age = self.call.view.answered_at_ms.map_or(0, |at| (now - at).max(0) as u64);
             let now = Instant::now();
             self.call.answered = Some(now.checked_sub(Duration::from_millis(age)).unwrap_or(now));
         }

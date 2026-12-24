@@ -387,6 +387,33 @@ msg_call_video	영상 통화
 msg_call_missed_voice	부재중 음성 통화
 msg_call_missed_video	부재중 영상 통화
 msg_call_cancelled	{kind} · 취소됨
+msg_call_no_answer	{kind} · 응답 없음
+msg_call_declined	{kind} · 거절됨
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	오늘
+day_yesterday	어제
+
+# ——— Options for a message ———
+reply	답장
+copy	복사
+pin	고정
+unpin	고정 해제
+delete_for_me	나에게서 삭제
+delete_for_everyone	모두에게서 삭제
+msg_preview_deleted	삭제된 메시지입니다
+saved_not_encrypted	저장한 사본은 암호화되지 않습니다.
 hide_address	내 주소 숨기기
 hide_address_warning	직접 (p2p) 통화가 꺼집니다. 통화가 저희 서버를 거치므로 더 느릴 수 있습니다. 암호화는 유지됩니다.
+
+# ——— Terms, help, reports ———
+terms_agree	계속하면 이용약관과 개인정보 처리방침에 동의하게 됩니다.
+terms	이용약관
+privacy	개인정보 처리방침
+help	도움말
+licences	오픈 소스 라이선스
+report	신고
+report_body	무슨 일이 있었는지 {email}로 알려 주세요. 이 사람을 차단할 수도 있습니다.
+problem_nav	Ghal Bol에 문제가 있었습니다 — 보고서 보내기
+problem_body	보고서는 앱의 어느 부분에서 문제가 생겼는지 알려 줍니다. 메시지, 이름, 키는 들어 있지 않습니다.

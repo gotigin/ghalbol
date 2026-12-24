@@ -1,8 +1,11 @@
 //! App methods (Makepad shell).
 use makepad_widgets::*;
+use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, RosterEntry};
 use crate::App;
+use crate::app_message::Fresh;
 use crate::chat_helpers::*;
+use crate::chat_photo::{self, ChatPhoto, ChatPhotoAction};
 use crate::env_load::*;
 use crate::i18n;
 
@@ -182,6 +185,7 @@ impl App {
                 return;
             }
             "log" => Ok(String::new()),
+            "report" | "problem" => self.send_mail_sheet(cx, &page),
             "invite" => {
                 let link = self.paste.trim();
                 if link.is_empty() {
@@ -523,6 +527,10 @@ impl App {
             return;
         }
         self.seen_play = play_n;
+        // The end of the hold that opened the options is not a tap.
+        if !self.message_menu.is_empty() {
+            return;
+        }
         let path_val = script_eval!(cx, { mod.state.play_path });
         let path = splash_string(cx, path_val);
         let action_val = script_eval!(cx, { mod.state.play_action });
@@ -551,17 +559,14 @@ impl App {
                 Ok("Downloading".into())
             }
         } else if action == "save" || save_instead {
-            host::save_attachment(&path)
+            host::save_attachment(&path).map(|done| saved_note(&done))
         } else if action == "resend" {
             host::resend_failed(&peer, &path).map(|()| "Resent".into())
         } else {
             host::open_local_file(&path).map(|()| "Opened".into())
         };
         let note = match &msg {
-            Ok(text)
-                if matches!(action.as_str(), "fetch" | "voice" | "resend")
-                    || save_instead =>
-            {
+            Ok(text) if action != "file" || save_instead => {
                 text.clone()
             }
             Err(e) => e.clone(),
@@ -577,6 +582,78 @@ impl App {
             } else {
                 self.show_call_line(cx, note);
             }
+        }
+    }
+
+    pub(crate) fn on_photo_actions(&mut self, cx: &mut Cx, actions: &Actions) {
+        for action in actions {
+            if let Some(action) = action.as_widget_action()
+                && let ChatPhotoAction::Tapped(path) = action.cast()
+                && self.open_photo.is_empty()
+                && self.message_menu.is_empty()
+            {
+                self.show_photo(cx, path);
+            }
+        }
+        if self.ui.button(cx, ids!(photo_back_button)).clicked(actions) {
+            self.close_photo(cx);
+        }
+        if self.ui.button(cx, ids!(photo_save_button)).clicked(actions) {
+            let note = match host::save_attachment(&self.open_photo) {
+                Ok(done) => saved_note(&done),
+                Err(e) => i18n::shown_error(&e),
+            };
+            self.ui.label(cx, ids!(photo_note)).set_text(cx, &note);
+        }
+    }
+
+    fn show_photo(&mut self, cx: &mut Cx, path: String) {
+        self.release_composer_key_focus(cx);
+        self.photo_place = if self.chat_log_near_bottom(cx) { None } else { self.chat_place(cx) };
+        if let Some(mut photo) = self.ui.widget(cx, ids!(photo_full)).borrow_mut::<ChatPhoto>() {
+            photo.show(cx, &path);
+        }
+        self.open_photo = path;
+        self.ui.label(cx, ids!(photo_note)).set_text(cx, "");
+        self.ui.widget(cx, ids!(hub_view)).set_visible(cx, false);
+        self.ui.widget(cx, ids!(photo_view)).set_visible(cx, true);
+        self.ui.widget(cx, ids!(photo_view)).redraw(cx);
+    }
+
+    /// False when no photo was open.
+    pub(crate) fn close_photo(&mut self, cx: &mut Cx) -> bool {
+        if std::mem::take(&mut self.open_photo).is_empty() {
+            return false;
+        }
+        self.ui.widget(cx, ids!(photo_view)).set_visible(cx, false);
+        self.ui.widget(cx, ids!(hub_view)).set_visible(cx, true);
+        self.ui.redraw(cx);
+        match self.photo_place.take() {
+            Some(place) => self.keep_place(cx, place),
+            None => self.pin_chat_bottom(cx),
+        }
+        true
+    }
+
+    /// Draw photos that a worker has finished; the chat stays at its end if it was there, else at
+    /// the message being read. A drag puts the chat where the finger says, so photos wait for its end.
+    pub(crate) fn show_decoded_photos(&mut self, cx: &mut Cx) {
+        if self.chat_touched {
+            return;
+        }
+        // Between a grown photo and the next frame of a pin the chat is not at its end yet.
+        let at_end = self.pin.is_some() || self.chat_log_near_bottom(cx);
+        if !chat_photo::take_decoded(cx) {
+            return;
+        }
+        self.ui.redraw(cx);
+        if self.open_peer.is_empty() || !self.open_photo.is_empty() {
+            return;
+        }
+        if at_end {
+            self.pin_chat_bottom(cx);
+        } else {
+            self.keep_place_for_photos(cx);
         }
     }
 
@@ -733,6 +810,7 @@ impl App {
             tx("clear"),
         );
         let secret_eye_label = show_label.clone();
+        self.push_help_texts(cx);
         script_eval!(cx, {
             mod.state.t_download = #(t_download)
             mod.state.t_open = #(t_open)
@@ -865,6 +943,7 @@ impl App {
         let peer_changed = pk != self.open_peer;
         if peer_changed {
             self.clear_chat_notice();
+            self.leave_messages(cx);
         }
         let pk = canonical_peer_key(&pk);
         self.open_peer = pk.clone();
@@ -889,7 +968,6 @@ impl App {
             peer_changed
         };
         self.enter_room(&pk);
-        host::clear_unread(&self.namespace, &pk);
         // Force roster repaint so open-room green / unread blue wash update now
         // (not only after the next contacts_version bump).
         self.roster_ver = u64::MAX;
@@ -919,6 +997,7 @@ impl App {
     /// `set_open_room(None)`, hub state cleared so the poll does not reopen it.
     pub(crate) fn close_open_room(&mut self, cx: &mut Cx) {
         self.open_peer.clear();
+        self.leave_messages(cx);
         host::set_open_room(None);
         self.narrow_show_room = false;
         self.chat_lines_peer.clear();
@@ -963,51 +1042,6 @@ impl App {
         }
     }
 
-    /// True when the last rendered chat row sits within ~140 px of the visible
-    /// bottom of `chat_log` (Flutter `_stickToBottomThreshold`), or nothing is drawn yet.
-    pub(crate) fn chat_log_near_bottom(&self, cx: &mut Cx) -> bool {
-        let log = self.ui.view(cx, ids!(chat_log));
-        let log_rect = log.area().rect(cx);
-        if log_rect.size.y <= 0.0 {
-            return true;
-        }
-        let Some(inner) = log.borrow_mut() else {
-            return true;
-        };
-        let Some((_, last)) = inner.children.last() else {
-            return true;
-        };
-        let last_rect = last.area().rect(cx);
-        if last_rect.size.y <= 0.0 {
-            return true;
-        }
-        last_rect.pos.y + last_rect.size.y <= log_rect.pos.y + log_rect.size.y + 140.0
-    }
-
-    /// Scroll `chat_log` to its end once the new content height is known.
-    /// `set_scroll_pos` clamps to the *last drawn* total, so an immediate call
-    /// after `render()` stops short — re-apply on the next two frames.
-    pub(crate) fn pin_chat_bottom(&mut self, cx: &mut Cx) {
-        self.pin_chat_frames = 2;
-        self.ui
-            .view(cx, ids!(chat_log))
-            .set_scroll_pos(cx, dvec2(0.0, 1.0e9));
-        let _ = cx.new_next_frame();
-    }
-
-    pub(crate) fn apply_chat_pin_frame(&mut self, cx: &mut Cx) {
-        if self.pin_chat_frames == 0 {
-            return;
-        }
-        self.pin_chat_frames -= 1;
-        self.ui
-            .view(cx, ids!(chat_log))
-            .set_scroll_pos(cx, dvec2(0.0, 1.0e9));
-        if self.pin_chat_frames > 0 {
-            let _ = cx.new_next_frame();
-        }
-    }
-
     pub(crate) fn refresh_transcript(&mut self, cx: &mut Cx) {
         if self.ui_locked {
             return;
@@ -1019,7 +1053,8 @@ impl App {
             return;
         }
         self.chat_rev = host::transcript_revision(&self.namespace, &self.open_peer);
-        let page = match host::load_transcript(&session.app_namespace, &self.open_peer, self.transcript_limit()) {
+        self.painted_day = chat_time::today();
+        let mut page = match host::load_transcript(&session.app_namespace, &self.open_peer, self.transcript_limit()) {
             Ok(page) => page,
             Err(e) => {
                 let err = clamp_ui_display_line(&format!("Could not load chat: {e}"));
@@ -1037,15 +1072,27 @@ impl App {
                 return;
             }
         };
-        // Stick-to-bottom (Flutter): a freshly opened room always lands on the
-        // newest line; a grown transcript follows only if the user was already
-        // near the end — never yank someone reading older history.
         let room_changed = self.chat_lines_peer != self.open_peer;
         // Same-room refresh with 0 rows: keep the painted chat (DESIGN.md / AGENTS
         // anti-pattern — empty merge must not clear an open room mid-session).
         if keep_painted_transcript(page.lines.len(), room_changed, self.chat_lines_len) {
             return;
         }
+        // A freshly opened room lands on the newest line, and so does anything the person
+        // sends. What arrives moves the view only if it was already near the end.
+        let fresh = if room_changed { Fresh::default() } else { Fresh::of(&self.chat_rows, &page.lines) };
+        let grew = fresh.count > 0 || page.lines.len() > self.chat_lines_len;
+        let follow = room_changed || fresh.own || (grew && self.chat_log_near_bottom(cx));
+        if !follow && fresh.count > 0 && page.has_more {
+            // The oldest lines fell out of the window, which would move what is being read.
+            self.window_limit = self.transcript_limit() + fresh.count;
+            if let Ok(longer) =
+                host::load_transcript(&session.app_namespace, &self.open_peer, self.transcript_limit())
+            {
+                page = longer;
+            }
+        }
+        self.unseen = if follow { 0 } else { self.unseen + fresh.inbound };
         let empty = if page.lines.is_empty() {
             i18n::tr("no_messages_yet")
         } else {
@@ -1055,8 +1102,6 @@ impl App {
         self.ui
             .widget(cx, ids!(older_button))
             .set_visible(cx, self.has_more);
-        let grew = page.lines.len() > self.chat_lines_len;
-        let follow = room_changed || (grew && self.chat_log_near_bottom(cx));
         self.chat_lines_peer = self.open_peer.clone();
         self.chat_lines_len = page.lines.len();
         let peer_title =
@@ -1068,8 +1113,21 @@ impl App {
             true
         });
         let playing = host::voice_play_progress();
+        let mut previous_ms = None;
+        self.chat_rows.clear();
+        self.show_pinned(cx, page.pinned);
         for line in page.lines {
+            let day = chat_time::day_separator(&self.lang, previous_ms, line.at_ms).unwrap_or_default();
+            if line.at_ms > 0 {
+                previous_ms = Some(line.at_ms);
+            }
             let mut bubble = bubble_of(&line, &peer_title);
+            let reactions = reactions_of(&line);
+            self.chat_rows.push(crate::app_message::Row::new(&line, !day.is_empty(), !reactions.is_empty()));
+            let (quote_who, quote) = match &line.reply_to {
+                Some(q) => (quote_author(q, &peer_title), i18n::shown_preview(&q.text)),
+                None => Default::default(),
+            };
             if line.kind == "voice"
                 && let Some((ref path, elapsed, duration)) = playing
                 && !line.audio_path.is_empty()
@@ -1121,6 +1179,8 @@ impl App {
                 (open, "voice".to_string())
             } else if line.kind == "attachment_offer" && line.local_path.is_empty() && !line.message_id.is_empty() {
                 (line.message_id.clone(), "fetch".to_string())
+            } else if line.is_photo {
+                (open, "photo".to_string())
             } else if line.kind == "attachment_offer" && !line.local_path.is_empty() {
                 (open, "file".to_string())
             } else if !open.is_empty() && line.kind != "text" {
@@ -1152,6 +1212,10 @@ impl App {
                     path: #(open)
                     action: #(action)
                     voice_mid: #(voice_mid)
+                    day: #(day)
+                    quote_who: #(quote_who)
+                    quote: #(quote)
+                    reactions: #(reactions)
                 })
                 true
             });
@@ -1258,6 +1322,7 @@ impl App {
         let Some(session) = self.session.as_ref() else {
             return;
         };
+        self.sync_problem_row(cx);
         let blurb = i18n::tr("identity_blurb");
         let detail = i18n::trf(
             "identity_detail",
@@ -1327,8 +1392,13 @@ impl App {
             );
             return;
         }
-        match host::send_text(&peer, &text) {
+        let sent = match &self.reply_to {
+            Some(to) => host::send_reply(&peer, &text, &to.id),
+            None => host::send_text(&peer, &text),
+        };
+        match sent {
             Ok(()) => {
+                self.set_reply(cx, None);
                 self.composer.clear();
                 script_eval!(cx, { ui.composer.set_text("") });
                 self.clear_chat_notice();
@@ -1411,10 +1481,11 @@ impl App {
                 // Transcript only when the open room's in-memory revision moved —
                 // never full re-render every poll tick (that fought IME / scroll).
                 let rev = host::transcript_revision(&self.namespace, &self.open_peer);
-                if rev != self.chat_rev {
+                if rev != self.chat_rev || self.painted_day != chat_time::today() {
                     self.refresh_transcript(cx);
                 }
                 self.maybe_autoload_older(cx);
+                self.sync_newest_button(cx);
             }
         }
         if self.recording_ui || host::voice_note_recording() {
@@ -1527,36 +1598,6 @@ impl App {
                 }
             }
         }
-    }
-
-    /// Flutter scroll-up: when the user reaches the top of `chat_log` and the
-    /// store still has older pages, load the next page without yanking the
-    /// viewport (stick-to-bottom stays off because `grew` near-bottom is false).
-    pub(crate) fn maybe_autoload_older(&mut self, cx: &mut Cx) {
-        if !self.has_more || self.open_peer.is_empty() {
-            return;
-        }
-        let log = self.ui.view(cx, ids!(chat_log));
-        let log_rect = log.area().rect(cx);
-        let Some(inner) = log.borrow_mut() else {
-            return;
-        };
-        // Skip call_label (child 0); the first message row is usually child 1.
-        let Some((_, first)) = inner.children.get(1).or_else(|| inner.children.first()) else {
-            return;
-        };
-        let first_rect = first.area().rect(cx);
-        // At top when the first message sits at/above the visible top edge.
-        if first_rect.pos.y < log_rect.pos.y - 8.0 {
-            return;
-        }
-        drop(inner);
-        let prev_limit = self.transcript_limit();
-        self.window_limit = prev_limit.saturating_add(50).max(50);
-        if self.window_limit == prev_limit {
-            return;
-        }
-        self.refresh_transcript(cx);
     }
 
     /// The camera has one user: a video call keeps it.

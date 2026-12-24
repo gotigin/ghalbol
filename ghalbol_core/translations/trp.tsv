@@ -367,6 +367,31 @@ msg_call_video	ভিডিও কল
 msg_call_missed_voice	ধরয়াজাক ভয়েস কল
 msg_call_missed_video	ধরয়াজাক ভিডিও কল
 msg_call_cancelled	{kind} · বাতিল
+msg_call_no_answer	{kind} · ফিরকজাক কুরুই
+msg_call_declined	{kind} · নাসুংদি খা
 msg_call_duration	{kind} · {time}
+day_today	Tini
+day_yesterday	Miya
+
+# ——— Options for a message ———
+reply	ফিরক রিদি
+copy	কপি খালাইদি
+pin	পিন খালাইদি
+unpin	পিন সুকাকদি
+delete_for_me	আনি বাগৗই সুকাকদি
+delete_for_everyone	জতনি বাগৗই সুকাকদি
+msg_preview_deleted	ও খবর সুকাকজাখা
+saved_not_encrypted	তনজাক কপি এনক্রিপ্ট খালাইজাকয়া।
 hide_address	আনি ঠিকানা হুইদি
 hide_address_warning	অব সরাসরি (p2p) কল বন্ধ খালাইয়ো। কলরগ চিনি সার্ভার বাই থাংগো, আবনি বাগই কচাং অংমানো। বরগ এনক্রিপ্টেড ন তংগো।
+
+# ——— Terms, help, reports ———
+terms_agree	সাকাংগ থাংমানি বাই নৗং তাংমানি নিয়ম তেই গোপনীয়তা নীতিন' নায়ো।
+terms	তাংমানি নিয়ম
+privacy	গোপনীয়তা নীতি
+help	চুবামুং
+licences	ওপেন সোর্স লাইসেন্স
+report	নালিশ খালাইদি
+report_body	তাম' অংখা, {email} অ সৗইদি। নৗং ও বরকন' ব্লক ব' খালাই মানো।
+problem_nav	Ghal Bol অ সমস্যা অংখা — রিপোর্ট হরদি
+problem_body	অ্যাপ বর' ভুল অংখা, রিপোর্ট সাঅ। ওঅ খবর, মুং এবা কী তংয়া।

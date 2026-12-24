@@ -387,6 +387,33 @@ msg_call_video	Połączenie wideo
 msg_call_missed_voice	Nieodebrane połączenie głosowe
 msg_call_missed_video	Nieodebrane połączenie wideo
 msg_call_cancelled	{kind} · anulowane
+msg_call_no_answer	{kind} · brak odpowiedzi
+msg_call_declined	{kind} · odrzucone
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Dzisiaj
+day_yesterday	Wczoraj
+
+# ——— Options for a message ———
+reply	Odpowiedz
+copy	Kopiuj
+pin	Przypnij
+unpin	Odepnij
+delete_for_me	Usuń u mnie
+delete_for_everyone	Usuń u wszystkich
+msg_preview_deleted	Ta wiadomość została usunięta
+saved_not_encrypted	Zapisana kopia nie jest zaszyfrowana.
 hide_address	Ukryj mój adres
 hide_address_warning	To wyłącza połączenia bezpośrednie (p2p). Połączenia idą przez nasz serwer, więc mogą być wolniejsze. Pozostają zaszyfrowane.
+
+# ——— Terms, help, reports ———
+terms_agree	Kontynuując, akceptujesz warunki korzystania i politykę prywatności.
+terms	Warunki korzystania
+privacy	Polityka prywatności
+help	Pomoc
+licences	Licencje open source
+report	Zgłoś
+report_body	Napisz na {email}, co się stało. Możesz też zablokować tę osobę.
+problem_nav	Ghal Bol napotkał problem — wyślij raport
+problem_body	Raport mówi, w którym miejscu aplikacja zawiodła. Nie zawiera wiadomości, imion ani kluczy.

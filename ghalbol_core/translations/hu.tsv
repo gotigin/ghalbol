@@ -387,6 +387,33 @@ msg_call_video	Videohívás
 msg_call_missed_voice	Nem fogadott hanghívás
 msg_call_missed_video	Nem fogadott videohívás
 msg_call_cancelled	{kind} · megszakítva
+msg_call_no_answer	{kind} · nincs válasz
+msg_call_declined	{kind} · elutasítva
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Ma
+day_yesterday	Tegnap
+
+# ——— Options for a message ———
+reply	Válasz
+copy	Másolás
+pin	Kitűzés
+unpin	Kitűzés megszüntetése
+delete_for_me	Törlés nálam
+delete_for_everyone	Törlés mindenkinél
+msg_preview_deleted	Ezt az üzenetet törölték
+saved_not_encrypted	A mentett másolat nincs titkosítva.
 hide_address	Címem elrejtése
 hide_address_warning	Ez kikapcsolja a közvetlen (p2p) hívásokat. A hívások a szerverünkön mennek át, ezért lassabbak lehetnek. Titkosítva maradnak.
+
+# ——— Terms, help, reports ———
+terms_agree	A folytatással elfogadja a felhasználási feltételeket és az adatvédelmi szabályzatot.
+terms	Felhasználási feltételek
+privacy	Adatvédelmi szabályzat
+help	Súgó
+licences	Nyílt forráskódú licencek
+report	Bejelentés
+report_body	Írja meg a(z) {email} címre, mi történt. A személyt le is tilthatja.
+problem_nav	A Ghal Bol hibába ütközött — jelentés küldése
+problem_body	A jelentés megmondja, hol hibázott az alkalmazás. Nincsenek benne üzenetek, nevek vagy kulcsok.

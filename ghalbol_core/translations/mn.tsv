@@ -367,6 +367,31 @@ msg_call_video	Видео дуудлага
 msg_call_missed_voice	Аваагүй дуут дуудлага
 msg_call_missed_video	Аваагүй видео дуудлага
 msg_call_cancelled	{kind} · цуцлагдсан
+msg_call_no_answer	{kind} · хариу өгөөгүй
+msg_call_declined	{kind} · татгалзсан
 msg_call_duration	{kind} · {time}
+day_today	Өнөөдөр
+day_yesterday	Өчигдөр
+
+# ——— Options for a message ———
+reply	Хариулах
+copy	Хуулах
+pin	Бэхлэх
+unpin	Бэхэлгээг авах
+delete_for_me	Надаас устгах
+delete_for_everyone	Бүх хүнээс устгах
+msg_preview_deleted	Энэ мессежийг устгасан
+saved_not_encrypted	Хадгалсан хуулбар шифрлэгдээгүй.
 hide_address	Миний хаягийг нуух
 hide_address_warning	Энэ нь шууд (p2p) дуудлагыг унтраана. Дуудлага манай серверээр дамждаг тул удаан байж магадгүй. Шифрлэгдсэн хэвээр байна.
+
+# ——— Terms, help, reports ———
+terms_agree	Үргэлжлүүлснээр та ашиглалтын нөхцөл болон нууцлалын бодлогыг зөвшөөрч байна.
+terms	Ашиглалтын нөхцөл
+privacy	Нууцлалын бодлого
+help	Тусламж
+licences	Нээлттэй эхийн лиценз
+report	Мэдээлэх
+report_body	Юу болсныг {email} хаяг руу бичнэ үү. Та энэ хүнийг блоклож бас болно.
+problem_nav	Ghal Bol-д асуудал гарсан — тайлан илгээх
+problem_body	Тайлан нь апп хаана алдаа гаргасныг хэлнэ. Дотор нь мессеж, нэр, түлхүүр байхгүй.

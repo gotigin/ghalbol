@@ -387,6 +387,33 @@ msg_call_video	भिडियो कल
 msg_call_missed_voice	छुटेको भ्वाइस कल
 msg_call_missed_video	छुटेको भिडियो कल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · जवाफ आएन
+msg_call_declined	{kind} · अस्वीकार गरियो
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	आज
+day_yesterday	हिजो
+
+# ——— Options for a message ———
+reply	जवाफ दिनुहोस्
+copy	कपी गर्नुहोस्
+pin	पिन गर्नुहोस्
+unpin	पिन हटाउनुहोस्
+delete_for_me	मेरा लागि मेटाउनुहोस्
+delete_for_everyone	सबैका लागि मेटाउनुहोस्
+msg_preview_deleted	यो सन्देश मेटाइयो
+saved_not_encrypted	सुरक्षित गरिएको प्रतिलिपि इन्क्रिप्ट गरिएको छैन।
 hide_address	मेरो ठेगाना लुकाउनुहोस्
 hide_address_warning	यसले सिधा (p2p) कल बन्द गर्छ। कलहरू हाम्रो सर्भर हुँदै जान्छन्, त्यसैले ढिला हुन सक्छन्। ती इन्क्रिप्टेड नै रहन्छन्।
+
+# ——— Terms, help, reports ———
+terms_agree	अगाडि बढेर तपाईं प्रयोगका सर्तहरू र गोपनीयता नीति स्वीकार गर्नुहुन्छ।
+terms	प्रयोगका सर्तहरू
+privacy	गोपनीयता नीति
+help	मद्दत
+licences	खुला स्रोत इजाजतपत्र
+report	उजुरी गर्नुहोस्
+report_body	के भयो, {email} मा लेख्नुहोस्। तपाईं यो व्यक्तिलाई ब्लक पनि गर्न सक्नुहुन्छ।
+problem_nav	Ghal Bol मा समस्या आयो — रिपोर्ट पठाउनुहोस्
+problem_body	एप कहाँ बिग्रियो भन्ने रिपोर्टले बताउँछ। यसमा सन्देश, नाम वा साँचो हुँदैन।

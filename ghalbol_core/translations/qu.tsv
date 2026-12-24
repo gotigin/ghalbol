@@ -387,6 +387,33 @@ msg_call_video	Video waqyay
 msg_call_missed_voice	Chinkachisqa kunka waqyay
 msg_call_missed_video	Chinkachisqa video waqyay
 msg_call_cancelled	{kind} · saqisqa
+msg_call_no_answer	{kind} · mana kutichisqa
+msg_call_declined	{kind} · mana chaskisqa
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Kunan punchaw
+day_yesterday	Qayna punchaw
+
+# ——— Options for a message ———
+reply	Kutichiy
+copy	Kopiay
+pin	Takyachiy
+unpin	Takyachisqata qichuy
+delete_for_me	Ñuqallapaq pichay
+delete_for_everyone	Llapanpaq pichay
+msg_preview_deleted	Kay willakuyqa pichasqañam
+saved_not_encrypted	Waqaychasqa kopiaqa manam pakasqachu.
 hide_address	Direccionniyta pakay
 hide_address_warning	Kayqa chiqan (p2p) waqyaykunata wañuchin. Waqyaykunaqa servidorniykuta pasan, chayrayku aswan allilla kanman. Pakasqa kachkanku.
+
+# ——— Terms, help, reports ———
+terms_agree	Qatispaykiqa, llamk'achiy kamachikuykunata pakasqa willay kamachikuytapas chaskinki.
+terms	Llamk'achiy kamachikuykuna
+privacy	Pakasqa willay kamachikuy
+help	Yanapay
+licences	Kichasqa qallariy lisinsiyakuna
+report	Willay
+report_body	{email} nisqaman qillqay ima pasasqanta. Kay runata hark'ayta atillankitaq.
+problem_nav	Ghal Bol sasachakuyniyuq karqan — willakuyta apachiy
+problem_body	Kay willakuyqa nin maypi app pantasqanta. Manam willakuykuna, sutikuna, kichanakuna kanchu.

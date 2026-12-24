@@ -160,6 +160,7 @@ impl App {
             ui.algo_row.set_visible(#(show_algo))
             ui.delete_button.set_visible(#(show_delete))
             ui.import_backup_button.set_visible(#(setup))
+            ui.terms_row.set_visible(#(setup))
             ui.biometric_button.set_visible(#(show_biometric))
             ui.identity_copy.render()
         });
@@ -170,6 +171,7 @@ impl App {
         self.ui.widget(cx, ids!(algo_row)).set_visible(cx, show_algo);
         self.ui.widget(cx, ids!(delete_button)).set_visible(cx, show_delete);
         self.ui.widget(cx, ids!(import_backup_button)).set_visible(cx, setup);
+        self.ui.widget(cx, ids!(terms_row)).set_visible(cx, setup);
         self.ui
             .widget(cx, ids!(biometric_button))
             .set_visible(cx, show_biometric);
@@ -229,6 +231,8 @@ impl App {
         let screen = screen_allowed(self.ui_locked, screen);
         self.hide_shown_key(cx);
         self.forget_typed_passwords(cx);
+        self.close_photo(cx);
+        self.close_message_menu(cx);
         self.ui.widget(cx, ids!(identity_view)).set_visible(cx, screen == "identity");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, screen == "hub");
         self.ui.widget(cx, ids!(sheet_view)).set_visible(cx, screen == "sheet");
@@ -406,6 +410,10 @@ impl App {
                 }
                 host::CallBackNav::None => {}
             }
+        }
+        if self.close_photo(cx) || self.close_message_menu(cx) || self.set_reply(cx, None) {
+            clear_exit_back_arm();
+            return true;
         }
         // First-time backup is required — back cannot leave until Save succeeds.
         if self.needs_backup {
@@ -1133,10 +1141,12 @@ impl App {
         self.sync_sheet_body_text(cx, &body);
     }
 
-    /// Tell the engine which room is read, for read receipts. A locked app reads none.
+    /// Tell the engine which room is read, for read receipts and the unread count. A locked app
+    /// reads none.
     pub(crate) fn enter_room(&self, peer: &str) {
         if !self.ui_locked {
             host::set_open_room(Some(peer));
+            host::clear_unread(&self.namespace, peer);
         }
     }
 
@@ -1145,6 +1155,7 @@ impl App {
             || self.open_peer.is_empty()
             || !self.page.is_empty()
             || self.hub_tab != 0
+            || !(self.shell_split || self.narrow_show_room)
         {
             return;
         }
@@ -1208,6 +1219,7 @@ impl App {
     /// stays, because messages and calls keep coming in.
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.ui_locked = true;
+        self.forget_messages(cx);
         self.use_key = false;
         self.confirm_delete = false;
         host::remove_opened_copies();
@@ -1293,6 +1305,7 @@ impl App {
         }
         self.page.clear();
         host::lock();
+        self.forget_messages(cx);
         self.session = None;
         self.ui_locked = false;
         self.open_peer.clear();
@@ -1595,6 +1608,7 @@ impl App {
             "log" => {
                 self.show_sheet(cx, page, &i18n::phrase(&lang, "log"), host::app_log_text(), &i18n::phrase(&lang, "refresh"));
             }
+            "report" | "problem" => self.show_mail_sheet(cx, page),
             "key" => self.show_sheet(
                 cx,
                 page,

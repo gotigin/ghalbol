@@ -17,6 +17,9 @@ impl MatchEvent for App {
                 self.on_android_pick(cx, answer);
             }
         }
+        self.on_photo_actions(cx, actions);
+        self.on_message_actions(cx, actions);
+        self.on_help_actions(cx, actions);
         self.sync_algorithm(cx);
         if let Some(text) = self.ui.text_input(cx, ids!(password_input)).changed(actions) {
             self.password = text;
@@ -451,8 +454,7 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(older_button)).clicked(actions) {
             if self.has_more {
-                self.window_limit = self.transcript_limit().saturating_add(50);
-                self.refresh_transcript(cx);
+                self.load_older(cx);
             }
         }
         // Hold-to-record: press starts, release on mic sends, slide-off cancels.
@@ -483,6 +485,7 @@ impl MatchEvent for App {
             self.submit_send(cx);
         }
         self.sync_open_chat(cx);
+        self.sync_message_option(cx);
         self.sync_play(cx);
         self.sync_language(cx);
     }

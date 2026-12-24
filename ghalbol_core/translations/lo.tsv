@@ -387,6 +387,33 @@ msg_call_video	ໂທ​ວິດີໂອ
 msg_call_missed_voice	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ (ໂທ​ດ້ວຍ​ສຽງ)
 msg_call_missed_video	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ (ໂທ​ວິດີໂອ)
 msg_call_cancelled	{kind} · ຍົກເລີກ​ແລ້ວ
+msg_call_no_answer	{kind} · ບໍ່​ມີ​ຄົນ​ຮັບ
+msg_call_declined	{kind} · ຖືກ​ປະຕິເສດ
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	ມື້ນີ້
+day_yesterday	ມື້ວານນີ້
+
+# ——— Options for a message ———
+reply	ຕອບ
+copy	ສຳເນົາ
+pin	ປັກໝຸດ
+unpin	ຖອນໝຸດ
+delete_for_me	ລຶບ​ສຳລັບ​ຂ້ອຍ
+delete_for_everyone	ລຶບ​ສຳລັບ​ທຸກ​ຄົນ
+msg_preview_deleted	ຂໍ້ຄວາມ​ນີ້​ຖືກ​ລຶບ​ແລ້ວ
+saved_not_encrypted	ສຳເນົາ​ທີ່​ບັນທຶກ​ໄວ້​ບໍ່​ໄດ້​ເຂົ້າ​ລະຫັດ.
 hide_address	ເຊື່ອງທີ່ຢູ່ຂອງຂ້ອຍ
 hide_address_warning	ນີ້ຈະປິດການໂທໂດຍກົງ (p2p). ການໂທຜ່ານເຊີບເວີຂອງພວກເຮົາ ຈຶ່ງອາດຊ້າລົງ. ການໂທຍັງຖືກເຂົ້າລະຫັດຢູ່.
+
+# ——— Terms, help, reports ———
+terms_agree	ເມື່ອດຳເນີນການຕໍ່ ທ່ານຍອມຮັບເງື່ອນໄຂການນຳໃຊ້ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ.
+terms	ເງື່ອນໄຂການນຳໃຊ້
+privacy	ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ
+help	ຊ່ວຍເຫຼືອ
+licences	ໃບອະນຸຍາດໂອເພນຊອດ
+report	ລາຍງານ
+report_body	ຂຽນຫາ {email} ວ່າເກີດຫຍັງຂຶ້ນ. ທ່ານຍັງສາມາດບລັອກຄົນນີ້ໄດ້.
+problem_nav	Ghal Bol ມີບັນຫາ — ສົ່ງລາຍງານ
+problem_body	ລາຍງານບອກວ່າແອັບຂັດຂ້ອງຢູ່ບ່ອນໃດ. ບໍ່ມີຂໍ້ຄວາມ, ຊື່ ຫຼື ກະແຈ.
