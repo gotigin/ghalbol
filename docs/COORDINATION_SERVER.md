@@ -46,6 +46,8 @@ GHALBOL_COORD_URLS=["https://coord.ghalbol.com"]
 
 JSON array or comma-separated list; no hardcoded URLs in the app binary. `apps/ghalbol/build.rs` refuses to bake anything else (production: `https://*.ghalbol.com` only and no `GHALBOL_COORD_DIAL` / `GHALBOL_DELIVERY_URL_LOCAL` / `GHALBOL_COORD_INSECURE_TLS` / `GHALBOL_COORD_URL` / `GHALBOL_COORD_BASE`; development: plain `http://` on loopback / RFC 1918 addresses only). At run time core applies the same rule (`ghalbol_core/src/endpoint_policy.rs`, `endpoint_guard.rs`) with the profile the app was compiled with: a release build ignores process-env / `env/.env.production` URL overrides, the override knobs above and stored coord settings that break the rule; a development build never uses a production URL. A bridge `connect_url` whose host is not the coord host it came from is refused. `GHALBOL_COORD_INSECURE_TLS=1` (development only) still exists for a local HTTPS coord with a self-signed cert.
 
+**Which address:** where DNS gives IPv6 and IPv4, the app tries IPv6 first and IPv4 a quarter of a second later, uses the one that answers first, and keeps to it for a minute (`coord_dial::server_addrs`, for coord, bridge and mailbox server). Some networks hand out IPv6 addresses but carry nothing over them; waiting for that on each request made a call take 20 seconds to ring.
+
 **Multi-server policy:** register and heartbeat on **every** URL in the list. **Lookup** (`GET /v1/peers/…`) tries servers **in order** and stops on the first success for that dial attempt; after a disconnect, repeat from the first server.
 
 Broader connectivity rules: [TRANSPORT.md](TRANSPORT.md) § Connectivity lifecycle.

@@ -1,10 +1,86 @@
 //! TCP dial order for coord HTTPS / bridge WSS.
 //!
 //! Optional `GHALBOL_COORD_DIAL` (development builds only, local addresses only — see
-//! `endpoint_guard`), then DNS (AAAA before A). No loopback inventing — a blackholed public
-//! IPv4 must not block IPv6 that already works.
+//! `endpoint_guard`), then DNS. No loopback inventing.
+//!
+//! A network can hand out IPv6 addresses and carry nothing over them (or do that with IPv4). So
+//! where DNS gives both, IPv6 is tried first, IPv4 a moment later without waiting for the end of
+//! that try, and the one that answers goes to the top (as in RFC 8305).
 
-use std::net::{SocketAddr, ToSocketAddrs};
+use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
+use std::sync::{Mutex, mpsc};
+use std::time::{Duration, Instant};
+
+/// How long IPv6 is tried alone.
+const IPV6_HEAD_START: Duration = Duration::from_millis(250);
+const ANSWER_WAIT: Duration = Duration::from_secs(4);
+/// How long an answer counts before the addresses are tried again.
+const ANSWER_KEPT: Duration = Duration::from_secs(60);
+
+/// The addresses that answered last, one for each server.
+static ANSWERED: Mutex<Vec<(SocketAddr, Instant)>> = Mutex::new(Vec::new());
+
+/// Something went wrong on the way to a server: try the addresses anew the next time.
+pub fn forget_answers() {
+    if let Ok(mut known) = ANSWERED.lock() {
+        known.clear();
+    }
+}
+
+/// `addrs` with the one that answers first on top. IPv6 ones come first otherwise.
+fn answering_first(addrs: Vec<SocketAddr>) -> Vec<SocketAddr> {
+    let (v6, v4): (Vec<_>, Vec<_>) = addrs.into_iter().partition(SocketAddr::is_ipv6);
+    let (Some(six), Some(four)) = (v6.first().copied(), v4.first().copied()) else {
+        return [v6, v4].concat();
+    };
+    let mut order = [v6, v4].concat();
+    let known = ANSWERED.lock().ok().and_then(|mut known| {
+        known.retain(|(_, at)| at.elapsed() < ANSWER_KEPT);
+        known.iter().map(|(addr, _)| *addr).find(|a| order.contains(a))
+    });
+    let Some(first) = known.or_else(|| first_answer(six, four)) else {
+        return order;
+    };
+    if known.is_none() {
+        if let Ok(mut known) = ANSWERED.lock() {
+            known.push((first, Instant::now()));
+        }
+    }
+    order.retain(|a| *a != first);
+    order.insert(0, first);
+    order
+}
+
+fn first_answer(six: SocketAddr, four: SocketAddr) -> Option<SocketAddr> {
+    let (tx, rx) = mpsc::channel();
+    let ask = |addr: SocketAddr| {
+        let tx = tx.clone();
+        std::thread::spawn(move || {
+            let answered = TcpStream::connect_timeout(&addr, ANSWER_WAIT).is_ok();
+            let _ = tx.send(answered.then_some(addr));
+        });
+    };
+    ask(six);
+    if let Ok(Some(addr)) = rx.recv_timeout(IPV6_HEAD_START) {
+        return Some(addr);
+    }
+    ask(four);
+    drop(tx);
+    // Ends when one has answered or both have given up.
+    rx.iter().flatten().next()
+}
+
+/// The addresses of a server, the one that answers first on top. Asks DNS and the network, so not
+/// for an async thread.
+pub fn server_addrs(host: &str, port: u16) -> Vec<SocketAddr> {
+    let mut out = Vec::new();
+    if let Ok(iter) = (host, port).to_socket_addrs() {
+        for addr in iter {
+            push_unique(&mut out, addr);
+        }
+    }
+    answering_first(out)
+}
 
 /// `(host, port)` from `https://host:port` / `http://host:port`.
 const MAX_COORD_AUTHORITY_CHARS: usize = 512;
@@ -75,7 +151,7 @@ fn push_unique(out: &mut Vec<SocketAddr>, addr: SocketAddr) {
 /// Dial targets to try **before** plain system DNS for `host:port`.
 ///
 /// Order: `GHALBOL_COORD_DIAL` (if set and the build profile allows it — never in production,
-/// loopback / RFC 1918 only in development), then DNS addresses with IPv6 first.
+/// loopback / RFC 1918 only in development), then the DNS addresses as in `server_addrs`.
 pub fn coord_dial_overrides(host: &str, port: u16) -> Vec<SocketAddr> {
     let mut out = Vec::new();
     if let Some(raw) = crate::endpoint_guard::override_env("GHALBOL_COORD_DIAL") {
@@ -93,12 +169,8 @@ pub fn coord_dial_overrides(host: &str, port: u16) -> Vec<SocketAddr> {
             }
         }
     }
-    if let Ok(iter) = (host, port).to_socket_addrs() {
-        let mut dns: Vec<SocketAddr> = iter.collect();
-        dns.sort_by_key(|a| u8::from(a.is_ipv4()));
-        for addr in dns {
-            push_unique(&mut out, addr);
-        }
+    for addr in server_addrs(host, port) {
+        push_unique(&mut out, addr);
     }
     out
 }
@@ -130,6 +202,31 @@ mod tests {
         let (h, p) = parse_coord_authority("https://coord.ghalbol.com:8443").unwrap();
         assert_eq!(h, "coord.ghalbol.com");
         assert_eq!(p, 8443);
+    }
+
+    /// One test, since the answers are kept for the whole process.
+    #[test]
+    fn the_address_that_answers_comes_first() {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let four = listener.local_addr().unwrap();
+        // Set aside for examples: nothing answers there.
+        let silent: SocketAddr = "[2001:db8::1]:443".parse().unwrap();
+        forget_answers();
+        let began = Instant::now();
+        assert_eq!(answering_first(vec![silent, four]), [four, silent]);
+        assert!(began.elapsed() < Duration::from_secs(2), "must not wait for the silent one");
+        // Kept, so the listener is not needed again.
+        drop(listener);
+        assert_eq!(answering_first(vec![silent, four]), [four, silent]);
+        forget_answers();
+        assert_eq!(answering_first(vec![four, silent]), [silent, four], "nobody answers: IPv6 first");
+        assert_eq!(answering_first(vec![four]), [four]);
+
+        let Ok(listener) = std::net::TcpListener::bind("[::1]:0") else { return };
+        let six = listener.local_addr().unwrap();
+        let other = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let four = other.local_addr().unwrap();
+        assert_eq!(answering_first(vec![four, six]), [six, four], "both answer: IPv6");
     }
 
     #[test]
