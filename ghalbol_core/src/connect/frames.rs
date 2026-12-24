@@ -295,8 +295,8 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                 native_log::info(
                     "attach",
                     format!(
-                        "inbound mailbox attachment from {} id={} name={} bytes={}",
-                        ctx.peer, a.id, a.file_name, a.size_plaintext
+                        "inbound mailbox attachment from {} id={} bytes={}",
+                        ctx.peer, a.id, a.size_plaintext
                     ),
                 );
                 match ctx.session.app_namespace.as_deref() {
@@ -313,8 +313,8 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                 native_log::info(
                     "attach",
                     format!(
-                        "inbound LAN mux attachment offer from {} id={} blob={} name={} bytes={}",
-                        ctx.peer, a.id, a.blob_id, a.file_name, a.size_plaintext
+                        "inbound LAN mux attachment offer from {} id={} blob={} bytes={}",
+                        ctx.peer, a.id, a.blob_id, a.size_plaintext
                     ),
                 );
                 crate::attach_v1::remember_offer(crate::attach_v1::AttachmentOfferMeta {

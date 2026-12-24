@@ -141,21 +141,15 @@ pub fn voice_play_progress() -> Option<(String, u32, u32)> {
 /// Soft ceiling — product notes are ≤2 minutes; a hostile path must not map huge files.
 const MAX_VOICE_PLAY_FILE_BYTES: u64 = 4 * 1024 * 1024;
 
-fn voice_play_path_allowed(path: &str) -> Result<(), String> {
-    let ns = crate::dm_event_handler::active_app_namespace()
-        .or_else(crate::app_paths::detect_keystore_app_namespace)
-        .unwrap_or_else(|| crate::storage::ANDROID_LIBRARY_NAMESPACE.to_string());
-    let cfg = crate::app_paths::storage_config_for_namespace(&ns);
-    let canonical = crate::app_paths::resolve_user_file_path(&cfg, path)
-        .map_err(|_| "invalid voice path".to_string())?;
-    let lower = canonical.to_string_lossy().to_ascii_lowercase();
-    if !(lower.ends_with(".opus") || lower.ends_with(".wav")) {
-        return Err("voice path must be .opus or .wav".into());
+fn read_voice_file(path: &str) -> Result<Vec<u8>, String> {
+    if !path.to_ascii_lowercase().ends_with(".opus") {
+        return Err("voice path must be .opus".into());
     }
-    if canonical.metadata().map_err(|e| e.to_string())?.len() > MAX_VOICE_PLAY_FILE_BYTES {
+    let cfg = crate::local_media::active_config();
+    if crate::local_media::len(&cfg, path).is_some_and(|n| n > MAX_VOICE_PLAY_FILE_BYTES) {
         return Err("voice file too large".into());
     }
-    Ok(())
+    crate::local_media::read_own_file(&cfg, path).map_err(|_| "invalid voice path".into())
 }
 
 pub fn play_opus_file(path: &str) -> Result<bool, String> {
@@ -177,7 +171,7 @@ fn play_opus_file_inner(
     message_id: Option<String>,
 ) -> Result<bool, String> {
     let path = path.trim().to_string();
-    voice_play_path_allowed(&path)?;
+    let bytes = read_voice_file(&path)?;
     if let Ok(mut current) = playing_slot().lock() {
         if current.as_ref().is_some_and(|s| s.path == path) {
             play_stop().store(true, Ordering::Relaxed);
@@ -186,7 +180,6 @@ fn play_opus_file_inner(
         }
     }
     play_stop().store(false, Ordering::Relaxed);
-    let bytes = std::fs::read(&path).map_err(|e| e.to_string())?;
     let pcm = decode_opus_blob_to_pcm(&bytes)?;
     let samples = pcm.len();
     let duration_ms = voice_msg_v1::duration_ms_from_pcm_len(samples).max(1);
@@ -363,12 +356,12 @@ where
 
 #[cfg(test)]
 mod tests {
-    use super::voice_play_path_allowed;
+    use super::read_voice_file;
 
     #[test]
     fn voice_play_rejects_path_climb_and_wrong_ext() {
-        assert!(voice_play_path_allowed("../etc/passwd").is_err());
-        assert!(voice_play_path_allowed("/tmp/note.txt").is_err());
-        assert!(voice_play_path_allowed("").is_err());
+        assert!(read_voice_file("../etc/passwd").is_err());
+        assert!(read_voice_file("/tmp/note.txt").is_err());
+        assert!(read_voice_file("").is_err());
     }
 }

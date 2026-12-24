@@ -88,6 +88,9 @@ mod incoming_call_android;
 #[cfg(not(target_arch = "wasm32"))]
 mod incoming_call_notify;
 mod keystore_v1;
+mod local_media;
+mod local_store;
+mod local_upgrade;
 #[cfg(not(target_arch = "wasm32"))]
 mod message_notify;
 #[cfg(target_os = "linux")]

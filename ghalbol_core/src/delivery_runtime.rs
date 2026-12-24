@@ -1210,10 +1210,12 @@ pub fn delivery_outbox_upkeep() {
                         );
                         continue;
                     };
-                    let Ok(opus) = std::fs::read(&path) else {
+                    let Ok(opus) =
+                        crate::local_media::read(&crate::local_media::active_config(), &path)
+                    else {
                         native_log::warn(
                             "delivery",
-                            format!("voice outbox read failed message_id={mid} path={path}"),
+                            format!("voice outbox read failed message_id={mid}"),
                         );
                         continue;
                     };

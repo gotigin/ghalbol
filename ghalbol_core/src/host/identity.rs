@@ -418,6 +418,7 @@ fn install_unlocked(
     let identity_wire = ident.identity_wire();
     crate::session_runtime::install_unlocked_identity(ident).map_err(|e| e.to_string())?;
     crate::set_p2p_handler_context(app_namespace);
+    crate::local_upgrade::after_unlock(app_namespace);
     crate::delivery_runtime::delivery_start();
     Ok(UnlockedSession {
         app_namespace: app_namespace.to_string(),

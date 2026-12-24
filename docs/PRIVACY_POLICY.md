@@ -47,8 +47,8 @@ Ghal Bol provides **encrypted 1:1 text chat**, **voice notes**, **files**, **del
 The app keeps data **locally** under your control, including:
 
 - **Cryptographic identity** — a local key pair (`secp256k1`, `ed25519`, or `ecdsa-p256`). The private key is stored in an encrypted **keystore** (`keystore_v1.json`, protected with your **app password** using Argon2id and ChaCha20-Poly1305).
-- **Contacts** — names, public keys, chat previews, unread counts, and trust/block flags (`contacts_v1.json`).
-- **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device only** (`chat_transcript_v1.json` plus local media files).
+- **Contacts** — names, public keys, chat previews, unread counts, and trust/block flags, encrypted on the device.
+- **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device only**, encrypted. They open with your app password. If you **open** a file in another app, an unencrypted copy is made for that app and removed when you open another file, log out or next unlock; if you **save** a file, it goes to your Downloads unencrypted.
 - **Preferences** — including the coordination server URL you use.
 - **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory and exportable **only if you choose** to share it (e.g. via the system share sheet).
 

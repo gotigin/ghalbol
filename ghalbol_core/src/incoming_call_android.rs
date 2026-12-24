@@ -915,10 +915,9 @@ pub fn read_content_uri(uri: &str, max_bytes: usize) -> Result<(String, Vec<u8>)
     imp::read_content_uri(uri, max_bytes)
 }
 
-/// Copy a local file into MediaStore Downloads (same path as keystore backup).
+/// Write a file into MediaStore Downloads (same path as keystore backup).
 #[cfg(target_os = "android")]
-pub fn save_file_to_downloads(path: &str, display_name: &str) -> Result<String, String> {
-    let bytes = std::fs::read(path).map_err(|e| format!("read attachment: {e}"))?;
+pub fn save_file_to_downloads(bytes: &[u8], display_name: &str) -> Result<String, String> {
     let ext = std::path::Path::new(display_name)
         .extension()
         .and_then(|e| e.to_str())
@@ -933,7 +932,7 @@ pub fn save_file_to_downloads(path: &str, display_name: &str) -> Result<String, 
         "json" => "application/json",
         _ => "application/octet-stream",
     };
-    imp::save_bytes_to_downloads(&bytes, display_name, mime)
+    imp::save_bytes_to_downloads(bytes, display_name, mime)
 }
 
 #[cfg(target_os = "android")]

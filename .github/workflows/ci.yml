@@ -44,7 +44,7 @@ jobs:
             libwayland-dev libxkbcommon-dev libpulse-dev clang
 
       - name: Unit tests (ghalbol_core)
-        run: cargo test -p ghalbol_core --lib
+        run: cargo test -p ghalbol_core --lib --test encrypted_storage
 
       - name: Unit tests (ghalbol_coord)
         run: cargo test -p ghalbol_coord

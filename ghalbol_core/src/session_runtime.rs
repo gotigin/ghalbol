@@ -22,6 +22,17 @@ pub(crate) fn unlocked_identity_clone() -> Result<crate::DecryptedIdentity, &'st
         .ok_or("identity not unlocked")
 }
 
+/// Key for this identity's files on disk (`local_store`).
+#[cfg(not(test))]
+pub(crate) fn store_key() -> Result<crate::local_store::StoreKey, &'static str> {
+    session_mx()
+        .lock()
+        .map_err(|_| "session mutex poisoned")?
+        .as_ref()
+        .map(crate::local_store::StoreKey::from_identity)
+        .ok_or("identity not unlocked")
+}
+
 fn install_session(ident: crate::DecryptedIdentity) -> Result<(), &'static str> {
     session_mx()
         .lock()
@@ -48,6 +59,7 @@ pub fn unlock_identity(app_namespace: &str, password: &str) -> Value {
                 return serde_json::json!({ "ok": false, "error": e });
             }
             set_p2p_handler_context(app_namespace);
+            crate::local_upgrade::after_unlock(app_namespace);
             #[cfg(not(target_arch = "wasm32"))]
             crate::delivery_runtime::delivery_start();
             serde_json::json!({
@@ -70,6 +82,7 @@ pub fn lock_identity() {
     if let Ok(mut g) = session_mx().lock() {
         *g = None;
     }
+    crate::local_media::remove_open_copies();
 }
 
 pub fn session_unlocked() -> bool {

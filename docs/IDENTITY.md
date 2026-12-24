@@ -32,14 +32,14 @@ Storage root — one namespace directory per build; keystore, prefs, and `ghalbo
 | `makepad run` (debug) | `com.ghalbol.debug` | `~/.local/share/com.ghalbol.debug/` | `com.ghalbol.debug/` |
 | `makepad run --release` / shipped | `com.ghalbol` | `~/.local/share/com.ghalbol/` | `/` (package root) |
 
-Under that root: `keystore_v1.json`, `preferences_v1.json`, `ghalbol/contacts_v1.json`, `ghalbol/chat_transcript_v1.json`. Debug vs release on Android are separate package ids (`com.ghalbol.debug` vs `com.ghalbol`), so separate `app_makepad` trees.
+Under that root: `keystore_v1.json`, `preferences_v1.json`, and the encrypted contacts, chats and media in `ghalbol/` ([DESIGN.md](DESIGN.md) § Encrypted storage). Debug vs release on Android are separate package ids (`com.ghalbol.debug` vs `com.ghalbol`), so separate `app_makepad` trees.
 
 ### Global alias vs local alias
 
 | Field | Where | Purpose |
 |-------|--------|---------|
 | **`global_alias`** | Connect invite wire v3 (`format_version: 3`) | Peer-chosen name shared on the wire when pairing; not unique; may seed a new contact |
-| **`display_alias`** | `contacts_v1.json` per device | Local roster label only; never sent as authoritative identity |
+| **`display_alias`** | Encrypted contacts, per device | Local roster label only; never sent as authoritative identity |
 
 Coord and delivery servers identify peers by **identity wire** (public key), not alias. See [GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md).
 
@@ -73,7 +73,7 @@ Two modes on first launch when **no keystore** exists on the device.
 
 **Import** offers the same three algorithms (`secp256k1`, `ed25519`, `ecdsa-p256`). Calls and mailbox text work for all three. See [MULTI_ALGO.md](MULTI_ALGO.md).
 
-**App password is always required** for create, unlock, import, view private key, and delete identity. It encrypts the keystore at rest and is never sent to servers.
+**App password is always required** for create, unlock, import, view private key, and delete identity. It encrypts the keystore at rest, and through it every chat, contact and file on the device. It is never sent to servers.
 
 **Android optional biometric unlock (shipped on native Android builds):** After at least one successful password unlock, the user may enable **Settings → Enable biometric unlock**. The app wraps the app password with an AES-GCM key in **Android Keystore** (`setUserAuthenticationRequired`) and stores ciphertext in the app files dir (`biometric_unlock.v1`). The unlock screen then offers **Unlock with biometrics**, which runs `BiometricPrompt` and reuses the normal Argon2 unlock path. Password unlock always remains available; changing or deleting identity clears biometric wrapping. Requires API 28+ and enrolled biometrics (`USE_BIOMETRIC` / `USE_FINGERPRINT` in the app manifest).
 
