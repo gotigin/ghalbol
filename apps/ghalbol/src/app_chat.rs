@@ -946,6 +946,7 @@ impl App {
             self.leave_messages(cx);
         }
         let pk = canonical_peer_key(&pk);
+        self.change_draft(cx, &pk);
         self.open_peer = pk.clone();
         if pk.is_empty() {
             host::set_open_room(None);
@@ -993,11 +994,23 @@ impl App {
         }
     }
 
+    /// Text that was typed for one contact must not be sent to the next: it waits in its own chat.
+    fn change_draft(&mut self, cx: &mut Cx, to: &str) {
+        let composer = self.ui.text_input(cx, ids!(composer));
+        let typed = composer.text();
+        if !self.open_peer.is_empty() && !typed.trim().is_empty() {
+            self.drafts.insert(self.open_peer.clone(), typed);
+        }
+        self.composer = self.drafts.remove(to).unwrap_or_default();
+        composer.set_text(cx, &self.composer);
+    }
+
     /// Leave the open room entirely (block, remove): native leave drain via
     /// `set_open_room(None)`, hub state cleared so the poll does not reopen it.
     pub(crate) fn close_open_room(&mut self, cx: &mut Cx) {
-        self.open_peer.clear();
         self.leave_messages(cx);
+        self.change_draft(cx, "");
+        self.open_peer.clear();
         host::set_open_room(None);
         self.narrow_show_room = false;
         self.chat_lines_peer.clear();
