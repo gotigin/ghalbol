@@ -242,6 +242,9 @@ A network change during a call (`run_connect_upkeep`, `call_direct::receive`):
   there, with the empty keep-alive that every version answers. After 3 seconds without an answer it
   closes the connection, and the invitation goes out again as above. The peer's system can confirm
   an invitation that its app never reads, and then the 4 seconds alone find nothing.
+- An invitation, a hangup or a refusal that finds no connection opens one, and only one at a time
+  for each contact: two would replace each other's session. If that fails, it is tried again about
+  every 2 seconds for as long as a call may ring. Without the hangup the peer would ring on.
 - The direct path follows the connecting side to a new address by itself. The other side starts a
   new attempt after 1.5 seconds of silence when its addresses are no longer those it had while
   packets still arrived, and so does the connecting side after 3 seconds.

@@ -27,6 +27,8 @@ const BRIDGE_PENDING_POLL_MS: i64 = 3_000;
 const BRIDGE_PENDING_POLL_LOST_MS: i64 = 1_000;
 /// One attempt at a time to bring back the session of a running call.
 static CALL_SESSION_REOPENING: AtomicBool = AtomicBool::new(false);
+static CALL_SIGNAL_RETRYING: AtomicBool = AtomicBool::new(false);
+const CALL_SIGNAL_RETRY_PAUSE: std::time::Duration = std::time::Duration::from_secs(2);
 const CALL_SESSION_REOPEN_LIMIT: std::time::Duration = std::time::Duration::from_secs(8);
 /// A connected call in which nothing has arrived for this long gets a new session, also when the
 /// old one still looks open: after a network change nothing tells us that its TCP is dead. The
@@ -381,6 +383,7 @@ fn run_connect_upkeep(
     }
 
     resend_lost_invite(identity, &registry, &session, &events_tx);
+    retry_waiting_call_signal(identity, &registry, &session, &events_tx);
     let lost = reopen_call_session(identity, &registry, &session, &events_tx);
     let poll_every = if lost { BRIDGE_PENDING_POLL_LOST_MS } else { BRIDGE_PENDING_POLL_MS };
     let now = chrono_now_ms();
@@ -555,6 +558,39 @@ fn resend_lost_invite(
             call_id,
         ));
     }
+}
+
+/// Connect again for a call signal that found no way out, such as a hangup right after the peer
+/// changed networks.
+fn retry_waiting_call_signal(
+    identity: &crate::DecryptedIdentity,
+    registry: &Arc<PeerSessionRegistry>,
+    session: &Arc<SessionState>,
+    events_tx: &std::sync::mpsc::Sender<GossipChatEvent>,
+) {
+    let waiting = session.waiting_call_signal(chrono_now_ms(), |p| registry.writer_open(p));
+    let Some(signal) = waiting else {
+        return;
+    };
+    if !crate::coord_runtime::coord_is_configured()
+        || CALL_SIGNAL_RETRYING.swap(true, Ordering::SeqCst)
+    {
+        return;
+    }
+    let open = super::outbound::open_wan_session(
+        Arc::clone(registry),
+        Arc::clone(session),
+        identity.clone(),
+        events_tx.clone(),
+        signal.peer,
+        signal.recipient_public_key_hex,
+        signal.call_id,
+    );
+    tokio::spawn(async move {
+        open.await;
+        tokio::time::sleep(CALL_SIGNAL_RETRY_PAUSE).await;
+        CALL_SIGNAL_RETRYING.store(false, Ordering::SeqCst);
+    });
 }
 
 /// Whether an open session of a running call is to be replaced. `silence`: how long nothing has
