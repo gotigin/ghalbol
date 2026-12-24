@@ -180,6 +180,19 @@ if grep -qF '    platform: "android-33-ext4",' "$SDK_RS"; then
   echo "  compile SDK 34"
 fi
 
+# jarsigner gets the passwords of the signing key through its environment: arguments of a program
+# can be read by every other program on the computer.
+if grep -qE '^ +"-storepass",$' "$COMPILE_RS"; then
+  sed -i -E '/^fn sign_aab\(/,/^}/{
+    s|^( +)"-storepass",$|\1"-storepass:env",|
+    s|^( +)&opts\.storepass,$|\1"SIGN_STOREPASS",|
+    s|^( +)"-keypass",$|\1"-keypass:env",|
+    s|^( +)&opts\.keypass,$|\1"SIGN_KEYPASS",|
+    s|^( +)&\[\("JAVA_HOME", java_home\.to_str\(\)\.unwrap\(\)\)\],$|\1\&[("JAVA_HOME", java_home.to_str().unwrap()), ("SIGN_STOREPASS", \&opts.storepass), ("SIGN_KEYPASS", \&opts.keypass)],|
+  }' "$COMPILE_RS"
+  echo "  signing passwords stay off the command line"
+fi
+
 # leaveSecretField: one half in MakepadSurface (its fields are private), one in the activity
 if ! grep -qF 'leaveSecretField' "$JAVA"; then
   if grep -qF '    // Configure keyboard settings - called from Rust before showing keyboard' "$JAVA" \

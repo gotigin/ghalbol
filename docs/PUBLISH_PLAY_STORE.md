@@ -27,7 +27,7 @@ Deploy before review: `./sites/ghalbol/scripts/deploy-firebase.sh`.
 | --- | --- |
 | Upload key | `$HOME/ghalbol-release.jks` |
 | Password | `$HOME/ghalbol-release.jks.password` (one line, mode 600) |
-| Alias | `$HOME/ghalbol-release.jks.makepad` if present, else `upload` |
+| Alias | `$HOME/ghalbol-release.jks.makepad` if present, else the name of the only key in the keystore |
 
 Overrides: `GHALBOL_ANDROID_KEYSTORE`, `GHALBOL_ANDROID_KEYSTORE_PASS`, `GHALBOL_ANDROID_KEY_ALIAS`. The password is passed as `MAKEPAD_KEYSTORE_PASS` and is not printed.
 

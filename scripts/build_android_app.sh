@@ -173,6 +173,16 @@ if [[ "$GHALBOL_ENV" == "production" && ( "$MODE" == "build" || "$MODE" == "buil
     if [[ -z "$alias" && -f "${ks}.makepad" ]]; then
       alias="$(sed -n 's/^[[:space:]]*alias[[:space:]]*=[[:space:]]*"\{0,1\}\([^"]*\)"\{0,1\}[[:space:]]*$/\1/p' "${ks}.makepad" | head -1)"
     fi
+    if [[ -z "$alias" ]] && command -v keytool >/dev/null; then
+      # A keystore with one key says its name itself.
+      alias="$(LC_ALL=C keytool -list -keystore "$ks" -storepass:env MAKEPAD_KEYSTORE_PASS 2>/dev/null \
+        | sed -n 's/^\(.*\), [^,]*, [^,]*, PrivateKeyEntry, *$/\1/p')" \
+        || { echo "The password does not open $ks." >&2; exit 1; }
+      if [[ "$alias" == *$'\n'* ]]; then
+        echo "$ks holds several keys: set GHALBOL_ANDROID_KEY_ALIAS." >&2
+        exit 1
+      fi
+    fi
     alias="${alias:-upload}"
     SIGN_ARGS=(--keystore="$ks" --keystore-key-alias="$alias")
     echo "Play signing: $ks alias=$alias" >&2
