@@ -9,7 +9,6 @@ use ghalbol_delivery::{AppState, DeliveryConfig, app, validate_envelope};
 use serde_json::{Value, json};
 use std::sync::Arc;
 use std::time::Duration;
-use tokio::net::TcpListener;
 
 fn parse_nonce(hex_s: &str) -> [u8; 32] {
     hex::decode(hex_s).unwrap().try_into().unwrap()
