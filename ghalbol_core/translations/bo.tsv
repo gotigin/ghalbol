@@ -34,6 +34,9 @@ settings	སྒྲིག་འགོད
 
 # ——— Sheets ———
 remove	ཕྱིར་འཐེན
+rename	མིང་བརྗེ
+remove_contact	འབྲེལ་མི་ཕྱིར་འཐེན
+remove_contact_body	{name} ཁྱེད་ཀྱི་འབྲེལ་མིའི་ནང་མེད་པར་འགྱུར། འཕྲིན་རྣམས་སྒྲིག་ཆས་འདིའི་ནང་གནས།
 share	གདན་འདྲེན་མཉམ་སྤྱོད
 paste	གདན་འདྲེན་སྦྲེལ་མཐུད་སྦྱར
 paste_body	ghalbol:// ཡང་ན་ https://ghalbol.com/connect/ སྦྲེལ་མཐུད་ཅིག་སྦྱར་རོགས།

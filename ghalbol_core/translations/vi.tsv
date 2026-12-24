@@ -34,6 +34,9 @@ settings	Cài đặt
 
 # ——— Sheets ———
 remove	Xóa
+rename	Đổi tên
+remove_contact	Xóa liên hệ
+remove_contact_body	{name} sẽ không còn trong danh bạ của bạn. Tin nhắn vẫn ở trên thiết bị này.
 share	Chia sẻ lời mời
 paste	Dán liên kết mời
 paste_body	Dán liên kết ghalbol:// hoặc https://ghalbol.com/connect/.

@@ -34,6 +34,9 @@ settings	सेटिंग
 
 # ——— Sheets ———
 remove	हटाउ
+rename	नाम बदलू
+remove_contact	संपर्क हटाउ
+remove_contact_body	{name} आब अहाँक संपर्कमे नहि रहत। संदेश एहि डिवाइस पर रहत।
 share	निमंत्रण साझा करू
 paste	निमंत्रण लिंक चिपकाउ
 paste_body	ghalbol:// वा https://ghalbol.com/connect/ लिंक चिपकाउ।

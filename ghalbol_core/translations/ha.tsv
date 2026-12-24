@@ -34,6 +34,9 @@ settings	Saituna
 
 # ——— Sheets ———
 remove	Cire
+rename	Canza suna
+remove_contact	Cire lambar sadarwa
+remove_contact_body	{name} ba zai ƙara kasancewa cikin lambobinka ba. Saƙonnin suna nan a wannan na'urar.
 share	Raba gayyata
 paste	Liƙa hanyar gayyata
 paste_body	Liƙa hanyar ghalbol:// ko https://ghalbol.com/connect/.

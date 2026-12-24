@@ -34,6 +34,9 @@ settings	Nastavenia
 
 # ——— Sheets ———
 remove	Odstrániť
+rename	Premenovať
+remove_contact	Odstrániť kontakt
+remove_contact_body	{name} už nebude vo vašich kontaktoch. Správy zostanú v tomto zariadení.
 share	Zdieľať pozvánku
 paste	Vložiť odkaz na pozvánku
 paste_body	Vložte odkaz ghalbol:// alebo https://ghalbol.com/connect/.

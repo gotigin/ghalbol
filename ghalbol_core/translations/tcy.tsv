@@ -30,6 +30,9 @@ chats	ಚಾಟ್‌ಲು
 invite	ಆಹ್ವಾನ
 settings	ಸೆಟ್ಟಿಂಗ್ಸ್
 remove	ದೆಪ್ಪುಲೆ
+rename	ಪುದರ್ ಬದಲ್ ಮಲ್ಪುಲೆ
+remove_contact	ಸಂಪರ್ಕ ದೆಪ್ಪುಲೆ
+remove_contact_body	{name} ನನ ಇರೆನ ಸಂಪರ್ಕೊಡು ಉಪ್ಪುಜಿ. ಸಂದೇಶೊಲು ಈ ಸಾಧನೊಡೇ ಒರಿಪುಂಡು.
 share	ಆಹ್ವಾನ ಶೇರ್ ಮಲ್ಪುಲೆ
 paste	ಆಹ್ವಾನ ಲಿಂಕ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ
 paste_body	ghalbol:// ಅತ್ತ್ಂಡ https://ghalbol.com/connect/ ಲಿಂಕ್‌ನ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.

@@ -34,6 +34,9 @@ settings	설정
 
 # ——— Sheets ———
 remove	삭제
+rename	이름 바꾸기
+remove_contact	연락처 삭제
+remove_contact_body	{name} 님이 더 이상 연락처에 표시되지 않습니다. 메시지는 이 기기에 남아 있습니다.
 share	초대 공유
 paste	초대 링크 붙여넣기
 paste_body	ghalbol:// 또는 https://ghalbol.com/connect/ 링크를 붙여넣으세요.

@@ -30,6 +30,9 @@ chats	చాట్‌లు
 invite	ఆహ్వానం
 settings	సెట్టింగ్‌లు
 remove	తొలగించు
+rename	పేరు మార్చు
+remove_contact	కాంటాక్ట్ తొలగించు
+remove_contact_body	{name} ఇకపై మీ కాంటాక్ట్‌లలో ఉండరు. సందేశాలు ఈ పరికరంలోనే ఉంటాయి.
 share	ఆహ్వానం షేర్ చేయండి
 paste	ఆహ్వాన లింక్ పేస్ట్ చేయండి
 paste_body	ghalbol:// లేదా https://ghalbol.com/connect/ లింక్‌ను పేస్ట్ చేయండి.

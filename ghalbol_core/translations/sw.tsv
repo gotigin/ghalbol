@@ -34,6 +34,9 @@ settings	Mipangilio
 
 # ——— Sheets ———
 remove	Ondoa
+rename	Badilisha jina
+remove_contact	Ondoa anwani
+remove_contact_body	{name} hatakuwa tena kwenye anwani zako. Ujumbe unabaki kwenye kifaa hiki.
 share	Shiriki mwaliko
 paste	Bandika kiungo cha mwaliko
 paste_body	Bandika kiungo cha ghalbol:// au https://ghalbol.com/connect/.

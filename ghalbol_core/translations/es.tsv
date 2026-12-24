@@ -34,6 +34,9 @@ settings	Ajustes
 
 # ——— Sheets ———
 remove	Eliminar
+rename	Renombrar
+remove_contact	Eliminar contacto
+remove_contact_body	{name} ya no estará en tus contactos. Los mensajes se quedan en este dispositivo.
 share	Compartir invitación
 paste	Pegar enlace de invitación
 paste_body	Pega un enlace ghalbol:// o https://ghalbol.com/connect/.

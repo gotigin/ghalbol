@@ -30,6 +30,9 @@ chats	Sgyrsiau
 invite	Gwahodd
 settings	Gosodiadau
 remove	Tynnu
+rename	Ailenwi
+remove_contact	Tynnu'r cyswllt
+remove_contact_body	Ni fydd {name} yn eich cysylltiadau mwyach. Bydd y negeseuon yn aros ar y ddyfais hon.
 share	Rhannu gwahoddiad
 paste	Gludo dolen gwahoddiad
 paste_body	Gludwch ddolen ghalbol:// neu https://ghalbol.com/connect/.

@@ -34,6 +34,9 @@ settings	Definições
 
 # ——— Sheets ———
 remove	Remover
+rename	Mudar o nome
+remove_contact	Remover contacto
+remove_contact_body	{name} deixa de estar nos seus contactos. As mensagens ficam neste dispositivo.
 share	Partilhar convite
 paste	Colar ligação de convite
 paste_body	Cole uma ligação ghalbol:// ou https://ghalbol.com/connect/.

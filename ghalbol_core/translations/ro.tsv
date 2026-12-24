@@ -30,6 +30,9 @@ chats	Chaturi
 invite	Invită
 settings	Setări
 remove	Elimină
+rename	Redenumește
+remove_contact	Elimină contactul
+remove_contact_body	{name} nu va mai fi în contactele tale. Mesajele rămân pe acest dispozitiv.
 share	Distribuie invitația
 paste	Lipește linkul de invitație
 paste_body	Lipește un link ghalbol:// sau https://ghalbol.com/connect/.

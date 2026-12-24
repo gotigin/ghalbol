@@ -34,6 +34,9 @@ settings	Ρυθμίσεις
 
 # ——— Sheets ———
 remove	Αφαίρεση
+rename	Μετονομασία
+remove_contact	Αφαίρεση επαφής
+remove_contact_body	{name}: δεν θα είναι πια στις επαφές σας. Τα μηνύματα μένουν σε αυτή τη συσκευή.
 share	Κοινοποίηση πρόσκλησης
 paste	Επικόλληση συνδέσμου πρόσκλησης
 paste_body	Επικολλήστε έναν σύνδεσμο ghalbol:// ή https://ghalbol.com/connect/.

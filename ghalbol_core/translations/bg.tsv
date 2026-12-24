@@ -30,6 +30,9 @@ chats	Чатове
 invite	Покани
 settings	Настройки
 remove	Премахни
+rename	Преименувай
+remove_contact	Премахни контакта
+remove_contact_body	{name} вече няма да е в контактите ви. Съобщенията остават на това устройство.
 share	Сподели покана
 paste	Постави линк за покана
 paste_body	Поставете линк ghalbol:// или https://ghalbol.com/connect/.

@@ -34,6 +34,9 @@ settings	Għażliet
 
 # ——— Sheets ———
 remove	Neħħi
+rename	Ibdel l-isem
+remove_contact	Neħħi l-kuntatt
+remove_contact_body	{name} ma jibqax fil-kuntatti tiegħek. Il-messaġġi jibqgħu fuq dan l-apparat.
 share	Aqsam l-istedina
 paste	Waħħal il-link tal-istedina
 paste_body	Waħħal link ghalbol:// jew https://ghalbol.com/connect/.

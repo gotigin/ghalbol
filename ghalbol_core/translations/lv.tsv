@@ -30,6 +30,9 @@ chats	Tērzēšanas
 invite	Uzaicināt
 settings	Iestatījumi
 remove	Noņemt
+rename	Pārdēvēt
+remove_contact	Noņemt kontaktu
+remove_contact_body	{name} vairs nebūs jūsu kontaktos. Ziņas paliek šajā ierīcē.
 share	Kopīgot uzaicinājumu
 paste	Ielīmēt uzaicinājuma saiti
 paste_body	Ielīmējiet ghalbol:// vai https://ghalbol.com/connect/ saiti.

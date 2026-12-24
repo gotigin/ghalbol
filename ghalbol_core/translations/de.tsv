@@ -30,6 +30,9 @@ chats	Chats
 invite	Einladen
 settings	Einstellungen
 remove	Entfernen
+rename	Umbenennen
+remove_contact	Kontakt entfernen
+remove_contact_body	{name} ist dann nicht mehr in Ihren Kontakten. Die Nachrichten bleiben auf diesem Gerät.
 share	Einladung teilen
 paste	Einladungslink einfügen
 paste_body	Fügen Sie einen ghalbol://- oder https://ghalbol.com/connect/-Link ein.

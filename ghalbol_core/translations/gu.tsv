@@ -30,6 +30,9 @@ chats	ચેટ
 invite	આમંત્રણ
 settings	સેટિંગ્સ
 remove	દૂર કરો
+rename	નામ બદલો
+remove_contact	સંપર્ક દૂર કરો
+remove_contact_body	{name} હવે તમારા સંપર્કોમાં નહીં રહે. સંદેશા આ ડિવાઇસ પર રહેશે.
 share	આમંત્રણ શેર કરો
 paste	આમંત્રણ લિંક પેસ્ટ કરો
 paste_body	ghalbol:// અથવા https://ghalbol.com/connect/ લિંક પેસ્ટ કરો.

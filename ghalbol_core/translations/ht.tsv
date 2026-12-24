@@ -34,6 +34,9 @@ settings	Paramèt
 
 # ——— Sheets ———
 remove	Retire
+rename	Chanje non
+remove_contact	Retire kontak
+remove_contact_body	{name} p ap nan kontak ou yo ankò. Mesaj yo rete sou aparèy sa a.
 share	Pataje envitasyon
 paste	Kole lyen envitasyon
 paste_body	Kole yon lyen ghalbol:// oswa https://ghalbol.com/connect/.

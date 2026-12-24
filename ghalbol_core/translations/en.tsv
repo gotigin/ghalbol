@@ -35,6 +35,9 @@ settings	Settings
 
 # ——— Sheets ———
 remove	Remove
+rename	Rename
+remove_contact	Remove contact
+remove_contact_body	{name} will no longer be in your contacts. The messages stay on this device.
 share	Share invitation
 paste	Paste invitation link
 paste_body	Paste a ghalbol:// or https://ghalbol.com/connect/ link.

@@ -30,6 +30,9 @@ chats	Spjall
 invite	Bjóða
 settings	Stillingar
 remove	Fjarlægja
+rename	Endurnefna
+remove_contact	Fjarlægja tengilið
+remove_contact_body	{name} verður ekki lengur í tengiliðunum þínum. Skilaboðin verða áfram í þessu tæki.
 share	Deila boði
 paste	Líma boðstengil
 paste_body	Límdu ghalbol://- eða https://ghalbol.com/connect/-tengil.

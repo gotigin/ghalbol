@@ -22,6 +22,7 @@ mod bg_jobs;
 mod app_actions;
 mod app_call;
 mod app_chat;
+mod app_contact;
 mod app_help;
 mod app_message;
 mod app_shell;
@@ -102,9 +103,12 @@ pub struct App {
     session: Option<UnlockedSession>,
     #[rust]
     open_peer: String,
-    /// The contact that the open "contacts" or "report" sheet is about.
+    /// The contact that the open "contacts", "rename", "remove_contact" or "report" sheet is about.
     #[rust]
     sheet_peer: String,
+    /// Frames until the name field of the "rename" sheet is drawn and can take the cursor.
+    #[rust]
+    name_focus_in: u8,
     #[rust]
     seen_open_gen: f64,
     /// Unlock screen: open with the private key because the app password is forgotten.
@@ -462,6 +466,7 @@ impl App {
             Event::NextFrame(_) => {
                 self.settle_chat(cx);
                 self.apply_reveal(cx);
+                self.focus_name_field(cx);
                 self.slide_call_bars(cx, event);
                 if self.first_frames > 0 {
                     self.first_frames -= 1;

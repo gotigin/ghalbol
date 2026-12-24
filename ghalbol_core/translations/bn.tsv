@@ -30,6 +30,9 @@ chats	চ্যাট
 invite	আমন্ত্রণ
 settings	সেটিংস
 remove	সরান
+rename	নাম বদলান
+remove_contact	পরিচিতি সরান
+remove_contact_body	{name} আর আপনার পরিচিতিতে থাকবে না। বার্তাগুলি এই ডিভাইসে থাকবে।
 share	আমন্ত্রণ শেয়ার করুন
 paste	আমন্ত্রণ লিঙ্ক পেস্ট করুন
 paste_body	একটি ghalbol:// বা https://ghalbol.com/connect/ লিঙ্ক পেস্ট করুন।

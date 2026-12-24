@@ -30,6 +30,9 @@ chats	Chats
 invite	Uitnodigen
 settings	Instellingen
 remove	Verwijderen
+rename	Naam wijzigen
+remove_contact	Contact verwijderen
+remove_contact_body	{name} staat dan niet meer in je contacten. De berichten blijven op dit apparaat.
 share	Uitnodiging delen
 paste	Uitnodigingslink plakken
 paste_body	Plak een ghalbol://- of https://ghalbol.com/connect/-link.

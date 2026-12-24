@@ -34,6 +34,9 @@ settings	Nastavení
 
 # ——— Sheets ———
 remove	Odebrat
+rename	Přejmenovat
+remove_contact	Odebrat kontakt
+remove_contact_body	{name} už nebude ve vašich kontaktech. Zprávy zůstanou v tomto zařízení.
 share	Sdílet pozvánku
 paste	Vložit odkaz na pozvánku
 paste_body	Vložte odkaz ghalbol:// nebo https://ghalbol.com/connect/.

@@ -30,6 +30,9 @@ chats	چیٹس
 invite	دعوت
 settings	سیٹنگز
 remove	ہٹائیں
+rename	نام بدلیں
+remove_contact	رابطہ ہٹائیں
+remove_contact_body	{name} اب آپ کے رابطوں میں نہیں رہے گا۔ پیغامات اس ڈیوائس پر رہیں گے۔
 share	دعوت نامہ شیئر کریں
 paste	دعوت کا لنک پیسٹ کریں
 paste_body	ghalbol:// یا https://ghalbol.com/connect/ لنک پیسٹ کریں۔

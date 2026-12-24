@@ -34,6 +34,9 @@ settings	सेटिंग्ज
 
 # ——— Sheets ———
 remove	काढा
+rename	नाव बदला
+remove_contact	संपर्क काढा
+remove_contact_body	{name} आता तुमच्या संपर्कांमध्ये नसेल. संदेश या डिव्हाइसवर राहतील.
 share	निमंत्रण शेअर करा
 paste	निमंत्रण लिंक पेस्ट करा
 paste_body	ghalbol:// किंवा https://ghalbol.com/connect/ लिंक पेस्ट करा.

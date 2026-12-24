@@ -34,6 +34,9 @@ settings	Setting-rem
 
 # ——— Sheets ———
 remove	Phyung
+rename	Ming phyó
+remove_contact	Contact phyung
+remove_contact_body	{name} hó-sá contact-ló má-nyin ne. Message-pang áre device-ló bam.
 share	Invitation zo
 paste	Invitation link paste zuk
 paste_body	ghalbol:// wá https://ghalbol.com/connect/ link paste zuk.

@@ -34,6 +34,9 @@ settings	Innstillinger
 
 # ——— Sheets ———
 remove	Fjern
+rename	Gi nytt navn
+remove_contact	Fjern kontakt
+remove_contact_body	{name} er ikke lenger blant kontaktene dine. Meldingene blir på denne enheten.
 share	Del invitasjon
 paste	Lim inn invitasjonslenke
 paste_body	Lim inn en ghalbol://- eller https://ghalbol.com/connect/-lenke.

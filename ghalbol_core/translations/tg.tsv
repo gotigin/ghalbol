@@ -30,6 +30,9 @@ chats	Сӯҳбатҳо
 invite	Даъват
 settings	Танзимот
 remove	Нест кардан
+rename	Иваз кардани ном
+remove_contact	Нест кардани тамос
+remove_contact_body	{name} дигар дар тамосҳои шумо нахоҳад буд. Паёмҳо дар ин дастгоҳ мемонанд.
 share	Фиристодани даъватнома
 paste	Гузоштани пайванди даъват
 paste_body	Пайванди ghalbol:// ё https://ghalbol.com/connect/-ро гузоред.

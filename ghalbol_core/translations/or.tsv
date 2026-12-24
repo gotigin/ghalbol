@@ -30,6 +30,9 @@ chats	ଚାଟ୍
 invite	ନିମନ୍ତ୍ରଣ
 settings	ସେଟିଂସ
 remove	ହଟାନ୍ତୁ
+rename	ନାମ ବଦଳାନ୍ତୁ
+remove_contact	ଯୋଗାଯୋଗ ହଟାନ୍ତୁ
+remove_contact_body	{name} ଆଉ ଆପଣଙ୍କ ଯୋଗାଯୋଗରେ ରହିବେ ନାହିଁ। ବାର୍ତ୍ତାଗୁଡ଼ିକ ଏହି ଡିଭାଇସରେ ରହିବ।
 share	ନିମନ୍ତ୍ରଣ ସେୟାର କରନ୍ତୁ
 paste	ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ ପେଷ୍ଟ କରନ୍ତୁ
 paste_body	ଗୋଟିଏ ghalbol:// କିମ୍ବା https://ghalbol.com/connect/ ଲିଙ୍କ୍ ପେଷ୍ଟ କରନ୍ତୁ।

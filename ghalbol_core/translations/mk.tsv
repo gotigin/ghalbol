@@ -34,6 +34,9 @@ settings	Поставки
 
 # ——— Sheets ———
 remove	Отстрани
+rename	Преименувај
+remove_contact	Отстрани контакт
+remove_contact_body	{name} веќе нема да биде во вашите контакти. Пораките остануваат на овој уред.
 share	Сподели покана
 paste	Залепи врска за покана
 paste_body	Залепете врска ghalbol:// или https://ghalbol.com/connect/.

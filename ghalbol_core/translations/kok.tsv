@@ -30,6 +30,9 @@ chats	चॅट
 invite	आमंत्रण
 settings	सेटिंग्ज
 remove	काडात
+rename	नांव बदलात
+remove_contact	संपर्क काडात
+remove_contact_body	{name} आनी तुमच्या संपर्कांनी आसचो ना. संदेश ह्या डिव्हायसाचेर उरतले.
 share	आमंत्रण शेअर करात
 paste	आमंत्रण लिंक पेस्ट करात
 paste_body	एक ghalbol:// वा https://ghalbol.com/connect/ लिंक पेस्ट करात.

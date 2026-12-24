@@ -30,6 +30,9 @@ chats	ಚಾಟ್‌ಗಳು
 invite	ಆಹ್ವಾನ
 settings	ಸೆಟ್ಟಿಂಗ್‌ಗಳು
 remove	ತೆಗೆದುಹಾಕಿ
+rename	ಹೆಸರು ಬದಲಿಸಿ
+remove_contact	ಸಂಪರ್ಕ ತೆಗೆದುಹಾಕಿ
+remove_contact_body	{name} ಇನ್ನು ನಿಮ್ಮ ಸಂಪರ್ಕಗಳಲ್ಲಿ ಇರುವುದಿಲ್ಲ. ಸಂದೇಶಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.
 share	ಆಹ್ವಾನ ಹಂಚಿಕೊಳ್ಳಿ
 paste	ಆಹ್ವಾನ ಲಿಂಕ್ ಅಂಟಿಸಿ
 paste_body	ghalbol:// ಅಥವಾ https://ghalbol.com/connect/ ಲಿಂಕ್ ಅಂಟಿಸಿ.

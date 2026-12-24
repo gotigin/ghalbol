@@ -34,6 +34,9 @@ settings	Ètò
 
 # ——— Sheets ———
 remove	Yọ kúrò
+rename	Yí orúkọ padà
+remove_contact	Yọ olùbásọ̀rọ̀ kúrò
+remove_contact_body	{name} kò ní sí nínú àwọn olùbásọ̀rọ̀ rẹ mọ́. Àwọn ìfiránṣẹ́ wà lórí ẹ̀rọ yìí.
 share	Pín ìfiwépè
 paste	Lẹ ìlujá ìfiwépè
 paste_body	Lẹ ìlujá ghalbol:// tàbí https://ghalbol.com/connect/.

@@ -34,6 +34,9 @@ settings	设置
 
 # ——— Sheets ———
 remove	移除
+rename	重命名
+remove_contact	移除联系人
+remove_contact_body	{name} 将不再出现在你的联系人中。消息会保留在这台设备上。
 share	分享邀请
 paste	粘贴邀请链接
 paste_body	粘贴 ghalbol:// 或 https://ghalbol.com/connect/ 链接。

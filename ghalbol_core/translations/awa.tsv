@@ -30,6 +30,9 @@ chats	चैट
 invite	न्योता
 settings	सेटिंग
 remove	हटावौ
+rename	नाम बदलौ
+remove_contact	संपर्क हटावौ
+remove_contact_body	{name} अब तोहरे संपर्क मा न रही। संदेस ई डिवाइस पर बने रहिहैं।
 share	न्योता भेजौ
 paste	न्योता लिंक चिपकावौ
 paste_body	ghalbol:// या https://ghalbol.com/connect/ लिंक चिपकावौ।

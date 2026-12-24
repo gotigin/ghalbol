@@ -34,6 +34,9 @@ settings	Cilësimet
 
 # ——— Sheets ———
 remove	Hiq
+rename	Riemërto
+remove_contact	Hiq kontaktin
+remove_contact_body	{name} nuk do të jetë më në kontaktet e tua. Mesazhet mbeten në këtë pajisje.
 share	Ndaj ftesën
 paste	Ngjit lidhjen e ftesës
 paste_body	Ngjit një lidhje ghalbol:// ose https://ghalbol.com/connect/.

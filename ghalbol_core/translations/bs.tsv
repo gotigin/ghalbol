@@ -34,6 +34,9 @@ settings	Postavke
 
 # ——— Sheets ———
 remove	Ukloni
+rename	Preimenuj
+remove_contact	Ukloni kontakt
+remove_contact_body	{name} više neće biti u vašim kontaktima. Poruke ostaju na ovom uređaju.
 share	Podijeli pozivnicu
 paste	Zalijepi link pozivnice
 paste_body	Zalijepite link ghalbol:// ili https://ghalbol.com/connect/.

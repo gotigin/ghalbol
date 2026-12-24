@@ -30,6 +30,9 @@ chats	Чаты
 invite	Пригласить
 settings	Настройки
 remove	Удалить
+rename	Переименовать
+remove_contact	Удалить контакт
+remove_contact_body	{name} больше не будет в ваших контактах. Сообщения останутся на этом устройстве.
 share	Поделиться приглашением
 paste	Вставить ссылку-приглашение
 paste_body	Вставьте ссылку ghalbol:// или https://ghalbol.com/connect/.

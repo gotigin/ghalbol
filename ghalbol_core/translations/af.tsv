@@ -34,6 +34,9 @@ settings	Instellings
 
 # ——— Sheets ———
 remove	Verwyder
+rename	Hernoem
+remove_contact	Verwyder kontak
+remove_contact_body	{name} sal nie meer in jou kontakte wees nie. Die boodskappe bly op hierdie toestel.
 share	Deel uitnodiging
 paste	Plak uitnodigingskakel
 paste_body	Plak ’n ghalbol:// of https://ghalbol.com/connect/ skakel.

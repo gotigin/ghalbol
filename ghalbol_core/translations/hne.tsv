@@ -30,6 +30,9 @@ chats	चैट
 invite	नेवता
 settings	सेटिंग
 remove	हटावव
+rename	नाव बदलव
+remove_contact	संपर्क हटावव
+remove_contact_body	{name} अब तुंहर संपर्क म नइ रही। संदेस ए डिवाइस म रइही।
 share	नेवता भेजव
 paste	नेवता लिंक चिपकावव
 paste_body	ghalbol:// या https://ghalbol.com/connect/ लिंक चिपकावव।

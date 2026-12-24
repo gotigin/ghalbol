@@ -30,6 +30,9 @@ chats	Söhbetler
 invite	Çakyr
 settings	Sazlamalar
 remove	Aýyr
+rename	Adyny üýtget
+remove_contact	Kontakty aýyr
+remove_contact_body	{name} indi kontaktlaryňyzda bolmaz. Habarlar şu enjamda galýar.
 share	Çakylygy paýlaş
 paste	Çakylyk baglanyşygyny goý
 paste_body	ghalbol:// ýa-da https://ghalbol.com/connect/ baglanyşygyny goýuň.

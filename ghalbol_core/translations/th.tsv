@@ -34,6 +34,9 @@ settings	การ​ตั้ง​ค่า
 
 # ——— Sheets ———
 remove	ลบ
+rename	เปลี่ยน​ชื่อ
+remove_contact	ลบ​รายชื่อ​ติดต่อ
+remove_contact_body	{name} จะ​ไม่​อยู่​ใน​รายชื่อ​ติดต่อ​ของ​คุณ​อีก ข้อความ​ยัง​อยู่​ใน​อุปกรณ์​นี้
 share	แชร์​คำ​เชิญ
 paste	วาง​ลิงก์​คำ​เชิญ
 paste_body	วาง​ลิงก์ ghalbol:// หรือ https://ghalbol.com/connect/

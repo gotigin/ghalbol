@@ -30,6 +30,9 @@ chats	Sembang
 invite	Jemput
 settings	Tetapan
 remove	Alih keluar
+rename	Namakan semula
+remove_contact	Alih keluar kenalan
+remove_contact_body	{name} tidak lagi ada dalam kenalan anda. Mesej kekal pada peranti ini.
 share	Kongsi jemputan
 paste	Tampal pautan jemputan
 paste_body	Tampal pautan ghalbol:// atau https://ghalbol.com/connect/.

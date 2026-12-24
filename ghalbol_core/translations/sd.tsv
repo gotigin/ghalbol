@@ -30,6 +30,9 @@ chats	چيٽون
 invite	دعوت
 settings	سيٽنگون
 remove	هٽايو
+rename	نالو بدلايو
+remove_contact	رابطو هٽايو
+remove_contact_body	{name} هاڻي توهان جي رابطن ۾ نه رهندو. پيغام هن ڊوائيس تي رهندا.
 share	دعوت شيئر ڪريو
 paste	دعوت جي لنڪ پيسٽ ڪريو
 paste_body	ghalbol:// يا https://ghalbol.com/connect/ لنڪ پيسٽ ڪريو.

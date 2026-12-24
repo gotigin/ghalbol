@@ -34,6 +34,9 @@ settings	Ustawienia
 
 # ——— Sheets ———
 remove	Usuń
+rename	Zmień nazwę
+remove_contact	Usuń kontakt
+remove_contact_body	{name} zniknie z Twoich kontaktów. Wiadomości zostaną na tym urządzeniu.
 share	Udostępnij zaproszenie
 paste	Wklej link z zaproszeniem
 paste_body	Wklej link ghalbol:// lub https://ghalbol.com/connect/.

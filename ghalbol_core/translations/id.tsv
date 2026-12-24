@@ -30,6 +30,9 @@ chats	Obrolan
 invite	Undang
 settings	Pengaturan
 remove	Hapus
+rename	Ganti nama
+remove_contact	Hapus kontak
+remove_contact_body	{name} tidak akan ada lagi di kontak Anda. Pesan tetap ada di perangkat ini.
 share	Bagikan undangan
 paste	Tempel tautan undangan
 paste_body	Tempel tautan ghalbol:// atau https://ghalbol.com/connect/.

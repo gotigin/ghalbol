@@ -34,6 +34,9 @@ settings	Iisetingi
 
 # ——— Sheets ———
 remove	Susa
+rename	Thiya ngokutsha
+remove_contact	Susa umqhagamshelwano
+remove_contact_body	U-{name} akasayi kuba kwabo uqhagamshelana nabo. Imiyalezo ihlala kwesi sixhobo.
 share	Yabelana ngesimemo
 paste	Ncamathisela ikhonkco lesimemo
 paste_body	Ncamathisela ikhonkco le-ghalbol:// okanye le-https://ghalbol.com/connect/.

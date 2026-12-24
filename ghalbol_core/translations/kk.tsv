@@ -34,6 +34,9 @@ settings	Параметрлер
 
 # ——— Sheets ———
 remove	Жою
+rename	Атын өзгерту
+remove_contact	Контактіні жою
+remove_contact_body	{name} енді контактілеріңізде болмайды. Хабарлар осы құрылғыда қалады.
 share	Шақыруды бөлісу
 paste	Шақыру сілтемесін қою
 paste_body	ghalbol:// немесе https://ghalbol.com/connect/ сілтемесін қойыңыз.

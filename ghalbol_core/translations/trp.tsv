@@ -30,6 +30,9 @@ chats	চ্যাট
 invite	নিমন্ত্রণ
 settings	সেটিং
 remove	বাদ খালাইদি
+rename	মুং সলাইদি
+remove_contact	কনট্যাক্ট বাদ খালাইদি
+remove_contact_body	{name} নিনি কনট্যাক্টঅ তংগ্লাক। মেসেজরগ অ ডিভাইসঅ তংনাই।
 share	নিমন্ত্রণ শেয়ার খালাইদি
 paste	নিমন্ত্রণ লিংক পেস্ট খালাইদি
 paste_body	ghalbol:// এবা https://ghalbol.com/connect/ লিংক কাইসা পেস্ট খালাইদি।

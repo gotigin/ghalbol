@@ -30,6 +30,9 @@ chats	Чаты
 invite	Запрасіць
 settings	Налады
 remove	Выдаліць
+rename	Перайменаваць
+remove_contact	Выдаліць кантакт
+remove_contact_body	{name} больш не будзе ў вашых кантактах. Паведамленні застануцца на гэтай прыладзе.
 share	Падзяліцца запрашэннем
 paste	Уставіць спасылку-запрашэнне
 paste_body	Устаўце спасылку ghalbol:// або https://ghalbol.com/connect/.

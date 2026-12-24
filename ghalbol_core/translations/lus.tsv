@@ -34,6 +34,9 @@ settings	Remkhawh
 
 # ——— Sheets ———
 remove	Paih
+rename	A hming thlak
+remove_contact	Contact paih
+remove_contact_body	{name} chu i contact-ah a awm tawh lo ang. Message te chu he device-ah hian a awm reng ang.
 share	Sawmna sem
 paste	Sawmna link dah rawh
 paste_body	ghalbol:// emaw https://ghalbol.com/connect/ link dah rawh.

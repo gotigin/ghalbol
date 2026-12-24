@@ -34,6 +34,9 @@ settings	Allichanakuna
 
 # ——— Sheets ———
 remove	Qichuy
+rename	Sutinta tikray
+remove_contact	Kontaktota qichuy
+remove_contact_body	{name} manañam kontaktoykikunapichu kanqa. Willakuykunaqa kay aparatopim qhipan.
 share	Minkakuyta rakiy
 paste	Minkakuy t'inkita k'askachiy
 paste_body	Huk ghalbol:// utaq https://ghalbol.com/connect/ t'inkita k'askachiy.

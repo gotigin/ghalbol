@@ -34,6 +34,9 @@ settings	Ayarlar
 
 # ——— Sheets ———
 remove	Kaldır
+rename	Yeniden adlandır
+remove_contact	Kişiyi kaldır
+remove_contact_body	{name} artık kişilerinizde olmayacak. Mesajlar bu cihazda kalır.
 share	Daveti paylaş
 paste	Davet bağlantısını yapıştır
 paste_body	Bir ghalbol:// veya https://ghalbol.com/connect/ bağlantısı yapıştırın.

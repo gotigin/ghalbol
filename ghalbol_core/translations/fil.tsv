@@ -30,6 +30,9 @@ chats	Mga chat
 invite	Mag-imbita
 settings	Mga setting
 remove	Alisin
+rename	Palitan ang pangalan
+remove_contact	Alisin ang contact
+remove_contact_body	Mawawala na si {name} sa iyong mga contact. Mananatili ang mga mensahe sa device na ito.
 share	Ibahagi ang imbitasyon
 paste	I-paste ang link ng imbitasyon
 paste_body	Mag-paste ng link na ghalbol:// o https://ghalbol.com/connect/.

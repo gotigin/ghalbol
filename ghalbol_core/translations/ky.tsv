@@ -30,6 +30,9 @@ chats	Маектер
 invite	Чакыруу
 settings	Орнотуулар
 remove	Өчүрүү
+rename	Атын өзгөртүү
+remove_contact	Байланышты өчүрүү
+remove_contact_body	{name} мындан ары байланыштарыңызда болбойт. Билдирүүлөр ушул түзмөктө калат.
 share	Чакырууну бөлүшүү
 paste	Чакыруу шилтемесин коюу
 paste_body	ghalbol:// же https://ghalbol.com/connect/ шилтемесин коюңуз.

@@ -30,6 +30,9 @@ chats	চেট
 invite	আমন্ত্ৰণ
 settings	ছেটিংছ
 remove	আঁতৰাওক
+rename	নাম সলনি কৰক
+remove_contact	যোগাযোগ আঁতৰাওক
+remove_contact_body	{name} আপোনাৰ যোগাযোগত আৰু নাথাকিব। বাৰ্তাবোৰ এই ডিভাইচত থাকিব।
 share	আমন্ত্ৰণ শ্বেয়াৰ কৰক
 paste	আমন্ত্ৰণ লিংক পেষ্ট কৰক
 paste_body	এটা ghalbol:// বা https://ghalbol.com/connect/ লিংক পেষ্ট কৰক।

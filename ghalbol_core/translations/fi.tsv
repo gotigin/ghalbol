@@ -30,6 +30,9 @@ chats	Keskustelut
 invite	Kutsu
 settings	Asetukset
 remove	Poista
+rename	Nimeä uudelleen
+remove_contact	Poista yhteystieto
+remove_contact_body	{name} ei ole enää yhteystiedoissasi. Viestit jäävät tälle laitteelle.
 share	Jaa kutsu
 paste	Liitä kutsulinkki
 paste_body	Liitä ghalbol://- tai https://ghalbol.com/connect/-linkki.

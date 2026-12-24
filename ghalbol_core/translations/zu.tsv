@@ -34,6 +34,9 @@ settings	Izilungiselelo
 
 # ——— Sheets ———
 remove	Susa
+rename	Qamba kabusha
+remove_contact	Susa oxhumana naye
+remove_contact_body	U-{name} ngeke esaba kulabo oxhumana nabo. Imilayezo ihlala kule divayisi.
 share	Yabelana ngesimemo
 paste	Namathisela ilinki yesimemo
 paste_body	Namathisela ilinki ye-ghalbol:// noma ye-https://ghalbol.com/connect/.

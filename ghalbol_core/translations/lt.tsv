@@ -30,6 +30,9 @@ chats	Pokalbiai
 invite	Pakviesti
 settings	Nustatymai
 remove	Pašalinti
+rename	Pervadinti
+remove_contact	Pašalinti kontaktą
+remove_contact_body	{name} nebebus jūsų kontaktuose. Žinutės lieka šiame įrenginyje.
 share	Bendrinti pakvietimą
 paste	Įklijuoti pakvietimo nuorodą
 paste_body	Įklijuokite ghalbol:// arba https://ghalbol.com/connect/ nuorodą.

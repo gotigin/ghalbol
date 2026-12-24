@@ -34,6 +34,9 @@ settings	Подешавања
 
 # ——— Sheets ———
 remove	Уклони
+rename	Преименуј
+remove_contact	Уклони контакт
+remove_contact_body	{name} више неће бити у вашим контактима. Поруке остају на овом уређају.
 share	Подели позивницу
 paste	Налепи линк позивнице
 paste_body	Налепите линк ghalbol:// или https://ghalbol.com/connect/.

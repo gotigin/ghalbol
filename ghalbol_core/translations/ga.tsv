@@ -30,6 +30,9 @@ chats	Comhráite
 invite	Tabhair cuireadh
 settings	Socruithe
 remove	Bain
+rename	Athainmnigh
+remove_contact	Bain an teagmhálaí
+remove_contact_body	Ní bheidh {name} i measc do theagmhálaithe a thuilleadh. Fanann na teachtaireachtaí ar an ngléas seo.
 share	Comhroinn cuireadh
 paste	Greamaigh nasc cuiridh
 paste_body	Greamaigh nasc ghalbol:// nó https://ghalbol.com/connect/.

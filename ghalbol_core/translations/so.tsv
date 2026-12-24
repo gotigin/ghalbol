@@ -34,6 +34,9 @@ settings	Dejinta
 
 # ——— Sheets ———
 remove	Ka saar
+rename	Beddel magaca
+remove_contact	Ka saar xiriirka
+remove_contact_body	{name} kuma sii jiri doono xiriirradaada. Farriimuhu waxay ku hadhayaan qalabkan.
 share	Wadaag casuumadda
 paste	Ku dheji xiriirka casuumadda
 paste_body	Ku dheji xiriir ghalbol:// ama https://ghalbol.com/connect/.

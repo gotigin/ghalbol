@@ -30,6 +30,9 @@ chats	Chat
 invite	Invita
 settings	Impostazioni
 remove	Rimuovi
+rename	Rinomina
+remove_contact	Rimuovi contatto
+remove_contact_body	{name} non sarà più nei tuoi contatti. I messaggi restano su questo dispositivo.
 share	Condividi invito
 paste	Incolla link di invito
 paste_body	Incolla un link ghalbol:// o https://ghalbol.com/connect/.

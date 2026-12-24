@@ -34,6 +34,9 @@ settings	ការ​កំណត់
 
 # ——— Sheets ———
 remove	លុប
+rename	ប្ដូរ​ឈ្មោះ
+remove_contact	លុប​ទំនាក់ទំនង
+remove_contact_body	{name} នឹង​លែង​មាន​ក្នុង​ទំនាក់ទំនង​របស់​អ្នក។ សារ​នៅ​តែ​មាន​លើ​ឧបករណ៍​នេះ។
 share	ចែករំលែក​ការ​អញ្ជើញ
 paste	បិទ​ភ្ជាប់​តំណ​អញ្ជើញ
 paste_body	បិទ​ភ្ជាប់​តំណ ghalbol:// ឬ https://ghalbol.com/connect/។

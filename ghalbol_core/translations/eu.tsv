@@ -34,6 +34,9 @@ settings	Ezarpenak
 
 # ——— Sheets ———
 remove	Kendu
+rename	Aldatu izena
+remove_contact	Kendu kontaktua
+remove_contact_body	{name} ez da gehiago zure kontaktuetan egongo. Mezuak gailu honetan geratzen dira.
 share	Partekatu gonbidapena
 paste	Itsatsi gonbidapen-esteka
 paste_body	Itsatsi ghalbol:// edo https://ghalbol.com/connect/ esteka bat.

@@ -34,6 +34,9 @@ settings	Ntọala
 
 # ——— Sheets ———
 remove	Wepụ
+rename	Gbanwee aha
+remove_contact	Wepụ kọntaktị
+remove_contact_body	{name} agaghị anọkwa na kọntaktị gị. Ozi ndị ahụ ga-anọgide na ngwaọrụ a.
 share	Kesaa ọkpụkpọ
 paste	Mado njikọ ọkpụkpọ
 paste_body	Mado njikọ ghalbol:// ma ọ bụ https://ghalbol.com/connect/.

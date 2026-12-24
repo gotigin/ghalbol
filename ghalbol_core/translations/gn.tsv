@@ -34,6 +34,9 @@ settings	Ñemboheko
 
 # ——— Sheets ———
 remove	Mboguete
+rename	Emoambue téra
+remove_contact	Emboguete kontakto
+remove_contact_body	{name} ndoikovéima ne kontakto apytépe. Umi ñe'ẽmondo opyta ko mba'e'okápe.
 share	Moherakuã invitasiõ
 paste	Mboja invitasiõ juajuha
 paste_body	Emboja peteĩ juajuha ghalbol:// térã https://ghalbol.com/connect/.

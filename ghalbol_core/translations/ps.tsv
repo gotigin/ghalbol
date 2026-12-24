@@ -34,6 +34,9 @@ settings	ترتیبات
 
 # ——— Sheets ———
 remove	لرې کړئ
+rename	نوم بدل کړئ
+remove_contact	اړیکه لرې کړئ
+remove_contact_body	{name} به نور ستاسو په اړیکو کې نه وي. پیغامونه په دې وسیله کې پاتې کېږي.
 share	بلنه شریکه کړئ
 paste	د بلنې لینک پېست کړئ
 paste_body	یو ghalbol:// یا https://ghalbol.com/connect/ لینک پېست کړئ.

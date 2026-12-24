@@ -1385,7 +1385,7 @@ impl App {
             "join" | "key" | "password" | "invite" | "import_backup" | "delivery" | "biometric"
         );
         let show_pk = matches!(page, "blocked" | "password");
-        let show_alias = matches!(page, "about" | "password" | "contacts");
+        let show_alias = matches!(page, "about" | "password" | "contacts" | "rename");
         let paste_secret = matches!(page, "key" | "password" | "biometric");
         let pk_secret = page == "password";
         let alias_secret = page == "password";
@@ -1577,6 +1577,7 @@ impl App {
                     body,
                     &i18n::tr("save_short"),
                 );
+                self.fill_contact_name(cx);
             }
             "blocked" => {
                 let body = roster
@@ -1612,6 +1613,7 @@ impl App {
                 self.show_sheet(cx, page, &i18n::phrase(&lang, "log"), host::app_log_text(), &i18n::phrase(&lang, "refresh"));
             }
             "report" | "problem" => self.show_mail_sheet(cx, page),
+            "rename" | "remove_contact" => self.show_contact_sheet(cx, page),
             "key" => self.show_sheet(
                 cx,
                 page,

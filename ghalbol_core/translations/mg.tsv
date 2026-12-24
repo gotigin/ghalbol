@@ -34,6 +34,9 @@ settings	Fikirana
 
 # ——— Sheets ———
 remove	Esory
+rename	Hanova anarana
+remove_contact	Esory ny mpifandray
+remove_contact_body	Tsy ho ao amin'ny mpifandray aminao intsony i {name}. Mijanona ato amin'ity fitaovana ity ny hafatra.
 share	Zarao ny fanasana
 paste	Apetaho ny rohy fanasana
 paste_body	Apetaho rohy ghalbol:// na https://ghalbol.com/connect/.

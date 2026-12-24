@@ -34,6 +34,9 @@ settings	ການ​ຕັ້ງຄ່າ
 
 # ——— Sheets ———
 remove	ລຶບ
+rename	ປ່ຽນ​ຊື່
+remove_contact	ລຶບ​ລາຍຊື່​ຕິດຕໍ່
+remove_contact_body	{name} ຈະ​ບໍ່​ຢູ່​ໃນ​ລາຍຊື່​ຕິດຕໍ່​ຂອງ​ທ່ານ​ອີກ ຂໍ້ຄວາມ​ຍັງ​ຢູ່​ໃນ​ອຸປະກອນ​ນີ້
 share	ແບ່ງປັນ​ຄຳເຊີນ
 paste	ວາງ​ລິ້ງ​ຄຳເຊີນ
 paste_body	ວາງ​ລິ້ງ ghalbol:// ຫຼື https://ghalbol.com/connect/

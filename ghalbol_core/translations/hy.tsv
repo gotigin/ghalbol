@@ -34,6 +34,9 @@ settings	Կարգավորումներ
 
 # ——— Sheets ———
 remove	Հեռացնել
+rename	Վերանվանել
+remove_contact	Հեռացնել կոնտակտը
+remove_contact_body	{name}-ն այլևս ձեր կոնտակտներում չի լինի։ Հաղորդագրությունները մնում են այս սարքում։
 share	Կիսվել հրավերով
 paste	Տեղադրել հրավերի հղումը
 paste_body	Տեղադրեք ghalbol:// կամ https://ghalbol.com/connect/ հղում։

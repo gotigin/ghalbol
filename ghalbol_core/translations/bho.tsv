@@ -30,6 +30,9 @@ chats	चैट
 invite	न्योता
 settings	सेटिंग
 remove	हटाईं
+rename	नाम बदलीं
+remove_contact	संपर्क हटाईं
+remove_contact_body	{name} अब रउआ संपर्क में ना रही। संदेस एह डिवाइस पर बनल रही।
 share	न्योता भेजीं
 paste	न्योता लिंक चिपकाईं
 paste_body	ghalbol:// भा https://ghalbol.com/connect/ लिंक चिपकाईं।

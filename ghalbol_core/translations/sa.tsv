@@ -30,6 +30,9 @@ chats	संवादाः
 invite	आमन्त्रणम्
 settings	सेटिंग्स्
 remove	अपसारयतु
+rename	नाम परिवर्तयतु
+remove_contact	सम्पर्कम् अपसारयतु
+remove_contact_body	{name} इतः परं भवतः सम्पर्केषु न भविष्यति। सन्देशाः अस्मिन् उपकरणे तिष्ठन्ति।
 share	आमन्त्रणं प्रेषयतु
 paste	आमन्त्रण-लिङ्कं स्थापयतु
 paste_body	ghalbol:// अथवा https://ghalbol.com/connect/ लिङ्कं स्थापयतु।

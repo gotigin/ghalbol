@@ -34,6 +34,9 @@ settings	Ki jingpynbeit
 
 # ——— Sheets ———
 remove	Pynduh noh
+rename	Kylla kyrteng
+remove_contact	Pynduh noh ia ka kontak
+remove_contact_body	{name} kan ym don shuh ha ki kontak jong phi. Ki khubor ki sah ha kane ka device.
 share	Iasam ia ka jingkhot
 paste	Pynshong link jingkhot
 paste_body	Pynshong ka link ghalbol:// ne https://ghalbol.com/connect/.

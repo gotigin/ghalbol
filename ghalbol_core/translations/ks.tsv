@@ -30,6 +30,9 @@ chats	چیٹ
 invite	دعوت
 settings	سیٹنگ
 remove	ہٹٲوِو
+rename	ناو بدلٲوِو
+remove_contact	رابطہٕ ہٹٲوِو
+remove_contact_body	{name} روزِ نہٕ وۄنۍ تُہنٛدیٚن رابطن منٛز۔ پیغام روزن یتھ ڈیوائسس پؠٹھ۔
 share	دعوت شیئر کٔرِو
 paste	دعوت لِنک پیسٹ کٔرِو
 paste_body	اکھ ghalbol:// یا https://ghalbol.com/connect/ لِنک پیسٹ کٔرِو۔

@@ -34,6 +34,9 @@ settings	सेटिङ
 
 # ——— Sheets ———
 remove	हटाउनुहोस्
+rename	नाम बदल्नुहोस्
+remove_contact	सम्पर्क हटाउनुहोस्
+remove_contact_body	{name} अब तपाईंको सम्पर्कमा रहने छैन। सन्देशहरू यही यन्त्रमा रहन्छन्।
 share	निमन्त्रणा सेयर गर्नुहोस्
 paste	निमन्त्रणा लिंक टाँस्नुहोस्
 paste_body	ghalbol:// वा https://ghalbol.com/connect/ लिंक टाँस्नुहोस्।

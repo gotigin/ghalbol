@@ -30,6 +30,9 @@ chats	Чатууд
 invite	Урих
 settings	Тохиргоо
 remove	Хасах
+rename	Нэр солих
+remove_contact	Харилцагчийг хасах
+remove_contact_body	{name} таны харилцагчдад байхгүй болно. Мессежүүд энэ төхөөрөмж дээр үлдэнэ.
 share	Урилга хуваалцах
 paste	Урилгын холбоос буулгах
 paste_body	ghalbol:// эсвэл https://ghalbol.com/connect/ холбоос буулгана уу.

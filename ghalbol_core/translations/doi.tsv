@@ -30,6 +30,9 @@ chats	चैट
 invite	न्योता
 settings	सेटिंग्स
 remove	हटाओ
+rename	नां बदलो
+remove_contact	संपर्क हटाओ
+remove_contact_body	{name} हून तुंदे संपर्कें च नेईं रौह्ग। संदेश इस डिवाइस पर गै रौह्ङन।
 share	न्योता शेयर करो
 paste	न्योते दा लिंक पेस्ट करो
 paste_body	इक ghalbol:// जां https://ghalbol.com/connect/ लिंक पेस्ट करो।

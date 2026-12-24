@@ -34,6 +34,9 @@ settings	الإعدادات
 
 # ——— Sheets ———
 remove	إزالة
+rename	إعادة تسمية
+remove_contact	إزالة جهة الاتصال
+remove_contact_body	لن يبقى {name} ضمن جهات اتصالك. تبقى الرسائل على هذا الجهاز.
 share	مشاركة الدعوة
 paste	لصق رابط الدعوة
 paste_body	الصق رابط ghalbol:// أو https://ghalbol.com/connect/.

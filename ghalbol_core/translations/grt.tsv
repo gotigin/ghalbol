@@ -34,6 +34,9 @@ settings	Settingrang
 
 # ——— Sheets ———
 remove	Galbo
+rename	Bimungko dingtangata
+remove_contact	Contactko galbo
+remove_contact_body	{name} nang·ni contact-o dongjawa. Message-rang ia device-ona dongskagen.
 share	Invitation-ko ra·rimbo
 paste	Invitation link paste ka·bo
 paste_body	ghalbol:// ba https://ghalbol.com/connect/ link-ko paste ka·bo.

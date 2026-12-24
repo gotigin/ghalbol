@@ -34,6 +34,9 @@ settings	ቅንብሮች
 
 # ——— Sheets ———
 remove	አስወግድ
+rename	ስም ቀይር
+remove_contact	እውቂያን አስወግድ
+remove_contact_body	{name} ከእውቂያዎችዎ ውስጥ ይወጣል። መልዕክቶቹ በዚህ መሣሪያ ላይ ይቆያሉ።
 share	ግብዣ አጋራ
 paste	የግብዣ አገናኝ ለጥፍ
 paste_body	የghalbol:// ወይም የhttps://ghalbol.com/connect/ አገናኝ ይለጥፉ።

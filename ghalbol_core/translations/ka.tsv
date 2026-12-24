@@ -34,6 +34,9 @@ settings	პარამეტრები
 
 # ——— Sheets ———
 remove	წაშლა
+rename	სახელის შეცვლა
+remove_contact	კონტაქტის წაშლა
+remove_contact_body	{name} აღარ იქნება თქვენს კონტაქტებში. შეტყობინებები ამ მოწყობილობაზე რჩება.
 share	მოწვევის გაზიარება
 paste	მოწვევის ბმულის ჩასმა
 paste_body	ჩასვით ghalbol:// ან https://ghalbol.com/connect/ ბმული.

@@ -34,6 +34,9 @@ settings	設定
 
 # ——— Sheets ———
 remove	移除
+rename	重新命名
+remove_contact	移除聯絡人
+remove_contact_body	{name} 將不再出現在你的聯絡人中。訊息會保留在這部裝置上。
 share	分享邀請
 paste	貼上邀請連結
 paste_body	貼上 ghalbol:// 或 https://ghalbol.com/connect/ 連結。

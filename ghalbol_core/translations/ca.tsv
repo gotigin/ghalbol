@@ -30,6 +30,9 @@ chats	Xats
 invite	Convida
 settings	Configuració
 remove	Elimina
+rename	Canvia el nom
+remove_contact	Elimina el contacte
+remove_contact_body	{name} ja no serà als teus contactes. Els missatges es queden en aquest dispositiu.
 share	Comparteix la invitació
 paste	Enganxa l'enllaç d'invitació
 paste_body	Enganxa un enllaç ghalbol:// o https://ghalbol.com/connect/.

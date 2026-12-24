@@ -30,6 +30,9 @@ chats	Vestlused
 invite	Kutse
 settings	Seaded
 remove	Eemalda
+rename	Nimeta ümber
+remove_contact	Eemalda kontakt
+remove_contact_body	{name} ei ole enam sinu kontaktide seas. Sõnumid jäävad sellesse seadmesse.
 share	Jaga kutset
 paste	Kleebi kutselink
 paste_body	Kleebi ghalbol:// või https://ghalbol.com/connect/ link.

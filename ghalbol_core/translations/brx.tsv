@@ -34,6 +34,9 @@ settings	सेटिं
 
 # ——— Sheets ———
 remove	बोखार
+rename	मुं सोलाय
+remove_contact	कन्टेक्ट बोखार
+remove_contact_body	{name} आ नोंथांनि कन्टेक्टाव थालाय। मेसेजफोरा बे डिभाइसाव थागोन।
 share	निमन्त्रण रान
 paste	निमन्त्रणनि लिंक फजं
 paste_body	ghalbol:// एबा https://ghalbol.com/connect/ लिंक फजं।

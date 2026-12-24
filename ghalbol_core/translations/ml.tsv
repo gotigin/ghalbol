@@ -30,6 +30,9 @@ chats	ചാറ്റുകൾ
 invite	ക്ഷണം
 settings	ക്രമീകരണങ്ങൾ
 remove	നീക്കം
+rename	പേര് മാറ്റുക
+remove_contact	കോൺടാക്റ്റ് നീക്കുക
+remove_contact_body	{name} ഇനി നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ ഉണ്ടാകില്ല. സന്ദേശങ്ങൾ ഈ ഉപകരണത്തിൽ തന്നെ ഉണ്ടാകും.
 share	ക്ഷണം പങ്കിടുക
 paste	ക്ഷണ ലിങ്ക് ഒട്ടിക്കുക
 paste_body	ghalbol:// അല്ലെങ്കിൽ https://ghalbol.com/connect/ ലിങ്ക് ഒട്ടിക്കുക.

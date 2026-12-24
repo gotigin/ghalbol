@@ -34,6 +34,9 @@ settings	تنظیمات
 
 # ——— Sheets ———
 remove	حذف
+rename	تغییر نام
+remove_contact	حذف مخاطب
+remove_contact_body	{name} دیگر در مخاطبان شما نخواهد بود. پیام‌ها در این دستگاه می‌مانند.
 share	اشتراک‌گذاری دعوت
 paste	چسباندن پیوند دعوت
 paste_body	یک پیوند ghalbol:// یا https://ghalbol.com/connect/ بچسبانید.

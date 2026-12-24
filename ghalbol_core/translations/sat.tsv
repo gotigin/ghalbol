@@ -34,6 +34,9 @@ settings	ᱥᱮᱴᱤᱝ
 
 # ——— Sheets ———
 remove	ᱚᱪᱚᱜ ᱢᱮ
+rename	ᱧᱩᱛᱩᱢ ᱵᱚᱫᱚᱞ ᱢᱮ
+remove_contact	ᱡᱚᱜᱟᱡᱚᱜ ᱚᱪᱚᱜ ᱢᱮ
+remove_contact_body	{name} ᱫᱚ ᱟᱢᱟᱜ ᱡᱚᱜᱟᱡᱚᱜ ᱨᱮ ᱵᱟᱭ ᱛᱟᱦᱮᱸᱱᱟ᱾ ᱢᱮᱥᱮᱡᱽ ᱠᱚ ᱱᱚᱶᱟ ᱰᱤᱵᱷᱟᱤᱥ ᱨᱮ ᱛᱟᱦᱮᱸᱱᱟ᱾
 share	ᱱᱮᱣᱛᱟ ᱦᱟᱹᱴᱤᱧ ᱢᱮ
 paste	ᱱᱮᱣᱛᱟ ᱞᱤᱝᱠ ᱯᱮᱥᱴ ᱢᱮ
 paste_body	ghalbol:// ᱟᱨᱵᱟᱝ https://ghalbol.com/connect/ ᱞᱤᱝᱠ ᱯᱮᱥᱴ ᱢᱮ᱾

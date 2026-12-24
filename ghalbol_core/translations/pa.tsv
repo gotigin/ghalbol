@@ -30,6 +30,9 @@ chats	ਚੈਟਾਂ
 invite	ਸੱਦਾ
 settings	ਸੈਟਿੰਗਾਂ
 remove	ਹਟਾਓ
+rename	ਨਾਮ ਬਦਲੋ
+remove_contact	ਸੰਪਰਕ ਹਟਾਓ
+remove_contact_body	{name} ਹੁਣ ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵਿੱਚ ਨਹੀਂ ਰਹੇਗਾ। ਸੁਨੇਹੇ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਰਹਿਣਗੇ।
 share	ਸੱਦਾ ਸਾਂਝਾ ਕਰੋ
 paste	ਸੱਦਾ ਲਿੰਕ ਪੇਸਟ ਕਰੋ
 paste_body	ghalbol:// ਜਾਂ https://ghalbol.com/connect/ ਲਿੰਕ ਪੇਸਟ ਕਰੋ।

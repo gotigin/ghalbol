@@ -456,6 +456,8 @@ script_mod! {
                                     }
                                     on_render: ||{
                                         // Rows only — empty copy lives in roster_empty_block.
+                                        // Without any child the list would keep the rows drawn before.
+                                        if state.roster.len() == 0 { View{ width: Fill height: 0 } }
                                         for i, row in state.roster {
                                             // Open room = green wash, unread = blue wash with a
                                             // count badge (Flutter roster chrome).
@@ -620,6 +622,7 @@ script_mod! {
                                     menu_share_button := MenuRow{ text: "Share invitation" }
                                     menu_join_button := MenuRow{ text: "Join someone" }
                                     menu_add_button := MenuRow{ text: "Add contact" }
+                                    menu_rename_button := MenuRow{ visible: false text: "" }
                                     // This contact only; the switch in Settings covers everyone.
                                     menu_hide_address := View{
                                         visible: false
@@ -632,6 +635,14 @@ script_mod! {
                                     }
                                     menu_block_button := MenuRow{ text: "Block" }
                                     menu_report_button := MenuRow{ text: "" }
+                                    menu_remove_button := MenuRow{
+                                        visible: false
+                                        text: ""
+                                        draw_text.color: #C62828
+                                        draw_text.color_hover: #C62828
+                                        draw_text.color_down: #C62828
+                                        draw_text.color_focus: #C62828
+                                    }
                                     menu_lock_button := MenuRow{ text: "Lock" }
                                 }
                                 chat_area := View{

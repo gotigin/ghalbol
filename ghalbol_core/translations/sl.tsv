@@ -34,6 +34,9 @@ settings	Nastavitve
 
 # ——— Sheets ———
 remove	Odstrani
+rename	Preimenuj
+remove_contact	Odstrani stik
+remove_contact_body	{name} ne bo več med vašimi stiki. Sporočila ostanejo v tej napravi.
 share	Deli povabilo
 paste	Prilepi povezavo povabila
 paste_body	Prilepite povezavo ghalbol:// ali https://ghalbol.com/connect/.

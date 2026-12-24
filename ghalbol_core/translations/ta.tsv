@@ -34,6 +34,9 @@ settings	அமைப்புகள்
 
 # ——— Sheets ———
 remove	நீக்கு
+rename	பெயரை மாற்று
+remove_contact	தொடர்பை நீக்கு
+remove_contact_body	{name} இனி உங்கள் தொடர்புகளில் இருக்காது. செய்திகள் இந்தச் சாதனத்தில் இருக்கும்.
 share	அழைப்பிதழைப் பகிர்
 paste	அழைப்பிதழ் இணைப்பை ஒட்டு
 paste_body	ghalbol:// அல்லது https://ghalbol.com/connect/ இணைப்பை ஒட்டவும்.

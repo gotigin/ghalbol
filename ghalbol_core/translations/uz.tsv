@@ -34,6 +34,9 @@ settings	Sozlamalar
 
 # ——— Sheets ———
 remove	Oʻchirish
+rename	Nomini oʻzgartirish
+remove_contact	Kontaktni oʻchirish
+remove_contact_body	{name} endi kontaktlaringizda boʻlmaydi. Xabarlar shu qurilmada qoladi.
 share	Taklifni ulashish
 paste	Taklif havolasini qoʻyish
 paste_body	ghalbol:// yoki https://ghalbol.com/connect/ havolasini qoʻying.

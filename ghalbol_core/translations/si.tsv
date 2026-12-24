@@ -34,6 +34,9 @@ settings	සැකසීම්
 
 # ——— Sheets ———
 remove	ඉවත් කරන්න
+rename	නම වෙනස් කරන්න
+remove_contact	සම්බන්ධතාව ඉවත් කරන්න
+remove_contact_body	{name} තවදුරටත් ඔබේ සම්බන්ධතාවල නොසිටී. පණිවිඩ මෙම උපාංගයේ පවතී.
 share	ආරාධනාව බෙදාගන්න
 paste	ආරාධනා සබැඳිය අලවන්න
 paste_body	ghalbol:// හෝ https://ghalbol.com/connect/ සබැඳියක් අලවන්න.
