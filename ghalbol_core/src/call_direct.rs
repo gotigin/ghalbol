@@ -549,7 +549,8 @@ async fn punch(
     candidates: &[SocketAddr],
     connects: bool,
 ) -> Result<Option<(StdUdpSocket, SocketAddr)>, String> {
-    let mut candidates = candidates.to_vec();
+    let mut candidates: Vec<_> =
+        candidates.iter().map(|a| crate::call_addr::form_for(&socket, *a)).collect();
     let started = Instant::now();
     let mut tick = tokio::time::interval(PROBE_INTERVAL);
     let mut buf = [0u8; 2048];
@@ -1003,7 +1004,10 @@ mod tests {
     }
 
     fn loopback(port: u16) -> Vec<SocketAddr> {
-        vec![SocketAddr::new(Ipv4Addr::LOCALHOST.to_ipv6_mapped().into(), port)]
+        let plain = bind_socket().unwrap().local_addr().unwrap().is_ipv4();
+        let ip = Ipv4Addr::LOCALHOST;
+        let ip = if plain { ip.into() } else { ip.to_ipv6_mapped().into() };
+        vec![SocketAddr::new(ip, port)]
     }
 
     /// `client_pin` / `server_pin`: what each side was told about the other; `None`: the truth.

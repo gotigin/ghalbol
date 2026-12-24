@@ -74,9 +74,20 @@ fn parse(reply: &[u8], question: &[u8]) -> Option<SocketAddr> {
     Some(SocketAddr::new(Ipv6Addr::from(ip).to_canonical(), port))
 }
 
+/// `addr` as `socket` takes it: on a system without IPv6 our socket is IPv4 only and needs the plain
+/// form.
+pub fn form_for(socket: &UdpSocket, addr: SocketAddr) -> SocketAddr {
+    if socket.local_addr().is_ok_and(|a| a.is_ipv4()) {
+        SocketAddr::new(addr.ip().to_canonical(), addr.port())
+    } else {
+        addr
+    }
+}
+
 /// Ask the servers' two ports, in order and at once: the order in which the router sees them
 /// gives the direction of its port numbers. `None` when there is no answer in time.
 pub async fn find(socket: &UdpSocket, servers: [SocketAddr; 2]) -> Option<Mapped> {
+    let servers = servers.map(|a| form_for(socket, a));
     let questions = [question(), question()];
     let mut seen: [Option<SocketAddr>; 2] = [None; 2];
     let mut buf = [0u8; 256];
