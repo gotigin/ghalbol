@@ -509,7 +509,10 @@ impl MatchEvent for App {
                 }
                 Err(e) => i18n::shown_error(&e),
             };
-            script_eval!(cx, { mod.state.identity_blurb = #(msg) });
+            script_eval!(cx, {
+                mod.state.identity_blurb = #(msg.clone())
+                ui.identity_blurb_lbl.set_text(#(msg))
+            });
         }
         if let Some(hide) = self.ui.check_box(cx, ids!(hide_address_switch)).changed(actions) {
             if let Err(e) = host::set_hide_address(&self.namespace, hide) {

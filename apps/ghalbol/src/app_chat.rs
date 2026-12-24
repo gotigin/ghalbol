@@ -1276,8 +1276,11 @@ impl App {
         #[cfg(not(target_os = "android"))]
         let (bio_on, bio_can) = (false, false);
         script_eval!(cx, {
-            mod.state.identity_blurb = #(blurb)
-            mod.state.identity_detail = #(detail)
+            mod.state.identity_blurb = #(blurb.clone())
+            mod.state.identity_detail = #(detail.clone())
+            // `text: state.…` is read once, when the pane is built.
+            ui.identity_blurb_lbl.set_text(#(blurb))
+            ui.identity_detail_lbl.set_text(#(detail))
             mod.state.self_line = #(self_line)
             ui.display_name_input.set_text(#(display))
             ui.biometric_enable_button.set_visible(#(!bio_on && bio_can))

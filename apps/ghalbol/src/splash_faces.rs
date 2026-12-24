@@ -107,6 +107,8 @@ script_mod! {
         draw_bg.color_hover: #DCE4F0
         draw_bg.color_down: #C5D0DE
         draw_bg.color_focus: #FFFFFF
+        // One even outline: the theme's second stop fades the bottom edge.
+        draw_bg.border_color_2: vec4(-1.0, -1.0, -1.0, -1.0)
         draw_bg.border_color: #C5D0DE
         draw_bg.border_color_hover: #C5D0DE
         draw_bg.border_color_down: #C5D0DE
@@ -132,6 +134,8 @@ script_mod! {
         draw_bg.color_hover: #0170D8
         draw_bg.color_down: #015CB5
         draw_bg.color_focus: #0183FB
+        // One even outline: the theme's second stop fades the bottom edge.
+        draw_bg.border_color_2: vec4(-1.0, -1.0, -1.0, -1.0)
         draw_bg.border_color: #015CB5
         draw_bg.border_color_hover: #015CB5
         draw_bg.border_color_down: #015CB5
@@ -157,6 +161,8 @@ script_mod! {
         draw_bg.color_hover: #FDECEA
         draw_bg.color_down: #F8D7D4
         draw_bg.color_focus: #FFFFFF
+        // One even outline: the theme's second stop fades the bottom edge.
+        draw_bg.border_color_2: vec4(-1.0, -1.0, -1.0, -1.0)
         draw_bg.border_color: #E8B4B0
         draw_bg.border_color_hover: #E8B4B0
         draw_bg.border_color_down: #E8B4B0
@@ -186,6 +192,15 @@ script_mod! {
         draw_text.max_lines: 4
         draw_text.text_overflow: Clip
     }
+    let StackStopBtn = Stop{
+        width: Fill
+        height: Fit
+        flow: Right{wrap: true}
+        align: Align{x: 0.5 y: 0.5}
+        label_walk: Walk{width: Fit, height: Fit, margin: Inset{left: 4. right: 4. top: 0. bottom: 0.}}
+        draw_text.max_lines: 4
+        draw_text.text_overflow: Clip
+    }
     let ActionStack = View{
         width: Fill
         height: Fit
@@ -197,7 +212,9 @@ script_mod! {
         width: Fill
         height: Fit
         padding: Inset{left: 20. right: 20. top: 16. bottom: 16.}
-        margin: Inset{left: 0. right: 0. top: 4. bottom: 4.}
+        margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
+        // Without wrap the label never reaches its second line and is cut with "…".
+        flow: Right{wrap: true}
         align: Align{x: 0 y: 0.5}
         label_walk: Walk{width: Fill, height: Fit, margin: Inset{left: 2. right: 2. top: 0. bottom: 0.}}
         draw_text.max_lines: 3
@@ -258,7 +275,7 @@ script_mod! {
     let Field = TextInput{
         width: Fill
         height: Fit
-        padding: Inset{left: 16. right: 16. top: 14. bottom: 14.}
+        padding: Inset{left: 16. right: 16. top: 13. bottom: 13.}
         margin: Inset{left: 0. right: 0. top: 0. bottom: 0.}
         draw_bg.border_size: 1.0
         draw_bg.border_radius: 22.0
@@ -267,6 +284,8 @@ script_mod! {
         draw_bg.color_focus: #FFFFFF
         draw_bg.color_down: #FFFFFF
         draw_bg.color_empty: #FFFFFF
+        // One even outline: the theme's second stop fades the bottom edge.
+        draw_bg.border_color_2: vec4(-1.0, -1.0, -1.0, -1.0)
         draw_bg.border_color: #C5D0DE
         draw_bg.border_color_hover: #8A9BB0
         draw_bg.border_color_focus: #0183FB
@@ -541,6 +560,15 @@ script_mod! {
         width: 22
         height: 22
         fit: ImageFit.Stretch
+        // 1.0 while its tab is selected: the marks are navy, and so is the
+        // selected tab, so they are lightened there (`paint_nav_tabs`).
+        draw_bg +: {
+            lit: instance(0.0)
+            pixel: fn() {
+                let color = self.get_color()
+                return Pal.premul(vec4(mix(color.xyz, vec3(1.0, 1.0, 1.0), self.lit * 0.85), color.w * self.opacity))
+            }
+        }
     }
     let NavMarkSlot = View{
         width: Fit
@@ -648,6 +676,7 @@ script_mod! {
         padding: Inset{left: 20. right: 20. top: 16. bottom: 16.}
         margin: Inset{left: 0. right: 0. top: 4. bottom: 4.}
         align: Align{x: 0 y: 0.5}
+        flow: Right{wrap: true}
         label_walk: Walk{width: Fill, height: Fit}
         draw_text.max_lines: 3
         draw_text.text_overflow: Ellipsis
@@ -695,6 +724,17 @@ script_mod! {
             scroll_bar_x.use_vertical_finger_scroll: true
         }
     }
+    // Title row of every hub column (rail brand, chat list, open room). One
+    // face with a fixed height, so the action strips under the titles start at
+    // the same y in columns that sit side by side.
+    let HeadRow = View{
+        width: Fill
+        height: 52
+        flow: Right
+        spacing: 10
+        padding: Inset{left: 16. right: 16. top: 0. bottom: 0.}
+        align: Align{y: 0.5}
+    }
     // Hub action strip — tall finger band; title above stays compact (no HScroll).
     let ActionBar = ScrollXView{
         show_bg: true
@@ -703,7 +743,7 @@ script_mod! {
         height: 96
         flow: Right
         spacing: 10
-        padding: Inset{left: 12. right: 12. top: 20. bottom: 20.}
+        padding: Inset{left: 16. right: 16. top: 20. bottom: 20.}
         align: Align{y: 0.5}
         scroll_bars: ScrollBars{
             show_scroll_x: true
@@ -712,13 +752,15 @@ script_mod! {
             scroll_bar_x.use_vertical_finger_scroll: true
         }
     }
-    // Compact toolbar chip — shorter than ActionBar/HScroll so gutters remain
-    // tappable for horizontal pan (full Quiet padding fills the strip).
+    // Compact toolbar chip. 44 tall like IconBtn, so labelled chips and round
+    // icons on one line share top, centre and bottom. The strip (96) stays
+    // taller, which leaves the band above and below for horizontal pan.
     // Named BarChip (not Chip) so it never clashes with RosterRow.side.chip
     // (the Unknown badge) in Splash property paths.
     let BarChip = Quiet{
-        height: Fit
-        padding: Inset{left: 12. right: 12. top: 6. bottom: 6.}
+        height: 44
+        padding: Inset{left: 12. right: 12. top: 0. bottom: 0.}
+        draw_bg.border_radius: 22.0
         draw_text.text_style.font_size: 12
         grab_key_focus: false
     }
@@ -731,6 +773,7 @@ script_mod! {
     mod.widgets.Stop = Stop
     mod.widgets.StackPrimaryBtn = StackPrimaryBtn
     mod.widgets.StackSecondaryBtn = StackSecondaryBtn
+    mod.widgets.StackStopBtn = StackStopBtn
     mod.widgets.ActionStack = ActionStack
     mod.widgets.HubDestBtn = HubDestBtn
     mod.widgets.Switch = Switch
@@ -753,6 +796,7 @@ script_mod! {
     mod.widgets.Bubble = Bubble
     mod.widgets.VScroll = VScroll
     mod.widgets.HScroll = HScroll
+    mod.widgets.HeadRow = HeadRow
     mod.widgets.ActionBar = ActionBar
     mod.widgets.BarChip = BarChip
 }

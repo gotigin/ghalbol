@@ -196,6 +196,8 @@ the bridge on WAN. The bridge carries media only until a direct path is up, or w
 A direct path is tried only when [both sides may show their address](TRANSPORT.md#who-may-see-this-devices-address);
 otherwise no `ice` signal is sent and the call stays on the bridge.
 
+Where the system has no IPv6, the call socket is an IPv4 one and direct IPv4 still works.
+
 Each side makes a new certificate for every attempt and names its fingerprint in the `ice` signal,
 which is signed with the identity key and sent inside the Noise session. The direct connection (TLS
 1.3) comes up only when **both** sides show exactly that certificate. Versions without this stay on

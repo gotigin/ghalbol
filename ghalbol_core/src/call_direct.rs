@@ -549,8 +549,8 @@ async fn punch(
     candidates: &[SocketAddr],
     connects: bool,
 ) -> Result<Option<(StdUdpSocket, SocketAddr)>, String> {
-    let mut candidates: Vec<_> =
-        candidates.iter().map(|a| crate::call_addr::form_for(&socket, *a)).collect();
+    let mut candidates: Vec<SocketAddr> =
+        candidates.iter().map(|c| crate::call_addr::sendable(&socket, *c)).collect();
     let started = Instant::now();
     let mut tick = tokio::time::interval(PROBE_INTERVAL);
     let mut buf = [0u8; 2048];
@@ -919,7 +919,7 @@ fn describe(mapped: Option<Mapped>) -> String {
     mapped.map_or_else(|| "unknown".into(), |m| format!("port step {}", m.step))
 }
 
-/// The peer's addresses in the form our socket sends to.
+/// The peer's addresses, IPv4 in its IPv6 form ([`crate::call_addr::sendable`]).
 fn usable_addrs(addrs: &[SocketAddr]) -> Vec<SocketAddr> {
     addrs
         .iter()
@@ -1004,10 +1004,7 @@ mod tests {
     }
 
     fn loopback(port: u16) -> Vec<SocketAddr> {
-        let plain = bind_socket().unwrap().local_addr().unwrap().is_ipv4();
-        let ip = Ipv4Addr::LOCALHOST;
-        let ip = if plain { ip.into() } else { ip.to_ipv6_mapped().into() };
-        vec![SocketAddr::new(ip, port)]
+        vec![SocketAddr::new(Ipv4Addr::LOCALHOST.to_ipv6_mapped().into(), port)]
     }
 
     /// `client_pin` / `server_pin`: what each side was told about the other; `None`: the truth.
@@ -1015,9 +1012,16 @@ mod tests {
         client_pin: Option<&str>,
         server_pin: Option<&str>,
     ) -> (Result<(Endpoint, Connection), String>, Result<(Endpoint, Connection), String>) {
+        pair_on([bind_socket().unwrap(), bind_socket().unwrap()], client_pin, server_pin).await
+    }
+
+    async fn pair_on(
+        sockets: [StdUdpSocket; 2],
+        client_pin: Option<&str>,
+        server_pin: Option<&str>,
+    ) -> (Result<(Endpoint, Connection), String>, Result<(Endpoint, Connection), String>) {
         let key = [7u8; 32];
-        let tokio_socket = || UdpSocket::from_std(bind_socket().unwrap()).unwrap();
-        let (a, b) = (tokio_socket(), tokio_socket());
+        let [a, b] = sockets.map(|s| UdpSocket::from_std(s).unwrap());
         let (pa, pb) = (a.local_addr().unwrap().port(), b.local_addr().unwrap().port());
         let ((ca, ka), (cb, kb)) = (make_cert().unwrap(), make_cert().unwrap());
         let pin_b = client_pin.map_or_else(|| fingerprint(&cb), str::to_string);
@@ -1046,6 +1050,21 @@ mod tests {
         assert_eq!(unpack_voice(&a.read_datagram().await.unwrap()), vec![b"voice".to_vec()]);
     }
 
+    /// The socket [`bind_socket`] falls back to where the system has no IPv6.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn connects_where_the_system_has_no_ipv6() {
+        let ipv4 = || {
+            let s = StdUdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0)).unwrap();
+            s.set_nonblocking(true).unwrap();
+            s
+        };
+        let (a, b) = pair_on([ipv4(), ipv4()], None, None).await;
+        let ((_ea, a), (_eb, b)) = (a.unwrap(), b.unwrap());
+        send_video(&a, b"frame").await.unwrap();
+        let got = b.accept_uni().await.unwrap().read_to_end(MAX_STREAM).await.unwrap();
+        assert_eq!(got, b"\x02frame");
+    }
+
     #[tokio::test(flavor = "multi_thread")]
     async fn wrong_certificate_is_refused() {
         assert!(pair(Some("00"), None).await.0.is_err());
@@ -1069,7 +1088,9 @@ mod tests {
     async fn a_connection_without_a_certificate_is_refused() {
         let ((ca, _), (cb, kb)) = (make_cert().unwrap(), make_cert().unwrap());
         let (a, b) = (bind_socket().unwrap(), bind_socket().unwrap());
-        let addr = loopback(b.local_addr().unwrap().port())[0];
+        let a = UdpSocket::from_std(a).unwrap();
+        let addr = crate::call_addr::sendable(&a, loopback(b.local_addr().unwrap().port())[0]);
+        let a = a.into_std().unwrap();
         let mut tls = rustls::ClientConfig::builder_with_provider(provider())
             .with_protocol_versions(&[&rustls::version::TLS13])
             .unwrap()

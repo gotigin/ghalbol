@@ -72,18 +72,23 @@ Shared Splash faces in `apps/ghalbol/src/splash_faces.rs` (registered on `mod.wi
 |--------|------|
 | Quiet alt / secondary | **Quiet** / **StackSecondaryBtn** |
 | Submit (one per form) | **Go** / **StackPrimaryBtn** |
-| Destroy | **Stop** |
+| Destroy | **Stop** / **StackStopBtn** (full width) |
 | Navigate elsewhere | **HubDestBtn** / **MenuRow** — never filled primary |
 | Multi-word CTA stack | **ActionStack** (`flow: Down`) |
 | Select peer (rail) | **RailTab** + **RailTabOn** Overlay |
 | Select peer (phone) | **NavChip** + **NavChipOn** Overlay |
 | Toolbar glyph | **IconBtn** / **IconGo** |
 | Compact ActionBar chip | **BarChip** |
+| Title row of a hub column | **HeadRow** |
 
 - Always `padding` **and** `label_walk.margin` so labels are never flush on the face edge. Full-width CTAs wrap + center — **no** `max_lines:1` + Ellipsis on translated buttons.
 - **Never** put a Fit CTA beside Fill fields in one `Right` row (Makepad has no flex-shrink — letters stack vertically). Fields in the row; CTAs in **ActionStack** under them.
 - **Never** `flow: Right{wrap: true}` with Fill children (hang / turtle spam).
 - **IconBtn / IconGo** — 44×44 Font Awesome toolbar controls. WorldFonts falls through to `makepad_widgets` FA; those fonts must be listed in `app_main!(… font_assets: …)` or Android shows boxes. **Never** `set_text` translated labels onto these glyphs.
+- **HeadRow** — the 52-tall title row of the rail, the chat list and the open room. Columns that sit side by side must build their header from the same parts (**HeadRow**, then a 96-tall strip, 16 px side gutter), so titles, chips and icons share one line. Separate paddings per column put **New chat** 9 px above the phone icon on a tablet. **BarChip** is 44 tall for the same reason: it matches **IconBtn**.
+- **Outlines** — `Quiet` / `Go` / `Stop` / `Field` set `draw_bg.border_color_2` to `vec4(-1.0, …)` (flat stroke). The Makepad theme's second stop otherwise fades the outline: an empty field had no bottom edge.
+- **NavMark** — navy marks on the navy selected tab are lightened by `lit` (`paint_nav_tabs`).
+- **HubDestBtn / MenuRow** need `flow: Right{wrap: true}`; without it `max_lines: 3` still cuts the label on line one.
 - **Field** — rounded inputs; caret `#0B1220`; selection band uses primary `#0183FB` alpha.
 - **Selectable** — read-only multiline `TextInput` for copyable body copy on Settings/sheets. **Do not** use Selectable in the chat log or as the room/hub title (it takes key focus and steals the IME). Chat bodies and titles use **`Label`** / **`TextBubble`**.
 - **Rail** ≥176px (220px when wide); left pad clears **NavMark** WebP overlays (`resources/nav/*.webp`). Each mark sits in a **`NavMarkSlot`** laid over its tab; the slot's padding and align place it. `abs_pos` is window space and put every mark outside its tab.
@@ -114,7 +119,7 @@ Hard clipping without scroll or ellipsis is a bug. Do not put a title and an act
 Makepad 2 does not give free scrolling. The shell fills that gap:
 
 - **`VScroll` (`ScrollYView`)** — roster list, chat transcript, Contacts/Invite/Settings peer bodies, sheet body (languages, log, long forms), unlock screen, call screen. Content never truncates off-screen.
-- **`HScroll` / `ActionBar` (`ScrollXView`)** — action strips that can overflow (hub actions, chat call/video/⋮, algo chips, call controls). **Height ~96px with top/bottom padding ~20** so Android has a clear finger band above/below the chips to pan — a Fit-to-chip strip, or a strip the same height as full `Quiet` buttons, leaves nowhere to drag (every touch hits a button). The call controls use full buttons, so `App::call_strip_pan` drags that strip even when the touch starts on a button, and cancels the press so the drag cannot mute or hang up. Hub labeled actions use compact **`BarChip`** (not full `Quiet`; do **not** name the class `Chip` — that clashes with `RosterRow.side.chip` Unknown badge). Chips/`IconBtn` stay `height: Fit` (or 44) and `align.y: 0.5` inside the taller strip. Hub title **"Ghal Bol"** stays a short static label (tight padding, no HScroll) — vertical space goes to the ActionBar, not the title. Uses `ScrollBars{…}` and `scroll_bar_x.use_vertical_finger_scroll: true` for mouse wheel. Never nest the strip beside a title in one `Right` row.
+- **`HScroll` / `ActionBar` (`ScrollXView`)** — action strips that can overflow (hub actions, chat call/video/⋮, algo chips, call controls). **Height ~96px with top/bottom padding ~20** so Android has a clear finger band above/below the chips to pan — a Fit-to-chip strip, or a strip the same height as full `Quiet` buttons, leaves nowhere to drag (every touch hits a button). `App::strip_pan` drags the strips in `STRIPS` (`app_shell.rs`: call controls, hub actions, bottom peers, algo chips) even when the touch starts on a button, and cancels the press so the drag cannot also click, mute or hang up. Add a new overflowing strip there. Hub labeled actions use compact **`BarChip`** (not full `Quiet`; do **not** name the class `Chip` — that clashes with `RosterRow.side.chip` Unknown badge). Chips/`IconBtn` stay `height: Fit` (or 44) and `align.y: 0.5` inside the taller strip. Hub title **"Ghal Bol"** stays a short static label (tight padding, no HScroll) — vertical space goes to the ActionBar, not the title. Uses `ScrollBars{…}` and `scroll_bar_x.use_vertical_finger_scroll: true` for mouse wheel. Never nest the strip beside a title in one `Right` row.
 - **Nesting rule:** fixed chrome (title bars, search, composer, sheet Back + primary action) stays **outside** the vertical scroller. Horizontal toolbars are **siblings**, not children, of vertical scrollers so list scroll does not fight toolbar pan.
 - **IME:** see **Android chrome** above — reflow, do not pan.
 
