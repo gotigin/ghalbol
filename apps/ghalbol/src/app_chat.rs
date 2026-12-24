@@ -440,7 +440,7 @@ impl App {
         if !self.history_suppress {
             self.hub_history.replace_top(self.hub_snapshot());
         }
-        self.page = "lang".into();
+        self.start_sheet_page(cx, "lang");
         let lang_title = i18n::tr("language");
         let lang_body = i18n::tr("language_body");
         let (lang_title_sync, lang_body_sync) = (lang_title.clone(), lang_body.clone());
@@ -475,6 +475,7 @@ impl App {
         }
         script_eval!(cx, { ui.sheet_copy.render() });
         self.sync_sheet_copy_text(cx, &lang_title_sync, &lang_body_sync);
+        self.show_copies_box(cx, "lang");
         // A tap on a language is the whole choice: no button of the page before stays.
         self.ui.widget(cx, ids!(sheet_action)).set_visible(cx, false);
         self.ui.widget(cx, ids!(invite_frame)).set_visible(cx, false);

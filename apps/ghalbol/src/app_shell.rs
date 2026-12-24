@@ -1391,6 +1391,14 @@ impl App {
         self.ui.widget(cx, ids!(sheet_view)).redraw(cx);
     }
 
+    /// Pages share one scroller: a short page after a long, scrolled one would look empty.
+    pub(crate) fn start_sheet_page(&mut self, cx: &mut Cx, page: &str) {
+        if self.page != page {
+            self.ui.view(cx, ids!(sheet_scroll)).set_scroll_pos(cx, dvec2(0.0, 0.0));
+        }
+        self.page = page.to_string();
+    }
+
     pub(crate) fn show_sheet(&mut self, cx: &mut Cx, page: &str, title: &str, body: String, action: &str) {
         if !self.history_suppress {
             // Pin hub/room under this sheet before page changes.
@@ -1399,11 +1407,7 @@ impl App {
         if self.page == "scan" && page != "scan" {
             self.end_qr_scan_ui();
         }
-        if self.page != page {
-            // Pages share one scroller: a short page after a long, scrolled one would look empty.
-            self.ui.view(cx, ids!(sheet_scroll)).set_scroll_pos(cx, dvec2(0.0, 0.0));
-        }
-        self.page = page.to_string();
+        self.start_sheet_page(cx, page);
         if page == "scan" {
             host::set_qr_scan_ui_active(true);
         }
@@ -1439,11 +1443,7 @@ impl App {
             ui.sheet_copy.render()
         });
         self.sync_sheet_copy_text(cx, &title_sync, &body_sync);
-<<<<<<< HEAD
         self.show_copies_box(cx, page);
-=======
-        self.ui.widget(cx, ids!(sheet_action)).set_visible(cx, true);
->>>>>>> origin/main
         self.ui.widget(cx, ids!(status_row)).set_visible(cx, false);
         self.ui.widget(cx, ids!(invite_frame)).set_visible(cx, show_invite);
         self.ui.widget(cx, ids!(scan_frame)).set_visible(cx, show_scan);
