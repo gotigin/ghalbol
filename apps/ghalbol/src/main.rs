@@ -401,6 +401,7 @@ impl App {
             // and the language also writes the restart notice's words for the Java receiver.
             self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);
             i18n::set_lang(&self.lang);
+            host::note_tapped_chat();
             if self.pending_invite.is_empty() {
                 if let Some(url) = host::take_view_invite() {
                     self.pending_invite = url;
@@ -525,6 +526,8 @@ impl App {
             Event::Background => host::set_app_visible(false),
             Event::Foreground | Event::Resume => {
                 host::set_app_visible(true);
+                host::note_tapped_chat();
+                self.look_at_microphone(cx);
                 if let Some(url) = host::take_view_invite() {
                     if self.session.is_some() && !self.ui_locked {
                         self.ask_to_join(cx, &url);

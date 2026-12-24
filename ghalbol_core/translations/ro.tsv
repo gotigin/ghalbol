@@ -390,3 +390,6 @@ notify_on	Ghal Bol este pornit — poți primi mesaje și apeluri
 
 # ——— First start ———
 first_start_note	Aplicația se pregătește. Acest lucru este necesar doar după instalare sau actualizare.
+
+# ——— Call without a microphone ———
+call_not_heard	Cealaltă persoană nu te aude. Atinge pentru a permite microfonul.

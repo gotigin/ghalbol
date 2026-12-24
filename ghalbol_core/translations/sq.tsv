@@ -412,3 +412,6 @@ notify_on	Ghal Bol është i ndezur — mund të marrësh mesazhe dhe thirrje
 
 # ——— First start ———
 first_start_note	Aplikacioni po përgatitet. Kjo nevojitet vetëm pas instalimit ose përditësimit.
+
+# ——— Call without a microphone ———
+call_not_heard	Personi tjetër nuk ju dëgjon. Prekni për të lejuar mikrofonin.

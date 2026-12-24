@@ -390,3 +390,6 @@ notify_on	Ghal Bol aktif — Anda dapat menerima pesan dan panggilan
 
 # ——— First start ———
 first_start_note	Aplikasi sedang disiapkan. Ini hanya diperlukan setelah pemasangan atau pembaruan.
+
+# ——— Call without a microphone ———
+call_not_heard	Lawan bicara tidak bisa mendengar Anda. Ketuk untuk mengizinkan mikrofon.

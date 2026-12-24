@@ -390,3 +390,6 @@ notify_on	Ghal Bol įjungta — galite gauti žinutes ir skambučius
 
 # ——— First start ———
 first_start_note	Programa ruošiama. To reikia tik po įdiegimo arba atnaujinimo.
+
+# ——— Call without a microphone ———
+call_not_heard	Kitas asmuo jūsų negirdi. Palieskite, kad leistumėte mikrofoną.

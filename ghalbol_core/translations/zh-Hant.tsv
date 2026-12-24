@@ -412,3 +412,6 @@ notify_on	Ghal Bol 已開啟 — 你可以接收訊息和來電
 
 # ——— First start ———
 first_start_note	正在準備應用程式。只有在安裝或更新後才需要。
+
+# ——— Call without a microphone ———
+call_not_heard	對方聽不到你的聲音。輕觸以允許使用麥克風。

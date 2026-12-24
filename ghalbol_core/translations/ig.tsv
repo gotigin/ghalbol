@@ -412,3 +412,6 @@ notify_on	Ghal Bol na-arụ ọrụ — ị nwere ike ịnata ozi na oku
 
 # ——— First start ———
 first_start_note	A na-akwadebe ngwa ahụ. A na-achọ nke a naanị mgbe etinyechara ma ọ bụ melitechara ya.
+
+# ——— Call without a microphone ———
+call_not_heard	Onye nke ọzọ anaghị anụ olu gị. Pịa ka i kwe ka e jiri maikrofon.

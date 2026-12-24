@@ -412,3 +412,6 @@ notify_on	Ghal Bol açıqdır — mesaj və zəng ala bilərsiniz
 
 # ——— First start ———
 first_start_note	Tətbiq hazırlanır. Bu, yalnız quraşdırmadan və ya yeniləmədən sonra lazımdır.
+
+# ——— Call without a microphone ———
+call_not_heard	Qarşı tərəf sizi eşitmir. Mikrofona icazə vermək üçün toxunun.

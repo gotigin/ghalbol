@@ -390,3 +390,6 @@ notify_on	Kveikt er á Ghal Bol — þú getur tekið á móti skilaboðum og s�
 
 # ——— First start ———
 first_start_note	Verið er að undirbúa forritið. Þess þarf aðeins eftir uppsetningu eða uppfærslu.
+
+# ——— Call without a microphone ———
+call_not_heard	Hinn aðilinn heyrir ekki í þér. Ýttu til að leyfa hljóðnemann.
