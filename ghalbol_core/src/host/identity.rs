@@ -35,10 +35,27 @@ pub fn default_app_namespace() -> String {
         })
 }
 
-/// Ask for camera, microphone and notices, whatever is not allowed yet.
-#[cfg(target_os = "android")]
-pub fn ask_android_permissions() {
-    crate::incoming_call_android::ask_permissions();
+/// Ask once per run for notices, if they are not allowed yet: calls and messages need them.
+pub fn ask_for_notices() {
+    #[cfg(target_os = "android")]
+    {
+        static ASKED: std::sync::Once = std::sync::Once::new();
+        ASKED.call_once(crate::incoming_call_android::ask_notices);
+    }
+}
+
+/// Ask for the microphone, the camera or both, if Android has not allowed them yet. True: a
+/// question is open, and its answer comes to the app as a permission result.
+pub fn ask_for_media(microphone: bool, camera: bool) -> bool {
+    #[cfg(target_os = "android")]
+    {
+        crate::incoming_call_android::ask_media(microphone, camera)
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        let _ = (microphone, camera);
+        false
+    }
 }
 
 /// Hand this process's Java VM and Activity to native audio, camera, and HTTPS.

@@ -387,3 +387,6 @@ problem_body	Deir an tuairisc cár theip ar an aip. Níl teachtaireachtaí, ainm
 
 # ——— Android: the notice of the background service ———
 notify_on	Tá Ghal Bol ar siúl — is féidir leat teachtaireachtaí agus glaonna a fháil
+
+# ——— First start ———
+first_start_note	Tá an aip á hullmhú. Ní gá é seo ach tar éis suiteála nó nuashonraithe.

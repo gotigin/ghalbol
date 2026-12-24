@@ -387,3 +387,6 @@ problem_body	ॲप खंय बंद पडलें तें अहवा�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol चालू आसा — तुमकां संदेश आनी कॉल मेळूं येतात
+
+# ——— First start ———
+first_start_note	ऍप तयार जाता. हें फकत इन्स्टॉल वा अपडेट केल्या उपरांत गरजेचें आसता.

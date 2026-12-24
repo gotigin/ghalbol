@@ -387,3 +387,6 @@ problem_body	رپورٹ بتاتی ہے کہ ایپ کہاں ناکام ہوئی
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol چالو ہے — آپ کو پیغامات اور کالیں مل سکتی ہیں
+
+# ——— First start ———
+first_start_note	ایپ تیار ہو رہی ہے۔ یہ صرف انسٹال یا اپ ڈیٹ کے بعد ضروری ہوتا ہے۔

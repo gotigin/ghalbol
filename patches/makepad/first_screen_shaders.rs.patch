@@ -1,0 +1,715 @@
+diff --git a/platform/src/os/linux/android/android.rs b/platform/src/os/linux/android/android.rs
+index e7d0b34a..9e1b8479 100644
+--- a/platform/src/os/linux/android/android.rs
++++ b/platform/src/os/linux/android/android.rs
+@@ -17,6 +17,7 @@
+     self::super::{
+         super::egl_sys::{self, LibEgl},
+         super::libc_sys,
++        super::shader_workers,
+         android_camera_player::AndroidCameraPlayer,
+         android_file_dialog,
+         android_jni::{self, *},
+@@ -462,6 +463,7 @@ fn hide_android_surface_cover_after_first_present_if_needed(&mut self) {
+             return;
+         }
+         self.os.hide_surface_cover_after_first_present = false;
++        self.os.first_start_shown = None;
+         unsafe {
+             android_jni::to_java_set_surface_cover_visible(false);
+         }
+@@ -1458,6 +1460,19 @@ pub(crate) fn handle_drawing(&mut self) {
+             || !self.new_next_frames.is_empty()
+             || self.demo_time_repaint
+         {
++            // The cover is still there: draw again once the shader threads have made what the
++            // first frame lacked. Later frames are shown with what is ready.
++            if let Some(workers) = shader_workers::get() {
++                if self.os.hide_surface_cover_after_first_present {
++                    if let Some((ready, count)) = workers.missing() {
++                        self.show_first_start_progress(ready, count);
++                        if ready < count {
++                            return;
++                        }
++                    }
++                }
++                workers.clear_missing();
++            }
+             let time_now = self.os.timers.time_now();
+             if !self.new_next_frames.is_empty() {
+                 self.call_next_frame_event(time_now);
+@@ -1486,6 +1501,22 @@ pub(crate) fn handle_drawing(&mut self) {
+         }
+     }
+ 
++    /// Say on the cover how far the first screen is.
++    fn show_first_start_progress(&mut self, ready: usize, count: usize) {
++        if self.os.first_start_shown != Some((ready, count)) {
++            self.os.first_start_shown = Some((ready, count));
++            unsafe {
++                android_jni::to_java_show_first_start_progress(ready as i32, count as i32);
++            }
++        }
++    }
++
++    /// The first screen lacks a part that the shader threads are working on.
++    fn first_frame_is_incomplete(&self) -> bool {
++        self.os.hide_surface_cover_after_first_present
++            && shader_workers::get().is_some_and(|workers| workers.missing().is_some())
++    }
++
+     pub(crate) fn compile_shaders_for_active_backend(&mut self) {
+         #[cfg(use_vulkan)]
+         {
+@@ -1591,6 +1622,9 @@ fn present_window_for_active_backend(&mut self) {
+ 
+         #[cfg(not(use_vulkan))]
+         unsafe {
++            if self.first_frame_is_incomplete() {
++                return;
++            }
+             if let Some(display) = &mut self.os.display {
+                 if display.is_surface_alive() {
+                     let swapped = (display.libegl.eglSwapBuffers.unwrap())(
+@@ -3386,6 +3420,7 @@ fn default() -> Self {
+             first_after_resize: true,
+             needs_first_draw: true,
+             hide_surface_cover_after_first_present: false,
++            first_start_shown: None,
+             refresh_surface_snapshot_after_first_present: true,
+             frame_time: 0,
+             display_size: dvec2(100., 100.),
+@@ -3512,6 +3547,7 @@ pub struct CxOs {
+     /// Tracks whether the Java-side surface cover overlay should remain visible
+     /// until the next successful present reaches the rebuilt Android surface.
+     pub hide_surface_cover_after_first_present: bool,
++    pub first_start_shown: Option<(usize, usize)>,
+     /// Tracks whether Java should refresh its cached `SurfaceView` snapshot
+     /// after the next successful present. This keeps the task snapshot path
+     /// from falling back to black when Android backgrounds/resumes the app
+diff --git a/platform/src/os/linux/android/android_jni.rs b/platform/src/os/linux/android/android_jni.rs
+index 460c0aed..f47c5308 100644
+--- a/platform/src/os/linux/android/android_jni.rs
++++ b/platform/src/os/linux/android/android_jni.rs
+@@ -1507,6 +1507,19 @@ pub unsafe fn to_java_move_task_to_back(env: *mut jni_sys::JNIEnv) {
+     ndk_utils::call_void_method!(env, get_activity(), "moveTaskToBackFromNative", "()V");
+ }
+ 
++/// The first screen needs programs that are still being compiled: say so on the cover.
++pub unsafe fn to_java_show_first_start_progress(ready: i32, count: i32) {
++    let env = attach_jni_env();
++    ndk_utils::call_void_method!(
++        env,
++        get_activity(),
++        "showFirstStartProgress",
++        "(II)V",
++        ready,
++        count
++    );
++}
++
+ pub unsafe fn to_java_switch_activity(env: *mut jni_sys::JNIEnv) {
+     ndk_utils::call_void_method!(env, get_activity(), "switchActivity", "()V");
+ }
+diff --git a/platform/src/os/linux/mod.rs b/platform/src/os/linux/mod.rs
+index 81af9bf9..d6be5bbe 100644
+--- a/platform/src/os/linux/mod.rs
++++ b/platform/src/os/linux/mod.rs
+@@ -46,6 +46,7 @@
+ pub mod libc_sys;
+ pub mod module_loader;
+ pub mod opengl;
++pub(crate) mod shader_workers;
+ #[cfg(use_vulkan)]
+ pub mod vulkan;
+ #[cfg(use_vulkan)]
+diff --git a/platform/src/os/linux/opengl.rs b/platform/src/os/linux/opengl.rs
+index ccb9ce90..b25a576e 100644
+--- a/platform/src/os/linux/opengl.rs
++++ b/platform/src/os/linux/opengl.rs
+@@ -1,5 +1,5 @@
+ use {
+-    self::super::gl_sys,
++    self::super::{gl_sys, shader_workers},
+     crate::{
+         cx::{Cx, OsType},
+         draw_list::DrawListId,
+@@ -28,7 +28,7 @@
+     gl_sys::LibGl,
+     std::{
+         ffi::{c_char, CStr},
+-        fs::{remove_file, File},
++        fs::{remove_file, rename, File},
+         io::prelude::*,
+         mem, ptr,
+         sync::Once,
+@@ -435,6 +435,9 @@ pub(crate) fn render_view(
+             self.demo_time_repaint = true;
+         }
+         self.render_view_inner(pass, list, zbias, step);
++        if let Some(workers) = shader_workers::get() {
++            workers.begin();
++        }
+         let serial = self.textures.1.serials.submit();
+         self.readback_pass_submitted(pass, serial);
+         // Complete the previous frame's fence and arm one for this frame. Without
+@@ -572,7 +575,8 @@ fn render_view_inner(
+                     // shader didnt compile somehow
+                     continue;
+                 }
+-                let shp = &mut self.draw_shaders.os_shaders[sh.os_shader_id.unwrap()];
++                let os_shader_id = sh.os_shader_id.unwrap();
++                let shp = &mut self.draw_shaders.os_shaders[os_shader_id];
+                 shp.ensure_gl_shader_sources(self.os.gl(), &self.os_type);
+                 shp.refresh_scope_uniforms(self.os.gl(), &sh.mapping);
+ 
+@@ -580,6 +584,7 @@ fn render_view_inner(
+ 
+                 shp.ensure_gl_shader_started(
+                     self.os.gl(),
++                    os_shader_id,
+                     shader_variant,
+                     &sh.mapping,
+                     &self.os_type,
+@@ -590,6 +595,9 @@ fn render_view_inner(
+                     .and_then(GlShaderState::as_ready)
+                 else {
+                     crate::trace!("gl.repaint", "shader not ready");
++                    if let Some(workers) = shader_workers::get() {
++                        workers.set_missing(os_shader_id);
++                    }
+                     self.demo_time_repaint = true;
+                     continue;
+                 };
+@@ -1423,6 +1431,16 @@ pub fn draw_pass_to_texture(
+ 
+     pub fn opengl_compile_shaders(&mut self) {
+         let compile_set = std::mem::take(&mut self.draw_shaders.compile_set);
++        #[cfg(not(any(linux_direct, target_env = "ohos", all(use_vulkan, not(target_os = "linux")))))]
++        {
++            #[cfg(target_os = "linux")]
++            let display = self.os.opengl_cx.as_ref();
++            #[cfg(target_os = "android")]
++            let display = self.os.display.as_ref();
++            if let Some(d) = display {
++                shader_workers::start(&d.libegl, d.egl_display, d.egl_config, &self.os_type);
++            }
++        }
+ 
+         for shader_index in compile_set {
+             let mapping = self.draw_shaders.shaders[shader_index].mapping.clone();
+@@ -1458,8 +1476,15 @@ pub fn opengl_compile_shaders(&mut self) {
+ 
+             if let Some(os_shader_id) = os_shader_id {
+                 let os_shader = &mut self.draw_shaders.os_shaders[os_shader_id];
++                if let Some(workers) = shader_workers::get() {
++                    // Loaded, or compiled first, by the first draw call that needs it. What is
++                    // in no cache yet is made ready for later, behind the current screen.
++                    os_shader.queue_for_later(self.os.gl(), os_shader_id, workers, &self.os_type);
++                    continue;
++                }
+                 os_shader.ensure_gl_shader_started(
+                     self.os.gl(),
++                    os_shader_id,
+                     SHADER_VARIANT_WINDOW,
+                     &mapping,
+                     &self.os_type,
+@@ -1575,13 +1600,15 @@ pub struct GlShaderUniforms {
+ pub enum GlShaderState {
+     Ready(GlShader),
+     Pending(PendingGlShader),
++    /// With the shader threads, under this id.
++    Queued(usize),
+ }
+ 
+ impl GlShaderState {
+     fn as_ready(&self) -> Option<&GlShader> {
+         match self {
+             Self::Ready(shader) => Some(shader),
+-            Self::Pending(_) => None,
++            Self::Pending(_) | Self::Queued(_) => None,
+         }
+     }
+ 
+@@ -1589,6 +1616,7 @@ fn free_resources(self, gl: &LibGl) {
+         match self {
+             Self::Ready(shader) => shader.free_resources(gl),
+             Self::Pending(shader) => shader.free_resources(gl),
++            Self::Queued(_) => {}
+         }
+     }
+ }
+@@ -1714,6 +1742,29 @@ fn supports_parallel_compile(gl: &LibGl) -> bool {
+         supported
+     }
+ 
++    /// Where `read_program_cache` looks for this program.
++    fn program_cache_file(vertex: &str, pixel: &str, os_type: &OsType) -> Option<String> {
++        let shader_hash = live_id!(shader).str_append(vertex).str_append(pixel);
++        let mut file = format!("{}/shader_{:08x}", os_type.get_cache_dir()?, shader_hash.0);
++        if let OsType::Android(params) = os_type {
++            file = format!(
++                "{file}_av{}_bn{}_kv{}",
++                params.android_version, params.build_number, params.kernel_version
++            );
++        }
++        Some(file + ".bin")
++    }
++
++    /// For a thread with a context of its own. An error is left to the drawing thread, which finds
++    /// no file, compiles once more and reports it.
++    pub(super) fn compile_into_cache(gl: &LibGl, vertex: &str, pixel: &str, os_type: &OsType) {
++        let pending = Self::start_pending_program_compile(gl, vertex, pixel, os_type);
++        if Self::opengl_has_shader_error(gl, false, pending.program as usize, "").is_none() {
++            Self::write_program_cache(gl, pending.program, vertex, pixel, os_type);
++        }
++        pending.free_resources(gl);
++    }
++
+     #[cfg(ohos_sim)]
+     fn read_program_cache(
+         _gl: &LibGl,
+@@ -1961,11 +2012,16 @@ fn write_program_cache(gl: &LibGl, program: u32, vertex: &str, pixel: &str, os_t
+                         filename = format!("{}.bin", filename);
+ 
+                         binary.resize(return_size as usize, 0u8);
+-                        match File::create(&filename) {
++                        // Under its own name only once it is whole: the app may be closed while
++                        // it is written.
++                        let unfinished = format!("{filename}.new");
++                        match File::create(&unfinished) {
+                             Ok(mut cache) => {
+                                 let res1 = cache.write_all(&binary_format.to_be_bytes());
+                                 let res2 = cache.write_all(&binary);
+-                                if res1.is_err() || res2.is_err() {
++                                let whole = res1.is_ok() && res2.is_ok();
++                                if !whole || rename(&unfinished, &filename).is_err() {
++                                    let _ = remove_file(&unfinished);
+                                     crate::error!(
+                                         "Failed to write shader binary to shader cache {filename}"
+                                     );
+@@ -2406,12 +2462,30 @@ fn ensure_gl_shader_sources(&mut self, gl: &LibGl, os_type: &OsType) {
+     fn ensure_gl_shader_started(
+         &mut self,
+         gl: &LibGl,
++        os_shader_id: usize,
+         shader_variant: usize,
+         mapping: &CxDrawShaderMapping,
+         os_type: &OsType,
+     ) {
+         self.ensure_gl_shader_sources(gl, os_type);
+         if self.gl_shader[shader_variant].is_none() {
++            if let (Some(workers), SHADER_VARIANT_WINDOW) = (shader_workers::get(), shader_variant)
++            {
++                let (vertex, pixel) = (&self.vertex[shader_variant], &self.pixel[shader_variant]);
++                if workers.is_done(os_shader_id) {
++                    if let Some(program) = GlShader::read_program_cache(gl, vertex, pixel, os_type)
++                    {
++                        self.gl_shader[shader_variant] = Some(GlShaderState::Ready(
++                            GlShader::build_from_program(gl, program, mapping),
++                        ));
++                        return;
++                    }
++                }
++                if workers.queue_now(os_shader_id, vertex, pixel) {
++                    self.gl_shader[shader_variant] = Some(GlShaderState::Queued(os_shader_id));
++                    return;
++                }
++            }
+             self.gl_shader[shader_variant] = Some(GlShader::begin_state(
+                 gl,
+                 &self.vertex[shader_variant],
+@@ -2429,6 +2503,19 @@ fn poll_gl_shader_ready(
+         mapping: &CxDrawShaderMapping,
+         os_type: &OsType,
+     ) {
++        if let Some(GlShaderState::Queued(id)) = self.gl_shader[shader_variant] {
++            if shader_workers::get().is_none_or(|workers| workers.is_done(id)) {
++                // From the cache, or compiled here if the threads couldn't.
++                self.gl_shader[shader_variant] = Some(GlShaderState::Ready(GlShader::new(
++                    gl,
++                    &self.vertex[shader_variant],
++                    &self.pixel[shader_variant],
++                    mapping,
++                    os_type,
++                )));
++            }
++            return;
++        }
+         // Check before taking: taking a Ready value here would drop a live
+         // pipeline on every frame and leave this variant permanently missing.
+         if !matches!(
+@@ -2458,6 +2545,26 @@ fn poll_gl_shader_ready(
+         )));
+     }
+ 
++    fn queue_for_later(
++        &mut self,
++        gl: &LibGl,
++        os_shader_id: usize,
++        workers: &'static shader_workers::ShaderWorkers,
++        os_type: &OsType,
++    ) {
++        self.ensure_gl_shader_sources(gl, os_type);
++        let (vertex, pixel) = (
++            &self.vertex[SHADER_VARIANT_WINDOW],
++            &self.pixel[SHADER_VARIANT_WINDOW],
++        );
++        if self.gl_shader[SHADER_VARIANT_WINDOW].is_none()
++            && GlShader::program_cache_file(vertex, pixel, os_type)
++                .is_some_and(|file| !std::path::Path::new(&file).exists())
++        {
++            workers.queue_for_later(os_shader_id, vertex, pixel);
++        }
++    }
++
+     pub fn is_window_gl_shader_ready(&self) -> bool {
+         self.gl_shader[SHADER_VARIANT_WINDOW]
+             .as_ref()
+diff --git a/platform/src/os/linux/shader_workers.rs b/platform/src/os/linux/shader_workers.rs
+new file mode 100644
+index 00000000..d25d5bfc
+--- /dev/null
++++ b/platform/src/os/linux/shader_workers.rs
+@@ -0,0 +1,341 @@
++//! GL programs are compiled on threads of their own, so that the first screen only waits for the
++//! programs it draws with and nothing later stops the app.
++//!
++//! Every thread has a context that shares nothing with the one that draws: a finished program
++//! travels as a file of the program cache. A driver that blocks a share group while it links can
++//! therefore not hold up the drawing thread, and a program that a thread can't make is compiled
++//! where it is needed, as without threads.
++
++use {
++    super::{
++        egl_sys::{self, LibEgl},
++        gl_sys::LibGl,
++        opengl::GlShader,
++    },
++    crate::cx::OsType,
++    std::{
++        collections::{HashMap, HashSet, VecDeque},
++        ffi::{CStr, CString},
++        sync::{Mutex, MutexGuard, OnceLock},
++    },
++};
++
++const EGL_EXTENSIONS: egl_sys::EGLint = 0x3055;
++
++struct Job {
++    id: usize,
++    vertex: String,
++    pixel: String,
++    /// The current screen can't be drawn without it.
++    wanted: bool,
++}
++
++#[derive(Default)]
++struct State {
++    queue: VecDeque<Job>,
++    /// By shader id: false while it waits or is compiled, true once a thread is done with it.
++    done: HashMap<usize, bool>,
++    threads: usize,
++    /// What the frame drawn last had to leave out.
++    missing: HashSet<usize>,
++    /// No thread could get a context of its own.
++    broken: bool,
++}
++
++impl State {
++    fn push(&mut self, id: usize, vertex: &str, pixel: &str, wanted: bool) {
++        if self.broken || self.done.contains_key(&id) {
++            return;
++        }
++        self.done.insert(id, false);
++        self.queue.push_back(Job {
++            id,
++            vertex: vertex.to_string(),
++            pixel: pixel.to_string(),
++            wanted,
++        });
++    }
++
++    fn give_up(&mut self) {
++        crate::warning!("No threads for the shaders, compiling on the main thread");
++        self.broken = true;
++        self.queue.clear();
++        self.done.values_mut().for_each(|done| *done = true);
++    }
++}
++
++/// What a thread needs to make its own context.
++#[derive(Clone)]
++struct Egl {
++    display: usize,
++    config: usize,
++    choose_config: egl_sys::PFNEGLCHOOSECONFIGPROC,
++    create_context: egl_sys::PFNEGLCREATECONTEXTPROC,
++    destroy_context: egl_sys::PFNEGLDESTROYCONTEXTPROC,
++    create_pbuffer: egl_sys::PFNEGLCREATEPBUFFERSURFACEPROC,
++    destroy_surface: egl_sys::PFNEGLDESTROYSURFACEPROC,
++    make_current: egl_sys::PFNEGLMAKECURRENTPROC,
++    get_proc_address: egl_sys::PFNEGLGETPROCADDRESSPROC,
++    surfaceless: bool,
++}
++
++pub struct ShaderWorkers {
++    egl: Egl,
++    os_type: OsType,
++    state: Mutex<State>,
++}
++
++static WORKERS: OnceLock<Option<ShaderWorkers>> = OnceLock::new();
++
++/// The threads, once `start` was called and only where they are used.
++pub fn get() -> Option<&'static ShaderWorkers> {
++    WORKERS.get()?.as_ref()
++}
++
++/// Called with the drawing context in place. Android always uses the threads. Desktop drivers keep
++/// a program cache of their own and are fast, so there it takes `MAKEPAD_SHADER_THREADS=1`.
++pub fn start(
++    libegl: &LibEgl,
++    display: egl_sys::EGLDisplay,
++    config: egl_sys::EGLConfig,
++    os_type: &OsType,
++) {
++    WORKERS.get_or_init(|| {
++        let wanted = cfg!(target_os = "android")
++            || std::env::var("MAKEPAD_SHADER_THREADS").is_ok_and(|v| v == "1");
++        if !wanted || os_type.get_cache_dir().is_none() {
++            return None;
++        }
++        let extensions = unsafe {
++            let text = (libegl.eglQueryString?)(display, EGL_EXTENSIONS);
++            if text.is_null() {
++                String::new()
++            } else {
++                CStr::from_ptr(text).to_string_lossy().into_owned()
++            }
++        };
++        Some(ShaderWorkers {
++            egl: Egl {
++                display: display as usize,
++                config: config as usize,
++                choose_config: libegl.eglChooseConfig,
++                create_context: libegl.eglCreateContext,
++                destroy_context: libegl.eglDestroyContext,
++                create_pbuffer: libegl.eglCreatePbufferSurface,
++                destroy_surface: libegl.eglDestroySurface,
++                make_current: libegl.eglMakeCurrent,
++                get_proc_address: libegl.eglGetProcAddress,
++                surfaceless: extensions
++                    .split_whitespace()
++                    .any(|name| name == "EGL_KHR_surfaceless_context"),
++            },
++            os_type: os_type.clone(),
++            state: Mutex::default(),
++        })
++    });
++}
++
++/// One core stays free for the app itself.
++fn max_threads() -> usize {
++    std::thread::available_parallelism()
++        .map_or(1, |n| n.get().saturating_sub(1))
++        .clamp(1, 4)
++}
++
++impl ShaderWorkers {
++    fn state(&self) -> MutexGuard<'_, State> {
++        self.state.lock().unwrap_or_else(|e| e.into_inner())
++    }
++
++    /// Compile this program once the current screen has what it needs (`begin`).
++    pub fn queue_for_later(&self, id: usize, vertex: &str, pixel: &str) {
++        self.state().push(id, vertex, pixel, false);
++    }
++
++    /// The current screen needs this program: compile it before the others.
++    /// False if there are no threads, the caller has to do it.
++    pub fn queue_now(&self, id: usize, vertex: &str, pixel: &str) -> bool {
++        let mut state = self.state();
++        if let Some(job) = state.queue.iter_mut().find(|job| job.id == id) {
++            job.wanted = true;
++        }
++        state.push(id, vertex, pixel, true);
++        !state.broken
++    }
++
++    /// Everything the current screen needs is known: start working.
++    pub fn begin(&'static self) {
++        let mut state = self.state();
++        while !state.broken && state.threads < max_threads().min(state.queue.len()) {
++            let spawned = std::thread::Builder::new()
++                .name("shaders".to_string())
++                .spawn(move || self.work());
++            if spawned.is_ok() {
++                state.threads += 1;
++            } else {
++                if state.threads == 0 {
++                    state.give_up();
++                }
++                return;
++            }
++        }
++    }
++
++    /// A draw call was left out because its program is not ready.
++    pub fn set_missing(&self, id: usize) {
++        self.state().missing.insert(id);
++    }
++
++    #[cfg(target_os = "android")]
++    pub fn clear_missing(&self) {
++        self.state().missing.clear();
++    }
++
++    /// How many of the programs that the last frame lacked are ready by now, and how many it
++    /// lacked. None if it was complete.
++    #[cfg(target_os = "android")]
++    pub fn missing(&self) -> Option<(usize, usize)> {
++        let state = self.state();
++        let ready = |id: &&usize| state.done.get(id).copied().unwrap_or(true);
++        let count = state.missing.len();
++        (count > 0).then(|| (state.missing.iter().filter(ready).count(), count))
++    }
++
++    /// True once no thread works on it any more: it is in the program cache, or it failed.
++    pub fn is_done(&self, id: usize) -> bool {
++        self.state().done.get(&id).copied().unwrap_or(true)
++    }
++
++    fn next_job(&self) -> Option<Job> {
++        let mut state = self.state();
++        let at = state.queue.iter().position(|job| job.wanted).unwrap_or(0);
++        let job = state.queue.remove(at);
++        if job.is_none() {
++            // Under the same lock as `queue`, so that no job is left without a thread.
++            state.threads -= 1;
++        }
++        job
++    }
++
++    fn work(&self) {
++        let Some(context) = Context::new(&self.egl) else {
++            let mut state = self.state();
++            state.threads -= 1;
++            if state.threads == 0 {
++                state.give_up();
++            }
++            return;
++        };
++        while let Some(job) = self.next_job() {
++            let start = std::time::Instant::now();
++            GlShader::compile_into_cache(&context.gl, &job.vertex, &job.pixel, &self.os_type);
++            crate::log!(
++                "Shader {} ({} + {} bytes) compiled in {} ms{}",
++                job.id,
++                job.vertex.len(),
++                job.pixel.len(),
++                start.elapsed().as_millis(),
++                if job.wanted { ", for this screen" } else { "" }
++            );
++            self.state().done.insert(job.id, true);
++            crate::os::linux::wake_ui_event_loop();
++        }
++    }
++}
++
++struct Context<'a> {
++    egl: &'a Egl,
++    context: egl_sys::EGLContext,
++    surface: egl_sys::EGLSurface,
++    gl: LibGl,
++}
++
++impl<'a> Context<'a> {
++    fn new(egl: &'a Egl) -> Option<Self> {
++        let display = egl.display as egl_sys::EGLDisplay;
++        let mut config = egl.config as egl_sys::EGLConfig;
++        let mut surface = egl_sys::EGL_NO_SURFACE;
++        unsafe {
++            if !egl.surfaceless {
++                let wanted = [
++                    egl_sys::EGL_SURFACE_TYPE,
++                    egl_sys::EGL_PBUFFER_BIT,
++                    egl_sys::EGL_RENDERABLE_TYPE,
++                    egl_sys::EGL_OPENGL_ES3_BIT_KHR,
++                    egl_sys::EGL_NONE,
++                ];
++                let mut found = 0;
++                if (egl.choose_config?)(display, wanted.as_ptr() as _, &mut config, 1, &mut found)
++                    == 0
++                    || found == 0
++                {
++                    return None;
++                }
++                let size = [
++                    egl_sys::EGL_WIDTH,
++                    1,
++                    egl_sys::EGL_HEIGHT,
++                    1,
++                    egl_sys::EGL_NONE,
++                ];
++                surface = (egl.create_pbuffer?)(display, config, size.as_ptr() as _);
++                if surface == egl_sys::EGL_NO_SURFACE {
++                    return None;
++                }
++            }
++            let version = [
++                egl_sys::EGL_CONTEXT_MAJOR_VERSION,
++                3,
++                egl_sys::EGL_NONE,
++            ];
++            let context = (egl.create_context?)(
++                display,
++                config,
++                egl_sys::EGL_NO_CONTEXT,
++                version.as_ptr() as _,
++            );
++            if !context.is_null()
++                && (egl.make_current?)(display, surface, surface, context) != 0
++            {
++                let get_proc_address = egl.get_proc_address?;
++                let gl = LibGl::try_load(|names| {
++                    names
++                        .iter()
++                        .filter_map(|name| CString::new(*name).ok())
++                        .map(|name| get_proc_address(name.as_ptr()))
++                        .find(|p| !p.is_null())
++                        .map_or(std::ptr::null(), |p| p as *const _)
++                });
++                if let Ok(gl) = gl {
++                    return Some(Self { egl, context, surface, gl });
++                }
++            }
++            release(egl, context, surface);
++        }
++        None
++    }
++}
++
++impl Drop for Context<'_> {
++    fn drop(&mut self) {
++        unsafe { release(self.egl, self.context, self.surface) };
++    }
++}
++
++unsafe fn release(egl: &Egl, context: egl_sys::EGLContext, surface: egl_sys::EGLSurface) {
++    let display = egl.display as egl_sys::EGLDisplay;
++    if let Some(make_current) = egl.make_current {
++        make_current(
++            display,
++            egl_sys::EGL_NO_SURFACE,
++            egl_sys::EGL_NO_SURFACE,
++            egl_sys::EGL_NO_CONTEXT,
++        );
++    }
++    if let (Some(destroy), false) = (egl.destroy_context, context.is_null()) {
++        destroy(display, context);
++    }
++    if let (Some(destroy), false) = (egl.destroy_surface, surface.is_null()) {
++        destroy(display, surface);
++    }
++}

@@ -21,6 +21,9 @@ script_mod! {
                 window.title: "Ghal Bol"
                 // Match Android launch chrome — avoid a long black GL clear before first paint.
                 pass +: {clear_color: #EEF2F8}
+                // Drawn only by Makepad without a window system. Its real program takes an old
+                // tablet 11 seconds to compile, while the first screen waits.
+                draw_cursor +: {pixel: fn() {return vec4(0.0, 0.0, 0.0, 0.0)}}
                 // Makepad dark theme draws caption glyphs with color_label_inner (near-white)
                 // on a transparent caption bar. Our clear is #EEF2F8, so min/max/close vanish
                 // under Wayland custom chrome. Force light bar + dark glyphs.

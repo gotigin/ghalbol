@@ -387,3 +387,6 @@ problem_body	Atskaite norāda, kur lietotne kļūdījās. Tajā nav ziņu, vārd
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ir ieslēgts — varat saņemt ziņas un zvanus
+
+# ——— First start ———
+first_start_note	Lietotne tiek sagatavota. Tas ir vajadzīgs tikai pēc instalēšanas vai atjaunināšanas.

@@ -409,3 +409,6 @@ problem_body	Hlásenie hovorí, kde aplikácia zlyhala. Neobsahuje správy, men�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol je zapnutý — môžete prijímať správy a hovory
+
+# ——— First start ———
+first_start_note	Aplikácia sa pripravuje. Je to potrebné len po inštalácii alebo aktualizácii.

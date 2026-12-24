@@ -409,3 +409,6 @@ problem_body	راپور وايي چې اپلیکېشن چېرته پاتې را�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol چالان دی — تاسو پیغامونه او زنګونه ترلاسه کولی شئ
+
+# ——— First start ———
+first_start_note	اپلیکېشن چمتو کېږي. دا یوازې له نصبولو یا تازه کولو وروسته اړین دی.

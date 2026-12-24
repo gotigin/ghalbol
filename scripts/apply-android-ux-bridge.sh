@@ -32,7 +32,11 @@ echo "Ghalbol Android UX bridge → $MAKEPAD_ROOT"
 # android_stale_show_ime: a keyboard closed with Back must not be raised again by a queued request.
 # text_input_focus_on_tap: a finger that scrolls from a text field must not open the keyboard.
 # check_box_change_on_tap: nor may one that scrolls from a switch change it.
-for name in mouse_back_button android_slug_msdf_first_paint android_back_and_shader_ghalbol_1f60033 android_stale_show_ime rtl_cluster_order_layouter text_input_focus_on_tap check_box_change_on_tap; do
+# first_screen_shaders: the first screen waits only for the GL programs it draws with; threads compile
+# them, and the others behind it. An old tablet took minutes for all of them.
+# android_text_without_curves: the text program leaves out drawing letters from their curves (loops for
+# up to 16 points per pixel), as on Linux. Android never uses it, and an old tablet compiled it for 45 s.
+for name in mouse_back_button android_slug_msdf_first_paint android_back_and_shader_ghalbol_1f60033 android_stale_show_ime first_screen_shaders android_text_without_curves rtl_cluster_order_layouter text_input_focus_on_tap check_box_change_on_tap; do
   p="$PATCHES/${name}.rs.patch"
   [[ -f "$p" ]] || continue
   if git -C "$MAKEPAD_ROOT" apply --reverse --check "$p" >/dev/null 2>&1; then
@@ -44,6 +48,12 @@ for name in mouse_back_button android_slug_msdf_first_paint android_back_and_sha
     echo "  warn: $name does not apply cleanly (may already be hand-ported)" >&2
   fi
 done
+
+# The Java part below calls for its Rust half.
+if [[ ! -f "$MAKEPAD_ROOT/platform/src/os/linux/shader_workers.rs" ]]; then
+  echo "error: first_screen_shaders.rs.patch is not in $MAKEPAD_ROOT. Delete that folder, run 'cargo fetch' and build again." >&2
+  exit 1
+fi
 
 JAVA="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadActivity.java"
 [[ -f "$JAVA" ]] || { echo "warn: MakepadActivity.java missing" >&2; exit 0; }
@@ -101,37 +111,18 @@ SHADER_DST="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/andro
 if [[ -f "$PATCHES/MakepadShaderCompileScreen.java" ]]; then
   cp "$PATCHES/MakepadShaderCompileScreen.java" "$SHADER_DST"
 fi
-RES_VALUES="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/res/values"
-mkdir -p "$RES_VALUES"
-for xml in makepad_shader_compile_colors.xml makepad_shader_compile_strings.xml; do
-  [[ -f "$PATCHES/$xml" ]] && cp "$PATCHES/$xml" "$RES_VALUES/$xml"
-done
 COMPILE_RS="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/compile.rs"
 if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'MakepadShaderCompileScreen.java' "$COMPILE_RS"; then
   sed -i 's|makepad_java_classes_dir.join("MakepadActivity.java"),|makepad_java_classes_dir.join("MakepadActivity.java"),\n        makepad_java_classes_dir.join("MakepadShaderCompileScreen.java"),|' "$COMPILE_RS"
   echo "  registered MakepadShaderCompileScreen.java"
 fi
 
-# Repair copies patched before 2026-12-24: the methods went in between onBackPressed and its
-# annotations, and javac refuses @Override on showShaderCompileScreen.
-if awk '
-    /^    @/ { note = 1; next }
-    /^    public void showShaderCompileScreen\(\)/ && note { bad = 1 }
-    NF { note = 0 }
-    END { exit !bad }
-  ' "$JAVA"; then
-  awk '
-    /^    @/ { held = held $0 "\n"; next }
-    /^    public void showShaderCompileScreen\(\)/ && held != "" { moved = held; held = ""; print; next }
-    index($0, "    public void onBackPressed()") == 1 && moved != "" { printf "%s", moved; moved = "" }
-    held != "" && NF == 0 { gap = gap "\n"; next }
-    { printf "%s%s", held, gap; held = ""; gap = ""; print }
-  ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
-  echo "  moved the annotations back to onBackPressed"
+# What the cover says while the first screen waits for its programs.
+if grep -qF 'showShaderCompileScreen' "$JAVA"; then
+  echo "error: $MAKEPAD_ROOT has older parts of the first start. Delete that folder, run 'cargo fetch' and build again." >&2
+  exit 1
 fi
-
-# Minimal showShaderCompileScreen if missing (full Kumkaj latch may need newer Activity)
-if ! grep -qF 'showShaderCompileScreen' "$JAVA"; then
+if ! grep -qF 'showFirstStartProgress' "$JAVA"; then
   # Fields beside the cover overlay, then the methods before onBackPressed.
   if ! grep -qF mIsCoverWaitingForFirstFrame "$JAVA" && grep -qF '    private FrameLayout mSurfaceCoverOverlay;' "$JAVA"; then
     sed -i 's|^    private FrameLayout mSurfaceCoverOverlay;$|    private FrameLayout mSurfaceCoverOverlay;\n    private boolean mIsCoverWaitingForFirstFrame = false;\n    private MakepadShaderCompileScreen mShaderCompileScreen;\n    private int mAppBackgroundColor = 0xFFF5F5F5;|' "$JAVA"
@@ -143,12 +134,15 @@ if ! grep -qF 'showShaderCompileScreen' "$JAVA"; then
       index($0, "    public void onBackPressed()") == 1 && !done { while ((getline l < snip) > 0) print l; done = 1 }
       { printf "%s", held; held = ""; print }
     ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
-    echo "  injected showShaderCompileScreen"
+    echo "  injected showFirstStartProgress"
   else
-    echo "  showShaderCompileScreen skip/present"
+    echo "  warn: showFirstStartProgress anchor missing"
   fi
 else
-  echo "  showShaderCompileScreen already present"
+  echo "  showFirstStartProgress already present"
+fi
+if ! grep -qF '            removeShaderCompileScreen();' "$JAVA"; then
+  sed -i 's|^    private void applySurfaceCoverVisibility(boolean visible) {$|&\n        if (!visible) {\n            removeShaderCompileScreen();\n        }|' "$JAVA"
 fi
 
 # Ensure cover starts visible for cold first frame when possible

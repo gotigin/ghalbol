@@ -387,3 +387,6 @@ problem_body	Звіт показує, де в застосунку стався 
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol увімкнено — ви можете отримувати повідомлення та дзвінки
+
+# ——— First start ———
+first_start_note	Застосунок готується до роботи. Це потрібно лише після встановлення або оновлення.

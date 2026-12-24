@@ -19,6 +19,16 @@ const ERROR_STAYS: Duration = Duration::from_secs(6);
 const ACCEPT_SETTLES: Duration = Duration::from_millis(800);
 const SLIDE_SECS: f64 = 0.2;
 
+/// What Android's question about the microphone or camera interrupted.
+pub(crate) enum AfterQuestion {
+    Dial { peer: String, video: bool },
+    /// The call that was tapped: another one may have come in meanwhile.
+    Accept { call_id: String },
+    CallCamera { call_id: String },
+    Scan,
+    VoiceNote,
+}
+
 /// The call screen's own state. A new call starts from the default.
 #[derive(Default)]
 pub(crate) struct CallScreen {
@@ -422,10 +432,16 @@ impl App {
             self.open_call(cx);
             return;
         }
+        if !self.ask_first(true, video, AfterQuestion::Dial { peer: peer.clone(), video }) {
+            self.dial_now(cx, &peer, video);
+        }
+    }
+
+    fn dial_now(&mut self, cx: &mut Cx, peer: &str, video: bool) {
         let dialed = if video {
-            host::start_video_call(&peer)
+            host::start_video_call(peer)
         } else {
-            host::start_voice_call(&peer)
+            host::start_voice_call(peer)
         };
         match dialed {
             // Open the call screen now, not at a later poll.
@@ -496,19 +512,19 @@ impl App {
         }
         if self.ui.call_button(cx, ids!(camera_button)).clicked(actions) {
             let view = &self.call.view;
-            let done = if view.video && view.camera_on {
-                host::set_call_camera_enabled(false)
-            } else {
-                // Also what turns a voice call into a video call.
-                host::add_call_video()
-            };
-            self.after_call_button(cx, done);
+            let call_id = view.call_id.clone();
+            if view.video && view.camera_on {
+                let done = host::set_call_camera_enabled(false);
+                self.after_call_button(cx, done);
+            } else if !self.ask_first(false, true, AfterQuestion::CallCamera { call_id }) {
+                self.call_camera_on(cx);
+            }
         }
         if self.ui.call_button(cx, ids!(accept_call_button)).clicked(actions) {
-            self.call.accepted = Some(Instant::now());
-            let done = host::accept_incoming_call();
-            self.after_call_button(cx, done);
-            self.refresh_call_line(cx);
+            let (video, call_id) = (self.call.view.video, self.call.view.call_id.clone());
+            if !self.ask_first(true, video, AfterQuestion::Accept { call_id }) {
+                self.accept_call(cx);
+            }
         }
         let settled = self.call.accepted.is_none_or(|at| at.elapsed() >= ACCEPT_SETTLES);
         if settled && self.ui.call_button(cx, ids!(end_call_button)).clicked(actions) {
@@ -516,6 +532,49 @@ impl App {
                 self.show_chat_error(cx, e);
             }
             self.refresh_call_line(cx);
+        }
+    }
+
+    fn accept_call(&mut self, cx: &mut Cx) {
+        self.call.accepted = Some(Instant::now());
+        let done = host::accept_incoming_call();
+        self.after_call_button(cx, done);
+        self.refresh_call_line(cx);
+    }
+
+    /// Also what turns a voice call into a video call.
+    fn call_camera_on(&mut self, cx: &mut Cx) {
+        let done = host::add_call_video();
+        self.after_call_button(cx, done);
+    }
+
+    /// True when Android is asking the person about the microphone or camera: `then` goes on
+    /// after the answer.
+    pub(crate) fn ask_first(&mut self, microphone: bool, camera: bool, then: AfterQuestion) -> bool {
+        if !host::ask_for_media(microphone, camera) {
+            return false;
+        }
+        self.after_question = Some(then);
+        true
+    }
+
+    /// Go on whatever was allowed: without a microphone or camera the call still brings the
+    /// other person's sound and picture, and a scan says that it has no camera.
+    pub(crate) fn question_answered(&mut self, cx: &mut Cx) {
+        self.read_call();
+        let same = |id: &str| self.call_open && self.call.view.call_id == id;
+        match self.after_question.take() {
+            Some(AfterQuestion::Dial { peer, video }) if !self.call_open => {
+                self.dial_now(cx, &peer, video)
+            }
+            Some(AfterQuestion::Accept { call_id }) if same(&call_id) => self.accept_call(cx),
+            Some(AfterQuestion::CallCamera { call_id }) if same(&call_id) => self.call_camera_on(cx),
+            Some(AfterQuestion::Scan) if self.page == "scan" => {
+                self.show_scan(cx, host::start_qr_scan())
+            }
+            // The call ended or the page was closed meanwhile. A voice note starts with a new
+            // press, because the finger has left the button.
+            _ => {}
         }
     }
 

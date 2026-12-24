@@ -214,34 +214,53 @@ public final class GhalbolCallActivity extends Activity {
 
     // ---- What the app may do ----
 
-    /**
-     * Ask for camera, microphone and notices in one go: Android drops a question that comes while
-     * another one is open. Without notices a call cannot show on a locked phone.
-     */
-    public static void askPermissions(final Activity activity) {
+    /** Notices, once somebody is signed in. Without them a call cannot show on a locked phone. */
+    public static void askNotices(final Activity activity) {
         activity.runOnUiThread(
                 new Runnable() {
                     @Override
                     public void run() {
-                        ArrayList<String> missing = new ArrayList<>();
-                        missing.add(Manifest.permission.CAMERA);
-                        missing.add(Manifest.permission.RECORD_AUDIO);
-                        if (Build.VERSION.SDK_INT >= 33) {
-                            missing.add("android.permission.POST_NOTIFICATIONS");
-                        }
-                        for (int i = missing.size() - 1; i >= 0; i--) {
-                            if (activity.checkSelfPermission(missing.get(i))
-                                    == PackageManager.PERMISSION_GRANTED) {
-                                missing.remove(i);
-                            }
-                        }
-                        if (!missing.isEmpty()) {
-                            activity.requestPermissions(missing.toArray(new String[0]), PERMISSION_REQUEST);
+                        String notices = "android.permission.POST_NOTIFICATIONS";
+                        if (Build.VERSION.SDK_INT >= 33 && !allowed(activity, notices)) {
+                            activity.requestPermissions(
+                                    new String[] {notices}, PERMISSION_REQUEST);
                         } else {
                             askForLockScreen(activity);
                         }
                     }
                 });
+    }
+
+    /**
+     * Ask for the microphone, the camera or both when they are first used, in one question: Android
+     * drops a question that comes while another one is open. False when there is nothing to ask;
+     * otherwise the answer comes to {@code onRequestPermissionsResult}, also when Android gives it
+     * without showing the question.
+     */
+    public static boolean askMedia(final Activity activity, boolean microphone, boolean camera) {
+        final ArrayList<String> missing = new ArrayList<>();
+        if (microphone && !allowed(activity, Manifest.permission.RECORD_AUDIO)) {
+            missing.add(Manifest.permission.RECORD_AUDIO);
+        }
+        if (camera && !allowed(activity, Manifest.permission.CAMERA)) {
+            missing.add(Manifest.permission.CAMERA);
+        }
+        if (missing.isEmpty()) {
+            return false;
+        }
+        activity.runOnUiThread(
+                new Runnable() {
+                    @Override
+                    public void run() {
+                        activity.requestPermissions(
+                                missing.toArray(new String[0]), PERMISSION_REQUEST);
+                    }
+                });
+        return true;
+    }
+
+    private static boolean allowed(Context context, String permission) {
+        return context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
     }
 
     /**
@@ -480,10 +499,12 @@ public final class GhalbolCallActivity extends Activity {
     private void accept() {
         stopRinging();
         if (!locked()) {
-            answerNow(true);
+            askThenAnswer();
             return;
         }
-        if (!"1".equals(mWords[7]) || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+        // Android shows its questions only on an unlocked phone.
+        boolean unlockFirst = video() || !allowed(this, Manifest.permission.RECORD_AUDIO);
+        if (!unlockFirst || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             answerNow(false);
             return;
         }
@@ -493,9 +514,28 @@ public final class GhalbolCallActivity extends Activity {
                 new KeyguardManager.KeyguardDismissCallback() {
                     @Override
                     public void onDismissSucceeded() {
-                        answerNow(true);
+                        askThenAnswer();
                     }
                 });
+    }
+
+    private boolean video() {
+        return "1".equals(mWords[7]);
+    }
+
+    private void askThenAnswer() {
+        if (!askMedia(this, true, video())) {
+            answerNow(true);
+        }
+    }
+
+    /** The call is answered whatever was allowed: hearing the other person needs no permission. */
+    @Override
+    public void onRequestPermissionsResult(int request, String[] names, int[] results) {
+        super.onRequestPermissionsResult(request, names, results);
+        if (request == PERMISSION_REQUEST) {
+            answerNow(true);
+        }
     }
 
     private void answerNow(final boolean openApp) {

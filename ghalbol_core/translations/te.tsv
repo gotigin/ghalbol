@@ -387,3 +387,6 @@ problem_body	యాప్ ఎక్కడ విఫలమైందో నివ�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ఆన్‌లో ఉంది — మీకు సందేశాలు, కాల్స్ వస్తాయి
+
+# ——— First start ———
+first_start_note	యాప్ సిద్ధమవుతోంది. ఇన్‌స్టాల్ లేదా అప్‌డేట్ చేసిన తర్వాత మాత్రమే ఇది అవసరం.

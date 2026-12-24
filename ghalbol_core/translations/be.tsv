@@ -387,3 +387,6 @@ problem_body	Справаздача паказвае, дзе ў праграме
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol працуе — вы можаце атрымліваць паведамленні і званкі
+
+# ——— First start ———
+first_start_note	Праграма рыхтуецца. Гэта патрэбна толькі пасля ўстаноўкі або абнаўлення.

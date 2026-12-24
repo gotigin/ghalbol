@@ -409,3 +409,6 @@ problem_body	Raporo ivuga aho porogaramu yananiriwe. Nta butumwa, amazina cyangw
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol irakora — ushobora kwakira ubutumwa n'amahamagara
+
+# ——— First start ———
+first_start_note	Porogaramu iri gutegurwa. Ibi bikenerwa gusa nyuma yo kuyishyiramo cyangwa kuyivugurura.

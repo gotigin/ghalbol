@@ -409,3 +409,6 @@ problem_body	Raport mówi, w którym miejscu aplikacja zawiodła. Nie zawiera wi
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol działa — możesz odbierać wiadomości i połączenia
+
+# ——— First start ———
+first_start_note	Przygotowywanie aplikacji. Jest to potrzebne tylko po instalacji lub aktualizacji.

@@ -387,3 +387,6 @@ problem_body	Skýrslan segir hvar forritið bilaði. Í henni eru engin skilabo�
 
 # ——— Android: the notice of the background service ———
 notify_on	Kveikt er á Ghal Bol — þú getur tekið á móti skilaboðum og símtölum
+
+# ——— First start ———
+first_start_note	Verið er að undirbúa forritið. Þess þarf aðeins eftir uppsetningu eða uppfærslu.

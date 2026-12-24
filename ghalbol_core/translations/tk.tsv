@@ -387,3 +387,6 @@ problem_body	Hasabat programmanyň nirede bozulandygyny aýdýar. Onda habar, at
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol açyk — habar we jaň alyp bilersiňiz
+
+# ——— First start ———
+first_start_note	Programma taýýarlanýar. Bu diňe gurnalandan ýa-da täzelenenden soň gerek.

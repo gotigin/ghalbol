@@ -409,3 +409,6 @@ problem_body	Die verslag sê waar die app misluk het. Dit bevat geen boodskappe,
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol is aan — jy kan boodskappe en oproepe ontvang
+
+# ——— First start ———
+first_start_note	Die app word gereed gemaak. Dit is net nodig ná installering of 'n opdatering.

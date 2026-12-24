@@ -409,3 +409,6 @@ problem_body	Hesabat tətbiqin harada xəta verdiyini göstərir. Orada mesaj, a
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol açıqdır — mesaj və zəng ala bilərsiniz
+
+# ——— First start ———
+first_start_note	Tətbiq hazırlanır. Bu, yalnız quraşdırmadan və ya yeniləmədən sonra lazımdır.

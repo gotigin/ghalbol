@@ -80,6 +80,8 @@ The phone UI is the same `ghalbol_app` binary, built by cargo-makepad. Package i
 
 `build_android_app.sh` builds its own cargo-makepad from the patched Makepad source into `target/cargo-makepad`: the tool lists the Java files it compiles by name, and one installed from the unpatched source leaves out ours (ringing, restart notice, fingerprint).
 
+It also deletes `target/android` whenever the patched Makepad source differs from the one of the last build: cargo does not see changes in a git dependency and would mix parts compiled before and after a patch. That build takes longer.
+
 Signing for Play uses cargo-makepad’s `--keystore` on `build-aab` (see `cargo makepad android --help`).
 
 **Version code:** Play already has the Flutter app up to version code 9 (1.0.1). `[package.metadata.makepad.android]` in `apps/ghalbol/Cargo.toml` is at **10 / 1.1.0**; bump it for every upload. The upload must be signed with the same Play upload key as the Flutter releases. On the first start after that update, `ghalbol_core/src/flutter_upgrade.rs` copies the account, settings, contacts and chats of the Flutter app from its `app_flutter/` folder into `files/` and compares the copies, so people keep them and sign in with the password they had. The old folder is deleted only after that sign-in, once every contact and message is in the encrypted stores. The test uses files that the real 1.0.1 wrote (`ghalbol_core/tests/data/flutter_1.0.1`).

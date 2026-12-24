@@ -409,3 +409,6 @@ problem_body	ሪፖርቱ መተግበሪያው የት እንደተበላሸ ይ
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol በርቷል — መልዕክቶችን እና ጥሪዎችን መቀበል ይችላሉ
+
+# ——— First start ———
+first_start_note	መተግበሪያው እየተዘጋጀ ነው። ይህ የሚያስፈልገው ከተጫነ ወይም ከተዘመነ በኋላ ብቻ ነው።

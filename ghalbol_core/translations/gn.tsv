@@ -409,3 +409,6 @@ problem_body	Ko marandu he'i moõpa ojavy pe app. Ndoguerekói marandu, téra ni
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol oikóhina — ikatu rehupyty marandu ha ñehenói
+
+# ——— First start ———
+first_start_note	Oñembosako'i hína pe aplicación. Kóva oñeikotevẽ oñemohenda térã oñembopyahu rire añoite.

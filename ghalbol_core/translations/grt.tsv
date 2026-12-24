@@ -409,3 +409,6 @@ problem_body	App bano gital ong·jahachim uko report agana. Iano katta, bimung a
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol on ong·enga — na·a katta aro callko man·gen
+
+# ——— First start ———
+first_start_note	App-ko tariaienga. Iako install ba update dakani ja·mano-san nanga.

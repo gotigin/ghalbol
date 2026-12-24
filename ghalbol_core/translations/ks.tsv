@@ -387,3 +387,6 @@ problem_body	رپورٹ چھِ وَنان زِ ایپ کتہِ گوو خراب۔
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol چھُ چالو — تُہۍ ہیٚکِو پیغام تہٕ کال حٲصِل کٔرِتھ
+
+# ——— First start ———
+first_start_note	ایپ چھِ تیار گژھان۔ یہِ چھُ صرف انسٹال یا اپ ڈیٹ کرنہٕ پتہٕ ضروری۔

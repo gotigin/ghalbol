@@ -409,3 +409,6 @@ problem_body	Poročilo pove, kje je aplikacija odpovedala. Ne vsebuje sporočil,
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol je vklopljen — lahko prejemate sporočila in klice
+
+# ——— First start ———
+first_start_note	Aplikacija se pripravlja. To je potrebno le po namestitvi ali posodobitvi.

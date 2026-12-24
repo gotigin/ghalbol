@@ -291,17 +291,34 @@ mod imp {
         })
     }
 
-    pub fn ask_permissions() -> Result<(), String> {
+    pub fn ask_notices() -> Result<(), String> {
         with_context(|env, context| {
             let page = app_class(env, context, CALL_PAGE)?;
             env.call_static_method(
                 &page,
-                jni_str!("askPermissions"),
+                jni_str!("askNotices"),
                 jni_sig!("(Landroid/app/Activity;)V"),
                 &[JValue::Object(context)],
             )?;
             Ok(())
         })
+    }
+
+    pub fn ask_media(microphone: bool, camera: bool) -> Result<bool, String> {
+        let mut asked = false;
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            asked = env
+                .call_static_method(
+                    &page,
+                    jni_str!("askMedia"),
+                    jni_sig!("(Landroid/app/Activity;ZZ)Z"),
+                    &[JValue::Object(context), JValue::Bool(microphone), JValue::Bool(camera)],
+                )?
+                .z()?;
+            Ok(())
+        })?;
+        Ok(asked)
     }
 
     pub fn cancel(id: i32) -> Result<(), String> {
@@ -902,10 +919,18 @@ pub fn hold_microphone(in_call: bool) {
 }
 
 #[cfg(target_os = "android")]
-pub fn ask_permissions() {
-    if let Err(e) = imp::ask_permissions() {
-        crate::flow_log::warn("app", format!("permissions: {e}"));
+pub fn ask_notices() {
+    if let Err(e) = imp::ask_notices() {
+        crate::flow_log::warn("app", format!("asking for notices: {e}"));
     }
+}
+
+#[cfg(target_os = "android")]
+pub fn ask_media(microphone: bool, camera: bool) -> bool {
+    imp::ask_media(microphone, camera).unwrap_or_else(|e| {
+        crate::flow_log::warn("app", format!("asking for microphone or camera: {e}"));
+        false
+    })
 }
 
 /// What `GhalbolCallActivity` (the call page over the lock screen) asks and does.
@@ -1053,6 +1078,7 @@ pub fn write_notice_texts() {
         "notify_update_title",
         "notify_update_body",
         "notify_on",
+        "first_start_note",
         "notify_unlock_to_receive",
         "biometric_prompt_title",
         "biometric_prompt_subtitle",

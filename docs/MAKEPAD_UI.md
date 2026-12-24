@@ -74,7 +74,14 @@ Rule: a gesture people know from other call apps does the same thing here. Anyth
 
 - `GhalbolCallActivity` (`patches/makepad/`, plain Android views) rings and, while the app is not on the screen, posts the notice. A dark or locked phone opens it as a page over the lock screen (`USE_FULL_SCREEN_INTENT`): name, Accept, Decline, then End, Mute and Speaker. **Never let the Makepad activity show over the lock screen**: it has the chats.
 - A voice call can be held without unlocking. A video call asks for the phone's unlock before it is answered. Once the phone is unlocked the page opens the app's call screen.
-- Camera, microphone and notices are asked for in one question at the first start: Android drops a question that comes while another is open. Android 14 can turn calls over the lock screen off for an app; then the app opens that settings page once.
+- **Permissions are asked for when they are first needed**, never at the start: the microphone at the first call or voice note, the camera at the first video call or scan, notices when the chats first open (`host::ask_for_media`, `host::ask_for_notices`). `App::ask_first` keeps what was tapped and goes on with it after the answer, also after a "no". The call page asks by itself; over the lock screen it first asks for the phone's unlock, because Android shows no question there. Android 14 can turn calls over the lock screen off for an app; then the app opens that settings page once.
+
+## First start on Android
+
+- The graphics driver compiles a program for every kind of thing the app draws, once per device: after an install, for the changed ones after an update, for all of them after an Android update. On an old tablet one takes seconds.
+- The first screen waits only for the programs it draws with. Threads compile them (`patches/makepad/first_screen_shaders.rs.patch`, up to four, one core stays free), and the others afterwards, behind the open app. A later screen that is opened before its programs are ready appears in parts.
+- While the first screen waits longer than 0.7 s, the cover shows `first_start_note` and a bar (`MakepadShaderCompileScreen.java`). Its language comes from `ghalbol_notice_texts.tsv`, so it is right on the very first start too.
+- The log has one line per program: `Shader 12 (7889 + 8425 bytes) compiled in 340 ms, for this screen`. **Loops are what an old driver finds hard**: the text program had some for a way of drawing letters that Android never uses, and one took 45 s (`patches/makepad/android_text_without_curves.rs.patch`). To see the threads work on Linux: `MAKEPAD_SHADER_THREADS=1`, with `XDG_CACHE_HOME` set to an empty folder and `MESA_SHADER_CACHE_DISABLE=true`.
 
 ## Android chrome (safe area + keyboard)
 

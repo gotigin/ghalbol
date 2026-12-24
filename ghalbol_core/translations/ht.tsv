@@ -409,3 +409,6 @@ problem_body	Rapò a di ki kote aplikasyon an te echwe. Li pa gen mesaj, non osw
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol limen — ou ka resevwa mesaj ak apèl
+
+# ——— First start ———
+first_start_note	Aplikasyon an ap prepare. Sa nesesè sèlman apre enstalasyon oswa mizajou.
