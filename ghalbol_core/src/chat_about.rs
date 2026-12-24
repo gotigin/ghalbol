@@ -64,9 +64,12 @@ impl About {
         Self::new(*kind, raw.get("id")?.as_str()?)
     }
 
+    pub(crate) fn kind_name(&self) -> &'static str {
+        KINDS.iter().find(|(k, _)| *k == self.kind).map_or("", |(_, n)| *n)
+    }
+
     pub(crate) fn to_json(&self) -> Value {
-        let name = KINDS.iter().find(|(k, _)| *k == self.kind).map_or("", |(_, n)| *n);
-        json!({ "kind": name, "id": self.id })
+        json!({ "kind": self.kind_name(), "id": self.id })
     }
 }
 
@@ -95,6 +98,8 @@ pub(crate) fn erase(line: &StoredChatLine, kind: &str) -> StoredChatLine {
     out.text = String::new();
     out.msg_kind = kind.to_string();
     out.about = None;
+    // Either half of the proof would let someone test what the text was.
+    out.proof = None;
     out.duration_ms = None;
     out.audio_path = None;
     out.file_name = None;
@@ -135,6 +140,8 @@ pub(crate) struct ShownLine {
     pub reply_to: Option<Quote>,
     pub my_reaction: String,
     pub their_reaction: String,
+    /// The text shown came without a signature from someone whose app already signs.
+    pub unsigned: bool,
 }
 
 pub(crate) struct Shown {
@@ -157,32 +164,44 @@ pub(crate) fn is_text(line: &StoredChatLine) -> bool {
     line.msg_kind.is_empty() || line.msg_kind == "text"
 }
 
+/// When the sender wrote a row; the row's own time can be that of a later upload.
+fn written_ms(line: &StoredChatLine) -> i64 {
+    line.proof.as_ref().map(|p| p.at_ms).or(line.created_at_ms).unwrap_or(0)
+}
+
 /// Put the newest of `edits` on their message and keep what it said before.
-fn with_edits(mut line: StoredChatLine, mut edits: Vec<StoredChatLine>) -> ShownLine {
+fn with_edits(
+    mut line: StoredChatLine,
+    mut edits: Vec<StoredChatLine>,
+    unsigned: &HashSet<String>,
+) -> ShownLine {
     if !is_text(&line) {
         edits.clear();
     }
     let mut earlier = Vec::new();
-    let mut at_ms = line.created_at_ms.unwrap_or(0);
+    let mut at_ms = written_ms(&line);
     let mut edited_ms = 0;
     let mut resend_id = line.message_id.clone().unwrap_or_default();
+    let mut shown_id = resend_id.clone();
     // Without the message itself its edits say nothing to the other side.
     let lost = line.delivery == "failed";
     // The sender's clock: a mailbox may hand them over in another order.
-    edits.sort_by_key(|e| e.created_at_ms);
+    edits.sort_by_key(written_ms);
     for edit in edits {
-        let written = edit.created_at_ms.unwrap_or(0);
+        let written = written_ms(&edit);
         // The same text again is an edit that was resent.
         if edit.text != line.text {
             let text = std::mem::replace(&mut line.text, edit.text);
             earlier.push(Version { text, at_ms });
             (at_ms, edited_ms) = (written, written);
+            shown_id = edit.message_id.clone().unwrap_or_default();
         }
         if line.outgoing && !lost {
             line.delivery = edit.delivery;
             resend_id = edit.message_id.unwrap_or_default();
         }
     }
+    let unsigned = !line.outgoing && line.msg_kind != DELETED && unsigned.contains(&shown_id);
     ShownLine {
         line,
         earlier,
@@ -191,6 +210,7 @@ fn with_edits(mut line: StoredChatLine, mut edits: Vec<StoredChatLine>) -> Shown
         reply_to: None,
         my_reaction: String::new(),
         their_reaction: String::new(),
+        unsigned,
     }
 }
 
@@ -200,7 +220,17 @@ pub(crate) fn shown(rows: Vec<StoredChatLine>) -> Shown {
     let mut edits: HashMap<(String, bool), Vec<StoredChatLine>> = HashMap::new();
     let mut pinned_id: Option<String> = None;
     let mut messages = Vec::new();
+    // Older apps send no signature. Once somebody's app has sent one, a message without is marked.
+    let mut they_sign = false;
+    let mut unsigned: HashSet<String> = HashSet::new();
     for row in rows {
+        if !row.outgoing {
+            they_sign |= row.proof.is_some();
+            let sent = is_text(&row) || matches!(row.msg_kind.as_str(), "voice" | "attachment_offer");
+            if they_sign && row.proof.is_none() && sent {
+                unsigned.extend(row.message_id.clone());
+            }
+        }
         match row.about.as_ref() {
             Some(a) if a.kind == AboutKind::React => {
                 if row.text.len() <= MAX_REACTION_BYTES {
@@ -228,7 +258,7 @@ pub(crate) fn shown(rows: Vec<StoredChatLine>) -> Shown {
         .into_iter()
         .map(|line| {
             let key = (line.message_id.clone().unwrap_or_default(), line.outgoing);
-            with_edits(line, edits.remove(&key).unwrap_or_default())
+            with_edits(line, edits.remove(&key).unwrap_or_default(), &unsigned)
         })
         .collect();
     let quotes: HashMap<String, Quote> = {
@@ -390,6 +420,45 @@ mod tests {
         let texts: Vec<&str> = all.lines.iter().map(|l| l.line.text.as_str()).collect();
         assert_eq!(texts, ["mine", "Voice"]);
         assert!(all.lines.iter().all(|l| l.earlier.is_empty()));
+    }
+
+    fn signed(mut line: StoredChatLine) -> StoredChatLine {
+        let at_ms = line.created_at_ms.unwrap_or(0);
+        line.proof = Some(crate::message_proof::Proof { at_ms, signature_hex: "00".into(), content_sha256: None });
+        line
+    }
+
+    #[test]
+    fn unsigned_message_is_marked_once_their_app_signs() {
+        let all = shown(vec![
+            row("m1", false, "from an old version", None),
+            signed(row("m2", false, "signed", None)),
+            row("m3", false, "unsigned", None),
+            row("m4", true, "ours", None),
+            signed(edit("e1", false, "signed now", "m3", 20, "pending")),
+            row("m5", false, "first", None),
+        ]);
+        let marks = |all: &Shown| all.lines.iter().map(|l| l.unsigned).collect::<Vec<_>>();
+        assert_eq!(marks(&all), [false, false, false, false, true]);
+        let all = shown(vec![
+            signed(row("m1", false, "signed", None)),
+            edit("e1", false, "unsigned", "m1", 20, "pending"),
+            erase(&row("m2", false, "gone", None), DELETED),
+        ]);
+        assert_eq!(marks(&all), [true, false]);
+    }
+
+    #[test]
+    fn edits_go_by_the_time_that_is_signed() {
+        // Sent again much later than it was written.
+        let mut late = signed(edit("e1", false, "at one", "m1", 20, "pending"));
+        late.created_at_ms = Some(500);
+        let all = shown(vec![
+            row("m1", false, "at noon", None),
+            signed(edit("e2", false, "at two", "m1", 30, "pending")),
+            late,
+        ]);
+        assert_eq!((all.lines[0].line.text.as_str(), all.lines[0].edited_ms), ("at two", 30));
     }
 
     #[test]

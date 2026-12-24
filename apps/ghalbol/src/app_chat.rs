@@ -1127,6 +1127,9 @@ impl App {
                 earlier = earlier_of(&self.lang, &line);
                 let written = day_and_clock(&self.lang, line.at_ms, line.edited_ms);
                 bubble.caption = format!("{} · {written}", i18n::tr("edited"));
+                if line.unsigned {
+                    bubble.caption = format!("{} · {}", i18n::tr("not_signed"), bubble.caption);
+                }
             }
             let reactions = reactions_of(&line);
             self.chat_rows.push(crate::app_message::Row::new(&line, !day.is_empty(), !reactions.is_empty()));

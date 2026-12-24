@@ -8,6 +8,7 @@ use serde_json::Value;
 use x25519_dalek::StaticSecret;
 
 use crate::chat_about::About;
+use crate::message_proof::{Content, Proof, sha256_hex};
 use crate::identity::same_contact_identity;
 use crate::identity_sign::verify_identity_signature;
 use crate::keystore_v1::DecryptedIdentity;
@@ -112,6 +113,7 @@ pub struct ParsedText {
     pub created_at_ms: i64,
     pub text: String,
     pub about: Option<About>,
+    pub proof: Option<Proof>,
 }
 
 #[derive(Clone, Debug)]
@@ -121,6 +123,7 @@ pub struct ParsedVoice {
     pub created_at_ms: i64,
     pub duration_ms: u32,
     pub opus_blob: Vec<u8>,
+    pub proof: Option<Proof>,
 }
 
 #[derive(Clone, Debug)]
@@ -137,6 +140,7 @@ pub struct ParsedAttachmentOffer {
     pub expires_at_ms: i64,
     /// Set when the sealed DM carries the file (mailbox / LAN inline). Empty → LAN mux fetch.
     pub file_plain: Option<Vec<u8>>,
+    pub proof: Option<Proof>,
 }
 
 #[derive(Clone, Debug)]
@@ -212,6 +216,8 @@ pub fn build_text_envelope(
     let recipient_wire = normalize_contact_identity_wire(recipient_identity_wire)?;
     let inner = crate::chat_about::text_inner(text, about);
     let inner_bytes = serde_json::to_vec(&inner).map_err(|e| format!("inner json: {e}"))?;
+    let proof = Proof::sign(sender, &recipient_wire, id, created_at_ms, &Content::text(text, about))?;
+    let inner_bytes = proof.add_to(inner_bytes)?;
     let sealed = seal_dm_ciphertext_outbound(sender, &recipient_wire, &inner_bytes, transport)?;
     let mut env = MsgEnvelope {
         wire_share: MSG_SHARE.to_string(),
@@ -244,7 +250,9 @@ pub fn build_voice_envelope(
     let sender_hex = sender.identity_wire();
     let recipient_wire = normalize_contact_identity_wire(recipient_identity_wire)?;
     let inner = crate::voice_msg_v1::build_voice_inner(duration_ms, opus_blob)?;
-    let inner_bytes = inner.to_json_bytes()?;
+    let sound = Content::Voice { sha256: &sha256_hex(opus_blob), duration_ms };
+    let proof = Proof::sign(sender, &recipient_wire, id, created_at_ms, &sound)?;
+    let inner_bytes = proof.add_to(inner.to_json_bytes()?)?;
     let sealed = seal_dm_ciphertext_outbound(sender, &recipient_wire, &inner_bytes, transport)?;
     let mut env = MsgEnvelope {
         wire_share: MSG_SHARE.to_string(),
@@ -276,6 +284,8 @@ pub fn build_attachment_offer_envelope(
     let sender_hex = sender.identity_wire();
     let recipient_wire = normalize_contact_identity_wire(recipient_identity_wire)?;
     let inner_bytes = serde_json::to_vec(offer).map_err(|e| format!("offer json: {e}"))?;
+    let proof = Proof::sign(sender, &recipient_wire, id, created_at_ms, &Content::file_of(offer))?;
+    let inner_bytes = proof.add_to(inner_bytes)?;
     let sealed = seal_dm_ciphertext_outbound(sender, &recipient_wire, &inner_bytes, transport)?;
     let mut env = MsgEnvelope {
         wire_share: MSG_SHARE.to_string(),
@@ -408,6 +418,9 @@ pub fn parse_envelope_with_transport(
     if !envelope_recipient_ok(env, &local.identity_wire()) {
         return Err("envelope not addressed to this identity".to_string());
     }
+    let of_inbound = |inner: &Value, content: &Content<'_>| {
+        Proof::of_inbound(inner, &env.sender_public_key_hex, &local.identity_wire(), &env.id, content)
+    };
     match env.kind {
         MsgKind::Text => {
             if env.ciphertext_hex.is_empty() {
@@ -427,12 +440,14 @@ pub fn parse_envelope_with_transport(
                 .and_then(|t| t.as_str())
                 .ok_or_else(|| "inner json missing text".to_string())?
                 .to_string();
+            let proof = of_inbound(&v, &Content::text_of(&v, &text))?;
             Ok(ParsedMsg::Text(ParsedText {
                 id: env.id.clone(),
                 sender_public_key_hex: env.sender_public_key_hex.trim().to_string(),
                 created_at_ms: env.created_at_ms,
                 text,
                 about: crate::chat_about::about_of(&v),
+                proof,
             }))
         }
         MsgKind::Voice => {
@@ -448,12 +463,18 @@ pub fn parse_envelope_with_transport(
                 &local.identity_wire(),
             )?;
             let inner = crate::voice_msg_v1::VoiceInner::from_json_bytes(&plain)?;
+            let opus_blob = inner.opus_bytes()?;
+            let v: Value =
+                serde_json::from_slice(&plain).map_err(|e| format!("inner json: {e}"))?;
+            let sha256 = sha256_hex(&opus_blob);
+            let proof = of_inbound(&v, &Content::Voice { sha256: &sha256, duration_ms: inner.duration_ms })?;
             Ok(ParsedMsg::Voice(ParsedVoice {
                 id: env.id.clone(),
                 sender_public_key_hex: env.sender_public_key_hex.trim().to_string(),
                 created_at_ms: env.created_at_ms,
                 duration_ms: inner.duration_ms,
-                opus_blob: inner.opus_bytes()?,
+                opus_blob,
+                proof,
             }))
         }
         MsgKind::AttachmentOffer => {
@@ -471,6 +492,7 @@ pub fn parse_envelope_with_transport(
             )?;
             let v: Value =
                 serde_json::from_slice(&plain).map_err(|e| format!("offer json: {e}"))?;
+            let proof = of_inbound(&v, &Content::file_of(&v))?;
             if crate::attach_v1::AttachmentInner::is_mailbox_payload(&v) {
                 let inner = crate::attach_v1::AttachmentInner::from_json_bytes(&plain)?;
                 let file_plain = inner.file_bytes()?;
@@ -486,6 +508,7 @@ pub fn parse_envelope_with_transport(
                     content_key_b64: String::new(),
                     expires_at_ms: 0,
                     file_plain: Some(file_plain),
+                    proof,
                 }));
             }
             Ok(ParsedMsg::AttachmentOffer(ParsedAttachmentOffer {
@@ -523,6 +546,7 @@ pub fn parse_envelope_with_transport(
                     .to_string(),
                 expires_at_ms: v.get("expires_at_ms").and_then(|x| x.as_i64()).unwrap_or(0),
                 file_plain: None,
+                proof,
             }))
         }
         MsgKind::AvailabilityStatus => {
