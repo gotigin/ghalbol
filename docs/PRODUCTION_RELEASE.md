@@ -74,6 +74,8 @@ The phone UI is the same `ghalbol_app` binary, built by cargo-makepad. Package i
 ./scripts/build_android_app.sh --aab      # Play App Bundle
 ```
 
+`build_android_app.sh` builds its own cargo-makepad from the patched Makepad source into `target/cargo-makepad`: the tool lists the Java files it compiles by name, and one installed from the unpatched source leaves out ours (ringing, restart notice, fingerprint).
+
 Signing for Play uses cargo-makepad’s `--keystore` on `build-aab` (see `cargo makepad android --help`).
 
 **Version code:** Play already has the Flutter app up to version code 9 (1.0.1). `[package.metadata.makepad.android]` in `apps/ghalbol/Cargo.toml` is at **10 / 1.1.0**; bump it for every upload. The upload must be signed with the same Play upload key as the Flutter releases.

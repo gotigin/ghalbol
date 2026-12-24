@@ -55,12 +55,24 @@ if [[ ! -f "$ENV_FILE" ]]; then
   exit 1
 fi
 
-if ! command -v cargo-makepad >/dev/null 2>&1; then
-  cargo install --git https://github.com/makepad/makepad --rev "$REV" cargo-makepad --locked
-fi
-
 # Soft Back → moveTaskToBack, cold-start compile cover, mouse-back / MSDF patches.
+MAKEPAD_SRC="$(ls -d "${CARGO_HOME:-$HOME/.cargo}"/git/checkouts/makepad-*/"${REV:0:7}" 2>/dev/null | head -1 || true)"
+if [[ -z "$MAKEPAD_SRC" ]]; then
+  cargo fetch
+  MAKEPAD_SRC="$(ls -d "${CARGO_HOME:-$HOME/.cargo}"/git/checkouts/makepad-*/"${REV:0:7}" | head -1)"
+fi
 "$ROOT/scripts/apply-android-ux-bridge.sh" || true
+
+# cargo-makepad knows the Java files it compiles by name, so a tool installed before the step above
+# leaves ours out without a word: no ringing, no restart notice, no fingerprint. Build our own from
+# the patched source; the one in ~/.cargo/bin may serve other projects.
+TOOL_DIR="$ROOT/target/cargo-makepad"
+if [[ ! -x "$TOOL_DIR/bin/cargo-makepad" ]] \
+  || [[ "$MAKEPAD_SRC/tools/cargo_makepad/src/android/compile.rs" -nt "$TOOL_DIR/bin/cargo-makepad" ]]; then
+  CARGO_TARGET_DIR="$TOOL_DIR/target" cargo install --force --locked \
+    --path "$MAKEPAD_SRC/tools/cargo_makepad" --root "$TOOL_DIR"
+fi
+export PATH="$TOOL_DIR/bin:$PATH"
 
 # Stripped (default) NDK lacks cmake toolchain files; aws-lc-sys needs --full-ndk.
 if [[ ! -f "$NDK_DIR/source.properties" || ! -f "$NDK_DIR/build/cmake/android.toolchain.cmake" ]]; then
