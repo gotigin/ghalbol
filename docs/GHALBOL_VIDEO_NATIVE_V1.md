@@ -130,7 +130,7 @@ native connect/QUIC connection. Two phases, same as voice's Option A → Option 
 - **Phase-1 transport — native connect substream `/ghalbol/call-video/1.0.0`** — a third
   protocol on the same native connection (`connect/`), opened/accepted exactly
   like `/ghalbol/call/1.0.0` (CALL_STREAM_PROTOCOL): each side **opens TX** and
-  **accepts RX**, first message is a `{"call_id"}` header (with `"receive_only": true` from a side that only watches, so it does not count as a camera that is on), then length-prefixed sealed
+  **accepts RX**, first message is a `{"call_id"}` header (with `"receive_only": true` from a side that only watches, so it does not count as a camera that is on; a header repeated after a lost connection carries the present camera state), then length-prefixed sealed
   packets. Register in a `SessionState::call_video` map keyed by `call_id` (parallel to
   `call_media`), peer-verified inbound. Keeps a large I-frame off the audio + DM streams
   (no HOL blocking of a 20 ms voice packet or an ack); audio + DM behaviour untouched.

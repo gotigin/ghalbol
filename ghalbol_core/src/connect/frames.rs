@@ -801,6 +801,16 @@ struct CallStreamHeader {
     receive_only: bool,
 }
 
+/// Built anew for every send, so a header repeated after a lost connection tells the camera's
+/// present state, not the one the session began with.
+fn video_stream_header(call_id: &str, controls: &crate::call_video::VideoControls) -> Vec<u8> {
+    serde_json::to_vec(&CallStreamHeader {
+        call_id: call_id.to_string(),
+        receive_only: controls.is_camera_off(),
+    })
+    .unwrap_or_default()
+}
+
 async fn handle_call_media_payload(payload: &[u8], ctx: &WireDispatchCtx, video: bool) {
     const MAX_CALL_MEDIA_HEADER_JSON: usize = 4 * 1024;
     if payload.len() <= MAX_CALL_MEDIA_HEADER_JSON {
@@ -1112,7 +1122,8 @@ pub(crate) struct CallMediaPumpOutcome {
 /// callee polls its pending list): a packet with no session to go to, before any packet has been
 /// delivered, is dropped — never a reason to end the call's media.
 ///
-/// `header` is the stream header. `header_on_wire` is true when the current connect session
+/// `header` gives the stream header as it is now: a camera may have been switched since the last
+/// one went out. `header_on_wire` is true when the current connect session
 /// already received it (sent by the caller before this pump). After a gap, the next session gets
 /// the header again before the next media packet.
 pub(crate) async fn pump_call_media_out(
@@ -1121,7 +1132,7 @@ pub(crate) async fn pump_call_media_out(
     writers: SessionWriters,
     peer: SessionPeer,
     channel: u32,
-    header: Option<Vec<u8>>,
+    header: impl Fn() -> Option<Vec<u8>>,
     mut header_on_wire: bool,
     stopped: impl Fn() -> bool,
 ) -> CallMediaPumpOutcome {
@@ -1150,8 +1161,8 @@ pub(crate) async fn pump_call_media_out(
             Err(bytes) => bytes,
         };
         if !header_on_wire {
-            if let Some(h) = &header {
-                match queue_mux_for_peer(&writers, &peer, channel, h.clone()) {
+            if let Some(h) = header() {
+                match queue_mux_for_peer(&writers, &peer, channel, h) {
                     Ok(()) => header_on_wire = true,
                     Err(e) => {
                         if !record_undelivered(tag, &peer, &e, &mut dropped, flowed, &mut loss_streak)
@@ -1329,7 +1340,7 @@ pub(crate) async fn start_call_media_for_peer(
             writers_tx,
             peer_tx,
             CHANNEL_CALL_AUDIO,
-            Some(header),
+            move || Some(header.clone()),
             header_sent,
             move || stop.is_stopped(),
         )
@@ -1541,12 +1552,11 @@ pub(crate) async fn start_call_video_for_peer(
     if camera_enabled {
         controls.set_camera_off(false);
     }
-    let header = serde_json::to_vec(&CallStreamHeader {
-        call_id: call_id.clone(),
-        receive_only: !camera_enabled,
-    })
-    .unwrap_or_default();
-    let header_sent = queue_mux_for_peer(&writers, &peer, CHANNEL_CALL_VIDEO, header.clone()).is_ok();
+    let header = {
+        let (call_id, controls) = (call_id.clone(), controls.clone());
+        move || video_stream_header(&call_id, &controls)
+    };
+    let header_sent = queue_mux_for_peer(&writers, &peer, CHANNEL_CALL_VIDEO, header()).is_ok();
     let writers_tx = Arc::clone(&writers);
     let peer_tx = peer.clone();
     let ctl = controls.clone();
@@ -1562,7 +1572,7 @@ pub(crate) async fn start_call_video_for_peer(
             writers_tx,
             peer_tx,
             CHANNEL_CALL_VIDEO,
-            Some(header),
+            move || Some(header()),
             header_sent,
             move || stop.is_stopped(),
         )
@@ -1769,7 +1779,7 @@ mod call_media_pump_tests {
             Arc::clone(&writers),
             PEER.to_string(),
             CHANNEL_CALL_AUDIO,
-            Some(b"header".to_vec()),
+            || Some(b"header".to_vec()),
             false,
             || false,
         ));
@@ -1814,7 +1824,7 @@ mod call_media_pump_tests {
             writers,
             PEER.to_string(),
             CHANNEL_CALL_VIDEO,
-            None,
+            || None,
             true,
             || false,
         )
@@ -1839,7 +1849,7 @@ mod call_media_pump_tests {
                 writers,
                 PEER.to_string(),
                 CHANNEL_CALL_AUDIO,
-                None,
+                || None,
                 true,
                 || true,
             ),
@@ -1865,7 +1875,7 @@ mod call_media_pump_tests {
             Arc::clone(&writers),
             PEER.to_string(),
             CHANNEL_CALL_AUDIO,
-            Some(b"header".to_vec()),
+            || Some(b"header".to_vec()),
             true,
             || false,
         ));
@@ -1901,6 +1911,48 @@ mod call_media_pump_tests {
         assert_eq!(outcome.dropped, 3);
     }
 
+    /// The camera was switched while the connection was gone: the repeated header says how it is
+    /// now, both ways.
+    #[tokio::test]
+    async fn a_repeated_video_header_tells_the_present_camera_state() {
+        for starts_off in [false, true] {
+            let controls = crate::call_video::VideoControls::new();
+            controls.set_camera_off(starts_off);
+            let header_controls = controls.clone();
+            let writers: SessionWriters = Arc::new(RwLock::new(HashMap::new()));
+            let (wire_tx, wire_rx) = mpsc::channel::<Vec<u8>>(16);
+            let pump = tokio::spawn(pump_call_media_out(
+                wire_rx,
+                String::new(),
+                Arc::clone(&writers),
+                PEER.to_string(),
+                CHANNEL_CALL_VIDEO,
+                move || Some(super::video_stream_header("c", &header_controls)),
+                false,
+                || false,
+            ));
+            for camera_off in [starts_off, !starts_off] {
+                controls.set_camera_off(camera_off);
+                let (session_tx, mut session_rx) = mpsc::unbounded_channel::<SessionWireItem>();
+                writers.write().unwrap().insert(PEER.to_string(), session_tx);
+                wire_tx.send(vec![1]).await.unwrap();
+                let (channel, header) = mux(session_rx.recv().await.unwrap());
+                assert_eq!(channel, CHANNEL_CALL_VIDEO);
+                let header: super::CallStreamHeader = serde_json::from_slice(&header).unwrap();
+                assert_eq!(header.receive_only, camera_off);
+                assert_eq!(mux(session_rx.recv().await.unwrap()), (CHANNEL_CALL_VIDEO, vec![1]));
+                // The connection goes, and one packet finds no way out.
+                writers.write().unwrap().remove(PEER);
+                drop(session_rx);
+                wire_tx.send(vec![2]).await.unwrap();
+                tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+            }
+            drop(wire_tx);
+            let outcome = pump.await.unwrap();
+            assert_eq!((outcome.sent, outcome.dropped), (2, 2));
+        }
+    }
+
     /// After media has flowed, a session that stays gone ends the pump without the wire closing.
     #[tokio::test]
     async fn media_pump_ends_when_the_peer_session_stays_gone() {
@@ -1914,7 +1966,7 @@ mod call_media_pump_tests {
             Arc::clone(&writers),
             PEER.to_string(),
             CHANNEL_CALL_AUDIO,
-            Some(b"header".to_vec()),
+            || Some(b"header".to_vec()),
             true,
             || false,
         ));
