@@ -796,6 +796,9 @@ async fn handle_inbound_call_frame(frame: &[u8], ctx: &WireDispatchCtx) {
 #[derive(serde::Serialize, serde::Deserialize)]
 struct CallStreamHeader {
     call_id: String,
+    /// The sender opened its video session only to watch: its camera is off.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    receive_only: bool,
 }
 
 async fn handle_call_media_payload(payload: &[u8], ctx: &WireDispatchCtx, video: bool) {
@@ -816,6 +819,9 @@ async fn handle_call_media_payload(payload: &[u8], ctx: &WireDispatchCtx, video:
                     ctx.events_tx.clone(),
                 )
                 .await;
+                if header.receive_only {
+                    return;
+                }
                 crate::p2p::call_active::set_remote_video_on(&header.call_id, true);
                 emit_call_media(
                     &ctx.events_tx,
@@ -1304,6 +1310,7 @@ pub(crate) async fn start_call_media_for_peer(
     session.call_media_register(call_id.clone(), peer.clone(), controls.clone(), wire_in_tx);
     let header = serde_json::to_vec(&CallStreamHeader {
         call_id: call_id.clone(),
+        receive_only: false,
     })
     .unwrap_or_default();
     let header_sent = queue_mux_for_peer(&writers, &peer, CHANNEL_CALL_AUDIO, header.clone()).is_ok();
@@ -1536,6 +1543,7 @@ pub(crate) async fn start_call_video_for_peer(
     }
     let header = serde_json::to_vec(&CallStreamHeader {
         call_id: call_id.clone(),
+        receive_only: !camera_enabled,
     })
     .unwrap_or_default();
     let header_sent = queue_mux_for_peer(&writers, &peer, CHANNEL_CALL_VIDEO, header.clone()).is_ok();
@@ -1950,5 +1958,20 @@ mod call_media_pump_tests {
 
         controls.request_stop();
         assert!(!super::peer_went_quiet(&controls, limit, |_| {}).await);
+    }
+}
+
+#[cfg(test)]
+mod stream_header_tests {
+    use super::*;
+
+    #[test]
+    fn a_header_without_receive_only_still_reads_as_a_sending_side() {
+        let old: CallStreamHeader = serde_json::from_str(r#"{"call_id":"c"}"#).unwrap();
+        assert!(!old.receive_only);
+        assert_eq!(serde_json::to_string(&old).unwrap(), r#"{"call_id":"c"}"#);
+        let watching = CallStreamHeader { receive_only: true, ..old };
+        let sent = serde_json::to_string(&watching).unwrap();
+        assert!(serde_json::from_str::<CallStreamHeader>(&sent).unwrap().receive_only);
     }
 }
