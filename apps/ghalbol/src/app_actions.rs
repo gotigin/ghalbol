@@ -77,7 +77,16 @@ impl MatchEvent for App {
             self.add_alias = text;
         }
         if self.ui.button(cx, ids!(mode_button)).clicked(actions) {
-            self.create_new = !self.create_new;
+            if host::keystore_exists(&self.namespace) {
+                self.use_key = !self.use_key;
+                self.clear_unlock_fields(cx);
+                self.show_identity_status(cx, "");
+                if let Some(algorithm) = host::stored_algorithm(&self.namespace) {
+                    self.algorithm = algorithm;
+                }
+            } else {
+                self.create_new = !self.create_new;
+            }
             self.push_identity_copy(cx);
         }
         if self.ui.button(cx, ids!(algo_secp)).clicked(actions) {
@@ -104,13 +113,12 @@ impl MatchEvent for App {
                     self.create_new = true;
                     script_eval!(cx, {
                         mod.state.screen = "identity"
-                        mod.state.status = #(i18n::tr("msg_identity_deleted"))
                         ui.hub_view.set_visible(false)
                         ui.sheet_view.set_visible(false)
                         ui.call_view.set_visible(false)
                         ui.identity_view.set_visible(true)
-                        ui.identity_copy.render()
                     });
+                    self.show_identity_status(cx, &i18n::tr("msg_identity_deleted"));
                     self.set_screen(cx, "identity");
                     self.push_identity_copy(cx);
                 }

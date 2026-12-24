@@ -16,7 +16,7 @@ Coordination server URL is configured per device (env / native preferences), not
 
 **Wire map (v2):** `format_version: 2`, `public_key_hex` holds the identity wire; optional `peer_alias`.
 
-**Local alias:** device-specific `display_alias` in `contacts_v1.json` only — never authoritative on coord or delivery server. See [IDENTITY.md](IDENTITY.md).
+**Local alias:** device-specific `display_alias` in the encrypted contacts only — never authoritative on coord or delivery server. See [IDENTITY.md](IDENTITY.md).
 
 **Implementation:** `ghalbol_core/src/connect_invite_v1.rs` encodes, decodes, and verifies. The app calls `host`.
 

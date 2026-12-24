@@ -60,7 +60,7 @@ about	Ghal Bol について
 about_body	エンドツーエンドで暗号化されたメッセンジャー。各端末がそれぞれ自分の会話履歴を保存します。
 no_status	ステータス未設定
 save_backup	バックアップを保存
-save_backup_body	チャットを始める前に、暗号化されたバックアップを保存してください。バックアップとアプリのパスワードがないと、このアイデンティティは復元できません。
+save_backup_body	チャットを始める前に、暗号化されたバックアップを保存してください。
 back	戻る
 join_go	参加
 add_go	連絡先を追加
@@ -94,6 +94,7 @@ private_key_hex	秘密鍵（16進数）
 show	表示
 hide	非表示
 unlock_with_biometrics	生体認証でロック解除
+forgot_password	パスワードを忘れた場合
 delete_identity	この端末のアイデンティティを削除
 import_keystore_backup	キーストアのバックアップを読み込む
 import_backup_body	キーストアの JSON 全体（ghalbol-keystore.json として保存したファイル）を貼り付けてください。ロック解除画面で入力するのと同じアプリのパスワードを使います。
@@ -240,6 +241,7 @@ msg_app_namespace_required	アプリの名前空間が必要です。
 msg_invalid_app_namespace	アプリの名前空間が無効です。
 msg_too_many_unlock_attempts	ロック解除の試行回数が多すぎます。しばらくしてからもう一度お試しください。
 msg_wrong_password	パスワードが違うか、保存されたデータが壊れています。
+msg_key_other_identity	この秘密鍵は別のアイデンティティのものです。
 msg_biometric_not_available	生体認証でのロック解除は利用できません。
 msg_biometric_enabled	生体認証でのロック解除をオンにしました。アイデンティティ画面からロックを解除できます。
 msg_identity_deleted	この端末からアイデンティティを削除しました
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	貼り付けたバックアップが {mb} MB を超�
 msg_paste_keystore_backup	キーストアの JSON バックアップを貼り付けてください。
 msg_not_a_backup_json	Ghal Bol のキーストアのバックアップ JSON ではないようです。
 msg_not_a_backup_file	このファイルはキーストアのバックアップ JSON ではありません。
-msg_reveal_key_warning	この鍵とあなたのパスワードを持つ人は誰でも、このアイデンティティを操作できます。
+msg_reveal_key_warning	この鍵を持つ人は誰でも、このアイデンティティを操作できます。
 msg_password_changed	パスワードを変更しました。新しいバックアップを書き出してください。以前のバックアップは古いパスワードのままです。
 msg_enter_current_and_new	現在のパスワードと新しいパスワードを入力してください。
 msg_passwords_do_not_match	新しいパスワードと確認用のパスワードが一致しません。

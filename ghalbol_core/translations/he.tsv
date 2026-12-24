@@ -60,7 +60,7 @@ about	אודות Ghal Bol
 about_body	אפליקציית הודעות עם הצפנה מקצה לקצה. כל מכשיר שומר היסטוריית שיחות משלו.
 no_status	לא הוגדר סטטוס
 save_backup	שמרו את הגיבוי
-save_backup_body	שמרו את הגיבוי המוצפן לפני השימוש בצ׳אט. אי אפשר לשחזר את הזהות הזו בלעדיו ובלי סיסמת האפליקציה.
+save_backup_body	שמרו את הגיבוי המוצפן לפני השימוש בצ׳אט.
 back	חזרה
 join_go	הצטרף
 add_go	הוסף איש קשר
@@ -94,6 +94,7 @@ private_key_hex	מפתח פרטי (הקסדצימלי)
 show	הצג
 hide	הסתר
 unlock_with_biometrics	פתיחה בזיהוי ביומטרי
+forgot_password	שכחתם את הסיסמה?
 delete_identity	מחיקת הזהות מהמכשיר הזה
 import_keystore_backup	ייבוא גיבוי של מאגר המפתחות
 import_backup_body	הדביקו את כל ה‑JSON של מאגר המפתחות (הקובץ שנשמר בשם ghalbol-keystore.json). השתמשו באותה סיסמת אפליקציה שאתם מזינים במסך הפתיחה.
@@ -240,6 +241,7 @@ msg_app_namespace_required	נדרש מרחב שמות לאפליקציה.
 msg_invalid_app_namespace	מרחב השמות של האפליקציה לא תקין.
 msg_too_many_unlock_attempts	יותר מדי ניסיונות פתיחה. נסו שוב בעוד רגע.
 msg_wrong_password	הסיסמה שגויה, או שהנתונים השמורים פגומים.
+msg_key_other_identity	המפתח הפרטי הזה שייך לזהות אחרת.
 msg_biometric_not_available	פתיחה ביומטרית אינה זמינה.
 msg_biometric_enabled	הפתיחה הביומטרית הופעלה. אפשר לפתוח ממסך הזהות.
 msg_identity_deleted	הזהות נמחקה מהמכשיר הזה
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	הטקסט המודבק של הגיבוי גדול מ
 msg_paste_keystore_backup	הדביקו את גיבוי ה‑JSON של מאגר המפתחות.
 msg_not_a_backup_json	זה לא נראה כמו גיבוי JSON של מאגר המפתחות של Ghal Bol.
 msg_not_a_backup_file	הקובץ הזה אינו גיבוי JSON של מאגר מפתחות.
-msg_reveal_key_warning	כל מי שיש לו את המפתח הזה ואת הסיסמה שלכם יכול לשלוט בזהות הזו.
+msg_reveal_key_warning	כל מי שיש לו את המפתח הזה יכול לשלוט בזהות הזו.
 msg_password_changed	הסיסמה שונתה. ייצאו גיבוי חדש. גיבויים ישנים נשארים עם הסיסמה הישנה.
 msg_enter_current_and_new	הזינו את הסיסמה הנוכחית וסיסמה חדשה.
 msg_passwords_do_not_match	הסיסמה החדשה והאימות שלה אינם תואמים.

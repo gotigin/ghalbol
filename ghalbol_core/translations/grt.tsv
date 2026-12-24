@@ -60,7 +60,7 @@ about	Ghal Bol-ni gimin
 about_body	Watatgipa-oni ra·gipa-chi encrypt ka·gipa message app. Device sakgipa an·tangni golpo-ko ra·kinga.
 no_status	Status dongja
 save_backup	Nang·ni backup-ko ra·kingbo
-save_backup_body	Golpo ka·na skang encrypt ka·gipa backup-ko ra·kingbo. Ia backup aro nang·ni app password dongjaode ia identity-ko gimik man·na man·ja.
+save_backup_body	Golpo ka·na skang encrypt ka·gipa backup-ko ra·kingbo.
 back	Ja·man
 join_go	Bakrimbo
 add_go	Contact add ka·bo
@@ -94,6 +94,7 @@ private_key_hex	An·tangni chabi (hex)
 show	Mesokbo
 hide	Mesokjabo
 unlock_with_biometrics	Jakskil ba mikkang-chi tala ka·bo
+forgot_password	Password-ko gualma?
 delete_identity	Ia device-oni identity-ko galbo
 import_keystore_backup	Keystore backup ra·bao
 import_backup_body	Keystore JSON-ko bilakgipa paste ka·bo (ghalbol-keystore.json bimungchi ra·kinggipa file). Tala ka·ani screen-o seokgipa app password-ko ba·ra·bo.
@@ -240,6 +241,7 @@ msg_app_namespace_required	App namespace nanga.
 msg_invalid_app_namespace	App namespace-a namja.
 msg_too_many_unlock_attempts	Tala ka·na bang·bata nisiaha. Ia-ni ja·mano gimik nisibo.
 msg_wrong_password	Password-a namja, ba ra·kinggipa data-a nambeaha.
+msg_key_other_identity	Ia an·tangni chabi gipin identity-ni ong·a.
 msg_biometric_not_available	Jakskil-chi tala ka·ani ia-o dongja.
 msg_biometric_enabled	Jakskil-chi tala ka·ani a·bachengaha. Identity screen-oni tala ka·na man·a.
 msg_identity_deleted	Ia device-oni identity-ko galaha
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Paste ka·gipa backup-a {mb} MB-oni dal·bata
 msg_paste_keystore_backup	Keystore JSON backup-ko paste ka·bo.
 msg_not_a_backup_json	Ia-a Ghal Bol keystore backup JSON ong·ja.
 msg_not_a_backup_file	Uan file-a keystore backup JSON ong·ja.
-msg_reveal_key_warning	Ia chabi aro nang·ni password-ko ra·gipa sawiba ia identity-ko dilna man·a.
+msg_reveal_key_warning	Ia chabi-ko ra·gipa sawiba ia identity-ko dilna man·a.
 msg_password_changed	Password dakgrikaha. Gital backup ong·katbo. Gimin backuprang-a gimin password-ko ba·ra·kenggen.
 msg_enter_current_and_new	Da·oni password aro gital password-ko seokbo.
 msg_passwords_do_not_match	Gital password aro gimik seokgipa password-a mingsaja.

@@ -60,7 +60,7 @@ about	Game da Ghal Bol
 about_body	Manhajar saƙonni da aka ɓoye daga farko zuwa ƙarshe. Kowace na'ura tana ajiye tarihin hirarta.
 no_status	Ba a saita matsayi ba
 save_backup	Ajiye madadinka
-save_backup_body	Ajiye madadin da aka ɓoye kafin amfani da hira. Ba za a iya dawo da wannan shaida ba sai da shi da kalmar wucewar manhaja.
+save_backup_body	Ajiye madadin da aka ɓoye kafin amfani da hira.
 back	Baya
 join_go	Shiga
 add_go	Ƙara lamba
@@ -94,6 +94,7 @@ private_key_hex	Maɓallin sirri (hex)
 show	Nuna
 hide	Ɓoye
 unlock_with_biometrics	Buɗe da yatsa ko fuska
+forgot_password	Ka manta kalmar wucewa?
 delete_identity	Share shaida a wannan na'ura
 import_keystore_backup	Shigo da madadin ma'ajiyar maɓallai
 import_backup_body	Liƙa cikakken JSON na ma'ajiyar maɓallai (fayil ɗin da aka ajiye a matsayin ghalbol-keystore.json). Yi amfani da kalmar wucewar manhaja da kake shigarwa a allon buɗewa.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Ana buƙatar sararin sunan manhaja.
 msg_invalid_app_namespace	Sararin sunan manhaja bai dace ba.
 msg_too_many_unlock_attempts	Ƙoƙarin buɗewa ya yi yawa. Sake gwadawa nan ba da daɗewa ba.
 msg_wrong_password	Kalmar wucewa ba daidai ba ce, ko bayanan da aka ajiye sun lalace.
+msg_key_other_identity	Wannan maɓallin sirri na wata shaida ne daban.
 msg_biometric_not_available	Buɗewa da yatsa ko fuska ba ya samuwa.
 msg_biometric_enabled	An kunna buɗewa da yatsa ko fuska. Kana iya buɗewa daga allon shaida.
 msg_identity_deleted	An share shaida daga wannan na'ura
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Madadin da aka liƙa ya fi MB {mb}
 msg_paste_keystore_backup	Liƙa madadin JSON na ma'ajiyar maɓallai.
 msg_not_a_backup_json	Wannan bai yi kama da madadin JSON na ma'ajiyar maɓallan Ghal Bol ba.
 msg_not_a_backup_file	Wannan fayil ba madadin JSON na ma'ajiyar maɓallai ba ne.
-msg_reveal_key_warning	Duk wanda ke da wannan maɓalli da kalmar wucewarka zai iya sarrafa wannan shaida.
+msg_reveal_key_warning	Duk wanda ke da wannan maɓalli zai iya sarrafa wannan shaida.
 msg_password_changed	An canza kalmar wucewa. Fitar da sabon madadi. Tsofaffin madadi suna amfani da tsohuwar kalmar wucewa.
 msg_enter_current_and_new	Shigar da kalmar wucewa ta yanzu da sabuwa.
 msg_passwords_do_not_match	Sabuwar kalmar wucewa da tabbatarwa ba su yi daidai ba.

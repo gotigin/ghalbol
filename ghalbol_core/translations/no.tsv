@@ -60,7 +60,7 @@ about	Om Ghal Bol
 about_body	Ende-til-ende-kryptert meldingsapp. Hver enhet har sin egen meldingshistorikk.
 no_status	Ingen status angitt
 save_backup	Lagre sikkerhetskopien
-save_backup_body	Lagre den krypterte sikkerhetskopien før du chatter. Denne identiteten kan ikke gjenopprettes uten den og app-passordet ditt.
+save_backup_body	Lagre den krypterte sikkerhetskopien før du chatter.
 back	Tilbake
 join_go	Bli med
 add_go	Legg til kontakt
@@ -94,6 +94,7 @@ private_key_hex	Privat nøkkel (hex)
 show	Vis
 hide	Skjul
 unlock_with_biometrics	Lås opp med biometri
+forgot_password	Glemt passordet?
 delete_identity	Slett identiteten på denne enheten
 import_keystore_backup	Importer sikkerhetskopi av nøkkellager
 import_backup_body	Lim inn hele JSON-innholdet i nøkkellageret (filen lagret som ghalbol-keystore.json). Bruk det samme app-passordet som du skriver inn på opplåsingsskjermen.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Appens navnerom kreves.
 msg_invalid_app_namespace	Ugyldig navnerom for appen.
 msg_too_many_unlock_attempts	For mange opplåsingsforsøk. Prøv igjen om litt.
 msg_wrong_password	Feil passord, eller de lagrede dataene er skadet.
+msg_key_other_identity	Denne private nøkkelen tilhører en annen identitet.
 msg_biometric_not_available	Biometrisk opplåsing er ikke tilgjengelig.
 msg_biometric_enabled	Biometrisk opplåsing er slått på. Du kan låse opp fra identitetsskjermen.
 msg_identity_deleted	Identiteten er slettet fra denne enheten
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Den innlimte sikkerhetskopien er større enn {mb} MB
 msg_paste_keystore_backup	Lim inn sikkerhetskopien av nøkkellageret (JSON).
 msg_not_a_backup_json	Dette ser ikke ut som en sikkerhetskopi (JSON) av et Ghal Bol-nøkkellager.
 msg_not_a_backup_file	Filen er ikke en sikkerhetskopi (JSON) av et nøkkellager.
-msg_reveal_key_warning	Alle som har denne nøkkelen og passordet ditt, kan styre denne identiteten.
+msg_reveal_key_warning	Alle som har denne nøkkelen, kan styre denne identiteten.
 msg_password_changed	Passordet er endret. Eksporter en ny sikkerhetskopi. Eldre sikkerhetskopier bruker fortsatt det gamle passordet.
 msg_enter_current_and_new	Skriv inn nåværende passord og et nytt passord.
 msg_passwords_do_not_match	Det nye passordet og bekreftelsen er ikke like.

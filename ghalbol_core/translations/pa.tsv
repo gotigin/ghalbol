@@ -56,7 +56,7 @@ about	Ghal Bol ਬਾਰੇ
 about_body	ਸਿਰੇ ਤੋਂ ਸਿਰੇ ਤੱਕ ਇਨਕ੍ਰਿਪਟਡ ਮੈਸੇਂਜਰ। ਹਰ ਡਿਵਾਈਸ ਗੱਲਬਾਤ ਦਾ ਆਪਣਾ ਰਿਕਾਰਡ ਰੱਖਦੀ ਹੈ।
 no_status	ਕੋਈ ਸਟੇਟਸ ਨਹੀਂ
 save_backup	ਆਪਣਾ ਬੈਕਅੱਪ ਸੇਵ ਕਰੋ
-save_backup_body	ਚੈਟ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਇਨਕ੍ਰਿਪਟਡ ਬੈਕਅੱਪ ਸੇਵ ਕਰੋ। ਇਸ ਅਤੇ ਤੁਹਾਡੇ ਐਪ ਪਾਸਵਰਡ ਤੋਂ ਬਿਨਾਂ ਇਹ ਪਛਾਣ ਵਾਪਸ ਨਹੀਂ ਮਿਲ ਸਕਦੀ।
+save_backup_body	ਚੈਟ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਇਨਕ੍ਰਿਪਟਡ ਬੈਕਅੱਪ ਸੇਵ ਕਰੋ।
 back	ਪਿੱਛੇ
 join_go	ਜੁੜੋ
 add_go	ਸੰਪਰਕ ਜੋੜੋ
@@ -88,6 +88,7 @@ private_key_hex	ਨਿੱਜੀ ਕੁੰਜੀ (ਹੈਕਸ)
 show	ਦਿਖਾਓ
 hide	ਲੁਕਾਓ
 unlock_with_biometrics	ਬਾਇਓਮੈਟ੍ਰਿਕਸ ਨਾਲ ਅਨਲਾਕ ਕਰੋ
+forgot_password	ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?
 delete_identity	ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਪਛਾਣ ਮਿਟਾਓ
 import_keystore_backup	ਕੀ-ਸਟੋਰ ਬੈਕਅੱਪ ਆਯਾਤ ਕਰੋ
 import_backup_body	ਪੂਰਾ ਕੀ-ਸਟੋਰ JSON ਪੇਸਟ ਕਰੋ (ghalbol-keystore.json ਵਜੋਂ ਸੇਵ ਕੀਤੀ ਫ਼ਾਈਲ)। ਉਹੀ ਐਪ ਪਾਸਵਰਡ ਵਰਤੋ ਜੋ ਤੁਸੀਂ ਅਨਲਾਕ ਸਕ੍ਰੀਨ 'ਤੇ ਲਿਖਦੇ ਹੋ।
@@ -222,6 +223,7 @@ msg_app_namespace_required	ਐਪ ਨੇਮਸਪੇਸ ਲਾਜ਼ਮੀ ਹ�
 msg_invalid_app_namespace	ਐਪ ਨੇਮਸਪੇਸ ਗਲਤ ਹੈ।
 msg_too_many_unlock_attempts	ਅਨਲਾਕ ਦੀਆਂ ਬਹੁਤ ਕੋਸ਼ਿਸ਼ਾਂ ਹੋ ਗਈਆਂ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
 msg_wrong_password	ਪਾਸਵਰਡ ਗਲਤ ਹੈ, ਜਾਂ ਸੇਵ ਕੀਤਾ ਡਾਟਾ ਖਰਾਬ ਹੋ ਗਿਆ ਹੈ।
+msg_key_other_identity	ਇਹ ਨਿੱਜੀ ਕੁੰਜੀ ਕਿਸੇ ਹੋਰ ਪਛਾਣ ਦੀ ਹੈ।
 msg_biometric_not_available	ਬਾਇਓਮੈਟ੍ਰਿਕ ਅਨਲਾਕ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।
 msg_biometric_enabled	ਬਾਇਓਮੈਟ੍ਰਿਕ ਅਨਲਾਕ ਚਾਲੂ ਹੋ ਗਿਆ। ਤੁਸੀਂ ਪਛਾਣ ਸਕ੍ਰੀਨ ਤੋਂ ਅਨਲਾਕ ਕਰ ਸਕਦੇ ਹੋ।
 msg_identity_deleted	ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਪਛਾਣ ਮਿਟਾ ਦਿੱਤੀ ਗਈ
@@ -233,7 +235,7 @@ msg_backup_paste_too_large	ਪੇਸਟ ਕੀਤਾ ਬੈਕਅੱਪ {mb} MB 
 msg_paste_keystore_backup	ਕੀ-ਸਟੋਰ JSON ਬੈਕਅੱਪ ਪੇਸਟ ਕਰੋ।
 msg_not_a_backup_json	ਇਹ Ghal Bol ਕੀ-ਸਟੋਰ ਬੈਕਅੱਪ JSON ਨਹੀਂ ਲੱਗਦਾ।
 msg_not_a_backup_file	ਇਹ ਫ਼ਾਈਲ ਕੀ-ਸਟੋਰ ਬੈਕਅੱਪ JSON ਨਹੀਂ ਹੈ।
-msg_reveal_key_warning	ਜਿਸ ਕੋਲ ਵੀ ਇਹ ਕੁੰਜੀ ਅਤੇ ਤੁਹਾਡਾ ਪਾਸਵਰਡ ਹੋਵੇ, ਉਹ ਇਸ ਪਛਾਣ ਨੂੰ ਵਰਤ ਸਕਦਾ ਹੈ।
+msg_reveal_key_warning	ਜਿਸ ਕੋਲ ਵੀ ਇਹ ਕੁੰਜੀ ਹੋਵੇ, ਉਹ ਇਸ ਪਛਾਣ ਨੂੰ ਵਰਤ ਸਕਦਾ ਹੈ।
 msg_password_changed	ਪਾਸਵਰਡ ਬਦਲ ਗਿਆ। ਨਵਾਂ ਬੈਕਅੱਪ ਨਿਰਯਾਤ ਕਰੋ। ਪੁਰਾਣੇ ਬੈਕਅੱਪ ਅਜੇ ਵੀ ਪੁਰਾਣਾ ਪਾਸਵਰਡ ਵਰਤਦੇ ਹਨ।
 msg_enter_current_and_new	ਮੌਜੂਦਾ ਪਾਸਵਰਡ ਅਤੇ ਨਵਾਂ ਪਾਸਵਰਡ ਲਿਖੋ।
 msg_passwords_do_not_match	ਨਵਾਂ ਪਾਸਵਰਡ ਅਤੇ ਪੁਸ਼ਟੀ ਵਾਲਾ ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।

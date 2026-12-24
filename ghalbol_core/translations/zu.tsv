@@ -60,7 +60,7 @@ about	Mayelana ne-Ghal Bol
 about_body	Isithumeli semilayezo esibethelwe ukusuka ekugcineni kuya ekugcineni. Idivayisi ngayinye igcina umlando wayo wengxoxo.
 no_status	Asikho isimo esisethiwe
 save_backup	Londoloza isipele sakho
-save_backup_body	Londoloza isipele esibethelwe ngaphambi kokusebenzisa ingxoxo. Lo mazisi ngeke ubuyiswe ngaphandle kwaso kanye nephasiwedi yohlelo.
+save_backup_body	Londoloza isipele esibethelwe ngaphambi kokusebenzisa ingxoxo.
 back	Emuva
 join_go	Joyina
 add_go	Engeza oxhumana naye
@@ -94,6 +94,7 @@ private_key_hex	Ukhiye oyimfihlo (hex)
 show	Bonisa
 hide	Fihla
 unlock_with_biometrics	Vula nge-biometric
+forgot_password	Ukhohlwe iphasiwedi?
 delete_identity	Susa umazisi kule divayisi
 import_keystore_backup	Ngenisa isipele sesitolo sokhiye
 import_backup_body	Namathisela yonke i-JSON yesitolo sokhiye (ifayela eligcinwe njenge-ghalbol-keystore.json). Sebenzisa iphasiwedi yohlelo efanayo oyifaka esikrinini sokuvula.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Indawo yamagama yohlelo iyadingeka.
 msg_invalid_app_namespace	Indawo yamagama yohlelo engalungile.
 msg_too_many_unlock_attempts	Imizamo yokuvula miningi kakhulu. Zama futhi maduze.
 msg_wrong_password	Iphasiwedi engalungile, noma idatha egciniwe yonakele.
+msg_key_other_identity	Lo khiye oyimfihlo ungowomunye umazisi.
 msg_biometric_not_available	Ukuvula nge-biometric akutholakali.
 msg_biometric_enabled	Ukuvula nge-biometric kuvunyelwe. Ungavula esikrinini somazisi.
 msg_identity_deleted	Umazisi ususiwe kule divayisi
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Isipele esinamathiselwe sikhulu kune-{mb} MB
 msg_paste_keystore_backup	Namathisela isipele se-JSON sesitolo sokhiye.
 msg_not_a_backup_json	Lokho akubukeki njengesipele se-JSON sesitolo sokhiye se-Ghal Bol.
 msg_not_a_backup_file	Lelo fayela akusona isipele se-JSON sesitolo sokhiye.
-msg_reveal_key_warning	Noma ubani onalo khiye nephasiwedi yakho angalawula lo mazisi.
+msg_reveal_key_warning	Noma ubani onalo khiye angalawula lo mazisi.
 msg_password_changed	Iphasiwedi ishintshiwe. Khipha isipele esisha. Izipele ezindala zisasebenzisa iphasiwedi endala.
 msg_enter_current_and_new	Faka iphasiwedi yamanje nephasiwedi entsha.
 msg_passwords_do_not_match	Iphasiwedi entsha nokuqinisekisa akufani.

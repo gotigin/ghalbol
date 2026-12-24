@@ -60,7 +60,7 @@ about	Ghal Bol बद्दल
 about_body	एंड-टू-एंड एन्क्रिप्टेड मेसेंजर. प्रत्येक डिव्हाइस आपल्या संभाषणाची नोंद स्वतः ठेवते.
 no_status	स्टेटस सेट केलेले नाही
 save_backup	तुमचा बॅकअप जतन करा
-save_backup_body	चॅट वापरण्यापूर्वी एन्क्रिप्ट केलेला बॅकअप जतन करा. तो आणि तुमचा ॲप पासवर्ड नसेल तर ही ओळख परत मिळवता येणार नाही.
+save_backup_body	चॅट वापरण्यापूर्वी एन्क्रिप्ट केलेला बॅकअप जतन करा.
 back	मागे
 join_go	सामील व्हा
 add_go	संपर्क जोडा
@@ -94,6 +94,7 @@ private_key_hex	खाजगी की (हेक्स)
 show	दाखवा
 hide	लपवा
 unlock_with_biometrics	बायोमेट्रिकने अनलॉक करा
+forgot_password	पासवर्ड विसरलात?
 delete_identity	या डिव्हाइसवरील ओळख हटवा
 import_keystore_backup	कीस्टोअर बॅकअप इम्पोर्ट करा
 import_backup_body	संपूर्ण कीस्टोअर JSON पेस्ट करा (ghalbol-keystore.json नावाने जतन केलेली फाइल). अनलॉक स्क्रीनवर टाकता तोच ॲप पासवर्ड वापरा.
@@ -240,6 +241,7 @@ msg_app_namespace_required	ॲप नेमस्पेस आवश्यक �
 msg_invalid_app_namespace	ॲप नेमस्पेस अवैध आहे.
 msg_too_many_unlock_attempts	अनलॉकचे खूप प्रयत्न झाले. थोड्या वेळाने पुन्हा प्रयत्न करा.
 msg_wrong_password	पासवर्ड चुकीचा आहे, किंवा जतन केलेला डेटा खराब झाला आहे.
+msg_key_other_identity	ही खाजगी की दुसऱ्या ओळखीची आहे.
 msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नाही.
 msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू झाले. तुम्ही ओळख स्क्रीनवरून अनलॉक करू शकता.
 msg_identity_deleted	ओळख या डिव्हाइसवरून हटवली
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	पेस्ट केलेला बॅकअप {m
 msg_paste_keystore_backup	कीस्टोअर JSON बॅकअप पेस्ट करा.
 msg_not_a_backup_json	हा Ghal Bol कीस्टोअर बॅकअप JSON वाटत नाही.
 msg_not_a_backup_file	ही फाइल कीस्टोअर बॅकअप JSON नाही.
-msg_reveal_key_warning	ज्याच्याकडे ही की आणि तुमचा पासवर्ड आहे तो ही ओळख नियंत्रित करू शकतो.
+msg_reveal_key_warning	ज्याच्याकडे ही की आहे तो ही ओळख नियंत्रित करू शकतो.
 msg_password_changed	पासवर्ड बदलला. नवीन बॅकअप एक्सपोर्ट करा. जुने बॅकअप अजूनही जुन्या पासवर्डनेच उघडतात.
 msg_enter_current_and_new	सध्याचा पासवर्ड आणि नवीन पासवर्ड टाका.
 msg_passwords_do_not_match	नवीन पासवर्ड आणि पुष्टी जुळत नाहीत.

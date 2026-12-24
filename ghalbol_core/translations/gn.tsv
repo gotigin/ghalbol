@@ -60,7 +60,7 @@ about	Ghal Bol rehegua
 about_body	Marandu ñemigua ñepyrũha guive opaha peve. Mba'e'oka ñavõ ongatu iñomongeta rembiasakue.
 no_status	Ndaipóri tekotee
 save_backup	Eñongatu ne ñongatujey
-save_backup_body	Eñongatu ñongatujey ñemigua reipuru mboyve ñomongeta. Ko ñeikuaaukaha ndaikatúi oñembojevy ha'e'ỹre ha app ñe'ẽñemi'ỹre.
+save_backup_body	Eñongatu ñongatujey ñemigua reipuru mboyve ñomongeta.
 back	Tapykue
 join_go	Eike
 add_go	Mbojuaju kontakto
@@ -94,6 +94,7 @@ private_key_hex	Yave ñemi (hex)
 show	Hechauka
 hide	Mokañy
 unlock_with_biometrics	Pe'a biometría rupive
+forgot_password	Nderesarái ñe'ẽñemígui?
 delete_identity	Mboguete ñeikuaaukaha ko mba'e'okágui
 import_keystore_backup	Gueru yave ñongatuha ñongatujey
 import_backup_body	Emboja yave ñongatuha JSON tuichakue (marandurenda oñongatúva ghalbol-keystore.json hérape). Eipuru app ñe'ẽñemi rehaíva jepe'a mba'erechaukahápe.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Tekotevẽ app téra rendaguéra.
 msg_invalid_app_namespace	App téra rendaguéra ndoikói.
 msg_too_many_unlock_attempts	Heta jey eñeha'ã reipe'a. Eñeha'ã jey sapy'aite rire.
 msg_wrong_password	Ñe'ẽñemi ndoikói, térã mba'ekuaarã oñeñongatúva oñembyai.
+msg_key_other_identity	Ko yave ñemi ambue ñeikuaaukaha mba'e.
 msg_biometric_not_available	Jepe'a biometría rupive ndaipóri.
 msg_biometric_enabled	Jepe'a biometría rupive oñemyandýma. Ikatu reipe'a ñeikuaaukaha mba'erechaukahágui.
 msg_identity_deleted	Ñeikuaaukaha oñemboguéma ko mba'e'okágui
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Ñongatujey embojava'ekue tuichave {mb} MB-gui
 msg_paste_keystore_backup	Emboja yave ñongatuha JSON ñongatujey.
 msg_not_a_backup_json	Upéva ndojoguái peteĩ Ghal Bol yave ñongatuha JSON ñongatujey.
 msg_not_a_backup_file	Upe marandurenda ndaha'éi yave ñongatuha JSON ñongatujey.
-msg_reveal_key_warning	Oimeraẽ oguerekóva ko yave ha ne ñe'ẽñemi ikatu oisãmbyhy ko ñeikuaaukaha.
+msg_reveal_key_warning	Oimeraẽ oguerekóva ko yave ikatu oisãmbyhy ko ñeikuaaukaha.
 msg_password_changed	Ñe'ẽñemi oñemoambuéma. Emondo okápe ñongatujey pyahu. Ñongatujey ymaguare oipuru gueteri ñe'ẽñemi tuja.
 msg_enter_current_and_new	Ehai ñe'ẽñemi ko'ag̃agua ha peteĩ ñe'ẽñemi pyahu.
 msg_passwords_do_not_match	Ñe'ẽñemi pyahu ha jemoneĩ ndojojoguái.

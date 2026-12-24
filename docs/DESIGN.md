@@ -79,7 +79,7 @@ Product text acks travel on the **delivery** path ([GHALBOL_DELIVERY.md](GHALBOL
 
 ## Transcripts
 
-One store, `chat_transcript_v1.json`, for LAN and WAN. Load a thread by peer id and public key together so the chat is not empty while the roster preview exists. The UI reloads. It does not append.
+One store, encrypted on disk (§ Encrypted storage), for LAN and WAN. Load a thread by peer id and public key together so the chat is not empty while the roster preview exists. The UI reloads. It does not append.
 
 ## Contact trust
 
@@ -108,17 +108,35 @@ Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `pub
 | File | Contents |
 |------|----------|
 | Keystore | Encrypted identity |
-| `contacts_v1.json` | Roster, alias, preview, unread, trust, `chat_room_exit_at_ms` |
-| `chat_transcript_v1.json` | Lines, `delivery`, `received_at_ms`, `read_ack_sent` |
-| `preferences_v1.json` | Locale, availability, coord URL |
+| `ghalbol/contacts-{key id}.sealed` | Roster, alias, preview, unread, trust, `chat_room_exit_at_ms` |
+| `ghalbol/chats-{key id}.sealed` | Lines, `delivery`, `received_at_ms`, `read_ack_sent` |
+| `ghalbol/media/{hidden name}.sealed` | Voice notes, photos and files |
+| `ghalbol/open/` | Unencrypted copy of the one file another app is showing (**Open**). Never used on Android; on Linux only without `XDG_RUNTIME_DIR` |
+| `preferences_v1.json` | Locale and coord URL, readable before unlock. Display name, availability and "Hide my address", sealed in `sealed_private`. If they do not open, the address stays hidden |
 
-Contacts, the transcript, voice notes and attachments live in the `ghalbol/` subfolder of the data directory. Builds from before the `ghal_bol` → `ghalbol` rename wrote `ghal_bol/` and sealed the keystore with a `ghal_bol.keystore.v1` AAD; `app_paths.rs` moves the old folder on first use (leaving a `ghal_bol` symlink on Unix so stored file paths still open) and `keystore_v1.rs` still unlocks the old AAD. Peers and servers from before the rename do **not** interoperate with new builds (handshake, KDF and signing domains changed) — redeploy coord and delivery from the same commit as the apps.
+### Encrypted storage
+
+Everything a person wrote, received or named is encrypted on the device. Code: `local_store.rs` (key, file format), `local_media.rs` (photos, files, voice notes), `local_upgrade.rs` (data of earlier versions).
+
+- **Key.** HKDF-SHA256 of the identity secret, which only the app password opens (Argon2id keystore). Changing the password or restoring a keystore backup keeps the key. Nothing else has to be kept safe, and there is no way in without the password or the private key.
+- **The owner is never locked out.** The private key and its algorithm always open everything that is theirs. Forgotten password: `host::unlock_with_private_key` (**Forgot password?** on the unlock screen) checks that the key belongs to the identity on the device and sets a new password; a keystore too damaged to read is kept aside and replaced. New device or reinstall: import the key, and copied app data opens as before. Never bind stored data to anything else, such as the device, the password or a key that changes.
+- **Format.** `GBSEAL1\0 ‖ nonce24 ‖ ciphertext ‖ tag16`, XChaCha20-Poly1305, with the file's purpose authenticated.
+- **One set of files per identity.** The key id in the name comes from the key. After **Delete identity** the files stay and only that identity's backup opens them; a new identity starts empty.
+- **Logged out** (`host::lock`) nothing can be read or written. Hiding the hub does not log out, so messages keep arriving.
+- **Media paths.** Transcript rows hold the path a file would have without encryption (`…/voice/{id}.opus`, `…/attach/downloads/{id}-{name}`). Never open such a path directly: use `local_media::read`, `write` and `len`. The name on disk is derived from the key, so it does not give the file name away. A path from the device the data was moved from still finds its file.
+- **Open and Save.** **Save** writes an ordinary file to Downloads, as asked. On Android **Open** writes nothing: `OpenFileProvider` (`patches/makepad/MakepadActivity-open-file.java`) gives that one file from memory to the one app that shows it, until the next file is opened, on lock or on log out, or until the app ends. Desktop apps need a real file, so there an unencrypted copy is made, on Linux in `XDG_RUNTIME_DIR` (memory, this user only); it is removed at the same moments and when the app starts, before any password is entered.
+- **A file that does not open** is moved aside (`.damaged-…`), never overwritten.
+- **Data of earlier versions** (`contacts_v1.json`, `chat_transcript_v1.json`, plain media, a leftover `ghal_bol/` folder) is taken in on unlock: write the sealed file, read it back, then remove the old one. Each step can be repeated after a crash, and data in both places is merged. An old file that cannot be parsed is kept, sealed (`.unreadable.sealed`). Removing a file does not wipe flash memory; what earlier versions wrote may be recoverable by specialists until the space is reused.
+
+Not encrypted, because it holds nothing private or is needed before unlock: locale, coord URL, and the translated notice texts for Android. Files a person sends on a computer stay where they are, as they are.
+
+Contacts, the transcript and media live in the `ghalbol/` subfolder of the data directory. Builds from before the `ghal_bol` → `ghalbol` rename wrote `ghal_bol/` and sealed the keystore with a `ghal_bol.keystore.v1` AAD; `app_paths.rs` moves the old folder on first use (leaving a `ghal_bol` symlink on Unix so stored file paths still open) and `keystore_v1.rs` still unlocks the old AAD. Peers and servers from before the rename do **not** interoperate with new builds (handshake, KDF and signing domains changed) — redeploy coord and delivery from the same commit as the apps.
 
 Do not cache live endpoints (coord presence, mDNS port, bridge tokens) on disk.
 
 ### App password
 
-A password chosen now (new identity, imported private key, change password) needs 8 characters and must not be one of the first anyone would try (`require_good_new_password` in `host/identity.rs`). The advice next to the field suggests a few unrelated words. Unlocking and restoring a backup accept any password, so nobody with a shorter one from before is locked out.
+A password chosen now (new identity, imported private key, forgotten or changed password) needs 8 characters and must not be one of the first anyone would try (`require_good_new_password` in `host/identity.rs`). The advice next to the field suggests a few unrelated words. Unlocking and restoring a backup accept any password, so nobody with a shorter one from before is locked out.
 
 ## Process
 

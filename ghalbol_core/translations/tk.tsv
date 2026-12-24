@@ -56,7 +56,7 @@ about	Ghal Bol barada
 about_body	Başdan-aýak şifrlenen messenjer. Her enjam öz söhbet taryhyny saklaýar.
 no_status	Ýagdaý bellenmedik
 save_backup	Ätiýaçlyk nusgany saklaň
-save_backup_body	Söhbetdeşligi ulanmazdan öň şifrlenen ätiýaçlyk nusgany saklaň. Onsuz we programmanyň parolysyz bu şahsyýeti dikeltmek mümkin däl.
+save_backup_body	Söhbetdeşligi ulanmazdan öň şifrlenen ätiýaçlyk nusgany saklaň.
 back	Yzyna
 join_go	Goşul
 add_go	Kontakt goş
@@ -88,6 +88,7 @@ private_key_hex	Gizlin açar (on altylyk)
 show	Görkez
 hide	Gizle
 unlock_with_biometrics	Biometriýa bilen aç
+forgot_password	Paroly unutdyňyzmy?
 delete_identity	Bu enjamdaky şahsyýeti poz
 import_keystore_backup	Açar ammarynyň nusgasyny import et
 import_backup_body	Açar ammarynyň doly JSON tekstini goýuň (ghalbol-keystore.json diýip saklanan faýl). Gulpy açmak ekranynda girizýän programma parolyňyzy ulanyň.
@@ -222,6 +223,7 @@ msg_app_namespace_required	Programmanyň at giňişligi gerek.
 msg_invalid_app_namespace	Programmanyň at giňişligi nädogry.
 msg_too_many_unlock_attempts	Açmak synanyşyklary gaty köp boldy. Biraz wagtdan soň gaýtadan synanyşyň.
 msg_wrong_password	Parol nädogry ýa-da saklanan maglumat zaýalanypdyr.
+msg_key_other_identity	Bu gizlin açar başga şahsyýete degişli.
 msg_biometric_not_available	Biometrik açmak elýeterli däl.
 msg_biometric_enabled	Biometrik açmak işjeňleşdirildi. Şahsyýet ekranyndan açyp bilersiňiz.
 msg_identity_deleted	Şahsyýet bu enjamdan pozuldy
@@ -233,7 +235,7 @@ msg_backup_paste_too_large	Goýlan nusga {mb} MB-dan uly
 msg_paste_keystore_backup	Açar ammarynyň JSON nusgasyny goýuň.
 msg_not_a_backup_json	Bu Ghal Bol açar ammarynyň JSON nusgasyna meňzemeýär.
 msg_not_a_backup_file	Bu faýl açar ammarynyň JSON nusgasy däl.
-msg_reveal_key_warning	Bu açar we parolyňyz kimde bolsa, şol bu şahsyýeti dolandyryp biler.
+msg_reveal_key_warning	Bu açar kimde bolsa, şol bu şahsyýeti dolandyryp biler.
 msg_password_changed	Parol üýtgedildi. Täze ätiýaçlyk nusga eksport ediň. Köne nusgalar köne paroly ulanmagyny dowam edýär.
 msg_enter_current_and_new	Häzirki we täze paroly giriziň.
 msg_passwords_do_not_match	Täze parol bilen tassyklama gabat gelmeýär.

@@ -23,7 +23,7 @@ Use this email for Google Play and Microsoft Store support fields.
 
 ## What stays on your device
 
-Chat text, the app password, and the private key are not on our servers. We cannot recover a forgotten app password or a deleted keystore.
+Chat text, the app password, and the private key are not on our servers. We cannot recover a forgotten app password or a deleted keystore. If you saved your private key, it opens your identity and everything saved with it: choose **Forgot password?** on the unlock screen, or import the key on a new device.
 
 ## Legal
 

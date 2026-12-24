@@ -56,7 +56,7 @@ about	Ynghylch Ghal Bol
 about_body	Negesydd wedi'i amgryptio o ben i ben. Mae pob dyfais yn cadw ei hanes sgwrsio ei hun.
 no_status	Dim statws wedi'i osod
 save_backup	Cadwch eich copi wrth gefn
-save_backup_body	Cadwch y copi wrth gefn wedi'i amgryptio cyn sgwrsio. Does dim modd adfer yr hunaniaeth hon hebddo a heb gyfrinair yr ap.
+save_backup_body	Cadwch y copi wrth gefn wedi'i amgryptio cyn sgwrsio.
 back	Nôl
 join_go	Ymuno
 add_go	Ychwanegu cyswllt
@@ -88,6 +88,7 @@ private_key_hex	Allwedd breifat (hex)
 show	Dangos
 hide	Cuddio
 unlock_with_biometrics	Datgloi â biometreg
+forgot_password	Wedi anghofio'ch cyfrinair?
 delete_identity	Dileu'r hunaniaeth ar y ddyfais hon
 import_keystore_backup	Mewnforio copi wrth gefn o'r storfa allweddi
 import_backup_body	Gludwch JSON cyfan y storfa allweddi (y ffeil a gadwyd fel ghalbol-keystore.json). Defnyddiwch yr un cyfrinair ap ag a roddwch ar y sgrin datgloi.
@@ -222,6 +223,7 @@ msg_app_namespace_required	Mae angen gofod enwau'r ap.
 msg_invalid_app_namespace	Mae gofod enwau'r ap yn annilys.
 msg_too_many_unlock_attempts	Gormod o ymdrechion i ddatgloi. Rhowch gynnig arall cyn bo hir.
 msg_wrong_password	Cyfrinair anghywir, neu mae'r data a gadwyd wedi'i ddifrodi.
+msg_key_other_identity	Mae'r allwedd breifat hon yn perthyn i hunaniaeth arall.
 msg_biometric_not_available	Dydy datgloi biometrig ddim ar gael.
 msg_biometric_enabled	Datgloi biometrig wedi'i alluogi. Gallwch ddatgloi o'r sgrin hunaniaeth.
 msg_identity_deleted	Hunaniaeth wedi'i dileu o'r ddyfais hon
@@ -233,7 +235,7 @@ msg_backup_paste_too_large	Mae'r copi wrth gefn a gludwyd yn fwy na {mb} MB
 msg_paste_keystore_backup	Gludwch gopi wrth gefn JSON y storfa allweddi.
 msg_not_a_backup_json	Dydy hwnnw ddim yn edrych fel copi wrth gefn JSON o storfa allweddi Ghal Bol.
 msg_not_a_backup_file	Dydy'r ffeil honno ddim yn gopi wrth gefn JSON o storfa allweddi.
-msg_reveal_key_warning	Gall unrhyw un sydd â'r allwedd hon a'ch cyfrinair reoli'r hunaniaeth hon.
+msg_reveal_key_warning	Gall unrhyw un sydd â'r allwedd hon reoli'r hunaniaeth hon.
 msg_password_changed	Cyfrinair wedi'i newid. Allforiwch gopi wrth gefn newydd. Mae copïau wrth gefn hŷn yn dal i ddefnyddio'r hen gyfrinair.
 msg_enter_current_and_new	Rhowch y cyfrinair presennol a chyfrinair newydd.
 msg_passwords_do_not_match	Dydy'r cyfrinair newydd a'r cadarnhad ddim yn cyfateb.

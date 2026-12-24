@@ -60,7 +60,7 @@ about	O aplikaciji Ghal Bol
 about_body	Messenger sa šifriranjem s kraja na kraj. Svaki uređaj čuva vlastiti zapis razgovora.
 no_status	Status nije postavljen
 save_backup	Sačuvajte rezervnu kopiju
-save_backup_body	Sačuvajte šifriranu rezervnu kopiju prije korištenja razgovora. Bez nje i lozinke aplikacije ovaj se identitet ne može vratiti.
+save_backup_body	Sačuvajte šifriranu rezervnu kopiju prije korištenja razgovora.
 back	Nazad
 join_go	Pridruži se
 add_go	Dodaj kontakt
@@ -94,6 +94,7 @@ private_key_hex	Privatni ključ (hex)
 show	Prikaži
 hide	Sakrij
 unlock_with_biometrics	Otključaj biometrijom
+forgot_password	Zaboravili ste lozinku?
 delete_identity	Izbriši identitet s ovog uređaja
 import_keystore_backup	Uvezi rezervnu kopiju skladišta ključeva
 import_backup_body	Zalijepite cijeli JSON skladišta ključeva (datoteka sačuvana kao ghalbol-keystore.json). Koristite istu lozinku aplikacije koju unosite na ekranu za otključavanje.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Potreban je prostor imena aplikacije.
 msg_invalid_app_namespace	Prostor imena aplikacije nije važeći.
 msg_too_many_unlock_attempts	Previše pokušaja otključavanja. Pokušajte ponovo malo kasnije.
 msg_wrong_password	Pogrešna lozinka ili su sačuvani podaci oštećeni.
+msg_key_other_identity	Ovaj privatni ključ pripada drugom identitetu.
 msg_biometric_not_available	Biometrijsko otključavanje nije dostupno.
 msg_biometric_enabled	Biometrijsko otključavanje je uključeno. Možete otključavati sa ekrana identiteta.
 msg_identity_deleted	Identitet je izbrisan s ovog uređaja
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Zalijepljena rezervna kopija veća je od {mb} MB
 msg_paste_keystore_backup	Zalijepite JSON rezervne kopije skladišta ključeva.
 msg_not_a_backup_json	To ne izgleda kao JSON rezervne kopije skladišta ključeva za Ghal Bol.
 msg_not_a_backup_file	Ta datoteka nije JSON rezervne kopije skladišta ključeva.
-msg_reveal_key_warning	Ko god ima ovaj ključ i vašu lozinku, može upravljati ovim identitetom.
+msg_reveal_key_warning	Ko god ima ovaj ključ, može upravljati ovim identitetom.
 msg_password_changed	Lozinka je promijenjena. Izvezite novu rezervnu kopiju. Starije kopije i dalje koriste staru lozinku.
 msg_enter_current_and_new	Unesite trenutnu i novu lozinku.
 msg_passwords_do_not_match	Nova lozinka i potvrda se ne podudaraju.

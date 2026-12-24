@@ -50,12 +50,12 @@ fn validate_outbound_attachment_path(file_path: &str) -> Result<String, String> 
     if path.contains("..") {
         return Err("That file path is not allowed.".into());
     }
-    let pb = std::path::Path::new(path);
-    let meta = std::fs::metadata(pb).map_err(|_| "could not open attachment file".to_string())?;
-    if !meta.is_file() {
+    if std::path::Path::new(path).is_dir() {
         return Err("attachment path must be a file".into());
     }
-    if meta.len() > crate::attach_v1::MAX_FILE_SIZE_BYTES {
+    let len = crate::local_media::len(&crate::local_media::active_config(), path)
+        .ok_or("could not open attachment file")?;
+    if len > crate::attach_v1::MAX_FILE_SIZE_BYTES {
         return Err("attachment file is too large".into());
     }
     Ok(path.to_string())
@@ -223,7 +223,8 @@ pub fn resend_failed(peer_public_key_hex: &str, old_message_id: &str) -> Result<
             .map(str::trim)
             .filter(|s| !s.is_empty())
             .ok_or_else(|| "voice file missing for resend".to_string())?;
-        let opus = std::fs::read(path).map_err(|e| format!("read voice: {e}"))?;
+        let opus = crate::local_media::read(&crate::local_media::active_config(), path)
+            .map_err(|e| format!("read voice: {e}"))?;
         let duration_ms = line.duration_ms.unwrap_or(1).max(1);
         return send_voice_note(&peer, duration_ms, opus);
     }
@@ -557,37 +558,32 @@ pub fn voice_note_toggle() -> Result<Option<(u32, Vec<u8>)>, String> {
     crate::voice_note::voice_note_toggle()
 }
 
-fn host_user_file_cfg() -> crate::storage::StorageConfig {
-    let ns = crate::dm_event_handler::active_app_namespace()
-        .or_else(crate::app_paths::detect_keystore_app_namespace)
-        .unwrap_or_else(super::identity::default_app_namespace);
-    crate::app_paths::storage_config_for_namespace(&ns)
-}
-
-fn resolve_host_user_file(path: &str) -> Result<std::path::PathBuf, String> {
-    let cfg = host_user_file_cfg();
-    crate::app_paths::resolve_user_file_path(&cfg, path)
-        .map_err(|_| "Attachment file is missing".into())
+/// End other apps' access to the file given to them by [`open_local_file`]. Needs no password, so
+/// the app calls it when it starts and when it is locked.
+pub fn remove_opened_copies() {
+    crate::local_media::remove_open_copies();
 }
 
 /// Copy a downloaded attachment into the user's Downloads folder.
 /// Returns a short status string suitable for the chat status line.
 pub fn save_attachment(local_path: &str) -> Result<String, String> {
-    let src_path = resolve_host_user_file(local_path)?;
-    let meta = std::fs::metadata(&src_path).map_err(|e| e.to_string())?;
-    if meta.len() > crate::attach_v1::MAX_FILE_SIZE_BYTES {
+    let cfg = crate::local_media::active_config();
+    if crate::local_media::len(&cfg, local_path)
+        .is_some_and(|n| n > crate::attach_v1::MAX_FILE_SIZE_BYTES)
+    {
         return Err("Attachment file is too large to save".into());
     }
+    let bytes = crate::local_media::read_own_file(&cfg, local_path)
+        .map_err(|_| "Attachment file is missing".to_string())?;
     let name = crate::attach_v1::sanitize_file_name(
-        src_path
+        std::path::Path::new(local_path.trim())
             .file_name()
             .and_then(|n| n.to_str())
             .unwrap_or("attachment"),
     );
     #[cfg(target_os = "android")]
     {
-        let src = src_path.to_string_lossy();
-        return crate::incoming_call_android::save_file_to_downloads(&src, &name);
+        return crate::incoming_call_android::save_file_to_downloads(&bytes, &name);
     }
     #[cfg(not(target_os = "android"))]
     {
@@ -629,7 +625,7 @@ pub fn save_attachment(local_path: &str) -> Result<String, String> {
                 }
             }
         }
-        std::fs::copy(&src_path, &dest).map_err(|e| format!("Could not save attachment: {e}"))?;
+        std::fs::write(&dest, &bytes).map_err(|e| format!("Could not save attachment: {e}"))?;
         Ok(format!("Saved to {}", dest.display()))
     }
 }
@@ -686,46 +682,29 @@ pub fn file_can_run(path: &str) -> bool {
         .is_some_and(|e| EXTENSIONS.contains(&e.to_ascii_lowercase().as_str()))
 }
 
+/// Show a photo or file in another app.
+#[cfg(target_os = "android")]
+pub fn open_local_file(path: &str) -> Result<(), String> {
+    crate::local_media::open_in_viewer(&crate::local_media::active_config(), path)
+}
+
+/// Show a photo or file in another app.
+#[cfg(not(target_os = "android"))]
 pub fn open_local_file(path: &str) -> Result<(), String> {
     if file_can_run(path) {
         return Err("That file path is not allowed.".into());
     }
-    let path = resolve_host_user_file(path)
+    let path = crate::local_media::copy_for_viewer(&crate::local_media::active_config(), path)
         .map_err(|_| "That file is not on this device yet.".to_string())?;
-    let path = path.to_string_lossy();
-    #[cfg(target_os = "android")]
-    {
-        return crate::incoming_call_android::open_file(path.as_ref());
-    }
     #[cfg(target_os = "windows")]
-    {
-        // Not `cmd /C start`: the sender chose the file name, and cmd would run what follows an `&`.
-        std::process::Command::new("explorer.exe")
-            .arg(path.as_ref())
-            .spawn()
-            .map_err(|e| e.to_string())?;
-        return Ok(());
-    }
+    // Not `cmd /C start`: the sender chose the file name, and cmd would run what follows an `&`.
+    let mut opener = std::process::Command::new("explorer.exe");
     #[cfg(target_os = "macos")]
-    {
-        std::process::Command::new("open")
-            .arg(path.as_ref())
-            .spawn()
-            .map_err(|e| e.to_string())?;
-        return Ok(());
-    }
-    #[cfg(all(
-        not(target_os = "android"),
-        not(target_os = "windows"),
-        not(target_os = "macos")
-    ))]
-    {
-        std::process::Command::new("xdg-open")
-            .arg(path.as_ref())
-            .spawn()
-            .map_err(|e| e.to_string())?;
-        Ok(())
-    }
+    let mut opener = std::process::Command::new("open");
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    let mut opener = std::process::Command::new("xdg-open");
+    opener.arg(path).spawn().map_err(|e| e.to_string())?;
+    Ok(())
 }
 
 /// Soft UI/API ceiling — sealed delivery blobs stay well under the 4 MiB ciphertext cap.

@@ -56,7 +56,7 @@ about	Ghal Bol ବିଷୟରେ
 about_body	ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ଏନକ୍ରିପ୍ଟେଡ୍ ମେସେଞ୍ଜର। ପ୍ରତ୍ୟେକ ଡିଭାଇସ ନିଜର କଥୋପକଥନ ନିଜେ ରଖେ।
 no_status	କୌଣସି ଷ୍ଟାଟସ୍ ନାହିଁ
 save_backup	ଆପଣଙ୍କ ବ୍ୟାକଅପ୍ ସେଭ କରନ୍ତୁ
-save_backup_body	ଚାଟ୍ ଆରମ୍ଭ ପୂର୍ବରୁ ଏନକ୍ରିପ୍ଟ କରାଯାଇଥିବା ବ୍ୟାକଅପ୍ ସେଭ କରନ୍ତୁ। ଏହା ଓ ଆପଣଙ୍କ ଆପ୍ ପାସୱାର୍ଡ ବିନା ଏହି ପରିଚୟ ଫେରିପାଇ ହେବ ନାହିଁ।
+save_backup_body	ଚାଟ୍ ଆରମ୍ଭ ପୂର୍ବରୁ ଏନକ୍ରିପ୍ଟ କରାଯାଇଥିବା ବ୍ୟାକଅପ୍ ସେଭ କରନ୍ତୁ।
 back	ପଛକୁ
 join_go	ଯୋଗ ଦିଅନ୍ତୁ
 add_go	ଯୋଗାଯୋଗ ଯୋଡ଼ନ୍ତୁ
@@ -88,6 +88,7 @@ private_key_hex	ପ୍ରାଇଭେଟ୍ କି (ହେକ୍ସ)
 show	ଦେଖାନ୍ତୁ
 hide	ଲୁଚାନ୍ତୁ
 unlock_with_biometrics	ବାୟୋମେଟ୍ରିକ୍ ଦ୍ୱାରା ଅନଲକ୍
+forgot_password	ପାସୱାର୍ଡ ଭୁଲିଗଲେ?
 delete_identity	ଏହି ଡିଭାଇସରୁ ପରିଚୟ ଡିଲିଟ୍ କରନ୍ତୁ
 import_keystore_backup	କି-ଷ୍ଟୋର ବ୍ୟାକଅପ୍ ଇମ୍ପୋର୍ଟ କରନ୍ତୁ
 import_backup_body	ସମ୍ପୂର୍ଣ୍ଣ କି-ଷ୍ଟୋର JSON ପେଷ୍ଟ କରନ୍ତୁ (ghalbol-keystore.json ନାମରେ ସେଭ ହୋଇଥିବା ଫାଇଲ୍)। ଅନଲକ୍ ସ୍କ୍ରିନରେ ଦେଉଥିବା ଆପ୍ ପାସୱାର୍ଡ ହିଁ ଦିଅନ୍ତୁ।
@@ -222,6 +223,7 @@ msg_app_namespace_required	ଆପ୍ ନେମସ୍ପେସ୍ ଦେବା �
 msg_invalid_app_namespace	ଆପ୍ ନେମସ୍ପେସ୍ ଠିକ୍ ନୁହେଁ।
 msg_too_many_unlock_attempts	ବହୁତ ଥର ଅନଲକ୍ ଚେଷ୍ଟା ହେଲା। କିଛି ସମୟ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।
 msg_wrong_password	ପାସୱାର୍ଡ ଭୁଲ, କିମ୍ବା ସେଭ ହୋଇଥିବା ଡାଟା ନଷ୍ଟ ହୋଇଯାଇଛି।
+msg_key_other_identity	ଏହି ପ୍ରାଇଭେଟ୍ କି ଅନ୍ୟ ଏକ ପରିଚୟର।
 msg_biometric_not_available	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍ ଉପଲବ୍ଧ ନାହିଁ।
 msg_biometric_enabled	ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍ ଚାଲୁ ହେଲା। ପରିଚୟ ସ୍କ୍ରିନରୁ ଅନଲକ୍ କରିପାରିବେ।
 msg_identity_deleted	ଏହି ଡିଭାଇସରୁ ପରିଚୟ ଡିଲିଟ୍ ହେଲା
@@ -233,7 +235,7 @@ msg_backup_paste_too_large	ପେଷ୍ଟ କରାଯାଇଥିବା ବ୍
 msg_paste_keystore_backup	କି-ଷ୍ଟୋର JSON ବ୍ୟାକଅପ୍ ପେଷ୍ଟ କରନ୍ତୁ।
 msg_not_a_backup_json	ଏହା Ghal Bol କି-ଷ୍ଟୋର ବ୍ୟାକଅପ୍ JSON ପରି ଲାଗୁନାହିଁ।
 msg_not_a_backup_file	ଏହି ଫାଇଲ୍ କି-ଷ୍ଟୋର ବ୍ୟାକଅପ୍ JSON ନୁହେଁ।
-msg_reveal_key_warning	ଏହି କି ଓ ଆପଣଙ୍କ ପାସୱାର୍ଡ ଯାହା ପାଖରେ ଥିବ, ସେ ଏହି ପରିଚୟକୁ ନିୟନ୍ତ୍ରଣ କରିପାରିବେ।
+msg_reveal_key_warning	ଏହି କି ଯାହା ପାଖରେ ଥିବ, ସେ ଏହି ପରିଚୟକୁ ନିୟନ୍ତ୍ରଣ କରିପାରିବେ।
 msg_password_changed	ପାସୱାର୍ଡ ବଦଳିଲା। ନୂଆ ବ୍ୟାକଅପ୍ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ। ପୁରୁଣା ବ୍ୟାକଅପ୍‌ରେ ପୁରୁଣା ପାସୱାର୍ଡ ହିଁ ରହିବ।
 msg_enter_current_and_new	ବର୍ତ୍ତମାନର ପାସୱାର୍ଡ ଓ ଏକ ନୂଆ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ।
 msg_passwords_do_not_match	ନୂଆ ପାସୱାର୍ଡ ଓ ନିଶ୍ଚିତକରଣ ମେଳ ଖାଉନାହିଁ।

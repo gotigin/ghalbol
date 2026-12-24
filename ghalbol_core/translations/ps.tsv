@@ -60,7 +60,7 @@ about	د Ghal Bol په اړه
 about_body	له سر تر سره کوډ شوی پیغام رسوونکی. هره وسیله د خبرو خپل ریکارډ ساتي.
 no_status	هېڅ حالت نه دی ټاکل شوی
 save_backup	خپل بیک اپ خوندي کړئ
-save_backup_body	د چیټ له کارولو مخکې کوډ شوی بیک اپ خوندي کړئ. دا هویت له دې بیک اپ او د اپ له پټنوم پرته بېرته نه شي راګرځېدلی.
+save_backup_body	د چیټ له کارولو مخکې کوډ شوی بیک اپ خوندي کړئ.
 back	شاته
 join_go	ګډون وکړئ
 add_go	اړیکه زیاته کړئ
@@ -94,6 +94,7 @@ private_key_hex	خصوصي کیلي (هېګز)
 show	ښودل
 hide	پټول
 unlock_with_biometrics	د ګوتې نښې یا مخ په واسطه خلاصول
+forgot_password	پټنوم مو هېر دی؟
 delete_identity	له دې وسیلې هویت ړنګ کړئ
 import_keystore_backup	د کیليو زېرمې بیک اپ راوړئ
 import_backup_body	د کیليو زېرمې بشپړ JSON پېست کړئ (هغه فایل چې د ghalbol-keystore.json په نوم خوندي شوی). هماغه د اپ پټنوم وکاروئ چې د خلاصولو په پاڼه کې یې لیکئ.
@@ -240,6 +241,7 @@ msg_app_namespace_required	د اپ نوم‌ځای اړین دی.
 msg_invalid_app_namespace	د اپ نوم‌ځای سم نه دی.
 msg_too_many_unlock_attempts	د خلاصولو ډېرې هڅې وشوې. لږ وروسته بیا هڅه وکړئ.
 msg_wrong_password	پټنوم غلط دی، یا خوندي شوي معلومات خراب شوي دي.
+msg_key_other_identity	دا خصوصي کیلي د بل هویت ده.
 msg_biometric_not_available	د ګوتې نښې خلاصول شتون نه لري.
 msg_biometric_enabled	د ګوتې نښې خلاصول فعال شو. د هویت له پاڼې یې خلاصولی شئ.
 msg_identity_deleted	هویت له دې وسیلې ړنګ شو
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	پېست شوی بیک اپ له {mb} MB لوی دی
 msg_paste_keystore_backup	د کیليو زېرمې JSON بیک اپ پېست کړئ.
 msg_not_a_backup_json	دا د Ghal Bol د کیليو زېرمې JSON بیک اپ ته ورته نه ښکاري.
 msg_not_a_backup_file	دا فایل د کیليو زېرمې JSON بیک اپ نه دی.
-msg_reveal_key_warning	هر څوک چې دا کیلي او ستاسو پټنوم ولري، کولی شي دا هویت کنټرول کړي.
+msg_reveal_key_warning	هر څوک چې دا کیلي ولري، کولی شي دا هویت کنټرول کړي.
 msg_password_changed	پټنوم بدل شو. نوی بیک اپ صادر کړئ. زاړه بیک اپونه لا هم په زاړه پټنوم خلاصېږي.
 msg_enter_current_and_new	اوسنی پټنوم او یو نوی پټنوم ولیکئ.
 msg_passwords_do_not_match	نوی پټنوم او د هغه تایید سره سمون نه خوري.

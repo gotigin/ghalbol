@@ -60,7 +60,7 @@ about	درباره Ghal Bol
 about_body	پیام‌رسان با رمزگذاری سرتاسری. هر دستگاه سابقه گفتگوی خودش را نگه می‌دارد.
 no_status	وضعیتی تنظیم نشده
 save_backup	پشتیبان خود را ذخیره کنید
-save_backup_body	پیش از استفاده از گفتگو، پشتیبان رمزگذاری‌شده را ذخیره کنید. این هویت بدون آن و بدون گذرواژه برنامه قابل بازیابی نیست.
+save_backup_body	پیش از استفاده از گفتگو، پشتیبان رمزگذاری‌شده را ذخیره کنید.
 back	بازگشت
 join_go	پیوستن
 add_go	افزودن مخاطب
@@ -94,6 +94,7 @@ private_key_hex	کلید خصوصی (هگزادسیمال)
 show	نمایش
 hide	پنهان کردن
 unlock_with_biometrics	باز کردن با اثر انگشت یا چهره
+forgot_password	گذرواژه را فراموش کرده‌اید؟
 delete_identity	حذف هویت از این دستگاه
 import_keystore_backup	وارد کردن پشتیبان انبار کلید
 import_backup_body	متن کامل JSON انبار کلید را بچسبانید (پرونده‌ای که با نام ghalbol-keystore.json ذخیره شده). همان گذرواژه برنامه را که در صفحه باز کردن قفل وارد می‌کنید به کار ببرید.
@@ -240,6 +241,7 @@ msg_app_namespace_required	فضای نام برنامه لازم است.
 msg_invalid_app_namespace	فضای نام برنامه نامعتبر است.
 msg_too_many_unlock_attempts	تلاش‌های زیادی برای باز کردن قفل شده است. کمی بعد دوباره امتحان کنید.
 msg_wrong_password	گذرواژه نادرست است، یا داده‌های ذخیره‌شده آسیب دیده‌اند.
+msg_key_other_identity	این کلید خصوصی متعلق به هویت دیگری است.
 msg_biometric_not_available	باز کردن با اثر انگشت در دسترس نیست.
 msg_biometric_enabled	باز کردن با اثر انگشت فعال شد. می‌توانید از صفحه هویت قفل را باز کنید.
 msg_identity_deleted	هویت از این دستگاه حذف شد
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	متن چسبانده‌شده پشتیبان بزر�
 msg_paste_keystore_backup	پشتیبان JSON انبار کلید را بچسبانید.
 msg_not_a_backup_json	این به پشتیبان JSON انبار کلید Ghal Bol شبیه نیست.
 msg_not_a_backup_file	این پرونده پشتیبان JSON انبار کلید نیست.
-msg_reveal_key_warning	هر کسی که این کلید و گذرواژه شما را داشته باشد می‌تواند این هویت را در اختیار بگیرد.
+msg_reveal_key_warning	هر کسی که این کلید را داشته باشد می‌تواند این هویت را در اختیار بگیرد.
 msg_password_changed	گذرواژه تغییر کرد. یک پشتیبان تازه صادر کنید. پشتیبان‌های قدیمی‌تر همچنان با گذرواژه قبلی کار می‌کنند.
 msg_enter_current_and_new	گذرواژه فعلی و یک گذرواژه تازه وارد کنید.
 msg_passwords_do_not_match	گذرواژه جدید و تکرار آن یکسان نیستند.

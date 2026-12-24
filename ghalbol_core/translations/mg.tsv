@@ -60,7 +60,7 @@ about	Momba ny Ghal Bol
 about_body	Fifanakalozan-kafatra voaaro hatramin'ny mpandefa ka hatramin'ny mpandray. Samy mitahiry ny tantaran'ny resaka ho azy ny fitaovana tsirairay.
 no_status	Tsy misy sata voafaritra
 save_backup	Tehirizo ny tahirinao
-save_backup_body	Tehirizo ny tahiry voaaro alohan'ny hiresahana. Tsy azo averina ity famantarana ity raha tsy misy izany sy ny teny miafin'ny app.
+save_backup_body	Tehirizo ny tahiry voaaro alohan'ny hiresahana.
 back	Hiverina
 join_go	Hiditra
 add_go	Hanampy mpifandray
@@ -94,6 +94,7 @@ private_key_hex	Lakile manokana (hex)
 show	Asehoy
 hide	Afeno
 unlock_with_biometrics	Sokafy amin'ny dian-tanana na tarehy
+forgot_password	Hadino ny teny miafina?
 delete_identity	Fafao ny famantarana amin'ity fitaovana ity
 import_keystore_backup	Hampiditra tahirin'ny fitahirizan-dakile
 import_backup_body	Apetaho manontolo ny JSON an'ny fitahirizan-dakile (ilay rakitra voatahiry hoe ghalbol-keystore.json). Ampiasao ilay teny miafin'ny app ampidirinao eo amin'ny efijery fanokafana.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Ilaina ny sehatry ny anaran'ny app.
 msg_invalid_app_namespace	Tsy mety ny sehatry ny anaran'ny app.
 msg_too_many_unlock_attempts	Be loatra ny andrana nanokafana. Andramo indray afaka kelikely.
 msg_wrong_password	Diso ny teny miafina, na simba ny angona voatahiry.
+msg_key_other_identity	An'ny famantarana hafa ity lakile manokana ity.
 msg_biometric_not_available	Tsy misy ny fanokafana amin'ny dian-tanana na tarehy.
 msg_biometric_enabled	Nalefa ny fanokafana amin'ny dian-tanana na tarehy. Afaka manokatra eo amin'ny efijery famantarana ianao.
 msg_identity_deleted	Voafafa tamin'ity fitaovana ity ny famantarana
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Mihoatra ny {mb} MB ny tahiry napetaka
 msg_paste_keystore_backup	Apetaho ny tahiry JSON an'ny fitahirizan-dakile.
 msg_not_a_backup_json	Tsy toa tahiry JSON an'ny fitahirizan-dakile Ghal Bol izany.
 msg_not_a_backup_file	Tsy tahiry JSON an'ny fitahirizan-dakile io rakitra io.
-msg_reveal_key_warning	Izay manana ity lakile ity sy ny teny miafinao dia afaka mifehy ity famantarana ity.
+msg_reveal_key_warning	Izay manana ity lakile ity dia afaka mifehy ity famantarana ity.
 msg_password_changed	Voaova ny teny miafina. Avoahy tahiry vaovao. Mbola mampiasa ny teny miafina taloha ny tahiry taloha.
 msg_enter_current_and_new	Ampidiro ny teny miafina ankehitriny sy teny miafina vaovao.
 msg_passwords_do_not_match	Tsy mitovy ny teny miafina vaovao sy ny fanamafisana.

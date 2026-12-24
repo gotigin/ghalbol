@@ -60,7 +60,7 @@ about	O aplikacji Ghal Bol
 about_body	Komunikator z szyfrowaniem end-to-end. Każde urządzenie przechowuje własną historię rozmów.
 no_status	Brak statusu
 save_backup	Zapisz kopię zapasową
-save_backup_body	Zapisz zaszyfrowaną kopię zapasową, zanim zaczniesz czatować. Bez niej i hasła aplikacji tej tożsamości nie da się odzyskać.
+save_backup_body	Zapisz zaszyfrowaną kopię zapasową, zanim zaczniesz czatować.
 back	Wstecz
 join_go	Dołącz
 add_go	Dodaj kontakt
@@ -94,6 +94,7 @@ private_key_hex	Klucz prywatny (hex)
 show	Pokaż
 hide	Ukryj
 unlock_with_biometrics	Odblokuj biometrią
+forgot_password	Nie pamiętasz hasła?
 delete_identity	Usuń tożsamość z tego urządzenia
 import_keystore_backup	Importuj kopię magazynu kluczy
 import_backup_body	Wklej cały JSON magazynu kluczy (plik zapisany jako ghalbol-keystore.json). Użyj tego samego hasła aplikacji, które wpisujesz na ekranie odblokowania.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Przestrzeń nazw aplikacji jest wymagana.
 msg_invalid_app_namespace	Nieprawidłowa przestrzeń nazw aplikacji.
 msg_too_many_unlock_attempts	Zbyt wiele prób odblokowania. Spróbuj ponownie za chwilę.
 msg_wrong_password	Błędne hasło albo zapisane dane są uszkodzone.
+msg_key_other_identity	Ten klucz prywatny należy do innej tożsamości.
 msg_biometric_not_available	Odblokowanie biometryczne jest niedostępne.
 msg_biometric_enabled	Włączono odblokowanie biometryczne. Możesz odblokować na ekranie tożsamości.
 msg_identity_deleted	Tożsamość usunięta z tego urządzenia
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Wklejona kopia zapasowa jest większa niż {mb} MB
 msg_paste_keystore_backup	Wklej kopię zapasową magazynu kluczy (JSON).
 msg_not_a_backup_json	To nie wygląda na kopię zapasową magazynu kluczy Ghal Bol (JSON).
 msg_not_a_backup_file	Ten plik nie jest kopią zapasową magazynu kluczy (JSON).
-msg_reveal_key_warning	Każdy, kto ma ten klucz i Twoje hasło, może przejąć tę tożsamość.
+msg_reveal_key_warning	Każdy, kto ma ten klucz, może przejąć tę tożsamość.
 msg_password_changed	Hasło zmienione. Wyeksportuj nową kopię zapasową. Starsze kopie nadal używają starego hasła.
 msg_enter_current_and_new	Wpisz obecne hasło i nowe hasło.
 msg_passwords_do_not_match	Nowe hasło i potwierdzenie nie są takie same.

@@ -23,7 +23,7 @@ Guest scans host. Mutual QR is not required.
 
 - Not a phone-number messenger and not an SMS app
 - Not a group chat, feed, or public profile
-- Not a cloud backup of your chats. Uninstall removes the local copy. We cannot restore a forgotten app password
+- Not a cloud backup of your chats. Uninstall removes the local copy. We cannot restore a forgotten app password; your private key and its algorithm can set a new one
 - Not a paid cloud mailbox. Production messaging uses the free Ghal Bol delivery service
 - Not spelled **GhalBol**. That camel case is not a brand
 

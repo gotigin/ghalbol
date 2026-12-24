@@ -774,7 +774,6 @@ impl App {
             ui.chat_log.render()
         });
         let field_hints = [
-            (ids!(password_input), tx("password_hint")),
             (ids!(secret_input), tx("private_key_hex")),
             (ids!(search_input), tx("search_contacts")),
             (ids!(composer), tx("message")),

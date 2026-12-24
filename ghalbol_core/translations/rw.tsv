@@ -60,7 +60,7 @@ about	Ibyerekeye Ghal Bol
 about_body	Porogaramu y'ubutumwa buhishe kuva ku wohereza kugeza ku wakira. Buri gikoresho kibika amateka yacyo y'ibiganiro.
 no_status	Nta miterere yashyizweho
 save_backup	Bika kopi yawe
-save_backup_body	Bika kopi ihishe mbere yo gutangira kuganira. Uyu mwirondoro ntushobora kugarurwa utayifite n'ijambobanga rya porogaramu.
+save_backup_body	Bika kopi ihishe mbere yo gutangira kuganira.
 back	Subira inyuma
 join_go	Injira
 add_go	Ongeraho uwo tuvugana
@@ -94,6 +94,7 @@ private_key_hex	Urufunguzo bwite (hex)
 show	Erekana
 hide	Hisha
 unlock_with_biometrics	Fungura ukoresheje igikumwe cyangwa isura
+forgot_password	Wibagiwe ijambobanga?
 delete_identity	Siba umwirondoro kuri iki gikoresho
 import_keystore_backup	Injiza kopi y'ububiko bw'imfunguzo
 import_backup_body	Shyiramo JSON yose y'ububiko bw'imfunguzo (dosiye yabitswe nka ghalbol-keystore.json). Koresha ijambobanga rimwe wandika kuri ecran yo gufungura.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Umwanya w'izina wa porogaramu urakenewe.
 msg_invalid_app_namespace	Umwanya w'izina wa porogaramu ntukwiye.
 msg_too_many_unlock_attempts	Wagerageje gufungura inshuro nyinshi cyane. Ongera ugerageze mu kanya.
 msg_wrong_password	Ijambobanga si ryo, cyangwa amakuru yabitswe yangiritse.
+msg_key_other_identity	Uru rufunguzo bwite ni urw'undi mwirondoro.
 msg_biometric_not_available	Gufungura n'igikumwe cyangwa isura ntibiboneka.
 msg_biometric_enabled	Gufungura n'igikumwe cyangwa isura byemerewe. Ushobora gufungura uhereye kuri ecran y'umwirondoro.
 msg_identity_deleted	Umwirondoro wasibwe kuri iki gikoresho
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Kopi washyizemo irenze {mb} MB
 msg_paste_keystore_backup	Shyiramo kopi ya JSON y'ububiko bw'imfunguzo.
 msg_not_a_backup_json	Ibyo ntibisa na kopi ya JSON y'ububiko bw'imfunguzo bwa Ghal Bol.
 msg_not_a_backup_file	Iyo dosiye si kopi ya JSON y'ububiko bw'imfunguzo.
-msg_reveal_key_warning	Umuntu wese ufite uru rufunguzo n'ijambobanga ryawe ashobora kugenzura uyu mwirondoro.
+msg_reveal_key_warning	Umuntu wese ufite uru rufunguzo ashobora kugenzura uyu mwirondoro.
 msg_password_changed	Ijambobanga ryahinduwe. Ohereza kopi nshya. Kopi za kera ziracyakoresha ijambobanga rya kera.
 msg_enter_current_and_new	Andika ijambobanga ry'ubu n'irishya.
 msg_passwords_do_not_match	Ijambobanga rishya n'iryemeza ntibihuye.

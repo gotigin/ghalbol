@@ -56,7 +56,7 @@ about	Ghal Bol-ৰ বিষয়ে
 about_body	এণ্ড-টু-এণ্ড এনক্ৰিপ্টেড মেছেঞ্জাৰ। প্ৰতিটো ডিভাইচে নিজৰ কথোপকথন নিজে ৰাখে।
 no_status	কোনো ষ্টেটাছ নাই
 save_backup	আপোনাৰ বেকআপ সংৰক্ষণ কৰক
-save_backup_body	চেট আৰম্ভ কৰাৰ আগতে এনক্ৰিপ্ট কৰা বেকআপ সংৰক্ষণ কৰক। এইটো আৰু আপোনাৰ এপ পাছৱৰ্ড অবিহনে এই পৰিচয় ঘূৰাই পোৱা নাযাব।
+save_backup_body	চেট আৰম্ভ কৰাৰ আগতে এনক্ৰিপ্ট কৰা বেকআপ সংৰক্ষণ কৰক।
 back	উভতি যাওক
 join_go	যোগ দিয়ক
 add_go	যোগাযোগ যোগ কৰক
@@ -88,6 +88,7 @@ private_key_hex	প্ৰাইভেট কী (হেক্স)
 show	দেখুৱাওক
 hide	লুকুৱাওক
 unlock_with_biometrics	বায়'মেট্ৰিকেৰে আনলক
+forgot_password	পাছৱৰ্ড পাহৰিলে?
 delete_identity	এই ডিভাইচৰ পৰা পৰিচয় মচক
 import_keystore_backup	কী-ষ্ট'ৰ বেকআপ ইমপ'ৰ্ট কৰক
 import_backup_body	সম্পূৰ্ণ কী-ষ্ট'ৰ JSON পেষ্ট কৰক (ghalbol-keystore.json নামেৰে সংৰক্ষণ কৰা ফাইলটো)। আনলক স্ক্ৰীণত দিয়া এপ পাছৱৰ্ডটোৱেই দিয়ক।
@@ -222,6 +223,7 @@ msg_app_namespace_required	এপ নেমস্পেচ দিব লাগ�
 msg_invalid_app_namespace	এপ নেমস্পেচ শুদ্ধ নহয়।
 msg_too_many_unlock_attempts	বহুবাৰ আনলকৰ চেষ্টা কৰা হ'ল। অলপ পিছত আকৌ চেষ্টা কৰক।
 msg_wrong_password	পাছৱৰ্ড ভুল, নহলে সংৰক্ষিত ডেটা নষ্ট হৈছে।
+msg_key_other_identity	এই প্ৰাইভেট কী অন্য এটা পৰিচয়ৰ।
 msg_biometric_not_available	বায়'মেট্ৰিক আনলক উপলব্ধ নহয়।
 msg_biometric_enabled	বায়'মেট্ৰিক আনলক অন হ'ল। পৰিচয় স্ক্ৰীণৰ পৰা আনলক কৰিব পাৰিব।
 msg_identity_deleted	এই ডিভাইচৰ পৰা পৰিচয় মচা হ'ল
@@ -233,7 +235,7 @@ msg_backup_paste_too_large	পেষ্ট কৰা বেকআপ {mb} MB-ত
 msg_paste_keystore_backup	কী-ষ্ট'ৰ JSON বেকআপ পেষ্ট কৰক।
 msg_not_a_backup_json	এইটো Ghal Bol কী-ষ্ট'ৰ বেকআপ JSON যেন লগা নাই।
 msg_not_a_backup_file	এই ফাইলটো কী-ষ্ট'ৰ বেকআপ JSON নহয়।
-msg_reveal_key_warning	এই কী আৰু আপোনাৰ পাছৱৰ্ড যাৰ হাতত থাকিব, তেওঁ এই পৰিচয় নিয়ন্ত্ৰণ কৰিব পাৰিব।
+msg_reveal_key_warning	এই কী যাৰ হাতত থাকিব, তেওঁ এই পৰিচয় নিয়ন্ত্ৰণ কৰিব পাৰিব।
 msg_password_changed	পাছৱৰ্ড সলনি হ'ল। নতুন বেকআপ এক্সপ'ৰ্ট কৰক। পুৰণি বেকআপত পুৰণি পাছৱৰ্ডেই থাকিব।
 msg_enter_current_and_new	বৰ্তমানৰ পাছৱৰ্ড আৰু এটা নতুন পাছৱৰ্ড দিয়ক।
 msg_passwords_do_not_match	নতুন পাছৱৰ্ড আৰু নিশ্চিতকৰণ মিলা নাই।

@@ -60,7 +60,7 @@ about	O aplikaci Ghal Bol
 about_body	Komunikátor s koncovým šifrováním. Každé zařízení si uchovává vlastní historii konverzací.
 no_status	Stav není nastaven
 save_backup	Uložte si zálohu
-save_backup_body	Než začnete chatovat, uložte zašifrovanou zálohu. Bez ní a bez hesla aplikace tuto identitu nelze obnovit.
+save_backup_body	Než začnete chatovat, uložte zašifrovanou zálohu.
 back	Zpět
 join_go	Připojit se
 add_go	Přidat kontakt
@@ -94,6 +94,7 @@ private_key_hex	Soukromý klíč (hex)
 show	Zobrazit
 hide	Skrýt
 unlock_with_biometrics	Odemknout biometrikou
+forgot_password	Zapomněli jste heslo?
 delete_identity	Smazat identitu z tohoto zařízení
 import_keystore_backup	Importovat zálohu úložiště klíčů
 import_backup_body	Vložte celý JSON úložiště klíčů (soubor uložený jako ghalbol-keystore.json). Použijte stejné heslo aplikace, které zadáváte na obrazovce odemknutí.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Jmenný prostor aplikace je povinný.
 msg_invalid_app_namespace	Neplatný jmenný prostor aplikace.
 msg_too_many_unlock_attempts	Příliš mnoho pokusů o odemknutí. Zkuste to znovu za chvíli.
 msg_wrong_password	Nesprávné heslo, nebo jsou uložená data poškozená.
+msg_key_other_identity	Tento soukromý klíč patří k jiné identitě.
 msg_biometric_not_available	Biometrické odemykání není k dispozici.
 msg_biometric_enabled	Biometrické odemykání je zapnuté. Můžete odemykat na obrazovce identity.
 msg_identity_deleted	Identita byla z tohoto zařízení smazána
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Vložená záloha je větší než {mb} MB
 msg_paste_keystore_backup	Vložte zálohu úložiště klíčů (JSON).
 msg_not_a_backup_json	Toto nevypadá jako záloha úložiště klíčů Ghal Bol (JSON).
 msg_not_a_backup_file	Tento soubor není záloha úložiště klíčů (JSON).
-msg_reveal_key_warning	Kdokoli s tímto klíčem a vaším heslem může tuto identitu ovládat.
+msg_reveal_key_warning	Kdokoli s tímto klíčem může tuto identitu ovládat.
 msg_password_changed	Heslo změněno. Exportujte novou zálohu. Starší zálohy dál používají staré heslo.
 msg_enter_current_and_new	Zadejte současné heslo a nové heslo.
 msg_passwords_do_not_match	Nové heslo a potvrzení se neshodují.

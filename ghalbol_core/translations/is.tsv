@@ -56,7 +56,7 @@ about	Um Ghal Bol
 about_body	Spjallforrit með dulkóðun enda á milli. Hvert tæki geymir sinn eigin spjallferil.
 no_status	Engin staða valin
 save_backup	Vistaðu öryggisafritið
-save_backup_body	Vistaðu dulkóðaða öryggisafritið áður en þú notar spjallið. Ekki er hægt að endurheimta þetta auðkenni án þess og lykilorðs forritsins.
+save_backup_body	Vistaðu dulkóðaða öryggisafritið áður en þú notar spjallið.
 back	Til baka
 join_go	Tengjast
 add_go	Bæta við tengilið
@@ -88,6 +88,7 @@ private_key_hex	Einkalykill (sextándakerfi)
 show	Sýna
 hide	Fela
 unlock_with_biometrics	Opna með lífkennum
+forgot_password	Gleymdirðu lykilorðinu?
 delete_identity	Eyða auðkenni af þessu tæki
 import_keystore_backup	Flytja inn öryggisafrit lyklageymslu
 import_backup_body	Límdu allt JSON-efni lyklageymslunnar (skráin sem var vistuð sem ghalbol-keystore.json). Notaðu sama lykilorð forritsins og á opnunarskjánum.
@@ -222,6 +223,7 @@ msg_app_namespace_required	Nafnrými forritsins er áskilið.
 msg_invalid_app_namespace	Ógilt nafnrými forritsins.
 msg_too_many_unlock_attempts	Of margar tilraunir til að opna. Reyndu aftur eftir smástund.
 msg_wrong_password	Rangt lykilorð, eða vistuðu gögnin eru skemmd.
+msg_key_other_identity	Þessi einkalykill tilheyrir öðru auðkenni.
 msg_biometric_not_available	Opnun með lífkennum er ekki í boði.
 msg_biometric_enabled	Kveikt á opnun með lífkennum. Þú getur opnað af auðkennisskjánum.
 msg_identity_deleted	Auðkenni eytt af þessu tæki
@@ -233,7 +235,7 @@ msg_backup_paste_too_large	Límda öryggisafritið er stærra en {mb} MB
 msg_paste_keystore_backup	Límdu JSON-öryggisafrit lyklageymslunnar.
 msg_not_a_backup_json	Þetta lítur ekki út eins og JSON-öryggisafrit af lyklageymslu Ghal Bol.
 msg_not_a_backup_file	Þessi skrá er ekki JSON-öryggisafrit lyklageymslu.
-msg_reveal_key_warning	Hver sem hefur þennan lykil og lykilorðið þitt getur stjórnað þessu auðkenni.
+msg_reveal_key_warning	Hver sem hefur þennan lykil getur stjórnað þessu auðkenni.
 msg_password_changed	Lykilorði breytt. Flyttu út nýtt öryggisafrit. Eldri öryggisafrit nota áfram gamla lykilorðið.
 msg_enter_current_and_new	Sláðu inn núverandi lykilorð og nýtt lykilorð.
 msg_passwords_do_not_match	Nýja lykilorðið og staðfestingin passa ekki saman.

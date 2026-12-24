@@ -60,7 +60,7 @@ about	Kuhusu Ghal Bol
 about_body	Programu ya ujumbe iliyosimbwa kwa njia fiche mwanzo hadi mwisho. Kila kifaa huhifadhi historia yake ya mazungumzo.
 no_status	Hakuna hali iliyowekwa
 save_backup	Hifadhi nakala rudufu yako
-save_backup_body	Hifadhi nakala rudufu iliyosimbwa kabla ya kutumia gumzo. Utambulisho huu hauwezi kurejeshwa bila nakala hiyo na nenosiri la programu.
+save_backup_body	Hifadhi nakala rudufu iliyosimbwa kabla ya kutumia gumzo.
 back	Rudi
 join_go	Jiunge
 add_go	Ongeza anwani
@@ -94,6 +94,7 @@ private_key_hex	Ufunguo binafsi (hex)
 show	Onyesha
 hide	Ficha
 unlock_with_biometrics	Fungua kwa bayometriki
+forgot_password	Umesahau nenosiri?
 delete_identity	Futa utambulisho kwenye kifaa hiki
 import_keystore_backup	Leta nakala rudufu ya hifadhi ya funguo
 import_backup_body	Bandika JSON kamili ya hifadhi ya funguo (faili iliyohifadhiwa kama ghalbol-keystore.json). Tumia nenosiri lile lile la programu unaloweka kwenye skrini ya kufungua.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Nafasi ya majina ya programu inahitajika.
 msg_invalid_app_namespace	Nafasi ya majina ya programu si sahihi.
 msg_too_many_unlock_attempts	Majaribio mengi mno ya kufungua. Jaribu tena baada ya muda mfupi.
 msg_wrong_password	Nenosiri si sahihi, au data iliyohifadhiwa imeharibika.
+msg_key_other_identity	Ufunguo huu binafsi ni wa utambulisho mwingine.
 msg_biometric_not_available	Kufungua kwa bayometriki hakupatikani.
 msg_biometric_enabled	Kufungua kwa bayometriki kumewashwa. Unaweza kufungua kutoka skrini ya utambulisho.
 msg_identity_deleted	Utambulisho umefutwa kwenye kifaa hiki
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Nakala rudufu iliyobandikwa ni kubwa kuliko MB {mb}
 msg_paste_keystore_backup	Bandika nakala rudufu ya JSON ya hifadhi ya funguo.
 msg_not_a_backup_json	Hii haionekani kuwa nakala rudufu ya JSON ya hifadhi ya funguo ya Ghal Bol.
 msg_not_a_backup_file	Faili hiyo si nakala rudufu ya JSON ya hifadhi ya funguo.
-msg_reveal_key_warning	Yeyote mwenye ufunguo huu na nenosiri lako anaweza kudhibiti utambulisho huu.
+msg_reveal_key_warning	Yeyote mwenye ufunguo huu anaweza kudhibiti utambulisho huu.
 msg_password_changed	Nenosiri limebadilishwa. Hamisha nakala rudufu mpya. Nakala za zamani bado zinatumia nenosiri la zamani.
 msg_enter_current_and_new	Weka nenosiri la sasa na nenosiri jipya.
 msg_passwords_do_not_match	Nenosiri jipya na uthibitisho havilingani.

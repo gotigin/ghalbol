@@ -1,4 +1,5 @@
-//! Persisted 1:1 contacts (`contacts_v1.json`) — same format as Makepad [ContactStore].
+//! Persisted 1:1 contacts, encrypted on disk by [`crate::local_store`]. The unencrypted
+//! `contacts_v1.json` of earlier versions is taken in on first read.
 
 use std::collections::HashMap;
 use std::fs::{self, File, OpenOptions};
@@ -15,6 +16,7 @@ use crate::app_paths::{contacts_v1_path, storage_config_for_namespace};
 use crate::dm_transport::normalize_contact_pk;
 use crate::flow_log::{self, short_hex};
 use crate::identity::Identity;
+use crate::local_store::{self, Document};
 use crate::public_key_util::{legacy_public_key_from_peer_id_str, normalize_contact_identity_wire};
 use crate::storage::KeystoreStorageError;
 
@@ -323,7 +325,8 @@ fn merge_loaded_contacts(a: &SavedContact, b: &SavedContact) -> SavedContact {
             newer.is_blocked || older.is_blocked
         },
         chat_room_exit_at_ms: newer.chat_room_exit_at_ms.or(older.chat_room_exit_at_ms),
-        hide_address: newer.hide_address,
+        // Showing the address by mistake is worse than hiding it.
+        hide_address: a.hide_address || b.hide_address,
     }
 }
 
@@ -351,7 +354,8 @@ fn parse_contacts_map(raw: &str) -> Option<HashMap<String, Vec<SavedContact>>> {
     Some(out)
 }
 
-fn read_all(path: &Path) -> Result<HashMap<String, Vec<SavedContact>>, ContactsError> {
+/// The unencrypted file earlier versions wrote, including what an interrupted save left in its tmp.
+fn read_plain(path: &Path) -> Result<HashMap<String, Vec<SavedContact>>, ContactsError> {
     let tmp_path = path.with_extension("json.tmp");
     let main_raw = read_raw_capped(path)?;
     let tmp_raw = read_raw_capped(&tmp_path)?;
@@ -390,28 +394,80 @@ fn read_all(path: &Path) -> Result<HashMap<String, Vec<SavedContact>>, ContactsE
     Ok(HashMap::new())
 }
 
-fn write_all(path: &Path, all: &HashMap<String, Vec<SavedContact>>) -> Result<(), ContactsError> {
-    use std::io::Write;
-    if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent)?;
+fn contacts_document(path: &Path) -> Document<'_> {
+    Document {
+        plain: path,
+        label: "contacts",
+        max_bytes: MAX_CONTACTS_JSON_BYTES,
     }
-    let encodable: HashMap<String, Vec<Value>> = all
-        .iter()
-        .map(|(k, v)| (k.clone(), v.iter().map(|c| c.to_json()).collect()))
-        .collect();
-    let json = serde_json::to_string_pretty(&encodable)?;
-    let tmp = path.with_extension("json.tmp");
-    {
-        let mut f = fs::File::create(&tmp)?;
-        f.write_all(json.as_bytes())?;
-        f.sync_all()?;
+}
+
+/// `path` names the store by its unencrypted file; the data itself is in the sealed document.
+/// An unencrypted file found next to it is merged in and removed here, before anything is returned.
+fn read_all(path: &Path) -> Result<HashMap<String, Vec<SavedContact>>, ContactsError> {
+    let doc = contacts_document(path);
+    let key = local_store::current_key()?;
+    let sealed = doc
+        .read(&key)?
+        .and_then(|json| parse_contacts_map(std::str::from_utf8(&json).ok()?))
+        .unwrap_or_default();
+    if !doc.has_plain() {
+        return Ok(sealed);
     }
-    fs::rename(&tmp, path)?;
-    if let Some(parent) = path.parent() {
-        if let Ok(dir) = fs::File::open(parent) {
-            let _ = dir.sync_all();
+    let unreadable = doc.unreadable_plain(plain_is_readable)?;
+    let merged = merge_rosters(sealed, read_plain(path)?);
+    doc.replace_plain(&key, &encode_rosters(&merged)?, &unreadable)?;
+    Ok(merged)
+}
+
+fn plain_is_readable(path: &Path) -> Result<bool, ContactsError> {
+    Ok(read_raw_capped(path)?
+        .as_deref()
+        .and_then(parse_contacts_map)
+        .is_some())
+}
+
+fn merge_rosters(
+    mut into: HashMap<String, Vec<SavedContact>>,
+    from: HashMap<String, Vec<SavedContact>>,
+) -> HashMap<String, Vec<SavedContact>> {
+    for (ns, contacts) in from {
+        let list = into.entry(ns).or_default();
+        for c in contacts {
+            match list.iter().position(|x| contacts_share_identity(x, &c)) {
+                Some(i) => list[i] = merge_loaded_contacts(&list[i], &c),
+                None => list.push(c),
+            }
         }
     }
+    into
+}
+
+fn encode_rosters(all: &HashMap<String, Vec<SavedContact>>) -> Result<Vec<u8>, ContactsError> {
+    let encodable: HashMap<&String, Vec<Value>> = all
+        .iter()
+        .map(|(k, v)| (k, v.iter().map(|c| c.to_json()).collect()))
+        .collect();
+    Ok(serde_json::to_vec(&encodable)?)
+}
+
+fn write_all(path: &Path, all: &HashMap<String, Vec<SavedContact>>) -> Result<(), ContactsError> {
+    contacts_document(path).write(&local_store::current_key()?, &encode_rosters(all)?)?;
+    Ok(())
+}
+
+/// Take in the unencrypted contacts of an abandoned folder, then remove them there.
+pub(crate) fn absorb_plain_contacts(
+    app_namespace: &str,
+    abandoned: &Path,
+) -> Result<(), ContactsError> {
+    let (_guard, path) = ContactsIoGuard::for_namespace(app_namespace)?;
+    let old = contacts_document(abandoned);
+    let unreadable = old.unreadable_plain(plain_is_readable)?;
+    let merged = merge_rosters(read_all(&path)?, read_plain(abandoned)?);
+    write_all(&path, &merged)?;
+    bump_change();
+    old.discard_plain(&local_store::current_key()?, &unreadable, &path)?;
     Ok(())
 }
 
@@ -923,6 +979,14 @@ mod tests {
         }
     }
 
+    /// What an earlier version would have on disk: the same roster, unencrypted, and no sealed file.
+    fn as_earlier_version(path: &Path) -> String {
+        let json = String::from_utf8(encode_rosters(&read_all(path).unwrap()).unwrap()).unwrap();
+        let key = local_store::current_key().unwrap();
+        fs::remove_file(contacts_document(path).sealed_path(&key)).unwrap();
+        json
+    }
+
     #[test]
     fn upsert_display_alias_set_and_clear() {
         let iso = Isolate::new();
@@ -1219,7 +1283,7 @@ mod tests {
         .unwrap();
         let path = contacts_v1_path(&cfg).unwrap();
         let tmp_path = path.with_extension("json.tmp");
-        let stale = fs::read_to_string(&path).unwrap();
+        let stale = as_earlier_version(&path);
         upsert_contact(
             ns,
             SavedContact {
@@ -1238,7 +1302,7 @@ mod tests {
             },
         )
         .unwrap();
-        let durable = fs::read_to_string(&path).unwrap();
+        let durable = as_earlier_version(&path);
         fs::write(&path, stale).unwrap();
         thread::sleep(Duration::from_millis(20));
         {
@@ -1249,6 +1313,50 @@ mod tests {
         let row = list_contacts(ns).unwrap().into_iter().next().unwrap();
         assert_eq!(row.display_alias.as_deref(), Some("After"));
         assert!(!tmp_path.exists());
+    }
+
+    fn contact(alias: &str, pk: &str) -> SavedContact {
+        SavedContact::from_json(&serde_json::json!({
+            "public_key_hex": pk,
+            "display_alias": alias,
+            "last_message_preview": "see you at the shop",
+            "is_known": true,
+        }))
+        .unwrap()
+    }
+
+    #[test]
+    fn unencrypted_contacts_are_taken_in_and_removed() {
+        let iso = Isolate::new();
+        let ns = "dev.contacts.move";
+        let path = contacts_v1_path(&iso.cfg(ns)).unwrap();
+        let _ = list_contacts(ns).unwrap();
+        upsert_contact(ns, contact("Amina", REMOTE_PK)).unwrap();
+        fs::write(&path, as_earlier_version(&path)).unwrap();
+
+        let row = list_contacts(ns).unwrap().into_iter().next().unwrap();
+        assert_eq!(row.display_alias.as_deref(), Some("Amina"));
+        assert_eq!(row.last_message_preview.as_deref(), Some("see you at the shop"));
+        assert!(!path.exists());
+        for entry in fs::read_dir(path.parent().unwrap()).unwrap().flatten() {
+            let raw = fs::read(entry.path()).unwrap();
+            assert!(!raw.windows(5).any(|w| w == b"Amina" || w == b"shop\""), "{entry:?}");
+        }
+    }
+
+    #[test]
+    fn crash_before_plain_contacts_are_removed_changes_nothing() {
+        let iso = Isolate::new();
+        let ns = "dev.contacts.crash";
+        let path = contacts_v1_path(&iso.cfg(ns)).unwrap();
+        upsert_contact(ns, contact("Amina", REMOTE_PK)).unwrap();
+        let plain = as_earlier_version(&path);
+        fs::write(&path, &plain).unwrap();
+        let _ = list_contacts(ns).unwrap();
+        // The encrypted file is complete, and the old one is still there.
+        fs::write(&path, &plain).unwrap();
+        assert_eq!(list_contacts(ns).unwrap().len(), 1);
+        assert!(!path.exists());
     }
 
     #[test]
@@ -1317,7 +1425,7 @@ mod tests {
         )
         .unwrap();
         let path = contacts_v1_path(&cfg).unwrap();
-        let good = fs::read_to_string(&path).unwrap();
+        let good = as_earlier_version(&path);
         fs::write(&path, format!("{good}<<<<suffix>>>>")).unwrap();
         let row = list_contacts(ns).unwrap().into_iter().next().unwrap();
         assert_eq!(row.display_alias.as_deref(), Some("Safe"));

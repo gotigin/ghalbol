@@ -60,7 +60,7 @@ about	Om Ghal Bol
 about_body	End-to-end-krypteret beskedapp. Hver enhed har sin egen beskedhistorik.
 no_status	Ingen status angivet
 save_backup	Gem din sikkerhedskopi
-save_backup_body	Gem den krypterede sikkerhedskopi, før du chatter. Denne identitet kan ikke gendannes uden den og din app-adgangskode.
+save_backup_body	Gem den krypterede sikkerhedskopi, før du chatter.
 back	Tilbage
 join_go	Deltag
 add_go	Tilføj kontakt
@@ -94,6 +94,7 @@ private_key_hex	Privat nøgle (hex)
 show	Vis
 hide	Skjul
 unlock_with_biometrics	Lås op med biometri
+forgot_password	Glemt adgangskoden?
 delete_identity	Slet identiteten på denne enhed
 import_keystore_backup	Importér sikkerhedskopi af nøglelager
 import_backup_body	Indsæt hele nøglelagerets JSON (filen gemt som ghalbol-keystore.json). Brug den samme app-adgangskode, som du indtaster på oplåsningsskærmen.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Appens navneområde er påkrævet.
 msg_invalid_app_namespace	Ugyldigt navneområde for appen.
 msg_too_many_unlock_attempts	For mange oplåsningsforsøg. Prøv igen om lidt.
 msg_wrong_password	Forkert adgangskode, eller de gemte data er beskadigede.
+msg_key_other_identity	Denne private nøgle hører til en anden identitet.
 msg_biometric_not_available	Biometrisk oplåsning er ikke tilgængelig.
 msg_biometric_enabled	Biometrisk oplåsning er slået til. Du kan låse op fra identitetsskærmen.
 msg_identity_deleted	Identiteten er slettet fra denne enhed
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Den indsatte sikkerhedskopi er større end {mb} MB
 msg_paste_keystore_backup	Indsæt sikkerhedskopien af nøglelageret (JSON).
 msg_not_a_backup_json	Det ligner ikke en sikkerhedskopi (JSON) af et Ghal Bol-nøglelager.
 msg_not_a_backup_file	Filen er ikke en sikkerhedskopi (JSON) af et nøglelager.
-msg_reveal_key_warning	Alle, der har denne nøgle og din adgangskode, kan styre denne identitet.
+msg_reveal_key_warning	Alle, der har denne nøgle, kan styre denne identitet.
 msg_password_changed	Adgangskoden er skiftet. Eksportér en ny sikkerhedskopi. Ældre sikkerhedskopier bruger stadig den gamle adgangskode.
 msg_enter_current_and_new	Indtast den nuværende adgangskode og en ny adgangskode.
 msg_passwords_do_not_match	Den nye adgangskode og bekræftelsen er ikke ens.
