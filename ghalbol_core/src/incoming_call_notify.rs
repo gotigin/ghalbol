@@ -27,18 +27,6 @@ mod linux {
     /// Set while we programmatically close a notification (hangup/dismiss) — not a user tap.
     static DISMISSING: AtomicBool = AtomicBool::new(false);
 
-    fn short_pk(pk: &str) -> String {
-        let p = pk.trim();
-        if p.is_empty() {
-            return crate::i18n::tc("contact");
-        }
-        if p.len() >= 16 && p.is_ascii() {
-            format!("{}…", &p[..8])
-        } else {
-            p.chars().take(16).collect()
-        }
-    }
-
     fn close_notification_by_id(id: u32) {
         DISMISSING.store(true, Ordering::Release);
         let _ = Command::new("dbus-send")
@@ -86,7 +74,7 @@ mod linux {
         drop(active);
         let body = crate::i18n::tfc(
             "notify_calling_tap_desktop",
-            &[("name", &short_pk(peer_public_key_hex))],
+            &[("name", &crate::host::peer_display_name(peer_public_key_hex))],
         );
         let summary = crate::i18n::tc("notify_incoming_call");
         let open_app = crate::i18n::tc("notify_open_app");
