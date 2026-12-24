@@ -123,6 +123,12 @@ file	ফাইল
 downloaded	ডাউনলোড হয়েছে
 downloading	ডাউনলোড হচ্ছে…
 tap_download	ডাউনলোড চাপুন
+file_waiting	{name} অনলাইনে আসার অপেক্ষায়
+file_no_direct	সরাসরি সংযোগের অপেক্ষায়
+file_paused	থামানো আছে
+pause	থামান
+resume	চালিয়ে যান
+cancel	বাতিল করুন
 playing	চলছে
 voice_note_secs	ভয়েস নোট  {secs} সে.
 voice_note_progress	ভয়েস নোট  {elapsed} / {total}

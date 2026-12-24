@@ -132,6 +132,12 @@ file	File
 downloaded	Downloaded
 downloading	Downloading…
 tap_download	Tap Download
+file_waiting	Waiting for {name} to come online
+file_no_direct	Waiting for a direct connection
+file_paused	Paused
+pause	Pause
+resume	Continue
+cancel	Cancel
 playing	Playing
 voice_note_secs	Voice note  {secs}s
 voice_note_progress	Voice note  {elapsed} / {total}

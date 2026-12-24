@@ -131,6 +131,12 @@ file	Arquivo
 downloaded	Baixado
 downloading	Baixando…
 tap_download	Toque em Baixar
+file_waiting	Aguardando {name} ficar online
+file_no_direct	Aguardando uma conexão direta
+file_paused	Pausado
+pause	Pausar
+resume	Continuar
+cancel	Cancelar
 playing	Reproduzindo
 voice_note_secs	Mensagem de voz  {secs} s
 voice_note_progress	Mensagem de voz  {elapsed} / {total}

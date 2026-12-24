@@ -9,7 +9,7 @@
 use std::fs;
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 
 #[cfg(not(target_os = "android"))]
 use rand_core::{OsRng, RngCore};
@@ -78,6 +78,49 @@ pub(crate) fn write_from(cfg: &StorageConfig, path: &Path, content: &mut dyn Rea
         let _ = fs::remove_file(&part);
     }
     written.map_err(|e| e.to_string())
+}
+
+/// A file of the app's own store that arrives piece by piece. It appears only once it is complete.
+pub(crate) struct Download {
+    pub(crate) file: Arc<PieceFile>,
+    part: PathBuf,
+    done: PathBuf,
+}
+
+impl Download {
+    /// Continue the file for `path`, or start it.
+    pub(crate) fn open(cfg: &StorageConfig, path: &str, len: u64) -> Result<Self, String> {
+        let name = store_relative_name(cfg, path).ok_or("file path outside app storage")?;
+        let key = local_store::current_key().map_err(|e| e.to_string())?;
+        let done = sealed_path(cfg, &key, &name)?;
+        let part = piece_file::part_path(&done);
+        let file = PieceFile::resume(&part, &key, &label(&name), len)
+            .or_else(|_| PieceFile::create(&part, &key, &label(&name), len))
+            .map_err(|e| e.to_string())?;
+        Ok(Self { file: Arc::new(file), part, done })
+    }
+
+    pub(crate) fn finish(self) -> Result<(), String> {
+        drop(self.file);
+        fs::rename(&self.part, &self.done).map_err(|e| e.to_string())?;
+        local_store::sync_dir(&self.done);
+        Ok(())
+    }
+
+    /// Forget what has arrived.
+    pub(crate) fn discard(self) {
+        drop(self.file);
+        let _ = fs::remove_file(&self.part);
+    }
+}
+
+/// Forget what has arrived of the file for `path`.
+pub(crate) fn discard_download(cfg: &StorageConfig, path: &str) {
+    if let (Some(name), Ok(key)) = (store_relative_name(cfg, path), local_store::current_key())
+        && let Ok(done) = sealed_path(cfg, &key, &name)
+    {
+        let _ = fs::remove_file(piece_file::part_path(&done));
+    }
 }
 
 /// A stored file, or one the person sent from elsewhere, read piece by piece.
@@ -254,13 +297,13 @@ pub(crate) fn seal_plain_file(cfg: &StorageConfig, key: &StoreKey, path: &Path) 
     fs::remove_file(path).map_err(|e| e.to_string())
 }
 
-/// Name another app sees for a file it is given.
-fn viewer_name(path: &str) -> String {
+/// Name another app, or the person who saves it, sees for a file.
+pub(crate) fn viewer_name(path: &str) -> String {
     let name = Path::new(path.trim())
         .file_name()
         .and_then(|n| n.to_str())
         .unwrap_or("file");
-    crate::attach_v1::sanitize_file_name(name)
+    crate::attach_v1::sanitize_file_name(crate::attach_v1::without_message_id(name))
 }
 
 /// Show a file in another app straight from memory: nothing unencrypted is written.

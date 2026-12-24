@@ -131,6 +131,12 @@ file	קובץ
 downloaded	הורד
 downloading	מוריד…
 tap_download	הקישו על „הורד”
+file_waiting	ממתינים שהצד השני יתחבר: {name}
+file_no_direct	ממתינים לחיבור ישיר
+file_paused	מושהה
+pause	השהיה
+resume	המשך
+cancel	ביטול
 playing	מתנגן
 voice_note_secs	הודעה קולית  {secs} שנ׳
 voice_note_progress	הודעה קולית  {elapsed} / {total}

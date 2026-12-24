@@ -3,6 +3,7 @@
 use serde_json::{json, Value};
 
 pub use crate::chat_about::{Quote, Version};
+pub use crate::file_transfer::{Action as FileAction, Standing as FileStanding};
 use crate::chat_about::{About, AboutKind};
 use crate::coord_runtime::parse_coord_urls;
 use crate::p2p_runtime::{self, p2p_poll_event, p2p_start, p2p_sync_ui_session};
@@ -19,6 +20,11 @@ use crate::contacts_v1;
 pub fn fetch_attachment(peer_public_key_hex: &str, offer_id: &str) -> Result<String, String> {
     let peer = require_contact_pk(peer_public_key_hex)?;
     let offer = require_delivery_message_id(offer_id)?;
+    if let Some(ns) = crate::dm_event_handler::active_app_namespace() {
+        if crate::file_transfer::act(&ns, &offer, FileAction::Resume).is_ok() {
+            return Ok("Downloading".into());
+        }
+    }
     let v = p2p_runtime::p2p_attachment_fetch(&json!({
         "peer_public_key_hex": peer,
         "offer_id": offer,
@@ -57,7 +63,7 @@ fn validate_outbound_attachment_path(file_path: &str) -> Result<String, String> 
     }
     let len = crate::local_media::len(&crate::local_media::active_config(), path)
         .ok_or("could not open attachment file")?;
-    if len > crate::attach_v1::MAX_FILE_SIZE_BYTES {
+    if len > crate::attach_v1::MAX_FILE_SIZE_BYTES && !crate::text_transport::delivery_primary_text() {
         return Err("attachment file is too large".into());
     }
     Ok(path.to_string())
@@ -74,6 +80,18 @@ pub fn send_attachment(peer_public_key_hex: &str, file_path: &str) -> Result<(),
     )
 }
 
+/// Pause, continue or cancel a large file on its way to or from the other person.
+pub fn file_action(message_id: &str, action: FileAction) -> Result<(), String> {
+    let mid = require_delivery_message_id(message_id)?;
+    let ns = crate::dm_event_handler::active_app_namespace().ok_or("not unlocked")?;
+    crate::file_transfer::act(&ns, &mid, action)
+}
+
+/// Every large file that is not finished, by the id of its message.
+pub fn file_standings(app_namespace: &str) -> std::collections::HashMap<String, FileStanding> {
+    crate::file_transfer::standings(app_namespace)
+}
+
 /// Android: send a file picked as a `content://` URI. It is copied into app storage first, because
 /// the picker gives access to it only for now, and because the transcript keeps the sender's local
 /// path for **Open**.
@@ -83,10 +101,7 @@ pub fn send_picked_attachment(
     peer_public_key_hex: &str,
     picked: &str,
 ) -> Result<(), String> {
-    let (name, size, mut file) = crate::incoming_call_android::open_content_uri(picked)?;
-    if size.is_some_and(|n| n > crate::attach_v1::MAX_FILE_SIZE_BYTES) {
-        return Err("attachment file is too large".into());
-    }
+    let (name, _, mut file) = crate::incoming_call_android::open_content_uri(picked)?;
     let path = crate::attach_v1::stage_picked_file(app_namespace, &name, &mut file)?;
     send_attachment(peer_public_key_hex, &path.display().to_string())
 }
@@ -438,8 +453,9 @@ pub struct ChatLine {
     pub reply_to: Option<Quote>,
     pub my_reaction: String,
     pub their_reaction: String,
-    /// A picture on this device that the app shows itself.
-    pub is_photo: bool,
+    /// Path of a picture that the app shows itself, else empty. A small copy until a large photo
+    /// has arrived.
+    pub photo: String,
     /// When it was sent, else 0.
     pub at_ms: i64,
     /// When the text shown was written, 0 when it was never edited.
@@ -450,6 +466,8 @@ pub struct ChatLine {
     pub resend_id: String,
     /// It came without a signature although the sender's app signs messages.
     pub unsigned: bool,
+    /// How a large file stands that has not arrived yet.
+    pub transfer: Option<FileStanding>,
 }
 
 pub struct TranscriptPage {
@@ -492,6 +510,23 @@ fn versions_of(line: &Value) -> Vec<Version> {
         .collect()
 }
 
+/// Whether a [`ChatLine::photo`] is only the small copy of one that has not arrived yet.
+pub fn is_small_copy(photo: &str) -> bool {
+    crate::attach_v1::is_small_copy(photo)
+}
+
+/// The picture to show for a message.
+fn photo_of(app_namespace: &str, line: &Value) -> String {
+    if text_of(line, "msg_kind") != "attachment_offer" {
+        return String::new();
+    }
+    let path = text_of(line, "local_path");
+    if path.is_empty() {
+        return crate::file_transfer::small_copy(app_namespace, &text_of(line, "message_id")).unwrap_or_default();
+    }
+    if crate::photo::is_photo_name(&path) { path } else { String::new() }
+}
+
 pub fn load_transcript(
     app_namespace: &str,
     peer_public_key_hex: &str,
@@ -518,6 +553,7 @@ pub fn load_transcript(
         .unwrap_or_default();
     let has_more = v.get("has_more").and_then(|x| x.as_bool()).unwrap_or(false);
     let pinned = v.get("pinned").and_then(quote_of);
+    let transfers = file_standings(app_namespace);
     Ok(TranscriptPage {
         has_more,
         pinned,
@@ -527,11 +563,7 @@ pub fn load_transcript(
                 reply_to: line.get("reply_to").and_then(quote_of),
                 my_reaction: text_of(&line, "my_reaction"),
                 their_reaction: text_of(&line, "their_reaction"),
-                is_photo: line.get("msg_kind").and_then(|x| x.as_str()) == Some("attachment_offer")
-                    && line
-                        .get("local_path")
-                        .and_then(|x| x.as_str())
-                        .is_some_and(crate::photo::is_photo_name),
+                photo: photo_of(app_namespace, &line),
                 outgoing: line
                     .get("outgoing")
                     .and_then(|x| x.as_bool())
@@ -576,6 +608,7 @@ pub fn load_transcript(
                 edited_ms: line.get("edited_ms").and_then(|x| x.as_i64()).unwrap_or(0),
                 earlier: versions_of(&line),
                 resend_id: text_of(&line, "resend_id"),
+                transfer: transfers.get(&text_of(&line, "message_id")).copied(),
             })
             .collect(),
     })
@@ -638,12 +671,7 @@ pub fn remove_opened_copies() {
 pub fn save_attachment(local_path: &str) -> Result<String, String> {
     let content = crate::local_media::own_source(&crate::local_media::active_config(), local_path)
         .map_err(|_| "Attachment file is missing".to_string())?;
-    let name = crate::attach_v1::sanitize_file_name(
-        std::path::Path::new(local_path.trim())
-            .file_name()
-            .and_then(|n| n.to_str())
-            .unwrap_or("attachment"),
-    );
+    let name = crate::local_media::viewer_name(local_path);
     #[cfg(target_os = "android")]
     {
         return crate::incoming_call_android::save_file_to_downloads(&|out| content.copy_to(out), &name);

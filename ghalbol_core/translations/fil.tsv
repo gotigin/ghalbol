@@ -123,6 +123,12 @@ file	File
 downloaded	Na-download
 downloading	Dina-download…
 tap_download	I-tap ang I-download
+file_waiting	Hinihintay na mag-online si {name}
+file_no_direct	Naghihintay ng direktang koneksyon
+file_paused	Naka-pause
+pause	I-pause
+resume	Ituloy
+cancel	Kanselahin
 playing	Nagpe-play
 voice_note_secs	Mensaheng boses  {secs} seg
 voice_note_progress	Mensaheng boses  {elapsed} / {total}

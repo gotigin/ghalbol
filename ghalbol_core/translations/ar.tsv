@@ -131,6 +131,12 @@ file	ملف
 downloaded	تم التنزيل
 downloading	جارٍ التنزيل…
 tap_download	اضغط «تنزيل»
+file_waiting	بانتظار اتصال {name} بالإنترنت
+file_no_direct	بانتظار اتصال مباشر
+file_paused	متوقف مؤقتًا
+pause	إيقاف مؤقت
+resume	متابعة
+cancel	إلغاء
 playing	قيد التشغيل
 voice_note_secs	رسالة صوتية  {secs} ث
 voice_note_progress	رسالة صوتية  {elapsed} / {total}

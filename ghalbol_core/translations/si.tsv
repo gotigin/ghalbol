@@ -131,6 +131,12 @@ file	ගොනුව
 downloaded	බාගත්තා
 downloading	බාගනිමින්…
 tap_download	«බාගන්න» තට්ටු කරන්න
+file_waiting	{name} සබැඳි වන තෙක් රැඳී සිටී
+file_no_direct	සෘජු සම්බන්ධතාවක් සඳහා රැඳී සිටී
+file_paused	විරාම කර ඇත
+pause	විරාම කරන්න
+resume	දිගටම කරගෙන යන්න
+cancel	අවලංගු කරන්න
 playing	වාදනය වෙමින්
 voice_note_secs	හඬ සටහන  තත්පර {secs}
 voice_note_progress	හඬ සටහන  {elapsed} / {total}

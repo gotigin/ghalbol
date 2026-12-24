@@ -123,6 +123,12 @@ file	Fișier
 downloaded	Descărcat
 downloading	Se descarcă…
 tap_download	Atinge Descarcă
+file_waiting	Se așteaptă ca {name} să fie online
+file_no_direct	Se așteaptă o conexiune directă
+file_paused	În pauză
+pause	Pune pe pauză
+resume	Continuă
+cancel	Anulează
 playing	Se redă
 voice_note_secs	Mesaj vocal  {secs} s
 voice_note_progress	Mesaj vocal  {elapsed} / {total}

@@ -123,6 +123,12 @@ file	Fail
 downloaded	Alla laaditud
 downloading	Allalaadimine…
 tap_download	Puuduta Laadi alla
+file_waiting	Ootame, kuni {name} on võrgus
+file_no_direct	Ootame otseühendust
+file_paused	Peatatud
+pause	Peata
+resume	Jätka
+cancel	Tühista
 playing	Esitamine
 voice_note_secs	Häälsõnum  {secs} s
 voice_note_progress	Häälsõnum  {elapsed} / {total}

@@ -131,6 +131,12 @@ file	ファイル
 downloaded	ダウンロード済み
 downloading	ダウンロード中…
 tap_download	「ダウンロード」をタップ
+file_waiting	{name} がオンラインになるのを待っています
+file_no_direct	直接接続を待っています
+file_paused	一時停止中
+pause	一時停止
+resume	続ける
+cancel	キャンセル
 playing	再生中
 voice_note_secs	ボイスメッセージ  {secs}秒
 voice_note_progress	ボイスメッセージ  {elapsed} / {total}

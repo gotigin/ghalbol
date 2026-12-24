@@ -131,6 +131,12 @@ file	Rakitra
 downloaded	Voaray
 downloading	Maka…
 tap_download	Tsindrio Alaina
+file_waiting	Miandry an’i {name} ho tonga an-tserasera
+file_no_direct	Miandry fifandraisana mivantana
+file_paused	Naato
+pause	Ato
+resume	Tohizo
+cancel	Foano
 playing	Mandeha
 voice_note_secs	Hafatra am-peo  {secs}s
 voice_note_progress	Hafatra am-peo  {elapsed} / {total}

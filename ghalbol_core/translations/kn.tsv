@@ -123,6 +123,12 @@ file	ಫೈಲ್
 downloaded	ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ
 downloading	ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…
 tap_download	«ಡೌನ್‌ಲೋಡ್» ಒತ್ತಿ
+file_waiting	{name} ಆನ್‌ಲೈನ್‌ಗೆ ಬರುವುದನ್ನು ಕಾಯಲಾಗುತ್ತಿದೆ
+file_no_direct	ನೇರ ಸಂಪರ್ಕಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ
+file_paused	ವಿರಾಮಗೊಂಡಿದೆ
+pause	ವಿರಾಮಗೊಳಿಸಿ
+resume	ಮುಂದುವರಿಸಿ
+cancel	ರದ್ದುಮಾಡಿ
 playing	ಪ್ಲೇ ಆಗುತ್ತಿದೆ
 voice_note_secs	ಧ್ವನಿ ಸಂದೇಶ  {secs} ಸೆ
 voice_note_progress	ಧ್ವನಿ ಸಂದೇಶ  {elapsed} / {total}

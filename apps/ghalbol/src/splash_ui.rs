@@ -706,6 +706,7 @@ script_mod! {
                                                                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                 height: Fit
                                                                 flow: Down
+                                                                align: Align{x: 1.0}
                                                                 spacing: 2
                                                                 Bubble{
                                                                     width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
@@ -723,7 +724,7 @@ script_mod! {
                                                                     }
                                                                 }
                                                                 View{
-                                                                    width: Fill
+                                                                    width: Fit
                                                                     height: Fit
                                                                     flow: Right
                                                                     spacing: 4

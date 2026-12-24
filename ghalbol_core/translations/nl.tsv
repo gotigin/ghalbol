@@ -123,6 +123,12 @@ file	Bestand
 downloaded	Gedownload
 downloading	Downloaden…
 tap_download	Tik op Downloaden
+file_waiting	Wachten tot {name} online is
+file_no_direct	Wachten op een directe verbinding
+file_paused	Gepauzeerd
+pause	Pauzeren
+resume	Doorgaan
+cancel	Annuleren
 playing	Speelt af
 voice_note_secs	Spraakbericht  {secs} s
 voice_note_progress	Spraakbericht  {elapsed} / {total}

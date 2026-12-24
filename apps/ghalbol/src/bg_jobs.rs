@@ -469,6 +469,29 @@ pub fn take_qr_picture_join() -> Option<Result<String, String>> {
     lock_slot(qr_join_slot()).result.take()
 }
 
+// --- Send a file (a large one is read to its end first) --------------------------
+
+fn sent_files() -> &'static Mutex<Vec<Result<(), String>>> {
+    static S: Mutex<Vec<Result<(), String>>> = Mutex::new(Vec::new());
+    &S
+}
+
+/// Run `send` off the UI thread; [`take_sent_file`] gives its result.
+pub fn send_file(send: impl FnOnce() -> Result<(), String> + Send + 'static) {
+    let started = std::thread::Builder::new().name("ghalbol-send-file".into()).spawn(move || {
+        let sent = send();
+        lock_slot(sent_files()).push(sent);
+        wake_ui();
+    });
+    if let Err(e) = started {
+        lock_slot(sent_files()).push(Err(e.to_string()));
+    }
+}
+
+pub fn take_sent_file() -> Option<Result<(), String>> {
+    lock_slot(sent_files()).pop()
+}
+
 // --- Attachment tap-to-download (host RPC + p2p lock off UI thread) -------------
 
 pub struct AttachmentFetchJob {

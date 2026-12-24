@@ -123,6 +123,12 @@ file	फायल
 downloaded	डाउनलोड जालें
 downloading	डाउनलोड जाता…
 tap_download	«डाउनलोड» दामात
+file_waiting	{name} ऑनलायन येवपाची वाट पळयतात
+file_no_direct	थेट जोडणेची वाट पळयतात
+file_paused	थांबयलां
+pause	थांबयात
+resume	चालू दवरात
+cancel	रद्द करात
 playing	वाजता
 voice_note_secs	व्हॉयस नोट  {secs} सेकंद
 voice_note_progress	व्हॉयस नोट  {elapsed} / {total}

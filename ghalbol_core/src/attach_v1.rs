@@ -224,10 +224,48 @@ pub struct AttachmentInner {
     pub mime_type: String,
     pub size_plaintext: u64,
     pub sha256_plaintext: String,
+    /// Empty in an offer of a large file.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
     pub file_b64: String,
+    /// The file stays on the sender's device until the other one gets it from there
+    /// ([`crate::file_transfer`]).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub direct: bool,
+    /// Small copy of a photo that is offered, a JPEG, to show until the photo itself is there.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub small_b64: String,
+    /// What versions that do not know such offers show instead.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub text: String,
 }
 
 impl AttachmentInner {
+    /// The offer of a large file, without its content.
+    pub(crate) fn offer(file_name: &str, mime_type: &str, size: u64, sha256: &str) -> Self {
+        Self {
+            attachment_version: ATTACH_MSG_VERSION,
+            file_name: file_name.to_string(),
+            mime_type: mime_type.to_string(),
+            size_plaintext: size,
+            sha256_plaintext: sha256.to_string(),
+            file_b64: String::new(),
+            direct: true,
+            small_b64: String::new(),
+            text: attachment_preview(file_name),
+        }
+    }
+
+    pub(crate) fn with_small_copy(mut self, jpeg: Option<&[u8]>) -> Self {
+        self.small_b64 = jpeg.map(|j| B64.encode(j)).unwrap_or_default();
+        self
+    }
+
+    /// The small copy of an offered photo. A faulty one is no reason to refuse the offer.
+    pub(crate) fn small_copy(&self) -> Option<Vec<u8>> {
+        let jpeg = B64.decode(self.small_b64.trim()).ok()?;
+        (self.direct && !jpeg.is_empty() && jpeg.len() <= crate::photo::SMALL_MAX_BYTES).then_some(jpeg)
+    }
+
     pub fn validate(&self) -> Result<(), String> {
         if self.attachment_version != ATTACH_MSG_VERSION {
             return Err(format!(
@@ -242,13 +280,13 @@ impl AttachmentInner {
         if name == "." || name == ".." || name.contains('/') || name.contains('\\') {
             return Err("attachment file_name invalid".to_string());
         }
-        if self.file_b64.trim().is_empty() {
+        if self.file_b64.trim().is_empty() != self.direct {
             return Err("attachment file_b64 empty".to_string());
         }
         if self.size_plaintext == 0 {
             return Err("attachment size_plaintext must be > 0".to_string());
         }
-        if self.size_plaintext > MAX_FILE_SIZE_BYTES {
+        if !self.direct && self.size_plaintext > MAX_FILE_SIZE_BYTES {
             return Err(format!(
                 "attachment size_plaintext exceeds {MAX_FILE_SIZE_BYTES} bytes"
             ));
@@ -314,7 +352,9 @@ impl AttachmentInner {
         let inner: Self =
             serde_json::from_slice(bytes).map_err(|e| format!("attachment inner json: {e}"))?;
         inner.validate()?;
-        let _ = inner.file_bytes()?;
+        if !inner.direct {
+            let _ = inner.file_bytes()?;
+        }
         Ok(inner)
     }
 
@@ -345,7 +385,7 @@ pub fn pack_attachment_for_mailbox(
 ) -> Result<AttachmentInner, String> {
     let (cfg, path) = outbound_source(file_path)?;
     let len = crate::local_media::len(&cfg, path).ok_or("attachment path is not a file")?;
-    if len > (ATTACH_MAX_SEALED_INNER_BYTES as u64 * 3 / 4) {
+    if is_large(len) {
         return Err(format!(
             "attachment too large for mailbox (max ~{} MB sealed; LAN peers can send larger files)",
             ATTACH_MAX_SEALED_INNER_BYTES / (1024 * 1024)
@@ -371,9 +411,42 @@ pub fn pack_attachment_for_mailbox(
         size_plaintext: plain.len() as u64,
         sha256_plaintext: hex::encode(Sha256::digest(&plain)),
         file_b64: B64.encode(&plain),
+        direct: false,
+        small_b64: String::new(),
+        text: String::new(),
     };
     let _ = inner.to_json_bytes()?;
     Ok(inner)
+}
+
+/// Whether a file of `len` bytes goes from device to device instead of through the mailbox.
+pub(crate) fn is_large(len: u64) -> bool {
+    len > ATTACH_MAX_SEALED_INNER_BYTES as u64 * 3 / 4
+}
+
+/// Where a received file is kept, as in the transcript.
+pub(crate) fn download_path(app_namespace: &str, message_id: &str, file_name: &str) -> Result<PathBuf, String> {
+    let name = format!("{}-{}", sanitize_download_stem(message_id)?, sanitize_file_name(file_name));
+    Ok(downloads_root(app_namespace)?.join(name))
+}
+
+/// The name its sender gave a file that is kept as [`download_path`] says.
+pub(crate) fn without_message_id(stored: &str) -> &str {
+    let id_then_name = stored.strip_prefix("msg-").and_then(|rest| rest.split_once('-'));
+    match id_then_name {
+        Some((id, name)) if id.len() == 32 && id.bytes().all(|b| b.is_ascii_hexdigit()) && !name.is_empty() => name,
+        _ => stored,
+    }
+}
+
+/// Where the small copy of a large photo is kept until the photo itself is there.
+pub(crate) fn small_copy_path(app_namespace: &str, message_id: &str) -> Result<PathBuf, String> {
+    let name = format!("{}.jpg", sanitize_download_stem(message_id)?);
+    Ok(attach_root(app_namespace)?.join("small").join(name))
+}
+
+pub(crate) fn is_small_copy(path: &str) -> bool {
+    Path::new(path).parent().is_some_and(|dir| dir.ends_with("attach/small"))
 }
 
 pub fn write_attachment_file(
@@ -382,12 +455,7 @@ pub fn write_attachment_file(
     file_name: &str,
     plain: &[u8],
 ) -> Result<String, String> {
-    let mut path = downloads_root(app_namespace)?;
-    path.push(format!(
-        "{}-{}",
-        sanitize_download_stem(message_id)?,
-        sanitize_file_name(file_name)
-    ));
+    let path = download_path(app_namespace, message_id, file_name)?;
     let cfg = crate::app_paths::storage_config_for_namespace(app_namespace);
     crate::local_media::write(&cfg, &path, plain).map_err(|e| format!("write download: {e}"))?;
     Ok(path.to_string_lossy().to_string())
@@ -821,6 +889,15 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_saved_file_gets_the_name_its_sender_gave_it() {
+        let id = "msg-9527c6dda0fe911e2592deb192060551";
+        assert_eq!(without_message_id(&format!("{id}-my film-2.mov")), "my film-2.mov");
+        for own in ["msg-notes-2.txt", "film.mov", "msg-", id] {
+            assert_eq!(without_message_id(own), own);
+        }
+    }
+
+    #[test]
     fn encrypt_decrypt_roundtrip_and_hash_verify() {
         let key = [9u8; 32];
         let plain = b"hello attachment";
@@ -863,6 +940,9 @@ mod tests {
             size_plaintext: MAX_FILE_SIZE_BYTES + 1,
             sha256_plaintext: "ab".repeat(32),
             file_b64: "YQ==".into(),
+            direct: false,
+            small_b64: String::new(),
+            text: String::new(),
         };
         assert!(inner.validate().is_err());
         inner.size_plaintext = 1;
@@ -898,6 +978,9 @@ mod tests {
             size_plaintext: 1,
             sha256_plaintext: hex::encode(Sha256::digest(b"a")),
             file_b64: B64.encode(b"a"),
+            direct: false,
+            small_b64: String::new(),
+            text: String::new(),
         };
         assert!(inner.validate().is_err());
     }

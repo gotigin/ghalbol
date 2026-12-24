@@ -131,6 +131,12 @@ file	ឯកសារ
 downloaded	បាន​ទាញ​យក
 downloading	កំពុង​ទាញ​យក…
 tap_download	ចុច​ទាញ​យក
+file_waiting	កំពុងរង់ចាំ {name} អនឡាញ
+file_no_direct	កំពុងរង់ចាំការតភ្ជាប់ផ្ទាល់
+file_paused	បានផ្អាក
+pause	ផ្អាក
+resume	បន្ត
+cancel	បោះបង់
 playing	កំពុង​ចាក់
 voice_note_secs	សារ​សំឡេង  {secs} វិនាទី
 voice_note_progress	សារ​សំឡេង  {elapsed} / {total}

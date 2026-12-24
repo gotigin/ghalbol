@@ -123,6 +123,12 @@ file	File
 downloaded	Scaricato
 downloading	Download in corso…
 tap_download	Tocca Scarica
+file_waiting	In attesa che {name} sia online
+file_no_direct	In attesa di una connessione diretta
+file_paused	In pausa
+pause	Metti in pausa
+resume	Continua
+cancel	Annulla
 playing	In riproduzione
 voice_note_secs	Messaggio vocale  {secs} s
 voice_note_progress	Messaggio vocale  {elapsed} / {total}

@@ -114,6 +114,7 @@ pub fn set_blocked(app_namespace: &str, public_key_hex: &str, blocked: bool) -> 
     let pk = super::require_contact_pk(public_key_hex)?;
     contacts_v1::set_contact_trust(app_namespace, &pk, None, Some(blocked))
         .map_err(|e| e.to_string())?;
+    crate::file_transfer::blocked(&pk, blocked);
     Ok(())
 }
 

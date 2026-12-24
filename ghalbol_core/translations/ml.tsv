@@ -123,6 +123,12 @@ file	ഫയൽ
 downloaded	ഡൗൺലോഡ് ചെയ്തു
 downloading	ഡൗൺലോഡ് ചെയ്യുന്നു…
 tap_download	«ഡൗൺലോഡ്» ടാപ്പ് ചെയ്യുക
+file_waiting	{name} ഓൺലൈനിൽ വരാൻ കാത്തിരിക്കുന്നു
+file_no_direct	നേരിട്ടുള്ള കണക്ഷനായി കാത്തിരിക്കുന്നു
+file_paused	താൽക്കാലികമായി നിർത്തി
+pause	താൽക്കാലികമായി നിർത്തുക
+resume	തുടരുക
+cancel	റദ്ദാക്കുക
 playing	പ്ലേ ചെയ്യുന്നു
 voice_note_secs	വോയ്‌സ് നോട്ട്  {secs} സെ
 voice_note_progress	വോയ്‌സ് നോട്ട്  {elapsed} / {total}

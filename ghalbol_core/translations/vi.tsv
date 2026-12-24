@@ -131,6 +131,12 @@ file	Tệp
 downloaded	Đã tải xuống
 downloading	Đang tải xuống…
 tap_download	Nhấn Tải xuống
+file_waiting	Đang chờ {name} trực tuyến
+file_no_direct	Đang chờ kết nối trực tiếp
+file_paused	Đã tạm dừng
+pause	Tạm dừng
+resume	Tiếp tục
+cancel	Hủy
 playing	Đang phát
 voice_note_secs	Tin nhắn thoại  {secs} giây
 voice_note_progress	Tin nhắn thoại  {elapsed} / {total}

@@ -131,6 +131,12 @@ file	Plik
 downloaded	Pobrano
 downloading	Pobieranie…
 tap_download	Dotknij Pobierz
+file_waiting	Oczekiwanie, aż {name} będzie online
+file_no_direct	Oczekiwanie na bezpośrednie połączenie
+file_paused	Wstrzymano
+pause	Wstrzymaj
+resume	Kontynuuj
+cancel	Anuluj
 playing	Odtwarzanie
 voice_note_secs	Wiadomość głosowa  {secs} s
 voice_note_progress	Wiadomość głosowa  {elapsed} / {total}

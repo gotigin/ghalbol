@@ -279,6 +279,9 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                 );
                 return;
             }
+            if blocked(ctx) {
+                return;
+            }
             let local_path = if let Some(plain) = a.file_plain.as_ref() {
                 native_log::info(
                     "attach",
@@ -495,7 +498,24 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
     }
 }
 
+/// A blocked person sends us no file and gets none, also on a session from before the block.
+fn blocked(ctx: &WireDispatchCtx) -> bool {
+    ctx.session
+        .app_namespace
+        .as_deref()
+        .is_some_and(|ns| crate::contacts_v1::is_blocked(ns, &ctx.peer))
+}
+
 async fn handle_attachment_payload(payload: &[u8], ctx: &WireDispatchCtx) {
+    if crate::file_transfer::is_message(payload) {
+        if let Some(files) = ctx.session.files() {
+            files.on_session_message(&ctx.peer, payload);
+        }
+        return;
+    }
+    if blocked(ctx) {
+        return;
+    }
     if payload.len() > MAX_ATTACH_MUX_JSON_BYTES {
         native_log::warn(
             "attach",

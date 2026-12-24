@@ -123,6 +123,12 @@ file	Fitxer
 downloaded	Baixat
 downloading	S'està baixant…
 tap_download	Toca Baixa
+file_waiting	S’espera que {name} estigui en línia
+file_no_direct	S’espera una connexió directa
+file_paused	En pausa
+pause	Pausa
+resume	Continua
+cancel	Cancel·la
 playing	S'està reproduint
 voice_note_secs	Nota de veu  {secs} s
 voice_note_progress	Nota de veu  {elapsed} / {total}

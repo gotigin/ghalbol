@@ -1881,8 +1881,8 @@ impl App {
         match answer {
             Answer::Picked(id, uri) if id == android_pick::ATTACHMENT => {
                 let peer = android_pick::take_attach_peer();
-                let sent = host::send_picked_attachment(&self.namespace, &peer, &uri);
-                self.show_attach_result(cx, sent);
+                let ns = self.namespace.clone();
+                crate::bg_jobs::send_file(move || host::send_picked_attachment(&ns, &peer, &uri));
             }
             Answer::Picked(id, uri) if id == android_pick::BACKUP => {
                 let imported = host::read_picked_file(&uri, host::MAX_PICKED_BACKUP_BYTES)

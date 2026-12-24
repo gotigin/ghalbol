@@ -123,6 +123,12 @@ file	Fails
 downloaded	Lejupielādēts
 downloading	Lejupielādē…
 tap_download	Pieskarieties “Lejupielādēt”
+file_waiting	Gaida, kad {name} būs tiešsaistē
+file_no_direct	Gaida tiešu savienojumu
+file_paused	Pauzēts
+pause	Pauzēt
+resume	Turpināt
+cancel	Atcelt
 playing	Atskaņo
 voice_note_secs	Balss ziņa  {secs} s
 voice_note_progress	Balss ziņa  {elapsed} / {total}

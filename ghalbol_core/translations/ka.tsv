@@ -131,6 +131,12 @@ file	ფაილი
 downloaded	ჩამოტვირთულია
 downloading	იტვირთება…
 tap_download	შეეხეთ „ჩამოტვირთვას“
+file_waiting	ველოდებით, როდის იქნება {name} ონლაინ
+file_no_direct	ველოდებით პირდაპირ კავშირს
+file_paused	შეჩერებულია
+pause	შეჩერება
+resume	გაგრძელება
+cancel	გაუქმება
 playing	უკრავს
 voice_note_secs	ხმოვანი შეტყობინება  {secs} წმ
 voice_note_progress	ხმოვანი შეტყობინება  {elapsed} / {total}

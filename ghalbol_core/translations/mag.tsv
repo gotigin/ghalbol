@@ -123,6 +123,12 @@ file	फाइल
 downloaded	डाउनलोड हो गेल
 downloading	डाउनलोड हो रहल हे…
 tap_download	डाउनलोड दबावऽ
+file_waiting	{name} के ऑनलाइन आवे के इंतजार हई
+file_no_direct	सीधा कनेक्शन के इंतजार हई
+file_paused	रुकल हई
+pause	रोकऽ
+resume	जारी रखऽ
+cancel	रद्द करऽ
 playing	बज रहल हे
 voice_note_secs	वॉइस नोट  {secs} सेकेंड
 voice_note_progress	वॉइस नोट  {elapsed} / {total}

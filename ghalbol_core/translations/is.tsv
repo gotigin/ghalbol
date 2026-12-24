@@ -123,6 +123,12 @@ file	Skrá
 downloaded	Sótt
 downloading	Sækir…
 tap_download	Ýttu á Sækja
+file_waiting	Beðið eftir að {name} tengist
+file_no_direct	Beðið eftir beinni tengingu
+file_paused	Í bið
+pause	Setja í bið
+resume	Halda áfram
+cancel	Hætta við
 playing	Spilar
 voice_note_secs	Talskilaboð  {secs} s
 voice_note_progress	Talskilaboð  {elapsed} / {total}

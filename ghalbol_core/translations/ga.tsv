@@ -123,6 +123,12 @@ file	Comhad
 downloaded	Íoslódáilte
 downloading	Á íoslódáil…
 tap_download	Tapáil Íoslódáil
+file_waiting	Ag fanacht le {name} a bheith ar líne
+file_no_direct	Ag fanacht le nasc díreach
+file_paused	Ar sos
+pause	Cuir ar sos
+resume	Lean ar aghaidh
+cancel	Cealaigh
 playing	Á sheinm
 voice_note_secs	Nóta gutha  {secs}s
 voice_note_progress	Nóta gutha  {elapsed} / {total}

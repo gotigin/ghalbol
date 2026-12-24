@@ -123,6 +123,12 @@ file	Faýl
 downloaded	Ýüklendi
 downloading	Ýüklenýär…
 tap_download	«Ýükle» düwmesine basyň
+file_waiting	{name} onlaýn bolýança garaşylýar
+file_no_direct	Göni baglanyşyga garaşylýar
+file_paused	Saklandy
+pause	Sakla
+resume	Dowam et
+cancel	Ýatyr
 playing	Oýnadylýar
 voice_note_secs	Sesli habar  {secs} sek
 voice_note_progress	Sesli habar  {elapsed} / {total}

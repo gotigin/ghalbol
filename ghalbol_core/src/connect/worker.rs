@@ -118,6 +118,20 @@ pub async fn run_connect_node_with_std_io(
         events_tx: events_tx.clone(),
     });
 
+    if let Some(files) = crate::file_transfer::hub::Hub::new(
+        &session,
+        crate::file_transfer::hub::Worker {
+            registry: Arc::clone(&registry),
+            identity: identity.clone(),
+            events_tx: events_tx.clone(),
+            runtime: tokio::runtime::Handle::current(),
+        },
+    ) {
+        session.set_files(Arc::clone(&files));
+        crate::file_transfer::started(&files);
+        files.resume_all();
+    }
+
     let events_opt = Some(events_tx.clone());
     let mut lan_dials = LanDials::default();
     let mut upkeep = tokio::time::interval(std::time::Duration::from_secs(1));

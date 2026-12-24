@@ -123,6 +123,12 @@ file	ဖိုင်
 downloaded	ဒေါင်းလုဒ်​ပြီး
 downloading	ဒေါင်းလုဒ်​လုပ်​နေ​သည်…
 tap_download	ဒေါင်းလုဒ်​ကို​တို့​ပါ
+file_waiting	{name} အွန်လိုင်းတက်လာရန် စောင့်နေသည်
+file_no_direct	တိုက်ရိုက်ချိတ်ဆက်မှုကို စောင့်နေသည်
+file_paused	ခဏရပ်ထားသည်
+pause	ခဏရပ်ရန်
+resume	ဆက်လုပ်ရန်
+cancel	မလုပ်တော့ပါ
 playing	ဖွင့်​နေ​သည်
 voice_note_secs	အသံ​မက်ဆေ့ချ်  {secs}​စက္ကန့်
 voice_note_progress	အသံ​မက်ဆေ့ချ်  {elapsed} / {total}

@@ -390,8 +390,7 @@ impl MatchEvent for App {
                 android_pick::pick_attachment(cx, &peer);
                 #[cfg(not(target_os = "android"))]
                 if let Some(path) = rfd::FileDialog::new().pick_file() {
-                    let sent = host::send_attachment(&peer, &path.display().to_string());
-                    self.show_attach_result(cx, sent);
+                    crate::bg_jobs::send_file(move || host::send_attachment(&peer, &path.display().to_string()));
                 }
             }
         }

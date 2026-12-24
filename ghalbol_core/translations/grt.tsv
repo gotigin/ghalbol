@@ -131,6 +131,12 @@ file	File
 downloaded	Download ka·aha
 downloading	Download ka·enga…
 tap_download	Download-ko tipbo
+file_waiting	{name} online ong·na sengenga
+file_no_direct	Direct connection-na sengenga
+file_paused	Dontonga
+pause	Dontongbo
+resume	Dakbabo
+cancel	Cancel ka·bo
 playing	Bajienga
 voice_note_secs	Ku·rang katta  {secs} second
 voice_note_progress	Ku·rang katta  {elapsed} / {total}

@@ -123,6 +123,12 @@ file	فائل
 downloaded	ڈاؤن لوڈ گوو
 downloading	ڈاؤن لوڈ گژھان…
 tap_download	«ڈاؤن لوڈ» دبٲوِو
+file_waiting	{name} سٕنٛدِ آن لائن یِنُک اِنتِظار
+file_no_direct	سیٖدٕ کنکشنُک اِنتِظار
+file_paused	رُکٲوِتھ
+pause	رُکٲوِو
+resume	جٲری تھٲوِو
+cancel	منسوٗخ کٔرِو
 playing	چلان
 voice_note_secs	وائس نوٹ  {secs} سیکنڈ
 voice_note_progress	وائس نوٹ  {elapsed} / {total}

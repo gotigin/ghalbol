@@ -131,6 +131,12 @@ file	ފައިލް
 downloaded	ޑައުންލޯޑްކުރެވިއްޖެ
 downloading	ޑައުންލޯޑްކުރަނީ…
 tap_download	«ޑައުންލޯޑް» އަށް ފިއްތަވާ
+file_waiting	{name} އޮންލައިން ވަންދެން މަޑުކުރަނީ
+file_no_direct	ސީދާ ގުޅުމަކަށް މަޑުކުރަނީ
+file_paused	މެދުކަނޑާލާފައި
+pause	މަޑުކުރޭ
+resume	ކުރިއަށް ގެންދޭ
+cancel	ކެންސަލްކުރޭ
 playing	ޕްލޭކުރަނީ
 voice_note_secs	ވޮއިސް ނޯޓް  {secs} ސިކުންތު
 voice_note_progress	ވޮއިސް ނޯޓް  {elapsed} / {total}

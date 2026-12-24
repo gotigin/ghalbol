@@ -131,6 +131,12 @@ file	Файл
 downloaded	Жүктеп алынды
 downloading	Жүктеп алынуда…
 tap_download	«Жүктеп алу» түймесін түртіңіз
+file_waiting	{name} желіге шыққанша күтуде
+file_no_direct	Тікелей байланыс күтілуде
+file_paused	Кідіртілді
+pause	Кідірту
+resume	Жалғастыру
+cancel	Бас тарту
 playing	Ойнатылуда
 voice_note_secs	Дауыстық хабар  {secs} с
 voice_note_progress	Дауыстық хабар  {elapsed} / {total}

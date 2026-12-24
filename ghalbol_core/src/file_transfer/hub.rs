@@ -1,0 +1,865 @@
+//! Runs the transfers: reaches the other device, picks the way each piece goes, and starts and
+//! stops the exchanges.
+//!
+//! Order of the ways: a direct path over the internet or the connect session on the same network,
+//! then the connect session through our server, up to [`SERVER_MAX_BYTES`] and not during a call.
+//! The way may change at any moment; an exchange notices only that pieces are missing.
+
+use std::collections::{HashMap, HashSet};
+use std::sync::{Arc, Mutex, MutexGuard, Weak};
+use std::time::{Duration, Instant};
+
+use tokio::sync::{Notify, mpsc, watch};
+use tokio::task::AbortHandle;
+
+use super::SERVER_MAX_BYTES;
+use super::exchange::{self, Stopped, Way};
+use super::list::{self, Entry, State};
+use super::pace::Limits;
+use super::wire::{Key, Say};
+use crate::call_direct::Offer;
+use crate::connect::channel_mux::CHANNEL_ATTACH;
+use crate::connect::peer_session::{PeerSessionRegistry, queue_mux_for_peer};
+use crate::connect::session::SessionState;
+use crate::connect::types::{GossipChatEvent, SessionPeer, session_peer_from_identity_wire};
+use crate::local_media::{self, Download};
+use crate::p2p::native_log;
+use crate::storage::StorageConfig;
+
+/// Pieces under way at most. Through the server it must stay well below the number of messages it
+/// holds for a slow receiver, because it closes the way when there are more.
+const MOST_DIRECT: usize = 512;
+const MOST_SAME_NETWORK: usize = 64;
+const MOST_SERVER: usize = 24;
+/// Messages that may wait for one exchange. More than can be under way on a connect session.
+const LANE: usize = 128;
+/// Files received from one person at the same time; the others wait for their turn.
+const MOST_AT_ONCE: usize = 2;
+const TICK: Duration = Duration::from_secs(1);
+/// Without any way for this long, an exchange ends and waits for the next one.
+const NO_WAY: Duration = Duration::from_secs(5);
+/// How often a waiting file is mentioned to the other side.
+const READY_AGAIN: Duration = Duration::from_secs(30);
+const RETRY_FIRST: Duration = Duration::from_secs(5);
+const RETRY_MAX: Duration = Duration::from_secs(300);
+/// Reaching the other device may take this long, as it looks for connections every few seconds.
+const REACH_LIMIT: Duration = Duration::from_secs(40);
+/// The side that does not lead gives the other one this much time, so that two ways do not cross.
+const LET_LEAD: Duration = Duration::from_secs(6);
+
+/// A new session gets this long to settle before its opening is given up.
+const SETTLE: Duration = Duration::from_secs(1);
+
+/// How a transfer stands, for the chat.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct Progress {
+    pub(crate) bytes: u64,
+    /// The two devices are exchanging it now.
+    pub(crate) moving: bool,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Route {
+    Direct,
+    SameNetwork,
+    Server,
+}
+
+/// What the app gives the hub to reach other devices.
+pub(crate) struct Worker {
+    pub(crate) registry: Arc<PeerSessionRegistry>,
+    pub(crate) identity: crate::DecryptedIdentity,
+    pub(crate) events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
+    pub(crate) runtime: tokio::runtime::Handle,
+}
+
+pub(crate) struct Hub {
+    /// The session holds the hub.
+    session: Weak<SessionState>,
+    worker: Worker,
+    app_namespace: String,
+    peers: Mutex<HashMap<SessionPeer, Arc<Peer>>>,
+    progress: Mutex<HashMap<String, Progress>>,
+    /// When the chat last showed how far a file is.
+    shown_at: Mutex<Option<Instant>>,
+}
+
+pub(super) struct Peer {
+    wire: SessionPeer,
+    lanes: Mutex<HashMap<Key, Lane>>,
+    direct: Mutex<Option<mpsc::Sender<Vec<u8>>>>,
+    offered: watch::Sender<Option<Offer>>,
+    wake: Notify,
+    running: Mutex<bool>,
+}
+
+struct Lane {
+    say: mpsc::Sender<Say>,
+    task: AbortHandle,
+}
+
+fn locked<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
+    m.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+impl Peer {
+    fn new(wire: SessionPeer) -> Self {
+        Self {
+            wire,
+            lanes: Mutex::default(),
+            direct: Mutex::default(),
+            offered: watch::Sender::new(None),
+            wake: Notify::new(),
+            running: Mutex::new(false),
+        }
+    }
+
+    pub(super) fn set_direct(&self, way: Option<mpsc::Sender<Vec<u8>>>) {
+        *locked(&self.direct) = way;
+    }
+
+    fn direct(&self) -> Option<mpsc::Sender<Vec<u8>>> {
+        locked(&self.direct).clone().filter(|way| !way.is_closed())
+    }
+
+    pub(super) fn offered(&self) -> Option<Offer> {
+        self.offered.borrow().clone()
+    }
+
+    pub(super) fn offered_attempt(&self) -> u32 {
+        self.offered.borrow().as_ref().map_or(0, |o| o.attempt)
+    }
+}
+
+impl Hub {
+    pub(crate) fn new(session: &Arc<SessionState>, worker: Worker) -> Option<Arc<Self>> {
+        Some(Arc::new(Self {
+            session: Arc::downgrade(session),
+            worker,
+            app_namespace: session.app_namespace.clone()?,
+            peers: Mutex::default(),
+            progress: Mutex::default(),
+            shown_at: Mutex::default(),
+        }))
+    }
+
+    fn cfg(&self) -> StorageConfig {
+        crate::app_paths::storage_config_for_namespace(&self.app_namespace)
+    }
+
+    fn peer(&self, wire: &str) -> Option<Arc<Peer>> {
+        let wire = session_peer_from_identity_wire(wire).ok()?;
+        let mut peers = locked(&self.peers);
+        Some(Arc::clone(peers.entry(wire.clone()).or_insert_with(|| Arc::new(Peer::new(wire)))))
+    }
+
+    pub(crate) fn progress(&self, id: &str) -> Progress {
+        locked(&self.progress).get(id).copied().unwrap_or_default()
+    }
+
+    fn note(&self, id: &str, change: impl FnOnce(&mut Progress)) {
+        change(locked(&self.progress).entry(id.to_string()).or_default());
+    }
+
+    // --- what the person or the chat asks for ---
+
+    /// Go on with everything that waits, after a start of the app.
+    pub(crate) fn resume_all(self: &Arc<Self>) {
+        let waiting: HashSet<String> = list::all(&self.cfg())
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|e| e.state == State::Waiting)
+            .map(|e| e.peer)
+            .collect();
+        for peer in waiting {
+            self.wake(&peer);
+        }
+    }
+
+    /// A transfer with `peer` was added or its state has changed.
+    pub(crate) fn wake(self: &Arc<Self>, peer: &str) {
+        let Some(peer) = self.peer(peer) else {
+            return;
+        };
+        peer.wake.notify_one();
+        let mut running = locked(&peer.running);
+        if !*running {
+            *running = true;
+            let (hub, peer) = (Arc::clone(self), Arc::clone(&peer));
+            self.worker.runtime.spawn(async move { hub.keep(peer).await });
+        }
+    }
+
+    /// Stop a transfer and tell the other side. The new state is already in the list.
+    pub(crate) fn stop(self: &Arc<Self>, entry: &Entry, say: Say) {
+        let Some(peer) = self.peer(&entry.peer) else {
+            return;
+        };
+        if let Some(lane) = locked(&peer.lanes).remove(&entry.key()) {
+            lane.task.abort();
+        }
+        self.note(&entry.id, |p| p.moving = false);
+        let _ = self.send_on_session(&peer, say.pack(entry.key()));
+    }
+
+    /// End everything with a person who was just blocked. To them it looks as if we were offline.
+    pub(crate) fn cut_off(&self, peer: &str) {
+        let Some(peer) = self.peer(peer) else {
+            return;
+        };
+        for (_, lane) in locked(&peer.lanes).drain() {
+            lane.task.abort();
+        }
+        peer.set_direct(None);
+        for entry in list::all(&self.cfg()).unwrap_or_default().iter().filter(|e| e.is_with(&peer.wire)) {
+            self.note(&entry.id, |p| p.moving = false);
+            self.show(entry);
+        }
+    }
+
+    // --- ways ---
+
+    pub(super) fn may_show_address(&self, peer: &Peer) -> bool {
+        crate::address_privacy::may_show_to(Some(&self.app_namespace), &peer.wire)
+    }
+
+    pub(super) fn has_session(&self, peer: &Peer) -> bool {
+        self.worker.registry.writer_open(&peer.wire)
+    }
+
+    /// Exactly one of the two devices leads where only one may.
+    pub(super) fn leads(&self, peer: &Peer) -> bool {
+        crate::call_media::local_is_a(&self.worker.identity.identity_wire(), &peer.wire)
+    }
+
+    pub(super) fn send_on_session(&self, peer: &Peer, message: Vec<u8>) -> Result<(), String> {
+        queue_mux_for_peer(&self.worker.registry.writers, &peer.wire, CHANNEL_ATTACH, message)
+    }
+
+    fn route(&self, peer: &Peer) -> Option<Route> {
+        if peer.direct().is_some() {
+            return Some(Route::Direct);
+        }
+        if !self.has_session(peer) {
+            return None;
+        }
+        let same_network = self.worker.registry.direct_peers().contains(&peer.wire);
+        Some(if same_network { Route::SameNetwork } else { Route::Server })
+    }
+
+    /// The devices are connected, but only through our server, which is not for a file this large.
+    pub(crate) fn needs_direct_way(&self, entry: &Entry) -> bool {
+        entry.size > SERVER_MAX_BYTES
+            && self.peer(&entry.peer).is_some_and(|peer| self.route(&peer) == Some(Route::Server))
+    }
+
+    /// How much of a file of `size` bytes may be under way now; `None`: nothing.
+    fn limits(&self, peer: &Peer, size: u64) -> Option<Limits> {
+        let in_call = crate::p2p::call_active::snapshot().is_some();
+        let most = match self.route(peer)? {
+            Route::Direct => MOST_DIRECT,
+            Route::SameNetwork => MOST_SAME_NETWORK,
+            Route::Server if in_call || size > SERVER_MAX_BYTES => return None,
+            Route::Server => MOST_SERVER,
+        };
+        Some(Limits { most, in_call })
+    }
+
+    /// Carry what one exchange says, each message on the best way at that moment.
+    async fn carry(self: Arc<Self>, peer: Arc<Peer>, size: u64, mut messages: mpsc::Receiver<Vec<u8>>) {
+        while let Some(mut message) = messages.recv().await {
+            if let Some(way) = peer.direct() {
+                match way.send(message).await {
+                    Ok(()) => continue,
+                    Err(back) => message = back.0,
+                }
+            }
+            // The direct path has just gone. A piece that may not go through the server is left
+            // out; the other side asks for it again.
+            let piece = matches!(Say::unpack(&message), Some((_, Say::Piece { .. })));
+            if !piece || self.limits(&peer, size).is_some() {
+                let _ = self.send_on_session(&peer, message);
+            }
+        }
+    }
+
+    async fn until_no_way(&self, peer: &Peer) {
+        let mut last = Instant::now();
+        while last.elapsed() < NO_WAY {
+            if self.route(peer).is_some() {
+                last = Instant::now();
+            }
+            tokio::time::sleep(Duration::from_millis(250)).await;
+        }
+    }
+
+    // --- messages from the other side ---
+
+    /// A message came on the connect session, which must not wait.
+    pub(crate) fn on_session_message(self: &Arc<Self>, from: &str, message: &[u8]) {
+        let Some(peer) = self.peer(from) else {
+            return;
+        };
+        if let Some((lane, say)) = self.sort(&peer, message) {
+            // Too many only if the other side ignores the limits; it is asked again then.
+            let _ = lane.try_send(say);
+        }
+    }
+
+    /// Where a message belongs. `None` when nothing is left to do with it.
+    pub(super) fn sort(self: &Arc<Self>, peer: &Arc<Peer>, message: &[u8]) -> Option<(mpsc::Sender<Say>, Say)> {
+        let (key, say) = Say::unpack(message)?;
+        if let Say::Path(offer) = &say {
+            // Someone who looks for a path has something to send or to ask for.
+            if let Ok(offer) = serde_json::from_slice::<Offer>(offer)
+                && !self.is_blocked(peer)
+            {
+                peer.offered.send_replace(Some(offer));
+                self.wake(&peer.wire);
+            }
+            return None;
+        }
+        if let Some(lane) = locked(&peer.lanes).get(&key).map(|lane| lane.say.clone()) {
+            if !lane.is_closed() {
+                return Some((lane, say));
+            }
+        }
+        self.answer(peer, key, say)
+    }
+
+    /// Something about a file that is not being exchanged right now.
+    fn answer(self: &Arc<Self>, peer: &Arc<Peer>, key: Key, say: Say) -> Option<(mpsc::Sender<Say>, Say)> {
+        // While the app is locked nothing can be said about it.
+        let entries = list::all(&self.cfg()).ok()?;
+        let entry = entries.into_iter().find(|e| e.key() == key && e.is_with(&peer.wire));
+        if self.is_blocked(peer) {
+            return None;
+        }
+        let reply = |say: Say| {
+            let _ = self.send_on_session(peer, say.pack(key));
+        };
+        match (say, entry) {
+            (Say::Want { from }, Some(e)) if !e.incoming => match e.state {
+                State::Paused => reply(Say::Pause),
+                State::Cancelled => reply(Say::Gone),
+                // Asking for it says that the other side wants it, whatever it said before.
+                _ => {
+                    self.set_state(&e, State::Waiting);
+                    return Some((self.start(peer, e), Say::Want { from }));
+                }
+            },
+            (Say::Want { .. }, _) => reply(Say::Gone),
+            (Say::Ready, Some(e)) if e.incoming => match e.state {
+                State::Waiting => self.wake(&peer.wire),
+                State::PausedThere => {
+                    self.set_state(&e, State::Waiting);
+                    self.wake(&peer.wire);
+                }
+                State::Paused => reply(Say::Pause),
+                State::Cancelled => reply(Say::Gone),
+                State::Gone | State::Failed => {}
+            },
+            (Say::Done, Some(e)) if !e.incoming => self.finished(&e),
+            (Say::Pause, Some(e)) if e.state == State::Waiting => self.set_state(&e, State::PausedThere),
+            (Say::Gone, Some(e)) if e.state != State::Cancelled => self.set_state(&e, State::Gone),
+            _ => {}
+        }
+        None
+    }
+
+    // --- exchanges ---
+
+    fn set_state(&self, entry: &Entry, state: State) {
+        match list::set_state(&self.cfg(), &entry.id, state) {
+            Ok(true) => self.show(entry),
+            Ok(false) => {}
+            Err(e) => native_log::warn("files", format!("state not saved: {e}")),
+        }
+    }
+
+    fn finished(&self, entry: &Entry) {
+        if let Err(e) = list::remove(&self.cfg(), &entry.id) {
+            native_log::warn("files", format!("finished transfer stays in the list: {e}"));
+        }
+        super::remove_small_copy(&self.app_namespace, &entry.id);
+        self.tell(entry);
+    }
+
+    /// The chat shows something else for this file now.
+    fn show(&self, entry: &Entry) {
+        crate::dm_transcript_store::bump_transcript_revision(&self.app_namespace, &entry.peer);
+    }
+
+    /// The file has arrived. An outgoing one gets its mark in the chat from this.
+    fn tell(&self, entry: &Entry) {
+        let _ = self.worker.events_tx.send(GossipChatEvent::DmMessage {
+            from: entry.peer.clone(),
+            id: format!("attachment_complete:{}", entry.id),
+            msg_kind: "attachment_complete".to_string(),
+            text: None,
+            ref_id: Some(entry.id.clone()),
+            sender_public_key_hex: entry.peer.clone(),
+            created_at_ms: crate::attach_v1::now_ms(),
+            received_at_ms: None,
+            duration_ms: None,
+        });
+    }
+
+    /// Start sending or receiving. Returns where the other side's messages go.
+    fn start(self: &Arc<Self>, peer: &Arc<Peer>, entry: Entry) -> mpsc::Sender<Say> {
+        let mut lanes = locked(&peer.lanes);
+        if let Some(lane) = lanes.get(&entry.key()).filter(|lane| !lane.say.is_closed()) {
+            return lane.say.clone();
+        }
+        let (say, incoming) = mpsc::channel(LANE);
+        // Asked under the lock: `cut_off` comes after the block is saved, and takes the lock too.
+        if self.is_blocked(peer) {
+            return say;
+        }
+        let (out, messages) = mpsc::channel(4);
+        tokio::spawn(Arc::clone(self).carry(Arc::clone(peer), entry.size, messages));
+        let way = Way { out, incoming };
+        let (hub, to, key) = (Arc::clone(self), Arc::clone(peer), entry.key());
+        // The task cannot end before its lane is there: it needs this lock to remove it.
+        let task = tokio::spawn(async move {
+            hub.note(&entry.id, |p| p.moving = true);
+            let result = hub.exchange(&to, &entry, way).await;
+            hub.note(&entry.id, |p| p.moving = false);
+            hub.show(&entry);
+            locked(&to.lanes).remove(&entry.key());
+            hub.ended(&to, &entry, result);
+        });
+        lanes.insert(key, Lane { say: say.clone(), task: task.abort_handle() });
+        say
+    }
+
+    async fn exchange(self: &Arc<Self>, peer: &Arc<Peer>, entry: &Entry, mut way: Way) -> Result<(), Stopped> {
+        let progress = |bytes| {
+            self.note(&entry.id, |p| p.bytes = bytes);
+            let mut shown = locked(&self.shown_at);
+            if shown.is_none_or(|at| at.elapsed() >= TICK) {
+                *shown = Some(Instant::now());
+                self.show(entry);
+            }
+        };
+        let limits = || self.limits(peer, entry.size);
+        let (cfg, path, size) = (self.cfg(), entry.path.clone(), entry.size);
+        if !entry.incoming {
+            let source = tokio::task::spawn_blocking(move || local_media::source(&cfg, &path))
+                .await
+                .map_err(|e| Stopped::Storage(e.to_string()))?
+                .map_err(Stopped::Storage)?;
+            if source.len() != size {
+                let _ = way.out.send(Say::Gone.pack(entry.key())).await;
+                return Err(Stopped::WrongFile);
+            }
+            return tokio::select! {
+                sent = exchange::send(&mut way, entry.key(), Arc::new(source), limits, progress) => sent,
+                () = self.until_no_way(peer) => Err(Stopped::Lost),
+            };
+        }
+        let download = tokio::task::spawn_blocking(move || Download::open(&cfg, &path, size))
+            .await
+            .map_err(|e| Stopped::Storage(e.to_string()))?
+            .map_err(Stopped::Storage)?;
+        let held = || limits().is_none();
+        let file = Arc::clone(&download.file);
+        let got = tokio::select! {
+            got = exchange::receive(&mut way, entry.key(), file, &entry.sha256, held, progress) => got,
+            () = self.until_no_way(peer) => Err(Stopped::Lost),
+        };
+        match got {
+            Ok(()) => download.finish().map_err(Stopped::Storage),
+            Err(Stopped::WrongFile) => {
+                download.discard();
+                Err(Stopped::WrongFile)
+            }
+            Err(e) => Err(e),
+        }
+    }
+
+    fn ended(self: &Arc<Self>, peer: &Arc<Peer>, entry: &Entry, result: Result<(), Stopped>) {
+        native_log::info("files", format!("transfer id={} incoming={} ended: {result:?}", entry.id, entry.incoming));
+        match result {
+            Ok(()) => {
+                if entry.incoming {
+                    let _ = crate::dm_transcript_store::patch_attachment_local_path(
+                        &self.app_namespace,
+                        &entry.peer,
+                        &entry.id,
+                        &entry.path,
+                    );
+                }
+                self.finished(entry);
+            }
+            Err(Stopped::Lost) => {}
+            Err(Stopped::Paused) => self.set_state(entry, State::PausedThere),
+            Err(Stopped::Gone | Stopped::WrongFile) => self.set_state(entry, State::Gone),
+            Err(Stopped::Storage(e)) => {
+                native_log::warn("files", format!("transfer id={}: {e}", entry.id));
+                self.set_state(entry, State::Failed);
+            }
+        }
+        peer.wake.notify_one();
+    }
+
+    // --- reaching the other device ---
+
+    fn is_blocked(&self, peer: &Peer) -> bool {
+        crate::contacts_v1::is_blocked(&self.app_namespace, &peer.wire)
+    }
+
+    fn waiting_with(&self, peer: &Peer) -> Vec<Entry> {
+        if self.is_blocked(peer) {
+            return Vec::new();
+        }
+        let mut entries = list::all(&self.cfg()).unwrap_or_default();
+        entries.retain(|e| e.state == State::Waiting && e.is_with(&peer.wire));
+        entries
+    }
+
+    /// Works for as long as something waits between us and `peer`.
+    async fn keep(self: Arc<Self>, peer: Arc<Peer>) {
+        let path = tokio::spawn(super::path::keep(Arc::clone(&self), Arc::clone(&peer)));
+        let mut retry = RETRY_FIRST;
+        let mut said_ready: Option<Instant> = None;
+        // Only a way that was opened for files is closed after them.
+        let mut opened = false;
+        let mut idle_since: Option<Instant> = None;
+        while self.session.strong_count() > 0 {
+            let waiting = self.waiting_with(&peer);
+            let busy = !locked(&peer.lanes).is_empty();
+            if waiting.is_empty() && !busy {
+                // The other side may still have something, and a next file may follow.
+                if idle_since.get_or_insert_with(Instant::now).elapsed() > READY_AGAIN {
+                    break;
+                }
+            } else {
+                idle_since = None;
+                if self.route(&peer).is_none() {
+                    said_ready = None;
+                    if self.reach(&peer).await {
+                        opened = true;
+                        retry = RETRY_FIRST;
+                    } else {
+                        let _ = tokio::time::timeout(retry, peer.wake.notified()).await;
+                        retry = (retry * 2).min(RETRY_MAX);
+                    }
+                    continue;
+                }
+                let remind = said_ready.is_none_or(|at| at.elapsed() > READY_AGAIN);
+                for entry in waiting {
+                    let running = locked(&peer.lanes).contains_key(&entry.key());
+                    if running {
+                        continue;
+                    }
+                    if !entry.incoming {
+                        if remind {
+                            said_ready = Some(Instant::now());
+                            let _ = self.send_on_session(&peer, Say::Ready.pack(entry.key()));
+                        }
+                    } else if self.limits(&peer, entry.size).is_some()
+                        && locked(&peer.lanes).len() < MOST_AT_ONCE
+                    {
+                        self.start(&peer, entry);
+                    }
+                }
+            }
+            let _ = tokio::time::timeout(TICK, peer.wake.notified()).await;
+        }
+        path.abort();
+        peer.set_direct(None);
+        peer.offered.send_replace(None);
+        *locked(&peer.running) = false;
+        let in_call = crate::p2p::call_active::snapshot().is_some();
+        if opened && !in_call && self.route(&peer) == Some(Route::Server) {
+            self.worker.registry.remove_session(&peer.wire);
+        }
+        // Something may have been added after the last look.
+        if self.session.strong_count() > 0 && !self.waiting_with(&peer).is_empty() {
+            self.wake(&peer.wire);
+        }
+    }
+
+    /// Open a connect session. Whether there is one now.
+    async fn reach(self: &Arc<Self>, peer: &Peer) -> bool {
+        if !crate::coord_runtime::coord_is_configured() {
+            return false;
+        }
+        if !self.leads(peer) {
+            let _ = tokio::time::timeout(LET_LEAD, self.until_session(peer)).await;
+        }
+        let Some(session) = self.session.upgrade().filter(|_| !self.has_session(peer)) else {
+            return self.has_session(peer);
+        };
+        let open = crate::connect::outbound::open_wan_session(
+            Arc::clone(&self.worker.registry),
+            session,
+            self.worker.identity.clone(),
+            self.worker.events_tx.clone(),
+            peer.wire.clone(),
+            peer.wire.clone(),
+            format!("files-{}", crate::attach_v1::now_ms()),
+        );
+        // The other device may get through to us while ours is still waiting for it.
+        tokio::select! {
+            _ = tokio::time::timeout(REACH_LIMIT, open) => {}
+            () = async {
+                self.until_session(peer).await;
+                // If it is ours, it has a few things left to do.
+                tokio::time::sleep(SETTLE).await;
+            } => {}
+        }
+        self.has_session(peer)
+    }
+
+    async fn until_session(&self, peer: &Peer) {
+        while !self.has_session(peer) {
+            tokio::time::sleep(Duration::from_millis(100)).await;
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use sha2::{Digest, Sha256};
+    use tempfile::TempDir;
+
+    use super::*;
+    use crate::connect::peer_session::start_session_io;
+    use crate::keystore_v1::create_keystore_v1;
+
+    const LEN: usize = 5 * 1024 * 1024 + 123;
+
+    struct Isolate {
+        dir: TempDir,
+        _lock: MutexGuard<'static, ()>,
+    }
+
+    impl Isolate {
+        fn new() -> Self {
+            let lock = locked(crate::app_paths::test_storage_isolation_lock());
+            let dir = TempDir::new().unwrap();
+            crate::app_paths::configure_android_data_directory(dir.path().to_str().unwrap());
+            Self { dir, _lock: lock }
+        }
+    }
+
+    impl Drop for Isolate {
+        fn drop(&mut self) {
+            crate::app_paths::clear_test_data_directory();
+        }
+    }
+
+    struct Device {
+        session: Arc<SessionState>,
+        registry: Arc<PeerSessionRegistry>,
+        id: crate::DecryptedIdentity,
+        hub: Arc<Hub>,
+        cfg: StorageConfig,
+    }
+
+    fn device(ns: &str) -> Device {
+        let id = create_keystore_v1("pw", None).unwrap().1;
+        let session = Arc::new(SessionState::new(id.clone(), &[], Some(ns.into())).unwrap());
+        let registry = Arc::new(PeerSessionRegistry::new(id.identity_wire()));
+        let events_tx = std::sync::mpsc::channel().0;
+        let worker = Worker { registry: Arc::clone(&registry), identity: id.clone(), events_tx, runtime: tokio::runtime::Handle::current() };
+        let hub = Hub::new(&session, worker).unwrap();
+        session.set_files(Arc::clone(&hub));
+        Device { session, registry, id, hub, cfg: crate::app_paths::storage_config_for_namespace(ns) }
+    }
+
+    /// A connect session as through the server.
+    async fn connect(a: &Device, b: &Device) {
+        let (x, y) = tokio::io::duplex(1 << 18);
+        let ((xr, xw), (yr, yw)) = (tokio::io::split(x), tokio::io::split(y));
+        let side = |d: &Device| (Arc::clone(&d.registry), Arc::clone(&d.session), d.id.clone());
+        let ((ra, sa, ia), (rb, sb, ib)) = (side(a), side(b));
+        let tx = std::sync::mpsc::channel().0;
+        tokio::join!(
+            start_session_io(ra, sa, ia, tx.clone(), b.id.identity_wire(), true, false, None, xr, xw),
+            start_session_io(rb, sb, ib, tx, a.id.identity_wire(), false, false, None, yr, yw),
+        );
+        assert!(a.registry.writer_open(&b.id.identity_wire()) && b.registry.writer_open(&a.id.identity_wire()));
+    }
+
+    fn content() -> Vec<u8> {
+        (0..LEN).map(|i| (i / 3 % 253) as u8).collect()
+    }
+
+    /// `a` offers a file of `size` bytes to `b`. Returns where `b` will keep it.
+    fn offer(iso: &Isolate, a: &Device, b: &Device, id: &str) -> String {
+        let from = iso.dir.path().join("holiday.mov");
+        std::fs::write(&from, content()).unwrap();
+        let to = crate::app_paths::ui_data_dir(&b.cfg).unwrap().join("attach/downloads").join(id);
+        let to = to.to_str().unwrap().to_string();
+        let entry = |peer: &Device, incoming, path: String| Entry {
+            id: id.into(),
+            peer: peer.id.identity_wire(),
+            incoming,
+            path,
+            size: LEN as u64,
+            sha256: hex::encode(Sha256::digest(content())),
+            state: State::Waiting,
+        };
+        list::add(&a.cfg, entry(b, false, from.to_str().unwrap().into())).unwrap();
+        list::add(&b.cfg, entry(a, true, to.clone())).unwrap();
+        a.hub.wake(&b.id.identity_wire());
+        b.hub.wake(&a.id.identity_wire());
+        to
+    }
+
+    async fn until(what: &str, done: impl Fn() -> bool) {
+        let started = Instant::now();
+        while !done() {
+            assert!(started.elapsed() < Duration::from_secs(40), "{what}");
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+    }
+
+    fn friends(a: &Device, b: &Device) {
+        for (from, to) in [(a, b), (b, a)] {
+            crate::host::add_contact(&from.hub.app_namespace, &to.id.identity_wire(), None).unwrap();
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_file_arrives_through_the_server_and_both_lists_are_empty_after_it() {
+        let iso = Isolate::new();
+        let (a, b) = (device("dev.files.a"), device("dev.files.b"));
+        connect(&a, &b).await;
+        let to = offer(&iso, &a, &b, "m1");
+        until("finished", || list::get(&a.cfg, "m1").is_none() && list::get(&b.cfg, "m1").is_none()).await;
+        assert!(local_media::read(&b.cfg, &to).unwrap() == content());
+        assert_eq!(a.hub.progress("m1").bytes, LEN as u64);
+        // They are strangers: no address was shown.
+        assert!(a.hub.peer(&b.id.identity_wire()).unwrap().offered().is_none());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn contacts_find_a_direct_path_and_a_lost_session_does_not_stop_it() {
+        let iso = Isolate::new();
+        let (a, b) = (device("dev.files.a"), device("dev.files.b"));
+        friends(&a, &b);
+        connect(&a, &b).await;
+        for (from, to) in [(&a, &b), (&b, &a)] {
+            from.hub.wake(&to.id.identity_wire());
+        }
+        let direct = |d: &Device, to: &Device| d.hub.peer(&to.id.identity_wire()).unwrap().direct().is_some();
+        until("direct path", || direct(&a, &b) && direct(&b, &a)).await;
+        a.registry.abort_all_sessions();
+        b.registry.abort_all_sessions();
+        let to = offer(&iso, &a, &b, "m2");
+        until("finished", || list::get(&b.cfg, "m2").is_none()).await;
+        assert!(local_media::read(&b.cfg, &to).unwrap() == content());
+    }
+
+    /// On a session, and on a direct path, that are older than the block.
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_file_stops_when_its_sender_is_blocked_and_goes_on_after_that() {
+        for direct in [false, true] {
+            let iso = Isolate::new();
+            let (a, b) = (device("dev.files.a"), device("dev.files.b"));
+            friends(&a, &b);
+            for d in [&a, &b] {
+                crate::host::set_hide_address(&d.hub.app_namespace, !direct).unwrap();
+            }
+            connect(&a, &b).await;
+            let (a_wire, b_wire) = (a.id.identity_wire(), b.id.identity_wire());
+            let block = |blocked| {
+                crate::host::set_blocked(&b.hub.app_namespace, &a_wire, blocked).unwrap();
+                // As `file_transfer::blocked` does for the hub of the app.
+                if blocked { b.hub.cut_off(&a_wire) } else { b.hub.wake(&a_wire) }
+            };
+            if direct {
+                a.hub.wake(&b_wire);
+                b.hub.wake(&a_wire);
+                until("direct path", || b.hub.peer(&a_wire).unwrap().direct().is_some()).await;
+            }
+            let to = offer(&iso, &a, &b, "m4");
+            until("started", || b.hub.progress("m4").bytes > 0).await;
+            block(true);
+            let arrived = b.hub.progress("m4").bytes;
+            assert!(arrived < LEN as u64, "stopped before its end");
+            a.hub.wake(&b_wire);
+            let later = offer(&iso, &a, &b, "m5");
+            tokio::time::sleep(Duration::from_secs(3)).await;
+            assert_eq!(b.hub.progress("m4").bytes, arrived, "direct={direct}");
+            assert_eq!(b.hub.progress("m5").bytes, 0, "direct={direct}");
+            assert!(b.hub.peer(&a_wire).unwrap().direct().is_none());
+            block(false);
+            until("both finished", || list::all(&b.cfg).unwrap().is_empty()).await;
+            for file in [&to, &later] {
+                assert!(local_media::read(&b.cfg, file).unwrap() == content());
+            }
+        }
+    }
+
+    /// A small file, as on the same network.
+    #[tokio::test]
+    async fn a_blocked_contact_can_not_leave_a_file_on_an_open_session() {
+        use crate::connect::channel_mux::CHANNEL_MSG;
+        use crate::connect::frames::{WireDispatchCtx, build_pending_outbound_frame, dispatch_mux_payload};
+        let iso = Isolate::new();
+        let (a, b) = (device("dev.files.a"), device("dev.files.b"));
+        friends(&a, &b);
+        let (a_wire, b_wire) = (a.id.identity_wire(), b.id.identity_wire());
+        a.session.store_peer_transport_pk(&b_wire, Some(b.session.transport_pk()));
+        b.session.store_peer_transport_pk(&a_wire, Some(a.session.transport_pk()));
+        let from = iso.dir.path().join("note.txt");
+        std::fs::write(&from, b"hello").unwrap();
+        let file = crate::attach_v1::pack_attachment_for_mailbox(&from, "note.txt", "text/plain").unwrap();
+        let ctx = WireDispatchCtx {
+            session: Arc::clone(&b.session),
+            events_tx: None,
+            peer: a_wire.clone(),
+            writers: b.registry.writers.clone(),
+        };
+        for blocked in [true, false] {
+            crate::host::set_blocked(&b.hub.app_namespace, &a_wire, blocked).unwrap();
+            let id = crate::connect::types::new_msg_id_for_ffi();
+            let sent = crate::connect::types::PendingOutbound {
+                message_id: id.clone(),
+                peer: b_wire.clone(),
+                recipient_public_key_hex: b_wire.clone(),
+                text: String::new(),
+                msg_kind: "attachment_offer".into(),
+                attachment_offer: Some(file.to_json_value().unwrap()),
+                voice_opus: None,
+                duration_ms: None,
+                created_at_ms: crate::attach_v1::now_ms(),
+                last_send_ms: 0,
+                first_on_wire_ms: 0,
+                on_wire: false,
+            };
+            let frame = build_pending_outbound_frame(&a.session, &sent).unwrap();
+            dispatch_mux_payload(CHANNEL_MSG, &frame, &ctx).await;
+            let kept = crate::attach_v1::download_path(&b.hub.app_namespace, &id, "note.txt").unwrap();
+            assert_eq!(local_media::len(&b.cfg, kept.to_str().unwrap()).is_none(), blocked);
+        }
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_paused_file_waits_and_a_cancelled_one_is_gone_for_both() {
+        let iso = Isolate::new();
+        let (a, b) = (device("dev.files.a"), device("dev.files.b"));
+        list::set_state(&a.cfg, "none", State::Paused).unwrap();
+        connect(&a, &b).await;
+        let state = |d: &Device| list::get(&d.cfg, "m3").map(|e| e.state);
+        let set = |d: &Device, state: State, say: Say| {
+            list::set_state(&d.cfg, "m3", state).unwrap();
+            let entry = list::get(&d.cfg, "m3").unwrap();
+            d.hub.stop(&entry, say);
+        };
+        let _ = offer(&iso, &a, &b, "m3");
+        set(&a, State::Paused, Say::Pause);
+        until("held there", || state(&b) == Some(State::PausedThere)).await;
+        assert_eq!(state(&a), Some(State::Paused));
+        list::set_state(&a.cfg, "m3", State::Waiting).unwrap();
+        a.hub.wake(&b.id.identity_wire());
+        set(&b, State::Cancelled, Say::Gone);
+        until("gone there", || state(&a) == Some(State::Gone)).await;
+        assert_eq!(state(&b), Some(State::Cancelled));
+    }
+}

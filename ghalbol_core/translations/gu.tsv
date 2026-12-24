@@ -123,6 +123,12 @@ file	ફાઇલ
 downloaded	ડાઉનલોડ થયું
 downloading	ડાઉનલોડ થાય છે…
 tap_download	ડાઉનલોડ પર ટૅપ કરો
+file_waiting	{name} ઑનલાઇન આવે તેની રાહ જોવાય છે
+file_no_direct	સીધા જોડાણની રાહ જોવાય છે
+file_paused	થોભાવેલું
+pause	થોભાવો
+resume	ચાલુ રાખો
+cancel	રદ કરો
 playing	વાગે છે
 voice_note_secs	વૉઇસ નોટ  {secs} સેકન્ડ
 voice_note_progress	વૉઇસ નોટ  {elapsed} / {total}

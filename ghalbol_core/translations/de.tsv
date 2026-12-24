@@ -123,6 +123,12 @@ file	Datei
 downloaded	Heruntergeladen
 downloading	Wird heruntergeladen…
 tap_download	Auf „Herunterladen“ tippen
+file_waiting	Warten, bis {name} online ist
+file_no_direct	Warten auf eine direkte Verbindung
+file_paused	Angehalten
+pause	Anhalten
+resume	Fortsetzen
+cancel	Abbrechen
 playing	Wird abgespielt
 voice_note_secs	Sprachnachricht  {secs} s
 voice_note_progress	Sprachnachricht  {elapsed} / {total}

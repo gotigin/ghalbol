@@ -480,6 +480,33 @@ pub fn p2p_send_attachment(recipient: &str, config: &Value) -> Value {
     let message_id = new_msg_id_for_ffi();
     let recipient = recipient.trim();
 
+    if crate::text_transport::delivery_primary_text() {
+        match crate::file_transfer::prepare(&ns, recipient, &message_id, file_path, file_name, mime_type) {
+            Ok(None) => {}
+            Ok(Some(offer)) => {
+                let written_at_ms = append_outbound_attachment_transcript(
+                    recipient,
+                    &message_id,
+                    &offer.file_name,
+                    &offer.mime_type,
+                    offer.size_plaintext,
+                    &offer.sha256_plaintext,
+                    file_path,
+                    &offer.text,
+                );
+                let result = crate::delivery_runtime::delivery_send_attachment(
+                    recipient,
+                    offer,
+                    &message_id,
+                    written_at_ms,
+                );
+                crate::file_transfer::wake(recipient);
+                return result;
+            }
+            Err(e) => return json_err(e),
+        }
+    }
+
     // Prefer mailbox path (delivery / LAN DM) — same E2E rail as voice.
     match crate::attach_v1::pack_attachment_for_mailbox(
         std::path::Path::new(file_path),

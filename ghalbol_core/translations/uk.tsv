@@ -123,6 +123,12 @@ file	Файл
 downloaded	Завантажено
 downloading	Завантаження…
 tap_download	Натисніть «Завантажити»
+file_waiting	Очікування, поки {name} буде в мережі
+file_no_direct	Очікування прямого з’єднання
+file_paused	Призупинено
+pause	Призупинити
+resume	Продовжити
+cancel	Скасувати
 playing	Відтворення
 voice_note_secs	Голосове повідомлення  {secs} с
 voice_note_progress	Голосове повідомлення  {elapsed} / {total}

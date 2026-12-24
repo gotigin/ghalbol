@@ -131,6 +131,12 @@ file	Fichye
 downloaded	Telechaje
 downloading	Ap telechaje…
 tap_download	Tape Telechaje
+file_waiting	N ap tann {name} konekte
+file_no_direct	N ap tann yon koneksyon dirèk
+file_paused	An poz
+pause	Mete an poz
+resume	Kontinye
+cancel	Anile
 playing	Ap jwe
 voice_note_secs	Nòt vokal  {secs} s
 voice_note_progress	Nòt vokal  {elapsed} / {total}

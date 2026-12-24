@@ -131,6 +131,12 @@ file	Skedar
 downloaded	U shkarkua
 downloading	Po shkarkohet…
 tap_download	Prek Shkarko
+file_waiting	Në pritje që {name} të jetë në linjë
+file_no_direct	Në pritje të një lidhjeje të drejtpërdrejtë
+file_paused	Në pauzë
+pause	Vendos në pauzë
+resume	Vazhdo
+cancel	Anulo
 playing	Po luhet
 voice_note_secs	Mesazh zanor  {secs} s
 voice_note_progress	Mesazh zanor  {elapsed} / {total}

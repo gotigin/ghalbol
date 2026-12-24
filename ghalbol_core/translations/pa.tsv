@@ -123,6 +123,12 @@ file	ਫ਼ਾਈਲ
 downloaded	ਡਾਊਨਲੋਡ ਹੋ ਗਈ
 downloading	ਡਾਊਨਲੋਡ ਹੋ ਰਹੀ ਹੈ…
 tap_download	ਡਾਊਨਲੋਡ 'ਤੇ ਟੈਪ ਕਰੋ
+file_waiting	{name} ਦੇ ਔਨਲਾਈਨ ਆਉਣ ਦੀ ਉਡੀਕ
+file_no_direct	ਸਿੱਧੇ ਕਨੈਕਸ਼ਨ ਦੀ ਉਡੀਕ
+file_paused	ਰੁਕਿਆ ਹੋਇਆ
+pause	ਰੋਕੋ
+resume	ਜਾਰੀ ਰੱਖੋ
+cancel	ਰੱਦ ਕਰੋ
 playing	ਚੱਲ ਰਿਹਾ ਹੈ
 voice_note_secs	ਵੌਇਸ ਨੋਟ  {secs} ਸਕਿੰਟ
 voice_note_progress	ਵੌਇਸ ਨੋਟ  {elapsed} / {total}

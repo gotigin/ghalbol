@@ -185,3 +185,5 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - mni: loans in Meetei Mayek; ꯊꯤꯡ verb shared by lock/mute/camera off.
 - sat: approximate grammar; long password phrase; transliterated keys.
 - brx: uncertain verbs/status words. lus: Khap / Hlih.
+### Large files — all packs
+- `file_waiting`, `file_no_direct`, `file_paused`, `pause`, `resume`, `cancel` were added together on 2026-12-24 and have had no native review. Check first that `resume` reads as "continue the transfer" and `cancel` as "give it up", not as "close this menu".

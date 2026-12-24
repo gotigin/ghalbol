@@ -123,6 +123,12 @@ file	फाइल
 downloaded	डाउनलोड होगे
 downloading	डाउनलोड होवत हे…
 tap_download	डाउनलोड दबावव
+file_waiting	{name} के ऑनलाइन आय के अगोरा
+file_no_direct	सीधा कनेक्शन के अगोरा
+file_paused	रुके हे
+pause	रोकव
+resume	चालू रखव
+cancel	रद्द करव
 playing	बाजत हे
 voice_note_secs	वॉइस नोट  {secs} सेकंड
 voice_note_progress	वॉइस नोट  {elapsed} / {total}

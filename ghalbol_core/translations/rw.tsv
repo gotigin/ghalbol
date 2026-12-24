@@ -131,6 +131,12 @@ file	Dosiye
 downloaded	Byakuweho
 downloading	Birimo gukurwaho…
 tap_download	Kanda Kuramo
+file_waiting	Dutegereje ko {name} aza kuri interineti
+file_no_direct	Dutegereje ihuza ritaziguye
+file_paused	Byahagaritswe by’agateganyo
+pause	Hagarika by’agateganyo
+resume	Komeza
+cancel	Kureka
 playing	Birimo gukina
 voice_note_secs	Ubutumwa bw'ijwi  {secs}s
 voice_note_progress	Ubutumwa bw'ijwi  {elapsed} / {total}

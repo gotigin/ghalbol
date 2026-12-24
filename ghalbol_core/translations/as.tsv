@@ -123,6 +123,12 @@ file	ফাইল
 downloaded	ডাউনলোড হ'ল
 downloading	ডাউনলোড হৈ আছে…
 tap_download	ডাউনলোড টিপক
+file_waiting	{name} অনলাইন হোৱালৈ অপেক্ষা কৰা হৈছে
+file_no_direct	পোনপটীয়া সংযোগৰ বাবে অপেক্ষা কৰা হৈছে
+file_paused	ৰখোৱা হৈছে
+pause	ৰখাওক
+resume	অব্যাহত ৰাখক
+cancel	বাতিল কৰক
 playing	বাজি আছে
 voice_note_secs	ভইচ নোট  {secs} ছে.
 voice_note_progress	ভইচ নোট  {elapsed} / {total}

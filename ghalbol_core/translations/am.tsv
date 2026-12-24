@@ -131,6 +131,12 @@ file	ፋይል
 downloaded	ወርዷል
 downloading	በማውረድ ላይ…
 tap_download	አውርድን ይንኩ
+file_waiting	{name} መስመር ላይ እስኪመጣ በመጠበቅ ላይ
+file_no_direct	ቀጥተኛ ግንኙነት በመጠበቅ ላይ
+file_paused	ቆሟል
+pause	ለጊዜው አቁም
+resume	ቀጥል
+cancel	ሰርዝ
 playing	በመጫወት ላይ
 voice_note_secs	የድምፅ መልዕክት  {secs} ሰ
 voice_note_progress	የድምፅ መልዕክት  {elapsed} / {total}

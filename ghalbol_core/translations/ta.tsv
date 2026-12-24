@@ -131,6 +131,12 @@ file	கோப்பு
 downloaded	பதிவிறக்கப்பட்டது
 downloading	பதிவிறக்குகிறது…
 tap_download	«பதிவிறக்கு» என்பதைத் தட்டவும்
+file_waiting	{name} ஆன்லைனில் வர காத்திருக்கிறது
+file_no_direct	நேரடி இணைப்புக்காகக் காத்திருக்கிறது
+file_paused	இடைநிறுத்தப்பட்டது
+pause	இடைநிறுத்து
+resume	தொடர்
+cancel	ரத்துசெய்
 playing	இயங்குகிறது
 voice_note_secs	குரல் குறிப்பு  {secs} வி
 voice_note_progress	குரல் குறிப்பு  {elapsed} / {total}

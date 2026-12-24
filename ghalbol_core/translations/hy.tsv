@@ -131,6 +131,12 @@ file	Ֆայլ
 downloaded	Ներբեռնված է
 downloading	Ներբեռնվում է…
 tap_download	Հպեք «Ներբեռնել»
+file_waiting	Սպասում ենք, որ {name}-ը միանա ցանցին
+file_no_direct	Սպասում ենք ուղիղ կապի
+file_paused	Դադարեցված է
+pause	Դադարեցնել
+resume	Շարունակել
+cancel	Չեղարկել
 playing	Նվագարկվում է
 voice_note_secs	Ձայնային հաղորդագրություն  {secs} վ
 voice_note_progress	Ձայնային հաղորդագրություն  {elapsed} / {total}

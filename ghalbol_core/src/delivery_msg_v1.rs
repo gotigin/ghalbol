@@ -273,7 +273,7 @@ pub enum DeliveryOpenedMessage {
         opus_blob: Vec<u8>,
         proof: Option<Proof>,
     },
-    /// Full E2E mailbox attachment (file bytes in sealed inner).
+    /// A file, or the offer of a large one.
     Attachment {
         message_id: String,
         sender_wire: String,
@@ -310,7 +310,8 @@ pub fn open_message_from_envelope(
         });
     }
     if crate::attach_v1::AttachmentInner::is_mailbox_payload(&inner)
-        || (inner.get("attachment_version").is_some() && inner.get("file_b64").is_some())
+        || (inner.get("attachment_version").is_some()
+            && (inner.get("file_b64").is_some() || inner.get("direct").is_some()))
     {
         let attach = crate::attach_v1::AttachmentInner::from_json_bytes(&plain)?;
         let proof = Proof::of_inbound(&inner, &sender_wire, &me, &message_id, &attach.content())?;
@@ -527,6 +528,9 @@ mod tests {
             size_plaintext: 3,
             sha256_plaintext: sha256_hex(b"abc"),
             file_b64: "YWJj".into(),
+            direct: false,
+            small_b64: String::new(),
+            text: String::new(),
         };
         for env in [
             build_text_envelope(&a, "m1", &to, "hi", None, 900, 1_000).unwrap(),
@@ -755,5 +759,25 @@ mod tests {
             elapsed < std::time::Duration::from_secs(8),
             "40× delivery text build/verify/open took {elapsed:?} (budget 8s)"
         );
+    }
+
+    #[test]
+    fn a_large_file_is_offered_without_its_content_and_older_versions_show_its_name() {
+        let (_ks, a) = crate::create_keystore_v1("pw", None).unwrap();
+        let (_ks2, b) = crate::create_keystore_v1("pw", None).unwrap();
+        let size = 5_000_000_000;
+        let offer = crate::attach_v1::AttachmentInner::offer("holiday.mov", "video/quicktime", size, &"ab".repeat(32));
+        let env = build_attachment_envelope(&a, "m1", &b.identity_wire(), &offer, 900, 1_000).unwrap();
+        let Ok(DeliveryOpenedMessage::Attachment { inner, proof, .. }) = open_message_from_envelope(&b, &env) else {
+            panic!("not a file");
+        };
+        assert!(inner.direct && inner.file_b64.is_empty() && proof.is_some());
+        assert_eq!((inner.size_plaintext, inner.file_name.as_str()), (size, "holiday.mov"));
+        let (_, _, plain) = open_plain_from_envelope(&b, &env).unwrap();
+        let sealed: Value = serde_json::from_slice(&plain).unwrap();
+        assert!(sealed.get("file_b64").is_none());
+        assert_eq!(sealed["text"], crate::attach_v1::attachment_preview("holiday.mov"));
+        let both = crate::attach_v1::AttachmentInner { file_b64: "QQ==".into(), ..offer };
+        assert!(both.validate().is_err(), "an offer has no content");
     }
 }

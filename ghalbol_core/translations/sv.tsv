@@ -131,6 +131,12 @@ file	Fil
 downloaded	Nedladdad
 downloading	Laddar ner…
 tap_download	Tryck på Ladda ner
+file_waiting	Väntar på att {name} ska bli online
+file_no_direct	Väntar på en direkt anslutning
+file_paused	Pausad
+pause	Pausa
+resume	Fortsätt
+cancel	Avbryt
 playing	Spelar upp
 voice_note_secs	Röstmeddelande  {secs} s
 voice_note_progress	Röstmeddelande  {elapsed} / {total}

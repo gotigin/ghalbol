@@ -79,7 +79,7 @@ pub fn transcript_view_key(app_namespace: &str, conversation_key: &str) -> Strin
     k.to_string()
 }
 
-fn bump_transcript_revision(app_namespace: &str, conversation_key: &str) {
+pub(crate) fn bump_transcript_revision(app_namespace: &str, conversation_key: &str) {
     let view = transcript_view_key(app_namespace, conversation_key);
     if view.is_empty() {
         return;
@@ -932,14 +932,20 @@ pub(crate) fn outgoing_about(app_namespace: &str, conversation_key: &str, messag
         .about
 }
 
-/// Remove the content of rows of these threads that `erase_as` names a kind for. Returns the
-/// files they held.
+/// What erased messages leave to be removed once the transcript is written.
+#[derive(Default)]
+struct Leftovers {
+    files: Vec<String>,
+    messages: Vec<String>,
+}
+
+/// Remove the content of rows of these threads that `erase_as` names a kind for.
 fn erase_rows(
     threads: &mut serde_json::Map<String, Value>,
     keys: &[String],
     erase_as: impl Fn(&StoredChatLine) -> Option<&'static str>,
-) -> Vec<String> {
-    let mut files = Vec::new();
+) -> Leftovers {
+    let mut left = Leftovers::default();
     for key in keys {
         let Some(thread) = threads.get_mut(key).and_then(|v| v.as_array_mut()) else {
             continue;
@@ -953,11 +959,14 @@ fn erase_rows(
             }
             if let Some(kind) = erase_as(&line).filter(|k| *k != line.msg_kind) {
                 *item = erase(&line, kind).to_json();
-                files.extend(line.local_path.into_iter().chain(line.audio_path));
+                left.files.extend(line.local_path.into_iter().chain(line.audio_path));
+                if line.msg_kind == "attachment_offer" {
+                    left.messages.extend(line.message_id);
+                }
             }
         }
     }
-    files
+    left
 }
 
 /// Apply every deletion to its message, whichever of the two arrived first. A deletion counts
@@ -966,7 +975,7 @@ fn settle_deletions(
     app_namespace: &str,
     conversation_key: &str,
     threads: &mut serde_json::Map<String, Value>,
-) -> Vec<String> {
+) -> Leftovers {
     let keys = expand_conversation_keys(app_namespace, &[conversation_key.to_string()]);
     let gone: HashSet<(String, bool)> = keys
         .iter()
@@ -976,8 +985,8 @@ fn settle_deletions(
         .filter_map(StoredChatLine::from_json)
         .filter_map(|l| l.about.filter(|a| a.kind == AboutKind::Delete).map(|a| (a.id, l.outgoing)))
         .collect();
-    let files = if gone.is_empty() {
-        Vec::new()
+    let left = if gone.is_empty() {
+        Leftovers::default()
     } else {
         erase_rows(threads, &keys, |line| {
             let id = line.message_id.clone()?;
@@ -985,7 +994,7 @@ fn settle_deletions(
         })
     };
     erase_edits_of_erased(threads, &keys);
-    files
+    left
 }
 
 /// Nothing that an erased message ever said may stay, whichever of its edits comes when.
@@ -1019,7 +1028,7 @@ pub(crate) fn hide_message(
     };
     let keys = expand_conversation_keys(app_namespace, &[conversation_key.to_string()]);
     let found = std::cell::Cell::new(false);
-    let files = erase_rows(threads, &keys, |line| {
+    let left = erase_rows(threads, &keys, |line| {
         let hit = line.message_id.as_deref() == Some(message_id);
         found.set(found.get() || hit);
         hit.then_some(HIDDEN)
@@ -1030,13 +1039,16 @@ pub(crate) fn hide_message(
         bump_transcript_revision(app_namespace, conversation_key);
     }
     drop(guard);
-    remove_files(app_namespace, files);
+    remove_leftovers(app_namespace, left);
     Ok(found.get())
 }
 
-fn remove_files(app_namespace: &str, files: Vec<String>) {
+fn remove_leftovers(app_namespace: &str, left: Leftovers) {
+    for message in left.messages {
+        crate::file_transfer::forget(app_namespace, &message);
+    }
     let cfg = crate::app_paths::storage_config_for_namespace(app_namespace);
-    for file in files {
+    for file in left.files {
         if let Err(e) = crate::local_media::remove(&cfg, &file) {
             flow_log::warn("Transcript", format!("file of a deleted message not removed: {e}"));
         }
@@ -1100,11 +1112,11 @@ pub fn append_if_new(
         "Transcript",
         format!("append line conv={conversation_key} mid={mid} outgoing={outgoing} len={text_len}",),
     );
-    let files = settle_deletions(app_namespace, conversation_key, ns_obj);
+    let left = settle_deletions(app_namespace, conversation_key, ns_obj);
     write_root_unlocked(&path, &all)?;
     bump_transcript_revision(app_namespace, conversation_key);
     drop(guard);
-    remove_files(app_namespace, files);
+    remove_leftovers(app_namespace, left);
     Ok(())
 }
 

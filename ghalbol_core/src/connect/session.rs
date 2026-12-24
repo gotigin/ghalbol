@@ -2,7 +2,7 @@
 
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::atomic::Ordering;
-use std::sync::{Mutex, RwLock};
+use std::sync::{Arc, Mutex, RwLock};
 
 use super::types::{
     DmPeer, PendingCallSignal, PendingDeliveryAck, PendingOutbound, PendingReadAck,
@@ -73,6 +73,8 @@ pub(crate) struct SessionState {
     call_media: Mutex<HashMap<String, CallMediaEntry>>,
     call_video: Mutex<HashMap<String, CallVideoEntry>>,
     peers_on_local_lan: RwLock<HashSet<SessionPeer>>,
+    /// Large files. Set once the connect worker runs.
+    files: std::sync::OnceLock<Arc<crate::file_transfer::hub::Hub>>,
 }
 
 struct CallMediaEntry {
@@ -130,7 +132,16 @@ impl SessionState {
             call_media: Mutex::new(HashMap::new()),
             call_video: Mutex::new(HashMap::new()),
             peers_on_local_lan: RwLock::new(HashSet::new()),
+            files: std::sync::OnceLock::new(),
         })
+    }
+
+    pub(crate) fn set_files(&self, hub: Arc<crate::file_transfer::hub::Hub>) {
+        let _ = self.files.set(hub);
+    }
+
+    pub(crate) fn files(&self) -> Option<&Arc<crate::file_transfer::hub::Hub>> {
+        self.files.get()
     }
 
     pub fn register_dm_peer_key(&self, public_key_hex: &str) {

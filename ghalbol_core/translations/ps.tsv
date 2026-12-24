@@ -131,6 +131,12 @@ file	فایل
 downloaded	ډاونلوډ شو
 downloading	ډاونلوډ کېږي…
 tap_download	«ډاونلوډ» ټک کړئ
+file_waiting	د {name} آنلاین کېدو ته انتظار
+file_no_direct	نېغې اړیکې ته انتظار
+file_paused	درول شوی
+pause	ودروئ
+resume	دوام ورکړئ
+cancel	لغوه کړئ
 playing	غږېږي
 voice_note_secs	غږیز پیغام  {secs} ثانیې
 voice_note_progress	غږیز پیغام  {elapsed} / {total}
