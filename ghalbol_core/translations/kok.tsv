@@ -367,6 +367,8 @@ msg_call_video	व्हिडिओ कॉल
 msg_call_missed_voice	चुकिल्लो व्हॉयस कॉल
 msg_call_missed_video	चुकिल्लो व्हिडिओ कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · जाप ना
+msg_call_declined	{kind} · न्हयकारलो
 msg_call_duration	{kind} · {time}
 day_today	आयज
 day_yesterday	काल

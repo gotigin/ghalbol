@@ -387,6 +387,8 @@ msg_call_video	Video-oproep
 msg_call_missed_voice	Gemiste stemoproep
 msg_call_missed_video	Gemiste video-oproep
 msg_call_cancelled	{kind} · gekanselleer
+msg_call_no_answer	{kind} · geen antwoord nie
+msg_call_declined	{kind} · geweier
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

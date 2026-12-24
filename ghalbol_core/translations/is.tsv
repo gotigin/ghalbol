@@ -367,6 +367,8 @@ msg_call_video	Myndsímtal
 msg_call_missed_voice	Ósvarað símtal
 msg_call_missed_video	Ósvarað myndsímtal
 msg_call_cancelled	{kind} · hætt við
+msg_call_no_answer	{kind} · ekkert svar
+msg_call_declined	{kind} · hafnað
 msg_call_duration	{kind} · {time}
 day_today	Í dag
 day_yesterday	Í gær

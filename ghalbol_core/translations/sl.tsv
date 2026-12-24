@@ -387,6 +387,8 @@ msg_call_video	Video klic
 msg_call_missed_voice	Zgrešen glasovni klic
 msg_call_missed_video	Zgrešen video klic
 msg_call_cancelled	{kind} · preklican
+msg_call_no_answer	{kind} · ni odgovora
+msg_call_declined	{kind} · zavrnjen
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

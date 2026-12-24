@@ -367,6 +367,8 @@ msg_call_video	Відэазванок
 msg_call_missed_voice	Прапушчаны галасавы званок
 msg_call_missed_video	Прапушчаны відэазванок
 msg_call_cancelled	{kind} · адменены
+msg_call_no_answer	{kind} · без адказу
+msg_call_declined	{kind} · адхілены
 msg_call_duration	{kind} · {time}
 day_today	Сёння
 day_yesterday	Учора

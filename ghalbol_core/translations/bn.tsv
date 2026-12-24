@@ -367,6 +367,8 @@ msg_call_video	ভিডিও কল
 msg_call_missed_voice	মিসড ভয়েস কল
 msg_call_missed_video	মিসড ভিডিও কল
 msg_call_cancelled	{kind} · বাতিল
+msg_call_no_answer	{kind} · উত্তর নেই
+msg_call_declined	{kind} · প্রত্যাখ্যাত
 msg_call_duration	{kind} · {time}
 day_today	আজ
 day_yesterday	গতকাল

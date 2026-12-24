@@ -387,6 +387,8 @@ msg_call_video	视频通话
 msg_call_missed_voice	未接语音通话
 msg_call_missed_video	未接视频通话
 msg_call_cancelled	{kind} · 已取消
+msg_call_no_answer	{kind} · 无人接听
+msg_call_declined	{kind} · 已拒绝
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

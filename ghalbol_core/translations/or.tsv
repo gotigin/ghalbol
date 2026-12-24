@@ -367,6 +367,8 @@ msg_call_video	ଭିଡିଓ କଲ୍
 msg_call_missed_voice	ମିସ୍‌ଡ ଭଏସ୍ କଲ୍
 msg_call_missed_video	ମିସ୍‌ଡ ଭିଡିଓ କଲ୍
 msg_call_cancelled	{kind} · ବାତିଲ୍
+msg_call_no_answer	{kind} · ଉତ୍ତର ନାହିଁ
+msg_call_declined	{kind} · ପ୍ରତ୍ୟାଖ୍ୟାତ
 msg_call_duration	{kind} · {time}
 day_today	ଆଜି
 day_yesterday	ଗତକାଲି

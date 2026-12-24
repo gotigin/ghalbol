@@ -367,6 +367,8 @@ msg_call_video	Videopuhelu
 msg_call_missed_voice	Vastaamaton äänipuhelu
 msg_call_missed_video	Vastaamaton videopuhelu
 msg_call_cancelled	{kind} · peruttu
+msg_call_no_answer	{kind} · ei vastausta
+msg_call_declined	{kind} · hylätty
 msg_call_duration	{kind} · {time}
 day_today	Tänään
 day_yesterday	Eilen

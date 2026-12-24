@@ -387,6 +387,8 @@ msg_call_video	වීඩියෝ ඇමතුම
 msg_call_missed_voice	මඟ හැරුණු හඬ ඇමතුම
 msg_call_missed_video	මඟ හැරුණු වීඩියෝ ඇමතුම
 msg_call_cancelled	{kind} · අවලංගු කළා
+msg_call_no_answer	{kind} · පිළිතුරක් නැත
+msg_call_declined	{kind} · ප්‍රතික්ෂේප කළා
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

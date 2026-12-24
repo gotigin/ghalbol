@@ -387,6 +387,8 @@ msg_call_video	Oku vidiyo
 msg_call_missed_voice	Oku olu a zaghị
 msg_call_missed_video	Oku vidiyo a zaghị
 msg_call_cancelled	{kind} · a kagburu
+msg_call_no_answer	{kind} · enweghị azịza
+msg_call_declined	{kind} · a jụrụ
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

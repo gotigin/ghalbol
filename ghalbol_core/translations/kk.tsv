@@ -387,6 +387,8 @@ msg_call_video	Бейнеқоңырау
 msg_call_missed_voice	Өткізіп алынған дауыстық қоңырау
 msg_call_missed_video	Өткізіп алынған бейнеқоңырау
 msg_call_cancelled	{kind} · бас тартылды
+msg_call_no_answer	{kind} · жауап жоқ
+msg_call_declined	{kind} · қабылданбады
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

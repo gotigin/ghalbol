@@ -387,6 +387,8 @@ msg_call_video	भिडियो कल
 msg_call_missed_voice	छुटेको भ्वाइस कल
 msg_call_missed_video	छुटेको भिडियो कल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · जवाफ आएन
+msg_call_declined	{kind} · अस्वीकार गरियो
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

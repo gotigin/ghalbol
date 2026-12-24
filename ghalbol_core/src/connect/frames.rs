@@ -636,6 +636,18 @@ async fn handle_inbound_call_frame(frame: &[u8], ctx: &WireDispatchCtx) {
             return;
         }
     }
+    // A late end of an earlier call must not end the one that rings or runs now.
+    if matches!(parsed.kind, CallSigKind::Hangup | CallSigKind::Reject)
+        && call_state::peer_in_other_call(&parsed.sender_public_key_hex, &parsed.call_id)
+        && !crate::p2p::call_active::snapshot().is_some_and(|s| s.call_id == parsed.call_id)
+    {
+        native_log::info(
+            "call",
+            format!("ignore {} of an earlier call_id={}", parsed.kind.wire_name(), parsed.call_id),
+        );
+        drop_pending_call_invite(&parsed.call_id);
+        return;
+    }
     let invite_video = call_state::invite_payload_wants_video(&parsed.payload);
     // Capture before Hangup/Reject clears peer call state.
     let prior_video = call_state::peer_call_video_enabled(&parsed.sender_public_key_hex)

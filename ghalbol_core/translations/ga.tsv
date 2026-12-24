@@ -367,6 +367,8 @@ msg_call_video	Glao físe
 msg_call_missed_voice	Glao gutha caillte
 msg_call_missed_video	Glao físe caillte
 msg_call_cancelled	{kind} · curtha ar ceal
+msg_call_no_answer	{kind} · gan freagra
+msg_call_declined	{kind} · diúltaithe
 msg_call_duration	{kind} · {time}
 day_today	Inniu
 day_yesterday	Inné

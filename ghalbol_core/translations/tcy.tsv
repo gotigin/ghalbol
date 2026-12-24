@@ -367,6 +367,8 @@ msg_call_video	ವೀಡಿಯೊ ಕಾಲ್
 msg_call_missed_voice	ತಪ್ಪಿನ ವಾಯ್ಸ್ ಕಾಲ್
 msg_call_missed_video	ತಪ್ಪಿನ ವೀಡಿಯೊ ಕಾಲ್
 msg_call_cancelled	{kind} · ರದ್ದ್ ಆಂಡ್
+msg_call_no_answer	{kind} · ಉತ್ತರ ಇಜ್ಜಿ
+msg_call_declined	{kind} · ನಿರಾಕರಣೆ ಆಂಡ್
 msg_call_duration	{kind} · {time}
 day_today	ಇನಿ
 day_yesterday	ಕೋಡೆ

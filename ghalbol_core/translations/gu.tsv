@@ -367,6 +367,8 @@ msg_call_video	વીડિયો કૉલ
 msg_call_missed_voice	ચૂકી ગયેલો વૉઇસ કૉલ
 msg_call_missed_video	ચૂકી ગયેલો વીડિયો કૉલ
 msg_call_cancelled	{kind} · રદ થયો
+msg_call_no_answer	{kind} · જવાબ નથી
+msg_call_declined	{kind} · નકાર્યો
 msg_call_duration	{kind} · {time}
 day_today	આજે
 day_yesterday	ગઈકાલે

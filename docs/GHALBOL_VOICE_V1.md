@@ -48,6 +48,11 @@ A ring ends after 45 seconds without an answer (`end_unanswered_calls`, checked 
 while the screen is off). The caller's microphone, camera and sound stop at that moment, the call
 is written to the chat, and the caller sends `hangup`.
 
+The chat's line about a call counts from the answer to the end (`call_state::call_facts`), as does
+the clock on the call screen; ringing is not counted. A call nobody answered has no length: the
+caller reads "no answer", "declined" or "cancelled", the person called reads "Missed" or "declined".
+The line stands on the caller's side of the chat: on the right when we called, on the left when they did.
+
 `video_on` / `video_off` / `key_request` are only valid when a call exists for that `call_id`.
 
 ---

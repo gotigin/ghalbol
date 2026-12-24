@@ -387,6 +387,8 @@ msg_call_video	ꯚꯤꯗꯤꯑꯣ ꯀꯣꯜ
 msg_call_missed_voice	ꯂꯧꯗꯕ ꯚꯣꯏꯁ ꯀꯣꯜ
 msg_call_missed_video	ꯂꯧꯗꯕ ꯚꯤꯗꯤꯑꯣ ꯀꯣꯜ
 msg_call_cancelled	{kind} · ꯀꯦꯟꯁꯦꯜ ꯇꯧꯔꯦ
+msg_call_no_answer	{kind} · ꯄꯥꯎꯈꯨꯝ ꯂꯩꯇꯦ
+msg_call_declined	{kind} · ꯌꯥꯈꯤꯗꯦ
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

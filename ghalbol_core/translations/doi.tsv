@@ -367,6 +367,8 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छुट्टी दी वॉइस कॉल
 msg_call_missed_video	छुट्टी दी वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कोई जवाब नेईं
+msg_call_declined	{kind} · नामंजूर कीती गेई
 msg_call_duration	{kind} · {time}
 day_today	अज्ज
 day_yesterday	कल

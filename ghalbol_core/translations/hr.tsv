@@ -387,6 +387,8 @@ msg_call_video	Videopoziv
 msg_call_missed_voice	Propušteni glasovni poziv
 msg_call_missed_video	Propušteni videopoziv
 msg_call_cancelled	{kind} · otkazan
+msg_call_no_answer	{kind} · bez odgovora
+msg_call_declined	{kind} · odbijen
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

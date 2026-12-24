@@ -387,6 +387,8 @@ msg_call_video	ໂທ​ວິດີໂອ
 msg_call_missed_voice	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ (ໂທ​ດ້ວຍ​ສຽງ)
 msg_call_missed_video	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ (ໂທ​ວິດີໂອ)
 msg_call_cancelled	{kind} · ຍົກເລີກ​ແລ້ວ
+msg_call_no_answer	{kind} · ບໍ່​ມີ​ຄົນ​ຮັບ
+msg_call_declined	{kind} · ຖືກ​ປະຕິເສດ
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

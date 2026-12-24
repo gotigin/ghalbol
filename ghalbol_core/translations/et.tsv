@@ -367,6 +367,8 @@ msg_call_video	Videokõne
 msg_call_missed_voice	Vastamata häälkõne
 msg_call_missed_video	Vastamata videokõne
 msg_call_cancelled	{kind} · tühistatud
+msg_call_no_answer	{kind} · ei vastatud
+msg_call_declined	{kind} · keelduti
 msg_call_duration	{kind} · {time}
 day_today	Täna
 day_yesterday	Eile

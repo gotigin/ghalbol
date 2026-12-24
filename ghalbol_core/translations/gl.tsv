@@ -387,6 +387,8 @@ msg_call_video	Videochamada
 msg_call_missed_voice	Chamada de voz perdida
 msg_call_missed_video	Videochamada perdida
 msg_call_cancelled	{kind} · cancelada
+msg_call_no_answer	{kind} · sen resposta
+msg_call_declined	{kind} · rexeitada
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

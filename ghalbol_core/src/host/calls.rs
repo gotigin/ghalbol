@@ -389,8 +389,8 @@ pub struct CallView {
     pub quiet: bool,
     /// Our own picture is from the camera that faces us: it is shown as in a mirror.
     pub mirror_own: bool,
-    /// Wall-clock ms when media first started (while dialing, before the answer).
-    pub started_at_ms: i64,
+    /// Wall-clock ms when the call was answered.
+    pub answered_at_ms: Option<i64>,
 }
 
 pub fn call_view() -> CallView {
@@ -415,7 +415,7 @@ pub fn call_view() -> CallView {
         mirror_own: crate::call_video::front_camera(),
         #[cfg(not(target_os = "android"))]
         mirror_own: true,
-        started_at_ms: media.map_or(0, |s| s.started_at_ms),
+        answered_at_ms: call_state::call_facts(&call_id).and_then(|f| f.answered_at_ms),
         call_id,
     }
 }
@@ -449,34 +449,18 @@ fn accept_incoming_once() -> &'static std::sync::Mutex<()> {
     LOCK.get_or_init(|| std::sync::Mutex::new(()))
 }
 
-/// UI hangup target: host snapshot, native status, then in-memory ring phases (window close path).
+/// UI hangup target. The call as it is now comes first: the host's own note outlives a call that
+/// the other side ended, and would make Decline answer that old call instead of the ringing one.
 fn resolve_end_call_target() -> Option<(String, String)> {
-    if let Ok(g) = active_call().lock() {
-        if let Some(pair) = g.clone() {
-            return Some(pair);
-        }
-    }
     let status = p2p_runtime::p2p_call_status(&json!({}));
-    if status.get("ok").and_then(|v| v.as_bool()) == Some(true) {
-        let call_id = status
-            .get("call_id")
-            .and_then(|v| v.as_str())
-            .map(str::trim)
-            .filter(|s| !s.is_empty())?;
-        let peer = status
-            .get("peer_public_key_hex")
-            .and_then(|v| v.as_str())
-            .map(str::trim)
-            .filter(|s| !s.is_empty())?;
-        return Some((call_id.to_string(), peer.to_string()));
-    }
-    if let Some((peer, call_id)) = call_state::first_incoming_ringing() {
+    let field = |key: &str| {
+        let text = status.get(key).and_then(|v| v.as_str()).map(str::trim)?;
+        (!text.is_empty()).then(|| text.to_string())
+    };
+    if let (Some(call_id), Some(peer)) = (field("call_id"), field("peer_public_key_hex")) {
         return Some((call_id, peer));
     }
-    if let Some((peer, call_id)) = call_state::first_outgoing_ringing() {
-        return Some((call_id, peer));
-    }
-    None
+    active_call().lock().ok().and_then(|g| g.clone())
 }
 
 #[cfg(test)]
@@ -508,6 +492,20 @@ mod call_end_tests {
         assert_eq!(resolved.0, "ring-1");
         assert_eq!(resolved.1, PK);
         call_state::clear_all_calls();
+    }
+
+    #[test]
+    fn decline_answers_the_ringing_call_not_an_earlier_one() {
+        let _lock = call_state::lock_call_state_tests();
+        call_state::clear_all_calls();
+        crate::p2p::call_active::clear();
+        // Left over from a call that the other side ended.
+        *active_call().lock().unwrap() = Some(("earlier".into(), PK.into()));
+        call_state::apply_inbound_ex(PK, "ring-2", crate::call_sig_v1::CallSigKind::Invite, false)
+            .unwrap();
+        assert_eq!(resolve_end_call_target(), Some(("ring-2".into(), PK.into())));
+        call_state::clear_all_calls();
+        *active_call().lock().unwrap() = None;
     }
 }
 

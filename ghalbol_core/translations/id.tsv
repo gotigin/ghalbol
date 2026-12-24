@@ -367,6 +367,8 @@ msg_call_video	Panggilan video
 msg_call_missed_voice	Panggilan suara tak terjawab
 msg_call_missed_video	Panggilan video tak terjawab
 msg_call_cancelled	{kind} · dibatalkan
+msg_call_no_answer	{kind} · tidak dijawab
+msg_call_declined	{kind} · ditolak
 msg_call_duration	{kind} · {time}
 day_today	Hari ini
 day_yesterday	Kemarin

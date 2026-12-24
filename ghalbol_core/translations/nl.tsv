@@ -367,6 +367,8 @@ msg_call_video	Video-oproep
 msg_call_missed_voice	Gemiste spraakoproep
 msg_call_missed_video	Gemiste video-oproep
 msg_call_cancelled	{kind} · geannuleerd
+msg_call_no_answer	{kind} · geen antwoord
+msg_call_declined	{kind} · geweigerd
 msg_call_duration	{kind} · {time}
 day_today	Vandaag
 day_yesterday	Gisteren

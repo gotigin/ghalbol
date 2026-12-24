@@ -367,6 +367,8 @@ msg_call_video	Vaizdo skambutis
 msg_call_missed_voice	Praleistas balso skambutis
 msg_call_missed_video	Praleistas vaizdo skambutis
 msg_call_cancelled	{kind} · atšauktas
+msg_call_no_answer	{kind} · neatsakyta
+msg_call_declined	{kind} · atmestas
 msg_call_duration	{kind} · {time}
 day_today	Šiandien
 day_yesterday	Vakar

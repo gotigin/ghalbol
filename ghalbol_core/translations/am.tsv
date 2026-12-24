@@ -387,6 +387,8 @@ msg_call_video	የቪዲዮ ጥሪ
 msg_call_missed_voice	ያመለጠ የድምፅ ጥሪ
 msg_call_missed_video	ያመለጠ የቪዲዮ ጥሪ
 msg_call_cancelled	{kind} · ተሰርዟል
+msg_call_no_answer	{kind} · መልስ የለም
+msg_call_declined	{kind} · ውድቅ ተደርጓል
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

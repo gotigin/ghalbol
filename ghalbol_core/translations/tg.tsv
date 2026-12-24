@@ -367,6 +367,8 @@ msg_call_video	Занги видеоӣ
 msg_call_missed_voice	Занги овозии ҷавобнадода
 msg_call_missed_video	Занги видеоии ҷавобнадода
 msg_call_cancelled	{kind} · бекор шуд
+msg_call_no_answer	{kind} · бе ҷавоб
+msg_call_declined	{kind} · рад шуд
 msg_call_duration	{kind} · {time}
 day_today	Имрӯз
 day_yesterday	Дирӯз

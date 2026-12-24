@@ -367,6 +367,8 @@ msg_call_video	Видеообаждане
 msg_call_missed_voice	Пропуснато гласово обаждане
 msg_call_missed_video	Пропуснато видеообаждане
 msg_call_cancelled	{kind} · отменено
+msg_call_no_answer	{kind} · без отговор
+msg_call_declined	{kind} · отказано
 msg_call_duration	{kind} · {time}
 day_today	Днес
 day_yesterday	Вчера

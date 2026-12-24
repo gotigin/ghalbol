@@ -387,6 +387,8 @@ msg_call_video	ویډیو زنګ
 msg_call_missed_voice	له لاسه وتلی غږیز زنګ
 msg_call_missed_video	له لاسه وتلی ویډیو زنګ
 msg_call_cancelled	{kind} · لغوه شو
+msg_call_no_answer	{kind} · ځواب نشته
+msg_call_declined	{kind} · رد شو
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

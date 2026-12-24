@@ -367,6 +367,8 @@ msg_call_video	ਵੀਡੀਓ ਕਾਲ
 msg_call_missed_voice	ਮਿਸ ਹੋਈ ਵੌਇਸ ਕਾਲ
 msg_call_missed_video	ਮਿਸ ਹੋਈ ਵੀਡੀਓ ਕਾਲ
 msg_call_cancelled	{kind} · ਰੱਦ ਹੋਈ
+msg_call_no_answer	{kind} · ਕੋਈ ਜਵਾਬ ਨਹੀਂ
+msg_call_declined	{kind} · ਇਨਕਾਰ ਕੀਤੀ ਗਈ
 msg_call_duration	{kind} · {time}
 day_today	ਅੱਜ
 day_yesterday	ਬੀਤਿਆ ਕੱਲ੍ਹ

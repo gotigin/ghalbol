@@ -387,6 +387,8 @@ msg_call_video	Bideo-deia
 msg_call_missed_voice	Galdutako ahots-deia
 msg_call_missed_video	Galdutako bideo-deia
 msg_call_cancelled	{kind} · bertan behera utzia
+msg_call_no_answer	{kind} · erantzunik ez
+msg_call_declined	{kind} · ukatua
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

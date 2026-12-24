@@ -367,6 +367,8 @@ msg_call_video	വീഡിയോ കോൾ
 msg_call_missed_voice	മിസ്ഡ് വോയ്‌സ് കോൾ
 msg_call_missed_video	മിസ്ഡ് വീഡിയോ കോൾ
 msg_call_cancelled	{kind} · റദ്ദാക്കി
+msg_call_no_answer	{kind} · മറുപടിയില്ല
+msg_call_declined	{kind} · നിരസിച്ചു
 msg_call_duration	{kind} · {time}
 day_today	ഇന്ന്
 day_yesterday	ഇന്നലെ

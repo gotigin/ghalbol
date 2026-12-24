@@ -387,6 +387,8 @@ msg_call_video	Görüntülü arama
 msg_call_missed_voice	Cevapsız sesli arama
 msg_call_missed_video	Cevapsız görüntülü arama
 msg_call_cancelled	{kind} · iptal edildi
+msg_call_no_answer	{kind} · cevap yok
+msg_call_declined	{kind} · reddedildi
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

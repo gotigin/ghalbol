@@ -387,6 +387,8 @@ msg_call_video	تماس تصویری
 msg_call_missed_voice	تماس صوتی بی‌پاسخ
 msg_call_missed_video	تماس تصویری بی‌پاسخ
 msg_call_cancelled	{kind} · لغو شد
+msg_call_no_answer	{kind} · بدون پاسخ
+msg_call_declined	{kind} · رد شد
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

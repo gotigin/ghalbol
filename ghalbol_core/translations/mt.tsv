@@ -387,6 +387,8 @@ msg_call_video	Sejħa bil-vidjo
 msg_call_missed_voice	Sejħa bil-vuċi mitlufa
 msg_call_missed_video	Sejħa bil-vidjo mitlufa
 msg_call_cancelled	{kind} · ikkanċellata
+msg_call_no_answer	{kind} · l-ebda risposta
+msg_call_declined	{kind} · irrifjutata
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

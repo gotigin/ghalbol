@@ -367,6 +367,8 @@ msg_call_video	चलचित्र-आह्वानम्
 msg_call_missed_voice	अप्राप्तं ध्वनि-आह्वानम्
 msg_call_missed_video	अप्राप्तं चलचित्र-आह्वानम्
 msg_call_cancelled	{kind} · निरस्तम्
+msg_call_no_answer	{kind} · उत्तरं नास्ति
+msg_call_declined	{kind} · अस्वीकृतम्
 msg_call_duration	{kind} · {time}
 day_today	अद्य
 day_yesterday	ह्यः

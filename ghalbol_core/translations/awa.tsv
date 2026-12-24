@@ -367,6 +367,8 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छूटी वॉइस कॉल
 msg_call_missed_video	छूटी वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कउनो जवाब नाहीं
+msg_call_declined	{kind} · मना कीन गवा
 msg_call_duration	{kind} · {time}
 day_today	आजु
 day_yesterday	काल्हि

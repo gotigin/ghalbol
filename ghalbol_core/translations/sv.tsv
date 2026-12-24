@@ -387,6 +387,8 @@ msg_call_video	Videosamtal
 msg_call_missed_voice	Missat röstsamtal
 msg_call_missed_video	Missat videosamtal
 msg_call_cancelled	{kind} · avbrutet
+msg_call_no_answer	{kind} · inget svar
+msg_call_declined	{kind} · avvisat
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

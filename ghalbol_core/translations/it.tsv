@@ -367,6 +367,8 @@ msg_call_video	Videochiamata
 msg_call_missed_voice	Chiamata vocale persa
 msg_call_missed_video	Videochiamata persa
 msg_call_cancelled	{kind} · annullata
+msg_call_no_answer	{kind} · nessuna risposta
+msg_call_declined	{kind} · rifiutata
 msg_call_duration	{kind} · {time}
 day_today	Oggi
 day_yesterday	Ieri

@@ -387,6 +387,8 @@ msg_call_video	Ikholi yevidiyo
 msg_call_missed_voice	Ikholi yezwi ephuthiwe
 msg_call_missed_video	Ikholi yevidiyo ephuthiwe
 msg_call_cancelled	{kind} · ikhanseliwe
+msg_call_no_answer	{kind} · ayikho impendulo
+msg_call_declined	{kind} · yenqatshiwe
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

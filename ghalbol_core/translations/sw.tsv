@@ -387,6 +387,8 @@ msg_call_video	Simu ya video
 msg_call_missed_voice	Simu ya sauti ambayo haikupokelewa
 msg_call_missed_video	Simu ya video ambayo haikupokelewa
 msg_call_cancelled	{kind} · imeghairiwa
+msg_call_no_answer	{kind} · haikujibiwa
+msg_call_declined	{kind} · imekataliwa
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———

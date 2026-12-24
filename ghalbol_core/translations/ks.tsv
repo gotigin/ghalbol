@@ -367,6 +367,8 @@ msg_call_video	ویڈیو کال
 msg_call_missed_voice	مِس گٔمٕژ وائس کال
 msg_call_missed_video	مِس گٔمٕژ ویڈیو کال
 msg_call_cancelled	{kind} · منسوخ
+msg_call_no_answer	{kind} · کانٛہہ جواب نہٕ
+msg_call_declined	{kind} · نامنظور کرنہٕ آو
 msg_call_duration	{kind} · {time}
 day_today	اَز
 day_yesterday	راتھ

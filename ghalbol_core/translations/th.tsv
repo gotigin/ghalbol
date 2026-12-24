@@ -387,6 +387,8 @@ msg_call_video	วิดีโอ​คอล
 msg_call_missed_voice	สาย​ที่​ไม่​ได้​รับ (โทร​ด้วย​เสียง)
 msg_call_missed_video	สาย​ที่​ไม่​ได้​รับ (วิดีโอ​คอล)
 msg_call_cancelled	{kind} · ยกเลิก​แล้ว
+msg_call_no_answer	{kind} · ไม่​มี​ผู้​รับ​สาย
+msg_call_declined	{kind} · ถูก​ปฏิเสธ
 msg_call_duration	{kind} · {time}
 
 # ——— Day separators in a chat ———
