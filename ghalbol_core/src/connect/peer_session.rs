@@ -1146,9 +1146,9 @@ mod mux_parse_tests {
         let (tx, _rx) = std::sync::mpsc::channel();
         tokio::join!(
             start_session_io(
-                Arc::clone(&ours), our_session, our_id, tx.clone(), friend.clone(), true, false, ar, aw,
+                Arc::clone(&ours), our_session, our_id, tx.clone(), friend.clone(), true, false, None, ar, aw,
             ),
-            start_session_io(theirs, their_session, their_id, tx, us, false, false, br, bw),
+            start_session_io(theirs, their_session, their_id, tx, us, false, false, None, br, bw),
         );
         assert!(ours.writer_open(&friend));
 
