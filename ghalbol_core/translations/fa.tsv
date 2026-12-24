@@ -413,5 +413,8 @@ notify_on	Ghal Bol روشن است — می‌توانید پیام و تماس 
 # ——— First start ———
 first_start_note	برنامه در حال آماده شدن است. این کار فقط پس از نصب یا به‌روزرسانی لازم است.
 
+# ——— A newer version of the Linux package ———
+update_ready	نسخهٔ تازه آماده است: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	طرف مقابل صدای شما را نمی‌شنود. برای اجازه دادن به میکروفون بزنید.

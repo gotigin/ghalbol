@@ -391,5 +391,8 @@ notify_on	Ghal Bol ဖွင့်ထားသည် — မက်ဆေ့ခ�
 # ——— First start ———
 first_start_note	အက်ပ်​ကို​ပြင်ဆင်​နေ​သည်။ ထည့်သွင်း​ပြီး​ချိန် သို့မဟုတ်​အပ်ဒိတ်​လုပ်​ပြီး​ချိန်​တွင်​သာ​လို​အပ်​သည်။
 
+# ——— A newer version of the Linux package ———
+update_ready	ဗားရှင်းအသစ် အသင့်ဖြစ်ပါပြီ- {version}
+
 # ——— Call without a microphone ———
 call_not_heard	တစ်ဖက်လူက​သင့်အသံကို​မကြားရပါ။ မိုက်ခရိုဖုန်းကို​ခွင့်ပြုရန်​နှိပ်ပါ။

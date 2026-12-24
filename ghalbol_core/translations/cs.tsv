@@ -413,5 +413,8 @@ notify_on	Ghal Bol je zapnutý — můžete přijímat zprávy a hovory
 # ——— First start ———
 first_start_note	Aplikace se připravuje. Je to potřeba jen po instalaci nebo aktualizaci.
 
+# ——— A newer version of the Linux package ———
+update_ready	Je připravena nová verze: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	Druhá osoba vás neslyší. Klepnutím povolíte mikrofon.

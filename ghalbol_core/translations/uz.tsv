@@ -413,5 +413,8 @@ notify_on	Ghal Bol yoniq — xabar va qoʻngʻiroqlarni qabul qila olasiz
 # ——— First start ———
 first_start_note	Ilova tayyorlanmoqda. Bu faqat oʻrnatilgandan yoki yangilangandan keyin kerak boʻladi.
 
+# ——— A newer version of the Linux package ———
+update_ready	Yangi versiya tayyor: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	Suhbatdosh sizni eshitmayapti. Mikrofonga ruxsat berish uchun bosing.

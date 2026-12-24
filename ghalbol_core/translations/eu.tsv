@@ -413,5 +413,8 @@ notify_on	Ghal Bol piztuta dago — mezuak eta deiak jaso ditzakezu
 # ——— First start ———
 first_start_note	Aplikazioa prestatzen ari da. Instalatu edo eguneratu ondoren bakarrik behar da.
 
+# ——— A newer version of the Linux package ———
+update_ready	Bertsio berri bat prest dago: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	Beste pertsonak ez zaitu entzuten. Sakatu mikrofonoa baimentzeko.

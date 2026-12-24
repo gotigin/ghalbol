@@ -413,5 +413,8 @@ notify_on	Ghal Bol is aan — jy kan boodskappe en oproepe ontvang
 # ——— First start ———
 first_start_note	Die app word gereed gemaak. Dit is net nodig ná installering of 'n opdatering.
 
+# ——— A newer version of the Linux package ———
+update_ready	'n Nuwe weergawe is gereed: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	Die ander persoon kan jou nie hoor nie. Tik om die mikrofoon toe te laat.

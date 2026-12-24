@@ -391,5 +391,8 @@ notify_on	Ghal Bol фаъол аст — шумо метавонед паём в
 # ——— First start ———
 first_start_note	Барнома омода мешавад. Ин танҳо пас аз насб ё навсозӣ лозим аст.
 
+# ——— A newer version of the Linux package ———
+update_ready	Версияи нав омода аст: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	Шахси дигар шуморо намешунавад. Барои иҷозат додани микрофон ламс кунед.

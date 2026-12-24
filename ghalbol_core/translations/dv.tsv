@@ -413,5 +413,8 @@ notify_on	Ghal Bol ހުރީ ޖެހިފައި — މެސެޖާއި ކޯލު ލި�
 # ——— First start ———
 first_start_note	އެޕް ތައްޔާރުކުރަނީ. މިކަން ބޭނުންވަނީ އިންސްޓޯލްކުރުމަށްފަހު ނުވަތަ އަޕްޑޭޓްކުރުމަށްފަހު އެކަންޏެވެ.
 
+# ——— A newer version of the Linux package ———
+update_ready	އައު ވާޝަންއެއް ތައްޔާރު: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	އަނެއް މީހާއަކަށް ތިޔަ އަޑެއް ނީވޭ. މައިކްރޮފޯނަށް ހުއްދަދިނުމަށް ފިއްތާ.

@@ -266,6 +266,7 @@ impl App {
     pub(crate) fn set_hub_tab(&mut self, cx: &mut Cx, tab: u8) {
         self.pane_note(cx, ids!(invite_note_lbl), "");
         self.pane_note(cx, ids!(settings_note_lbl), "");
+        crate::bg_jobs::look_for_update();
         let prev = self.hub_tab;
         if !self.history_suppress && prev != tab {
             // Pin the UI we are leaving (room, sheet page, …) as the tip before pushing.
@@ -1211,6 +1212,7 @@ impl App {
         self.push_settings_pane(cx);
         self.apply_language(cx);
         self.hub_tab = 0;
+        crate::bg_jobs::look_for_update();
         self.narrow_show_room = false;
         self.hub_history.reset(self.hub_snapshot());
         self.set_screen(cx, "hub");

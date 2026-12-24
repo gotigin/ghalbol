@@ -391,5 +391,8 @@ notify_on	Ghal Bol è attivo: puoi ricevere messaggi e chiamate
 # ——— First start ———
 first_start_note	Preparazione dell'app in corso. Serve solo dopo l'installazione o un aggiornamento.
 
+# ——— A newer version of the Linux package ———
+update_ready	È pronta una nuova versione: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	L'altra persona non ti sente. Tocca per consentire il microfono.

@@ -413,5 +413,8 @@ notify_on	Ghal Bol är på — du kan ta emot meddelanden och samtal
 # ——— First start ———
 first_start_note	Appen görs i ordning. Det behövs bara efter installation eller uppdatering.
 
+# ——— A newer version of the Linux package ———
+update_ready	En ny version är klar: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	Den andra personen hör dig inte. Tryck för att tillåta mikrofonen.

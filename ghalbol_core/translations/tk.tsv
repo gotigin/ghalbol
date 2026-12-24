@@ -391,5 +391,8 @@ notify_on	Ghal Bol açyk — habar we jaň alyp bilersiňiz
 # ——— First start ———
 first_start_note	Programma taýýarlanýar. Bu diňe gurnalandan ýa-da täzelenenden soň gerek.
 
+# ——— A newer version of the Linux package ———
+update_ready	Täze wersiýa taýýar: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	Beýleki adam sizi eşitmeýär. Mikrofona rugsat bermek üçin basyň.

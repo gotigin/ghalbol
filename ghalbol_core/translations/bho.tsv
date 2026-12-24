@@ -391,5 +391,8 @@ notify_on	Ghal Bol चालू बा — रउरा संदेश आ क�
 # ——— First start ———
 first_start_note	ऐप तैयार हो रहल बा। ई खाली इंस्टॉल भा अपडेट के बाद जरूरी होला।
 
+# ——— A newer version of the Linux package ———
+update_ready	नया संस्करण तैयार बा: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	दोसर आदमी रउआ के नइखे सुन पावत। माइक के अनुमति देवे खातिर दबाईं।

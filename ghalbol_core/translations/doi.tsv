@@ -391,5 +391,8 @@ notify_on	Ghal Bol चालू ऐ — तुसेंगी संदेश �
 # ——— First start ———
 first_start_note	ऐप तैयार होआ दा ऐ। एह् सिर्फ इंस्टॉल जां अपडेट दे बाद जरूरी ऐ।
 
+# ——— A newer version of the Linux package ———
+update_ready	नमां वर्जन त्यार ऐ: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	दूआ माह्नू तुंदी गल्ल नेईं सुनी सकदा। माइक्रोफोन दी इजाजत देने आस्तै दबाओ।

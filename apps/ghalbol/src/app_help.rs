@@ -48,6 +48,7 @@ impl App {
             (ids!(terms_button), Page::Terms),
             (ids!(privacy_button), Page::Privacy),
             (ids!(licences_button), Page::Licences),
+            (ids!(update_button), Page::LinuxDownload),
         ];
         for (id, page) in pages {
             if self.ui.button(cx, id).clicked(actions)

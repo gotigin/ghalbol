@@ -413,5 +413,8 @@ notify_on	Ghal Bol irakora — ushobora kwakira ubutumwa n'amahamagara
 # ——— First start ———
 first_start_note	Porogaramu iri gutegurwa. Ibi bikenerwa gusa nyuma yo kuyishyiramo cyangwa kuyivugurura.
 
+# ——— A newer version of the Linux package ———
+update_ready	Verisiyo nshya iriteguye: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	Undi muntu ntakumva. Kanda kugira ngo wemere mikoro.

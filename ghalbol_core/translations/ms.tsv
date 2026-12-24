@@ -391,5 +391,8 @@ notify_on	Ghal Bol dihidupkan — anda boleh menerima mesej dan panggilan
 # ——— First start ———
 first_start_note	Apl sedang disediakan. Ini hanya perlu selepas pemasangan atau kemas kini.
 
+# ——— A newer version of the Linux package ———
+update_ready	Versi baharu sudah sedia: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	Orang di sana tidak dapat mendengar anda. Ketik untuk membenarkan mikrofon.

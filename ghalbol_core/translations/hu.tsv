@@ -413,5 +413,8 @@ notify_on	A Ghal Bol be van kapcsolva — fogadhat üzeneteket és hívásokat
 # ——— First start ———
 first_start_note	Az alkalmazás előkészítése folyik. Erre csak telepítés vagy frissítés után van szükség.
 
+# ——— A newer version of the Linux package ———
+update_ready	Elkészült egy új verzió: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	A másik fél nem hall téged. Koppints a mikrofon engedélyezéséhez.

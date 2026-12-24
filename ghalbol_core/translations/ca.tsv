@@ -391,5 +391,8 @@ notify_on	Ghal Bol està actiu — pots rebre missatges i trucades
 # ——— First start ———
 first_start_note	S'està preparant l'aplicació. Això només cal després d'instal·lar-la o actualitzar-la.
 
+# ——— A newer version of the Linux package ———
+update_ready	Hi ha una versió nova a punt: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	L'altra persona no et sent. Toca per permetre el micròfon.

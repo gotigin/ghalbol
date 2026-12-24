@@ -413,5 +413,8 @@ notify_on	Ghal Bol kawsachkan — willakuykunata waqyaykunatapas chaskiyta atink
 # ——— First start ———
 first_start_note	Ruwana wakichikuchkan. Kayqa churasqa utaq musuqchasqa qhepallanmi necesario.
 
+# ——— A newer version of the Linux package ———
+update_ready	Musuq versionmi listo: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	Huk runaqa manam uyarisunkichu. Micrófonota saqinaykipaq ñitiy.

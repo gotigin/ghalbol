@@ -413,5 +413,8 @@ notify_on	Ghal Bol이 켜져 있습니다 — 메시지와 전화를 받을 수 
 # ——— First start ———
 first_start_note	앱을 준비하고 있습니다. 설치하거나 업데이트한 뒤에만 필요합니다.
 
+# ——— A newer version of the Linux package ———
+update_ready	새 버전이 준비되었습니다: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	상대방에게 내 목소리가 들리지 않습니다. 탭하여 마이크를 허용하세요.

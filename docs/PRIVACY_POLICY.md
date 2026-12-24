@@ -158,6 +158,7 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | **Ghal Bol delivery server** | Temporary text mailbox | Opaque E2E ciphertext until delivery ack; metadata for acks/TTL, deleted 30 days after delivery or expiry |
 | **On-device camera / QR decode** | Decode invitation QR | Processing is **on-device** |
 | **Neutral connectivity probe** | `connectivitycheck.gstatic.com` when a Ghal Bol host failed | Whether general HTTPS works; not used for ads |
+| **ghalbol.com** (Linux package only) | Once a day: is there a newer version to download? | Your internet address, as with any website; nothing about you or the app |
 | **Tor network** (only after a classified block, when Tor is available) | Alternate path to the **same** coord/delivery | Relays see encrypted Tor traffic, not chat plaintext |
 
 We do **not** integrate advertising networks or third-party analytics SDKs in the core application code paths described in our open-source tree. The **public website** may load Firebase Analytics for aggregate page metrics; that does not apply to chat or call content in the app.

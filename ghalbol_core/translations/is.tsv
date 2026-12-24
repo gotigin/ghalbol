@@ -391,5 +391,8 @@ notify_on	Kveikt er á Ghal Bol — þú getur tekið á móti skilaboðum og s�
 # ——— First start ———
 first_start_note	Verið er að undirbúa forritið. Þess þarf aðeins eftir uppsetningu eða uppfærslu.
 
+# ——— A newer version of the Linux package ———
+update_ready	Ný útgáfa er tilbúin: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	Hinn aðilinn heyrir ekki í þér. Ýttu til að leyfa hljóðnemann.

@@ -413,5 +413,8 @@ notify_on	Ghal Bol a nung — thuchah leh call i dawng thei
 # ——— First start ———
 first_start_note	App buatsaih mek a ni. Hei hi install emaw update zawh chauhin a ngai.
 
+# ——— A newer version of the Linux package ———
+update_ready	Version thar a inpeih: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	Mi dangin an hre thei lo che. Microphone phalna pe turin hmet rawh.

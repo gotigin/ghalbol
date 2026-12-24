@@ -413,5 +413,8 @@ notify_on	Το Ghal Bol λειτουργεί — μπορείτε να λαμβ�
 # ——— First start ———
 first_start_note	Η εφαρμογή ετοιμάζεται. Αυτό χρειάζεται μόνο μετά την εγκατάσταση ή μια ενημέρωση.
 
+# ——— A newer version of the Linux package ———
+update_ready	Μια νέα έκδοση είναι έτοιμη: {version}
+
 # ——— Call without a microphone ———
 call_not_heard	Ο άλλος δεν σας ακούει. Πατήστε για να επιτρέψετε το μικρόφωνο.
