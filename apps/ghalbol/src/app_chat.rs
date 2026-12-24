@@ -1207,9 +1207,11 @@ impl App {
             } else {
                 body
             };
+            let words_from = if i18n::reads_right_to_left(&body) { 1.0 } else { 0.0 };
             script_eval!(cx, {
                 mod.state.lines.push({
                     body: #(body)
+                    words_from: #(words_from)
                     detail: #(detail)
                     caption: #(caption)
                     tick: #(tick)
