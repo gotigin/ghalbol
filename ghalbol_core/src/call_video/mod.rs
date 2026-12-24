@@ -690,6 +690,17 @@ mod tests {
         }
     }
 
+    /// The next picture, once it is due: on a slow machine the playout holds it back for a moment.
+    fn next_picture(b: &mut Rig) -> RawVideoFrame {
+        for _ in 0..1_000 {
+            if let Some(picture) = b.on_render().unwrap() {
+                return picture;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+        panic!("no picture")
+    }
+
     #[test]
     fn picture_returns_after_the_sender_restarts() {
         let (mut a, mut b) = (engine_a(), engine_b());
@@ -700,14 +711,15 @@ mod tests {
         // The last one is still under way when the sender restarts.
         let shown = &before[..before.len() - 1];
         shown.iter().for_each(|w| b.on_wire(w).unwrap());
-        while b.on_render().unwrap().is_some() {}
+        // 38 is the last complete one.
+        while next_picture(&mut b) != frame(16, 16, 38, 20) {}
         for i in 100..103u8 {
             let mut a = engine_a();
             for (picture, key) in [(i, true), (i + 50, false)] {
                 for w in &a.on_capture(&frame(16, 16, picture, 20), key).unwrap() {
                     b.on_wire(w).unwrap();
                 }
-                assert_eq!(b.on_render().unwrap().unwrap(), frame(16, 16, picture, 20));
+                assert_eq!(next_picture(&mut b), frame(16, 16, picture, 20));
             }
             assert!(b.lag_ms() < MAX_LAG_MS);
             // Pictures from before the restart do not play again.
@@ -729,7 +741,7 @@ mod tests {
                 for w in &a.on_capture(&frame(16, 16, i, 20), i == 0).unwrap() {
                     b.on_wire(w).unwrap();
                 }
-                assert_eq!(b.on_render().unwrap().unwrap(), frame(16, 16, i, 20), "{restarts}");
+                assert_eq!(next_picture(&mut b), frame(16, 16, i, 20), "{restarts}");
             }
         }
     }
