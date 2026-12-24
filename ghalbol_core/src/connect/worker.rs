@@ -374,6 +374,7 @@ fn run_connect_upkeep(
         );
     }
 
+    resend_lost_invite(identity, &registry, &session, &events_tx);
     let lost = reopen_call_session(identity, &registry, &session, &events_tx);
     let poll_every = if lost { BRIDGE_PENDING_POLL_LOST_MS } else { BRIDGE_PENDING_POLL_MS };
     let now = chrono_now_ms();
@@ -516,6 +517,34 @@ fn reopen_call_session(
         });
     }
     true
+}
+
+/// Send the invitation of a ringing call again when the connection it went out on is gone.
+fn resend_lost_invite(
+    identity: &crate::DecryptedIdentity,
+    registry: &Arc<PeerSessionRegistry>,
+    session: &Arc<SessionState>,
+    events_tx: &std::sync::mpsc::Sender<GossipChatEvent>,
+) {
+    super::peer_session::prune_closed_writers(&registry.writers);
+    let Some(invite) = session.take_lost_invite(|peer| registry.writer_open(peer)) else {
+        return;
+    };
+    native_log::info("connect", format!("invite again call_id={}", invite.call_id));
+    let (peer, pk) = (invite.peer.clone(), invite.recipient_public_key_hex.clone());
+    let call_id = invite.call_id.clone();
+    session.enqueue_pending_call_signal(invite);
+    if crate::coord_runtime::coord_is_configured() {
+        tokio::spawn(super::outbound::open_wan_session(
+            Arc::clone(registry),
+            Arc::clone(session),
+            identity.clone(),
+            events_tx.clone(),
+            peer,
+            pk,
+            call_id,
+        ));
+    }
 }
 
 /// Whether an open session of a running call is to be replaced. `silence`: how long nothing has
