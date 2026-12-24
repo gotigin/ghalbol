@@ -385,7 +385,6 @@ impl App {
             self.algorithm = "secp256k1".into();
             #[cfg(not(target_os = "android"))]
             ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
-            self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);
             self.speaker_on = true;
             self.roster_ver = u64::MAX;
             #[cfg(target_os = "android")]
@@ -398,8 +397,9 @@ impl App {
                     ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
                 }
             }
-            // After the Android context: the language also writes the restart
-            // notice's words for the Java receiver.
+            // After the Android context: the choice is read from the data directory,
+            // and the language also writes the restart notice's words for the Java receiver.
+            self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);
             i18n::set_lang(&self.lang);
             if self.pending_invite.is_empty() {
                 if let Some(url) = host::take_view_invite() {
