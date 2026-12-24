@@ -17,6 +17,8 @@ Environment=MALLOC_ARENA_MAX=2
 Environment=MALLOC_MMAP_THRESHOLD_=262144
 # Last safety net. Measured with 4,000 devices, 320 of them stuck with a full mailbox: under 400 MB.
 MemoryMax=600M
+# One open file for each connected device (GHALBOL_DELIVERY_MAX_CONNECTIONS, 4096), and some more.
+LimitNOFILE=8192
 UMask=0077
 # Clients reach delivery through the GCP front over the reverse tunnel: no home WAN port.
 Restart=on-failure
