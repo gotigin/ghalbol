@@ -138,10 +138,15 @@ pub fn invite_links(public_key_hex: &str, alias: Option<&str>) -> Result<(String
     Ok((https, app))
 }
 
-pub fn accept_invite(app_namespace: &str, raw: &str) -> Result<String, String> {
+/// Who an invitation link is for: identity and the name the link gives, if any. Adds nobody.
+pub fn invite_preview(raw: &str) -> Result<(String, Option<String>), String> {
     let value = crate::connect_invite_v1::parse_connect_invite_uri(raw.trim())?;
     let wire = crate::connect_invite_v1::identity_wire_from_invite(&value)?;
-    let alias = crate::connect_invite_v1::global_alias_from_invite(&value);
+    Ok((wire, crate::connect_invite_v1::global_alias_from_invite(&value)))
+}
+
+pub fn accept_invite(app_namespace: &str, raw: &str) -> Result<String, String> {
+    let (wire, alias) = invite_preview(raw)?;
     add_contact(app_namespace, &wire, alias.as_deref())?;
     Ok(wire)
 }

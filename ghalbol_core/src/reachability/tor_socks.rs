@@ -141,6 +141,8 @@ fn sibling_binary(names: &[&str]) -> Option<String> {
 
 /// A torrc plus the working directory Tor should run in (see `pt_exec_path`).
 struct TorLaunch {
+    /// Holds the torrc and Tor's data; removed when Tor does not start.
+    dir: std::path::PathBuf,
     torrc_path: std::path::PathBuf,
     cwd: Option<std::path::PathBuf>,
 }
@@ -174,9 +176,9 @@ fn pt_exec_path(client: &str) -> (String, Option<std::path::PathBuf>) {
 }
 
 fn write_temp_torrc(socks_port: u16) -> Result<TorLaunch, String> {
-    let dir = std::env::temp_dir().join(format!("ghalbol-torrc-{}", std::process::id()));
+    let dir = create_private_temp_dir()?;
     let data_dir = dir.join("data");
-    std::fs::create_dir_all(&data_dir).map_err(|e| e.to_string())?;
+    std::fs::create_dir(&data_dir).map_err(|e| e.to_string())?;
     // Own DataDirectory: never share (or lock out) a system Tor's ~/.tor.
     // __OwningControllerProcess: Tor exits when this app exits — no orphaned Tor.
     let mut torrc = format!(
@@ -209,7 +211,30 @@ fn write_temp_torrc(socks_port: u16) -> Result<TorLaunch, String> {
     }
     let torrc_path = dir.join("torrc");
     std::fs::write(&torrc_path, &torrc).map_err(|e| e.to_string())?;
-    Ok(TorLaunch { torrc_path, cwd })
+    Ok(TorLaunch {
+        dir,
+        torrc_path,
+        cwd,
+    })
+}
+
+/// New folder in the system's temporary folder that only this user can open. The name cannot be
+/// guessed and creating it fails if it exists, so another user of the computer cannot prepare it.
+fn create_private_temp_dir() -> Result<std::path::PathBuf, String> {
+    use rand_core::{OsRng, RngCore};
+    let dir = std::env::temp_dir().join(format!(
+        "ghalbol-tor-{:016x}{:016x}",
+        OsRng.next_u64(),
+        OsRng.next_u64()
+    ));
+    let mut builder = std::fs::DirBuilder::new();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::DirBuilderExt;
+        builder.mode(0o700);
+    }
+    builder.create(&dir).map_err(|e| format!("tor folder: {e}"))?;
+    Ok(dir)
 }
 
 fn spawn_tor_subprocess(socks_port: u16) -> Result<SocketAddr, String> {
@@ -218,7 +243,15 @@ fn spawn_tor_subprocess(socks_port: u16) -> Result<SocketAddr, String> {
             .to_string()
     })?;
     let launch = write_temp_torrc(socks_port)?;
-    let mut cmd = Command::new(&tor_bin);
+    let started = run_tor(&tor_bin, &launch, socks_port);
+    if started.is_err() {
+        let _ = std::fs::remove_dir_all(&launch.dir);
+    }
+    started
+}
+
+fn run_tor(tor_bin: &str, launch: &TorLaunch, socks_port: u16) -> Result<SocketAddr, String> {
+    let mut cmd = Command::new(tor_bin);
     cmd.arg("-f")
         .arg(&launch.torrc_path)
         .stdin(Stdio::null())
@@ -335,6 +368,22 @@ mod tests {
         let _ = webtunnel_bridge_line();
         let _ = webtunnel_client_path();
         let _ = tor_binary_path();
+    }
+
+    #[test]
+    fn tor_folder_is_new_and_private() {
+        let a = create_private_temp_dir().unwrap();
+        let b = create_private_temp_dir().unwrap();
+        assert_ne!(a, b);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = std::fs::metadata(&a).unwrap().permissions().mode();
+            assert_eq!(mode & 0o777, 0o700);
+        }
+        for dir in [a, b] {
+            std::fs::remove_dir(dir).unwrap();
+        }
     }
 
     #[test]

@@ -370,20 +370,7 @@ impl AppMain for App {
                 host::set_app_visible(true);
                 if let Some(url) = host::take_view_invite() {
                     if self.session.is_some() && !self.ui_locked {
-                        if crate::bg_jobs::start_accept_invite(self.namespace.clone(), url.clone())
-                        {
-                            let joining = i18n::tr("joining");
-                            script_eval!(cx, {
-                                mod.state.call_line = #(joining)
-                                ui.chat_log.render()
-                            });
-                        } else if !crate::bg_jobs::invite_busy() {
-                            self.surface_invite_join_error(
-                                cx,
-                                "Could not start join.".into(),
-                                Some(&url),
-                            );
-                        }
+                        self.ask_to_join(cx, &url);
                     } else {
                         self.pending_invite = url;
                     }

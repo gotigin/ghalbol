@@ -659,7 +659,37 @@ pub fn voice_play_progress() -> Option<(String, u32, u32)> {
     crate::voice_note::voice_play_progress()
 }
 
+/// File types that can run as a program on a computer when they are opened. **Open** never starts
+/// them; the person can still save such a file and decide outside the app.
+pub fn file_can_run(path: &str) -> bool {
+    if cfg!(target_os = "android") {
+        // Android asks before it installs anything.
+        return false;
+    }
+    const EXTENSIONS: &[&str] = &[
+        // Windows
+        "exe", "com", "scr", "pif", "bat", "cmd", "ps1", "psm1", "vbs", "vbe", "js", "jse", "wsf",
+        "wsh", "hta", "msi", "msp", "msix", "msixbundle", "appx", "appxbundle", "appinstaller",
+        "application", "appref-ms", "cpl", "msc", "lnk", "url", "reg", "inf", "scf", "chm", "hlp",
+        "gadget", "settingcontent-ms", "library-ms", "search-ms", "diagcab", "iso", "img", "vhd",
+        "vhdx", "xll", "rdp",
+        // Linux and macOS
+        "desktop", "appimage", "sh", "bash", "run", "bin", "deb", "rpm", "flatpakref", "command",
+        "app", "pkg", "dmg", "workflow", "terminal", "scpt", "applescript", "webloc", "inetloc",
+        "fileloc",
+        // Any
+        "jar", "jnlp", "py", "pyw", "pyz", "pl", "rb",
+    ];
+    std::path::Path::new(path.trim())
+        .extension()
+        .and_then(|e| e.to_str())
+        .is_some_and(|e| EXTENSIONS.contains(&e.to_ascii_lowercase().as_str()))
+}
+
 pub fn open_local_file(path: &str) -> Result<(), String> {
+    if file_can_run(path) {
+        return Err("That file path is not allowed.".into());
+    }
     let path = resolve_host_user_file(path)
         .map_err(|_| "That file is not on this device yet.".to_string())?;
     let path = path.to_string_lossy();
@@ -669,8 +699,9 @@ pub fn open_local_file(path: &str) -> Result<(), String> {
     }
     #[cfg(target_os = "windows")]
     {
-        std::process::Command::new("cmd")
-            .args(["/C", "start", "", path.as_ref()])
+        // Not `cmd /C start`: the sender chose the file name, and cmd would run what follows an `&`.
+        std::process::Command::new("explorer.exe")
+            .arg(path.as_ref())
             .spawn()
             .map_err(|e| e.to_string())?;
         return Ok(());

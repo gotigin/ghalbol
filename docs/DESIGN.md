@@ -101,7 +101,7 @@ New inbound text, voice notes and files post a notification when they bump unrea
 
 ## Invites
 
-Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `public_key_hex` still parses). Encode and decode live in `connect_invite_v1.rs`. The desktop app registers `ghalbol://`. A link passed on the command line is joined after unlock.
+Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `public_key_hex` still parses). Encode and decode live in `connect_invite_v1.rs`. The desktop app registers `ghalbol://`. A link opened from outside the app (web page, another app, command line) shows who it is for after unlock; nobody is added before **Join**. A link pasted or a code scanned in the app joins at once.
 
 ## Persistence
 

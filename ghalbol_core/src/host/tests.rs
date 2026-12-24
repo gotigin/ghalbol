@@ -261,6 +261,10 @@
         fs::write(&inside, b"hi").unwrap();
         assert!(open_local_file(inside.to_str().unwrap()).is_ok());
         assert!(open_local_file("/etc/hosts").is_err());
+        let program = ui.join("attach").join("holiday.jpg.EXE");
+        fs::write(&program, b"MZ").unwrap();
+        assert!(file_can_run(program.to_str().unwrap()));
+        assert!(open_local_file(program.to_str().unwrap()).is_err());
         lock();
     }
 

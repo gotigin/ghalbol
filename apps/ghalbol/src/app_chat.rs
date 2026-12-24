@@ -528,6 +528,9 @@ impl App {
             return;
         }
         let peer = self.open_peer.clone();
+        // **Open** on a file that would run as a program saves it instead.
+        let save_instead =
+            !matches!(action.as_str(), "voice" | "fetch" | "save" | "resend") && host::file_can_run(&path);
         let msg: Result<String, String> = if action == "voice" {
             if !peer.is_empty() && !voice_mid.is_empty() {
                 host::play_voice_note(&peer, &voice_mid, &path)
@@ -542,7 +545,7 @@ impl App {
             } else {
                 Ok("Downloading".into())
             }
-        } else if action == "save" {
+        } else if action == "save" || save_instead {
             host::save_attachment(&path)
         } else if action == "resend" {
             host::resend_failed(&peer, &path).map(|()| "Resent".into())
@@ -550,7 +553,10 @@ impl App {
             host::open_local_file(&path).map(|()| "Opened".into())
         };
         let note = match &msg {
-            Ok(text) if action == "fetch" || action == "voice" || action == "resend" => {
+            Ok(text)
+                if matches!(action.as_str(), "fetch" | "voice" | "resend")
+                    || save_instead =>
+            {
                 text.clone()
             }
             Err(e) => e.clone(),
