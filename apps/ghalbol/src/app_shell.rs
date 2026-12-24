@@ -859,6 +859,7 @@ impl App {
                 },
             );
         }
+        self.ui.widget(cx, ids!(sheet_view)).redraw(cx);
         if on_hub {
             self.ui.widget(cx, ids!(hub_view)).redraw(cx);
         } else {

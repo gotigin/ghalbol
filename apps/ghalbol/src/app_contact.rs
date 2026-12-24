@@ -184,6 +184,10 @@ impl App {
         if page == "rename" {
             let name = self.add_alias.trim().to_string();
             if name.is_empty() {
+                // Nobody loses their name: the present one is back in the field.
+                self.fill_contact_name(cx);
+                self.name_focus_in = 2;
+                let _ = cx.new_next_frame();
                 return Ok(());
             }
             host::rename_contact(&self.namespace, &peer, &name)?;
