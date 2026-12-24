@@ -222,6 +222,9 @@ A network change during a call (`run_connect_upkeep`, `call_direct::receive`):
 - After 3 seconds in which nothing arrived, the call's session is closed although it still looks
   open: nothing reports that its TCP connection went with the old network. A new one is asked for
   at once. It has 6 seconds to bring the voice back before it is replaced as well.
+- A connection on which the peer's system confirms nothing for 4 seconds is closed (Linux and
+  Android). If a call still rings then, its invitation is sent again over a new path: the first one
+  may have gone into a network the peer has left. A peer that has it already ignores the second.
 - The direct path follows the connecting side to a new address by itself. The other side starts a
   new attempt after 1.5 seconds of silence when its addresses are no longer those it had while
   packets still arrived, and so does the connecting side after 3 seconds.

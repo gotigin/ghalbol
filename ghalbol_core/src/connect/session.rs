@@ -52,6 +52,8 @@ pub(crate) struct SessionState {
     pending_played_acks: RwLock<VecDeque<PendingReadAck>>,
     pending_delivery_acks: RwLock<VecDeque<PendingDeliveryAck>>,
     pending_call_signals: RwLock<VecDeque<PendingCallSignal>>,
+    /// The last call invitation that went out, see [`Self::take_lost_invite`].
+    sent_invite: Mutex<Option<PendingCallSignal>>,
     read_ack_confirmed: RwLock<HashSet<String>>,
     played_ack_confirmed: RwLock<HashSet<String>>,
     delivery_ack_sent: RwLock<HashSet<String>>,
@@ -112,6 +114,7 @@ impl SessionState {
             pending_played_acks: RwLock::new(VecDeque::new()),
             pending_delivery_acks: RwLock::new(VecDeque::new()),
             pending_call_signals: RwLock::new(VecDeque::new()),
+            sent_invite: Mutex::new(None),
             read_ack_confirmed: RwLock::new(HashSet::new()),
             played_ack_confirmed: RwLock::new(HashSet::new()),
             delivery_ack_sent: RwLock::new(HashSet::new()),
@@ -244,6 +247,23 @@ impl SessionState {
             }
             g.push_back(sig);
         }
+    }
+
+    pub(crate) fn note_invite_sent(&self, invite: PendingCallSignal) {
+        if let Ok(mut sent) = self.sent_invite.lock() {
+            *sent = Some(invite);
+        }
+    }
+
+    /// The invitation of a call that still rings, although the connection it went out on is gone:
+    /// it may never have arrived. A peer that has it ignores a second one.
+    pub(crate) fn take_lost_invite(
+        &self,
+        connected: impl Fn(&SessionPeer) -> bool,
+    ) -> Option<PendingCallSignal> {
+        let mut sent = self.sent_invite.lock().ok()?;
+        sent.take_if(|invite| !crate::call_state::is_dialing(&invite.call_id));
+        sent.take_if(|invite| !connected(&invite.peer))
     }
 
     pub fn call_media_stop(&self, call_id: &str) -> bool {
@@ -1063,6 +1083,30 @@ mod bound_tests {
         assert_eq!(g.len(), MAX_PENDING_OUTBOX);
         assert!(!g.contains_key("m0"));
         assert!(g.contains_key("newest"));
+    }
+
+    #[test]
+    fn invitation_goes_out_again_while_it_rings_and_its_connection_is_gone() {
+        let _lock = crate::call_state::lock_call_state_tests();
+        let (s, peer) = (test_session(), "cd".repeat(32));
+        let invite = |call_id: &str| PendingCallSignal {
+            call_id: call_id.into(),
+            signal_id: "s".into(),
+            signal_kind: CallSigKind::Invite,
+            payload: json!({}),
+            peer: peer.clone(),
+            recipient_public_key_hex: peer.clone(),
+            created_at_ms: 1,
+        };
+        let dial = |kind| crate::call_state::apply_outbound_ex(&peer, "lost-1", kind, false).unwrap();
+        dial(CallSigKind::Invite);
+        s.note_invite_sent(invite("lost-1"));
+        assert!(s.take_lost_invite(|_| true).is_none());
+        assert_eq!(s.take_lost_invite(|_| false).unwrap().call_id, "lost-1");
+        assert!(s.take_lost_invite(|_| false).is_none(), "once for each connection");
+        s.note_invite_sent(invite("lost-1"));
+        dial(CallSigKind::Hangup);
+        assert!(s.take_lost_invite(|_| false).is_none(), "the call is over");
     }
 
     #[test]
