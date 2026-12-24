@@ -62,6 +62,19 @@ else
   echo "  moveTaskToBackFromNative already present"
 fi
 
+# Back key: the surface answers "handled" for every key while it has key focus, and the Rust side
+# leaves Back to onBackPressed (one Back, one step). Without this, Back does nothing at all.
+if ! grep -qF 'Ghalbol: Back goes to onBackPressed' "$JAVA"; then
+  if grep -qF '    public boolean onKey(View v, int keyCode, KeyEvent event) {' "$JAVA"; then
+    sed -i 's|^    public boolean onKey(View v, int keyCode, KeyEvent event) {$|&\n        // Ghalbol: Back goes to onBackPressed\n        if (keyCode == KeyEvent.KEYCODE_BACK) {\n            return false;\n        }|' "$JAVA"
+    echo "  Back key goes to onBackPressed"
+  else
+    echo "  warn: onKey anchor missing" >&2
+  fi
+else
+  echo "  Back key already goes to onBackPressed"
+fi
+
 # Shader compile screen Java + register
 SHADER_DST="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadShaderCompileScreen.java"
 if [[ -f "$PATCHES/MakepadShaderCompileScreen.java" ]]; then

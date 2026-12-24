@@ -124,6 +124,9 @@ pub struct App {
     /// Mirrors whether `call_view` is the active shell (for stale-call recovery).
     #[rust]
     call_view_visible: bool,
+    /// The soft keyboard is on the screen: Back closes it first.
+    #[rust]
+    keyboard_up: bool,
     #[rust]
     ui_locked: bool,
     #[rust]
@@ -312,6 +315,7 @@ impl AppMain for App {
             // they stay above the keyboard — never left scrolled under it.
             Event::VirtualKeyboard(VirtualKeyboardEvent::DidShow { .. })
             | Event::VirtualKeyboard(VirtualKeyboardEvent::WillShow { .. }) => {
+                self.keyboard_up = true;
                 if !self.open_peer.is_empty() {
                     self.pin_chat_bottom(cx);
                 }
@@ -323,6 +327,7 @@ impl AppMain for App {
             // a field again. Skipped with a hardware keyboard, where Android
             // hides the soft keyboard on its own while typing continues.
             Event::VirtualKeyboard(VirtualKeyboardEvent::DidHide { .. }) => {
+                self.keyboard_up = false;
                 if !cx.keyboard.has_physical_keyboard() {
                     self.release_composer_key_focus(cx);
                 }

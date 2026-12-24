@@ -317,6 +317,12 @@ impl App {
     /// signalling and the forced first-time backup sheet. UI lock is dismissed as one step
     /// (not a hub history entry). Otherwise: `go_back` + apply. At root, `allow_quit` exits.
     pub(crate) fn navigate_back(&mut self, cx: &mut Cx, allow_quit: bool) -> bool {
+        // The Back key or gesture; the arrow on the screen goes back at once.
+        if allow_quit && std::mem::take(&mut self.keyboard_up) {
+            cx.set_key_focus(Area::Empty);
+            cx.hide_text_ime();
+            return true;
+        }
         if self.call_covers_app() {
             match host::call_back_nav() {
                 host::CallBackNav::Block => {
@@ -1420,6 +1426,9 @@ impl App {
         let composer = self.ui.text_input(cx, ids!(composer));
         if cx.has_key_focus(composer.area()) {
             cx.set_key_focus(Area::Empty);
+            // A field on a screen that is hidden in the same step never hears that it lost the
+            // focus, and would leave the keyboard up.
+            cx.hide_text_ime();
         }
     }
 

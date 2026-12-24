@@ -179,7 +179,8 @@ struct Arrange {
     big: Side,
     /// Both the same size, side by side or one above the other.
     equal: bool,
-    fill: bool,
+    /// That side's picture covers its whole tile (its edges may be cut) when it is a big one.
+    fill: [bool; 2],
     /// The call is a small window over the rest of the app.
     small: bool,
     dock: Dock,
@@ -191,7 +192,8 @@ impl Default for Arrange {
         Self {
             big: Side::Them,
             equal: false,
-            fill: false,
+            // Nothing is cut unless the person asks for it; the soft surround covers the rest.
+            fill: [false; 2],
             small: false,
             dock: Dock { right: true, down: 1.0 },
             small_dock: Dock { right: true, down: 0.0 },
@@ -269,7 +271,11 @@ fn zoomed(tile: Vec2d, aspect: f64) -> (Vec2d, Vec2d) {
 impl Arrange {
     /// Where each side goes ([them, me]). `shapes` are the pictures' width / height.
     fn poses(&self, space: Space, shapes: [f64; 2]) -> [Pose; 2] {
-        let full = |rect| Pose { rect, radius: 0.0, zoom: if self.fill { 1.0 } else { 0.0 } };
+        let full = |side: Side, rect| Pose {
+            rect,
+            radius: 0.0,
+            zoom: if self.fill[side as usize] { 1.0 } else { 0.0 },
+        };
         let corner = |side: Side, dock| Pose {
             rect: docked(space.free, small_size(space.area.size, shapes[side as usize]), dock),
             radius: 14.0,
@@ -280,10 +286,11 @@ impl Arrange {
             return [corner(Side::Them, self.small_dock); 2];
         }
         if self.equal {
-            return halves(space.area, shapes).map(full);
+            let [them, me] = halves(space.area, shapes);
+            return [full(Side::Them, them), full(Side::Me, me)];
         }
         [Side::Them, Side::Me].map(|side| {
-            if side == self.big { full(space.area) } else { corner(side, self.dock) }
+            if side == self.big { full(side, space.area) } else { corner(side, self.dock) }
         })
     }
 }
@@ -452,6 +459,9 @@ pub struct CallStage {
     arrange: Arrange,
     #[rust]
     planes: [Option<Planes>; 2],
+    /// Bound while a side has no picture yet; never shown.
+    #[rust]
+    blank: Option<Planes>,
     /// That side's camera is on.
     #[rust]
     camera: [bool; 2],
@@ -529,6 +539,12 @@ impl CallStage {
     /// Who is there. Redraws only on a change.
     pub fn set_call(&mut self, cx: &mut Cx, video: bool, alone: bool, camera: [bool; 2], initial: &str) {
         if (self.video, self.alone, self.camera) != (video, alone, camera) || self.initial != initial {
+            for i in 0..2 {
+                if self.camera[i] != camera[i] {
+                    // A camera that comes back must not start with its old picture.
+                    self.planes[i] = None;
+                }
+            }
             self.video = video;
             self.alone = alone;
             self.camera = camera;
@@ -571,6 +587,31 @@ impl CallStage {
 
     pub fn is_equal(&self) -> bool {
         self.arrange.equal
+    }
+
+    /// The side that has the screen to itself, if one has.
+    fn big_side(&self) -> Option<Side> {
+        if self.arrange.equal || self.arrange.small {
+            None
+        } else if self.alone {
+            Some(Side::Me)
+        } else {
+            Some(self.arrange.big)
+        }
+    }
+
+    /// The big picture covers the screen; `None` when no picture is the big one.
+    pub fn is_filled(&self) -> Option<bool> {
+        self.big_side().map(|side| self.arrange.fill[side as usize])
+    }
+
+    /// Cover the screen with the big picture, or show all of it. Each side keeps its own choice.
+    pub fn toggle_fill(&mut self, cx: &mut Cx) {
+        if let Some(side) = self.big_side() {
+            let fill = &mut self.arrange.fill[side as usize];
+            *fill = !*fill;
+            self.redraw(cx);
+        }
     }
 
     pub fn toggle_equal(&mut self, cx: &mut Cx) {
@@ -669,7 +710,11 @@ impl CallStage {
         let shown = self.bars_shown;
         let mirror = self.mirror && side == Side::Me;
         let area = self.drawn_area;
-        let planes = self.planes[i].get_or_insert_with(|| Planes::new(cx, 2, 2));
+        if !live && self.blank.is_none() {
+            self.blank = Some(Planes::new(cx, 2, 2));
+        }
+        let picture = if live { &self.planes[i] } else { &self.blank };
+        let Some(planes) = picture else { return };
         let draw = match side {
             Side::Them => &mut self.draw_them,
             Side::Me => &mut self.draw_me,
@@ -781,7 +826,7 @@ impl CallStage {
                     self.emit(cx, CallStageAction::Used);
                 } else {
                     if fe.tap_count == 2 && self.video {
-                        self.arrange.fill = !self.arrange.fill;
+                        self.toggle_fill(cx);
                     }
                     self.emit(cx, CallStageAction::Tapped);
                 }
@@ -911,6 +956,26 @@ mod tests {
         assert!(within(space.free, them.rect));
         // The small tile takes the picture's own shape, so nothing of it is cut.
         assert!((them.rect.size.x / them.rect.size.y - 0.75).abs() < 0.001);
+    }
+
+    #[test]
+    fn either_picture_can_cover_the_screen_and_keeps_its_own_choice() {
+        for (w, h) in [(390.0, 844.0), (844.0, 390.0), (800.0, 1280.0), (1280.0, 800.0)] {
+            let space = space(w, h);
+            for big in [Side::Them, Side::Me] {
+                // From the start all of it shows, and the quad still covers the screen.
+                let pose = Arrange { big, ..Arrange::default() }.poses(space, SHAPES)[big as usize];
+                assert_eq!((pose.rect, pose.zoom), (space.area, 0.0));
+                let mut arrange = Arrange { big, fill: [true; 2], ..Arrange::default() };
+                let pose = arrange.poses(space, SHAPES)[big as usize];
+                assert_eq!((pose.rect, pose.zoom), (space.area, 1.0));
+                // Covered: the screen never reaches past the picture's edge.
+                let (_, cover) = zoomed(pose.rect.size, SHAPES[big as usize]);
+                assert!(cover.x <= 1.0 && cover.y <= 1.0);
+                arrange.fill[big.other() as usize] = false;
+                assert_eq!(arrange.poses(space, SHAPES)[big as usize].zoom, 1.0);
+            }
+        }
     }
 
     #[test]

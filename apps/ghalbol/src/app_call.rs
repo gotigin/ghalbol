@@ -188,8 +188,6 @@ impl App {
         } else {
             window.disable_fullscreen(cx);
         }
-        let sign = if on { "\u{f066}" } else { "\u{f065}" };
-        self.ui.button(cx, ids!(call_full_button)).set_text(cx, sign);
     }
 
     /// Move the bars one frame along (`Event::NextFrame`).
@@ -256,12 +254,12 @@ impl App {
         let own = self.stage(cx, |stage, _| stage.has_picture(Side::Me)) == Some(true);
         let video = view.video && (connected || own);
         let camera = [view.remote_video_on && connected, view.camera_on];
-        let equal = self.stage(cx, |stage, cx| {
+        let (equal, filled) = self.stage(cx, |stage, cx| {
             stage.set_call(cx, video, !connected, camera, &initial);
             stage.set_mirror(cx, view.mirror_own);
             stage.set_note(cx, &note);
-            stage.is_equal()
-        });
+            (stage.is_equal(), stage.is_filled())
+        }).unwrap_or_default();
         if self.call.small {
             return;
         }
@@ -285,7 +283,7 @@ impl App {
             (ids!(call_peer_block), !video),
             (ids!(call_shrink_button), !incoming),
             (ids!(call_layout_button), video && connected),
-            (ids!(call_full_button), video && desktop),
+            (ids!(call_full_button), video && (desktop || filled.is_some())),
             (ids!(flip_camera_button), video && !desktop && view.camera_on),
             (ids!(accept_call_button), incoming),
             (ids!(mute_button), !incoming),
@@ -298,10 +296,17 @@ impl App {
             }
         }
         // The other arrangement: two halves, or one big and one small.
-        let sign = if equal == Some(true) { "\u{f2d2}" } else { "\u{f0db}" };
+        let sign = if equal { "\u{f2d2}" } else { "\u{f0db}" };
         let layout = self.ui.button(cx, ids!(call_layout_button));
         if layout.text() != sign {
             layout.set_text(cx, sign);
+        }
+        // On the desktop it is about the window, on a phone or tablet about the big picture.
+        let full = if desktop { self.call.whole_screen } else { filled == Some(true) };
+        let sign = if full { "\u{f066}" } else { "\u{f065}" };
+        let button = self.ui.button(cx, ids!(call_full_button));
+        if button.text() != sign {
+            button.set_text(cx, sign);
         }
         let camera_on = view.video && view.camera_on;
         let buttons = [
@@ -470,9 +475,15 @@ impl App {
             self.paint_call(cx);
         }
         if self.ui.button(cx, ids!(call_full_button)).clicked(actions) {
-            let on = !self.call.whole_screen;
-            self.set_whole_screen(cx, on);
+            if cfg!(target_os = "android") {
+                // The app has the whole device already: here it is about the picture.
+                self.stage(cx, |stage, cx| stage.toggle_fill(cx));
+            } else {
+                let on = !self.call.whole_screen;
+                self.set_whole_screen(cx, on);
+            }
             self.show_call_buttons(cx);
+            self.paint_call(cx);
         }
         if self.ui.button(cx, ids!(flip_camera_button)).clicked(actions) {
             let done = host::flip_call_camera();
