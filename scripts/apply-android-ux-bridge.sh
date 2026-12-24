@@ -76,6 +76,15 @@ else
   echo "  Back key already goes to onBackPressed"
 fi
 
+# The keyboard before Android 11: with "adjust nothing" the system tells nobody that it is there, so it
+# covers the message box and its closing goes unnoticed. "Pan" reports it, and moves nothing here:
+# the field Android sees is the whole surface, which is taller than the room left.
+if ! grep -qF 'Ghalbol: keyboard before Android 11' "$JAVA"; then
+  perl -0pi -e 's{( +)LayoutParams\.SOFT_INPUT_ADJUST_NOTHING\n}{$1// Ghalbol: keyboard before Android 11\n$1(Build.VERSION.SDK_INT < 30 ? LayoutParams.SOFT_INPUT_ADJUST_PAN : LayoutParams.SOFT_INPUT_ADJUST_NOTHING)\n}' "$JAVA"
+  grep -qF 'Ghalbol: keyboard before Android 11' "$JAVA" || { echo "keyboard patch did not apply" >&2; exit 1; }
+  echo "  keyboard before Android 11 is reported"
+fi
+
 # Shader compile screen Java + register
 SHADER_DST="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadShaderCompileScreen.java"
 if [[ -f "$PATCHES/MakepadShaderCompileScreen.java" ]]; then
