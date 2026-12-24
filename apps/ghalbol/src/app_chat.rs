@@ -1024,9 +1024,10 @@ impl App {
 
     /// Scroll `chat_log` to its end once the new content height is known.
     /// `set_scroll_pos` clamps to the *last drawn* total, so an immediate call
-    /// after `render()` stops short — re-apply on the next two frames.
+    /// after `render()` stops short — re-apply on the next frames. Two were too few for a
+    /// chat that opens with photos in it: its last message stayed cut off.
     pub(crate) fn pin_chat_bottom(&mut self, cx: &mut Cx) {
-        self.pin_chat_frames = 2;
+        self.pin_chat_frames = 6;
         self.ui
             .view(cx, ids!(chat_log))
             .set_scroll_pos(cx, dvec2(0.0, 1.0e9));
