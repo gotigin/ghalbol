@@ -67,6 +67,8 @@ When you send a **chat message**:
 2. Opaque ciphertext is uploaded to the **Ghal Bol delivery server** (temporary mailbox). The server cannot decrypt it.
 3. The recipient downloads, decrypts locally, and sends delivery/read signals through the same mailbox path.
 
+**Signatures:** Each message you send carries your digital signature. It is stored with the message on your device and on the recipient's device, inside the encrypted part, so our servers don't see it. It lets the recipient be sure the message is from you, and it could also let them prove to others what you wrote. Deleting a message for everyone also asks the recipient's app to erase its signature.
+
 When you place a **voice or video call**:
 
 1. Signaling and media use **native connect** (direct on LAN when possible, otherwise the coord byte bridge).
