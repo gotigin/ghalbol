@@ -56,7 +56,7 @@ about	Tentang Ghal Bol
 about_body	Messenger terenkripsi end-to-end. Setiap perangkat menyimpan riwayat obrolannya sendiri.
 no_status	Belum ada status
 save_backup	Simpan cadangan Anda
-save_backup_body	Simpan cadangan terenkripsi sebelum memakai obrolan. Identitas ini tidak bisa dipulihkan tanpa cadangan itu dan kata sandi aplikasi Anda.
+save_backup_body	Simpan cadangan terenkripsi sebelum memakai obrolan.
 back	Kembali
 join_go	Gabung
 add_go	Tambah kontak
@@ -69,6 +69,7 @@ change	Ubah kata sandi
 save_status	Simpan status
 speaker	Speaker
 speaker_off	Speaker mati
+call_direct	Langsung
 must_save	Simpan cadangan sebelum melanjutkan.
 enter_password	Masukkan dulu kata sandi aplikasi untuk cadangan ini.
 choose_file	Pilih file cadangan keystore.
@@ -88,6 +89,7 @@ private_key_hex	Kunci pribadi (hex)
 show	Tampilkan
 hide	Sembunyikan
 unlock_with_biometrics	Buka dengan biometrik
+forgot_password	Lupa kata sandi?
 delete_identity	Hapus identitas di perangkat ini
 import_keystore_backup	Impor cadangan keystore
 import_backup_body	Tempel seluruh JSON keystore (file yang disimpan sebagai ghalbol-keystore.json). Gunakan kata sandi aplikasi yang sama dengan yang Anda masukkan di layar buka kunci.
@@ -222,6 +224,7 @@ msg_app_namespace_required	Namespace aplikasi wajib diisi.
 msg_invalid_app_namespace	Namespace aplikasi tidak valid.
 msg_too_many_unlock_attempts	Terlalu banyak percobaan membuka kunci. Coba lagi sebentar lagi.
 msg_wrong_password	Kata sandi salah, atau data yang tersimpan rusak.
+msg_key_other_identity	Kunci pribadi ini milik identitas lain.
 msg_biometric_not_available	Buka kunci biometrik tidak tersedia.
 msg_biometric_enabled	Buka kunci biometrik diaktifkan. Anda dapat membuka kunci dari layar identitas.
 msg_identity_deleted	Identitas dihapus dari perangkat ini
@@ -233,7 +236,7 @@ msg_backup_paste_too_large	Cadangan yang ditempel lebih besar dari {mb} MB
 msg_paste_keystore_backup	Tempel cadangan JSON keystore.
 msg_not_a_backup_json	Itu tidak terlihat seperti JSON cadangan keystore Ghal Bol.
 msg_not_a_backup_file	File itu bukan JSON cadangan keystore.
-msg_reveal_key_warning	Siapa pun yang memiliki kunci ini dan kata sandi Anda dapat mengendalikan identitas ini.
+msg_reveal_key_warning	Siapa pun yang memiliki kunci ini dapat mengendalikan identitas ini.
 msg_password_changed	Kata sandi diubah. Ekspor cadangan baru. Cadangan lama tetap memakai kata sandi lama.
 msg_enter_current_and_new	Masukkan kata sandi saat ini dan kata sandi baru.
 msg_passwords_do_not_match	Kata sandi baru dan konfirmasinya tidak cocok.

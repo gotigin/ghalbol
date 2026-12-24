@@ -60,7 +60,7 @@ about	Dwar Ghal Bol
 about_body	App tal-messaġġi kkriptata minn tarf għal tarf. Kull apparat iżomm l-istorja tal-chats tiegħu.
 no_status	L-ebda status
 save_backup	Salva l-backup tiegħek
-save_backup_body	Salva l-backup ikkriptat qabel tuża ċ-chat. Din l-identità ma tistax tiġi rkuprata mingħajru u mingħajr il-password tal-app.
+save_backup_body	Salva l-backup ikkriptat qabel tuża ċ-chat.
 back	Lura
 join_go	Ingħaqad
 add_go	Żid kuntatt
@@ -73,6 +73,7 @@ change	Ibdel il-password
 save_status	Salva l-istatus
 speaker	Spiker
 speaker_off	Spiker mitfi
+call_direct	Dirett
 must_save	Salva l-backup qabel tkompli.
 enter_password	L-ewwel daħħal il-password tal-app għal dan il-backup.
 choose_file	Agħżel fajl tal-backup tal-maħżen taċ-ċwievet.
@@ -94,6 +95,7 @@ private_key_hex	Ċavetta privata (eżadeċimali)
 show	Uri
 hide	Aħbi
 unlock_with_biometrics	Iftaħ bil-bijometrika
+forgot_password	Insejt il-password?
 delete_identity	Ħassar l-identità minn dan l-apparat
 import_keystore_backup	Importa l-backup taċ-ċwievet
 import_backup_body	Waħħal il-JSON kollu tal-maħżen taċ-ċwievet (il-fajl salvat bħala ghalbol-keystore.json). Uża l-istess password tal-app li tdaħħal fl-iskrin tal-ftuħ.
@@ -240,6 +242,7 @@ msg_app_namespace_required	L-ispazju tal-ismijiet tal-app huwa meħtieġ.
 msg_invalid_app_namespace	Spazju tal-ismijiet tal-app mhux validu.
 msg_too_many_unlock_attempts	Wisq tentattivi biex tiftaħ. Erġa' pprova ftit wara.
 msg_wrong_password	Password ħażina, jew id-dejta salvata ġiet imħassra.
+msg_key_other_identity	Din iċ-ċavetta privata hija ta' identità oħra.
 msg_biometric_not_available	Il-ftuħ bil-bijometrika mhux disponibbli.
 msg_biometric_enabled	Il-ftuħ bil-bijometrika ġie attivat. Tista' tiftaħ mill-iskrin tal-identità.
 msg_identity_deleted	L-identità tħassret minn dan l-apparat
@@ -251,7 +254,7 @@ msg_backup_paste_too_large	Il-backup imwaħħal huwa akbar minn {mb} MB
 msg_paste_keystore_backup	Waħħal il-backup JSON taċ-ċwievet.
 msg_not_a_backup_json	Dan ma jidhirx backup JSON taċ-ċwievet ta' Ghal Bol.
 msg_not_a_backup_file	Dan il-fajl mhuwiex backup JSON taċ-ċwievet.
-msg_reveal_key_warning	Kull min għandu din iċ-ċavetta u l-password tiegħek jista' jikkontrolla din l-identità.
+msg_reveal_key_warning	Kull min għandu din iċ-ċavetta jista' jikkontrolla din l-identità.
 msg_password_changed	Il-password inbidlet. Esporta backup ġdid. Il-backups qodma jibqgħu bil-password l-antika.
 msg_enter_current_and_new	Daħħal il-password attwali u password ġdida.
 msg_passwords_do_not_match	Il-password il-ġdida u l-konferma ma jaqblux.

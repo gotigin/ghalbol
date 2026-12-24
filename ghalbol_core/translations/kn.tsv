@@ -56,7 +56,7 @@ about	Ghal Bol ಕುರಿತು
 about_body	ಎಂಡ್-ಟು-ಎಂಡ್ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಮೆಸೆಂಜರ್. ಪ್ರತಿ ಸಾಧನವು ತನ್ನದೇ ಸಂಭಾಷಣೆಯ ದಾಖಲೆಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ.
 no_status	ಸ್ಥಿತಿ ಹೊಂದಿಸಿಲ್ಲ
 save_backup	ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಉಳಿಸಿ
-save_backup_body	ಚಾಟ್ ಬಳಸುವ ಮೊದಲು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಬ್ಯಾಕಪ್ ಉಳಿಸಿ. ಅದು ಮತ್ತು ನಿಮ್ಮ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲದೆ ಈ ಗುರುತನ್ನು ಮರಳಿ ಪಡೆಯಲಾಗುವುದಿಲ್ಲ.
+save_backup_body	ಚಾಟ್ ಬಳಸುವ ಮೊದಲು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಬ್ಯಾಕಪ್ ಉಳಿಸಿ.
 back	ಹಿಂದೆ
 join_go	ಸೇರಿ
 add_go	ಸಂಪರ್ಕ ಸೇರಿಸಿ
@@ -69,6 +69,7 @@ change	ಪಾಸ್‌ವರ್ಡ್ ಬದಲಿಸಿ
 save_status	ಸ್ಥಿತಿ ಉಳಿಸಿ
 speaker	ಸ್ಪೀಕರ್
 speaker_off	ಸ್ಪೀಕರ್ ಆಫ್
+call_direct	ನೇರ
 must_save	ಮುಂದುವರಿಯುವ ಮೊದಲು ಬ್ಯಾಕಪ್ ಉಳಿಸಿ.
 enter_password	ಮೊದಲು ಈ ಬ್ಯಾಕಪ್‌ನ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.
 choose_file	ಕೀಸ್ಟೋರ್ ಬ್ಯಾಕಪ್ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ.
@@ -88,6 +89,7 @@ private_key_hex	ಖಾಸಗಿ ಕೀ (ಹೆಕ್ಸ್)
 show	ತೋರಿಸಿ
 hide	ಮರೆಮಾಡಿ
 unlock_with_biometrics	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ನಿಂದ ಅನ್‌ಲಾಕ್
+forgot_password	ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?
 delete_identity	ಈ ಸಾಧನದಲ್ಲಿ ಗುರುತು ಅಳಿಸಿ
 import_keystore_backup	ಕೀಸ್ಟೋರ್ ಬ್ಯಾಕಪ್ ಆಮದು
 import_backup_body	ಸಂಪೂರ್ಣ ಕೀಸ್ಟೋರ್ JSON ಅಂಟಿಸಿ (ghalbol-keystore.json ಎಂದು ಉಳಿಸಿದ ಫೈಲ್). ಅನ್‌ಲಾಕ್ ಪರದೆಯಲ್ಲಿ ನಮೂದಿಸುವ ಅದೇ ಆ್ಯಪ್ ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ.
@@ -222,6 +224,7 @@ msg_app_namespace_required	ಆ್ಯಪ್ ನೇಮ್‌ಸ್ಪೇಸ್ ಅ
 msg_invalid_app_namespace	ಆ್ಯಪ್ ನೇಮ್‌ಸ್ಪೇಸ್ ಅಮಾನ್ಯವಾಗಿದೆ.
 msg_too_many_unlock_attempts	ಹಲವು ಬಾರಿ ಅನ್‌ಲಾಕ್ ಪ್ರಯತ್ನಿಸಲಾಗಿದೆ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
 msg_wrong_password	ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ, ಅಥವಾ ಉಳಿಸಿದ ಡೇಟಾ ಹಾಳಾಗಿದೆ.
+msg_key_other_identity	ಈ ಖಾಸಗಿ ಕೀ ಬೇರೆ ಗುರುತಿಗೆ ಸೇರಿದೆ.
 msg_biometric_not_available	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಲಭ್ಯವಿಲ್ಲ.
 msg_biometric_enabled	ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಆನ್ ಆಗಿದೆ. ಗುರುತು ಪರದೆಯಿಂದ ಅನ್‌ಲಾಕ್ ಮಾಡಬಹುದು.
 msg_identity_deleted	ಈ ಸಾಧನದಿಂದ ಗುರುತು ಅಳಿಸಲಾಗಿದೆ
@@ -233,7 +236,7 @@ msg_backup_paste_too_large	ಅಂಟಿಸಿದ ಬ್ಯಾಕಪ್ {mb} MB �
 msg_paste_keystore_backup	ಕೀಸ್ಟೋರ್ JSON ಬ್ಯಾಕಪ್ ಅಂಟಿಸಿ.
 msg_not_a_backup_json	ಇದು Ghal Bol ಕೀಸ್ಟೋರ್ ಬ್ಯಾಕಪ್ JSON ನಂತೆ ಕಾಣುತ್ತಿಲ್ಲ.
 msg_not_a_backup_file	ಆ ಫೈಲ್ ಕೀಸ್ಟೋರ್ ಬ್ಯಾಕಪ್ JSON ಅಲ್ಲ.
-msg_reveal_key_warning	ಈ ಕೀ ಮತ್ತು ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಇರುವ ಯಾರಾದರೂ ಈ ಗುರುತನ್ನು ನಿಯಂತ್ರಿಸಬಹುದು.
+msg_reveal_key_warning	ಈ ಕೀ ಇರುವ ಯಾರಾದರೂ ಈ ಗುರುತನ್ನು ನಿಯಂತ್ರಿಸಬಹುದು.
 msg_password_changed	ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಗಿದೆ. ಹೊಸ ಬ್ಯಾಕಪ್ ರಫ್ತು ಮಾಡಿ. ಹಳೆಯ ಬ್ಯಾಕಪ್‌ಗಳು ಇನ್ನೂ ಹಳೆಯ ಪಾಸ್‌ವರ್ಡ್ ಬಳಸುತ್ತವೆ.
 msg_enter_current_and_new	ಈಗಿನ ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತು ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.
 msg_passwords_do_not_match	ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತು ದೃಢೀಕರಣ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.

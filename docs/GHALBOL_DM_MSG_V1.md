@@ -64,7 +64,7 @@ Common fields:
 }
 ```
 
-Delivery seal = identity offline seal (`delivery_msg_v1`). Cap: **3 MB** sealed inner (`ATTACH_MAX_SEALED_INNER_BYTES`). Recipient writes `ghalbol/attach/downloads/…` and sets transcript `local_path` — no separate download hop. **Coord is not used.**
+Delivery seal = identity offline seal (`delivery_msg_v1`). Cap: **3 MB** sealed inner (`ATTACH_MAX_SEALED_INNER_BYTES`). Recipient saves the file encrypted ([DESIGN.md](DESIGN.md) § Encrypted storage) and sets transcript `local_path` — no separate download hop. **Coord is not used.**
 
 **LAN oversized only:** native-connect mux `/ghalbol/attach/1.0.0` (`CHANNEL_ATTACH`). Offer inner has `blob_id`, `content_key_b64`, hashes, `expires_at_ms` (no `file_b64`). Recipient fetches ciphertext chunks over the **LAN** session, decrypts, then may send `attachment_complete`. See [ATTACHMENTS_PLAN.md](ATTACHMENTS_PLAN.md).
 
@@ -268,8 +268,8 @@ Poll responses may include **`stores_updated": true`** after `dm_event_handler` 
 
 | Store | Path / key |
 |-------|------------|
-| Contacts | `contacts_v1.json` — keyed by conversation identity (`public_key_hex`) |
-| Chat transcript | `chat_transcript_v1.json` — per conversation; outbound `delivery` + `received_at_ms`; inbound `read_ack_sent` + `received_at_ms` |
+| Contacts | Encrypted ([DESIGN.md](DESIGN.md) § Encrypted storage) — keyed by conversation identity (`public_key_hex`) |
+| Chat transcript | Encrypted — per conversation; outbound `delivery` + `received_at_ms`; inbound `read_ack_sent` + `received_at_ms` |
 | Keystore | App namespace (`com.ghalbol` on Android) |
 
 Transcripts survive app restarts; **network delivery** and **read-ack retries** are owned by the native node (outbox + `pending_read_acks`), with transcript used to re-seed backlog on enter-chat.

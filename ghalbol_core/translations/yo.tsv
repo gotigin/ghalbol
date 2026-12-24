@@ -60,7 +60,7 @@ about	Nípa Ghal Bol
 about_body	Áàpù àtẹ̀jíṣẹ́ tí a fi àṣírí dì láti òpin dé òpin. Ẹ̀rọ kọ̀ọ̀kan ń tọ́jú ìtàn ìjíròrò tirẹ̀.
 no_status	Kò sí ipò tí a ṣètò
 save_backup	Fi àfẹ̀yìntì rẹ pamọ́
-save_backup_body	Fi àfẹ̀yìntì tí a fi àṣírí dì pamọ́ kí o tó lo ìjíròrò. A kò lè gba ìdánimọ̀ yìí padà láìsí rẹ̀ àti ọ̀rọ̀ ìgbaniwọlé áàpù rẹ.
+save_backup_body	Fi àfẹ̀yìntì tí a fi àṣírí dì pamọ́ kí o tó lo ìjíròrò.
 back	Padà
 join_go	Darapọ̀
 add_go	Ṣàfikún olùbásọ̀rọ̀
@@ -73,6 +73,7 @@ change	Yí ọ̀rọ̀ ìgbaniwọlé padà
 save_status	Fi ipò pamọ́
 speaker	Gbohùngbohùn
 speaker_off	Pa gbohùngbohùn
+call_direct	Tààrà
 must_save	Fi àfẹ̀yìntì pamọ́ kí o tó tẹ̀síwájú.
 enter_password	Kọ́kọ́ tẹ ọ̀rọ̀ ìgbaniwọlé áàpù fún àfẹ̀yìntì yìí.
 choose_file	Yan fáìlì àfẹ̀yìntì ibi ìpamọ́ kọ́kọ́rọ́.
@@ -94,6 +95,7 @@ private_key_hex	Kọ́kọ́rọ́ àdáni (hex)
 show	Fihàn
 hide	Má fihàn
 unlock_with_biometrics	Ṣí pẹ̀lú ìka tàbí ojú
+forgot_password	Ṣé o gbàgbé ọ̀rọ̀ ìgbaniwọlé?
 delete_identity	Pa ìdánimọ̀ rẹ́ lórí ẹ̀rọ yìí
 import_keystore_backup	Mú àfẹ̀yìntì ibi ìpamọ́ kọ́kọ́rọ́ wọlé
 import_backup_body	Lẹ JSON ibi ìpamọ́ kọ́kọ́rọ́ ní kíkún (fáìlì tí a fi pamọ́ gẹ́gẹ́ bí ghalbol-keystore.json). Lo ọ̀rọ̀ ìgbaniwọlé áàpù kan náà tí o ń tẹ̀ lójú ìṣísílẹ̀.
@@ -240,6 +242,7 @@ msg_app_namespace_required	A nílò ààyè orúkọ áàpù.
 msg_invalid_app_namespace	Ààyè orúkọ áàpù kò tọ́.
 msg_too_many_unlock_attempts	Ìgbìyànjú ìṣísílẹ̀ ti pọ̀ jù. Gbìyànjú lẹ́ẹ̀kan sí i láìpẹ́.
 msg_wrong_password	Ọ̀rọ̀ ìgbaniwọlé kò tọ́, tàbí dátà tí a fi pamọ́ ti bàjẹ́.
+msg_key_other_identity	Ti ìdánimọ̀ mìíràn ni kọ́kọ́rọ́ àdáni yìí.
 msg_biometric_not_available	Ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú kò sí.
 msg_biometric_enabled	A ti tan ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú. O lè ṣí sílẹ̀ láti ojú ìdánimọ̀.
 msg_identity_deleted	A ti pa ìdánimọ̀ rẹ́ lórí ẹ̀rọ yìí
@@ -251,7 +254,7 @@ msg_backup_paste_too_large	Àfẹ̀yìntì tí a lẹ̀ tóbi ju {mb} MB lọ
 msg_paste_keystore_backup	Lẹ àfẹ̀yìntì JSON ibi ìpamọ́ kọ́kọ́rọ́.
 msg_not_a_backup_json	Èyí kò dàbí àfẹ̀yìntì JSON ibi ìpamọ́ kọ́kọ́rọ́ Ghal Bol.
 msg_not_a_backup_file	Fáìlì yẹn kì í ṣe àfẹ̀yìntì JSON ibi ìpamọ́ kọ́kọ́rọ́.
-msg_reveal_key_warning	Ẹnikẹ́ni tí ó bá ní kọ́kọ́rọ́ yìí àti ọ̀rọ̀ ìgbaniwọlé rẹ lè ṣàkóso ìdánimọ̀ yìí.
+msg_reveal_key_warning	Ẹnikẹ́ni tí ó bá ní kọ́kọ́rọ́ yìí lè ṣàkóso ìdánimọ̀ yìí.
 msg_password_changed	A ti yí ọ̀rọ̀ ìgbaniwọlé padà. Gbé àfẹ̀yìntì tuntun jáde. Àwọn àfẹ̀yìntì àtijọ́ ṣì ń lo ọ̀rọ̀ ìgbaniwọlé àtijọ́.
 msg_enter_current_and_new	Tẹ ọ̀rọ̀ ìgbaniwọlé lọ́wọ́lọ́wọ́ àti tuntun kan.
 msg_passwords_do_not_match	Ọ̀rọ̀ ìgbaniwọlé tuntun àti ìjẹ́rìí kò bára mu.

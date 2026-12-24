@@ -4,6 +4,9 @@ All 113 packs in `ghalbol_core/translations/` were written on 2026-12-19 by Clau
 translator). They pass the format tests (every key, placeholders, nothing left in English), but
 wording has not been read by native speakers. Notes below are the translators' own doubts, per pack.
 
+**Added 2026-12-24, also unread:** `forgot_password` and `msg_key_other_identity` in every pack, and
+`msg_reveal_key_warning` shortened to say that the private key alone is enough.
+
 **Most in need of a native rewrite or full review:** `lep` (Lepcha, Latin transliteration; no
 Lepcha-script font in the app), `trp` (Kokborok), `sat` (Santali), `tcy` (Tulu), `qu` (Quechua),
 `gn` (Guarani), `grt` (Garo), `kha` (Khasi), `xh` (Xhosa), `mni` (Manipuri), `brx` (Bodo).
@@ -26,6 +29,8 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - Khaynjo glossary issues found here were fixed on Khaynjo `main` (ce1d21e; recorded in Khaynjo
   `docs/DEV.md` § Languages): sr, ps, ms, tk, si, trp, and Unlock = Open in bho/awa/mai/kok.
   Still open there: kha "Badien" for Back (needs a Khasi speaker), yo tone marks (full rewrite).
+- 2026-12-24: new word `call_direct` ("Direct": the call goes straight between the two devices) added
+  to every pack by Claude. Not reviewed. `lep`, `grt` and `lus` still say "Direct".
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

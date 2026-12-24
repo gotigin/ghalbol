@@ -239,54 +239,47 @@ mod imp {
         Some(url)
     }
 
-    pub fn view_file(path: &str, mime: &str) -> Result<(), String> {
-        let path = path.to_string();
-        let mime = mime.to_string();
+    pub fn open_file(name: &str, content: &mut [u8]) -> Result<(), String> {
+        let mut opened = false;
         with_context(|env, context| {
-            let uri_class = env.find_class(jni_str!("android/net/Uri"))?;
-            let file_uri = format!("file://{path}");
-            let juri = env.new_string(&file_uri)?;
-            let uri = env
-                .call_static_method(
-                    &uri_class,
-                    jni_str!("parse"),
-                    jni_sig!("(Ljava/lang/String;)Landroid/net/Uri;"),
-                    &[JValue::Object(&juri)],
-                )?
-                .l()?;
-            let intent_class = env.find_class(jni_str!("android/content/Intent"))?;
-            let action = env
-                .get_static_field(
-                    &intent_class,
-                    jni_str!("ACTION_VIEW"),
-                    jni_sig!("Ljava/lang/String;"),
-                )?
-                .l()?;
-            let intent = env.new_object(
-                &intent_class,
-                jni_sig!("(Ljava/lang/String;)V"),
-                &[JValue::Object(&action)],
-            )?;
-            let jmime = env.new_string(&mime)?;
-            env.call_method(
-                &intent,
-                jni_str!("setDataAndType"),
-                jni_sig!("(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;"),
-                &[JValue::Object(&uri), JValue::Object(&jmime)],
-            )?;
-            env.call_method(
-                &intent,
-                jni_str!("addFlags"),
-                jni_sig!("(I)Landroid/content/Intent;"),
-                &[JValue::Int(0x10000000)],
-            )?;
-            env.call_method(
-                context,
-                jni_str!("startActivity"),
-                jni_sig!("(Landroid/content/Intent;)V"),
-                &[JValue::Object(&intent)],
-            )?;
+            let jname = env.new_string(name)?;
+            // SAFETY: Java copies the bytes before the call returns and keeps no reference.
+            let buffer =
+                unsafe { env.new_direct_byte_buffer(content.as_mut_ptr(), content.len()) }?;
+            let answer = env
+                .call_method(
+                    context,
+                    jni_str!("openPrivateFile"),
+                    jni_sig!("(Ljava/lang/String;Ljava/nio/ByteBuffer;)Z"),
+                    &[JValue::Object(&jname), JValue::Object(&buffer)],
+                )
+                .and_then(|v| v.z());
+            // A Java error left pending would stop the app at its next call.
+            if answer.is_err() {
+                env.exception_clear();
+            }
+            opened = answer?;
             Ok(())
+        })?;
+        if opened {
+            Ok(())
+        } else {
+            Err("no app on this device opens this kind of file".into())
+        }
+    }
+
+    pub fn close_opened_file() -> Result<(), String> {
+        with_context(|env, context| {
+            let done = env.call_method(
+                context,
+                jni_str!("closePrivateFile"),
+                jni_sig!("()V"),
+                &[],
+            );
+            if done.is_err() {
+                env.exception_clear();
+            }
+            done.map(|_| ())
         })
     }
 
@@ -882,21 +875,16 @@ pub fn view_intent_url() -> Option<String> {
     imp::view_url()
 }
 
+/// Show a file in another app, from memory.
 #[cfg(target_os = "android")]
-pub fn open_file(path: &str) -> Result<(), String> {
-    let mime = match std::path::Path::new(path)
-        .extension()
-        .and_then(|e| e.to_str())
-        .unwrap_or("")
-    {
-        "png" => "image/png",
-        "jpg" | "jpeg" => "image/jpeg",
-        "pdf" => "application/pdf",
-        "txt" => "text/plain",
-        "opus" | "ogg" => "audio/ogg",
-        _ => "application/octet-stream",
-    };
-    imp::view_file(path, mime)
+pub fn open_file(name: &str, content: &mut [u8]) -> Result<(), String> {
+    imp::open_file(name, content)
+}
+
+/// End the other app's access to the file given to [`open_file`].
+#[cfg(target_os = "android")]
+pub fn close_opened_file() -> Result<(), String> {
+    imp::close_opened_file()
 }
 
 #[cfg(target_os = "android")]
@@ -915,10 +903,9 @@ pub fn read_content_uri(uri: &str, max_bytes: usize) -> Result<(String, Vec<u8>)
     imp::read_content_uri(uri, max_bytes)
 }
 
-/// Copy a local file into MediaStore Downloads (same path as keystore backup).
+/// Write a file into MediaStore Downloads (same path as keystore backup).
 #[cfg(target_os = "android")]
-pub fn save_file_to_downloads(path: &str, display_name: &str) -> Result<String, String> {
-    let bytes = std::fs::read(path).map_err(|e| format!("read attachment: {e}"))?;
+pub fn save_file_to_downloads(bytes: &[u8], display_name: &str) -> Result<String, String> {
     let ext = std::path::Path::new(display_name)
         .extension()
         .and_then(|e| e.to_str())
@@ -933,7 +920,7 @@ pub fn save_file_to_downloads(path: &str, display_name: &str) -> Result<String, 
         "json" => "application/json",
         _ => "application/octet-stream",
     };
-    imp::save_bytes_to_downloads(&bytes, display_name, mime)
+    imp::save_bytes_to_downloads(bytes, display_name, mime)
 }
 
 #[cfg(target_os = "android")]

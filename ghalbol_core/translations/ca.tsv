@@ -56,7 +56,7 @@ about	Quant a Ghal Bol
 about_body	Missatgeria xifrada d'extrem a extrem. Cada dispositiu conserva el seu propi historial.
 no_status	Sense estat
 save_backup	Desa la còpia de seguretat
-save_backup_body	Desa la còpia de seguretat xifrada abans de xatejar. Sense ella i sense la contrasenya de l'aplicació, aquesta identitat no es pot recuperar.
+save_backup_body	Desa la còpia de seguretat xifrada abans de xatejar.
 back	Enrere
 join_go	Uneix-t'hi
 add_go	Afegeix el contacte
@@ -69,6 +69,7 @@ change	Canvia la contrasenya
 save_status	Desa l'estat
 speaker	Altaveu
 speaker_off	Altaveu desactivat
+call_direct	Directe
 must_save	Desa la còpia de seguretat abans de continuar.
 enter_password	Primer introdueix la contrasenya de l'aplicació d'aquesta còpia.
 choose_file	Tria un fitxer de còpia del magatzem de claus.
@@ -88,6 +89,7 @@ private_key_hex	Clau privada (hex)
 show	Mostra
 hide	Amaga
 unlock_with_biometrics	Desbloqueja amb biometria
+forgot_password	Has oblidat la contrasenya?
 delete_identity	Suprimeix la identitat d'aquest dispositiu
 import_keystore_backup	Importa una còpia del magatzem de claus
 import_backup_body	Enganxa el JSON complet del magatzem de claus (el fitxer desat com a ghalbol-keystore.json). Fes servir la mateixa contrasenya de l'aplicació que introdueixes a la pantalla de desbloqueig.
@@ -222,6 +224,7 @@ msg_app_namespace_required	Cal l'espai de noms de l'aplicació.
 msg_invalid_app_namespace	L'espai de noms de l'aplicació no és vàlid.
 msg_too_many_unlock_attempts	Massa intents de desbloqueig. Torna-ho a provar d'aquí a una estona.
 msg_wrong_password	Contrasenya incorrecta, o les dades desades estan malmeses.
+msg_key_other_identity	Aquesta clau privada pertany a una altra identitat.
 msg_biometric_not_available	El desbloqueig biomètric no està disponible.
 msg_biometric_enabled	S'ha activat el desbloqueig biomètric. Pots desbloquejar des de la pantalla d'identitat.
 msg_identity_deleted	S'ha suprimit la identitat d'aquest dispositiu
@@ -233,7 +236,7 @@ msg_backup_paste_too_large	La còpia enganxada supera els {mb} MB
 msg_paste_keystore_backup	Enganxa la còpia JSON del magatzem de claus.
 msg_not_a_backup_json	No sembla una còpia JSON del magatzem de claus de Ghal Bol.
 msg_not_a_backup_file	Aquest fitxer no és una còpia JSON del magatzem de claus.
-msg_reveal_key_warning	Qualsevol persona amb aquesta clau i la teva contrasenya pot controlar aquesta identitat.
+msg_reveal_key_warning	Qualsevol persona amb aquesta clau pot controlar aquesta identitat.
 msg_password_changed	S'ha canviat la contrasenya. Exporta una còpia de seguretat nova. Les còpies antigues continuen fent servir la contrasenya antiga.
 msg_enter_current_and_new	Introdueix la contrasenya actual i una de nova.
 msg_passwords_do_not_match	La contrasenya nova i la confirmació no coincideixen.

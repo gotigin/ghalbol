@@ -153,7 +153,8 @@ Linux debug data: `~/.local/share/com.ghalbol.debug/` (release: `~/.local/share/
 - In-room **only** `ack_read` with **no** `ack_received`.
 - Read-ack **burst/upkeep storms** (retry every poll tick, emit every wire ack to UI, `stores_updated` on no-op patch).
 - **Outbox burst double-send** — `resync_outbox_burst_for_peer` must skip rows sent within `OUTBOX_RESEND_INTERVAL_MS`; backlog/new rows still drain on stream-open.
-- **Dual transcript writers** — opening `chat_transcript_v1.json` outside `dm_transcript_store`.
+- **Dual transcript writers** — opening the chat file outside `dm_transcript_store`.
+- **Unencrypted private data on disk** — anything a person wrote, received or named goes through `local_store` / `local_media` (`docs/DESIGN.md` § Encrypted storage), never `fs::write`.
 - Empty reload that clears the open chat when a merged load returns 0 rows during same-room refresh.
 - Contact trust UI that changes **ack policy**, **foreground order**, or blocks **`ack_received`** for `is_known: false` peers — see DESIGN.md § Contact trust.
 - A second UI stack or out-of-process RPC for the Makepad app.

@@ -56,7 +56,7 @@ about	Ghal Bol সম্পর্কে
 about_body	এন্ড-টু-এন্ড এনক্রিপ্টেড মেসেঞ্জার। প্রতিটি ডিভাইস নিজের কথোপকথন নিজে রাখে।
 no_status	কোনো স্ট্যাটাস নেই
 save_backup	আপনার ব্যাকআপ সেভ করুন
-save_backup_body	চ্যাট শুরুর আগে এনক্রিপ্ট করা ব্যাকআপ সেভ করুন। এটি আর আপনার অ্যাপ পাসওয়ার্ড ছাড়া এই পরিচয় ফেরত পাওয়া যাবে না।
+save_backup_body	চ্যাট শুরুর আগে এনক্রিপ্ট করা ব্যাকআপ সেভ করুন।
 back	ফিরে যান
 join_go	যোগ দিন
 add_go	পরিচিতি যোগ করুন
@@ -69,6 +69,7 @@ change	পাসওয়ার্ড বদলান
 save_status	স্ট্যাটাস সেভ করুন
 speaker	স্পিকার
 speaker_off	স্পিকার বন্ধ
+call_direct	সরাসরি
 must_save	এগোনোর আগে ব্যাকআপ সেভ করুন।
 enter_password	আগে এই ব্যাকআপের অ্যাপ পাসওয়ার্ড দিন।
 choose_file	একটি কী-স্টোর ব্যাকআপ ফাইল বাছুন।
@@ -88,6 +89,7 @@ private_key_hex	প্রাইভেট কী (হেক্স)
 show	দেখান
 hide	লুকান
 unlock_with_biometrics	বায়োমেট্রিক দিয়ে আনলক
+forgot_password	পাসওয়ার্ড ভুলে গেছেন?
 delete_identity	এই ডিভাইস থেকে পরিচয় মুছুন
 import_keystore_backup	কী-স্টোর ব্যাকআপ ইমপোর্ট করুন
 import_backup_body	পুরো কী-স্টোর JSON পেস্ট করুন (যে ফাইলটি ghalbol-keystore.json নামে সেভ হয়েছিল)। আনলক স্ক্রিনে যে অ্যাপ পাসওয়ার্ড দেন, সেটিই দিন।
@@ -222,6 +224,7 @@ msg_app_namespace_required	অ্যাপ নেমস্পেস দিতে
 msg_invalid_app_namespace	অ্যাপ নেমস্পেস সঠিক নয়।
 msg_too_many_unlock_attempts	অনেকবার আনলকের চেষ্টা হয়েছে। একটু পরে আবার চেষ্টা করুন।
 msg_wrong_password	পাসওয়ার্ড ভুল, অথবা সেভ করা ডেটা নষ্ট হয়ে গেছে।
+msg_key_other_identity	এই প্রাইভেট কী অন্য একটি পরিচয়ের।
 msg_biometric_not_available	বায়োমেট্রিক আনলক উপলভ্য নয়।
 msg_biometric_enabled	বায়োমেট্রিক আনলক চালু হয়েছে। পরিচয় স্ক্রিন থেকে আনলক করতে পারবেন।
 msg_identity_deleted	এই ডিভাইস থেকে পরিচয় মুছে ফেলা হয়েছে
@@ -233,7 +236,7 @@ msg_backup_paste_too_large	পেস্ট করা ব্যাকআপ {mb} 
 msg_paste_keystore_backup	কী-স্টোর JSON ব্যাকআপ পেস্ট করুন।
 msg_not_a_backup_json	এটি Ghal Bol কী-স্টোর ব্যাকআপ JSON বলে মনে হচ্ছে না।
 msg_not_a_backup_file	এই ফাইলটি কী-স্টোর ব্যাকআপ JSON নয়।
-msg_reveal_key_warning	এই কী আর আপনার পাসওয়ার্ড যার কাছে থাকবে, সে এই পরিচয় নিয়ন্ত্রণ করতে পারবে।
+msg_reveal_key_warning	এই কী যার কাছে থাকবে, সে এই পরিচয় নিয়ন্ত্রণ করতে পারবে।
 msg_password_changed	পাসওয়ার্ড বদলানো হয়েছে। নতুন ব্যাকআপ এক্সপোর্ট করুন। পুরোনো ব্যাকআপে পুরোনো পাসওয়ার্ডই থাকবে।
 msg_enter_current_and_new	বর্তমান পাসওয়ার্ড আর একটি নতুন পাসওয়ার্ড দিন।
 msg_passwords_do_not_match	নতুন পাসওয়ার্ড আর নিশ্চিতকরণ মিলছে না।

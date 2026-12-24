@@ -60,7 +60,7 @@ about	Sobre o Ghal Bol
 about_body	Mensagens com criptografia de ponta a ponta. Cada dispositivo guarda o próprio histórico.
 no_status	Nenhum status definido
 save_backup	Salve seu backup
-save_backup_body	Salve o backup criptografado antes de conversar. Sem ele e sem a senha do app, esta identidade não pode ser recuperada.
+save_backup_body	Salve o backup criptografado antes de conversar.
 back	Voltar
 join_go	Entrar
 add_go	Adicionar contato
@@ -73,6 +73,7 @@ change	Alterar senha
 save_status	Salvar status
 speaker	Alto-falante
 speaker_off	Alto-falante desligado
+call_direct	Direto
 must_save	Salve o backup antes de continuar.
 enter_password	Primeiro digite a senha do app deste backup.
 choose_file	Escolha um arquivo de backup do cofre de chaves.
@@ -94,6 +95,7 @@ private_key_hex	Chave privada (hex)
 show	Mostrar
 hide	Ocultar
 unlock_with_biometrics	Desbloquear com biometria
+forgot_password	Esqueceu a senha?
 delete_identity	Excluir a identidade deste dispositivo
 import_keystore_backup	Importar backup do cofre de chaves
 import_backup_body	Cole o JSON completo do cofre de chaves (o arquivo salvo como ghalbol-keystore.json). Use a mesma senha do app que você digita na tela de desbloqueio.
@@ -240,6 +242,7 @@ msg_app_namespace_required	O namespace do app é obrigatório.
 msg_invalid_app_namespace	Namespace do app inválido.
 msg_too_many_unlock_attempts	Muitas tentativas de desbloqueio. Tente de novo daqui a pouco.
 msg_wrong_password	Senha incorreta, ou os dados salvos estão danificados.
+msg_key_other_identity	Esta chave privada pertence a outra identidade.
 msg_biometric_not_available	O desbloqueio por biometria não está disponível.
 msg_biometric_enabled	Desbloqueio por biometria ativado. Você pode desbloquear na tela de identidade.
 msg_identity_deleted	Identidade excluída deste dispositivo
@@ -251,7 +254,7 @@ msg_backup_paste_too_large	O backup colado tem mais de {mb} MB
 msg_paste_keystore_backup	Cole o backup JSON do cofre de chaves.
 msg_not_a_backup_json	Isso não parece um backup JSON do cofre de chaves do Ghal Bol.
 msg_not_a_backup_file	Esse arquivo não é um backup JSON do cofre de chaves.
-msg_reveal_key_warning	Quem tiver esta chave e sua senha pode controlar esta identidade.
+msg_reveal_key_warning	Quem tiver esta chave pode controlar esta identidade.
 msg_password_changed	Senha alterada. Exporte um novo backup. Os backups antigos continuam com a senha antiga.
 msg_enter_current_and_new	Digite a senha atual e uma nova senha.
 msg_passwords_do_not_match	A nova senha e a confirmação não coincidem.

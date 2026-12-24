@@ -56,7 +56,7 @@ about	Ghal Bol के बारे म
 about_body	एंड-टू-एंड एन्क्रिप्टेड मैसेंजर। हर डिवाइस अपन गोठ-बात अलगे रखथे।
 no_status	कोनो स्टेटस नइ हे
 save_backup	अपन बैकअप सहेजव
-save_backup_body	चैट ले पहिली एन्क्रिप्टेड बैकअप सहेजव। बैकअप अउ ऐप पासवर्ड बिना ए पहचान फेर नइ मिलय।
+save_backup_body	चैट ले पहिली एन्क्रिप्टेड बैकअप सहेजव।
 back	पाछू
 join_go	जुड़व
 add_go	संपर्क जोड़व
@@ -69,6 +69,7 @@ change	पासवर्ड बदलव
 save_status	स्टेटस सहेजव
 speaker	स्पीकर
 speaker_off	स्पीकर बंद
+call_direct	सीधा
 must_save	आघू बढ़े ले पहिली बैकअप सहेजव।
 enter_password	पहिली ए बैकअप के ऐप पासवर्ड लिखव।
 choose_file	कीस्टोर बैकअप फाइल चुनव।
@@ -88,6 +89,7 @@ private_key_hex	निजी चाबी (हेक्स)
 show	देखावव
 hide	लुकावव
 unlock_with_biometrics	बायोमेट्रिक ले अनलॉक करव
+forgot_password	पासवर्ड भुला गे?
 delete_identity	ए डिवाइस ले पहचान मिटावव
 import_keystore_backup	कीस्टोर बैकअप इंपोर्ट करव
 import_backup_body	पूरा कीस्टोर JSON चिपकावव (जऊन फाइल ghalbol-keystore.json नाव ले सहेजे हे)। उहीच ऐप पासवर्ड लगावव जऊन अनलॉक स्क्रीन म लिखथव।
@@ -222,6 +224,7 @@ msg_app_namespace_required	ऐप नेमस्पेस जरूरी ह�
 msg_invalid_app_namespace	ऐप नेमस्पेस सही नइ हे।
 msg_too_many_unlock_attempts	अनलॉक करे के बहुत कोसिस होगे। थोरिक बेरा बाद फेर आजमावव।
 msg_wrong_password	पासवर्ड गलत हे, या सहेजे डेटा खराब होगे हे।
+msg_key_other_identity	ए निजी चाबी कोनो दूसर पहचान के हे।
 msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नइ हे।
 msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू होगे। तुमन पहचान वाले स्क्रीन ले अनलॉक कर सकथव।
 msg_identity_deleted	पहचान ए डिवाइस ले मिटा दे गिस
@@ -233,7 +236,7 @@ msg_backup_paste_too_large	चिपकाए बैकअप {mb} MB ले ब
 msg_paste_keystore_backup	कीस्टोर JSON बैकअप चिपकावव।
 msg_not_a_backup_json	ए ह Ghal Bol कीस्टोर बैकअप JSON कस नइ लागत हे।
 msg_not_a_backup_file	ए फाइल ह कीस्टोर बैकअप JSON नो हे।
-msg_reveal_key_warning	जेकर तीर ए चाबी अउ तुंहर पासवर्ड होही, ओ ह ए पहचान ला चला सकथे।
+msg_reveal_key_warning	जेकर तीर ए चाबी होही, ओ ह ए पहचान ला चला सकथे।
 msg_password_changed	पासवर्ड बदलगे। नवा बैकअप एक्सपोर्ट करव। जुन्ना बैकअप म अभी घलो जुन्ना पासवर्डे चलही।
 msg_enter_current_and_new	अभी के पासवर्ड अउ नवा पासवर्ड लिखव।
 msg_passwords_do_not_match	नवा पासवर्ड अउ पक्का करे पासवर्ड मेल नइ खावत हे।

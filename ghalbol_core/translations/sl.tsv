@@ -60,7 +60,7 @@ about	O aplikaciji Ghal Bol
 about_body	Sporočilnik s šifriranjem od konca do konca. Vsaka naprava hrani svoj zapis pogovorov.
 no_status	Stanje ni nastavljeno
 save_backup	Shranite varnostno kopijo
-save_backup_body	Pred uporabo klepeta shranite šifrirano varnostno kopijo. Brez nje in gesla aplikacije te identitete ni mogoče obnoviti.
+save_backup_body	Pred uporabo klepeta shranite šifrirano varnostno kopijo.
 back	Nazaj
 join_go	Pridruži se
 add_go	Dodaj stik
@@ -73,6 +73,7 @@ change	Spremeni geslo
 save_status	Shrani stanje
 speaker	Zvočnik
 speaker_off	Zvočnik izklopljen
+call_direct	Neposredno
 must_save	Pred nadaljevanjem shranite varnostno kopijo.
 enter_password	Najprej vnesite geslo aplikacije za to kopijo.
 choose_file	Izberite datoteko varnostne kopije shrambe ključev.
@@ -94,6 +95,7 @@ private_key_hex	Zasebni ključ (hex)
 show	Prikaži
 hide	Skrij
 unlock_with_biometrics	Odkleni z biometrijo
+forgot_password	Ste pozabili geslo?
 delete_identity	Izbriši identiteto iz te naprave
 import_keystore_backup	Uvozi varnostno kopijo shrambe ključev
 import_backup_body	Prilepite celoten JSON shrambe ključev (datoteka, shranjena kot ghalbol-keystore.json). Uporabite isto geslo aplikacije, kot ga vnašate na zaslonu za odklepanje.
@@ -240,6 +242,7 @@ msg_app_namespace_required	Imenski prostor aplikacije je obvezen.
 msg_invalid_app_namespace	Imenski prostor aplikacije ni veljaven.
 msg_too_many_unlock_attempts	Preveč poskusov odklepanja. Poskusite znova čez nekaj trenutkov.
 msg_wrong_password	Napačno geslo ali pa so shranjeni podatki poškodovani.
+msg_key_other_identity	Ta zasebni ključ pripada drugi identiteti.
 msg_biometric_not_available	Biometrično odklepanje ni na voljo.
 msg_biometric_enabled	Biometrično odklepanje je vklopljeno. Odklenete lahko z zaslona identitete.
 msg_identity_deleted	Identiteta je izbrisana iz te naprave
@@ -251,7 +254,7 @@ msg_backup_paste_too_large	Prilepljena varnostna kopija je večja od {mb} MB
 msg_paste_keystore_backup	Prilepite JSON varnostne kopije shrambe ključev.
 msg_not_a_backup_json	To ni videti kot JSON varnostne kopije shrambe ključev za Ghal Bol.
 msg_not_a_backup_file	Ta datoteka ni JSON varnostne kopije shrambe ključev.
-msg_reveal_key_warning	Kdor ima ta ključ in vaše geslo, lahko upravlja to identiteto.
+msg_reveal_key_warning	Kdor ima ta ključ, lahko upravlja to identiteto.
 msg_password_changed	Geslo je spremenjeno. Izvozite novo varnostno kopijo. Starejše kopije še vedno uporabljajo staro geslo.
 msg_enter_current_and_new	Vnesite trenutno in novo geslo.
 msg_passwords_do_not_match	Novo geslo in potrditev se ne ujemata.
