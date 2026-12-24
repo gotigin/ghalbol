@@ -35,6 +35,8 @@ const MOST_SERVER: usize = 24;
 const LANE: usize = 128;
 /// Files received from one person at the same time; the others wait for their turn.
 const MOST_AT_ONCE: usize = 2;
+/// Small files with one person at the same time, in either direction. They are held in memory.
+const MOST_SMALL: usize = 4;
 const TICK: Duration = Duration::from_secs(1);
 /// Without any way for this long, an exchange ends and waits for the next one.
 const NO_WAY: Duration = Duration::from_secs(5);
@@ -63,7 +65,7 @@ pub(crate) struct Progress {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Route {
+pub(super) enum Route {
     Direct,
     SameNetwork,
     Server,
@@ -80,8 +82,8 @@ pub(crate) struct Worker {
 pub(crate) struct Hub {
     /// The session holds the hub.
     session: Weak<SessionState>,
-    worker: Worker,
-    app_namespace: String,
+    pub(super) worker: Worker,
+    pub(super) app_namespace: String,
     peers: Mutex<HashMap<SessionPeer, Arc<Peer>>>,
     progress: Mutex<HashMap<String, Progress>>,
     /// When the chat last showed how far a file is.
@@ -89,7 +91,7 @@ pub(crate) struct Hub {
 }
 
 pub(super) struct Peer {
-    wire: SessionPeer,
+    pub(super) wire: SessionPeer,
     lanes: Mutex<HashMap<Key, Lane>>,
     direct: Mutex<Option<mpsc::Sender<Vec<u8>>>>,
     offered: watch::Sender<Option<Offer>>,
@@ -100,6 +102,8 @@ pub(super) struct Peer {
 }
 
 struct Lane {
+    /// Ends by itself when there is no way; the mailbox has the file too.
+    small: bool,
     say: mpsc::Sender<Say>,
     task: AbortHandle,
 }
@@ -121,7 +125,7 @@ impl Peer {
         }
     }
 
-    fn moved(&self) {
+    pub(super) fn moved(&self) {
         *locked(&self.moved_at) = Some(Instant::now());
     }
 
@@ -164,7 +168,7 @@ impl Hub {
         crate::app_paths::storage_config_for_namespace(&self.app_namespace)
     }
 
-    fn peer(&self, wire: &str) -> Option<Arc<Peer>> {
+    pub(super) fn peer(&self, wire: &str) -> Option<Arc<Peer>> {
         let wire = session_peer_from_identity_wire(wire).ok()?;
         let mut peers = locked(&self.peers);
         Some(Arc::clone(peers.entry(wire.clone()).or_insert_with(|| Arc::new(Peer::new(wire)))))
@@ -265,7 +269,7 @@ impl Hub {
         queue_mux_for_peer(&self.worker.registry.writers, &peer.wire, CHANNEL_ATTACH, message)
     }
 
-    fn route(&self, peer: &Peer) -> Option<Route> {
+    pub(super) fn route(&self, peer: &Peer) -> Option<Route> {
         if peer.direct().is_some() {
             return Some(Route::Direct);
         }
@@ -283,7 +287,7 @@ impl Hub {
     }
 
     /// How much of a file of `size` bytes may be under way now; `None`: nothing.
-    fn limits(&self, peer: &Peer, size: u64) -> Option<Limits> {
+    pub(super) fn limits(&self, peer: &Peer, size: u64) -> Option<Limits> {
         if self.is_shut_out(peer) {
             return None;
         }
@@ -318,7 +322,7 @@ impl Hub {
         }
     }
 
-    async fn until_no_way(&self, peer: &Peer) {
+    pub(super) async fn until_no_way(&self, peer: &Peer) {
         let mut last = Instant::now();
         while last.elapsed() < NO_WAY {
             if self.route(peer).is_some() {
@@ -353,6 +357,10 @@ impl Hub {
                 peer.offered.send_replace(Some(offer));
                 self.wake(&peer.wire);
             }
+            return None;
+        }
+        if let Say::Small { size, head } = say {
+            super::small::offered(self, peer, key, size, head);
             return None;
         }
         if let Some(lane) = locked(&peer.lanes).get(&key).map(|lane| lane.say.clone()) {
@@ -484,12 +492,41 @@ impl Hub {
             locked(&to.lanes).remove(&entry.key());
             hub.ended(&to, &entry, result);
         });
-        lanes.insert(key, Lane { say: say.clone(), task: task.abort_handle() });
+        lanes.insert(key, Lane { small: false, say: say.clone(), task: task.abort_handle() });
         drop(lanes);
         peer.moved();
         // `keep` also keeps the device awake.
         self.wake(&peer.wire);
         say
+    }
+
+    /// Run `work` for a small file on its own lane. `false`: there is one, or too many.
+    pub(super) fn start_small<F: Future<Output = ()> + Send + 'static>(
+        self: &Arc<Self>,
+        peer: &Arc<Peer>,
+        key: Key,
+        size: u64,
+        work: impl FnOnce(Way) -> F,
+    ) -> bool {
+        let mut lanes = locked(&peer.lanes);
+        if lanes.contains_key(&key) || lanes.values().filter(|l| l.small).count() >= MOST_SMALL || self.is_shut_out(peer) {
+            return false;
+        }
+        let (say, incoming) = mpsc::channel(LANE);
+        let (out, messages) = mpsc::channel(4);
+        let runtime = &self.worker.runtime;
+        runtime.spawn(Arc::clone(self).carry(Arc::clone(peer), size, messages));
+        let (work, to) = (work(Way { out, incoming }), Arc::clone(peer));
+        // As in `start`: it cannot end before its lane is there.
+        let task = runtime.spawn(async move {
+            work.await;
+            locked(&to.lanes).remove(&key);
+        });
+        lanes.insert(key, Lane { small: true, say, task: task.abort_handle() });
+        drop(lanes);
+        peer.moved();
+        self.wake(&peer.wire);
+        true
     }
 
     async fn exchange(self: &Arc<Self>, peer: &Arc<Peer>, entry: &Entry, mut way: Way) -> Result<(), Stopped> {
@@ -566,7 +603,7 @@ impl Hub {
     // --- reaching the other device ---
 
     /// Nothing comes from them or goes to them.
-    fn is_shut_out(&self, peer: &Peer) -> bool {
+    pub(super) fn is_shut_out(&self, peer: &Peer) -> bool {
         crate::contacts_v1::is_shut_out(&self.app_namespace, &peer.wire)
     }
 
@@ -614,7 +651,9 @@ impl Hub {
                 crate::dm_transcript_store::bump_transcript_revision(&self.app_namespace, &peer.wire);
                 shown_without = without;
             }
-            let busy = !locked(&peer.lanes).is_empty();
+            // A small file does not open a way, and stops when its own is gone.
+            let way = self.route(&peer).is_some();
+            let busy = locked(&peer.lanes).values().any(|lane| way || !lane.small);
             if waiting.is_empty() && !busy {
                 // The other side may still have something, and a next file may follow.
                 if idle_since.get_or_insert_with(Instant::now).elapsed() > READY_AGAIN {
@@ -645,7 +684,7 @@ impl Hub {
                             let _ = self.send_on_session(&peer, Say::Ready.pack(entry.key()));
                         }
                     } else if self.limits(&peer, entry.size).is_some()
-                        && locked(&peer.lanes).len() < MOST_AT_ONCE
+                        && locked(&peer.lanes).values().filter(|l| !l.small).count() < MOST_AT_ONCE
                     {
                         self.start(&peer, entry);
                     }
@@ -839,6 +878,54 @@ mod tests {
         let to = offer(&iso, &a, &b, "m2");
         until("finished", || list::get(&b.cfg, "m2").is_none()).await;
         assert!(local_media::read(&b.cfg, &to).unwrap() == content());
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_small_file_comes_directly_and_once_and_never_through_the_server() {
+        for hidden in [false, true] {
+            let iso = Isolate::new();
+            let (a, b) = (device("dev.files.a"), device("dev.files.b"));
+            friends(&a, &b);
+            crate::host::set_hide_address(&a.hub.app_namespace, hidden).unwrap();
+            connect(&a, &b).await;
+            let ns = &b.hub.app_namespace;
+            crate::dm_event_handler::set_p2p_handler_context(ns);
+            let from = iso.dir.path().join("note.txt");
+            let text = vec![b'x'; 700_001];
+            std::fs::write(&from, &text).unwrap();
+            let file = crate::attach_v1::pack_attachment_for_mailbox(&from, "note.txt", "text/plain").unwrap();
+            let (a_wire, b_wire) = (a.id.identity_wire(), b.id.identity_wire());
+            let rows = || crate::dm_transcript_store::load_merged(ns, &[a_wire.clone()], None).unwrap();
+            let id = crate::connect::types::new_msg_id_for_ffi();
+            let ahead = super::super::small::send(Arc::clone(&a.hub), b_wire.clone(), id.clone(), file.clone(), 5).unwrap();
+            let there = tokio::task::spawn_blocking(move || ahead.is_there()).await.unwrap();
+            assert_eq!(there, !hidden);
+            if hidden {
+                assert!(rows().is_empty());
+                crate::dm_event_handler::clear_p2p_handler_context();
+                continue;
+            }
+            until("over for both", || {
+                [(&a, &b_wire), (&b, &a_wire)].iter().all(|(d, peer)| locked(&d.hub.peer(peer).unwrap().lanes).is_empty())
+            })
+            .await;
+            let kept = rows()[0].local_path.clone().unwrap();
+            assert!(local_media::read(&b.cfg, &kept).unwrap() == text);
+            assert!(rows()[0].proof.is_some());
+            // Then the mailbox brings the message, with the file or without, also after it was
+            // deleted here.
+            let again = || {
+                crate::delivery_runtime::keep_attachment(&id, &a_wire, &file, Some(&text), None, None).unwrap();
+                crate::delivery_runtime::keep_attachment(&id, &a_wire, &file.without_content(), None, None, None).unwrap();
+                assert!(list::all(&b.cfg).unwrap().is_empty());
+            };
+            again();
+            assert_eq!(rows().len(), 1);
+            crate::dm_transcript_store::hide_message(ns, &a_wire, &id).unwrap();
+            again();
+            assert!(local_media::len(&b.cfg, &kept).is_none());
+            crate::dm_event_handler::clear_p2p_handler_context();
+        }
     }
 
     /// On a session, and on a direct path, that are older than the block.

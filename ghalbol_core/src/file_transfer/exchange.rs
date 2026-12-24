@@ -106,7 +106,7 @@ pub(crate) async fn send(
                     }
                     Say::Pause => return Err(Stopped::Paused),
                     Say::Gone => return Err(Stopped::Gone),
-                    Say::Piece { .. } | Say::Ready | Say::Path(_) => {}
+                    Say::Piece { .. } | Say::Ready | Say::Path(_) | Say::Small { .. } => {}
                 }
             }
             _ = look.tick() => {
@@ -182,7 +182,8 @@ pub(crate) async fn receive(
                 }
             }
             // One that was under way when we asked again.
-            Say::Piece { .. } | Say::Want { .. } | Say::Got { .. } | Say::Done | Say::Ready | Say::Path(_) => {}
+            Say::Piece { .. } | Say::Want { .. } | Say::Got { .. } | Say::Done | Say::Ready | Say::Path(_)
+            | Say::Small { .. } => {}
             Say::Pause => return Err(Stopped::Paused),
             Say::Gone => return Err(Stopped::Gone),
         }
