@@ -2,6 +2,7 @@
 //!
 //! Presence and endpoint discovery only — no chat transcripts or message payloads.
 
+use axum::serve::ListenerExt;
 use ghalbol_coord::{AppState, ServerConfig, app};
 use std::net::{IpAddr, SocketAddr};
 use std::sync::Arc;
@@ -27,8 +28,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let state_shutdown = Arc::clone(&state);
     let purge = spawn_purge_task(Arc::clone(&state), Arc::clone(&shutdown));
     let bridge_sweep = spawn_bridge_sweep_task(Arc::clone(&state), Arc::clone(&shutdown));
+    let addr_service = ghalbol_coord::addr::spawn(&config.addr_ports, state.bridge.relay());
     let app = app(state);
-    let addr_service = ghalbol_coord::addr::spawn(&config.addr_ports);
 
     let counterpart = bind_counterpart_listener(config.listen).await;
 
@@ -75,6 +76,10 @@ fn spawn_http_server(
     shutdown: Arc<Notify>,
 ) -> JoinHandle<()> {
     tokio::spawn(async move {
+        // Bridged calls send many small packets, and each should leave at once.
+        let listener = listener.tap_io(|tcp| {
+            let _ = tcp.set_nodelay(true);
+        });
         let serve = axum::serve(listener, app).with_graceful_shutdown(async move {
             shutdown.notified().await;
             tokio::time::sleep(Duration::from_secs(3)).await;

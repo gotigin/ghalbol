@@ -6,9 +6,12 @@
 //! An answer is shorter than its question, so this cannot be used to flood someone else.
 
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
+use std::sync::Arc;
 
 use tokio::net::UdpSocket;
 use tokio::task::JoinHandle;
+
+use crate::relay::{Action, Relay};
 
 /// Question: magic, 16 random bytes, padding.
 pub const REQUEST_LEN: usize = 48;
@@ -39,6 +42,9 @@ pub fn reply(packet: &[u8], from: SocketAddr) -> Option<[u8; REPLY_LEN]> {
     Some(out)
 }
 
+/// Room for the packets of several calls that arrive together.
+const SOCKET_BUFFER: usize = 1024 * 1024;
+
 /// One socket for IPv4 and IPv6; IPv4 only where the system has no IPv6.
 fn bind(port: u16) -> std::io::Result<UdpSocket> {
     use socket2::{Domain, Protocol, Socket, Type};
@@ -49,19 +55,23 @@ fn bind(port: u16) -> std::io::Result<UdpSocket> {
         Ok(s.into())
     };
     let socket = dual().or_else(|_| std::net::UdpSocket::bind((Ipv4Addr::UNSPECIFIED, port)))?;
+    let _ = socket2::SockRef::from(&socket).set_recv_buffer_size(SOCKET_BUFFER);
+    let _ = socket2::SockRef::from(&socket).set_send_buffer_size(SOCKET_BUFFER);
     socket.set_nonblocking(true)?;
     UdpSocket::from_std(socket)
 }
 
 /// Answer on each port. A port that cannot be opened is reported, and the server runs on: calls
 /// then only lose this way of finding a direct path.
-pub fn spawn(ports: &[u16]) -> Vec<JoinHandle<()>> {
+///
+/// The first port also carries the media of bridged calls ([`crate::relay`]).
+pub fn spawn(ports: &[u16], relay: &Arc<Relay>) -> Vec<JoinHandle<()>> {
     let mut tasks = Vec::new();
     for &port in ports {
         match bind(port) {
             Ok(socket) => {
                 tracing::info!(port, "address service listening (udp)");
-                tasks.push(tokio::spawn(serve(socket)));
+                tasks.push(tokio::spawn(serve(socket, Arc::clone(relay))));
             }
             Err(e) => tracing::warn!(port, error = %e, "address service: udp bind failed"),
         }
@@ -69,14 +79,28 @@ pub fn spawn(ports: &[u16]) -> Vec<JoinHandle<()>> {
     tasks
 }
 
-async fn serve(socket: UdpSocket) {
-    let mut buf = [0u8; REQUEST_LEN + 1];
+/// Larger packets do not come from an app, and the system would cut them.
+const MAX_PACKET: usize = 2_047;
+
+async fn serve(socket: UdpSocket, relay: Arc<Relay>) {
+    let mut buf = [0u8; MAX_PACKET + 1];
     loop {
         match socket.recv_from(&mut buf).await {
+            Ok((n, _)) if n > MAX_PACKET => {}
             Ok((n, from)) => {
                 if let Some(out) = reply(&buf[..n], from) {
                     // Never wait for one client; a lost answer is asked for again.
                     let _ = socket.try_send_to(&out, from);
+                    continue;
+                }
+                match relay.on_packet(&buf[..n], from) {
+                    Action::Drop => {}
+                    Action::Reply(out) => {
+                        let _ = socket.try_send_to(&out, from);
+                    }
+                    Action::Forward(to) => {
+                        let _ = socket.try_send_to(&buf[..n], to);
+                    }
                 }
             }
             // An earlier answer bounced back.
@@ -119,13 +143,45 @@ mod tests {
     async fn answers_over_the_network() {
         let server = bind(0).unwrap();
         let port = server.local_addr().unwrap().port();
-        let task = tokio::spawn(serve(server));
+        let task = tokio::spawn(serve(server, Arc::default()));
         let client = UdpSocket::bind("127.0.0.1:0").await.unwrap();
         client.send_to(&question(0), ("127.0.0.1", port)).await.unwrap();
         let mut buf = [0u8; 64];
         let n = client.recv(&mut buf).await.unwrap();
         let port_back = u16::from_be_bytes([buf[24], buf[25]]);
         assert_eq!((n, port_back), (REPLY_LEN, client.local_addr().unwrap().port()));
+        task.abort();
+    }
+
+    /// The real server between two sockets: what fits goes through whole, the rest not at all.
+    #[tokio::test]
+    async fn relays_whole_packets_only() {
+        let server = bind(0).unwrap();
+        let port = server.local_addr().unwrap().port();
+        let relay = Arc::new(Relay::default());
+        let _place = relay.open(["aa", "bb"], 0);
+        let task = tokio::spawn(serve(server, Arc::clone(&relay)));
+        let (a, b) = (
+            UdpSocket::bind("127.0.0.1:0").await.unwrap(),
+            UdpSocket::bind("127.0.0.1:0").await.unwrap(),
+        );
+        for (socket, token) in [(&a, "aa"), (&b, "bb")] {
+            socket.connect(("127.0.0.1", port)).await.unwrap();
+            let mut cookie = [0u8; 16];
+            let mut answer = [0u8; 64];
+            for number in 1..=2 {
+                socket.send(&crate::relay::tests::request(token, number, &cookie)).await.unwrap();
+                socket.recv(&mut answer).await.unwrap();
+                cookie.copy_from_slice(&answer[17..33]);
+            }
+            assert_eq!(answer[8], 1);
+        }
+        for size in [MAX_PACKET + 1, 9_000, MAX_PACKET, 1] {
+            a.send(&vec![7; size]).await.unwrap();
+        }
+        let mut buf = [0u8; 10_000];
+        assert_eq!(b.recv(&mut buf).await.unwrap(), MAX_PACKET);
+        assert_eq!(b.recv(&mut buf).await.unwrap(), 1);
         task.abort();
     }
 }

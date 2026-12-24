@@ -18,6 +18,7 @@ use crate::bridge_auth::verify_bridge_request_signature;
 use crate::error::{ApiResult, ServerError};
 use crate::identity::{check_identity_param_len, normalize_identity_wire};
 use crate::json_extract::ApiJson;
+use crate::relay::{Relay, RelayPlace};
 use crate::routes::RouteState;
 
 #[derive(Clone)]
@@ -30,6 +31,8 @@ pub struct BridgeRegistry {
     max_bytes: u64,
     max_per_peer: usize,
     idle_secs: u64,
+    /// Media of paired bridges over UDP.
+    relay: Arc<Relay>,
 }
 
 struct BridgeInner {
@@ -61,6 +64,8 @@ struct ActiveBridge {
     /// True once both sockets have joined — after that, a missing peer tx means hangup.
     was_paired: bool,
     notify: Arc<Notify>,
+    /// Set once paired.
+    relay: Option<RelayPlace>,
 }
 
 impl BridgeRegistry {
@@ -97,7 +102,12 @@ impl BridgeRegistry {
             max_bytes,
             max_per_peer,
             idle_secs,
+            relay: Arc::default(),
         }
+    }
+
+    pub fn relay(&self) -> &Arc<Relay> {
+        &self.relay
     }
 
     fn pending_ttl(&self) -> Duration {
@@ -279,12 +289,13 @@ const MAX_CONNECT_ID_LEN: usize = 64;
 const MAX_CONNECT_TOKEN_LEN: usize = 128;
 /// Per-leg outbound queue while the WebSocket sender is slower than the peer.
 const MAX_RELAY_OUTBOUND_FRAMES: usize = 64;
+/// A side that takes nothing for this long is gone.
+const MAX_FORWARD_WAIT: Duration = Duration::from_secs(20);
 
-fn try_forward_to_peer(
-    peer_tx: &tokio::sync::mpsc::Sender<Vec<u8>>,
-    data: &[u8],
-) -> Result<(), tokio::sync::mpsc::error::TrySendError<Vec<u8>>> {
-    peer_tx.try_send(data.to_vec())
+/// Hand one frame to the other leg. While that leg is slow nothing more is read from the sender,
+/// whose app then notices and sends less. False when the other leg is gone.
+async fn forward_to_peer(peer_tx: &tokio::sync::mpsc::Sender<Vec<u8>>, data: &[u8]) -> bool {
+    peer_tx.send_timeout(data.to_vec(), MAX_FORWARD_WAIT).await.is_ok()
 }
 
 fn tokens_equal(a: &str, b: &str) -> bool {
@@ -373,6 +384,9 @@ pub struct BridgeRequestResponse {
     pub bridge_id: String,
     pub token: String,
     pub connect_url: String,
+    /// UDP port for the media of this bridge ([`crate::relay`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub relay_udp_port: Option<u16>,
 }
 
 #[derive(Deserialize)]
@@ -388,6 +402,9 @@ pub struct BridgePendingItem {
     pub caller_identity_wire: String,
     pub token: String,
     pub connect_url: String,
+    /// UDP port for the media of this bridge ([`crate::relay`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub relay_udp_port: Option<u16>,
 }
 
 #[derive(Serialize)]
@@ -434,6 +451,7 @@ pub async fn post_bridge_request(
         bridge_id,
         token: caller_token,
         connect_url,
+        relay_udp_port: state.app.config.relay_udp_port(),
     }))
 }
 
@@ -485,6 +503,7 @@ pub async fn get_bridge_pending(
             caller_identity_wire: b.caller_wire.clone(),
             token: b.callee_token.clone(),
             connect_url: connect_url.clone(),
+            relay_udp_port: state.app.config.relay_udp_port(),
         })
         .collect();
     Ok(axum::Json(BridgePendingResponse { pending }))
@@ -562,6 +581,7 @@ async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: Br
                     bytes_relayed: 0,
                     was_paired: false,
                     notify: Arc::clone(&notify),
+                    relay: None,
                 });
             if role == "caller" {
                 if active.caller_tx.is_some() {
@@ -578,6 +598,10 @@ async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: Br
             let paired = active.caller_tx.is_some() && active.callee_tx.is_some();
             if paired {
                 active.was_paired = true;
+                active.relay = registry.relay.open(
+                    [&pending.caller_token, &pending.callee_token],
+                    registry.max_bytes,
+                );
             }
             // Buffered frames waiting for *this* role (sent by the other side early).
             let flush = if role == "caller" {
@@ -639,7 +663,10 @@ async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: Br
                             if let Some(a) = g.active.get_mut(&bridge_id) {
                                 let len = data.len() as u64;
                                 a.bytes_relayed = a.bytes_relayed.saturating_add(len);
-                                if registry.max_bytes > 0 && a.bytes_relayed > registry.max_bytes {
+                                let over = registry.max_bytes > 0
+                                    && (a.bytes_relayed > registry.max_bytes
+                                        || a.relay.as_ref().is_some_and(|r| !r.count(len)));
+                                if over {
                                     None // signal over budget
                                 } else if role == "caller" {
                                     if let Some(peer) = a.callee_tx.clone() {
@@ -667,14 +694,19 @@ async fn handle_bridge_socket(socket: WebSocket, registry: BridgeRegistry, q: Br
                         match forward {
                             None => break,
                             Some(Ok(peer_tx)) => {
-                                if try_forward_to_peer(&peer_tx, &data).is_err() {
+                                let forwarded = tokio::select! {
+                                    ok = forward_to_peer(&peer_tx, &data) => ok,
+                                    _ = cancel.notified() => break,
+                                };
+                                if !forwarded {
                                     tracing::warn!(
                                         bridge_id = %bridge_id,
                                         role = %role,
-                                        "bridge relay backpressure — closing leg"
+                                        "bridge peer takes nothing — closing leg"
                                     );
                                     break;
                                 }
+                                last_activity = Instant::now();
                             }
                             Some(Err(())) => {}
                         }
@@ -765,6 +797,7 @@ mod tests {
             max_bytes: 0,
             max_per_peer,
             idle_secs: 120,
+            relay: Arc::default(),
         }
     }
 
@@ -878,6 +911,7 @@ mod tests {
                     bytes_relayed: 0,
                     was_paired: false,
                     notify: Arc::new(Notify::new()),
+                    relay: None,
                 },
             );
             g.pending.get_mut(&replaced).unwrap().expires = Instant::now() - Duration::from_secs(1);
@@ -916,6 +950,7 @@ mod tests {
             bytes_relayed: 0,
             was_paired: false,
             notify: Arc::new(Notify::new()),
+            relay: None,
         }
     }
 
@@ -978,6 +1013,7 @@ mod tests {
                     bytes_relayed: 0,
                     was_paired: true,
                     notify: Arc::clone(&notify),
+                    relay: None,
                 },
             );
             g.pending.remove(&bridge_id);
@@ -1040,11 +1076,19 @@ mod tests {
         assert!(g.pending.len() >= 48);
     }
 
-    #[test]
-    fn relay_queue_blocks_when_peer_outbound_is_full() {
-        let (tx, _rx) = tokio::sync::mpsc::channel(1);
-        assert!(try_forward_to_peer(&tx, &[1]).is_ok());
-        assert!(try_forward_to_peer(&tx, &[2]).is_err());
+    #[tokio::test(start_paused = true)]
+    async fn a_full_queue_makes_the_sender_wait() {
+        let (tx, mut rx) = tokio::sync::mpsc::channel(1);
+        assert!(forward_to_peer(&tx, &[1]).await);
+        let waiting = tokio::spawn({
+            let tx = tx.clone();
+            async move { forward_to_peer(&tx, &[2]).await }
+        });
+        tokio::time::sleep(Duration::from_secs(5)).await;
+        assert!(!waiting.is_finished());
+        assert_eq!(rx.recv().await, Some(vec![1]));
+        assert!(waiting.await.unwrap());
+        assert!(!forward_to_peer(&tx, &[3]).await, "nothing taken for too long");
     }
 
     #[tokio::test]
@@ -1105,6 +1149,7 @@ mod tests {
                     bytes_relayed: 0,
                     was_paired: false,
                     notify: Arc::clone(&notify),
+                    relay: None,
                 },
             );
         }
@@ -1157,6 +1202,7 @@ mod tests {
                     bytes_relayed: 0,
                     was_paired: false,
                     notify: Arc::clone(&notify),
+                    relay: None,
                 },
             );
             g.pending.get_mut(&chained_id).unwrap().expires =
@@ -1172,11 +1218,10 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn paired_relay_backpressure_frees_both_peers() {
+    async fn a_leaving_side_frees_both_peers() {
         let reg = registry_for_test(4, 90);
         let notify = Arc::new(Notify::new());
         let (caller_leg_tx, _caller_leg_rx) = tokio::sync::mpsc::channel(1);
-        let caller_forward = caller_leg_tx.clone();
         let (callee_leg_tx, _callee_leg_rx) = tokio::sync::mpsc::channel(MAX_RELAY_OUTBOUND_FRAMES);
         let bridge_id = "bp".to_string();
         {
@@ -1194,14 +1239,12 @@ mod tests {
                     bytes_relayed: 0,
                     was_paired: true,
                     notify: Arc::clone(&notify),
+                    relay: None,
                 },
             );
         }
         assert_eq!(reg.count_for_peer("caller").await, 1);
         assert_eq!(reg.count_for_peer("callee").await, 1);
-
-        assert!(try_forward_to_peer(&caller_forward, &[1]).is_ok());
-        assert!(try_forward_to_peer(&caller_forward, &[2]).is_err());
 
         let wait = notify.notified();
         {
