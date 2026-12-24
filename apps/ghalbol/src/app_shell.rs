@@ -223,6 +223,7 @@ impl App {
         self.ui.widget(cx, ids!(call_view)).set_visible(cx, screen == "call");
         self.call_view_visible = screen == "call";
         if screen == "hub" {
+            self.leave_secret_fields(cx);
             self.set_hub_tab(cx, self.hub_tab);
         }
         // Only the screen that just became visible — redrawing all four roots
@@ -1540,6 +1541,23 @@ impl App {
     pub(crate) fn set_chat_notice(&mut self, msg: String, is_error: bool) {
         self.chat_notice = crate::chat_helpers::clamp_ui_display_line(&msg);
         self.chat_notice_error = is_error;
+    }
+
+    /// The password and private key fields are off screen: none keeps the keyboard, and the phone
+    /// stops treating the app as one that shows a password.
+    fn leave_secret_fields(&mut self, cx: &mut Cx) {
+        for id in [
+            ids!(password_input),
+            ids!(secret_input),
+            ids!(paste_input),
+            ids!(pk_input),
+            ids!(alias_input),
+        ] {
+            if cx.has_key_focus(self.ui.text_input(cx, id).area()) {
+                cx.set_key_focus(Area::Empty);
+            }
+        }
+        host::leave_secret_fields();
     }
 
     pub(crate) fn release_composer_key_focus(&mut self, cx: &mut Cx) {

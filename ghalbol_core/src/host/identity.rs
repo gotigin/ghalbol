@@ -294,6 +294,15 @@ pub fn take_view_invite() -> Option<String> {
     }
 }
 
+/// No password or private key field is on screen any more. Android keeps the last text field's
+/// settings after the keyboard is gone, so it has to be told.
+pub fn leave_secret_fields() {
+    #[cfg(target_os = "android")]
+    if let Err(e) = crate::android_biometric::leave_secret_fields() {
+        crate::flow_log::warn("Storage", format!("password field not left: {e}"));
+    }
+}
+
 /// Identity algorithm of the unlocked session (`secp256k1`, `ed25519`, …).
 pub fn unlocked_algorithm() -> Option<String> {
     crate::session_runtime::unlocked_identity_clone()

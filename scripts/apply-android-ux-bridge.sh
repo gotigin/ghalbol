@@ -116,4 +116,22 @@ if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'GhalbolBiometricHelper.java' "$COMPILE_
   echo "  registered Ghalbol biometric + boot Java"
 fi
 
+# leaveSecretField: one half in MakepadSurface (its fields are private), one in the activity
+if ! grep -qF 'leaveSecretField' "$JAVA"; then
+  if grep -qF '    // Configure keyboard settings - called from Rust before showing keyboard' "$JAVA" \
+    && grep -qF '    public void onBackPressed()' "$JAVA"; then
+    awk -v surface="$PATCHES/MakepadSurface-leave-secret-field.java" -v activity="$PATCHES/MakepadActivity-leave-secret-field.java" '
+      index($0, "    // Configure keyboard settings - called from Rust") == 1 && !s { while ((getline l < surface) > 0) print l; s = 1 }
+      { print }
+      /^        MakepadNative\.onBackPressed\(\);$/ { armed = 1; next }
+      armed && /^    }$/ { while ((getline l < activity) > 0) print l; armed = 0 }
+    ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
+    echo "  injected leaveSecretField"
+  else
+    echo "  warn: leaveSecretField anchors missing" >&2
+  fi
+else
+  echo "  leaveSecretField already present"
+fi
+
 echo "Ghalbol Android UX bridge done."
