@@ -166,6 +166,17 @@ mod tests {
             }
             host::set_blocked(NS, &friend.identity_wire(), false).unwrap();
             assert!(connects(&ours, &friend, false, false).await, "unblocked, bridge");
+            let registry = PeerSessionRegistry::new(ours.identity_wire());
+            let state = SessionState::new(ours.clone(), &[], Some(NS.into())).unwrap();
+            for (n, id) in [&friend, &new_identity()].into_iter().enumerate() {
+                registry.register_session(id.identity_wire(), true, n == 0, Default::default());
+            }
+            let mut blocked = Vec::new();
+            for (block, open) in [(false, 2), (true, 2), (true, 1)] {
+                host::set_blocked(NS, &friend.identity_wire(), block).unwrap();
+                crate::connect::worker::close_blocked_sessions(&state, &registry, &mut blocked);
+                assert_eq!(registry.session_peers().len(), open);
+            }
         })
         .await
         .unwrap();
