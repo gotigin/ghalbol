@@ -429,3 +429,9 @@ copy_new_account	नवीन खात्याने सुरुवात क
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol सुरू आहे — तुम्हाला संदेश आणि कॉल मिळू शकतात
+
+# ——— First start ———
+first_start_note	ॲप तयार होत आहे. हे फक्त इन्स्टॉल किंवा अपडेट केल्यानंतरच लागते.
+
+# ——— Call without a microphone ———
+call_not_heard	समोरच्या व्यक्तीला तुमचा आवाज ऐकू येत नाही. मायक्रोफोनला परवानगी देण्यासाठी टॅप करा.

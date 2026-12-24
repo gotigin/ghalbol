@@ -429,3 +429,9 @@ copy_new_account	Start med en ny konto
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol er tændt — du kan modtage beskeder og opkald
+
+# ——— First start ———
+first_start_note	Appen gøres klar. Det er kun nødvendigt efter installation eller opdatering.
+
+# ——— Call without a microphone ———
+call_not_heard	Den anden person kan ikke høre dig. Tryk for at tillade mikrofonen.

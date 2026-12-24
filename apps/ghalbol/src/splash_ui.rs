@@ -21,6 +21,9 @@ script_mod! {
                 window.title: "Ghal Bol"
                 // Match Android launch chrome — avoid a long black GL clear before first paint.
                 pass +: {clear_color: #EEF2F8}
+                // Drawn only by Makepad without a window system. Its real program takes an old
+                // tablet 11 seconds to compile, while the first screen waits.
+                draw_cursor +: {pixel: fn() {return vec4(0.0, 0.0, 0.0, 0.0)}}
                 // Makepad dark theme draws caption glyphs with color_label_inner (near-white)
                 // on a transparent caption bar. Our clear is #EEF2F8, so min/max/close vanish
                 // under Wayland custom chrome. Force light bar + dark glyphs.
@@ -1784,6 +1787,25 @@ script_mod! {
                                         bottom: (mod.widgets.SAFE_INSET_PAD_BOTTOM + 14)
                                         left: (mod.widgets.SAFE_INSET_PAD_LEFT + 8)
                                         right: (mod.widgets.SAFE_INSET_PAD_RIGHT + 8)
+                                    }
+                                    call_not_heard_button := Button{
+                                        visible: false
+                                        width: Fill{max: 460}
+                                        height: Fit
+                                        flow: Right{wrap: true}
+                                        margin: Inset{left: 4. right: 4. top: 0. bottom: 12.}
+                                        padding: Inset{left: 14. right: 14. top: 12. bottom: 12.}
+                                        label_walk: Walk{width: Fill, height: Fit}
+                                        grab_key_focus: false
+                                        reset_hover_on_click: true
+                                        draw_text.color: #1B1B1B
+                                        draw_text.color_hover: #1B1B1B
+                                        draw_text.color_down: #1B1B1B
+                                        draw_text.text_style.font_size: 11
+                                        draw_bg.border_radius: 10.0
+                                        draw_bg.color: #FFD166
+                                        draw_bg.color_hover: #FFD166
+                                        draw_bg.color_down: #E5B94F
                                     }
                                     // Equal columns: every button fits the narrowest phone, and
                                     // End call keeps its place.

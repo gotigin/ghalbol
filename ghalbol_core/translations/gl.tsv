@@ -429,3 +429,9 @@ copy_new_account	Empezar cunha conta nova
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol está activo: podes recibir mensaxes e chamadas
+
+# ——— First start ———
+first_start_note	Preparando a aplicación. Isto só fai falta despois de instalala ou actualizala.
+
+# ——— Call without a microphone ———
+call_not_heard	A outra persoa non te oe. Toca para permitir o micrófono.

@@ -407,3 +407,9 @@ copy_new_account	Comença amb un compte nou
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol està actiu — pots rebre missatges i trucades
+
+# ——— First start ———
+first_start_note	S'està preparant l'aplicació. Això només cal després d'instal·lar-la o actualitzar-la.
+
+# ——— Call without a microphone ———
+call_not_heard	L'altra persona no et sent. Toca per permetre el micròfon.

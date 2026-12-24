@@ -53,6 +53,10 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - 2026-12-24: `not_signed` (a small mark on a message that came without its sender's signature) added to
   every pack by Claude. Not reviewed. Least sure: `lep`, `grt`, `trp`, `brx`, `sat`, `mni`, `bo`, `gn`, `ks`,
   `dv`, `lus`, `kha`, `rw`, `xh`.
+- 2026-12-24: `first_start_note` (under the app's icon while the first start after an install or update
+  gets ready) added to every pack by Claude. Not reviewed. Least sure: the same packs, and `brx`, `tcy`, `qu`.
+- 2026-12-24: `call_not_heard` (in a call without the microphone permission) added to every pack by Claude.
+  Not reviewed. Least sure: the same packs, and `brx`, `tcy`, `qu`.
 - 2026-12-24: the texts about getting an account back were added to every pack: all `copy_*` keys,
   `not_signed_why` and `msg_not_a_copy` (41 texts, unread by native speakers). They must stay easy to
   read and never say "private key" or "algorithm". The older texts about a keystore backup are gone.

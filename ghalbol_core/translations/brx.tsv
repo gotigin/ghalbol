@@ -429,3 +429,9 @@ copy_new_account	गोदान एकाउन्टजों जागाय
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol चालु दं — नों खौरां आरो कल मोननो हागोन
+
+# ——— First start ———
+first_start_note	एपखौ थियारि खालामगासिनो दं। बेयो इनस्टल एबा आपडेटनि उनाव ल' नांगौ।
+
+# ——— Call without a microphone ———
+call_not_heard	गुबुन सुबुंआ नोंथांखौ खोनानो हाया। माइक्रफननि गनायथि होनो थाखाय नारसिन।

@@ -407,3 +407,9 @@ copy_new_account	Пачаць з новага ўліковага запісу
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol працуе — вы можаце атрымліваць паведамленні і званкі
+
+# ——— First start ———
+first_start_note	Праграма рыхтуецца. Гэта патрэбна толькі пасля ўстаноўкі або абнаўлення.
+
+# ——— Call without a microphone ———
+call_not_heard	Суразмоўца вас не чуе. Націсніце, каб дазволіць мікрафон.

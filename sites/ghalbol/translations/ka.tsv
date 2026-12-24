@@ -6,18 +6,14 @@ nav_messenger	მესენჯერი
 nav_linux	Linux
 privacy	კონფიდენციალურობა
 nav_play	Play Store
-login	შესვლა
 play	Play
 home	მთავარი
-account	ანგარიში
-logout	გასვლა
 terms	პირობები
 support	მხარდაჭერა
 data_deletion	მონაცემების წაშლა
 cancellation	გაუქმება
 about	ჩვენს შესახებ
 back_home	უკან მთავარზე
-anonymous	ანონიმური
 home_title	Ghal Bol — დაშიფრული მესენჯერი
 hero_title	დაშიფრული საუბარი, რომელიც თქვენია.
 hero_lede	1:1 ტექსტი და ხმა/ვიდეო ზარები — ტელეფონის ნომერი არ არის, გასაღებები და ჩანაწერები თქვენს მოწყობილობაზე.
@@ -26,24 +22,21 @@ cta_play	აიღეთ Play-ზე
 hero_alt	Ghal Bol: რეალურ დროში, კერძო, მოწყობილობიდან მოწყობილობამდე შეტყობინებები და ზარები
 product_eyebrow	პროდუქტი
 product_title	Ghal Bol მესენჯერი
-product_lead	პროდუქტი, რომელიც გამოდის Ghal Bol ბრენდის ქვეშ — მოწყობილობიდან მოწყობილობამდე დაშიფრული ტექსტი, მიწოდების და წაკითხვის ქვითრები, და ადგილობრივი ხმა/ვიდეო ზარები ონლაინ თანატოლებს შორის. საჯარო აპის სახელია Ghal Bol (com.ghalbol).
 feat_e2e_title	ბოლოდან ბოლომდე საუბარი
 feat_e2e_body	შეტყობინებები ილუქება თქვენს მოწყობილობაზე. მიწოდების ყუთი ინახავს მხოლოდ გაუმჭვირვალე შიფრს, სანამ მიმღები არ დაადასტურებს.
 feat_call_title	ხმა და ვიდეო ზარები
-feat_call_body	ზარები ერთდება მოწყობილობიდან მოწყობილობამდე LAN-ზე, როცა შესაძლებელია, თორემ მსუბუქი კოორდინაციის ხიდით, რომელიც მედიას არასოდეს შიფრავს.
+feat_call_body	ზარები ერთდება მოწყობილობიდან მოწყობილობამდე, როცა შესაძლებელია, თორემ მსუბუქი კოორდინაციის ხიდით, რომელიც მედიას არასოდეს შიფრავს.
 feat_id_title	მოწყობილობის საკუთარი ვინაობა
 feat_id_body	ყოველი დაყენება ქმნის ადგილობრივ კრიპტოგრაფიულ ვინაობას. მოიწვიეთ QR-ით ან ბმულით — ტელეფონის ნომერი ან სოციალური შესვლა არ არის.
 cta_google_play	Google Play
 cta_linux_dl	Linux ჩამოტვირთვა
 invite_eyebrow	Ghal Bol · მოწვევები
 invite_band_title	დაასკანერეთ ერთხელ. დაუკავშირდით, როცა ონლაინ ხართ.
-invite_lead	სტუმარი სკანირებს მასპინძლის QR-ს (ან ხსნის მოწვევის ბმულს). სტუმარი ინახავს მასპინძლის საჯარო გასაღებს და რეკავს. ორმხრივი QR არასოდეს არის საჭირო.
 invite_step1	გააზიარეთ თქვენი https://ghalbol.com/connect/… ბმული ან QR Ghal Bol-ის მოწვევიდან.
 invite_step2	ისინი მას ხსნიან Ghal Bol-ში (ან ჯერ აყენებენ Play-დან / Linux-იდან).
-invite_step3	როცა ორივე მისაწვდომია, საუბარი და ზარები ერთდება — ზარებისთვის LAN და WAN გზები პარალელურად მუშაობს.
+invite_step3	როცა ორივე მისაწვდომია, საუბარი და ზარები ერთდება.
 plat_eyebrow	Ghal Bol · პლატფორმები
 plat_title	დღეს Android და Linux
-plat_lead	Windows პაკეტები იგივე სამუშაო სივრციდან იგება. ამ საიტის საჯარო ჩამოტვირთვა Linux სამუშაო მაგიდის პაკეტია. Android გამოდის Google Play-ზე როგორც com.ghalbol.
 plat_android	Android
 plat_android_body	დააყენეთ Ghal Bol Play-დან. დამოწმებული App Links მოწვევებს პირდაპირ აპში ხსნის, როცა შესაძლებელია.
 cta_open_play	გახსენით Play Store
@@ -70,51 +63,9 @@ copy_done	{label} დაკოპირდა
 copy_prompt	დააკოპირეთ ეს {label}
 label_web	ვებ ბმული
 label_app	აპის ბმული
-acct_page_title	ანგარიში — Ghal Bol
-acct_home_aria	Ghal Bol მთავარი
-acct_nav_aria	ძირითადი
-acct_lede	შედით Ghal Bol-ისთვის. სრული არჩევანი — ელფოსტა, Google, Microsoft, GitHub ან ტელეფონი.
-acct_continue_with	განაგრძეთ ელფოსტით, პროვაიდერით ან ტელეფონით.
-email	ელფოსტა
-acct_name_optional	სახელი (არასავალდებულო)
-acct_password	პაროლი
-acct_continue	განაგრძეთ
-acct_or_continue	ან განაგრძეთ
-acct_federated	შესვლა სხვა ანგარიშით
-acct_phone	ტელეფონი
-acct_mobile	მობილურის ნომერი
-acct_phone_placeholder	+91…
-acct_send_sms	SMS კოდის გაგზავნა
-acct_sms_code	SMS კოდი
-acct_confirm_code	კოდის დადასტურება
-acct_signed_in	შესული ხართ
-acct_signed_in_as	შესული ხართ როგორც
-acct_status_label	სტატუსი
-acct_resend_verify	დადასტურების წერილის ხელახლა გაგზავნა
-acct_sign_out	გასვლა
-err_invalid_email	შეიყვანეთ სწორი ელფოსტის მისამართი.
-err_weak_password	გამოიყენეთ მინიმუმ 6 სიმბოლოიანი პაროლი.
-err_wrong_password	პაროლი არასწორია.
-err_invalid_credential	ელფოსტა ან პაროლი არასწორია.
-err_popup_closed	შესვლის ფანჯარა დაიხურა.
-err_cancelled	შესვლა გაუქმდა.
-err_unauthorized_domain	ეს დომენი Firebase Auth-ისთვის ავტორიზებული არ არის.
-err_not_allowed	შესვლის ეს მეთოდი ჯერ ჩართული არ არის.
-err_too_many	ძალიან ბევრი მცდელობა. სცადეთ მოგვიანებით.
-err_invalid_phone	გამოიყენეთ სრული ტელეფონის ნომერი ქვეყნის კოდით (მაგ. +91…).
-err_bad_code	SMS კოდი არასწორია ან ვადა გაუვიდა.
-err_generic	რაღაც შეცდომა მოხდა.
-acct_no_email	(ელფოსტა არ არის)
-acct_email_verified	ელფოსტა დადასტურებულია
-acct_email_unverified	ელფოსტა ჯერ არ არის დადასტურებული — შეამოწმეთ შემოსულები
-acct_phone_signed_in	შესული ხართ ტელეფონით
-acct_you_are_in	შესული ხართ.
-acct_verify_sent	დამადასტურებელი წერილი გაიგზავნა — შეამოწმეთ შემოსულები
 notfound_title	გვერდი ვერ მოიძებნა — Ghal Bol
 notfound_h1	გვერდი ვერ მოიძებნა
 notfound_body	ამ მისამართზე არაფერია. მოწვევის ბმული ჰგავს ghalbol.com/connect/… — შეამოწმეთ, რომ სრულად დაკოპირდა.
-acct_auth_timeout	შესვლის სერვისებთან დაკავშირება ვერ მოხერხდა. შეამოწმეთ ინტერნეტთან კავშირი და განაახლეთ გვერდი.
-acct_sms_expired	SMS სესიას ვადა გაუვიდა — მოითხოვეთ ახალი კოდი.
 lang_search_placeholder	ძიება {n} ენაში…
 lang_search_label	ენების ძიება
 lang_no_match	შესაბამისი ვერ მოიძებნა

@@ -429,3 +429,9 @@ copy_new_account	Áre lyáng account-nun zuk
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol on nyí — ho message ká call thop khu
+
+# ——— First start ———
+first_start_note	App ká ready zuk bám. Áre install lyok update zuk-nun-re gót gát.
+
+# ——— Call without a microphone ———
+call_not_heard	Maro kát-sang adom-nun thyo ma-khan. Mic byi-shang tap zuk.

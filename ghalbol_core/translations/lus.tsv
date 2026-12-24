@@ -429,3 +429,9 @@ copy_new_account	Account thar nen ṭan rawh
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol a nung — thuchah leh call i dawng thei
+
+# ——— First start ———
+first_start_note	App buatsaih mek a ni. Hei hi install emaw update zawh chauhin a ngai.
+
+# ——— Call without a microphone ———
+call_not_heard	Mi dangin an hre thei lo che. Microphone phalna pe turin hmet rawh.

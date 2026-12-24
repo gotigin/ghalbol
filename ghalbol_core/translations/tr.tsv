@@ -429,3 +429,9 @@ copy_new_account	Yeni bir hesapla başla
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol açık — mesaj ve arama alabilirsiniz
+
+# ——— First start ———
+first_start_note	Uygulama hazırlanıyor. Bu yalnızca yükleme veya güncelleme sonrasında gerekir.
+
+# ——— Call without a microphone ———
+call_not_heard	Karşıdaki kişi sizi duyamıyor. Mikrofona izin vermek için dokunun.

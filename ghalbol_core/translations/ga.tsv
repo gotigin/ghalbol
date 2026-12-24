@@ -407,3 +407,9 @@ copy_new_account	Tosaigh le cuntas nua
 
 # ——— Android: the notice of the background service ———
 notify_on	Tá Ghal Bol ar siúl — is féidir leat teachtaireachtaí agus glaonna a fháil
+
+# ——— First start ———
+first_start_note	Tá an aip á hullmhú. Ní gá é seo ach tar éis suiteála nó nuashonraithe.
+
+# ——— Call without a microphone ———
+call_not_heard	Ní chloiseann an duine eile thú. Tapáil chun an micreafón a cheadú.

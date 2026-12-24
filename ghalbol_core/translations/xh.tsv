@@ -429,3 +429,9 @@ copy_new_account	Qala nge-akhawunti entsha
 
 # ——— Android: the notice of the background service ———
 notify_on	I-Ghal Bol ivuliwe — ungafumana imiyalezo neefowuni
+
+# ——— First start ———
+first_start_note	I-app iyalungiswa. Oku kufuneka kuphela emva kokufaka okanye ukuhlaziya.
+
+# ——— Call without a microphone ———
+call_not_heard	Omnye umntu akakuva. Cofa ukuze uvumele imayikrofoni.

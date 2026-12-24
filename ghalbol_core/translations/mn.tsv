@@ -407,3 +407,9 @@ copy_new_account	Шинэ бүртгэлээр эхлэх
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol асаалттай — та мессеж, дуудлага хүлээн авах боломжтой
+
+# ——— First start ———
+first_start_note	Аппыг бэлтгэж байна. Энэ нь зөвхөн суулгасны эсвэл шинэчилсний дараа хэрэгтэй.
+
+# ——— Call without a microphone ———
+call_not_heard	Нөгөө хүн таныг сонсохгүй байна. Микрофоныг зөвшөөрөхийн тулд дарна уу.

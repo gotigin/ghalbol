@@ -407,3 +407,9 @@ copy_new_account	ନୂଆ ଆକାଉଣ୍ଟରୁ ଆରମ୍ଭ କରନ
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ଚାଲୁ ଅଛି — ଆପଣ ବାର୍ତ୍ତା ଓ କଲ୍ ପାଇପାରିବେ
+
+# ——— First start ———
+first_start_note	ଆପ୍ ପ୍ରସ୍ତୁତ ହେଉଛି। ଏହା କେବଳ ଇନଷ୍ଟଲ୍ କିମ୍ବା ଅପଡେଟ୍ ପରେ ଦରକାର ହୁଏ।
+
+# ——— Call without a microphone ———
+call_not_heard	ଅନ୍ୟ ବ୍ୟକ୍ତି ଆପଣଙ୍କୁ ଶୁଣିପାରୁନାହାଁନ୍ତି। ମାଇକ୍ରୋଫୋନକୁ ଅନୁମତି ଦେବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ।

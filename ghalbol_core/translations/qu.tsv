@@ -429,3 +429,9 @@ copy_new_account	Musuq cuentawan qallariy
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol kawsachkan — willakuykunata waqyaykunatapas chaskiyta atinki
+
+# ——— First start ———
+first_start_note	Ruwana wakichikuchkan. Kayqa churasqa utaq musuqchasqa qhepallanmi necesario.
+
+# ——— Call without a microphone ———
+call_not_heard	Huk runaqa manam uyarisunkichu. Micrófonota saqinaykipaq ñitiy.

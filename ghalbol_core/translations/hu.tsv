@@ -429,3 +429,9 @@ copy_new_account	Kezdés új fiókkal
 
 # ——— Android: the notice of the background service ———
 notify_on	A Ghal Bol be van kapcsolva — fogadhat üzeneteket és hívásokat
+
+# ——— First start ———
+first_start_note	Az alkalmazás előkészítése folyik. Erre csak telepítés vagy frissítés után van szükség.
+
+# ——— Call without a microphone ———
+call_not_heard	A másik fél nem hall téged. Koppints a mikrofon engedélyezéséhez.

@@ -237,15 +237,6 @@ impl MatchEvent for App {
             || self.ui.button(cx, ids!(scan_nav_button)).clicked(actions)
         {
             self.open_page(cx, "scan");
-            let msg = match self.start_qr_scan() {
-                Ok(()) => i18n::tr("msg_point_camera"),
-                Err(e) => i18n::shown_error(&e),
-            };
-            script_eval!(cx, {
-                mod.state.sheet_body = #(msg.clone())
-                ui.sheet_copy.render()
-            });
-            self.sync_sheet_body_text(cx, &msg);
         }
         if self.ui.button(cx, ids!(scan_file_button)).clicked(actions) {
             #[cfg(target_os = "android")]

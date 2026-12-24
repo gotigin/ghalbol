@@ -1,10 +1,7 @@
-/* Language picker (lang-nav.js) and signed-in menu (auth-nav.js): HTML
-   topnav / topbar, the shop and account pages' top bar, and the float panel
-   the Makepad home opens (#lang). Login is a normal .topnav a[data-nav=login]. */
+/* Language picker (lang-nav.js) and the GitHub mark: HTML topnav / topbar,
+   and the float panel the Makepad home opens (#lang). */
 
-.topnav .site-auth-chrome,
 .topnav .site-lang-chrome,
-.topbar .site-auth-chrome,
 .topbar .site-lang-chrome {
   display: inline-flex;
   align-items: center;
@@ -12,9 +9,7 @@
   flex-shrink: 0;
 }
 
-.topnav .site-auth-logout,
 .topnav .site-lang-btn,
-.topbar .site-auth-logout,
 .topbar .site-lang-btn {
   display: inline-flex;
   align-items: center;
@@ -34,51 +29,13 @@
   box-sizing: border-box;
 }
 
-/* Shop / account pages: a bar above the page with the language button (and
-   the avatar when signed in) at its end. Light pages: an outlined chip. */
-.site-page-chrome .site-lang-btn {
-  border: 1px solid rgba(127, 127, 127, 0.45);
-  background: rgba(127, 127, 127, 0.08);
-}
-.site-page-chrome .site-lang-btn:hover {
-  background: rgba(127, 127, 127, 0.16);
-}
-
 /* Match sibling nav chips when the page uses panel-backed links */
-.topnav .site-lang-btn,
-.topnav .site-auth-logout {
+.topnav .site-lang-btn {
   background: var(--panel, transparent);
   color: var(--ink, inherit);
 }
-.topnav .site-lang-btn:hover,
-.topnav .site-auth-logout:hover {
+.topnav .site-lang-btn:hover {
   color: var(--amber, inherit);
-}
-
-.site-auth-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 28px;
-  min-height: 28px;
-  border-radius: 999px;
-  text-decoration: none;
-  color: inherit;
-  font-weight: 700;
-  font-size: 0.75rem;
-  overflow: hidden;
-}
-.site-auth-avatar--photo img {
-  display: block;
-  width: 28px;
-  height: 28px;
-  object-fit: cover;
-  border-radius: 999px;
-}
-.site-auth-avatar--text,
-.site-auth-avatar--anon {
-  padding: 0 0.45rem;
-  background: rgba(127, 127, 127, 0.18);
 }
 
 .site-lang-chrome { position: relative; }
@@ -167,7 +124,7 @@
 .site-lang-menu li:hover,
 .site-lang-menu li[aria-selected="true"] { background: rgba(255, 255, 255, 0.1); }
 
-/* Compact GitHub mark in HTML topnav — same chip footprint as Login / EN. */
+/* Compact GitHub mark in HTML topnav — same chip footprint as EN. */
 .topnav .site-github,
 .topbar .site-github {
   display: inline-flex;
@@ -208,83 +165,4 @@
     max-width: none;
     max-height: 60vh;
   }
-}
-
-/* The page bar sits outside .shop-main / .account-main: without this the
-   menu draws in the browser serif. "Gotigin Scripts" is the fallback face
-   lang-nav.js declares (Ol Chiki, Meetei Mayek, Thaana). */
-.site-auth-chrome {
-  font-family: system-ui, sans-serif, "Gotigin Scripts";
-}
-.site-auth-chrome--menu {
-  position: relative;
-}
-/* Signed in, auth-nav.js sets `hidden` on the Login / Account links; page
-   rules such as `.topnav a { display: inline-flex }` would otherwise keep
-   them on screen next to the avatar. */
-.topnav a[hidden],
-.topbar a[hidden],
-.site-page-chrome a[hidden] {
-  display: none !important;
-}
-.site-auth-chrome--menu .site-auth-avatar {
-  border: 0;
-  cursor: pointer;
-  font: inherit;
-}
-
-.site-auth-menu {
-  position: absolute;
-  top: calc(100% + 0.35rem);
-  right: 0;
-  inset-inline-end: 0;
-  inset-inline-start: auto;
-  z-index: 50;
-  min-width: 10.5rem;
-  padding: 0.35rem;
-  border-radius: 0.55rem;
-  background: #111018;
-  color: #f7f6fb;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-}
-.site-auth-menu[hidden] {
-  display: none !important;
-}
-/* Two classes: the Sign out item is also .site-auth-logout, whose nav-chip
-   rule (.topbar .site-auth-logout, centred inline-flex) would win otherwise. */
-.site-auth-menu .site-auth-menu-item {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0.65rem 0.85rem;
-  border: 0;
-  border-radius: 0.4rem;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-weight: 600;
-  font-size: 0.9rem;
-  text-align: start;
-  text-decoration: none;
-  cursor: pointer;
-}
-.site-auth-menu .site-auth-menu-item:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-.site-auth-avatar--anon svg {
-  display: block;
-}
-
-/* Makepad home: a temporary Account / Sign out menu at the chip's click
-   (#authmenu; auth-nav.js sets left / top). This spot under the bar's end is
-   only the fallback. Never a lasting float over the canvas bar — that sat on
-   Support, GitHub and the CTA. Two classes: beats the .site-auth-menu
-   dropdown rule above (absolute, under its avatar). */
-.site-auth-menu.site-auth-menu--makepad {
-  position: fixed;
-  inset: auto;
-  top: calc(env(safe-area-inset-top, 0px) + 56px);
-  right: calc(env(safe-area-inset-right, 0px) + 16px);
-  z-index: 2147483001;
-  font-family: system-ui, sans-serif, "Gotigin Scripts";
 }

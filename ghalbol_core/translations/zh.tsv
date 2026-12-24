@@ -429,3 +429,9 @@ copy_new_account	使用新账号开始
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol 已开启 — 你可以接收消息和来电
+
+# ——— First start ———
+first_start_note	正在准备应用。只有在安装或更新后才需要。
+
+# ——— Call without a microphone ———
+call_not_heard	对方听不到你的声音。点按以允许使用麦克风。

@@ -2,6 +2,7 @@
 use makepad_widgets::*;
 use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, RosterEntry};
+use crate::app_call::AfterQuestion;
 use crate::App;
 use crate::app_message::Fresh;
 use crate::chat_helpers::*;
@@ -262,6 +263,9 @@ impl App {
             self.show_chat_error(cx, i18n::tr("msg_microphone_unavailable"));
             return;
         }
+        if self.ask_first(true, false, AfterQuestion::VoiceNote) {
+            return;
+        }
         match host::voice_note_toggle() {
             Ok(None) => {
                 self.voice_hold_active = true;
@@ -416,7 +420,7 @@ impl App {
     }
 
     /// "Hide my address" in the ⋮ menu, for the open contact. People outside the contacts never see
-    /// the address, so there is nothing to switch for them.
+    /// the address, so there is nothing to switch for them; they can be added instead.
     pub(crate) fn sync_contact_hide_address(&mut self, cx: &mut Cx) {
         let contact = host::list_roster(&self.namespace)
             .unwrap_or_default()
@@ -425,6 +429,9 @@ impl App {
         self.ui
             .widget(cx, ids!(menu_hide_address))
             .set_visible(cx, contact.is_some());
+        self.ui
+            .widget(cx, ids!(menu_add_button))
+            .set_visible(cx, contact.is_none());
         if let Some(c) = contact {
             self.ui
                 .check_box(cx, ids!(contact_hide_address_switch))
@@ -1465,6 +1472,15 @@ impl App {
         if self.ui_locked {
             return;
         }
+        // A reopened app asks for the password before it is marked as locked.
+        if self.session.is_some()
+            && let Some(peer) = host::take_tapped_chat(&self.namespace)
+        {
+            if !self.page.is_empty() {
+                self.close_sheet(cx);
+            }
+            self.open_joined_peer_chat(cx, &peer);
+        }
         if self.page.is_empty() {
             // Roster only when contacts_version moved (refresh_roster no-ops otherwise).
             self.refresh_roster(cx);
@@ -1592,11 +1608,27 @@ impl App {
     }
 
     /// The camera has one user: a video call keeps it.
-    pub(crate) fn start_qr_scan(&self) -> Result<(), String> {
+    pub(crate) fn start_qr_scan(&mut self) -> Result<(), String> {
         if self.call_open && self.call.view.video {
             return Err(i18n::tr("err_camera"));
         }
+        if self.ask_first(false, true, AfterQuestion::Scan) {
+            return Ok(());
+        }
         host::start_qr_scan()
+    }
+
+    /// The open scan page says what to do, or why there is no picture.
+    pub(crate) fn show_scan(&mut self, cx: &mut Cx, started: Result<(), String>) {
+        let msg = match started {
+            Ok(()) => i18n::tr("msg_point_camera"),
+            Err(e) => i18n::shown_error(&e),
+        };
+        script_eval!(cx, {
+            mod.state.sheet_body = #(msg.clone())
+            ui.sheet_copy.render()
+        });
+        self.sync_sheet_body_text(cx, &msg);
     }
 
     pub(crate) fn end_qr_scan_ui(&mut self) {

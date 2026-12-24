@@ -1090,13 +1090,14 @@ fn remove_files(app_namespace: &str, files: Vec<String>) {
     }
 }
 
+/// Whether the line was added: false when the chat already has one with this message id.
 pub fn append_if_new(
     app_namespace: &str,
     conversation_key: &str,
     line: StoredChatLine,
-) -> Result<(), TranscriptStoreError> {
+) -> Result<bool, TranscriptStoreError> {
     if conversation_key.trim().is_empty() {
-        return Ok(());
+        return Ok(false);
     }
     let (guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
     let mut all = read_root_unlocked(&path)?;
@@ -1115,7 +1116,7 @@ pub fn append_if_new(
         }
         write_root_unlocked(&path, &all)?;
         bump_transcript_revision(app_namespace, conversation_key);
-        return Ok(());
+        return Ok(true);
     };
     let mid = line.message_id.as_deref().unwrap_or("").trim().to_string();
     if !mid.is_empty()
@@ -1125,7 +1126,7 @@ pub fn append_if_new(
             "Transcript",
             format!("append skipped duplicate message_id={mid} conv={conversation_key}"),
         );
-        return Ok(());
+        return Ok(false);
     }
     let mut existing: Vec<StoredChatLine> = ns_obj
         .get(conversation_key)
@@ -1152,7 +1153,7 @@ pub fn append_if_new(
     bump_transcript_revision(app_namespace, conversation_key);
     drop(guard);
     remove_files(app_namespace, files);
-    Ok(())
+    Ok(true)
 }
 
 pub fn patch_outgoing_delivery(

@@ -429,3 +429,9 @@ copy_new_account	नव खातासँ शुरू करू
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol चालू अछि — अहाँ संदेश आ कॉल पाबि सकैत छी
+
+# ——— First start ———
+first_start_note	ऐप तैयार भऽ रहल अछि। ई केवल इंस्टॉल वा अपडेटक बाद आवश्यक होइत अछि।
+
+# ——— Call without a microphone ———
+call_not_heard	दोसर व्यक्ति अहाँकेँ नहि सुनि सकैत छथि। माइक्रोफोनक अनुमति देबाक लेल दबाउ।

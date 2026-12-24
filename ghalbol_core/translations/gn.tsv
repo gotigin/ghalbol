@@ -429,3 +429,9 @@ copy_new_account	Eñepyrũ mba'ete pyahúpe
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol oikóhina — ikatu rehupyty marandu ha ñehenói
+
+# ——— First start ———
+first_start_note	Oñembosako'i hína pe aplicación. Kóva oñeikotevẽ oñemohenda térã oñembopyahu rire añoite.
+
+# ——— Call without a microphone ———
+call_not_heard	Pe ambue tapicha nonderendúi. Ejopy remoneĩ hag̃ua ñe'ẽjokoha.

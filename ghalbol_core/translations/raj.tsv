@@ -429,3 +429,9 @@ copy_new_account	नया खाता सूं सरू करो
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol चालू है — थानै संदेसा अर कॉल मिल सकै
+
+# ——— First start ———
+first_start_note	ऐप त्यार हुय रैयो है। ओ सिरफ इंस्टॉल या अपडेट रै पछै जरूरी हुवै है।
+
+# ——— Call without a microphone ———
+call_not_heard	दूजो मिनख थांनै कोनी सुण सकै। माइक री इजाजत देवण सारू दबाओ।

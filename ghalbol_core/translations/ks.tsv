@@ -407,3 +407,9 @@ copy_new_account	نٔوِس اَکاوُنٹَس سٟتۍ شروٗع کٔرِو
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol چھُ چالو — تُہۍ ہیٚکِو پیغام تہٕ کال حٲصِل کٔرِتھ
+
+# ——— First start ———
+first_start_note	ایپ چھِ تیار گژھان۔ یہِ چھُ صرف انسٹال یا اپ ڈیٹ کرنہٕ پتہٕ ضروری۔
+
+# ——— Call without a microphone ———
+call_not_heard	دۄیِم نفر ہیٚکہِ نہٕ تُہنٛز آواز بوٗزِتھ۔ مائیکروفونس اجازت دِنہٕ خٲطرٕ دَبٲوِو۔

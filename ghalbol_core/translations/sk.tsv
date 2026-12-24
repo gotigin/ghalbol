@@ -429,3 +429,9 @@ copy_new_account	Začať s novým účtom
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol je zapnutý — môžete prijímať správy a hovory
+
+# ——— First start ———
+first_start_note	Aplikácia sa pripravuje. Je to potrebné len po inštalácii alebo aktualizácii.
+
+# ——— Call without a microphone ———
+call_not_heard	Druhá osoba vás nepočuje. Klepnutím povolíte mikrofón.

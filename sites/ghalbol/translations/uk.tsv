@@ -6,18 +6,14 @@ nav_messenger	Месенджер
 nav_linux	Linux
 privacy	Конфіденційність
 nav_play	Play Store
-login	Вхід
 play	Play
 home	Головна
-account	Обліковий запис
-logout	Вийти
 terms	Умови
 support	Підтримка
 data_deletion	Видалення даних
 cancellation	Скасування
 about	Про нас
 back_home	На головну
-anonymous	Анонімно
 home_title	Ghal Bol — зашифрований месенджер
 hero_title	Зашифрований чат, який належить вам.
 hero_lede	Текст 1:1 і голосові та відеодзвінки — без номера телефону; ключі й записи на вашому пристрої.
@@ -26,24 +22,21 @@ cta_play	Завантажити в Play
 hero_alt	Ghal Bol: наживо, приватно, повідомлення й дзвінки напряму між пристроями
 product_eyebrow	Продукт
 product_title	Месенджер Ghal Bol
-product_lead	Продукт, що виходить під брендом Ghal Bol — зашифрований текст напряму між пристроями, сповіщення про доставку й прочитання та власні голосові й відеодзвінки між тими, хто в мережі. Публічна назва застосунку — Ghal Bol (com.ghalbol).
 feat_e2e_title	Чат від краю до краю
 feat_e2e_body	Повідомлення запечатуються на вашому пристрої. Скринька доставки тримає лише непрозорий шифротекст, доки одержувач його не підтвердить.
 feat_call_title	Голосові та відеодзвінки
-feat_call_body	Дзвінки з’єднуються напряму через LAN, коли це можливо, інакше через легкий координаційний міст, який ніколи не розшифровує медіа.
+feat_call_body	Дзвінки з’єднуються напряму, коли це можливо, інакше через легкий координаційний міст, який ніколи не розшифровує медіа.
 feat_id_title	Особа на пристрої
 feat_id_body	Кожне встановлення створює локальну криптографічну особу. Запрошення через QR або посилання — без номера телефону і без входу через соцмережу.
 cta_google_play	Google Play
 cta_linux_dl	Завантаження для Linux
 invite_eyebrow	Ghal Bol · Запрошення
 invite_band_title	Одне сканування. Зв’язок, коли ви в мережі.
-invite_lead	Гість сканує QR господаря (або відкриває посилання-запрошення). Гість зберігає відкритий ключ господаря і дзвонить. QR з обох боків ніколи не потрібен.
 invite_step1	Поділіться посиланням https://ghalbol.com/connect/… або QR із «Запросити» в Ghal Bol.
 invite_step2	Інша людина відкриває його в Ghal Bol (або спершу ставить застосунок із Play чи Linux).
-invite_step3	Коли обидва доступні, чат і дзвінки з’єднуються — для дзвінків шляхи LAN і WAN ідуть паралельно.
+invite_step3	Коли обидва доступні, чат і дзвінки з’єднуються.
 plat_eyebrow	Ghal Bol · Платформи
 plat_title	Сьогодні Android і Linux
-plat_lead	Пакети Windows збираються з того самого робочого простору. Відкрите завантаження на цьому сайті — настільний пакет Linux; Android виходить у Google Play як com.ghalbol.
 plat_android	Android
 plat_android_body	Установіть Ghal Bol із Play. Перевірені App Links відкривають запрошення одразу в застосунку, коли це можливо.
 cta_open_play	Відкрити Play Store
@@ -70,51 +63,9 @@ copy_done	{label} скопійовано
 copy_prompt	Скопіюйте цей {label}
 label_web	Вебпосилання
 label_app	Посилання застосунку
-acct_page_title	Обліковий запис — Ghal Bol
-acct_home_aria	Головна Ghal Bol
-acct_nav_aria	Основне
-acct_lede	Увійдіть у Ghal Bol. Усі варіанти — пошта, Google, Microsoft, GitHub або телефон.
-acct_continue_with	Продовжте через пошту, провайдера або телефон.
-email	Ел. пошта
-acct_name_optional	Ім’я (необов’язково)
-acct_password	Пароль
-acct_continue	Далі
-acct_or_continue	або продовжити через
-acct_federated	Федеративний вхід
-acct_phone	Телефон
-acct_mobile	Номер мобільного
-acct_phone_placeholder	+91…
-acct_send_sms	Надіслати SMS-код
-acct_sms_code	SMS-код
-acct_confirm_code	Підтвердити код
-acct_signed_in	Вхід виконано
-acct_signed_in_as	Ви ввійшли як
-acct_status_label	Статус
-acct_resend_verify	Надіслати лист підтвердження ще раз
-acct_sign_out	Вийти
-err_invalid_email	Введіть коректну адресу ел. пошти.
-err_weak_password	Використайте пароль щонайменше з 6 символів.
-err_wrong_password	Неправильний пароль.
-err_invalid_credential	Неправильна пошта або пароль.
-err_popup_closed	Вікно входу закрито.
-err_cancelled	Вхід скасовано.
-err_unauthorized_domain	Цей домен не авторизовано для Firebase Auth.
-err_not_allowed	Цей спосіб входу ще не ввімкнено.
-err_too_many	Забагато спроб. Повторіть пізніше.
-err_invalid_phone	Вкажіть повний номер телефону з кодом країни (наприклад, +91…).
-err_bad_code	Цей SMS-код неправильний або прострочений.
-err_generic	Щось пішло не так.
-acct_no_email	(немає пошти)
-acct_email_verified	Пошту підтверджено
-acct_email_unverified	Пошту ще не підтверджено — перевірте вхідні
-acct_phone_signed_in	Вхід за телефоном
-acct_you_are_in	Ви ввійшли.
-acct_verify_sent	Лист підтвердження надіслано — перевірте вхідні
 notfound_title	Сторінку не знайдено — Ghal Bol
 notfound_h1	Сторінку не знайдено
 notfound_body	За цією адресою нічого немає. Посилання-запрошення має такий вигляд: ghalbol.com/connect/… — перевірте, що його скопійовано цілком.
-acct_auth_timeout	Не вдалося зв’язатися зі службами входу. Перевірте підключення й оновіть сторінку.
-acct_sms_expired	Сеанс SMS закінчився — запросіть новий код.
 lang_search_placeholder	Пошук серед {n} мов…
 lang_search_label	Пошук мови
 lang_no_match	Немає збігів

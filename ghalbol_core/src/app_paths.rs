@@ -26,6 +26,11 @@ pub(crate) fn configure_android_data_directory(path: &str) {
     }
 }
 
+#[cfg(target_os = "android")]
+pub(crate) fn has_android_data_directory() -> bool {
+    android_data_dir_mx().lock().is_ok_and(|g| g.is_some())
+}
+
 /// Drop the test/Android override so later tests use the normal data directory.
 #[cfg(test)]
 pub(crate) fn clear_test_data_directory() {

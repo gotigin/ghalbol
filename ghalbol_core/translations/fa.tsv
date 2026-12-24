@@ -429,3 +429,9 @@ copy_new_account	شروع با حساب تازه
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol روشن است — می‌توانید پیام و تماس دریافت کنید
+
+# ——— First start ———
+first_start_note	برنامه در حال آماده شدن است. این کار فقط پس از نصب یا به‌روزرسانی لازم است.
+
+# ——— Call without a microphone ———
+call_not_heard	طرف مقابل صدای شما را نمی‌شنود. برای اجازه دادن به میکروفون بزنید.

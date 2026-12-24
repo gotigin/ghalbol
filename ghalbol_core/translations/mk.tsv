@@ -429,3 +429,9 @@ copy_new_account	Почни со нова сметка
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol е вклучен — може да примате пораки и повици
+
+# ——— First start ———
+first_start_note	Апликацијата се подготвува. Ова е потребно само по инсталирање или ажурирање.
+
+# ——— Call without a microphone ———
+call_not_heard	Другото лице не ве слуша. Допрете за да го дозволите микрофонот.

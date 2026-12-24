@@ -429,3 +429,9 @@ copy_new_account	නව ගිණුමකින් ආරම්භ කරන්
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ක්‍රියාත්මකයි — ඔබට පණිවිඩ සහ ඇමතුම් ලැබිය හැක
+
+# ——— First start ———
+first_start_note	යෙදුම සූදානම් වෙමින් පවතී. මෙය අවශ්‍ය වන්නේ ස්ථාපනය හෝ යාවත්කාලීන කිරීමෙන් පසුව පමණි.
+
+# ——— Call without a microphone ———
+call_not_heard	අනෙක් පුද්ගලයාට ඔබව ඇසෙන්නේ නැත. මයික්‍රොෆෝනයට ඉඩ දීමට තට්ටු කරන්න.

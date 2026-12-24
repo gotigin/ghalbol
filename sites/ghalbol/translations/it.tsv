@@ -6,18 +6,14 @@ nav_messenger	Messenger
 nav_linux	Linux
 privacy	Informativa privacy
 nav_play	Play Store
-login	Accedi
 play	Play
 home	Inizio
-account	Area personale
-logout	Esci
 terms	Termini
 support	Assistenza
 data_deletion	Eliminazione dei dati
 cancellation	Disdetta
 about	Informazioni
 back_home	Torna all'inizio
-anonymous	Anonimo
 home_title	Ghal Bol — messenger cifrato
 hero_title	Chat cifrata, tua.
 hero_lede	Testo 1:1 e chiamate voce/video — senza numero di telefono; chiavi e trascrizioni sul tuo dispositivo.
@@ -26,24 +22,21 @@ cta_play	Scaricalo su Play
 hero_alt	Ghal Bol: in tempo reale, privato, messaggi e chiamate tra pari
 product_eyebrow	Prodotto
 product_title	Messenger Ghal Bol
-product_lead	Il prodotto pubblicato sotto il marchio Ghal Bol — testo cifrato tra pari, ricevute di consegna e di lettura, e chiamate voce/video native tra pari online. Il nome pubblico dell'app è Ghal Bol (com.ghalbol).
 feat_e2e_title	Chat da estremo a estremo
 feat_e2e_body	I messaggi sono sigillati sul tuo dispositivo. La casella di consegna tiene solo testo cifrato opaco finché il destinatario non lo conferma.
 feat_call_title	Chiamate voce e video
-feat_call_body	Le chiamate si collegano tra pari sulla LAN quando si può, altrimenti tramite un ponte di coordinamento leggero che non decifra mai i media.
+feat_call_body	Le chiamate si collegano tra pari quando si può, altrimenti tramite un ponte di coordinamento leggero che non decifra mai i media.
 feat_id_title	Identità del dispositivo
 feat_id_body	Ogni installazione crea un'identità crittografica locale. Invito con QR o link — senza numero di telefono né accesso social.
 cta_google_play	Google Play
 cta_linux_dl	Download Linux
 invite_eyebrow	Ghal Bol · Inviti
 invite_band_title	Una scansione. Connessione quando sei online.
-invite_lead	L'ospite scansisce il QR di chi invita (o apre un link di invito). Conserva la chiave pubblica di chi invita e chiama. Un QR da entrambe le parti non serve mai.
 invite_step1	Condividi il link https://ghalbol.com/connect/… o il QR da Invita in Ghal Bol.
 invite_step2	L'altra persona lo apre in Ghal Bol (o installa prima da Play o da Linux).
-invite_step3	Quando entrambi sono raggiungibili, chat e chiamate si collegano — per le chiamate i percorsi LAN e WAN procedono in parallelo.
+invite_step3	Quando entrambi sono raggiungibili, chat e chiamate si collegano.
 plat_eyebrow	Ghal Bol · Piattaforme
 plat_title	Oggi Android e Linux
-plat_lead	I pacchetti Windows si costruiscono dallo stesso spazio di lavoro. Il download pubblico su questo sito è il pacchetto desktop Linux; Android esce su Google Play come com.ghalbol.
 plat_android	Android
 plat_android_body	Installa Ghal Bol da Play. Gli App Links verificati aprono gli inviti direttamente nell'app quando è possibile.
 cta_open_play	Apri Play Store
@@ -70,51 +63,9 @@ copy_done	{label} copiato
 copy_prompt	Copia questo {label}
 label_web	Link web
 label_app	Link dell'app
-acct_page_title	Area personale — Ghal Bol
-acct_home_aria	Inizio di Ghal Bol
-acct_nav_aria	Principale
-acct_lede	Entra per Ghal Bol. Tutte le scelte — e-mail, Google, Microsoft, GitHub o telefono.
-acct_continue_with	Continua con e-mail, un provider o il telefono.
-email	E-mail
-acct_name_optional	Nome (facoltativo)
-acct_password	La tua password
-acct_continue	Continua
-acct_or_continue	o continua con
-acct_federated	Accesso federato
-acct_phone	Telefono
-acct_mobile	Numero di cellulare
-acct_phone_placeholder	+91…
-acct_send_sms	Invia codice SMS
-acct_sms_code	Codice SMS
-acct_confirm_code	Conferma codice
-acct_signed_in	Accesso effettuato
-acct_signed_in_as	Accesso effettuato come
-acct_status_label	Stato
-acct_resend_verify	Invia di nuovo l'e-mail di verifica
-acct_sign_out	Esci
-err_invalid_email	Inserisci un indirizzo e-mail valido.
-err_weak_password	Usa una password di almeno 6 caratteri.
-err_wrong_password	Password errata.
-err_invalid_credential	E-mail o password errata.
-err_popup_closed	La finestra di accesso è stata chiusa.
-err_cancelled	L'accesso è stato annullato.
-err_unauthorized_domain	Questo dominio non è autorizzato per Firebase Auth.
-err_not_allowed	Questo metodo di accesso non è ancora attivo.
-err_too_many	Troppi tentativi. Riprova più tardi.
-err_invalid_phone	Usa il numero completo con il prefisso internazionale (es. +91…).
-err_bad_code	Questo codice SMS è errato o scaduto.
-err_generic	Qualcosa è andato storto.
-acct_no_email	(nessuna e-mail)
-acct_email_verified	E-mail verificata
-acct_email_unverified	E-mail non ancora verificata — controlla la posta in arrivo
-acct_phone_signed_in	Accesso con il telefono
-acct_you_are_in	Hai effettuato l'accesso.
-acct_verify_sent	E-mail di verifica inviata — controlla la posta in arrivo
 notfound_title	Pagina non trovata — Ghal Bol
 notfound_h1	Pagina non trovata
 notfound_body	A questo indirizzo non c'è nulla. Un link di invito ha questa forma: ghalbol.com/connect/… — controlla che sia stato copiato per intero.
-acct_auth_timeout	Impossibile raggiungere i servizi di accesso. Controlla la connessione e ricarica la pagina.
-acct_sms_expired	La sessione SMS è scaduta: richiedi un nuovo codice.
 lang_search_placeholder	Cerca tra {n} lingue…
 lang_search_label	Cerca lingue
 lang_no_match	Nessuna lingua corrisponde

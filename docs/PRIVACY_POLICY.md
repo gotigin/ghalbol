@@ -24,7 +24,7 @@ This Privacy Policy explains how the Ghal Bol mobile and desktop applications (�
 | Account | **No** phone number, email, or cloud account required |
 | Messages | End-to-end encrypted on your device; the delivery server holds only **ciphertext it cannot read**, until the recipient acknowledges it |
 | Identity | **Local** cryptographic key on your device; public key used for invites and discovery |
-| Coordination server | Stores **only** presence and connection endpoints (see below) |
+| Coordination server | Tells your app that a call is coming and helps the two devices connect. It stores **no** messages and no call content (see below) |
 | Copies of your account | **Only if you choose one:** in your own Google backup or in a file you keep. Encrypted before it leaves the app; we never receive it |
 | Ads / analytics | **No** advertising SDKs; **no** third-party analytics in the core app. The public website ([ghalbol.com](https://ghalbol.com)) may use Firebase Analytics for page metrics only |
 | Sale of data | **We do not sell** your personal information |
@@ -33,7 +33,7 @@ This Privacy Policy explains how the Ghal Bol mobile and desktop applications (�
 
 ## Who this applies to
 
-This policy applies to anyone who installs or uses Ghal Bol and, where relevant, to data processed by the **default production coordination server** at `https://coord.ghalbol.com`. Advanced users may point the app at a **different coordination server** (including one they run themselves); that operator’s practices would then apply to coordination data sent to that server.
+This policy applies to anyone who installs or uses Ghal Bol and, where relevant, to data processed by the servers we operate for it (`https://coord.ghalbol.com` and the delivery server). The app we publish uses only those servers. If you build the app yourself from its source code and point it at other servers, their operator’s practices apply to what is sent there.
 
 ---
 
@@ -50,7 +50,7 @@ The app keeps data **locally** under your control, including:
 - **Cryptographic identity** — a local key pair (`secp256k1`, `ed25519`, or `ecdsa-p256`). The private key is stored in an encrypted **keystore** (`keystore_v1.json`, protected with your **app password** using Argon2id and ChaCha20-Poly1305).
 - **Contacts** — names, public keys, chat previews, unread counts, and trust/block flags, encrypted on the device.
 - **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device only**, encrypted. They open with your app password. If you **open** a file in another app, that app can read that one file until you open another file, lock the app or log out. On Android nothing unencrypted is written for this; on a computer a temporary unencrypted copy is made, and also removed when the app next starts; if you **save** a file, it goes to your Downloads unencrypted. **Delete for everyone** erases your message from both devices once the other device gets the request; an old version of the app or a saved copy can still keep it.
-- **Preferences** — including the coordination server URL you use.
+- **Preferences** — such as your language and whether to hide your address.
 - **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory and exportable **only if you choose** to share it (e.g. via the system share sheet).
 - **Problem note** — if the app fails, it writes down its version, your system, and the place in the program that failed. It holds no messages, names, or keys, and is never sent by itself: Settings offers to put it in an email to us, and it is deleted once you have done so.
 
@@ -116,7 +116,7 @@ Registration uses a **challenge–response**: you sign a server nonce with your 
 
 **Who can ask:** Only a device that has signed in with its own identity can ask whether a given public key is online. There is no list of people who are online.
 
-**HTTPS:** Production coordination uses TLS. The app may be configured to use other URLs (including local development servers).
+**HTTPS:** The app we publish talks to the coordination server only over TLS.
 
 ---
 
@@ -204,7 +204,6 @@ We use industry-standard cryptography for identity and message sealing on the wi
 
 ## Your choices
 
-- **Use or change coordination server** in app/environment configuration.
 - **Keep a copy of your account, or none**, with or without messages (Settings, **Getting your account back**).
 - **Export or delete** local identity and data as described above.
 - **Block contacts** locally (`is_blocked`); this affects your device’s behavior, not a global account system.

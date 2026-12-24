@@ -407,3 +407,9 @@ copy_new_account	Dechrau gyda chyfrif newydd
 
 # ——— Android: the notice of the background service ———
 notify_on	Mae Ghal Bol ymlaen — gallwch dderbyn negeseuon a galwadau
+
+# ——— First start ———
+first_start_note	Mae'r ap yn cael ei baratoi. Dim ond ar ôl gosod neu ddiweddaru y mae angen hyn.
+
+# ——— Call without a microphone ———
+call_not_heard	Dydy'r person arall ddim yn eich clywed. Tapiwch i ganiatáu'r meicroffon.

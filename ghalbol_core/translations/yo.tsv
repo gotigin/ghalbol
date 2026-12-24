@@ -429,3 +429,9 @@ copy_new_account	Bẹ̀rẹ̀ pẹ̀lú àkáǹtì tuntun
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol wà ní títàn — o lè gba àtẹ̀jíṣẹ́ àti ìpè
+
+# ——— First start ———
+first_start_note	A ń pèsè áàpù náà sílẹ̀. Èyí pọn dandan lẹ́yìn fífi sórí ẹ̀rọ tàbí àtúnṣe nìkan.
+
+# ——— Call without a microphone ———
+call_not_heard	Ẹni kejì kò gbọ́ ọ. Tẹ̀ láti gba máíkì láyè.

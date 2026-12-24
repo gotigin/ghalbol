@@ -429,3 +429,9 @@ copy_new_account	Жаңа аккаунттан бастау
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol қосулы — хабарлама мен қоңырау қабылдай аласыз
+
+# ——— First start ———
+first_start_note	Қолданба дайындалып жатыр. Бұл тек орнатқаннан немесе жаңартқаннан кейін қажет.
+
+# ——— Call without a microphone ———
+call_not_heard	Екінші адам сізді естімейді. Микрофонға рұқсат беру үшін түртіңіз.

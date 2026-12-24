@@ -429,3 +429,9 @@ copy_new_account	Bắt đầu với tài khoản mới
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol đang bật — bạn có thể nhận tin nhắn và cuộc gọi
+
+# ——— First start ———
+first_start_note	Đang chuẩn bị ứng dụng. Việc này chỉ cần sau khi cài đặt hoặc cập nhật.
+
+# ——— Call without a microphone ———
+call_not_heard	Người kia không nghe thấy bạn. Chạm để cho phép micrô.

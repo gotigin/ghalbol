@@ -407,3 +407,9 @@ copy_new_account	Alusta uue kontoga
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol töötab — saad sõnumeid ja kõnesid vastu võtta
+
+# ——— First start ———
+first_start_note	Rakendust valmistatakse ette. See on vajalik ainult pärast paigaldamist või uuendamist.
+
+# ——— Call without a microphone ———
+call_not_heard	Teine inimene ei kuule sind. Puuduta, et lubada mikrofon.

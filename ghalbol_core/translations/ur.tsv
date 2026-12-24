@@ -407,3 +407,9 @@ copy_new_account	نئے اکاؤنٹ سے شروع کریں
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol چالو ہے — آپ کو پیغامات اور کالیں مل سکتی ہیں
+
+# ——— First start ———
+first_start_note	ایپ تیار ہو رہی ہے۔ یہ صرف انسٹال یا اپ ڈیٹ کے بعد ضروری ہوتا ہے۔
+
+# ——— Call without a microphone ———
+call_not_heard	دوسرا شخص آپ کو نہیں سن سکتا۔ مائیکروفون کی اجازت دینے کے لیے دبائیں۔

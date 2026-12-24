@@ -407,3 +407,9 @@ copy_new_account	नवा खाता ले सुरू करव
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol चालू हे — तुमन संदेस अउ कॉल पा सकथव
+
+# ——— First start ———
+first_start_note	ऐप तियार होवत हे। ए ह सिरिफ इंस्टॉल या अपडेट के बाद जरूरी होथे।
+
+# ——— Call without a microphone ———
+call_not_heard	दूसर मनखे तुंहर बात नइ सुन सकय। माइक के अनुमति देय बर दबावव।

@@ -187,7 +187,12 @@ pub fn base_data_dir(cfg: &StorageConfig) -> Result<PathBuf, KeystoreStorageErro
     {
         return linux_install_data_root(&cfg.app_namespace);
     }
-    #[cfg(not(target_os = "linux"))]
+    // Only Android knows the folder. Any other would look like a device without an account.
+    #[cfg(target_os = "android")]
+    {
+        Err(KeystoreStorageError::NoDataDir)
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "android")))]
     {
         let dirs = project_dirs_for_library()?;
         Ok(dirs.data_local_dir().to_path_buf())
@@ -229,8 +234,9 @@ pub fn keystore_v1_path(cfg: &StorageConfig) -> Result<PathBuf, KeystoreStorageE
 
 /// Whether the encrypted keystore file is present (does not verify password or JSON).
 pub fn keystore_v1_file_exists(cfg: &StorageConfig) -> Result<bool, KeystoreStorageError> {
-    let path = keystore_v1_path(cfg)?;
-    Ok(path.exists())
+    // An account that can't be read is an error, not a missing one: nobody may be asked to make a
+    // new account over it.
+    Ok(keystore_v1_path(cfg)?.try_exists()?)
 }
 
 /// Slightly above [`MAX_KEYSTORE_JSON_IMPORT_BYTES`] so a pretty-printed on-disk file still loads.
@@ -241,7 +247,7 @@ fn file_modified(path: &Path) -> Option<SystemTime> {
 }
 
 fn read_keystore_utf8_capped(path: &Path) -> Result<Option<String>, KeystoreStorageError> {
-    if !path.exists() {
+    if !path.try_exists()? {
         return Ok(None);
     }
     let meta = fs::metadata(path)?;
@@ -440,7 +446,7 @@ pub fn import_identity_from_secret_hex_v1_with_algorithm(
     algorithm: IdentityAlgorithm,
 ) -> Result<DecryptedIdentity, KeystoreStorageError> {
     with_keystore_io(cfg, || {
-        if keystore_v1_path(cfg)?.exists() {
+        if keystore_v1_file_exists(cfg)? {
             return Err(KeystoreStorageError::Crypto(KeystoreError::Invalid(
                 "keystore already exists; delete identity before import",
             )));
@@ -500,7 +506,7 @@ pub(crate) fn import_keystore_with_v1(
     open: impl FnOnce() -> Result<(KeystoreV1, DecryptedIdentity), KeystoreError>,
 ) -> Result<DecryptedIdentity, KeystoreStorageError> {
     with_keystore_io(cfg, || {
-        if keystore_v1_path(cfg)?.exists() {
+        if keystore_v1_file_exists(cfg)? {
             return Err(KeystoreStorageError::Crypto(KeystoreError::Invalid(
                 "keystore already exists; delete identity before import",
             )));
@@ -634,6 +640,17 @@ mod tests {
         assert!(!keystore_v1_file_exists(&cfg).unwrap());
         let _ = create_or_unlock_identity_v1(&cfg, "pw").unwrap();
         assert!(keystore_v1_file_exists(&cfg).unwrap());
+    }
+
+    #[test]
+    fn an_account_that_cannot_be_reached_is_not_a_missing_one() {
+        let td = TempDir::new().unwrap();
+        // A file where the folder should be: like a folder that may not be opened, also for root.
+        let file = td.path().join("dev.unreachable");
+        fs::write(&file, "").unwrap();
+        let cfg = StorageConfig::new("dev.unreachable").with_override_data_dir(td.path());
+        assert!(keystore_v1_file_exists(&cfg).is_err());
+        assert!(create_or_unlock_identity_v1(&cfg, "pw").is_err());
     }
 
     #[test]

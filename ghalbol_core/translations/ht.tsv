@@ -429,3 +429,9 @@ copy_new_account	Kòmanse ak yon nouvo kont
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol limen — ou ka resevwa mesaj ak apèl
+
+# ——— First start ———
+first_start_note	Aplikasyon an ap prepare. Sa nesesè sèlman apre enstalasyon oswa mizajou.
+
+# ——— Call without a microphone ———
+call_not_heard	Lòt moun nan pa ka tande ou. Tape pou pèmèt mikwo a.

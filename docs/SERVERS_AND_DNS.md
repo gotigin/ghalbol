@@ -54,4 +54,4 @@ Development builds already point there (`apps/ghalbol/env/development.env`). For
 | home mailbox + tunnel | `./ghalbol_delivery/deploy/install_delivery_home.sh` |
 | delivery front + cert on the VM | `CERTBOT_EMAIL=… ./ghalbol_delivery/deploy/setup_delivery_front_gcp.sh` |
 | check delivery end to end | `./ghalbol_delivery/deploy/verify_delivery.sh` |
-| check coord | `COORD_URL=https://coord.ghalbol.com ./ghalbol_coord/deploy/smoke_coord.sh` |
+| check coord | `curl -fsS https://coord.ghalbol.com/health` |

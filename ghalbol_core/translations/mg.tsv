@@ -429,3 +429,9 @@ copy_new_account	Manomboka amin'ny kaonty vaovao
 
 # ——— Android: the notice of the background service ———
 notify_on	Mandeha ny Ghal Bol — afaka mandray hafatra sy antso ianao
+
+# ——— First start ———
+first_start_note	Omanina ny fampiharana. Ilaina izany rehefa avy nametraka na nanavao ihany.
+
+# ——— Call without a microphone ———
+call_not_heard	Tsy mandre anao ilay olona iray. Tsindrio raha hamela ny mikrô.

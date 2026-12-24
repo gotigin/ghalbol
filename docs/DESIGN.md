@@ -103,7 +103,7 @@ One store, encrypted on disk (§ Encrypted storage), for LAN and WAN. Load a thr
 
 ## Notifications
 
-New inbound text, voice notes and files post a notification when they bump unread — that is, the message is new (not a poll replay) and the chat is not open with read receipts on. One notification per chat, replaced by newer mail and removed by `host::set_open_room(Some(peer))`. The body says what arrived ("New message", "Voice message", "File"), never the message text. Blocked contacts never notify. Code: `ghalbol_core/src/message_notify.rs`. Incoming calls keep their own notification (`incoming_call_notify.rs`).
+New inbound text, voice notes and files post a notification when they bump unread — that is, the message is new (not a poll replay) and the chat is not open with read receipts on. One notification per chat, replaced by newer mail and removed by `host::set_open_room(Some(peer))`. The body says what arrived ("New message", "Voice message", "File"), never the message text. Blocked contacts never notify. Code: `ghalbol_core/src/message_notify.rs`. Incoming calls keep their own notification (`incoming_call_notify.rs`). A ring that ends without an answer leaves a missed call notification with the name and the time, also when the caller hung up, but not after **Decline**; `call_history.rs` posts it together with the line in the chat, once per call.
 
 ## Invites
 
