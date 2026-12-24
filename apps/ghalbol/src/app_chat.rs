@@ -13,10 +13,7 @@ impl App {
         self.pull_password(cx);
         let lang = self.lang.clone();
         if self.password.is_empty() {
-            script_eval!(cx, {
-                mod.state.status = #(i18n::phrase(&lang, "enter_password"))
-                ui.identity_copy.render()
-            });
+            self.show_identity_status(cx, &i18n::phrase(&lang, "enter_password"));
             return;
         }
         self.paste.clear();
@@ -747,7 +744,6 @@ impl App {
             ui.chat_log.render()
         });
         let field_hints = [
-            (ids!(password_input), tx("password_hint")),
             (ids!(secret_input), tx("private_key_hex")),
             (ids!(search_input), tx("search_contacts")),
             (ids!(composer), tx("message")),

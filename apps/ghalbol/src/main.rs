@@ -84,6 +84,9 @@ pub struct App {
     open_peer: String,
     #[rust]
     seen_open_gen: f64,
+    /// Unlock screen: open with the private key because the app password is forgotten.
+    #[rust]
+    use_key: bool,
     #[rust]
     create_new: bool,
     #[rust]

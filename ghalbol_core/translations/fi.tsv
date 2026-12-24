@@ -56,7 +56,7 @@ about	Tietoja sovelluksesta Ghal Bol
 about_body	Päästä päähän salattu viestisovellus. Jokainen laite säilyttää oman keskusteluhistoriansa.
 no_status	Tilaa ei ole asetettu
 save_backup	Tallenna varmuuskopio
-save_backup_body	Tallenna salattu varmuuskopio ennen keskustelujen käyttöä. Tätä identiteettiä ei voi palauttaa ilman sitä ja sovelluksen salasanaa.
+save_backup_body	Tallenna salattu varmuuskopio ennen keskustelujen käyttöä.
 back	Takaisin
 join_go	Liity
 add_go	Lisää yhteystieto
@@ -88,6 +88,7 @@ private_key_hex	Yksityinen avain (heksa)
 show	Näytä
 hide	Piilota
 unlock_with_biometrics	Avaa biometriikalla
+forgot_password	Unohditko salasanan?
 delete_identity	Poista identiteetti tältä laitteelta
 import_keystore_backup	Tuo avainsäilön varmuuskopio
 import_backup_body	Liitä koko avainsäilön JSON (tiedosto, joka tallennettiin nimellä ghalbol-keystore.json). Käytä samaa sovelluksen salasanaa kuin lukitusnäytöllä.
@@ -222,6 +223,7 @@ msg_app_namespace_required	Sovelluksen nimiavaruus vaaditaan.
 msg_invalid_app_namespace	Sovelluksen nimiavaruus ei kelpaa.
 msg_too_many_unlock_attempts	Liian monta avausyritystä. Yritä hetken päästä uudelleen.
 msg_wrong_password	Väärä salasana, tai tallennetut tiedot ovat vioittuneet.
+msg_key_other_identity	Tämä yksityinen avain kuuluu toiselle identiteetille.
 msg_biometric_not_available	Biometrinen avaus ei ole käytettävissä.
 msg_biometric_enabled	Biometrinen avaus on otettu käyttöön. Voit avata lukituksen identiteettinäytöltä.
 msg_identity_deleted	Identiteetti poistettu tältä laitteelta
@@ -233,7 +235,7 @@ msg_backup_paste_too_large	Liitetty varmuuskopio on suurempi kuin {mb} MB
 msg_paste_keystore_backup	Liitä avainsäilön JSON-varmuuskopio.
 msg_not_a_backup_json	Tämä ei näytä Ghal Bol -avainsäilön JSON-varmuuskopiolta.
 msg_not_a_backup_file	Tämä tiedosto ei ole avainsäilön JSON-varmuuskopio.
-msg_reveal_key_warning	Kuka tahansa, jolla on tämä avain ja salasanasi, voi hallita tätä identiteettiä.
+msg_reveal_key_warning	Kuka tahansa, jolla on tämä avain, voi hallita tätä identiteettiä.
 msg_password_changed	Salasana vaihdettu. Vie uusi varmuuskopio. Vanhat varmuuskopiot käyttävät yhä vanhaa salasanaa.
 msg_enter_current_and_new	Anna nykyinen salasana ja uusi salasana.
 msg_passwords_do_not_match	Uusi salasana ja vahvistus eivät täsmää.

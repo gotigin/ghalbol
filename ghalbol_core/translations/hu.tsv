@@ -60,7 +60,7 @@ about	A Ghal Bol névjegye
 about_body	Végpontok közötti titkosítású üzenetküldő. Minden eszköz a saját beszélgetési előzményeit őrzi.
 no_status	Nincs állapot beállítva
 save_backup	Mentse el a biztonsági mentést
-save_backup_body	A csevegés előtt mentse el a titkosított biztonsági mentést. Enélkül és az alkalmazásjelszó nélkül ez az identitás nem állítható helyre.
+save_backup_body	A csevegés előtt mentse el a titkosított biztonsági mentést.
 back	Vissza
 join_go	Csatlakozás
 add_go	Névjegy hozzáadása
@@ -94,6 +94,7 @@ private_key_hex	Privát kulcs (hex)
 show	Megjelenítés
 hide	Elrejtés
 unlock_with_biometrics	Feloldás biometrikus azonosítással
+forgot_password	Elfelejtette a jelszavát?
 delete_identity	Identitás törlése erről az eszközről
 import_keystore_backup	Kulcstár-mentés importálása
 import_backup_body	Illessze be a teljes kulcstár-JSON-t (a ghalbol-keystore.json néven mentett fájlt). Ugyanazt az alkalmazásjelszót használja, amelyet a feloldóképernyőn ad meg.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Az alkalmazás névterének megadása kötelező.
 msg_invalid_app_namespace	Érvénytelen alkalmazásnévtér.
 msg_too_many_unlock_attempts	Túl sok feloldási kísérlet. Próbálja újra kicsit később.
 msg_wrong_password	Hibás jelszó, vagy a mentett adatok sérültek.
+msg_key_other_identity	Ez a privát kulcs egy másik identitáshoz tartozik.
 msg_biometric_not_available	A biometrikus feloldás nem érhető el.
 msg_biometric_enabled	Biometrikus feloldás bekapcsolva. Az identitásképernyőn oldhat fel vele.
 msg_identity_deleted	Identitás törölve erről az eszközről
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	A beillesztett mentés nagyobb, mint {mb} MB
 msg_paste_keystore_backup	Illessze be a kulcstár-mentést (JSON).
 msg_not_a_backup_json	Ez nem tűnik Ghal Bol kulcstár-mentésnek (JSON).
 msg_not_a_backup_file	Ez a fájl nem kulcstár-mentés (JSON).
-msg_reveal_key_warning	Aki ismeri ezt a kulcsot és a jelszavát, átveheti az irányítást ezen identitás felett.
+msg_reveal_key_warning	Aki ismeri ezt a kulcsot, átveheti az irányítást ezen identitás felett.
 msg_password_changed	Jelszó módosítva. Exportáljon új biztonsági mentést. A korábbi mentések továbbra is a régi jelszót használják.
 msg_enter_current_and_new	Adja meg a jelenlegi és az új jelszót.
 msg_passwords_do_not_match	Az új jelszó és a megerősítés nem egyezik.

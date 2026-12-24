@@ -60,7 +60,7 @@ about	Ku saabsan Ghal Bol
 about_body	Farriimo laga sirgeeyay dhinac ilaa dhinac. Qalab kastaa wuxuu hayaa qoraalkiisa sheekada.
 no_status	Xaalad lama dejin
 save_backup	Kaydi kaydkaaga
-save_backup_body	Kaydi kaydka sirsan ka hor intaadan sheekeysan. Aqoonsigan lama soo celin karo la'aantiis iyo erayga sirta ee app-ka.
+save_backup_body	Kaydi kaydka sirsan ka hor intaadan sheekeysan.
 back	Dib u noqo
 join_go	Ku biir
 add_go	Ku dar xiriir
@@ -94,6 +94,7 @@ private_key_hex	Furaha gaarka ah (hex)
 show	Muuji
 hide	Qari
 unlock_with_biometrics	Ku fur far ama weji
+forgot_password	Ma ilowday erayga sirta?
 delete_identity	Tirtir aqoonsiga qalabkan
 import_keystore_backup	Soo deji kaydka furayaasha
 import_backup_body	Ku dheji JSON-ka oo dhan ee kaydka furayaasha (faylka loo kaydiyay ghalbol-keystore.json). Isticmaal erayga sirta ee aad ku qorto shaashadda furitaanka.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Magac-meeleedka app-ka waa lagama maarmaan.
 msg_invalid_app_namespace	Magac-meeleedka app-ka ma saxna.
 msg_too_many_unlock_attempts	Isku day furid oo aad u badan. Wax yar kadib isku day.
 msg_wrong_password	Erayga sirta waa khalad, ama xogta la kaydiyay waa dhaawacan tahay.
+msg_key_other_identity	Furahan gaarka ah wuxuu leeyahay aqoonsi kale.
 msg_biometric_not_available	Furitaanka far ama weji lama heli karo.
 msg_biometric_enabled	Furitaanka far ama weji waa la daray. Waxaad ka furi kartaa shaashadda aqoonsiga.
 msg_identity_deleted	Aqoonsiga waa laga tirtiray qalabkan
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Kaydka la dhejiyay wuxuu ka weyn yahay {mb} MB
 msg_paste_keystore_backup	Ku dheji kaydka JSON ee furayaasha.
 msg_not_a_backup_json	Taasi uma eka kayd JSON ah oo furayaasha Ghal Bol.
 msg_not_a_backup_file	Faylkaasi ma aha kayd JSON ah oo furayaasha.
-msg_reveal_key_warning	Qof kasta oo haysta furahan iyo erayga sirtaada wuu maamuli karaa aqoonsigan.
+msg_reveal_key_warning	Qof kasta oo haysta furahan wuu maamuli karaa aqoonsigan.
 msg_password_changed	Erayga sirta waa la beddelay. Dhoofi kayd cusub. Kaydadkii hore weli waxay isticmaalaan erayga sirta ee hore.
 msg_enter_current_and_new	Qor erayga sirta ee hadda iyo mid cusub.
 msg_passwords_do_not_match	Erayga sirta cusub iyo xaqiijintu isma laha.

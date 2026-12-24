@@ -306,7 +306,7 @@ pub fn reveal_secret(app_namespace: &str, password: &str) -> Result<String, Stri
     let (hex, algo) = crate::reveal_secret_key_hex_v1(&cfg(app_namespace), password)
         .map_err(|e| e.to_string())?;
     Ok(format!(
-        "Anyone with this key and your password can control this identity.\n\nAlgorithm: {}\n\n{hex}",
+        "Anyone with this key can control this identity.\n\nAlgorithm: {}\n\n{hex}",
         algo.wire_id()
     ))
 }
@@ -408,6 +408,41 @@ mod password_gate_tests {
             .contains("Invalid"));
         assert!(allow_unlock_attempt("has space").is_err());
     }
+}
+
+/// Algorithm of the identity on this device, readable before unlock, so that an owner who enters
+/// the private key does not have to remember it.
+pub fn stored_algorithm(app_namespace: &str) -> Option<String> {
+    let stored = crate::load_keystore_v1(&cfg(app_namespace)).ok()??;
+    let id = stored.keystore.identity_algorithm.unwrap_or_default();
+    let algorithm = if id.is_empty() {
+        crate::IdentityAlgorithm::Secp256k1
+    } else {
+        crate::IdentityAlgorithm::from_wire_id(&id).ok()?
+    };
+    Some(algorithm.wire_id().to_string())
+}
+
+/// Forgotten app password: the private key and its algorithm open the identity on this device and
+/// everything saved with it. `new_password` replaces the forgotten one. Attempts are not counted:
+/// a private key cannot be guessed.
+pub fn unlock_with_private_key(
+    app_namespace: &str,
+    secret_key_hex: &str,
+    algorithm: &str,
+    new_password: &str,
+) -> Result<UnlockedSession, String> {
+    require_app_password(new_password)?;
+    let algorithm = crate::IdentityAlgorithm::from_wire_id(algorithm)?;
+    let ident = crate::reset_password_with_secret_hex_v1(
+        &cfg(app_namespace),
+        secret_key_hex,
+        algorithm,
+        new_password,
+    )
+    .map_err(|e| e.to_string())?;
+    crate::android_biometric::on_password_changed(app_namespace);
+    install_unlocked(app_namespace, ident)
 }
 
 fn install_unlocked(

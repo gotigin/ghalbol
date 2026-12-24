@@ -56,7 +56,7 @@ about	Maidir le Ghal Bol
 about_body	Teachtaire criptithe ó cheann ceann. Coinníonn gach gléas a stair chomhrá féin.
 no_status	Níl aon stádas socraithe
 save_backup	Sábháil do chúltaca
-save_backup_body	Sábháil an cúltaca criptithe sula n-úsáideann tú comhrá. Ní féidir an t-aitheantas seo a athshlánú gan é agus gan pasfhocal na haipe.
+save_backup_body	Sábháil an cúltaca criptithe sula n-úsáideann tú comhrá.
 back	Siar
 join_go	Glac páirt
 add_go	Cuir teagmhálaí leis
@@ -88,6 +88,7 @@ private_key_hex	Eochair phríobháideach (hex)
 show	Taispeáin
 hide	Folaigh
 unlock_with_biometrics	Díghlasáil le bithmhéadracht
+forgot_password	An ndearna tú dearmad ar an bpasfhocal?
 delete_identity	Scrios an t-aitheantas ar an ngléas seo
 import_keystore_backup	Iompórtáil cúltaca den stór eochracha
 import_backup_body	Greamaigh JSON iomlán an stóir eochracha (an comhad darb ainm ghalbol-keystore.json). Úsáid an pasfhocal aipe céanna a chuireann tú isteach ar an scáileán díghlasála.
@@ -222,6 +223,7 @@ msg_app_namespace_required	Tá ainmspás na haipe ag teastáil.
 msg_invalid_app_namespace	Ainmspás aipe neamhbhailí.
 msg_too_many_unlock_attempts	An iomarca iarrachtaí díghlasála. Bain triail eile as ar ball.
 msg_wrong_password	Pasfhocal mícheart, nó tá na sonraí sábháilte damáistithe.
+msg_key_other_identity	Baineann an eochair phríobháideach seo le haitheantas eile.
 msg_biometric_not_available	Níl díghlasáil bhithmhéadrach ar fáil.
 msg_biometric_enabled	Díghlasáil bhithmhéadrach cumasaithe. Is féidir leat díghlasáil ón scáileán aitheantais.
 msg_identity_deleted	Aitheantas scriosta ón ngléas seo
@@ -233,7 +235,7 @@ msg_backup_paste_too_large	Tá an cúltaca greamaithe níos mó ná {mb} MB
 msg_paste_keystore_backup	Greamaigh cúltaca JSON an stóir eochracha.
 msg_not_a_backup_json	Ní cosúil gur cúltaca JSON de stór eochracha Ghal Bol é sin.
 msg_not_a_backup_file	Ní cúltaca JSON de stór eochracha é an comhad sin.
-msg_reveal_key_warning	Is féidir le duine ar bith a bhfuil an eochair seo agus do phasfhocal aige an t-aitheantas seo a rialú.
+msg_reveal_key_warning	Is féidir le duine ar bith a bhfuil an eochair seo aige an t-aitheantas seo a rialú.
 msg_password_changed	Pasfhocal athraithe. Easpórtáil cúltaca nua. Úsáideann cúltacaí níos sine an seanphasfhocal fós.
 msg_enter_current_and_new	Cuir isteach an pasfhocal reatha agus pasfhocal nua.
 msg_passwords_do_not_match	Ní hionann an pasfhocal nua agus an deimhniú.

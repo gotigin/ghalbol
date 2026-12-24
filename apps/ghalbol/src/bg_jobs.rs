@@ -69,10 +69,7 @@ pub fn start_biometric_unlock(namespace: String) -> bool {
         .spawn(move || {
             let outcome = match host::unlock_with_biometric(&namespace) {
                 Ok(session) => {
-                    let net_status = match host::start_network(&session.app_namespace) {
-                        Ok(_) => String::new(),
-                        Err(e) => format!("Network: {e}"),
-                    };
+                    let net_status = network_status(&session.app_namespace);
                     UnlockOutcome::Session {
                         session,
                         creating: false,
@@ -91,6 +88,14 @@ pub fn start_biometric_unlock(namespace: String) -> bool {
     true
 }
 
+/// Start the network; a failure is a line for the hub, not a failed unlock.
+fn network_status(namespace: &str) -> String {
+    match host::start_network(namespace) {
+        Ok(_) => String::new(),
+        Err(e) => format!("Network: {e}"),
+    }
+}
+
 /// Start Argon2 unlock (+ optional `start_network`) off the UI thread.
 /// Returns false if a job is already running.
 pub fn start_unlock(
@@ -100,6 +105,7 @@ pub fn start_unlock(
     algorithm: String,
     secret: String,
     relock_only: bool,
+    by_key: bool,
 ) -> bool {
     {
         let mut s = lock_slot(unlock_slot());
@@ -112,7 +118,19 @@ pub fn start_unlock(
     let _ = std::thread::Builder::new()
         .name("ghalbol-unlock".into())
         .spawn(move || {
-            let outcome = if relock_only {
+            let outcome = if by_key {
+                match host::unlock_with_private_key(&namespace, &secret, &algorithm, &password) {
+                    Ok(_) if relock_only => UnlockOutcome::RelockOk {
+                        public_key_hex: String::new(),
+                    },
+                    Ok(session) => UnlockOutcome::Session {
+                        net_status: network_status(&session.app_namespace),
+                        session,
+                        creating: false,
+                    },
+                    Err(e) => UnlockOutcome::Err(e),
+                }
+            } else if relock_only {
                 match host::reveal_secret(&namespace, &password) {
                     Ok(_) => UnlockOutcome::RelockOk {
                         public_key_hex: String::new(),
@@ -138,10 +156,7 @@ pub fn start_unlock(
                         let net_status = if creating {
                             String::new()
                         } else {
-                            match host::start_network(&session.app_namespace) {
-                                Ok(_) => String::new(),
-                                Err(e) => format!("Network: {e}"),
-                            }
+                            network_status(&session.app_namespace)
                         };
                         UnlockOutcome::Session {
                             session,

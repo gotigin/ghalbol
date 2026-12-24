@@ -103,6 +103,17 @@ pub(crate) fn store_relative_name(cfg: &StorageConfig, path: &str) -> Option<Str
     (parts.len() >= 2 && matches!(parts[0], "voice" | "attach")).then(|| parts.join("/"))
 }
 
+/// Like [`store_relative_name`] for a path saved while the app's data was in another folder: on
+/// the device it was moved from, or under another user name. The caller checks that the store
+/// holds this file, because a file from elsewhere can have a path that looks the same.
+pub(crate) fn moved_store_name(path: &str) -> Option<String> {
+    let parts: Vec<&str> = path.trim().split(['/', '\\']).collect();
+    let store = parts.iter().rposition(|p| [UI_DATA_DIR_NAME, LEGACY_UI_DATA_DIR_NAME].contains(p))?;
+    let rel = &parts[store + 1..];
+    let plain = rel.iter().all(|p| !matches!(*p, "" | "." | ".."));
+    (rel.len() >= 2 && plain && matches!(rel[0], "voice" | "attach")).then(|| rel.join("/"))
+}
+
 /// Move a pre-rename `ghal_bol/` folder into `ghalbol/` the first time stores are resolved.
 ///
 /// A post-rename build may already have created an empty `ghalbol/`; legacy entries are moved
@@ -312,6 +323,19 @@ mod tests {
             contacts_v1_path(&cfg),
             Err(KeystoreStorageError::BadNamespace)
         ));
+    }
+
+    #[test]
+    fn moved_store_name_reads_paths_of_other_devices() {
+        for (path, name) in [
+            ("/data/user/0/com.ghalbol/files/ghalbol/voice/m.opus", Some("voice/m.opus")),
+            ("C:\\Users\\a\\ghal_bol\\attach\\downloads\\p.jpg", Some("attach/downloads/p.jpg")),
+            ("/home/a/ghalbol/attach/../keystore", None),
+            ("/home/a/ghalbol/contacts", None),
+            ("/home/a/voice/m.opus", None),
+        ] {
+            assert_eq!(moved_store_name(path).as_deref(), name, "{path}");
+        }
     }
 
     #[test]

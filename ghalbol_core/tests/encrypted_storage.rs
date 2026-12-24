@@ -143,5 +143,41 @@ fn earlier_data_is_encrypted_on_unlock_and_stays_readable() {
     host::unlock(NS, "second password").unwrap();
     check();
     assert_eq!(leaks(home.path()), Vec::<String>::new());
+
+    // Forgotten password: the private key and its algorithm are enough.
+    let shown = host::reveal_secret(NS, "second password").unwrap();
+    let key = shown.lines().last().unwrap().to_string();
+    let algorithm = host::unlocked_algorithm().unwrap();
+    host::lock();
+    assert_eq!(host::stored_algorithm(NS), Some(algorithm.clone()));
+    let other_key = "11".repeat(32);
+    assert!(host::unlock_with_private_key(NS, &other_key, &algorithm, "third password").is_err());
+    assert!(host::reveal_secret(NS, "second password").is_ok());
+    host::unlock_with_private_key(NS, &key, &algorithm, "third password").unwrap();
+    check();
+    host::lock();
+    assert!(host::reveal_secret(NS, "second password").is_err());
+    host::unlock(NS, "third password").unwrap();
+    check();
+    host::lock();
+
+    // The app's data on a new device, in another folder and without the keystore.
+    let new_home = tempfile::TempDir::new().unwrap();
+    let new_data = new_home.path().join("other-user").join(NS);
+    for file in files_under(&data) {
+        if !file.file_name().unwrap().to_string_lossy().starts_with("keystore_v1") {
+            let to = new_data.join(file.strip_prefix(&data).unwrap());
+            fs::create_dir_all(to.parent().unwrap()).unwrap();
+            fs::copy(&file, to).unwrap();
+        }
+    }
+    fs::remove_dir_all(&data).unwrap();
+    // SAFETY: no thread of this test reads the environment now.
+    unsafe { std::env::set_var("XDG_DATA_HOME", new_home.path().join("other-user")) };
+    assert!(!host::keystore_exists(NS));
+    host::unlock_with_options(NS, "new device", Some(&algorithm), Some(&key)).unwrap();
+    check();
+    host::save_attachment(photo.to_str().unwrap()).unwrap();
+    assert_eq!(fs::read(&saved).unwrap(), b"picture-bytes");
     host::lock();
 }

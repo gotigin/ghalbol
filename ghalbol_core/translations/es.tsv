@@ -60,7 +60,7 @@ about	Acerca de Ghal Bol
 about_body	Mensajería cifrada de extremo a extremo. Cada dispositivo guarda su propio historial.
 no_status	Sin estado
 save_backup	Guarda tu copia de seguridad
-save_backup_body	Guarda la copia de seguridad cifrada antes de chatear. Sin ella y sin la contraseña de la app, esta identidad no se puede recuperar.
+save_backup_body	Guarda la copia de seguridad cifrada antes de chatear.
 back	Atrás
 join_go	Unirse
 add_go	Añadir contacto
@@ -94,6 +94,7 @@ private_key_hex	Clave privada (hex)
 show	Mostrar
 hide	Ocultar
 unlock_with_biometrics	Desbloquear con biometría
+forgot_password	¿Olvidaste la contraseña?
 delete_identity	Eliminar la identidad de este dispositivo
 import_keystore_backup	Importar copia del almacén de claves
 import_backup_body	Pega el JSON completo del almacén de claves (el archivo guardado como ghalbol-keystore.json). Usa la misma contraseña de la app que escribes en la pantalla de desbloqueo.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Se necesita el espacio de nombres de la app.
 msg_invalid_app_namespace	El espacio de nombres de la app no es válido.
 msg_too_many_unlock_attempts	Demasiados intentos de desbloqueo. Inténtalo de nuevo en un momento.
 msg_wrong_password	Contraseña incorrecta, o los datos guardados están dañados.
+msg_key_other_identity	Esta clave privada pertenece a otra identidad.
 msg_biometric_not_available	El desbloqueo biométrico no está disponible.
 msg_biometric_enabled	Desbloqueo biométrico activado. Puedes desbloquear desde la pantalla de identidad.
 msg_identity_deleted	Identidad eliminada de este dispositivo
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	La copia pegada supera los {mb} MB
 msg_paste_keystore_backup	Pega la copia JSON del almacén de claves.
 msg_not_a_backup_json	Eso no parece una copia JSON del almacén de claves de Ghal Bol.
 msg_not_a_backup_file	Ese archivo no es una copia JSON del almacén de claves.
-msg_reveal_key_warning	Cualquiera que tenga esta clave y tu contraseña puede controlar esta identidad.
+msg_reveal_key_warning	Cualquiera que tenga esta clave puede controlar esta identidad.
 msg_password_changed	Contraseña cambiada. Exporta una copia nueva. Las copias anteriores siguen usando la contraseña antigua.
 msg_enter_current_and_new	Escribe la contraseña actual y una nueva.
 msg_passwords_do_not_match	La contraseña nueva y la confirmación no coinciden.

@@ -60,7 +60,7 @@ about	Malunga ne-Ghal Bol
 about_body	Inkqubo yemiyalezo efihliweyo ukusuka esiphelweni ukuya esiphelweni. Isixhobo ngasinye sigcina imbali yaso yencoko.
 no_status	Akukho meko imisiweyo
 save_backup	Gcina ikopi yogcino yakho
-save_backup_body	Gcina ikopi yogcino efihliweyo phambi kokusebenzisa incoko. Esi sazisi asinakubuyiselwa ngaphandle kwayo kunye nephasiwedi yosetyenziso.
+save_backup_body	Gcina ikopi yogcino efihliweyo phambi kokusebenzisa incoko.
 back	Emva
 join_go	Joyina
 add_go	Yongeza umqhagamshelwano
@@ -94,6 +94,7 @@ private_key_hex	Isitshixo sabucala (hex)
 show	Bonisa
 hide	Fihla
 unlock_with_biometrics	Vula nge-biometric
+forgot_password	Ulibele iphasiwedi?
 delete_identity	Cima isazisi kwesi sixhobo
 import_keystore_backup	Ngenisa ikopi yogcino yezitshixo
 import_backup_body	Ncamathisela yonke i-JSON yezitshixo (ifayile egcinwe njenge-ghalbol-keystore.json). Sebenzisa iphasiwedi yosetyenziso efanayo oyifaka kwiskrini sokuvula.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Indawo yegama yosetyenziso iyafuneka.
 msg_invalid_app_namespace	Indawo yegama yosetyenziso engasebenziyo.
 msg_too_many_unlock_attempts	Imizamo yokuvula mininzi kakhulu. Zama kwakhona kungekudala.
 msg_wrong_password	Iphasiwedi engalunganga, okanye idatha egciniweyo yonakele.
+msg_key_other_identity	Esi sitshixo sabucala sesesinye isazisi.
 msg_biometric_not_available	Ukuvula nge-biometric akufumaneki.
 msg_biometric_enabled	Ukuvula nge-biometric kuvuliwe. Ungavula kwiskrini sesazisi.
 msg_identity_deleted	Isazisi sicinyiwe kwesi sixhobo
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Ikopi yogcino encamathiselweyo inkulu kune-{mb} MB
 msg_paste_keystore_backup	Ncamathisela ikopi yogcino ye-JSON yezitshixo.
 msg_not_a_backup_json	Oko akubonakali njengekopi yogcino ye-JSON yezitshixo ze-Ghal Bol.
 msg_not_a_backup_file	Loo fayile ayiyokopi yogcino ye-JSON yezitshixo.
-msg_reveal_key_warning	Nabani na onesi sitshixo nephasiwedi yakho angalawula esi sazisi.
+msg_reveal_key_warning	Nabani na onesi sitshixo angalawula esi sazisi.
 msg_password_changed	Iphasiwedi itshintshiwe. Thumela ngaphandle ikopi yogcino entsha. Iikopi zogcino ezindala zisasebenzisa iphasiwedi endala.
 msg_enter_current_and_new	Faka iphasiwedi yangoku kunye nephasiwedi entsha.
 msg_passwords_do_not_match	Iphasiwedi entsha kunye nesiqinisekiso azifani.

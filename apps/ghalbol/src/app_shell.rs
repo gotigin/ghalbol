@@ -74,6 +74,8 @@ fn note_exit_back_press(cx: &mut Cx) -> Result<bool, ()> {
 impl App {
     pub(crate) fn push_identity_copy(&mut self, cx: &mut Cx) {
         let exists = host::keystore_exists(&self.namespace);
+        // The private key opens the identity on this device when the password is forgotten.
+        let by_key = exists && self.use_key;
         let primary = i18n::tr(if exists {
             "unlock"
         } else if self.create_new {
@@ -81,26 +83,34 @@ impl App {
         } else {
             "import_identity"
         });
-        let hint = i18n::tr(if exists {
+        let hint = i18n::tr(if exists && !by_key {
             "hint_unlock_long"
-        } else if self.create_new {
+        } else if self.create_new && !by_key {
             "hint_create"
         } else {
             "hint_import_key"
         });
-        let mode = i18n::tr(if self.create_new {
+        let mode = i18n::tr(if by_key {
+            "back"
+        } else if exists {
+            "forgot_password"
+        } else if self.create_new {
             "import_existing_key"
         } else {
             "create_new_identity"
         });
         let setup = !exists && !self.ui_locked;
-        let show_secret = setup && !self.create_new;
+        let show_delete = exists && !by_key;
+        let show_mode = setup || exists;
+        let show_algo = setup || by_key;
+        let show_secret = by_key || (setup && !self.create_new);
+        let password_hint = i18n::tr(if by_key { "new_password" } else { "password_hint" });
         #[cfg(target_os = "android")]
         let show_biometric =
-            exists && host::biometric_unlock_available(&self.namespace) && !self.ui_locked;
+            exists && !by_key && host::biometric_unlock_available(&self.namespace) && !self.ui_locked;
         #[cfg(not(target_os = "android"))]
         let show_biometric = false;
-        let algo_line = if setup {
+        let algo_line = if show_algo {
             i18n::trf("msg_algorithm_line", &[("name", &self.algorithm)])
         } else {
             String::new()
@@ -111,26 +121,29 @@ impl App {
             mod.state.algo_line = #(algo_line)
             ui.unlock_button.set_text(#(primary))
             ui.mode_button.set_text(#(mode))
-            ui.mode_button.set_visible(#(setup))
+            ui.mode_button.set_visible(#(show_mode))
             ui.secret_row.set_visible(#(show_secret))
-            ui.algo_row.set_visible(#(setup))
-            ui.delete_button.set_visible(#(exists))
+            ui.algo_row.set_visible(#(show_algo))
+            ui.delete_button.set_visible(#(show_delete))
             ui.import_backup_button.set_visible(#(setup))
             ui.biometric_button.set_visible(#(show_biometric))
             ui.identity_copy.render()
         });
         // A read-only Selectable bound to state can skip relayout; push the words.
         self.ui.text_input(cx, ids!(hint_label)).set_text(cx, &hint);
-        self.ui.widget(cx, ids!(mode_button)).set_visible(cx, setup);
+        self.ui.widget(cx, ids!(mode_button)).set_visible(cx, show_mode);
         self.ui.widget(cx, ids!(secret_row)).set_visible(cx, show_secret);
-        self.ui.widget(cx, ids!(algo_row)).set_visible(cx, setup);
-        self.ui.widget(cx, ids!(delete_button)).set_visible(cx, exists);
+        self.ui.widget(cx, ids!(algo_row)).set_visible(cx, show_algo);
+        self.ui.widget(cx, ids!(delete_button)).set_visible(cx, show_delete);
         self.ui.widget(cx, ids!(import_backup_button)).set_visible(cx, setup);
         self.ui
             .widget(cx, ids!(biometric_button))
             .set_visible(cx, show_biometric);
-        // Algo chips while creating or importing — never on unlock.
-        if setup {
+        self.ui
+            .text_input(cx, ids!(password_input))
+            .set_empty_text(cx, password_hint);
+        // Algo chips while creating or importing, or opening with the private key.
+        if show_algo {
             self.mark_algorithm(cx);
             self.ui.widget(cx, ids!(algo_ed)).set_visible(cx, true);
             self.ui.widget(cx, ids!(algo_p256)).set_visible(cx, true);
@@ -381,10 +394,7 @@ impl App {
                     if self.session.is_some() {
                         self.show_call_line(cx, msg);
                     } else {
-                        script_eval!(cx, {
-                            mod.state.status = #(msg)
-                            ui.identity_copy.render()
-                        });
+                        self.show_identity_status(cx, &msg);
                     }
                     return true;
                 }
@@ -766,6 +776,24 @@ impl App {
         self.sync_algorithm(cx);
     }
 
+    /// The line under the title of the unlock screen.
+    pub(crate) fn show_identity_status(&mut self, cx: &mut Cx, text: &str) {
+        script_eval!(cx, {
+            mod.state.status = #(text.to_string())
+            ui.identity_copy.render()
+        });
+        // Like `hint_label`: a line that is already there keeps its old words.
+        self.ui.text_input(cx, ids!(status_label)).set_text(cx, text);
+    }
+
+    /// Forget the typed password and private key, on screen and in memory.
+    pub(crate) fn clear_unlock_fields(&mut self, cx: &mut Cx) {
+        self.password.clear();
+        self.secret.clear();
+        self.ui.text_input(cx, ids!(password_input)).set_text(cx, "");
+        self.ui.text_input(cx, ids!(secret_input)).set_text(cx, "");
+    }
+
     pub(crate) fn sync_algorithm(&mut self, cx: &mut Cx) {
         let gen_val = script_eval!(cx, { mod.state.algo_gen });
         let algo_n = splash_f64(cx, gen_val);
@@ -784,23 +812,14 @@ impl App {
 
     pub(crate) fn submit_biometric_unlock(&mut self, cx: &mut Cx) {
         if crate::bg_jobs::unlock_busy() {
-            script_eval!(cx, {
-                mod.state.status = #(i18n::tr("still_unlocking"))
-                ui.identity_copy.render()
-            });
+            self.show_identity_status(cx, &i18n::tr("still_unlocking"));
             return;
         }
         if !crate::bg_jobs::start_biometric_unlock(self.namespace.clone()) {
-            script_eval!(cx, {
-                mod.state.status = #(i18n::tr("still_unlocking"))
-                ui.identity_copy.render()
-            });
+            self.show_identity_status(cx, &i18n::tr("still_unlocking"));
             return;
         }
-        script_eval!(cx, {
-            mod.state.status = #(i18n::tr("waiting_for_biometrics"))
-            ui.identity_copy.render()
-        });
+        self.show_identity_status(cx, &i18n::tr("waiting_for_biometrics"));
     }
 
     pub(crate) fn submit_unlock(&mut self, cx: &mut Cx) {
@@ -808,24 +827,15 @@ impl App {
         self.pull_password(cx);
         let password = self.password.clone();
         if password.is_empty() {
-            script_eval!(cx, {
-                mod.state.status = #(i18n::tr("msg_app_password_required"))
-                ui.identity_copy.render()
-            });
+            self.show_identity_status(cx, &i18n::tr("msg_app_password_required"));
             return;
         }
         if crate::bg_jobs::unlock_busy() {
-            script_eval!(cx, {
-                mod.state.status = #(i18n::tr("still_unlocking"))
-                ui.identity_copy.render()
-            });
+            self.show_identity_status(cx, &i18n::tr("still_unlocking"));
             return;
         }
         let relock_only = self.ui_locked && self.session.is_some();
-        script_eval!(cx, {
-            mod.state.status = #(i18n::tr("unlocking"))
-            ui.identity_copy.render()
-        });
+        self.show_identity_status(cx, &i18n::tr("unlocking"));
         if !crate::bg_jobs::start_unlock(
             self.namespace.clone(),
             password,
@@ -833,11 +843,9 @@ impl App {
             self.algorithm.clone(),
             self.secret.clone(),
             relock_only,
+            self.use_key,
         ) {
-            script_eval!(cx, {
-                mod.state.status = #(i18n::tr("still_unlocking"))
-                ui.identity_copy.render()
-            });
+            self.show_identity_status(cx, &i18n::tr("still_unlocking"));
         }
     }
 
@@ -857,8 +865,8 @@ impl App {
         match outcome {
             crate::bg_jobs::UnlockOutcome::RelockOk { public_key_hex } => {
                 self.ui_locked = false;
-                self.password.clear();
-                script_eval!(cx, { ui.password_input.set_text("") });
+                self.use_key = false;
+                self.clear_unlock_fields(cx);
                 self.show_hub(cx, &public_key_hex, "");
             }
             crate::bg_jobs::UnlockOutcome::Session {
@@ -866,8 +874,8 @@ impl App {
                 creating,
                 net_status,
             } => {
-                self.password.clear();
-                script_eval!(cx, { ui.password_input.set_text("") });
+                self.use_key = false;
+                self.clear_unlock_fields(cx);
                 self.configure_secret_field(cx, ids!(password_input), ids!(password_eye), true);
                 self.configure_secret_field(cx, ids!(secret_input), ids!(secret_eye), true);
                 let pk = session.public_key_hex.clone();
@@ -887,10 +895,7 @@ impl App {
             }
             crate::bg_jobs::UnlockOutcome::Err(e) => {
                 let e = crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e));
-                script_eval!(cx, {
-                    mod.state.status = #(e)
-                    ui.identity_copy.render()
-                });
+                self.show_identity_status(cx, &e);
             }
         }
     }
@@ -1021,16 +1026,15 @@ impl App {
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.ui_locked = true;
         host::remove_opened_copies();
-        self.password.clear();
+        self.clear_unlock_fields(cx);
         self.release_composer_key_focus(cx);
         host::set_open_room(None);
         script_eval!(cx, {
-            mod.state.status = #(i18n::tr("locked_hint"))
             ui.hub_view.set_visible(false)
             ui.sheet_view.set_visible(false)
             ui.identity_view.set_visible(true)
-            ui.identity_copy.render()
         });
+        self.show_identity_status(cx, &i18n::tr("locked_hint"));
         self.push_identity_copy(cx);
         self.set_screen(cx, "identity");
     }
@@ -1059,15 +1063,14 @@ impl App {
         self.pending_invite.clear();
         script_eval!(cx, {
             mod.state.screen = "identity"
-            mod.state.status = ""
             mod.state.roster = []
             mod.state.selected_pk = ""
             mod.state.open_gen = 0
             ui.hub_view.set_visible(false)
             ui.sheet_view.set_visible(false)
             ui.identity_view.set_visible(true)
-            ui.identity_copy.render()
         });
+        self.show_identity_status(cx, "");
         self.seen_open_gen = 0.0;
         self.page.clear();
         self.push_identity_copy(cx);
@@ -1598,10 +1601,7 @@ impl App {
                     Ok(session) => self.finish_import_backup(cx, session),
                     Err(e) => {
                         let e = crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e));
-                        script_eval!(cx, {
-                            mod.state.status = #(e)
-                            ui.identity_copy.render()
-                        });
+                        self.show_identity_status(cx, &e);
                     }
                 }
             }

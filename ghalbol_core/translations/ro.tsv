@@ -56,7 +56,7 @@ about	Despre Ghal Bol
 about_body	Mesagerie criptată end-to-end. Fiecare dispozitiv își păstrează propriul istoric.
 no_status	Niciun status setat
 save_backup	Salvează copia de rezervă
-save_backup_body	Salvează copia de rezervă criptată înainte de a folosi chatul. Fără ea și fără parola aplicației, această identitate nu poate fi recuperată.
+save_backup_body	Salvează copia de rezervă criptată înainte de a folosi chatul.
 back	Înapoi
 join_go	Alătură-te
 add_go	Adaugă contact
@@ -88,6 +88,7 @@ private_key_hex	Cheie privată (hex)
 show	Afișează
 hide	Ascunde
 unlock_with_biometrics	Deblochează biometric
+forgot_password	Ai uitat parola?
 delete_identity	Șterge identitatea de pe acest dispozitiv
 import_keystore_backup	Importă copia depozitului de chei
 import_backup_body	Lipește întregul JSON al depozitului de chei (fișierul salvat ca ghalbol-keystore.json). Folosește aceeași parolă a aplicației pe care o introduci la deblocare.
@@ -222,6 +223,7 @@ msg_app_namespace_required	Spațiul de nume al aplicației este obligatoriu.
 msg_invalid_app_namespace	Spațiu de nume al aplicației nevalid.
 msg_too_many_unlock_attempts	Prea multe încercări de deblocare. Încearcă din nou în curând.
 msg_wrong_password	Parolă greșită sau datele salvate sunt deteriorate.
+msg_key_other_identity	Această cheie privată aparține altei identități.
 msg_biometric_not_available	Deblocarea biometrică nu este disponibilă.
 msg_biometric_enabled	Deblocarea biometrică este activată. Poți debloca din ecranul de identitate.
 msg_identity_deleted	Identitatea a fost ștearsă de pe acest dispozitiv
@@ -233,7 +235,7 @@ msg_backup_paste_too_large	Copia de rezervă lipită depășește {mb} MB
 msg_paste_keystore_backup	Lipește copia JSON a depozitului de chei.
 msg_not_a_backup_json	Nu pare a fi o copie JSON a depozitului de chei Ghal Bol.
 msg_not_a_backup_file	Acest fișier nu este o copie JSON a depozitului de chei.
-msg_reveal_key_warning	Oricine are această cheie și parola ta poate controla această identitate.
+msg_reveal_key_warning	Oricine are această cheie poate controla această identitate.
 msg_password_changed	Parola a fost schimbată. Exportă o copie de rezervă nouă. Copiile mai vechi folosesc tot parola veche.
 msg_enter_current_and_new	Introdu parola actuală și o parolă nouă.
 msg_passwords_do_not_match	Parola nouă și confirmarea nu se potrivesc.

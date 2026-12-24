@@ -56,7 +56,7 @@ about	Informazioni su Ghal Bol
 about_body	Messenger con crittografia end-to-end. Ogni dispositivo conserva la propria cronologia.
 no_status	Nessuno stato impostato
 save_backup	Salva il backup
-save_backup_body	Salva il backup cifrato prima di usare la chat. Senza di esso e senza la password dell'app questa identità non può essere recuperata.
+save_backup_body	Salva il backup cifrato prima di usare la chat.
 back	Indietro
 join_go	Unisciti
 add_go	Aggiungi contatto
@@ -88,6 +88,7 @@ private_key_hex	Chiave privata (esadecimale)
 show	Mostra
 hide	Nascondi
 unlock_with_biometrics	Sblocca con biometria
+forgot_password	Password dimenticata?
 delete_identity	Elimina l'identità da questo dispositivo
 import_keystore_backup	Importa backup dell'archivio chiavi
 import_backup_body	Incolla l'intero JSON dell'archivio chiavi (il file salvato come ghalbol-keystore.json). Usa la stessa password dell'app che inserisci nella schermata di sblocco.
@@ -222,6 +223,7 @@ msg_app_namespace_required	Lo spazio dei nomi dell'app è obbligatorio.
 msg_invalid_app_namespace	Spazio dei nomi dell'app non valido.
 msg_too_many_unlock_attempts	Troppi tentativi di sblocco. Riprova tra poco.
 msg_wrong_password	Password errata, oppure i dati salvati sono danneggiati.
+msg_key_other_identity	Questa chiave privata appartiene a un'altra identità.
 msg_biometric_not_available	Lo sblocco biometrico non è disponibile.
 msg_biometric_enabled	Sblocco biometrico attivato. Puoi sbloccare dalla schermata dell'identità.
 msg_identity_deleted	Identità eliminata da questo dispositivo
@@ -233,7 +235,7 @@ msg_backup_paste_too_large	Il backup incollato supera {mb} MB
 msg_paste_keystore_backup	Incolla il backup JSON dell'archivio chiavi.
 msg_not_a_backup_json	Questo non sembra un backup JSON dell'archivio chiavi di Ghal Bol.
 msg_not_a_backup_file	Questo file non è un backup JSON dell'archivio chiavi.
-msg_reveal_key_warning	Chiunque abbia questa chiave e la tua password può controllare questa identità.
+msg_reveal_key_warning	Chiunque abbia questa chiave può controllare questa identità.
 msg_password_changed	Password cambiata. Esporta un nuovo backup. I backup precedenti usano ancora la vecchia password.
 msg_enter_current_and_new	Inserisci la password attuale e una nuova password.
 msg_passwords_do_not_match	La nuova password e la conferma non coincidono.

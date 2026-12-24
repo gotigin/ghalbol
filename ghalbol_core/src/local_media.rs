@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 use rand_core::{OsRng, RngCore};
 use zeroize::Zeroizing;
 
-use crate::app_paths::{resolve_user_file_path, store_relative_name, ui_data_dir};
+use crate::app_paths::{moved_store_name, resolve_user_file_path, store_relative_name, ui_data_dir};
 use crate::local_store::{self, StoreKey};
 use crate::storage::StorageConfig;
 
@@ -53,10 +53,20 @@ pub(crate) fn write(cfg: &StorageConfig, path: &Path, bytes: &[u8]) -> Result<()
     write_sealed(cfg, &key, &name, bytes).map(|_| ())
 }
 
+/// Name inside the store of the file a transcript row's path means, also after the app's data was
+/// moved to another device or folder.
+fn own_name(cfg: &StorageConfig, path: &str) -> Option<String> {
+    store_relative_name(cfg, path).or_else(|| {
+        let name = moved_store_name(path)?;
+        let key = local_store::current_key().ok()?;
+        sealed_path(cfg, &key, &name).ok()?.exists().then_some(name)
+    })
+}
+
 /// Read a file by the path a transcript row holds. Files the person sent from elsewhere on a
 /// computer are read where they are.
 pub(crate) fn read(cfg: &StorageConfig, path: &str) -> Result<Vec<u8>, String> {
-    let Some(name) = store_relative_name(cfg, path) else {
+    let Some(name) = own_name(cfg, path) else {
         return fs::read(path.trim()).map_err(|e| e.to_string());
     };
     read_own(cfg, path, &name)
@@ -64,7 +74,7 @@ pub(crate) fn read(cfg: &StorageConfig, path: &str) -> Result<Vec<u8>, String> {
 
 /// Like [`read`], but refuses anything outside the app's own store.
 pub(crate) fn read_own_file(cfg: &StorageConfig, path: &str) -> Result<Vec<u8>, String> {
-    let name = store_relative_name(cfg, path).ok_or("file path outside app storage")?;
+    let name = own_name(cfg, path).ok_or("file path outside app storage")?;
     read_own(cfg, path, &name)
 }
 
@@ -88,7 +98,7 @@ fn read_own(cfg: &StorageConfig, path: &str, name: &str) -> Result<Vec<u8>, Stri
 /// Size of the content, or `None` when there is no such file.
 pub(crate) fn len(cfg: &StorageConfig, path: &str) -> Option<u64> {
     let file_len = |p: &Path| fs::metadata(p).ok().filter(|m| m.is_file()).map(|m| m.len());
-    if let Some(name) = store_relative_name(cfg, path) {
+    if let Some(name) = own_name(cfg, path) {
         let key = local_store::current_key().ok()?;
         if let Some(n) = file_len(&sealed_path(cfg, &key, &name).ok()?) {
             return n.checked_sub(local_store::OVERHEAD);
