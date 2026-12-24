@@ -608,6 +608,7 @@ impl App {
 
     fn show_photo(&mut self, cx: &mut Cx, path: String) {
         self.release_composer_key_focus(cx);
+        self.photo_place = if self.chat_log_near_bottom(cx) { None } else { self.chat_place(cx) };
         if let Some(mut photo) = self.ui.widget(cx, ids!(photo_full)).borrow_mut::<ChatPhoto>() {
             photo.show(cx, &path);
         }
@@ -626,12 +627,17 @@ impl App {
         self.ui.widget(cx, ids!(photo_view)).set_visible(cx, false);
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, true);
         self.ui.redraw(cx);
+        match self.photo_place.take() {
+            Some(place) => self.keep_place(cx, place),
+            None => self.pin_chat_bottom(cx),
+        }
         true
     }
 
     /// Draw photos that a worker has finished; the chat stays at its end if it was there.
     pub(crate) fn show_decoded_photos(&mut self, cx: &mut Cx) {
-        let at_end = self.chat_log_near_bottom(cx);
+        // Between a grown photo and the next frame of a pin the chat is not at its end yet.
+        let at_end = self.pin.is_some() || self.chat_log_near_bottom(cx);
         if !chat_photo::take_decoded(cx) {
             return;
         }
@@ -951,7 +957,6 @@ impl App {
             peer_changed
         };
         self.enter_room(&pk);
-        host::clear_unread(&self.namespace, &pk);
         // Force roster repaint so open-room green / unread blue wash update now
         // (not only after the next contacts_version bump).
         self.roster_ver = u64::MAX;
@@ -1023,52 +1028,6 @@ impl App {
         if banner.visible() != unknown {
             banner.set_visible(cx, unknown);
             self.ui.view(cx, ids!(chat_col)).redraw(cx);
-        }
-    }
-
-    /// True when the last rendered chat row sits within ~140 px of the visible
-    /// bottom of `chat_log` (Flutter `_stickToBottomThreshold`), or nothing is drawn yet.
-    pub(crate) fn chat_log_near_bottom(&self, cx: &mut Cx) -> bool {
-        let log = self.ui.view(cx, ids!(chat_log));
-        let log_rect = log.area().rect(cx);
-        if log_rect.size.y <= 0.0 {
-            return true;
-        }
-        let Some(inner) = log.borrow_mut() else {
-            return true;
-        };
-        let Some((_, last)) = inner.children.last() else {
-            return true;
-        };
-        let last_rect = last.area().rect(cx);
-        if last_rect.size.y <= 0.0 {
-            return true;
-        }
-        last_rect.pos.y + last_rect.size.y <= log_rect.pos.y + log_rect.size.y + 140.0
-    }
-
-    /// Scroll `chat_log` to its end once the new content height is known.
-    /// `set_scroll_pos` clamps to the *last drawn* total, so an immediate call
-    /// after `render()` stops short — re-apply on the next frames. Two were too few for a
-    /// chat that opens with photos in it: its last message stayed cut off.
-    pub(crate) fn pin_chat_bottom(&mut self, cx: &mut Cx) {
-        self.pin_chat_frames = 6;
-        self.ui
-            .view(cx, ids!(chat_log))
-            .set_scroll_pos(cx, dvec2(0.0, 1.0e9));
-        let _ = cx.new_next_frame();
-    }
-
-    pub(crate) fn apply_chat_pin_frame(&mut self, cx: &mut Cx) {
-        if self.pin_chat_frames == 0 {
-            return;
-        }
-        self.pin_chat_frames -= 1;
-        self.ui
-            .view(cx, ids!(chat_log))
-            .set_scroll_pos(cx, dvec2(0.0, 1.0e9));
-        if self.pin_chat_frames > 0 {
-            let _ = cx.new_next_frame();
         }
     }
 
@@ -1254,29 +1213,6 @@ impl App {
         if follow {
             self.pin_chat_bottom(cx);
         }
-    }
-
-    /// The button over the chat that goes to its newest message, with the number of messages
-    /// that arrived since the person scrolled up.
-    pub(crate) fn sync_newest_button(&mut self, cx: &mut Cx) {
-        let away = !self.open_peer.is_empty()
-            && self.pin_chat_frames == 0
-            && !self.chat_rows.is_empty()
-            && !self.chat_log_near_bottom(cx);
-        if !away {
-            self.unseen = 0;
-        }
-        let shown = away.then_some(self.unseen);
-        if shown == self.newest_button {
-            return;
-        }
-        self.newest_button = shown;
-        if let Some(unseen) = shown {
-            let text = if unseen > 0 { format!("\u{f078}  {unseen}") } else { "\u{f078}".into() };
-            self.ui.button(cx, ids!(newest_button)).set_text(cx, &text);
-        }
-        self.ui.widget(cx, ids!(newest_button)).set_visible(cx, away);
-        self.ui.view(cx, ids!(chat_area)).redraw(cx);
     }
 
     pub(crate) fn refresh_roster(&mut self, cx: &mut Cx) {
@@ -1650,36 +1586,6 @@ impl App {
                 }
             }
         }
-    }
-
-    /// Flutter scroll-up: when the user reaches the top of `chat_log` and the
-    /// store still has older pages, load the next page without yanking the
-    /// viewport (stick-to-bottom stays off because `grew` near-bottom is false).
-    pub(crate) fn maybe_autoload_older(&mut self, cx: &mut Cx) {
-        if !self.has_more || self.open_peer.is_empty() {
-            return;
-        }
-        let log = self.ui.view(cx, ids!(chat_log));
-        let log_rect = log.area().rect(cx);
-        let Some(inner) = log.borrow_mut() else {
-            return;
-        };
-        // Skip call_label (child 0); the first message row is usually child 1.
-        let Some((_, first)) = inner.children.get(1).or_else(|| inner.children.first()) else {
-            return;
-        };
-        let first_rect = first.area().rect(cx);
-        // At top when the first message sits at/above the visible top edge.
-        if first_rect.pos.y < log_rect.pos.y - 8.0 {
-            return;
-        }
-        drop(inner);
-        let prev_limit = self.transcript_limit();
-        self.window_limit = prev_limit.saturating_add(50).max(50);
-        if self.window_limit == prev_limit {
-            return;
-        }
-        self.refresh_transcript(cx);
     }
 
     /// The camera has one user: a video call keeps it.

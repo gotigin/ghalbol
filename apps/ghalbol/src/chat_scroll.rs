@@ -1,0 +1,228 @@
+//! Where the open chat stands: at its newest message, or at the one being read.
+use makepad_widgets::makepad_platform::event::TouchState;
+use makepad_widgets::*;
+
+use crate::App;
+
+/// Frames without a change after which the chat counts as laid out.
+const STILL_FRAMES: u8 = 6;
+/// Give up after this many: something in the chat keeps changing its height.
+const MOST_FRAMES: u16 = 300;
+
+/// Waits until the chat is laid out. Texts and photos get their heights over several frames, and
+/// `set_scroll_pos` clamps to the height drawn last.
+pub(crate) struct Settle {
+    height: f64,
+    still: u8,
+    left: u16,
+}
+
+impl Settle {
+    fn new() -> Self {
+        Self { height: 0.0, still: 0, left: MOST_FRAMES }
+    }
+
+    /// One more frame, with the chat this high (0 when it is not drawn). True once it is done.
+    fn done(&mut self, height: f64) -> bool {
+        let same = height > 0.0 && (height - self.height).abs() < 0.5;
+        self.still = if same { self.still + 1 } else { 0 };
+        self.height = height;
+        self.left = self.left.saturating_sub(1);
+        self.still >= STILL_FRAMES || self.left == 0
+    }
+}
+
+/// A message and how far below the top of the chat it stands.
+pub(crate) struct Place {
+    id: String,
+    y: f64,
+}
+
+impl App {
+    /// True when the last rendered chat row sits within ~140 px of the visible
+    /// bottom of `chat_log` (Flutter `_stickToBottomThreshold`), or nothing is drawn yet.
+    pub(crate) fn chat_log_near_bottom(&self, cx: &mut Cx) -> bool {
+        if !self.open_photo.is_empty() {
+            return self.photo_place.is_none();
+        }
+        let log = self.ui.view(cx, ids!(chat_log));
+        let log_rect = log.area().rect(cx);
+        if log_rect.size.y <= 0.0 {
+            return true;
+        }
+        let Some(inner) = log.borrow_mut() else {
+            return true;
+        };
+        let Some((_, last)) = inner.children.last() else {
+            return true;
+        };
+        let last_rect = last.area().rect(cx);
+        if last_rect.size.y <= 0.0 {
+            return true;
+        }
+        last_rect.pos.y + last_rect.size.y <= log_rect.pos.y + log_rect.size.y + 140.0
+    }
+
+    /// Bring the newest message into sight and keep it there until the chat is laid out.
+    pub(crate) fn pin_chat_bottom(&mut self, cx: &mut Cx) {
+        self.held = None;
+        self.pin = Some(Settle::new());
+        self.scroll_to_end(cx);
+        let _ = cx.new_next_frame();
+    }
+
+    fn scroll_to_end(&self, cx: &mut Cx) {
+        let log = self.ui.view(cx, ids!(chat_log));
+        log.set_scroll_pos(cx, dvec2(0.0, 1.0e9));
+        // Without a new drawing the height would look settled.
+        log.redraw(cx);
+    }
+
+    fn chat_height(&self, cx: &mut Cx) -> f64 {
+        let log = self.ui.view(cx, ids!(chat_log));
+        let Some(inner) = log.borrow() else {
+            return 0.0;
+        };
+        let (Some((_, first)), Some((_, last))) = (inner.children.first(), inner.children.last()) else {
+            return 0.0;
+        };
+        let (first, last) = (first.area().rect(cx), last.area().rect(cx));
+        if last.size.y <= 0.0 { 0.0 } else { last.pos.y + last.size.y - first.pos.y }
+    }
+
+    /// The topmost message in sight.
+    pub(crate) fn chat_place(&self, cx: &mut Cx) -> Option<Place> {
+        let top = self.ui.view(cx, ids!(chat_log)).area().rect(cx).pos.y;
+        (0..self.chat_rows.len()).find_map(|row| {
+            let rect = self.row_rect(cx, row)?;
+            let id = self.chat_rows[row].id();
+            (rect.pos.y + rect.size.y > top && !id.is_empty())
+                .then(|| Place { id: id.to_string(), y: rect.pos.y - top })
+        })
+    }
+
+    /// Keep `place` where it is while the chat around it changes.
+    pub(crate) fn keep_place(&mut self, cx: &mut Cx, place: Place) {
+        self.pin = None;
+        self.held = Some((place, Settle::new()));
+        self.ui.view(cx, ids!(chat_log)).redraw(cx);
+        let _ = cx.new_next_frame();
+    }
+
+    pub(crate) fn settle_chat(&mut self, cx: &mut Cx) {
+        let height = if self.pin.is_some() || self.held.is_some() { self.chat_height(cx) } else { 0.0 };
+        if let Some(mut pin) = self.pin.take() {
+            self.scroll_to_end(cx);
+            if !pin.done(height) {
+                self.pin = Some(pin);
+                let _ = cx.new_next_frame();
+            }
+        }
+        if let Some((place, mut settle)) = self.held.take() {
+            let top = self.ui.view(cx, ids!(chat_log)).area().rect(cx).pos.y;
+            if let Some(rect) = self.message_row(&place.id).and_then(|row| self.row_rect(cx, row)) {
+                let by = rect.pos.y - top - place.y;
+                if by.abs() > 0.5 {
+                    self.scroll_chat_by(cx, by);
+                }
+            }
+            if !settle.done(height) {
+                self.held = Some((place, settle));
+                self.ui.view(cx, ids!(chat_log)).redraw(cx);
+                let _ = cx.new_next_frame();
+            }
+        }
+    }
+
+    /// Whoever takes hold of the chat decides where it stands.
+    pub(crate) fn chat_taken_hold_of(&mut self, cx: &mut Cx, event: &Event) {
+        let at = match event {
+            Event::TouchUpdate(e) => {
+                self.chat_touched = e.touches.iter().any(|t| !matches!(t.state, TouchState::Stop));
+                e.touches.iter().find(|t| matches!(t.state, TouchState::Start)).map(|t| t.abs)
+            }
+            Event::MouseDown(e) => Some(e.abs),
+            Event::Scroll(e) => Some(e.abs),
+            _ => None,
+        };
+        if (self.pin.is_some() || self.held.is_some()) && at.is_some_and(|at| self.in_chat_log(cx, at)) {
+            self.pin = None;
+            self.held = None;
+        }
+    }
+
+    /// The button over the chat that goes to its newest message, with the number of messages
+    /// that arrived since the person scrolled up.
+    pub(crate) fn sync_newest_button(&mut self, cx: &mut Cx) {
+        let away = !self.open_peer.is_empty()
+            && self.pin.is_none()
+            && !self.chat_rows.is_empty()
+            && !self.chat_log_near_bottom(cx);
+        if !away {
+            self.unseen = 0;
+        }
+        let shown = away.then_some(self.unseen);
+        if shown == self.newest_button {
+            return;
+        }
+        self.newest_button = shown;
+        if let Some(unseen) = shown {
+            let text = if unseen > 0 { format!("\u{f078}  {unseen}") } else { "\u{f078}".into() };
+            self.ui.button(cx, ids!(newest_button)).set_text(cx, &text);
+        }
+        self.ui.widget(cx, ids!(newest_button)).set_visible(cx, away);
+        self.ui.view(cx, ids!(chat_area)).redraw(cx);
+    }
+
+    /// Load the next older messages once the person has scrolled to the first one.
+    pub(crate) fn maybe_autoload_older(&mut self, cx: &mut Cx) {
+        // A finger that still drags would put the chat back to where the drag began.
+        if !self.has_more
+            || self.open_peer.is_empty()
+            || !self.open_photo.is_empty()
+            || self.chat_touched
+            || self.pin.is_some()
+            || self.held.is_some()
+        {
+            return;
+        }
+        let log = self.ui.view(cx, ids!(chat_log));
+        let log_rect = log.area().rect(cx);
+        // The first child is the status line.
+        let first = log.borrow().and_then(|inner| Some(inner.children.get(1)?.1.area().rect(cx)));
+        if log_rect.size.y > 0.0 && first.is_some_and(|r| r.size.y > 0.0 && r.pos.y >= log_rect.pos.y - 8.0) {
+            self.load_older(cx);
+        }
+    }
+
+    pub(crate) fn load_older(&mut self, cx: &mut Cx) {
+        let place = self.chat_place(cx);
+        self.window_limit = self.transcript_limit() + 50;
+        self.refresh_transcript(cx);
+        if let Some(place) = place {
+            self.keep_place(cx, place);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn chat_is_laid_out_once_its_height_stays_the_same() {
+        let mut settle = Settle::new();
+        // Not drawn yet, then a photo gets its height late.
+        for height in [0.0, 0.0, 500.0, 500.0, 500.0, 900.0, 900.0] {
+            assert!(!settle.done(height));
+        }
+        let more = (0..20).position(|_| settle.done(900.0)).unwrap() + 1;
+        assert_eq!(more, usize::from(STILL_FRAMES) - 1);
+    }
+
+    #[test]
+    fn waiting_for_a_restless_chat_ends() {
+        let mut settle = Settle::new();
+        assert!((0..=MOST_FRAMES).any(|i| settle.done(100.0 + f64::from(i))));
+    }
+}

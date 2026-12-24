@@ -46,6 +46,10 @@ impl Row {
         }
     }
 
+    pub(crate) fn id(&self) -> &str {
+        &self.id
+    }
+
     fn is_text(&self) -> bool {
         self.kind.is_empty() || self.kind == "text"
     }
@@ -133,11 +137,11 @@ fn child_of_row(rows: &[Row], row: usize) -> usize {
 }
 
 impl App {
-    fn message_row(&self, id: &str) -> Option<usize> {
+    pub(crate) fn message_row(&self, id: &str) -> Option<usize> {
         self.chat_rows.iter().position(|r| !id.is_empty() && r.id == id)
     }
 
-    fn row_rect(&self, cx: &mut Cx, row: usize) -> Option<Rect> {
+    pub(crate) fn row_rect(&self, cx: &mut Cx, row: usize) -> Option<Rect> {
         let log = self.ui.view(cx, ids!(chat_log));
         let inner = log.borrow_mut()?;
         let (_, child) = inner.children.get(child_of_row(&self.chat_rows, row))?;
@@ -154,7 +158,7 @@ impl App {
             .filter(|&row| !self.chat_rows[row].id.is_empty())
     }
 
-    fn in_chat_log(&self, cx: &mut Cx, at: DVec2) -> bool {
+    pub(crate) fn in_chat_log(&self, cx: &mut Cx, at: DVec2) -> bool {
         self.page.is_empty()
             && self.open_photo.is_empty()
             && !self.call_covers_app()
@@ -168,6 +172,7 @@ impl App {
 
     /// Hold, right-click and swipe on a message. True when nothing else may see the event.
     pub(crate) fn message_pointer(&mut self, cx: &mut Cx, event: &Event) -> bool {
+        self.chat_taken_hold_of(cx, event);
         match event {
             Event::LongPress(press) => {
                 self.end_swipe(cx);
@@ -450,6 +455,8 @@ impl App {
         self.show_pinned(cx, None);
         self.swipe = None;
         self.reveal = None;
+        self.pin = None;
+        self.held = None;
         self.chat_rows.clear();
     }
 
@@ -475,7 +482,8 @@ impl App {
             self.window_limit = FIND_LIMIT;
             self.refresh_transcript(cx);
         }
-        self.pin_chat_frames = 0;
+        self.pin = None;
+        self.held = None;
         self.reveal_message(cx, id, true);
     }
 
@@ -507,7 +515,7 @@ impl App {
         }
     }
 
-    fn scroll_chat_by(&self, cx: &mut Cx, by: f64) {
+    pub(crate) fn scroll_chat_by(&self, cx: &mut Cx, by: f64) {
         let log = self.ui.view(cx, ids!(chat_log));
         // The status line is the first child: how far it left its place is the scroll position.
         let top = log.area().rect(cx).pos.y + 16.0;

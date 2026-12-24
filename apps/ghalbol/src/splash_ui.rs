@@ -662,14 +662,20 @@ script_mod! {
                                                         flow: Right
                                                         align: Align{x: 1.0}
                                                         padding: Inset{left: 48. right: 8. top: 0. bottom: 0.}
+                                                        margin: 0
                                                         if line.action == "photo"
                                                             PhotoBubble{
                                                                 draw_bg.color: #D6E8FF
                                                                 photo.path: line.path
                                                                 meta.caption.text: line.caption
+                                                                meta.tick.visible: true
                                                                 meta.tick.text: line.tick
                                                                 if line.read == "1"
                                                                     meta.tick.draw_text.color: #34B7F1
+                                                                else if line.read == "failed"
+                                                                    meta.tick.draw_text.color: #D84315
+                                                                else
+                                                                    meta.tick.draw_text.color: #7A8B9C
                                                             }
                                                         else if line.action != ""
                                                             View{
@@ -731,6 +737,7 @@ script_mod! {
                                                                 main.quote.who.text: line.quote_who
                                                                 main.quote.words.text: line.quote
                                                                 meta.caption.text: line.caption
+                                                                meta.tick.visible: true
                                                                 meta.tick.text: line.tick
                                                                 meta.tick.draw_text.color: #34B7F1
                                                             }
@@ -742,6 +749,7 @@ script_mod! {
                                                                 main.quote.who.text: line.quote_who
                                                                 main.quote.words.text: line.quote
                                                                 meta.caption.text: line.caption
+                                                                meta.tick.visible: true
                                                                 meta.tick.text: line.tick
                                                                 meta.tick.draw_text.color: #D84315
                                                             }
@@ -753,6 +761,7 @@ script_mod! {
                                                                 main.quote.who.text: line.quote_who
                                                                 main.quote.words.text: line.quote
                                                                 meta.caption.text: line.caption
+                                                                meta.tick.visible: true
                                                                 meta.tick.text: line.tick
                                                             }
                                                     }
@@ -763,6 +772,7 @@ script_mod! {
                                                         flow: Right
                                                         align: Align{x: 0.0}
                                                         padding: Inset{left: 8. right: 48. top: 0. bottom: 0.}
+                                                        margin: 0
                                                         if line.action == "photo"
                                                             PhotoBubble{
                                                                 draw_bg.color: #FFFFFF
