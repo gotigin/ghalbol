@@ -1515,6 +1515,12 @@ impl App {
         if self.ui_locked {
             return;
         }
+        if let Some(peer) = host::take_tapped_chat(&self.namespace) {
+            if !self.page.is_empty() {
+                self.close_sheet(cx);
+            }
+            self.open_joined_peer_chat(cx, &peer);
+        }
         if self.page.is_empty() {
             // Roster only when contacts_version moved (refresh_roster no-ops otherwise).
             self.refresh_roster(cx);

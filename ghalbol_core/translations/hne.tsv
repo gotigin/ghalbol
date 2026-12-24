@@ -390,3 +390,6 @@ notify_on	Ghal Bol चालू हे — तुमन संदेस अउ �
 
 # ——— First start ———
 first_start_note	ऐप तियार होवत हे। ए ह सिरिफ इंस्टॉल या अपडेट के बाद जरूरी होथे।
+
+# ——— Call without a microphone ———
+call_not_heard	दूसर मनखे तुंहर बात नइ सुन सकय। माइक के अनुमति देय बर दबावव।

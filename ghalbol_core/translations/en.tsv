@@ -413,3 +413,6 @@ notify_on	Ghal Bol is on — you can receive messages and calls
 
 # ——— First start ———
 first_start_note	Getting the app ready. This is only needed after installing or updating.
+
+# ——— Call without a microphone ———
+call_not_heard	The other person can't hear you. Tap to allow the microphone.

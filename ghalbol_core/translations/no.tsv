@@ -412,3 +412,6 @@ notify_on	Ghal Bol er på — du kan motta meldinger og anrop
 
 # ——— First start ———
 first_start_note	Appen gjøres klar. Dette trengs bare etter installering eller oppdatering.
+
+# ——— Call without a microphone ———
+call_not_heard	Den andre personen hører deg ikke. Trykk for å tillate mikrofonen.

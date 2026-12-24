@@ -24,6 +24,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.provider.Settings;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -259,6 +260,29 @@ public final class GhalbolCallActivity extends Activity {
         return true;
     }
 
+    /** Without the microphone a call is one-sided: the other person hears nothing. */
+    public static boolean microphoneRefused(Context context) {
+        return !allowed(context, Manifest.permission.RECORD_AUDIO);
+    }
+
+    /** After two refusals Android answers without asking; then only its settings help. */
+    public static void openAppSettings(final Activity activity) {
+        activity.runOnUiThread(
+                new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            activity.startActivity(
+                                    new Intent(
+                                            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                            Uri.parse("package:" + activity.getPackageName())));
+                        } catch (RuntimeException e) {
+                            android.util.Log.w("ghalbol", "app settings: " + e);
+                        }
+                    }
+                });
+    }
+
     private static boolean allowed(Context context, String permission) {
         return context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
     }
@@ -382,6 +406,15 @@ public final class GhalbolCallActivity extends Activity {
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
+                        if (microphoneRefused(GhalbolCallActivity.this)) {
+                            // Android asks only on an unlocked phone; the app's call screen, which
+                            // comes next, says the same and asks.
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                ((KeyguardManager) getSystemService(KEYGUARD_SERVICE))
+                                        .requestDismissKeyguard(GhalbolCallActivity.this, null);
+                            }
+                            return;
+                        }
                         mMuted = !mMuted;
                         final boolean muted = mMuted;
                         inBackground(
@@ -421,10 +454,10 @@ public final class GhalbolCallActivity extends Activity {
         read(intent);
     }
 
-    /** {@code words}: accept, decline, end, mute, unmute, speaker, speaker off, "1" for video. */
+    /** {@code words}: accept, decline, end, mute, unmute, speaker, speaker off, "1" for video, not heard. */
     private void read(Intent intent) {
         String[] words = intent.getStringArrayExtra("words");
-        if (words == null || words.length < 8) {
+        if (words == null || words.length < 9) {
             finish();
             return;
         }
@@ -486,7 +519,8 @@ public final class GhalbolCallActivity extends Activity {
         mAccept.setVisibility(connected ? View.GONE : View.VISIBLE);
         mAccept.setEnabled(!mAnswering);
         mDecline.setText(connected ? mWords[2] : mWords[1]);
-        mMute.setText(mMuted ? mWords[4] : mWords[3]);
+        mMute.setText(
+                microphoneRefused(this) ? mWords[8] : mMuted ? mWords[4] : mWords[3]);
         mSpeaker.setText(mSpeakerOn ? mWords[5] : mWords[6]);
         mMute.setVisibility(connected ? View.VISIBLE : View.GONE);
         mSpeaker.setVisibility(connected ? View.VISIBLE : View.GONE);

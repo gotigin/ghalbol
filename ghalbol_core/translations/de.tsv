@@ -390,3 +390,6 @@ notify_on	Ghal Bol ist an — Sie können Nachrichten und Anrufe empfangen
 
 # ——— First start ———
 first_start_note	Die App wird vorbereitet. Das ist nur nach dem Installieren oder Aktualisieren nötig.
+
+# ——— Call without a microphone ———
+call_not_heard	Die andere Person hört dich nicht. Tippe, um das Mikrofon zu erlauben.

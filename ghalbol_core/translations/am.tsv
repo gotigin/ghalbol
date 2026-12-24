@@ -412,3 +412,6 @@ notify_on	Ghal Bol በርቷል — መልዕክቶችን እና ጥሪዎችን
 
 # ——— First start ———
 first_start_note	መተግበሪያው እየተዘጋጀ ነው። ይህ የሚያስፈልገው ከተጫነ ወይም ከተዘመነ በኋላ ብቻ ነው።
+
+# ——— Call without a microphone ———
+call_not_heard	ሌላው ሰው አይሰማዎትም። ማይክሮፎኑን ለመፍቀድ ይንኩ።

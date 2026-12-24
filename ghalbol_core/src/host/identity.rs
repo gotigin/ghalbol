@@ -58,6 +58,31 @@ pub fn ask_for_media(microphone: bool, camera: bool) -> bool {
     }
 }
 
+/// Android was told not to give this app the microphone: in a call the other person hears nothing.
+pub fn microphone_refused() -> bool {
+    #[cfg(target_os = "android")]
+    {
+        crate::incoming_call_android::microphone_refused()
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        false
+    }
+}
+
+/// The microphone was allowed during a call. The call finds it by itself; the background service
+/// has to be told, or the sound stops when another app comes to the front.
+pub fn microphone_allowed_in_call() {
+    #[cfg(target_os = "android")]
+    crate::incoming_call_android::hold_microphone(true);
+}
+
+/// Android's page of settings for this app, for a permission that it no longer asks about.
+pub fn open_app_settings() {
+    #[cfg(target_os = "android")]
+    crate::incoming_call_android::open_app_settings();
+}
+
 /// Hand this process's Java VM and Activity to native audio, camera, and HTTPS.
 /// The Makepad app calls this when it starts, and again when it is opened anew in the same process.
 #[cfg(target_os = "android")]
@@ -381,6 +406,20 @@ pub fn set_local_display_name(app_namespace: &str, name: &str) -> Result<(), Str
 
 pub fn contacts_version() -> u64 {
     contacts_v1::contacts_change_version()
+}
+
+/// The app came to the front: remember which chat's notice was tapped, if any.
+pub fn note_tapped_chat() {
+    #[cfg(target_os = "android")]
+    crate::incoming_call_android::read_tapped_chat();
+}
+
+/// The contact whose notice was tapped, once. Ask when the app is unlocked.
+pub fn take_tapped_chat(app_namespace: &str) -> Option<String> {
+    let chat = crate::message_notify::take_tapped_chat()?;
+    // Another app can start this one with any text.
+    let known = contacts_v1::find_by_public_key(app_namespace, &chat);
+    known.ok().flatten().filter(|c| !c.is_blocked).map(|c| c.public_key_hex)
 }
 
 /// Invite URL from the Android view intent, once per distinct link.

@@ -103,7 +103,17 @@ mod imp {
         Ok(())
     }
 
-    pub fn post(id: i32, title: &str, body: &str) -> Result<(), String> {
+    /// The chat that a tap opens. Prefixed as Android asks for extras between apps.
+    const CHAT_EXTRA: &str = "com.ghalbol.chat";
+
+    pub enum Look {
+        Reminder,
+        /// Shows its time, and a tap opens the chat with this key.
+        Message(String),
+        MissedCall(String),
+    }
+
+    pub fn post(id: i32, title: &str, body: &str, look: Look) -> Result<(), String> {
         let title = title.to_string();
         let body = body.to_string();
         with_context(|env, context| {
@@ -123,6 +133,16 @@ mod imp {
                 jni_sig!("(I)Landroid/content/Intent;"),
                 &[JValue::Int(flags)],
             )?;
+            if let Look::Message(chat) | Look::MissedCall(chat) = &look {
+                let key = env.new_string(CHAT_EXTRA)?;
+                let chat = env.new_string(chat)?;
+                env.call_method(
+                    &intent,
+                    jni_str!("putExtra"),
+                    jni_sig!("(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;"),
+                    &[JValue::Object(&key), JValue::Object(&chat)],
+                )?;
+            }
             let pi_class = env.find_class(jni_str!("android/app/PendingIntent"))?;
             let pending = env.call_static_method(
                 &pi_class,
@@ -157,9 +177,18 @@ mod imp {
                 &[JValue::Object(&jbody)],
             )?;
             let drawable = env.find_class(jni_str!("android/R$drawable"))?;
-            let icon = env
-                .get_static_field(&drawable, jni_str!("stat_sys_warning"), jni_sig!(int))?
-                .i()?;
+            let icon = match look {
+                Look::Reminder => jni_str!("stat_sys_warning"),
+                Look::Message(_) => jni_str!("stat_notify_chat"),
+                Look::MissedCall(_) => jni_str!("stat_notify_missed_call"),
+            };
+            let icon = env.get_static_field(&drawable, icon, jni_sig!(int))?.i()?;
+            env.call_method(
+                &builder,
+                jni_str!("setShowWhen"),
+                jni_sig!("(Z)Landroid/app/Notification$Builder;"),
+                &[JValue::Bool(!matches!(look, Look::Reminder))],
+            )?;
             env.call_method(
                 &builder,
                 jni_str!("setSmallIcon"),
@@ -317,6 +346,36 @@ mod imp {
         })
     }
 
+    pub fn microphone_refused() -> Result<bool, String> {
+        let mut refused = false;
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            refused = env
+                .call_static_method(
+                    &page,
+                    jni_str!("microphoneRefused"),
+                    jni_sig!("(Landroid/content/Context;)Z"),
+                    &[JValue::Object(context)],
+                )?
+                .z()?;
+            Ok(())
+        })?;
+        Ok(refused)
+    }
+
+    pub fn open_app_settings() -> Result<(), String> {
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            env.call_static_method(
+                &page,
+                jni_str!("openAppSettings"),
+                jni_sig!("(Landroid/app/Activity;)V"),
+                &[JValue::Object(context)],
+            )?;
+            Ok(())
+        })
+    }
+
     pub fn ask_media(microphone: bool, camera: bool) -> Result<bool, String> {
         let mut asked = false;
         with_context(|env, context| {
@@ -353,6 +412,49 @@ mod imp {
             env.call_method(&nm, jni_str!("cancelAll"), jni_sig!(() -> void), &[])?;
             Ok(())
         })
+    }
+
+    /// The chat of the notice that brought the app to the front, once.
+    pub fn take_tapped_chat() -> Option<String> {
+        const LAUNCHED_FROM_HISTORY: i32 = 0x0010_0000;
+        let mut chat = None;
+        with_context(|env, context| {
+            let intent = env
+                .call_method(context, jni_str!("getIntent"), jni_sig!("()Landroid/content/Intent;"), &[])?
+                .l()?;
+            if intent.is_null() {
+                return Ok(());
+            }
+            // The recent list starts the app with the intent of an old tap.
+            let flags = env.call_method(&intent, jni_str!("getFlags"), jni_sig!("()I"), &[])?.i()?;
+            if flags & LAUNCHED_FROM_HISTORY != 0 {
+                return Ok(());
+            }
+            let key = env.new_string(CHAT_EXTRA)?;
+            let extra = env
+                .call_method(
+                    &intent,
+                    jni_str!("getStringExtra"),
+                    jni_sig!("(Ljava/lang/String;)Ljava/lang/String;"),
+                    &[JValue::Object(&key)],
+                )?
+                .l()?;
+            if extra.is_null() {
+                return Ok(());
+            }
+            let text = unsafe { jni::objects::JString::from_raw(env, extra.as_raw()) };
+            chat = Some(text.try_to_string(env)?);
+            std::mem::forget(extra);
+            env.call_method(
+                &intent,
+                jni_str!("removeExtra"),
+                jni_sig!("(Ljava/lang/String;)V"),
+                &[JValue::Object(&key)],
+            )?;
+            Ok(())
+        })
+        .ok()?;
+        chat
     }
 
     pub fn view_url() -> Option<String> {
@@ -888,6 +990,7 @@ pub fn show(peer_public_key_hex: &str, _call_id: &str) {
             .map(crate::i18n::tc)
             .collect();
     words.push(if video { "1" } else { "" }.into());
+    words.push(crate::i18n::tc("call_not_heard"));
     if let Err(e) = imp::post_call(&title, &name, &words) {
         crate::flow_log::warn("call", format!("android incoming call notify failed: {e}"));
     }
@@ -943,6 +1046,21 @@ pub fn hold_microphone(in_call: bool) {
 pub fn ask_notices() {
     if let Err(e) = imp::ask_notices() {
         crate::flow_log::warn("app", format!("asking for notices: {e}"));
+    }
+}
+
+#[cfg(target_os = "android")]
+pub fn microphone_refused() -> bool {
+    imp::microphone_refused().unwrap_or_else(|e| {
+        crate::flow_log::warn("call", format!("microphone permission: {e}"));
+        false
+    })
+}
+
+#[cfg(target_os = "android")]
+pub fn open_app_settings() {
+    if let Err(e) = imp::open_app_settings() {
+        crate::flow_log::warn("call", format!("app settings: {e}"));
     }
 }
 
@@ -1054,13 +1172,30 @@ mod content_pick_tests {
 #[cfg(target_os = "android")]
 pub fn post_message(peer_public_key_hex: &str, title: &str, body: &str) -> Result<(), String> {
     let id = crate::message_notify::android_message_notification_id(peer_public_key_hex);
-    imp::post(id, title, body)
+    imp::post(id, title, body, imp::Look::Message(peer_public_key_hex.to_string()))
 }
 
 #[cfg(target_os = "android")]
-pub fn cancel_message(peer_public_key_hex: &str) {
-    let id = crate::message_notify::android_message_notification_id(peer_public_key_hex);
-    let _ = imp::cancel(id);
+pub fn post_missed_call(peer_public_key_hex: &str, title: &str, body: &str) -> Result<(), String> {
+    let id = crate::message_notify::android_missed_call_notification_id(peer_public_key_hex);
+    imp::post(id, title, body, imp::Look::MissedCall(peer_public_key_hex.to_string()))
+}
+
+/// Call when the app comes to the front; [`crate::message_notify::take_tapped_chat`] hands it on.
+#[cfg(target_os = "android")]
+pub fn read_tapped_chat() {
+    if let Some(chat) = imp::take_tapped_chat() {
+        crate::message_notify::chat_tapped(&chat);
+    }
+}
+
+#[cfg(target_os = "android")]
+pub fn cancel_chat(peer_public_key_hex: &str) {
+    use crate::message_notify::{
+        android_message_notification_id, android_missed_call_notification_id,
+    };
+    let _ = imp::cancel(android_message_notification_id(peer_public_key_hex));
+    let _ = imp::cancel(android_missed_call_notification_id(peer_public_key_hex));
 }
 
 /// After signing out no notice may show who wrote.
@@ -1086,6 +1221,7 @@ pub fn notify_unlock_needed() {
         imp::UNLOCK_ID,
         "Ghal Bol",
         &crate::i18n::tc("notify_unlock_to_receive"),
+        imp::Look::Reminder,
     )
     .is_err()
     {
