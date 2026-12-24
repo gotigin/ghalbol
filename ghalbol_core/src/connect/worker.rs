@@ -397,6 +397,10 @@ fn run_connect_upkeep(
         };
         for item in pending {
             let caller = item.caller_identity_wire.clone();
+            // Not even an answer: to them it looks as if this device were offline.
+            if sess.is_blocked(&caller) {
+                continue;
+            }
             // Skip only when a live writer exists — a stale registry entry must not
             // block WAN bridge accept (cell↔Wi‑Fi calls).
             if super::peer_session::writer_open_for_peer(&reg.writers, &caller) {

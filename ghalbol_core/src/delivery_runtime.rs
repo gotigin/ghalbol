@@ -366,6 +366,10 @@ async fn fetch_missed_receipts(session: &mut DeliverySession) -> Result<(), Stri
     Ok(())
 }
 
+fn sender_is_blocked(message: &DeliveryOpenedMessage) -> bool {
+    active_app_namespace().is_some_and(|ns| crate::contacts_v1::is_blocked(&ns, message.ids().1))
+}
+
 async fn handle_push_frame(
     ident: &crate::DecryptedIdentity,
     session: &mut DeliverySession,
@@ -395,6 +399,21 @@ async fn handle_push_frame(
                 return;
             }
             match open_message_from_envelope(ident, envelope) {
+                Ok(message) if sender_is_blocked(&message) => {
+                    // Taken off the server, so that it doesn't fill the mailbox, and dropped
+                    // before any of it is written here.
+                    let (message_id, sender_wire) = message.ids();
+                    native_log::info(
+                        "delivery",
+                        format!("drop message of a blocked contact message_id={message_id}"),
+                    );
+                    if let Err(e) = session.inbox_ack(message_id, sender_wire).await {
+                        native_log::warn(
+                            "delivery",
+                            format!("inbox.ack failed message_id={message_id}: {e}"),
+                        );
+                    }
+                }
                 Ok(DeliveryOpenedMessage::Text {
                     message_id,
                     sender_wire,
@@ -1800,5 +1819,49 @@ mod tests {
         if let Ok(mut g) = inbound_poison_mx().lock() {
             g.remove(mid);
         }
+    }
+
+    /// A voice note is written to a file before its chat line; not one of a blocked contact.
+    #[test]
+    fn nothing_of_a_blocked_contact_is_written() {
+        use crate::storage::{StorageConfig, create_or_unlock_identity_v1};
+        use ghalbol_delivery::{AppState, DeliveryConfig, app};
+
+        let _guard = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let td = tempfile::TempDir::new().unwrap();
+        crate::app_paths::configure_android_data_directory(td.path().to_str().unwrap());
+        let ns = "test.blocked.nothing";
+        let cfg = StorageConfig::new(ns).with_override_data_dir(td.path());
+        let me = create_or_unlock_identity_v1(&cfg, "pw").unwrap();
+        crate::dm_event_handler::set_p2p_handler_context(ns);
+        let (_ks, friend) = crate::create_keystore_v1("pw", None).unwrap();
+        let sender = friend.identity_wire();
+        crate::host::add_contact(ns, &sender, None).unwrap();
+        let rt = tokio::runtime::Runtime::new().unwrap();
+        rt.block_on(async {
+            let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+            let url = format!("ws://{}/v1/ws", listener.local_addr().unwrap());
+            let router = app(AppState::new_in_memory(DeliveryConfig::default()).unwrap());
+            tokio::spawn(async move {
+                let _ = axum::serve(listener, router).await;
+            });
+            let mut session = connect_and_auth(&url, &me, None).await.unwrap();
+            for (blocked, mid) in [(false, "voice-before-block"), (true, "voice-after-block")] {
+                crate::host::set_blocked(ns, &sender, blocked).unwrap();
+                let envelope = crate::delivery_msg_v1::build_voice_envelope(
+                    &friend, mid, &me.identity_wire(), 1_000, b"sound", 4_000, 4_000,
+                )
+                .unwrap();
+                let frame = json!({"type": "message.inbound", "message_id": mid, "envelope": envelope});
+                handle_push_frame(&me, &mut session, &frame).await;
+                let path = crate::voice_msg_v1::voice_audio_path(ns, mid).unwrap();
+                let written = crate::local_media::len(&cfg, &path.to_string_lossy()).is_some();
+                assert_eq!(written, !blocked, "blocked={blocked}");
+            }
+        });
+        crate::dm_event_handler::clear_p2p_handler_context();
+        crate::app_paths::clear_test_data_directory();
     }
 }
