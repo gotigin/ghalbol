@@ -472,6 +472,25 @@ script_mod! {
                     text_overflow: Ellipsis
                 }
             }
+            // What it said before it was edited.
+            earlier := RoundedView{
+                visible: false
+                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                height: Fit
+                margin: Inset{left: 0. right: 0. top: 2. bottom: 0.}
+                padding: Inset{left: 10. right: 0. top: 5. bottom: 5.}
+                draw_bg.border_size: 0.0
+                draw_bg.border_radius: 7.0
+                draw_bg.color: #0B122014
+                words := Label{
+                    margin: Inset{left: 0. right: 10.}
+                    width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                    flow: Right{wrap: true}
+                    text: ""
+                    draw_text.color: #5A6B7D
+                    draw_text.text_style.font_size: 13
+                }
+            }
             body := Label{
                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                 flow: Right{wrap: true}

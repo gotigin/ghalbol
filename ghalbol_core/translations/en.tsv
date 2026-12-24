@@ -399,6 +399,8 @@ day_yesterday	Yesterday
 # ——— Options for a message ———
 reply	Reply
 copy	Copy
+edit	Edit
+edited	Edited
 pin	Pin
 unpin	Unpin
 delete_for_me	Delete for me

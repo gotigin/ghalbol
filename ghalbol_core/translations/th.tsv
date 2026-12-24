@@ -398,6 +398,8 @@ day_yesterday	เมื่อวาน
 # ——— Options for a message ———
 reply	ตอบกลับ
 copy	คัดลอก
+edit	แก้ไข
+edited	แก้ไขแล้ว
 pin	ปักหมุด
 unpin	เลิกปักหมุด
 delete_for_me	ลบ​สำหรับ​ฉัน

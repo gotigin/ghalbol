@@ -398,6 +398,8 @@ day_yesterday	Кеше
 # ——— Options for a message ———
 reply	Жауап беру
 copy	Көшіру
+edit	Өңдеу
+edited	Өңделді
 pin	Бекіту
 unpin	Бекітуді алу
 delete_for_me	Менде жою

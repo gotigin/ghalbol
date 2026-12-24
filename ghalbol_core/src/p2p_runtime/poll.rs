@@ -77,6 +77,10 @@ fn shown_line_json(shown: &crate::chat_about::ShownLine) -> Value {
     let mut out = shown.line.to_json();
     out["my_reaction"] = Value::String(shown.my_reaction.clone());
     out["their_reaction"] = Value::String(shown.their_reaction.clone());
+    out["resend_id"] = Value::String(shown.resend_id.clone());
+    out["edited_ms"] = Value::from(shown.edited_ms);
+    let earlier = shown.earlier.iter().map(|v| serde_json::json!({ "text": v.text, "at_ms": v.at_ms }));
+    out["earlier"] = earlier.collect();
     if let Some(quote) = &shown.reply_to {
         out["reply_to"] = quote_json(quote);
     }
