@@ -6,6 +6,8 @@ use crate::App;
 
 /// Frames without a change after which the chat counts as laid out.
 const STILL_FRAMES: u8 = 6;
+/// The same for a photo that got its real size: that is known at once, and the chat may be coasting.
+const PHOTO_FRAMES: u8 = 2;
 /// Give up after this many: something in the chat keeps changing its height.
 const MOST_FRAMES: u16 = 300;
 
@@ -14,12 +16,14 @@ const MOST_FRAMES: u16 = 300;
 pub(crate) struct Settle {
     height: f64,
     still: u8,
+    /// Frames without a change that are enough.
+    enough: u8,
     left: u16,
 }
 
 impl Settle {
-    fn new() -> Self {
-        Self { height: 0.0, still: 0, left: MOST_FRAMES }
+    fn new(enough: u8) -> Self {
+        Self { height: 0.0, still: 0, enough, left: MOST_FRAMES }
     }
 
     /// One more frame, with the chat this high (0 when it is not drawn). True once it is done.
@@ -28,7 +32,7 @@ impl Settle {
         self.still = if same { self.still + 1 } else { 0 };
         self.height = height;
         self.left = self.left.saturating_sub(1);
-        self.still >= STILL_FRAMES || self.left == 0
+        self.still >= self.enough || self.left == 0
     }
 }
 
@@ -66,7 +70,7 @@ impl App {
     /// Bring the newest message into sight and keep it there until the chat is laid out.
     pub(crate) fn pin_chat_bottom(&mut self, cx: &mut Cx) {
         self.held = None;
-        self.pin = Some(Settle::new());
+        self.pin = Some(Settle::new(STILL_FRAMES));
         self.scroll_to_end(cx);
         let _ = cx.new_next_frame();
     }
@@ -90,21 +94,44 @@ impl App {
         if last.size.y <= 0.0 { 0.0 } else { last.pos.y + last.size.y - first.pos.y }
     }
 
-    /// The topmost message in sight.
+    /// The topmost message that begins in sight, or the one that fills the view. One that is cut off
+    /// at the top may be a photo that still grows.
     pub(crate) fn chat_place(&self, cx: &mut Cx) -> Option<Place> {
-        let top = self.ui.view(cx, ids!(chat_log)).area().rect(cx).pos.y;
-        (0..self.chat_rows.len()).find_map(|row| {
-            let rect = self.row_rect(cx, row)?;
+        let log = self.ui.view(cx, ids!(chat_log)).area().rect(cx);
+        let mut cut_off = None;
+        for row in 0..self.chat_rows.len() {
             let id = self.chat_rows[row].id();
-            (rect.pos.y + rect.size.y > top && !id.is_empty())
-                .then(|| Place { id: id.to_string(), y: rect.pos.y - top })
-        })
+            let Some(rect) = self.row_rect(cx, row).filter(|_| !id.is_empty()) else {
+                continue;
+            };
+            let place = Place { id: id.to_string(), y: rect.pos.y - log.pos.y };
+            if place.y >= log.size.y {
+                break;
+            }
+            if place.y >= 0.0 {
+                return Some(place);
+            }
+            if place.y + rect.size.y > 0.0 {
+                cut_off = Some(place);
+            }
+        }
+        cut_off
+    }
+
+    /// Photos are about to get their real size; what is being read stays where it is.
+    pub(crate) fn keep_place_for_photos(&mut self, cx: &mut Cx) {
+        if let Some((place, _)) = self.held.take() {
+            self.keep_place(cx, place);
+        } else if let Some(place) = self.chat_place(cx) {
+            self.keep_place(cx, place);
+            self.held = self.held.take().map(|(place, _)| (place, Settle::new(PHOTO_FRAMES)));
+        }
     }
 
     /// Keep `place` where it is while the chat around it changes.
     pub(crate) fn keep_place(&mut self, cx: &mut Cx, place: Place) {
         self.pin = None;
-        self.held = Some((place, Settle::new()));
+        self.held = Some((place, Settle::new(STILL_FRAMES)));
         self.ui.view(cx, ids!(chat_log)).redraw(cx);
         let _ = cx.new_next_frame();
     }
@@ -138,7 +165,11 @@ impl App {
     pub(crate) fn chat_taken_hold_of(&mut self, cx: &mut Cx, event: &Event) {
         let at = match event {
             Event::TouchUpdate(e) => {
-                self.chat_touched = e.touches.iter().any(|t| !matches!(t.state, TouchState::Stop));
+                let touched = e.touches.iter().any(|t| !matches!(t.state, TouchState::Stop));
+                if std::mem::replace(&mut self.chat_touched, touched) && !touched {
+                    // Photos that came in under the finger.
+                    self.show_decoded_photos(cx);
+                }
                 e.touches.iter().find(|t| matches!(t.state, TouchState::Start)).map(|t| t.abs)
             }
             Event::MouseDown(e) => Some(e.abs),
@@ -211,7 +242,7 @@ mod tests {
 
     #[test]
     fn chat_is_laid_out_once_its_height_stays_the_same() {
-        let mut settle = Settle::new();
+        let mut settle = Settle::new(STILL_FRAMES);
         // Not drawn yet, then a photo gets its height late.
         for height in [0.0, 0.0, 500.0, 500.0, 500.0, 900.0, 900.0] {
             assert!(!settle.done(height));
@@ -222,7 +253,7 @@ mod tests {
 
     #[test]
     fn waiting_for_a_restless_chat_ends() {
-        let mut settle = Settle::new();
+        let mut settle = Settle::new(STILL_FRAMES);
         assert!((0..=MOST_FRAMES).any(|i| settle.done(100.0 + f64::from(i))));
     }
 }

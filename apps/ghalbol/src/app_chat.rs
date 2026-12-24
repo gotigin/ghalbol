@@ -634,16 +634,25 @@ impl App {
         true
     }
 
-    /// Draw photos that a worker has finished; the chat stays at its end if it was there.
+    /// Draw photos that a worker has finished; the chat stays at its end if it was there, else at
+    /// the message being read. A drag puts the chat where the finger says, so photos wait for its end.
     pub(crate) fn show_decoded_photos(&mut self, cx: &mut Cx) {
+        if self.chat_touched {
+            return;
+        }
         // Between a grown photo and the next frame of a pin the chat is not at its end yet.
         let at_end = self.pin.is_some() || self.chat_log_near_bottom(cx);
         if !chat_photo::take_decoded(cx) {
             return;
         }
         self.ui.redraw(cx);
-        if at_end && !self.open_peer.is_empty() {
+        if self.open_peer.is_empty() || !self.open_photo.is_empty() {
+            return;
+        }
+        if at_end {
             self.pin_chat_bottom(cx);
+        } else {
+            self.keep_place_for_photos(cx);
         }
     }
 

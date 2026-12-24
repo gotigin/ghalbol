@@ -628,15 +628,20 @@ script_mod! {
                                             // Label's own max_lines / text_overflow, not
                                             // draw_text.…: Label copies its own two fields
                                             // over draw_text on every draw.
-                                            call_label := Label{
+                                            // A box of its own: `scroll_chat_by` reads the scroll position off its top.
+                                            View{
                                                 width: Fill
-                                                max_lines: 4
-                                                text_overflow: Ellipsis
-                                                text: state.call_line
-                                                if state.call_line_is_error == "1"
-                                                    draw_text.color: #C62828
-                                                else
-                                                    draw_text.color: #7A8B9C
+                                                height: Fit
+                                                call_label := Label{
+                                                    width: Fill
+                                                    max_lines: 4
+                                                    text_overflow: Ellipsis
+                                                    text: state.call_line
+                                                    if state.call_line_is_error == "1"
+                                                        draw_text.color: #C62828
+                                                    else
+                                                        draw_text.color: #7A8B9C
+                                                }
                                             }
                                             // Two statements (see roster_list): `if … else
                                             // for …` dropped this label, so an empty room and
