@@ -29,7 +29,7 @@ pub fn android_p2p_context_ready() -> bool {
 #[cfg(not(target_os = "android"))]
 pub use android_audio::set_speakerphone;
 #[cfg(target_os = "android")]
-pub use android_audio::{ensure_voice_audio_mode, reset_voice_audio_mode_flag, set_speakerphone};
+pub use android_audio::{CallAudioRoute, set_speakerphone};
 #[cfg(test)]
 pub use codec::NullCodec;
 pub use codec::{
@@ -42,14 +42,27 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 static SPEAKER_ON: AtomicBool = AtomicBool::new(true);
 
-/// Desktop playout follows this. Android uses the earpiece/speaker route as well.
+/// Desktop playout follows this. Android picks the loudspeaker or the earpiece by it.
 pub fn set_desktop_speaker_on(on: bool) {
     SPEAKER_ON.store(on, Ordering::Relaxed);
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn speaker_on() -> bool {
+    SPEAKER_ON.load(Ordering::Relaxed)
 }
 
 #[cfg(not(target_os = "android"))]
 pub fn desktop_speaker_on() -> bool {
     SPEAKER_ON.load(Ordering::Relaxed)
+}
+
+fn log_audio_info(msg: String) {
+    crate::p2p::native_log::info("call_audio", &msg);
+}
+
+fn log_audio_warn(msg: String) {
+    crate::p2p::native_log::warn("call_audio", &msg);
 }
 
 use crypto::MAX_AUDIO_CODEC_BYTES;

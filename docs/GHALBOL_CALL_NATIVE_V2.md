@@ -217,7 +217,7 @@ new platform code and the main quality risk (echo on speakerphone, threading).
 | **P3 host controls** | **Done.** `host::start_voice_call`, `accept_incoming_call`, `set_mic_muted`, `set_speaker`, `end_call`. Stats are `native_log` `call_media` lines (`sent=/recv=` every 3 s). |
 | **P4 desktop audio** | **Done.** `cpal` capture/playback on a dedicated audio thread (cpal `Stream` is `!Send`); down-mix to mono + linear resample to/from 48 kHz. The speaker asks the session for each frame (`playout_want`), so its clock sets the pace and only as much sound waits as the device needs (`PlayoutPacer`). Speaker audio is fed to Sonora AEC3 before the microphone frame is encoded. Sonora also reduces steady noise and raises quiet voices (`aec.rs`). |
 | **P5 Makepad** | **Done.** The call screen calls `host::start_voice_call`, `accept_incoming_call`, `set_mic_muted`, `set_speaker`, and `end_call`. |
-| **P6 Android** | **Done.** `host::install_android_context` gives cpal the Java VM and activity. Sonora AEC3 runs on each microphone frame. The camera is NDK Camera2 in this process. Build with `./scripts/build_android_app.sh`. |
+| **P6 Android** | **Done.** `host::install_android_context` gives Oboe the Java VM and activity. Streams open as a voice call (`VoiceCommunication`, 48 kHz). `CallAudioRoute` sets the phone's call mode and follows Bluetooth, wired and USB headsets. Sonora AEC3 runs on each microphone frame. The camera is NDK Camera2 in this process. Build with `./scripts/build_android_app.sh`. |
 
 ### UI session and privacy (do not regress)
 

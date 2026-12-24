@@ -1,15 +1,14 @@
 //! Platform microphone capture + speaker playback for native call voice.
 //!
-//! * Desktop (Linux/macOS/Windows): [`CpalAudioBackend`] uses `cpal`. The device
-//!   may run at any sample rate / channel count, so we down-mix to mono and
-//!   linearly resample to/from the engine's 48 kHz mono 20 ms frames.
-//! * Android (until P6) and headless builds: [`SilenceAudioBackend`] keeps the
-//!   20 ms clock alive (silent capture, discarded playout) so the rest of the
-//!   pipeline — transport, jitter buffer, stats — can be exercised end to end.
+//! * Desktop (Linux/macOS/Windows): [`DeviceAudioBackend`] uses `cpal`, at the engine's 48 kHz
+//!   when the device can, else resampled. Down-mixed to mono.
+//! * Android: [`DeviceAudioBackend`] uses Oboe, opened as a voice call.
+//! * Android before audio init, and headless builds: [`SilenceAudioBackend`] keeps the 20 ms clock
+//!   alive (silent capture, discarded playout).
 //!
-//! All cpal streams live on a dedicated OS thread that owns them for their whole
-//! lifetime (cpal `Stream` is not `Send` on every backend); audio crosses thread
-//! boundaries only through `Send` channels.
+//! All streams live on a dedicated OS thread that owns them for their whole lifetime (they are not
+//! `Send` everywhere); audio crosses threads only through channels and a lock-free queue. When a
+//! device goes away, that thread opens the current one, and the call goes on.
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -19,6 +18,7 @@ use tokio::sync::mpsc;
 
 use super::FRAME_SAMPLES;
 use super::session::{AudioBackend, AudioStreams};
+use super::{log_audio_info, log_audio_warn};
 
 /// Engine sample rate (mono). The codec and jitter buffer all assume this.
 const ENGINE_RATE: u32 = super::SAMPLE_RATE_HZ;
@@ -27,14 +27,14 @@ const ENGINE_RATE: u32 = super::SAMPLE_RATE_HZ;
 pub fn default_audio_backend() -> Box<dyn AudioBackend> {
     #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
     {
-        Box::new(CpalAudioBackend::new())
+        Box::new(DeviceAudioBackend::new())
     }
     #[cfg(target_os = "android")]
     {
         // cpal/Oboe needs the JavaVM + Context first (see `set_android_audio_ready`).
         // Until the `:p2p` JNI init runs, fall back to silence so we never panic.
         if android_audio_ready() {
-            Box::new(CpalAudioBackend::new())
+            Box::new(DeviceAudioBackend::new())
         } else {
             log_audio_warn(
                 "android audio not initialized (initAndroidAudio not called) — silent".to_string(),
@@ -129,7 +129,7 @@ fn f32_to_i16(v: f32) -> i16 {
 /// Silent backend: emits zero frames every 20 ms and drops playout. Keeps the
 /// session clock alive so the transport/jitter/stats path is fully exercised.
 /// Used where cpal has no usable I/O: Android before JNI audio init and any
-/// platform without a cpal host (desktop always uses [`CpalAudioBackend`]).
+/// platform without a cpal host (desktop always uses [`DeviceAudioBackend`]).
 #[cfg(any(
     test,
     not(any(target_os = "linux", target_os = "macos", target_os = "windows"))
@@ -213,7 +213,7 @@ impl AudioBackend for SilenceAudioBackend {
     target_os = "windows",
     target_os = "android"
 ))]
-pub use cpal_backend::CpalAudioBackend;
+pub use device_backend::DeviceAudioBackend;
 
 #[cfg(any(
     target_os = "linux",
@@ -221,19 +221,16 @@ pub use cpal_backend::CpalAudioBackend;
     target_os = "windows",
     target_os = "android"
 ))]
-mod cpal_backend {
+mod device_backend {
     use super::*;
     use std::sync::atomic::AtomicUsize;
-
-    use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
-    use cpal::{FromSample, Sample};
 
     /// Frames asked for but not delivered yet, at most.
     const MAX_REQUESTED: usize = 8;
 
     /// What the speaker callback reports to the audio thread.
     #[derive(Default)]
-    struct SpeakerState {
+    pub(super) struct SpeakerState {
         /// Most samples (per channel) one callback asked for.
         largest_read: AtomicUsize,
         /// Callbacks that found too little sound waiting.
@@ -276,18 +273,18 @@ mod cpal_backend {
         }
     }
 
-    pub struct CpalAudioBackend {
+    pub struct DeviceAudioBackend {
         stop: Arc<AtomicBool>,
         thread: Option<std::thread::JoinHandle<()>>,
     }
 
-    impl Default for CpalAudioBackend {
+    impl Default for DeviceAudioBackend {
         fn default() -> Self {
             Self::new()
         }
     }
 
-    impl CpalAudioBackend {
+    impl DeviceAudioBackend {
         pub fn new() -> Self {
             Self {
                 stop: Arc::new(AtomicBool::new(false)),
@@ -296,7 +293,7 @@ mod cpal_backend {
         }
     }
 
-    impl AudioBackend for CpalAudioBackend {
+    impl AudioBackend for DeviceAudioBackend {
         fn start(&mut self) -> Result<AudioStreams, String> {
             let (cap_tx, capture_rx) = mpsc::channel::<Vec<i16>>(64);
             let (playout_tx, playout_rx) = mpsc::channel::<Vec<i16>>(MAX_REQUESTED);
@@ -344,11 +341,98 @@ mod cpal_backend {
         }
     }
 
-    impl Drop for CpalAudioBackend {
+    impl Drop for DeviceAudioBackend {
         fn drop(&mut self) {
             self.stop();
         }
     }
+
+    /// The speaker side of a stream callback. Never waits and never allocates.
+    pub(super) struct SpeakerFeed {
+        queue: rtrb::Consumer<f32>,
+        state: Arc<SpeakerState>,
+        started: bool,
+        last: f32,
+    }
+
+    impl SpeakerFeed {
+        /// Start one callback that needs `frames` samples from [`Self::next_sample`].
+        pub(super) fn begin(&mut self, frames: usize) {
+            self.state.largest_read.fetch_max(frames, Ordering::Relaxed);
+            self.started |= !self.queue.is_empty();
+            if self.started && self.queue.slots() < frames {
+                self.state.underruns.fetch_add(1, Ordering::Relaxed);
+            }
+        }
+
+        pub(super) fn next_sample(&mut self) -> f32 {
+            // Fade out instead of stopping short, which would click.
+            self.last = self.queue.pop().unwrap_or(self.last * 0.98);
+            self.last
+        }
+    }
+
+    /// The microphone side: device samples (mono) in, 20 ms engine frames out.
+    pub(super) struct MicFeed {
+        resampler: LinearResampler,
+        resampled: Vec<f32>,
+        frame: Vec<i16>,
+        cap_tx: mpsc::Sender<Vec<i16>>,
+    }
+
+    impl MicFeed {
+        pub(super) fn new(rate: u32, cap_tx: mpsc::Sender<Vec<i16>>) -> Self {
+            Self {
+                resampler: LinearResampler::new(rate, ENGINE_RATE),
+                resampled: Vec::with_capacity(2048),
+                frame: Vec::with_capacity(FRAME_SAMPLES),
+                cap_tx,
+            }
+        }
+
+        pub(super) fn push(&mut self, mono: &[f32]) {
+            self.resampled.clear();
+            self.resampler.process(mono, &mut self.resampled);
+            for v in &self.resampled {
+                self.frame.push(f32_to_i16(*v));
+                if self.frame.len() == FRAME_SAMPLES {
+                    let _ = self.cap_tx.try_send(std::mem::take(&mut self.frame));
+                    self.frame.reserve(FRAME_SAMPLES);
+                }
+            }
+        }
+    }
+
+    /// Open streams, and the audio thread's end of the speaker queue.
+    pub(super) struct OpenDevices<S> {
+        pub(super) streams: S,
+        pub(super) rate: u32,
+        pub(super) speaker: rtrb::Producer<f32>,
+        pub(super) state: Arc<SpeakerState>,
+    }
+
+    /// The queue between the audio thread and a speaker that runs at `rate`: mono, 1 s.
+    pub(super) fn speaker_queue(
+        rate: u32,
+    ) -> (rtrb::Producer<f32>, SpeakerFeed, Arc<SpeakerState>) {
+        let (speaker, queue) = rtrb::RingBuffer::new(rate as usize);
+        let state = Arc::new(SpeakerState::default());
+        let feed = SpeakerFeed {
+            queue,
+            state: Arc::clone(&state),
+            started: false,
+            last: 0.0,
+        };
+        (speaker, feed, state)
+    }
+
+    #[cfg(not(target_os = "android"))]
+    use super::cpal_device::open;
+    #[cfg(target_os = "android")]
+    use super::oboe_device::open;
+
+    /// Wait before devices are opened again after they went away.
+    const REOPEN_WAIT: Duration = Duration::from_millis(200);
 
     fn audio_thread_main(
         stop: Arc<AtomicBool>,
@@ -357,106 +441,56 @@ mod cpal_backend {
         want_tx: mpsc::Sender<()>,
         ready_tx: std::sync::mpsc::Sender<Result<(), String>>,
     ) {
-        let host = cpal::default_host();
-
-        let in_dev = host.default_input_device();
-        let out_dev = match host.default_output_device() {
-            Some(d) => d,
-            None => {
-                let _ = ready_tx.send(Err("no default output device".to_string()));
-                return;
-            }
-        };
-
-        // ---- Output (speaker) ----
-        let out_supported = match out_dev.default_output_config() {
-            Ok(c) => c,
-            Err(e) => {
-                let _ = ready_tx.send(Err(format!("output config: {e}")));
-                return;
-            }
-        };
-        let out_rate = out_supported.sample_rate().0;
-        let out_channels = out_supported.channels();
-        let out_fmt = out_supported.sample_format();
-        let out_cfg: cpal::StreamConfig = out_supported.config();
-
-        // Mono, 1 s. The speaker callback must never wait, so the queue has no lock.
-        let (mut speaker, speaker_rx) = rtrb::RingBuffer::<f32>::new(out_rate as usize);
-        let state = Arc::new(SpeakerState::default());
-
-        let out_stream = match build_output_stream(
-            &out_dev,
-            &out_cfg,
-            out_fmt,
-            speaker_rx,
-            Arc::clone(&state),
-        ) {
-            Ok(s) => s,
+        // Set by a stream whose device went away, for example a headset that was unplugged.
+        let gone = Arc::new(AtomicBool::new(false));
+        let mut devices = match open(&cap_tx, &gone) {
+            Ok(d) => d,
             Err(e) => {
                 let _ = ready_tx.send(Err(e));
                 return;
             }
         };
-
-        // ---- Input (mic) — optional; a call still works one-way if absent ----
-        let in_stream = match &in_dev {
-            Some(dev) => match dev.default_input_config() {
-                Ok(supported) => {
-                    let in_rate = supported.sample_rate().0;
-                    let in_channels = supported.channels();
-                    let in_fmt = supported.sample_format();
-                    let in_cfg: cpal::StreamConfig = supported.config();
-                    match build_input_stream(
-                        dev,
-                        &in_cfg,
-                        in_fmt,
-                        in_rate,
-                        in_channels,
-                        cap_tx.clone(),
-                    ) {
-                        Ok(s) => Some(s),
-                        Err(e) => {
-                            super::log_audio_warn(format!("mic disabled: {e}"));
-                            None
-                        }
-                    }
-                }
-                Err(e) => {
-                    super::log_audio_warn(format!("mic config failed: {e}"));
-                    None
-                }
-            },
-            None => {
-                super::log_audio_warn(
-                    "no default input device — call is playback-only".to_string(),
-                );
-                None
-            }
-        };
-
-        if let Err(e) = out_stream.play() {
-            let _ = ready_tx.send(Err(format!("start output: {e}")));
-            return;
-        }
-        if let Some(s) = &in_stream {
-            if let Err(e) = s.play() {
-                super::log_audio_warn(format!("start mic: {e}"));
-            }
-        }
-
-        super::log_audio_info(format!(
-            "audio devices up: out {out_rate}Hz x{out_channels}, mic {}",
-            if in_stream.is_some() { "on" } else { "off" }
-        ));
         let _ = ready_tx.send(Ok(()));
+        while run_devices(&stop, &gone, devices, &mut playout_rx, &want_tx) {
+            log_audio_info("audio device went away, opening the current one".to_string());
+            devices = loop {
+                std::thread::sleep(REOPEN_WAIT);
+                if stop.load(Ordering::Relaxed) {
+                    return;
+                }
+                gone.store(false, Ordering::Relaxed);
+                match open(&cap_tx, &gone) {
+                    Ok(d) => break d,
+                    Err(e) => log_audio_warn(format!("open audio again: {e}")),
+                }
+            };
+        }
+        log_audio_info("audio devices stopped".to_string());
+    }
 
-        // Bridge engine playout (mono 48 kHz) → device queue (mono, out_rate).
-        let mut pacer = PlayoutPacer::new(out_rate);
+    /// Bridge engine playout (mono 48 kHz) → device queue. Returns true when a device went away
+    /// and the call goes on.
+    fn run_devices<S>(
+        stop: &AtomicBool,
+        gone: &AtomicBool,
+        devices: OpenDevices<S>,
+        playout_rx: &mut mpsc::Receiver<Vec<i16>>,
+        want_tx: &mpsc::Sender<()>,
+    ) -> bool {
+        let OpenDevices {
+            streams: _streams,
+            rate,
+            mut speaker,
+            state,
+        } = devices;
+        let mut pacer = PlayoutPacer::new(rate);
         let mut requested = 0usize;
-        let mut resampler = LinearResampler::new(ENGINE_RATE, out_rate);
+        let mut resampler = LinearResampler::new(ENGINE_RATE, rate);
         let mut mono_out: Vec<f32> = Vec::with_capacity(2048);
         while !stop.load(Ordering::Relaxed) {
+            if gone.load(Ordering::Relaxed) {
+                return true;
+            }
             match playout_rx.try_recv() {
                 Ok(frame) => {
                     requested = requested.saturating_sub(1);
@@ -485,135 +519,312 @@ mod cpal_backend {
                 Err(mpsc::error::TryRecvError::Disconnected) => break,
             }
         }
+        false
+    }
+}
 
-        drop(in_stream);
-        drop(out_stream);
-        super::log_audio_info("audio devices stopped".to_string());
+/// Desktop streams.
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
+mod cpal_device {
+    use super::device_backend::{MicFeed, OpenDevices, SpeakerFeed, speaker_queue};
+    use super::*;
+
+    use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
+    use cpal::{FromSample, Sample, SupportedStreamConfig, SupportedStreamConfigRange};
+
+    /// The device's default, but at the engine rate when it can: then nothing is resampled here.
+    fn at_engine_rate(
+        default: SupportedStreamConfig,
+        mut ranges: impl Iterator<Item = SupportedStreamConfigRange>,
+    ) -> SupportedStreamConfig {
+        ranges
+            .find(|r| {
+                r.channels() == default.channels()
+                    && r.sample_format() == default.sample_format()
+                    && (r.min_sample_rate().0..=r.max_sample_rate().0).contains(&ENGINE_RATE)
+            })
+            .map(|r| r.with_sample_rate(cpal::SampleRate(ENGINE_RATE)))
+            .unwrap_or(default)
+    }
+
+    fn on_error(what: &'static str, gone: &Arc<AtomicBool>) -> impl Fn(cpal::StreamError) + use<> {
+        let gone = Arc::clone(gone);
+        move |e| {
+            log_audio_warn(format!("{what} stream error: {e}"));
+            if matches!(e, cpal::StreamError::DeviceNotAvailable) {
+                gone.store(true, Ordering::Relaxed);
+            }
+        }
+    }
+
+    pub(super) fn open(
+        cap_tx: &mpsc::Sender<Vec<i16>>,
+        gone: &Arc<AtomicBool>,
+    ) -> Result<OpenDevices<(cpal::Stream, Option<cpal::Stream>)>, String> {
+        let host = cpal::default_host();
+        let out_dev = host
+            .default_output_device()
+            .ok_or("no default output device")?;
+        let default = out_dev
+            .default_output_config()
+            .map_err(|e| format!("output config: {e}"))?;
+        let out = match out_dev.supported_output_configs() {
+            Ok(ranges) => at_engine_rate(default, ranges),
+            Err(_) => default,
+        };
+        let rate = out.sample_rate().0;
+        let (speaker, feed, state) = speaker_queue(rate);
+        let out_stream = build_output_stream(&out_dev, &out, feed, gone)?;
+
+        // The mic is optional: a call still works one-way without it.
+        let in_stream = match host.default_input_device() {
+            Some(dev) => open_mic(&dev, cap_tx, gone)
+                .map_err(|e| log_audio_warn(format!("mic disabled: {e}")))
+                .ok(),
+            None => {
+                log_audio_warn("no default input device — call is playback-only".to_string());
+                None
+            }
+        };
+        out_stream
+            .play()
+            .map_err(|e| format!("start output: {e}"))?;
+        log_audio_info(format!(
+            "audio devices up: out {rate}Hz x{}, mic {}",
+            out.channels(),
+            if in_stream.is_some() { "on" } else { "off" }
+        ));
+        Ok(OpenDevices {
+            streams: (out_stream, in_stream),
+            rate,
+            speaker,
+            state,
+        })
+    }
+
+    fn open_mic(
+        dev: &cpal::Device,
+        cap_tx: &mpsc::Sender<Vec<i16>>,
+        gone: &Arc<AtomicBool>,
+    ) -> Result<cpal::Stream, String> {
+        let default = dev
+            .default_input_config()
+            .map_err(|e| format!("input config: {e}"))?;
+        let config = match dev.supported_input_configs() {
+            Ok(ranges) => at_engine_rate(default, ranges),
+            Err(_) => default,
+        };
+        let feed = MicFeed::new(config.sample_rate().0, cap_tx.clone());
+        let stream = match config.sample_format() {
+            cpal::SampleFormat::F32 => build_input::<f32>(dev, &config, feed, gone),
+            cpal::SampleFormat::I16 => build_input::<i16>(dev, &config, feed, gone),
+            cpal::SampleFormat::U16 => build_input::<u16>(dev, &config, feed, gone),
+            other => Err(format!("unsupported input format {other:?}")),
+        }?;
+        stream.play().map_err(|e| format!("start mic: {e}"))?;
+        Ok(stream)
     }
 
     fn build_output_stream(
         dev: &cpal::Device,
-        cfg: &cpal::StreamConfig,
-        fmt: cpal::SampleFormat,
-        speaker: rtrb::Consumer<f32>,
-        state: Arc<SpeakerState>,
+        config: &SupportedStreamConfig,
+        feed: SpeakerFeed,
+        gone: &Arc<AtomicBool>,
     ) -> Result<cpal::Stream, String> {
-        match fmt {
-            cpal::SampleFormat::F32 => build_output_typed::<f32>(dev, cfg, speaker, state),
-            cpal::SampleFormat::I16 => build_output_typed::<i16>(dev, cfg, speaker, state),
-            cpal::SampleFormat::U16 => build_output_typed::<u16>(dev, cfg, speaker, state),
+        match config.sample_format() {
+            cpal::SampleFormat::F32 => build_output::<f32>(dev, config, feed, gone),
+            cpal::SampleFormat::I16 => build_output::<i16>(dev, config, feed, gone),
+            cpal::SampleFormat::U16 => build_output::<u16>(dev, config, feed, gone),
             other => Err(format!("unsupported output format {other:?}")),
         }
     }
 
-    fn build_output_typed<T>(
+    fn build_output<T>(
         dev: &cpal::Device,
-        cfg: &cpal::StreamConfig,
-        mut speaker: rtrb::Consumer<f32>,
-        state: Arc<SpeakerState>,
+        config: &SupportedStreamConfig,
+        mut feed: SpeakerFeed,
+        gone: &Arc<AtomicBool>,
     ) -> Result<cpal::Stream, String>
     where
         T: cpal::SizedSample + FromSample<f32>,
     {
-        let err_fn = |e| super::log_audio_warn(format!("output stream error: {e}"));
-        let channels = cfg.channels.max(1) as usize;
-        let mut started = false;
-        let mut last = 0.0f32;
+        let channels = config.channels().max(1) as usize;
         dev.build_output_stream(
-            cfg,
+            &config.config(),
             move |data: &mut [T], _: &cpal::OutputCallbackInfo| {
-                let frames = data.len() / channels;
-                state.largest_read.fetch_max(frames, Ordering::Relaxed);
-                started |= !speaker.is_empty();
-                if started && speaker.slots() < frames {
-                    state.underruns.fetch_add(1, Ordering::Relaxed);
-                }
+                feed.begin(data.len() / channels);
                 for frame in data.chunks_mut(channels) {
-                    // Fade out instead of stopping short, which would click.
-                    last = speaker.pop().unwrap_or(last * 0.98);
-                    frame.fill(T::from_sample(last));
+                    frame.fill(T::from_sample(feed.next_sample()));
                 }
             },
-            err_fn,
+            on_error("output", gone),
             None,
         )
         .map_err(|e| format!("build output stream: {e}"))
     }
 
-    fn build_input_stream(
+    fn build_input<T>(
         dev: &cpal::Device,
-        cfg: &cpal::StreamConfig,
-        fmt: cpal::SampleFormat,
-        in_rate: u32,
-        in_channels: u16,
-        cap_tx: mpsc::Sender<Vec<i16>>,
-    ) -> Result<cpal::Stream, String> {
-        match fmt {
-            cpal::SampleFormat::F32 => {
-                build_input_typed::<f32>(dev, cfg, in_rate, in_channels, cap_tx)
-            }
-            cpal::SampleFormat::I16 => {
-                build_input_typed::<i16>(dev, cfg, in_rate, in_channels, cap_tx)
-            }
-            cpal::SampleFormat::U16 => {
-                build_input_typed::<u16>(dev, cfg, in_rate, in_channels, cap_tx)
-            }
-            other => Err(format!("unsupported input format {other:?}")),
-        }
-    }
-
-    fn build_input_typed<T>(
-        dev: &cpal::Device,
-        cfg: &cpal::StreamConfig,
-        in_rate: u32,
-        in_channels: u16,
-        cap_tx: mpsc::Sender<Vec<i16>>,
+        config: &SupportedStreamConfig,
+        mut feed: MicFeed,
+        gone: &Arc<AtomicBool>,
     ) -> Result<cpal::Stream, String>
     where
         T: cpal::SizedSample,
         f32: FromSample<T>,
     {
-        let err_fn = |e| super::log_audio_warn(format!("input stream error: {e}"));
-        let mut resampler = LinearResampler::new(in_rate, ENGINE_RATE);
-        let mut mono_in: Vec<f32> = Vec::with_capacity(2048);
-        let mut resampled: Vec<f32> = Vec::with_capacity(2048);
-        let mut frame: Vec<i16> = Vec::with_capacity(FRAME_SAMPLES);
-        let channels = in_channels.max(1) as usize;
+        let channels = config.channels().max(1) as usize;
+        let mut mono: Vec<f32> = Vec::with_capacity(2048);
         dev.build_input_stream(
-            cfg,
+            &config.config(),
             move |data: &[T], _: &cpal::InputCallbackInfo| {
-                // Down-mix interleaved device frames to mono f32.
-                mono_in.clear();
-                for chunk in data.chunks(channels) {
-                    let mut sum = 0.0f32;
-                    for &s in chunk {
-                        sum += f32::from_sample(s);
-                    }
-                    mono_in.push(sum / channels as f32);
-                }
-                resampled.clear();
-                resampler.process(&mono_in, &mut resampled);
-                for v in &resampled {
-                    frame.push(f32_to_i16(*v));
-                    if frame.len() == FRAME_SAMPLES {
-                        let _ = cap_tx.try_send(std::mem::take(&mut frame));
-                        frame.reserve(FRAME_SAMPLES);
-                    }
-                }
+                mono.clear();
+                mono.extend(data.chunks(channels).map(|frame| {
+                    frame.iter().map(|&s| f32::from_sample(s)).sum::<f32>() / channels as f32
+                }));
+                feed.push(&mono);
             },
-            err_fn,
+            on_error("input", gone),
             None,
         )
         .map_err(|e| format!("build input stream: {e}"))
     }
 }
 
-fn log_audio_info(msg: String) {
-    crate::p2p::native_log::info("call_audio", &msg);
-}
+/// Android streams, opened as a voice call: the phone then uses its call volume, its call
+/// microphone tuning, and the route that `CallAudioRoute` picks. cpal cannot ask for that.
+#[cfg(target_os = "android")]
+mod oboe_device {
+    use super::device_backend::{MicFeed, OpenDevices, SpeakerFeed, speaker_queue};
+    use super::*;
 
-fn log_audio_warn(msg: String) {
-    crate::p2p::native_log::warn("call_audio", &msg);
+    use oboe::{
+        AudioInputCallback, AudioInputStreamSafe, AudioOutputCallback, AudioOutputStreamSafe,
+        AudioStream, AudioStreamAsync, AudioStreamBase, AudioStreamBuilder, AudioStreamSafe,
+        ContentType, DataCallbackResult, Error, Input, InputPreset, Mono, Output, PerformanceMode,
+        SampleRateConversionQuality, Usage,
+    };
+
+    pub(super) struct Speaker {
+        feed: SpeakerFeed,
+        gone: Arc<AtomicBool>,
+    }
+
+    impl AudioOutputCallback for Speaker {
+        type FrameType = (f32, Mono);
+
+        fn on_audio_ready(
+            &mut self,
+            _stream: &mut dyn AudioOutputStreamSafe,
+            data: &mut [f32],
+        ) -> DataCallbackResult {
+            self.feed.begin(data.len());
+            for sample in data {
+                *sample = self.feed.next_sample();
+            }
+            DataCallbackResult::Continue
+        }
+
+        fn on_error_after_close(&mut self, _stream: &mut dyn AudioOutputStreamSafe, e: Error) {
+            log_audio_warn(format!("output stream error: {e:?}"));
+            self.gone.store(true, Ordering::Relaxed);
+        }
+    }
+
+    pub(super) struct Mic {
+        feed: MicFeed,
+        gone: Arc<AtomicBool>,
+    }
+
+    impl AudioInputCallback for Mic {
+        type FrameType = (f32, Mono);
+
+        fn on_audio_ready(
+            &mut self,
+            _stream: &mut dyn AudioInputStreamSafe,
+            data: &[f32],
+        ) -> DataCallbackResult {
+            self.feed.push(data);
+            DataCallbackResult::Continue
+        }
+
+        fn on_error_after_close(&mut self, _stream: &mut dyn AudioInputStreamSafe, e: Error) {
+            log_audio_warn(format!("input stream error: {e:?}"));
+            self.gone.store(true, Ordering::Relaxed);
+        }
+    }
+
+    type Streams = (
+        AudioStreamAsync<Output, Speaker>,
+        Option<AudioStreamAsync<Input, Mic>>,
+    );
+
+    pub(super) fn open(
+        cap_tx: &mpsc::Sender<Vec<i16>>,
+        gone: &Arc<AtomicBool>,
+    ) -> Result<OpenDevices<Streams>, String> {
+        let (speaker, feed, state) = speaker_queue(ENGINE_RATE);
+        let mut output = AudioStreamBuilder::default()
+            .set_output()
+            .set_mono()
+            .set_f32()
+            .set_sample_rate(ENGINE_RATE as i32)
+            .set_sample_rate_conversion_quality(SampleRateConversionQuality::Medium)
+            .set_channel_conversion_allowed(true)
+            .set_format_conversion_allowed(true)
+            .set_performance_mode(PerformanceMode::LowLatency)
+            .set_usage(Usage::VoiceCommunication)
+            .set_content_type(ContentType::Speech)
+            .set_callback(Speaker {
+                feed,
+                gone: Arc::clone(gone),
+            })
+            .open_stream()
+            .map_err(|e| format!("open output: {e:?}"))?;
+
+        // The mic is optional: a call still works one-way without it.
+        let mic = open_mic(cap_tx, gone)
+            .map_err(|e| log_audio_warn(format!("mic disabled: {e}")))
+            .ok();
+        output.start().map_err(|e| format!("start output: {e:?}"))?;
+        log_audio_info(format!(
+            "audio devices up: out {}Hz {:?} {:?}, mic {}",
+            output.get_sample_rate(),
+            output.get_audio_api(),
+            output.get_performance_mode(),
+            if mic.is_some() { "on" } else { "off" }
+        ));
+        Ok(OpenDevices {
+            streams: (output, mic),
+            rate: ENGINE_RATE,
+            speaker,
+            state,
+        })
+    }
+
+    fn open_mic(
+        cap_tx: &mpsc::Sender<Vec<i16>>,
+        gone: &Arc<AtomicBool>,
+    ) -> Result<AudioStreamAsync<Input, Mic>, String> {
+        let mut mic = AudioStreamBuilder::default()
+            .set_input()
+            .set_mono()
+            .set_f32()
+            .set_sample_rate(ENGINE_RATE as i32)
+            .set_sample_rate_conversion_quality(SampleRateConversionQuality::Medium)
+            .set_channel_conversion_allowed(true)
+            .set_format_conversion_allowed(true)
+            .set_performance_mode(PerformanceMode::LowLatency)
+            .set_input_preset(InputPreset::VoiceCommunication)
+            .set_callback(Mic {
+                feed: MicFeed::new(ENGINE_RATE, cap_tx.clone()),
+                gone: Arc::clone(gone),
+            })
+            .open_stream()
+            .map_err(|e| format!("open mic: {e:?}"))?;
+        mic.start().map_err(|e| format!("start mic: {e:?}"))?;
+        Ok(mic)
+    }
 }
 
 #[cfg(test)]
@@ -675,7 +886,7 @@ mod tests {
     /// Plays for `ms` milliseconds; every `answer_ms` the session delivers what was asked for.
     /// Returns the sound left waiting and the underruns of the second half.
     fn run_pacer(rate: u32, read: usize, answer_ms: usize, ms: usize) -> (usize, usize) {
-        let mut pacer = cpal_backend::PlayoutPacer::new(rate);
+        let mut pacer = device_backend::PlayoutPacer::new(rate);
         let frame = rate as usize / 50;
         let (mut queued, mut requested, mut played) = (0usize, 0usize, 0usize);
         let (mut underruns, mut early) = (0, 0);

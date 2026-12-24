@@ -1293,7 +1293,7 @@ pub(crate) async fn start_call_media_for_peer(
     let local_is_a = crate::call_media::local_is_a(&session.identity.identity_wire(), &pk);
     let engine = crate::call_media::MediaEngine::new_opus(&keys.frame_key, local_is_a)?;
     #[cfg(target_os = "android")]
-    let _ = crate::call_media::ensure_voice_audio_mode();
+    let route = crate::call_media::CallAudioRoute::start();
     let mut backend = crate::call_media::default_audio_backend();
     let audio = backend
         .start()
@@ -1367,6 +1367,8 @@ pub(crate) async fn start_call_media_for_peer(
         crate::call_media::run_media_session(engine, audio, wire_out_tx, wire_in_rx, session_ctl)
             .await;
         backend.stop();
+        #[cfg(target_os = "android")]
+        drop(route);
     });
     let (quiet_session, quiet_controls) = (Arc::clone(&session), controls.clone());
     let (quiet_call, quiet_pk, quiet_events) = (call_id.clone(), pk.clone(), events_tx.clone());
