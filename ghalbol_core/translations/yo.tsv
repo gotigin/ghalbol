@@ -97,6 +97,7 @@ hide	Má fihàn
 unlock_with_biometrics	Ṣí pẹ̀lú ìka tàbí ojú
 forgot_password	Ṣé o gbàgbé ọ̀rọ̀ ìgbaniwọlé?
 delete_identity	Pa ìdánimọ̀ rẹ́ lórí ẹ̀rọ yìí
+delete_identity_warning	Èyí yóò pa ìdánimọ̀ rẹ rẹ́ kúrò lórí ẹ̀rọ yìí. Láìsí kọ́kọ́rọ́ àdáni rẹ àti àlùgórídìmù rẹ̀, a kò ní lè ṣí àwọn ìfiránṣẹ́ àti olùbásọ̀rọ̀ rẹ mọ́ láéláé. Kọ́kọ́ fi kọ́kọ́rọ́ náà àti àlùgórídìmù pamọ́.
 import_keystore_backup	Mú àfẹ̀yìntì ibi ìpamọ́ kọ́kọ́rọ́ wọlé
 import_backup_body	Lẹ JSON ibi ìpamọ́ kọ́kọ́rọ́ ní kíkún (fáìlì tí a fi pamọ́ gẹ́gẹ́ bí ghalbol-keystore.json). Lo ọ̀rọ̀ ìgbaniwọlé áàpù kan náà tí o ń tẹ̀ lójú ìṣísílẹ̀.
 import	Mú wọlé
@@ -386,6 +387,8 @@ msg_call_video	Ìpè fídíò
 msg_call_missed_voice	Ìpè ohùn tí ó fò
 msg_call_missed_video	Ìpè fídíò tí ó fò
 msg_call_cancelled	{kind} · a ti fagilé
+msg_call_no_answer	{kind} · kò sí ìdáhùn
+msg_call_declined	{kind} · a ti kọ̀
 msg_call_duration	{kind} · {time}
 hide_address	Fi àdírẹ́sì mi pamọ́
 hide_address_warning	Èyí ń pa àwọn ìpè tààrà (p2p). Àwọn ìpè ń gba orí sáfà wa kọjá, nítorí náà wọ́n lè lọ́ra. Wọ́n ṣì wà ní ìpàrokò.

@@ -97,6 +97,7 @@ hide	छिपाएँ
 unlock_with_biometrics	बायोमेट्रिक से अनलॉक करें
 forgot_password	पासवर्ड भूल गए?
 delete_identity	इस डिवाइस से पहचान मिटाएँ
+delete_identity_warning	इससे आपकी पहचान इस डिवाइस से मिट जाएगी। निजी कुंजी और उसके एल्गोरिदम के बिना आपके संदेश और संपर्क फिर कभी नहीं खुल सकेंगे। पहले कुंजी और एल्गोरिदम सहेज लें।
 import_keystore_backup	कीस्टोर बैकअप आयात करें
 import_backup_body	पूरा कीस्टोर JSON चिपकाएँ (ghalbol-keystore.json नाम से सहेजी गई फ़ाइल)। वही ऐप पासवर्ड इस्तेमाल करें जो आप अनलॉक स्क्रीन पर डालते हैं।
 import	आयात करें
@@ -386,6 +387,8 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	मिस्ड वॉइस कॉल
 msg_call_missed_video	मिस्ड वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कोई जवाब नहीं
+msg_call_declined	{kind} · अस्वीकृत
 msg_call_duration	{kind} · {time}
 hide_address	मेरा पता छिपाएँ
 hide_address_warning	इससे सीधी (p2p) कॉल बंद हो जाती हैं। कॉल हमारे सर्वर से होकर जाती हैं, इसलिए धीमी हो सकती हैं। वे एन्क्रिप्टेड रहती हैं।

@@ -97,6 +97,7 @@ hide	Skrýt
 unlock_with_biometrics	Odemknout biometrikou
 forgot_password	Zapomněli jste heslo?
 delete_identity	Smazat identitu z tohoto zařízení
+delete_identity_warning	Tím smažete svou identitu z tohoto zařízení. Bez soukromého klíče a jeho algoritmu už vaše zprávy a kontakty nikdy nepůjde otevřít. Nejprve si uložte klíč a algoritmus.
 import_keystore_backup	Importovat zálohu úložiště klíčů
 import_backup_body	Vložte celý JSON úložiště klíčů (soubor uložený jako ghalbol-keystore.json). Použijte stejné heslo aplikace, které zadáváte na obrazovce odemknutí.
 import	Importovat
@@ -386,6 +387,8 @@ msg_call_video	Videohovor
 msg_call_missed_voice	Zmeškaný hlasový hovor
 msg_call_missed_video	Zmeškaný videohovor
 msg_call_cancelled	{kind} · zrušený
+msg_call_no_answer	{kind} · bez odpovědi
+msg_call_declined	{kind} · odmítnutý
 msg_call_duration	{kind} · {time}
 hide_address	Skrýt moji adresu
 hide_address_warning	Tím se vypnou přímé (p2p) hovory. Hovory jdou přes náš server, takže mohou být pomalejší. Zůstávají šifrované.

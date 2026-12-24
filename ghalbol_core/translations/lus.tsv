@@ -97,6 +97,7 @@ hide	Thup
 unlock_with_biometrics	Biometrics hmangin hawng
 forgot_password	Password i theihnghilh em?
 delete_identity	He device-a nihna paih
+delete_identity_warning	Hei hian i nihna chu he device atang hian a paih ang. I private key leh a algorithm tel lo chuan i message leh contact-te chu hawn theih a ni tawh ngai lo ang. Key leh algorithm chu dahtha hmasa rawh.
 import_keystore_backup	Keystore backup import
 import_backup_body	Keystore JSON zawng zawng (ghalbol-keystore.json anga dah tha kha) dah rawh. Hawnna screen-a i ziak app password ngai kha hmang rawh.
 import	Import
@@ -386,6 +387,8 @@ msg_call_video	Video call
 msg_call_missed_voice	Aw call chhan loh
 msg_call_missed_video	Video call chhan loh
 msg_call_cancelled	{kind} · tihtawp
+msg_call_no_answer	{kind} · chhangtu an awm lo
+msg_call_declined	{kind} · hnar a ni
 msg_call_duration	{kind} · {time}
 hide_address	Ka address thup rawh
 hide_address_warning	Hei hian call direct (p2p) a titawp. Call te chu kan server atangin a kal a, chuvangin a muang deuh thei. Encrypt-in an awm reng.

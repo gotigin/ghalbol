@@ -248,9 +248,11 @@ async fn write_message<W: AsyncWrite + Unpin>(w: &mut W, msg: &[u8]) -> io::Resu
             "noise message too large",
         ));
     }
-    let len = msg.len() as u32;
-    w.write_all(&len.to_be_bytes()).await?;
-    w.write_all(msg).await?;
+    // In one piece: two writes would become two packets on the way.
+    let mut frame = Vec::with_capacity(4 + msg.len());
+    frame.extend_from_slice(&(msg.len() as u32).to_be_bytes());
+    frame.extend_from_slice(msg);
+    w.write_all(&frame).await?;
     w.flush().await
 }
 

@@ -95,7 +95,7 @@ RX:  transport.recv ─▶ unseal ─▶ reassemble frame (by frame_seq) ─▶ 
 |------|-------|-------|
 | Resolution | long edge 640 | 320 to 1280 (`call_video/quality.rs`), at most what the peer accepts |
 | Frame rate | 30 fps | 15 or 10 on the lowest steps |
-| Bitrate | 900 kbps | 150 kbps to 2.5 Mbps (§ Congestion) |
+| Bitrate | 900 kbps | 100 kbps to 2.5 Mbps (§ Congestion) |
 | Keyframe interval | ~2 s + on-demand | `key_request` signal forces an immediate IDR after loss/join |
 | Jitter target | 100–200 ms | larger than audio; video tolerates more buffering than glitching |
 
@@ -162,9 +162,15 @@ A 1:1 link still needs basic congestion control or video will bufferbloat the au
 
 The quality is measured during each call. Nothing is chosen by device model.
 
-- **Link:** every complete frame is acknowledged. The delay above the lowest one seen is what
-  waits on the way. A growing queue lowers the quality one step, then waits for the queue to
-  drain. A clear link raises it again, first as a trial.
+- **Link:** every complete frame is acknowledged. The delay above the path's own round trip is
+  what waits on the way. The round trip is learned from frames that travelled alone, and through
+  the server also from keep-alive pings, so a lasting queue is never taken for a long path. A
+  growing queue lowers the quality to what the link delivered in the last seconds, at once and not
+  one step at a time, then waits for the queue to drain. A clear link raises it again, first as a
+  trial; a failed trial goes back to the quality that worked.
+- **Nothing piles up before the socket.** When encoded pictures have waited 100 ms to be written,
+  new captures are skipped before they are encoded. See
+  [Media over the bridge](GHALBOL_CONNECT_V1.md#media-over-the-bridge).
 - **Decoder:** each acknowledgement says whether the receiver's decoder was full while a frame
   was due. The sender skips captures then, for as long as the receiver keeps repeating it. If it keeps happening, the picture gets smaller and
   stays so for 30 seconds before a larger one is tried again (doubling to 4 minutes).

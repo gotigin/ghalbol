@@ -91,6 +91,7 @@ hide	लुकाईं
 unlock_with_biometrics	बायोमेट्रिक से अनलॉक करीं
 forgot_password	पासवर्ड भुला गइल?
 delete_identity	एह डिवाइस से पहचान मिटाईं
+delete_identity_warning	एह से रउरा पहचान एह डिवाइस से मिट जाई। निजी चाबी आ ओकर एल्गोरिदम के बिना रउरा संदेश आ संपर्क फेर कबो ना खुली। पहिले चाबी आ एल्गोरिदम सहेज लीं।
 import_keystore_backup	कीस्टोर बैकअप इंपोर्ट करीं
 import_backup_body	पूरा कीस्टोर JSON चिपकाईं (जवन फाइल ghalbol-keystore.json नाम से सहेजल बा)। ओही ऐप पासवर्ड के इस्तेमाल करीं जवन अनलॉक स्क्रीन पर लिखीले।
 import	इंपोर्ट करीं
@@ -366,6 +367,8 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छूटल वॉइस कॉल
 msg_call_missed_video	छूटल वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कवनो जवाब ना
+msg_call_declined	{kind} · मना कइल गइल
 msg_call_duration	{kind} · {time}
 hide_address	हमार पता छिपाईं
 hide_address_warning	एह से सीधा (p2p) कॉल बंद हो जाला। कॉल हमनी के सर्वर से होके जाला, एहसे धीमा हो सकेला। ऊ एन्क्रिप्टेड रहेला।

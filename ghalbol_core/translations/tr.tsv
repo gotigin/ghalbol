@@ -97,6 +97,7 @@ hide	Gizle
 unlock_with_biometrics	Biyometriyle kilidi aç
 forgot_password	Parolanızı mı unuttunuz?
 delete_identity	Bu cihazdaki kimliği sil
+delete_identity_warning	Bu işlem kimliğinizi bu cihazdan siler. Özel anahtarınız ve algoritması olmadan mesajlarınız ve kişileriniz bir daha asla açılamaz. Önce anahtarı ve algoritmayı kaydedin.
 import_keystore_backup	Anahtar deposu yedeğini içe aktar
 import_backup_body	Anahtar deposu JSON'unun tamamını yapıştırın (ghalbol-keystore.json olarak kaydedilen dosya). Kilit ekranında girdiğiniz uygulama parolasını kullanın.
 import	İçe aktar
@@ -386,6 +387,8 @@ msg_call_video	Görüntülü arama
 msg_call_missed_voice	Cevapsız sesli arama
 msg_call_missed_video	Cevapsız görüntülü arama
 msg_call_cancelled	{kind} · iptal edildi
+msg_call_no_answer	{kind} · cevap yok
+msg_call_declined	{kind} · reddedildi
 msg_call_duration	{kind} · {time}
 hide_address	Adresimi gizle
 hide_address_warning	Bu, doğrudan (p2p) aramaları kapatır. Aramalar sunucumuzdan geçer, bu yüzden daha yavaş olabilir. Şifreli kalırlar.

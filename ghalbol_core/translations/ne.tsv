@@ -97,6 +97,7 @@ hide	लुकाउनुहोस्
 unlock_with_biometrics	बायोमेट्रिकले खोल्नुहोस्
 forgot_password	पासवर्ड बिर्सनुभयो?
 delete_identity	यस उपकरणबाट पहिचान मेटाउनुहोस्
+delete_identity_warning	यसले यो उपकरणबाट तपाईंको पहिचान मेटाउँछ। निजी साँचो र त्यसको एल्गोरिदमविना तपाईंका सन्देश र सम्पर्क फेरि कहिल्यै खोल्न सकिँदैन। पहिले साँचो र एल्गोरिदम सुरक्षित गर्नुहोस्।
 import_keystore_backup	कीस्टोर ब्याकअप आयात गर्नुहोस्
 import_backup_body	पूरा कीस्टोर JSON टाँस्नुहोस् (ghalbol-keystore.json नामले सेभ गरिएको फाइल)। खोल्ने स्क्रिनमा हाल्ने उही एप पासवर्ड प्रयोग गर्नुहोस्।
 import	आयात गर्नुहोस्
@@ -386,6 +387,8 @@ msg_call_video	भिडियो कल
 msg_call_missed_voice	छुटेको भ्वाइस कल
 msg_call_missed_video	छुटेको भिडियो कल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · जवाफ आएन
+msg_call_declined	{kind} · अस्वीकार गरियो
 msg_call_duration	{kind} · {time}
 hide_address	मेरो ठेगाना लुकाउनुहोस्
 hide_address_warning	यसले सिधा (p2p) कल बन्द गर्छ। कलहरू हाम्रो सर्भर हुँदै जान्छन्, त्यसैले ढिला हुन सक्छन्। ती इन्क्रिप्टेड नै रहन्छन्।

@@ -25,16 +25,18 @@ pub struct EncodedVideoFrame {
 
 pub trait VideoEncoder: Send {
     /// Encode one raw frame. `force_keyframe` requests an intra frame (after loss
-    /// or on a peer `key_request`). Returns the pictures that are ready, in order: a hardware
-    /// encoder may hold one back and return it with the next.
+    /// or on a peer `key_request`). Returns the pictures that are ready, in order, each with the
+    /// `captured` time (ms) it came with: a hardware encoder may hold one back and return it
+    /// with the next, and any encoder may leave one out to keep to its bitrate.
     fn encode(
         &mut self,
         frame: &RawVideoFrame,
         force_keyframe: bool,
-    ) -> Result<Vec<EncodedVideoFrame>, String>;
+        captured: u32,
+    ) -> Result<Vec<(u32, EncodedVideoFrame)>, String>;
 
-    /// Adjust target bitrate (adaptive quality). Default: no-op.
-    fn set_bitrate_bps(&mut self, _bps: u32) -> Result<(), String> {
+    /// Adjust target bitrate and pictures per second (adaptive quality). Default: no-op.
+    fn set_rate(&mut self, _bps: u32, _fps: u32) -> Result<(), String> {
         Ok(())
     }
 }
@@ -62,15 +64,14 @@ impl VideoEncoder for NullVideoCodec {
         &mut self,
         frame: &RawVideoFrame,
         _force_keyframe: bool,
-    ) -> Result<Vec<EncodedVideoFrame>, String> {
+        captured: u32,
+    ) -> Result<Vec<(u32, EncodedVideoFrame)>, String> {
         let mut data = Vec::with_capacity(8 + frame.data.len());
         data.extend_from_slice(&frame.width.to_le_bytes());
         data.extend_from_slice(&frame.height.to_le_bytes());
         data.extend_from_slice(&frame.data);
-        Ok(vec![EncodedVideoFrame {
-            keyframe: true,
-            data,
-        }])
+        let keyframe = true;
+        Ok(vec![(captured, EncodedVideoFrame { keyframe, data })])
     }
 }
 

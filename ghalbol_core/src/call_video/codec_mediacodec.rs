@@ -244,6 +244,8 @@ struct MediaCodecH264Encoder {
     width: u32,
     height: u32,
     bitrate_bps: u32,
+    /// Presentation time of the newest picture put in: its capture time, so that the encoder
+    /// shares its bitrate out over the pictures that really come.
     pts_us: u64,
     started: bool,
     /// Input is NV12 (semi-planar) instead of I420 (planar).
@@ -376,7 +378,7 @@ impl MediaCodecH264Encoder {
 
     /// Pictures the encoder has finished (already Annex-B on Android), waiting up to `wait_us`
     /// for the first one.
-    fn drain_output(&mut self, wait_us: i64) -> Result<Vec<EncodedVideoFrame>, String> {
+    fn drain_output(&mut self, wait_us: i64) -> Result<Vec<(u32, EncodedVideoFrame)>, String> {
         let mut pictures = Vec::new();
         loop {
             let mut info = AMediaCodecBufferInfo {
@@ -416,7 +418,8 @@ impl MediaCodecH264Encoder {
             if keyframe && find_nal(&data, 7).is_none() {
                 data.splice(0..0, self.csd.iter().copied());
             }
-            pictures.push(EncodedVideoFrame { keyframe, data });
+            let captured = (info.presentation_time_us / 1_000) as u32;
+            pictures.push((captured, EncodedVideoFrame { keyframe, data }));
         }
     }
 }
@@ -433,7 +436,8 @@ impl VideoEncoder for MediaCodecH264Encoder {
         &mut self,
         frame: &RawVideoFrame,
         force_keyframe: bool,
-    ) -> Result<Vec<EncodedVideoFrame>, String> {
+        captured: u32,
+    ) -> Result<Vec<(u32, EncodedVideoFrame)>, String> {
         let w = frame.width;
         let h = frame.height;
         if w == 0 || h == 0 || w % 2 != 0 || h % 2 != 0 {
@@ -472,18 +476,17 @@ impl VideoEncoder for MediaCodecH264Encoder {
             } else {
                 dst.copy_from_slice(&frame.data);
             }
+            // Encoders want times that rise.
+            self.pts_us = (u64::from(captured) * 1_000).max(self.pts_us + 1);
             let st = AMediaCodec_queueInputBuffer(self.codec, idx, 0, expected, self.pts_us, 0);
             if st != AMEDIA_OK {
                 return Err(media_err("queueInputBuffer", st));
             }
         }
-        self.pts_us = self
-            .pts_us
-            .saturating_add((1_000_000 / DEFAULT_FPS as u64).max(1));
         self.drain_output(TIMEOUT_US)
     }
 
-    fn set_bitrate_bps(&mut self, bps: u32) -> Result<(), String> {
+    fn set_rate(&mut self, bps: u32, _fps: u32) -> Result<(), String> {
         self.bitrate_bps = bps;
         if !self.started {
             return Ok(());
@@ -734,9 +737,10 @@ impl VideoEncoder for AndroidEncoder {
         &mut self,
         frame: &RawVideoFrame,
         force_keyframe: bool,
-    ) -> Result<Vec<EncodedVideoFrame>, String> {
+        captured: u32,
+    ) -> Result<Vec<(u32, EncodedVideoFrame)>, String> {
         if let Some(hardware) = &mut self.hardware {
-            match hardware.encode(frame, force_keyframe) {
+            match hardware.encode(frame, force_keyframe, captured) {
                 Ok(pictures) => return Ok(pictures),
                 Err(e) => {
                     crate::p2p::native_log::warn("call_video", format!("{e}; using OpenH264"));
@@ -745,13 +749,13 @@ impl VideoEncoder for AndroidEncoder {
             }
         }
         self.software
-            .encode(&i420_downscale_max_edge(frame, SOFTWARE_MAX_EDGE), force_keyframe)
+            .encode(&i420_downscale_max_edge(frame, SOFTWARE_MAX_EDGE), force_keyframe, captured)
     }
 
-    fn set_bitrate_bps(&mut self, bps: u32) -> Result<(), String> {
+    fn set_rate(&mut self, bps: u32, fps: u32) -> Result<(), String> {
         match &mut self.hardware {
-            Some(hardware) => hardware.set_bitrate_bps(bps),
-            None => self.software.set_bitrate_bps(bps),
+            Some(hardware) => hardware.set_rate(bps, fps),
+            None => self.software.set_rate(bps, fps),
         }
     }
 }

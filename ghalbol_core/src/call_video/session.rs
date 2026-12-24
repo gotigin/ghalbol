@@ -45,6 +45,8 @@ pub struct VideoControls {
     pub unanswered: Arc<AtomicBool>,
     /// Negotiated encode max edge from peer `video_on` caps (0 = use local default).
     pub remote_max_edge: Arc<AtomicU32>,
+    /// Packets that wait here for the connect session's socket.
+    pub(crate) backlog: super::Backlog,
     /// Source frames encoded+sent.
     pub frames_sent: Arc<AtomicU64>,
     /// Frames decoded+rendered.
@@ -95,6 +97,12 @@ impl VideoControls {
 /// Poll interval for the render/decode clock (~60 Hz). Video is event-driven by
 /// arriving frames; this just drains the jitter buffer steadily.
 const RENDER_TICK_MS: u64 = 16;
+/// New pictures wait while an older packet has not left this device after this long: the path is
+/// full, and more would only come later.
+const MAX_BACKLOG: Duration = Duration::from_millis(100);
+/// Codec bytes per packet: on the connect session, voice has to wait for one that is being sent.
+const CHUNK_BYTES_DIRECT: usize = 16 * 1024;
+const CHUNK_BYTES_SESSION: usize = 4 * 1024;
 /// Largest side of our own preview: it is a small tile.
 const PREVIEW_MAX_EDGE: u32 = 640;
 
@@ -213,7 +221,7 @@ pub async fn run_video_session(
             return;
         }
     };
-    encode.set_bitrate_bps(adaptive.tier().bitrate_bps);
+    encode.set_rate(adaptive.tier().bitrate_bps, adaptive.tier().fps);
     let mut ack = tokio::time::interval(super::flow::ACK_INTERVAL);
     ack.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
 
@@ -236,7 +244,8 @@ pub async fn run_video_session(
                         );
                         if controls.unanswered.load(Ordering::Relaxed)
                             || !engine.can_send()
-                            || !adaptive.should_encode_frame()
+                            || controls.backlog.oldest() > MAX_BACKLOG
+                            || !adaptive.should_encode_frame(std::time::Instant::now())
                         {
                             continue;
                         }
@@ -266,6 +275,11 @@ pub async fn run_video_session(
             }
             // Encoder → fragment/seal → transport (each frame may be several chunks).
             coded = encoded_rx.recv() => {
+                engine.set_chunk_bytes(if crate::call_direct::is_direct(&call_id) {
+                    CHUNK_BYTES_DIRECT
+                } else {
+                    CHUNK_BYTES_SESSION
+                });
                 let sealed = match coded {
                     Some(Ok(coded)) => engine.seal_frame(&coded.frame, coded.captured),
                     Some(Err(e)) => Err(e),
@@ -320,11 +334,16 @@ pub async fn run_video_session(
                 }
             }
             _ = stop_poll.tick() => {
-                adaptive.note_queue(engine.queue_delay());
+                let direct = crate::call_direct::is_direct(&call_id);
+                engine.set_session_path(if direct { None } else { controls.backlog.path() });
+                adaptive.note_queue(
+                    engine.queue_delay().max(controls.backlog.oldest()),
+                    engine.delivered_bps(),
+                );
                 adaptive.note_device(std::mem::take(&mut encoder_busy) || engine.peer_behind());
                 note(&|s| s.log_if_due(&call_id));
-                if let Some(bps) = adaptive.tick() {
-                    encode.set_bitrate_bps(bps);
+                if let Some(tier) = adaptive.tick() {
+                    encode.set_rate(tier.bitrate_bps, tier.fps);
                     controls.force_keyframe.store(true, Ordering::Relaxed);
                 }
             }

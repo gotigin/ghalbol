@@ -91,6 +91,7 @@ hide	Amaga
 unlock_with_biometrics	Desbloqueja amb biometria
 forgot_password	Has oblidat la contrasenya?
 delete_identity	Suprimeix la identitat d'aquest dispositiu
+delete_identity_warning	Això suprimeix la teva identitat d'aquest dispositiu. Sense la clau privada i el seu algorisme, els teus missatges i contactes no es podran tornar a obrir mai més. Desa primer la clau i l'algorisme.
 import_keystore_backup	Importa una còpia del magatzem de claus
 import_backup_body	Enganxa el JSON complet del magatzem de claus (el fitxer desat com a ghalbol-keystore.json). Fes servir la mateixa contrasenya de l'aplicació que introdueixes a la pantalla de desbloqueig.
 import	Importa
@@ -366,6 +367,8 @@ msg_call_video	Videotrucada
 msg_call_missed_voice	Trucada de veu perduda
 msg_call_missed_video	Videotrucada perduda
 msg_call_cancelled	{kind} · cancel·lada
+msg_call_no_answer	{kind} · sense resposta
+msg_call_declined	{kind} · rebutjada
 msg_call_duration	{kind} · {time}
 hide_address	Amaga la meva adreça
 hide_address_warning	Això desactiva les trucades directes (p2p). Les trucades passen pel nostre servidor i poden ser més lentes. Continuen xifrades.

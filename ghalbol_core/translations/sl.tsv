@@ -97,6 +97,7 @@ hide	Skrij
 unlock_with_biometrics	Odkleni z biometrijo
 forgot_password	Ste pozabili geslo?
 delete_identity	Izbriši identiteto iz te naprave
+delete_identity_warning	S tem izbrišete svojo identiteto iz te naprave. Brez zasebnega ključa in njegovega algoritma vaših sporočil in stikov ne bo nikoli več mogoče odpreti. Najprej shranite ključ in algoritem.
 import_keystore_backup	Uvozi varnostno kopijo shrambe ključev
 import_backup_body	Prilepite celoten JSON shrambe ključev (datoteka, shranjena kot ghalbol-keystore.json). Uporabite isto geslo aplikacije, kot ga vnašate na zaslonu za odklepanje.
 import	Uvozi
@@ -386,6 +387,8 @@ msg_call_video	Video klic
 msg_call_missed_voice	Zgrešen glasovni klic
 msg_call_missed_video	Zgrešen video klic
 msg_call_cancelled	{kind} · preklican
+msg_call_no_answer	{kind} · ni odgovora
+msg_call_declined	{kind} · zavrnjen
 msg_call_duration	{kind} · {time}
 hide_address	Skrij moj naslov
 hide_address_warning	To izklopi neposredne (p2p) klice. Klici gredo prek našega strežnika, zato so lahko počasnejši. Ostanejo šifrirani.

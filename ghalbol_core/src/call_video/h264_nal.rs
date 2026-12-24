@@ -133,10 +133,10 @@ mod tests {
                 height: h as u32,
                 data: vec![128; w * h * 3 / 2],
             };
-            let coded = H264Encoder::new().unwrap().encode(&frame, true).unwrap();
-            let sps = find_nal(&coded[0].data, 7).unwrap();
+            let coded = H264Encoder::new().unwrap().encode(&frame, true, 0).unwrap();
+            let sps = find_nal(&coded[0].1.data, 7).unwrap();
             assert_eq!(sps_picture_size(sps), Some((w, h)));
-            assert!(find_nal(&coded[0].data, 8).is_some());
+            assert!(find_nal(&coded[0].1.data, 8).is_some());
         }
     }
 

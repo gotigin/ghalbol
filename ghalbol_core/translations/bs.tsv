@@ -97,6 +97,7 @@ hide	Sakrij
 unlock_with_biometrics	Otključaj biometrijom
 forgot_password	Zaboravili ste lozinku?
 delete_identity	Izbriši identitet s ovog uređaja
+delete_identity_warning	Ovo briše vaš identitet s ovog uređaja. Bez privatnog ključa i njegovog algoritma vaše poruke i kontakti se više nikad neće moći otvoriti. Prvo sačuvajte ključ i algoritam.
 import_keystore_backup	Uvezi rezervnu kopiju skladišta ključeva
 import_backup_body	Zalijepite cijeli JSON skladišta ključeva (datoteka sačuvana kao ghalbol-keystore.json). Koristite istu lozinku aplikacije koju unosite na ekranu za otključavanje.
 import	Uvezi
@@ -386,6 +387,8 @@ msg_call_video	Video poziv
 msg_call_missed_voice	Propušteni glasovni poziv
 msg_call_missed_video	Propušteni video poziv
 msg_call_cancelled	{kind} · otkazan
+msg_call_no_answer	{kind} · bez odgovora
+msg_call_declined	{kind} · odbijen
 msg_call_duration	{kind} · {time}
 hide_address	Sakrij moju adresu
 hide_address_warning	Ovo isključuje direktne (p2p) pozive. Pozivi idu preko našeg servera, pa mogu biti sporiji. Ostaju šifrirani.

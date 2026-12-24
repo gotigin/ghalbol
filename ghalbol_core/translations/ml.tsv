@@ -91,6 +91,7 @@ hide	മറയ്ക്കുക
 unlock_with_biometrics	ബയോമെട്രിക്സ് വഴി അൺലോക്ക്
 forgot_password	പാസ്‌വേഡ് മറന്നോ?
 delete_identity	ഈ ഉപകരണത്തിലെ ഐഡന്റിറ്റി ഇല്ലാതാക്കുക
+delete_identity_warning	ഇത് ഈ ഉപകരണത്തിൽ നിന്ന് നിങ്ങളുടെ ഐഡന്റിറ്റി ഇല്ലാതാക്കും. പ്രൈവറ്റ് കീയും അതിന്റെ അൽഗോരിതവും ഇല്ലാതെ നിങ്ങളുടെ സന്ദേശങ്ങളും കോൺടാക്റ്റുകളും പിന്നീട് ഒരിക്കലും തുറക്കാനാവില്ല. ആദ്യം കീയും അൽഗോരിതവും സൂക്ഷിക്കുക.
 import_keystore_backup	കീസ്റ്റോർ ബാക്കപ്പ് ഇമ്പോർട്ട്
 import_backup_body	മുഴുവൻ കീസ്റ്റോർ JSON ഒട്ടിക്കുക (ghalbol-keystore.json ആയി സേവ് ചെയ്ത ഫയൽ). അൺലോക്ക് സ്ക്രീനിൽ നൽകുന്ന അതേ ആപ്പ് പാസ്‌വേഡ് ഉപയോഗിക്കുക.
 import	ഇമ്പോർട്ട്
@@ -366,6 +367,8 @@ msg_call_video	വീഡിയോ കോൾ
 msg_call_missed_voice	മിസ്ഡ് വോയ്‌സ് കോൾ
 msg_call_missed_video	മിസ്ഡ് വീഡിയോ കോൾ
 msg_call_cancelled	{kind} · റദ്ദാക്കി
+msg_call_no_answer	{kind} · മറുപടിയില്ല
+msg_call_declined	{kind} · നിരസിച്ചു
 msg_call_duration	{kind} · {time}
 hide_address	എന്റെ വിലാസം മറയ്ക്കുക
 hide_address_warning	ഇത് നേരിട്ടുള്ള (p2p) കോളുകൾ ഓഫാക്കുന്നു. കോളുകൾ ഞങ്ങളുടെ സെർവർ വഴി പോകുന്നതിനാൽ വേഗം കുറഞ്ഞേക്കാം. അവ എൻക്രിപ്റ്റ് ചെയ്ത നിലയിൽ തുടരും.

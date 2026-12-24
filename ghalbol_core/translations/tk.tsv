@@ -91,6 +91,7 @@ hide	Gizle
 unlock_with_biometrics	Biometriýa bilen aç
 forgot_password	Paroly unutdyňyzmy?
 delete_identity	Bu enjamdaky şahsyýeti poz
+delete_identity_warning	Bu şahsyýetiňizi şu enjamdan pozýar. Gizlin açaryňyz we onuň algoritmi bolmasa, habarlaryňyz we kontaktlaryňyz mundan beýläk hiç haçan açylmaz. Ilki açary we algoritmi saklaň.
 import_keystore_backup	Açar ammarynyň nusgasyny import et
 import_backup_body	Açar ammarynyň doly JSON tekstini goýuň (ghalbol-keystore.json diýip saklanan faýl). Gulpy açmak ekranynda girizýän programma parolyňyzy ulanyň.
 import	Import et
@@ -366,6 +367,8 @@ msg_call_video	Wideo jaň
 msg_call_missed_voice	Jogapsyz sesli jaň
 msg_call_missed_video	Jogapsyz wideo jaň
 msg_call_cancelled	{kind} · ýatyryldy
+msg_call_no_answer	{kind} · jogap ýok
+msg_call_declined	{kind} · ret edildi
 msg_call_duration	{kind} · {time}
 hide_address	Salgymy gizle
 hide_address_warning	Bu göni (p2p) jaňlary öçürýär. Jaňlar serwerimiziň üsti bilen geçýär, şonuň üçin haýalrak bolup biler. Olar şifrlenen bolup galýar.

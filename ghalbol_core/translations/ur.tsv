@@ -91,6 +91,7 @@ hide	چھپائیں
 unlock_with_biometrics	بایومیٹرکس سے ان لاک کریں
 forgot_password	پاس ورڈ بھول گئے؟
 delete_identity	اس ڈیوائس سے شناخت حذف کریں
+delete_identity_warning	اس سے آپ کی شناخت اس ڈیوائس سے حذف ہو جائے گی۔ نجی کلید اور اس کے الگورتھم کے بغیر آپ کے پیغامات اور رابطے پھر کبھی نہیں کھل سکیں گے۔ پہلے کلید اور الگورتھم محفوظ کر لیں۔
 import_keystore_backup	کی اسٹور بیک اپ درآمد کریں
 import_backup_body	پورا کی اسٹور JSON پیسٹ کریں (ghalbol-keystore.json کے نام سے محفوظ فائل)۔ وہی ایپ پاس ورڈ استعمال کریں جو آپ ان لاک اسکرین پر لکھتے ہیں۔
 import	درآمد کریں
@@ -366,6 +367,8 @@ msg_call_video	ویڈیو کال
 msg_call_missed_voice	مسڈ وائس کال
 msg_call_missed_video	مسڈ ویڈیو کال
 msg_call_cancelled	{kind} · منسوخ
+msg_call_no_answer	{kind} · کوئی جواب نہیں
+msg_call_declined	{kind} · مسترد
 msg_call_duration	{kind} · {time}
 hide_address	میرا پتا چھپائیں
 hide_address_warning	اس سے براہِ راست (p2p) کالیں بند ہو جاتی ہیں۔ کالیں ہمارے سرور سے گزرتی ہیں، اس لیے سست ہو سکتی ہیں۔ وہ انکرپٹڈ رہتی ہیں۔
