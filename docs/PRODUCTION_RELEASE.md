@@ -78,6 +78,8 @@ The phone UI is the same `ghalbol_app` binary, built by cargo-makepad. Package i
 ./scripts/build_android_app.sh --aab      # Play App Bundle
 ```
 
+Android builds need Rust 1.100.1 or newer (`rustup update stable`): with 1.97.0 calls to Android could fail at random on arm64, and the app then had no data folder. `scripts/require-android-rust.sh` stops an older compiler, here and in `check_android.sh` (CI).
+
 `build_android_app.sh` builds its own cargo-makepad from the patched Makepad source into `target/cargo-makepad`: the tool lists the Java files it compiles by name, and one installed from the unpatched source leaves out ours (ringing, restart notice, fingerprint).
 
 It also deletes `target/android` whenever the patched Makepad source differs from the one of the last build: cargo does not see changes in a git dependency and would mix parts compiled before and after a patch. That build takes longer.

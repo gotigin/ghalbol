@@ -55,6 +55,9 @@ if [[ ! -f "$ENV_FILE" ]]; then
   exit 1
 fi
 
+# cargo-makepad always compiles with `rustup run stable`.
+"$ROOT/scripts/require-android-rust.sh" rustup run stable
+
 # Soft Back → moveTaskToBack, cold-start compile cover, mouse-back / MSDF patches.
 MAKEPAD_SRC="$(ls -d "${CARGO_HOME:-$HOME/.cargo}"/git/checkouts/makepad-*/"${REV:0:7}" 2>/dev/null | head -1 || true)"
 if [[ -z "$MAKEPAD_SRC" ]]; then
