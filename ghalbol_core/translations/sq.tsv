@@ -37,12 +37,9 @@ remove	Hiq
 share	Ndaj ftesën
 paste	Ngjit lidhjen e ftesës
 paste_body	Ngjit një lidhje ghalbol:// ose https://ghalbol.com/connect/.
-add	Shto kontakt me çelës publik
-add_body	I ftuari ruan çelësin publik të nikoqirit. Nikoqiri nuk ka nevojë fillimisht për tëndin.
 none	Ende pa kontakte
 blocked	Kontaktet e bllokuara
-blocked_empty	Asnjë kontakt i bllokuar. Ngjit një çelës publik më poshtë për të bllokuar dikë që është tashmë në listën tënde.
-blocked_help	Ngjit një çelës publik më poshtë dhe prek «Ndrysho bllokimin» për ta zhbllokuar.
+blocked_empty	Asnjë kontakt i bllokuar.
 tap_to_resend	Prek për ta ridërguar
 decline	Refuzo
 flip_camera	Ndrysho kamerën
@@ -138,34 +135,25 @@ release_to_send	{time} · lësho për ta dërguar
 unmute	Rikthe zërin
 send_a_file	Dërgo një skedar
 joining	Po bashkohet…
-contacts_pane_body	Njerëzit me të cilët bisedon. Shto me çelës publik, riemërto ose hiq. Bllokimi vlen vetëm në këtë pajisje.
-nav_contacts	Kontaktet — shto, riemërto ose hiq me çelës publik
 nav_blocked	Kontaktet e bllokuara — njerëz që ke bllokuar në këtë pajisje
 contacts_help_no_chat	Hap fillimisht një bisedë për ta riemërtuar ose hequr atë kontakt. Shkruaj një emër të ri te Emri i shfaqur, pastaj Ruaj për ta riemërtuar; lëre emrin bosh dhe Ruaj për ta hequr.
 contacts_help_open_chat	Biseda e hapur: {key}\nShkruaj një emër të ri te Emri i shfaqur → Ruaj për ta riemërtuar.\nFshi emrin dhe Ruaj për ta hequr.
 
 # ——— Invite ———
-invite_pane_body	Ndaj ftesën tënde që një i ftuar të ruajë çelësin tënd publik dhe të të telefonojë. Nuk të duhet fillimisht i tiji.
 show_qr_invitation	Shfaq ftesën QR
 copy_invitation_link	Kopjo lidhjen e ftesës
 copy_public_key	Kopjo çelësin publik
 join_someone	Bashkohu me dikë
-nav_paste_invite	Ngjit lidhjen e ftesës ose URI ghalbol://
 nav_scan_invite	Skano QR-në e ftesës me kamerë
 nav_qr_picture	Bashkohu nga një foto QR — PNG ose JPEG
 your_qr_invitation	Ftesa jote QR
-invite_qr_body	QR-ja përmban ftesën tënde https://ghalbol.com (çelësin publik dhe emrin e shfaqur). Personi tjetër prek Bashkohu dhe skanon këtë kod, ose ngjit lidhjen.
 copy_link	Kopjo lidhjen
 invitation_link	Lidhja e ftesës
-scan_body	Drejtoje kamerën te një QR ftese e Ghal Bol (https://ghalbol.com/connect/… ose ghalbol://). Pamja paraprake është më poshtë; skanimi vazhdon derisa të lexohet një ftesë ose të shtypësh Prapa.
 scan_again	Skano përsëri
 choose_qr_picture	Zgjidh një foto QR
 pictures	Fotot
 
 # ——— Settings ———
-your_identity	Identiteti yt
-identity_blurb	QR-ja dhe lidhjet e ftesës përmbajnë çelësin publik të identitetit tënd — jo adresa IP. Pasi dikush të shton, aplikacioni të gjen përmes serverit të koordinimit, të njëjtit Wi‑Fi, ose kur lidhesh ti me ta.
-identity_detail	Hapësira e emrave: {namespace}\nIdentiteti (ndaje këtë):\n{key}
 display_name_title	Emri i shfaqur në ftesa
 display_name_help	Emër opsional që të ftuarit e shohin kur skanojnë QR-në tënde. Ruhet në këtë pajisje.
 your_name_optional	Emri yt (opsional)
@@ -186,7 +174,6 @@ current_password	Fjalëkalimi aktual
 new_password	Fjalëkalimi i ri
 confirm_new_password	Konfirmo fjalëkalimin e ri
 paste_keystore_backup	Ngjit kopjen rezervë JSON të çelësave
-public_key	Çelësi publik
 display_name	Emri i shfaqur
 custom_status	Status i personalizuar
 status_available	I disponueshëm

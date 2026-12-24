@@ -37,12 +37,9 @@ remove	Cire
 share	Raba gayyata
 paste	Liƙa hanyar gayyata
 paste_body	Liƙa hanyar ghalbol:// ko https://ghalbol.com/connect/.
-add	Ƙara lambar sadarwa da maɓallin jama'a
-add_body	Baƙo yana ajiye maɓallin jama'a na mai masauki. Mai masauki ba ya buƙatar naka da farko.
 none	Babu lambobin sadarwa tukuna
 blocked	Lambobin da aka toshe
-blocked_empty	Babu lambar da aka toshe. Liƙa maɓallin jama'a a ƙasa don toshe wani da ke cikin jerinka.
-blocked_help	Liƙa maɓallin jama'a a ƙasa sannan ka taɓa Toshe/cire toshe don cire toshewa.
+blocked_empty	Babu lambar da aka toshe.
 tap_to_resend	Taɓa don sake aikawa
 decline	Ƙi
 flip_camera	Juya kyamara
@@ -138,34 +135,25 @@ release_to_send	{time} · saki don aikawa
 unmute	Kunna murya
 send_a_file	Aika fayil
 joining	Ana shiga…
-contacts_pane_body	Mutanen da kake hira da su. Ƙara da maɓallin jama'a, canza suna, ko cire. Toshewa a wannan na'ura kawai take.
-nav_contacts	Lambobin sadarwa — ƙara, canza suna, ko cire da maɓallin jama'a
 nav_blocked	Lambobin da aka toshe — mutanen da ka toshe a wannan na'ura
 contacts_help_no_chat	Da farko buɗe hira don canza suna ko cire wannan lambar. Rubuta sabon suna a Sunan nuni, sannan Ajiye don canza suna; bar sunan babu komai ka Ajiye don cire.
 contacts_help_open_chat	Hira a buɗe: {key}\nRubuta sabon suna a Sunan nuni → Ajiye don canza suna.\nGoge sunan ka Ajiye don cire.
 
 # ——— Invite ———
-invite_pane_body	Raba gayyatarka don baƙo ya ajiye maɓallin jama'arka ya kira ka. Ba ka buƙatar nasa da farko.
 show_qr_invitation	Nuna gayyatar QR
 copy_invitation_link	Kwafi hanyar gayyata
 copy_public_key	Kwafi maɓallin jama'a
 join_someone	Shiga wurin wani
-nav_paste_invite	Liƙa hanyar gayyata ko URI na ghalbol://
 nav_scan_invite	Duba QR na gayyata da kyamara
 nav_qr_picture	Shiga daga hoton QR — PNG ko JPEG
 your_qr_invitation	Gayyatarka ta QR
-invite_qr_body	QR ɗin yana ɗauke da gayyatarka ta https://ghalbol.com (maɓallin jama'a da sunan nuni). Ɗayan mutumin zai taɓa Shiga ya duba wannan lamba, ko ya liƙa hanyar.
 copy_link	Kwafi hanya
 invitation_link	Hanyar gayyata
-scan_body	Nuna kyamara ga QR na gayyatar Ghal Bol (https://ghalbol.com/connect/… ko ghalbol://). Hoton kai tsaye yana ƙasa; ana ci gaba da dubawa har sai an karanta gayyata ko ka koma Baya.
 scan_again	Sake dubawa
 choose_qr_picture	Zaɓi hoton QR
 pictures	Hotuna
 
 # ——— Settings ———
-your_identity	Shaidarka
-identity_blurb	QR da hanyoyin gayyata suna ɗauke da maɓallin jama'a na shaidarka — ba adireshin IP ba. Bayan wani ya ƙara ka, manhajar tana samunka ta hanyar daidaitawa, Wi‑Fi ɗaya, ko lokacin da ka haɗu da su.
-identity_detail	Sararin suna: {namespace}\nShaida (raba wannan):\n{key}
 display_name_title	Sunan nuni a gayyata
 display_name_help	Suna na zaɓi da baƙi ke gani idan sun duba QR ɗinka. An ajiye a wannan na'ura.
 your_name_optional	Sunanka (na zaɓi)
@@ -186,7 +174,6 @@ current_password	Kalmar wucewa ta yanzu
 new_password	Sabuwar kalmar wucewa
 confirm_new_password	Tabbatar da sabuwar kalmar wucewa
 paste_keystore_backup	Liƙa madadin JSON na ma'ajiyar maɓallai
-public_key	Maɓallin jama'a
 display_name	Sunan nuni
 custom_status	Matsayi na musamman
 status_available	Ina nan

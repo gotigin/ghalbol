@@ -37,12 +37,9 @@ remove	Mboguete
 share	Moherakuã invitasiõ
 paste	Mboja invitasiõ juajuha
 paste_body	Emboja peteĩ juajuha ghalbol:// térã https://ghalbol.com/connect/.
-add	Mbojuaju kontakto yave jeikuaapýpe
-add_body	Oñeinvitáva ongatu ogajára yave jeikuaapy. Ogajára noikotevẽi nde mba'éva raẽ.
 none	Ndaipóri gueteri kontakto
 blocked	Kontakto jokopyre
-blocked_empty	Ndaipóri kontakto jokopyre. Emboja peteĩ yave jeikuaapy guýpe rejoko hag̃ua peteĩ oĩmavape ne lísta-pe.
-blocked_help	Emboja peteĩ yave jeikuaapy guýpe ha eikutu Moambue joko reipe'a hag̃ua.
+blocked_empty	Ndaipóri kontakto jokopyre.
 tap_to_resend	Eikutu remondo jey hag̃ua
 decline	Mboyke
 flip_camera	Mbojere ta'ãnganohẽha
@@ -138,34 +135,25 @@ release_to_send	{time} · eheja remondo hag̃ua
 unmute	Mbopu jey
 send_a_file	Mondo peteĩ marandurenda
 joining	Oikehína…
-contacts_pane_body	Tapicha reñomongetáva hendivekuéra. Embojuaju yave jeikuaapýpe, emoambue héra térã emboguete. Joko oĩ ko mba'e'okápe añónte.
-nav_contacts	Kontaktokuéra — mbojuaju, moambue héra térã mboguete yave jeikuaapýpe
 nav_blocked	Kontakto jokopyre — tapicha rejokova'ekue ko mba'e'okápe
 contacts_help_no_chat	Embojuruja raẽ peteĩ ñomongeta remoambue hag̃ua upe kontakto réra térã remboguete hag̃ua. Ehai téra pyahu Téra ojehechaukáva-pe, upéi Ñongatu remoambue hag̃ua; eheja téra nandi ha Ñongatu remboguete hag̃ua.
 contacts_help_open_chat	Ñomongeta ojepe'áva: {key}\nEhai téra pyahu Téra ojehechaukáva-pe → Ñongatu remoambue hag̃ua.\nEmopotĩ téra ha Ñongatu remboguete hag̃ua.
 
 # ——— Invite ———
-invite_pane_body	Emoherakuã ne invitasiõ, peteĩ oñeinvitáva ongatu hag̃ua ne yave jeikuaapy ha nehenói hag̃ua. Ndereikotevẽi imba'éva raẽ.
 show_qr_invitation	Hechauka QR invitasiõ
 copy_invitation_link	Mbohasa invitasiõ juajuha
 copy_public_key	Mbohasa yave jeikuaapy
 join_someone	Eike peteĩ tapicha ndive
-nav_paste_invite	Mboja invitasiõ juajuha térã URI ghalbol://
 nav_scan_invite	Mohesa'ỹijo invitasiõ QR ta'ãnganohẽhápe
 nav_qr_picture	Eike QR ta'ãngágui — PNG térã JPEG
 your_qr_invitation	Ne QR invitasiõ
-invite_qr_body	QR oguereko ne invitasiõ https://ghalbol.com (yave jeikuaapy ha téra ojehechaukáva). Ambue tapicha oikutu Eike ha omohesa'ỹijo ko kódigo, térã omboja juajuha.
 copy_link	Mbohasa juajuha
 invitation_link	Invitasiõ juajuha
-scan_body	Ehechuka ta'ãnganohẽha peteĩ Ghal Bol invitasiõ QR-pe (https://ghalbol.com/connect/… térã ghalbol://). Jehecha guýpe; omohesa'ỹijo oñemoñe'ẽ peve peteĩ invitasiõ térã reikutu peve Tapykue.
 scan_again	Mohesa'ỹijo jey
 choose_qr_picture	Eiporavo peteĩ QR ta'ãnga
 pictures	Ta'ãngakuéra
 
 # ——— Settings ———
-your_identity	Ne ñeikuaaukaha
-identity_blurb	QR ha invitasiõ juajuha oguereko ne ñeikuaaukaha yave jeikuaapy — ndaha'éi IP kundaharape. Peteĩ tapicha nembojuaju rire, app nderejuhu ñembojoaju rupive, Wi‑Fi peteĩchagua rupive, térã rejoajúvo hendive.
-identity_detail	Téra rendaguéra: {namespace}\nÑeikuaaukaha (emoherakuã kóva):\n{key}
 display_name_title	Téra ojehechaukáva invitasiõme
 display_name_help	Téra (ndaha'éi tekotevẽ) ohecháva oñeinvitáva omohesa'ỹijo jave ne QR. Oñongatu ko mba'e'okápe.
 your_name_optional	Nde réra (ndaha'éi tekotevẽ)
@@ -186,7 +174,6 @@ current_password	Ñe'ẽñemi ko'ag̃agua
 new_password	Ñe'ẽñemi pyahu
 confirm_new_password	Moneĩ ñe'ẽñemi pyahu
 paste_keystore_backup	Mboja yave ñongatuha JSON ñongatujey
-public_key	Yave jeikuaapy
 display_name	Téra ojehechaukáva
 custom_status	Tekotee nemba'éva
 status_available	Aime

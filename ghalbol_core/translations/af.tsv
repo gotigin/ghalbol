@@ -37,12 +37,9 @@ remove	Verwyder
 share	Deel uitnodiging
 paste	Plak uitnodigingskakel
 paste_body	Plak ’n ghalbol:// of https://ghalbol.com/connect/ skakel.
-add	Voeg kontak by met publieke sleutel
-add_body	Die gas stoor die gasheer se publieke sleutel. Die gasheer het nie eers joune nodig nie.
 none	Nog geen kontakte nie
 blocked	Geblokkeerde kontakte
-blocked_empty	Geen geblokkeerde kontakte nie. Plak hieronder ’n publieke sleutel om iemand in jou lys te blokkeer.
-blocked_help	Plak hieronder ’n publieke sleutel en tik Wissel blokkering om te deblokkeer.
+blocked_empty	Geen geblokkeerde kontakte nie.
 tap_to_resend	Tik om weer te stuur
 decline	Weier
 flip_camera	Draai kamera om
@@ -138,34 +135,25 @@ release_to_send	{time} · los om te stuur
 unmute	Ontdemp
 send_a_file	Stuur ’n lêer
 joining	Sluit tans aan…
-contacts_pane_body	Mense met wie jy klets. Voeg by met publieke sleutel, hernoem of verwyder. Blokkering geld net op hierdie toestel.
-nav_contacts	Kontakte — voeg by, hernoem of verwyder met publieke sleutel
 nav_blocked	Geblokkeerde kontakte — mense wat jy op hierdie toestel geblokkeer het
 contacts_help_no_chat	Maak eers ’n klets oop om daardie kontak te hernoem of te verwyder. Tik ’n nuwe naam in Vertoonnaam en dan Stoor om te hernoem; laat die naam leeg en Stoor om te verwyder.
 contacts_help_open_chat	Oop klets: {key}\nTik ’n nuwe naam in Vertoonnaam → Stoor om te hernoem.\nMaak die naam leeg en Stoor om te verwyder.
 
 # ——— Invite ———
-invite_pane_body	Deel jou uitnodiging sodat ’n gas jou publieke sleutel kan stoor en jou kan bel. Jy het nie eers hulle s’n nodig nie.
 show_qr_invitation	Wys QR-uitnodiging
 copy_invitation_link	Kopieer uitnodigingskakel
 copy_public_key	Kopieer publieke sleutel
 join_someone	Sluit by iemand aan
-nav_paste_invite	Plak uitnodigingskakel of ghalbol:// URI
 nav_scan_invite	Skandeer uitnodiging-QR met kamera
 nav_qr_picture	Sluit aan vanaf QR-prent — PNG of JPEG
 your_qr_invitation	Jou QR-uitnodiging
-invite_qr_body	Die QR bevat jou https://ghalbol.com-uitnodiging (publieke sleutel en vertoonnaam). Die ander persoon tik Sluit aan en skandeer hierdie kode, of plak die skakel.
 copy_link	Kopieer skakel
 invitation_link	Uitnodigingskakel
-scan_body	Rig die kamera op ’n Ghal Bol-uitnodiging-QR (https://ghalbol.com/connect/… of ghalbol://). Lewendige voorskou hieronder; skandering gaan voort totdat ’n uitnodiging gelees is of jy Terug gaan.
 scan_again	Skandeer weer
 choose_qr_picture	Kies ’n QR-prent
 pictures	Prente
 
 # ——— Settings ———
-your_identity	Jou identiteit
-identity_blurb	QR en uitnodigingskakels bevat jou identiteit se publieke sleutel — nie IP-adresse nie. Nadat iemand jou bygevoeg het, vind die toepassing jou via koördinasie, dieselfde Wi‑Fi, of wanneer jy aan hulle koppel.
-identity_detail	Naamruimte: {namespace}\nIdentiteit (deel dit):\n{key}
 display_name_title	Vertoonnaam op uitnodigings
 display_name_help	Opsionele naam wat gaste sien wanneer hulle jou QR skandeer. Op hierdie toestel gestoor.
 your_name_optional	Jou naam (opsioneel)
@@ -186,7 +174,6 @@ current_password	Huidige wagwoord
 new_password	Nuwe wagwoord
 confirm_new_password	Bevestig nuwe wagwoord
 paste_keystore_backup	Plak sleutelstoor-JSON-rugsteun
-public_key	Publieke sleutel
 display_name	Vertoonnaam
 custom_status	Eie status
 status_available	Beskikbaar

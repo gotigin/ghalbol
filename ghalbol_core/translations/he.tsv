@@ -37,12 +37,9 @@ remove	הסר
 share	שיתוף ההזמנה
 paste	הדבקת קישור הזמנה
 paste_body	הדביקו קישור ghalbol:// או https://ghalbol.com/connect/.
-add	הוספת איש קשר לפי מפתח ציבורי
-add_body	האורח שומר את המפתח הציבורי של המארח. המארח לא צריך את המפתח שלכם קודם.
 none	עדיין אין אנשי קשר
 blocked	אנשי קשר חסומים
-blocked_empty	אין אנשי קשר חסומים. הדביקו מפתח ציבורי למטה כדי לחסום מישהו שכבר ברשימה שלכם.
-blocked_help	כדי לבטל חסימה, הדביקו מפתח ציבורי למטה והקישו על „החלפת חסימה”.
+blocked_empty	אין אנשי קשר חסומים.
 tap_to_resend	הקישו לשליחה מחדש
 decline	דחה
 flip_camera	החלפת מצלמה
@@ -138,34 +135,25 @@ release_to_send	{time} · שחררו כדי לשלוח
 unmute	בטל השתקה
 send_a_file	שליחת קובץ
 joining	מצטרף…
-contacts_pane_body	האנשים שאתם מתכתבים איתם. הוסיפו לפי מפתח ציבורי, שנו שם או הסירו. החסימה חלה רק על המכשיר הזה.
-nav_contacts	אנשי קשר — הוספה, שינוי שם או הסרה לפי מפתח ציבורי
 nav_blocked	אנשי קשר חסומים — אנשים שחסמתם במכשיר הזה
 contacts_help_no_chat	כדי לשנות שם של איש קשר או להסיר אותו, פתחו קודם את הצ׳אט איתו. כדי לשנות שם, הקלידו שם חדש ב„שם תצוגה” והקישו „שמור”; כדי להסיר, השאירו את השם ריק והקישו „שמור”.
 contacts_help_open_chat	צ׳אט פתוח: {key}\nהקלידו שם חדש ב„שם תצוגה” ← „שמור” לשינוי השם.\nמחקו את השם והקישו „שמור” כדי להסיר.
 
 # ——— Invite ———
-invite_pane_body	שתפו את ההזמנה שלכם כדי שאורח ישמור את המפתח הציבורי שלכם ויתקשר. אתם לא צריכים את המפתח שלו קודם.
 show_qr_invitation	הצג הזמנת QR
 copy_invitation_link	העתק קישור הזמנה
 copy_public_key	העתק מפתח ציבורי
 join_someone	הצטרפות למישהו
-nav_paste_invite	הדבקת קישור הזמנה או כתובת ghalbol://
 nav_scan_invite	סריקת QR של הזמנה במצלמה
 nav_qr_picture	הצטרפות מתמונת QR — PNG או JPEG
 your_qr_invitation	הזמנת ה‑QR שלכם
-invite_qr_body	ה‑QR מכיל את ההזמנה שלכם ב‑https://ghalbol.com (מפתח ציבורי ושם תצוגה). האדם השני מקיש „הצטרף” וסורק את הקוד הזה, או מדביק את הקישור.
 copy_link	העתק קישור
 invitation_link	קישור הזמנה
-scan_body	כוונו את המצלמה אל QR של הזמנת Ghal Bol (https://ghalbol.com/connect/… או ghalbol://). תצוגה חיה למטה; הסריקה נמשכת עד שהזמנה נקראת או שתקישו „חזרה”.
 scan_again	סרוק שוב
 choose_qr_picture	בחרו תמונת QR
 pictures	תמונות
 
 # ——— Settings ———
-your_identity	הזהות שלכם
-identity_blurb	QR וקישורי הזמנה מכילים את המפתח הציבורי של הזהות שלכם — לא כתובות IP. אחרי שמישהו מוסיף אתכם, האפליקציה מוצאת אתכם דרך שרת התיאום, דרך אותה רשת Wi‑Fi, או כשאתם מתחברים אליו.
-identity_detail	מרחב שמות: {namespace}\nזהות (שתפו אותה):\n{key}
 display_name_title	שם תצוגה בהזמנות
 display_name_help	שם אופציונלי שאורחים רואים כשהם סורקים את ה‑QR שלכם. נשמר במכשיר הזה.
 your_name_optional	השם שלכם (אופציונלי)
@@ -186,7 +174,6 @@ current_password	סיסמה נוכחית
 new_password	סיסמה חדשה
 confirm_new_password	אימות הסיסמה החדשה
 paste_keystore_backup	הדבקת גיבוי JSON של מאגר המפתחות
-public_key	מפתח ציבורי
 display_name	שם תצוגה
 custom_status	סטטוס מותאם אישית
 status_available	זמין

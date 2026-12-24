@@ -37,12 +37,9 @@ remove	Kuraho
 share	Sangiza ubutumire
 paste	Shyiramo umurongo w'ubutumire
 paste_body	Shyiramo umurongo wa ghalbol:// cyangwa https://ghalbol.com/connect/.
-add	Ongeraho uwo tuvugana ukoresheje urufunguzo rusange
-add_body	Umushyitsi abika urufunguzo rusange rw'uwakiriye. Uwakiriye ntabanza gukenera urwawe.
 none	Nta wo muvugana urahari
 blocked	Abo wahagaritse
-blocked_empty	Nta wo wahagaritse. Shyira urufunguzo rusange hepfo kugira ngo uhagarike umuntu usanzwe uri ku rutonde rwawe.
-blocked_help	Shyira urufunguzo rusange hepfo hanyuma ukande Hagarika/Fungura kugira ngo umukureho ihagarikwa.
+blocked_empty	Nta wo wahagaritse.
 tap_to_resend	Kanda wongere wohereze
 decline	Anga
 flip_camera	Hindura kamera
@@ -138,34 +135,25 @@ release_to_send	{time} · rekura wohereze
 unmute	Kuraho guceceka
 send_a_file	Ohereza dosiye
 joining	Birimo kwinjira…
-contacts_pane_body	Abantu muganira. Ongeraho ukoresheje urufunguzo rusange, hindura izina, cyangwa ukureho. Guhagarika bireba iki gikoresho gusa.
-nav_contacts	Abo tuvugana — ongeraho, hindura izina, cyangwa ukureho ukoresheje urufunguzo rusange
 nav_blocked	Abo wahagaritse — abantu wahagaritse kuri iki gikoresho
 contacts_help_no_chat	Banza ufungure ikiganiro kugira ngo uhindure izina cyangwa ukureho uwo muvugana. Andika izina rishya muri Izina rigaragara, hanyuma Bika kugira ngo uhindure; siga izina ritarimo ikintu hanyuma Bika kugira ngo umukureho.
 contacts_help_open_chat	Ikiganiro gifunguye: {key}\nAndika izina rishya muri Izina rigaragara → Bika kugira ngo uhindure.\nSiba izina hanyuma Bika kugira ngo umukureho.
 
 # ——— Invite ———
-invite_pane_body	Sangiza ubutumire bwawe kugira ngo umushyitsi abike urufunguzo rwawe rusange maze aguhamagare. Ntukeneye urwe mbere.
 show_qr_invitation	Erekana ubutumire bwa QR
 copy_invitation_link	Koporora umurongo w'ubutumire
 copy_public_key	Koporora urufunguzo rusange
 join_someone	Injira kwa runaka
-nav_paste_invite	Shyiramo umurongo w'ubutumire cyangwa ghalbol:// URI
 nav_scan_invite	Sikana QR y'ubutumire ukoresheje kamera
 nav_qr_picture	Injira ukoresheje ifoto ya QR — PNG cyangwa JPEG
 your_qr_invitation	Ubutumire bwawe bwa QR
-invite_qr_body	QR ikubiyemo ubutumire bwawe bwa https://ghalbol.com (urufunguzo rusange n'izina rigaragara). Undi muntu akanda Injira agasikana iyi kode, cyangwa agashyiramo umurongo.
 copy_link	Koporora umurongo
 invitation_link	Umurongo w'ubutumire
-scan_body	Erekeza kamera kuri QR y'ubutumire bwa Ghal Bol (https://ghalbol.com/connect/… cyangwa ghalbol://). Ishusho iri hepfo; gusikana birakomeza kugeza ubutumire busomwe cyangwa ukanze Subira inyuma.
 scan_again	Ongera usikane
 choose_qr_picture	Hitamo ifoto ya QR
 pictures	Amafoto
 
 # ——— Settings ———
-your_identity	Umwirondoro wawe
-identity_blurb	QR n'imirongo y'ubutumire bikubiyemo urufunguzo rusange rw'umwirondoro wawe — si aderesi za IP. Iyo umuntu amaze kukongeraho, porogaramu ikubona binyuze mu guhuza, Wi‑Fi imwe, cyangwa iyo umuhamagaye.
-identity_detail	Umwanya w'izina: {namespace}\nUmwirondoro (sangiza uyu):\n{key}
 display_name_title	Izina rigaragara ku butumire
 display_name_help	Izina ritari ngombwa abashyitsi babona iyo basikanye QR yawe. Ribikwa kuri iki gikoresho.
 your_name_optional	Izina ryawe (si ngombwa)
@@ -186,7 +174,6 @@ current_password	Ijambobanga ry'ubu
 new_password	Ijambobanga rishya
 confirm_new_password	Emeza ijambobanga rishya
 paste_keystore_backup	Shyiramo kopi ya JSON y'ububiko bw'imfunguzo
-public_key	Urufunguzo rusange
 display_name	Izina rigaragara
 custom_status	Imiterere yihariye
 status_available	Ndahari

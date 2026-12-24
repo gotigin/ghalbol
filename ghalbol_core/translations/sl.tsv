@@ -37,12 +37,9 @@ remove	Odstrani
 share	Deli povabilo
 paste	Prilepi povezavo povabila
 paste_body	Prilepite povezavo ghalbol:// ali https://ghalbol.com/connect/.
-add	Dodaj stik z javnim ključem
-add_body	Gost shrani javni ključ gostitelja. Gostitelj vašega ključa ne potrebuje vnaprej.
 none	Še ni stikov
 blocked	Blokirani stiki
-blocked_empty	Ni blokiranih stikov. Spodaj prilepite javni ključ, da blokirate nekoga, ki je že na vašem seznamu.
-blocked_help	Spodaj prilepite javni ključ in tapnite Blokiraj / odblokiraj, da ga odblokirate.
+blocked_empty	Ni blokiranih stikov.
 tap_to_resend	Tapnite za ponovno pošiljanje
 decline	Zavrni
 flip_camera	Obrni kamero
@@ -138,34 +135,25 @@ release_to_send	{time} · spustite za pošiljanje
 unmute	Vklopi zvok
 send_a_file	Pošlji datoteko
 joining	Pridruževanje…
-contacts_pane_body	Osebe, s katerimi klepetate. Dodajte jih z javnim ključem, preimenujte ali odstranite. Blokiranje velja samo v tej napravi.
-nav_contacts	Stiki — dodajanje, preimenovanje ali odstranjevanje z javnim ključem
 nav_blocked	Blokirani stiki — osebe, ki ste jih blokirali v tej napravi
 contacts_help_no_chat	Najprej odprite klepet, da preimenujete ali odstranite ta stik. V Prikazno ime vnesite novo ime in tapnite Shrani za preimenovanje; pustite ime prazno in tapnite Shrani za odstranitev.
 contacts_help_open_chat	Odprt klepet: {key}\nV Prikazno ime vnesite novo ime → Shrani za preimenovanje.\nIzbrišite ime in Shrani za odstranitev.
 
 # ——— Invite ———
-invite_pane_body	Delite svoje povabilo, da lahko gost shrani vaš javni ključ in vas pokliče. Njegovega ključa ne potrebujete vnaprej.
 show_qr_invitation	Prikaži QR povabilo
 copy_invitation_link	Kopiraj povezavo povabila
 copy_public_key	Kopiraj javni ključ
 join_someone	Pridruži se nekomu
-nav_paste_invite	Prilepi povezavo povabila ali ghalbol:// URI
 nav_scan_invite	Skeniraj QR povabila s kamero
 nav_qr_picture	Pridruži se s slike QR kode — PNG ali JPEG
 your_qr_invitation	Vaše QR povabilo
-invite_qr_body	QR vsebuje vaše povabilo https://ghalbol.com (javni ključ in prikazno ime). Druga oseba tapne Pridruži se in skenira to kodo ali prilepi povezavo.
 copy_link	Kopiraj povezavo
 invitation_link	Povezava povabila
-scan_body	Usmerite kamero v QR povabilo za Ghal Bol (https://ghalbol.com/connect/… ali ghalbol://). Predogled v živo je spodaj; skeniranje traja, dokler ni prebrano povabilo ali dokler ne greste Nazaj.
 scan_again	Skeniraj znova
 choose_qr_picture	Izberite sliko QR kode
 pictures	Slike
 
 # ——— Settings ———
-your_identity	Vaša identiteta
-identity_blurb	QR in povezave povabil vsebujejo javni ključ vaše identitete — ne naslovov IP. Ko vas nekdo doda, vas aplikacija najde prek koordinacije, istega omrežja Wi‑Fi ali ko se vi povežete z njim.
-identity_detail	Imenski prostor: {namespace}\nIdentiteta (delite to):\n{key}
 display_name_title	Prikazno ime v povabilih
 display_name_help	Neobvezno ime, ki ga gostje vidijo, ko skenirajo vašo QR kodo. Shrani se v tej napravi.
 your_name_optional	Vaše ime (neobvezno)
@@ -186,7 +174,6 @@ current_password	Trenutno geslo
 new_password	Novo geslo
 confirm_new_password	Potrdite novo geslo
 paste_keystore_backup	Prilepite JSON varnostne kopije shrambe ključev
-public_key	Javni ključ
 display_name	Prikazno ime
 custom_status	Stanje po meri
 status_available	Na voljo

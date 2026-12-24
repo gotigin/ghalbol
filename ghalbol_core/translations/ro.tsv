@@ -33,12 +33,9 @@ remove	Elimină
 share	Distribuie invitația
 paste	Lipește linkul de invitație
 paste_body	Lipește un link ghalbol:// sau https://ghalbol.com/connect/.
-add	Adaugă contact după cheia publică
-add_body	Invitatul salvează cheia publică a gazdei. Gazda nu are nevoie mai întâi de a ta.
 none	Încă nu ai contacte
 blocked	Contacte blocate
-blocked_empty	Niciun contact blocat. Lipește mai jos o cheie publică pentru a bloca pe cineva din lista ta.
-blocked_help	Lipește mai jos o cheie publică și atinge Comută blocarea pentru a debloca.
+blocked_empty	Niciun contact blocat.
 tap_to_resend	Atinge pentru a retrimite
 decline	Respinge
 flip_camera	Schimbă camera
@@ -130,30 +127,21 @@ release_to_send	{time} · eliberează pentru a trimite
 unmute	Pornește sunetul
 send_a_file	Trimite un fișier
 joining	Se alătură…
-contacts_pane_body	Persoanele cu care vorbești. Adaugă după cheia publică, redenumește sau elimină. Blocarea se aplică doar pe acest dispozitiv.
-nav_contacts	Contacte — adaugă, redenumește sau elimină după cheia publică
 nav_blocked	Contacte blocate — persoane pe care le-ai blocat pe acest dispozitiv
 contacts_help_no_chat	Deschide mai întâi un chat pentru a redenumi sau elimina acel contact. Scrie un nume nou la Nume afișat, apoi Salvează pentru a redenumi; lasă numele gol și Salvează pentru a elimina.
 contacts_help_open_chat	Chat deschis: {key}\nScrie un nume nou la Nume afișat → Salvează pentru a redenumi.\nȘterge numele și Salvează pentru a elimina.
-invite_pane_body	Distribuie invitația ta ca un invitat să-ți poată salva cheia publică și să te sune. Nu ai nevoie mai întâi de a lui.
 show_qr_invitation	Afișează invitația QR
 copy_invitation_link	Copiază linkul de invitație
 copy_public_key	Copiază cheia publică
 join_someone	Alătură-te cuiva
-nav_paste_invite	Lipește linkul de invitație sau URI-ul ghalbol://
 nav_scan_invite	Scanează QR-ul de invitație cu camera
 nav_qr_picture	Alătură-te dintr-o imagine QR — PNG sau JPEG
 your_qr_invitation	Invitația ta QR
-invite_qr_body	QR-ul conține invitația ta https://ghalbol.com (cheia publică și numele afișat). Cealaltă persoană atinge Alătură-te și scanează acest cod sau lipește linkul.
 copy_link	Copiază linkul
 invitation_link	Link de invitație
-scan_body	Îndreaptă camera spre un QR de invitație Ghal Bol (https://ghalbol.com/connect/… sau ghalbol://). Previzualizarea e mai jos; scanarea continuă până se citește o invitație sau atingi Înapoi.
 scan_again	Scanează din nou
 choose_qr_picture	Alege o imagine QR
 pictures	Imagini
-your_identity	Identitatea ta
-identity_blurb	QR-ul și linkurile de invitație conțin cheia publică a identității tale — nu adrese IP. După ce cineva te adaugă, aplicația te găsește prin serviciul de coordonare, aceeași rețea Wi‑Fi sau când te conectezi tu la acea persoană.
-identity_detail	Spațiu de nume: {namespace}\nIdentitate (de distribuit):\n{key}
 display_name_title	Nume afișat în invitații
 display_name_help	Nume opțional pe care îl văd invitații când îți scanează QR-ul. Salvat pe acest dispozitiv.
 your_name_optional	Numele tău (opțional)
@@ -174,7 +162,6 @@ current_password	Parola actuală
 new_password	Parola nouă
 confirm_new_password	Confirmă parola nouă
 paste_keystore_backup	Lipește copia JSON a depozitului de chei
-public_key	Cheie publică
 display_name	Nume afișat
 custom_status	Status personalizat
 status_available	Disponibil

@@ -33,12 +33,9 @@ remove	Verwijderen
 share	Uitnodiging delen
 paste	Uitnodigingslink plakken
 paste_body	Plak een ghalbol://- of https://ghalbol.com/connect/-link.
-add	Contact toevoegen met openbare sleutel
-add_body	De gast bewaart de openbare sleutel van de host. De host heeft die van jou niet eerst nodig.
 none	Nog geen contacten
 blocked	Geblokkeerde contacten
-blocked_empty	Geen geblokkeerde contacten. Plak hieronder een openbare sleutel om iemand uit je lijst te blokkeren.
-blocked_help	Plak hieronder een openbare sleutel en tik op Blokkering wisselen om te deblokkeren.
+blocked_empty	Geen geblokkeerde contacten.
 tap_to_resend	Tik om opnieuw te versturen
 decline	Weigeren
 flip_camera	Camera wisselen
@@ -130,30 +127,21 @@ release_to_send	{time} · loslaten om te versturen
 unmute	Dempen opheffen
 send_a_file	Bestand versturen
 joining	Deelnemen…
-contacts_pane_body	Mensen met wie je chat. Toevoegen met openbare sleutel, hernoemen of verwijderen. Blokkeren geldt alleen op dit apparaat.
-nav_contacts	Contacten — toevoegen, hernoemen of verwijderen met openbare sleutel
 nav_blocked	Geblokkeerde contacten — mensen die je op dit apparaat hebt geblokkeerd
 contacts_help_no_chat	Open eerst een chat om dat contact te hernoemen of te verwijderen. Typ een nieuwe naam bij Weergavenaam en tik op Opslaan om te hernoemen; laat de naam leeg en tik op Opslaan om te verwijderen.
 contacts_help_open_chat	Open chat: {key}\nTyp een nieuwe naam bij Weergavenaam → Opslaan om te hernoemen.\nMaak de naam leeg en tik op Opslaan om te verwijderen.
-invite_pane_body	Deel je uitnodiging zodat een gast je openbare sleutel kan bewaren en je kan bellen. Je hebt die van hen niet eerst nodig.
 show_qr_invitation	QR-uitnodiging tonen
 copy_invitation_link	Uitnodigingslink kopiëren
 copy_public_key	Openbare sleutel kopiëren
 join_someone	Bij iemand deelnemen
-nav_paste_invite	Uitnodigingslink of ghalbol://-URI plakken
 nav_scan_invite	Uitnodigings-QR scannen met de camera
 nav_qr_picture	Deelnemen via QR-afbeelding — PNG of JPEG
 your_qr_invitation	Jouw QR-uitnodiging
-invite_qr_body	De QR-code bevat je https://ghalbol.com-uitnodiging (openbare sleutel en weergavenaam). De ander tikt op Deelnemen en scant deze code, of plakt de link.
 copy_link	Link kopiëren
 invitation_link	Uitnodigingslink
-scan_body	Richt de camera op een Ghal Bol-uitnodigings-QR (https://ghalbol.com/connect/… of ghalbol://). Hieronder zie je het live beeld; het scannen gaat door tot een uitnodiging is gelezen of je op Terug tikt.
 scan_again	Opnieuw scannen
 choose_qr_picture	Kies een QR-afbeelding
 pictures	Afbeeldingen
-your_identity	Jouw identiteit
-identity_blurb	QR-codes en uitnodigingslinks bevatten de openbare sleutel van je identiteit — geen IP-adressen. Nadat iemand je heeft toegevoegd, vindt de app je via de coördinatieserver, hetzelfde wifi-netwerk of wanneer jij verbinding met diegene maakt.
-identity_detail	Naamruimte: {namespace}\nIdentiteit (deel deze):\n{key}
 display_name_title	Weergavenaam in uitnodigingen
 display_name_help	Optionele naam die gasten zien als ze je QR-code scannen. Wordt op dit apparaat opgeslagen.
 your_name_optional	Je naam (optioneel)
@@ -174,7 +162,6 @@ current_password	Huidig wachtwoord
 new_password	Nieuw wachtwoord
 confirm_new_password	Nieuw wachtwoord bevestigen
 paste_keystore_backup	JSON-back-up van sleutelopslag plakken
-public_key	Openbare sleutel
 display_name	Weergavenaam
 custom_status	Eigen status
 status_available	Beschikbaar

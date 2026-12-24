@@ -33,12 +33,9 @@ remove	Elimina
 share	Comparteix la invitació
 paste	Enganxa l'enllaç d'invitació
 paste_body	Enganxa un enllaç ghalbol:// o https://ghalbol.com/connect/.
-add	Afegeix un contacte per clau pública
-add_body	El convidat desa la clau pública de l'amfitrió. L'amfitrió no necessita la teva primer.
 none	Encara no hi ha contactes
 blocked	Contactes bloquejats
-blocked_empty	No hi ha contactes bloquejats. Enganxa una clau pública a sota per bloquejar algú que ja és a la teva llista.
-blocked_help	Enganxa una clau pública a sota i toca Bloqueja/desbloqueja per desbloquejar-lo.
+blocked_empty	No hi ha contactes bloquejats.
 tap_to_resend	Toca per tornar a enviar
 decline	Rebutja
 flip_camera	Gira la càmera
@@ -130,30 +127,21 @@ release_to_send	{time} · deixa anar per enviar
 unmute	Activa el so
 send_a_file	Envia un fitxer
 joining	S'està unint…
-contacts_pane_body	Persones amb qui xateges. Afegeix per clau pública, canvia el nom o elimina. El bloqueig només afecta aquest dispositiu.
-nav_contacts	Contactes — afegeix, canvia el nom o elimina per clau pública
 nav_blocked	Contactes bloquejats — persones que has bloquejat en aquest dispositiu
 contacts_help_no_chat	Primer obre un xat per canviar el nom d'aquest contacte o eliminar-lo. Escriu un nom nou a Nom visible i toca Desa per canviar-lo; deixa el nom buit i toca Desa per eliminar-lo.
 contacts_help_open_chat	Xat obert: {key}\nEscriu un nom nou a Nom visible → Desa per canviar-lo.\nBuida el nom i toca Desa per eliminar-lo.
-invite_pane_body	Comparteix la teva invitació perquè un convidat pugui desar la teva clau pública i trucar-te. No necessites la seva primer.
 show_qr_invitation	Mostra la invitació QR
 copy_invitation_link	Copia l'enllaç d'invitació
 copy_public_key	Copia la clau pública
 join_someone	Uneix-te a algú
-nav_paste_invite	Enganxa un enllaç d'invitació o un URI ghalbol://
 nav_scan_invite	Escaneja el QR d'invitació amb la càmera
 nav_qr_picture	Uneix-te des d'una imatge QR — PNG o JPEG
 your_qr_invitation	La teva invitació QR
-invite_qr_body	El QR conté la teva invitació https://ghalbol.com (clau pública i nom visible). L'altra persona toca Uneix-t'hi i escaneja aquest codi, o enganxa l'enllaç.
 copy_link	Copia l'enllaç
 invitation_link	Enllaç d'invitació
-scan_body	Apunta la càmera a un QR d'invitació de Ghal Bol (https://ghalbol.com/connect/… o ghalbol://). Previsualització en directe a sota; l'escaneig continua fins que es llegeix una invitació o tornes Enrere.
 scan_again	Torna a escanejar
 choose_qr_picture	Tria una imatge QR
 pictures	Imatges
-your_identity	La teva identitat
-identity_blurb	El QR i els enllaços d'invitació contenen la clau pública de la teva identitat — no adreces IP. Quan algú t'afegeix, l'aplicació et troba mitjançant la coordinació, la mateixa Wi‑Fi o quan t'hi connectes.
-identity_detail	Espai de noms: {namespace}\nIdentitat (comparteix-la):\n{key}
 display_name_title	Nom visible a les invitacions
 display_name_help	Nom opcional que veuen els convidats quan escanegen el teu QR. Es desa en aquest dispositiu.
 your_name_optional	El teu nom (opcional)
@@ -174,7 +162,6 @@ current_password	Contrasenya actual
 new_password	Contrasenya nova
 confirm_new_password	Confirma la contrasenya nova
 paste_keystore_backup	Enganxa la còpia JSON del magatzem de claus
-public_key	Clau pública
 display_name	Nom visible
 custom_status	Estat personalitzat
 status_available	Disponible

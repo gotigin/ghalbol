@@ -145,7 +145,14 @@ pub fn invite_preview(raw: &str) -> Result<(String, Option<String>), String> {
     Ok((wire, crate::connect_invite_v1::global_alias_from_invite(&value)))
 }
 
+/// Add the contact an invitation link is for, and return their key.
+///
+/// A contact's bare key works too, for people who exchange keys themselves.
 pub fn accept_invite(app_namespace: &str, raw: &str) -> Result<String, String> {
+    if let Ok(key) = super::require_contact_pk(raw.trim()) {
+        add_contact(app_namespace, &key, None)?;
+        return Ok(key);
+    }
     let (wire, alias) = invite_preview(raw)?;
     add_contact(app_namespace, &wire, alias.as_deref())?;
     Ok(wire)

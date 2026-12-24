@@ -33,12 +33,9 @@ remove	Hapus
 share	Bagikan undangan
 paste	Tempel tautan undangan
 paste_body	Tempel tautan ghalbol:// atau https://ghalbol.com/connect/.
-add	Tambah kontak dengan kunci publik
-add_body	Tamu menyimpan kunci publik tuan rumah. Tuan rumah tidak perlu kunci Anda lebih dulu.
 none	Belum ada kontak
 blocked	Kontak yang diblokir
-blocked_empty	Tidak ada kontak yang diblokir. Tempel kunci publik di bawah untuk memblokir seseorang yang sudah ada di daftar Anda.
-blocked_help	Tempel kunci publik di bawah, lalu ketuk Ubah blokir untuk membuka blokir.
+blocked_empty	Tidak ada kontak yang diblokir.
 tap_to_resend	Ketuk untuk kirim ulang
 decline	Tolak
 flip_camera	Balik kamera
@@ -130,30 +127,21 @@ release_to_send	{time} · lepas untuk mengirim
 unmute	Bunyikan
 send_a_file	Kirim file
 joining	Bergabung…
-contacts_pane_body	Orang yang Anda ajak mengobrol. Tambah dengan kunci publik, ganti nama, atau hapus. Pemblokiran hanya berlaku di perangkat ini.
-nav_contacts	Kontak — tambah, ganti nama, atau hapus dengan kunci publik
 nav_blocked	Kontak yang diblokir — orang yang Anda blokir di perangkat ini
 contacts_help_no_chat	Buka obrolan dulu untuk mengganti nama atau menghapus kontak itu. Ketik nama baru di Nama tampilan, lalu Simpan untuk mengganti nama; kosongkan nama lalu Simpan untuk menghapus.
 contacts_help_open_chat	Obrolan terbuka: {key}\nKetik nama baru di Nama tampilan → Simpan untuk mengganti nama.\nKosongkan nama lalu Simpan untuk menghapus.
-invite_pane_body	Bagikan undangan Anda agar tamu dapat menyimpan kunci publik Anda dan menelepon. Anda tidak perlu kunci mereka lebih dulu.
 show_qr_invitation	Tampilkan undangan QR
 copy_invitation_link	Salin tautan undangan
 copy_public_key	Salin kunci publik
 join_someone	Gabung ke seseorang
-nav_paste_invite	Tempel tautan undangan atau URI ghalbol://
 nav_scan_invite	Pindai QR undangan dengan kamera
 nav_qr_picture	Gabung dari gambar QR — PNG atau JPEG
 your_qr_invitation	Undangan QR Anda
-invite_qr_body	QR ini berisi undangan https://ghalbol.com Anda (kunci publik dan nama tampilan). Orang lain mengetuk Gabung lalu memindai kode ini, atau menempelkan tautannya.
 copy_link	Salin tautan
 invitation_link	Tautan undangan
-scan_body	Arahkan kamera ke QR undangan Ghal Bol (https://ghalbol.com/connect/… atau ghalbol://). Pratinjau langsung ada di bawah; pemindaian berlanjut sampai undangan terbaca atau Anda menekan Kembali.
 scan_again	Pindai lagi
 choose_qr_picture	Pilih gambar QR
 pictures	Gambar
-your_identity	Identitas Anda
-identity_blurb	QR dan tautan undangan berisi kunci publik identitas Anda — bukan alamat IP. Setelah seseorang menambahkan Anda, aplikasi menemukan Anda lewat koordinasi, Wi‑Fi yang sama, atau saat Anda terhubung ke mereka.
-identity_detail	Namespace: {namespace}\nIdentitas (bagikan ini):\n{key}
 display_name_title	Nama tampilan di undangan
 display_name_help	Nama opsional yang dilihat tamu saat memindai QR Anda. Disimpan di perangkat ini.
 your_name_optional	Nama Anda (opsional)
@@ -174,7 +162,6 @@ current_password	Kata sandi saat ini
 new_password	Kata sandi baru
 confirm_new_password	Konfirmasi kata sandi baru
 paste_keystore_backup	Tempel cadangan JSON keystore
-public_key	Kunci publik
 display_name	Nama tampilan
 custom_status	Status khusus
 status_available	Tersedia

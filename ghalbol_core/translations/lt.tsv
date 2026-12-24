@@ -33,12 +33,9 @@ remove	Pašalinti
 share	Bendrinti pakvietimą
 paste	Įklijuoti pakvietimo nuorodą
 paste_body	Įklijuokite ghalbol:// arba https://ghalbol.com/connect/ nuorodą.
-add	Pridėti kontaktą pagal viešąjį raktą
-add_body	Svečias išsaugo šeimininko viešąjį raktą. Šeimininkui jūsų rakto iš anksto nereikia.
 none	Kontaktų dar nėra
 blocked	Užblokuoti kontaktai
-blocked_empty	Užblokuotų kontaktų nėra. Įklijuokite viešąjį raktą žemiau, kad užblokuotumėte žmogų, kuris jau yra jūsų sąraše.
-blocked_help	Norėdami atblokuoti, įklijuokite viešąjį raktą žemiau ir palieskite Perjungti blokavimą.
+blocked_empty	Užblokuotų kontaktų nėra.
 tap_to_resend	Palieskite, kad siųstumėte iš naujo
 decline	Atmesti
 flip_camera	Apversti kamerą
@@ -130,30 +127,21 @@ release_to_send	{time} · atleiskite, kad išsiųstumėte
 unmute	Įjungti garsą
 send_a_file	Siųsti failą
 joining	Jungiamasi…
-contacts_pane_body	Žmonės, su kuriais kalbatės. Pridėkite pagal viešąjį raktą, pervadinkite arba pašalinkite. Blokavimas galioja tik šiame įrenginyje.
-nav_contacts	Kontaktai — pridėti, pervadinti arba pašalinti pagal viešąjį raktą
 nav_blocked	Užblokuoti kontaktai — žmonės, kuriuos užblokavote šiame įrenginyje
 contacts_help_no_chat	Pirmiausia atidarykite pokalbį, kad pervadintumėte ar pašalintumėte tą kontaktą. Įrašykite naują vardą lauke Rodomas vardas ir paspauskite Išsaugoti, kad pervadintumėte; palikite vardą tuščią ir paspauskite Išsaugoti, kad pašalintumėte.
 contacts_help_open_chat	Atidarytas pokalbis: {key}\nĮrašykite naują vardą lauke Rodomas vardas → Išsaugoti pervadina.\nIšvalykite vardą ir paspauskite Išsaugoti, kad pašalintumėte.
-invite_pane_body	Bendrinkite savo pakvietimą, kad svečias galėtų išsaugoti jūsų viešąjį raktą ir paskambinti. Jums jo rakto iš anksto nereikia.
 show_qr_invitation	Rodyti QR pakvietimą
 copy_invitation_link	Kopijuoti pakvietimo nuorodą
 copy_public_key	Kopijuoti viešąjį raktą
 join_someone	Prisijungti prie kito
-nav_paste_invite	Įklijuoti pakvietimo nuorodą arba ghalbol:// URI
 nav_scan_invite	Nuskaityti pakvietimo QR kamera
 nav_qr_picture	Prisijungti iš QR paveikslėlio — PNG arba JPEG
 your_qr_invitation	Jūsų QR pakvietimas
-invite_qr_body	QR kode yra jūsų https://ghalbol.com pakvietimas (viešasis raktas ir rodomas vardas). Kitas žmogus paliečia Prisijungti ir nuskaito šį kodą arba įklijuoja nuorodą.
 copy_link	Kopijuoti nuorodą
 invitation_link	Pakvietimo nuoroda
-scan_body	Nukreipkite kamerą į Ghal Bol pakvietimo QR kodą (https://ghalbol.com/connect/… arba ghalbol://). Peržiūra rodoma žemiau; nuskaitymas tęsiasi, kol pakvietimas perskaitomas arba grįžtate Atgal.
 scan_again	Nuskaityti dar kartą
 choose_qr_picture	Pasirinkite QR paveikslėlį
 pictures	Paveikslėliai
-your_identity	Jūsų tapatybė
-identity_blurb	QR ir pakvietimo nuorodose yra jūsų tapatybės viešasis raktas — ne IP adresai. Kai kas nors jus prideda, programa randa jus per koordinavimo serverį, tą patį Wi‑Fi arba kai jūs prisijungiate prie to žmogaus.
-identity_detail	Vardų sritis: {namespace}\nTapatybė (bendrinkite šią):\n{key}
 display_name_title	Rodomas vardas pakvietimuose
 display_name_help	Neprivalomas vardas, kurį svečiai mato nuskaitę jūsų QR. Išsaugomas šiame įrenginyje.
 your_name_optional	Jūsų vardas (neprivaloma)
@@ -174,7 +162,6 @@ current_password	Dabartinis slaptažodis
 new_password	Naujas slaptažodis
 confirm_new_password	Patvirtinkite naują slaptažodį
 paste_keystore_backup	Įklijuoti raktų saugyklos JSON atsarginę kopiją
-public_key	Viešasis raktas
 display_name	Rodomas vardas
 custom_status	Pasirinktinė būsena
 status_available	Pasiekiamas

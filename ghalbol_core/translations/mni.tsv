@@ -37,12 +37,9 @@ remove	ꯂꯧꯊꯣꯛꯎ
 share	ꯏꯅꯚꯥꯏꯠ ꯁꯦꯌꯔ ꯇꯧ
 paste	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯄꯦꯁ꯭ꯠ ꯇꯧ
 paste_body	ghalbol:// ꯅꯠꯇ꯭ꯔꯒ https://ghalbol.com/connect/ ꯂꯤꯡꯛ ꯑꯃ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
-add	ꯄꯕ꯭ꯂꯤꯛ ꯀꯤꯅ ꯀꯟꯇꯦꯛ ꯍꯥꯞꯆꯤꯟꯎ
-add_body	ꯒꯦꯁ꯭ꯠꯅ ꯍꯣꯁ꯭ꯠꯀꯤ ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯊꯝꯃꯤ꯫ ꯍꯣꯁ꯭ꯠꯅ ꯅꯍꯥꯛꯀꯤ ꯀꯤ ꯃꯃꯥꯡꯗ ꯃꯊꯧ ꯇꯥꯗꯦ꯫
 none	ꯀꯟꯇꯦꯛ ꯑꯃꯠꯇ ꯂꯩꯗ꯭ꯔꯤ
 blocked	ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕ ꯀꯟꯇꯦꯛꯁꯤꯡ
-blocked_empty	ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕ ꯀꯟꯇꯦꯛ ꯑꯃꯠꯇ ꯂꯩꯇꯦ꯫ ꯅꯍꯥꯛꯀꯤ ꯂꯤꯁ꯭ꯇꯇ ꯂꯩꯔꯕ ꯃꯤ ꯑꯃ ꯕ꯭ꯂꯣꯛ ꯇꯧꯅꯕ ꯃꯈꯥꯗ ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯑꯃ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
-blocked_help	ꯃꯈꯥꯗ ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯑꯃ ꯄꯦꯁ꯭ꯠ ꯇꯧꯔꯒ ꯕ꯭ꯂꯣꯛ ꯂꯧꯊꯣꯛꯅꯕ ꯕ꯭ꯂꯣꯛ / ꯍꯥꯡꯗꯣꯛ ꯅꯝꯃꯨ꯫
+blocked_empty	ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕ ꯀꯟꯇꯦꯛ ꯑꯃꯠꯇ ꯂꯩꯇꯦ꯫
 tap_to_resend	ꯑꯃꯨꯛ ꯍꯟꯅ ꯊꯥꯅꯕ ꯅꯝꯃꯨ
 decline	ꯌꯥꯗꯦ
 flip_camera	ꯀꯦꯃꯦꯔꯥ ꯍꯣꯡꯎ
@@ -138,34 +135,25 @@ release_to_send	{time} · ꯊꯥꯅꯕ ꯊꯥꯗꯣꯛꯎ
 unmute	ꯈꯣꯟꯖꯦꯜ ꯍꯥꯡꯗꯣꯛꯎ
 send_a_file	ꯐꯥꯏꯜ ꯊꯥꯎ
 joining	ꯁꯔꯨꯛ ꯌꯥꯔꯤ…
-contacts_pane_body	ꯅꯍꯥꯛꯅ ꯆꯦꯠ ꯇꯧꯃꯤꯟꯅꯕ ꯃꯤꯁꯤꯡ꯫ ꯄꯕ꯭ꯂꯤꯛ ꯀꯤꯅ ꯍꯥꯞꯆꯤꯟꯎ, ꯃꯃꯤꯡ ꯍꯣꯡꯎ, ꯅꯠꯇ꯭ꯔꯒ ꯂꯧꯊꯣꯛꯎ꯫ ꯕ꯭ꯂꯣꯛ ꯇꯧꯕ ꯑꯁꯤ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯈꯛꯇ ꯂꯩ꯫
-nav_contacts	ꯀꯟꯇꯦꯛꯁꯤꯡ — ꯄꯕ꯭ꯂꯤꯛ ꯀꯤꯅ ꯍꯥꯞꯆꯤꯟꯎ, ꯃꯃꯤꯡ ꯍꯣꯡꯎ, ꯅꯠꯇ꯭ꯔꯒ ꯂꯧꯊꯣꯛꯎ
 nav_blocked	ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕ ꯀꯟꯇꯦꯛꯁꯤꯡ — ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯅꯍꯥꯛꯅ ꯕ꯭ꯂꯣꯛ ꯇꯧꯈꯤꯕ ꯃꯤꯁꯤꯡ
 contacts_help_no_chat	ꯀꯟꯇꯦꯛ ꯑꯗꯨꯒꯤ ꯃꯃꯤꯡ ꯍꯣꯡꯅꯕ ꯅꯠꯇ꯭ꯔꯒ ꯂꯧꯊꯣꯛꯅꯕ ꯃꯃꯥꯡꯗ ꯃꯍꯥꯛꯀꯤ ꯆꯦꯠ ꯍꯥꯡꯗꯣꯛꯎ꯫ ꯎꯠꯄ ꯃꯃꯤꯡꯗ ꯑꯅꯧꯕ ꯃꯃꯤꯡ ꯏꯔꯒ ꯊꯝꯃꯨ ꯅꯝꯂꯕꯗꯤ ꯃꯃꯤꯡ ꯍꯣꯡꯒꯅꯤ; ꯃꯃꯤꯡ ꯑꯍꯥꯡꯕ ꯊꯃꯗꯨꯅ ꯊꯝꯃꯨ ꯅꯝꯂꯕꯗꯤ ꯂꯧꯊꯣꯛꯒꯅꯤ꯫
 contacts_help_open_chat	ꯍꯥꯡꯗꯣꯛꯂꯕ ꯆꯦꯠ: {key}\nꯎꯠꯄ ꯃꯃꯤꯡꯗ ꯑꯅꯧꯕ ꯃꯃꯤꯡ ꯏꯌꯨ → ꯃꯃꯤꯡ ꯍꯣꯡꯅꯕ ꯊꯝꯃꯨ꯫\nꯃꯃꯤꯡ ꯂꯧꯊꯣꯛꯇꯨꯅ ꯊꯝꯃꯨ ꯅꯝꯂꯕꯗꯤ ꯂꯧꯊꯣꯛꯒꯅꯤ꯫
 
 # ——— Invite ———
-invite_pane_body	ꯒꯦꯁ꯭ꯠꯅ ꯅꯍꯥꯛꯀꯤ ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯊꯝꯗꯨꯅ ꯀꯣꯜ ꯇꯧꯕ ꯉꯝꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯏꯅꯚꯥꯏꯠ ꯁꯦꯌꯔ ꯇꯧ꯫ ꯃꯈꯣꯌꯒꯤ ꯀꯤ ꯃꯃꯥꯡꯗ ꯃꯊꯧ ꯇꯥꯗꯦ꯫
 show_qr_invitation	QR ꯏꯅꯚꯥꯏꯠ ꯎꯠꯎ
 copy_invitation_link	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯀꯣꯄꯤ ꯇꯧ
 copy_public_key	ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯀꯣꯄꯤ ꯇꯧ
 join_someone	ꯀꯅꯥꯒꯨꯝꯕ ꯑꯃꯒ ꯁꯔꯨꯛ ꯌꯥꯎ
-nav_paste_invite	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯅꯠꯇ꯭ꯔꯒ ghalbol:// URI ꯄꯦꯁ꯭ꯠ ꯇꯧ
 nav_scan_invite	ꯀꯦꯃꯦꯔꯥꯅ ꯏꯅꯚꯥꯏꯠ QR ꯁ꯭ꯀꯦꯟ ꯇꯧ
 nav_qr_picture	QR ꯃꯃꯤꯗꯒꯤ ꯁꯔꯨꯛ ꯌꯥꯎ — PNG ꯅꯠꯇ꯭ꯔꯒ JPEG
 your_qr_invitation	ꯅꯍꯥꯛꯀꯤ QR ꯏꯅꯚꯥꯏꯠ
-invite_qr_body	QR ꯑꯁꯤꯗ ꯅꯍꯥꯛꯀꯤ https://ghalbol.com ꯏꯅꯚꯥꯏꯠ (ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯑꯃꯁꯨꯡ ꯎꯠꯄ ꯃꯃꯤꯡ) ꯌꯥꯎꯏ꯫ ꯑꯇꯣꯞꯄ ꯃꯤꯅ ꯁꯔꯨꯛ ꯌꯥꯎ ꯅꯝꯗꯨꯅ ꯀꯣꯗ ꯑꯁꯤ ꯁ꯭ꯀꯦꯟ ꯇꯧꯏ, ꯅꯠꯇ꯭ꯔꯒ ꯂꯤꯡꯛ ꯄꯦꯁ꯭ꯠ ꯇꯧꯏ꯫
 copy_link	ꯂꯤꯡꯛ ꯀꯣꯄꯤ ꯇꯧ
 invitation_link	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ
-scan_body	ꯀꯦꯃꯦꯔꯥ ꯑꯗꯨ Ghal Bol ꯏꯅꯚꯥꯏꯠ QR (https://ghalbol.com/connect/… ꯅꯠꯇ꯭ꯔꯒ ghalbol://) ꯑꯃꯗ ꯌꯦꯡꯍꯟꯕꯤꯌꯨ꯫ ꯃꯈꯥꯗ ꯂꯥꯏꯚ ꯎꯕ ꯐꯪꯒꯅꯤ; ꯏꯅꯚꯥꯏꯠ ꯑꯃ ꯄꯥꯕ ꯅꯠꯇ꯭ꯔꯒ ꯅꯍꯥꯛꯅ ꯍꯟꯖꯤꯜꯂꯨ ꯅꯝꯕ ꯐꯥꯑꯣꯕ ꯁ꯭ꯀꯦꯟ ꯇꯧꯕ ꯃꯈꯥ ꯆꯠꯂꯒꯅꯤ꯫
 scan_again	ꯑꯃꯨꯛ ꯍꯟꯅ ꯁ꯭ꯀꯦꯟ ꯇꯧ
 choose_qr_picture	QR ꯃꯃꯤ ꯑꯃ ꯈꯅꯕꯤꯌꯨ
 pictures	ꯃꯃꯤꯁꯤꯡ
 
 # ——— Settings ———
-your_identity	ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛ
-identity_blurb	QR ꯑꯃꯁꯨꯡ ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛꯁꯤꯡꯗ ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛꯀꯤ ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯌꯥꯎꯏ — IP ꯑꯦꯗ꯭ꯔꯦꯁ ꯅꯠꯇꯦ꯫ ꯀꯅꯥꯒꯨꯝꯕ ꯑꯃꯅ ꯅꯍꯥꯛꯄꯨ ꯍꯥꯞꯆꯤꯟꯂꯕ ꯃꯇꯨꯡꯗ, ꯑꯦꯞꯅ ꯀꯣꯑꯣꯔꯗꯤꯅꯦꯁꯟ, ꯃꯥꯟꯅꯕ Wi‑Fi, ꯅꯠꯇ꯭ꯔꯒ ꯅꯍꯥꯛꯅ ꯃꯈꯣꯌꯗ ꯀꯅꯦꯛꯇ ꯇꯧꯕ ꯃꯇꯃꯗ ꯅꯍꯥꯛꯄꯨ ꯊꯤꯗꯣꯛꯏ꯫
-identity_detail	ꯅꯦꯃꯁ꯭ꯄꯦꯁ: {namespace}\nꯃꯁꯛ (ꯃꯁꯤ ꯁꯦꯌꯔ ꯇꯧ):\n{key}
 display_name_title	ꯏꯅꯚꯥꯏꯠꯇ ꯎꯠꯄ ꯃꯃꯤꯡ
 display_name_help	ꯅꯍꯥꯛꯀꯤ QR ꯁ꯭ꯀꯦꯟ ꯇꯧꯕ ꯃꯇꯃꯗ ꯒꯦꯁ꯭ꯠꯅ ꯎꯒꯗꯕ ꯃꯃꯤꯡ (ꯄꯥꯝꯂꯕꯗꯤ)꯫ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯊꯝꯃꯤ꯫
 your_name_optional	ꯅꯍꯥꯛꯀꯤ ꯃꯃꯤꯡ (ꯄꯥꯝꯂꯕꯗꯤ)
@@ -186,7 +174,6 @@ current_password	ꯍꯧꯖꯤꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ
 new_password	ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ
 confirm_new_password	ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯁꯣꯏꯗꯅ ꯇꯧ
 paste_keystore_backup	ꯀꯤꯁ꯭ꯇꯣꯔ JSON ꯕꯦꯛꯑꯞ ꯄꯦꯁ꯭ꯠ ꯇꯧ
-public_key	ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ
 display_name	ꯎꯠꯄ ꯃꯃꯤꯡ
 custom_status	ꯃꯁꯥꯒꯤ ꯁ꯭ꯇꯦꯇꯁ
 status_available	ꯂꯩꯔꯤ

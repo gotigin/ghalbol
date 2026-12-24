@@ -33,12 +33,9 @@ remove	Bain
 share	Comhroinn cuireadh
 paste	Greamaigh nasc cuiridh
 paste_body	Greamaigh nasc ghalbol:// nó https://ghalbol.com/connect/.
-add	Cuir teagmhálaí leis le heochair phoiblí
-add_body	Stórálann an t-aoi eochair phoiblí an óstaigh. Ní gá don óstach d'eochair féin a bheith aige ar dtús.
 none	Níl aon teagmhálaithe fós
 blocked	Teagmhálaithe bactha
-blocked_empty	Níl aon teagmhálaithe bactha. Greamaigh eochair phoiblí thíos chun duine atá ar do liosta cheana a bhac.
-blocked_help	Greamaigh eochair phoiblí thíos agus tapáil Bac/díbhac chun an bac a bhaint.
+blocked_empty	Níl aon teagmhálaithe bactha.
 tap_to_resend	Tapáil chun athsheoladh
 decline	Diúltaigh
 flip_camera	Iompaigh an ceamara
@@ -130,30 +127,21 @@ release_to_send	{time} · scaoil chun é a sheoladh
 unmute	Díbhalbhaigh
 send_a_file	Seol comhad
 joining	Ag ceangal…
-contacts_pane_body	Na daoine a mbíonn tú ag comhrá leo. Cuir leis le heochair phoiblí, athainmnigh nó bain. Ní bhaineann bac ach leis an ngléas seo.
-nav_contacts	Teagmhálaithe — cuir leis, athainmnigh nó bain le heochair phoiblí
 nav_blocked	Teagmhálaithe bactha — daoine a bhac tú ar an ngléas seo
 contacts_help_no_chat	Oscail comhrá ar dtús chun an teagmhálaí sin a athainmniú nó a bhaint. Clóscríobh ainm nua in Ainm taispeána, ansin Sábháil chun athainmniú; fág an t-ainm folamh agus Sábháil chun é a bhaint.
 contacts_help_open_chat	Comhrá oscailte: {key}\nClóscríobh ainm nua in Ainm taispeána → Sábháil chun athainmniú.\nGlan an t-ainm agus Sábháil chun é a bhaint.
-invite_pane_body	Comhroinn do chuireadh ionas gur féidir le haoi d'eochair phoiblí a stóráil agus glaoch ort. Ní gá duit a eochair siúd a bheith agat ar dtús.
 show_qr_invitation	Taispeáin cuireadh QR
 copy_invitation_link	Cóipeáil nasc cuiridh
 copy_public_key	Cóipeáil eochair phoiblí
 join_someone	Ceangail le duine
-nav_paste_invite	Greamaigh nasc cuiridh nó URI ghalbol://
 nav_scan_invite	Scan cuireadh QR leis an gceamara
 nav_qr_picture	Ceangail ó phictiúr QR — PNG nó JPEG
 your_qr_invitation	Do chuireadh QR
-invite_qr_body	Tá do chuireadh https://ghalbol.com (eochair phoiblí agus ainm taispeána) sa QR. Tapálann an duine eile Glac páirt agus scanann an cód seo, nó greamaíonn an nasc.
 copy_link	Cóipeáil nasc
 invitation_link	Nasc cuiridh
-scan_body	Dírigh an ceamara ar chuireadh QR Ghal Bol (https://ghalbol.com/connect/… nó ghalbol://). Réamhamharc beo thíos; leanann an scanadh ar aghaidh go dtí go léitear cuireadh nó go dtéann tú Siar.
 scan_again	Scan arís
 choose_qr_picture	Roghnaigh pictiúr QR
 pictures	Pictiúir
-your_identity	D'aitheantas
-identity_blurb	Ionchódaíonn QR agus naisc chuiridh eochair phoiblí d'aitheantais — ní seoltaí IP. Nuair a chuireann duine leis thú, aimsíonn an aip thú trí chomhordú, ar an Wi‑Fi céanna, nó nuair a cheanglaíonn tú leo.
-identity_detail	Ainmspás: {namespace}\nAitheantas (comhroinn é seo):\n{key}
 display_name_title	Ainm taispeána ar chuirí
 display_name_help	Ainm roghnach a fheiceann aíonna nuair a scanann siad do QR. Sábháilte ar an ngléas seo.
 your_name_optional	D'ainm (roghnach)
@@ -174,7 +162,6 @@ current_password	Pasfhocal reatha
 new_password	Pasfhocal nua
 confirm_new_password	Deimhnigh an pasfhocal nua
 paste_keystore_backup	Greamaigh cúltaca JSON an stóir eochracha
-public_key	Eochair phoiblí
 display_name	Ainm taispeána
 custom_status	Stádas saincheaptha
 status_available	Ar fáil

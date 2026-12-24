@@ -37,12 +37,9 @@ remove	移除
 share	分享邀請
 paste	貼上邀請連結
 paste_body	貼上 ghalbol:// 或 https://ghalbol.com/connect/ 連結。
-add	用公鑰新增聯絡人
-add_body	訪客會儲存邀請方的公鑰。邀請方不需要先取得你的公鑰。
 none	還沒有聯絡人
 blocked	已封鎖的聯絡人
-blocked_empty	沒有已封鎖的聯絡人。在下方貼上公鑰，即可封鎖聯絡人清單中的人。
-blocked_help	在下方貼上公鑰，然後輕觸「切換封鎖」即可解除封鎖。
+blocked_empty	沒有已封鎖的聯絡人。
 tap_to_resend	輕觸以重新傳送
 decline	拒絕
 flip_camera	切換鏡頭
@@ -138,34 +135,25 @@ release_to_send	{time} · 放開即可傳送
 unmute	取消靜音
 send_a_file	傳送檔案
 joining	正在加入…
-contacts_pane_body	與你聊天的人。可用公鑰新增、重新命名或移除。封鎖只會在此裝置上生效。
-nav_contacts	聯絡人 — 用公鑰新增、重新命名或移除
 nav_blocked	已封鎖的聯絡人 — 你在此裝置上封鎖的人
 contacts_help_no_chat	請先開啟聊天，才能重新命名或移除該聯絡人。在「顯示名稱」中輸入新名稱後輕觸「儲存」即可重新命名；清除名稱後輕觸「儲存」即可移除。
 contacts_help_open_chat	已開啟聊天：{key}\n在「顯示名稱」中輸入新名稱 → 輕觸「儲存」即可重新命名。\n清除名稱後輕觸「儲存」即可移除。
 
 # ——— Invite ———
-invite_pane_body	分享你的邀請，訪客就能儲存你的公鑰並撥打給你。你不需要先取得對方的公鑰。
 show_qr_invitation	顯示 QR 碼邀請
 copy_invitation_link	複製邀請連結
 copy_public_key	複製公鑰
 join_someone	透過邀請加入
-nav_paste_invite	貼上邀請連結或 ghalbol:// 網址
 nav_scan_invite	用相機掃描邀請 QR 碼
 nav_qr_picture	透過 QR 碼圖片加入 — PNG 或 JPEG
 your_qr_invitation	你的 QR 碼邀請
-invite_qr_body	QR 碼包含你的 https://ghalbol.com 邀請（公鑰和顯示名稱）。對方輕觸「加入」並掃描此碼，或貼上連結即可。
 copy_link	複製連結
 invitation_link	邀請連結
-scan_body	將相機對準 Ghal Bol 邀請 QR 碼（https://ghalbol.com/connect/… 或 ghalbol://）。下方會顯示即時畫面；在讀取到邀請或你輕觸「返回」之前會持續掃描。
 scan_again	重新掃描
 choose_qr_picture	選擇 QR 碼圖片
 pictures	圖片
 
 # ——— Settings ———
-your_identity	你的身分
-identity_blurb	QR 碼和邀請連結包含的是你的身分公鑰，而不是 IP 位址。別人新增你之後，應用程式會透過協調伺服器、同一個 Wi‑Fi，或在你主動連線對方時找到你。
-identity_detail	命名空間：{namespace}\n身分（分享這個）：\n{key}
 display_name_title	邀請中的顯示名稱
 display_name_help	訪客掃描你的 QR 碼時看到的名稱，可不填。儲存在此裝置上。
 your_name_optional	你的名稱（選填）
@@ -186,7 +174,6 @@ current_password	目前的密碼
 new_password	新密碼
 confirm_new_password	確認新密碼
 paste_keystore_backup	貼上金鑰庫 JSON 備份
-public_key	公鑰
 display_name	顯示名稱
 custom_status	自訂狀態
 status_available	有空

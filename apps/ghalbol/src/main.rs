@@ -315,8 +315,6 @@ impl AppMain for App {
                     algo: "secp256k1"
                     algo_line: "Algorithm: secp256k1"
                     algo_gen: 0
-                    identity_blurb: ""
-                    identity_detail: ""
                     languages: []
                     // Words inside list templates; apply_language translates them.
                     t_download: "Download"

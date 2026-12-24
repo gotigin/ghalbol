@@ -166,8 +166,8 @@ impl MatchEvent for App {
             }
         }
         if self.ui.button(cx, ids!(new_chat_button)).clicked(actions) {
-            self.set_hub_tab(cx, 0);
-            self.open_page(cx, "add");
+            // Everything that starts a chat is there: show, copy, paste or scan an invitation.
+            self.set_hub_tab(cx, 2);
         }
         if self.ui.button(cx, ids!(tab_chats)).clicked(actions)
             || self.ui.button(cx, ids!(tab_chats_on)).clicked(actions)
@@ -224,7 +224,7 @@ impl MatchEvent for App {
                     },
                     Err(e) => i18n::shown_error(&e),
                 };
-                script_eval!(cx, { mod.state.identity_blurb = #(msg) });
+                self.pane_note(cx, ids!(invite_note_lbl), &msg);
             }
         }
         if self.ui.button(cx, ids!(key_copy_button)).clicked(actions) {
@@ -233,7 +233,7 @@ impl MatchEvent for App {
                     Ok(()) => i18n::tr("msg_public_key_copied"),
                     Err(e) => i18n::shown_error(&e),
                 };
-                script_eval!(cx, { mod.state.identity_blurb = #(msg) });
+                self.pane_note(cx, ids!(settings_note_lbl), &msg);
             }
         }
         if self.ui.button(cx, ids!(join_button)).clicked(actions)
@@ -242,7 +242,7 @@ impl MatchEvent for App {
             self.open_page(cx, "join");
         }
         if self.ui.button(cx, ids!(add_contact_button)).clicked(actions) {
-            self.open_page(cx, "add");
+            self.set_hub_tab(cx, 2);
         }
         if self.ui.button(cx, ids!(delivery_nav_button)).clicked(actions) {
             self.open_page(cx, "delivery");
@@ -423,16 +423,13 @@ impl MatchEvent for App {
                 }
                 Err(e) => i18n::shown_error(&e),
             };
-            script_eval!(cx, {
-                mod.state.identity_blurb = #(msg.clone())
-                ui.identity_blurb_lbl.set_text(#(msg))
-            });
+            self.pane_note(cx, ids!(settings_note_lbl), &msg);
         }
         if let Some(hide) = self.ui.check_box(cx, ids!(hide_address_switch)).changed(actions) {
             if let Err(e) = host::set_hide_address(&self.namespace, hide) {
                 let msg = i18n::shown_error(&e);
                 self.push_settings_pane(cx);
-                script_eval!(cx, { mod.state.identity_blurb = #(msg) });
+                self.pane_note(cx, ids!(settings_note_lbl), &msg);
             }
         }
         if let Some(hide) = self.ui.check_box(cx, ids!(contact_hide_address_switch)).changed(actions) {

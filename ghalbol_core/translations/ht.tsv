@@ -37,12 +37,9 @@ remove	Retire
 share	Pataje envitasyon
 paste	Kole lyen envitasyon
 paste_body	Kole yon lyen ghalbol:// oswa https://ghalbol.com/connect/.
-add	Ajoute kontak ak kle piblik
-add_body	Envite a sere kle piblik moun ki envite l la. Moun ki envite a pa bezwen kle pa w anvan.
 none	Poko gen kontak
 blocked	Kontak ki bloke
-blocked_empty	Pa gen kontak ki bloke. Kole yon kle piblik anba a pou bloke yon moun ki deja nan lis ou.
-blocked_help	Kole yon kle piblik anba a epi tape Chanje blokaj pou debloke.
+blocked_empty	Pa gen kontak ki bloke.
 tap_to_resend	Tape pou voye ankò
 decline	Refize
 flip_camera	Vire kamera
@@ -138,34 +135,25 @@ release_to_send	{time} · lage pou voye
 unmute	Remete son
 send_a_file	Voye yon fichye
 joining	Ap antre…
-contacts_pane_body	Moun ou chat avè yo. Ajoute ak kle piblik, chanje non, oswa retire. Blokaj la valab sèlman sou aparèy sa a.
-nav_contacts	Kontak — ajoute, chanje non, oswa retire ak kle piblik
 nav_blocked	Kontak ki bloke — moun ou bloke sou aparèy sa a
 contacts_help_no_chat	Louvri yon chat anvan pou chanje non kontak sa a oswa retire l. Tape yon nouvo non nan Non ki parèt, epi Sere pou chanje non an; kite non an vid epi Sere pou retire l.
 contacts_help_open_chat	Chat ki louvri: {key}\nTape yon nouvo non nan Non ki parèt → Sere pou chanje non an.\nEfase non an epi Sere pou retire l.
 
 # ——— Invite ———
-invite_pane_body	Pataje envitasyon ou pou yon envite ka sere kle piblik ou epi rele w. Ou pa bezwen kle pa l anvan.
 show_qr_invitation	Montre envitasyon QR
 copy_invitation_link	Kopye lyen envitasyon
 copy_public_key	Kopye kle piblik
 join_someone	Antre an kontak ak yon moun
-nav_paste_invite	Kole lyen envitasyon oswa URI ghalbol://
 nav_scan_invite	Eskane QR envitasyon an ak kamera
 nav_qr_picture	Antre apati yon foto QR — PNG oswa JPEG
 your_qr_invitation	Envitasyon QR ou
-invite_qr_body	QR la gen envitasyon https://ghalbol.com ou (kle piblik ak non ki parèt). Lòt moun nan tape Antre epi eskane kòd sa a, oswa li kole lyen an.
 copy_link	Kopye lyen
 invitation_link	Lyen envitasyon
-scan_body	Brake kamera a sou yon QR envitasyon Ghal Bol (https://ghalbol.com/connect/… oswa ghalbol://). Apèsi a anba a; eskanaj la kontinye jiskaske yo li yon envitasyon oswa ou tape Retounen.
 scan_again	Eskane ankò
 choose_qr_picture	Chwazi yon foto QR
 pictures	Foto
 
 # ——— Settings ———
-your_identity	Idantite ou
-identity_blurb	QR ak lyen envitasyon yo gen kle piblik idantite ou — pa adrès IP. Apre yon moun ajoute w, aplikasyon an jwenn ou atravè kowòdinasyon, menm rezo Wi‑Fi a, oswa lè ou konekte ak yo.
-identity_detail	Espas non: {namespace}\nIdantite (pataje sa a):\n{key}
 display_name_title	Non ki parèt sou envitasyon yo
 display_name_help	Non opsyonèl envite yo wè lè yo eskane QR ou. Li sere sou aparèy sa a.
 your_name_optional	Non ou (opsyonèl)
@@ -186,7 +174,6 @@ current_password	Modpas kounye a
 new_password	Nouvo modpas
 confirm_new_password	Konfime nouvo modpas
 paste_keystore_backup	Kole sovgad JSON depo kle a
-public_key	Kle piblik
 display_name	Non ki parèt
 custom_status	Estati pèsonalize
 status_available	Disponib

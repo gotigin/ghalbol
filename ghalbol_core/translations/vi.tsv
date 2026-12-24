@@ -37,12 +37,9 @@ remove	Xóa
 share	Chia sẻ lời mời
 paste	Dán liên kết mời
 paste_body	Dán liên kết ghalbol:// hoặc https://ghalbol.com/connect/.
-add	Thêm liên hệ bằng khóa công khai
-add_body	Khách lưu khóa công khai của chủ. Chủ không cần có khóa của bạn trước.
 none	Chưa có liên hệ nào
 blocked	Liên hệ đã chặn
-blocked_empty	Không có liên hệ nào bị chặn. Dán khóa công khai bên dưới để chặn một người đã có trong danh bạ.
-blocked_help	Dán khóa công khai bên dưới và nhấn Bật/tắt chặn để bỏ chặn.
+blocked_empty	Không có liên hệ nào bị chặn.
 tap_to_resend	Nhấn để gửi lại
 decline	Từ chối
 flip_camera	Đổi camera
@@ -138,34 +135,25 @@ release_to_send	{time} · thả ra để gửi
 unmute	Bật tiếng
 send_a_file	Gửi tệp
 joining	Đang tham gia…
-contacts_pane_body	Những người bạn trò chuyện. Thêm bằng khóa công khai, đổi tên hoặc xóa. Việc chặn chỉ áp dụng trên thiết bị này.
-nav_contacts	Danh bạ — thêm, đổi tên hoặc xóa bằng khóa công khai
 nav_blocked	Liên hệ đã chặn — những người bạn đã chặn trên thiết bị này
 contacts_help_no_chat	Hãy mở một cuộc trò chuyện trước để đổi tên hoặc xóa liên hệ đó. Nhập tên mới vào Tên hiển thị rồi Lưu để đổi tên; để trống tên rồi Lưu để xóa.
 contacts_help_open_chat	Đang mở: {key}\nNhập tên mới vào Tên hiển thị → Lưu để đổi tên.\nXóa tên rồi Lưu để xóa liên hệ.
 
 # ——— Invite ———
-invite_pane_body	Chia sẻ lời mời để khách lưu khóa công khai của bạn và gọi cho bạn. Bạn không cần có khóa của họ trước.
 show_qr_invitation	Hiện mã QR mời
 copy_invitation_link	Sao chép liên kết mời
 copy_public_key	Sao chép khóa công khai
 join_someone	Tham gia với ai đó
-nav_paste_invite	Dán liên kết mời hoặc URI ghalbol://
 nav_scan_invite	Quét mã QR mời bằng camera
 nav_qr_picture	Tham gia từ ảnh QR — PNG hoặc JPEG
 your_qr_invitation	Mã QR mời của bạn
-invite_qr_body	Mã QR chứa lời mời https://ghalbol.com của bạn (khóa công khai và tên hiển thị). Người kia nhấn Tham gia và quét mã này, hoặc dán liên kết.
 copy_link	Sao chép liên kết
 invitation_link	Liên kết mời
-scan_body	Hướng camera vào mã QR mời Ghal Bol (https://ghalbol.com/connect/… hoặc ghalbol://). Xem trực tiếp bên dưới; việc quét tiếp tục cho đến khi đọc được lời mời hoặc bạn nhấn Quay lại.
 scan_again	Quét lại
 choose_qr_picture	Chọn ảnh QR
 pictures	Ảnh
 
 # ——— Settings ———
-your_identity	Danh tính của bạn
-identity_blurb	Mã QR và liên kết mời chứa khóa công khai danh tính của bạn — không phải địa chỉ IP. Sau khi ai đó thêm bạn, ứng dụng tìm bạn qua máy chủ điều phối, cùng mạng Wi‑Fi, hoặc khi bạn kết nối với họ.
-identity_detail	Không gian tên: {namespace}\nDanh tính (chia sẻ mục này):\n{key}
 display_name_title	Tên hiển thị trên lời mời
 display_name_help	Tên tùy chọn mà khách thấy khi quét mã QR của bạn. Được lưu trên thiết bị này.
 your_name_optional	Tên của bạn (tùy chọn)
@@ -186,7 +174,6 @@ current_password	Mật khẩu hiện tại
 new_password	Mật khẩu mới
 confirm_new_password	Xác nhận mật khẩu mới
 paste_keystore_backup	Dán bản sao lưu JSON kho khóa
-public_key	Khóa công khai
 display_name	Tên hiển thị
 custom_status	Trạng thái tùy chỉnh
 status_available	Sẵn sàng

@@ -257,7 +257,15 @@ impl App {
         self.ui.widget(cx, root).redraw(cx);
     }
 
+    /// Say what a button did, below it, until another pane is opened.
+    pub(crate) fn pane_note(&mut self, cx: &mut Cx, label: &[LiveId], text: &str) {
+        self.ui.text_input(cx, label).set_text(cx, text);
+        self.ui.widget(cx, label).set_visible(cx, !text.is_empty());
+    }
+
     pub(crate) fn set_hub_tab(&mut self, cx: &mut Cx, tab: u8) {
+        self.pane_note(cx, ids!(invite_note_lbl), "");
+        self.pane_note(cx, ids!(settings_note_lbl), "");
         let prev = self.hub_tab;
         if !self.history_suppress && prev != tab {
             // Pin the UI we are leaving (room, sheet page, …) as the tip before pushing.
@@ -1372,8 +1380,8 @@ impl App {
             page,
             "join" | "key" | "password" | "invite" | "import_backup" | "delivery" | "biometric"
         );
-        let show_pk = matches!(page, "add" | "blocked" | "password");
-        let show_alias = matches!(page, "add" | "about" | "password" | "contacts");
+        let show_pk = matches!(page, "blocked" | "password");
+        let show_alias = matches!(page, "about" | "password" | "contacts");
         let paste_secret = matches!(page, "key" | "password" | "biometric");
         let pk_secret = page == "password";
         let alias_secret = page == "password";
@@ -1428,7 +1436,7 @@ impl App {
             if show_pk {
                 self.ui
                     .text_input(cx, ids!(pk_input))
-                    .set_empty_text(cx, i18n::tr("public_key"));
+                    .set_empty_text(cx, i18n::tr("display_name"));
             }
             if show_alias && page != "about" {
                 self.ui
@@ -1488,12 +1496,11 @@ impl App {
                     },
                 )
                 .unwrap_or_default();
-                let body = i18n::tr("invite_qr_body");
                 self.show_sheet(
                     cx,
                     page,
                     &i18n::tr("your_qr_invitation"),
-                    body,
+                    String::new(),
                     &i18n::tr("copy_link"),
                 );
                 self.paste = links.0.clone();
@@ -1517,7 +1524,7 @@ impl App {
                     cx,
                     page,
                     &i18n::phrase(&lang, "scan_qr"),
-                    i18n::tr("scan_body"),
+                    i18n::tr("msg_point_camera"),
                     &i18n::tr("scan_again"),
                 );
                 if let Some(png) = scan_placeholder_png() {
@@ -1536,18 +1543,11 @@ impl App {
                 });
                 self.sync_sheet_body_text(cx, &msg);
             }
-            "add" => self.show_sheet(
-                cx,
-                page,
-                &i18n::phrase(&lang, "add"),
-                i18n::phrase(&lang, "add_body"),
-                &i18n::phrase(&lang, "add_go"),
-            ),
             "contacts" => {
                 let body = roster
                     .iter()
                     .filter(|r| !r.is_blocked)
-                    .map(|r| format!("{}  {}", r.title, short_key(&r.public_key_hex)))
+                    .map(|r| r.title.clone())
                     .collect::<Vec<_>>()
                     .join("\n");
                 let body = if body.is_empty() {
@@ -1555,7 +1555,8 @@ impl App {
                 } else {
                     body
                 };
-                let target = short_key(&self.open_peer);
+                let target = roster_title_for_key(&self.roster_rows, &self.open_peer)
+                    .unwrap_or_else(|| short_key(&self.open_peer));
                 let body = if self.open_peer.is_empty() {
                     format!("{body}\n\n{}", i18n::tr("contacts_help_no_chat"))
                 } else {
@@ -1576,16 +1577,13 @@ impl App {
                 let body = roster
                     .iter()
                     .filter(|r| r.is_blocked)
-                    .map(|r| format!("{}  {}", r.title, r.public_key_hex))
+                    .map(|r| r.title.clone())
                     .collect::<Vec<_>>()
                     .join("\n");
                 let body = if body.is_empty() {
                     i18n::phrase(&lang, "blocked_empty")
                 } else {
-                    format!(
-                        "{body}\n\n{}",
-                        i18n::phrase(&lang, "blocked_help")
-                    )
+                    body
                 };
                 self.show_sheet(cx, page, &i18n::phrase(&lang, "blocked"), body, &i18n::phrase(&lang, "toggle"));
             }
