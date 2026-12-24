@@ -410,3 +410,6 @@ notify_on	Ghal Bol mixgħul — tista' tirċievi messaġġi u telefonati
 
 # ——— First start ———
 first_start_note	L-app qed titħejja. Dan hu meħtieġ biss wara l-installazzjoni jew aġġornament.
+
+# ——— Call without a microphone ———
+call_not_heard	Il-persuna l-oħra ma tistax tismgħek. Agħfas biex tippermetti l-mikrofonu.

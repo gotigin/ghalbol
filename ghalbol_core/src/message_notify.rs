@@ -1,7 +1,8 @@
 //! New-message notifications: one per chat, replaced by each newer message and removed when
 //! that chat is opened. Fired from `dm_event_handler` only when inbound mail bumps unread
 //! (new, not a poll replay, and not read in the open room). The body names what arrived —
-//! message text never leaves the app UI.
+//! message text never leaves the app UI. A call nobody answered leaves one of its own beside it.
+//! A tap on either opens the chat (`take_tapped_chat`).
 
 /// What arrived, for the notification body.
 #[derive(Clone, Copy)]
@@ -34,10 +35,48 @@ pub(crate) fn notify_inbound(sender_pk: &str, arrived: Arrived) {
     imp::show(pk, &title, &arrived.body());
 }
 
+/// A call from `caller_pk` rang and was not answered.
+pub(crate) fn notify_missed_call(caller_pk: &str, video: bool) {
+    let pk = caller_pk.trim();
+    if pk.is_empty() {
+        return;
+    }
+    // On a phone the open chat is in front of the person and shows the call.
+    #[cfg(target_os = "android")]
+    if crate::connect::ui_session::app_ui_visible()
+        && crate::p2p::live_foreground_peer_pk().is_some_and(|open| open.eq_ignore_ascii_case(pk))
+    {
+        return;
+    }
+    #[cfg(test)]
+    test_tally_inbound(&missed_call_key(pk));
+    let body = crate::i18n::tc(if video { "msg_call_missed_video" } else { "msg_call_missed_voice" });
+    imp::show_missed_call(pk, &crate::host::peer_display_name(pk), &body);
+}
+
+/// A missed call and a new message from the same person stand side by side.
+#[cfg(any(test, target_os = "linux"))]
+fn missed_call_key(pk: &str) -> String {
+    format!("call:{pk}")
+}
+
+/// The chat whose notification was tapped, until the app opens it. That can be after the password.
+static TAPPED: Mutex<Option<String>> = Mutex::new(None);
+
+#[cfg(any(test, target_os = "linux", target_os = "android"))]
+pub(crate) fn chat_tapped(peer_pk: &str) {
+    *TAPPED.lock().unwrap_or_else(|e| e.into_inner()) = Some(peer_pk.trim().to_string());
+}
+
+pub(crate) fn take_tapped_chat() -> Option<String> {
+    TAPPED.lock().unwrap_or_else(|e| e.into_inner()).take()
+}
+
 #[cfg(test)]
 use std::collections::HashMap;
+use std::sync::Mutex;
 #[cfg(test)]
-use std::sync::{Mutex, OnceLock};
+use std::sync::OnceLock;
 
 #[cfg(test)]
 static TEST_INBOUND_NOTIFY: OnceLock<Mutex<HashMap<String, u32>>> = OnceLock::new();
@@ -91,9 +130,29 @@ pub(crate) fn android_message_notification_id(pk: &str) -> i32 {
     72_000 + (h % 10_000) as i32
 }
 
+/// The same for the missed call from this person.
+#[cfg(any(test, target_os = "android"))]
+pub(crate) fn android_missed_call_notification_id(pk: &str) -> i32 {
+    android_message_notification_id(pk) + 10_000
+}
+
 #[cfg(test)]
 mod tests {
-    use super::android_message_notification_id;
+    use super::*;
+
+    #[test]
+    fn a_tapped_chat_is_opened_once() {
+        chat_tapped(" 02ab ");
+        assert_eq!(take_tapped_chat().as_deref(), Some("02ab"));
+        assert_eq!(take_tapped_chat(), None);
+    }
+
+    #[test]
+    fn a_missed_call_does_not_replace_a_message() {
+        let pk = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+        assert_ne!(android_message_notification_id(pk), android_missed_call_notification_id(pk));
+        assert!((82_000..92_000).contains(&android_missed_call_notification_id(pk)));
+    }
 
     #[test]
     fn android_message_id_is_case_insensitive_and_stable() {
@@ -139,7 +198,15 @@ mod imp {
     }
 
     pub fn show(pk: &str, title: &str, body: &str) {
-        let pk = key(pk);
+        show_as(key(pk), key(pk), title, body);
+    }
+
+    pub fn show_missed_call(pk: &str, title: &str, body: &str) {
+        show_as(super::missed_call_key(&key(pk)), key(pk), title, body);
+    }
+
+    /// `slot` names the banner to replace, `pk` the chat that a click opens.
+    fn show_as(slot: String, pk: String, title: &str, body: &str) {
         let title: String = title.chars().take(128).collect();
         // Defense in depth — notification servers reject / hang on multi-KiB bodies.
         let body: String = body.chars().take(256).collect();
@@ -147,7 +214,7 @@ mod imp {
         std::thread::spawn(move || {
             let _serial = show_serial().lock().ok();
             let app_id = crate::host::default_app_namespace();
-            let replace = shown().lock().ok().and_then(|g| g.get(&pk).copied());
+            let replace = shown().lock().ok().and_then(|g| g.get(&slot).copied());
             let mut n = Notification::new();
             n.appname(&app_id)
                 .summary(&title)
@@ -173,15 +240,16 @@ mod imp {
                         break;
                     }
                 }
-                g.insert(pk.clone(), id);
+                g.insert(slot.clone(), id);
             }
             handle.wait_for_action(move |action| {
                 if action == "default" {
+                    super::chat_tapped(&pk);
                     crate::linux_desktop_launch::wake_desktop_app(&app_id, || {});
                 }
                 if let Ok(mut g) = shown().lock() {
-                    if g.get(&pk) == Some(&id) {
-                        g.remove(&pk);
+                    if g.get(&slot) == Some(&id) {
+                        g.remove(&slot);
                     }
                 }
             });
@@ -189,7 +257,12 @@ mod imp {
     }
 
     pub fn clear(pk: &str) {
-        let Some(id) = shown().lock().ok().and_then(|mut g| g.remove(&key(pk))) else {
+        close(&key(pk));
+        close(&super::missed_call_key(&key(pk)));
+    }
+
+    fn close(slot: &str) {
+        let Some(id) = shown().lock().ok().and_then(|mut g| g.remove(slot)) else {
             return;
         };
         let _ = Command::new("dbus-send")
@@ -213,14 +286,22 @@ mod imp {
         }
     }
 
+    pub fn show_missed_call(pk: &str, title: &str, body: &str) {
+        if let Err(e) = crate::incoming_call_android::post_missed_call(pk, title, body) {
+            crate::flow_log::warn("call", format!("android missed call notify failed: {e}"));
+        }
+    }
+
     pub fn clear(pk: &str) {
-        crate::incoming_call_android::cancel_message(pk);
+        crate::incoming_call_android::cancel_chat(pk);
     }
 }
 
 #[cfg(any(test, not(any(target_os = "linux", target_os = "android"))))]
 mod imp {
     pub fn show(_pk: &str, _title: &str, _body: &str) {}
+
+    pub fn show_missed_call(_pk: &str, _title: &str, _body: &str) {}
 
     pub fn clear(_pk: &str) {}
 }

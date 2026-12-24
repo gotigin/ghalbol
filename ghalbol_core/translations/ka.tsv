@@ -410,3 +410,6 @@ notify_on	Ghal Bol ჩართულია — შეგიძლიათ მ�
 
 # ——— First start ———
 first_start_note	აპი მზადდება. ეს საჭიროა მხოლოდ დაყენების ან განახლების შემდეგ.
+
+# ——— Call without a microphone ———
+call_not_heard	მეორე ადამიანს თქვენი არ ესმის. შეეხეთ მიკროფონის დასაშვებად.

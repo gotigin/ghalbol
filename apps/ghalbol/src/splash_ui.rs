@@ -1759,6 +1759,25 @@ script_mod! {
                                         left: (mod.widgets.SAFE_INSET_PAD_LEFT + 8)
                                         right: (mod.widgets.SAFE_INSET_PAD_RIGHT + 8)
                                     }
+                                    call_not_heard_button := Button{
+                                        visible: false
+                                        width: Fill{max: 460}
+                                        height: Fit
+                                        flow: Right{wrap: true}
+                                        margin: Inset{left: 4. right: 4. top: 0. bottom: 12.}
+                                        padding: Inset{left: 14. right: 14. top: 12. bottom: 12.}
+                                        label_walk: Walk{width: Fill, height: Fit}
+                                        grab_key_focus: false
+                                        reset_hover_on_click: true
+                                        draw_text.color: #1B1B1B
+                                        draw_text.color_hover: #1B1B1B
+                                        draw_text.color_down: #1B1B1B
+                                        draw_text.text_style.font_size: 11
+                                        draw_bg.border_radius: 10.0
+                                        draw_bg.color: #FFD166
+                                        draw_bg.color_hover: #FFD166
+                                        draw_bg.color_down: #E5B94F
+                                    }
                                     // Equal columns: every button fits the narrowest phone, and
                                     // End call keeps its place.
                                     call_actions := View{

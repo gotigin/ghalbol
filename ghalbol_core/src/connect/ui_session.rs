@@ -157,6 +157,11 @@ pub fn set_app_ui_visible(visible: bool) {
         }
     } else if was {
         freeze_open_chat_room_session();
+        // A call that rings in the open app rings on behind another one: there it needs its notice.
+        #[cfg(target_os = "android")]
+        if let Some((peer, call_id)) = crate::call_state::first_incoming_ringing() {
+            crate::incoming_call_notify::show_incoming_call(&peer, &call_id);
+        }
     }
 }
 

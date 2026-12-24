@@ -388,3 +388,6 @@ notify_on	Ghal Bol ir ieslēgts — varat saņemt ziņas un zvanus
 
 # ——— First start ———
 first_start_note	Lietotne tiek sagatavota. Tas ir vajadzīgs tikai pēc instalēšanas vai atjaunināšanas.
+
+# ——— Call without a microphone ———
+call_not_heard	Otra persona jūs nedzird. Pieskarieties, lai atļautu mikrofonu.

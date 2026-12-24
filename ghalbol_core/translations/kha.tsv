@@ -410,3 +410,6 @@ notify_on	Ghal Bol ka trei — phi lah ban ioh jingthoh bad khot
 
 # ——— First start ———
 first_start_note	Dang pynkhreh ia ka app. Donkam ia kane tang hadien ba la install lane pynthymmai.
+
+# ——— Call without a microphone ———
+call_not_heard	U/ka briew kawei pat ym lah ban iohsngew ia phi. Nion ban shah ia ka mic.

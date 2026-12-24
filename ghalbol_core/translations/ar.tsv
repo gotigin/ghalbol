@@ -410,3 +410,6 @@ notify_on	Ghal Bol يعمل — يمكنك تلقي الرسائل والمكا�
 
 # ——— First start ———
 first_start_note	يجري تجهيز التطبيق. هذا لازم فقط بعد التثبيت أو التحديث.
+
+# ——— Call without a microphone ———
+call_not_heard	لا يستطيع الطرف الآخر سماعك. اضغط للسماح باستخدام الميكروفون.

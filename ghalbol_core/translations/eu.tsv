@@ -410,3 +410,6 @@ notify_on	Ghal Bol piztuta dago — mezuak eta deiak jaso ditzakezu
 
 # ——— First start ———
 first_start_note	Aplikazioa prestatzen ari da. Instalatu edo eguneratu ondoren bakarrik behar da.
+
+# ——— Call without a microphone ———
+call_not_heard	Beste pertsonak ez zaitu entzuten. Sakatu mikrofonoa baimentzeko.

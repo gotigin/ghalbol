@@ -388,3 +388,6 @@ notify_on	Ghal Bol està actiu — pots rebre missatges i trucades
 
 # ——— First start ———
 first_start_note	S'està preparant l'aplicació. Això només cal després d'instal·lar-la o actualitzar-la.
+
+# ——— Call without a microphone ———
+call_not_heard	L'altra persona no et sent. Toca per permetre el micròfon.

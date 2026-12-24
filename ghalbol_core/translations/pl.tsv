@@ -410,3 +410,6 @@ notify_on	Ghal Bol działa — możesz odbierać wiadomości i połączenia
 
 # ——— First start ———
 first_start_note	Przygotowywanie aplikacji. Jest to potrzebne tylko po instalacji lub aktualizacji.
+
+# ——— Call without a microphone ———
+call_not_heard	Druga osoba Cię nie słyszy. Dotknij, aby zezwolić na mikrofon.

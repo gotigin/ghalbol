@@ -410,3 +410,6 @@ notify_on	Ghal Bol चालू है — थानै संदेसा अ�
 
 # ——— First start ———
 first_start_note	ऐप त्यार हुय रैयो है। ओ सिरफ इंस्टॉल या अपडेट रै पछै जरूरी हुवै है।
+
+# ——— Call without a microphone ———
+call_not_heard	दूजो मिनख थांनै कोनी सुण सकै। माइक री इजाजत देवण सारू दबाओ।

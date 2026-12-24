@@ -410,3 +410,6 @@ notify_on	Ghal Bol imewashwa — unaweza kupokea ujumbe na simu
 
 # ——— First start ———
 first_start_note	Programu inaandaliwa. Hii inahitajika tu baada ya kusakinisha au kusasisha.
+
+# ——— Call without a microphone ———
+call_not_heard	Mtu mwingine hawezi kukusikia. Gusa ili kuruhusu maikrofoni.

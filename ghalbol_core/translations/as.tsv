@@ -388,3 +388,6 @@ notify_on	Ghal Bol চলি আছে — আপুনি বাৰ্তা �
 
 # ——— First start ———
 first_start_note	এপটো সাজু কৰা হৈছে। ইনষ্টল বা আপডেট কৰাৰ পিছতহে ইয়াৰ প্ৰয়োজন হয়।
+
+# ——— Call without a microphone ———
+call_not_heard	আনজন ব্যক্তিয়ে আপোনাক শুনা নাই। মাইক্ৰ'ফোনৰ অনুমতি দিবলৈ টিপক।
