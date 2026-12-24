@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 use crate::p2p_runtime::p2p_stop;
 use crate::preferences_v1;
 use crate::session_runtime::{self, lock_identity, unlock_identity};
-use crate::storage::keystore_v1_file_exists;
+use crate::storage::{KeystoreStorageError, keystore_v1_file_exists};
 
 use super::cfg;
 use crate::contacts_v1;
@@ -69,6 +69,7 @@ pub fn install_android_context(vm: *mut std::ffi::c_void, activity: *mut std::ff
     }
     crate::android_app::set(vm, activity);
     if INSTALLED.swap(true, Ordering::SeqCst) {
+        set_android_data_folder();
         return;
     }
     unsafe {
@@ -77,7 +78,8 @@ pub fn install_android_context(vm: *mut std::ffi::c_void, activity: *mut std::ff
     crate::call_media::set_android_audio_ready();
     crate::rustls_init::ensure_rustls_crypto_provider();
     let vm = unsafe { jni::JavaVM::from_raw(vm.cast()) };
-    let _ = vm.attach_current_thread(|env| -> jni::errors::Result<()> {
+    crate::incoming_call_android::report_earlier_exception(&vm);
+    let verifier = vm.attach_current_thread(|env| -> jni::errors::Result<()> {
         let activity_ref = unsafe { jni::objects::JObject::from_raw(env, activity as jni::sys::jobject) };
         let context = env.new_local_ref(&activity_ref)?;
         // `activity` is Makepad's global ref. Dropping `activity_ref` would delete it.
@@ -85,17 +87,39 @@ pub fn install_android_context(vm: *mut std::ffi::c_void, activity: *mut std::ff
         rustls_platform_verifier::android::init_with_env(env, context)?;
         Ok(())
     });
-    if let Ok(dir) = crate::incoming_call_android::android_files_dir() {
-        if let Err(e) = crate::flutter_upgrade::copy_old_data(std::path::Path::new(&dir)) {
-            crate::flow_log::warn("app", format!("data of the earlier version: {e}"));
+    if let Err(e) = verifier {
+        crate::flow_log::warn("app", format!("certificate check not ready: {e}"));
+    }
+    set_android_data_folder();
+}
+
+/// Until this has worked there is no data folder, and nothing is read, made or offered.
+#[cfg(target_os = "android")]
+fn set_android_data_folder() {
+    if crate::app_paths::has_android_data_directory() {
+        return;
+    }
+    match crate::incoming_call_android::android_files_dir() {
+        Ok(dir) => {
+            if let Err(e) = crate::flutter_upgrade::copy_old_data(std::path::Path::new(&dir)) {
+                crate::flow_log::warn("app", format!("data of the earlier version: {e}"));
+            }
+            crate::app_paths::configure_android_data_directory(&dir);
         }
-        crate::app_paths::configure_android_data_directory(&dir);
+        Err(e) => crate::flow_log::warn("Storage", format!("no data folder: {e}")),
     }
 }
 
+/// Also true when that can't be told: the password page then says what is wrong.
 pub fn keystore_exists(app_namespace: &str) -> bool {
     let cfg = cfg(app_namespace);
-    keystore_v1_file_exists(&cfg).unwrap_or(false)
+    keystore_v1_file_exists(&cfg).unwrap_or_else(|e| {
+        // Without a data folder the start has said so already, or is not that far yet.
+        if !matches!(e, KeystoreStorageError::NoDataDir) {
+            crate::flow_log::warn("Storage", format!("the account can't be read: {e}"));
+        }
+        true
+    })
 }
 
 #[derive(Clone, Debug)]

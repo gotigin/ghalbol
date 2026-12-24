@@ -15,6 +15,7 @@ static UNLOCK_PROMPT_POSTED: AtomicBool = AtomicBool::new(false);
 #[cfg(target_os = "android")]
 mod imp {
     use jni::objects::{JObject, JValue};
+    use jni::vm::{AttachConfig, AttachmentExceptionPolicy};
     use jni::{JavaVM, jni_sig, jni_str};
 
     const CHANNEL: &str = "ghalbol";
@@ -22,6 +23,17 @@ mod imp {
     const ONLINE_SERVICE: &str = "GhalbolOnlineService";
     pub const INCOMING_ID: i32 = 71001;
     pub const UNLOCK_ID: i32 = 71002;
+
+    /// A Java exception that somebody else's call left on this thread makes every later call of ours
+    /// fail, the one for the data folder too. Log it and go on without it.
+    pub fn report_earlier_exception(vm: &JavaVM) {
+        let ignore = || AttachConfig::new().exceptions_policy(AttachmentExceptionPolicy::Ignore);
+        let earlier: jni::errors::Result<()> =
+            vm.attach_current_thread_with_config(ignore, None, |env| env.exception_catch());
+        if let Err(e) = earlier {
+            crate::flow_log::warn("app", format!("a Java call before this one failed: {e}"));
+        }
+    }
 
     fn with_context<F>(f: F) -> Result<(), String>
     where
@@ -32,6 +44,7 @@ mod imp {
         }
         let ctx = crate::android_app::current();
         let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
+        report_earlier_exception(&vm);
         vm.attach_current_thread(|env| -> jni::errors::Result<()> {
             let activity = unsafe { JObject::from_raw(env, ctx.context() as jni::sys::jobject) };
             let context = env.new_local_ref(&activity)?;
@@ -1137,6 +1150,9 @@ pub fn open_file(name: &str, content: &mut [u8]) -> Result<(), String> {
 pub fn close_opened_file() -> Result<(), String> {
     imp::close_opened_file()
 }
+
+#[cfg(target_os = "android")]
+pub use imp::report_earlier_exception;
 
 #[cfg(target_os = "android")]
 pub fn android_files_dir() -> Result<String, String> {
