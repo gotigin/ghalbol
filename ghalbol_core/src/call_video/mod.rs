@@ -56,7 +56,7 @@ use packet::{
 pub(crate) use packet::MAX_VIDEO_MEDIA_WIRE;
 
 use std::collections::HashMap;
-use std::sync::{Mutex as StdMutex, OnceLock};
+use std::sync::{Mutex as StdMutex, OnceLock, PoisonError};
 
 /// Latest decoded **remote** frame per active call, for the FFI render pull.
 struct FrameSlot {
@@ -282,6 +282,18 @@ const FLAG_BEHIND: u8 = 0x04;
 /// `MediaFrame.ts` is the capture time in milliseconds of the sender's clock.
 const FLAG_CAPTURE_TIME: u8 = 0x02;
 
+/// First frame number for a new sender. The peer keeps its session when our camera starts again and
+/// drops numbers it has passed, so they go on from the app's clock instead of from 0.
+fn first_frame_seq() -> u32 {
+    /// More than any camera makes: the numbers of an earlier sender stay behind the clock.
+    const PER_SECOND: u128 = 128;
+    static LAST: StdMutex<u32> = StdMutex::new(0);
+    let clock = playout::app_clock_start().elapsed().as_millis() * PER_SECOND / 1000;
+    let mut last = LAST.lock().unwrap_or_else(PoisonError::into_inner);
+    *last = (clock as u32).max(last.saturating_add(PER_SECOND as u32));
+    *last
+}
+
 /// The video engine for one active call. Not internally locked — the owner drives it
 /// from the capture, network, and render paths (typically one task), like
 /// `call_media::MediaEngine`. The codecs run beside it, on their own threads (`workers`).
@@ -333,7 +345,7 @@ impl VideoEngine {
             jitter: VideoJitter::new(jitter_max),
             chunk_data_bytes: chunk_data_bytes.max(1),
             tx_chunk_seq: crate::call_media::first_counter(),
-            tx_frame_seq: 0,
+            tx_frame_seq: first_frame_seq(),
             flow: flow::SendFlow::default(),
             playout: playout::Playout::new(),
             rx_newest: None,
@@ -628,6 +640,33 @@ mod tests {
                 from_a.iter().chain(&from_b).chain(&acks).for_each(|w| note(w));
             }
         }
+    }
+
+    #[test]
+    fn picture_returns_after_the_sender_restarts() {
+        let (mut a, mut b) = (engine_a(), engine_b());
+        let mut before = Vec::new();
+        for i in 0..40u8 {
+            before.extend(a.on_capture(&frame(16, 16, i, 20), i == 0).unwrap());
+        }
+        // The last one is still under way when the sender restarts.
+        let shown = &before[..before.len() - 1];
+        shown.iter().for_each(|w| b.on_wire(w).unwrap());
+        while b.on_render().unwrap().is_some() {}
+        for i in 100..103u8 {
+            let mut a = engine_a();
+            for (picture, key) in [(i, true), (i + 50, false)] {
+                for w in &a.on_capture(&frame(16, 16, picture, 20), key).unwrap() {
+                    b.on_wire(w).unwrap();
+                }
+                assert_eq!(b.on_render().unwrap().unwrap(), frame(16, 16, picture, 20));
+            }
+            assert!(b.lag_ms() < MAX_LAG_MS);
+            // Pictures from before the restart do not play again.
+            before.iter().for_each(|w| b.on_wire(w).unwrap());
+            assert!(b.on_render().unwrap().is_none());
+        }
+        assert!(!b.take_keyframe_request());
     }
 
     #[test]
