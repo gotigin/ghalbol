@@ -15,6 +15,8 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- An incoming call opens its page on a dark or locked phone (GhalbolCallActivity). -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
@@ -54,6 +56,15 @@
                 <data android:scheme="https" android:host="www.ghalbol.com" android:pathPrefix="/connect" />
             </intent-filter>
         </activity>
+        <!-- The only page that shows over the lock screen: a call's name and buttons, no chats. -->
+        <activity
+            android:name="dev.makepad.android.GhalbolCallActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:taskAffinity=""
+            android:theme="@style/MakepadAppTheme" />
         <!-- "Open": lets another app read the one file opened last. -->
         <provider
             android:name="dev.makepad.android.MakepadActivity$OpenFileProvider"

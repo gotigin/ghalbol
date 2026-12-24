@@ -138,8 +138,14 @@ if grep -qF 'mSurfaceCoverOverlay.setVisibility(View.GONE);' "$JAVA" \
   echo "  armed cover VISIBLE on create (best-effort)"
 fi
 
-# Biometric helper + boot receiver
-for j in GhalbolBiometricHelper.java GhalbolBootReceiver.java; do
+# InputDevice.isEnabled came with Android 8.1; on 8.0 (our oldest) the app stopped at launch.
+if grep -qE '^ *&& device\.isEnabled\(\)$' "$JAVA"; then
+  sed -i -E 's/^( *&& )device\.isEnabled\(\)$/\1(Build.VERSION.SDK_INT < 27 || device.isEnabled())/' "$JAVA"
+  echo "  Android 8.0: keyboard check without isEnabled"
+fi
+
+# Biometric helper, boot receiver, call page
+for j in GhalbolBiometricHelper.java GhalbolBootReceiver.java GhalbolCallActivity.java; do
   if [[ -f "$PATCHES/$j" ]]; then
     cp "$PATCHES/$j" "$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/$j"
     echo "  copied $j"
@@ -148,6 +154,10 @@ done
 if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'GhalbolBiometricHelper.java' "$COMPILE_RS"; then
   sed -i 's|makepad_java_classes_dir.join("MakepadActivity.java"),|makepad_java_classes_dir.join("MakepadActivity.java"),\n        makepad_java_classes_dir.join("GhalbolBiometricHelper.java"),\n        makepad_java_classes_dir.join("GhalbolBootReceiver.java"),|' "$COMPILE_RS"
   echo "  registered Ghalbol biometric + boot Java"
+fi
+if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'GhalbolCallActivity.java' "$COMPILE_RS"; then
+  sed -i 's|makepad_java_classes_dir.join("MakepadActivity.java"),|makepad_java_classes_dir.join("MakepadActivity.java"),\n        makepad_java_classes_dir.join("GhalbolCallActivity.java"),|' "$COMPILE_RS"
+  echo "  registered GhalbolCallActivity.java"
 fi
 
 # leaveSecretField: one half in MakepadSurface (its fields are private), one in the activity

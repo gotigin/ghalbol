@@ -342,8 +342,7 @@ impl App {
                     // The data directory is known only now.
                     ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
                 }
-                let _ = cx.request_permission(makepad_platform::permission::Permission::Camera);
-                let _ = cx.request_permission(makepad_platform::permission::Permission::AudioInput);
+                host::ask_android_permissions();
             }
             // After the Android context: the language also writes the restart
             // notice's words for the Java receiver.
