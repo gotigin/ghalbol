@@ -73,6 +73,7 @@ change	Password thlak
 save_status	Status dah tha
 speaker	Speaker hawng
 speaker_off	Speaker khar
+call_direct	Direct
 must_save	Chhunzawm hmain backup dah tha rawh.
 enter_password	He backup atan app password ziak hmasa rawh.
 choose_file	Keystore backup file thlang rawh.

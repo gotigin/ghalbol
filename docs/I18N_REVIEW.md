@@ -31,6 +31,8 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   Still open there: kha "Badien" for Back (needs a Khasi speaker), yo tone marks (full rewrite).
 - 2026-12-24: new texts `hide_address`, `hide_address_warning` and `msg_password_advice` written by Claude in all packs, not yet read by a
   native speaker.
+- 2026-12-24: new word `call_direct` ("Direct": the call goes straight between the two devices) added
+  to every pack by Claude. Not reviewed. `lep`, `grt` and `lus` still say "Direct".
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

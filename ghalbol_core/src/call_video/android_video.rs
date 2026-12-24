@@ -308,6 +308,12 @@ mod ndk_camera {
     }
 }
 
+/// The camera that faces the person is the one in use.
+#[cfg(target_os = "android")]
+pub fn front_camera() -> bool {
+    !PREFER_BACK.load(Ordering::Relaxed)
+}
+
 /// Toggle front/back camera while a video call capture is active.
 #[cfg(target_os = "android")]
 pub fn flip_camera() -> Result<(), String> {

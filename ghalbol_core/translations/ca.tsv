@@ -69,6 +69,7 @@ change	Canvia la contrasenya
 save_status	Desa l'estat
 speaker	Altaveu
 speaker_off	Altaveu desactivat
+call_direct	Directe
 must_save	Desa la còpia de seguretat abans de continuar.
 enter_password	Primer introdueix la contrasenya de l'aplicació d'aquesta còpia.
 choose_file	Tria un fitxer de còpia del magatzem de claus.

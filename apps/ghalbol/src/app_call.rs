@@ -1,0 +1,594 @@
+//! App methods for the call screen: when it shows, its buttons, and the small call window.
+//!
+//! The pictures themselves live in `call_stage.rs`.
+use std::time::{Duration, Instant};
+
+use ghalbol_core::host::{self, CallPhase, CallView};
+use makepad_widgets::*;
+
+use crate::App;
+use crate::call_button::CallButtonWidgetRefExt;
+use crate::call_stage::{CallStage, CallStageAction, Side};
+use crate::chat_helpers::*;
+use crate::i18n;
+
+/// The buttons of a video call slide away this long after the last touch.
+const BUTTONS_STAY: Duration = Duration::from_secs(5);
+const ERROR_STAYS: Duration = Duration::from_secs(6);
+/// After Accept, End call comes up near the same place: a second tap must not hang up.
+const ACCEPT_SETTLES: Duration = Duration::from_millis(800);
+const SLIDE_SECS: f64 = 0.2;
+
+/// The call screen's own state. A new call starts from the default.
+#[derive(Default)]
+pub(crate) struct CallScreen {
+    pub(crate) view: CallView,
+    /// Shrunk to a small window: the rest of the app is in use.
+    pub(crate) small: bool,
+    /// When the other side answered, as far as this window knows.
+    answered: Option<Instant>,
+    /// When Accept was pressed.
+    accepted: Option<Instant>,
+    /// The buttons go away at this time.
+    hide_at: Option<Instant>,
+    buttons_away: bool,
+    /// How much of the bars shows now (0..1), sliding toward `!buttons_away`.
+    bars_shown: f64,
+    slide_at: f64,
+    slide_frame: NextFrame,
+    error: Option<(String, Instant)>,
+    whole_screen: bool,
+}
+
+/// `m:ss`, or `h:mm:ss` from an hour on.
+fn call_clock(secs: u64) -> String {
+    let (h, m, s) = (secs / 3600, secs / 60 % 60, secs % 60);
+    if h > 0 {
+        format!("{h}:{m:02}:{s:02}")
+    } else {
+        format!("{m}:{s:02}")
+    }
+}
+
+/// What the call screen says under the name.
+fn call_state_text(view: &CallView, connecting: Option<&str>, secs: u64) -> String {
+    match view.phase {
+        CallPhase::None => String::new(),
+        CallPhase::Incoming => i18n::tr("notify_incoming_call"),
+        CallPhase::Outgoing => i18n::tr("msg_calling"),
+        CallPhase::Connected => {
+            if let Some(line) = connecting {
+                return i18n::shown(line);
+            }
+            // By the cameras, which both sides know: whether a video session is still open differs
+            // between the two devices once both cameras are off.
+            let any_camera = view.camera_on || view.remote_video_on;
+            let kind = i18n::tr(if any_camera { "msg_call_video" } else { "msg_call_voice" });
+            let time = call_clock(secs);
+            let line = i18n::trf("msg_call_duration", &[("kind", &kind), ("time", &time)]);
+            if view.direct {
+                // First, so a narrow screen or a long language never cuts it off.
+                format!("\u{f023}  {} · {line}", i18n::tr("call_direct"))
+            } else {
+                format!("\u{f023}  {line}")
+            }
+        }
+    }
+}
+
+/// The buttons may slide away only when there is a live picture to look at.
+fn buttons_may_hide(view: &CallView) -> bool {
+    view.phase == CallPhase::Connected && view.video && !view.quiet
+}
+
+impl App {
+    fn stage<R>(&self, cx: &mut Cx, run: impl FnOnce(&mut CallStage, &mut Cx) -> R) -> Option<R> {
+        let widget = self.ui.widget(cx, ids!(call_stage));
+        let mut stage = widget.borrow_mut::<CallStage>()?;
+        Some(run(&mut stage, cx))
+    }
+
+    /// The screen under the call.
+    fn base_screen(&self) -> &'static str {
+        if self.session.is_none() || self.ui_locked {
+            "identity"
+        } else if self.page.is_empty() {
+            "hub"
+        } else {
+            "sheet"
+        }
+    }
+
+    /// A finger here moves a call picture (see `edge_swipe_pointer`).
+    pub(crate) fn call_holds_pointer(&self, cx: &mut Cx, abs: DVec2) -> bool {
+        self.call_open && self.stage(cx, |stage, cx| stage.holds(cx, abs)) == Some(true)
+    }
+
+    /// The call covers the app (it is open and not shrunk).
+    pub(crate) fn call_covers_app(&self) -> bool {
+        self.call_open && !self.call.small
+    }
+
+    /// Draw the newest camera pictures of a call.
+    pub(crate) fn refresh_pictures(&mut self, cx: &mut Cx) {
+        if !self.call_open {
+            return;
+        }
+        let (local, remote) = host::call_pictures();
+        let mut first = false;
+        self.stage(cx, |stage, cx| {
+            for (side, frame) in [(Side::Me, local), (Side::Them, remote)] {
+                if let Some(frame) = frame {
+                    first |= !stage.has_picture(side);
+                    stage.show(cx, side, &frame);
+                }
+            }
+        });
+        if first {
+            self.paint_call(cx);
+        }
+    }
+
+    /// Shrink the call to a small window over the app.
+    pub(crate) fn shrink_call(&mut self, cx: &mut Cx) {
+        if !self.call_open || self.call.small || self.call.view.phase == CallPhase::Incoming {
+            return;
+        }
+        self.set_whole_screen(cx, false);
+        self.call.small = true;
+        let base = self.base_screen();
+        self.set_screen(cx, base);
+        self.paint_call(cx);
+    }
+
+    /// Back from the small window to the call screen.
+    pub(crate) fn open_call(&mut self, cx: &mut Cx) {
+        if !self.call_open {
+            return;
+        }
+        self.call.small = false;
+        Self::close_keyboard(cx);
+        self.show_call_buttons(cx);
+        self.set_screen(cx, "call");
+        self.paint_call(cx);
+    }
+
+    /// Show the buttons, and hide them again when they are not used.
+    fn show_call_buttons(&mut self, cx: &mut Cx) {
+        self.call.hide_at = Some(Instant::now() + BUTTONS_STAY);
+        self.set_buttons_away(cx, false);
+    }
+
+    fn set_buttons_away(&mut self, cx: &mut Cx, away: bool) {
+        if self.call.buttons_away == away {
+            return;
+        }
+        self.call.buttons_away = away;
+        self.call.slide_at = cx.seconds_since_app_start();
+        self.call.slide_frame = cx.new_next_frame();
+        // On a phone the system bars leave with the buttons. A desktop window changes only
+        // when asked to, with its own button.
+        if cfg!(target_os = "android") {
+            self.set_whole_screen(cx, away);
+        }
+    }
+
+    fn set_whole_screen(&mut self, cx: &mut Cx, on: bool) {
+        if self.call.whole_screen == on {
+            return;
+        }
+        self.call.whole_screen = on;
+        let window = self.ui.window(cx, ids!(main_window));
+        // Windows and macOS know this as maximize; the others have a state of its own.
+        if cfg!(any(target_os = "windows", target_os = "macos")) {
+            window.set_chromeless_when_maximized(cx, on);
+            if on {
+                window.maximize(cx);
+            } else {
+                window.restore(cx);
+            }
+        } else if on {
+            window.fullscreen(cx);
+        } else {
+            window.disable_fullscreen(cx);
+        }
+    }
+
+    /// Move the bars one frame along (`Event::NextFrame`).
+    pub(crate) fn slide_call_bars(&mut self, cx: &mut Cx, event: &Event) {
+        if self.call.slide_frame.is_event(event).is_none() {
+            return;
+        }
+        let now = cx.seconds_since_app_start();
+        let step = ((now - self.call.slide_at) / SLIDE_SECS).clamp(0.0, 1.0);
+        self.call.slide_at = now;
+        let end = if self.call.buttons_away { 0.0 } else { 1.0 };
+        let shown = self.call.bars_shown;
+        self.call.bars_shown = if end > shown { (shown + step).min(end) } else { (shown - step).max(end) };
+        if self.call.bars_shown != end {
+            self.call.slide_frame = cx.new_next_frame();
+        }
+        self.place_call_bars(cx);
+    }
+
+    fn place_call_bars(&mut self, cx: &mut Cx) {
+        let shown = self.call.bars_shown;
+        let eased = shown * shown * (3.0 - 2.0 * shown);
+        let mut bars = dvec2(0.0, 0.0);
+        for (id, top) in [(ids!(call_top), true), (ids!(call_bottom), false)] {
+            let widget = self.ui.widget(cx, id);
+            let height = widget.area().rect(cx).size.y;
+            if let Some(mut view) = widget.borrow_mut::<View>() {
+                let away = -height * (1.0 - eased);
+                if top {
+                    bars.x = height;
+                    view.walk.margin.top = away;
+                } else {
+                    bars.y = height;
+                    view.walk.margin.bottom = away;
+                }
+            }
+        }
+        self.ui.widget(cx, ids!(call_bars)).redraw(cx);
+        self.stage(cx, |stage, cx| stage.set_bars(cx, bars, eased));
+    }
+
+    /// An error on the call screen; it leaves by itself.
+    fn show_call_error(&mut self, cx: &mut Cx, msg: String) {
+        self.call.error = Some((msg, Instant::now() + ERROR_STAYS));
+        self.show_call_buttons(cx);
+        self.paint_call(cx);
+    }
+
+    /// Everything on the call screen that follows the call: words, buttons, who has a picture.
+    fn paint_call(&mut self, cx: &mut Cx) {
+        let view = self.call.view.clone();
+        let incoming = view.phase == CallPhase::Incoming;
+        let connected = view.phase == CallPhase::Connected;
+        let banner = host::call_banner();
+        let secs = self.call.answered.map_or(0, |t| t.elapsed().as_secs());
+        let connecting = banner.starts_with("Connecting").then_some(banner.as_str());
+        let line = call_state_text(&view, connecting, secs);
+        let note = if connected && connecting.is_none() { call_clock(secs) } else { "\u{f095}".into() };
+        let error = self.call.error.as_ref().map(|(msg, _)| i18n::shown_error(msg));
+        let name = host::call_peer_label();
+        let initial = call_avatar_initial(&name);
+
+        // While it rings, our own picture is the only one there can be.
+        let own = self.stage(cx, |stage, _| stage.has_picture(Side::Me)) == Some(true);
+        let video = view.video && (connected || own);
+        let camera = [view.remote_video_on && connected, view.camera_on];
+        let (equal, filled) = self.stage(cx, |stage, cx| {
+            stage.set_call(cx, video, !connected, camera, &initial);
+            stage.set_mirror(cx, view.mirror_own);
+            stage.set_note(cx, &note);
+            (stage.is_equal(), stage.is_filled())
+        }).unwrap_or_default();
+        if self.call.small {
+            return;
+        }
+        for (id, text) in [
+            (ids!(call_initial), &initial),
+            (ids!(call_peer_name), &name),
+            (ids!(call_state_line), &line),
+        ] {
+            let label = self.ui.label(cx, id);
+            if label.text() != *text {
+                label.set_text(cx, text);
+            }
+        }
+        if let Some(error) = &error {
+            self.ui.label(cx, ids!(call_error_line)).set_text(cx, error);
+        }
+        let desktop = !cfg!(target_os = "android");
+        for (id, shown) in [
+            (ids!(call_error_line), error.is_some()),
+            (ids!(call_state_line), error.is_none()),
+            (ids!(call_peer_block), !video),
+            (ids!(call_shrink_button), !incoming),
+            (ids!(call_layout_button), video && connected),
+            (ids!(call_full_button), video && (desktop || filled.is_some())),
+            (ids!(flip_camera_button), video && !desktop && view.camera_on),
+            (ids!(accept_call_button), incoming),
+            (ids!(mute_button), !incoming),
+            (ids!(camera_button), !incoming),
+            (ids!(speaker_button), !incoming),
+        ] {
+            let widget = self.ui.widget(cx, id);
+            if widget.visible() != shown {
+                widget.set_visible(cx, shown);
+            }
+        }
+        // The other arrangement: two halves, or one big and one small.
+        let sign = if equal { "\u{f2d2}" } else { "\u{f0db}" };
+        let layout = self.ui.button(cx, ids!(call_layout_button));
+        if layout.text() != sign {
+            layout.set_text(cx, sign);
+        }
+        // On the desktop it is about the window, on a phone or tablet about the big picture.
+        let full = if desktop { self.call.whole_screen } else { filled == Some(true) };
+        let sign = if full { "\u{f066}" } else { "\u{f065}" };
+        let button = self.ui.button(cx, ids!(call_full_button));
+        if button.text() != sign {
+            button.set_text(cx, sign);
+        }
+        let camera_on = view.video && view.camera_on;
+        let buttons = [
+            (ids!(mute_button), if self.mic_muted { ("\u{f131}", "unmute") } else { ("\u{f130}", "mute") }, self.mic_muted),
+            (ids!(camera_button), if camera_on { ("\u{f03d}", "camera_on") } else { ("\u{f4e2}", "camera_off") }, view.video && !camera_on),
+            (ids!(speaker_button), if self.speaker_on { ("\u{f028}", "speaker") } else { ("\u{f6a9}", "speaker_off") }, !self.speaker_on),
+            (ids!(end_call_button), ("\u{f3dd}", if incoming { "decline" } else { "end_call" }), false),
+            (ids!(accept_call_button), (if view.video { "\u{f03d}" } else { "\u{f095}" }, "accept"), false),
+        ];
+        for (id, (sign, word), on) in buttons {
+            self.ui.call_button(cx, id).set(cx, sign, &i18n::tr(word), on);
+        }
+    }
+
+    /// Runs with every UI poll during a call: the clock, a camera the other side switched, and
+    /// the time to hide the buttons.
+    pub(crate) fn tick_call(&mut self, cx: &mut Cx) {
+        if !self.call_open {
+            return;
+        }
+        self.read_call();
+        let now = Instant::now();
+        if self.call.error.as_ref().is_some_and(|(_, until)| now >= *until) {
+            self.call.error = None;
+        }
+        if !self.call.small {
+            if !buttons_may_hide(&self.call.view) || self.call.error.is_some() {
+                self.show_call_buttons(cx);
+            } else if self.call.hide_at.is_some_and(|at| now >= at) {
+                self.set_buttons_away(cx, true);
+            }
+            // The bars' height follows the window and the words in them.
+            self.place_call_bars(cx);
+        }
+        self.paint_call(cx);
+    }
+
+    fn read_call(&mut self) {
+        let was = self.call.view.phase;
+        self.call.view = host::call_view();
+        if self.call.view.phase == CallPhase::Connected && self.call.answered.is_none() {
+            // Seen from the start: the clock starts now. Found already running (the app was
+            // reopened): go by when its sound started.
+            let age = if was == CallPhase::None && self.call.view.started_at_ms > 0 {
+                let now = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map_or(0, |d| d.as_millis() as i64);
+                (now - self.call.view.started_at_ms).max(0) as u64
+            } else {
+                0
+            };
+            let now = Instant::now();
+            self.call.answered = Some(now.checked_sub(Duration::from_millis(age)).unwrap_or(now));
+        }
+    }
+
+    pub(crate) fn refresh_call_line(&mut self, cx: &mut Cx) {
+        let call = host::call_banner();
+        host::note_call_banner(&call);
+        let calling = !call.is_empty();
+        if let Some(qw) = host::take_delivery_quota_warning() {
+            self.delivery_hint = qw;
+        } else {
+            self.delivery_hint = host::delivery_offline_hint().unwrap_or_default();
+        }
+        self.paint_chat_status_line(cx, &call);
+        // One call can follow another between two looks: it must not inherit the first one's state.
+        let id = if calling { host::call_view().call_id } else { String::new() };
+        let next = calling && self.call_open && id != self.call.view.call_id;
+        if calling && (!self.call_open || next) {
+            self.set_whole_screen(cx, false);
+            self.call = CallScreen { bars_shown: 1.0, ..CallScreen::default() };
+            self.mic_muted = false;
+            self.stage(cx, |stage, cx| stage.reset(cx));
+            self.call_open = true;
+            self.read_call();
+            self.open_call(cx);
+            return;
+        }
+        if calling {
+            self.read_call();
+            self.paint_call(cx);
+            return;
+        }
+        if !self.call_open && !needs_call_shell_reconcile(calling, self.call_view_visible) {
+            return;
+        }
+        let covered = !self.call.small;
+        self.set_whole_screen(cx, false);
+        self.call_open = false;
+        self.call = CallScreen::default();
+        if covered {
+            let base = self.base_screen();
+            self.set_screen(cx, base);
+        } else {
+            // The app below stays as it is; only the small window goes.
+            self.show_call_layer(cx, false);
+        }
+    }
+
+    /// Show the call over whichever screen is set, whole or small.
+    pub(crate) fn show_call_layer(&mut self, cx: &mut Cx, whole: bool) {
+        let small = self.call_open && !whole;
+        self.call_view_visible = whole;
+        self.ui.widget(cx, ids!(call_view)).set_visible(cx, whole || small);
+        self.ui.widget(cx, ids!(call_front)).set_visible(cx, whole);
+        self.stage(cx, |stage, cx| stage.set_small(cx, small));
+    }
+
+    /// Dial the open chat, or go back to the call that is on.
+    pub(crate) fn dial(&mut self, cx: &mut Cx, video: bool) {
+        let peer = self.open_peer.clone();
+        if peer.is_empty() {
+            self.show_chat_error(cx, "Select a chat first".into());
+            return;
+        }
+        if self.call_open {
+            self.open_call(cx);
+            return;
+        }
+        let dialed = if video {
+            host::start_video_call(&peer)
+        } else {
+            host::start_voice_call(&peer)
+        };
+        match dialed {
+            // Open the call screen now, not at a later poll.
+            Ok(_) => self.refresh_call_line(cx),
+            Err(e) => self.show_chat_error(cx, e),
+        }
+    }
+
+    pub(crate) fn handle_call_actions(&mut self, cx: &mut Cx, actions: &Actions) {
+        if !self.call_open {
+            return;
+        }
+        let stage = self.ui.widget(cx, ids!(call_stage)).widget_uid();
+        for action in actions.filter_widget_actions(stage) {
+            match action.cast::<CallStageAction>() {
+                CallStageAction::None => {}
+                CallStageAction::Tapped => {
+                    if self.call.buttons_away || !buttons_may_hide(&self.call.view) {
+                        self.show_call_buttons(cx);
+                    } else {
+                        self.set_buttons_away(cx, true);
+                    }
+                }
+                CallStageAction::Used => {
+                    self.show_call_buttons(cx);
+                    self.paint_call(cx);
+                }
+                CallStageAction::PulledDown => self.shrink_call(cx),
+                CallStageAction::Opened => self.open_call(cx),
+            }
+        }
+        if self.call.small {
+            return;
+        }
+        if self.ui.button(cx, ids!(call_shrink_button)).clicked(actions) {
+            self.shrink_call(cx);
+            return;
+        }
+        if self.ui.button(cx, ids!(call_layout_button)).clicked(actions) {
+            self.stage(cx, |stage, cx| stage.toggle_equal(cx));
+            self.show_call_buttons(cx);
+            self.paint_call(cx);
+        }
+        if self.ui.button(cx, ids!(call_full_button)).clicked(actions) {
+            if cfg!(target_os = "android") {
+                // The app has the whole device already: here it is about the picture.
+                self.stage(cx, |stage, cx| stage.toggle_fill(cx));
+            } else {
+                let on = !self.call.whole_screen;
+                self.set_whole_screen(cx, on);
+            }
+            self.show_call_buttons(cx);
+            self.paint_call(cx);
+        }
+        if self.ui.button(cx, ids!(flip_camera_button)).clicked(actions) {
+            let done = host::flip_call_camera();
+            self.after_call_button(cx, done);
+        }
+        if self.ui.call_button(cx, ids!(mute_button)).clicked(actions) {
+            let muted = !self.mic_muted;
+            let done = host::set_mic_muted(muted).map(|()| self.mic_muted = muted);
+            self.after_call_button(cx, done);
+        }
+        if self.ui.call_button(cx, ids!(speaker_button)).clicked(actions) {
+            let on = !self.speaker_on;
+            let done = host::set_speaker(on).map(|()| self.speaker_on = on);
+            self.after_call_button(cx, done);
+        }
+        if self.ui.call_button(cx, ids!(camera_button)).clicked(actions) {
+            let view = &self.call.view;
+            let done = if view.video && view.camera_on {
+                host::set_call_camera_enabled(false)
+            } else {
+                // Also what turns a voice call into a video call.
+                host::add_call_video()
+            };
+            self.after_call_button(cx, done);
+        }
+        if self.ui.call_button(cx, ids!(accept_call_button)).clicked(actions) {
+            self.call.accepted = Some(Instant::now());
+            let done = host::accept_incoming_call();
+            self.after_call_button(cx, done);
+            self.refresh_call_line(cx);
+        }
+        let settled = self.call.accepted.is_none_or(|at| at.elapsed() >= ACCEPT_SETTLES);
+        if settled && self.ui.call_button(cx, ids!(end_call_button)).clicked(actions) {
+            if let Err(e) = host::end_call() {
+                self.show_chat_error(cx, e);
+            }
+            self.refresh_call_line(cx);
+        }
+    }
+
+    fn after_call_button(&mut self, cx: &mut Cx, done: Result<(), String>) {
+        self.read_call();
+        match done {
+            Ok(()) => {
+                self.show_call_buttons(cx);
+                self.paint_call(cx);
+            }
+            Err(e) => self.show_call_error(cx, e),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn clock_reads_like_a_phone() {
+        assert_eq!(call_clock(0), "0:00");
+        assert_eq!(call_clock(75), "1:15");
+        assert_eq!(call_clock(3_725), "1:02:05");
+    }
+
+    #[test]
+    fn both_devices_name_the_call_alike() {
+        let line = |video, camera_on, remote_video_on| {
+            let phase = CallPhase::Connected;
+            call_state_text(&CallView { phase, video, camera_on, remote_video_on, ..CallView::default() }, None, 5)
+        };
+        // One camera on, seen from its owner and from the other side.
+        assert_eq!(line(true, true, false), line(true, false, true));
+        // Both off: one device may still hold the video session open.
+        assert_eq!(line(true, false, false), line(false, false, false));
+        assert_ne!(line(true, true, false), line(false, false, false));
+    }
+
+    #[test]
+    fn direct_comes_first_where_it_cannot_be_cut_off() {
+        let view = CallView {
+            phase: CallPhase::Connected,
+            video: true,
+            direct: true,
+            ..CallView::default()
+        };
+        let direct = i18n::tr("call_direct");
+        let line = call_state_text(&view, None, 5);
+        assert!(line.trim_start_matches('\u{f023}').trim_start().starts_with(&direct), "{line}");
+        let view = CallView { direct: false, ..view };
+        assert!(!call_state_text(&view, None, 5).contains(&direct));
+    }
+
+    #[test]
+    fn buttons_stay_while_ringing_and_on_a_voice_call() {
+        let mut view = CallView { phase: CallPhase::Outgoing, video: true, ..CallView::default() };
+        assert!(!buttons_may_hide(&view));
+        view.phase = CallPhase::Connected;
+        assert!(buttons_may_hide(&view));
+        view.quiet = true;
+        assert!(!buttons_may_hide(&view), "the line that says it is reconnecting stays in sight");
+        view.quiet = false;
+        view.video = false;
+        assert!(!buttons_may_hide(&view));
+    }
+}

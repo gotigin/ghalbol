@@ -73,6 +73,7 @@ change	Byt lösenord
 save_status	Spara status
 speaker	Högtalare
 speaker_off	Högtalare av
+call_direct	Direkt
 must_save	Spara säkerhetskopian innan du fortsätter.
 enter_password	Ange först applösenordet för den här säkerhetskopian.
 choose_file	Välj en säkerhetskopia av nyckellagret.

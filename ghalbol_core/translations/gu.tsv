@@ -69,6 +69,7 @@ change	પાસવર્ડ બદલો
 save_status	સ્ટેટસ સાચવો
 speaker	સ્પીકર
 speaker_off	સ્પીકર બંધ
+call_direct	સીધું
 must_save	આગળ વધતા પહેલાં બૅકઅપ સાચવો.
 enter_password	પહેલાં આ બૅકઅપનો ઍપ પાસવર્ડ લખો.
 choose_file	કીસ્ટોર બૅકઅપ ફાઇલ પસંદ કરો.

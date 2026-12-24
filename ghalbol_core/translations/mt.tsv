@@ -73,6 +73,7 @@ change	Ibdel il-password
 save_status	Salva l-istatus
 speaker	Spiker
 speaker_off	Spiker mitfi
+call_direct	Dirett
 must_save	Salva l-backup qabel tkompli.
 enter_password	L-ewwel daħħal il-password tal-app għal dan il-backup.
 choose_file	Agħżel fajl tal-backup tal-maħżen taċ-ċwievet.
