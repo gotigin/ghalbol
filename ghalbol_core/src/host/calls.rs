@@ -340,6 +340,67 @@ pub fn call_back_nav() -> CallBackNav {
     CallBackNav::None
 }
 
+/// Where a call stands, for the call screen.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum CallPhase {
+    #[default]
+    None,
+    /// Someone is calling us.
+    Incoming,
+    /// We are calling and they have not answered.
+    Outgoing,
+    Connected,
+}
+
+/// One look at the current call: what the call screen draws from.
+#[derive(Clone, Debug, Default)]
+pub struct CallView {
+    pub phase: CallPhase,
+    pub call_id: String,
+    pub video: bool,
+    pub camera_on: bool,
+    pub remote_video_on: bool,
+    /// Media goes straight to the other device, not through the bridge.
+    pub direct: bool,
+    /// Our own picture is from the camera that faces us: it is shown as in a mirror.
+    pub mirror_own: bool,
+    /// Wall-clock ms when media first started (while dialing, before the answer).
+    pub started_at_ms: i64,
+}
+
+pub fn call_view() -> CallView {
+    let status = p2p_runtime::p2p_call_status(&json!({}));
+    let flag = |key: &str| status.get(key).and_then(|v| v.as_bool()) == Some(true);
+    let phase = match status.get("phase").and_then(|v| v.as_str()) {
+        Some("incoming_ringing") => CallPhase::Incoming,
+        Some("outgoing_ringing") => CallPhase::Outgoing,
+        Some("connected") => CallPhase::Connected,
+        _ => return CallView::default(),
+    };
+    let call_id = status.get("call_id").and_then(|v| v.as_str()).unwrap_or("").to_string();
+    CallView {
+        phase,
+        video: call_shows_video_from(&status),
+        camera_on: flag("camera_on"),
+        remote_video_on: flag("remote_video_on"),
+        direct: crate::call_direct::is_direct(&call_id),
+        #[cfg(target_os = "android")]
+        mirror_own: crate::call_video::front_camera(),
+        #[cfg(not(target_os = "android"))]
+        mirror_own: true,
+        started_at_ms: crate::p2p::call_active::snapshot()
+            .filter(|s| s.call_id == call_id)
+            .map_or(0, |s| s.started_at_ms),
+        call_id,
+    }
+}
+
+/// Turn the camera on in a voice call: it becomes a video call.
+pub fn add_call_video() -> Result<(), String> {
+    let (_, peer) = current_call()?;
+    start_video_call(&peer).map(|_| ())
+}
+
 /// Flip the in-call camera (front ↔ back on Android; no-op elsewhere when unsupported).
 pub fn flip_call_camera() -> Result<(), String> {
     #[cfg(target_os = "android")]

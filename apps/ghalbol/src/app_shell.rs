@@ -1,6 +1,6 @@
 //! App methods (Makepad shell).
 use makepad_widgets::*;
-use makepad_widgets::makepad_platform::event::{ScrollEvent, ScrollPhase, TouchState};
+use makepad_widgets::makepad_platform::event::TouchState;
 use ghalbol_core::host::{self};
 use crate::App;
 use crate::chat_helpers::*;
@@ -12,23 +12,6 @@ use std::time::{Duration, Instant};
 
 /// Visit-root double-Back-to-exit window (identity unlock + hub root).
 const EXIT_BACK_SECS: u64 = 10;
-
-/// Height under the call buttons left to the scroll bar (`HScroll` bottom padding).
-const CALL_STRIP_BAR_BAND: f64 = 20.0;
-/// Finger travel before a press on a call button becomes a drag of the strip.
-const CALL_STRIP_DRAG_START: f64 = 8.0;
-
-/// A touch that began on the call controls (see [`App::call_strip_pan`]).
-pub(crate) struct CallStripTouch {
-    uid: u64,
-    start: DVec2,
-    last_x: f64,
-    panning: bool,
-}
-
-fn is_sideways_drag(travel: DVec2) -> bool {
-    travel.x.abs() >= CALL_STRIP_DRAG_START && travel.x.abs() > travel.y.abs()
-}
 
 fn exit_back_armed_at() -> &'static std::sync::Mutex<Option<Instant>> {
     static SLOT: OnceLock<std::sync::Mutex<Option<Instant>>> = OnceLock::new();
@@ -180,8 +163,11 @@ impl App {
         self.ui.widget(cx, ids!(identity_view)).set_visible(cx, screen == "identity");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, screen == "hub");
         self.ui.widget(cx, ids!(sheet_view)).set_visible(cx, screen == "sheet");
-        self.ui.widget(cx, ids!(call_view)).set_visible(cx, screen == "call");
-        self.call_view_visible = screen == "call";
+        // Any other screen opened during a call has the call as a small window over it.
+        if screen != "call" && self.call_open {
+            self.call.small = true;
+        }
+        self.show_call_layer(cx, screen == "call");
         if screen == "hub" {
             self.set_hub_tab(cx, self.hub_tab);
         }
@@ -331,9 +317,12 @@ impl App {
     /// signalling and the forced first-time backup sheet. UI lock is dismissed as one step
     /// (not a hub history entry). Otherwise: `go_back` + apply. At root, `allow_quit` exits.
     pub(crate) fn navigate_back(&mut self, cx: &mut Cx, allow_quit: bool) -> bool {
-        if self.call_open {
+        if self.call_covers_app() {
             match host::call_back_nav() {
-                host::CallBackNav::Block => return true,
+                host::CallBackNav::Block => {
+                    self.shrink_call(cx);
+                    return true;
+                }
                 host::CallBackNav::End => {
                     clear_exit_back_arm();
                     let _ = host::end_call();
@@ -375,6 +364,10 @@ impl App {
             }
         }
         if allow_quit {
+            // Leaving would end the call that is still on in the small window.
+            if self.call_open {
+                return true;
+            }
             match note_exit_back_press(cx) {
                 Ok(true) => {
                     let msg = i18n::phrase(&self.lang, "press_back_again_exit");
@@ -403,7 +396,7 @@ impl App {
 
     /// Mouse forward / Alt+Right / browser-style forward through hub history.
     pub(crate) fn navigate_forward(&mut self, cx: &mut Cx) -> bool {
-        if self.call_open || self.ui_locked || self.needs_backup {
+        if self.call_covers_app() || self.ui_locked || self.needs_backup {
             return false;
         }
         if self.session.is_none() {
@@ -414,79 +407,6 @@ impl App {
             return true;
         }
         false
-    }
-
-    /// Drag the call controls by touch even when the finger lands on a button.
-    ///
-    /// A Makepad scroll view only pans when *it* captures the touch, and the call buttons fill
-    /// the strip, so they capture it first. Once a touch that began on the strip moves sideways
-    /// past the threshold, the press is cancelled (so the drag cannot also mute or hang up) and
-    /// the rest of the touch scrolls the strip. Returns the event to dispatch in place of
-    /// `event`, or `None` to dispatch `event` unchanged.
-    pub(crate) fn call_strip_pan(&mut self, cx: &mut Cx, event: &Event) -> Option<Event> {
-        let Event::TouchUpdate(e) = event else {
-            return None;
-        };
-        if !self.call_open {
-            self.call_strip_touch = None;
-            return None;
-        }
-        let strip = self.ui.widget(cx, ids!(call_actions));
-        for t in &e.touches {
-            if matches!(t.state, TouchState::Start) && self.call_strip_touch.is_none() {
-                let mut rect = strip.area().clipped_rect(cx);
-                // The band under the buttons holds the scroll bar, which drags natively.
-                rect.size.y -= CALL_STRIP_BAR_BAND;
-                if rect.contains(t.abs) {
-                    self.call_strip_touch = Some(CallStripTouch {
-                        uid: t.uid,
-                        start: t.abs,
-                        last_x: t.abs.x,
-                        panning: false,
-                    });
-                }
-            }
-        }
-        let touch = self.call_strip_touch.as_mut()?;
-        let index = e.touches.iter().position(|t| t.uid == touch.uid)?;
-        let point = &e.touches[index];
-        let ended = matches!(point.state, TouchState::Stop);
-        let mut out = e.clone();
-        if touch.panning {
-            // The strip owns this touch now; the widgets already saw it end.
-            out.touches.remove(index);
-        } else {
-            // A press that began beside the buttons is panned by the scroll view itself.
-            let native = cx.fingers.touch_capture_area(touch.uid) == Some(strip.area());
-            if ended || native || !is_sideways_drag(point.abs - touch.start) {
-                if ended {
-                    self.call_strip_touch = None;
-                }
-                return None;
-            }
-            touch.panning = true;
-            // End the press off the button so it resets without a click. Same x: an edge
-            // swipe that began here must not read it as back / forward.
-            out.touches[index].state = TouchState::Stop;
-            out.touches[index].abs = dvec2(touch.start.x, -10_000.0);
-        }
-        let scroll = Event::Scroll(ScrollEvent {
-            window_id: e.window_id,
-            scroll: dvec2(touch.last_x - point.abs.x, 0.0),
-            abs: touch.start,
-            modifiers: e.modifiers,
-            handled_x: Default::default(),
-            handled_y: Default::default(),
-            is_mouse: false,
-            time: e.time,
-            phase: ScrollPhase::None,
-        });
-        touch.last_x = point.abs.x;
-        if ended {
-            self.call_strip_touch = None;
-        }
-        strip.handle_event(cx, &scroll, &mut Scope::empty());
-        Some(Event::TouchUpdate(out))
     }
 
     /// Left-edge swipe → back, right-edge → forward (64css edge, 56px travel).
@@ -519,8 +439,11 @@ impl App {
         };
         match event {
             Event::MouseDown(e) if e.button.is_primary() => {
+                let held = self.call_holds_pointer(cx, e.abs);
                 let mut o = lock_mx(mouse);
-                if e.abs.x < 64.0 {
+                if held {
+                    *o = None;
+                } else if e.abs.x < 64.0 {
                     *o = Some((e.abs, Edge::Back));
                 } else if e.abs.x > width - 64.0 {
                     *o = Some((e.abs, Edge::Forward));
@@ -543,6 +466,9 @@ impl App {
                 for t in &e.touches {
                     match t.state {
                         TouchState::Start => {
+                            if self.call_holds_pointer(cx, t.abs) {
+                                continue;
+                            }
                             if t.abs.x < 64.0 {
                                 *o = Some((t.uid, t.abs, Edge::Back));
                             } else if t.abs.x > width - 64.0 {
@@ -1262,7 +1188,7 @@ impl App {
                         .image(cx, ids!(scan_preview))
                         .load_png_from_data(cx, &png);
                 }
-                let msg = match host::start_qr_scan() {
+                let msg = match self.start_qr_scan() {
                     Ok(()) => i18n::tr("msg_point_camera"),
                     Err(e) => i18n::shown_error(&e),
                 };
@@ -1527,7 +1453,6 @@ impl App {
             mod.state.call_line = #(line)
             mod.state.call_line_is_error = #(err_flag)
             ui.chat_log.render()
-            ui.call_copy.render()
         });
     }
 

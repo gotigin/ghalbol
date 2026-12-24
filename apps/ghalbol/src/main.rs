@@ -10,18 +10,21 @@ pub use makepad_widgets;
 mod i18n;
 mod splash_faces;
 mod splash_ui;
-mod call_picture;
+mod call_button;
+mod call_stage;
 mod chat_helpers;
 mod hub_history;
 mod env_load;
 mod bg_jobs;
 mod app_actions;
+mod app_call;
 mod app_chat;
 mod app_shell;
 
 use makepad_widgets::*;
 
 use ghalbol_core::host::{self, UnlockedSession};
+use app_call::CallScreen;
 use hub_history::*;
 use env_load::*;
 
@@ -115,12 +118,9 @@ pub struct App {
     #[rust]
     speaker_on: bool,
     #[rust]
-    camera_on: bool,
-    #[rust]
     call_open: bool,
-    /// Touch that may be dragging the call controls.
     #[rust]
-    call_strip_touch: Option<crate::app_shell::CallStripTouch>,
+    call: CallScreen,
     /// Mirrors whether `call_view` is the active shell (for stale-call recovery).
     #[rust]
     call_view_visible: bool,
@@ -202,8 +202,10 @@ pub struct App {
 impl AppMain for App {
     fn script_mod(vm: &mut ScriptVm) -> ScriptValue {
         crate::makepad_widgets::script_mod(vm);
+        // Before the faces: they give these widgets the app's fonts too.
+        crate::call_stage::script_mod(vm);
+        crate::call_button::script_mod(vm);
         crate::splash_faces::script_mod(vm);
-        crate::call_picture::script_mod(vm);
         // Before the first namespace read: `GHALBOL_APP_ID` picks the data directory.
         load_env_once();
         if !vm.is_reload() {
@@ -267,7 +269,6 @@ impl AppMain for App {
             self.algorithm = "secp256k1".into();
             self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);
             self.speaker_on = true;
-            self.camera_on = true;
             self.roster_ver = u64::MAX;
             #[cfg(target_os = "android")]
             {
@@ -326,7 +327,10 @@ impl AppMain for App {
                     self.release_composer_key_focus(cx);
                 }
             }
-            Event::NextFrame(_) => self.apply_chat_pin_frame(cx),
+            Event::NextFrame(_) => {
+                self.apply_chat_pin_frame(cx);
+                self.slide_call_bars(cx, event);
+            }
             Event::MouseDown(mouse) if mouse.button.is_back() => {
                 if self.navigate_back(cx, true) {
                     return;
@@ -357,8 +361,6 @@ impl AppMain for App {
             }
             _ => {}
         }
-        let panned = self.call_strip_pan(cx, event);
-        let event = panned.as_ref().unwrap_or(event);
         // Edge swipe: left → back, right → forward (Android + desktop).
         if self.edge_swipe_pointer(cx, event) {
             return;

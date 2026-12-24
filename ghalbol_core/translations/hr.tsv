@@ -73,6 +73,7 @@ change	Promijeni lozinku
 save_status	Spremi status
 speaker	Zvučnik
 speaker_off	Zvučnik isključen
+call_direct	Izravno
 must_save	Prije nastavka spremite sigurnosnu kopiju.
 enter_password	Najprije unesite lozinku aplikacije za ovu kopiju.
 choose_file	Odaberite datoteku sigurnosne kopije spremišta ključeva.

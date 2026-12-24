@@ -87,6 +87,10 @@ script_mod! {
     mod.widgets.Label.draw_text.text_style.font_family = WorldFonts
     mod.widgets.Button.draw_text.text_style.font_family = WorldFonts
     mod.widgets.TextInput.draw_text.text_style.font_family = WorldFonts
+    mod.widgets.CallButton.draw_sign.text_style.font_family = WorldFonts
+    mod.widgets.CallButton.draw_word.text_style.font_family = WorldFonts
+    mod.widgets.CallStage.draw_mark.text_style.font_family = WorldFonts
+    mod.widgets.CallStage.draw_note.text_style.font_family = WorldFonts
 
     // Intent → face (same job → same look). Quiet/Go/Stop keep legacy names as
     // aliases for secondary / submit-primary / destroy so call sites stay stable.
@@ -262,6 +266,19 @@ script_mod! {
         draw_bg.border_radius: 22.0
         draw_text.text_style.font_size: 18
         draw_text.text_style.font_family: WorldFonts
+    }
+    // Tool on the dark call screen.
+    let CallTool = IconBtn{
+        draw_bg.border_size: 0.0
+        draw_bg.color: #FFFFFF26
+        draw_bg.color_hover: #FFFFFF40
+        draw_bg.color_down: #FFFFFF66
+        draw_bg.color_focus: #FFFFFF26
+        draw_text.color: #FFFFFF
+        draw_text.color_hover: #FFFFFF
+        draw_text.color_down: #FFFFFF
+        draw_text.color_focus: #FFFFFF
+        draw_text.text_style.font_size: 15
     }
     // Read-only selectable body text — Makepad Label is not selectable.
     // Looks like a Label; drag to select / copy. Override draw_text.color as needed.
@@ -685,6 +702,7 @@ script_mod! {
     mod.widgets.Field = Field
     mod.widgets.IconBtn = IconBtn
     mod.widgets.IconGo = IconGo
+    mod.widgets.CallTool = CallTool
     mod.widgets.Selectable = Selectable
     mod.widgets.TextBubble = TextBubble
     mod.widgets.Panel = Panel

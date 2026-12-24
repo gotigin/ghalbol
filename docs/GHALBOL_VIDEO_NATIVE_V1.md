@@ -42,7 +42,7 @@ transport as native voice.
 | **Jitter / sync** | `call_media/jitter.rs` (20 ms audio frames) | **New frame-aware video jitter** (keyframe/delta aware) + A/V sync using `MediaFrame.ts` (already reserved, `mod.rs`). |
 | **Capture / render** | `nokhwa` on desktop; Camera2 on Android | Camera frames stay in Rust. The call screen shows I420 pictures from `host::call_pictures`. |
 | **Controls** | `host::start_video_call`, `host::end_call` | The UI does not pass pixel buffers. |
-| **Call UI** | `call_view` in `ghalbol_app` | Local preview and remote picture. |
+| **Call UI** | `call_view` in `ghalbol_app` | Local and remote picture, either one big (`CallStage`). |
 
 ---
 
@@ -222,7 +222,7 @@ parse remote → decide `_willUseNativeVideo`).
 
 ## Call screen
 
-`host::start_video_call` starts the camera and the video substream. `host::call_pictures` returns the local and remote pictures (I420) that changed. `host::end_call` stops both video and voice. The call banner is the truthful status line.
+`host::start_video_call` starts the camera and the video substream. `host::call_pictures` returns the local and remote pictures (I420) that changed. `host::end_call` stops both video and voice. `host::call_view` says what the call screen shows (phase, camera, remote video, direct path, start time). The gestures are in [MAKEPAD_UI.md](MAKEPAD_UI.md#call-screen).
 
 ---
 
@@ -298,7 +298,7 @@ tests.
 
 | Rule | Detail |
 |------|--------|
-| **Pictures** | In-memory frames. `host::call_pictures` returns a track only when it changed; the picture's arrival wakes the UI, which uploads the three I420 planes and converts them on the GPU (`CallPicture`). |
+| **Pictures** | In-memory frames. `host::call_pictures` returns a track only when it changed; the picture's arrival wakes the UI, which uploads the three I420 planes and converts them on the GPU (`CallStage`). |
 | **End** | `host::end_call` stops video and voice; Decline on an incoming ring sends `reject`, otherwise `hangup`. Quit and shutdown call it too. |
 
 **Current shipping reality:** native **voice** (`native_v2`) + **native video** (`native_v1`) when both peers negotiate the tags. Voice detail: [GHALBOL_CALL_NATIVE_V2.md](GHALBOL_CALL_NATIVE_V2.md).

@@ -69,6 +69,7 @@ change	Cambia password
 save_status	Salva stato
 speaker	Altoparlante
 speaker_off	Altoparlante spento
+call_direct	Diretta
 must_save	Salva il backup prima di continuare.
 enter_password	Inserisci prima la password dell'app per questo backup.
 choose_file	Scegli un file di backup dell'archivio chiavi.

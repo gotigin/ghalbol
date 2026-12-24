@@ -73,6 +73,7 @@ change	Parolayı değiştir
 save_status	Durumu kaydet
 speaker	Hoparlör
 speaker_off	Hoparlör kapalı
+call_direct	Doğrudan
 must_save	Devam etmeden önce yedeği kaydedin.
 enter_password	Önce bu yedeğin uygulama parolasını girin.
 choose_file	Bir anahtar deposu yedek dosyası seçin.

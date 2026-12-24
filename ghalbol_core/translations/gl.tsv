@@ -73,6 +73,7 @@ change	Cambiar contrasinal
 save_status	Gardar estado
 speaker	Altofalante
 speaker_off	Altofalante apagado
+call_direct	Directo
 must_save	Garda a copia antes de continuar.
 enter_password	Primeiro escribe o contrasinal da app desta copia.
 choose_file	Escolle un ficheiro de copia do almacén de chaves.

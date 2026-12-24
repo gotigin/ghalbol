@@ -69,6 +69,7 @@ change	Newid cyfrinair
 save_status	Cadw statws
 speaker	Seinydd
 speaker_off	Seinydd i ffwrdd
+call_direct	Uniongyrchol
 must_save	Cadwch y copi wrth gefn cyn parhau.
 enter_password	Rhowch gyfrinair yr ap ar gyfer y copi wrth gefn hwn yn gyntaf.
 choose_file	Dewiswch ffeil copi wrth gefn o'r storfa allweddi.

@@ -69,6 +69,7 @@ change	Vaihda salasana
 save_status	Tallenna tila
 speaker	Kaiutin
 speaker_off	Kaiutin pois
+call_direct	Suora
 must_save	Tallenna varmuuskopio ennen kuin jatkat.
 enter_password	Anna ensin tämän varmuuskopion sovellussalasana.
 choose_file	Valitse avainsäilön varmuuskopiotiedosto.

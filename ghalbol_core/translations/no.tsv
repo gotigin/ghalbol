@@ -73,6 +73,7 @@ change	Endre passord
 save_status	Lagre status
 speaker	Høyttaler
 speaker_off	Høyttaler av
+call_direct	Direkte
 must_save	Lagre sikkerhetskopien før du fortsetter.
 enter_password	Skriv først inn app-passordet for denne sikkerhetskopien.
 choose_file	Velg en sikkerhetskopi av nøkkellageret.

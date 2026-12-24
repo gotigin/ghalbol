@@ -73,6 +73,7 @@ change	Zmień hasło
 save_status	Zapisz status
 speaker	Głośnik
 speaker_off	Głośnik wył.
+call_direct	Bezpośrednio
 must_save	Zanim przejdziesz dalej, zapisz kopię zapasową.
 enter_password	Najpierw wpisz hasło aplikacji do tej kopii zapasowej.
 choose_file	Wybierz plik kopii zapasowej magazynu kluczy.

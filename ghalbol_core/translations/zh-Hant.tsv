@@ -73,6 +73,7 @@ change	變更密碼
 save_status	儲存狀態
 speaker	擴音
 speaker_off	關閉擴音
+call_direct	直連
 must_save	請先儲存備份再繼續。
 enter_password	請先輸入此備份的應用程式密碼。
 choose_file	請選擇金鑰庫備份檔案。

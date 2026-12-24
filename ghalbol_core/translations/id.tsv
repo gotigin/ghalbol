@@ -69,6 +69,7 @@ change	Ubah kata sandi
 save_status	Simpan status
 speaker	Speaker
 speaker_off	Speaker mati
+call_direct	Langsung
 must_save	Simpan cadangan sebelum melanjutkan.
 enter_password	Masukkan dulu kata sandi aplikasi untuk cadangan ini.
 choose_file	Pilih file cadangan keystore.
