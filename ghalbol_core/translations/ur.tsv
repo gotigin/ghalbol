@@ -395,3 +395,6 @@ report	شکایت کریں
 report_body	کیا ہوا، {email} پر لکھیں۔ آپ اس شخص کو بلاک بھی کر سکتے ہیں۔
 problem_nav	Ghal Bol میں مسئلہ پیش آیا — رپورٹ بھیجیں
 problem_body	رپورٹ بتاتی ہے کہ ایپ کہاں ناکام ہوئی۔ اس میں کوئی پیغام، نام یا کلید نہیں ہے۔
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol چالو ہے — آپ کو پیغامات اور کالیں مل سکتی ہیں

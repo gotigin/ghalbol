@@ -417,3 +417,6 @@ report	Tanga raporo
 report_body	Andikira {email} ibyabaye. Ushobora no guhagarika uyu muntu.
 problem_nav	Ghal Bol yagize ikibazo — ohereza raporo
 problem_body	Raporo ivuga aho porogaramu yananiriwe. Nta butumwa, amazina cyangwa imfunguzo birimo.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol irakora — ushobora kwakira ubutumwa n'amahamagara

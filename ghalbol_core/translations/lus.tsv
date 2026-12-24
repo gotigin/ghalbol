@@ -417,3 +417,6 @@ report	Hekna
 report_body	Thil thleng chu {email} hnenah ziak rawh. He mi hi i khap thei bawk.
 problem_nav	Ghal Bol-ah harsatna a awm — report thawn rawh
 problem_body	App-in khawiah nge a tlin loh tih report hian a sawi. Thuchah, hming emaw key a awm lo.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol a nung — thuchah leh call i dawng thei

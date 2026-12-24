@@ -417,3 +417,6 @@ report	Xela
 report_body	Bhalela u-{email} ngento eyenzekileyo. Ungambhloka nokumbhloka lo mntu.
 problem_nav	I-Ghal Bol ibe nengxaki — thumela ingxelo
 problem_body	Ingxelo ichaza apho usetyenziso lusilele khona. Akukho miyalezo, magama okanye zitshixo kuyo.
+
+# ——— Android: the notice of the background service ———
+notify_on	I-Ghal Bol ivuliwe — ungafumana imiyalezo neefowuni

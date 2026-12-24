@@ -395,3 +395,6 @@ report	Мэдээлэх
 report_body	Юу болсныг {email} хаяг руу бичнэ үү. Та энэ хүнийг блоклож бас болно.
 problem_nav	Ghal Bol-д асуудал гарсан — тайлан илгээх
 problem_body	Тайлан нь апп хаана алдаа гаргасныг хэлнэ. Дотор нь мессеж, нэр, түлхүүр байхгүй.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol асаалттай — та мессеж, дуудлага хүлээн авах боломжтой

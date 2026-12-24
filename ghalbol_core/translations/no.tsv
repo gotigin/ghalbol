@@ -417,3 +417,6 @@ report	Rapporter
 report_body	Skriv til {email} hva som skjedde. Du kan også blokkere personen.
 problem_nav	Ghal Bol hadde et problem — send en rapport
 problem_body	Rapporten sier hvor appen sviktet. Den inneholder ingen meldinger, navn eller nøkler.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol er på — du kan motta meldinger og anrop

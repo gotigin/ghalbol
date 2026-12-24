@@ -395,3 +395,6 @@ report	Ziņot
 report_body	Rakstiet uz {email}, kas notika. Varat šo personu arī bloķēt.
 problem_nav	Ghal Bol radās problēma — nosūtīt atskaiti
 problem_body	Atskaite norāda, kur lietotne kļūdījās. Tajā nav ziņu, vārdu vai atslēgu.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol ir ieslēgts — varat saņemt ziņas un zvanus

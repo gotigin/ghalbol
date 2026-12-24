@@ -395,3 +395,6 @@ report	Adrodd
 report_body	Ysgrifennwch at {email} beth ddigwyddodd. Gallwch hefyd rwystro'r person hwn.
 problem_nav	Cafodd Ghal Bol broblem — anfonwch adroddiad
 problem_body	Mae'r adroddiad yn dweud ble methodd yr ap. Nid oes ynddo negeseuon, enwau nac allweddi.
+
+# ——— Android: the notice of the background service ———
+notify_on	Mae Ghal Bol ymlaen — gallwch dderbyn negeseuon a galwadau

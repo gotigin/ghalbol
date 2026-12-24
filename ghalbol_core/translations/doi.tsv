@@ -395,3 +395,6 @@ report	शिकायत करो
 report_body	केह् होआ, {email} पर लिखो। तुस इस माह्नू गी ब्लॉक बी करी सकदे ओ।
 problem_nav	Ghal Bol च गड़बड़ होई ही — रिपोर्ट भेजो
 problem_body	रिपोर्ट दसदी ऐ जे ऐप कुत्थें खराब होआ। इस च कोई संदेश, नां जां की नेईं ऐ।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू ऐ — तुसेंगी संदेश ते कॉल औंगन

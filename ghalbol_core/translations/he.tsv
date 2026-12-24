@@ -417,3 +417,6 @@ report	דיווח
 report_body	כתבו אל {email} מה קרה. אפשר גם לחסום אדם זה.
 problem_nav	הייתה בעיה ב-Ghal Bol — שליחת דוח
 problem_body	הדוח אומר היכן האפליקציה נכשלה. אין בו הודעות, שמות או מפתחות.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol פועל — אפשר לקבל הודעות ושיחות

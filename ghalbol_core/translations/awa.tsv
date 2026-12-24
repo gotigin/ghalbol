@@ -395,3 +395,6 @@ report	शिकायत करौ
 report_body	का भवा, {email} पर लिखौ। आप ई मनई का ब्लॉक भी कइ सकत हैं।
 problem_nav	Ghal Bol मा गड़बड़ भई रही — रिपोर्ट भेजौ
 problem_body	रिपोर्ट बतावत है कि ऐप कहाँ बिगड़ा। एहमा कौनो संदेस, नाम या चाभी नाहीं है।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू है — आप संदेस अउर कॉल पाइ सकत हैं

@@ -395,3 +395,6 @@ report	Şikaýat et
 report_body	Näme bolandygyny {email} salgysyna ýazyň. Bu adamy petikläp hem bilersiňiz.
 problem_nav	Ghal Bol-da näsazlyk boldy — hasabat iberiň
 problem_body	Hasabat programmanyň nirede bozulandygyny aýdýar. Onda habar, at ýa-da açar ýok.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol açyk — habar we jaň alyp bilersiňiz

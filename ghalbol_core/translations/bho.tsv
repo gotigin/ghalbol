@@ -395,3 +395,6 @@ report	शिकायत करीं
 report_body	का भइल, {email} पर लिखीं। रउरा एह आदमी के ब्लॉक भी कर सकीलें।
 problem_nav	Ghal Bol में गड़बड़ भइल रहे — रिपोर्ट भेजीं
 problem_body	रिपोर्ट बतावेला कि ऐप कहाँ बिगड़ल। एह में कवनो संदेश, नाम भा चाबी नइखे।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू बा — रउरा संदेश आ कॉल पा सकीलें

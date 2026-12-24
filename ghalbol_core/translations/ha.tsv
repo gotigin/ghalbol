@@ -417,3 +417,6 @@ report	Kai ƙara
 report_body	Rubuta wa {email} abin da ya faru. Za ka kuma iya toshe wannan mutum.
 problem_nav	Ghal Bol ta sami matsala — aika rahoto
 problem_body	Rahoton yana faɗin inda manhajar ta gaza. Babu saƙonni, sunaye ko maɓallai a ciki.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol a kunne take — za ka iya karɓar saƙonni da kira

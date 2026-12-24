@@ -395,3 +395,6 @@ report	Raportează
 report_body	Scrie la {email} ce s-a întâmplat. Poți și să blochezi această persoană.
 problem_nav	Ghal Bol a avut o problemă — trimite un raport
 problem_body	Raportul spune unde a eșuat aplicația. Nu conține mesaje, nume sau chei.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol este pornit — poți primi mesaje și apeluri

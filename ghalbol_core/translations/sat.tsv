@@ -417,3 +417,6 @@ report	ᱞᱟᱹᱞᱤᱥ ᱢᱮ
 report_body	ᱪᱮᱫ ᱦᱩᱭ ᱮᱱᱟ, {email} ᱨᱮ ᱚᱞ ᱢᱮ᱾ ᱱᱩᱭ ᱦᱚᱲ ᱵᱞᱚᱠ ᱦᱚᱸ ᱮᱢ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾
 problem_nav	Ghal Bol ᱨᱮ ᱮᱴᱠᱮᱴᱚᱬᱮ ᱦᱩᱭ ᱞᱮᱱᱟ — ᱨᱤᱯᱚᱨᱴ ᱠᱩᱞ ᱢᱮ
 problem_body	ᱮᱯ ᱚᱠᱟ ᱨᱮ ᱵᱟᱹᱲᱤᱡ ᱮᱱᱟ, ᱨᱤᱯᱚᱨᱴ ᱞᱟᱹᱭᱟ᱾ ᱱᱚᱶᱟ ᱨᱮ ᱠᱷᱚᱵᱚᱨ, ᱧᱩᱛᱩᱢ ᱟᱨᱵᱟᱝ ᱠᱤ ᱵᱟᱱᱩᱜᱼᱟ᱾
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol ᱪᱟᱹᱞᱩ ᱢᱮᱱᱟᱜᱼᱟ — ᱠᱷᱚᱵᱚᱨ ᱟᱨ ᱠᱚᱞ ᱮᱢ ᱧᱟᱢ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ

@@ -395,3 +395,6 @@ report	ದೂರು ಕೊರ್ಲೆ
 report_body	ದಾನೆ ಆಂಡ್ ಪಂದ್ {email} ಗ್ ಬರೆಲೆ. ನಿಕುಲು ಈ ಜನನ್ ಬ್ಲಾಕ್‌ಲಾ ಮಲ್ಪೊಲಿ.
 problem_nav	Ghal Bol ಡ್ ಸಮಸ್ಯೆ ಆಂಡ್ — ವರದಿ ಕಡಪುಡುಲೆ
 problem_body	ಆ್ಯಪ್ ಓಲು ತಪ್ಪಾಂಡ್ ಪಂದ್ ವರದಿ ಪನ್ಪುಂಡು. ಅಯಿಟ್ ಸಂದೇಶೊ, ಪುದರ್ ಅತ್ತ್ಂಡ ಕೀ ಇಜ್ಜಿ.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol ನಡತೊಂದುಂಡು — ನಿಕ್ಲೆಗ್ ಸಂದೇಶೊಲು ಬೊಕ್ಕ ಕಾಲ್‌ಲು ಬರೊಲಿ

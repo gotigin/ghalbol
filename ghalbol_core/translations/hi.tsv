@@ -417,3 +417,6 @@ report	शिकायत करें
 report_body	क्या हुआ, यह {email} पर लिखें। आप इस व्यक्ति को ब्लॉक भी कर सकते हैं।
 problem_nav	Ghal Bol में समस्या आई थी — रिपोर्ट भेजें
 problem_body	रिपोर्ट बताती है कि ऐप कहाँ रुका। इसमें कोई संदेश, नाम या कुंजी नहीं है।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू है — आपको संदेश और कॉल मिल सकते हैं

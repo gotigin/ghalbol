@@ -417,3 +417,6 @@ report	Signaler
 report_body	Écrivez à {email} ce qui s'est passé. Vous pouvez aussi bloquer cette personne.
 problem_nav	Ghal Bol a rencontré un problème — envoyer un rapport
 problem_body	Le rapport indique où l'application a échoué. Il ne contient ni messages, ni noms, ni clés.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol est actif — vous pouvez recevoir des messages et des appels

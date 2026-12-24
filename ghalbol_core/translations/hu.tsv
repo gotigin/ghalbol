@@ -417,3 +417,6 @@ report	Bejelentés
 report_body	Írja meg a(z) {email} címre, mi történt. A személyt le is tilthatja.
 problem_nav	A Ghal Bol hibába ütközött — jelentés küldése
 problem_body	A jelentés megmondja, hol hibázott az alkalmazás. Nincsenek benne üzenetek, nevek vagy kulcsok.
+
+# ——— Android: the notice of the background service ———
+notify_on	A Ghal Bol be van kapcsolva — fogadhat üzeneteket és hívásokat

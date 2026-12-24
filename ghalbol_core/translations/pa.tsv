@@ -395,3 +395,6 @@ report	ਸ਼ਿਕਾਇਤ ਕਰੋ
 report_body	ਕੀ ਹੋਇਆ, {email} 'ਤੇ ਲਿਖੋ। ਤੁਸੀਂ ਇਸ ਵਿਅਕਤੀ ਨੂੰ ਬਲੌਕ ਵੀ ਕਰ ਸਕਦੇ ਹੋ।
 problem_nav	Ghal Bol ਵਿੱਚ ਸਮੱਸਿਆ ਆਈ ਸੀ — ਰਿਪੋਰਟ ਭੇਜੋ
 problem_body	ਰਿਪੋਰਟ ਦੱਸਦੀ ਹੈ ਕਿ ਐਪ ਕਿੱਥੇ ਰੁਕੀ। ਇਸ ਵਿੱਚ ਕੋਈ ਸੁਨੇਹਾ, ਨਾਂ ਜਾਂ ਕੁੰਜੀ ਨਹੀਂ ਹੈ।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol ਚਾਲੂ ਹੈ — ਤੁਹਾਨੂੰ ਸੁਨੇਹੇ ਅਤੇ ਕਾਲਾਂ ਮਿਲ ਸਕਦੀਆਂ ਹਨ

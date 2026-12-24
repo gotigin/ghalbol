@@ -417,3 +417,6 @@ report	報告
 report_body	何があったかを {email} にお知らせください。この相手をブロックすることもできます。
 problem_nav	Ghal Bol に問題が発生しました — レポートを送信
 problem_body	レポートには、アプリのどこで問題が起きたかが書かれています。メッセージ、名前、鍵は含まれません。
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol は動作中です — メッセージと通話を受けられます

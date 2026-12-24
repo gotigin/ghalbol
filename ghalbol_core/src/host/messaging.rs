@@ -352,6 +352,7 @@ pub fn start_network(app_namespace: &str) -> Result<Value, String> {
     {
         crate::android_network::hold_multicast_lock(true);
         crate::incoming_call_android::dismiss_unlock_prompt();
+        crate::incoming_call_android::stay_online(true);
     }
     Ok(result)
 }

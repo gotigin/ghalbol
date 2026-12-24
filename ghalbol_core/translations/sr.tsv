@@ -417,3 +417,6 @@ report	Пријави
 report_body	Напишите на {email} шта се догодило. Особу можете и да блокирате.
 problem_nav	Ghal Bol је имао проблем — пошаљите извештај
 problem_body	Извештај каже где је апликација отказала. Не садржи поруке, имена ни кључеве.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol је укључен — можете да примате поруке и позиве

@@ -395,3 +395,6 @@ report	Арыздануу
 report_body	Эмне болгонун {email} дарегине жазыңыз. Бул адамды бөгөттөй да аласыз.
 problem_nav	Ghal Bol'до көйгөй болду — отчёт жөнөтүү
 problem_body	Отчёт колдонмо кайсы жерде иштебей калганын айтат. Анда билдирүү, ысым же ачкыч жок.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol күйүк — билдирүү жана чалуу ала аласыз

@@ -395,3 +395,6 @@ report	I-report
 report_body	Isulat sa {email} kung ano ang nangyari. Maaari mo ring i-block ang taong ito.
 problem_nav	Nagkaproblema ang Ghal Bol — magpadala ng ulat
 problem_body	Sinasabi ng ulat kung saan pumalya ang app. Wala itong mga mensahe, pangalan, o key.
+
+# ——— Android: the notice of the background service ———
+notify_on	Naka-on ang Ghal Bol — makakatanggap ka ng mga mensahe at tawag

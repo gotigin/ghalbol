@@ -417,3 +417,6 @@ report	Rapporteer
 report_body	Skryf aan {email} wat gebeur het. Jy kan hierdie persoon ook blokkeer.
 problem_nav	Ghal Bol het 'n probleem gehad — stuur 'n verslag
 problem_body	Die verslag sê waar die app misluk het. Dit bevat geen boodskappe, name of sleutels nie.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol is aan — jy kan boodskappe en oproepe ontvang

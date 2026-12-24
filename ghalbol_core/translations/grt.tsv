@@ -417,3 +417,6 @@ report	Report ka·bo
 report_body	Maiko ong·ahachim uko {email}-ona sebo. Na·a ia mandeko block-ba ka·na man·gen.
 problem_nav	Ghal Bol-o jelgni ong·aha — report watatbo
 problem_body	App bano gital ong·jahachim uko report agana. Iano katta, bimung aro chabi dongja.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol on ong·enga — na·a katta aro callko man·gen

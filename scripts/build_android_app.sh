@@ -68,7 +68,10 @@ fi
 # the patched source; the one in ~/.cargo/bin may serve other projects.
 TOOL_DIR="$ROOT/target/cargo-makepad"
 if [[ ! -x "$TOOL_DIR/bin/cargo-makepad" ]] \
-  || [[ "$MAKEPAD_SRC/tools/cargo_makepad/src/android/compile.rs" -nt "$TOOL_DIR/bin/cargo-makepad" ]]; then
+  || [[ "$MAKEPAD_SRC/tools/cargo_makepad/src/android/compile.rs" -nt "$TOOL_DIR/bin/cargo-makepad" ]] \
+  || [[ "$MAKEPAD_SRC/tools/cargo_makepad/src/android/sdk.rs" -nt "$TOOL_DIR/bin/cargo-makepad" ]]; then
+  # From scratch: cargo does not look for changes in sources under ~/.cargo.
+  rm -rf "$TOOL_DIR/target"
   CARGO_TARGET_DIR="$TOOL_DIR/target" cargo install --force --locked \
     --path "$MAKEPAD_SRC/tools/cargo_makepad" --root "$TOOL_DIR"
 fi
@@ -80,6 +83,19 @@ if [[ ! -f "$NDK_DIR/source.properties" || ! -f "$NDK_DIR/build/cmake/android.to
   mkdir -p "$(dirname "$SDK_DIR")"
   rm -rf "$SDK_DIR/ndk"
   cargo makepad android --sdk-path="$SDK_DIR" install-toolchain --full-ndk
+fi
+
+# The compile SDK named in the patched sdk.rs; an SDK folder installed earlier has an older one.
+PLATFORM="$(sed -n 's/^    platform: "\(.*\)",$/\1/p' "$MAKEPAD_SRC/tools/cargo_makepad/src/android/sdk.rs" | head -1)"
+if [[ ! -f "$SDK_DIR/platforms/$PLATFORM/android.jar" ]]; then
+  PLATFORM_URL="$(sed -n 's/^    platform_dl: "\(.*\)",$/\1/p' "$MAKEPAD_SRC/tools/cargo_makepad/src/android/sdk.rs" | head -1)"
+  echo "Fetching $PLATFORM (once)…" >&2
+  PLATFORM_TMP="$(mktemp -d)"
+  curl -fsSL "$PLATFORM_URL" -o "$PLATFORM_TMP/platform.zip"
+  unzip -q "$PLATFORM_TMP/platform.zip" "$PLATFORM/android.jar" -d "$PLATFORM_TMP"
+  mkdir -p "$SDK_DIR/platforms/$PLATFORM"
+  mv "$PLATFORM_TMP/$PLATFORM/android.jar" "$SDK_DIR/platforms/$PLATFORM/android.jar"
+  rm -rf "$PLATFORM_TMP"
 fi
 
 # Do NOT source android-ndk-env.sh here — it points CC_* / AR_* at Studio's NDK and

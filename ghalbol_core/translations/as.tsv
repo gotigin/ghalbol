@@ -395,3 +395,6 @@ report	অভিযোগ কৰক
 report_body	কি হ'ল সেয়া {email} লৈ লিখক। আপুনি এই ব্যক্তিক ব্লকো কৰিব পাৰে।
 problem_nav	Ghal Bol ত সমস্যা হৈছিল — প্ৰতিবেদন পঠিয়াওক
 problem_body	এপটো ক'ত বিফল হ'ল সেয়া প্ৰতিবেদনে কয়। ইয়াত কোনো বাৰ্তা, নাম বা কী নাথাকে।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol চলি আছে — আপুনি বাৰ্তা আৰু কল পাব

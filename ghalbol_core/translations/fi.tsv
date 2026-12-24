@@ -395,3 +395,6 @@ report	Ilmoita
 report_body	Kirjoita osoitteeseen {email}, mitä tapahtui. Voit myös estää henkilön.
 problem_nav	Ghal Bolissa oli ongelma — lähetä raportti
 problem_body	Raportti kertoo, missä sovellus epäonnistui. Siinä ei ole viestejä, nimiä eikä avaimia.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol on päällä — voit vastaanottaa viestejä ja puheluita

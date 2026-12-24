@@ -417,3 +417,6 @@ report	Nahlásiť
 report_body	Napíšte na {email}, čo sa stalo. Túto osobu môžete aj zablokovať.
 problem_nav	Ghal Bol mal problém — odoslať hlásenie
 problem_body	Hlásenie hovorí, kde aplikácia zlyhala. Neobsahuje správy, mená ani kľúče.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol je zapnutý — môžete prijímať správy a hovory

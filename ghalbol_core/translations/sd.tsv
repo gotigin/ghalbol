@@ -395,3 +395,6 @@ report	شڪايت ڪريو
 report_body	ڇا ٿيو، {email} تي لکو. اوهان هن ماڻهوءَ کي بلاڪ به ڪري سگهو ٿا.
 problem_nav	Ghal Bol ۾ مسئلو ٿيو — رپورٽ موڪليو
 problem_body	رپورٽ ٻڌائي ٿي ته ايپ ڪٿي ناڪام ٿي. ان ۾ ڪو پيغام، نالو يا چاٻي ناهي.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol هلي رهيو آهي — اوهان کي پيغام ۽ ڪالون ملي سگهن ٿيون

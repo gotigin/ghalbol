@@ -417,3 +417,6 @@ report	Shikoyat qilish
 report_body	Nima boʻlganini {email} manziliga yozing. Bu odamni bloklashingiz ham mumkin.
 problem_nav	Ghal Bol’da muammo yuz berdi — hisobot yuborish
 problem_body	Hisobot ilova qayerda ishdan chiqqanini aytadi. Unda xabar, ism yoki kalit yoʻq.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol yoniq — xabar va qoʻngʻiroqlarni qabul qila olasiz

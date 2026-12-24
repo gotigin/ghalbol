@@ -227,7 +227,7 @@ Before changing ack policy, verify:
 
 After unlock, native connect runs on a Rust worker thread in the same process as the Makepad UI. The 1 s upkeep loop (sender text resend, recipient delivery and read ack retries) keeps running while the process lives. Sending `ack_received` / `ack_read` does not depend on the UI poll timer.
 
-**Android and Linux** both run that node inside `ghalbol_app`. The UI calls `ghalbol_core::host` and polls only to refresh the screen. Lock hides the hub and leaves the node running. Log out calls `host::lock`, which stops it. Android OEMs can still freeze the process; do not stop the node except on log out or identity delete.
+**Android and Linux** both run that node inside `ghalbol_app`. The UI calls `ghalbol_core::host` and polls only to refresh the screen. Lock hides the hub and leaves the node running. Log out calls `host::lock`, which stops it. On Android `GhalbolOnlineService` tells the system that the process is in use, from unlock to log out, also after the app is swiped away; OEM battery settings can still end it. Do not stop the node except on log out or identity delete.
 
 Rebuild the desktop app with `cargo build -p ghalbol_app --release`. Android packaging is `./scripts/build_android_app.sh`.
 

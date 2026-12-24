@@ -395,3 +395,6 @@ report	ଅଭିଯୋଗ କରନ୍ତୁ
 report_body	କ'ଣ ହେଲା ତାହା {email} କୁ ଲେଖନ୍ତୁ। ଆପଣ ଏହି ବ୍ୟକ୍ତିଙ୍କୁ ବ୍ଲକ୍ ମଧ୍ୟ କରିପାରିବେ।
 problem_nav	Ghal Bol ରେ ସମସ୍ୟା ହୋଇଥିଲା — ରିପୋର୍ଟ ପଠାନ୍ତୁ
 problem_body	ଆପ୍ କେଉଁଠାରେ ବିଫଳ ହେଲା ତାହା ରିପୋର୍ଟ କହେ। ଏଥିରେ ବାର୍ତ୍ତା, ନାମ କିମ୍ବା କି ନାହିଁ।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol ଚାଲୁ ଅଛି — ଆପଣ ବାର୍ତ୍ତା ଓ କଲ୍ ପାଇପାରିବେ

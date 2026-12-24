@@ -417,3 +417,6 @@ report	Báo cáo
 report_body	Viết cho {email} chuyện đã xảy ra. Bạn cũng có thể chặn người này.
 problem_nav	Ghal Bol đã gặp sự cố — gửi báo cáo
 problem_body	Báo cáo cho biết ứng dụng bị lỗi ở đâu. Trong đó không có tin nhắn, tên hay khóa.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol đang bật — bạn có thể nhận tin nhắn và cuộc gọi

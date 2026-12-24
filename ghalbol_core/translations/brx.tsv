@@ -417,3 +417,6 @@ report	दाय हर
 report_body	मा जाखो बेखौ {email} आव लिर। नों बे मानसिखौ ब्लक खालामनो बो हागोन।
 problem_nav	Ghal Bol आव जेंना जादोंमोन — रिपर्ट हर
 problem_body	एपआ बबेयाव फेल जाखो बेखौ रिपर्टआ बुङो। बेयाव खौरां, मुं एबा कि गैया।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालु दं — नों खौरां आरो कल मोननो हागोन

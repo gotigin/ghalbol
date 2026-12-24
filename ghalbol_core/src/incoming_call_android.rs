@@ -27,6 +27,8 @@ mod imp {
     use jni::{JavaVM, jni_sig, jni_str};
 
     const CHANNEL: &str = "ghalbol";
+    const CALL_PAGE: &str = "GhalbolCallActivity";
+    const ONLINE_SERVICE: &str = "GhalbolOnlineService";
     pub const INCOMING_ID: i32 = 71001;
     pub const UNLOCK_ID: i32 = 71002;
 
@@ -37,7 +39,7 @@ mod imp {
         if !crate::call_media::android_p2p_context_ready() {
             return Err("android context is not installed".into());
         }
-        let ctx = ndk_context::android_context();
+        let ctx = crate::android_app::current();
         let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
         vm.attach_current_thread(|env| -> jni::errors::Result<()> {
             let activity = unsafe { JObject::from_raw(env, ctx.context() as jni::sys::jobject) };
@@ -190,11 +192,12 @@ mod imp {
         })
     }
 
-    /// The app's own class `GhalbolCallActivity`. Found through the app's class loader: threads
-    /// that Rust started only know the system's.
-    fn call_page<'a>(
+    /// One of the app's own classes. Found through the app's class loader: threads that Rust
+    /// started only know the system's.
+    fn app_class<'a>(
         env: &mut jni::Env<'a>,
         context: &JObject<'a>,
+        name: &str,
     ) -> jni::errors::Result<jni::objects::JClass<'a>> {
         let loader = env
             .call_method(
@@ -204,7 +207,7 @@ mod imp {
                 &[],
             )?
             .l()?;
-        let name = env.new_string("dev.makepad.android.GhalbolCallActivity")?;
+        let name = env.new_string(format!("dev.makepad.android.{name}"))?;
         let class = env
             .call_method(
                 &loader,
@@ -218,7 +221,7 @@ mod imp {
 
     pub fn start_ringing() -> Result<(), String> {
         with_context(|env, context| {
-            let page = call_page(env, context)?;
+            let page = app_class(env, context, CALL_PAGE)?;
             env.call_static_method(
                 &page,
                 jni_str!("startRinging"),
@@ -231,15 +234,49 @@ mod imp {
 
     pub fn stop_ringing() -> Result<(), String> {
         with_context(|env, context| {
-            let page = call_page(env, context)?;
+            let page = app_class(env, context, CALL_PAGE)?;
             env.call_static_method(&page, jni_str!("stopRinging"), jni_sig!("()V"), &[])?;
+            Ok(())
+        })
+    }
+
+    pub fn start_online_service() -> Result<(), String> {
+        with_context(|env, context| {
+            let service = app_class(env, context, ONLINE_SERVICE)?;
+            env.call_static_method(
+                &service,
+                jni_str!("start"),
+                jni_sig!("(Landroid/content/Context;)V"),
+                &[JValue::Object(context)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn stop_online_service() -> Result<(), String> {
+        with_context(|env, context| {
+            let service = app_class(env, context, ONLINE_SERVICE)?;
+            env.call_static_method(&service, jni_str!("stop"), jni_sig!("()V"), &[])?;
+            Ok(())
+        })
+    }
+
+    pub fn online_service_in_call(in_call: bool) -> Result<(), String> {
+        with_context(|env, context| {
+            let service = app_class(env, context, ONLINE_SERVICE)?;
+            env.call_static_method(
+                &service,
+                jni_str!("setInCall"),
+                jni_sig!("(Z)V"),
+                &[JValue::Bool(in_call)],
+            )?;
             Ok(())
         })
     }
 
     pub fn post_call(title: &str, name: &str, words: &[String]) -> Result<(), String> {
         with_context(|env, context| {
-            let page = call_page(env, context)?;
+            let page = app_class(env, context, CALL_PAGE)?;
             let title = env.new_string(title)?;
             let name = env.new_string(name)?;
             let empty = env.new_string("")?;
@@ -265,7 +302,7 @@ mod imp {
 
     pub fn ask_permissions() -> Result<(), String> {
         with_context(|env, context| {
-            let page = call_page(env, context)?;
+            let page = app_class(env, context, CALL_PAGE)?;
             env.call_static_method(
                 &page,
                 jni_str!("askPermissions"),
@@ -870,6 +907,23 @@ pub fn dismiss() {
     }
 }
 
+/// Keep the process while the app is not on the screen, from unlock to log out.
+#[cfg(target_os = "android")]
+pub fn stay_online(on: bool) {
+    let done = if on { imp::start_online_service() } else { imp::stop_online_service() };
+    if let Err(e) = done {
+        crate::flow_log::warn("app", format!("background service: {e}"));
+    }
+}
+
+/// A call's sound is up: the microphone must go on when another app comes in front.
+#[cfg(target_os = "android")]
+pub fn hold_microphone(in_call: bool) {
+    if let Err(e) = imp::online_service_in_call(in_call) {
+        crate::flow_log::warn("call", format!("microphone in the background: {e}"));
+    }
+}
+
 #[cfg(target_os = "android")]
 pub fn ask_permissions() {
     if let Err(e) = imp::ask_permissions() {
@@ -1032,6 +1086,8 @@ pub fn write_notice_texts() {
         "notify_boot_body",
         "notify_update_title",
         "notify_update_body",
+        "notify_on",
+        "notify_unlock_to_receive",
         "biometric_prompt_title",
         "biometric_prompt_subtitle",
         "biometric_use_password",

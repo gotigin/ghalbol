@@ -417,3 +417,6 @@ report	Шағымдану
 report_body	Не болғанын {email} мекенжайына жазыңыз. Бұл адамды бұғаттай аласыз.
 problem_nav	Ghal Bol-да ақау болды — есеп жіберу
 problem_body	Есеп қолданбаның қай жерде істен шыққанын айтады. Онда хабарлама, есім немесе кілт жоқ.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol қосулы — хабарлама мен қоңырау қабылдай аласыз

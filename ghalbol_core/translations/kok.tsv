@@ -395,3 +395,6 @@ report	कागाळ करात
 report_body	कितें घडलें तें {email} चेर बरयात. तुमी ह्या मनशाक ब्लॉकूय करूं येता.
 problem_nav	Ghal Bol हातूंत समस्या आयली — अहवाल धाडात
 problem_body	ॲप खंय बंद पडलें तें अहवाल सांगता. तातूंत संदेश, नांव वा की नासता.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू आसा — तुमकां संदेश आनी कॉल मेळूं येतात

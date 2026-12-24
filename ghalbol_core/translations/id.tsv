@@ -395,3 +395,6 @@ report	Laporkan
 report_body	Tulis ke {email} apa yang terjadi. Anda juga dapat memblokir orang ini.
 problem_nav	Ghal Bol mengalami masalah — kirim laporan
 problem_body	Laporan menyebutkan di mana aplikasi gagal. Tidak ada pesan, nama, atau kunci di dalamnya.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol aktif — Anda dapat menerima pesan dan panggilan

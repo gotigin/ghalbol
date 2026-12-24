@@ -417,3 +417,6 @@ report	Willay
 report_body	{email} nisqaman qillqay ima pasasqanta. Kay runata hark'ayta atillankitaq.
 problem_nav	Ghal Bol sasachakuyniyuq karqan — willakuyta apachiy
 problem_body	Kay willakuyqa nin maypi app pantasqanta. Manam willakuykuna, sutikuna, kichanakuna kanchu.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol kawsachkan — willakuykunata waqyaykunatapas chaskiyta atinki

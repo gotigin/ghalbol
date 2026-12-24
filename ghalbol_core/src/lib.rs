@@ -17,6 +17,8 @@
 mod android_camera;
 mod android_biometric;
 #[cfg(target_os = "android")]
+mod android_app;
+#[cfg(target_os = "android")]
 mod android_network;
 mod address_privacy;
 mod app_paths;

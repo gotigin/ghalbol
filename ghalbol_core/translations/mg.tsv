@@ -417,3 +417,6 @@ report	Hitatitra
 report_body	Soraty amin'ny {email} izay nitranga. Azonao sakanana koa io olona io.
 problem_nav	Nisy olana ny Ghal Bol — mandefasa tatitra
 problem_body	Milaza ny toerana nahatapaka ny app ny tatitra. Tsy misy hafatra, anarana na lakile ao.
+
+# ——— Android: the notice of the background service ———
+notify_on	Mandeha ny Ghal Bol — afaka mandray hafatra sy antso ianao

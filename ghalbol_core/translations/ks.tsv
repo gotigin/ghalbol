@@ -395,3 +395,6 @@ report	شِکایت کٔرِو
 report_body	کیاہ گوو، {email} پؠٹھ لیٚکھِو۔ تُہۍ ہیٚکِو یہِ شخص بلاک تہِ کٔرِتھ۔
 problem_nav	Ghal Bol َس منٛز گوو مسلہٕ — رپورٹ سوزِو
 problem_body	رپورٹ چھِ وَنان زِ ایپ کتہِ گوو خراب۔ اَتھ منٛز چھُ نہٕ کانٛہہ پیغام، ناو یا کی۔
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol چھُ چالو — تُہۍ ہیٚکِو پیغام تہٕ کال حٲصِل کٔرِتھ

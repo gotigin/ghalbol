@@ -417,3 +417,6 @@ report	រាយការណ៍
 report_body	សរសេរទៅ {email} អំពីអ្វីដែលបានកើតឡើង។ អ្នកក៏អាចទប់ស្កាត់បុគ្គលនេះបានដែរ។
 problem_nav	Ghal Bol មានបញ្ហា — ផ្ញើរបាយការណ៍
 problem_body	របាយការណ៍ប្រាប់ថាកម្មវិធីបរាជ័យនៅត្រង់ណា។ វាមិនមានសារ ឈ្មោះ ឬសោទេ។
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol កំពុងដំណើរការ — អ្នកអាចទទួលសារ និងការហៅ

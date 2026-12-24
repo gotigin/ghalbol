@@ -417,3 +417,6 @@ report	راپور ورکړئ
 report_body	څه چې پېښ شوي، {email} ته یې ولیکئ. تاسو دا کس بندولی هم شئ.
 problem_nav	Ghal Bol له ستونزې سره مخ شو — راپور ولېږئ
 problem_body	راپور وايي چې اپلیکېشن چېرته پاتې راغی. پیغامونه، نومونه یا کیلي پکې نشته.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol چالان دی — تاسو پیغامونه او زنګونه ترلاسه کولی شئ

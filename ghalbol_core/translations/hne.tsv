@@ -395,3 +395,6 @@ report	सिकायत करव
 report_body	का होइस, {email} म लिखव। तुमन ए मनखे ला ब्लॉक घलो कर सकथव।
 problem_nav	Ghal Bol म गड़बड़ होय रिहिस — रिपोर्ट भेजव
 problem_body	रिपोर्ट बताथे कि ऐप कहाँ बिगड़िस। एमा कोनो संदेस, नाम या चाबी नइ हे।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू हे — तुमन संदेस अउ कॉल पा सकथव

@@ -417,3 +417,6 @@ report	වාර්තා කරන්න
 report_body	සිදු වූ දේ {email} වෙත ලියන්න. ඔබට මෙම පුද්ගලයා අවහිර කිරීමටද හැකිය.
 problem_nav	Ghal Bol හි ගැටලුවක් ඇති විය — වාර්තාවක් යවන්න
 problem_body	යෙදුම අසාර්ථක වූ තැන වාර්තාව කියයි. එහි පණිවිඩ, නම් හෝ යතුරු නැත.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol ක්‍රියාත්මකයි — ඔබට පණිවිඩ සහ ඇමතුම් ලැබිය හැක

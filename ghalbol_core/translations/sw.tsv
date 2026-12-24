@@ -417,3 +417,6 @@ report	Ripoti
 report_body	Andika kwa {email} kilichotokea. Unaweza pia kumzuia mtu huyu.
 problem_nav	Ghal Bol ilipata tatizo — tuma ripoti
 problem_body	Ripoti inasema programu ilishindwa wapi. Haina ujumbe, majina wala funguo.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol imewashwa — unaweza kupokea ujumbe na simu

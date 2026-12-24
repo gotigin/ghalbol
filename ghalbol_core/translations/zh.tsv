@@ -417,3 +417,6 @@ report	举报
 report_body	请写信到 {email} 说明发生了什么。你也可以屏蔽此人。
 problem_nav	Ghal Bol 出现问题 — 发送报告
 problem_body	报告会说明应用在哪里出错，不含消息、姓名或密钥。
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol 已开启 — 你可以接收消息和来电

@@ -418,3 +418,6 @@ report	Report
 report_body	Write to {email} what happened. You can also block this person.
 problem_nav	Ghal Bol had a problem — send a report
 problem_body	The report says where the app failed. It holds no messages, names or keys.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol is on — you can receive messages and calls

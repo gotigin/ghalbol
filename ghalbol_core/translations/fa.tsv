@@ -417,3 +417,6 @@ report	گزارش
 report_body	آنچه را رخ داده به {email} بنویسید. می‌توانید این شخص را مسدود هم کنید.
 problem_nav	Ghal Bol با مشکل روبه‌رو شد — گزارش بفرستید
 problem_body	گزارش می‌گوید برنامه کجا از کار افتاد. هیچ پیام، نام یا کلیدی در آن نیست.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol روشن است — می‌توانید پیام و تماس دریافت کنید

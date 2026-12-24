@@ -417,3 +417,6 @@ report	Denunciar
 report_body	Escreva para {email} contando o que aconteceu. Você também pode bloquear esta pessoa.
 problem_nav	O Ghal Bol teve um problema — enviar relatório
 problem_body	O relatório diz onde o aplicativo falhou. Ele não contém mensagens, nomes nem chaves.
+
+# ——— Android: the notice of the background service ———
+notify_on	O Ghal Bol está ligado — você pode receber mensagens e chamadas

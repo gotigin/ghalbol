@@ -395,3 +395,6 @@ report	शिकायत करऽ
 report_body	का होलइ, {email} पर लिखऽ। अपने ई अदमी के ब्लॉक भी कर सकऽ हऽ।
 problem_nav	Ghal Bol में गड़बड़ होलइ हल — रिपोर्ट भेजऽ
 problem_body	रिपोर्ट बतावऽ हइ कि ऐप कहाँ बिगड़लइ। एकरा में कोई संदेश, नाम भा चाबी नञ हे।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू हे — अपने संदेश आउ कॉल पा सकऽ हऽ

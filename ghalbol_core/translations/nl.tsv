@@ -395,3 +395,6 @@ report	Melden
 report_body	Schrijf naar {email} wat er is gebeurd. Je kunt deze persoon ook blokkeren.
 problem_nav	Ghal Bol had een probleem — stuur een rapport
 problem_body	Het rapport zegt waar de app is vastgelopen. Er staan geen berichten, namen of sleutels in.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol staat aan — je kunt berichten en oproepen ontvangen

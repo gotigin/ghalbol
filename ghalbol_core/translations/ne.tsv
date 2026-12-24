@@ -417,3 +417,6 @@ report	उजुरी गर्नुहोस्
 report_body	के भयो, {email} मा लेख्नुहोस्। तपाईं यो व्यक्तिलाई ब्लक पनि गर्न सक्नुहुन्छ।
 problem_nav	Ghal Bol मा समस्या आयो — रिपोर्ट पठाउनुहोस्
 problem_body	एप कहाँ बिग्रियो भन्ने रिपोर्टले बताउँछ। यसमा सन्देश, नाम वा साँचो हुँदैन।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालु छ — तपाईं सन्देश र कल पाउन सक्नुहुन्छ

@@ -417,3 +417,6 @@ report	Şikâyet et
 report_body	Ne olduğunu {email} adresine yazın. Bu kişiyi engelleyebilirsiniz de.
 problem_nav	Ghal Bol bir sorun yaşadı — rapor gönder
 problem_body	Rapor, uygulamanın nerede hata verdiğini söyler. İçinde mesaj, ad veya anahtar yoktur.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol açık — mesaj ve arama alabilirsiniz

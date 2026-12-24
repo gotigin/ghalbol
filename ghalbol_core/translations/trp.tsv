@@ -395,3 +395,6 @@ report	নালিশ খালাইদি
 report_body	তাম' অংখা, {email} অ সৗইদি। নৗং ও বরকন' ব্লক ব' খালাই মানো।
 problem_nav	Ghal Bol অ সমস্যা অংখা — রিপোর্ট হরদি
 problem_body	অ্যাপ বর' ভুল অংখা, রিপোর্ট সাঅ। ওঅ খবর, মুং এবা কী তংয়া।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol চালু তংগো — নৗং খবর তেই কল মাননাই

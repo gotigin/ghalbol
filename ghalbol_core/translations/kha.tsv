@@ -417,3 +417,6 @@ report	Ujor
 report_body	Thoh sha {email} aiu ka la jia. Phi lah ruh ban pynkhang ia une u briew.
 problem_nav	Ghal Bol ka la ioh jingeh — phah ia ka report
 problem_body	Ka report ka ong haei ka app ka la bakla. Ym don jingthoh, kyrteng ne kunji hapoh.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol ka trei — phi lah ban ioh jingthoh bad khot

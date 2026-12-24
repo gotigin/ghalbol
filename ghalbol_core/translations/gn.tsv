@@ -417,3 +417,6 @@ report	Momarandu
 report_body	Ehai {email}-pe mba'épa oiko. Ikatu avei rejoko ko tapicha.
 problem_nav	Ghal Bol oguereko peteĩ apañuãi — emondo marandu
 problem_body	Ko marandu he'i moõpa ojavy pe app. Ndoguerekói marandu, téra ni yave.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol oikóhina — ikatu rehupyty marandu ha ñehenói

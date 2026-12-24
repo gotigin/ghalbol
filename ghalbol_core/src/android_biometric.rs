@@ -38,7 +38,7 @@ mod imp {
         if !crate::call_media::android_p2p_context_ready() {
             return Err("android context is not installed".into());
         }
-        let ctx = ndk_context::android_context();
+        let ctx = crate::android_app::current();
         let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
         vm.attach_current_thread(|env| {
             let activity = unsafe {

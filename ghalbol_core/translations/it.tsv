@@ -395,3 +395,6 @@ report	Segnala
 report_body	Scrivi a {email} cosa è successo. Puoi anche bloccare questa persona.
 problem_nav	Ghal Bol ha avuto un problema: invia un rapporto
 problem_body	Il rapporto dice dove l'app ha avuto l'errore. Non contiene messaggi, nomi o chiavi.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol è attivo: puoi ricevere messaggi e chiamate

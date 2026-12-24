@@ -417,3 +417,6 @@ report	إبلاغ
 report_body	اكتب إلى {email} ما حدث. يمكنك أيضًا حظر هذا الشخص.
 problem_nav	واجه Ghal Bol مشكلة — أرسل تقريرًا
 problem_body	يوضح التقرير أين تعطل التطبيق. لا يحتوي على رسائل أو أسماء أو مفاتيح.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol يعمل — يمكنك تلقي الرسائل والمكالمات

@@ -417,3 +417,6 @@ report	Kpesa
 report_body	Degara {email} ihe mere. Ị nwekwara ike igbochi onye a.
 problem_nav	Ghal Bol nwere nsogbu — zipu akụkọ
 problem_body	Akụkọ ahụ na-ekwu ebe ngwa ahụ dara. O nweghị ozi, aha ma ọ bụ igodo.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol na-arụ ọrụ — ị nwere ike ịnata ozi na oku

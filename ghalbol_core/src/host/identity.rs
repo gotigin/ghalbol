@@ -42,7 +42,7 @@ pub fn ask_android_permissions() {
 }
 
 /// Hand this process's Java VM and Activity to native audio, camera, and HTTPS.
-/// The Makepad app calls this once on Android. A second call is ignored.
+/// The Makepad app calls this when it starts, and again when it is opened anew in the same process.
 #[cfg(target_os = "android")]
 pub fn install_android_context(vm: *mut std::ffi::c_void, activity: *mut std::ffi::c_void) {
     use std::sync::atomic::{AtomicBool, Ordering};
@@ -50,6 +50,7 @@ pub fn install_android_context(vm: *mut std::ffi::c_void, activity: *mut std::ff
     if vm.is_null() || activity.is_null() {
         return;
     }
+    crate::android_app::set(vm, activity);
     if INSTALLED.swap(true, Ordering::SeqCst) {
         return;
     }

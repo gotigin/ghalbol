@@ -395,3 +395,6 @@ report	Pranešti
 report_body	Parašykite adresu {email}, kas nutiko. Šį asmenį taip pat galite užblokuoti.
 problem_nav	„Ghal Bol“ patyrė triktį — siųsti ataskaitą
 problem_body	Ataskaita nurodo, kur programa sutriko. Joje nėra žinučių, vardų ar raktų.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol įjungta — galite gauti žinutes ir skambučius

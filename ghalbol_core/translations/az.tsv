@@ -417,3 +417,6 @@ report	Şikayət et
 report_body	Nə baş verdiyini {email} ünvanına yazın. Bu şəxsi bloklaya da bilərsiniz.
 problem_nav	Ghal Bol-da problem oldu — hesabat göndərin
 problem_body	Hesabat tətbiqin harada xəta verdiyini göstərir. Orada mesaj, ad və ya açar yoxdur.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol açıqdır — mesaj və zəng ala bilərsiniz

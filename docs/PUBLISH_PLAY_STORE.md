@@ -46,7 +46,7 @@ Play App Signing uses the **app signing** certificate in `sites/ghalbol/static/.
 
 `--release` / `--apk` are device or sideload builds (production env). `--aab` is the Play bundle. Artifacts land under `target/makepad-android-apk/`.
 
-`minSdkVersion` is **26** (Cargo). `targetSdkVersion` is **35**, set by the pinned cargo-makepad (`rev 1f60033`), not by Cargo.toml. Confirm Play’s current target-API rule at upload time. Raising it is a toolchain bump.
+`minSdkVersion` is **26** (Cargo). `targetSdkVersion` is **36**: Play has refused anything lower since 2026-08-31. The pinned cargo-makepad says 35; `scripts/apply-android-ux-bridge.sh` raises it, and moves the compile SDK to Android 14, which `build_android_app.sh` downloads once. The manifest turns off `enableOnBackInvokedCallback`, because Back goes through `onBackPressed`.
 
 Manifest already sets `android:allowBackup="false"`, camera/mic as optional features, `ghalbol://connect`, and verified `https://ghalbol.com/connect`.
 

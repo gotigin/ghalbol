@@ -395,3 +395,6 @@ report	Tilkynna
 report_body	Skrifaðu til {email} hvað gerðist. Þú getur líka lokað á viðkomandi.
 problem_nav	Vandamál kom upp í Ghal Bol — senda skýrslu
 problem_body	Skýrslan segir hvar forritið bilaði. Í henni eru engin skilaboð, nöfn eða lyklar.
+
+# ——— Android: the notice of the background service ———
+notify_on	Kveikt er á Ghal Bol — þú getur tekið á móti skilaboðum og símtölum

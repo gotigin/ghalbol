@@ -417,3 +417,6 @@ report	รายงาน
 report_body	เขียนถึง {email} ว่าเกิดอะไรขึ้น คุณยังบล็อกบุคคลนี้ได้ด้วย
 problem_nav	Ghal Bol พบปัญหา — ส่งรายงาน
 problem_body	รายงานบอกว่าแอปขัดข้องที่จุดใด ไม่มีข้อความ ชื่อ หรือคีย์
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol เปิดอยู่ — คุณรับข้อความและสายโทรได้

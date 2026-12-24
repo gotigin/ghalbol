@@ -417,3 +417,6 @@ report	Soo sheeg
 report_body	U qor {email} waxa dhacay. Qofkan waad xannibi kartaa sidoo kale.
 problem_nav	Ghal Bol cillad ayaa ku dhacday — dir warbixin
 problem_body	Warbixintu waxay sheegaysaa meesha uu app-ku ku fashilmay. Kuma jiraan farriimo, magacyo ama furayaal.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol wuu shidan yahay — waad heli kartaa farriimo iyo wicitaanno

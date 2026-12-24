@@ -395,3 +395,6 @@ report	Teata
 report_body	Kirjuta aadressile {email}, mis juhtus. Võid selle inimese ka blokeerida.
 problem_nav	Ghal Bolil oli probleem — saada aruanne
 problem_body	Aruanne ütleb, kus rakendus tõrkus. Selles pole sõnumeid, nimesid ega võtmeid.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol töötab — saad sõnumeid ja kõnesid vastu võtta

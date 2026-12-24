@@ -417,3 +417,6 @@ report	सिकायत करो
 report_body	कांई हुयो, {email} माथै लिखो। थे इण मिनख नै ब्लॉक ई कर सको हो।
 problem_nav	Ghal Bol में गड़बड़ हुई ही — रिपोर्ट भेजो
 problem_body	रिपोर्ट बतावै कै ऐप कठै बिगड़्यो। इण में कोई संदेसो, नांव या की कोनी।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू है — थानै संदेसा अर कॉल मिल सकै

@@ -417,3 +417,6 @@ report	Irrapporta
 report_body	Ikteb lil {email} x'ġara. Tista' wkoll timblokka lil din il-persuna.
 problem_nav	Ghal Bol kellu problema — ibgħat rapport
 problem_body	Ir-rapport jgħid fejn l-app falliet. Ma fihx messaġġi, ismijiet jew ċwievet.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol mixgħul — tista' tirċievi messaġġi u telefonati

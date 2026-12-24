@@ -417,3 +417,6 @@ report	ሪፖርት አድርግ
 report_body	የሆነውን ነገር ወደ {email} ይጻፉ። ይህን ሰው ማገድም ይችላሉ።
 problem_nav	Ghal Bol ችግር ገጥሞት ነበር — ሪፖርት ይላኩ
 problem_body	ሪፖርቱ መተግበሪያው የት እንደተበላሸ ይናገራል። መልዕክቶችን፣ ስሞችን ወይም ቁልፎችን አይይዝም።
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol በርቷል — መልዕክቶችን እና ጥሪዎችን መቀበል ይችላሉ

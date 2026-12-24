@@ -417,3 +417,6 @@ report	शिकायत करू
 report_body	की भेल, से {email} पर लिखू। अहाँ एहि व्यक्तिकेँ ब्लॉक सेहो कऽ सकैत छी।
 problem_nav	Ghal Bol मे समस्या भेल छल — रिपोर्ट पठाउ
 problem_body	रिपोर्ट बतबैत अछि जे ऐप कतय बिगड़ल। एहिमे कोनो संदेश, नाम वा कुंजी नहि अछि।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू अछि — अहाँ संदेश आ कॉल पाबि सकैत छी

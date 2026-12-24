@@ -417,3 +417,6 @@ report	ລາຍງານ
 report_body	ຂຽນຫາ {email} ວ່າເກີດຫຍັງຂຶ້ນ. ທ່ານຍັງສາມາດບລັອກຄົນນີ້ໄດ້.
 problem_nav	Ghal Bol ມີບັນຫາ — ສົ່ງລາຍງານ
 problem_body	ລາຍງານບອກວ່າແອັບຂັດຂ້ອງຢູ່ບ່ອນໃດ. ບໍ່ມີຂໍ້ຄວາມ, ຊື່ ຫຼື ກະແຈ.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol ເປີດຢູ່ — ທ່ານຮັບຂໍ້ຄວາມ ແລະ ສາຍໂທໄດ້
