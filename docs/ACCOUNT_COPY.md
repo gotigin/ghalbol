@@ -44,7 +44,7 @@ Code: `account_copy.rs` (format), `host/account_copy.rs` (what the app calls), `
 `GhalbolBackupAgent.java` hands over what the app wrote to `copy/` in its data folder, and puts what Google gives back into `copy/found-*`. It opens nothing.
 
 - **Key/value backup, not Auto Backup.** Auto Backup closes the app to read its files, and Ghal Bol would then miss messages and calls until it is opened and unlocked again. The price is a limit of 5 MB instead of 25.
-- The app writes a new copy at most once an hour, when something changed (within a minute when somebody was blocked or unblocked), and tells Android. Android sends it every few hours at most, over any network.
+- The app writes a new copy within a minute when somebody was added, renamed, removed, blocked or unblocked, and for new messages at most once an hour. Then it tells Android, which decides when to send it: about every four hours, over any network, and as a rule while the phone is charging. No app can make it earlier. Someone who removes the app before that has only the account file.
 - Nothing is handed over unless Android encrypts the backup with the screen lock (`FLAG_CLIENT_SIDE_ENCRYPTION_ENABLED`, Android 9) or copies straight to a new phone. Without a screen lock, Settings says so.
 - `onFullBackup` is empty, so `adb backup` and phone movers get no files.
 - Switching the copy off, or deleting the identity, removes it from Google with the next backup.

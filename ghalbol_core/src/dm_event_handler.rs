@@ -1153,7 +1153,7 @@ fn now_ms() -> i64 {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::app_paths::configure_android_data_directory;
     use crate::contacts_v1::find_by_public_key;
@@ -1163,7 +1163,7 @@ mod tests {
 
     const PK_A: &str = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
 
-    struct IsolatedStore {
+    pub(crate) struct IsolatedStore {
         _temp: TempDir,
         // Held for the whole test: the data dir + handler-context namespace are
         // process-global, so two of these tests running in parallel would clobber
@@ -1171,7 +1171,7 @@ mod tests {
         _guard: std::sync::MutexGuard<'static, ()>,
     }
 
-    fn isolated_store(ns: &str) -> IsolatedStore {
+    pub(crate) fn isolated_store(ns: &str) -> IsolatedStore {
         let guard = crate::app_paths::test_storage_isolation_lock()
             .lock()
             .unwrap_or_else(|e| e.into_inner());

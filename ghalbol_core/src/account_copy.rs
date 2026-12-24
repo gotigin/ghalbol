@@ -324,7 +324,7 @@ impl GoogleFiles {
         Ok(Self { dir: namespace_data_dir(cfg).map_err(|e| e.to_string())?.join("copy") })
     }
 
-    fn account(&self) -> PathBuf {
+    pub(crate) fn account(&self) -> PathBuf {
         self.dir.join("account")
     }
 

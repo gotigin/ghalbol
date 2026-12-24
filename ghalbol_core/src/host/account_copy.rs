@@ -1,6 +1,5 @@
 //! Copies of the account: the choice, the Google backup, the account file, and getting back in.
 
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
@@ -194,16 +193,39 @@ pub(super) fn drop_google_copy(app_namespace: &str) {
 const MESSAGES_EVERY: Duration = Duration::from_secs(60 * 60);
 const LOOK_EVERY: Duration = Duration::from_secs(60);
 
-/// Somebody was blocked or unblocked since the last copy: that one must not wait.
-static BLOCKS_CHANGED: AtomicBool = AtomicBool::new(false);
+/// A person in the contact list as its owner made them: added, named, blocked, address hidden.
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct Person {
+    key: String,
+    name: Option<String>,
+    known: bool,
+    blocked: bool,
+    hide_address: bool,
+}
 
-pub(super) fn blocks_changed() {
-    BLOCKS_CHANGED.store(true, Ordering::Relaxed);
+/// Whoever only wrote to us is left out: strangers must not be able to cause a copy every minute.
+fn chosen_people(app_namespace: &str) -> Result<Vec<Person>, String> {
+    let contacts = contacts_v1::list_contacts(app_namespace).map_err(|e| e.to_string())?;
+    let mut people: Vec<Person> = contacts
+        .into_iter()
+        .filter(|c| c.is_known || c.is_blocked)
+        .map(|c| Person {
+            key: c.public_key_hex,
+            name: c.display_alias,
+            known: c.is_known,
+            blocked: c.is_blocked,
+            hide_address: c.hide_address,
+        })
+        .collect();
+    // The list itself is in the order of the last messages.
+    people.sort_by(|a, b| a.key.cmp(&b.key));
+    Ok(people)
 }
 
 #[derive(Default)]
 struct LastCopy {
     contacts: u64,
+    people: Vec<Person>,
     chats: Option<(std::time::SystemTime, u64)>,
     at: Option<Instant>,
 }
@@ -244,18 +266,17 @@ fn refresh_google_copy(app_namespace: &str, last: &mut LastCopy) -> Result<(), S
     }
     let contacts = contacts_v1::contacts_change_version();
     let chats = crate::dm_transcript_store::chats_stamp(app_namespace);
-    // Every message changes the contact list too, so the time counts for both.
     let unchanged = contacts == last.contacts && (chats == last.chats || !settings.messages);
-    let blocks_changed = BLOCKS_CHANGED.swap(false, Ordering::Relaxed);
-    if !blocks_changed && last.at.is_some_and(|at| unchanged || at.elapsed() < MESSAGES_EVERY) {
+    if unchanged && last.at.is_some() {
         return Ok(());
     }
-    let written = GoogleFiles::new(&cfg)?.write(&cfg, &ident, settings.messages, now_ms());
-    if written.is_err() {
-        BLOCKS_CHANGED.fetch_or(blocks_changed, Ordering::Relaxed);
+    // Every message changes the contact list too, so messages wait. A change of people does not.
+    let people = chosen_people(app_namespace)?;
+    if people == last.people && last.at.is_some_and(|at| at.elapsed() < MESSAGES_EVERY) {
+        return Ok(());
     }
-    written?;
-    *last = LastCopy { contacts, chats, at: Some(Instant::now()) };
+    GoogleFiles::new(&cfg)?.write(&cfg, &ident, settings.messages, now_ms())?;
+    *last = LastCopy { contacts, people, chats, at: Some(Instant::now()) };
     tell_backup_service();
     Ok(())
 }
@@ -264,5 +285,45 @@ fn tell_backup_service() {
     #[cfg(target_os = "android")]
     if let Err(e) = crate::incoming_call_android::backup_data_changed() {
         crate::flow_log::warn("Copy", format!("backup service not told: {e}"));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::host;
+
+    const NS: &str = "test.copy.people";
+    const FRIEND: &str = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+    const STRANGER: &str = "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5";
+
+    #[test]
+    fn people_go_into_the_copy_at_once_and_messages_wait() {
+        let _store = crate::dm_event_handler::tests::isolated_store(NS);
+        let me = crate::create_or_unlock_identity_v1(&cfg(NS), "pw").unwrap();
+        crate::session_runtime::install_unlocked_identity(me).unwrap();
+        host::set_copies(NS, true, true).unwrap();
+        let account = GoogleFiles::new(&cfg(NS)).unwrap().account();
+        let mut last = LastCopy::default();
+        let mut renews = || {
+            std::fs::remove_file(&account).ok();
+            refresh_google_copy(NS, &mut last).unwrap();
+            account.exists()
+        };
+        assert!(renews(), "the first look");
+        assert!(!renews(), "nothing changed");
+        host::add_contact(NS, FRIEND, None).unwrap();
+        assert!(renews(), "added");
+        host::rename_contact(NS, FRIEND, "Amina").unwrap();
+        assert!(renews(), "named");
+        for block in [true, false] {
+            host::set_blocked(NS, FRIEND, block).unwrap();
+            assert!(renews(), "blocked: {block}");
+        }
+        contacts_v1::replace_preview(NS, FRIEND, "hello").unwrap();
+        contacts_v1::upsert_contact(NS, contacts_v1::SavedContact::unknown(STRANGER.into())).unwrap();
+        assert!(!renews(), "a message, and a stranger");
+        host::remove_contact(NS, FRIEND).unwrap();
+        assert!(renews(), "removed");
     }
 }
