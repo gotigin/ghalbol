@@ -38,7 +38,7 @@ This policy applies to anyone who installs or uses Ghal Bol and, where relevant,
 
 ## What Ghal Bol is (and is not)
 
-Ghal Bol provides **encrypted 1:1 text chat**, **voice notes**, **files**, **delivery/read receipts**, and **voice/video calls** between people who connect via **QR code or invite link**. It is **not** a traditional cloud messenger: there is **no central chat archive** operated by us. When the recipient is offline, a message waits on the delivery server as end-to-end encrypted ciphertext and is removed once the recipient's device acknowledges it (or when it expires). Each device keeps its own chat history. The shipping app uses Ghal Bol-operated coordination and delivery; a customer cloud plan is not required.
+Ghal Bol provides **encrypted 1:1 text chat**, **voice notes**, **files**, **delivery/read receipts**, and **voice/video calls** between people who connect via **QR code or invite link**. It is **not** a traditional cloud messenger: there is **no central chat archive** operated by us. When the recipient is offline, a message waits on the delivery server as end-to-end encrypted ciphertext and is removed once the recipient's device acknowledges it (or when it expires). Each device keeps its own chat history. The app uses Ghal Bol-operated coordination and delivery.
 
 ---
 
@@ -67,6 +67,8 @@ When you send a **chat message**:
 2. Opaque ciphertext is uploaded to the **Ghal Bol delivery server** (temporary mailbox). The server cannot decrypt it.
 3. The recipient downloads, decrypts locally, and sends delivery/read signals through the same mailbox path.
 
+**Signatures:** Each message you send carries your digital signature. It is stored with the message on your device and on the recipient's device, inside the encrypted part, so our servers don't see it. It lets the recipient be sure the message is from you, and it could also let them prove to others what you wrote. Deleting a message for everyone also asks the recipient's app to erase its signature.
+
 When you place a **voice or video call**:
 
 1. Signaling and media use **native connect** (direct on LAN when possible, otherwise the coord byte bridge).
@@ -84,7 +86,7 @@ When you place a **voice or video call**:
 
 ## Coordination server (presence only)
 
-To help peers find each other on the internet, the app registers with a **coordination server** (default: `https://coord.ghalbol.com`). This service is **Tier 1 discovery only** — it does **not** store chats or call content.
+To help peers find each other on the internet, the app registers with a **coordination server** (default: `https://coord.ghalbol.com`). This service is for **finding people only** — it does **not** store chats or call content.
 
 When your app is online and registered, the server may store:
 
@@ -122,7 +124,7 @@ Invites (e.g. `https://ghalbol.com/connect/<public_key_hex>` or `ghalbol://conne
 
 ## Android background processing
 
-On Android, networking runs in the app process (there is no separate background service). Incoming calls, new messages and a locked keystore post notifications. A new-message notification shows the contact's name and only "New message", "Voice message" or "File" — never the message text. After a phone restart or an app update, `GhalbolBootReceiver` posts a notification saying Ghal Bol is off until you open and unlock it (it cannot open the app by itself on Android 10+); the notification holds no contact or message data. OEM battery limits may still delay mail until the process is running. The app sets `android:allowBackup="false"` so the OS does not include the encrypted keystore or chat stores in automatic cloud / adb backups.
+On Android, a background service keeps the app connected from unlock until you log out, so that messages and calls arrive while you use other apps or after you swipe the app away. A quiet notice shows that it is on. During a call it also keeps the microphone on when you switch to another app, until the call ends. Incoming calls, new messages and a locked keystore post notifications. A new-message notification shows the contact's name and only "New message", "Voice message" or "File" — never the message text. After a phone restart or an app update, `GhalbolBootReceiver` posts a notification saying Ghal Bol is off until you open and unlock it (it cannot open the app by itself on Android 10+); the notification holds no contact or message data. OEM battery limits may still delay mail until the process is running. The app sets `android:allowBackup="false"` so the OS does not include the encrypted keystore or chat stores in automatic cloud / adb backups.
 
 ---
 

@@ -100,7 +100,7 @@ Stored and transmitted as opaque JSON; server **must not** decrypt.
 }
 ```
 
-**Inner plaintext** (before seal): `{"text":"…"}` — same semantic as DM v1 text body.
+**Inner plaintext** (before seal): `{"text":"…","proof":{…}}` — same as the DM v1 text body. `proof` is the sender's lasting signature over the message ([GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md) § Lasting signature).
 
 **Cipher (v1 shipping):** [`offline_seal_v1.rs`](../ghalbol_core/src/offline_seal_v1.rs) — `0x10` secp256k1 ECDH, `0x11` ed25519 (X25519 after birational map), `0x12` ecdsa-p256 ECDH. See [`MULTI_ALGO.md`](MULTI_ALGO.md).
 

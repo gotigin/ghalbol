@@ -34,6 +34,7 @@ pub fn add_contact(
     alias: Option<&str>,
 ) -> Result<(), String> {
     let pk = super::require_contact_pk(public_key_hex)?;
+    refuse_blocked(app_namespace, &pk)?;
     let contact = SavedContact {
         public_key_hex: pk,
         display_alias: alias.map(str::to_string),
@@ -81,9 +82,18 @@ pub fn rename_contact(
     Ok(())
 }
 
+/// Adding, calling or writing to somebody never lifts a block; only [`set_blocked`] does.
+fn refuse_blocked(app_namespace: &str, public_key_hex: &str) -> Result<(), String> {
+    if contacts_v1::is_blocked(app_namespace, public_key_hex) {
+        return Err("Blocked".into());
+    }
+    Ok(())
+}
+
 pub fn mark_known(app_namespace: &str, public_key_hex: &str) -> Result<(), String> {
     let pk = super::require_contact_pk(public_key_hex)?;
-    contacts_v1::set_contact_trust(app_namespace, &pk, Some(true), Some(false))
+    refuse_blocked(app_namespace, &pk)?;
+    contacts_v1::set_contact_trust(app_namespace, &pk, Some(true), None)
         .map_err(|e| e.to_string())?;
     Ok(())
 }
@@ -110,10 +120,15 @@ pub fn remove_contact(app_namespace: &str, public_key_hex: &str) -> Result<(), S
     contacts_v1::remove_contact(app_namespace, &contact).map_err(|e| e.to_string())
 }
 
+/// Block or unblock. A call with somebody who gets blocked ends at once, and the connection to them
+/// is closed a moment later, after it has carried the end of the call.
 pub fn set_blocked(app_namespace: &str, public_key_hex: &str, blocked: bool) -> Result<(), String> {
     let pk = super::require_contact_pk(public_key_hex)?;
     contacts_v1::set_contact_trust(app_namespace, &pk, None, Some(blocked))
         .map_err(|e| e.to_string())?;
+    if blocked {
+        super::calls::end_call_with(&pk);
+    }
     Ok(())
 }
 
@@ -145,7 +160,14 @@ pub fn invite_preview(raw: &str) -> Result<(String, Option<String>), String> {
     Ok((wire, crate::connect_invite_v1::global_alias_from_invite(&value)))
 }
 
+/// Add the contact an invitation link is for, and return their key.
+///
+/// A contact's bare key works too, for people who exchange keys themselves.
 pub fn accept_invite(app_namespace: &str, raw: &str) -> Result<String, String> {
+    if let Ok(key) = super::require_contact_pk(raw.trim()) {
+        add_contact(app_namespace, &key, None)?;
+        return Ok(key);
+    }
     let (wire, alias) = invite_preview(raw)?;
     add_contact(app_namespace, &wire, alias.as_deref())?;
     Ok(wire)
@@ -227,9 +249,20 @@ fn roster_entry(c: SavedContact) -> RosterEntry {
     }
 }
 
-pub(crate) fn note_outbound_trust(peer_public_key_hex: &str) {
+/// Before we call somebody. Fails if they are blocked.
+pub(crate) fn may_reach(peer_public_key_hex: &str) -> Result<(), String> {
+    match crate::dm_event_handler::active_app_namespace() {
+        Some(ns) => refuse_blocked(&ns, peer_public_key_hex),
+        None => Ok(()),
+    }
+}
+
+/// Before we write to somebody: they become a known contact. Fails if they are blocked.
+pub(crate) fn note_outbound_trust(peer_public_key_hex: &str) -> Result<(), String> {
+    may_reach(peer_public_key_hex)?;
     if let Some(ns) = crate::dm_event_handler::active_app_namespace() {
         let _ = mark_known(&ns, peer_public_key_hex);
     }
+    Ok(())
 }
 

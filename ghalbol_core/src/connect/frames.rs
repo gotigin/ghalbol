@@ -28,6 +28,11 @@ pub(crate) struct WireDispatchCtx {
 }
 
 pub(crate) async fn dispatch_mux_payload(channel: u32, payload: &[u8], ctx: &WireDispatchCtx) {
+    // A session from before the block may still be open.
+    if ctx.session.is_blocked(&ctx.peer) {
+        native_log::debug("connect", format!("drop frame of blocked {}", ctx.peer));
+        return;
+    }
     match channel {
         CHANNEL_MSG => handle_channel0_frame(payload, ctx).await,
         CHANNEL_CALL_AUDIO => handle_call_media_payload(payload, ctx, false).await,
@@ -135,6 +140,7 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                     &t.id,
                     &t.text,
                     t.about.as_ref(),
+                    t.proof.as_ref(),
                     &t.sender_public_key_hex,
                     t.created_at_ms,
                     received_at_ms,
@@ -222,6 +228,7 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                     &v.id,
                     v.duration_ms,
                     &audio_path,
+                    v.proof.as_ref(),
                     &v.sender_public_key_hex,
                     v.created_at_ms,
                     received_at_ms,
@@ -328,6 +335,7 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                         &a.file_name,
                         &a.mime_type,
                         a.size_plaintext,
+                        a.proof.as_ref(),
                         &a.sender_public_key_hex,
                         a.created_at_ms,
                         received_at_ms,

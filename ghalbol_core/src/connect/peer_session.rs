@@ -292,6 +292,11 @@ impl PeerSessionRegistry {
             .unwrap_or_default()
     }
 
+    /// Everybody with an open session, whatever its path.
+    pub fn session_peers(&self) -> Vec<SessionPeer> {
+        self.sessions.read().map(|g| g.keys().cloned().collect()).unwrap_or_default()
+    }
+
     /// Stop every live Noise/mux task (log out / worker shutdown).
     pub fn abort_all_sessions(&self) {
         if let Ok(g) = self.sessions.read() {
@@ -580,11 +585,12 @@ pub(crate) async fn start_session_io<R, W>(
         });
         return;
     }
-    if direct && !session.may_show_address_to(&peer_wire) {
+    if session.is_blocked(&peer_wire) || (direct && !session.may_show_address_to(&peer_wire)) {
         if is_outbound {
             end_outbound_dial(&registry, &expected_peer, &peer_wire);
         }
-        native_log::info("connect", format!("no direct session with {peer_wire}"));
+        let path = if direct { "direct " } else { "" };
+        native_log::info("connect", format!("no {path}session with {peer_wire}"));
         return;
     }
     session.register_dm_peer_key(&peer_wire);

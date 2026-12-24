@@ -33,12 +33,9 @@ remove	Tynnu
 share	Rhannu gwahoddiad
 paste	Gludo dolen gwahoddiad
 paste_body	Gludwch ddolen ghalbol:// neu https://ghalbol.com/connect/.
-add	Ychwanegu cyswllt drwy allwedd gyhoeddus
-add_body	Mae'r gwestai'n cadw allwedd gyhoeddus y gwesteiwr. Does dim angen eich allwedd chi ar y gwesteiwr yn gyntaf.
 none	Dim cysylltiadau eto
 blocked	Cysylltiadau wedi'u rhwystro
-blocked_empty	Dim cysylltiadau wedi'u rhwystro. Gludwch allwedd gyhoeddus isod i rwystro rhywun sydd eisoes ar eich rhestr.
-blocked_help	Gludwch allwedd gyhoeddus isod a thapio Rhwystro/dadrwystro i ddadrwystro.
+blocked_empty	Dim cysylltiadau wedi'u rhwystro.
 tap_to_resend	Tapiwch i ailanfon
 decline	Gwrthod
 flip_camera	Troi'r camera
@@ -130,30 +127,21 @@ release_to_send	{time} · gollyngwch i anfon
 unmute	Dad-dewi
 send_a_file	Anfon ffeil
 joining	Yn ymuno…
-contacts_pane_body	Pobl rydych chi'n sgwrsio â nhw. Ychwanegwch drwy allwedd gyhoeddus, ailenwch neu tynnwch. Mae rhwystro'n berthnasol i'r ddyfais hon yn unig.
-nav_contacts	Cysylltiadau — ychwanegu, ailenwi neu dynnu drwy allwedd gyhoeddus
 nav_blocked	Cysylltiadau wedi'u rhwystro — pobl rydych chi wedi'u rhwystro ar y ddyfais hon
 contacts_help_no_chat	Agorwch sgwrs yn gyntaf i ailenwi neu dynnu'r cyswllt hwnnw. Teipiwch enw newydd yn Enw dangos, yna Cadw i ailenwi; gadewch yr enw'n wag a Cadw i'w dynnu.
 contacts_help_open_chat	Sgwrs ar agor: {key}\nTeipiwch enw newydd yn Enw dangos → Cadw i ailenwi.\nCliriwch yr enw a Cadw i'w dynnu.
-invite_pane_body	Rhannwch eich gwahoddiad fel y gall gwestai gadw eich allwedd gyhoeddus a'ch ffonio. Does dim angen eu hallwedd nhw arnoch yn gyntaf.
 show_qr_invitation	Dangos gwahoddiad QR
 copy_invitation_link	Copïo dolen gwahoddiad
 copy_public_key	Copïo allwedd gyhoeddus
 join_someone	Ymuno â rhywun
-nav_paste_invite	Gludo dolen gwahoddiad neu URI ghalbol://
 nav_scan_invite	Sganio QR gwahoddiad â'r camera
 nav_qr_picture	Ymuno o lun QR — PNG neu JPEG
 your_qr_invitation	Eich gwahoddiad QR
-invite_qr_body	Mae'r QR yn cynnwys eich gwahoddiad https://ghalbol.com (allwedd gyhoeddus ac enw dangos). Mae'r person arall yn tapio Ymuno ac yn sganio'r cod hwn, neu'n gludo'r ddolen.
 copy_link	Copïo dolen
 invitation_link	Dolen gwahoddiad
-scan_body	Anelwch y camera at QR gwahoddiad Ghal Bol (https://ghalbol.com/connect/… neu ghalbol://). Rhagolwg byw isod; mae'r sganio'n parhau nes darllen gwahoddiad neu nes i chi fynd Nôl.
 scan_again	Sganio eto
 choose_qr_picture	Dewiswch lun QR
 pictures	Lluniau
-your_identity	Eich hunaniaeth
-identity_blurb	Mae QR a dolenni gwahoddiad yn cynnwys allwedd gyhoeddus eich hunaniaeth — nid cyfeiriadau IP. Ar ôl i rywun eich ychwanegu, mae'r ap yn dod o hyd i chi drwy gydlynu, yr un Wi‑Fi, neu pan fyddwch chi'n cysylltu â nhw.
-identity_detail	Gofod enwau: {namespace}\nHunaniaeth (rhannwch hon):\n{key}
 display_name_title	Enw dangos ar wahoddiadau
 display_name_help	Enw dewisol y mae gwesteion yn ei weld wrth sganio eich QR. Wedi'i gadw ar y ddyfais hon.
 your_name_optional	Eich enw (dewisol)
@@ -174,7 +162,6 @@ current_password	Cyfrinair presennol
 new_password	Cyfrinair newydd
 confirm_new_password	Cadarnhau'r cyfrinair newydd
 paste_keystore_backup	Gludwch gopi wrth gefn JSON y storfa allweddi
-public_key	Allwedd gyhoeddus
 display_name	Enw dangos
 custom_status	Statws personol
 status_available	Ar gael
@@ -288,7 +275,6 @@ msg_saved_to	Wedi'i gadw yn {path}
 msg_saved_to_downloads_as	Wedi'i gadw yn Lawrlwythiadau fel {name}
 msg_could_not_save_attachment	Doedd dim modd cadw'r atodiad: {error}
 msg_attachment_missing	Mae ffeil yr atodiad ar goll
-msg_attachment_too_large_to_save	Mae ffeil yr atodiad yn rhy fawr i'w chadw
 msg_attachment_too_large	Mae ffeil yr atodiad yn rhy fawr.
 msg_attachment_empty	Mae'r atodiad yn wag.
 msg_attachment_offer_expired	Mae'r atodiad wedi dod i ben.
@@ -378,6 +364,7 @@ reply	Ateb
 copy	Copïo
 edit	Golygu
 edited	Golygwyd
+not_signed	Heb ei lofnodi
 pin	Pinio
 unpin	Dadbinio
 delete_for_me	Dileu i mi
@@ -397,3 +384,6 @@ report	Adrodd
 report_body	Ysgrifennwch at {email} beth ddigwyddodd. Gallwch hefyd rwystro'r person hwn.
 problem_nav	Cafodd Ghal Bol broblem — anfonwch adroddiad
 problem_body	Mae'r adroddiad yn dweud ble methodd yr ap. Nid oes ynddo negeseuon, enwau nac allweddi.
+
+# ——— Android: the notice of the background service ———
+notify_on	Mae Ghal Bol ymlaen — gallwch dderbyn negeseuon a galwadau

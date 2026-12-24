@@ -38,12 +38,9 @@ remove	Remove
 share	Share invitation
 paste	Paste invitation link
 paste_body	Paste a ghalbol:// or https://ghalbol.com/connect/ link.
-add	Add contact by public key
-add_body	The guest stores the host public key. The host does not need yours first.
 none	No contacts yet
 blocked	Blocked contacts
-blocked_empty	No blocked contacts. Paste a public key below to block someone already in your list.
-blocked_help	Paste a public key below and tap Toggle block to unblock.
+blocked_empty	No blocked contacts.
 tap_to_resend	Tap to resend
 decline	Decline
 flip_camera	Flip camera
@@ -139,34 +136,25 @@ release_to_send	{time} · release to send
 unmute	Unmute
 send_a_file	Send a file
 joining	Joining…
-contacts_pane_body	People you chat with. Add by public key, rename, or remove. Blocking is local to this device.
-nav_contacts	Contacts — add, rename, or remove by public key
 nav_blocked	Blocked contacts — people you blocked on this device
 contacts_help_no_chat	Open a chat first to rename or remove that contact. Type a new name in Display name, then Save to rename; leave the name empty and Save to remove.
 contacts_help_open_chat	Open chat: {key}\nType a new name in Display name → Save to rename.\nClear the name and Save to remove.
 
 # ——— Invite ———
-invite_pane_body	Share your invitation so a guest can store your public key and dial. You do not need theirs first.
 show_qr_invitation	Show QR invitation
 copy_invitation_link	Copy invitation link
 copy_public_key	Copy public key
 join_someone	Join someone
-nav_paste_invite	Paste invitation link or ghalbol:// URI
 nav_scan_invite	Scan invitation QR with camera
 nav_qr_picture	Join from QR picture — PNG or JPEG
 your_qr_invitation	Your QR invitation
-invite_qr_body	QR encodes your https://ghalbol.com invite (public key and display name). The other person taps Join and scans this code, or pastes the link.
 copy_link	Copy link
 invitation_link	Invitation link
-scan_body	Point the camera at a Ghal Bol invitation QR (https://ghalbol.com/connect/… or ghalbol://). Live preview below; scanning continues until an invite is read or you go Back.
 scan_again	Scan again
 choose_qr_picture	Choose a QR picture
 pictures	Pictures
 
 # ——— Settings ———
-your_identity	Your identity
-identity_blurb	QR and invitation links encode your identity public key — not IP addresses. After someone adds you, the app finds you via coordination, same Wi‑Fi, or when you connect to them.
-identity_detail	Namespace: {namespace}\nIdentity (share this):\n{key}
 display_name_title	Display name on invitations
 display_name_help	Optional name guests see when they scan your QR. Saved on this device.
 your_name_optional	Your name (optional)
@@ -187,7 +175,6 @@ current_password	Current password
 new_password	New password
 confirm_new_password	Confirm new password
 paste_keystore_backup	Paste keystore JSON backup
-public_key	Public key
 display_name	Display name
 custom_status	Custom status
 status_available	Available
@@ -307,7 +294,6 @@ msg_saved_to	Saved to {path}
 msg_saved_to_downloads_as	Saved to Downloads as {name}
 msg_could_not_save_attachment	Could not save attachment: {error}
 msg_attachment_missing	Attachment file is missing
-msg_attachment_too_large_to_save	Attachment file is too large to save
 msg_attachment_too_large	attachment file is too large
 msg_attachment_empty	attachment is empty
 msg_attachment_offer_expired	attachment offer expired
@@ -401,6 +387,7 @@ reply	Reply
 copy	Copy
 edit	Edit
 edited	Edited
+not_signed	Not signed
 pin	Pin
 unpin	Unpin
 delete_for_me	Delete for me
@@ -420,3 +407,6 @@ report	Report
 report_body	Write to {email} what happened. You can also block this person.
 problem_nav	Ghal Bol had a problem — send a report
 problem_body	The report says where the app failed. It holds no messages, names or keys.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol is on — you can receive messages and calls

@@ -56,6 +56,7 @@ The UI shows `delivery` only after the transcript on disk says so.
 - Poll applies events for display. Poll does not send acks.
 - Outbound `pending` while the peer already has the text is normal. Devices do not sync transcripts.
 - Receipts are pushed only while the sender is connected. After every connect the client asks the mailbox for the state of its messages (`mailbox.outbox.list`), so receipts from while the app was closed still arrive.
+- "Read" and "played" receipts are only queued when a chat is opened or left, or a voice note ends. The delivery worker sends them within about a second on the connection it already has; the UI thread never waits for the network. One that fails waits longer before each new try (1 s up to about 8 minutes) and does not hold up the others.
 - State only moves forward: `pending` → `sent` → `delivered` → `read`. `read` never downgrades to `delivered`.
 
 | Text (`GHALBOL_DELIVERY_URL` set) | Transcript | Meaning |
@@ -89,7 +90,11 @@ One store, encrypted on disk (§ Encrypted storage), for LAN and WAN. Load a thr
 - A scanned or manually added contact starts `is_known: true`.
 - A row created by the first inbound message starts `is_known: false`.
 - Unknown peers still receive messages and still get `ack_received`.
-- Add, or the first outbound send, sets `is_known: true`. Block sets `is_blocked: true`.
+- Add, or the first outbound send, sets `is_known: true`. Block sets `is_blocked: true`, and only Unblock takes it back: a blocked person can't be added, called or written to, renaming keeps the block, and removing the contact keeps it without the name.
+- A blocked person gets no session with this device, neither direct nor through the bridge. Their calls don't ring, and nothing they send is stored. They are not told: a call looks as if the device were offline, and a message is taken off the delivery server and dropped, so it reads as delivered.
+- Blocking ends a call with that person, ringing or running, and closes an open session with them within two seconds.
+- What a blocked person sends is taken from the mailbox and dropped before anything is saved. They get no read or played marks and not our availability, and theirs is ignored. Availability never adds a contact.
+- If the contacts can't be read, the last known list of blocked people counts. If there is none since the unlock, nothing is taken in: mail stays in the mailbox and direct messages stay unconfirmed, so both come again.
 - Trust does not change foreground order or ack policy.
 
 ## Calls
@@ -110,7 +115,7 @@ Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `pub
 |------|----------|
 | Keystore | Encrypted identity |
 | `ghalbol/contacts-{key id}.sealed` | Roster, alias, preview, unread, trust, `chat_room_exit_at_ms` |
-| `ghalbol/chats-{key id}.sealed` | Lines, `delivery`, `received_at_ms`, `read_ack_sent` |
+| `ghalbol/chats-{key id}.sealed` | Lines, `delivery`, `received_at_ms`, `read_ack_sent`, and the sender's signature of each message (`proof`; [GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md) § Lasting signature) |
 | `ghalbol/media/{hidden name}.sealed` | Voice notes, photos and files |
 | `ghalbol/open/` | Unencrypted copy of the one file another app is showing (**Open**). Never used on Android; on Linux only without `XDG_RUNTIME_DIR` |
 | `preferences_v1.json` | Locale and coord URL, readable before unlock. Display name, availability and "Hide my address", sealed in `sealed_private`. If they do not open, the address stays hidden |
@@ -122,6 +127,7 @@ Everything a person wrote, received or named is encrypted on the device. Code: `
 - **Key.** HKDF-SHA256 of the identity secret, which only the app password opens (Argon2id keystore). Changing the password or restoring a keystore backup keeps the key. Nothing else has to be kept safe, and there is no way in without the password or the private key.
 - **The owner is never locked out.** The private key and its algorithm always open everything that is theirs. Forgotten password: `host::unlock_with_private_key` (**Forgot password?** on the unlock screen) checks that the key belongs to the identity on the device and sets a new password; a keystore too damaged to read is kept aside and replaced. New device or reinstall: import the key, and copied app data opens as before. Never bind stored data to anything else, such as the device, the password or a key that changes.
 - **Format.** `GBSEAL1\0 ‖ nonce24 ‖ ciphertext ‖ tag16`, XChaCha20-Poly1305, with the file's purpose authenticated.
+- **Large files** are sealed in pieces of 32 KB (`piece_file.rs`, magic `GBPIECE1`), so no file has to fit in memory. Each piece is bound to its file, its place and whether it is the last one. Until a file is complete its name ends in `.part`. Picked files on Android and everything read through `local_media::source` use this; `local_media::read` opens both formats.
 - **One set of files per identity.** The key id in the name comes from the key. After **Delete identity** the files stay and only that identity's backup opens them; a new identity starts empty.
 - **Logged out** (`host::lock`) nothing can be read or written. Hiding the hub does not log out, so messages keep arriving.
 - **Media paths.** Transcript rows hold the path a file would have without encryption (`…/voice/{id}.opus`, `…/attach/downloads/{id}-{name}`). Never open such a path directly: use `local_media::read`, `write` and `len`. The name on disk is derived from the key, so it does not give the file name away. A path from the device the data was moved from still finds its file.

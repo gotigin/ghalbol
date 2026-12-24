@@ -33,12 +33,9 @@ remove	Entfernen
 share	Einladung teilen
 paste	Einladungslink einfügen
 paste_body	Fügen Sie einen ghalbol://- oder https://ghalbol.com/connect/-Link ein.
-add	Kontakt per öffentlichem Schlüssel hinzufügen
-add_body	Der Gast speichert den öffentlichen Schlüssel des Gastgebers. Der Gastgeber braucht Ihren nicht zuerst.
 none	Noch keine Kontakte
 blocked	Blockierte Kontakte
-blocked_empty	Keine blockierten Kontakte. Fügen Sie unten einen öffentlichen Schlüssel ein, um jemanden aus Ihrer Liste zu blockieren.
-blocked_help	Fügen Sie unten einen öffentlichen Schlüssel ein und tippen Sie auf „Blockierung umschalten“, um die Blockierung aufzuheben.
+blocked_empty	Keine blockierten Kontakte.
 tap_to_resend	Zum erneuten Senden tippen
 decline	Ablehnen
 flip_camera	Kamera wechseln
@@ -130,30 +127,21 @@ release_to_send	{time} · zum Senden loslassen
 unmute	Ton an
 send_a_file	Datei senden
 joining	Beitritt läuft…
-contacts_pane_body	Personen, mit denen Sie chatten. Per öffentlichem Schlüssel hinzufügen, umbenennen oder entfernen. Blockieren gilt nur auf diesem Gerät.
-nav_contacts	Kontakte — per öffentlichem Schlüssel hinzufügen, umbenennen oder entfernen
 nav_blocked	Blockierte Kontakte — Personen, die Sie auf diesem Gerät blockiert haben
 contacts_help_no_chat	Öffnen Sie zuerst einen Chat, um diesen Kontakt umzubenennen oder zu entfernen. Geben Sie unter Anzeigename einen neuen Namen ein und tippen Sie zum Umbenennen auf Speichern; lassen Sie den Namen leer und tippen Sie auf Speichern, um ihn zu entfernen.
 contacts_help_open_chat	Offener Chat: {key}\nNeuen Namen unter Anzeigename eingeben → Speichern zum Umbenennen.\nNamen löschen und Speichern zum Entfernen.
-invite_pane_body	Teilen Sie Ihre Einladung, damit ein Gast Ihren öffentlichen Schlüssel speichern und Sie anrufen kann. Sie brauchen seinen nicht zuerst.
 show_qr_invitation	QR-Einladung anzeigen
 copy_invitation_link	Einladungslink kopieren
 copy_public_key	Öffentlichen Schlüssel kopieren
 join_someone	Jemandem beitreten
-nav_paste_invite	Einladungslink oder ghalbol://-URI einfügen
 nav_scan_invite	Einladungs-QR mit der Kamera scannen
 nav_qr_picture	Über ein QR-Bild beitreten — PNG oder JPEG
 your_qr_invitation	Ihre QR-Einladung
-invite_qr_body	Der QR-Code enthält Ihre https://ghalbol.com-Einladung (öffentlicher Schlüssel und Anzeigename). Die andere Person tippt auf Beitreten und scannt diesen Code oder fügt den Link ein.
 copy_link	Link kopieren
 invitation_link	Einladungslink
-scan_body	Richten Sie die Kamera auf einen Ghal Bol-Einladungs-QR (https://ghalbol.com/connect/… oder ghalbol://). Unten sehen Sie die Vorschau; der Scan läuft, bis eine Einladung erkannt wird oder Sie auf Zurück tippen.
 scan_again	Erneut scannen
 choose_qr_picture	QR-Bild wählen
 pictures	Bilder
-your_identity	Ihre Identität
-identity_blurb	QR-Codes und Einladungslinks enthalten den öffentlichen Schlüssel Ihrer Identität — keine IP-Adressen. Nachdem jemand Sie hinzugefügt hat, findet die App Sie über den Koordinationsdienst, dasselbe WLAN oder wenn Sie sich mit der Person verbinden.
-identity_detail	Namensraum: {namespace}\nIdentität (zum Teilen):\n{key}
 display_name_title	Anzeigename in Einladungen
 display_name_help	Optionaler Name, den Gäste sehen, wenn sie Ihren QR-Code scannen. Wird auf diesem Gerät gespeichert.
 your_name_optional	Ihr Name (optional)
@@ -174,7 +162,6 @@ current_password	Aktuelles Passwort
 new_password	Neues Passwort
 confirm_new_password	Neues Passwort bestätigen
 paste_keystore_backup	JSON-Sicherung des Schlüsselspeichers einfügen
-public_key	Öffentlicher Schlüssel
 display_name	Anzeigename
 custom_status	Eigener Status
 status_available	Verfügbar
@@ -288,7 +275,6 @@ msg_saved_to	Gespeichert unter {path}
 msg_saved_to_downloads_as	In „Downloads“ gespeichert als {name}
 msg_could_not_save_attachment	Anhang konnte nicht gespeichert werden: {error}
 msg_attachment_missing	Die Anhangsdatei fehlt
-msg_attachment_too_large_to_save	Der Anhang ist zu groß zum Speichern
 msg_attachment_too_large	Die Anhangsdatei ist zu groß.
 msg_attachment_empty	Der Anhang ist leer.
 msg_attachment_offer_expired	Das Dateiangebot ist abgelaufen.
@@ -378,6 +364,7 @@ reply	Antworten
 copy	Kopieren
 edit	Bearbeiten
 edited	Bearbeitet
+not_signed	Nicht signiert
 pin	Anheften
 unpin	Lösen
 delete_for_me	Für mich löschen
@@ -397,3 +384,6 @@ report	Melden
 report_body	Schreiben Sie an {email}, was passiert ist. Sie können die Person auch blockieren.
 problem_nav	Ghal Bol hatte ein Problem — Bericht senden
 problem_body	Der Bericht sagt, wo die App versagt hat. Er enthält keine Nachrichten, Namen oder Schlüssel.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol ist an — Sie können Nachrichten und Anrufe empfangen

@@ -17,6 +17,8 @@
 mod android_camera;
 mod android_biometric;
 #[cfg(target_os = "android")]
+mod android_app;
+#[cfg(target_os = "android")]
 mod android_network;
 mod address_privacy;
 mod app_paths;
@@ -93,6 +95,7 @@ mod incoming_call_notify;
 mod keystore_v1;
 mod local_media;
 mod local_store;
+mod flutter_upgrade;
 mod local_upgrade;
 #[cfg(not(target_arch = "wasm32"))]
 mod message_notify;
@@ -112,12 +115,14 @@ mod linux_network;
 // Built for tests everywhere so its classifier is covered on Linux CI.
 #[cfg(any(target_os = "windows", test))]
 mod windows_network;
+pub mod message_proof;
 mod msg_v1;
 mod multiaddr_local;
 #[cfg(not(target_arch = "wasm32"))]
 mod p2p_runtime;
 mod peer_id_util;
 pub mod photo;
+mod piece_file;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod links;
 #[cfg(not(target_arch = "wasm32"))]

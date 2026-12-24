@@ -33,12 +33,9 @@ remove	हटाओ
 share	न्योता शेयर करो
 paste	न्योते दा लिंक पेस्ट करो
 paste_body	इक ghalbol:// जां https://ghalbol.com/connect/ लिंक पेस्ट करो।
-add	पब्लिक की कन्नै संपर्क जोड़ो
-add_body	मेहमान मेज़बान दी पब्लिक की सांभी लैंदा ऐ। मेज़बान गी पैह्लें तुंदी की दी लोड़ नेईं।
 none	अजें कोई संपर्क नेईं
 blocked	ब्लॉक कीते गेदे संपर्क
-blocked_empty	कोई संपर्क ब्लॉक नेईं। अपनी लिस्ट च कुसै गी ब्लॉक करने आस्तै थल्लै उंदी पब्लिक की पेस्ट करो।
-blocked_help	अनब्लॉक करने आस्तै थल्लै पब्लिक की पेस्ट करो ते «ब्लॉक बदलो» दबाओ।
+blocked_empty	कोई संपर्क ब्लॉक नेईं।
 tap_to_resend	फ्ही भेजने आस्तै दबाओ
 decline	नामंजूर
 flip_camera	कैमरा बदलो
@@ -130,30 +127,21 @@ release_to_send	{time} · भेजने आस्तै छोड़ो
 unmute	अनम्यूट
 send_a_file	फाइल भेजो
 joining	जुड़ा करदा ऐ…
-contacts_pane_body	ओह् लोक जिंदे कन्नै तुस चैट करदे ओ। पब्लिक की कन्नै जोड़ो, नां बदलो जां हटाओ। ब्लॉक करना सिर्फ इस डिवाइस पर लागू होंदा ऐ।
-nav_contacts	संपर्क — पब्लिक की कन्नै जोड़ो, नां बदलो जां हटाओ
 nav_blocked	ब्लॉक कीते गेदे संपर्क — जिनेंगी तुसें इस डिवाइस पर ब्लॉक कीता
 contacts_help_no_chat	उस संपर्क दा नां बदलने जां उसगी हटाने आस्तै पैह्लें उसदी चैट खोह्लो। नां बदलने आस्तै «डिस्प्ले नां» च नमां नां लिखो ते «सेव करो» दबाओ; हटाने आस्तै नां खाली छोड़ियै «सेव करो» दबाओ।
 contacts_help_open_chat	खुल्ली दी चैट: {key}\n«डिस्प्ले नां» च नमां नां लिखो → नां बदलने आस्तै «सेव करो»।\nनां मटाइयै «सेव करो» दबाओ तां संपर्क हटी जाग।
-invite_pane_body	अपना न्योता शेयर करो तां जे मेहमान तुंदी पब्लिक की सांभियै तुसेंगी कॉल करी सकै। तुसें गी पैह्लें उंदी की दी लोड़ नेईं।
 show_qr_invitation	QR न्योता दस्सो
 copy_invitation_link	न्योते दा लिंक कॉपी करो
 copy_public_key	पब्लिक की कॉपी करो
 join_someone	कुसै कन्नै जुड़ो
-nav_paste_invite	न्योते दा लिंक जां ghalbol:// URI पेस्ट करो
 nav_scan_invite	कैमरे कन्नै न्योते दा QR स्कैन करो
 nav_qr_picture	QR तस्वीर कन्नै जुड़ो — PNG जां JPEG
 your_qr_invitation	तुंदा QR न्योता
-invite_qr_body	QR च तुंदा https://ghalbol.com न्योता ऐ (पब्लिक की ते डिस्प्ले नां)। दूआ माह्नू «जुड़ो» दबाइयै एह् कोड स्कैन करै, जां लिंक पेस्ट करै।
 copy_link	लिंक कॉपी करो
 invitation_link	न्योते दा लिंक
-scan_body	कैमरे गी Ghal Bol न्योते दे QR पासै करो (https://ghalbol.com/connect/… जां ghalbol://)। थल्लै लाइव झलक ऐ; जिच्चर न्योता पढ़ोई नेईं जंदा जां तुस «वापस» नेईं जंदे, स्कैन चलदा रौह्ग।
 scan_again	फ्ही स्कैन करो
 choose_qr_picture	QR तस्वीर चुनो
 pictures	तस्वीरां
-your_identity	तुंदी पन्छान
-identity_blurb	QR ते न्योते दे लिंक च तुंदी पन्छान दी पब्लिक की होंदी ऐ — आईपी पता नेईं। कोई तुसेंगी जोड़ी लै तां ऐप तुसेंगी कोऑर्डिनेशन, इक्कै Wi‑Fi, जां तुंदे उंदे कन्नै जुड़ने राहें लब्भी लैंदा ऐ।
-identity_detail	नेमस्पेस: {namespace}\nपन्छान (एह् शेयर करो):\n{key}
 display_name_title	न्योतें पर डिस्प्ले नां
 display_name_help	मर्ज़ी दा नां जेह्ड़ा मेहमान तुंदा QR स्कैन करदे बेल्लै दिक्खदे न। इस डिवाइस पर सेव होंदा ऐ।
 your_name_optional	तुंदा नां (मर्ज़ी कन्नै)
@@ -174,7 +162,6 @@ current_password	मौजूदा पासवर्ड
 new_password	नमां पासवर्ड
 confirm_new_password	नमां पासवर्ड फ्ही लिखो
 paste_keystore_backup	कीस्टोर JSON बैकअप पेस्ट करो
-public_key	पब्लिक की
 display_name	डिस्प्ले नां
 custom_status	अपना स्टेटस
 status_available	उपलब्ध
@@ -288,7 +275,6 @@ msg_saved_to	{path} च सेव होई गेआ
 msg_saved_to_downloads_as	डाउनलोड्स च {name} नां कन्नै सेव होई गेआ
 msg_could_not_save_attachment	अटैचमेंट सेव नेईं होई सकी: {error}
 msg_attachment_missing	अटैचमेंट फाइल नेईं थ्होई
-msg_attachment_too_large_to_save	अटैचमेंट फाइल सेव करने आस्तै बड़ी बड्डी ऐ
 msg_attachment_too_large	अटैचमेंट फाइल बड़ी बड्डी ऐ।
 msg_attachment_empty	अटैचमेंट खाली ऐ।
 msg_attachment_offer_expired	अटैचमेंट दी पेशकश दा समां मुक्की गेआ।
@@ -378,6 +364,7 @@ reply	जवाब देओ
 copy	कॉपी करो
 edit	बदलो
 edited	बदलेआ गेदा
+not_signed	बिना दस्तखत दा
 pin	पिन करो
 unpin	पिन हटाओ
 delete_for_me	मेरे आस्तै मटाओ
@@ -397,3 +384,6 @@ report	शिकायत करो
 report_body	केह् होआ, {email} पर लिखो। तुस इस माह्नू गी ब्लॉक बी करी सकदे ओ।
 problem_nav	Ghal Bol च गड़बड़ होई ही — रिपोर्ट भेजो
 problem_body	रिपोर्ट दसदी ऐ जे ऐप कुत्थें खराब होआ। इस च कोई संदेश, नां जां की नेईं ऐ।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू ऐ — तुसेंगी संदेश ते कॉल औंगन

@@ -37,12 +37,9 @@ remove	Ukloni
 share	Podijeli pozivnicu
 paste	Zalijepi poveznicu pozivnice
 paste_body	Zalijepite poveznicu ghalbol:// ili https://ghalbol.com/connect/.
-add	Dodaj kontakt putem javnog ključa
-add_body	Gost sprema javni ključ domaćina. Domaćinu vaš ključ ne treba unaprijed.
 none	Još nema kontakata
 blocked	Blokirani kontakti
-blocked_empty	Nema blokiranih kontakata. Zalijepite javni ključ u nastavku da biste blokirali nekoga tko je već na vašem popisu.
-blocked_help	Zalijepite javni ključ u nastavku i dodirnite Blokiraj / odblokiraj da biste ga odblokirali.
+blocked_empty	Nema blokiranih kontakata.
 tap_to_resend	Dodirnite za ponovno slanje
 decline	Odbij
 flip_camera	Okreni kameru
@@ -138,34 +135,25 @@ release_to_send	{time} · otpustite za slanje
 unmute	Uključi zvuk
 send_a_file	Pošalji datoteku
 joining	Pridruživanje…
-contacts_pane_body	Osobe s kojima razgovarate. Dodajte ih putem javnog ključa, preimenujte ili uklonite. Blokiranje vrijedi samo na ovom uređaju.
-nav_contacts	Kontakti — dodavanje, preimenovanje ili uklanjanje putem javnog ključa
 nav_blocked	Blokirani kontakti — osobe koje ste blokirali na ovom uređaju
 contacts_help_no_chat	Najprije otvorite razgovor da biste preimenovali ili uklonili taj kontakt. Upišite novo ime u Ime za prikaz, zatim Spremi za preimenovanje; ostavite ime prazno i Spremi za uklanjanje.
 contacts_help_open_chat	Otvoren razgovor: {key}\nUpišite novo ime u Ime za prikaz → Spremi za preimenovanje.\nObrišite ime i Spremi za uklanjanje.
 
 # ——— Invite ———
-invite_pane_body	Podijelite svoju pozivnicu kako bi gost mogao spremiti vaš javni ključ i nazvati vas. Njegov ključ vam ne treba unaprijed.
 show_qr_invitation	Prikaži QR pozivnicu
 copy_invitation_link	Kopiraj poveznicu pozivnice
 copy_public_key	Kopiraj javni ključ
 join_someone	Pridruži se nekome
-nav_paste_invite	Zalijepi poveznicu pozivnice ili ghalbol:// URI
 nav_scan_invite	Skeniraj QR pozivnice kamerom
 nav_qr_picture	Pridruži se iz slike QR koda — PNG ili JPEG
 your_qr_invitation	Vaša QR pozivnica
-invite_qr_body	QR sadrži vašu pozivnicu https://ghalbol.com (javni ključ i ime za prikaz). Druga osoba dodirne Pridruži se i skenira ovaj kod ili zalijepi poveznicu.
 copy_link	Kopiraj poveznicu
 invitation_link	Poveznica pozivnice
-scan_body	Usmjerite kameru prema QR pozivnici za Ghal Bol (https://ghalbol.com/connect/… ili ghalbol://). Pregled uživo je ispod; skeniranje traje dok se pozivnica ne pročita ili dok ne odete Natrag.
 scan_again	Skeniraj ponovno
 choose_qr_picture	Odaberite sliku QR koda
 pictures	Slike
 
 # ——— Settings ———
-your_identity	Vaš identitet
-identity_blurb	QR i poveznice pozivnica sadrže javni ključ vašeg identiteta — ne IP adrese. Nakon što vas netko doda, aplikacija vas pronalazi putem koordinacije, iste Wi‑Fi mreže ili kad se vi povežete s njim.
-identity_detail	Prostor imena: {namespace}\nIdentitet (podijelite ovo):\n{key}
 display_name_title	Ime za prikaz u pozivnicama
 display_name_help	Neobavezno ime koje gosti vide kad skeniraju vaš QR. Sprema se na ovom uređaju.
 your_name_optional	Vaše ime (neobavezno)
@@ -186,7 +174,6 @@ current_password	Trenutačna lozinka
 new_password	Nova lozinka
 confirm_new_password	Potvrdite novu lozinku
 paste_keystore_backup	Zalijepite JSON sigurnosne kopije spremišta ključeva
-public_key	Javni ključ
 display_name	Ime za prikaz
 custom_status	Prilagođeni status
 status_available	Dostupan
@@ -306,7 +293,6 @@ msg_saved_to	Spremljeno u {path}
 msg_saved_to_downloads_as	Spremljeno u Preuzimanja kao {name}
 msg_could_not_save_attachment	Privitak se nije mogao spremiti: {error}
 msg_attachment_missing	Datoteka privitka nedostaje
-msg_attachment_too_large_to_save	Datoteka privitka prevelika je za spremanje
 msg_attachment_too_large	Datoteka privitka je prevelika.
 msg_attachment_empty	Privitak je prazan.
 msg_attachment_offer_expired	Ponuda privitka je istekla.
@@ -400,6 +386,7 @@ reply	Odgovori
 copy	Kopiraj
 edit	Uredi
 edited	Uređeno
+not_signed	Bez potpisa
 pin	Prikvači
 unpin	Otkvači
 delete_for_me	Izbriši za mene
@@ -419,3 +406,6 @@ report	Prijavi
 report_body	Napišite na {email} što se dogodilo. Osobu možete i blokirati.
 problem_nav	Ghal Bol je imao problem — pošaljite izvješće
 problem_body	Izvješće kaže gdje je aplikacija zakazala. Ne sadrži poruke, imena ni ključeve.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol je uključen — možete primati poruke i pozive

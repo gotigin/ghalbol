@@ -37,12 +37,9 @@ remove	ඉවත් කරන්න
 share	ආරාධනාව බෙදාගන්න
 paste	ආරාධනා සබැඳිය අලවන්න
 paste_body	ghalbol:// හෝ https://ghalbol.com/connect/ සබැඳියක් අලවන්න.
-add	පොදු යතුරෙන් සම්බන්ධතාවක් එක් කරන්න
-add_body	අමුත්තා සත්කාරකයාගේ පොදු යතුර සුරකියි. සත්කාරකයාට මුලින්ම ඔබේ යතුර අවශ්‍ය නැත.
 none	තවම සම්බන්ධතා නැත
 blocked	අවහිර කළ සම්බන්ධතා
-blocked_empty	අවහිර කළ සම්බන්ධතා නැත. ඔබේ ලැයිස්තුවේ දැනටමත් සිටින අයෙකු අවහිර කිරීමට, පහතින් ඔහුගේ/ඇයගේ පොදු යතුර අලවන්න.
-blocked_help	අවහිරය ඉවත් කිරීමට, පහතින් පොදු යතුර අලවා «අවහිරය මාරු කරන්න» තට්ටු කරන්න.
+blocked_empty	අවහිර කළ සම්බන්ධතා නැත.
 tap_to_resend	නැවත යැවීමට තට්ටු කරන්න
 decline	ප්‍රතික්ෂේප කරන්න
 flip_camera	කැමරාව මාරු කරන්න
@@ -138,34 +135,25 @@ release_to_send	{time} · යැවීමට අතහරින්න
 unmute	හඬ සක්‍රිය කරන්න
 send_a_file	ගොනුවක් යවන්න
 joining	සම්බන්ධ වෙමින්…
-contacts_pane_body	ඔබ කතාබහ කරන අය. පොදු යතුරෙන් එක් කරන්න, නම වෙනස් කරන්න හෝ ඉවත් කරන්න. අවහිර කිරීම මෙම උපාංගයට පමණි.
-nav_contacts	සම්බන්ධතා — පොදු යතුරෙන් එක් කරන්න, නම වෙනස් කරන්න හෝ ඉවත් කරන්න
 nav_blocked	අවහිර කළ සම්බන්ධතා — ඔබ මෙම උපාංගයේ අවහිර කළ අය
 contacts_help_no_chat	සම්බන්ධතාවක නම වෙනස් කිරීමට හෝ ඉවත් කිරීමට මුලින්ම එහි කතාබහ විවෘත කරන්න. නම වෙනස් කිරීමට «පෙන්වන නම» තුළ නව නමක් ලියා «සුරකින්න» ඔබන්න; ඉවත් කිරීමට නම හිස්ව තබා «සුරකින්න» ඔබන්න.
 contacts_help_open_chat	විවෘත කතාබහ: {key}\nනම වෙනස් කිරීමට «පෙන්වන නම» තුළ නව නමක් ලියන්න → «සුරකින්න».\nඉවත් කිරීමට නම මකා «සුරකින්න».
 
 # ——— Invite ———
-invite_pane_body	අමුත්තෙකුට ඔබේ පොදු යතුර සුරකා ඔබට ඇමතීමට හැකි වන සේ ඔබේ ආරාධනාව බෙදාගන්න. මුලින්ම ඔවුන්ගේ යතුර ඔබට අවශ්‍ය නැත.
 show_qr_invitation	QR ආරාධනාව පෙන්වන්න
 copy_invitation_link	ආරාධනා සබැඳිය පිටපත් කරන්න
 copy_public_key	පොදු යතුර පිටපත් කරන්න
 join_someone	කෙනෙකු හා සම්බන්ධ වන්න
-nav_paste_invite	ආරාධනා සබැඳිය හෝ ghalbol:// URI අලවන්න
 nav_scan_invite	ආරාධනා QR කැමරාවෙන් ස්කෑන් කරන්න
 nav_qr_picture	QR පින්තූරයකින් සම්බන්ධ වන්න — PNG හෝ JPEG
 your_qr_invitation	ඔබේ QR ආරාධනාව
-invite_qr_body	QR තුළ ඔබේ https://ghalbol.com ආරාධනාව ඇත (පොදු යතුර සහ පෙන්වන නම). අනෙක් පුද්ගලයා «සම්බන්ධ වන්න» තට්ටු කර මෙම කේතය ස්කෑන් කරයි, නැතහොත් සබැඳිය අලවයි.
 copy_link	සබැඳිය පිටපත් කරන්න
 invitation_link	ආරාධනා සබැඳිය
-scan_body	කැමරාව Ghal Bol ආරාධනා QR එකක් වෙත යොමු කරන්න (https://ghalbol.com/connect/… හෝ ghalbol://). සජීවී පෙරදසුන පහතින්; ආරාධනාවක් කියවන තුරු හෝ ඔබ ආපසු යන තුරු ස්කෑන් කිරීම දිගටම සිදු වේ.
 scan_again	නැවත ස්කෑන් කරන්න
 choose_qr_picture	QR පින්තූරයක් තෝරන්න
 pictures	පින්තූර
 
 # ——— Settings ———
-your_identity	ඔබේ අනන්‍යතාව
-identity_blurb	QR සහ ආරාධනා සබැඳිවල ඇත්තේ ඔබේ අනන්‍යතා පොදු යතුරයි — IP ලිපින නොවේ. යමෙක් ඔබව එක් කළ පසු, සම්බන්ධීකරණ සේවාදායකය, එකම Wi‑Fi ජාලය, හෝ ඔබ ඔවුන් හා සම්බන්ධ වන විට යෙදුම ඔබව සොයා ගනී.
-identity_detail	නාම අවකාශය: {namespace}\nඅනන්‍යතාව (මෙය බෙදාගන්න):\n{key}
 display_name_title	ආරාධනාවල පෙන්වන නම
 display_name_help	ඔබේ QR ස්කෑන් කරන අමුත්තන්ට පෙනෙන අත්‍යවශ්‍ය නොවන නමක්. මෙම උපාංගයේ සුරැකේ.
 your_name_optional	ඔබේ නම (අත්‍යවශ්‍ය නැත)
@@ -186,7 +174,6 @@ current_password	වත්මන් මුරපදය
 new_password	නව මුරපදය
 confirm_new_password	නව මුරපදය තහවුරු කරන්න
 paste_keystore_backup	යතුරු ගබඩා JSON උපස්ථය අලවන්න
-public_key	පොදු යතුර
 display_name	පෙන්වන නම
 custom_status	අභිරුචි තත්ත්වය
 status_available	සූදානම්
@@ -306,7 +293,6 @@ msg_saved_to	{path} තුළ සුරැකිණි
 msg_saved_to_downloads_as	බාගැනීම් තුළ {name} ලෙස සුරැකිණි
 msg_could_not_save_attachment	ඇමුණුම සුරැකිය නොහැකි විය: {error}
 msg_attachment_missing	ඇමුණුම් ගොනුව නැත
-msg_attachment_too_large_to_save	ඇමුණුම් ගොනුව සුරැකීමට විශාල වැඩියි
 msg_attachment_too_large	ඇමුණුම් ගොනුව විශාල වැඩියි.
 msg_attachment_empty	ඇමුණුම හිස්ය.
 msg_attachment_offer_expired	මෙම ගොනුව ලබාගැනීමේ කාලය ඉකුත් වී ඇත.
@@ -400,6 +386,7 @@ reply	පිළිතුරු දෙන්න
 copy	පිටපත් කරන්න
 edit	සංස්කරණය කරන්න
 edited	සංස්කරණය කළා
+not_signed	අත්සන් කර නැත
 pin	අමුණන්න
 unpin	ඇමිණීම ඉවත් කරන්න
 delete_for_me	මට පමණක් මකන්න
@@ -419,3 +406,6 @@ report	වාර්තා කරන්න
 report_body	සිදු වූ දේ {email} වෙත ලියන්න. ඔබට මෙම පුද්ගලයා අවහිර කිරීමටද හැකිය.
 problem_nav	Ghal Bol හි ගැටලුවක් ඇති විය — වාර්තාවක් යවන්න
 problem_body	යෙදුම අසාර්ථක වූ තැන වාර්තාව කියයි. එහි පණිවිඩ, නම් හෝ යතුරු නැත.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol ක්‍රියාත්මකයි — ඔබට පණිවිඩ සහ ඇමතුම් ලැබිය හැක

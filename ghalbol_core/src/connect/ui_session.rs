@@ -12,6 +12,9 @@ static LAST_ROOM_PEER: OnceLock<RwLock<Option<ContactPk>>> = OnceLock::new();
 
 #[inline]
 pub(crate) fn platform_incoming_call_show(peer_pk: &str, call_id: &str) {
+    // The open app rings too: only its notice is not needed.
+    #[cfg(target_os = "android")]
+    crate::incoming_call_android::start_ringing();
     if app_ui_visible() {
         return;
     }
@@ -144,6 +147,10 @@ fn app_ui_visible_mx() -> &'static AtomicBool {
 pub fn set_app_ui_visible(visible: bool) {
     let was = app_ui_visible_mx().swap(visible, Ordering::SeqCst);
     if visible {
+        // The call screen takes over from the notice. On a phone it rings on until the answer.
+        #[cfg(target_os = "android")]
+        crate::incoming_call_android::hide_notice();
+        #[cfg(not(target_os = "android"))]
         platform_incoming_call_dismiss();
         if !was {
             notify_dm_presence_wake();
@@ -166,6 +173,8 @@ pub fn may_send_read_ack_for_contact_pk(sender_pk: &str) -> bool {
         && app_ack_read_enabled()
         && live_foreground_peer()
             .is_some_and(|f| crate::public_key_util::same_contact_pk(&f, sender_pk))
+        && !crate::dm_event_handler::active_app_namespace()
+            .is_some_and(|ns| crate::contacts_v1::is_blocked(&ns, sender_pk))
 }
 
 pub(crate) fn may_send_in_room_read_ack(_session: &SessionState, peer: &SessionPeer) -> bool {

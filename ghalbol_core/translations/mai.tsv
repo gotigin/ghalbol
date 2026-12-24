@@ -37,12 +37,9 @@ remove	हटाउ
 share	निमंत्रण साझा करू
 paste	निमंत्रण लिंक चिपकाउ
 paste_body	ghalbol:// वा https://ghalbol.com/connect/ लिंक चिपकाउ।
-add	सार्वजनिक कुंजी सँ संपर्क जोड़ू
-add_body	पाहुन होस्टक सार्वजनिक कुंजी सहेजैत छथि। होस्ट केँ पहिने अहाँक कुंजीक आवश्यकता नहि।
 none	एखन धरि कोनो संपर्क नहि
 blocked	ब्लॉक कएल संपर्क
-blocked_empty	कोनो ब्लॉक कएल संपर्क नहि। अपन सूचीक ककरो ब्लॉक करबाक लेल नीचाँ हुनक सार्वजनिक कुंजी चिपकाउ।
-blocked_help	अनब्लॉक करबाक लेल नीचाँ सार्वजनिक कुंजी चिपकाउ आ ब्लॉक बदलू दबाउ।
+blocked_empty	कोनो ब्लॉक कएल संपर्क नहि।
 tap_to_resend	फेर पठेबाक लेल टैप करू
 decline	अस्वीकार करू
 flip_camera	कैमरा बदलू
@@ -138,34 +135,25 @@ release_to_send	{time} · पठेबाक लेल छोड़ू
 unmute	अनम्यूट
 send_a_file	फाइल पठाउ
 joining	जुड़ि रहल अछि…
-contacts_pane_body	जिनकासँ अहाँ चैट करैत छी। सार्वजनिक कुंजी सँ जोड़ू, नाम बदलू वा हटाउ। ब्लॉक करब केवल एहि डिवाइसपर लागू होइत अछि।
-nav_contacts	संपर्क — सार्वजनिक कुंजी सँ जोड़ू, नाम बदलू वा हटाउ
 nav_blocked	ब्लॉक कएल संपर्क — जिनका अहाँ एहि डिवाइसपर ब्लॉक कएलहुँ
 contacts_help_no_chat	ओहि संपर्कक नाम बदलबाक वा हटेबाक लेल पहिने ओकर चैट खोलू। देखाइ देबए बला नाममे नव नाम लिखू, तखन नाम बदलबाक लेल सहेजू दबाउ; हटेबाक लेल नाम खाली छोड़ि सहेजू दबाउ।
 contacts_help_open_chat	खुजल चैट: {key}\nनाम बदलबाक लेल देखाइ देबए बला नाममे नव नाम लिखू → सहेजू।\nहटेबाक लेल नाम मेटाउ आ सहेजू।
 
 # ——— Invite ———
-invite_pane_body	अपन निमंत्रण साझा करू जाहिसँ पाहुन अहाँक सार्वजनिक कुंजी सहेजि कऽ कॉल कऽ सकथि। अहाँकेँ पहिने हुनक कुंजीक आवश्यकता नहि।
 show_qr_invitation	QR निमंत्रण देखाउ
 copy_invitation_link	निमंत्रण लिंक कॉपी करू
 copy_public_key	सार्वजनिक कुंजी कॉपी करू
 join_someone	ककरोसँ जुड़ू
-nav_paste_invite	निमंत्रण लिंक वा ghalbol:// URI चिपकाउ
 nav_scan_invite	कैमरा सँ निमंत्रण QR स्कैन करू
 nav_qr_picture	QR फोटो सँ जुड़ू — PNG वा JPEG
 your_qr_invitation	अहाँक QR निमंत्रण
-invite_qr_body	QR मे अहाँक https://ghalbol.com निमंत्रण अछि (सार्वजनिक कुंजी आ देखाइ देबए बला नाम)। दोसर व्यक्ति जुड़ू दबा कऽ ई कोड स्कैन करथि, वा लिंक चिपकाबथि।
 copy_link	लिंक कॉपी करू
 invitation_link	निमंत्रण लिंक
-scan_body	कैमरा Ghal Bol निमंत्रण QR (https://ghalbol.com/connect/… वा ghalbol://) दिस राखू। सजीव झलक नीचाँ अछि; निमंत्रण पढ़ल जेबा धरि वा अहाँक पाछाँ जेबा धरि स्कैन चलैत रहत।
 scan_again	फेर स्कैन करू
 choose_qr_picture	QR फोटो चुनू
 pictures	फोटो
 
 # ——— Settings ———
-your_identity	अहाँक पहिचान
-identity_blurb	QR आ निमंत्रण लिंकमे अहाँक पहिचानक सार्वजनिक कुंजी रहैत अछि — आईपी पता नहि। केओ अहाँकेँ जोड़लाक बाद ऐप अहाँकेँ समन्वय सर्वर, एके Wi‑Fi, वा अहाँक हुनकासँ जुड़लापर ताकि लैत अछि।
-identity_detail	नेमस्पेस: {namespace}\nपहिचान (ई साझा करू):\n{key}
 display_name_title	निमंत्रणपर देखाइ देबए बला नाम
 display_name_help	वैकल्पिक नाम जे पाहुन अहाँक QR स्कैन केलापर देखैत छथि। एहि डिवाइसपर सहेजल जाइत अछि।
 your_name_optional	अहाँक नाम (वैकल्पिक)
@@ -186,7 +174,6 @@ current_password	वर्तमान पासवर्ड
 new_password	नव पासवर्ड
 confirm_new_password	नव पासवर्डक पुष्टि करू
 paste_keystore_backup	कीस्टोर JSON बैकअप चिपकाउ
-public_key	सार्वजनिक कुंजी
 display_name	देखाइ देबए बला नाम
 custom_status	अपन स्टेटस
 status_available	उपलब्ध
@@ -306,7 +293,6 @@ msg_saved_to	{path} मे सहेजल गेल
 msg_saved_to_downloads_as	डाउनलोड फोल्डरमे {name} नामसँ सहेजल गेल
 msg_could_not_save_attachment	अटैचमेंट सहेजल नहि जा सकल: {error}
 msg_attachment_missing	अटैचमेंट फाइल नहि भेटल
-msg_attachment_too_large_to_save	अटैचमेंट फाइल सहेजबाक लेल बहुत पैघ अछि
 msg_attachment_too_large	अटैचमेंट फाइल बहुत पैघ अछि।
 msg_attachment_empty	अटैचमेंट खाली अछि।
 msg_attachment_offer_expired	ई फाइल आब उपलब्ध नहि अछि — पठेबाक अवधि समाप्त भऽ गेल।
@@ -400,6 +386,7 @@ reply	उत्तर दिअ
 copy	कॉपी करू
 edit	बदलू
 edited	बदलल गेल
+not_signed	बिना हस्ताक्षरक
 pin	पिन करू
 unpin	पिन हटाउ
 delete_for_me	हमरा लेल मेटाउ
@@ -419,3 +406,6 @@ report	शिकायत करू
 report_body	की भेल, से {email} पर लिखू। अहाँ एहि व्यक्तिकेँ ब्लॉक सेहो कऽ सकैत छी।
 problem_nav	Ghal Bol मे समस्या भेल छल — रिपोर्ट पठाउ
 problem_body	रिपोर्ट बतबैत अछि जे ऐप कतय बिगड़ल। एहिमे कोनो संदेश, नाम वा कुंजी नहि अछि।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू अछि — अहाँ संदेश आ कॉल पाबि सकैत छी

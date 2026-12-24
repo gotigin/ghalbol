@@ -37,12 +37,9 @@ remove	हटाएँ
 share	आमंत्रण साझा करें
 paste	आमंत्रण लिंक चिपकाएँ
 paste_body	ghalbol:// या https://ghalbol.com/connect/ लिंक चिपकाएँ।
-add	सार्वजनिक कुंजी से संपर्क जोड़ें
-add_body	मेहमान होस्ट की सार्वजनिक कुंजी सहेजता है। होस्ट को पहले आपकी कुंजी की ज़रूरत नहीं।
 none	अभी कोई संपर्क नहीं
 blocked	ब्लॉक किए गए संपर्क
-blocked_empty	कोई ब्लॉक किया गया संपर्क नहीं। अपनी सूची के किसी व्यक्ति को ब्लॉक करने के लिए नीचे उसकी सार्वजनिक कुंजी चिपकाएँ।
-blocked_help	अनब्लॉक करने के लिए नीचे सार्वजनिक कुंजी चिपकाएँ और ब्लॉक बदलें दबाएँ।
+blocked_empty	कोई ब्लॉक किया गया संपर्क नहीं।
 tap_to_resend	फिर भेजने के लिए टैप करें
 decline	अस्वीकारें
 flip_camera	कैमरा बदलें
@@ -138,34 +135,25 @@ release_to_send	{time} · भेजने के लिए छोड़ें
 unmute	अनम्यूट
 send_a_file	फ़ाइल भेजें
 joining	जुड़ रहे हैं…
-contacts_pane_body	जिनसे आप चैट करते हैं। सार्वजनिक कुंजी से जोड़ें, नाम बदलें या हटाएँ। ब्लॉक करना सिर्फ़ इसी डिवाइस पर लागू होता है।
-nav_contacts	संपर्क — सार्वजनिक कुंजी से जोड़ें, नाम बदलें या हटाएँ
 nav_blocked	ब्लॉक किए गए संपर्क — जिन्हें आपने इस डिवाइस पर ब्लॉक किया
 contacts_help_no_chat	उस संपर्क का नाम बदलने या उसे हटाने के लिए पहले उसकी चैट खोलें। प्रदर्शित नाम में नया नाम लिखें, फिर नाम बदलने के लिए सहेजें दबाएँ; हटाने के लिए नाम खाली छोड़कर सहेजें दबाएँ।
 contacts_help_open_chat	खुली चैट: {key}\nनाम बदलने के लिए प्रदर्शित नाम में नया नाम लिखें → सहेजें।\nहटाने के लिए नाम मिटाएँ और सहेजें।
 
 # ——— Invite ———
-invite_pane_body	अपना आमंत्रण साझा करें ताकि मेहमान आपकी सार्वजनिक कुंजी सहेजकर कॉल कर सके। आपको पहले उनकी कुंजी की ज़रूरत नहीं।
 show_qr_invitation	QR आमंत्रण दिखाएँ
 copy_invitation_link	आमंत्रण लिंक कॉपी करें
 copy_public_key	सार्वजनिक कुंजी कॉपी करें
 join_someone	किसी से जुड़ें
-nav_paste_invite	आमंत्रण लिंक या ghalbol:// URI चिपकाएँ
 nav_scan_invite	कैमरे से आमंत्रण QR स्कैन करें
 nav_qr_picture	QR तस्वीर से जुड़ें — PNG या JPEG
 your_qr_invitation	आपका QR आमंत्रण
-invite_qr_body	QR में आपका https://ghalbol.com आमंत्रण है (सार्वजनिक कुंजी और प्रदर्शित नाम)। सामने वाला व्यक्ति जुड़ें दबाकर यह कोड स्कैन करे, या लिंक चिपकाए।
 copy_link	लिंक कॉपी करें
 invitation_link	आमंत्रण लिंक
-scan_body	कैमरे को Ghal Bol आमंत्रण QR (https://ghalbol.com/connect/… या ghalbol://) की ओर रखें। लाइव झलक नीचे है; आमंत्रण पढ़े जाने या आपके वापस जाने तक स्कैन चलता रहेगा।
 scan_again	फिर से स्कैन करें
 choose_qr_picture	QR तस्वीर चुनें
 pictures	तस्वीरें
 
 # ——— Settings ———
-your_identity	आपकी पहचान
-identity_blurb	QR और आमंत्रण लिंक में आपकी पहचान की सार्वजनिक कुंजी होती है — आईपी पता नहीं। किसी के आपको जोड़ने के बाद ऐप आपको कोऑर्डिनेशन सर्वर, एक ही Wi‑Fi, या आपके उनसे जुड़ने पर ढूँढ लेता है।
-identity_detail	नेमस्पेस: {namespace}\nपहचान (इसे साझा करें):\n{key}
 display_name_title	आमंत्रण पर दिखने वाला नाम
 display_name_help	वैकल्पिक नाम, जो मेहमानों को आपका QR स्कैन करने पर दिखता है। इसी डिवाइस पर सहेजा जाता है।
 your_name_optional	आपका नाम (वैकल्पिक)
@@ -186,7 +174,6 @@ current_password	मौजूदा पासवर्ड
 new_password	नया पासवर्ड
 confirm_new_password	नए पासवर्ड की पुष्टि करें
 paste_keystore_backup	कीस्टोर JSON बैकअप चिपकाएँ
-public_key	सार्वजनिक कुंजी
 display_name	प्रदर्शित नाम
 custom_status	अपना स्टेटस
 status_available	उपलब्ध
@@ -306,7 +293,6 @@ msg_saved_to	{path} में सहेजा गया
 msg_saved_to_downloads_as	डाउनलोड फ़ोल्डर में {name} नाम से सहेजा गया
 msg_could_not_save_attachment	अटैचमेंट सहेजा नहीं जा सका: {error}
 msg_attachment_missing	अटैचमेंट फ़ाइल नहीं मिली
-msg_attachment_too_large_to_save	अटैचमेंट फ़ाइल सहेजने के लिए बहुत बड़ी है
 msg_attachment_too_large	अटैचमेंट फ़ाइल बहुत बड़ी है।
 msg_attachment_empty	अटैचमेंट खाली है।
 msg_attachment_offer_expired	फ़ाइल अब उपलब्ध नहीं है — भेजने की पेशकश की अवधि खत्म हो गई।
@@ -400,6 +386,7 @@ reply	जवाब दें
 copy	कॉपी करें
 edit	संपादित करें
 edited	संपादित
+not_signed	बिना हस्ताक्षर का
 pin	पिन करें
 unpin	पिन हटाएँ
 delete_for_me	मेरे लिए मिटाएँ
@@ -419,3 +406,6 @@ report	शिकायत करें
 report_body	क्या हुआ, यह {email} पर लिखें। आप इस व्यक्ति को ब्लॉक भी कर सकते हैं।
 problem_nav	Ghal Bol में समस्या आई थी — रिपोर्ट भेजें
 problem_body	रिपोर्ट बताती है कि ऐप कहाँ रुका। इसमें कोई संदेश, नाम या कुंजी नहीं है।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू है — आपको संदेश और कॉल मिल सकते हैं

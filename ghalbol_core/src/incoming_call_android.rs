@@ -3,15 +3,6 @@
 #[cfg(target_os = "android")]
 use std::sync::atomic::{AtomicBool, Ordering};
 
-/// Provider-reported `OpenableColumns.SIZE` larger than the picker limit.
-#[cfg(any(test, target_os = "android"))]
-fn content_uri_reported_size_too_big(reported_size: i64, max_bytes: usize) -> bool {
-    if reported_size < 0 {
-        return false;
-    }
-    reported_size as usize > max_bytes
-}
-
 /// SAF display names must survive `Path::push` under app staging.
 #[cfg(any(test, target_os = "android"))]
 fn finalize_content_pick_name(raw: &str) -> String {
@@ -27,6 +18,8 @@ mod imp {
     use jni::{JavaVM, jni_sig, jni_str};
 
     const CHANNEL: &str = "ghalbol";
+    const CALL_PAGE: &str = "GhalbolCallActivity";
+    const ONLINE_SERVICE: &str = "GhalbolOnlineService";
     pub const INCOMING_ID: i32 = 71001;
     pub const UNLOCK_ID: i32 = 71002;
 
@@ -37,7 +30,7 @@ mod imp {
         if !crate::call_media::android_p2p_context_ready() {
             return Err("android context is not installed".into());
         }
-        let ctx = ndk_context::android_context();
+        let ctx = crate::android_app::current();
         let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
         vm.attach_current_thread(|env| -> jni::errors::Result<()> {
             let activity = unsafe { JObject::from_raw(env, ctx.context() as jni::sys::jobject) };
@@ -190,6 +183,127 @@ mod imp {
         })
     }
 
+    /// One of the app's own classes. Found through the app's class loader: threads that Rust
+    /// started only know the system's.
+    fn app_class<'a>(
+        env: &mut jni::Env<'a>,
+        context: &JObject<'a>,
+        name: &str,
+    ) -> jni::errors::Result<jni::objects::JClass<'a>> {
+        let loader = env
+            .call_method(
+                context,
+                jni_str!("getClassLoader"),
+                jni_sig!("()Ljava/lang/ClassLoader;"),
+                &[],
+            )?
+            .l()?;
+        let name = env.new_string(format!("dev.makepad.android.{name}"))?;
+        let class = env
+            .call_method(
+                &loader,
+                jni_str!("loadClass"),
+                jni_sig!("(Ljava/lang/String;)Ljava/lang/Class;"),
+                &[JValue::Object(&name)],
+            )?
+            .l()?;
+        jni::objects::JClass::cast_local(env, class)
+    }
+
+    pub fn start_ringing() -> Result<(), String> {
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            env.call_static_method(
+                &page,
+                jni_str!("startRinging"),
+                jni_sig!("(Landroid/content/Context;)V"),
+                &[JValue::Object(context)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn stop_ringing() -> Result<(), String> {
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            env.call_static_method(&page, jni_str!("stopRinging"), jni_sig!("()V"), &[])?;
+            Ok(())
+        })
+    }
+
+    pub fn start_online_service() -> Result<(), String> {
+        with_context(|env, context| {
+            let service = app_class(env, context, ONLINE_SERVICE)?;
+            env.call_static_method(
+                &service,
+                jni_str!("start"),
+                jni_sig!("(Landroid/content/Context;)V"),
+                &[JValue::Object(context)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn stop_online_service() -> Result<(), String> {
+        with_context(|env, context| {
+            let service = app_class(env, context, ONLINE_SERVICE)?;
+            env.call_static_method(&service, jni_str!("stop"), jni_sig!("()V"), &[])?;
+            Ok(())
+        })
+    }
+
+    pub fn online_service_in_call(in_call: bool) -> Result<(), String> {
+        with_context(|env, context| {
+            let service = app_class(env, context, ONLINE_SERVICE)?;
+            env.call_static_method(
+                &service,
+                jni_str!("setInCall"),
+                jni_sig!("(Z)V"),
+                &[JValue::Bool(in_call)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn post_call(title: &str, name: &str, words: &[String]) -> Result<(), String> {
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            let title = env.new_string(title)?;
+            let name = env.new_string(name)?;
+            let empty = env.new_string("")?;
+            let list = env.new_object_array(words.len() as i32, jni_str!("java/lang/String"), &empty)?;
+            for (i, word) in words.iter().enumerate() {
+                let word = env.new_string(word)?;
+                list.set_element(env, i, &word)?;
+            }
+            env.call_static_method(
+                &page,
+                jni_str!("postNotice"),
+                jni_sig!("(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V"),
+                &[
+                    JValue::Object(context),
+                    JValue::Object(&title),
+                    JValue::Object(&name),
+                    JValue::Object(&list),
+                ],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn ask_permissions() -> Result<(), String> {
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            env.call_static_method(
+                &page,
+                jni_str!("askPermissions"),
+                jni_sig!("(Landroid/app/Activity;)V"),
+                &[JValue::Object(context)],
+            )?;
+            Ok(())
+        })
+    }
+
     pub fn cancel(id: i32) -> Result<(), String> {
         with_context(|env, context| {
             let nm = notification_manager(env, context)?;
@@ -316,19 +430,30 @@ mod imp {
     /// Read a Storage Access Framework document (`content://…`) the user picked.
     /// Returns the provider's display name (empty when it reports none) and the bytes.
     pub fn read_content_uri(uri: &str, max_bytes: usize) -> Result<(String, Vec<u8>), String> {
-        let mut name = String::new();
+        use std::io::Read;
+        let (name, size, file) = open_content_uri(uri)?;
+        let max = max_bytes as u64;
         let mut data = Vec::new();
-        let mut too_big = false;
+        if size.is_none_or(|n| n <= max) {
+            file.take(max + 1)
+                .read_to_end(&mut data)
+                .map_err(|e| format!("could not read the chosen file: {e}"))?;
+        }
+        if size.is_some_and(|n| n > max) || data.len() > max_bytes {
+            return Err(format!(
+                "The chosen file is larger than {} MB",
+                max_bytes / (1024 * 1024)
+            ));
+        }
+        Ok((name, data))
+    }
+
+    /// Open a picked document for reading from its start to its end: its name, its size if the
+    /// provider tells it, and the file.
+    pub fn open_content_uri(uri: &str) -> Result<(String, Option<u64>, std::fs::File), String> {
+        let (mut name, mut size, mut file) = (String::new(), None, None);
         with_context(|env, context| {
-            let result = read_content_uri_jni(
-                env,
-                context,
-                uri,
-                max_bytes,
-                &mut name,
-                &mut data,
-                &mut too_big,
-            );
+            let result = open_content_uri_jni(env, context, uri, &mut name, &mut size, &mut file);
             if env.exception_check() {
                 // Leave no pending SecurityException / FileNotFoundException on this thread.
                 env.exception_clear();
@@ -336,25 +461,18 @@ mod imp {
             result
         })
         .map_err(|e| format!("could not read the chosen file: {e}"))?;
-        if too_big {
-            return Err(format!(
-                "The chosen file is larger than {} MB",
-                max_bytes / (1024 * 1024)
-            ));
-        }
         let name =
             super::finalize_content_pick_name(if name.is_empty() { "file" } else { &name });
-        Ok((name, data))
+        Ok((name, size, file.ok_or("could not read the chosen file")?))
     }
 
-    fn read_content_uri_jni<'a>(
+    fn open_content_uri_jni<'a>(
         env: &mut jni::Env<'a>,
         context: &JObject<'a>,
         uri: &str,
-        max_bytes: usize,
         name: &mut String,
-        data: &mut Vec<u8>,
-        too_big: &mut bool,
+        size: &mut Option<u64>,
+        file: &mut Option<std::fs::File>,
     ) -> jni::errors::Result<()> {
         let resolver = env
             .call_method(
@@ -436,53 +554,37 @@ mod imp {
                             &[JValue::Int(size_idx)],
                         )?
                         .j()?;
-                    if super::content_uri_reported_size_too_big(reported, max_bytes) {
-                        *too_big = true;
-                    }
+                    *size = u64::try_from(reported).ok();
                 }
             }
             env.call_method(&cursor, jni_str!("close"), jni_sig!("()V"), &[])?;
         }
-        if *too_big {
-            return Ok(());
-        }
-        let stream = env
+        *file = Some(open_descriptor(env, &resolver, &juri, "r")?);
+        Ok(())
+    }
+
+    /// The content behind a `content://` address as a file of our own. `mode`: `r` or `w`.
+    fn open_descriptor<'a>(
+        env: &mut jni::Env<'a>,
+        resolver: &JObject<'a>,
+        uri: &JObject<'a>,
+        mode: &str,
+    ) -> jni::errors::Result<std::fs::File> {
+        let mode = env.new_string(mode)?;
+        let descriptor = env
             .call_method(
-                &resolver,
-                jni_str!("openInputStream"),
-                jni_sig!("(Landroid/net/Uri;)Ljava/io/InputStream;"),
-                &[JValue::Object(&juri)],
+                resolver,
+                jni_str!("openFileDescriptor"),
+                jni_sig!("(Landroid/net/Uri;Ljava/lang/String;)Landroid/os/ParcelFileDescriptor;"),
+                &[JValue::Object(uri), JValue::Object(&mode)],
             )?
             .l()?;
-        if stream.is_null() {
-            return Err(jni::errors::Error::NullPtr("openInputStream returned null"));
+        if descriptor.is_null() {
+            return Err(jni::errors::Error::NullPtr("openFileDescriptor returned null"));
         }
-        const CHUNK: usize = 64 * 1024;
-        let buffer = env.new_byte_array(CHUNK)?;
-        let mut chunk = vec![0i8; CHUNK];
-        let read = loop {
-            let n = match env
-                .call_method(&stream, jni_str!("read"), jni_sig!("([B)I"), &[JValue::Object(buffer.as_ref())])
-                .and_then(|v| v.i())
-            {
-                Ok(n) => n,
-                Err(e) => break Err(e),
-            };
-            if n < 0 {
-                break Ok(());
-            }
-            let n = n as usize;
-            if data.len() + n > max_bytes {
-                *too_big = true;
-                break Ok(());
-            }
-            if let Err(e) = buffer.get_region(env, 0, &mut chunk[..n]) {
-                break Err(e);
-            }
-            data.extend(chunk[..n].iter().map(|b| *b as u8));
-        };
-        env.call_method(&stream, jni_str!("close"), jni_sig!("()V"), &[])?;
-        read
+        let fd = env.call_method(&descriptor, jni_str!("detachFd"), jni_sig!("()I"), &[])?.i()?;
+        // SAFETY: `detachFd` hands the open descriptor over to us.
+        Ok(unsafe { std::os::fd::FromRawFd::from_raw_fd(fd) })
     }
 
     /// Write keystore JSON to app files + MediaStore Downloads when possible.
@@ -610,9 +712,10 @@ mod imp {
         }
     }
 
-    /// Write `bytes` into MediaStore Downloads as `display_name` with `mime`.
-    pub fn save_bytes_to_downloads(
-        bytes: &[u8],
+    /// Write what `content` gives into MediaStore Downloads as `display_name` with `mime`. Other apps
+    /// see the file only once it is complete.
+    pub fn save_to_downloads(
+        content: &dyn Fn(&mut dyn std::io::Write) -> Result<(), String>,
         display_name: &str,
         mime: &str,
     ) -> Result<String, String> {
@@ -625,8 +728,8 @@ mod imp {
         } else {
             mime
         };
-        let bytes = bytes.to_vec();
         let mut downloads_ok = false;
+        let mut written = Ok(());
         let media_err = with_context(|env, context| {
             let resolver = env
                 .call_method(
@@ -689,26 +792,20 @@ mod imp {
             if uri.is_null() {
                 return Err(jni::errors::Error::NullPtr("MediaStore insert returned null"));
             }
-            let stream = env
-                .call_method(
+            let mut file = open_descriptor(env, &resolver, &uri, "w")?;
+            written = content(&mut file)
+                .and_then(|()| file.sync_all().map_err(|e| e.to_string()));
+            drop(file);
+            if written.is_err() {
+                let null_obj = JObject::null();
+                env.call_method(
                     &resolver,
-                    jni_str!("openOutputStream"),
-                    jni_sig!("(Landroid/net/Uri;)Ljava/io/OutputStream;"),
-                    &[JValue::Object(&uri)],
-                )?
-                .l()?;
-            if stream.is_null() {
-                return Err(jni::errors::Error::NullPtr("openOutputStream returned null"));
+                    jni_str!("delete"),
+                    jni_sig!("(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I"),
+                    &[JValue::Object(&uri), JValue::Object(&null_obj), JValue::Object(&null_obj)],
+                )?;
+                return Ok(());
             }
-            let jbytes = env.byte_array_from_slice(&bytes)?;
-            env.call_method(
-                &stream,
-                jni_str!("write"),
-                jni_sig!("([B)V"),
-                &[JValue::Object(jbytes.as_ref())],
-            )?;
-            env.call_method(&stream, jni_str!("flush"), jni_sig!("()V"), &[])?;
-            env.call_method(&stream, jni_str!("close"), jni_sig!("()V"), &[])?;
 
             let done = env.new_object(&values_class, jni_sig!("()V"), &[])?;
             put_int(env, &done, "is_pending", 0)?;
@@ -727,6 +824,9 @@ mod imp {
             downloads_ok = true;
             Ok(())
         });
+        if let Err(e) = written {
+            return Err(format!("Could not save attachment: {e}"));
+        }
         if downloads_ok {
             Ok(format!("Saved to Downloads as {display_name}"))
         } else {
@@ -742,15 +842,135 @@ mod imp {
 pub fn show(peer_public_key_hex: &str, _call_id: &str) {
     let name = short_display_name(peer_public_key_hex);
     let title = crate::i18n::tc("notify_incoming_call");
-    let body = crate::i18n::tfc("notify_calling", &[("name", &name)]);
-    if let Err(e) = imp::post(imp::INCOMING_ID, &title, &body) {
+    let video = crate::call_state::peer_call_video_enabled(peer_public_key_hex);
+    // In the order `GhalbolCallActivity.read` takes them.
+    let mut words: Vec<String> =
+        ["accept", "decline", "end_call", "mute", "unmute", "speaker", "speaker_off"]
+            .into_iter()
+            .map(crate::i18n::tc)
+            .collect();
+    words.push(if video { "1" } else { "" }.into());
+    if let Err(e) = imp::post_call(&title, &name, &words) {
         crate::flow_log::warn("call", format!("android incoming call notify failed: {e}"));
     }
 }
 
 #[cfg(target_os = "android")]
-pub fn dismiss() {
+pub fn hide_notice() {
     let _ = imp::cancel(imp::INCOMING_ID);
+}
+
+#[cfg(target_os = "android")]
+static RINGING: AtomicBool = AtomicBool::new(false);
+
+#[cfg(target_os = "android")]
+pub fn start_ringing() {
+    if RINGING.swap(true, Ordering::AcqRel) {
+        return;
+    }
+    if let Err(e) = imp::start_ringing() {
+        crate::flow_log::warn("call", format!("ringing: {e}"));
+    }
+}
+
+/// The ring is over: answered, declined, missed or taken back.
+#[cfg(target_os = "android")]
+pub fn dismiss() {
+    hide_notice();
+    if RINGING.swap(false, Ordering::AcqRel) {
+        if let Err(e) = imp::stop_ringing() {
+            crate::flow_log::warn("call", format!("ringing: {e}"));
+        }
+    }
+}
+
+/// Keep the process while the app is not on the screen, from unlock to log out.
+#[cfg(target_os = "android")]
+pub fn stay_online(on: bool) {
+    let done = if on { imp::start_online_service() } else { imp::stop_online_service() };
+    if let Err(e) = done {
+        crate::flow_log::warn("app", format!("background service: {e}"));
+    }
+}
+
+/// A call's sound is up: the microphone must go on when another app comes in front.
+#[cfg(target_os = "android")]
+pub fn hold_microphone(in_call: bool) {
+    if let Err(e) = imp::online_service_in_call(in_call) {
+        crate::flow_log::warn("call", format!("microphone in the background: {e}"));
+    }
+}
+
+#[cfg(target_os = "android")]
+pub fn ask_permissions() {
+    if let Err(e) = imp::ask_permissions() {
+        crate::flow_log::warn("app", format!("permissions: {e}"));
+    }
+}
+
+/// What `GhalbolCallActivity` (the call page over the lock screen) asks and does.
+#[cfg(target_os = "android")]
+mod call_page {
+    use crate::host::{self, CallPhase};
+    use jni::sys::{JNIEnv, jboolean, jclass, jint};
+
+    #[unsafe(no_mangle)]
+    pub extern "system" fn Java_dev_makepad_android_GhalbolCallActivity_callState(
+        _env: *mut JNIEnv,
+        _class: jclass,
+    ) -> jint {
+        match host::call_view().phase {
+            CallPhase::Incoming => 1,
+            CallPhase::Connected => 2,
+            CallPhase::None | CallPhase::Outgoing => 0,
+        }
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "system" fn Java_dev_makepad_android_GhalbolCallActivity_answer(
+        _env: *mut JNIEnv,
+        _class: jclass,
+    ) -> jboolean {
+        match host::accept_incoming_call() {
+            Ok(()) => true,
+            Err(e) => {
+                crate::flow_log::warn("call", format!("answer on the lock screen: {e}"));
+                false
+            }
+        }
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "system" fn Java_dev_makepad_android_GhalbolCallActivity_hangUp(
+        _env: *mut JNIEnv,
+        _class: jclass,
+    ) {
+        if let Err(e) = host::end_call() {
+            crate::flow_log::warn("call", format!("end on the lock screen: {e}"));
+        }
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "system" fn Java_dev_makepad_android_GhalbolCallActivity_setSpeaker(
+        _env: *mut JNIEnv,
+        _class: jclass,
+        on: jboolean,
+    ) {
+        if let Err(e) = host::set_speaker(on) {
+            crate::flow_log::warn("call", format!("speaker on the lock screen: {e}"));
+        }
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "system" fn Java_dev_makepad_android_GhalbolCallActivity_setMuted(
+        _env: *mut JNIEnv,
+        _class: jclass,
+        muted: jboolean,
+    ) {
+        if let Err(e) = host::set_mic_muted(muted) {
+            crate::flow_log::warn("call", format!("mute on the lock screen: {e}"));
+        }
+    }
 }
 
 #[cfg(test)]
@@ -776,18 +996,7 @@ mod notify_id_tests {
 
 #[cfg(test)]
 mod content_pick_tests {
-    use super::{content_uri_reported_size_too_big, finalize_content_pick_name};
-
-    #[test]
-    fn content_uri_size_unknown_is_not_too_big() {
-        assert!(!content_uri_reported_size_too_big(-1, 1024));
-    }
-
-    #[test]
-    fn content_uri_size_over_limit() {
-        assert!(content_uri_reported_size_too_big(1025, 1024));
-        assert!(!content_uri_reported_size_too_big(1024, 1024));
-    }
+    use super::finalize_content_pick_name;
 
     #[test]
     fn content_pick_name_sanitized_for_staging() {
@@ -843,6 +1052,8 @@ pub fn write_notice_texts() {
         "notify_boot_body",
         "notify_update_title",
         "notify_update_body",
+        "notify_on",
+        "notify_unlock_to_receive",
         "biometric_prompt_title",
         "biometric_prompt_subtitle",
         "biometric_use_password",
@@ -903,9 +1114,18 @@ pub fn read_content_uri(uri: &str, max_bytes: usize) -> Result<(String, Vec<u8>)
     imp::read_content_uri(uri, max_bytes)
 }
 
+/// Open a `content://` document from the system picker: display name, size if known, file.
+#[cfg(target_os = "android")]
+pub fn open_content_uri(uri: &str) -> Result<(String, Option<u64>, std::fs::File), String> {
+    imp::open_content_uri(uri)
+}
+
 /// Write a file into MediaStore Downloads (same path as keystore backup).
 #[cfg(target_os = "android")]
-pub fn save_file_to_downloads(bytes: &[u8], display_name: &str) -> Result<String, String> {
+pub fn save_file_to_downloads(
+    content: &dyn Fn(&mut dyn std::io::Write) -> Result<(), String>,
+    display_name: &str,
+) -> Result<String, String> {
     let ext = std::path::Path::new(display_name)
         .extension()
         .and_then(|e| e.to_str())
@@ -920,18 +1140,11 @@ pub fn save_file_to_downloads(bytes: &[u8], display_name: &str) -> Result<String
         "json" => "application/json",
         _ => "application/octet-stream",
     };
-    imp::save_bytes_to_downloads(bytes, display_name, mime)
+    imp::save_to_downloads(content, display_name, mime)
 }
 
+/// The contact's name, else a short key.
 #[cfg(target_os = "android")]
 fn short_display_name(pk: &str) -> String {
-    let p = pk.trim();
-    if p.is_empty() {
-        return "Contact".into();
-    }
-    if p.len() >= 16 && p.is_ascii() {
-        format!("{}…", &p[..8])
-    } else {
-        p.chars().take(16).collect()
-    }
+    crate::host::peer_display_name(pk)
 }

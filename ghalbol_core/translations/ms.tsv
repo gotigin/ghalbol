@@ -33,12 +33,9 @@ remove	Alih keluar
 share	Kongsi jemputan
 paste	Tampal pautan jemputan
 paste_body	Tampal pautan ghalbol:// atau https://ghalbol.com/connect/.
-add	Tambah kenalan dengan kunci awam
-add_body	Tetamu menyimpan kunci awam hos. Hos tidak perlukan kunci anda dahulu.
 none	Belum ada kenalan
 blocked	Kenalan disekat
-blocked_empty	Tiada kenalan disekat. Tampal kunci awam di bawah untuk menyekat seseorang yang sudah ada dalam senarai anda.
-blocked_help	Tampal kunci awam di bawah dan ketik Togol sekatan untuk nyahsekat.
+blocked_empty	Tiada kenalan disekat.
 tap_to_resend	Ketik untuk hantar semula
 decline	Tolak
 flip_camera	Tukar kamera
@@ -130,30 +127,21 @@ release_to_send	{time} · lepaskan untuk menghantar
 unmute	Nyahsenyap
 send_a_file	Hantar fail
 joining	Menyertai…
-contacts_pane_body	Orang yang anda bersembang. Tambah dengan kunci awam, namakan semula atau alih keluar. Sekatan hanya berlaku pada peranti ini.
-nav_contacts	Kenalan — tambah, namakan semula atau alih keluar dengan kunci awam
 nav_blocked	Kenalan disekat — orang yang anda sekat pada peranti ini
 contacts_help_no_chat	Buka sembang dahulu untuk menamakan semula atau mengalih keluar kenalan itu. Taip nama baharu dalam Nama paparan, kemudian Simpan untuk menamakan semula; kosongkan nama dan Simpan untuk mengalih keluar.
 contacts_help_open_chat	Sembang terbuka: {key}\nTaip nama baharu dalam Nama paparan → Simpan untuk menamakan semula.\nKosongkan nama dan Simpan untuk mengalih keluar.
-invite_pane_body	Kongsi jemputan anda supaya tetamu boleh menyimpan kunci awam anda dan membuat panggilan. Anda tidak perlukan kunci mereka dahulu.
 show_qr_invitation	Tunjukkan jemputan QR
 copy_invitation_link	Salin pautan jemputan
 copy_public_key	Salin kunci awam
 join_someone	Sertai seseorang
-nav_paste_invite	Tampal pautan jemputan atau URI ghalbol://
 nav_scan_invite	Imbas QR jemputan dengan kamera
 nav_qr_picture	Sertai daripada gambar QR — PNG atau JPEG
 your_qr_invitation	Jemputan QR anda
-invite_qr_body	QR ini mengandungi jemputan https://ghalbol.com anda (kunci awam dan nama paparan). Orang lain mengetik Sertai dan mengimbas kod ini, atau menampal pautannya.
 copy_link	Salin pautan
 invitation_link	Pautan jemputan
-scan_body	Halakan kamera pada QR jemputan Ghal Bol (https://ghalbol.com/connect/… atau ghalbol://). Pratonton langsung di bawah; pengimbasan diteruskan sehingga jemputan dibaca atau anda menekan Kembali.
 scan_again	Imbas semula
 choose_qr_picture	Pilih gambar QR
 pictures	Gambar
-your_identity	Identiti anda
-identity_blurb	QR dan pautan jemputan mengandungi kunci awam identiti anda — bukan alamat IP. Selepas seseorang menambah anda, apl mencari anda melalui koordinasi, Wi‑Fi yang sama, atau apabila anda bersambung kepada mereka.
-identity_detail	Ruang nama: {namespace}\nIdentiti (kongsi ini):\n{key}
 display_name_title	Nama paparan pada jemputan
 display_name_help	Nama pilihan yang dilihat tetamu apabila mereka mengimbas QR anda. Disimpan pada peranti ini.
 your_name_optional	Nama anda (pilihan)
@@ -174,7 +162,6 @@ current_password	Kata laluan semasa
 new_password	Kata laluan baharu
 confirm_new_password	Sahkan kata laluan baharu
 paste_keystore_backup	Tampal sandaran JSON keystore
-public_key	Kunci awam
 display_name	Nama paparan
 custom_status	Status tersuai
 status_available	Ada
@@ -288,7 +275,6 @@ msg_saved_to	Disimpan ke {path}
 msg_saved_to_downloads_as	Disimpan ke Muat Turun sebagai {name}
 msg_could_not_save_attachment	Tidak dapat menyimpan lampiran: {error}
 msg_attachment_missing	Fail lampiran tiada
-msg_attachment_too_large_to_save	Fail lampiran terlalu besar untuk disimpan
 msg_attachment_too_large	Fail lampiran terlalu besar.
 msg_attachment_empty	Lampiran kosong.
 msg_attachment_offer_expired	Lampiran ini telah tamat tempoh.
@@ -378,6 +364,7 @@ reply	Balas
 copy	Salin
 edit	Edit
 edited	Diedit
+not_signed	Tanpa tandatangan
 pin	Semat
 unpin	Nyahsemat
 delete_for_me	Padam untuk saya
@@ -397,3 +384,6 @@ report	Laporkan
 report_body	Tulis kepada {email} apa yang berlaku. Anda juga boleh menyekat orang ini.
 problem_nav	Ghal Bol menghadapi masalah — hantar laporan
 problem_body	Laporan menyatakan di mana aplikasi gagal. Tiada mesej, nama atau kunci di dalamnya.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol dihidupkan — anda boleh menerima mesej dan panggilan

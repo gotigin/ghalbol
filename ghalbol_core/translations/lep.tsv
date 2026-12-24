@@ -37,12 +37,9 @@ remove	Phyung
 share	Invitation zo
 paste	Invitation link paste zuk
 paste_body	ghalbol:// wá https://ghalbol.com/connect/ link paste zuk.
-add	Public chabi ká contact nyot
-add_body	Guest host sá public chabi zóm. Host ho sá chabi kathóm mányen.
 none	Contact mányó
 blocked	Chót-á contact-rem
-blocked_empty	Chót-á contact mányó. Ho sá list-ló nyí mí chót-ná, kyóm-ló public chabi paste zuk.
-blocked_help	Kyóm-ló public chabi paste zuk, chót phyung-ná «Chót phyó» tap zuk.
+blocked_empty	Chót-á contact mányó.
 tap_to_resend	Lyo kasu-ná tap zuk
 decline	Mányen
 flip_camera	Camera phyó
@@ -138,34 +135,25 @@ release_to_send	{time} · lyo-ná ká bryól
 unmute	Aw nyí
 send_a_file	File lyo
 joining	Nyot ka-nyí…
-contacts_pane_body	Ho chat zuk-sá mí-rem. Public chabi ká nyot, ming phyó, wá phyung. Chót áre device-ló ót.
-nav_contacts	Contact-rem — public chabi ká nyot, ming phyó wá phyung
 nav_blocked	Chót-á contact-rem — ho áre device-ló chót-á mí-rem
 contacts_help_no_chat	Óre contact sá ming phyó-ná wá phyung-ná kathóm chat open zuk. «Tón-sá ming»-ló ming thóm brí, ká Zóm; phyung-ná ming mányó ká Zóm.
 contacts_help_open_chat	Open zuk-á chat: {key}\n«Tón-sá ming»-ló ming thóm brí → ming phyó-ná Zóm.\nPhyung-ná ming phyung ká Zóm.
 
 # ——— Invite ———
-invite_pane_body	Guest ho sá public chabi zóm ká call zuk-ná ho sá invitation zo. A-sá chabi kathóm mányen.
 show_qr_invitation	QR invitation tón
 copy_invitation_link	Invitation link copy zuk
 copy_public_key	Public chabi copy zuk
 join_someone	Mí kát-ká nyot
-nav_paste_invite	Invitation link wá ghalbol:// URI paste zuk
 nav_scan_invite	Camera ká invitation QR scan zuk
 nav_qr_picture	QR photo nun nyot — PNG wá JPEG
 your_qr_invitation	Ho sá QR invitation
-invite_qr_body	QR-ló ho sá https://ghalbol.com invitation nyí (public chabi ká tón-sá ming). Mí nyím Nyot tap zuk ká áre code scan zuk, wá link paste zuk.
 copy_link	Link copy zuk
 invitation_link	Invitation sá link
-scan_body	Camera Ghal Bol invitation QR-ló (https://ghalbol.com/connect/… wá ghalbol://) tón. Kyóm-ló photo nyí; invitation thop wá ho Nyim nóng tet scan nyí.
 scan_again	Scan kasu zuk
 choose_qr_picture	QR photo select zuk
 pictures	Photo-rem
 
 # ——— Settings ———
-your_identity	Ho sá identity
-identity_blurb	QR ká invitation link-ló ho sá identity sá public chabi nyí — IP address mányó. Mí kát ho nyot lyáng, app coordination server, Wi‑Fi kát, wá ho a-ká nyot-re ho lam thop.
-identity_detail	Namespace: {namespace}\nIdentity (áre zo):\n{key}
 display_name_title	Invitation-ló tón-sá ming
 display_name_help	Guest-rem ho sá QR scan zuk-re tón-sá ming, ho gum-re. Áre device-ló zóm.
 your_name_optional	Ho sá ming (gum-re)
@@ -186,7 +174,6 @@ current_password	Áre-sá password
 new_password	Password thóm
 confirm_new_password	Password thóm kasu brí
 paste_keystore_backup	Keystore JSON backup paste zuk
-public_key	Public chabi
 display_name	Tón-sá ming
 custom_status	Ho sá status
 status_available	Nyí
@@ -306,7 +293,6 @@ msg_saved_to	{path}-ló zóm-á
 msg_saved_to_downloads_as	Downloads-ló {name} ming-ká zóm-á
 msg_could_not_save_attachment	File zóm mathup: {error}
 msg_attachment_missing	File mányó
-msg_attachment_too_large_to_save	File zóm-ná tung-ka
 msg_attachment_too_large	File tung-ka.
 msg_attachment_empty	File-ló kát mányó.
 msg_attachment_offer_expired	Áre file thop mathup — a-sá lók tet-á.
@@ -400,6 +386,7 @@ reply	Jawab bo
 copy	Copy zuk
 edit	Edit zuk
 edited	Edit zuk-á
+not_signed	Soi ma-nyin
 pin	Pin zuk
 unpin	Pin phyung
 delete_for_me	Kasu re phyung
@@ -419,3 +406,6 @@ report	Report zuk
 report_body	Shú ngún-bo {email} ká brí. Ho áre maró chót lá zuk khu.
 problem_nav	Ghal Bol ká problem ngún — report lyo
 problem_body	Report-re app sá-re mányó-bo dun. Áre ká message, bríyáng ká chabi mányó.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol on nyí — ho message ká call thop khu

@@ -37,12 +37,9 @@ remove	Neħħi
 share	Aqsam l-istedina
 paste	Waħħal il-link tal-istedina
 paste_body	Waħħal link ghalbol:// jew https://ghalbol.com/connect/.
-add	Żid kuntatt biċ-ċavetta pubblika
-add_body	Il-mistieden iżomm iċ-ċavetta pubblika tal-ospitant. L-ospitant m'għandux bżonn tiegħek l-ewwel.
 none	Għad m'hemm l-ebda kuntatt
 blocked	Kuntatti mblukkati
-blocked_empty	L-ebda kuntatt imblukkat. Waħħal ċavetta pubblika hawn taħt biex timblokka lil xi ħadd li diġà jinsab fil-lista tiegħek.
-blocked_help	Waħħal ċavetta pubblika hawn taħt u agħfas «Aqleb l-imblokk» biex tneħħi l-imblokk.
+blocked_empty	L-ebda kuntatt imblukkat.
 tap_to_resend	Agħfas biex terġa' tibgħat
 decline	Irrifjuta
 flip_camera	Aqleb il-kamera
@@ -138,34 +135,25 @@ release_to_send	{time} · itlaq biex tibgħat
 unmute	Ixgħel il-ħoss
 send_a_file	Ibgħat fajl
 joining	Qed jingħaqad…
-contacts_pane_body	Nies li tagħmel chat magħhom. Żid biċ-ċavetta pubblika, ibdel l-isem jew neħħi. L-imblokk japplika biss għal dan l-apparat.
-nav_contacts	Kuntatti — żid, ibdel l-isem jew neħħi biċ-ċavetta pubblika
 nav_blocked	Kuntatti mblukkati — nies li imblukkajt fuq dan l-apparat
 contacts_help_no_chat	L-ewwel iftaħ chat biex tibdel l-isem jew tneħħi dak il-kuntatt. Ikteb isem ġdid f'Isem muri, imbagħad Salva biex tibdel l-isem; ħalli l-isem vojt u Salva biex tneħħi.
 contacts_help_open_chat	Chat miftuħ: {key}\nIkteb isem ġdid f'Isem muri → Salva biex tibdel l-isem.\nĦassar l-isem u Salva biex tneħħi.
 
 # ——— Invite ———
-invite_pane_body	Aqsam l-istedina tiegħek biex mistieden iżomm iċ-ċavetta pubblika tiegħek u jċemplek. M'għandekx bżonn tiegħu l-ewwel.
 show_qr_invitation	Uri l-istedina QR
 copy_invitation_link	Ikkopja l-link tal-istedina
 copy_public_key	Ikkopja ċ-ċavetta pubblika
 join_someone	Ingħaqad ma' xi ħadd
-nav_paste_invite	Waħħal il-link tal-istedina jew URI ghalbol://
 nav_scan_invite	Skennja l-QR tal-istedina bil-kamera
 nav_qr_picture	Ingħaqad minn stampa QR — PNG jew JPEG
 your_qr_invitation	L-istedina QR tiegħek
-invite_qr_body	Il-QR fih l-istedina tiegħek https://ghalbol.com (ċavetta pubblika u isem muri). Il-persuna l-oħra tagħfas Ingħaqad u tiskennja dan il-kodiċi, jew twaħħal il-link.
 copy_link	Ikkopja l-link
 invitation_link	Link tal-istedina
-scan_body	Ipponta l-kamera lejn QR ta' stedina ta' Ghal Bol (https://ghalbol.com/connect/… jew ghalbol://). Il-preview tidher hawn taħt; l-iskennjar ikompli sakemm tinqara stedina jew tagħfas Lura.
 scan_again	Skennja mill-ġdid
 choose_qr_picture	Agħżel stampa QR
 pictures	Stampi
 
 # ——— Settings ———
-your_identity	L-identità tiegħek
-identity_blurb	Il-QR u l-links tal-istedina fihom iċ-ċavetta pubblika tal-identità tiegħek — mhux indirizzi IP. Wara li xi ħadd iżidek, l-app issibek permezz tas-server tal-koordinazzjoni, l-istess Wi‑Fi, jew meta tikkonnettja int magħhom.
-identity_detail	Spazju tal-ismijiet: {namespace}\nIdentità (aqsam din):\n{key}
 display_name_title	Isem muri fl-istediniet
 display_name_help	Isem mhux obbligatorju li l-mistednin jaraw meta jiskennjaw il-QR tiegħek. Salvat fuq dan l-apparat.
 your_name_optional	Ismek (mhux obbligatorju)
@@ -186,7 +174,6 @@ current_password	Password attwali
 new_password	Password ġdida
 confirm_new_password	Ikkonferma l-password il-ġdida
 paste_keystore_backup	Waħħal il-backup JSON taċ-ċwievet
-public_key	Ċavetta pubblika
 display_name	Isem muri
 custom_status	Status personalizzat
 status_available	Disponibbli
@@ -306,7 +293,6 @@ msg_saved_to	Salvat f'{path}
 msg_saved_to_downloads_as	Salvat f'Downloads bħala {name}
 msg_could_not_save_attachment	L-anness ma setax jiġi salvat: {error}
 msg_attachment_missing	Il-fajl tal-anness nieqes
-msg_attachment_too_large_to_save	L-anness huwa kbir wisq biex jiġi salvat
 msg_attachment_too_large	L-anness huwa kbir wisq.
 msg_attachment_empty	L-anness huwa vojt.
 msg_attachment_offer_expired	L-anness m'għadux disponibbli.
@@ -400,6 +386,7 @@ reply	Irrispondi
 copy	Ikkopja
 edit	Editja
 edited	Editjat
+not_signed	Mhux iffirmat
 pin	Waħħal
 unpin	Neħħi t-twaħħil
 delete_for_me	Ħassar għalija
@@ -419,3 +406,6 @@ report	Irrapporta
 report_body	Ikteb lil {email} x'ġara. Tista' wkoll timblokka lil din il-persuna.
 problem_nav	Ghal Bol kellu problema — ibgħat rapport
 problem_body	Ir-rapport jgħid fejn l-app falliet. Ma fihx messaġġi, ismijiet jew ċwievet.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol mixgħul — tista' tirċievi messaġġi u telefonati

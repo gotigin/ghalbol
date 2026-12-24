@@ -33,12 +33,9 @@ remove	Alisin
 share	Ibahagi ang imbitasyon
 paste	I-paste ang link ng imbitasyon
 paste_body	Mag-paste ng link na ghalbol:// o https://ghalbol.com/connect/.
-add	Magdagdag ng contact gamit ang pampublikong key
-add_body	Itinatago ng bisita ang pampublikong key ng host. Hindi kailangan ng host ang sa iyo muna.
 none	Wala pang contact
 blocked	Mga naka-block na contact
-blocked_empty	Walang naka-block na contact. Mag-paste ng pampublikong key sa ibaba para i-block ang taong nasa listahan mo na.
-blocked_help	Mag-paste ng pampublikong key sa ibaba at i-tap ang I-block/I-unblock para i-unblock.
+blocked_empty	Walang naka-block na contact.
 tap_to_resend	I-tap para ipadala muli
 decline	Tanggihan
 flip_camera	Ibaligtad ang camera
@@ -130,30 +127,21 @@ release_to_send	{time} · bitawan para ipadala
 unmute	I-unmute
 send_a_file	Magpadala ng file
 joining	Sumasali…
-contacts_pane_body	Mga taong kausap mo. Magdagdag gamit ang pampublikong key, palitan ang pangalan, o alisin. Sa device na ito lang ang pag-block.
-nav_contacts	Mga contact — magdagdag, palitan ang pangalan, o alisin gamit ang pampublikong key
 nav_blocked	Mga naka-block na contact — mga taong na-block mo sa device na ito
 contacts_help_no_chat	Magbukas muna ng chat para palitan ang pangalan o alisin ang contact na iyon. Mag-type ng bagong pangalan sa Pangalang ipinapakita, saka I-save para palitan; burahin ang pangalan at I-save para alisin.
 contacts_help_open_chat	Bukas na chat: {key}\nMag-type ng bagong pangalan sa Pangalang ipinapakita → I-save para palitan.\nBurahin ang pangalan at I-save para alisin.
-invite_pane_body	Ibahagi ang imbitasyon mo para maitabi ng bisita ang iyong pampublikong key at makatawag. Hindi mo kailangan ang sa kanila muna.
 show_qr_invitation	Ipakita ang QR na imbitasyon
 copy_invitation_link	Kopyahin ang link ng imbitasyon
 copy_public_key	Kopyahin ang pampublikong key
 join_someone	Sumali sa iba
-nav_paste_invite	I-paste ang link ng imbitasyon o ghalbol:// URI
 nav_scan_invite	I-scan ang QR ng imbitasyon gamit ang camera
 nav_qr_picture	Sumali mula sa larawan ng QR — PNG o JPEG
 your_qr_invitation	Ang iyong QR na imbitasyon
-invite_qr_body	Nasa QR ang iyong imbitasyong https://ghalbol.com (pampublikong key at pangalang ipinapakita). I-ta-tap ng kausap mo ang Sumali at isa-scan ang code na ito, o ipe-paste ang link.
 copy_link	Kopyahin ang link
 invitation_link	Link ng imbitasyon
-scan_body	Itutok ang camera sa QR ng imbitasyon ng Ghal Bol (https://ghalbol.com/connect/… o ghalbol://). Live na preview sa ibaba; tuloy ang pag-scan hanggang mabasa ang imbitasyon o pumindot ka ng Bumalik.
 scan_again	I-scan ulit
 choose_qr_picture	Pumili ng larawan ng QR
 pictures	Mga larawan
-your_identity	Ang iyong identity
-identity_blurb	Nasa QR at mga link ng imbitasyon ang pampublikong key ng iyong identity — hindi IP address. Pagkatapos kang idagdag ng isang tao, hahanapin ka ng app sa pamamagitan ng coordination, parehong Wi‑Fi, o kapag kumonekta ka sa kanila.
-identity_detail	Namespace: {namespace}\nIdentity (ibahagi ito):\n{key}
 display_name_title	Pangalang ipinapakita sa mga imbitasyon
 display_name_help	Opsyonal na pangalang makikita ng bisita kapag na-scan ang iyong QR. Naka-save sa device na ito.
 your_name_optional	Pangalan mo (opsyonal)
@@ -174,7 +162,6 @@ current_password	Kasalukuyang password
 new_password	Bagong password
 confirm_new_password	Kumpirmahin ang bagong password
 paste_keystore_backup	I-paste ang JSON backup ng keystore
-public_key	Pampublikong key
 display_name	Pangalang ipinapakita
 custom_status	Custom na status
 status_available	Available
@@ -288,7 +275,6 @@ msg_saved_to	Na-save sa {path}
 msg_saved_to_downloads_as	Na-save sa Downloads bilang {name}
 msg_could_not_save_attachment	Hindi ma-save ang attachment: {error}
 msg_attachment_missing	Nawawala ang file ng attachment
-msg_attachment_too_large_to_save	Masyadong malaki ang attachment para i-save
 msg_attachment_too_large	Masyadong malaki ang file ng attachment.
 msg_attachment_empty	Walang laman ang attachment.
 msg_attachment_offer_expired	Nag-expire na ang attachment.
@@ -378,6 +364,7 @@ reply	Sumagot
 copy	Kopyahin
 edit	I-edit
 edited	Na-edit
+not_signed	Walang pirma
 pin	I-pin
 unpin	I-unpin
 delete_for_me	Burahin para sa akin
@@ -397,3 +384,6 @@ report	I-report
 report_body	Isulat sa {email} kung ano ang nangyari. Maaari mo ring i-block ang taong ito.
 problem_nav	Nagkaproblema ang Ghal Bol — magpadala ng ulat
 problem_body	Sinasabi ng ulat kung saan pumalya ang app. Wala itong mga mensahe, pangalan, o key.
+
+# ——— Android: the notice of the background service ———
+notify_on	Naka-on ang Ghal Bol — makakatanggap ka ng mga mensahe at tawag

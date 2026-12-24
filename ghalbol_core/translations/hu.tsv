@@ -37,12 +37,9 @@ remove	Eltávolítás
 share	Meghívó megosztása
 paste	Meghívólink beillesztése
 paste_body	Illesszen be egy ghalbol:// vagy https://ghalbol.com/connect/ linket.
-add	Névjegy hozzáadása nyilvános kulccsal
-add_body	A vendég elmenti a házigazda nyilvános kulcsát. A házigazdának nem kell előbb az Öné.
 none	Még nincsenek névjegyek
 blocked	Letiltott névjegyek
-blocked_empty	Nincsenek letiltott névjegyek. Illesszen be lent egy nyilvános kulcsot, hogy letiltson valakit, aki már a listáján van.
-blocked_help	Illesszen be lent egy nyilvános kulcsot, és koppintson a Letiltás be/ki gombra a feloldáshoz.
+blocked_empty	Nincsenek letiltott névjegyek.
 tap_to_resend	Koppintson az újraküldéshez
 decline	Elutasítás
 flip_camera	Kameraváltás
@@ -138,34 +135,25 @@ release_to_send	{time} · engedje el a küldéshez
 unmute	Némítás feloldása
 send_a_file	Fájl küldése
 joining	Csatlakozás…
-contacts_pane_body	Akikkel csevegést folytat. Adjon hozzá nyilvános kulccsal, nevezzen át vagy távolítson el. A letiltás csak erre az eszközre vonatkozik.
-nav_contacts	Névjegyek — hozzáadás, átnevezés vagy eltávolítás nyilvános kulccsal
 nav_blocked	Letiltott névjegyek — akiket ezen az eszközön letiltott
 contacts_help_no_chat	Egy névjegy átnevezéséhez vagy eltávolításához előbb nyissa meg a csevegést. Írjon új nevet a Megjelenített név mezőbe, majd Mentés az átnevezéshez; hagyja üresen a nevet és Mentés az eltávolításhoz.
 contacts_help_open_chat	Megnyitott csevegés: {key}\nÍrjon új nevet a Megjelenített név mezőbe → Mentés az átnevezéshez.\nTörölje a nevet és Mentés az eltávolításhoz.
 
 # ——— Invite ———
-invite_pane_body	Ossza meg a meghívóját, hogy a vendég elmenthesse a nyilvános kulcsát és felhívhassa. Az övére előbb nincs szüksége.
 show_qr_invitation	QR-meghívó megjelenítése
 copy_invitation_link	Meghívólink másolása
 copy_public_key	Nyilvános kulcs másolása
 join_someone	Csatlakozás valakihez
-nav_paste_invite	Meghívólink vagy ghalbol:// URI beillesztése
 nav_scan_invite	Meghívó QR-kódjának beolvasása kamerával
 nav_qr_picture	Csatlakozás QR-képből — PNG vagy JPEG
 your_qr_invitation	Az Ön QR-meghívója
-invite_qr_body	A QR-kód az Ön https://ghalbol.com meghívóját tartalmazza (nyilvános kulcs és megjelenített név). A másik fél a Csatlakozásra koppintva beolvassa ezt a kódot, vagy beilleszti a linket.
 copy_link	Link másolása
 invitation_link	Meghívólink
-scan_body	Irányítsa a kamerát egy Ghal Bol meghívó QR-kódjára (https://ghalbol.com/connect/… vagy ghalbol://). Az élő kép lent látható; a beolvasás addig folytatódik, amíg meghívót nem talál, vagy a Vissza gombot nem választja.
 scan_again	Újra beolvasás
 choose_qr_picture	Válasszon QR-képet
 pictures	Képek
 
 # ——— Settings ———
-your_identity	Az Ön identitása
-identity_blurb	A QR-kódok és meghívólinkek az identitása nyilvános kulcsát tartalmazzák — nem IP-címeket. Miután valaki hozzáadta Önt, az alkalmazás a koordinációs szerveren, ugyanazon a Wi‑Fi-hálózaton keresztül, vagy amikor Ön kapcsolódik hozzá, megtalálja Önt.
-identity_detail	Névtér: {namespace}\nIdentitás (ezt ossza meg):\n{key}
 display_name_title	Megjelenített név a meghívókon
 display_name_help	Nem kötelező név, amelyet a vendégek látnak, amikor beolvassák a QR-kódját. Ezen az eszközön tárolódik.
 your_name_optional	Az Ön neve (nem kötelező)
@@ -186,7 +174,6 @@ current_password	Jelenlegi jelszó
 new_password	Új jelszó
 confirm_new_password	Új jelszó megerősítése
 paste_keystore_backup	Kulcstár-mentés (JSON) beillesztése
-public_key	Nyilvános kulcs
 display_name	Megjelenített név
 custom_status	Egyéni állapot
 status_available	Elérhető
@@ -306,7 +293,6 @@ msg_saved_to	Mentve ide: {path}
 msg_saved_to_downloads_as	Mentve a Letöltések mappába {name} néven
 msg_could_not_save_attachment	Nem sikerült menteni a mellékletet: {error}
 msg_attachment_missing	A melléklet fájlja hiányzik
-msg_attachment_too_large_to_save	A melléklet túl nagy a mentéshez
 msg_attachment_too_large	A melléklet túl nagy.
 msg_attachment_empty	A melléklet üres.
 msg_attachment_offer_expired	A melléklet lejárt, már nem tölthető le.
@@ -400,6 +386,7 @@ reply	Válasz
 copy	Másolás
 edit	Szerkesztés
 edited	Szerkesztve
+not_signed	Aláírás nélkül
 pin	Kitűzés
 unpin	Kitűzés megszüntetése
 delete_for_me	Törlés nálam
@@ -419,3 +406,6 @@ report	Bejelentés
 report_body	Írja meg a(z) {email} címre, mi történt. A személyt le is tilthatja.
 problem_nav	A Ghal Bol hibába ütközött — jelentés küldése
 problem_body	A jelentés megmondja, hol hibázott az alkalmazás. Nincsenek benne üzenetek, nevek vagy kulcsok.
+
+# ——— Android: the notice of the background service ———
+notify_on	A Ghal Bol be van kapcsolva — fogadhat üzeneteket és hívásokat

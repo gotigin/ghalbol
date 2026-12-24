@@ -31,7 +31,8 @@ echo "Ghalbol Android UX bridge → $MAKEPAD_ROOT"
 # Selectable / TextInput cursor maths (glyph clusters come in visual, descending order).
 # android_stale_show_ime: a keyboard closed with Back must not be raised again by a queued request.
 # text_input_focus_on_tap: a finger that scrolls from a text field must not open the keyboard.
-for name in mouse_back_button android_slug_msdf_first_paint android_back_and_shader_ghalbol_1f60033 android_stale_show_ime rtl_cluster_order_layouter text_input_focus_on_tap; do
+# check_box_change_on_tap: nor may one that scrolls from a switch change it.
+for name in mouse_back_button android_slug_msdf_first_paint android_back_and_shader_ghalbol_1f60033 android_stale_show_ime rtl_cluster_order_layouter text_input_focus_on_tap check_box_change_on_tap; do
   p="$PATCHES/${name}.rs.patch"
   [[ -f "$p" ]] || continue
   if git -C "$MAKEPAD_ROOT" apply --reverse --check "$p" >/dev/null 2>&1; then
@@ -148,8 +149,14 @@ if grep -qF 'mSurfaceCoverOverlay.setVisibility(View.GONE);' "$JAVA" \
   echo "  armed cover VISIBLE on create (best-effort)"
 fi
 
-# Biometric helper + boot receiver
-for j in GhalbolBiometricHelper.java GhalbolBootReceiver.java; do
+# InputDevice.isEnabled came with Android 8.1; on 8.0 (our oldest) the app stopped at launch.
+if grep -qE '^ *&& device\.isEnabled\(\)$' "$JAVA"; then
+  sed -i -E 's/^( *&& )device\.isEnabled\(\)$/\1(Build.VERSION.SDK_INT < 27 || device.isEnabled())/' "$JAVA"
+  echo "  Android 8.0: keyboard check without isEnabled"
+fi
+
+# Biometric helper, boot receiver, call page, background service
+for j in GhalbolBiometricHelper.java GhalbolBootReceiver.java GhalbolCallActivity.java GhalbolOnlineService.java; do
   if [[ -f "$PATCHES/$j" ]]; then
     cp "$PATCHES/$j" "$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/$j"
     echo "  copied $j"
@@ -158,6 +165,43 @@ done
 if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'GhalbolBiometricHelper.java' "$COMPILE_RS"; then
   sed -i 's|makepad_java_classes_dir.join("MakepadActivity.java"),|makepad_java_classes_dir.join("MakepadActivity.java"),\n        makepad_java_classes_dir.join("GhalbolBiometricHelper.java"),\n        makepad_java_classes_dir.join("GhalbolBootReceiver.java"),|' "$COMPILE_RS"
   echo "  registered Ghalbol biometric + boot Java"
+fi
+if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'GhalbolCallActivity.java' "$COMPILE_RS"; then
+  sed -i 's|makepad_java_classes_dir.join("MakepadActivity.java"),|makepad_java_classes_dir.join("MakepadActivity.java"),\n        makepad_java_classes_dir.join("GhalbolCallActivity.java"),|' "$COMPILE_RS"
+  echo "  registered GhalbolCallActivity.java"
+fi
+if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'GhalbolOnlineService.java' "$COMPILE_RS"; then
+  sed -i 's|makepad_java_classes_dir.join("MakepadActivity.java"),|makepad_java_classes_dir.join("MakepadActivity.java"),\n        makepad_java_classes_dir.join("GhalbolOnlineService.java"),|' "$COMPILE_RS"
+  echo "  registered GhalbolOnlineService.java"
+fi
+
+# Google Play takes only apps that target Android 16 (API 36) since 2026-08-31.
+SDK_RS="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/sdk.rs"
+if grep -qE '^    target_sdk_version: 35,$' "$SDK_RS"; then
+  sed -i -E 's/^    target_sdk_version: 35,$/    target_sdk_version: 36,/' "$SDK_RS"
+  echo "  target API 36"
+elif ! grep -qE '^    target_sdk_version: 36,$' "$SDK_RS"; then
+  echo "  warn: target API line missing in sdk.rs" >&2
+fi
+# Compile with Android 14's android.jar: the first that knows the service type `remoteMessaging`
+# (AndroidManifest.xml.template). build_android_app.sh fetches it.
+if grep -qF '    platform: "android-33-ext4",' "$SDK_RS"; then
+  sed -i -e 's|^    platform: "android-33-ext4",$|    platform: "android-34",|' \
+    -e 's|platform-33-ext4_r01\.zip|platform-34-ext7_r03.zip|' "$SDK_RS"
+  echo "  compile SDK 34"
+fi
+
+# jarsigner gets the passwords of the signing key through its environment: arguments of a program
+# can be read by every other program on the computer.
+if grep -qE '^ +"-storepass",$' "$COMPILE_RS"; then
+  sed -i -E '/^fn sign_aab\(/,/^}/{
+    s|^( +)"-storepass",$|\1"-storepass:env",|
+    s|^( +)&opts\.storepass,$|\1"SIGN_STOREPASS",|
+    s|^( +)"-keypass",$|\1"-keypass:env",|
+    s|^( +)&opts\.keypass,$|\1"SIGN_KEYPASS",|
+    s|^( +)&\[\("JAVA_HOME", java_home\.to_str\(\)\.unwrap\(\)\)\],$|\1\&[("JAVA_HOME", java_home.to_str().unwrap()), ("SIGN_STOREPASS", \&opts.storepass), ("SIGN_KEYPASS", \&opts.keypass)],|
+  }' "$COMPILE_RS"
+  echo "  signing passwords stay off the command line"
 fi
 
 # leaveSecretField: one half in MakepadSurface (its fields are private), one in the activity

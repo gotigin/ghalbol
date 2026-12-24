@@ -1,4 +1,4 @@
-//! HTTP client for [`ghalbol_coord`](../../ghalbol_coord) coordination API (Tier 1).
+//! HTTP client for [`ghalbol_coord`](../../ghalbol_coord) coordination API.
 
 use std::collections::HashMap;
 use std::net::SocketAddr;

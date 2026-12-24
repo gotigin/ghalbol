@@ -37,12 +37,9 @@ remove	Ka saar
 share	Wadaag casuumadda
 paste	Ku dheji xiriirka casuumadda
 paste_body	Ku dheji xiriir ghalbol:// ama https://ghalbol.com/connect/.
-add	Ku dar xiriir furaha guud
-add_body	Martidu waxay kaydisaa furaha guud ee martigeliyaha. Martigeliyuhu uma baahna kaaga marka hore.
 none	Weli xiriir ma jiro
 blocked	Xiriirada la xannibay
-blocked_empty	Ma jiro xiriir la xannibay. Hoos ku dheji furaha guud si aad u xannibto qof horey ugu jiray liiskaaga.
-blocked_help	Hoos ku dheji furaha guud oo taabo Beddel xannibaadda si aad u furto.
+blocked_empty	Ma jiro xiriir la xannibay.
 tap_to_resend	Taabo si aad dib ugu dirto
 decline	Diid
 flip_camera	Beddel kamaradda
@@ -138,34 +135,25 @@ release_to_send	{time} · sii daa si aad u dirto
 unmute	Ka qaad aamusnaanta
 send_a_file	Dir fayl
 joining	Waa lagu biirayaa…
-contacts_pane_body	Dadka aad la sheekeysato. Ku dar furaha guud, magac beddel, ama ka saar. Xannibaaddu waxay khusaysaa qalabkan oo keliya.
-nav_contacts	Xiriirada — ku dar, magac beddel, ama ka saar furaha guud
 nav_blocked	Xiriirada la xannibay — dadka aad ku xannibtay qalabkan
 contacts_help_no_chat	Marka hore fur sheeko si aad u beddesho magaca ama uga saarto xiriirkaas. Ku qor magac cusub Magaca muuqda, kadibna Kaydi si aad u beddesho; magaca madhan ka tag oo Kaydi si aad uga saarto.
 contacts_help_open_chat	Sheekada furan: {key}\nKu qor magac cusub Magaca muuqda → Kaydi si aad u beddesho.\nTirtir magaca oo Kaydi si aad uga saarto.
 
 # ——— Invite ———
-invite_pane_body	Wadaag casuumaddaada si martidu u kaydiso furahaaga guud oo kuu soo wacdo. Uma baahnid kooda marka hore.
 show_qr_invitation	Muuji casuumadda QR
 copy_invitation_link	Koobi xiriirka casuumadda
 copy_public_key	Koobi furaha guud
 join_someone	Ku biir qof
-nav_paste_invite	Ku dheji xiriirka casuumadda ama ghalbol:// URI
 nav_scan_invite	Kamaradda ku sawir QR-ka casuumadda
 nav_qr_picture	Ku biir sawir QR ah — PNG ama JPEG
 your_qr_invitation	Casuumaddaada QR
-invite_qr_body	QR-ku wuxuu xambaarsan yahay casuumaddaada https://ghalbol.com (furaha guud iyo magaca muuqda). Qofka kale wuxuu taabanayaa Ku biir oo sawiranayaa koodhkan, ama dhejinayaa xiriirka.
 copy_link	Koobi xiriirka
 invitation_link	Xiriirka casuumadda
-scan_body	Kamaradda u jeedi QR casuumad Ghal Bol ah (https://ghalbol.com/connect/… ama ghalbol://). Muuqaalka tooska ah waa hoos; sawiriddu way socotaa ilaa casuumad la akhriyo ama aad Dib u noqoto.
 scan_again	Mar kale sawir
 choose_qr_picture	Dooro sawir QR ah
 pictures	Sawirro
 
 # ——— Settings ———
-your_identity	Aqoonsigaaga
-identity_blurb	QR-ka iyo xiriirada casuumaddu waxay xambaarsan yihiin furaha guud ee aqoonsigaaga — ma aha cinwaanno IP. Kadib marka qof ku daro, app-ku wuxuu kugu helaa isuduwidda, isla Wi‑Fi, ama marka aad iyaga la xiriirto.
-identity_detail	Magac-meeleed: {namespace}\nAqoonsi (tan wadaag):\n{key}
 display_name_title	Magaca muuqda ee casuumadaha
 display_name_help	Magac ikhtiyaari ah oo martidu arkaan marka ay sawiraan QR-kaaga. Waxaa lagu kaydiyaa qalabkan.
 your_name_optional	Magacaaga (ikhtiyaari)
@@ -186,7 +174,6 @@ current_password	Erayga sirta ee hadda
 new_password	Erayga sirta cusub
 confirm_new_password	Xaqiiji erayga sirta cusub
 paste_keystore_backup	Ku dheji kaydka JSON ee furayaasha
-public_key	Furaha guud
 display_name	Magaca muuqda
 custom_status	Xaalad gaar ah
 status_available	Diyaar
@@ -306,7 +293,6 @@ msg_saved_to	Waxaa lagu kaydiyay {path}
 msg_saved_to_downloads_as	Waxaa lagu kaydiyay Downloads magaca {name}
 msg_could_not_save_attachment	Lifaaqa lama kaydin karin: {error}
 msg_attachment_missing	Faylka lifaaqa ma jiro
-msg_attachment_too_large_to_save	Faylka lifaaqu aad buu u weyn yahay in la kaydiyo
 msg_attachment_too_large	Faylka lifaaqu aad buu u weyn yahay.
 msg_attachment_empty	Lifaaqu waa madhan yahay.
 msg_attachment_offer_expired	Dalabka lifaaqa waa dhacay.
@@ -400,6 +386,7 @@ reply	Ka jawaab
 copy	Koobi
 edit	Wax ka beddel
 edited	Wax laga beddelay
+not_signed	Aan la saxiixin
 pin	Ku dheji
 unpin	Ka fuji
 delete_for_me	Iiga tirtir
@@ -419,3 +406,6 @@ report	Soo sheeg
 report_body	U qor {email} waxa dhacay. Qofkan waad xannibi kartaa sidoo kale.
 problem_nav	Ghal Bol cillad ayaa ku dhacday — dir warbixin
 problem_body	Warbixintu waxay sheegaysaa meesha uu app-ku ku fashilmay. Kuma jiraan farriimo, magacyo ama furayaal.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol wuu shidan yahay — waad heli kartaa farriimo iyo wicitaanno

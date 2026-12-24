@@ -108,6 +108,39 @@ more field, so no server and no one on the network can see what they are:
 
 Code: `ghalbol_core/src/chat_about.rs`.
 
+### Lasting signature
+
+The envelope signature covers a sealed package that cannot be checked again once it was opened. So the sender
+also signs **the message itself**. Text, voice and attachments, on the mailbox and on the local network, carry
+that signature inside the sealed inner JSON, where no server sees it:
+
+```json
+{ "text": "at one", "about": { "kind": "edit", "id": "…" }, "proof": { "at_ms": 1766588400000, "sig": "<hex>" } }
+```
+
+`sig` is an identity signature ([MULTI_ALGO.md](MULTI_ALGO.md)) over these fields in this order, each as UTF-8
+with its length in front (8 bytes, big-endian):
+
+1. `ghalbol:message:v1`
+2. sender identity wire, recipient identity wire, message id, `at_ms` (decimal)
+3. `text`, about kind, about id (both empty without `about`), the text; **or**
+   `voice`, SHA-256 of the Opus blob (hex), `duration_ms`; **or**
+   `file`, SHA-256 of the file (hex), file name, MIME type, size
+
+- A signature therefore fits one message, one sender, one recipient and one time. It is no use in another chat.
+- `at_ms` is when the message was written, by the sender's clock: the `created_at_ms` of the sender's row. An upload
+  may come later. The versions of an edited message are ordered by it.
+- The receiver checks it on arrival. **One that does not fit is refused** like a damaged envelope. A message without
+  one is accepted, because earlier versions send none, and earlier versions ignore the field.
+- Both devices keep it in the transcript row (`proof`, for voice and files with the SHA-256), so anyone with the two
+  public keys can check it later: `message_proof::row_is_proven`. Every edit is a row with a signature of its own.
+- Once a message with a signature came from somebody, a later one from them without it is marked **Not signed**.
+- **Deleting** a message erases its signature and hash with it, in every version: either would let someone
+  test guesses of what a short text said. The signature of the deletion itself stays.
+- A new field that changes what a message means must be signed too, under a new label.
+
+Code: `ghalbol_core/src/message_proof.rs`.
+
 ### Voice messages
 
 `kind: voice` uses the same signed envelope, transport KEM v2 seal, outbox retry, transcript patch, and `ack_received` / `ack_read` authority as native-connect text. The sealed inner JSON carries one Opus voice-note payload and metadata such as `duration_ms`, `sample_rate_hz`, and `channels`; poll/transcript rows expose only playback metadata (`msg_kind: "voice"`, `duration_ms`, `audio_path` / `local_path`) after native persists the local audio file.
@@ -230,7 +263,7 @@ Before changing ack policy, verify:
 
 After unlock, native connect runs on a Rust worker thread in the same process as the Makepad UI. The 1 s upkeep loop (sender text resend, recipient delivery and read ack retries) keeps running while the process lives. Sending `ack_received` / `ack_read` does not depend on the UI poll timer.
 
-**Android and Linux** both run that node inside `ghalbol_app`. The UI calls `ghalbol_core::host` and polls only to refresh the screen. Lock hides the hub and leaves the node running. Log out calls `host::lock`, which stops it. Android OEMs can still freeze the process; do not stop the node except on log out or identity delete.
+**Android and Linux** both run that node inside `ghalbol_app`. The UI calls `ghalbol_core::host` and polls only to refresh the screen. Lock hides the hub and leaves the node running. Log out calls `host::lock`, which stops it. On Android `GhalbolOnlineService` tells the system that the process is in use, from unlock to log out, also after the app is swiped away; OEM battery settings can still end it. Do not stop the node except on log out or identity delete.
 
 Rebuild the desktop app with `cargo build -p ghalbol_app --release`. Android packaging is `./scripts/build_android_app.sh`.
 

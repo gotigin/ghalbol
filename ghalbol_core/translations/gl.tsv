@@ -37,12 +37,9 @@ remove	Quitar
 share	Compartir convite
 paste	Pegar ligazón de convite
 paste_body	Pega unha ligazón ghalbol:// ou https://ghalbol.com/connect/.
-add	Engadir contacto por chave pública
-add_body	O convidado garda a chave pública do anfitrión. O anfitrión non precisa a túa primeiro.
 none	Aínda non hai contactos
 blocked	Contactos bloqueados
-blocked_empty	Non hai contactos bloqueados. Pega unha chave pública abaixo para bloquear a alguén que xa está na túa lista.
-blocked_help	Pega unha chave pública abaixo e toca Alternar bloqueo para desbloquear.
+blocked_empty	Non hai contactos bloqueados.
 tap_to_resend	Toca para reenviar
 decline	Rexeitar
 flip_camera	Xirar cámara
@@ -138,34 +135,25 @@ release_to_send	{time} · solta para enviar
 unmute	Activar son
 send_a_file	Enviar un ficheiro
 joining	Uníndose…
-contacts_pane_body	Persoas coas que conversas. Engade por chave pública, cambia o nome ou quita. O bloqueo só se aplica neste dispositivo.
-nav_contacts	Contactos — engadir, cambiar o nome ou quitar por chave pública
 nav_blocked	Contactos bloqueados — persoas que bloqueaches neste dispositivo
 contacts_help_no_chat	Abre primeiro unha conversa para cambiar o nome dese contacto ou quitalo. Escribe un nome novo en Nome visible e toca Gardar para cambialo; deixa o nome baleiro e toca Gardar para quitalo.
 contacts_help_open_chat	Conversa aberta: {key}\nEscribe un nome novo en Nome visible → Gardar para cambialo.\nBorra o nome e toca Gardar para quitalo.
 
 # ——— Invite ———
-invite_pane_body	Comparte o teu convite para que un convidado garde a túa chave pública e te chame. Non precisas a súa primeiro.
 show_qr_invitation	Mostrar convite QR
 copy_invitation_link	Copiar ligazón de convite
 copy_public_key	Copiar chave pública
 join_someone	Unirse a alguén
-nav_paste_invite	Pegar ligazón de convite ou URI ghalbol://
 nav_scan_invite	Escanear o QR do convite coa cámara
 nav_qr_picture	Unirse desde unha imaxe QR — PNG ou JPEG
 your_qr_invitation	O teu convite QR
-invite_qr_body	O QR contén o teu convite https://ghalbol.com (chave pública e nome visible). A outra persoa toca Unirse e escanea este código, ou pega a ligazón.
 copy_link	Copiar ligazón
 invitation_link	Ligazón de convite
-scan_body	Apunta a cámara a un QR de convite de Ghal Bol (https://ghalbol.com/connect/… ou ghalbol://). A vista previa está abaixo; o escaneo continúa ata ler un convite ou ata que toques Atrás.
 scan_again	Escanear de novo
 choose_qr_picture	Escolle unha imaxe QR
 pictures	Imaxes
 
 # ——— Settings ———
-your_identity	A túa identidade
-identity_blurb	Os QR e as ligazóns de convite conteñen a chave pública da túa identidade, non enderezos IP. Cando alguén te engade, a app atópate mediante a coordinación, a mesma rede Wi‑Fi ou cando ti te conectas a esa persoa.
-identity_detail	Espazo de nomes: {namespace}\nIdentidade (comparte isto):\n{key}
 display_name_title	Nome visible nos convites
 display_name_help	Nome opcional que ven os convidados ao escanear o teu QR. Gárdase neste dispositivo.
 your_name_optional	O teu nome (opcional)
@@ -186,7 +174,6 @@ current_password	Contrasinal actual
 new_password	Novo contrasinal
 confirm_new_password	Confirmar novo contrasinal
 paste_keystore_backup	Pega a copia JSON do almacén de chaves
-public_key	Chave pública
 display_name	Nome visible
 custom_status	Estado personalizado
 status_available	Dispoñible
@@ -306,7 +293,6 @@ msg_saved_to	Gardado en {path}
 msg_saved_to_downloads_as	Gardado en Descargas como {name}
 msg_could_not_save_attachment	Non se puido gardar o anexo: {error}
 msg_attachment_missing	Falta o ficheiro anexo
-msg_attachment_too_large_to_save	O ficheiro anexo é demasiado grande para gardalo
 msg_attachment_too_large	O ficheiro anexo é demasiado grande.
 msg_attachment_empty	O anexo está baleiro.
 msg_attachment_offer_expired	O anexo xa non está dispoñible (caducou).
@@ -400,6 +386,7 @@ reply	Responder
 copy	Copiar
 edit	Editar
 edited	Editado
+not_signed	Sen sinatura
 pin	Fixar
 unpin	Deixar de fixar
 delete_for_me	Eliminar para min
@@ -419,3 +406,6 @@ report	Denunciar
 report_body	Escribe a {email} que pasou. Tamén podes bloquear esta persoa.
 problem_nav	Ghal Bol tivo un problema: enviar un informe
 problem_body	O informe di onde fallou a aplicación. Non contén mensaxes, nomes nin chaves.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol está activo: podes recibir mensaxes e chamadas

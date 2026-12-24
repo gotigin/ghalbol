@@ -33,12 +33,9 @@ remove	हटाईं
 share	न्योता भेजीं
 paste	न्योता लिंक चिपकाईं
 paste_body	ghalbol:// भा https://ghalbol.com/connect/ लिंक चिपकाईं।
-add	सार्वजनिक चाबी से संपर्क जोड़ीं
-add_body	मेहमान, मेजबान के सार्वजनिक चाबी सहेजेला। मेजबान के पहिले रउरा चाबी के जरूरत नइखे।
 none	अबहीं कवनो संपर्क नइखे
 blocked	ब्लॉक कइल संपर्क
-blocked_empty	कवनो संपर्क ब्लॉक नइखे। रउरा सूची के केहू के ब्लॉक करे खातिर नीचे ओकर सार्वजनिक चाबी चिपकाईं।
-blocked_help	अनब्लॉक करे खातिर नीचे सार्वजनिक चाबी चिपकाईं आ «ब्लॉक बदलीं» दबाईं।
+blocked_empty	कवनो संपर्क ब्लॉक नइखे।
 tap_to_resend	फेर से भेजे खातिर दबाईं
 decline	मना करीं
 flip_camera	कैमरा पलटीं
@@ -130,30 +127,21 @@ release_to_send	{time} · भेजे खातिर छोड़ीं
 unmute	म्यूट हटाईं
 send_a_file	फाइल भेजीं
 joining	जुड़ रहल बा…
-contacts_pane_body	जिनका से रउरा बतियाइले। सार्वजनिक चाबी से जोड़ीं, नाम बदलीं भा हटाईं। ब्लॉक कइल खाली एही डिवाइस पर लागू होला।
-nav_contacts	संपर्क — सार्वजनिक चाबी से जोड़ीं, नाम बदलीं भा हटाईं
 nav_blocked	ब्लॉक कइल संपर्क — जिनका के रउरा एह डिवाइस पर ब्लॉक कइनी
 contacts_help_no_chat	नाम बदले भा संपर्क हटावे खातिर पहिले ओकर चैट खोलीं। नाम बदले खातिर «देखावे वाला नाम» में नया नाम लिखीं आ सहेजीं; हटावे खातिर नाम खाली छोड़ के सहेजीं।
 contacts_help_open_chat	खुलल चैट: {key}\n«देखावे वाला नाम» में नया नाम लिखीं → नाम बदले खातिर सहेजीं।\nहटावे खातिर नाम मिटा के सहेजीं।
-invite_pane_body	आपन न्योता भेजीं, ताकि मेहमान रउरा सार्वजनिक चाबी सहेज के रउरा से जुड़ सके। रउरा पहिले ओकर चाबी के जरूरत नइखे।
 show_qr_invitation	QR न्योता देखाईं
 copy_invitation_link	न्योता लिंक कॉपी करीं
 copy_public_key	सार्वजनिक चाबी कॉपी करीं
 join_someone	केहू से जुड़ीं
-nav_paste_invite	न्योता लिंक भा ghalbol:// पता चिपकाईं
 nav_scan_invite	कैमरा से न्योता QR स्कैन करीं
 nav_qr_picture	QR फोटो से जुड़ीं — PNG भा JPEG
 your_qr_invitation	राउर QR न्योता
-invite_qr_body	QR में राउर https://ghalbol.com न्योता बा (सार्वजनिक चाबी आ देखावे वाला नाम)। दोसर आदमी «जुड़ीं» दबा के ई कोड स्कैन करे, भा लिंक चिपकावे।
 copy_link	लिंक कॉपी करीं
 invitation_link	न्योता लिंक
-scan_body	कैमरा के Ghal Bol न्योता QR (https://ghalbol.com/connect/… भा ghalbol://) ओर करीं। नीचे सीधा झलक बा; जबले न्योता पढ़ा ना जाई भा रउरा पीछे ना जाइब, स्कैन चलत रही।
 scan_again	फेर से स्कैन करीं
 choose_qr_picture	QR फोटो चुनीं
 pictures	फोटो
-your_identity	राउर पहचान
-identity_blurb	QR आ न्योता लिंक में रउरा पहचान के सार्वजनिक चाबी रहेला — आईपी पता ना। केहू रउरा के जोड़ ली, त ऐप रउरा के कोऑर्डिनेशन सर्वर से, एके Wi‑Fi पर, भा जब रउरा ओकरा से जुड़ब तब खोज लेला।
-identity_detail	नेमस्पेस: {namespace}\nपहचान (ई बाँटीं):\n{key}
 display_name_title	न्योता पर देखावे वाला नाम
 display_name_help	मरजी के नाम, जवन मेहमान रउरा QR स्कैन करे पर देखिहें। एही डिवाइस पर सहेजल रहेला।
 your_name_optional	राउर नाम (मरजी से)
@@ -174,7 +162,6 @@ current_password	अभी के पासवर्ड
 new_password	नया पासवर्ड
 confirm_new_password	नया पासवर्ड पक्का करीं
 paste_keystore_backup	कीस्टोर JSON बैकअप चिपकाईं
-public_key	सार्वजनिक चाबी
 display_name	देखावे वाला नाम
 custom_status	आपन स्टेटस
 status_available	उपलब्ध
@@ -288,7 +275,6 @@ msg_saved_to	{path} में सहेजल गइल
 msg_saved_to_downloads_as	डाउनलोड में {name} नाम से सहेजल गइल
 msg_could_not_save_attachment	अटैचमेंट सहेजल ना जा सकल: {error}
 msg_attachment_missing	अटैचमेंट फाइल नइखे मिलत
-msg_attachment_too_large_to_save	अटैचमेंट फाइल सहेजे खातिर बहुत बड़ बा
 msg_attachment_too_large	अटैचमेंट फाइल बहुत बड़ बा।
 msg_attachment_empty	अटैचमेंट खाली बा।
 msg_attachment_offer_expired	भेजल फाइल के समय खतम हो गइल।
@@ -378,6 +364,7 @@ reply	जवाब दीं
 copy	कॉपी करीं
 edit	बदलीं
 edited	बदलल गइल
+not_signed	बिना दस्तखत के
 pin	पिन करीं
 unpin	पिन हटाईं
 delete_for_me	हमरा खातिर मिटाईं
@@ -397,3 +384,6 @@ report	शिकायत करीं
 report_body	का भइल, {email} पर लिखीं। रउरा एह आदमी के ब्लॉक भी कर सकीलें।
 problem_nav	Ghal Bol में गड़बड़ भइल रहे — रिपोर्ट भेजीं
 problem_body	रिपोर्ट बतावेला कि ऐप कहाँ बिगड़ल। एह में कवनो संदेश, नाम भा चाबी नइखे।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू बा — रउरा संदेश आ कॉल पा सकीलें

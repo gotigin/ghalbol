@@ -13,6 +13,7 @@ members = [
     "sites/ghalbol",
     "tools/serve-dir",
     "tools/check-translations",
+    "tools/third-party-licences",
 ]
 exclude = [
     "vendor/makepad",

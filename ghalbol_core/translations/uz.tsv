@@ -37,12 +37,9 @@ remove	Oʻchirish
 share	Taklifni ulashish
 paste	Taklif havolasini qoʻyish
 paste_body	ghalbol:// yoki https://ghalbol.com/connect/ havolasini qoʻying.
-add	Ochiq kalit orqali kontakt qoʻshish
-add_body	Mehmon mezbonning ochiq kalitini saqlaydi. Mezbonga avval sizning kalitingiz kerak emas.
 none	Hali kontaktlar yoʻq
 blocked	Bloklangan kontaktlar
-blocked_empty	Bloklangan kontaktlar yoʻq. Roʻyxatingizdagi kimnidir bloklash uchun pastga uning ochiq kalitini qoʻying.
-blocked_help	Blokdan chiqarish uchun pastga ochiq kalitni qoʻying va «Blokni almashtirish» tugmasini bosing.
+blocked_empty	Bloklangan kontaktlar yoʻq.
 tap_to_resend	Qayta yuborish uchun bosing
 decline	Rad etish
 flip_camera	Kamerani almashtirish
@@ -138,34 +135,25 @@ release_to_send	{time} · yuborish uchun barmogʻingizni qoʻyib yuboring
 unmute	Ovozni yoqish
 send_a_file	Fayl yuborish
 joining	Qoʻshilmoqda…
-contacts_pane_body	Siz suhbatlashadigan odamlar. Ochiq kalit orqali qoʻshing, nomini oʻzgartiring yoki oʻchiring. Bloklash faqat shu qurilmada amal qiladi.
-nav_contacts	Kontaktlar — ochiq kalit orqali qoʻshish, nomini oʻzgartirish yoki oʻchirish
 nav_blocked	Bloklangan kontaktlar — shu qurilmada bloklagan odamlaringiz
 contacts_help_no_chat	Kontakt nomini oʻzgartirish yoki uni oʻchirish uchun avval u bilan chatni oching. Nomini oʻzgartirish uchun «Koʻrsatiladigan ism» maydoniga yangi ism yozing va «Saqlash»ni bosing; oʻchirish uchun ismni boʻsh qoldirib, «Saqlash»ni bosing.
 contacts_help_open_chat	Ochiq chat: {key}\nNomini oʻzgartirish uchun «Koʻrsatiladigan ism» maydoniga yangi ism yozing → Saqlash.\nOʻchirish uchun ismni tozalang va «Saqlash»ni bosing.
 
 # ——— Invite ———
-invite_pane_body	Taklifingizni ulashing, shunda mehmon ochiq kalitingizni saqlab, sizga qoʻngʻiroq qila oladi. Avval uning kaliti sizga kerak emas.
 show_qr_invitation	QR taklifni koʻrsatish
 copy_invitation_link	Taklif havolasini nusxalash
 copy_public_key	Ochiq kalitni nusxalash
 join_someone	Kimgadir qoʻshilish
-nav_paste_invite	Taklif havolasi yoki ghalbol:// URI qoʻyish
 nav_scan_invite	Taklif QR kodini kamera bilan skanerlash
 nav_qr_picture	QR rasmidan qoʻshilish — PNG yoki JPEG
 your_qr_invitation	QR taklifingiz
-invite_qr_body	QR kodda https://ghalbol.com taklifingiz (ochiq kalit va koʻrsatiladigan ism) bor. Boshqa odam «Qoʻshilish»ni bosib, bu kodni skanerlaydi yoki havolani qoʻyadi.
 copy_link	Havolani nusxalash
 invitation_link	Taklif havolasi
-scan_body	Kamerani Ghal Bol taklif QR kodiga (https://ghalbol.com/connect/… yoki ghalbol://) qarating. Jonli koʻrinish pastda; taklif oʻqilguncha yoki «Orqaga» bosilguncha skanerlash davom etadi.
 scan_again	Qayta skanerlash
 choose_qr_picture	QR rasmini tanlang
 pictures	Rasmlar
 
 # ——— Settings ———
-your_identity	Identifikatoringiz
-identity_blurb	QR va taklif havolalarida IP manzillar emas, identifikatoringizning ochiq kaliti boʻladi. Kimdir sizni qoʻshgandan soʻng ilova sizni koordinatsiya serveri, bir xil Wi‑Fi tarmogʻi orqali yoki siz unga ulanganingizda topadi.
-identity_detail	Nomlar fazosi: {namespace}\nIdentifikator (buni ulashing):\n{key}
 display_name_title	Takliflardagi koʻrsatiladigan ism
 display_name_help	QR kodingizni skanerlagan mehmonlar koʻradigan ixtiyoriy ism. Shu qurilmada saqlanadi.
 your_name_optional	Ismingiz (ixtiyoriy)
@@ -186,7 +174,6 @@ current_password	Joriy parol
 new_password	Yangi parol
 confirm_new_password	Yangi parolni tasdiqlang
 paste_keystore_backup	Kalitlar omborining JSON zaxira nusxasini qoʻying
-public_key	Ochiq kalit
 display_name	Koʻrsatiladigan ism
 custom_status	Shaxsiy holat
 status_available	Aloqada
@@ -306,7 +293,6 @@ msg_saved_to	Saqlandi: {path}
 msg_saved_to_downloads_as	«Yuklanmalar» jildiga {name} sifatida saqlandi
 msg_could_not_save_attachment	Biriktirmani saqlab boʻlmadi: {error}
 msg_attachment_missing	Biriktirma fayli yoʻq
-msg_attachment_too_large_to_save	Biriktirma fayli saqlash uchun juda katta
 msg_attachment_too_large	Biriktirma fayli juda katta.
 msg_attachment_empty	Biriktirma boʻsh.
 msg_attachment_offer_expired	Fayl muddati tugadi, uni endi yuklab olib boʻlmaydi.
@@ -400,6 +386,7 @@ reply	Javob berish
 copy	Nusxalash
 edit	Tahrirlash
 edited	Tahrirlangan
+not_signed	Imzosiz
 pin	Qadash
 unpin	Qadashni bekor qilish
 delete_for_me	Menda oʻchirish
@@ -419,3 +406,6 @@ report	Shikoyat qilish
 report_body	Nima boʻlganini {email} manziliga yozing. Bu odamni bloklashingiz ham mumkin.
 problem_nav	Ghal Bol’da muammo yuz berdi — hisobot yuborish
 problem_body	Hisobot ilova qayerda ishdan chiqqanini aytadi. Unda xabar, ism yoki kalit yoʻq.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol yoniq — xabar va qoʻngʻiroqlarni qabul qila olasiz

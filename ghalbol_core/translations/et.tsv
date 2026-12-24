@@ -33,12 +33,9 @@ remove	Eemalda
 share	Jaga kutset
 paste	Kleebi kutselink
 paste_body	Kleebi ghalbol:// või https://ghalbol.com/connect/ link.
-add	Lisa kontakt avaliku võtmega
-add_body	Külaline salvestab võõrustaja avaliku võtme. Võõrustaja ei vaja enne sinu oma.
 none	Kontakte veel pole
 blocked	Blokeeritud kontaktid
-blocked_empty	Blokeeritud kontakte pole. Kleebi allpool avalik võti, et blokeerida keegi, kes on juba sinu loendis.
-blocked_help	Blokeeringu eemaldamiseks kleebi allpool avalik võti ja puuduta Lülita blokeering.
+blocked_empty	Blokeeritud kontakte pole.
 tap_to_resend	Puuduta uuesti saatmiseks
 decline	Keeldu
 flip_camera	Pööra kaamerat
@@ -130,30 +127,21 @@ release_to_send	{time} · saatmiseks vabasta
 unmute	Tühista vaigistus
 send_a_file	Saada fail
 joining	Liitumine…
-contacts_pane_body	Inimesed, kellega vestled. Lisa avaliku võtmega, nimeta ümber või eemalda. Blokeerimine kehtib ainult selles seadmes.
-nav_contacts	Kontaktid — lisa, nimeta ümber või eemalda avaliku võtmega
 nav_blocked	Blokeeritud kontaktid — inimesed, keda selles seadmes blokeerisid
 contacts_help_no_chat	Kontakti ümbernimetamiseks või eemaldamiseks ava esmalt vestlus. Ümbernimetamiseks kirjuta väljale Kuvatav nimi uus nimi ja vajuta Salvesta; eemaldamiseks jäta nimi tühjaks ja vajuta Salvesta.
 contacts_help_open_chat	Avatud vestlus: {key}\nKirjuta väljale Kuvatav nimi uus nimi → Salvesta nimetab ümber.\nTühjenda nimi ja vajuta eemaldamiseks Salvesta.
-invite_pane_body	Jaga oma kutset, et külaline saaks salvestada sinu avaliku võtme ja helistada. Sa ei vaja enne tema oma.
 show_qr_invitation	Kuva QR-kutse
 copy_invitation_link	Kopeeri kutselink
 copy_public_key	Kopeeri avalik võti
 join_someone	Liitu kellegagi
-nav_paste_invite	Kleebi kutselink või ghalbol:// URI
 nav_scan_invite	Skanni kutse QR kaameraga
 nav_qr_picture	Liitu QR-pildi abil — PNG või JPEG
 your_qr_invitation	Sinu QR-kutse
-invite_qr_body	QR sisaldab sinu https://ghalbol.com kutset (avalik võti ja kuvatav nimi). Teine inimene puudutab Liitu ja skannib selle koodi või kleebib lingi.
 copy_link	Kopeeri link
 invitation_link	Kutselink
-scan_body	Suuna kaamera Ghal Bol kutse QR-koodile (https://ghalbol.com/connect/… või ghalbol://). Eelvaade on allpool; skannimine jätkub, kuni kutse on loetud või lähed Tagasi.
 scan_again	Skanni uuesti
 choose_qr_picture	Vali QR-pilt
 pictures	Pildid
-your_identity	Sinu identiteet
-identity_blurb	QR ja kutselingid sisaldavad sinu identiteedi avalikku võtit — mitte IP-aadresse. Kui keegi on sind lisanud, leiab rakendus sind koordineerimisserveri või sama Wi‑Fi kaudu või siis, kui sina temaga ühendud.
-identity_detail	Nimeruum: {namespace}\nIdentiteet (jaga seda):\n{key}
 display_name_title	Kuvatav nimi kutsetel
 display_name_help	Valikuline nimi, mida külalised näevad sinu QR-koodi skannides. Salvestatakse selles seadmes.
 your_name_optional	Sinu nimi (valikuline)
@@ -174,7 +162,6 @@ current_password	Praegune parool
 new_password	Uus parool
 confirm_new_password	Kinnita uus parool
 paste_keystore_backup	Kleebi võtmehoidla JSON-varukoopia
-public_key	Avalik võti
 display_name	Kuvatav nimi
 custom_status	Kohandatud olek
 status_available	Saadaval
@@ -288,7 +275,6 @@ msg_saved_to	Salvestatud: {path}
 msg_saved_to_downloads_as	Salvestatud kausta Allalaadimised nimega {name}
 msg_could_not_save_attachment	Manust ei saanud salvestada: {error}
 msg_attachment_missing	Manuse fail puudub
-msg_attachment_too_large_to_save	Manuse fail on salvestamiseks liiga suur
 msg_attachment_too_large	Manuse fail on liiga suur.
 msg_attachment_empty	Manus on tühi.
 msg_attachment_offer_expired	Manus pole enam saadaval.
@@ -378,6 +364,7 @@ reply	Vasta
 copy	Kopeeri
 edit	Muuda
 edited	Muudetud
+not_signed	Allkirjastamata
 pin	Kinnita
 unpin	Vabasta
 delete_for_me	Kustuta minu jaoks
@@ -397,3 +384,6 @@ report	Teata
 report_body	Kirjuta aadressile {email}, mis juhtus. Võid selle inimese ka blokeerida.
 problem_nav	Ghal Bolil oli probleem — saada aruanne
 problem_body	Aruanne ütleb, kus rakendus tõrkus. Selles pole sõnumeid, nimesid ega võtmeid.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol töötab — saad sõnumeid ja kõnesid vastu võtta

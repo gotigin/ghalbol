@@ -37,12 +37,9 @@ remove	Odebrat
 share	Sdílet pozvánku
 paste	Vložit odkaz na pozvánku
 paste_body	Vložte odkaz ghalbol:// nebo https://ghalbol.com/connect/.
-add	Přidat kontakt podle veřejného klíče
-add_body	Host si uloží veřejný klíč hostitele. Hostitel nepotřebuje nejdřív ten váš.
 none	Zatím žádné kontakty
 blocked	Blokované kontakty
-blocked_empty	Žádné blokované kontakty. Níže vložte veřejný klíč a zablokujte někoho, kdo už je ve vašem seznamu.
-blocked_help	Níže vložte veřejný klíč a klepnutím na Přepnout blokování ho odblokujte.
+blocked_empty	Žádné blokované kontakty.
 tap_to_resend	Klepnutím odešlete znovu
 decline	Odmítnout
 flip_camera	Otočit kameru
@@ -138,34 +135,25 @@ release_to_send	{time} · pusťte pro odeslání
 unmute	Zrušit ztlumení
 send_a_file	Odeslat soubor
 joining	Připojování…
-contacts_pane_body	Lidé, se kterými chatujete. Přidávejte podle veřejného klíče, přejmenovávejte nebo odebírejte. Blokování platí jen na tomto zařízení.
-nav_contacts	Kontakty — přidání, přejmenování nebo odebrání podle veřejného klíče
 nav_blocked	Blokované kontakty — lidé, které jste na tomto zařízení zablokovali
 contacts_help_no_chat	Chcete-li kontakt přejmenovat nebo odebrat, nejdřív otevřete jeho chat. Napište nové jméno do pole Zobrazované jméno a dejte Uložit; pro odebrání nechte jméno prázdné a dejte Uložit.
 contacts_help_open_chat	Otevřený chat: {key}\nNapište nové jméno do pole Zobrazované jméno → Uložit pro přejmenování.\nVymažte jméno a dejte Uložit pro odebrání.
 
 # ——— Invite ———
-invite_pane_body	Sdílejte svou pozvánku, aby si host mohl uložit váš veřejný klíč a zavolat vám. Jeho klíč nejdřív nepotřebujete.
 show_qr_invitation	Zobrazit QR pozvánku
 copy_invitation_link	Kopírovat odkaz na pozvánku
 copy_public_key	Kopírovat veřejný klíč
 join_someone	Připojit se k někomu
-nav_paste_invite	Vložit odkaz na pozvánku nebo URI ghalbol://
 nav_scan_invite	Naskenovat QR pozvánku fotoaparátem
 nav_qr_picture	Připojit se z obrázku s QR — PNG nebo JPEG
 your_qr_invitation	Vaše QR pozvánka
-invite_qr_body	QR kód obsahuje vaši pozvánku https://ghalbol.com (veřejný klíč a zobrazované jméno). Druhá osoba klepne na Připojit se a naskenuje tento kód, nebo vloží odkaz.
 copy_link	Kopírovat odkaz
 invitation_link	Odkaz na pozvánku
-scan_body	Namiřte fotoaparát na QR pozvánku Ghal Bol (https://ghalbol.com/connect/… nebo ghalbol://). Živý náhled je níže; skenování pokračuje, dokud se pozvánka nenačte nebo nedáte Zpět.
 scan_again	Skenovat znovu
 choose_qr_picture	Vyberte obrázek s QR kódem
 pictures	Obrázky
 
 # ——— Settings ———
-your_identity	Vaše identita
-identity_blurb	QR kódy a odkazy na pozvánky obsahují veřejný klíč vaší identity — ne IP adresy. Jakmile si vás někdo přidá, aplikace vás najde přes koordinační server, stejnou Wi‑Fi síť nebo když se k němu připojíte.
-identity_detail	Jmenný prostor: {namespace}\nIdentita (sdílejte ji):\n{key}
 display_name_title	Zobrazované jméno v pozvánkách
 display_name_help	Volitelné jméno, které hosté uvidí po naskenování vašeho QR kódu. Ukládá se na tomto zařízení.
 your_name_optional	Vaše jméno (volitelné)
@@ -186,7 +174,6 @@ current_password	Současné heslo
 new_password	Nové heslo
 confirm_new_password	Potvrďte nové heslo
 paste_keystore_backup	Vložte zálohu úložiště klíčů (JSON)
-public_key	Veřejný klíč
 display_name	Zobrazované jméno
 custom_status	Vlastní stav
 status_available	Dostupný
@@ -306,7 +293,6 @@ msg_saved_to	Uloženo do {path}
 msg_saved_to_downloads_as	Uloženo do Stažených jako {name}
 msg_could_not_save_attachment	Přílohu se nepodařilo uložit: {error}
 msg_attachment_missing	Soubor přílohy chybí
-msg_attachment_too_large_to_save	Soubor přílohy je příliš velký na uložení
 msg_attachment_too_large	Soubor přílohy je příliš velký.
 msg_attachment_empty	Příloha je prázdná.
 msg_attachment_offer_expired	Platnost přílohy vypršela a už ji nelze stáhnout.
@@ -400,6 +386,7 @@ reply	Odpovědět
 copy	Kopírovat
 edit	Upravit
 edited	Upraveno
+not_signed	Bez podpisu
 pin	Připnout
 unpin	Odepnout
 delete_for_me	Smazat u mě
@@ -419,3 +406,6 @@ report	Nahlásit
 report_body	Napište na {email}, co se stalo. Tuto osobu můžete také zablokovat.
 problem_nav	Ghal Bol měl problém — odeslat hlášení
 problem_body	Hlášení říká, kde aplikace selhala. Neobsahuje zprávy, jména ani klíče.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol je zapnutý — můžete přijímat zprávy a hovory

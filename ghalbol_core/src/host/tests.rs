@@ -70,7 +70,21 @@
         assert_eq!(roster[0].title, "Ada");
         assert!(roster[0].is_known);
         set_blocked(other, &joined, true).unwrap();
-        assert!(list_roster(other).unwrap()[0].is_blocked);
+        // Only unblocking lifts a block.
+        rename_contact(other, &joined, "Ada L").unwrap();
+        assert!(add_contact(other, &joined, None).is_err());
+        assert!(accept_invite(other, &app).is_err());
+        assert!(mark_known(other, &joined).is_err());
+        let row = &list_roster(other).unwrap()[0];
+        assert!(row.is_blocked && row.title == "Ada L");
+        remove_contact(other, &joined).unwrap();
+        let row = &list_roster(other).unwrap()[0];
+        assert!(row.is_blocked && !row.is_known && row.title != "Ada L");
+        set_blocked(other, &joined, false).unwrap();
+        add_contact(other, &joined, None).unwrap();
+        assert!(!list_roster(other).unwrap()[0].is_blocked);
+        remove_contact(other, &joined).unwrap();
+        assert!(list_roster(other).unwrap().is_empty());
 
         change_password(ns, "correct horse", "new horse").unwrap();
         assert!(reveal_secret(ns, "new horse").is_ok());
@@ -113,10 +127,16 @@
         let ns = "test.host.trust";
         unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
         unknown_peer(ns);
-        assert!(send_text(PEER, "hello").is_err());
-        let row = list_roster(ns).unwrap().into_iter().next().unwrap();
-        assert!(row.is_known);
-        assert!(!row.is_blocked);
+        for blocked in [true, false] {
+            set_blocked(ns, PEER, blocked).unwrap();
+            assert!(send_text(PEER, "hello").is_err());
+            let row = list_roster(ns).unwrap().into_iter().next().unwrap();
+            assert_eq!((row.is_known, row.is_blocked), (!blocked, blocked));
+        }
+        set_blocked(ns, PEER, true).unwrap();
+        assert_eq!(send_text(PEER, "hello").unwrap_err(), "Blocked");
+        assert_eq!(start_voice_call(PEER).unwrap_err(), "Blocked");
+        assert_eq!(start_video_call(PEER).unwrap_err(), "Blocked");
         lock();
         assert!(!session_unlocked());
     }
@@ -167,6 +187,7 @@
                     received_at_ms: None,
                     read_ack_sent: false,
                     played_ack_sent: false,
+                    proof: None,
                     about: None,
                     msg_kind: "text".into(),
                     duration_ms: None,
@@ -454,6 +475,7 @@
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                proof: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,

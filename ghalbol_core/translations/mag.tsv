@@ -33,12 +33,9 @@ remove	हटावऽ
 share	न्योता भेजऽ
 paste	न्योता लिंक चिपकावऽ
 paste_body	ghalbol:// भा https://ghalbol.com/connect/ लिंक चिपकावऽ।
-add	सार्वजनिक चाबी से संपर्क जोड़ऽ
-add_body	मेहमान, मेजबान के सार्वजनिक चाबी सहेजऽ हे। मेजबान के पहिले अपने के चाबी के जरूरत नञ हे।
 none	अभी कोई संपर्क नञ हे
 blocked	ब्लॉक कइल संपर्क
-blocked_empty	कोई संपर्क ब्लॉक नञ हे। अपन सूची के केकरो ब्लॉक करे ला नीचे ओकर सार्वजनिक चाबी चिपकावऽ।
-blocked_help	अनब्लॉक करे ला नीचे सार्वजनिक चाबी चिपकावऽ आउ «ब्लॉक बदलऽ» दबावऽ।
+blocked_empty	कोई संपर्क ब्लॉक नञ हे।
 tap_to_resend	फेनु भेजे ला दबावऽ
 decline	मना करऽ
 flip_camera	कैमरा पलटऽ
@@ -130,30 +127,21 @@ release_to_send	{time} · भेजे ला छोड़ऽ
 unmute	म्यूट हटावऽ
 send_a_file	फाइल भेजऽ
 joining	जुड़ रहल हे…
-contacts_pane_body	जेकरा से अपने बतियावऽ हऽ। सार्वजनिक चाबी से जोड़ऽ, नाम बदलऽ भा हटावऽ। ब्लॉक करना खाली एही डिवाइस पर लागू होवऽ हे।
-nav_contacts	संपर्क — सार्वजनिक चाबी से जोड़ऽ, नाम बदलऽ भा हटावऽ
 nav_blocked	ब्लॉक कइल संपर्क — जेकरा अपने ई डिवाइस पर ब्लॉक कइलऽ
 contacts_help_no_chat	नाम बदले भा संपर्क हटावे ला पहिले ओकर चैट खोलऽ। नाम बदले ला «देखावे वला नाम» में नया नाम लिखऽ आउ सहेजऽ; हटावे ला नाम खाली छोड़ के सहेजऽ।
 contacts_help_open_chat	खुलल चैट: {key}\n«देखावे वला नाम» में नया नाम लिखऽ → नाम बदले ला सहेजऽ।\nहटावे ला नाम मिटा के सहेजऽ।
-invite_pane_body	अपन न्योता भेजऽ, जेकरा से मेहमान अपने के सार्वजनिक चाबी सहेज के अपने से जुड़ सके। अपने के पहिले ओकर चाबी के जरूरत नञ हे।
 show_qr_invitation	QR न्योता देखावऽ
 copy_invitation_link	न्योता लिंक कॉपी करऽ
 copy_public_key	सार्वजनिक चाबी कॉपी करऽ
 join_someone	केकरो से जुड़ऽ
-nav_paste_invite	न्योता लिंक भा ghalbol:// पता चिपकावऽ
 nav_scan_invite	कैमरा से न्योता QR स्कैन करऽ
 nav_qr_picture	QR फोटो से जुड़ऽ — PNG भा JPEG
 your_qr_invitation	अपने के QR न्योता
-invite_qr_body	QR में अपने के https://ghalbol.com न्योता हे (सार्वजनिक चाबी आउ देखावे वला नाम)। दोसर अदमी «जुड़ऽ» दबा के ई कोड स्कैन करे, भा लिंक चिपकावे।
 copy_link	लिंक कॉपी करऽ
 invitation_link	न्योता लिंक
-scan_body	कैमरा के Ghal Bol न्योता QR (https://ghalbol.com/connect/… भा ghalbol://) दने करऽ। नीचे सीधा झलक हे; जब तक न्योता पढ़ल नञ जाहे भा अपने वापस नञ जा हऽ, स्कैन चलते रहतइ।
 scan_again	फेनु स्कैन करऽ
 choose_qr_picture	QR फोटो चुनऽ
 pictures	फोटो
-your_identity	अपने के पहचान
-identity_blurb	QR आउ न्योता लिंक में अपने के पहचान के सार्वजनिक चाबी रहऽ हे — आईपी पता नञ। जब कोई अपने के जोड़ लेतइ, त ऐप अपने के कोऑर्डिनेशन सर्वर से, एके Wi‑Fi पर, भा जब अपने ओकरा से जुड़बऽ तब खोज ले हे।
-identity_detail	नेमस्पेस: {namespace}\nपहचान (ई बाँटऽ):\n{key}
 display_name_title	न्योता पर देखावे वला नाम
 display_name_help	मरजी के नाम, जे मेहमान अपने के QR स्कैन करे पर देखतन। एही डिवाइस पर सहेजल रहऽ हे।
 your_name_optional	अपने के नाम (मरजी से)
@@ -174,7 +162,6 @@ current_password	अभी के पासवर्ड
 new_password	नया पासवर्ड
 confirm_new_password	नया पासवर्ड पक्का करऽ
 paste_keystore_backup	कीस्टोर JSON बैकअप चिपकावऽ
-public_key	सार्वजनिक चाबी
 display_name	देखावे वला नाम
 custom_status	अपन स्टेटस
 status_available	उपलब्ध
@@ -288,7 +275,6 @@ msg_saved_to	{path} में सहेजल गेल
 msg_saved_to_downloads_as	डाउनलोड में {name} नाम से सहेजल गेल
 msg_could_not_save_attachment	अटैचमेंट सहेजल नञ जा सकल: {error}
 msg_attachment_missing	अटैचमेंट फाइल नञ मिल रहल हे
-msg_attachment_too_large_to_save	अटैचमेंट फाइल सहेजे ला बहुत बड़ हे
 msg_attachment_too_large	अटैचमेंट फाइल बहुत बड़ हे।
 msg_attachment_empty	अटैचमेंट खाली हे।
 msg_attachment_offer_expired	भेजल फाइल के समय खतम हो गेल।
@@ -378,6 +364,7 @@ reply	जवाब दऽ
 copy	कॉपी करऽ
 edit	बदलऽ
 edited	बदलल गेल
+not_signed	बिना दस्तखत के
 pin	पिन करऽ
 unpin	पिन हटावऽ
 delete_for_me	हमरा ला मिटावऽ
@@ -397,3 +384,6 @@ report	शिकायत करऽ
 report_body	का होलइ, {email} पर लिखऽ। अपने ई अदमी के ब्लॉक भी कर सकऽ हऽ।
 problem_nav	Ghal Bol में गड़बड़ होलइ हल — रिपोर्ट भेजऽ
 problem_body	रिपोर्ट बतावऽ हइ कि ऐप कहाँ बिगड़लइ। एकरा में कोई संदेश, नाम भा चाबी नञ हे।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू हे — अपने संदेश आउ कॉल पा सकऽ हऽ
