@@ -148,8 +148,8 @@ native connect/QUIC connection. Two phases, same as voice's Option A → Option 
   RX; drop the whole frame if any chunk is missing (then request a keyframe if it was a
   reference frame).
 - **Camera on again:** the peer's session may have run on meanwhile. Frame numbers and capture
-  times of a new sender go on from one clock of the app run, so the peer does not take the new
-  frames for old ones.
+  times start at random values for each call. All senders of a call share them and go on from one
+  clock of the app run, so the peer does not take the new frames for old ones.
 - **Backpressure = drop-oldest** (same as voice `session.rs`): the encoder must never
   block on a slow link; a fresh frame supersedes a stuck one. Prefer dropping delta
   frames over keyframes.

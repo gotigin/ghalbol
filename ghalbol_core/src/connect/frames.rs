@@ -1504,6 +1504,7 @@ pub(crate) async fn start_call_video_for_peer(
     let engine = VideoEngine::with_params(
         key,
         local_is_a,
+        &call_id,
         16 * 1024,
         DEFAULT_REASSEMBLY_PENDING,
         DEFAULT_VIDEO_JITTER_MAX,
