@@ -366,6 +366,8 @@ msg_call_video	ವೀಡಿಯೊ ಕರೆ
 msg_call_missed_voice	ತಪ್ಪಿದ ಧ್ವನಿ ಕರೆ
 msg_call_missed_video	ತಪ್ಪಿದ ವೀಡಿಯೊ ಕರೆ
 msg_call_cancelled	{kind} · ರದ್ದಾಗಿದೆ
+msg_call_no_answer	{kind} · ಉತ್ತರವಿಲ್ಲ
+msg_call_declined	{kind} · ನಿರಾಕರಿಸಲಾಗಿದೆ
 msg_call_duration	{kind} · {time}
 hide_address	ನನ್ನ ವಿಳಾಸವನ್ನು ಮರೆಮಾಡಿ
 hide_address_warning	ಇದು ನೇರ (p2p) ಕರೆಗಳನ್ನು ಆಫ್ ಮಾಡುತ್ತದೆ. ಕರೆಗಳು ನಮ್ಮ ಸರ್ವರ್ ಮೂಲಕ ಹೋಗುತ್ತವೆ, ಆದ್ದರಿಂದ ನಿಧಾನವಾಗಬಹುದು. ಅವು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿಯೇ ಇರುತ್ತವೆ.

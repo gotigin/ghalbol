@@ -366,6 +366,8 @@ msg_call_video	ਵੀਡੀਓ ਕਾਲ
 msg_call_missed_voice	ਮਿਸ ਹੋਈ ਵੌਇਸ ਕਾਲ
 msg_call_missed_video	ਮਿਸ ਹੋਈ ਵੀਡੀਓ ਕਾਲ
 msg_call_cancelled	{kind} · ਰੱਦ ਹੋਈ
+msg_call_no_answer	{kind} · ਕੋਈ ਜਵਾਬ ਨਹੀਂ
+msg_call_declined	{kind} · ਇਨਕਾਰ ਕੀਤੀ ਗਈ
 msg_call_duration	{kind} · {time}
 hide_address	ਮੇਰਾ ਪਤਾ ਲੁਕਾਓ
 hide_address_warning	ਇਸ ਨਾਲ ਸਿੱਧੀਆਂ (p2p) ਕਾਲਾਂ ਬੰਦ ਹੋ ਜਾਂਦੀਆਂ ਹਨ। ਕਾਲਾਂ ਸਾਡੇ ਸਰਵਰ ਰਾਹੀਂ ਜਾਂਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਹੌਲੀ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਉਹ ਇਨਕ੍ਰਿਪਟਡ ਰਹਿੰਦੀਆਂ ਹਨ।

@@ -386,6 +386,8 @@ msg_call_video	Umnxeba wevidiyo
 msg_call_missed_voice	Umnxeba welizwi ongaphendulwanga
 msg_call_missed_video	Umnxeba wevidiyo ongaphendulwanga
 msg_call_cancelled	{kind} · urhoxisiwe
+msg_call_no_answer	{kind} · akukho mpendulo
+msg_call_declined	{kind} · yaliwe
 msg_call_duration	{kind} · {time}
 hide_address	Fihla idilesi yam
 hide_address_warning	Oku kucima iminxeba ethe ngqo (p2p). Iminxeba ihamba ngeseva yethu, ngoko isenokucotha. Ihlala ifihliwe ngekhowudi.

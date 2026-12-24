@@ -366,6 +366,8 @@ msg_call_video	വീഡിയോ കോൾ
 msg_call_missed_voice	മിസ്ഡ് വോയ്‌സ് കോൾ
 msg_call_missed_video	മിസ്ഡ് വീഡിയോ കോൾ
 msg_call_cancelled	{kind} · റദ്ദാക്കി
+msg_call_no_answer	{kind} · മറുപടിയില്ല
+msg_call_declined	{kind} · നിരസിച്ചു
 msg_call_duration	{kind} · {time}
 hide_address	എന്റെ വിലാസം മറയ്ക്കുക
 hide_address_warning	ഇത് നേരിട്ടുള്ള (p2p) കോളുകൾ ഓഫാക്കുന്നു. കോളുകൾ ഞങ്ങളുടെ സെർവർ വഴി പോകുന്നതിനാൽ വേഗം കുറഞ്ഞേക്കാം. അവ എൻക്രിപ്റ്റ് ചെയ്ത നിലയിൽ തുടരും.

@@ -386,6 +386,8 @@ msg_call_video	Videollamada
 msg_call_missed_voice	Llamada de voz perdida
 msg_call_missed_video	Videollamada perdida
 msg_call_cancelled	{kind} · cancelada
+msg_call_no_answer	{kind} · sin respuesta
+msg_call_declined	{kind} · rechazada
 msg_call_duration	{kind} · {time}
 hide_address	Ocultar mi dirección
 hide_address_warning	Esto desactiva las llamadas directas (p2p). Las llamadas pasan por nuestro servidor y pueden ser más lentas. Siguen cifradas.

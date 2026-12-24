@@ -366,6 +366,8 @@ msg_call_video	ভিডিও কল
 msg_call_missed_voice	মিসড ভয়েস কল
 msg_call_missed_video	মিসড ভিডিও কল
 msg_call_cancelled	{kind} · বাতিল
+msg_call_no_answer	{kind} · উত্তর নেই
+msg_call_declined	{kind} · প্রত্যাখ্যাত
 msg_call_duration	{kind} · {time}
 hide_address	আমার ঠিকানা লুকান
 hide_address_warning	এটি সরাসরি (p2p) কল বন্ধ করে। কল আমাদের সার্ভারের মাধ্যমে যায়, তাই ধীর হতে পারে। সেগুলি এনক্রিপ্টেড থাকে।

@@ -386,6 +386,8 @@ msg_call_video	Bideo-deia
 msg_call_missed_voice	Galdutako ahots-deia
 msg_call_missed_video	Galdutako bideo-deia
 msg_call_cancelled	{kind} · bertan behera utzia
+msg_call_no_answer	{kind} · erantzunik ez
+msg_call_declined	{kind} · ukatua
 msg_call_duration	{kind} · {time}
 hide_address	Ezkutatu nire helbidea
 hide_address_warning	Honek zuzeneko (p2p) deiak desaktibatzen ditu. Deiak gure zerbitzaritik igarotzen dira, eta motelagoak izan daitezke. Zifratuta jarraitzen dute.

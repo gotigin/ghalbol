@@ -366,6 +366,8 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छूटे वॉइस कॉल
 msg_call_missed_video	छूटे वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कोनो जवाब नइ
+msg_call_declined	{kind} · मना करे गिस
 msg_call_duration	{kind} · {time}
 hide_address	मोर पता लुकावव
 hide_address_warning	एखर ले सीधा (p2p) कॉल बंद हो जाथे। कॉल हमर सर्वर ले होके जाथे, तेखर सेती धीमा हो सकथे। ओमन एन्क्रिप्टेड रहिथें।

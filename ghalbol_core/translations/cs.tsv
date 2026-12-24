@@ -386,6 +386,8 @@ msg_call_video	Videohovor
 msg_call_missed_voice	Zmeškaný hlasový hovor
 msg_call_missed_video	Zmeškaný videohovor
 msg_call_cancelled	{kind} · zrušený
+msg_call_no_answer	{kind} · bez odpovědi
+msg_call_declined	{kind} · odmítnutý
 msg_call_duration	{kind} · {time}
 hide_address	Skrýt moji adresu
 hide_address_warning	Tím se vypnou přímé (p2p) hovory. Hovory jdou přes náš server, takže mohou být pomalejší. Zůstávají šifrované.

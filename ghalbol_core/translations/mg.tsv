@@ -386,6 +386,8 @@ msg_call_video	Antso an-tsary
 msg_call_missed_voice	Antso am-peo tsy voaray
 msg_call_missed_video	Antso an-tsary tsy voaray
 msg_call_cancelled	{kind} · nofoanana
+msg_call_no_answer	{kind} · tsy nisy valiny
+msg_call_declined	{kind} · nolavina
 msg_call_duration	{kind} · {time}
 hide_address	Afeno ny adiresiko
 hide_address_warning	Mamono ny antso mivantana (p2p) ity. Mandalo amin'ny mpizaranay ny antso, ka mety ho miadana kokoa. Mijanona ho voafehy miafina izy ireo.

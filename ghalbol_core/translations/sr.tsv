@@ -386,6 +386,8 @@ msg_call_video	Видео-позив
 msg_call_missed_voice	Пропуштени гласовни позив
 msg_call_missed_video	Пропуштени видео-позив
 msg_call_cancelled	{kind} · отказан
+msg_call_no_answer	{kind} · без одговора
+msg_call_declined	{kind} · одбијен
 msg_call_duration	{kind} · {time}
 hide_address	Сакриј моју адресу
 hide_address_warning	Ово искључује директне (p2p) позиве. Позиви иду преко нашег сервера, па могу бити спорији. Остају шифровани.

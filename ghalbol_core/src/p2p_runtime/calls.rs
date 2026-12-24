@@ -254,7 +254,7 @@ pub(crate) fn end_unanswered_calls(now_ms: i64) {
                 let _ = out_tx.send(cmd);
             }
         }
-        let reason = if ring.incoming { "missed" } else { "ui_hangup" };
+        let reason = if ring.incoming { "missed" } else { "no_answer" };
         crate::call_history::record_ring_outcome(
             &ring.call_id,
             &ring.peer_public_key_hex,

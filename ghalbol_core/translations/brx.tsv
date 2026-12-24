@@ -386,6 +386,8 @@ msg_call_video	भिडिअ कल
 msg_call_missed_voice	मोनाखै भइस कल
 msg_call_missed_video	मोनाखै भिडिअ कल
 msg_call_cancelled	{kind} · केन्सेल जाबाय
+msg_call_no_answer	{kind} · फिननाय गैया
+msg_call_declined	{kind} · नेवसिजाबाय
 msg_call_duration	{kind} · {time}
 hide_address	आंनि ठिकाना एरसो
 hide_address_warning	बेयो थोंजों (p2p) कलखौ बन्द खालामो। कलफोरा जोंनि सार्भारजों थाङो, बेनिखायनो लासै जानो हागौ। बेफोरा एनक्रिप्ट खालामनायैनो थायो।

@@ -386,6 +386,8 @@ msg_call_video	Video zəng
 msg_call_missed_voice	Buraxılmış səsli zəng
 msg_call_missed_video	Buraxılmış video zəng
 msg_call_cancelled	{kind} · ləğv edildi
+msg_call_no_answer	{kind} · cavab yoxdur
+msg_call_declined	{kind} · imtina edildi
 msg_call_duration	{kind} · {time}
 hide_address	Ünvanımı gizlət
 hide_address_warning	Bu, birbaşa (p2p) zəngləri söndürür. Zənglər serverimizdən keçir, ona görə daha yavaş ola bilər. Onlar şifrəli qalır.

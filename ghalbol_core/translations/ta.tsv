@@ -386,6 +386,8 @@ msg_call_video	வீடியோ அழைப்பு
 msg_call_missed_voice	தவறிய குரல் அழைப்பு
 msg_call_missed_video	தவறிய வீடியோ அழைப்பு
 msg_call_cancelled	{kind} · ரத்து செய்யப்பட்டது
+msg_call_no_answer	{kind} · பதில் இல்லை
+msg_call_declined	{kind} · நிராகரிக்கப்பட்டது
 msg_call_duration	{kind} · {time}
 hide_address	என் முகவரியை மறை
 hide_address_warning	இது நேரடி (p2p) அழைப்புகளை அணைக்கும். அழைப்புகள் எங்கள் சேவையகம் வழியாகச் செல்வதால் மெதுவாக இருக்கலாம். அவை குறியாக்கத்துடனே இருக்கும்.

@@ -386,6 +386,8 @@ msg_call_video	Videohívás
 msg_call_missed_voice	Nem fogadott hanghívás
 msg_call_missed_video	Nem fogadott videohívás
 msg_call_cancelled	{kind} · megszakítva
+msg_call_no_answer	{kind} · nincs válasz
+msg_call_declined	{kind} · elutasítva
 msg_call_duration	{kind} · {time}
 hide_address	Címem elrejtése
 hide_address_warning	Ez kikapcsolja a közvetlen (p2p) hívásokat. A hívások a szerverünkön mennek át, ezért lassabbak lehetnek. Titkosítva maradnak.

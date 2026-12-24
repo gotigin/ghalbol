@@ -366,6 +366,8 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छुट्टी दी वॉइस कॉल
 msg_call_missed_video	छुट्टी दी वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कोई जवाब नेईं
+msg_call_declined	{kind} · नामंजूर कीती गेई
 msg_call_duration	{kind} · {time}
 hide_address	मेरा पता छपाओ
 hide_address_warning	एह् सिद्धियां (p2p) कालां बंद करी दिंदा ऐ। कालां साढ़े सर्वर राहें जंदियां न, इस करी मठियां होई सकदियां न। ओह् एन्क्रिप्टेड रौंह्‌दियां न।
