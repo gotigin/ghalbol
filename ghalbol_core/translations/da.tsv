@@ -398,6 +398,8 @@ day_yesterday	I går
 # ——— Options for a message ———
 reply	Svar
 copy	Kopiér
+edit	Rediger
+edited	Redigeret
 pin	Fastgør
 unpin	Frigør
 delete_for_me	Slet for mig

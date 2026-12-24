@@ -762,10 +762,14 @@ script_mod! {
                                                         else if line.read == "1"
                                                             TextBubble{
                                                                 draw_bg.color: #D6E8FF
+                                                                align.x: line.words_from
+                                                                main.align.x: line.words_from
                                                                 main.body.text: line.body
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who
                                                                 main.quote.words.text: line.quote
+                                                                main.earlier.visible: line.earlier != ""
+                                                                main.earlier.words.text: line.earlier
                                                                 meta.caption.text: line.caption
                                                                 meta.tick.visible: true
                                                                 meta.tick.text: line.tick
@@ -774,10 +778,14 @@ script_mod! {
                                                         else if line.read == "failed"
                                                             TextBubble{
                                                                 draw_bg.color: #D6E8FF
+                                                                align.x: line.words_from
+                                                                main.align.x: line.words_from
                                                                 main.body.text: line.body
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who
                                                                 main.quote.words.text: line.quote
+                                                                main.earlier.visible: line.earlier != ""
+                                                                main.earlier.words.text: line.earlier
                                                                 meta.caption.text: line.caption
                                                                 meta.tick.visible: true
                                                                 meta.tick.text: line.tick
@@ -786,10 +794,14 @@ script_mod! {
                                                         else
                                                             TextBubble{
                                                                 draw_bg.color: #D6E8FF
+                                                                align.x: line.words_from
+                                                                main.align.x: line.words_from
                                                                 main.body.text: line.body
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who
                                                                 main.quote.words.text: line.quote
+                                                                main.earlier.visible: line.earlier != ""
+                                                                main.earlier.words.text: line.earlier
                                                                 meta.caption.text: line.caption
                                                                 meta.tick.visible: true
                                                                 meta.tick.text: line.tick
@@ -952,10 +964,14 @@ script_mod! {
                                                             }
                                                         else
                                                             TextBubble{
+                                                                align.x: line.words_from
+                                                                main.align.x: line.words_from
                                                                 main.body.text: line.body
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who
                                                                 main.quote.words.text: line.quote
+                                                                main.earlier.visible: line.earlier != ""
+                                                                main.earlier.words.text: line.earlier
                                                                 meta.caption.text: line.caption
                                                                 meta.tick.visible: false
                                                             }

@@ -376,6 +376,8 @@ day_yesterday	Semalam
 # ——— Options for a message ———
 reply	Balas
 copy	Salin
+edit	Edit
+edited	Diedit
 pin	Semat
 unpin	Nyahsemat
 delete_for_me	Padam untuk saya

@@ -398,6 +398,8 @@ day_yesterday	ཁ་སང་
 # ——— Options for a message ———
 reply	ལན་འདེབས
 copy	འདྲ་བཤུས
+edit	བཟོ་བཅོས།
+edited	བཟོ་བཅོས་བྱས་པ།
 pin	གཟེར་བརྒྱབ
 unpin	གཟེར་བཀྲོལ
 delete_for_me	ང་རང་ལ་སུབ

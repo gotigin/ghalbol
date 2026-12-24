@@ -398,6 +398,8 @@ day_yesterday	Χθες
 # ——— Options for a message ———
 reply	Απάντηση
 copy	Αντιγραφή
+edit	Επεξεργασία
+edited	Επεξεργασμένο
 pin	Καρφίτσωμα
 unpin	Ξεκαρφίτσωμα
 delete_for_me	Διαγραφή για εμένα

@@ -398,6 +398,8 @@ day_yesterday	أمس
 # ——— Options for a message ———
 reply	رد
 copy	نسخ
+edit	تعديل
+edited	معدّلة
 pin	تثبيت
 unpin	إلغاء التثبيت
 delete_for_me	حذف لديّ
