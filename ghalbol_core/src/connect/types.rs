@@ -311,8 +311,10 @@ fn uuid_simple() -> String {
     hex::encode(b)
 }
 
-pub fn contact_has_lan_connect_path(identity_wire: &str) -> bool {
-    super::runtime::contact_has_lan_connect_path(identity_wire)
+/// Whether text could go to this contact without the mailbox. No text path uses the local
+/// network today, so never.
+pub fn contact_has_lan_connect_path(_identity_wire: &str) -> bool {
+    false
 }
 
 pub fn libp2p_peer_for_contact_identity(pk: &str) -> Option<SessionPeer> {
@@ -321,12 +323,6 @@ pub fn libp2p_peer_for_contact_identity(pk: &str) -> Option<SessionPeer> {
 
 pub fn identity_wire_for_session_peer(peer: &SessionPeer) -> Option<String> {
     Some(peer.clone())
-}
-
-/// Sidecar runtime commands (mDNS/TCP listener thread).
-#[derive(Clone, Debug)]
-pub enum ConnectOutboundCmd {
-    Stop,
 }
 
 #[cfg(test)]
