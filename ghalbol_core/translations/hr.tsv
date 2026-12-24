@@ -293,7 +293,6 @@ msg_saved_to	Spremljeno u {path}
 msg_saved_to_downloads_as	Spremljeno u Preuzimanja kao {name}
 msg_could_not_save_attachment	Privitak se nije mogao spremiti: {error}
 msg_attachment_missing	Datoteka privitka nedostaje
-msg_attachment_too_large_to_save	Datoteka privitka prevelika je za spremanje
 msg_attachment_too_large	Datoteka privitka je prevelika.
 msg_attachment_empty	Privitak je prazan.
 msg_attachment_offer_expired	Ponuda privitka je istekla.

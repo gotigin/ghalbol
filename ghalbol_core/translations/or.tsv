@@ -275,7 +275,6 @@ msg_saved_to	{path}ରେ ସେଭ ହେଲା
 msg_saved_to_downloads_as	ଡାଉନଲୋଡ୍‌ସରେ {name} ନାମରେ ସେଭ ହେଲା
 msg_could_not_save_attachment	ସଂଲଗ୍ନ ଫାଇଲ୍ ସେଭ ହେଲା ନାହିଁ: {error}
 msg_attachment_missing	ସଂଲଗ୍ନ ଫାଇଲ୍ ମିଳୁନାହିଁ
-msg_attachment_too_large_to_save	ସଂଲଗ୍ନ ଫାଇଲ୍ ସେଭ କରିବା ପାଇଁ ବହୁତ ବଡ଼
 msg_attachment_too_large	ସଂଲଗ୍ନ ଫାଇଲ୍ ବହୁତ ବଡ଼।
 msg_attachment_empty	ସଂଲଗ୍ନ ଫାଇଲ୍ ଖାଲି।
 msg_attachment_offer_expired	ଫାଇଲ୍ ନେବାର ସମୟ ସରିଗଲା।

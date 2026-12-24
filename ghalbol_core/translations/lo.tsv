@@ -293,7 +293,6 @@ msg_saved_to	ບັນທຶກ​ໄວ້​ທີ່ {path}
 msg_saved_to_downloads_as	ບັນທຶກ​ລົງ​ດາວໂຫຼດ​ເປັນ {name}
 msg_could_not_save_attachment	ບໍ່​ສາມາດ​ບັນທຶກ​ໄຟລ໌​ແນບ​ໄດ້: {error}
 msg_attachment_missing	ບໍ່​ພົບ​ໄຟລ໌​ແນບ
-msg_attachment_too_large_to_save	ໄຟລ໌​ແນບ​ໃຫຍ່​ເກີນ​ກວ່າ​ຈະ​ບັນທຶກ​ໄດ້
 msg_attachment_too_large	ໄຟລ໌​ແນບ​ໃຫຍ່​ເກີນ​ໄປ
 msg_attachment_empty	ໄຟລ໌​ແນບ​ຫວ່າງ​ເປົ່າ
 msg_attachment_offer_expired	ໄຟລ໌​ແນບ​ໝົດ​ອາຍຸ​ແລ້ວ

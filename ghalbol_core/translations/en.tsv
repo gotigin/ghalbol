@@ -294,7 +294,6 @@ msg_saved_to	Saved to {path}
 msg_saved_to_downloads_as	Saved to Downloads as {name}
 msg_could_not_save_attachment	Could not save attachment: {error}
 msg_attachment_missing	Attachment file is missing
-msg_attachment_too_large_to_save	Attachment file is too large to save
 msg_attachment_too_large	attachment file is too large
 msg_attachment_empty	attachment is empty
 msg_attachment_offer_expired	attachment offer expired

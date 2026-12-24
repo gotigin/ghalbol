@@ -293,7 +293,6 @@ msg_saved_to	Salvat f'{path}
 msg_saved_to_downloads_as	Salvat f'Downloads bħala {name}
 msg_could_not_save_attachment	L-anness ma setax jiġi salvat: {error}
 msg_attachment_missing	Il-fajl tal-anness nieqes
-msg_attachment_too_large_to_save	L-anness huwa kbir wisq biex jiġi salvat
 msg_attachment_too_large	L-anness huwa kbir wisq.
 msg_attachment_empty	L-anness huwa vojt.
 msg_attachment_offer_expired	L-anness m'għadux disponibbli.

@@ -293,7 +293,6 @@ msg_saved_to	Պահված է՝ {path}
 msg_saved_to_downloads_as	Պահված է «Ներբեռնումներ»-ում որպես {name}
 msg_could_not_save_attachment	Չհաջողվեց պահել կցորդը՝ {error}
 msg_attachment_missing	Կցորդի ֆայլը բացակայում է
-msg_attachment_too_large_to_save	Կցորդի ֆայլը չափազանց մեծ է պահելու համար
 msg_attachment_too_large	Կցորդի ֆայլը չափազանց մեծ է։
 msg_attachment_empty	Կցորդը դատարկ է։
 msg_attachment_offer_expired	Կցորդն այլևս հասանելի չէ։

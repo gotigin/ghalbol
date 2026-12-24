@@ -293,7 +293,6 @@ msg_saved_to	ወደ {path} ተቀምጧል
 msg_saved_to_downloads_as	ወደ ውርዶች እንደ {name} ተቀምጧል
 msg_could_not_save_attachment	አባሪውን ማስቀመጥ አልተቻለም፦ {error}
 msg_attachment_missing	የአባሪ ፋይሉ የለም
-msg_attachment_too_large_to_save	የአባሪ ፋይሉ ለማስቀመጥ በጣም ትልቅ ነው
 msg_attachment_too_large	የአባሪ ፋይሉ በጣም ትልቅ ነው።
 msg_attachment_empty	አባሪው ባዶ ነው።
 msg_attachment_offer_expired	አባሪውን የማውረጃ ጊዜ አልፏል።

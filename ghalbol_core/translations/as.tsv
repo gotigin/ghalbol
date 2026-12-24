@@ -275,7 +275,6 @@ msg_saved_to	{path}-ত সংৰক্ষণ কৰা হ'ল
 msg_saved_to_downloads_as	ডাউনলোডছত {name} নামেৰে সংৰক্ষণ কৰা হ'ল
 msg_could_not_save_attachment	সংলগ্ন ফাইল সংৰক্ষণ কৰিব পৰা নগ'ল: {error}
 msg_attachment_missing	সংলগ্ন ফাইলটো পোৱা নাই
-msg_attachment_too_large_to_save	সংলগ্ন ফাইলটো সংৰক্ষণ কৰিবলৈ অতি ডাঙৰ
 msg_attachment_too_large	সংলগ্ন ফাইলটো অতি ডাঙৰ।
 msg_attachment_empty	সংলগ্ন ফাইলটো খালী।
 msg_attachment_offer_expired	ফাইলটো লোৱাৰ সময় পাৰ হৈ গ'ল।

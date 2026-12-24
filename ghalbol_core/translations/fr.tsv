@@ -293,7 +293,6 @@ msg_saved_to	Enregistré dans {path}
 msg_saved_to_downloads_as	Enregistré dans Téléchargements sous {name}
 msg_could_not_save_attachment	Impossible d’enregistrer la pièce jointe : {error}
 msg_attachment_missing	Le fichier joint est introuvable
-msg_attachment_too_large_to_save	La pièce jointe est trop volumineuse pour être enregistrée
 msg_attachment_too_large	La pièce jointe est trop volumineuse.
 msg_attachment_empty	La pièce jointe est vide.
 msg_attachment_offer_expired	Ce fichier n’est plus disponible au téléchargement.

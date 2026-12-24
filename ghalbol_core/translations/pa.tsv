@@ -275,7 +275,6 @@ msg_saved_to	{path} ਵਿੱਚ ਸੇਵ ਹੋਇਆ
 msg_saved_to_downloads_as	ਡਾਊਨਲੋਡਜ਼ ਵਿੱਚ {name} ਵਜੋਂ ਸੇਵ ਹੋਇਆ
 msg_could_not_save_attachment	ਅਟੈਚਮੈਂਟ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕੀ: {error}
 msg_attachment_missing	ਅਟੈਚਮੈਂਟ ਫ਼ਾਈਲ ਨਹੀਂ ਮਿਲ ਰਹੀ
-msg_attachment_too_large_to_save	ਅਟੈਚਮੈਂਟ ਫ਼ਾਈਲ ਸੇਵ ਕਰਨ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੈ
 msg_attachment_too_large	ਅਟੈਚਮੈਂਟ ਫ਼ਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ।
 msg_attachment_empty	ਅਟੈਚਮੈਂਟ ਖਾਲੀ ਹੈ।
 msg_attachment_offer_expired	ਇਹ ਫ਼ਾਈਲ ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ; ਇਸਦੀ ਮਿਆਦ ਖਤਮ ਹੋ ਗਈ।

@@ -275,7 +275,6 @@ msg_saved_to	Opgeslagen in {path}
 msg_saved_to_downloads_as	Opgeslagen in Downloads als {name}
 msg_could_not_save_attachment	Bijlage kon niet worden opgeslagen: {error}
 msg_attachment_missing	Het bijlagebestand ontbreekt
-msg_attachment_too_large_to_save	De bijlage is te groot om op te slaan
 msg_attachment_too_large	Het bijlagebestand is te groot.
 msg_attachment_empty	De bijlage is leeg.
 msg_attachment_offer_expired	Het aangeboden bestand is verlopen.

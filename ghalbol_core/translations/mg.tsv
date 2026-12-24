@@ -293,7 +293,6 @@ msg_saved_to	Voatahiry ao amin'ny {path}
 msg_saved_to_downloads_as	Voatahiry ao amin'ny Downloads ho {name}
 msg_could_not_save_attachment	Tsy azo notehirizina ny rakitra miaraka: {error}
 msg_attachment_missing	Tsy hita ny rakitra miaraka
-msg_attachment_too_large_to_save	Lehibe loatra ny rakitra miaraka ka tsy azo tehirizina
 msg_attachment_too_large	Lehibe loatra ny rakitra miaraka.
 msg_attachment_empty	Foana ny rakitra miaraka.
 msg_attachment_offer_expired	Lany daty ny rakitra miaraka natolotra.

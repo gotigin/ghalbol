@@ -293,7 +293,6 @@ msg_saved_to	נשמר ב‑{path}
 msg_saved_to_downloads_as	נשמר בהורדות בשם {name}
 msg_could_not_save_attachment	לא ניתן היה לשמור את הקובץ המצורף: {error}
 msg_attachment_missing	הקובץ המצורף חסר
-msg_attachment_too_large_to_save	הקובץ המצורף גדול מדי לשמירה
 msg_attachment_too_large	הקובץ המצורף גדול מדי.
 msg_attachment_empty	הקובץ המצורף ריק.
 msg_attachment_offer_expired	תוקף הקובץ המצורף פג.

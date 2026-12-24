@@ -275,7 +275,6 @@ msg_saved_to	Išsaugota: {path}
 msg_saved_to_downloads_as	Išsaugota aplanke Atsisiuntimai kaip {name}
 msg_could_not_save_attachment	Nepavyko išsaugoti priedo: {error}
 msg_attachment_missing	Trūksta priedo failo
-msg_attachment_too_large_to_save	Priedo failas per didelis, kad būtų išsaugotas
 msg_attachment_too_large	Priedo failas per didelis.
 msg_attachment_empty	Priedas tuščias.
 msg_attachment_offer_expired	Priedas nebepasiekiamas.

@@ -293,7 +293,6 @@ msg_saved_to	{path} இல் சேமிக்கப்பட்டது
 msg_saved_to_downloads_as	பதிவிறக்கங்களில் {name} எனச் சேமிக்கப்பட்டது
 msg_could_not_save_attachment	இணைப்புக் கோப்பைச் சேமிக்க முடியவில்லை: {error}
 msg_attachment_missing	இணைப்புக் கோப்பு காணவில்லை
-msg_attachment_too_large_to_save	இணைப்புக் கோப்பு சேமிக்க முடியாத அளவு பெரியது
 msg_attachment_too_large	இணைப்புக் கோப்பு மிகப் பெரியது.
 msg_attachment_empty	இணைப்புக் கோப்பு காலியாக உள்ளது.
 msg_attachment_offer_expired	இந்தக் கோப்பைப் பெறும் காலம் முடிந்துவிட்டது.

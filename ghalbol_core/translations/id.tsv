@@ -275,7 +275,6 @@ msg_saved_to	Disimpan ke {path}
 msg_saved_to_downloads_as	Disimpan ke Unduhan sebagai {name}
 msg_could_not_save_attachment	Tidak dapat menyimpan lampiran: {error}
 msg_attachment_missing	File lampiran tidak ditemukan
-msg_attachment_too_large_to_save	File lampiran terlalu besar untuk disimpan
 msg_attachment_too_large	File lampiran terlalu besar.
 msg_attachment_empty	Lampiran kosong.
 msg_attachment_offer_expired	Lampiran sudah kedaluwarsa.

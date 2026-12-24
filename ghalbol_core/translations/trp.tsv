@@ -275,7 +275,6 @@ msg_saved_to	{path}-ও মুথাংখা
 msg_saved_to_downloads_as	ডাউনলোডসও {name} মুং বাই মুথাংখা
 msg_could_not_save_attachment	বাকসা থাংমানি ফাইল মুথাং মানয়াখা: {error}
 msg_attachment_missing	বাকসা থাংমানি ফাইল মানয়া
-msg_attachment_too_large_to_save	বাকসা থাংমানি ফাইল মুথাংনা বাগই বেসি কৗতৗর
 msg_attachment_too_large	বাকসা থাংমানি ফাইল বেসি কৗতৗর।
 msg_attachment_empty	বাকসা থাংমানি ফাইল খালি।
 msg_attachment_offer_expired	ফাইল লাংনানি সমায় থাংখা।

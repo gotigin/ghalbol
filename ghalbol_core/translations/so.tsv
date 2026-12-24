@@ -293,7 +293,6 @@ msg_saved_to	Waxaa lagu kaydiyay {path}
 msg_saved_to_downloads_as	Waxaa lagu kaydiyay Downloads magaca {name}
 msg_could_not_save_attachment	Lifaaqa lama kaydin karin: {error}
 msg_attachment_missing	Faylka lifaaqa ma jiro
-msg_attachment_too_large_to_save	Faylka lifaaqu aad buu u weyn yahay in la kaydiyo
 msg_attachment_too_large	Faylka lifaaqu aad buu u weyn yahay.
 msg_attachment_empty	Lifaaqu waa madhan yahay.
 msg_attachment_offer_expired	Dalabka lifaaqa waa dhacay.

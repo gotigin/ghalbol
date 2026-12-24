@@ -275,7 +275,6 @@ msg_saved_to	{path}-এ সেভ হয়েছে
 msg_saved_to_downloads_as	ডাউনলোডস-এ {name} নামে সেভ হয়েছে
 msg_could_not_save_attachment	সংযুক্ত ফাইল সেভ করা যায়নি: {error}
 msg_attachment_missing	সংযুক্ত ফাইলটি পাওয়া যাচ্ছে না
-msg_attachment_too_large_to_save	সংযুক্ত ফাইলটি সেভ করার জন্য খুব বড়
 msg_attachment_too_large	সংযুক্ত ফাইলটি খুব বড়।
 msg_attachment_empty	সংযুক্ত ফাইলটি খালি।
 msg_attachment_offer_expired	ফাইল নেওয়ার সময় পেরিয়ে গেছে।

@@ -560,6 +560,11 @@ pub fn list_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, ContactsE
     Ok(list)
 }
 
+/// Whether the person blocked this contact.
+pub fn is_blocked(app_namespace: &str, public_key_hex: &str) -> bool {
+    matches!(find_by_public_key(app_namespace, public_key_hex), Ok(Some(c)) if c.is_blocked)
+}
+
 pub fn find_by_public_key(
     app_namespace: &str,
     public_key_hex: &str,

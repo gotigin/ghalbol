@@ -293,7 +293,6 @@ msg_saved_to	La pynsah ha {path}
 msg_saved_to_downloads_as	La pynsah ha Downloads kum {name}
 msg_could_not_save_attachment	Ym lah ban pynsah ia ka file: {error}
 msg_attachment_missing	Ka file kam don
-msg_attachment_too_large_to_save	Ka file ka khraw palat ban pynsah
 msg_attachment_too_large	Ka file ka khraw palat.
 msg_attachment_empty	Ka file ka kyllain.
 msg_attachment_offer_expired	Kane ka file kam lah ban ioh shuh — ka por jong ka ka la kut.

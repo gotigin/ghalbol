@@ -293,7 +293,6 @@ msg_saved_to	Đã lưu vào {path}
 msg_saved_to_downloads_as	Đã lưu vào Tải xuống với tên {name}
 msg_could_not_save_attachment	Không thể lưu tệp đính kèm: {error}
 msg_attachment_missing	Thiếu tệp đính kèm
-msg_attachment_too_large_to_save	Tệp đính kèm quá lớn để lưu
 msg_attachment_too_large	Tệp đính kèm quá lớn.
 msg_attachment_empty	Tệp đính kèm trống.
 msg_attachment_offer_expired	Tệp đính kèm không còn khả dụng (đã hết hạn).

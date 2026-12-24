@@ -275,7 +275,6 @@ msg_saved_to	{path} ۾ محفوظ ٿيو
 msg_saved_to_downloads_as	ڊائونلوڊز ۾ {name} نالي سان محفوظ ٿيو
 msg_could_not_save_attachment	منسلڪ فائل محفوظ نه ٿي سگهي: {error}
 msg_attachment_missing	منسلڪ فائل نٿي ملي
-msg_attachment_too_large_to_save	منسلڪ فائل محفوظ ڪرڻ لاءِ تمام وڏي آهي
 msg_attachment_too_large	منسلڪ فائل تمام وڏي آهي.
 msg_attachment_empty	منسلڪ فائل خالي آهي.
 msg_attachment_offer_expired	هي فائل هاڻي دستياب ناهي؛ ان جي مدت ختم ٿي وئي.

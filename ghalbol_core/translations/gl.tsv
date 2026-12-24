@@ -293,7 +293,6 @@ msg_saved_to	Gardado en {path}
 msg_saved_to_downloads_as	Gardado en Descargas como {name}
 msg_could_not_save_attachment	Non se puido gardar o anexo: {error}
 msg_attachment_missing	Falta o ficheiro anexo
-msg_attachment_too_large_to_save	O ficheiro anexo é demasiado grande para gardalo
 msg_attachment_too_large	O ficheiro anexo é demasiado grande.
 msg_attachment_empty	O anexo está baleiro.
 msg_attachment_offer_expired	O anexo xa non está dispoñible (caducou).

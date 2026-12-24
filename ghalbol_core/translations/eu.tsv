@@ -293,7 +293,6 @@ msg_saved_to	Hemen gordeta: {path}
 msg_saved_to_downloads_as	Deskargak karpetan gordeta, izen honekin: {name}
 msg_could_not_save_attachment	Ezin izan da eranskina gorde: {error}
 msg_attachment_missing	Eranskinaren fitxategia falta da
-msg_attachment_too_large_to_save	Eranskinaren fitxategia handiegia da gordetzeko
 msg_attachment_too_large	Eranskinaren fitxategia handiegia da.
 msg_attachment_empty	Eranskina hutsik dago.
 msg_attachment_offer_expired	Eranskina jada ez dago eskuragarri (iraungita).

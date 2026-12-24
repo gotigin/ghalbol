@@ -293,7 +293,6 @@ msg_saved_to	U ruajt në {path}
 msg_saved_to_downloads_as	U ruajt te Shkarkimet si {name}
 msg_could_not_save_attachment	Bashkëngjitja nuk mund të ruhej: {error}
 msg_attachment_missing	Skedari i bashkëngjitur mungon
-msg_attachment_too_large_to_save	Bashkëngjitja është shumë e madhe për t'u ruajtur
 msg_attachment_too_large	Bashkëngjitja është shumë e madhe.
 msg_attachment_empty	Bashkëngjitja është bosh.
 msg_attachment_offer_expired	Bashkëngjitja nuk është më e disponueshme.

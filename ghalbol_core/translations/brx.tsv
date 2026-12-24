@@ -293,7 +293,6 @@ msg_saved_to	{path} आव थिना दोनबाय
 msg_saved_to_downloads_as	डाउनल'डस आव {name} मुंआव थिना दोनबाय
 msg_could_not_save_attachment	फाइल थिना दोननो हायाखै: {error}
 msg_attachment_missing	फाइलआ गोमानाय
-msg_attachment_too_large_to_save	फाइलआ थिना दोननो जोबोद गेदेर
 msg_attachment_too_large	फाइलआ जोबोद गेदेर।
 msg_attachment_empty	फाइलआ लांदा।
 msg_attachment_offer_expired	फाइल लानायनि सम जोबबाय।

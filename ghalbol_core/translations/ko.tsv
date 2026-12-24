@@ -293,7 +293,6 @@ msg_saved_to	{path}에 저장했습니다
 msg_saved_to_downloads_as	다운로드 폴더에 {name}(으)로 저장했습니다
 msg_could_not_save_attachment	첨부 파일을 저장할 수 없습니다: {error}
 msg_attachment_missing	첨부 파일이 없습니다
-msg_attachment_too_large_to_save	첨부 파일이 너무 커서 저장할 수 없습니다
 msg_attachment_too_large	첨부 파일이 너무 큽니다.
 msg_attachment_empty	첨부 파일이 비어 있습니다.
 msg_attachment_offer_expired	파일이 만료되어 더 이상 받을 수 없습니다.

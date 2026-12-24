@@ -293,7 +293,6 @@ msg_saved_to	Sparad i {path}
 msg_saved_to_downloads_as	Sparad i Hämtade filer som {name}
 msg_could_not_save_attachment	Kunde inte spara bilagan: {error}
 msg_attachment_missing	Bilagefilen saknas
-msg_attachment_too_large_to_save	Bilagefilen är för stor för att sparas
 msg_attachment_too_large	Bilagefilen är för stor.
 msg_attachment_empty	Bilagan är tom.
 msg_attachment_offer_expired	Bilagan är inte längre tillgänglig.

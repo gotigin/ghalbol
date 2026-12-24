@@ -289,6 +289,18 @@ pub enum DeliveryOpenedMessage {
     },
 }
 
+impl DeliveryOpenedMessage {
+    /// Message id and sender.
+    pub(crate) fn ids(&self) -> (&str, &str) {
+        match self {
+            Self::Text { message_id, sender_wire, .. }
+            | Self::Voice { message_id, sender_wire, .. }
+            | Self::Attachment { message_id, sender_wire, .. }
+            | Self::AvailabilityStatus { message_id, sender_wire, .. } => (message_id, sender_wire),
+        }
+    }
+}
+
 pub fn open_message_from_envelope(
     ident: &DecryptedIdentity,
     envelope: &Value,

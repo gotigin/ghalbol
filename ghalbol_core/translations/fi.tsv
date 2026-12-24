@@ -275,7 +275,6 @@ msg_saved_to	Tallennettu: {path}
 msg_saved_to_downloads_as	Tallennettu Lataukset-kansioon nimellä {name}
 msg_could_not_save_attachment	Liitettä ei voitu tallentaa: {error}
 msg_attachment_missing	Liitetiedosto puuttuu
-msg_attachment_too_large_to_save	Liitetiedosto on liian suuri tallennettavaksi
 msg_attachment_too_large	Liitetiedosto on liian suuri.
 msg_attachment_empty	Liite on tyhjä.
 msg_attachment_offer_expired	Liite ei ole enää saatavilla.

@@ -293,7 +293,6 @@ msg_saved_to	บันทึก​ไว้​ที่ {path}
 msg_saved_to_downloads_as	บันทึก​ลง​ดาวน์โหลด​เป็น {name}
 msg_could_not_save_attachment	บันทึก​ไฟล์​แนบ​ไม่​ได้: {error}
 msg_attachment_missing	ไม่​พบ​ไฟล์​แนบ
-msg_attachment_too_large_to_save	ไฟล์​แนบ​ใหญ่​เกิน​กว่า​จะ​บันทึก​ได้
 msg_attachment_too_large	ไฟล์​แนบ​ใหญ่​เกินไป
 msg_attachment_empty	ไฟล์​แนบ​ว่างเปล่า
 msg_attachment_offer_expired	ไฟล์​แนบ​หมดอายุ​แล้ว

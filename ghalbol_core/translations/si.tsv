@@ -293,7 +293,6 @@ msg_saved_to	{path} තුළ සුරැකිණි
 msg_saved_to_downloads_as	බාගැනීම් තුළ {name} ලෙස සුරැකිණි
 msg_could_not_save_attachment	ඇමුණුම සුරැකිය නොහැකි විය: {error}
 msg_attachment_missing	ඇමුණුම් ගොනුව නැත
-msg_attachment_too_large_to_save	ඇමුණුම් ගොනුව සුරැකීමට විශාල වැඩියි
 msg_attachment_too_large	ඇමුණුම් ගොනුව විශාල වැඩියි.
 msg_attachment_empty	ඇමුණුම හිස්ය.
 msg_attachment_offer_expired	මෙම ගොනුව ලබාගැනීමේ කාලය ඉකුත් වී ඇත.

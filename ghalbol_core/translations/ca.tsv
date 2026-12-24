@@ -275,7 +275,6 @@ msg_saved_to	S'ha desat a {path}
 msg_saved_to_downloads_as	S'ha desat a Baixades com a {name}
 msg_could_not_save_attachment	No s'ha pogut desar l'adjunt: {error}
 msg_attachment_missing	Falta el fitxer adjunt
-msg_attachment_too_large_to_save	El fitxer adjunt és massa gran per desar-lo
 msg_attachment_too_large	El fitxer adjunt és massa gran.
 msg_attachment_empty	L'adjunt és buit.
 msg_attachment_offer_expired	L'adjunt ha caducat.

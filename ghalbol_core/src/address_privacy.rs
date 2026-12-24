@@ -159,8 +159,66 @@ mod tests {
             host::set_contact_hide_address(NS, &friend.identity_wire(), true).unwrap();
             assert!(!connects(&ours, &friend, true, false).await, "hidden contact, direct");
             assert!(connects(&ours, &friend, false, false).await, "hidden contact, bridge");
+            host::set_contact_hide_address(NS, &friend.identity_wire(), false).unwrap();
+            host::set_blocked(NS, &friend.identity_wire(), true).unwrap();
+            for (direct, we_dial) in [(true, true), (true, false), (false, true), (false, false)] {
+                assert!(!connects(&ours, &friend, direct, we_dial).await, "blocked, direct={direct}");
+            }
+            host::set_blocked(NS, &friend.identity_wire(), false).unwrap();
+            assert!(connects(&ours, &friend, false, false).await, "unblocked, bridge");
         })
         .await
         .unwrap();
+    }
+
+    /// The connection may be older than the block.
+    #[tokio::test]
+    async fn a_blocked_contact_does_not_ring_on_an_open_session() {
+        use crate::call_state::{CallPhase, clear_peer, peer_call_phase};
+        use crate::connect::types::PendingCallSignal;
+        use crate::connect::util::chrono_now_ms;
+        use crate::connect::channel_mux::CHANNEL_MSG;
+        use crate::call_sig_v1::CallSigKind;
+        use crate::connect::frames::{WireDispatchCtx, build_call_signal_frame, dispatch_mux_payload};
+
+        let _iso = Isolate::new();
+        // The app shows the call itself; no notice on the desktop that runs the test.
+        crate::p2p::set_app_ui_visible(true);
+        let (ours, friend) = (new_identity(), new_identity());
+        let session = |id: &crate::DecryptedIdentity| {
+            Arc::new(SessionState::new(id.clone(), &[], Some(NS.into())).unwrap())
+        };
+        let (our_session, their_session) = (session(&ours), session(&friend));
+        let (our_wire, their_wire) = (ours.identity_wire(), friend.identity_wire());
+        our_session.store_peer_transport_pk(&their_wire, Some(their_session.transport_pk()));
+        their_session.store_peer_transport_pk(&our_wire, Some(our_session.transport_pk()));
+        let ctx = WireDispatchCtx {
+            session: our_session,
+            events_tx: None,
+            peer: their_wire.clone(),
+            writers: PeerSessionRegistry::new(our_wire.clone()).writers.clone(),
+        };
+        host::add_contact(NS, &their_wire, None).unwrap();
+        for (blocked, call_id) in [(false, "before-block"), (true, "after-block")] {
+            host::set_blocked(NS, &their_wire, blocked).unwrap();
+            let frame = build_call_signal_frame(
+                &their_session,
+                &PendingCallSignal {
+                    signal_id: call_id.into(),
+                    peer: our_wire.clone(),
+                    call_id: call_id.into(),
+                    signal_kind: CallSigKind::Invite,
+                    recipient_public_key_hex: our_wire.clone(),
+                    payload: serde_json::json!({}),
+                    created_at_ms: chrono_now_ms(),
+                },
+            )
+            .unwrap();
+            dispatch_mux_payload(CHANNEL_MSG, &frame, &ctx).await;
+            let rings = peer_call_phase(&their_wire) == CallPhase::IncomingRinging;
+            assert_eq!(rings, !blocked, "blocked={blocked}");
+            clear_peer(&their_wire);
+        }
+        crate::p2p::set_app_ui_visible(false);
     }
 }

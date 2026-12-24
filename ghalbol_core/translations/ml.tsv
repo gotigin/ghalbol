@@ -275,7 +275,6 @@ msg_saved_to	{path}-ൽ സേവ് ചെയ്തു
 msg_saved_to_downloads_as	ഡൗൺലോഡുകളിൽ {name} ആയി സേവ് ചെയ്തു
 msg_could_not_save_attachment	അറ്റാച്ച്‌മെന്റ് സേവ് ചെയ്യാനായില്ല: {error}
 msg_attachment_missing	അറ്റാച്ച്‌മെന്റ് ഫയൽ കാണാനില്ല
-msg_attachment_too_large_to_save	അറ്റാച്ച്‌മെന്റ് ഫയൽ സേവ് ചെയ്യാൻ വളരെ വലുതാണ്
 msg_attachment_too_large	അറ്റാച്ച്‌മെന്റ് ഫയൽ വളരെ വലുതാണ്.
 msg_attachment_empty	അറ്റാച്ച്‌മെന്റ് ശൂന്യമാണ്.
 msg_attachment_offer_expired	ഈ ഫയൽ സ്വീകരിക്കാനുള്ള സമയം കഴിഞ്ഞു.

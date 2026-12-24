@@ -293,7 +293,6 @@ msg_saved_to	Lagret i {path}
 msg_saved_to_downloads_as	Lagret i Nedlastinger som {name}
 msg_could_not_save_attachment	Kunne ikke lagre vedlegget: {error}
 msg_attachment_missing	Vedleggsfilen mangler
-msg_attachment_too_large_to_save	Vedleggsfilen er for stor til å lagres
 msg_attachment_too_large	Vedleggsfilen er for stor.
 msg_attachment_empty	Vedlegget er tomt.
 msg_attachment_offer_expired	Vedlegget er ikke lenger tilgjengelig.

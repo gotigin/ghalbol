@@ -275,7 +275,6 @@ msg_saved_to	Хадгалсан: {path}
 msg_saved_to_downloads_as	«Татсан файлууд»-д {name} нэрээр хадгаллаа
 msg_could_not_save_attachment	Хавсралтыг хадгалж чадсангүй: {error}
 msg_attachment_missing	Хавсралт файл алга
-msg_attachment_too_large_to_save	Хавсралт файл хадгалахад хэт том байна
 msg_attachment_too_large	Хавсралт файл хэт том байна.
 msg_attachment_empty	Хавсралт хоосон байна.
 msg_attachment_offer_expired	Хавсралт авах хугацаа дууссан.

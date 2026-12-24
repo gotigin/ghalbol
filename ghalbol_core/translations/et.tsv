@@ -275,7 +275,6 @@ msg_saved_to	Salvestatud: {path}
 msg_saved_to_downloads_as	Salvestatud kausta Allalaadimised nimega {name}
 msg_could_not_save_attachment	Manust ei saanud salvestada: {error}
 msg_attachment_missing	Manuse fail puudub
-msg_attachment_too_large_to_save	Manuse fail on salvestamiseks liiga suur
 msg_attachment_too_large	Manuse fail on liiga suur.
 msg_attachment_empty	Manus on tühi.
 msg_attachment_offer_expired	Manus pole enam saadaval.

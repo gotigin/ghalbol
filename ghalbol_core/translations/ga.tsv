@@ -275,7 +275,6 @@ msg_saved_to	Sábháilte i {path}
 msg_saved_to_downloads_as	Sábháilte in Íoslódálacha faoin ainm {name}
 msg_could_not_save_attachment	Níorbh fhéidir an ceangaltán a shábháil: {error}
 msg_attachment_missing	Tá comhad an cheangaltáin ar iarraidh
-msg_attachment_too_large_to_save	Tá comhad an cheangaltáin rómhór le sábháil
 msg_attachment_too_large	Tá comhad an cheangaltáin rómhór.
 msg_attachment_empty	Tá an ceangaltán folamh.
 msg_attachment_offer_expired	Tá an ceangaltán imithe in éag.

@@ -293,7 +293,6 @@ msg_saved_to	Echekwara na {path}
 msg_saved_to_downloads_as	Echekwara na Nbudata dịka {name}
 msg_could_not_save_attachment	Enweghị ike ichekwa ihe nnyonye: {error}
 msg_attachment_missing	Faịlụ nnyonye adịghị
-msg_attachment_too_large_to_save	Faịlụ nnyonye buru oke ibu ichekwa
 msg_attachment_too_large	Faịlụ nnyonye buru oke ibu.
 msg_attachment_empty	Ihe nnyonye ahụ tọgbọ chakoo.
 msg_attachment_offer_expired	Ihe nnyonye ahụ adịkwaghị.

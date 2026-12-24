@@ -275,7 +275,6 @@ msg_saved_to	Wedi'i gadw yn {path}
 msg_saved_to_downloads_as	Wedi'i gadw yn Lawrlwythiadau fel {name}
 msg_could_not_save_attachment	Doedd dim modd cadw'r atodiad: {error}
 msg_attachment_missing	Mae ffeil yr atodiad ar goll
-msg_attachment_too_large_to_save	Mae ffeil yr atodiad yn rhy fawr i'w chadw
 msg_attachment_too_large	Mae ffeil yr atodiad yn rhy fawr.
 msg_attachment_empty	Mae'r atodiad yn wag.
 msg_attachment_offer_expired	Mae'r atodiad wedi dod i ben.

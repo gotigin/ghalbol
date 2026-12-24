@@ -275,7 +275,6 @@ msg_saved_to	Сохранено в {path}
 msg_saved_to_downloads_as	Сохранено в «Загрузки» как {name}
 msg_could_not_save_attachment	Не удалось сохранить вложение: {error}
 msg_attachment_missing	Файл вложения отсутствует
-msg_attachment_too_large_to_save	Файл вложения слишком большой для сохранения
 msg_attachment_too_large	Файл вложения слишком большой.
 msg_attachment_empty	Вложение пустое.
 msg_attachment_offer_expired	Срок действия вложения истёк.

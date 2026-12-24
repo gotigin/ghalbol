@@ -275,7 +275,6 @@ msg_saved_to	Нигоҳ дошта шуд: {path}
 msg_saved_to_downloads_as	Дар «Боргириҳо» ҳамчун {name} нигоҳ дошта шуд
 msg_could_not_save_attachment	Замимаро нигоҳ доштан нашуд: {error}
 msg_attachment_missing	Файли замима мавҷуд нест
-msg_attachment_too_large_to_save	Файли замима барои нигоҳ доштан хеле калон аст
 msg_attachment_too_large	Файли замима хеле калон аст.
 msg_attachment_empty	Замима холӣ аст.
 msg_attachment_offer_expired	Мӯҳлати гирифтани замима гузашт.
