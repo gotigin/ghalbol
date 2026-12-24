@@ -75,6 +75,9 @@ pub struct App {
     password: String,
     #[rust]
     composer: String,
+    /// Frames still to draw after the app's start, see `on_event`.
+    #[rust]
+    first_frames: u8,
     /// Text typed but not sent, for each chat that is not open.
     #[rust]
     drafts: HashMap<String, String>,
@@ -371,6 +374,12 @@ impl App {
                 let _ = host::end_call();
                 self.call_open = false;
             }
+            // What the first two frames show can be the bare background: a new device draws a third
+            // one by itself when Android reports the screen's edges, Android 8 has no such report.
+            Event::Startup => {
+                self.first_frames = 4;
+                let _ = cx.new_next_frame();
+            }
             Event::WindowGeomChange(change) => {
                 self.apply_shell_widths(cx, change.new_geom.inner_size.x);
             }
@@ -399,6 +408,11 @@ impl App {
                 self.apply_chat_pin_frame(cx);
                 self.apply_reveal(cx);
                 self.slide_call_bars(cx, event);
+                if self.first_frames > 0 {
+                    self.first_frames -= 1;
+                    cx.redraw_all();
+                    let _ = cx.new_next_frame();
+                }
             }
             Event::MouseDown(mouse) if mouse.button.is_back() => {
                 if self.navigate_back(cx, true) {
