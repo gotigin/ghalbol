@@ -444,22 +444,32 @@ async fn process_one(
             }
         }
         OutboundCmd::CallVideoSetCameraEnabled { call_id, enabled } => {
-            session.call_video_set_camera_off(&call_id, !enabled);
-            crate::p2p::call_active::set_camera_on(&call_id, enabled);
-            if let Some(pk) = crate::p2p::call_active::snapshot().map(|s| s.peer_public_key_hex) {
-                if enabled {
-                    let _ = crate::p2p_runtime::p2p_call_signal(&serde_json::json!({
-                        "recipient_public_key_hex": pk,
-                        "call_id": call_id,
-                        "signal": "video_on",
-                        "payload": {
-                            "w": crate::call_video::CAP_WIDTH,
-                            "h": crate::call_video::CAP_HEIGHT,
-                            "fps": 30,
-                            "codec": "h264",
-                        },
-                    }));
-                } else {
+            let peer_pk = crate::p2p::call_active::snapshot().map(|s| s.peer_public_key_hex);
+            if enabled {
+                // The video session is gone when both cameras were off, so this may have to
+                // open a new one. The start also sends `video_on`.
+                let Some(pk) = peer_pk else {
+                    return;
+                };
+                if let Err(e) = start_call_video_for_peer(
+                    Arc::clone(&session),
+                    writers,
+                    call_id.clone(),
+                    pk,
+                    true,
+                    events_tx.clone(),
+                )
+                .await
+                {
+                    native_log::warn(
+                        "call_video",
+                        format!("camera on failed call_id={call_id}: {e}"),
+                    );
+                }
+            } else {
+                session.call_video_set_camera_off(&call_id, true);
+                crate::p2p::call_active::set_camera_on(&call_id, false);
+                if let Some(pk) = peer_pk {
                     let _ = crate::p2p_runtime::p2p_call_signal(&serde_json::json!({
                         "recipient_public_key_hex": pk,
                         "call_id": call_id,
