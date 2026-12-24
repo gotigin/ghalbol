@@ -227,12 +227,14 @@ fn create_private_temp_dir() -> Result<std::path::PathBuf, String> {
         OsRng.next_u64(),
         OsRng.next_u64()
     ));
-    let mut builder = std::fs::DirBuilder::new();
+    let builder = std::fs::DirBuilder::new();
     #[cfg(unix)]
-    {
+    let builder = {
         use std::os::unix::fs::DirBuilderExt;
-        builder.mode(0o700);
-    }
+        let mut private = builder;
+        private.mode(0o700);
+        private
+    };
     builder.create(&dir).map_err(|e| format!("tor folder: {e}"))?;
     Ok(dir)
 }
