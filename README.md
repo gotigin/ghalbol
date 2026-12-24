@@ -125,7 +125,8 @@ Builds the dev app, then drives two app windows (A and B) on private Xvfb displa
 person would — xdotool clicks and typing on controls found by reading screenshots with
 tesseract: both create an identity, B copies its invitation link, A pastes it and joins, A sends
 B a text, B's chat pane must show it, B replies and A's chat pane must show the reply (the chat
-list's preview line does not count). Each app runs with its own throwaway HOME under the output
+list's preview line does not count). The saved chats are encrypted, so the script takes the message
+ids from the two apps' logs and never opens the chat files. Each app runs with its own throwaway HOME under the output
 directory, so your dev identity (`~/.local/share/com.ghalbol.debug`) is never opened, and must
 start with the development env (only the local coord / delivery URLs) or it is stopped before
 any identity exists. If the dev servers are stopped, the script starts them with

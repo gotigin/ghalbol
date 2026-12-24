@@ -55,12 +55,19 @@ if [[ ! -f "$ENV_FILE" ]]; then
   exit 1
 fi
 
-if ! command -v cargo-makepad >/dev/null 2>&1; then
-  cargo install --git https://github.com/makepad/makepad --rev "$REV" cargo-makepad --locked
-fi
+# Soft Back → moveTaskToBack, cold-start compile cover, "Open", mouse-back / MSDF patches. The app
+# calls these parts, so without them there is nothing worth building.
+(cd "$ROOT" && cargo fetch --locked)
+"$ROOT/scripts/apply-android-ux-bridge.sh"
 
-# Soft Back → moveTaskToBack, cold-start compile cover, mouse-back / MSDF patches.
-"$ROOT/scripts/apply-android-ux-bridge.sh" || true
+# The list of Java files is compiled into cargo-makepad: install it again when the bridge changed it.
+MAKEPAD_CHECKOUTS="${CARGO_HOME:-$HOME/.cargo}/git/checkouts"
+COMPILE_RS="$(ls "$MAKEPAD_CHECKOUTS"/makepad-*/"${REV:0:7}"/tools/cargo_makepad/src/android/compile.rs | head -1)"
+COMPILE_RS_INSTALLED="${CARGO_HOME:-$HOME/.cargo}/.ghalbol-cargo-makepad-compile.rs"
+if ! command -v cargo-makepad >/dev/null 2>&1 || ! cmp -s "$COMPILE_RS" "$COMPILE_RS_INSTALLED"; then
+  cargo install --git https://github.com/makepad/makepad --rev "$REV" cargo-makepad --locked --force
+  cp "$COMPILE_RS" "$COMPILE_RS_INSTALLED"
+fi
 
 # Stripped (default) NDK lacks cmake toolchain files; aws-lc-sys needs --full-ndk.
 if [[ ! -f "$NDK_DIR/source.properties" || ! -f "$NDK_DIR/build/cmake/android.toolchain.cmake" ]]; then

@@ -1,12 +1,21 @@
 #!/usr/bin/env bash
-# Apply Gotigin Android UX bridges onto the Makepad git checkout used by Ghalbol
-# (rev 1f60033 under ~/.cargo/git/checkouts). Idempotent.
-# Called from build_android_app.sh / android-dev before cargo-makepad packages.
+# Put Ghal Bol's Android parts into the Makepad checkout the app is built from
+# (rev 1f60033 under ~/.cargo/git/checkouts). Called by build_android_app.sh before it packages.
+#
+# Files that only the Android app uses are made anew on every run, from Makepad's own version plus
+# our parts, so a part that has changed here can never stay old there. If a part no longer fits,
+# the script stops before it touches the checkout. Files that the web build patches too are patched
+# in place; one that has neither the old nor the new text stops the script as well.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REV="${GHALBOL_MAKEPAD_REV:-1f60033ed3b1158cb7bf93accf1c91e0166c9373}"
 PATCHES="$ROOT/patches/makepad"
 CHECKOUTS="${CARGO_HOME:-$HOME/.cargo}/git/checkouts"
+
+die() {
+  echo "error: Android bridge: $*" >&2
+  exit 1
+}
 
 MAKEPAD_ROOT=""
 for d in "$CHECKOUTS"/makepad-*/"${REV:0:7}"*; do
@@ -15,173 +24,174 @@ for d in "$CHECKOUTS"/makepad-*/"${REV:0:7}"*; do
     break
   fi
 done
-# Prefer exact short hash folder name used by cargo
-if [[ -z "$MAKEPAD_ROOT" && -d "$CHECKOUTS/makepad-ec2f134f34cd9f98/1f60033" ]]; then
-  MAKEPAD_ROOT="$CHECKOUTS/makepad-ec2f134f34cd9f98/1f60033"
-fi
-if [[ -z "$MAKEPAD_ROOT" || ! -d "$MAKEPAD_ROOT" ]]; then
-  echo "warn: Makepad checkout for $REV not found — skip UX bridge" >&2
-  exit 0
-fi
+[[ -n "$MAKEPAD_ROOT" ]] || die "Makepad $REV is not under $CHECKOUTS. Run 'cargo fetch' in $ROOT first."
+mgit() { git -C "$MAKEPAD_ROOT" "$@"; }
+mgit cat-file -e "$REV^{commit}" 2>/dev/null ||
+  die "$MAKEPAD_ROOT has no git history to start from. Delete that folder and run 'cargo fetch'."
 
 echo "Ghalbol Android UX bridge → $MAKEPAD_ROOT"
 
-# Rust patches (best-effort; may already be applied by hand)
+ANDROID=tools/cargo_makepad/src/android
+JAVA_DIR=$ANDROID/java/dev/makepad/android
+ACTIVITY=$JAVA_DIR/MakepadActivity.java
+COMPILE_RS=$ANDROID/compile.rs
+OS_ANDROID=platform/src/os/linux/android
+
+# --- 1. Make the Android files in WORK ---------------------------------------------------------
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+for f in "$ACTIVITY" "$COMPILE_RS" "$OS_ANDROID/android.rs" "$OS_ANDROID/android_jni.rs"; do
+  mkdir -p "$WORK/$(dirname "$f")"
+  mgit show "$REV:$f" >"$WORK/$f" || die "Makepad $REV has no $f"
+done
+
+# android_stale_show_ime: a keyboard closed with Back must not be raised again by a queued request.
+for name in android_back_and_shader_ghalbol_1f60033 android_stale_show_ime; do
+  (cd "$WORK" && GIT_CEILING_DIRECTORIES="$(dirname "$WORK")" git apply "$PATCHES/$name.rs.patch") ||
+    die "$name.rs.patch does not fit Makepad $REV"
+done
+
+# edit <what> <expected text> <awk arguments…>: change the activity, and check that it worked.
+edit() {
+  local what="$1" expected="$2" file="$WORK/$ACTIVITY"
+  shift 2
+  awk "$@" "$file" >"$file.new" && mv -f "$file.new" "$file"
+  grep -qF -- "$expected" "$file" || die "$what does not fit MakepadActivity.java of $REV"
+}
+
+# after_back <snippet> <expected text>: insert methods below onBackPressed (its closing brace
+# follows the MakepadNative call).
+after_back() {
+  # shellcheck disable=SC2016
+  edit "$1" "$2" -v snip="$PATCHES/$1" '
+    { print }
+    /^        MakepadNative\.onBackPressed\(\);$/ { armed = 1; next }
+    armed && /^    }$/ { while ((getline l < snip) > 0) print l; armed = 0 }
+  '
+}
+
+# before <line start> <snippet> <expected text>: insert above a line and its annotations, which
+# must stay with it.
+before() {
+  # shellcheck disable=SC2016
+  edit "$2" "$3" -v start="$1" -v snip="$PATCHES/$2" '
+    /^    @/ { held = held $0 "\n"; next }
+    index($0, start) == 1 && !done { while ((getline l < snip) > 0) print l; done = 1 }
+    { printf "%s", held; held = ""; print }
+  '
+}
+
+after_back MakepadActivity-move-task-back.java 'public void moveTaskToBackFromNative()'
+# One half in MakepadSurface (its fields are private), one in the activity.
+before '    // Configure keyboard settings - called from Rust' MakepadSurface-leave-secret-field.java \
+  '    void leaveSecretField()'
+after_back MakepadActivity-leave-secret-field.java 'public void leaveSecretField()'
+# With its content provider, which AndroidManifest.xml.template names.
+after_back MakepadActivity-open-file.java 'class OpenFileProvider'
+
+# The surface answers "handled" for every key while it has key focus, and the Rust side leaves
+# Back to onBackPressed (one Back, one step). Without this, Back does nothing at all.
+# shellcheck disable=SC2016
+edit "Back key" 'Ghalbol: Back goes to onBackPressed' '
+  { print }
+  $0 == "    public boolean onKey(View v, int keyCode, KeyEvent event) {" {
+    print "        // Ghalbol: Back goes to onBackPressed"
+    print "        if (keyCode == KeyEvent.KEYCODE_BACK) {"
+    print "            return false;"
+    print "        }"
+  }
+'
+
+# Shader compile screen: its fields beside the cover overlay, and its methods.
+# shellcheck disable=SC2016
+edit "shader compile screen fields" 'private MakepadShaderCompileScreen mShaderCompileScreen;' '
+  { print }
+  $0 == "    private FrameLayout mSurfaceCoverOverlay;" {
+    print "    private boolean mIsCoverWaitingForFirstFrame = false;"
+    print "    private MakepadShaderCompileScreen mShaderCompileScreen;"
+    print "    private int mAppBackgroundColor = 0xFFF5F5F5;"
+  }
+'
+before '    public void onBackPressed()' MakepadActivity-shader-compile-minimal.java \
+  'public void showShaderCompileScreen()'
+
+# Whole files, and their names in cargo-makepad's fixed list of Java sources.
+registered=""
+for j in MakepadShaderCompileScreen.java GhalbolBiometricHelper.java GhalbolBootReceiver.java; do
+  cp "$PATCHES/$j" "$WORK/$JAVA_DIR/$j"
+  registered+="\\n        makepad_java_classes_dir.join(\"$j\"),"
+done
+sed -i "s|^        makepad_java_classes_dir.join(\"MakepadActivity.java\"),\$|&$registered|" "$WORK/$COMPILE_RS"
+grep -qF 'GhalbolBootReceiver.java' "$WORK/$COMPILE_RS" || die "the Java list in $COMPILE_RS has changed"
+mkdir -p "$WORK/$ANDROID/res/values"
+cp "$PATCHES"/makepad_shader_compile_{colors,strings}.xml "$WORK/$ANDROID/res/values/"
+
+# --- 2. Patches in files that the web build changes too ------------------------------------------
 # rtl_cluster_order_layouter: right-to-left text (Arabic, Urdu, Persian, Hebrew…) must not panic in
 # Selectable / TextInput cursor maths (glyph clusters come in visual, descending order).
-# android_stale_show_ime: a keyboard closed with Back must not be raised again by a queued request.
-for name in mouse_back_button android_slug_msdf_first_paint android_back_and_shader_ghalbol_1f60033 android_stale_show_ime rtl_cluster_order_layouter; do
-  p="$PATCHES/${name}.rs.patch"
-  [[ -f "$p" ]] || continue
-  if git -C "$MAKEPAD_ROOT" apply --reverse --check "$p" >/dev/null 2>&1; then
+
+# has_all_lines <patch>: every line the patch adds is in its file. True for a patch that is in,
+# also when a later web patch changed the lines around it.
+has_all_lines() {
+  local line file=""
+  while IFS= read -r line; do
+    case "$line" in
+      '+++ b/'*) line="${line%%$'\t'*}"; file="$MAKEPAD_ROOT/${line#+++ b/}" ;;
+      '+'*[![:space:]+]*) grep -qxF -- "${line#+}" "$file" || return 1 ;;
+    esac
+  done <"$1"
+}
+to_apply=()
+for name in mouse_back_button android_slug_msdf_first_paint rtl_cluster_order_layouter; do
+  p="$PATCHES/$name.rs.patch"
+  if mgit apply --check "$p" >/dev/null 2>&1; then
+    to_apply+=("$name")
+  elif mgit apply --reverse --check "$p" >/dev/null 2>&1 || has_all_lines "$p"; then
     echo "  $name already applied"
-  elif git -C "$MAKEPAD_ROOT" apply --check "$p" >/dev/null 2>&1; then
-    git -C "$MAKEPAD_ROOT" apply "$p"
-    echo "  applied $name"
   else
-    echo "  warn: $name does not apply cleanly (may already be hand-ported)" >&2
+    die "$name.rs.patch neither fits nor is already in $MAKEPAD_ROOT (an older version of it, or a change by hand). Delete that folder, run 'cargo fetch' and build again; the web build puts its own patches back."
   fi
 done
 
-JAVA="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadActivity.java"
-[[ -f "$JAVA" ]] || { echo "warn: MakepadActivity.java missing" >&2; exit 0; }
-
-# moveTaskToBackFromNative
-if ! grep -qF 'moveTaskToBackFromNative' "$JAVA"; then
-  # Insert after onBackPressed (its closing brace follows the MakepadNative call).
-  if grep -qF '        MakepadNative.onBackPressed();' "$JAVA"; then
-    awk -v snip="$PATCHES/MakepadActivity-move-task-back.java" '
-      { print }
-      /^        MakepadNative\.onBackPressed\(\);$/ { armed = 1; next }
-      armed && /^    }$/ { while ((getline l < snip) > 0) print l; armed = 0 }
-    ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
-    echo "  injected moveTaskToBackFromNative"
-  else
-    echo "  warn: onBackPressed anchor missing" >&2
-  fi
-else
-  echo "  moveTaskToBackFromNative already present"
-fi
-
-# Back key: the surface answers "handled" for every key while it has key focus, and the Rust side
-# leaves Back to onBackPressed (one Back, one step). Without this, Back does nothing at all.
-if ! grep -qF 'Ghalbol: Back goes to onBackPressed' "$JAVA"; then
-  if grep -qF '    public boolean onKey(View v, int keyCode, KeyEvent event) {' "$JAVA"; then
-    sed -i 's|^    public boolean onKey(View v, int keyCode, KeyEvent event) {$|&\n        // Ghalbol: Back goes to onBackPressed\n        if (keyCode == KeyEvent.KEYCODE_BACK) {\n            return false;\n        }|' "$JAVA"
-    echo "  Back key goes to onBackPressed"
-  else
-    echo "  warn: onKey anchor missing" >&2
-  fi
-else
-  echo "  Back key already goes to onBackPressed"
-fi
-
-# Shader compile screen Java + register
-SHADER_DST="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/MakepadShaderCompileScreen.java"
-if [[ -f "$PATCHES/MakepadShaderCompileScreen.java" ]]; then
-  cp "$PATCHES/MakepadShaderCompileScreen.java" "$SHADER_DST"
-fi
-RES_VALUES="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/res/values"
-mkdir -p "$RES_VALUES"
-for xml in makepad_shader_compile_colors.xml makepad_shader_compile_strings.xml; do
-  [[ -f "$PATCHES/$xml" ]] && cp "$PATCHES/$xml" "$RES_VALUES/$xml"
+# --- 3. Everything fits: change the checkout -----------------------------------------------------
+STATE="$MAKEPAD_ROOT/.ghalbol-bridge"
+for name in "${to_apply[@]+"${to_apply[@]}"}"; do
+  mgit apply "$PATCHES/$name.rs.patch"
+  echo "  applied $name"
 done
-COMPILE_RS="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/compile.rs"
-if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'MakepadShaderCompileScreen.java' "$COMPILE_RS"; then
-  sed -i 's|makepad_java_classes_dir.join("MakepadActivity.java"),|makepad_java_classes_dir.join("MakepadActivity.java"),\n        makepad_java_classes_dir.join("MakepadShaderCompileScreen.java"),|' "$COMPILE_RS"
-  echo "  registered MakepadShaderCompileScreen.java"
-fi
-
-# Repair copies patched before 2026-12-24: the methods went in between onBackPressed and its
-# annotations, and javac refuses @Override on showShaderCompileScreen.
-if awk '
-    /^    @/ { note = 1; next }
-    /^    public void showShaderCompileScreen\(\)/ && note { bad = 1 }
-    NF { note = 0 }
-    END { exit !bad }
-  ' "$JAVA"; then
-  awk '
-    /^    @/ { held = held $0 "\n"; next }
-    /^    public void showShaderCompileScreen\(\)/ && held != "" { moved = held; held = ""; print; next }
-    index($0, "    public void onBackPressed()") == 1 && moved != "" { printf "%s", moved; moved = "" }
-    held != "" && NF == 0 { gap = gap "\n"; next }
-    { printf "%s%s", held, gap; held = ""; gap = ""; print }
-  ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
-  echo "  moved the annotations back to onBackPressed"
-fi
-
-# Minimal showShaderCompileScreen if missing (full Kumkaj latch may need newer Activity)
-if ! grep -qF 'showShaderCompileScreen' "$JAVA"; then
-  # Fields beside the cover overlay, then the methods before onBackPressed.
-  if ! grep -qF mIsCoverWaitingForFirstFrame "$JAVA" && grep -qF '    private FrameLayout mSurfaceCoverOverlay;' "$JAVA"; then
-    sed -i 's|^    private FrameLayout mSurfaceCoverOverlay;$|    private FrameLayout mSurfaceCoverOverlay;\n    private boolean mIsCoverWaitingForFirstFrame = false;\n    private MakepadShaderCompileScreen mShaderCompileScreen;\n    private int mAppBackgroundColor = 0xFFF5F5F5;|' "$JAVA"
+while IFS= read -r f; do
+  now="$MAKEPAD_ROOT/$f"
+  if ! cmp -s "$WORK/$f" "$now"; then
+    # Keep what this script did not write itself: it may be a change by hand.
+    if [[ -f "$now" ]] && ! cmp -s "$now" "$STATE/written/$f" &&
+      ! mgit show "$REV:$f" 2>/dev/null | cmp -s - "$now"; then
+      kept="$STATE/replaced-$(date +%Y%m%d-%H%M%S)/$f"
+      mkdir -p "$(dirname "$kept")"
+      cp "$now" "$kept"
+      echo "  the version before is kept in $kept"
+    fi
+    mkdir -p "$(dirname "$now")"
+    cp "$WORK/$f" "$now"
+    echo "  updated $f"
   fi
-  if grep -qF '    public void onBackPressed()' "$JAVA"; then
-    # Above the annotations of onBackPressed: they must stay on that method.
-    awk -v snip="$PATCHES/MakepadActivity-shader-compile-minimal.java" '
-      /^    @/ { held = held $0 "\n"; next }
-      index($0, "    public void onBackPressed()") == 1 && !done { while ((getline l < snip) > 0) print l; done = 1 }
-      { printf "%s", held; held = ""; print }
-    ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
-    echo "  injected showShaderCompileScreen"
-  else
-    echo "  showShaderCompileScreen skip/present"
-  fi
-else
-  echo "  showShaderCompileScreen already present"
-fi
+  mkdir -p "$STATE/written/$(dirname "$f")"
+  cp "$WORK/$f" "$STATE/written/$f"
+done < <(cd "$WORK" && find . -type f | sed 's|^\./||' | sort)
 
-# Ensure cover starts visible for cold first frame when possible
-if grep -qF 'mSurfaceCoverOverlay.setVisibility(View.GONE);' "$JAVA" \
-  && ! grep -qF 'mIsCoverWaitingForFirstFrame = true;' "$JAVA"; then
-  sed -i 's|mSurfaceCoverOverlay.setVisibility(View.GONE);|mSurfaceCoverOverlay.setVisibility(View.VISIBLE);\n        mIsCoverWaitingForFirstFrame = true;|' "$JAVA" || true
-  echo "  armed cover VISIBLE on create (best-effort)"
-fi
-
-# Biometric helper + boot receiver
-for j in GhalbolBiometricHelper.java GhalbolBootReceiver.java; do
-  if [[ -f "$PATCHES/$j" ]]; then
-    cp "$PATCHES/$j" "$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/$j"
-    echo "  copied $j"
-  fi
+# --- 4. Cargo never looks at a git dependency's sources again ------------------------------------
+# So compiled copies of Makepad's changed Rust files would stay in use: drop them.
+rust_files=("$OS_ANDROID/android.rs" "$OS_ANDROID/android_jni.rs")
+for name in mouse_back_button android_slug_msdf_first_paint rtl_cluster_order_layouter; do
+  while IFS= read -r f; do rust_files+=("$f"); done < <(sed -n 's|^+++ b/\([^\t]*\).*|\1|p' "$PATCHES/$name.rs.patch")
 done
-if [[ -f "$COMPILE_RS" ]] && ! grep -qF 'GhalbolBiometricHelper.java' "$COMPILE_RS"; then
-  sed -i 's|makepad_java_classes_dir.join("MakepadActivity.java"),|makepad_java_classes_dir.join("MakepadActivity.java"),\n        makepad_java_classes_dir.join("GhalbolBiometricHelper.java"),\n        makepad_java_classes_dir.join("GhalbolBootReceiver.java"),|' "$COMPILE_RS"
-  echo "  registered Ghalbol biometric + boot Java"
+rust_now="$(cd "$MAKEPAD_ROOT" && sha256sum "${rust_files[@]}")"
+TARGET="$ROOT/target"
+STAMP="$TARGET/.ghalbol-bridge-rust"
+if [[ -d "$TARGET" && "$rust_now" != "$(cat "$STAMP" 2>/dev/null || true)" ]]; then
+  find "$TARGET" -maxdepth 5 -type d -path '*/.fingerprint/makepad-*' -prune -exec rm -rf {} +
+  echo "  Makepad's Rust code changed: it is compiled again in the next build"
 fi
-
-# leaveSecretField: one half in MakepadSurface (its fields are private), one in the activity
-if ! grep -qF 'leaveSecretField' "$JAVA"; then
-  if grep -qF '    // Configure keyboard settings - called from Rust before showing keyboard' "$JAVA" \
-    && grep -qF '    public void onBackPressed()' "$JAVA"; then
-    awk -v surface="$PATCHES/MakepadSurface-leave-secret-field.java" -v activity="$PATCHES/MakepadActivity-leave-secret-field.java" '
-      index($0, "    // Configure keyboard settings - called from Rust") == 1 && !s { while ((getline l < surface) > 0) print l; s = 1 }
-      { print }
-      /^        MakepadNative\.onBackPressed\(\);$/ { armed = 1; next }
-      armed && /^    }$/ { while ((getline l < activity) > 0) print l; armed = 0 }
-    ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
-    echo "  injected leaveSecretField"
-  else
-    echo "  warn: leaveSecretField anchors missing" >&2
-  fi
-else
-  echo "  leaveSecretField already present"
-fi
-
-# openPrivateFile + its content provider (named in AndroidManifest.xml.template)
-if ! grep -qF 'openPrivateFile' "$JAVA"; then
-  if grep -qF '        MakepadNative.onBackPressed();' "$JAVA"; then
-    awk -v snip="$PATCHES/MakepadActivity-open-file.java" '
-      { print }
-      /^        MakepadNative\.onBackPressed\(\);$/ { armed = 1; next }
-      armed && /^    }$/ { while ((getline l < snip) > 0) print l; armed = 0 }
-    ' "$JAVA" > "$JAVA.new" && mv -f "$JAVA.new" "$JAVA"
-    echo "  injected openPrivateFile"
-  else
-    echo "  warn: openPrivateFile anchor missing; the app would stop at launch" >&2
-  fi
-else
-  echo "  openPrivateFile already present"
-fi
+mkdir -p "$TARGET"
+printf '%s\n' "$rust_now" >"$STAMP"
 
 echo "Ghalbol Android UX bridge done."
