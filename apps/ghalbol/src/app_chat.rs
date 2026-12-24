@@ -98,7 +98,7 @@ impl App {
             self.paste = paste;
         }
         let pk = self.ui.text_input(cx, ids!(pk_input)).text();
-        if !pk.is_empty() {
+        if !pk.is_empty() || self.page == "password" {
             self.add_pk = pk;
         }
         let alias = self.ui.text_input(cx, ids!(alias_input)).text();
@@ -195,8 +195,8 @@ impl App {
             }
             "password" => {
                 let current = self.paste.trim();
-                let new_password = self.add_alias.trim();
-                let confirm = self.add_pk.trim();
+                let new_password = self.add_pk.trim();
+                let confirm = self.add_alias.trim();
                 if current.is_empty() || new_password.is_empty() {
                     Err("Enter the current password and a new password.".into())
                 } else if new_password != confirm {

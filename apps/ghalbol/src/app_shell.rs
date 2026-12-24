@@ -1444,10 +1444,10 @@ impl App {
         if pk_secret {
             self.ui
                 .text_input(cx, ids!(pk_input))
-                .set_empty_text(cx, i18n::tr("confirm_new_password"));
+                .set_empty_text(cx, i18n::tr("new_password"));
             self.ui
                 .text_input(cx, ids!(alias_input))
-                .set_empty_text(cx, i18n::tr("new_password"));
+                .set_empty_text(cx, i18n::tr("confirm_new_password"));
         } else {
             if show_pk {
                 self.ui
