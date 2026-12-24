@@ -467,20 +467,21 @@ pub(crate) async fn flush_pending_call_signals(
     events_tx: Option<std::sync::mpsc::Sender<GossipChatEvent>>,
 ) {
     let batch = session.drain_pending_call_signals(32);
+    let mut waiting = Vec::new();
     for call in batch {
         if !connected_peers.iter().any(|p| p == &call.peer) {
-            session.requeue_pending_call_signal_front(call);
+            waiting.push(call);
             continue;
         }
         if !writer_open_for_peer(&writers, &call.peer) {
-            session.requeue_pending_call_signal_front(call);
+            waiting.push(call);
             continue;
         }
         let frame = match build_call_signal_frame(session.as_ref(), &call) {
             Ok(f) => f,
             Err(e) => {
                 native_log::info("call", format!("call signal deferred: {e}"));
-                session.requeue_pending_call_signal_front(call);
+                waiting.push(call);
                 continue;
             }
         };
@@ -493,16 +494,23 @@ pub(crate) async fn flush_pending_call_signals(
                         recipient_public_key_hex: call.recipient_public_key_hex.clone(),
                     });
                 }
-                if call.signal_kind == CallSigKind::Invite {
+                if matches!(
+                    call.signal_kind,
+                    CallSigKind::Invite | CallSigKind::Hangup | CallSigKind::Reject
+                ) {
                     super::peer_session::ask_still_there(&writers, &call.peer);
-                    session.note_invite_sent(call);
+                    session.note_call_signal_sent(call);
                 }
             }
             Err(e) => {
                 native_log::warn("call", format!("call send failed: {e}"));
-                session.requeue_pending_call_signal_front(call);
+                waiting.push(call);
             }
         }
+    }
+    // Put back in their order: the end of a call must not overtake its invitation.
+    for call in waiting.into_iter().rev() {
+        session.requeue_pending_call_signal_front(call);
     }
 }
 
