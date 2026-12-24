@@ -113,6 +113,12 @@ const WARM_ANSWER_WAIT: Duration = Duration::from_secs(4);
 /// The same on the alternate path, which is slower.
 const WARM_ANSWER_WAIT_SOCKS: Duration = Duration::from_secs(10);
 
+/// Notices a dead connection while a question is open on it.
+const H2_PING_EVERY: Duration = Duration::from_secs(10);
+/// How long a question for call offers may stay open. Shorter than `WARM_KEPT`, so that the
+/// connection still counts as open meanwhile.
+const OFFER_WAIT: Duration = Duration::from_secs(25);
+
 struct WarmClient {
     host: String,
     port: u16,
@@ -122,6 +128,8 @@ struct WarmClient {
     http: reqwest::blocking::Client,
     /// Tells it from one that took its place while a request was under way.
     number: u64,
+    /// HTTP/2: requests share the connection, and pings notice when it is dead.
+    shared: bool,
     answered: Instant,
 }
 
@@ -177,7 +185,14 @@ fn build_http_client(
         // (`rustls-platform-verifier`) needs a Kotlin class in the APK that the
         // cargo-makepad build does not ship, so every coord HTTPS call failed on
         // Android with ClassNotFoundException.
-        b = b.use_preconfigured_tls(webpki_client_config());
+        // HTTP/2 where the server has it: an open question for calls and the requests of a call then
+        // share the connection.
+        let mut tls = webpki_client_config();
+        tls.alpn_protocols = vec![b"h2".to_vec(), b"http/1.1".to_vec()];
+        b = b
+            .use_preconfigured_tls(tls)
+            .http2_keep_alive_interval(H2_PING_EVERY)
+            .http2_keep_alive_timeout(WARM_ANSWER_WAIT);
     }
     b.build().map_err(|e| e.to_string())
 }
@@ -225,15 +240,17 @@ impl CoordHttpClient {
     fn ask_warm(
         &self,
         socks: Option<SocketAddr>,
+        open_for: Duration,
         build: &impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
     ) -> Option<reqwest::blocking::Response> {
         let (http, number) = {
             let warm = WARM.lock().ok()?;
             let w = warm.iter().find(|w| self.is_warm(w) && w.socks == socks)?;
-            (w.answered.elapsed() < WARM_KEPT).then(|| (w.http.clone(), w.number))?
+            let usable = w.answered.elapsed() < WARM_KEPT && (w.shared || open_for.is_zero());
+            usable.then(|| (w.http.clone(), w.number))?
         };
         let wait = if socks.is_some() { WARM_ANSWER_WAIT_SOCKS } else { WARM_ANSWER_WAIT };
-        let answer = build(&http).timeout(wait).send();
+        let answer = build(&http).timeout(open_for + wait).send();
         let mut warm = WARM.lock().ok()?;
         match answer {
             Ok(resp) => {
@@ -250,7 +267,12 @@ impl CoordHttpClient {
     }
 
     /// Keep the client that has just made a connection.
-    fn keep_warm(&self, socks: Option<SocketAddr>, http: reqwest::blocking::Client) {
+    fn keep_warm(
+        &self,
+        socks: Option<SocketAddr>,
+        http: reqwest::blocking::Client,
+        resp: &reqwest::blocking::Response,
+    ) {
         let Ok(mut warm) = WARM.lock() else {
             return;
         };
@@ -262,6 +284,7 @@ impl CoordHttpClient {
             socks,
             http,
             number: WARM_NUMBER.fetch_add(1, Ordering::Relaxed),
+            shared: resp.version() == reqwest::Version::HTTP_2,
             answered: Instant::now(),
         });
     }
@@ -276,7 +299,7 @@ impl CoordHttpClient {
         // Already on the alternate path (delivery or bridge found the hosts blocked): use it
         // first, like the WSS clients do, instead of paying direct timeouts on every request.
         if let Some(socks) = crate::reachability::active_socks() {
-            if let Some(resp) = self.ask_warm(Some(socks), &build) {
+            if let Some(resp) = self.ask_warm(Some(socks), Duration::ZERO, &build) {
                 return Ok(resp);
             }
             if let Ok(http) = crate::reachability::build_reqwest_blocking_client(
@@ -287,14 +310,14 @@ impl CoordHttpClient {
             ) {
                 match build(&http).send() {
                     Ok(resp) => {
-                        self.keep_warm(Some(socks), http);
+                        self.keep_warm(Some(socks), http, &resp);
                         return Ok(resp);
                     }
                     Err(e) => last = e.to_string(),
                 }
             }
         }
-        if let Some(resp) = self.ask_warm(None, &build) {
+        if let Some(resp) = self.ask_warm(None, Duration::ZERO, &build) {
             crate::reachability::reset_to_direct_on_success();
             return Ok(resp);
         }
@@ -308,7 +331,7 @@ impl CoordHttpClient {
             };
             match build(&http).send() {
                 Ok(resp) => {
-                    self.keep_warm(None, http);
+                    self.keep_warm(None, http, &resp);
                     crate::reachability::reset_to_direct_on_success();
                     return Ok(resp);
                 }
@@ -322,7 +345,7 @@ impl CoordHttpClient {
                     std::thread::sleep(std::time::Duration::from_millis(80));
                     match build(&http).send() {
                         Ok(resp) => {
-                            self.keep_warm(None, http);
+                            self.keep_warm(None, http, &resp);
                             crate::reachability::reset_to_direct_on_success();
                             return Ok(resp);
                         }
@@ -344,7 +367,7 @@ impl CoordHttpClient {
                         Ok(http) => match build(&http).send() {
                             Ok(resp) => {
                                 crate::reachability::enter_alternate(socks);
-                                self.keep_warm(Some(socks), http);
+                                self.keep_warm(Some(socks), http, &resp);
                                 crate::p2p::native_log::info(
                                     "reachability",
                                     format!("coord HTTPS via alternate SOCKS {socks}"),
@@ -529,6 +552,24 @@ impl CoordHttpClient {
         }
         self.store_session(&wire, None);
         send(&self.sign_in(ident, &wire)?)
+    }
+
+    /// Like [`Self::bridge_pending`], but a coord that can keeps the question open until there is an
+    /// offer. Only over an HTTP/2 connection that is already there: another one would be taken up by
+    /// the question, and could be dead for a long time unnoticed. `None` if that did not work.
+    pub fn bridge_pending_open(&self, ident: &DecryptedIdentity) -> Option<serde_json::Value> {
+        let wire = normalize_contact_identity_wire(&ident.identity_wire()).ok()?;
+        let Some(CoordSession::Token(token)) = self.cached_session(&wire) else {
+            return None;
+        };
+        let url = format!("{}/v1/bridge/pending?wait={}", self.base, OFFER_WAIT.as_secs());
+        let resp = self.ask_warm(crate::reachability::active_socks(), OFFER_WAIT, &|http| {
+            self.with_headers(http.get(&url)).bearer_auth(&token)
+        })?;
+        if !resp.status().is_success() {
+            return None;
+        }
+        serde_json::from_str(&read_coord_http_body(resp).ok()?).ok()
     }
 
     /// Call offers waiting for this identity.

@@ -79,6 +79,11 @@ pub fn ticket_for(peer: &str) -> Option<Ticket> {
         .cloned()
 }
 
+/// The bridge that [`ticket_for`] this peer belongs to.
+pub fn bridge_for(peer: &str) -> Option<String> {
+    ticket_for(peer).map(|t| t.bridge_id)
+}
+
 fn mac(token: &str, parts: &[&[u8]]) -> Hmac<Sha256> {
     let mut m = Hmac::<Sha256>::new_from_slice(token.as_bytes()).expect("HMAC takes any key length");
     for p in parts {
@@ -185,6 +190,10 @@ pub struct RelaySocket {
 impl RelaySocket {
     pub fn new(inner: Arc<dyn AsyncUdpSocket>, joiner: Joiner) -> Self {
         Self { inner, joiner }
+    }
+
+    pub fn bridge_id(&self) -> &str {
+        &self.joiner.ticket.bridge_id
     }
 
     /// Say again where we are. Our address may have changed, and routers forget quiet ones.
