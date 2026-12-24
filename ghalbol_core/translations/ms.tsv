@@ -91,6 +91,7 @@ hide	Sembunyi
 unlock_with_biometrics	Buka kunci dengan biometrik
 forgot_password	Lupa kata laluan?
 delete_identity	Padam identiti pada peranti ini
+delete_identity_warning	Ini memadam identiti anda daripada peranti ini. Tanpa kunci peribadi dan algoritmanya, mesej dan kenalan anda tidak akan dapat dibuka lagi buat selama-lamanya. Simpan kunci dan algoritmanya dahulu.
 import_keystore_backup	Import sandaran keystore
 import_backup_body	Tampal keseluruhan JSON keystore (fail yang disimpan sebagai ghalbol-keystore.json). Gunakan kata laluan apl yang sama seperti yang anda masukkan pada skrin buka kunci.
 import	Import

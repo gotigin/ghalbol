@@ -97,6 +97,7 @@ hide	Versteek
 unlock_with_biometrics	Ontsluit met biometrie
 forgot_password	Wagwoord vergeet?
 delete_identity	Skrap identiteit op hierdie toestel
+delete_identity_warning	Dit skrap jou identiteit van hierdie toestel. Sonder jou privaat sleutel en sy algoritme kan jou boodskappe en kontakte nooit weer oopgemaak word nie. Stoor eers die sleutel en die algoritme.
 import_keystore_backup	Voer sleutelstoor-rugsteun in
 import_backup_body	Plak die volledige sleutelstoor-JSON (die lêer gestoor as ghalbol-keystore.json). Gebruik dieselfde toepassingswagwoord wat jy op die ontsluitskerm invoer.
 import	Voer in

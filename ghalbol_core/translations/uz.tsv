@@ -97,6 +97,7 @@ hide	Yashirish
 unlock_with_biometrics	Biometriya bilan ochish
 forgot_password	Parolni unutdingizmi?
 delete_identity	Bu qurilmadagi identifikatorni oʻchirish
+delete_identity_warning	Bu identifikatoringizni ushbu qurilmadan oʻchiradi. Shaxsiy kalit va uning algoritmisiz xabarlaringiz va kontaktlaringizni boshqa hech qachon ochib boʻlmaydi. Avval kalit va algoritmni saqlab oling.
 import_keystore_backup	Kalitlar ombori zaxira nusxasini import qilish
 import_backup_body	Kalitlar omborining JSON matnini toʻliq qoʻying (ghalbol-keystore.json sifatida saqlangan fayl). Qulfni ochish ekranida kiritadigan ilova parolidan foydalaning.
 import	Import qilish

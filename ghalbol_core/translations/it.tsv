@@ -91,6 +91,7 @@ hide	Nascondi
 unlock_with_biometrics	Sblocca con biometria
 forgot_password	Password dimenticata?
 delete_identity	Elimina l'identità da questo dispositivo
+delete_identity_warning	Questo elimina la tua identità da questo dispositivo. Senza la chiave privata e il suo algoritmo, i tuoi messaggi e contatti non potranno mai più essere aperti. Salva prima la chiave e l'algoritmo.
 import_keystore_backup	Importa backup dell'archivio chiavi
 import_backup_body	Incolla l'intero JSON dell'archivio chiavi (il file salvato come ghalbol-keystore.json). Usa la stessa password dell'app che inserisci nella schermata di sblocco.
 import	Importa

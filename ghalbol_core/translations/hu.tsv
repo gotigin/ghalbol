@@ -97,6 +97,7 @@ hide	Elrejtés
 unlock_with_biometrics	Feloldás biometrikus azonosítással
 forgot_password	Elfelejtette a jelszavát?
 delete_identity	Identitás törlése erről az eszközről
+delete_identity_warning	Ez törli az identitását erről az eszközről. A privát kulcs és annak algoritmusa nélkül az üzenetei és névjegyei soha többé nem nyithatók meg. Előbb mentse el a kulcsot és az algoritmust.
 import_keystore_backup	Kulcstár-mentés importálása
 import_backup_body	Illessze be a teljes kulcstár-JSON-t (a ghalbol-keystore.json néven mentett fájlt). Ugyanazt az alkalmazásjelszót használja, amelyet a feloldóképernyőn ad meg.
 import	Importálás

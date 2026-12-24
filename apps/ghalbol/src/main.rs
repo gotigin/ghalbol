@@ -90,6 +90,9 @@ pub struct App {
     /// Unlock screen: open with the private key because the app password is forgotten.
     #[rust]
     use_key: bool,
+    /// Unlock screen: "Delete identity" was tapped. Asks first, and offers to show the private key.
+    #[rust]
+    confirm_delete: bool,
     #[rust]
     create_new: bool,
     #[rust]

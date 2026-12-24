@@ -97,6 +97,7 @@ hide	Pakay
 unlock_with_biometrics	Biometríawan kichay
 forgot_password	Pakasqa simita qunqarqankichu?
 delete_identity	Kay antachapi runa kayta pichay
+delete_identity_warning	Kayqa runa kayniykita kay antachamanta pichanqa. Pakasqa kichanayki, algoritmonpas mana kaptinqa, willayniykikuna kontaktoykikunapas manaña hayk'appas kichakunqachu. Ñawpaqta kichanata algoritmotapas waqaychay.
 import_keystore_backup	Kichana waqaychanapa waqaychasqanta apamuy
 import_backup_body	Kichana waqaychanapa lliw JSON nisqanta k'askachiy (ghalbol-keystore.json sutiwan waqaychasqa archivo). Kichana pantallapi qillqasqayki kikin app pakasqa simita llamk'achiy.
 import	Apamuy

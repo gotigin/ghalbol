@@ -97,6 +97,7 @@ hide	Dölj
 unlock_with_biometrics	Lås upp med biometri
 forgot_password	Glömt lösenordet?
 delete_identity	Radera identiteten på den här enheten
+delete_identity_warning	Detta raderar din identitet från den här enheten. Utan din privata nyckel och dess algoritm kan dina meddelanden och kontakter aldrig öppnas igen. Spara först nyckeln och algoritmen.
 import_keystore_backup	Importera säkerhetskopia av nyckellager
 import_backup_body	Klistra in hela nyckellagrets JSON (filen sparad som ghalbol-keystore.json). Använd samma applösenord som du anger på upplåsningsskärmen.
 import	Importera

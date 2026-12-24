@@ -91,6 +91,7 @@ hide	Piilota
 unlock_with_biometrics	Avaa biometriikalla
 forgot_password	Unohditko salasanan?
 delete_identity	Poista identiteetti tältä laitteelta
+delete_identity_warning	Tämä poistaa identiteettisi tältä laitteelta. Ilman yksityistä avaintasi ja sen algoritmia viestejäsi ja yhteystietojasi ei voi enää koskaan avata. Tallenna ensin avain ja algoritmi.
 import_keystore_backup	Tuo avainsäilön varmuuskopio
 import_backup_body	Liitä koko avainsäilön JSON (tiedosto, joka tallennettiin nimellä ghalbol-keystore.json). Käytä samaa sovelluksen salasanaa kuin lukitusnäytöllä.
 import	Tuo

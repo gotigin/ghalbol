@@ -99,14 +99,20 @@ impl App {
         let exists = host::keystore_exists(&self.namespace);
         // The private key opens the identity on this device when the password is forgotten.
         let by_key = exists && self.use_key;
-        let primary = i18n::tr(if exists {
+        // Deleting asks first: the private key must be saved, or nothing opens again.
+        let deleting = exists && self.confirm_delete;
+        let primary = i18n::tr(if deleting {
+            "nav_show_key"
+        } else if exists {
             "unlock"
         } else if self.create_new {
             "create_identity"
         } else {
             "import_identity"
         });
-        let hint = i18n::tr(if exists && !by_key {
+        let hint = i18n::tr(if deleting {
+            "delete_identity_warning"
+        } else if exists && !by_key {
             "hint_unlock_long"
         } else if self.create_new && !by_key {
             "hint_create"
@@ -118,7 +124,7 @@ impl App {
         } else {
             format!("{hint}\n\n{}", i18n::tr("msg_password_advice"))
         };
-        let mode = i18n::tr(if by_key {
+        let mode = i18n::tr(if by_key || deleting {
             "back"
         } else if exists {
             "forgot_password"
@@ -135,7 +141,7 @@ impl App {
         let password_hint = i18n::tr(if by_key { "new_password" } else { "password_hint" });
         #[cfg(target_os = "android")]
         let show_biometric =
-            exists && !by_key && host::biometric_unlock_available(&self.namespace) && !self.ui_locked;
+            exists && !by_key && !deleting && host::biometric_unlock_available(&self.namespace) && !self.ui_locked;
         #[cfg(not(target_os = "android"))]
         let show_biometric = false;
         let algo_line = if show_algo {
@@ -403,6 +409,11 @@ impl App {
         if self.needs_backup {
             return true;
         }
+        if self.use_key || self.confirm_delete {
+            clear_exit_back_arm();
+            self.close_unlock_question(cx);
+            return true;
+        }
         // Back never opens a locked app: there it only leaves the app.
         if !self.ui_locked && self.hub_history.can_go_back() {
             let before = self.hub_snapshot();
@@ -650,6 +661,23 @@ impl App {
             }
             _ => false,
         }
+    }
+
+    /// Leave "Forgot password?" or the delete question for the plain password screen.
+    pub(crate) fn close_unlock_question(&mut self, cx: &mut Cx) {
+        self.use_key = false;
+        self.confirm_delete = false;
+        self.reset_unlock_screen(cx);
+    }
+
+    /// Show the password screen again for the current question, with nothing typed.
+    pub(crate) fn reset_unlock_screen(&mut self, cx: &mut Cx) {
+        self.clear_unlock_fields(cx);
+        self.show_identity_status(cx, "");
+        if let Some(algorithm) = host::stored_algorithm(&self.namespace) {
+            self.algorithm = algorithm;
+        }
+        self.push_identity_copy(cx);
     }
 
     pub(crate) fn apply_shell_layout(&mut self, cx: &mut Cx) {
@@ -904,6 +932,27 @@ impl App {
         }
     }
 
+    /// "Show private key" on the delete question: the key and its algorithm in place of the
+    /// warning, to save them before the identity goes.
+    pub(crate) fn show_key_before_delete(&mut self, cx: &mut Cx) {
+        self.pull_password(cx);
+        match host::reveal_secret(&self.namespace, self.password.trim()) {
+            Ok(text) => {
+                let text = i18n::shown(&text);
+                self.show_identity_status(cx, "");
+                script_eval!(cx, {
+                    mod.state.hint = #(text.clone())
+                    ui.identity_copy.render()
+                });
+                self.ui.text_input(cx, ids!(hint_label)).set_text(cx, &text);
+            }
+            Err(e) => {
+                let e = clamp_ui_display_line(&i18n::shown_error(&e));
+                self.show_identity_status(cx, &e);
+            }
+        }
+    }
+
     /// Apply a finished unlock job from [`crate::bg_jobs`] (Signal / poll).
     pub(crate) fn apply_unlock_outcome(&mut self, cx: &mut Cx) {
         let Some(mut outcome) = crate::bg_jobs::take_unlock_result() else {
@@ -921,6 +970,7 @@ impl App {
             crate::bg_jobs::UnlockOutcome::RelockOk { public_key_hex } => {
                 self.ui_locked = false;
                 self.use_key = false;
+                self.confirm_delete = false;
                 self.clear_unlock_fields(cx);
                 self.show_hub(cx, &public_key_hex, "");
             }
@@ -930,6 +980,7 @@ impl App {
                 net_status,
             } => {
                 self.use_key = false;
+                self.confirm_delete = false;
                 self.clear_unlock_fields(cx);
                 self.configure_secret_field(cx, ids!(password_input), ids!(password_eye), true);
                 self.configure_secret_field(cx, ids!(secret_input), ids!(secret_eye), true);
@@ -1115,6 +1166,8 @@ impl App {
     /// stays, because messages and calls keep coming in.
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.ui_locked = true;
+        self.use_key = false;
+        self.confirm_delete = false;
         host::remove_opened_copies();
         host::stop_voice_play();
         self.clear_unlock_fields(cx);

@@ -97,6 +97,7 @@ hide	Skryť
 unlock_with_biometrics	Odomknúť biometrikou
 forgot_password	Zabudli ste heslo?
 delete_identity	Odstrániť identitu z tohto zariadenia
+delete_identity_warning	Týmto odstránite svoju identitu z tohto zariadenia. Bez súkromného kľúča a jeho algoritmu sa vaše správy a kontakty už nikdy nebudú dať otvoriť. Najprv si uložte kľúč a algoritmus.
 import_keystore_backup	Importovať zálohu úložiska kľúčov
 import_backup_body	Vložte celý JSON úložiska kľúčov (súbor uložený ako ghalbol-keystore.json). Použite rovnaké heslo aplikácie, aké zadávate na obrazovke odomknutia.
 import	Importovať

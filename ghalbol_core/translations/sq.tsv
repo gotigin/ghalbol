@@ -97,6 +97,7 @@ hide	Fshih
 unlock_with_biometrics	Zhblloko me biometrikë
 forgot_password	Ke harruar fjalëkalimin?
 delete_identity	Fshi identitetin në këtë pajisje
+delete_identity_warning	Kjo fshin identitetin tënd nga kjo pajisje. Pa çelësin privat dhe algoritmin e tij, mesazhet dhe kontaktet e tua nuk mund të hapen më kurrë. Ruaj më parë çelësin dhe algoritmin.
 import_keystore_backup	Importo kopjen rezervë të çelësave
 import_backup_body	Ngjit të gjithë JSON-in e depos së çelësave (skedari i ruajtur si ghalbol-keystore.json). Përdor të njëjtin fjalëkalim që shkruan në ekranin e zhbllokimit.
 import	Importo

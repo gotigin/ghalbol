@@ -97,6 +97,7 @@ hide	Ukryj
 unlock_with_biometrics	Odblokuj biometrią
 forgot_password	Nie pamiętasz hasła?
 delete_identity	Usuń tożsamość z tego urządzenia
+delete_identity_warning	To usunie Twoją tożsamość z tego urządzenia. Bez klucza prywatnego i jego algorytmu Twoich wiadomości i kontaktów nigdy więcej nie da się otworzyć. Najpierw zapisz klucz i algorytm.
 import_keystore_backup	Importuj kopię magazynu kluczy
 import_backup_body	Wklej cały JSON magazynu kluczy (plik zapisany jako ghalbol-keystore.json). Użyj tego samego hasła aplikacji, które wpisujesz na ekranie odblokowania.
 import	Importuj
