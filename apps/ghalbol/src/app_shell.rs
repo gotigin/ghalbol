@@ -1,6 +1,6 @@
 //! App methods (Makepad shell).
 use makepad_widgets::*;
-use makepad_widgets::makepad_platform::event::TouchState;
+use makepad_widgets::makepad_platform::event::{ScrollEvent, ScrollPhase, TouchState};
 use ghalbol_core::host::{self};
 use crate::App;
 use crate::chat_helpers::*;
@@ -12,6 +12,46 @@ use std::time::{Duration, Instant};
 
 /// Visit-root double-Back-to-exit window (identity unlock + hub root).
 const EXIT_BACK_SECS: u64 = 10;
+
+/// Finger travel before a press on a strip's button becomes a drag of the strip.
+const STRIP_DRAG_START: f64 = 8.0;
+
+/// A horizontal button strip that drags from its buttons (see [`App::strip_pan`]).
+struct Strip {
+    /// The scroller, after the views it sits in: it is on screen only when all are visible.
+    /// A hidden view keeps the area it was last drawn with, so the area alone cannot tell.
+    path: &'static [&'static [LiveId]],
+    /// Height under the buttons left to the scroll bar (the strip's bottom padding).
+    bar_band: f64,
+}
+
+const STRIPS: [Strip; 3] = [
+    Strip {
+        path: &[ids!(hub_view), ids!(chats_pane), ids!(roster_col), ids!(roster_actions)],
+        bar_band: 20.0,
+    },
+    Strip {
+        path: &[ids!(hub_view), ids!(bottom_nav), ids!(bottom_nav_scroll)],
+        bar_band: 4.0,
+    },
+    Strip {
+        path: &[ids!(identity_view), ids!(algo_row)],
+        bar_band: 20.0,
+    },
+];
+
+/// A touch that began on one of the [`STRIPS`].
+pub(crate) struct StripTouch {
+    strip: usize,
+    uid: u64,
+    start: DVec2,
+    last_x: f64,
+    panning: bool,
+}
+
+fn is_sideways_drag(travel: DVec2) -> bool {
+    travel.x.abs() >= STRIP_DRAG_START && travel.x.abs() > travel.y.abs()
+}
 
 fn exit_back_armed_at() -> &'static std::sync::Mutex<Option<Instant>> {
     static SLOT: OnceLock<std::sync::Mutex<Option<Instant>>> = OnceLock::new();
@@ -319,8 +359,7 @@ impl App {
     pub(crate) fn navigate_back(&mut self, cx: &mut Cx, allow_quit: bool) -> bool {
         // The Back key or gesture; the arrow on the screen goes back at once.
         if allow_quit && std::mem::take(&mut self.keyboard_up) {
-            cx.set_key_focus(Area::Empty);
-            cx.hide_text_ime();
+            Self::close_keyboard(cx);
             return true;
         }
         if self.call_covers_app() {
@@ -413,6 +452,101 @@ impl App {
             return true;
         }
         false
+    }
+
+    fn strip_widget(&self, cx: &mut Cx, strip: usize) -> WidgetRef {
+        let path = STRIPS[strip].path;
+        self.ui.widget(cx, path[path.len() - 1])
+    }
+
+    fn strip_on_screen(&self, cx: &mut Cx, strip: &Strip) -> bool {
+        strip.path.iter().all(|id| self.ui.widget(cx, id).visible())
+    }
+
+    /// Drag a button strip ([`STRIPS`]) by touch even when the finger lands on a button.
+    ///
+    /// A Makepad scroll view only pans when *it* captures the touch, and the buttons fill
+    /// the strip, so they capture it first. Once a touch that began on the strip moves sideways
+    /// past the threshold, the press is cancelled (so the drag cannot also press the button) and
+    /// the rest of the touch scrolls the strip. Returns the event to dispatch in place of
+    /// `event`, or `None` to dispatch `event` unchanged.
+    pub(crate) fn strip_pan(&mut self, cx: &mut Cx, event: &Event) -> Option<Event> {
+        let Event::TouchUpdate(e) = event else {
+            return None;
+        };
+        if let Some(touch) = &self.strip_touch
+            && !self.strip_on_screen(cx, &STRIPS[touch.strip])
+        {
+            self.strip_touch = None;
+        }
+        for t in &e.touches {
+            if !matches!(t.state, TouchState::Start) || self.strip_touch.is_some() {
+                continue;
+            }
+            // The small call window lies over a strip: the finger is moving the window.
+            if self.call_holds_pointer(cx, t.abs) {
+                continue;
+            }
+            for (index, strip) in STRIPS.iter().enumerate() {
+                if !self.strip_on_screen(cx, strip) {
+                    continue;
+                }
+                let mut rect = self.strip_widget(cx, index).area().clipped_rect(cx);
+                // The band under the buttons holds the scroll bar, which drags natively.
+                rect.size.y -= strip.bar_band;
+                if rect.contains(t.abs) {
+                    self.strip_touch = Some(StripTouch {
+                        strip: index,
+                        uid: t.uid,
+                        start: t.abs,
+                        last_x: t.abs.x,
+                        panning: false,
+                    });
+                    break;
+                }
+            }
+        }
+        let strip = self.strip_widget(cx, self.strip_touch.as_ref()?.strip);
+        let touch = self.strip_touch.as_mut()?;
+        let index = e.touches.iter().position(|t| t.uid == touch.uid)?;
+        let point = &e.touches[index];
+        let ended = matches!(point.state, TouchState::Stop);
+        let mut out = e.clone();
+        if touch.panning {
+            // The strip owns this touch now; the widgets already saw it end.
+            out.touches.remove(index);
+        } else {
+            // A press that began beside the buttons is panned by the scroll view itself.
+            let native = cx.fingers.touch_capture_area(touch.uid) == Some(strip.area());
+            if ended || native || !is_sideways_drag(point.abs - touch.start) {
+                if ended {
+                    self.strip_touch = None;
+                }
+                return None;
+            }
+            touch.panning = true;
+            // End the press off the button so it resets without a click. Same x: an edge
+            // swipe that began here must not read it as back / forward.
+            out.touches[index].state = TouchState::Stop;
+            out.touches[index].abs = dvec2(touch.start.x, -10_000.0);
+        }
+        let scroll = Event::Scroll(ScrollEvent {
+            window_id: e.window_id,
+            scroll: dvec2(touch.last_x - point.abs.x, 0.0),
+            abs: touch.start,
+            modifiers: e.modifiers,
+            handled_x: Default::default(),
+            handled_y: Default::default(),
+            is_mouse: false,
+            time: e.time,
+            phase: ScrollPhase::None,
+        });
+        touch.last_x = point.abs.x;
+        if ended {
+            self.strip_touch = None;
+        }
+        strip.handle_event(cx, &scroll, &mut Scope::empty());
+        Some(Event::TouchUpdate(out))
     }
 
     /// Left-edge swipe → back, right-edge → forward (64css edge, 56px travel).
@@ -616,6 +750,9 @@ impl App {
         self.ui.widget(cx, ids!(bottom_nav)).set_visible(cx, show_bottom);
         self.ui.widget(cx, ids!(roster_col)).set_visible(cx, show_roster);
         self.ui.widget(cx, ids!(chat_col)).set_visible(cx, show_chat);
+        self.ui
+            .widget(cx, ids!(chat_divider))
+            .set_visible(cx, show_chat && show_roster);
         if !show_chat {
             self.release_composer_key_focus(cx);
         }
@@ -1425,11 +1562,16 @@ impl App {
     pub(crate) fn release_composer_key_focus(&mut self, cx: &mut Cx) {
         let composer = self.ui.text_input(cx, ids!(composer));
         if cx.has_key_focus(composer.area()) {
-            cx.set_key_focus(Area::Empty);
-            // A field on a screen that is hidden in the same step never hears that it lost the
-            // focus, and would leave the keyboard up.
-            cx.hide_text_ime();
+            Self::close_keyboard(cx);
         }
+    }
+
+    /// Leave whichever field has the cursor and take the soft keyboard down.
+    pub(crate) fn close_keyboard(cx: &mut Cx) {
+        cx.set_key_focus(Area::Empty);
+        // A field on a screen that is hidden in the same step never hears that it lost the
+        // focus, and would leave the keyboard up.
+        cx.hide_text_ime();
     }
 
     /// Status line above the transcript / call chrome.

@@ -29,7 +29,8 @@ echo "Ghalbol Android UX bridge → $MAKEPAD_ROOT"
 # Rust patches (best-effort; may already be applied by hand)
 # rtl_cluster_order_layouter: right-to-left text (Arabic, Urdu, Persian, Hebrew…) must not panic in
 # Selectable / TextInput cursor maths (glyph clusters come in visual, descending order).
-for name in mouse_back_button android_slug_msdf_first_paint android_back_and_shader_ghalbol_1f60033 rtl_cluster_order_layouter; do
+# android_stale_show_ime: a keyboard closed with Back must not be raised again by a queued request.
+for name in mouse_back_button android_slug_msdf_first_paint android_back_and_shader_ghalbol_1f60033 android_stale_show_ime rtl_cluster_order_layouter; do
   p="$PATCHES/${name}.rs.patch"
   [[ -f "$p" ]] || continue
   if git -C "$MAKEPAD_ROOT" apply --reverse --check "$p" >/dev/null 2>&1; then

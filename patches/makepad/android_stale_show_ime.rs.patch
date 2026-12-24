@@ -1,0 +1,16 @@
+diff --git a/platform/src/os/linux/android/android.rs b/platform/src/os/linux/android/android.rs
+index a939067..009532c 100644
+--- a/platform/src/os/linux/android/android.rs
++++ b/platform/src/os/linux/android/android.rs
+@@ -971,6 +971,11 @@ impl Cx {
+                     // Java says the keyboard is down; forget the last shown
+                     // config so the next `ShowTextIME` re-issues the request.
+                     self.os.last_ime_config = None;
++                    // Not one from before this moment, though: every draw of a focused
++                    // field queues a `ShowTextIME`, and the last one may still wait
++                    // here. Run now, it would raise the keyboard that just went down.
++                    self.platform_ops
++                        .retain(|op| !matches!(op, CxOsOp::ShowTextIME(..)));
+                     if !self.os.last_ime_visible {
+                         return;
+                     }
