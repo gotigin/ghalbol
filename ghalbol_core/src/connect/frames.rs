@@ -10,7 +10,7 @@ use super::outbox_acks::{
     send_inbound_read_ack_if_possible,
 };
 use super::peer_session::{
-    SessionWriters, queue_frame_for_peer, queue_mux_for_peer, writer_open_for_peer,
+    SessionWriters, queue_frame_for_peer, queue_mux_for_peer, queue_video_for_peer, writer_open_for_peer,
 };
 use super::prelude::*;
 use super::session::{SessionState, chrono_now_ms};
@@ -1106,7 +1106,8 @@ pub(crate) struct CallMediaPumpOutcome {
 /// `header` gives the stream header as it is now: a camera may have been switched since the last
 /// one went out. `header_on_wire` is true when the current connect session
 /// already received it (sent by the caller before this pump). After a gap, the next session gets
-/// the header again before the next media packet.
+/// the header again before the next media packet. `backlog` counts the picture packets that wait
+/// for the session's socket.
 pub(crate) async fn pump_call_media_out(
     mut wire_out_rx: mpsc::Receiver<Vec<u8>>,
     call_id: String,
@@ -1115,6 +1116,7 @@ pub(crate) async fn pump_call_media_out(
     channel: u32,
     header: impl Fn() -> Option<Vec<u8>>,
     mut header_on_wire: bool,
+    backlog: crate::call_video::Backlog,
     stopped: impl Fn() -> bool,
 ) -> CallMediaPumpOutcome {
     let tag = if channel == CHANNEL_CALL_VIDEO {
@@ -1156,7 +1158,12 @@ pub(crate) async fn pump_call_media_out(
                 }
             }
         }
-        match queue_mux_for_peer(&writers, &peer, channel, bytes) {
+        let queued = if video {
+            queue_video_for_peer(&writers, &peer, bytes, &backlog)
+        } else {
+            queue_mux_for_peer(&writers, &peer, channel, bytes)
+        };
+        match queued {
             Ok(()) => {
                 if sent == 0 {
                     native_log::info(
@@ -1326,6 +1333,7 @@ pub(crate) async fn start_call_media_for_peer(
             CHANNEL_CALL_AUDIO,
             move || Some(header.clone()),
             header_sent,
+            Default::default(),
             move || stop.is_stopped(),
         )
         .await;
@@ -1528,13 +1536,13 @@ pub(crate) async fn start_call_video_for_peer(
         key,
         local_is_a,
         &call_id,
-        16 * 1024,
+        4 * 1024,
         DEFAULT_REASSEMBLY_PENDING,
         DEFAULT_VIDEO_JITTER_MAX,
     );
     let controls = VideoControls::new();
-    let (wire_out_tx, wire_out_rx) = mpsc::channel::<Vec<u8>>(256);
-    let (wire_in_tx, wire_in_rx) = mpsc::channel::<Vec<u8>>(256);
+    let (wire_out_tx, wire_out_rx) = mpsc::channel::<Vec<u8>>(1024);
+    let (wire_in_tx, wire_in_rx) = mpsc::channel::<Vec<u8>>(1024);
     session.call_video_register(call_id.clone(), peer.clone(), controls.clone(), wire_in_tx);
     controls.set_unanswered(call_state::is_dialing(&call_id));
     if camera_enabled {
@@ -1562,6 +1570,7 @@ pub(crate) async fn start_call_video_for_peer(
             CHANNEL_CALL_VIDEO,
             move || Some(header()),
             header_sent,
+            ctl.backlog.clone(),
             move || stop.is_stopped(),
         )
         .await;
@@ -1776,6 +1785,7 @@ mod call_media_pump_tests {
     fn mux(item: SessionWireItem) -> (u32, Vec<u8>) {
         match item {
             SessionWireItem::Mux { channel, payload } => (channel, payload),
+            SessionWireItem::Video { payload, .. } => (CHANNEL_CALL_VIDEO, payload),
             other => panic!("not a mux item: {other:?}"),
         }
     }
@@ -1796,6 +1806,7 @@ mod call_media_pump_tests {
             CHANNEL_CALL_AUDIO,
             || Some(b"header".to_vec()),
             false,
+            Default::default(),
             || false,
         ));
         for i in 0..early {
@@ -1841,6 +1852,7 @@ mod call_media_pump_tests {
             CHANNEL_CALL_VIDEO,
             || None,
             true,
+            Default::default(),
             || false,
         )
         .await;
@@ -1866,6 +1878,7 @@ mod call_media_pump_tests {
                 CHANNEL_CALL_AUDIO,
                 || None,
                 true,
+                Default::default(),
                 || true,
             ),
         )
@@ -1892,6 +1905,7 @@ mod call_media_pump_tests {
             CHANNEL_CALL_AUDIO,
             || Some(b"header".to_vec()),
             true,
+            Default::default(),
             || false,
         ));
         wire_tx.send(vec![1]).await.unwrap();
@@ -1944,6 +1958,7 @@ mod call_media_pump_tests {
                 CHANNEL_CALL_VIDEO,
                 move || Some(super::video_stream_header("c", &header_controls)),
                 false,
+                Default::default(),
                 || false,
             ));
             for camera_off in [starts_off, !starts_off] {
@@ -1983,6 +1998,7 @@ mod call_media_pump_tests {
             CHANNEL_CALL_AUDIO,
             || Some(b"header".to_vec()),
             true,
+            Default::default(),
             || false,
         ));
         wire_tx.send(vec![1]).await.unwrap();
