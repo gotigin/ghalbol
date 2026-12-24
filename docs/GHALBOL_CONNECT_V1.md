@@ -225,6 +225,10 @@ A network change during a call (`run_connect_upkeep`, `call_direct::receive`):
 - A connection on which the peer's system confirms nothing for 4 seconds is closed (Linux and
   Android). If a call still rings then, its invitation is sent again over a new path: the first one
   may have gone into a network the peer has left. A peer that has it already ignores the second.
+- For 10 seconds after a call invitation, the caller asks twice a second whether the peer is still
+  there, with the empty keep-alive that every version answers. After 3 seconds without an answer it
+  closes the connection, and the invitation goes out again as above. The peer's system can confirm
+  an invitation that its app never reads, and then the 4 seconds alone find nothing.
 - The direct path follows the connecting side to a new address by itself. The other side starts a
   new attempt after 1.5 seconds of silence when its addresses are no longer those it had while
   packets still arrived, and so does the connecting side after 3 seconds.
