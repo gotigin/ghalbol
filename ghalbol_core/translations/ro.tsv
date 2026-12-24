@@ -69,6 +69,7 @@ change	Schimbă parola
 save_status	Salvează statusul
 speaker	Difuzor
 speaker_off	Difuzor oprit
+call_direct	Direct
 must_save	Salvează copia de rezervă înainte de a continua.
 enter_password	Introdu mai întâi parola aplicației pentru această copie de rezervă.
 choose_file	Alege un fișier de rezervă al depozitului de chei.

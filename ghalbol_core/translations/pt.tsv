@@ -73,6 +73,7 @@ change	Alterar palavra-passe
 save_status	Guardar estado
 speaker	Altifalante
 speaker_off	Altifalante desligado
+call_direct	Direto
 must_save	Guarde a cópia de segurança antes de continuar.
 enter_password	Introduza primeiro a palavra-passe da app desta cópia.
 choose_file	Escolha um ficheiro de cópia do cofre de chaves.

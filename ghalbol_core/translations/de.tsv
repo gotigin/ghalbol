@@ -69,6 +69,7 @@ change	Passwort ändern
 save_status	Status speichern
 speaker	Lautsprecher
 speaker_off	Lautsprecher aus
+call_direct	Direkt
 must_save	Speichern Sie die Sicherung, bevor Sie fortfahren.
 enter_password	Geben Sie zuerst das App-Passwort für diese Sicherung ein.
 choose_file	Wählen Sie eine Sicherungsdatei des Schlüsselspeichers.

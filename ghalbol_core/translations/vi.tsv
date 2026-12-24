@@ -73,6 +73,7 @@ change	Đổi mật khẩu
 save_status	Lưu trạng thái
 speaker	Loa ngoài
 speaker_off	Tắt loa ngoài
+call_direct	Trực tiếp
 must_save	Hãy lưu bản sao lưu trước khi tiếp tục.
 enter_password	Trước tiên hãy nhập mật khẩu ứng dụng của bản sao lưu này.
 choose_file	Chọn tệp sao lưu kho khóa.

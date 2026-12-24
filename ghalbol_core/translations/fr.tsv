@@ -73,6 +73,7 @@ change	Changer le mot de passe
 save_status	Enregistrer le statut
 speaker	Haut-parleur
 speaker_off	Haut-parleur désactivé
+call_direct	Direct
 must_save	Enregistrez la sauvegarde avant de continuer.
 enter_password	Saisissez d’abord le mot de passe de l’app pour cette sauvegarde.
 choose_file	Choisissez un fichier de sauvegarde du coffre de clés.

@@ -73,6 +73,7 @@ change	Cambiar contraseña
 save_status	Guardar estado
 speaker	Altavoz
 speaker_off	Altavoz desactivado
+call_direct	Directo
 must_save	Guarda la copia de seguridad antes de continuar.
 enter_password	Primero escribe la contraseña de la app de esta copia.
 choose_file	Elige un archivo de copia del almacén de claves.

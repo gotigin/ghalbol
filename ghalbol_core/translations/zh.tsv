@@ -73,6 +73,7 @@ change	更改密码
 save_status	保存状态
 speaker	扬声器
 speaker_off	关闭扬声器
+call_direct	直连
 must_save	请先保存备份再继续。
 enter_password	请先输入此备份的应用密码。
 choose_file	请选择密钥库备份文件。

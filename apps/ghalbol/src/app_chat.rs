@@ -2,7 +2,6 @@
 use makepad_widgets::*;
 use ghalbol_core::host::{self, RosterEntry};
 use crate::App;
-use crate::call_picture::CallPicture;
 use crate::chat_helpers::*;
 use crate::env_load::*;
 use crate::i18n;
@@ -192,7 +191,7 @@ impl App {
                 }
             }
             "scan" => {
-                match host::start_qr_scan() {
+                match self.start_qr_scan() {
                     Ok(()) => Ok("Point the camera at an invitation QR…".into()),
                     Err(e) => Err(e),
                 }
@@ -301,6 +300,11 @@ impl App {
         let peer = self.open_peer.clone();
         if peer.is_empty() {
             self.show_chat_error(cx, "Select a chat first".into());
+            return;
+        }
+        // The microphone is the call's: a note would also be heard by the other person.
+        if self.call_open {
+            self.show_chat_error(cx, i18n::tr("msg_microphone_unavailable"));
             return;
         }
         match host::voice_note_toggle() {
@@ -589,16 +593,6 @@ impl App {
         let lock_hub = lock.clone();
         let logout = i18n::text(lang, i18n::Key::Logout).to_string();
         let older = i18n::text(lang, i18n::Key::Older).to_string();
-        let accept = i18n::text(lang, i18n::Key::Accept).to_string();
-        let mute = i18n::text(lang, i18n::Key::Mute).to_string();
-        let speaker = i18n::phrase(lang, "speaker");
-        let camera = if self.camera_on {
-            i18n::phrase(lang, "camera_on")
-        } else {
-            i18n::phrase(lang, "camera_off")
-        };
-        let flip_camera = i18n::phrase(lang, "flip_camera").to_string();
-        let end = i18n::text(lang, i18n::Key::EndCall).to_string();
         let scan = i18n::text(lang, i18n::Key::ScanQr).to_string();
         let scan_file = i18n::text(lang, i18n::Key::QrPicture).to_string();
         let chats = i18n::text(lang, i18n::Key::Chats).to_string();
@@ -790,13 +784,6 @@ impl App {
             ui.tab_settings_on.set_text(#(tab_settings_on_l))
             ui.bottom_settings.set_text(#(bottom_settings_l))
             ui.bottom_settings_on.set_text(#(bottom_settings_on_l))
-            // Call screen keeps readable labels (not FA-only).
-            ui.accept_call_button.set_text(#(accept))
-            ui.mute_button.set_text(#(mute))
-            ui.speaker_button.set_text(#(speaker))
-            ui.camera_button.set_text(#(camera))
-            ui.flip_camera_button.set_text(#(flip_camera))
-            ui.end_call_button.set_text(#(end))
             // Room ⋮ menu + peer HubDest rows (composer IconBtn glyphs stay FA).
             ui.menu_call_button.set_text(#(voice_call))
             ui.menu_video_button.set_text(#(video_call))
@@ -1441,6 +1428,7 @@ impl App {
         if wake_call || dirty {
             self.refresh_call_line(cx);
         }
+        self.tick_call(cx);
         if self.ui_locked {
             if self.page == "scan" {
                 self.refresh_qr_preview(cx);
@@ -1485,7 +1473,6 @@ impl App {
             }
             None => {}
         }
-        self.refresh_video(cx);
         self.refresh_qr_preview(cx);
         self.take_qr(cx);
     }
@@ -1520,37 +1507,12 @@ impl App {
         self.refresh_transcript(cx);
     }
 
-    pub(crate) fn refresh_video(&mut self, cx: &mut Cx) {
-        if !self.call_open {
-            return;
+    /// The camera has one user: a video call keeps it.
+    pub(crate) fn start_qr_scan(&self) -> Result<(), String> {
+        if self.call_open && self.call.view.video {
+            return Err(i18n::tr("err_camera"));
         }
-        let show_video = host::call_shows_video();
-        self.ui
-            .widget(cx, ids!(video_row))
-            .set_visible(cx, show_video);
-        // Voice: name and status in the middle. Video: status at the top, over the picture.
-        for id in [ids!(call_peer_block), ids!(call_top_space)] {
-            self.ui.widget(cx, id).set_visible(cx, !show_video);
-        }
-        if !show_video {
-            return;
-        }
-        self.refresh_pictures(cx);
-    }
-
-    /// Draw the newest camera pictures of a call.
-    pub(crate) fn refresh_pictures(&mut self, cx: &mut Cx) {
-        if !self.call_open {
-            return;
-        }
-        let (local, remote) = host::call_pictures();
-        for (id, frame) in [(ids!(local_video), local), (ids!(remote_video), remote)] {
-            if let Some(frame) = frame {
-                if let Some(mut picture) = self.ui.widget(cx, id).borrow_mut::<CallPicture>() {
-                    picture.show(cx, &frame);
-                }
-            }
-        }
+        host::start_qr_scan()
     }
 
     pub(crate) fn end_qr_scan_ui(&mut self) {
@@ -1631,93 +1593,6 @@ impl App {
                     self.show_chat_error(cx, e);
                 }
             }
-        }
-    }
-
-    pub(crate) fn refresh_call_line(&mut self, cx: &mut Cx) {
-        let call = host::call_banner();
-        host::note_call_banner(&call);
-        let calling = !call.is_empty();
-        if let Some(qw) = host::take_delivery_quota_warning() {
-            self.delivery_hint = qw;
-        } else {
-            self.delivery_hint = host::delivery_offline_hint().unwrap_or_default();
-        }
-        // Accept is callee-only. Showing it on an outbound dial made the caller
-        // think the app was asking them to accept their own call.
-        let incoming = host::call_is_incoming_ringing();
-        self.ui
-            .widget(cx, ids!(accept_call_button))
-            .set_visible(cx, calling && incoming);
-        let end_label = if incoming {
-            i18n::phrase(&self.lang, "decline")
-        } else {
-            i18n::text(&self.lang, i18n::Key::EndCall).to_string()
-        };
-        let peer_label = host::call_peer_label();
-        let initial = call_avatar_initial(&peer_label);
-        self.paint_chat_status_line(cx, &call);
-        script_eval!(cx, {
-            ui.end_call_button.set_text(#(end_label))
-            ui.call_peer_name.set_text(#(peer_label))
-            ui.call_initial.set_text(#(initial))
-            ui.call_copy.render()
-        });
-        if calling {
-            if !self.call_open {
-                // A picture stays until the next one: do not show the previous call's.
-                for id in [ids!(local_video), ids!(remote_video)] {
-                    if let Some(mut picture) = self.ui.widget(cx, id).borrow_mut::<CallPicture>() {
-                        picture.clear(cx);
-                    }
-                }
-            }
-            self.refresh_video(cx);
-        }
-        if calling == self.call_open && !needs_call_shell_reconcile(calling, self.call_view_visible)
-        {
-            if calling {
-                self.ui.widget(cx, ids!(call_view)).redraw(cx);
-            }
-            return;
-        }
-        self.call_open = calling;
-        if calling {
-            script_eval!(cx, {
-                ui.identity_view.set_visible(false)
-                ui.hub_view.set_visible(false)
-                ui.sheet_view.set_visible(false)
-                ui.call_view.set_visible(true)
-                ui.call_copy.render()
-            });
-            self.set_screen(cx, "call");
-            self.refresh_video(cx);
-        } else if self.session.is_some() && !self.ui_locked {
-            self.ui
-                .widget(cx, ids!(video_row))
-                .set_visible(cx, false);
-            if self.page.is_empty() {
-                script_eval!(cx, {
-                    ui.call_view.set_visible(false)
-                    ui.sheet_view.set_visible(false)
-                    ui.hub_view.set_visible(true)
-                });
-                self.set_screen(cx, "hub");
-            } else {
-                script_eval!(cx, {
-                    ui.call_view.set_visible(false)
-                    ui.hub_view.set_visible(false)
-                    ui.sheet_view.set_visible(true)
-                    ui.sheet_copy.render()
-                });
-                self.set_screen(cx, "sheet");
-            }
-        } else {
-            script_eval!(cx, {
-                ui.call_view.set_visible(false)
-                ui.identity_view.set_visible(true)
-            });
-            self.set_screen(cx, "identity");
         }
     }
 }

@@ -25,11 +25,7 @@ struct Strip {
     bar_band: f64,
 }
 
-const STRIPS: [Strip; 4] = [
-    Strip {
-        path: &[ids!(call_view), ids!(call_actions)],
-        bar_band: 20.0,
-    },
+const STRIPS: [Strip; 3] = [
     Strip {
         path: &[ids!(hub_view), ids!(chats_pane), ids!(roster_col), ids!(roster_actions)],
         bar_band: 20.0,
@@ -222,8 +218,11 @@ impl App {
         self.ui.widget(cx, ids!(identity_view)).set_visible(cx, screen == "identity");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, screen == "hub");
         self.ui.widget(cx, ids!(sheet_view)).set_visible(cx, screen == "sheet");
-        self.ui.widget(cx, ids!(call_view)).set_visible(cx, screen == "call");
-        self.call_view_visible = screen == "call";
+        // Any other screen opened during a call has the call as a small window over it.
+        if screen != "call" && self.call_open {
+            self.call.small = true;
+        }
+        self.show_call_layer(cx, screen == "call");
         if screen == "hub" {
             self.leave_secret_fields(cx);
             self.set_hub_tab(cx, self.hub_tab);
@@ -374,9 +373,17 @@ impl App {
     /// signalling and the forced first-time backup sheet. UI lock is dismissed as one step
     /// (not a hub history entry). Otherwise: `go_back` + apply. At root, `allow_quit` exits.
     pub(crate) fn navigate_back(&mut self, cx: &mut Cx, allow_quit: bool) -> bool {
-        if self.call_open {
+        // The Back key or gesture; the arrow on the screen goes back at once.
+        if allow_quit && std::mem::take(&mut self.keyboard_up) {
+            Self::close_keyboard(cx);
+            return true;
+        }
+        if self.call_covers_app() {
             match host::call_back_nav() {
-                host::CallBackNav::Block => return true,
+                host::CallBackNav::Block => {
+                    self.shrink_call(cx);
+                    return true;
+                }
                 host::CallBackNav::End => {
                     clear_exit_back_arm();
                     let _ = host::end_call();
@@ -418,6 +425,10 @@ impl App {
             }
         }
         if allow_quit {
+            // Leaving would end the call that is still on in the small window.
+            if self.call_open {
+                return true;
+            }
             match note_exit_back_press(cx) {
                 Ok(true) => {
                     let msg = i18n::phrase(&self.lang, "press_back_again_exit");
@@ -443,7 +454,7 @@ impl App {
 
     /// Mouse forward / Alt+Right / browser-style forward through hub history.
     pub(crate) fn navigate_forward(&mut self, cx: &mut Cx) -> bool {
-        if self.call_open || self.ui_locked || self.needs_backup {
+        if self.call_covers_app() || self.ui_locked || self.needs_backup {
             return false;
         }
         if self.session.is_none() {
@@ -483,6 +494,10 @@ impl App {
         }
         for t in &e.touches {
             if !matches!(t.state, TouchState::Start) || self.strip_touch.is_some() {
+                continue;
+            }
+            // The small call window lies over a strip: the finger is moving the window.
+            if self.call_holds_pointer(cx, t.abs) {
                 continue;
             }
             for (index, strip) in STRIPS.iter().enumerate() {
@@ -577,8 +592,11 @@ impl App {
         };
         match event {
             Event::MouseDown(e) if e.button.is_primary() => {
+                let held = self.call_holds_pointer(cx, e.abs);
                 let mut o = lock_mx(mouse);
-                if e.abs.x < 64.0 {
+                if held {
+                    *o = None;
+                } else if e.abs.x < 64.0 {
                     *o = Some((e.abs, Edge::Back));
                 } else if e.abs.x > width - 64.0 {
                     *o = Some((e.abs, Edge::Forward));
@@ -601,6 +619,9 @@ impl App {
                 for t in &e.touches {
                     match t.state {
                         TouchState::Start => {
+                            if self.call_holds_pointer(cx, t.abs) {
+                                continue;
+                            }
                             if t.abs.x < 64.0 {
                                 *o = Some((t.uid, t.abs, Edge::Back));
                             } else if t.abs.x > width - 64.0 {
@@ -1323,7 +1344,7 @@ impl App {
                         .image(cx, ids!(scan_preview))
                         .load_png_from_data(cx, &png);
                 }
-                let msg = match host::start_qr_scan() {
+                let msg = match self.start_qr_scan() {
                     Ok(()) => i18n::tr("msg_point_camera"),
                     Err(e) => i18n::shown_error(&e),
                 };
@@ -1571,8 +1592,16 @@ impl App {
     pub(crate) fn release_composer_key_focus(&mut self, cx: &mut Cx) {
         let composer = self.ui.text_input(cx, ids!(composer));
         if cx.has_key_focus(composer.area()) {
-            cx.set_key_focus(Area::Empty);
+            Self::close_keyboard(cx);
         }
+    }
+
+    /// Leave whichever field has the cursor and take the soft keyboard down.
+    pub(crate) fn close_keyboard(cx: &mut Cx) {
+        cx.set_key_focus(Area::Empty);
+        // A field on a screen that is hidden in the same step never hears that it lost the
+        // focus, and would leave the keyboard up.
+        cx.hide_text_ime();
     }
 
     /// Status line above the transcript / call chrome.
@@ -1605,7 +1634,6 @@ impl App {
             mod.state.call_line = #(line)
             mod.state.call_line_is_error = #(err_flag)
             ui.chat_log.render()
-            ui.call_copy.render()
         });
     }
 

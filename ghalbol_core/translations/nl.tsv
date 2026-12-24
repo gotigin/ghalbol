@@ -69,6 +69,7 @@ change	Wachtwoord wijzigen
 save_status	Status opslaan
 speaker	Luidspreker
 speaker_off	Luidspreker uit
+call_direct	Direct
 must_save	Sla de back-up op voordat je verdergaat.
 enter_password	Voer eerst het app-wachtwoord voor deze back-up in.
 choose_file	Kies een back-upbestand van de sleutelopslag.

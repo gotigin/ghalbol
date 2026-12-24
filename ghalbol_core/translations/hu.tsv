@@ -73,6 +73,7 @@ change	Jelszó módosítása
 save_status	Állapot mentése
 speaker	Hangszóró
 speaker_off	Hangszóró ki
+call_direct	Közvetlen
 must_save	A folytatás előtt mentse el a biztonsági mentést.
 enter_password	Előbb adja meg ennek a mentésnek az alkalmazásjelszavát.
 choose_file	Válasszon egy kulcstár-mentésfájlt.

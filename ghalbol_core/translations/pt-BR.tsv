@@ -73,6 +73,7 @@ change	Alterar senha
 save_status	Salvar status
 speaker	Alto-falante
 speaker_off	Alto-falante desligado
+call_direct	Direto
 must_save	Salve o backup antes de continuar.
 enter_password	Primeiro digite a senha do app deste backup.
 choose_file	Escolha um arquivo de backup do cofre de chaves.

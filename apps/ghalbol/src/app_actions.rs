@@ -237,7 +237,7 @@ impl MatchEvent for App {
             || self.ui.button(cx, ids!(scan_nav_button)).clicked(actions)
         {
             self.open_page(cx, "scan");
-            let msg = match host::start_qr_scan() {
+            let msg = match self.start_qr_scan() {
                 Ok(()) => i18n::tr("msg_point_camera"),
                 Err(e) => i18n::shown_error(&e),
             };
@@ -286,106 +286,12 @@ impl MatchEvent for App {
             self.open_page(cx, "log");
         }
         if self.ui.button(cx, ids!(video_button)).clicked(actions) {
-            let peer = self.open_peer.clone();
-            if peer.is_empty() {
-                self.show_chat_error(cx, "Select a chat first".into());
-            } else if let Err(e) = host::start_video_call(&peer) {
-                self.show_chat_error(cx, e);
-            } else {
-                self.camera_on = true;
-                // Open call chrome immediately — do not wait for a later poll event.
-                self.refresh_call_line(cx);
-            }
-        }
-        if self.ui.button(cx, ids!(mute_button)).clicked(actions) {
-            let next_muted = !self.mic_muted;
-            match host::set_mic_muted(next_muted) {
-                Ok(()) => {
-                    self.mic_muted = next_muted;
-                    let label = i18n::tr(if self.mic_muted { "unmute" } else { "mute" });
-                    script_eval!(cx, { ui.mute_button.set_text(#(label)) });
-                    let msg = if self.mic_muted {
-                        "Microphone off".into()
-                    } else {
-                        "Microphone on".into()
-                    };
-                    self.show_call_line(cx, msg);
-                }
-                Err(e) => self.show_chat_error(cx, e),
-            }
-        }
-        if self.ui.button(cx, ids!(speaker_button)).clicked(actions) {
-            let on = !self.speaker_on;
-            let label = if on {
-                i18n::phrase(&self.lang, "speaker")
-            } else {
-                i18n::phrase(&self.lang, "speaker_off")
-            };
-            match host::set_speaker(on) {
-                Ok(()) => {
-                    self.speaker_on = on;
-                    let label_ui = label.clone();
-                    script_eval!(cx, { ui.speaker_button.set_text(#(label_ui)) });
-                    self.show_call_line(cx, label);
-                }
-                Err(e) => self.show_chat_error(cx, e),
-            }
-        }
-        if self.ui.button(cx, ids!(camera_button)).clicked(actions) {
-            let on = !self.camera_on;
-            match host::set_call_camera_enabled(on) {
-                Ok(()) => {
-                    self.camera_on = on;
-                    let label = if self.camera_on {
-                        i18n::phrase(&self.lang, "camera_on")
-                    } else {
-                        i18n::phrase(&self.lang, "camera_off")
-                    };
-                    let label_ui = label.clone();
-                    script_eval!(cx, { ui.camera_button.set_text(#(label_ui)) });
-                    self.show_call_line(cx, label);
-                }
-                Err(e) => self.show_chat_error(cx, e),
-            }
-        }
-        if self.ui.button(cx, ids!(flip_camera_button)).clicked(actions) {
-            match host::flip_call_camera() {
-                Ok(()) => {
-                    self.show_call_line(
-                        cx,
-                        i18n::phrase(&self.lang, "flip_camera").to_string(),
-                    );
-                }
-                Err(e) => self.show_chat_error(cx, e),
-            }
+            self.dial(cx, true);
         }
         if self.ui.button(cx, ids!(call_button)).clicked(actions) {
-            let peer = self.open_peer.clone();
-            if peer.is_empty() {
-                self.show_chat_error(cx, "Select a chat first".into());
-            } else if let Err(e) = host::start_voice_call(&peer) {
-                self.show_chat_error(cx, e);
-            } else {
-                self.refresh_call_line(cx);
-            }
+            self.dial(cx, false);
         }
-        if self.ui.button(cx, ids!(accept_call_button)).clicked(actions) {
-            if let Err(e) = host::accept_incoming_call() {
-                self.show_chat_error(cx, e);
-            } else {
-                self.camera_on = true;
-                let label = i18n::phrase(&self.lang, "camera_on");
-                script_eval!(cx, { ui.camera_button.set_text(#(label)) });
-                self.refresh_call_line(cx);
-            }
-        }
-        if self.ui.button(cx, ids!(end_call_button)).clicked(actions) {
-            if let Err(e) = host::end_call() {
-                self.show_chat_error(cx, e);
-            } else {
-                self.refresh_call_line(cx);
-            }
-        }
+        self.handle_call_actions(cx, actions);
         if self.ui.button(cx, ids!(status_available)).clicked(actions) {
             self.apply_status_preset(cx, "Available");
         }
@@ -433,25 +339,11 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(menu_call_button)).clicked(actions) {
             self.set_chat_menu_open(cx, false);
-            let peer = self.open_peer.clone();
-            if peer.is_empty() {
-                self.show_chat_error(cx, "Select a chat first".into());
-            } else if let Err(e) = host::start_voice_call(&peer) {
-                self.show_chat_error(cx, e);
-            } else {
-                self.refresh_call_line(cx);
-            }
+            self.dial(cx, false);
         }
         if self.ui.button(cx, ids!(menu_video_button)).clicked(actions) {
             self.set_chat_menu_open(cx, false);
-            let peer = self.open_peer.clone();
-            if peer.is_empty() {
-                self.show_chat_error(cx, "Select a chat first".into());
-            } else if let Err(e) = host::start_video_call(&peer) {
-                self.show_chat_error(cx, e);
-            } else {
-                self.refresh_call_line(cx);
-            }
+            self.dial(cx, true);
         }
         if self.ui.button(cx, ids!(menu_share_button)).clicked(actions) {
             self.set_chat_menu_open(cx, false);
