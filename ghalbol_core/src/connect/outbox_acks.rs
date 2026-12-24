@@ -493,6 +493,10 @@ pub(crate) async fn flush_pending_call_signals(
                         recipient_public_key_hex: call.recipient_public_key_hex.clone(),
                     });
                 }
+                if call.signal_kind == CallSigKind::Invite {
+                    super::peer_session::ask_still_there(&writers, &call.peer);
+                    session.note_invite_sent(call);
+                }
             }
             Err(e) => {
                 native_log::warn("call", format!("call send failed: {e}"));

@@ -30,7 +30,8 @@ echo "Ghalbol Android UX bridge → $MAKEPAD_ROOT"
 # rtl_cluster_order_layouter: right-to-left text (Arabic, Urdu, Persian, Hebrew…) must not panic in
 # Selectable / TextInput cursor maths (glyph clusters come in visual, descending order).
 # android_stale_show_ime: a keyboard closed with Back must not be raised again by a queued request.
-for name in mouse_back_button android_slug_msdf_first_paint android_back_and_shader_ghalbol_1f60033 android_stale_show_ime rtl_cluster_order_layouter; do
+# text_input_focus_on_tap: a finger that scrolls from a text field must not open the keyboard.
+for name in mouse_back_button android_slug_msdf_first_paint android_back_and_shader_ghalbol_1f60033 android_stale_show_ime rtl_cluster_order_layouter text_input_focus_on_tap; do
   p="$PATCHES/${name}.rs.patch"
   [[ -f "$p" ]] || continue
   if git -C "$MAKEPAD_ROOT" apply --reverse --check "$p" >/dev/null 2>&1; then
@@ -74,6 +75,15 @@ if ! grep -qF 'Ghalbol: Back goes to onBackPressed' "$JAVA"; then
   fi
 else
   echo "  Back key already goes to onBackPressed"
+fi
+
+# The keyboard before Android 11: with "adjust nothing" the system tells nobody that it is there, so it
+# covers the message box and its closing goes unnoticed. "Pan" reports it, and moves nothing here:
+# the field Android sees is the whole surface, which is taller than the room left.
+if ! grep -qF 'Ghalbol: keyboard before Android 11' "$JAVA"; then
+  perl -0pi -e 's{( +)LayoutParams\.SOFT_INPUT_ADJUST_NOTHING\n}{$1// Ghalbol: keyboard before Android 11\n$1(Build.VERSION.SDK_INT < 30 ? LayoutParams.SOFT_INPUT_ADJUST_PAN : LayoutParams.SOFT_INPUT_ADJUST_NOTHING)\n}' "$JAVA"
+  grep -qF 'Ghalbol: keyboard before Android 11' "$JAVA" || { echo "keyboard patch did not apply" >&2; exit 1; }
+  echo "  keyboard before Android 11 is reported"
 fi
 
 # Shader compile screen Java + register

@@ -268,6 +268,15 @@ pub fn rtl_marks(lang: &str, text: String) -> String {
     out
 }
 
+/// Whether what a person wrote starts right to left: its first letter decides.
+pub fn reads_right_to_left(text: &str) -> bool {
+    let first = text.chars().find(|c| *c == RLM || c.is_alphabetic());
+    first.is_some_and(|c| {
+        let hebrew_to_arabic = matches!(c, '\u{0590}'..='\u{08FF}' | '\u{FB1D}'..='\u{FDFF}' | '\u{FE70}'..='\u{FEFF}');
+        c == RLM || hebrew_to_arabic || matches!(c, '\u{10800}'..='\u{10FFF}' | '\u{1E800}'..='\u{1EFFF}')
+    })
+}
+
 fn strip_rlm(text: &str) -> String {
     text.chars().filter(|c| *c != RLM).collect()
 }

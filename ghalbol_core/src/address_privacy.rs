@@ -128,10 +128,13 @@ mod tests {
         let (to, from) = (expect(friend), expect(ours));
         tokio::join!(
             start_session_io(
-                Arc::clone(&registry), session, id, tx.clone(), to.clone(), we_dial, direct, ar, aw,
+                Arc::clone(&registry), session, id, tx.clone(), to.clone(), we_dial, direct, None, ar,
+                aw,
             ),
             // The other device runs in the same process; `false` keeps our rules out of its side.
-            start_session_io(theirs, their_session, their_id, tx, from, !we_dial, false, br, bw),
+            start_session_io(
+                theirs, their_session, their_id, tx, from, !we_dial, false, None, br, bw,
+            ),
         );
         let kept = registry.has_session(&to);
         assert_eq!(!registry.direct_peers().is_empty(), kept && direct);

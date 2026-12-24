@@ -946,6 +946,7 @@ impl App {
             self.leave_messages(cx);
         }
         let pk = canonical_peer_key(&pk);
+        self.change_draft(cx, &pk);
         self.open_peer = pk.clone();
         if pk.is_empty() {
             host::set_open_room(None);
@@ -993,11 +994,23 @@ impl App {
         }
     }
 
+    /// Text that was typed for one contact must not be sent to the next: it waits in its own chat.
+    fn change_draft(&mut self, cx: &mut Cx, to: &str) {
+        let composer = self.ui.text_input(cx, ids!(composer));
+        let typed = composer.text();
+        if !self.open_peer.is_empty() && !typed.trim().is_empty() {
+            self.drafts.insert(self.open_peer.clone(), typed);
+        }
+        self.composer = self.drafts.remove(to).unwrap_or_default();
+        composer.set_text(cx, &self.composer);
+    }
+
     /// Leave the open room entirely (block, remove): native leave drain via
     /// `set_open_room(None)`, hub state cleared so the poll does not reopen it.
     pub(crate) fn close_open_room(&mut self, cx: &mut Cx) {
-        self.open_peer.clear();
         self.leave_messages(cx);
+        self.change_draft(cx, "");
+        self.open_peer.clear();
         host::set_open_room(None);
         self.narrow_show_room = false;
         self.chat_lines_peer.clear();
@@ -1099,9 +1112,7 @@ impl App {
             String::new()
         };
         self.has_more = page.has_more;
-        self.ui
-            .widget(cx, ids!(older_button))
-            .set_visible(cx, self.has_more);
+        self.show_chat_rows(cx);
         self.chat_lines_peer = self.open_peer.clone();
         self.chat_lines_len = page.lines.len();
         let peer_title =
@@ -1210,9 +1221,11 @@ impl App {
             } else {
                 body
             };
+            let words_from = if i18n::reads_right_to_left(&body) { 1.0 } else { 0.0 };
             script_eval!(cx, {
                 mod.state.lines.push({
                     body: #(body)
+                    words_from: #(words_from)
                     detail: #(detail)
                     caption: #(caption)
                     tick: #(tick)
@@ -1371,6 +1384,15 @@ impl App {
     pub(crate) fn apply_shell_widths(&mut self, cx: &mut Cx, window_w: f64) {
         self.window_w = window_w;
         self.apply_shell_layout(cx);
+    }
+
+    /// The rows a chat gives up while the keyboard leaves little room.
+    pub(crate) fn show_chat_rows(&mut self, cx: &mut Cx) {
+        let roomy = !self.cramped;
+        self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, roomy);
+        self.ui
+            .widget(cx, ids!(older_button))
+            .set_visible(cx, roomy && self.has_more);
     }
 
     pub(crate) fn submit_send(&mut self, cx: &mut Cx) {

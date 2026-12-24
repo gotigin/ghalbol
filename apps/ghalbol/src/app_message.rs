@@ -3,6 +3,7 @@
 use std::collections::HashSet;
 
 use ghalbol_core::host::{self, ChatLine, Quote};
+use makepad_widgets::makepad_draw::text::selection::Cursor;
 use makepad_widgets::makepad_platform::event::TouchState;
 use makepad_widgets::*;
 
@@ -329,6 +330,7 @@ impl App {
             });
         }
         script_eval!(cx, { ui.message_choices.render() });
+        self.ui.view(cx, ids!(message_menu)).set_scroll_pos(cx, dvec2(0.0, 0.0));
     }
 
     /// False when no options were open.
@@ -424,7 +426,10 @@ impl App {
     }
 
     fn fill_composer(&mut self, cx: &mut Cx, text: String) {
-        self.ui.text_input(cx, ids!(composer)).set_text(cx, &text);
+        let composer = self.ui.text_input(cx, ids!(composer));
+        composer.set_text(cx, &text);
+        let end = Cursor { index: text.len(), prefer_next_row: false };
+        composer.set_cursor(cx, end, false);
         self.composer = text;
     }
 
@@ -522,7 +527,7 @@ impl App {
             inner
                 .children
                 .get(child_of_row(&self.chat_rows, row))
-                .is_some_and(|(_, child)| child.view(cx, part).area().rect(cx).contains(at))
+                .is_some_and(|(_, child)| child.widget(cx, part).area().rect(cx).contains(at))
         })
     }
 
