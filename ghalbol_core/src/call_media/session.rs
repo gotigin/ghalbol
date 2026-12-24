@@ -17,7 +17,9 @@ use std::time::Duration;
 
 use tokio::sync::mpsc;
 
-use super::{FRAME_SAMPLES, MediaEngine};
+use super::{FRAME_SAMPLES, MediaEngine, log_audio_info};
+
+const REPORT_PERIOD: Duration = Duration::from_secs(10);
 
 /// Channels handed back by an [`AudioBackend`] when capture/playback start.
 pub struct AudioStreams {
@@ -74,6 +76,8 @@ pub async fn run_media_session(
     controls: MediaControls,
 ) {
     let mut stop_poll = tokio::time::interval(Duration::from_millis(100));
+    let mut report = tokio::time::interval(REPORT_PERIOD);
+    report.reset();
     let mut out = Vec::with_capacity(FRAME_SAMPLES);
     let silence = vec![0i16; FRAME_SAMPLES];
     let mut aec = super::aec::CallAec::new();
@@ -130,9 +134,11 @@ pub async fn run_media_session(
                 aec.observe_playout(&out);
                 let _ = audio.playout_tx.try_send(out.clone());
             }
+            _ = report.tick() => log_audio_info(engine.receive_report()),
             _ = stop_poll.tick() => {}
         }
     }
+    log_audio_info(engine.receive_report());
     engine.reset_receive_state();
     // Drop our sender so we never block teardown waiting on `closed()` while we
     // still hold this `Sender` handle.

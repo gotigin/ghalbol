@@ -438,15 +438,17 @@ async fn receive(
                 }
                 if stats_at.elapsed() >= STATS_PERIOD {
                     stats_at = Instant::now();
-                    let p = conn.stats().path;
+                    let stats = conn.stats();
+                    let p = stats.path;
                     native_log::info(
                         "call_direct",
                         format!(
-                            "path call_id={} rtt_ms={} sent={} lost={} cwnd={}",
+                            "path call_id={} rtt_ms={} sent={} lost={} received={} cwnd={}",
                             hooks.call_id,
                             p.rtt.as_millis(),
                             p.sent_packets,
                             p.lost_packets,
+                            stats.udp_rx.datagrams,
                             p.cwnd
                         ),
                     );

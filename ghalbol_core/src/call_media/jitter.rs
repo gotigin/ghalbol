@@ -80,6 +80,22 @@ impl VoiceReceiver {
         }
     }
 
+    /// How the voice stream has arrived and played since the start, for the log.
+    pub fn report(&self) -> String {
+        let stats = self.neteq.lifetime_statistics();
+        let per_ms = u64::from(SAMPLE_RATE_HZ) / 1000;
+        format!(
+            "voice in: {} frames, {} missing, {} came twice, buffer_ms={} concealed_ms={} concealed_times={} breaks={}",
+            self.seen.frames,
+            self.seen.missing(),
+            self.seen.repeats,
+            self.neteq.operations_and_state().current_buffer_size_ms,
+            stats.concealed_samples / per_ms,
+            stats.concealment_events,
+            stats.interruption_count,
+        )
+    }
+
     pub fn clear(&mut self) {
         self.neteq.flush_buffers();
         self.seen = SeenWindow::default();
@@ -92,17 +108,46 @@ impl VoiceReceiver {
     }
 }
 
-/// Which of the latest 128 sequence numbers have arrived.
+/// Which of the latest 128 sequence numbers have arrived, and counts over the whole stream.
 #[derive(Default)]
 struct SeenWindow {
     newest: Option<u64>,
     /// Bit `n` stands for `newest - n`.
     bits: u128,
+    oldest: u64,
+    /// Different sequence numbers that arrived.
+    frames: u64,
+    /// Arrivals of a number that was already there.
+    repeats: u64,
 }
 
 impl SeenWindow {
     /// False when `seq` arrived before, or is too old to tell.
     fn insert(&mut self, seq: u64) -> bool {
+        let new = self.mark(seq);
+        if new {
+            self.oldest = if self.frames == 0 {
+                seq
+            } else {
+                self.oldest.min(seq)
+            };
+            self.frames += 1;
+        } else {
+            self.repeats += 1;
+        }
+        new
+    }
+
+    /// Numbers between the oldest and the newest that never arrived.
+    fn missing(&self) -> u64 {
+        self.newest.map_or(0, |newest| {
+            (newest - self.oldest)
+                .saturating_add(1)
+                .saturating_sub(self.frames)
+        })
+    }
+
+    fn mark(&mut self, seq: u64) -> bool {
         let Some(newest) = self.newest else {
             self.newest = Some(seq);
             self.bits = 1;
@@ -318,6 +363,16 @@ mod tests {
         }
         rig.steady(3_000_000_000, 60);
         assert!(rig.tick());
+    }
+
+    #[test]
+    fn seen_window_counts_missing_and_repeated_numbers() {
+        let mut seen = SeenWindow::default();
+        assert_eq!(seen.missing(), 0);
+        for seq in [11, 10, 11, 14, 13, 14] {
+            seen.insert(seq);
+        }
+        assert_eq!((seen.frames, seen.repeats, seen.missing()), (4, 2, 1));
     }
 
     #[test]

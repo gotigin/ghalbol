@@ -202,6 +202,11 @@ impl MediaEngine {
         self.tx_seq = v;
     }
 
+    /// How the peer's voice has arrived and played so far, for the log.
+    pub fn receive_report(&self) -> String {
+        self.receiver.report()
+    }
+
     /// Teardown: drop jitter state so codec payloads are not retained after stop.
     pub fn reset_receive_state(&mut self) {
         self.receiver.clear();
