@@ -259,6 +259,7 @@ msg_password_changed	Fjalëkalimi u ndryshua. Eksporto një kopje rezervë të r
 msg_enter_current_and_new	Shkruaj fjalëkalimin aktual dhe një fjalëkalim të ri.
 msg_passwords_do_not_match	Fjalëkalimi i ri dhe konfirmimi nuk përputhen.
 msg_choose_different_password	Zgjidh një fjalëkalim tjetër.
+msg_password_advice	Përdorni të paktën 8 shenja. Disa fjalë pa lidhje mes tyre mbahen mend lehtë dhe gjenden vështirë.
 msg_still_changing_password	Ende po ndryshohet fjalëkalimi…
 msg_unlock_to_send	Zhblloko për të dërguar mesazhe.
 msg_unlock_app_to_send	Zhblloko aplikacionin për të dërguar mesazhe.
@@ -400,3 +401,5 @@ delete_for_me	Fshi për mua
 delete_for_everyone	Fshi për të gjithë
 msg_preview_deleted	Ky mesazh u fshi
 saved_not_encrypted	Kopja e ruajtur nuk është e enkriptuar.
+hide_address	Fshih adresën time
+hide_address_warning	Kjo çaktivizon thirrjet e drejtpërdrejta (p2p). Thirrjet kalojnë përmes serverit tonë, prandaj mund të jenë më të ngadalta. Ato mbeten të enkriptuara.

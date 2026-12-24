@@ -259,6 +259,7 @@ msg_password_changed	A ti yí ọ̀rọ̀ ìgbaniwọlé padà. Gbé àfẹ̀yì
 msg_enter_current_and_new	Tẹ ọ̀rọ̀ ìgbaniwọlé lọ́wọ́lọ́wọ́ àti tuntun kan.
 msg_passwords_do_not_match	Ọ̀rọ̀ ìgbaniwọlé tuntun àti ìjẹ́rìí kò bára mu.
 msg_choose_different_password	Yan ọ̀rọ̀ ìgbaniwọlé mìíràn.
+msg_password_advice	Lo ó kéré tán àmì 8. Àwọn ọ̀rọ̀ díẹ̀ tí kò tan mọ́ra rọrùn láti rántí, ó sì ṣòro láti méfò.
 msg_still_changing_password	Ó ṣì ń yí ọ̀rọ̀ ìgbaniwọlé padà…
 msg_unlock_to_send	Ṣí sílẹ̀ láti fi àtẹ̀jíṣẹ́ ránṣẹ́.
 msg_unlock_app_to_send	Ṣí áàpù sílẹ̀ láti fi àtẹ̀jíṣẹ́ ránṣẹ́.
@@ -400,3 +401,5 @@ delete_for_me	Pa á rẹ́ fún mi
 delete_for_everyone	Pa á rẹ́ fún gbogbo ènìyàn
 msg_preview_deleted	A ti pa àtẹ̀jíṣẹ́ yìí rẹ́
 saved_not_encrypted	Ẹ̀dà tí a fi pamọ́ kò ní ìfipamọ́ aláṣìírí.
+hide_address	Fi àdírẹ́sì mi pamọ́
+hide_address_warning	Èyí ń pa àwọn ìpè tààrà (p2p). Àwọn ìpè ń gba orí sáfà wa kọjá, nítorí náà wọ́n lè lọ́ra. Wọ́n ṣì wà ní ìpàrokò.

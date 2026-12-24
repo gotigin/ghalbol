@@ -241,6 +241,7 @@ msg_password_changed	Pasfhocal athraithe. Easpórtáil cúltaca nua. Úsáideann
 msg_enter_current_and_new	Cuir isteach an pasfhocal reatha agus pasfhocal nua.
 msg_passwords_do_not_match	Ní hionann an pasfhocal nua agus an deimhniú.
 msg_choose_different_password	Roghnaigh pasfhocal eile.
+msg_password_advice	Úsáid 8 gcarachtar ar a laghad. Is furasta cúpla focal nach bhfuil baint acu lena chéile a mheabhrú agus is deacair iad a thomhas.
 msg_still_changing_password	Pasfhocal fós á athrú…
 msg_unlock_to_send	Díghlasáil chun teachtaireachtaí a sheoladh.
 msg_unlock_app_to_send	Díghlasáil an aip chun teachtaireachtaí a sheoladh.
@@ -378,3 +379,5 @@ delete_for_me	Scrios domsa
 delete_for_everyone	Scrios do chách
 msg_preview_deleted	Scriosadh an teachtaireacht seo
 saved_not_encrypted	Níl an chóip shábháilte criptithe.
+hide_address	Folaigh mo sheoladh
+hide_address_warning	Múchann sé seo glaonna díreacha (p2p). Téann glaonna tríd ár bhfreastalaí, mar sin d'fhéadfadh siad a bheith níos moille. Fanann siad criptithe.

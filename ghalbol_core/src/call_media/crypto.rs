@@ -12,6 +12,7 @@ use aes_gcm::aead::{Aead, KeyInit};
 use aes_gcm::{Aes256Gcm, Key, Nonce};
 
 use super::MediaFrame;
+use std::sync::{Arc, OnceLock};
 
 /// Opus 20 ms packet upper bound (~1500; [`NullCodec`] test passthrough is 1920).
 pub const MAX_AUDIO_CODEC_BYTES: usize = 1920;
@@ -26,8 +27,57 @@ const MIN_MEDIA_PLAINTEXT: usize = 5;
 /// Minimum on-wire bytes: header + tag + minimum plaintext header.
 const MIN_MEDIA_WIRE_LEN: usize = 9 + MEDIA_GCM_TAG_LEN + MIN_MEDIA_PLAINTEXT;
 
+/// First counter for a new sender. A call's key stays the same when its camera or microphone
+/// session starts again, so the counter goes on from the clock instead of from 0 and no nonce comes
+/// twice. A millisecond leaves room for 4 million packets.
+pub fn first_counter() -> u64 {
+    use std::sync::{Mutex, PoisonError};
+    static LAST: Mutex<u64> = Mutex::new(0);
+    let now_ms = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_millis() as u64);
+    let mut last = LAST.lock().unwrap_or_else(PoisonError::into_inner);
+    *last = counter_after(*last, now_ms);
+    *last
+}
+
+/// Always ahead of every earlier sender, also if the clock stands still or was set back. A clock
+/// far in the future still leaves half of the range.
+fn counter_after(last: u64, now_ms: u64) -> u64 {
+    ((now_ms << 22) & (u64::MAX >> 1)).max(last + (1 << 32))
+}
+
+/// The key of one call's sound or picture. The media engines start when we dial, but the peer's part
+/// of the key comes with the handshake. Until the key is set, nothing can be sealed or opened.
+#[derive(Clone, Default)]
+pub struct CallKey(Arc<OnceLock<Aes256Gcm>>);
+
+impl CallKey {
+    /// The first key stays for the whole call.
+    pub fn set(&self, key: &[u8; 32]) {
+        let _ = self.0.set(Aes256Gcm::new(Key::<Aes256Gcm>::from_slice(key)));
+    }
+
+    /// No engine holds this key any more.
+    pub(crate) fn is_unused(&self) -> bool {
+        Arc::strong_count(&self.0) == 1
+    }
+
+    fn cipher(&self) -> Result<&Aes256Gcm, String> {
+        self.0.get().ok_or_else(|| "call key not ready".to_string())
+    }
+}
+
+impl From<&[u8; 32]> for CallKey {
+    fn from(key: &[u8; 32]) -> Self {
+        let call_key = Self::default();
+        call_key.set(key);
+        call_key
+    }
+}
+
 pub struct MediaCrypto {
-    cipher: Aes256Gcm,
+    key: CallKey,
     /// 0 when local identity sorts lower than peer, else 1 — opposite on each side.
     dir: u8,
     max_wire: usize,
@@ -35,9 +85,9 @@ pub struct MediaCrypto {
 }
 
 impl MediaCrypto {
-    pub fn new(frame_key: &[u8; 32], local_is_a: bool) -> Self {
+    pub fn new(key: impl Into<CallKey>, local_is_a: bool) -> Self {
         Self::with_limits(
-            frame_key,
+            key,
             local_is_a,
             MAX_AUDIO_MEDIA_WIRE,
             MAX_AUDIO_MEDIA_PLAINTEXT,
@@ -46,14 +96,13 @@ impl MediaCrypto {
 
     /// Video chunks carry far larger plaintext than Opus; use limits from `call_video::packet`.
     pub fn with_limits(
-        frame_key: &[u8; 32],
+        key: impl Into<CallKey>,
         local_is_a: bool,
         max_wire: usize,
         max_plaintext: usize,
     ) -> Self {
-        let cipher = Aes256Gcm::new(Key::<Aes256Gcm>::from_slice(frame_key));
         Self {
-            cipher,
+            key: key.into(),
             dir: if local_is_a { 0 } else { 1 },
             max_wire: max_wire.max(64),
             max_plaintext: max_plaintext.max(5),
@@ -79,7 +128,8 @@ impl MediaCrypto {
 
         let nonce = Self::nonce(self.dir, frame.seq);
         let ct = self
-            .cipher
+            .key
+            .cipher()?
             .encrypt(Nonce::from_slice(&nonce), pt.as_ref())
             .map_err(|_| "media seal failed".to_string())?;
 
@@ -118,7 +168,8 @@ impl MediaCrypto {
         }
         let nonce = Self::nonce(dir, counter);
         let pt = self
-            .cipher
+            .key
+            .cipher()?
             .decrypt(Nonce::from_slice(&nonce), &wire[9..])
             .map_err(|_| "media open failed".to_string())?;
         if pt.len() < 5 || pt.len() > self.max_plaintext {
@@ -143,6 +194,28 @@ impl MediaCrypto {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_new_sender_never_repeats_a_counter() {
+        let a = first_counter();
+        let b = first_counter();
+        // Years of packets fit between two senders, and between a sender and the end.
+        assert!(b >= a + (1 << 32));
+        assert!(b < u64::MAX / 2);
+    }
+
+    #[test]
+    fn counters_rise_whatever_the_clock_does() {
+        const NOW: u64 = 1_800_000_000_000;
+        let clocks = [NOW, NOW, NOW, NOW + 1, NOW - 86_400_000, 0, u64::MAX >> 22, u64::MAX, NOW];
+        let mut last = 0;
+        for now_ms in clocks {
+            let next = counter_after(last, now_ms);
+            assert!(next >= last + (1 << 32), "clock {now_ms}");
+            last = next;
+        }
+        assert!(last < u64::MAX - (1 << 62));
+    }
 
     #[test]
     fn open_rejects_oversized_wire_before_decrypt() {
@@ -175,6 +248,24 @@ mod tests {
         let opened = b.open(&wire).unwrap();
         assert_eq!(opened.seq, 7);
         assert_eq!(opened.payload, b"pcm");
+    }
+
+    #[test]
+    fn nothing_is_sealed_before_the_key_is_set() {
+        let key = CallKey::default();
+        let a = MediaCrypto::new(key.clone(), true);
+        let b = MediaCrypto::new(&[3u8; 32], false);
+        let frame = MediaFrame {
+            seq: 7,
+            ts: 42,
+            flags: 0,
+            payload: b"pcm".to_vec(),
+        };
+        assert!(a.seal(&frame).is_err());
+        key.set(&[3u8; 32]);
+        assert_eq!(b.open(&a.seal(&frame).unwrap()).unwrap(), frame);
+        key.set(&[4u8; 32]);
+        assert!(b.open(&a.seal(&frame).unwrap()).is_ok());
     }
 
     #[test]

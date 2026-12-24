@@ -259,6 +259,7 @@ msg_password_changed	Voaova ny teny miafina. Avoahy tahiry vaovao. Mbola mampias
 msg_enter_current_and_new	Ampidiro ny teny miafina ankehitriny sy teny miafina vaovao.
 msg_passwords_do_not_match	Tsy mitovy ny teny miafina vaovao sy ny fanamafisana.
 msg_choose_different_password	Misafidiana teny miafina hafa.
+msg_password_advice	Mampiasà litera 8 farafahakeliny. Mora tadidina ary sarotra vinavinaina ny teny vitsivitsy tsy misy ifandraisany.
 msg_still_changing_password	Mbola manova ny teny miafina…
 msg_unlock_to_send	Sokafy raha handefa hafatra.
 msg_unlock_app_to_send	Sokafy ny app raha handefa hafatra.
@@ -400,3 +401,5 @@ delete_for_me	Fafao ho ahy
 delete_for_everyone	Fafao ho an'ny rehetra
 msg_preview_deleted	Voafafa ity hafatra ity
 saved_not_encrypted	Tsy voafehy miafina ny dika voatahiry.
+hide_address	Afeno ny adiresiko
+hide_address_warning	Mamono ny antso mivantana (p2p) ity. Mandalo amin'ny mpizaranay ny antso, ka mety ho miadana kokoa. Mijanona ho voafehy miafina izy ireo.

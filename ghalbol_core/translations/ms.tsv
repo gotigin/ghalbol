@@ -241,6 +241,7 @@ msg_password_changed	Kata laluan ditukar. Eksport sandaran baharu. Sandaran lama
 msg_enter_current_and_new	Masukkan kata laluan semasa dan kata laluan baharu.
 msg_passwords_do_not_match	Kata laluan baharu dan pengesahan tidak sepadan.
 msg_choose_different_password	Pilih kata laluan yang lain.
+msg_password_advice	Gunakan sekurang-kurangnya 8 aksara. Beberapa perkataan yang tidak berkaitan mudah diingat dan sukar diteka.
 msg_still_changing_password	Masih menukar kata laluan…
 msg_unlock_to_send	Buka kunci untuk menghantar mesej.
 msg_unlock_app_to_send	Buka kunci apl untuk menghantar mesej.
@@ -378,3 +379,5 @@ delete_for_me	Padam untuk saya
 delete_for_everyone	Padam untuk semua
 msg_preview_deleted	Mesej ini telah dipadamkan
 saved_not_encrypted	Salinan yang disimpan tidak disulitkan.
+hide_address	Sembunyikan alamat saya
+hide_address_warning	Ini mematikan panggilan terus (p2p). Panggilan melalui pelayan kami, jadi mungkin lebih perlahan. Panggilan kekal disulitkan.

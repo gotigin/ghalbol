@@ -241,6 +241,7 @@ msg_password_changed	Пароль змінено. Експортуйте нов�
 msg_enter_current_and_new	Введіть поточний і новий пароль.
 msg_passwords_do_not_match	Новий пароль і підтвердження не збігаються.
 msg_choose_different_password	Виберіть інший пароль.
+msg_password_advice	Використовуйте щонайменше 8 символів. Кілька не пов’язаних між собою слів легко запам’ятати й важко вгадати.
 msg_still_changing_password	Пароль ще змінюється…
 msg_unlock_to_send	Розблокуйте, щоб надсилати повідомлення.
 msg_unlock_app_to_send	Розблокуйте застосунок, щоб надсилати повідомлення.
@@ -378,3 +379,5 @@ delete_for_me	Видалити в мене
 delete_for_everyone	Видалити в усіх
 msg_preview_deleted	Це повідомлення видалено
 saved_not_encrypted	Збережена копія не зашифрована.
+hide_address	Приховати мою адресу
+hide_address_warning	Це вимикає прямі (p2p) дзвінки. Дзвінки йдуть через наш сервер, тому можуть бути повільнішими. Вони залишаються зашифрованими.

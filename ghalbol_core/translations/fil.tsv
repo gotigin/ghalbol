@@ -241,6 +241,7 @@ msg_password_changed	Napalitan ang password. Mag-export ng bagong backup. Ginaga
 msg_enter_current_and_new	Ilagay ang kasalukuyang password at ang bagong password.
 msg_passwords_do_not_match	Hindi magkatugma ang bagong password at ang kumpirmasyon.
 msg_choose_different_password	Pumili ng ibang password.
+msg_password_advice	Gumamit ng hindi bababa sa 8 character. Madaling tandaan at mahirap hulaan ang ilang salitang walang kaugnayan sa isa’t isa.
 msg_still_changing_password	Pinapalitan pa ang password…
 msg_unlock_to_send	Mag-unlock para makapagpadala ng mensahe.
 msg_unlock_app_to_send	I-unlock ang app para makapagpadala ng mensahe.
@@ -378,3 +379,5 @@ delete_for_me	Burahin para sa akin
 delete_for_everyone	Burahin para sa lahat
 msg_preview_deleted	Binura ang mensaheng ito
 saved_not_encrypted	Hindi naka-encrypt ang na-save na kopya.
+hide_address	Itago ang address ko
+hide_address_warning	Pinapatay nito ang mga direktang (p2p) tawag. Dumadaan ang mga tawag sa server namin, kaya maaaring mas mabagal. Naka-encrypt pa rin ang mga ito.

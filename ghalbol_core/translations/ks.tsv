@@ -241,6 +241,7 @@ msg_password_changed	پاس ورڈ گوو تبدیل۔ نوٚو بیک اپ ای
 msg_enter_current_and_new	موجودٕ پاس ورڈ تہٕ اکھ نوٚو پاس ورڈ لیٚکھِو۔
 msg_passwords_do_not_match	نوٚو پاس ورڈ تہٕ تصدیق چھِ نہٕ میلان۔
 msg_choose_different_password	بیٚیہِ کانٛہہ پاس ورڈ ژٲرِو۔
+msg_password_advice	کم از کم 8 اَچھر ورتٲوِو۔ کینٛہہ بے تعلق لفظ چھِ یاد تھاوٕنۍ آسان تہٕ اندازٕ لگاوُن مُشکِل۔
 msg_still_changing_password	وُنی چھُ پاس ورڈ بدلاونہٕ یِوان…
 msg_unlock_to_send	پیغام سوزنہٕ خٲطرٕ ان لاک کٔرِو۔
 msg_unlock_app_to_send	پیغام سوزنہٕ خٲطرٕ ایپ ان لاک کٔرِو۔
@@ -378,3 +379,5 @@ delete_for_me	میانہِ خٲطرٕ ڈیلیٹ کٔرِو
 delete_for_everyone	سارِنی خٲطرٕ ڈیلیٹ کٔرِو
 msg_preview_deleted	یہِ پیغام آو ڈیلیٹ کرنہٕ
 saved_not_encrypted	محفوظ کٔرمٕژ کاپی چھَنہٕ اِنکرِپٹ۔
+hide_address	میٚون پَتہٕ چھُپٲوِو
+hide_address_warning	یہِ چھُ براہِ راست (p2p) کال بند کران۔ کال چھِ سٲنِس سَروَرَس مَنٛزۍ گژھان، تَوَے ہیٚکن سُست ٲسِتھ۔ تِم چھِ اِنکرپٹڈ روزان۔

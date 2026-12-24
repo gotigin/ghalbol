@@ -241,6 +241,7 @@ msg_password_changed	Parol üýtgedildi. Täze ätiýaçlyk nusga eksport ediň.
 msg_enter_current_and_new	Häzirki we täze paroly giriziň.
 msg_passwords_do_not_match	Täze parol bilen tassyklama gabat gelmeýär.
 msg_choose_different_password	Başga parol saýlaň.
+msg_password_advice	Azyndan 8 nyşan ulanyň. Birnäçe baglanyşyksyz sözi ýatda saklamak aňsat, tapmak kyn.
 msg_still_changing_password	Parol heniz üýtgedilýär…
 msg_unlock_to_send	Habar ibermek üçin gulpy açyň.
 msg_unlock_app_to_send	Habar ibermek üçin programmanyň gulpuny açyň.
@@ -378,3 +379,5 @@ delete_for_me	Mende poz
 delete_for_everyone	Hemmelerde poz
 msg_preview_deleted	Bu habar pozuldy
 saved_not_encrypted	Saklanan nusga şifrlenmedik.
+hide_address	Salgymy gizle
+hide_address_warning	Bu göni (p2p) jaňlary öçürýär. Jaňlar serwerimiziň üsti bilen geçýär, şonuň üçin haýalrak bolup biler. Olar şifrlenen bolup galýar.

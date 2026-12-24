@@ -413,6 +413,7 @@ fn apply_inbound_availability_status(ns: &str, ev: &Value) -> bool {
                 is_known: false,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         );
     }
@@ -549,6 +550,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
                     is_known: false,
                     is_blocked: false,
                     chat_room_exit_at_ms: None,
+                    hide_address: false,
                 },
             );
         }
@@ -743,6 +745,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
                     is_known: false,
                     is_blocked: false,
                     chat_room_exit_at_ms: None,
+                    hide_address: false,
                 },
             );
         }
@@ -912,6 +915,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
                     is_known: false,
                     is_blocked: false,
                     chat_room_exit_at_ms: None,
+                    hide_address: false,
                 },
             );
         }
@@ -1413,6 +1417,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         );
         append_if_new(
@@ -1480,6 +1485,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         );
         let line = StoredChatLine {
@@ -1544,6 +1550,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         );
         append_if_new(
@@ -1687,6 +1694,7 @@ mod tests {
                 is_known: true,
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
+                hide_address: false,
             },
         );
         append_if_new(

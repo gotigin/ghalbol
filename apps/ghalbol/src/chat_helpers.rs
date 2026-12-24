@@ -610,6 +610,7 @@ mod bubble_tests {
             availability: String::new(),
             is_known: true,
             is_blocked: false,
+            hide_address: false,
         };
         assert!(super::roster_matches(&row, "bob"));
         assert!(super::roster_matches(&row, "AABB"));

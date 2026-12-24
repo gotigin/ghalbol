@@ -389,40 +389,6 @@ pub fn sync_published_listen_addrs(addrs: &[Multiaddr]) {
     rebuild_coord_endpoints_from_listen(addrs);
 }
 
-pub(super) fn dial_addr_to_endpoints(addr: &DmDialAddr) -> Vec<CoordEndpoint> {
-    if !is_coord_publishable_host(addr.host.trim()) {
-        return Vec::new();
-    }
-    vec![CoordEndpoint {
-        scheme: "tcp".into(),
-        host: addr.host.clone(),
-        port: addr.port,
-    }]
-}
-
-/// Legacy DM poll listen hook — merges one addr then rebuilds if the set changed.
-pub fn on_listen_dm_addr(addr: &DmDialAddr) {
-    let eps = dial_addr_to_endpoints(addr);
-    if eps.is_empty() {
-        return;
-    }
-    let g = coord_globals();
-    let Ok(mut v) = g.endpoints.lock() else {
-        return;
-    };
-    let before = v.len();
-    for ep in eps {
-        let key = endpoint_key(&ep);
-        if v.iter().any(|e| endpoint_key(e) == key) {
-            continue;
-        }
-        v.push(ep);
-    }
-    if v.len() > before {
-        // Endpoint set changed — bypass register throttle (TRANSPORT.md).
-        spawn_register_presence_inner(true);
-    }
-}
 /// Match coord server upsert truncate — ignore pathological lookup rows.
 const MAX_COORD_LOOKUP_TCP_ENDPOINTS: usize = 8;
 const MAX_COORD_ENDPOINT_HOST_CHARS: usize = 253;
@@ -497,7 +463,7 @@ pub(super) fn try_register_on_server(
     let client = client_for(base)?;
     client.register(ident, endpoints, ipv4.as_deref(), ipv6.as_deref())?;
     client
-        .lookup(&wire)
+        .lookup(ident, &wire)
         .map_err(|e| format!("register HTTP ok but GET /v1/peers failed: {e}"))?;
     Ok(())
 }

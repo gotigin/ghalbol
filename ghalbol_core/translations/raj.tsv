@@ -259,6 +259,7 @@ msg_password_changed	पासवर्ड बदलग्यो। नयो �
 msg_enter_current_and_new	अबार रो पासवर्ड अर नयो पासवर्ड भरो।
 msg_passwords_do_not_match	नयो पासवर्ड अर पक्को करियोड़ो पासवर्ड मेळ कोनी खावै।
 msg_choose_different_password	कोई दूजो पासवर्ड चुणो।
+msg_password_advice	कम सूं कम 8 आखर राखो। कीं बेमेळ सबद याद राखणा सोरा अर अंदाजो लगावणो दोरो हुवै।
 msg_still_changing_password	हाल पासवर्ड बदल रियो है…
 msg_unlock_to_send	संदेसा भेजबा सारू ताळो खोलो।
 msg_unlock_app_to_send	संदेसा भेजबा सारू ऐप रो ताळो खोलो।
@@ -400,3 +401,5 @@ delete_for_me	म्हारै खातर मिटाओ
 delete_for_everyone	सगळां खातर मिटाओ
 msg_preview_deleted	ओ संदेसो मिटा दियो गयो
 saved_not_encrypted	सेव करेड़ी कॉपी एन्क्रिप्ट कोनी।
+hide_address	म्हारो पतो लुकाओ
+hide_address_warning	इण सूं सीधी (p2p) कॉल बंद हुय जावै। कॉल म्हारै सर्वर सूं हुय'र जावै, इण वास्तै धीमी हुय सकै। वै एन्क्रिप्टेड रैवै।

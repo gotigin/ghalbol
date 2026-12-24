@@ -73,7 +73,7 @@ pub fn bridge_request(
         return Err("call_id invalid".into());
     }
     let msg = bridge_request_bytes(&nonce, &caller, &peer, call_id);
-    let sig = sign_bridge_request(ident, &msg)?;
+    let sig = crate::coord_register_auth::sign_coord_message(ident, &msg)?;
     let url = format!("{}/v1/bridge/request", client.base_url());
     let resp: serde_json::Value = client.post_json(
         &url,
@@ -139,20 +139,6 @@ pub(crate) fn bridge_request_bytes_for_test(
     let caller = crate::identity::normalize_identity_wire(caller)?;
     let peer = crate::identity::normalize_identity_wire(peer)?;
     Ok(bridge_request_bytes(&nonce, &caller, &peer, call_id))
-}
-
-fn sign_bridge_request(ident: &crate::DecryptedIdentity, msg: &[u8]) -> Result<Vec<u8>, String> {
-    use crate::identity::IdentityAlgorithm;
-    use sha2::{Digest, Sha256};
-    match ident.algorithm() {
-        IdentityAlgorithm::Secp256k1 => {
-            let hash = Sha256::digest(msg);
-            let digest = secp256k1::Message::from_digest(hash.into());
-            let sig = secp256k1::Secp256k1::new().sign_ecdsa(digest, ident.secp256k1_secret());
-            Ok(sig.serialize_der().to_vec())
-        }
-        IdentityAlgorithm::Ed25519 | IdentityAlgorithm::EcdsaP256 => ident.sign_message(msg),
-    }
 }
 
 #[cfg(test)]

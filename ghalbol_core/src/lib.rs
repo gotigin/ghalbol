@@ -18,6 +18,7 @@ mod android_camera;
 mod android_biometric;
 #[cfg(target_os = "android")]
 mod android_network;
+mod address_privacy;
 mod app_paths;
 #[cfg(not(target_arch = "wasm32"))]
 mod attach_v1;

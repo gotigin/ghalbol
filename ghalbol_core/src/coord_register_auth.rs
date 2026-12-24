@@ -28,16 +28,33 @@ pub fn sign_coord_registration(
     nonce: &[u8; 32],
     identity_wire: &str,
 ) -> Result<Vec<u8>, String> {
-    let bytes = registration_challenge_bytes(nonce, identity_wire)?;
+    sign_coord_message(ident, &registration_challenge_bytes(nonce, identity_wire)?)
+}
+
+/// Bytes signed to open a session (`POST /v1/session`).
+pub(crate) fn session_challenge_bytes(nonce: &[u8; 32], identity_wire: &str) -> Vec<u8> {
+    format!(
+        "ghalbol:session:v1\n{}\n{}",
+        hex::encode(nonce),
+        identity_wire.trim().to_ascii_lowercase()
+    )
+    .into_bytes()
+}
+
+/// Sign in the form coord verifies: DER for secp256k1, else the identity's usual signature.
+pub(crate) fn sign_coord_message(
+    ident: &DecryptedIdentity,
+    bytes: &[u8],
+) -> Result<Vec<u8>, String> {
     match ident.algorithm() {
         IdentityAlgorithm::Secp256k1 => {
-            let hash = Sha256::digest(&bytes);
+            let hash = Sha256::digest(bytes);
             let msg = secp256k1::Message::from_digest(hash.into());
             let sig =
                 secp256k1::Secp256k1::new().sign_ecdsa(msg, ident.try_secp256k1_secret()?);
             Ok(sig.serialize_der().to_vec())
         }
-        IdentityAlgorithm::Ed25519 | IdentityAlgorithm::EcdsaP256 => ident.sign_message(&bytes),
+        IdentityAlgorithm::Ed25519 | IdentityAlgorithm::EcdsaP256 => ident.sign_message(bytes),
     }
 }
 

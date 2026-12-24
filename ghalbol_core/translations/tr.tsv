@@ -259,6 +259,7 @@ msg_password_changed	Parola değiştirildi. Yeni bir yedek dışa aktarın. Eski
 msg_enter_current_and_new	Mevcut parolayı ve yeni bir parola girin.
 msg_passwords_do_not_match	Yeni parola ile onayı eşleşmiyor.
 msg_choose_different_password	Farklı bir parola seçin.
+msg_password_advice	En az 8 karakter kullanın. Birbiriyle ilgisiz birkaç kelimeyi hatırlamak kolay, tahmin etmek zordur.
 msg_still_changing_password	Parola hâlâ değiştiriliyor…
 msg_unlock_to_send	Mesaj göndermek için kilidi açın.
 msg_unlock_app_to_send	Mesaj göndermek için uygulamanın kilidini açın.
@@ -400,3 +401,5 @@ delete_for_me	Benden sil
 delete_for_everyone	Herkesten sil
 msg_preview_deleted	Bu mesaj silindi
 saved_not_encrypted	Kaydedilen kopya şifreli değil.
+hide_address	Adresimi gizle
+hide_address_warning	Bu, doğrudan (p2p) aramaları kapatır. Aramalar sunucumuzdan geçer, bu yüzden daha yavaş olabilir. Şifreli kalırlar.

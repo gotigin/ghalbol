@@ -1860,6 +1860,7 @@ dependencies = [
  "ed25519-dalek",
  "futures",
  "hex",
+ "hmac 0.13.0",
  "p256",
  "rand 0.10.2",
  "reqwest",

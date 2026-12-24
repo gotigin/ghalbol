@@ -241,6 +241,7 @@ msg_password_changed	पासवर्ड बदलगे। नवा बै�
 msg_enter_current_and_new	अभी के पासवर्ड अउ नवा पासवर्ड लिखव।
 msg_passwords_do_not_match	नवा पासवर्ड अउ पक्का करे पासवर्ड मेल नइ खावत हे।
 msg_choose_different_password	कोनो दूसर पासवर्ड चुनव।
+msg_password_advice	कम से कम 8 अक्षर रखव। कुछ बेमेल शब्द सुरता रखे बर सरल अउ अंदाजा लगाय बर कठिन होथे।
 msg_still_changing_password	अभी घलो पासवर्ड बदलत हे…
 msg_unlock_to_send	संदेस भेजे बर अनलॉक करव।
 msg_unlock_app_to_send	संदेस भेजे बर ऐप अनलॉक करव।
@@ -378,3 +379,5 @@ delete_for_me	मोर बर मिटावव
 delete_for_everyone	सबो बर मिटावव
 msg_preview_deleted	ए संदेस मिटा दे गे हे
 saved_not_encrypted	सेव करे कॉपी एन्क्रिप्ट नइ हे।
+hide_address	मोर पता लुकावव
+hide_address_warning	एखर ले सीधा (p2p) कॉल बंद हो जाथे। कॉल हमर सर्वर ले होके जाथे, तेखर सेती धीमा हो सकथे। ओमन एन्क्रिप्टेड रहिथें।

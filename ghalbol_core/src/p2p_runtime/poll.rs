@@ -4,7 +4,6 @@ use std::sync::atomic::{AtomicI64, Ordering};
 
 use crate::call_state;
 use crate::dm_event_handler::apply_p2p_event_json;
-use crate::dm_transport::DmDialAddr;
 use crate::p2p::{GossipChatEvent, native_log};
 use serde_json::Value;
 
@@ -165,13 +164,6 @@ pub fn p2p_poll_event() -> Option<Value> {
         let Some(ev) = poll_next_p2p_event() else {
             return None;
         };
-        if let GossipChatEvent::Listening(addr) = &ev {
-            if let Some((host, port)) = addr.rsplit_once(':') {
-                if let Ok(p) = port.parse::<u16>() {
-                    crate::coord_runtime::on_listen_dm_addr(&DmDialAddr::new(host.to_string(), p));
-                }
-            }
-        }
         let mut j = gossip_event_json(ev.clone());
         let stores_updated = apply_p2p_event_json(&j);
         if stores_updated {

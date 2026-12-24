@@ -6,6 +6,7 @@ use std::time::{Duration, Instant};
 
 use axum::extract::ws::{Message, WebSocket};
 use axum::extract::{Query, State, WebSocketUpgrade};
+use axum::http::HeaderMap;
 use axum::response::IntoResponse;
 use futures::{SinkExt, StreamExt};
 use rand::Rng;
@@ -428,14 +429,6 @@ pub async fn post_bridge_request(
             return Err(e);
         }
     }
-    tracing::info!(
-        bridge_id = %bridge_id,
-        caller = %caller,
-        callee = %callee,
-        call_id = %call_id,
-        "bridge requested"
-    );
-
     let connect_url = bridge_connect_ws_url(&state.app.config.public_base_url);
     Ok(axum::Json(BridgeRequestResponse {
         bridge_id,
@@ -459,9 +452,17 @@ fn bridge_connect_ws_url(public_base_url: &str) -> String {
 pub async fn get_bridge_pending(
     State(state): State<Arc<RouteState>>,
     Query(q): Query<BridgePendingQuery>,
+    headers: HeaderMap,
 ) -> ApiResult<axum::Json<BridgePendingResponse>> {
-    check_identity_param_len(&q.identity_wire)?;
-    let wire = normalize_identity_wire(&q.identity_wire)?;
+    // With a session the offers are always the caller's own; the query is for clients without one.
+    let wire = match (state.caller(&headers)?, q.identity_wire) {
+        (Some(caller), _) => caller,
+        (None, Some(raw)) => {
+            check_identity_param_len(&raw)?;
+            normalize_identity_wire(&raw)?
+        }
+        (None, None) => return Err(ServerError::BadRequest("identity_wire required".into())),
+    };
     {
         let mut limits = state.bridge_poll_limits.lock().await;
         if !limits.allow(&wire) {
@@ -491,7 +492,7 @@ pub async fn get_bridge_pending(
 
 #[derive(Deserialize)]
 pub struct BridgePendingQuery {
-    pub identity_wire: String,
+    pub identity_wire: Option<String>,
 }
 
 pub async fn ws_bridge_connect(

@@ -259,6 +259,7 @@ msg_password_changed	Contrasinal cambiado. Exporta unha copia nova. As copias an
 msg_enter_current_and_new	Escribe o contrasinal actual e un novo.
 msg_passwords_do_not_match	O novo contrasinal e a confirmación non coinciden.
 msg_choose_different_password	Escolle un contrasinal diferente.
+msg_password_advice	Usa polo menos 8 caracteres. Unhas poucas palabras sen relación son fáciles de lembrar e difíciles de adiviñar.
 msg_still_changing_password	Aínda cambiando o contrasinal…
 msg_unlock_to_send	Desbloquea para enviar mensaxes.
 msg_unlock_app_to_send	Desbloquea a app para enviar mensaxes.
@@ -400,3 +401,5 @@ delete_for_me	Eliminar para min
 delete_for_everyone	Eliminar para todos
 msg_preview_deleted	Eliminouse esta mensaxe
 saved_not_encrypted	A copia gardada non está cifrada.
+hide_address	Agochar o meu enderezo
+hide_address_warning	Isto desactiva as chamadas directas (p2p). As chamadas pasan polo noso servidor e poden ser máis lentas. Seguen cifradas.

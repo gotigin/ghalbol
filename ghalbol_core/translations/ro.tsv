@@ -241,6 +241,7 @@ msg_password_changed	Parola a fost schimbată. Exportă o copie de rezervă nou�
 msg_enter_current_and_new	Introdu parola actuală și o parolă nouă.
 msg_passwords_do_not_match	Parola nouă și confirmarea nu se potrivesc.
 msg_choose_different_password	Alege o altă parolă.
+msg_password_advice	Folosiți cel puțin 8 caractere. Câteva cuvinte fără legătură între ele sunt ușor de reținut și greu de ghicit.
 msg_still_changing_password	Încă se schimbă parola…
 msg_unlock_to_send	Deblochează pentru a trimite mesaje.
 msg_unlock_app_to_send	Deblochează aplicația pentru a trimite mesaje.
@@ -378,3 +379,5 @@ delete_for_me	Șterge pentru mine
 delete_for_everyone	Șterge pentru toți
 msg_preview_deleted	Acest mesaj a fost șters
 saved_not_encrypted	Copia salvată nu este criptată.
+hide_address	Ascunde adresa mea
+hide_address_warning	Aceasta dezactivează apelurile directe (p2p). Apelurile trec prin serverul nostru, deci pot fi mai lente. Rămân criptate.

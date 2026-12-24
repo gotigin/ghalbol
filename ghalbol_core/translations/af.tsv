@@ -259,6 +259,7 @@ msg_password_changed	Wagwoord verander. Voer ’n nuwe rugsteun uit. Ouer rugste
 msg_enter_current_and_new	Voer die huidige wagwoord en ’n nuwe wagwoord in.
 msg_passwords_do_not_match	Die nuwe wagwoord en bevestiging stem nie ooreen nie.
 msg_choose_different_password	Kies ’n ander wagwoord.
+msg_password_advice	Gebruik minstens 8 karakters. ’n Paar onverwante woorde is maklik om te onthou en moeilik om te raai.
 msg_still_changing_password	Verander nog wagwoord…
 msg_unlock_to_send	Ontsluit om boodskappe te stuur.
 msg_unlock_app_to_send	Ontsluit die toepassing om boodskappe te stuur.
@@ -400,3 +401,5 @@ delete_for_me	Skrap vir my
 delete_for_everyone	Skrap vir almal
 msg_preview_deleted	Hierdie boodskap is geskrap
 saved_not_encrypted	Die gestoorde kopie is nie geënkripteer nie.
+hide_address	Versteek my adres
+hide_address_warning	Dit skakel direkte (p2p) oproepe af. Oproepe gaan deur ons bediener en kan dus stadiger wees. Hulle bly geënkripteer.

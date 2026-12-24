@@ -241,6 +241,7 @@ msg_password_changed	Wachtwoord gewijzigd. Exporteer een nieuwe back-up. Oudere 
 msg_enter_current_and_new	Voer het huidige wachtwoord en een nieuw wachtwoord in.
 msg_passwords_do_not_match	Nieuw wachtwoord en bevestiging komen niet overeen.
 msg_choose_different_password	Kies een ander wachtwoord.
+msg_password_advice	Gebruik minstens 8 tekens. Een paar woorden zonder verband zijn makkelijk te onthouden en moeilijk te raden.
 msg_still_changing_password	Nog bezig met wachtwoord wijzigen…
 msg_unlock_to_send	Ontgrendel om berichten te versturen.
 msg_unlock_app_to_send	Ontgrendel de app om berichten te versturen.
@@ -378,3 +379,5 @@ delete_for_me	Voor mij verwijderen
 delete_for_everyone	Voor iedereen verwijderen
 msg_preview_deleted	Dit bericht is verwijderd
 saved_not_encrypted	De opgeslagen kopie is niet versleuteld.
+hide_address	Mijn adres verbergen
+hide_address_warning	Dit schakelt directe (p2p) oproepen uit. Oproepen lopen via onze server en kunnen daardoor trager zijn. Ze blijven versleuteld.

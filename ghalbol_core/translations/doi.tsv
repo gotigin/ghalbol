@@ -241,6 +241,7 @@ msg_password_changed	पासवर्ड बदली गेआ। नमा�
 msg_enter_current_and_new	मौजूदा पासवर्ड ते इक नमां पासवर्ड लिखो।
 msg_passwords_do_not_match	नमां पासवर्ड ते पुश्टी आपूं-चें नेईं मिलदे।
 msg_choose_different_password	कोई होर पासवर्ड चुनो।
+msg_password_advice	घट्टो-घट्ट 8 अक्खर बरतो। किश बेमेल शब्द चेता रक्खना सौखा ऐ ते अंदाजा लाना औखा।
 msg_still_changing_password	पासवर्ड अजें बी बदलोआ करदा ऐ…
 msg_unlock_to_send	संदेश भेजने आस्तै अनलॉक करो।
 msg_unlock_app_to_send	संदेश भेजने आस्तै ऐप अनलॉक करो।
@@ -378,3 +379,5 @@ delete_for_me	मेरे आस्तै मटाओ
 delete_for_everyone	सारें आस्तै मटाओ
 msg_preview_deleted	एह् संदेश मटाई दित्ता गेदा ऐ
 saved_not_encrypted	सेव कीती दी कॉपी एन्क्रिप्ट नेईं ऐ।
+hide_address	मेरा पता छपाओ
+hide_address_warning	एह् सिद्धियां (p2p) कालां बंद करी दिंदा ऐ। कालां साढ़े सर्वर राहें जंदियां न, इस करी मठियां होई सकदियां न। ओह् एन्क्रिप्टेड रौंह्‌दियां न।

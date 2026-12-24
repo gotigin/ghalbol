@@ -114,6 +114,11 @@ impl App {
         } else {
             "hint_import_key"
         });
+        let hint = if exists && !by_key {
+            hint
+        } else {
+            format!("{hint}\n\n{}", i18n::tr("msg_password_advice"))
+        };
         let mode = i18n::tr(if by_key {
             "back"
         } else if exists {
@@ -1018,6 +1023,17 @@ impl App {
         }
     }
 
+    /// An invitation link opened from outside the app. Any web page or app can open one, and a
+    /// contact may see this device's address in a call, so nobody is added before **Join**.
+    pub(crate) fn ask_to_join(&mut self, cx: &mut Cx, invite: &str) {
+        let body = match host::invite_preview(invite) {
+            Ok((wire, Some(name))) => format!("{name}\n{}", short_key(&wire)),
+            Ok((wire, None)) => short_key(&wire),
+            Err(e) => i18n::shown_error(&e),
+        };
+        self.show_join_sheet(cx, "join_someone", body, Some(invite));
+    }
+
     /// Join failures while the chat column is hidden → Join sheet; otherwise chat strip.
     pub(crate) fn surface_invite_join_error(
         &mut self,
@@ -1029,15 +1045,19 @@ impl App {
             self.show_chat_error(cx, err);
             return;
         }
-        let lang = self.lang.clone();
         let body = crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&err));
+        self.show_join_sheet(cx, "paste", body, invite);
+    }
+
+    fn show_join_sheet(&mut self, cx: &mut Cx, title: &str, body: String, invite: Option<&str>) {
+        let lang = self.lang.clone();
         if let Some(text) = invite {
             self.paste = text.to_string();
         }
         self.show_sheet(
             cx,
             "join",
-            &i18n::phrase(&lang, "paste"),
+            &i18n::phrase(&lang, title),
             body.clone(),
             &i18n::phrase(&lang, "join_go"),
         );
@@ -1103,7 +1123,7 @@ impl App {
         self.paint_nav_tabs(cx);
         self.apply_shell_layout(cx);
         if let Some(raw) = pending_invite {
-            let _ = crate::bg_jobs::start_accept_invite(self.namespace.clone(), raw);
+            self.ask_to_join(cx, &raw);
         }
         self.reopen_read_gate_if_needed();
     }
@@ -1453,7 +1473,11 @@ impl App {
                 cx,
                 page,
                 &i18n::phrase(&lang, "password"),
-                i18n::phrase(&lang, "password_body"),
+                format!(
+                    "{}\n\n{}",
+                    i18n::phrase(&lang, "password_body"),
+                    i18n::phrase(&lang, "msg_password_advice")
+                ),
                 &i18n::phrase(&lang, "change"),
             ),
             "biometric" => self.show_sheet(

@@ -259,6 +259,7 @@ msg_password_changed	パスワードを変更しました。新しいバック�
 msg_enter_current_and_new	現在のパスワードと新しいパスワードを入力してください。
 msg_passwords_do_not_match	新しいパスワードと確認用のパスワードが一致しません。
 msg_choose_different_password	別のパスワードを選んでください。
+msg_password_advice	8文字以上にしてください。互いに関係のない単語をいくつか並べると、覚えやすく推測されにくくなります。
 msg_still_changing_password	パスワードの変更を続けています…
 msg_unlock_to_send	メッセージを送信するにはロックを解除してください。
 msg_unlock_app_to_send	メッセージを送信するにはアプリのロックを解除してください。
@@ -400,3 +401,5 @@ delete_for_me	自分の画面から削除
 delete_for_everyone	全員の画面から削除
 msg_preview_deleted	このメッセージは削除されました
 saved_not_encrypted	保存したコピーは暗号化されていません。
+hide_address	自分のアドレスを隠す
+hide_address_warning	直接 (p2p) 通話がオフになります。通話は当社のサーバーを経由するため、遅くなることがあります。暗号化は保たれます。

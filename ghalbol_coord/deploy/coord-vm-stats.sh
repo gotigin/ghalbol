@@ -18,19 +18,13 @@ data_du="$(du -sh "${DATA_ROOT}" 2>/dev/null | awk '{print $1}' || echo "?")"
 
 peers="?"
 health="?"
-tmp_peers="$(mktemp)"
-trap 'rm -f "${tmp_peers:-}"' EXIT
 if curl -fsS --max-time 3 "${COORD_HTTP}/health" >/dev/null 2>&1; then
   health="ok"
-  if curl -fsS --max-time 3 "${COORD_HTTP}/v1/peers" -o "${tmp_peers}" 2>/dev/null; then
-    if command -v jq >/dev/null 2>&1; then
-      peers="$(jq '.peers | length' "${tmp_peers}")"
-    fi
-  fi
+  online="$(curl -fsS --max-time 3 "${COORD_HTTP}/internal/online" 2>/dev/null | tr -dc '0-9' || true)"
+  peers="${online:-?}"
 else
   health="down"
 fi
-rm -f "${tmp_peers}"
 
 iface="$(ip -o route get 1.1.1.1 2>/dev/null | awk '{for (i = 1; i <= NF; i++) if ($i == "dev") { print $(i + 1); exit }}')"
 iface="${iface:-eth0}"

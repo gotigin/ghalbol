@@ -259,6 +259,7 @@ msg_password_changed	Nenosiri limebadilishwa. Hamisha nakala rudufu mpya. Nakala
 msg_enter_current_and_new	Weka nenosiri la sasa na nenosiri jipya.
 msg_passwords_do_not_match	Nenosiri jipya na uthibitisho havilingani.
 msg_choose_different_password	Chagua nenosiri tofauti.
+msg_password_advice	Tumia angalau herufi 8. Maneno machache yasiyohusiana ni rahisi kukumbuka na ni vigumu kukisia.
 msg_still_changing_password	Bado inabadilisha nenosiri…
 msg_unlock_to_send	Fungua ili kutuma ujumbe.
 msg_unlock_app_to_send	Fungua programu ili kutuma ujumbe.
@@ -400,3 +401,5 @@ delete_for_me	Futa kwangu
 delete_for_everyone	Futa kwa wote
 msg_preview_deleted	Ujumbe huu umefutwa
 saved_not_encrypted	Nakala iliyohifadhiwa haijasimbwa kwa njia fiche.
+hide_address	Ficha anwani yangu
+hide_address_warning	Hii inazima simu za moja kwa moja (p2p). Simu hupitia seva yetu, kwa hivyo zinaweza kuwa polepole. Zinabaki zimesimbwa.

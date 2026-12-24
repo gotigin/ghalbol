@@ -241,6 +241,7 @@ msg_password_changed	Parool muudetud. Ekspordi uus varukoopia. Vanemad varukoopi
 msg_enter_current_and_new	Sisesta praegune parool ja uus parool.
 msg_passwords_do_not_match	Uus parool ja kinnitus ei ühti.
 msg_choose_different_password	Vali teine parool.
+msg_password_advice	Kasutage vähemalt 8 märki. Mõned omavahel seostamata sõnad on kerge meelde jätta ja raske ära arvata.
 msg_still_changing_password	Parooli muutmine kestab…
 msg_unlock_to_send	Sõnumite saatmiseks ava lukk.
 msg_unlock_app_to_send	Sõnumite saatmiseks ava rakenduse lukk.
@@ -378,3 +379,5 @@ delete_for_me	Kustuta minu jaoks
 delete_for_everyone	Kustuta kõigi jaoks
 msg_preview_deleted	See sõnum kustutati
 saved_not_encrypted	Salvestatud koopia ei ole krüptitud.
+hide_address	Peida minu aadress
+hide_address_warning	See lülitab otsekõned (p2p) välja. Kõned lähevad läbi meie serveri ja võivad seetõttu olla aeglasemad. Need jäävad krüpteerituks.

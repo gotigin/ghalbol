@@ -259,6 +259,7 @@ msg_password_changed	Lozinka je promijenjena. Izvezite novu sigurnosnu kopiju. S
 msg_enter_current_and_new	Unesite trenutačnu i novu lozinku.
 msg_passwords_do_not_match	Nova lozinka i potvrda se ne podudaraju.
 msg_choose_different_password	Odaberite drugu lozinku.
+msg_password_advice	Upotrijebite najmanje 8 znakova. Nekoliko nepovezanih riječi lako se pamti, a teško pogađa.
 msg_still_changing_password	Lozinka se još mijenja…
 msg_unlock_to_send	Otključajte za slanje poruka.
 msg_unlock_app_to_send	Otključajte aplikaciju za slanje poruka.
@@ -400,3 +401,5 @@ delete_for_me	Izbriši za mene
 delete_for_everyone	Izbriši za sve
 msg_preview_deleted	Ova je poruka izbrisana
 saved_not_encrypted	Spremljena kopija nije šifrirana.
+hide_address	Sakrij moju adresu
+hide_address_warning	Ovo isključuje izravne (p2p) pozive. Pozivi idu preko našeg poslužitelja pa mogu biti sporiji. Ostaju šifrirani.

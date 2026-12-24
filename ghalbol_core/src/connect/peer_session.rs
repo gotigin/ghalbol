@@ -12,7 +12,7 @@ use tokio::sync::mpsc;
 
 use super::channel_mux::{CHANNEL_KEEPALIVE, CHANNEL_MSG, MUX_HEADER_LEN};
 use super::frames::{WireDispatchCtx, dispatch_mux_payload, on_session_ready};
-use super::noise_session::{ConnectNoiseSession, transport_static_secret_for_identity};
+use super::noise_session::ConnectNoiseSession;
 use super::session::{SessionState, chrono_now_ms};
 use super::types::{GossipChatEvent, SessionPeer};
 use super::worker::{mark_peer_connected, mark_peer_disconnected};
@@ -43,6 +43,8 @@ pub(crate) enum SessionWireItem {
 
 struct ActiveSession {
     is_outbound: bool,
+    /// Without the bridge: the peer sees our address.
+    direct: bool,
     abort: Arc<AtomicBool>,
 }
 
@@ -101,11 +103,17 @@ impl PeerSessionRegistry {
         self.has_session(peer_wire) && self.local_identity_wire.as_str() < peer_wire.as_str()
     }
 
-    pub fn register_session(&self, peer: SessionPeer, is_outbound: bool, abort: Arc<AtomicBool>) {
+    pub fn register_session(
+        &self,
+        peer: SessionPeer,
+        is_outbound: bool,
+        direct: bool,
+        abort: Arc<AtomicBool>,
+    ) {
         let replaced = if let Ok(mut g) = self.sessions.write() {
             match g.insert(
                 peer.clone(),
-                ActiveSession { is_outbound, abort },
+                ActiveSession { is_outbound, direct, abort },
             ) {
                 Some(old) => {
                     old.abort.store(true, Ordering::SeqCst);
@@ -172,6 +180,19 @@ impl PeerSessionRegistry {
         }
     }
 
+    /// Peers that are connected without the bridge.
+    pub fn direct_peers(&self) -> Vec<SessionPeer> {
+        self.sessions
+            .read()
+            .map(|g| {
+                g.iter()
+                    .filter(|(_, s)| s.direct)
+                    .map(|(p, _)| p.clone())
+                    .collect()
+            })
+            .unwrap_or_default()
+    }
+
     /// Stop every live Noise/mux task (log out / worker shutdown).
     pub fn abort_all_sessions(&self) {
         if let Ok(g) = self.sessions.read() {
@@ -231,6 +252,9 @@ pub(crate) async fn dial_peer_tcp(
     host: String,
     port: u16,
 ) {
+    if !session.may_show_address_to(&peer_wire) {
+        return;
+    }
     if !registry.try_begin_dial(&peer_wire) {
         return;
     }
@@ -278,6 +302,9 @@ pub(crate) async fn accept_inbound_tcp(
     stream: TcpStream,
     remote_addr: std::net::SocketAddr,
 ) {
+    if crate::address_privacy::hidden_from_everyone(session.app_namespace.as_deref()) {
+        return;
+    }
     native_log::info("connect", format!("inbound TCP from {remote_addr}"));
     start_session(
         registry,
@@ -308,6 +335,7 @@ async fn start_session(
         events_tx,
         expected_peer,
         is_outbound,
+        true,
         read,
         write,
     )
@@ -321,22 +349,23 @@ pub(crate) async fn start_session_io<R, W>(
     events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
     expected_peer: SessionPeer,
     is_outbound: bool,
+    direct: bool,
     read: R,
     write: W,
 ) where
     R: AsyncRead + Unpin + Send + 'static,
     W: AsyncWrite + Unpin + Send + 'static,
 {
-    let transport_sk = transport_static_secret_for_identity(&identity);
+    let transport_pk = session.transport_pk();
     let hs_fut = async {
         if is_outbound {
-            ConnectNoiseSession::initiator(&identity, &transport_sk, read, write).await
+            ConnectNoiseSession::initiator(&identity, &transport_pk, read, write).await
         } else {
-            ConnectNoiseSession::responder(&identity, &transport_sk, read, write).await
+            ConnectNoiseSession::responder(&identity, &transport_pk, read, write).await
         }
     };
     let hs = tokio::time::timeout(NOISE_HANDSHAKE_TIMEOUT, hs_fut).await;
-    let (noise, remote_wire, read, write) = match hs {
+    let (noise, remote, read, write) = match hs {
         Ok(Ok(v)) => v,
         Ok(Err(e)) => {
             if is_outbound {
@@ -365,7 +394,7 @@ pub(crate) async fn start_session_io<R, W>(
             return;
         }
     };
-    let peer_wire = match super::types::session_peer_from_identity_wire(&remote_wire) {
+    let peer_wire = match super::types::session_peer_from_identity_wire(&remote.identity_wire) {
         Ok(w) => w,
         Err(e) => {
             if is_outbound {
@@ -387,7 +416,15 @@ pub(crate) async fn start_session_io<R, W>(
         });
         return;
     }
+    if direct && !session.may_show_address_to(&peer_wire) {
+        if is_outbound {
+            end_outbound_dial(&registry, &expected_peer, &peer_wire);
+        }
+        native_log::info("connect", format!("no direct session with {peer_wire}"));
+        return;
+    }
     session.register_dm_peer_key(&peer_wire);
+    session.store_peer_transport_pk(&peer_wire, remote.transport_pk);
     if is_outbound && registry.should_drop_new_outbound(&peer_wire) {
         end_outbound_dial(&registry, &expected_peer, &peer_wire);
         native_log::info(
@@ -422,7 +459,7 @@ pub(crate) async fn start_session_io<R, W>(
 
     let (wire_tx, mut wire_rx) = mpsc::unbounded_channel::<SessionWireItem>();
     let abort_flag = Arc::new(AtomicBool::new(false));
-      registry.register_session(peer_wire.clone(), is_outbound, Arc::clone(&abort_flag));
+    registry.register_session(peer_wire.clone(), is_outbound, direct, Arc::clone(&abort_flag));
     let writer_registered = if let Ok(mut g) = registry.writers.write() {
         g.insert(peer_wire.clone(), wire_tx);
         true
@@ -667,7 +704,7 @@ mod registry_tests {
         let reg = PeerSessionRegistry::new("local".into());
         let peer: SessionPeer = "ff".repeat(32);
         let abort = Arc::new(AtomicBool::new(false));
-        reg.register_session(peer.clone(), true, Arc::clone(&abort));
+        reg.register_session(peer.clone(), true, false, Arc::clone(&abort));
         assert!(reg.has_session(&peer));
         reg.abort_all_sessions();
         assert!(abort.load(Ordering::SeqCst));
@@ -679,13 +716,13 @@ mod registry_tests {
         let reg = PeerSessionRegistry::new("local".into());
         let peer: SessionPeer = "gg".repeat(32);
         let (tx, _rx) = mpsc::unbounded_channel();
-        reg.register_session(peer.clone(), true, Arc::new(AtomicBool::new(false)));
+        reg.register_session(peer.clone(), true, false, Arc::new(AtomicBool::new(false)));
         {
             let mut w = reg.writers.write().unwrap();
             w.insert(peer.clone(), tx);
         }
         assert!(reg.writer_open(&peer));
-        reg.register_session(peer.clone(), false, Arc::new(AtomicBool::new(false)));
+        reg.register_session(peer.clone(), false, false, Arc::new(AtomicBool::new(false)));
         assert!(!reg.writer_open(&peer));
     }
 
@@ -695,8 +732,8 @@ mod registry_tests {
         let peer: SessionPeer = "bb".repeat(32);
         let abort_old = Arc::new(AtomicBool::new(false));
         let abort_new = Arc::new(AtomicBool::new(false));
-        reg.register_session(peer.clone(), true, Arc::clone(&abort_old));
-        reg.register_session(peer, false, Arc::clone(&abort_new));
+        reg.register_session(peer.clone(), true, false, Arc::clone(&abort_old));
+        reg.register_session(peer, false, false, Arc::clone(&abort_new));
         assert!(abort_old.load(Ordering::SeqCst));
         assert!(!abort_new.load(Ordering::SeqCst));
     }
@@ -706,7 +743,7 @@ mod registry_tests {
         let reg = PeerSessionRegistry::new("local".into());
         let peer: SessionPeer = "cc".repeat(32);
         let abort = Arc::new(AtomicBool::new(false));
-        reg.register_session(peer.clone(), true, Arc::clone(&abort));
+        reg.register_session(peer.clone(), true, false, Arc::clone(&abort));
         reg.remove_session(&peer);
         assert!(abort.load(Ordering::SeqCst));
         assert!(!reg.has_session(&peer));
@@ -720,12 +757,12 @@ mod registry_tests {
         let (tx_new, _rx_new) = mpsc::unbounded_channel();
         let abort_old = Arc::new(AtomicBool::new(false));
         let abort_new = Arc::new(AtomicBool::new(false));
-        reg.register_session(peer.clone(), true, Arc::clone(&abort_old));
+        reg.register_session(peer.clone(), true, false, Arc::clone(&abort_old));
         {
             let mut w = reg.writers.write().unwrap();
             w.insert(peer.clone(), tx_old);
         }
-        reg.register_session(peer.clone(), false, Arc::clone(&abort_new));
+        reg.register_session(peer.clone(), false, false, Arc::clone(&abort_new));
         {
             let mut w = reg.writers.write().unwrap();
             w.insert(peer.clone(), tx_new);

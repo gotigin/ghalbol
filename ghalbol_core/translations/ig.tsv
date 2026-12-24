@@ -259,6 +259,7 @@ msg_password_changed	Agbanweela okwuntughe. Bupụ ndabere ọhụrụ. Ndabere 
 msg_enter_current_and_new	Tinye okwuntughe ugbu a na okwuntughe ọhụrụ.
 msg_passwords_do_not_match	Okwuntughe ọhụrụ na nkwado ya adabaghị.
 msg_choose_different_password	Họrọ okwuntughe ọzọ.
+msg_password_advice	Jiri opekata mpe mkpụrụ edemede 8. Okwu ole na ole na-enweghị njikọ dị mfe icheta ma sie ike ịkọ.
 msg_still_changing_password	Ọ ka na-agbanwe okwuntughe…
 msg_unlock_to_send	Kpọghee ka i ziga ozi.
 msg_unlock_app_to_send	Kpọghee ngwa ahụ ka i ziga ozi.
@@ -400,3 +401,5 @@ delete_for_me	Hichapụrụ m
 delete_for_everyone	Hichapụrụ onye ọ bụla
 msg_preview_deleted	E hichapụla ozi a
 saved_not_encrypted	Ezoghị akwụkwọ nnomi echekwara na nzuzo.
+hide_address	Zoo adreesị m
+hide_address_warning	Nke a na-agbanyụ oku ozugbo (p2p). Oku na-agafe na sava anyị, ya mere ha nwere ike ịdị nwayọ. Ha na-anọgide na nzuzo ezoro ezo.

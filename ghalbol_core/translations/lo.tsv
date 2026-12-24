@@ -259,6 +259,7 @@ msg_password_changed	ປ່ຽນ​ລະຫັດຜ່ານ​ແລ້ວ �
 msg_enter_current_and_new	ໃສ່​ລະຫັດຜ່ານ​ປັດຈຸບັນ​ແລະ​ລະຫັດຜ່ານ​ໃໝ່
 msg_passwords_do_not_match	ລະຫັດຜ່ານ​ໃໝ່​ແລະ​ການ​ຢືນຢັນ​ບໍ່​ກົງ​ກັນ
 msg_choose_different_password	ເລືອກ​ລະຫັດຜ່ານ​ອື່ນ
+msg_password_advice	ໃຊ້ຢ່າງໜ້ອຍ 8 ຕົວອັກສອນ. ຄຳສອງສາມຄຳທີ່ບໍ່ກ່ຽວຂ້ອງກັນ ຈື່ງ່າຍ ແລະ ເດົາຍາກ.
 msg_still_changing_password	ຍັງ​ກຳລັງ​ປ່ຽນ​ລະຫັດຜ່ານ…
 msg_unlock_to_send	ປົດ​ລັອກ​ເພື່ອ​ສົ່ງ​ຂໍ້ຄວາມ
 msg_unlock_app_to_send	ປົດ​ລັອກ​ແອັບ​ເພື່ອ​ສົ່ງ​ຂໍ້ຄວາມ
@@ -400,3 +401,5 @@ delete_for_me	ລຶບ​ສຳລັບ​ຂ້ອຍ
 delete_for_everyone	ລຶບ​ສຳລັບ​ທຸກ​ຄົນ
 msg_preview_deleted	ຂໍ້ຄວາມ​ນີ້​ຖືກ​ລຶບ​ແລ້ວ
 saved_not_encrypted	ສຳເນົາ​ທີ່​ບັນທຶກ​ໄວ້​ບໍ່​ໄດ້​ເຂົ້າ​ລະຫັດ.
+hide_address	ເຊື່ອງທີ່ຢູ່ຂອງຂ້ອຍ
+hide_address_warning	ນີ້ຈະປິດການໂທໂດຍກົງ (p2p). ການໂທຜ່ານເຊີບເວີຂອງພວກເຮົາ ຈຶ່ງອາດຊ້າລົງ. ການໂທຍັງຖືກເຂົ້າລະຫັດຢູ່.

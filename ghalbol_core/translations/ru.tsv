@@ -241,6 +241,7 @@ msg_password_changed	Пароль изменён. Экспортируйте н�
 msg_enter_current_and_new	Введите текущий и новый пароль.
 msg_passwords_do_not_match	Новый пароль и подтверждение не совпадают.
 msg_choose_different_password	Выберите другой пароль.
+msg_password_advice	Используйте не менее 8 символов. Несколько не связанных между собой слов легко запомнить и трудно угадать.
 msg_still_changing_password	Пароль всё ещё меняется…
 msg_unlock_to_send	Разблокируйте, чтобы отправлять сообщения.
 msg_unlock_app_to_send	Разблокируйте приложение, чтобы отправлять сообщения.
@@ -378,3 +379,5 @@ delete_for_me	Удалить у меня
 delete_for_everyone	Удалить у всех
 msg_preview_deleted	Это сообщение удалено
 saved_not_encrypted	Сохранённая копия не зашифрована.
+hide_address	Скрыть мой адрес
+hide_address_warning	Это отключает прямые (p2p) звонки. Звонки идут через наш сервер, поэтому могут быть медленнее. Они остаются зашифрованными.

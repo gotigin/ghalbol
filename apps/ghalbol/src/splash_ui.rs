@@ -111,7 +111,7 @@ script_mod! {
                                         label_align: Center
                                         text: state.hint
                                         draw_text.color: #5A6B7D
-                                        draw_text.max_lines: 6
+                                        draw_text.max_lines: 14
                                     }
                                     if state.status != ""
                                         status_label := Selectable{
@@ -561,24 +561,6 @@ script_mod! {
                                             draw_text.color_focus: #C62828
                                         }
                                     }
-                                    // Flutter `_hubChatRoomPopupMenu` — toggled by ⋮.
-                                    chat_menu := SolidView{
-                                        visible: false
-                                        show_bg: true
-                                        draw_bg.color: #FFFFFF
-                                        width: Fill
-                                        height: Fit
-                                        flow: Down
-                                        spacing: 0
-                                        padding: Inset{left: 8. right: 8. top: 4. bottom: 8.}
-                                        menu_call_button := MenuRow{ text: "Voice call" }
-                                        menu_video_button := MenuRow{ text: "Video call" }
-                                        menu_share_button := MenuRow{ text: "Share invitation" }
-                                        menu_join_button := MenuRow{ text: "Join someone" }
-                                        menu_add_button := MenuRow{ text: "Add contact" }
-                                        menu_block_button := MenuRow{ text: "Block" }
-                                        menu_lock_button := MenuRow{ text: "Lock" }
-                                    }
                                     // The pinned message; a tap goes to it.
                                     pinned_button := Quiet{
                                         visible: false
@@ -597,6 +579,40 @@ script_mod! {
                                         draw_text.text_overflow: Ellipsis
                                         draw_text.text_style.font_size: 13
                                     }
+                                }
+                                // Flutter `_hubChatRoomPopupMenu` — toggled by ⋮. As tall as its rows,
+                                // but never taller than the room below the bar: then it scrolls.
+                                chat_menu := SolidView{
+                                    visible: false
+                                    scroll_bars: ScrollBars{
+                                        show_scroll_x: false
+                                        show_scroll_y: true
+                                        scroll_bar_y.drag_scrolling: true
+                                    }
+                                    show_bg: true
+                                    draw_bg.color: #FFFFFF
+                                    width: Fill
+                                    height: Fit{max: FitBound.Rel{base: Base.Unused, factor: 1.0}}
+                                    flow: Down
+                                    spacing: 0
+                                    padding: Inset{left: 8. right: 8. top: 4. bottom: 8.}
+                                    menu_call_button := MenuRow{ text: "Voice call" }
+                                    menu_video_button := MenuRow{ text: "Video call" }
+                                    menu_share_button := MenuRow{ text: "Share invitation" }
+                                    menu_join_button := MenuRow{ text: "Join someone" }
+                                    menu_add_button := MenuRow{ text: "Add contact" }
+                                    // This contact only; the switch in Settings covers everyone.
+                                    menu_hide_address := View{
+                                        visible: false
+                                        width: Fill
+                                        height: Fit
+                                        flow: Down
+                                        padding: Inset{left: 16. right: 16. top: 4. bottom: 8.}
+                                        contact_hide_address_switch := Switch{ text: "Hide my address" }
+                                        contact_hide_address_warning_lbl := WarningText{ text: "" }
+                                    }
+                                    menu_block_button := MenuRow{ text: "Block" }
+                                    menu_lock_button := MenuRow{ text: "Lock" }
                                 }
                                 chat_log := VScroll{
                                     spacing: 10
@@ -1255,6 +1271,10 @@ script_mod! {
                                     width: Fill
                                 }
                                 save_display_name_button := StackSecondaryBtn{ text: "Save display name" }
+                                hide_address_switch := Switch{ text: "Hide my address" }
+                                hide_address_warning_lbl := WarningText{
+                                    text: "This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted."
+                                }
                                 backup_title_lbl := Selectable{
                                     text: "Backup and private key"
                                     draw_text.color: #0B1220

@@ -90,7 +90,7 @@ restart the node to force re-discovery.
 ## Transport handshake (Noise + identity proof)
 
 Pattern: **`Noise_XX_25519_ChaChaPoly_BLAKE2s`** (`snow`), prologue bytes
-`"ghalbol_connect_v1"`. Static X25519 keys are generated **per process start** — they are
+`"ghalbol_connect_v1"`. Static X25519 keys are generated **for every handshake** — they are
 transport keys, not identity. Identity binding happens with an explicit proof inside the
 encrypted handshake payloads:
 
@@ -104,9 +104,15 @@ encrypted handshake payloads:
 ```json
 {
   "identity_wire": "<normalized contact identity wire>",
-  "sig_hex": "<identity signature over sign bytes>"
+  "sig_hex": "<identity signature over sign bytes>",
+  "transport_x25519_hex": "<X25519 public key for the inner layer of calls>"
 }
 ```
+
+`transport_x25519_hex` is new at every start of the app and never stored. Call signals, call media
+and `ghalbol_msg_v1` payloads on the session are sealed with keys derived from it. Apps from before
+this field leave it out. Nobody on the way can remove it, because the proof is inside the encrypted
+payload of a handshake that only the proven identity can complete.
 
 Sign bytes: `"ghalbol_connect_v1/proof" || noise_handshake_hash || x25519_static_public`.
 
@@ -163,7 +169,7 @@ timers (TRANSPORT.md "Event-driven async").
 Channel 0 carries the **unchanged** envelopes:
 
 - `ghalbol_msg_v1` (text, `ack_received`, `ack_read`) — `docs/GHALBOL_DM_MSG_V1.md`,
-  including transport-KEM v2 sealing after `TransportKemHello`.
+  including transport-KEM v2 sealing with the keys from the handshake proof.
 - `ghalbol_call_v1` signaling — `docs/GHALBOL_VOICE_V1.md`.
 
 The connect layer moves bytes; message-level E2E, signatures, ack policy, outbox, and
@@ -187,6 +193,8 @@ Order of paths for media, checked again for as long as the call lasts (`call_dir
 IPv6, direct IPv4 (local network, or through routers with the coord
 [address service](COORDINATION_SERVER.md#address-service-udp)), then the connect session, which is
 the bridge on WAN. The bridge carries media only until a direct path is up, or while there is none.
+A direct path is tried only when [both sides may show their address](TRANSPORT.md#who-may-see-this-devices-address);
+otherwise no `ice` signal is sent and the call stays on the bridge.
 
 Where the system has no IPv6, the call socket is an IPv4 one and direct IPv4 still works.
 

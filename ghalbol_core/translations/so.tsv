@@ -259,6 +259,7 @@ msg_password_changed	Erayga sirta waa la beddelay. Dhoofi kayd cusub. Kaydadkii 
 msg_enter_current_and_new	Qor erayga sirta ee hadda iyo mid cusub.
 msg_passwords_do_not_match	Erayga sirta cusub iyo xaqiijintu isma laha.
 msg_choose_different_password	Dooro eray sir ah oo kale.
+msg_password_advice	Isticmaal ugu yaraan 8 xaraf. Dhowr erey oo aan isku xidhnayn way fududdahay in la xasuusto, wayna adag tahay in la qiyaaso.
 msg_still_changing_password	Weli waa la beddelayaa erayga sirta…
 msg_unlock_to_send	Fur si aad fariimo u dirto.
 msg_unlock_app_to_send	Fur app-ka si aad fariimo u dirto.
@@ -400,3 +401,5 @@ delete_for_me	Iiga tirtir
 delete_for_everyone	U tirtir qof walba
 msg_preview_deleted	Fariintan waa la tirtiray
 saved_not_encrypted	Nuqulka la kaydiyay ma sirraysna.
+hide_address	Qari cinwaankayga
+hide_address_warning	Tani waxay demisaa wicitaannada tooska ah (p2p). Wicitaannadu waxay maraan server-keenna, markaa way ka gaabin karaan. Way sii sirsan yihiin.

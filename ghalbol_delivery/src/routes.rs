@@ -1,6 +1,7 @@
 use axum::{
     Json, Router,
     extract::{State, WebSocketUpgrade},
+    http::HeaderMap,
     response::IntoResponse,
     routing::get,
 };
@@ -18,10 +19,14 @@ pub fn router(state: Arc<AppState>) -> Router {
         .with_state(state)
 }
 
-async fn health(State(state): State<Arc<AppState>>) -> Json<Value> {
+/// The numbers are for the operator on the server itself. nginx marks every request it forwards,
+/// and those learn only that the service is up.
+async fn health(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Json<Value> {
+    let forwarded = headers.contains_key("x-forwarded-for") || headers.contains_key("x-real-ip");
     let connected = state.registry.connected_count().await;
     let live_sockets = state.registry.live_sockets();
     let body = match state.store.aggregate_health(connected) {
+        Ok(_) if forwarded => json!({ "ok": true, "service": "ghalbol_delivery" }),
         Ok(metrics) => json!({
             "ok": true,
             "service": "ghalbol_delivery",

@@ -330,32 +330,15 @@ impl PresenceStore {
         self.fetch_one(&conn, &key, 0)
     }
 
-    pub fn list_online(&self, ttl: Duration) -> Result<Vec<PeerRecord>, ServerError> {
+    pub fn count_online(&self, ttl: Duration) -> Result<u64, ServerError> {
         let cutoff = heartbeat_cutoff_ms(ttl);
         let conn = self.conn.lock().map_err(lock_err)?;
-        let mut stmt = conn.prepare(
-            "SELECT public_key_hex, endpoints_json, transport_capabilities_json,
-                    ipv6, ipv4, last_heartbeat_unix_ms
-             FROM peers
-             WHERE last_heartbeat_unix_ms >= ?1
-             ORDER BY last_heartbeat_unix_ms DESC
-             LIMIT ?2",
+        let n: i64 = conn.query_row(
+            "SELECT COUNT(*) FROM peers WHERE last_heartbeat_unix_ms >= ?1",
+            params![cutoff as i64],
+            |row| row.get(0),
         )?;
-        let rows = stmt.query_map(params![cutoff as i64, MAX_LISTED_PEERS], |row| {
-            row_to_peer_record(row).map_err(|e| {
-                rusqlite::Error::ToSqlConversionFailure(Box::new(std::io::Error::other(
-                    e.to_string(),
-                )))
-            })
-        })?;
-        let mut out = Vec::new();
-        for row in rows {
-            let r = row?;
-            if let Ok(r) = self.prepare_peer_lookup(r) {
-                out.push(r);
-            }
-        }
-        Ok(out)
+        Ok(n as u64)
     }
 
     fn prepare_peer_lookup(&self, mut r: PeerRecord) -> ApiResult<PeerRecord> {
@@ -429,9 +412,6 @@ fn row_to_peer_record(row: &rusqlite::Row<'_>) -> ApiResult<PeerRecord> {
 fn stored_json_not_found(_err: serde_json::Error) -> ServerError {
     ServerError::NotFound("peer not registered or presence expired".into())
 }
-
-/// List responses stay bounded if the table is large.
-const MAX_LISTED_PEERS: i64 = 2_000;
 
 const MAX_STORED_ENDPOINTS: usize = 8;
 const MAX_STORED_CAPS: usize = 16;

@@ -259,6 +259,7 @@ msg_password_changed	პაროლი შეიცვალა. გაიტ�
 msg_enter_current_and_new	შეიყვანეთ მიმდინარე და ახალი პაროლი.
 msg_passwords_do_not_match	ახალი პაროლი და დადასტურება არ ემთხვევა.
 msg_choose_different_password	აირჩიეთ სხვა პაროლი.
+msg_password_advice	გამოიყენეთ მინიმუმ 8 სიმბოლო. რამდენიმე ერთმანეთთან დაუკავშირებელი სიტყვა ადვილი დასამახსოვრებელია და ძნელი გამოსაცნობი.
 msg_still_changing_password	პაროლი ჯერ კიდევ იცვლება…
 msg_unlock_to_send	შეტყობინებების გასაგზავნად განბლოკეთ.
 msg_unlock_app_to_send	შეტყობინებების გასაგზავნად განბლოკეთ აპი.
@@ -400,3 +401,5 @@ delete_for_me	წაშლა ჩემთვის
 delete_for_everyone	წაშლა ყველასთვის
 msg_preview_deleted	ეს შეტყობინება წაიშალა
 saved_not_encrypted	შენახული ასლი დაშიფრული არ არის.
+hide_address	ჩემი მისამართის დამალვა
+hide_address_warning	ეს თიშავს პირდაპირ (p2p) ზარებს. ზარები ჩვენი სერვერით გადის, ამიტომ შეიძლება უფრო ნელი იყოს. ისინი დაშიფრული რჩება.

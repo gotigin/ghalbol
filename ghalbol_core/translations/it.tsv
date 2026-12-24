@@ -241,6 +241,7 @@ msg_password_changed	Password cambiata. Esporta un nuovo backup. I backup preced
 msg_enter_current_and_new	Inserisci la password attuale e una nuova password.
 msg_passwords_do_not_match	La nuova password e la conferma non coincidono.
 msg_choose_different_password	Scegli una password diversa.
+msg_password_advice	Usa almeno 8 caratteri. Alcune parole senza legame tra loro sono facili da ricordare e difficili da indovinare.
 msg_still_changing_password	Cambio password ancora in corso…
 msg_unlock_to_send	Sblocca per inviare messaggi.
 msg_unlock_app_to_send	Sblocca l'app per inviare messaggi.
@@ -378,3 +379,5 @@ delete_for_me	Elimina per me
 delete_for_everyone	Elimina per tutti
 msg_preview_deleted	Questo messaggio è stato eliminato
 saved_not_encrypted	La copia salvata non è crittografata.
+hide_address	Nascondi il mio indirizzo
+hide_address_warning	Questo disattiva le chiamate dirette (p2p). Le chiamate passano dal nostro server e possono essere più lente. Restano crittografate.

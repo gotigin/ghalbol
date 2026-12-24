@@ -241,6 +241,7 @@ msg_password_changed	ପାସୱାର୍ଡ ବଦଳିଲା। ନୂଆ �
 msg_enter_current_and_new	ବର୍ତ୍ତମାନର ପାସୱାର୍ଡ ଓ ଏକ ନୂଆ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ।
 msg_passwords_do_not_match	ନୂଆ ପାସୱାର୍ଡ ଓ ନିଶ୍ଚିତକରଣ ମେଳ ଖାଉନାହିଁ।
 msg_choose_different_password	ଅନ୍ୟ ଏକ ପାସୱାର୍ଡ ବାଛନ୍ତୁ।
+msg_password_advice	ଅତି କମରେ 8ଟି ଅକ୍ଷର ବ୍ୟବହାର କରନ୍ତୁ। ପରସ୍ପର ସମ୍ପର୍କ ନଥିବା କିଛି ଶବ୍ଦ ମନେ ରଖିବା ସହଜ ଓ ଅନୁମାନ କରିବା କଷ୍ଟକର।
 msg_still_changing_password	ଏବେ ବି ପାସୱାର୍ଡ ବଦଳାଯାଉଛି…
 msg_unlock_to_send	ମେସେଜ୍ ପଠାଇବାକୁ ଅନଲକ୍ କରନ୍ତୁ।
 msg_unlock_app_to_send	ମେସେଜ୍ ପଠାଇବାକୁ ଆପ୍ ଅନଲକ୍ କରନ୍ତୁ।
@@ -378,3 +379,5 @@ delete_for_me	ମୋ ପାଇଁ ଡିଲିଟ୍ କରନ୍ତୁ
 delete_for_everyone	ସମସ୍ତଙ୍କ ପାଇଁ ଡିଲିଟ୍ କରନ୍ତୁ
 msg_preview_deleted	ଏହି ମେସେଜ୍ ଡିଲିଟ୍ କରାଯାଇଛି
 saved_not_encrypted	ସେଭ୍ ହୋଇଥିବା କପି ଏନକ୍ରିପ୍ଟ ହୋଇନାହିଁ।
+hide_address	ମୋ ଠିକଣା ଲୁଚାନ୍ତୁ
+hide_address_warning	ଏହା ସିଧାସଳଖ (p2p) କଲ୍ ବନ୍ଦ କରେ। କଲ୍ ଆମ ସର୍ଭର ଦେଇ ଯାଏ, ତେଣୁ ଧୀର ହୋଇପାରେ। ସେଗୁଡ଼ିକ ଏନକ୍ରିପ୍ଟେଡ୍ ରହେ।
