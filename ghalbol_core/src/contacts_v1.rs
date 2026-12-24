@@ -95,6 +95,24 @@ pub struct SavedContact {
 }
 
 impl SavedContact {
+    /// Somebody the person has not added.
+    pub fn unknown(public_key_hex: String) -> Self {
+        Self {
+            public_key_hex,
+            display_alias: None,
+            availability_status: None,
+            last_message_preview: None,
+            last_message_at_ms: None,
+            unread_count: 0,
+            created_at_ms: None,
+            updated_at_ms: None,
+            is_known: false,
+            is_blocked: false,
+            chat_room_exit_at_ms: None,
+            hide_address: false,
+        }
+    }
+
     pub fn has_public_key(&self) -> bool {
         is_valid_public_key_hex(&self.public_key_hex)
     }
@@ -547,9 +565,59 @@ pub fn list_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, ContactsE
     Ok(list)
 }
 
+/// The blocked contacts as last read. Kept for every message, file piece and connection that asks.
+struct BlockList {
+    path: PathBuf,
+    version: u64,
+    blocked: Vec<Identity>,
+}
+
+static BLOCK_LIST: Mutex<Option<BlockList>> = Mutex::new(None);
+
+/// Run `f` on the blocked contacts. `None` if the contacts can't be read and never could be since
+/// the app started; after that, the last known list counts.
+fn with_block_list<T>(app_namespace: &str, f: impl FnOnce(&[Identity]) -> T) -> Option<T> {
+    let path = contacts_v1_path(&storage_config_for_namespace(app_namespace)).ok()?;
+    let mut last = BLOCK_LIST.lock().unwrap_or_else(|e| e.into_inner());
+    let version = contacts_change_version();
+    if !last.as_ref().is_some_and(|l| l.path == path && l.version == version) {
+        match list_contacts(app_namespace) {
+            Ok(list) => {
+                let blocked = list
+                    .iter()
+                    .filter(|c| c.is_blocked)
+                    .filter_map(|c| Identity::parse(c.public_key_hex.trim()).ok())
+                    .collect();
+                *last = Some(BlockList { path: path.clone(), version, blocked });
+            }
+            Err(e) => flow_log::warn("Contacts", format!("blocked contacts not read: {e}")),
+        }
+    }
+    last.as_ref().filter(|l| l.path == path).map(|l| f(&l.blocked))
+}
+
 /// Whether the person blocked this contact.
 pub fn is_blocked(app_namespace: &str, public_key_hex: &str) -> bool {
-    matches!(find_by_public_key(app_namespace, public_key_hex), Ok(Some(c)) if c.is_blocked)
+    let Ok(id) = Identity::parse(public_key_hex.trim()) else {
+        return false;
+    };
+    with_block_list(app_namespace, |blocked| blocked.contains(&id)).unwrap_or(false)
+}
+
+/// Whether nothing from this contact may come in: blocked, or nobody can tell.
+pub(crate) fn is_shut_out(app_namespace: &str, public_key_hex: &str) -> bool {
+    !knows_who_is_blocked(app_namespace) || is_blocked(app_namespace, public_key_hex)
+}
+
+/// False while the contacts can't be read. Nothing is taken in then, and nothing is confirmed, so
+/// senders and the mailbox keep it for later.
+pub(crate) fn knows_who_is_blocked(app_namespace: &str) -> bool {
+    with_block_list(app_namespace, |_| ()).is_some()
+}
+
+/// The blocked contacts are read again: another identity may be open now.
+pub(crate) fn forget_block_list() {
+    *BLOCK_LIST.lock().unwrap_or_else(|e| e.into_inner()) = None;
 }
 
 pub fn find_by_public_key(
@@ -634,12 +702,8 @@ pub fn upsert_contact(
             created_at_ms: base.created_at_ms.or(Some(now)),
             updated_at_ms: Some(now),
             is_known: contact.is_known || base.is_known,
-            // Inbound preview upserts keep block sticky; explicit `is_known` upserts honor block.
-            is_blocked: if contact.is_known {
-                contact.is_blocked
-            } else {
-                contact.is_blocked || base.is_blocked
-            },
+            // Only `set_contact_trust` lifts a block.
+            is_blocked: contact.is_blocked || base.is_blocked,
             chat_room_exit_at_ms: contact.chat_room_exit_at_ms.or(base.chat_room_exit_at_ms),
             hide_address: base.hide_address,
         };
@@ -660,11 +724,19 @@ pub fn upsert_contact(
     })
 }
 
+/// Forget a contact. Of a blocked one the block stays, without a name.
 pub fn remove_contact(app_namespace: &str, contact: &SavedContact) -> Result<(), ContactsError> {
     with_store(app_namespace, |_path, mut all| {
         let list = all.entry(app_namespace.to_string()).or_default();
         if let Some(i) = index_of(list, contact) {
-            list.remove(i);
+            let old = list.remove(i);
+            if old.is_blocked {
+                list.push(SavedContact {
+                    is_blocked: true,
+                    hide_address: old.hide_address,
+                    ..SavedContact::unknown(old.public_key_hex)
+                });
+            }
         }
         Ok(((), all))
     })
@@ -1142,7 +1214,7 @@ mod tests {
     }
 
     #[test]
-    fn upsert_known_clears_block_inbound_keeps_block() {
+    fn no_upsert_lifts_a_block() {
         let iso = Isolate::new();
         let ns = "dev.contacts.block_merge";
         let cfg = iso.cfg(ns);
@@ -1189,7 +1261,7 @@ mod tests {
         .unwrap();
         let added = find_by_public_key(ns, REMOTE_PK).unwrap().unwrap();
         assert!(added.is_known);
-        assert!(!added.is_blocked);
+        assert!(added.is_blocked);
 
         set_contact_trust(ns, REMOTE_PK, None, Some(true)).unwrap();
         upsert_contact(
@@ -1213,6 +1285,36 @@ mod tests {
         let preview = find_by_public_key(ns, REMOTE_PK).unwrap().unwrap();
         assert!(preview.is_blocked);
         assert_eq!(preview.last_message_preview.as_deref(), Some("hey"));
+    }
+
+    #[test]
+    fn unreadable_contacts_let_nobody_in_unless_the_blocked_are_known() {
+        let iso = Isolate::new();
+        let ns = "dev.contacts.unreadable";
+        let cfg = iso.cfg(ns);
+        let _id = create_or_unlock_identity_v1(&cfg, "pw").unwrap();
+        const OTHER: &str = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+        assert!(!is_shut_out(ns, OTHER));
+        for pk in [REMOTE_PK, OTHER] {
+            upsert_contact(ns, SavedContact::unknown(pk.into())).unwrap();
+        }
+        set_contact_trust(ns, REMOTE_PK, None, Some(true)).unwrap();
+        assert!(is_blocked(ns, REMOTE_PK) && !is_shut_out(ns, OTHER));
+
+        let path = contacts_v1_path(&cfg).unwrap();
+        let sealed = contacts_document(&path).sealed_path(&local_store::current_key().unwrap());
+        let good = fs::read(&sealed).unwrap();
+        fs::remove_file(&sealed).unwrap();
+        fs::create_dir(&sealed).unwrap();
+        bump_change();
+        assert!(list_contacts(ns).is_err());
+        assert!(is_shut_out(ns, REMOTE_PK) && !is_shut_out(ns, OTHER), "last known list");
+        forget_block_list();
+        assert!(!knows_who_is_blocked(ns));
+        assert!(is_shut_out(ns, OTHER) && !is_blocked(ns, OTHER), "nobody can tell");
+        fs::remove_dir(&sealed).unwrap();
+        fs::write(&sealed, good).unwrap();
+        assert!(is_shut_out(ns, REMOTE_PK) && !is_shut_out(ns, OTHER), "readable again");
     }
 
     #[test]

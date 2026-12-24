@@ -226,7 +226,7 @@ pub fn notify_voice_note_played(sender_pk: &str, message_id: &str) {
         return;
     }
     if let Some(ns) = active_app_namespace() {
-        if patch_already_sent(&ns, &sender, mid) {
+        if crate::contacts_v1::is_blocked(&ns, &sender) || patch_already_sent(&ns, &sender, mid) {
             return;
         }
     }

@@ -42,7 +42,7 @@ pub fn p2p_set_availability_status(status_raw: &str) -> Value {
     if let Some(out_tx) = out_tx {
         if let Ok(contacts) = crate::contacts_v1::list_contacts(&ns) {
             for c in contacts {
-                if !c.has_public_key() {
+                if !c.has_public_key() || c.is_blocked {
                     continue;
                 }
                 if out_tx
