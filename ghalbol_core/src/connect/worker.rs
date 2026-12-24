@@ -198,6 +198,9 @@ pub async fn run_connect_node_with_std_io(
             }
             _ = upkeep.tick() => {
                 keep_address_private(&session, &registry, &discovery, listen_port, &mut announced);
+                // Here and not only when the app asks for the call's state: with the screen off
+                // nothing asks, and the microphone must still stop.
+                crate::p2p_runtime::end_unanswered_calls(crate::call_state::now_ms());
                 run_connect_upkeep(
                     &identity,
                     Arc::clone(&registry),

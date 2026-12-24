@@ -400,16 +400,11 @@ fn resolve_end_call_target() -> Option<(String, String)> {
 mod call_end_tests {
     use super::*;
 
-    fn lock_tests() -> std::sync::MutexGuard<'static, ()> {
-        static L: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
-        L.get_or_init(|| std::sync::Mutex::new(())).lock().unwrap()
-    }
-
     const PK: &str = "03b5b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
 
     #[test]
     fn call_ended_by_peer_is_not_live() {
-        let _lock = lock_tests();
+        let _lock = call_state::lock_call_state_tests();
         crate::p2p::call_active::on_voice_start("live-1", PK);
         assert!(call_is_live("live-1"));
         assert!(!call_is_live("older-call"));
@@ -419,7 +414,7 @@ mod call_end_tests {
 
     #[test]
     fn resolve_end_call_from_ringing_store_without_host_snapshot() {
-        let _lock = lock_tests();
+        let _lock = call_state::lock_call_state_tests();
         call_state::clear_all_calls();
         if let Ok(mut g) = active_call().lock() {
             *g = None;

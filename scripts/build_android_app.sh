@@ -70,13 +70,6 @@ if [[ ! -f "$NDK_DIR/source.properties" || ! -f "$NDK_DIR/build/cmake/android.to
   cargo makepad android --sdk-path="$SDK_DIR" install-toolchain --full-ndk
 fi
 
-# audiopus_sys cannot cross-compile Opus; prebuild static libopus.a for arm64.
-OPUS_LIB="$ROOT/build/android-opus/arm64-v8a/lib"
-if [[ ! -f "$OPUS_LIB/libopus.a" ]]; then
-  echo "Building static libopus.a for Android arm64-v8a…" >&2
-  ANDROID_NDK_HOME="$NDK_DIR" PACK_ANDROID_ARM64_ONLY=1 "$ROOT/scripts/build_android_opus.sh"
-fi
-
 # Do NOT source android-ndk-env.sh here — it points CC_* / AR_* at Studio's NDK and
 # fights cargo-makepad's ANDROID_NDK_ROOT / clang (breaks aws-lc-sys cmake).
 unset ANDROID_NDK_HOME ANDROID_NDK_ROOT ANDROID_NDK_TOOLCHAIN_BIN ANDROID_NDK_HOST_TAG || true
@@ -96,13 +89,6 @@ unset CC_aarch64_linux_android CXX_aarch64_linux_android \
   CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_AR \
   CARGO_TARGET_I686_LINUX_ANDROID_AR \
   CARGO_TARGET_X86_64_LINUX_ANDROID_AR || true
-
-# Point audiopus_sys at the prebuilt static Opus (host-arch .so would fail link).
-export LIBOPUS_LIB_DIR="$OPUS_LIB"
-export LIBOPUS_STATIC=1
-export LIBOPUS_NO_PKG=1
-export OPUS_LIB_DIR="$OPUS_LIB"
-export OPUS_STATIC=1
 
 cd "$ROOT"
 # Agent shells may set CARGO_TARGET_DIR to a sandbox cache; keep the repo target/.

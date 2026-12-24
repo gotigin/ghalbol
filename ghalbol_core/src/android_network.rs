@@ -97,10 +97,10 @@ mod imp {
         }
     }
 
-    fn acquire_multicast_lock<'a>(
+    fn wifi_manager<'a>(
         env: &mut Env<'a>,
-        context: &JObject<'a>,
-    ) -> jni::errors::Result<jni::objects::Global<JObject<'static>>> {
+        context: &JObject,
+    ) -> jni::errors::Result<JObject<'a>> {
         // Application context: an Activity-scoped WifiManager leaks on older Android.
         let app = env
             .call_method(
@@ -129,6 +129,14 @@ mod imp {
         if wifi.is_null() {
             return Err(jni::errors::Error::NullPtr("no WifiManager"));
         }
+        Ok(wifi)
+    }
+
+    fn acquire_multicast_lock<'a>(
+        env: &mut Env<'a>,
+        context: &JObject<'a>,
+    ) -> jni::errors::Result<jni::objects::Global<JObject<'static>>> {
+        let wifi = wifi_manager(env, context)?;
         let tag = env.new_string("ghalbol-mdns")?;
         let lock = env
             .call_method(
@@ -138,27 +146,117 @@ mod imp {
                 &[JValue::Object(&tag)],
             )?
             .l()?;
+        acquire_lock(env, &lock)
+    }
+
+    fn acquire_lock(
+        env: &mut Env,
+        lock: &JObject,
+    ) -> jni::errors::Result<jni::objects::Global<JObject<'static>>> {
         env.call_method(
-            &lock,
+            lock,
             jni_str!("setReferenceCounted"),
             jni_sig!("(Z)V"),
             &[JValue::Bool(false)],
         )?;
-        env.call_method(&lock, jni_str!("acquire"), jni_sig!("()V"), &[])?;
+        env.call_method(lock, jni_str!("acquire"), jni_sig!("()V"), &[])?;
         if env.exception_check() {
             env.exception_clear();
             return Err(jni::errors::Error::JavaException);
         }
-        match env.new_global_ref(&lock) {
+        match env.new_global_ref(lock) {
             Ok(global) => Ok(global),
             Err(e) => {
-                let _ = env.call_method(&lock, jni_str!("release"), jni_sig!("()V"), &[]);
+                let _ = env.call_method(lock, jni_str!("release"), jni_sig!("()V"), &[]);
                 if env.exception_check() {
                     env.exception_clear();
                 }
                 Err(e)
             }
         }
+    }
+
+    // WifiManager.WIFI_MODE_FULL_*
+    const HIGH_PERF: i32 = 3;
+    const LOW_LATENCY: i32 = 4;
+
+    /// Keeps Wi-Fi out of power saving for as long as a call lasts. Otherwise the radio sleeps
+    /// between packets, which delays them and can lose them. Needs `WAKE_LOCK` in the manifest.
+    pub struct CallWifi(Vec<jni::objects::Global<JObject<'static>>>);
+
+    impl CallWifi {
+        pub fn hold() -> Self {
+            // Low latency (Android 10) only counts while the app is
+            // on screen; the other one covers the rest, such as a phone held to the ear.
+            let mut locks = Vec::new();
+            for mode in [HIGH_PERF, LOW_LATENCY] {
+                match wifi_lock(mode) {
+                    Ok(lock) => locks.extend(lock),
+                    Err(e) => crate::p2p::native_log::warn(
+                        "call_media",
+                        format!("wifi lock mode {mode}: {e}"),
+                    ),
+                }
+            }
+            crate::p2p::native_log::info("call_media", format!("wifi locks held: {}", locks.len()));
+            Self(locks)
+        }
+    }
+
+    impl Drop for CallWifi {
+        fn drop(&mut self) {
+            if self.0.is_empty() || !crate::call_media::android_p2p_context_ready() {
+                return;
+            }
+            let vm = unsafe { JavaVM::from_raw(ndk_context::android_context().vm().cast()) };
+            for lock in self.0.drain(..) {
+                let released = vm.attach_current_thread(|env| -> jni::errors::Result<()> {
+                    env.call_method(&lock, jni_str!("release"), jni_sig!("()V"), &[])?;
+                    Ok(())
+                });
+                if let Err(e) = released {
+                    crate::p2p::native_log::warn("call_media", format!("wifi lock release: {e}"));
+                }
+            }
+        }
+    }
+
+    /// `None` when this Android version does not have `mode`.
+    fn wifi_lock(
+        mode: i32,
+    ) -> jni::errors::Result<Option<jni::objects::Global<JObject<'static>>>> {
+        const API_LOW_LATENCY: i32 = 29;
+        if !crate::call_media::android_p2p_context_ready() {
+            return Err(jni::errors::Error::NullPtr("no android context"));
+        }
+        let ctx = ndk_context::android_context();
+        let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
+        vm.attach_current_thread(|env| {
+            if mode == LOW_LATENCY {
+                let version = env.find_class(jni_str!("android/os/Build$VERSION"))?;
+                let api = env
+                    .get_static_field(&version, jni_str!("SDK_INT"), jni_sig!(int))?
+                    .i()?;
+                if api < API_LOW_LATENCY {
+                    return Ok(None);
+                }
+            }
+            let activity = unsafe { JObject::from_raw(env, ctx.context() as jni::sys::jobject) };
+            let context = env.new_local_ref(&activity)?;
+            // `activity` is Makepad's global ref. Dropping it would delete it.
+            std::mem::forget(activity);
+            let wifi = wifi_manager(env, &context)?;
+            let tag = env.new_string("ghalbol-call")?;
+            let lock = env
+                .call_method(
+                    &wifi,
+                    jni_str!("createWifiLock"),
+                    jni_sig!("(ILjava/lang/String;)Landroid/net/wifi/WifiManager$WifiLock;"),
+                    &[JValue::Int(mode), JValue::Object(&tag)],
+                )?
+                .l()?;
+            acquire_lock(env, &lock).map(Some)
+        })
     }
 
     fn with_connectivity_manager<F>(f: F) -> Result<OsNetworkSnapshot, String>
@@ -321,7 +419,7 @@ mod imp {
 }
 
 #[cfg(target_os = "android")]
-pub use imp::{hold_multicast_lock, probe_connectivity_truth};
+pub use imp::{CallWifi, hold_multicast_lock, probe_connectivity_truth};
 
 #[cfg(not(target_os = "android"))]
 use crate::p2p::network_transport::OsNetworkSnapshot;
