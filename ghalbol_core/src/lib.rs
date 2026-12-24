@@ -95,6 +95,7 @@ mod incoming_call_notify;
 mod keystore_v1;
 mod local_media;
 mod local_store;
+mod flutter_upgrade;
 mod local_upgrade;
 #[cfg(not(target_arch = "wasm32"))]
 mod message_notify;

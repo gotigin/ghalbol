@@ -22,6 +22,7 @@ pub(crate) fn after_unlock(app_namespace: &str) {
     let cfg = app_paths::storage_config_for_namespace(app_namespace);
     local_media::remove_open_copies_in(&cfg);
     seal_documents(app_namespace, &cfg);
+    crate::flutter_upgrade::remove_old_data(app_namespace, &cfg);
     let spawned = std::thread::Builder::new()
         .name("seal-media".into())
         .spawn(move || seal_media(&cfg, &key));

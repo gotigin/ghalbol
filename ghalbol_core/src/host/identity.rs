@@ -69,7 +69,7 @@ pub fn install_android_context(vm: *mut std::ffi::c_void, activity: *mut std::ff
         Ok(())
     });
     if let Ok(dir) = crate::incoming_call_android::android_files_dir() {
-        if let Err(e) = crate::app_paths::adopt_flutter_data(std::path::Path::new(&dir)) {
+        if let Err(e) = crate::flutter_upgrade::copy_old_data(std::path::Path::new(&dir)) {
             crate::flow_log::warn("app", format!("data of the earlier version: {e}"));
         }
         crate::app_paths::configure_android_data_directory(&dir);
@@ -316,6 +316,8 @@ pub fn delete_identity(app_namespace: &str, password: &str) -> Result<(), String
     require_app_password(password)?;
     unlock(app_namespace, password)?;
     crate::delete_stored_identity_v1(&cfg(app_namespace)).map_err(|e| e.to_string())?;
+    // Else the next start would bring the deleted identity back.
+    crate::flutter_upgrade::delete_old_identity(&cfg(app_namespace)).map_err(|e| e.to_string())?;
     crate::android_biometric::on_identity_removed(app_namespace);
     lock();
     Ok(())

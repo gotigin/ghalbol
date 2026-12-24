@@ -471,6 +471,19 @@ pub(crate) fn absorb_plain_contacts(
     Ok(())
 }
 
+/// Whether every contact of the unencrypted file `old` is in the store.
+pub(crate) fn has_all_of(app_namespace: &str, old: &Path) -> Result<bool, ContactsError> {
+    if !plain_is_readable(old)? {
+        return Ok(false);
+    }
+    let now = list_contacts(app_namespace)?;
+    let old = read_plain(old)?;
+    Ok(old.get(app_namespace).is_none_or(|list| {
+        list.iter()
+            .all(|c| !c.has_public_key() || index_of(&now, c).is_some())
+    }))
+}
+
 fn with_store<T>(
     app_namespace: &str,
     f: impl FnOnce(
