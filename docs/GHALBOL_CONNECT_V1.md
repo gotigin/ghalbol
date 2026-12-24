@@ -238,9 +238,11 @@ A network change during a call (`run_connect_upkeep`, `call_direct::receive`):
 - A connection on which the peer's system confirms nothing for 4 seconds is closed (Linux and
   Android). If a call still rings then, its invitation is sent again over a new path: the first one
   may have gone into a network the peer has left. A peer that has it already ignores the second.
-- For 10 seconds after a call invitation, the caller asks twice a second whether the peer is still
-  there, with the empty keep-alive that every version answers. After 3 seconds without an answer it
-  closes the connection, and the invitation goes out again as above. The peer's system can confirm
+- An invitation also goes out again when another connection has taken the place of the one it was
+  sent on. The same holds for a hangup or a refusal for 10 seconds.
+- For 10 seconds after an invitation, a hangup or a refusal, its sender asks twice a second whether
+  the peer is still there, with the empty keep-alive that every version answers. After 3 seconds
+  without an answer it closes the connection, and the signal goes out again as above. The peer's system can confirm
   an invitation that its app never reads, and then the 4 seconds alone find nothing.
 - The same question goes to every connected peer when this device changes networks, and to a peer
   that asks for a connection through the server although one still looks open here.

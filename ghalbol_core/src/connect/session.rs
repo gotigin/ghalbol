@@ -3,6 +3,7 @@
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex, RwLock};
+use std::time::{Duration, Instant};
 
 use crate::call_sig_v1::CallSigKind;
 use super::types::{
@@ -36,6 +37,8 @@ const MAX_PENDING_OUTBOX: usize = 2_048;
 const MAX_PENDING_CALL_SIGNALS: usize = 64;
 /// How long a call signal that could not go out is tried again: as long as a call may ring.
 const CALL_SIGNAL_RETRY_MS: i64 = crate::call_state::MAX_LIVE_CALL_INVITE_AGE_MS;
+/// A dead connection is found within this time after the end of a call was sent on it.
+const CALL_END_WATCH: Duration = Duration::from_secs(10);
 /// Bound in-memory ack dedupe sets (permanent id strings only).
 const MAX_ACK_DEDUPE_SET: usize = 8_192;
 /// One live call is normal; refuse adversarial register storms of unique call_ids.
@@ -55,8 +58,9 @@ pub(crate) struct SessionState {
     pending_played_acks: RwLock<VecDeque<PendingReadAck>>,
     pending_delivery_acks: RwLock<VecDeque<PendingDeliveryAck>>,
     pending_call_signals: RwLock<VecDeque<PendingCallSignal>>,
-    /// The last call invitation that went out, see [`Self::take_lost_invite`].
-    sent_invite: Mutex<Option<PendingCallSignal>>,
+    /// The last invitation or end of a call that went out, and when, see
+    /// [`Self::take_lost_call_signal`].
+    sent_call_signal: Mutex<Option<(PendingCallSignal, Instant)>>,
     /// Contacts to whom a connection over the internet is being opened, see [`WanOpening`].
     wan_openings: Mutex<HashSet<SessionPeer>>,
     read_ack_confirmed: RwLock<HashSet<String>>,
@@ -133,7 +137,7 @@ impl SessionState {
             pending_played_acks: RwLock::new(VecDeque::new()),
             pending_delivery_acks: RwLock::new(VecDeque::new()),
             pending_call_signals: RwLock::new(VecDeque::new()),
-            sent_invite: Mutex::new(None),
+            sent_call_signal: Mutex::new(None),
             wan_openings: Mutex::new(HashSet::new()),
             read_ack_confirmed: RwLock::new(HashSet::new()),
             played_ack_confirmed: RwLock::new(HashSet::new()),
@@ -276,21 +280,27 @@ impl SessionState {
         }
     }
 
-    pub(crate) fn note_invite_sent(&self, invite: PendingCallSignal) {
-        if let Ok(mut sent) = self.sent_invite.lock() {
-            *sent = Some(invite);
+    pub(crate) fn note_call_signal_sent(&self, signal: PendingCallSignal) {
+        if let Ok(mut sent) = self.sent_call_signal.lock() {
+            *sent = Some((signal, Instant::now()));
         }
     }
 
-    /// The invitation of a call that still rings, although the connection it went out on is gone:
-    /// it may never have arrived. A peer that has it ignores a second one.
-    pub(crate) fn take_lost_invite(
+    /// An invitation of a call that still rings, or the end of a call, whose connection is gone:
+    /// it may never have arrived. A peer that has it ignores a second one. `age`: how long the
+    /// peer's open session exists. One that is younger than the signal replaced the session on
+    /// which the signal went out.
+    pub(crate) fn take_lost_call_signal(
         &self,
-        connected: impl Fn(&SessionPeer) -> bool,
+        age: impl Fn(&SessionPeer) -> Option<Duration>,
     ) -> Option<PendingCallSignal> {
-        let mut sent = self.sent_invite.lock().ok()?;
-        sent.take_if(|invite| !crate::call_state::is_dialing(&invite.call_id));
-        sent.take_if(|invite| !connected(&invite.peer))
+        let mut sent = self.sent_call_signal.lock().ok()?;
+        sent.take_if(|(signal, at)| match signal.signal_kind {
+            CallSigKind::Invite => !crate::call_state::is_dialing(&signal.call_id),
+            _ => at.elapsed() >= CALL_END_WATCH,
+        });
+        sent.take_if(|(signal, at)| age(&signal.peer).is_none_or(|age| age < at.elapsed()))
+            .map(|(signal, _)| signal)
     }
 
     /// `None` while another task opens a connection to this contact over the internet. Two at the
@@ -1210,13 +1220,21 @@ mod bound_tests {
         };
         let dial = |kind| crate::call_state::apply_outbound_ex(&peer, "lost-1", kind, false).unwrap();
         dial(CallSigKind::Invite);
-        s.note_invite_sent(invite("lost-1"));
-        assert!(s.take_lost_invite(|_| true).is_none());
-        assert_eq!(s.take_lost_invite(|_| false).unwrap().call_id, "lost-1");
-        assert!(s.take_lost_invite(|_| false).is_none(), "once for each connection");
-        s.note_invite_sent(invite("lost-1"));
+        let old = |_: &SessionPeer| Some(Duration::from_secs(60));
+        let new = |_: &SessionPeer| Some(Duration::ZERO);
+        s.note_call_signal_sent(invite("lost-1"));
+        assert!(s.take_lost_call_signal(old).is_none());
+        assert_eq!(s.take_lost_call_signal(|_| None).unwrap().call_id, "lost-1");
+        assert!(s.take_lost_call_signal(|_| None).is_none(), "once for each connection");
+        s.note_call_signal_sent(invite("lost-1"));
+        std::thread::sleep(Duration::from_millis(2));
+        assert!(s.take_lost_call_signal(new).is_some(), "another session took its place");
+        s.note_call_signal_sent(invite("lost-1"));
         dial(CallSigKind::Hangup);
-        assert!(s.take_lost_invite(|_| false).is_none(), "the call is over");
+        assert!(s.take_lost_call_signal(|_| None).is_none(), "the call is over");
+        s.note_call_signal_sent(call_signal(CallSigKind::Hangup, "lost-1", &peer, 1));
+        assert!(s.take_lost_call_signal(old).is_none());
+        assert!(s.take_lost_call_signal(|_| None).is_some(), "the peer may still ring");
     }
 
     #[test]

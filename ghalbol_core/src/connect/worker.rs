@@ -386,7 +386,7 @@ fn run_connect_upkeep(
         );
     }
 
-    resend_lost_invite(identity, &registry, &session, &events_tx);
+    resend_lost_call_signal(&registry, &session, &events_tx);
     retry_waiting_call_signal(identity, &registry, &session, &events_tx);
     let lost = reopen_call_session(identity, &registry, &session, &events_tx);
     let poll_every = if lost { BRIDGE_PENDING_POLL_LOST_MS } else { BRIDGE_PENDING_POLL_MS };
@@ -538,30 +538,28 @@ fn reopen_call_session(
     true
 }
 
-/// Send the invitation of a ringing call again when the connection it went out on is gone.
-fn resend_lost_invite(
-    identity: &crate::DecryptedIdentity,
+/// Send the invitation or the end of a call again when the connection it went out on is gone.
+/// What has no connection goes out in [`retry_waiting_call_signal`].
+fn resend_lost_call_signal(
     registry: &Arc<PeerSessionRegistry>,
     session: &Arc<SessionState>,
     events_tx: &std::sync::mpsc::Sender<GossipChatEvent>,
 ) {
     super::peer_session::prune_closed_writers(&registry.writers);
-    let Some(invite) = session.take_lost_invite(|peer| registry.writer_open(peer)) else {
+    let age = |p: &SessionPeer| registry.writer_open(p).then(|| registry.session_age(p)).flatten();
+    let Some(signal) = session.take_lost_call_signal(age) else {
         return;
     };
-    native_log::info("connect", format!("invite again call_id={}", invite.call_id));
-    let (peer, pk) = (invite.peer.clone(), invite.recipient_public_key_hex.clone());
-    let call_id = invite.call_id.clone();
-    session.enqueue_pending_call_signal(invite);
-    if crate::coord_runtime::coord_is_configured() {
-        tokio::spawn(super::outbound::open_wan_session(
-            Arc::clone(registry),
+    let kind = signal.signal_kind.wire_name();
+    native_log::info("connect", format!("{kind} again call_id={}", signal.call_id));
+    let peer = signal.peer.clone();
+    session.enqueue_pending_call_signal(signal);
+    if registry.writer_open(&peer) {
+        tokio::spawn(super::outbox_acks::flush_pending_call_signals(
             Arc::clone(session),
-            identity.clone(),
-            events_tx.clone(),
-            peer,
-            pk,
-            call_id,
+            Arc::clone(&registry.writers),
+            vec![peer],
+            Some(events_tx.clone()),
         ));
     }
 }

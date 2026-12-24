@@ -494,9 +494,12 @@ pub(crate) async fn flush_pending_call_signals(
                         recipient_public_key_hex: call.recipient_public_key_hex.clone(),
                     });
                 }
-                if call.signal_kind == CallSigKind::Invite {
+                if matches!(
+                    call.signal_kind,
+                    CallSigKind::Invite | CallSigKind::Hangup | CallSigKind::Reject
+                ) {
                     super::peer_session::ask_still_there(&writers, &call.peer);
-                    session.note_invite_sent(call);
+                    session.note_call_signal_sent(call);
                 }
             }
             Err(e) => {
