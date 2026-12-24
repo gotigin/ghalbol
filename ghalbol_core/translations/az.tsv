@@ -77,7 +77,8 @@ create_identity	Şəxsiyyət yarat
 import_identity	Şəxsiyyəti idxal et
 hint_unlock	Bu cihazın kilidini açmaq üçün parolunuzu daxil edin.
 hint_unlock_long	Bu cihazın kilidini açmaq üçün parolunuzu daxil edin. Tətbiq parolu şəxsiyyətinizi bu cihazda şifrələyir və heç vaxt serverə göndərilmir.
-hint_create	Parol və alqoritm seçin. Tətbiq parolu şəxsiyyətinizi bu cihazda şifrələyir və heç vaxt serverə göndərilmir.
+hint_create	Parol seçin. Tətbiq parolu şəxsiyyətinizi bu cihazda şifrələyir və heç vaxt serverə göndərilmir.
+advanced	Əlavə seçimlər
 hint_import_key	Şəxsi açarı yapışdırın və onun alqoritmini seçin (secp256k1, ed25519 və ya ecdsa-p256).
 import_existing_key	Mövcud açarı idxal et
 create_new_identity	Yeni şəxsiyyət yarat

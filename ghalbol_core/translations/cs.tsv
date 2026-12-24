@@ -77,7 +77,8 @@ create_identity	Vytvořit identitu
 import_identity	Importovat identitu
 hint_unlock	Zadejte heslo a odemkněte toto zařízení.
 hint_unlock_long	Zadejte heslo a odemkněte toto zařízení. Heslo aplikace šifruje vaši identitu na tomto zařízení a nikdy se neodesílá na server.
-hint_create	Zvolte heslo a algoritmus. Heslo aplikace šifruje vaši identitu na tomto zařízení a nikdy se neodesílá na server.
+hint_create	Zvolte heslo. Heslo aplikace šifruje vaši identitu na tomto zařízení a nikdy se neodesílá na server.
+advanced	Pokročilé
 hint_import_key	Vložte soukromý klíč a vyberte jeho algoritmus (secp256k1, ed25519 nebo ecdsa-p256).
 import_existing_key	Importovat existující klíč
 create_new_identity	Vytvořit novou identitu

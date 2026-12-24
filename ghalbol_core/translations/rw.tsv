@@ -77,7 +77,8 @@ create_identity	Kora umwirondoro
 import_identity	Injiza umwirondoro
 hint_unlock	Andika ijambobanga kugira ngo ufungure iki gikoresho.
 hint_unlock_long	Andika ijambobanga kugira ngo ufungure iki gikoresho. Ijambobanga rya porogaramu rihisha umwirondoro wawe kuri iki gikoresho kandi ntiryoherezwa kuri seriveri.
-hint_create	Hitamo ijambobanga n'uburyo bwo guhisha. Ijambobanga rya porogaramu rihisha umwirondoro wawe kuri iki gikoresho kandi ntiryoherezwa kuri seriveri.
+hint_create	Hitamo ijambobanga. Ijambobanga rya porogaramu rihisha umwirondoro wawe kuri iki gikoresho kandi ntiryoherezwa kuri seriveri.
+advanced	Andi mahitamo
 hint_import_key	Shyiramo urufunguzo bwite hanyuma uhitemo uburyo bwarwo (secp256k1, ed25519, cyangwa ecdsa-p256).
 import_existing_key	Injiza urufunguzo rusanzwe
 create_new_identity	Kora umwirondoro mushya

@@ -77,7 +77,8 @@ create_identity	Opret identitet
 import_identity	Importér identitet
 hint_unlock	Indtast din adgangskode for at låse denne enhed op.
 hint_unlock_long	Indtast din adgangskode for at låse denne enhed op. App-adgangskoden krypterer din identitet på denne enhed og sendes aldrig til en server.
-hint_create	Vælg en adgangskode og en algoritme. App-adgangskoden krypterer din identitet på denne enhed og sendes aldrig til en server.
+hint_create	Vælg en adgangskode. App-adgangskoden krypterer din identitet på denne enhed og sendes aldrig til en server.
+advanced	Avanceret
 hint_import_key	Indsæt en privat nøgle, og vælg dens algoritme (secp256k1, ed25519 eller ecdsa-p256).
 import_existing_key	Importér en eksisterende nøgle
 create_new_identity	Opret en ny identitet

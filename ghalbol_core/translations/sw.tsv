@@ -77,7 +77,8 @@ create_identity	Unda utambulisho
 import_identity	Leta utambulisho
 hint_unlock	Weka nenosiri lako ili kufungua kifaa hiki.
 hint_unlock_long	Weka nenosiri lako ili kufungua kifaa hiki. Nenosiri la programu husimba utambulisho wako kwenye kifaa hiki na halitumwi kamwe kwa seva.
-hint_create	Chagua nenosiri na algoriti. Nenosiri la programu husimba utambulisho wako kwenye kifaa hiki na halitumwi kamwe kwa seva.
+hint_create	Chagua nenosiri. Nenosiri la programu husimba utambulisho wako kwenye kifaa hiki na halitumwi kamwe kwa seva.
+advanced	Chaguo za kina
 hint_import_key	Bandika ufunguo binafsi na uchague algoriti yake (secp256k1, ed25519 au ecdsa-p256).
 import_existing_key	Leta ufunguo uliopo
 create_new_identity	Unda utambulisho mpya

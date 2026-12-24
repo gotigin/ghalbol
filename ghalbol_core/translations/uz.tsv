@@ -77,7 +77,8 @@ create_identity	Identifikator yaratish
 import_identity	Identifikatorni import qilish
 hint_unlock	Bu qurilma qulfini ochish uchun parolingizni kiriting.
 hint_unlock_long	Bu qurilma qulfini ochish uchun parolingizni kiriting. Ilova paroli identifikatoringizni shu qurilmada shifrlaydi va hech qachon serverga yuborilmaydi.
-hint_create	Parol va algoritmni tanlang. Ilova paroli identifikatoringizni shu qurilmada shifrlaydi va hech qachon serverga yuborilmaydi.
+hint_create	Parol tanlang. Ilova paroli identifikatoringizni shu qurilmada shifrlaydi va hech qachon serverga yuborilmaydi.
+advanced	Qo‘shimcha
 hint_import_key	Shaxsiy kalitni qoʻying va uning algoritmini tanlang (secp256k1, ed25519 yoki ecdsa-p256).
 import_existing_key	Mavjud kalitni import qilish
 create_new_identity	Yangi identifikator yaratish

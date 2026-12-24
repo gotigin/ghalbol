@@ -77,7 +77,8 @@ create_identity	Kimlik oluştur
 import_identity	Kimlik içe aktar
 hint_unlock	Bu cihazın kilidini açmak için parolanızı girin.
 hint_unlock_long	Bu cihazın kilidini açmak için parolanızı girin. Uygulama parolası kimliğinizi bu cihazda şifreler ve hiçbir zaman bir sunucuya gönderilmez.
-hint_create	Bir parola ve algoritma seçin. Uygulama parolası kimliğinizi bu cihazda şifreler ve hiçbir zaman bir sunucuya gönderilmez.
+hint_create	Bir parola seçin. Uygulama parolası kimliğinizi bu cihazda şifreler ve hiçbir zaman bir sunucuya gönderilmez.
+advanced	Gelişmiş
 hint_import_key	Bir özel anahtar yapıştırın ve algoritmasını seçin (secp256k1, ed25519 veya ecdsa-p256).
 import_existing_key	Mevcut bir anahtarı içe aktar
 create_new_identity	Yeni kimlik oluştur

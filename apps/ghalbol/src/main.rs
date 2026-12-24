@@ -122,6 +122,9 @@ pub struct App {
     password_page: String,
     #[rust]
     create_new: bool,
+    /// "Advanced" was tapped for a new account: its algorithm can be chosen.
+    #[rust]
+    choose_algorithm: bool,
     #[rust]
     algorithm: String,
     #[rust]
@@ -392,8 +395,7 @@ impl App {
     fn on_event(&mut self, cx: &mut Cx, event: &Event) {
         if self.namespace.is_empty() {
             self.namespace = host::default_app_namespace();
-            self.create_new = true;
-            self.algorithm = "secp256k1".into();
+            self.begin_new_account();
             #[cfg(not(target_os = "android"))]
             ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
             self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);

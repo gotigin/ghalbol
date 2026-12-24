@@ -71,7 +71,8 @@ create_identity	Crea una identitat
 import_identity	Importa una identitat
 hint_unlock	Introdueix la contrasenya per desbloquejar aquest dispositiu.
 hint_unlock_long	Introdueix la contrasenya per desbloquejar aquest dispositiu. La contrasenya de l'aplicació xifra la teva identitat en aquest dispositiu i mai no s'envia a cap servidor.
-hint_create	Tria una contrasenya i un algorisme. La contrasenya de l'aplicació xifra la teva identitat en aquest dispositiu i mai no s'envia a cap servidor.
+hint_create	Tria una contrasenya. La contrasenya de l'aplicació xifra la teva identitat en aquest dispositiu i mai no s'envia a cap servidor.
+advanced	Avançat
 hint_import_key	Enganxa una clau privada i tria'n l'algorisme (secp256k1, ed25519 o ecdsa-p256).
 import_existing_key	Importa una clau existent
 create_new_identity	Crea una identitat nova

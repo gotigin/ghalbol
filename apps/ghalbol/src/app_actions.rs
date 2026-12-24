@@ -93,9 +93,17 @@ impl MatchEvent for App {
                     self.reset_unlock_screen(cx);
                 }
             } else {
-                self.create_new = !self.create_new;
+                if self.create_new {
+                    self.create_new = false;
+                } else {
+                    self.begin_new_account();
+                }
                 self.push_identity_copy(cx);
             }
+        }
+        if self.ui.button(cx, ids!(advanced_button)).clicked(actions) {
+            self.choose_algorithm = true;
+            self.push_identity_copy(cx);
         }
         if self.ui.button(cx, ids!(algo_secp)).clicked(actions) {
             self.algorithm = "secp256k1".into();
@@ -125,7 +133,7 @@ impl MatchEvent for App {
                     self.call_open = false;
                     self.clear_unlock_fields(cx);
                     self.confirm_delete = false;
-                    self.create_new = true;
+                    self.begin_new_account();
                     script_eval!(cx, {
                         mod.state.screen = "identity"
                         ui.hub_view.set_visible(false)

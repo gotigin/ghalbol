@@ -77,7 +77,8 @@ create_identity	创建身份
 import_identity	导入身份
 hint_unlock	输入密码以解锁此设备。
 hint_unlock_long	输入密码以解锁此设备。应用密码用于在此设备上加密你的身份，绝不会发送到服务器。
-hint_create	请设置密码并选择算法。应用密码用于在此设备上加密你的身份，绝不会发送到服务器。
+hint_create	请设置密码。应用密码用于在此设备上加密你的身份，绝不会发送到服务器。
+advanced	高级
 hint_import_key	粘贴私钥并选择其算法（secp256k1、ed25519 或 ecdsa-p256）。
 import_existing_key	导入现有私钥
 create_new_identity	创建新身份

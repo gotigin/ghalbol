@@ -77,7 +77,8 @@ create_identity	Créer une identité
 import_identity	Importer une identité
 hint_unlock	Saisissez votre mot de passe pour déverrouiller cet appareil.
 hint_unlock_long	Saisissez votre mot de passe pour déverrouiller cet appareil. Le mot de passe de l’app chiffre votre identité sur cet appareil et n’est jamais envoyé à un serveur.
-hint_create	Choisissez un mot de passe et un algorithme. Le mot de passe de l’app chiffre votre identité sur cet appareil et n’est jamais envoyé à un serveur.
+hint_create	Choisissez un mot de passe. Le mot de passe de l’app chiffre votre identité sur cet appareil et n’est jamais envoyé à un serveur.
+advanced	Options avancées
 hint_import_key	Collez une clé privée et choisissez son algorithme (secp256k1, ed25519 ou ecdsa-p256).
 import_existing_key	Importer une clé existante
 create_new_identity	Créer une nouvelle identité

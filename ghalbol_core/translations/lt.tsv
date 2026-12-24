@@ -71,7 +71,8 @@ create_identity	Sukurti tapatybę
 import_identity	Importuoti tapatybę
 hint_unlock	Įveskite slaptažodį, kad atrakintumėte šį įrenginį.
 hint_unlock_long	Įveskite slaptažodį, kad atrakintumėte šį įrenginį. Programos slaptažodis užšifruoja jūsų tapatybę šiame įrenginyje ir niekada nesiunčiamas į serverį.
-hint_create	Pasirinkite slaptažodį ir algoritmą. Programos slaptažodis užšifruoja jūsų tapatybę šiame įrenginyje ir niekada nesiunčiamas į serverį.
+hint_create	Pasirinkite slaptažodį. Programos slaptažodis užšifruoja jūsų tapatybę šiame įrenginyje ir niekada nesiunčiamas į serverį.
+advanced	Išplėstinės parinktys
 hint_import_key	Įklijuokite privatųjį raktą ir pasirinkite jo algoritmą (secp256k1, ed25519 arba ecdsa-p256).
 import_existing_key	Importuoti esamą raktą
 create_new_identity	Sukurti naują tapatybę

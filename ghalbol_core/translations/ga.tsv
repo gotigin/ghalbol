@@ -71,7 +71,8 @@ create_identity	Cruthaigh aitheantas
 import_identity	Iompórtáil aitheantas
 hint_unlock	Cuir isteach do phasfhocal chun an gléas seo a dhíghlasáil.
 hint_unlock_long	Cuir isteach do phasfhocal chun an gléas seo a dhíghlasáil. Criptíonn pasfhocal na haipe d'aitheantas ar an ngléas seo agus ní sheoltar chuig freastalaí riamh é.
-hint_create	Roghnaigh pasfhocal agus algartam. Criptíonn pasfhocal na haipe d'aitheantas ar an ngléas seo agus ní sheoltar chuig freastalaí riamh é.
+hint_create	Roghnaigh pasfhocal. Criptíonn pasfhocal na haipe d'aitheantas ar an ngléas seo agus ní sheoltar chuig freastalaí riamh é.
+advanced	Ardroghanna
 hint_import_key	Greamaigh eochair phríobháideach agus roghnaigh a halgartam (secp256k1, ed25519 nó ecdsa-p256).
 import_existing_key	Iompórtáil eochair atá ann cheana
 create_new_identity	Cruthaigh aitheantas nua

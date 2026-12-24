@@ -77,7 +77,8 @@ create_identity	Krijo identitet
 import_identity	Importo identitet
 hint_unlock	Shkruaj fjalëkalimin për të zhbllokuar këtë pajisje.
 hint_unlock_long	Shkruaj fjalëkalimin për të zhbllokuar këtë pajisje. Fjalëkalimi i aplikacionit e kodon identitetin tënd në këtë pajisje dhe nuk dërgohet kurrë në server.
-hint_create	Zgjidh një fjalëkalim dhe një algoritëm. Fjalëkalimi i aplikacionit e kodon identitetin tënd në këtë pajisje dhe nuk dërgohet kurrë në server.
+hint_create	Zgjidh një fjalëkalim. Fjalëkalimi i aplikacionit e kodon identitetin tënd në këtë pajisje dhe nuk dërgohet kurrë në server.
+advanced	Të përparuara
 hint_import_key	Ngjit një çelës privat dhe zgjidh algoritmin e tij (secp256k1, ed25519 ose ecdsa-p256).
 import_existing_key	Importo një çelës ekzistues
 create_new_identity	Krijo një identitet të ri

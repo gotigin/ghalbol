@@ -71,7 +71,8 @@ create_identity	Búa til auðkenni
 import_identity	Flytja inn auðkenni
 hint_unlock	Sláðu inn lykilorðið til að opna þetta tæki.
 hint_unlock_long	Sláðu inn lykilorðið til að opna þetta tæki. Lykilorð forritsins dulkóðar auðkennið þitt á þessu tæki og er aldrei sent á netþjón.
-hint_create	Veldu lykilorð og reiknirit. Lykilorð forritsins dulkóðar auðkennið þitt á þessu tæki og er aldrei sent á netþjón.
+hint_create	Veldu lykilorð. Lykilorð forritsins dulkóðar auðkennið þitt á þessu tæki og er aldrei sent á netþjón.
+advanced	Ítarlegt
 hint_import_key	Límdu einkalykil og veldu reiknirit hans (secp256k1, ed25519 eða ecdsa-p256).
 import_existing_key	Flytja inn fyrirliggjandi lykil
 create_new_identity	Búa til nýtt auðkenni

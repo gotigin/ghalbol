@@ -77,7 +77,8 @@ create_identity	Ṣẹ̀dá ìdánimọ̀
 import_identity	Mú ìdánimọ̀ wọlé
 hint_unlock	Tẹ ọ̀rọ̀ ìgbaniwọlé rẹ láti ṣí ẹ̀rọ yìí sílẹ̀.
 hint_unlock_long	Tẹ ọ̀rọ̀ ìgbaniwọlé rẹ láti ṣí ẹ̀rọ yìí sílẹ̀. Ọ̀rọ̀ ìgbaniwọlé áàpù ń fi àṣírí di ìdánimọ̀ rẹ lórí ẹ̀rọ yìí, a kì í sì í fi ránṣẹ́ sí sáfà.
-hint_create	Yan ọ̀rọ̀ ìgbaniwọlé àti àlùgórídìmù. Ọ̀rọ̀ ìgbaniwọlé áàpù ń fi àṣírí di ìdánimọ̀ rẹ lórí ẹ̀rọ yìí, a kì í sì í fi ránṣẹ́ sí sáfà.
+hint_create	Yan ọ̀rọ̀ ìgbaniwọlé. Ọ̀rọ̀ ìgbaniwọlé áàpù ń fi àṣírí di ìdánimọ̀ rẹ lórí ẹ̀rọ yìí, a kì í sì í fi ránṣẹ́ sí sáfà.
+advanced	Àwọn àṣàyàn míràn
 hint_import_key	Lẹ kọ́kọ́rọ́ àdáni kan, kí o sì yan àlùgórídìmù rẹ̀ (secp256k1, ed25519, tàbí ecdsa-p256).
 import_existing_key	Mú kọ́kọ́rọ́ tí ó wà tẹ́lẹ̀ wọlé
 create_new_identity	Ṣẹ̀dá ìdánimọ̀ tuntun

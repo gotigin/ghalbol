@@ -77,7 +77,8 @@ create_identity	Sortu identitatea
 import_identity	Inportatu identitatea
 hint_unlock	Idatzi pasahitza gailu hau desblokeatzeko.
 hint_unlock_long	Idatzi pasahitza gailu hau desblokeatzeko. Aplikazioaren pasahitzak zure identitatea zifratzen du gailu honetan, eta ez da inoiz zerbitzari batera bidaltzen.
-hint_create	Aukeratu pasahitz bat eta algoritmo bat. Aplikazioaren pasahitzak zure identitatea zifratzen du gailu honetan, eta ez da inoiz zerbitzari batera bidaltzen.
+hint_create	Aukeratu pasahitz bat. Aplikazioaren pasahitzak zure identitatea zifratzen du gailu honetan, eta ez da inoiz zerbitzari batera bidaltzen.
+advanced	Aurreratua
 hint_import_key	Itsatsi gako pribatu bat eta aukeratu haren algoritmoa (secp256k1, ed25519 edo ecdsa-p256).
 import_existing_key	Inportatu lehendik dagoen gako bat
 create_new_identity	Sortu identitate berria

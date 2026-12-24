@@ -71,7 +71,8 @@ create_identity	Loo identiteet
 import_identity	Impordi identiteet
 hint_unlock	Selle seadme avamiseks sisesta parool.
 hint_unlock_long	Selle seadme avamiseks sisesta parool. Rakenduse parool krüpteerib sinu identiteedi selles seadmes ja seda ei saadeta kunagi serverisse.
-hint_create	Vali parool ja algoritm. Rakenduse parool krüpteerib sinu identiteedi selles seadmes ja seda ei saadeta kunagi serverisse.
+hint_create	Vali parool. Rakenduse parool krüpteerib sinu identiteedi selles seadmes ja seda ei saadeta kunagi serverisse.
+advanced	Täpsemalt
 hint_import_key	Kleebi privaatvõti ja vali selle algoritm (secp256k1, ed25519 või ecdsa-p256).
 import_existing_key	Impordi olemasolev võti
 create_new_identity	Loo uus identiteet

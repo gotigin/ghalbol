@@ -77,7 +77,8 @@ create_identity	Pynlong jingithuh
 import_identity	Wallam jingithuh
 hint_unlock	Thoh ka ktien rieh jong phi ban plie ia kane ka tiar.
 hint_unlock_long	Thoh ka ktien rieh jong phi ban plie ia kane ka tiar. Ka ktien rieh app ka pynrieh ia ka jingithuh jong phi ha kane ka tiar bad yn ym phah ia ka sha ka server.
-hint_create	Jied ka ktien rieh bad ka algorithm. Ka ktien rieh app ka pynrieh ia ka jingithuh jong phi ha kane ka tiar bad yn ym phah ia ka sha ka server.
+hint_create	Jied ka ktien rieh. Ka ktien rieh app ka pynrieh ia ka jingithuh jong phi ha kane ka tiar bad yn ym phah ia ka sha ka server.
+advanced	Kiwei ki jingjied
 hint_import_key	Pynshong ka kunji shimet bad jied ia ka algorithm jong ka (secp256k1, ed25519 ne ecdsa-p256).
 import_existing_key	Wallam ia ka kunji ba la don
 create_new_identity	Pynlong ka jingithuh thymmai

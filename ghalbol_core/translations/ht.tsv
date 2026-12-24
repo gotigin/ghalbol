@@ -77,7 +77,8 @@ create_identity	Kreye idantite
 import_identity	Enpòte idantite
 hint_unlock	Antre modpas ou pou debloke aparèy sa a.
 hint_unlock_long	Antre modpas ou pou debloke aparèy sa a. Modpas aplikasyon an chifre idantite w sou aparèy sa a, epi yo pa janm voye l bay okenn sèvè.
-hint_create	Chwazi yon modpas ak yon algoritm. Modpas aplikasyon an chifre idantite w sou aparèy sa a, epi yo pa janm voye l bay okenn sèvè.
+hint_create	Chwazi yon modpas. Modpas aplikasyon an chifre idantite w sou aparèy sa a, epi yo pa janm voye l bay okenn sèvè.
+advanced	Opsyon avanse
 hint_import_key	Kole yon kle prive epi chwazi algoritm li (secp256k1, ed25519 oswa ecdsa-p256).
 import_existing_key	Enpòte yon kle ki egziste deja
 create_new_identity	Kreye yon nouvo idantite

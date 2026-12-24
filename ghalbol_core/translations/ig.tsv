@@ -77,7 +77,8 @@ create_identity	Mepụta njirimara
 import_identity	Bubata njirimara
 hint_unlock	Tinye okwuntughe gị ka ị kpọghee ngwaọrụ a.
 hint_unlock_long	Tinye okwuntughe gị ka ị kpọghee ngwaọrụ a. Okwuntughe ngwa na-ezo njirimara gị na ngwaọrụ a, a naghịkwa eziga ya na sava.
-hint_create	Họrọ okwuntughe na algọridim. Okwuntughe ngwa na-ezo njirimara gị na ngwaọrụ a, a naghịkwa eziga ya na sava.
+hint_create	Họrọ okwuntughe. Okwuntughe ngwa na-ezo njirimara gị na ngwaọrụ a, a naghịkwa eziga ya na sava.
+advanced	Nhọrọ ndị ọzọ
 hint_import_key	Mado igodo nzuzo wee họrọ algọridim ya (secp256k1, ed25519, ma ọ bụ ecdsa-p256).
 import_existing_key	Bubata igodo dị adị
 create_new_identity	Mepụta njirimara ọhụrụ

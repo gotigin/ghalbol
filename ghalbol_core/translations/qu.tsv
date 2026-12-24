@@ -77,7 +77,8 @@ create_identity	Runa kayta paqarichiy
 import_identity	Runa kayta apamuy
 hint_unlock	Kay antachata kichanaykipaq pakasqa simiykita qillqay.
 hint_unlock_long	Kay antachata kichanaykipaq pakasqa simiykita qillqay. App pakasqa simiqa runa kayniykita kay antachapi pakan, manataq hayk'appas servidorman apachikunchu.
-hint_create	Pakasqa simita algoritmotawan akllay. App pakasqa simiqa runa kayniykita kay antachapi pakan, manataq hayk'appas servidorman apachikunchu.
+hint_create	Pakasqa simita akllay. App pakasqa simiqa runa kayniykita kay antachapi pakan, manataq hayk'appas servidorman apachikunchu.
+advanced	Astawan akllanakuna
 hint_import_key	Pakasqa kichanata k'askachiy, hinaspa algoritmonta akllay (secp256k1, ed25519 utaq ecdsa-p256).
 import_existing_key	Kachkaq kichanata apamuy
 create_new_identity	Musuq runa kayta paqarichiy

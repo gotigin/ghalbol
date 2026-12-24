@@ -77,7 +77,8 @@ create_identity	Yenza isazisi
 import_identity	Ngenisa isazisi
 hint_unlock	Faka iphasiwedi yakho ukuze uvule esi sixhobo.
 hint_unlock_long	Faka iphasiwedi yakho ukuze uvule esi sixhobo. Iphasiwedi yosetyenziso ifihla isazisi sakho kwesi sixhobo kwaye ayize ithunyelwe kwiseva.
-hint_create	Khetha iphasiwedi kunye ne-algorithm. Iphasiwedi yosetyenziso ifihla isazisi sakho kwesi sixhobo kwaye ayize ithunyelwe kwiseva.
+hint_create	Khetha iphasiwedi. Iphasiwedi yosetyenziso ifihla isazisi sakho kwesi sixhobo kwaye ayize ithunyelwe kwiseva.
+advanced	Okuphambili
 hint_import_key	Ncamathisela isitshixo sabucala uze ukhethe i-algorithm yaso (secp256k1, ed25519, okanye ecdsa-p256).
 import_existing_key	Ngenisa isitshixo esele sikhona
 create_new_identity	Yenza isazisi esitsha

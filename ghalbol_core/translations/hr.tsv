@@ -77,7 +77,8 @@ create_identity	Stvori identitet
 import_identity	Uvezi identitet
 hint_unlock	Unesite lozinku da biste otključali ovaj uređaj.
 hint_unlock_long	Unesite lozinku da biste otključali ovaj uređaj. Lozinka aplikacije šifrira vaš identitet na ovom uređaju i nikad se ne šalje na poslužitelj.
-hint_create	Odaberite lozinku i algoritam. Lozinka aplikacije šifrira vaš identitet na ovom uređaju i nikad se ne šalje na poslužitelj.
+hint_create	Odaberite lozinku. Lozinka aplikacije šifrira vaš identitet na ovom uređaju i nikad se ne šalje na poslužitelj.
+advanced	Napredno
 hint_import_key	Zalijepite privatni ključ i odaberite njegov algoritam (secp256k1, ed25519 ili ecdsa-p256).
 import_existing_key	Uvezi postojeći ključ
 create_new_identity	Stvori novi identitet

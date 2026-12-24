@@ -77,7 +77,8 @@ create_identity	Samee aqoonsi
 import_identity	Soo deji aqoonsi
 hint_unlock	Qor erayga sirta si aad u furto qalabkan.
 hint_unlock_long	Qor erayga sirta si aad u furto qalabkan. Erayga sirta ee app-ka wuxuu sirgeeyaa aqoonsigaaga qalabkan, mana loo diro server.
-hint_create	Dooro eray sir ah iyo algorithm. Erayga sirta ee app-ka wuxuu sirgeeyaa aqoonsigaaga qalabkan, mana loo diro server.
+hint_create	Dooro eray sir ah. Erayga sirta ee app-ka wuxuu sirgeeyaa aqoonsigaaga qalabkan, mana loo diro server.
+advanced	Ikhtiyaarro dheeraad ah
 hint_import_key	Ku dheji furaha gaarka ah oo dooro algorithm-kiisa (secp256k1, ed25519, ama ecdsa-p256).
 import_existing_key	Soo deji fure jira
 create_new_identity	Samee aqoonsi cusub

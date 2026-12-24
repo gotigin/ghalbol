@@ -143,7 +143,9 @@ impl App {
         let show_new = copy && !by_key;
         let show_delete = exists && !by_key;
         let show_mode = setup || exists || copy;
-        let show_algo = setup || by_key;
+        // Most people never need to know that there is an algorithm.
+        let show_advanced = setup && self.create_new && !self.choose_algorithm;
+        let show_algo = (setup && !show_advanced) || by_key;
         let show_secret = by_key || (setup && !self.create_new);
         let password_hint = i18n::tr(if by_key { "new_password" } else { "password_hint" });
         #[cfg(target_os = "android")]
@@ -164,6 +166,8 @@ impl App {
             ui.mode_button.set_text(#(mode))
             ui.mode_button.set_visible(#(show_mode))
             ui.secret_row.set_visible(#(show_secret))
+            ui.advanced_button.set_text(#(i18n::tr("advanced")))
+            ui.advanced_button.set_visible(#(show_advanced))
             ui.algo_row.set_visible(#(show_algo))
             ui.delete_button.set_visible(#(show_delete))
             ui.use_file_button.set_visible(#(show_file))
@@ -176,6 +180,7 @@ impl App {
         self.ui.text_input(cx, ids!(hint_label)).set_text(cx, &hint);
         self.ui.widget(cx, ids!(mode_button)).set_visible(cx, show_mode);
         self.ui.widget(cx, ids!(secret_row)).set_visible(cx, show_secret);
+        self.ui.widget(cx, ids!(advanced_button)).set_visible(cx, show_advanced);
         self.ui.widget(cx, ids!(algo_row)).set_visible(cx, show_algo);
         self.ui.widget(cx, ids!(delete_button)).set_visible(cx, show_delete);
         self.ui.widget(cx, ids!(use_file_button)).set_visible(cx, show_file);
@@ -193,6 +198,13 @@ impl App {
             self.ui.widget(cx, ids!(algo_ed)).set_visible(cx, true);
             self.ui.widget(cx, ids!(algo_p256)).set_visible(cx, true);
         }
+    }
+
+    /// The screen for a new account, with the usual algorithm.
+    pub(crate) fn begin_new_account(&mut self) {
+        self.create_new = true;
+        self.choose_algorithm = false;
+        self.algorithm = "secp256k1".into();
     }
 
     pub(crate) fn mark_algorithm(&self, cx: &mut Cx) {

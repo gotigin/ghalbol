@@ -77,7 +77,8 @@ create_identity	Criar identidade
 import_identity	Importar identidade
 hint_unlock	Digite sua senha para desbloquear este dispositivo.
 hint_unlock_long	Digite sua senha para desbloquear este dispositivo. A senha do app criptografa sua identidade neste dispositivo e nunca é enviada a um servidor.
-hint_create	Escolha uma senha e um algoritmo. A senha do app criptografa sua identidade neste dispositivo e nunca é enviada a um servidor.
+hint_create	Escolha uma senha. A senha do app criptografa sua identidade neste dispositivo e nunca é enviada a um servidor.
+advanced	Opções avançadas
 hint_import_key	Cole uma chave privada e escolha o algoritmo (secp256k1, ed25519 ou ecdsa-p256).
 import_existing_key	Importar uma chave existente
 create_new_identity	Criar uma nova identidade

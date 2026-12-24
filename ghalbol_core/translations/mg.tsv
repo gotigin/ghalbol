@@ -77,7 +77,8 @@ create_identity	Mamorona famantarana
 import_identity	Hampiditra famantarana
 hint_unlock	Ampidiro ny teny miafinao hanokafana ity fitaovana ity.
 hint_unlock_long	Ampidiro ny teny miafinao hanokafana ity fitaovana ity. Ny teny miafin'ny app no miaro ny famantaranao amin'ity fitaovana ity ary tsy alefa any amin'ny mpizara mihitsy.
-hint_create	Misafidiana teny miafina sy algorithm. Ny teny miafin'ny app no miaro ny famantaranao amin'ity fitaovana ity ary tsy alefa any amin'ny mpizara mihitsy.
+hint_create	Misafidiana teny miafina. Ny teny miafin'ny app no miaro ny famantaranao amin'ity fitaovana ity ary tsy alefa any amin'ny mpizara mihitsy.
+advanced	Safidy mandroso
 hint_import_key	Apetaho ny lakile manokana ary safidio ny algorithm-ny (secp256k1, ed25519, na ecdsa-p256).
 import_existing_key	Hampiditra lakile efa misy
 create_new_identity	Mamorona famantarana vaovao

@@ -78,7 +78,8 @@ create_identity	Create identity
 import_identity	Import identity
 hint_unlock	Enter your password to unlock this device.
 hint_unlock_long	Enter your password to unlock this device. An app password encrypts your identity on this device and is never sent to a server.
-hint_create	Choose a password and algorithm. An app password encrypts your identity on this device and is never sent to a server.
+hint_create	Choose a password. An app password encrypts your identity on this device and is never sent to a server.
+advanced	Advanced
 hint_import_key	Paste a private key and choose its algorithm (secp256k1, ed25519, or ecdsa-p256).
 import_existing_key	Import an existing key
 create_new_identity	Create a new identity

@@ -71,7 +71,8 @@ create_identity	Gumawa ng identity
 import_identity	Mag-import ng identity
 hint_unlock	Ilagay ang password mo para i-unlock ang device na ito.
 hint_unlock_long	Ilagay ang password mo para i-unlock ang device na ito. Ini-encrypt ng password ng app ang iyong identity sa device na ito at hindi ito kailanman ipinapadala sa server.
-hint_create	Pumili ng password at algorithm. Ini-encrypt ng password ng app ang iyong identity sa device na ito at hindi ito kailanman ipinapadala sa server.
+hint_create	Pumili ng password. Ini-encrypt ng password ng app ang iyong identity sa device na ito at hindi ito kailanman ipinapadala sa server.
+advanced	Advanced
 hint_import_key	Mag-paste ng pribadong key at piliin ang algorithm nito (secp256k1, ed25519, o ecdsa-p256).
 import_existing_key	Mag-import ng dati nang key
 create_new_identity	Gumawa ng bagong identity

@@ -71,7 +71,8 @@ create_identity	Buat identitas
 import_identity	Impor identitas
 hint_unlock	Masukkan kata sandi untuk membuka kunci perangkat ini.
 hint_unlock_long	Masukkan kata sandi untuk membuka kunci perangkat ini. Kata sandi aplikasi mengenkripsi identitas Anda di perangkat ini dan tidak pernah dikirim ke server.
-hint_create	Pilih kata sandi dan algoritma. Kata sandi aplikasi mengenkripsi identitas Anda di perangkat ini dan tidak pernah dikirim ke server.
+hint_create	Pilih kata sandi. Kata sandi aplikasi mengenkripsi identitas Anda di perangkat ini dan tidak pernah dikirim ke server.
+advanced	Lanjutan
 hint_import_key	Tempel kunci pribadi dan pilih algoritmanya (secp256k1, ed25519, atau ecdsa-p256).
 import_existing_key	Impor kunci yang sudah ada
 create_new_identity	Buat identitas baru

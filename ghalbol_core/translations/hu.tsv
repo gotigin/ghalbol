@@ -77,7 +77,8 @@ create_identity	Identitás létrehozása
 import_identity	Identitás importálása
 hint_unlock	Az eszköz feloldásához adja meg a jelszavát.
 hint_unlock_long	Az eszköz feloldásához adja meg a jelszavát. Az alkalmazásjelszó titkosítja az identitását ezen az eszközön, és soha nem kerül szerverre.
-hint_create	Válasszon jelszót és algoritmust. Az alkalmazásjelszó titkosítja az identitását ezen az eszközön, és soha nem kerül szerverre.
+hint_create	Válasszon jelszót. Az alkalmazásjelszó titkosítja az identitását ezen az eszközön, és soha nem kerül szerverre.
+advanced	Speciális
 hint_import_key	Illesszen be egy privát kulcsot, és válassza ki az algoritmusát (secp256k1, ed25519 vagy ecdsa-p256).
 import_existing_key	Meglévő kulcs importálása
 create_new_identity	Új identitás létrehozása

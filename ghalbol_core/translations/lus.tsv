@@ -77,7 +77,8 @@ create_identity	Nihna siam
 import_identity	Nihna import
 hint_unlock	He device hawng turin i password ziak rawh.
 hint_unlock_long	He device hawng turin i password ziak rawh. App password hian he device-ah i nihna a encrypt a, server-ah thawn a ni ngai lo.
-hint_create	Password leh algorithm thlang rawh. App password hian he device-ah i nihna a encrypt a, server-ah thawn a ni ngai lo.
+hint_create	Password thlang rawh. App password hian he device-ah i nihna a encrypt a, server-ah thawn a ni ngai lo.
+advanced	Thlan tur dangte
 hint_import_key	Private key dah la, a algorithm (secp256k1, ed25519, emaw ecdsa-p256) thlang rawh.
 import_existing_key	Key awm sa import rawh
 create_new_identity	Nihna thar siam rawh

@@ -71,7 +71,8 @@ create_identity	Izveidot identitāti
 import_identity	Importēt identitāti
 hint_unlock	Ievadiet paroli, lai atbloķētu šo ierīci.
 hint_unlock_long	Ievadiet paroli, lai atbloķētu šo ierīci. Lietotnes parole šifrē jūsu identitāti šajā ierīcē un nekad netiek sūtīta uz serveri.
-hint_create	Izvēlieties paroli un algoritmu. Lietotnes parole šifrē jūsu identitāti šajā ierīcē un nekad netiek sūtīta uz serveri.
+hint_create	Izvēlieties paroli. Lietotnes parole šifrē jūsu identitāti šajā ierīcē un nekad netiek sūtīta uz serveri.
+advanced	Papildu iespējas
 hint_import_key	Ielīmējiet privāto atslēgu un izvēlieties tās algoritmu (secp256k1, ed25519 vai ecdsa-p256).
 import_existing_key	Importēt esošu atslēgu
 create_new_identity	Izveidot jaunu identitāti

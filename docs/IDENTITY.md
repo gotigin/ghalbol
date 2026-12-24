@@ -66,7 +66,7 @@ Two modes on first launch when **no keystore** exists on the device.
 
 ### Option 1 — Automatic generation (recommended)
 
-1. User chooses **Create new**, picks an algorithm (default secp256k1), and sets an **app password** (required).
+1. User sets an **app password** (required). The algorithm is secp256k1 unless they pick another under **Advanced**.
 2. App generates a keypair locally in Rust (`create_keystore_v1_with_algorithm`; secp256k1 omits `identity_algorithm` on disk).
 3. Private key is encrypted and written to `keystore_v1.json`.
 4. Public key becomes the peer identity (invites, server registration).

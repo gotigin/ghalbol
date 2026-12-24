@@ -77,7 +77,8 @@ create_identity	Dala umazisi
 import_identity	Ngenisa umazisi
 hint_unlock	Faka iphasiwedi yakho ukuze uvule le divayisi.
 hint_unlock_long	Faka iphasiwedi yakho ukuze uvule le divayisi. Iphasiwedi yohlelo ibethela umazisi wakho kule divayisi futhi ayilokothi ithunyelwe kuseva.
-hint_create	Khetha iphasiwedi ne-algorithm. Iphasiwedi yohlelo ibethela umazisi wakho kule divayisi futhi ayilokothi ithunyelwe kuseva.
+hint_create	Khetha iphasiwedi. Iphasiwedi yohlelo ibethela umazisi wakho kule divayisi futhi ayilokothi ithunyelwe kuseva.
+advanced	Okuthuthukile
 hint_import_key	Namathisela ukhiye oyimfihlo bese ukhetha i-algorithm yawo (secp256k1, ed25519, noma ecdsa-p256).
 import_existing_key	Ngenisa ukhiye osuvele ukhona
 create_new_identity	Dala umazisi omusha

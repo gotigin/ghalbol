@@ -77,7 +77,8 @@ create_identity	Oħloq identità
 import_identity	Importa identità
 hint_unlock	Daħħal il-password biex tiftaħ dan l-apparat.
 hint_unlock_long	Daħħal il-password biex tiftaħ dan l-apparat. Il-password tal-app tikkripta l-identità tiegħek fuq dan l-apparat u qatt ma tintbagħat lil server.
-hint_create	Agħżel password u algoritmu. Il-password tal-app tikkripta l-identità tiegħek fuq dan l-apparat u qatt ma tintbagħat lil server.
+hint_create	Agħżel password. Il-password tal-app tikkripta l-identità tiegħek fuq dan l-apparat u qatt ma tintbagħat lil server.
+advanced	Avvanzat
 hint_import_key	Waħħal ċavetta privata u agħżel l-algoritmu tagħha (secp256k1, ed25519 jew ecdsa-p256).
 import_existing_key	Importa ċavetta eżistenti
 create_new_identity	Oħloq identità ġdida

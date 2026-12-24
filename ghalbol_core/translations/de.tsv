@@ -71,7 +71,8 @@ create_identity	Identität erstellen
 import_identity	Identität importieren
 hint_unlock	Geben Sie Ihr Passwort ein, um dieses Gerät zu entsperren.
 hint_unlock_long	Geben Sie Ihr Passwort ein, um dieses Gerät zu entsperren. Das App-Passwort verschlüsselt Ihre Identität auf diesem Gerät und wird nie an einen Server gesendet.
-hint_create	Wählen Sie ein Passwort und einen Algorithmus. Das App-Passwort verschlüsselt Ihre Identität auf diesem Gerät und wird nie an einen Server gesendet.
+hint_create	Wählen Sie ein Passwort. Das App-Passwort verschlüsselt Ihre Identität auf diesem Gerät und wird nie an einen Server gesendet.
+advanced	Erweitert
 hint_import_key	Fügen Sie einen privaten Schlüssel ein und wählen Sie seinen Algorithmus (secp256k1, ed25519 oder ecdsa-p256).
 import_existing_key	Vorhandenen Schlüssel importieren
 create_new_identity	Neue Identität erstellen

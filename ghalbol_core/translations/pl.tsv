@@ -77,7 +77,8 @@ create_identity	Utwórz tożsamość
 import_identity	Importuj tożsamość
 hint_unlock	Wpisz hasło, aby odblokować to urządzenie.
 hint_unlock_long	Wpisz hasło, aby odblokować to urządzenie. Hasło aplikacji szyfruje Twoją tożsamość na tym urządzeniu i nigdy nie jest wysyłane na serwer.
-hint_create	Wybierz hasło i algorytm. Hasło aplikacji szyfruje Twoją tożsamość na tym urządzeniu i nigdy nie jest wysyłane na serwer.
+hint_create	Wybierz hasło. Hasło aplikacji szyfruje Twoją tożsamość na tym urządzeniu i nigdy nie jest wysyłane na serwer.
+advanced	Zaawansowane
 hint_import_key	Wklej klucz prywatny i wybierz jego algorytm (secp256k1, ed25519 lub ecdsa-p256).
 import_existing_key	Importuj istniejący klucz
 create_new_identity	Utwórz nową tożsamość

@@ -77,7 +77,8 @@ create_identity	Crear identidade
 import_identity	Importar identidade
 hint_unlock	Escribe o contrasinal para desbloquear este dispositivo.
 hint_unlock_long	Escribe o contrasinal para desbloquear este dispositivo. O contrasinal da app cifra a túa identidade neste dispositivo e nunca se envía a ningún servidor.
-hint_create	Escolle un contrasinal e un algoritmo. O contrasinal da app cifra a túa identidade neste dispositivo e nunca se envía a ningún servidor.
+hint_create	Escolle un contrasinal. O contrasinal da app cifra a túa identidade neste dispositivo e nunca se envía a ningún servidor.
+advanced	Opcións avanzadas
 hint_import_key	Pega unha chave privada e escolle o seu algoritmo (secp256k1, ed25519 ou ecdsa-p256).
 import_existing_key	Importar unha chave existente
 create_new_identity	Crear unha identidade nova

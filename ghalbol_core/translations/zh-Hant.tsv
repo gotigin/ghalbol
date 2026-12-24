@@ -77,7 +77,8 @@ create_identity	建立身分
 import_identity	匯入身分
 hint_unlock	輸入密碼以解鎖此裝置。
 hint_unlock_long	輸入密碼以解鎖此裝置。應用程式密碼會在此裝置上加密你的身分，絕不會傳送到伺服器。
-hint_create	請設定密碼並選擇演算法。應用程式密碼會在此裝置上加密你的身分，絕不會傳送到伺服器。
+hint_create	請設定密碼。應用程式密碼會在此裝置上加密你的身分，絕不會傳送到伺服器。
+advanced	進階
 hint_import_key	貼上私鑰並選擇其演算法（secp256k1、ed25519 或 ecdsa-p256）。
 import_existing_key	匯入現有私鑰
 create_new_identity	建立新身分

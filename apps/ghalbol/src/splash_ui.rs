@@ -193,6 +193,7 @@ script_mod! {
                                 }
                                 secret_eye := Quiet{ text: "Show" }
                             }
+                            advanced_button := StackSecondaryBtn{ text: "Advanced" visible: false }
                             // Full-width HScroll — never stack these as Fill-width Down rows
                             // (that removes horizontal pan on Android).
                             algo_row := HScroll{
@@ -1510,6 +1511,7 @@ script_mod! {
                                 flow: Down
                                 spacing: 14
                                 google_card := CopyCard{
+                                    google_know := CopyFact{}
                                     google_switch := Switch{ text: "" }
                                     // Text alone can't be hidden, so it sits in a view.
                                     google_kept := View{
@@ -1525,7 +1527,6 @@ script_mod! {
                                         google_body_lbl := Selectable{ text: "" }
                                         google_need := CopyFact{}
                                         google_who := CopyFact{}
-                                        google_know := CopyFact{}
                                     }
                                 }
                                 file_card := CopyCard{

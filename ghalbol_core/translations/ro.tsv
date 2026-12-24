@@ -71,7 +71,8 @@ create_identity	Creează identitate
 import_identity	Importă identitate
 hint_unlock	Introdu parola pentru a debloca acest dispozitiv.
 hint_unlock_long	Introdu parola pentru a debloca acest dispozitiv. Parola aplicației îți criptează identitatea pe acest dispozitiv și nu este trimisă niciodată unui server.
-hint_create	Alege o parolă și un algoritm. Parola aplicației îți criptează identitatea pe acest dispozitiv și nu este trimisă niciodată unui server.
+hint_create	Alege o parolă. Parola aplicației îți criptează identitatea pe acest dispozitiv și nu este trimisă niciodată unui server.
+advanced	Opțiuni avansate
 hint_import_key	Lipește o cheie privată și alege algoritmul ei (secp256k1, ed25519 sau ecdsa-p256).
 import_existing_key	Importă o cheie existentă
 create_new_identity	Creează o identitate nouă

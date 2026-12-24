@@ -77,7 +77,8 @@ create_identity	Skep identiteit
 import_identity	Voer identiteit in
 hint_unlock	Voer jou wagwoord in om hierdie toestel te ontsluit.
 hint_unlock_long	Voer jou wagwoord in om hierdie toestel te ontsluit. ’n Toepassingswagwoord enkripteer jou identiteit op hierdie toestel en word nooit na ’n bediener gestuur nie.
-hint_create	Kies ’n wagwoord en algoritme. ’n Toepassingswagwoord enkripteer jou identiteit op hierdie toestel en word nooit na ’n bediener gestuur nie.
+hint_create	Kies ’n wagwoord. ’n Toepassingswagwoord enkripteer jou identiteit op hierdie toestel en word nooit na ’n bediener gestuur nie.
+advanced	Gevorderd
 hint_import_key	Plak ’n privaat sleutel en kies sy algoritme (secp256k1, ed25519 of ecdsa-p256).
 import_existing_key	Voer ’n bestaande sleutel in
 create_new_identity	Skep ’n nuwe identiteit

@@ -71,7 +71,8 @@ create_identity	Cipta identiti
 import_identity	Import identiti
 hint_unlock	Masukkan kata laluan anda untuk membuka kunci peranti ini.
 hint_unlock_long	Masukkan kata laluan anda untuk membuka kunci peranti ini. Kata laluan apl menyulitkan identiti anda pada peranti ini dan tidak pernah dihantar ke pelayan.
-hint_create	Pilih kata laluan dan algoritma. Kata laluan apl menyulitkan identiti anda pada peranti ini dan tidak pernah dihantar ke pelayan.
+hint_create	Pilih kata laluan. Kata laluan apl menyulitkan identiti anda pada peranti ini dan tidak pernah dihantar ke pelayan.
+advanced	Lanjutan
 hint_import_key	Tampal kunci peribadi dan pilih algoritmanya (secp256k1, ed25519 atau ecdsa-p256).
 import_existing_key	Import kunci sedia ada
 create_new_identity	Cipta identiti baharu

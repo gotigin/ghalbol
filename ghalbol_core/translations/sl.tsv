@@ -77,7 +77,8 @@ create_identity	Ustvari identiteto
 import_identity	Uvozi identiteto
 hint_unlock	Vnesite geslo, da odklenete to napravo.
 hint_unlock_long	Vnesite geslo, da odklenete to napravo. Geslo aplikacije šifrira vašo identiteto v tej napravi in se nikoli ne pošlje na strežnik.
-hint_create	Izberite geslo in algoritem. Geslo aplikacije šifrira vašo identiteto v tej napravi in se nikoli ne pošlje na strežnik.
+hint_create	Izberite geslo. Geslo aplikacije šifrira vašo identiteto v tej napravi in se nikoli ne pošlje na strežnik.
+advanced	Napredno
 hint_import_key	Prilepite zasebni ključ in izberite njegov algoritem (secp256k1, ed25519 ali ecdsa-p256).
 import_existing_key	Uvozi obstoječi ključ
 create_new_identity	Ustvari novo identiteto

@@ -87,6 +87,7 @@ impl App {
         for (id, show) in [
             (ids!(copies_box), choice || kept),
             (ids!(google_card), google),
+            (ids!(google_know), choice),
             (ids!(google_facts), choice),
             (ids!(google_kept), kept),
             (ids!(file_switch), choice),
@@ -177,7 +178,7 @@ impl App {
         if self.ui.button(cx, ids!(new_account_button)).clicked(actions) {
             self.account_file = None;
             self.start_new = true;
-            self.create_new = true;
+            self.begin_new_account();
             self.reset_unlock_screen(cx);
         }
     }

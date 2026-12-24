@@ -77,7 +77,8 @@ create_identity	Ƙirƙiri shaida
 import_identity	Shigo da shaida
 hint_unlock	Shigar da kalmar wucewarka don buɗe wannan na'ura.
 hint_unlock_long	Shigar da kalmar wucewarka don buɗe wannan na'ura. Kalmar wucewar manhaja tana ɓoye shaidarka a wannan na'ura kuma ba a taɓa aika ta zuwa sabar ba.
-hint_create	Zaɓi kalmar wucewa da algoridim. Kalmar wucewar manhaja tana ɓoye shaidarka a wannan na'ura kuma ba a taɓa aika ta zuwa sabar ba.
+hint_create	Zaɓi kalmar wucewa. Kalmar wucewar manhaja tana ɓoye shaidarka a wannan na'ura kuma ba a taɓa aika ta zuwa sabar ba.
+advanced	Na ci gaba
 hint_import_key	Liƙa maɓallin sirri ka zaɓi algoridim ɗinsa (secp256k1, ed25519, ko ecdsa-p256).
 import_existing_key	Shigo da maɓallin da ke akwai
 create_new_identity	Ƙirƙiri sabuwar shaida

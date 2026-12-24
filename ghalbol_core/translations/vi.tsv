@@ -77,7 +77,8 @@ create_identity	Tạo danh tính
 import_identity	Nhập danh tính
 hint_unlock	Nhập mật khẩu để mở khóa thiết bị này.
 hint_unlock_long	Nhập mật khẩu để mở khóa thiết bị này. Mật khẩu ứng dụng mã hóa danh tính của bạn trên thiết bị này và không bao giờ được gửi lên máy chủ.
-hint_create	Chọn mật khẩu và thuật toán. Mật khẩu ứng dụng mã hóa danh tính của bạn trên thiết bị này và không bao giờ được gửi lên máy chủ.
+hint_create	Chọn mật khẩu. Mật khẩu ứng dụng mã hóa danh tính của bạn trên thiết bị này và không bao giờ được gửi lên máy chủ.
+advanced	Nâng cao
 hint_import_key	Dán khóa riêng tư và chọn thuật toán của nó (secp256k1, ed25519 hoặc ecdsa-p256).
 import_existing_key	Nhập khóa có sẵn
 create_new_identity	Tạo danh tính mới

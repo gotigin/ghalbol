@@ -71,7 +71,8 @@ create_identity	Şahsyýet döret
 import_identity	Şahsyýeti import et
 hint_unlock	Bu enjamyň gulpuny açmak üçin parolyňyzy giriziň.
 hint_unlock_long	Bu enjamyň gulpuny açmak üçin parolyňyzy giriziň. Programmanyň paroly şahsyýetiňizi şu enjamda şifrleýär we hiç haçan serwere iberilmeýär.
-hint_create	Parol we algoritm saýlaň. Programmanyň paroly şahsyýetiňizi şu enjamda şifrleýär we hiç haçan serwere iberilmeýär.
+hint_create	Parol saýlaň. Programmanyň paroly şahsyýetiňizi şu enjamda şifrleýär we hiç haçan serwere iberilmeýär.
+advanced	Goşmaça
 hint_import_key	Gizlin açary goýuň we onuň algoritmini saýlaň (secp256k1, ed25519 ýa-da ecdsa-p256).
 import_existing_key	Bar bolan açary import et
 create_new_identity	Täze şahsyýet döret

@@ -77,7 +77,8 @@ create_identity	Moheñói ñeikuaaukaha
 import_identity	Gueru ñeikuaaukaha
 hint_unlock	Ehai ne ñe'ẽñemi reipe'a hag̃ua ko mba'e'oka.
 hint_unlock_long	Ehai ne ñe'ẽñemi reipe'a hag̃ua ko mba'e'oka. App ñe'ẽñemi omoñemi ne ñeikuaaukaha ko mba'e'okápe ha araka'eve noñemondói mohendahápe.
-hint_create	Eiporavo peteĩ ñe'ẽñemi ha peteĩ algoritmo. App ñe'ẽñemi omoñemi ne ñeikuaaukaha ko mba'e'okápe ha araka'eve noñemondói mohendahápe.
+hint_create	Eiporavo peteĩ ñe'ẽñemi. App ñe'ẽñemi omoñemi ne ñeikuaaukaha ko mba'e'okápe ha araka'eve noñemondói mohendahápe.
+advanced	Hetave jeporavorã
 hint_import_key	Emboja peteĩ yave ñemi ha eiporavo ialgoritmo (secp256k1, ed25519 térã ecdsa-p256).
 import_existing_key	Gueru peteĩ yave oĩmava
 create_new_identity	Moheñói ñeikuaaukaha pyahu

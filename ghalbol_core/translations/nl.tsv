@@ -71,7 +71,8 @@ create_identity	Identiteit maken
 import_identity	Identiteit importeren
 hint_unlock	Voer je wachtwoord in om dit apparaat te ontgrendelen.
 hint_unlock_long	Voer je wachtwoord in om dit apparaat te ontgrendelen. Het app-wachtwoord versleutelt je identiteit op dit apparaat en wordt nooit naar een server gestuurd.
-hint_create	Kies een wachtwoord en een algoritme. Het app-wachtwoord versleutelt je identiteit op dit apparaat en wordt nooit naar een server gestuurd.
+hint_create	Kies een wachtwoord. Het app-wachtwoord versleutelt je identiteit op dit apparaat en wordt nooit naar een server gestuurd.
+advanced	Geavanceerd
 hint_import_key	Plak een privésleutel en kies het algoritme ervan (secp256k1, ed25519 of ecdsa-p256).
 import_existing_key	Bestaande sleutel importeren
 create_new_identity	Nieuwe identiteit maken

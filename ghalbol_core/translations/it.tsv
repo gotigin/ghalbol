@@ -71,7 +71,8 @@ create_identity	Crea identità
 import_identity	Importa identità
 hint_unlock	Inserisci la password per sbloccare questo dispositivo.
 hint_unlock_long	Inserisci la password per sbloccare questo dispositivo. La password dell'app cifra la tua identità su questo dispositivo e non viene mai inviata a un server.
-hint_create	Scegli una password e un algoritmo. La password dell'app cifra la tua identità su questo dispositivo e non viene mai inviata a un server.
+hint_create	Scegli una password. La password dell'app cifra la tua identità su questo dispositivo e non viene mai inviata a un server.
+advanced	Avanzate
 hint_import_key	Incolla una chiave privata e scegli il suo algoritmo (secp256k1, ed25519 o ecdsa-p256).
 import_existing_key	Importa una chiave esistente
 create_new_identity	Crea una nuova identità

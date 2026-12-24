@@ -71,7 +71,8 @@ create_identity	Luo identiteetti
 import_identity	Tuo identiteetti
 hint_unlock	Avaa tämän laitteen lukitus salasanalla.
 hint_unlock_long	Avaa tämän laitteen lukitus salasanalla. Sovelluksen salasana salaa identiteettisi tällä laitteella, eikä sitä koskaan lähetetä palvelimelle.
-hint_create	Valitse salasana ja algoritmi. Sovelluksen salasana salaa identiteettisi tällä laitteella, eikä sitä koskaan lähetetä palvelimelle.
+hint_create	Valitse salasana. Sovelluksen salasana salaa identiteettisi tällä laitteella, eikä sitä koskaan lähetetä palvelimelle.
+advanced	Lisäasetukset
 hint_import_key	Liitä yksityinen avain ja valitse sen algoritmi (secp256k1, ed25519 tai ecdsa-p256).
 import_existing_key	Tuo olemassa oleva avain
 create_new_identity	Luo uusi identiteetti

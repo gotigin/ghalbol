@@ -71,7 +71,8 @@ create_identity	Creu hunaniaeth
 import_identity	Mewnforio hunaniaeth
 hint_unlock	Rhowch eich cyfrinair i ddatgloi'r ddyfais hon.
 hint_unlock_long	Rhowch eich cyfrinair i ddatgloi'r ddyfais hon. Mae cyfrinair yr ap yn amgryptio eich hunaniaeth ar y ddyfais hon ac nid yw byth yn cael ei anfon i weinydd.
-hint_create	Dewiswch gyfrinair ac algorithm. Mae cyfrinair yr ap yn amgryptio eich hunaniaeth ar y ddyfais hon ac nid yw byth yn cael ei anfon i weinydd.
+hint_create	Dewiswch gyfrinair. Mae cyfrinair yr ap yn amgryptio eich hunaniaeth ar y ddyfais hon ac nid yw byth yn cael ei anfon i weinydd.
+advanced	Uwch
 hint_import_key	Gludwch allwedd breifat a dewiswch ei halgorithm (secp256k1, ed25519 neu ecdsa-p256).
 import_existing_key	Mewnforio allwedd sy'n bodoli
 create_new_identity	Creu hunaniaeth newydd
