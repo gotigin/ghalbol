@@ -146,11 +146,11 @@ impl SessionState {
         crate::address_privacy::may_show_to(self.app_namespace.as_deref(), peer)
     }
 
-    /// No session with them, on any path, and their calls don't ring.
+    /// No session with them, on any path, and nothing they send gets in.
     pub(crate) fn is_blocked(&self, peer: &str) -> bool {
         self.app_namespace
             .as_deref()
-            .is_some_and(|ns| crate::contacts_v1::is_blocked(ns, peer))
+            .is_some_and(|ns| crate::contacts_v1::is_shut_out(ns, peer))
     }
 
     pub fn resolve_send_peer(&self, pk: &str) -> Option<SessionPeer> {

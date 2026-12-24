@@ -40,6 +40,7 @@ fn install_session(ident: crate::DecryptedIdentity) -> Result<(), &'static str> 
         .map(|mut g| {
             let _prev = g.replace(ident);
             drop(_prev);
+            crate::contacts_v1::forget_block_list();
         })
 }
 
