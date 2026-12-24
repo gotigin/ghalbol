@@ -118,9 +118,9 @@ pub struct App {
     camera_on: bool,
     #[rust]
     call_open: bool,
-    /// Touch that may be dragging the call controls.
+    /// Touch that may be dragging a horizontal button strip.
     #[rust]
-    call_strip_touch: Option<crate::app_shell::CallStripTouch>,
+    strip_touch: Option<crate::app_shell::StripTouch>,
     /// Mirrors whether `call_view` is the active shell (for stale-call recovery).
     #[rust]
     call_view_visible: bool,
@@ -357,7 +357,7 @@ impl AppMain for App {
             }
             _ => {}
         }
-        let panned = self.call_strip_pan(cx, event);
+        let panned = self.strip_pan(cx, event);
         let event = panned.as_ref().unwrap_or(event);
         // Edge swipe: left → back, right → forward (Android + desktop).
         if self.edge_swipe_pointer(cx, event) {
