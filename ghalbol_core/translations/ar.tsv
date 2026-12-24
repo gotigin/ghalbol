@@ -270,6 +270,7 @@ msg_blocked	تم الحظر
 msg_unblocked	تم إلغاء الحظر
 msg_open_chat_first	افتح محادثة أولًا، ثم أعد تسمية جهة الاتصال تلك أو أزلها.
 msg_invitation_link_empty	رابط الدعوة فارغ.
+msg_own_invitation	هذه دعوتك أنت. أرسلها إلى الشخص الذي تريد التحدث معه.
 msg_invitation_copied	تم نسخ الدعوة
 msg_invitation_copied_join	تم نسخ الدعوة. الصقها على الجهاز الآخر في «انضمام».
 msg_public_key_copied	تم نسخ المفتاح العام

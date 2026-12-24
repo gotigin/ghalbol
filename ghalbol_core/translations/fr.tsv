@@ -270,6 +270,7 @@ msg_blocked	Bloqué
 msg_unblocked	Débloqué
 msg_open_chat_first	Ouvrez d’abord une discussion, puis renommez ou supprimez ce contact.
 msg_invitation_link_empty	Le lien d’invitation est vide.
+msg_own_invitation	C’est votre propre invitation. Envoyez-la à la personne avec qui vous voulez parler.
 msg_invitation_copied	Invitation copiée
 msg_invitation_copied_join	Invitation copiée. Collez-la sur l’autre appareil dans Rejoindre.
 msg_public_key_copied	Clé publique copiée

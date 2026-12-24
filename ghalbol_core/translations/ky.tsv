@@ -252,6 +252,7 @@ msg_blocked	Бөгөттөлдү
 msg_unblocked	Бөгөттөн чыгарылды
 msg_open_chat_first	Адегенде маекти ачып, анан ал байланыштын атын өзгөртүңүз же өчүрүңүз.
 msg_invitation_link_empty	Чакыруу шилтемеси бош.
+msg_own_invitation	Бул — өзүңүздүн чакырууңуз. Аны сүйлөшкүңүз келген адамга жөнөтүңүз.
 msg_invitation_copied	Чакыруу көчүрүлдү
 msg_invitation_copied_join	Чакыруу көчүрүлдү. Аны башка түзмөктө «Кошулуу» бөлүмүнө коюңуз.
 msg_public_key_copied	Ачык ачкыч көчүрүлдү

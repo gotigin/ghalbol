@@ -270,6 +270,7 @@ msg_blocked	Blokeatuta
 msg_unblocked	Desblokeatuta
 msg_open_chat_first	Ireki txat bat lehenik, eta gero aldatu kontaktu horren izena edo kendu.
 msg_invitation_link_empty	Gonbidapen-esteka hutsik dago.
+msg_own_invitation	Hau zure gonbidapena da. Bidali hitz egin nahi duzun pertsonari.
 msg_invitation_copied	Gonbidapena kopiatu da
 msg_invitation_copied_join	Gonbidapena kopiatu da. Itsatsi beste gailuan, Batu atalean.
 msg_public_key_copied	Gako publikoa kopiatu da

@@ -252,6 +252,7 @@ msg_blocked	બ્લૉક કર્યું
 msg_unblocked	અનબ્લૉક કર્યું
 msg_open_chat_first	પહેલાં ચેટ ખોલો, પછી એ સંપર્કનું નામ બદલો કે તેને દૂર કરો.
 msg_invitation_link_empty	આમંત્રણ લિંક ખાલી છે.
+msg_own_invitation	આ તમારું પોતાનું આમંત્રણ છે. તમે જેની સાથે વાત કરવા માંગો છો તેને મોકલો.
 msg_invitation_copied	આમંત્રણ કૉપિ થયું
 msg_invitation_copied_join	આમંત્રણ કૉપિ થયું. બીજા ડિવાઇસ પર જોડાઓ માં તેને પેસ્ટ કરો.
 msg_public_key_copied	સાર્વજનિક કી કૉપિ થઈ

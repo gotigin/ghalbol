@@ -252,6 +252,7 @@ msg_blocked	Blokeeritud
 msg_unblocked	Blokeering eemaldatud
 msg_open_chat_first	Ava esmalt vestlus, seejärel nimeta kontakt ümber või eemalda see.
 msg_invitation_link_empty	Kutselink on tühi.
+msg_own_invitation	See on sinu enda kutse. Saada see inimesele, kellega soovid rääkida.
 msg_invitation_copied	Kutse kopeeritud
 msg_invitation_copied_join	Kutse kopeeritud. Kleebi see teises seadmes jaotises Liitu.
 msg_public_key_copied	Avalik võti kopeeritud

@@ -270,6 +270,7 @@ msg_blocked	Bloklandi
 msg_unblocked	Blokdan chiqarildi
 msg_open_chat_first	Avval chatni oching, soʻng oʻsha kontakt nomini oʻzgartiring yoki uni oʻchiring.
 msg_invitation_link_empty	Taklif havolasi boʻsh.
+msg_own_invitation	Bu sizning oʻz taklifingiz. Uni gaplashmoqchi boʻlgan odamingizga yuboring.
 msg_invitation_copied	Taklif nusxalandi
 msg_invitation_copied_join	Taklif nusxalandi. Uni boshqa qurilmada «Qoʻshilish» boʻlimiga qoʻying.
 msg_public_key_copied	Ochiq kalit nusxalandi

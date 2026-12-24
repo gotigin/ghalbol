@@ -252,6 +252,7 @@ msg_blocked	Užblokuota
 msg_unblocked	Atblokuota
 msg_open_chat_first	Pirmiausia atidarykite pokalbį, tada pervadinkite arba pašalinkite tą kontaktą.
 msg_invitation_link_empty	Pakvietimo nuoroda tuščia.
+msg_own_invitation	Tai jūsų pačių pakvietimas. Nusiųskite jį žmogui, su kuriuo norite kalbėtis.
 msg_invitation_copied	Pakvietimas nukopijuotas
 msg_invitation_copied_join	Pakvietimas nukopijuotas. Įklijuokite jį kitame įrenginyje skiltyje Prisijungti.
 msg_public_key_copied	Viešasis raktas nukopijuotas

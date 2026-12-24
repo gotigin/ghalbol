@@ -270,6 +270,7 @@ msg_blocked	Block ka·aha
 msg_unblocked	Block ong·kataha
 msg_open_chat_first	Skang golpo-ko ka·bo, uni ja·mano uan contact-ni bimung dakgrikbo ba galbo.
 msg_invitation_link_empty	Invitation link-o maiba dongja.
+msg_own_invitation	Ia na·ni an·tangni invitation ong·a. Na·a agangrikna sikgipa mandena iako watatbo.
 msg_invitation_copied	Invitation copy ka·aha
 msg_invitation_copied_join	Invitation copy ka·aha. Gipin device-o Bakrimbo-ni ning·o paste ka·bo.
 msg_public_key_copied	Mesokna chabi copy ka·aha

@@ -270,6 +270,7 @@ msg_blocked	Blokirano
 msg_unblocked	Odblokirano
 msg_open_chat_first	Najprej odprite klepet, nato preimenujte ali odstranite ta stik.
 msg_invitation_link_empty	Povezava povabila je prazna.
+msg_own_invitation	To je vaše lastno povabilo. Pošljite ga osebi, s katero se želite pogovarjati.
 msg_invitation_copied	Povabilo kopirano
 msg_invitation_copied_join	Povabilo kopirano. Prilepite ga v drugi napravi pod Pridruži se.
 msg_public_key_copied	Javni ključ kopiran

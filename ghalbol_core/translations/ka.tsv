@@ -270,6 +270,7 @@ msg_blocked	დაიბლოკა
 msg_unblocked	განიბლოკა
 msg_open_chat_first	ჯერ გახსენით ჩატი, შემდეგ შეცვალეთ სახელი ან წაშალეთ კონტაქტი.
 msg_invitation_link_empty	მოწვევის ბმული ცარიელია.
+msg_own_invitation	ეს თქვენი საკუთარი მოწვევაა. გაუგზავნეთ იმას, ვისთანაც საუბარი გსურთ.
 msg_invitation_copied	მოწვევა დაკოპირდა
 msg_invitation_copied_join	მოწვევა დაკოპირდა. ჩასვით ის მეორე მოწყობილობაზე „შეერთებაში“.
 msg_public_key_copied	საჯარო გასაღები დაკოპირდა

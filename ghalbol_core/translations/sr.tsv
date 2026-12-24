@@ -270,6 +270,7 @@ msg_blocked	Блокирано
 msg_unblocked	Одблокирано
 msg_open_chat_first	Прво отворите разговор, а затим преименујте или уклоните тај контакт.
 msg_invitation_link_empty	Линк позивнице је празан.
+msg_own_invitation	Ово је ваша сопствена позивница. Пошаљите је особи са којом желите да разговарате.
 msg_invitation_copied	Позивница копирана
 msg_invitation_copied_join	Позивница копирана. Налепите је на другом уређају под Придружи се.
 msg_public_key_copied	Јавни кључ копиран

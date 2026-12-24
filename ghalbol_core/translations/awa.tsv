@@ -252,6 +252,7 @@ msg_blocked	ब्लॉक होइगा
 msg_unblocked	अनब्लॉक होइगा
 msg_open_chat_first	पहिले चैट खोलौ, फिर वहि संपर्क कै नाम बदलौ या हटावौ।
 msg_invitation_link_empty	न्योता लिंक खाली है।
+msg_own_invitation	ई तोहार आपन न्योता है। जेहसे बात करै चाहत हौ, ओका भेजौ।
 msg_invitation_copied	न्योता कॉपी होइगा
 msg_invitation_copied_join	न्योता कॉपी होइगा। दूसर डिवाइस पै «जुड़ौ» मा जाइ कै चिपकावौ।
 msg_public_key_copied	सार्वजनिक चाभी कॉपी होइगै

@@ -270,6 +270,7 @@ msg_blocked	Ojokóma
 msg_unblocked	Ojepe'áma
 msg_open_chat_first	Embojuruja raẽ peteĩ ñomongeta, upéi emoambue upe kontakto réra térã emboguete.
 msg_invitation_link_empty	Invitasiõ juajuha nandi.
+msg_own_invitation	Kóva ha'e ne invitasiõ. Emondo pe tapicha reñe'ẽségui hendive.
 msg_invitation_copied	Invitasiõ oñembohasáma
 msg_invitation_copied_join	Invitasiõ oñembohasáma. Emboja ambue mba'e'okápe, Eike-pe.
 msg_public_key_copied	Yave jeikuaapy oñembohasáma

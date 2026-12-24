@@ -270,6 +270,7 @@ msg_blocked	An toshe
 msg_unblocked	An cire toshewa
 msg_open_chat_first	Da farko buɗe hira, sannan ka canza suna ko cire wannan lambar.
 msg_invitation_link_empty	Hanyar gayyata babu komai.
+msg_own_invitation	Wannan gayyatarka ce. Aika ta ga wanda kake son magana da shi.
 msg_invitation_copied	An kwafi gayyata
 msg_invitation_copied_join	An kwafi gayyata. Liƙa ta a ɗayan na'urar ƙarƙashin Shiga.
 msg_public_key_copied	An kwafi maɓallin jama'a

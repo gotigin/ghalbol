@@ -270,6 +270,7 @@ msg_blocked	Blokkert
 msg_unblocked	Blokkering opphevet
 msg_open_chat_first	Åpne en chat først, og gi deretter kontakten nytt navn eller fjern den.
 msg_invitation_link_empty	Invitasjonslenken er tom.
+msg_own_invitation	Dette er din egen invitasjon. Send den til personen du vil snakke med.
 msg_invitation_copied	Invitasjonen er kopiert
 msg_invitation_copied_join	Invitasjonen er kopiert. Lim den inn på den andre enheten under Bli med.
 msg_public_key_copied	Offentlig nøkkel kopiert

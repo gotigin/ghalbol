@@ -252,6 +252,7 @@ msg_blocked	ब्लॉक केलें
 msg_unblocked	अनब्लॉक केलें
 msg_open_chat_first	पयलीं चॅट उगडात, मागीर त्या संपर्काचें नांव बदलात वा ताका काडात.
 msg_invitation_link_empty	आमंत्रण लिंक रितो आसा.
+msg_own_invitation	हें तुमचेंच आमंत्रण. तुमकां जाच्याकडेन उलोवपाचें आसा ताका तें धाडात.
 msg_invitation_copied	आमंत्रण कॉपी जालें
 msg_invitation_copied_join	आमंत्रण कॉपी जालें. दुसऱ्या डिव्हायसाचेर «जोडात» हांगा पेस्ट करात.
 msg_public_key_copied	पब्लिक की कॉपी जाली

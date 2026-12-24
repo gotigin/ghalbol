@@ -270,6 +270,7 @@ msg_blocked	Zablokované
 msg_unblocked	Odblokované
 msg_open_chat_first	Najprv otvorte chat, potom kontakt premenujte alebo odstráňte.
 msg_invitation_link_empty	Odkaz na pozvánku je prázdny.
+msg_own_invitation	Toto je vaša vlastná pozvánka. Pošlite ju človeku, s ktorým sa chcete rozprávať.
 msg_invitation_copied	Pozvánka skopírovaná
 msg_invitation_copied_join	Pozvánka skopírovaná. Vložte ju na druhom zariadení v časti Pripojiť sa.
 msg_public_key_copied	Verejný kľúč skopírovaný

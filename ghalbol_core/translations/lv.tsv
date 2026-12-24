@@ -252,6 +252,7 @@ msg_blocked	Bloķēts
 msg_unblocked	Atbloķēts
 msg_open_chat_first	Vispirms atveriet tērzēšanu, pēc tam pārdēvējiet vai noņemiet šo kontaktu.
 msg_invitation_link_empty	Uzaicinājuma saite ir tukša.
+msg_own_invitation	Šis ir jūsu paša uzaicinājums. Nosūtiet to cilvēkam, ar kuru vēlaties runāt.
 msg_invitation_copied	Uzaicinājums nokopēts
 msg_invitation_copied_join	Uzaicinājums nokopēts. Ielīmējiet to otrā ierīcē sadaļā “Pievienoties”.
 msg_public_key_copied	Publiskā atslēga nokopēta

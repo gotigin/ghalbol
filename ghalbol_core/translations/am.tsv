@@ -270,6 +270,7 @@ msg_blocked	ታግዷል
 msg_unblocked	እገዳው ተነስቷል
 msg_open_chat_first	መጀመሪያ ውይይቱን ይክፈቱ፣ ከዚያ የዚያን እውቂያ ስም ይቀይሩ ወይም ያስወግዱ።
 msg_invitation_link_empty	የግብዣ አገናኙ ባዶ ነው።
+msg_own_invitation	ይህ የራስዎ ግብዣ ነው። ሊያወሩት ለሚፈልጉት ሰው ይላኩት።
 msg_invitation_copied	ግብዣው ተቀድቷል
 msg_invitation_copied_join	ግብዣው ተቀድቷል። በሌላው መሣሪያ ላይ በተቀላቀል ስር ይለጥፉት።
 msg_public_key_copied	ይፋዊ ቁልፉ ተቀድቷል

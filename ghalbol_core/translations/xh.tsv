@@ -270,6 +270,7 @@ msg_blocked	Ubhlokiwe
 msg_unblocked	Akasabhlokwanga
 msg_open_chat_first	Vula incoko kuqala, uze uthiye ngokutsha okanye ususe loo mqhagamshelwano.
 msg_invitation_link_empty	Ikhonkco lesimemo alinanto.
+msg_own_invitation	Esi sisimemo sakho. Sithumele kumntu ofuna ukuthetha naye.
 msg_invitation_copied	Isimemo sikopiwe
 msg_invitation_copied_join	Isimemo sikopiwe. Sincamathisele kwesinye isixhobo phantsi kwe-Joyina.
 msg_public_key_copied	Isitshixo sikawonke-wonke sikopiwe

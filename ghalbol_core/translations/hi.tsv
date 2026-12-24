@@ -270,6 +270,7 @@ msg_blocked	ब्लॉक किया गया
 msg_unblocked	अनब्लॉक किया गया
 msg_open_chat_first	पहले चैट खोलें, फिर उस संपर्क का नाम बदलें या उसे हटाएँ।
 msg_invitation_link_empty	आमंत्रण लिंक खाली है।
+msg_own_invitation	यह आपका अपना आमंत्रण है। इसे उस व्यक्ति को भेजें जिससे आप बात करना चाहते हैं।
 msg_invitation_copied	आमंत्रण कॉपी हो गया
 msg_invitation_copied_join	आमंत्रण कॉपी हो गया। इसे दूसरे डिवाइस पर जुड़ें में चिपकाएँ।
 msg_public_key_copied	सार्वजनिक कुंजी कॉपी हो गई

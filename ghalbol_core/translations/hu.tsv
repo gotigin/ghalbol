@@ -270,6 +270,7 @@ msg_blocked	Letiltva
 msg_unblocked	Letiltás feloldva
 msg_open_chat_first	Előbb nyisson meg egy csevegést, majd nevezze át vagy távolítsa el a névjegyet.
 msg_invitation_link_empty	A meghívólink üres.
+msg_own_invitation	Ez a saját meghívója. Küldje el annak, akivel beszélni szeretne.
 msg_invitation_copied	Meghívó másolva
 msg_invitation_copied_join	Meghívó másolva. Illessze be a másik eszközön a Csatlakozás részben.
 msg_public_key_copied	Nyilvános kulcs másolva

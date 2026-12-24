@@ -252,6 +252,7 @@ msg_blocked	Útilokað
 msg_unblocked	Útilokun aflétt
 msg_open_chat_first	Opnaðu fyrst spjall og endurnefndu eða fjarlægðu svo tengiliðinn.
 msg_invitation_link_empty	Boðstengillinn er auður.
+msg_own_invitation	Þetta er þitt eigið boð. Sendu það til þess sem þú vilt tala við.
 msg_invitation_copied	Boð afritað
 msg_invitation_copied_join	Boð afritað. Límdu það á hinu tækinu undir Tengjast.
 msg_public_key_copied	Dreifilykill afritaður

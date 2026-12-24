@@ -252,6 +252,7 @@ msg_blocked	ব্লক খালাইখা
 msg_unblocked	আনব্লক খালাইখা
 msg_open_chat_first	সাকাংও চ্যাট খুলকদি, আবনি উল বো কনট্যাক্টনি মুং সলাইদি এবা বাদ খালাইদি।
 msg_invitation_link_empty	নিমন্ত্রণ লিংক খালি।
+msg_own_invitation	অ নিনি সাকনি নিমন্ত্রণ। নুং জাগো কক সানানি নাইঅ বনো রহরদি।
 msg_invitation_copied	নিমন্ত্রণ কপি খালাইখা
 msg_invitation_copied_join	নিমন্ত্রণ কপি খালাইখা। কৗবাং ডিভাইসও «জরা খালাইদি»-ও পেস্ট খালাইদি।
 msg_public_key_copied	পাবলিক কী কপি খালাইখা

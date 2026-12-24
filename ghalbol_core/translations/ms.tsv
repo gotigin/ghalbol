@@ -252,6 +252,7 @@ msg_blocked	Disekat
 msg_unblocked	Sekatan dibuka
 msg_open_chat_first	Buka sembang dahulu, kemudian namakan semula atau alih keluar kenalan itu.
 msg_invitation_link_empty	Pautan jemputan kosong.
+msg_own_invitation	Ini jemputan anda sendiri. Hantarkannya kepada orang yang anda ingin berbual.
 msg_invitation_copied	Jemputan disalin
 msg_invitation_copied_join	Jemputan disalin. Tampalkannya pada peranti lain di bawah Sertai.
 msg_public_key_copied	Kunci awam disalin

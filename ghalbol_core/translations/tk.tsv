@@ -252,6 +252,7 @@ msg_blocked	Petiklendi
 msg_unblocked	Petik aýryldy
 msg_open_chat_first	Ilki söhbeti açyň, soňra şol kontaktyň adyny üýtgediň ýa-da ony aýyryň.
 msg_invitation_link_empty	Çakylyk baglanyşygy boş.
+msg_own_invitation	Bu siziň öz çakylygyňyz. Ony gürleşmek isleýän adamyňyza iberiň.
 msg_invitation_copied	Çakylyk göçürildi
 msg_invitation_copied_join	Çakylyk göçürildi. Ony beýleki enjamda «Goşul» bölüminde goýuň.
 msg_public_key_copied	Açyk açar göçürildi

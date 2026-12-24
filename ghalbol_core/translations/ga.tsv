@@ -252,6 +252,7 @@ msg_blocked	Bactha
 msg_unblocked	Bac bainte
 msg_open_chat_first	Oscail comhrá ar dtús, ansin athainmnigh nó bain an teagmhálaí sin.
 msg_invitation_link_empty	Tá an nasc cuiridh folamh.
+msg_own_invitation	Seo do chuireadh féin. Seol é chuig an duine ar mian leat labhairt leis.
 msg_invitation_copied	Cuireadh cóipeáilte
 msg_invitation_copied_join	Cuireadh cóipeáilte. Greamaigh ar an ngléas eile é faoi Glac páirt.
 msg_public_key_copied	Eochair phoiblí cóipeáilte

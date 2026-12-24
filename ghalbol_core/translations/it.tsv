@@ -252,6 +252,7 @@ msg_blocked	Bloccato
 msg_unblocked	Sbloccato
 msg_open_chat_first	Apri prima una chat, poi rinomina o rimuovi quel contatto.
 msg_invitation_link_empty	Il link di invito è vuoto.
+msg_own_invitation	Questo è il tuo invito. Mandalo alla persona con cui vuoi parlare.
 msg_invitation_copied	Invito copiato
 msg_invitation_copied_join	Invito copiato. Incollalo sull'altro dispositivo in Unisciti.
 msg_public_key_copied	Chiave pubblica copiata

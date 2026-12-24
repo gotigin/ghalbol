@@ -252,6 +252,7 @@ msg_blocked	بلاک کر دیا
 msg_unblocked	ان بلاک کر دیا
 msg_open_chat_first	پہلے چیٹ کھولیں، پھر اس رابطے کا نام بدلیں یا اسے ہٹائیں۔
 msg_invitation_link_empty	دعوت کا لنک خالی ہے۔
+msg_own_invitation	یہ آپ کا اپنا دعوت نامہ ہے۔ اسے اس شخص کو بھیجیں جس سے آپ بات کرنا چاہتے ہیں۔
 msg_invitation_copied	دعوت نامہ کاپی ہو گیا
 msg_invitation_copied_join	دعوت نامہ کاپی ہو گیا۔ دوسرے ڈیوائس پر شامل ہوں میں اسے پیسٹ کریں۔
 msg_public_key_copied	عوامی کلید کاپی ہو گئی

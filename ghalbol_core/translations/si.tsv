@@ -270,6 +270,7 @@ msg_blocked	අවහිර කළා
 msg_unblocked	අවහිරය ඉවත් කළා
 msg_open_chat_first	මුලින්ම කතාබහක් විවෘත කරන්න, ඉන්පසු එම සම්බන්ධතාවේ නම වෙනස් කරන්න හෝ ඉවත් කරන්න.
 msg_invitation_link_empty	ආරාධනා සබැඳිය හිස්ය.
+msg_own_invitation	මෙය ඔබේම ආරාධනාවයි. ඔබ කතා කිරීමට කැමති පුද්ගලයාට එය යවන්න.
 msg_invitation_copied	ආරාධනාව පිටපත් කළා
 msg_invitation_copied_join	ආරාධනාව පිටපත් කළා. අනෙක් උපාංගයේ «සම්බන්ධ වන්න» යටතේ එය අලවන්න.
 msg_public_key_copied	පොදු යතුර පිටපත් කළා

@@ -270,6 +270,7 @@ msg_blocked	ब्लक खालामबाय
 msg_unblocked	ब्लक खुलि होबाय
 msg_open_chat_first	सिगां मोनसे चेट खेव, उनाव बे कन्टेक्टनि मुं सोलाय एबा बोखार।
 msg_invitation_link_empty	निमन्त्रणनि लिंकआ लांदा।
+msg_own_invitation	बेयो नोंथांनि गावनि निमन्त्रण। नोंथाङा जों रायज्लायनो लुबैयो बिनो दैथाय हर।
 msg_invitation_copied	निमन्त्रण कपि जाबाय
 msg_invitation_copied_join	निमन्त्रण कपि जाबाय। बेखौ गुबुन डिभाइसआव फोनांजाबनि सिंआव फजं।
 msg_public_key_copied	पाब्लिक कि कपि जाबाय

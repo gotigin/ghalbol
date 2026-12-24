@@ -270,6 +270,7 @@ msg_blocked	Блокирано
 msg_unblocked	Одблокирано
 msg_open_chat_first	Прво отворете разговор, па преименувајте го или отстранете го тој контакт.
 msg_invitation_link_empty	Врската за покана е празна.
+msg_own_invitation	Ова е вашата сопствена покана. Испратете ја на лицето со кое сакате да зборувате.
 msg_invitation_copied	Поканата е копирана
 msg_invitation_copied_join	Поканата е копирана. Залепете ја на другиот уред под Приклучи се.
 msg_public_key_copied	Јавниот клуч е копиран

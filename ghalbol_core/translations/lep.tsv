@@ -270,6 +270,7 @@ msg_blocked	Chót-á
 msg_unblocked	Chót phyung-á
 msg_open_chat_first	Kathóm chat open zuk, ká óre contact sá ming phyó wá phyung.
 msg_invitation_link_empty	Invitation link-ló kát mányó.
+msg_own_invitation	Are hó-sá invitation gum. Hó ring li-sha gat-bo maró-ká klóng-á.
 msg_invitation_copied	Invitation copy zuk-á
 msg_invitation_copied_join	Invitation copy zuk-á. Device nyím-ló Nyot-ló paste zuk.
 msg_public_key_copied	Public chabi copy zuk-á

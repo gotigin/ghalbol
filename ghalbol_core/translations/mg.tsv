@@ -270,6 +270,7 @@ msg_blocked	Voasakana
 msg_unblocked	Nesorina ny fanakanana
 msg_open_chat_first	Sokafy aloha ny resaka, dia ovay ny anarana na esory io mpifandray io.
 msg_invitation_link_empty	Foana ny rohy fanasana.
+msg_own_invitation	Ity ny fanasanao manokana. Alefaso any amin'ilay olona tianao hiresahana.
 msg_invitation_copied	Voadika ny fanasana
 msg_invitation_copied_join	Voadika ny fanasana. Apetaho ao amin'ny Hiditra amin'ilay fitaovana hafa.
 msg_public_key_copied	Voadika ny lakile ampahibemaso

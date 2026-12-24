@@ -270,6 +270,7 @@ msg_blocked	차단했습니다
 msg_unblocked	차단을 해제했습니다
 msg_open_chat_first	먼저 채팅을 연 다음 해당 연락처의 이름을 바꾸거나 삭제하세요.
 msg_invitation_link_empty	초대 링크가 비어 있습니다.
+msg_own_invitation	본인의 초대입니다. 대화하고 싶은 사람에게 보내세요.
 msg_invitation_copied	초대를 복사했습니다
 msg_invitation_copied_join	초대를 복사했습니다. 다른 기기의 '참여'에서 붙여넣으세요.
 msg_public_key_copied	공개 키를 복사했습니다

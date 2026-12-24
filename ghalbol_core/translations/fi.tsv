@@ -252,6 +252,7 @@ msg_blocked	Estetty
 msg_unblocked	Esto poistettu
 msg_open_chat_first	Avaa ensin keskustelu ja nimeä sitten yhteystieto uudelleen tai poista se.
 msg_invitation_link_empty	Kutsulinkki on tyhjä.
+msg_own_invitation	Tämä on oma kutsusi. Lähetä se henkilölle, jonka kanssa haluat keskustella.
 msg_invitation_copied	Kutsu kopioitu
 msg_invitation_copied_join	Kutsu kopioitu. Liitä se toisella laitteella kohtaan Liity.
 msg_public_key_copied	Julkinen avain kopioitu

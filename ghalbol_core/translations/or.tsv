@@ -252,6 +252,7 @@ msg_blocked	ବ୍ଲକ୍ କରାଗଲା
 msg_unblocked	ଅନବ୍ଲକ୍ କରାଗଲା
 msg_open_chat_first	ପ୍ରଥମେ ଚାଟ୍ ଖୋଲନ୍ତୁ, ତା'ପରେ ସେହି ଯୋଗାଯୋଗର ନାମ ବଦଳାନ୍ତୁ କିମ୍ବା ହଟାନ୍ତୁ।
 msg_invitation_link_empty	ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍ ଖାଲି ଅଛି।
+msg_own_invitation	ଏହା ଆପଣଙ୍କ ନିଜର ନିମନ୍ତ୍ରଣ। ଆପଣ ଯାହାଙ୍କ ସହ କଥା ହେବାକୁ ଚାହାଁନ୍ତି ତାଙ୍କୁ ପଠାନ୍ତୁ।
 msg_invitation_copied	ନିମନ୍ତ୍ରଣ କପି ହେଲା
 msg_invitation_copied_join	ନିମନ୍ତ୍ରଣ କପି ହେଲା। ଅନ୍ୟ ଡିଭାଇସରେ «ଯୋଗ ଦିଅନ୍ତୁ»ରେ ପେଷ୍ଟ କରନ୍ତୁ।
 msg_public_key_copied	ପବ୍ଲିକ୍ କି କପି ହେଲା

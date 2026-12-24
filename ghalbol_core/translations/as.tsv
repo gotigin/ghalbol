@@ -252,6 +252,7 @@ msg_blocked	ব্লক কৰা হ'ল
 msg_unblocked	আনব্লক কৰা হ'ল
 msg_open_chat_first	প্ৰথমে চেট খোলক, তাৰ পিছত সেই যোগাযোগৰ নাম সলনি কৰক বা আঁতৰাওক।
 msg_invitation_link_empty	আমন্ত্ৰণ লিংক খালী।
+msg_own_invitation	এইখন আপোনাৰ নিজৰ আমন্ত্ৰণ। আপুনি যাৰ সৈতে কথা পাতিব বিচাৰে তেওঁলৈ পঠিয়াওক।
 msg_invitation_copied	আমন্ত্ৰণ কপি কৰা হ'ল
 msg_invitation_copied_join	আমন্ত্ৰণ কপি কৰা হ'ল। আনটো ডিভাইচত «যোগ দিয়ক»-ত পেষ্ট কৰক।
 msg_public_key_copied	পাব্লিক কী কপি কৰা হ'ল

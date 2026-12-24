@@ -270,6 +270,7 @@ msg_blocked	บล็อก​แล้ว
 msg_unblocked	เลิก​บล็อก​แล้ว
 msg_open_chat_first	เปิด​แชท​ก่อน แล้ว​จึง​เปลี่ยน​ชื่อ​หรือ​ลบ​รายชื่อ​นั้น
 msg_invitation_link_empty	ลิงก์​คำ​เชิญ​ว่างเปล่า
+msg_own_invitation	นี่​คือ​คำ​เชิญ​ของ​คุณ​เอง ส่ง​ให้​คน​ที่​คุณ​อยาก​คุย​ด้วย
 msg_invitation_copied	คัดลอก​คำ​เชิญ​แล้ว
 msg_invitation_copied_join	คัดลอก​คำ​เชิญ​แล้ว วาง​ใน​เมนู​เข้า​ร่วม​บน​อุปกรณ์​อีก​เครื่อง
 msg_public_key_copied	คัดลอก​คีย์​สาธารณะ​แล้ว

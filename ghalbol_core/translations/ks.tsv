@@ -252,6 +252,7 @@ msg_blocked	بلاک کرنہٕ آو
 msg_unblocked	انبلاک کرنہٕ آو
 msg_open_chat_first	گۄڈٕ کھولِو چیٹ، پتہٕ بدلٲوِو سُہ رابطہٕ سُنٛد ناو یا ہٹٲوِو سُہ۔
 msg_invitation_link_empty	دعوت لِنک چھُ خٲلی۔
+msg_own_invitation	یہِ چھِ تُہنٛز پننی دعوت۔ یَس سٟتؠ توٚہہ کتھ کرٕنۍ یژھان چھِو، تَس سوزِو۔
 msg_invitation_copied	دعوت آیہ کاپی کرنہٕ
 msg_invitation_copied_join	دعوت آیہ کاپی کرنہٕ۔ بیٚیِس ڈیوائسس پیٹھ «شٲمِل گژھِو» منٛز کٔرِو پیسٹ۔
 msg_public_key_copied	پبلک کی آیہ کاپی کرنہٕ

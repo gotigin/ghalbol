@@ -252,6 +252,7 @@ msg_blocked	Bloquejat
 msg_unblocked	Desbloquejat
 msg_open_chat_first	Primer obre un xat i després canvia el nom d'aquest contacte o elimina'l.
 msg_invitation_link_empty	L'enllaç d'invitació és buit.
+msg_own_invitation	Aquesta és la teva pròpia invitació. Envia-la a la persona amb qui vols parlar.
 msg_invitation_copied	S'ha copiat la invitació
 msg_invitation_copied_join	S'ha copiat la invitació. Enganxa-la a l'altre dispositiu a Uneix-t'hi.
 msg_public_key_copied	S'ha copiat la clau pública

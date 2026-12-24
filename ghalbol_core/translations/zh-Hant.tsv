@@ -270,6 +270,7 @@ msg_blocked	已封鎖
 msg_unblocked	已解除封鎖
 msg_open_chat_first	請先開啟聊天，然後再重新命名或移除該聯絡人。
 msg_invitation_link_empty	邀請連結是空的。
+msg_own_invitation	這是你自己的邀請。請把它傳送給你想聊天的人。
 msg_invitation_copied	已複製邀請
 msg_invitation_copied_join	已複製邀請。請在另一部裝置的「加入」中貼上。
 msg_public_key_copied	已複製公鑰

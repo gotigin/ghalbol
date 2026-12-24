@@ -270,6 +270,7 @@ msg_blocked	Bloke
 msg_unblocked	Debloke
 msg_open_chat_first	Louvri yon chat anvan, epi chanje non kontak sa a oswa retire l.
 msg_invitation_link_empty	Lyen envitasyon an vid.
+msg_own_invitation	Sa a se pwòp envitasyon ou. Voye l bay moun ou vle pale avè l la.
 msg_invitation_copied	Envitasyon kopye
 msg_invitation_copied_join	Envitasyon kopye. Kole l sou lòt aparèy la nan Antre.
 msg_public_key_copied	Kle piblik kopye

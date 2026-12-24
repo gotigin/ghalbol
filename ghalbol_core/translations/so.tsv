@@ -270,6 +270,7 @@ msg_blocked	Waa la xannibay
 msg_unblocked	Xannibaadda waa laga qaaday
 msg_open_chat_first	Marka hore fur sheeko, kadibna beddel magaca ama ka saar xiriirkaas.
 msg_invitation_link_empty	Xiriirka casuumaddu waa madhan yahay.
+msg_own_invitation	Tani waa casuumaddaada. U dir qofka aad rabto inaad la hadasho.
 msg_invitation_copied	Casuumadda waa la koobiyay
 msg_invitation_copied_join	Casuumadda waa la koobiyay. Ku dheji qalabka kale hoostiisa Ku biir.
 msg_public_key_copied	Furaha guud waa la koobiyay

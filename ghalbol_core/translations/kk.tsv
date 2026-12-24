@@ -270,6 +270,7 @@ msg_blocked	Бұғатталды
 msg_unblocked	Бұғаттан шығарылды
 msg_open_chat_first	Алдымен чатты ашыңыз, содан кейін сол контактінің атын өзгертіңіз немесе жойыңыз.
 msg_invitation_link_empty	Шақыру сілтемесі бос.
+msg_own_invitation	Бұл — өз шақыруыңыз. Оны сөйлескіңіз келетін адамға жіберіңіз.
 msg_invitation_copied	Шақыру көшірілді
 msg_invitation_copied_join	Шақыру көшірілді. Оны басқа құрылғыда «Қосылу» бөліміне қойыңыз.
 msg_public_key_copied	Ашық кілт көшірілді

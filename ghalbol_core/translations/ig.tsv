@@ -270,6 +270,7 @@ msg_blocked	Egbochiela
 msg_unblocked	Akwụsịla igbochi
 msg_open_chat_first	Buru ụzọ mepee nkata, wee gbanwee aha ma ọ bụ wepụ kọntaktị ahụ.
 msg_invitation_link_empty	Njikọ ọkpụkpọ ahụ tọgbọ chakoo.
+msg_own_invitation	Nke a bụ ọkpụkpọ nke gị. Zigara ya onye ị chọrọ ka gị na ya kwurịta okwu.
 msg_invitation_copied	Edetuola ọkpụkpọ
 msg_invitation_copied_join	Edetuola ọkpụkpọ. Mado ya na ngwaọrụ nke ọzọ n'okpuru Sonye.
 msg_public_key_copied	Edetuola igodo ọha

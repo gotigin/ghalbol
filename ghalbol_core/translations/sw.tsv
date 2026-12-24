@@ -270,6 +270,7 @@ msg_blocked	Imezuiwa
 msg_unblocked	Kizuizi kimeondolewa
 msg_open_chat_first	Fungua gumzo kwanza, kisha badilisha jina au ondoa anwani hiyo.
 msg_invitation_link_empty	Kiungo cha mwaliko ni tupu.
+msg_own_invitation	Huu ni mwaliko wako mwenyewe. Mtumie mtu unayetaka kuzungumza naye.
 msg_invitation_copied	Mwaliko umenakiliwa
 msg_invitation_copied_join	Mwaliko umenakiliwa. Ubandike kwenye kifaa kingine chini ya Jiunge.
 msg_public_key_copied	Ufunguo wa umma umenakiliwa

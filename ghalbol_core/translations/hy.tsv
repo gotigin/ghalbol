@@ -270,6 +270,7 @@ msg_blocked	Արգելափակվեց
 msg_unblocked	Արգելափակումը հանվեց
 msg_open_chat_first	Նախ բացեք զրույցը, ապա վերանվանեք կամ հեռացրեք այդ կոնտակտը։
 msg_invitation_link_empty	Հրավերի հղումը դատարկ է։
+msg_own_invitation	Սա ձեր սեփական հրավերն է։ Ուղարկեք այն մարդուն, ում հետ ուզում եք խոսել։
 msg_invitation_copied	Հրավերը պատճենվեց
 msg_invitation_copied_join	Հրավերը պատճենվեց։ Տեղադրեք այն մյուս սարքում՝ «Միանալ» բաժնում։
 msg_public_key_copied	Հանրային բանալին պատճենվեց

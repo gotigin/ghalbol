@@ -252,6 +252,7 @@ msg_blocked	Diblokir
 msg_unblocked	Blokir dibuka
 msg_open_chat_first	Buka obrolan dulu, lalu ganti nama atau hapus kontak itu.
 msg_invitation_link_empty	Tautan undangan kosong.
+msg_own_invitation	Ini undangan Anda sendiri. Kirimkan kepada orang yang ingin Anda ajak bicara.
 msg_invitation_copied	Undangan disalin
 msg_invitation_copied_join	Undangan disalin. Tempel di perangkat lain pada menu Gabung.
 msg_public_key_copied	Kunci publik disalin

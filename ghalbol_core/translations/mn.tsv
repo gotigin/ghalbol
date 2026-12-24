@@ -252,6 +252,7 @@ msg_blocked	Блоклогдлоо
 msg_unblocked	Блокоос гарлаа
 msg_open_chat_first	Эхлээд чатыг нээгээд, дараа нь тэр харилцагчийн нэрийг солих эсвэл хасна уу.
 msg_invitation_link_empty	Урилгын холбоос хоосон байна.
+msg_own_invitation	Энэ бол таны өөрийн урилга. Ярихыг хүссэн хүндээ илгээнэ үү.
 msg_invitation_copied	Урилга хуулагдлаа
 msg_invitation_copied_join	Урилга хуулагдлаа. Нөгөө төхөөрөмж дээр «Нэгдэх» хэсэгт буулгана уу.
 msg_public_key_copied	Нийтийн түлхүүр хуулагдлаа

@@ -16,6 +16,7 @@ mod call_button;
 mod call_stage;
 mod chat_helpers;
 mod chat_scroll;
+mod field_room;
 mod hub_history;
 mod env_load;
 mod bg_jobs;
@@ -181,6 +182,12 @@ pub struct App {
     /// It leaves too little room for every row of a chat.
     #[rust]
     cramped: bool,
+    /// Points of the window above the keyboard.
+    #[rust]
+    keyboard_free: f64,
+    /// Draws left in which the field in use is brought into view, see `field_room.rs`.
+    #[rust]
+    field_draws: u8,
     #[rust]
     window_height: f64,
     #[rust]
@@ -443,8 +450,10 @@ impl App {
             | Event::VirtualKeyboard(VirtualKeyboardEvent::WillShow { height, .. }) => {
                 self.keyboard_up = true;
                 // In landscape the bars would push the message box under the keyboard.
-                self.cramped = self.window_height - height < MIN_HEIGHT_FOR_CHAT_ACTIONS;
+                self.keyboard_free = self.window_height - height;
+                self.cramped = self.keyboard_free < MIN_HEIGHT_FOR_CHAT_ACTIONS;
                 self.show_chat_rows(cx);
+                self.make_room_for_field(cx, self.keyboard_free);
                 if !self.open_peer.is_empty() {
                     self.pin_chat_bottom(cx);
                 }
@@ -459,9 +468,15 @@ impl App {
                 self.keyboard_up = false;
                 self.cramped = false;
                 self.show_chat_rows(cx);
+                self.make_room_for_field(cx, self.window_height);
                 if !cx.keyboard.has_physical_keyboard() {
                     self.release_composer_key_focus(cx);
+                    self.release_field(cx);
                 }
+            }
+            // The next field, with the keyboard still up.
+            Event::KeyFocus(_) if self.keyboard_up => {
+                self.make_room_for_field(cx, self.keyboard_free);
             }
             Event::NextFrame(_) => {
                 self.settle_chat(cx);
@@ -542,6 +557,7 @@ impl App {
         self.ui.handle_event(cx, event, &mut Scope::empty());
         if let Event::Draw(_) = event {
             self.stay_at_end(cx);
+            self.keep_field_in_view(cx);
         }
         // `roster_list.on_item_tap` bumps `open_gen` during the FingerUp above;
         // that path does not always emit a WidgetAction, so open the room here

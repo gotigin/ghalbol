@@ -270,6 +270,7 @@ msg_blocked	ब्लॉक केले
 msg_unblocked	अनब्लॉक केले
 msg_open_chat_first	आधी चॅट उघडा, मग त्या संपर्काचे नाव बदला किंवा तो काढा.
 msg_invitation_link_empty	निमंत्रण लिंक रिकामी आहे.
+msg_own_invitation	हे तुमचे स्वतःचे निमंत्रण आहे. तुम्हाला ज्यांच्याशी बोलायचे आहे त्यांना ते पाठवा.
 msg_invitation_copied	निमंत्रण कॉपी केले
 msg_invitation_copied_join	निमंत्रण कॉपी केले. दुसऱ्या डिव्हाइसवर सामील व्हा मध्ये पेस्ट करा.
 msg_public_key_copied	सार्वजनिक की कॉपी केली

@@ -252,6 +252,7 @@ msg_blocked	ब्लॉक करी दित्ता
 msg_unblocked	अनब्लॉक करी दित्ता
 msg_open_chat_first	पैह्लें चैट खोह्लो, फ्ही उस संपर्क दा नां बदलो जां उसगी हटाओ।
 msg_invitation_link_empty	न्योते दा लिंक खाली ऐ।
+msg_own_invitation	एह् तुंदा अपना न्योता ऐ। जिसदे कन्नै गल्ल करना चांह्दे ओ, उसी भेजो।
 msg_invitation_copied	न्योता कॉपी होई गेआ
 msg_invitation_copied_join	न्योता कॉपी होई गेआ। दूए डिवाइस पर «जुड़ो» च पेस्ट करो।
 msg_public_key_copied	पब्लिक की कॉपी होई गेई

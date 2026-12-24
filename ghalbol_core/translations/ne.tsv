@@ -270,6 +270,7 @@ msg_blocked	ब्लक गरियो
 msg_unblocked	अनब्लक गरियो
 msg_open_chat_first	पहिले च्याट खोल्नुहोस्, अनि त्यो सम्पर्कको नाम बदल्नुहोस् वा हटाउनुहोस्।
 msg_invitation_link_empty	निमन्त्रणा लिंक खाली छ।
+msg_own_invitation	यो तपाईंको आफ्नै निमन्त्रणा हो। तपाईं जससँग कुरा गर्न चाहनुहुन्छ, उसलाई पठाउनुहोस्।
 msg_invitation_copied	निमन्त्रणा कपी भयो
 msg_invitation_copied_join	निमन्त्रणा कपी भयो। अर्को उपकरणमा जोडिनुहोस् भित्र टाँस्नुहोस्।
 msg_public_key_copied	सार्वजनिक साँचो कपी भयो

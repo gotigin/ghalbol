@@ -252,6 +252,7 @@ msg_blocked	Wedi'i rwystro
 msg_unblocked	Wedi'i ddadrwystro
 msg_open_chat_first	Agorwch sgwrs yn gyntaf, yna ailenwch neu tynnwch y cyswllt hwnnw.
 msg_invitation_link_empty	Mae'r ddolen gwahoddiad yn wag.
+msg_own_invitation	Eich gwahoddiad chi eich hun yw hwn. Anfonwch ef at y person rydych am siarad ag ef.
 msg_invitation_copied	Gwahoddiad wedi'i gopïo
 msg_invitation_copied_join	Gwahoddiad wedi'i gopïo. Gludwch ef ar y ddyfais arall o dan Ymuno.
 msg_public_key_copied	Allwedd gyhoeddus wedi'i chopïo

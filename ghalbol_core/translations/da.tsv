@@ -270,6 +270,7 @@ msg_blocked	Blokeret
 msg_unblocked	Blokering ophævet
 msg_open_chat_first	Åbn først en chat, og omdøb eller fjern derefter kontakten.
 msg_invitation_link_empty	Invitationslinket er tomt.
+msg_own_invitation	Det er din egen invitation. Send den til den person, du vil tale med.
 msg_invitation_copied	Invitation kopieret
 msg_invitation_copied_join	Invitation kopieret. Indsæt den på den anden enhed under Deltag.
 msg_public_key_copied	Offentlig nøgle kopieret

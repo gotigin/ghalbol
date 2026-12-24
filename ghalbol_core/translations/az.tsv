@@ -270,6 +270,7 @@ msg_blocked	Bloklandı
 msg_unblocked	Blok açıldı
 msg_open_chat_first	Əvvəlcə söhbəti açın, sonra həmin kontaktın adını dəyişin və ya onu silin.
 msg_invitation_link_empty	Dəvət linki boşdur.
+msg_own_invitation	Bu, sizin öz dəvətinizdir. Onu danışmaq istədiyiniz şəxsə göndərin.
 msg_invitation_copied	Dəvət kopyalandı
 msg_invitation_copied_join	Dəvət kopyalandı. Onu digər cihazda Qoşul bölməsinə yapışdırın.
 msg_public_key_copied	Açıq açar kopyalandı

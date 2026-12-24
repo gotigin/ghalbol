@@ -270,6 +270,7 @@ msg_blocked	Uvinjiwe
 msg_unblocked	Akasavinjiwe
 msg_open_chat_first	Vula ingxoxo kuqala, bese uqamba kabusha noma ususa lowo oxhumana naye.
 msg_invitation_link_empty	Ilinki yesimemo ayinalutho.
+msg_own_invitation	Lesi yisimemo sakho. Sithumele umuntu ofuna ukukhuluma naye.
 msg_invitation_copied	Isimemo sikopishiwe
 msg_invitation_copied_join	Isimemo sikopishiwe. Sinamathisele kwenye idivayisi ngaphansi kokuthi Joyina.
 msg_public_key_copied	Ukhiye womphakathi ukopishiwe

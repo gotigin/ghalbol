@@ -270,6 +270,7 @@ msg_blocked	Engellendi
 msg_unblocked	Engel kaldırıldı
 msg_open_chat_first	Önce bir sohbet açın, ardından o kişiyi yeniden adlandırın veya kaldırın.
 msg_invitation_link_empty	Davet bağlantısı boş.
+msg_own_invitation	Bu sizin kendi davetiniz. Konuşmak istediğiniz kişiye gönderin.
 msg_invitation_copied	Davet kopyalandı
 msg_invitation_copied_join	Davet kopyalandı. Diğer cihazda Katıl bölümüne yapıştırın.
 msg_public_key_copied	Açık anahtar kopyalandı

@@ -252,6 +252,7 @@ msg_blocked	ব্লক করা হয়েছে
 msg_unblocked	আনব্লক করা হয়েছে
 msg_open_chat_first	আগে চ্যাট খুলুন, তারপর সেই পরিচিতির নাম বদলান বা সরান।
 msg_invitation_link_empty	আমন্ত্রণ লিঙ্ক খালি।
+msg_own_invitation	এটি আপনার নিজের আমন্ত্রণ। যাঁর সঙ্গে কথা বলতে চান তাঁকে এটি পাঠান।
 msg_invitation_copied	আমন্ত্রণ কপি হয়েছে
 msg_invitation_copied_join	আমন্ত্রণ কপি হয়েছে। অন্য ডিভাইসে «যোগ দিন»-এ গিয়ে পেস্ট করুন।
 msg_public_key_copied	পাবলিক কী কপি হয়েছে

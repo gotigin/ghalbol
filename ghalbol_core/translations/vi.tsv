@@ -270,6 +270,7 @@ msg_blocked	Đã chặn
 msg_unblocked	Đã bỏ chặn
 msg_open_chat_first	Hãy mở một cuộc trò chuyện trước, rồi đổi tên hoặc xóa liên hệ đó.
 msg_invitation_link_empty	Liên kết mời đang trống.
+msg_own_invitation	Đây là lời mời của chính bạn. Hãy gửi cho người bạn muốn trò chuyện.
 msg_invitation_copied	Đã sao chép lời mời
 msg_invitation_copied_join	Đã sao chép lời mời. Hãy dán vào mục Tham gia trên thiết bị kia.
 msg_public_key_copied	Đã sao chép khóa công khai

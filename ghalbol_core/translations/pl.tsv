@@ -270,6 +270,7 @@ msg_blocked	Zablokowano
 msg_unblocked	Odblokowano
 msg_open_chat_first	Najpierw otwórz czat, a potem zmień nazwę kontaktu lub go usuń.
 msg_invitation_link_empty	Link z zaproszeniem jest pusty.
+msg_own_invitation	To Twoje własne zaproszenie. Wyślij je osobie, z którą chcesz rozmawiać.
 msg_invitation_copied	Skopiowano zaproszenie
 msg_invitation_copied_join	Skopiowano zaproszenie. Wklej je na drugim urządzeniu w sekcji Dołącz.
 msg_public_key_copied	Skopiowano klucz publiczny

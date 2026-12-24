@@ -270,6 +270,7 @@ msg_blocked	Khap a ni
 msg_unblocked	Khap hlih a ni
 msg_open_chat_first	Chat hawng hmasa la, chumi hnuah contact hming thlak emaw paih rawh.
 msg_invitation_link_empty	Sawmna link a ruak.
+msg_own_invitation	Hei hi nangma sawmna a ni. I biak duh hnenah thawn rawh.
 msg_invitation_copied	Sawmna copy a ni
 msg_invitation_copied_join	Sawmna copy a ni. Device dangah Tel hnuaiah dah rawh.
 msg_public_key_copied	Public key copy a ni

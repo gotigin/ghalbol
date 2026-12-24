@@ -746,6 +746,7 @@ impl App {
             ^ ((show_chat as u64) << 48)
             ^ ((self.narrow_show_room as u64) << 49)
             ^ ((self.ui_locked as u64) << 50)
+            ^ ((self.cramped as u64) << 51)
             ^ ((form_w as u64) << 8)
             ^ ((rail as u64) << 20)
             ^ ((roster_w as u64) << 28);
@@ -790,7 +791,7 @@ impl App {
 
         self.ui.widget(cx, ids!(nav_rail)).set_visible(cx, show_rail);
         self.ui.widget(cx, ids!(rail_divider)).set_visible(cx, show_rail);
-        self.ui.widget(cx, ids!(bottom_nav)).set_visible(cx, show_bottom);
+        self.ui.widget(cx, ids!(bottom_nav)).set_visible(cx, show_bottom && !self.cramped);
         self.ui.widget(cx, ids!(roster_col)).set_visible(cx, show_roster);
         self.ui.widget(cx, ids!(chat_col)).set_visible(cx, show_chat);
         self.ui
@@ -982,6 +983,10 @@ impl App {
             return;
         }
         self.password_page.clear();
+        self.empty_sheet_fields(cx);
+    }
+
+    fn empty_sheet_fields(&mut self, cx: &mut Cx) {
         self.paste.clear();
         self.add_pk.clear();
         self.add_alias.clear();
@@ -1108,6 +1113,7 @@ impl App {
     /// contact may see this device's address in a call, so nobody is added before **Join**.
     pub(crate) fn ask_to_join(&mut self, cx: &mut Cx, invite: &str) {
         let body = match host::invite_preview(invite) {
+            Ok((wire, _)) if host::is_own_key(&wire) => i18n::shown_error(host::OWN_INVITATION),
             Ok((wire, Some(name))) => format!("{name}\n{}", short_key(&wire)),
             Ok((wire, None)) => short_key(&wire),
             Err(e) => i18n::shown_error(&e),
@@ -1132,9 +1138,6 @@ impl App {
 
     fn show_join_sheet(&mut self, cx: &mut Cx, title: &str, body: String, invite: Option<&str>) {
         let lang = self.lang.clone();
-        if let Some(text) = invite {
-            self.paste = text.to_string();
-        }
         self.show_sheet(
             cx,
             "join",
@@ -1143,6 +1146,7 @@ impl App {
             &i18n::phrase(&lang, "join_go"),
         );
         if let Some(text) = invite {
+            self.paste = text.to_string();
             self.ui
                 .text_input(cx, ids!(paste_input))
                 .set_text(cx, text);
@@ -1371,6 +1375,11 @@ impl App {
         if self.page == "scan" && page != "scan" {
             self.end_qr_scan_ui();
         }
+        // The pages share their fields: "Paste invitation link" must not open with the own link that
+        // "Show QR invitation" left there.
+        if self.page != page {
+            self.empty_sheet_fields(cx);
+        }
         self.page = page.to_string();
         if page == "scan" {
             host::set_qr_scan_ui_active(true);
@@ -1492,7 +1501,7 @@ impl App {
             "invite" => {
                 let alias = host::local_display_name(&self.namespace);
                 let links = host::invite_links(
-                    &session.public_key_hex,
+                    &session.identity_wire,
                     if alias.is_empty() {
                         None
                     } else {

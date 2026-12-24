@@ -212,7 +212,7 @@ impl MatchEvent for App {
             if let Some(session) = self.session.clone() {
                 let alias = host::local_display_name(&self.namespace);
                 let msg = match host::invite_links(
-                    &session.public_key_hex,
+                    &session.identity_wire,
                     if alias.is_empty() {
                         None
                     } else {
@@ -230,7 +230,7 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(key_copy_button)).clicked(actions) {
             if let Some(session) = self.session.clone() {
-                let msg = match copy_to_clipboard(cx, &session.public_key_hex) {
+                let msg = match copy_to_clipboard(cx, &session.identity_wire) {
                     Ok(()) => i18n::tr("msg_public_key_copied"),
                     Err(e) => i18n::shown_error(&e),
                 };

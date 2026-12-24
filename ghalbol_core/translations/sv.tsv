@@ -270,6 +270,7 @@ msg_blocked	Blockerad
 msg_unblocked	Avblockerad
 msg_open_chat_first	Öppna en chatt först och byt sedan namn på eller ta bort kontakten.
 msg_invitation_link_empty	Inbjudningslänken är tom.
+msg_own_invitation	Det här är din egen inbjudan. Skicka den till personen du vill prata med.
 msg_invitation_copied	Inbjudan kopierad
 msg_invitation_copied_join	Inbjudan kopierad. Klistra in den på den andra enheten under Gå med.
 msg_public_key_copied	Publik nyckel kopierad

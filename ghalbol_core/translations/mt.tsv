@@ -270,6 +270,7 @@ msg_blocked	Imblukkat
 msg_unblocked	L-imblokk tneħħa
 msg_open_chat_first	L-ewwel iftaħ chat, imbagħad ibdel l-isem jew neħħi dak il-kuntatt.
 msg_invitation_link_empty	Il-link tal-istedina huwa vojt.
+msg_own_invitation	Din hija l-istedina tiegħek stess. Ibgħatha lill-persuna li trid titkellem magħha.
 msg_invitation_copied	L-istedina ġiet ikkupjata
 msg_invitation_copied_join	L-istedina ġiet ikkupjata. Waħħalha fl-apparat l-ieħor taħt Ingħaqad.
 msg_public_key_copied	Iċ-ċavetta pubblika ġiet ikkupjata

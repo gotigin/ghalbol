@@ -270,6 +270,7 @@ msg_blocked	Yahagaritswe
 msg_unblocked	Yakuriweho ihagarikwa
 msg_open_chat_first	Banza ufungure ikiganiro, hanyuma uhindure izina cyangwa ukureho uwo muvugana.
 msg_invitation_link_empty	Umurongo w'ubutumire nta kintu urimo.
+msg_own_invitation	Ubu ni ubutumire bwawe bwite. Bwoherereze umuntu ushaka kuvugana na we.
 msg_invitation_copied	Ubutumire bwakoporowe
 msg_invitation_copied_join	Ubutumire bwakoporowe. Bushyire ku kindi gikoresho muri Injira.
 msg_public_key_copied	Urufunguzo rusange rwakoporowe

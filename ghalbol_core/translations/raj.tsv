@@ -270,6 +270,7 @@ msg_blocked	ब्लॉक होग्यो
 msg_unblocked	अनब्लॉक होग्यो
 msg_open_chat_first	पैली चैट खोलो, फेर उण संपर्क रो नांव बदलो या हटाओ।
 msg_invitation_link_empty	न्यूता रो लिंक खाली है।
+msg_own_invitation	ओ थांरो खुद रो न्यूतो है। जिण सूं बात करणी चावो, उणनै भेजो।
 msg_invitation_copied	न्यूतो कॉपी होग्यो
 msg_invitation_copied_join	न्यूतो कॉपी होग्यो। दूजै डिवाइस माथै «जुड़ो» मांय चिपकाओ।
 msg_public_key_copied	पब्लिक की कॉपी होगी

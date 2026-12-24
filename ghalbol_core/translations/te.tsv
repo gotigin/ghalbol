@@ -252,6 +252,7 @@ msg_blocked	బ్లాక్ చేయబడింది
 msg_unblocked	అన్‌బ్లాక్ చేయబడింది
 msg_open_chat_first	ముందుగా చాట్ తెరిచి, తర్వాత ఆ కాంటాక్ట్ పేరు మార్చండి లేదా తొలగించండి.
 msg_invitation_link_empty	ఆహ్వాన లింక్ ఖాళీగా ఉంది.
+msg_own_invitation	ఇది మీ స్వంత ఆహ్వానం. మీరు మాట్లాడాలనుకునే వ్యక్తికి దీన్ని పంపండి.
 msg_invitation_copied	ఆహ్వానం కాపీ అయింది
 msg_invitation_copied_join	ఆహ్వానం కాపీ అయింది. అవతలి పరికరంలో «చేరండి» కింద పేస్ట్ చేయండి.
 msg_public_key_copied	పబ్లిక్ కీ కాపీ అయింది

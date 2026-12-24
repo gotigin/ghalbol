@@ -252,6 +252,7 @@ msg_blocked	ब्लॉक होगे
 msg_unblocked	अनब्लॉक होगे
 msg_open_chat_first	पहिली चैट खोलव, फेर ओ संपर्क के नाव बदलव या हटावव।
 msg_invitation_link_empty	नेवता लिंक खाली हे।
+msg_own_invitation	ए तुंहर अपन नेवता आय। जेकर संग गोठियाना हे, ओला भेजव।
 msg_invitation_copied	नेवता कॉपी होगे
 msg_invitation_copied_join	नेवता कॉपी होगे। दूसर डिवाइस म «जुड़व» म जा के चिपकावव।
 msg_public_key_copied	सार्वजनिक चाबी कॉपी होगे

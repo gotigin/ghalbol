@@ -252,6 +252,7 @@ msg_blocked	Na-block
 msg_unblocked	Na-unblock
 msg_open_chat_first	Magbukas muna ng chat, saka palitan ang pangalan o alisin ang contact na iyon.
 msg_invitation_link_empty	Walang laman ang link ng imbitasyon.
+msg_own_invitation	Ito ang sarili mong imbitasyon. Ipadala ito sa taong gusto mong kausapin.
 msg_invitation_copied	Nakopya ang imbitasyon
 msg_invitation_copied_join	Nakopya ang imbitasyon. I-paste ito sa kabilang device sa ilalim ng Sumali.
 msg_public_key_copied	Nakopya ang pampublikong key

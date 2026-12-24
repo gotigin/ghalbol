@@ -252,6 +252,7 @@ msg_blocked	ಬ್ಲಾಕ್ ಆಂಡ್
 msg_unblocked	ಅನ್‌ಬ್ಲಾಕ್ ಆಂಡ್
 msg_open_chat_first	ಸುರುಕು ಚಾಟ್ ತೆರೆಲೆ, ಬೊಕ್ಕ ಆ ಸಂಪರ್ಕದ ಪುದರ್ ಬದಲ್ ಮಲ್ಪುಲೆ ಅತ್ತ್ಂಡ ದೆಪ್ಪುಲೆ.
 msg_invitation_link_empty	ಆಹ್ವಾನ ಲಿಂಕ್ ಖಾಲಿ ಉಂಡು.
+msg_own_invitation	ಉಂದು ಇರೆನನೇ ಆಹ್ವಾನ. ಈರ್ ಏರೆಡ ಪಾತೆರೊಡುಂದು ಉಂಡೋ ಅಕ್ಲೆಗ್ ಕಡಪುಡ್ಲೆ.
 msg_invitation_copied	ಆಹ್ವಾನ ಕಾಪಿ ಆಂಡ್
 msg_invitation_copied_join	ಆಹ್ವಾನ ಕಾಪಿ ಆಂಡ್. ಬೇತೆ ಸಾಧನೊಡು «ಸೇರ್ಲೆ» ತಿರ್ತ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
 msg_public_key_copied	ಸಾರ್ವಜನಿಕ ಕೀ ಕಾಪಿ ಆಂಡ್

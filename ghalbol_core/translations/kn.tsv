@@ -252,6 +252,7 @@ msg_blocked	ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ
 msg_unblocked	ನಿರ್ಬಂಧ ತೆಗೆಯಲಾಗಿದೆ
 msg_open_chat_first	ಮೊದಲು ಚಾಟ್ ತೆರೆಯಿರಿ, ನಂತರ ಆ ಸಂಪರ್ಕದ ಹೆಸರು ಬದಲಿಸಿ ಅಥವಾ ತೆಗೆದುಹಾಕಿ.
 msg_invitation_link_empty	ಆಹ್ವಾನ ಲಿಂಕ್ ಖಾಲಿಯಾಗಿದೆ.
+msg_own_invitation	ಇದು ನಿಮ್ಮದೇ ಆಹ್ವಾನ. ನೀವು ಮಾತನಾಡಲು ಬಯಸುವವರಿಗೆ ಇದನ್ನು ಕಳುಹಿಸಿ.
 msg_invitation_copied	ಆಹ್ವಾನ ನಕಲಿಸಲಾಗಿದೆ
 msg_invitation_copied_join	ಆಹ್ವಾನ ನಕಲಿಸಲಾಗಿದೆ. ಇನ್ನೊಂದು ಸಾಧನದಲ್ಲಿ «ಸೇರಿ» ಅಡಿಯಲ್ಲಿ ಅಂಟಿಸಿ.
 msg_public_key_copied	ಸಾರ್ವಜನಿಕ ಕೀ ನಕಲಿಸಲಾಗಿದೆ

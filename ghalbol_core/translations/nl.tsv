@@ -252,6 +252,7 @@ msg_blocked	Geblokkeerd
 msg_unblocked	Gedeblokkeerd
 msg_open_chat_first	Open eerst een chat en hernoem of verwijder dan dat contact.
 msg_invitation_link_empty	Uitnodigingslink is leeg.
+msg_own_invitation	Dit is je eigen uitnodiging. Stuur hem naar de persoon met wie je wilt praten.
 msg_invitation_copied	Uitnodiging gekopieerd
 msg_invitation_copied_join	Uitnodiging gekopieerd. Plak die op het andere apparaat onder Deelnemen.
 msg_public_key_copied	Openbare sleutel gekopieerd

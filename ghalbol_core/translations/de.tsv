@@ -252,6 +252,7 @@ msg_blocked	Blockiert
 msg_unblocked	Blockierung aufgehoben
 msg_open_chat_first	Öffnen Sie zuerst einen Chat, um diesen Kontakt umzubenennen oder zu entfernen.
 msg_invitation_link_empty	Der Einladungslink ist leer.
+msg_own_invitation	Das ist Ihre eigene Einladung. Senden Sie sie der Person, mit der Sie sprechen möchten.
 msg_invitation_copied	Einladung kopiert
 msg_invitation_copied_join	Einladung kopiert. Fügen Sie sie auf dem anderen Gerät unter Beitreten ein.
 msg_public_key_copied	Öffentlicher Schlüssel kopiert

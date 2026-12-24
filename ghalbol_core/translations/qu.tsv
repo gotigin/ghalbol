@@ -270,6 +270,7 @@ msg_blocked	Hark'asqa
 msg_unblocked	Kichasqa
 msg_open_chat_first	Ñawpaqta rimanakuyta kichay, hinaspa chay kontaktopa sutinta tikray utaq qichuy.
 msg_invitation_link_empty	Minkakuy t'inkiqa ch'usaqmi.
+msg_own_invitation	Kayqa kikiykip minkakuyniykim. Pi runawan rimayta munasqaykiman apachiy.
 msg_invitation_copied	Minkakuy kopiasqa
 msg_invitation_copied_join	Minkakuy kopiasqa. Huk antachapi Yaykuy nisqapi k'askachiy.
 msg_public_key_copied	Rikuchisqa kichana kopiasqa

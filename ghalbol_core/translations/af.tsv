@@ -270,6 +270,7 @@ msg_blocked	Geblokkeer
 msg_unblocked	Gedeblokkeer
 msg_open_chat_first	Maak eers ’n klets oop en hernoem of verwyder dan daardie kontak.
 msg_invitation_link_empty	Die uitnodigingskakel is leeg.
+msg_own_invitation	Dit is jou eie uitnodiging. Stuur dit vir die persoon met wie jy wil gesels.
 msg_invitation_copied	Uitnodiging gekopieer
 msg_invitation_copied_join	Uitnodiging gekopieer. Plak dit op die ander toestel onder Sluit aan.
 msg_public_key_copied	Publieke sleutel gekopieer

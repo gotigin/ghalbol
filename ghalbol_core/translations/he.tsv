@@ -270,6 +270,7 @@ msg_blocked	נחסם
 msg_unblocked	החסימה בוטלה
 msg_open_chat_first	קודם פתחו צ׳אט, ואז שנו את שם איש הקשר או הסירו אותו.
 msg_invitation_link_empty	קישור ההזמנה ריק.
+msg_own_invitation	זו ההזמנה שלך. שלח אותה לאדם שאיתו ברצונך לדבר.
 msg_invitation_copied	ההזמנה הועתקה
 msg_invitation_copied_join	ההזמנה הועתקה. הדביקו אותה במכשיר השני תחת „הצטרפות”.
 msg_public_key_copied	המפתח הציבורי הועתק

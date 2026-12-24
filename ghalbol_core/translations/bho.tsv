@@ -252,6 +252,7 @@ msg_blocked	ब्लॉक हो गइल
 msg_unblocked	अनब्लॉक हो गइल
 msg_open_chat_first	पहिले चैट खोलीं, फेर ओह संपर्क के नाम बदलीं भा हटाईं।
 msg_invitation_link_empty	न्योता लिंक खाली बा।
+msg_own_invitation	ई रउआ आपन न्योता ह। जेकरा से बात करे के बा, ओकरा के भेजीं।
 msg_invitation_copied	न्योता कॉपी हो गइल
 msg_invitation_copied_join	न्योता कॉपी हो गइल। दोसरा डिवाइस पर «जुड़ीं» में जाके चिपकाईं।
 msg_public_key_copied	सार्वजनिक चाबी कॉपी हो गइल

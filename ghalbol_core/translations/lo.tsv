@@ -270,6 +270,7 @@ msg_blocked	ບລັອກ​ແລ້ວ
 msg_unblocked	ເຊົາ​ບລັອກ​ແລ້ວ
 msg_open_chat_first	ເປີດ​ແຊັດ​ກ່ອນ ແລ້ວ​ຈຶ່ງ​ປ່ຽນ​ຊື່​ຫຼື​ລຶບ​ລາຍຊື່​ນັ້ນ
 msg_invitation_link_empty	ລິ້ງ​ຄຳເຊີນ​ຫວ່າງ​ເປົ່າ
+msg_own_invitation	ນີ້​ແມ່ນ​ຄຳເຊີນ​ຂອງ​ທ່ານ​ເອງ. ສົ່ງ​ໃຫ້​ຄົນ​ທີ່​ທ່ານ​ຢາກ​ລົມ​ນຳ.
 msg_invitation_copied	ສຳເນົາ​ຄຳເຊີນ​ແລ້ວ
 msg_invitation_copied_join	ສຳເນົາ​ຄຳເຊີນ​ແລ້ວ ວາງ​ໃນ​ເມນູ​ເຂົ້າຮ່ວມ​ໃນ​ອຸປະກອນ​ອີກ​ເຄື່ອງ
 msg_public_key_copied	ສຳເນົາ​ກະແຈ​ສາທາລະນະ​ແລ້ວ

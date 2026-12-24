@@ -270,6 +270,7 @@ msg_blocked	Bloqueado
 msg_unblocked	Desbloqueado
 msg_open_chat_first	Abre primeiro unha conversa e despois cambia o nome dese contacto ou quítao.
 msg_invitation_link_empty	A ligazón de convite está baleira.
+msg_own_invitation	Este é o teu propio convite. Envíallo á persoa coa que queres falar.
 msg_invitation_copied	Convite copiado
 msg_invitation_copied_join	Convite copiado. Pégao no outro dispositivo en Unirse.
 msg_public_key_copied	Chave pública copiada

@@ -271,6 +271,7 @@ msg_blocked	Blocked
 msg_unblocked	Unblocked
 msg_open_chat_first	Open a chat first, then rename or remove that contact.
 msg_invitation_link_empty	Invitation link is empty.
+msg_own_invitation	This is your own invitation. Send it to the person you want to talk to.
 msg_invitation_copied	Invitation copied
 msg_invitation_copied_join	Invitation copied. Paste it on the other device under Join.
 msg_public_key_copied	Public key copied

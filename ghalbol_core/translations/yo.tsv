@@ -270,6 +270,7 @@ msg_blocked	A ti dènà
 msg_unblocked	A ti mú ìdènà kúrò
 msg_open_chat_first	Kọ́kọ́ ṣí ìjíròrò kan, lẹ́yìn náà yí orúkọ olùbásọ̀rọ̀ náà padà tàbí yọ ọ́ kúrò.
 msg_invitation_link_empty	Ìlujá ìfiwépè ṣófo.
+msg_own_invitation	Ìfiwépè tìrẹ nìyí. Fi ránṣẹ́ sí ẹni tí o fẹ́ bá sọ̀rọ̀.
 msg_invitation_copied	A ti da ìfiwépè kọ
 msg_invitation_copied_join	A ti da ìfiwépè kọ. Lẹ ẹ́ sórí ẹ̀rọ kejì lábẹ́ Darapọ̀.
 msg_public_key_copied	A ti da kọ́kọ́rọ́ gbangba kọ

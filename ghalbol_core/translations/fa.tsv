@@ -270,6 +270,7 @@ msg_blocked	مسدود شد
 msg_unblocked	رفع مسدودی شد
 msg_open_chat_first	ابتدا یک گفتگو را باز کنید، سپس نام آن مخاطب را تغییر دهید یا حذفش کنید.
 msg_invitation_link_empty	پیوند دعوت خالی است.
+msg_own_invitation	این دعوت خود شماست. آن را برای کسی بفرستید که می‌خواهید با او صحبت کنید.
 msg_invitation_copied	دعوت کپی شد
 msg_invitation_copied_join	دعوت کپی شد. آن را در دستگاه دیگر در بخش «پیوستن» بچسبانید.
 msg_public_key_copied	کلید عمومی کپی شد

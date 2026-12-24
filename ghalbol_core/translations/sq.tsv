@@ -270,6 +270,7 @@ msg_blocked	U bllokua
 msg_unblocked	U zhbllokua
 msg_open_chat_first	Hap fillimisht një bisedë, pastaj riemërto ose hiq atë kontakt.
 msg_invitation_link_empty	Lidhja e ftesës është bosh.
+msg_own_invitation	Kjo është ftesa juaj. Dërgojani personit me të cilin doni të flisni.
 msg_invitation_copied	Ftesa u kopjua
 msg_invitation_copied_join	Ftesa u kopjua. Ngjite në pajisjen tjetër te Bashkohu.
 msg_public_key_copied	Çelësi publik u kopjua

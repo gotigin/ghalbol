@@ -252,6 +252,7 @@ msg_blocked	Blocat
 msg_unblocked	Deblocat
 msg_open_chat_first	Deschide mai întâi un chat, apoi redenumește sau elimină acel contact.
 msg_invitation_link_empty	Linkul de invitație este gol.
+msg_own_invitation	Aceasta este propria ta invitație. Trimite-o persoanei cu care vrei să vorbești.
 msg_invitation_copied	Invitație copiată
 msg_invitation_copied_join	Invitație copiată. Lipește-o pe celălalt dispozitiv la Alătură-te.
 msg_public_key_copied	Cheie publică copiată

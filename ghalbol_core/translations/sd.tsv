@@ -252,6 +252,7 @@ msg_blocked	بلاڪ ڪيو ويو
 msg_unblocked	ان بلاڪ ڪيو ويو
 msg_open_chat_first	پهريان چيٽ کوليو، پوءِ ان رابطي جو نالو بدلايو يا ان کي هٽايو.
 msg_invitation_link_empty	دعوت جي لنڪ خالي آهي.
+msg_own_invitation	هيءَ توهان جي پنهنجي دعوت آهي. اها ان شخص کي موڪليو جنهن سان توهان ڳالهائڻ چاهيو ٿا.
 msg_invitation_copied	دعوت ڪاپي ٿي وئي
 msg_invitation_copied_join	دعوت ڪاپي ٿي وئي. ٻئي ڊوائيس تي شامل ٿيو ۾ ان کي پيسٽ ڪريو.
 msg_public_key_copied	عوامي چاٻي ڪاپي ٿي وئي

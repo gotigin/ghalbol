@@ -252,6 +252,7 @@ msg_blocked	Блокирано
 msg_unblocked	Отблокирано
 msg_open_chat_first	Първо отворете чат, после преименувайте или премахнете този контакт.
 msg_invitation_link_empty	Линкът за покана е празен.
+msg_own_invitation	Това е вашата собствена покана. Изпратете я на човека, с когото искате да говорите.
 msg_invitation_copied	Поканата е копирана
 msg_invitation_copied_join	Поканата е копирана. Поставете я на другото устройство в „Присъедини се“.
 msg_public_key_copied	Публичният ключ е копиран

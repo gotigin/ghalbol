@@ -270,6 +270,7 @@ msg_blocked	ブロックしました
 msg_unblocked	ブロックを解除しました
 msg_open_chat_first	先にチャットを開いてから、その連絡先の名前を変更または削除してください。
 msg_invitation_link_empty	招待リンクが空です。
+msg_own_invitation	これはあなた自身の招待です。話したい相手に送ってください。
 msg_invitation_copied	招待をコピーしました
 msg_invitation_copied_join	招待をコピーしました。もう一方の端末の「参加」で貼り付けてください。
 msg_public_key_copied	公開鍵をコピーしました

@@ -1439,7 +1439,7 @@ script_mod! {
                             height: Fill
                             flow: Down
                             spacing: 12
-                        View{
+                        sheet_back_row := View{
                             width: Fill
                             height: Fit
                             flow: Right
