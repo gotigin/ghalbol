@@ -69,6 +69,9 @@ pub fn install_android_context(vm: *mut std::ffi::c_void, activity: *mut std::ff
         Ok(())
     });
     if let Ok(dir) = crate::incoming_call_android::android_files_dir() {
+        if let Err(e) = crate::app_paths::adopt_flutter_data(std::path::Path::new(&dir)) {
+            crate::flow_log::warn("app", format!("data of the earlier version: {e}"));
+        }
         crate::app_paths::configure_android_data_directory(&dir);
     }
 }

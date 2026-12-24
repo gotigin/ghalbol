@@ -26,6 +26,39 @@ pub(crate) fn configure_android_data_directory(path: &str) {
     }
 }
 
+/// Folder, beside today's, in which the Flutter versions on Google Play (up to version code 9) kept
+/// everything.
+#[cfg(any(target_os = "android", test))]
+const FLUTTER_DATA_DIR_NAME: &str = "app_flutter";
+
+/// Bring the identity, settings, contacts and chats of a Flutter version into `files_dir`, so that
+/// the update opens the same account. Does nothing once this version has an identity of its own.
+///
+/// The keystore goes last: if the move is cut off, the next start goes on with it.
+#[cfg(any(target_os = "android", test))]
+pub(crate) fn adopt_flutter_data(files_dir: &Path) -> io::Result<()> {
+    const KEYSTORE: &str = "keystore_v1.json";
+    let Some(old) = files_dir.parent().map(|p| p.join(FLUTTER_DATA_DIR_NAME)) else {
+        return Ok(());
+    };
+    if files_dir.join(KEYSTORE).exists() || !old.join(KEYSTORE).is_file() {
+        return Ok(());
+    }
+    fs::create_dir_all(files_dir)?;
+    for name in [LEGACY_UI_DATA_DIR_NAME, "preferences_v1.json", KEYSTORE] {
+        let (from, to) = (old.join(name), files_dir.join(name));
+        if !from.exists() {
+            continue;
+        }
+        // Today's version writes settings, such as the language, before there is an identity.
+        if to.is_file() {
+            fs::remove_file(&to)?;
+        }
+        fs::rename(from, to)?;
+    }
+    Ok(())
+}
+
 /// Drop the test/Android override so later tests use the normal data directory.
 #[cfg(test)]
 pub(crate) fn clear_test_data_directory() {
@@ -244,6 +277,55 @@ mod tests {
     use super::*;
     use crate::storage::{ANDROID_LIBRARY_NAMESPACE, StorageConfig};
     use tempfile::TempDir;
+
+    /// The app's data directory as the Flutter version left it, and today's `files/`.
+    fn flutter_install(td: &TempDir) -> (PathBuf, PathBuf) {
+        let (old, files) = (td.path().join("app_flutter"), td.path().join("files"));
+        fs::create_dir_all(old.join("ghal_bol/voice")).unwrap();
+        fs::create_dir_all(&files).unwrap();
+        fs::write(old.join("keystore_v1.json"), "old key").unwrap();
+        fs::write(old.join("preferences_v1.json"), "old settings").unwrap();
+        fs::write(old.join("ghal_bol/contacts_v1.json"), "[]").unwrap();
+        fs::write(old.join("ghal_bol/voice/a.ogg"), "sound").unwrap();
+        (old, files)
+    }
+
+    #[test]
+    fn update_from_the_flutter_version_keeps_account_contacts_and_settings() {
+        let td = TempDir::new().unwrap();
+        let (old, files) = flutter_install(&td);
+        fs::write(files.join("preferences_v1.json"), "new, before any identity").unwrap();
+        adopt_flutter_data(&files).unwrap();
+        let cfg = StorageConfig::new(ANDROID_LIBRARY_NAMESPACE).with_override_data_dir(&files);
+        let read = |p: PathBuf| fs::read_to_string(p).unwrap();
+        assert_eq!(read(crate::storage::keystore_v1_path(&cfg).unwrap()), "old key");
+        assert_eq!(read(files.join("preferences_v1.json")), "old settings");
+        assert_eq!(read(contacts_v1_path(&cfg).unwrap()), "[]");
+        assert_eq!(read(files.join("ghalbol/voice/a.ogg")), "sound");
+        assert!(!old.join("keystore_v1.json").exists());
+        adopt_flutter_data(&files).unwrap();
+        assert_eq!(read(files.join("keystore_v1.json")), "old key");
+    }
+
+    #[test]
+    fn a_cut_off_move_from_the_flutter_version_goes_on() {
+        let td = TempDir::new().unwrap();
+        let (old, files) = flutter_install(&td);
+        fs::rename(old.join("ghal_bol"), files.join("ghal_bol")).unwrap();
+        adopt_flutter_data(&files).unwrap();
+        assert!(files.join("ghal_bol/contacts_v1.json").is_file());
+        assert_eq!(fs::read_to_string(files.join("keystore_v1.json")).unwrap(), "old key");
+    }
+
+    #[test]
+    fn an_identity_of_this_version_is_never_replaced() {
+        let td = TempDir::new().unwrap();
+        let (old, files) = flutter_install(&td);
+        fs::write(files.join("keystore_v1.json"), "new key").unwrap();
+        adopt_flutter_data(&files).unwrap();
+        assert_eq!(fs::read_to_string(files.join("keystore_v1.json")).unwrap(), "new key");
+        assert!(old.join("keystore_v1.json").is_file());
+    }
 
     /// Android-style override: chat stores live under the same namespace dir as keystore.
     #[test]

@@ -82,7 +82,7 @@ The phone UI is the same `ghalbol_app` binary, built by cargo-makepad. Package i
 
 Signing for Play uses cargo-makepad’s `--keystore` on `build-aab` (see `cargo makepad android --help`).
 
-**Version code:** Play already has the Flutter app up to version code 9 (1.0.1). `[package.metadata.makepad.android]` in `apps/ghalbol/Cargo.toml` is at **10 / 1.1.0**; bump it for every upload. The upload must be signed with the same Play upload key as the Flutter releases.
+**Version code:** Play already has the Flutter app up to version code 9 (1.0.1). `[package.metadata.makepad.android]` in `apps/ghalbol/Cargo.toml` is at **10 / 1.1.0**; bump it for every upload. The upload must be signed with the same Play upload key as the Flutter releases. On the first start after that update, `app_paths::adopt_flutter_data` moves the account, settings, contacts and chats of the Flutter app from its `app_flutter/` folder into `files/`, so people keep them and sign in with the password they had.
 
 After `--release`, install with:
 
