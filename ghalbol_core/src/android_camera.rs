@@ -6,6 +6,7 @@
 
 use std::ffi::{CStr, CString};
 use std::os::raw::{c_char, c_int, c_void};
+use std::sync::{Arc, Mutex, PoisonError};
 
 const AIMAGE_FORMAT_YUV_420_888: u32 = 35;
 const ACAMERA_CONTROL_AE_TARGET_FPS_RANGE: u32 = 0x1_0005;
@@ -384,6 +385,30 @@ pub(crate) fn display_rotation_degrees() -> Option<i32> {
     .map(|quarter_turns| quarter_turns * 90)
 }
 
+/// Stands between the camera thread and the caller's callback. Deleting the image reader waits for
+/// that thread, while a callback that is just taking an image waits for the reader: with both at
+/// once neither ends. So the gate is shut first, which waits for the callback on its way.
+struct Gate {
+    open: Mutex<bool>,
+    on_image: ImageCallback,
+}
+
+impl Gate {
+    fn shut(&self) {
+        *self.open.lock().unwrap_or_else(PoisonError::into_inner) = false;
+    }
+}
+
+unsafe extern "C" fn through_gate(gate: *mut c_void, reader: *mut AImageReader) {
+    unsafe {
+        let gate = &*gate.cast::<Gate>();
+        let open = gate.open.lock().unwrap_or_else(PoisonError::into_inner);
+        if *open {
+            (gate.on_image)(std::ptr::null_mut(), reader);
+        }
+    }
+}
+
 /// A running camera preview. Dropping it stops capture and frees the NDK objects.
 pub(crate) struct Camera {
     /// The lens faces the user.
@@ -400,6 +425,7 @@ pub(crate) struct Camera {
     session: *mut ACameraCaptureSession,
     _device_cb: Box<DeviceCallbacks>,
     _image_cb: Box<ImageListener>,
+    gate: Arc<Gate>,
     _session_cb: Box<SessionCallbacks>,
     _capture_cb: Box<CaptureCallbacks>,
 }
@@ -417,6 +443,7 @@ impl Camera {
         steady: bool,
         on_image: ImageCallback,
     ) -> Result<Camera, String> {
+        let gate = Arc::new(Gate { open: Mutex::new(true), on_image });
         let mut cam = Camera {
             front: false,
             sensor_orientation: 0,
@@ -434,9 +461,10 @@ impl Camera {
                 on_error: Some(on_error),
             }),
             _image_cb: Box::new(ImageListener {
-                context: std::ptr::null_mut(),
-                on_image: Some(on_image),
+                context: Arc::as_ptr(&gate).cast_mut().cast(),
+                on_image: Some(through_gate),
             }),
+            gate,
             _session_cb: Box::new(SessionCallbacks {
                 context: std::ptr::null_mut(),
                 on_closed: Some(on_session),
@@ -547,6 +575,7 @@ impl Camera {
 
 impl Drop for Camera {
     fn drop(&mut self) {
+        self.gate.shut();
         self.stop();
         unsafe {
             if !self.session.is_null() {
