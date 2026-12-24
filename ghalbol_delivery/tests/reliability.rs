@@ -137,6 +137,7 @@ async fn two_sessions_upload_without_clobbering_op_nonces() {
             "hello",
             None,
             1_000,
+            1_000,
         )
         .unwrap();
         let nonce = parse_nonce(op);
@@ -253,7 +254,7 @@ async fn quota_exceeded_restores_op_nonce_for_retry() {
     let (mut write, mut read, op) = session_ready(&url, &sender).await;
 
     let envelope =
-        build_text_envelope(&sender, "fill", &recipient.identity_wire(), "hello", None, 1_000).unwrap();
+        build_text_envelope(&sender, "fill", &recipient.identity_wire(), "hello", None, 1_000, 1_000).unwrap();
     let nonce = parse_nonce(&op);
     let sig = sign_delivery_challenge(
         &sender,
@@ -285,6 +286,7 @@ async fn quota_exceeded_restores_op_nonce_for_retry() {
         &recipient.identity_wire(),
         &overflow_body,
         None,
+        1_000,
         1_000,
     )
     .unwrap();
@@ -389,14 +391,14 @@ async fn reconnect_delivers_only_valid_pending_after_corrupt_blob() {
     let recipient_wire = recipient.identity_wire();
 
     let bad_json =
-        build_text_envelope(&sender, "bad", &recipient_wire, "corrupt-row", None, 1_000).unwrap();
+        build_text_envelope(&sender, "bad", &recipient_wire, "corrupt-row", None, 1_000, 1_000).unwrap();
     let bad_valid = validate_envelope(&bad_json, &sender_wire).unwrap();
     store.upload(bad_valid, 3600, &policy).unwrap();
     store
         .test_replace_pending_envelope_blob(&sender_wire, "bad", r#"{"corrupt":true}"#)
         .unwrap();
 
-    let good_json = build_text_envelope(&sender, "good", &recipient_wire, "ok", None, 1_000).unwrap();
+    let good_json = build_text_envelope(&sender, "good", &recipient_wire, "ok", None, 1_000, 1_000).unwrap();
     let good_valid = validate_envelope(&good_json, &sender_wire).unwrap();
     store.upload(good_valid, 3600, &policy).unwrap();
 

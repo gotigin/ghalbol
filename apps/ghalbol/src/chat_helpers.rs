@@ -207,6 +207,7 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
         peer_title.to_string()
     };
     let caption = if line.edited_ms > 0 { format!("{} · {caption}", tr("edited")) } else { caption };
+    let caption = if line.unsigned { format!("{} · {caption}", tr("not_signed")) } else { caption };
     let (body, detail) = if line.kind == "deleted" {
         (tr("msg_preview_deleted"), String::new())
     } else if line.kind == "call_event" {
@@ -498,6 +499,7 @@ mod bubble_tests {
             their_reaction: String::new(),
             at_ms: 0,
             edited_ms: 0,
+            unsigned: false,
             earlier: Vec::new(),
             resend_id: String::new(),
         }
@@ -530,6 +532,14 @@ mod bubble_tests {
         let failed = bubble_of(&line(true, "failed", "oops"), "Bob");
         assert!(failed.failed);
         assert_eq!(failed.tick, "!");
+    }
+
+    #[test]
+    fn unsigned_message_says_so() {
+        let mut from_bob = line(false, "read", "hi");
+        assert!(!bubble_of(&from_bob, "Bob").caption.contains(&crate::i18n::tr("not_signed")));
+        from_bob.unsigned = true;
+        assert!(bubble_of(&from_bob, "Bob").caption.starts_with(&crate::i18n::tr("not_signed")));
     }
 
     #[test]

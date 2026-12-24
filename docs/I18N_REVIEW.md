@@ -48,6 +48,9 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - 2026-12-24: new texts `terms_agree`, `terms`, `privacy`, `help`, `licences`, `report`, `report_body`,
   `problem_nav` and `problem_body` written by Claude in all packs. Not reviewed. Least sure: `lep`, `trp`,
   `brx`, `grt`, `sat`, `gn`, `qu`, `kha`, `tcy`, `mni`, `dv`, `ks`, `bo`, `doi`.
+- 2026-12-24: `not_signed` (a small mark on a message that came without its sender's signature) added to
+  every pack by Claude. Not reviewed. Least sure: `lep`, `grt`, `trp`, `brx`, `sat`, `mni`, `bo`, `gn`, `ks`,
+  `dv`, `lus`, `kha`, `rw`, `xh`.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

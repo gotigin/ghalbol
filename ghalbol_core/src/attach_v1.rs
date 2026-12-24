@@ -65,6 +65,7 @@ pub struct StagedAttachment {
     pub file_name: String,
     pub mime_type: String,
     pub size_plaintext: u64,
+    pub sha256_plaintext: String,
 }
 
 struct FetchState {
@@ -257,6 +258,15 @@ impl AttachmentInner {
         Ok(())
     }
 
+    pub(crate) fn content(&self) -> crate::message_proof::Content<'_> {
+        crate::message_proof::Content::File {
+            sha256: &self.sha256_plaintext,
+            name: &self.file_name,
+            mime: &self.mime_type,
+            size: self.size_plaintext,
+        }
+    }
+
     pub fn file_bytes(&self) -> Result<Vec<u8>, String> {
         // Reject pathological base64 before allocating decoded buffer.
         let b64_len = self.file_b64.trim().len();
@@ -279,7 +289,7 @@ impl AttachmentInner {
     pub fn to_json_bytes(&self) -> Result<Vec<u8>, String> {
         self.validate()?;
         let bytes = serde_json::to_vec(self).map_err(|e| format!("attachment inner json: {e}"))?;
-        if bytes.len() > ATTACH_MAX_SEALED_INNER_BYTES {
+        if bytes.len() + crate::message_proof::MAX_JSON_BYTES > ATTACH_MAX_SEALED_INNER_BYTES {
             return Err(format!(
                 "attachment exceeds mailbox limit ({} bytes max sealed inner)",
                 ATTACH_MAX_SEALED_INNER_BYTES
@@ -424,7 +434,7 @@ pub fn stage_file_for_offer(
     let slot = ServeSlot {
         path: out,
         content_key: key,
-        sha256_plaintext,
+        sha256_plaintext: sha256_plaintext.clone(),
         expires_at_ms,
         expected_peer: expected_peer.trim().to_string(),
         state: ServeState::Serving,
@@ -445,6 +455,7 @@ pub fn stage_file_for_offer(
         file_name: clean_name,
         mime_type: clean_mime,
         size_plaintext: len,
+        sha256_plaintext,
         offer_json,
     })
 }
