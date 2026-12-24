@@ -151,6 +151,30 @@ script_mod! {
                                 }
                                 password_eye := Quiet{ text: "Show" }
                             }
+                            // Only while an identity is made or imported: before the first message.
+                            terms_row := View{
+                                width: Fill
+                                height: Fit
+                                flow: Down
+                                spacing: 8
+                                align: Center
+                                terms_agree_lbl := Selectable{
+                                    width: Fill
+                                    height: Fit
+                                    label_align: Center
+                                    text: ""
+                                    draw_text.color: #5A6B7D
+                                    draw_text.max_lines: 6
+                                }
+                                View{
+                                    width: Fit
+                                    height: Fit
+                                    flow: Right
+                                    spacing: 8
+                                    setup_terms_button := LinkBtn{ text: "" }
+                                    setup_privacy_button := LinkBtn{ text: "" }
+                                }
+                            }
                             unlock_button := StackPrimaryBtn{ text: "Continue" }
                             biometric_button := StackSecondaryBtn{ text: "Unlock with biometrics" visible: false }
                             mode_button := StackSecondaryBtn{ text: "Import an existing key" }
@@ -613,6 +637,7 @@ script_mod! {
                                         contact_hide_address_warning_lbl := WarningText{ text: "" }
                                     }
                                     menu_block_button := MenuRow{ text: "Block" }
+                                    menu_report_button := MenuRow{ text: "" }
                                     menu_lock_button := MenuRow{ text: "Lock" }
                                 }
                                 chat_area := View{
@@ -1333,6 +1358,15 @@ script_mod! {
                                 delivery_nav_button := HubDestBtn{ text: "Delivery storage" }
                                 log_button := HubDestBtn{ text: "App log — session diagnostics" }
                                 about_button := HubDestBtn{ text: "Availability and About" }
+                                problem_button := HubDestBtn{ text: "" visible: false }
+                                help_button := HubDestBtn{ text: "" }
+                                terms_button := HubDestBtn{ text: "" }
+                                privacy_button := HubDestBtn{ text: "" }
+                                licences_button := HubDestBtn{ text: "" }
+                                version_lbl := Selectable{
+                                    text: ""
+                                    draw_text.color: #7A8B9C
+                                }
                                 logout_button := Stop{ text: "Log out" width: Fit }
                             }
                             }

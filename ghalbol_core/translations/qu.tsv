@@ -408,3 +408,14 @@ msg_preview_deleted	Kay willakuyqa pichasqañam
 saved_not_encrypted	Waqaychasqa kopiaqa manam pakasqachu.
 hide_address	Direccionniyta pakay
 hide_address_warning	Kayqa chiqan (p2p) waqyaykunata wañuchin. Waqyaykunaqa servidorniykuta pasan, chayrayku aswan allilla kanman. Pakasqa kachkanku.
+
+# ——— Terms, help, reports ———
+terms_agree	Qatispaykiqa, llamk'achiy kamachikuykunata pakasqa willay kamachikuytapas chaskinki.
+terms	Llamk'achiy kamachikuykuna
+privacy	Pakasqa willay kamachikuy
+help	Yanapay
+licences	Kichasqa qallariy lisinsiyakuna
+report	Willay
+report_body	{email} nisqaman qillqay ima pasasqanta. Kay runata hark'ayta atillankitaq.
+problem_nav	Ghal Bol sasachakuyniyuq karqan — willakuyta apachiy
+problem_body	Kay willakuyqa nin maypi app pantasqanta. Manam willakuykuna, sutikuna, kichanakuna kanchu.

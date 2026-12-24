@@ -386,3 +386,14 @@ msg_preview_deleted	Scriosadh an teachtaireacht seo
 saved_not_encrypted	Níl an chóip shábháilte criptithe.
 hide_address	Folaigh mo sheoladh
 hide_address_warning	Múchann sé seo glaonna díreacha (p2p). Téann glaonna tríd ár bhfreastalaí, mar sin d'fhéadfadh siad a bheith níos moille. Fanann siad criptithe.
+
+# ——— Terms, help, reports ———
+terms_agree	Trí leanúint ar aghaidh, glacann tú leis na téarmaí úsáide agus leis an bpolasaí príobháideachais.
+terms	Téarmaí úsáide
+privacy	Polasaí príobháideachais
+help	Cabhair
+licences	Ceadúnais foinse oscailte
+report	Tuairiscigh
+report_body	Scríobh chuig {email} faoinar tharla. Is féidir leat an duine seo a bhlocáil freisin.
+problem_nav	Bhí fadhb ag Ghal Bol — seol tuairisc
+problem_body	Deir an tuairisc cár theip ar an aip. Níl teachtaireachtaí, ainmneacha ná eochracha inti.

@@ -408,3 +408,14 @@ msg_preview_deleted	La pyndam ia kane ka jingthoh
 saved_not_encrypted	Ka kopi ba la buh kam dei kaba la encrypt.
 hide_address	Buhrieh ia ka address jong nga
 hide_address_warning	Kane ka pynlip ia ki khot beit (p2p). Ki khot ki leit lyngba ka server jong ngi, kumta ki lah ban suki. Ki dang sah kiba la encrypt.
+
+# ——— Terms, help, reports ———
+terms_agree	Haba phi bteng, phi pdiang ia ki kyndon pyndonkam bad ka polisi jingrieh.
+terms	Ki kyndon pyndonkam
+privacy	Ka polisi jingrieh
+help	Jingiarap
+licences	Ki license open source
+report	Ujor
+report_body	Thoh sha {email} aiu ka la jia. Phi lah ruh ban pynkhang ia une u briew.
+problem_nav	Ghal Bol ka la ioh jingeh — phah ia ka report
+problem_body	Ka report ka ong haei ka app ka la bakla. Ym don jingthoh, kyrteng ne kunji hapoh.

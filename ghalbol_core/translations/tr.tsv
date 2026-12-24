@@ -408,3 +408,14 @@ msg_preview_deleted	Bu mesaj silindi
 saved_not_encrypted	Kaydedilen kopya şifreli değil.
 hide_address	Adresimi gizle
 hide_address_warning	Bu, doğrudan (p2p) aramaları kapatır. Aramalar sunucumuzdan geçer, bu yüzden daha yavaş olabilir. Şifreli kalırlar.
+
+# ——— Terms, help, reports ———
+terms_agree	Devam ederek kullanım koşullarını ve gizlilik politikasını kabul edersiniz.
+terms	Kullanım koşulları
+privacy	Gizlilik politikası
+help	Yardım
+licences	Açık kaynak lisansları
+report	Şikâyet et
+report_body	Ne olduğunu {email} adresine yazın. Bu kişiyi engelleyebilirsiniz de.
+problem_nav	Ghal Bol bir sorun yaşadı — rapor gönder
+problem_body	Rapor, uygulamanın nerede hata verdiğini söyler. İçinde mesaj, ad veya anahtar yoktur.

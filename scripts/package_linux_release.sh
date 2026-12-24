@@ -22,6 +22,7 @@ load_ghalbol_env production
 makepad_enable_package_dir
 export RUSTFLAGS="${RUSTFLAGS:--D warnings}"
 
+"$ROOT/scripts/third_party_licences.py" --check
 ensure_makepad_rtl_patch --release
 cargo build -p ghalbol_app --release
 

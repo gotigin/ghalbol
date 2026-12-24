@@ -408,3 +408,14 @@ msg_preview_deleted	此消息已删除
 saved_not_encrypted	保存的副本未加密。
 hide_address	隐藏我的地址
 hide_address_warning	这会关闭直接 (p2p) 通话。通话会经过我们的服务器，因此可能较慢。通话仍保持加密。
+
+# ——— Terms, help, reports ———
+terms_agree	继续即表示你接受使用条款和隐私政策。
+terms	使用条款
+privacy	隐私政策
+help	帮助
+licences	开源许可证
+report	举报
+report_body	请写信到 {email} 说明发生了什么。你也可以屏蔽此人。
+problem_nav	Ghal Bol 出现问题 — 发送报告
+problem_body	报告会说明应用在哪里出错，不含消息、姓名或密钥。

@@ -21,6 +21,7 @@ mod bg_jobs;
 mod app_actions;
 mod app_call;
 mod app_chat;
+mod app_help;
 mod app_message;
 mod app_shell;
 mod page_drag;
@@ -347,6 +348,8 @@ impl App {
             self.namespace = host::default_app_namespace();
             self.create_new = true;
             self.algorithm = "secp256k1".into();
+            #[cfg(not(target_os = "android"))]
+            ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
             self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);
             self.speaker_on = true;
             self.roster_ver = u64::MAX;
@@ -356,6 +359,8 @@ impl App {
                 let activity = makepad_android_state::get_activity();
                 if !vm.is_null() && !activity.is_null() {
                     host::install_android_context(vm.cast(), activity.cast());
+                    // The data directory is known only now.
+                    ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
                 }
                 let _ = cx.request_permission(makepad_platform::permission::Permission::Camera);
                 let _ = cx.request_permission(makepad_platform::permission::Permission::AudioInput);

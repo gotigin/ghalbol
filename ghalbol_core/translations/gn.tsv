@@ -408,3 +408,14 @@ msg_preview_deleted	Ko marandu oñembogue
 saved_not_encrypted	Pe kópia oñeñongatúva noñembokodigói.
 hide_address	Emoñemi che kundaharape
 hide_address_warning	Kóva ombogue umi ñehenói directo (p2p). Umi ñehenói ohasa ore servidor rupive, upévare ikatu imbegueve. Opyta ñemiguápe.
+
+# ——— Terms, help, reports ———
+terms_agree	Reku'ejeývo, remoneĩ umi jeporu rembiapoukapy ha ñemigua purureko.
+terms	Jeporu rembiapoukapy
+privacy	Ñemigua purureko
+help	Pytyvõ
+licences	Código abierto ñemoneĩ
+report	Momarandu
+report_body	Ehai {email}-pe mba'épa oiko. Ikatu avei rejoko ko tapicha.
+problem_nav	Ghal Bol oguereko peteĩ apañuãi — emondo marandu
+problem_body	Ko marandu he'i moõpa ojavy pe app. Ndoguerekói marandu, téra ni yave.

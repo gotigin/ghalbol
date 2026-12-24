@@ -408,3 +408,14 @@ msg_preview_deleted	Yo efase mesaj sa a
 saved_not_encrypted	Kopi ki anrejistre a pa chifre.
 hide_address	Kache adrès mwen
 hide_address_warning	Sa etenn apèl dirèk (p2p) yo. Apèl yo pase sou sèvè nou an, kidonk yo ka pi dousman. Yo rete chifre.
+
+# ——— Terms, help, reports ———
+terms_agree	Lè ou kontinye, ou aksepte kondisyon itilizasyon yo ak règleman sou vi prive a.
+terms	Kondisyon itilizasyon
+privacy	Règleman sou vi prive
+help	Èd
+licences	Lisans kòd sous lib
+report	Siyale
+report_body	Ekri {email} sa ki te pase. Ou ka bloke moun sa a tou.
+problem_nav	Ghal Bol te gen yon pwoblèm — voye yon rapò
+problem_body	Rapò a di ki kote aplikasyon an te echwe. Li pa gen mesaj, non oswa kle ladan l.

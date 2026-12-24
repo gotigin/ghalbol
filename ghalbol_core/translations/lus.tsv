@@ -408,3 +408,14 @@ msg_preview_deleted	He thuchah hi paih a ni tawh
 saved_not_encrypted	Copy dahthat hi encrypt a ni lo.
 hide_address	Ka address thup rawh
 hide_address_warning	Hei hian call direct (p2p) a titawp. Call te chu kan server atangin a kal a, chuvangin a muang deuh thei. Encrypt-in an awm reng.
+
+# ——— Terms, help, reports ———
+terms_agree	I chhunzawm chuan hman dan tur leh privacy policy i pawm a ni.
+terms	Hman dan tur
+privacy	Privacy policy
+help	Ṭanpuina
+licences	Open source license-te
+report	Hekna
+report_body	Thil thleng chu {email} hnenah ziak rawh. He mi hi i khap thei bawk.
+problem_nav	Ghal Bol-ah harsatna a awm — report thawn rawh
+problem_body	App-in khawiah nge a tlin loh tih report hian a sawi. Thuchah, hming emaw key a awm lo.

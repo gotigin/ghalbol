@@ -386,3 +386,14 @@ msg_preview_deleted	See sõnum kustutati
 saved_not_encrypted	Salvestatud koopia ei ole krüptitud.
 hide_address	Peida minu aadress
 hide_address_warning	See lülitab otsekõned (p2p) välja. Kõned lähevad läbi meie serveri ja võivad seetõttu olla aeglasemad. Need jäävad krüpteerituks.
+
+# ——— Terms, help, reports ———
+terms_agree	Jätkates nõustud kasutustingimuste ja privaatsuspoliitikaga.
+terms	Kasutustingimused
+privacy	Privaatsuspoliitika
+help	Abi
+licences	Avatud lähtekoodi litsentsid
+report	Teata
+report_body	Kirjuta aadressile {email}, mis juhtus. Võid selle inimese ka blokeerida.
+problem_nav	Ghal Bolil oli probleem — saada aruanne
+problem_body	Aruanne ütleb, kus rakendus tõrkus. Selles pole sõnumeid, nimesid ega võtmeid.

@@ -185,6 +185,7 @@ impl App {
                 return;
             }
             "log" => Ok(String::new()),
+            "report" | "problem" => self.send_mail_sheet(cx, &page),
             "invite" => {
                 let link = self.paste.trim();
                 if link.is_empty() {
@@ -809,6 +810,7 @@ impl App {
             tx("clear"),
         );
         let secret_eye_label = show_label.clone();
+        self.push_help_texts(cx);
         script_eval!(cx, {
             mod.state.t_download = #(t_download)
             mod.state.t_open = #(t_open)
@@ -1327,6 +1329,7 @@ impl App {
         let Some(session) = self.session.as_ref() else {
             return;
         };
+        self.sync_problem_row(cx);
         let blurb = i18n::tr("identity_blurb");
         let detail = i18n::trf(
             "identity_detail",

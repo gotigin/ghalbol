@@ -386,3 +386,14 @@ msg_preview_deleted	Diese Nachricht wurde gelöscht
 saved_not_encrypted	Die gespeicherte Kopie ist nicht verschlüsselt.
 hide_address	Meine Adresse verbergen
 hide_address_warning	Das schaltet direkte Anrufe (p2p) aus. Anrufe laufen über unseren Server und können daher langsamer sein. Sie bleiben verschlüsselt.
+
+# ——— Terms, help, reports ———
+terms_agree	Wenn Sie fortfahren, akzeptieren Sie die Nutzungsbedingungen und die Datenschutzerklärung.
+terms	Nutzungsbedingungen
+privacy	Datenschutzerklärung
+help	Hilfe
+licences	Open-Source-Lizenzen
+report	Melden
+report_body	Schreiben Sie an {email}, was passiert ist. Sie können die Person auch blockieren.
+problem_nav	Ghal Bol hatte ein Problem — Bericht senden
+problem_body	Der Bericht sagt, wo die App versagt hat. Er enthält keine Nachrichten, Namen oder Schlüssel.

@@ -408,3 +408,14 @@ msg_preview_deleted	Bu mesaj silinib
 saved_not_encrypted	Saxlanan nüsxə şifrələnməyib.
 hide_address	Ünvanımı gizlət
 hide_address_warning	Bu, birbaşa (p2p) zəngləri söndürür. Zənglər serverimizdən keçir, ona görə daha yavaş ola bilər. Onlar şifrəli qalır.
+
+# ——— Terms, help, reports ———
+terms_agree	Davam etməklə istifadə şərtlərini və məxfilik siyasətini qəbul edirsiniz.
+terms	İstifadə şərtləri
+privacy	Məxfilik siyasəti
+help	Kömək
+licences	Açıq mənbə lisenziyaları
+report	Şikayət et
+report_body	Nə baş verdiyini {email} ünvanına yazın. Bu şəxsi bloklaya da bilərsiniz.
+problem_nav	Ghal Bol-da problem oldu — hesabat göndərin
+problem_body	Hesabat tətbiqin harada xəta verdiyini göstərir. Orada mesaj, ad və ya açar yoxdur.

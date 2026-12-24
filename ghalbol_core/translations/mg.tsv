@@ -408,3 +408,14 @@ msg_preview_deleted	Voafafa ity hafatra ity
 saved_not_encrypted	Tsy voafehy miafina ny dika voatahiry.
 hide_address	Afeno ny adiresiko
 hide_address_warning	Mamono ny antso mivantana (p2p) ity. Mandalo amin'ny mpizaranay ny antso, ka mety ho miadana kokoa. Mijanona ho voafehy miafina izy ireo.
+
+# ——— Terms, help, reports ———
+terms_agree	Raha manohy ianao, dia manaiky ny fepetra fampiasana sy ny politikan'ny tsiambaratelo.
+terms	Fepetra fampiasana
+privacy	Politikan'ny tsiambaratelo
+help	Fanampiana
+licences	Lisansa loharano misokatra
+report	Hitatitra
+report_body	Soraty amin'ny {email} izay nitranga. Azonao sakanana koa io olona io.
+problem_nav	Nisy olana ny Ghal Bol — mandefasa tatitra
+problem_body	Milaza ny toerana nahatapaka ny app ny tatitra. Tsy misy hafatra, anarana na lakile ao.

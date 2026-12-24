@@ -408,3 +408,14 @@ msg_preview_deleted	Tato zpráva byla smazána
 saved_not_encrypted	Uložená kopie není šifrovaná.
 hide_address	Skrýt moji adresu
 hide_address_warning	Tím se vypnou přímé (p2p) hovory. Hovory jdou přes náš server, takže mohou být pomalejší. Zůstávají šifrované.
+
+# ——— Terms, help, reports ———
+terms_agree	Pokračováním přijímáte podmínky použití a zásady ochrany soukromí.
+terms	Podmínky použití
+privacy	Zásady ochrany soukromí
+help	Nápověda
+licences	Licence otevřeného softwaru
+report	Nahlásit
+report_body	Napište na {email}, co se stalo. Tuto osobu můžete také zablokovat.
+problem_nav	Ghal Bol měl problém — odeslat hlášení
+problem_body	Hlášení říká, kde aplikace selhala. Neobsahuje zprávy, jména ani klíče.

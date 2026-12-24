@@ -386,3 +386,14 @@ msg_preview_deleted	Binura ang mensaheng ito
 saved_not_encrypted	Hindi naka-encrypt ang na-save na kopya.
 hide_address	Itago ang address ko
 hide_address_warning	Pinapatay nito ang mga direktang (p2p) tawag. Dumadaan ang mga tawag sa server namin, kaya maaaring mas mabagal. Naka-encrypt pa rin ang mga ito.
+
+# ——— Terms, help, reports ———
+terms_agree	Sa pagpapatuloy, tinatanggap mo ang mga tuntunin ng paggamit at ang patakaran sa privacy.
+terms	Mga tuntunin ng paggamit
+privacy	Patakaran sa privacy
+help	Tulong
+licences	Mga lisensyang open source
+report	I-report
+report_body	Isulat sa {email} kung ano ang nangyari. Maaari mo ring i-block ang taong ito.
+problem_nav	Nagkaproblema ang Ghal Bol — magpadala ng ulat
+problem_body	Sinasabi ng ulat kung saan pumalya ang app. Wala itong mga mensahe, pangalan, o key.

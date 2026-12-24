@@ -213,6 +213,16 @@ script_mod! {
         spacing: 10
     }
     // Navigate elsewhere (hub destination) — never filled primary.
+    // A page on the web, beside other text: no box, the colour says it can be tapped.
+    let LinkBtn = Quiet{
+        padding: Inset{left: 8. right: 8. top: 12. bottom: 12.}
+        draw_bg.border_size: 0.0
+        draw_bg.color: #EEF2F8
+        draw_bg.color_focus: #EEF2F8
+        draw_text.color: #0165C8
+        draw_text.color_hover: #0165C8
+        draw_text.color_down: #0165C8
+    }
     let HubDestBtn = Quiet{
         width: Fill
         height: Fit
@@ -949,6 +959,7 @@ script_mod! {
     mod.widgets.StackStopBtn = StackStopBtn
     mod.widgets.ActionStack = ActionStack
     mod.widgets.HubDestBtn = HubDestBtn
+    mod.widgets.LinkBtn = LinkBtn
     mod.widgets.Switch = Switch
     mod.widgets.WarningText = WarningText
     mod.widgets.Field = Field

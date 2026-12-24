@@ -408,3 +408,14 @@ msg_preview_deleted	Ce message a été supprimé
 saved_not_encrypted	La copie enregistrée n’est pas chiffrée.
 hide_address	Masquer mon adresse
 hide_address_warning	Cela désactive les appels directs (p2p). Les appels passent par notre serveur et peuvent donc être plus lents. Ils restent chiffrés.
+
+# ——— Terms, help, reports ———
+terms_agree	En continuant, vous acceptez les conditions d'utilisation et la politique de confidentialité.
+terms	Conditions d'utilisation
+privacy	Politique de confidentialité
+help	Aide
+licences	Licences open source
+report	Signaler
+report_body	Écrivez à {email} ce qui s'est passé. Vous pouvez aussi bloquer cette personne.
+problem_nav	Ghal Bol a rencontré un problème — envoyer un rapport
+problem_body	Le rapport indique où l'application a échoué. Il ne contient ni messages, ni noms, ni clés.

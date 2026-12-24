@@ -55,6 +55,19 @@ fn crate_dir() -> PathBuf {
         .unwrap_or(manifest_dir)
 }
 
+/// `CARGO_PKG_VERSION` is the wrapper's in an Android build, so read our own manifest.
+fn bake_version(crate_dir: &Path) {
+    let path = crate_dir.join("Cargo.toml");
+    println!("cargo:rerun-if-changed={}", path.display());
+    let manifest = fs::read_to_string(&path).unwrap_or_default();
+    let version = manifest
+        .lines()
+        .find_map(|l| l.strip_prefix("version = \""))
+        .and_then(|v| v.split('"').next())
+        .unwrap_or_else(|| panic!("no version in {}", path.display()));
+    println!("cargo:rustc-env=GHALBOL_VERSION={version}");
+}
+
 fn main() {
     // Tell rustc about custom cfgs set below (avoids unexpected_cfgs warnings).
     println!("cargo:rustc-check-cfg=cfg(ghalbol_hide_console)");
@@ -74,6 +87,7 @@ fn main() {
     let profile_name = profile.as_str();
 
     let crate_dir = crate_dir();
+    bake_version(&crate_dir);
     let env_path = crate_dir.join("env").join(format!("{profile_name}.env"));
     let policy_path = crate_dir.join("../../ghalbol_core/src/endpoint_policy.rs");
     println!("cargo:rerun-if-changed={}", env_path.display());

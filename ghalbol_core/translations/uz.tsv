@@ -408,3 +408,14 @@ msg_preview_deleted	Bu xabar oʻchirildi
 saved_not_encrypted	Saqlangan nusxa shifrlanmagan.
 hide_address	Manzilimni yashirish
 hide_address_warning	Bu to‘g‘ridan-to‘g‘ri (p2p) qo‘ng‘iroqlarni o‘chiradi. Qo‘ng‘iroqlar serverimiz orqali o‘tadi, shuning uchun sekinroq bo‘lishi mumkin. Ular shifrlangan holda qoladi.
+
+# ——— Terms, help, reports ———
+terms_agree	Davom etish orqali siz foydalanish shartlari va maxfiylik siyosatini qabul qilasiz.
+terms	Foydalanish shartlari
+privacy	Maxfiylik siyosati
+help	Yordam
+licences	Ochiq kod litsenziyalari
+report	Shikoyat qilish
+report_body	Nima boʻlganini {email} manziliga yozing. Bu odamni bloklashingiz ham mumkin.
+problem_nav	Ghal Bol’da muammo yuz berdi — hisobot yuborish
+problem_body	Hisobot ilova qayerda ishdan chiqqanini aytadi. Unda xabar, ism yoki kalit yoʻq.

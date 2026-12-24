@@ -408,3 +408,14 @@ msg_preview_deleted	Ova poruka je izbrisana
 saved_not_encrypted	Sačuvana kopija nije šifrirana.
 hide_address	Sakrij moju adresu
 hide_address_warning	Ovo isključuje direktne (p2p) pozive. Pozivi idu preko našeg servera, pa mogu biti sporiji. Ostaju šifrirani.
+
+# ——— Terms, help, reports ———
+terms_agree	Nastavkom prihvatate uslove korištenja i politiku privatnosti.
+terms	Uslovi korištenja
+privacy	Politika privatnosti
+help	Pomoć
+licences	Licence otvorenog koda
+report	Prijavi
+report_body	Napišite na {email} šta se desilo. Osobu možete i blokirati.
+problem_nav	Ghal Bol je imao problem — pošaljite izvještaj
+problem_body	Izvještaj kaže gdje je aplikacija zakazala. Ne sadrži poruke, imena ni ključeve.

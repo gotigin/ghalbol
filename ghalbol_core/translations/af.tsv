@@ -408,3 +408,14 @@ msg_preview_deleted	Hierdie boodskap is geskrap
 saved_not_encrypted	Die gestoorde kopie is nie geënkripteer nie.
 hide_address	Versteek my adres
 hide_address_warning	Dit skakel direkte (p2p) oproepe af. Oproepe gaan deur ons bediener en kan dus stadiger wees. Hulle bly geënkripteer.
+
+# ——— Terms, help, reports ———
+terms_agree	Deur voort te gaan, aanvaar jy die gebruiksvoorwaardes en die privaatheidsbeleid.
+terms	Gebruiksvoorwaardes
+privacy	Privaatheidsbeleid
+help	Hulp
+licences	Oopbronlisensies
+report	Rapporteer
+report_body	Skryf aan {email} wat gebeur het. Jy kan hierdie persoon ook blokkeer.
+problem_nav	Ghal Bol het 'n probleem gehad — stuur 'n verslag
+problem_body	Die verslag sê waar die app misluk het. Dit bevat geen boodskappe, name of sleutels nie.

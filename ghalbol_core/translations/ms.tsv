@@ -386,3 +386,14 @@ msg_preview_deleted	Mesej ini telah dipadamkan
 saved_not_encrypted	Salinan yang disimpan tidak disulitkan.
 hide_address	Sembunyikan alamat saya
 hide_address_warning	Ini mematikan panggilan terus (p2p). Panggilan melalui pelayan kami, jadi mungkin lebih perlahan. Panggilan kekal disulitkan.
+
+# ——— Terms, help, reports ———
+terms_agree	Dengan meneruskan, anda menerima terma penggunaan dan dasar privasi.
+terms	Terma penggunaan
+privacy	Dasar privasi
+help	Bantuan
+licences	Lesen sumber terbuka
+report	Laporkan
+report_body	Tulis kepada {email} apa yang berlaku. Anda juga boleh menyekat orang ini.
+problem_nav	Ghal Bol menghadapi masalah — hantar laporan
+problem_body	Laporan menyatakan di mana aplikasi gagal. Tiada mesej, nama atau kunci di dalamnya.

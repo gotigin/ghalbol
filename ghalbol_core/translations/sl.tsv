@@ -408,3 +408,14 @@ msg_preview_deleted	To sporočilo je bilo izbrisano
 saved_not_encrypted	Shranjena kopija ni šifrirana.
 hide_address	Skrij moj naslov
 hide_address_warning	To izklopi neposredne (p2p) klice. Klici gredo prek našega strežnika, zato so lahko počasnejši. Ostanejo šifrirani.
+
+# ——— Terms, help, reports ———
+terms_agree	Z nadaljevanjem sprejemate pogoje uporabe in pravilnik o zasebnosti.
+terms	Pogoji uporabe
+privacy	Pravilnik o zasebnosti
+help	Pomoč
+licences	Licence odprte kode
+report	Prijavi
+report_body	Na {email} napišite, kaj se je zgodilo. Osebo lahko tudi blokirate.
+problem_nav	Ghal Bol je imel težavo — pošljite poročilo
+problem_body	Poročilo pove, kje je aplikacija odpovedala. Ne vsebuje sporočil, imen ali ključev.

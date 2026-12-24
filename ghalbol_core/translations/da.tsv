@@ -408,3 +408,14 @@ msg_preview_deleted	Denne besked blev slettet
 saved_not_encrypted	Den gemte kopi er ikke krypteret.
 hide_address	Skjul min adresse
 hide_address_warning	Dette slår direkte (p2p) opkald fra. Opkald går gennem vores server og kan derfor være langsommere. De forbliver krypterede.
+
+# ——— Terms, help, reports ———
+terms_agree	Når du fortsætter, accepterer du vilkårene for brug og privatlivspolitikken.
+terms	Vilkår for brug
+privacy	Privatlivspolitik
+help	Hjælp
+licences	Open source-licenser
+report	Anmeld
+report_body	Skriv til {email}, hvad der skete. Du kan også blokere personen.
+problem_nav	Ghal Bol havde et problem — send en rapport
+problem_body	Rapporten siger, hvor appen fejlede. Den indeholder ingen beskeder, navne eller nøgler.

@@ -33,6 +33,7 @@ else
   windows_ensure_toolchain
 fi
 
+"$ROOT/scripts/third_party_licences.py" --check
 ensure_makepad_rtl_patch --release --target "$TARGET"
 cargo build -p ghalbol_app --release --target "$TARGET"
 

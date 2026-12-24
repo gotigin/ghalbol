@@ -408,3 +408,14 @@ msg_preview_deleted	Esta mensagem foi eliminada
 saved_not_encrypted	A cópia guardada não está encriptada.
 hide_address	Ocultar o meu endereço
 hide_address_warning	Isto desativa as chamadas diretas (p2p). As chamadas passam pelo nosso servidor e podem ser mais lentas. Continuam encriptadas.
+
+# ——— Terms, help, reports ———
+terms_agree	Ao continuar, aceita os termos de utilização e a política de privacidade.
+terms	Termos de utilização
+privacy	Política de privacidade
+help	Ajuda
+licences	Licenças de código aberto
+report	Denunciar
+report_body	Escreva para {email} a contar o que aconteceu. Também pode bloquear esta pessoa.
+problem_nav	O Ghal Bol teve um problema — enviar relatório
+problem_body	O relatório diz onde a aplicação falhou. Não contém mensagens, nomes nem chaves.
