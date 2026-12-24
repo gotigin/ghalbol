@@ -43,7 +43,8 @@ pub struct ServerConfig {
     pub public_base_url: String,
     /// Refuse presence and bridge-offer requests without a session ([`crate::session`]).
     pub require_session: bool,
-    /// UDP ports of the address service ([`crate::addr`]); empty turns it off.
+    /// UDP ports of the address service ([`crate::addr`]); empty turns it off. The first one also
+    /// carries bridged media ([`crate::relay`]).
     pub addr_ports: Vec<u16>,
 }
 
@@ -63,6 +64,10 @@ impl Default for ServerConfig {
 }
 
 impl ServerConfig {
+    pub fn relay_udp_port(&self) -> Option<u16> {
+        self.addr_ports.first().copied()
+    }
+
     pub fn from_env() -> Self {
         let mut cfg = Self::default();
         if let Ok(s) = std::env::var("GHALBOL_COORD_LISTEN")
