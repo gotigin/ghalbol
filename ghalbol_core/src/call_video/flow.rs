@@ -13,80 +13,113 @@ use std::time::{Duration, Instant};
 pub const ACK_INTERVAL: Duration = Duration::from_millis(100);
 /// Queue at which new frames wait: more than this is visible lag.
 const MAX_QUEUE: Duration = Duration::from_millis(400);
-/// The best path time is re-learned over this long, so a route change is not mistaken for a queue.
-const MIN_RTT_WINDOW: Duration = Duration::from_secs(20);
 /// Silence after which frames on the way count as lost (a reconnect drops them): send again
 /// instead of waiting for an acknowledgement that will never come.
 const LOST_AFTER: Duration = Duration::from_secs(3);
 /// Unacknowledged frames remembered for a peer that never acknowledges.
 const MAX_TRACKED: usize = 600;
+/// The path's rate is the best second of the last few: a short stall says nothing about it.
+const RATE_OVER: Duration = Duration::from_secs(1);
+const RATE_WINDOW: Duration = Duration::from_secs(3);
+
+struct Sent {
+    seq: u32,
+    at: Instant,
+    bytes: usize,
+    /// Nothing else was on the way: this frame measures the path itself, not a queue.
+    alone: bool,
+}
 
 #[derive(Default)]
 pub struct SendFlow {
-    /// Frames on the way: sequence and when each was handed to the transport.
-    in_flight: VecDeque<(u32, Instant)>,
-    /// Path times by age, oldest first.
-    rtts: VecDeque<(Instant, Duration)>,
+    /// Frames on the way, oldest first.
+    in_flight: VecDeque<Sent>,
+    /// The path's time without a queue. It never creeps up while frames keep queueing; a longer
+    /// route is learned from a frame that travelled alone.
+    best_rtt: Option<Duration>,
     last_rtt: Duration,
+    /// The connect session's own measure of both, while it carries the frames.
+    path: Option<(Duration, Duration)>,
+    last_ack: Option<Instant>,
+    /// Bytes that arrived, by when that was acknowledged.
+    delivered: VecDeque<(Instant, usize)>,
     /// Older versions do not acknowledge: they get no throttling.
     peer_acks: bool,
 }
 
 impl SendFlow {
-    pub fn on_sent(&mut self, seq: u32, now: Instant) {
+    pub fn on_sent(&mut self, seq: u32, bytes: usize, now: Instant) {
         if self.in_flight.len() >= MAX_TRACKED {
             self.in_flight.pop_front();
         }
-        self.in_flight.push_back((seq, now));
+        let alone = self.in_flight.is_empty();
+        self.in_flight.push_back(Sent { seq, at: now, bytes, alone });
     }
 
     /// The peer has every frame it can use up to `seq`.
     pub fn on_ack(&mut self, seq: u32, now: Instant) {
         self.peer_acks = true;
         let mut newest = None;
-        while self.in_flight.front().is_some_and(|(s, _)| *s <= seq) {
+        let mut bytes = 0;
+        while self.in_flight.front().is_some_and(|f| f.seq <= seq) {
             newest = self.in_flight.pop_front();
+            bytes += newest.as_ref().map_or(0, |f| f.bytes);
         }
-        let Some((_, sent)) = newest else {
+        let Some(frame) = newest else {
             return;
         };
-        self.last_rtt = now.saturating_duration_since(sent);
-        self.rtts.push_back((now, self.last_rtt));
-        while self
-            .rtts
-            .front()
-            .is_some_and(|(at, _)| now.saturating_duration_since(*at) > MIN_RTT_WINDOW)
-        {
-            self.rtts.pop_front();
+        self.last_ack = Some(now);
+        self.last_rtt = now.saturating_duration_since(frame.at);
+        if frame.alone || self.best_rtt.is_none_or(|best| self.last_rtt < best) {
+            self.best_rtt = Some(self.last_rtt);
         }
+        self.delivered.push_back((now, bytes));
+        while self
+            .delivered
+            .front()
+            .is_some_and(|(at, _)| now.saturating_duration_since(*at) > RATE_WINDOW)
+        {
+            self.delivered.pop_front();
+        }
+    }
+
+    pub fn set_path(&mut self, path: Option<(Duration, Duration)>) {
+        self.path = path;
+    }
+
+    /// Bits per second that arrived in the best second lately. This is what the path can carry
+    /// only while there is a queue; otherwise it is just what was sent.
+    pub fn delivered_bps(&self, now: Instant) -> Option<u32> {
+        let recent = |at: &Instant| now.saturating_duration_since(*at) <= RATE_WINDOW;
+        let mut best = 0;
+        for (i, (end, _)) in self.delivered.iter().enumerate().filter(|(_, (at, _))| recent(at)) {
+            let second: usize = self.delivered.range(..=i)
+                .filter(|(at, _)| end.saturating_duration_since(*at) < RATE_OVER)
+                .map(|(_, bytes)| bytes)
+                .sum();
+            best = best.max(second);
+        }
+        (best > 0).then(|| u32::try_from(best * 8).unwrap_or(u32::MAX))
     }
 
     /// Time frames currently spend queued on the way to the peer.
     pub fn queue_delay(&self, now: Instant) -> Duration {
         if !self.peer_acks {
-            return Duration::ZERO;
+            return self.path.map_or(Duration::ZERO, |(_, queue)| queue);
         }
-        let best = self.rtts.iter().map(|(_, r)| *r).min().unwrap_or_default();
-        let waiting = self
-            .in_flight
-            .front()
-            .map(|(_, sent)| now.saturating_duration_since(*sent))
-            .unwrap_or_default();
         // With nothing on the way the queue has drained, whatever the last frame took.
-        let current = if self.in_flight.is_empty() {
-            Duration::ZERO
-        } else {
-            waiting.max(self.last_rtt)
+        let Some(oldest) = self.in_flight.front() else {
+            return Duration::ZERO;
         };
-        current.saturating_sub(best + ACK_INTERVAL)
+        // The first frame is large and may itself have filled the path.
+        let best = [self.best_rtt, self.path.map(|(best, _)| best)].into_iter().flatten().min();
+        let current = now.saturating_duration_since(oldest.at).max(self.last_rtt);
+        current.saturating_sub(best.unwrap_or_default() + ACK_INTERVAL)
     }
 
     pub fn can_send(&mut self, now: Instant) -> bool {
-        if self
-            .in_flight
-            .back()
-            .is_some_and(|(_, sent)| now.saturating_duration_since(*sent) > LOST_AFTER)
-        {
+        let quiet = |since: Instant| now.saturating_duration_since(since) > LOST_AFTER;
+        if self.in_flight.back().is_some_and(|f| quiet(f.at)) && self.last_ack.is_none_or(quiet) {
             self.in_flight.clear();
         }
         self.queue_delay(now) < MAX_QUEUE
@@ -106,7 +139,7 @@ mod tests {
         let t = Instant::now();
         let mut f = SendFlow::default();
         for i in 0..1_000 {
-            f.on_sent(i, t);
+            f.on_sent(i, 1_000, t);
         }
         assert_eq!(f.in_flight.len(), MAX_TRACKED);
         assert!(f.can_send(t + ms(2_000)));
@@ -119,7 +152,7 @@ mod tests {
         let mut f = SendFlow::default();
         for i in 0..100u32 {
             let sent = t + ms(33 * u64::from(i));
-            f.on_sent(i, sent);
+            f.on_sent(i, 1_000, sent);
             if i >= 18 {
                 // 600 ms path: frame i-18 is acknowledged as frame i leaves.
                 f.on_ack(i - 18, sent);
@@ -133,9 +166,9 @@ mod tests {
     fn lost_frames_do_not_stop_the_picture_for_good() {
         let t = Instant::now();
         let mut f = SendFlow::default();
-        f.on_sent(0, t);
+        f.on_sent(0, 1_000, t);
         f.on_ack(0, t + ms(300));
-        f.on_sent(1, t + ms(300));
+        f.on_sent(1, 1_000, t + ms(300));
         assert!(!f.can_send(t + ms(2_000)));
         assert!(f.can_send(t + ms(3_400)));
     }
@@ -144,14 +177,75 @@ mod tests {
     fn stalled_path_pauses_then_resumes() {
         let t = Instant::now();
         let mut f = SendFlow::default();
-        f.on_sent(0, t);
+        f.on_sent(0, 1_000, t);
         f.on_ack(0, t + ms(300));
         for i in 1..10 {
-            f.on_sent(i, t + ms(300));
+            f.on_sent(i, 1_000, t + ms(300));
         }
         assert!(f.can_send(t + ms(700)));
         assert!(!f.can_send(t + ms(1_200)));
         f.on_ack(9, t + ms(1_300));
         assert!(f.can_send(t + ms(1_300)));
+    }
+
+    /// A path with 300 ms that carries 10 frames of 5000 bytes a second, given 11 a second.
+    #[test]
+    fn a_lasting_queue_is_never_taken_for_the_path() {
+        let t = Instant::now();
+        let mut f = SendFlow::default();
+        let mut arrives = VecDeque::new();
+        let (mut free, mut seq, mut held) = (0u64, 0u32, 0);
+        for now in (0..120_000u64).step_by(10) {
+            while arrives.front().is_some_and(|(at, _)| *at <= now) {
+                f.on_ack(arrives.pop_front().unwrap().1, t + ms(now));
+            }
+            if now % 90 == 0 {
+                if f.can_send(t + ms(now)) {
+                    f.on_sent(seq, 5_000, t + ms(now));
+                    free = free.max(now) + 100;
+                    arrives.push_back((free + 300, seq));
+                    seq += 1;
+                } else {
+                    held += 1;
+                }
+            }
+            assert!(free.saturating_sub(now) < 700, "queue of {} ms", free - now);
+        }
+        assert!(held > 0);
+        let bps = f.delivered_bps(t + ms(120_000)).unwrap();
+        assert!((350_000..=450_000).contains(&bps), "{bps}");
+    }
+
+    #[test]
+    fn a_first_frame_that_fills_the_path_is_seen() {
+        let t = Instant::now();
+        let mut f = SendFlow::default();
+        f.set_path(Some((ms(250), ms(0))));
+        f.on_sent(0, 60_000, t);
+        f.on_sent(1, 5_000, t + ms(33));
+        f.on_ack(0, t + ms(1_250));
+        assert_eq!(f.queue_delay(t + ms(1_250)), ms(1_250 - 33 - 250 - 100).max(ms(900)));
+        assert!(!f.can_send(t + ms(1_250)));
+    }
+
+    #[test]
+    fn a_longer_route_is_learned() {
+        let t = Instant::now();
+        let mut f = SendFlow::default();
+        let mut arrives = VecDeque::new();
+        let (mut seq, mut late) = (0u32, 0);
+        for now in (0..20_000u64).step_by(10) {
+            while arrives.front().is_some_and(|(at, _)| *at <= now) {
+                f.on_ack(arrives.pop_front().unwrap().1, t + ms(now));
+            }
+            let path = if now < 5_000 { 40 } else { 700 };
+            if now % 50 == 0 && f.can_send(t + ms(now)) {
+                f.on_sent(seq, 1_000, t + ms(now));
+                arrives.push_back((now + path, seq));
+                seq += 1;
+                late += u32::from(now > 8_000);
+            }
+        }
+        assert!(late > 200, "only {late} of 240 frames");
     }
 }

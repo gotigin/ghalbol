@@ -91,6 +91,7 @@ hide	Жашыруу
 unlock_with_biometrics	Биометрия менен ачуу
 forgot_password	Сырсөздү унуттуңузбу?
 delete_identity	Бул түзмөктөгү инсандыкты өчүрүү
+delete_identity_warning	Бул инсандыгыңызды ушул түзмөктөн өчүрөт. Купуя ачкыч жана анын алгоритми жок болсо, билдирүүлөрүңүз менен байланыштарыңыз эми эч качан ачылбайт. Адегенде ачкычты жана алгоритмди сактап алыңыз.
 import_keystore_backup	Ачкыч сактагычтын көчүрмөсүн импорттоо
 import_backup_body	Ачкыч сактагычтын толук JSON текстин коюңуз (ghalbol-keystore.json деп сакталган файл). Кулпуну ачуу экранында жазган колдонмо сырсөзүн колдонуңуз.
 import	Импорттоо
@@ -366,6 +367,8 @@ msg_call_video	Видео чалуу
 msg_call_missed_voice	Кабыл алынбаган үн чалуу
 msg_call_missed_video	Кабыл алынбаган видео чалуу
 msg_call_cancelled	{kind} · жокко чыгарылды
+msg_call_no_answer	{kind} · жооп жок
+msg_call_declined	{kind} · четке кагылды
 msg_call_duration	{kind} · {time}
 hide_address	Дарегимди жашыруу
 hide_address_warning	Бул түз (p2p) чалууларды өчүрөт. Чалуулар серверибиз аркылуу өтөт, ошондуктан жайыраак болушу мүмкүн. Алар шифрленген бойдон калат.

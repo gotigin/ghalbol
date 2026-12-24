@@ -60,10 +60,7 @@ fn call_state_text(view: &CallView, connecting: Option<&str>, secs: u64) -> Stri
             if let Some(line) = connecting {
                 return i18n::shown(line);
             }
-            // By the cameras, which both sides know: whether a video session is still open differs
-            // between the two devices once both cameras are off.
-            let any_camera = view.camera_on || view.remote_video_on;
-            let kind = i18n::tr(if any_camera { "msg_call_video" } else { "msg_call_voice" });
+            let kind = i18n::tr(if view.video { "msg_call_video" } else { "msg_call_voice" });
             let time = call_clock(secs);
             let line = i18n::trf("msg_call_duration", &[("kind", &kind), ("time", &time)]);
             if view.direct {
@@ -349,19 +346,13 @@ impl App {
     }
 
     fn read_call(&mut self) {
-        let was = self.call.view.phase;
         self.call.view = host::call_view();
         if self.call.view.phase == CallPhase::Connected && self.call.answered.is_none() {
-            // Seen from the start: the clock starts now. Found already running (the app was
-            // reopened): go by when its sound started.
-            let age = if was == CallPhase::None && self.call.view.started_at_ms > 0 {
-                let now = std::time::SystemTime::now()
-                    .duration_since(std::time::UNIX_EPOCH)
-                    .map_or(0, |d| d.as_millis() as i64);
-                (now - self.call.view.started_at_ms).max(0) as u64
-            } else {
-                0
-            };
+            // The same moment the chat's line counts from, also when the app was reopened.
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_or(0, |d| d.as_millis() as i64);
+            let age = self.call.view.answered_at_ms.map_or(0, |at| (now - at).max(0) as u64);
             let now = Instant::now();
             self.call.answered = Some(now.checked_sub(Duration::from_millis(age)).unwrap_or(now));
         }
@@ -549,19 +540,6 @@ mod tests {
         assert_eq!(call_clock(0), "0:00");
         assert_eq!(call_clock(75), "1:15");
         assert_eq!(call_clock(3_725), "1:02:05");
-    }
-
-    #[test]
-    fn both_devices_name_the_call_alike() {
-        let line = |video, camera_on, remote_video_on| {
-            let phase = CallPhase::Connected;
-            call_state_text(&CallView { phase, video, camera_on, remote_video_on, ..CallView::default() }, None, 5)
-        };
-        // One camera on, seen from its owner and from the other side.
-        assert_eq!(line(true, true, false), line(true, false, true));
-        // Both off: one device may still hold the video session open.
-        assert_eq!(line(true, false, false), line(false, false, false));
-        assert_ne!(line(true, true, false), line(false, false, false));
     }
 
     #[test]

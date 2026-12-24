@@ -97,6 +97,7 @@ hide	दोबथि
 unlock_with_biometrics	बायअमेट्रिकजों खुलि हो
 forgot_password	पासवार्ड बावगारबाय?
 delete_identity	बे डिभाइसनि सिनायथि बोखार
+delete_identity_warning	बेयो बे डिभाइसनिफ्राय नोंनि सिनायथिखौ बोखारगोन। नोंनि प्राइभेट कि आरो बेनि एलगरिदम गैयाब्ला नोंनि खौरां आरो कन्टेक्टफोरखौ माब्लाबाबो खुलिनो हानाय नङा। सिगां कि आरो एलगरिदमखौ थिना दोन।
 import_keystore_backup	कीस्टर ब्याकआप लाबो
 import_backup_body	आबुं कीस्टर JSON (ghalbol-keystore.json मुंआव थिना दोननाय फाइलखौ) फजं। खुलि होनाय स्क्रिनआव लिरनाय एप पासवार्डखौनो बाहाय।
 import	लाबो
@@ -386,6 +387,8 @@ msg_call_video	भिडिअ कल
 msg_call_missed_voice	मोनाखै भइस कल
 msg_call_missed_video	मोनाखै भिडिअ कल
 msg_call_cancelled	{kind} · केन्सेल जाबाय
+msg_call_no_answer	{kind} · फिननाय गैया
+msg_call_declined	{kind} · नेवसिजाबाय
 msg_call_duration	{kind} · {time}
 hide_address	आंनि ठिकाना एरसो
 hide_address_warning	बेयो थोंजों (p2p) कलखौ बन्द खालामो। कलफोरा जोंनि सार्भारजों थाङो, बेनिखायनो लासै जानो हागौ। बेफोरा एनक्रिप्ट खालामनायैनो थायो।

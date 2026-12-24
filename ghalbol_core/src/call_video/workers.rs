@@ -4,7 +4,7 @@
 //! loop only hands frames over and never waits for a codec.
 
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, AtomicU32, AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, SyncSender, TrySendError, sync_channel};
 use std::time::{Duration, Instant};
 
@@ -34,8 +34,8 @@ pub struct Encoded {
 
 pub struct EncodeWorker {
     jobs: SyncSender<EncodeJob>,
-    /// New target bitrate for the encoder, 0 = unchanged.
-    bitrate: Arc<AtomicU32>,
+    /// New bitrate (upper half) and pictures per second for the encoder, 0 = unchanged.
+    rate: Arc<AtomicU64>,
 }
 
 impl EncodeWorker {
@@ -45,30 +45,25 @@ impl EncodeWorker {
     ) -> Result<(Self, mpsc::Receiver<Result<Encoded, String>>), String> {
         let (jobs, rx): (_, Receiver<EncodeJob>) = sync_channel(ENCODE_QUEUE);
         let (tx, out) = mpsc::channel(8);
-        let bitrate = Arc::new(AtomicU32::new(0));
-        let new_bitrate = Arc::clone(&bitrate);
+        let rate = Arc::new(AtomicU64::new(0));
+        let new_rate = Arc::clone(&rate);
         std::thread::Builder::new()
             .name("call-video-enc".into())
             .spawn(move || {
-                // Codecs may hold pictures back, but keep their order.
-                let mut captured = std::collections::VecDeque::new();
                 while let Ok(job) = rx.recv() {
-                    let bps = new_bitrate.swap(0, Ordering::AcqRel);
-                    if bps > 0 {
-                        let _ = encoder.set_bitrate_bps(bps);
+                    let rate = new_rate.swap(0, Ordering::AcqRel);
+                    if rate > 0 {
+                        let _ = encoder.set_rate((rate >> 32) as u32, rate as u32);
                     }
-                    captured.push_back(job.captured);
-                    match encoder.encode(&job.frame, job.force_keyframe) {
+                    match encoder.encode(&job.frame, job.force_keyframe, job.captured) {
                         Ok(frames) => {
-                            for frame in frames {
-                                let captured = captured.pop_front().unwrap_or(job.captured);
+                            for (captured, frame) in frames {
                                 if tx.blocking_send(Ok(Encoded { frame, captured })).is_err() {
                                     return;
                                 }
                             }
                         }
                         Err(e) => {
-                            captured.clear();
                             if tx.blocking_send(Err(e)).is_err() {
                                 return;
                             }
@@ -77,7 +72,7 @@ impl EncodeWorker {
                 }
             })
             .map_err(|e| format!("video encoder thread: {e}"))?;
-        Ok((Self { jobs, bitrate }, out))
+        Ok((Self { jobs, rate }, out))
     }
 
     /// False when the encoder is still busy with earlier pictures: this one is skipped.
@@ -90,8 +85,8 @@ impl EncodeWorker {
         !matches!(self.jobs.try_send(job), Err(TrySendError::Full(_)))
     }
 
-    pub fn set_bitrate_bps(&self, bps: u32) {
-        self.bitrate.store(bps, Ordering::Release);
+    pub fn set_rate(&self, bps: u32, fps: u32) {
+        self.rate.store(u64::from(bps) << 32 | u64::from(fps), Ordering::Release);
     }
 }
 

@@ -98,6 +98,7 @@ hide	Hide
 unlock_with_biometrics	Unlock with biometrics
 forgot_password	Forgot password?
 delete_identity	Delete identity on this device
+delete_identity_warning	This deletes your identity from this device. Without your private key and its algorithm, your messages and contacts can never be opened again. Save the key and the algorithm first.
 import_keystore_backup	Import keystore backup
 import_backup_body	Paste the full keystore JSON (the file saved as ghalbol-keystore.json). Use the same app password you enter on the unlock screen.
 import	Import
@@ -387,6 +388,8 @@ msg_call_video	Video call
 msg_call_missed_voice	Missed Voice call
 msg_call_missed_video	Missed Video call
 msg_call_cancelled	{kind} · cancelled
+msg_call_no_answer	{kind} · no answer
+msg_call_declined	{kind} · declined
 msg_call_duration	{kind} · {time}
 hide_address	Hide my address
 hide_address_warning	This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted.

@@ -91,6 +91,7 @@ hide	Fela
 unlock_with_biometrics	Opna með lífkennum
 forgot_password	Gleymdirðu lykilorðinu?
 delete_identity	Eyða auðkenni af þessu tæki
+delete_identity_warning	Þetta eyðir auðkenninu þínu af þessu tæki. Án einkalykilsins og reikniritsins er aldrei aftur hægt að opna skilaboðin þín og tengiliði. Vistaðu fyrst lykilinn og reikniritið.
 import_keystore_backup	Flytja inn öryggisafrit lyklageymslu
 import_backup_body	Límdu allt JSON-efni lyklageymslunnar (skráin sem var vistuð sem ghalbol-keystore.json). Notaðu sama lykilorð forritsins og á opnunarskjánum.
 import	Flytja inn
@@ -366,6 +367,8 @@ msg_call_video	Myndsímtal
 msg_call_missed_voice	Ósvarað símtal
 msg_call_missed_video	Ósvarað myndsímtal
 msg_call_cancelled	{kind} · hætt við
+msg_call_no_answer	{kind} · ekkert svar
+msg_call_declined	{kind} · hafnað
 msg_call_duration	{kind} · {time}
 hide_address	Fela vistfangið mitt
 hide_address_warning	Þetta slekkur á beinum (p2p) símtölum. Símtöl fara um netþjóninn okkar og geta því verið hægari. Þau haldast dulkóðuð.

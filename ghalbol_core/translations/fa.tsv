@@ -97,6 +97,7 @@ hide	پنهان کردن
 unlock_with_biometrics	باز کردن با اثر انگشت یا چهره
 forgot_password	گذرواژه را فراموش کرده‌اید؟
 delete_identity	حذف هویت از این دستگاه
+delete_identity_warning	این کار هویت شما را از این دستگاه حذف می‌کند. بدون کلید خصوصی و الگوریتم آن، پیام‌ها و مخاطبان شما دیگر هرگز باز نمی‌شوند. ابتدا کلید و الگوریتم را ذخیره کنید.
 import_keystore_backup	وارد کردن پشتیبان انبار کلید
 import_backup_body	متن کامل JSON انبار کلید را بچسبانید (پرونده‌ای که با نام ghalbol-keystore.json ذخیره شده). همان گذرواژه برنامه را که در صفحه باز کردن قفل وارد می‌کنید به کار ببرید.
 import	وارد کردن
@@ -386,6 +387,8 @@ msg_call_video	تماس تصویری
 msg_call_missed_voice	تماس صوتی بی‌پاسخ
 msg_call_missed_video	تماس تصویری بی‌پاسخ
 msg_call_cancelled	{kind} · لغو شد
+msg_call_no_answer	{kind} · بدون پاسخ
+msg_call_declined	{kind} · رد شد
 msg_call_duration	{kind} · {time}
 hide_address	پنهان کردن نشانی من
 hide_address_warning	این کار تماس‌های مستقیم (p2p) را خاموش می‌کند. تماس‌ها از سرور ما می‌گذرند و شاید کندتر باشند. همچنان رمزگذاری‌شده می‌مانند.

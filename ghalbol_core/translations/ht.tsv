@@ -97,6 +97,7 @@ hide	Kache
 unlock_with_biometrics	Debloke ak biyometri
 forgot_password	Ou bliye modpas la?
 delete_identity	Efase idantite sou aparèy sa a
+delete_identity_warning	Sa ap efase idantite w sou aparèy sa a. San kle prive w ak algoritm li, mesaj ou ak kontak ou yo p ap janm ka louvri ankò. Anrejistre kle a ak algoritm nan anvan.
 import_keystore_backup	Enpòte sovgad depo kle
 import_backup_body	Kole tout JSON depo kle a (fichye ki sere sou non ghalbol-keystore.json). Sèvi ak menm modpas aplikasyon ou tape sou ekran deblokaj la.
 import	Enpòte
@@ -386,6 +387,8 @@ msg_call_video	Apèl videyo
 msg_call_missed_voice	Apèl vwa rate
 msg_call_missed_video	Apèl videyo rate
 msg_call_cancelled	{kind} · anile
+msg_call_no_answer	{kind} · pa gen repons
+msg_call_declined	{kind} · refize
 msg_call_duration	{kind} · {time}
 hide_address	Kache adrès mwen
 hide_address_warning	Sa etenn apèl dirèk (p2p) yo. Apèl yo pase sou sèvè nou an, kidonk yo ka pi dousman. Yo rete chifre.

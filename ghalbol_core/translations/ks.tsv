@@ -91,6 +91,7 @@ hide	ژھپٲوِو
 unlock_with_biometrics	بایومیٹرکس سٟتؠ ان لاک کٔرِو
 forgot_password	پاس ورڈ مٔشِتھ گوو؟
 delete_identity	یتھ ڈیوائسس پیٹھ شناخت ڈیلیٹ کٔرِو
+delete_identity_warning	یمہِ سٟتؠ گژھہِ تُہٕنٛز شناخت یتھ ڈیوائسس پیٹھٕ ڈیلیٹ۔ پرائیویٹ کی تہٕ تمِکہِ الگورتھمہٕ ورٲے ہیٚکن نہٕ تُہٕنٛدؠ پیغام تہٕ رابطہٕ بیٚیہِ زانٛہہ کھُلِتھ۔ گۄڈٕ کٔرِو کی تہٕ الگورتھم محفوٗظ۔
 import_keystore_backup	کی سٹور بیک اپ امپورٹ کٔرِو
 import_backup_body	مکمل کی سٹور JSON پیسٹ کٔرِو (یُس فائل ghalbol-keystore.json ناوس تحت محفوظ آیہ)۔ سُے ایپ پاس ورڈ ورتٲوِو یُس تُہۍ ان لاک سکرینہِ پیٹھ لیٚکھان چھِو۔
 import	امپورٹ
@@ -366,6 +367,8 @@ msg_call_video	ویڈیو کال
 msg_call_missed_voice	مِس گٔمٕژ وائس کال
 msg_call_missed_video	مِس گٔمٕژ ویڈیو کال
 msg_call_cancelled	{kind} · منسوخ
+msg_call_no_answer	{kind} · کانٛہہ جواب نہٕ
+msg_call_declined	{kind} · نامنظور کرنہٕ آو
 msg_call_duration	{kind} · {time}
 hide_address	میٚون پَتہٕ چھُپٲوِو
 hide_address_warning	یہِ چھُ براہِ راست (p2p) کال بند کران۔ کال چھِ سٲنِس سَروَرَس مَنٛزۍ گژھان، تَوَے ہیٚکن سُست ٲسِتھ۔ تِم چھِ اِنکرپٹڈ روزان۔

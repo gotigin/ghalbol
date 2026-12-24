@@ -1,21 +1,24 @@
 //! One peer TCP session: Noise XX + channel mux read/write loops.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, RwLock};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use bytes::{BufMut, BytesMut};
 use tokio::io::{AsyncRead, AsyncWrite};
 use tokio::net::TcpStream;
 use tokio::sync::mpsc;
 
-use super::channel_mux::{CHANNEL_KEEPALIVE, CHANNEL_MSG, MUX_HEADER_LEN};
+use super::channel_mux::{
+    CHANNEL_CALL_AUDIO, CHANNEL_CALL_VIDEO, CHANNEL_KEEPALIVE, CHANNEL_MSG, MUX_HEADER_LEN,
+};
 use super::frames::{WireDispatchCtx, dispatch_mux_payload, on_session_ready};
 use super::noise_session::ConnectNoiseSession;
 use super::session::{SessionState, chrono_now_ms};
 use super::types::{GossipChatEvent, SessionPeer};
 use super::worker::{mark_peer_connected, mark_peer_disconnected};
+use crate::call_video::{Backlog, PathTime, Waiting};
 use crate::p2p::native_log;
 
 /// Wall-clock guard for half-open TCP before transport mode (peer may stall mid-handshake).
@@ -39,6 +42,64 @@ pub(crate) type SessionWriters =
 pub(crate) enum SessionWireItem {
     Channel0(Vec<u8>),
     Mux { channel: u32, payload: Vec<u8> },
+    /// A call's picture packet; `waiting` ends when it has been written.
+    Video { payload: Vec<u8>, waiting: Waiting },
+}
+
+/// What waits for the socket. The stream keeps its order, so a packet that is behind a picture
+/// comes as late as the picture: signals go first, then voice, then pictures and files.
+#[derive(Default)]
+struct Outbox {
+    signals: VecDeque<(u32, Vec<u8>)>,
+    voice: VecDeque<(Instant, Vec<u8>)>,
+    bulk: VecDeque<(u32, Vec<u8>, Option<Waiting>)>,
+}
+
+/// Voice that has waited longer is left out: it would be heard late, or not at all.
+const MAX_VOICE_WAIT: Duration = Duration::from_millis(400);
+
+impl Outbox {
+    fn push(&mut self, item: SessionWireItem) {
+        match item {
+            SessionWireItem::Channel0(frame) => self.signals.push_back((CHANNEL_MSG, frame)),
+            SessionWireItem::Video { payload, waiting } => {
+                self.bulk.push_back((CHANNEL_CALL_VIDEO, payload, Some(waiting)));
+            }
+            SessionWireItem::Mux { channel, payload } => match channel {
+                CHANNEL_KEEPALIVE | CHANNEL_MSG => self.signals.push_back((channel, payload)),
+                CHANNEL_CALL_AUDIO => self.voice.push_back((Instant::now(), payload)),
+                _ => self.bulk.push_back((channel, payload, None)),
+            },
+        }
+    }
+
+    fn pop(&mut self) -> Option<(u32, Vec<u8>, Option<Waiting>)> {
+        if let Some((channel, payload)) = self.signals.pop_front() {
+            return Some((channel, payload, None));
+        }
+        while let Some((since, payload)) = self.voice.pop_front() {
+            if since.elapsed() <= MAX_VOICE_WAIT {
+                return Some((CHANNEL_CALL_AUDIO, payload, None));
+            }
+        }
+        self.bulk.pop_front()
+    }
+}
+
+/// Unsent bytes the system may hold for one connection. What it holds cannot be overtaken by
+/// voice any more, and hides from us that the path is full.
+#[cfg(any(target_os = "linux", target_os = "android"))]
+const MAX_UNSENT_BYTES: u32 = 4 * 1024;
+
+/// While pictures go out, ask this often how long the way takes. Every version answers.
+const PATH_CHECK: Duration = Duration::from_millis(500);
+const PATH_CHECK_FOR: Duration = Duration::from_secs(2);
+
+/// For connections that carry calls: send small packets at once, and keep little in the system.
+pub(crate) fn tune_for_calls(stream: &TcpStream) {
+    let _ = stream.set_nodelay(true);
+    #[cfg(any(target_os = "linux", target_os = "android"))]
+    let _ = socket2::SockRef::from(stream).set_tcp_notsent_lowat(MAX_UNSENT_BYTES);
 }
 
 struct ActiveSession {
@@ -233,13 +294,32 @@ pub(crate) fn queue_mux_for_peer(
     channel: u32,
     payload: Vec<u8>,
 ) -> Result<(), String> {
+    queue_item_for_peer(writers, peer, SessionWireItem::Mux { channel, payload })
+}
+
+/// Queue one picture packet and count it in `backlog` until it is written.
+pub(crate) fn queue_video_for_peer(
+    writers: &SessionWriters,
+    peer: &SessionPeer,
+    payload: Vec<u8>,
+    backlog: &Backlog,
+) -> Result<(), String> {
+    let waiting = backlog.add();
+    queue_item_for_peer(writers, peer, SessionWireItem::Video { payload, waiting })
+}
+
+fn queue_item_for_peer(
+    writers: &SessionWriters,
+    peer: &SessionPeer,
+    item: SessionWireItem,
+) -> Result<(), String> {
     let tx = writers
         .read()
         .map_err(|_| "writers lock poisoned".to_string())?
         .get(peer)
         .cloned()
         .ok_or_else(|| "no connect session to peer yet".to_string())?;
-    tx.send(SessionWireItem::Mux { channel, payload })
+    tx.send(item)
         .map_err(|_| "connect session closed".to_string())
 }
 
@@ -327,6 +407,7 @@ async fn start_session(
     is_outbound: bool,
     stream: TcpStream,
 ) {
+    tune_for_calls(&stream);
     let (read, write) = tokio::io::split(stream);
     start_session_io(
         registry,
@@ -499,33 +580,54 @@ pub(crate) async fn start_session_io<R, W>(
     let abort_r = Arc::clone(&abort_flag);
     let noise_w = Arc::clone(&noise);
     let noise_r = Arc::clone(&noise);
+    let path_w = Arc::new(PathTime::default());
+    let path_r = Arc::clone(&path_w);
     let (stop_tx, mut stop_rx) = mpsc::channel::<()>(1);
 
     let write_task = tokio::spawn(async move {
         let mut write = write;
         let mut last_write = chrono_now_ms();
+        let mut outbox = Outbox::default();
+        let mut pictures_at: Option<Instant> = None;
+        // Also before the first picture: nothing has filled the path then.
+        let mut path_check_at = Instant::now();
         loop {
             if abort_w.load(Ordering::SeqCst) {
                 break;
             }
+            // Look at everything that has come before choosing what goes next.
+            while let Ok(item) = wire_rx.try_recv() {
+                outbox.push(item);
+            }
+            if path_check_at <= Instant::now() && pictures_at.is_none_or(|t| t.elapsed() < PATH_CHECK_FOR) {
+                path_check_at = Instant::now() + PATH_CHECK;
+                outbox.push(SessionWireItem::Mux { channel: CHANNEL_KEEPALIVE, payload: Vec::new() });
+            }
+            if let Some((channel, payload, waiting)) = outbox.pop() {
+                if let Some(waiting) = &waiting {
+                    waiting.on_path(&path_w);
+                    pictures_at = Some(Instant::now());
+                }
+                if channel == CHANNEL_KEEPALIVE && payload.is_empty() {
+                    path_w.asked(Instant::now());
+                }
+                let written = write_noise_mux(&noise_w, &mut write, channel, &payload).await;
+                drop(waiting);
+                if written.is_err() {
+                    abort_w.store(true, Ordering::SeqCst);
+                    break;
+                }
+                last_write = chrono_now_ms();
+                continue;
+            }
             tokio::select! {
                 item = wire_rx.recv() => {
                     let Some(item) = item else { break };
-                    let (channel, payload) = match item {
-                        SessionWireItem::Channel0(frame) => (CHANNEL_MSG, frame),
-                        SessionWireItem::Mux { channel, payload } => (channel, payload),
-                    };
-                    if write_noise_mux(&noise_w, &mut write, channel, &payload)
-                        .await
-                        .is_err()
-                    {
-                        abort_w.store(true, Ordering::SeqCst);
-                        break;
-                    }
-                    last_write = chrono_now_ms();
+                    outbox.push(item);
                 }
                 _ = tokio::time::sleep(std::time::Duration::from_secs(20)) => {
                     if chrono_now_ms().saturating_sub(last_write) >= 20_000 {
+                        path_w.asked(Instant::now());
                         if write_noise_mux(&noise_w, &mut write, CHANNEL_KEEPALIVE, &[])
                             .await
                             .is_err()
@@ -553,7 +655,9 @@ pub(crate) async fn start_session_io<R, W>(
                     match read_res {
                         Ok((channel, payload)) => {
                             if channel == CHANNEL_KEEPALIVE {
-                                if payload.is_empty() {
+                                if !payload.is_empty() {
+                                    path_r.answered(Instant::now());
+                                } else {
                                     let _ = queue_mux_for_peer(
                                         &dispatch_ctx.writers,
                                         &dispatch_ctx.peer,
@@ -684,6 +788,32 @@ pub(crate) fn prune_closed_writers(writers: &SessionWriters) {
         return;
     };
     g.retain(|_, tx| !tx.is_closed());
+}
+
+#[cfg(test)]
+mod outbox_tests {
+    use super::*;
+
+    #[test]
+    fn signals_then_voice_then_pictures() {
+        let backlog = Backlog::default();
+        let mut out = Outbox::default();
+        let mux = |channel, payload: &[u8]| SessionWireItem::Mux { channel, payload: payload.to_vec() };
+        for p in [b"p1", b"p2"] {
+            out.push(SessionWireItem::Video { payload: p.to_vec(), waiting: backlog.add() });
+        }
+        out.push(mux(CHANNEL_CALL_AUDIO, b"v1"));
+        out.push(mux(CHANNEL_CALL_AUDIO, b"v2"));
+        out.push(SessionWireItem::Channel0(b"s".to_vec()));
+        let order: Vec<Vec<u8>> = std::iter::from_fn(|| out.pop().map(|(_, p, _)| p)).collect();
+        assert_eq!(order, [&b"s"[..], b"v1", b"v2", b"p1", b"p2"]);
+        assert_eq!(backlog.oldest(), Duration::ZERO);
+
+        out.push(mux(CHANNEL_CALL_AUDIO, b"old"));
+        out.voice[0].0 = Instant::now() - MAX_VOICE_WAIT * 2;
+        out.push(mux(CHANNEL_CALL_AUDIO, b"new"));
+        assert_eq!(out.pop().unwrap().1, b"new");
+    }
 }
 
 #[cfg(test)]

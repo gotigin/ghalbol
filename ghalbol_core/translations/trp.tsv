@@ -91,6 +91,7 @@ hide	লুকাদি
 unlock_with_biometrics	বায়োমেট্রিক বাই লচক খুলকদি
 forgot_password	পাসওয়ার্ড পগখা দে?
 delete_identity	ও ডিভাইসনি পরিচয় সুকাকদি
+delete_identity_warning	অ ডিভাইসনি নিনি পরিচয়ন সুকাকনাই। প্রাইভেট কী তাই বিনি অ্যালগরিদম কুরুইখে নিনি মেসেজ তাই কনট্যাক্ট তাইসা বা খুলিনানি মানগলাক। সকাং কী তাই অ্যালগরিদম নারমা তনদি।
 import_keystore_backup	কী-স্টোর ব্যাকআপ ইমপোর্ট খালাইদি
 import_backup_body	কী-স্টোরনি JSON বেলেং পেস্ট খালাইদি (ghalbol-keystore.json মুং বাই মুথাংজাক ফাইল)। লচক খুলকনানি স্ক্রিনও সৗইমানি অ্যাপ পাসওয়ার্ডসে সৗইদি।
 import	ইমপোর্ট
@@ -366,6 +367,8 @@ msg_call_video	ভিডিও কল
 msg_call_missed_voice	ধরয়াজাক ভয়েস কল
 msg_call_missed_video	ধরয়াজাক ভিডিও কল
 msg_call_cancelled	{kind} · বাতিল
+msg_call_no_answer	{kind} · ফিরকজাক কুরুই
+msg_call_declined	{kind} · নাসুংদি খা
 msg_call_duration	{kind} · {time}
 hide_address	আনি ঠিকানা হুইদি
 hide_address_warning	অব সরাসরি (p2p) কল বন্ধ খালাইয়ো। কলরগ চিনি সার্ভার বাই থাংগো, আবনি বাগই কচাং অংমানো। বরগ এনক্রিপ্টেড ন তংগো।

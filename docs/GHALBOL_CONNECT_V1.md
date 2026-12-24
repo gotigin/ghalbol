@@ -160,7 +160,8 @@ ciphertext:
 Payloads larger than one Noise message (65519 bytes of plaintext) are split across consecutive
 Noise messages by the writer and reassembled by length before frame dispatch.
 
-Keepalive: ping every **20 s** of write inactivity; peer answers pong; session closed after
+Keepalive: ping every **20 s** of write inactivity (every **500 ms** while pictures are sent, to
+measure the path); peer answers pong; session closed after
 **120 s** without any inbound bytes. These are product-controlled guardrail timers, not policy
 timers (TRANSPORT.md "Event-driven async").
 
@@ -262,6 +263,24 @@ The coord server pairs two **outbound** client connections and pipes opaque byte
 A new `POST /v1/bridge/request` for the same caller→callee (or same `call_id`) **replaces**
 prior unpaired pending entries so retries after a failed WSS connect are not blocked by
 `bridge limit per identity`.
+
+### Media over the bridge
+
+Everything in a bridged call shares one ordered byte stream, so whatever is queued in front of a
+packet delays it. The rules, for any device and network:
+
+- **Queue where it can be sorted.** The app keeps the socket's own buffers small (a 4 KB pipe to
+  the WebSocket, `TCP_NODELAY`, and `TCP_NOTSENT_LOWAT` on Linux and Android) and holds packets in
+  the session's outbox (`peer_session.rs`). Signals leave first, then voice, then pictures and files.
+  Voice older than 400 ms is dropped.
+- **Skip pictures before encoding, not after.** When pictures have waited 100 ms for the socket, the
+  camera's next ones are not encoded (`call_video/backlog.rs`).
+- **Small pieces.** Pictures are cut into 4 KB pieces, so that voice never waits long behind one.
+- **Know the path.** Pings give the round trip without a queue, also on long routes. See
+  [Congestion control](GHALBOL_VIDEO_NATIVE_V1.md#congestion-control--adaptive-quality).
+
+What this cannot change: one lost packet holds up everything behind it for a round trip, so on a
+network that loses packets a bridged call shows fewer pictures than a direct one.
 
 ---
 

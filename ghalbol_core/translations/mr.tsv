@@ -97,6 +97,7 @@ hide	लपवा
 unlock_with_biometrics	बायोमेट्रिकने अनलॉक करा
 forgot_password	पासवर्ड विसरलात?
 delete_identity	या डिव्हाइसवरील ओळख हटवा
+delete_identity_warning	यामुळे तुमची ओळख या डिव्हाइसवरून हटवली जाईल. खाजगी की आणि तिच्या अल्गोरिदमशिवाय तुमचे संदेश आणि संपर्क पुन्हा कधीही उघडता येणार नाहीत. आधी की आणि अल्गोरिदम जतन करा.
 import_keystore_backup	कीस्टोअर बॅकअप इम्पोर्ट करा
 import_backup_body	संपूर्ण कीस्टोअर JSON पेस्ट करा (ghalbol-keystore.json नावाने जतन केलेली फाइल). अनलॉक स्क्रीनवर टाकता तोच ॲप पासवर्ड वापरा.
 import	इम्पोर्ट करा
@@ -386,6 +387,8 @@ msg_call_video	व्हिडिओ कॉल
 msg_call_missed_voice	मिस्ड व्हॉइस कॉल
 msg_call_missed_video	मिस्ड व्हिडिओ कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · उत्तर नाही
+msg_call_declined	{kind} · नाकारला
 msg_call_duration	{kind} · {time}
 hide_address	माझा पत्ता लपवा
 hide_address_warning	यामुळे थेट (p2p) कॉल बंद होतात. कॉल आमच्या सर्व्हरमधून जातात, त्यामुळे ते धीमे असू शकतात. ते एन्क्रिप्टेड राहतात.

@@ -97,6 +97,7 @@ hide	Qari
 unlock_with_biometrics	Ku fur far ama weji
 forgot_password	Ma ilowday erayga sirta?
 delete_identity	Tirtir aqoonsiga qalabkan
+delete_identity_warning	Tani waxay ka tirtiraysaa aqoonsigaaga qalabkan. La'aanta furahaaga gaarka ah iyo algorithm-kiisa, farriimahaaga iyo xiriiradaada mar dambe lama furi karo. Marka hore kaydi furaha iyo algorithm-ka.
 import_keystore_backup	Soo deji kaydka furayaasha
 import_backup_body	Ku dheji JSON-ka oo dhan ee kaydka furayaasha (faylka loo kaydiyay ghalbol-keystore.json). Isticmaal erayga sirta ee aad ku qorto shaashadda furitaanka.
 import	Soo deji
@@ -386,6 +387,8 @@ msg_call_video	Wicitaan muuqaal
 msg_call_missed_voice	Wicitaan cod oo laga dhaafay
 msg_call_missed_video	Wicitaan muuqaal oo laga dhaafay
 msg_call_cancelled	{kind} · la joojiyay
+msg_call_no_answer	{kind} · jawaab ma jirto
+msg_call_declined	{kind} · waa la diiday
 msg_call_duration	{kind} · {time}
 hide_address	Qari cinwaankayga
 hide_address_warning	Tani waxay demisaa wicitaannada tooska ah (p2p). Wicitaannadu waxay maraan server-keenna, markaa way ka gaabin karaan. Way sii sirsan yihiin.
