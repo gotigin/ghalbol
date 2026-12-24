@@ -56,7 +56,7 @@ about	Über Ghal Bol
 about_body	Ende-zu-Ende-verschlüsselter Messenger. Jedes Gerät speichert seinen eigenen Verlauf.
 no_status	Kein Status festgelegt
 save_backup	Sicherung speichern
-save_backup_body	Speichern Sie die verschlüsselte Sicherung, bevor Sie chatten. Ohne sie und Ihr App-Passwort lässt sich diese Identität nicht wiederherstellen.
+save_backup_body	Speichern Sie die verschlüsselte Sicherung, bevor Sie chatten.
 back	Zurück
 join_go	Beitreten
 add_go	Kontakt hinzufügen
@@ -69,6 +69,7 @@ change	Passwort ändern
 save_status	Status speichern
 speaker	Lautsprecher
 speaker_off	Lautsprecher aus
+call_direct	Direkt
 must_save	Speichern Sie die Sicherung, bevor Sie fortfahren.
 enter_password	Geben Sie zuerst das App-Passwort für diese Sicherung ein.
 choose_file	Wählen Sie eine Sicherungsdatei des Schlüsselspeichers.
@@ -88,6 +89,7 @@ private_key_hex	Privater Schlüssel (Hex)
 show	Anzeigen
 hide	Ausblenden
 unlock_with_biometrics	Mit Biometrie entsperren
+forgot_password	Passwort vergessen?
 delete_identity	Identität auf diesem Gerät löschen
 import_keystore_backup	Sicherung des Schlüsselspeichers importieren
 import_backup_body	Fügen Sie das vollständige JSON des Schlüsselspeichers ein (die als ghalbol-keystore.json gespeicherte Datei). Verwenden Sie dasselbe App-Passwort wie beim Entsperren.
@@ -222,6 +224,7 @@ msg_app_namespace_required	Der App-Namensraum ist erforderlich.
 msg_invalid_app_namespace	Ungültiger App-Namensraum.
 msg_too_many_unlock_attempts	Zu viele Entsperrversuche. Versuchen Sie es gleich noch einmal.
 msg_wrong_password	Falsches Passwort oder die gespeicherten Daten sind beschädigt.
+msg_key_other_identity	Dieser private Schlüssel gehört zu einer anderen Identität.
 msg_biometric_not_available	Biometrisches Entsperren ist nicht verfügbar.
 msg_biometric_enabled	Biometrisches Entsperren ist aktiviert. Sie können es auf dem Identitätsbildschirm nutzen.
 msg_identity_deleted	Identität von diesem Gerät gelöscht
@@ -233,7 +236,7 @@ msg_backup_paste_too_large	Die eingefügte Sicherung ist größer als {mb} MB
 msg_paste_keystore_backup	Fügen Sie die JSON-Sicherung des Schlüsselspeichers ein.
 msg_not_a_backup_json	Das sieht nicht nach einer JSON-Sicherung eines Ghal Bol-Schlüsselspeichers aus.
 msg_not_a_backup_file	Diese Datei ist keine JSON-Sicherung eines Schlüsselspeichers.
-msg_reveal_key_warning	Wer diesen Schlüssel und Ihr Passwort hat, kann diese Identität kontrollieren.
+msg_reveal_key_warning	Wer diesen Schlüssel hat, kann diese Identität kontrollieren.
 msg_password_changed	Passwort geändert. Exportieren Sie eine neue Sicherung. Ältere Sicherungen nutzen weiterhin das alte Passwort.
 msg_enter_current_and_new	Geben Sie das aktuelle und ein neues Passwort ein.
 msg_passwords_do_not_match	Neues Passwort und Bestätigung stimmen nicht überein.

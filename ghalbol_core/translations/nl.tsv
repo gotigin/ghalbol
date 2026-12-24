@@ -56,7 +56,7 @@ about	Over Ghal Bol
 about_body	End-to-end versleutelde messenger. Elk apparaat bewaart zijn eigen gespreksgeschiedenis.
 no_status	Geen status ingesteld
 save_backup	Back-up opslaan
-save_backup_body	Sla de versleutelde back-up op voordat je gaat chatten. Zonder die back-up en je app-wachtwoord kan deze identiteit niet worden hersteld.
+save_backup_body	Sla de versleutelde back-up op voordat je gaat chatten.
 back	Terug
 join_go	Deelnemen
 add_go	Contact toevoegen
@@ -69,6 +69,7 @@ change	Wachtwoord wijzigen
 save_status	Status opslaan
 speaker	Luidspreker
 speaker_off	Luidspreker uit
+call_direct	Direct
 must_save	Sla de back-up op voordat je verdergaat.
 enter_password	Voer eerst het app-wachtwoord voor deze back-up in.
 choose_file	Kies een back-upbestand van de sleutelopslag.
@@ -88,6 +89,7 @@ private_key_hex	Privésleutel (hex)
 show	Tonen
 hide	Verbergen
 unlock_with_biometrics	Ontgrendelen met biometrie
+forgot_password	Wachtwoord vergeten?
 delete_identity	Identiteit op dit apparaat verwijderen
 import_keystore_backup	Back-up van sleutelopslag importeren
 import_backup_body	Plak de volledige JSON van de sleutelopslag (het bestand dat is opgeslagen als ghalbol-keystore.json). Gebruik hetzelfde app-wachtwoord als op het ontgrendelscherm.
@@ -222,6 +224,7 @@ msg_app_namespace_required	App-naamruimte is verplicht.
 msg_invalid_app_namespace	Ongeldige app-naamruimte.
 msg_too_many_unlock_attempts	Te veel ontgrendelpogingen. Probeer het zo opnieuw.
 msg_wrong_password	Verkeerd wachtwoord, of de opgeslagen gegevens zijn beschadigd.
+msg_key_other_identity	Deze privésleutel hoort bij een andere identiteit.
 msg_biometric_not_available	Biometrisch ontgrendelen is niet beschikbaar.
 msg_biometric_enabled	Biometrisch ontgrendelen is ingeschakeld. Je kunt ontgrendelen vanaf het identiteitsscherm.
 msg_identity_deleted	Identiteit van dit apparaat verwijderd
@@ -233,7 +236,7 @@ msg_backup_paste_too_large	Geplakte back-up is groter dan {mb} MB
 msg_paste_keystore_backup	Plak de JSON-back-up van de sleutelopslag.
 msg_not_a_backup_json	Dit lijkt geen JSON-back-up van een Ghal Bol-sleutelopslag.
 msg_not_a_backup_file	Dit bestand is geen JSON-back-up van een sleutelopslag.
-msg_reveal_key_warning	Iedereen met deze sleutel en je wachtwoord kan deze identiteit overnemen.
+msg_reveal_key_warning	Iedereen met deze sleutel kan deze identiteit overnemen.
 msg_password_changed	Wachtwoord gewijzigd. Exporteer een nieuwe back-up. Oudere back-ups gebruiken nog het oude wachtwoord.
 msg_enter_current_and_new	Voer het huidige wachtwoord en een nieuw wachtwoord in.
 msg_passwords_do_not_match	Nieuw wachtwoord en bevestiging komen niet overeen.

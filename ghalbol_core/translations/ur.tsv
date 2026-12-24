@@ -56,7 +56,7 @@ about	Ghal Bol کا تعارف
 about_body	اینڈ ٹو اینڈ انکرپٹڈ میسنجر۔ ہر ڈیوائس گفتگو کا اپنا ریکارڈ رکھتا ہے۔
 no_status	کوئی اسٹیٹس نہیں
 save_backup	اپنا بیک اپ محفوظ کریں
-save_backup_body	چیٹ استعمال کرنے سے پہلے انکرپٹڈ بیک اپ محفوظ کریں۔ اس کے اور آپ کے ایپ پاس ورڈ کے بغیر یہ شناخت واپس نہیں مل سکتی۔
+save_backup_body	چیٹ استعمال کرنے سے پہلے انکرپٹڈ بیک اپ محفوظ کریں۔
 back	واپس
 join_go	شامل ہوں
 add_go	رابطہ شامل کریں
@@ -69,6 +69,7 @@ change	پاس ورڈ بدلیں
 save_status	اسٹیٹس محفوظ کریں
 speaker	اسپیکر
 speaker_off	اسپیکر بند
+call_direct	براہ راست
 must_save	آگے بڑھنے سے پہلے بیک اپ محفوظ کریں۔
 enter_password	پہلے اس بیک اپ کا ایپ پاس ورڈ لکھیں۔
 choose_file	کی اسٹور بیک اپ فائل منتخب کریں۔
@@ -88,6 +89,7 @@ private_key_hex	نجی کلید (ہیکس)
 show	دکھائیں
 hide	چھپائیں
 unlock_with_biometrics	بایومیٹرکس سے ان لاک کریں
+forgot_password	پاس ورڈ بھول گئے؟
 delete_identity	اس ڈیوائس سے شناخت حذف کریں
 import_keystore_backup	کی اسٹور بیک اپ درآمد کریں
 import_backup_body	پورا کی اسٹور JSON پیسٹ کریں (ghalbol-keystore.json کے نام سے محفوظ فائل)۔ وہی ایپ پاس ورڈ استعمال کریں جو آپ ان لاک اسکرین پر لکھتے ہیں۔
@@ -222,6 +224,7 @@ msg_app_namespace_required	ایپ نیم اسپیس ضروری ہے۔
 msg_invalid_app_namespace	ایپ نیم اسپیس درست نہیں۔
 msg_too_many_unlock_attempts	ان لاک کی بہت زیادہ کوششیں ہو گئیں۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔
 msg_wrong_password	پاس ورڈ غلط ہے، یا محفوظ ڈیٹا خراب ہو گیا ہے۔
+msg_key_other_identity	یہ نجی کلید کسی اور شناخت کی ہے۔
 msg_biometric_not_available	بایومیٹرک ان لاک دستیاب نہیں ہے۔
 msg_biometric_enabled	بایومیٹرک ان لاک آن ہو گیا۔ آپ شناخت کی اسکرین سے ان لاک کر سکتے ہیں۔
 msg_identity_deleted	اس ڈیوائس سے شناخت حذف کر دی گئی
@@ -233,7 +236,7 @@ msg_backup_paste_too_large	پیسٹ کیا گیا بیک اپ {mb} MB سے بڑ�
 msg_paste_keystore_backup	کی اسٹور JSON بیک اپ پیسٹ کریں۔
 msg_not_a_backup_json	یہ Ghal Bol کی اسٹور بیک اپ JSON نہیں لگتا۔
 msg_not_a_backup_file	یہ فائل کی اسٹور بیک اپ JSON نہیں ہے۔
-msg_reveal_key_warning	جس کے پاس یہ کلید اور آپ کا پاس ورڈ ہو، وہ اس شناخت کو استعمال کر سکتا ہے۔
+msg_reveal_key_warning	جس کے پاس یہ کلید ہو، وہ اس شناخت کو استعمال کر سکتا ہے۔
 msg_password_changed	پاس ورڈ بدل گیا۔ نیا بیک اپ برآمد کریں۔ پرانے بیک اپ اب بھی پرانا پاس ورڈ استعمال کرتے ہیں۔
 msg_enter_current_and_new	موجودہ پاس ورڈ اور نیا پاس ورڈ لکھیں۔
 msg_passwords_do_not_match	نیا پاس ورڈ اور تصدیقی پاس ورڈ ایک جیسے نہیں ہیں۔

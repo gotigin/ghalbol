@@ -165,7 +165,7 @@ Do **not** put raw `audio_b64` in poll events — UI loads from transcript store
 
 ## Shipping
 
-Voice notes are Opus, mono, 48 kHz, at most 120 seconds. The sealed inner stays within 3 MB. Audio files live under the app data `voice/` directory, keyed by message id. Hold-to-record drives `host::voice_note_toggle` / `host::send_voice_note` / `host::voice_note_cancel`. Playback calls `host::play_voice_note` so played receipts fire on natural complete. Acks match text plus played. A two-device soak (Android and Linux, LAN and WAN) still belongs on real hardware.
+Voice notes are Opus, mono, 48 kHz, at most 120 seconds. The sealed inner stays within 3 MB. Audio is kept encrypted on the device (`local_media`), known by the path `voice/{message id}.opus`. Hold-to-record drives `host::voice_note_toggle` / `host::send_voice_note` / `host::voice_note_cancel`. Playback calls `host::play_voice_note` so played receipts fire on natural complete. Acks match text plus played. A two-device soak (Android and Linux, LAN and WAN) still belongs on real hardware.
 
 ---
 

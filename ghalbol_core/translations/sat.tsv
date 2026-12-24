@@ -60,7 +60,7 @@ about	Ghal Bol ᱵᱟᱵᱚᱛ
 about_body	ᱮᱱᱰ-ᱴᱩ-ᱮᱱᱰ ᱮᱱᱠᱨᱤᱯᱴ ᱟᱠᱟᱱ ᱠᱷᱚᱵᱚᱨ ᱮᱯ᱾ ᱡᱚᱛᱚ ᱰᱤᱵᱟᱭᱤᱥ ᱫᱚ ᱟᱡᱟᱜ ᱪᱮᱴ ᱨᱮᱠᱚᱨᱰ ᱟᱡ ᱜᱮ ᱫᱚᱦᱚᱭᱟ᱾
 no_status	ᱦᱟᱞᱚᱛ ᱵᱟᱱᱩᱜᱼᱟ
 save_backup	ᱟᱢᱟᱜ ᱵᱮᱠᱟᱯ ᱥᱟᱸᱪᱟᱣ ᱢᱮ
-save_backup_body	ᱪᱮᱴ ᱵᱮᱵᱷᱟᱨ ᱢᱟᱲᱟᱝ ᱮᱱᱠᱨᱤᱯᱴ ᱟᱠᱟᱱ ᱵᱮᱠᱟᱯ ᱥᱟᱸᱪᱟᱣ ᱢᱮ᱾ ᱱᱚᱶᱟ ᱟᱨ ᱟᱢᱟᱜ ᱮᱯ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱟᱹᱱᱩᱜ ᱠᱷᱟᱱ ᱱᱚᱶᱟ ᱪᱤᱱᱦᱟᱹ ᱫᱚᱦᱲᱟ ᱵᱟᱝ ᱧᱟᱢ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾
+save_backup_body	ᱪᱮᱴ ᱵᱮᱵᱷᱟᱨ ᱢᱟᱲᱟᱝ ᱮᱱᱠᱨᱤᱯᱴ ᱟᱠᱟᱱ ᱵᱮᱠᱟᱯ ᱥᱟᱸᱪᱟᱣ ᱢᱮ᱾
 back	ᱨᱩᱣᱟᱹᱲ ᱢᱮ
 join_go	ᱡᱚᱲᱟᱣᱚᱜ ᱢᱮ
 add_go	ᱡᱚᱜᱟᱡᱚᱜ ᱥᱮᱞᱮᱫ ᱢᱮ
@@ -73,6 +73,7 @@ change	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱚᱫᱚᱞ
 save_status	ᱦᱟᱞᱚᱛ ᱥᱟᱸᱪᱟᱣ ᱢᱮ
 speaker	ᱥᱯᱤᱠᱟᱨ
 speaker_off	ᱥᱯᱤᱠᱟᱨ ᱵᱚᱸᱫᱚ
+call_direct	ᱥᱚᱡᱷᱮ
 must_save	ᱢᱟᱲᱟᱝ ᱥᱮᱱ ᱢᱟᱲᱟᱝ ᱵᱮᱠᱟᱯ ᱥᱟᱸᱪᱟᱣ ᱢᱮ᱾
 enter_password	ᱱᱚᱶᱟ ᱵᱮᱠᱟᱯ ᱞᱟᱹᱜᱤᱫ ᱢᱟᱲᱟᱝ ᱮᱯ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱚᱞ ᱢᱮ᱾
 choose_file	ᱢᱤᱫᱴᱟᱹᱝ ᱠᱤᱥᱴᱚᱨ ᱵᱮᱠᱟᱯ ᱯᱷᱟᱭᱤᱞ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾
@@ -94,6 +95,7 @@ private_key_hex	ᱯᱨᱟᱭᱣᱮᱴ ᱠᱤ (ᱦᱮᱠᱥ)
 show	ᱩᱫᱩᱜ ᱢᱮ
 hide	ᱩᱠᱩ ᱢᱮ
 unlock_with_biometrics	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱛᱮ ᱡᱷᱤᱡᱽ ᱢᱮ
+forgot_password	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱦᱤᱲᱤᱧ ᱠᱮᱫᱼᱟᱢ?
 delete_identity	ᱱᱚᱶᱟ ᱰᱤᱵᱟᱭᱤᱥ ᱠᱷᱚᱱ ᱪᱤᱱᱦᱟᱹ ᱚᱪᱚᱜ ᱢᱮ
 import_keystore_backup	ᱠᱤᱥᱴᱚᱨ ᱵᱮᱠᱟᱯ ᱟᱹᱜᱩ ᱢᱮ
 import_backup_body	ᱯᱩᱨᱟᱹ ᱠᱤᱥᱴᱚᱨ JSON (ghalbol-keystore.json ᱧᱩᱛᱩᱢ ᱛᱮ ᱥᱟᱸᱪᱟᱣ ᱟᱠᱟᱱ ᱯᱷᱟᱭᱤᱞ) ᱯᱮᱥᱴ ᱢᱮ᱾ ᱡᱷᱤᱡᱽ ᱥᱠᱨᱤᱱ ᱨᱮ ᱚᱞ ᱠᱟᱱ ᱮᱯ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱜᱮ ᱵᱮᱵᱷᱟᱨ ᱢᱮ᱾
@@ -240,6 +242,7 @@ msg_app_namespace_required	ᱮᱯ ᱱᱮᱢᱥᱯᱮᱥ ᱞᱟᱹᱠᱛᱤᱜ �
 msg_invalid_app_namespace	ᱮᱯ ᱱᱮᱢᱥᱯᱮᱥ ᱵᱟᱝ ᱴᱷᱤᱠ ᱜᱮᱭᱟ᱾
 msg_too_many_unlock_attempts	ᱡᱷᱤᱡᱽ ᱞᱟᱹᱜᱤᱫ ᱟᱹᱰᱤ ᱟᱭᱢᱟ ᱫᱷᱟᱣ ᱪᱮᱥᱴᱟᱭ ᱮᱱᱟ᱾ ᱛᱤᱱᱟᱹᱜ ᱜᱟᱱ ᱛᱟᱭᱚᱢ ᱫᱚᱦᱲᱟ ᱪᱮᱥᱴᱟᱭ ᱢᱮ᱾
 msg_wrong_password	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱷᱩᱞ ᱜᱮᱭᱟ, ᱟᱨᱵᱟᱝ ᱥᱟᱸᱪᱟᱣ ᱟᱠᱟᱱ ᱰᱟᱴᱟ ᱱᱟᱥᱴᱚ ᱮᱱᱟ᱾
+msg_key_other_identity	ᱱᱚᱶᱟ ᱯᱨᱟᱭᱣᱮᱴ ᱠᱤ ᱮᱴᱟᱜ ᱪᱤᱱᱦᱟᱹ ᱨᱮᱭᱟᱜ ᱠᱟᱱᱟ᱾
 msg_biometric_not_available	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱡᱷᱤᱡᱽ ᱵᱟᱱᱩᱜᱼᱟ᱾
 msg_biometric_enabled	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱡᱷᱤᱡᱽ ᱪᱟᱹᱞᱩ ᱮᱱᱟ᱾ ᱪᱤᱱᱦᱟᱹ ᱥᱠᱨᱤᱱ ᱠᱷᱚᱱ ᱡᱷᱤᱡᱽ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾
 msg_identity_deleted	ᱱᱚᱶᱟ ᱰᱤᱵᱟᱭᱤᱥ ᱠᱷᱚᱱ ᱪᱤᱱᱦᱟᱹ ᱚᱪᱚᱜ ᱮᱱᱟ
@@ -251,7 +254,7 @@ msg_backup_paste_too_large	ᱯᱮᱥᱴ ᱟᱠᱟᱱ ᱵᱮᱠᱟᱯ {mb} MB ᱠ
 msg_paste_keystore_backup	ᱠᱤᱥᱴᱚᱨ JSON ᱵᱮᱠᱟᱯ ᱯᱮᱥᱴ ᱢᱮ᱾
 msg_not_a_backup_json	ᱱᱚᱶᱟ ᱫᱚ Ghal Bol ᱠᱤᱥᱴᱚᱨ ᱵᱮᱠᱟᱯ JSON ᱞᱮᱠᱟ ᱵᱟᱝ ᱧᱮᱞᱚᱜ ᱠᱟᱱᱟ᱾
 msg_not_a_backup_file	ᱱᱚᱶᱟ ᱯᱷᱟᱭᱤᱞ ᱫᱚ ᱠᱤᱥᱴᱚᱨ ᱵᱮᱠᱟᱯ JSON ᱫᱚ ᱵᱟᱝ᱾
-msg_reveal_key_warning	ᱱᱚᱶᱟ ᱠᱤ ᱟᱨ ᱟᱢᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱡᱟᱦᱟᱸᱭ ᱴᱷᱮᱱ ᱢᱮᱱᱟᱜᱼᱟ, ᱩᱱᱤ ᱱᱚᱶᱟ ᱪᱤᱱᱦᱟᱹ ᱪᱟᱞᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱭ᱾
+msg_reveal_key_warning	ᱱᱚᱶᱟ ᱠᱤ ᱡᱟᱦᱟᱸᱭ ᱴᱷᱮᱱ ᱢᱮᱱᱟᱜᱼᱟ, ᱩᱱᱤ ᱱᱚᱶᱟ ᱪᱤᱱᱦᱟᱹ ᱪᱟᱞᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱭ᱾
 msg_password_changed	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱚᱫᱚᱞ ᱮᱱᱟ᱾ ᱱᱟᱶᱟ ᱵᱮᱠᱟᱯ ᱮᱠᱥᱯᱚᱨᱴ ᱢᱮ᱾ ᱢᱟᱨᱮ ᱵᱮᱠᱟᱯ ᱠᱚ ᱫᱚ ᱢᱟᱨᱮ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱜᱮ ᱵᱮᱵᱷᱟᱨᱟ᱾
 msg_enter_current_and_new	ᱱᱤᱛᱚᱜᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱟᱨ ᱱᱟᱶᱟ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱚᱞ ᱢᱮ᱾
 msg_passwords_do_not_match	ᱱᱟᱶᱟ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱟᱨ ᱥᱟᱹᱨᱤ ᱦᱚᱨᱟ ᱵᱟᱝ ᱢᱤᱞᱟᱹᱣ ᱠᱟᱱᱟ᱾

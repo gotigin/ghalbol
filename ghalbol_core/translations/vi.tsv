@@ -60,7 +60,7 @@ about	Giới thiệu Ghal Bol
 about_body	Ứng dụng nhắn tin mã hóa đầu cuối. Mỗi thiết bị giữ lịch sử trò chuyện riêng.
 no_status	Chưa đặt trạng thái
 save_backup	Lưu bản sao lưu
-save_backup_body	Hãy lưu bản sao lưu đã mã hóa trước khi trò chuyện. Không thể khôi phục danh tính này nếu thiếu bản sao lưu và mật khẩu ứng dụng.
+save_backup_body	Hãy lưu bản sao lưu đã mã hóa trước khi trò chuyện.
 back	Quay lại
 join_go	Tham gia
 add_go	Thêm liên hệ
@@ -73,6 +73,7 @@ change	Đổi mật khẩu
 save_status	Lưu trạng thái
 speaker	Loa ngoài
 speaker_off	Tắt loa ngoài
+call_direct	Trực tiếp
 must_save	Hãy lưu bản sao lưu trước khi tiếp tục.
 enter_password	Trước tiên hãy nhập mật khẩu ứng dụng của bản sao lưu này.
 choose_file	Chọn tệp sao lưu kho khóa.
@@ -94,6 +95,7 @@ private_key_hex	Khóa riêng tư (hex)
 show	Hiện
 hide	Ẩn
 unlock_with_biometrics	Mở khóa bằng sinh trắc học
+forgot_password	Quên mật khẩu?
 delete_identity	Xóa danh tính trên thiết bị này
 import_keystore_backup	Nhập bản sao lưu kho khóa
 import_backup_body	Dán toàn bộ JSON kho khóa (tệp đã lưu với tên ghalbol-keystore.json). Dùng cùng mật khẩu ứng dụng bạn nhập ở màn hình mở khóa.
@@ -240,6 +242,7 @@ msg_app_namespace_required	Cần có không gian tên ứng dụng.
 msg_invalid_app_namespace	Không gian tên ứng dụng không hợp lệ.
 msg_too_many_unlock_attempts	Quá nhiều lần thử mở khóa. Vui lòng thử lại sau ít phút.
 msg_wrong_password	Sai mật khẩu, hoặc dữ liệu đã lưu bị hỏng.
+msg_key_other_identity	Khóa riêng tư này thuộc về một danh tính khác.
 msg_biometric_not_available	Không có mở khóa sinh trắc học.
 msg_biometric_enabled	Đã bật mở khóa sinh trắc học. Bạn có thể mở khóa từ màn hình danh tính.
 msg_identity_deleted	Đã xóa danh tính khỏi thiết bị này
@@ -251,7 +254,7 @@ msg_backup_paste_too_large	Nội dung sao lưu đã dán lớn hơn {mb} MB
 msg_paste_keystore_backup	Dán bản sao lưu JSON kho khóa.
 msg_not_a_backup_json	Nội dung này không giống bản sao lưu JSON kho khóa Ghal Bol.
 msg_not_a_backup_file	Tệp đó không phải bản sao lưu JSON kho khóa.
-msg_reveal_key_warning	Bất kỳ ai có khóa này và mật khẩu của bạn đều có thể điều khiển danh tính này.
+msg_reveal_key_warning	Bất kỳ ai có khóa này đều có thể điều khiển danh tính này.
 msg_password_changed	Đã đổi mật khẩu. Hãy xuất bản sao lưu mới. Các bản sao lưu cũ vẫn dùng mật khẩu cũ.
 msg_enter_current_and_new	Nhập mật khẩu hiện tại và mật khẩu mới.
 msg_passwords_do_not_match	Mật khẩu mới và mật khẩu xác nhận không khớp.

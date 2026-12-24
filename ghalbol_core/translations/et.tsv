@@ -56,7 +56,7 @@ about	Teave: Ghal Bol
 about_body	Otsast lõpuni krüpteeritud sõnumirakendus. Iga seade hoiab oma vestlusajalugu.
 no_status	Olekut pole määratud
 save_backup	Salvesta varukoopia
-save_backup_body	Salvesta krüpteeritud varukoopia enne vestluste kasutamist. Ilma selle ja rakenduse paroolita ei saa seda identiteeti taastada.
+save_backup_body	Salvesta krüpteeritud varukoopia enne vestluste kasutamist.
 back	Tagasi
 join_go	Liitu
 add_go	Lisa kontakt
@@ -69,6 +69,7 @@ change	Muuda parooli
 save_status	Salvesta olek
 speaker	Kõlar
 speaker_off	Kõlar väljas
+call_direct	Otse
 must_save	Enne jätkamist salvesta varukoopia.
 enter_password	Sisesta esmalt selle varukoopia rakenduse parool.
 choose_file	Vali võtmehoidla varukoopia fail.
@@ -88,6 +89,7 @@ private_key_hex	Privaatvõti (kuueteistkümnendsüsteemis)
 show	Näita
 hide	Peida
 unlock_with_biometrics	Ava biomeetriaga
+forgot_password	Unustasid parooli?
 delete_identity	Kustuta identiteet sellest seadmest
 import_keystore_backup	Impordi võtmehoidla varukoopia
 import_backup_body	Kleebi kogu võtmehoidla JSON (fail, mis salvestati nimega ghalbol-keystore.json). Kasuta sama rakenduse parooli, mille sisestad lukustuskuval.
@@ -222,6 +224,7 @@ msg_app_namespace_required	Rakenduse nimeruum on nõutav.
 msg_invalid_app_namespace	Vigane rakenduse nimeruum.
 msg_too_many_unlock_attempts	Liiga palju avamiskatseid. Proovi varsti uuesti.
 msg_wrong_password	Vale parool või salvestatud andmed on rikutud.
+msg_key_other_identity	See privaatvõti kuulub teisele identiteedile.
 msg_biometric_not_available	Biomeetriline avamine pole saadaval.
 msg_biometric_enabled	Biomeetriline avamine on lubatud. Saad avada identiteedikuvalt.
 msg_identity_deleted	Identiteet kustutati sellest seadmest
@@ -233,7 +236,7 @@ msg_backup_paste_too_large	Kleebitud varukoopia on suurem kui {mb} MB
 msg_paste_keystore_backup	Kleebi võtmehoidla JSON-varukoopia.
 msg_not_a_backup_json	See ei paista olevat Ghal Bol võtmehoidla JSON-varukoopia.
 msg_not_a_backup_file	See fail pole võtmehoidla JSON-varukoopia.
-msg_reveal_key_warning	Igaüks, kellel on see võti ja sinu parool, saab seda identiteeti kontrollida.
+msg_reveal_key_warning	Igaüks, kellel on see võti, saab seda identiteeti kontrollida.
 msg_password_changed	Parool muudetud. Ekspordi uus varukoopia. Vanemad varukoopiad kasutavad endiselt vana parooli.
 msg_enter_current_and_new	Sisesta praegune parool ja uus parool.
 msg_passwords_do_not_match	Uus parool ja kinnitus ei ühti.

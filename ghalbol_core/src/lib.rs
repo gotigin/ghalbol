@@ -89,6 +89,9 @@ mod incoming_call_android;
 #[cfg(not(target_arch = "wasm32"))]
 mod incoming_call_notify;
 mod keystore_v1;
+mod local_media;
+mod local_store;
+mod local_upgrade;
 #[cfg(not(target_arch = "wasm32"))]
 mod message_notify;
 #[cfg(target_os = "linux")]
@@ -142,7 +145,7 @@ pub use keystore_v1::{
 
 pub use storage::{
     ANDROID_LIBRARY_NAMESPACE, KeystoreStorageError, StorageConfig, StoredKeystore,
-    change_password_v1, create_or_unlock_identity_v1, create_or_unlock_identity_v1_with_algorithm,
+    change_password_v1, reset_password_with_secret_hex_v1, create_or_unlock_identity_v1, create_or_unlock_identity_v1_with_algorithm,
     delete_stored_identity_v1, export_keystore_json_v1, import_identity_from_secret_hex_v1,
     import_identity_from_secret_hex_v1_with_algorithm, import_keystore_from_json_v1,
     keystore_v1_file_exists, load_keystore_v1, project_dirs_for_library,

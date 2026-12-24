@@ -1024,6 +1024,11 @@ shot() { snap "$1" "$OUT/shots/$1-$2.png" && log "screenshot shots/$1-$2.png"; }
 root_shot() { x "$1" import -window root "$2"; }
 click() { x "$1" xdotool mousemove --window "${WIN[$1]}" "$2" "$3" click 1; }
 focus() { x "$1" xdotool windowfocus --sync "${WIN[$1]}" 2>/dev/null || true; }
+# The buttons of a video call hide after a few seconds; moving the mouse brings them back.
+wake_call() {
+  x "$1" xdotool mousemove --window "${WIN[$1]}" 500 300 mousemove --window "${WIN[$1]}" 520 320
+  sleep 1
+}
 type_text() { focus "$1"; x "$1" xdotool type --delay 25 --clearmodifiers -- "$2"; }
 key() { focus "$1"; x "$1" xdotool key --clearmodifiers "$2"; }
 
@@ -1693,6 +1698,7 @@ camera_on() {
   local side="$1" try xy label
   for try in 1 2 3; do
     grep -q 'first_local_frame' "$OUT/app-$side.log" && return 0
+    wake_call "$side"
     label="Camera on"
     xy="$(wait_text "$side" 5 any Camera on)" || {
       label="Camera off"
@@ -1709,7 +1715,7 @@ camera_on() {
 # call_drive: A calls B from the chat menu, B accepts, both call screens name the call, it runs
 # CALL_SECS seconds (speaker byte offsets mark the connected span), A hangs up.
 call_drive() {
-  local item xy png side other t0 left
+  local item xy png side other t0 left shown
   if [[ "$CALL" == video ]]; then item="Video call"; else item="Voice call"; fi
   png="$OUT/run/ocr-A.png"
   snap A "$png"
@@ -1739,7 +1745,12 @@ call_drive() {
   click B $xy
   log "B: clicked Accept at $xy"
   for side in B A; do
-    if wait_text "$side" 45 any "$item" >/dev/null; then
+    shown=no
+    for _ in 1 2 3 4 5; do
+      wake_call "$side"
+      wait_text "$side" 8 any "$item" >/dev/null && { shown=yes; break; }
+    done
+    if [[ "$shown" == yes ]]; then
       result "CALL_CONNECTED_$side" yes
       log "$side: the call screen shows \"$item\" — connected"
     else
@@ -1777,7 +1788,8 @@ call_drive() {
   bridge_snapshot before-hangup
   shot A 15-before-hangup
   shot B 15-before-hangup
-  xy="$(wait_text A 10 any End call)" || fail "A: no End call button"
+  wake_call A
+  xy="$(wait_text A 5 any End call)" || fail "A: no End call button"
   # shellcheck disable=SC2086 # "x y"
   click A $xy
   log "A: clicked End call at $xy after $((SECONDS - t0)) s connected"

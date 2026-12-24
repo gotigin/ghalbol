@@ -25,11 +25,7 @@ struct Strip {
     bar_band: f64,
 }
 
-const STRIPS: [Strip; 4] = [
-    Strip {
-        path: &[ids!(call_view), ids!(call_actions)],
-        bar_band: 20.0,
-    },
+const STRIPS: [Strip; 3] = [
     Strip {
         path: &[ids!(hub_view), ids!(chats_pane), ids!(roster_col), ids!(roster_actions)],
         bar_band: 20.0,
@@ -101,6 +97,8 @@ fn note_exit_back_press(cx: &mut Cx) -> Result<bool, ()> {
 impl App {
     pub(crate) fn push_identity_copy(&mut self, cx: &mut Cx) {
         let exists = host::keystore_exists(&self.namespace);
+        // The private key opens the identity on this device when the password is forgotten.
+        let by_key = exists && self.use_key;
         let primary = i18n::tr(if exists {
             "unlock"
         } else if self.create_new {
@@ -108,31 +106,39 @@ impl App {
         } else {
             "import_identity"
         });
-        let hint = i18n::tr(if exists {
+        let hint = i18n::tr(if exists && !by_key {
             "hint_unlock_long"
-        } else if self.create_new {
+        } else if self.create_new && !by_key {
             "hint_create"
         } else {
             "hint_import_key"
         });
-        let hint = if exists {
+        let hint = if exists && !by_key {
             hint
         } else {
             format!("{hint}\n\n{}", i18n::tr("msg_password_advice"))
         };
-        let mode = i18n::tr(if self.create_new {
+        let mode = i18n::tr(if by_key {
+            "back"
+        } else if exists {
+            "forgot_password"
+        } else if self.create_new {
             "import_existing_key"
         } else {
             "create_new_identity"
         });
         let setup = !exists && !self.ui_locked;
-        let show_secret = setup && !self.create_new;
+        let show_delete = exists && !by_key;
+        let show_mode = setup || exists;
+        let show_algo = setup || by_key;
+        let show_secret = by_key || (setup && !self.create_new);
+        let password_hint = i18n::tr(if by_key { "new_password" } else { "password_hint" });
         #[cfg(target_os = "android")]
         let show_biometric =
-            exists && host::biometric_unlock_available(&self.namespace) && !self.ui_locked;
+            exists && !by_key && host::biometric_unlock_available(&self.namespace) && !self.ui_locked;
         #[cfg(not(target_os = "android"))]
         let show_biometric = false;
-        let algo_line = if setup {
+        let algo_line = if show_algo {
             i18n::trf("msg_algorithm_line", &[("name", &self.algorithm)])
         } else {
             String::new()
@@ -143,26 +149,29 @@ impl App {
             mod.state.algo_line = #(algo_line)
             ui.unlock_button.set_text(#(primary))
             ui.mode_button.set_text(#(mode))
-            ui.mode_button.set_visible(#(setup))
+            ui.mode_button.set_visible(#(show_mode))
             ui.secret_row.set_visible(#(show_secret))
-            ui.algo_row.set_visible(#(setup))
-            ui.delete_button.set_visible(#(exists))
+            ui.algo_row.set_visible(#(show_algo))
+            ui.delete_button.set_visible(#(show_delete))
             ui.import_backup_button.set_visible(#(setup))
             ui.biometric_button.set_visible(#(show_biometric))
             ui.identity_copy.render()
         });
         // A read-only Selectable bound to state can skip relayout; push the words.
         self.ui.text_input(cx, ids!(hint_label)).set_text(cx, &hint);
-        self.ui.widget(cx, ids!(mode_button)).set_visible(cx, setup);
+        self.ui.widget(cx, ids!(mode_button)).set_visible(cx, show_mode);
         self.ui.widget(cx, ids!(secret_row)).set_visible(cx, show_secret);
-        self.ui.widget(cx, ids!(algo_row)).set_visible(cx, setup);
-        self.ui.widget(cx, ids!(delete_button)).set_visible(cx, exists);
+        self.ui.widget(cx, ids!(algo_row)).set_visible(cx, show_algo);
+        self.ui.widget(cx, ids!(delete_button)).set_visible(cx, show_delete);
         self.ui.widget(cx, ids!(import_backup_button)).set_visible(cx, setup);
         self.ui
             .widget(cx, ids!(biometric_button))
             .set_visible(cx, show_biometric);
-        // Algo chips while creating or importing — never on unlock.
-        if setup {
+        self.ui
+            .text_input(cx, ids!(password_input))
+            .set_empty_text(cx, password_hint);
+        // Algo chips while creating or importing, or opening with the private key.
+        if show_algo {
             self.mark_algorithm(cx);
             self.ui.widget(cx, ids!(algo_ed)).set_visible(cx, true);
             self.ui.widget(cx, ids!(algo_p256)).set_visible(cx, true);
@@ -193,12 +202,14 @@ impl App {
             self.algorithm == "ecdsa-p256",
         );
         script_eval!(cx, {
-            mod.state.algo_line = #(algo_line)
+            mod.state.algo_line = #(algo_line.clone())
             ui.algo_secp.set_text(#(secp))
             ui.algo_ed.set_text(#(ed))
             ui.algo_p256.set_text(#(p256))
             ui.identity_copy.render()
         });
+        // Like `status_label`: a line that is already there keeps its old words.
+        self.ui.text_input(cx, ids!(algo_label)).set_text(cx, &algo_line);
         self.style_algo_chip(cx, ids!(algo_secp), secp_on);
         self.style_algo_chip(cx, ids!(algo_ed), ed_on);
         self.style_algo_chip(cx, ids!(algo_p256), p256_on);
@@ -212,9 +223,13 @@ impl App {
         self.ui.widget(cx, ids!(identity_view)).set_visible(cx, screen == "identity");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, screen == "hub");
         self.ui.widget(cx, ids!(sheet_view)).set_visible(cx, screen == "sheet");
-        self.ui.widget(cx, ids!(call_view)).set_visible(cx, screen == "call");
-        self.call_view_visible = screen == "call";
+        // Any other screen opened during a call has the call as a small window over it.
+        if screen != "call" && self.call_open {
+            self.call.small = true;
+        }
+        self.show_call_layer(cx, screen == "call");
         if screen == "hub" {
+            self.leave_secret_fields(cx);
             self.set_hub_tab(cx, self.hub_tab);
         }
         // Only the screen that just became visible — redrawing all four roots
@@ -363,9 +378,17 @@ impl App {
     /// signalling and the forced first-time backup sheet. UI lock is dismissed as one step
     /// (not a hub history entry). Otherwise: `go_back` + apply. At root, `allow_quit` exits.
     pub(crate) fn navigate_back(&mut self, cx: &mut Cx, allow_quit: bool) -> bool {
-        if self.call_open {
+        // The Back key or gesture; the arrow on the screen goes back at once.
+        if allow_quit && std::mem::take(&mut self.keyboard_up) {
+            Self::close_keyboard(cx);
+            return true;
+        }
+        if self.call_covers_app() {
             match host::call_back_nav() {
-                host::CallBackNav::Block => return true,
+                host::CallBackNav::Block => {
+                    self.shrink_call(cx);
+                    return true;
+                }
                 host::CallBackNav::End => {
                     clear_exit_back_arm();
                     let _ = host::end_call();
@@ -407,6 +430,10 @@ impl App {
             }
         }
         if allow_quit {
+            // Leaving would end the call that is still on in the small window.
+            if self.call_open {
+                return true;
+            }
             match note_exit_back_press(cx) {
                 Ok(true) => {
                     let msg = i18n::phrase(&self.lang, "press_back_again_exit");
@@ -432,7 +459,7 @@ impl App {
 
     /// Mouse forward / Alt+Right / browser-style forward through hub history.
     pub(crate) fn navigate_forward(&mut self, cx: &mut Cx) -> bool {
-        if self.call_open || self.ui_locked || self.needs_backup {
+        if self.call_covers_app() || self.ui_locked || self.needs_backup {
             return false;
         }
         if self.session.is_none() {
@@ -472,6 +499,10 @@ impl App {
         }
         for t in &e.touches {
             if !matches!(t.state, TouchState::Start) || self.strip_touch.is_some() {
+                continue;
+            }
+            // The small call window lies over a strip: the finger is moving the window.
+            if self.call_holds_pointer(cx, t.abs) {
                 continue;
             }
             for (index, strip) in STRIPS.iter().enumerate() {
@@ -566,8 +597,11 @@ impl App {
         };
         match event {
             Event::MouseDown(e) if e.button.is_primary() => {
+                let held = self.call_holds_pointer(cx, e.abs);
                 let mut o = lock_mx(mouse);
-                if e.abs.x < 64.0 {
+                if held {
+                    *o = None;
+                } else if e.abs.x < 64.0 {
                     *o = Some((e.abs, Edge::Back));
                 } else if e.abs.x > width - 64.0 {
                     *o = Some((e.abs, Edge::Forward));
@@ -590,6 +624,9 @@ impl App {
                 for t in &e.touches {
                     match t.state {
                         TouchState::Start => {
+                            if self.call_holds_pointer(cx, t.abs) {
+                                continue;
+                            }
                             if t.abs.x < 64.0 {
                                 *o = Some((t.uid, t.abs, Edge::Back));
                             } else if t.abs.x > width - 64.0 {
@@ -816,6 +853,24 @@ impl App {
         self.sync_algorithm(cx);
     }
 
+    /// The line under the title of the unlock screen.
+    pub(crate) fn show_identity_status(&mut self, cx: &mut Cx, text: &str) {
+        script_eval!(cx, {
+            mod.state.status = #(text.to_string())
+            ui.identity_copy.render()
+        });
+        // Like `hint_label`: a line that is already there keeps its old words.
+        self.ui.text_input(cx, ids!(status_label)).set_text(cx, text);
+    }
+
+    /// Forget the typed password and private key, on screen and in memory.
+    pub(crate) fn clear_unlock_fields(&mut self, cx: &mut Cx) {
+        self.password.clear();
+        self.secret.clear();
+        self.ui.text_input(cx, ids!(password_input)).set_text(cx, "");
+        self.ui.text_input(cx, ids!(secret_input)).set_text(cx, "");
+    }
+
     pub(crate) fn sync_algorithm(&mut self, cx: &mut Cx) {
         let gen_val = script_eval!(cx, { mod.state.algo_gen });
         let algo_n = splash_f64(cx, gen_val);
@@ -844,17 +899,6 @@ impl App {
         self.show_identity_status(cx, &i18n::tr("waiting_for_biometrics"));
     }
 
-    /// Line under the hint on the first screen: what is going on, or why it failed.
-    pub(crate) fn show_identity_status(&mut self, cx: &mut Cx, status: &str) {
-        script_eval!(cx, {
-            mod.state.status = #(status.to_string())
-            ui.identity_copy.render()
-        });
-        // A label that is already on screen keeps its old text otherwise (see `sync_sheet_copy_text`).
-        self.ui.text_input(cx, ids!(status_label)).set_text(cx, status);
-        self.ui.widget(cx, ids!(identity_copy)).redraw(cx);
-    }
-
     pub(crate) fn submit_unlock(&mut self, cx: &mut Cx) {
         load_env_once();
         self.pull_password(cx);
@@ -876,6 +920,7 @@ impl App {
             self.algorithm.clone(),
             self.secret.clone(),
             relock_only,
+            self.use_key,
         ) {
             self.show_identity_status(cx, &i18n::tr("still_unlocking"));
         }
@@ -897,8 +942,8 @@ impl App {
         match outcome {
             crate::bg_jobs::UnlockOutcome::RelockOk { public_key_hex } => {
                 self.ui_locked = false;
-                self.password.clear();
-                script_eval!(cx, { ui.password_input.set_text("") });
+                self.use_key = false;
+                self.clear_unlock_fields(cx);
                 self.show_hub(cx, &public_key_hex, "");
             }
             crate::bg_jobs::UnlockOutcome::Session {
@@ -906,8 +951,8 @@ impl App {
                 creating,
                 net_status,
             } => {
-                self.password.clear();
-                script_eval!(cx, { ui.password_input.set_text("") });
+                self.use_key = false;
+                self.clear_unlock_fields(cx);
                 self.configure_secret_field(cx, ids!(password_input), ids!(password_eye), true);
                 self.configure_secret_field(cx, ids!(secret_input), ids!(secret_eye), true);
                 let pk = session.public_key_hex.clone();
@@ -1032,12 +1077,18 @@ impl App {
         let pending_invite = self.take_pending_invite_raw();
         let status = crate::chat_helpers::clamp_ui_display_line(&i18n::shown(status));
         let self_line = i18n::trf("you_key", &[("key", &short_key(public_key_hex))]);
-        let select_chat = i18n::tr("select_a_chat");
-        let select_chat_label = select_chat.clone();
         let roster = host::list_roster(&self.namespace).unwrap_or_else(|_| {
             // First hub paint after unlock — keep empty until poll can list contacts.
             Vec::new()
         });
+        // A chat stays open while the app is locked.
+        let select_chat = if self.open_peer.is_empty() {
+            i18n::tr("select_a_chat")
+        } else {
+            roster_title_for_key(&self.roster_rows, &self.open_peer)
+                .unwrap_or_else(|| short_key(&self.open_peer))
+        };
+        let select_chat_label = select_chat.clone();
         script_eval!(cx, {
             mod.state.screen = "hub"
             mod.state.status = #(status)
@@ -1072,16 +1123,16 @@ impl App {
 
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.ui_locked = true;
-        self.password.clear();
+        host::remove_opened_copies();
+        self.clear_unlock_fields(cx);
         self.release_composer_key_focus(cx);
         host::set_open_room(None);
         script_eval!(cx, {
-            mod.state.status = #(i18n::tr("locked_hint"))
             ui.hub_view.set_visible(false)
             ui.sheet_view.set_visible(false)
             ui.identity_view.set_visible(true)
-            ui.identity_copy.render()
         });
+        self.show_identity_status(cx, &i18n::tr("locked_hint"));
         self.push_identity_copy(cx);
         self.set_screen(cx, "identity");
     }
@@ -1110,15 +1161,14 @@ impl App {
         self.pending_invite.clear();
         script_eval!(cx, {
             mod.state.screen = "identity"
-            mod.state.status = ""
             mod.state.roster = []
             mod.state.selected_pk = ""
             mod.state.open_gen = 0
             ui.hub_view.set_visible(false)
             ui.sheet_view.set_visible(false)
             ui.identity_view.set_visible(true)
-            ui.identity_copy.render()
         });
+        self.show_identity_status(cx, "");
         self.seen_open_gen = 0.0;
         self.page.clear();
         self.push_identity_copy(cx);
@@ -1314,7 +1364,7 @@ impl App {
                         .image(cx, ids!(scan_preview))
                         .load_png_from_data(cx, &png);
                 }
-                let msg = match host::start_qr_scan() {
+                let msg = match self.start_qr_scan() {
                     Ok(()) => i18n::tr("msg_point_camera"),
                     Err(e) => i18n::shown_error(&e),
                 };
@@ -1546,11 +1596,36 @@ impl App {
         self.chat_notice_error = is_error;
     }
 
+    /// The password and private key fields are off screen: none keeps the keyboard, and the phone
+    /// stops treating the app as one that shows a password.
+    fn leave_secret_fields(&mut self, cx: &mut Cx) {
+        for id in [
+            ids!(password_input),
+            ids!(secret_input),
+            ids!(paste_input),
+            ids!(pk_input),
+            ids!(alias_input),
+        ] {
+            if cx.has_key_focus(self.ui.text_input(cx, id).area()) {
+                cx.set_key_focus(Area::Empty);
+            }
+        }
+        host::leave_secret_fields();
+    }
+
     pub(crate) fn release_composer_key_focus(&mut self, cx: &mut Cx) {
         let composer = self.ui.text_input(cx, ids!(composer));
         if cx.has_key_focus(composer.area()) {
-            cx.set_key_focus(Area::Empty);
+            Self::close_keyboard(cx);
         }
+    }
+
+    /// Leave whichever field has the cursor and take the soft keyboard down.
+    pub(crate) fn close_keyboard(cx: &mut Cx) {
+        cx.set_key_focus(Area::Empty);
+        // A field on a screen that is hidden in the same step never hears that it lost the
+        // focus, and would leave the keyboard up.
+        cx.hide_text_ime();
     }
 
     /// Status line above the transcript / call chrome.
@@ -1583,7 +1658,6 @@ impl App {
             mod.state.call_line = #(line)
             mod.state.call_line_is_error = #(err_flag)
             ui.chat_log.render()
-            ui.call_copy.render()
         });
     }
 

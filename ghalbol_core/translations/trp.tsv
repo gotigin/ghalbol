@@ -56,7 +56,7 @@ about	Ghal Bol বিসিং
 about_body	এন্ড-টু-এন্ড এনক্রিপ্টেড মেসেঞ্জার। ডিভাইস কাইসা কাইসা বো সাকনি কথা সাক মুথাংগো।
 no_status	স্ট্যাটাস তংয়া
 save_backup	নিনি ব্যাকআপ মুথাংদি
-save_backup_body	চ্যাট আরম্ভ খালাইনানি সাকাংও এনক্রিপ্ট খালাইজাক ব্যাকআপ মুথাংদি। বো তেই নিনি অ্যাপ পাসওয়ার্ড কৗরৗই ও পরিচয় তেই মানয়া।
+save_backup_body	চ্যাট আরম্ভ খালাইনানি সাকাংও এনক্রিপ্ট খালাইজাক ব্যাকআপ মুথাংদি।
 back	ফাই
 join_go	জরা খালাইদি
 add_go	কনট্যাক্ট যোগ খালাইদি
@@ -69,6 +69,7 @@ change	পাসওয়ার্ড সলাইদি
 save_status	স্ট্যাটাস মুথাংদি
 speaker	স্পিকার
 speaker_off	স্পিকার অফ
+call_direct	সোজা
 must_save	সাকাংও থাংনানি আগে ব্যাকআপ মুথাংদি।
 enter_password	সাকাংও ও ব্যাকআপনি অ্যাপ পাসওয়ার্ড সৗইদি।
 choose_file	কী-স্টোর ব্যাকআপ ফাইল কাইসা চংদি।
@@ -88,6 +89,7 @@ private_key_hex	প্রাইভেট কী (হেক্স)
 show	ফুনুকদি
 hide	লুকাদি
 unlock_with_biometrics	বায়োমেট্রিক বাই লচক খুলকদি
+forgot_password	পাসওয়ার্ড পগখা দে?
 delete_identity	ও ডিভাইসনি পরিচয় সুকাকদি
 import_keystore_backup	কী-স্টোর ব্যাকআপ ইমপোর্ট খালাইদি
 import_backup_body	কী-স্টোরনি JSON বেলেং পেস্ট খালাইদি (ghalbol-keystore.json মুং বাই মুথাংজাক ফাইল)। লচক খুলকনানি স্ক্রিনও সৗইমানি অ্যাপ পাসওয়ার্ডসে সৗইদি।
@@ -222,6 +224,7 @@ msg_app_namespace_required	অ্যাপ নেমস্পেস নাংগ
 msg_invalid_app_namespace	অ্যাপ নেমস্পেস থিক তংয়া।
 msg_too_many_unlock_attempts	লচক খুলকনা বাগই বাং জাক চেষ্টা খালাইখা। কিসা উল তেই চেষ্টা খালাইদি।
 msg_wrong_password	পাসওয়ার্ড ভুল, এবা মুথাংজাক ডেটা খারাপ খালাইখা।
+msg_key_other_identity	ও প্রাইভেট কী কুবুন পরিচয়নি।
 msg_biometric_not_available	বায়োমেট্রিক লচক খুলকমা তংয়া।
 msg_biometric_enabled	বায়োমেট্রিক লচক খুলকমা অন খালাইখা। পরিচয় স্ক্রিননি লচক খুলক মানো।
 msg_identity_deleted	ও ডিভাইসনি পরিচয় সুকাকখা
@@ -233,7 +236,7 @@ msg_backup_paste_too_large	পেস্ট খালাইজাক ব্যা
 msg_paste_keystore_backup	কী-স্টোর JSON ব্যাকআপ পেস্ট খালাইদি।
 msg_not_a_backup_json	ইন Ghal Bol কী-স্টোর ব্যাকআপ JSON বাই সামান তংয়া।
 msg_not_a_backup_file	ও ফাইল কী-স্টোর ব্যাকআপ JSON তংয়া।
-msg_reveal_key_warning	ও কী তেই নিনি পাসওয়ার্ড বাসুক বরকনি তংখে, বো ও পরিচয় চালাই মাননাই।
+msg_reveal_key_warning	ও কী বাসুক বরকনি তংখে, বো ও পরিচয় চালাই মাননাই।
 msg_password_changed	পাসওয়ার্ড সলাইখা। কৗতাল ব্যাকআপ এক্সপোর্ট খালাইদি। আগনি ব্যাকআপরগও আগনি পাসওয়ার্ডসে তংনাই।
 msg_enter_current_and_new	তাবুকনি পাসওয়ার্ড তেই কৗতাল পাসওয়ার্ড কাইসা সৗইদি।
 msg_passwords_do_not_match	কৗতাল পাসওয়ার্ড তেই নিশ্চিত খালাইমানি পাসওয়ার্ড সামান তংয়া।

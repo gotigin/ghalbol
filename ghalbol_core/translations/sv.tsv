@@ -60,7 +60,7 @@ about	Om Ghal Bol
 about_body	Totalsträckskrypterad meddelandeapp. Varje enhet har sin egen chatthistorik.
 no_status	Ingen status angiven
 save_backup	Spara din säkerhetskopia
-save_backup_body	Spara den krypterade säkerhetskopian innan du chattar. Den här identiteten kan inte återställas utan den och ditt applösenord.
+save_backup_body	Spara den krypterade säkerhetskopian innan du chattar.
 back	Tillbaka
 join_go	Gå med
 add_go	Lägg till kontakt
@@ -73,6 +73,7 @@ change	Byt lösenord
 save_status	Spara status
 speaker	Högtalare
 speaker_off	Högtalare av
+call_direct	Direkt
 must_save	Spara säkerhetskopian innan du fortsätter.
 enter_password	Ange först applösenordet för den här säkerhetskopian.
 choose_file	Välj en säkerhetskopia av nyckellagret.
@@ -94,6 +95,7 @@ private_key_hex	Privat nyckel (hex)
 show	Visa
 hide	Dölj
 unlock_with_biometrics	Lås upp med biometri
+forgot_password	Glömt lösenordet?
 delete_identity	Radera identiteten på den här enheten
 import_keystore_backup	Importera säkerhetskopia av nyckellager
 import_backup_body	Klistra in hela nyckellagrets JSON (filen sparad som ghalbol-keystore.json). Använd samma applösenord som du anger på upplåsningsskärmen.
@@ -240,6 +242,7 @@ msg_app_namespace_required	Appens namnrymd krävs.
 msg_invalid_app_namespace	Ogiltig namnrymd för appen.
 msg_too_many_unlock_attempts	För många upplåsningsförsök. Försök igen om en stund.
 msg_wrong_password	Fel lösenord, eller så är den sparade datan skadad.
+msg_key_other_identity	Den här privata nyckeln tillhör en annan identitet.
 msg_biometric_not_available	Biometrisk upplåsning är inte tillgänglig.
 msg_biometric_enabled	Biometrisk upplåsning är aktiverad. Du kan låsa upp från identitetsskärmen.
 msg_identity_deleted	Identiteten har raderats från den här enheten
@@ -251,7 +254,7 @@ msg_backup_paste_too_large	Den inklistrade säkerhetskopian är större än {mb}
 msg_paste_keystore_backup	Klistra in säkerhetskopian av nyckellagret (JSON).
 msg_not_a_backup_json	Det ser inte ut som en säkerhetskopia (JSON) av ett Ghal Bol-nyckellager.
 msg_not_a_backup_file	Filen är inte en säkerhetskopia (JSON) av ett nyckellager.
-msg_reveal_key_warning	Den som har den här nyckeln och ditt lösenord kan styra den här identiteten.
+msg_reveal_key_warning	Den som har den här nyckeln kan styra den här identiteten.
 msg_password_changed	Lösenordet har bytts. Exportera en ny säkerhetskopia. Äldre säkerhetskopior använder fortfarande det gamla lösenordet.
 msg_enter_current_and_new	Ange nuvarande lösenord och ett nytt lösenord.
 msg_passwords_do_not_match	Det nya lösenordet och bekräftelsen stämmer inte överens.

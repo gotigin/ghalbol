@@ -87,6 +87,10 @@ script_mod! {
     mod.widgets.Label.draw_text.text_style.font_family = WorldFonts
     mod.widgets.Button.draw_text.text_style.font_family = WorldFonts
     mod.widgets.TextInput.draw_text.text_style.font_family = WorldFonts
+    mod.widgets.CallButton.draw_sign.text_style.font_family = WorldFonts
+    mod.widgets.CallButton.draw_word.text_style.font_family = WorldFonts
+    mod.widgets.CallStage.draw_mark.text_style.font_family = WorldFonts
+    mod.widgets.CallStage.draw_note.text_style.font_family = WorldFonts
 
     // Intent → face (same job → same look). Quiet/Go/Stop keep legacy names as
     // aliases for secondary / submit-primary / destroy so call sites stay stable.
@@ -266,12 +270,6 @@ script_mod! {
         draw_text.text_style.font_family: WorldFonts
         draw_text.text_style.font_size: 14
     }
-    // Red on every light panel of the app (at least 4.5:1).
-    let WarningText = Label{
-        width: Fill
-        draw_text.color: #C62828
-        draw_text.text_style.font_size: 13
-    }
     let Field = TextInput{
         width: Fill
         height: Fit
@@ -333,6 +331,19 @@ script_mod! {
         draw_text.text_style.font_size: 18
         draw_text.text_style.font_family: WorldFonts
     }
+    // Tool on the dark call screen.
+    let CallTool = IconBtn{
+        draw_bg.border_size: 0.0
+        draw_bg.color: #FFFFFF26
+        draw_bg.color_hover: #FFFFFF40
+        draw_bg.color_down: #FFFFFF66
+        draw_bg.color_focus: #FFFFFF26
+        draw_text.color: #FFFFFF
+        draw_text.color_hover: #FFFFFF
+        draw_text.color_down: #FFFFFF
+        draw_text.color_focus: #FFFFFF
+        draw_text.text_style.font_size: 15
+    }
     // Read-only selectable body text — Makepad Label is not selectable.
     // Looks like a Label; drag to select / copy. Override draw_text.color as needed.
     // empty_text must be "" — theme default is "Your text here".
@@ -372,6 +383,18 @@ script_mod! {
         draw_selection.color_focus: #0183FB55
         draw_selection.color_down: #0183FB66
         blink_speed: 0.0
+    }
+    // A warning that must be readable in full: wraps the same way as the help texts around it.
+    // Red on every light panel of the app (at least 4.5:1).
+    let WarningText = Selectable{
+        draw_text.color: #C62828
+        draw_text.color_hover: #C62828
+        draw_text.color_focus: #C62828
+        draw_text.color_down: #C62828
+        draw_text.color_empty: #C62828
+        draw_text.color_empty_hover: #C62828
+        draw_text.color_empty_focus: #C62828
+        draw_text.text_style.font_size: 13
     }
     // Chat text bubble — Label in a rounded box. Deliberately NOT a TextInput:
     // a read-only TextInput takes key focus on the finger-down that starts a
@@ -781,6 +804,7 @@ script_mod! {
     mod.widgets.Field = Field
     mod.widgets.IconBtn = IconBtn
     mod.widgets.IconGo = IconGo
+    mod.widgets.CallTool = CallTool
     mod.widgets.Selectable = Selectable
     mod.widgets.TextBubble = TextBubble
     mod.widgets.Panel = Panel

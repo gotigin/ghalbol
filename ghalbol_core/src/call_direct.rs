@@ -145,6 +145,11 @@ fn set_link(call_id: &str, link: Option<Arc<Link>>) {
     }
 }
 
+/// The call's media goes straight to the other device right now, not through the bridge.
+pub fn is_direct(call_id: &str) -> bool {
+    link_for(call_id).is_some_and(|link| !link.silent.load(Ordering::Relaxed))
+}
+
 /// Send one sealed media packet on the direct path. Gives it back when there is none.
 pub async fn send(call_id: &str, video: bool, wire: Vec<u8>) -> Result<(), Vec<u8>> {
     let Some(link) = link_for(call_id) else {

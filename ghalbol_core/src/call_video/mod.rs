@@ -45,7 +45,7 @@ use codec_mediacodec::{AndroidDecoder, AndroidEncoder};
 pub use quality::{CAP_HEIGHT, CAP_WIDTH};
 pub use session::{VideoControls, VideoStreams, run_video_session};
 #[cfg(target_os = "android")]
-pub use android_video::flip_camera;
+pub use android_video::{flip_camera, front_camera};
 
 use codec::EncodedVideoFrame;
 use crate::call_media::{MediaCrypto, MediaFrame};

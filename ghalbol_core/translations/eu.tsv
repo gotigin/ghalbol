@@ -60,7 +60,7 @@ about	Ghal Bol-i buruz
 about_body	Muturretik muturrera zifratutako mezularitza. Gailu bakoitzak bere elkarrizketa-historia gordetzen du.
 no_status	Egoerarik ez
 save_backup	Gorde babeskopia
-save_backup_body	Gorde babeskopia zifratua txata erabili aurretik. Identitate hau ezin da berreskuratu hura eta aplikazioaren pasahitza gabe.
+save_backup_body	Gorde babeskopia zifratua txata erabili aurretik.
 back	Atzera
 join_go	Batu
 add_go	Gehitu kontaktua
@@ -73,6 +73,7 @@ change	Aldatu pasahitza
 save_status	Gorde egoera
 speaker	Bozgorailua
 speaker_off	Bozgorailua itzalita
+call_direct	Zuzenean
 must_save	Gorde babeskopia jarraitu aurretik.
 enter_password	Idatzi lehenik babeskopia honen aplikazio-pasahitza.
 choose_file	Aukeratu gako-biltegiaren babeskopia-fitxategi bat.
@@ -94,6 +95,7 @@ private_key_hex	Gako pribatua (hex)
 show	Erakutsi
 hide	Ezkutatu
 unlock_with_biometrics	Desblokeatu biometriaz
+forgot_password	Pasahitza ahaztu duzu?
 delete_identity	Ezabatu identitatea gailu honetatik
 import_keystore_backup	Inportatu gako-biltegiaren babeskopia
 import_backup_body	Itsatsi gako-biltegiaren JSON osoa (ghalbol-keystore.json izenarekin gordetako fitxategia). Erabili desblokeatzeko pantailan idazten duzun aplikazio-pasahitz bera.
@@ -240,6 +242,7 @@ msg_app_namespace_required	Aplikazioaren izen-eremua behar da.
 msg_invalid_app_namespace	Aplikazioaren izen-eremua ez da baliozkoa.
 msg_too_many_unlock_attempts	Desblokeatzeko saiakera gehiegi. Saiatu berriro laster.
 msg_wrong_password	Pasahitz okerra, edo gordetako datuak hondatuta daude.
+msg_key_other_identity	Gako pribatu hau beste identitate batena da.
 msg_biometric_not_available	Desblokeo biometrikoa ez dago erabilgarri.
 msg_biometric_enabled	Desblokeo biometrikoa gaituta. Identitate-pantailatik desblokeatu dezakezu.
 msg_identity_deleted	Identitatea gailu honetatik ezabatu da
@@ -251,7 +254,7 @@ msg_backup_paste_too_large	Itsatsitako babeskopia {mb} MB baino handiagoa da
 msg_paste_keystore_backup	Itsatsi gako-biltegiaren JSON babeskopia.
 msg_not_a_backup_json	Hori ez dirudi Ghal Bol gako-biltegiaren JSON babeskopia bat.
 msg_not_a_backup_file	Fitxategi hori ez da gako-biltegiaren JSON babeskopia bat.
-msg_reveal_key_warning	Gako hau eta zure pasahitza dituen edonork kontrola dezake identitate hau.
+msg_reveal_key_warning	Gako hau duen edonork kontrola dezake identitate hau.
 msg_password_changed	Pasahitza aldatu da. Esportatu babeskopia berri bat. Babeskopia zaharrek pasahitz zaharra erabiltzen dute oraindik.
 msg_enter_current_and_new	Idatzi uneko pasahitza eta pasahitz berri bat.
 msg_passwords_do_not_match	Pasahitz berria eta berrespena ez datoz bat.

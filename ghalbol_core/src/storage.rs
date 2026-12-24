@@ -106,6 +106,9 @@ pub enum KeystoreStorageError {
     #[error("keystore crypto: {0}")]
     Crypto(#[from] KeystoreError),
 
+    #[error("This private key belongs to a different identity.")]
+    OtherIdentity,
+
     #[error("io: {0}")]
     Io(#[from] io::Error),
 
@@ -521,6 +524,45 @@ pub fn change_password_v1(
     })
 }
 
+/// Open the identity of this device with its private key and algorithm, and protect it with
+/// [new_password] from now on. For an owner who forgot the app password.
+///
+/// The key must belong to the identity on this device, so a typing mistake cannot replace it.
+/// A keystore too damaged to read is kept aside, and the key takes its place.
+pub fn reset_password_with_secret_hex_v1(
+    cfg: &StorageConfig,
+    secret_key_hex: &str,
+    algorithm: IdentityAlgorithm,
+    new_password: &str,
+) -> Result<DecryptedIdentity, KeystoreStorageError> {
+    if new_password.trim().is_empty() {
+        return Err(KeystoreStorageError::Crypto(KeystoreError::Invalid(
+            "new password must not be empty",
+        )));
+    }
+    with_keystore_io(cfg, || {
+        let secret = parse_secret_bytes_for_algorithm(algorithm, secret_key_hex)?;
+        let (ks, id) =
+            create_keystore_v1_from_secret_with_algorithm(new_password, algorithm, &secret, None)?;
+        match load_keystore_v1_unlocked(cfg) {
+            Ok(Some(stored)) if stored.keystore.identity_public_key != ks.identity_public_key => {
+                return Err(KeystoreStorageError::OtherIdentity);
+            }
+            Ok(_) => {}
+            Err(KeystoreStorageError::Io(e)) => return Err(e.into()),
+            Err(_) => {
+                let path = keystore_v1_path(cfg)?;
+                if path.exists() {
+                    let at_ms = crate::attach_v1::now_ms();
+                    fs::rename(&path, path.with_extension(format!("damaged-{at_ms}.json")))?;
+                }
+            }
+        }
+        let _ = save_keystore_v1_unlocked(cfg, &ks)?;
+        Ok(id)
+    })
+}
+
 /// Removes `keystore_v1.json` and `preferences_v1.json` for [cfg] if they exist.
 pub fn delete_stored_identity_v1(cfg: &StorageConfig) -> Result<(), KeystoreStorageError> {
     with_keystore_io(cfg, || {
@@ -658,6 +700,21 @@ mod tests {
         assert!(change_password_v1(&cfg, "wrong", "newpw").is_err());
         // Original password still works after a failed change.
         assert!(create_or_unlock_identity_v1(&cfg, "oldpw").is_ok());
+    }
+
+    #[test]
+    fn private_key_replaces_a_damaged_keystore() {
+        let td = TempDir::new().unwrap();
+        let cfg = StorageConfig::new("dev.reset").with_override_data_dir(td.path());
+        let secret = "11".repeat(32);
+        let algo = IdentityAlgorithm::Ed25519;
+        let first =
+            import_identity_from_secret_hex_v1_with_algorithm(&cfg, "oldpw", &secret, algo).unwrap();
+        fs::write(keystore_v1_path(&cfg).unwrap(), "{ cut off").unwrap();
+        assert!(reset_password_with_secret_hex_v1(&cfg, "not a key", algo, "newpw").is_err());
+        let id = reset_password_with_secret_hex_v1(&cfg, &secret, algo, "newpw").unwrap();
+        assert_eq!(id.identity_wire(), first.identity_wire());
+        assert_eq!(reveal_secret_key_hex_v1(&cfg, "newpw").unwrap(), (secret, algo));
     }
 
     #[test]

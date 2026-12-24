@@ -60,7 +60,7 @@ about	Ghal Bol haqqında
 about_body	Başdan-başa şifrələnmiş mesajlaşma tətbiqi. Hər cihaz öz yazışma tarixçəsini saxlayır.
 no_status	Status təyin edilməyib
 save_backup	Ehtiyat nüsxəni saxlayın
-save_backup_body	Söhbətə başlamazdan əvvəl şifrələnmiş ehtiyat nüsxəni saxlayın. Ehtiyat nüsxə və tətbiq parolu olmadan bu şəxsiyyəti bərpa etmək mümkün deyil.
+save_backup_body	Söhbətə başlamazdan əvvəl şifrələnmiş ehtiyat nüsxəni saxlayın.
 back	Geri
 join_go	Qoşul
 add_go	Kontakt əlavə et
@@ -73,6 +73,7 @@ change	Parolu dəyiş
 save_status	Statusu saxla
 speaker	Dinamik
 speaker_off	Dinamik bağlıdır
+call_direct	Birbaşa
 must_save	Davam etməzdən əvvəl ehtiyat nüsxəni saxlayın.
 enter_password	Əvvəlcə bu ehtiyat nüsxənin tətbiq parolunu daxil edin.
 choose_file	Açar anbarının ehtiyat nüsxə faylını seçin.
@@ -94,6 +95,7 @@ private_key_hex	Şəxsi açar (hex)
 show	Göstər
 hide	Gizlət
 unlock_with_biometrics	Biometrika ilə kilidi aç
+forgot_password	Parolu unutmusunuz?
 delete_identity	Bu cihazdakı şəxsiyyəti sil
 import_keystore_backup	Açar anbarının ehtiyat nüsxəsini idxal et
 import_backup_body	Açar anbarının JSON mətnini tam yapışdırın (ghalbol-keystore.json kimi saxlanılan fayl). Kilid ekranında daxil etdiyiniz tətbiq parolundan istifadə edin.
@@ -240,6 +242,7 @@ msg_app_namespace_required	Tətbiqin ad sahəsi tələb olunur.
 msg_invalid_app_namespace	Tətbiqin ad sahəsi yanlışdır.
 msg_too_many_unlock_attempts	Kilidi açmaq üçün çox cəhd edildi. Bir az sonra yenidən cəhd edin.
 msg_wrong_password	Parol yanlışdır və ya saxlanılmış məlumat zədələnib.
+msg_key_other_identity	Bu şəxsi açar başqa şəxsiyyətə aiddir.
 msg_biometric_not_available	Biometrik kilid açma mövcud deyil.
 msg_biometric_enabled	Biometrik kilid açma aktiv edildi. Kilidi şəxsiyyət ekranından aça bilərsiniz.
 msg_identity_deleted	Şəxsiyyət bu cihazdan silindi
@@ -251,7 +254,7 @@ msg_backup_paste_too_large	Yapışdırılan ehtiyat nüsxə {mb} MB-dan böyükd
 msg_paste_keystore_backup	Açar anbarının JSON ehtiyat nüsxəsini yapışdırın.
 msg_not_a_backup_json	Bu, Ghal Bol açar anbarının JSON ehtiyat nüsxəsinə oxşamır.
 msg_not_a_backup_file	Bu fayl açar anbarının JSON ehtiyat nüsxəsi deyil.
-msg_reveal_key_warning	Bu açar və parolunuz kimdə olsa, bu şəxsiyyəti idarə edə bilər.
+msg_reveal_key_warning	Bu açar kimdə olsa, bu şəxsiyyəti idarə edə bilər.
 msg_password_changed	Parol dəyişdirildi. Yeni ehtiyat nüsxə ixrac edin. Köhnə ehtiyat nüsxələr köhnə parolla qalır.
 msg_enter_current_and_new	Cari parolu və yeni parolu daxil edin.
 msg_passwords_do_not_match	Yeni parol və təsdiq uyğun gəlmir.
