@@ -130,7 +130,7 @@
         ]
       },
       {
-        "source": "/{privacy,terms,support,about,data-deletion,cancellation}",
+        "source": "/{privacy,terms,licences,support,about,data-deletion,cancellation}",
         "headers": [
           {
             "key": "Cache-Control",
@@ -139,7 +139,7 @@
         ]
       },
       {
-        "source": "/{privacy,terms,support,about,data-deletion,cancellation}/**",
+        "source": "/{privacy,terms,licences,support,about,data-deletion,cancellation}/**",
         "headers": [
           {
             "key": "Cache-Control",
@@ -180,6 +180,10 @@
       {
         "source": "/terms",
         "destination": "/terms/index.html"
+      },
+      {
+        "source": "/licences",
+        "destination": "/licences/index.html"
       },
       {
         "source": "/support",

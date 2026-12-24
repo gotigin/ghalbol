@@ -13,6 +13,7 @@ Paste guidance for Play Console. The public policy is https://ghalbol.com/privac
 | Encrypted in transit | Yes |
 | Data sold | No |
 | Ads / analytics in the app | No advertising SDK and no third-party analytics in the app. ghalbol.com may use Firebase Analytics for page views only |
+| Crash logs / diagnostics | Not collected. After a failure the app keeps a short note on the device (version, system, place in the program); the person can send it by email |
 | Deletion | Uninstall or clear app storage. Presence expires. See https://ghalbol.com/data-deletion |
 | Backups | `android:allowBackup="false"`. User-exported keystore backups are the user’s file |
 | Children | Not directed at children under 13 |

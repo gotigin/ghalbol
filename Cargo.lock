@@ -1840,7 +1840,7 @@ version = "0.1.0"
 
 [[package]]
 name = "ghalbol_app"
-version = "0.1.0"
+version = "1.1.0"
 dependencies = [
  "ghalbol_core",
  "image",

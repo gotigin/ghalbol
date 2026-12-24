@@ -406,3 +406,14 @@ msg_preview_deleted	Táto správa bola odstránená
 saved_not_encrypted	Uložená kópia nie je šifrovaná.
 hide_address	Skryť moju adresu
 hide_address_warning	Toto vypne priame (p2p) hovory. Hovory idú cez náš server, takže môžu byť pomalšie. Zostávajú šifrované.
+
+# ——— Terms, help, reports ———
+terms_agree	Pokračovaním prijímate podmienky používania a zásady ochrany súkromia.
+terms	Podmienky používania
+privacy	Zásady ochrany súkromia
+help	Pomoc
+licences	Licencie otvoreného softvéru
+report	Nahlásiť
+report_body	Napíšte na {email}, čo sa stalo. Túto osobu môžete aj zablokovať.
+problem_nav	Ghal Bol mal problém — odoslať hlásenie
+problem_body	Hlásenie hovorí, kde aplikácia zlyhala. Neobsahuje správy, mená ani kľúče.

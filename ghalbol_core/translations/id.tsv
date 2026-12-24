@@ -384,3 +384,14 @@ msg_preview_deleted	Pesan ini telah dihapus
 saved_not_encrypted	Salinan yang disimpan tidak dienkripsi.
 hide_address	Sembunyikan alamat saya
 hide_address_warning	Ini mematikan panggilan langsung (p2p). Panggilan melewati server kami sehingga mungkin lebih lambat. Panggilan tetap terenkripsi.
+
+# ——— Terms, help, reports ———
+terms_agree	Dengan melanjutkan, Anda menerima ketentuan penggunaan dan kebijakan privasi.
+terms	Ketentuan penggunaan
+privacy	Kebijakan privasi
+help	Bantuan
+licences	Lisensi sumber terbuka
+report	Laporkan
+report_body	Tulis ke {email} apa yang terjadi. Anda juga dapat memblokir orang ini.
+problem_nav	Ghal Bol mengalami masalah — kirim laporan
+problem_body	Laporan menyebutkan di mana aplikasi gagal. Tidak ada pesan, nama, atau kunci di dalamnya.

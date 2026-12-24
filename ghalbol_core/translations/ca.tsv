@@ -384,3 +384,14 @@ msg_preview_deleted	Aquest missatge s'ha suprimit
 saved_not_encrypted	La còpia desada no està xifrada.
 hide_address	Amaga la meva adreça
 hide_address_warning	Això desactiva les trucades directes (p2p). Les trucades passen pel nostre servidor i poden ser més lentes. Continuen xifrades.
+
+# ——— Terms, help, reports ———
+terms_agree	En continuar, acceptes les condicions d'ús i la política de privadesa.
+terms	Condicions d'ús
+privacy	Política de privadesa
+help	Ajuda
+licences	Llicències de codi obert
+report	Denuncia
+report_body	Escriu a {email} què ha passat. També pots bloquejar aquesta persona.
+problem_nav	Ghal Bol ha tingut un problema — envia un informe
+problem_body	L'informe diu on ha fallat l'aplicació. No conté missatges, noms ni claus.

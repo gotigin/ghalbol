@@ -406,3 +406,14 @@ msg_preview_deleted	ይህ መልዕክት ተሰርዟል
 saved_not_encrypted	የተቀመጠው ቅጂ አልተመሰጠረም።
 hide_address	አድራሻዬን ደብቅ
 hide_address_warning	ይህ ቀጥታ (p2p) ጥሪዎችን ያጠፋል። ጥሪዎች በአገልጋያችን በኩል ያልፋሉ፣ ስለዚህ ሊዘገዩ ይችላሉ። እንደተመሰጠሩ ይቆያሉ።
+
+# ——— Terms, help, reports ———
+terms_agree	በመቀጠልዎ የአጠቃቀም ደንቦቹን እና የግላዊነት ፖሊሲውን ይቀበላሉ።
+terms	የአጠቃቀም ደንቦች
+privacy	የግላዊነት ፖሊሲ
+help	እገዛ
+licences	የክፍት ምንጭ ፈቃዶች
+report	ሪፖርት አድርግ
+report_body	የሆነውን ነገር ወደ {email} ይጻፉ። ይህን ሰው ማገድም ይችላሉ።
+problem_nav	Ghal Bol ችግር ገጥሞት ነበር — ሪፖርት ይላኩ
+problem_body	ሪፖርቱ መተግበሪያው የት እንደተበላሸ ይናገራል። መልዕክቶችን፣ ስሞችን ወይም ቁልፎችን አይይዝም።
