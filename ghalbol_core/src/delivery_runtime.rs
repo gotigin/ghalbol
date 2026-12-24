@@ -42,6 +42,10 @@ struct DeliveryMirror {
     quota_warning: Option<String>,
 }
 
+const MISSED_RECEIPT_TRIES: u32 = 3;
+/// Older messages no longer make the app ask for receipts.
+const MISSED_RECEIPT_MAX_AGE_MS: i64 = 30 * 24 * 60 * 60 * 1000;
+
 fn mirror_mx() -> &'static Mutex<DeliveryMirror> {
     static M: OnceLock<Mutex<DeliveryMirror>> = OnceLock::new();
     M.get_or_init(|| Mutex::new(DeliveryMirror::default()))
@@ -263,6 +267,7 @@ fn delivery_worker_loop(ws_url: String) {
                     reconnect_backoff_secs = 1;
                     update_mirror_connected(&session.quota, &session.policy);
                     delivery_outbox_upkeep();
+                    let mut receipt_tries = MISSED_RECEIPT_TRIES;
                     let mut session_drop_err: Option<String> = None;
                     loop {
                         if stop.load(Ordering::SeqCst) {
@@ -281,6 +286,17 @@ fn delivery_worker_loop(ws_url: String) {
                                 delivery_read_ack_upkeep();
                                 delivery_played_ack_upkeep();
                                 delivery_outbox_upkeep();
+                                // Once per connection, after the waiting messages came in.
+                                if receipt_tries > 0 {
+                                    receipt_tries -= 1;
+                                    match fetch_missed_receipts(&mut session).await {
+                                        Ok(()) => receipt_tries = 0,
+                                        Err(e) => native_log::warn(
+                                            "delivery",
+                                            format!("missed receipts not read: {e}"),
+                                        ),
+                                    }
+                                }
                             }
                             Ok(Err(e)) => {
                                 if is_delivery_stopped_err(&e) {
@@ -318,6 +334,35 @@ fn delivery_worker_loop(ws_url: String) {
             }
         }
     });
+}
+
+/// The server pushes a receipt only to a sender who is connected at that moment, but it remembers
+/// the state of each message. Ask for it after connecting, or ticks stay behind for good.
+async fn fetch_missed_receipts(session: &mut DeliverySession) -> Result<(), String> {
+    let Some(ns) = active_app_namespace() else {
+        return Ok(());
+    };
+    let since = now_ms() - MISSED_RECEIPT_MAX_AGE_MS;
+    if !crate::dm_transcript_store::awaits_receipts(&ns, since).map_err(|e| e.to_string())? {
+        return Ok(());
+    }
+    let snapshot = session.mailbox_list(true).await?;
+    let states = snapshot
+        .get("rows")
+        .and_then(|v| v.as_array())
+        .into_iter()
+        .flatten()
+        .filter_map(|row| {
+            let field = |name| row.get(name).and_then(|v| v.as_str()).map(str::to_string);
+            Some((field("message_id")?, field("state")?))
+        })
+        .collect();
+    let changed = crate::dm_transcript_store::patch_outgoing_from_mailbox(&ns, &states)
+        .map_err(|e| e.to_string())?;
+    if changed > 0 {
+        native_log::info("delivery", format!("missed receipts applied: {changed}"));
+    }
+    Ok(())
 }
 
 async fn handle_push_frame(

@@ -55,6 +55,7 @@ The UI shows `delivery` only after the transcript on disk says so.
 - Tick authority is the **delivery** path ([GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md)). The sender never invents ticks.
 - Poll applies events for display. Poll does not send acks.
 - Outbound `pending` while the peer already has the text is normal. Devices do not sync transcripts.
+- Receipts are pushed only while the sender is connected. After every connect the client asks the mailbox for the state of its messages (`mailbox.outbox.list`), so receipts from while the app was closed still arrive.
 - State only moves forward: `pending` → `sent` → `delivered` → `read`. `read` never downgrades to `delivered`.
 
 | Text (`GHALBOL_DELIVERY_URL` set) | Transcript | Meaning |

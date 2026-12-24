@@ -1136,6 +1136,76 @@ pub fn patch_outgoing_delivery(
     Ok(changed)
 }
 
+/// Whether an outbound row created after `since_ms` may still get a receipt.
+pub fn awaits_receipts(app_namespace: &str, since_ms: i64) -> Result<bool, TranscriptStoreError> {
+    let (_guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
+    let all = read_root_unlocked(&path)?;
+    Ok(all
+        .get(app_namespace)
+        .and_then(|v| v.as_object())
+        .into_iter()
+        .flat_map(|ns| ns.values())
+        .filter_map(|v| v.as_array())
+        .flatten()
+        .filter_map(StoredChatLine::from_json)
+        .any(|row| {
+            row.outgoing
+                && matches!(row.delivery.as_str(), "sent" | "delivered")
+                && row.created_at_ms.unwrap_or(0) >= since_ms
+        }))
+}
+
+/// Apply what the mailbox knows about outbound messages (message id → `delivered`, `read`,
+/// `played` or `expired`), in one write. States only move forward; `expired` fails a row that is
+/// still `sent`, never one that is being sent again. Returns how many rows changed.
+pub fn patch_outgoing_from_mailbox(
+    app_namespace: &str,
+    states: &HashMap<String, String>,
+) -> Result<usize, TranscriptStoreError> {
+    let (_guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
+    let mut all = read_root_unlocked(&path)?;
+    let Some(ns_obj) = all.get_mut(app_namespace).and_then(|v| v.as_object_mut()) else {
+        return Ok(0);
+    };
+    let mut changed = 0;
+    let mut conversations = Vec::new();
+    for (conversation, thread) in ns_obj.iter_mut() {
+        let before = changed;
+        for item in thread.as_array_mut().into_iter().flatten() {
+            let Some(mut row) = StoredChatLine::from_json(item) else {
+                continue;
+            };
+            let Some(state) = row.message_id.as_deref().and_then(|m| states.get(m.trim())) else {
+                continue;
+            };
+            let next = match state.as_str() {
+                "expired" if row.delivery == "sent" => "failed",
+                "delivered" | "read" | "played"
+                    if delivery_rank(state) > delivery_rank(&row.delivery) =>
+                {
+                    state
+                }
+                _ => continue,
+            };
+            if row.outgoing {
+                row.delivery = next.to_string();
+                *item = row.to_json();
+                changed += 1;
+            }
+        }
+        if changed > before {
+            conversations.push(conversation.clone());
+        }
+    }
+    if changed > 0 {
+        write_root_unlocked(&path, &all)?;
+        for conversation in &conversations {
+            bump_transcript_revision(app_namespace, conversation);
+        }
+    }
+    Ok(changed)
+}
+
 /// Set outbound `received_at_ms` from peer `ack_received` (first value wins).
 pub fn patch_outgoing_received_at(
     app_namespace: &str,
@@ -1517,6 +1587,52 @@ mod tests {
         assert!(patch_outgoing_delivery(ns, pk, "mid-sent", "sent").unwrap());
         let rows = load_merged(ns, &[pk.to_string()], None).unwrap();
         assert_eq!(rows[0].delivery, "sent");
+    }
+
+    #[test]
+    fn receipts_missed_while_closed_are_applied_and_never_go_back() {
+        use crate::app_paths::configure_android_data_directory;
+        use crate::storage::{StorageConfig, create_or_unlock_identity_v1};
+        use tempfile::TempDir;
+
+        let _guard = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let td = TempDir::new().unwrap();
+        configure_android_data_directory(td.path().to_str().unwrap());
+        let ns = "dev.transcript.missed";
+        let cfg = StorageConfig::new(ns).with_override_data_dir(td.path());
+        let _id = create_or_unlock_identity_v1(&cfg, "pw").unwrap();
+        let pk = "03a342b298a3500eaef16434e31a0376aea9c3a0403ab1592a62b2326b1dfa410b";
+        // Message id, state here, state in the mailbox, state afterwards.
+        let cases = [
+            ("m1", "sent", "delivered", "delivered"),
+            ("m2", "sent", "read", "read"),
+            ("m3", "read", "delivered", "read"),
+            ("m4", "sent", "expired", "failed"),
+            ("m5", "pending", "expired", "pending"),
+            ("m6", "delivered", "expired", "delivered"),
+            ("m7", "sent", "queued", "sent"),
+        ];
+        for (at, (id, here, _, _)) in (1000..).zip(cases) {
+            let row = serde_json::json!({
+                "local_id": id, "message_id": id, "text": id, "outgoing": true,
+                "delivery": here, "created_at_ms": at,
+            });
+            append_if_new(ns, pk, StoredChatLine::from_json(&row).unwrap()).unwrap();
+        }
+        assert!(awaits_receipts(ns, 0).unwrap());
+        assert!(!awaits_receipts(ns, 5000).unwrap());
+        let states = cases
+            .iter()
+            .map(|(id, _, there, _)| (id.to_string(), there.to_string()))
+            .collect();
+        assert_eq!(patch_outgoing_from_mailbox(ns, &states).unwrap(), 3);
+        assert_eq!(patch_outgoing_from_mailbox(ns, &states).unwrap(), 0);
+        for row in load_merged(ns, &[pk.to_string()], None).unwrap() {
+            let case = cases.iter().find(|c| c.0 == row.text).unwrap();
+            assert_eq!(row.delivery, case.3, "{}", row.text);
+        }
     }
 
     #[test]
