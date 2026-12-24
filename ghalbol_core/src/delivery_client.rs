@@ -232,6 +232,10 @@ pub async fn connect_and_auth(
         op_nonce_hex,
         policy: ready.get("policy").cloned().unwrap_or(Value::Null),
         quota: ready.get("quota").cloned().unwrap_or(Value::Null),
+        can_drop: ready
+            .get("features")
+            .and_then(Value::as_array)
+            .is_some_and(|f| f.iter().any(|name| name == "inbox.drop")),
         cancel,
     })
 }
@@ -253,6 +257,8 @@ pub struct DeliverySession {
     pub op_nonce_hex: Option<String>,
     pub policy: Value,
     pub quota: Value,
+    /// The server knows `inbox.drop`.
+    pub can_drop: bool,
     cancel: Option<&'static AtomicBool>,
 }
 
@@ -529,6 +535,28 @@ impl DeliverySession {
         sender_wire: &str,
     ) -> Result<(), String> {
         self.send_receipt(ident, "inbox.ack", "delivered", message_id, sender_wire).await
+    }
+
+    /// Takes a message out of the mailbox without a receipt. Only if `can_drop`.
+    pub async fn inbox_drop(&mut self, message_id: &str, sender_wire: &str) -> Result<(), String> {
+        let frame = json!({
+            "type": "inbox.drop",
+            "message_id": message_id,
+            "sender_wire": sender_wire,
+        });
+        self.write
+            .send(Message::Text(frame.to_string().into()))
+            .await
+            .map_err(|e| format!("inbox.drop send: {e}"))?;
+        recv_until_type(
+            &mut self.read,
+            &mut self.write,
+            "inbox.drop.ok",
+            &mut self.prefetched,
+            self.cancel,
+        )
+        .await?;
+        Ok(())
     }
 
     /// Signed for the sender. A server that doesn't know signed receipts ignores the signature.

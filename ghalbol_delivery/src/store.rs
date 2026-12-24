@@ -458,6 +458,24 @@ impl MailboxStore {
         Ok((sender_wire.to_string(), true))
     }
 
+    /// Deletes the contents of a waiting message. Its row stays `queued` until it expires, like
+    /// that of a device that never connects, so the sender gets no receipt.
+    pub fn drop_contents(&self, recipient_wire: &str, message_id: &str, sender_wire: &str) -> Result<()> {
+        let conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        let changed = conn.execute(
+            "UPDATE pending_messages SET envelope_blob = NULL
+             WHERE recipient_wire = ?1 AND message_id = ?2 AND sender_wire = ?3
+               AND state = 'queued'",
+            params![recipient_wire, message_id, sender_wire],
+        )?;
+        if changed == 0 {
+            return Err(DeliveryError::NotFound("no waiting message".into()));
+        }
+        Ok(())
+    }
+
     /// `(sender_wire, newly_transitioned)`. Already-`played` is success with `false`
     /// so a replay does not notify the sender again.
     pub fn ack_played(
@@ -652,7 +670,7 @@ impl MailboxStore {
         let mut stmt = conn.prepare_cached(
             "SELECT sender_wire, message_id, uploaded_at_ms, COALESCE(octet_length(envelope_blob), 0)
              FROM pending_messages
-             WHERE recipient_wire = ?1 AND state = 'queued'
+             WHERE recipient_wire = ?1 AND state = 'queued' AND envelope_blob IS NOT NULL
                AND (uploaded_at_ms > ?2 OR (uploaded_at_ms = ?2 AND message_id > ?3))
              ORDER BY uploaded_at_ms ASC, message_id ASC
              LIMIT ?4",

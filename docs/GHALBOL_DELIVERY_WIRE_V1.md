@@ -38,7 +38,7 @@ Sign with the device identity key (algorithm-specific, same rules as `POST /v1/r
 1. `session.open` — `{ "type": "session.open", "identity_wire": "…" }`
 2. Server → `session.challenge` — `{ "type": "session.challenge", "nonce_hex": "…" }`
 3. `session.auth` — `{ "type": "session.auth", "signature_hex": "…" }`
-4. Server → `session.ready` — policy + quota snapshot (see below)
+4. Server → `session.ready` — policy + quota snapshot (see below), and `features`: optional requests this server knows (`inbox.drop`)
 
 After `session.ready`, the connection is bound to `identity_wire`. All mailbox operations on this socket are scoped to that identity.
 
@@ -165,6 +165,14 @@ Recipient read receipt — see § `message.read_to_sender` above.
 ### `inbox.played`
 
 Recipient **voice played** receipt — see § `message.played_to_sender` below. No chat-room gate; one shot per message when playback ends naturally.
+
+### `inbox.drop`
+
+```json
+{ "type": "inbox.drop", "message_id": "…", "sender_wire": "…" }
+```
+
+The recipient doesn't want the message. The server deletes its contents and answers `inbox.drop.ok`. The row stays `queued` until it expires, and the sender gets no receipt. `not_found` if no such message is waiting. A client sends it only if `session.ready` lists it in `features`; earlier servers don't know it.
 
 ### `mailbox.outbox.list`
 
@@ -389,6 +397,7 @@ Proactive notice to the sender when `used_bytes / allocated_bytes >= 0.9` (after
 | `inbox.ack` | `envelope.recipient_wire == session identity` |
 | `inbox.read` | Same scope as `inbox.ack`; replay after `read` does not re-notify |
 | `inbox.played` | Same scope as `inbox.ack`; replay after `played` does not re-notify |
+| `inbox.drop` | Same scope as `inbox.ack`, `state=queued`; never notifies |
 
 **Never** return another peer's quota, mailbox rows, or ciphertext to the wrong session.
 
