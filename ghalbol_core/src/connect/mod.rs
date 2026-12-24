@@ -5,15 +5,15 @@ pub mod bridge_ws;
 pub mod channel_mux;
 pub mod chat_room_session;
 pub mod frames;
-pub mod id_commitment;
 pub mod lan_discovery;
+pub mod lan_knock;
+pub mod lan_name;
 pub mod noise_session;
 pub mod notify;
 pub mod outbound;
 pub mod outbox_acks;
 pub mod peer_session;
 pub mod prelude;
-pub mod runtime;
 pub mod session;
 pub mod types;
 pub mod ui_session;
@@ -26,7 +26,6 @@ pub use notify::{
     notify_dm_presence_wake, notify_network_change, notify_relay_refresh,
     set_drop_pending_call_invite_hook,
 };
-pub use runtime::{connect_start, connect_stop};
 pub use types::{
     ChatServerError, ConnectConfig, ConnectError, DEFAULT_GOSSIP_TOPIC, DmPeer, GossipChatConfig,
     GossipChatEvent, OutboundCmd, SessionPeer,

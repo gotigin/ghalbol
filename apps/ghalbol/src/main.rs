@@ -26,6 +26,7 @@ mod app_help;
 mod app_message;
 mod app_shell;
 mod page_drag;
+mod pane_divider;
 
 use std::collections::HashMap;
 use makepad_widgets::*;
@@ -139,6 +140,15 @@ pub struct App {
     window_w: f64,
     #[rust]
     shell_split: bool,
+    /// Width of the chat list beside an open room, as laid out.
+    #[rust]
+    list_w: f64,
+    /// Width the person dragged the list to; `None` for the usual one.
+    #[rust]
+    chosen_list_w: Option<f64>,
+    /// `list_w` when the running drag of `chat_divider` began.
+    #[rust]
+    divider_from: Option<f64>,
     #[rust]
     narrow_show_room: bool,
     #[rust]
@@ -291,6 +301,7 @@ impl AppMain for App {
         // Before the faces: they give these widgets the app's fonts too.
         crate::call_stage::script_mod(vm);
         crate::call_button::script_mod(vm);
+        crate::pane_divider::script_mod(vm);
         crate::bubble_foot::script_mod(vm);
         crate::splash_faces::script_mod(vm);
         // Before the first namespace read: `GHALBOL_APP_ID` picks the data directory.
@@ -487,6 +498,9 @@ impl App {
         }
         if matches!(event, Event::Background | Event::Pause) {
             self.hide_shown_key(cx);
+        }
+        if self.divider_pointer(cx, event) {
+            return;
         }
         let panned = self.strip_pan(cx, event);
         let event = panned.as_ref().unwrap_or(event);

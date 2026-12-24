@@ -594,6 +594,7 @@ async fn dial_published_addrs(
                     pw_d,
                     addr.host,
                     addr.port,
+                    false,
                 ));
                 for _ in 0..DIAL_ADDR_ATTEMPT_WAIT_ITERS {
                     if writer_open_for_peer(&reg.writers, pw) {
