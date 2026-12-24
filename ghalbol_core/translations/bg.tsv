@@ -376,6 +376,8 @@ day_yesterday	Вчера
 # ——— Options for a message ———
 reply	Отговори
 copy	Копирай
+edit	Редактиране
+edited	Редактирано
 pin	Закачи
 unpin	Откачи
 delete_for_me	Изтрий при мен

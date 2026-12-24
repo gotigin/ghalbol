@@ -2,7 +2,7 @@
 
 use serde_json::{json, Value};
 
-pub use crate::chat_about::Quote;
+pub use crate::chat_about::{Quote, Version};
 use crate::chat_about::{About, AboutKind};
 use crate::coord_runtime::parse_coord_urls;
 use crate::p2p_runtime::{self, p2p_poll_event, p2p_start, p2p_sync_ui_session};
@@ -202,16 +202,23 @@ pub fn resend_failed(peer_public_key_hex: &str, old_message_id: &str) -> Result<
     let lines = crate::dm_transcript_store::load_merged(&ns, &[peer.clone()], None)
         .map_err(|e| e.to_string())?;
     let line = lines
-        .into_iter()
+        .iter()
         .find(|l| {
             l.outgoing
                 && l.message_id.as_deref().unwrap_or("") == mid
                 && (l.delivery == "failed" || l.delivery == "pending")
         })
+        .cloned()
         .ok_or_else(|| "no failed message to resend".to_string())?;
     let kind = line.msg_kind.trim();
     if kind.is_empty() || kind == "text" {
-        let text = line.text.trim();
+        // A message that was edited before it got through goes out as it reads now.
+        let newest = crate::chat_about::shown(lines)
+            .lines
+            .into_iter()
+            .find(|l| l.line.message_id == line.message_id)
+            .map(|l| l.line.text);
+        let text = newest.as_deref().unwrap_or(&line.text).trim();
         if text.is_empty() {
             return Err("message body empty".into());
         }
@@ -427,6 +434,12 @@ pub struct ChatLine {
     pub is_photo: bool,
     /// When it was sent, else 0.
     pub at_ms: i64,
+    /// When the text shown was written, 0 when it was never edited.
+    pub edited_ms: i64,
+    /// What it said before it was edited, oldest first.
+    pub earlier: Vec<Version>,
+    /// What `resend_failed` takes: the message, or its last edit.
+    pub resend_id: String,
 }
 
 pub struct TranscriptPage {
@@ -459,6 +472,14 @@ fn quote_of(raw: &Value) -> Option<Quote> {
         text: text_of(raw, "text"),
         outgoing: raw.get("outgoing").and_then(|x| x.as_bool()) == Some(true),
     })
+}
+
+fn versions_of(line: &Value) -> Vec<Version> {
+    let earlier = line.get("earlier").and_then(|x| x.as_array()).map(Vec::as_slice).unwrap_or_default();
+    earlier
+        .iter()
+        .map(|v| Version { text: text_of(v, "text"), at_ms: v.get("at_ms").and_then(|x| x.as_i64()).unwrap_or(0) })
+        .collect()
 }
 
 pub fn load_transcript(
@@ -541,6 +562,9 @@ pub fn load_transcript(
                     .to_string(),
                 size_bytes: line.get("size_bytes").and_then(|x| x.as_u64()).unwrap_or(0),
                 at_ms: line.get("created_at_ms").and_then(|x| x.as_i64()).unwrap_or(0),
+                edited_ms: line.get("edited_ms").and_then(|x| x.as_i64()).unwrap_or(0),
+                earlier: versions_of(&line),
+                resend_id: text_of(&line, "resend_id"),
             })
             .collect(),
     })
@@ -757,6 +781,15 @@ pub fn send_reply(peer_public_key_hex: &str, text: &str, reply_to: &str) -> Resu
     send_change(peer_public_key_hex, text, AboutKind::Reply, reply_to)
 }
 
+/// Give one of our own texts a new version; both people can still see the earlier ones.
+pub fn edit_message(peer_public_key_hex: &str, message_id: &str, text: &str) -> Result<(), String> {
+    if text.trim().is_empty() {
+        return Err("message is empty".into());
+    }
+    send_change(peer_public_key_hex, text, AboutKind::Edit, message_id)?;
+    refresh_preview(peer_public_key_hex)
+}
+
 /// Put `emoji` on a message, in place of an earlier reaction. Empty takes it back.
 pub fn react(peer_public_key_hex: &str, message_id: &str, emoji: &str) -> Result<(), String> {
     send_change(peer_public_key_hex, emoji, AboutKind::React, message_id)
@@ -771,7 +804,7 @@ pub fn pin_message(peer_public_key_hex: &str, message_id: &str, pinned: bool) ->
 /// Remove one of our own messages here and on the other person's device.
 pub fn delete_for_everyone(peer_public_key_hex: &str, message_id: &str) -> Result<(), String> {
     send_change(peer_public_key_hex, "", AboutKind::Delete, message_id)?;
-    refresh_preview_after_removal(peer_public_key_hex)
+    refresh_preview(peer_public_key_hex)
 }
 
 /// Remove a message on this device only.
@@ -779,10 +812,10 @@ pub fn delete_for_me(peer_public_key_hex: &str, message_id: &str) -> Result<(), 
     let peer = require_contact_pk(peer_public_key_hex)?;
     let ns = crate::dm_event_handler::active_app_namespace().ok_or("not unlocked")?;
     crate::dm_transcript_store::hide_message(&ns, &peer, message_id).map_err(|e| e.to_string())?;
-    refresh_preview_after_removal(&peer)
+    refresh_preview(&peer)
 }
 
-fn refresh_preview_after_removal(peer_public_key_hex: &str) -> Result<(), String> {
+fn refresh_preview(peer_public_key_hex: &str) -> Result<(), String> {
     let peer = require_contact_pk(peer_public_key_hex)?;
     let ns = crate::dm_event_handler::active_app_namespace().ok_or("not unlocked")?;
     crate::dm_event_handler::refresh_preview(&ns, &peer, &peer);
@@ -805,6 +838,9 @@ fn send_change(
         .ok_or("That message is no longer here")?;
     if kind == AboutKind::Delete && !target.outgoing {
         return Err("Only your own message can be deleted for everyone".into());
+    }
+    if kind == AboutKind::Edit && !(target.outgoing && crate::chat_about::is_text(&target)) {
+        return Err("Only your own text can be edited".into());
     }
     send_about(&peer, text, Some(&about))
 }

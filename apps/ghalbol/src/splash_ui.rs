@@ -736,6 +736,8 @@ script_mod! {
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who
                                                                 main.quote.words.text: line.quote
+                                                                main.earlier.visible: line.earlier != ""
+                                                                main.earlier.words.text: line.earlier
                                                                 meta.caption.text: line.caption
                                                                 meta.tick.visible: true
                                                                 meta.tick.text: line.tick
@@ -748,6 +750,8 @@ script_mod! {
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who
                                                                 main.quote.words.text: line.quote
+                                                                main.earlier.visible: line.earlier != ""
+                                                                main.earlier.words.text: line.earlier
                                                                 meta.caption.text: line.caption
                                                                 meta.tick.visible: true
                                                                 meta.tick.text: line.tick
@@ -760,6 +764,8 @@ script_mod! {
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who
                                                                 main.quote.words.text: line.quote
+                                                                main.earlier.visible: line.earlier != ""
+                                                                main.earlier.words.text: line.earlier
                                                                 meta.caption.text: line.caption
                                                                 meta.tick.visible: true
                                                                 meta.tick.text: line.tick
@@ -926,6 +932,8 @@ script_mod! {
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who
                                                                 main.quote.words.text: line.quote
+                                                                main.earlier.visible: line.earlier != ""
+                                                                main.earlier.words.text: line.earlier
                                                                 meta.caption.text: line.caption
                                                                 meta.tick.visible: false
                                                             }

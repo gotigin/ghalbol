@@ -376,6 +376,8 @@ day_yesterday	Kemarin
 # ——— Options for a message ———
 reply	Balas
 copy	Salin
+edit	Edit
+edited	Diedit
 pin	Sematkan
 unpin	Lepas sematan
 delete_for_me	Hapus untuk saya

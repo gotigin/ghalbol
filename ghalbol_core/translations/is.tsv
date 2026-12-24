@@ -376,6 +376,8 @@ day_yesterday	Í gær
 # ——— Options for a message ———
 reply	Svara
 copy	Afrita
+edit	Breyta
+edited	Breytt
 pin	Festa
 unpin	Losa
 delete_for_me	Eyða hjá mér

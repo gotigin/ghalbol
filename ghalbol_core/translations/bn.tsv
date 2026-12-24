@@ -376,6 +376,8 @@ day_yesterday	গতকাল
 # ——— Options for a message ———
 reply	উত্তর দিন
 copy	কপি করুন
+edit	সম্পাদনা করুন
+edited	সম্পাদিত
 pin	পিন করুন
 unpin	আনপিন করুন
 delete_for_me	আমার জন্য মুছুন

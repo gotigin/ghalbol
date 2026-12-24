@@ -398,6 +398,8 @@ day_yesterday	昨天
 # ——— Options for a message ———
 reply	回复
 copy	复制
+edit	编辑
+edited	已编辑
 pin	置顶
 unpin	取消置顶
 delete_for_me	为我删除

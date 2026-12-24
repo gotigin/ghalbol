@@ -376,6 +376,8 @@ day_yesterday	မနေ့က
 # ——— Options for a message ———
 reply	စာပြန်ရန်
 copy	ကူးယူရန်
+edit	ပြင်ရန်
+edited	ပြင်ဆင်ပြီး
 pin	ပင်ထိုးရန်
 unpin	ပင်ဖြုတ်ရန်
 delete_for_me	ကျွန်ုပ်အတွက် ဖျက်ရန်

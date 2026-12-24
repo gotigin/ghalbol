@@ -398,6 +398,8 @@ day_yesterday	ඊයේ
 # ——— Options for a message ———
 reply	පිළිතුරු දෙන්න
 copy	පිටපත් කරන්න
+edit	සංස්කරණය කරන්න
+edited	සංස්කරණය කළා
 pin	අමුණන්න
 unpin	ඇමිණීම ඉවත් කරන්න
 delete_for_me	මට පමණක් මකන්න

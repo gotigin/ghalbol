@@ -398,6 +398,8 @@ day_yesterday	Včera
 # ——— Options for a message ———
 reply	Odpovědět
 copy	Kopírovat
+edit	Upravit
+edited	Upraveno
 pin	Připnout
 unpin	Odepnout
 delete_for_me	Smazat u mě

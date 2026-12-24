@@ -398,6 +398,8 @@ day_yesterday	Ayer
 # ——— Options for a message ———
 reply	Responder
 copy	Copiar
+edit	Editar
+edited	Editado
 pin	Fijar
 unpin	Dejar de fijar
 delete_for_me	Eliminar para mí
