@@ -237,6 +237,12 @@ pub struct App {
     /// Message that the next text answers.
     #[rust]
     reply_to: Option<host::Quote>,
+    /// Own message whose new version is being written.
+    #[rust]
+    editing: Option<crate::app_message::Editing>,
+    /// Edited message that shows its earlier versions.
+    #[rust]
+    history_of: String,
     #[rust]
     pinned: Option<host::Quote>,
     #[rust]

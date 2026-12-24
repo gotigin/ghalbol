@@ -1,4 +1,5 @@
-//! What a person does with one message: hold it for options, swipe to answer, react, pin, delete.
+//! What a person does with one message: hold it for options, swipe to answer, react, edit, pin,
+//! delete.
 use std::collections::HashSet;
 
 use ghalbol_core::host::{self, ChatLine, Quote};
@@ -27,6 +28,8 @@ pub(crate) struct Row {
     outgoing: bool,
     my_reaction: String,
     reply_to: String,
+    edited: bool,
+    failed: bool,
     /// Other children of `chat_log` that belong to it.
     day_above: bool,
     reactions_below: bool,
@@ -41,6 +44,8 @@ impl Row {
             outgoing: line.outgoing,
             my_reaction: line.my_reaction.clone(),
             reply_to: line.reply_to.as_ref().map(|q| q.id.clone()).unwrap_or_default(),
+            edited: !line.earlier.is_empty(),
+            failed: line.delivery == "failed",
             day_above,
             reactions_below,
         }
@@ -65,6 +70,10 @@ impl Row {
             out.push(("reply", "reply"));
             if self.is_text() {
                 out.push(("copy", "copy"));
+            }
+            // One that did not get through is sent again first.
+            if self.is_text() && self.outgoing && !self.failed {
+                out.push(("edit", "edit"));
             }
             out.push(if pinned { ("unpin", "unpin") } else { ("pin", "pin") });
         }
@@ -110,6 +119,12 @@ impl Fresh {
         }
         fresh
     }
+}
+
+/// An own message being edited, and what stood in the composer before.
+pub(crate) struct Editing {
+    pub(crate) id: String,
+    draft: String,
 }
 
 /// Finger that may be answering a message.
@@ -192,7 +207,7 @@ impl App {
                     return true;
                 }
                 if mouse.button.is_primary() {
-                    self.tap_quote(cx, mouse.abs);
+                    self.tap_message(cx, mouse.abs);
                 }
                 false
             }
@@ -219,7 +234,7 @@ impl App {
                             if swipe.moving && travel.x > SWIPE_REPLY {
                                 self.reply_to_row(cx, swipe.row);
                             } else if travel.length() < 5.0 && self.message_menu.is_empty() {
-                                self.tap_quote(cx, touch.abs);
+                                self.tap_message(cx, touch.abs);
                             }
                         }
                         TouchState::Stable => {}
@@ -361,6 +376,10 @@ impl App {
                 self.reply_to_row(cx, row);
                 return;
             }
+            "edit" => {
+                self.edit_row(cx, row);
+                return;
+            }
             "copy" => copy_to_clipboard(cx, &self.chat_rows[row].text),
             "pin" | "unpin" => host::pin_message(&peer, &id, option == "pin"),
             "delete_for_me" => host::delete_for_me(&peer, &id),
@@ -374,7 +393,9 @@ impl App {
         };
         match done {
             Ok(()) => {
-                if option.starts_with("delete") && self.reply_to.as_ref().is_some_and(|q| q.id == id) {
+                let in_use = self.reply_to.as_ref().is_some_and(|q| q.id == id)
+                    || self.editing.as_ref().is_some_and(|e| e.id == id);
+                if option.starts_with("delete") && in_use {
                     self.set_reply(cx, None);
                 }
                 self.refresh_transcript(cx);
@@ -390,8 +411,27 @@ impl App {
         self.ui.text_input(cx, ids!(composer)).set_key_focus(cx);
     }
 
-    /// Choose the message that the next text answers. True when there was one before.
+    fn edit_row(&mut self, cx: &mut Cx, row: usize) {
+        self.set_reply(cx, None);
+        let (id, text) = (self.chat_rows[row].id.clone(), self.chat_rows[row].text.clone());
+        self.ui.label(cx, ids!(reply_who)).set_text(cx, &i18n::tr("edit"));
+        self.ui.label(cx, ids!(reply_words)).set_text(cx, &text.replace('\n', " "));
+        self.ui.widget(cx, ids!(reply_bar)).set_visible(cx, true);
+        self.editing = Some(Editing { id, draft: self.ui.text_input(cx, ids!(composer)).text() });
+        self.fill_composer(cx, text);
+        self.ui.text_input(cx, ids!(composer)).set_key_focus(cx);
+        self.ui.view(cx, ids!(chat_col)).redraw(cx);
+    }
+
+    fn fill_composer(&mut self, cx: &mut Cx, text: String) {
+        self.ui.text_input(cx, ids!(composer)).set_text(cx, &text);
+        self.composer = text;
+    }
+
+    /// Choose the message that the next text answers, in place of one being edited. True when
+    /// there was either before.
     pub(crate) fn set_reply(&mut self, cx: &mut Cx, quote: Option<Quote>) -> bool {
+        let edited = self.editing.take().map(|e| self.fill_composer(cx, e.draft)).is_some();
         if let Some(quote) = &quote {
             let title = roster_title_for_key(&self.roster_rows, &self.open_peer)
                 .unwrap_or_else(|| short_key(&self.open_peer));
@@ -399,7 +439,7 @@ impl App {
             self.ui.label(cx, ids!(reply_words)).set_text(cx, &i18n::shown_preview(&quote.text));
         }
         let show = quote.is_some();
-        let before = std::mem::replace(&mut self.reply_to, quote).is_some();
+        let before = std::mem::replace(&mut self.reply_to, quote).is_some() || edited;
         if show || before {
             self.ui.widget(cx, ids!(reply_bar)).set_visible(cx, show);
             self.ui.view(cx, ids!(chat_col)).redraw(cx);
@@ -427,6 +467,7 @@ impl App {
         chat_photo::forget_all();
         self.close_message_menu(cx);
         self.set_reply(cx, None);
+        self.history_of.clear();
         self.show_pinned(cx, None);
         self.chat_rows.clear();
         self.ui.button(cx, ids!(pinned_button)).set_text(cx, "");
@@ -452,6 +493,7 @@ impl App {
     pub(crate) fn leave_messages(&mut self, cx: &mut Cx) {
         self.close_message_menu(cx);
         self.set_reply(cx, None);
+        self.history_of.clear();
         self.show_pinned(cx, None);
         self.swipe = None;
         self.reveal = None;
@@ -460,20 +502,38 @@ impl App {
         self.chat_rows.clear();
     }
 
-    /// A tap on the quote in an answer goes to the message it quotes.
-    fn tap_quote(&mut self, cx: &mut Cx, at: DVec2) {
-        let Some(row) = self.row_at(cx, at).filter(|&r| !self.chat_rows[r].reply_to.is_empty()) else {
+    /// A tap on the quote in an answer goes to the message it quotes; one on an edited message
+    /// shows its earlier versions, or puts them away.
+    fn tap_message(&mut self, cx: &mut Cx, at: DVec2) {
+        let Some(row) = self.row_at(cx, at) else {
             return;
         };
-        let log = self.ui.view(cx, ids!(chat_log));
-        let hit = log.borrow_mut().is_some_and(|inner| {
+        if !self.chat_rows[row].reply_to.is_empty() && self.in_part(cx, row, ids!(quote), at) {
+            self.jump_to_message(cx, self.chat_rows[row].reply_to.clone());
+        } else if self.chat_rows[row].edited
+            && (self.in_part(cx, row, ids!(main), at) || self.in_part(cx, row, ids!(meta), at))
+        {
+            self.toggle_history(cx, row);
+        }
+    }
+
+    fn in_part(&self, cx: &mut Cx, row: usize, part: &[LiveId], at: DVec2) -> bool {
+        self.ui.view(cx, ids!(chat_log)).borrow_mut().is_some_and(|inner| {
             inner
                 .children
                 .get(child_of_row(&self.chat_rows, row))
-                .is_some_and(|(_, child)| child.view(cx, ids!(quote)).area().rect(cx).contains(at))
-        });
-        if hit {
-            self.jump_to_message(cx, self.chat_rows[row].reply_to.clone());
+                .is_some_and(|(_, child)| child.view(cx, part).area().rect(cx).contains(at))
+        })
+    }
+
+    fn toggle_history(&mut self, cx: &mut Cx, row: usize) {
+        let id = self.chat_rows[row].id.clone();
+        let place = if self.chat_log_near_bottom(cx) { None } else { self.chat_place(cx) };
+        self.history_of = if self.history_of == id { String::new() } else { id };
+        self.refresh_transcript(cx);
+        match place {
+            Some(place) => self.keep_place(cx, place),
+            None => self.pin_chat_bottom(cx),
         }
     }
 
@@ -538,6 +598,8 @@ mod tests {
             outgoing,
             my_reaction: String::new(),
             reply_to: String::new(),
+            edited: false,
+            failed: false,
             day_above,
             reactions_below,
         }
@@ -572,6 +634,9 @@ mod tests {
             their_reaction: String::new(),
             is_photo: false,
             at_ms: 0,
+            edited_ms: 0,
+            earlier: Vec::new(),
+            resend_id: String::new(),
         };
         let painted = [row("text", false, false, false)];
         let told = |lines: &[ChatLine]| {
@@ -593,6 +658,16 @@ mod tests {
         assert!(!offers(row("text", false, false, false)));
         assert!(!offers(row("deleted", true, false, false)));
         assert!(!offers(row("call_event", true, false, false)));
+    }
+
+    #[test]
+    fn only_our_own_text_that_got_through_can_be_edited() {
+        let offers = |r: Row| r.options(false).contains(&("edit", "edit"));
+        assert!(offers(row("text", true, false, false)));
+        assert!(!offers(row("text", false, false, false)));
+        assert!(!offers(row("voice", true, false, false)));
+        assert!(!offers(row("deleted", true, false, false)));
+        assert!(!offers(Row { failed: true, ..row("text", true, false, false) }));
     }
 
     #[test]

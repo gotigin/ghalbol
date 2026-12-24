@@ -440,7 +440,7 @@ fn already_deleted(ns: &str, conv_key: &str, message_id: &str) -> bool {
     })
 }
 
-/// The chat list must not keep showing a message that was deleted.
+/// The chat list must not keep showing a message that was deleted, or its old text.
 pub(crate) fn refresh_preview(ns: &str, conv_key: &str, public_key_hex: &str) {
     let last = match crate::dm_transcript_store::thread_view_limited(ns, &[conv_key.to_string()], None, Some(1)) {
         Ok(view) => view.lines.into_iter().next(),
@@ -622,7 +622,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
                 ),
             );
             changed = true;
-            if about.is_some_and(|a| a.kind == AboutKind::Delete) {
+            if about.is_some_and(|a| matches!(a.kind, AboutKind::Delete | AboutKind::Edit)) {
                 refresh_preview(ns, &conv_key, &sender_pk);
             }
         }
@@ -1244,6 +1244,30 @@ mod tests {
         apply_p2p_event_json(&message("m1", "secret one", 1000));
         let c = find_by_public_key(NS, PK_A).unwrap().unwrap();
         assert_eq!(c.last_message_preview.as_deref(), Some(crate::chat_about::DELETED_TEXT));
+        clear_p2p_handler_context();
+    }
+
+    #[test]
+    fn edited_message_is_not_unread_again_and_its_deletion_takes_every_version() {
+        const NS: &str = "test.about.edit";
+        let _store = isolated_store(NS);
+        let mut first = inbound_about("m1", "at noon", "", "", 1000);
+        first["about"] = Value::Null;
+        assert!(apply_p2p_event_json(&first));
+        assert!(apply_p2p_event_json(&inbound_about("e1", "at one", "edit", "m1", 2000)));
+        let c = find_by_public_key(NS, PK_A).unwrap().unwrap();
+        assert_eq!((c.unread_count, c.last_message_preview.as_deref()), (1, Some("at one")));
+
+        let keys = [PK_A.to_string()];
+        let view = || crate::dm_transcript_store::thread_view_limited(NS, &keys, None, None).unwrap().lines;
+        assert_eq!(view()[0].earlier[0].text, "at noon");
+
+        assert!(apply_p2p_event_json(&inbound_about("d1", "", "delete", "m1", 4000)));
+        // An edit that comes after the deletion.
+        assert!(apply_p2p_event_json(&inbound_about("e2", "at two", "edit", "m1", 3000)));
+        let raw = crate::dm_transcript_store::load_merged(NS, &keys, None).unwrap();
+        assert!(raw.iter().all(|l| l.text.is_empty()), "{raw:?}");
+        assert_eq!((view().len(), view()[0].earlier.len()), (1, 0));
         clear_p2p_handler_context();
     }
 

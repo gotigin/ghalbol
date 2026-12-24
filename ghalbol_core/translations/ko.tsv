@@ -398,6 +398,8 @@ day_yesterday	어제
 # ——— Options for a message ———
 reply	답장
 copy	복사
+edit	수정
+edited	수정됨
 pin	고정
 unpin	고정 해제
 delete_for_me	나에게서 삭제

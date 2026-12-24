@@ -1,8 +1,8 @@
-//! Messages about another message: replies, reactions, pins and deletion.
+//! Messages about another message: replies, reactions, edits, pins and deletion.
 //!
 //! Each one is a normal text message whose sealed part also names the message it is about, so it
 //! is encrypted, resent until it arrives and acknowledged like any text. Versions that do not
-//! know the extra field show a reply or a reaction as plain text and ignore the rest.
+//! know the extra field show a reply, a reaction or an edit as plain text and ignore the rest.
 //! `docs/GHALBOL_DM_MSG_V1.md` § Messages about a message.
 
 use std::collections::{HashMap, HashSet};
@@ -27,15 +27,18 @@ pub enum AboutKind {
     Reply,
     /// The text is the emoji; empty takes the reaction back.
     React,
+    /// The text is the new version of a text of the same sender; the earlier ones stay.
+    Edit,
     /// Removes a message of the same sender for both people.
     Delete,
     Pin,
     Unpin,
 }
 
-const KINDS: [(AboutKind, &str); 5] = [
+const KINDS: [(AboutKind, &str); 6] = [
     (AboutKind::Reply, "reply"),
     (AboutKind::React, "react"),
+    (AboutKind::Edit, "edit"),
     (AboutKind::Delete, "delete"),
     (AboutKind::Pin, "pin"),
     (AboutKind::Unpin, "unpin"),
@@ -112,10 +115,23 @@ pub struct Quote {
     pub outgoing: bool,
 }
 
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Version {
+    pub text: String,
+    pub at_ms: i64,
+}
+
 /// A message as the chat shows it, with everything that was said about it.
 #[derive(Clone, Debug)]
 pub(crate) struct ShownLine {
+    /// With the newest text, and with how far that text got.
     pub line: StoredChatLine,
+    /// Earlier versions, oldest first.
+    pub earlier: Vec<Version>,
+    /// When the text shown was written, 0 when it was never edited.
+    pub edited_ms: i64,
+    /// The row whose delivery is shown: the message itself or its last edit.
+    pub resend_id: String,
     pub reply_to: Option<Quote>,
     pub my_reaction: String,
     pub their_reaction: String,
@@ -137,9 +153,51 @@ fn quote(line: &StoredChatLine) -> Quote {
     Quote { id, text: short.replace('\n', " "), outgoing: line.outgoing }
 }
 
+pub(crate) fn is_text(line: &StoredChatLine) -> bool {
+    line.msg_kind.is_empty() || line.msg_kind == "text"
+}
+
+/// Put the newest of `edits` on their message and keep what it said before.
+fn with_edits(mut line: StoredChatLine, mut edits: Vec<StoredChatLine>) -> ShownLine {
+    if !is_text(&line) {
+        edits.clear();
+    }
+    let mut earlier = Vec::new();
+    let mut at_ms = line.created_at_ms.unwrap_or(0);
+    let mut edited_ms = 0;
+    let mut resend_id = line.message_id.clone().unwrap_or_default();
+    // Without the message itself its edits say nothing to the other side.
+    let lost = line.delivery == "failed";
+    // The sender's clock: a mailbox may hand them over in another order.
+    edits.sort_by_key(|e| e.created_at_ms);
+    for edit in edits {
+        let written = edit.created_at_ms.unwrap_or(0);
+        // The same text again is an edit that was resent.
+        if edit.text != line.text {
+            let text = std::mem::replace(&mut line.text, edit.text);
+            earlier.push(Version { text, at_ms });
+            (at_ms, edited_ms) = (written, written);
+        }
+        if line.outgoing && !lost {
+            line.delivery = edit.delivery;
+            resend_id = edit.message_id.unwrap_or_default();
+        }
+    }
+    ShownLine {
+        line,
+        earlier,
+        edited_ms,
+        resend_id,
+        reply_to: None,
+        my_reaction: String::new(),
+        their_reaction: String::new(),
+    }
+}
+
 /// Merge the rows of one chat, oldest first, into what is shown.
 pub(crate) fn shown(rows: Vec<StoredChatLine>) -> Shown {
     let mut reactions: HashMap<(String, bool), String> = HashMap::new();
+    let mut edits: HashMap<(String, bool), Vec<StoredChatLine>> = HashMap::new();
     let mut pinned_id: Option<String> = None;
     let mut messages = Vec::new();
     for row in rows {
@@ -147,6 +205,11 @@ pub(crate) fn shown(rows: Vec<StoredChatLine>) -> Shown {
             Some(a) if a.kind == AboutKind::React => {
                 if row.text.len() <= MAX_REACTION_BYTES {
                     reactions.insert((a.id.clone(), row.outgoing), row.text.trim().to_string());
+                }
+            }
+            Some(a) if a.kind == AboutKind::Edit => {
+                if !row.text.trim().is_empty() {
+                    edits.entry((a.id.clone(), row.outgoing)).or_default().push(row);
                 }
             }
             Some(a) if a.kind == AboutKind::Pin => pinned_id = Some(a.id.clone()),
@@ -160,14 +223,23 @@ pub(crate) fn shown(rows: Vec<StoredChatLine>) -> Shown {
             _ => messages.push(row),
         }
     }
+    // Only the edits of a message's own sender count.
+    let messages: Vec<ShownLine> = messages
+        .into_iter()
+        .map(|line| {
+            let key = (line.message_id.clone().unwrap_or_default(), line.outgoing);
+            with_edits(line, edits.remove(&key).unwrap_or_default())
+        })
+        .collect();
     let quotes: HashMap<String, Quote> = {
         let wanted: HashSet<&str> = messages
             .iter()
-            .filter_map(|m| m.about.as_ref().map(|a| a.id.as_str()))
+            .filter_map(|m| m.line.about.as_ref().map(|a| a.id.as_str()))
             .chain(pinned_id.as_deref())
             .collect();
         messages
             .iter()
+            .map(|m| &m.line)
             .filter_map(|m| m.message_id.as_ref().map(|id| (id, m)))
             .filter(|(id, _)| wanted.contains(id.as_str()))
             .map(|(id, m)| (id.clone(), quote(m)))
@@ -176,12 +248,14 @@ pub(crate) fn shown(rows: Vec<StoredChatLine>) -> Shown {
     let pinned = pinned_id.and_then(|id| {
         let gone = messages
             .iter()
+            .map(|m| &m.line)
             .any(|m| m.message_id.as_deref() == Some(id.as_str()) && m.msg_kind == DELETED);
         quotes.get(&id).filter(|_| !gone).cloned()
     });
     let lines = messages
         .into_iter()
-        .map(|line| {
+        .map(|mut shown| {
+            let line = &shown.line;
             let id = line.message_id.clone().unwrap_or_default();
             let mut reaction = |outgoing| {
                 reactions
@@ -189,12 +263,11 @@ pub(crate) fn shown(rows: Vec<StoredChatLine>) -> Shown {
                     .filter(|_| line.msg_kind != DELETED)
                     .unwrap_or_default()
             };
-            ShownLine {
-                my_reaction: reaction(true),
-                their_reaction: reaction(false),
-                reply_to: line.about.as_ref().and_then(|a| quotes.get(&a.id).cloned()),
-                line,
-            }
+            let (mine, theirs) = (reaction(true), reaction(false));
+            shown.reply_to = line.about.as_ref().and_then(|a| quotes.get(&a.id).cloned());
+            shown.my_reaction = mine;
+            shown.their_reaction = theirs;
+            shown
         })
         .collect();
     Shown { lines, pinned }
@@ -261,6 +334,62 @@ mod tests {
         ]);
         assert_eq!(all.lines[0].my_reaction, "");
         assert_eq!(all.pinned, None);
+    }
+
+    fn edit(id: &str, outgoing: bool, text: &str, of: &str, at: i64, delivery: &str) -> StoredChatLine {
+        let mut line = row(id, outgoing, text, Some((AboutKind::Edit, of)));
+        line.created_at_ms = Some(at);
+        line.delivery = delivery.into();
+        line
+    }
+
+    #[test]
+    fn newest_version_is_shown_and_the_earlier_ones_stay() {
+        let mut first = row("m1", true, "at noon", None);
+        first.created_at_ms = Some(10);
+        first.delivery = "read".into();
+        // The second edit arrived first.
+        let all = shown(vec![
+            first,
+            edit("e2", true, "at two", "m1", 30, "delivered"),
+            edit("e1", true, "at one", "m1", 20, "read"),
+            row("m2", false, "ok", Some((AboutKind::Reply, "m1"))),
+        ]);
+        assert_eq!(all.lines.len(), 2);
+        let m = &all.lines[0];
+        let version = |text: &str, at_ms| Version { text: text.into(), at_ms };
+        assert_eq!((m.line.text.as_str(), m.edited_ms), ("at two", 30));
+        assert_eq!(m.earlier, [version("at noon", 10), version("at one", 20)]);
+        // The tick tells how far the text that is shown got.
+        assert_eq!((m.line.delivery.as_str(), m.resend_id.as_str()), ("delivered", "e2"));
+        assert_eq!(all.lines[1].reply_to.as_ref().unwrap().text, "at two");
+    }
+
+    #[test]
+    fn an_edit_that_was_sent_again_is_one_version() {
+        let all = shown(vec![
+            row("m1", true, "a", None),
+            edit("e1", true, "b", "m1", 20, "failed"),
+            edit("e2", true, "b", "m1", 30, "sent"),
+        ]);
+        let m = &all.lines[0];
+        assert_eq!((m.earlier.len(), m.line.delivery.as_str(), m.resend_id.as_str()), (1, "sent", "e2"));
+    }
+
+    #[test]
+    fn nobody_edits_the_other_persons_message_or_a_voice_note() {
+        let mut voice = row("v1", false, "Voice", None);
+        voice.msg_kind = "voice".into();
+        let all = shown(vec![
+            row("m1", true, "mine", None),
+            voice,
+            edit("e1", false, "not mine", "m1", 20, "pending"),
+            edit("e2", false, "x", "v1", 20, "pending"),
+            edit("e3", true, " ", "m1", 30, "sent"),
+        ]);
+        let texts: Vec<&str> = all.lines.iter().map(|l| l.line.text.as_str()).collect();
+        assert_eq!(texts, ["mine", "Voice"]);
+        assert!(all.lines.iter().all(|l| l.earlier.is_empty()));
     }
 
     #[test]

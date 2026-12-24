@@ -376,6 +376,8 @@ day_yesterday	Eilen
 # ——— Options for a message ———
 reply	Vastaa
 copy	Kopioi
+edit	Muokkaa
+edited	Muokattu
 pin	Kiinnitä
 unpin	Irrota
 delete_for_me	Poista minulta
