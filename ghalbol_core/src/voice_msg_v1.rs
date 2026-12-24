@@ -94,7 +94,7 @@ impl VoiceInner {
     pub fn to_json_bytes(&self) -> Result<Vec<u8>, String> {
         self.validate()?;
         let bytes = serde_json::to_vec(self).map_err(|e| format!("voice inner json: {e}"))?;
-        if bytes.len() > VOICE_MAX_SEALED_INNER_BYTES {
+        if bytes.len() + crate::message_proof::MAX_JSON_BYTES > VOICE_MAX_SEALED_INNER_BYTES {
             return Err(format!(
                 "voice inner exceeds {VOICE_MAX_SEALED_INNER_BYTES} bytes"
             ));

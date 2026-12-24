@@ -11,6 +11,7 @@ use fs4::fs_std::FileExt;
 use serde_json::Value;
 use thiserror::Error;
 
+use crate::message_proof::Proof;
 use crate::chat_about::{About, AboutKind, DELETED, HIDDEN, Quote, Shown, ShownLine, erase, shown};
 use crate::app_paths::{chat_transcript_v1_path, storage_config_for_namespace};
 use crate::local_store::{self, Document};
@@ -224,6 +225,8 @@ pub struct StoredChatLine {
     pub played_ack_sent: bool,
     /// The message this one answers, reacts to, pins or deletes.
     pub about: Option<About>,
+    /// Signature of the sender over this message; none from versions before it existed.
+    pub proof: Option<Proof>,
     /// `"text"` (default), `"voice"`, `"attachment_offer"`, …
     pub msg_kind: String,
     pub duration_ms: Option<u32>,
@@ -263,6 +266,9 @@ impl StoredChatLine {
         }
         if let Some(about) = &self.about {
             m["about"] = about.to_json();
+        }
+        if let Some(proof) = &self.proof {
+            m["proof"] = proof.to_json();
         }
         let kind = self.msg_kind.trim();
         if !kind.is_empty() && kind != "text" {
@@ -348,6 +354,7 @@ impl StoredChatLine {
             read_ack_sent: obj.get("read_ack_sent").and_then(|v| v.as_bool()) == Some(true),
             played_ack_sent: obj.get("played_ack_sent").and_then(|v| v.as_bool()) == Some(true),
             about: obj.get("about").and_then(About::from_json),
+            proof: obj.get("proof").and_then(Proof::from_json),
             msg_kind,
             duration_ms: obj
                 .get("duration_ms")
@@ -1618,6 +1625,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            proof: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -1692,6 +1700,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            proof: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -1726,6 +1735,7 @@ mod tests {
             received_at_ms: Some(1000),
             read_ack_sent: false,
             played_ack_sent: false,
+            proof: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -1783,6 +1793,7 @@ mod tests {
                     received_at_ms: Some(1000 + i as i64),
                     read_ack_sent: false,
                     played_ack_sent: false,
+                    proof: None,
                     about: None,
                     msg_kind: "text".into(),
                     duration_ms: None,
@@ -1836,6 +1847,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            proof: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -1856,6 +1868,7 @@ mod tests {
             received_at_ms: Some(1500),
             read_ack_sent: false,
             played_ack_sent: false,
+            proof: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -1982,6 +1995,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                proof: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -2009,6 +2023,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                proof: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -2106,6 +2121,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                proof: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -2131,6 +2147,7 @@ mod tests {
                 received_at_ms: Some(20),
                 read_ack_sent: false,
                 played_ack_sent: false,
+                proof: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -2198,6 +2215,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            proof: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -2248,6 +2266,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                proof: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -2297,6 +2316,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            proof: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -2412,6 +2432,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                proof: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -2467,6 +2488,7 @@ mod tests {
                             received_at_ms: None,
                             read_ack_sent: false,
                             played_ack_sent: false,
+                            proof: None,
                             about: None,
                             msg_kind: "text".into(),
                             duration_ms: None,

@@ -263,12 +263,13 @@ impl DeliverySession {
         recipient_wire: &str,
         text: &str,
         about: Option<&crate::chat_about::About>,
+        written_at_ms: i64,
         ttl_secs: Option<u64>,
     ) -> Result<Value, String> {
         let op_nonce_hex = self.op_nonce_hex.as_deref().ok_or("missing op_nonce_hex")?;
         let op_nonce = parse_nonce32(op_nonce_hex)?;
         let created_at_ms = now_ms();
-        let envelope = build_text_envelope(ident, message_id, recipient_wire, text, about, created_at_ms)?;
+        let envelope = build_text_envelope(ident, message_id, recipient_wire, text, about, written_at_ms, created_at_ms)?;
         let recipient_norm = envelope
             .get("recipient_wire")
             .and_then(|v| v.as_str())
@@ -310,6 +311,7 @@ impl DeliverySession {
         recipient_wire: &str,
         duration_ms: u32,
         opus_blob: &[u8],
+        written_at_ms: i64,
         ttl_secs: Option<u64>,
     ) -> Result<Value, String> {
         let op_nonce_hex = self.op_nonce_hex.as_deref().ok_or("missing op_nonce_hex")?;
@@ -321,6 +323,7 @@ impl DeliverySession {
             recipient_wire,
             duration_ms,
             opus_blob,
+            written_at_ms,
             created_at_ms,
         )?;
         let recipient_norm = envelope
@@ -363,13 +366,14 @@ impl DeliverySession {
         message_id: &str,
         recipient_wire: &str,
         inner: &crate::attach_v1::AttachmentInner,
+        written_at_ms: i64,
         ttl_secs: Option<u64>,
     ) -> Result<Value, String> {
         let op_nonce_hex = self.op_nonce_hex.as_deref().ok_or("missing op_nonce_hex")?;
         let op_nonce = parse_nonce32(op_nonce_hex)?;
         let created_at_ms = now_ms();
         let envelope =
-            build_attachment_envelope(ident, message_id, recipient_wire, inner, created_at_ms)?;
+            build_attachment_envelope(ident, message_id, recipient_wire, inner, written_at_ms, created_at_ms)?;
         let recipient_norm = envelope
             .get("recipient_wire")
             .and_then(|v| v.as_str())
@@ -816,6 +820,7 @@ pub fn blocking_upload_text(
     text: &str,
     about: Option<crate::chat_about::About>,
     message_id: &str,
+    written_at_ms: i64,
     ttl_secs: Option<u64>,
 ) -> Result<Value, String> {
     let url = url.to_string();
@@ -833,7 +838,7 @@ pub fn blocking_upload_text(
         rt.block_on(async {
             let mut session = connect_and_auth(&ws_url, &ident, None).await?;
             session
-                .upload_text(&ident, &message_id, &recipient_wire, &text, about.as_ref(), ttl_secs)
+                .upload_text(&ident, &message_id, &recipient_wire, &text, about.as_ref(), written_at_ms, ttl_secs)
                 .await
         })
     })
@@ -845,6 +850,7 @@ pub fn blocking_upload_voice(
     duration_ms: u32,
     opus_blob: &[u8],
     message_id: &str,
+    written_at_ms: i64,
     ttl_secs: Option<u64>,
 ) -> Result<Value, String> {
     let url = url.to_string();
@@ -868,6 +874,7 @@ pub fn blocking_upload_voice(
                     &recipient_wire,
                     duration_ms,
                     &opus_blob,
+                    written_at_ms,
                     ttl_secs,
                 )
                 .await
@@ -880,6 +887,7 @@ pub fn blocking_upload_attachment(
     recipient_wire: &str,
     inner: &crate::attach_v1::AttachmentInner,
     message_id: &str,
+    written_at_ms: i64,
     ttl_secs: Option<u64>,
 ) -> Result<Value, String> {
     let url = url.to_string();
@@ -897,7 +905,7 @@ pub fn blocking_upload_attachment(
         rt.block_on(async {
             let mut session = connect_and_auth(&ws_url, &ident, None).await?;
             session
-                .upload_attachment(&ident, &message_id, &recipient_wire, &inner, ttl_secs)
+                .upload_attachment(&ident, &message_id, &recipient_wire, &inner, written_at_ms, ttl_secs)
                 .await
         })
     })
