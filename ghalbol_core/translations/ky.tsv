@@ -387,3 +387,6 @@ problem_body	Отчёт колдонмо кайсы жерде иштебей к
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol күйүк — билдирүү жана чалуу ала аласыз
+
+# ——— First start ———
+first_start_note	Колдонмо даярдалууда. Бул орноткондон же жаңырткандан кийин гана керек.

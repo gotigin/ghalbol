@@ -409,3 +409,6 @@ problem_body	Ka report ka ong haei ka app ka la bakla. Ym don jingthoh, kyrteng 
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ka trei — phi lah ban ioh jingthoh bad khot
+
+# ——— First start ———
+first_start_note	Dang pynkhreh ia ka app. Donkam ia kane tang hadien ba la install lane pynthymmai.

@@ -410,3 +410,6 @@ problem_body	The report says where the app failed. It holds no messages, names o
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol is on — you can receive messages and calls
+
+# ——— First start ———
+first_start_note	Getting the app ready. This is only needed after installing or updating.

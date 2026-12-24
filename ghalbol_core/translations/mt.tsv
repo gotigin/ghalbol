@@ -409,3 +409,6 @@ problem_body	Ir-rapport jgħid fejn l-app falliet. Ma fihx messaġġi, ismijiet 
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol mixgħul — tista' tirċievi messaġġi u telefonati
+
+# ——— First start ———
+first_start_note	L-app qed titħejja. Dan hu meħtieġ biss wara l-installazzjoni jew aġġornament.

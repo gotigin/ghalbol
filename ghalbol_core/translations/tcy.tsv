@@ -387,3 +387,6 @@ problem_body	ಆ್ಯಪ್ ಓಲು ತಪ್ಪಾಂಡ್ ಪಂದ್ ವ
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ನಡತೊಂದುಂಡು — ನಿಕ್ಲೆಗ್ ಸಂದೇಶೊಲು ಬೊಕ್ಕ ಕಾಲ್‌ಲು ಬರೊಲಿ
+
+# ——— First start ———
+first_start_note	ಆ್ಯಪ್ ತಯಾರಾವೊಂದುಂಡು. ಉಂದು ಇನ್‌ಸ್ಟಾಲ್ ಅತ್ತಂಡ ಅಪ್‌ಡೇಟ್ ಮಲ್ತಿ ಬೊಕ್ಕ ಮಾತ್ರ ಬೋಡಾಪುಂಡು.

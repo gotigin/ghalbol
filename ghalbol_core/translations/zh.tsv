@@ -409,3 +409,6 @@ problem_body	报告会说明应用在哪里出错，不含消息、姓名或密�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol 已开启 — 你可以接收消息和来电
+
+# ——— First start ———
+first_start_note	正在准备应用。只有在安装或更新后才需要。

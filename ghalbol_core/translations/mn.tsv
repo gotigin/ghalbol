@@ -387,3 +387,6 @@ problem_body	Тайлан нь апп хаана алдаа гаргасныг �
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol асаалттай — та мессеж, дуудлага хүлээн авах боломжтой
+
+# ——— First start ———
+first_start_note	Аппыг бэлтгэж байна. Энэ нь зөвхөн суулгасны эсвэл шинэчилсний дараа хэрэгтэй.

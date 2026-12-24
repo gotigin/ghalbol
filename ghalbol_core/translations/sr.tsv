@@ -409,3 +409,6 @@ problem_body	Извештај каже где је апликација отка
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol је укључен — можете да примате поруке и позиве
+
+# ——— First start ———
+first_start_note	Апликација се припрема. То је потребно само после инсталирања или ажурирања.

@@ -409,3 +409,6 @@ problem_body	रिपोर्ट बताती है कि ऐप कह�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol चालू है — आपको संदेश और कॉल मिल सकते हैं
+
+# ——— First start ———
+first_start_note	ऐप तैयार हो रहा है। यह केवल इंस्टॉल या अपडेट के बाद ज़रूरी होता है।

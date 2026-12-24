@@ -409,3 +409,6 @@ problem_body	Rahoton yana faɗin inda manhajar ta gaza. Babu saƙonni, sunaye ko
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol a kunne take — za ka iya karɓar saƙonni da kira
+
+# ——— First start ———
+first_start_note	Ana shirya manhajar. Ana bukatar wannan ne kawai bayan shigarwa ko sabuntawa.

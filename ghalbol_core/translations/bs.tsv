@@ -409,3 +409,6 @@ problem_body	Izvještaj kaže gdje je aplikacija zakazala. Ne sadrži poruke, im
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol je uključen — možete primati poruke i pozive
+
+# ——— First start ———
+first_start_note	Aplikacija se priprema. Ovo je potrebno samo nakon instalacije ili ažuriranja.

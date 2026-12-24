@@ -409,3 +409,6 @@ problem_body	යෙදුම අසාර්ථක වූ තැන වාර්
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ක්‍රියාත්මකයි — ඔබට පණිවිඩ සහ ඇමතුම් ලැබිය හැක
+
+# ——— First start ———
+first_start_note	යෙදුම සූදානම් වෙමින් පවතී. මෙය අවශ්‍ය වන්නේ ස්ථාපනය හෝ යාවත්කාලීන කිරීමෙන් පසුව පමණි.

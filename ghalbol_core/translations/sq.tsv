@@ -409,3 +409,6 @@ problem_body	Raporti tregon ku dështoi aplikacioni. Nuk përmban mesazhe, emra 
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol është i ndezur — mund të marrësh mesazhe dhe thirrje
+
+# ——— First start ———
+first_start_note	Aplikacioni po përgatitet. Kjo nevojitet vetëm pas instalimit ose përditësimit.

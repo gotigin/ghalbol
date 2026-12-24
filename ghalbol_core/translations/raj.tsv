@@ -409,3 +409,6 @@ problem_body	रिपोर्ट बतावै कै ऐप कठै ब�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol चालू है — थानै संदेसा अर कॉल मिल सकै
+
+# ——— First start ———
+first_start_note	ऐप त्यार हुय रैयो है। ओ सिरफ इंस्टॉल या अपडेट रै पछै जरूरी हुवै है।

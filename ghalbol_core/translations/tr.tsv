@@ -409,3 +409,6 @@ problem_body	Rapor, uygulamanın nerede hata verdiğini söyler. İçinde mesaj,
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol açık — mesaj ve arama alabilirsiniz
+
+# ——— First start ———
+first_start_note	Uygulama hazırlanıyor. Bu yalnızca yükleme veya güncelleme sonrasında gerekir.

@@ -387,3 +387,6 @@ problem_body	Ataskaita nurodo, kur programa sutriko. Joje nėra žinučių, vard
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol įjungta — galite gauti žinutes ir skambučius
+
+# ——— First start ———
+first_start_note	Programa ruošiama. To reikia tik po įdiegimo arba atnaujinimo.

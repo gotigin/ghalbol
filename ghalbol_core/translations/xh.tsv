@@ -409,3 +409,6 @@ problem_body	Ingxelo ichaza apho usetyenziso lusilele khona. Akukho miyalezo, ma
 
 # ——— Android: the notice of the background service ———
 notify_on	I-Ghal Bol ivuliwe — ungafumana imiyalezo neefowuni
+
+# ——— First start ———
+first_start_note	I-app iyalungiswa. Oku kufuneka kuphela emva kokufaka okanye ukuhlaziya.

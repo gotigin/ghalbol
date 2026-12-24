@@ -409,3 +409,6 @@ problem_body	レポートには、アプリのどこで問題が起きたかが�
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol は動作中です — メッセージと通話を受けられます
+
+# ——— First start ———
+first_start_note	アプリを準備しています。これが必要なのは、インストールまたはアップデートの後だけです。

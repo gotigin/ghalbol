@@ -409,3 +409,6 @@ problem_body	އެޕް ފޭލްވި ތަން ރިޕޯޓުން އެނގެއެވެ.
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ހުރީ ޖެހިފައި — މެސެޖާއި ކޯލު ލިބޭނެ
+
+# ——— First start ———
+first_start_note	އެޕް ތައްޔާރުކުރަނީ. މިކަން ބޭނުންވަނީ އިންސްޓޯލްކުރުމަށްފަހު ނުވަތަ އަޕްޑޭޓްކުރުމަށްފަހު އެކަންޏެވެ.
