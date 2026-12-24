@@ -30,17 +30,15 @@ const MIN_MEDIA_WIRE_LEN: usize = 9 + MEDIA_GCM_TAG_LEN + MIN_MEDIA_PLAINTEXT;
 /// session starts again, so the counter goes on from the clock instead of from 0 and no nonce comes
 /// twice. A millisecond leaves room for 4 million packets.
 pub fn first_counter() -> u64 {
-    use std::sync::atomic::{AtomicU64, Ordering};
-    static LAST: AtomicU64 = AtomicU64::new(0);
+    use std::sync::{Mutex, PoisonError};
+    static LAST: Mutex<u64> = Mutex::new(0);
     let now_ms = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_or(0, |d| d.as_millis() as u64);
     // Also ahead of every earlier sender if the clock was set back.
-    let next = |last: u64| (now_ms << 22).max(last + (1 << 32));
-    let last = LAST
-        .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |last| Some(next(last)))
-        .unwrap_or_default();
-    next(last)
+    let mut last = LAST.lock().unwrap_or_else(PoisonError::into_inner);
+    *last = (now_ms << 22).max(*last + (1 << 32));
+    *last
 }
 
 pub struct MediaCrypto {
