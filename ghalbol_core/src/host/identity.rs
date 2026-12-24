@@ -35,8 +35,14 @@ pub fn default_app_namespace() -> String {
         })
 }
 
+/// Ask for camera, microphone and notices, whatever is not allowed yet.
+#[cfg(target_os = "android")]
+pub fn ask_android_permissions() {
+    crate::incoming_call_android::ask_permissions();
+}
+
 /// Hand this process's Java VM and Activity to native audio, camera, and HTTPS.
-/// The Makepad app calls this once on Android. A second call is ignored.
+/// The Makepad app calls this when it starts, and again when it is opened anew in the same process.
 #[cfg(target_os = "android")]
 pub fn install_android_context(vm: *mut std::ffi::c_void, activity: *mut std::ffi::c_void) {
     use std::sync::atomic::{AtomicBool, Ordering};
@@ -44,6 +50,7 @@ pub fn install_android_context(vm: *mut std::ffi::c_void, activity: *mut std::ff
     if vm.is_null() || activity.is_null() {
         return;
     }
+    crate::android_app::set(vm, activity);
     if INSTALLED.swap(true, Ordering::SeqCst) {
         return;
     }
@@ -62,6 +69,9 @@ pub fn install_android_context(vm: *mut std::ffi::c_void, activity: *mut std::ff
         Ok(())
     });
     if let Ok(dir) = crate::incoming_call_android::android_files_dir() {
+        if let Err(e) = crate::flutter_upgrade::copy_old_data(std::path::Path::new(&dir)) {
+            crate::flow_log::warn("app", format!("data of the earlier version: {e}"));
+        }
         crate::app_paths::configure_android_data_directory(&dir);
     }
 }
@@ -307,6 +317,8 @@ pub fn delete_identity(app_namespace: &str, password: &str) -> Result<(), String
     unlock(app_namespace, password)?;
     crate::delete_stored_identity_v1(&cfg(app_namespace)).map_err(|e| e.to_string())?;
     super::drop_google_copy(app_namespace);
+    // Else the next start would bring the deleted identity back.
+    crate::flutter_upgrade::delete_old_identity(&cfg(app_namespace)).map_err(|e| e.to_string())?;
     crate::android_biometric::on_identity_removed(app_namespace);
     lock();
     Ok(())

@@ -179,6 +179,7 @@ fn an_account_comes_back_on_a_new_device() {
     keystore_is_lost(&data);
     host::open_copy(NS, CopySource::File(blocked_file), PASSWORD).unwrap();
     assert!(friend().is_blocked);
+    assert!(host::add_contact(NS, FRIEND, None).is_err());
 
     // Deleting the account takes the copy out of the Google backup.
     let data = new_device(&home);

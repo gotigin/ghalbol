@@ -36,12 +36,9 @@ remove	Eliminar
 share	Compartir invitación
 paste	Pegar enlace de invitación
 paste_body	Pega un enlace ghalbol:// o https://ghalbol.com/connect/.
-add	Añadir contacto por clave pública
-add_body	El invitado guarda la clave pública del anfitrión. El anfitrión no necesita la tuya antes.
 none	Aún no hay contactos
 blocked	Contactos bloqueados
-blocked_empty	No hay contactos bloqueados. Pega una clave pública abajo para bloquear a alguien de tu lista.
-blocked_help	Pega una clave pública abajo y toca Bloquear/desbloquear para desbloquear.
+blocked_empty	No hay contactos bloqueados.
 tap_to_resend	Toca para reenviar
 decline	Rechazar
 flip_camera	Girar cámara
@@ -125,34 +122,25 @@ release_to_send	{time} · suelta para enviar
 unmute	Activar sonido
 send_a_file	Enviar un archivo
 joining	Uniéndote…
-contacts_pane_body	Las personas con las que chateas. Añade por clave pública, cambia el nombre o elimina. El bloqueo solo se aplica en este dispositivo.
-nav_contacts	Contactos — añadir, renombrar o eliminar por clave pública
 nav_blocked	Contactos bloqueados — personas que bloqueaste en este dispositivo
 contacts_help_no_chat	Primero abre un chat para renombrar o eliminar ese contacto. Escribe un nombre nuevo en Nombre visible y toca Guardar para renombrarlo; deja el nombre vacío y toca Guardar para eliminarlo.
 contacts_help_open_chat	Chat abierto: {key}\nEscribe un nombre nuevo en Nombre visible → Guardar para renombrar.\nBorra el nombre y toca Guardar para eliminar.
 
 # ——— Invite ———
-invite_pane_body	Comparte tu invitación para que un invitado guarde tu clave pública y te llame. No necesitas la suya antes.
 show_qr_invitation	Mostrar invitación QR
 copy_invitation_link	Copiar enlace de invitación
 copy_public_key	Copiar clave pública
 join_someone	Unirse a alguien
-nav_paste_invite	Pegar enlace de invitación o URI ghalbol://
 nav_scan_invite	Escanear QR de invitación con la cámara
 nav_qr_picture	Unirse desde una imagen QR — PNG o JPEG
 your_qr_invitation	Tu invitación QR
-invite_qr_body	El QR contiene tu invitación https://ghalbol.com (clave pública y nombre visible). La otra persona toca Unirse y escanea este código, o pega el enlace.
 copy_link	Copiar enlace
 invitation_link	Enlace de invitación
-scan_body	Apunta la cámara a un QR de invitación de Ghal Bol (https://ghalbol.com/connect/… o ghalbol://). Vista previa abajo; el escaneo sigue hasta leer una invitación o hasta que toques Atrás.
 scan_again	Escanear de nuevo
 choose_qr_picture	Elegir una imagen QR
 pictures	Imágenes
 
 # ——— Settings ———
-your_identity	Tu identidad
-identity_blurb	El QR y los enlaces de invitación contienen la clave pública de tu identidad, no direcciones IP. Cuando alguien te añade, la app te encuentra mediante coordinación, la misma red Wi‑Fi o cuando te conectas con esa persona.
-identity_detail	Espacio de nombres: {namespace}\nIdentidad (compártela):\n{key}
 display_name_title	Nombre visible en las invitaciones
 display_name_help	Nombre opcional que ven los invitados al escanear tu QR. Se guarda en este dispositivo.
 your_name_optional	Tu nombre (opcional)
@@ -438,3 +426,6 @@ copy_file_found	Este es el archivo de tu cuenta. Escribe la contraseña que ten�
 copy_open	Abrir mi cuenta
 copy_use_file	Usar el archivo de mi cuenta
 copy_new_account	Empezar con una cuenta nueva
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol está activo: puedes recibir mensajes y llamadas

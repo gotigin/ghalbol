@@ -36,12 +36,9 @@ remove	削除
 share	招待を共有
 paste	招待リンクを貼り付け
 paste_body	ghalbol:// または https://ghalbol.com/connect/ のリンクを貼り付けてください。
-add	公開鍵で連絡先を追加
-add_body	ゲストがホストの公開鍵を保存します。ホストが先にあなたの公開鍵を持っている必要はありません。
 none	連絡先はまだありません
 blocked	ブロック中の連絡先
-blocked_empty	ブロック中の連絡先はありません。リスト内の相手をブロックするには、下に公開鍵を貼り付けてください。
-blocked_help	ブロックを解除するには、下に公開鍵を貼り付けて「ブロック切替」をタップしてください。
+blocked_empty	ブロック中の連絡先はありません。
 tap_to_resend	タップして再送信
 decline	拒否
 flip_camera	カメラ切替
@@ -125,34 +122,25 @@ release_to_send	{time} · 指を離すと送信
 unmute	ミュート解除
 send_a_file	ファイルを送信
 joining	参加しています…
-contacts_pane_body	チャットする相手です。公開鍵で追加したり、名前の変更や削除ができます。ブロックはこの端末内だけで有効です。
-nav_contacts	連絡先 — 公開鍵で追加、名前の変更、削除
 nav_blocked	ブロック中の連絡先 — この端末でブロックした相手
 contacts_help_no_chat	連絡先の名前を変更・削除するには、先にそのチャットを開いてください。「表示名」に新しい名前を入力して「保存」すると名前が変わります。名前を空にして「保存」すると削除されます。
 contacts_help_open_chat	開いているチャット：{key}\n「表示名」に新しい名前を入力 → 「保存」で名前を変更。\n名前を空にして「保存」で削除。
 
 # ——— Invite ———
-invite_pane_body	招待を共有すると、ゲストがあなたの公開鍵を保存して発信できます。先に相手の公開鍵を持っている必要はありません。
 show_qr_invitation	QR招待を表示
 copy_invitation_link	招待リンクをコピー
 copy_public_key	公開鍵をコピー
 join_someone	招待で参加
-nav_paste_invite	招待リンクまたは ghalbol:// アドレスを貼り付け
 nav_scan_invite	カメラで招待QRをスキャン
 nav_qr_picture	QR画像から参加 — PNG または JPEG
 your_qr_invitation	あなたのQR招待
-invite_qr_body	QRにはあなたの https://ghalbol.com 招待（公開鍵と表示名）が含まれています。相手は「参加」をタップしてこのコードをスキャンするか、リンクを貼り付けます。
 copy_link	リンクをコピー
 invitation_link	招待リンク
-scan_body	カメラを Ghal Bol の招待QR（https://ghalbol.com/connect/… または ghalbol://）に向けてください。下にライブ映像が表示されます。招待を読み取るか「戻る」を押すまでスキャンを続けます。
 scan_again	もう一度スキャン
 choose_qr_picture	QR画像を選択
 pictures	画像
 
 # ——— Settings ———
-your_identity	あなたのアイデンティティ
-identity_blurb	QRと招待リンクに含まれるのはアイデンティティの公開鍵で、IPアドレスではありません。誰かがあなたを追加すると、アプリは連携サーバー、同じ Wi‑Fi、またはあなたから相手への接続を通じてあなたを見つけます。
-identity_detail	名前空間：{namespace}\nアイデンティティ（これを共有）：\n{key}
 display_name_title	招待に表示する名前
 display_name_help	ゲストがあなたのQRをスキャンしたときに表示される名前（任意）。この端末に保存されます。
 your_name_optional	名前（任意）
@@ -438,3 +426,6 @@ copy_file_found	これはあなたのアカウントファイルです。保存�
 copy_open	アカウントを開く
 copy_use_file	アカウントファイルを使う
 copy_new_account	新しいアカウントで始める
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol は動作中です — メッセージと通話を受けられます

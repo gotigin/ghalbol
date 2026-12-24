@@ -28,6 +28,11 @@ pub(crate) struct WireDispatchCtx {
 }
 
 pub(crate) async fn dispatch_mux_payload(channel: u32, payload: &[u8], ctx: &WireDispatchCtx) {
+    // A session from before the block may still be open.
+    if ctx.session.is_blocked(&ctx.peer) {
+        native_log::debug("connect", format!("drop frame of blocked {}", ctx.peer));
+        return;
+    }
     match channel {
         CHANNEL_MSG => handle_channel0_frame(payload, ctx).await,
         CHANNEL_CALL_AUDIO => handle_call_media_payload(payload, ctx, false).await,

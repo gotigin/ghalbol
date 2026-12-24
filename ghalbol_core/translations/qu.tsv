@@ -36,12 +36,9 @@ remove	Qichuy
 share	Minkakuyta rakiy
 paste	Minkakuy t'inkita k'askachiy
 paste_body	Huk ghalbol:// utaq https://ghalbol.com/connect/ t'inkita k'askachiy.
-add	Kontaktota yapay rikuchisqa kichanawan
-add_body	Minkasqa runaqa wasiyuqpa rikuchisqa kichananta waqaychan. Wasiyuqqa manam qampata ñawpaqta munanchu.
 none	Manaraq kontaktokuna kanchu
 blocked	Hark'asqa kontaktokuna
-blocked_empty	Manam hark'asqa kontaktokuna kanchu. Uraypi rikuchisqa kichanata k'askachiy, listaykipi kaq runata hark'anaykipaq.
-blocked_help	Uraypi rikuchisqa kichanata k'askachiy, hinaspa Hark'ayta tikray ñit'iy kichanaykipaq.
+blocked_empty	Manam hark'asqa kontaktokuna kanchu.
 tap_to_resend	Ñit'iy wakmanta apachinaykipaq
 decline	Mana chaskiy
 flip_camera	Kamarata tikray
@@ -125,34 +122,25 @@ release_to_send	{time} · apachinaykipaq kacharipay
 unmute	Kunkata kutichiy
 send_a_file	Archivota apachiy
 joining	Yaykuchkan…
-contacts_pane_body	Rimanakuq runakunayki. Rikuchisqa kichanawan yapay, sutinta tikray utaq qichuy. Hark'ayqa kay antachallapim.
-nav_contacts	Kontaktokuna — rikuchisqa kichanawan yapay, sutinta tikray utaq qichuy
 nav_blocked	Hark'asqa kontaktokuna — kay antachapi hark'asqayki runakuna
 contacts_help_no_chat	Chay kontaktopa sutinta tikranaykipaq utaq qichunaykipaq ñawpaqta rimanakuyta kichay. Rikuchisqa suti nisqapi musuq sutita qillqay, hinaspa Waqaychay ñit'iy sutinta tikranaykipaq; sutita ch'usaqta saqiy, hinaspa Waqaychay ñit'iy qichunaykipaq.
 contacts_help_open_chat	Kichasqa rimanakuy: {key}\nRikuchisqa suti nisqapi musuq sutita qillqay → Waqaychay sutinta tikranaykipaq.\nSutita pichay, hinaspa Waqaychay qichunaykipaq.
 
 # ——— Invite ———
-invite_pane_body	Minkakuyniykita rakiy, minkasqa runa rikuchisqa kichanaykita waqaychaspa qamman waqyanampaq. Manam paypa kichananta ñawpaqta munankichu.
 show_qr_invitation	QR minkakuyta rikuchiy
 copy_invitation_link	Minkakuy t'inkita kopiay
 copy_public_key	Rikuchisqa kichanata kopiay
 join_someone	Pipas runawan t'inkikuy
-nav_paste_invite	Minkakuy t'inkita utaq ghalbol:// URI nisqata k'askachiy
 nav_scan_invite	Minkakuy QR nisqata kamarawan qhawapay
 nav_qr_picture	QR siq'imanta yaykuy — PNG utaq JPEG
 your_qr_invitation	QR minkakuyniyki
-invite_qr_body	QR nisqaqa https://ghalbol.com minkakuyniykitam apan (rikuchisqa kichana, rikuchisqa suti ima). Huk runa Yaykuy ñit'ispa kay kodigota qhawapan, utaq t'inkita k'askachin.
 copy_link	T'inkita kopiay
 invitation_link	Minkakuy t'inki
-scan_body	Kamarata Ghal Bol minkakuy QR nisqaman qhawachiy (https://ghalbol.com/connect/… utaq ghalbol://). Uraypi rikukun; minkakuy ñawinchakunankama utaq Kutiy ñit'inaykikama qhawapachkanqa.
 scan_again	Wakmanta qhawapay
 choose_qr_picture	QR siq'ita akllay
 pictures	Siq'ikuna
 
 # ——— Settings ———
-your_identity	Runa kayniyki
-identity_blurb	QR nisqakunapas minkakuy t'inkikunapas runa kayniykipa rikuchisqa kichanantam apanku — manam IP tiyanakunatachu. Pipas yapasuptinkiqa, app tarisunki kuskachaywan, kikin Wi‑Fi llikawan, utaq paykunawan t'inkikuptiyki.
-identity_detail	Suti suyu: {namespace}\nRuna kay (kayta rakiy):\n{key}
 display_name_title	Minkakuykunapi rikuchisqa suti
 display_name_help	QR nisqaykita qhawapaspa minkasqakuna rikunanku suti (munaspaqa). Kay antachapi waqaychakun.
 your_name_optional	Sutiyki (munaspaqa)
@@ -438,3 +426,6 @@ copy_file_found	Kayqa cuentaykipa willañiqinmi. Waqaychasqayki pacha pakasqa si
 copy_open	Cuentayta kichay
 copy_use_file	Cuentaypa willañiqinta llamk'achiy
 copy_new_account	Musuq cuentawan qallariy
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol kawsachkan — willakuykunata waqyaykunatapas chaskiyta atinki

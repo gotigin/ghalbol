@@ -105,6 +105,7 @@ pub async fn run_connect_node_with_std_io(
         let _ = discovery.register_contact(&p.identity_wire);
     }
     let mut announced = Vec::new();
+    let mut blocked = Vec::new();
     let discovery = Arc::new(std::sync::Mutex::new(discovery));
     let (mdns_tx, mut mdns_rx) = tokio::sync::mpsc::unbounded_channel::<LanDiscoveryEvent>();
     spawn_event_forwarder(Arc::downgrade(&discovery), mdns_tx);
@@ -177,6 +178,7 @@ pub async fn run_connect_node_with_std_io(
                     &session, &registry, &discovery, &mut listener, &mut announced,
                 )
                 .await;
+                close_blocked_sessions(&session, &registry, &mut blocked);
                 dial_lan_contacts(&worker, &discovery, &mut lan_dials);
                 // Here and not only when the app asks for the call's state: with the screen off
                 // nothing asks, and the microphone must still stop.
@@ -271,6 +273,22 @@ fn forget_lan_peer(registry: &PeerSessionRegistry, session: &SessionState, peer:
         registry.remove_session(peer);
     }
     session.set_peer_on_local_lan(peer, false);
+}
+
+/// Close the sessions of contacts that got blocked. `blocked`: those seen at the last look. They get
+/// one more round, so that the end of a call still goes out on the open session.
+pub(crate) fn close_blocked_sessions(
+    session: &SessionState,
+    registry: &PeerSessionRegistry,
+    blocked: &mut Vec<SessionPeer>,
+) {
+    let now: Vec<SessionPeer> =
+        registry.session_peers().into_iter().filter(|p| session.is_blocked(p)).collect();
+    for peer in now.iter().filter(|p| blocked.contains(p)) {
+        native_log::info("connect", format!("close session with blocked {peer}"));
+        registry.remove_session(peer);
+    }
+    *blocked = now;
 }
 
 /// Follow changes of the "Hide my address" switches, of the contacts and of the local network
@@ -397,6 +415,10 @@ fn run_connect_upkeep(
         };
         for item in pending {
             let caller = item.caller_identity_wire.clone();
+            // Not even an answer: to them it looks as if this device were offline.
+            if sess.is_blocked(&caller) {
+                continue;
+            }
             // Skip only when a live writer exists — a stale registry entry must not
             // block WAN bridge accept (cell↔Wi‑Fi calls).
             if super::peer_session::writer_open_for_peer(&reg.writers, &caller) {

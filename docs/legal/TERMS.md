@@ -14,7 +14,7 @@ Data deletion: [ghalbol.com/data-deletion](https://ghalbol.com/data-deletion)
 
 ## The product
 
-Ghal Bol is an encrypted 1:1 messenger. Chat history stays on devices. A delivery server holds temporary ciphertext it cannot read. Calls are designed to travel peer-to-peer or through an opaque coordination bridge. There is no phone-number account and no cloud chat archive operated by us. The free app uses Ghal Bol-operated coordination and delivery; a customer cloud plan is not required.
+Ghal Bol is an encrypted 1:1 messenger. Chat history stays on devices. A delivery server holds temporary ciphertext it cannot read. Calls are designed to travel peer-to-peer or through an opaque coordination bridge. There is no phone-number account and no cloud chat archive operated by us. The app is free and uses Ghal Bol-operated coordination and delivery.
 
 ## Licence
 
@@ -61,7 +61,7 @@ TO THE MAXIMUM EXTENT PERMITTED BY LAW, GHAL BOL IS PROVIDED **“AS IS”** AND
 
 ## Limitation of liability
 
-TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COMPANY IS NOT LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR LOST-PROFIT DAMAGES, OR FOR LOST MESSAGES OR DATA. TOTAL LIABILITY FOR A CLAIM RELATING TO GHAL BOL IS LIMITED TO THE GREATER OF (A) FEES YOU PAID US FOR A HOSTED SERVICE GIVING RISE TO THE CLAIM IN THE THREE MONTHS BEFORE THE CLAIM, OR (B) INR 5,000. The messenger itself is offered without a subscription fee.
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COMPANY IS NOT LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR LOST-PROFIT DAMAGES, OR FOR LOST MESSAGES OR DATA. TOTAL LIABILITY FOR A CLAIM RELATING TO GHAL BOL IS LIMITED TO INR 5,000. The messenger is offered free of charge.
 
 ## Governing law
 

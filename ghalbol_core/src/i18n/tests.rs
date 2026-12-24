@@ -235,7 +235,7 @@ fn the_first_letter_decides_where_a_message_starts() {
 
 #[test]
 fn right_to_left_text_starts_every_line_with_a_mark() {
-    let text = t("ar", "identity_detail");
+    let text = t("ar", "contacts_help_open_chat");
     assert!(text.lines().filter(|l| !l.trim().is_empty()).all(|l| l.starts_with(RLM)));
     assert!(t("ur", "settings").starts_with(RLM));
     assert!(!t("hi", "settings").starts_with(RLM));

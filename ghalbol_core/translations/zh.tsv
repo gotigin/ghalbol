@@ -36,12 +36,9 @@ remove	移除
 share	分享邀请
 paste	粘贴邀请链接
 paste_body	粘贴 ghalbol:// 或 https://ghalbol.com/connect/ 链接。
-add	通过公钥添加联系人
-add_body	访客保存邀请方的公钥。邀请方无需先拥有你的公钥。
 none	还没有联系人
 blocked	已屏蔽的联系人
-blocked_empty	没有已屏蔽的联系人。在下方粘贴公钥，即可屏蔽联系人列表中的人。
-blocked_help	在下方粘贴公钥，然后点按“切换屏蔽”即可取消屏蔽。
+blocked_empty	没有已屏蔽的联系人。
 tap_to_resend	点按重新发送
 decline	拒绝
 flip_camera	切换摄像头
@@ -125,34 +122,25 @@ release_to_send	{time} · 松开发送
 unmute	取消静音
 send_a_file	发送文件
 joining	正在加入…
-contacts_pane_body	与你聊天的人。可通过公钥添加、重命名或移除。屏蔽仅在此设备上生效。
-nav_contacts	联系人 — 通过公钥添加、重命名或移除
 nav_blocked	已屏蔽的联系人 — 你在此设备上屏蔽的人
 contacts_help_no_chat	请先打开聊天，才能重命名或移除该联系人。在“显示名称”中输入新名称后点按“保存”即可重命名；清空名称后点按“保存”即可移除。
 contacts_help_open_chat	已打开聊天：{key}\n在“显示名称”中输入新名称 → 点按“保存”即可重命名。\n清空名称后点按“保存”即可移除。
 
 # ——— Invite ———
-invite_pane_body	分享你的邀请，访客即可保存你的公钥并呼叫你。你无需先拥有对方的公钥。
 show_qr_invitation	显示二维码邀请
 copy_invitation_link	复制邀请链接
 copy_public_key	复制公钥
 join_someone	通过邀请加入
-nav_paste_invite	粘贴邀请链接或 ghalbol:// 地址
 nav_scan_invite	用摄像头扫描邀请二维码
 nav_qr_picture	通过二维码图片加入 — PNG 或 JPEG
 your_qr_invitation	你的二维码邀请
-invite_qr_body	二维码包含你的 https://ghalbol.com 邀请（公钥和显示名称）。对方点按“加入”并扫描此码，或粘贴链接即可。
 copy_link	复制链接
 invitation_link	邀请链接
-scan_body	将摄像头对准 Ghal Bol 邀请二维码（https://ghalbol.com/connect/… 或 ghalbol://）。下方显示实时画面；在读取到邀请或你点按“返回”之前会持续扫描。
 scan_again	重新扫描
 choose_qr_picture	选择二维码图片
 pictures	图片
 
 # ——— Settings ———
-your_identity	你的身份
-identity_blurb	二维码和邀请链接包含的是你的身份公钥，而不是 IP 地址。别人添加你之后，应用会通过协调服务器、同一 Wi‑Fi 或你主动连接对方来找到你。
-identity_detail	命名空间：{namespace}\n身份（分享这个）：\n{key}
 display_name_title	邀请中的显示名称
 display_name_help	访客扫描你的二维码时看到的名称，可不填。保存在此设备上。
 your_name_optional	你的名称（可选）
@@ -438,3 +426,6 @@ copy_file_found	这是你的账号文件。请输入保存它时使用的密码�
 copy_open	打开我的账号
 copy_use_file	使用我的账号文件
 copy_new_account	使用新账号开始
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol 已开启 — 你可以接收消息和来电

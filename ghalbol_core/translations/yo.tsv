@@ -36,12 +36,9 @@ remove	Yọ kúrò
 share	Pín ìfiwépè
 paste	Lẹ ìlujá ìfiwépè
 paste_body	Lẹ ìlujá ghalbol:// tàbí https://ghalbol.com/connect/.
-add	Ṣàfikún olùbásọ̀rọ̀ pẹ̀lú kọ́kọ́rọ́ gbangba
-add_body	Àlejò máa ń pa kọ́kọ́rọ́ gbangba ti olùgbàlejò mọ́. Olùgbàlejò kò nílò tìrẹ ní àkọ́kọ́.
 none	Kò sí olùbásọ̀rọ̀ síbẹ̀
 blocked	Olùbásọ̀rọ̀ tí a dènà
-blocked_empty	Kò sí olùbásọ̀rọ̀ tí a dènà. Lẹ kọ́kọ́rọ́ gbangba sí ìsàlẹ̀ láti dènà ẹnì kan tí ó ti wà nínú àkọsílẹ̀ rẹ.
-blocked_help	Lẹ kọ́kọ́rọ́ gbangba sí ìsàlẹ̀, lẹ́yìn náà tẹ Dènà/Ṣí ìdènà láti mú ìdènà kúrò.
+blocked_empty	Kò sí olùbásọ̀rọ̀ tí a dènà.
 tap_to_resend	Tẹ̀ láti fi ránṣẹ́ lẹ́ẹ̀kan sí i
 decline	Kọ̀
 flip_camera	Yí kámẹ́rà padà
@@ -125,34 +122,25 @@ release_to_send	{time} · fi sílẹ̀ láti fi ránṣẹ́
 unmute	Ṣí ohùn
 send_a_file	Fi fáìlì ránṣẹ́
 joining	Ó ń darapọ̀…
-contacts_pane_body	Àwọn ènìyàn tí o ń bá sọ̀rọ̀. Ṣàfikún pẹ̀lú kọ́kọ́rọ́ gbangba, yí orúkọ padà, tàbí yọ kúrò. Ìdènà wà lórí ẹ̀rọ yìí nìkan.
-nav_contacts	Olùbásọ̀rọ̀ — ṣàfikún, yí orúkọ padà, tàbí yọ kúrò pẹ̀lú kọ́kọ́rọ́ gbangba
 nav_blocked	Olùbásọ̀rọ̀ tí a dènà — àwọn ènìyàn tí o dènà lórí ẹ̀rọ yìí
 contacts_help_no_chat	Kọ́kọ́ ṣí ìjíròrò kan láti yí orúkọ olùbásọ̀rọ̀ náà padà tàbí yọ ọ́ kúrò. Tẹ orúkọ tuntun sí Orúkọ ìfihàn, lẹ́yìn náà Fi pamọ́ láti yí orúkọ padà; fi orúkọ sílẹ̀ ní òfo kí o sì Fi pamọ́ láti yọ ọ́ kúrò.
 contacts_help_open_chat	Ìjíròrò tí ó ṣí: {key}\nTẹ orúkọ tuntun sí Orúkọ ìfihàn → Fi pamọ́ láti yí orúkọ padà.\nPa orúkọ rẹ́ kí o sì Fi pamọ́ láti yọ ọ́ kúrò.
 
 # ——— Invite ———
-invite_pane_body	Pín ìfiwépè rẹ kí àlejò lè pa kọ́kọ́rọ́ gbangba rẹ mọ́ kí ó sì pè ọ́. O kò nílò tirẹ̀ ní àkọ́kọ́.
 show_qr_invitation	Fi ìfiwépè QR hàn
 copy_invitation_link	Da ìlujá ìfiwépè kọ
 copy_public_key	Da kọ́kọ́rọ́ gbangba kọ
 join_someone	Darapọ̀ mọ́ ẹnì kan
-nav_paste_invite	Lẹ ìlujá ìfiwépè tàbí URI ghalbol://
 nav_scan_invite	Ṣàyẹ̀wò QR ìfiwépè pẹ̀lú kámẹ́rà
 nav_qr_picture	Darapọ̀ láti inú àwòrán QR — PNG tàbí JPEG
 your_qr_invitation	Ìfiwépè QR rẹ
-invite_qr_body	QR náà gbé ìfiwépè https://ghalbol.com rẹ (kọ́kọ́rọ́ gbangba àti orúkọ ìfihàn). Ẹnì kejì yóò tẹ Darapọ̀ kí ó sì ṣàyẹ̀wò kóòdù yìí, tàbí lẹ ìlujá náà.
 copy_link	Da ìlujá kọ
 invitation_link	Ìlujá ìfiwépè
-scan_body	Dojú kámẹ́rà kọ QR ìfiwépè Ghal Bol (https://ghalbol.com/connect/… tàbí ghalbol://). Àwòrán ààyè wà nísàlẹ̀; àyẹ̀wò ń bá a lọ títí a ó fi ka ìfiwépè kan tàbí tí o bá Padà.
 scan_again	Ṣàyẹ̀wò lẹ́ẹ̀kan sí i
 choose_qr_picture	Yan àwòrán QR kan
 pictures	Àwọn àwòrán
 
 # ——— Settings ———
-your_identity	Ìdánimọ̀ rẹ
-identity_blurb	QR àti àwọn ìlujá ìfiwépè gbé kọ́kọ́rọ́ gbangba ìdánimọ̀ rẹ — kì í ṣe àdírẹ́sì IP. Lẹ́yìn tí ẹnì kan bá ṣàfikún rẹ, áàpù náà máa ń rí ọ nípasẹ̀ ìṣàkóso, Wi‑Fi kan náà, tàbí nígbà tí o bá sopọ̀ mọ́ wọn.
-identity_detail	Ààyè orúkọ: {namespace}\nÌdánimọ̀ (pín èyí):\n{key}
 display_name_title	Orúkọ ìfihàn lórí ìfiwépè
 display_name_help	Orúkọ àṣàyàn tí àwọn àlejò máa ń rí nígbà tí wọ́n bá ṣàyẹ̀wò QR rẹ. A fi pamọ́ sórí ẹ̀rọ yìí.
 your_name_optional	Orúkọ rẹ (àṣàyàn)
@@ -438,3 +426,6 @@ copy_file_found	Fáìlì àkáǹtì rẹ nìyí. Tẹ ọ̀rọ̀ ìgbaniwọlé
 copy_open	Ṣí àkáǹtì mi
 copy_use_file	Lo fáìlì àkáǹtì mi
 copy_new_account	Bẹ̀rẹ̀ pẹ̀lú àkáǹtì tuntun
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol wà ní títàn — o lè gba àtẹ̀jíṣẹ́ àti ìpè

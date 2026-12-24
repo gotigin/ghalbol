@@ -32,12 +32,9 @@ remove	हटावव
 share	नेवता भेजव
 paste	नेवता लिंक चिपकावव
 paste_body	ghalbol:// या https://ghalbol.com/connect/ लिंक चिपकावव।
-add	सार्वजनिक चाबी ले संपर्क जोड़व
-add_body	पहुना ह मेजबान के सार्वजनिक चाबी ला सहेजथे। मेजबान ला पहिली तुंहर चाबी के जरूरत नइ हे।
 none	अभी कोनो संपर्क नइ हे
 blocked	ब्लॉक करे संपर्क
-blocked_empty	कोनो संपर्क ब्लॉक नइ हे। तुंहर सूची के कोनो ला ब्लॉक करे बर खाल्हे ओकर सार्वजनिक चाबी चिपकावव।
-blocked_help	अनब्लॉक करे बर खाल्हे सार्वजनिक चाबी चिपकावव अउ «ब्लॉक बदलव» दबावव।
+blocked_empty	कोनो संपर्क ब्लॉक नइ हे।
 tap_to_resend	फेर भेजे बर दबावव
 decline	मना करव
 flip_camera	कैमरा पलटव
@@ -117,30 +114,21 @@ release_to_send	{time} · भेजे बर छोड़व
 unmute	म्यूट हटावव
 send_a_file	फाइल भेजव
 joining	जुड़त हे…
-contacts_pane_body	जेकर संग तुमन गोठियाथव। सार्वजनिक चाबी ले जोड़व, नाव बदलव या हटावव। ब्लॉक करना सिरिफ इही डिवाइस म लागू होथे।
-nav_contacts	संपर्क — सार्वजनिक चाबी ले जोड़व, नाव बदलव या हटावव
 nav_blocked	ब्लॉक करे संपर्क — जेमन ला तुमन ए डिवाइस म ब्लॉक करे हव
 contacts_help_no_chat	नाव बदले या संपर्क हटाए बर पहिली ओकर चैट खोलव। नाव बदले बर «देखाए के नाव» म नवा नाव लिखव अउ सहेजव; हटाए बर नाव खाली छोड़ के सहेजव।
 contacts_help_open_chat	खुले चैट: {key}\n«देखाए के नाव» म नवा नाव लिखव → नाव बदले बर सहेजव।\nहटाए बर नाव मिटा के सहेजव।
-invite_pane_body	अपन नेवता भेजव, ताकि पहुना तुंहर सार्वजनिक चाबी सहेज के तुंहर ले जुड़ सकय। तुमन ला पहिली ओकर चाबी के जरूरत नइ हे।
 show_qr_invitation	QR नेवता देखावव
 copy_invitation_link	नेवता लिंक कॉपी करव
 copy_public_key	सार्वजनिक चाबी कॉपी करव
 join_someone	कोनो ले जुड़व
-nav_paste_invite	नेवता लिंक या ghalbol:// पता चिपकावव
 nav_scan_invite	कैमरा ले नेवता QR स्कैन करव
 nav_qr_picture	QR फोटू ले जुड़व — PNG या JPEG
 your_qr_invitation	तुंहर QR नेवता
-invite_qr_body	QR म तुंहर https://ghalbol.com नेवता हे (सार्वजनिक चाबी अउ देखाए के नाव)। दूसर मनखे «जुड़व» दबा के ए कोड ला स्कैन करय, या लिंक चिपकावय।
 copy_link	लिंक कॉपी करव
 invitation_link	नेवता लिंक
-scan_body	कैमरा ला Ghal Bol नेवता QR (https://ghalbol.com/connect/… या ghalbol://) कोती करव। खाल्हे सीधा झलक हे; जब तक नेवता पढ़े नइ जाय या तुमन पाछू नइ जाव, स्कैन चलत रइही।
 scan_again	फेर स्कैन करव
 choose_qr_picture	QR फोटू चुनव
 pictures	फोटू
-your_identity	तुंहर पहचान
-identity_blurb	QR अउ नेवता लिंक म तुंहर पहचान के सार्वजनिक चाबी रहिथे — आईपी पता नइ। जब कोनो तुमन ला जोड़ लेथे, त ऐप तुमन ला कोऑर्डिनेशन सर्वर ले, एके Wi‑Fi म, या जब तुमन ओकर ले जुड़थव तब खोज लेथे।
-identity_detail	नेमस्पेस: {namespace}\nपहचान (एला बाँटव):\n{key}
 display_name_title	नेवता म देखाए के नाव
 display_name_help	मरजी के नाव, जऊन पहुना मन तुंहर QR स्कैन करे म देखहीं। इही डिवाइस म सहेजे रहिथे।
 your_name_optional	तुंहर नाव (मरजी ले)
@@ -416,3 +404,6 @@ copy_file_found	ए तुंहर खाता फाइल हे। वो �
 copy_open	मोर खाता खोलव
 copy_use_file	मोर खाता फाइल चलावव
 copy_new_account	नवा खाता ले सुरू करव
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू हे — तुमन संदेस अउ कॉल पा सकथव

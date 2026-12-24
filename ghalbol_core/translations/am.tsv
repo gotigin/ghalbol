@@ -36,12 +36,9 @@ remove	አስወግድ
 share	ግብዣ አጋራ
 paste	የግብዣ አገናኝ ለጥፍ
 paste_body	የghalbol:// ወይም የhttps://ghalbol.com/connect/ አገናኝ ይለጥፉ።
-add	እውቂያን በይፋዊ ቁልፍ አክል
-add_body	እንግዳው የአስተናጋጁን ይፋዊ ቁልፍ ያስቀምጣል። አስተናጋጁ መጀመሪያ የእርስዎን አያስፈልገውም።
 none	እስካሁን እውቂያ የለም
 blocked	የታገዱ እውቂያዎች
-blocked_empty	የታገደ እውቂያ የለም። በዝርዝርዎ ውስጥ ያለን ሰው ለማገድ ይፋዊ ቁልፉን ከታች ይለጥፉ።
-blocked_help	እገዳን ለማንሳት ይፋዊ ቁልፉን ከታች ይለጥፉና አግድ/እገዳ አንሳ የሚለውን ይንኩ።
+blocked_empty	የታገደ እውቂያ የለም።
 tap_to_resend	እንደገና ለመላክ ይንኩ
 decline	አትቀበል
 flip_camera	ካሜራ ቀይር
@@ -125,34 +122,25 @@ release_to_send	{time} · ለመላክ ይልቀቁ
 unmute	ድምፅ አብራ
 send_a_file	ፋይል ላክ
 joining	በመቀላቀል ላይ…
-contacts_pane_body	የሚወያዩዋቸው ሰዎች። በይፋዊ ቁልፍ ያክሉ፣ ስም ይቀይሩ ወይም ያስወግዱ። ማገድ የሚሠራው በዚህ መሣሪያ ላይ ብቻ ነው።
-nav_contacts	እውቂያዎች — በይፋዊ ቁልፍ አክል፣ ስም ቀይር ወይም አስወግድ
 nav_blocked	የታገዱ እውቂያዎች — በዚህ መሣሪያ ላይ ያገዷቸው ሰዎች
 contacts_help_no_chat	የዚያን እውቂያ ስም ለመቀየር ወይም ለማስወገድ መጀመሪያ ውይይቱን ይክፈቱ። በማሳያ ስም ውስጥ አዲስ ስም ይተይቡና ስም ለመቀየር አስቀምጥን ይንኩ፤ ለማስወገድ ስሙን ባዶ ትተው አስቀምጥን ይንኩ።
 contacts_help_open_chat	ክፍት ውይይት፦ {key}\nበማሳያ ስም ውስጥ አዲስ ስም ይተይቡ → ስም ለመቀየር አስቀምጥ።\nለማስወገድ ስሙን ያጥፉና አስቀምጥ።
 
 # ——— Invite ———
-invite_pane_body	እንግዳው ይፋዊ ቁልፍዎን አስቀምጦ እንዲደውልልዎ ግብዣዎን ያጋሩ። መጀመሪያ የእሱን አያስፈልግዎትም።
 show_qr_invitation	የQR ግብዣ አሳይ
 copy_invitation_link	የግብዣ አገናኝ ቅዳ
 copy_public_key	ይፋዊ ቁልፍ ቅዳ
 join_someone	ሰውን ተቀላቀል
-nav_paste_invite	የግብዣ አገናኝ ወይም የghalbol:// አድራሻ ለጥፍ
 nav_scan_invite	የግብዣ QR በካሜራ ቃኝ
 nav_qr_picture	ከQR ምስል ተቀላቀል — PNG ወይም JPEG
 your_qr_invitation	የእርስዎ የQR ግብዣ
-invite_qr_body	QR ኮዱ የhttps://ghalbol.com ግብዣዎን (ይፋዊ ቁልፍና የማሳያ ስም) ይይዛል። ሌላው ሰው ተቀላቀልን ነክቶ ይህን ኮድ ይቃኛል፣ ወይም አገናኙን ይለጥፋል።
 copy_link	አገናኝ ቅዳ
 invitation_link	የግብዣ አገናኝ
-scan_body	ካሜራውን ወደ Ghal Bol የግብዣ QR (https://ghalbol.com/connect/… ወይም ghalbol://) ያዙሩ። ቀጥታ ቅድመ እይታ ከታች ነው፤ ግብዣ እስኪነበብ ወይም ተመለስ እስኪሉ ድረስ መቃኘቱ ይቀጥላል።
 scan_again	እንደገና ቃኝ
 choose_qr_picture	የQR ምስል ይምረጡ
 pictures	ምስሎች
 
 # ——— Settings ———
-your_identity	የእርስዎ ማንነት
-identity_blurb	QR እና የግብዣ አገናኞች የማንነትዎን ይፋዊ ቁልፍ ይይዛሉ — የአይፒ አድራሻ አይደለም። አንድ ሰው ካከለዎት በኋላ መተግበሪያው በማስተባበሪያ፣ በተመሳሳይ Wi‑Fi፣ ወይም እርስዎ ሲገናኙት ያገኝዎታል።
-identity_detail	የስም ቦታ፦ {namespace}\nማንነት (ይህን ያጋሩ)፦\n{key}
 display_name_title	በግብዣዎች ላይ የሚታይ ስም
 display_name_help	እንግዶች QRዎን ሲቃኙ የሚያዩት አማራጭ ስም። በዚህ መሣሪያ ላይ ይቀመጣል።
 your_name_optional	ስምዎ (አማራጭ)
@@ -438,3 +426,6 @@ copy_file_found	ይህ የመለያ ፋይልዎ ነው። ሲያስቀምጡት
 copy_open	መለያዬን ክፈት
 copy_use_file	የመለያ ፋይሌን ተጠቀም
 copy_new_account	በአዲስ መለያ ጀምር
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol በርቷል — መልዕክቶችን እና ጥሪዎችን መቀበል ይችላሉ

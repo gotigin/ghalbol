@@ -65,6 +65,24 @@ pub(crate) fn roster_matches(row: &RosterEntry, search: &str) -> bool {
         || row.preview.to_lowercase().contains(&q)
 }
 
+/// The contact meant by a typed name, the start of a name, or a key. Blocked contacts come first,
+/// because the page this is for lists them.
+pub(crate) fn contact_to_block<'a>(roster: &'a [RosterEntry], typed: &str) -> Option<&'a RosterEntry> {
+    let typed = typed.trim().to_lowercase();
+    if typed.is_empty() {
+        return None;
+    }
+    let find = |blocked: bool, matches: &dyn Fn(&str) -> bool| {
+        roster.iter().find(|r| {
+            r.is_blocked == blocked
+                && (matches(&r.title.to_lowercase()) || matches(&r.public_key_hex.to_lowercase()))
+        })
+    };
+    find(true, &|name| name == typed)
+        .or_else(|| find(true, &|name| name.starts_with(&typed)))
+        .or_else(|| find(false, &|name| name == typed))
+}
+
 /// Identity wires compare case-insensitively in roster + open-room state.
 pub(crate) fn peer_public_key_eq(a: &str, b: &str) -> bool {
     a.trim().eq_ignore_ascii_case(b.trim())
@@ -643,6 +661,29 @@ mod bubble_tests {
     fn call_avatar_initial_skips_hex_short_keys() {
         assert_eq!(super::call_avatar_initial("0279be66…1798"), "#");
         assert_eq!(super::call_avatar_initial("Alice"), "A");
+    }
+
+    #[test]
+    fn contact_to_block_goes_by_name() {
+        use ghalbol_core::host::RosterEntry;
+        let row = |title: &str, key: &str, is_blocked| RosterEntry {
+            title: title.into(),
+            public_key_hex: key.into(),
+            preview: String::new(),
+            unread: 0,
+            availability: String::new(),
+            is_known: true,
+            is_blocked,
+            hide_address: false,
+        };
+        let roster = [row("Asha", "02aa", false), row("Asha", "02bb", true), row("Ravi", "02cc", false)];
+        let key = |typed: &str| super::contact_to_block(&roster, typed).map(|r| r.public_key_hex.clone());
+        assert_eq!(key(" asha ").as_deref(), Some("02bb"));
+        assert_eq!(key("As").as_deref(), Some("02bb"));
+        assert_eq!(key("Ravi").as_deref(), Some("02cc"));
+        assert_eq!(key("Ra"), None, "blocking someone needs the whole name");
+        assert_eq!(key("02CC").as_deref(), Some("02cc"));
+        assert_eq!(key(""), None);
     }
 
     #[test]

@@ -149,8 +149,14 @@ if grep -qF 'mSurfaceCoverOverlay.setVisibility(View.GONE);' "$JAVA" \
   echo "  armed cover VISIBLE on create (best-effort)"
 fi
 
-# Our own Java classes: biometric helper, boot receiver, backup agent
-for j in GhalbolBiometricHelper.java GhalbolBootReceiver.java GhalbolBackupAgent.java; do
+# InputDevice.isEnabled came with Android 8.1; on 8.0 (our oldest) the app stopped at launch.
+if grep -qE '^ *&& device\.isEnabled\(\)$' "$JAVA"; then
+  sed -i -E 's/^( *&& )device\.isEnabled\(\)$/\1(Build.VERSION.SDK_INT < 27 || device.isEnabled())/' "$JAVA"
+  echo "  Android 8.0: keyboard check without isEnabled"
+fi
+
+# Our own Java classes: biometric helper, boot receiver, call page, background service, backup agent
+for j in GhalbolBiometricHelper.java GhalbolBootReceiver.java GhalbolCallActivity.java GhalbolOnlineService.java GhalbolBackupAgent.java; do
   if [[ -f "$PATCHES/$j" ]]; then
     cp "$PATCHES/$j" "$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/$j"
     echo "  copied $j"
@@ -160,6 +166,35 @@ for j in GhalbolBiometricHelper.java GhalbolBootReceiver.java GhalbolBackupAgent
     echo "  registered $j"
   fi
 done
+
+# Google Play takes only apps that target Android 16 (API 36) since 2026-08-31.
+SDK_RS="$MAKEPAD_ROOT/tools/cargo_makepad/src/android/sdk.rs"
+if grep -qE '^    target_sdk_version: 35,$' "$SDK_RS"; then
+  sed -i -E 's/^    target_sdk_version: 35,$/    target_sdk_version: 36,/' "$SDK_RS"
+  echo "  target API 36"
+elif ! grep -qE '^    target_sdk_version: 36,$' "$SDK_RS"; then
+  echo "  warn: target API line missing in sdk.rs" >&2
+fi
+# Compile with Android 14's android.jar: the first that knows the service type `remoteMessaging`
+# (AndroidManifest.xml.template). build_android_app.sh fetches it.
+if grep -qF '    platform: "android-33-ext4",' "$SDK_RS"; then
+  sed -i -e 's|^    platform: "android-33-ext4",$|    platform: "android-34",|' \
+    -e 's|platform-33-ext4_r01\.zip|platform-34-ext7_r03.zip|' "$SDK_RS"
+  echo "  compile SDK 34"
+fi
+
+# jarsigner gets the passwords of the signing key through its environment: arguments of a program
+# can be read by every other program on the computer.
+if grep -qE '^ +"-storepass",$' "$COMPILE_RS"; then
+  sed -i -E '/^fn sign_aab\(/,/^}/{
+    s|^( +)"-storepass",$|\1"-storepass:env",|
+    s|^( +)&opts\.storepass,$|\1"SIGN_STOREPASS",|
+    s|^( +)"-keypass",$|\1"-keypass:env",|
+    s|^( +)&opts\.keypass,$|\1"SIGN_KEYPASS",|
+    s|^( +)&\[\("JAVA_HOME", java_home\.to_str\(\)\.unwrap\(\)\)\],$|\1\&[("JAVA_HOME", java_home.to_str().unwrap()), ("SIGN_STOREPASS", \&opts.storepass), ("SIGN_KEYPASS", \&opts.keypass)],|
+  }' "$COMPILE_RS"
+  echo "  signing passwords stay off the command line"
+fi
 
 # leaveSecretField: one half in MakepadSurface (its fields are private), one in the activity
 if ! grep -qF 'leaveSecretField' "$JAVA"; then

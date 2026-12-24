@@ -169,7 +169,7 @@ See [`docs/GHALBOL_BRAND.md`](docs/GHALBOL_BRAND.md) for brand doctrine and nami
 
 The code is licensed under either [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your choice.
 The licences of everything the app is built from are in
-`apps/ghalbol/resources/licences/third-party.txt`, written by `scripts/third_party_licences.py`.
+`apps/ghalbol/resources/licences/third-party.txt`, written by `cargo run -p third-party-licences`.
 
 ---
 

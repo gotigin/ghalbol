@@ -36,12 +36,9 @@ remove	Sil
 share	Dəvəti paylaş
 paste	Dəvət linkini yapışdır
 paste_body	ghalbol:// və ya https://ghalbol.com/connect/ linkini yapışdırın.
-add	Açıq açarla kontakt əlavə et
-add_body	Qonaq ev sahibinin açıq açarını saxlayır. Ev sahibinə əvvəlcə sizin açarınız lazım deyil.
 none	Hələ kontakt yoxdur
 blocked	Bloklanmış kontaktlar
-blocked_empty	Bloklanmış kontakt yoxdur. Siyahınızdakı birini bloklamaq üçün aşağıya onun açıq açarını yapışdırın.
-blocked_help	Bloku açmaq üçün aşağıya açıq açarı yapışdırın və Bloku dəyiş düyməsinə toxunun.
+blocked_empty	Bloklanmış kontakt yoxdur.
 tap_to_resend	Yenidən göndərmək üçün toxunun
 decline	İmtina et
 flip_camera	Kameranı çevir
@@ -125,34 +122,25 @@ release_to_send	{time} · göndərmək üçün buraxın
 unmute	Səsi aç
 send_a_file	Fayl göndər
 joining	Qoşulur…
-contacts_pane_body	Söhbət etdiyiniz şəxslər. Açıq açarla əlavə edin, adını dəyişin və ya silin. Bloklama yalnız bu cihazda keçərlidir.
-nav_contacts	Kontaktlar — açıq açarla əlavə et, adını dəyiş və ya sil
 nav_blocked	Bloklanmış kontaktlar — bu cihazda blokladığınız şəxslər
 contacts_help_no_chat	Kontaktın adını dəyişmək və ya onu silmək üçün əvvəlcə onunla söhbəti açın. Ad dəyişmək üçün Görünən ad sahəsinə yeni ad yazıb Saxla düyməsinə toxunun; silmək üçün adı boş qoyub Saxla düyməsinə toxunun.
 contacts_help_open_chat	Açıq söhbət: {key}\nAd dəyişmək üçün Görünən ad sahəsinə yeni ad yazın → Saxla.\nSilmək üçün adı təmizləyin və Saxla düyməsinə toxunun.
 
 # ——— Invite ———
-invite_pane_body	Dəvətinizi paylaşın ki, qonaq açıq açarınızı saxlayıb sizə zəng edə bilsin. Əvvəlcə onun açarı sizə lazım deyil.
 show_qr_invitation	QR dəvəti göstər
 copy_invitation_link	Dəvət linkini kopyala
 copy_public_key	Açıq açarı kopyala
 join_someone	Kiməsə qoşul
-nav_paste_invite	Dəvət linkini və ya ghalbol:// URI yapışdır
 nav_scan_invite	Dəvət QR kodunu kamera ilə skan et
 nav_qr_picture	QR şəklindən qoşul — PNG və ya JPEG
 your_qr_invitation	QR dəvətiniz
-invite_qr_body	QR kodda https://ghalbol.com dəvətiniz (açıq açar və görünən ad) var. Digər şəxs Qoşul düyməsinə toxunub bu kodu skan edir və ya linki yapışdırır.
 copy_link	Linki kopyala
 invitation_link	Dəvət linki
-scan_body	Kameranı Ghal Bol dəvət QR koduna (https://ghalbol.com/connect/… və ya ghalbol://) tutun. Canlı görüntü aşağıdadır; dəvət oxunana və ya Geri basana qədər skan davam edir.
 scan_again	Yenidən skan et
 choose_qr_picture	QR şəkli seçin
 pictures	Şəkillər
 
 # ——— Settings ———
-your_identity	Şəxsiyyətiniz
-identity_blurb	QR və dəvət linkləri IP ünvanlarını deyil, şəxsiyyətinizin açıq açarını ehtiva edir. Kimsə sizi əlavə etdikdən sonra tətbiq sizi koordinasiya serveri, eyni Wi‑Fi şəbəkəsi vasitəsilə və ya siz ona qoşulduqda tapır.
-identity_detail	Ad sahəsi: {namespace}\nŞəxsiyyət (bunu paylaşın):\n{key}
 display_name_title	Dəvətlərdə görünən ad
 display_name_help	QR kodunuzu skan edən qonaqların görəcəyi istəyə bağlı ad. Bu cihazda saxlanılır.
 your_name_optional	Adınız (istəyə bağlı)
@@ -438,3 +426,6 @@ copy_file_found	Bu, hesab faylınızdır. Onu saxlayanda olan parolunuzu daxil e
 copy_open	Hesabımı aç
 copy_use_file	Hesab faylımı istifadə et
 copy_new_account	Yeni hesabla başla
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol açıqdır — mesaj və zəng ala bilərsiniz

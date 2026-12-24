@@ -635,6 +635,28 @@ pub(crate) fn chats_stamp(app_namespace: &str) -> Option<(std::time::SystemTime,
     Some((meta.modified().ok()?, meta.len()))
 }
 
+/// Whether every message of the unencrypted file `old` is in the store.
+pub(crate) fn has_all_of(app_namespace: &str, old: &Path) -> Result<bool, TranscriptStoreError> {
+    if !plain_is_readable(old)? {
+        return Ok(false);
+    }
+    let old = read_plain_root(old)?;
+    let (_guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
+    let now = read_root_unlocked(&path)?;
+    let ids = |root: &Value| -> HashSet<String> {
+        let threads = root.get(app_namespace).and_then(Value::as_object);
+        threads
+            .into_iter()
+            .flat_map(|t| t.values())
+            .filter_map(Value::as_array)
+            .flatten()
+            .filter_map(StoredChatLine::from_json)
+            .map(|line| line.message_id.unwrap_or(line.local_id))
+            .collect()
+    };
+    Ok(ids(&old).is_subset(&ids(&now)))
+}
+
 fn delivery_rank(delivery: &str) -> i32 {
     match delivery {
         "pending" => 0,

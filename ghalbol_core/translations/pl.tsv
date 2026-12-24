@@ -36,12 +36,9 @@ remove	Usuń
 share	Udostępnij zaproszenie
 paste	Wklej link z zaproszeniem
 paste_body	Wklej link ghalbol:// lub https://ghalbol.com/connect/.
-add	Dodaj kontakt po kluczu publicznym
-add_body	Gość zapisuje klucz publiczny gospodarza. Gospodarz nie musi najpierw znać Twojego.
 none	Brak kontaktów
 blocked	Zablokowane kontakty
-blocked_empty	Brak zablokowanych kontaktów. Wklej poniżej klucz publiczny, aby zablokować kogoś z Twojej listy.
-blocked_help	Wklej poniżej klucz publiczny i dotknij Przełącz blokadę, aby odblokować.
+blocked_empty	Brak zablokowanych kontaktów.
 tap_to_resend	Dotknij, aby wysłać ponownie
 decline	Odrzuć
 flip_camera	Przełącz kamerę
@@ -125,34 +122,25 @@ release_to_send	{time} · puść, aby wysłać
 unmute	Wyłącz wyciszenie
 send_a_file	Wyślij plik
 joining	Dołączanie…
-contacts_pane_body	Osoby, z którymi czatujesz. Dodawaj po kluczu publicznym, zmieniaj nazwy lub usuwaj. Blokada działa tylko na tym urządzeniu.
-nav_contacts	Kontakty — dodawaj, zmieniaj nazwy lub usuwaj po kluczu publicznym
 nav_blocked	Zablokowane kontakty — osoby zablokowane na tym urządzeniu
 contacts_help_no_chat	Najpierw otwórz czat, aby zmienić nazwę kontaktu lub go usunąć. Wpisz nową nazwę w polu Nazwa wyświetlana i Zapisz, aby zmienić nazwę; zostaw pole puste i Zapisz, aby usunąć.
 contacts_help_open_chat	Otwarty czat: {key}\nWpisz nową nazwę w polu Nazwa wyświetlana → Zapisz, aby zmienić nazwę.\nWyczyść nazwę i Zapisz, aby usunąć.
 
 # ——— Invite ———
-invite_pane_body	Udostępnij zaproszenie, aby gość mógł zapisać Twój klucz publiczny i zadzwonić. Nie potrzebujesz najpierw jego klucza.
 show_qr_invitation	Pokaż zaproszenie QR
 copy_invitation_link	Kopiuj link z zaproszeniem
 copy_public_key	Kopiuj klucz publiczny
 join_someone	Dołącz do kogoś
-nav_paste_invite	Wklej link z zaproszeniem lub URI ghalbol://
 nav_scan_invite	Zeskanuj kod QR zaproszenia aparatem
 nav_qr_picture	Dołącz z obrazu QR — PNG lub JPEG
 your_qr_invitation	Twoje zaproszenie QR
-invite_qr_body	Kod QR zawiera Twoje zaproszenie https://ghalbol.com (klucz publiczny i nazwę wyświetlaną). Druga osoba dotyka Dołącz i skanuje ten kod albo wkleja link.
 copy_link	Kopiuj link
 invitation_link	Link z zaproszeniem
-scan_body	Skieruj aparat na kod QR zaproszenia Ghal Bol (https://ghalbol.com/connect/… lub ghalbol://). Podgląd na żywo jest poniżej; skanowanie trwa, dopóki zaproszenie nie zostanie odczytane albo nie wybierzesz Wstecz.
 scan_again	Skanuj ponownie
 choose_qr_picture	Wybierz obraz z kodem QR
 pictures	Obrazy
 
 # ——— Settings ———
-your_identity	Twoja tożsamość
-identity_blurb	Kody QR i linki z zaproszeniem zawierają klucz publiczny Twojej tożsamości — nie adresy IP. Gdy ktoś Cię doda, aplikacja znajdzie Cię przez serwer koordynacji, tę samą sieć Wi‑Fi lub gdy połączysz się z tą osobą.
-identity_detail	Przestrzeń nazw: {namespace}\nTożsamość (udostępnij ją):\n{key}
 display_name_title	Nazwa wyświetlana w zaproszeniach
 display_name_help	Opcjonalna nazwa, którą goście widzą po zeskanowaniu Twojego kodu QR. Zapisywana na tym urządzeniu.
 your_name_optional	Twoja nazwa (opcjonalnie)
@@ -438,3 +426,6 @@ copy_file_found	To jest plik Twojego konta. Wpisz hasło, które było ustawione
 copy_open	Otwórz moje konto
 copy_use_file	Użyj pliku mojego konta
 copy_new_account	Zacznij z nowym kontem
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol działa — możesz odbierać wiadomości i połączenia

@@ -22,6 +22,7 @@ pub(crate) fn after_unlock(app_namespace: &str) {
     let cfg = app_paths::storage_config_for_namespace(app_namespace);
     local_media::remove_open_copies_in(&cfg);
     seal_documents(app_namespace, &cfg);
+    crate::flutter_upgrade::remove_old_data(app_namespace, &cfg);
     let spawned = std::thread::Builder::new()
         .name("seal-media".into())
         .spawn(move || seal_media(&cfg, &key));
@@ -49,9 +50,13 @@ fn seal_documents(app_namespace: &str, cfg: &StorageConfig) {
             .map(|_| ())
             .map_err(|e| e.to_string()),
     );
+    let own_public_key = crate::session_runtime::unlocked_identity_clone()
+        .ok()
+        .map(|identity| identity.public_key_hex());
     report(
         "preferences",
-        crate::preferences_v1::seal_private_preferences(cfg).map_err(|e| e.to_string()),
+        crate::preferences_v1::seal_private_preferences(cfg, own_public_key.as_deref())
+            .map_err(|e| e.to_string()),
     );
     let Some(old) = app_paths::abandoned_ui_data_dir(cfg) else {
         return;

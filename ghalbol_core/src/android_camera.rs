@@ -351,7 +351,7 @@ pub(crate) fn display_rotation_degrees() -> Option<i32> {
     use jni::objects::{JObject, JValue};
     use jni::{JavaVM, jni_sig, jni_str};
 
-    let ctx = ndk_context::android_context();
+    let ctx = crate::android_app::current();
     let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
     vm.attach_current_thread(|env| -> jni::errors::Result<i32> {
         let context = unsafe { JObject::from_raw(env, ctx.context() as jni::sys::jobject) };

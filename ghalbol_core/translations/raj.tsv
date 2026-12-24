@@ -36,12 +36,9 @@ remove	हटाओ
 share	न्यूतो साझा करो
 paste	न्यूता रो लिंक चिपकाओ
 paste_body	ghalbol:// या https://ghalbol.com/connect/ वाळो लिंक चिपकाओ।
-add	पब्लिक की सूं संपर्क जोड़ो
-add_body	मेहमान होस्ट री पब्लिक की राखै है। होस्ट नै पैली थारी की री जरूरत कोनी।
 none	हाल तांई कोई संपर्क कोनी
 blocked	ब्लॉक करियोड़ा संपर्क
-blocked_empty	कोई ब्लॉक करियोड़ो संपर्क कोनी। थारी सूची मांय पैली सूं मौजूद किणी नै ब्लॉक करबा सारू नीचै पब्लिक की चिपकाओ।
-blocked_help	नीचै पब्लिक की चिपकाओ अर अनब्लॉक करबा सारू «ब्लॉक बदलो» दबाओ।
+blocked_empty	कोई ब्लॉक करियोड़ो संपर्क कोनी।
 tap_to_resend	फेरूं भेजबा सारू दबाओ
 decline	मना करो
 flip_camera	कैमरो पलटो
@@ -125,34 +122,25 @@ release_to_send	{time} · भेजबा सारू छोड़ो
 unmute	आवाज चालू
 send_a_file	फाइल भेजो
 joining	जुड़ रिया हां…
-contacts_pane_body	जिणां सूं थूं चैट करै है। पब्लिक की सूं जोड़ो, नांव बदलो या हटाओ। ब्लॉक करणो फगत इण डिवाइस तांई है।
-nav_contacts	संपर्क — पब्लिक की सूं जोड़ो, नांव बदलो या हटाओ
 nav_blocked	ब्लॉक करियोड़ा संपर्क — जिणां नै थूं इण डिवाइस माथै ब्लॉक करियो
 contacts_help_no_chat	किणी संपर्क रो नांव बदलबा या हटाबा सारू पैली उणरी चैट खोलो। «दिखाबा रो नांव» मांय नयो नांव लिखो, फेर नांव बदलबा सारू सेव करो; हटाबा सारू नांव खाली छोड़'र सेव करो।
 contacts_help_open_chat	खुली चैट: {key}\n«दिखाबा रो नांव» मांय नयो नांव लिखो → नांव बदलबा सारू सेव करो।\nहटाबा सारू नांव मिटा'र सेव करो।
 
 # ——— Invite ———
-invite_pane_body	थारो न्यूतो साझा करो ताकि मेहमान थारी पब्लिक की राख'र कॉल कर सकै। थनै पैली उणरी की री जरूरत कोनी।
 show_qr_invitation	QR न्यूतो दिखाओ
 copy_invitation_link	न्यूता रो लिंक कॉपी करो
 copy_public_key	पब्लिक की कॉपी करो
 join_someone	किणी सूं जुड़ो
-nav_paste_invite	न्यूता रो लिंक या ghalbol:// URI चिपकाओ
 nav_scan_invite	कैमरा सूं न्यूता रो QR स्कैन करो
 nav_qr_picture	QR फोटू सूं जुड़ो — PNG या JPEG
 your_qr_invitation	थारो QR न्यूतो
-invite_qr_body	QR मांय थारो https://ghalbol.com न्यूतो है (पब्लिक की अर दिखाबा रो नांव)। दूजो मिनख «जुड़ो» दबा'र ओ कोड स्कैन करै, या लिंक चिपकावै।
 copy_link	लिंक कॉपी करो
 invitation_link	न्यूता रो लिंक
-scan_body	कैमरो Ghal Bol न्यूता रै QR (https://ghalbol.com/connect/… या ghalbol://) कानी करो। नीचै लाइव झलक है; न्यूतो पढ़ीजै या थूं पाछो जावै जद तांई स्कैन चालतो रैवै।
 scan_again	फेरूं स्कैन करो
 choose_qr_picture	QR फोटू चुणो
 pictures	फोटुवां
 
 # ——— Settings ———
-your_identity	थारी पहचाण
-identity_blurb	QR अर न्यूता रा लिंक मांय थारी पहचाण री पब्लिक की है — आईपी पतो कोनी। कोई थनै जोड़ै उणरै पछै ऐप थनै तालमेल सर्वर, एक ई Wi‑Fi, या थूं उणां सूं जुड़ै जद ढूंढ लेवै।
-identity_detail	नेमस्पेस: {namespace}\nपहचाण (आ साझा करो):\n{key}
 display_name_title	न्यूता माथै दिखाबा रो नांव
 display_name_help	मेहमान थारो QR स्कैन करै जद दीखबा वाळो नांव, मरजी सूं। इण डिवाइस माथै सेव होवै।
 your_name_optional	थारो नांव (मरजी सूं)
@@ -438,3 +426,6 @@ copy_file_found	आ थारी खाता फाइल है। वो प�
 copy_open	म्हारो खातो खोलो
 copy_use_file	म्हारी खाता फाइल बरतो
 copy_new_account	नया खाता सूं सरू करो
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol चालू है — थानै संदेसा अर कॉल मिल सकै

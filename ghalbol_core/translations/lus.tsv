@@ -36,12 +36,9 @@ remove	Paih
 share	Sawmna sem
 paste	Sawmna link dah rawh
 paste_body	ghalbol:// emaw https://ghalbol.com/connect/ link dah rawh.
-add	Public key hmangin contact telh
-add_body	Mikhual chuan host public key a dah ṭhin. Host-in i key a mamawh hmasa lo.
 none	Contact a la awm lo
 blocked	Contact khap te
-blocked_empty	Contact khap an awm lo. I list-a mi khap tur chuan a hnuaiah public key dah rawh.
-blocked_help	A hnuaiah public key dah la, khap hlih turin Khap / Hlih hmet rawh.
+blocked_empty	Contact khap an awm lo.
 tap_to_resend	Thawn nawn turin hmet rawh
 decline	Hnar
 flip_camera	Camera thlak
@@ -125,34 +122,25 @@ release_to_send	{time} · thawn turin thlah rawh
 unmute	Aw hawng
 send_a_file	File thawn
 joining	Tel mek…
-contacts_pane_body	I chat pui te. Public key hmangin telh, hming thlak, emaw paih rawh. Khapna chu he device-ah chauh a ni.
-nav_contacts	Contact-te — public key hmangin telh, hming thlak, emaw paih
 nav_blocked	Contact khap te — he device-a i khap te
 contacts_help_no_chat	Contact hming thlak emaw paih tur chuan a chat hawng hmasa rawh. Hming lantir-ah hming thar ziak la, Dah tha hmet la a hming a thlak ang; hming ruak la Dah tha hmet la a bo ang.
 contacts_help_open_chat	Chat hawng: {key}\nHming lantir-ah hming thar ziak → hming thlak turin Dah tha.\nHming paih la, paih turin Dah tha.
 
 # ——— Invite ———
-invite_pane_body	Mikhual in i public key a dah theih nan leh a call theih nan i sawmna sem rawh. An key i mamawh hmasa lo.
 show_qr_invitation	QR sawmna entir
 copy_invitation_link	Sawmna link copy
 copy_public_key	Public key copy
 join_someone	Mi dang zawm
-nav_paste_invite	Sawmna link emaw ghalbol:// URI dah rawh
 nav_scan_invite	Camera hmangin sawmna QR scan rawh
 nav_qr_picture	QR thlalak aṭangin tel — PNG emaw JPEG
 your_qr_invitation	I QR sawmna
-invite_qr_body	QR hian i https://ghalbol.com sawmna (public key leh hming lantir) a keng. Mi dang chuan Tel hmet la, he code hi scan rawh se, emaw link dah rawh se.
 copy_link	Link copy
 invitation_link	Sawmna link
-scan_body	Ghal Bol sawmna QR (https://ghalbol.com/connect/… emaw ghalbol://) lamah camera kawh rawh. A hnuaiah hmuh theihna a awm; sawmna chhiar a nih emaw Kir i hmet hma loh chu scan a kal zel ang.
 scan_again	Scan leh rawh
 choose_qr_picture	QR thlalak thlang rawh
 pictures	Thlalak
 
 # ——— Settings ———
-your_identity	I nihna
-identity_blurb	QR leh sawmna link hian i nihna public key an keng — IP address a ni lo. Mi'n an telh hnuah app chuan coordination, Wi‑Fi inang, emaw anmahni i zawm hunah a hmu thei ang che.
-identity_detail	Namespace: {namespace}\nNihna (hei hi sem rawh):\n{key}
 display_name_title	Sawmna-a hming lantir
 display_name_help	I QR an scan hunah mikhual hmuh tur hming (duh thlan). He device-ah dah tha a ni.
 your_name_optional	I hming (duh thlan)
@@ -438,3 +426,6 @@ copy_file_found	Hei hi i account file a ni. I dah laia i password neih kha ziak 
 copy_open	Ka account hawng rawh
 copy_use_file	Ka account file hmang rawh
 copy_new_account	Account thar nen ṭan rawh
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol a nung — thuchah leh call i dawng thei

@@ -95,12 +95,6 @@ impl App {
                     Err("Could not start join.".into())
                 }
             }
-            "add" => host::add_contact(
-                &ns,
-                self.add_pk.trim(),
-                Some(self.add_alias.trim()),
-            )
-            .map(|()| "Contact added".into()),
             "contacts" => {
                 let pk = self.sheet_peer.trim().to_string();
                 if pk.is_empty() {
@@ -113,20 +107,20 @@ impl App {
                 }
             }
             "blocked" => {
-                let pk = self.add_pk.trim().to_string();
-                let blocked = host::list_roster(&ns)
-                    .unwrap_or_default()
-                    .into_iter()
-                    .find(|r| r.public_key_hex.eq_ignore_ascii_case(&pk))
-                    .map(|r| r.is_blocked)
-                    .unwrap_or(false);
-                host::set_blocked(&ns, &pk, !blocked).map(|()| {
-                    if blocked {
-                        "Unblocked".into()
-                    } else {
-                        "Blocked".into()
+                let roster = host::list_roster(&ns).unwrap_or_default();
+                match contact_to_block(&roster, &self.add_pk) {
+                    Some(contact) => {
+                        let blocked = contact.is_blocked;
+                        host::set_blocked(&ns, &contact.public_key_hex, !blocked).map(|()| {
+                            if blocked {
+                                "Unblocked".into()
+                            } else {
+                                "Blocked".into()
+                            }
+                        })
                     }
-                })
+                    None => Err(i18n::tr("no_matches")),
+                }
             }
             "about" => {
                 let status = self.add_alias.trim().to_string();
@@ -689,7 +683,7 @@ impl App {
         let add_menu = i18n::phrase(lang, "add_short");
         let block_menu = i18n::text(lang, i18n::Key::Block).to_string();
         let lock_menu = lock.clone();
-        let add_contact_nav = i18n::phrase(lang, "add");
+        let add_contact_nav = i18n::phrase(lang, "add_go");
         let join_nav = i18n::phrase(lang, "paste");
         let scan_nav = scan.clone();
         let delivery_nav = delivery.clone();
@@ -735,17 +729,15 @@ impl App {
         let (t_download, t_open, t_save, t_unknown) =
             (tx("download"), tx("open"), tx("save_short"), tx("unknown"));
         let scan_chip = tx("scan");
-        let (contacts_title, contacts_body) = (contacts_menu.clone(), tx("contacts_pane_body"));
-        let (nav_contacts, nav_blocked) = (tx("nav_contacts"), tx("nav_blocked"));
-        let (invite_title, invite_body, show_qr_full) =
-            (tx("invite"), tx("invite_pane_body"), tx("show_qr_invitation"));
+        let contacts_title = contacts_menu.clone();
+        let (nav_contacts, nav_blocked) = (contacts_menu.clone(), tx("nav_blocked"));
+        let (invite_title, show_qr_full) = (tx("invite"), tx("show_qr_invitation"));
         let (copy_invite, copy_key, join_title) =
             (tx("copy_invitation_link"), tx("copy_public_key"), tx("join_someone"));
         let (nav_paste, nav_scan, nav_qr_pic) =
-            (tx("nav_paste_invite"), tx("nav_scan_invite"), tx("nav_qr_picture"));
-        let (settings_title, identity_title, dn_title, dn_help) = (
+            (tx("paste"), tx("nav_scan_invite"), tx("nav_qr_picture"));
+        let (settings_title, dn_title, dn_help) = (
             tx("settings"),
-            tx("your_identity"),
             tx("display_name_title"),
             tx("display_name_help"),
         );
@@ -800,14 +792,11 @@ impl App {
             ui.trust_add_button.set_text(#(trust_add))
             ui.trust_block_button.set_text(#(trust_block))
             ui.contacts_title_lbl.set_text(#(contacts_title))
-            ui.contacts_body_lbl.set_text(#(contacts_body))
             ui.invite_title_lbl.set_text(#(invite_title))
-            ui.invite_body_lbl.set_text(#(invite_body))
             ui.invite_copy_button.set_text(#(copy_invite))
             ui.key_copy_button.set_text(#(copy_key))
             ui.join_title_lbl.set_text(#(join_title))
             ui.settings_title_lbl.set_text(#(settings_title))
-            ui.identity_title_lbl.set_text(#(identity_title))
             ui.display_name_title_lbl.set_text(#(dn_title))
             ui.display_name_help_lbl.set_text(#(dn_help))
             ui.save_display_name_button.set_text(#(save_dn))
@@ -1310,11 +1299,6 @@ impl App {
             return;
         };
         self.sync_problem_row(cx);
-        let blurb = i18n::tr("identity_blurb");
-        let detail = i18n::trf(
-            "identity_detail",
-            &[("namespace", &session.app_namespace), ("key", &session.public_key_hex)],
-        );
         let self_line = i18n::trf("you_key", &[("key", &short_key(&session.public_key_hex))]);
         let display = host::local_display_name(&session.app_namespace);
         #[cfg(target_os = "android")]
@@ -1324,11 +1308,6 @@ impl App {
         #[cfg(not(target_os = "android"))]
         let (bio_on, bio_can) = (false, false);
         script_eval!(cx, {
-            mod.state.identity_blurb = #(blurb.clone())
-            mod.state.identity_detail = #(detail.clone())
-            // `text: state.…` is read once, when the pane is built.
-            ui.identity_blurb_lbl.set_text(#(blurb))
-            ui.identity_detail_lbl.set_text(#(detail))
             mod.state.self_line = #(self_line)
             ui.display_name_input.set_text(#(display))
             ui.biometric_enable_button.set_visible(#(!bio_on && bio_can))
