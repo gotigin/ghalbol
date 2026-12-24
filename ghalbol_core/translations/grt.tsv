@@ -78,7 +78,7 @@ import_identity	Identity ra·bao
 hint_unlock	Ia device-ko tala ka·na nang·ni password-ko seokbo.
 hint_unlock_long	Ia device-ko tala ka·na nang·ni password-ko seokbo. App password-a ia device-o nang·ni identity-ko encrypt ka·a, aro server-chi watatja.
 hint_create	Password-ko sebo. App password-a ia device-o nang·ni identity-ko encrypt ka·a, aro server-chi watatja.
-advanced	Advanced
+advanced	Gipin seokanirang
 hint_import_key	An·tangni chabi-ko paste ka·bo aro uni algorithm-ko sebo (secp256k1, ed25519 ba ecdsa-p256).
 import_existing_key	Dongenggipa chabi-ko ra·bao
 create_new_identity	Gital identity dakbo

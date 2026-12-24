@@ -78,7 +78,7 @@ import_identity	Identity nyot-di
 hint_unlock	Áre device unlock zuk-ná ho sá password brí.
 hint_unlock_long	Áre device unlock zuk-ná ho sá password brí. App password áre device-ló ho sá identity encrypt zuk, server-ló mályo.
 hint_create	Password select zuk. App password áre device-ló ho sá identity encrypt zuk, server-ló mályo.
-advanced	Advanced
+advanced	Tó-lá select
 hint_import_key	Go sá chabi paste zuk, ká a-sá algorithm select zuk (secp256k1, ed25519 wá ecdsa-p256).
 import_existing_key	Nyí-á chabi nyot-di
 create_new_identity	Identity thóm zuk
