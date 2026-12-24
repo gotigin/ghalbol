@@ -91,6 +91,7 @@ One store, encrypted on disk (§ Encrypted storage), for LAN and WAN. Load a thr
 - A row created by the first inbound message starts `is_known: false`.
 - Unknown peers still receive messages and still get `ack_received`.
 - Add, or the first outbound send, sets `is_known: true`. Block sets `is_blocked: true`.
+- A blocked person gets no session with this device, neither direct nor through the bridge. Their calls don't ring and their messages are not stored. They are not told; it looks as if the device were offline.
 - Trust does not change foreground order or ack policy.
 
 ## Calls

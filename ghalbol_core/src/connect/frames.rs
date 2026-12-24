@@ -623,6 +623,11 @@ async fn handle_inbound_call_frame(frame: &[u8], ctx: &WireDispatchCtx) {
         return;
     }
     if matches!(parsed.kind, CallSigKind::Invite) {
+        // A session from before the block may still be open.
+        if ctx.session.is_blocked(&parsed.sender_public_key_hex) {
+            native_log::info("call", format!("drop invite of a blocked contact {}", ctx.peer));
+            return;
+        }
         let now_ms = chrono_now_ms();
         if !call_invite_is_live(parsed.created_at_ms, now_ms) {
             native_log::info(
