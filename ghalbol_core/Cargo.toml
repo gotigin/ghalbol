@@ -58,7 +58,7 @@ socket2 = "0.6"
 fs4 = "0.13"
 reqwest = { version = "0.13", default-features = false, features = ["blocking", "json", "rustls", "socks"] }
 tokio-socks = "0.5"
-audiopus = "0.2"
+ropus = "0.14"
 # Voice receive buffer. No default features: they pull in a player, a web server and a decoder.
 neteq = { version = "1.0.4", default-features = false }
 rtrb = "0.3"

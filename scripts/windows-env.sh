@@ -28,26 +28,5 @@ windows_ensure_toolchain() {
     *" --high-entropy-va "*|*" -Wl,--high-entropy-va "*) ;;
     *) export RUSTFLAGS="${RUSTFLAGS:+$RUSTFLAGS }$pe" ;;
   esac
-  windows_ensure_opus
   echo "Windows cross: target=$target linker=$CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER"
-}
-
-# Static Opus for the Windows exe (audiopus_sys must not pick up host libopus).
-windows_ensure_opus() {
-  local root="${GHALBOL_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
-  local libdir="$root/build/windows-opus/x86_64-pc-windows-gnu/lib"
-  if [[ ! -f "$libdir/libopus.a" ]]; then
-    echo "Building static libopus.a for Windows x86_64…" >&2
-    bash "$root/scripts/build_windows_opus.sh" >/dev/null
-  fi
-  if [[ ! -f "$libdir/libopus.a" ]]; then
-    echo "Missing $libdir/libopus.a" >&2
-    return 1
-  fi
-  export LIBOPUS_LIB_DIR="$libdir"
-  export LIBOPUS_STATIC=1
-  export LIBOPUS_NO_PKG=1
-  export OPUS_LIB_DIR="$libdir"
-  export OPUS_STATIC=1
-  export OPUS_NO_PKG=1
 }

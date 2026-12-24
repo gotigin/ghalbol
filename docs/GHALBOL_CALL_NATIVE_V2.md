@@ -80,7 +80,7 @@ analysis fed the render (playback) stream as the echo reference.
 
 | Concern | Crate | Notes |
 |---------|-------|-------|
-| Codec | `audiopus` / `opus` (libopus) | FEC, DTX, PLC built in. **Shipped.** |
+| Codec | `ropus` (Opus in pure Rust) | Same format as libopus, no C build. On an Android 8 tablet it takes about 1.6 ms per 20 ms frame, against 1.1 ms for libopus. **Shipped.** |
 | AEC / NS / AGC | **`sonora`** (pure-Rust AEC3 + NS + AGC2, [crates.io](https://crates.io/crates/sonora) v0.3; 0.1 panicked when the echo delay changed, MSRV 1.91) — optional C++ APM bindings fallback | `sonora` is benchmarked at **C++ parity** (≈13 µs per 48 kHz mono frame) and is **pure Rust → no C++/NDK dep**, so it cross-compiles cleanly for the Android NDK builds. Prefer the OS voice-comm AEC on mobile where available; `sonora` is the desktop + fallback canceller. |
 | Desktop capture/playback | `cpal` | Linux/macOS/Windows. **Shipped.** |
 | Lock-free buffers | `ringbuf` | SPSC mic/speaker rings off the realtime thread |
@@ -195,7 +195,7 @@ new platform code and the main quality risk (echo on speakerphone, threading).
 - **AEC quality** cross-platform, especially desktop speakerphone and Bluetooth.
 - **Mobile realtime audio threading** (xruns, latency) — Oboe/AudioUnit tuning.
 - **Battery/CPU** of a Rust APM on mobile vs OS-accelerated voice paths.
-- **Build size / NDK** — adding libopus + APM to the Android native build.
+- **Build size / NDK** — the codec and APM in the Android build.
 - **Video** — [GHALBOL_VIDEO_NATIVE_V1.md](GHALBOL_VIDEO_NATIVE_V1.md).
 
 ## Non-goals (v2)
@@ -212,7 +212,7 @@ new platform code and the main quality risk (echo on speakerphone, threading).
 | Phase | State |
 |-------|-------|
 | **P0 engine core** | **Done.** `ghalbol_core/src/call_media/` — `MediaFrame`, `MediaCrypto` (AES-256-GCM, per-direction nonce), `VoiceReceiver` in `jitter.rs` (reorder, conceal, and a delay that shrinks again after a network pause, on the `neteq` crate), `AudioCodec` trait + `NullCodec`. |
-| **P1 Opus** | **Done.** `OpusEncoderCodec`/`OpusDecoderCodec` (audiopus, Voip + in-band FEC). `MediaEngine::new_opus`. Opus round-trip test. Builds vendored libopus (needs `cmake`). |
+| **P1 Opus** | **Done.** `OpusEncoderCodec`/`OpusDecoderCodec` (`ropus`, Voip + in-band FEC). `MediaEngine::new_opus`. Opus round-trip test. |
 | **P2 transport** | **Done.** `/ghalbol/call/1.0.0` substream in `connect/`: a second `control.accept(...)` loop + per-call TX `open_stream`. **Two streams per call** (each side opens its TX, accepts its RX) to avoid glare; first frame is a `{"call_id"}` header, then length-prefixed sealed packets. Registry `SessionState::call_media` maps `call_id → {peer_id, controls, wire_in_tx}`; inbound RX is peer-verified. `OutboundCmd::CallMediaStart/Stop/SetMicMuted` (priority 0). Stopped on node shutdown. |
 | **P3 host controls** | **Done.** `host::start_voice_call`, `accept_incoming_call`, `set_mic_muted`, `set_speaker`, `end_call`. Stats are `native_log` `call_media` lines (`sent=/recv=` every 3 s). |
 | **P4 desktop audio** | **Done.** `cpal` capture/playback on a dedicated audio thread (cpal `Stream` is `!Send`); down-mix to mono + linear resample to/from 48 kHz. The speaker asks the session for each frame (`playout_want`), so its clock sets the pace and only as much sound waits as the device needs (`PlayoutPacer`). Speaker audio is fed to Sonora AEC3 before the microphone frame is encoded. Sonora also reduces steady noise and raises quiet voices (`aec.rs`). |
@@ -255,6 +255,6 @@ every 20 ms). Audio I/O and transport are the only platform-specific pieces.
 
 - **1:1 P2P-call-over-QUIC stacks (proven):** `voicemcu` (Opus over **unreliable QUIC datagrams**, `quinn` + `ringbuf` + jitter/PLC), `proscenium` (P2P 1:1 voice over a dedicated QUIC protocol, `cpal`+Opus 48 kHz mono 20 ms, length-prefixed streams), `aura`, `occupyashanti/echo`.
 - **Rust audio processing (AEC/NS/AGC):** **`sonora`** (pure-Rust AEC3 + NS + AGC2, ≈C++ parity) — fallback C++ AEC bindings (v2.1.0 May 2026).
-- **Codec:** Opus (FEC/DTX/PLC) via `audiopus`. **Transport shape:** QUIC unreliable datagrams (RFC 9221).
+- **Codec:** Opus via `ropus`. **Transport shape:** QUIC unreliable datagrams (RFC 9221).
 - **Reference architecture for the broader pipeline** (camera, HW codecs, adaptive bitrate, per-track streams): the iroh team's **`iroh-live`** (`moq-media` / `rusty-codecs` / `rusty-capture`) — see [GHALBOL_VIDEO_NATIVE_V1.md](GHALBOL_VIDEO_NATIVE_V1.md).
 - **Why not MoQ/CDN for 1:1:** industry writeups on MoQ vs interactive 1:1 calls; Cloudflare MoQ. (We borrow MoQ's *per-track independent stream* idea but run it over our **own direct** connection — no relay/CDN fan-out.)

@@ -1,8 +1,7 @@
 //! Audio codec abstraction for call media.
 //!
-//! The media engine is codec-agnostic. P0 ships [`NullCodec`] (lossless i16-LE
-//! passthrough) so the pipeline + crypto + jitter logic can be unit-tested with
-//! no native dependency. P1 adds a real Opus codec behind the same trait.
+//! Production is Opus through `ropus`, a pure-Rust port. [`NullCodec`] (lossless i16-LE
+//! passthrough) lets the pipeline, crypto and receive buffer be tested without a codec.
 
 /// Call media is mono 48 kHz, 20 ms frames (matches Opus defaults).
 pub const SAMPLE_RATE_HZ: u32 = 48_000;
@@ -26,19 +25,19 @@ const OPUS_MAX_PACKET: usize = 1500;
 
 /// Opus encoder (Voip mode, in-band FEC) — production TX codec.
 pub struct OpusEncoderCodec {
-    enc: audiopus::coder::Encoder,
+    enc: ropus::Encoder,
     buf: Vec<u8>,
 }
 
 impl OpusEncoderCodec {
     pub fn new() -> Result<Self, String> {
-        use audiopus::{Application, Channels, SampleRate};
-        let mut enc =
-            audiopus::coder::Encoder::new(SampleRate::Hz48000, Channels::Mono, Application::Voip)
-                .map_err(|e| format!("opus encoder: {e}"))?;
-        // Loss resilience: in-band FEC + an assumed packet-loss percentage.
-        let _ = enc.set_inband_fec(true);
-        let _ = enc.set_packet_loss_perc(10);
+        use ropus::{Application, Channels, InbandFec};
+        let enc = ropus::Encoder::builder(SAMPLE_RATE_HZ, Channels::Mono, Application::Voip)
+            // Loss resilience: in-band FEC + an assumed packet-loss percentage.
+            .inband_fec(InbandFec::Enabled)
+            .packet_loss_perc(10)
+            .build()
+            .map_err(|e| format!("opus encoder: {e}"))?;
         Ok(Self {
             enc,
             buf: vec![0u8; OPUS_MAX_PACKET],
@@ -58,11 +57,6 @@ impl AudioCodec for OpusEncoderCodec {
             .enc
             .encode(pcm, &mut self.buf)
             .map_err(|e| format!("opus encode: {e}"))?;
-        if n > OPUS_MAX_PACKET {
-            return Err(format!(
-                "opus encode output {n} bytes exceeds cap {OPUS_MAX_PACKET}"
-            ));
-        }
         Ok(self.buf[..n].to_vec())
     }
 
@@ -73,13 +67,12 @@ impl AudioCodec for OpusEncoderCodec {
 
 /// Opus decoder — production RX codec.
 pub struct OpusDecoderCodec {
-    dec: audiopus::coder::Decoder,
+    dec: ropus::Decoder,
 }
 
 impl OpusDecoderCodec {
     pub fn new() -> Result<Self, String> {
-        use audiopus::{Channels, SampleRate};
-        let dec = audiopus::coder::Decoder::new(SampleRate::Hz48000, Channels::Mono)
+        let dec = ropus::Decoder::new(SAMPLE_RATE_HZ, ropus::Channels::Mono)
             .map_err(|e| format!("opus decoder: {e}"))?;
         Ok(Self { dec })
     }
@@ -91,17 +84,17 @@ impl AudioCodec for OpusDecoderCodec {
     }
 
     fn decode(&mut self, payload: &[u8], out: &mut Vec<i16>) -> Result<(), String> {
-        out.clear();
-        out.resize(FRAME_SAMPLES, 0);
         if payload.len() > OPUS_MAX_PACKET {
             return Err(format!(
                 "opus packet {} bytes exceeds cap {OPUS_MAX_PACKET}",
                 payload.len()
             ));
         }
+        out.clear();
+        out.resize(FRAME_SAMPLES, 0);
         let n = self
             .dec
-            .decode(Some(payload), &mut out[..], false)
+            .decode(payload, &mut out[..], ropus::DecodeMode::Normal)
             .map_err(|e| format!("opus decode: {e}"))?;
         out.truncate(n);
         Ok(())
@@ -128,6 +121,37 @@ mod tests {
         let huge = vec![0u8; OPUS_MAX_PACKET + 1];
         let err = dec.decode(&huge, &mut out).unwrap_err();
         assert!(err.contains("exceeds cap"), "{err}");
+    }
+
+    /// Packets come from the network: broken ones must give an error or noise, never a panic.
+    #[test]
+    fn opus_decode_survives_broken_packets() {
+        let mut enc = OpusEncoderCodec::new().expect("encoder");
+        let mut dec = OpusDecoderCodec::new().expect("decoder");
+        let mut out = Vec::new();
+        let mut seed = 7u32;
+        let mut random = move || {
+            seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+            (seed >> 16) as usize
+        };
+        assert!(dec.decode(&[], &mut out).is_err() || out.len() <= FRAME_SAMPLES);
+        for round in 0..3_000 {
+            let mut packet: Vec<u8> = if round % 2 == 0 {
+                let pcm: Vec<i16> = (0..FRAME_SAMPLES).map(|_| random() as i16 / 4).collect();
+                enc.encode(&pcm).expect("encode")
+            } else {
+                (0..random() % 300).map(|_| random() as u8).collect()
+            };
+            packet.truncate(random() % (packet.len() + 1));
+            for _ in 0..random() % 4 {
+                if !packet.is_empty() {
+                    let at = random() % packet.len();
+                    packet[at] = random() as u8;
+                }
+            }
+            let _ = dec.decode(&packet, &mut out);
+            assert!(out.len() <= FRAME_SAMPLES);
+        }
     }
 
     /// Guardrail: reference decode must stay cheap (no accidental per-sample alloc).
