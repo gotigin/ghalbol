@@ -67,6 +67,24 @@ public final class GhalbolBootReceiver extends BroadcastReceiver {
         }
     }
 
+    /** The process was ended in the background: the same notice, without a reason to explain. */
+    static void postStoppedNotice(Context context) {
+        try {
+            postUnlockNotice(
+                    context,
+                    text(
+                            context,
+                            "notify_boot_title",
+                            "Ghal Bol is off \u2014 you can't receive messages or calls"),
+                    text(
+                            context,
+                            "notify_unlock_to_receive",
+                            "Enter your password to receive messages"));
+        } catch (RuntimeException ignored) {
+            // As above.
+        }
+    }
+
     /**
      * A notice word in the language the person chose in Ghal Bol. The app writes them to
      * {@code files/ghalbol_notice_texts.tsv} (one {@code key<TAB>text} line each) whenever the

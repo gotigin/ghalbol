@@ -622,7 +622,7 @@ script_mod! {
                             product := BandAlt{
                                 product_eyebrow := Eyebrow{ body: "Product" }
                                 product_title := Subhead{ body: "Ghal Bol messenger" }
-                                product_lead := Body{ body: "The shipping product under the Ghal Bol brand — end-to-end encrypted 1:1 text, voice notes and files through the delivery mailbox, delivery and read receipts, and native voice/video calls. No customer cloud plan is required. The public app name is Ghal Bol (com.ghalbol)." }
+                                product_lead := Body{ body: "The shipping product under the Ghal Bol brand — end-to-end encrypted 1:1 text, voice notes and files through the delivery mailbox, delivery and read receipts, and native voice/video calls. The public app name is Ghal Bol (com.ghalbol)." }
                                 feature_grid := View{
                                     width: Fill height: Fit
                                     flow: Right

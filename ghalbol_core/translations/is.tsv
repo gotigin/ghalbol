@@ -33,12 +33,9 @@ remove	Fjarlægja
 share	Deila boði
 paste	Líma boðstengil
 paste_body	Límdu ghalbol://- eða https://ghalbol.com/connect/-tengil.
-add	Bæta við tengilið með dreifilykli
-add_body	Gesturinn vistar dreifilykil gestgjafans. Gestgjafinn þarf ekki þinn fyrst.
 none	Engir tengiliðir enn
 blocked	Útilokaðir tengiliðir
-blocked_empty	Engir útilokaðir tengiliðir. Límdu dreifilykil hér fyrir neðan til að útiloka einhvern sem er þegar á listanum þínum.
-blocked_help	Límdu dreifilykil hér fyrir neðan og ýttu á Víxla útilokun til að aflétta útilokun.
+blocked_empty	Engir útilokaðir tengiliðir.
 tap_to_resend	Ýttu til að senda aftur
 decline	Hafna
 flip_camera	Snúa myndavél
@@ -130,30 +127,21 @@ release_to_send	{time} · slepptu til að senda
 unmute	Kveikja á hljóði
 send_a_file	Senda skrá
 joining	Tengist…
-contacts_pane_body	Fólk sem þú spjallar við. Bættu við með dreifilykli, endurnefndu eða fjarlægðu. Útilokun gildir aðeins á þessu tæki.
-nav_contacts	Tengiliðir — bæta við, endurnefna eða fjarlægja með dreifilykli
 nav_blocked	Útilokaðir tengiliðir — fólk sem þú útilokaðir á þessu tæki
 contacts_help_no_chat	Opnaðu fyrst spjall til að endurnefna eða fjarlægja þann tengilið. Sláðu inn nýtt nafn í Birtingarnafn og ýttu á Vista til að endurnefna; skildu nafnið eftir autt og ýttu á Vista til að fjarlægja.
 contacts_help_open_chat	Opið spjall: {key}\nSláðu inn nýtt nafn í Birtingarnafn → Vista til að endurnefna.\nHreinsaðu nafnið og ýttu á Vista til að fjarlægja.
-invite_pane_body	Deildu boðinu þínu svo gestur geti vistað dreifilykilinn þinn og hringt. Þú þarft ekki lykil viðkomandi fyrst.
 show_qr_invitation	Sýna QR-boð
 copy_invitation_link	Afrita boðstengil
 copy_public_key	Afrita dreifilykil
 join_someone	Tengjast einhverjum
-nav_paste_invite	Líma boðstengil eða ghalbol://-URI
 nav_scan_invite	Skanna QR-boð með myndavél
 nav_qr_picture	Tengjast með QR-mynd — PNG eða JPEG
 your_qr_invitation	QR-boðið þitt
-invite_qr_body	QR-kóðinn geymir https://ghalbol.com-boðið þitt (dreifilykil og birtingarnafn). Hinn aðilinn ýtir á Tengjast og skannar kóðann eða límir tengilinn.
 copy_link	Afrita tengil
 invitation_link	Boðstengill
-scan_body	Beindu myndavélinni að QR-boði frá Ghal Bol (https://ghalbol.com/connect/… eða ghalbol://). Forskoðun birtist hér fyrir neðan; skönnun heldur áfram þar til boð er lesið eða þú ferð Til baka.
 scan_again	Skanna aftur
 choose_qr_picture	Veldu QR-mynd
 pictures	Myndir
-your_identity	Auðkennið þitt
-identity_blurb	QR og boðstenglar geyma dreifilykil auðkennis þíns — ekki IP-tölur. Eftir að einhver bætir þér við finnur forritið þig í gegnum samhæfingarþjón, sama Wi‑Fi eða þegar þú tengist viðkomandi.
-identity_detail	Nafnrými: {namespace}\nAuðkenni (deildu þessu):\n{key}
 display_name_title	Birtingarnafn í boðum
 display_name_help	Valfrjálst nafn sem gestir sjá þegar þeir skanna QR-kóðann þinn. Vistað á þessu tæki.
 your_name_optional	Nafnið þitt (valfrjálst)
@@ -174,7 +162,6 @@ current_password	Núverandi lykilorð
 new_password	Nýtt lykilorð
 confirm_new_password	Staðfesta nýtt lykilorð
 paste_keystore_backup	Líma JSON-öryggisafrit lyklageymslu
-public_key	Dreifilykill
 display_name	Birtingarnafn
 custom_status	Eigin staða
 status_available	Til taks
@@ -397,3 +384,6 @@ report	Tilkynna
 report_body	Skrifaðu til {email} hvað gerðist. Þú getur líka lokað á viðkomandi.
 problem_nav	Vandamál kom upp í Ghal Bol — senda skýrslu
 problem_body	Skýrslan segir hvar forritið bilaði. Í henni eru engin skilaboð, nöfn eða lyklar.
+
+# ——— Android: the notice of the background service ———
+notify_on	Kveikt er á Ghal Bol — þú getur tekið á móti skilaboðum og símtölum

@@ -37,12 +37,9 @@ remove	Esory
 share	Zarao ny fanasana
 paste	Apetaho ny rohy fanasana
 paste_body	Apetaho rohy ghalbol:// na https://ghalbol.com/connect/.
-add	Hanampy mpifandray amin'ny lakile ampahibemaso
-add_body	Ny vahiny no mitahiry ny lakile ampahibemason'ny mpampiantrano. Tsy mila ny anao aloha ny mpampiantrano.
 none	Mbola tsy misy mpifandray
 blocked	Mpifandray voasakana
-blocked_empty	Tsy misy mpifandray voasakana. Apetaho eo ambany ny lakile ampahibemaso hanakanana olona efa ao amin'ny lisitrao.
-blocked_help	Apetaho eo ambany ny lakile ampahibemaso ary tsindrio Sakano/Avelao hanalana ny fanakanana.
+blocked_empty	Tsy misy mpifandray voasakana.
 tap_to_resend	Tsindrio handefasana indray
 decline	Lavo
 flip_camera	Avadiho ny fakan-tsary
@@ -138,34 +135,25 @@ release_to_send	{time} · avelao handefasana
 unmute	Avereno ny feo
 send_a_file	Handefa rakitra
 joining	Miditra…
-contacts_pane_body	Olona iresahanao. Ampio amin'ny lakile ampahibemaso, ovay anarana, na esory. Amin'ity fitaovana ity ihany ny fanakanana.
-nav_contacts	Mpifandray — ampio, ovay anarana, na esory amin'ny lakile ampahibemaso
 nav_blocked	Mpifandray voasakana — olona nosakananao tamin'ity fitaovana ity
 contacts_help_no_chat	Sokafy aloha ny resaka vao afaka manova anarana na manala io mpifandray io. Soraty anarana vaovao ao amin'ny Anarana aseho, dia Tehirizo raha hanova; avelao ho foana ny anarana dia Tehirizo raha hanala.
 contacts_help_open_chat	Resaka misokatra: {key}\nSoraty anarana vaovao ao amin'ny Anarana aseho → Tehirizo raha hanova.\nFafao ny anarana dia Tehirizo raha hanala.
 
 # ——— Invite ———
-invite_pane_body	Zarao ny fanasanao mba hahafahan'ny vahiny mitahiry ny lakile ampahibemasonao sy miantso anao. Tsy mila ny azy aloha ianao.
 show_qr_invitation	Asehoy ny fanasana QR
 copy_invitation_link	Adikao ny rohy fanasana
 copy_public_key	Adikao ny lakile ampahibemaso
 join_someone	Hiditra amin'olona
-nav_paste_invite	Apetaho ny rohy fanasana na ghalbol:// URI
 nav_scan_invite	Skaneo amin'ny fakan-tsary ny QR fanasana
 nav_qr_picture	Hiditra amin'ny sarin'ny QR — PNG na JPEG
 your_qr_invitation	Ny fanasanao QR
-invite_qr_body	Ao amin'ny QR ny fanasanao https://ghalbol.com (lakile ampahibemaso sy anarana aseho). Ny olona iray hafa dia manindry Hiditra ary manaskanea ity kaody ity, na mametaka ny rohy.
 copy_link	Adikao ny rohy
 invitation_link	Rohy fanasana
-scan_body	Atondrohy amin'ny QR fanasana Ghal Bol ny fakan-tsary (https://ghalbol.com/connect/… na ghalbol://). Hita eo ambany ny sary mivantana; mitohy ny skanina mandra-pahavaky fanasana na manindry Hiverina ianao.
 scan_again	Skaneo indray
 choose_qr_picture	Misafidiana sarin'ny QR
 pictures	Sary
 
 # ——— Settings ———
-your_identity	Ny famantaranao
-identity_blurb	Ao amin'ny QR sy ny rohy fanasana ny lakile ampahibemason'ny famantaranao — tsy adiresy IP. Rehefa nanampy anao ny olona iray, mahita anao ny app amin'ny alalan'ny fandrindrana, Wi‑Fi iray ihany, na rehefa mifandray aminy ianao.
-identity_detail	Sehatry ny anarana: {namespace}\nFamantarana (zarao ity):\n{key}
 display_name_title	Anarana aseho amin'ny fanasana
 display_name_help	Anarana tsy voatery hitan'ny vahiny rehefa manaskanea ny QR-nao izy. Voatahiry amin'ity fitaovana ity.
 your_name_optional	Ny anaranao (tsy voatery)
@@ -186,7 +174,6 @@ current_password	Teny miafina ankehitriny
 new_password	Teny miafina vaovao
 confirm_new_password	Hamafiso ny teny miafina vaovao
 paste_keystore_backup	Apetaho ny tahiry JSON an'ny fitahirizan-dakile
-public_key	Lakile ampahibemaso
 display_name	Anarana aseho
 custom_status	Sata manokana
 status_available	Afaka
@@ -419,3 +406,6 @@ report	Hitatitra
 report_body	Soraty amin'ny {email} izay nitranga. Azonao sakanana koa io olona io.
 problem_nav	Nisy olana ny Ghal Bol — mandefasa tatitra
 problem_body	Milaza ny toerana nahatapaka ny app ny tatitra. Tsy misy hafatra, anarana na lakile ao.
+
+# ——— Android: the notice of the background service ———
+notify_on	Mandeha ny Ghal Bol — afaka mandray hafatra sy antso ianao

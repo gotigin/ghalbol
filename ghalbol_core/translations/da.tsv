@@ -37,12 +37,9 @@ remove	Fjern
 share	Del invitation
 paste	Indsæt invitationslink
 paste_body	Indsæt et ghalbol://- eller https://ghalbol.com/connect/-link.
-add	Tilføj kontakt med offentlig nøgle
-add_body	Gæsten gemmer værtens offentlige nøgle. Værten behøver ikke din først.
 none	Ingen kontakter endnu
 blocked	Blokerede kontakter
-blocked_empty	Ingen blokerede kontakter. Indsæt en offentlig nøgle nedenfor for at blokere en, der allerede er på din liste.
-blocked_help	Indsæt en offentlig nøgle nedenfor, og tryk på Bloker/ophæv for at ophæve blokeringen.
+blocked_empty	Ingen blokerede kontakter.
 tap_to_resend	Tryk for at sende igen
 decline	Afvis
 flip_camera	Skift kamera
@@ -138,34 +135,25 @@ release_to_send	{time} · slip for at sende
 unmute	Lyd til
 send_a_file	Send en fil
 joining	Deltager…
-contacts_pane_body	Personer, du chatter med. Tilføj med offentlig nøgle, omdøb eller fjern. Blokering gælder kun denne enhed.
-nav_contacts	Kontakter — tilføj, omdøb eller fjern med offentlig nøgle
 nav_blocked	Blokerede kontakter — personer, du har blokeret på denne enhed
 contacts_help_no_chat	Åbn først en chat for at omdøbe eller fjerne den kontakt. Skriv et nyt navn i Visningsnavn, og tryk på Gem for at omdøbe; lad navnet være tomt, og tryk på Gem for at fjerne.
 contacts_help_open_chat	Åben chat: {key}\nSkriv et nyt navn i Visningsnavn → Gem for at omdøbe.\nRyd navnet, og tryk på Gem for at fjerne.
 
 # ——— Invite ———
-invite_pane_body	Del din invitation, så en gæst kan gemme din offentlige nøgle og ringe til dig. Du behøver ikke deres først.
 show_qr_invitation	Vis QR-invitation
 copy_invitation_link	Kopiér invitationslink
 copy_public_key	Kopiér offentlig nøgle
 join_someone	Deltag hos en anden
-nav_paste_invite	Indsæt invitationslink eller ghalbol://-adresse
 nav_scan_invite	Scan invitationens QR-kode med kameraet
 nav_qr_picture	Deltag fra QR-billede — PNG eller JPEG
 your_qr_invitation	Din QR-invitation
-invite_qr_body	QR-koden indeholder din https://ghalbol.com-invitation (offentlig nøgle og visningsnavn). Den anden person trykker på Deltag og scanner koden eller indsætter linket.
 copy_link	Kopiér link
 invitation_link	Invitationslink
-scan_body	Ret kameraet mod en QR-invitation til Ghal Bol (https://ghalbol.com/connect/… eller ghalbol://). Forhåndsvisning nedenfor; scanningen fortsætter, indtil en invitation er læst, eller du trykker på Tilbage.
 scan_again	Scan igen
 choose_qr_picture	Vælg et QR-billede
 pictures	Billeder
 
 # ——— Settings ———
-your_identity	Din identitet
-identity_blurb	QR-koder og invitationslinks indeholder din identitets offentlige nøgle — ikke IP-adresser. Når nogen har tilføjet dig, finder appen dig via koordinering, samme Wi‑Fi, eller når du opretter forbindelse til dem.
-identity_detail	Navneområde: {namespace}\nIdentitet (del denne):\n{key}
 display_name_title	Visningsnavn i invitationer
 display_name_help	Valgfrit navn, som gæster ser, når de scanner din QR-kode. Gemmes på denne enhed.
 your_name_optional	Dit navn (valgfrit)
@@ -186,7 +174,6 @@ current_password	Nuværende adgangskode
 new_password	Ny adgangskode
 confirm_new_password	Bekræft ny adgangskode
 paste_keystore_backup	Indsæt sikkerhedskopi af nøglelager (JSON)
-public_key	Offentlig nøgle
 display_name	Visningsnavn
 custom_status	Tilpasset status
 status_available	Tilgængelig
@@ -419,3 +406,6 @@ report	Anmeld
 report_body	Skriv til {email}, hvad der skete. Du kan også blokere personen.
 problem_nav	Ghal Bol havde et problem — send en rapport
 problem_body	Rapporten siger, hvor appen fejlede. Den indeholder ingen beskeder, navne eller nøgler.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol er tændt — du kan modtage beskeder og opkald
