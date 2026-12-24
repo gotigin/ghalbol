@@ -27,6 +27,7 @@ mod app_copies;
 mod app_contact;
 mod app_help;
 mod app_message;
+mod app_old_messages;
 mod app_shell;
 mod page_drag;
 mod pane_divider;
@@ -296,6 +297,9 @@ pub struct App {
     /// Edited message that shows its earlier versions.
     #[rust]
     history_of: String,
+    /// The question for old messages that the open sheet answers.
+    #[rust]
+    question: String,
     #[rust]
     pinned: Option<host::Quote>,
     #[rust]

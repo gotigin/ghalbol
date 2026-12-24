@@ -424,6 +424,14 @@ copy_file_found	Dette er din kontofil. Indtast den adgangskode, du havde, da du 
 copy_open	Åbn min konto
 copy_use_file	Brug min kontofil
 copy_new_account	Start med en ny konto
+old_ask	Få gamle beskeder tilbage
+old_ask_body	Har du mistet beskederne i denne chat, for eksempel fordi du har installeret appen igen? Den anden person kan sende dem til dig, hvis vedkommende siger ja. Fotos og talebeskeder kommer ikke tilbage. Beskeder, som du kun har slettet for dig selv, kommer tilbage.
+old_ask_text	Mine gamle beskeder er væk. Kan du sende mig vores chat igen?
+msg_old_waiting	Venter på svaret
+old_tap	Tryk for at svare
+old_send	Send gamle beskeder
+old_send_body	Denne person beder om alle beskeder i denne chat. Sørg først for, at det virkelig er vedkommende, for eksempel med et opkald: en anden kan bruge personens telefon eller konto.
+old_sent	Gamle beskeder sendt
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol er tændt — du kan modtage beskeder og opkald

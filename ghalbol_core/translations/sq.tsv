@@ -424,6 +424,14 @@ copy_file_found	Ky është skedari i llogarisë suaj. Shkruani fjalëkalimin që
 copy_open	Hap llogarinë time
 copy_use_file	Përdor skedarin e llogarisë sime
 copy_new_account	Fillo me një llogari të re
+old_ask	Kthe mesazhet e vjetra
+old_ask_body	I humbët mesazhet e kësaj bisede, për shembull sepse e instaluat sërish aplikacionin? Personi tjetër mund t'jua dërgojë, nëse pranon. Fotot dhe mesazhet zanore nuk kthehen. Mesazhet që i fshitë vetëm për vete kthehen.
+old_ask_text	Mesazhet e mia të vjetra humbën. A mund të ma dërgosh sërish bisedën tonë?
+msg_old_waiting	Në pritje të përgjigjes
+old_tap	Prekni për t'u përgjigjur
+old_send	Dërgo mesazhet e vjetra
+old_send_body	Ky person kërkon të gjitha mesazhet e kësaj bisede. Së pari sigurohuni që është vërtet ai, për shembull me një telefonatë: dikush tjetër mund të jetë duke përdorur telefonin ose llogarinë e tij.
+old_sent	Mesazhet e vjetra u dërguan
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol është i ndezur — mund të marrësh mesazhe dhe thirrje

@@ -424,6 +424,14 @@ copy_file_found	To je datoteka vašega računa. Vnesite geslo, ki ste ga imeli, 
 copy_open	Odpri moj račun
 copy_use_file	Uporabi datoteko mojega računa
 copy_new_account	Začni z novim računom
+old_ask	Vrni stara sporočila
+old_ask_body	Ste izgubili sporočila tega klepeta, na primer ker ste aplikacijo znova namestili? Druga oseba vam jih lahko pošlje, če se strinja. Fotografije in glasovna sporočila se ne vrnejo. Sporočila, ki ste jih izbrisali samo zase, se vrnejo.
+old_ask_text	Moja stara sporočila so izginila. Mi lahko znova pošlješ najin klepet?
+msg_old_waiting	Čakanje na odgovor
+old_tap	Tapnite za odgovor
+old_send	Pošlji stara sporočila
+old_send_body	Ta oseba prosi za vsa sporočila tega klepeta. Najprej se prepričajte, da je to res ona, na primer s klicem: njen telefon ali račun morda uporablja kdo drug.
+old_sent	Stara sporočila poslana
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol je vklopljen — lahko prejemate sporočila in klice

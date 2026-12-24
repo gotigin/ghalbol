@@ -402,6 +402,14 @@ copy_file_found	Seo é comhad do chuntais. Cuir isteach an pasfhocal a bhí agat
 copy_open	Oscail mo chuntas
 copy_use_file	Úsáid comhad mo chuntais
 copy_new_account	Tosaigh le cuntas nua
+old_ask	Faigh seanteachtaireachtaí ar ais
+old_ask_body	Ar chaill tú teachtaireachtaí an chomhrá seo, mar shampla toisc gur shuiteáil tú an aip arís? Is féidir leis an duine eile iad a sheoladh chugat má aontaíonn sé. Ní thagann grianghraif ná teachtaireachtaí gutha ar ais. Tagann teachtaireachtaí a scrios tú duit féin amháin ar ais.
+old_ask_text	Tá mo sheanteachtaireachtaí imithe. An féidir leat ár gcomhrá a sheoladh chugam arís?
+msg_old_waiting	Ag fanacht leis an bhfreagra
+old_tap	Tapáil chun freagra a thabhairt
+old_send	Seol seanteachtaireachtaí
+old_send_body	Tá an duine seo ag iarraidh theachtaireachtaí uile an chomhrá seo. Bí cinnte ar dtús gurb é atá ann dáiríre, mar shampla le glao: d'fhéadfadh duine eile a bheith ag úsáid a fhóin nó a chuntais.
+old_sent	Seoladh na seanteachtaireachtaí
 
 # ——— Android: the notice of the background service ———
 notify_on	Tá Ghal Bol ar siúl — is féidir leat teachtaireachtaí agus glaonna a fháil

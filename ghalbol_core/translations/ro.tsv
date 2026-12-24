@@ -402,6 +402,14 @@ copy_file_found	Acesta este fișierul contului tău. Introdu parola pe care o av
 copy_open	Deschide contul meu
 copy_use_file	Folosește fișierul contului meu
 copy_new_account	Începe cu un cont nou
+old_ask	Recuperează mesajele vechi
+old_ask_body	Ai pierdut mesajele acestei conversații, de exemplu pentru că ai instalat din nou aplicația? Cealaltă persoană ți le poate trimite, dacă este de acord. Fotografiile și mesajele vocale nu revin. Mesajele pe care le-ai șters doar pentru tine revin.
+old_ask_text	Mesajele mele vechi au dispărut. Îmi poți trimite din nou conversația noastră?
+msg_old_waiting	Se așteaptă răspunsul
+old_tap	Atinge pentru a răspunde
+old_send	Trimite mesajele vechi
+old_send_body	Această persoană cere toate mesajele acestei conversații. Mai întâi asigură-te că este chiar ea, de exemplu printr-un apel: altcineva ar putea folosi telefonul sau contul ei.
+old_sent	Mesaje vechi trimise
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol este pornit — poți primi mesaje și apeluri

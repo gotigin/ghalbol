@@ -424,6 +424,14 @@ copy_file_found	Dan huwa l-fajl tal-kont tiegħek. Daħħal il-password li kelle
 copy_open	Iftaħ il-kont tiegħi
 copy_use_file	Uża l-fajl tal-kont tiegħi
 copy_new_account	Ibda b'kont ġdid
+old_ask	Ġib lura l-messaġġi l-qodma
+old_ask_body	Tlift il-messaġġi ta' din iċ-chat, pereżempju għax erġajt installajt l-app? Il-persuna l-oħra tista' tibgħathomlok jekk taqbel. Ir-ritratti u l-messaġġi bil-vuċi ma jiġux lura. Il-messaġġi li ħassart għalik biss jiġu lura.
+old_ask_text	Il-messaġġi l-qodma tiegħi ntilfu. Tista' terġa' tibgħatli ċ-chat tagħna?
+msg_old_waiting	Qed nistennew ir-risposta
+old_tap	Taptap biex tirrispondi
+old_send	Ibgħat il-messaġġi l-qodma
+old_send_body	Din il-persuna qed titlob il-messaġġi kollha ta' din iċ-chat. L-ewwel kun ċert li hija tassew hi, pereżempju b'telefonata: ħaddieħor jista' jkun qed juża t-telefon jew il-kont tagħha.
+old_sent	Il-messaġġi l-qodma ntbagħtu
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol mixgħul — tista' tirċievi messaġġi u telefonati

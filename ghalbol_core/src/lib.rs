@@ -28,6 +28,7 @@ mod attach_v1;
 pub use app_paths::detect_keystore_app_namespace;
 #[cfg(not(target_arch = "wasm32"))]
 mod chat_about;
+mod chat_resync;
 mod call_addr;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_direct;

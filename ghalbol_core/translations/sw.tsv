@@ -424,6 +424,14 @@ copy_file_found	Hii ni faili ya akaunti yako. Weka nenosiri ulilokuwa nalo ulipo
 copy_open	Fungua akaunti yangu
 copy_use_file	Tumia faili ya akaunti yangu
 copy_new_account	Anza na akaunti mpya
+old_ask	Rudisha ujumbe wa zamani
+old_ask_body	Je, umepoteza ujumbe wa gumzo hili, kwa mfano kwa sababu umesakinisha programu tena? Mtu mwingine anaweza kukutumia akikubali. Picha na ujumbe wa sauti haurudi. Ujumbe uliofuta kwako tu unarudi.
+old_ask_text	Ujumbe wangu wa zamani umepotea. Unaweza kunitumia gumzo letu tena?
+msg_old_waiting	Inasubiri jibu
+old_tap	Gusa ili kujibu
+old_send	Tuma ujumbe wa zamani
+old_send_body	Mtu huyu anaomba ujumbe wote wa gumzo hili. Kwanza hakikisha kwamba ni yeye kweli, kwa mfano kwa kumpigia simu: mtu mwingine anaweza kuwa anatumia simu au akaunti yake.
+old_sent	Ujumbe wa zamani umetumwa
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol imewashwa — unaweza kupokea ujumbe na simu

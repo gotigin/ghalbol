@@ -424,6 +424,14 @@ copy_file_found	Dette er kontofilen din. Skriv inn passordet du hadde da du lagr
 copy_open	Åpne kontoen min
 copy_use_file	Bruk kontofilen min
 copy_new_account	Start med en ny konto
+old_ask	Få tilbake gamle meldinger
+old_ask_body	Har du mistet meldingene i denne chatten, for eksempel fordi du installerte appen på nytt? Den andre personen kan sende dem til deg hvis vedkommende sier ja. Bilder og talemeldinger kommer ikke tilbake. Meldinger du bare har slettet for deg selv, kommer tilbake.
+old_ask_text	De gamle meldingene mine er borte. Kan du sende meg chatten vår på nytt?
+msg_old_waiting	Venter på svaret
+old_tap	Trykk for å svare
+old_send	Send gamle meldinger
+old_send_body	Denne personen ber om alle meldingene i denne chatten. Sørg først for at det virkelig er vedkommende, for eksempel med en samtale: noen andre kan bruke telefonen eller kontoen.
+old_sent	Gamle meldinger sendt
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol er på — du kan motta meldinger og anrop

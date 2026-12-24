@@ -1635,6 +1635,7 @@ impl App {
             }
             "report" | "problem" => self.show_mail_sheet(cx, page),
             "rename" | "remove_contact" => self.show_contact_sheet(cx, page),
+            "old_ask" | "old_send" => self.show_old_messages_sheet(cx, page),
             "key" => self.show_sheet(
                 cx,
                 page,

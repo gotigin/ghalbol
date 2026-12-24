@@ -424,6 +424,14 @@ copy_file_found	Toto je soubor vašeho účtu. Zadejte heslo, které jste měli,
 copy_open	Otevřít můj účet
 copy_use_file	Použít soubor mého účtu
 copy_new_account	Začít s novým účtem
+old_ask	Získat zpět staré zprávy
+old_ask_body	Ztratili jste zprávy z tohoto chatu, třeba protože jste aplikaci znovu nainstalovali? Druhá osoba vám je může poslat, pokud bude souhlasit. Fotky a hlasové zprávy se nevrátí. Zprávy, které jste smazali jen u sebe, se vrátí.
+old_ask_text	Moje staré zprávy jsou pryč. Můžeš mi náš chat poslat znovu?
+msg_old_waiting	Čeká se na odpověď
+old_tap	Klepnutím odpovíte
+old_send	Poslat staré zprávy
+old_send_body	Tato osoba žádá o všechny zprávy z tohoto chatu. Nejdřív se ujistěte, že je to opravdu ona, třeba zavoláním: její telefon nebo účet může používat někdo jiný.
+old_sent	Staré zprávy odeslány
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol je zapnutý — můžete přijímat zprávy a hovory

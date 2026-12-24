@@ -424,6 +424,14 @@ copy_file_found	Det här är din kontofil. Ange lösenordet du hade när du spar
 copy_open	Öppna mitt konto
 copy_use_file	Använd min kontofil
 copy_new_account	Börja med ett nytt konto
+old_ask	Få tillbaka gamla meddelanden
+old_ask_body	Har du förlorat meddelandena i den här chatten, till exempel för att du installerade appen igen? Den andra personen kan skicka dem till dig om hen går med på det. Foton och röstmeddelanden kommer inte tillbaka. Meddelanden som du bara har raderat för dig själv kommer tillbaka.
+old_ask_text	Mina gamla meddelanden är borta. Kan du skicka vår chatt till mig igen?
+msg_old_waiting	Väntar på svaret
+old_tap	Tryck för att svara
+old_send	Skicka gamla meddelanden
+old_send_body	Den här personen ber om alla meddelanden i den här chatten. Kontrollera först att det verkligen är hen, till exempel med ett samtal: någon annan kan använda personens telefon eller konto.
+old_sent	Gamla meddelanden skickade
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol är på — du kan ta emot meddelanden och samtal

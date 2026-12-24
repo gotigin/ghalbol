@@ -402,6 +402,14 @@ copy_file_found	Šis ir jūsu konta fails. Ievadiet paroli, kas jums bija, kad t
 copy_open	Atvērt manu kontu
 copy_use_file	Izmantot mana konta failu
 copy_new_account	Sākt ar jaunu kontu
+old_ask	Atgūt vecās ziņas
+old_ask_body	Vai šīs tērzēšanas ziņas ir pazudušas, piemēram, tāpēc, ka lietotni instalējāt no jauna? Otrs cilvēks var tās jums nosūtīt, ja piekritīs. Fotoattēli un balss ziņas neatgriežas. Ziņas, kuras izdzēsāt tikai sev, atgriežas.
+old_ask_text	Manas vecās ziņas ir pazudušas. Vai vari man vēlreiz nosūtīt mūsu saraksti?
+msg_old_waiting	Gaida atbildi
+old_tap	Pieskarieties, lai atbildētu
+old_send	Nosūtīt vecās ziņas
+old_send_body	Šis cilvēks lūdz visas šīs tērzēšanas ziņas. Vispirms pārliecinieties, ka tas tiešām ir viņš, piemēram, piezvanot: viņa tālruni vai kontu varētu lietot kāds cits.
+old_sent	Vecās ziņas nosūtītas
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ir ieslēgts — varat saņemt ziņas un zvanus

@@ -123,6 +123,7 @@ impl App {
             }
             "log" => Ok(String::new()),
             "report" | "problem" => self.send_mail_sheet(cx, &page),
+            "old_ask" | "old_send" => self.answer_old_messages_sheet(&page),
             "invite" => {
                 let link = self.paste.trim();
                 if link.is_empty() {
@@ -203,6 +204,10 @@ impl App {
                     self.key_shown = page == "key";
                 } else {
                     self.close_sheet(cx);
+                    if page.starts_with("old_") {
+                        self.chat_rev = 0;
+                        self.refresh_transcript(cx);
+                    }
                 }
             }
             Err(e) => {
@@ -733,6 +738,7 @@ impl App {
         self.push_copies_texts(cx);
         self.ui.label(cx, ids!(message_unsigned)).set_text(cx, &tx("not_signed_why"));
         self.push_contact_texts(cx);
+        self.ui.button(cx, ids!(menu_old_button)).set_text(cx, &tx("old_ask"));
         script_eval!(cx, {
             mod.state.t_download = #(t_download)
             mod.state.t_open = #(t_open)
@@ -1094,7 +1100,7 @@ impl App {
                 line.audio_path.clone()
             } else if !line.local_path.is_empty() {
                 line.local_path.clone()
-            } else if line.kind == "attachment_offer" && !line.message_id.is_empty() {
+            } else if can_fetch(&line) {
                 line.message_id.clone()
             } else {
                 String::new()
@@ -1110,7 +1116,7 @@ impl App {
                 (line.resend_id.clone(), "resend".to_string())
             } else if line.kind == "voice" && !line.audio_path.is_empty() {
                 (open, "voice".to_string())
-            } else if line.kind == "attachment_offer" && line.local_path.is_empty() && !line.message_id.is_empty() {
+            } else if can_fetch(&line) {
                 (line.message_id.clone(), "fetch".to_string())
             } else if line.is_photo {
                 (open, "photo".to_string())

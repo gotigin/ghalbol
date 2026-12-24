@@ -402,6 +402,14 @@ copy_file_found	Þetta er reikningsskráin þín. Sláðu inn lykilorðið sem �
 copy_open	Opna reikninginn minn
 copy_use_file	Nota reikningsskrána mína
 copy_new_account	Byrja með nýjan reikning
+old_ask	Fá gömul skilaboð aftur
+old_ask_body	Týndust skilaboðin í þessu spjalli, til dæmis af því að þú settir forritið upp aftur? Hinn aðilinn getur sent þér þau ef hann samþykkir. Myndir og raddskilaboð koma ekki aftur. Skilaboð sem þú eyddir aðeins hjá þér koma aftur.
+old_ask_text	Gömlu skilaboðin mín eru horfin. Geturðu sent mér spjallið okkar aftur?
+msg_old_waiting	Beðið eftir svari
+old_tap	Ýttu til að svara
+old_send	Senda gömul skilaboð
+old_send_body	Þessi manneskja biður um öll skilaboð í þessu spjalli. Gakktu fyrst úr skugga um að þetta sé í raun hún, til dæmis með símtali: einhver annar gæti verið að nota síma hennar eða reikning.
+old_sent	Gömul skilaboð send
 
 # ——— Android: the notice of the background service ———
 notify_on	Kveikt er á Ghal Bol — þú getur tekið á móti skilaboðum og símtölum

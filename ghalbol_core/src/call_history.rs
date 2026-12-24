@@ -97,6 +97,7 @@ pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
         received_at_ms: if outgoing { None } else { Some(now) },
         read_ack_sent: true,
         played_ack_sent: false,
+        no_proof: false,
         proof: None,
         about: None,
         msg_kind: "call_event".into(),
