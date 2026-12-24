@@ -288,7 +288,6 @@ msg_saved_to	{path} ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ
 msg_saved_to_downloads_as	ಡೌನ್‌ಲೋಡ್‌ಗಳಲ್ಲಿ {name} ಎಂದು ಉಳಿಸಲಾಗಿದೆ
 msg_could_not_save_attachment	ಲಗತ್ತು ಉಳಿಸಲು ಆಗಲಿಲ್ಲ: {error}
 msg_attachment_missing	ಲಗತ್ತಿನ ಫೈಲ್ ಕಾಣೆಯಾಗಿದೆ
-msg_attachment_too_large_to_save	ಲಗತ್ತಿನ ಫೈಲ್ ಉಳಿಸಲು ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ
 msg_attachment_too_large	ಲಗತ್ತಿನ ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ.
 msg_attachment_empty	ಲಗತ್ತು ಖಾಲಿಯಾಗಿದೆ.
 msg_attachment_offer_expired	ಈ ಫೈಲ್ ಪಡೆಯುವ ಅವಧಿ ಮುಗಿದಿದೆ.

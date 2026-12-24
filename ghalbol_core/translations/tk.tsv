@@ -288,7 +288,6 @@ msg_saved_to	Saklandy: {path}
 msg_saved_to_downloads_as	«Ýüklenenler» bukjasyna {name} ady bilen saklandy
 msg_could_not_save_attachment	Goşundyny saklap bolmady: {error}
 msg_attachment_missing	Goşundy faýly ýok
-msg_attachment_too_large_to_save	Goşundy faýly saklamak üçin gaty uly
 msg_attachment_too_large	Goşundy faýly gaty uly.
 msg_attachment_empty	Goşundy boş.
 msg_attachment_offer_expired	Goşundyny almagyň möhleti geçdi.

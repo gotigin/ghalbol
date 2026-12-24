@@ -782,6 +782,12 @@ fn parse_nonce32(hex_s: &str) -> Result<[u8; 32], String> {
         .map_err(|_| "nonce must be 32 bytes".to_string())
 }
 
+/// Wait before a receipt that failed is sent again: 1 s, doubling up to about 8 minutes. The server
+/// may refuse one for good, such as for a message that never went through it.
+pub(crate) fn receipt_retry_wait_ms(failed_tries: u32) -> i64 {
+    1_000 << failed_tries.min(9)
+}
+
 fn now_ms() -> i64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -933,46 +939,6 @@ pub fn blocking_upload_availability(
                     ttl_secs,
                 )
                 .await
-        })
-    })
-}
-
-/// Fire-and-forget inbox played receipt on a fresh connection.
-pub fn blocking_inbox_played(url: &str, message_id: &str, sender_wire: &str) -> Result<(), String> {
-    let url = url.to_string();
-    let message_id = message_id.to_string();
-    let sender_wire = sender_wire.to_string();
-    on_delivery_io_thread(move || {
-        crate::rustls_init::ensure_rustls_crypto_provider();
-        let ws_url = ws_url_from_base(&url);
-        let ident = unlocked_identity_clone().map_err(|e| e.to_string())?;
-        let rt = tokio::runtime::Builder::new_multi_thread()
-            .enable_all()
-            .build()
-            .map_err(|e| format!("tokio: {e}"))?;
-        rt.block_on(async {
-            let mut session = connect_and_auth(&ws_url, &ident, None).await?;
-            session.inbox_played(&ident, &message_id, &sender_wire).await
-        })
-    })
-}
-
-/// Fire-and-forget inbox read receipt on a fresh connection.
-pub fn blocking_inbox_read(url: &str, message_id: &str, sender_wire: &str) -> Result<(), String> {
-    let url = url.to_string();
-    let message_id = message_id.to_string();
-    let sender_wire = sender_wire.to_string();
-    on_delivery_io_thread(move || {
-        crate::rustls_init::ensure_rustls_crypto_provider();
-        let ws_url = ws_url_from_base(&url);
-        let ident = unlocked_identity_clone().map_err(|e| e.to_string())?;
-        let rt = tokio::runtime::Builder::new_multi_thread()
-            .enable_all()
-            .build()
-            .map_err(|e| format!("tokio: {e}"))?;
-        rt.block_on(async {
-            let mut session = connect_and_auth(&ws_url, &ident, None).await?;
-            session.inbox_read(&ident, &message_id, &sender_wire).await
         })
     })
 }

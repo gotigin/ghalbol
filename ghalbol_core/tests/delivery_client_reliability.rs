@@ -5,6 +5,7 @@ use std::time::Duration;
 
 use futures_util::{SinkExt, StreamExt};
 use ghalbol_core::delivery_client::connect_and_auth;
+use ghalbol_core::delivery_msg_v1::open_text_from_envelope;
 use ghalbol_delivery::{AppState, DeliveryConfig, app};
 use serde_json::json;
 use tokio::net::TcpListener;
@@ -197,5 +198,27 @@ async fn the_sender_gets_the_receipts_the_recipient_signed() {
         let frame = a.recv_push().await.unwrap().expect(push);
         assert_eq!(frame["type"], format!("message.{push}_to_sender"));
         check(&frame["receipt"], state);
+    }
+}
+
+/// A long message arrives whole, both live and when it was waiting.
+#[tokio::test]
+async fn a_long_message_arrives_whole() {
+    let url = start_delivery_server(DeliveryConfig::default()).await;
+    let (_ks_a, sender) = ghalbol_core::create_keystore_v1("pw", None).unwrap();
+    let (_ks_b, recipient) = ghalbol_core::create_keystore_v1("pw2", None).unwrap();
+    let mut a = connect_and_auth(&url, &sender, None).await.unwrap();
+    let mut b = connect_and_auth(&url, &recipient, None).await.unwrap();
+    let text = "long ".repeat(100_000);
+    a.upload_text(&sender, "long", &recipient.identity_wire(), &text, None, 1_000, None)
+        .await
+        .unwrap();
+    let live = b.recv_push().await.unwrap().expect("live");
+    drop(b);
+    let mut b = connect_and_auth(&url, &recipient, None).await.unwrap();
+    let waiting = b.recv_push().await.unwrap().expect("waiting");
+    for frame in [live, waiting] {
+        let (_, _, got) = open_text_from_envelope(&recipient, &frame["envelope"]).unwrap();
+        assert!(got == text);
     }
 }

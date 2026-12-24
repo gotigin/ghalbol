@@ -288,7 +288,6 @@ msg_saved_to	Salvat în {path}
 msg_saved_to_downloads_as	Salvat în Descărcări ca {name}
 msg_could_not_save_attachment	Atașamentul nu a putut fi salvat: {error}
 msg_attachment_missing	Fișierul atașat lipsește
-msg_attachment_too_large_to_save	Atașamentul este prea mare pentru a fi salvat
 msg_attachment_too_large	Fișierul atașat este prea mare.
 msg_attachment_empty	Atașamentul este gol.
 msg_attachment_offer_expired	Fișierul oferit a expirat.

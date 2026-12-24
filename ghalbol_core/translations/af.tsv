@@ -306,7 +306,6 @@ msg_saved_to	Gestoor in {path}
 msg_saved_to_downloads_as	In Aflaaie gestoor as {name}
 msg_could_not_save_attachment	Kon nie aanhangsel stoor nie: {error}
 msg_attachment_missing	Die aanhangsellêer ontbreek
-msg_attachment_too_large_to_save	Die aanhangsellêer is te groot om te stoor
 msg_attachment_too_large	Die aanhangsellêer is te groot.
 msg_attachment_empty	Die aanhangsel is leeg.
 msg_attachment_offer_expired	Die aanhangsel is nie meer beskikbaar nie.

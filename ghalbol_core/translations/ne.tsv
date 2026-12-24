@@ -306,7 +306,6 @@ msg_saved_to	{path} मा सेभ भयो
 msg_saved_to_downloads_as	डाउनलोड फोल्डरमा {name} नामले सेभ भयो
 msg_could_not_save_attachment	संलग्न फाइल सेभ गर्न सकिएन: {error}
 msg_attachment_missing	संलग्न फाइल भेटिएन
-msg_attachment_too_large_to_save	संलग्न फाइल सेभ गर्न धेरै ठूलो छ
 msg_attachment_too_large	संलग्न फाइल धेरै ठूलो छ।
 msg_attachment_empty	संलग्न फाइल खाली छ।
 msg_attachment_offer_expired	यो फाइल अब उपलब्ध छैन — पठाउने अवधि सकियो।

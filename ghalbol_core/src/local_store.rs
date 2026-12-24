@@ -24,6 +24,9 @@ const TAG_LEN: usize = 16;
 /// Sealed size minus plain size.
 pub(crate) const OVERHEAD: u64 = (HEADER_LEN + TAG_LEN) as u64;
 
+/// Sealed size minus plain size of one piece ([`crate::piece_file`]).
+pub(crate) const PIECE_OVERHEAD: u64 = (NONCE_LEN + TAG_LEN) as u64;
+
 const KDF_SALT: &[u8] = b"ghalbol.local_store.v1";
 
 /// Key for this identity's files.
@@ -99,6 +102,31 @@ impl StoreKey {
         sealed.drain(..HEADER_LEN);
         Ok(sealed)
     }
+
+    /// `nonce24 ‖ ciphertext ‖ tag16`, bound to `aad`. For [`crate::piece_file`] only.
+    pub(crate) fn seal_piece(&self, aad: &[u8], plain: &[u8]) -> io::Result<Vec<u8>> {
+        let mut out = vec![0u8; NONCE_LEN];
+        OsRng.fill_bytes(&mut out);
+        let nonce = *XNonce::from_slice(&out);
+        out.extend_from_slice(plain);
+        let tag = XChaCha20Poly1305::new(Key::from_slice(&self.seal))
+            .encrypt_in_place_detached(&nonce, aad, &mut out[NONCE_LEN..])
+            .map_err(|_| io::Error::other("local store: seal failed"))?;
+        out.extend_from_slice(&tag);
+        Ok(out)
+    }
+
+    pub(crate) fn open_piece(&self, aad: &[u8], mut sealed: Vec<u8>) -> io::Result<Vec<u8>> {
+        let damaged = || io::Error::new(io::ErrorKind::InvalidData, "local store: cannot open piece");
+        let body_end = sealed.len().checked_sub(TAG_LEN).filter(|n| *n >= NONCE_LEN).ok_or_else(damaged)?;
+        let tag = sealed.split_off(body_end);
+        let (nonce, body) = sealed.split_at_mut(NONCE_LEN);
+        XChaCha20Poly1305::new(Key::from_slice(&self.seal))
+            .decrypt_in_place_detached(XNonce::from_slice(nonce), aad, body, Tag::from_slice(&tag))
+            .map_err(|_| damaged())?;
+        sealed.drain(..NONCE_LEN);
+        Ok(sealed)
+    }
 }
 
 fn expand(salt: &[u8], ikm: &[u8], info: &[u8], out: &mut [u8]) {
@@ -142,7 +170,7 @@ pub(crate) fn write_atomic(path: &Path, bytes: &[u8]) -> io::Result<()> {
 }
 
 /// Best effort: makes a rename or removal in `path`'s folder survive power loss (Unix).
-fn sync_dir(path: &Path) {
+pub(crate) fn sync_dir(path: &Path) {
     if let Some(dir) = path.parent().and_then(|p| fs::File::open(p).ok()) {
         let _ = dir.sync_all();
     }

@@ -306,7 +306,6 @@ msg_saved_to	An ajiye a {path}
 msg_saved_to_downloads_as	An ajiye a Saukarwa a matsayin {name}
 msg_could_not_save_attachment	Ba a iya ajiye abin da aka haɗa ba: {error}
 msg_attachment_missing	Fayil ɗin da aka haɗa ba ya nan
-msg_attachment_too_large_to_save	Fayil ɗin da aka haɗa ya yi girma da yawa don ajiyewa
 msg_attachment_too_large	Fayil ɗin da aka haɗa ya yi girma da yawa.
 msg_attachment_empty	Abin da aka haɗa babu komai.
 msg_attachment_offer_expired	Lokacin sauke abin da aka haɗa ya ƙare.

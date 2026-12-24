@@ -306,7 +306,6 @@ msg_saved_to	Shranjeno v {path}
 msg_saved_to_downloads_as	Shranjeno v Prenose kot {name}
 msg_could_not_save_attachment	Priloge ni bilo mogoče shraniti: {error}
 msg_attachment_missing	Datoteka priloge manjka
-msg_attachment_too_large_to_save	Datoteka priloge je prevelika za shranjevanje
 msg_attachment_too_large	Datoteka priloge je prevelika.
 msg_attachment_empty	Priloga je prazna.
 msg_attachment_offer_expired	Ponudba priloge je potekla.

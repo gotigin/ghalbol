@@ -306,7 +306,6 @@ msg_saved_to	Gemt i {path}
 msg_saved_to_downloads_as	Gemt i Overførsler som {name}
 msg_could_not_save_attachment	Kunne ikke gemme den vedhæftede fil: {error}
 msg_attachment_missing	Den vedhæftede fil mangler
-msg_attachment_too_large_to_save	Den vedhæftede fil er for stor til at blive gemt
 msg_attachment_too_large	Den vedhæftede fil er for stor.
 msg_attachment_empty	Den vedhæftede fil er tom.
 msg_attachment_offer_expired	Den vedhæftede fil er ikke længere tilgængelig.

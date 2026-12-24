@@ -1,12 +1,13 @@
 //! Delivery-server voice played receipts (`inbox.played` / `message.played_to_sender`).
 //!
 //! Fired once when inbound voice playback ends naturally (not user stop). No chat-room gate.
+//! The delivery worker sends them on the session it already has; the caller never waits.
 
 use std::collections::HashSet;
 use std::sync::{Mutex, OnceLock};
 
 use crate::contacts_v1::is_valid_public_key_hex;
-use crate::delivery_client::blocking_inbox_played;
+use crate::delivery_client::DeliverySession;
 use crate::dm_event_handler::active_app_namespace;
 use crate::dm_transcript_store::{load_merged, patch_inbound_played_ack_sent_global};
 use crate::p2p::native_log;
@@ -15,7 +16,9 @@ use crate::p2p::native_log;
 struct PendingDeliveryPlayedAck {
     message_id: String,
     sender_wire: String,
-    queued_at_ms: i64,
+    failed_tries: u32,
+    /// Not before this time; 0 before the first try.
+    next_try_at_ms: i64,
 }
 
 fn pending_mx() -> &'static Mutex<Vec<PendingDeliveryPlayedAck>> {
@@ -61,7 +64,8 @@ fn enqueue_pending(message_id: &str, sender_wire: &str) {
     q.push(PendingDeliveryPlayedAck {
         message_id: mid.to_string(),
         sender_wire: sender,
-        queued_at_ms: now_ms(),
+        failed_tries: 0,
+        next_try_at_ms: 0,
     });
 }
 
@@ -93,13 +97,14 @@ pub(crate) fn clear_delivery_played_ack_in_flight() {
     }
 }
 
-fn bump_pending_retry_timestamp(message_id: &str, sender_wire: &str) {
+fn mark_pending_failed(message_id: &str, sender_wire: &str) {
     let mid = message_id.trim();
     let sender = normalize_pk(sender_wire);
     if let Ok(mut q) = pending_mx().lock() {
         for p in q.iter_mut() {
             if p.message_id == mid && p.sender_wire == sender {
-                p.queued_at_ms = now_ms();
+                p.next_try_at_ms = now_ms() + crate::delivery_client::receipt_retry_wait_ms(p.failed_tries);
+                p.failed_tries += 1;
             }
         }
     }
@@ -138,57 +143,54 @@ fn patch_already_sent(ns: &str, sender_pk: &str, message_id: &str) -> bool {
     })
 }
 
-fn send_inbox_played(ws_url: &str, message_id: &str, sender_pk: &str) -> bool {
+/// `Err`: the server refused it or the session is gone. It stays queued and waits longer each time.
+async fn send_inbox_played(
+    ident: &crate::DecryptedIdentity,
+    session: &mut DeliverySession,
+    message_id: &str,
+    sender_pk: &str,
+) -> Result<(), String> {
     if !claim_in_flight(message_id) {
-        return false;
+        return Ok(());
     }
     let _guard = PlayedAckInFlightGuard {
         message_id: message_id.trim().to_string(),
     };
-    match blocking_inbox_played(ws_url, message_id, sender_pk) {
-        Ok(()) => {
-            if !patch_played_ack_sent(message_id) {
-                native_log::warn(
-                    "delivery_played",
-                    format!(
-                        "inbox.played ok but transcript patch failed mid={message_id} sender={sender_pk}"
-                    ),
-                );
-                bump_pending_retry_timestamp(message_id, sender_pk);
-                return false;
-            }
-            dequeue_pending(message_id, sender_pk);
-            native_log::info(
-                "delivery_played",
-                format!("inbox.played sent mid={message_id} sender={sender_pk}"),
-            );
-            true
-        }
-        Err(e) => {
-            native_log::warn(
-                "delivery_played",
-                format!("inbox.played failed mid={message_id} sender={sender_pk}: {e}"),
-            );
-            bump_pending_retry_timestamp(message_id, sender_pk);
-            false
-        }
+    if let Err(e) = session.inbox_played(ident, message_id, sender_pk).await {
+        native_log::warn(
+            "delivery_played",
+            format!("inbox.played failed mid={message_id} sender={sender_pk}: {e}"),
+        );
+        mark_pending_failed(message_id, sender_pk);
+        return Err(e);
     }
+    if patch_played_ack_sent(message_id) {
+        dequeue_pending(message_id, sender_pk);
+        native_log::info(
+            "delivery_played",
+            format!("inbox.played sent mid={message_id} sender={sender_pk}"),
+        );
+    } else {
+        native_log::warn(
+            "delivery_played",
+            format!(
+                "inbox.played ok but transcript patch failed mid={message_id} sender={sender_pk}"
+            ),
+        );
+        mark_pending_failed(message_id, sender_pk);
+    }
+    Ok(())
 }
 
-fn drain_pending_played_acks(force: bool) {
-    let Some(url) = crate::delivery_runtime::delivery_url() else {
-        return;
-    };
-    let ws_url = crate::delivery_client::ws_url_from_base(&url);
+async fn drain_pending_played_acks(ident: &crate::DecryptedIdentity, session: &mut DeliverySession) {
     let pending: Vec<PendingDeliveryPlayedAck> = pending_mx()
         .lock()
         .ok()
         .map(|q| q.clone())
         .unwrap_or_default();
     let now = now_ms();
-    const RETRY_MS: i64 = 1000;
     for item in pending {
-        if !force && now.saturating_sub(item.queued_at_ms) < RETRY_MS {
+        if now < item.next_try_at_ms {
             continue;
         }
         let Some(ns) = active_app_namespace() else {
@@ -198,16 +200,22 @@ fn drain_pending_played_acks(force: bool) {
             dequeue_pending(&item.message_id, &item.sender_wire);
             continue;
         }
-        let _ = send_inbox_played(&ws_url, &item.message_id, &item.sender_wire);
+        if send_inbox_played(ident, session, &item.message_id, &item.sender_wire)
+            .await
+            .is_err()
+        {
+            // The rest goes in the next pass, without the one that failed.
+            return;
+        }
     }
 }
 
-/// Retries pending `inbox.played` from the delivery worker loop.
-pub fn delivery_played_ack_upkeep() {
+/// Sends queued `inbox.played` from the delivery worker loop (~1s).
+pub async fn delivery_played_ack_upkeep(ident: &crate::DecryptedIdentity, session: &mut DeliverySession) {
     if !crate::delivery_runtime::delivery_mode_enabled() {
         return;
     }
-    drain_pending_played_acks(false);
+    drain_pending_played_acks(ident, session).await;
 }
 
 /// Voice note finished naturally — delivery path (WAN) or native connect `ack_played`.
@@ -224,7 +232,6 @@ pub fn notify_voice_note_played(sender_pk: &str, message_id: &str) {
     }
     if crate::delivery_runtime::delivery_url().is_some() {
         enqueue_pending(mid, &sender);
-        drain_pending_played_acks(true);
         return;
     }
     let _ = crate::p2p_runtime::queue_played_ack(&sender, mid);

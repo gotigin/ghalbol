@@ -288,7 +288,6 @@ msg_saved_to	{path} منٛز محفوظ
 msg_saved_to_downloads_as	ڈاؤن لوڈس منٛز {name} ناوس تحت محفوظ
 msg_could_not_save_attachment	اٹیچمنٹ ہیوٚک نہٕ محفوظ گٔژھِتھ: {error}
 msg_attachment_missing	اٹیچمنٹ فائل چھےٚ نہٕ موجوٗد
-msg_attachment_too_large_to_save	اٹیچمنٹ فائل چھےٚ محفوظ کرنہٕ خٲطرٕ واریاہ بٔڑ
 msg_attachment_too_large	اٹیچمنٹ فائل چھےٚ واریاہ بٔڑ۔
 msg_attachment_empty	اٹیچمنٹ چھُ خٲلی۔
 msg_attachment_offer_expired	اٹیچمنٹٕچ پیشکش گیہ ختم۔

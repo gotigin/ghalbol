@@ -285,8 +285,8 @@ fn delivery_worker_loop(ws_url: String) {
                                 handle_push_frame(&ident, &mut session, &frame).await
                             }
                             Ok(Ok(None)) | Err(_) => {
-                                delivery_read_ack_upkeep();
-                                delivery_played_ack_upkeep();
+                                delivery_read_ack_upkeep(&ident, &mut session).await;
+                                delivery_played_ack_upkeep(&ident, &mut session).await;
                                 delivery_outbox_upkeep();
                                 // Once per connection, after the waiting messages came in.
                                 if receipt_tries > 0 {

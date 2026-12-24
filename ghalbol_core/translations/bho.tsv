@@ -288,7 +288,6 @@ msg_saved_to	{path} में सहेजल गइल
 msg_saved_to_downloads_as	डाउनलोड में {name} नाम से सहेजल गइल
 msg_could_not_save_attachment	अटैचमेंट सहेजल ना जा सकल: {error}
 msg_attachment_missing	अटैचमेंट फाइल नइखे मिलत
-msg_attachment_too_large_to_save	अटैचमेंट फाइल सहेजे खातिर बहुत बड़ बा
 msg_attachment_too_large	अटैचमेंट फाइल बहुत बड़ बा।
 msg_attachment_empty	अटैचमेंट खाली बा।
 msg_attachment_offer_expired	भेजल फाइल के समय खतम हो गइल।

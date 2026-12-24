@@ -74,17 +74,20 @@ pub fn send_attachment(peer_public_key_hex: &str, file_path: &str) -> Result<(),
     )
 }
 
-/// Android: send a file picked as a `content://` URI. The bytes are copied into app
-/// storage first, because the transcript keeps the sender's local path for **Open**.
+/// Android: send a file picked as a `content://` URI. It is copied into app storage first, because
+/// the picker gives access to it only for now, and because the transcript keeps the sender's local
+/// path for **Open**.
 #[cfg(target_os = "android")]
 pub fn send_picked_attachment(
     app_namespace: &str,
     peer_public_key_hex: &str,
     picked: &str,
 ) -> Result<(), String> {
-    let (name, bytes) =
-        super::read_picked_file(picked, crate::attach_v1::MAX_FILE_SIZE_BYTES as usize)?;
-    let path = crate::attach_v1::stage_picked_file(app_namespace, &name, &bytes)?;
+    let (name, size, mut file) = crate::incoming_call_android::open_content_uri(picked)?;
+    if size.is_some_and(|n| n > crate::attach_v1::MAX_FILE_SIZE_BYTES) {
+        return Err("attachment file is too large".into());
+    }
+    let path = crate::attach_v1::stage_picked_file(app_namespace, &name, &mut file)?;
     send_attachment(peer_public_key_hex, &path.display().to_string())
 }
 
@@ -633,13 +636,7 @@ pub fn remove_opened_copies() {
 /// Copy a downloaded attachment into the user's Downloads folder.
 /// Returns a short status string suitable for the chat status line.
 pub fn save_attachment(local_path: &str) -> Result<String, String> {
-    let cfg = crate::local_media::active_config();
-    if crate::local_media::len(&cfg, local_path)
-        .is_some_and(|n| n > crate::attach_v1::MAX_FILE_SIZE_BYTES)
-    {
-        return Err("Attachment file is too large to save".into());
-    }
-    let bytes = crate::local_media::read_own_file(&cfg, local_path)
+    let content = crate::local_media::own_source(&crate::local_media::active_config(), local_path)
         .map_err(|_| "Attachment file is missing".to_string())?;
     let name = crate::attach_v1::sanitize_file_name(
         std::path::Path::new(local_path.trim())
@@ -649,7 +646,7 @@ pub fn save_attachment(local_path: &str) -> Result<String, String> {
     );
     #[cfg(target_os = "android")]
     {
-        return crate::incoming_call_android::save_file_to_downloads(&bytes, &name);
+        return crate::incoming_call_android::save_file_to_downloads(&|out| content.copy_to(out), &name);
     }
     #[cfg(not(target_os = "android"))]
     {
@@ -691,7 +688,14 @@ pub fn save_attachment(local_path: &str) -> Result<String, String> {
                 }
             }
         }
-        std::fs::write(&dest, &bytes).map_err(|e| format!("Could not save attachment: {e}"))?;
+        let saved = std::fs::File::create(&dest)
+            .map_err(|e| e.to_string())
+            .and_then(|mut file| content.copy_to(&mut file));
+        if let Err(e) = saved {
+            // Half a file would look like the whole one.
+            let _ = std::fs::remove_file(&dest);
+            return Err(format!("Could not save attachment: {e}"));
+        }
         Ok(format!("Saved to {}", dest.display()))
     }
 }
