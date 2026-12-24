@@ -149,6 +149,38 @@ impl App {
         }
         None
     }
+
+    /// Lift the finger or the mouse from the send button without closing the keyboard.
+    ///
+    /// A Makepad text field gives up the cursor when a press ends anywhere outside it. The message
+    /// was sent when the press began, so its end is moved onto the message box. Returns the event
+    /// to dispatch in place of `event`, if it differs.
+    pub(crate) fn send_release(&self, cx: &Cx, event: &Event) -> Option<Event> {
+        let composer = self.ui.text_input(cx, ids!(composer)).area();
+        if !cx.has_key_focus(composer) {
+            return None;
+        }
+        let send = self.ui.button(cx, ids!(send_button)).area();
+        let rect = composer.clipped_rect(cx);
+        let inside = rect.pos + rect.size * 0.5;
+        match event {
+            Event::TouchUpdate(update) => {
+                let index = update.touches.iter().position(|point| {
+                    matches!(point.state, TouchState::Stop)
+                        && cx.fingers.touch_capture_area(point.uid) == Some(send)
+                })?;
+                let mut moved = update.clone();
+                moved.touches[index].abs = inside;
+                Some(Event::TouchUpdate(moved))
+            }
+            Event::MouseUp(up) if cx.fingers.is_area_captured(send) => {
+                let mut moved = up.clone();
+                moved.abs = inside;
+                Some(Event::MouseUp(moved))
+            }
+            _ => None,
+        }
+    }
 }
 
 #[cfg(test)]

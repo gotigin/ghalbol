@@ -488,6 +488,8 @@ impl App {
         let event = panned.as_ref().unwrap_or(event);
         let held = self.page_drag(cx, event);
         let event = held.as_ref().unwrap_or(event);
+        let released = self.send_release(cx, event);
+        let event = released.as_ref().unwrap_or(event);
         // Edge swipe: left → back, right → forward (Android + desktop).
         if self.edge_swipe_pointer(cx, event) {
             return;
