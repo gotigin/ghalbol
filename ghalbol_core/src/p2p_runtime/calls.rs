@@ -224,22 +224,74 @@ pub fn p2p_call_media(config: &Value) -> Value {
     }))
 }
 
+/// End every call that rang too long. The caller's microphone and camera are already on while it
+/// rings, so they stop here together with the ring, and the peer hears that the call is over.
+pub(crate) fn end_unanswered_calls(now_ms: i64) {
+    let expired = call_state::expire_stale_ringing(now_ms);
+    if expired.is_empty() {
+        return;
+    }
+    crate::incoming_call_notify::dismiss_incoming_call();
+    let out_tx = p2p_mx()
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|h| h.out_tx.clone()));
+    for ring in expired {
+        native_log::info("call", format!("not answered in time call_id={}", ring.call_id));
+        drop_pending_call_invite(&ring.call_id);
+        let had_media = crate::p2p::call_active::take_if_call(&ring.call_id).is_some();
+        if had_media {
+            #[cfg(any(
+                target_os = "linux",
+                target_os = "macos",
+                target_os = "windows",
+                target_os = "android"
+            ))]
+            crate::call_pictures::clear_call_pictures();
+        }
+        if let Some(out_tx) = &out_tx {
+            for cmd in unanswered_call_cmds(&ring, had_media) {
+                let _ = out_tx.send(cmd);
+            }
+        }
+        let reason = if ring.incoming { "missed" } else { "ui_hangup" };
+        crate::call_history::record_ring_outcome(
+            &ring.call_id,
+            &ring.peer_public_key_hex,
+            ring.video_enabled,
+            reason,
+        );
+    }
+}
+
+/// What the worker must do for a ring that ran out. A missed ring without media of its own sends
+/// nothing: stopping media here would disturb another call that is going on.
+fn unanswered_call_cmds(ring: &call_state::ExpiredRing, had_media: bool) -> Vec<OutboundCmd> {
+    let mut cmds = Vec::new();
+    if had_media || !ring.incoming {
+        cmds.push(OutboundCmd::CallMediaStop {
+            call_id: ring.call_id.clone(),
+        });
+        cmds.push(OutboundCmd::CallVideoStop {
+            call_id: ring.call_id.clone(),
+        });
+    }
+    if !ring.incoming {
+        cmds.push(OutboundCmd::SendCallSignal {
+            recipient_public_key_hex: ring.peer_public_key_hex.clone(),
+            call_id: ring.call_id.clone(),
+            signal_kind: CallSigKind::Hangup,
+            payload: serde_json::json!({}),
+            signal_id: new_msg_id_for_ffi(),
+        });
+    }
+    cmds
+}
+
 /// Snapshot of native call signaling/media (UI re-sync when the app was backgrounded or killed).
 pub fn p2p_call_status(_config: &Value) -> Value {
     let now = call_state::now_ms();
-    let expired = call_state::expire_stale_ringing(now);
-    if !expired.is_empty() {
-        crate::incoming_call_notify::dismiss_incoming_call();
-        for ring in expired {
-            let reason = if ring.incoming { "missed" } else { "ui_hangup" };
-            crate::call_history::record_ring_outcome(
-                &ring.call_id,
-                &ring.peer_public_key_hex,
-                ring.video_enabled,
-                reason,
-            );
-        }
-    }
+    end_unanswered_calls(now);
     let media = crate::p2p::call_active::snapshot();
     // Ringing phases win for Accept / "Calling…" even when early media already
     // opened the audio pipeline (host starts media on dial before accept).
@@ -398,3 +450,57 @@ pub fn p2p_call_video(config: &Value) -> Value {
     }))
 }
 
+#[cfg(test)]
+mod unanswered_call_tests {
+    use super::*;
+    use crate::call_state::{ExpiredRing, MAX_LIVE_CALL_INVITE_AGE_MS, now_ms};
+
+    const PK: &str = "03c1b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+
+    #[test]
+    fn an_unanswered_dial_leaves_no_active_call() {
+        let _lock = call_state::lock_call_state_tests();
+        call_state::clear_all_calls();
+        call_state::apply_outbound_ex(PK, "dial-1", CallSigKind::Invite, true).unwrap();
+        crate::p2p::call_active::on_voice_start("dial-1", PK);
+        end_unanswered_calls(now_ms());
+        assert!(crate::p2p::call_active::snapshot().is_some(), "still ringing");
+
+        end_unanswered_calls(now_ms() + MAX_LIVE_CALL_INVITE_AGE_MS + 1_000);
+        assert!(crate::p2p::call_active::snapshot().is_none());
+        assert!(call_state::first_outgoing_ringing().is_none());
+    }
+
+    #[test]
+    fn a_missed_ring_leaves_another_call_alone() {
+        let _lock = call_state::lock_call_state_tests();
+        call_state::clear_all_calls();
+        crate::p2p::call_active::on_voice_start("talking", PK);
+        call_state::apply_inbound_ex(PK, "missed-1", CallSigKind::Invite, false).unwrap();
+        end_unanswered_calls(now_ms() + MAX_LIVE_CALL_INVITE_AGE_MS + 1_000);
+        assert!(crate::p2p::call_active::take_if_call("talking").is_some());
+    }
+
+    #[test]
+    fn only_the_caller_stops_media_and_hangs_up() {
+        let ring = |incoming| ExpiredRing {
+            peer_public_key_hex: PK.into(),
+            call_id: "c".into(),
+            incoming,
+            video_enabled: true,
+        };
+        assert!(matches!(
+            unanswered_call_cmds(&ring(false), true)[..],
+            [
+                OutboundCmd::CallMediaStop { .. },
+                OutboundCmd::CallVideoStop { .. },
+                OutboundCmd::SendCallSignal {
+                    signal_kind: CallSigKind::Hangup,
+                    ..
+                },
+            ]
+        ));
+        assert!(unanswered_call_cmds(&ring(true), false).is_empty());
+        assert_eq!(unanswered_call_cmds(&ring(true), true).len(), 2);
+    }
+}

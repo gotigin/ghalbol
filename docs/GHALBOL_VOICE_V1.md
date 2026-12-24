@@ -44,6 +44,10 @@ All envelopes use `ghalbol.share = ghalbol_call_v1`, `ref_id` = `call_id`, encry
 | `incoming_ringing` | Peer sent `invite`. |
 | `connected` | Accepted; native media may still be starting. |
 
+A ring ends after 45 seconds without an answer (`end_unanswered_calls`, checked every second even
+while the screen is off). The caller's microphone, camera and sound stop at that moment, the call
+is written to the chat, and the caller sends `hangup`.
+
 `video_on` / `video_off` / `key_request` are only valid when a call exists for that `call_id`.
 
 ---
