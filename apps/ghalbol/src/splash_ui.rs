@@ -505,14 +505,8 @@ script_mod! {
                                     }
                                 }
                             }
-                            // List and room headers share one colour; without this they ran together.
-                            chat_divider := SolidView{
-                                visible: false
-                                show_bg: true
-                                draw_bg.color: #C5D0DE
-                                width: 1
-                                height: Fill
-                            }
+                            // Drag it to share out the width (`pane_divider.rs`).
+                            chat_divider := PaneDivider{ visible: false }
                             chat_col := SolidView{
                                 show_bg: true
                                 draw_bg.color: #ECE5DD
@@ -762,6 +756,8 @@ script_mod! {
                                                         else if line.read == "1"
                                                             TextBubble{
                                                                 draw_bg.color: #D6E8FF
+                                                                align.x: line.words_from
+                                                                main.align.x: line.words_from
                                                                 main.body.text: line.body
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who
@@ -776,6 +772,8 @@ script_mod! {
                                                         else if line.read == "failed"
                                                             TextBubble{
                                                                 draw_bg.color: #D6E8FF
+                                                                align.x: line.words_from
+                                                                main.align.x: line.words_from
                                                                 main.body.text: line.body
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who
@@ -790,6 +788,8 @@ script_mod! {
                                                         else
                                                             TextBubble{
                                                                 draw_bg.color: #D6E8FF
+                                                                align.x: line.words_from
+                                                                main.align.x: line.words_from
                                                                 main.body.text: line.body
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who
@@ -958,6 +958,8 @@ script_mod! {
                                                             }
                                                         else
                                                             TextBubble{
+                                                                align.x: line.words_from
+                                                                main.align.x: line.words_from
                                                                 main.body.text: line.body
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who

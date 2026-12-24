@@ -1,0 +1,47 @@
+diff --git a/widgets/src/text_input.rs b/widgets/src/text_input.rs
+index aa3821b4..c5da730d 100644
+--- a/widgets/src/text_input.rs
++++ b/widgets/src/text_input.rs
+@@ -2651,7 +2651,10 @@ fn handle_event(&mut self, cx: &mut Cx, event: &Event, _scope: &mut Scope) {
+                 ..
+             }) if device.is_primary_hit() && !scrollbar_captured => {
+                 self.reset_blink_timer(cx);
+-                self.set_key_focus(cx);
++                // A finger may be about to scroll the page: only its tap opens the keyboard.
++                if !device.is_touch() {
++                    self.set_key_focus(cx);
++                }
+                 let rel = abs - self.text_area.rect(cx).pos;
+                 let Ok(cursor) =
+                     self.point_in_lpxs_to_cursor(Point::new(rel.x as f32, rel.y as f32))
+@@ -2719,6 +2722,9 @@ fn handle_event(&mut self, cx: &mut Cx, event: &Event, _scope: &mut Scope) {
+                 }
+ 
+                 if fe.is_over && fe.was_tap() {
++                    if fe.device.is_touch() {
++                        self.set_key_focus(cx);
++                    }
+                     if fe.has_hovers() {
+                         self.animator_play(cx, ids!(hover.on));
+                     } else {
+@@ -2729,6 +2735,9 @@ fn handle_event(&mut self, cx: &mut Cx, event: &Event, _scope: &mut Scope) {
+                 }
+             }
+             Hit::FingerLongPress(lp) => {
++                if lp.device.is_touch() {
++                    self.set_key_focus(cx);
++                }
+                 self.preserved_selection_cursor = None;
+ 
+                 // Select word at long press position
+@@ -2768,6 +2777,10 @@ fn handle_event(&mut self, cx: &mut Cx, event: &Event, _scope: &mut Scope) {
+                     return;
+                 }
+ 
++                if device.is_touch() && !cx.has_key_focus(self.draw_bg.area()) {
++                    return;
++                }
++
+                 // Clear preserved cursor - user is dragging to select
+                 self.preserved_selection_cursor = None;
+                 self.reset_blink_timer(cx);
