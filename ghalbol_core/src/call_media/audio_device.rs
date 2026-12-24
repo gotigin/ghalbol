@@ -12,7 +12,7 @@
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use tokio::sync::mpsc;
 
@@ -403,11 +403,11 @@ mod device_backend {
         }
     }
 
-    /// Open streams, and the audio thread's end of the speaker queue.
-    pub(super) struct OpenDevices<S> {
-        pub(super) streams: S,
+    /// An open speaker stream, and the audio thread's end of its queue.
+    pub(super) struct OpenSpeaker<S> {
+        pub(super) stream: S,
         pub(super) rate: u32,
-        pub(super) speaker: rtrb::Producer<f32>,
+        pub(super) queue: rtrb::Producer<f32>,
         pub(super) state: Arc<SpeakerState>,
     }
 
@@ -427,13 +427,17 @@ mod device_backend {
     }
 
     #[cfg(not(target_os = "android"))]
-    use super::cpal_device::open;
+    use super::cpal_device::{open_mic, open_speaker};
     #[cfg(target_os = "android")]
-    use super::oboe_device::open;
+    use super::oboe_device::{open_mic, open_speaker};
 
-    /// Wait before devices are opened again after they went away.
+    /// Wait before a device is opened again when that just failed, or when it left at once.
     const REOPEN_WAIT: Duration = Duration::from_millis(200);
+    /// Wait before looking for a microphone again.
+    const MIC_RETRY: Duration = Duration::from_secs(2);
 
+    /// Runs the speaker, and the microphone on a thread of its own: a new route (speaker button,
+    /// headset) closes both, and neither should wait for the other to come back.
     fn audio_thread_main(
         stop: Arc<AtomicBool>,
         cap_tx: mpsc::Sender<Vec<i16>>,
@@ -441,48 +445,100 @@ mod device_backend {
         want_tx: mpsc::Sender<()>,
         ready_tx: std::sync::mpsc::Sender<Result<(), String>>,
     ) {
-        // Set by a stream whose device went away, for example a headset that was unplugged.
+        // Set by a stream whose device went away.
         let gone = Arc::new(AtomicBool::new(false));
-        let mut devices = match open(&cap_tx, &gone) {
-            Ok(d) => d,
+        let mut speaker = match open_speaker(&gone) {
+            Ok(s) => s,
             Err(e) => {
                 let _ = ready_tx.send(Err(e));
                 return;
             }
         };
         let _ = ready_tx.send(Ok(()));
-        while run_devices(&stop, &gone, devices, &mut playout_rx, &want_tx) {
-            log_audio_info("audio device went away, opening the current one".to_string());
-            devices = loop {
+        let mic_stop = Arc::clone(&stop);
+        let mic = std::thread::Builder::new()
+            .name("ghalbol-mic".into())
+            .spawn(move || mic_thread_main(&mic_stop, &cap_tx))
+            .map_err(|e| log_audio_warn(format!("mic thread: {e}")))
+            .ok();
+        'call: loop {
+            let opened = Instant::now();
+            if !run_speaker(&stop, &gone, speaker, &mut playout_rx, &want_tx) {
+                break;
+            }
+            log_audio_info("speaker went away, opening the current one".to_string());
+            if opened.elapsed() < REOPEN_WAIT {
                 std::thread::sleep(REOPEN_WAIT);
+            }
+            speaker = loop {
                 if stop.load(Ordering::Relaxed) {
-                    return;
+                    break 'call;
                 }
                 gone.store(false, Ordering::Relaxed);
-                match open(&cap_tx, &gone) {
-                    Ok(d) => break d,
-                    Err(e) => log_audio_warn(format!("open audio again: {e}")),
+                match open_speaker(&gone) {
+                    Ok(s) => break s,
+                    Err(e) => {
+                        log_audio_warn(format!("open speaker again: {e}"));
+                        std::thread::sleep(REOPEN_WAIT);
+                    }
                 }
             };
+        }
+        // The session may have ended first; the mic must close as well.
+        stop.store(true, Ordering::Relaxed);
+        if let Some(mic) = mic {
+            let _ = mic.join();
         }
         log_audio_info("audio devices stopped".to_string());
     }
 
-    /// Bridge engine playout (mono 48 kHz) → device queue. Returns true when a device went away
-    /// and the call goes on.
-    fn run_devices<S>(
+    /// The mic is optional: a call still works one-way without it, and one that is connected
+    /// later is picked up.
+    fn mic_thread_main(stop: &AtomicBool, cap_tx: &mpsc::Sender<Vec<i16>>) {
+        const POLL: Duration = Duration::from_millis(10);
+        let gone = Arc::new(AtomicBool::new(false));
+        let mut warned = false;
+        while !stop.load(Ordering::Relaxed) {
+            gone.store(false, Ordering::Relaxed);
+            let opened = Instant::now();
+            let wait = match open_mic(cap_tx, &gone) {
+                Ok(_mic) => {
+                    warned = false;
+                    while !stop.load(Ordering::Relaxed) && !gone.load(Ordering::Relaxed) {
+                        std::thread::sleep(POLL);
+                    }
+                    REOPEN_WAIT.saturating_sub(opened.elapsed())
+                }
+                Err(e) => {
+                    if !warned {
+                        log_audio_warn(format!("no mic, the call is playback-only: {e}"));
+                    }
+                    warned = true;
+                    MIC_RETRY
+                }
+            };
+            let until = Instant::now() + wait;
+            while !stop.load(Ordering::Relaxed) && Instant::now() < until {
+                std::thread::sleep(POLL);
+            }
+        }
+    }
+
+    /// Bridge engine playout (mono 48 kHz) → speaker queue. Returns true when the speaker went
+    /// away and the call goes on.
+    fn run_speaker<S>(
         stop: &AtomicBool,
         gone: &AtomicBool,
-        devices: OpenDevices<S>,
+        speaker: OpenSpeaker<S>,
         playout_rx: &mut mpsc::Receiver<Vec<i16>>,
         want_tx: &mpsc::Sender<()>,
     ) -> bool {
-        let OpenDevices {
-            streams: _streams,
+        let OpenSpeaker {
+            stream: _stream,
             rate,
-            mut speaker,
+            queue: mut speaker,
             state,
-        } = devices;
+        } = speaker;
         let mut pacer = PlayoutPacer::new(rate);
         let mut requested = 0usize;
         let mut resampler = LinearResampler::new(ENGINE_RATE, rate);
@@ -526,7 +582,7 @@ mod device_backend {
 /// Desktop streams.
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))]
 mod cpal_device {
-    use super::device_backend::{MicFeed, OpenDevices, SpeakerFeed, speaker_queue};
+    use super::device_backend::{MicFeed, OpenSpeaker, SpeakerFeed, speaker_queue};
     use super::*;
 
     use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
@@ -557,56 +613,39 @@ mod cpal_device {
         }
     }
 
-    pub(super) fn open(
-        cap_tx: &mpsc::Sender<Vec<i16>>,
+    pub(super) fn open_speaker(
         gone: &Arc<AtomicBool>,
-    ) -> Result<OpenDevices<(cpal::Stream, Option<cpal::Stream>)>, String> {
-        let host = cpal::default_host();
-        let out_dev = host
+    ) -> Result<OpenSpeaker<cpal::Stream>, String> {
+        let dev = cpal::default_host()
             .default_output_device()
             .ok_or("no default output device")?;
-        let default = out_dev
+        let default = dev
             .default_output_config()
             .map_err(|e| format!("output config: {e}"))?;
-        let out = match out_dev.supported_output_configs() {
+        let config = match dev.supported_output_configs() {
             Ok(ranges) => at_engine_rate(default, ranges),
             Err(_) => default,
         };
-        let rate = out.sample_rate().0;
-        let (speaker, feed, state) = speaker_queue(rate);
-        let out_stream = build_output_stream(&out_dev, &out, feed, gone)?;
-
-        // The mic is optional: a call still works one-way without it.
-        let in_stream = match host.default_input_device() {
-            Some(dev) => open_mic(&dev, cap_tx, gone)
-                .map_err(|e| log_audio_warn(format!("mic disabled: {e}")))
-                .ok(),
-            None => {
-                log_audio_warn("no default input device — call is playback-only".to_string());
-                None
-            }
-        };
-        out_stream
-            .play()
-            .map_err(|e| format!("start output: {e}"))?;
-        log_audio_info(format!(
-            "audio devices up: out {rate}Hz x{}, mic {}",
-            out.channels(),
-            if in_stream.is_some() { "on" } else { "off" }
-        ));
-        Ok(OpenDevices {
-            streams: (out_stream, in_stream),
+        let rate = config.sample_rate().0;
+        let (queue, feed, state) = speaker_queue(rate);
+        let stream = build_output_stream(&dev, &config, feed, gone)?;
+        stream.play().map_err(|e| format!("start output: {e}"))?;
+        log_audio_info(format!("speaker up: {rate}Hz x{}", config.channels()));
+        Ok(OpenSpeaker {
+            stream,
             rate,
-            speaker,
+            queue,
             state,
         })
     }
 
-    fn open_mic(
-        dev: &cpal::Device,
+    pub(super) fn open_mic(
         cap_tx: &mpsc::Sender<Vec<i16>>,
         gone: &Arc<AtomicBool>,
     ) -> Result<cpal::Stream, String> {
+        let dev = cpal::default_host()
+            .default_input_device()
+            .ok_or("no default input device")?;
         let default = dev
             .default_input_config()
             .map_err(|e| format!("input config: {e}"))?;
@@ -616,12 +655,17 @@ mod cpal_device {
         };
         let feed = MicFeed::new(config.sample_rate().0, cap_tx.clone());
         let stream = match config.sample_format() {
-            cpal::SampleFormat::F32 => build_input::<f32>(dev, &config, feed, gone),
-            cpal::SampleFormat::I16 => build_input::<i16>(dev, &config, feed, gone),
-            cpal::SampleFormat::U16 => build_input::<u16>(dev, &config, feed, gone),
+            cpal::SampleFormat::F32 => build_input::<f32>(&dev, &config, feed, gone),
+            cpal::SampleFormat::I16 => build_input::<i16>(&dev, &config, feed, gone),
+            cpal::SampleFormat::U16 => build_input::<u16>(&dev, &config, feed, gone),
             other => Err(format!("unsupported input format {other:?}")),
         }?;
         stream.play().map_err(|e| format!("start mic: {e}"))?;
+        log_audio_info(format!(
+            "mic up: {}Hz x{}",
+            config.sample_rate().0,
+            config.channels()
+        ));
         Ok(stream)
     }
 
@@ -695,7 +739,7 @@ mod cpal_device {
 /// microphone tuning, and the route that `CallAudioRoute` picks. cpal cannot ask for that.
 #[cfg(target_os = "android")]
 mod oboe_device {
-    use super::device_backend::{MicFeed, OpenDevices, SpeakerFeed, speaker_queue};
+    use super::device_backend::{MicFeed, OpenSpeaker, SpeakerFeed, speaker_queue};
     use super::*;
 
     use oboe::{
@@ -754,17 +798,11 @@ mod oboe_device {
         }
     }
 
-    type Streams = (
-        AudioStreamAsync<Output, Speaker>,
-        Option<AudioStreamAsync<Input, Mic>>,
-    );
-
-    pub(super) fn open(
-        cap_tx: &mpsc::Sender<Vec<i16>>,
+    pub(super) fn open_speaker(
         gone: &Arc<AtomicBool>,
-    ) -> Result<OpenDevices<Streams>, String> {
-        let (speaker, feed, state) = speaker_queue(ENGINE_RATE);
-        let mut output = AudioStreamBuilder::default()
+    ) -> Result<OpenSpeaker<AudioStreamAsync<Output, Speaker>>, String> {
+        let (queue, feed, state) = speaker_queue(ENGINE_RATE);
+        let mut stream = AudioStreamBuilder::default()
             .set_output()
             .set_mono()
             .set_f32()
@@ -782,27 +820,22 @@ mod oboe_device {
             .open_stream()
             .map_err(|e| format!("open output: {e:?}"))?;
 
-        // The mic is optional: a call still works one-way without it.
-        let mic = open_mic(cap_tx, gone)
-            .map_err(|e| log_audio_warn(format!("mic disabled: {e}")))
-            .ok();
-        output.start().map_err(|e| format!("start output: {e:?}"))?;
+        stream.start().map_err(|e| format!("start output: {e:?}"))?;
         log_audio_info(format!(
-            "audio devices up: out {}Hz {:?} {:?}, mic {}",
-            output.get_sample_rate(),
-            output.get_audio_api(),
-            output.get_performance_mode(),
-            if mic.is_some() { "on" } else { "off" }
+            "speaker up: {}Hz {:?} {:?}",
+            stream.get_sample_rate(),
+            stream.get_audio_api(),
+            stream.get_performance_mode(),
         ));
-        Ok(OpenDevices {
-            streams: (output, mic),
+        Ok(OpenSpeaker {
+            stream,
             rate: ENGINE_RATE,
-            speaker,
+            queue,
             state,
         })
     }
 
-    fn open_mic(
+    pub(super) fn open_mic(
         cap_tx: &mpsc::Sender<Vec<i16>>,
         gone: &Arc<AtomicBool>,
     ) -> Result<AudioStreamAsync<Input, Mic>, String> {
@@ -823,6 +856,12 @@ mod oboe_device {
             .open_stream()
             .map_err(|e| format!("open mic: {e:?}"))?;
         mic.start().map_err(|e| format!("start mic: {e:?}"))?;
+        log_audio_info(format!(
+            "mic up: {}Hz {:?} {:?}",
+            mic.get_sample_rate(),
+            mic.get_audio_api(),
+            mic.get_performance_mode(),
+        ));
         Ok(mic)
     }
 }

@@ -209,30 +209,35 @@ mod imp {
         })
     }
 
+    /// Use the connected headset, or else what the speaker button says. Returns the headset.
+    fn apply_route() -> Option<i32> {
+        let headset = headset().unwrap_or_else(|e| {
+            log_audio_warn(format!("headset check: {e}"));
+            None
+        });
+        let speaker = headset.is_none() && speaker_on();
+        log_audio_info(format!(
+            "call sound route: headset {headset:?}, speaker {speaker}"
+        ));
+        if let Err(e) = set_speakerphone(speaker) {
+            log_audio_warn(format!("call sound route: {e}"));
+        }
+        headset
+    }
+
     /// Follow headsets that come and go: a connected one is used at once, as in other call apps,
     /// and the person's speaker choice applies again when it leaves.
-    fn follow_headset(stop: &AtomicBool) {
-        let mut last: Option<Option<i32>> = None;
-        while !stop.load(Ordering::Relaxed) {
-            match headset() {
-                Ok(now) if last != Some(now) => {
-                    last = Some(now);
-                    let speaker = now.is_none() && speaker_on();
-                    log_audio_info(format!(
-                        "call sound route: headset {now:?}, speaker {speaker}"
-                    ));
-                    if let Err(e) = set_speakerphone(speaker) {
-                        log_audio_warn(format!("call sound route: {e}"));
-                    }
-                }
-                Ok(_) => {}
-                Err(e) => {
-                    log_audio_warn(format!("headset check stopped: {e}"));
-                    let _ = set_speakerphone(speaker_on());
-                    return;
-                }
-            }
+    fn follow_headset(stop: &AtomicBool, mut last: Option<i32>) {
+        loop {
             std::thread::park_timeout(HEADSET_POLL);
+            if stop.load(Ordering::Relaxed) {
+                return;
+            }
+            match headset() {
+                Ok(now) if now != last => last = apply_route(),
+                Ok(_) => {}
+                Err(_) => return,
+            }
         }
     }
 
@@ -249,11 +254,13 @@ mod imp {
                     log_audio_warn(format!("call mode: {e}"));
                 }
             }
+            // Before the streams open: a route that changes later closes them again.
+            let headset = apply_route();
             let stop = Arc::new(AtomicBool::new(false));
             let stop_follower = Arc::clone(&stop);
             let follower = std::thread::Builder::new()
                 .name("ghalbol-route".into())
-                .spawn(move || follow_headset(&stop_follower))
+                .spawn(move || follow_headset(&stop_follower, headset))
                 .map_err(|e| log_audio_warn(format!("headset check: {e}")))
                 .ok();
             Self { stop, follower }
