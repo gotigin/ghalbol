@@ -415,3 +415,6 @@ first_start_note	Uhlelo lokusebenza luyalungiswa. Lokhu kudingeka kuphela ngemva
 
 # ——— A newer version of the Linux package ———
 update_ready	Inguqulo entsha isilungile: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Omunye umuntu akakuzwa. Thepha ukuze uvumele imakrofoni.

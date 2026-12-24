@@ -415,3 +415,6 @@ first_start_note	Η εφαρμογή ετοιμάζεται. Αυτό χρειά
 
 # ——— A newer version of the Linux package ———
 update_ready	Μια νέα έκδοση είναι έτοιμη: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Ο άλλος δεν σας ακούει. Πατήστε για να επιτρέψετε το μικρόφωνο.

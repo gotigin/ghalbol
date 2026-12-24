@@ -416,3 +416,6 @@ first_start_note	Getting the app ready. This is only needed after installing or 
 
 # ——— A newer version of the Linux package ———
 update_ready	A new version is ready: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	The other person can't hear you. Tap to allow the microphone.

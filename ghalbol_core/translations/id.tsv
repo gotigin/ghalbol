@@ -393,3 +393,6 @@ first_start_note	Aplikasi sedang disiapkan. Ini hanya diperlukan setelah pemasan
 
 # ——— A newer version of the Linux package ———
 update_ready	Versi baru sudah siap: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Lawan bicara tidak bisa mendengar Anda. Ketuk untuk mengizinkan mikrofon.

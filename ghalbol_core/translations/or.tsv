@@ -393,3 +393,6 @@ first_start_note	ଆପ୍ ପ୍ରସ୍ତୁତ ହେଉଛି। ଏହା
 
 # ——— A newer version of the Linux package ———
 update_ready	ନୂଆ ସଂସ୍କରଣ ପ୍ରସ୍ତୁତ: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	ଅନ୍ୟ ବ୍ୟକ୍ତି ଆପଣଙ୍କୁ ଶୁଣିପାରୁନାହାଁନ୍ତି। ମାଇକ୍ରୋଫୋନକୁ ଅନୁମତି ଦେବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ।

@@ -415,3 +415,6 @@ first_start_note	Tətbiq hazırlanır. Bu, yalnız quraşdırmadan və ya yenil�
 
 # ——— A newer version of the Linux package ———
 update_ready	Yeni versiya hazırdır: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Qarşı tərəf sizi eşitmir. Mikrofona icazə vermək üçün toxunun.

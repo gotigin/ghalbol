@@ -393,3 +393,6 @@ first_start_note	Lietotne tiek sagatavota. Tas ir vajadzīgs tikai pēc instalē
 
 # ——— A newer version of the Linux package ———
 update_ready	Ir gatava jauna versija: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Otra persona jūs nedzird. Pieskarieties, lai atļautu mikrofonu.

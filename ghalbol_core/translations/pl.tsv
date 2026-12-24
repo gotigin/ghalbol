@@ -415,3 +415,6 @@ first_start_note	Przygotowywanie aplikacji. Jest to potrzebne tylko po instalacj
 
 # ——— A newer version of the Linux package ———
 update_ready	Nowa wersja jest gotowa: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Druga osoba Cię nie słyszy. Dotknij, aby zezwolić na mikrofon.

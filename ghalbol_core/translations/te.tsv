@@ -393,3 +393,6 @@ first_start_note	యాప్ సిద్ధమవుతోంది. ఇన్
 
 # ——— A newer version of the Linux package ———
 update_ready	కొత్త వెర్షన్ సిద్ధంగా ఉంది: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	అవతలి వ్యక్తికి మీ మాట వినిపించడం లేదు. మైక్రోఫోన్‌ను అనుమతించడానికి నొక్కండి.

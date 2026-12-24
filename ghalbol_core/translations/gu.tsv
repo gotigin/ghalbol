@@ -393,3 +393,6 @@ first_start_note	ઍપ તૈયાર થઈ રહી છે. આની જ�
 
 # ——— A newer version of the Linux package ———
 update_ready	નવું વર્ઝન તૈયાર છે: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	સામેની વ્યક્તિ તમને સાંભળી શકતી નથી. માઇક્રોફોનની મંજૂરી આપવા ટૅપ કરો.

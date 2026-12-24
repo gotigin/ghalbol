@@ -415,3 +415,6 @@ first_start_note	އެޕް ތައްޔާރުކުރަނީ. މިކަން ބޭނުނ�
 
 # ——— A newer version of the Linux package ———
 update_ready	އައު ވާޝަންއެއް ތައްޔާރު: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	އަނެއް މީހާއަކަށް ތިޔަ އަޑެއް ނީވޭ. މައިކްރޮފޯނަށް ހުއްދަދިނުމަށް ފިއްތާ.

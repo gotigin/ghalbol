@@ -393,3 +393,6 @@ first_start_note	Die App wird vorbereitet. Das ist nur nach dem Installieren ode
 
 # ——— A newer version of the Linux package ———
 update_ready	Eine neue Version ist bereit: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Die andere Person hört dich nicht. Tippe, um das Mikrofon zu erlauben.

@@ -393,3 +393,6 @@ first_start_note	ऍप तयार जाता. हें फकत इन्
 
 # ——— A newer version of the Linux package ———
 update_ready	नवी आवृत्ती तयार आसा: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	दुसऱ्या मनशाक तुमचें आयकूंक येना. मायक्रोफोनाक परवानगी दिवपाक दाबात.

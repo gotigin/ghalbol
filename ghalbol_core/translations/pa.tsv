@@ -393,3 +393,6 @@ first_start_note	ਐਪ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ। ਇਹ ਸਿਰ
 
 # ——— A newer version of the Linux package ———
 update_ready	ਨਵਾਂ ਵਰਜਨ ਤਿਆਰ ਹੈ: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	ਦੂਜਾ ਵਿਅਕਤੀ ਤੁਹਾਨੂੰ ਨਹੀਂ ਸੁਣ ਸਕਦਾ। ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ ਟੈਪ ਕਰੋ।

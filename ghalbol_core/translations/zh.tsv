@@ -415,3 +415,6 @@ first_start_note	正在准备应用。只有在安装或更新后才需要。
 
 # ——— A newer version of the Linux package ———
 update_ready	新版本已就绪：{version}
+
+# ——— Call without a microphone ———
+call_not_heard	对方听不到你的声音。点按以允许使用麦克风。

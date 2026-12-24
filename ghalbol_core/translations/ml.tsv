@@ -393,3 +393,6 @@ first_start_note	ആപ്പ് തയ്യാറാക്കുന്നു. 
 
 # ——— A newer version of the Linux package ———
 update_ready	പുതിയ പതിപ്പ് തയ്യാറാണ്: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	മറ്റേയാൾക്ക് നിങ്ങളെ കേൾക്കാനാകുന്നില്ല. മൈക്രോഫോൺ അനുവദിക്കാൻ ടാപ്പ് ചെയ്യുക.

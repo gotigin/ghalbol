@@ -415,3 +415,6 @@ first_start_note	اپلیکېشن چمتو کېږي. دا یوازې له نصب
 
 # ——— A newer version of the Linux package ———
 update_ready	نوې نسخه چمتو ده: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	بل کس ستاسو غږ نه اوري. د مایکروفون د اجازې لپاره یې کېکاږئ.

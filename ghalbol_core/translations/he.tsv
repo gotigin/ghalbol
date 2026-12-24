@@ -415,3 +415,6 @@ first_start_note	האפליקציה מתכוננת. זה נדרש רק אחרי 
 
 # ——— A newer version of the Linux package ———
 update_ready	גרסה חדשה מוכנה: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	הצד השני לא שומע אותך. יש להקיש כדי לאפשר את המיקרופון.

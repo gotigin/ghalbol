@@ -393,3 +393,6 @@ first_start_note	ایپ تیار ہو رہی ہے۔ یہ صرف انسٹال ی�
 
 # ——— A newer version of the Linux package ———
 update_ready	نیا ورژن تیار ہے: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	دوسرا شخص آپ کو نہیں سن سکتا۔ مائیکروفون کی اجازت دینے کے لیے دبائیں۔

@@ -415,3 +415,6 @@ first_start_note	एपखौ थियारि खालामगासिन�
 
 # ——— A newer version of the Linux package ———
 update_ready	गोदान भार्सन थियारि जाबाय: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	गुबुन सुबुंआ नोंथांखौ खोनानो हाया। माइक्रफननि गनायथि होनो थाखाय नारसिन।

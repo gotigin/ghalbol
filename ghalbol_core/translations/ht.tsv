@@ -415,3 +415,6 @@ first_start_note	Aplikasyon an ap prepare. Sa nesesè sèlman apre enstalasyon o
 
 # ——— A newer version of the Linux package ———
 update_ready	Yon nouvo vèsyon pare: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Lòt moun nan pa ka tande ou. Tape pou pèmèt mikwo a.

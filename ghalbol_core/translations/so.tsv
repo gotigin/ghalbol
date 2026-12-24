@@ -415,3 +415,6 @@ first_start_note	App-ka waa la diyaarinayaa. Tani waxay lagama maarmaan tahay oo
 
 # ——— A newer version of the Linux package ———
 update_ready	Nooc cusub ayaa diyaar ah: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Qofka kale kuma maqli karo. Taabo si aad u oggolaato makarafoonka.

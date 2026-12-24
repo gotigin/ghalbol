@@ -415,3 +415,6 @@ first_start_note	एप तयार हुँदै छ। यो इन्स�
 
 # ——— A newer version of the Linux package ———
 update_ready	नयाँ संस्करण तयार छ: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	अर्को व्यक्तिले तपाईंलाई सुन्न सक्दैन। माइक्रोफोनलाई अनुमति दिन थिच्नुहोस्।

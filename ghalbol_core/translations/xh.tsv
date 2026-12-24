@@ -415,3 +415,6 @@ first_start_note	I-app iyalungiswa. Oku kufuneka kuphela emva kokufaka okanye uk
 
 # ——— A newer version of the Linux package ———
 update_ready	Uguqulelo olutsha lulungile: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Omnye umntu akakuva. Cofa ukuze uvumele imayikrofoni.

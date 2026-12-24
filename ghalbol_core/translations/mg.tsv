@@ -415,3 +415,6 @@ first_start_note	Omanina ny fampiharana. Ilaina izany rehefa avy nametraka na na
 
 # ——— A newer version of the Linux package ———
 update_ready	Vonona ny kinova vaovao: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Tsy mandre anao ilay olona iray. Tsindrio raha hamela ny mikrô.

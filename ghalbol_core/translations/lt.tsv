@@ -393,3 +393,6 @@ first_start_note	Programa ruošiama. To reikia tik po įdiegimo arba atnaujinimo
 
 # ——— A newer version of the Linux package ———
 update_ready	Paruošta nauja versija: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Kitas asmuo jūsų negirdi. Palieskite, kad leistumėte mikrofoną.

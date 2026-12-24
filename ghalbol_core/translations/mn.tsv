@@ -393,3 +393,6 @@ first_start_note	Аппыг бэлтгэж байна. Энэ нь зөвхөн 
 
 # ——— A newer version of the Linux package ———
 update_ready	Шинэ хувилбар бэлэн боллоо: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Нөгөө хүн таныг сонсохгүй байна. Микрофоныг зөвшөөрөхийн тулд дарна уу.

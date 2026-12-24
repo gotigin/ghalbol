@@ -415,3 +415,6 @@ first_start_note	ກຳລັງ​ກຽມ​ແອັບ ຈຳເປັນ�
 
 # ——— A newer version of the Linux package ———
 update_ready	ເວີຊັນໃໝ່ພ້ອມແລ້ວ: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	ອີກ​ຝ່າຍ​ບໍ່​ໄດ້​ຍິນ​ສຽງ​ທ່ານ. ແຕະ​ເພື່ອ​ອະນຸຍາດ​ໄມໂຄຣໂຟນ.

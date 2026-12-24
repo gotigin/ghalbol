@@ -393,3 +393,6 @@ first_start_note	ऐप तियार होवत हे। ए ह सिर
 
 # ——— A newer version of the Linux package ———
 update_ready	नवा संस्करण तियार हे: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	दूसर मनखे तुंहर बात नइ सुन सकय। माइक के अनुमति देय बर दबावव।

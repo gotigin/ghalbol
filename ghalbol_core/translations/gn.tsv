@@ -415,3 +415,6 @@ first_start_note	Oñembosako'i hína pe aplicación. Kóva oñeikotevẽ oñemoh
 
 # ——— A newer version of the Linux package ———
 update_ready	Oĩma versión pyahu: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Pe ambue tapicha nonderendúi. Ejopy remoneĩ hag̃ua ñe'ẽjokoha.

@@ -393,3 +393,6 @@ first_start_note	Приложение готовится к работе. Это
 
 # ——— A newer version of the Linux package ———
 update_ready	Готова новая версия: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Собеседник вас не слышит. Нажмите, чтобы разрешить микрофон.

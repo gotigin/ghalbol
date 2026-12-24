@@ -393,3 +393,6 @@ first_start_note	Verið er að undirbúa forritið. Þess þarf aðeins eftir up
 
 # ——— A newer version of the Linux package ———
 update_ready	Ný útgáfa er tilbúin: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Hinn aðilinn heyrir ekki í þér. Ýttu til að leyfa hljóðnemann.

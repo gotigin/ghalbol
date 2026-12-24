@@ -393,3 +393,6 @@ first_start_note	ايپ تيار ٿي رهي آهي. اهو صرف انسٽال 
 
 # ——— A newer version of the Linux package ———
 update_ready	نئون ورزن تيار آهي: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	ٻيو ماڻهو توهان کي ٻڌي نٿو سگهي. مائڪروفون جي اجازت ڏيڻ لاءِ دٻايو.

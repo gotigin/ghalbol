@@ -415,3 +415,6 @@ first_start_note	Preparando la aplicación. Esto solo hace falta después de ins
 
 # ——— A newer version of the Linux package ———
 update_ready	Hay una versión nueva lista: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	La otra persona no te oye. Toca para permitir el micrófono.

@@ -415,3 +415,6 @@ first_start_note	Aplikacija se pripravlja. To je potrebno le po namestitvi ali p
 
 # ——— A newer version of the Linux package ———
 update_ready	Nova različica je pripravljena: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Druga oseba vas ne sliši. Tapnite, da dovolite mikrofon.

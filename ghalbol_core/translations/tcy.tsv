@@ -393,3 +393,6 @@ first_start_note	ಆ್ಯಪ್ ತಯಾರಾವೊಂದುಂಡು. ಉಂ
 
 # ——— A newer version of the Linux package ———
 update_ready	ಪೊಸ ಆವೃತ್ತಿ ತಯಾರ್ ಉಂಡು: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	ಬೊಕೊರಿ ಜನಕ್ಕ್ ಈರೆನ ಪಾತೆರ ಕೇನುಜಿ. ಮೈಕ್ರೊಫೋನ್‌ಗ್ ಅನುಮತಿ ಕೊರ್ಯೆರೆ ಒತ್ತುಲೆ.

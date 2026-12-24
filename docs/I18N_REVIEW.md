@@ -57,6 +57,8 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   gets ready) added to every pack by Claude. Not reviewed. Least sure: the same packs, and `brx`, `tcy`, `qu`.
 - 2026-12-24: new text `update_ready` (Linux: a newer version can be downloaded) written by Claude in all
   packs. Not reviewed. Least sure: the same packs.
+- 2026-12-24: `call_not_heard` (in a call without the microphone permission) added to every pack by Claude.
+  Not reviewed. Least sure: the same packs, and `brx`, `tcy`, `qu`.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

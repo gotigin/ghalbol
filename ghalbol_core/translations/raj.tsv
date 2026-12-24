@@ -415,3 +415,6 @@ first_start_note	ऐप त्यार हुय रैयो है। ओ स
 
 # ——— A newer version of the Linux package ———
 update_ready	नुवो वर्जन त्यार है: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	दूजो मिनख थांनै कोनी सुण सकै। माइक री इजाजत देवण सारू दबाओ।

@@ -393,3 +393,6 @@ first_start_note	Колдонмо даярдалууда. Бул орнотко�
 
 # ——— A newer version of the Linux package ———
 update_ready	Жаңы версия даяр: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Экинчи адам сизди укпай жатат. Микрофонго уруксат берүү үчүн басыңыз.

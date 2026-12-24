@@ -415,3 +415,6 @@ first_start_note	កំពុង​រៀបចំ​កម្មវិធី។
 
 # ——— A newer version of the Linux package ———
 update_ready	កំណែថ្មីរួចរាល់ហើយ៖ {version}
+
+# ——— Call without a microphone ———
+call_not_heard	អ្នក​ម្ខាង​ទៀត​មិន​អាច​ឮ​អ្នក​ទេ។ ចុច​ដើម្បី​អនុញ្ញាត​មីក្រូហ្វូន។

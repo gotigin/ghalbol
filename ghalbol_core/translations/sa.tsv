@@ -393,3 +393,6 @@ first_start_note	अनुप्रयोगः सज्जीक्रिय�
 
 # ——— A newer version of the Linux package ———
 update_ready	नूतनं संस्करणं सज्जम्: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	अन्यः जनः भवन्तं श्रोतुं न शक्नोति। माइक्रोफोनम् अनुमन्तुं स्पृशतु।

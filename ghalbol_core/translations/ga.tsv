@@ -393,3 +393,6 @@ first_start_note	Tá an aip á hullmhú. Ní gá é seo ach tar éis suiteála n
 
 # ——— A newer version of the Linux package ———
 update_ready	Tá leagan nua réidh: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Ní chloiseann an duine eile thú. Tapáil chun an micreafón a cheadú.

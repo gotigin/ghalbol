@@ -415,3 +415,6 @@ first_start_note	Đang chuẩn bị ứng dụng. Việc này chỉ cần sau kh
 
 # ——— A newer version of the Linux package ———
 update_ready	Đã có phiên bản mới: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Người kia không nghe thấy bạn. Chạm để cho phép micrô.

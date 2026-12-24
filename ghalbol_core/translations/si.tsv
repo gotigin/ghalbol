@@ -415,3 +415,6 @@ first_start_note	යෙදුම සූදානම් වෙමින් පව
 
 # ——— A newer version of the Linux package ———
 update_ready	නව අනුවාදයක් සූදානම්: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	අනෙක් පුද්ගලයාට ඔබව ඇසෙන්නේ නැත. මයික්‍රොෆෝනයට ඉඩ දීමට තට්ටු කරන්න.

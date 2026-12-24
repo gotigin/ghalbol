@@ -415,3 +415,6 @@ first_start_note	Az alkalmazás előkészítése folyik. Erre csak telepítés v
 
 # ——— A newer version of the Linux package ———
 update_ready	Elkészült egy új verzió: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	A másik fél nem hall téged. Koppints a mikrofon engedélyezéséhez.

@@ -415,3 +415,6 @@ first_start_note	აპი მზადდება. ეს საჭირო�
 
 # ——— A newer version of the Linux package ———
 update_ready	ახალი ვერსია მზადაა: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	მეორე ადამიანს თქვენი არ ესმის. შეეხეთ მიკროფონის დასაშვებად.

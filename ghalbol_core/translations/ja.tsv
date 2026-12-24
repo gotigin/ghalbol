@@ -415,3 +415,6 @@ first_start_note	アプリを準備しています。これが必要なのは、
 
 # ——— A newer version of the Linux package ———
 update_ready	新しいバージョンがあります: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	相手にあなたの声が聞こえていません。タップしてマイクを許可してください。

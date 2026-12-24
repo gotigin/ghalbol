@@ -415,3 +415,6 @@ first_start_note	መተግበሪያው እየተዘጋጀ ነው። ይህ የ�
 
 # ——— A newer version of the Linux package ———
 update_ready	አዲስ ስሪት ዝግጁ ነው፦ {version}
+
+# ——— Call without a microphone ———
+call_not_heard	ሌላው ሰው አይሰማዎትም። ማይክሮፎኑን ለመፍቀድ ይንኩ።

@@ -393,3 +393,6 @@ first_start_note	Sovellusta valmistellaan. Tämä on tarpeen vain asennuksen tai
 
 # ——— A newer version of the Linux package ———
 update_ready	Uusi versio on valmis: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Toinen henkilö ei kuule sinua. Salli mikrofoni napauttamalla.

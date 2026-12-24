@@ -415,3 +415,6 @@ first_start_note	Appen görs i ordning. Det behövs bara efter installation elle
 
 # ——— A newer version of the Linux package ———
 update_ready	En ny version är klar: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Den andra personen hör dig inte. Tryck för att tillåta mikrofonen.

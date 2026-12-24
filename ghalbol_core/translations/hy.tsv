@@ -415,3 +415,6 @@ first_start_note	Հավելվածը պատրաստվում է։ Սա անհրա�
 
 # ——— A newer version of the Linux package ———
 update_ready	Նոր տարբերակը պատրաստ է՝ {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Մյուս անձը ձեզ չի լսում։ Հպեք՝ խոսափողը թույլատրելու համար։

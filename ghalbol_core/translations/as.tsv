@@ -393,3 +393,6 @@ first_start_note	এপটো সাজু কৰা হৈছে। ইনষ�
 
 # ——— A newer version of the Linux package ———
 update_ready	নতুন সংস্কৰণ সাজু: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	আনজন ব্যক্তিয়ে আপোনাক শুনা নাই। মাইক্ৰ'ফোনৰ অনুমতি দিবলৈ টিপক।

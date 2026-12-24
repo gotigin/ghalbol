@@ -415,3 +415,6 @@ first_start_note	Қолданба дайындалып жатыр. Бұл тек
 
 # ——— A newer version of the Linux package ———
 update_ready	Жаңа нұсқа дайын: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Екінші адам сізді естімейді. Микрофонға рұқсат беру үшін түртіңіз.

@@ -393,3 +393,6 @@ first_start_note	Mae'r ap yn cael ei baratoi. Dim ond ar ôl gosod neu ddiweddar
 
 # ——— A newer version of the Linux package ———
 update_ready	Mae fersiwn newydd yn barod: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Dydy'r person arall ddim yn eich clywed. Tapiwch i ganiatáu'r meicroffon.

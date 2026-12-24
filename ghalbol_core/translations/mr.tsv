@@ -415,3 +415,6 @@ first_start_note	ॲप तयार होत आहे. हे फक्त �
 
 # ——— A newer version of the Linux package ———
 update_ready	नवीन आवृत्ती तयार आहे: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	समोरच्या व्यक्तीला तुमचा आवाज ऐकू येत नाही. मायक्रोफोनला परवानगी देण्यासाठी टॅप करा.

@@ -393,3 +393,6 @@ first_start_note	এপ তিয়ার অংগই তংগো। আব �
 
 # ——— A newer version of the Linux package ———
 update_ready	কতাল ভার্সন তৈয়ার: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	উব' বরকন' নিনি কক খনা মানয়া। মাইক্রোফোন ন অনুমতি রনা বাগই তিপদি।

@@ -393,3 +393,6 @@ first_start_note	ಆ್ಯಪ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ. 
 
 # ——— A newer version of the Linux package ———
 update_ready	ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧವಾಗಿದೆ: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	ಇನ್ನೊಬ್ಬ ವ್ಯಕ್ತಿಗೆ ನಿಮ್ಮ ಮಾತು ಕೇಳಿಸುತ್ತಿಲ್ಲ. ಮೈಕ್ರೊಫೋನ್‌ಗೆ ಅನುಮತಿ ನೀಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ.

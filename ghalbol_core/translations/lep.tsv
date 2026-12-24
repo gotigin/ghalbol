@@ -415,3 +415,6 @@ first_start_note	App ká ready zuk bám. Áre install lyok update zuk-nun-re gó
 
 # ——— A newer version of the Linux package ———
 update_ready	Version ál-bo tyár: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Maro kát-sang adom-nun thyo ma-khan. Mic byi-shang tap zuk.
