@@ -121,7 +121,7 @@ pub fn thread_revision_for_keys(app_namespace: &str, conversation_keys: &[String
 pub struct TranscriptThreadView {
     pub revision: u64,
     pub lines: Vec<ShownLine>,
-    pub pinned: Option<(String, Quote)>,
+    pub pinned: Option<Quote>,
     /// True when older lines exist before the returned window (paginated load only).
     pub has_more: bool,
 }

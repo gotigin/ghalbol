@@ -107,6 +107,7 @@ pub(crate) fn erase(line: &StoredChatLine, kind: &str) -> StoredChatLine {
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Quote {
+    pub id: String,
     pub text: String,
     pub outgoing: bool,
 }
@@ -123,7 +124,7 @@ pub(crate) struct ShownLine {
 pub(crate) struct Shown {
     pub lines: Vec<ShownLine>,
     /// Message pinned last and not unpinned since.
-    pub pinned: Option<(String, Quote)>,
+    pub pinned: Option<Quote>,
 }
 
 fn quote(line: &StoredChatLine) -> Quote {
@@ -132,7 +133,8 @@ fn quote(line: &StoredChatLine) -> Quote {
     if short.len() < text.len() {
         short.push('…');
     }
-    Quote { text: short.replace('\n', " "), outgoing: line.outgoing }
+    let id = line.message_id.clone().unwrap_or_default();
+    Quote { id, text: short.replace('\n', " "), outgoing: line.outgoing }
 }
 
 /// Merge the rows of one chat, oldest first, into what is shown.
@@ -175,8 +177,7 @@ pub(crate) fn shown(rows: Vec<StoredChatLine>) -> Shown {
         let gone = messages
             .iter()
             .any(|m| m.message_id.as_deref() == Some(id.as_str()) && m.msg_kind == DELETED);
-        let quote = quotes.get(&id).filter(|_| !gone)?.clone();
-        Some((id, quote))
+        quotes.get(&id).filter(|_| !gone).cloned()
     });
     let lines = messages
         .into_iter()
@@ -244,9 +245,9 @@ mod tests {
         ]);
         assert_eq!(all.lines.len(), 2);
         assert_eq!((all.lines[0].my_reaction.as_str(), all.lines[0].their_reaction.as_str()), ("❤", "🎉"));
-        let quoted = Quote { text: "lunch?".into(), outgoing: false };
+        let quoted = Quote { id: "m1".into(), text: "lunch?".into(), outgoing: false };
         assert_eq!(all.lines[1].reply_to, Some(quoted.clone()));
-        assert_eq!(all.pinned, Some(("m1".into(), quoted)));
+        assert_eq!(all.pinned, Some(quoted));
     }
 
     #[test]

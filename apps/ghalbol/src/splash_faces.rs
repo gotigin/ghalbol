@@ -42,10 +42,11 @@ script_mod! {
         meetei := FontMember{res: crate_resource("self:resources/fonts/NotoSansMeeteiMayek-Regular.ttf") asc: 0.0 desc: 0.0}
         olchiki := FontMember{res: crate_resource("self:resources/fonts/NotoSansOlChiki-Regular.ttf") asc: 0.0 desc: 0.0}
         chinese := FontMember{res: crate_resource("makepad_widgets:resources/LXGWWenKaiRegular.ttf") asc: 0.0 desc: 0.0}
+        // Before the icons, which have one-coloured shapes for many emoji.
+        emoji := FontMember{res: crate_resource("makepad_widgets:resources/NotoColorEmoji.ttf") asc: 0.0 desc: 0.0}
         // Packaged via International + font_assets (not self: copy — that was
         // missing from the APK and made every toolbar glyph a box).
         icons := FontMember{res: crate_resource("makepad_widgets:resources/fa-solid-900.ttf") asc: 0.0 desc: 0.0}
-        emoji := FontMember{res: crate_resource("makepad_widgets:resources/NotoColorEmoji.ttf") asc: 0.0 desc: 0.0}
     }
     let WorldFontsBold = FontFamily{
         latin := FontMember{res: crate_resource("self:resources/fonts/NotoSans-Regular.ttf") asc: -0.1 desc: 0.0}
@@ -73,8 +74,8 @@ script_mod! {
         meetei := FontMember{res: crate_resource("self:resources/fonts/NotoSansMeeteiMayek-Regular.ttf") asc: 0.0 desc: 0.0}
         olchiki := FontMember{res: crate_resource("self:resources/fonts/NotoSansOlChiki-Regular.ttf") asc: 0.0 desc: 0.0}
         chinese := FontMember{res: crate_resource("makepad_widgets:resources/LXGWWenKaiBold.ttf") asc: 0.0 desc: 0.0}
-        icons := FontMember{res: crate_resource("makepad_widgets:resources/fa-solid-900.ttf") asc: 0.0 desc: 0.0}
         emoji := FontMember{res: crate_resource("makepad_widgets:resources/NotoColorEmoji.ttf") asc: 0.0 desc: 0.0}
+        icons := FontMember{res: crate_resource("makepad_widgets:resources/fa-solid-900.ttf") asc: 0.0 desc: 0.0}
     }
     mod.theme.font_regular.font_family = WorldFonts
     mod.theme.font_label.font_family = WorldFonts
@@ -350,14 +351,52 @@ script_mod! {
         // one line and clipped at the bound — a long message showed only its
         // first few words.
         // Labels break lines only in a wrapping flow.
-        body := Label{
+        main := View{
             width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-            flow: Right{wrap: true}
-            text: ""
-            draw_text.color: #0B1220
-            draw_text.text_style.font_size: 15
-            max_lines: 48
-            text_overflow: Ellipsis
+            height: Fit
+            flow: Down
+            spacing: 4
+            // The message this one answers.
+            quote := RoundedView{
+                visible: false
+                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                height: Fit
+                flow: Down
+                spacing: 1
+                margin: Inset{left: 0. right: 0. top: 2. bottom: 0.}
+                padding: Inset{left: 10. right: 0. top: 5. bottom: 5.}
+                draw_bg.border_size: 0.0
+                draw_bg.border_radius: 7.0
+                draw_bg.color: #0B122014
+                who := Label{
+                    margin: Inset{left: 0. right: 10.}
+                    width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                    text: ""
+                    draw_text.color: #0B6FD6
+                    draw_text.text_style.font_size: 12
+                    max_lines: 1
+                    text_overflow: Ellipsis
+                }
+                words := Label{
+                    margin: Inset{left: 0. right: 10.}
+                    width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                    flow: Right{wrap: true}
+                    text: ""
+                    draw_text.color: #5A6B7D
+                    draw_text.text_style.font_size: 13
+                    max_lines: 2
+                    text_overflow: Ellipsis
+                }
+            }
+            body := Label{
+                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                flow: Right{wrap: true}
+                text: ""
+                draw_text.color: #0B1220
+                draw_text.text_style.font_size: 15
+                max_lines: 48
+                text_overflow: Ellipsis
+            }
         }
         meta := View{
             width: Fit
@@ -671,6 +710,30 @@ script_mod! {
             }
         }
     }
+    // What both people think of the message above; it touches that bubble.
+    let ReactionRow = View{
+        width: Fill
+        height: Fit
+        margin: Inset{left: 0. right: 0. top: -22. bottom: 0.}
+        padding: Inset{left: 18. right: 18. top: 0. bottom: 0.}
+        chip := RoundedView{
+            width: Fit
+            height: Fit
+            padding: Inset{left: 8. right: 8. top: 3. bottom: 3.}
+            draw_bg.border_size: 1.0
+            draw_bg.border_color: #DCE4F0
+            draw_bg.border_radius: 11.0
+            draw_bg.color: #FFFFFF
+            faces := Label{
+                width: Fit
+                text: ""
+                draw_text.color: #5A6B7D
+                draw_text.text_style.font_size: 13
+                draw_text.text_style.font_family: WorldFonts
+                max_lines: 1
+            }
+        }
+    }
     // Day separator between messages.
     let DayMark = View{
         width: Fill
@@ -792,6 +855,7 @@ script_mod! {
     mod.widgets.Selectable = Selectable
     mod.widgets.TextBubble = TextBubble
     mod.widgets.DayMark = DayMark
+    mod.widgets.ReactionRow = ReactionRow
     mod.widgets.PhotoBubble = PhotoBubble
     mod.widgets.Panel = Panel
     mod.widgets.Bar = Bar

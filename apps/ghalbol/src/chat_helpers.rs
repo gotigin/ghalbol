@@ -206,7 +206,9 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
     } else {
         peer_title.to_string()
     };
-    let (body, detail) = if line.kind == "call_event" {
+    let (body, detail) = if line.kind == "deleted" {
+        (tr("msg_preview_deleted"), String::new())
+    } else if line.kind == "call_event" {
         (crate::i18n::shown_preview(&line.text), String::new())
     } else if line.kind == "voice" {
         let secs = (line.duration_ms / 1000).max(1);
@@ -240,7 +242,7 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
     } else {
         (line.text.clone(), String::new())
     };
-    if !line.outgoing {
+    if !line.outgoing || line.kind == "deleted" {
         return Bubble {
             body,
             detail,
@@ -271,6 +273,28 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
         tick: tick.to_string(),
         read,
         failed,
+    }
+}
+
+/// Where a file went, and that the app no longer protects that copy.
+pub(crate) fn saved_note(done: &str) -> String {
+    format!("{}\n{}", crate::i18n::shown(done), crate::i18n::tr("saved_not_encrypted"))
+}
+
+/// "👍 ❤", or "👍 2" when both people chose the same.
+pub(crate) fn reactions_of(line: &ChatLine) -> String {
+    let (mine, theirs) = (line.my_reaction.as_str(), line.their_reaction.as_str());
+    if !mine.is_empty() && mine == theirs {
+        return format!("{mine} 2");
+    }
+    format!("{theirs} {mine}").trim().to_string()
+}
+
+pub(crate) fn quote_author(quote: &host::Quote, peer_title: &str) -> String {
+    if quote.outgoing {
+        crate::i18n::tr("you")
+    } else {
+        peer_title.to_string()
     }
 }
 
@@ -451,6 +475,9 @@ mod bubble_tests {
             message_id: String::new(),
             size_bytes: 0,
             is_photo: false,
+            reply_to: None,
+            my_reaction: String::new(),
+            their_reaction: String::new(),
             at_ms: 0,
         }
     }

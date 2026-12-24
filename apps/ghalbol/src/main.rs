@@ -18,6 +18,7 @@ mod env_load;
 mod bg_jobs;
 mod app_actions;
 mod app_chat;
+mod app_message;
 mod app_shell;
 
 use makepad_widgets::*;
@@ -181,6 +182,24 @@ pub struct App {
     /// Photo open full screen, by its path; empty when none is.
     #[rust]
     open_photo: String,
+    /// Painted messages, same order as `chat_log`; what a hold or a swipe acts on.
+    #[rust]
+    chat_rows: Vec<crate::app_message::Row>,
+    /// Id of the message whose options are open; empty when none are.
+    #[rust]
+    message_menu: String,
+    #[rust]
+    seen_option: f64,
+    /// Message that the next text answers.
+    #[rust]
+    reply_to: Option<host::Quote>,
+    #[rust]
+    pinned: Option<host::Quote>,
+    #[rust]
+    swipe: Option<crate::app_message::Swipe>,
+    /// Message to bring into sight once the chat is laid out.
+    #[rust]
+    reveal: Option<crate::app_message::Reveal>,
     /// Room ⋮ menu is open.
     #[rust]
     chat_menu_open: bool,
@@ -253,6 +272,10 @@ impl AppMain for App {
                     play_action: ""
                     play_voice_mid: ""
                     lang_gen: 0
+                    message_faces: []
+                    message_options: []
+                    option: ""
+                    option_gen: 0
                     algo: "secp256k1"
                     algo_line: "Algorithm: secp256k1"
                     algo_gen: 0
@@ -339,7 +362,10 @@ impl AppMain for App {
                     self.release_composer_key_focus(cx);
                 }
             }
-            Event::NextFrame(_) => self.apply_chat_pin_frame(cx),
+            Event::NextFrame(_) => {
+                self.apply_chat_pin_frame(cx);
+                self.apply_reveal(cx);
+            }
             Event::MouseDown(mouse) if mouse.button.is_back() => {
                 if self.navigate_back(cx, true) {
                     return;
@@ -374,6 +400,9 @@ impl AppMain for App {
         let event = panned.as_ref().unwrap_or(event);
         // Edge swipe: left → back, right → forward (Android + desktop).
         if self.edge_swipe_pointer(cx, event) {
+            return;
+        }
+        if self.message_pointer(cx, event) {
             return;
         }
         #[cfg(target_os = "android")]
@@ -411,6 +440,7 @@ impl AppMain for App {
         // rather than waiting for a later Event::Actions. Buttons in a chat that call the
         // script (`on_click`) are the same.
         self.sync_open_chat(cx);
+        self.sync_message_option(cx);
         self.sync_play(cx);
         if let Event::Signal = event {
             // Pictures come up to 60 times a second: draw them without the full poll.

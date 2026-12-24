@@ -493,6 +493,10 @@ impl App {
             return;
         }
         self.seen_play = play_n;
+        // The end of the hold that opened the options is not a tap.
+        if !self.message_menu.is_empty() {
+            return;
+        }
         let path_val = script_eval!(cx, { mod.state.play_path });
         let path = splash_string(cx, path_val);
         let action_val = script_eval!(cx, { mod.state.play_action });
@@ -518,14 +522,14 @@ impl App {
                 Ok("Downloading".into())
             }
         } else if action == "save" {
-            host::save_attachment(&path)
+            host::save_attachment(&path).map(|done| saved_note(&done))
         } else if action == "resend" {
             host::resend_failed(&peer, &path).map(|()| "Resent".into())
         } else {
             host::open_local_file(&path).map(|()| "Opened".into())
         };
         let note = match &msg {
-            Ok(text) if action == "fetch" || action == "voice" || action == "resend" => {
+            Ok(text) if action != "file" => {
                 text.clone()
             }
             Err(e) => e.clone(),
@@ -549,6 +553,7 @@ impl App {
             if let Some(action) = action.as_widget_action()
                 && let ChatPhotoAction::Tapped(path) = action.cast()
                 && self.open_photo.is_empty()
+                && self.message_menu.is_empty()
             {
                 self.show_photo(cx, path);
             }
@@ -558,7 +563,7 @@ impl App {
         }
         if self.ui.button(cx, ids!(photo_save_button)).clicked(actions) {
             let note = match host::save_attachment(&self.open_photo) {
-                Ok(done) => i18n::shown(&done),
+                Ok(done) => saved_note(&done),
                 Err(e) => i18n::shown_error(&e),
             };
             self.ui.label(cx, ids!(photo_note)).set_text(cx, &note);
@@ -896,6 +901,7 @@ impl App {
         let peer_changed = pk != self.open_peer;
         if peer_changed {
             self.clear_chat_notice();
+            self.leave_messages(cx);
         }
         let pk = canonical_peer_key(&pk);
         self.open_peer = pk.clone();
@@ -950,6 +956,7 @@ impl App {
     /// `set_open_room(None)`, hub state cleared so the poll does not reopen it.
     pub(crate) fn close_open_room(&mut self, cx: &mut Cx) {
         self.open_peer.clear();
+        self.leave_messages(cx);
         host::set_open_room(None);
         self.narrow_show_room = false;
         self.chat_lines_peer.clear();
@@ -1098,12 +1105,20 @@ impl App {
         });
         let playing = host::voice_play_progress();
         let mut previous_ms = None;
+        self.chat_rows.clear();
+        self.show_pinned(cx, page.pinned);
         for line in page.lines {
             let day = chat_time::day_separator(&self.lang, previous_ms, line.at_ms).unwrap_or_default();
             if line.at_ms > 0 {
                 previous_ms = Some(line.at_ms);
             }
             let mut bubble = bubble_of(&line, &peer_title);
+            let reactions = reactions_of(&line);
+            self.chat_rows.push(crate::app_message::Row::new(&line, !day.is_empty(), !reactions.is_empty()));
+            let (quote_who, quote) = match &line.reply_to {
+                Some(q) => (quote_author(q, &peer_title), i18n::shown_preview(&q.text)),
+                None => Default::default(),
+            };
             if line.kind == "voice"
                 && let Some((ref path, elapsed, duration)) = playing
                 && !line.audio_path.is_empty()
@@ -1189,6 +1204,9 @@ impl App {
                     action: #(action)
                     voice_mid: #(voice_mid)
                     day: #(day)
+                    quote_who: #(quote_who)
+                    quote: #(quote)
+                    reactions: #(reactions)
                 })
                 true
             });
@@ -1358,8 +1376,13 @@ impl App {
             );
             return;
         }
-        match host::send_text(&peer, &text) {
+        let sent = match &self.reply_to {
+            Some(to) => host::send_reply(&peer, &text, &to.id),
+            None => host::send_text(&peer, &text),
+        };
+        match sent {
             Ok(()) => {
+                self.set_reply(cx, None);
                 self.composer.clear();
                 script_eval!(cx, { ui.composer.set_text("") });
                 self.clear_chat_notice();

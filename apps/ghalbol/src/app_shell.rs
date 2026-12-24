@@ -221,6 +221,7 @@ impl App {
 
     pub(crate) fn set_screen(&mut self, cx: &mut Cx, screen: &str) {
         self.close_photo(cx);
+        self.close_message_menu(cx);
         self.ui.widget(cx, ids!(identity_view)).set_visible(cx, screen == "identity");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, screen == "hub");
         self.ui.widget(cx, ids!(sheet_view)).set_visible(cx, screen == "sheet");
@@ -388,7 +389,7 @@ impl App {
                 host::CallBackNav::None => {}
             }
         }
-        if self.close_photo(cx) {
+        if self.close_photo(cx) || self.close_message_menu(cx) || self.set_reply(cx, None) {
             clear_exit_back_arm();
             return true;
         }

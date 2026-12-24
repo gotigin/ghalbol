@@ -431,8 +431,7 @@ pub struct ChatLine {
 
 pub struct TranscriptPage {
     pub lines: Vec<ChatLine>,
-    /// Id and words of the pinned message.
-    pub pinned: Option<(String, Quote)>,
+    pub pinned: Option<Quote>,
     pub has_more: bool,
 }
 
@@ -454,10 +453,11 @@ fn text_of(raw: &Value, key: &str) -> String {
     raw.get(key).and_then(|x| x.as_str()).unwrap_or("").to_string()
 }
 
-fn quote_of(raw: &Value, text: &str, outgoing: &str) -> Option<Quote> {
+fn quote_of(raw: &Value) -> Option<Quote> {
     Some(Quote {
-        text: raw.get(text)?.as_str()?.to_string(),
-        outgoing: raw.get(outgoing).and_then(|x| x.as_bool()) == Some(true),
+        id: raw.get("id")?.as_str()?.to_string(),
+        text: text_of(raw, "text"),
+        outgoing: raw.get("outgoing").and_then(|x| x.as_bool()) == Some(true),
     })
 }
 
@@ -486,16 +486,14 @@ pub fn load_transcript(
         .cloned()
         .unwrap_or_default();
     let has_more = v.get("has_more").and_then(|x| x.as_bool()).unwrap_or(false);
-    let pinned = v
-        .get("pinned")
-        .and_then(|p| Some((text_of(p, "id"), quote_of(p, "text", "outgoing")?)));
+    let pinned = v.get("pinned").and_then(quote_of);
     Ok(TranscriptPage {
         has_more,
         pinned,
         lines: lines
             .into_iter()
             .map(|line| ChatLine {
-                reply_to: quote_of(&line, "reply_text", "reply_outgoing"),
+                reply_to: line.get("reply_to").and_then(quote_of),
                 my_reaction: text_of(&line, "my_reaction"),
                 their_reaction: text_of(&line, "their_reaction"),
                 is_photo: line.get("msg_kind").and_then(|x| x.as_str()) == Some("attachment_offer")

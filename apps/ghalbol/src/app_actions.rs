@@ -18,6 +18,7 @@ impl MatchEvent for App {
             }
         }
         self.on_photo_actions(cx, actions);
+        self.on_message_actions(cx, actions);
         self.sync_algorithm(cx);
         if let Some(text) = self.ui.text_input(cx, ids!(password_input)).changed(actions) {
             self.password = text;
@@ -566,6 +567,7 @@ impl MatchEvent for App {
             self.submit_send(cx);
         }
         self.sync_open_chat(cx);
+        self.sync_message_option(cx);
         self.sync_play(cx);
         self.sync_language(cx);
     }
