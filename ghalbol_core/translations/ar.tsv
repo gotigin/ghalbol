@@ -205,8 +205,7 @@ biometric_prompt_title	فتح قفل Ghal Bol
 biometric_prompt_subtitle	أكّد بالبصمة
 biometric_use_password	استخدام كلمة المرور
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	تعذّر استخدام الكاميرا.
 err_video	تعذّر إرسال الفيديو أو عرضه.
 err_sound	تعذّر تسجيل الصوت أو تشغيله.
@@ -284,6 +283,7 @@ msg_empty_picture	الصورة فارغة.
 msg_file_path_not_allowed	مسار الملف هذا غير مسموح به.
 msg_chosen_file_too_large	الملف المختار أكبر من {mb} MB
 msg_file_queued	الملف في قائمة الانتظار
+msg_no_app_for_file	لا يوجد تطبيق على هذا الجهاز يمكنه فتح هذا الملف.
 msg_downloading	جارٍ التنزيل
 msg_resent	أُعيد الإرسال
 msg_opened	تم الفتح

@@ -205,8 +205,7 @@ biometric_prompt_title	Vula i-Ghal Bol
 biometric_prompt_subtitle	Qinisekisa nge-biometric
 biometric_use_password	Sebenzisa iphasiwedi
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ikhamera ayikwazanga ukusetyenziswa.
 err_video	Ividiyo ayikwazanga ukuthunyelwa okanye ukuboniswa.
 err_sound	Isandi asikwazanga ukurekhodwa okanye ukudlalwa.
@@ -284,6 +283,7 @@ msg_empty_picture	Umfanekiso awunanto.
 msg_file_path_not_allowed	Loo ndlela yefayile ayivumelekanga.
 msg_chosen_file_too_large	Ifayile ekhethiweyo inkulu kune-{mb} MB
 msg_file_queued	Ifayile isemgceni
+msg_no_app_for_file	Akukho app kwesi sixhobo inokuvula le fayile.
 msg_downloading	Kuyakhutshelwa
 msg_resent	Kuthunyelwe kwakhona
 msg_opened	Kuvuliwe

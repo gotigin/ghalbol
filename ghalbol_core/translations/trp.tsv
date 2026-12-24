@@ -190,7 +190,6 @@ notify_update_body	আপডেটনি বাগই Ghal Bol বন্ধ খ�
 biometric_prompt_title	Ghal Bol লচক খুলকদি
 biometric_prompt_subtitle	বায়োমেট্রিক বাই নিশ্চিত খালাইদি
 biometric_use_password	পাসওয়ার্ড বাই খালাইদি
-fmt_error_detail	{reason} ({detail})
 err_camera	ক্যামেরা ব্যবহার খালাই মানয়াখা।
 err_video	ভিডিও থাং এবা ফুনুক মানয়াখা।
 err_sound	আওয়াজ রেকর্ড এবা বাজাই মানয়াখা।
@@ -266,6 +265,7 @@ msg_empty_picture	ছবি খালি।
 msg_file_path_not_allowed	ও ফাইলনি পাথ অনুমতি তংয়া।
 msg_chosen_file_too_large	চংজাক ফাইল {mb} MB-নি বেসি কৗতৗর
 msg_file_queued	ফাইল থাংনা বাগই লাইনও তং
+msg_no_app_for_file	অ ডিভাইসঅ অ ফাইলন খুলাইনা মানমা কোনো অ্যাপ কুরুই।
 msg_downloading	ডাউনলোড খালাইগৗ তং
 msg_resent	তেই থাংখা
 msg_opened	খুলকখা

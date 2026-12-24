@@ -205,8 +205,7 @@ biometric_prompt_title	Ghal Bol unlock zuk
 biometric_prompt_subtitle	Biometric ká thyó
 biometric_use_password	Password ká unlock
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Camera zuk mathup.
 err_video	Video lyo wá tón mathup.
 err_sound	Aw record wá pe mathup.
@@ -284,6 +283,7 @@ msg_empty_picture	Photo-ló kát mányó.
 msg_file_path_not_allowed	Óre file path zuk mathup.
 msg_chosen_file_too_large	Select zuk-á file {mb} MB nun tung-ka
 msg_file_queued	File lyo-ná nyí
+msg_no_app_for_file	Device áre ká file áre bú khyok thup sá app ma-nyín.
 msg_downloading	Download zuk ka-nyí
 msg_resent	Kasu lyo-á
 msg_opened	Open zuk-á

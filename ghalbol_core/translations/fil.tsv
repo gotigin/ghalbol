@@ -190,7 +190,6 @@ notify_update_body	Isinara ng update ang Ghal Bol. I-tap dito para buksan at i-u
 biometric_prompt_title	I-unlock ang Ghal Bol
 biometric_prompt_subtitle	Kumpirmahin gamit ang biometrics
 biometric_use_password	Gamitin ang password
-fmt_error_detail	{reason} ({detail})
 err_camera	Hindi magamit ang camera.
 err_video	Hindi maipadala o maipakita ang video.
 err_sound	Hindi ma-record o ma-play ang tunog.
@@ -266,6 +265,7 @@ msg_empty_picture	Walang laman ang larawan.
 msg_file_path_not_allowed	Hindi pinapayagan ang lokasyon ng file na iyon.
 msg_chosen_file_too_large	Mas malaki sa {mb} MB ang napiling file
 msg_file_queued	Nakapila ang file
+msg_no_app_for_file	Walang app sa device na ito na makakapagbukas ng file na ito.
 msg_downloading	Dina-download
 msg_resent	Naipadala muli
 msg_opened	Nabuksan

@@ -190,7 +190,6 @@ notify_update_body	अपडेट ने Ghal Bol बंद करी दित
 biometric_prompt_title	Ghal Bol अनलॉक करो
 biometric_prompt_subtitle	बायोमेट्रिक कन्नै पक्का करो
 biometric_use_password	पासवर्ड बरतो
-fmt_error_detail	{reason} ({detail})
 err_camera	कैमरा बरतेआ नेईं जाई सकेआ।
 err_video	वीडियो भेजेआ जां दस्सेआ नेईं जाई सकेआ।
 err_sound	आवाज़ रिकॉर्ड जां चलाई नेईं जाई सकी।
@@ -266,6 +265,7 @@ msg_empty_picture	तस्वीर खाली ऐ।
 msg_file_path_not_allowed	उस फाइल दे रस्ते दी इजाज़त नेईं।
 msg_chosen_file_too_large	चुनी दी फाइल {mb} MB शा बड्डी ऐ
 msg_file_queued	फाइल कतार च लग्गी गेई
+msg_no_app_for_file	इस डिवाइस च इस फाइल गी खोलने आह्‌ला कोई ऐप नेईं ऐ।
 msg_downloading	डाउनलोड होआ करदा ऐ
 msg_resent	फ्ही भेजी दित्ता
 msg_opened	खोह्ली दित्ता

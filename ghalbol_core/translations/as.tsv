@@ -190,7 +190,6 @@ notify_update_body	আপডেটৰ ফলত Ghal Bol বন্ধ হৈ গ
 biometric_prompt_title	Ghal Bol আনলক কৰক
 biometric_prompt_subtitle	বায়'মেট্ৰিকেৰে নিশ্চিত কৰক
 biometric_use_password	পাছৱৰ্ড ব্যৱহাৰ কৰক
-fmt_error_detail	{reason} ({detail})
 err_camera	কেমেৰা ব্যৱহাৰ কৰিব পৰা নগ'ল।
 err_video	ভিডিঅ' পঠিয়াব বা দেখুৱাব পৰা নগ'ল।
 err_sound	শব্দ ৰেকৰ্ড বা বজাব পৰা নগ'ল।
@@ -266,6 +265,7 @@ msg_empty_picture	ছবিখন খালী।
 msg_file_path_not_allowed	এই ফাইলৰ পথ অনুমোদিত নহয়।
 msg_chosen_file_too_large	বছা ফাইলটো {mb} MB-তকৈ ডাঙৰ
 msg_file_queued	ফাইল পঠিওৱাৰ শাৰীত আছে
+msg_no_app_for_file	এই ডিভাইচত এই ফাইলটো খুলিব পৰা কোনো এপ্‌ নাই।
 msg_downloading	ডাউনলোড হৈ আছে
 msg_resent	আকৌ পঠিওৱা হ'ল
 msg_opened	খোলা হ'ল

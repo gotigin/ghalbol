@@ -205,8 +205,7 @@ biometric_prompt_title	Fungua Ghal Bol
 biometric_prompt_subtitle	Thibitisha kwa bayometriki
 biometric_use_password	Tumia nenosiri
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamera haikuweza kutumika.
 err_video	Video haikuweza kutumwa au kuonyeshwa.
 err_sound	Sauti haikuweza kurekodiwa au kuchezwa.
@@ -284,6 +283,7 @@ msg_empty_picture	Picha ni tupu.
 msg_file_path_not_allowed	Njia hiyo ya faili hairuhusiwi.
 msg_chosen_file_too_large	Faili uliyochagua ni kubwa kuliko MB {mb}
 msg_file_queued	Faili iko foleni
+msg_no_app_for_file	Hakuna programu kwenye kifaa hiki inayoweza kufungua faili hii.
 msg_downloading	Inapakua
 msg_resent	Imetumwa tena
 msg_opened	Imefunguliwa

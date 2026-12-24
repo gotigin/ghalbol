@@ -205,8 +205,7 @@ biometric_prompt_title	Ghal Bol रो ताळो खोलो
 biometric_prompt_subtitle	बायोमेट्रिक सूं पक्को करो
 biometric_use_password	पासवर्ड काम मांय लो
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	कैमरो काम मांय कोनी लिरीज सक्यो।
 err_video	वीडियो भेज्यो या दिखायो कोनी जा सक्यो।
 err_sound	आवाज रिकॉर्ड या चलाई कोनी जा सकी।
@@ -284,6 +283,7 @@ msg_empty_picture	फोटू खाली है।
 msg_file_path_not_allowed	इण फाइल पाथ री इजाजत कोनी।
 msg_chosen_file_too_large	चुणी फाइल {mb} MB सूं मोटी है
 msg_file_queued	फाइल कतार मांय है
+msg_no_app_for_file	इण डिवाइस माथै आ फाइल खोलण वाळो कोई ऐप कोनी।
 msg_downloading	डाउनलोड हो रियो है
 msg_resent	फेरूं भेज्यो
 msg_opened	खुलग्यो

@@ -190,7 +190,6 @@ notify_update_body	اپ ڈیٹ نے Ghal Bol بند کر دیا۔ اسے کھو�
 biometric_prompt_title	Ghal Bol ان لاک کریں
 biometric_prompt_subtitle	بایومیٹرکس سے تصدیق کریں
 biometric_use_password	پاس ورڈ استعمال کریں
-fmt_error_detail	{reason} ({detail})
 err_camera	کیمرا استعمال نہیں ہو سکا۔
 err_video	ویڈیو بھیجی یا دکھائی نہیں جا سکی۔
 err_sound	آواز ریکارڈ یا چلائی نہیں جا سکی۔
@@ -266,6 +265,7 @@ msg_empty_picture	تصویر خالی ہے۔
 msg_file_path_not_allowed	اس فائل کے راستے کی اجازت نہیں ہے۔
 msg_chosen_file_too_large	منتخب کردہ فائل {mb} MB سے بڑی ہے
 msg_file_queued	فائل قطار میں ہے
+msg_no_app_for_file	اس ڈیوائس پر اس فائل کو کھولنے والی کوئی ایپ نہیں ہے۔
 msg_downloading	ڈاؤن لوڈ ہو رہی ہے
 msg_resent	دوبارہ بھیج دیا
 msg_opened	کھول دیا

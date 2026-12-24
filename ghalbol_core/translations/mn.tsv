@@ -190,7 +190,6 @@ notify_update_body	Шинэчлэлт Ghal Bol-г хаасан. Нээж, түг
 biometric_prompt_title	Ghal Bol-ын түгжээ тайлах
 biometric_prompt_subtitle	Биометрээр баталгаажуулна уу
 biometric_use_password	Нууц үг ашиглах
-fmt_error_detail	{reason} ({detail})
 err_camera	Камер ашиглаж чадсангүй.
 err_video	Видео илгээх эсвэл харуулж чадсангүй.
 err_sound	Дуу бичих эсвэл тоглуулж чадсангүй.
@@ -266,6 +265,7 @@ msg_empty_picture	Зураг хоосон байна.
 msg_file_path_not_allowed	Энэ файлын замыг зөвшөөрөхгүй.
 msg_chosen_file_too_large	Сонгосон файл {mb} MB-аас том байна
 msg_file_queued	Файл дараалалд орлоо
+msg_no_app_for_file	Энэ төхөөрөмж дээр энэ файлыг нээх апп алга.
 msg_downloading	Татаж байна
 msg_resent	Дахин илгээлээ
 msg_opened	Нээгдлээ

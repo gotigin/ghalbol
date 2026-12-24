@@ -190,7 +190,6 @@ notify_update_body	အပ်ဒိတ်​က​Ghal Bol​ကို​ပိ�
 biometric_prompt_title	Ghal Bol​ကို​သော့​ဖွင့်​ရန်
 biometric_prompt_subtitle	ဇီဝ​အချက်အလက်​ဖြင့်​အတည်ပြု​ပါ
 biometric_use_password	စကားဝှက်​သုံး​ရန်
-fmt_error_detail	{reason} ({detail})
 err_camera	ကင်မရာ​ကို​သုံး​၍​မ​ရ​ပါ။
 err_video	ဗီဒီယို​ကို​ပို့​၍​သို့မဟုတ်​ပြ​၍​မ​ရ​ပါ။
 err_sound	အသံ​ကို​သွင်း​၍​သို့မဟုတ်​ဖွင့်​၍​မ​ရ​ပါ။
@@ -266,6 +265,7 @@ msg_empty_picture	ပုံ​ဗလာ​ဖြစ်​နေ​သည်။
 msg_file_path_not_allowed	ထို​ဖိုင်​လမ်းကြောင်း​ကို​ခွင့်​မ​ပြု​ပါ။
 msg_chosen_file_too_large	ရွေး​ထားသော​ဖိုင်​သည် {mb} MB​ထက်​ကြီး​သည်
 msg_file_queued	ဖိုင်​တန်းစီ​ထား​သည်
+msg_no_app_for_file	ဤစက်တွင် ဤဖိုင်ကို ဖွင့်နိုင်သော အက်ပ် မရှိပါ။
 msg_downloading	ဒေါင်းလုဒ်​လုပ်​နေ​သည်
 msg_resent	ပြန်ပို့​ပြီး
 msg_opened	ဖွင့်​ပြီး

@@ -205,8 +205,7 @@ biometric_prompt_title	Отклучи Ghal Bol
 biometric_prompt_subtitle	Потврдете со биометрија
 biometric_use_password	Користи лозинка
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Камерата не можеше да се користи.
 err_video	Видеото не можеше да се испрати или прикаже.
 err_sound	Звукот не можеше да се сними или репродуцира.
@@ -284,6 +283,7 @@ msg_empty_picture	Сликата е празна.
 msg_file_path_not_allowed	Таа патека до датотека не е дозволена.
 msg_chosen_file_too_large	Избраната датотека е поголема од {mb} MB
 msg_file_queued	Датотеката чека во редица
+msg_no_app_for_file	Ниедна апликација на овој уред не може да ја отвори датотекава.
 msg_downloading	Се презема
 msg_resent	Повторно испратено
 msg_opened	Отворено

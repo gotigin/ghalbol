@@ -190,7 +190,6 @@ notify_update_body	Обновление закрыло Ghal Bol. Нажмите 
 biometric_prompt_title	Разблокировать Ghal Bol
 biometric_prompt_subtitle	Подтвердите биометрией
 biometric_use_password	Ввести пароль
-fmt_error_detail	{reason} ({detail})
 err_camera	Не удалось использовать камеру.
 err_video	Не удалось отправить или показать видео.
 err_sound	Не удалось записать или воспроизвести звук.
@@ -266,6 +265,7 @@ msg_empty_picture	Изображение пустое.
 msg_file_path_not_allowed	Этот путь к файлу недопустим.
 msg_chosen_file_too_large	Выбранный файл больше {mb} MB
 msg_file_queued	Файл в очереди на отправку
+msg_no_app_for_file	На этом устройстве нет приложения, которое может открыть этот файл.
 msg_downloading	Скачивание
 msg_resent	Отправлено повторно
 msg_opened	Открыто

@@ -205,8 +205,7 @@ biometric_prompt_title	解鎖 Ghal Bol
 biometric_prompt_subtitle	使用生物辨識確認
 biometric_use_password	使用密碼
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason}（{detail}）
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	無法使用相機。
 err_video	無法傳送或顯示視訊。
 err_sound	無法錄製或播放聲音。
@@ -284,6 +283,7 @@ msg_empty_picture	圖片是空的。
 msg_file_path_not_allowed	不允許使用該檔案路徑。
 msg_chosen_file_too_large	所選檔案超過 {mb} MB
 msg_file_queued	檔案已排入佇列
+msg_no_app_for_file	此裝置上沒有可以開啟這個檔案的應用程式。
 msg_downloading	正在下載
 msg_resent	已重新傳送
 msg_opened	已開啟

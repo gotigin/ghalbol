@@ -190,7 +190,6 @@ notify_update_body	Das Update hat Ghal Bol geschlossen. Tippen Sie hier, um es z
 biometric_prompt_title	Ghal Bol entsperren
 biometric_prompt_subtitle	Mit Biometrie bestätigen
 biometric_use_password	Passwort verwenden
-fmt_error_detail	{reason} ({detail})
 err_camera	Die Kamera konnte nicht verwendet werden.
 err_video	Das Video konnte nicht gesendet oder angezeigt werden.
 err_sound	Ton konnte nicht aufgenommen oder abgespielt werden.
@@ -266,6 +265,7 @@ msg_empty_picture	Das Bild ist leer.
 msg_file_path_not_allowed	Dieser Dateipfad ist nicht erlaubt.
 msg_chosen_file_too_large	Die gewählte Datei ist größer als {mb} MB
 msg_file_queued	Datei in der Warteschlange
+msg_no_app_for_file	Keine App auf diesem Gerät kann diese Datei öffnen.
 msg_downloading	Wird heruntergeladen
 msg_resent	Erneut gesendet
 msg_opened	Geöffnet

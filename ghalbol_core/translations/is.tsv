@@ -190,7 +190,6 @@ notify_update_body	Uppfærslan lokaði Ghal Bol. Ýttu hér til að opna forriti
 biometric_prompt_title	Opna Ghal Bol
 biometric_prompt_subtitle	Staðfestu með lífkennum
 biometric_use_password	Nota lykilorð
-fmt_error_detail	{reason} ({detail})
 err_camera	Ekki var hægt að nota myndavélina.
 err_video	Ekki var hægt að senda eða sýna myndskeið.
 err_sound	Ekki var hægt að taka upp eða spila hljóð.
@@ -266,6 +265,7 @@ msg_empty_picture	Myndin er auð.
 msg_file_path_not_allowed	Þessi skráarslóð er ekki leyfð.
 msg_chosen_file_too_large	Valda skráin er stærri en {mb} MB
 msg_file_queued	Skrá í biðröð
+msg_no_app_for_file	Ekkert forrit í þessu tæki getur opnað þessa skrá.
 msg_downloading	Sækir
 msg_resent	Sent aftur
 msg_opened	Opnað

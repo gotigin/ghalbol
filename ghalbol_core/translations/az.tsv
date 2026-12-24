@@ -205,8 +205,7 @@ biometric_prompt_title	Ghal Bol kilidini aç
 biometric_prompt_subtitle	Biometrika ilə təsdiqləyin
 biometric_use_password	Paroldan istifadə et
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kameradan istifadə etmək mümkün olmadı.
 err_video	Video göndərilə və ya göstərilə bilmədi.
 err_sound	Səs yazıla və ya səsləndirilə bilmədi.
@@ -284,6 +283,7 @@ msg_empty_picture	Şəkil boşdur.
 msg_file_path_not_allowed	Bu fayl yoluna icazə verilmir.
 msg_chosen_file_too_large	Seçilən fayl {mb} MB-dan böyükdür
 msg_file_queued	Fayl növbəyə qoyuldu
+msg_no_app_for_file	Bu cihazda bu faylı aça bilən tətbiq yoxdur.
 msg_downloading	Endirilir
 msg_resent	Yenidən göndərildi
 msg_opened	Açıldı

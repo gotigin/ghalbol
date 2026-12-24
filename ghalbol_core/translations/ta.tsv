@@ -205,8 +205,7 @@ biometric_prompt_title	Ghal Bol-ஐத் திற
 biometric_prompt_subtitle	பயோமெட்ரிக் மூலம் உறுதிப்படுத்தவும்
 biometric_use_password	கடவுச்சொல்லைப் பயன்படுத்து
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	கேமராவைப் பயன்படுத்த முடியவில்லை.
 err_video	வீடியோவை அனுப்பவோ காட்டவோ முடியவில்லை.
 err_sound	ஒலியைப் பதிவு செய்யவோ இயக்கவோ முடியவில்லை.
@@ -284,6 +283,7 @@ msg_empty_picture	படம் காலியாக உள்ளது.
 msg_file_path_not_allowed	அந்தக் கோப்புப் பாதை அனுமதிக்கப்படவில்லை.
 msg_chosen_file_too_large	தேர்ந்தெடுத்த கோப்பு {mb} MB-ஐ விடப் பெரியது
 msg_file_queued	கோப்பு வரிசையில் சேர்க்கப்பட்டது
+msg_no_app_for_file	இந்தச் சாதனத்தில் இந்தக் கோப்பைத் திறக்கக்கூடிய ஆப்ஸ் எதுவும் இல்லை.
 msg_downloading	பதிவிறக்குகிறது
 msg_resent	மீண்டும் அனுப்பப்பட்டது
 msg_opened	திறக்கப்பட்டது

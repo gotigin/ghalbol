@@ -190,7 +190,6 @@ notify_update_body	ಅಪ್‌ಡೇಟ್‌ಡ್ದ್ Ghal Bol ಬಂದ್
 biometric_prompt_title	Ghal Bol ಅನ್‌ಲಾಕ್ ಮಲ್ಪುಲೆ
 biometric_prompt_subtitle	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ಡ್ದ್ ಖಚಿತ ಮಲ್ಪುಲೆ
 biometric_use_password	ಪಾಸ್‌ವರ್ಡ್ ಉಪಯೋಗ ಮಲ್ಪುಲೆ
-fmt_error_detail	{reason} ({detail})
 err_camera	ಕ್ಯಾಮೆರಾನ್ ಉಪಯೋಗ ಮಲ್ಪೆರೆ ಆಯಿಜಿ.
 err_video	ವೀಡಿಯೊನ್ ಕಡಪುಡೆರೆ ಅತ್ತ್ಂಡ ತೋಜಾಯೆರೆ ಆಯಿಜಿ.
 err_sound	ಸ್ವರೊನು ರೆಕಾರ್ಡ್ ಮಲ್ಪೆರೆ ಅತ್ತ್ಂಡ ಪ್ಲೇ ಮಲ್ಪೆರೆ ಆಯಿಜಿ.
@@ -266,6 +265,7 @@ msg_empty_picture	ಪಟ ಖಾಲಿ ಉಂಡು.
 msg_file_path_not_allowed	ಆ ಫೈಲ್ ದಾರಿಗ್ ಅನುಮತಿ ಇಜ್ಜಿ.
 msg_chosen_file_too_large	ಆಯ್ಕೆ ಮಲ್ತಿನ ಫೈಲ್ {mb} MB ಡ್ದ್ ಮಲ್ಲ ಉಂಡು
 msg_file_queued	ಫೈಲ್ ಕಡಪುಡೆರೆ ಸಾಲ್‌ಡ್ ಉಂಡು
+msg_no_app_for_file	ಈ ಸಾಧನೊಡು ಈ ಫೈಲ್‌ನ್ ದೆಪ್ಪೆರೆ ಆಪಿನ ಓವುಲಾ ಆ್ಯಪ್ ಇಜ್ಜಿ.
 msg_downloading	ಡೌನ್‌ಲೋಡ್ ಆವೊಂದುಂಡು
 msg_resent	ಕುಡ ಕಡಪುಡ್ದುಂಡು
 msg_opened	ತೆರೆತ್ಂಡ್

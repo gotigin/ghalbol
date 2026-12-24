@@ -205,8 +205,7 @@ biometric_prompt_title	Ghal Bol のロックを解除
 biometric_prompt_subtitle	生体認証で確認
 biometric_use_password	パスワードを使用
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason}（{detail}）
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	カメラを使用できませんでした。
 err_video	ビデオを送信または表示できませんでした。
 err_sound	音声を録音または再生できませんでした。
@@ -284,6 +283,7 @@ msg_empty_picture	画像が空です。
 msg_file_path_not_allowed	そのファイルの場所は使用できません。
 msg_chosen_file_too_large	選択したファイルが {mb} MB を超えています
 msg_file_queued	ファイルを送信待ちに追加しました
+msg_no_app_for_file	このファイルを開けるアプリがこのデバイスにありません。
 msg_downloading	ダウンロード中
 msg_resent	再送信しました
 msg_opened	開きました
