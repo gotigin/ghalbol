@@ -73,15 +73,11 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
         return;
     }
     let identity = ctx.session.identity.clone();
-    let peer_transport_pk = ctx
-        .session
-        .peer_transport_pk(env.sender_public_key_hex.trim());
-    let open_transport = peer_transport_pk
-        .as_ref()
-        .map(|peer_pk| DmOpenTransportCtx {
-            local_sk: ctx.session.dm_local_transport_sk(),
-            peer_pk,
-        });
+    let keys = ctx.session.transport_keys(env.sender_public_key_hex.trim());
+    let open_transport = keys.as_ref().map(|k| DmOpenTransportCtx {
+        local_sk: k.local_sk,
+        peer_pk: &k.peer_pk,
+    });
     let parsed = match parse_envelope_with_transport(&env, &identity, open_transport) {
         Ok(p) => p,
         Err(e) => {
@@ -90,24 +86,13 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
         }
     };
     match parsed {
-        ParsedMsg::TransportKemHello {
-            sender_public_key_hex,
-            transport_pk,
-        } => {
-            ctx.session
-                .store_peer_transport_pk(&sender_public_key_hex, transport_pk);
-            super::transport_kem::set_peer_transport_pk(sender_public_key_hex.trim(), transport_pk);
+        ParsedMsg::TransportKemHello => {
             native_log::info(
                 "connect",
-                format!(
-                    "transport kem hello from {} pk stored — flushing deferred",
-                    ctx.peer
-                ),
+                format!("transport kem hello from {} — flushing deferred", ctx.peer),
             );
             // Ensure our hello is on the wire too (initiator often never saw responder hello).
             maybe_send_transport_kem_hello(ctx.session.as_ref(), &ctx.peer, &ctx.writers).await;
-            // Call invite (and sealed chat) wait on peer transport pk. Session-ready
-            // flush often races before inbound hello arrives — re-flush now.
             flush_pending_call_signals(
                 Arc::clone(&ctx.session),
                 Arc::clone(&ctx.writers),
@@ -615,18 +600,14 @@ async fn handle_inbound_call_frame(frame: &[u8], ctx: &WireDispatchCtx) {
         }
     };
     let identity = ctx.session.identity.clone();
-    let peer_transport_pk = ctx
-        .session
-        .peer_transport_pk(env.sender_public_key_hex.trim());
+    let keys = ctx.session.transport_keys(env.sender_public_key_hex.trim());
     let parsed = match parse_call_envelope_with_transport(
         &env,
         &identity,
-        peer_transport_pk
-            .as_ref()
-            .map(|peer_pk| crate::call_sig_v1::CallOpenTransportCtx {
-                local_sk: ctx.session.dm_local_transport_sk(),
-                peer_pk,
-            }),
+        keys.as_ref().map(|k| crate::call_sig_v1::CallOpenTransportCtx {
+            local_sk: k.local_sk,
+            peer_pk: &k.peer_pk,
+        }),
     ) {
         Ok(p) => p,
         Err(e) => {
@@ -854,12 +835,12 @@ pub(crate) fn build_pending_outbound_frame(
 ) -> Result<Vec<u8>, String> {
     let recipient_wire =
         crate::public_key_util::normalize_contact_identity_wire(&p.recipient_public_key_hex)?;
-    let peer_transport_pk = session
-        .peer_transport_pk(&recipient_wire)
+    let keys = session
+        .transport_keys(&recipient_wire)
         .ok_or_else(|| "transport kem not ready for peer".to_string())?;
     let transport = DmSealTransportCtx {
-        local_sk: session.dm_local_transport_sk(),
-        peer_pk: &peer_transport_pk,
+        local_sk: keys.local_sk,
+        peer_pk: &keys.peer_pk,
     };
     let ts = if p.created_at_ms > 0 {
         p.created_at_ms
@@ -928,12 +909,12 @@ pub(crate) async fn send_availability_status_to_peer(
     updated_at_ms: i64,
 ) -> Result<(), String> {
     let recipient_wire = crate::public_key_util::normalize_contact_identity_wire(peer)?;
-    let peer_transport_pk = session
-        .peer_transport_pk(&recipient_wire)
+    let keys = session
+        .transport_keys(&recipient_wire)
         .ok_or_else(|| "transport kem not ready for peer".to_string())?;
     let transport = DmSealTransportCtx {
-        local_sk: session.dm_local_transport_sk(),
-        peer_pk: &peer_transport_pk,
+        local_sk: keys.local_sk,
+        peer_pk: &keys.peer_pk,
     };
     let env = build_availability_status_envelope(
         &format!(
@@ -999,12 +980,12 @@ pub(crate) fn build_call_signal_frame(
     };
     let recipient =
         crate::public_key_util::normalize_contact_identity_wire(&pending.recipient_public_key_hex)?;
-    let peer_pk = session
-        .peer_transport_pk(&recipient)
+    let keys = session
+        .transport_keys(&recipient)
         .ok_or_else(|| "transport kem not ready for peer".to_string())?;
     let transport = CallSealTransportCtx {
-        local_sk: session.dm_local_transport_sk(),
-        peer_pk: &peer_pk,
+        local_sk: keys.local_sk,
+        peer_pk: &keys.peer_pk,
     };
     let env = build_call_envelope(
         &pending.signal_id,
@@ -1042,7 +1023,7 @@ pub(crate) async fn on_session_ready(
     let peer2 = peer.clone();
     tokio::spawn(async move {
         maybe_send_transport_kem_hello(session2.as_ref(), &peer2, &writers2).await;
-        // Identity-derived peer pk is always available; flush invites immediately.
+        // The handshake brought the peer's key; flush invites immediately.
         flush_pending_call_signals(
             Arc::clone(&session2),
             writers2.clone(),
@@ -1682,12 +1663,12 @@ fn derive_call_media_keys(
     call_id: &str,
 ) -> Result<crate::call_media_key::CallMediaKeys, String> {
     let peer_wire = crate::public_key_util::normalize_contact_identity_wire(peer_identity_wire)?;
-    let peer_transport_pk = session
-        .peer_transport_pk(&peer_wire)
+    let keys = session
+        .transport_keys(&peer_wire)
         .ok_or_else(|| "call media: transport kem not ready for peer".to_string())?;
     crate::call_media_key::derive_call_media_keys_from_transport(
-        session.dm_local_transport_sk(),
-        &peer_transport_pk,
+        keys.local_sk,
+        &keys.peer_pk,
         &session.identity.identity_wire(),
         &peer_wire,
         call_id,

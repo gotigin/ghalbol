@@ -26,6 +26,23 @@ const MIN_MEDIA_PLAINTEXT: usize = 5;
 /// Minimum on-wire bytes: header + tag + minimum plaintext header.
 const MIN_MEDIA_WIRE_LEN: usize = 9 + MEDIA_GCM_TAG_LEN + MIN_MEDIA_PLAINTEXT;
 
+/// First counter for a new sender. A call's key stays the same when its camera or microphone
+/// session starts again, so the counter goes on from the clock instead of from 0 and no nonce comes
+/// twice. A millisecond leaves room for 4 million packets.
+pub fn first_counter() -> u64 {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static LAST: AtomicU64 = AtomicU64::new(0);
+    let now_ms = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_millis() as u64);
+    // Also ahead of every earlier sender if the clock was set back.
+    let next = |last: u64| (now_ms << 22).max(last + (1 << 32));
+    let last = LAST
+        .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |last| Some(next(last)))
+        .unwrap_or_default();
+    next(last)
+}
+
 pub struct MediaCrypto {
     cipher: Aes256Gcm,
     /// 0 when local identity sorts lower than peer, else 1 — opposite on each side.
@@ -143,6 +160,15 @@ impl MediaCrypto {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_new_sender_never_repeats_a_counter() {
+        let a = first_counter();
+        let b = first_counter();
+        // Years of packets fit between two senders, and between a sender and the end.
+        assert!(b >= a + (1 << 32));
+        assert!(b < u64::MAX / 2);
+    }
 
     #[test]
     fn open_rejects_oversized_wire_before_decrypt() {

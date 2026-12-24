@@ -12,7 +12,7 @@ use tokio::sync::mpsc;
 
 use super::channel_mux::{CHANNEL_KEEPALIVE, CHANNEL_MSG, MUX_HEADER_LEN};
 use super::frames::{WireDispatchCtx, dispatch_mux_payload, on_session_ready};
-use super::noise_session::{ConnectNoiseSession, transport_static_secret_for_identity};
+use super::noise_session::ConnectNoiseSession;
 use super::session::{SessionState, chrono_now_ms};
 use super::types::{GossipChatEvent, SessionPeer};
 use super::worker::{mark_peer_connected, mark_peer_disconnected};
@@ -327,16 +327,16 @@ pub(crate) async fn start_session_io<R, W>(
     R: AsyncRead + Unpin + Send + 'static,
     W: AsyncWrite + Unpin + Send + 'static,
 {
-    let transport_sk = transport_static_secret_for_identity(&identity);
+    let transport_pk = session.transport_pk();
     let hs_fut = async {
         if is_outbound {
-            ConnectNoiseSession::initiator(&identity, &transport_sk, read, write).await
+            ConnectNoiseSession::initiator(&identity, &transport_pk, read, write).await
         } else {
-            ConnectNoiseSession::responder(&identity, &transport_sk, read, write).await
+            ConnectNoiseSession::responder(&identity, &transport_pk, read, write).await
         }
     };
     let hs = tokio::time::timeout(NOISE_HANDSHAKE_TIMEOUT, hs_fut).await;
-    let (noise, remote_wire, read, write) = match hs {
+    let (noise, remote, read, write) = match hs {
         Ok(Ok(v)) => v,
         Ok(Err(e)) => {
             if is_outbound {
@@ -365,7 +365,7 @@ pub(crate) async fn start_session_io<R, W>(
             return;
         }
     };
-    let peer_wire = match super::types::session_peer_from_identity_wire(&remote_wire) {
+    let peer_wire = match super::types::session_peer_from_identity_wire(&remote.identity_wire) {
         Ok(w) => w,
         Err(e) => {
             if is_outbound {
@@ -388,6 +388,7 @@ pub(crate) async fn start_session_io<R, W>(
         return;
     }
     session.register_dm_peer_key(&peer_wire);
+    session.store_peer_transport_pk(&peer_wire, remote.transport_pk);
     if is_outbound && registry.should_drop_new_outbound(&peer_wire) {
         end_outbound_dial(&registry, &expected_peer, &peer_wire);
         native_log::info(

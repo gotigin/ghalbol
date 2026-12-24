@@ -332,7 +332,7 @@ impl VideoEngine {
             reasm: Reassembler::new(reassembly_pending),
             jitter: VideoJitter::new(jitter_max),
             chunk_data_bytes: chunk_data_bytes.max(1),
-            tx_chunk_seq: 0,
+            tx_chunk_seq: crate::call_media::first_counter(),
             tx_frame_seq: 0,
             flow: flow::SendFlow::default(),
             playout: playout::Playout::new(),

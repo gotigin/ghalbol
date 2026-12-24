@@ -24,11 +24,14 @@ pub(crate) async fn maybe_send_transport_kem_hello(
     if session.transport_hello_already_sent(peer) {
         return;
     }
+    let Some(keys) = session.transport_keys(peer) else {
+        return;
+    };
     let env = match build_transport_kem_hello_envelope(
         &format!("tkem-{}", &peer[..peer.len().min(16)]),
         &session.identity,
         peer,
-        session.dm_local_transport_sk(),
+        keys.local_sk,
         chrono_now_ms(),
     ) {
         Ok(e) => e,

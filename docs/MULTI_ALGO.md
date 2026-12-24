@@ -109,7 +109,7 @@ Implement validation with **standard crypto libraries per algorithm** in `ghalbo
 
 ### Core rule
 
-The **identity key is not used directly** for message or media payload encryption. It is for **discovery and connectivity** (who to find, who signed an envelope). Confidentiality uses **per-session transport KEM keys** (X25519 ECDH from `TransportKemHello` + HKDF + AES-GCM), with distinct HKDF info for DM text, call signaling, and call media.
+The **identity key is not used directly** for message or media payload encryption. It is for **discovery and connectivity** (who to find, who signed an envelope). Confidentiality uses **per-session transport KEM keys** (X25519 ECDH with keys exchanged in the Noise handshake proof + HKDF + AES-GCM), with distinct HKDF info for DM text, call signaling, and call media.
 
 Identity may still be used for **signatures** on envelopes (algorithm-specific verify).
 
@@ -117,7 +117,7 @@ Identity may still be used for **signatures** on envelopes (algorithm-specific v
 
 | Surface | Implementation |
 |---------|----------------|
-| DM text | [`transport_kem_v1.rs`](../ghalbol_core/src/transport_kem_v1.rs) + `TransportKemHello` → `DM_CIPHER_TRANSPORT_V2` (`0x03`) |
+| DM text | [`transport_kem_v1.rs`](../ghalbol_core/src/transport_kem_v1.rs) + handshake keys → `DM_CIPHER_TRANSPORT_V2` (`0x03`) |
 | Call signaling | [`call_sig_v1.rs`](../ghalbol_core/src/call_sig_v1.rs) + transport KEM → `CALL_CIPHER_TRANSPORT_V2` (`0x04`) |
 | Call audio/video | [`call_media_key.rs`](../ghalbol_core/src/call_media_key.rs) — `derive_call_media_keys_from_transport` + HKDF(`call_id`) |
 | Envelope signatures | Per-algorithm sign with identity key (auth only) |
@@ -169,9 +169,9 @@ Identity may still be used for **signatures** on envelopes (algorithm-specific v
 | Invites / contacts / coord keyed by full `Identity` string (incl. algo prefix) | **Implemented** (`connect_invite_v1`, `contacts_v1`, `coord.rs` URL-encode) |
 | Identity parse through `host` | **Implemented** |
 | Delivery mailbox seal (text, voice, files — the product chat path) | **Implemented for all three algorithms** — `seal_to_identity_public` / `open_sealed_for_identity` in `offline_seal_v1.rs` (`0x10` secp256k1 ECDH, `0x11` ed25519→X25519 ECDH, `0x12` P-256 ECDH). |
-| Transport KEM v2 (DM text) | **Implemented** — `DM_CIPHER_TRANSPORT_V2` (`0x03`) after `TransportKemHello` (`transport_kem_v1.rs`, `connect/transport_kem.rs`) |
-| DM outbound / inbound text | **Transport v2 only** — requires exchanged hello before send; decrypt `0x03` only |
-| Call signaling transport keys | **Implemented** — `CALL_CIPHER_TRANSPORT_V2` (`0x04`) after `TransportKemHello` (`call_sig_v1.rs`, `transport_kem_v1.rs`) |
+| Transport KEM v2 (DM text) | **Implemented** — `DM_CIPHER_TRANSPORT_V2` (`0x03`) with the keys from the handshake (`transport_kem_v1.rs`, `connect/noise_session.rs`) |
+| DM outbound / inbound text | **Transport v2 only** — requires a completed handshake before send; decrypt `0x03` only |
+| Call signaling transport keys | **Implemented** — `CALL_CIPHER_TRANSPORT_V2` (`0x04`) with the keys from the handshake (`call_sig_v1.rs`, `transport_kem_v1.rs`) |
 | Call media transport binding | **Implemented** — `derive_call_media_keys_from_transport` (`call_media_key.rs`) |
 | Envelope signatures per identity algorithm | **Implemented** (`identity_sign.rs` — all three algorithms) |
 | UI: identity algorithm picker at create | **Implemented** (`ghalbol_app`, `host`) |

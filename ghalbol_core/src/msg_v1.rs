@@ -163,10 +163,8 @@ pub enum ParsedMsg {
     AttachmentOffer(ParsedAttachmentOffer),
     AvailabilityStatus(ParsedAvailabilityStatus),
     Ack(ParsedAck),
-    TransportKemHello {
-        sender_public_key_hex: String,
-        transport_pk: [u8; 32],
-    },
+    /// The peer is ready. Its key is checked for form only; keys come from the handshake.
+    TransportKemHello,
 }
 
 fn canonical_sign_bytes(env: &MsgEnvelope) -> Result<Vec<u8>, String> {
@@ -578,11 +576,8 @@ pub fn parse_envelope_with_transport(
                 .transport_x25519_hex
                 .as_deref()
                 .ok_or_else(|| "transport kem hello missing transport_x25519_hex".to_string())?;
-            let transport_pk = parse_transport_pubkey_hex(pk_hex)?;
-            Ok(ParsedMsg::TransportKemHello {
-                sender_public_key_hex: env.sender_public_key_hex.trim().to_string(),
-                transport_pk,
-            })
+            parse_transport_pubkey_hex(pk_hex)?;
+            Ok(ParsedMsg::TransportKemHello)
         }
     }
 }
@@ -815,11 +810,9 @@ mod tests {
         let hello =
             build_transport_kem_hello_envelope("tkem-1", &alice, &bob.identity_wire(), &sk_a, 1)
                 .unwrap();
+        assert_eq!(hello.transport_x25519_hex, Some(hex::encode(pk_a)));
         let parsed_hello = parse_envelope_with_transport(&hello, &bob, None).unwrap();
-        match parsed_hello {
-            ParsedMsg::TransportKemHello { transport_pk, .. } => assert_eq!(transport_pk, pk_a),
-            _ => panic!("expected transport hello"),
-        }
+        assert!(matches!(parsed_hello, ParsedMsg::TransportKemHello));
 
         let open_b = DmOpenTransportCtx {
             local_sk: &sk_b,

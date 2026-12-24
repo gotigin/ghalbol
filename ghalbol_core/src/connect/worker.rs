@@ -264,7 +264,7 @@ pub fn mark_peer_disconnected(
 ) {
     session.set_peer_connected(peer, false);
     session.set_stream_ready(peer, false);
-    session.clear_transport_kem_for_peer(peer);
+    session.clear_transport_hello_for_peer(peer);
     crate::coord_runtime::note_peer_disconnect_urgent(peer);
     let _ = events_tx.send(GossipChatEvent::PeerDisconnected(peer.clone()));
 }

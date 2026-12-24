@@ -52,7 +52,7 @@ pub fn desktop_speaker_on() -> bool {
     SPEAKER_ON.load(Ordering::Relaxed)
 }
 
-pub(crate) use crypto::MediaCrypto;
+pub(crate) use crypto::{MediaCrypto, first_counter};
 use crypto::MAX_AUDIO_CODEC_BYTES;
 use jitter::JitterBuffer;
 
@@ -136,7 +136,7 @@ impl MediaEngine {
             encoder,
             decoder,
             jitter: JitterBuffer::new(jitter_target, jitter_max),
-            tx_seq: 0,
+            tx_seq: first_counter(),
             #[cfg(test)]
             rx_count: 0,
             #[cfg(test)]

@@ -90,7 +90,7 @@ restart the node to force re-discovery.
 ## Transport handshake (Noise + identity proof)
 
 Pattern: **`Noise_XX_25519_ChaChaPoly_BLAKE2s`** (`snow`), prologue bytes
-`"ghalbol_connect_v1"`. Static X25519 keys are generated **per process start** — they are
+`"ghalbol_connect_v1"`. Static X25519 keys are generated **for every handshake** — they are
 transport keys, not identity. Identity binding happens with an explicit proof inside the
 encrypted handshake payloads:
 
@@ -104,9 +104,15 @@ encrypted handshake payloads:
 ```json
 {
   "identity_wire": "<normalized contact identity wire>",
-  "sig_hex": "<identity signature over sign bytes>"
+  "sig_hex": "<identity signature over sign bytes>",
+  "transport_x25519_hex": "<X25519 public key for the inner layer of calls>"
 }
 ```
+
+`transport_x25519_hex` is new at every start of the app and never stored. Call signals, call media
+and `ghalbol_msg_v1` payloads on the session are sealed with keys derived from it. Apps from before
+this field leave it out. Nobody on the way can remove it, because the proof is inside the encrypted
+payload of a handshake that only the proven identity can complete.
 
 Sign bytes: `"ghalbol_connect_v1/proof" || noise_handshake_hash || x25519_static_public`.
 
@@ -163,7 +169,7 @@ timers (TRANSPORT.md "Event-driven async").
 Channel 0 carries the **unchanged** envelopes:
 
 - `ghalbol_msg_v1` (text, `ack_received`, `ack_read`) — `docs/GHALBOL_DM_MSG_V1.md`,
-  including transport-KEM v2 sealing after `TransportKemHello`.
+  including transport-KEM v2 sealing with the keys from the handshake proof.
 - `ghalbol_call_v1` signaling — `docs/GHALBOL_VOICE_V1.md`.
 
 The connect layer moves bytes; message-level E2E, signatures, ack policy, outbox, and
