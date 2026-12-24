@@ -10,7 +10,7 @@ use tokio::sync::mpsc;
 
 use super::hub::{Hub, Peer};
 use super::wire::{Key, Say};
-use crate::call_direct::{Offer, Prepared, Purpose};
+use crate::call_direct::{Offer, Opened, Prepared, Purpose, Way};
 use crate::p2p::native_log;
 
 const OFFER_AGAIN: Duration = Duration::from_secs(3);
@@ -60,7 +60,7 @@ async fn until_hidden(hub: &Hub, peer: &Peer) {
 }
 
 async fn one_attempt(hub: &Arc<Hub>, peer: &Arc<Peer>, attempt: u32) -> Result<(), String> {
-    let own = Prepared::new(attempt).await?;
+    let own = Prepared::new(attempt, Way::Direct).await?;
     let offer = serde_json::to_vec(&own.offer).map_err(|e| e.to_string())?;
     let started = Instant::now();
     let theirs: Offer = 'offered: loop {
@@ -78,7 +78,8 @@ async fn one_attempt(hub: &Arc<Hub>, peer: &Arc<Peer>, attempt: u32) -> Result<(
         }
     };
     let connects = hub.leads(peer);
-    let (endpoint, conn, addr) = own.connect(&theirs, PROBE_LABEL, connects, Purpose::Files, "").await?;
+    let Opened { endpoint, conn, addr, .. } =
+        own.connect(&theirs, PROBE_LABEL, connects, Purpose::Files, None, "").await?;
     native_log::info(
         "files",
         format!("direct path connects={connects} ipv6={} rtt_ms={}", addr.is_ipv6(), conn.rtt().as_millis()),

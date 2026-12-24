@@ -6,18 +6,14 @@ nav_messenger	Komunikátor
 nav_linux	Linux
 privacy	Soukromí
 nav_play	Play Store
-login	Přihlášení
 play	Play
 home	Domů
-account	Můj účet
-logout	Odhlásit se
 terms	Podmínky
 support	Podpora
 data_deletion	Výmaz dat
 cancellation	Zrušení
 about	O nás
 back_home	Zpět domů
-anonymous	Anonymní
 home_title	Ghal Bol — šifrovaný komunikátor
 hero_title	Šifrovaný chat, který je váš.
 hero_lede	Text 1:1 a hlasové a video hovory — bez telefonního čísla; klíče a přepisy na vašem zařízení.
@@ -26,24 +22,21 @@ cta_play	Získat na Play
 hero_alt	Ghal Bol: živě, soukromě, zprávy a hovory přímo mezi zařízeními
 product_eyebrow	Produkt
 product_title	Komunikátor Ghal Bol
-product_lead	Produkt, který vychází pod značkou Ghal Bol — šifrovaný text přímo mezi zařízeními, potvrzení doručení a přečtení a vlastní hlasové a video hovory mezi těmi, kdo jsou online. Veřejný název aplikace je Ghal Bol (com.ghalbol).
 feat_e2e_title	Chat od konce ke konci
 feat_e2e_body	Zprávy se pečetí na vašem zařízení. Schránka doručení drží jen neprůhledný šifrovaný text, dokud příjemce nepotvrdí.
 feat_call_title	Hlasové a video hovory
-feat_call_body	Hovory se spojí přímo v síti LAN, když to jde, jinak přes lehký koordinační most, který média nikdy nedešifruje.
+feat_call_body	Hovory se spojí přímo, když to jde, jinak přes lehký koordinační most, který média nikdy nedešifruje.
 feat_id_title	Totožnost zařízení
 feat_id_body	Každá instalace vytvoří místní kryptografickou totožnost. Pozvánka přes QR nebo odkaz — bez telefonního čísla a bez přihlášení přes sociální síť.
 cta_google_play	Google Play
 cta_linux_dl	Stažení pro Linux
 invite_eyebrow	Ghal Bol · Pozvánky
 invite_band_title	Jedno skenování. Spojení, až budete online.
-invite_lead	Host naskenuje QR hostitele (nebo otevře odkaz pozvánky). Host uloží veřejný klíč hostitele a zavolá. QR z obou stran není nikdy třeba.
 invite_step1	Sdílejte odkaz https://ghalbol.com/connect/… nebo QR z Pozvat v Ghal Bol.
 invite_step2	Druhá strana jej otevře v Ghal Bol (nebo nejdřív nainstaluje z Play či Linux).
-invite_step3	Když jsou oba dostupní, chat a hovory se spojí — u hovorů jdou cesty LAN a WAN souběžně.
+invite_step3	Když jsou oba dostupní, chat a hovory se spojí.
 plat_eyebrow	Ghal Bol · Platformy
 plat_title	Dnes Android a Linux
-plat_lead	Balíčky Windows se sestavují ze stejného pracovního prostoru. Veřejné stažení na tomto webu je balíček plochy Linux; Android vychází na Google Play jako com.ghalbol.
 plat_android	Android
 plat_android_body	Nainstalujte Ghal Bol z Play. Ověřené App Links otevírají pozvánky rovnou v aplikaci, když to jde.
 cta_open_play	Otevřít Play Store
@@ -70,51 +63,9 @@ copy_done	{label} zkopírováno
 copy_prompt	Zkopírujte tento {label}
 label_web	Webový odkaz
 label_app	Odkaz aplikace
-acct_page_title	Můj účet — Ghal Bol
-acct_home_aria	Domů Ghal Bol
-acct_nav_aria	Hlavní
-acct_lede	Přihlaste se do Ghal Bol. Všechny volby — e-mail, Google, Microsoft, GitHub nebo telefon.
-acct_continue_with	Pokračujte e-mailem, přes poskytovatele nebo telefonem.
-email	E-mail
-acct_name_optional	Jméno (nepovinné)
-acct_password	Heslo
-acct_continue	Pokračovat
-acct_or_continue	nebo pokračovat přes
-acct_federated	Federované přihlášení
-acct_phone	Telefon
-acct_mobile	Číslo mobilu
-acct_phone_placeholder	+91…
-acct_send_sms	Poslat kód SMS
-acct_sms_code	Kód z SMS
-acct_confirm_code	Potvrdit kód
-acct_signed_in	Přihlášeno
-acct_signed_in_as	Přihlášený účet
-acct_status_label	Stav
-acct_resend_verify	Znovu poslat ověřovací e-mail
-acct_sign_out	Odhlásit se
-err_invalid_email	Zadejte platnou e-mailovou adresu.
-err_weak_password	Použijte heslo s alespoň 6 znaky.
-err_wrong_password	Nesprávné heslo.
-err_invalid_credential	Nesprávný e-mail nebo heslo.
-err_popup_closed	Okno přihlášení bylo zavřeno.
-err_cancelled	Přihlášení bylo zrušeno.
-err_unauthorized_domain	Tato doména není pro Firebase Auth autorizována.
-err_not_allowed	Tento způsob přihlášení zatím není zapnutý.
-err_too_many	Příliš mnoho pokusů. Zkuste to později.
-err_invalid_phone	Použijte celé telefonní číslo s předvolbou země (např. +91…).
-err_bad_code	Tento kód z SMS je nesprávný nebo vypršel.
-err_generic	Něco se pokazilo.
-acct_no_email	(žádný e-mail)
-acct_email_verified	E-mail ověřen
-acct_email_unverified	E-mail zatím není ověřený — zkontrolujte doručenou poštu
-acct_phone_signed_in	Přihlášeno telefonem
-acct_you_are_in	Jste přihlášeni.
-acct_verify_sent	Ověřovací e-mail odeslán — zkontrolujte doručenou poštu
 notfound_title	Stránka nenalezena — Ghal Bol
 notfound_h1	Stránka nenalezena
 notfound_body	Na této adrese nic není. Odkaz pozvánky vypadá takto: ghalbol.com/connect/… — zkontrolujte, že se zkopíroval celý.
-acct_auth_timeout	Nepodařilo se spojit se službami přihlášení. Zkontrolujte připojení k internetu a obnovte stránku.
-acct_sms_expired	Relace SMS vypršela — vyžádejte si nový kód.
 lang_search_placeholder	Hledejte mezi {n} jazyky…
 lang_search_label	Hledání jazyků
 lang_no_match	Neodpovídá žádný jazyk

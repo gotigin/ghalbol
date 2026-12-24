@@ -6,18 +6,14 @@ nav_messenger	বার্তাবাহক
 nav_linux	Linux
 privacy	গোপনীয়তা
 nav_play	Play Store
-login	লগইন
 play	Play
 home	নোক
-account	খাতা
-logout	সাইন আউট
 terms	শর্ত রোক
 support	সাহায্য
 data_deletion	ডেটা ফাংনাই
 cancellation	বাতিল নি নিয়ম
 about	চুংনি বাগৈ
 back_home	নোক থাং উল্টা
-anonymous	অজানা
 home_title	Ghal Bol — গোপন বার্তাবাহক
 hero_title	নংনি গোপন কথা.
 hero_lede	1:1 লেখা বই কণ্ঠ/ভিডিও কল — ফোন নম্বর নংগা, চাবি বই কপি প্রতি নংনি ডিভাইসও.
@@ -26,24 +22,21 @@ cta_play	Play ও লা
 hero_alt	Ghal Bol: আসল সময়ে, ব্যক্তিগত, ডিভাইস থাং ডিভাইস থাং বার্তা বই কল
 product_eyebrow	উৎপাদন
 product_title	Ghal Bol বার্তাবাহক
-product_lead	Ghal Bol ব্র্যান্ডনি তলে বাইরো ইনা উৎপাদন — ডিভাইস থাং ডিভাইস থাং গোপন লেখা, ডেলিভারি বই পড়ার রসিদ, বই অনলাইন সঙ্গীনি মাঝে জাগানি কণ্ঠ/ভিডিও কল. সর্বজনীন অ্যাপনি নাম Ghal Bol (com.ghalbol).
 feat_e2e_title	দুই প্রান্ত থাং কথা
 feat_e2e_body	বার্তা নংনি ডিভাইসও সীল হয়. ডেলিভারি বাক্স পাওয়াকারী রাজি হওয়া থাং অস্পষ্ট গোপন লেখা রাখে.
 feat_call_title	কণ্ঠ বই ভিডিও কল
-feat_call_body	কল সম্ভব হলে LAN ও ডিভাইস থাং ডিভাইস থাং জোড়ে, নংগা মাধ্যম কখনো ডিক্রিপ্ট নংগা হালকা সমন্বয় সেতুও.
+feat_call_body	কল সম্ভব হলে ডিভাইস থাং ডিভাইস থাং জোড়ে, নংগা মাধ্যম কখনো ডিক্রিপ্ট নংগা হালকা সমন্বয় সেতুও.
 feat_id_title	ডিভাইসনি নিজের পরিচয়
 feat_id_body	প্রতি ইনস্টল জাগানি ক্রিপ্টোগ্রাফিক পরিচয় গড়ে. QR নংগা লিঙ্কনি আমন্ত্রণ — ফোন নম্বর নংগা সামাজিক লগইন নংগা.
 cta_google_play	Google Play
 cta_linux_dl	Linux ডাউনলোড
 invite_eyebrow	Ghal Bol · আমন্ত্রণ
 invite_band_title	একবার স্ক্যান খা. অনলাইন হলে জোড়.
-invite_lead	অতিথি হোস্টনি QR স্ক্যান খা (নংগা আমন্ত্রণ লিঙ্ক খুলে). অতিথি হোস্টনি সর্বজনীন চাবি রাখে বই ডায়াল খা. দুই পক্ষ QR কখনো লাগি নংগা.
 invite_step1	Ghal Bol নি আমন্ত্রণ থাং https://ghalbol.com/connect/… লিঙ্ক নংগা QR ভাগ খা.
 invite_step2	বোরো উহা Ghal Bol ও খুলে (নংগা আগে Play / Linux থাং ইনস্টল খা).
-invite_step3	দুই জন পৌঁছালে কথা বই কল জোড়ে — কল লাগি LAN বই WAN পথ সমান্তরাল চলে.
+invite_step3	দুই জন পৌঁছালে কথা বই কল জোড়ে.
 plat_eyebrow	Ghal Bol · মঞ্চ
 plat_title	আজ Android বই Linux
-plat_lead	Windows প্যাকেজ একই কাজ জাগা থাং গড়ে. ই সাইটনি সর্বজনীন ডাউনলোড Linux ডেস্কটপ বান্ডিল; Android Google Play ও com.ghalbol হিসাবে বাইরো ইনা.
 plat_android	Android
 plat_android_body	Play থাং Ghal Bol ইনস্টল খা. যাচাই App Links আমন্ত্রণ সম্ভব হলে সরাসরি অ্যাপও খুলে.
 cta_open_play	Play Store খুল
@@ -70,51 +63,9 @@ copy_done	{label} কপি হইসে
 copy_prompt	ই {label} কপি খা
 label_web	ওয়েব লিঙ্ক
 label_app	অ্যাপ লিঙ্ক
-acct_page_title	খাতা — Ghal Bol
-acct_home_aria	Ghal Bol নোক
-acct_nav_aria	প্রধান
-acct_lede	Ghal Bol লাগি লগইন খা. পূর্ণ বিকল্প — ইমেইল, Google, Microsoft, GitHub নংগা ফোন.
-acct_continue_with	ইমেইল, প্রোভাইডার বা ফোন বাই তুলাংদি।
-email	ইমেইল
-acct_name_optional	মুং (মন খে)
-acct_password	পাসওয়ার্ড
-acct_continue	তুলাংদি
-acct_or_continue	বা বো বাই তুলাংদি
-acct_federated	ফেডারেটেড সাইন-ইন
-acct_phone	ফোন
-acct_mobile	মোবাইল নম্বর
-acct_phone_placeholder	+91…
-acct_send_sms	SMS কোড রোহোরদি
-acct_sms_code	SMS কোড
-acct_confirm_code	কোড পাকা খাইদি
-acct_signed_in	সাইন ইন অংখা
-acct_signed_in_as	অ বাহাই সাইন ইন
-acct_status_label	অবস্থা
-acct_resend_verify	যাচাই ইমেইল ফিন রোহোরদি
-acct_sign_out	সাইন আউট
-err_invalid_email	ঠিক ইমেইল ঠিকানা সুইদি।
-err_weak_password	6 আখর বা বেশি নি পাসওয়ার্ড মানদি।
-err_wrong_password	ভুল পাসওয়ার্ড।
-err_invalid_credential	ইমেইল বা পাসওয়ার্ড ভুল।
-err_popup_closed	সাইন-ইন উইন্ডো বন্ধ অংখা।
-err_cancelled	সাইন-ইন বাতিল অংখা।
-err_unauthorized_domain	অ ডোমেইন Firebase Auth নি বাগৱি অনুমতি কৗরৗই।
-err_not_allowed	অ সাইন-ইন খাবাং তাবুক সিম চালু অংয়াখা।
-err_too_many	বেশি নাইথক খাইখা। উলো ফিন নাইথক খাইদি।
-err_invalid_phone	দেশ নি কোড বাই জত ফোন নম্বর মানদি (নমুনা +91…)।
-err_bad_code	অ SMS কোড ভুল বা বিনি সময় থাংখা।
-err_generic	তামাবো ভুল অংখা।
-acct_no_email	(ইমেইল নংগা)
-acct_email_verified	ইমেইল যাচাই অংখা
-acct_email_unverified	ইমেইল তাবুক সিম যাচাই অংয়াখা — নৗনি ইনবক্স নাইদি
-acct_phone_signed_in	ফোন বাই সাইন ইন অংখা
-acct_you_are_in	নৗং সাইন ইন অংজাক।
-acct_verify_sent	নিশ্চিত ইমেইল পাঠাইসে — ইনবক্স নুং
 notfound_title	পাতা মিলে নংগা — Ghal Bol
 notfound_h1	পাতা মিলে নংগা
 notfound_body	ই ঠিকানাও কিছু নংগা. আমন্ত্রণ লিঙ্ক ghalbol.com/connect/… লেখা দেখায় — পুরো কপি হইসে নুং.
-acct_auth_timeout	সাইন-ইন সেবা বাই যোগাযোগ খাইনাই মানয়া। নৗনি ইন্টারনেট নাইউই পাতা কৗতাল খাইদি।
-acct_sms_expired	এসএমএস সেশন শেষ অ'ল — নতুন কোড চাওয়া।
 lang_search_placeholder	{n} কক নাইসিদি…
 lang_search_label	কক নাইসিদি
 lang_no_match	কক মানয়াখা

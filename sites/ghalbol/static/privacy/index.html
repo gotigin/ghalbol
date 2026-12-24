@@ -31,9 +31,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/legal.css">
   <link rel="stylesheet" href="/css/site-fonts.css">
-  <link rel="stylesheet" href="/css/auth-nav.css" />
+  <link rel="stylesheet" href="/css/lang-nav.css" />
   <script src="/js/firebase-init.js" defer></script>
-  <script src="/js/auth-nav.js" defer></script>
   <script src="/js/lang-nav.js" defer></script>
   <script src="/js/site-i18n.js" defer></script>
 </head>
@@ -49,7 +48,6 @@
       <a class="ghost" href="/download/linux" data-i18n="nav_linux">Linux</a>
       <a class="ghost" href="/privacy" data-i18n="privacy">Privacy</a>
       <a class="ghost" href="https://play.google.com/store/apps/details?id=com.ghalbol" data-i18n="nav_play">Play Store</a>
-      <a class="ghost" href="/account" data-nav="login" data-i18n="login">Login</a>
             <a class="site-github" href="https://github.com/gotigin/ghalbol" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
         <svg viewBox="0 0 98 96" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"/></svg>
       </a>
@@ -81,12 +79,12 @@
 <tr><td>Account</td><td><strong>No</strong> phone number, email, or cloud account required</td></tr>
 <tr><td>Messages</td><td>End-to-end encrypted on your device; the delivery server holds only <strong>ciphertext it cannot read</strong>, until the recipient acknowledges it</td></tr>
 <tr><td>Identity</td><td><strong>Local</strong> cryptographic key on your device; public key used for invites and discovery</td></tr>
-<tr><td>Coordination server</td><td>Stores <strong>only</strong> presence</td></tr>
+<tr><td>Coordination server</td><td>Tells your app that a call is coming and helps the two devices connect. It stores <strong>no</strong> messages and no call content</td></tr>
 <tr><td>Ads / analytics</td><td><strong>No</strong> advertising SDKs; <strong>no</strong> third-party analytics in the core app. The public website may use Firebase Analytics for page metrics only</td></tr>
 <tr><td>Sale of data</td><td><strong>We do not sell</strong> your personal information</td></tr>
 </table>
 <h2>Who this applies to</h2>
-<p>This policy applies to anyone who installs or uses Ghal Bol and, where relevant, to data processed by the <strong>default production coordination server</strong> at <code>https://coord.ghalbol.com</code>. Advanced users may point the app at a <strong>different coordination server</strong> (including one they run themselves); that operator’s practices would then apply to coordination data sent to that server.</p>
+<p>This policy applies to anyone who installs or uses Ghal Bol and, where relevant, to data processed by the servers we operate for it. The app we publish uses only those servers. If you build the app yourself from its source code and point it at other servers, their operator’s practices apply to what is sent there.</p>
 <h2>What Ghal Bol is (and is not)</h2>
 <p>Ghal Bol provides <strong>encrypted 1:1 text chat</strong>, <strong>voice notes</strong>, <strong>files</strong>, <strong>delivery/read receipts</strong>, and <strong>voice/video calls</strong> between people who connect via <strong>QR code or invite link</strong>. It is <strong>not</strong> a traditional cloud messenger: there is <strong>no central chat archive</strong> operated by us. When the recipient is offline, a message waits on the delivery server as end-to-end encrypted ciphertext and is removed once the recipient's device acknowledges it (or when it expires). Each device keeps its own chat history. The app uses Ghal Bol-operated coordination and delivery.</p>
 <h2>Information stored on your device</h2>
@@ -94,16 +92,16 @@
 <ul>
 <li><strong>Cryptographic identity</strong> — a local key pair (<code>secp256k1</code>, <code>ed25519</code>, or <code>ecdsa-p256</code>). The private key is stored in an encrypted <strong>keystore</strong> (<code>keystore_v1.json</code>, protected with your <strong>app password</strong> using Argon2id and ChaCha20-Poly1305).</li>
 <li><strong>Contacts</strong> — names, public keys, chat previews, unread counts, and trust/block flags, encrypted on the device.</li>
-<li><strong>Chat transcripts</strong> — message text, voice notes, files, timestamps, and delivery state on <strong>your device only</strong>, encrypted. They open with your app password. If you <strong>open</strong> a file in another app, an unencrypted copy is made for that app and removed when you open another file, lock the app or log out, and when the app next starts; if you <strong>save</strong> a file, it goes to your Downloads unencrypted. <strong>Delete for everyone</strong> erases your message from both devices once the other device gets the request; an old version of the app or a saved copy can still keep it.</li>
-<li><strong>Preferences</strong> — including the coordination server URL you use.</li>
+<li><strong>Chat transcripts</strong> — message text, voice notes, files, timestamps, and delivery state on <strong>your device only</strong>, encrypted. They open with your app password. If you <strong>open</strong> a file in another app, that app can read that one file until you open another file, lock the app or log out. On Android nothing unencrypted is written for this; on a computer a temporary unencrypted copy is made, and also removed when the app next starts; if you <strong>save</strong> a file, it goes to your Downloads unencrypted. <strong>Delete for everyone</strong> erases your message from both devices once the other device gets the request; an old version of the app or a saved copy can still keep it.</li>
+<li><strong>Preferences</strong> — such as your language and whether to hide your address.</li>
 <li><strong>In-app diagnostic log</strong> (optional, for troubleshooting) — kept in app memory and exportable <strong>only if you choose</strong> to share it.</li>
 <li><strong>Problem note</strong> — if the app fails, it writes down its version, your system, and the place in the program that failed. It holds no messages, names, or keys, and is never sent by itself: Settings offers to put it in an email to us, and it is deleted once you have done so.</li>
 </ul>
 <p>Your <strong>app password</strong> is used to unlock the keystore on the device. It is <strong>not</strong> transmitted to Ghal Bol servers. On Android you may enable biometric unlock; the password is then wrapped with a key in Android Keystore and still never sent to our servers.</p>
 <h2>How chat and calls move</h2>
-<p>When you send a <strong>chat message</strong>, voice note, or file, your device encrypts the payload; opaque ciphertext goes to the delivery mailbox; the recipient decrypts locally. <strong>Calls</strong> use native connect (direct when possible, otherwise the coord byte bridge). Media remains end-to-end encrypted. Only people in your contacts can see your IP address, during a call; calls with anyone else use the bridge. <strong>Hide my address</strong> in Settings, or in one contact’s menu, sends those calls through the bridge too. On a shared Wi‑Fi the app announces itself so that contacts there can connect, unless Hide my address in Settings is on. Chat content uses the delivery mailbox, not the bridge.</p>
+<p>When you send a <strong>chat message</strong>, voice note, or file, your device encrypts the payload; the ciphertext goes to the delivery mailbox; the recipient decrypts locally. A large file goes straight to the other device when both are on the same local network. Records of delivered or expired messages are deleted from the mailbox after 30 days. <strong>Calls</strong> use native connect (direct when possible, otherwise through our bridge, which sees the address of both devices but not the call). Media remains end-to-end encrypted. Only people in your contacts can see your IP address, during a call; calls with anyone else use the bridge. <strong>Hide my address</strong> in Settings, or in one contact’s menu, sends those calls through the bridge too. On a shared Wi‑Fi the app announces itself so that contacts there can connect, unless Hide my address in Settings is on. Chat content uses the delivery mailbox, not the bridge.</p>
 <p>Each message you send carries your digital signature. It is stored with the message on your device and on the recipient’s device, inside the encrypted part, so our servers don’t see it. It lets the recipient be sure the message is from you, and it could also let them prove to others what you wrote. Deleting a message for everyone also asks the recipient’s app to erase its signature.</p>
-<p>The app always tries Ghal Bol servers <strong>directly</strong> first. If the device is online, general internet works, and our hosts still look blocked, the app may open the same servers through <strong>Tor</strong> (and <strong>WebTunnel</strong> when that client is configured). Tor relays then see that a circuit exists, not your chat plaintext. Offline or local Wi‑Fi login failures do not start Tor.</p>
+<p>The app always tries Ghal Bol servers <strong>directly</strong> first. If the device is online, general internet works, and our hosts still look blocked, the app may open the same servers through <strong>Tor</strong> (and <strong>WebTunnel</strong> when that client is configured). Tor relays then see that a circuit exists, not your chat plaintext. Offline or local Wi‑Fi login failures do not start Tor. To tell the difference, the app then asks <code>connectivitycheck.gstatic.com</code>, a Google address, whether the internet works; nothing about you or your chats is sent.</p>
 <h2>Coordination server (presence only)</h2>
 <p>Default: <code>https://coord.ghalbol.com</code>. Your app signs in with its public key to make and receive calls. The app does not register your IP address there; older versions did, with a last heartbeat and a short TTL. No message archive. Only a signed-in device can ask whether a given public key is online, and there is no list of people who are online.</p>
 <h2>Invite links and QR codes</h2>
@@ -117,7 +115,7 @@
 <h2>Children</h2>
 <p>Ghal Bol is <strong>not directed at children under 13</strong>. We do not knowingly collect personal information from children. If you believe a child has provided information through the app, contact us and we will take appropriate steps.</p>
 <h2>Your choices</h2>
-<p>You can change the coordination server, export or delete the local identity, block contacts on this device, and uninstall the app to remove local data. Presence on the coordination server expires on its own. We do not host a cloud copy of your chats to delete.</p>
+<p>You can export or delete the local identity, block contacts on this device, and uninstall the app to remove local data. Presence on the coordination server expires on its own. We do not host a cloud copy of your chats to delete.</p>
 <h2>Contact</h2>
 <ul>
 <li><strong>Email:</strong> <a href="mailto:support@gotigin.com">support@gotigin.com</a></li>

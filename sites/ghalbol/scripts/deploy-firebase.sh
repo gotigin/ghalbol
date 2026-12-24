@@ -77,6 +77,18 @@ if ! grep -q 'lang-nav.js' "$SITE/public/index.html"; then
   exit 1
 fi
 
+# Hosting serves exactly what is in public/: without the bundle, the Linux download that is online
+# now would be gone after this deploy. It is git-ignored, so a fresh clone does not have it.
+if [[ ! -s "$SITE/public/downloads/ghalbol-linux-x64.tar.gz" ]]; then
+  if [[ "$DRY" -eq 1 ]]; then
+    echo "note: public/downloads/ghalbol-linux-x64.tar.gz is missing; a real deploy stops here" >&2
+  else
+    echo "error: missing sites/ghalbol/static/downloads/ghalbol-linux-x64.tar.gz" >&2
+    echo "  build it (./scripts/package_linux_release.sh) or fetch the one that is online now" >&2
+    exit 1
+  fi
+fi
+
 echo "Deploy Firebase Hosting → project $PROJECT"
 cd "$SITE"
 if [[ "$DRY" -eq 1 ]]; then

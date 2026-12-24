@@ -6,18 +6,14 @@ nav_messenger	Negesydd
 nav_linux	Linux
 privacy	Preifatrwydd
 nav_play	Play Store
-login	Mewngofnodi
 play	Play
 home	Cartref
-account	Cyfrif
-logout	Allgofnodi
 terms	Telerau
 support	Cefnogaeth
 data_deletion	Dileu data
 cancellation	Canslo
 about	Amdanom ni
 back_home	Yn ôl i gartref
-anonymous	Dienw
 home_title	Ghal Bol — negesydd wedi'i amgryptio
 hero_title	Sgwrs wedi'i hamgryptio sy'n eiddo i chi.
 hero_lede	Testun a galwadau llais/fideo 1:1 — dim rhif ffôn, allweddi a thrawsgrifiadau ar eich dyfais.
@@ -26,24 +22,21 @@ cta_play	Ei gael ar Play
 hero_alt	Ghal Bol: amser real, preifat, negeseuon a galwadau o ddyfais i ddyfais
 product_eyebrow	Cynnyrch
 product_title	Negesydd Ghal Bol
-product_lead	Y cynnyrch sy'n dod allan o dan nod masnach Ghal Bol — testun wedi'i amgryptio o ddyfais i ddyfais, cadarnhadau dosbarthu a darllen, a galwadau llais a fideo brodorol rhwng cyfoedion ar-lein. Enw cyhoeddus yr ap yw Ghal Bol (com.ghalbol).
 feat_e2e_title	Sgwrs o ben i ben
 feat_e2e_body	Mae negeseuon yn cael eu selio ar eich dyfais. Mae blwch dosbarthu yn dal testun wedi'i amgryptio afloyw yn unig nes bod y derbynnydd yn cadarnhau.
 feat_call_title	Galwadau llais a fideo
-feat_call_body	Mae galwadau'n cysylltu o ddyfais i ddyfais ar LAN pan fo modd, fel arall drwy bont gydlynu ysgafn nad yw byth yn dadgryptio cyfryngau.
+feat_call_body	Mae galwadau'n cysylltu o ddyfais i ddyfais pan fo modd, fel arall drwy bont gydlynu ysgafn nad yw byth yn dadgryptio cyfryngau.
 feat_id_title	Hunaniaeth sy'n perthyn i'r ddyfais
 feat_id_body	Mae pob gosodiad yn creu hunaniaeth cryptograffig leol. Gwahoddwch gyda QR neu ddolen — dim rhif ffôn a dim mewngofnodi cymdeithasol.
 cta_google_play	Google Play
 cta_linux_dl	Lawrlwythiad Linux
 invite_eyebrow	Ghal Bol · Gwahoddiadau
 invite_band_title	Sganiwch unwaith. Cysylltwch pan fyddwch ar-lein.
-invite_lead	Mae'r gwestai yn sganio QR y gwesteiwr (neu'n agor dolen wahodd). Mae'r gwestai yn storio allwedd gyhoeddus y gwesteiwr ac yn deialu. Nid oes angen QR ar y ddwy ochr byth.
 invite_step1	Rhannwch eich dolen https://ghalbol.com/connect/… neu QR o Wahodd yn Ghal Bol.
 invite_step2	Maen nhw'n ei hagor yn Ghal Bol (neu'n gosod o Play / Linux yn gyntaf).
-invite_step3	Pan fydd y ddau yn gyraeddadwy, mae sgwrs a galwadau'n cysylltu — ar gyfer galwadau mae llwybrau LAN a WAN yn rhedeg ochr yn ochr.
+invite_step3	Pan fydd y ddau yn gyraeddadwy, mae sgwrs a galwadau'n cysylltu.
 plat_eyebrow	Ghal Bol · Platfformau
 plat_title	Android a Linux heddiw
-plat_lead	Mae pecynnau Windows yn cael eu hadeiladu o'r un gweithle. Y lawrlwythiad cyhoeddus ar y safle hwn yw pecyn bwrdd gwaith Linux; mae Android yn dod allan ar Google Play fel com.ghalbol.
 plat_android	Android
 plat_android_body	Gosodwch Ghal Bol o Play. Mae App Links wedi'u dilysu yn agor gwahoddiadau yn syth i'r ap pan fo modd.
 cta_open_play	Agor Play Store
@@ -70,51 +63,9 @@ copy_done	Copïwyd {label}
 copy_prompt	Copïo'r {label} hwn
 label_web	Dolen we
 label_app	Dolen yr ap
-acct_page_title	Cyfrif — Ghal Bol
-acct_home_aria	Cartref Ghal Bol
-acct_nav_aria	Cynradd
-acct_lede	Mewngofnodwch ar gyfer Ghal Bol. Opsiynau llawn — e-bost, Google, Microsoft, GitHub neu ffôn.
-acct_continue_with	Parhewch ag e-bost, darparwr neu ffôn.
-email	E-bost
-acct_name_optional	Enw (dewisol)
-acct_password	Cyfrinair
-acct_continue	Parhau
-acct_or_continue	neu parhewch gyda
-acct_federated	Mewngofnodi ffederal
-acct_phone	Ffôn
-acct_mobile	Rhif ffôn symudol
-acct_phone_placeholder	+91…
-acct_send_sms	Anfon cod SMS
-acct_sms_code	Cod SMS
-acct_confirm_code	Cadarnhau’r cod
-acct_signed_in	Wedi mewngofnodi
-acct_signed_in_as	Wedi mewngofnodi fel
-acct_status_label	Statws
-acct_resend_verify	Ailanfon e-bost dilysu
-acct_sign_out	Allgofnodi
-err_invalid_email	Rhowch gyfeiriad e-bost dilys.
-err_weak_password	Defnyddiwch gyfrinair gydag o leiaf 6 nod.
-err_wrong_password	Cyfrinair anghywir.
-err_invalid_credential	Mae’r e-bost neu’r cyfrinair yn anghywir.
-err_popup_closed	Caewyd y ffenestr mewngofnodi.
-err_cancelled	Canslwyd y mewngofnodi.
-err_unauthorized_domain	Nid yw’r parth hwn wedi’i awdurdodi ar gyfer Firebase Auth.
-err_not_allowed	Nid yw’r dull mewngofnodi hwnnw wedi’i alluogi eto.
-err_too_many	Gormod o ymdrechion. Rhowch gynnig arall arni nes ymlaen.
-err_invalid_phone	Defnyddiwch rif ffôn llawn gyda chod gwlad (e.e. +91…).
-err_bad_code	Mae’r cod SMS hwnnw’n anghywir neu wedi dod i ben.
-err_generic	Aeth rhywbeth o’i le.
-acct_no_email	(dim e-bost)
-acct_email_verified	E-bost wedi’i ddilysu
-acct_email_unverified	E-bost heb ei ddilysu eto — gwiriwch eich mewnflwch
-acct_phone_signed_in	Wedi mewngofnodi â ffôn
-acct_you_are_in	Rydych wedi mewngofnodi.
-acct_verify_sent	Anfonwyd yr e-bost dilysu — gwiriwch eich mewnflwch
 notfound_title	Tudalen heb ei chanfod — Ghal Bol
 notfound_h1	Tudalen heb ei chanfod
 notfound_body	Nid oes dim yn y cyfeiriad hwn. Mae dolen wahodd yn edrych fel ghalbol.com/connect/… — gwiriwch ei bod wedi'i chopïo'n llawn.
-acct_auth_timeout	Methu cysylltu â’r gwasanaethau mewngofnodi. Gwiriwch eich cysylltiad rhyngrwyd ac adnewyddwch y dudalen.
-acct_sms_expired	Mae sesiwn SMS wedi dod i ben — gofynnwch am god newydd.
 lang_search_placeholder	Chwilio drwy {n} o ieithoedd…
 lang_search_label	Chwilio ieithoedd
 lang_no_match	Dim yn cyfateb

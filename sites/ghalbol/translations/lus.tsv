@@ -6,18 +6,14 @@ nav_messenger	Thuchah
 nav_linux	Linux
 privacy	Mimal thuruk
 nav_play	Play Store
-login	Lut rawh
 play	Play
 home	In
-account	Akaunt
-logout	Chhuak rawh
 terms	Dan te
 support	Inkawp
 data_deletion	Data paihbo
 cancellation	Tihbo dan
 about	Kan chungchang
 back_home	In ah kir rawh
-anonymous	Hming nei lo
 home_title	Ghal Bol — thuchah thup
 hero_title	I ta chat thup.
 hero_lede	Thuziak leh aw/video call 1:1 — phone number awm lo, key leh transcript te i device-ah.
@@ -26,24 +22,21 @@ cta_play	Play ah la rawh
 hero_alt	Ghal Bol: hun tak tak ah, thup, device atanga device thuchah leh call
 product_eyebrow	Thil siam
 product_title	Ghal Bol thuchah
-product_lead	Ghal Bol thil neih hnuai ah a chhuak thil siam — device atanga device thuziak thup, thawn leh chhiar finfiahna, leh online te inkara aw leh video call. App hming puipui chu Ghal Bol (com.ghalbol) a ni.
 feat_e2e_title	Chat a tawp atanga a tawp
 feat_e2e_body	Thuchah te i device-ah a seal a. Thawn bawm chuan a dawn tu a finfiah hma a thuziak thup a vawng.
 feat_call_title	Aw leh video call
-feat_call_body	Call te a theih hunah LAN-ah device atanga device an inhawng, a ni loh chuan media a decrypt ngai lo coordination bridge tlem zawk hmangin.
+feat_call_body	Call te a theih hunah device atanga device an inhawng, a ni loh chuan media a decrypt ngai lo coordination bridge tlem zawk hmangin.
 feat_id_title	Device ta identity
 feat_id_body	Install tin a local cryptographic identity a siam. QR emaw link hmangin sawm rawh — phone number awm lo, social login awm lo.
 cta_google_play	Google Play
 cta_linux_dl	Linux la rawh
 invite_eyebrow	Ghal Bol · Sawmna te
 invite_band_title	Vawi khat scan rawh. Online i nih hunah inhawng rawh.
-invite_lead	Guest chuan host QR a scan (emaw invite link a hawng). Guest chuan host public key a vawng a, a call. QR vei vei a ngai ngai lo.
 invite_step1	https://ghalbol.com/connect/… link emaw QR chu Ghal Bol Invite atangin sem rawh.
 invite_step2	An Ghal Bol-ah an hawng (emaw Play / Linux atangin an install hmasa).
-invite_step3	An pahnih an thlen theih hunah chat leh call an inhawng — call tan LAN leh WAN kawng te an inpui.
+invite_step3	An pahnih an thlen theih hunah chat leh call an inhawng.
 plat_eyebrow	Ghal Bol · Platform te
 plat_title	Vawiin Android leh Linux
-plat_lead	Windows package te workspace pakhat atangin an siam. He site download puipui hi Linux desktop bundle a ni; Android chu Google Play-ah com.ghalbol angin a chhuak.
 plat_android	Android
 plat_android_body	Ghal Bol chu Play atangin install rawh. App Links finfiah te chuan invite te a theih hunah app-ah an hawng nghal.
 cta_open_play	Play Store hawng rawh
@@ -70,51 +63,9 @@ copy_done	{label} a copy a
 copy_prompt	He {label} hi copy rawh
 label_web	Web zawmna
 label_app	App zawmna
-acct_page_title	Akaunt — Ghal Bol
-acct_home_aria	Ghal Bol in
-acct_nav_aria	Pawimawh
-acct_lede	Ghal Bol tan lut rawh. Thil duh zawng zawng — e-mail, Google, Microsoft, GitHub, emaw fon.
-acct_continue_with	E-mail, provider emaw fon hmangin chhunzawm rawh.
-email	E-mail
-acct_name_optional	Hming (i duh chuan)
-acct_password	Thuruk
-acct_continue	Chhunzawm
-acct_or_continue	emaw hei hmangin chhunzawm rawh
-acct_federated	Inzawm luhna
-acct_phone	Fon
-acct_mobile	Fon number
-acct_phone_placeholder	+91…
-acct_send_sms	SMS code thawn rawh
-acct_sms_code	SMS-a code
-acct_confirm_code	Code finfiah rawh
-acct_signed_in	I lut tawh
-acct_signed_in_as	Lut tawh
-acct_status_label	Dinhmun
-acct_resend_verify	Finfiahna e-mail thawn leh rawh
-acct_sign_out	Chhuak rawh
-err_invalid_email	E-mail address dik ziak rawh.
-err_weak_password	Hawrawp 6 tal awmna thuruk hmang rawh.
-err_wrong_password	Thuruk a dik lo.
-err_invalid_credential	E-mail emaw thuruk a dik lo.
-err_popup_closed	Luhna tukverh a khar.
-err_cancelled	Luhna tihbo a ni.
-err_unauthorized_domain	He domain hi Firebase Auth atan phalsak a ni lo.
-err_not_allowed	He luh kawng hi tun thleng hian a ṭan lo.
-err_too_many	Tum tam lutuk. A hnuah tum leh rawh.
-err_invalid_phone	Ram code nen fon number pum hmang rawh (entirnan +91…).
-err_bad_code	SMS code chu a dik lo emaw a hun a tawp tawh.
-err_generic	Engemaw a dik lo.
-acct_no_email	(e-mail a awm lo)
-acct_email_verified	E-mail finfiah a ni
-acct_email_unverified	E-mail a la finfiah lo — i inbox en rawh
-acct_phone_signed_in	Fon hmangin i lut
-acct_you_are_in	I lut tawh.
-acct_verify_sent	Thutlukna e-mail a thawn a — inbox en rawh
 notfound_title	Phek a awm lo — Ghal Bol
 notfound_h1	Phek a awm lo
 notfound_body	He address-ah engmah a awm lo. Invite link chu ghalbol.com/connect/… ang a ni — a kim takin copy a ni em en rawh.
-acct_auth_timeout	Luhna rawngbawlna nen kan inzawm thei lo. I internet inzawmna en la, phek hi tihthar leh rawh.
-acct_sms_expired	SMS session a tawp tawh — code thar dil rawh.
 lang_search_placeholder	Ṭawng {n} zawng rawh…
 lang_search_label	Ṭawng zawng rawh
 lang_no_match	Hmuh tur a awm lo

@@ -6,18 +6,14 @@ nav_messenger	ಸಂದೇಶಕಾರ
 nav_linux	Linux
 privacy	ಗೌಪ್ಯತೆ
 nav_play	Play Store
-login	ಲಾಗಿನ್
 play	Play
 home	ಇಲ್ಲ್
-account	ಖಾತೆ
-logout	ಸೈನ್ ಔಟ್
 terms	ನಿಯಮೊಲು
 support	ಬೆಂಬಲ
 data_deletion	ಡೇಟಾ ದೆತ್ತ್ ಪಾಡುನ
 cancellation	ರದ್ದತಿ ನೀತಿ
 about	ಎಂಕುಲೆನ ಬಗ್ಗೆ
 back_home	ಇಲ್ಲ್‌ಗ್ ಪಿರ ಬನ್ನಗ
-anonymous	ತೆರಿಯಂದಿನ
 home_title	Ghal Bol — ರಹಸ್ಯ ಸಂದೇಶಕಾರ
 hero_title	ಈರೆನ ರಹಸ್ಯ ಪಾತೆರ.
 hero_lede	1:1 ಪಠ್ಯ ಬೊಕ್ಕ ಧ್ವನಿ/ವೀಡಿಯೊ ಕಾಲ್ — ಫೋನ್ ನಂಬರ್ ಇಜ್ಜಿ, ಕೀಲಿ ಬೊಕ್ಕ ಪ್ರತಿ ಈರೆನ ಸಾಧನಡ್.
@@ -26,24 +22,21 @@ cta_play	Play ಡ್ ದೆತೊನುಲೆ
 hero_alt	Ghal Bol: ನಿಜ ಸಮಯಡ್, ಖಾಸಗಿ, ಸಾಧನಡ್ದ್ ಸಾಧನಗ್ ಸಂದೇಶ ಬೊಕ್ಕ ಕಾಲ್
 product_eyebrow	ಉತ್ಪನ್ನ
 product_title	Ghal Bol ಸಂದೇಶಕಾರ
-product_lead	Ghal Bol ಬ್ರಾಂಡ್ ದ ಅಡಿಟ್ ಪಿದಯಿ ಬರ್ಪುನ ಉತ್ಪನ್ನ — ಸಾಧನಡ್ದ್ ಸಾಧನಗ್ ರಹಸ್ಯ ಪಠ್ಯ, ಡೆಲಿವರಿ ಬೊಕ್ಕ ಓದುನ ರಸೀದಿ, ಬೊಕ್ಕ ಆನ್‌ಲೈನ್ ಜೋಕುಲೆ ನಡುಟು ಜಾಗೆದ ಧ್ವನಿ/ವೀಡಿಯೊ ಕಾಲ್. ಸಾರ್ವಜನಿಕ ಆ್ಯಪ್ ದ ಪುದರ್ Ghal Bol (com.ghalbol).
 feat_e2e_title	ರಡ್ಡ್ ಕೊನೆಡ್ದ್ ಪಾತೆರ
 feat_e2e_body	ಸಂದೇಶ ಈರೆನ ಸಾಧನಡ್ ಮುದ್ರೆ ಆಪುಂಡು. ಡೆಲಿವರಿ ಪೆಟ್ಟಿಗೆಡ್ ಪಡೆಯುನಕುಲು ಒಪ್ಪುನವರ ಮುಟ್ಟ ಅಪಾರದರ್ಶಕ ರಹಸ್ಯ ಪಠ್ಯ ಉಪ್ಪುಂಡು.
 feat_call_title	ಧ್ವನಿ ಬೊಕ್ಕ ವೀಡಿಯೊ ಕಾಲ್
-feat_call_body	ಕಾಲ್ ಸಾಧ್ಯ ಆಂಡ LAN ಡ್ ಸಾಧನಡ್ದ್ ಸಾಧನ ಸೇರುಂಡು, ಇಜ್ಜಂಡ ಮಾಧ್ಯಮನ್ ಎಪೊಲ ಡಿಕ್ರಿಪ್ಟ್ ಮಲ್ಪಂದಿನ ಹಗುರ ಸಮನ್ವಯ ಸೇತುವೆಡ್.
+feat_call_body	ಕಾಲ್ ಸಾಧ್ಯ ಆಂಡ ಸಾಧನಡ್ದ್ ಸಾಧನ ಸೇರುಂಡು, ಇಜ್ಜಂಡ ಮಾಧ್ಯಮನ್ ಎಪೊಲ ಡಿಕ್ರಿಪ್ಟ್ ಮಲ್ಪಂದಿನ ಹಗುರ ಸಮನ್ವಯ ಸೇತುವೆಡ್.
 feat_id_title	ಸಾಧನದ ಸ್ವಂತ ಗುರುತು
 feat_id_body	ಪ್ರತಿ ಇನ್‌ಸ್ಟಾಲ್ ಜಾಗೆದ ಕ್ರಿಪ್ಟೋಗ್ರಾಫಿಕ್ ಗುರುತು ಮಲ್ಪುಂಡು. QR ಅತ್ತ್ಂಡ ಲಿಂಕ್ ಡ್ ಆಹ್ವಾನ — ಫೋನ್ ನಂಬರ್ ಅತ್ತ್ಂಡ ಸಾಮಾಜಿಕ ಲಾಗಿನ್ ಇಜ್ಜಿ.
 cta_google_play	Google Play
 cta_linux_dl	Linux ಡೌನ್‌ಲೋಡ್
 invite_eyebrow	Ghal Bol · ಆಹ್ವಾನ
 invite_band_title	ಒರ ಸ್ಕ್ಯಾನ್ ಮಲ್ಪುಲೆ. ಆನ್‌ಲೈನ್ ಆನಗ ಸೇರುಲೆ.
-invite_lead	ಅತಿಥಿ ಹೋಸ್ಟ್ ದ QR ಸ್ಕ್ಯಾನ್ ಮಲ್ಪುವೆ (ಅತ್ತ್ಂಡ ಆಹ್ವಾನ ಲಿಂಕ್ ತೆರೆಯುವೆ). ಅತಿಥಿ ಹೋಸ್ಟ್ ದ ಸಾರ್ವಜನಿಕ ಕೀಲಿನ್ ದೀದ್ ಡಯಲ್ ಮಲ್ಪುವೆ. ರಡ್ಡ್ ಮೈಟ್ QR ಎಪೊಲ ಬೋಡುಜ್ಜಿ.
 invite_step1	Ghal Bol ದ ಆಹ್ವಾನಡ್ದ್ https://ghalbol.com/connect/… ಲಿಂಕ್ ಅತ್ತ್ಂಡ QR ಪಟ್ಟುಲೆ.
 invite_step2	ಆರ್ Ghal Bol ಡ್ ತೆರೆಯುವೆರ್ (ಅತ್ತ್ಂಡ ಸುರುಕು Play / Linux ಡ್ದ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುವೆರ್).
-invite_step3	ರಡ್ಡ್ ಜನಲ ತಿಕ್ಕುನಗ ಪಾತೆರ ಬೊಕ್ಕ ಕಾಲ್ ಸೇರುಂಡು — ಕಾಲ್‌ಗ್ LAN ಬೊಕ್ಕ WAN ದಾರಿ ಸಮಾನಾಂತರ ನಡಪುಂಡು.
+invite_step3	ರಡ್ಡ್ ಜನಲ ತಿಕ್ಕುನಗ ಪಾತೆರ ಬೊಕ್ಕ ಕಾಲ್ ಸೇರುಂಡು.
 plat_eyebrow	Ghal Bol · ವೇದಿಕೆ
 plat_title	ಇನಿ Android ಬೊಕ್ಕ Linux
-plat_lead	Windows ಪ್ಯಾಕೇಜ್ ಅವೇ ಕೆಲಸದ ಜಾಗೆಡ್ದ್ ಆಪುಂಡು. ಈ ಸೈಟ್ ದ ಸಾರ್ವಜನಿಕ ಡೌನ್‌ಲೋಡ್ Linux ಡೆಸ್ಕ್‌ಟಾಪ್ ಬಂಡಲ್; Android Google Play ಡ್ com.ghalbol ಆದ್ ಪಿದಯಿ ಬರ್ಪುಂಡು.
 plat_android	Android
 plat_android_body	Play ಡ್ದ್ Ghal Bol ಇನ್‌ಸ್ಟಾಲ್ ಮಲ್ಪುಲೆ. ಪರೀಕ್ಷಿತ App Links ಆಹ್ವಾನನ್ ಸಾಧ್ಯ ಆನಗ ನೇರ ಆ್ಯಪ್‌ಡ್ ತೆರೆಯುಂಡು.
 cta_open_play	Play Store ತೆರೆಯಲೆ
@@ -70,51 +63,9 @@ copy_done	{label} ನಕಲ್ ಆಂಡ್
 copy_prompt	ಈ {label} ನ್ ನಕಲ್ ಮಲ್ಪುಲೆ
 label_web	ವೆಬ್ ಲಿಂಕ್
 label_app	ಆ್ಯಪ್ ಲಿಂಕ್
-acct_page_title	ಖಾತೆ — Ghal Bol
-acct_home_aria	Ghal Bol ಇಲ್ಲ್
-acct_nav_aria	ಮುಖ್ಯ
-acct_lede	Ghal Bol ಗ್ ಸೈನ್ ಇನ್ ಮಲ್ಪುಲೆ. ಪೂರ್ಣ ಆಯ್ಕೆ — ಇಮೇಲ್, Google, Microsoft, GitHub ಅತ್ತ್ಂಡ ಫೋನ್.
-acct_continue_with	ಇಮೇಲ್, ಪ್ರೊವೈಡರ್ ಅತ್ತಂಡ ಫೋನ್‌ಡ್ ಮುಂದುವರಿಸಲೆ.
-email	ಇಮೇಲ್
-acct_name_optional	ಪುದರ್ (ಐಚ್ಛಿಕ)
-acct_password	ಗುಪ್ತಪದ
-acct_continue	ಮುಂದುವರಿಸಲೆ
-acct_or_continue	ಅತ್ತಂಡ ಉಂದೆಡ್ ಮುಂದುವರಿಸಲೆ
-acct_federated	ಫೆಡರೇಟೆಡ್ ಸೈನ್-ಇನ್
-acct_phone	ಫೋನ್
-acct_mobile	ಮೊಬೈಲ್ ನಂಬರ್
-acct_phone_placeholder	+91…
-acct_send_sms	SMS ಕೋಡ್ ಕಡಪುಡ್ಲೆ
-acct_sms_code	SMS ಕೋಡ್
-acct_confirm_code	ಕೋಡ್ ಖಚಿತ ಮಲ್ಪುಲೆ
-acct_signed_in	ಸೈನ್ ಇನ್ ಆಂಡ್
-acct_signed_in_as	ಸೈನ್ ಇನ್ ಆಯಿನ ಖಾತೆ
-acct_status_label	ಸ್ಥಿತಿ
-acct_resend_verify	ಪರಿಶೀಲನೆ ಇಮೇಲ್ ಕುಡ ಕಡಪುಡ್ಲೆ
-acct_sign_out	ಸೈನ್ ಔಟ್
-err_invalid_email	ಸರಿಯಾಯಿನ ಇಮೇಲ್ ವಿಳಾಸ ಬರೆಲೆ.
-err_weak_password	ಕನಿಷ್ಠ 6 ಅಕ್ಷರೊದ ಗುಪ್ತಪದ ಬಳಸಲೆ.
-err_wrong_password	ತಪ್ಪು ಗುಪ್ತಪದ.
-err_invalid_credential	ಇಮೇಲ್ ಅತ್ತಂಡ ಗುಪ್ತಪದ ತಪ್ಪು.
-err_popup_closed	ಸೈನ್-ಇನ್ ವಿಂಡೋ ಮುಚ್ಚಿಂಡ್.
-err_cancelled	ಸೈನ್-ಇನ್ ರದ್ದ್ ಆಂಡ್.
-err_unauthorized_domain	ಈ ಡೊಮೇನ್ Firebase Auth ಗ್ ಅಧಿಕೃತ ಅತ್ತ್.
-err_not_allowed	ಈ ಸೈನ್-ಇನ್ ವಿಧಾನ ಇಂಚಿಪ್ಪ ಸಕ್ರಿಯ ಆತಿಜಿ.
-err_too_many	ಮಸ್ತ್ ಪ್ರಯತ್ನ ಆಂಡ್. ಬುಕ್ಕ ಕುಡ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.
-err_invalid_phone	ದೇಶೊದ ಕೋಡ್‌ದೊಟ್ಟುಗು ಮಾತ ಫೋನ್ ನಂಬರ್ ಬಳಸಲೆ (ಉದಾ. +91…).
-err_bad_code	ಆ SMS ಕೋಡ್ ತಪ್ಪು ಅತ್ತಂಡ ಅವಧಿ ಮುಗಿಂಡ್.
-err_generic	ದಾದೋ ತಪ್ಪಾಂಡ್.
-acct_no_email	(ಇಮೇಲ್ ಇಜ್ಜಿ)
-acct_email_verified	ಇಮೇಲ್ ಪರಿಶೀಲನೆ ಆಂಡ್
-acct_email_unverified	ಇಮೇಲ್ ಇಂಚಿಪ್ಪ ಪರಿಶೀಲನೆ ಆತಿಜಿ — ಇರೆನ ಇನ್‌ಬಾಕ್ಸ್ ತೂಲೆ
-acct_phone_signed_in	ಫೋನ್‌ಡ್ ಸೈನ್ ಇನ್ ಆಂಡ್
-acct_you_are_in	ಈರ್ ಸೈನ್ ಇನ್ ಆದುಲ್ಲರ್.
-acct_verify_sent	ಖಚಿತ ಇಮೇಲ್ ಕಡಪುಡ್ಡ್ — ಇನ್‌ಬಾಕ್ಸ್ ತೂಲೆ
 notfound_title	ಪುಟ ತಿಕ್ಕಿಜಿ — Ghal Bol
 notfound_h1	ಪುಟ ತಿಕ್ಕಿಜಿ
 notfound_body	ಈ ವಿಳಾಸಡ್ ಏನ್ ಇಜ್ಜಿ. ಆಹ್ವಾನ ಲಿಂಕ್ ghalbol.com/connect/… ಲೆಕ್ಕ ತೋಜುಂಡು — ಪೂರ್ತಿ ನಕಲ್ ಆಂಡಾ ತೂಲೆ.
-acct_auth_timeout	ಸೈನ್-ಇನ್ ಸೇವೆಲೆನ ಸಂಪರ್ಕ ತಿಕ್ಕಿಜಿ. ಇರೆನ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕೊನು ಒರ ತೂಲೆ, ಬುಕ್ಕ ಪುಟೊನು ಪೊಸ ಮಲ್ಪುಲೆ.
-acct_sms_expired	ಎಸ್ಸೆಮ್ಮೆಸ್ ಸೆಶನ್ ಮುಗಿತ್ ಪೋಯಿ — ಪೊಸ ಕೋಡ್ ಕೇಳ್ಲೆ.
 lang_search_placeholder	{n} ಬಾಸೆಲೆಡ್ ನಾಡ್ಲೆ…
 lang_search_label	ಬಾಸೆಲೆನ್ ನಾಡ್ಲೆ
 lang_no_match	ಒವ್ವೇ ಬಾಸೆ ಸರಿ ಆಪುಜಿ

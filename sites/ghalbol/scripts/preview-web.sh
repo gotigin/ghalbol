@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # Stage the Hosting tree (wasm + static) and serve it locally. No deploy.
-# While it serves, the site's local sign-in service runs too: the Firebase Auth Emulator on
-# :9180 (scripts/dev-stack.sh). Pages served here sign in only there, never in production, and
-# load no Analytics. Ctrl+C stops the server and the emulator it started. DEV_STACK=0 serves the files alone.
+# Pages served here load no Analytics (client/site-env.js).
 #
 #   ./sites/ghalbol/scripts/preview-web.sh
 #   ./sites/ghalbol/scripts/preview-web.sh --no-build
@@ -18,7 +16,7 @@ for arg in "$@"; do
   case "$arg" in
     --no-build) DO_BUILD=0 ;;
     -h|--help)
-      sed -n '2,9p' "$0"
+      sed -n '2,7p' "$0"
       exit 0
       ;;
     *)
@@ -48,21 +46,7 @@ echo "Serving $OUT at http://127.0.0.1:${PORT}/ (Ctrl+C to stop)"
 echo "    / = Makepad; /privacy /connect/<hex> /download/linux = HTML"
 DIR="$OUT"
 ROOT="$(cd "$SITE/../.." && pwd)"
-# Dev = complete local: this site's Firebase Auth Emulator (scripts/dev-stack.sh) runs while
-# this server does; pages served here sign in only there and load no Analytics. When this
-# script stops (Ctrl+C, or a TERM to it), it stops only what its own start started — an
-# emulator that was already running (another preview, a manual dev-stack.sh up) keeps running.
-# DEV_STACK=0 serves the files alone (then nothing can sign in).
-STACK="$SITE/scripts/dev-stack.sh"
-if [[ "${DEV_STACK:-1}" != "0" ]]; then
-  mkdir -p "$SITE/.dev"
-  STACK_RECORD="$SITE/.dev/started-by-$$"
-  : > "$STACK_RECORD"
-  trap '"$STACK" stop-recorded "$STACK_RECORD"; rm -f "$STACK_RECORD"' EXIT
-  trap 'exit 130' INT TERM
-  DEV_STACK_RECORD="$STACK_RECORD" "$STACK" up
-fi
-# The server runs as a child, so a TERM to this script (not only Ctrl+C) stops it and the stack.
+# The server runs as a child, so a TERM to this script (not only Ctrl+C) stops it.
 cargo run -q --manifest-path "$ROOT/Cargo.toml" -p serve-dir -- "$DIR" --bind 127.0.0.1 --port "$PORT" \
   --rewrite /connect=/connect/index.html --rewrite /download/linux=/download/linux/index.html --fallback /index.html &
 SERVER=$!

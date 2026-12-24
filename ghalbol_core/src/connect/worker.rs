@@ -27,6 +27,8 @@ const BRIDGE_PENDING_POLL_MS: i64 = 3_000;
 const BRIDGE_PENDING_POLL_LOST_MS: i64 = 1_000;
 /// One attempt at a time to bring back the session of a running call.
 static CALL_SESSION_REOPENING: AtomicBool = AtomicBool::new(false);
+static CALL_SIGNAL_RETRYING: AtomicBool = AtomicBool::new(false);
+const CALL_SIGNAL_RETRY_PAUSE: std::time::Duration = std::time::Duration::from_secs(2);
 const CALL_SESSION_REOPEN_LIMIT: std::time::Duration = std::time::Duration::from_secs(8);
 /// A connected call in which nothing has arrived for this long gets a new session, also when the
 /// old one still looks open: after a network change nothing tells us that its TCP is dead. The
@@ -376,6 +378,10 @@ fn run_connect_upkeep(
             ),
         );
         crate::coord_runtime::coord_invalidate_presence_on_network_change();
+        // A session of the old network looks open for a long time, and nothing arrives on it.
+        for peer in registry.session_peers() {
+            super::peer_session::ask_still_there(&registry.writers, &peer);
+        }
     }
     crate::coord_runtime::coord_register_tick(&[]);
 
@@ -394,7 +400,8 @@ fn run_connect_upkeep(
         );
     }
 
-    resend_lost_invite(identity, &registry, &session, &events_tx);
+    resend_lost_call_signal(&registry, &session, &events_tx);
+    retry_waiting_call_signal(identity, &registry, &session, &events_tx);
     let lost = reopen_call_session(identity, &registry, &session, &events_tx);
     let poll_every = if lost { BRIDGE_PENDING_POLL_LOST_MS } else { BRIDGE_PENDING_POLL_MS };
     let now = chrono_now_ms();
@@ -436,6 +443,8 @@ fn run_connect_upkeep(
             // Skip only when a live writer exists — a stale registry entry must not
             // block WAN bridge accept (cell↔Wi‑Fi calls).
             if super::peer_session::writer_open_for_peer(&reg.writers, &caller) {
+                // They ask because they have none: ours may be dead without our knowing.
+                super::peer_session::ask_still_there(&reg.writers, &caller);
                 continue;
             }
             let now_ms = chrono_now_ms();
@@ -543,32 +552,63 @@ fn reopen_call_session(
     true
 }
 
-/// Send the invitation of a ringing call again when the connection it went out on is gone.
-fn resend_lost_invite(
-    identity: &crate::DecryptedIdentity,
+/// Send the invitation or the end of a call again when the connection it went out on is gone.
+/// What has no connection goes out in [`retry_waiting_call_signal`].
+fn resend_lost_call_signal(
     registry: &Arc<PeerSessionRegistry>,
     session: &Arc<SessionState>,
     events_tx: &std::sync::mpsc::Sender<GossipChatEvent>,
 ) {
     super::peer_session::prune_closed_writers(&registry.writers);
-    let Some(invite) = session.take_lost_invite(|peer| registry.writer_open(peer)) else {
+    let age = |p: &SessionPeer| registry.writer_open(p).then(|| registry.session_age(p)).flatten();
+    let Some(signal) = session.take_lost_call_signal(age) else {
         return;
     };
-    native_log::info("connect", format!("invite again call_id={}", invite.call_id));
-    let (peer, pk) = (invite.peer.clone(), invite.recipient_public_key_hex.clone());
-    let call_id = invite.call_id.clone();
-    session.enqueue_pending_call_signal(invite);
-    if crate::coord_runtime::coord_is_configured() {
-        tokio::spawn(super::outbound::open_wan_session(
-            Arc::clone(registry),
+    let kind = signal.signal_kind.wire_name();
+    native_log::info("connect", format!("{kind} again call_id={}", signal.call_id));
+    let peer = signal.peer.clone();
+    session.enqueue_pending_call_signal(signal);
+    if registry.writer_open(&peer) {
+        tokio::spawn(super::outbox_acks::flush_pending_call_signals(
             Arc::clone(session),
-            identity.clone(),
-            events_tx.clone(),
-            peer,
-            pk,
-            call_id,
+            Arc::clone(&registry.writers),
+            vec![peer],
+            Some(events_tx.clone()),
         ));
     }
+}
+
+/// Connect again for a call signal that found no way out, such as a hangup right after the peer
+/// changed networks.
+fn retry_waiting_call_signal(
+    identity: &crate::DecryptedIdentity,
+    registry: &Arc<PeerSessionRegistry>,
+    session: &Arc<SessionState>,
+    events_tx: &std::sync::mpsc::Sender<GossipChatEvent>,
+) {
+    let waiting = session.waiting_call_signal(chrono_now_ms(), |p| registry.writer_open(p));
+    let Some(signal) = waiting else {
+        return;
+    };
+    if !crate::coord_runtime::coord_is_configured()
+        || CALL_SIGNAL_RETRYING.swap(true, Ordering::SeqCst)
+    {
+        return;
+    }
+    let open = super::outbound::open_wan_session(
+        Arc::clone(registry),
+        Arc::clone(session),
+        identity.clone(),
+        events_tx.clone(),
+        signal.peer,
+        signal.recipient_public_key_hex,
+        signal.call_id,
+    );
+    tokio::spawn(async move {
+        open.await;
+        tokio::time::sleep(CALL_SIGNAL_RETRY_PAUSE).await;
+        CALL_SIGNAL_RETRYING.store(false, Ordering::SeqCst);
+    });
 }
 
 /// Whether an open session of a running call is to be replaced. `silence`: how long nothing has

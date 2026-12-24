@@ -6,18 +6,14 @@ nav_messenger	Μηνύματα
 nav_linux	Linux
 privacy	Απόρρητο
 nav_play	Play Store
-login	Σύνδεση
 play	Play
 home	Αρχική
-account	Λογαριασμός
-logout	Αποσύνδεση
 terms	Όροι
 support	Υποστήριξη
 data_deletion	Διαγραφή δεδομένων
 cancellation	Ακύρωση
 about	Σχετικά
 back_home	Πίσω στην αρχική
-anonymous	Ανώνυμος
 home_title	Ghal Bol — κρυπτογραφημένη εφαρμογή μηνυμάτων
 hero_title	Κρυπτογραφημένη συνομιλία, δική σας.
 hero_lede	Κείμενο 1:1 και κλήσεις φωνής/βίντεο — χωρίς αριθμό τηλεφώνου· κλειδιά και απομαγνητοφωνήσεις στη συσκευή σας.
@@ -26,24 +22,21 @@ cta_play	Αποκτήστε το στο Play
 hero_alt	Ghal Bol: σε πραγματικό χρόνο, ιδιωτικά, μηνύματα και κλήσεις απευθείας ανάμεσα σε συσκευές
 product_eyebrow	Προϊόν
 product_title	Εφαρμογή μηνυμάτων Ghal Bol
-product_lead	Το προϊόν που βγαίνει υπό τη μάρκα Ghal Bol — κρυπτογραφημένο κείμενο απευθείας ανάμεσα σε συσκευές, αποδείξεις παράδοσης και ανάγνωσης, και εγγενείς κλήσεις φωνής και βίντεο ανάμεσα σε όσους είναι συνδεδεμένοι. Το δημόσιο όνομα της εφαρμογής είναι Ghal Bol (com.ghalbol).
 feat_e2e_title	Συνομιλία από άκρη σε άκρη
 feat_e2e_body	Τα μηνύματα σφραγίζονται στη συσκευή σας. Το κιβώτιο παράδοσης κρατά μόνο αδιαφανές κρυπτοκείμενο ώσπου ο παραλήπτης να επιβεβαιώσει.
 feat_call_title	Κλήσεις φωνής και βίντεο
-feat_call_body	Οι κλήσεις συνδέονται απευθείας στο LAN όταν γίνεται, αλλιώς μέσω μιας ελαφριάς γέφυρας συντονισμού που δεν αποκρυπτογραφεί ποτέ τα μέσα.
+feat_call_body	Οι κλήσεις συνδέονται απευθείας όταν γίνεται, αλλιώς μέσω μιας ελαφριάς γέφυρας συντονισμού που δεν αποκρυπτογραφεί ποτέ τα μέσα.
 feat_id_title	Ταυτότητα που ανήκει στη συσκευή
 feat_id_body	Κάθε εγκατάσταση δημιουργεί μια τοπική κρυπτογραφική ταυτότητα. Πρόσκληση με QR ή σύνδεσμο — χωρίς αριθμό τηλεφώνου και χωρίς κοινωνική σύνδεση.
 cta_google_play	Google Play
 cta_linux_dl	Λήψη Linux
 invite_eyebrow	Ghal Bol · Προσκλήσεις
 invite_band_title	Μία σάρωση. Σύνδεση όταν είστε σε σύνδεση.
-invite_lead	Ο καλεσμένος σαρώνει το QR του οικοδεσπότη (ή ανοίγει έναν σύνδεσμο πρόσκλησης). Ο καλεσμένος φυλάει το δημόσιο κλειδί του οικοδεσπότη και καλεί. QR και από τις δύο πλευρές δεν απαιτείται ποτέ.
 invite_step1	Μοιραστείτε τον σύνδεσμο https://ghalbol.com/connect/… ή το QR από την Πρόσκληση στο Ghal Bol.
 invite_step2	Ο άλλος το ανοίγει στο Ghal Bol (ή εγκαθιστά πρώτα από το Play ή το Linux).
-invite_step3	Όταν και οι δύο είναι προσβάσιμοι, η συνομιλία και οι κλήσεις συνδέονται — για τις κλήσεις οι διαδρομές LAN και WAN τρέχουν παράλληλα.
+invite_step3	Όταν και οι δύο είναι προσβάσιμοι, η συνομιλία και οι κλήσεις συνδέονται.
 plat_eyebrow	Ghal Bol · Πλατφόρμες
 plat_title	Σήμερα Android και Linux
-plat_lead	Τα πακέτα Windows χτίζονται από τον ίδιο χώρο εργασίας. Η δημόσια λήψη σε αυτόν τον ιστότοπο είναι το πακέτο επιφάνειας Linux· το Android βγαίνει στο Google Play ως com.ghalbol.
 plat_android	Android
 plat_android_body	Εγκαταστήστε το Ghal Bol από το Play. Τα επαληθευμένα App Links ανοίγουν τις προσκλήσεις κατευθείαν στην εφαρμογή όταν γίνεται.
 cta_open_play	Άνοιγμα του Play Store
@@ -70,51 +63,9 @@ copy_done	Το {label} αντιγράφηκε
 copy_prompt	Αντιγράψτε αυτό το {label}
 label_web	Σύνδεσμος ιστού
 label_app	Σύνδεσμος εφαρμογής
-acct_page_title	Λογαριασμός — Ghal Bol
-acct_home_aria	Αρχική του Ghal Bol
-acct_nav_aria	Κύρια
-acct_lede	Συνδεθείτε για το Ghal Bol. Όλες οι επιλογές — e-mail, Google, Microsoft, GitHub ή τηλέφωνο.
-acct_continue_with	Συνεχίστε με e-mail, πάροχο ή τηλέφωνο.
-email	E-mail
-acct_name_optional	Όνομα (προαιρετικό)
-acct_password	Κωδικός πρόσβασης
-acct_continue	Συνέχεια
-acct_or_continue	ή συνεχίστε με
-acct_federated	Ομοσπονδιακή σύνδεση
-acct_phone	Τηλέφωνο
-acct_mobile	Αριθμός κινητού
-acct_phone_placeholder	+91…
-acct_send_sms	Αποστολή κωδικού SMS
-acct_sms_code	Κωδικός SMS
-acct_confirm_code	Επιβεβαίωση κωδικού
-acct_signed_in	Συνδεθήκατε
-acct_signed_in_as	Σύνδεση ως
-acct_status_label	Κατάσταση
-acct_resend_verify	Επανάληψη αποστολής e-mail επαλήθευσης
-acct_sign_out	Αποσύνδεση
-err_invalid_email	Εισαγάγετε έγκυρη διεύθυνση e-mail.
-err_weak_password	Χρησιμοποιήστε κωδικό με τουλάχιστον 6 χαρακτήρες.
-err_wrong_password	Λάθος κωδικός.
-err_invalid_credential	Λάθος e-mail ή κωδικός.
-err_popup_closed	Το παράθυρο σύνδεσης έκλεισε.
-err_cancelled	Η σύνδεση ακυρώθηκε.
-err_unauthorized_domain	Αυτός ο τομέας δεν είναι εξουσιοδοτημένος για το Firebase Auth.
-err_not_allowed	Αυτός ο τρόπος σύνδεσης δεν έχει ενεργοποιηθεί ακόμη.
-err_too_many	Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά αργότερα.
-err_invalid_phone	Χρησιμοποιήστε πλήρη αριθμό τηλεφώνου με κωδικό χώρας (π.χ. +91…).
-err_bad_code	Αυτός ο κωδικός SMS είναι λάθος ή έχει λήξει.
-err_generic	Κάτι πήγε στραβά.
-acct_no_email	(χωρίς e-mail)
-acct_email_verified	Το e-mail επαληθεύτηκε
-acct_email_unverified	Το e-mail δεν έχει επαληθευτεί ακόμη — ελέγξτε τα εισερχόμενά σας
-acct_phone_signed_in	Σύνδεση με τηλέφωνο
-acct_you_are_in	Συνδεθήκατε.
-acct_verify_sent	Το e-mail επαλήθευσης στάλθηκε — ελέγξτε τα εισερχόμενά σας
 notfound_title	Η σελίδα δεν βρέθηκε — Ghal Bol
 notfound_h1	Η σελίδα δεν βρέθηκε
 notfound_body	Σε αυτή τη διεύθυνση δεν υπάρχει τίποτα. Ένας σύνδεσμος πρόσκλησης μοιάζει έτσι: ghalbol.com/connect/… — ελέγξτε ότι αντιγράφηκε ολόκληρος.
-acct_auth_timeout	Δεν ήταν δυνατή η επικοινωνία με τις υπηρεσίες σύνδεσης. Ελέγξτε τη σύνδεσή σας στο ίντερνετ και ανανεώστε τη σελίδα.
-acct_sms_expired	Η συνεδρία SMS έληξε — ζητήστε νέο κωδικό.
 lang_search_placeholder	Αναζήτηση σε {n} γλώσσες…
 lang_search_label	Αναζήτηση γλωσσών
 lang_no_match	Καμία γλώσσα δεν ταιριάζει
