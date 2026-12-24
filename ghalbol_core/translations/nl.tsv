@@ -191,7 +191,6 @@ notify_update_body	De update heeft Ghal Bol gesloten. Tik hier om de app te open
 biometric_prompt_title	Ghal Bol ontgrendelen
 biometric_prompt_subtitle	Bevestig met biometrie
 biometric_use_password	Wachtwoord gebruiken
-fmt_error_detail	{reason} ({detail})
 err_camera	De camera kon niet worden gebruikt.
 err_video	De video kon niet worden verstuurd of getoond.
 err_sound	Geluid kon niet worden opgenomen of afgespeeld.
@@ -264,6 +263,7 @@ msg_empty_picture	De afbeelding is leeg.
 msg_file_path_not_allowed	Dat bestandspad is niet toegestaan.
 msg_chosen_file_too_large	Het gekozen bestand is groter dan {mb} MB
 msg_file_queued	Bestand in wachtrij
+msg_no_app_for_file	Geen app op dit apparaat kan dit bestand openen.
 msg_downloading	Downloaden
 msg_resent	Opnieuw verstuurd
 msg_opened	Geopend
@@ -388,6 +388,9 @@ notify_on	Ghal Bol staat aan — je kunt berichten en oproepen ontvangen
 
 # ——— First start ———
 first_start_note	De app wordt klaargemaakt. Dit is alleen nodig na het installeren of bijwerken.
+
+# ——— A newer version of the Linux package ———
+update_ready	Er is een nieuwe versie klaar: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	De ander hoort je niet. Tik om de microfoon toe te staan.

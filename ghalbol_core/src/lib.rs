@@ -126,6 +126,7 @@ pub mod photo;
 mod piece_file;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod links;
+pub mod update_check;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod problem_note;
 mod preferences_v1;

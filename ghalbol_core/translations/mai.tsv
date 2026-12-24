@@ -206,8 +206,7 @@ biometric_prompt_title	Ghal Bol खोलू
 biometric_prompt_subtitle	बायोमेट्रिक सँ पुष्टि करू
 biometric_use_password	पासवर्ड उपयोग करू
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	कैमरा उपयोग नहि भऽ सकल।
 err_video	वीडियो पठाओल वा देखाओल नहि जा सकल।
 err_sound	आवाज रिकॉर्ड वा बजाओल नहि जा सकल।
@@ -282,6 +281,7 @@ msg_empty_picture	फोटो खाली अछि।
 msg_file_path_not_allowed	ओहि फाइल पाथक अनुमति नहि अछि।
 msg_chosen_file_too_large	चुनल फाइल {mb} MB सँ पैघ अछि
 msg_file_queued	फाइल कतारमे अछि
+msg_no_app_for_file	एहि डिवाइस पर ई फाइल खोलय वाला कोनो ऐप नहि अछि।
 msg_downloading	डाउनलोड भऽ रहल अछि
 msg_resent	फेर पठाओल गेल
 msg_opened	खोलल गेल
@@ -410,6 +410,9 @@ notify_on	Ghal Bol चालू अछि — अहाँ संदेश आ �
 
 # ——— First start ———
 first_start_note	ऐप तैयार भऽ रहल अछि। ई केवल इंस्टॉल वा अपडेटक बाद आवश्यक होइत अछि।
+
+# ——— A newer version of the Linux package ———
+update_ready	नव संस्करण तैयार अछि: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दोसर व्यक्ति अहाँकेँ नहि सुनि सकैत छथि। माइक्रोफोनक अनुमति देबाक लेल दबाउ।

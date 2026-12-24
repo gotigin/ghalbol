@@ -191,7 +191,6 @@ notify_update_body	Actualizarea a închis Ghal Bol. Atinge aici pentru a-l desch
 biometric_prompt_title	Deblochează Ghal Bol
 biometric_prompt_subtitle	Confirmă biometric
 biometric_use_password	Folosește parola
-fmt_error_detail	{reason} ({detail})
 err_camera	Camera nu a putut fi folosită.
 err_video	Videoclipul nu a putut fi trimis sau afișat.
 err_sound	Sunetul nu a putut fi înregistrat sau redat.
@@ -264,6 +263,7 @@ msg_empty_picture	Imaginea este goală.
 msg_file_path_not_allowed	Această cale de fișier nu este permisă.
 msg_chosen_file_too_large	Fișierul ales depășește {mb} MB
 msg_file_queued	Fișier în așteptare
+msg_no_app_for_file	Nicio aplicație de pe acest dispozitiv nu poate deschide acest fișier.
 msg_downloading	Se descarcă
 msg_resent	Retrimis
 msg_opened	Deschis
@@ -388,6 +388,9 @@ notify_on	Ghal Bol este pornit — poți primi mesaje și apeluri
 
 # ——— First start ———
 first_start_note	Aplicația se pregătește. Acest lucru este necesar doar după instalare sau actualizare.
+
+# ——— A newer version of the Linux package ———
+update_ready	O versiune nouă este gata: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Cealaltă persoană nu te aude. Atinge pentru a permite microfonul.

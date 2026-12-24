@@ -207,8 +207,7 @@ biometric_prompt_title	Unlock Ghal Bol
 biometric_prompt_subtitle	Confirm with biometrics
 biometric_use_password	Use password
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	The camera could not be used.
 err_video	Video could not be sent or shown.
 err_sound	Sound could not be recorded or played.
@@ -283,6 +282,7 @@ msg_empty_picture	empty picture
 msg_file_path_not_allowed	That file path is not allowed.
 msg_chosen_file_too_large	The chosen file is larger than {mb} MB
 msg_file_queued	File queued
+msg_no_app_for_file	No app on this device can open this file.
 msg_downloading	Downloading
 msg_resent	Resent
 msg_opened	Opened
@@ -411,6 +411,9 @@ notify_on	Ghal Bol is on — you can receive messages and calls
 
 # ——— First start ———
 first_start_note	Getting the app ready. This is only needed after installing or updating.
+
+# ——— A newer version of the Linux package ———
+update_ready	A new version is ready: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	The other person can't hear you. Tap to allow the microphone.

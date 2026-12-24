@@ -206,8 +206,7 @@ biometric_prompt_title	Ապակողպել Ghal Bol-ը
 biometric_prompt_subtitle	Հաստատեք կենսաչափությամբ
 biometric_use_password	Օգտագործել գաղտնաբառը
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Չհաջողվեց օգտագործել տեսախցիկը։
 err_video	Չհաջողվեց ուղարկել կամ ցուցադրել տեսանյութը։
 err_sound	Չհաջողվեց ձայնագրել կամ նվագարկել ձայնը։
@@ -282,6 +281,7 @@ msg_empty_picture	Նկարը դատարկ է։
 msg_file_path_not_allowed	Ֆայլի այդ ուղին թույլատրված չէ։
 msg_chosen_file_too_large	Ընտրված ֆայլը {mb} MB-ից մեծ է
 msg_file_queued	Ֆայլը հերթագրվեց
+msg_no_app_for_file	Այս սարքում չկա հավելված, որը կարող է բացել այս ֆայլը։
 msg_downloading	Ներբեռնվում է
 msg_resent	Կրկին ուղարկվեց
 msg_opened	Բացվեց
@@ -410,6 +410,9 @@ notify_on	Ghal Bol-ը միացված է — կարող եք ստանալ հաղ�
 
 # ——— First start ———
 first_start_note	Հավելվածը պատրաստվում է։ Սա անհրաժեշտ է միայն տեղադրումից կամ թարմացումից հետո։
+
+# ——— A newer version of the Linux package ———
+update_ready	Նոր տարբերակը պատրաստ է՝ {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Մյուս անձը ձեզ չի լսում։ Հպեք՝ խոսափողը թույլատրելու համար։

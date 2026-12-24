@@ -206,8 +206,7 @@ biometric_prompt_title	Fur Ghal Bol
 biometric_prompt_subtitle	Ku xaqiiji far ama weji
 biometric_use_password	Isticmaal erayga sirta
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamaradda lama isticmaali karin.
 err_video	Muuqaalka lama diri karin ama lama muujin karin.
 err_sound	Codka lama duubi karin ama lama shidi karin.
@@ -282,6 +281,7 @@ msg_empty_picture	Sawirku waa madhan yahay.
 msg_file_path_not_allowed	Jidka faylkaas lama oggola.
 msg_chosen_file_too_large	Faylka la doortay wuxuu ka weyn yahay {mb} MB
 msg_file_queued	Faylka waa la safeeyay
+msg_no_app_for_file	Ma jiro app qalabkan ku jira oo furi kara faylkan.
 msg_downloading	Waa la soo dejinayaa
 msg_resent	Dib ayaa loo diray
 msg_opened	Waa la furay
@@ -410,6 +410,9 @@ notify_on	Ghal Bol wuu shidan yahay — waad heli kartaa farriimo iyo wicitaanno
 
 # ——— First start ———
 first_start_note	App-ka waa la diyaarinayaa. Tani waxay lagama maarmaan tahay oo keliya kadib rakibidda ama cusboonaysiinta.
+
+# ——— A newer version of the Linux package ———
+update_ready	Nooc cusub ayaa diyaar ah: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Qofka kale kuma maqli karo. Taabo si aad u oggolaato makarafoonka.

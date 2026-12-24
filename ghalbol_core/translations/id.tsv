@@ -191,7 +191,6 @@ notify_update_body	Pembaruan menutup Ghal Bol. Ketuk di sini untuk membuka dan m
 biometric_prompt_title	Buka kunci Ghal Bol
 biometric_prompt_subtitle	Konfirmasi dengan biometrik
 biometric_use_password	Pakai kata sandi
-fmt_error_detail	{reason} ({detail})
 err_camera	Kamera tidak dapat digunakan.
 err_video	Video tidak dapat dikirim atau ditampilkan.
 err_sound	Suara tidak dapat direkam atau diputar.
@@ -264,6 +263,7 @@ msg_empty_picture	Gambar kosong.
 msg_file_path_not_allowed	Lokasi file itu tidak diizinkan.
 msg_chosen_file_too_large	File yang dipilih lebih besar dari {mb} MB
 msg_file_queued	File masuk antrean
+msg_no_app_for_file	Tidak ada aplikasi di perangkat ini yang dapat membuka file ini.
 msg_downloading	Mengunduh
 msg_resent	Dikirim ulang
 msg_opened	Dibuka
@@ -388,6 +388,9 @@ notify_on	Ghal Bol aktif — Anda dapat menerima pesan dan panggilan
 
 # ——— First start ———
 first_start_note	Aplikasi sedang disiapkan. Ini hanya diperlukan setelah pemasangan atau pembaruan.
+
+# ——— A newer version of the Linux package ———
+update_ready	Versi baru sudah siap: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Lawan bicara tidak bisa mendengar Anda. Ketuk untuk mengizinkan mikrofon.

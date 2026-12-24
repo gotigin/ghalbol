@@ -191,7 +191,6 @@ notify_update_body	Жаңыртуу Ghal Bol колдонмосун жапты. 
 biometric_prompt_title	Ghal Bol кулпусун ачуу
 biometric_prompt_subtitle	Биометрия менен ырастаңыз
 biometric_use_password	Сырсөздү колдонуу
-fmt_error_detail	{reason} ({detail})
 err_camera	Камераны колдонуу мүмкүн болгон жок.
 err_video	Видеону жөнөтүү же көрсөтүү мүмкүн болгон жок.
 err_sound	Үндү жазуу же ойнотуу мүмкүн болгон жок.
@@ -264,6 +263,7 @@ msg_empty_picture	Сүрөт бош.
 msg_file_path_not_allowed	Бул файл жолуна уруксат жок.
 msg_chosen_file_too_large	Тандалган файл {mb} MB чоң
 msg_file_queued	Файл кезекке коюлду
+msg_no_app_for_file	Бул түзмөктө бул файлды ача турган колдонмо жок.
 msg_downloading	Жүктөлүүдө
 msg_resent	Кайра жөнөтүлдү
 msg_opened	Ачылды
@@ -388,6 +388,9 @@ notify_on	Ghal Bol күйүк — билдирүү жана чалуу ала а
 
 # ——— First start ———
 first_start_note	Колдонмо даярдалууда. Бул орноткондон же жаңырткандан кийин гана керек.
+
+# ——— A newer version of the Linux package ———
+update_ready	Жаңы версия даяр: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Экинчи адам сизди укпай жатат. Микрофонго уруксат берүү үчүн басыңыз.

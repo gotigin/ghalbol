@@ -206,8 +206,7 @@ biometric_prompt_title	Debloke Ghal Bol
 biometric_prompt_subtitle	Konfime ak biyometri
 biometric_use_password	Sèvi ak modpas
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Pa t ka sèvi ak kamera a.
 err_video	Pa t ka voye oswa montre videyo a.
 err_sound	Pa t ka anrejistre oswa jwe son an.
@@ -282,6 +281,7 @@ msg_empty_picture	Foto a vid.
 msg_file_path_not_allowed	Chemen fichye sa a pa pèmèt.
 msg_chosen_file_too_large	Fichye ou chwazi a depase {mb} MB
 msg_file_queued	Fichye an fil datant
+msg_no_app_for_file	Pa gen okenn aplikasyon sou aparèy sa a ki ka louvri fichye sa a.
 msg_downloading	Ap telechaje
 msg_resent	Voye ankò
 msg_opened	Louvri
@@ -410,6 +410,9 @@ notify_on	Ghal Bol limen — ou ka resevwa mesaj ak apèl
 
 # ——— First start ———
 first_start_note	Aplikasyon an ap prepare. Sa nesesè sèlman apre enstalasyon oswa mizajou.
+
+# ——— A newer version of the Linux package ———
+update_ready	Yon nouvo vèsyon pare: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Lòt moun nan pa ka tande ou. Tape pou pèmèt mikwo a.

@@ -206,8 +206,7 @@ biometric_prompt_title	Ghal Bol hawng
 biometric_prompt_subtitle	Biometrics hmangin nemnghet rawh
 biometric_use_password	Password hmang
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Camera hman theih a ni lo.
 err_video	Video thawn emaw lantir theih a ni lo.
 err_sound	Aw record emaw play theih a ni lo.
@@ -282,6 +281,7 @@ msg_empty_picture	Thlalak a ruak.
 msg_file_path_not_allowed	He file path hi phalsak a ni lo.
 msg_chosen_file_too_large	File i thlan hi {mb} MB aiin a lian
 msg_file_queued	File thawn turin a nghak
+msg_no_app_for_file	He device-ah hian he file hawng thei app a awm lo.
 msg_downloading	Download mek
 msg_resent	Thawn nawn a ni
 msg_opened	Hawn a ni
@@ -410,6 +410,9 @@ notify_on	Ghal Bol a nung — thuchah leh call i dawng thei
 
 # ——— First start ———
 first_start_note	App buatsaih mek a ni. Hei hi install emaw update zawh chauhin a ngai.
+
+# ——— A newer version of the Linux package ———
+update_ready	Version thar a inpeih: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Mi dangin an hre thei lo che. Microphone phalna pe turin hmet rawh.

@@ -206,8 +206,7 @@ biometric_prompt_title	Ghal Bol kilidini aç
 biometric_prompt_subtitle	Biyometriyle onaylayın
 biometric_use_password	Parola kullan
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamera kullanılamadı.
 err_video	Video gönderilemedi veya gösterilemedi.
 err_sound	Ses kaydedilemedi veya çalınamadı.
@@ -282,6 +281,7 @@ msg_empty_picture	Resim boş.
 msg_file_path_not_allowed	Bu dosya yoluna izin verilmiyor.
 msg_chosen_file_too_large	Seçilen dosya {mb} MB'tan büyük
 msg_file_queued	Dosya sıraya alındı
+msg_no_app_for_file	Bu cihazda bu dosyayı açabilecek bir uygulama yok.
 msg_downloading	İndiriliyor
 msg_resent	Yeniden gönderildi
 msg_opened	Açıldı
@@ -410,6 +410,9 @@ notify_on	Ghal Bol açık — mesaj ve arama alabilirsiniz
 
 # ——— First start ———
 first_start_note	Uygulama hazırlanıyor. Bu yalnızca yükleme veya güncelleme sonrasında gerekir.
+
+# ——— A newer version of the Linux package ———
+update_ready	Yeni bir sürüm hazır: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Karşıdaki kişi sizi duyamıyor. Mikrofona izin vermek için dokunun.

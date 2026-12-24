@@ -191,7 +191,6 @@ notify_update_body	Uuendus sulges rakenduse Ghal Bol. Puuduta siin, et rakendus 
 biometric_prompt_title	Ava Ghal Bol
 biometric_prompt_subtitle	Kinnita biomeetriaga
 biometric_use_password	Kasuta parooli
-fmt_error_detail	{reason} ({detail})
 err_camera	Kaamerat ei saanud kasutada.
 err_video	Videot ei saanud saata ega kuvada.
 err_sound	Heli ei saanud salvestada ega esitada.
@@ -264,6 +263,7 @@ msg_empty_picture	Pilt on tühi.
 msg_file_path_not_allowed	See failitee pole lubatud.
 msg_chosen_file_too_large	Valitud fail on suurem kui {mb} MB
 msg_file_queued	Fail on järjekorras
+msg_no_app_for_file	Ükski rakendus selles seadmes ei saa seda faili avada.
 msg_downloading	Allalaadimine
 msg_resent	Uuesti saadetud
 msg_opened	Avatud
@@ -388,6 +388,9 @@ notify_on	Ghal Bol töötab — saad sõnumeid ja kõnesid vastu võtta
 
 # ——— First start ———
 first_start_note	Rakendust valmistatakse ette. See on vajalik ainult pärast paigaldamist või uuendamist.
+
+# ——— A newer version of the Linux package ———
+update_ready	Uus versioon on valmis: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Teine inimene ei kuule sind. Puuduta, et lubada mikrofon.

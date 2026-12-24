@@ -206,8 +206,7 @@ biometric_prompt_title	Откључај Ghal Bol
 biometric_prompt_subtitle	Потврдите биометријом
 biometric_use_password	Користи лозинку
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Камера се није могла користити.
 err_video	Видео се није могао послати ни приказати.
 err_sound	Звук се није могао снимити ни репродуковати.
@@ -282,6 +281,7 @@ msg_empty_picture	Слика је празна.
 msg_file_path_not_allowed	Та путања датотеке није дозвољена.
 msg_chosen_file_too_large	Изабрана датотека већа је од {mb} MB
 msg_file_queued	Датотека је у реду за слање
+msg_no_app_for_file	Ниједна апликација на овом уређају не може да отвори ову датотеку.
 msg_downloading	Преузимање
 msg_resent	Поново послато
 msg_opened	Отворено
@@ -410,6 +410,9 @@ notify_on	Ghal Bol је укључен — можете да примате по
 
 # ——— First start ———
 first_start_note	Апликација се припрема. То је потребно само после инсталирања или ажурирања.
+
+# ——— A newer version of the Linux package ———
+update_ready	Нова верзија је спремна: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Друга особа вас не чује. Додирните да дозволите микрофон.

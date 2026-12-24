@@ -191,7 +191,6 @@ notify_update_body	Dhún an nuashonrú Ghal Bol. Tapáil anseo chun é a oscailt
 biometric_prompt_title	Díghlasáil Ghal Bol
 biometric_prompt_subtitle	Deimhnigh le bithmhéadracht
 biometric_use_password	Úsáid pasfhocal
-fmt_error_detail	{reason} ({detail})
 err_camera	Níorbh fhéidir an ceamara a úsáid.
 err_video	Níorbh fhéidir an físeán a sheoladh ná a thaispeáint.
 err_sound	Níorbh fhéidir an fhuaim a thaifeadadh ná a sheinm.
@@ -264,6 +263,7 @@ msg_empty_picture	Tá an pictiúr folamh.
 msg_file_path_not_allowed	Ní cheadaítear an chonair comhaid sin.
 msg_chosen_file_too_large	Tá an comhad roghnaithe níos mó ná {mb} MB
 msg_file_queued	Comhad sa scuaine
+msg_no_app_for_file	Níl aon aip ar an ngléas seo a fhéadann an comhad seo a oscailt.
 msg_downloading	Á íoslódáil
 msg_resent	Athsheolta
 msg_opened	Oscailte
@@ -388,6 +388,9 @@ notify_on	Tá Ghal Bol ar siúl — is féidir leat teachtaireachtaí agus glaon
 
 # ——— First start ———
 first_start_note	Tá an aip á hullmhú. Ní gá é seo ach tar éis suiteála nó nuashonraithe.
+
+# ——— A newer version of the Linux package ———
+update_ready	Tá leagan nua réidh: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Ní chloiseann an duine eile thú. Tapáil chun an micreafón a cheadú.

@@ -206,8 +206,7 @@ biometric_prompt_title	Ghal Bol құлпын ашу
 biometric_prompt_subtitle	Биометрия арқылы растаңыз
 biometric_use_password	Құпиясөзді пайдалану
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Камераны пайдалану мүмкін болмады.
 err_video	Бейне жіберілмеді немесе көрсетілмеді.
 err_sound	Дыбыс жазылмады немесе ойнатылмады.
@@ -282,6 +281,7 @@ msg_empty_picture	Сурет бос.
 msg_file_path_not_allowed	Бұл файл жолына рұқсат жоқ.
 msg_chosen_file_too_large	Таңдалған файл {mb} MB-тан үлкен
 msg_file_queued	Файл кезекке қойылды
+msg_no_app_for_file	Бұл құрылғыда осы файлды аша алатын қолданба жоқ.
 msg_downloading	Жүктеп алынуда
 msg_resent	Қайта жіберілді
 msg_opened	Ашылды
@@ -410,6 +410,9 @@ notify_on	Ghal Bol қосулы — хабарлама мен қоңырау қ�
 
 # ——— First start ———
 first_start_note	Қолданба дайындалып жатыр. Бұл тек орнатқаннан немесе жаңартқаннан кейін қажет.
+
+# ——— A newer version of the Linux package ———
+update_ready	Жаңа нұсқа дайын: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Екінші адам сізді естімейді. Микрофонға рұқсат беру үшін түртіңіз.

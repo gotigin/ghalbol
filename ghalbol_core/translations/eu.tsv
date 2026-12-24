@@ -206,8 +206,7 @@ biometric_prompt_title	Desblokeatu Ghal Bol
 biometric_prompt_subtitle	Berretsi biometriaz
 biometric_use_password	Erabili pasahitza
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ezin izan da kamera erabili.
 err_video	Ezin izan da bideoa bidali edo erakutsi.
 err_sound	Ezin izan da soinua grabatu edo erreproduzitu.
@@ -282,6 +281,7 @@ msg_empty_picture	Irudia hutsik dago.
 msg_file_path_not_allowed	Fitxategi-bide hori ez dago baimenduta.
 msg_chosen_file_too_large	Aukeratutako fitxategia {mb} MB baino handiagoa da
 msg_file_queued	Fitxategia ilaran
+msg_no_app_for_file	Gailu honetako aplikazio batek ere ezin du fitxategi hau ireki.
 msg_downloading	Deskargatzen
 msg_resent	Berriro bidalita
 msg_opened	Irekita
@@ -410,6 +410,9 @@ notify_on	Ghal Bol piztuta dago — mezuak eta deiak jaso ditzakezu
 
 # ——— First start ———
 first_start_note	Aplikazioa prestatzen ari da. Instalatu edo eguneratu ondoren bakarrik behar da.
+
+# ——— A newer version of the Linux package ———
+update_ready	Bertsio berri bat prest dago: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Beste pertsonak ez zaitu entzuten. Sakatu mikrofonoa baimentzeko.

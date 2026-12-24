@@ -206,8 +206,7 @@ biometric_prompt_title	Kpọghee Ghal Bol
 biometric_prompt_subtitle	Kwado site na biometrik
 biometric_use_password	Jiri okwuntughe
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Enweghị ike iji kamera ahụ.
 err_video	Enweghị ike iziga ma ọ bụ igosi vidiyo ahụ.
 err_sound	Enweghị ike idekọ ma ọ bụ ịkpọ ụda ahụ.
@@ -282,6 +281,7 @@ msg_empty_picture	Foto ahụ tọgbọ chakoo.
 msg_file_path_not_allowed	Anabataghị ụzọ faịlụ ahụ.
 msg_chosen_file_too_large	Faịlụ a họọrọ karịrị {mb} MB
 msg_file_queued	Faịlụ nọ n'ahịrị
+msg_no_app_for_file	Enweghị ngwa dị na ngwaọrụ a nwere ike imeghe faịlụ a.
 msg_downloading	Na-ebudata
 msg_resent	Ezigaghachiri
 msg_opened	Emepere
@@ -410,6 +410,9 @@ notify_on	Ghal Bol na-arụ ọrụ — ị nwere ike ịnata ozi na oku
 
 # ——— First start ———
 first_start_note	A na-akwadebe ngwa ahụ. A na-achọ nke a naanị mgbe etinyechara ma ọ bụ melitechara ya.
+
+# ——— A newer version of the Linux package ———
+update_ready	Ụdị ọhụrụ adịla njikere: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Onye nke ọzọ anaghị anụ olu gị. Pịa ka i kwe ka e jiri maikrofon.

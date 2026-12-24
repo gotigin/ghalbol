@@ -206,8 +206,7 @@ biometric_prompt_title	Ghal Bol feloldása
 biometric_prompt_subtitle	Erősítse meg biometrikus azonosítással
 biometric_use_password	Jelszó használata
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	A kamera nem használható.
 err_video	A videót nem sikerült elküldeni vagy megjeleníteni.
 err_sound	A hangot nem sikerült rögzíteni vagy lejátszani.
@@ -282,6 +281,7 @@ msg_empty_picture	A kép üres.
 msg_file_path_not_allowed	Ez a fájlútvonal nem engedélyezett.
 msg_chosen_file_too_large	A kiválasztott fájl nagyobb, mint {mb} MB
 msg_file_queued	Fájl sorba állítva
+msg_no_app_for_file	Ezen az eszközön egyetlen alkalmazás sem tudja megnyitni ezt a fájlt.
 msg_downloading	Letöltés
 msg_resent	Újraküldve
 msg_opened	Megnyitva
@@ -410,6 +410,9 @@ notify_on	A Ghal Bol be van kapcsolva — fogadhat üzeneteket és hívásokat
 
 # ——— First start ———
 first_start_note	Az alkalmazás előkészítése folyik. Erre csak telepítés vagy frissítés után van szükség.
+
+# ——— A newer version of the Linux package ———
+update_ready	Elkészült egy új verzió: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	A másik fél nem hall téged. Koppints a mikrofon engedélyezéséhez.

@@ -206,8 +206,7 @@ biometric_prompt_title	ปลด​ล็อก Ghal Bol
 biometric_prompt_subtitle	ยืนยัน​ด้วย​ไบโอเมตริก
 biometric_use_password	ใช้​รหัสผ่าน
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	ใช้​กล้อง​ไม่​ได้
 err_video	ส่ง​หรือ​แสดง​วิดีโอ​ไม่​ได้
 err_sound	บันทึก​หรือ​เล่น​เสียง​ไม่​ได้
@@ -282,6 +281,7 @@ msg_empty_picture	รูป​ว่างเปล่า
 msg_file_path_not_allowed	ไม่​อนุญาต​เส้นทาง​ไฟล์​นั้น
 msg_chosen_file_too_large	ไฟล์​ที่​เลือก​ใหญ่​กว่า {mb} MB
 msg_file_queued	ไฟล์​อยู่​ใน​คิว
+msg_no_app_for_file	ไม่มีแอปในอุปกรณ์นี้ที่เปิดไฟล์นี้ได้
 msg_downloading	กำลัง​ดาวน์โหลด
 msg_resent	ส่ง​อีกครั้ง​แล้ว
 msg_opened	เปิด​แล้ว
@@ -410,6 +410,9 @@ notify_on	Ghal Bol เปิดอยู่ — คุณรับข้อค�
 
 # ——— First start ———
 first_start_note	กำลัง​เตรียม​แอป จำเป็น​เฉพาะ​หลัง​ติดตั้ง​หรือ​อัปเดต​เท่านั้น
+
+# ——— A newer version of the Linux package ———
+update_ready	เวอร์ชันใหม่พร้อมแล้ว: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	อีกฝ่าย​ไม่ได้ยิน​เสียง​คุณ แตะ​เพื่อ​อนุญาต​ไมโครโฟน

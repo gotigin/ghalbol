@@ -206,8 +206,7 @@ biometric_prompt_title	Ghal Bol qulfini ochish
 biometric_prompt_subtitle	Biometriya bilan tasdiqlang
 biometric_use_password	Paroldan foydalanish
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kameradan foydalanib boʻlmadi.
 err_video	Videoni yuborib yoki koʻrsatib boʻlmadi.
 err_sound	Ovozni yozib yoki ijro etib boʻlmadi.
@@ -282,6 +281,7 @@ msg_empty_picture	Rasm boʻsh.
 msg_file_path_not_allowed	Bu fayl yoʻliga ruxsat berilmagan.
 msg_chosen_file_too_large	Tanlangan fayl {mb} MB dan katta
 msg_file_queued	Fayl navbatga qoʻyildi
+msg_no_app_for_file	Bu qurilmada bu faylni ocha oladigan ilova yo‘q.
 msg_downloading	Yuklab olinmoqda
 msg_resent	Qayta yuborildi
 msg_opened	Ochildi
@@ -410,6 +410,9 @@ notify_on	Ghal Bol yoniq — xabar va qoʻngʻiroqlarni qabul qila olasiz
 
 # ——— First start ———
 first_start_note	Ilova tayyorlanmoqda. Bu faqat oʻrnatilgandan yoki yangilangandan keyin kerak boʻladi.
+
+# ——— A newer version of the Linux package ———
+update_ready	Yangi versiya tayyor: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Suhbatdosh sizni eshitmayapti. Mikrofonga ruxsat berish uchun bosing.

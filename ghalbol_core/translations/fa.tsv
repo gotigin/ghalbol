@@ -206,8 +206,7 @@ biometric_prompt_title	باز کردن قفل Ghal Bol
 biometric_prompt_subtitle	با اثر انگشت یا چهره تأیید کنید
 biometric_use_password	استفاده از گذرواژه
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	استفاده از دوربین ممکن نشد.
 err_video	ویدیو فرستاده یا نمایش داده نشد.
 err_sound	صدا ضبط یا پخش نشد.
@@ -282,6 +281,7 @@ msg_empty_picture	تصویر خالی است.
 msg_file_path_not_allowed	این مسیر پرونده مجاز نیست.
 msg_chosen_file_too_large	پرونده انتخاب‌شده بزرگ‌تر از {mb} MB است
 msg_file_queued	پرونده در صف قرار گرفت
+msg_no_app_for_file	هیچ برنامه‌ای در این دستگاه نمی‌تواند این فایل را باز کند.
 msg_downloading	در حال دریافت
 msg_resent	دوباره ارسال شد
 msg_opened	باز شد
@@ -410,6 +410,9 @@ notify_on	Ghal Bol روشن است — می‌توانید پیام و تماس 
 
 # ——— First start ———
 first_start_note	برنامه در حال آماده شدن است. این کار فقط پس از نصب یا به‌روزرسانی لازم است.
+
+# ——— A newer version of the Linux package ———
+update_ready	نسخهٔ تازه آماده است: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	طرف مقابل صدای شما را نمی‌شنود. برای اجازه دادن به میکروفون بزنید.

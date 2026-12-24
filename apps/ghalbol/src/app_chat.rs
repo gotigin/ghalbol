@@ -1410,7 +1410,7 @@ impl App {
         self.apply_unlock_outcome(cx);
         if let Some(net) = crate::bg_jobs::take_start_network() {
             if let Err(e) = net {
-                self.show_call_line(cx, format!("Network: {e}"));
+                self.show_chat_error(cx, format!("Network: {e}"));
             }
         }
         // While locked, finished jobs keep their results until the app is opened.
@@ -1517,6 +1517,11 @@ impl App {
     }
 
     fn take_job_results(&mut self, cx: &mut Cx) {
+        if let Some(version) = crate::bg_jobs::take_update() {
+            let button = self.ui.button(cx, ids!(update_button));
+            button.set_text(cx, &i18n::trf("update_ready", &[("version", &version)]));
+            button.set_visible(cx, true);
+        }
         if let Some(job) = crate::bg_jobs::take_accept_invite() {
             self.apply_invite_join_result(cx, job.result, Some(&job.raw));
         }
@@ -1693,6 +1698,7 @@ impl App {
             Err(e) => {
                 // Camera already stopped on Ready; offer Scan again on the sheet.
                 if self.page == "scan" {
+                    let e = i18n::shown_error(&e);
                     script_eval!(cx, {
                         mod.state.sheet_body = #(e.clone())
                         ui.sheet_copy.render()

@@ -191,7 +191,6 @@ notify_update_body	Päivitys sulki Ghal Bol -sovelluksen. Avaa sovellus ja sen l
 biometric_prompt_title	Avaa Ghal Bol
 biometric_prompt_subtitle	Vahvista biometriikalla
 biometric_use_password	Käytä salasanaa
-fmt_error_detail	{reason} ({detail})
 err_camera	Kameraa ei voitu käyttää.
 err_video	Videota ei voitu lähettää tai näyttää.
 err_sound	Ääntä ei voitu tallentaa tai toistaa.
@@ -264,6 +263,7 @@ msg_empty_picture	Kuva on tyhjä.
 msg_file_path_not_allowed	Tämä tiedostopolku ei ole sallittu.
 msg_chosen_file_too_large	Valittu tiedosto on suurempi kuin {mb} MB
 msg_file_queued	Tiedosto jonossa
+msg_no_app_for_file	Mikään tämän laitteen sovellus ei voi avata tätä tiedostoa.
 msg_downloading	Ladataan
 msg_resent	Lähetetty uudelleen
 msg_opened	Avattu
@@ -388,6 +388,9 @@ notify_on	Ghal Bol on päällä — voit vastaanottaa viestejä ja puheluita
 
 # ——— First start ———
 first_start_note	Sovellusta valmistellaan. Tämä on tarpeen vain asennuksen tai päivityksen jälkeen.
+
+# ——— A newer version of the Linux package ———
+update_ready	Uusi versio on valmis: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Toinen henkilö ei kuule sinua. Salli mikrofoni napauttamalla.

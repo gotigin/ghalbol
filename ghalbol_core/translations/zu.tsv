@@ -206,8 +206,7 @@ biometric_prompt_title	Vula i-Ghal Bol
 biometric_prompt_subtitle	Qinisekisa nge-biometric
 biometric_use_password	Sebenzisa iphasiwedi
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ikhamera ayikwazanga ukusetshenziswa.
 err_video	Ividiyo ayikwazanga ukuthunyelwa noma ukuboniswa.
 err_sound	Umsindo awukwazanga ukuqoshwa noma ukudlalwa.
@@ -282,6 +281,7 @@ msg_empty_picture	Isithombe asinalutho.
 msg_file_path_not_allowed	Leyo ndlela yefayela ayivunyelwe.
 msg_chosen_file_too_large	Ifayela elikhethiwe likhulu kune-{mb} MB
 msg_file_queued	Ifayela lisemugqeni
+msg_no_app_for_file	Alukho uhlelo lokusebenza kule divayisi olungavula leli fayela.
 msg_downloading	Kuyalandwa
 msg_resent	Kuthunyelwe futhi
 msg_opened	Kuvuliwe
@@ -410,6 +410,9 @@ notify_on	I-Ghal Bol ivuliwe — ungathola imilayezo nezingcingo
 
 # ——— First start ———
 first_start_note	Uhlelo lokusebenza luyalungiswa. Lokhu kudingeka kuphela ngemva kokufaka noma ukubuyekeza.
+
+# ——— A newer version of the Linux package ———
+update_ready	Inguqulo entsha isilungile: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Omunye umuntu akakuzwa. Thepha ukuze uvumele imakrofoni.

@@ -191,7 +191,6 @@ notify_update_body	اپ ڈیٹن کوٚر Ghal Bol بند۔ کھولنہٕ تہ�
 biometric_prompt_title	Ghal Bol ان لاک کٔرِو
 biometric_prompt_subtitle	بایومیٹرکس سٟتؠ تصدیق کٔرِو
 biometric_use_password	پاس ورڈ ورتٲوِو
-fmt_error_detail	{reason} ({detail})
 err_camera	کیمرہ ہیوٚک نہٕ ورتاونہٕ یِتھ۔
 err_video	ویڈیو ہیوٚک نہٕ سوزنہٕ یا ہاونہٕ یِتھ۔
 err_sound	آواز ہیچ نہٕ ریکارڈ کرنہٕ یا چلاونہٕ یِتھ۔
@@ -264,6 +263,7 @@ msg_empty_picture	تصویر چھےٚ خٲلی۔
 msg_file_path_not_allowed	یتھ فائلٕچ وَتھ چھےٚ نہٕ اجازت۔
 msg_chosen_file_too_large	ژٲرنہٕ آمٕژ فائل چھےٚ {mb} MB کھوتہٕ بٔڑ
 msg_file_queued	فائل آیہ قطارِ منٛز تھاونہٕ
+msg_no_app_for_file	یَتھ ڈیوائسَس پؠٹھ چھُنہٕ کانٛہہ ایپ یُس یہِ فائل کھولِتھ ہیکہِ۔
 msg_downloading	ڈاؤن لوڈ گژھان
 msg_resent	دوبارٕ سوزنہٕ آو
 msg_opened	کھولنہٕ آو
@@ -388,6 +388,9 @@ notify_on	Ghal Bol چھُ چالو — تُہۍ ہیٚکِو پیغام تہٕ �
 
 # ——— First start ———
 first_start_note	ایپ چھِ تیار گژھان۔ یہِ چھُ صرف انسٹال یا اپ ڈیٹ کرنہٕ پتہٕ ضروری۔
+
+# ——— A newer version of the Linux package ———
+update_ready	نٔو ورژن چھُ تیار: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	دۄیِم نفر ہیٚکہِ نہٕ تُہنٛز آواز بوٗزِتھ۔ مائیکروفونس اجازت دِنہٕ خٲطرٕ دَبٲوِو۔

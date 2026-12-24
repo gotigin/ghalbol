@@ -206,8 +206,7 @@ biometric_prompt_title	Ghal Bol 잠금 해제
 biometric_prompt_subtitle	생체 인증으로 확인
 biometric_use_password	비밀번호 사용
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	카메라를 사용할 수 없습니다.
 err_video	영상을 보내거나 표시할 수 없습니다.
 err_sound	소리를 녹음하거나 재생할 수 없습니다.
@@ -282,6 +281,7 @@ msg_empty_picture	사진이 비어 있습니다.
 msg_file_path_not_allowed	이 파일 경로는 사용할 수 없습니다.
 msg_chosen_file_too_large	선택한 파일이 {mb} MB보다 큽니다
 msg_file_queued	파일 전송 대기 중
+msg_no_app_for_file	이 기기에 이 파일을 열 수 있는 앱이 없습니다.
 msg_downloading	다운로드 중
 msg_resent	다시 보냈습니다
 msg_opened	열었습니다
@@ -410,6 +410,9 @@ notify_on	Ghal Bol이 켜져 있습니다 — 메시지와 전화를 받을 수 
 
 # ——— First start ———
 first_start_note	앱을 준비하고 있습니다. 설치하거나 업데이트한 뒤에만 필요합니다.
+
+# ——— A newer version of the Linux package ———
+update_ready	새 버전이 준비되었습니다: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	상대방에게 내 목소리가 들리지 않습니다. 탭하여 마이크를 허용하세요.

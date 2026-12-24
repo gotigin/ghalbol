@@ -191,7 +191,6 @@ notify_update_body	Навсозӣ Ghal Bol-ро баст. Барои кушод�
 biometric_prompt_title	Кушодани Ghal Bol
 biometric_prompt_subtitle	Бо биометрия тасдиқ кунед
 biometric_use_password	Истифодаи парол
-fmt_error_detail	{reason} ({detail})
 err_camera	Камераро истифода бурдан нашуд.
 err_video	Видеоро фиристодан ё нишон додан нашуд.
 err_sound	Садоро сабт ё пахш кардан нашуд.
@@ -264,6 +263,7 @@ msg_empty_picture	Расм холӣ аст.
 msg_file_path_not_allowed	Ин роҳи файл иҷозат дода намешавад.
 msg_chosen_file_too_large	Файли интихобшуда аз {mb} MB калонтар аст
 msg_file_queued	Файл ба навбат гузошта шуд
+msg_no_app_for_file	Дар ин дастгоҳ барномае нест, ки ин файлро кушода тавонад.
 msg_downloading	Боргирӣ мешавад
 msg_resent	Аз нав фиристода шуд
 msg_opened	Кушода шуд
@@ -388,6 +388,9 @@ notify_on	Ghal Bol фаъол аст — шумо метавонед паём в
 
 # ——— First start ———
 first_start_note	Барнома омода мешавад. Ин танҳо пас аз насб ё навсозӣ лозим аст.
+
+# ——— A newer version of the Linux package ———
+update_ready	Версияи нав омода аст: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Шахси дигар шуморо намешунавад. Барои иҷозат додани микрофон ламс кунед.

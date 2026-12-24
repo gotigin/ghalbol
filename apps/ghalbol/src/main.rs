@@ -396,6 +396,9 @@ impl AppMain for App {
 
 impl App {
     fn on_event(&mut self, cx: &mut Cx, event: &Event) {
+        if matches!(event, Event::LiveEdit | Event::ScriptReapply) {
+            self.mask_fields_again(cx);
+        }
         if self.namespace.is_empty() {
             self.namespace = host::default_app_namespace();
             self.create_new = true;

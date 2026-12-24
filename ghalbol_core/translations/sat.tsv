@@ -206,8 +206,7 @@ biometric_prompt_title	Ghal Bol ᱡᱷᱤᱡᱽ ᱢᱮ
 biometric_prompt_subtitle	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱛᱮ ᱥᱟᱹᱨᱤ ᱢᱮ
 biometric_use_password	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱮᱵᱷᱟᱨ ᱢᱮ
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	ᱠᱮᱢᱮᱨᱟ ᱵᱮᱵᱷᱟᱨ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱮᱱᱟ᱾
 err_video	ᱣᱤᱰᱤᱭᱳ ᱠᱩᱞ ᱟᱨᱵᱟᱝ ᱩᱫᱩᱜ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱮᱱᱟ᱾
 err_sound	ᱥᱟᱰᱮ ᱨᱮᱠᱚᱨᱰ ᱟᱨᱵᱟᱝ ᱵᱟᱡᱟᱣ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱮᱱᱟ᱾
@@ -282,6 +281,7 @@ msg_empty_picture	ᱪᱤᱛᱟᱹᱨ ᱠᱷᱟᱹᱞᱤ ᱜᱮᱭᱟ᱾
 msg_file_path_not_allowed	ᱱᱚᱶᱟ ᱯᱷᱟᱭᱤᱞ ᱯᱟᱛᱷ ᱨᱮᱭᱟᱜ ᱦᱩᱠᱩᱢ ᱵᱟᱱᱩᱜᱼᱟ᱾
 msg_chosen_file_too_large	ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱱ ᱯᱷᱟᱭᱤᱞ {mb} MB ᱠᱷᱚᱱ ᱢᱟᱨᱟᱝ ᱜᱮᱭᱟ
 msg_file_queued	ᱯᱷᱟᱭᱤᱞ ᱠᱩᱞ ᱞᱟᱹᱜᱤᱫ ᱛᱟᱹᱝᱜᱤ ᱠᱟᱱᱟ
+msg_no_app_for_file	ᱱᱚᱶᱟ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱨᱮ ᱱᱚᱶᱟ ᱯᱷᱟᱭᱤᱞ ᱡᱷᱤᱡ ᱫᱟᱲᱮᱭᱟᱜ ᱮᱯ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾
 msg_downloading	ᱰᱟᱣᱩᱱᱞᱚᱰ ᱦᱩᱭ ᱠᱟᱱᱟ
 msg_resent	ᱫᱚᱦᱲᱟ ᱠᱩᱞ ᱮᱱᱟ
 msg_opened	ᱡᱷᱤᱡᱽ ᱮᱱᱟ
@@ -410,6 +410,9 @@ notify_on	Ghal Bol ᱪᱟᱹᱞᱩ ᱢᱮᱱᱟᱜᱼᱟ — ᱠᱷᱚᱵᱚᱨ 
 
 # ——— First start ———
 first_start_note	ᱮᱯ ᱥᱟᱯᱲᱟᱣᱜ ᱠᱟᱱᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱤᱱᱥᱴᱚᱞ ᱟᱨ ᱵᱟᱝ ᱟᱯᱰᱮᱴ ᱛᱟᱭᱚᱢ ᱜᱮ ᱞᱟᱹᱠᱛᱤᱜᱼᱟ᱾
+
+# ——— A newer version of the Linux package ———
+update_ready	ᱱᱟᱶᱟ ᱵᱷᱟᱨᱥᱚᱱ ᱥᱟᱯᱲᱟᱣ ᱟᱠᱟᱱᱟ: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	ᱮᱴᱟᱜ ᱦᱚᱲ ᱟᱢᱟᱜ ᱟᱲᱟᱝ ᱵᱟᱭ ᱟᱧᱡᱚᱢ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱱᱟ᱾ ᱢᱟᱭᱤᱠ ᱮᱢ ᱪᱷᱟᱹᱲ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟᱭ ᱢᱮ᱾

@@ -191,7 +191,6 @@ notify_update_body	അപ്‌ഡേറ്റ് കാരണം Ghal Bol അ�
 biometric_prompt_title	Ghal Bol അൺലോക്ക് ചെയ്യുക
 biometric_prompt_subtitle	ബയോമെട്രിക്സ് ഉപയോഗിച്ച് സ്ഥിരീകരിക്കുക
 biometric_use_password	പാസ്‌വേഡ് ഉപയോഗിക്കുക
-fmt_error_detail	{reason} ({detail})
 err_camera	ക്യാമറ ഉപയോഗിക്കാനായില്ല.
 err_video	വീഡിയോ അയയ്ക്കാനോ കാണിക്കാനോ കഴിഞ്ഞില്ല.
 err_sound	ശബ്ദം റെക്കോർഡ് ചെയ്യാനോ പ്ലേ ചെയ്യാനോ കഴിഞ്ഞില്ല.
@@ -264,6 +263,7 @@ msg_empty_picture	ചിത്രം ശൂന്യമാണ്.
 msg_file_path_not_allowed	ആ ഫയൽ പാത്ത് അനുവദനീയമല്ല.
 msg_chosen_file_too_large	തിരഞ്ഞെടുത്ത ഫയൽ {mb} MB-യിൽ കൂടുതലാണ്
 msg_file_queued	ഫയൽ അയയ്ക്കാൻ ക്യൂവിലാണ്
+msg_no_app_for_file	ഈ ഉപകരണത്തിൽ ഈ ഫയൽ തുറക്കാൻ കഴിയുന്ന ആപ്പ് ഇല്ല.
 msg_downloading	ഡൗൺലോഡ് ചെയ്യുന്നു
 msg_resent	വീണ്ടും അയച്ചു
 msg_opened	തുറന്നു
@@ -388,6 +388,9 @@ notify_on	Ghal Bol പ്രവർത്തിക്കുന്നു — സ�
 
 # ——— First start ———
 first_start_note	ആപ്പ് തയ്യാറാക്കുന്നു. ഇൻസ്റ്റാൾ ചെയ്തതിനോ അപ്‌ഡേറ്റ് ചെയ്തതിനോ ശേഷം മാത്രമേ ഇത് ആവശ്യമുള്ളൂ.
+
+# ——— A newer version of the Linux package ———
+update_ready	പുതിയ പതിപ്പ് തയ്യാറാണ്: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	മറ്റേയാൾക്ക് നിങ്ങളെ കേൾക്കാനാകുന്നില്ല. മൈക്രോഫോൺ അനുവദിക്കാൻ ടാപ്പ് ചെയ്യുക.

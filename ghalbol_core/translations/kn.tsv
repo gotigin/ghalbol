@@ -191,7 +191,6 @@ notify_update_body	ಅಪ್‌ಡೇಟ್‌ನಿಂದ Ghal Bol ಮುಚ್
 biometric_prompt_title	Ghal Bol ಅನ್‌ಲಾಕ್ ಮಾಡಿ
 biometric_prompt_subtitle	ಬಯೋಮೆಟ್ರಿಕ್ಸ್‌ನಿಂದ ದೃಢೀಕರಿಸಿ
 biometric_use_password	ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ
-fmt_error_detail	{reason} ({detail})
 err_camera	ಕ್ಯಾಮೆರಾ ಬಳಸಲು ಆಗಲಿಲ್ಲ.
 err_video	ವೀಡಿಯೊ ಕಳುಹಿಸಲು ಅಥವಾ ತೋರಿಸಲು ಆಗಲಿಲ್ಲ.
 err_sound	ಧ್ವನಿಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಲು ಅಥವಾ ಪ್ಲೇ ಮಾಡಲು ಆಗಲಿಲ್ಲ.
@@ -264,6 +263,7 @@ msg_empty_picture	ಚಿತ್ರ ಖಾಲಿಯಾಗಿದೆ.
 msg_file_path_not_allowed	ಆ ಫೈಲ್ ಮಾರ್ಗಕ್ಕೆ ಅನುಮತಿ ಇಲ್ಲ.
 msg_chosen_file_too_large	ಆಯ್ಕೆಮಾಡಿದ ಫೈಲ್ {mb} MB ಗಿಂತ ದೊಡ್ಡದಾಗಿದೆ
 msg_file_queued	ಫೈಲ್ ಕಳುಹಿಸಲು ಸರದಿಯಲ್ಲಿದೆ
+msg_no_app_for_file	ಈ ಸಾಧನದಲ್ಲಿ ಈ ಫೈಲ್ ತೆರೆಯಬಲ್ಲ ಯಾವುದೇ ಆ್ಯಪ್ ಇಲ್ಲ.
 msg_downloading	ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ
 msg_resent	ಮತ್ತೆ ಕಳುಹಿಸಲಾಗಿದೆ
 msg_opened	ತೆರೆಯಲಾಗಿದೆ
@@ -388,6 +388,9 @@ notify_on	Ghal Bol ಚಾಲನೆಯಲ್ಲಿದೆ — ನೀವು ಸಂ�
 
 # ——— First start ———
 first_start_note	ಆ್ಯಪ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ. ಇದು ಇನ್‌ಸ್ಟಾಲ್ ಅಥವಾ ಅಪ್‌ಡೇಟ್ ಮಾಡಿದ ನಂತರ ಮಾತ್ರ ಬೇಕಾಗುತ್ತದೆ.
+
+# ——— A newer version of the Linux package ———
+update_ready	ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧವಾಗಿದೆ: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	ಇನ್ನೊಬ್ಬ ವ್ಯಕ್ತಿಗೆ ನಿಮ್ಮ ಮಾತು ಕೇಳಿಸುತ್ತಿಲ್ಲ. ಮೈಕ್ರೊಫೋನ್‌ಗೆ ಅನುಮತಿ ನೀಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ.

@@ -206,8 +206,7 @@ biometric_prompt_title	Buɗe Ghal Bol
 biometric_prompt_subtitle	Tabbatar da yatsa ko fuska
 biometric_use_password	Yi amfani da kalmar wucewa
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ba a iya amfani da kyamara ba.
 err_video	Ba a iya aika ko nuna bidiyo ba.
 err_sound	Ba a iya ɗaukar ko kunna sauti ba.
@@ -282,6 +281,7 @@ msg_empty_picture	Hoton babu komai.
 msg_file_path_not_allowed	Ba a yarda da wannan hanyar fayil ba.
 msg_chosen_file_too_large	Fayil ɗin da aka zaɓa ya fi MB {mb}
 msg_file_queued	Fayil yana jira a layi
+msg_no_app_for_file	Babu manhaja a wannan na'urar da za ta iya buɗe wannan fayil.
 msg_downloading	Ana saukewa
 msg_resent	An sake aikawa
 msg_opened	An buɗe
@@ -410,6 +410,9 @@ notify_on	Ghal Bol a kunne take — za ka iya karɓar saƙonni da kira
 
 # ——— First start ———
 first_start_note	Ana shirya manhajar. Ana bukatar wannan ne kawai bayan shigarwa ko sabuntawa.
+
+# ——— A newer version of the Linux package ———
+update_ready	Sabon siga ya shirya: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Ɗayan mutumin ba ya jin ka. Taɓa don ba da izinin makirufo.

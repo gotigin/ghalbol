@@ -206,8 +206,7 @@ biometric_prompt_title	Odblokuj Ghal Bol
 biometric_prompt_subtitle	Potwierdź biometrią
 biometric_use_password	Użyj hasła
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Nie udało się użyć aparatu.
 err_video	Nie udało się wysłać ani wyświetlić wideo.
 err_sound	Nie udało się nagrać ani odtworzyć dźwięku.
@@ -282,6 +281,7 @@ msg_empty_picture	Obraz jest pusty.
 msg_file_path_not_allowed	Ta ścieżka pliku jest niedozwolona.
 msg_chosen_file_too_large	Wybrany plik jest większy niż {mb} MB
 msg_file_queued	Plik w kolejce
+msg_no_app_for_file	Żadna aplikacja na tym urządzeniu nie może otworzyć tego pliku.
 msg_downloading	Pobieranie
 msg_resent	Wysłano ponownie
 msg_opened	Otwarto
@@ -410,6 +410,9 @@ notify_on	Ghal Bol działa — możesz odbierać wiadomości i połączenia
 
 # ——— First start ———
 first_start_note	Przygotowywanie aplikacji. Jest to potrzebne tylko po instalacji lub aktualizacji.
+
+# ——— A newer version of the Linux package ———
+update_ready	Nowa wersja jest gotowa: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Druga osoba Cię nie słyszy. Dotknij, aby zezwolić na mikrofon.

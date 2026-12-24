@@ -206,8 +206,7 @@ biometric_prompt_title	Ghal Bol खुलि हो
 biometric_prompt_subtitle	बायअमेट्रिकजों थार खालाम
 biometric_use_password	पासवार्ड बाहाय
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	केमेरा बाहायनो हायाखै।
 err_video	भिडिअ हरनो एबा दिन्थिनो हायाखै।
 err_sound	सोदोब रेकर्ड खालामनो एबा बाजिनो हायाखै।
@@ -282,6 +281,7 @@ msg_empty_picture	सावगारिआ लांदा।
 msg_file_path_not_allowed	बे फाइल पाथखौ गनायथि होआ।
 msg_chosen_file_too_large	सायखनाय फाइलआ {mb} MB निख्रुय गेदेर
 msg_file_queued	फाइल हरनो लाइनआव दं
+msg_no_app_for_file	बे डिभाइसआव बे फाइलखौ खेवनो हानाय एप गैया।
 msg_downloading	डाउनल'ड जागासिनो दं
 msg_resent	फिन हरबाय
 msg_opened	खेवबाय
@@ -410,6 +410,9 @@ notify_on	Ghal Bol चालु दं — नों खौरां आरो �
 
 # ——— First start ———
 first_start_note	एपखौ थियारि खालामगासिनो दं। बेयो इनस्टल एबा आपडेटनि उनाव ल' नांगौ।
+
+# ——— A newer version of the Linux package ———
+update_ready	गोदान भार्सन थियारि जाबाय: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	गुबुन सुबुंआ नोंथांखौ खोनानो हाया। माइक्रफननि गनायथि होनो थाखाय नारसिन।

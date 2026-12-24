@@ -206,8 +206,7 @@ biometric_prompt_title	Ghal Bol kichay
 biometric_prompt_subtitle	Biometríawan takyachiy
 biometric_use_password	Pakasqa simita llamk'achiy
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamarata mana llamk'achiy atikurqanchu.
 err_video	Videota mana apachiy nitaq rikuchiy atikurqanchu.
 err_sound	Kunkata mana waqaychay nitaq uyarichiy atikurqanchu.
@@ -282,6 +281,7 @@ msg_empty_picture	Siq'iqa ch'usaqmi.
 msg_file_path_not_allowed	Chay archivo ñanqa manam saqisqachu.
 msg_chosen_file_too_large	Akllasqa archivoqa {mb} MB nisqamanta aswan hatunmi
 msg_file_queued	Archivo suyachkan
+msg_no_app_for_file	Kay dispositivopi mana kanchu app kay archivo kichayta atiq.
 msg_downloading	Uraykachichkan
 msg_resent	Wakmanta apachisqa
 msg_opened	Kichasqa
@@ -410,6 +410,9 @@ notify_on	Ghal Bol kawsachkan — willakuykunata waqyaykunatapas chaskiyta atink
 
 # ——— First start ———
 first_start_note	Ruwana wakichikuchkan. Kayqa churasqa utaq musuqchasqa qhepallanmi necesario.
+
+# ——— A newer version of the Linux package ———
+update_ready	Musuq versionmi listo: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Huk runaqa manam uyarisunkichu. Micrófonota saqinaykipaq ñitiy.

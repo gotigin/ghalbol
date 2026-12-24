@@ -191,7 +191,6 @@ notify_update_body	اپڊيٽ Ghal Bol کي بند ڪري ڇڏيو. ان کي ک
 biometric_prompt_title	Ghal Bol ان لاڪ ڪريو
 biometric_prompt_subtitle	بائيوميٽرڪس سان تصديق ڪريو
 biometric_use_password	پاسورڊ استعمال ڪريو
-fmt_error_detail	{reason} ({detail})
 err_camera	ڪئميرا استعمال نه ٿي سگهيو.
 err_video	وڊيو موڪلي يا ڏيکاري نه سگهي.
 err_sound	آواز رڪارڊ يا هلائي نه سگهيو.
@@ -264,6 +263,7 @@ msg_empty_picture	تصوير خالي آهي.
 msg_file_path_not_allowed	هن فائل جي رستي جي اجازت ناهي.
 msg_chosen_file_too_large	چونڊيل فائل {mb} MB کان وڏي آهي
 msg_file_queued	فائل قطار ۾ آهي
+msg_no_app_for_file	هن ڊوائيس تي هيءَ فائل کولي سگهندڙ ڪا ائپ ناهي.
 msg_downloading	ڊائونلوڊ ٿي رهي آهي
 msg_resent	ٻيهر موڪليو ويو
 msg_opened	کوليو ويو
@@ -388,6 +388,9 @@ notify_on	Ghal Bol هلي رهيو آهي — اوهان کي پيغام ۽ ڪا
 
 # ——— First start ———
 first_start_note	ايپ تيار ٿي رهي آهي. اهو صرف انسٽال يا اپڊيٽ کان پوءِ گهربل آهي.
+
+# ——— A newer version of the Linux package ———
+update_ready	نئون ورزن تيار آهي: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	ٻيو ماڻهو توهان کي ٻڌي نٿو سگهي. مائڪروفون جي اجازت ڏيڻ لاءِ دٻايو.

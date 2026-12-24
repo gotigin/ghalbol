@@ -266,6 +266,7 @@ impl App {
     pub(crate) fn set_hub_tab(&mut self, cx: &mut Cx, tab: u8) {
         self.pane_note(cx, ids!(invite_note_lbl), "");
         self.pane_note(cx, ids!(settings_note_lbl), "");
+        crate::bg_jobs::look_for_update();
         let prev = self.hub_tab;
         if !self.history_suppress && prev != tab {
             // Pin the UI we are leaving (room, sheet page, …) as the tip before pushing.
@@ -1215,6 +1216,7 @@ impl App {
         self.push_settings_pane(cx);
         self.apply_language(cx);
         self.hub_tab = 0;
+        crate::bg_jobs::look_for_update();
         self.narrow_show_room = false;
         self.hub_history.reset(self.hub_snapshot());
         self.set_screen(cx, "hub");
@@ -1397,9 +1399,7 @@ impl App {
         );
         let show_pk = page == "password";
         let show_alias = matches!(page, "about" | "password" | "rename");
-        let paste_secret = matches!(page, "key" | "password" | "biometric");
-        let pk_secret = page == "password";
-        let alias_secret = page == "password";
+        let [paste_secret, pk_secret, _] = secret_fields(page);
         let title_sync = title.clone();
         let body_sync = body.clone();
         script_eval!(cx, {
@@ -1426,9 +1426,7 @@ impl App {
         self.ui.widget(cx, ids!(paste_row)).set_visible(cx, show_paste);
         self.ui.widget(cx, ids!(pk_row)).set_visible(cx, show_pk);
         self.ui.widget(cx, ids!(alias_row)).set_visible(cx, show_alias);
-        self.configure_secret_field(cx, ids!(paste_input), ids!(paste_eye), paste_secret);
-        self.configure_secret_field(cx, ids!(pk_input), ids!(pk_eye), pk_secret);
-        self.configure_secret_field(cx, ids!(alias_input), ids!(alias_eye), alias_secret);
+        self.mask_page_fields(cx);
         if paste_secret {
             self.ui
                 .text_input(cx, ids!(paste_input))
@@ -1470,6 +1468,22 @@ impl App {
             self.password_page = page.to_string();
         }
         self.record_hub_nav();
+    }
+
+    /// The fields of the open page, each as a password or as ordinary text.
+    fn mask_page_fields(&mut self, cx: &mut Cx) {
+        let [paste, pk, alias] = secret_fields(&self.page);
+        self.configure_secret_field(cx, ids!(paste_input), ids!(paste_eye), paste);
+        self.configure_secret_field(cx, ids!(pk_input), ids!(pk_eye), pk);
+        self.configure_secret_field(cx, ids!(alias_input), ids!(alias_eye), alias);
+    }
+
+    /// Makepad applies the screens anew when the device turns, and with them what they say about
+    /// each field.
+    pub(crate) fn mask_fields_again(&mut self, cx: &mut Cx) {
+        self.configure_secret_field(cx, ids!(password_input), ids!(password_eye), true);
+        self.configure_secret_field(cx, ids!(secret_input), ids!(secret_eye), true);
+        self.mask_page_fields(cx);
     }
 
     /// Mask a field and show a Show/Hide control, or clear masking for ordinary text.
@@ -1911,6 +1925,12 @@ pub(crate) fn resolve_chat_status_line(
         return (delivery_hint.to_string(), false);
     }
     (String::new(), false)
+}
+
+/// Which fields of a page hold a password: `paste_input`, `pk_input`, `alias_input`.
+fn secret_fields(page: &str) -> [bool; 3] {
+    let changes_it = page == "password";
+    [changes_it || matches!(page, "key" | "biometric"), changes_it, changes_it]
 }
 
 #[cfg(test)]

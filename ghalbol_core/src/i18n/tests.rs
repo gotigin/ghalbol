@@ -139,8 +139,8 @@ fn messages_match_their_keys_and_carry_values() {
 }
 
 #[test]
-fn english_is_shown_as_it_came() {
-    for msg in ["Contact added", "ws read: boom", "hello"] {
+fn english_messages_are_shown_as_they_came() {
+    for msg in ["Contact added", "hello"] {
         assert_eq!(shown("en", msg), msg);
         assert_eq!(shown_error("en", msg), msg);
     }
@@ -159,11 +159,19 @@ fn other_languages_read_messages_and_errors() {
         shown("hi", "Voice call · 1:05"),
         tf("hi", "msg_call_duration", &[("kind", &hi("msg_call_voice")), ("time", "1:05")])
     );
-    // A technical error reads as its kind, with the English detail kept.
-    assert_eq!(
-        shown_error("hi", "mediacodec decoder dequeue in: -1"),
-        tf("hi", "fmt_error_detail", &[("reason", &hi("err_video")), ("detail", "mediacodec decoder dequeue in: -1")])
-    );
+    // A technical error reads as its kind only, also inside another message.
+    assert_eq!(shown_error("hi", "mediacodec decoder dequeue in: -1"), hi("err_video"));
+    assert_eq!(shown_error("en", "ws read: boom"), t("en", "err_network"));
+    let offline = "Delivery offline — message queued. ws read: boom";
+    for lang in ["en", "hi"] {
+        let network = t(lang, "err_network");
+        assert_eq!(shown(lang, offline), tf(lang, "msg_delivery_offline_error", &[("error", &network)]));
+        // Read twice, it stays the same.
+        assert_eq!(shown_error(lang, &network), network);
+    }
+    for kind in ["err_security", "err_storage", "err_other", "err_file"] {
+        assert_eq!(shown_error("en", &t("en", kind)), t("en", kind));
+    }
     // A status line with no key, and text already translated, stay as they are.
     assert_eq!(shown("hi", "Alice"), "Alice");
     assert_eq!(shown_error("hi", &hi("msg_select_chat_first")), hi("msg_select_chat_first"));

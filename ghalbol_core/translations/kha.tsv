@@ -206,8 +206,7 @@ biometric_prompt_title	Plie ia Ghal Bol
 biometric_prompt_subtitle	Pynshisha da ka shaphlang
 biometric_use_password	Pyndonkam ka ktien rieh
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ym lah ban pyndonkam ia ka kamera.
 err_video	Ym lah ban phah ne pyni ia ka video.
 err_sound	Ym lah ban rekod ne sawa ia ka sur.
@@ -282,6 +281,7 @@ msg_empty_picture	Ka dur ka kyllain.
 msg_file_path_not_allowed	Ym ailad ia kata ka lynti file.
 msg_chosen_file_too_large	Ka file ba la jied ka khraw palat ia {mb} MB
 msg_file_queued	Ka file ka dang ap ban phah
+msg_no_app_for_file	Ym don app ha kane ka device kaba lah ban plie ia kane ka file.
 msg_downloading	Dang download
 msg_resent	La phah biang
 msg_opened	La plie
@@ -410,6 +410,9 @@ notify_on	Ghal Bol ka trei — phi lah ban ioh jingthoh bad khot
 
 # ——— First start ———
 first_start_note	Dang pynkhreh ia ka app. Donkam ia kane tang hadien ba la install lane pynthymmai.
+
+# ——— A newer version of the Linux package ———
+update_ready	Ka version thymmai ka la biang: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	U/ka briew kawei pat ym lah ban iohsngew ia phi. Nion ban shah ia ka mic.

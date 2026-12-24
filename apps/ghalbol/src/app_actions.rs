@@ -160,7 +160,7 @@ impl MatchEvent for App {
                 match self.import_backup() {
                     Ok(session) => self.finish_import_backup(cx, session),
                     Err(e) => {
-                        let e = clamp_ui_display_line(&e);
+                        let e = clamp_ui_display_line(&i18n::shown_error(&e));
                         self.show_identity_status(cx, &e);
                     }
                 }

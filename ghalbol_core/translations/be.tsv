@@ -191,7 +191,6 @@ notify_update_body	Абнаўленне закрыла Ghal Bol. Націсні�
 biometric_prompt_title	Разблакіраваць Ghal Bol
 biometric_prompt_subtitle	Пацвердзіце біяметрыяй
 biometric_use_password	Увесці пароль
-fmt_error_detail	{reason} ({detail})
 err_camera	Не ўдалося скарыстацца камерай.
 err_video	Не ўдалося адправіць або паказаць відэа.
 err_sound	Не ўдалося запісаць або прайграць гук.
@@ -264,6 +263,7 @@ msg_empty_picture	Відарыс пусты.
 msg_file_path_not_allowed	Гэты шлях да файла забаронены.
 msg_chosen_file_too_large	Выбраны файл большы за {mb} MB
 msg_file_queued	Файл у чарзе на адпраўку
+msg_no_app_for_file	На гэтай прыладзе няма праграмы, якая можа адкрыць гэты файл.
 msg_downloading	Спампоўванне
 msg_resent	Адпраўлена паўторна
 msg_opened	Адкрыта
@@ -388,6 +388,9 @@ notify_on	Ghal Bol працуе — вы можаце атрымліваць п�
 
 # ——— First start ———
 first_start_note	Праграма рыхтуецца. Гэта патрэбна толькі пасля ўстаноўкі або абнаўлення.
+
+# ——— A newer version of the Linux package ———
+update_ready	Гатовая новая версія: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Суразмоўца вас не чуе. Націсніце, каб дазволіць мікрафон.

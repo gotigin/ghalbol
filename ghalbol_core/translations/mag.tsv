@@ -191,7 +191,6 @@ notify_update_body	अपडेट Ghal Bol के बंद कर देलक
 biometric_prompt_title	Ghal Bol अनलॉक करऽ
 biometric_prompt_subtitle	बायोमेट्रिक से पक्का करऽ
 biometric_use_password	पासवर्ड लगावऽ
-fmt_error_detail	{reason} ({detail})
 err_camera	कैमरा नञ चल सकल।
 err_video	वीडियो भेजल भा देखावल नञ जा सकल।
 err_sound	आवाज रिकॉर्ड भा बजावल नञ जा सकल।
@@ -264,6 +263,7 @@ msg_empty_picture	फोटो खाली हे।
 msg_file_path_not_allowed	ई फाइल पथ के इजाजत नञ हे।
 msg_chosen_file_too_large	चुनल फाइल {mb} MB से बड़ हे
 msg_file_queued	फाइल कतार में हे
+msg_no_app_for_file	ई डिवाइस पर ई फाइल खोले वाला कोनो ऐप न हई।
 msg_downloading	डाउनलोड हो रहल हे
 msg_resent	फेनु भेजल गेल
 msg_opened	खुल गेल
@@ -388,6 +388,9 @@ notify_on	Ghal Bol चालू हे — अपने संदेश आउ �
 
 # ——— First start ———
 first_start_note	ऐप तैयार हो रहलइ हे। ई खाली इंस्टॉल चाहे अपडेट के बाद जरूरी होवऽ हइ।
+
+# ——— A newer version of the Linux package ———
+update_ready	नया संस्करण तैयार हे: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दोसर अदमी अपने के न सुन सकऽ हथ। माइक के अनुमति देवे ला दबावऽ।

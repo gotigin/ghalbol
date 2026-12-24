@@ -191,7 +191,6 @@ notify_update_body	અપડેટને કારણે Ghal Bol બંધ થ�
 biometric_prompt_title	Ghal Bol અનલૉક કરો
 biometric_prompt_subtitle	બાયોમેટ્રિક્સથી ખાતરી કરો
 biometric_use_password	પાસવર્ડ વાપરો
-fmt_error_detail	{reason} ({detail})
 err_camera	કૅમેરા વાપરી શકાયો નહીં.
 err_video	વીડિયો મોકલી કે બતાવી શકાયો નહીં.
 err_sound	અવાજ રેકોર્ડ કે વગાડી શકાયો નહીં.
@@ -264,6 +263,7 @@ msg_empty_picture	ચિત્ર ખાલી છે.
 msg_file_path_not_allowed	આ ફાઇલ પાથની મંજૂરી નથી.
 msg_chosen_file_too_large	પસંદ કરેલી ફાઇલ {mb} MB થી મોટી છે
 msg_file_queued	ફાઇલ કતારમાં મૂકી
+msg_no_app_for_file	આ ડિવાઇસ પર આ ફાઇલ ખોલી શકે એવી કોઈ ઍપ નથી.
 msg_downloading	ડાઉનલોડ થાય છે
 msg_resent	ફરી મોકલ્યું
 msg_opened	ખોલ્યું
@@ -388,6 +388,9 @@ notify_on	Ghal Bol ચાલુ છે — તમને સંદેશા અ�
 
 # ——— First start ———
 first_start_note	ઍપ તૈયાર થઈ રહી છે. આની જરૂર ફક્ત ઇન્સ્ટૉલ કે અપડેટ કર્યા પછી જ પડે છે.
+
+# ——— A newer version of the Linux package ———
+update_ready	નવું વર્ઝન તૈયાર છે: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	સામેની વ્યક્તિ તમને સાંભળી શકતી નથી. માઇક્રોફોનની મંજૂરી આપવા ટૅપ કરો.

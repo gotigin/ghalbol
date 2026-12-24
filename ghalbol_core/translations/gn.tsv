@@ -206,8 +206,7 @@ biometric_prompt_title	Pe'a Ghal Bol
 biometric_prompt_subtitle	Moneĩ biometría rupive
 biometric_use_password	Eipuru ñe'ẽñemi
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ndaikatúi ojeipuru ta'ãnganohẽha.
 err_video	Ndaikatúi oñemondo térã ojehechauka ta'ãngamýi.
 err_sound	Ndaikatúi oñengongatu térã oñembopu ñe'ẽ.
@@ -282,6 +281,7 @@ msg_empty_picture	Ta'ãnga nandi.
 msg_file_path_not_allowed	Upe marandurenda rape noñemoneĩri.
 msg_chosen_file_too_large	Marandurenda reiporavova'ekue tuichave {mb} MB-gui
 msg_file_queued	Marandurenda oha'arõ
+msg_no_app_for_file	Ndaipóri app ko mba'e'okápe oipe'a kuaáva ko marandurenda.
 msg_downloading	Oñemboguejyhína
 msg_resent	Oñemondo jeýma
 msg_opened	Ojepe'áma
@@ -410,6 +410,9 @@ notify_on	Ghal Bol oikóhina — ikatu rehupyty marandu ha ñehenói
 
 # ——— First start ———
 first_start_note	Oñembosako'i hína pe aplicación. Kóva oñeikotevẽ oñemohenda térã oñembopyahu rire añoite.
+
+# ——— A newer version of the Linux package ———
+update_ready	Oĩma versión pyahu: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Pe ambue tapicha nonderendúi. Ejopy remoneĩ hag̃ua ñe'ẽjokoha.

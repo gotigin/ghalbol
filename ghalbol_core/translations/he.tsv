@@ -206,8 +206,7 @@ biometric_prompt_title	פתיחת Ghal Bol
 biometric_prompt_subtitle	אשרו בזיהוי ביומטרי
 biometric_use_password	שימוש בסיסמה
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	לא ניתן היה להשתמש במצלמה.
 err_video	לא ניתן היה לשלוח או להציג את הווידאו.
 err_sound	לא ניתן היה להקליט או להשמיע את הצליל.
@@ -282,6 +281,7 @@ msg_empty_picture	התמונה ריקה.
 msg_file_path_not_allowed	נתיב הקובץ הזה אינו מותר.
 msg_chosen_file_too_large	הקובץ שנבחר גדול מ‑{mb} MB
 msg_file_queued	הקובץ ממתין בתור
+msg_no_app_for_file	אין במכשיר הזה אפליקציה שיכולה לפתוח את הקובץ הזה.
 msg_downloading	מוריד
 msg_resent	נשלח מחדש
 msg_opened	נפתח
@@ -410,6 +410,9 @@ notify_on	Ghal Bol פועל — אפשר לקבל הודעות ושיחות
 
 # ——— First start ———
 first_start_note	האפליקציה מתכוננת. זה נדרש רק אחרי התקנה או עדכון.
+
+# ——— A newer version of the Linux package ———
+update_ready	גרסה חדשה מוכנה: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	הצד השני לא שומע אותך. יש להקיש כדי לאפשר את המיקרופון.

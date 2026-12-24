@@ -206,8 +206,7 @@ biometric_prompt_title	Ghal Bol अनलॉक करें
 biometric_prompt_subtitle	बायोमेट्रिक से पुष्टि करें
 biometric_use_password	पासवर्ड इस्तेमाल करें
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	कैमरा इस्तेमाल नहीं हो सका।
 err_video	वीडियो भेजा या दिखाया नहीं जा सका।
 err_sound	आवाज़ रिकॉर्ड या चलाई नहीं जा सकी।
@@ -282,6 +281,7 @@ msg_empty_picture	तस्वीर खाली है।
 msg_file_path_not_allowed	उस फ़ाइल पाथ की अनुमति नहीं है।
 msg_chosen_file_too_large	चुनी गई फ़ाइल {mb} MB से बड़ी है
 msg_file_queued	फ़ाइल कतार में है
+msg_no_app_for_file	इस डिवाइस पर इस फ़ाइल को खोलने वाला कोई ऐप नहीं है।
 msg_downloading	डाउनलोड हो रहा है
 msg_resent	फिर भेजा गया
 msg_opened	खोला गया
@@ -410,6 +410,9 @@ notify_on	Ghal Bol चालू है — आपको संदेश और �
 
 # ——— First start ———
 first_start_note	ऐप तैयार हो रहा है। यह केवल इंस्टॉल या अपडेट के बाद ज़रूरी होता है।
+
+# ——— A newer version of the Linux package ———
+update_ready	नया संस्करण तैयार है: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दूसरा व्यक्ति आपको नहीं सुन सकता। माइक्रोफ़ोन की अनुमति देने के लिए टैप करें।

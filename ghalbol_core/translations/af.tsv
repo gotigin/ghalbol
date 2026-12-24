@@ -206,8 +206,7 @@ biometric_prompt_title	Ontsluit Ghal Bol
 biometric_prompt_subtitle	Bevestig met biometrie
 biometric_use_password	Gebruik wagwoord
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Die kamera kon nie gebruik word nie.
 err_video	Video kon nie gestuur of gewys word nie.
 err_sound	Klank kon nie opgeneem of gespeel word nie.
@@ -282,6 +281,7 @@ msg_empty_picture	Die prent is leeg.
 msg_file_path_not_allowed	Daardie lêerpad word nie toegelaat nie.
 msg_chosen_file_too_large	Die gekose lêer is groter as {mb} MB
 msg_file_queued	Lêer in tou
+msg_no_app_for_file	Geen app op hierdie toestel kan hierdie lêer oopmaak nie.
 msg_downloading	Laai tans af
 msg_resent	Weer gestuur
 msg_opened	Oopgemaak
@@ -410,6 +410,9 @@ notify_on	Ghal Bol is aan — jy kan boodskappe en oproepe ontvang
 
 # ——— First start ———
 first_start_note	Die app word gereed gemaak. Dit is net nodig ná installering of 'n opdatering.
+
+# ——— A newer version of the Linux package ———
+update_ready	'n Nuwe weergawe is gereed: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Die ander persoon kan jou nie hoor nie. Tik om die mikrofoon toe te laat.
