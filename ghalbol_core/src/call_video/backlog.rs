@@ -42,6 +42,12 @@ impl PathTime {
         }
     }
 
+    /// How long the oldest question has waited for its answer.
+    pub fn unanswered(&self, now: Instant) -> Duration {
+        let t = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        t.asked.front().map_or(Duration::ZERO, |at| now.saturating_duration_since(*at))
+    }
+
     /// The best time so far, and how much longer it takes now.
     fn best_and_queue(&self, now: Instant) -> Option<(Duration, Duration)> {
         let t = self.0.lock().unwrap_or_else(|e| e.into_inner());
