@@ -1900,6 +1900,7 @@ dependencies = [
  "jni 0.22.4",
  "mdns-sd",
  "ndk-context",
+ "neteq",
  "nokhwa",
  "notify-rust",
  "openh264",
@@ -1910,6 +1911,7 @@ dependencies = [
  "rcgen",
  "reqwest",
  "rqrr",
+ "rtrb",
  "rustls",
  "rustls-platform-verifier",
  "secp256k1",
@@ -3373,6 +3375,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "neteq"
+version = "1.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ad466397939162761da9c525e3805dd65017d8d560e2992ca23adaf441c64d30"
+dependencies = [
+ "log",
+ "serde",
+ "thiserror 1.0.69",
+ "web-time",
+]
+
+[[package]]
 name = "nokhwa"
 version = "0.10.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4311,6 +4325,12 @@ dependencies = [
  "hashbrown 0.16.1 (registry+https://github.com/rust-lang/crates.io-index)",
  "thiserror 2.0.18 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
+
+[[package]]
+name = "rtrb"
+version = "0.3.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "342e1478a6e1c839e7405033eabfdc954d4d5dabd39f34e83420a43a95acfb04"
 
 [[package]]
 name = "rusqlite"

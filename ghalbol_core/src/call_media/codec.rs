@@ -16,9 +16,9 @@ pub trait AudioCodec: Send {
     /// Encode exactly [`FRAME_SAMPLES`] i16 samples into a codec payload.
     fn encode(&mut self, pcm: &[i16]) -> Result<Vec<u8>, String>;
 
-    /// Decode one frame into `out` (cleared first). `payload == None` means the
-    /// packet was lost → conceal (PLC); the codec must still emit one frame.
-    fn decode(&mut self, payload: Option<&[u8]>, out: &mut Vec<i16>) -> Result<(), String>;
+    /// Decode one frame into `out` (cleared first). Lost frames never get here: the receive
+    /// buffer conceals them (`jitter.rs`).
+    fn decode(&mut self, payload: &[u8], out: &mut Vec<i16>) -> Result<(), String>;
 }
 
 /// Max Opus packet size we emit per 20 ms frame (generous upper bound).
@@ -66,12 +66,12 @@ impl AudioCodec for OpusEncoderCodec {
         Ok(self.buf[..n].to_vec())
     }
 
-    fn decode(&mut self, _payload: Option<&[u8]>, _out: &mut Vec<i16>) -> Result<(), String> {
+    fn decode(&mut self, _payload: &[u8], _out: &mut Vec<i16>) -> Result<(), String> {
         Err("opus encoder cannot decode".to_string())
     }
 }
 
-/// Opus decoder (with PLC on packet loss) — production RX codec.
+/// Opus decoder — production RX codec.
 pub struct OpusDecoderCodec {
     dec: audiopus::coder::Decoder,
 }
@@ -90,27 +90,19 @@ impl AudioCodec for OpusDecoderCodec {
         Err("opus decoder cannot encode".to_string())
     }
 
-    fn decode(&mut self, payload: Option<&[u8]>, out: &mut Vec<i16>) -> Result<(), String> {
+    fn decode(&mut self, payload: &[u8], out: &mut Vec<i16>) -> Result<(), String> {
         out.clear();
         out.resize(FRAME_SAMPLES, 0);
-        let n = match payload {
-            // PLC: None signals a lost packet to Opus's concealment.
-            None => self
-                .dec
-                .decode(None::<&[u8]>, &mut out[..], false)
-                .map_err(|e| format!("opus plc: {e}"))?,
-            Some(p) => {
-                if p.len() > OPUS_MAX_PACKET {
-                    return Err(format!(
-                        "opus packet {} bytes exceeds cap {OPUS_MAX_PACKET}",
-                        p.len()
-                    ));
-                }
-                self.dec
-                    .decode(Some(p), &mut out[..], false)
-                    .map_err(|e| format!("opus decode: {e}"))?
-            }
-        };
+        if payload.len() > OPUS_MAX_PACKET {
+            return Err(format!(
+                "opus packet {} bytes exceeds cap {OPUS_MAX_PACKET}",
+                payload.len()
+            ));
+        }
+        let n = self
+            .dec
+            .decode(Some(payload), &mut out[..], false)
+            .map_err(|e| format!("opus decode: {e}"))?;
         out.truncate(n);
         Ok(())
     }
@@ -134,7 +126,7 @@ mod tests {
         let mut dec = OpusDecoderCodec::new().expect("decoder");
         let mut out = Vec::new();
         let huge = vec![0u8; OPUS_MAX_PACKET + 1];
-        let err = dec.decode(Some(&huge), &mut out).unwrap_err();
+        let err = dec.decode(&huge, &mut out).unwrap_err();
         assert!(err.contains("exceeds cap"), "{err}");
     }
 
@@ -148,7 +140,7 @@ mod tests {
         let mut out = Vec::new();
         let start = Instant::now();
         for _ in 0..2000 {
-            codec.decode(Some(&payload), &mut out).unwrap();
+            codec.decode(&payload, &mut out).unwrap();
         }
         assert!(
             start.elapsed().as_millis() < 500,
@@ -158,7 +150,7 @@ mod tests {
     }
 }
 
-/// Lossless i16-LE passthrough; concealment = silence. Test-only reference codec.
+/// Lossless i16-LE passthrough. Test-only reference codec.
 #[cfg(test)]
 #[derive(Default)]
 pub struct NullCodec;
@@ -179,23 +171,17 @@ impl AudioCodec for NullCodec {
         Ok(out)
     }
 
-    fn decode(&mut self, payload: Option<&[u8]>, out: &mut Vec<i16>) -> Result<(), String> {
+    fn decode(&mut self, payload: &[u8], out: &mut Vec<i16>) -> Result<(), String> {
         out.clear();
-        match payload {
-            None => out.resize(FRAME_SAMPLES, 0),
-            Some(b) => {
-                if b.len() != FRAME_SAMPLES * 2 {
-                    return Err(format!(
-                        "null payload {} bytes, want {}",
-                        b.len(),
-                        FRAME_SAMPLES * 2
-                    ));
-                }
-                out.reserve(FRAME_SAMPLES);
-                for ch in b.chunks_exact(2) {
-                    out.push(i16::from_le_bytes([ch[0], ch[1]]));
-                }
-            }
+        if payload.len() != FRAME_SAMPLES * 2 {
+            return Err(format!(
+                "null payload {} bytes, want {}",
+                payload.len(),
+                FRAME_SAMPLES * 2
+            ));
+        }
+        for ch in payload.chunks_exact(2) {
+            out.push(i16::from_le_bytes([ch[0], ch[1]]));
         }
         Ok(())
     }

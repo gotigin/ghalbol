@@ -68,13 +68,12 @@ TX:  mic frame ─▶ APM (echo-cancel using the speaker/render reference,
                   ─▶ seal (identity media key) ─▶ packet{seq,ts,payload}
                   ─▶ transport.send (unreliable-preferred)
 
-RX:  transport.recv ─▶ unseal ─▶ jitter buffer (reorder, ~100–160 ms,
-                       drop stale, Opus PLC on gaps) ─▶ Opus decode
-                  ─▶ playback ring buffer ─▶ speaker
+RX:  transport.recv ─▶ unseal ─▶ NetEq (reorder, Opus decode, conceal gaps,
+                       delay follows the network) ─▶ playback queue ─▶ speaker
 ```
 
 Defaults to validate, then tune: 48 kHz mono; 20 ms frames; Opus 16–40 kbps VBR
-with **in-band FEC** + **DTX**; jitter buffer 8 slots (160 ms) adaptive; AEC3
+with **in-band FEC** + **DTX**; receive delay adapts (`neteq` crate, a Rust port of WebRTC NetEq); AEC3
 analysis fed the render (playback) stream as the echo reference.
 
 **Crates (proven 1:1-P2P-over-QUIC references, June 2026): `voicemcu`, `proscenium`, `aura`, `occupyashanti/echo`.** All four run **Opus over a direct QUIC connection** (datagrams or length-prefixed streams) with a small jitter buffer + Opus PLC — i.e. exactly this engine's shape. The Ghal Bol voice engine was built from this pattern (`audiopus` + `cpal` + `ringbuf` + in-house jitter + per-frame AES-GCM).
@@ -212,11 +211,11 @@ new platform code and the main quality risk (echo on speakerphone, threading).
 
 | Phase | State |
 |-------|-------|
-| **P0 engine core** | **Done.** `ghalbol_core/src/call_media/` — `MediaFrame`, `MediaCrypto` (AES-256-GCM, per-direction nonce), `JitterBuffer` (reorder + PLC), `AudioCodec` trait + `NullCodec`. 7 unit tests. |
-| **P1 Opus** | **Done.** `OpusEncoderCodec`/`OpusDecoderCodec` (audiopus, Voip + in-band FEC, PLC). `MediaEngine::new_opus`. Opus round-trip test. Builds vendored libopus (needs `cmake`). |
+| **P0 engine core** | **Done.** `ghalbol_core/src/call_media/` — `MediaFrame`, `MediaCrypto` (AES-256-GCM, per-direction nonce), `VoiceReceiver` in `jitter.rs` (reorder, conceal, and a delay that shrinks again after a network pause, on the `neteq` crate), `AudioCodec` trait + `NullCodec`. |
+| **P1 Opus** | **Done.** `OpusEncoderCodec`/`OpusDecoderCodec` (audiopus, Voip + in-band FEC). `MediaEngine::new_opus`. Opus round-trip test. Builds vendored libopus (needs `cmake`). |
 | **P2 transport** | **Done.** `/ghalbol/call/1.0.0` substream in `connect/`: a second `control.accept(...)` loop + per-call TX `open_stream`. **Two streams per call** (each side opens its TX, accepts its RX) to avoid glare; first frame is a `{"call_id"}` header, then length-prefixed sealed packets. Registry `SessionState::call_media` maps `call_id → {peer_id, controls, wire_in_tx}`; inbound RX is peer-verified. `OutboundCmd::CallMediaStart/Stop/SetMicMuted` (priority 0). Stopped on node shutdown. |
 | **P3 host controls** | **Done.** `host::start_voice_call`, `accept_incoming_call`, `set_mic_muted`, `set_speaker`, `end_call`. Stats are `native_log` `call_media` lines (`sent=/recv=` every 3 s). |
-| **P4 desktop audio** | **Done.** `cpal` capture/playback on a dedicated audio thread (cpal `Stream` is `!Send`); down-mix to mono + linear resample to/from 48 kHz. Speaker audio is fed to Sonora AEC3 before the microphone frame is encoded. |
+| **P4 desktop audio** | **Done.** `cpal` capture/playback on a dedicated audio thread (cpal `Stream` is `!Send`); down-mix to mono + linear resample to/from 48 kHz. The speaker asks the session for each frame (`playout_want`), so its clock sets the pace and only as much sound waits as the device needs (`PlayoutPacer`). Speaker audio is fed to Sonora AEC3 before the microphone frame is encoded. |
 | **P5 Makepad** | **Done.** The call screen calls `host::start_voice_call`, `accept_incoming_call`, `set_mic_muted`, `set_speaker`, and `end_call`. |
 | **P6 Android** | **Done.** `host::install_android_context` gives cpal the Java VM and activity. Sonora AEC3 runs on each microphone frame. The camera is NDK Camera2 in this process. Build with `./scripts/build_android_app.sh`. |
 

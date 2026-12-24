@@ -181,6 +181,7 @@ impl AudioBackend for SilenceAudioBackend {
                 }
             }
         });
+        let playout_want = super::session::frame_clock(Arc::clone(&self.stop));
         let stop_play = Arc::clone(&self.stop);
         tokio::spawn(async move {
             loop {
@@ -197,6 +198,7 @@ impl AudioBackend for SilenceAudioBackend {
         Ok(AudioStreams {
             capture_rx,
             playout_tx,
+            playout_want,
         })
     }
 
@@ -221,15 +223,57 @@ pub use cpal_backend::CpalAudioBackend;
 ))]
 mod cpal_backend {
     use super::*;
-    use std::collections::VecDeque;
-    use std::sync::Mutex;
+    use std::sync::atomic::AtomicUsize;
 
     use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
     use cpal::{FromSample, Sample};
 
-    /// Cap the playout backlog at ~0.5 s so a stalled callback cannot grow memory.
-    fn playout_cap(rate: u32, channels: u16) -> usize {
-        (rate as usize * channels as usize) / 2
+    /// Frames asked for but not delivered yet, at most.
+    const MAX_REQUESTED: usize = 8;
+
+    /// What the speaker callback reports to the audio thread.
+    #[derive(Default)]
+    struct SpeakerState {
+        /// Most samples (per channel) one callback asked for.
+        largest_read: AtomicUsize,
+        /// Callbacks that found too little sound waiting.
+        underruns: AtomicUsize,
+    }
+
+    /// Decides when to ask for the next frame, so that little sound waits for the speaker but it
+    /// never runs dry. Works in samples at the device rate.
+    pub(super) struct PlayoutPacer {
+        frame: usize,
+        reserve: usize,
+        max_reserve: usize,
+        underruns_seen: usize,
+    }
+
+    impl PlayoutPacer {
+        pub(super) fn new(rate: u32) -> Self {
+            let frame = rate as usize * super::super::FRAME_MS as usize / 1000;
+            Self {
+                frame,
+                reserve: frame / 2,
+                max_reserve: frame * 4,
+                underruns_seen: 0,
+            }
+        }
+
+        /// Ask for one more frame? `waiting` counts sound that waits or is already asked for.
+        pub(super) fn wants_frame(
+            &mut self,
+            waiting: usize,
+            largest_read: usize,
+            underruns: usize,
+        ) -> bool {
+            if underruns != self.underruns_seen {
+                self.underruns_seen = underruns;
+                // This device or a busy moment needs more in hand.
+                self.reserve = (self.reserve + self.frame / 2).min(self.max_reserve);
+            }
+            waiting < largest_read + self.reserve
+        }
     }
 
     pub struct CpalAudioBackend {
@@ -255,7 +299,8 @@ mod cpal_backend {
     impl AudioBackend for CpalAudioBackend {
         fn start(&mut self) -> Result<AudioStreams, String> {
             let (cap_tx, capture_rx) = mpsc::channel::<Vec<i16>>(64);
-            let (playout_tx, playout_rx) = mpsc::channel::<Vec<i16>>(256);
+            let (playout_tx, playout_rx) = mpsc::channel::<Vec<i16>>(MAX_REQUESTED);
+            let (want_tx, playout_want) = mpsc::channel::<()>(MAX_REQUESTED);
             let stop = Arc::clone(&self.stop);
             let stop_thread = Arc::clone(&stop);
 
@@ -265,7 +310,7 @@ mod cpal_backend {
             let thread = std::thread::Builder::new()
                 .name("ghalbol-audio".into())
                 .spawn(move || {
-                    audio_thread_main(stop_thread, cap_tx, playout_rx, ready_tx);
+                    audio_thread_main(stop_thread, cap_tx, playout_rx, want_tx, ready_tx);
                 })
                 .map_err(|e| format!("spawn audio thread: {e}"))?;
 
@@ -275,6 +320,7 @@ mod cpal_backend {
                     Ok(AudioStreams {
                         capture_rx,
                         playout_tx,
+                        playout_want,
                     })
                 }
                 Ok(Err(e)) => {
@@ -308,6 +354,7 @@ mod cpal_backend {
         stop: Arc<AtomicBool>,
         cap_tx: mpsc::Sender<Vec<i16>>,
         mut playout_rx: mpsc::Receiver<Vec<i16>>,
+        want_tx: mpsc::Sender<()>,
         ready_tx: std::sync::mpsc::Sender<Result<(), String>>,
     ) {
         let host = cpal::default_host();
@@ -334,17 +381,23 @@ mod cpal_backend {
         let out_fmt = out_supported.sample_format();
         let out_cfg: cpal::StreamConfig = out_supported.config();
 
-        let playout_buf: Arc<Mutex<VecDeque<f32>>> = Arc::new(Mutex::new(VecDeque::new()));
-        let cap = playout_cap(out_rate, out_channels);
+        // Mono, 1 s. The speaker callback must never wait, so the queue has no lock.
+        let (mut speaker, speaker_rx) = rtrb::RingBuffer::<f32>::new(out_rate as usize);
+        let state = Arc::new(SpeakerState::default());
 
-        let out_stream =
-            match build_output_stream(&out_dev, &out_cfg, out_fmt, Arc::clone(&playout_buf)) {
-                Ok(s) => s,
-                Err(e) => {
-                    let _ = ready_tx.send(Err(e));
-                    return;
-                }
-            };
+        let out_stream = match build_output_stream(
+            &out_dev,
+            &out_cfg,
+            out_fmt,
+            speaker_rx,
+            Arc::clone(&state),
+        ) {
+            Ok(s) => s,
+            Err(e) => {
+                let _ = ready_tx.send(Err(e));
+                return;
+            }
+        };
 
         // ---- Input (mic) — optional; a call still works one-way if absent ----
         let in_stream = match &in_dev {
@@ -398,28 +451,36 @@ mod cpal_backend {
         ));
         let _ = ready_tx.send(Ok(()));
 
-        // Bridge engine playout (mono 48 kHz) → device buffer (out_rate x channels).
+        // Bridge engine playout (mono 48 kHz) → device queue (mono, out_rate).
+        let mut pacer = PlayoutPacer::new(out_rate);
+        let mut requested = 0usize;
         let mut resampler = LinearResampler::new(ENGINE_RATE, out_rate);
         let mut mono_out: Vec<f32> = Vec::with_capacity(2048);
         while !stop.load(Ordering::Relaxed) {
             match playout_rx.try_recv() {
                 Ok(frame) => {
+                    requested = requested.saturating_sub(1);
                     let fin: Vec<f32> = frame.iter().map(|&s| s as f32 / i16::MAX as f32).collect();
                     mono_out.clear();
                     resampler.process(&fin, &mut mono_out);
-                    if let Ok(mut q) = playout_buf.lock() {
-                        for &m in &mono_out {
-                            for _ in 0..out_channels {
-                                q.push_back(m);
-                            }
-                        }
-                        while q.len() > cap {
-                            q.pop_front();
+                    for &m in &mono_out {
+                        if speaker.push(m).is_err() {
+                            break;
                         }
                     }
                 }
                 Err(mpsc::error::TryRecvError::Empty) => {
-                    std::thread::sleep(Duration::from_millis(2));
+                    let queued = speaker.buffer().capacity() - speaker.slots();
+                    let waiting = queued + requested * pacer.frame;
+                    let largest_read = state.largest_read.load(Ordering::Relaxed);
+                    let underruns = state.underruns.load(Ordering::Relaxed);
+                    if pacer.wants_frame(waiting, largest_read, underruns)
+                        && want_tx.try_send(()).is_ok()
+                    {
+                        requested += 1;
+                    } else {
+                        std::thread::sleep(Duration::from_millis(2));
+                    }
                 }
                 Err(mpsc::error::TryRecvError::Disconnected) => break,
             }
@@ -434,12 +495,13 @@ mod cpal_backend {
         dev: &cpal::Device,
         cfg: &cpal::StreamConfig,
         fmt: cpal::SampleFormat,
-        buf: Arc<Mutex<VecDeque<f32>>>,
+        speaker: rtrb::Consumer<f32>,
+        state: Arc<SpeakerState>,
     ) -> Result<cpal::Stream, String> {
         match fmt {
-            cpal::SampleFormat::F32 => build_output_typed::<f32>(dev, cfg, buf),
-            cpal::SampleFormat::I16 => build_output_typed::<i16>(dev, cfg, buf),
-            cpal::SampleFormat::U16 => build_output_typed::<u16>(dev, cfg, buf),
+            cpal::SampleFormat::F32 => build_output_typed::<f32>(dev, cfg, speaker, state),
+            cpal::SampleFormat::I16 => build_output_typed::<i16>(dev, cfg, speaker, state),
+            cpal::SampleFormat::U16 => build_output_typed::<u16>(dev, cfg, speaker, state),
             other => Err(format!("unsupported output format {other:?}")),
         }
     }
@@ -447,24 +509,29 @@ mod cpal_backend {
     fn build_output_typed<T>(
         dev: &cpal::Device,
         cfg: &cpal::StreamConfig,
-        buf: Arc<Mutex<VecDeque<f32>>>,
+        mut speaker: rtrb::Consumer<f32>,
+        state: Arc<SpeakerState>,
     ) -> Result<cpal::Stream, String>
     where
         T: cpal::SizedSample + FromSample<f32>,
     {
         let err_fn = |e| super::log_audio_warn(format!("output stream error: {e}"));
+        let channels = cfg.channels.max(1) as usize;
+        let mut started = false;
+        let mut last = 0.0f32;
         dev.build_output_stream(
             cfg,
             move |data: &mut [T], _: &cpal::OutputCallbackInfo| {
-                if let Ok(mut q) = buf.try_lock() {
-                    for slot in data.iter_mut() {
-                        let v = q.pop_front().unwrap_or(0.0);
-                        *slot = T::from_sample(v);
-                    }
-                } else {
-                    for slot in data.iter_mut() {
-                        *slot = T::from_sample(0.0f32);
-                    }
+                let frames = data.len() / channels;
+                state.largest_read.fetch_max(frames, Ordering::Relaxed);
+                started |= !speaker.is_empty();
+                if started && speaker.slots() < frames {
+                    state.underruns.fetch_add(1, Ordering::Relaxed);
+                }
+                for frame in data.chunks_mut(channels) {
+                    // Fade out instead of stopping short, which would click.
+                    last = speaker.pop().unwrap_or(last * 0.98);
+                    frame.fill(T::from_sample(last));
                 }
             },
             err_fn,
@@ -603,6 +670,48 @@ mod tests {
             (heard - freq).abs() < 2.0,
             "downsampled {freq} Hz heard as {heard} Hz"
         );
+    }
+
+    /// Plays for `ms` milliseconds; every `answer_ms` the session delivers what was asked for.
+    /// Returns the sound left waiting and the underruns of the second half.
+    fn run_pacer(rate: u32, read: usize, answer_ms: usize, ms: usize) -> (usize, usize) {
+        let mut pacer = cpal_backend::PlayoutPacer::new(rate);
+        let frame = rate as usize / 50;
+        let (mut queued, mut requested, mut played) = (0usize, 0usize, 0usize);
+        let (mut underruns, mut early) = (0, 0);
+        for t in 0..ms {
+            if t % answer_ms == 0 {
+                queued += requested * frame;
+                requested = 0;
+            }
+            while played + read <= t * rate as usize / 1000 {
+                played += read;
+                underruns += usize::from(queued < read);
+                queued = queued.saturating_sub(read);
+            }
+            while pacer.wants_frame(queued + requested * frame, read, underruns) {
+                requested += 1;
+            }
+            if t == ms / 2 {
+                early = underruns;
+            }
+        }
+        (queued, underruns - early)
+    }
+
+    #[test]
+    fn playout_settles_without_gaps_on_different_devices() {
+        for (rate, read) in [(48_000, 96), (48_000, 960), (44_100, 1_024), (16_000, 640)] {
+            for answer_ms in [1, 5, 15] {
+                let (waiting, gaps) = run_pacer(rate, read, answer_ms, 60_000);
+                assert_eq!(gaps, 0, "rate {rate} read {read} answer {answer_ms}");
+                let limit = read + rate as usize * 80 / 1000;
+                assert!(
+                    waiting <= limit,
+                    "{waiting} waiting, rate {rate} read {read}"
+                );
+            }
+        }
     }
 
     #[tokio::test]
