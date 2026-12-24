@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Ko ára
 day_yesterday	Kuehe
+
+# ——— Options for a message ———
+reply	Embohovái
+copy	Embohasa
+pin	Emopyta yvate
+unpin	Eipe'a yvategui
+delete_for_me	Embogue chéve g̃uarã
+delete_for_everyone	Embogue opavavépe g̃uarã
+msg_preview_deleted	Ko marandu oñembogue
+saved_not_encrypted	Pe kópia oñeñongatúva noñembokodigói.

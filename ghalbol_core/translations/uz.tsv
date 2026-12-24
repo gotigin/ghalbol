@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Bugun
 day_yesterday	Kecha
+
+# ——— Options for a message ———
+reply	Javob berish
+copy	Nusxalash
+pin	Qadash
+unpin	Qadashni bekor qilish
+delete_for_me	Menda oʻchirish
+delete_for_everyone	Hammada oʻchirish
+msg_preview_deleted	Bu xabar oʻchirildi
+saved_not_encrypted	Saqlangan nusxa shifrlanmagan.

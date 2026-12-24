@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · रद्द
 msg_call_duration	{kind} · {time}
 day_today	आयज
 day_yesterday	काल
+
+# ——— Options for a message ———
+reply	जाप दियात
+copy	कॉपी करात
+pin	पिन करात
+unpin	पिन काडात
+delete_for_me	म्हजे खातीर काडून उडयात
+delete_for_everyone	सगळ्यां खातीर काडून उडयात
+msg_preview_deleted	हो संदेश काडून उडयला
+saved_not_encrypted	सांबाळिल्ली कॉपी एन्क्रिप्ट ना.

@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · annullata
 msg_call_duration	{kind} · {time}
 day_today	Oggi
 day_yesterday	Ieri
+
+# ——— Options for a message ———
+reply	Rispondi
+copy	Copia
+pin	Fissa
+unpin	Non fissare più
+delete_for_me	Elimina per me
+delete_for_everyone	Elimina per tutti
+msg_preview_deleted	Questo messaggio è stato eliminato
+saved_not_encrypted	La copia salvata non è crittografata.

@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	ថ្ងៃនេះ
 day_yesterday	ម្សិលមិញ
+
+# ——— Options for a message ———
+reply	ឆ្លើយតប
+copy	ចម្លង
+pin	ខ្ទាស់
+unpin	ដកខ្ទាស់
+delete_for_me	លុប​សម្រាប់​ខ្ញុំ
+delete_for_everyone	លុប​សម្រាប់​ទាំងអស់​គ្នា
+msg_preview_deleted	សារ​នេះ​ត្រូវ​បាន​លុប
+saved_not_encrypted	ច្បាប់​ចម្លង​ដែល​បាន​រក្សា​ទុក​មិន​បាន​អ៊ិនគ្រីប​ទេ។

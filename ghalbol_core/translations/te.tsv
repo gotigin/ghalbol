@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · రద్దయింది
 msg_call_duration	{kind} · {time}
 day_today	ఈరోజు
 day_yesterday	నిన్న
+
+# ——— Options for a message ———
+reply	జవాబివ్వు
+copy	కాపీ
+pin	పిన్ చేయి
+unpin	పిన్ తీసివేయి
+delete_for_me	నాకు తొలగించు
+delete_for_everyone	అందరికీ తొలగించు
+msg_preview_deleted	ఈ సందేశం తొలగించబడింది
+saved_not_encrypted	సేవ్ చేసిన కాపీ ఎన్‌క్రిప్ట్ కాలేదు.

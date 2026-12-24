@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	I dag
 day_yesterday	I går
+
+# ——— Options for a message ———
+reply	Svara
+copy	Kopiera
+pin	Fäst
+unpin	Lossa
+delete_for_me	Radera för mig
+delete_for_everyone	Radera för alla
+msg_preview_deleted	Det här meddelandet raderades
+saved_not_encrypted	Den sparade kopian är inte krypterad.

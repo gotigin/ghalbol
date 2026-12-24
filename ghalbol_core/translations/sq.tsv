@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Sot
 day_yesterday	Dje
+
+# ——— Options for a message ———
+reply	Përgjigju
+copy	Kopjo
+pin	Fikso
+unpin	Hiq fiksimin
+delete_for_me	Fshi për mua
+delete_for_everyone	Fshi për të gjithë
+msg_preview_deleted	Ky mesazh u fshi
+saved_not_encrypted	Kopja e ruajtur nuk është e enkriptuar.

@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Бүгін
 day_yesterday	Кеше
+
+# ——— Options for a message ———
+reply	Жауап беру
+copy	Көшіру
+pin	Бекіту
+unpin	Бекітуді алу
+delete_for_me	Менде жою
+delete_for_everyone	Барлығында жою
+msg_preview_deleted	Бұл хабар жойылды
+saved_not_encrypted	Сақталған көшірме шифрланбаған.

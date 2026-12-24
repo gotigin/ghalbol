@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Ma
 day_yesterday	Tegnap
+
+# ——— Options for a message ———
+reply	Válasz
+copy	Másolás
+pin	Kitűzés
+unpin	Kitűzés megszüntetése
+delete_for_me	Törlés nálam
+delete_for_everyone	Törlés mindenkinél
+msg_preview_deleted	Ezt az üzenetet törölték
+saved_not_encrypted	A mentett másolat nincs titkosítva.

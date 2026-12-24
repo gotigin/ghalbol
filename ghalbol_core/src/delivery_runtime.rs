@@ -8,6 +8,7 @@ use std::time::Duration;
 
 use serde_json::{Value, json};
 
+use crate::chat_about::About;
 use crate::contacts_v1::{is_valid_public_key_hex, record_thread_message_preview};
 use crate::delivery_client::{
     DeliverySession, blocking_upload_attachment, blocking_upload_text, blocking_upload_voice,
@@ -352,6 +353,7 @@ async fn handle_push_frame(
                     message_id,
                     sender_wire,
                     text,
+                    about,
                 }) => {
                     let now = now_ms();
                     let created = envelope
@@ -362,6 +364,7 @@ async fn handle_push_frame(
                         "",
                         &message_id,
                         &text,
+                        about.as_ref(),
                         &sender_wire,
                         created,
                         now,
@@ -824,7 +827,13 @@ fn existing_outbound_created_at_ms(ns: &str, conv_key: &str, message_id: &str) -
         .and_then(|row| row.created_at_ms)
 }
 
-fn append_outbound_transcript(ns: &str, recipient_wire: &str, message_id: &str, text: &str) {
+pub(crate) fn append_outbound_transcript(
+    ns: &str,
+    recipient_wire: &str,
+    message_id: &str,
+    text: &str,
+    about: Option<&About>,
+) {
     let conv_key = recipient_wire.trim().to_string();
     if !is_valid_public_key_hex(&conv_key) {
         return;
@@ -844,6 +853,7 @@ fn append_outbound_transcript(ns: &str, recipient_wire: &str, message_id: &str, 
         received_at_ms: None,
         read_ack_sent: false,
         played_ack_sent: false,
+        about: about.cloned(),
         msg_kind: "text".to_string(),
         duration_ms: None,
         audio_path: None,
@@ -853,7 +863,9 @@ fn append_outbound_transcript(ns: &str, recipient_wire: &str, message_id: &str, 
         local_path: None,
     };
     let _ = append_if_new(ns, &conv_key, line);
-    let _ = record_thread_message_preview(ns, &conv_key, text, false, Some(now));
+    if crate::chat_about::is_message(about) {
+        let _ = record_thread_message_preview(ns, &conv_key, text, false, Some(now));
+    }
 }
 
 fn append_outbound_voice_transcript(
@@ -891,6 +903,7 @@ fn append_outbound_voice_transcript(
         received_at_ms: None,
         read_ack_sent: false,
         played_ack_sent: false,
+        about: None,
         msg_kind: "voice".to_string(),
         duration_ms: Some(duration_ms),
         audio_path: audio_path.clone(),
@@ -1017,7 +1030,12 @@ fn apply_delivery_upload_ok(recipient: &str, message_id: &str, resp: &Value) {
     native_log::info("delivery", format!("upload ok message_id={message_id}"));
 }
 
-fn spawn_delivery_upload(recipient: String, text: String, message_id: String) {
+fn spawn_delivery_upload(
+    recipient: String,
+    text: String,
+    about: Option<About>,
+    message_id: String,
+) {
     let Some(url) = delivery_url() else {
         return;
     };
@@ -1030,7 +1048,7 @@ fn spawn_delivery_upload(recipient: String, text: String, message_id: String) {
         .name("delivery_upload".into())
         .spawn(move || {
             let _guard = OutboxUploadGuard::new(&mid);
-            let result = blocking_upload_text(&url, &recipient, &text, &mid, None);
+            let result = blocking_upload_text(&url, &recipient, &text, about, &mid, None);
             match result {
                 Ok(resp) => apply_delivery_upload_ok(&recipient, &mid, &resp),
                 Err(e) => {
@@ -1277,7 +1295,7 @@ pub fn delivery_outbox_upkeep() {
                     }
                 }
                 "text" | "" => {
-                    due_text.push((pk.to_string(), mid.to_string(), row.text.clone()));
+                    due_text.push((pk.to_string(), mid.to_string(), row.text.clone(), row.about.clone()));
                 }
                 // call_event / availability_status / unknown — never re-upload as text.
                 other => {
@@ -1300,15 +1318,20 @@ pub fn delivery_outbox_upkeep() {
             spawned
         ),
     );
-    for (recipient, message_id, text) in due_text
+    for (recipient, message_id, text, about) in due_text
         .into_iter()
         .take(DELIVERY_OUTBOX_MAX_PER_TICK.saturating_sub(spawned))
     {
-        spawn_delivery_upload(recipient, text, message_id);
+        spawn_delivery_upload(recipient, text, about, message_id);
     }
 }
 
-pub fn delivery_send_text_dm(recipient: &str, text: &str, message_id: &str) -> Value {
+pub fn delivery_send_text_dm(
+    recipient: &str,
+    text: &str,
+    about: Option<&About>,
+    message_id: &str,
+) -> Value {
     if delivery_url().is_none() {
         return json!({ "ok": false, "error": "GHALBOL_DELIVERY_URL not set" });
     }
@@ -1329,11 +1352,12 @@ pub fn delivery_send_text_dm(recipient: &str, text: &str, message_id: &str) -> V
         }
     }
     if let Some(ns) = active_app_namespace() {
-        append_outbound_transcript(&ns, recipient, message_id, text);
+        append_outbound_transcript(&ns, recipient, message_id, text, about);
     }
     spawn_delivery_upload(
         recipient.to_string(),
         text.to_string(),
+        about.cloned(),
         message_id.to_string(),
     );
     json!({

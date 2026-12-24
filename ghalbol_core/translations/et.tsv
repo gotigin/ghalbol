@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · tühistatud
 msg_call_duration	{kind} · {time}
 day_today	Täna
 day_yesterday	Eile
+
+# ——— Options for a message ———
+reply	Vasta
+copy	Kopeeri
+pin	Kinnita
+unpin	Vabasta
+delete_for_me	Kustuta minu jaoks
+delete_for_everyone	Kustuta kõigi jaoks
+msg_preview_deleted	See sõnum kustutati
+saved_not_encrypted	Salvestatud koopia ei ole krüptitud.

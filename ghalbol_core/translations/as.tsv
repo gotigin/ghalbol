@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · বাতিল
 msg_call_duration	{kind} · {time}
 day_today	আজি
 day_yesterday	কালি
+
+# ——— Options for a message ———
+reply	উত্তৰ দিয়ক
+copy	কপি কৰক
+pin	পিন কৰক
+unpin	আনপিন কৰক
+delete_for_me	মোৰ বাবে মচক
+delete_for_everyone	সকলোৰে বাবে মচক
+msg_preview_deleted	এই বাৰ্তাটো মচা হৈছে
+saved_not_encrypted	সংৰক্ষিত কপিটো এনক্ৰিপ্ট কৰা নহয়।

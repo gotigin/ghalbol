@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · ರದ್ದಾಗಿದೆ
 msg_call_duration	{kind} · {time}
 day_today	ಇಂದು
 day_yesterday	ನಿನ್ನೆ
+
+# ——— Options for a message ———
+reply	ಉತ್ತರಿಸಿ
+copy	ನಕಲಿಸಿ
+pin	ಪಿನ್ ಮಾಡಿ
+unpin	ಪಿನ್ ತೆಗೆಯಿರಿ
+delete_for_me	ನನಗಾಗಿ ಅಳಿಸಿ
+delete_for_everyone	ಎಲ್ಲರಿಗಾಗಿ ಅಳಿಸಿ
+msg_preview_deleted	ಈ ಸಂದೇಶವನ್ನು ಅಳಿಸಲಾಗಿದೆ
+saved_not_encrypted	ಉಳಿಸಿದ ಪ್ರತಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿಲ್ಲ.

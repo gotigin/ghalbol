@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	दिनै
 day_yesterday	मैया
+
+# ——— Options for a message ———
+reply	फिननाय हो
+copy	कपि खालाम
+pin	पिन खालाम
+unpin	पिन बोखार
+delete_for_me	आंनि थाखाय बोखार
+delete_for_everyone	गासैबोनि थाखाय बोखार
+msg_preview_deleted	बे खौराङा बोखारजाबाय
+saved_not_encrypted	थिना दोननाय कपिया एनक्रिप्ट नङा।

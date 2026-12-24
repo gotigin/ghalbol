@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · ರದ್ದ್ ಆಂಡ್
 msg_call_duration	{kind} · {time}
 day_today	ಇನಿ
 day_yesterday	ಕೋಡೆ
+
+# ——— Options for a message ———
+reply	ಉತ್ತರ ಕೊರ್ಲೆ
+copy	ಕಾಪಿ ಮಲ್ಪುಲೆ
+pin	ಪಿನ್ ಮಲ್ಪುಲೆ
+unpin	ಪಿನ್ ದೆಪ್ಪುಲೆ
+delete_for_me	ಎಂಕ್ ಡಿಲೀಟ್ ಮಲ್ಪುಲೆ
+delete_for_everyone	ಮಾತೆರೆಗ್ಲಾ ಡಿಲೀಟ್ ಮಲ್ಪುಲೆ
+msg_preview_deleted	ಈ ಸಂದೇಶ ಡಿಲೀಟ್ ಆತ್ಂಡ್
+saved_not_encrypted	ಒರಿಪಾಯಿನ ಕಾಪಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆತ್‌ಜಿ.

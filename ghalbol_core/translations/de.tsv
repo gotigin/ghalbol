@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · abgebrochen
 msg_call_duration	{kind} · {time}
 day_today	Heute
 day_yesterday	Gestern
+
+# ——— Options for a message ———
+reply	Antworten
+copy	Kopieren
+pin	Anheften
+unpin	Lösen
+delete_for_me	Für mich löschen
+delete_for_everyone	Für alle löschen
+msg_preview_deleted	Diese Nachricht wurde gelöscht
+saved_not_encrypted	Die gespeicherte Kopie ist nicht verschlüsselt.

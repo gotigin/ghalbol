@@ -11,6 +11,7 @@ use fs4::fs_std::FileExt;
 use serde_json::Value;
 use thiserror::Error;
 
+use crate::chat_about::{About, AboutKind, DELETED, HIDDEN, Quote, Shown, ShownLine, erase, shown};
 use crate::app_paths::{chat_transcript_v1_path, storage_config_for_namespace};
 use crate::local_store::{self, Document};
 use crate::contacts_v1::{find_by_peer_id, find_by_public_key, is_valid_public_key_hex};
@@ -119,7 +120,8 @@ pub fn thread_revision_for_keys(app_namespace: &str, conversation_keys: &[String
 #[derive(Clone, Debug)]
 pub struct TranscriptThreadView {
     pub revision: u64,
-    pub lines: Vec<StoredChatLine>,
+    pub lines: Vec<ShownLine>,
+    pub pinned: Option<(String, Quote)>,
     /// True when older lines exist before the returned window (paginated load only).
     pub has_more: bool,
 }
@@ -137,14 +139,15 @@ pub fn thread_view_limited(
     match_inbound_from_peer_id: Option<&str>,
     limit: Option<usize>,
 ) -> Result<TranscriptThreadView, TranscriptStoreError> {
-    let all = load_merged(app_namespace, conversation_keys, match_inbound_from_peer_id)?;
+    let Shown { lines: mut all, pinned } =
+        shown(load_merged(app_namespace, conversation_keys, match_inbound_from_peer_id)?);
     let revision = thread_revision_for_keys(app_namespace, conversation_keys);
     let (lines, has_more) = match limit {
         Some(n) => {
             let n = n.clamp(1, 500);
             if n < all.len() {
                 let start = all.len() - n;
-                (all[start..].to_vec(), true)
+                (all.split_off(start), true)
             } else {
                 (all, false)
             }
@@ -154,6 +157,7 @@ pub fn thread_view_limited(
     Ok(TranscriptThreadView {
         revision,
         lines,
+        pinned,
         has_more,
     })
 }
@@ -218,6 +222,8 @@ pub struct StoredChatLine {
     pub received_at_ms: Option<i64>,
     pub read_ack_sent: bool,
     pub played_ack_sent: bool,
+    /// The message this one answers, reacts to, pins or deletes.
+    pub about: Option<About>,
     /// `"text"` (default), `"voice"`, `"attachment_offer"`, …
     pub msg_kind: String,
     pub duration_ms: Option<u32>,
@@ -254,6 +260,9 @@ impl StoredChatLine {
         }
         if self.played_ack_sent {
             m["played_ack_sent"] = Value::Bool(true);
+        }
+        if let Some(about) = &self.about {
+            m["about"] = about.to_json();
         }
         let kind = self.msg_kind.trim();
         if !kind.is_empty() && kind != "text" {
@@ -338,6 +347,7 @@ impl StoredChatLine {
             received_at_ms: obj.get("received_at_ms").and_then(|v| v.as_i64()),
             read_ack_sent: obj.get("read_ack_sent").and_then(|v| v.as_bool()) == Some(true),
             played_ack_sent: obj.get("played_ack_sent").and_then(|v| v.as_bool()) == Some(true),
+            about: obj.get("about").and_then(About::from_json),
             msg_kind,
             duration_ms: obj
                 .get("duration_ms")
@@ -906,6 +916,104 @@ pub fn load_merged(
     )
 }
 
+/// What the outgoing text `message_id` is about, if anything.
+pub(crate) fn outgoing_about(app_namespace: &str, conversation_key: &str, message_id: &str) -> Option<About> {
+    load_merged(app_namespace, &[conversation_key.to_string()], None)
+        .ok()?
+        .into_iter()
+        .find(|row| row.outgoing && row.message_id.as_deref() == Some(message_id))?
+        .about
+}
+
+/// Remove the content of rows of these threads that `erase_as` names a kind for. Returns the
+/// files they held.
+fn erase_rows(
+    threads: &mut serde_json::Map<String, Value>,
+    keys: &[String],
+    erase_as: impl Fn(&StoredChatLine) -> Option<&'static str>,
+) -> Vec<String> {
+    let mut files = Vec::new();
+    for key in keys {
+        let Some(thread) = threads.get_mut(key).and_then(|v| v.as_array_mut()) else {
+            continue;
+        };
+        for item in thread {
+            let Some(line) = StoredChatLine::from_json(item) else {
+                continue;
+            };
+            if line.msg_kind == HIDDEN {
+                continue;
+            }
+            if let Some(kind) = erase_as(&line).filter(|k| *k != line.msg_kind) {
+                *item = erase(&line, kind).to_json();
+                files.extend(line.local_path.into_iter().chain(line.audio_path));
+            }
+        }
+    }
+    files
+}
+
+/// Apply every deletion to its message, whichever of the two arrived first. A deletion counts
+/// only for a message of the same sender.
+fn settle_deletions(
+    app_namespace: &str,
+    conversation_key: &str,
+    threads: &mut serde_json::Map<String, Value>,
+) -> Vec<String> {
+    let keys = expand_conversation_keys(app_namespace, &[conversation_key.to_string()]);
+    let gone: HashSet<(String, bool)> = keys
+        .iter()
+        .filter_map(|k| threads.get(k)?.as_array())
+        .flatten()
+        .filter(|item| item.get("about").is_some())
+        .filter_map(StoredChatLine::from_json)
+        .filter_map(|l| l.about.filter(|a| a.kind == AboutKind::Delete).map(|a| (a.id, l.outgoing)))
+        .collect();
+    if gone.is_empty() {
+        return Vec::new();
+    }
+    erase_rows(threads, &keys, |line| {
+        let id = line.message_id.clone()?;
+        gone.contains(&(id, line.outgoing)).then_some(DELETED)
+    })
+}
+
+/// Remove one message on this device only.
+pub(crate) fn hide_message(
+    app_namespace: &str,
+    conversation_key: &str,
+    message_id: &str,
+) -> Result<bool, TranscriptStoreError> {
+    let (guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
+    let mut all = read_root_unlocked(&path)?;
+    let Some(threads) = all.get_mut(app_namespace).and_then(|v| v.as_object_mut()) else {
+        return Ok(false);
+    };
+    let keys = expand_conversation_keys(app_namespace, &[conversation_key.to_string()]);
+    let found = std::cell::Cell::new(false);
+    let files = erase_rows(threads, &keys, |line| {
+        let hit = line.message_id.as_deref() == Some(message_id);
+        found.set(found.get() || hit);
+        hit.then_some(HIDDEN)
+    });
+    if found.get() {
+        write_root_unlocked(&path, &all)?;
+        bump_transcript_revision(app_namespace, conversation_key);
+    }
+    drop(guard);
+    remove_files(app_namespace, files);
+    Ok(found.get())
+}
+
+fn remove_files(app_namespace: &str, files: Vec<String>) {
+    let cfg = crate::app_paths::storage_config_for_namespace(app_namespace);
+    for file in files {
+        if let Err(e) = crate::local_media::remove(&cfg, &file) {
+            flow_log::warn("Transcript", format!("file of a deleted message not removed: {e}"));
+        }
+    }
+}
+
 pub fn append_if_new(
     app_namespace: &str,
     conversation_key: &str,
@@ -914,7 +1022,7 @@ pub fn append_if_new(
     if conversation_key.trim().is_empty() {
         return Ok(());
     }
-    let (_guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
+    let (guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
     let mut all = read_root_unlocked(&path)?;
     let ns_obj = all
         .as_object_mut()
@@ -963,8 +1071,11 @@ pub fn append_if_new(
         "Transcript",
         format!("append line conv={conversation_key} mid={mid} outgoing={outgoing} len={text_len}",),
     );
+    let files = settle_deletions(app_namespace, conversation_key, ns_obj);
     write_root_unlocked(&path, &all)?;
     bump_transcript_revision(app_namespace, conversation_key);
+    drop(guard);
+    remove_files(app_namespace, files);
     Ok(())
 }
 
@@ -1393,6 +1504,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            about: None,
             msg_kind: "text".into(),
             duration_ms: None,
             audio_path: None,
@@ -1420,6 +1532,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            about: None,
             msg_kind: "text".into(),
             duration_ms: None,
             audio_path: None,
@@ -1453,6 +1566,7 @@ mod tests {
             received_at_ms: Some(1000),
             read_ack_sent: false,
             played_ack_sent: false,
+            about: None,
             msg_kind: "text".into(),
             duration_ms: None,
             audio_path: None,
@@ -1509,6 +1623,7 @@ mod tests {
                     received_at_ms: Some(1000 + i as i64),
                     read_ack_sent: false,
                     played_ack_sent: false,
+                    about: None,
                     msg_kind: "text".into(),
                     duration_ms: None,
                     audio_path: None,
@@ -1523,8 +1638,8 @@ mod tests {
         // Window of 2 → newest two lines, has_more true.
         let page = thread_view_limited(ns, &[pk.to_string()], None, Some(2)).unwrap();
         assert_eq!(page.lines.len(), 2);
-        assert_eq!(page.lines[0].text, "m3");
-        assert_eq!(page.lines[1].text, "m4");
+        assert_eq!(page.lines[0].line.text, "m3");
+        assert_eq!(page.lines[1].line.text, "m4");
         assert!(page.has_more);
         // Window >= total → full thread, has_more false.
         let full = thread_view_limited(ns, &[pk.to_string()], None, Some(10)).unwrap();
@@ -1561,6 +1676,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            about: None,
             msg_kind: "text".into(),
             duration_ms: None,
             audio_path: None,
@@ -1580,6 +1696,7 @@ mod tests {
             received_at_ms: Some(1500),
             read_ack_sent: false,
             played_ack_sent: false,
+            about: None,
             msg_kind: "text".into(),
             duration_ms: None,
             audio_path: None,
@@ -1705,6 +1822,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
                 audio_path: None,
@@ -1731,6 +1849,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
                 audio_path: None,
@@ -1827,6 +1946,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
                 audio_path: None,
@@ -1851,6 +1971,7 @@ mod tests {
                 received_at_ms: Some(20),
                 read_ack_sent: false,
                 played_ack_sent: false,
+                about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
                 audio_path: None,
@@ -1917,6 +2038,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            about: None,
             msg_kind: "text".into(),
             duration_ms: None,
             audio_path: None,
@@ -1966,6 +2088,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
                 audio_path: None,
@@ -2014,6 +2137,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            about: None,
             msg_kind: "text".into(),
             duration_ms: None,
             audio_path: None,
@@ -2128,6 +2252,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
                 audio_path: None,
@@ -2182,6 +2307,7 @@ mod tests {
                             received_at_ms: None,
                             read_ack_sent: false,
                             played_ack_sent: false,
+                            about: None,
                             msg_kind: "text".into(),
                             duration_ms: None,
                             audio_path: None,

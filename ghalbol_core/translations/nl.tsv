@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · geannuleerd
 msg_call_duration	{kind} · {time}
 day_today	Vandaag
 day_yesterday	Gisteren
+
+# ——— Options for a message ———
+reply	Beantwoorden
+copy	Kopiëren
+pin	Vastzetten
+unpin	Losmaken
+delete_for_me	Voor mij verwijderen
+delete_for_everyone	Voor iedereen verwijderen
+msg_preview_deleted	Dit bericht is verwijderd
+saved_not_encrypted	De opgeslagen kopie is niet versleuteld.

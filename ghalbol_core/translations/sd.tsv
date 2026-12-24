@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · منسوخ
 msg_call_duration	{kind} · {time}
 day_today	اڄ
 day_yesterday	ڪالهه
+
+# ——— Options for a message ———
+reply	جواب ڏيو
+copy	ڪاپي ڪريو
+pin	پن ڪريو
+unpin	پن هٽايو
+delete_for_me	منهنجي لاءِ ختم ڪريو
+delete_for_everyone	سڀني لاءِ ختم ڪريو
+msg_preview_deleted	هي پيغام ختم ڪيو ويو
+saved_not_encrypted	محفوظ ڪيل ڪاپي انڪرپٽ ٿيل ناهي.

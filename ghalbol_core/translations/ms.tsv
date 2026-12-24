@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · dibatalkan
 msg_call_duration	{kind} · {time}
 day_today	Hari ini
 day_yesterday	Semalam
+
+# ——— Options for a message ———
+reply	Balas
+copy	Salin
+pin	Semat
+unpin	Nyahsemat
+delete_for_me	Padam untuk saya
+delete_for_everyone	Padam untuk semua
+msg_preview_deleted	Mesej ini telah dipadamkan
+saved_not_encrypted	Salinan yang disimpan tidak disulitkan.

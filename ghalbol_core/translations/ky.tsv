@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · жокко чыгарылды
 msg_call_duration	{kind} · {time}
 day_today	Бүгүн
 day_yesterday	Кечээ
+
+# ——— Options for a message ———
+reply	Жооп берүү
+copy	Көчүрүү
+pin	Кадап коюу
+unpin	Кадоону алуу
+delete_for_me	Менден өчүрүү
+delete_for_everyone	Баарынан өчүрүү
+msg_preview_deleted	Бул билдирүү өчүрүлдү
+saved_not_encrypted	Сакталган көчүрмө шифрленген эмес.

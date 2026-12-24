@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Vawiin
 day_yesterday	Nimin
+
+# ——— Options for a message ———
+reply	Chhang rawh
+copy	Copy
+pin	Pin rawh
+unpin	Pin paih
+delete_for_me	Ka tan paih
+delete_for_everyone	Mi zawng tan paih
+msg_preview_deleted	He thuchah hi paih a ni tawh
+saved_not_encrypted	Copy dahthat hi encrypt a ni lo.

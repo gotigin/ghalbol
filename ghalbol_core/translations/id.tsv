@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · dibatalkan
 msg_call_duration	{kind} · {time}
 day_today	Hari ini
 day_yesterday	Kemarin
+
+# ——— Options for a message ———
+reply	Balas
+copy	Salin
+pin	Sematkan
+unpin	Lepas sematan
+delete_for_me	Hapus untuk saya
+delete_for_everyone	Hapus untuk semua
+msg_preview_deleted	Pesan ini telah dihapus
+saved_not_encrypted	Salinan yang disimpan tidak dienkripsi.

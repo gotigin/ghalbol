@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Maanta
 day_yesterday	Shalay
+
+# ——— Options for a message ———
+reply	Ka jawaab
+copy	Koobi
+pin	Ku dheji
+unpin	Ka fuji
+delete_for_me	Iiga tirtir
+delete_for_everyone	U tirtir qof walba
+msg_preview_deleted	Fariintan waa la tirtiray
+saved_not_encrypted	Nuqulka la kaydiyay ma sirraysna.

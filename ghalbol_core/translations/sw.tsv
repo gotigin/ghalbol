@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Leo
 day_yesterday	Jana
+
+# ——— Options for a message ———
+reply	Jibu
+copy	Nakili
+pin	Bandika
+unpin	Bandua
+delete_for_me	Futa kwangu
+delete_for_everyone	Futa kwa wote
+msg_preview_deleted	Ujumbe huu umefutwa
+saved_not_encrypted	Nakala iliyohifadhiwa haijasimbwa kwa njia fiche.

@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Kunan punchaw
 day_yesterday	Qayna punchaw
+
+# ——— Options for a message ———
+reply	Kutichiy
+copy	Kopiay
+pin	Takyachiy
+unpin	Takyachisqata qichuy
+delete_for_me	Ñuqallapaq pichay
+delete_for_everyone	Llapanpaq pichay
+msg_preview_deleted	Kay willakuyqa pichasqañam
+saved_not_encrypted	Waqaychasqa kopiaqa manam pakasqachu.

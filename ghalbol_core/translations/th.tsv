@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	วันนี้
 day_yesterday	เมื่อวาน
+
+# ——— Options for a message ———
+reply	ตอบกลับ
+copy	คัดลอก
+pin	ปักหมุด
+unpin	เลิกปักหมุด
+delete_for_me	ลบ​สำหรับ​ฉัน
+delete_for_everyone	ลบ​สำหรับ​ทุกคน
+msg_preview_deleted	ข้อความ​นี้​ถูก​ลบ​แล้ว
+saved_not_encrypted	สำเนา​ที่​บันทึก​ไว้​ไม่ได้​เข้ารหัส

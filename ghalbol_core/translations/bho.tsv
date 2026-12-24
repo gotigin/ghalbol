@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · रद्द
 msg_call_duration	{kind} · {time}
 day_today	आज
 day_yesterday	काल्ह
+
+# ——— Options for a message ———
+reply	जवाब दीं
+copy	कॉपी करीं
+pin	पिन करीं
+unpin	पिन हटाईं
+delete_for_me	हमरा खातिर मिटाईं
+delete_for_everyone	सबका खातिर मिटाईं
+msg_preview_deleted	ई संदेश मिटा दिहल गइल बा
+saved_not_encrypted	सेव कइल कॉपी एन्क्रिप्ट नइखे।

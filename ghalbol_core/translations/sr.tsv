@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Данас
 day_yesterday	Јуче
+
+# ——— Options for a message ———
+reply	Одговори
+copy	Копирај
+pin	Закачи
+unpin	Откачи
+delete_for_me	Избриши за мене
+delete_for_everyone	Избриши за све
+msg_preview_deleted	Ова порука је избрисана
+saved_not_encrypted	Сачувана копија није шифрована.

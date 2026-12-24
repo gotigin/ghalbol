@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Hôm nay
 day_yesterday	Hôm qua
+
+# ——— Options for a message ———
+reply	Trả lời
+copy	Sao chép
+pin	Ghim
+unpin	Bỏ ghim
+delete_for_me	Xóa ở phía tôi
+delete_for_everyone	Xóa với mọi người
+msg_preview_deleted	Tin nhắn này đã bị xóa
+saved_not_encrypted	Bản đã lưu không được mã hóa.

@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	आज
 day_yesterday	हिजो
+
+# ——— Options for a message ———
+reply	जवाफ दिनुहोस्
+copy	कपी गर्नुहोस्
+pin	पिन गर्नुहोस्
+unpin	पिन हटाउनुहोस्
+delete_for_me	मेरा लागि मेटाउनुहोस्
+delete_for_everyone	सबैका लागि मेटाउनुहोस्
+msg_preview_deleted	यो सन्देश मेटाइयो
+saved_not_encrypted	सुरक्षित गरिएको प्रतिलिपि इन्क्रिप्ट गरिएको छैन।

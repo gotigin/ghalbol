@@ -390,3 +390,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Today
 day_yesterday	Yesterday
+
+# ——— Options for a message ———
+reply	Reply
+copy	Copy
+pin	Pin
+unpin	Unpin
+delete_for_me	Delete for me
+delete_for_everyone	Delete for everyone
+msg_preview_deleted	This message was deleted
+saved_not_encrypted	The saved copy is not encrypted.

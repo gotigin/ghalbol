@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	오늘
 day_yesterday	어제
+
+# ——— Options for a message ———
+reply	답장
+copy	복사
+pin	고정
+unpin	고정 해제
+delete_for_me	나에게서 삭제
+delete_for_everyone	모두에게서 삭제
+msg_preview_deleted	삭제된 메시지입니다
+saved_not_encrypted	저장한 사본은 암호화되지 않습니다.

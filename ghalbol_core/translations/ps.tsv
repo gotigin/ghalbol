@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	نن
 day_yesterday	پرون
+
+# ——— Options for a message ———
+reply	ځواب ورکړئ
+copy	کاپي کړئ
+pin	پن کړئ
+unpin	پن لرې کړئ
+delete_for_me	زما لپاره ړنګ کړئ
+delete_for_everyone	د ټولو لپاره ړنګ کړئ
+msg_preview_deleted	دا پیغام ړنګ شو
+saved_not_encrypted	خوندي شوې کاپي کوډ شوې نه ده.

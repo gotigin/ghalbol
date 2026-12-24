@@ -816,6 +816,22 @@ pub fn record_thread_message_preview(
     )
 }
 
+/// Change only the words of the preview, not its time or the unread count.
+pub(crate) fn replace_preview(
+    app_namespace: &str,
+    contact_public_key_hex: &str,
+    preview: &str,
+) -> Result<(), ContactsError> {
+    let pk = contact_public_key_hex.trim().to_lowercase();
+    with_store(app_namespace, |_path, mut all| {
+        let list = all.entry(app_namespace.to_string()).or_default();
+        if let Some(i) = index_of_public_key_hex(list, &pk) {
+            list[i].last_message_preview = Some(truncate_preview(preview));
+        }
+        Ok(((), all))
+    })
+}
+
 /// Update contact list preview for the latest message in a thread (`contact_public_key_hex`
 /// is the **other** party — inbound sender or outbound recipient).
 pub fn record_inbound_preview(

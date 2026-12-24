@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · বাতিল
 msg_call_duration	{kind} · {time}
 day_today	Tini
 day_yesterday	Miya
+
+# ——— Options for a message ———
+reply	ফিরক রিদি
+copy	কপি খালাইদি
+pin	পিন খালাইদি
+unpin	পিন সুকাকদি
+delete_for_me	আনি বাগৗই সুকাকদি
+delete_for_everyone	জতনি বাগৗই সুকাকদি
+msg_preview_deleted	ও খবর সুকাকজাখা
+saved_not_encrypted	তনজাক কপি এনক্রিপ্ট খালাইজাকয়া।

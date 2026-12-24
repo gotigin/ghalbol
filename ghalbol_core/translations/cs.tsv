@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Dnes
 day_yesterday	Včera
+
+# ——— Options for a message ———
+reply	Odpovědět
+copy	Kopírovat
+pin	Připnout
+unpin	Odepnout
+delete_for_me	Smazat u mě
+delete_for_everyone	Smazat u všech
+msg_preview_deleted	Tato zpráva byla smazána
+saved_not_encrypted	Uložená kopie není šifrovaná.

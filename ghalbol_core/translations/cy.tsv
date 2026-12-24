@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · wedi'i chanslo
 msg_call_duration	{kind} · {time}
 day_today	Heddiw
 day_yesterday	Ddoe
+
+# ——— Options for a message ———
+reply	Ateb
+copy	Copïo
+pin	Pinio
+unpin	Dadbinio
+delete_for_me	Dileu i mi
+delete_for_everyone	Dileu i bawb
+msg_preview_deleted	Cafodd y neges hon ei dileu
+saved_not_encrypted	Nid yw'r copi a gadwyd wedi'i amgryptio.

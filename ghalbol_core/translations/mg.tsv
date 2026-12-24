@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Androany
 day_yesterday	Omaly
+
+# ——— Options for a message ———
+reply	Hamaly
+copy	Adikao
+pin	Apetaho
+unpin	Esory ny petaka
+delete_for_me	Fafao ho ahy
+delete_for_everyone	Fafao ho an'ny rehetra
+msg_preview_deleted	Voafafa ity hafatra ity
+saved_not_encrypted	Tsy voafehy miafina ny dika voatahiry.

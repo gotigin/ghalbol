@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · ýatyryldy
 msg_call_duration	{kind} · {time}
 day_today	Şu gün
 day_yesterday	Düýn
+
+# ——— Options for a message ———
+reply	Jogap ber
+copy	Göçür
+pin	Berkit
+unpin	Berkitmäni aýyr
+delete_for_me	Mende poz
+delete_for_everyone	Hemmelerde poz
+msg_preview_deleted	Bu habar pozuldy
+saved_not_encrypted	Saklanan nusga şifrlenmedik.

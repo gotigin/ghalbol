@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Hoje
 day_yesterday	Ontem
+
+# ——— Options for a message ———
+reply	Responder
+copy	Copiar
+pin	Fixar
+unpin	Desafixar
+delete_for_me	Apagar para mim
+delete_for_everyone	Apagar para todos
+msg_preview_deleted	Esta mensagem foi apagada
+saved_not_encrypted	A cópia salva não é criptografada.

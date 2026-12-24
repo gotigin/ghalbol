@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	I dag
 day_yesterday	I går
+
+# ——— Options for a message ———
+reply	Svar
+copy	Kopier
+pin	Fest
+unpin	Løsne
+delete_for_me	Slett for meg
+delete_for_everyone	Slett for alle
+msg_preview_deleted	Denne meldingen ble slettet
+saved_not_encrypted	Den lagrede kopien er ikke kryptert.

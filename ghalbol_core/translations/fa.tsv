@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	امروز
 day_yesterday	دیروز
+
+# ——— Options for a message ———
+reply	پاسخ
+copy	کپی
+pin	سنجاق کردن
+unpin	برداشتن سنجاق
+delete_for_me	حذف برای من
+delete_for_everyone	حذف برای همه
+msg_preview_deleted	این پیام حذف شد
+saved_not_encrypted	نسخهٔ ذخیره‌شده رمزگذاری نشده است.

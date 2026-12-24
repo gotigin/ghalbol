@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Gaur
 day_yesterday	Atzo
+
+# ——— Options for a message ———
+reply	Erantzun
+copy	Kopiatu
+pin	Finkatu
+unpin	Utzi finkatzeari
+delete_for_me	Ezabatu niretzat
+delete_for_everyone	Ezabatu denentzat
+msg_preview_deleted	Mezu hau ezabatu egin da
+saved_not_encrypted	Gordetako kopia ez dago enkriptatuta.

@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · hætt við
 msg_call_duration	{kind} · {time}
 day_today	Í dag
 day_yesterday	Í gær
+
+# ——— Options for a message ———
+reply	Svara
+copy	Afrita
+pin	Festa
+unpin	Losa
+delete_for_me	Eyða hjá mér
+delete_for_everyone	Eyða hjá öllum
+msg_preview_deleted	Þessum skilaboðum var eytt
+saved_not_encrypted	Vistaða afritið er ekki dulkóðað.

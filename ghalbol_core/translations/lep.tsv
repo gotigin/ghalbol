@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Sarong
 day_yesterday	Tasó
+
+# ——— Options for a message ———
+reply	Jawab bo
+copy	Copy zuk
+pin	Pin zuk
+unpin	Pin phyung
+delete_for_me	Kasu re phyung
+delete_for_everyone	Gun re phyung
+msg_preview_deleted	Áre message phyung-non
+saved_not_encrypted	Save zuk-bo copy encrypt ma-nin.

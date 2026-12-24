@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Da·alo
 day_yesterday	Mejalo
+
+# ——— Options for a message ———
+reply	Aganchakbo
+copy	Copy ka·bo
+pin	Pin ka·bo
+unpin	Pin-ko galbo
+delete_for_me	Angna galbo
+delete_for_everyone	Pilaknan galbo
+msg_preview_deleted	Ia katta-ko galaha
+saved_not_encrypted	Rakkigipa copy encrypt ka·gipa ong·ja.

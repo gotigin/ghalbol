@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · kinansela
 msg_call_duration	{kind} · {time}
 day_today	Ngayon
 day_yesterday	Kahapon
+
+# ——— Options for a message ———
+reply	Sumagot
+copy	Kopyahin
+pin	I-pin
+unpin	I-unpin
+delete_for_me	Burahin para sa akin
+delete_for_everyone	Burahin para sa lahat
+msg_preview_deleted	Binura ang mensaheng ito
+saved_not_encrypted	Hindi naka-encrypt ang na-save na kopya.

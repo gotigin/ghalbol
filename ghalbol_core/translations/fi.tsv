@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · peruttu
 msg_call_duration	{kind} · {time}
 day_today	Tänään
 day_yesterday	Eilen
+
+# ——— Options for a message ———
+reply	Vastaa
+copy	Kopioi
+pin	Kiinnitä
+unpin	Irrota
+delete_for_me	Poista minulta
+delete_for_everyone	Poista kaikilta
+msg_preview_deleted	Tämä viesti poistettiin
+saved_not_encrypted	Tallennettua kopiota ei ole salattu.

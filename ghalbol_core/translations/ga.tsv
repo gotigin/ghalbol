@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · curtha ar ceal
 msg_call_duration	{kind} · {time}
 day_today	Inniu
 day_yesterday	Inné
+
+# ——— Options for a message ———
+reply	Freagair
+copy	Cóipeáil
+pin	Pionnáil
+unpin	Díphionnáil
+delete_for_me	Scrios domsa
+delete_for_everyone	Scrios do chách
+msg_preview_deleted	Scriosadh an teachtaireacht seo
+saved_not_encrypted	Níl an chóip shábháilte criptithe.

@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · निरस्तम्
 msg_call_duration	{kind} · {time}
 day_today	अद्य
 day_yesterday	ह्यः
+
+# ——— Options for a message ———
+reply	उत्तरं ददातु
+copy	प्रतिलिखतु
+pin	बध्नातु
+unpin	बन्धनम् अपनयतु
+delete_for_me	मम कृते विलोपयतु
+delete_for_everyone	सर्वेषां कृते विलोपयतु
+msg_preview_deleted	अयं सन्देशः विलोपितः
+saved_not_encrypted	रक्षिता प्रतिः गूढलेखिता नास्ति।

@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · скасовано
 msg_call_duration	{kind} · {time}
 day_today	Сьогодні
 day_yesterday	Вчора
+
+# ——— Options for a message ———
+reply	Відповісти
+copy	Копіювати
+pin	Закріпити
+unpin	Відкріпити
+delete_for_me	Видалити в мене
+delete_for_everyone	Видалити в усіх
+msg_preview_deleted	Це повідомлення видалено
+saved_not_encrypted	Збережена копія не зашифрована.

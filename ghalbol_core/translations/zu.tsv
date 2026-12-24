@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Namuhla
 day_yesterday	Izolo
+
+# ——— Options for a message ———
+reply	Phendula
+copy	Kopisha
+pin	Phina
+unpin	Susa ukuphina
+delete_for_me	Sula kimi
+delete_for_everyone	Sula kuwo wonke umuntu
+msg_preview_deleted	Lo mlayezo usuliwe
+saved_not_encrypted	Ikhophi elondoloziwe ayibethelwe.

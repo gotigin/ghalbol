@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · anulat
 msg_call_duration	{kind} · {time}
 day_today	Astăzi
 day_yesterday	Ieri
+
+# ——— Options for a message ———
+reply	Răspunde
+copy	Copiază
+pin	Fixează
+unpin	Anulează fixarea
+delete_for_me	Șterge pentru mine
+delete_for_everyone	Șterge pentru toți
+msg_preview_deleted	Acest mesaj a fost șters
+saved_not_encrypted	Copia salvată nu este criptată.

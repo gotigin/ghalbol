@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Yau
 day_yesterday	Jiya
+
+# ——— Options for a message ———
+reply	Ba da amsa
+copy	Kwafi
+pin	Liƙa
+unpin	Cire liƙawa
+delete_for_me	Share mini
+delete_for_everyone	Share wa kowa
+msg_preview_deleted	An share wannan saƙon
+saved_not_encrypted	Kwafin da aka ajiye ba a ɓoye shi da sirri ba.

@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Jodi a
 day_yesterday	Yè
+
+# ——— Options for a message ———
+reply	Reponn
+copy	Kopye
+pin	Epengle
+unpin	Retire epeng
+delete_for_me	Efase pou mwen
+delete_for_everyone	Efase pou tout moun
+msg_preview_deleted	Yo efase mesaj sa a
+saved_not_encrypted	Kopi ki anrejistre a pa chifre.

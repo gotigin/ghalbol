@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	დღეს
 day_yesterday	გუშინ
+
+# ——— Options for a message ———
+reply	პასუხი
+copy	კოპირება
+pin	მიმაგრება
+unpin	მოხსნა
+delete_for_me	წაშლა ჩემთვის
+delete_for_everyone	წაშლა ყველასთვის
+msg_preview_deleted	ეს შეტყობინება წაიშალა
+saved_not_encrypted	შენახული ასლი დაშიფრული არ არის.

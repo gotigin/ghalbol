@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	މިއަދު
 day_yesterday	އިއްޔެ
+
+# ——— Options for a message ———
+reply	ޖަވާބުދޭ
+copy	ކޮޕީކުރޭ
+pin	ޕިންކުރޭ
+unpin	ޕިން ނައްތާ
+delete_for_me	އަހަންނަށް ފޮހެލާ
+delete_for_everyone	އެންމެންނަށް ފޮހެލާ
+msg_preview_deleted	މި މެސެޖް ފޮހެލެވިއްޖެ
+saved_not_encrypted	ސޭވްކުރި ކޮޕީ އެންކްރިޕްޓެއް ނުކުރެވޭ.

@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Σήμερα
 day_yesterday	Χθες
+
+# ——— Options for a message ———
+reply	Απάντηση
+copy	Αντιγραφή
+pin	Καρφίτσωμα
+unpin	Ξεκαρφίτσωμα
+delete_for_me	Διαγραφή για εμένα
+delete_for_everyone	Διαγραφή για όλους
+msg_preview_deleted	Αυτό το μήνυμα διαγράφηκε
+saved_not_encrypted	Το αποθηκευμένο αντίγραφο δεν είναι κρυπτογραφημένο.

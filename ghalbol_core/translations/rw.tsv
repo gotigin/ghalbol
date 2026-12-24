@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Uyu munsi
 day_yesterday	Ejo hashize
+
+# ——— Options for a message ———
+reply	Subiza
+copy	Koporora
+pin	Pina
+unpin	Kuraho pini
+delete_for_me	Siba kuri njye
+delete_for_everyone	Siba kuri bose
+msg_preview_deleted	Ubu butumwa bwasibwe
+saved_not_encrypted	Kopi yabitswe ntirinzwe na encryption.

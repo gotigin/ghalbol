@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	आज
 day_yesterday	काल
+
+# ——— Options for a message ———
+reply	जवाब दो
+copy	कॉपी करो
+pin	पिन करो
+unpin	पिन हटाओ
+delete_for_me	म्हारै खातर मिटाओ
+delete_for_everyone	सगळां खातर मिटाओ
+msg_preview_deleted	ओ संदेसो मिटा दियो गयो
+saved_not_encrypted	सेव करेड़ी कॉपी एन्क्रिप्ट कोनी।

@@ -367,3 +367,13 @@ msg_call_cancelled	{kind} · റദ്ദാക്കി
 msg_call_duration	{kind} · {time}
 day_today	ഇന്ന്
 day_yesterday	ഇന്നലെ
+
+# ——— Options for a message ———
+reply	മറുപടി നൽകുക
+copy	പകർത്തുക
+pin	പിൻ ചെയ്യുക
+unpin	അൺപിൻ ചെയ്യുക
+delete_for_me	എനിക്കായി ഇല്ലാതാക്കുക
+delete_for_everyone	എല്ലാവർക്കുമായി ഇല്ലാതാക്കുക
+msg_preview_deleted	ഈ സന്ദേശം ഇല്ലാതാക്കി
+saved_not_encrypted	സംരക്ഷിച്ച പകർപ്പ് എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ല.

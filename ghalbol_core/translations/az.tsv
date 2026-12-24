@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Bu gün
 day_yesterday	Dünən
+
+# ——— Options for a message ———
+reply	Cavab ver
+copy	Kopyala
+pin	Sancaqla
+unpin	Sancağı götür
+delete_for_me	Məndən sil
+delete_for_everyone	Hamıdan sil
+msg_preview_deleted	Bu mesaj silinib
+saved_not_encrypted	Saxlanan nüsxə şifrələnməyib.

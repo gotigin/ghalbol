@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Vandag
 day_yesterday	Gister
+
+# ——— Options for a message ———
+reply	Antwoord
+copy	Kopieer
+pin	Speld vas
+unpin	Maak los
+delete_for_me	Skrap vir my
+delete_for_everyone	Skrap vir almal
+msg_preview_deleted	Hierdie boodskap is geskrap
+saved_not_encrypted	Die gestoorde kopie is nie geënkripteer nie.

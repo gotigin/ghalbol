@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	今天
 day_yesterday	昨天
+
+# ——— Options for a message ———
+reply	回复
+copy	复制
+pin	置顶
+unpin	取消置顶
+delete_for_me	为我删除
+delete_for_everyone	为所有人删除
+msg_preview_deleted	此消息已删除
+saved_not_encrypted	保存的副本未加密。

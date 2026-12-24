@@ -389,3 +389,13 @@ msg_call_duration	{kind} · {time}
 # ——— Day separators in a chat ———
 day_today	Illum
 day_yesterday	Ilbieraħ
+
+# ——— Options for a message ———
+reply	Irrispondi
+copy	Ikkopja
+pin	Waħħal
+unpin	Neħħi t-twaħħil
+delete_for_me	Ħassar għalija
+delete_for_everyone	Ħassar għal kulħadd
+msg_preview_deleted	Dan il-messaġġ tħassar
+saved_not_encrypted	Il-kopja salvata mhijiex kriptata.
