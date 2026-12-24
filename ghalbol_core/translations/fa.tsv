@@ -283,7 +283,6 @@ msg_saved_to	در {path} ذخیره شد
 msg_saved_to_downloads_as	با نام {name} در «دانلودها» ذخیره شد
 msg_could_not_save_attachment	پیوست ذخیره نشد: {error}
 msg_attachment_missing	پرونده پیوست پیدا نشد
-msg_attachment_too_large_to_save	پرونده پیوست برای ذخیره بیش از حد بزرگ است
 msg_attachment_too_large	پرونده پیوست بیش از حد بزرگ است.
 msg_attachment_empty	پیوست خالی است.
 msg_attachment_offer_expired	پیشنهاد پیوست منقضی شده است.

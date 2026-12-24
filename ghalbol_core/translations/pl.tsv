@@ -283,7 +283,6 @@ msg_saved_to	Zapisano w {path}
 msg_saved_to_downloads_as	Zapisano w Pobranych jako {name}
 msg_could_not_save_attachment	Nie udało się zapisać załącznika: {error}
 msg_attachment_missing	Brak pliku załącznika
-msg_attachment_too_large_to_save	Plik załącznika jest za duży, aby go zapisać
 msg_attachment_too_large	Plik załącznika jest za duży.
 msg_attachment_empty	Załącznik jest pusty.
 msg_attachment_offer_expired	Załącznik wygasł i nie można go już pobrać.

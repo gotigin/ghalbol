@@ -265,7 +265,6 @@ msg_saved_to	{path} میں محفوظ ہو گیا
 msg_saved_to_downloads_as	ڈاؤن لوڈز میں {name} کے نام سے محفوظ ہو گیا
 msg_could_not_save_attachment	منسلکہ محفوظ نہیں ہو سکا: {error}
 msg_attachment_missing	منسلکہ فائل نہیں مل رہی
-msg_attachment_too_large_to_save	منسلکہ فائل محفوظ کرنے کے لیے بہت بڑی ہے
 msg_attachment_too_large	منسلکہ فائل بہت بڑی ہے۔
 msg_attachment_empty	منسلکہ خالی ہے۔
 msg_attachment_offer_expired	یہ فائل اب دستیاب نہیں؛ اس کی مدت ختم ہو گئی۔

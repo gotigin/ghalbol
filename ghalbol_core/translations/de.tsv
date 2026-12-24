@@ -265,7 +265,6 @@ msg_saved_to	Gespeichert unter {path}
 msg_saved_to_downloads_as	In „Downloads“ gespeichert als {name}
 msg_could_not_save_attachment	Anhang konnte nicht gespeichert werden: {error}
 msg_attachment_missing	Die Anhangsdatei fehlt
-msg_attachment_too_large_to_save	Der Anhang ist zu groß zum Speichern
 msg_attachment_too_large	Die Anhangsdatei ist zu groß.
 msg_attachment_empty	Der Anhang ist leer.
 msg_attachment_offer_expired	Das Dateiangebot ist abgelaufen.

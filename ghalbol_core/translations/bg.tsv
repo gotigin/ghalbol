@@ -265,7 +265,6 @@ msg_saved_to	Запазено в {path}
 msg_saved_to_downloads_as	Запазено в „Изтегляния“ като {name}
 msg_could_not_save_attachment	Прикаченият файл не можа да бъде запазен: {error}
 msg_attachment_missing	Прикаченият файл липсва
-msg_attachment_too_large_to_save	Прикаченият файл е твърде голям, за да бъде запазен
 msg_attachment_too_large	Прикаченият файл е твърде голям.
 msg_attachment_empty	Прикаченият файл е празен.
 msg_attachment_offer_expired	Прикаченият файл вече не е достъпен.

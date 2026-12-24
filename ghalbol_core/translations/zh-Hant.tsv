@@ -283,7 +283,6 @@ msg_saved_to	已儲存到 {path}
 msg_saved_to_downloads_as	已儲存到「下載」，檔名為 {name}
 msg_could_not_save_attachment	無法儲存附件：{error}
 msg_attachment_missing	附件檔案不存在
-msg_attachment_too_large_to_save	附件檔案太大，無法儲存
 msg_attachment_too_large	附件檔案太大。
 msg_attachment_empty	附件是空的。
 msg_attachment_offer_expired	檔案已過期，無法再取得。

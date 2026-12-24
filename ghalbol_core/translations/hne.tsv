@@ -265,7 +265,6 @@ msg_saved_to	{path} म सहेजा गे
 msg_saved_to_downloads_as	डाउनलोड म {name} नाव ले सहेजा गे
 msg_could_not_save_attachment	अटैचमेंट सहेजे नइ जा सकिस: {error}
 msg_attachment_missing	अटैचमेंट फाइल नइ मिलत हे
-msg_attachment_too_large_to_save	अटैचमेंट फाइल सहेजे बर बहुत बड़े हे
 msg_attachment_too_large	अटैचमेंट फाइल बहुत बड़े हे।
 msg_attachment_empty	अटैचमेंट खाली हे।
 msg_attachment_offer_expired	भेजे फाइल के समे खतम होगे।

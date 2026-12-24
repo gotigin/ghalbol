@@ -283,7 +283,6 @@ msg_saved_to	Mentve ide: {path}
 msg_saved_to_downloads_as	Mentve a Letöltések mappába {name} néven
 msg_could_not_save_attachment	Nem sikerült menteni a mellékletet: {error}
 msg_attachment_missing	A melléklet fájlja hiányzik
-msg_attachment_too_large_to_save	A melléklet túl nagy a mentéshez
 msg_attachment_too_large	A melléklet túl nagy.
 msg_attachment_empty	A melléklet üres.
 msg_attachment_offer_expired	A melléklet lejárt, már nem tölthető le.

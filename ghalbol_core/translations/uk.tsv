@@ -265,7 +265,6 @@ msg_saved_to	Збережено в {path}
 msg_saved_to_downloads_as	Збережено в «Завантаження» як {name}
 msg_could_not_save_attachment	Не вдалося зберегти вкладення: {error}
 msg_attachment_missing	Файл вкладення відсутній
-msg_attachment_too_large_to_save	Файл вкладення завеликий для збереження
 msg_attachment_too_large	Файл вкладення завеликий.
 msg_attachment_empty	Вкладення порожнє.
 msg_attachment_offer_expired	Термін дії вкладення минув.

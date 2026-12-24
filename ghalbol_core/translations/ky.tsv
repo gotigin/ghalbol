@@ -265,7 +265,6 @@ msg_saved_to	Сакталды: {path}
 msg_saved_to_downloads_as	«Жүктөлүп алынгандар» папкасына {name} деп сакталды
 msg_could_not_save_attachment	Тиркемени сактоо мүмкүн болгон жок: {error}
 msg_attachment_missing	Тиркеме файлы жок
-msg_attachment_too_large_to_save	Тиркеме файлы сактоо үчүн өтө чоң
 msg_attachment_too_large	Тиркеме файлы өтө чоң.
 msg_attachment_empty	Тиркеме бош.
 msg_attachment_offer_expired	Тиркемени алуу мөөнөтү бүттү.

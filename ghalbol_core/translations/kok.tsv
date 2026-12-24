@@ -265,7 +265,6 @@ msg_saved_to	{path} हांगा सांबाळ्ळें
 msg_saved_to_downloads_as	डाउनलोड्स मदीं {name} नांवान सांबाळ्ळें
 msg_could_not_save_attachment	अटॅचमेंट सांबाळूंक जाली ना: {error}
 msg_attachment_missing	अटॅचमेंट फायल मेळना
-msg_attachment_too_large_to_save	अटॅचमेंट फायल सांबाळपाक चड व्हडली आसा
 msg_attachment_too_large	अटॅचमेंट फायल चड व्हडली आसा.
 msg_attachment_empty	अटॅचमेंट रिती आसा.
 msg_attachment_offer_expired	अटॅचमेंटाच्या ऑफराची मुदत सोंपली.

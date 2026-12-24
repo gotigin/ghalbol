@@ -265,7 +265,6 @@ msg_saved_to	{path} లో సేవ్ అయింది
 msg_saved_to_downloads_as	డౌన్‌లోడ్స్‌లో {name} గా సేవ్ అయింది
 msg_could_not_save_attachment	అటాచ్‌మెంట్ సేవ్ కాలేదు: {error}
 msg_attachment_missing	అటాచ్‌మెంట్ ఫైల్ కనిపించడం లేదు
-msg_attachment_too_large_to_save	అటాచ్‌మెంట్ ఫైల్ సేవ్ చేయడానికి చాలా పెద్దది
 msg_attachment_too_large	అటాచ్‌మెంట్ ఫైల్ చాలా పెద్దది.
 msg_attachment_empty	అటాచ్‌మెంట్ ఖాళీగా ఉంది.
 msg_attachment_offer_expired	ఈ ఫైల్‌ను అందుకునే గడువు ముగిసింది.

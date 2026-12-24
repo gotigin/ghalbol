@@ -283,7 +283,6 @@ msg_saved_to	{path} मांय सेव होग्यो
 msg_saved_to_downloads_as	डाउनलोड मांय {name} नांव सूं सेव होग्यो
 msg_could_not_save_attachment	अटैचमेंट सेव कोनी हो सक्यो: {error}
 msg_attachment_missing	अटैचमेंट फाइल कोनी मिली
-msg_attachment_too_large_to_save	अटैचमेंट फाइल सेव करबा सारू घणी मोटी है
 msg_attachment_too_large	अटैचमेंट फाइल घणी मोटी है।
 msg_attachment_empty	अटैचमेंट खाली है।
 msg_attachment_offer_expired	आ फाइल अबै कोनी मिल सकै — उणरो समै पूरो होग्यो।

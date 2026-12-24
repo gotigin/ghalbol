@@ -283,7 +283,6 @@ msg_saved_to	Guardado em {path}
 msg_saved_to_downloads_as	Guardado em Transferências como {name}
 msg_could_not_save_attachment	Não foi possível guardar o anexo: {error}
 msg_attachment_missing	O ficheiro anexo não foi encontrado
-msg_attachment_too_large_to_save	O anexo é demasiado grande para ser guardado
 msg_attachment_too_large	O anexo é demasiado grande.
 msg_attachment_empty	O anexo está vazio.
 msg_attachment_offer_expired	Este ficheiro já não está disponível para transferir.

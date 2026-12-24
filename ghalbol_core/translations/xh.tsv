@@ -283,7 +283,6 @@ msg_saved_to	Kugcinwe ku-{path}
 msg_saved_to_downloads_as	Kugcinwe kwi-Okukhutshelweyo njenge-{name}
 msg_could_not_save_attachment	Ayikwazanga ukugcina isincamathiselo: {error}
 msg_attachment_missing	Ifayile encamathiselweyo ayifumaneki
-msg_attachment_too_large_to_save	Ifayile encamathiselweyo inkulu kakhulu ukuba igcinwe
 msg_attachment_too_large	Ifayile encamathiselweyo inkulu kakhulu.
 msg_attachment_empty	Isincamathiselo asinanto.
 msg_attachment_offer_expired	Isincamathiselo asisafumaneki.

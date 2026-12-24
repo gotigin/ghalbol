@@ -265,7 +265,6 @@ msg_saved_to	{path}​တွင်​သိမ်း​ပြီး
 msg_saved_to_downloads_as	ဒေါင်းလုဒ်​များ​တွင် {name}​အဖြစ်​သိမ်း​ပြီး
 msg_could_not_save_attachment	ပူးတွဲ​ဖိုင်​ကို​သိမ်း​၍​မ​ရ​ပါ: {error}
 msg_attachment_missing	ပူးတွဲ​ဖိုင်​မ​ရှိ​ပါ
-msg_attachment_too_large_to_save	ပူးတွဲ​ဖိုင်​သည်​သိမ်း​ရန်​ကြီး​လွန်း​သည်
 msg_attachment_too_large	ပူးတွဲ​ဖိုင်​ကြီး​လွန်း​သည်။
 msg_attachment_empty	ပူးတွဲ​ဖိုင်​ဗလာ​ဖြစ်​နေ​သည်။
 msg_attachment_offer_expired	ပူးတွဲ​ဖိုင်​သက်တမ်း​ကုန်​သွား​ပြီ။

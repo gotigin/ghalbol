@@ -283,7 +283,6 @@ msg_saved_to	Сақталды: {path}
 msg_saved_to_downloads_as	«Жүктеулер» қалтасына {name} ретінде сақталды
 msg_could_not_save_attachment	Тіркемені сақтау мүмкін болмады: {error}
 msg_attachment_missing	Тіркеме файлы жоқ
-msg_attachment_too_large_to_save	Тіркеме файлы сақтау үшін тым үлкен
 msg_attachment_too_large	Тіркеме файлы тым үлкен.
 msg_attachment_empty	Тіркеме бос.
 msg_attachment_offer_expired	Файлдың мерзімі өтті, оны енді жүктеп алу мүмкін емес.

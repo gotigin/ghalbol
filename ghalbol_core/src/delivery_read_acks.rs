@@ -2,12 +2,15 @@
 //!
 //! Mirrors P2P read-ack policy (DESIGN.md): in-room only for **new** mail; leave backlog
 //! for inbound accepted while the room was open. All wire I/O here — Makepad displays transcript only.
+//!
+//! Opening or leaving a room only queues receipts. The delivery worker sends them on the session it
+//! already has, so the caller (the UI thread) never waits for the network.
 
 use std::collections::HashSet;
 use std::sync::{Mutex, OnceLock};
 
 use crate::contacts_v1::is_valid_public_key_hex;
-use crate::delivery_client::blocking_inbox_read;
+use crate::delivery_client::DeliverySession;
 use crate::dm_event_handler::active_app_namespace;
 use crate::dm_transcript_store::{StoredChatLine, load_merged, patch_inbound_read_ack_sent_global};
 use crate::p2p::chat_room_session_at_ms;
@@ -18,7 +21,9 @@ use crate::p2p::native_log;
 struct PendingDeliveryReadAck {
     message_id: String,
     sender_wire: String,
-    queued_at_ms: i64,
+    failed_tries: u32,
+    /// Not before this time; 0 before the first try.
+    next_try_at_ms: i64,
 }
 
 fn pending_mx() -> &'static Mutex<Vec<PendingDeliveryReadAck>> {
@@ -91,7 +96,8 @@ fn enqueue_pending(message_id: &str, sender_wire: &str) {
     q.push(PendingDeliveryReadAck {
         message_id: mid.to_string(),
         sender_wire: sender,
-        queued_at_ms: now_ms(),
+        failed_tries: 0,
+        next_try_at_ms: 0,
     });
 }
 
@@ -124,13 +130,14 @@ pub(crate) fn clear_delivery_read_ack_in_flight() {
     }
 }
 
-fn bump_pending_retry_timestamp(message_id: &str, sender_wire: &str) {
+fn mark_pending_failed(message_id: &str, sender_wire: &str) {
     let mid = message_id.trim();
     let sender = normalize_pk(sender_wire);
     if let Ok(mut q) = pending_mx().lock() {
         for p in q.iter_mut() {
             if p.message_id == mid && p.sender_wire == sender {
-                p.queued_at_ms = now_ms();
+                p.next_try_at_ms = now_ms() + crate::delivery_client::receipt_retry_wait_ms(p.failed_tries);
+                p.failed_tries += 1;
             }
         }
     }
@@ -161,43 +168,43 @@ fn patch_read_ack_sent(message_id: &str) -> bool {
     patch_inbound_read_ack_sent_global(&ns, message_id).is_ok()
 }
 
-fn send_inbox_read(ws_url: &str, message_id: &str, sender_pk: &str) -> bool {
+/// `Err`: the server refused it or the session is gone. It stays queued and waits longer each time.
+async fn send_inbox_read(
+    session: &mut DeliverySession,
+    message_id: &str,
+    sender_pk: &str,
+) -> Result<(), String> {
     if !claim_in_flight(message_id) {
-        return false;
+        return Ok(());
     }
     let _guard = ReadAckInFlightGuard::new(message_id);
-    let result = blocking_inbox_read(ws_url, message_id, sender_pk);
-    match result {
-        Ok(()) => {
-            if !patch_read_ack_sent(message_id) {
-                native_log::warn(
-                    "delivery_read",
-                    format!(
-                        "inbox.read ok but transcript patch failed mid={message_id} sender={sender_pk}"
-                    ),
-                );
-                bump_pending_retry_timestamp(message_id, sender_pk);
-                return false;
-            }
-            dequeue_pending(message_id, sender_pk);
-            native_log::info(
-                "delivery_read",
-                format!("inbox.read sent mid={message_id} sender={sender_pk}"),
-            );
-            true
-        }
-        Err(e) => {
-            native_log::warn(
-                "delivery_read",
-                format!("inbox.read failed mid={message_id} sender={sender_pk}: {e}"),
-            );
-            bump_pending_retry_timestamp(message_id, sender_pk);
-            false
-        }
+    if let Err(e) = session.inbox_read(message_id, sender_pk).await {
+        native_log::warn(
+            "delivery_read",
+            format!("inbox.read failed mid={message_id} sender={sender_pk}: {e}"),
+        );
+        mark_pending_failed(message_id, sender_pk);
+        return Err(e);
     }
+    if patch_read_ack_sent(message_id) {
+        dequeue_pending(message_id, sender_pk);
+        native_log::info(
+            "delivery_read",
+            format!("inbox.read sent mid={message_id} sender={sender_pk}"),
+        );
+    } else {
+        native_log::warn(
+            "delivery_read",
+            format!(
+                "inbox.read ok but transcript patch failed mid={message_id} sender={sender_pk}"
+            ),
+        );
+        mark_pending_failed(message_id, sender_pk);
+    }
+    Ok(())
 }
 
-/// Seed + drain read acks when hub opens room or read gate turns on (delivery mode).
+/// Queue read acks when hub opens room or read gate turns on (delivery mode).
 pub fn queue_delivery_read_catchup(sender_pk: &str) {
     if !crate::delivery_runtime::delivery_mode_enabled() {
         return;
@@ -206,12 +213,10 @@ pub fn queue_delivery_read_catchup(sender_pk: &str) {
     if !is_valid_public_key_hex(&pk) {
         return;
     }
-    seed_frozen_leave_backlogs(Some(&pk));
     seed_read_acks_for_sender(&pk);
-    drain_pending_read_acks(true);
 }
 
-/// Leave / switch room: flush read backlog for the contact we left (frozen cutoff).
+/// Leave / switch room: queue read backlog for the contact we left (frozen cutoff).
 pub fn dispatch_delivery_leave_drain(left_pk: &str) {
     if !crate::delivery_runtime::delivery_mode_enabled() {
         return;
@@ -221,12 +226,11 @@ pub fn dispatch_delivery_leave_drain(left_pk: &str) {
         return;
     }
     seed_read_acks_for_sender(&pk);
-    drain_pending_read_acks(true);
 }
 
 /// After inbound delivery ack — send read receipt on the worker session when read gate is open.
 pub async fn try_read_ack_after_inbound_async(
-    session: &mut crate::delivery_client::DeliverySession,
+    session: &mut DeliverySession,
     message_id: &str,
     sender_wire: &str,
 ) {
@@ -248,51 +252,21 @@ pub async fn try_read_ack_after_inbound_async(
     }
     // Queue first so ~1s upkeep retries if this attempt fails or the process dies mid-flight.
     enqueue_pending(message_id, &sender);
-    if !claim_in_flight(message_id) {
-        return;
-    }
-    let _guard = ReadAckInFlightGuard::new(message_id);
-    let result = session.inbox_read(message_id, &sender).await;
-    match result {
-        Ok(()) => {
-            if !patch_read_ack_sent(message_id) {
-                native_log::warn(
-                    "delivery_read",
-                    format!(
-                        "inbox.read ok but transcript patch failed mid={message_id} sender={sender}"
-                    ),
-                );
-                bump_pending_retry_timestamp(message_id, &sender);
-            } else {
-                dequeue_pending(message_id, &sender);
-                native_log::info(
-                    "delivery_read",
-                    format!("inbox.read sent mid={message_id} sender={sender}"),
-                );
-            }
-        }
-        Err(e) => {
-            native_log::warn(
-                "delivery_read",
-                format!("inbox.read failed mid={message_id} sender={sender}: {e}"),
-            );
-            bump_pending_retry_timestamp(message_id, &sender);
-        }
-    }
+    // A failed try stays queued and is logged there.
+    let _ = send_inbox_read(session, message_id, &sender).await;
 }
 
 /// Contacts left without `dispatch_delivery_leave_drain` (e.g. foreground synced before
 /// `SetForegroundPeer`) still need leave backlog seeded from `chat_room_exit_at_ms`.
 const MAX_FROZEN_LEAVE_SEED_PER_TICK: usize = 2;
 
-fn seed_frozen_leave_backlogs(except_sender: Option<&str>) {
+fn seed_frozen_leave_backlogs() {
     let Some(ns) = active_app_namespace() else {
         return;
     };
     let Ok(contacts) = crate::contacts_v1::list_contacts(&ns) else {
         return;
     };
-    let except = except_sender.map(normalize_pk);
     let mut seeded = 0usize;
     for c in contacts {
         if seeded >= MAX_FROZEN_LEAVE_SEED_PER_TICK {
@@ -300,9 +274,6 @@ fn seed_frozen_leave_backlogs(except_sender: Option<&str>) {
         }
         let pk = normalize_pk(&c.public_key_hex);
         if !is_valid_public_key_hex(&pk) {
-            continue;
-        }
-        if except.as_ref() == Some(&pk) {
             continue;
         }
         if may_send_read_ack_for_contact_pk(&pk) {
@@ -317,12 +288,12 @@ fn seed_frozen_leave_backlogs(except_sender: Option<&str>) {
 }
 
 /// ~1s upkeep hook from the delivery worker receive loop.
-pub fn delivery_read_ack_upkeep() {
+pub async fn delivery_read_ack_upkeep(session: &mut DeliverySession) {
     if !crate::delivery_runtime::delivery_mode_enabled() {
         return;
     }
-    seed_frozen_leave_backlogs(None);
-    drain_pending_read_acks(false);
+    seed_frozen_leave_backlogs();
+    drain_pending_read_acks(session).await;
 }
 
 fn seed_read_acks_for_sender(sender_pk: &str) {
@@ -365,7 +336,7 @@ fn seed_read_acks_for_sender(sender_pk: &str) {
 }
 
 enum ReadAckDrainAction {
-    /// `queued_at_ms` inside ~1s retry window.
+    /// Failed before and has to wait.
     SkipRateLimit,
     /// No app namespace yet (transient).
     SkipWait,
@@ -375,9 +346,8 @@ enum ReadAckDrainAction {
     Drop,
 }
 
-fn read_ack_drain_action(item: &PendingDeliveryReadAck, force: bool, now: i64) -> ReadAckDrainAction {
-    const RETRY_MS: i64 = 1000;
-    if !force && now.saturating_sub(item.queued_at_ms) < RETRY_MS {
+fn read_ack_drain_action(item: &PendingDeliveryReadAck, now: i64) -> ReadAckDrainAction {
+    if now < item.next_try_at_ms {
         return ReadAckDrainAction::SkipRateLimit;
     }
     let Some(ns) = active_app_namespace() else {
@@ -398,11 +368,7 @@ fn read_ack_drain_action(item: &PendingDeliveryReadAck, force: bool, now: i64) -
     ReadAckDrainAction::Drop
 }
 
-fn drain_pending_read_acks(force: bool) {
-    let Some(url) = crate::delivery_runtime::delivery_url() else {
-        return;
-    };
-    let ws_url = crate::delivery_client::ws_url_from_base(&url);
+async fn drain_pending_read_acks(session: &mut DeliverySession) {
     let pending: Vec<PendingDeliveryReadAck> = pending_mx()
         .lock()
         .ok()
@@ -410,10 +376,16 @@ fn drain_pending_read_acks(force: bool) {
         .unwrap_or_default();
     let now = now_ms();
     for item in pending {
-        match read_ack_drain_action(&item, force, now) {
+        match read_ack_drain_action(&item, now) {
             ReadAckDrainAction::SkipRateLimit | ReadAckDrainAction::SkipWait | ReadAckDrainAction::Drop => {}
             ReadAckDrainAction::Send => {
-                let _ = send_inbox_read(&ws_url, &item.message_id, &item.sender_wire);
+                if send_inbox_read(session, &item.message_id, &item.sender_wire)
+                    .await
+                    .is_err()
+                {
+                    // The rest goes in the next pass, without the one that failed.
+                    return;
+                }
             }
         }
     }
@@ -612,7 +584,7 @@ mod tests {
     }
 
     #[test]
-    fn bump_pending_retry_timestamp_refreshes_entry() {
+    fn a_failed_receipt_waits_before_the_next_try() {
         let _serial = pending_test_lock();
         let mid = "bump-retry-mid";
         let secret = crate::identity::generate_secret(crate::identity::IdentityAlgorithm::Secp256k1)
@@ -636,20 +608,21 @@ mod tests {
             .and_then(|q| {
                 q.iter()
                     .find(|p| p.message_id == mid)
-                    .map(|p| p.queued_at_ms)
+                    .map(|p| p.next_try_at_ms)
             })
             .unwrap_or(0);
-        bump_pending_retry_timestamp(mid, &sender);
+        mark_pending_failed(mid, &sender);
         let after = pending_mx()
             .lock()
             .ok()
             .and_then(|q| {
                 q.iter()
                     .find(|p| p.message_id == mid)
-                    .map(|p| p.queued_at_ms)
+                    .map(|p| p.next_try_at_ms)
             })
             .unwrap_or(0);
-        assert!(after >= before);
+        assert_eq!(before, 0);
+        assert!(after > now_ms());
         dequeue_pending(mid, &sender);
     }
 
@@ -735,7 +708,7 @@ mod tests {
             })
             .expect("pending row");
         assert!(matches!(
-            read_ack_drain_action(&item, true, now_ms()),
+            read_ack_drain_action(&item, now_ms()),
             ReadAckDrainAction::Drop
         ));
         let remaining = pending_mx()
@@ -743,6 +716,97 @@ mod tests {
             .map(|q| q.iter().any(|p| p.message_id == mid))
             .unwrap_or(true);
         assert!(!remaining);
+        crate::dm_event_handler::clear_p2p_handler_context();
+    }
+
+    /// Opening a chat with unread messages must not wait for the network, and one session is
+    /// enough for all of its receipts. One that the server refuses doesn't hold up the others.
+    #[test]
+    fn opening_a_chat_queues_and_one_session_sends_all() {
+        use crate::app_paths::configure_android_data_directory;
+        use crate::dm_event_handler::set_p2p_handler_context;
+        use crate::storage::{StorageConfig, create_or_unlock_identity_v1};
+        use ghalbol_delivery::{AppState, DeliveryConfig, app};
+        use tempfile::TempDir;
+
+        let _guard = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let _serial = pending_test_lock();
+        let td = TempDir::new().unwrap();
+        configure_android_data_directory(td.path().to_str().unwrap());
+        let ns = "test.read.one.session";
+        let cfg = StorageConfig::new(ns).with_override_data_dir(td.path());
+        let me = create_or_unlock_identity_v1(&cfg, "pw").unwrap();
+        set_p2p_handler_context(ns);
+        let (_ks, friend) = crate::create_keystore_v1("pw", None).unwrap();
+        let sender = normalize_pk(&friend.identity_wire());
+        let mids = ["one-session-a", "one-session-b", "one-session-c"];
+        for mid in mids {
+            let _ = crate::dm_transcript_store::append_if_new(
+                ns,
+                &sender,
+                StoredChatLine {
+                    local_id: mid.to_string(),
+                    text: mid.to_string(),
+                    outgoing: false,
+                    from: Some(sender.clone()),
+                    message_id: Some(mid.to_string()),
+                    delivery: "pending".to_string(),
+                    created_at_ms: Some(4_000),
+                    received_at_ms: Some(4_000),
+                    read_ack_sent: false,
+                    played_ack_sent: false,
+                    proof: None,
+                    about: None,
+                    msg_kind: "text".into(),
+                    duration_ms: None,
+                    audio_path: None,
+                    file_name: None,
+                    mime_type: None,
+                    size_bytes: None,
+                    local_path: None,
+                },
+            );
+        }
+        let queued = || {
+            pending_mx()
+                .lock()
+                .map(|q| q.iter().filter(|p| p.sender_wire == sender).count())
+                .unwrap_or(0)
+        };
+        let rt = tokio::runtime::Runtime::new().unwrap();
+        rt.block_on(async {
+            let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+            let url = format!("ws://{}/v1/ws", listener.local_addr().unwrap());
+            let router = app(AppState::new_in_memory(DeliveryConfig::default()).unwrap());
+            tokio::spawn(async move {
+                let _ = axum::serve(listener, router).await;
+            });
+            let mut from = crate::delivery_client::connect_and_auth(&url, &friend, None)
+                .await
+                .unwrap();
+            for mid in mids {
+                from.upload_text(&friend, mid, &me.identity_wire(), "hi", None, 4_000, None)
+                    .await
+                    .unwrap();
+            }
+            seed_read_acks_for_sender(&sender);
+            assert_eq!(queued(), mids.len());
+            let mut session = crate::delivery_client::connect_and_auth(&url, &me, None)
+                .await
+                .unwrap();
+            // The server has no "delivered" for the second one, so it refuses its "read".
+            for mid in [mids[0], mids[2]] {
+                session.inbox_ack(mid, &sender).await.unwrap();
+            }
+            drain_pending_read_acks(&mut session).await;
+            drain_pending_read_acks(&mut session).await;
+        });
+        let sent = mids.map(|mid| patch_already_sent(ns, &sender, mid));
+        assert_eq!(sent, [true, false, true]);
+        assert_eq!(queued(), 1);
+        dequeue_pending(mids[1], &sender);
         crate::dm_event_handler::clear_p2p_handler_context();
     }
 
@@ -776,7 +840,8 @@ mod tests {
                 q.push(PendingDeliveryReadAck {
                     message_id: format!("fill-{i}"),
                     sender_wire: sender.clone(),
-                    queued_at_ms: i as i64,
+                    failed_tries: 0,
+                    next_try_at_ms: i as i64,
                 });
             }
         }
@@ -796,7 +861,7 @@ mod tests {
     }
 
     #[test]
-    fn read_ack_drain_rate_limits_fresh_pending_without_force() {
+    fn read_ack_drain_waits_after_a_failed_try() {
         let _serial = pending_test_lock();
         let secret = crate::identity::generate_secret(crate::identity::IdentityAlgorithm::Secp256k1)
             .expect("secret");
@@ -809,14 +874,15 @@ mod tests {
         let item = PendingDeliveryReadAck {
             message_id: "rate-limit-mid".into(),
             sender_wire: normalize_pk(&sender),
-            queued_at_ms: now_ms(),
+            failed_tries: 1,
+            next_try_at_ms: now_ms() + 1_000,
         };
         assert!(matches!(
-            read_ack_drain_action(&item, false, item.queued_at_ms),
+            read_ack_drain_action(&item, item.next_try_at_ms - 1),
             ReadAckDrainAction::SkipRateLimit
         ));
         assert!(matches!(
-            read_ack_drain_action(&item, false, item.queued_at_ms + 1_500),
+            read_ack_drain_action(&item, item.next_try_at_ms),
             ReadAckDrainAction::SkipWait | ReadAckDrainAction::Send | ReadAckDrainAction::Drop
         ));
     }
@@ -991,7 +1057,7 @@ mod tests {
         }
         crate::p2p::sync_foreground_peer_now(Some(open.clone()));
         crate::p2p::set_app_ack_read_enabled(true);
-        seed_frozen_leave_backlogs(Some(&open));
+        seed_frozen_leave_backlogs();
         let seeded = pending_mx()
             .lock()
             .map(|q| {
@@ -1083,7 +1149,7 @@ mod tests {
             .and_then(|q| q.iter().find(|p| p.message_id == mid).cloned())
             .expect("pending");
         assert!(matches!(
-            read_ack_drain_action(&item, true, now_ms()),
+            read_ack_drain_action(&item, now_ms()),
             ReadAckDrainAction::Drop
         ));
         assert!(

@@ -283,7 +283,6 @@ msg_saved_to	{path}-o ra·kingaha
 msg_saved_to_downloads_as	Downloads-o {name} bimungchi ra·kingaha
 msg_could_not_save_attachment	File-ko ra·kingna man·jaha: {error}
 msg_attachment_missing	File-a dongja
-msg_attachment_too_large_to_save	File-a ra·kingna dal·bata
 msg_attachment_too_large	File-a dal·bata.
 msg_attachment_empty	File-o maiba dongja.
 msg_attachment_offer_expired	Ia file-ko da·o ra·na man·ja — uni somoi bon·aha.

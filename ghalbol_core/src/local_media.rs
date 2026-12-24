@@ -2,11 +2,14 @@
 //!
 //! Callers keep using the path a file would have without encryption (`…/attach/downloads/{id}-{name}`,
 //! `…/voice/{id}.opus`): that is what transcript rows hold, old and new. On disk the bytes are
-//! sealed in `media/` under a name that gives nothing away. Unencrypted files of earlier versions
+//! sealed in `media/` under a name that gives nothing away: small ones as a whole, large ones in
+//! pieces ([`crate::piece_file`]), so that they never have to fit in memory. Unencrypted files of earlier versions
 //! are still read until [`crate::local_upgrade`] has moved them.
 
 use std::fs;
+use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
+use std::sync::Mutex;
 
 #[cfg(not(target_os = "android"))]
 use rand_core::{OsRng, RngCore};
@@ -14,6 +17,7 @@ use zeroize::Zeroizing;
 
 use crate::app_paths::{moved_store_name, resolve_user_file_path, store_relative_name, ui_data_dir};
 use crate::local_store::{self, StoreKey};
+use crate::piece_file::{self, PIECE_BYTES, PieceFile, piece_count, piece_len};
 use crate::storage::StorageConfig;
 
 const MEDIA_DIR: &str = "media";
@@ -54,6 +58,102 @@ pub(crate) fn write(cfg: &StorageConfig, path: &Path, bytes: &[u8]) -> Result<()
     write_sealed(cfg, &key, &name, bytes).map(|_| ())
 }
 
+/// Save what `content` gives, piece by piece, as a file of the app's own store. The file appears
+/// only once it is complete. Returns its size.
+#[cfg_attr(not(any(test, target_os = "android")), expect(dead_code))]
+pub(crate) fn write_from(cfg: &StorageConfig, path: &Path, content: &mut dyn Read) -> Result<u64, String> {
+    let name = path
+        .to_str()
+        .and_then(|p| store_relative_name(cfg, p))
+        .ok_or("file path outside app storage")?;
+    let key = local_store::current_key().map_err(|e| e.to_string())?;
+    let sealed = sealed_path(cfg, &key, &name)?;
+    let part = piece_file::part_path(&sealed);
+    let written = PieceFile::write_all(&part, &key, &label(&name), content).and_then(|len| {
+        fs::rename(&part, &sealed)?;
+        local_store::sync_dir(&sealed);
+        Ok(len)
+    });
+    if written.is_err() {
+        let _ = fs::remove_file(&part);
+    }
+    written.map_err(|e| e.to_string())
+}
+
+/// A stored file, or one the person sent from elsewhere, read piece by piece.
+pub(crate) enum Source {
+    Pieces(PieceFile),
+    Plain { file: Mutex<fs::File>, len: u64 },
+    /// Small files are sealed as a whole.
+    Whole(Zeroizing<Vec<u8>>),
+}
+
+impl Source {
+    fn plain(path: &Path) -> Result<Self, String> {
+        let file = fs::File::open(path).map_err(|e| e.to_string())?;
+        let meta = file.metadata().map_err(|e| e.to_string())?;
+        if !meta.is_file() {
+            return Err("not a file".into());
+        }
+        Ok(Self::Plain { file: Mutex::new(file), len: meta.len() })
+    }
+
+    fn sealed(path: &Path, key: &StoreKey, name: &str) -> Result<Self, String> {
+        if piece_file::is_piece_file(path) {
+            return PieceFile::open(path, key, &label(name)).map(Self::Pieces).map_err(|e| e.to_string());
+        }
+        let bytes = fs::read(path).map_err(|e| e.to_string())?;
+        let plain = key.open(&label(name), bytes).map_err(|e| e.to_string())?;
+        Ok(Self::Whole(Zeroizing::new(plain)))
+    }
+
+    pub(crate) fn len(&self) -> u64 {
+        match self {
+            Self::Pieces(f) => f.len(),
+            Self::Plain { len, .. } => *len,
+            Self::Whole(bytes) => bytes.len() as u64,
+        }
+    }
+
+    pub(crate) fn read_piece(&self, index: u64) -> Result<Vec<u8>, String> {
+        let len = piece_len(self.len(), index);
+        let start = index.saturating_mul(PIECE_BYTES as u64);
+        match self {
+            Self::Pieces(f) => f.read_piece(index).map_err(|e| e.to_string()),
+            Self::Plain { file, .. } => {
+                let mut out = vec![0u8; len];
+                let mut file = file.lock().unwrap_or_else(|e| e.into_inner());
+                file.seek(SeekFrom::Start(start))
+                    .and_then(|_| file.read_exact(&mut out))
+                    .map_err(|e| e.to_string())?;
+                Ok(out)
+            }
+            Self::Whole(bytes) => {
+                let start = usize::try_from(start).map_err(|e| e.to_string())?;
+                bytes.get(start..start + len).map(<[u8]>::to_vec).ok_or("past the end".into())
+            }
+        }
+    }
+
+    /// The whole content, to `out`.
+    pub(crate) fn copy_to(&self, out: &mut dyn Write) -> Result<(), String> {
+        for index in 0..piece_count(self.len()) {
+            let piece = Zeroizing::new(self.read_piece(index)?);
+            out.write_all(&piece).map_err(|e| e.to_string())?;
+        }
+        Ok(())
+    }
+
+    fn into_bytes(self) -> Result<Vec<u8>, String> {
+        if let Self::Whole(mut bytes) = self {
+            return Ok(std::mem::take(&mut *bytes));
+        }
+        let mut out = Vec::with_capacity(usize::try_from(self.len()).map_err(|e| e.to_string())?);
+        self.copy_to(&mut out)?;
+        Ok(out)
+    }
+}
+
 /// Name inside the store of the file a transcript row's path means, also after the app's data was
 /// moved to another device or folder.
 fn own_name(cfg: &StorageConfig, path: &str) -> Option<String> {
@@ -67,32 +167,38 @@ fn own_name(cfg: &StorageConfig, path: &str) -> Option<String> {
 /// Read a file by the path a transcript row holds. Files the person sent from elsewhere on a
 /// computer are read where they are.
 pub(crate) fn read(cfg: &StorageConfig, path: &str) -> Result<Vec<u8>, String> {
-    let Some(name) = own_name(cfg, path) else {
-        return fs::read(path.trim()).map_err(|e| e.to_string());
-    };
-    read_own(cfg, path, &name)
+    source(cfg, path)?.into_bytes()
 }
 
 /// Like [`read`], but refuses anything outside the app's own store.
 pub(crate) fn read_own_file(cfg: &StorageConfig, path: &str) -> Result<Vec<u8>, String> {
-    let name = own_name(cfg, path).ok_or("file path outside app storage")?;
-    read_own(cfg, path, &name)
+    own_source(cfg, path)?.into_bytes()
 }
 
-fn read_own(cfg: &StorageConfig, path: &str, name: &str) -> Result<Vec<u8>, String> {
+/// Like [`read`], piece by piece.
+pub(crate) fn source(cfg: &StorageConfig, path: &str) -> Result<Source, String> {
+    match own_name(cfg, path) {
+        Some(name) => own_source_named(cfg, path, &name),
+        None => Source::plain(Path::new(path.trim())),
+    }
+}
+
+/// Like [`read_own_file`], piece by piece.
+pub(crate) fn own_source(cfg: &StorageConfig, path: &str) -> Result<Source, String> {
+    let name = own_name(cfg, path).ok_or("file path outside app storage")?;
+    own_source_named(cfg, path, &name)
+}
+
+fn own_source_named(cfg: &StorageConfig, path: &str, name: &str) -> Result<Source, String> {
     let key = local_store::current_key().map_err(|e| e.to_string())?;
     let sealed = sealed_path(cfg, &key, name)?;
-    let open = || -> Result<Vec<u8>, String> {
-        let bytes = fs::read(&sealed).map_err(|e| e.to_string())?;
-        key.open(&label(name), bytes).map_err(|e| e.to_string())
-    };
     if sealed.exists() {
-        return open();
+        return Source::sealed(&sealed, &key, name);
     }
     // Not moved yet. If it is moved between the two looks, the second one finds it.
-    match resolve_user_file_path(cfg, path).map(fs::read) {
-        Ok(Ok(bytes)) => Ok(bytes),
-        _ => open(),
+    match resolve_user_file_path(cfg, path).map(|p| Source::plain(Path::new(&p))) {
+        Ok(Ok(file)) => Ok(file),
+        _ => Source::sealed(&sealed, &key, name),
     }
 }
 
@@ -101,8 +207,13 @@ pub(crate) fn len(cfg: &StorageConfig, path: &str) -> Option<u64> {
     let file_len = |p: &Path| fs::metadata(p).ok().filter(|m| m.is_file()).map(|m| m.len());
     if let Some(name) = own_name(cfg, path) {
         let key = local_store::current_key().ok()?;
-        if let Some(n) = file_len(&sealed_path(cfg, &key, &name).ok()?) {
-            return n.checked_sub(local_store::OVERHEAD);
+        let sealed = sealed_path(cfg, &key, &name).ok()?;
+        if let Some(n) = file_len(&sealed) {
+            return if piece_file::is_piece_file(&sealed) {
+                piece_file::content_len(n)
+            } else {
+                n.checked_sub(local_store::OVERHEAD)
+            };
         }
     }
     file_len(Path::new(path.trim()))
@@ -184,7 +295,7 @@ fn open_dirs(cfg: &StorageConfig) -> Vec<PathBuf> {
 /// the app starts.
 #[cfg(not(target_os = "android"))]
 pub(crate) fn copy_for_viewer(cfg: &StorageConfig, path: &str) -> Result<PathBuf, String> {
-    let bytes = Zeroizing::new(read_own_file(cfg, path)?);
+    let content = own_source(cfg, path)?;
     remove_open_copies_in(cfg);
     let root = open_dirs(cfg).into_iter().next().ok_or("no folder to open files from")?;
     let dir = root.join(format!("{:016x}", OsRng.next_u64()));
@@ -195,7 +306,8 @@ pub(crate) fn copy_for_viewer(cfg: &StorageConfig, path: &str) -> Result<PathBuf
         fs::set_permissions(&root, fs::Permissions::from_mode(0o700)).map_err(|e| e.to_string())?;
     }
     let out = dir.join(viewer_name(path));
-    fs::write(&out, &*bytes).map_err(|e| e.to_string())?;
+    let mut file = fs::File::create(&out).map_err(|e| e.to_string())?;
+    content.copy_to(&mut file)?;
     Ok(out)
 }
 
@@ -245,6 +357,73 @@ mod tests {
         assert_eq!(on_disk.len(), 1);
         assert!(!on_disk[0].file_name().to_string_lossy().contains("passport"));
         assert!(!fs::read(on_disk[0].path()).unwrap().windows(7).any(|w| w == b"picture"));
+    }
+
+    /// Gives a little at a time, as a slow or remote file does.
+    struct Trickle<'a>(&'a [u8]);
+
+    impl Read for Trickle<'_> {
+        fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+            let n = buf.len().min(self.0.len()).min(10_007);
+            buf[..n].copy_from_slice(&self.0[..n]);
+            self.0 = &self.0[n..];
+            Ok(n)
+        }
+    }
+
+    #[test]
+    fn large_file_is_kept_in_pieces_and_read_like_any_other() {
+        let td = TempDir::new().unwrap();
+        let (cfg, root) = store(&td);
+        for len in [0, 1, PIECE_BYTES, 2 * PIECE_BYTES + 77] {
+            let content: Vec<u8> = (0..len).map(|i| (i % 251) as u8).collect();
+            let path = root.join(format!("attach/downloads/m{len}-film.mp4"));
+            let as_text = path.to_str().unwrap();
+            assert_eq!(write_from(&cfg, &path, &mut Trickle(&content)).unwrap(), len as u64);
+            assert_eq!(super::len(&cfg, as_text), Some(len as u64));
+            assert_eq!(read(&cfg, as_text).unwrap(), content);
+            assert_eq!(read_own_file(&cfg, as_text).unwrap(), content);
+            assert_eq!(fs::read(copy_for_viewer(&cfg, as_text).unwrap()).unwrap(), content);
+            remove(&cfg, as_text).unwrap();
+            assert!(read(&cfg, as_text).is_err());
+        }
+        assert_eq!(fs::read_dir(root.join(MEDIA_DIR)).unwrap().count(), 0, "nothing is left over");
+    }
+
+    #[test]
+    fn a_file_that_cannot_be_read_to_its_end_does_not_appear() {
+        struct Breaks;
+        impl Read for Breaks {
+            fn read(&mut self, _: &mut [u8]) -> std::io::Result<usize> {
+                Err(std::io::Error::other("card removed"))
+            }
+        }
+        let td = TempDir::new().unwrap();
+        let (cfg, root) = store(&td);
+        let path = root.join("attach/downloads/m1-film.mp4");
+        let start = [7u8; PIECE_BYTES * 2];
+        assert!(write_from(&cfg, &path, &mut start.chain(Breaks)).is_err());
+        assert!(read(&cfg, path.to_str().unwrap()).is_err());
+        assert_eq!(fs::read_dir(root.join(MEDIA_DIR)).unwrap().count(), 0);
+    }
+
+    #[test]
+    fn every_kind_of_file_is_read_piece_by_piece() {
+        let td = TempDir::new().unwrap();
+        let (cfg, root) = store(&td);
+        let content: Vec<u8> = (0..PIECE_BYTES + 9).map(|i| (i % 249) as u8).collect();
+        let (whole, pieces) = (root.join("attach/a.bin"), root.join("attach/b.bin"));
+        let outside = td.path().join("c.bin");
+        write(&cfg, &whole, &content).unwrap();
+        write_from(&cfg, &pieces, &mut content.as_slice()).unwrap();
+        fs::write(&outside, &content).unwrap();
+        for path in [&whole, &pieces, &outside] {
+            let source = source(&cfg, path.to_str().unwrap()).unwrap();
+            assert_eq!(source.len(), content.len() as u64);
+            assert_eq!(source.read_piece(0).unwrap(), content[..PIECE_BYTES]);
+            assert_eq!(source.read_piece(1).unwrap(), content[PIECE_BYTES..]);
+        }
+        assert!(own_source(&cfg, outside.to_str().unwrap()).is_err());
     }
 
     #[test]

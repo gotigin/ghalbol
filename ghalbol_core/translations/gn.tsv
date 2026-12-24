@@ -283,7 +283,6 @@ msg_saved_to	Oñeñongatu {path}-pe
 msg_saved_to_downloads_as	Oñeñongatu Mboguejypyre-pe {name} hérape
 msg_could_not_save_attachment	Ndaikatúi oñeñongatu marandurenda mbojuajupyre: {error}
 msg_attachment_missing	Marandurenda mbojuajupyre ndaipóri
-msg_attachment_too_large_to_save	Marandurenda mbojuajupyre tuichaiterei oñeñongatu hag̃ua
 msg_attachment_too_large	Marandurenda mbojuajupyre tuichaiterei.
 msg_attachment_empty	Marandurenda mbojuajupyre nandi.
 msg_attachment_offer_expired	Marandurenda mbojuajupyre ndaipóriveíma (ohasáma ára).

@@ -283,7 +283,6 @@ msg_saved_to	Imehifadhiwa kwenye {path}
 msg_saved_to_downloads_as	Imehifadhiwa kwenye Vipakuliwa kama {name}
 msg_could_not_save_attachment	Imeshindwa kuhifadhi kiambatisho: {error}
 msg_attachment_missing	Faili ya kiambatisho haipo
-msg_attachment_too_large_to_save	Faili ya kiambatisho ni kubwa mno kuhifadhiwa
 msg_attachment_too_large	Faili ya kiambatisho ni kubwa mno.
 msg_attachment_empty	Kiambatisho ni tupu.
 msg_attachment_offer_expired	Muda wa kupakua kiambatisho umekwisha.

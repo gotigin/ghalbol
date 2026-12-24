@@ -265,7 +265,6 @@ msg_saved_to	{path} ಡ್ ಸೇವ್ ಆಂಡ್
 msg_saved_to_downloads_as	ಡೌನ್‌ಲೋಡ್ಸ್‌ಡ್ {name} ಪಂಡ್ದ್ ಸೇವ್ ಆಂಡ್
 msg_could_not_save_attachment	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಸೇವ್ ಆಯಿಜಿ: {error}
 msg_attachment_missing	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಫೈಲ್ ತಿಕ್ಕೊಂದಿಜ್ಜಿ
-msg_attachment_too_large_to_save	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಫೈಲ್ ಸೇವ್ ಮಲ್ಪೆರೆ ಮಸ್ತ್ ಮಲ್ಲ ಉಂಡು
 msg_attachment_too_large	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಫೈಲ್ ಮಸ್ತ್ ಮಲ್ಲ ಉಂಡು.
 msg_attachment_empty	ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಖಾಲಿ ಉಂಡು.
 msg_attachment_offer_expired	ಈ ಫೈಲ್ ಪಡೆಯುನ ಸಮಯ ಮುಗಿಂಡ್.

@@ -265,7 +265,6 @@ msg_saved_to	Захавана ў {path}
 msg_saved_to_downloads_as	Захавана ў «Спампоўкі» як {name}
 msg_could_not_save_attachment	Не ўдалося захаваць далучэнне: {error}
 msg_attachment_missing	Файл далучэння адсутнічае
-msg_attachment_too_large_to_save	Файл далучэння занадта вялікі для захавання
 msg_attachment_too_large	Файл далучэння занадта вялікі.
 msg_attachment_empty	Далучэнне пустое.
 msg_attachment_offer_expired	Тэрмін дзеяння далучэння скончыўся.

@@ -283,7 +283,6 @@ msg_saved_to	Uloženo do {path}
 msg_saved_to_downloads_as	Uloženo do Stažených jako {name}
 msg_could_not_save_attachment	Přílohu se nepodařilo uložit: {error}
 msg_attachment_missing	Soubor přílohy chybí
-msg_attachment_too_large_to_save	Soubor přílohy je příliš velký na uložení
 msg_attachment_too_large	Soubor přílohy je příliš velký.
 msg_attachment_empty	Příloha je prázdná.
 msg_attachment_offer_expired	Platnost přílohy vypršela a už ji nelze stáhnout.

@@ -283,7 +283,6 @@ msg_saved_to	{path} nisqapi waqaychasqa
 msg_saved_to_downloads_as	Uraykachisqakunapi {name} sutiwan waqaychasqa
 msg_could_not_save_attachment	K'askachisqa archivota mana waqaychay atikurqanchu: {error}
 msg_attachment_missing	K'askachisqa archivoqa manam kanchu
-msg_attachment_too_large_to_save	K'askachisqa archivoqa waqaychanapaq ancha hatunmi
 msg_attachment_too_large	K'askachisqa archivoqa ancha hatunmi.
 msg_attachment_empty	K'askachisqa archivoqa ch'usaqmi.
 msg_attachment_offer_expired	K'askachisqa archivoqa manañam kanchu (pachan tukurqan).

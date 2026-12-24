@@ -283,7 +283,6 @@ msg_saved_to	შენახულია: {path}
 msg_saved_to_downloads_as	შენახულია ჩამოტვირთვებში როგორც {name}
 msg_could_not_save_attachment	დანართის შენახვა ვერ მოხერხდა: {error}
 msg_attachment_missing	დანართის ფაილი აკლია
-msg_attachment_too_large_to_save	დანართი შესანახად ძალიან დიდია
 msg_attachment_too_large	დანართი ძალიან დიდია.
 msg_attachment_empty	დანართი ცარიელია.
 msg_attachment_offer_expired	დანართი აღარ არის ხელმისაწვდომი.

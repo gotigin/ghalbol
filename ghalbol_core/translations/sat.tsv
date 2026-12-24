@@ -283,7 +283,6 @@ msg_saved_to	{path} ᱨᱮ ᱥᱟᱸᱪᱟᱣ ᱮᱱᱟ
 msg_saved_to_downloads_as	ᱰᱟᱣᱩᱱᱞᱚᱰᱥ ᱨᱮ {name} ᱧᱩᱛᱩᱢ ᱛᱮ ᱥᱟᱸᱪᱟᱣ ᱮᱱᱟ
 msg_could_not_save_attachment	ᱯᱷᱟᱭᱤᱞ ᱥᱟᱸᱪᱟᱣ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱮᱱᱟ: {error}
 msg_attachment_missing	ᱯᱷᱟᱭᱤᱞ ᱵᱟᱱᱩᱜᱼᱟ
-msg_attachment_too_large_to_save	ᱯᱷᱟᱭᱤᱞ ᱫᱚ ᱥᱟᱸᱪᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱟᱹᱰᱤ ᱢᱟᱨᱟᱝ ᱜᱮᱭᱟ
 msg_attachment_too_large	ᱯᱷᱟᱭᱤᱞ ᱟᱹᱰᱤ ᱢᱟᱨᱟᱝ ᱜᱮᱭᱟ᱾
 msg_attachment_empty	ᱯᱷᱟᱭᱤᱞ ᱠᱷᱟᱹᱞᱤ ᱜᱮᱭᱟ᱾
 msg_attachment_offer_expired	ᱯᱷᱟᱭᱤᱞ ᱦᱟᱛᱟᱣ ᱚᱠᱛᱚ ᱪᱟᱞᱟᱣ ᱮᱱᱟ᱾

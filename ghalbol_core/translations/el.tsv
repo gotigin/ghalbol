@@ -283,7 +283,6 @@ msg_saved_to	Αποθηκεύτηκε στο {path}
 msg_saved_to_downloads_as	Αποθηκεύτηκε στις Λήψεις ως {name}
 msg_could_not_save_attachment	Δεν ήταν δυνατή η αποθήκευση του συνημμένου: {error}
 msg_attachment_missing	Το συνημμένο αρχείο λείπει
-msg_attachment_too_large_to_save	Το συνημμένο είναι πολύ μεγάλο για αποθήκευση
 msg_attachment_too_large	Το συνημμένο είναι πολύ μεγάλο.
 msg_attachment_empty	Το συνημμένο είναι κενό.
 msg_attachment_offer_expired	Το συνημμένο δεν είναι πλέον διαθέσιμο.

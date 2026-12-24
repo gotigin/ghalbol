@@ -283,7 +283,6 @@ msg_saved_to	Kaydedildi: {path}
 msg_saved_to_downloads_as	İndirilenler klasörüne {name} olarak kaydedildi
 msg_could_not_save_attachment	Ek kaydedilemedi: {error}
 msg_attachment_missing	Ek dosyası eksik
-msg_attachment_too_large_to_save	Ek dosyası kaydedilemeyecek kadar büyük
 msg_attachment_too_large	Ek dosyası çok büyük.
 msg_attachment_empty	Ek boş.
 msg_attachment_offer_expired	Dosyanın süresi doldu; artık indirilemez.

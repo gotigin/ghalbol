@@ -283,7 +283,6 @@ msg_saved_to	حُفظ في {path}
 msg_saved_to_downloads_as	حُفظ في التنزيلات باسم {name}
 msg_could_not_save_attachment	تعذّر حفظ المرفق: {error}
 msg_attachment_missing	ملف المرفق مفقود
-msg_attachment_too_large_to_save	ملف المرفق كبير جدًا بحيث لا يمكن حفظه
 msg_attachment_too_large	ملف المرفق كبير جدًا.
 msg_attachment_empty	المرفق فارغ.
 msg_attachment_offer_expired	انتهت صلاحية عرض المرفق.

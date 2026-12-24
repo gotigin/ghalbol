@@ -283,7 +283,6 @@ msg_saved_to	Зачувано во {path}
 msg_saved_to_downloads_as	Зачувано во Преземања како {name}
 msg_could_not_save_attachment	Прилогот не можеше да се зачува: {error}
 msg_attachment_missing	Датотеката на прилогот недостасува
-msg_attachment_too_large_to_save	Датотеката на прилогот е преголема за зачувување
 msg_attachment_too_large	Датотеката на прилогот е преголема.
 msg_attachment_empty	Прилогот е празен.
 msg_attachment_offer_expired	Понудата за прилогот истече.

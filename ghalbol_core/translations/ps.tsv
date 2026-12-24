@@ -283,7 +283,6 @@ msg_saved_to	په {path} کې خوندي شو
 msg_saved_to_downloads_as	په ډاونلوډونو کې د {name} په نوم خوندي شو
 msg_could_not_save_attachment	ضمیمه خوندي نه شوه: {error}
 msg_attachment_missing	د ضمیمې فایل نشته
-msg_attachment_too_large_to_save	د ضمیمې فایل د خوندي کولو لپاره ډېر لوی دی
 msg_attachment_too_large	د ضمیمې فایل ډېر لوی دی.
 msg_attachment_empty	ضمیمه تشه ده.
 msg_attachment_offer_expired	د ضمیمې وړاندیز پای ته رسېدلی دی.
