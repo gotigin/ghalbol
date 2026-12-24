@@ -398,6 +398,8 @@ day_yesterday	昨日
 # ——— Options for a message ———
 reply	返信
 copy	コピー
+edit	編集
+edited	編集済み
 pin	ピン留め
 unpin	ピン留めを外す
 delete_for_me	自分の画面から削除

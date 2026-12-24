@@ -376,6 +376,8 @@ day_yesterday	ഇന്നലെ
 # ——— Options for a message ———
 reply	മറുപടി നൽകുക
 copy	പകർത്തുക
+edit	തിരുത്തുക
+edited	തിരുത്തി
 pin	പിൻ ചെയ്യുക
 unpin	അൺപിൻ ചെയ്യുക
 delete_for_me	എനിക്കായി ഇല്ലാതാക്കുക

@@ -40,6 +40,8 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   native speaker.
 - 2026-12-24: new word `call_direct` ("Direct": the call goes straight between the two devices) added
   to every pack by Claude. Not reviewed. `lep`, `grt` and `lus` still say "Direct".
+- 2026-12-24: `edit` and `edited` (changing a message that was sent) added to every pack by Claude. Not
+  reviewed. Least sure: `lep`, `grt`, `trp`, `brx`, `sat`, `mni`, `tcy`, `ks`, `dv`, `lus`, `gn`, `kha`.
 - 2026-12-24: `msg_call_no_answer` and `msg_call_declined` (a call in the chat list that nobody
   answered, or that was declined) added to every pack by Claude. Not reviewed. Least sure: `lep`,
   `trp`, `brx`, `grt`, `sat`, `gn`, `kha`, `tcy`, `mni`, `dv`, `ks`.
