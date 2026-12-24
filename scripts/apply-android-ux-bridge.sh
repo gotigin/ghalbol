@@ -49,9 +49,10 @@ for name in mouse_back_button android_slug_msdf_first_paint android_back_and_sha
   fi
 done
 
-# The Java part below calls for its Rust half.
-if [[ ! -f "$MAKEPAD_ROOT/platform/src/os/linux/shader_workers.rs" ]]; then
-  echo "error: first_screen_shaders.rs.patch is not in $MAKEPAD_ROOT. Delete that folder, run 'cargo fetch' and build again." >&2
+# The Java part below calls for its Rust half. A folder patched before `open_window` crashes when the
+# app is opened again in the same process.
+if ! grep -qs 'fn open_window' "$MAKEPAD_ROOT/platform/src/os/linux/shader_workers.rs"; then
+  echo "error: the newest first_screen_shaders.rs.patch is not in $MAKEPAD_ROOT. Delete that folder, run 'cargo fetch' and build again." >&2
   exit 1
 fi
 

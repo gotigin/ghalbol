@@ -371,7 +371,7 @@ new file mode 100644
 index 00000000..d25d5bfc
 --- /dev/null
 +++ b/platform/src/os/linux/shader_workers.rs
-@@ -0,0 +1,341 @@
+@@ -0,0 +1,401 @@
 +//! GL programs are compiled on threads of their own, so that the first screen only waits for the
 +//! programs it draws with and nothing later stops the app.
 +//!
@@ -391,12 +391,14 @@ index 00000000..d25d5bfc
 +        collections::{HashMap, HashSet, VecDeque},
 +        ffi::{CStr, CString},
 +        sync::{Mutex, MutexGuard, OnceLock},
++        thread::ThreadId,
 +    },
 +};
 +
 +const EGL_EXTENSIONS: egl_sys::EGLint = 0x3055;
 +
 +struct Job {
++    window: Option<ThreadId>,
 +    id: usize,
 +    vertex: String,
 +    pixel: String,
@@ -406,6 +408,9 @@ index 00000000..d25d5bfc
 +
 +#[derive(Default)]
 +struct State {
++    /// The thread that draws the current window. On Android the process outlives a window, and the
++    /// next one has a thread of its own and starts its shader ids at 0 again.
++    window: Option<ThreadId>,
 +    queue: VecDeque<Job>,
 +    /// By shader id: false while it waits or is compiled, true once a thread is done with it.
 +    done: HashMap<usize, bool>,
@@ -417,12 +422,24 @@ index 00000000..d25d5bfc
 +}
 +
 +impl State {
++    /// Forget what the last window wanted. Its threads finish the program they are at.
++    fn open_window(&mut self, window: ThreadId) {
++        if self.window != Some(window) {
++            *self = State {
++                window: Some(window),
++                threads: self.threads,
++                ..State::default()
++            };
++        }
++    }
++
 +    fn push(&mut self, id: usize, vertex: &str, pixel: &str, wanted: bool) {
 +        if self.broken || self.done.contains_key(&id) {
 +            return;
 +        }
 +        self.done.insert(id, false);
 +        self.queue.push_back(Job {
++            window: self.window,
 +            id,
 +            vertex: vertex.to_string(),
 +            pixel: pixel.to_string(),
@@ -438,11 +455,17 @@ index 00000000..d25d5bfc
 +    }
 +}
 +
-+/// What a thread needs to make its own context.
++/// What a thread needs to make its own context. It is kept for the life of the process, so nothing
++/// in it may belong to one window.
 +#[derive(Clone)]
 +struct Egl {
 +    display: usize,
++    #[cfg(not(target_os = "android"))]
 +    config: usize,
++    #[cfg(target_os = "android")]
++    initialize: egl_sys::PFNEGLINITIALIZEPROC,
++    #[cfg(target_os = "android")]
++    terminate: egl_sys::PFNEGLTERMINATEPROC,
 +    choose_config: egl_sys::PFNEGLCHOOSECONFIGPROC,
 +    create_context: egl_sys::PFNEGLCREATECONTEXTPROC,
 +    destroy_context: egl_sys::PFNEGLDESTROYCONTEXTPROC,
@@ -474,6 +497,8 @@ index 00000000..d25d5bfc
 +    config: egl_sys::EGLConfig,
 +    os_type: &OsType,
 +) {
++    #[cfg(target_os = "android")]
++    let _ = config;
 +    WORKERS.get_or_init(|| {
 +        let wanted = cfg!(target_os = "android")
 +            || std::env::var("MAKEPAD_SHADER_THREADS").is_ok_and(|v| v == "1");
@@ -488,10 +513,17 @@ index 00000000..d25d5bfc
 +                CStr::from_ptr(text).to_string_lossy().into_owned()
 +            }
 +        };
++        // A window closes its library when it goes. The functions are needed for longer.
++        std::mem::forget(LibEgl::try_load());
 +        Some(ShaderWorkers {
 +            egl: Egl {
 +                display: display as usize,
++                #[cfg(not(target_os = "android"))]
 +                config: config as usize,
++                #[cfg(target_os = "android")]
++                initialize: libegl.eglInitialize,
++                #[cfg(target_os = "android")]
++                terminate: libegl.eglTerminate,
 +                choose_config: libegl.eglChooseConfig,
 +                create_context: libegl.eglCreateContext,
 +                destroy_context: libegl.eglDestroyContext,
@@ -507,6 +539,9 @@ index 00000000..d25d5bfc
 +            state: Mutex::default(),
 +        })
 +    });
++    if let Some(workers) = get() {
++        workers.state().open_window(std::thread::current().id());
++    }
 +}
 +
 +/// One core stays free for the app itself.
@@ -570,6 +605,9 @@ index 00000000..d25d5bfc
 +    #[cfg(target_os = "android")]
 +    pub fn missing(&self) -> Option<(usize, usize)> {
 +        let state = self.state();
++        if state.window != Some(std::thread::current().id()) {
++            return None;
++        }
 +        let ready = |id: &&usize| state.done.get(id).copied().unwrap_or(true);
 +        let count = state.missing.len();
 +        (count > 0).then(|| (state.missing.iter().filter(ready).count(), count))
@@ -611,7 +649,11 @@ index 00000000..d25d5bfc
 +                start.elapsed().as_millis(),
 +                if job.wanted { ", for this screen" } else { "" }
 +            );
-+            self.state().done.insert(job.id, true);
++            let mut state = self.state();
++            if state.window == job.window {
++                state.done.insert(job.id, true);
++            }
++            drop(state);
 +            crate::os::linux::wake_ui_event_loop();
 +        }
 +    }
@@ -627,10 +669,20 @@ index 00000000..d25d5bfc
 +impl<'a> Context<'a> {
 +    fn new(egl: &'a Egl) -> Option<Self> {
 +        let display = egl.display as egl_sys::EGLDisplay;
++        #[cfg(not(target_os = "android"))]
 +        let mut config = egl.config as egl_sys::EGLConfig;
++        // The one of the drawing thread is gone with its window.
++        #[cfg(target_os = "android")]
++        let mut config = std::ptr::null_mut();
 +        let mut surface = egl_sys::EGL_NO_SURFACE;
 +        unsafe {
-+            if !egl.surfaceless {
++            // Android counts these calls: the display stays until the last thread has released it,
++            // also when the window has.
++            #[cfg(target_os = "android")]
++            if (egl.initialize?)(display, std::ptr::null_mut(), std::ptr::null_mut()) == 0 {
++                return None;
++            }
++            if cfg!(target_os = "android") || !egl.surfaceless {
 +                let wanted = [
 +                    egl_sys::EGL_SURFACE_TYPE,
 +                    egl_sys::EGL_PBUFFER_BIT,
@@ -643,8 +695,11 @@ index 00000000..d25d5bfc
 +                    == 0
 +                    || found == 0
 +                {
++                    release(egl, egl_sys::EGL_NO_CONTEXT, surface);
 +                    return None;
 +                }
++            }
++            if !egl.surfaceless {
 +                let size = [
 +                    egl_sys::EGL_WIDTH,
 +                    1,
@@ -654,6 +709,7 @@ index 00000000..d25d5bfc
 +                ];
 +                surface = (egl.create_pbuffer?)(display, config, size.as_ptr() as _);
 +                if surface == egl_sys::EGL_NO_SURFACE {
++                    release(egl, egl_sys::EGL_NO_CONTEXT, surface);
 +                    return None;
 +                }
 +            }
@@ -711,5 +767,9 @@ index 00000000..d25d5bfc
 +    }
 +    if let (Some(destroy), false) = (egl.destroy_surface, surface.is_null()) {
 +        destroy(display, surface);
++    }
++    #[cfg(target_os = "android")]
++    if let Some(terminate) = egl.terminate {
++        terminate(display);
 +    }
 +}
