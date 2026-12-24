@@ -60,6 +60,7 @@ impl PieceFile {
     }
 
     /// Continue a file that [`Self::create`] started for `len` bytes.
+    #[cfg_attr(not(test), expect(dead_code, reason = "file transfers will continue half-received files"))]
     pub(crate) fn resume(path: &Path, key: &StoreKey, label: &str, len: u64) -> io::Result<Self> {
         let mut file = OpenOptions::new().read(true).write(true).open(path)?;
         let bound = read_header(&mut file, label)?;
