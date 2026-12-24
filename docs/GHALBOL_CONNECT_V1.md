@@ -216,8 +216,9 @@ keys, on its own socket. Its offer (`relay_v1` in the `ice` signal) names no add
 in the peer's offer are ignored, and the socket talks only to the server that the bridge is connected
 to, so neither side can learn the other's address. It starts at once where a direct path is not allowed,
 otherwise after 3 seconds without one. It joins again every 3 seconds, and every half second
-while nothing arrives, so a new network address is followed without a new connection. When the bridge
-itself goes through Tor, it is not used.
+while nothing arrives, so a new network address is followed without a new connection. A place ends with its bridge:
+when nothing arrives and there is a new bridge, the next attempt starts at once. When the bridge
+itself goes through Tor, the relay is not used.
 
 Where a path loses packets and its round trip is 150 ms or more, every picture is sent a second time
 70 ms later (`SECOND_COPY_AFTER`), because a resend after a loss would come too late to be shown. The picture is then at most 960 wide, so

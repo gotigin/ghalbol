@@ -78,7 +78,7 @@ const DIRECT_FIRST: Duration = Duration::from_secs(3);
 /// Tell the relay this often where we are, and more often while nothing arrives.
 const REJOIN: Duration = Duration::from_secs(3);
 const REJOIN_SILENT: Duration = Duration::from_millis(500);
-/// Joining again did not help for this long: the bridge itself may be a new one.
+/// Joining again did not help for this long: start over.
 const RELAY_LOST: Duration = Duration::from_secs(6);
 const MAX_ADDRS: usize = 8;
 const PROBE_INTERVAL: Duration = Duration::from_millis(150);
@@ -421,6 +421,12 @@ async fn relay_wanted(hooks: &CallHooks, offers: &watch::Receiver<Option<Offer>>
     }
 }
 
+/// The place on the relay ends with its bridge, so joining again helps only on the new one.
+fn has_new_bridge(peer: &str, used: &Option<String>) -> bool {
+    let now = crate::call_relay::bridge_for(peer);
+    now.is_some() && now != *used
+}
+
 async fn run_way(hooks: &CallHooks, way: Way) {
     let (offer_tx, mut offers) = watch::channel(None);
     if let Ok(mut g) = slots().lock() {
@@ -451,6 +457,7 @@ async fn run_way(hooks: &CallHooks, way: Way) {
         }
         attempt = peer_attempt(&offers).max(attempt + 1);
         let started = Instant::now();
+        let bridge = crate::call_relay::bridge_for(&hooks.peer);
         // Dropping the attempt closes its socket and connection.
         let outcome = tokio::select! {
             o = run_attempt(hooks, way, attempt, &mut offers) => o,
@@ -474,13 +481,17 @@ async fn run_way(hooks: &CallHooks, way: Way) {
         if started.elapsed() > RETRY_MAX {
             retry = RETRY_FIRST;
         }
-        // Wait, unless the other side already started the next attempt or our network changed: a
-        // new network may allow what the last one did not.
+        // Wait, unless the other side already started the next attempt, or our network or bridge
+        // changed: a new one may allow what the last one did not.
         let until = Instant::now() + retry;
         retry = (retry * 2).min(RETRY_MAX);
         let addrs = local_addrs(1);
         let mut checked = Instant::now();
         while Instant::now() < until && peer_attempt(&offers) <= attempt && !(hooks.ended)() {
+            if way == Way::Relay && has_new_bridge(&hooks.peer, &bridge) {
+                retry = RETRY_FIRST;
+                break;
+            }
             tokio::time::sleep(Duration::from_millis(100)).await;
             if checked.elapsed() > NETWORK_CHECK {
                 checked = Instant::now();
@@ -642,6 +653,7 @@ async fn receive(
     let conn = &link.conn;
     let way = if relay.is_some() { Way::Relay } else { Way::Direct };
     let mut joined_at = Instant::now();
+    let bridge = relay.map(|r| r.bridge_id().to_string());
     let mut network = WorkingNetwork::new(local_addrs(port));
     let mut heard = conn.stats().udp_rx.datagrams;
     let mut heard_at = Instant::now();
@@ -714,6 +726,9 @@ async fn receive(
                     );
                 }
                 if let Some(relay) = relay {
+                    if silent && has_new_bridge(&hooks.peer, &bridge) {
+                        return Err("the bridge was replaced".into());
+                    }
                     if heard_at.elapsed() > RELAY_LOST {
                         return Err("the bridge passes nothing on over UDP".into());
                     }
@@ -1538,6 +1553,8 @@ mod tests {
 
     /// A bridged call's two sides in this process, with the real server between them.
     struct Relayed {
+        relay: Arc<ghalbol_coord::relay::Relay>,
+        peers: [String; 2],
         calls: [String; 2],
         signals: Arc<Mutex<Vec<serde_json::Value>>>,
         got: Arc<Mutex<Vec<(usize, bool, Vec<u8>)>>>,
@@ -1592,7 +1609,7 @@ mod tests {
                 run(hooks).await;
             })
         });
-        Relayed { calls, signals, got, ended, sides: sides.into(), place, _tickets: held }
+        Relayed { relay, peers, calls, signals, got, ended, sides: sides.into(), place, _tickets: held }
     }
 
     async fn within(secs: u64, what: &str, mut done: impl FnMut() -> bool) {
@@ -1647,6 +1664,13 @@ mod tests {
         // The end of the bridge ends it.
         drop(call.place.take());
         within(5, "silent after the bridge", || call.calls.iter().all(|c| !has_link(c))).await;
+        // A new bridge carries it on at once.
+        let tokens = ["relay-1-c", "relay-1-d"];
+        let _place = call.relay.open(tokens, 0);
+        let server = ([127, 0, 0, 1], port).into();
+        let _held = [0, 1].map(|i| crate::call_relay::hold(&call.peers[i], server, tokens[i], tokens[i]));
+        within(3, "linked on the new bridge", || call.calls.iter().all(|c| has_link(c))).await;
+        call.voice_arrives(0, 3).await;
         call.finish().await;
     }
 
