@@ -60,7 +60,7 @@ about	Ghal Bol क परिचय
 about_body	एंड-टू-एंड एन्क्रिप्टेड मैसेंजर। सब डिवाइस अपन बातचीतक रिकॉर्ड अपने रखैत अछि।
 no_status	कोनो स्टेटस नहि
 save_backup	अपन बैकअप सहेजू
-save_backup_body	चैट उपयोग करबासँ पहिने एन्क्रिप्ट कएल बैकअप सहेजू। एकरा आ अहाँक ऐप पासवर्डक बिना ई पहिचान वापस नहि भेटि सकैत अछि।
+save_backup_body	चैट उपयोग करबासँ पहिने एन्क्रिप्ट कएल बैकअप सहेजू।
 back	पाछाँ
 join_go	जुड़ू
 add_go	संपर्क जोड़ू
@@ -95,6 +95,7 @@ private_key_hex	निजी कुंजी (हेक्स)
 show	देखाउ
 hide	नुकाउ
 unlock_with_biometrics	बायोमेट्रिक सँ खोलू
+forgot_password	पासवर्ड बिसरि गेलहुँ?
 delete_identity	एहि डिवाइससँ पहिचान मेटाउ
 import_keystore_backup	कीस्टोर बैकअप आयात करू
 import_backup_body	पूरा कीस्टोर JSON चिपकाउ (ghalbol-keystore.json नामसँ सहेजल फाइल)। ओएह ऐप पासवर्ड उपयोग करू जे अहाँ खोलबाक स्क्रीनपर लिखैत छी।
@@ -241,6 +242,7 @@ msg_app_namespace_required	ऐप नेमस्पेस आवश्यक �
 msg_invalid_app_namespace	ऐप नेमस्पेस मान्य नहि अछि।
 msg_too_many_unlock_attempts	खोलबाक बहुत बेसी प्रयास भेल। किछु काल बाद फेर प्रयास करू।
 msg_wrong_password	पासवर्ड गलत अछि, वा सहेजल डेटा खराब भऽ गेल अछि।
+msg_key_other_identity	ई निजी कुंजी कोनो दोसर पहिचानक अछि।
 msg_biometric_not_available	बायोमेट्रिक सँ खोलब उपलब्ध नहि अछि।
 msg_biometric_enabled	बायोमेट्रिक सँ खोलब चालू भेल। अहाँ पहिचान स्क्रीन सँ खोलि सकैत छी।
 msg_identity_deleted	पहिचान एहि डिवाइससँ मेटाओल गेल
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	चिपकाओल बैकअप {mb} MB सँ 
 msg_paste_keystore_backup	कीस्टोर JSON बैकअप चिपकाउ।
 msg_not_a_backup_json	ई Ghal Bol कीस्टोर बैकअप JSON नहि लगैत अछि।
 msg_not_a_backup_file	ई फाइल कीस्टोर बैकअप JSON नहि अछि।
-msg_reveal_key_warning	जकरा लग ई कुंजी आ अहाँक पासवर्ड अछि, ओ एहि पहिचानकेँ नियंत्रित कऽ सकैत अछि।
+msg_reveal_key_warning	जकरा लग ई कुंजी अछि, ओ एहि पहिचानकेँ नियंत्रित कऽ सकैत अछि।
 msg_password_changed	पासवर्ड बदलि गेल। नव बैकअप निर्यात करू। पुरान बैकअप एखनो पुराने पासवर्ड सँ खुजैत अछि।
 msg_enter_current_and_new	वर्तमान पासवर्ड आ नव पासवर्ड लिखू।
 msg_passwords_do_not_match	नव पासवर्ड आ पुष्टि मेल नहि खाइत अछि।

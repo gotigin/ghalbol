@@ -60,7 +60,7 @@ about	Oor Ghal Bol
 about_body	End-tot-end-geënkripteerde boodskapper. Elke toestel hou sy eie geskiedenis.
 no_status	Geen status gestel nie
 save_backup	Stoor jou rugsteun
-save_backup_body	Stoor die geënkripteerde rugsteun voordat jy klets. Hierdie identiteit kan nie sonder dit en jou toepassingswagwoord herwin word nie.
+save_backup_body	Stoor die geënkripteerde rugsteun voordat jy klets.
 back	Terug
 join_go	Sluit aan
 add_go	Voeg kontak by
@@ -95,6 +95,7 @@ private_key_hex	Privaat sleutel (heks)
 show	Wys
 hide	Versteek
 unlock_with_biometrics	Ontsluit met biometrie
+forgot_password	Wagwoord vergeet?
 delete_identity	Skrap identiteit op hierdie toestel
 import_keystore_backup	Voer sleutelstoor-rugsteun in
 import_backup_body	Plak die volledige sleutelstoor-JSON (die lêer gestoor as ghalbol-keystore.json). Gebruik dieselfde toepassingswagwoord wat jy op die ontsluitskerm invoer.
@@ -241,6 +242,7 @@ msg_app_namespace_required	’n Toepassingsnaamruimte is nodig.
 msg_invalid_app_namespace	Ongeldige toepassingsnaamruimte.
 msg_too_many_unlock_attempts	Te veel ontsluitpogings. Probeer binnekort weer.
 msg_wrong_password	Verkeerde wagwoord, of die gestoorde data is beskadig.
+msg_key_other_identity	Hierdie privaat sleutel behoort aan ’n ander identiteit.
 msg_biometric_not_available	Biometriese ontsluiting is nie beskikbaar nie.
 msg_biometric_enabled	Biometriese ontsluiting is aangeskakel. Jy kan vanaf die identiteitskerm ontsluit.
 msg_identity_deleted	Identiteit van hierdie toestel geskrap
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	Die geplakte rugsteun is groter as {mb} MB
 msg_paste_keystore_backup	Plak die sleutelstoor-JSON-rugsteun.
 msg_not_a_backup_json	Dit lyk nie soos ’n Ghal Bol-sleutelstoor-rugsteun-JSON nie.
 msg_not_a_backup_file	Daardie lêer is nie ’n sleutelstoor-rugsteun-JSON nie.
-msg_reveal_key_warning	Enigiemand met hierdie sleutel en jou wagwoord kan hierdie identiteit beheer.
+msg_reveal_key_warning	Enigiemand met hierdie sleutel kan hierdie identiteit beheer.
 msg_password_changed	Wagwoord verander. Voer ’n nuwe rugsteun uit. Ouer rugsteune gebruik steeds die ou wagwoord.
 msg_enter_current_and_new	Voer die huidige wagwoord en ’n nuwe wagwoord in.
 msg_passwords_do_not_match	Die nuwe wagwoord en bevestiging stem nie ooreen nie.

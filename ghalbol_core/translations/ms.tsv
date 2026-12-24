@@ -56,7 +56,7 @@ about	Perihal Ghal Bol
 about_body	Aplikasi pesanan yang disulitkan hujung ke hujung. Setiap peranti menyimpan transkripnya sendiri.
 no_status	Tiada status ditetapkan
 save_backup	Simpan sandaran anda
-save_backup_body	Simpan sandaran yang disulitkan sebelum menggunakan sembang. Identiti ini tidak boleh dipulihkan tanpa sandaran itu dan kata laluan apl anda.
+save_backup_body	Simpan sandaran yang disulitkan sebelum menggunakan sembang.
 back	Kembali
 join_go	Sertai
 add_go	Tambah kenalan
@@ -89,6 +89,7 @@ private_key_hex	Kunci peribadi (hex)
 show	Tunjuk
 hide	Sembunyi
 unlock_with_biometrics	Buka kunci dengan biometrik
+forgot_password	Lupa kata laluan?
 delete_identity	Padam identiti pada peranti ini
 import_keystore_backup	Import sandaran keystore
 import_backup_body	Tampal keseluruhan JSON keystore (fail yang disimpan sebagai ghalbol-keystore.json). Gunakan kata laluan apl yang sama seperti yang anda masukkan pada skrin buka kunci.
@@ -223,6 +224,7 @@ msg_app_namespace_required	Ruang nama apl diperlukan.
 msg_invalid_app_namespace	Ruang nama apl tidak sah.
 msg_too_many_unlock_attempts	Terlalu banyak percubaan membuka kunci. Cuba lagi sebentar nanti.
 msg_wrong_password	Kata laluan salah, atau data yang disimpan telah rosak.
+msg_key_other_identity	Kunci peribadi ini milik identiti lain.
 msg_biometric_not_available	Buka kunci biometrik tidak tersedia.
 msg_biometric_enabled	Buka kunci biometrik didayakan. Anda boleh membuka kunci dari skrin identiti.
 msg_identity_deleted	Identiti dipadam daripada peranti ini
@@ -234,7 +236,7 @@ msg_backup_paste_too_large	Sandaran yang ditampal lebih besar daripada {mb} MB
 msg_paste_keystore_backup	Tampal sandaran JSON keystore.
 msg_not_a_backup_json	Itu tidak kelihatan seperti JSON sandaran keystore Ghal Bol.
 msg_not_a_backup_file	Fail itu bukan JSON sandaran keystore.
-msg_reveal_key_warning	Sesiapa yang memiliki kunci ini dan kata laluan anda boleh mengawal identiti ini.
+msg_reveal_key_warning	Sesiapa yang memiliki kunci ini boleh mengawal identiti ini.
 msg_password_changed	Kata laluan ditukar. Eksport sandaran baharu. Sandaran lama masih menggunakan kata laluan lama.
 msg_enter_current_and_new	Masukkan kata laluan semasa dan kata laluan baharu.
 msg_passwords_do_not_match	Kata laluan baharu dan pengesahan tidak sepadan.

@@ -56,7 +56,7 @@ about	Apie Ghal Bol
 about_body	Visapusiškai užšifruota pokalbių programa. Kiekvienas įrenginys saugo savo pokalbių istoriją.
 no_status	Būsena nenustatyta
 save_backup	Išsaugokite atsarginę kopiją
-save_backup_body	Prieš naudodamiesi pokalbiais išsaugokite užšifruotą atsarginę kopiją. Be jos ir programos slaptažodžio šios tapatybės atkurti neįmanoma.
+save_backup_body	Prieš naudodamiesi pokalbiais išsaugokite užšifruotą atsarginę kopiją.
 back	Atgal
 join_go	Prisijungti
 add_go	Pridėti kontaktą
@@ -89,6 +89,7 @@ private_key_hex	Privatusis raktas (šešioliktainis)
 show	Rodyti
 hide	Slėpti
 unlock_with_biometrics	Atrakinti biometrija
+forgot_password	Pamiršote slaptažodį?
 delete_identity	Ištrinti tapatybę iš šio įrenginio
 import_keystore_backup	Importuoti raktų saugyklos atsarginę kopiją
 import_backup_body	Įklijuokite visą raktų saugyklos JSON (failą, išsaugotą kaip ghalbol-keystore.json). Naudokite tą patį programos slaptažodį, kurį įvedate atrakinimo ekrane.
@@ -223,6 +224,7 @@ msg_app_namespace_required	Būtina programos vardų sritis.
 msg_invalid_app_namespace	Netinkama programos vardų sritis.
 msg_too_many_unlock_attempts	Per daug bandymų atrakinti. Netrukus bandykite dar kartą.
 msg_wrong_password	Neteisingas slaptažodis arba išsaugoti duomenys sugadinti.
+msg_key_other_identity	Šis privatusis raktas priklauso kitai tapatybei.
 msg_biometric_not_available	Biometrinis atrakinimas negalimas.
 msg_biometric_enabled	Biometrinis atrakinimas įjungtas. Galite atrakinti tapatybės ekrane.
 msg_identity_deleted	Tapatybė ištrinta iš šio įrenginio
@@ -234,7 +236,7 @@ msg_backup_paste_too_large	Įklijuota atsarginė kopija didesnė nei {mb} MB
 msg_paste_keystore_backup	Įklijuokite raktų saugyklos JSON atsarginę kopiją.
 msg_not_a_backup_json	Tai neatrodo kaip Ghal Bol raktų saugyklos JSON atsarginė kopija.
 msg_not_a_backup_file	Šis failas nėra raktų saugyklos JSON atsarginė kopija.
-msg_reveal_key_warning	Bet kas, turintis šį raktą ir jūsų slaptažodį, gali valdyti šią tapatybę.
+msg_reveal_key_warning	Bet kas, turintis šį raktą, gali valdyti šią tapatybę.
 msg_password_changed	Slaptažodis pakeistas. Eksportuokite naują atsarginę kopiją. Senesnės atsarginės kopijos vis dar naudoja seną slaptažodį.
 msg_enter_current_and_new	Įveskite dabartinį ir naują slaptažodį.
 msg_passwords_do_not_match	Naujas slaptažodis ir patvirtinimas nesutampa.

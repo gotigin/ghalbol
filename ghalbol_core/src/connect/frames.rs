@@ -295,8 +295,8 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                 native_log::info(
                     "attach",
                     format!(
-                        "inbound mailbox attachment from {} id={} name={} bytes={}",
-                        ctx.peer, a.id, a.file_name, a.size_plaintext
+                        "inbound mailbox attachment from {} id={} bytes={}",
+                        ctx.peer, a.id, a.size_plaintext
                     ),
                 );
                 match ctx.session.app_namespace.as_deref() {
@@ -313,8 +313,8 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                 native_log::info(
                     "attach",
                     format!(
-                        "inbound LAN mux attachment offer from {} id={} blob={} name={} bytes={}",
-                        ctx.peer, a.id, a.blob_id, a.file_name, a.size_plaintext
+                        "inbound LAN mux attachment offer from {} id={} blob={} bytes={}",
+                        ctx.peer, a.id, a.blob_id, a.size_plaintext
                     ),
                 );
                 crate::attach_v1::remember_offer(crate::attach_v1::AttachmentOfferMeta {
@@ -1310,7 +1310,10 @@ pub(crate) async fn start_call_media_for_peer(
     let local_is_a = crate::call_media::local_is_a(&session.identity.identity_wire(), &pk);
     let engine = crate::call_media::MediaEngine::new_opus(&keys.frame_key, local_is_a)?;
     #[cfg(target_os = "android")]
-    let _ = crate::call_media::ensure_voice_audio_mode();
+    let route = (
+        crate::call_media::CallAudioRoute::start(),
+        crate::android_network::CallWifi::hold(),
+    );
     let mut backend = crate::call_media::default_audio_backend();
     let audio = backend
         .start()
@@ -1385,6 +1388,8 @@ pub(crate) async fn start_call_media_for_peer(
         crate::call_media::run_media_session(engine, audio, wire_out_tx, wire_in_rx, session_ctl)
             .await;
         backend.stop();
+        #[cfg(target_os = "android")]
+        drop(route);
     });
     let (quiet_session, quiet_controls) = (Arc::clone(&session), controls.clone());
     let (quiet_call, quiet_pk, quiet_events) = (call_id.clone(), pk.clone(), events_tx.clone());

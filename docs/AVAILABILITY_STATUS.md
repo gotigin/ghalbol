@@ -9,8 +9,8 @@ transport online/offline and **not** Stories — coord presence stays dial-only.
 
 | Piece | Owner | Storage |
 |-------|--------|---------|
-| Local status string | Rust prefs | `preferences_v1.json` → `availability_status` |
-| Peer status (received) | Rust contacts | `contacts_v1.json` → `availability_status` |
+| Local status string | Rust prefs | `preferences_v1.json` → `sealed_private` (encrypted) |
+| Peer status (received) | Rust contacts | Encrypted contacts → `availability_status` |
 | Sync | Rust | Native-connect `MsgKind::AvailabilityStatus` **and** delivery-mailbox control upload (same sealed inner) on set |
 | UI | Makepad | Set status (Settings → Availability and About); roster subtitle chip |
 

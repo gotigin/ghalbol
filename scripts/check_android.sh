@@ -36,14 +36,6 @@ cp -f "$ROOT/Cargo.lock" "$WRAP/Cargo.lock"
 
 GHALBOL_ANDROID_NDK_ENV_QUIET=1 source "$ROOT/scripts/android-ndk-env.sh"
 
-# Link the same prebuilt static Opus the real Android build uses (see build_android_app.sh).
-if [[ "$TARGET" == "aarch64-linux-android" ]]; then
-  OPUS_LIB="$ROOT/build/android-opus/arm64-v8a/lib"
-  if [[ ! -f "$OPUS_LIB/libopus.a" ]]; then
-    PACK_ANDROID_ARM64_ONLY=1 "$ROOT/scripts/build_android_opus.sh"
-  fi
-  export LIBOPUS_LIB_DIR="$OPUS_LIB" LIBOPUS_STATIC=1 LIBOPUS_NO_PKG=1
-fi
 # shellcheck disable=SC2086
 cargo check --manifest-path "$WRAP/Cargo.toml" --lib --target "$TARGET" \
   --target-dir "$ROOT/target" ${CARGO_CHECK_FLAGS:-}

@@ -60,7 +60,7 @@ about	Acerca do Ghal Bol
 about_body	Mensagens cifradas ponto a ponto. Cada dispositivo guarda o seu próprio histórico.
 no_status	Sem estado definido
 save_backup	Guarde a sua cópia de segurança
-save_backup_body	Guarde a cópia de segurança cifrada antes de conversar. Sem ela e sem a palavra-passe da app, esta identidade não pode ser recuperada.
+save_backup_body	Guarde a cópia de segurança cifrada antes de conversar.
 back	Voltar
 join_go	Aderir
 add_go	Adicionar contacto
@@ -95,6 +95,7 @@ private_key_hex	Chave privada (hex)
 show	Mostrar
 hide	Ocultar
 unlock_with_biometrics	Desbloquear com biometria
+forgot_password	Esqueceu-se da palavra-passe?
 delete_identity	Eliminar a identidade deste dispositivo
 import_keystore_backup	Importar cópia do cofre de chaves
 import_backup_body	Cole o JSON completo do cofre de chaves (o ficheiro guardado como ghalbol-keystore.json). Use a mesma palavra-passe da app que introduz no ecrã de desbloqueio.
@@ -241,6 +242,7 @@ msg_app_namespace_required	É necessário o espaço de nomes da app.
 msg_invalid_app_namespace	Espaço de nomes da app inválido.
 msg_too_many_unlock_attempts	Demasiadas tentativas de desbloqueio. Tente novamente daqui a pouco.
 msg_wrong_password	Palavra-passe errada, ou os dados guardados estão danificados.
+msg_key_other_identity	Esta chave privada pertence a outra identidade.
 msg_biometric_not_available	O desbloqueio biométrico não está disponível.
 msg_biometric_enabled	Desbloqueio biométrico ativado. Pode desbloquear a partir do ecrã de identidade.
 msg_identity_deleted	Identidade eliminada deste dispositivo
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	A cópia colada tem mais de {mb} MB
 msg_paste_keystore_backup	Cole a cópia JSON do cofre de chaves.
 msg_not_a_backup_json	Isto não parece uma cópia JSON do cofre de chaves do Ghal Bol.
 msg_not_a_backup_file	Esse ficheiro não é uma cópia JSON do cofre de chaves.
-msg_reveal_key_warning	Quem tiver esta chave e a sua palavra-passe pode controlar esta identidade.
+msg_reveal_key_warning	Quem tiver esta chave pode controlar esta identidade.
 msg_password_changed	Palavra-passe alterada. Exporte uma nova cópia. As cópias antigas continuam com a palavra-passe antiga.
 msg_enter_current_and_new	Introduza a palavra-passe atual e uma nova.
 msg_passwords_do_not_match	A nova palavra-passe e a confirmação não coincidem.

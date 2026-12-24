@@ -60,7 +60,7 @@ about	Ghal Bol haqida
 about_body	Boshdan-oxir shifrlangan messenjer. Har bir qurilma oʻz yozishmalar tarixini saqlaydi.
 no_status	Holat belgilanmagan
 save_backup	Zaxira nusxani saqlang
-save_backup_body	Chatdan foydalanishdan oldin shifrlangan zaxira nusxani saqlang. Usiz va ilova parolisiz bu identifikatorni tiklab boʻlmaydi.
+save_backup_body	Chatdan foydalanishdan oldin shifrlangan zaxira nusxani saqlang.
 back	Orqaga
 join_go	Qoʻshilish
 add_go	Kontakt qoʻshish
@@ -95,6 +95,7 @@ private_key_hex	Shaxsiy kalit (hex)
 show	Koʻrsatish
 hide	Yashirish
 unlock_with_biometrics	Biometriya bilan ochish
+forgot_password	Parolni unutdingizmi?
 delete_identity	Bu qurilmadagi identifikatorni oʻchirish
 import_keystore_backup	Kalitlar ombori zaxira nusxasini import qilish
 import_backup_body	Kalitlar omborining JSON matnini toʻliq qoʻying (ghalbol-keystore.json sifatida saqlangan fayl). Qulfni ochish ekranida kiritadigan ilova parolidan foydalaning.
@@ -241,6 +242,7 @@ msg_app_namespace_required	Ilova nomlar fazosi talab qilinadi.
 msg_invalid_app_namespace	Ilova nomlar fazosi notoʻgʻri.
 msg_too_many_unlock_attempts	Qulfni ochishga urinishlar juda koʻp. Birozdan soʻng qayta urining.
 msg_wrong_password	Parol notoʻgʻri yoki saqlangan maʼlumotlar shikastlangan.
+msg_key_other_identity	Bu maxfiy kalit boshqa identifikatorga tegishli.
 msg_biometric_not_available	Biometrik ochish mavjud emas.
 msg_biometric_enabled	Biometrik ochish yoqildi. Qulfni identifikator ekranidan ochishingiz mumkin.
 msg_identity_deleted	Identifikator bu qurilmadan oʻchirildi
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	Qoʻyilgan zaxira nusxa {mb} MB dan katta
 msg_paste_keystore_backup	Kalitlar omborining JSON zaxira nusxasini qoʻying.
 msg_not_a_backup_json	Bu Ghal Bol kalitlar omborining JSON zaxira nusxasiga oʻxshamaydi.
 msg_not_a_backup_file	Bu fayl kalitlar omborining JSON zaxira nusxasi emas.
-msg_reveal_key_warning	Bu kalit va parolingizga ega boʻlgan har kim bu identifikatorni boshqara oladi.
+msg_reveal_key_warning	Bu kalitga ega boʻlgan har kim bu identifikatorni boshqara oladi.
 msg_password_changed	Parol oʻzgartirildi. Yangi zaxira nusxani eksport qiling. Eski zaxira nusxalar eski parol bilan qoladi.
 msg_enter_current_and_new	Joriy parolni va yangi parolni kiriting.
 msg_passwords_do_not_match	Yangi parol va tasdiq mos kelmadi.

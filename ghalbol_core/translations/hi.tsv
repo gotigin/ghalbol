@@ -60,7 +60,7 @@ about	Ghal Bol के बारे में
 about_body	एंड-टू-एंड एन्क्रिप्टेड मैसेंजर। हर डिवाइस अपनी बातचीत का रिकॉर्ड खुद रखता है।
 no_status	कोई स्टेटस नहीं
 save_backup	अपना बैकअप सहेजें
-save_backup_body	चैट इस्तेमाल करने से पहले एन्क्रिप्टेड बैकअप सहेजें। इसके और आपके ऐप पासवर्ड के बिना यह पहचान वापस नहीं पाई जा सकती।
+save_backup_body	चैट इस्तेमाल करने से पहले एन्क्रिप्टेड बैकअप सहेजें।
 back	वापस
 join_go	जुड़ें
 add_go	संपर्क जोड़ें
@@ -95,6 +95,7 @@ private_key_hex	निजी कुंजी (हेक्स)
 show	दिखाएँ
 hide	छिपाएँ
 unlock_with_biometrics	बायोमेट्रिक से अनलॉक करें
+forgot_password	पासवर्ड भूल गए?
 delete_identity	इस डिवाइस से पहचान मिटाएँ
 import_keystore_backup	कीस्टोर बैकअप आयात करें
 import_backup_body	पूरा कीस्टोर JSON चिपकाएँ (ghalbol-keystore.json नाम से सहेजी गई फ़ाइल)। वही ऐप पासवर्ड इस्तेमाल करें जो आप अनलॉक स्क्रीन पर डालते हैं।
@@ -241,6 +242,7 @@ msg_app_namespace_required	ऐप नेमस्पेस ज़रूरी �
 msg_invalid_app_namespace	ऐप नेमस्पेस मान्य नहीं है।
 msg_too_many_unlock_attempts	अनलॉक की बहुत ज़्यादा कोशिशें। थोड़ी देर बाद फिर कोशिश करें।
 msg_wrong_password	पासवर्ड गलत है, या सहेजा गया डेटा खराब हो गया है।
+msg_key_other_identity	यह निजी कुंजी किसी दूसरी पहचान की है।
 msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नहीं है।
 msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू हो गया। आप पहचान स्क्रीन से अनलॉक कर सकते हैं।
 msg_identity_deleted	पहचान इस डिवाइस से मिटा दी गई
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	चिपकाया गया बैकअप {mb} 
 msg_paste_keystore_backup	कीस्टोर JSON बैकअप चिपकाएँ।
 msg_not_a_backup_json	यह Ghal Bol कीस्टोर बैकअप JSON नहीं लगता।
 msg_not_a_backup_file	यह फ़ाइल कीस्टोर बैकअप JSON नहीं है।
-msg_reveal_key_warning	जिसके पास यह कुंजी और आपका पासवर्ड है, वह इस पहचान को नियंत्रित कर सकता है।
+msg_reveal_key_warning	जिसके पास यह कुंजी है, वह इस पहचान को नियंत्रित कर सकता है।
 msg_password_changed	पासवर्ड बदल गया। नया बैकअप निर्यात करें। पुराने बैकअप अब भी पुराने पासवर्ड से खुलते हैं।
 msg_enter_current_and_new	मौजूदा पासवर्ड और नया पासवर्ड डालें।
 msg_passwords_do_not_match	नया पासवर्ड और पुष्टि मेल नहीं खाते।

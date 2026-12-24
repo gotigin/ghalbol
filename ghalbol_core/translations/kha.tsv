@@ -60,7 +60,7 @@ about	Shaphang Ghal Bol
 about_body	Ka jingiakren ba la pynrieh na u nongphah haduh u nongioh. Man la ka tiar ka buh ia ki jingthoh jong ka hi.
 no_status	Ym don status
 save_backup	Pynsah ia ka jingpynneh
-save_backup_body	Pynsah ia ka jingpynneh ba la pynrieh shuwa ban iakren. Kane ka jingithuh kam lah ban ioh biang khlem kane bad ka ktien rieh app jong phi.
+save_backup_body	Pynsah ia ka jingpynneh ba la pynrieh shuwa ban iakren.
 back	Phai
 join_go	Iasoh
 add_go	Pyndap kontak
@@ -95,6 +95,7 @@ private_key_hex	Kunji shimet (hex)
 show	Pyni
 hide	Buhrieh
 unlock_with_biometrics	Plie da ka shaphlang ne ka khmat
+forgot_password	Phi klet ia ka ktien rieh?
 delete_identity	Pyndam ia ka jingithuh na kane ka tiar
 import_keystore_backup	Wallam ia ka jingpynneh kunji
 import_backup_body	Pynshong ka JSON kunji baroh (ka file ba la pynsah kum ghalbol-keystore.json). Pyndonkam ia ka ktien rieh app ba phi thoh ha ka jaka plie.
@@ -241,6 +242,7 @@ msg_app_namespace_required	Donkam ka namespace app.
 msg_invalid_app_namespace	Ka namespace app kam biang.
 msg_too_many_unlock_attempts	Phi la pruh plie palat ki sien. Pruh biang shiphang.
 msg_wrong_password	Ka ktien rieh kam biang, ne ki data ba la pynsah ki la jot.
+msg_key_other_identity	Kane ka kunji shimet ka long jong kawei pat ka jingithuh.
 msg_biometric_not_available	Ka jingplie da ka shaphlang kam don.
 msg_biometric_enabled	La pynlong ia ka jingplie da ka shaphlang. Phi lah ban plie na ka jaka jingithuh.
 msg_identity_deleted	La pyndam ia ka jingithuh na kane ka tiar
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	Ka jingpynneh ba la pynshong ka khraw palat ia {mb} M
 msg_paste_keystore_backup	Pynshong ia ka jingpynneh kunji JSON.
 msg_not_a_backup_json	Kane kam long kum ka jingpynneh kunji JSON jong Ghal Bol.
 msg_not_a_backup_file	Kata ka file kam long ka jingpynneh kunji JSON.
-msg_reveal_key_warning	Uno uno uba don ia kane ka kunji bad ka ktien rieh jong phi u lah ban synshar ia kane ka jingithuh.
+msg_reveal_key_warning	Uno uno uba don ia kane ka kunji u lah ban synshar ia kane ka jingithuh.
 msg_password_changed	La kylla ia ka ktien rieh. Pynmih ia ka jingpynneh thymmai. Ki jingpynneh barim ki dang pyndonkam ia ka ktien rieh barim.
 msg_enter_current_and_new	Thoh ka ktien rieh kaba mynta bad ka ktien rieh thymmai.
 msg_passwords_do_not_match	Ka ktien rieh thymmai bad ka jingpynshisha kim iadei.

@@ -60,7 +60,7 @@ about	Maka Ghal Bol
 about_body	Ngwa ozi ezoro ezo site na njedebe ruo njedebe. Ngwaọrụ ọ bụla na-edebe akụkọ nkata nke ya.
 no_status	Ọ dịghị ọnọdụ etinyere
 save_backup	Chekwaa ndabere gị
-save_backup_body	Chekwaa ndabere ezoro ezo tupu i jiri nkata. Enweghị ike iweghachi njirimara a na-enweghị ya na okwuntughe ngwa gị.
+save_backup_body	Chekwaa ndabere ezoro ezo tupu i jiri nkata.
 back	Azụ
 join_go	Sonye
 add_go	Tinye kọntaktị
@@ -95,6 +95,7 @@ private_key_hex	Igodo nzuzo (hex)
 show	Gosi
 hide	Zoo
 unlock_with_biometrics	Kpọghee site na biometrik
+forgot_password	Ichefuru okwuntughe?
 delete_identity	Hichapụ njirimara na ngwaọrụ a
 import_keystore_backup	Bubata ndabere ebe nchekwa igodo
 import_backup_body	Mado JSON zuru oke nke ebe nchekwa igodo (faịlụ echekwara dịka ghalbol-keystore.json). Jiri otu okwuntughe ngwa ahụ ị na-etinye na ihuenyo mkpọghe.
@@ -241,6 +242,7 @@ msg_app_namespace_required	A chọrọ oghere aha ngwa.
 msg_invalid_app_namespace	Oghere aha ngwa ezighị ezi.
 msg_too_many_unlock_attempts	Mgbalị mkpọghe adịla ọtụtụ. Nwaa ọzọ n'oge na-adịghị anya.
 msg_wrong_password	Okwuntughe ezighị ezi, ma ọ bụ data echekwara emebiela.
+msg_key_other_identity	Igodo nzuzo a bụ nke njirimara ọzọ.
 msg_biometric_not_available	Mkpọghe biometrik adịghị.
 msg_biometric_enabled	Agbanyela mkpọghe biometrik. Ị nwere ike ịkpọghe site na ihuenyo njirimara.
 msg_identity_deleted	Ehichapụla njirimara na ngwaọrụ a
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	Ndabere a madoro karịrị {mb} MB
 msg_paste_keystore_backup	Mado ndabere JSON nke ebe nchekwa igodo.
 msg_not_a_backup_json	Nke ahụ adịghị ka ndabere JSON nke ebe nchekwa igodo Ghal Bol.
 msg_not_a_backup_file	Faịlụ ahụ abụghị ndabere JSON nke ebe nchekwa igodo.
-msg_reveal_key_warning	Onye ọ bụla nwere igodo a na okwuntughe gị nwere ike ịchịkwa njirimara a.
+msg_reveal_key_warning	Onye ọ bụla nwere igodo a nwere ike ịchịkwa njirimara a.
 msg_password_changed	Agbanweela okwuntughe. Bupụ ndabere ọhụrụ. Ndabere ochie ka na-eji okwuntughe ochie.
 msg_enter_current_and_new	Tinye okwuntughe ugbu a na okwuntughe ọhụrụ.
 msg_passwords_do_not_match	Okwuntughe ọhụrụ na nkwado ya adabaghị.

@@ -60,7 +60,7 @@ about	Rreth Ghal Bol
 about_body	Aplikacion mesazhesh me enkriptim nga skaji në skaj. Çdo pajisje mban historikun e vet të bisedave.
 no_status	Pa status
 save_backup	Ruaj kopjen rezervë
-save_backup_body	Ruaj kopjen rezervë të koduar para se të bisedosh. Ky identitet nuk mund të rikthehet pa të dhe pa fjalëkalimin e aplikacionit.
+save_backup_body	Ruaj kopjen rezervë të koduar para se të bisedosh.
 back	Prapa
 join_go	Bashkohu
 add_go	Shto kontaktin
@@ -95,6 +95,7 @@ private_key_hex	Çelësi privat (heksadecimal)
 show	Shfaq
 hide	Fshih
 unlock_with_biometrics	Zhblloko me biometrikë
+forgot_password	Ke harruar fjalëkalimin?
 delete_identity	Fshi identitetin në këtë pajisje
 import_keystore_backup	Importo kopjen rezervë të çelësave
 import_backup_body	Ngjit të gjithë JSON-in e depos së çelësave (skedari i ruajtur si ghalbol-keystore.json). Përdor të njëjtin fjalëkalim që shkruan në ekranin e zhbllokimit.
@@ -241,6 +242,7 @@ msg_app_namespace_required	Kërkohet hapësira e emrave e aplikacionit.
 msg_invalid_app_namespace	Hapësirë emrash e pavlefshme.
 msg_too_many_unlock_attempts	Shumë përpjekje për zhbllokim. Provo përsëri pas pak.
 msg_wrong_password	Fjalëkalim i gabuar, ose të dhënat e ruajtura janë dëmtuar.
+msg_key_other_identity	Ky çelës privat i përket një identiteti tjetër.
 msg_biometric_not_available	Zhbllokimi biometrik nuk është i disponueshëm.
 msg_biometric_enabled	Zhbllokimi biometrik u aktivizua. Mund të zhbllokosh nga ekrani i identitetit.
 msg_identity_deleted	Identiteti u fshi nga kjo pajisje
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	Teksti i ngjitur i kopjes rezervë është më i madh
 msg_paste_keystore_backup	Ngjit kopjen rezervë JSON të çelësave.
 msg_not_a_backup_json	Kjo nuk duket si kopje rezervë JSON e çelësave të Ghal Bol.
 msg_not_a_backup_file	Ky skedar nuk është kopje rezervë JSON e çelësave.
-msg_reveal_key_warning	Kushdo që ka këtë çelës dhe fjalëkalimin tënd mund ta kontrollojë këtë identitet.
+msg_reveal_key_warning	Kushdo që ka këtë çelës mund ta kontrollojë këtë identitet.
 msg_password_changed	Fjalëkalimi u ndryshua. Eksporto një kopje rezervë të re. Kopjet më të vjetra mbajnë fjalëkalimin e vjetër.
 msg_enter_current_and_new	Shkruaj fjalëkalimin aktual dhe një fjalëkalim të ri.
 msg_passwords_do_not_match	Fjalëkalimi i ri dhe konfirmimi nuk përputhen.

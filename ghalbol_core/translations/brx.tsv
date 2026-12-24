@@ -60,7 +60,7 @@ about	Ghal Bol नि सोमोन्दै
 about_body	एन्ड-टु-एन्ड एनक्रिप्ट खालामनाय खौरां हरनाय एप। डिभाइस गासैबो गावनि चेटनि लिरथाय गावनो दोनो।
 no_status	स्टेटास गैया
 save_backup	नोंनि ब्याकआप थिना दोन
-save_backup_body	चेट बाहायनायनि सिगां एनक्रिप्ट खालामनाय ब्याकआप थिना दोन। बे आरो नोंनि एप पासवार्ड गैयाब्ला बे सिनायथिखौ फिन मोननो हाया।
+save_backup_body	चेट बाहायनायनि सिगां एनक्रिप्ट खालामनाय ब्याकआप थिना दोन।
 back	उनफिन
 join_go	फोनांजाब
 add_go	कन्टेक्ट दाजाब
@@ -95,6 +95,7 @@ private_key_hex	प्राइभेट कि (हेक्स)
 show	दिन्थि
 hide	दोबथि
 unlock_with_biometrics	बायअमेट्रिकजों खुलि हो
+forgot_password	पासवार्ड बावगारबाय?
 delete_identity	बे डिभाइसनि सिनायथि बोखार
 import_keystore_backup	कीस्टर ब्याकआप लाबो
 import_backup_body	आबुं कीस्टर JSON (ghalbol-keystore.json मुंआव थिना दोननाय फाइलखौ) फजं। खुलि होनाय स्क्रिनआव लिरनाय एप पासवार्डखौनो बाहाय।
@@ -241,6 +242,7 @@ msg_app_namespace_required	एप नेमस्पेस नांगौ।
 msg_invalid_app_namespace	एप नेमस्पेस थार नङा।
 msg_too_many_unlock_attempts	खुलि होनो जोबोद बांसिन नाजाबाय। खारसे उनाव फिन नाजा।
 msg_wrong_password	पासवार्ड भुल, एबा थिना दोननाय डाटा गाज्रि जाबाय।
+msg_key_other_identity	बे प्राइभेट कि गुबुन सिनायथिनि।
 msg_biometric_not_available	बायअमेट्रिक खुलि होनाया गैया।
 msg_biometric_enabled	बायअमेट्रिक खुलि होनाय अन जाबाय। नों सिनायथि स्क्रिननिफ्राय खुलि होनो हागोन।
 msg_identity_deleted	बे डिभाइसनिफ्राय सिनायथि बोखारबाय
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	फजंनाय ब्याकआपआ {mb} MB �
 msg_paste_keystore_backup	कीस्टर JSON ब्याकआप फजं।
 msg_not_a_backup_json	बेखौ Ghal Bol कीस्टर ब्याकआप JSON बादि नुजाया।
 msg_not_a_backup_file	बे फाइलआ कीस्टर ब्याकआप JSON नङा।
-msg_reveal_key_warning	बे कि आरो नोंनि पासवार्ड जाय गिबियाव दं, बियो बे सिनायथिखौ सिमांनो हागोन।
+msg_reveal_key_warning	बे कि जाय गिबियाव दं, बियो बे सिनायथिखौ सिमांनो हागोन।
 msg_password_changed	पासवार्ड सोलायबाय। गोदान ब्याकआप बारहो। गोजाम ब्याकआपफोरा दानो गोजाम पासवार्डखौ बाहायो।
 msg_enter_current_and_new	दानोनि पासवार्ड आरो गोदान पासवार्ड लिर।
 msg_passwords_do_not_match	गोदान पासवार्ड आरो थार खालामनाया मिलाया।

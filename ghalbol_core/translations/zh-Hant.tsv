@@ -60,7 +60,7 @@ about	關於 Ghal Bol
 about_body	端對端加密的通訊應用程式。每部裝置各自保存自己的聊天記錄。
 no_status	未設定狀態
 save_backup	儲存你的備份
-save_backup_body	開始聊天前請先儲存加密備份。沒有備份和應用程式密碼，此身分將無法復原。
+save_backup_body	開始聊天前請先儲存加密備份。
 back	返回
 join_go	加入
 add_go	新增聯絡人
@@ -95,6 +95,7 @@ private_key_hex	私鑰（十六進位）
 show	顯示
 hide	隱藏
 unlock_with_biometrics	使用生物辨識解鎖
+forgot_password	忘記密碼？
 delete_identity	刪除此裝置上的身分
 import_keystore_backup	匯入金鑰庫備份
 import_backup_body	貼上完整的金鑰庫 JSON（儲存為 ghalbol-keystore.json 的檔案）。請使用你在解鎖畫面輸入的同一個應用程式密碼。
@@ -241,6 +242,7 @@ msg_app_namespace_required	需要應用程式命名空間。
 msg_invalid_app_namespace	應用程式命名空間無效。
 msg_too_many_unlock_attempts	解鎖嘗試次數過多，請稍後再試。
 msg_wrong_password	密碼錯誤，或儲存的資料已損毀。
+msg_key_other_identity	此私鑰屬於另一個身分。
 msg_biometric_not_available	無法使用生物辨識解鎖。
 msg_biometric_enabled	已啟用生物辨識解鎖。你可以在身分畫面解鎖。
 msg_identity_deleted	已從此裝置刪除身分
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	貼上的備份超過 {mb} MB
 msg_paste_keystore_backup	請貼上金鑰庫 JSON 備份。
 msg_not_a_backup_json	這看起來不是 Ghal Bol 金鑰庫備份 JSON。
 msg_not_a_backup_file	該檔案不是金鑰庫備份 JSON。
-msg_reveal_key_warning	任何人只要擁有此私鑰和你的密碼，就能控制這個身分。
+msg_reveal_key_warning	任何人只要擁有此私鑰，就能控制這個身分。
 msg_password_changed	密碼已變更。請匯出新的備份。舊的備份仍使用舊密碼。
 msg_enter_current_and_new	請輸入目前的密碼和新密碼。
 msg_passwords_do_not_match	新密碼與確認密碼不一致。

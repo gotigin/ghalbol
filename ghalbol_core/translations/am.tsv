@@ -60,7 +60,7 @@ about	ስለ Ghal Bol
 about_body	ከጫፍ እስከ ጫፍ የተመሰጠረ የመልዕክት መተግበሪያ። እያንዳንዱ መሣሪያ የራሱን የውይይት ታሪክ ይይዛል።
 no_status	ሁኔታ አልተቀመጠም
 save_backup	ምትኬዎን ያስቀምጡ
-save_backup_body	ውይይት ከመጠቀምዎ በፊት የተመሰጠረውን ምትኬ ያስቀምጡ። ያለ እሱና ያለ መተግበሪያ የይለፍ ቃልዎ ይህ ማንነት ሊመለስ አይችልም።
+save_backup_body	ውይይት ከመጠቀምዎ በፊት የተመሰጠረውን ምትኬ ያስቀምጡ።
 back	ተመለስ
 join_go	ተቀላቀል
 add_go	እውቂያ አክል
@@ -95,6 +95,7 @@ private_key_hex	የግል ቁልፍ (ሄክስ)
 show	አሳይ
 hide	ደብቅ
 unlock_with_biometrics	በባዮሜትሪክ ክፈት
+forgot_password	የይለፍ ቃል ረሱ?
 delete_identity	በዚህ መሣሪያ ላይ ያለውን ማንነት ሰርዝ
 import_keystore_backup	የቁልፍ ማከማቻ ምትኬ አስገባ
 import_backup_body	ሙሉውን የቁልፍ ማከማቻ JSON ይለጥፉ (ghalbol-keystore.json ተብሎ የተቀመጠው ፋይል)። በመክፈቻ ገጹ ላይ የሚያስገቡትን ተመሳሳይ የመተግበሪያ የይለፍ ቃል ይጠቀሙ።
@@ -241,6 +242,7 @@ msg_app_namespace_required	የመተግበሪያ የስም ቦታ ያስፈል�
 msg_invalid_app_namespace	የመተግበሪያ የስም ቦታው ትክክል አይደለም።
 msg_too_many_unlock_attempts	በጣም ብዙ የመክፈት ሙከራዎች። ትንሽ ቆይተው እንደገና ይሞክሩ።
 msg_wrong_password	የይለፍ ቃሉ የተሳሳተ ነው፣ ወይም የተቀመጠው ውሂብ ተበላሽቷል።
+msg_key_other_identity	ይህ የግል ቁልፍ የሌላ ማንነት ነው።
 msg_biometric_not_available	በባዮሜትሪክ መክፈት አይገኝም።
 msg_biometric_enabled	በባዮሜትሪክ መክፈት ነቅቷል። ከማንነት ገጹ መክፈት ይችላሉ።
 msg_identity_deleted	ማንነቱ ከዚህ መሣሪያ ተሰርዟል
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	የተለጠፈው ምትኬ ከ{mb} MB በላይ ነ
 msg_paste_keystore_backup	የቁልፍ ማከማቻ JSON ምትኬውን ይለጥፉ።
 msg_not_a_backup_json	ይህ የGhal Bol የቁልፍ ማከማቻ JSON ምትኬ አይመስልም።
 msg_not_a_backup_file	ያ ፋይል የቁልፍ ማከማቻ JSON ምትኬ አይደለም።
-msg_reveal_key_warning	ይህ ቁልፍና የይለፍ ቃልዎ ያለው ማንኛውም ሰው ይህን ማንነት መቆጣጠር ይችላል።
+msg_reveal_key_warning	ይህ ቁልፍ ያለው ማንኛውም ሰው ይህን ማንነት መቆጣጠር ይችላል።
 msg_password_changed	የይለፍ ቃሉ ተቀይሯል። አዲስ ምትኬ ይላኩ። የቆዩ ምትኬዎች አሁንም አሮጌውን የይለፍ ቃል ይጠቀማሉ።
 msg_enter_current_and_new	የአሁኑንና አዲስ የይለፍ ቃል ያስገቡ።
 msg_passwords_do_not_match	አዲሱ የይለፍ ቃልና ማረጋገጫው አይዛመዱም።

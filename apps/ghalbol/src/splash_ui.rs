@@ -732,7 +732,7 @@ script_mod! {
                                                                     draw_text.text_style.font_size: 12
                                                                 }
                                                                 View{
-                                                                    width: Fill
+                                                                    width: Fit
                                                                     height: Fit
                                                                     flow: Right
                                                                     spacing: 4
@@ -747,7 +747,6 @@ script_mod! {
                                                                             mod.state.play_gen = mod.state.play_gen + 1
                                                                         }
                                                                     }
-                                                                    Filler{}
                                                                     Label{
                                                                         text: line.caption
                                                                         draw_text.color: #7A8B9C
@@ -785,7 +784,7 @@ script_mod! {
                                                                     draw_text.text_style.font_size: 12
                                                                 }
                                                                 View{
-                                                                    width: Fill
+                                                                    width: Fit
                                                                     height: Fit
                                                                     flow: Right
                                                                     spacing: 4
@@ -809,7 +808,6 @@ script_mod! {
                                                                             mod.state.play_gen = mod.state.play_gen + 1
                                                                         }
                                                                     }
-                                                                    Filler{}
                                                                     Label{
                                                                         text: line.caption
                                                                         draw_text.color: #7A8B9C

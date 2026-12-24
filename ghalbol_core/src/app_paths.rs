@@ -54,7 +54,10 @@ pub(crate) fn resolved_storage_config(ns: &str) -> StorageConfig {
 const UI_DATA_DIR_NAME: &str = "ghalbol";
 /// Store folder name written before the `ghal_bol` → `ghalbol` rename.
 const LEGACY_UI_DATA_DIR_NAME: &str = "ghal_bol";
-const UI_STORE_FILES: [&str; 2] = ["contacts_v1.json", "chat_transcript_v1.json"];
+/// Unencrypted stores of earlier versions. The names still identify each store and its lock file.
+pub(crate) const CONTACTS_FILE: &str = "contacts_v1.json";
+pub(crate) const TRANSCRIPT_FILE: &str = "chat_transcript_v1.json";
+const UI_STORE_FILES: [&str; 2] = [CONTACTS_FILE, TRANSCRIPT_FILE];
 
 /// `{namespace_data_dir}/ghalbol/` — contacts, transcript (user-owned; no transport cache).
 pub fn ui_data_dir(cfg: &StorageConfig) -> Result<PathBuf, KeystoreStorageError> {
@@ -64,6 +67,51 @@ pub fn ui_data_dir(cfg: &StorageConfig) -> Result<PathBuf, KeystoreStorageError>
 
 fn has_ui_stores(dir: &Path) -> bool {
     UI_STORE_FILES.iter().any(|f| dir.join(f).exists())
+        || fs::read_dir(dir).is_ok_and(|entries| {
+            entries
+                .flatten()
+                .any(|e| Path::new(&e.file_name()).extension().is_some_and(|x| x == "sealed"))
+        })
+}
+
+/// A pre-rename folder that still holds files because `ghalbol/` already had its own stores.
+pub(crate) fn abandoned_ui_data_dir(cfg: &StorageConfig) -> Option<PathBuf> {
+    let dir = namespace_data_dir(cfg).ok()?.join(LEGACY_UI_DATA_DIR_NAME);
+    (fs::symlink_metadata(&dir).is_ok_and(|m| m.is_dir()) && ui_data_dir(cfg).ok()? != dir)
+        .then_some(dir)
+}
+
+/// Where inside the app's own store `path` points: `voice/…` or `attach/…`, with `/` separators.
+/// Works on the text of the path, because the file itself is kept under another name
+/// (`local_media`). `None` for a file elsewhere, such as one the person picked on a computer.
+pub(crate) fn store_relative_name(cfg: &StorageConfig, path: &str) -> Option<String> {
+    let path = Path::new(path.trim());
+    let ns_dir = namespace_data_dir(cfg).ok()?;
+    let canonical = ns_dir.canonicalize().ok();
+    let rel = [Some(ns_dir), canonical]
+        .into_iter()
+        .flatten()
+        .flat_map(|d| [d.join(UI_DATA_DIR_NAME), d.join(LEGACY_UI_DATA_DIR_NAME)])
+        .find_map(|root| path.strip_prefix(root).ok())?;
+    let mut parts = Vec::new();
+    for c in rel.components() {
+        let Component::Normal(part) = c else {
+            return None;
+        };
+        parts.push(part.to_str()?);
+    }
+    (parts.len() >= 2 && matches!(parts[0], "voice" | "attach")).then(|| parts.join("/"))
+}
+
+/// Like [`store_relative_name`] for a path saved while the app's data was in another folder: on
+/// the device it was moved from, or under another user name. The caller checks that the store
+/// holds this file, because a file from elsewhere can have a path that looks the same.
+pub(crate) fn moved_store_name(path: &str) -> Option<String> {
+    let parts: Vec<&str> = path.trim().split(['/', '\\']).collect();
+    let store = parts.iter().rposition(|p| [UI_DATA_DIR_NAME, LEGACY_UI_DATA_DIR_NAME].contains(p))?;
+    let rel = &parts[store + 1..];
+    let plain = rel.iter().all(|p| !matches!(*p, "" | "." | ".."));
+    (rel.len() >= 2 && plain && matches!(rel[0], "voice" | "attach")).then(|| rel.join("/"))
 }
 
 /// Move a pre-rename `ghal_bol/` folder into `ghalbol/` the first time stores are resolved.
@@ -109,13 +157,13 @@ fn adopt_legacy_ui_data_dir(ns_dir: &Path, current: PathBuf) -> PathBuf {
 
 pub fn contacts_v1_path(cfg: &StorageConfig) -> Result<PathBuf, KeystoreStorageError> {
     let mut p = ui_data_dir(cfg)?;
-    p.push("contacts_v1.json");
+    p.push(CONTACTS_FILE);
     Ok(p)
 }
 
 pub fn chat_transcript_v1_path(cfg: &StorageConfig) -> Result<PathBuf, KeystoreStorageError> {
     let mut p = ui_data_dir(cfg)?;
-    p.push("chat_transcript_v1.json");
+    p.push(TRANSCRIPT_FILE);
     Ok(p)
 }
 
@@ -275,6 +323,19 @@ mod tests {
             contacts_v1_path(&cfg),
             Err(KeystoreStorageError::BadNamespace)
         ));
+    }
+
+    #[test]
+    fn moved_store_name_reads_paths_of_other_devices() {
+        for (path, name) in [
+            ("/data/user/0/com.ghalbol/files/ghalbol/voice/m.opus", Some("voice/m.opus")),
+            ("C:\\Users\\a\\ghal_bol\\attach\\downloads\\p.jpg", Some("attach/downloads/p.jpg")),
+            ("/home/a/ghalbol/attach/../keystore", None),
+            ("/home/a/ghalbol/contacts", None),
+            ("/home/a/voice/m.opus", None),
+        ] {
+            assert_eq!(moved_store_name(path).as_deref(), name, "{path}");
+        }
     }
 
     #[test]

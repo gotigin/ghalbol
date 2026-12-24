@@ -60,7 +60,7 @@ about	Ghal Bol ꯒꯤ ꯃꯔꯃꯗ
 about_body	ꯑꯦꯟꯗ-ꯇꯨ-ꯑꯦꯟꯗ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ ꯃꯦꯁꯦꯟꯖꯔ꯫ ꯗꯤꯚꯥꯏꯁ ꯈꯨꯗꯤꯡꯃꯛꯅ ꯃꯁꯥꯒꯤ ꯆꯦꯠꯀꯤ ꯔꯦꯀꯣꯔꯗ ꯃꯁꯥꯅ ꯊꯝꯃꯤ꯫
 no_status	ꯁ꯭ꯇꯦꯇꯁ ꯂꯩꯇꯦ
 save_backup	ꯅꯍꯥꯛꯀꯤ ꯕꯦꯛꯑꯞ ꯊꯝꯃꯨ
-save_backup_body	ꯆꯦꯠ ꯁꯤꯖꯤꯟꯅꯗ꯭ꯔꯤꯉꯩꯗ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ ꯕꯦꯛꯑꯞ ꯊꯝꯃꯨ꯫ ꯃꯁꯤ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯌꯥꯎꯗꯅ ꯃꯁꯛ ꯑꯁꯤ ꯑꯃꯨꯛ ꯍꯟꯅ ꯐꯪꯕ ꯉꯃꯗꯦ꯫
+save_backup_body	ꯆꯦꯠ ꯁꯤꯖꯤꯟꯅꯗ꯭ꯔꯤꯉꯩꯗ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ ꯕꯦꯛꯑꯞ ꯊꯝꯃꯨ꯫
 back	ꯍꯟꯖꯤꯜꯂꯨ
 join_go	ꯁꯔꯨꯛ ꯌꯥꯎ
 add_go	ꯀꯟꯇꯦꯛ ꯍꯥꯞꯆꯤꯟꯎ
@@ -95,6 +95,7 @@ private_key_hex	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ (ꯍꯦꯛꯁ)
 show	ꯎꯠꯎ
 hide	ꯂꯣꯠꯎ
 unlock_with_biometrics	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛꯅ ꯍꯥꯡꯗꯣꯛꯎ
+forgot_password	ꯄꯥꯁꯋꯥꯔꯗ ꯀꯥꯎꯈ꯭ꯔꯕꯔꯥ?
 delete_identity	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯃꯁꯛ ꯂꯧꯊꯣꯛꯎ
 import_keystore_backup	ꯀꯤꯁ꯭ꯇꯣꯔ ꯕꯦꯛꯑꯞ ꯏꯝꯄꯣꯔꯠ ꯇꯧ
 import_backup_body	ꯀꯤꯁ꯭ꯇꯣꯔ JSON ꯄꯨꯝꯅꯃꯛ (ghalbol-keystore.json ꯍꯥꯌꯅ ꯊꯃꯈꯤꯕ ꯐꯥꯏꯜ ꯑꯗꯨ) ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫ ꯍꯥꯡꯗꯣꯛꯄꯒꯤ ꯁ꯭ꯀ꯭ꯔꯤꯟꯗ ꯏꯕ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯗꯨꯃꯛ ꯁꯤꯖꯤꯟꯅꯕꯤꯌꯨ꯫
@@ -241,6 +242,7 @@ msg_app_namespace_required	ꯑꯦꯞ ꯅꯦꯃꯁ꯭ꯄꯦꯁ ꯃꯊꯧ ꯇꯥ�
 msg_invalid_app_namespace	ꯑꯦꯞ ꯅꯦꯃꯁ꯭ꯄꯦꯁ ꯆꯨꯃꯗꯦ꯫
 msg_too_many_unlock_attempts	ꯍꯥꯡꯗꯣꯛꯅꯕ ꯌꯥꯝꯅ ꯍꯣꯠꯅꯔꯦ꯫ ꯈꯔ ꯉꯥꯏꯔꯒ ꯑꯃꯨꯛ ꯍꯟꯅ ꯍꯣꯠꯅꯕꯤꯌꯨ꯫
 msg_wrong_password	ꯄꯥꯁꯋꯥꯔꯗ ꯑꯔꯥꯟꯕ, ꯅꯠꯇ꯭ꯔꯒ ꯊꯝꯂꯕ ꯗꯦꯇꯥ ꯃꯥꯡꯈ꯭ꯔꯦ꯫
+msg_key_other_identity	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ ꯑꯁꯤ ꯑꯇꯣꯞꯄ ꯃꯁꯛ ꯑꯃꯒꯤꯅꯤ꯫
 msg_biometric_not_available	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯐꯪꯗꯦ꯫
 msg_biometric_enabled	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯆꯂꯨ ꯇꯧꯔꯦ꯫ ꯅꯍꯥꯛꯅ ꯃꯁꯛꯀꯤ ꯁ꯭ꯀ꯭ꯔꯤꯟꯗꯒꯤ ꯍꯥꯡꯗꯣꯛꯄ ꯌꯥꯒꯅꯤ꯫
 msg_identity_deleted	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯃꯁꯛ ꯂꯧꯊꯣꯛꯂꯦ
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	ꯄꯦꯁ꯭ꯠ ꯇꯧꯔꯕ ꯕꯦꯛꯑꯞ {mb} MB 
 msg_paste_keystore_backup	ꯀꯤꯁ꯭ꯇꯣꯔ JSON ꯕꯦꯛꯑꯞ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
 msg_not_a_backup_json	ꯃꯁꯤ Ghal Bol ꯀꯤꯁ꯭ꯇꯣꯔ ꯕꯦꯛꯑꯞ JSON ꯑꯃꯒꯨꯝ ꯎꯗꯦ꯫
 msg_not_a_backup_file	ꯐꯥꯏꯜ ꯑꯁꯤ ꯀꯤꯁ꯭ꯇꯣꯔ ꯕꯦꯛꯑꯞ JSON ꯅꯠꯇꯦ꯫
-msg_reveal_key_warning	ꯀꯤ ꯑꯁꯤ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯂꯩꯕ ꯀꯅꯥꯒꯨꯝꯕ ꯑꯃꯅ ꯃꯁꯛ ꯑꯁꯤ ꯀꯟꯠꯔꯣꯜ ꯇꯧꯕ ꯌꯥꯏ꯫
+msg_reveal_key_warning	ꯀꯤ ꯑꯁꯤ ꯂꯩꯕ ꯀꯅꯥꯒꯨꯝꯕ ꯑꯃꯅ ꯃꯁꯛ ꯑꯁꯤ ꯀꯟꯠꯔꯣꯜ ꯇꯧꯕ ꯌꯥꯏ꯫
 msg_password_changed	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯂꯦ꯫ ꯑꯅꯧꯕ ꯕꯦꯛꯑꯞ ꯊꯣꯛꯎ꯫ ꯑꯔꯤꯕ ꯕꯦꯛꯑꯞꯁꯤꯡꯅ ꯑꯔꯤꯕ ꯄꯥꯁꯋꯥꯔꯗꯃꯛ ꯁꯤꯖꯤꯟꯅꯔꯤ꯫
 msg_enter_current_and_new	ꯍꯧꯖꯤꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯃꯁꯨꯡ ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫
 msg_passwords_do_not_match	ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯃꯁꯨꯡ ꯁꯣꯏꯗꯅ ꯇꯧꯕ ꯃꯥꯟꯅꯗꯦ꯫

@@ -56,7 +56,7 @@ about	Ghal Bol વિશે
 about_body	એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ મેસેન્જર. દરેક ડિવાઇસ પોતાનો વાતચીતનો રેકોર્ડ રાખે છે.
 no_status	કોઈ સ્ટેટસ નથી
 save_backup	તમારો બૅકઅપ સાચવો
-save_backup_body	ચેટ વાપરતા પહેલાં એન્ક્રિપ્ટેડ બૅકઅપ સાચવો. તેના અને તમારા ઍપ પાસવર્ડ વિના આ ઓળખ પાછી મેળવી શકાતી નથી.
+save_backup_body	ચેટ વાપરતા પહેલાં એન્ક્રિપ્ટેડ બૅકઅપ સાચવો.
 back	પાછળ
 join_go	જોડાઓ
 add_go	સંપર્ક ઉમેરો
@@ -89,6 +89,7 @@ private_key_hex	ખાનગી કી (હેક્સ)
 show	બતાવો
 hide	છુપાવો
 unlock_with_biometrics	બાયોમેટ્રિક્સથી અનલૉક કરો
+forgot_password	પાસવર્ડ ભૂલી ગયા?
 delete_identity	આ ડિવાઇસ પરથી ઓળખ કાઢી નાખો
 import_keystore_backup	કીસ્ટોર બૅકઅપ આયાત કરો
 import_backup_body	આખું કીસ્ટોર JSON પેસ્ટ કરો (ghalbol-keystore.json તરીકે સાચવેલી ફાઇલ). અનલૉક સ્ક્રીન પર લખો છો તે જ ઍપ પાસવર્ડ વાપરો.
@@ -223,6 +224,7 @@ msg_app_namespace_required	ઍપ નેમસ્પેસ જરૂરી છ�
 msg_invalid_app_namespace	ઍપ નેમસ્પેસ અમાન્ય છે.
 msg_too_many_unlock_attempts	અનલૉકના ઘણા પ્રયાસ થયા. થોડી વાર પછી ફરી પ્રયાસ કરો.
 msg_wrong_password	પાસવર્ડ ખોટો છે, અથવા સાચવેલો ડેટા બગડી ગયો છે.
+msg_key_other_identity	આ ખાનગી કી બીજી ઓળખની છે.
 msg_biometric_not_available	બાયોમેટ્રિક અનલૉક ઉપલબ્ધ નથી.
 msg_biometric_enabled	બાયોમેટ્રિક અનલૉક ચાલુ થયું. તમે ઓળખ સ્ક્રીન પરથી અનલૉક કરી શકો છો.
 msg_identity_deleted	આ ડિવાઇસ પરથી ઓળખ કાઢી નાખી
@@ -234,7 +236,7 @@ msg_backup_paste_too_large	પેસ્ટ કરેલો બૅકઅપ {mb} 
 msg_paste_keystore_backup	કીસ્ટોર JSON બૅકઅપ પેસ્ટ કરો.
 msg_not_a_backup_json	આ Ghal Bol કીસ્ટોર બૅકઅપ JSON જેવું લાગતું નથી.
 msg_not_a_backup_file	આ ફાઇલ કીસ્ટોર બૅકઅપ JSON નથી.
-msg_reveal_key_warning	આ કી અને તમારો પાસવર્ડ જેની પાસે હોય તે આ ઓળખ ચલાવી શકે છે.
+msg_reveal_key_warning	આ કી જેની પાસે હોય તે આ ઓળખ ચલાવી શકે છે.
 msg_password_changed	પાસવર્ડ બદલાયો. નવો બૅકઅપ નિકાસ કરો. જૂના બૅકઅપ હજી જૂનો પાસવર્ડ વાપરે છે.
 msg_enter_current_and_new	હાલનો પાસવર્ડ અને નવો પાસવર્ડ લખો.
 msg_passwords_do_not_match	નવો પાસવર્ડ અને ખાતરી માટેનો પાસવર્ડ મેળ ખાતા નથી.

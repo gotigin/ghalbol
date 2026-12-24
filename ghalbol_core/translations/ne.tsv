@@ -60,7 +60,7 @@ about	Ghal Bol को बारेमा
 about_body	एन्ड-टु-एन्ड इन्क्रिप्टेड मेसेन्जर। हरेक उपकरणले आफ्नो कुराकानीको रेकर्ड आफैं राख्छ।
 no_status	कुनै स्थिति राखिएको छैन
 save_backup	आफ्नो ब्याकअप सेभ गर्नुहोस्
-save_backup_body	च्याट प्रयोग गर्नुअघि इन्क्रिप्ट गरिएको ब्याकअप सेभ गर्नुहोस्। यो र तपाईंको एप पासवर्ड बिना यो पहिचान फिर्ता पाउन सकिँदैन।
+save_backup_body	च्याट प्रयोग गर्नुअघि इन्क्रिप्ट गरिएको ब्याकअप सेभ गर्नुहोस्।
 back	फिर्ता
 join_go	जोडिनुहोस्
 add_go	सम्पर्क थप्नुहोस्
@@ -95,6 +95,7 @@ private_key_hex	निजी साँचो (हेक्स)
 show	देखाउनुहोस्
 hide	लुकाउनुहोस्
 unlock_with_biometrics	बायोमेट्रिकले खोल्नुहोस्
+forgot_password	पासवर्ड बिर्सनुभयो?
 delete_identity	यस उपकरणबाट पहिचान मेटाउनुहोस्
 import_keystore_backup	कीस्टोर ब्याकअप आयात गर्नुहोस्
 import_backup_body	पूरा कीस्टोर JSON टाँस्नुहोस् (ghalbol-keystore.json नामले सेभ गरिएको फाइल)। खोल्ने स्क्रिनमा हाल्ने उही एप पासवर्ड प्रयोग गर्नुहोस्।
@@ -241,6 +242,7 @@ msg_app_namespace_required	एप नेमस्पेस चाहिन्छ
 msg_invalid_app_namespace	एप नेमस्पेस मान्य छैन।
 msg_too_many_unlock_attempts	खोल्ने प्रयास धेरै भए। केही बेरपछि फेरि प्रयास गर्नुहोस्।
 msg_wrong_password	पासवर्ड गलत छ, वा सेभ गरिएको डेटा बिग्रिएको छ।
+msg_key_other_identity	यो निजी साँचो अर्कै पहिचानको हो।
 msg_biometric_not_available	बायोमेट्रिकले खोल्ने सुविधा उपलब्ध छैन।
 msg_biometric_enabled	बायोमेट्रिकले खोल्ने सुविधा चालु भयो। तपाईं पहिचान स्क्रिनबाट खोल्न सक्नुहुन्छ।
 msg_identity_deleted	पहिचान यस उपकरणबाट मेटाइयो
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	टाँसिएको ब्याकअप {mb} M
 msg_paste_keystore_backup	कीस्टोर JSON ब्याकअप टाँस्नुहोस्।
 msg_not_a_backup_json	यो Ghal Bol कीस्टोर ब्याकअप JSON जस्तो देखिँदैन।
 msg_not_a_backup_file	यो फाइल कीस्टोर ब्याकअप JSON होइन।
-msg_reveal_key_warning	यो साँचो र तपाईंको पासवर्ड भएको जोकोहीले यो पहिचान नियन्त्रण गर्न सक्छ।
+msg_reveal_key_warning	यो साँचो भएको जोकोहीले यो पहिचान नियन्त्रण गर्न सक्छ।
 msg_password_changed	पासवर्ड बदलियो। नयाँ ब्याकअप निर्यात गर्नुहोस्। पुराना ब्याकअप अझै पुरानै पासवर्डले खुल्छन्।
 msg_enter_current_and_new	हालको पासवर्ड र नयाँ पासवर्ड हाल्नुहोस्।
 msg_passwords_do_not_match	नयाँ पासवर्ड र पुष्टि मिलेनन्।

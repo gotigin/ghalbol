@@ -7,6 +7,7 @@ mod poll;
 mod send;
 mod ui_session;
 
+pub(crate) use calls::end_unanswered_calls;
 pub use calls::{
     p2p_call_media, p2p_call_signal, p2p_call_status, p2p_call_video, p2p_force_end_active_call,
 };

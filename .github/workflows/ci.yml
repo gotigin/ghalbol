@@ -36,15 +36,15 @@ jobs:
             exit 1
           fi
 
-      - name: Install native deps (cpal/ALSA + libopus for voice, desktop UI libraries)
+      - name: Install native deps (cpal/ALSA for voice, desktop UI libraries)
         run: |
           sudo apt-get update
-          sudo apt-get install -y libasound2-dev libopus-dev pkg-config \
+          sudo apt-get install -y libasound2-dev pkg-config \
             libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev \
             libwayland-dev libxkbcommon-dev libpulse-dev clang
 
       - name: Unit tests (ghalbol_core)
-        run: cargo test -p ghalbol_core --lib
+        run: cargo test -p ghalbol_core --lib --test encrypted_storage
 
       - name: Unit tests (ghalbol_coord)
         run: cargo test -p ghalbol_coord
@@ -92,7 +92,7 @@ jobs:
         with:
           key: android
 
-      - name: Install build tools (static Opus for Android)
+      - name: Install build tools (C code in dependencies)
         run: sudo apt-get update && sudo apt-get install -y cmake ninja-build
 
       - name: Check app + core the way cargo-makepad builds them

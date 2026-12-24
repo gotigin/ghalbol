@@ -178,7 +178,7 @@ pub fn decode_opus_blob_to_pcm(blob: &[u8]) -> Result<Vec<i16>, String> {
         }
         let pkt = &blob[i..i + len];
         i += len;
-        dec.decode(Some(pkt), &mut frame)?;
+        dec.decode(pkt, &mut frame)?;
         if out.len().saturating_add(frame.len()) > max_pcm {
             return Err("opus decode exceeds max duration".to_string());
         }
@@ -227,7 +227,7 @@ pub fn voice_preview(duration_ms: u32) -> String {
 }
 
 
-/// Persist Opus blob under `{ui_data_dir}/voice/{message_id}.opus`.
+/// Path a voice note is known by, `{ui_data_dir}/voice/{message_id}.opus`; `local_media` keeps it encrypted.
 pub fn voice_audio_path(
     app_namespace: &str,
     message_id: &str,
@@ -235,7 +235,6 @@ pub fn voice_audio_path(
     let cfg = crate::app_paths::storage_config_for_namespace(app_namespace);
     let mut dir = crate::app_paths::ui_data_dir(&cfg).map_err(|e| format!("{e}"))?;
     dir.push("voice");
-    std::fs::create_dir_all(&dir).map_err(|e| format!("voice dir: {e}"))?;
     let mid = message_id.trim();
     if mid.is_empty() || mid.contains('/') || mid.contains('\\') || mid.contains("..") {
         return Err("invalid message_id for voice path".to_string());
@@ -250,38 +249,9 @@ pub fn write_voice_audio_file(
     opus_blob: &[u8],
 ) -> Result<String, String> {
     let path = voice_audio_path(app_namespace, message_id)?;
-    std::fs::write(&path, opus_blob).map_err(|e| format!("write voice: {e}"))?;
-    // Also write a WAV sidecar for Makepad `audioplayers` (raw Opus is not playable there).
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        if let Ok(pcm) = decode_opus_blob_to_pcm(opus_blob) {
-            let wav_path = path.with_extension("wav");
-            let _ = write_wav_mono_i16(&wav_path, SAMPLE_RATE_HZ, &pcm);
-        }
-    }
+    let cfg = crate::app_paths::storage_config_for_namespace(app_namespace);
+    crate::local_media::write(&cfg, &path, opus_blob).map_err(|e| format!("write voice: {e}"))?;
     Ok(path.to_string_lossy().into_owned())
-}
-
-#[cfg(not(target_arch = "wasm32"))]
-fn write_wav_mono_i16(path: &std::path::Path, sample_rate: u32, pcm: &[i16]) -> Result<(), String> {
-    let data_len = (pcm.len() * 2) as u32;
-    let mut out = Vec::with_capacity(44 + pcm.len() * 2);
-    out.extend_from_slice(b"RIFF");
-    out.extend_from_slice(&(36 + data_len).to_le_bytes());
-    out.extend_from_slice(b"WAVEfmt ");
-    out.extend_from_slice(&16u32.to_le_bytes()); // fmt chunk size
-    out.extend_from_slice(&1u16.to_le_bytes()); // PCM
-    out.extend_from_slice(&1u16.to_le_bytes()); // mono
-    out.extend_from_slice(&sample_rate.to_le_bytes());
-    out.extend_from_slice(&(sample_rate * 2).to_le_bytes()); // byte rate
-    out.extend_from_slice(&2u16.to_le_bytes()); // block align
-    out.extend_from_slice(&16u16.to_le_bytes()); // bits
-    out.extend_from_slice(b"data");
-    out.extend_from_slice(&data_len.to_le_bytes());
-    for s in pcm {
-        out.extend_from_slice(&s.to_le_bytes());
-    }
-    std::fs::write(path, out).map_err(|e| format!("write wav: {e}"))
 }
 
 #[cfg(all(test, not(target_arch = "wasm32")))]

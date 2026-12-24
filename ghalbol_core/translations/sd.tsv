@@ -56,7 +56,7 @@ about	Ghal Bol بابت
 about_body	آخر کان آخر تائين انڪرپٽ ٿيل ميسينجر. هر ڊوائيس ڳالهه ٻولهه جو پنهنجو رڪارڊ رکي ٿي.
 no_status	ڪو اسٽيٽس ناهي
 save_backup	پنهنجو بيڪ اپ محفوظ ڪريو
-save_backup_body	چيٽ استعمال ڪرڻ کان اڳ انڪرپٽ ٿيل بيڪ اپ محفوظ ڪريو. ان ۽ اوهان جي ايپ پاسورڊ کان سواءِ هي سڃاڻپ واپس نٿي ملي سگهي.
+save_backup_body	چيٽ استعمال ڪرڻ کان اڳ انڪرپٽ ٿيل بيڪ اپ محفوظ ڪريو.
 back	پوئتي
 join_go	شامل ٿيو
 add_go	رابطو شامل ڪريو
@@ -89,6 +89,7 @@ private_key_hex	نجي چاٻي (هيڪس)
 show	ڏيکاريو
 hide	لڪايو
 unlock_with_biometrics	بائيوميٽرڪس سان ان لاڪ ڪريو
+forgot_password	پاسورڊ وساري ڇڏيو؟
 delete_identity	هن ڊوائيس تان سڃاڻپ ختم ڪريو
 import_keystore_backup	ڪي اسٽور بيڪ اپ درآمد ڪريو
 import_backup_body	پورو ڪي اسٽور JSON پيسٽ ڪريو (ghalbol-keystore.json نالي سان محفوظ ٿيل فائل). ساڳيو ايپ پاسورڊ استعمال ڪريو جيڪو اوهان ان لاڪ اسڪرين تي لکو ٿا.
@@ -223,6 +224,7 @@ msg_app_namespace_required	ايپ نيم اسپيس ضروري آهي.
 msg_invalid_app_namespace	ايپ نيم اسپيس صحيح ناهي.
 msg_too_many_unlock_attempts	ان لاڪ جون تمام گهڻيون ڪوششون ٿي ويون. ٿوري دير کان پوءِ ٻيهر ڪوشش ڪريو.
 msg_wrong_password	پاسورڊ غلط آهي، يا محفوظ ٿيل ڊيٽا خراب ٿي وئي آهي.
+msg_key_other_identity	هيءَ نجي چاٻي ڪنهن ٻي سڃاڻپ جي آهي.
 msg_biometric_not_available	بائيوميٽرڪ ان لاڪ دستياب ناهي.
 msg_biometric_enabled	بائيوميٽرڪ ان لاڪ آن ٿي ويو. اوهان سڃاڻپ واري اسڪرين تان ان لاڪ ڪري سگهو ٿا.
 msg_identity_deleted	هن ڊوائيس تان سڃاڻپ ختم ڪئي وئي
@@ -234,7 +236,7 @@ msg_backup_paste_too_large	پيسٽ ڪيل بيڪ اپ {mb} MB کان وڏو آ�
 msg_paste_keystore_backup	ڪي اسٽور JSON بيڪ اپ پيسٽ ڪريو.
 msg_not_a_backup_json	هي Ghal Bol ڪي اسٽور بيڪ اپ JSON نٿو لڳي.
 msg_not_a_backup_file	هي فائل ڪي اسٽور بيڪ اپ JSON ناهي.
-msg_reveal_key_warning	جنهن وٽ به هي چاٻي ۽ اوهان جو پاسورڊ هجي، اهو هن سڃاڻپ کي استعمال ڪري سگهي ٿو.
+msg_reveal_key_warning	جنهن وٽ به هي چاٻي هجي، اهو هن سڃاڻپ کي استعمال ڪري سگهي ٿو.
 msg_password_changed	پاسورڊ بدلجي ويو. نئون بيڪ اپ برآمد ڪريو. پراڻا بيڪ اپ اڃا به پراڻو پاسورڊ استعمال ڪن ٿا.
 msg_enter_current_and_new	موجوده پاسورڊ ۽ نئون پاسورڊ لکو.
 msg_passwords_do_not_match	نئون پاسورڊ ۽ تصديقي پاسورڊ ساڳيا ناهن.

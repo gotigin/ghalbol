@@ -60,7 +60,7 @@ about	حول Ghal Bol
 about_body	تطبيق مراسلة مشفّر من طرف إلى طرف. يحتفظ كل جهاز بسجل محادثاته الخاص.
 no_status	لم تُحدَّد حالة
 save_backup	احفظ نسختك الاحتياطية
-save_backup_body	احفظ النسخة الاحتياطية المشفّرة قبل استخدام المحادثة. لا يمكن استعادة هذه الهوية بدونها وبدون كلمة مرور التطبيق.
+save_backup_body	احفظ النسخة الاحتياطية المشفّرة قبل استخدام المحادثة.
 back	رجوع
 join_go	انضمام
 add_go	إضافة جهة اتصال
@@ -95,6 +95,7 @@ private_key_hex	المفتاح الخاص (ست عشري)
 show	إظهار
 hide	إخفاء
 unlock_with_biometrics	الفتح بالبصمة
+forgot_password	هل نسيت كلمة المرور؟
 delete_identity	حذف الهوية من هذا الجهاز
 import_keystore_backup	استيراد نسخة احتياطية لمخزن المفاتيح
 import_backup_body	الصق محتوى JSON الكامل لمخزن المفاتيح (الملف المحفوظ باسم ghalbol-keystore.json). استخدم كلمة مرور التطبيق نفسها التي تدخلها في شاشة فتح القفل.
@@ -241,6 +242,7 @@ msg_app_namespace_required	مساحة اسم التطبيق مطلوبة.
 msg_invalid_app_namespace	مساحة اسم التطبيق غير صالحة.
 msg_too_many_unlock_attempts	محاولات فتح كثيرة جدًا. حاول مرة أخرى بعد قليل.
 msg_wrong_password	كلمة المرور خاطئة، أو البيانات المحفوظة تالفة.
+msg_key_other_identity	هذا المفتاح الخاص يخص هوية أخرى.
 msg_biometric_not_available	الفتح بالبصمة غير متاح.
 msg_biometric_enabled	تم تفعيل الفتح بالبصمة. يمكنك فتح القفل من شاشة الهوية.
 msg_identity_deleted	حُذفت الهوية من هذا الجهاز
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	النص الملصوق للنسخة الاحتياط
 msg_paste_keystore_backup	الصق نسخة JSON الاحتياطية لمخزن المفاتيح.
 msg_not_a_backup_json	لا يبدو هذا نسخة JSON احتياطية لمخزن مفاتيح Ghal Bol.
 msg_not_a_backup_file	هذا الملف ليس نسخة JSON احتياطية لمخزن المفاتيح.
-msg_reveal_key_warning	أي شخص يملك هذا المفتاح وكلمة مرورك يمكنه التحكم بهذه الهوية.
+msg_reveal_key_warning	أي شخص يملك هذا المفتاح يمكنه التحكم بهذه الهوية.
 msg_password_changed	تم تغيير كلمة المرور. صدّر نسخة احتياطية جديدة. النسخ الاحتياطية القديمة تبقى بكلمة المرور القديمة.
 msg_enter_current_and_new	أدخل كلمة المرور الحالية وكلمة مرور جديدة.
 msg_passwords_do_not_match	كلمة المرور الجديدة وتأكيدها غير متطابقين.

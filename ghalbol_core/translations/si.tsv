@@ -60,7 +60,7 @@ about	Ghal Bol පිළිබඳව
 about_body	අන්ත සිට අන්තය දක්වා සංකේතනය කළ පණිවිඩ යෙදුමකි. සෑම උපාංගයක්ම තමන්ගේම සංවාද වාර්තාව තබා ගනී.
 no_status	තත්ත්වයක් සකසා නැත
 save_backup	ඔබේ උපස්ථය සුරකින්න
-save_backup_body	කතාබහ භාවිත කිරීමට පෙර සංකේතනය කළ උපස්ථය සුරකින්න. එයත් ඔබේ යෙදුම් මුරපදයත් නොමැතිව මෙම අනන්‍යතාව යළි ලබාගත නොහැක.
+save_backup_body	කතාබහ භාවිත කිරීමට පෙර සංකේතනය කළ උපස්ථය සුරකින්න.
 back	ආපසු
 join_go	සම්බන්ධ වන්න
 add_go	සම්බන්ධතාව එක් කරන්න
@@ -95,6 +95,7 @@ private_key_hex	පෞද්ගලික යතුර (හෙක්ස්)
 show	පෙන්වන්න
 hide	සඟවන්න
 unlock_with_biometrics	ජෛවමිතික ලෙස අගුළු හරින්න
+forgot_password	මුරපදය අමතකද?
 delete_identity	මෙම උපාංගයේ අනන්‍යතාව මකන්න
 import_keystore_backup	යතුරු ගබඩා උපස්ථය ආයාත කරන්න
 import_backup_body	සම්පූර්ණ යතුරු ගබඩා JSON අලවන්න (ghalbol-keystore.json ලෙස සුරැකූ ගොනුව). අගුළු හැරීමේ තිරයේ ඔබ ඇතුළත් කරන එකම යෙදුම් මුරපදය භාවිත කරන්න.
@@ -241,6 +242,7 @@ msg_app_namespace_required	යෙදුම් නාම අවකාශය අ�
 msg_invalid_app_namespace	යෙදුම් නාම අවකාශය වලංගු නැත.
 msg_too_many_unlock_attempts	අගුළු හැරීමේ උත්සාහ වැඩියි. මොහොතකින් නැවත උත්සාහ කරන්න.
 msg_wrong_password	මුරපදය වැරදියි, නැතහොත් සුරැකූ දත්ත හානි වී ඇත.
+msg_key_other_identity	මෙම පෞද්ගලික යතුර වෙනත් අනන්‍යතාවකට අයත් වේ.
 msg_biometric_not_available	ජෛවමිතික අගුළු හැරීම ලබාගත නොහැක.
 msg_biometric_enabled	ජෛවමිතික අගුළු හැරීම සක්‍රියයි. අනන්‍යතා තිරයෙන් අගුළු හැරිය හැක.
 msg_identity_deleted	අනන්‍යතාව මෙම උපාංගයෙන් මකා දමන ලදී
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	අලවන ලද උපස්ථය {mb} MB ට �
 msg_paste_keystore_backup	යතුරු ගබඩා JSON උපස්ථය අලවන්න.
 msg_not_a_backup_json	එය Ghal Bol යතුරු ගබඩා උපස්ථ JSON එකක් ලෙස නොපෙනේ.
 msg_not_a_backup_file	එම ගොනුව යතුරු ගබඩා උපස්ථ JSON එකක් නොවේ.
-msg_reveal_key_warning	මෙම යතුර සහ ඔබේ මුරපදය ඇති ඕනෑම අයෙකුට මෙම අනන්‍යතාව පාලනය කළ හැක.
+msg_reveal_key_warning	මෙම යතුර ඇති ඕනෑම අයෙකුට මෙම අනන්‍යතාව පාලනය කළ හැක.
 msg_password_changed	මුරපදය වෙනස් කළා. නව උපස්ථයක් අපනයනය කරන්න. පැරණි උපස්ථ තවමත් පැරණි මුරපදය භාවිත කරයි.
 msg_enter_current_and_new	වත්මන් මුරපදය සහ නව මුරපදයක් ඇතුළත් කරන්න.
 msg_passwords_do_not_match	නව මුරපදය සහ තහවුරු කිරීම නොගැළපේ.

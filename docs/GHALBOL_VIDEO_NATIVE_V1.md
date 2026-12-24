@@ -100,7 +100,7 @@ RX:  transport.recv ─▶ unseal ─▶ reassemble frame (by frame_seq) ─▶ 
 | Jitter target | 100–200 ms | larger than audio; video tolerates more buffering than glitching |
 
 The **audio path is unchanged and independent** — voice stays on `/ghalbol/call/1.0.0`
-with its own 8-slot jitter buffer; video runs on its own substream so a big I-frame
+with its own adaptive jitter buffer; video runs on its own substream so a big I-frame
 never delays an audio packet.
 
 ---

@@ -56,7 +56,7 @@ about	Ghal Bol بابت
 about_body	اینڈ ٹو اینڈ انکرپٹڈ میسنجر۔ پرٛتھ ڈیوائس چھُ پنُن چیٹ ریکارڈ پانہٕ تھاوان۔
 no_status	کانٛہہ سٹیٹس نہٕ
 save_backup	پنُن بیک اپ محفوظ کٔرِو
-save_backup_body	چیٹ ورتاونہٕ برونٛہہ کٔرِو انکرپٹڈ بیک اپ محفوظ۔ یہ شناخت ہیٚکہِ نہٕ امہِ بیک اپ تہٕ تُہٕنٛدِس ایپ پاس ورڈس ورٲے واپس یِتھ۔
+save_backup_body	چیٹ ورتاونہٕ برونٛہہ کٔرِو انکرپٹڈ بیک اپ محفوظ۔
 back	واپس
 join_go	شٲمِل گژھِو
 add_go	رابطہٕ جوڑِو
@@ -89,6 +89,7 @@ private_key_hex	پرائیویٹ کی (ہیکس)
 show	ہٲوِو
 hide	ژھپٲوِو
 unlock_with_biometrics	بایومیٹرکس سٟتؠ ان لاک کٔرِو
+forgot_password	پاس ورڈ مٔشِتھ گوو؟
 delete_identity	یتھ ڈیوائسس پیٹھ شناخت ڈیلیٹ کٔرِو
 import_keystore_backup	کی سٹور بیک اپ امپورٹ کٔرِو
 import_backup_body	مکمل کی سٹور JSON پیسٹ کٔرِو (یُس فائل ghalbol-keystore.json ناوس تحت محفوظ آیہ)۔ سُے ایپ پاس ورڈ ورتٲوِو یُس تُہۍ ان لاک سکرینہِ پیٹھ لیٚکھان چھِو۔
@@ -223,6 +224,7 @@ msg_app_namespace_required	ایپ نیم سپیس چھُ ضروٗری۔
 msg_invalid_app_namespace	ایپ نیم سپیس چھُ غلط۔
 msg_too_many_unlock_attempts	ان لاک کرنٕچ واریاہ کوششہٕ۔ کینٛہہ کالہٕ پتہٕ کٔرِو بیٚیہِ کوشش۔
 msg_wrong_password	غلط پاس ورڈ، یا محفوظ ڈیٹا چھُ خراب۔
+msg_key_other_identity	یہ پرائیویٹ کی چھِ بیٚیہِ شناختٕچ۔
 msg_biometric_not_available	بایومیٹرک ان لاک چھُ نہٕ دستیاب۔
 msg_biometric_enabled	بایومیٹرک ان لاک گوو آن۔ تُہۍ ہیٚکِو شناختٕچ سکرینہِ پیٹھٕ ان لاک کٔرِتھ۔
 msg_identity_deleted	شناخت آیہ یتھ ڈیوائسہِ پیٹھٕ ڈیلیٹ کرنہٕ
@@ -234,7 +236,7 @@ msg_backup_paste_too_large	پیسٹ کرنہٕ آمُت بیک اپ چھُ {mb} 
 msg_paste_keystore_backup	کی سٹور JSON بیک اپ پیسٹ کٔرِو۔
 msg_not_a_backup_json	یہ چھُ نہٕ Ghal Bol کی سٹور بیک اپ JSON باسان۔
 msg_not_a_backup_file	یہ فائل چھےٚ نہٕ کی سٹور بیک اپ JSON۔
-msg_reveal_key_warning	یٕمِس نِش یہ کی تہٕ تُہُنٛد پاس ورڈ آسہِ، سُہ ہیٚکہِ یہ شناخت قابوٗ کٔرِتھ۔
+msg_reveal_key_warning	یٕمِس نِش یہ کی آسہِ، سُہ ہیٚکہِ یہ شناخت قابوٗ کٔرِتھ۔
 msg_password_changed	پاس ورڈ گوو تبدیل۔ نوٚو بیک اپ ایکسپورٹ کٔرِو۔ پرٛانۍ بیک اپ چھِ پرٛون پاس ورڈ ورتاوان۔
 msg_enter_current_and_new	موجودٕ پاس ورڈ تہٕ اکھ نوٚو پاس ورڈ لیٚکھِو۔
 msg_passwords_do_not_match	نوٚو پاس ورڈ تہٕ تصدیق چھِ نہٕ میلان۔

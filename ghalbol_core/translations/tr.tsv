@@ -60,7 +60,7 @@ about	Ghal Bol hakkında
 about_body	Uçtan uca şifreli mesajlaşma uygulaması. Her cihaz kendi konuşma geçmişini tutar.
 no_status	Durum belirlenmedi
 save_backup	Yedeğinizi kaydedin
-save_backup_body	Sohbete başlamadan önce şifreli yedeği kaydedin. Bu kimlik, yedek ve uygulama parolanız olmadan geri getirilemez.
+save_backup_body	Sohbete başlamadan önce şifreli yedeği kaydedin.
 back	Geri
 join_go	Katıl
 add_go	Kişi ekle
@@ -95,6 +95,7 @@ private_key_hex	Özel anahtar (hex)
 show	Göster
 hide	Gizle
 unlock_with_biometrics	Biyometriyle kilidi aç
+forgot_password	Parolanızı mı unuttunuz?
 delete_identity	Bu cihazdaki kimliği sil
 import_keystore_backup	Anahtar deposu yedeğini içe aktar
 import_backup_body	Anahtar deposu JSON'unun tamamını yapıştırın (ghalbol-keystore.json olarak kaydedilen dosya). Kilit ekranında girdiğiniz uygulama parolasını kullanın.
@@ -241,6 +242,7 @@ msg_app_namespace_required	Uygulama ad alanı gerekli.
 msg_invalid_app_namespace	Uygulama ad alanı geçersiz.
 msg_too_many_unlock_attempts	Çok fazla kilit açma denemesi. Biraz sonra tekrar deneyin.
 msg_wrong_password	Parola yanlış ya da kayıtlı veriler bozulmuş.
+msg_key_other_identity	Bu özel anahtar başka bir kimliğe ait.
 msg_biometric_not_available	Biyometrik kilit açma kullanılamıyor.
 msg_biometric_enabled	Biyometrik kilit açma etkinleştirildi. Kimlik ekranından kilidi açabilirsiniz.
 msg_identity_deleted	Kimlik bu cihazdan silindi
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	Yapıştırılan yedek {mb} MB'tan büyük
 msg_paste_keystore_backup	Anahtar deposu JSON yedeğini yapıştırın.
 msg_not_a_backup_json	Bu bir Ghal Bol anahtar deposu JSON yedeğine benzemiyor.
 msg_not_a_backup_file	Bu dosya bir anahtar deposu JSON yedeği değil.
-msg_reveal_key_warning	Bu anahtara ve parolanıza sahip olan herkes bu kimliği kontrol edebilir.
+msg_reveal_key_warning	Bu anahtara sahip olan herkes bu kimliği kontrol edebilir.
 msg_password_changed	Parola değiştirildi. Yeni bir yedek dışa aktarın. Eski yedekler eski parolayı kullanmaya devam eder.
 msg_enter_current_and_new	Mevcut parolayı ve yeni bir parola girin.
 msg_passwords_do_not_match	Yeni parola ile onayı eşleşmiyor.

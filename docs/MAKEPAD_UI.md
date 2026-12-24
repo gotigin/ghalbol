@@ -14,7 +14,7 @@ Debug builds use the `com.ghalbol.debug` data directory.
 
 **App icon / launcher:** Brand art is `docs/assets/app_icon.png`. Sized copies live under `apps/ghalbol/resources/` (`icon_{32,64,128,256,512,1024}.png`, `icon.ico`) and Android `resources/android/res/mipmap-*/ic_launcher.png` plus splash `drawable/launch_logo.png`. The custom Android manifest sets `android:icon` / `android:roundIcon`; launch theme uses `makepad_launch_background`. Desktop window icons come from `MAKEPAD_APP_ICON_*` in `.cargo/config.toml`. Linux `.desktop` install writes `~/.local/share/icons/hicolor/128x128/apps/com.ghalbol*.png`.
 
-- Create, import a private key, import an encrypted keystore backup, unlock, or delete the device identity.
+- Create, import a private key, import an encrypted keystore backup, unlock, open with the private key when the password is forgotten (**Forgot password?**), or delete the device identity.
 - After a newly generated identity, export an encrypted backup before chat opens. **Desktop** uses a save/open file picker. **Android** writes the backup to Downloads (plus an app-files copy); import opens the system document picker, and cancelling it offers pasting the keystore JSON instead.
 - Start native connect and register saved contacts.
 - Hub chrome: **≥720px** desktop = side rail + list/room (or peer pane); **&lt;720px** = scrollable bottom peer chips + stacked list/room. Until the first resize, the shell assumes the design desktop width so the rail is not hidden. Room stays hidden until a contact is opened. Long lists, transcripts, sheets, peer panes, and unlock **scroll** (see Scrolling below).

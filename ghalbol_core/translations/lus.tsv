@@ -60,7 +60,7 @@ about	Ghal Bol chungchang
 about_body	End-to-end encrypt thuchah thawnna. Device tinin mahni chat chhinchhiahna theuh an vawng.
 no_status	Status a awm lo
 save_backup	I backup dah tha rawh
-save_backup_body	Chat i hman hmain backup encrypt chu dah tha rawh. Hei leh i app password tel lovin he nihna hi lak let theih a ni lo.
+save_backup_body	Chat i hman hmain backup encrypt chu dah tha rawh.
 back	Kir
 join_go	Tel rawh
 add_go	Contact telh
@@ -95,6 +95,7 @@ private_key_hex	Private key (hex)
 show	Entir
 hide	Thup
 unlock_with_biometrics	Biometrics hmangin hawng
+forgot_password	Password i theihnghilh em?
 delete_identity	He device-a nihna paih
 import_keystore_backup	Keystore backup import
 import_backup_body	Keystore JSON zawng zawng (ghalbol-keystore.json anga dah tha kha) dah rawh. Hawnna screen-a i ziak app password ngai kha hmang rawh.
@@ -241,6 +242,7 @@ msg_app_namespace_required	App namespace a ngai.
 msg_invalid_app_namespace	App namespace a dik lo.
 msg_too_many_unlock_attempts	Hawn tumna a tam lutuk. Rei lo te-ah ti leh rawh.
 msg_wrong_password	Password a dik lo, emaw dah tha data a chhe.
+msg_key_other_identity	He private key hi nihna dang ta a ni.
 msg_biometric_not_available	Biometric hawnna a awm lo.
 msg_biometric_enabled	Biometric hawnna tih nung a ni. Nihna screen aṭangin i hawng thei.
 msg_identity_deleted	He device aṭangin nihna paih a ni
@@ -252,7 +254,7 @@ msg_backup_paste_too_large	Backup i dah hi {mb} MB aiin a lian
 msg_paste_keystore_backup	Keystore JSON backup dah rawh.
 msg_not_a_backup_json	Hei hi Ghal Bol keystore backup JSON a ang lo.
 msg_not_a_backup_file	He file hi keystore backup JSON a ni lo.
-msg_reveal_key_warning	He key leh i password nei apiangin he nihna hi an thunun thei.
+msg_reveal_key_warning	He key nei apiangin he nihna hi an thunun thei.
 msg_password_changed	Password thlak a ni. Backup thar chhuah rawh. Backup hlui chuan password hlui an la hmang.
 msg_enter_current_and_new	Password tuna leh password thar ziak rawh.
 msg_passwords_do_not_match	Password thar leh nemnghetna a inmil lo.

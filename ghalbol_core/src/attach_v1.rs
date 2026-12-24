@@ -193,22 +193,21 @@ fn attach_root(app_namespace: &str) -> Result<PathBuf, String> {
     Ok(p)
 }
 
-/// Copy picker bytes to `{attach}/outgoing/{unique}/{name}` so the file keeps its name.
+/// Keep picker bytes, encrypted, as `{attach}/outgoing/{unique}/{name}` so the file keeps its name.
 #[cfg(target_os = "android")]
 pub fn stage_picked_file(app_namespace: &str, name: &str, bytes: &[u8]) -> Result<PathBuf, String> {
     let mut p = attach_root(app_namespace)?;
     p.push("outgoing");
     p.push(format!("{}-{:08x}", now_ms(), OsRng.next_u32()));
-    fs::create_dir_all(&p).map_err(|e| format!("attach outgoing dir: {e}"))?;
     p.push(sanitize_file_name(name));
-    fs::write(&p, bytes).map_err(|e| format!("attach copy: {e}"))?;
+    let cfg = crate::app_paths::storage_config_for_namespace(app_namespace);
+    crate::local_media::write(&cfg, &p, bytes).map_err(|e| format!("attach copy: {e}"))?;
     Ok(p)
 }
 
 fn downloads_root(app_namespace: &str) -> Result<PathBuf, String> {
     let mut p = attach_root(app_namespace)?;
     p.push("downloads");
-    fs::create_dir_all(&p).map_err(|e| format!("attach downloads dir: {e}"))?;
     Ok(p)
 }
 
@@ -319,24 +318,28 @@ impl AttachmentInner {
     }
 }
 
+fn outbound_source(file_path: &Path) -> Result<(crate::storage::StorageConfig, &str), String> {
+    let path = file_path.to_str().ok_or("attachment path is not text")?;
+    Ok((crate::local_media::active_config(), path))
+}
+
 /// Pack a local file into a sealed-inner JSON for delivery or LAN DM.
 pub fn pack_attachment_for_mailbox(
     file_path: &Path,
     file_name: &str,
     mime_type: &str,
 ) -> Result<AttachmentInner, String> {
-    let meta = fs::metadata(file_path).map_err(|e| format!("file metadata: {e}"))?;
-    if !meta.is_file() {
-        return Err("attachment path is not a file".to_string());
-    }
-    if meta.len() > (ATTACH_MAX_SEALED_INNER_BYTES as u64 * 3 / 4) {
+    let (cfg, path) = outbound_source(file_path)?;
+    let len = crate::local_media::len(&cfg, path).ok_or("attachment path is not a file")?;
+    if len > (ATTACH_MAX_SEALED_INNER_BYTES as u64 * 3 / 4) {
         return Err(format!(
             "attachment too large for mailbox (max ~{} MB sealed; LAN peers can send larger files)",
             ATTACH_MAX_SEALED_INNER_BYTES / (1024 * 1024)
         ));
     }
-    let plain = fs::read(file_path).map_err(|e| format!("read attachment: {e}"))?;
-    if plain.len() as u64 != meta.len() {
+    let plain =
+        crate::local_media::read(&cfg, path).map_err(|e| format!("read attachment: {e}"))?;
+    if plain.len() as u64 != len {
         return Err("attachment changed while reading".to_string());
     }
     if plain.is_empty() {
@@ -371,10 +374,8 @@ pub fn write_attachment_file(
         sanitize_download_stem(message_id)?,
         sanitize_file_name(file_name)
     ));
-    if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent).map_err(|e| format!("create download dir: {e}"))?;
-    }
-    fs::write(&path, plain).map_err(|e| format!("write download: {e}"))?;
+    let cfg = crate::app_paths::storage_config_for_namespace(app_namespace);
+    crate::local_media::write(&cfg, &path, plain).map_err(|e| format!("write download: {e}"))?;
     Ok(path.to_string_lossy().to_string())
 }
 
@@ -387,15 +388,14 @@ pub fn stage_file_for_offer(
     file_name: &str,
     mime_type: &str,
 ) -> Result<StagedAttachment, String> {
-    let meta = fs::metadata(file_path).map_err(|e| format!("file metadata: {e}"))?;
-    if !meta.is_file() {
-        return Err("attachment path is not a file".to_string());
-    }
-    if meta.len() > MAX_FILE_SIZE_BYTES {
+    let (cfg, path) = outbound_source(file_path)?;
+    let len = crate::local_media::len(&cfg, path).ok_or("attachment path is not a file")?;
+    if len > MAX_FILE_SIZE_BYTES {
         return Err(format!("attachment exceeds {} bytes", MAX_FILE_SIZE_BYTES));
     }
-    let plain = fs::read(file_path).map_err(|e| format!("read attachment: {e}"))?;
-    if plain.len() as u64 != meta.len() {
+    let plain =
+        crate::local_media::read(&cfg, path).map_err(|e| format!("read attachment: {e}"))?;
+    if plain.len() as u64 != len {
         return Err("attachment changed while reading".to_string());
     }
     let mut key = [0u8; 32];
@@ -416,7 +416,7 @@ pub fn stage_file_for_offer(
         "blob_id": blob_id,
         "file_name": clean_name,
         "mime_type": clean_mime,
-        "size_plaintext": meta.len(),
+        "size_plaintext": len,
         "sha256_plaintext": sha256_plaintext,
         "content_key_b64": B64.encode(key),
         "expires_at_ms": expires_at_ms,
@@ -444,7 +444,7 @@ pub fn stage_file_for_offer(
         preview: attachment_preview(&clean_name),
         file_name: clean_name,
         mime_type: clean_mime,
-        size_plaintext: meta.len(),
+        size_plaintext: len,
         offer_json,
     })
 }
@@ -579,9 +579,6 @@ pub fn start_fetch(
             p
         }
     };
-    if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent).map_err(|e| format!("create download dir: {e}"))?;
-    }
     let blob_id = offer.blob_id.clone();
     {
         let mut g = fetch_mx()
@@ -772,7 +769,8 @@ fn complete_fetch(blob_id: &str) -> Result<Option<(String, String)>, String> {
         return Err(e);
     }
     let _mime_type = st.offer.mime_type.trim();
-    fs::write(&st.save_path, &plain).map_err(|e| format!("write download: {e}"))?;
+    crate::local_media::write(&crate::local_media::active_config(), &st.save_path, &plain)
+        .map_err(|e| format!("write download: {e}"))?;
     let local_path = st.save_path.to_string_lossy().to_string();
     let _ = st.done.send(Ok(local_path.clone()));
     Ok(Some((st.offer.id, local_path)))

@@ -56,7 +56,7 @@ about	Ghal Bol दे बारे च
 about_body	एंड-टू-एंड इनक्रिप्टेड मैसेंजर। हर डिवाइस अपना चैट रिकॉर्ड आपूं रखदा ऐ।
 no_status	कोई स्टेटस नेईं
 save_backup	अपना बैकअप सेव करो
-save_backup_body	चैट बरतने शा पैह्लें इनक्रिप्टेड बैकअप सेव करो। इस बैकअप ते तुंदे ऐप पासवर्ड बगैर एह् पन्छान वापस नेईं थ्होई सकदी।
+save_backup_body	चैट बरतने शा पैह्लें इनक्रिप्टेड बैकअप सेव करो।
 back	वापस
 join_go	जुड़ो
 add_go	संपर्क जोड़ो
@@ -89,6 +89,7 @@ private_key_hex	प्राइवेट की (हेक्स)
 show	दस्सो
 hide	छपाओ
 unlock_with_biometrics	बायोमेट्रिक कन्नै अनलॉक करो
+forgot_password	पासवर्ड भुल्ली गे?
 delete_identity	इस डिवाइस परा पन्छान मटाओ
 import_keystore_backup	कीस्टोर बैकअप इंपोर्ट करो
 import_backup_body	पूरा कीस्टोर JSON पेस्ट करो (ओह् फाइल जेह्ड़ी ghalbol-keystore.json नां कन्नै सेव होई ही)। उऐ ऐप पासवर्ड बरतो जेह्ड़ा तुस अनलॉक स्क्रीन पर लिखदे ओ।
@@ -223,6 +224,7 @@ msg_app_namespace_required	ऐप नेमस्पेस ज़रूरी �
 msg_invalid_app_namespace	ऐप नेमस्पेस गलत ऐ।
 msg_too_many_unlock_attempts	अनलॉक करने दियां मतियां कोशशां। थोह्ड़ी देर बाद फ्ही कोशश करो।
 msg_wrong_password	गलत पासवर्ड, जां सेव कीता गेदा डेटा खराब ऐ।
+msg_key_other_identity	एह् प्राइवेट की कुसै होर पन्छान दी ऐ।
 msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नेईं।
 msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू होई गेआ। तुस पन्छान आह्ली स्क्रीन परा अनलॉक करी सकदे ओ।
 msg_identity_deleted	इस डिवाइस परा पन्छान मटाई दित्ती गेई
@@ -234,7 +236,7 @@ msg_backup_paste_too_large	पेस्ट कीता गेदा बैक�
 msg_paste_keystore_backup	कीस्टोर JSON बैकअप पेस्ट करो।
 msg_not_a_backup_json	एह् Ghal Bol कीस्टोर बैकअप JSON नेईं लगदा।
 msg_not_a_backup_file	एह् फाइल कीस्टोर बैकअप JSON नेईं ऐ।
-msg_reveal_key_warning	जिस कोल एह् की ते तुंदा पासवर्ड होग, ओह् इस पन्छान गी चलाई सकदा ऐ।
+msg_reveal_key_warning	जिस कोल एह् की होग, ओह् इस पन्छान गी चलाई सकदा ऐ।
 msg_password_changed	पासवर्ड बदली गेआ। नमां बैकअप एक्सपोर्ट करो। पराने बैकअप पराने पासवर्ड कन्नै गै खुलदे न।
 msg_enter_current_and_new	मौजूदा पासवर्ड ते इक नमां पासवर्ड लिखो।
 msg_passwords_do_not_match	नमां पासवर्ड ते पुश्टी आपूं-चें नेईं मिलदे।
