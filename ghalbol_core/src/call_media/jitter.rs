@@ -102,11 +102,12 @@ impl VoiceReceiver {
         let stats = self.neteq.lifetime_statistics();
         let per_ms = u64::from(SAMPLE_RATE_HZ) / 1000;
         format!(
-            "voice in: {} frames, {} missing, {} came twice, buffer_ms={} concealed_ms={} concealed_times={} breaks={}",
+            "voice in: {} frames, {} missing, {} came twice, buffer_ms={} target_ms={} concealed_ms={} concealed_times={} breaks={}",
             self.seen.frames,
             self.seen.missing(),
             self.seen.repeats,
             self.neteq.operations_and_state().current_buffer_size_ms,
+            self.neteq.target_delay_ms(),
             stats.concealed_samples / per_ms,
             stats.concealment_events,
             stats.interruption_count,

@@ -17,7 +17,7 @@ use std::time::{Duration, Instant};
 use tokio::sync::mpsc;
 
 use super::FRAME_SAMPLES;
-use super::session::{AudioBackend, AudioStreams};
+use super::session::{AudioBackend, AudioStreams, PlayoutWant};
 use super::{log_audio_info, log_audio_warn};
 
 /// Engine sample rate (mono). The codec and jitter buffer all assume this.
@@ -271,6 +271,17 @@ mod device_backend {
             }
             waiting < largest_read + self.reserve
         }
+
+        /// How this speaker behaved, for the log.
+        fn report(&self, state: &SpeakerState) -> String {
+            let ms = |samples: usize| samples * super::super::FRAME_MS as usize / self.frame;
+            format!(
+                "speaker: block_ms={} reserve_ms={} underruns={}",
+                ms(state.largest_read.load(Ordering::Relaxed)),
+                ms(self.reserve),
+                self.underruns_seen,
+            )
+        }
     }
 
     pub struct DeviceAudioBackend {
@@ -297,7 +308,7 @@ mod device_backend {
         fn start(&mut self) -> Result<AudioStreams, String> {
             let (cap_tx, capture_rx) = mpsc::channel::<Vec<i16>>(64);
             let (playout_tx, playout_rx) = mpsc::channel::<Vec<i16>>(MAX_REQUESTED);
-            let (want_tx, playout_want) = mpsc::channel::<()>(MAX_REQUESTED);
+            let (want_tx, playout_want) = mpsc::channel::<PlayoutWant>(MAX_REQUESTED);
             let stop = Arc::clone(&self.stop);
             let stop_thread = Arc::clone(&stop);
 
@@ -442,7 +453,7 @@ mod device_backend {
         stop: Arc<AtomicBool>,
         cap_tx: mpsc::Sender<Vec<i16>>,
         mut playout_rx: mpsc::Receiver<Vec<i16>>,
-        want_tx: mpsc::Sender<()>,
+        want_tx: mpsc::Sender<PlayoutWant>,
         ready_tx: std::sync::mpsc::Sender<Result<(), String>>,
     ) {
         // Set by a stream whose device went away.
@@ -531,7 +542,7 @@ mod device_backend {
         gone: &AtomicBool,
         speaker: OpenSpeaker<S>,
         playout_rx: &mut mpsc::Receiver<Vec<i16>>,
-        want_tx: &mpsc::Sender<()>,
+        want_tx: &mpsc::Sender<PlayoutWant>,
     ) -> bool {
         let OpenSpeaker {
             stream: _stream,
@@ -539,12 +550,20 @@ mod device_backend {
             queue: mut speaker,
             state,
         } = speaker;
+        let running = || !stop.load(Ordering::Relaxed) && !gone.load(Ordering::Relaxed);
+        while running() && state.largest_read.load(Ordering::Relaxed) == 0 {
+            std::thread::sleep(Duration::from_millis(2));
+        }
+        // Meant for the speaker before this one.
+        while playout_rx.try_recv().is_ok() {}
+        let _ = want_tx.try_send(PlayoutWant::CatchUp);
         let mut pacer = PlayoutPacer::new(rate);
         let mut requested = 0usize;
         let mut resampler = LinearResampler::new(ENGINE_RATE, rate);
         let mut mono_out: Vec<f32> = Vec::with_capacity(2048);
         while !stop.load(Ordering::Relaxed) {
             if gone.load(Ordering::Relaxed) {
+                log_audio_info(pacer.report(&state));
                 return true;
             }
             match playout_rx.try_recv() {
@@ -565,7 +584,7 @@ mod device_backend {
                     let largest_read = state.largest_read.load(Ordering::Relaxed);
                     let underruns = state.underruns.load(Ordering::Relaxed);
                     if pacer.wants_frame(waiting, largest_read, underruns)
-                        && want_tx.try_send(()).is_ok()
+                        && want_tx.try_send(PlayoutWant::Frame).is_ok()
                     {
                         requested += 1;
                     } else {
@@ -575,6 +594,7 @@ mod device_backend {
                 Err(mpsc::error::TryRecvError::Disconnected) => break,
             }
         }
+        log_audio_info(pacer.report(&state));
         false
     }
 }
