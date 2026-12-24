@@ -275,7 +275,7 @@ impl App {
                     self.finish_backup(cx, msg);
                 } else {
                     if page == "contacts" {
-                        self.open_peer.clear();
+                        self.set_open_peer(cx, String::new());
                         self.roster_ver = u64::MAX;
                     }
                     self.close_sheet(cx);
@@ -433,6 +433,15 @@ impl App {
             };
             script_eval!(cx, { ui.record_timer_label.set_text(#(label)) });
         }
+    }
+
+    /// The ⋮ menu shows and changes settings of the open contact, so it closes with the chat it was
+    /// opened in. Beside the chat list the next chat opens without going back first.
+    pub(crate) fn set_open_peer(&mut self, cx: &mut Cx, peer: String) {
+        if peer != self.open_peer {
+            self.set_chat_menu_open(cx, false);
+        }
+        self.open_peer = peer;
     }
 
     pub(crate) fn set_chat_menu_open(&mut self, cx: &mut Cx, open: bool) {
@@ -947,7 +956,7 @@ impl App {
         }
         let pk = canonical_peer_key(&pk);
         self.change_draft(cx, &pk);
-        self.open_peer = pk.clone();
+        self.set_open_peer(cx, pk.clone());
         if pk.is_empty() {
             host::set_open_room(None);
             self.narrow_show_room = false;
@@ -1010,13 +1019,12 @@ impl App {
     pub(crate) fn close_open_room(&mut self, cx: &mut Cx) {
         self.leave_messages(cx);
         self.change_draft(cx, "");
-        self.open_peer.clear();
+        self.set_open_peer(cx, String::new());
         host::set_open_room(None);
         self.narrow_show_room = false;
         self.chat_lines_peer.clear();
         self.chat_lines_len = 0;
         self.clear_chat_notice();
-        self.set_chat_menu_open(cx, false);
         self.release_composer_key_focus(cx);
         if self.recording_ui || self.voice_hold_active {
             self.voice_hold_active = false;
@@ -1668,7 +1676,7 @@ impl App {
     pub(crate) fn open_joined_peer_chat(&mut self, cx: &mut Cx, pk: &str) {
         self.set_hub_tab(cx, 0);
         let pk = canonical_peer_key(pk);
-        self.open_peer = pk.clone();
+        self.set_open_peer(cx, pk.clone());
         self.refresh_roster(cx);
         let title = roster_title_for_key(&self.roster_rows, &pk)
             .unwrap_or_else(|| short_key(&pk));

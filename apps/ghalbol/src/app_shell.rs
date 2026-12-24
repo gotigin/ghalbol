@@ -311,8 +311,8 @@ impl App {
 
     pub(crate) fn apply_hub_history(&mut self, cx: &mut Cx, entry: HubHistoryEntry) {
         self.history_suppress = true;
-        self.open_peer = canonical_peer_key(&entry.conversation_key);
-        let pk = self.open_peer.clone();
+        let pk = canonical_peer_key(&entry.conversation_key);
+        self.set_open_peer(cx, pk.clone());
         let title = if pk.is_empty() {
             "Select a chat".to_string()
         } else {
@@ -1310,7 +1310,7 @@ impl App {
         self.forget_messages(cx);
         self.session = None;
         self.ui_locked = false;
-        self.open_peer.clear();
+        self.set_open_peer(cx, String::new());
         self.composer.clear();
         self.drafts.clear();
         self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
