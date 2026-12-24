@@ -365,3 +365,5 @@ msg_call_missed_voice	Hindi nasagot na tawag
 msg_call_missed_video	Hindi nasagot na video call
 msg_call_cancelled	{kind} · kinansela
 msg_call_duration	{kind} · {time}
+day_today	Ngayon
+day_yesterday	Kahapon

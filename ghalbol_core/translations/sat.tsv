@@ -385,3 +385,7 @@ msg_call_missed_voice	ᱵᱟᱝ ᱦᱟᱛᱟᱣ ᱟᱲᱟᱝ ᱠᱚᱞ
 msg_call_missed_video	ᱵᱟᱝ ᱦᱟᱛᱟᱣ ᱣᱤᱰᱤᱭᱳ ᱠᱚᱞ
 msg_call_cancelled	{kind} · ᱵᱟᱹᱛᱤᱞ ᱮᱱᱟ
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	ᱛᱮᱦᱮᱧ
+day_yesterday	ᱦᱚᱞᱟ

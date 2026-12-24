@@ -365,3 +365,5 @@ msg_call_missed_voice	Neatbildēts balss zvans
 msg_call_missed_video	Neatbildēts videozvans
 msg_call_cancelled	{kind} · atcelts
 msg_call_duration	{kind} · {time}
+day_today	Šodien
+day_yesterday	Vakar

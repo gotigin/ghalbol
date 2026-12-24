@@ -385,3 +385,7 @@ msg_call_missed_voice	छूटल वॉइस कॉल
 msg_call_missed_video	छूटल वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	आइ
+day_yesterday	काल्हि

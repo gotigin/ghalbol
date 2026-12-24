@@ -385,3 +385,7 @@ msg_call_missed_voice	Cevapsız sesli arama
 msg_call_missed_video	Cevapsız görüntülü arama
 msg_call_cancelled	{kind} · iptal edildi
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Bugün
+day_yesterday	Dün

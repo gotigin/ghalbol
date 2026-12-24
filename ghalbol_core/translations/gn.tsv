@@ -385,3 +385,7 @@ msg_call_missed_voice	Ñe'ẽ ñehenói ojehupyty'ỹva
 msg_call_missed_video	Ta'ãngamýi ñehenói ojehupyty'ỹva
 msg_call_cancelled	{kind} · oñemboykéva
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Ko ára
+day_yesterday	Kuehe

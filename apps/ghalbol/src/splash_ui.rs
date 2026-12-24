@@ -608,6 +608,9 @@ script_mod! {
                                             }
                                         }
                                         for i, line in state.lines {
+                                            if line.day != "" {
+                                                DayMark{ chip.name.text: line.day }
+                                            }
                                             // Outgoing (right) / inbound (left). Opposite-side
                                             // gutter (~48) so chips are not full-bleed; ticks +
                                             // caption live inside the bubble meta row (Flutter).
@@ -845,7 +848,7 @@ script_mod! {
                                                         TextBubble{
                                                             body.text: line.body
                                                             meta.caption.text: line.caption
-                                                            meta.tick.text: ""
+                                                            meta.tick.visible: false
                                                         }
                                                 }
                                         }

@@ -385,3 +385,7 @@ msg_call_missed_voice	Cuộc gọi thoại nhỡ
 msg_call_missed_video	Cuộc gọi video nhỡ
 msg_call_cancelled	{kind} · đã hủy
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Hôm nay
+day_yesterday	Hôm qua

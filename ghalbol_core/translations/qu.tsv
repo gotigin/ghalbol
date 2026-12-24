@@ -385,3 +385,7 @@ msg_call_missed_voice	Chinkachisqa kunka waqyay
 msg_call_missed_video	Chinkachisqa video waqyay
 msg_call_cancelled	{kind} · saqisqa
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Kunan punchaw
+day_yesterday	Qayna punchaw

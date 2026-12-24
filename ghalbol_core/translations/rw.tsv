@@ -385,3 +385,7 @@ msg_call_missed_voice	Guhamagara mu ijwi kutitabwe
 msg_call_missed_video	Guhamagara kuri videwo kutitabwe
 msg_call_cancelled	{kind} · byahagaritswe
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Uyu munsi
+day_yesterday	Ejo hashize

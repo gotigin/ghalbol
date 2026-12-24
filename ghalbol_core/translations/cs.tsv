@@ -385,3 +385,7 @@ msg_call_missed_voice	Zmeškaný hlasový hovor
 msg_call_missed_video	Zmeškaný videohovor
 msg_call_cancelled	{kind} · zrušený
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Dnes
+day_yesterday	Včera

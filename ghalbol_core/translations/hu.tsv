@@ -385,3 +385,7 @@ msg_call_missed_voice	Nem fogadott hanghívás
 msg_call_missed_video	Nem fogadott videohívás
 msg_call_cancelled	{kind} · megszakítva
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Ma
+day_yesterday	Tegnap

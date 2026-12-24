@@ -365,3 +365,5 @@ msg_call_missed_voice	Galwad llais a gollwyd
 msg_call_missed_video	Galwad fideo a gollwyd
 msg_call_cancelled	{kind} · wedi'i chanslo
 msg_call_duration	{kind} · {time}
+day_today	Heddiw
+day_yesterday	Ddoe

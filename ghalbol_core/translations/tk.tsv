@@ -365,3 +365,5 @@ msg_call_missed_voice	Jogapsyz sesli jaň
 msg_call_missed_video	Jogapsyz wideo jaň
 msg_call_cancelled	{kind} · ýatyryldy
 msg_call_duration	{kind} · {time}
+day_today	Şu gün
+day_yesterday	Düýn

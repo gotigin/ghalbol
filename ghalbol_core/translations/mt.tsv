@@ -385,3 +385,7 @@ msg_call_missed_voice	Sejħa bil-vuċi mitlufa
 msg_call_missed_video	Sejħa bil-vidjo mitlufa
 msg_call_cancelled	{kind} · ikkanċellata
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Illum
+day_yesterday	Ilbieraħ

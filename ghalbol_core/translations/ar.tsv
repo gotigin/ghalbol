@@ -385,3 +385,7 @@ msg_call_missed_voice	مكالمة صوتية فائتة
 msg_call_missed_video	مكالمة فيديو فائتة
 msg_call_cancelled	{kind} · أُلغيت
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	اليوم
+day_yesterday	أمس

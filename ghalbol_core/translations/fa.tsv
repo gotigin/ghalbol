@@ -385,3 +385,7 @@ msg_call_missed_voice	تماس صوتی بی‌پاسخ
 msg_call_missed_video	تماس تصویری بی‌پاسخ
 msg_call_cancelled	{kind} · لغو شد
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	امروز
+day_yesterday	دیروز

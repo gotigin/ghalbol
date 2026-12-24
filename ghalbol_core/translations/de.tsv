@@ -365,3 +365,5 @@ msg_call_missed_voice	Verpasster Sprachanruf
 msg_call_missed_video	Verpasster Videoanruf
 msg_call_cancelled	{kind} · abgebrochen
 msg_call_duration	{kind} · {time}
+day_today	Heute
+day_yesterday	Gestern

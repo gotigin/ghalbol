@@ -385,3 +385,7 @@ msg_call_missed_voice	Өткізіп алынған дауыстық қоңыр�
 msg_call_missed_video	Өткізіп алынған бейнеқоңырау
 msg_call_cancelled	{kind} · бас тартылды
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Бүгін
+day_yesterday	Кеше

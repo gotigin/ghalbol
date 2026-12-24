@@ -385,3 +385,7 @@ msg_call_missed_voice	Simu ya sauti ambayo haikupokelewa
 msg_call_missed_video	Simu ya video ambayo haikupokelewa
 msg_call_cancelled	{kind} · imeghairiwa
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Leo
+day_yesterday	Jana

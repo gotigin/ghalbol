@@ -385,3 +385,7 @@ msg_call_missed_voice	Aw call chhan loh
 msg_call_missed_video	Video call chhan loh
 msg_call_cancelled	{kind} · tihtawp
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Vawiin
+day_yesterday	Nimin

@@ -385,3 +385,7 @@ msg_call_missed_voice	Բաց թողնված ձայնային զանգ
 msg_call_missed_video	Բաց թողնված տեսազանգ
 msg_call_cancelled	{kind} · չեղարկված
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Այսօր
+day_yesterday	Երեկ

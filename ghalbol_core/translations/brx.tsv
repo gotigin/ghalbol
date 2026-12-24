@@ -385,3 +385,7 @@ msg_call_missed_voice	मोनाखै भइस कल
 msg_call_missed_video	मोनाखै भिडिअ कल
 msg_call_cancelled	{kind} · केन्सेल जाबाय
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	दिनै
+day_yesterday	मैया

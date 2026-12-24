@@ -385,3 +385,7 @@ msg_call_missed_voice	Khot da sur ba la duh
 msg_call_missed_video	Khot da video ba la duh
 msg_call_cancelled	{kind} · la pynsangeh
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Mynta
+day_yesterday	Hynnin

@@ -385,3 +385,7 @@ msg_call_missed_voice	Tapt taleanrop
 msg_call_missed_video	Tapt videoanrop
 msg_call_cancelled	{kind} · avbrutt
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	I dag
+day_yesterday	I går

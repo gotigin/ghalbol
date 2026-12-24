@@ -365,3 +365,5 @@ msg_call_missed_voice	Apel vocal ratat
 msg_call_missed_video	Apel video ratat
 msg_call_cancelled	{kind} · anulat
 msg_call_duration	{kind} · {time}
+day_today	Astăzi
+day_yesterday	Ieri

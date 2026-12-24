@@ -365,3 +365,5 @@ msg_call_missed_voice	ধরয়াজাক ভয়েস কল
 msg_call_missed_video	ধরয়াজাক ভিডিও কল
 msg_call_cancelled	{kind} · বাতিল
 msg_call_duration	{kind} · {time}
+day_today	Tini
+day_yesterday	Miya

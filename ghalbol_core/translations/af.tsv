@@ -385,3 +385,7 @@ msg_call_missed_voice	Gemiste stemoproep
 msg_call_missed_video	Gemiste video-oproep
 msg_call_cancelled	{kind} · gekanselleer
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Vandag
+day_yesterday	Gister

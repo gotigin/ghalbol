@@ -385,3 +385,7 @@ msg_call_missed_voice	Thop mányó-sá aw call
 msg_call_missed_video	Thop mányó-sá video sá call
 msg_call_cancelled	{kind} · chót-á
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Sarong
+day_yesterday	Tasó

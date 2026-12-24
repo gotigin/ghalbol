@@ -336,7 +336,9 @@ script_mod! {
         width: Fit
         height: Fit
         flow: Down
-        spacing: 4
+        // The time sits at the end of the bubble.
+        align: Align{x: 1.0}
+        spacing: 0
         padding: Inset{left: 12. right: 12. top: 8. bottom: 6.}
         margin: Inset{left: 0. right: 0. top: 2. bottom: 2.}
         draw_bg.border_size: 0.0
@@ -347,8 +349,10 @@ script_mod! {
         // Label does nothing. Without them a Fit{max} label is laid out on
         // one line and clipped at the bound — a long message showed only its
         // first few words.
+        // Labels break lines only in a wrapping flow.
         body := Label{
             width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+            flow: Right{wrap: true}
             text: ""
             draw_text.color: #0B1220
             draw_text.text_style.font_size: 15
@@ -631,6 +635,27 @@ script_mod! {
         draw_text.text_overflow: Ellipsis
         draw_text.text_style.font_size: 14
     }
+    // Day separator between messages.
+    let DayMark = View{
+        width: Fill
+        height: Fit
+        align: Align{x: 0.5}
+        chip := RoundedView{
+            width: Fit
+            height: Fit
+            padding: Inset{left: 12. right: 12. top: 5. bottom: 5.}
+            draw_bg.border_size: 0.0
+            draw_bg.border_radius: 10.0
+            draw_bg.color: #F7F3EC
+            name := Label{
+                width: Fit
+                text: ""
+                draw_text.color: #5A6B7D
+                draw_text.text_style.font_size: 12
+                max_lines: 1
+            }
+        }
+    }
     // Bounded by its row (Base.Line), like TextBubble's body.
     let Bubble = Quiet{
         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
@@ -730,6 +755,7 @@ script_mod! {
     mod.widgets.IconGo = IconGo
     mod.widgets.Selectable = Selectable
     mod.widgets.TextBubble = TextBubble
+    mod.widgets.DayMark = DayMark
     mod.widgets.Panel = Panel
     mod.widgets.Bar = Bar
     mod.widgets.RailTab = RailTab

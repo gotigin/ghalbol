@@ -365,3 +365,5 @@ msg_call_missed_voice	Занги овозии ҷавобнадода
 msg_call_missed_video	Занги видеоии ҷавобнадода
 msg_call_cancelled	{kind} · бекор шуд
 msg_call_duration	{kind} · {time}
+day_today	Имрӯз
+day_yesterday	Дирӯз

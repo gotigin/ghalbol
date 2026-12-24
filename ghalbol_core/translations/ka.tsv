@@ -385,3 +385,7 @@ msg_call_missed_voice	გამოტოვებული ხმოვანი
 msg_call_missed_video	გამოტოვებული ვიდეოზარი
 msg_call_cancelled	{kind} · გაუქმდა
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	დღეს
+day_yesterday	გუშინ

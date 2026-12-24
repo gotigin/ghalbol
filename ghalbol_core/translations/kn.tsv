@@ -365,3 +365,5 @@ msg_call_missed_voice	ತಪ್ಪಿದ ಧ್ವನಿ ಕರೆ
 msg_call_missed_video	ತಪ್ಪಿದ ವೀಡಿಯೊ ಕರೆ
 msg_call_cancelled	{kind} · ರದ್ದಾಗಿದೆ
 msg_call_duration	{kind} · {time}
+day_today	ಇಂದು
+day_yesterday	ನಿನ್ನೆ

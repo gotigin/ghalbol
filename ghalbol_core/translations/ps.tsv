@@ -385,3 +385,7 @@ msg_call_missed_voice	له لاسه وتلی غږیز زنګ
 msg_call_missed_video	له لاسه وتلی ویډیو زنګ
 msg_call_cancelled	{kind} · لغوه شو
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	نن
+day_yesterday	پرون

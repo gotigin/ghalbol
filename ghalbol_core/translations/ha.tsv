@@ -385,3 +385,7 @@ msg_call_missed_voice	Kiran murya da aka rasa
 msg_call_missed_video	Kiran bidiyo da aka rasa
 msg_call_cancelled	{kind} · an soke
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Yau
+day_yesterday	Jiya

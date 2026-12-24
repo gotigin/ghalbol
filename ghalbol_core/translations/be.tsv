@@ -365,3 +365,5 @@ msg_call_missed_voice	Прапушчаны галасавы званок
 msg_call_missed_video	Прапушчаны відэазванок
 msg_call_cancelled	{kind} · адменены
 msg_call_duration	{kind} · {time}
+day_today	Сёння
+day_yesterday	Учора

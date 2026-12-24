@@ -365,3 +365,5 @@ msg_call_missed_voice	مس ٿيل آواز ڪال
 msg_call_missed_video	مس ٿيل وڊيو ڪال
 msg_call_cancelled	{kind} · منسوخ
 msg_call_duration	{kind} · {time}
+day_today	اڄ
+day_yesterday	ڪالهه

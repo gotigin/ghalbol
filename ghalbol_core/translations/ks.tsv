@@ -365,3 +365,5 @@ msg_call_missed_voice	مِس گٔمٕژ وائس کال
 msg_call_missed_video	مِس گٔمٕژ ویڈیو کال
 msg_call_cancelled	{kind} · منسوخ
 msg_call_duration	{kind} · {time}
+day_today	اَز
+day_yesterday	راتھ

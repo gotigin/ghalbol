@@ -385,3 +385,7 @@ msg_call_missed_voice	छुटेको भ्वाइस कल
 msg_call_missed_video	छुटेको भिडियो कल
 msg_call_cancelled	{kind} · रद्द
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	आज
+day_yesterday	हिजो

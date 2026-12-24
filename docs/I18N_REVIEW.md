@@ -29,6 +29,9 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - Khaynjo glossary issues found here were fixed on Khaynjo `main` (ce1d21e; recorded in Khaynjo
   `docs/DEV.md` § Languages): sr, ps, ms, tk, si, trp, and Unlock = Open in bho/awa/mai/kok.
   Still open there: kha "Badien" for Back (needs a Khasi speaker), yo tone marks (full rewrite).
+- 2026-12-24: day separators (`day_today`, `day_yesterday`) added to every pack by Claude. Least sure:
+  lep, grt, trp, kha, sat, mni, brx, tcy, gn. `day_yesterday` in hi/pa/ur says "past" on purpose, because
+  the plain word also means tomorrow. Month and weekday names come from `chrono`'s locales.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

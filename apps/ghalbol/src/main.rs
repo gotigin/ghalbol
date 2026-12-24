@@ -174,6 +174,9 @@ pub struct App {
     /// `host::transcript_revision` at the last transcript load.
     #[rust]
     chat_rev: u64,
+    /// Day the open room was painted; "Today" is wrong after midnight.
+    #[rust]
+    painted_day: i32,
     /// Room ⋮ menu is open.
     #[rust]
     chat_menu_open: bool,

@@ -385,3 +385,7 @@ msg_call_missed_voice	Oku olu a zaghị
 msg_call_missed_video	Oku vidiyo a zaghị
 msg_call_cancelled	{kind} · a kagburu
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Taa
+day_yesterday	Ụnyaahụ

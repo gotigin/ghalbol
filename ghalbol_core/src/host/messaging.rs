@@ -417,6 +417,8 @@ pub struct ChatLine {
     pub message_id: String,
     /// Attachment size when known (offer / downloaded), else 0.
     pub size_bytes: u64,
+    /// When it was sent, else 0.
+    pub at_ms: i64,
 }
 
 pub struct TranscriptPage {
@@ -507,6 +509,7 @@ pub fn load_transcript(
                     .unwrap_or("")
                     .to_string(),
                 size_bytes: line.get("size_bytes").and_then(|x| x.as_u64()).unwrap_or(0),
+                at_ms: line.get("created_at_ms").and_then(|x| x.as_i64()).unwrap_or(0),
             })
             .collect(),
     })

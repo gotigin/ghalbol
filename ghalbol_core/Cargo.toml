@@ -57,6 +57,7 @@ rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs"] }
 socket2 = "0.6"
 fs4 = "0.13"
 reqwest = { version = "0.13", default-features = false, features = ["blocking", "json", "rustls", "socks"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "unstable-locales"] }
 tokio-socks = "0.5"
 ropus = "0.14"
 # Voice receive buffer. No default features: they pull in a player, a web server and a decoder.

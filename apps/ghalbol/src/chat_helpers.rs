@@ -1,5 +1,6 @@
 //! Chat bubble + roster helpers.
 
+use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, ChatLine, RosterEntry};
 use makepad_widgets::*;
 
@@ -115,7 +116,7 @@ pub(crate) struct Bubble {
     pub(crate) body: String,
     /// Secondary line under the body (size / Downloaded / Downloading…).
     pub(crate) detail: String,
-    /// Flutter `_bubbleSenderCaption`: "You" or the peer title.
+    /// Time sent; "You" or the peer title on a row without a time.
     pub(crate) caption: String,
     pub(crate) tick: String,
     pub(crate) read: bool,
@@ -195,7 +196,10 @@ pub(crate) fn send_text_block_reason(
 
 pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
     use crate::i18n::{tr, trf};
-    let caption = if line.outgoing {
+    let time = chat_time::clock(line.at_ms);
+    let caption = if !time.is_empty() {
+        time
+    } else if line.outgoing {
         tr("you")
     } else if peer_title.is_empty() {
         tr("contact")
@@ -446,6 +450,7 @@ mod bubble_tests {
             local_path: String::new(),
             message_id: String::new(),
             size_bytes: 0,
+            at_ms: 0,
         }
     }
 
@@ -615,5 +620,14 @@ mod bubble_tests {
         assert!(inbound.tick.is_empty());
         assert!(!inbound.read);
         assert_eq!(inbound.caption, "Alice");
+    }
+
+    #[test]
+    fn a_row_with_a_time_shows_it_in_place_of_the_name() {
+        let mut sent = line(true, "sent", "hi");
+        sent.at_ms = 1_798_000_000_000;
+        let caption = bubble_of(&sent, "Alice").caption;
+        assert_eq!(caption, ghalbol_core::chat_time::clock(sent.at_ms));
+        assert_eq!(caption.len(), 5);
     }
 }

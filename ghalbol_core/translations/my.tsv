@@ -365,3 +365,5 @@ msg_call_missed_voice	လွတ်​သွား​သော​အသံ​ခ�
 msg_call_missed_video	လွတ်​သွား​သော​ဗီဒီယို​ခေါ်ဆို​မှု
 msg_call_cancelled	{kind} · ပယ်ဖျက်​လိုက်​သည်
 msg_call_duration	{kind} · {time}
+day_today	ယနေ့
+day_yesterday	မနေ့က

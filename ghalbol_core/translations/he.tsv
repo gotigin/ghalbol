@@ -385,3 +385,7 @@ msg_call_missed_voice	שיחה קולית שלא נענתה
 msg_call_missed_video	שיחת וידאו שלא נענתה
 msg_call_cancelled	{kind} · בוטלה
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	היום
+day_yesterday	אתמול

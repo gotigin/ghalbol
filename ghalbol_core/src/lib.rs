@@ -46,6 +46,7 @@ mod connect;
 mod connect_invite_v1;
 mod contacts_v1;
 #[cfg(not(target_arch = "wasm32"))]
+pub mod chat_time;
 pub mod coord;
 #[cfg(not(target_arch = "wasm32"))]
 mod coord_dial;

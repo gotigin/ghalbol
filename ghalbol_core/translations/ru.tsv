@@ -365,3 +365,5 @@ msg_call_missed_voice	Пропущенный голосовой звонок
 msg_call_missed_video	Пропущенный видеозвонок
 msg_call_cancelled	{kind} · отменён
 msg_call_duration	{kind} · {time}
+day_today	Сегодня
+day_yesterday	Вчера

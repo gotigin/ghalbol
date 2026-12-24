@@ -365,3 +365,5 @@ msg_call_missed_voice	Trucada de veu perduda
 msg_call_missed_video	Videotrucada perduda
 msg_call_cancelled	{kind} · cancel·lada
 msg_call_duration	{kind} · {time}
+day_today	Avui
+day_yesterday	Ahir

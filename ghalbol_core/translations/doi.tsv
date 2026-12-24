@@ -365,3 +365,5 @@ msg_call_missed_voice	छुट्टी दी वॉइस कॉल
 msg_call_missed_video	छुट्टी दी वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
 msg_call_duration	{kind} · {time}
+day_today	अज्ज
+day_yesterday	कल

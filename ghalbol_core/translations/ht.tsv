@@ -385,3 +385,7 @@ msg_call_missed_voice	Apèl vwa rate
 msg_call_missed_video	Apèl videyo rate
 msg_call_cancelled	{kind} · anile
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Jodi a
+day_yesterday	Yè

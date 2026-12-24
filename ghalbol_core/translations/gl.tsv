@@ -385,3 +385,7 @@ msg_call_missed_voice	Chamada de voz perdida
 msg_call_missed_video	Videochamada perdida
 msg_call_cancelled	{kind} · cancelada
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Hoxe
+day_yesterday	Onte

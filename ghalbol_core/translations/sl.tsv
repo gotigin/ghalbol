@@ -385,3 +385,7 @@ msg_call_missed_voice	Zgrešen glasovni klic
 msg_call_missed_video	Zgrešen video klic
 msg_call_cancelled	{kind} · preklican
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Danes
+day_yesterday	Včeraj

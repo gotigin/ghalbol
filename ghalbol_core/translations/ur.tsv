@@ -365,3 +365,5 @@ msg_call_missed_voice	مسڈ وائس کال
 msg_call_missed_video	مسڈ ویڈیو کال
 msg_call_cancelled	{kind} · منسوخ
 msg_call_duration	{kind} · {time}
+day_today	آج
+day_yesterday	گزشتہ کل

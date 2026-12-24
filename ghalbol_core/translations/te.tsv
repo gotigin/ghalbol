@@ -365,3 +365,5 @@ msg_call_missed_voice	మిస్డ్ వాయిస్ కాల్
 msg_call_missed_video	మిస్డ్ వీడియో కాల్
 msg_call_cancelled	{kind} · రద్దయింది
 msg_call_duration	{kind} · {time}
+day_today	ఈరోజు
+day_yesterday	నిన్న

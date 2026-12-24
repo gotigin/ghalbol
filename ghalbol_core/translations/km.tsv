@@ -385,3 +385,7 @@ msg_call_missed_voice	ការ​ហៅ​ជា​សំឡេង​ដែល�
 msg_call_missed_video	ការ​ហៅ​ជា​វីដេអូ​ដែល​ខកខាន
 msg_call_cancelled	{kind} · បាន​បោះបង់
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	ថ្ងៃនេះ
+day_yesterday	ម្សិលមិញ

@@ -385,3 +385,7 @@ msg_call_missed_voice	Umnxeba welizwi ongaphendulwanga
 msg_call_missed_video	Umnxeba wevidiyo ongaphendulwanga
 msg_call_cancelled	{kind} · urhoxisiwe
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Namhlanje
+day_yesterday	Izolo

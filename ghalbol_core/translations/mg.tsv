@@ -385,3 +385,7 @@ msg_call_missed_voice	Antso am-peo tsy voaray
 msg_call_missed_video	Antso an-tsary tsy voaray
 msg_call_cancelled	{kind} · nofoanana
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Androany
+day_yesterday	Omaly

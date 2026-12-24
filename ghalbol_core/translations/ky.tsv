@@ -365,3 +365,5 @@ msg_call_missed_voice	Кабыл алынбаган үн чалуу
 msg_call_missed_video	Кабыл алынбаган видео чалуу
 msg_call_cancelled	{kind} · жокко чыгарылды
 msg_call_duration	{kind} · {time}
+day_today	Бүгүн
+day_yesterday	Кечээ

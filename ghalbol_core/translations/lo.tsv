@@ -385,3 +385,7 @@ msg_call_missed_voice	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ 
 msg_call_missed_video	ສາຍ​ທີ່​ບໍ່​ໄດ້​ຮັບ (ໂທ​ວິດີໂອ)
 msg_call_cancelled	{kind} · ຍົກເລີກ​ແລ້ວ
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	ມື້ນີ້
+day_yesterday	ມື້ວານນີ້

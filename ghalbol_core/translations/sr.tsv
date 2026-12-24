@@ -385,3 +385,7 @@ msg_call_missed_voice	Пропуштени гласовни позив
 msg_call_missed_video	Пропуштени видео-позив
 msg_call_cancelled	{kind} · отказан
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Данас
+day_yesterday	Јуче

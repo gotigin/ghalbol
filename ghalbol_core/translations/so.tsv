@@ -385,3 +385,7 @@ msg_call_missed_voice	Wicitaan cod oo laga dhaafay
 msg_call_missed_video	Wicitaan muuqaal oo laga dhaafay
 msg_call_cancelled	{kind} · la joojiyay
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Maanta
+day_yesterday	Shalay

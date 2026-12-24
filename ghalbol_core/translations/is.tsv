@@ -365,3 +365,5 @@ msg_call_missed_voice	Ósvarað símtal
 msg_call_missed_video	Ósvarað myndsímtal
 msg_call_cancelled	{kind} · hætt við
 msg_call_duration	{kind} · {time}
+day_today	Í dag
+day_yesterday	Í gær

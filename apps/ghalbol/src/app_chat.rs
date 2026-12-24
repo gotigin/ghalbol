@@ -1,5 +1,6 @@
 //! App methods (Makepad shell).
 use makepad_widgets::*;
+use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, RosterEntry};
 use crate::App;
 use crate::call_picture::CallPicture;
@@ -989,6 +990,7 @@ impl App {
             return;
         }
         self.chat_rev = host::transcript_revision(&self.namespace, &self.open_peer);
+        self.painted_day = chat_time::today();
         let page = match host::load_transcript(&session.app_namespace, &self.open_peer, self.transcript_limit()) {
             Ok(page) => page,
             Err(e) => {
@@ -1038,7 +1040,12 @@ impl App {
             true
         });
         let playing = host::voice_play_progress();
+        let mut previous_ms = None;
         for line in page.lines {
+            let day = chat_time::day_separator(&self.lang, previous_ms, line.at_ms).unwrap_or_default();
+            if line.at_ms > 0 {
+                previous_ms = Some(line.at_ms);
+            }
             let mut bubble = bubble_of(&line, &peer_title);
             if line.kind == "voice"
                 && let Some((ref path, elapsed, duration)) = playing
@@ -1122,6 +1129,7 @@ impl App {
                     path: #(open)
                     action: #(action)
                     voice_mid: #(voice_mid)
+                    day: #(day)
                 })
                 true
             });
@@ -1455,7 +1463,7 @@ impl App {
                 // Transcript only when the open room's in-memory revision moved —
                 // never full re-render every poll tick (that fought IME / scroll).
                 let rev = host::transcript_revision(&self.namespace, &self.open_peer);
-                if rev != self.chat_rev {
+                if rev != self.chat_rev || self.painted_day != chat_time::today() {
                     self.refresh_transcript(cx);
                 }
                 self.maybe_autoload_older(cx);

@@ -385,3 +385,7 @@ msg_call_missed_voice	Ìpè ohùn tí ó fò
 msg_call_missed_video	Ìpè fídíò tí ó fò
 msg_call_cancelled	{kind} · a ti fagilé
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Òní
+day_yesterday	Àná

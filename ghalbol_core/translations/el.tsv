@@ -385,3 +385,7 @@ msg_call_missed_voice	Αναπάντητη φωνητική κλήση
 msg_call_missed_video	Αναπάντητη βιντεοκλήση
 msg_call_cancelled	{kind} · ακυρώθηκε
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Σήμερα
+day_yesterday	Χθες

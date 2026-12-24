@@ -365,3 +365,5 @@ msg_call_missed_voice	মিসড ভয়েস কল
 msg_call_missed_video	মিসড ভিডিও কল
 msg_call_cancelled	{kind} · বাতিল
 msg_call_duration	{kind} · {time}
+day_today	আজ
+day_yesterday	গতকাল

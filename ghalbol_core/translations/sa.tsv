@@ -365,3 +365,5 @@ msg_call_missed_voice	अप्राप्तं ध्वनि-आह्व�
 msg_call_missed_video	अप्राप्तं चलचित्र-आह्वानम्
 msg_call_cancelled	{kind} · निरस्तम्
 msg_call_duration	{kind} · {time}
+day_today	अद्य
+day_yesterday	ह्यः
