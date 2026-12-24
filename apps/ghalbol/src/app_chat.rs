@@ -1515,7 +1515,10 @@ impl App {
         if self.ui_locked {
             return;
         }
-        if let Some(peer) = host::take_tapped_chat(&self.namespace) {
+        // A reopened app asks for the password before it is marked as locked.
+        if self.session.is_some()
+            && let Some(peer) = host::take_tapped_chat(&self.namespace)
+        {
             if !self.page.is_empty() {
                 self.close_sheet(cx);
             }
