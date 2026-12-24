@@ -398,6 +398,8 @@ day_yesterday	Ontem
 # ——— Options for a message ———
 reply	Responder
 copy	Copiar
+edit	Editar
+edited	Editada
 pin	Afixar
 unpin	Desafixar
 delete_for_me	Eliminar para mim

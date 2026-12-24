@@ -398,6 +398,8 @@ day_yesterday	Dje
 # ——— Options for a message ———
 reply	Përgjigju
 copy	Kopjo
+edit	Ndrysho
+edited	E ndryshuar
 pin	Fikso
 unpin	Hiq fiksimin
 delete_for_me	Fshi për mua

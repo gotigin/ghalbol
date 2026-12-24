@@ -398,6 +398,8 @@ day_yesterday	Երեկ
 # ——— Options for a message ———
 reply	Պատասխանել
 copy	Պատճենել
+edit	Խմբագրել
+edited	Խմբագրված
 pin	Ամրացնել
 unpin	Ապամրացնել
 delete_for_me	Ջնջել ինձ մոտ

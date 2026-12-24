@@ -376,6 +376,8 @@ day_yesterday	Gestern
 # ——— Options for a message ———
 reply	Antworten
 copy	Kopieren
+edit	Bearbeiten
+edited	Bearbeitet
 pin	Anheften
 unpin	Lösen
 delete_for_me	Für mich löschen

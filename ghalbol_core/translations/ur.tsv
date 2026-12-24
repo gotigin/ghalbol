@@ -376,6 +376,8 @@ day_yesterday	گزشتہ کل
 # ——— Options for a message ———
 reply	جواب دیں
 copy	کاپی کریں
+edit	ترمیم کریں
+edited	ترمیم شدہ
 pin	پن کریں
 unpin	پن ہٹائیں
 delete_for_me	میرے لیے حذف کریں

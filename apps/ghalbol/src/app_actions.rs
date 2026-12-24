@@ -481,6 +481,8 @@ impl MatchEvent for App {
         if send {
             if let Some((text, _)) = self.ui.text_input(cx, ids!(composer)).returned(actions) {
                 self.composer = text;
+                // Enter takes the cursor out of the field; the next message is typed right away.
+                self.ui.text_input(cx, ids!(composer)).set_key_focus(cx);
             }
             self.submit_send(cx);
         }

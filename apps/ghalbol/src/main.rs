@@ -11,6 +11,7 @@ mod i18n;
 mod splash_faces;
 mod splash_ui;
 mod chat_photo;
+mod bubble_foot;
 mod call_button;
 mod call_stage;
 mod chat_helpers;
@@ -227,6 +228,12 @@ pub struct App {
     /// Message that the next text answers.
     #[rust]
     reply_to: Option<host::Quote>,
+    /// Own message whose new version is being written.
+    #[rust]
+    editing: Option<crate::app_message::Editing>,
+    /// Edited message that shows its earlier versions.
+    #[rust]
+    history_of: String,
     #[rust]
     pinned: Option<host::Quote>,
     #[rust]
@@ -269,6 +276,7 @@ impl AppMain for App {
         // Before the faces: they give these widgets the app's fonts too.
         crate::call_stage::script_mod(vm);
         crate::call_button::script_mod(vm);
+        crate::bubble_foot::script_mod(vm);
         crate::splash_faces::script_mod(vm);
         // Before the first namespace read: `GHALBOL_APP_ID` picks the data directory.
         load_env_once();
