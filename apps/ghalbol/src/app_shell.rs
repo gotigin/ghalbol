@@ -13,13 +13,40 @@ use std::time::{Duration, Instant};
 /// Visit-root double-Back-to-exit window (identity unlock + hub root).
 const EXIT_BACK_SECS: u64 = 10;
 
-/// Height under the call buttons left to the scroll bar (`HScroll` bottom padding).
-const CALL_STRIP_BAR_BAND: f64 = 20.0;
-/// Finger travel before a press on a call button becomes a drag of the strip.
-const CALL_STRIP_DRAG_START: f64 = 8.0;
+/// Finger travel before a press on a strip's button becomes a drag of the strip.
+const STRIP_DRAG_START: f64 = 8.0;
 
-/// A touch that began on the call controls (see [`App::call_strip_pan`]).
-pub(crate) struct CallStripTouch {
+/// A horizontal button strip that drags from its buttons (see [`App::strip_pan`]).
+struct Strip {
+    /// The scroller, after the views it sits in: it is on screen only when all are visible.
+    /// A hidden view keeps the area it was last drawn with, so the area alone cannot tell.
+    path: &'static [&'static [LiveId]],
+    /// Height under the buttons left to the scroll bar (the strip's bottom padding).
+    bar_band: f64,
+}
+
+const STRIPS: [Strip; 4] = [
+    Strip {
+        path: &[ids!(call_view), ids!(call_actions)],
+        bar_band: 20.0,
+    },
+    Strip {
+        path: &[ids!(hub_view), ids!(chats_pane), ids!(roster_col), ids!(roster_actions)],
+        bar_band: 20.0,
+    },
+    Strip {
+        path: &[ids!(hub_view), ids!(bottom_nav), ids!(bottom_nav_scroll)],
+        bar_band: 4.0,
+    },
+    Strip {
+        path: &[ids!(identity_view), ids!(algo_row)],
+        bar_band: 20.0,
+    },
+];
+
+/// A touch that began on one of the [`STRIPS`].
+pub(crate) struct StripTouch {
+    strip: usize,
     uid: u64,
     start: DVec2,
     last_x: f64,
@@ -27,7 +54,7 @@ pub(crate) struct CallStripTouch {
 }
 
 fn is_sideways_drag(travel: DVec2) -> bool {
-    travel.x.abs() >= CALL_STRIP_DRAG_START && travel.x.abs() > travel.y.abs()
+    travel.x.abs() >= STRIP_DRAG_START && travel.x.abs() > travel.y.abs()
 }
 
 fn exit_back_armed_at() -> &'static std::sync::Mutex<Option<Instant>> {
@@ -416,38 +443,56 @@ impl App {
         false
     }
 
-    /// Drag the call controls by touch even when the finger lands on a button.
+    fn strip_widget(&self, cx: &mut Cx, strip: usize) -> WidgetRef {
+        let path = STRIPS[strip].path;
+        self.ui.widget(cx, path[path.len() - 1])
+    }
+
+    fn strip_on_screen(&self, cx: &mut Cx, strip: &Strip) -> bool {
+        strip.path.iter().all(|id| self.ui.widget(cx, id).visible())
+    }
+
+    /// Drag a button strip ([`STRIPS`]) by touch even when the finger lands on a button.
     ///
-    /// A Makepad scroll view only pans when *it* captures the touch, and the call buttons fill
+    /// A Makepad scroll view only pans when *it* captures the touch, and the buttons fill
     /// the strip, so they capture it first. Once a touch that began on the strip moves sideways
-    /// past the threshold, the press is cancelled (so the drag cannot also mute or hang up) and
+    /// past the threshold, the press is cancelled (so the drag cannot also press the button) and
     /// the rest of the touch scrolls the strip. Returns the event to dispatch in place of
     /// `event`, or `None` to dispatch `event` unchanged.
-    pub(crate) fn call_strip_pan(&mut self, cx: &mut Cx, event: &Event) -> Option<Event> {
+    pub(crate) fn strip_pan(&mut self, cx: &mut Cx, event: &Event) -> Option<Event> {
         let Event::TouchUpdate(e) = event else {
             return None;
         };
-        if !self.call_open {
-            self.call_strip_touch = None;
-            return None;
+        if let Some(touch) = &self.strip_touch
+            && !self.strip_on_screen(cx, &STRIPS[touch.strip])
+        {
+            self.strip_touch = None;
         }
-        let strip = self.ui.widget(cx, ids!(call_actions));
         for t in &e.touches {
-            if matches!(t.state, TouchState::Start) && self.call_strip_touch.is_none() {
-                let mut rect = strip.area().clipped_rect(cx);
+            if !matches!(t.state, TouchState::Start) || self.strip_touch.is_some() {
+                continue;
+            }
+            for (index, strip) in STRIPS.iter().enumerate() {
+                if !self.strip_on_screen(cx, strip) {
+                    continue;
+                }
+                let mut rect = self.strip_widget(cx, index).area().clipped_rect(cx);
                 // The band under the buttons holds the scroll bar, which drags natively.
-                rect.size.y -= CALL_STRIP_BAR_BAND;
+                rect.size.y -= strip.bar_band;
                 if rect.contains(t.abs) {
-                    self.call_strip_touch = Some(CallStripTouch {
+                    self.strip_touch = Some(StripTouch {
+                        strip: index,
                         uid: t.uid,
                         start: t.abs,
                         last_x: t.abs.x,
                         panning: false,
                     });
+                    break;
                 }
             }
         }
-        let touch = self.call_strip_touch.as_mut()?;
+        let strip = self.strip_widget(cx, self.strip_touch.as_ref()?.strip);
+        let touch = self.strip_touch.as_mut()?;
         let index = e.touches.iter().position(|t| t.uid == touch.uid)?;
         let point = &e.touches[index];
         let ended = matches!(point.state, TouchState::Stop);
@@ -460,7 +505,7 @@ impl App {
             let native = cx.fingers.touch_capture_area(touch.uid) == Some(strip.area());
             if ended || native || !is_sideways_drag(point.abs - touch.start) {
                 if ended {
-                    self.call_strip_touch = None;
+                    self.strip_touch = None;
                 }
                 return None;
             }
@@ -483,7 +528,7 @@ impl App {
         });
         touch.last_x = point.abs.x;
         if ended {
-            self.call_strip_touch = None;
+            self.strip_touch = None;
         }
         strip.handle_event(cx, &scroll, &mut Scope::empty());
         Some(Event::TouchUpdate(out))
@@ -684,6 +729,9 @@ impl App {
         self.ui.widget(cx, ids!(bottom_nav)).set_visible(cx, show_bottom);
         self.ui.widget(cx, ids!(roster_col)).set_visible(cx, show_roster);
         self.ui.widget(cx, ids!(chat_col)).set_visible(cx, show_chat);
+        self.ui
+            .widget(cx, ids!(chat_divider))
+            .set_visible(cx, show_chat && show_roster);
         if !show_chat {
             self.release_composer_key_focus(cx);
         }

@@ -77,6 +77,7 @@ fn parse(reply: &[u8], question: &[u8]) -> Option<SocketAddr> {
 /// Ask the servers' two ports, in order and at once: the order in which the router sees them
 /// gives the direction of its port numbers. `None` when there is no answer in time.
 pub async fn find(socket: &UdpSocket, servers: [SocketAddr; 2]) -> Option<Mapped> {
+    let servers = servers.map(|a| sendable(socket, a));
     let questions = [question(), question()];
     let mut seen: [Option<SocketAddr>; 2] = [None; 2];
     let mut buf = [0u8; 256];
@@ -145,7 +146,16 @@ impl Nat64 {
     }
 }
 
-/// The address service of the configured coord server, over IPv4, in the form our socket sends to.
+/// `to` as `socket` can send to it. IPv4 addresses are kept in their IPv6 form, but where the system
+/// has no IPv6 the socket is an IPv4 one and refuses that form.
+pub fn sendable(socket: &UdpSocket, to: SocketAddr) -> SocketAddr {
+    match socket.local_addr() {
+        Ok(own) if own.is_ipv4() => SocketAddr::new(to.ip().to_canonical(), to.port()),
+        _ => to,
+    }
+}
+
+/// The address service of the configured coord server, over IPv4, in its IPv6 form ([`sendable`]).
 pub async fn servers() -> Option<[SocketAddr; 2]> {
     let base = crate::coord_runtime::coord_base_urls().into_iter().next()?;
     let host = reqwest::Url::parse(&base).ok()?.host_str()?.to_string();

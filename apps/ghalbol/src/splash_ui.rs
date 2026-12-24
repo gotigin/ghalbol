@@ -149,9 +149,9 @@ script_mod! {
                                 }
                                 password_eye := Quiet{ text: "Show" }
                             }
-                            unlock_button := Go{ text: "Continue" width: Fill }
-                            biometric_button := Quiet{ text: "Unlock with biometrics" width: Fill visible: false }
-                            mode_button := Quiet{ text: "Import an existing key" width: Fill }
+                            unlock_button := StackPrimaryBtn{ text: "Continue" }
+                            biometric_button := StackSecondaryBtn{ text: "Unlock with biometrics" visible: false }
+                            mode_button := StackSecondaryBtn{ text: "Import an existing key" }
                             secret_row := View{
                                 width: Fill
                                 height: Fit
@@ -170,8 +170,10 @@ script_mod! {
                             // (that removes horizontal pan on Android).
                             algo_row := HScroll{
                                 width: Fill
-                                spacing: 8
-                                algo_secp := Quiet{
+                                spacing: 6
+                                padding: Inset{left: 0. right: 0. top: 20. bottom: 20.}
+                                algo_secp := BarChip{
+                                    padding: Inset{left: 10. right: 10. top: 0. bottom: 0.}
                                     text: "secp256k1  [on]"
                                     width: Fit
                                     draw_bg.color: #D6E8FF
@@ -199,7 +201,8 @@ script_mod! {
                                         ui.identity_copy.render()
                                     }
                                 }
-                                algo_ed := Quiet{
+                                algo_ed := BarChip{
+                                    padding: Inset{left: 10. right: 10. top: 0. bottom: 0.}
                                     text: "ed25519"
                                     width: Fit
                                     on_click: ||{
@@ -223,7 +226,8 @@ script_mod! {
                                         ui.identity_copy.render()
                                     }
                                 }
-                                algo_p256 := Quiet{
+                                algo_p256 := BarChip{
+                                    padding: Inset{left: 10. right: 10. top: 0. bottom: 0.}
                                     text: "ecdsa-p256"
                                     width: Fit
                                     on_click: ||{
@@ -248,8 +252,8 @@ script_mod! {
                                     }
                                 }
                             }
-                            delete_button := Stop{ text: "Delete identity on this device" width: Fill }
-                            import_backup_button := Quiet{ text: "Import keystore backup" width: Fill }
+                            delete_button := StackStopBtn{ text: "Delete identity on this device" }
+                            import_backup_button := StackSecondaryBtn{ text: "Import keystore backup" }
                             }
                             }
                         }
@@ -275,12 +279,18 @@ script_mod! {
                             height: Fill
                             flow: Down
                             spacing: 8
-                            padding: Inset{top: 16. bottom: 14. left: 12. right: 12.}
-                            Selectable{
-                                text: "Ghal Bol"
-                                draw_text.color: #10236D
-                                draw_text.text_style.font_size: 14
-                                width: Fill
+                            padding: Inset{top: 0. bottom: 14. left: 12. right: 12.}
+                            HeadRow{
+                                padding: Inset{left: 12. right: 0. top: 0. bottom: 0.}
+                                Label{
+                                    text: "Ghal Bol"
+                                    padding: 0
+                                    draw_text.color: #10236D
+                                    draw_text.text_style.font_size: 15
+                                    width: Fill
+                                    max_lines: 1
+                                    text_overflow: Ellipsis
+                                }
                             }
                             // Peers are roots (go_peer). Idle+active Overlay — paint from hub_tab.
                             rail_chats_slot := View{
@@ -342,16 +352,12 @@ script_mod! {
                                     height: Fit
                                     flow: Down
                                     spacing: 0
-                                    // Title is static — keep it short; vertical space belongs
-                                    // to ActionBar (horizontal pan finger band), not the label.
-                                    View{
-                                        width: Fill
-                                        height: Fit
-                                        padding: Inset{left: 12. right: 12. top: 4. bottom: 0.}
+                                    HeadRow{
                                         Label{
                                             text: "Ghal Bol"
+                                            padding: 0
                                             draw_text.color: #0B1220
-                                            draw_text.text_style.font_size: 16
+                                            draw_text.text_style.font_size: 17
                                             width: Fill
                                             max_lines: 1
                                             text_overflow: Ellipsis
@@ -472,6 +478,14 @@ script_mod! {
                                     }
                                 }
                             }
+                            // List and room headers share one colour; without this they ran together.
+                            chat_divider := SolidView{
+                                visible: false
+                                show_bg: true
+                                draw_bg.color: #C5D0DE
+                                width: 1
+                                height: Fill
+                            }
                             chat_col := SolidView{
                                 show_bg: true
                                 draw_bg.color: #ECE5DD
@@ -487,16 +501,11 @@ script_mod! {
                                     height: Fit
                                     flow: Down
                                     spacing: 0
-                                    View{
-                                        width: Fill
-                                        height: Fit
-                                        flow: Right
-                                        spacing: 10
-                                        padding: Inset{left: 10. right: 10. top: 8. bottom: 4.}
-                                        align: Align{y: 0.5}
+                                    HeadRow{
                                         chat_back_button := IconBtn{ text: "\u{f060}" visible: false }
                                         chat_title_label := Label{
                                             text: state.selected_title
+                                            padding: 0
                                             draw_text.color: #0B1220
                                             draw_text.text_style.font_size: 17
                                             width: Fill
@@ -506,7 +515,8 @@ script_mod! {
                                     }
                                     chat_actions := HScroll{
                                         width: Fill
-                                        spacing: 6
+                                        spacing: 10
+                                        padding: Inset{left: 16. right: 16. top: 20. bottom: 20.}
                                         call_button := IconBtn{ text: "\u{f095}" }
                                         video_button := IconBtn{ text: "\u{f03d}" }
                                         chat_menu_button := IconBtn{ text: "\u{f142}" }
@@ -935,8 +945,9 @@ script_mod! {
                                             empty_text: "Message"
                                             width: Fill
                                             height: Fit{max: FitBound.Abs(100)}
+                                            // One line is 40 tall, the height of the buttons beside it.
                                             padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
-                                            draw_bg.border_radius: 18.0
+                                            draw_bg.border_radius: 20.0
                                             is_multiline: true
                                             submit_on_enter: true
                                             flow: Right{wrap: true}
@@ -1046,7 +1057,7 @@ script_mod! {
                                     draw_text.color: #0B1220
                                     draw_text.text_style.font_size: 24
                                 }
-                                Selectable{
+                                identity_blurb_lbl := Selectable{
                                     width: Fill
                                     text: state.identity_blurb
                                     draw_text.color: #5A6B7D
@@ -1056,7 +1067,7 @@ script_mod! {
                                     draw_text.color: #0B1220
                                     draw_text.text_style.font_size: 18
                                 }
-                                Selectable{
+                                identity_detail_lbl := Selectable{
                                     width: Fill
                                     text: state.identity_detail
                                     draw_text.color: #0B1220
@@ -1087,7 +1098,7 @@ script_mod! {
                                     password_button := StackSecondaryBtn{ text: "Change password" }
                                 }
                                 biometric_enable_button := HubDestBtn{ text: "Enable biometric unlock" visible: false }
-                                biometric_disable_button := Quiet{ text: "Disable biometric unlock" width: Fill visible: false }
+                                biometric_disable_button := StackSecondaryBtn{ text: "Disable biometric unlock" visible: false }
                                 secret_help_lbl := Selectable{
                                     width: Fill
                                     text: "App password is required to view the secret. Keep backups with your password."
