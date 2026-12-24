@@ -337,8 +337,9 @@ mod device_backend {
                     Err(e)
                 }
                 Err(_) => {
+                    // The device hangs, so the thread cannot be waited for. It ends by itself
+                    // when the device answers after all.
                     stop.store(true, Ordering::Relaxed);
-                    let _ = thread.join();
                     Err("audio device init timed out".to_string())
                 }
             }
