@@ -93,6 +93,12 @@ pub struct App {
     /// Unlock screen: "Delete identity" was tapped. Asks first, and offers to show the private key.
     #[rust]
     confirm_delete: bool,
+    /// The private key is on the screen (delete question or Settings).
+    #[rust]
+    key_shown: bool,
+    /// Sheet whose fields take app passwords; its fields are emptied when it closes.
+    #[rust]
+    password_page: String,
     #[rust]
     create_new: bool,
     #[rust]
@@ -383,6 +389,9 @@ impl App {
                 }
             }
             _ => {}
+        }
+        if matches!(event, Event::Background | Event::Pause) {
+            self.hide_shown_key(cx);
         }
         let panned = self.strip_pan(cx, event);
         let event = panned.as_ref().unwrap_or(event);

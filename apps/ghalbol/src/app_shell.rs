@@ -227,6 +227,8 @@ impl App {
 
     pub(crate) fn set_screen(&mut self, cx: &mut Cx, screen: &str) {
         let screen = screen_allowed(self.ui_locked, screen);
+        self.hide_shown_key(cx);
+        self.forget_typed_passwords(cx);
         self.ui.widget(cx, ids!(identity_view)).set_visible(cx, screen == "identity");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, screen == "hub");
         self.ui.widget(cx, ids!(sheet_view)).set_visible(cx, screen == "sheet");
@@ -932,6 +934,45 @@ impl App {
         }
     }
 
+    /// Take the private key off the screen when another screen comes or the app goes to the
+    /// background. Showing it again needs the password again.
+    pub(crate) fn hide_shown_key(&mut self, cx: &mut Cx) {
+        if !std::mem::take(&mut self.key_shown) {
+            return;
+        }
+        if self.confirm_delete {
+            self.reset_unlock_screen(cx);
+            return;
+        }
+        // Another page has put its own text there already.
+        if !self.page.is_empty() && self.page != "key" {
+            return;
+        }
+        let body = if self.page == "key" { i18n::tr("key_body") } else { String::new() };
+        self.paste.clear();
+        self.ui.text_input(cx, ids!(paste_input)).set_text(cx, "");
+        script_eval!(cx, {
+            mod.state.sheet_body = #(body.clone())
+            ui.sheet_copy.render()
+        });
+        self.sync_sheet_body_text(cx, &body);
+    }
+
+    /// Empty the sheet fields when a page that takes passwords gives way to another one: the
+    /// other pages use the same fields, and opening the page again must ask again.
+    fn forget_typed_passwords(&mut self, cx: &mut Cx) {
+        if self.password_page.is_empty() || self.password_page == self.page {
+            return;
+        }
+        self.password_page.clear();
+        self.paste.clear();
+        self.add_pk.clear();
+        self.add_alias.clear();
+        for id in [ids!(paste_input), ids!(pk_input), ids!(alias_input)] {
+            self.ui.text_input(cx, id).set_text(cx, "");
+        }
+    }
+
     /// "Show private key" on the delete question: the key and its algorithm in place of the
     /// warning, to save them before the identity goes.
     pub(crate) fn show_key_before_delete(&mut self, cx: &mut Cx) {
@@ -945,6 +986,7 @@ impl App {
                     ui.identity_copy.render()
                 });
                 self.ui.text_input(cx, ids!(hint_label)).set_text(cx, &text);
+                self.key_shown = true;
             }
             Err(e) => {
                 let e = clamp_ui_display_line(&i18n::shown_error(&e));
@@ -1386,6 +1428,9 @@ impl App {
             }
         }
         self.set_screen(cx, "sheet");
+        if paste_secret {
+            self.password_page = page.to_string();
+        }
         self.record_hub_nav();
     }
 

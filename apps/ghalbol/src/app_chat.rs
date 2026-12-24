@@ -266,6 +266,7 @@ impl App {
                         ui.sheet_copy.render()
                     });
                     self.sync_sheet_body_text(cx, &msg);
+                    self.key_shown = page == "key";
                 } else if page == "backup" {
                     self.finish_backup(cx, msg);
                 } else {
