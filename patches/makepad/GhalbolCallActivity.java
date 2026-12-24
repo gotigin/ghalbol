@@ -1,0 +1,602 @@
+package dev.makepad.android;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.KeyguardManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
+import android.media.AudioAttributes;
+import android.media.AudioManager;
+import android.media.Ringtone;
+import android.media.RingtoneManager;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.util.ArrayList;
+
+/**
+ * An incoming call on a phone that lies dark or locked, and the ringing of every incoming call.
+ *
+ * <p>This page shows over the lock screen. It has only the name and the call's buttons: the
+ * activity with the chats never shows there. A voice call can be answered and held without
+ * unlocking. A video call asks for the phone's own unlock first, because its pictures are drawn by
+ * the app. With the phone unlocked the page makes room for the app's own call screen.
+ */
+public final class GhalbolCallActivity extends Activity {
+    private static final String CHANNEL_ID = "ghalbol_calls";
+    private static final int NOTICE_ID = 71001;
+    private static final long[] VIBRATION = {0, 800, 1200};
+    private static final int PERMISSION_REQUEST = 7100;
+    private static final int NONE = 0;
+    private static final int RINGING = 1;
+    private static final int CONNECTED = 2;
+
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    // Only touched on the main thread.
+    private static Ringtone sRingtone;
+    private static Vibrator sVibrator;
+    private static boolean sRinging;
+
+    private static native int callState();
+
+    private static native boolean answer();
+
+    private static native void hangUp();
+
+    private static native void setSpeaker(boolean on);
+
+    private static native void setMuted(boolean muted);
+
+    // ---- Ringing, called from Rust on any thread ----
+
+    /** Ring like a phone call: the person's ringtone, volume, silent mode and do not disturb. */
+    public static void startRinging(final Context context) {
+        MAIN.post(
+                new Runnable() {
+                    @Override
+                    public void run() {
+                        ring(context.getApplicationContext());
+                    }
+                });
+    }
+
+    public static void stopRinging() {
+        MAIN.post(
+                new Runnable() {
+                    @Override
+                    public void run() {
+                        silence();
+                    }
+                });
+    }
+
+    private static void ring(final Context context) {
+        if (sRinging) {
+            return;
+        }
+        sRinging = true;
+        AudioAttributes use =
+                new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build();
+        AudioManager audio = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
+        try {
+            Uri uri =
+                    RingtoneManager.getActualDefaultRingtoneUri(
+                            context, RingtoneManager.TYPE_RINGTONE);
+            // No sound chosen in the phone's settings: null, and it only vibrates.
+            sRingtone = uri == null ? null : RingtoneManager.getRingtone(context, uri);
+            if (sRingtone != null) {
+                sRingtone.setAudioAttributes(use);
+            }
+        } catch (RuntimeException e) {
+            sRingtone = null;
+        }
+        if (audio == null || audio.getRingerMode() != AudioManager.RINGER_MODE_SILENT) {
+            sVibrator = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
+            if (sVibrator != null && sVibrator.hasVibrator()) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    sVibrator.vibrate(VibrationEffect.createWaveform(VIBRATION, 0), use);
+                } else {
+                    sVibrator.vibrate(VIBRATION, 0, use);
+                }
+            }
+        }
+        keepPlaying();
+    }
+
+    /** A ringtone plays once; start it again for as long as it rings. */
+    private static void keepPlaying() {
+        if (!sRinging || sRingtone == null) {
+            return;
+        }
+        try {
+            if (!sRingtone.isPlaying()) {
+                sRingtone.play();
+            }
+        } catch (RuntimeException e) {
+            sRingtone = null;
+            return;
+        }
+        MAIN.postDelayed(
+                new Runnable() {
+                    @Override
+                    public void run() {
+                        keepPlaying();
+                    }
+                },
+                1000);
+    }
+
+    private static void silence() {
+        sRinging = false;
+        if (sRingtone != null) {
+            sRingtone.stop();
+            sRingtone = null;
+        }
+        if (sVibrator != null) {
+            sVibrator.cancel();
+            sVibrator = null;
+        }
+    }
+
+    /**
+     * Announce a call while the app is not on the screen. A phone in use shows a banner; a dark or
+     * locked one opens this page. {@code words}: see {@link #onCreate}.
+     */
+    public static void postNotice(Context context, String title, String name, String[] words) {
+        NotificationManager manager =
+                (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        Intent app = new Intent(context, appActivity(context));
+        app.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        Intent page = new Intent(context, GhalbolCallActivity.class);
+        page.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_USER_ACTION);
+        page.putExtra("title", title);
+        page.putExtra("name", name);
+        page.putExtra("words", words);
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
+        Notification.Builder notice;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel =
+                    new NotificationChannel(
+                            CHANNEL_ID, title, NotificationManager.IMPORTANCE_HIGH);
+            // The ringing is ours: a notice would sound only once.
+            channel.setSound(null, null);
+            channel.enableVibration(false);
+            manager.createNotificationChannel(channel);
+            notice = new Notification.Builder(context, CHANNEL_ID);
+        } else {
+            notice = new Notification.Builder(context).setPriority(Notification.PRIORITY_MAX);
+        }
+        notice.setSmallIcon(android.R.drawable.sym_call_incoming)
+                .setContentTitle(title)
+                .setContentText(name)
+                .setCategory(Notification.CATEGORY_CALL)
+                .setOngoing(true)
+                .setContentIntent(PendingIntent.getActivity(context, NOTICE_ID, app, flags))
+                .setFullScreenIntent(
+                        PendingIntent.getActivity(context, NOTICE_ID + 1, page, flags), true);
+        manager.notify(NOTICE_ID, notice.build());
+    }
+
+    private static Class<?> appActivity(Context context) {
+        Intent launch =
+                context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+        try {
+            return Class.forName(launch.getComponent().getClassName());
+        } catch (ClassNotFoundException | RuntimeException e) {
+            return MakepadActivity.class;
+        }
+    }
+
+    // ---- What the app may do ----
+
+    /**
+     * Ask for camera, microphone and notices in one go: Android drops a question that comes while
+     * another one is open. Without notices a call cannot show on a locked phone.
+     */
+    public static void askPermissions(final Activity activity) {
+        activity.runOnUiThread(
+                new Runnable() {
+                    @Override
+                    public void run() {
+                        ArrayList<String> missing = new ArrayList<>();
+                        missing.add(Manifest.permission.CAMERA);
+                        missing.add(Manifest.permission.RECORD_AUDIO);
+                        if (Build.VERSION.SDK_INT >= 33) {
+                            missing.add("android.permission.POST_NOTIFICATIONS");
+                        }
+                        for (int i = missing.size() - 1; i >= 0; i--) {
+                            if (activity.checkSelfPermission(missing.get(i))
+                                    == PackageManager.PERMISSION_GRANTED) {
+                                missing.remove(i);
+                            }
+                        }
+                        if (!missing.isEmpty()) {
+                            activity.requestPermissions(missing.toArray(new String[0]), PERMISSION_REQUEST);
+                        } else {
+                            askForLockScreen(activity);
+                        }
+                    }
+                });
+    }
+
+    /**
+     * Android 14 has a switch of its own for calls over the lock screen. It is on for a new app
+     * unless the store turned it off. Then open its page, once.
+     */
+    private static void askForLockScreen(Activity activity) {
+        if (Build.VERSION.SDK_INT < 34) {
+            return;
+        }
+        SharedPreferences asked = activity.getSharedPreferences("ghalbol_calls", MODE_PRIVATE);
+        if (asked.getBoolean("lock_screen_asked", false)) {
+            return;
+        }
+        try {
+            NotificationManager manager =
+                    (NotificationManager) activity.getSystemService(NOTIFICATION_SERVICE);
+            Object allowed =
+                    NotificationManager.class
+                            .getMethod("canUseFullScreenIntent")
+                            .invoke(manager);
+            if (Boolean.FALSE.equals(allowed)) {
+                asked.edit().putBoolean("lock_screen_asked", true).apply();
+                activity.startActivity(
+                        new Intent(
+                                "android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT",
+                                Uri.parse("package:" + activity.getPackageName())));
+            }
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            // Without the page the call still shows as a banner.
+        }
+    }
+
+    // ---- The page ----
+
+    private TextView mTitle;
+    private TextView mName;
+    private Button mAccept;
+    private Button mDecline;
+    private Button mMute;
+    private Button mSpeaker;
+    private String[] mWords = {};
+    private boolean mMuted;
+    private boolean mSpeakerOn;
+    private boolean mAnswering;
+    private long mConnectedAt;
+
+    private final Runnable mLook =
+            new Runnable() {
+                @Override
+                public void run() {
+                    look();
+                }
+            };
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        if (Build.VERSION.SDK_INT >= 27) {
+            setShowWhenLocked(true);
+            setTurnScreenOn(true);
+        }
+        getWindow()
+                .addFlags(
+                        WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
+                                | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
+                                | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        setVolumeControlStream(AudioManager.STREAM_RING);
+
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setGravity(Gravity.CENTER_HORIZONTAL);
+        page.setBackgroundColor(0xFF0B1220);
+        page.setPadding(dp(24), dp(72), dp(24), dp(48));
+        page.setFitsSystemWindows(true);
+        mTitle = label(18, 0xFFC5D0DE);
+        mName = label(32, Color.WHITE);
+        page.addView(mTitle, wide());
+        page.addView(mName, wide());
+        page.addView(new View(this), new LinearLayout.LayoutParams(0, 0, 1));
+
+        LinearLayout tools = row();
+        mMute = button(0xFF2A3A52);
+        mSpeaker = button(0xFF2A3A52);
+        tools.addView(mMute, half());
+        tools.addView(mSpeaker, half());
+        page.addView(tools, wide());
+        LinearLayout calls = row();
+        mDecline = button(0xFFC62828);
+        mAccept = button(0xFF1B8F4D);
+        calls.addView(mDecline, half());
+        calls.addView(mAccept, half());
+        page.addView(calls, wide());
+        setContentView(page);
+
+        mAccept.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        accept();
+                    }
+                });
+        mDecline.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        stopRinging();
+                        inBackground(
+                                new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        hangUp();
+                                    }
+                                });
+                        finish();
+                    }
+                });
+        mMute.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        mMuted = !mMuted;
+                        final boolean muted = mMuted;
+                        inBackground(
+                                new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        setMuted(muted);
+                                    }
+                                });
+                        paint(CONNECTED);
+                    }
+                });
+        mSpeaker.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        mSpeakerOn = !mSpeakerOn;
+                        final boolean on = mSpeakerOn;
+                        inBackground(
+                                new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        setSpeaker(on);
+                                    }
+                                });
+                        paint(CONNECTED);
+                    }
+                });
+        read(getIntent());
+    }
+
+    /** Another call while this page is still up. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        read(intent);
+    }
+
+    /** {@code words}: accept, decline, end, mute, unmute, speaker, speaker off, "1" for video. */
+    private void read(Intent intent) {
+        String[] words = intent.getStringArrayExtra("words");
+        if (words == null || words.length < 8) {
+            finish();
+            return;
+        }
+        mWords = words;
+        mMuted = false;
+        mSpeakerOn = false;
+        mAnswering = false;
+        mConnectedAt = 0;
+        mTitle.setText(intent.getStringExtra("title"));
+        mName.setText(intent.getStringExtra("name"));
+        paint(RINGING);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        MAIN.removeCallbacks(mLook);
+        look();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        MAIN.removeCallbacks(mLook);
+    }
+
+    /** Follow the call: it may be answered, ended or missed without this page. */
+    private void look() {
+        int state;
+        try {
+            state = callState();
+        } catch (UnsatisfiedLinkError e) {
+            // The app's process has restarted: there is no call any more.
+            state = NONE;
+        }
+        if (state == NONE && !mAnswering) {
+            finish();
+            return;
+        }
+        if (state == CONNECTED) {
+            mAnswering = false;
+            if (!locked()) {
+                openApp();
+                return;
+            }
+            if (mConnectedAt == 0) {
+                mConnectedAt = android.os.SystemClock.elapsedRealtime();
+                setVolumeControlStream(AudioManager.STREAM_VOICE_CALL);
+                getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            }
+            paint(CONNECTED);
+        }
+        MAIN.postDelayed(mLook, 500);
+    }
+
+    private void paint(int state) {
+        boolean connected = state == CONNECTED;
+        mAccept.setText(mWords[0]);
+        mAccept.setVisibility(connected ? View.GONE : View.VISIBLE);
+        mAccept.setEnabled(!mAnswering);
+        mDecline.setText(connected ? mWords[2] : mWords[1]);
+        mMute.setText(mMuted ? mWords[4] : mWords[3]);
+        mSpeaker.setText(mSpeakerOn ? mWords[5] : mWords[6]);
+        mMute.setVisibility(connected ? View.VISIBLE : View.GONE);
+        mSpeaker.setVisibility(connected ? View.VISIBLE : View.GONE);
+        if (connected && mConnectedAt > 0) {
+            long s = (android.os.SystemClock.elapsedRealtime() - mConnectedAt) / 1000;
+            mTitle.setText(android.text.format.DateUtils.formatElapsedTime(s));
+        }
+    }
+
+    private void accept() {
+        stopRinging();
+        if (!locked()) {
+            answerNow(true);
+            return;
+        }
+        if (!"1".equals(mWords[7]) || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            answerNow(false);
+            return;
+        }
+        KeyguardManager keyguard = (KeyguardManager) getSystemService(KEYGUARD_SERVICE);
+        keyguard.requestDismissKeyguard(
+                this,
+                new KeyguardManager.KeyguardDismissCallback() {
+                    @Override
+                    public void onDismissSucceeded() {
+                        answerNow(true);
+                    }
+                });
+    }
+
+    private void answerNow(final boolean openApp) {
+        mAnswering = true;
+        paint(RINGING);
+        inBackground(
+                new Runnable() {
+                    @Override
+                    public void run() {
+                        final boolean ok = answer();
+                        MAIN.post(
+                                new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        mAnswering = false;
+                                        if (ok && openApp) {
+                                            openApp();
+                                        } else if (!ok) {
+                                            finish();
+                                        }
+                                    }
+                                });
+                    }
+                });
+    }
+
+    private void openApp() {
+        Intent app = new Intent(this, appActivity(this));
+        app.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(app);
+        finish();
+    }
+
+    private boolean locked() {
+        KeyguardManager keyguard = (KeyguardManager) getSystemService(KEYGUARD_SERVICE);
+        return keyguard != null && keyguard.isKeyguardLocked();
+    }
+
+    /** A volume key silences the ringing, as for any call. */
+    @Override
+    public boolean onKeyDown(int code, KeyEvent event) {
+        boolean volume = code == KeyEvent.KEYCODE_VOLUME_DOWN || code == KeyEvent.KEYCODE_VOLUME_UP;
+        if (volume && sRinging) {
+            silence();
+            return true;
+        }
+        return super.onKeyDown(code, event);
+    }
+
+    /** Back must not hang up or leave a ringing call behind. */
+    @Override
+    public void onBackPressed() {}
+
+    private static void inBackground(Runnable work) {
+        new Thread(work, "ghalbol-call-page").start();
+    }
+
+    private int dp(int value) {
+        return Math.round(
+                TypedValue.applyDimension(
+                        TypedValue.COMPLEX_UNIT_DIP, value, getResources().getDisplayMetrics()));
+    }
+
+    private TextView label(int size, int color) {
+        TextView text = new TextView(this);
+        text.setTextSize(size);
+        text.setTextColor(color);
+        text.setGravity(Gravity.CENTER);
+        text.setMaxLines(2);
+        text.setPadding(0, dp(6), 0, dp(6));
+        return text;
+    }
+
+    private Button button(int color) {
+        Button button = new Button(this);
+        GradientDrawable face = new GradientDrawable();
+        face.setColor(color);
+        face.setCornerRadius(dp(32));
+        button.setBackground(face);
+        button.setTextColor(Color.WHITE);
+        button.setTextSize(18);
+        button.setAllCaps(false);
+        button.setMinHeight(dp(64));
+        return button;
+    }
+
+    private LinearLayout row() {
+        LinearLayout row = new LinearLayout(this);
+        row.setPadding(0, dp(8), 0, dp(8));
+        return row;
+    }
+
+    private static ViewGroup.LayoutParams wide() {
+        return new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+    }
+
+    private LinearLayout.LayoutParams half() {
+        LinearLayout.LayoutParams half =
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        half.setMargins(dp(8), 0, dp(8), 0);
+        return half;
+    }
+}

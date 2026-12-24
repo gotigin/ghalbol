@@ -12,6 +12,9 @@ static LAST_ROOM_PEER: OnceLock<RwLock<Option<ContactPk>>> = OnceLock::new();
 
 #[inline]
 pub(crate) fn platform_incoming_call_show(peer_pk: &str, call_id: &str) {
+    // The open app rings too: only its notice is not needed.
+    #[cfg(target_os = "android")]
+    crate::incoming_call_android::start_ringing();
     if app_ui_visible() {
         return;
     }
@@ -144,6 +147,10 @@ fn app_ui_visible_mx() -> &'static AtomicBool {
 pub fn set_app_ui_visible(visible: bool) {
     let was = app_ui_visible_mx().swap(visible, Ordering::SeqCst);
     if visible {
+        // The call screen takes over from the notice. On a phone it rings on until the answer.
+        #[cfg(target_os = "android")]
+        crate::incoming_call_android::hide_notice();
+        #[cfg(not(target_os = "android"))]
         platform_incoming_call_dismiss();
         if !was {
             notify_dm_presence_wake();

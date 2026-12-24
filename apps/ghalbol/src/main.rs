@@ -286,8 +286,7 @@ impl AppMain for App {
                 if !vm.is_null() && !activity.is_null() {
                     host::install_android_context(vm.cast(), activity.cast());
                 }
-                let _ = cx.request_permission(makepad_platform::permission::Permission::Camera);
-                let _ = cx.request_permission(makepad_platform::permission::Permission::AudioInput);
+                host::ask_android_permissions();
             }
             // After the Android context: the language also writes the restart
             // notice's words for the Java receiver.

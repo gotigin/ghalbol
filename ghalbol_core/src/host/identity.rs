@@ -35,6 +35,12 @@ pub fn default_app_namespace() -> String {
         })
 }
 
+/// Ask for camera, microphone and notices, whatever is not allowed yet.
+#[cfg(target_os = "android")]
+pub fn ask_android_permissions() {
+    crate::incoming_call_android::ask_permissions();
+}
+
 /// Hand this process's Java VM and Activity to native audio, camera, and HTTPS.
 /// The Makepad app calls this once on Android. A second call is ignored.
 #[cfg(target_os = "android")]
