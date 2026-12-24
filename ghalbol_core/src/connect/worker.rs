@@ -42,12 +42,11 @@ static LAST_OS_DEFAULT_TRANSPORT: std::sync::atomic::AtomicU8 =
     std::sync::atomic::AtomicU8::new(0xff);
 /// Storm throttle for coord public-TCP sweep (urgent/priority still win inside the pass).
 const COORD_DIAL_SWEEP_MS: i64 = 5_000;
-/// Back off repeated mDNS-driven LAN dials while a prior attempt to the same endpoint failed.
-const LAN_MDNS_DIAL_BACKOFF_MS: i64 = 5_000;
 /// Outbound dial task uses a 4s connect timeout — wait before trying the next coord address.
 pub(crate) const DIAL_ADDR_ATTEMPT_WAIT_ITERS: u32 = 50;
-static LAN_MDNS_DIAL_BACKOFF: std::sync::LazyLock<Mutex<HashMap<String, i64>>> =
-    std::sync::LazyLock::new(|| Mutex::new(HashMap::new()));
+/// Before a contact on the local network is dialed again. Doubles with every failure.
+const LAN_DIAL_PAUSE_MS: i64 = 3_000;
+const LAN_DIAL_MAX_PAUSE_MS: i64 = 120_000;
 /// After a failed accept, wait before retrying the same bridge_id (avoids log storms).
 const BRIDGE_ACCEPT_RETRY_MS: i64 = 30_000;
 static BRIDGE_ACCEPT_BACKOFF: std::sync::LazyLock<Mutex<HashMap<String, i64>>> =
@@ -120,6 +119,7 @@ pub async fn run_connect_node_with_std_io(
     });
 
     let events_opt = Some(events_tx.clone());
+    let mut lan_dials = LanDials::default();
     let mut upkeep = tokio::time::interval(std::time::Duration::from_secs(1));
     upkeep.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
 
@@ -148,23 +148,11 @@ pub async fn run_connect_node_with_std_io(
         while let Ok(ev) = mdns_rx.try_recv() {
             match ev {
                 LanDiscoveryEvent::Discovered { peer, host, port } => {
-                    if super::peer_session::writer_open_for_peer(&registry.writers, &peer) {
-                        continue;
-                    }
-                    let now = chrono_now_ms();
-                    if lan_mdns_dial_backoff_active(&peer, &host, port, now) {
-                        continue;
-                    }
-                    record_lan_mdns_dial_attempt(&peer, &host, port, now);
                     native_log::info(
                         "connect",
                         format!("mdns discovered {host}:{port} peer={peer}"),
                     );
-                    let reg = Arc::clone(&registry);
-                    let sess = Arc::clone(&session);
-                    let id = identity.clone();
-                    let ev = events_tx.clone();
-                    tokio::spawn(dial_peer_tcp(reg, sess, id, ev, peer, host, port, true));
+                    dial_lan_contacts(&worker, &discovery, &mut lan_dials);
                 }
                 LanDiscoveryEvent::Expired { peer } => {
                     native_log::info("connect", format!("mdns expired {peer}"));
@@ -189,6 +177,7 @@ pub async fn run_connect_node_with_std_io(
                     &session, &registry, &discovery, &mut listener, &mut announced,
                 )
                 .await;
+                dial_lan_contacts(&worker, &discovery, &mut lan_dials);
                 // Here and not only when the app asks for the call's state: with the screen off
                 // nothing asks, and the microphone must still stop.
                 crate::p2p_runtime::end_unanswered_calls(crate::call_state::now_ms());
@@ -278,7 +267,6 @@ fn os_default_transport_disc(
 
 /// The contact left the local network. A connection through the bridge stays.
 fn forget_lan_peer(registry: &PeerSessionRegistry, session: &SessionState, peer: &SessionPeer) {
-    clear_lan_mdns_dial_backoff_for_peer(peer);
     if registry.direct_peers().contains(peer) {
         registry.remove_session(peer);
     }
@@ -626,63 +614,91 @@ fn spawn_scheduled_coord_dials(
     });
 }
 
-fn lan_mdns_dial_key(peer: &SessionPeer, host: &str, port: u16) -> String {
-    format!("{peer}\n{host}\n{port}")
+/// When to dial a contact on the local network next. Being found is one event, but the dial may
+/// fail or the connection may end while the contact stays there.
+struct LanDial {
+    host: String,
+    port: u16,
+    next_ms: i64,
+    pause_ms: i64,
 }
 
-fn lan_mdns_dial_backoff_active(peer: &SessionPeer, host: &str, port: u16, now_ms: i64) -> bool {
-    let Ok(g) = LAN_MDNS_DIAL_BACKOFF.lock() else {
-        return false;
-    };
-    g.get(&lan_mdns_dial_key(peer, host, port))
-        .is_some_and(|last| now_ms.saturating_sub(*last) < LAN_MDNS_DIAL_BACKOFF_MS)
-}
+#[derive(Default)]
+struct LanDials(HashMap<SessionPeer, LanDial>);
 
-fn clear_lan_mdns_dial_backoff_for_peer(peer: &SessionPeer) {
-    if let Ok(mut g) = LAN_MDNS_DIAL_BACKOFF.lock() {
-        let prefix = format!("{peer}\n");
-        g.retain(|k, _| !k.starts_with(&prefix));
+impl LanDials {
+    fn connected(&mut self, peer: &SessionPeer, now_ms: i64) {
+        if let Some(d) = self.0.get_mut(peer) {
+            d.next_ms = now_ms + LAN_DIAL_PAUSE_MS;
+            d.pause_ms = LAN_DIAL_PAUSE_MS;
+        }
+    }
+
+    /// Whether to dial now. A new address is dialed at once, one that does not answer less and
+    /// less often.
+    fn take_turn(&mut self, peer: &SessionPeer, host: &str, port: u16, now_ms: i64) -> bool {
+        let known = self.0.get(peer).filter(|d| d.host == host && d.port == port);
+        if known.is_some_and(|d| now_ms < d.next_ms) {
+            return false;
+        }
+        let pause = known.map_or(LAN_DIAL_PAUSE_MS, |d| d.pause_ms);
+        let next = LanDial {
+            host: host.to_string(),
+            port,
+            next_ms: now_ms + pause,
+            pause_ms: (2 * pause).min(LAN_DIAL_MAX_PAUSE_MS),
+        };
+        self.0.insert(peer.clone(), next);
+        true
     }
 }
 
-fn record_lan_mdns_dial_attempt(peer: &SessionPeer, host: &str, port: u16, now_ms: i64) {
-    if let Ok(mut g) = LAN_MDNS_DIAL_BACKOFF.lock() {
-        g.insert(lan_mdns_dial_key(peer, host, port), now_ms);
-        if g.len() > 256 {
-            g.retain(|_, ts| now_ms.saturating_sub(*ts) < LAN_MDNS_DIAL_BACKOFF_MS);
-        }
-        while g.len() > 256 {
-            let Some(oldest) = g.keys().next().cloned() else {
-                break;
-            };
-            g.remove(&oldest);
+/// Dial the contacts on the local network who are not connected.
+fn dial_lan_contacts(
+    worker: &ConnectWorkerState,
+    discovery: &std::sync::Mutex<LanDiscovery>,
+    dials: &mut LanDials,
+) {
+    let around = discovery.lock().map(|d| d.around()).unwrap_or_default();
+    dials.0.retain(|peer, _| around.iter().any(|(p, ..)| p == peer));
+    let now = chrono_now_ms();
+    for (peer, host, port) in around {
+        if worker.registry.writer_open(&peer) {
+            dials.connected(&peer, now);
+        } else if worker.session.may_show_address_to(&peer)
+            && dials.take_turn(&peer, &host, port, now)
+        {
+            tokio::spawn(dial_peer_tcp(
+                Arc::clone(&worker.registry),
+                Arc::clone(&worker.session),
+                worker.identity.clone(),
+                worker.events_tx.clone(),
+                peer,
+                host,
+                port,
+                true,
+            ));
         }
     }
 }
-
 
 #[cfg(test)]
 mod dial_policy_tests {
     use super::*;
 
     #[test]
-    fn lan_mdns_dial_backoff_per_endpoint_and_capped() {
-        let peer = "0220899663decabbb1b9f19c2e7baa610e123badd98cfe6e43484f941c45a36d0c".to_string();
-        if let Ok(mut g) = LAN_MDNS_DIAL_BACKOFF.lock() {
-            g.clear();
-        }
-        record_lan_mdns_dial_attempt(&peer, "10.0.0.2", 9000, 1_000);
-        assert!(lan_mdns_dial_backoff_active(&peer, "10.0.0.2", 9000, 3_000));
-        assert!(!lan_mdns_dial_backoff_active(&peer, "10.0.0.2", 9000, 6_001));
-        assert!(!lan_mdns_dial_backoff_active(&peer, "10.0.0.3", 9000, 3_000));
-
-        // Same test: the map is shared, so a second test would clear it under this one.
-        // All timestamps "fresh" so retain alone would not shrink.
-        for i in 0..300 {
-            record_lan_mdns_dial_attempt(&peer, &format!("10.0.0.{i}"), 9000, 1_000_000);
-        }
-        let len = LAN_MDNS_DIAL_BACKOFF.lock().map(|g| g.len()).unwrap_or(0);
-        assert!(len <= 256, "backoff map grew to {len}");
+    fn lan_contacts_are_dialed_again_with_growing_pauses() {
+        let (mut dials, peer) = (LanDials::default(), "aa".repeat(32));
+        let mut turns = |from: i64, to: i64, port| -> Vec<i64> {
+            (from..to).filter(|s| dials.take_turn(&peer, "10.0.0.2", port, s * 1_000)).collect()
+        };
+        assert_eq!(turns(0, 50, 9000), [0, 3, 9, 21, 45]);
+        assert!(turns(50, 3_000, 9000).len() <= 3_000 / 120 + 1);
+        assert_eq!(turns(3_000, 3_005, 9001), [3_000, 3_003], "new address");
+        dials.connected(&peer, 4_000_000);
+        assert!(!dials.take_turn(&peer, "10.0.0.2", 9001, 4_002_000));
+        assert!(dials.take_turn(&peer, "10.0.0.2", 9001, 4_003_000), "connection ended");
+        assert!(dials.take_turn(&peer, "10.0.0.2", 9001, 4_006_000), "pauses start over");
     }
 
     #[test]

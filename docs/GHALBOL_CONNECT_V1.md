@@ -139,11 +139,15 @@ transport session key is rooted in both device identity keys.
 After the handshake all traffic is Noise transport-mode ciphertext. Each mux frame (below) is
 one Noise message; max Noise message size 65535 bytes bounds the mux payload chunking.
 
-**Simultaneous dial:** if both peers dial each other (mDNS resolves on both sides), both
-connections may complete; the side with the lexicographically smaller `identity_wire` closes
-its **outbound** duplicate once an inbound session for the same identity is up. One session per
-peer is the steady state; a brief overlap is harmless (frame handling is idempotent by
-`message_id`).
+**Simultaneous dial:** on the local network both peers often dial each other at the same moment, and
+both connections may complete. Both sides then keep the one dialed by the lexicographically larger
+`identity_wire` (`is_duplicate` in `peer_session.rs`), in whatever order the two come up. A direct
+connection older than 10 seconds gives way to any new one, because it may be dead unnoticed. A
+brief overlap is harmless (frame handling is idempotent by `message_id`).
+
+**Dial again:** a contact who is still announced on the local network but not connected is dialed
+again after 3 seconds, then after twice as long each time, up to 2 minutes (`LanDials` in
+`worker.rs`). A new address is dialed at once.
 
 ---
 

@@ -127,6 +127,15 @@ impl LanDiscovery {
         p.seen.into_keys().collect()
     }
 
+    /// The contacts who are on the local network now, with their addresses.
+    pub fn around(&self) -> Vec<(SessionPeer, String, u16)> {
+        self.presence
+            .iter()
+            .flat_map(|p| &p.seen)
+            .map(|(peer, s)| (peer.clone(), s.host.clone(), s.port))
+            .collect()
+    }
+
     /// Drain pending mDNS events into connect-layer discovery events (non-blocking).
     pub fn drain_events(&mut self) -> Vec<LanDiscoveryEvent> {
         let Self { contacts, presence } = self;

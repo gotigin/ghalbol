@@ -337,9 +337,9 @@ Typical flow ([GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md)):
 
 | Path | Rule |
 |------|------|
-| **LAN connect** | `Discovered` → dial **that** host:port once (dial inflight guard) |
+| **LAN connect** | `Discovered` → dial **that** host:port (dial inflight guard); while it stays announced and not connected, again with growing pauses |
 | **LAN expire** | `Expired` → remove session; clear LAN flag |
-| **Candidate memory** | Event-driven add/remove only — **not** upkeep re-dial source |
+| **Candidate memory** | Event-driven add/remove only: `Expired` or a new address ends the dials to the old one |
 
 **LAN re-discovery:** mDNS query interval must stay **short** (seconds) via project mDNS config. Fast LAN recovery must work when coord/delivery WAN paths are down.
 

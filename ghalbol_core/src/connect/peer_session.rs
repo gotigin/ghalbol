@@ -114,6 +114,10 @@ pub(crate) fn tune_for_calls(stream: &TcpStream) {
     }
 }
 
+/// Direct connections that come up within this time are taken for dialed at the same moment. An
+/// older one may be dead without our knowing, and gives way to any new one.
+const SAME_MOMENT: Duration = Duration::from_secs(10);
+
 struct ActiveSession {
     since: std::time::Instant,
     is_outbound: bool,
@@ -173,21 +177,38 @@ impl PeerSessionRegistry {
             .is_some_and(|g| g.contains_key(peer))
     }
 
-    fn should_drop_new_outbound(&self, peer_wire: &SessionPeer) -> bool {
-        self.has_session(peer_wire) && self.local_identity_wire.as_str() < peer_wire.as_str()
+    /// Whether a new session is not to take the place of the one that is there.
+    ///
+    /// Two devices that find each other on the local network often dial at the same moment. Both
+    /// must then keep the same connection: the one dialed by the larger identity. Otherwise each
+    /// may close the one that the other keeps.
+    fn is_duplicate(&self, old: &ActiveSession, peer: &SessionPeer, is_outbound: bool, direct: bool) -> bool {
+        let we_are_larger = self.local_identity_wire.as_str() > peer.as_str();
+        if direct && old.direct {
+            old.is_outbound != is_outbound
+                && is_outbound != we_are_larger
+                && old.since.elapsed() < SAME_MOMENT
+        } else {
+            is_outbound && !we_are_larger
+        }
     }
 
+    /// Give the peer's place to a new session. False: another one keeps it.
     pub fn register_session(
         &self,
         peer: SessionPeer,
         is_outbound: bool,
         direct: bool,
         abort: Arc<AtomicBool>,
-    ) {
+    ) -> bool {
         let replaced = if let Ok(mut g) = self.sessions.write() {
+            let old = g.get(&peer).filter(|old| !old.abort.load(Ordering::SeqCst));
+            if old.is_some_and(|old| self.is_duplicate(old, &peer, is_outbound, direct)) {
+                return false;
+            }
             match g.insert(
                 peer.clone(),
-                ActiveSession { since: std::time::Instant::now(), is_outbound, direct, abort },
+                ActiveSession { since: Instant::now(), is_outbound, direct, abort },
             ) {
                 Some(old) => {
                     old.abort.store(true, Ordering::SeqCst);
@@ -196,7 +217,7 @@ impl PeerSessionRegistry {
                 None => false,
             }
         } else {
-            return;
+            return false;
         };
         if replaced {
             // Drop the dying task's sender so outbound cannot race the replacement handshake.
@@ -204,6 +225,7 @@ impl PeerSessionRegistry {
                 w.remove(&peer);
             }
         }
+        true
     }
 
     /// How long ago the session with `peer` began.
@@ -244,19 +266,6 @@ impl PeerSessionRegistry {
             self.end_dial(peer);
         }
         still_owner
-    }
-
-    pub fn abort_outbound_duplicate(&self, peer: &SessionPeer) {
-        if self.local_identity_wire.as_str() >= peer.as_str() {
-            return;
-        }
-        if let Ok(g) = self.sessions.read() {
-            if let Some(s) = g.get(peer) {
-                if s.is_outbound {
-                    s.abort.store(true, Ordering::SeqCst);
-                }
-            }
-        }
     }
 
     /// Peers that are connected without the bridge.
@@ -564,16 +573,6 @@ pub(crate) async fn start_session_io<R, W>(
     }
     session.register_dm_peer_key(&peer_wire);
     session.store_peer_transport_pk(&peer_wire, remote.transport_pk);
-    if is_outbound && registry.should_drop_new_outbound(&peer_wire) {
-        end_outbound_dial(&registry, &expected_peer, &peer_wire);
-        native_log::info(
-            "connect",
-            format!("drop outbound duplicate to {peer_wire} (inbound wins)"),
-        );
-        return;
-    }
-    registry.abort_outbound_duplicate(&peer_wire);
-
     if !registry.has_session(&peer_wire) {
         let at_cap = registry
             .sessions
@@ -598,7 +597,16 @@ pub(crate) async fn start_session_io<R, W>(
 
     let (wire_tx, mut wire_rx) = mpsc::unbounded_channel::<SessionWireItem>();
     let abort_flag = Arc::new(AtomicBool::new(false));
-    registry.register_session(peer_wire.clone(), is_outbound, direct, Arc::clone(&abort_flag));
+    if !registry.register_session(peer_wire.clone(), is_outbound, direct, Arc::clone(&abort_flag)) {
+        if is_outbound {
+            end_outbound_dial(&registry, &expected_peer, &peer_wire);
+        }
+        native_log::info(
+            "connect",
+            format!("drop duplicate with {peer_wire} outbound={is_outbound}"),
+        );
+        return;
+    }
     let writer_registered = if let Ok(mut g) = registry.writers.write() {
         g.insert(peer_wire.clone(), wire_tx);
         true
@@ -924,6 +932,47 @@ mod registry_tests {
         reg.register_session(peer, false, false, Arc::clone(&abort_new));
         assert!(abort_old.load(Ordering::SeqCst));
         assert!(!abort_new.load(Ordering::SeqCst));
+    }
+
+    #[test]
+    fn both_sides_keep_the_same_of_two_simultaneous_connections() {
+        let (small, large) = ("aa".repeat(32), "bb".repeat(32));
+        // Which connection each side completes first: the one that `small` or `large` dialed.
+        for (first_at_small, first_at_large) in [(0, 0), (0, 1), (1, 0), (1, 1)] {
+            let kept = |us: &String, peer: &String, first: usize| {
+                let reg = PeerSessionRegistry::new(us.clone());
+                let dialed_by = [&small, &large];
+                for i in [first, 1 - first] {
+                    let outbound = dialed_by[i] == us;
+                    reg.register_session(peer.clone(), outbound, true, Arc::default());
+                }
+                let outbound = reg.sessions.read().unwrap()[peer].is_outbound;
+                if outbound { us.clone() } else { peer.clone() }
+            };
+            assert_eq!(kept(&small, &large, first_at_small), large);
+            assert_eq!(kept(&large, &small, first_at_large), large);
+        }
+    }
+
+    #[test]
+    fn a_new_connection_replaces_one_that_may_be_dead() {
+        let (us, peer) = ("bb".repeat(32), "aa".repeat(32));
+        let reg = PeerSessionRegistry::new(us);
+        let old = Arc::new(AtomicBool::new(false));
+        assert!(reg.register_session(peer.clone(), true, true, Arc::clone(&old)));
+        assert!(!reg.register_session(peer.clone(), false, true, Arc::default()));
+        assert!(!old.load(Ordering::SeqCst));
+        // Through the bridge: the direct one no longer works for the peer.
+        assert!(reg.register_session(peer.clone(), false, false, Arc::default()));
+        assert!(old.load(Ordering::SeqCst));
+
+        assert!(reg.register_session(peer.clone(), true, true, Arc::default()));
+        reg.sessions.write().unwrap().get_mut(&peer).unwrap().since -= SAME_MOMENT;
+        assert!(reg.register_session(peer.clone(), false, true, Arc::default()));
+        // One that is being closed does not count.
+        let closing = Arc::new(AtomicBool::new(true));
+        assert!(reg.register_session(peer.clone(), true, true, closing));
+        assert!(reg.register_session(peer, false, true, Arc::default()));
     }
 
     #[test]
