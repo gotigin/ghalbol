@@ -1270,9 +1270,9 @@ pub(crate) async fn start_call_media_for_peer(
         emit_call_media(&events_tx, &call_id, &pk, "voice_started", None);
         return Ok(());
     }
-    let keys = derive_call_media_keys(session.as_ref(), &pk, &call_id)?;
+    let key = call_key(&session, &pk, &call_id, call_id.clone());
     let local_is_a = crate::call_media::local_is_a(&session.identity.identity_wire(), &pk);
-    let engine = crate::call_media::MediaEngine::new_opus(&keys.frame_key, local_is_a)?;
+    let engine = crate::call_media::MediaEngine::new_opus(key, local_is_a)?;
     #[cfg(target_os = "android")]
     let _ = crate::call_media::ensure_voice_audio_mode();
     let mut backend = crate::call_media::default_audio_backend();
@@ -1498,12 +1498,11 @@ pub(crate) async fn start_call_video_for_peer(
         crate::p2p::call_active::on_video_start(&call_id, &pk, camera_on);
         return Ok(());
     }
-    let video_key_id = format!("{call_id}:video");
-    let keys = derive_call_media_keys(session.as_ref(), &pk, &video_key_id)?;
+    let key = call_key(&session, &pk, &call_id, format!("{call_id}:video"));
     let local_is_a = crate::call_media::local_is_a(&session.identity.identity_wire(), &pk);
     let (enc, dec) = crate::call_video::create_h264_codecs()?;
     let engine = VideoEngine::with_params(
-        &keys.frame_key,
+        key,
         local_is_a,
         16 * 1024,
         DEFAULT_REASSEMBLY_PENDING,
@@ -1657,6 +1656,33 @@ fn apply_remote_video_caps(session: &SessionState, call_id: &str, payload: &serd
     }
     let edge = w.max(h).min(crate::call_video::CAP_WIDTH);
     let _ = session.call_video_set_remote_max_edge(call_id, edge.max(160));
+}
+
+/// The key for a call's sound or picture. When we call, it is set once the peer has answered: only
+/// then has the current session brought the peer's part, which changes when their app starts again.
+fn call_key(
+    session: &Arc<SessionState>,
+    pk: &str,
+    call_id: &str,
+    key_id: String,
+) -> crate::call_media::CallKey {
+    let key = crate::call_media::CallKey::default();
+    let (session, pk, call_id) = (Arc::clone(session), pk.to_string(), call_id.to_string());
+    let ready = move |key: &crate::call_media::CallKey| {
+        !call_state::is_dialing(&call_id)
+            && derive_call_media_keys(session.as_ref(), &pk, &key_id)
+                .map(|k| key.set(&k.frame_key))
+                .is_ok()
+    };
+    if !ready(&key) {
+        let later = key.clone();
+        tokio::spawn(async move {
+            while !later.is_unused() && !ready(&later) {
+                tokio::time::sleep(Duration::from_millis(20)).await;
+            }
+        });
+    }
+    key
 }
 
 fn derive_call_media_keys(

@@ -134,6 +134,8 @@ Control/signaling stays on the reliable DM stream either way.
 
 - Media key = `derive_call_media_keys_from_transport(call_id, transport_kem)` — same
   handshake keys as DM text and call signaling (golden rule #7).
+- The sound and picture engines start when we dial, but their key is set only once the peer has
+  answered (`CallKey`). Before that nothing can be sealed, so no sound or picture leaves the device.
 - The nonce holds the direction and a packet counter. The counter starts from the clock, so camera or
   microphone switched off and on again in one call never uses a value twice.
 - **Option A:** the native stream is already Noise-encrypted peer-to-peer; we add

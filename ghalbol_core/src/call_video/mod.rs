@@ -316,7 +316,7 @@ pub struct VideoEngine {
 
 impl VideoEngine {
     pub fn with_params(
-        frame_key: &[u8; 32],
+        key: impl Into<crate::call_media::CallKey>,
         local_is_a: bool,
         chunk_data_bytes: usize,
         reassembly_pending: usize,
@@ -324,7 +324,7 @@ impl VideoEngine {
     ) -> Self {
         Self {
             crypto: MediaCrypto::with_limits(
-                frame_key,
+                key,
                 local_is_a,
                 MAX_VIDEO_MEDIA_WIRE,
                 MAX_VIDEO_MEDIA_PLAINTEXT,

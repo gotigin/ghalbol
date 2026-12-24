@@ -52,6 +52,7 @@ pub fn desktop_speaker_on() -> bool {
     SPEAKER_ON.load(Ordering::Relaxed)
 }
 
+pub use crypto::CallKey;
 pub(crate) use crypto::{MediaCrypto, first_counter};
 use crypto::MAX_AUDIO_CODEC_BYTES;
 use jitter::JitterBuffer;
@@ -101,13 +102,13 @@ pub struct MediaEngine {
 
 impl MediaEngine {
     pub fn new(
-        frame_key: &[u8; 32],
+        key: impl Into<CallKey>,
         local_is_a: bool,
         encoder: Box<dyn AudioCodec>,
         decoder: Box<dyn AudioCodec>,
     ) -> Self {
         Self::with_jitter(
-            frame_key,
+            key,
             local_is_a,
             encoder,
             decoder,
@@ -117,14 +118,14 @@ impl MediaEngine {
     }
 
     /// Production engine using Opus (Voip + FEC) encoder/decoder.
-    pub fn new_opus(frame_key: &[u8; 32], local_is_a: bool) -> Result<Self, String> {
+    pub fn new_opus(key: impl Into<CallKey>, local_is_a: bool) -> Result<Self, String> {
         let encoder = Box::new(OpusEncoderCodec::new()?);
         let decoder = Box::new(OpusDecoderCodec::new()?);
-        Ok(Self::new(frame_key, local_is_a, encoder, decoder))
+        Ok(Self::new(key, local_is_a, encoder, decoder))
     }
 
     pub fn with_jitter(
-        frame_key: &[u8; 32],
+        key: impl Into<CallKey>,
         local_is_a: bool,
         encoder: Box<dyn AudioCodec>,
         decoder: Box<dyn AudioCodec>,
@@ -132,7 +133,7 @@ impl MediaEngine {
         jitter_max: usize,
     ) -> Self {
         Self {
-            crypto: MediaCrypto::new(frame_key, local_is_a),
+            crypto: MediaCrypto::new(key, local_is_a),
             encoder,
             decoder,
             jitter: JitterBuffer::new(jitter_target, jitter_max),
