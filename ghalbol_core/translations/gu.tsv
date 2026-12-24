@@ -91,6 +91,7 @@ hide	છુપાવો
 unlock_with_biometrics	બાયોમેટ્રિક્સથી અનલૉક કરો
 forgot_password	પાસવર્ડ ભૂલી ગયા?
 delete_identity	આ ડિવાઇસ પરથી ઓળખ કાઢી નાખો
+delete_identity_warning	આનાથી આ ડિવાઇસ પરથી તમારી ઓળખ કાઢી નખાશે. તમારી ખાનગી કી અને તેના અલ્ગોરિધમ વગર તમારા સંદેશા અને સંપર્કો ફરી ક્યારેય ખોલી શકાશે નહીં. પહેલાં કી અને અલ્ગોરિધમ સાચવી લો.
 import_keystore_backup	કીસ્ટોર બૅકઅપ આયાત કરો
 import_backup_body	આખું કીસ્ટોર JSON પેસ્ટ કરો (ghalbol-keystore.json તરીકે સાચવેલી ફાઇલ). અનલૉક સ્ક્રીન પર લખો છો તે જ ઍપ પાસવર્ડ વાપરો.
 import	આયાત કરો
@@ -366,6 +367,8 @@ msg_call_video	વીડિયો કૉલ
 msg_call_missed_voice	ચૂકી ગયેલો વૉઇસ કૉલ
 msg_call_missed_video	ચૂકી ગયેલો વીડિયો કૉલ
 msg_call_cancelled	{kind} · રદ થયો
+msg_call_no_answer	{kind} · જવાબ નથી
+msg_call_declined	{kind} · નકાર્યો
 msg_call_duration	{kind} · {time}
 hide_address	મારું સરનામું છુપાવો
 hide_address_warning	આ સીધા (p2p) કૉલ બંધ કરે છે. કૉલ અમારા સર્વર દ્વારા જાય છે, તેથી ધીમા હોઈ શકે. તે એન્ક્રિપ્ટેડ રહે છે.

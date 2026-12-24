@@ -24,6 +24,7 @@ mod codec;
 mod codec_h264;
 #[cfg(target_os = "android")]
 mod codec_mediacodec;
+mod backlog;
 mod flow;
 #[cfg(any(target_os = "android", test))]
 mod h264_nal;
@@ -43,6 +44,7 @@ pub use codec::{RawVideoFrame, VideoDecoder, VideoEncoder};
 #[cfg(target_os = "android")]
 use codec_mediacodec::{AndroidDecoder, AndroidEncoder};
 pub use quality::{CAP_HEIGHT, CAP_WIDTH};
+pub(crate) use backlog::{Backlog, PathTime, Waiting};
 pub use session::{VideoControls, VideoStreams, run_video_session};
 #[cfg(target_os = "android")]
 pub use android_video::{flip_camera, front_camera};
@@ -55,7 +57,10 @@ use packet::{
 };
 pub(crate) use packet::MAX_VIDEO_MEDIA_WIRE;
 
+use rand_core::{OsRng, RngCore};
+use sha2::{Digest, Sha256};
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Mutex as StdMutex, OnceLock};
 
 /// Latest decoded **remote** frame per active call, for the FFI render pull.
@@ -282,6 +287,33 @@ const FLAG_BEHIND: u8 = 0x04;
 /// `MediaFrame.ts` is the capture time in milliseconds of the sender's clock.
 const FLAG_CAPTURE_TIME: u8 = 0x02;
 
+/// The first number no frame of this app run has used yet, before the offset of the call.
+static NEXT_FRAME_SEQ: AtomicU32 = AtomicU32::new(0);
+
+/// First frame number for a new sender. The peer keeps its session when our camera starts again and
+/// drops numbers it has passed, so they go on from the app's clock instead of from 0.
+fn first_frame_seq() -> u32 {
+    /// More than any camera makes: the numbers of an earlier sender stay behind the clock.
+    const PER_SECOND: u128 = 128;
+    let clock = playout::app_clock_start().elapsed().as_millis() * PER_SECOND / 1000;
+    (clock as u32).max(NEXT_FRAME_SEQ.load(Ordering::Relaxed))
+}
+
+/// Where a call's frame numbers and capture times start: random, and the same for all its
+/// sessions, so a new one goes on from the last. Older apps cannot follow a number that starts
+/// over, so both stay in the lower half of the range.
+fn call_offsets(call_id: &str) -> (u32, u32) {
+    static SECRET: OnceLock<[u8; 32]> = OnceLock::new();
+    let secret = SECRET.get_or_init(|| {
+        let mut secret = [0u8; 32];
+        OsRng.fill_bytes(&mut secret);
+        secret
+    });
+    let hash = Sha256::new().chain_update(secret).chain_update(call_id).finalize();
+    let half = |at: usize| u32::from_le_bytes([hash[at], hash[at + 1], hash[at + 2], hash[at + 3]]) >> 1;
+    (half(0), half(4))
+}
+
 /// The video engine for one active call. Not internally locked — the owner drives it
 /// from the capture, network, and render paths (typically one task), like
 /// `call_media::MediaEngine`. The codecs run beside it, on their own threads (`workers`).
@@ -294,6 +326,9 @@ pub struct VideoEngine {
     tx_chunk_seq: u64,
     /// Monotonic frame counter for ordering/reassembly.
     tx_frame_seq: u32,
+    /// Added to the frame numbers and capture times we send.
+    frame_offset: u32,
+    capture_offset: u32,
     flow: flow::SendFlow,
     playout: playout::Playout,
     /// Newest complete frame received, and the newest one acknowledged.
@@ -318,10 +353,12 @@ impl VideoEngine {
     pub fn with_params(
         key: impl Into<crate::call_media::CallKey>,
         local_is_a: bool,
+        call_id: &str,
         chunk_data_bytes: usize,
         reassembly_pending: usize,
         jitter_max: usize,
     ) -> Self {
+        let (frame_offset, capture_offset) = call_offsets(call_id);
         Self {
             crypto: MediaCrypto::with_limits(
                 key,
@@ -333,7 +370,9 @@ impl VideoEngine {
             jitter: VideoJitter::new(jitter_max),
             chunk_data_bytes: chunk_data_bytes.max(1),
             tx_chunk_seq: crate::call_media::first_counter(),
-            tx_frame_seq: 0,
+            tx_frame_seq: first_frame_seq(),
+            frame_offset,
+            capture_offset,
             flow: flow::SendFlow::default(),
             playout: playout::Playout::new(),
             rx_newest: None,
@@ -350,7 +389,9 @@ impl VideoEngine {
 
     /// Capture time to pass with a frame to [`Self::seal_frame`].
     pub fn capture_time(&self) -> u32 {
-        self.playout.capture_time(std::time::Instant::now())
+        self.playout
+            .capture_time(std::time::Instant::now())
+            .wrapping_add(self.capture_offset)
     }
 
     /// Send path: fragment one coded picture and seal each chunk into a wire packet.
@@ -359,8 +400,9 @@ impl VideoEngine {
         encoded: &EncodedVideoFrame,
         captured: u32,
     ) -> Result<Vec<Vec<u8>>, String> {
-        let frame_seq = self.tx_frame_seq;
+        let frame_seq = self.tx_frame_seq.wrapping_add(self.frame_offset);
         self.tx_frame_seq = self.tx_frame_seq.wrapping_add(1);
+        NEXT_FRAME_SEQ.fetch_max(self.tx_frame_seq, Ordering::Relaxed);
         let chunks = fragment_frame(frame_seq, encoded, self.chunk_data_bytes);
         let mut wires = Vec::with_capacity(chunks.len());
         for chunk in chunks {
@@ -376,7 +418,8 @@ impl VideoEngine {
             self.tx_chunk_seq += 1;
             wires.push(self.crypto.seal(&media)?);
         }
-        self.flow.on_sent(frame_seq, std::time::Instant::now());
+        let bytes = wires.iter().map(Vec::len).sum();
+        self.flow.on_sent(frame_seq, bytes, std::time::Instant::now());
         Ok(wires)
     }
 
@@ -417,6 +460,22 @@ impl VideoEngine {
 
     pub fn queue_delay(&self) -> std::time::Duration {
         self.flow.queue_delay(std::time::Instant::now())
+    }
+
+    /// The connect session's best time to the peer and back while it carries the pictures, and
+    /// how much longer it takes now.
+    pub fn set_session_path(&mut self, path: Option<(std::time::Duration, std::time::Duration)>) {
+        self.flow.set_path(path);
+    }
+
+    /// What the path has been able to carry lately, in bits per second. `None`: not known yet.
+    pub fn delivered_bps(&self) -> Option<u32> {
+        self.flow.delivered_bps(std::time::Instant::now())
+    }
+
+    /// Codec bytes per packet for the frames that follow.
+    pub fn set_chunk_bytes(&mut self, bytes: usize) {
+        self.chunk_data_bytes = bytes.max(1);
     }
 
     /// Network path: open one received wire chunk and feed it to reassembly. When a
@@ -549,6 +608,7 @@ mod tests {
                 engine: VideoEngine::with_params(
                     key,
                     local_is_a,
+                    "call",
                     chunk_data_bytes,
                     reassembly_pending,
                     jitter_max,
@@ -565,8 +625,8 @@ mod tests {
 
         fn on_capture(&mut self, f: &RawVideoFrame, key: bool) -> Result<Vec<Vec<u8>>, String> {
             let mut wires = Vec::new();
-            for coded in self.encoder.encode(f, key)? {
-                wires.extend(self.engine.seal_frame(&coded, self.engine.capture_time())?);
+            for (captured, coded) in self.encoder.encode(f, key, self.engine.capture_time())? {
+                wires.extend(self.engine.seal_frame(&coded, captured)?);
             }
             Ok(wires)
         }
@@ -613,7 +673,7 @@ mod tests {
     #[test]
     fn restarted_video_continues_the_counter() {
         let picture = EncodedVideoFrame { keyframe: true, data: vec![7; 5_000] };
-        let start = |local_is_a| VideoEngine::with_params(&key(), local_is_a, 1024, 8, 16);
+        let start = |local_is_a| VideoEngine::with_params(&key(), local_is_a, "call", 1024, 8, 16);
         let mut seen = std::collections::HashSet::new();
         let mut note = |wire: &[u8]| assert!(seen.insert(wire[..9].to_vec()));
         for _ in 0..5 {
@@ -628,6 +688,62 @@ mod tests {
                 from_a.iter().chain(&from_b).chain(&acks).for_each(|w| note(w));
             }
         }
+    }
+
+    #[test]
+    fn picture_returns_after_the_sender_restarts() {
+        let (mut a, mut b) = (engine_a(), engine_b());
+        let mut before = Vec::new();
+        for i in 0..40u8 {
+            before.extend(a.on_capture(&frame(16, 16, i, 20), i == 0).unwrap());
+        }
+        // The last one is still under way when the sender restarts.
+        let shown = &before[..before.len() - 1];
+        shown.iter().for_each(|w| b.on_wire(w).unwrap());
+        while b.on_render().unwrap().is_some() {}
+        for i in 100..103u8 {
+            let mut a = engine_a();
+            for (picture, key) in [(i, true), (i + 50, false)] {
+                for w in &a.on_capture(&frame(16, 16, picture, 20), key).unwrap() {
+                    b.on_wire(w).unwrap();
+                }
+                assert_eq!(b.on_render().unwrap().unwrap(), frame(16, 16, picture, 20));
+            }
+            assert!(b.lag_ms() < MAX_LAG_MS);
+            // Pictures from before the restart do not play again.
+            before.iter().for_each(|w| b.on_wire(w).unwrap());
+            assert!(b.on_render().unwrap().is_none());
+        }
+        assert!(!b.take_keyframe_request());
+    }
+
+    #[test]
+    fn picture_returns_after_many_quick_restarts() {
+        let mut b = engine_b();
+        for restarts in 0..4u8 {
+            for _ in 0..8 {
+                engine_a();
+            }
+            let mut a = engine_a();
+            for i in 0..200u8 {
+                for w in &a.on_capture(&frame(16, 16, i, 20), i == 0).unwrap() {
+                    b.on_wire(w).unwrap();
+                }
+                assert_eq!(b.on_render().unwrap().unwrap(), frame(16, 16, i, 20), "{restarts}");
+            }
+        }
+    }
+
+    #[test]
+    fn sessions_of_a_call_share_their_offsets() {
+        let offsets = |call_id| {
+            let e = VideoEngine::with_params(&key(), true, call_id, 1024, 8, 16);
+            (e.frame_offset, e.capture_offset)
+        };
+        let (one, other) = (offsets("one"), offsets("other"));
+        assert_eq!(one, offsets("one"));
+        assert!(one.0 != other.0 && one.1 != other.1 && one.0 != one.1);
+        assert!([one.0, one.1, other.0, other.1].iter().all(|&o| o < 1 << 31));
     }
 
     #[test]
@@ -819,8 +935,8 @@ mod tests {
         let mut a = engine_a();
         let mut b = engine_b();
         let send = |a: &mut Rig, b: &mut Rig, captured: u32| {
-            let coded = a.encoder.encode(&frame(16, 16, 1, 20), true).unwrap();
-            for w in &a.engine.seal_frame(&coded[0], captured).unwrap() {
+            let coded = a.encoder.encode(&frame(16, 16, 1, 20), true, captured).unwrap();
+            for w in &a.engine.seal_frame(&coded[0].1, captured).unwrap() {
                 b.on_wire(w).unwrap();
             }
         };
@@ -890,14 +1006,15 @@ mod tests {
                 &mut self,
                 frame: &RawVideoFrame,
                 force: bool,
-            ) -> Result<Vec<EncodedVideoFrame>, String> {
+                captured: u32,
+            ) -> Result<Vec<(u32, EncodedVideoFrame)>, String> {
                 let keyframe = force || !self.sent_keyframe;
                 self.sent_keyframe = true;
                 let mut data = Vec::new();
                 data.extend_from_slice(&frame.width.to_le_bytes());
                 data.extend_from_slice(&frame.height.to_le_bytes());
                 data.extend_from_slice(&frame.data);
-                Ok(vec![EncodedVideoFrame { keyframe, data }])
+                Ok(vec![(captured, EncodedVideoFrame { keyframe, data })])
             }
         }
         impl VideoDecoder for DeltaCodec {

@@ -16,7 +16,7 @@ use openh264::formats::YUVSource;
 /// Default target bitrate / frame rate for a realtime call. Congestion control will
 /// drive these adaptively later (see docs); fixed for the first working version.
 pub const DEFAULT_BITRATE_BPS: u32 = 1_200_000;
-const DEFAULT_FPS: f32 = 30.0;
+const DEFAULT_FPS: u32 = 30;
 /// Periodic intra (key) frame interval. The receiver's keyframe-aware jitter buffer
 /// recovers from packet loss by jumping to the next keyframe, so a steady keyframe
 /// cadence bounds recovery time without needing an explicit peer key-request path.
@@ -108,22 +108,18 @@ pub struct H264Encoder {
 
 impl H264Encoder {
     pub fn new() -> Result<Self, String> {
-        Self::with_bitrate_bps(DEFAULT_BITRATE_BPS)
+        Self::with_rate(DEFAULT_BITRATE_BPS, DEFAULT_FPS)
     }
 
-    pub fn with_bitrate_bps(bps: u32) -> Result<Self, String> {
+    /// The encoder shares the bitrate out over `fps` pictures a second.
+    fn with_rate(bps: u32, fps: u32) -> Result<Self, String> {
         let config = EncoderConfig::new()
             .bitrate(BitRate::from_bps(bps.max(100_000)))
-            .max_frame_rate(FrameRate::from_hz(DEFAULT_FPS))
+            .max_frame_rate(FrameRate::from_hz(fps.max(1) as f32))
             .intra_frame_period(IntraFramePeriod::from_num_frames(INTRA_PERIOD_FRAMES));
         let enc = Encoder::with_api_config(OpenH264API::from_source(), config)
             .map_err(|e| format!("openh264 encoder init: {e}"))?;
         Ok(Self { enc })
-    }
-
-    pub fn set_bitrate_bps(&mut self, bps: u32) -> Result<(), String> {
-        *self = Self::with_bitrate_bps(bps)?;
-        Ok(())
     }
 }
 
@@ -132,7 +128,8 @@ impl VideoEncoder for H264Encoder {
         &mut self,
         frame: &RawVideoFrame,
         force_keyframe: bool,
-    ) -> Result<Vec<EncodedVideoFrame>, String> {
+        captured: u32,
+    ) -> Result<Vec<(u32, EncodedVideoFrame)>, String> {
         let w = frame.width as usize;
         let h = frame.height as usize;
         if w == 0 || h == 0 || w % 2 != 0 || h % 2 != 0 {
@@ -163,11 +160,12 @@ impl VideoEncoder for H264Encoder {
             return Ok(Vec::new());
         }
         let keyframe = force_keyframe || annexb_has_keyframe(&data);
-        Ok(vec![EncodedVideoFrame { keyframe, data }])
+        Ok(vec![(captured, EncodedVideoFrame { keyframe, data })])
     }
 
-    fn set_bitrate_bps(&mut self, bps: u32) -> Result<(), String> {
-        H264Encoder::set_bitrate_bps(self, bps)
+    fn set_rate(&mut self, bps: u32, fps: u32) -> Result<(), String> {
+        *self = Self::with_rate(bps, fps)?;
+        Ok(())
     }
 }
 
@@ -250,8 +248,8 @@ mod tests {
         let (w, h) = (64, 48);
 
         let first = enc
-            .encode(&gradient_i420(w, h, 0), false)
-            .expect("encode 1").remove(0);
+            .encode(&gradient_i420(w, h, 0), false, 0)
+            .expect("encode 1").remove(0).1;
         assert!(
             first.keyframe,
             "first H.264 frame must be a keyframe (SPS/PPS/IDR)"
@@ -263,8 +261,8 @@ mod tests {
         if got.is_none() {
             // Feed one more frame; some decoders need a follow-up NAL to emit.
             let second = enc
-                .encode(&gradient_i420(w, h, 10), false)
-                .expect("encode 2").remove(0);
+                .encode(&gradient_i420(w, h, 10), false, 33)
+                .expect("encode 2").remove(0).1;
             got = dec.decode(&second).expect("decode 2");
         }
         let frame = got.expect("a decoded frame");
@@ -277,7 +275,7 @@ mod tests {
         let mut enc = H264Encoder::new().expect("encoder");
         let (w, h) = (128, 96);
         let raw = i420_len(w, h);
-        let f = enc.encode(&gradient_i420(w, h, 0), true).expect("encode").remove(0);
+        let f = enc.encode(&gradient_i420(w, h, 0), true, 0).expect("encode").remove(0).1;
         assert!(
             f.data.len() < raw,
             "encoded frame should be smaller than raw I420"
@@ -292,6 +290,6 @@ mod tests {
             height: 48,
             data: vec![0u8; 10],
         };
-        assert!(enc.encode(&bad, false).is_err());
+        assert!(enc.encode(&bad, false, 0).is_err());
     }
 }

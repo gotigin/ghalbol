@@ -97,6 +97,7 @@ hide	नुकाउ
 unlock_with_biometrics	बायोमेट्रिक सँ खोलू
 forgot_password	पासवर्ड बिसरि गेलहुँ?
 delete_identity	एहि डिवाइससँ पहिचान मेटाउ
+delete_identity_warning	एहिसँ अहाँक पहिचान एहि डिवाइससँ मेटा जाएत। निजी कुंजी आ ओकर एल्गोरिदम बिना अहाँक संदेश आ संपर्क फेर कहियो नहि खुजत। पहिने कुंजी आ एल्गोरिदम सहेजि लिअ।
 import_keystore_backup	कीस्टोर बैकअप आयात करू
 import_backup_body	पूरा कीस्टोर JSON चिपकाउ (ghalbol-keystore.json नामसँ सहेजल फाइल)। ओएह ऐप पासवर्ड उपयोग करू जे अहाँ खोलबाक स्क्रीनपर लिखैत छी।
 import	आयात करू
@@ -386,6 +387,8 @@ msg_call_video	वीडियो कॉल
 msg_call_missed_voice	छूटल वॉइस कॉल
 msg_call_missed_video	छूटल वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
+msg_call_no_answer	{kind} · कोनो उत्तर नहि
+msg_call_declined	{kind} · अस्वीकार कएल गेल
 msg_call_duration	{kind} · {time}
 hide_address	हमर पता नुकाउ
 hide_address_warning	एहिसँ सोझ (p2p) कॉल बन्न भऽ जाइत अछि। कॉल हमर सर्वर भऽ कऽ जाइत अछि, तेँ धीमा भऽ सकैत अछि। ओ एन्क्रिप्टेड रहैत अछि।

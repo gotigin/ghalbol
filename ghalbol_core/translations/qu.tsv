@@ -97,6 +97,7 @@ hide	Pakay
 unlock_with_biometrics	Biometríawan kichay
 forgot_password	Pakasqa simita qunqarqankichu?
 delete_identity	Kay antachapi runa kayta pichay
+delete_identity_warning	Kayqa runa kayniykita kay antachamanta pichanqa. Pakasqa kichanayki, algoritmonpas mana kaptinqa, willayniykikuna kontaktoykikunapas manaña hayk'appas kichakunqachu. Ñawpaqta kichanata algoritmotapas waqaychay.
 import_keystore_backup	Kichana waqaychanapa waqaychasqanta apamuy
 import_backup_body	Kichana waqaychanapa lliw JSON nisqanta k'askachiy (ghalbol-keystore.json sutiwan waqaychasqa archivo). Kichana pantallapi qillqasqayki kikin app pakasqa simita llamk'achiy.
 import	Apamuy
@@ -386,6 +387,8 @@ msg_call_video	Video waqyay
 msg_call_missed_voice	Chinkachisqa kunka waqyay
 msg_call_missed_video	Chinkachisqa video waqyay
 msg_call_cancelled	{kind} · saqisqa
+msg_call_no_answer	{kind} · mana kutichisqa
+msg_call_declined	{kind} · mana chaskisqa
 msg_call_duration	{kind} · {time}
 hide_address	Direccionniyta pakay
 hide_address_warning	Kayqa chiqan (p2p) waqyaykunata wañuchin. Waqyaykunaqa servidorniykuta pasan, chayrayku aswan allilla kanman. Pakasqa kachkanku.

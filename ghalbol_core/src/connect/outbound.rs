@@ -444,22 +444,33 @@ async fn process_one(
             }
         }
         OutboundCmd::CallVideoSetCameraEnabled { call_id, enabled } => {
-            session.call_video_set_camera_off(&call_id, !enabled);
-            crate::p2p::call_active::set_camera_on(&call_id, enabled);
-            if let Some(pk) = crate::p2p::call_active::snapshot().map(|s| s.peer_public_key_hex) {
-                if enabled {
-                    let _ = crate::p2p_runtime::p2p_call_signal(&serde_json::json!({
-                        "recipient_public_key_hex": pk,
-                        "call_id": call_id,
-                        "signal": "video_on",
-                        "payload": {
-                            "w": crate::call_video::CAP_WIDTH,
-                            "h": crate::call_video::CAP_HEIGHT,
-                            "fps": 30,
-                            "codec": "h264",
-                        },
-                    }));
-                } else {
+            let peer_pk = crate::p2p::call_active::peer_of(&call_id);
+            if enabled {
+                // The video session is gone when both cameras were off, so this may have to
+                // open a new one, but never for a call that has ended meanwhile. The start also
+                // sends `video_on`.
+                let Some(pk) = peer_pk else {
+                    return;
+                };
+                if let Err(e) = start_call_video_for_peer(
+                    Arc::clone(&session),
+                    writers,
+                    call_id.clone(),
+                    pk,
+                    true,
+                    events_tx.clone(),
+                )
+                .await
+                {
+                    native_log::warn(
+                        "call_video",
+                        format!("camera on failed call_id={call_id}: {e}"),
+                    );
+                }
+            } else {
+                session.call_video_set_camera_off(&call_id, true);
+                crate::p2p::call_active::set_camera_on(&call_id, false);
+                if let Some(pk) = peer_pk {
                     let _ = crate::p2p_runtime::p2p_call_signal(&serde_json::json!({
                         "recipient_public_key_hex": pk,
                         "call_id": call_id,
@@ -608,5 +619,38 @@ async fn dial_published_addrs(
                 format!("coord public TCP lookup: {e}; bridge next"),
             );
         }
+    }
+}
+
+#[cfg(test)]
+mod camera_tests {
+    use super::*;
+
+    const PK: &str = "03b5b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+
+    #[tokio::test]
+    async fn camera_on_for_an_ended_call_opens_nothing() {
+        let _lock = crate::call_state::lock_call_state_tests();
+        let (_ks, identity) = crate::create_keystore_v1("pw", None).unwrap();
+        let session = Arc::new(SessionState::new(identity.clone(), &[], None).unwrap());
+        session.register_dm_peer_key(PK);
+        assert!(session.resolve_send_peer(PK).is_some());
+        let worker = Arc::new(ConnectWorkerState {
+            registry: Arc::new(PeerSessionRegistry::new(identity.identity_wire())),
+            session: Arc::clone(&session),
+            identity,
+            events_tx: std::sync::mpsc::channel().0,
+        });
+        crate::p2p::call_active::on_voice_start("next-call", PK);
+
+        let camera_on = OutboundCmd::CallVideoSetCameraEnabled {
+            call_id: "ended-call".into(),
+            enabled: true,
+        };
+        process_one(worker, &None, camera_on).await;
+
+        let active = crate::p2p::call_active::take_if_call("next-call");
+        assert!(!session.call_video_active("ended-call"));
+        assert!(active.is_some_and(|c| !c.camera_on), "the next call keeps its camera off");
     }
 }

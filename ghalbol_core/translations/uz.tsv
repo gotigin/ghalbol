@@ -97,6 +97,7 @@ hide	Yashirish
 unlock_with_biometrics	Biometriya bilan ochish
 forgot_password	Parolni unutdingizmi?
 delete_identity	Bu qurilmadagi identifikatorni oʻchirish
+delete_identity_warning	Bu identifikatoringizni ushbu qurilmadan oʻchiradi. Shaxsiy kalit va uning algoritmisiz xabarlaringiz va kontaktlaringizni boshqa hech qachon ochib boʻlmaydi. Avval kalit va algoritmni saqlab oling.
 import_keystore_backup	Kalitlar ombori zaxira nusxasini import qilish
 import_backup_body	Kalitlar omborining JSON matnini toʻliq qoʻying (ghalbol-keystore.json sifatida saqlangan fayl). Qulfni ochish ekranida kiritadigan ilova parolidan foydalaning.
 import	Import qilish
@@ -386,6 +387,8 @@ msg_call_video	Video qoʻngʻiroq
 msg_call_missed_voice	Javobsiz ovozli qoʻngʻiroq
 msg_call_missed_video	Javobsiz video qoʻngʻiroq
 msg_call_cancelled	{kind} · bekor qilindi
+msg_call_no_answer	{kind} · javob yoʻq
+msg_call_declined	{kind} · rad etildi
 msg_call_duration	{kind} · {time}
 hide_address	Manzilimni yashirish
 hide_address_warning	Bu to‘g‘ridan-to‘g‘ri (p2p) qo‘ng‘iroqlarni o‘chiradi. Qo‘ng‘iroqlar serverimiz orqali o‘tadi, shuning uchun sekinroq bo‘lishi mumkin. Ular shifrlangan holda qoladi.

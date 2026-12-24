@@ -91,6 +91,7 @@ hide	Piilota
 unlock_with_biometrics	Avaa biometriikalla
 forgot_password	Unohditko salasanan?
 delete_identity	Poista identiteetti tältä laitteelta
+delete_identity_warning	Tämä poistaa identiteettisi tältä laitteelta. Ilman yksityistä avaintasi ja sen algoritmia viestejäsi ja yhteystietojasi ei voi enää koskaan avata. Tallenna ensin avain ja algoritmi.
 import_keystore_backup	Tuo avainsäilön varmuuskopio
 import_backup_body	Liitä koko avainsäilön JSON (tiedosto, joka tallennettiin nimellä ghalbol-keystore.json). Käytä samaa sovelluksen salasanaa kuin lukitusnäytöllä.
 import	Tuo
@@ -366,6 +367,8 @@ msg_call_video	Videopuhelu
 msg_call_missed_voice	Vastaamaton äänipuhelu
 msg_call_missed_video	Vastaamaton videopuhelu
 msg_call_cancelled	{kind} · peruttu
+msg_call_no_answer	{kind} · ei vastausta
+msg_call_declined	{kind} · hylätty
 msg_call_duration	{kind} · {time}
 hide_address	Piilota osoitteeni
 hide_address_warning	Tämä poistaa suorat (p2p) puhelut käytöstä. Puhelut kulkevat palvelimemme kautta, joten ne voivat olla hitaampia. Ne pysyvät salattuina.

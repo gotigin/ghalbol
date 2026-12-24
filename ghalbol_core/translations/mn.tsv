@@ -91,6 +91,7 @@ hide	Нуух
 unlock_with_biometrics	Биометрээр тайлах
 forgot_password	Нууц үгээ мартсан уу?
 delete_identity	Энэ төхөөрөмж дээрх таних тэмдгийг устгах
+delete_identity_warning	Энэ нь таны таних тэмдгийг энэ төхөөрөмжөөс устгана. Хувийн түлхүүр болон түүний алгоритмгүйгээр таны мессеж, харилцагчдыг дахин хэзээ ч нээх боломжгүй. Эхлээд түлхүүр болон алгоритмаа хадгална уу.
 import_keystore_backup	Түлхүүрийн сангийн нөөц импортлох
 import_backup_body	Түлхүүрийн сангийн бүтэн JSON-г буулгана уу (ghalbol-keystore.json нэрээр хадгалсан файл). Түгжээ тайлах дэлгэц дээр оруулдаг аппын нууц үгээ ашиглана уу.
 import	Импортлох
@@ -366,6 +367,8 @@ msg_call_video	Видео дуудлага
 msg_call_missed_voice	Аваагүй дуут дуудлага
 msg_call_missed_video	Аваагүй видео дуудлага
 msg_call_cancelled	{kind} · цуцлагдсан
+msg_call_no_answer	{kind} · хариу өгөөгүй
+msg_call_declined	{kind} · татгалзсан
 msg_call_duration	{kind} · {time}
 hide_address	Миний хаягийг нуух
 hide_address_warning	Энэ нь шууд (p2p) дуудлагыг унтраана. Дуудлага манай серверээр дамждаг тул удаан байж магадгүй. Шифрлэгдсэн хэвээр байна.

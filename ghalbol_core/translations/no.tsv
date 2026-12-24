@@ -97,6 +97,7 @@ hide	Skjul
 unlock_with_biometrics	Lås opp med biometri
 forgot_password	Glemt passordet?
 delete_identity	Slett identiteten på denne enheten
+delete_identity_warning	Dette sletter identiteten din fra denne enheten. Uten den private nøkkelen og algoritmen kan meldingene og kontaktene dine aldri åpnes igjen. Lagre nøkkelen og algoritmen først.
 import_keystore_backup	Importer sikkerhetskopi av nøkkellager
 import_backup_body	Lim inn hele JSON-innholdet i nøkkellageret (filen lagret som ghalbol-keystore.json). Bruk det samme app-passordet som du skriver inn på opplåsingsskjermen.
 import	Importer
@@ -386,6 +387,8 @@ msg_call_video	Videoanrop
 msg_call_missed_voice	Tapt taleanrop
 msg_call_missed_video	Tapt videoanrop
 msg_call_cancelled	{kind} · avbrutt
+msg_call_no_answer	{kind} · ikke svar
+msg_call_declined	{kind} · avvist
 msg_call_duration	{kind} · {time}
 hide_address	Skjul adressen min
 hide_address_warning	Dette slår av direkte (p2p) samtaler. Samtaler går gjennom serveren vår og kan derfor være tregere. De forblir kryptert.

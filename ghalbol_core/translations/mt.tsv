@@ -97,6 +97,7 @@ hide	Aħbi
 unlock_with_biometrics	Iftaħ bil-bijometrika
 forgot_password	Insejt il-password?
 delete_identity	Ħassar l-identità minn dan l-apparat
+delete_identity_warning	Dan iħassar l-identità tiegħek minn dan l-apparat. Mingħajr iċ-ċavetta privata u l-algoritmu tagħha, il-messaġġi u l-kuntatti tiegħek qatt ma jkunu jistgħu jerġgħu jinfetħu. L-ewwel issejvja ċ-ċavetta u l-algoritmu.
 import_keystore_backup	Importa l-backup taċ-ċwievet
 import_backup_body	Waħħal il-JSON kollu tal-maħżen taċ-ċwievet (il-fajl salvat bħala ghalbol-keystore.json). Uża l-istess password tal-app li tdaħħal fl-iskrin tal-ftuħ.
 import	Importa
@@ -386,6 +387,8 @@ msg_call_video	Sejħa bil-vidjo
 msg_call_missed_voice	Sejħa bil-vuċi mitlufa
 msg_call_missed_video	Sejħa bil-vidjo mitlufa
 msg_call_cancelled	{kind} · ikkanċellata
+msg_call_no_answer	{kind} · l-ebda risposta
+msg_call_declined	{kind} · irrifjutata
 msg_call_duration	{kind} · {time}
 hide_address	Aħbi l-indirizz tiegħi
 hide_address_warning	Dan jitfi t-telefonati diretti (p2p). It-telefonati jgħaddu mis-server tagħna, għalhekk jistgħu jkunu aktar bil-mod. Jibqgħu kriptati.

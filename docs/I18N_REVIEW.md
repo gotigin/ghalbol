@@ -20,7 +20,7 @@ Arabic and Urdu). This depends on the patched Makepad copy on the build machine:
 repo's apply scripts because they need the rest of that series; on a clean Makepad checkout the
 mark is ignored and these languages lay out left to right (still readable). The crash fix for RTL
 text in fields, `patches/makepad/rtl_cluster_order_layouter.rs.patch`, is in this repo and applies
-to a clean checkout.
+to a clean checkout; the Android, web and desktop scripts all apply it.
 The Android first-launch "Compiling shaders" screen is Makepad's and stays English.
 
 **Status (2026-12-20):**
@@ -31,8 +31,13 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   Still open there: kha "Badien" for Back (needs a Khasi speaker), yo tone marks (full rewrite).
 - 2026-12-24: new texts `hide_address`, `hide_address_warning` and `msg_password_advice` written by Claude in all packs, not yet read by a
   native speaker.
+- 2026-12-24: new text `delete_identity_warning` written by Claude in all packs, not yet read by a
+  native speaker.
 - 2026-12-24: new word `call_direct` ("Direct": the call goes straight between the two devices) added
   to every pack by Claude. Not reviewed. `lep`, `grt` and `lus` still say "Direct".
+- 2026-12-24: `msg_call_no_answer` and `msg_call_declined` (a call in the chat list that nobody
+  answered, or that was declined) added to every pack by Claude. Not reviewed. Least sure: `lep`,
+  `trp`, `brx`, `grt`, `sat`, `gn`, `kha`, `tcy`, `mni`, `dv`, `ks`.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

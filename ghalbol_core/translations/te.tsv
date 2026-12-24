@@ -91,6 +91,7 @@ hide	దాచు
 unlock_with_biometrics	బయోమెట్రిక్స్‌తో అన్‌లాక్
 forgot_password	పాస్‌వర్డ్ మర్చిపోయారా?
 delete_identity	ఈ పరికరంలో గుర్తింపు తొలగించు
+delete_identity_warning	ఇది ఈ పరికరం నుండి మీ గుర్తింపును తొలగిస్తుంది. మీ ప్రైవేట్ కీ, దాని అల్గారిథమ్ లేకుండా మీ సందేశాలు, కాంటాక్ట్‌లు మళ్లీ ఎప్పటికీ తెరవబడవు. ముందుగా కీని, అల్గారిథమ్‌ను భద్రపరచుకోండి.
 import_keystore_backup	కీస్టోర్ బ్యాకప్ దిగుమతి
 import_backup_body	పూర్తి కీస్టోర్ JSON ను పేస్ట్ చేయండి (ghalbol-keystore.json గా సేవ్ అయిన ఫైల్). అన్‌లాక్ స్క్రీన్‌లో ఇచ్చే అదే యాప్ పాస్‌వర్డ్ వాడండి.
 import	దిగుమతి
@@ -366,6 +367,8 @@ msg_call_video	వీడియో కాల్
 msg_call_missed_voice	మిస్డ్ వాయిస్ కాల్
 msg_call_missed_video	మిస్డ్ వీడియో కాల్
 msg_call_cancelled	{kind} · రద్దయింది
+msg_call_no_answer	{kind} · సమాధానం లేదు
+msg_call_declined	{kind} · తిరస్కరించబడింది
 msg_call_duration	{kind} · {time}
 hide_address	నా చిరునామాను దాచు
 hide_address_warning	ఇది నేరుగా వెళ్లే (p2p) కాల్స్‌ను ఆపివేస్తుంది. కాల్స్ మా సర్వర్ ద్వారా వెళ్తాయి, కాబట్టి నెమ్మదిగా ఉండవచ్చు. అవి ఎన్‌క్రిప్ట్ అయ్యే ఉంటాయి.

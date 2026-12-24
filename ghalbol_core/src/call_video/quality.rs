@@ -2,7 +2,7 @@
 //!
 //! This layer scales encode resolution and H.264 bitrate from transport pressure.
 
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use super::{RawVideoFrame, i420_downscale_max_edge};
 
@@ -17,7 +17,7 @@ pub struct Tier {
     pub fps: u32,
 }
 
-const TIERS: [Tier; 6] = [
+const TIERS: [Tier; 7] = [
     Tier {
         max_edge: 1280,
         bitrate_bps: 2_500_000,
@@ -48,10 +48,17 @@ const TIERS: [Tier; 6] = [
         bitrate_bps: 150_000,
         fps: 10,
     },
+    Tier {
+        max_edge: 320,
+        bitrate_bps: 100_000,
+        fps: 10,
+    },
 ];
 /// Where a call starts: a picture at once on most paths, HD a few seconds later.
 const START_TIER: usize = 2;
 
+/// Part of what a full path delivers that the next step may use: the queue has to drain too.
+const USABLE_PERCENT: u64 = 80;
 /// Queue that means the path cannot carry the current step.
 const QUEUE_CONGESTED: Duration = Duration::from_millis(200);
 /// Ticks (~100 ms) of a clear path before trying a better picture, doubled up to the maximum
@@ -60,6 +67,9 @@ const STEP_UP_TICKS: u16 = 20;
 const STEP_UP_TICKS_MAX: u16 = 600;
 /// Clear ticks after which a better picture has proven itself.
 const PROVEN_TICKS: u16 = 50;
+/// Ticks without any acknowledgement after which the peer is taken for an older version that
+/// sends none. Until then nothing is known about the path.
+const UNKNOWN_TICKS: u16 = 30;
 /// Ticks after a step down before the next: what was sent earlier has to drain first.
 const SETTLE_TICKS: u16 = 15;
 /// Ticks a device is behind before the picture gets smaller. One pause does not count.
@@ -84,6 +94,8 @@ pub struct AdaptiveQuality {
     /// The last change was a step up that has not proven itself yet.
     probing: bool,
     settle_ticks: u16,
+    /// Best step that has proven itself on this path.
+    proven_tier: Option<usize>,
     /// Best step both devices keep up with (measured, never assumed from the model), and how
     /// long until a better one is tested again.
     device_tier: usize,
@@ -95,8 +107,10 @@ pub struct AdaptiveQuality {
     last_logged_tier: usize,
     /// Peer-advertised cap from `video_on` (0 = uncapped beyond local tiers).
     peer_max_edge: u32,
-    /// Capture frames seen since last encode (for fps ladder skip).
-    frames_seen: u32,
+    /// When the next capture should be encoded.
+    encode_due: Option<Instant>,
+    /// What the path has delivered lately, in bits per second.
+    delivered_bps: Option<u32>,
 }
 
 impl AdaptiveQuality {
@@ -110,6 +124,7 @@ impl AdaptiveQuality {
             step_up_after: STEP_UP_TICKS,
             probing: false,
             settle_ticks: 0,
+            proven_tier: None,
             device_tier: 0,
             device_retry: 0,
             device_retry_after: DEVICE_RETRY_TICKS,
@@ -117,18 +132,22 @@ impl AdaptiveQuality {
             ticks: 0,
             last_logged_tier: START_TIER,
             peer_max_edge: 0,
-            frames_seen: 0,
+            encode_due: None,
+            delivered_bps: None,
         }
     }
 
-    /// Returns true when this capture frame should be encoded at the current fps tier.
-    /// Assumes capture ≈ 30 fps; skips so effective encode rate ≈ `tier.fps`.
-    pub fn should_encode_frame(&mut self) -> bool {
-        self.frames_seen = self.frames_seen.wrapping_add(1);
-        let fps = self.tier().fps.max(1);
-        // Keep every Nth frame: 30/fps rounded.
-        let keep_every = (30u32 / fps).max(1);
-        self.frames_seen % keep_every == 0
+    /// Returns true when this capture should be encoded at the current step's pictures per
+    /// second, whatever the camera's own rate is (it falls in the dark).
+    pub fn should_encode_frame(&mut self, now: Instant) -> bool {
+        let every = Duration::from_secs(1) / self.tier().fps.max(1);
+        // Captures do not come evenly: take the one nearest to its turn.
+        let due = self.encode_due.unwrap_or(now);
+        if now + every / 4 < due {
+            return false;
+        }
+        self.encode_due = Some(due.max(now.checked_sub(every).unwrap_or(now)) + every);
+        true
     }
 
     pub fn set_peer_max_edge(&mut self, max_edge: u32) {
@@ -168,12 +187,14 @@ impl AdaptiveQuality {
         }
     }
 
-    /// Call once per tick with the time frames spend queued on the way to the peer.
-    pub fn note_queue(&mut self, delay: Duration) {
+    /// Call once per tick with the time frames spend queued on the way to the peer, and with what
+    /// the path delivered lately.
+    pub fn note_queue(&mut self, delay: Duration, delivered_bps: Option<u32>) {
+        self.delivered_bps = delivered_bps;
         if delay >= QUEUE_CONGESTED {
             self.queue_ticks = self.queue_ticks.saturating_add(1);
             self.path_clear_ticks = 0;
-        } else {
+        } else if delivered_bps.is_some() || self.ticks >= UNKNOWN_TICKS {
             self.queue_ticks = 0;
             self.path_clear_ticks = self.path_clear_ticks.saturating_add(1);
         }
@@ -193,8 +214,23 @@ impl AdaptiveQuality {
         }
     }
 
-    /// Periodic tick (~100 ms). Returns new bitrate when the tier changes.
-    pub fn tick(&mut self) -> Option<u32> {
+    /// The step for a full path: at once what it can carry. One step at a time would fill the
+    /// queue further on the way down.
+    fn step_down(&self) -> usize {
+        let usable = |t: &Tier| {
+            self.delivered_bps.is_none_or(|bps| {
+                u64::from(t.bitrate_bps) * 100 <= u64::from(bps) * USABLE_PERCENT
+            })
+        };
+        let next = self.tier_idx + 1;
+        if self.probing && self.proven_tier == Some(next) {
+            return next;
+        }
+        TIERS[next..].iter().position(usable).map_or(TIERS.len() - 1, |i| next + i)
+    }
+
+    /// Periodic tick (~100 ms). Returns the new step when it changes.
+    pub fn tick(&mut self) -> Option<Tier> {
         if self.device_behind >= DEVICE_BEHIND_TICKS && self.tier_idx + 1 < TIERS.len() {
             self.device_behind = 0;
             self.tier_idx += 1;
@@ -208,11 +244,13 @@ impl AdaptiveQuality {
         let congested =
             (self.congested_ticks >= 8 || self.queue_ticks >= 5) && self.settle_ticks == 0;
         if congested && self.tier_idx + 1 < TIERS.len() {
-            self.tier_idx += 1;
+            self.tier_idx = self.step_down();
             self.settle_ticks = SETTLE_TICKS;
             self.queue_ticks = 0;
             self.path_clear_ticks = 0;
-            if self.probing {
+            if !self.probing {
+                self.proven_tier = None;
+            } else {
                 self.step_up_after = (self.step_up_after * 2).min(STEP_UP_TICKS_MAX);
             }
             self.probing = false;
@@ -220,14 +258,21 @@ impl AdaptiveQuality {
             self.clear_ticks = 0;
             return Some(self.log_tier_change());
         }
-        if self.probing && self.path_clear_ticks >= PROVEN_TICKS {
+        if self.path_clear_ticks >= PROVEN_TICKS {
             self.probing = false;
+            self.proven_tier = Some(self.tier_idx);
         }
         if self.clear_ticks >= STEP_UP_CAPTURES
             && self.path_clear_ticks >= self.step_up_after
             && self.tier_idx > self.device_tier
         {
+            // Quality is seen to be good only for this long: that is proof enough to come back.
+            if self.path_clear_ticks >= STEP_UP_TICKS && !self.probing {
+                self.proven_tier = Some(self.tier_idx);
+            }
             self.tier_idx -= 1;
+            // The larger picture starts with a keyframe, which has to drain first.
+            self.settle_ticks = SETTLE_TICKS;
             self.path_clear_ticks = 0;
             self.probing = true;
             self.congested_ticks = 0;
@@ -237,7 +282,7 @@ impl AdaptiveQuality {
         None
     }
 
-    fn log_tier_change(&mut self) -> u32 {
+    fn log_tier_change(&mut self) -> Tier {
         let t = self.tier();
         if self.last_logged_tier != self.tier_idx {
             self.last_logged_tier = self.tier_idx;
@@ -249,7 +294,7 @@ impl AdaptiveQuality {
                 ),
             );
         }
-        t.bitrate_bps
+        t
     }
 }
 
@@ -277,7 +322,7 @@ mod tests {
     fn run(q: &mut AdaptiveQuality, delay_ms: u64, ticks: usize) {
         for _ in 0..ticks {
             q.note_wire_send(0, 1);
-            q.note_queue(Duration::from_millis(delay_ms));
+            q.note_queue(Duration::from_millis(delay_ms), Some(10_000_000));
             let _ = q.tick();
         }
     }
@@ -294,7 +339,7 @@ mod tests {
     fn queue_steps_down_and_failed_probe_waits_longer() {
         let mut q = AdaptiveQuality::new();
         run(&mut q, 0, 40);
-        run(&mut q, 300, 5);
+        run(&mut q, 300, 15);
         assert_eq!(q.tier(), TIERS[1]);
         // Too much for the last step up: the next try takes twice as long.
         run(&mut q, 0, 39);
@@ -348,5 +393,40 @@ mod tests {
         assert_eq!(q.tier().bitrate_bps, TIERS[0].bitrate_bps / 2);
         q.set_peer_max_edge(360);
         assert_eq!(q.tier().max_edge, 360);
+    }
+
+    #[test]
+    fn full_path_goes_at_once_to_what_it_carries() {
+        let mut q = AdaptiveQuality::new();
+        run(&mut q, 0, 40);
+        let full = |q: &mut AdaptiveQuality, bps, ticks| {
+            for _ in 0..ticks {
+                q.note_wire_send(0, 1);
+                q.note_queue(Duration::from_millis(300), Some(bps));
+                let _ = q.tick();
+            }
+        };
+        full(&mut q, 400_000, SETTLE_TICKS);
+        assert_eq!(q.tier().bitrate_bps, 250_000);
+        // A stall on a path that is otherwise fast costs one step.
+        let mut q = AdaptiveQuality::new();
+        run(&mut q, 0, 40);
+        full(&mut q, 6_000_000, SETTLE_TICKS);
+        assert_eq!(q.tier(), TIERS[1]);
+        full(&mut q, 1_000, SETTLE_TICKS - 1);
+        assert_eq!(q.tier(), TIERS[1], "settling");
+    }
+
+    #[test]
+    fn picture_rate_does_not_depend_on_the_camera() {
+        for camera_fps in [15u32, 30] {
+            let mut q = AdaptiveQuality::new();
+            q.tier_idx = TIERS.len() - 1;
+            let t = Instant::now();
+            let taken = (0..camera_fps * 10)
+                .filter(|&i| q.should_encode_frame(t + Duration::from_secs(1) * i / camera_fps))
+                .count();
+            assert!((95..=105).contains(&taken), "{taken} of 100 at {camera_fps}");
+        }
     }
 }
