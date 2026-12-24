@@ -69,6 +69,9 @@ app_main!(
 );
 
 
+/// Room above the keyboard, in layout points, from which a chat keeps its call buttons.
+const MIN_HEIGHT_FOR_CHAT_ACTIONS: f64 = 320.0;
+
 #[derive(Script, ScriptHook)]
 pub struct App {
     #[live]
@@ -157,6 +160,8 @@ pub struct App {
     /// The soft keyboard is on the screen: Back closes it first.
     #[rust]
     keyboard_up: bool,
+    #[rust]
+    window_height: f64,
     #[rust]
     ui_locked: bool,
     #[rust]
@@ -401,12 +406,16 @@ impl App {
             }
             Event::WindowGeomChange(change) => {
                 self.apply_shell_widths(cx, change.new_geom.inner_size.x);
+                self.window_height = change.new_geom.inner_size.y;
             }
             // After IME reflow shrinks chat_log, pin to the latest messages so
             // they stay above the keyboard — never left scrolled under it.
-            Event::VirtualKeyboard(VirtualKeyboardEvent::DidShow { .. })
-            | Event::VirtualKeyboard(VirtualKeyboardEvent::WillShow { .. }) => {
+            Event::VirtualKeyboard(VirtualKeyboardEvent::DidShow { height, .. })
+            | Event::VirtualKeyboard(VirtualKeyboardEvent::WillShow { height, .. }) => {
                 self.keyboard_up = true;
+                // In landscape the bars would push the message box under the keyboard.
+                let roomy = self.window_height - height >= MIN_HEIGHT_FOR_CHAT_ACTIONS;
+                self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, roomy);
                 if !self.open_peer.is_empty() {
                     self.pin_chat_bottom(cx);
                 }
@@ -419,6 +428,7 @@ impl App {
             // hides the soft keyboard on its own while typing continues.
             Event::VirtualKeyboard(VirtualKeyboardEvent::DidHide { .. }) => {
                 self.keyboard_up = false;
+                self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, true);
                 if !cx.keyboard.has_physical_keyboard() {
                     self.release_composer_key_focus(cx);
                 }
