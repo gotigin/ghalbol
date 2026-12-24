@@ -82,8 +82,52 @@ fn android_log_line(level: &str, tag: &str, message: &str) {
     }
 }
 
+/// Identity keys are enough to look someone up, so a log line only names the first characters.
+fn shorten_keys(message: &str) -> String {
+    const KEEP: usize = 8;
+    const MIN_KEY_DIGITS: usize = 40;
+    map_runs(message, |c| c.is_ascii_hexdigit(), |run| {
+        (run.len() >= MIN_KEY_DIGITS).then(|| format!("{}…", &run[..KEEP]))
+    })
+}
+
+/// The in-app log is made to be shared, so it does not say from where anyone connects.
+fn hide_addresses(message: &str) -> String {
+    use std::net::{IpAddr, SocketAddr};
+    let part = |c: char| c.is_ascii_hexdigit() || c == '.' || c == ':';
+    map_runs(message, part, |run| {
+        let token = run.trim_end_matches(['.', ':']);
+        let ip = token
+            .parse::<IpAddr>()
+            .or_else(|_| token.parse::<SocketAddr>().map(|a| a.ip()))
+            .ok()?;
+        let own = ip.is_loopback() || ip.is_unspecified();
+        (!own).then(|| format!("<address>{}", &run[token.len()..]))
+    })
+}
+
+/// Replace every longest run of matching ASCII characters for which `with` gives something.
+fn map_runs(
+    text: &str,
+    matches: impl Fn(char) -> bool,
+    with: impl Fn(&str) -> Option<String>,
+) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(start) = rest.find(&matches) {
+        out.push_str(&rest[..start]);
+        rest = &rest[start..];
+        let end = rest.find(|c| !matches(c)).unwrap_or(rest.len());
+        let run = &rest[..end];
+        out.push_str(with(run).as_deref().unwrap_or(run));
+        rest = &rest[end..];
+    }
+    out.push_str(rest);
+    out
+}
+
 fn emit(level: &'static str, tag: &str, message: impl Display) {
-    let msg = message.to_string();
+    let msg = shorten_keys(&message.to_string());
     stderr_line(level, tag, &msg);
     remember_line(level, tag, &msg);
 
@@ -132,7 +176,7 @@ fn remember_line(level: &str, tag: &str, message: &str) {
     if level == "debug" && !verbose_enabled() {
         return;
     }
-    let mut line = format!("[{level}] {tag}: {message}");
+    let mut line = format!("[{level}] {tag}: {}", hide_addresses(message));
     if line.chars().count() > LOG_LINE_MAX_CHARS {
         line = line.chars().take(LOG_LINE_MAX_CHARS).collect();
         line.push('…');
@@ -156,6 +200,21 @@ pub fn recent_lines() -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn log_lines_do_not_name_keys_or_addresses() {
+        let key = "02f229f167ac2337144dbeba4392a6300c8fe97fb061efdb4f81ec9f29dec76936";
+        assert_eq!(
+            shorten_keys(&format!("dial ed25519:{key} call=0123456789abcdef")),
+            "dial ed25519:02f229f1… call=0123456789abcdef"
+        );
+        assert_eq!(
+            hide_addresses("to 203.0.113.7:4433, [2001:db8::7]:4433 and 192.168.1.4."),
+            "to <address>, [<address>]:4433 and <address>."
+        );
+        let kept = "at 12:30:45 v1.2.3 on 127.0.0.1:8765, 3 éa";
+        assert_eq!(hide_addresses(kept), kept);
+    }
 
     #[test]
     fn remember_line_truncates_pathological_messages() {
