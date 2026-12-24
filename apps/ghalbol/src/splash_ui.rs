@@ -756,6 +756,8 @@ script_mod! {
                                                         else if line.read == "1"
                                                             TextBubble{
                                                                 draw_bg.color: #D6E8FF
+                                                                align.x: line.words_from
+                                                                main.align.x: line.words_from
                                                                 main.body.text: line.body
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who
@@ -770,6 +772,8 @@ script_mod! {
                                                         else if line.read == "failed"
                                                             TextBubble{
                                                                 draw_bg.color: #D6E8FF
+                                                                align.x: line.words_from
+                                                                main.align.x: line.words_from
                                                                 main.body.text: line.body
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who
@@ -784,6 +788,8 @@ script_mod! {
                                                         else
                                                             TextBubble{
                                                                 draw_bg.color: #D6E8FF
+                                                                align.x: line.words_from
+                                                                main.align.x: line.words_from
                                                                 main.body.text: line.body
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who
@@ -952,6 +958,8 @@ script_mod! {
                                                             }
                                                         else
                                                             TextBubble{
+                                                                align.x: line.words_from
+                                                                main.align.x: line.words_from
                                                                 main.body.text: line.body
                                                                 main.quote.visible: line.quote != ""
                                                                 main.quote.who.text: line.quote_who

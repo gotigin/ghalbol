@@ -11,6 +11,7 @@ mod i18n;
 mod splash_faces;
 mod splash_ui;
 mod chat_photo;
+mod bubble_foot;
 mod call_button;
 mod call_stage;
 mod chat_helpers;
@@ -286,6 +287,7 @@ impl AppMain for App {
         crate::call_stage::script_mod(vm);
         crate::call_button::script_mod(vm);
         crate::pane_divider::script_mod(vm);
+        crate::bubble_foot::script_mod(vm);
         crate::splash_faces::script_mod(vm);
         // Before the first namespace read: `GHALBOL_APP_ID` picks the data directory.
         load_env_once();
