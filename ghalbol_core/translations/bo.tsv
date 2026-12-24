@@ -256,6 +256,7 @@ msg_password_changed	གསང་གྲངས་བརྗེས་ཟིན། �
 msg_enter_current_and_new	ད་ལྟའི་གསང་གྲངས་དང་གསང་གྲངས་གསར་པ་འཇུག་རོགས།
 msg_passwords_do_not_match	གསང་གྲངས་གསར་པ་དང་གཏན་འཁེལ་གཉིས་མི་མཐུན།
 msg_choose_different_password	གསང་གྲངས་གཞན་ཞིག་འདེམས་རོགས།
+msg_password_advice	ཡིག་རྟགས་ 8 ལས་མི་ཉུང་བ་བེད་སྤྱོད་གནང་། འབྲེལ་བ་མེད་པའི་ཚིག་འགའ་ཤས་ནི་དྲན་སླ་ལ་ཚོད་དཔག་དཀའ།
 msg_still_changing_password	ད་དུང་གསང་གྲངས་བརྗེ་བཞིན་པ…
 msg_unlock_to_send	འཕྲིན་ཡིག་གཏོང་བར་ཟྭ་འབྱེད་རོགས།
 msg_unlock_app_to_send	འཕྲིན་ཡིག་གཏོང་བར་མཉེན་ཆས་ཟྭ་འབྱེད་རོགས།

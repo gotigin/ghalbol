@@ -238,6 +238,7 @@ msg_password_changed	पासवर्ड बदल गेल। नया ब�
 msg_enter_current_and_new	अभी के पासवर्ड आउ नया पासवर्ड लिखऽ।
 msg_passwords_do_not_match	नया पासवर्ड आउ पक्का कइल पासवर्ड मेल नञ खा हे।
 msg_choose_different_password	कोई दोसर पासवर्ड चुनऽ।
+msg_password_advice	कम से कम 8 अक्षर रखथिन। कुछ बेमेल शब्द इयाद रखना आसान हे आउ अंदाजा लगाना कठिन।
 msg_still_changing_password	अभियो पासवर्ड बदल रहल हे…
 msg_unlock_to_send	संदेश भेजे ला अनलॉक करऽ।
 msg_unlock_app_to_send	संदेश भेजे ला ऐप अनलॉक करऽ।

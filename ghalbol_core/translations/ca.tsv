@@ -238,6 +238,7 @@ msg_password_changed	S'ha canviat la contrasenya. Exporta una còpia de segureta
 msg_enter_current_and_new	Introdueix la contrasenya actual i una de nova.
 msg_passwords_do_not_match	La contrasenya nova i la confirmació no coincideixen.
 msg_choose_different_password	Tria una contrasenya diferent.
+msg_password_advice	Fes servir com a mínim 8 caràcters. Unes quantes paraules sense relació són fàcils de recordar i difícils d’endevinar.
 msg_still_changing_password	Encara s'està canviant la contrasenya…
 msg_unlock_to_send	Desbloqueja per enviar missatges.
 msg_unlock_app_to_send	Desbloqueja l'aplicació per enviar missatges.

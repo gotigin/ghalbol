@@ -238,6 +238,7 @@ msg_password_changed	Slaptažodis pakeistas. Eksportuokite naują atsarginę kop
 msg_enter_current_and_new	Įveskite dabartinį ir naują slaptažodį.
 msg_passwords_do_not_match	Naujas slaptažodis ir patvirtinimas nesutampa.
 msg_choose_different_password	Pasirinkite kitą slaptažodį.
+msg_password_advice	Naudokite bent 8 ženklus. Kelis nesusijusius žodžius lengva įsiminti ir sunku atspėti.
 msg_still_changing_password	Slaptažodis vis dar keičiamas…
 msg_unlock_to_send	Atrakinkite, kad galėtumėte siųsti žinutes.
 msg_unlock_app_to_send	Atrakinkite programą, kad galėtumėte siųsti žinutes.

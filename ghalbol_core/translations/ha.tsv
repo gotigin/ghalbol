@@ -256,6 +256,7 @@ msg_password_changed	An canza kalmar wucewa. Fitar da sabon madadi. Tsofaffin ma
 msg_enter_current_and_new	Shigar da kalmar wucewa ta yanzu da sabuwa.
 msg_passwords_do_not_match	Sabuwar kalmar wucewa da tabbatarwa ba su yi daidai ba.
 msg_choose_different_password	Zaɓi wata kalmar wucewa daban.
+msg_password_advice	Yi amfani da aƙalla haruffa 8. Wasu ’yan kalmomi marasa alaƙa suna da sauƙin tunawa da wuyar hasashe.
 msg_still_changing_password	Har yanzu ana canza kalmar wucewa…
 msg_unlock_to_send	Buɗe don aika saƙonni.
 msg_unlock_app_to_send	Buɗe manhajar don aika saƙonni.

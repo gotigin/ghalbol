@@ -256,6 +256,7 @@ msg_password_changed	Agbanweela okwuntughe. Bupụ ndabere ọhụrụ. Ndabere 
 msg_enter_current_and_new	Tinye okwuntughe ugbu a na okwuntughe ọhụrụ.
 msg_passwords_do_not_match	Okwuntughe ọhụrụ na nkwado ya adabaghị.
 msg_choose_different_password	Họrọ okwuntughe ọzọ.
+msg_password_advice	Jiri opekata mpe mkpụrụ edemede 8. Okwu ole na ole na-enweghị njikọ dị mfe icheta ma sie ike ịkọ.
 msg_still_changing_password	Ọ ka na-agbanwe okwuntughe…
 msg_unlock_to_send	Kpọghee ka i ziga ozi.
 msg_unlock_app_to_send	Kpọghee ngwa ahụ ka i ziga ozi.

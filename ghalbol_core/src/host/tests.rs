@@ -94,7 +94,7 @@
     fn outbound_send_marks_an_unknown_contact_known() {
         let _iso = Isolate::new();
         let ns = "test.host.trust";
-        unlock_with_options(ns, "pw", Some("secp256k1"), None).unwrap();
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
         unknown_peer(ns);
         assert!(send_text(PEER, "hello").is_err());
         let row = list_roster(ns).unwrap().into_iter().next().unwrap();
@@ -108,7 +108,7 @@
     fn send_text_rejects_oversized_body() {
         let _iso = Isolate::new();
         let ns = "test.host.bigtext";
-        unlock_with_options(ns, "pw", Some("secp256k1"), None).unwrap();
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
         unknown_peer(ns);
         let huge = "a".repeat(MAX_TEXT_DM_BYTES + 1);
         let err = send_text(PEER, &huge).unwrap_err();
@@ -120,7 +120,7 @@
     fn availability_presets_persist_and_cap_at_64() {
         let _iso = Isolate::new();
         let ns = "test.host.status";
-        unlock_with_options(ns, "pw", Some("secp256k1"), None).unwrap();
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
         set_availability_status("Busy").unwrap();
         assert_eq!(availability_status(), "Busy");
         set_availability_status("").unwrap();
@@ -134,7 +134,7 @@
     fn transcript_page_keeps_delivery_and_has_more() {
         let _iso = Isolate::new();
         let ns = "test.host.transcript";
-        unlock_with_options(ns, "pw", Some("secp256k1"), None).unwrap();
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
         for i in 0..4 {
             crate::dm_transcript_store::append_if_new(
                 ns,
@@ -253,7 +253,7 @@
         use std::fs;
         let _iso = Isolate::new();
         let ns = "test.host.openpath";
-        unlock_with_options(ns, "pw", Some("secp256k1"), None).unwrap();
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
         let cfg = crate::app_paths::storage_config_for_namespace(ns);
         let ui = crate::app_paths::ui_data_dir(&cfg).unwrap();
         fs::create_dir_all(ui.join("attach")).unwrap();
@@ -269,10 +269,31 @@
     }
 
     #[test]
+    fn short_password_from_before_keeps_working() {
+        let _iso = Isolate::new();
+        let ns = "test.host.shortpw";
+        assert!(unlock_with_options(ns, "pw", Some("secp256k1"), None).is_err());
+        assert!(!keystore_exists(ns));
+        // What an earlier version stored.
+        crate::create_or_unlock_identity_v1_with_algorithm(
+            &crate::app_paths::storage_config_for_namespace(ns),
+            "pw",
+            Some(crate::IdentityAlgorithm::Secp256k1),
+        )
+        .unwrap();
+        unlock(ns, "pw").unwrap();
+        let backup = export_keystore(ns).unwrap();
+        import_keystore("test.host.shortpw.restored", "pw", &backup).unwrap();
+        assert!(change_password(ns, "pw", "pw2").is_err());
+        change_password(ns, "pw", "river lamp").unwrap();
+        lock();
+    }
+
+    #[test]
     fn unlock_rejects_blank_password_when_keystore_exists() {
         let _iso = Isolate::new();
         let ns = "test.host.blankpw";
-        unlock_with_options(ns, "pw", Some("secp256k1"), None).unwrap();
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
         lock();
         let err = unlock(ns, "   ").unwrap_err();
         assert!(err.contains("required"));
@@ -295,7 +316,7 @@
     fn add_contact_rejects_malformed_public_key() {
         let _iso = Isolate::new();
         let ns = "test.host.addpk";
-        unlock_with_options(ns, "pw", Some("secp256k1"), None).unwrap();
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
         let err = add_contact(ns, "not-a-valid-key", Some("Eve")).unwrap_err();
         assert!(err.contains("not valid"));
         assert!(list_roster(ns).unwrap().is_empty());
@@ -306,7 +327,7 @@
     fn send_text_rejects_invalid_peer_before_outbound() {
         let _iso = Isolate::new();
         let ns = "test.host.badpeer";
-        unlock_with_options(ns, "pw", Some("secp256k1"), None).unwrap();
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
         unknown_peer(ns);
         let err = send_text("deadbeef", "hello").unwrap_err();
         assert!(err.contains("not valid"));
@@ -319,7 +340,7 @@
     fn send_voice_note_rejects_empty_opus_and_bad_duration() {
         let _iso = Isolate::new();
         let ns = "test.host.voicegate";
-        unlock_with_options(ns, "pw", Some("secp256k1"), None).unwrap();
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
         assert!(
             send_voice_note(PEER, 0, vec![1])
                 .unwrap_err()
@@ -371,7 +392,7 @@
     fn send_attachment_rejects_missing_and_climbing_paths() {
         let _iso = Isolate::new();
         let ns = "test.host.attachgate";
-        unlock_with_options(ns, "pw", Some("secp256k1"), None).unwrap();
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
         assert!(
             send_attachment(PEER, "../etc/passwd")
                 .unwrap_err()
@@ -398,7 +419,7 @@
     fn load_transcript_rejects_invalid_peer_and_clamps_zero_limit() {
         let _iso = Isolate::new();
         let ns = "test.host.txclamp";
-        unlock_with_options(ns, "pw", Some("secp256k1"), None).unwrap();
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
         let err = load_transcript(ns, "deadbeef", 10).err().expect("expected err");
         assert!(err.contains("not valid"));
         crate::dm_transcript_store::append_if_new(

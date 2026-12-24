@@ -238,6 +238,7 @@ msg_password_changed	Parole nomainīta. Eksportējiet jaunu rezerves kopiju. Vec
 msg_enter_current_and_new	Ievadiet pašreizējo paroli un jaunu paroli.
 msg_passwords_do_not_match	Jaunā parole un apstiprinājums nesakrīt.
 msg_choose_different_password	Izvēlieties citu paroli.
+msg_password_advice	Izmantojiet vismaz 8 rakstzīmes. Dažus savstarpēji nesaistītus vārdus ir viegli atcerēties un grūti uzminēt.
 msg_still_changing_password	Joprojām maina paroli…
 msg_unlock_to_send	Atbloķējiet, lai sūtītu ziņas.
 msg_unlock_app_to_send	Atbloķējiet lietotni, lai sūtītu ziņas.

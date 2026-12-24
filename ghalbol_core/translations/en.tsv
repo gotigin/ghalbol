@@ -257,6 +257,7 @@ msg_password_changed	Password changed. Export a new backup. Older backups still 
 msg_enter_current_and_new	Enter the current password and a new password.
 msg_passwords_do_not_match	New password and confirmation do not match.
 msg_choose_different_password	Choose a different password.
+msg_password_advice	Use at least 8 characters. A few unrelated words are easy to remember and hard to guess.
 msg_still_changing_password	Still changing password…
 msg_unlock_to_send	Unlock to send messages.
 msg_unlock_app_to_send	Unlock the app to send messages.

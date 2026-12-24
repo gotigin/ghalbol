@@ -256,6 +256,7 @@ msg_password_changed	Voaova ny teny miafina. Avoahy tahiry vaovao. Mbola mampias
 msg_enter_current_and_new	Ampidiro ny teny miafina ankehitriny sy teny miafina vaovao.
 msg_passwords_do_not_match	Tsy mitovy ny teny miafina vaovao sy ny fanamafisana.
 msg_choose_different_password	Misafidiana teny miafina hafa.
+msg_password_advice	Mampiasà litera 8 farafahakeliny. Mora tadidina ary sarotra vinavinaina ny teny vitsivitsy tsy misy ifandraisany.
 msg_still_changing_password	Mbola manova ny teny miafina…
 msg_unlock_to_send	Sokafy raha handefa hafatra.
 msg_unlock_app_to_send	Sokafy ny app raha handefa hafatra.

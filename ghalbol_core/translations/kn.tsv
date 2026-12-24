@@ -238,6 +238,7 @@ msg_password_changed	ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಗಿದೆ. �
 msg_enter_current_and_new	ಈಗಿನ ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತು ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.
 msg_passwords_do_not_match	ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತು ದೃಢೀಕರಣ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.
 msg_choose_different_password	ಬೇರೆ ಪಾಸ್‌ವರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ.
+msg_password_advice	ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳನ್ನು ಬಳಸಿ. ಪರಸ್ಪರ ಸಂಬಂಧವಿಲ್ಲದ ಕೆಲವು ಪದಗಳು ನೆನಪಿಡಲು ಸುಲಭ, ಊಹಿಸಲು ಕಷ್ಟ.
 msg_still_changing_password	ಇನ್ನೂ ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಗುತ್ತಿದೆ…
 msg_unlock_to_send	ಸಂದೇಶ ಕಳುಹಿಸಲು ಅನ್‌ಲಾಕ್ ಮಾಡಿ.
 msg_unlock_app_to_send	ಸಂದೇಶ ಕಳುಹಿಸಲು ಆ್ಯಪ್ ಅನ್‌ಲಾಕ್ ಮಾಡಿ.

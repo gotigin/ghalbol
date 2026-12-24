@@ -256,6 +256,7 @@ msg_password_changed	Parol oʻzgartirildi. Yangi zaxira nusxani eksport qiling. 
 msg_enter_current_and_new	Joriy parolni va yangi parolni kiriting.
 msg_passwords_do_not_match	Yangi parol va tasdiq mos kelmadi.
 msg_choose_different_password	Boshqa parol tanlang.
+msg_password_advice	Kamida 8 ta belgi ishlating. Bir-biriga aloqasi yo‘q bir nechta so‘zni eslab qolish oson, topish qiyin.
 msg_still_changing_password	Parol hali oʻzgartirilmoqda…
 msg_unlock_to_send	Xabar yuborish uchun qulfni oching.
 msg_unlock_app_to_send	Xabar yuborish uchun ilova qulfini oching.

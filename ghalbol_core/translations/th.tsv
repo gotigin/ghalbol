@@ -256,6 +256,7 @@ msg_password_changed	เปลี่ยน​รหัสผ่าน​แล�
 msg_enter_current_and_new	ใส่​รหัสผ่าน​ปัจจุบัน​และ​รหัสผ่าน​ใหม่
 msg_passwords_do_not_match	รหัสผ่าน​ใหม่​และ​การ​ยืนยัน​ไม่​ตรง​กัน
 msg_choose_different_password	เลือก​รหัสผ่าน​อื่น
+msg_password_advice	ใช้อย่างน้อย 8 ตัวอักษร คำสองสามคำที่ไม่เกี่ยวข้องกันจำง่ายและเดายาก
 msg_still_changing_password	ยัง​เปลี่ยน​รหัสผ่าน​อยู่…
 msg_unlock_to_send	ปลด​ล็อก​เพื่อ​ส่ง​ข้อความ
 msg_unlock_app_to_send	ปลด​ล็อก​แอป​เพื่อ​ส่ง​ข้อความ

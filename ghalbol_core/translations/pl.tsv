@@ -256,6 +256,7 @@ msg_password_changed	Hasło zmienione. Wyeksportuj nową kopię zapasową. Stars
 msg_enter_current_and_new	Wpisz obecne hasło i nowe hasło.
 msg_passwords_do_not_match	Nowe hasło i potwierdzenie nie są takie same.
 msg_choose_different_password	Wybierz inne hasło.
+msg_password_advice	Użyj co najmniej 8 znaków. Kilka niepowiązanych słów łatwo zapamiętać, a trudno odgadnąć.
 msg_still_changing_password	Nadal zmienianie hasła…
 msg_unlock_to_send	Odblokuj, aby wysyłać wiadomości.
 msg_unlock_app_to_send	Odblokuj aplikację, aby wysyłać wiadomości.

@@ -256,6 +256,7 @@ msg_password_changed	Senha alterada. Exporte um novo backup. Os backups antigos 
 msg_enter_current_and_new	Digite a senha atual e uma nova senha.
 msg_passwords_do_not_match	A nova senha e a confirmação não coincidem.
 msg_choose_different_password	Escolha outra senha.
+msg_password_advice	Use pelo menos 8 caracteres. Algumas palavras sem relação entre si são fáceis de lembrar e difíceis de adivinhar.
 msg_still_changing_password	Ainda alterando a senha…
 msg_unlock_to_send	Desbloqueie para enviar mensagens.
 msg_unlock_app_to_send	Desbloqueie o app para enviar mensagens.

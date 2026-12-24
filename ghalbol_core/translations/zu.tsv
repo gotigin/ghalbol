@@ -256,6 +256,7 @@ msg_password_changed	Iphasiwedi ishintshiwe. Khipha isipele esisha. Izipele ezin
 msg_enter_current_and_new	Faka iphasiwedi yamanje nephasiwedi entsha.
 msg_passwords_do_not_match	Iphasiwedi entsha nokuqinisekisa akufani.
 msg_choose_different_password	Khetha iphasiwedi ehlukile.
+msg_password_advice	Sebenzisa okungenani izinhlamvu ezingu-8. Amagama ambalwa angahlobene kulula ukuwakhumbula futhi kunzima ukuwaqagela.
 msg_still_changing_password	Isashintsha iphasiwedi…
 msg_unlock_to_send	Vula ukuze uthumele imilayezo.
 msg_unlock_app_to_send	Vula uhlelo ukuze uthumele imilayezo.

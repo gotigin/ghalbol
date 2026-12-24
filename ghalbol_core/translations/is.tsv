@@ -238,6 +238,7 @@ msg_password_changed	Lykilorði breytt. Flyttu út nýtt öryggisafrit. Eldri ö
 msg_enter_current_and_new	Sláðu inn núverandi lykilorð og nýtt lykilorð.
 msg_passwords_do_not_match	Nýja lykilorðið og staðfestingin passa ekki saman.
 msg_choose_different_password	Veldu annað lykilorð.
+msg_password_advice	Notaðu að minnsta kosti 8 stafi. Auðvelt er að muna nokkur ótengd orð og erfitt að giska á þau.
 msg_still_changing_password	Enn að breyta lykilorði…
 msg_unlock_to_send	Opnaðu til að senda skilaboð.
 msg_unlock_app_to_send	Opnaðu forritið til að senda skilaboð.

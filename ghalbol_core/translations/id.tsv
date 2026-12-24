@@ -238,6 +238,7 @@ msg_password_changed	Kata sandi diubah. Ekspor cadangan baru. Cadangan lama teta
 msg_enter_current_and_new	Masukkan kata sandi saat ini dan kata sandi baru.
 msg_passwords_do_not_match	Kata sandi baru dan konfirmasinya tidak cocok.
 msg_choose_different_password	Pilih kata sandi yang berbeda.
+msg_password_advice	Gunakan minimal 8 karakter. Beberapa kata yang tidak saling berkaitan mudah diingat dan sulit ditebak.
 msg_still_changing_password	Masih mengubah kata sandi…
 msg_unlock_to_send	Buka kunci untuk mengirim pesan.
 msg_unlock_app_to_send	Buka kunci aplikasi untuk mengirim pesan.

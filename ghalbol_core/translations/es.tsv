@@ -256,6 +256,7 @@ msg_password_changed	Contraseña cambiada. Exporta una copia nueva. Las copias a
 msg_enter_current_and_new	Escribe la contraseña actual y una nueva.
 msg_passwords_do_not_match	La contraseña nueva y la confirmación no coinciden.
 msg_choose_different_password	Elige otra contraseña.
+msg_password_advice	Usa al menos 8 caracteres. Varias palabras sin relación entre sí son fáciles de recordar y difíciles de adivinar.
 msg_still_changing_password	Todavía cambiando la contraseña…
 msg_unlock_to_send	Desbloquea para enviar mensajes.
 msg_unlock_app_to_send	Desbloquea la app para enviar mensajes.

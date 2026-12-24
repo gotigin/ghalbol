@@ -256,6 +256,7 @@ msg_password_changed	비밀번호를 변경했습니다. 새 백업을 내보내
 msg_enter_current_and_new	현재 비밀번호와 새 비밀번호를 입력하세요.
 msg_passwords_do_not_match	새 비밀번호와 확인 비밀번호가 일치하지 않습니다.
 msg_choose_different_password	다른 비밀번호를 선택하세요.
+msg_password_advice	8자 이상 사용하세요. 서로 관련 없는 단어 몇 개는 기억하기 쉽고 추측하기 어렵습니다.
 msg_still_changing_password	아직 비밀번호 변경 중…
 msg_unlock_to_send	메시지를 보내려면 잠금을 해제하세요.
 msg_unlock_app_to_send	메시지를 보내려면 앱 잠금을 해제하세요.

@@ -238,6 +238,7 @@ msg_password_changed	Парол иваз шуд. Нусхаи эҳтиётии �
 msg_enter_current_and_new	Пароли ҷорӣ ва пароли навро ворид кунед.
 msg_passwords_do_not_match	Пароли нав ва тасдиқи он мувофиқ нестанд.
 msg_choose_different_password	Пароли дигар интихоб кунед.
+msg_password_advice	Ҳадди ақал 8 аломат истифода баред. Чанд калимаи ба ҳам алоқаманднабударо дар ёд доштан осон ва ёфтан душвор аст.
 msg_still_changing_password	Парол ҳанӯз иваз мешавад…
 msg_unlock_to_send	Барои фиристодани паём қулфро кушоед.
 msg_unlock_app_to_send	Барои фиристодани паём барномаро кушоед.

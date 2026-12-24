@@ -256,6 +256,7 @@ msg_password_changed	Pasahitza aldatu da. Esportatu babeskopia berri bat. Babesk
 msg_enter_current_and_new	Idatzi uneko pasahitza eta pasahitz berri bat.
 msg_passwords_do_not_match	Pasahitz berria eta berrespena ez datoz bat.
 msg_choose_different_password	Aukeratu beste pasahitz bat.
+msg_password_advice	Erabili gutxienez 8 karaktere. Elkarrekin loturarik ez duten hitz batzuk gogoratzen errazak eta asmatzen zailak dira.
 msg_still_changing_password	Oraindik pasahitza aldatzen…
 msg_unlock_to_send	Desblokeatu mezuak bidaltzeko.
 msg_unlock_app_to_send	Desblokeatu aplikazioa mezuak bidaltzeko.

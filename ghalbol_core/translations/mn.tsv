@@ -238,6 +238,7 @@ msg_password_changed	Нууц үг солигдлоо. Шинэ нөөц хуу�
 msg_enter_current_and_new	Одоогийн болон шинэ нууц үгээ оруулна уу.
 msg_passwords_do_not_match	Шинэ нууц үг баталгаажуулалттай таарахгүй байна.
 msg_choose_different_password	Өөр нууц үг сонгоно уу.
+msg_password_advice	Дор хаяж 8 тэмдэгт ашиглана уу. Хоорондоо холбоогүй хэдэн үгийг санахад амар, таахад хэцүү.
 msg_still_changing_password	Нууц үг сольсоор байна…
 msg_unlock_to_send	Мессеж илгээхийн тулд түгжээг тайлна уу.
 msg_unlock_app_to_send	Мессеж илгээхийн тулд аппын түгжээг тайлна уу.

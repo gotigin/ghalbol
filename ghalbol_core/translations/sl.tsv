@@ -256,6 +256,7 @@ msg_password_changed	Geslo je spremenjeno. Izvozite novo varnostno kopijo. Stare
 msg_enter_current_and_new	Vnesite trenutno in novo geslo.
 msg_passwords_do_not_match	Novo geslo in potrditev se ne ujemata.
 msg_choose_different_password	Izberite drugo geslo.
+msg_password_advice	Uporabite vsaj 8 znakov. Nekaj nepovezanih besed si je lahko zapomniti in težko uganiti.
 msg_still_changing_password	Geslo se še spreminja…
 msg_unlock_to_send	Odklenite za pošiljanje sporočil.
 msg_unlock_app_to_send	Odklenite aplikacijo za pošiljanje sporočil.

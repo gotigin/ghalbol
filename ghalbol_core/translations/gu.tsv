@@ -238,6 +238,7 @@ msg_password_changed	પાસવર્ડ બદલાયો. નવો બૅ�
 msg_enter_current_and_new	હાલનો પાસવર્ડ અને નવો પાસવર્ડ લખો.
 msg_passwords_do_not_match	નવો પાસવર્ડ અને ખાતરી માટેનો પાસવર્ડ મેળ ખાતા નથી.
 msg_choose_different_password	બીજો પાસવર્ડ પસંદ કરો.
+msg_password_advice	ઓછામાં ઓછા 8 અક્ષર વાપરો. એકબીજા સાથે સંબંધ ન હોય એવા થોડા શબ્દો યાદ રાખવા સહેલા અને ધારવા અઘરા છે.
 msg_still_changing_password	હજી પાસવર્ડ બદલાય છે…
 msg_unlock_to_send	સંદેશા મોકલવા અનલૉક કરો.
 msg_unlock_app_to_send	સંદેશા મોકલવા ઍપ અનલૉક કરો.

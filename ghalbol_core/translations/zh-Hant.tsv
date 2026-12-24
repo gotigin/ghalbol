@@ -256,6 +256,7 @@ msg_password_changed	密碼已變更。請匯出新的備份。舊的備份仍�
 msg_enter_current_and_new	請輸入目前的密碼和新密碼。
 msg_passwords_do_not_match	新密碼與確認密碼不一致。
 msg_choose_different_password	請選擇不同的密碼。
+msg_password_advice	請至少使用 8 個字元。幾個互不相關的詞容易記住，也很難猜到。
 msg_still_changing_password	仍在變更密碼…
 msg_unlock_to_send	解鎖後才能傳送訊息。
 msg_unlock_app_to_send	請解鎖應用程式以傳送訊息。

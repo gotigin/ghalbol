@@ -88,6 +88,11 @@ impl App {
         } else {
             "hint_import_key"
         });
+        let hint = if exists {
+            hint
+        } else {
+            format!("{hint}\n\n{}", i18n::tr("msg_password_advice"))
+        };
         let mode = i18n::tr(if self.create_new {
             "import_existing_key"
         } else {
@@ -381,10 +386,7 @@ impl App {
                     if self.session.is_some() {
                         self.show_call_line(cx, msg);
                     } else {
-                        script_eval!(cx, {
-                            mod.state.status = #(msg)
-                            ui.identity_copy.render()
-                        });
+                        self.show_identity_status(cx, &msg);
                     }
                     return true;
                 }
@@ -784,23 +786,25 @@ impl App {
 
     pub(crate) fn submit_biometric_unlock(&mut self, cx: &mut Cx) {
         if crate::bg_jobs::unlock_busy() {
-            script_eval!(cx, {
-                mod.state.status = #(i18n::tr("still_unlocking"))
-                ui.identity_copy.render()
-            });
+            self.show_identity_status(cx, &i18n::tr("still_unlocking"));
             return;
         }
         if !crate::bg_jobs::start_biometric_unlock(self.namespace.clone()) {
-            script_eval!(cx, {
-                mod.state.status = #(i18n::tr("still_unlocking"))
-                ui.identity_copy.render()
-            });
+            self.show_identity_status(cx, &i18n::tr("still_unlocking"));
             return;
         }
+        self.show_identity_status(cx, &i18n::tr("waiting_for_biometrics"));
+    }
+
+    /// Line under the hint on the first screen: what is going on, or why it failed.
+    pub(crate) fn show_identity_status(&mut self, cx: &mut Cx, status: &str) {
         script_eval!(cx, {
-            mod.state.status = #(i18n::tr("waiting_for_biometrics"))
+            mod.state.status = #(status.to_string())
             ui.identity_copy.render()
         });
+        // A label that is already on screen keeps its old text otherwise (see `sync_sheet_copy_text`).
+        self.ui.text_input(cx, ids!(status_label)).set_text(cx, status);
+        self.ui.widget(cx, ids!(identity_copy)).redraw(cx);
     }
 
     pub(crate) fn submit_unlock(&mut self, cx: &mut Cx) {
@@ -808,24 +812,15 @@ impl App {
         self.pull_password(cx);
         let password = self.password.clone();
         if password.is_empty() {
-            script_eval!(cx, {
-                mod.state.status = #(i18n::tr("msg_app_password_required"))
-                ui.identity_copy.render()
-            });
+            self.show_identity_status(cx, &i18n::tr("msg_app_password_required"));
             return;
         }
         if crate::bg_jobs::unlock_busy() {
-            script_eval!(cx, {
-                mod.state.status = #(i18n::tr("still_unlocking"))
-                ui.identity_copy.render()
-            });
+            self.show_identity_status(cx, &i18n::tr("still_unlocking"));
             return;
         }
         let relock_only = self.ui_locked && self.session.is_some();
-        script_eval!(cx, {
-            mod.state.status = #(i18n::tr("unlocking"))
-            ui.identity_copy.render()
-        });
+        self.show_identity_status(cx, &i18n::tr("unlocking"));
         if !crate::bg_jobs::start_unlock(
             self.namespace.clone(),
             password,
@@ -834,10 +829,7 @@ impl App {
             self.secret.clone(),
             relock_only,
         ) {
-            script_eval!(cx, {
-                mod.state.status = #(i18n::tr("still_unlocking"))
-                ui.identity_copy.render()
-            });
+            self.show_identity_status(cx, &i18n::tr("still_unlocking"));
         }
     }
 
@@ -887,10 +879,7 @@ impl App {
             }
             crate::bg_jobs::UnlockOutcome::Err(e) => {
                 let e = crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e));
-                script_eval!(cx, {
-                    mod.state.status = #(e)
-                    ui.identity_copy.render()
-                });
+                self.show_identity_status(cx, &e);
             }
         }
     }
@@ -1377,7 +1366,11 @@ impl App {
                 cx,
                 page,
                 &i18n::phrase(&lang, "password"),
-                i18n::phrase(&lang, "password_body"),
+                format!(
+                    "{}\n\n{}",
+                    i18n::phrase(&lang, "password_body"),
+                    i18n::phrase(&lang, "msg_password_advice")
+                ),
                 &i18n::phrase(&lang, "change"),
             ),
             "biometric" => self.show_sheet(
@@ -1612,10 +1605,7 @@ impl App {
                     Ok(session) => self.finish_import_backup(cx, session),
                     Err(e) => {
                         let e = crate::chat_helpers::clamp_ui_display_line(&i18n::shown_error(&e));
-                        script_eval!(cx, {
-                            mod.state.status = #(e)
-                            ui.identity_copy.render()
-                        });
+                        self.show_identity_status(cx, &e);
                     }
                 }
             }

@@ -256,6 +256,7 @@ msg_password_changed	पासवार्ड सोलायबाय। गो
 msg_enter_current_and_new	दानोनि पासवार्ड आरो गोदान पासवार्ड लिर।
 msg_passwords_do_not_match	गोदान पासवार्ड आरो थार खालामनाया मिलाया।
 msg_choose_different_password	गुबुन पासवार्ड सायख।
+msg_password_advice	खमैबो 8 हांखो बाहाय। गावजों गाव सोमोन्दो गैयि माखासे सोदोबा गोसोखांनो गोरलै आरो सानदांनो गोब्राब।
 msg_still_changing_password	दानो पासवार्ड सोलायगासिनो दं…
 msg_unlock_to_send	खौरां हरनो खुलि हो।
 msg_unlock_app_to_send	खौरां हरनो एपखौ खुलि हो।

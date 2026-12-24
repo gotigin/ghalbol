@@ -256,6 +256,7 @@ msg_password_changed	パスワードを変更しました。新しいバック�
 msg_enter_current_and_new	現在のパスワードと新しいパスワードを入力してください。
 msg_passwords_do_not_match	新しいパスワードと確認用のパスワードが一致しません。
 msg_choose_different_password	別のパスワードを選んでください。
+msg_password_advice	8文字以上にしてください。互いに関係のない単語をいくつか並べると、覚えやすく推測されにくくなります。
 msg_still_changing_password	パスワードの変更を続けています…
 msg_unlock_to_send	メッセージを送信するにはロックを解除してください。
 msg_unlock_app_to_send	メッセージを送信するにはアプリのロックを解除してください。

@@ -256,6 +256,7 @@ msg_password_changed	הסיסמה שונתה. ייצאו גיבוי חדש. גי
 msg_enter_current_and_new	הזינו את הסיסמה הנוכחית וסיסמה חדשה.
 msg_passwords_do_not_match	הסיסמה החדשה והאימות שלה אינם תואמים.
 msg_choose_different_password	בחרו סיסמה אחרת.
+msg_password_advice	יש להשתמש ב-8 תווים לפחות. כמה מילים שאינן קשורות זו לזו קל לזכור וקשה לנחש.
 msg_still_changing_password	עדיין משנה סיסמה…
 msg_unlock_to_send	פתחו את הנעילה כדי לשלוח הודעות.
 msg_unlock_app_to_send	פתחו את האפליקציה כדי לשלוח הודעות.

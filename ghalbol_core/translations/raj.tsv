@@ -256,6 +256,7 @@ msg_password_changed	पासवर्ड बदलग्यो। नयो �
 msg_enter_current_and_new	अबार रो पासवर्ड अर नयो पासवर्ड भरो।
 msg_passwords_do_not_match	नयो पासवर्ड अर पक्को करियोड़ो पासवर्ड मेळ कोनी खावै।
 msg_choose_different_password	कोई दूजो पासवर्ड चुणो।
+msg_password_advice	कम सूं कम 8 आखर राखो। कीं बेमेळ सबद याद राखणा सोरा अर अंदाजो लगावणो दोरो हुवै।
 msg_still_changing_password	हाल पासवर्ड बदल रियो है…
 msg_unlock_to_send	संदेसा भेजबा सारू ताळो खोलो।
 msg_unlock_app_to_send	संदेसा भेजबा सारू ऐप रो ताळो खोलो।

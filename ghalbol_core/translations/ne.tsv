@@ -256,6 +256,7 @@ msg_password_changed	पासवर्ड बदलियो। नयाँ �
 msg_enter_current_and_new	हालको पासवर्ड र नयाँ पासवर्ड हाल्नुहोस्।
 msg_passwords_do_not_match	नयाँ पासवर्ड र पुष्टि मिलेनन्।
 msg_choose_different_password	अर्कै पासवर्ड छान्नुहोस्।
+msg_password_advice	कम्तीमा 8 अक्षर प्रयोग गर्नुहोस्। आपसमा सम्बन्ध नभएका केही शब्द सम्झन सजिलो र अनुमान गर्न गाह्रो हुन्छन्।
 msg_still_changing_password	अझै पासवर्ड बदल्दै…
 msg_unlock_to_send	सन्देश पठाउन खोल्नुहोस्।
 msg_unlock_app_to_send	सन्देश पठाउन एप खोल्नुहोस्।

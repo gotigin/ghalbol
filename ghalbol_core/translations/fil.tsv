@@ -238,6 +238,7 @@ msg_password_changed	Napalitan ang password. Mag-export ng bagong backup. Ginaga
 msg_enter_current_and_new	Ilagay ang kasalukuyang password at ang bagong password.
 msg_passwords_do_not_match	Hindi magkatugma ang bagong password at ang kumpirmasyon.
 msg_choose_different_password	Pumili ng ibang password.
+msg_password_advice	Gumamit ng hindi bababa sa 8 character. Madaling tandaan at mahirap hulaan ang ilang salitang walang kaugnayan sa isa’t isa.
 msg_still_changing_password	Pinapalitan pa ang password…
 msg_unlock_to_send	Mag-unlock para makapagpadala ng mensahe.
 msg_unlock_app_to_send	I-unlock ang app para makapagpadala ng mensahe.

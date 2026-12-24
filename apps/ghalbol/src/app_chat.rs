@@ -13,10 +13,7 @@ impl App {
         self.pull_password(cx);
         let lang = self.lang.clone();
         if self.password.is_empty() {
-            script_eval!(cx, {
-                mod.state.status = #(i18n::phrase(&lang, "enter_password"))
-                ui.identity_copy.render()
-            });
+            self.show_identity_status(cx, &i18n::phrase(&lang, "enter_password"));
             return;
         }
         self.paste.clear();

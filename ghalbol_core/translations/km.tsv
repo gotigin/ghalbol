@@ -256,6 +256,7 @@ msg_password_changed	បាន​ប្ដូរ​ពាក្យ​សម្�
 msg_enter_current_and_new	បញ្ចូល​ពាក្យ​សម្ងាត់​បច្ចុប្បន្ន​និង​ពាក្យ​សម្ងាត់​ថ្មី។
 msg_passwords_do_not_match	ពាក្យ​សម្ងាត់​ថ្មី​និង​ការ​បញ្ជាក់​មិន​ដូច​គ្នា។
 msg_choose_different_password	ជ្រើស​ពាក្យ​សម្ងាត់​ផ្សេង។
+msg_password_advice	ប្រើយ៉ាងតិច 8 តួអក្សរ។ ពាក្យពីរបីដែលមិនទាក់ទងគ្នា ងាយចងចាំ ហើយពិបាកទាយ។
 msg_still_changing_password	នៅ​កំពុង​ប្ដូរ​ពាក្យ​សម្ងាត់…
 msg_unlock_to_send	ដោះ​សោ​ដើម្បី​ផ្ញើ​សារ។
 msg_unlock_app_to_send	ដោះ​សោ​កម្មវិធី​ដើម្បី​ផ្ញើ​សារ។

@@ -256,6 +256,7 @@ msg_password_changed	Lösenordet har bytts. Exportera en ny säkerhetskopia. Äl
 msg_enter_current_and_new	Ange nuvarande lösenord och ett nytt lösenord.
 msg_passwords_do_not_match	Det nya lösenordet och bekräftelsen stämmer inte överens.
 msg_choose_different_password	Välj ett annat lösenord.
+msg_password_advice	Använd minst 8 tecken. Några ord utan samband är lätta att komma ihåg och svåra att gissa.
 msg_still_changing_password	Byter fortfarande lösenord…
 msg_unlock_to_send	Lås upp för att skicka meddelanden.
 msg_unlock_app_to_send	Lås upp appen för att skicka meddelanden.

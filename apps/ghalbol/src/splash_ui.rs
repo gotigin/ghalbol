@@ -109,7 +109,7 @@ script_mod! {
                                         label_align: Center
                                         text: state.hint
                                         draw_text.color: #5A6B7D
-                                        draw_text.max_lines: 6
+                                        draw_text.max_lines: 14
                                     }
                                     if state.status != ""
                                         status_label := Selectable{

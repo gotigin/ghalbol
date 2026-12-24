@@ -256,6 +256,7 @@ msg_password_changed	Лозинката е променета. Извезете 
 msg_enter_current_and_new	Внесете ја сегашната и новата лозинка.
 msg_passwords_do_not_match	Новата лозинка и потврдата не се совпаѓаат.
 msg_choose_different_password	Изберете друга лозинка.
+msg_password_advice	Користете најмалку 8 знаци. Неколку неповрзани зборови лесно се паметат, а тешко се погодуваат.
 msg_still_changing_password	Лозинката сè уште се менува…
 msg_unlock_to_send	Отклучете за да испраќате пораки.
 msg_unlock_app_to_send	Отклучете ја апликацијата за да испраќате пораки.

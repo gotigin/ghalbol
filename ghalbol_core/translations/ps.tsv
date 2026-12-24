@@ -256,6 +256,7 @@ msg_password_changed	پټنوم بدل شو. نوی بیک اپ صادر کړئ.
 msg_enter_current_and_new	اوسنی پټنوم او یو نوی پټنوم ولیکئ.
 msg_passwords_do_not_match	نوی پټنوم او د هغه تایید سره سمون نه خوري.
 msg_choose_different_password	بل پټنوم وټاکئ.
+msg_password_advice	لږ تر لږه 8 توري وکاروئ. څو بې‌تړاوه کلمې په اسانۍ یادېږي او اټکل یې سخت وي.
 msg_still_changing_password	پټنوم لا بدلېږي…
 msg_unlock_to_send	د پیغامونو د لېږلو لپاره یې خلاص کړئ.
 msg_unlock_app_to_send	د پیغامونو د لېږلو لپاره اپ خلاص کړئ.

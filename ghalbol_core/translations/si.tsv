@@ -256,6 +256,7 @@ msg_password_changed	මුරපදය වෙනස් කළා. නව උප
 msg_enter_current_and_new	වත්මන් මුරපදය සහ නව මුරපදයක් ඇතුළත් කරන්න.
 msg_passwords_do_not_match	නව මුරපදය සහ තහවුරු කිරීම නොගැළපේ.
 msg_choose_different_password	වෙනත් මුරපදයක් තෝරන්න.
+msg_password_advice	අවම වශයෙන් අකුරු 8ක් භාවිත කරන්න. එකිනෙකට සම්බන්ධ නැති වචන කිහිපයක් මතක තබා ගැනීමට පහසුයි, අනුමාන කිරීමට අපහසුයි.
 msg_still_changing_password	තවමත් මුරපදය වෙනස් කරමින්…
 msg_unlock_to_send	පණිවිඩ යැවීමට අගුළු හරින්න.
 msg_unlock_app_to_send	පණිවිඩ යැවීමට යෙදුමේ අගුළු හරින්න.

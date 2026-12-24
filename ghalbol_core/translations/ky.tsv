@@ -238,6 +238,7 @@ msg_password_changed	Сырсөз өзгөртүлдү. Жаңы камдык к
 msg_enter_current_and_new	Учурдагы жана жаңы сырсөздү жазыңыз.
 msg_passwords_do_not_match	Жаңы сырсөз менен ырастоо дал келбейт.
 msg_choose_different_password	Башка сырсөз тандаңыз.
+msg_password_advice	Кеминде 8 белги колдонуңуз. Бири-бирине байланышпаган бир нече сөздү эстеп калуу оңой, табуу кыйын.
 msg_still_changing_password	Сырсөз дагы эле өзгөртүлүүдө…
 msg_unlock_to_send	Билдирүү жөнөтүү үчүн кулпуну ачыңыз.
 msg_unlock_app_to_send	Билдирүү жөнөтүү үчүн колдонмонун кулпусун ачыңыз.

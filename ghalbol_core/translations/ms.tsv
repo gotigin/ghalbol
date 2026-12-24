@@ -238,6 +238,7 @@ msg_password_changed	Kata laluan ditukar. Eksport sandaran baharu. Sandaran lama
 msg_enter_current_and_new	Masukkan kata laluan semasa dan kata laluan baharu.
 msg_passwords_do_not_match	Kata laluan baharu dan pengesahan tidak sepadan.
 msg_choose_different_password	Pilih kata laluan yang lain.
+msg_password_advice	Gunakan sekurang-kurangnya 8 aksara. Beberapa perkataan yang tidak berkaitan mudah diingat dan sukar diteka.
 msg_still_changing_password	Masih menukar kata laluan…
 msg_unlock_to_send	Buka kunci untuk menghantar mesej.
 msg_unlock_app_to_send	Buka kunci apl untuk menghantar mesej.

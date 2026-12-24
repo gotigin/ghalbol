@@ -256,6 +256,7 @@ msg_password_changed	Parol dəyişdirildi. Yeni ehtiyat nüsxə ixrac edin. Köh
 msg_enter_current_and_new	Cari parolu və yeni parolu daxil edin.
 msg_passwords_do_not_match	Yeni parol və təsdiq uyğun gəlmir.
 msg_choose_different_password	Başqa parol seçin.
+msg_password_advice	Ən azı 8 simvol istifadə edin. Bir-biri ilə əlaqəsiz bir neçə sözü yadda saxlamaq asan, tapmaq çətindir.
 msg_still_changing_password	Parol hələ dəyişdirilir…
 msg_unlock_to_send	Mesaj göndərmək üçün kilidi açın.
 msg_unlock_app_to_send	Mesaj göndərmək üçün tətbiqin kilidini açın.

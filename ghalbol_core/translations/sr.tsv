@@ -256,6 +256,7 @@ msg_password_changed	Лозинка је промењена. Извезите н
 msg_enter_current_and_new	Унесите тренутну и нову лозинку.
 msg_passwords_do_not_match	Нова лозинка и потврда се не подударају.
 msg_choose_different_password	Изаберите другу лозинку.
+msg_password_advice	Користите најмање 8 знакова. Неколико неповезаних речи лако се памти, а тешко погађа.
 msg_still_changing_password	Лозинка се још мења…
 msg_unlock_to_send	Откључајте за слање порука.
 msg_unlock_app_to_send	Откључајте апликацију за слање порука.

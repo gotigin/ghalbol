@@ -238,6 +238,7 @@ msg_password_changed	Паролата е сменена. Експортирай�
 msg_enter_current_and_new	Въведете текущата и новата парола.
 msg_passwords_do_not_match	Новата парола и потвърждението не съвпадат.
 msg_choose_different_password	Изберете друга парола.
+msg_password_advice	Използвайте поне 8 знака. Няколко несвързани думи се помнят лесно и се отгатват трудно.
 msg_still_changing_password	Паролата още се сменя…
 msg_unlock_to_send	Отключете, за да изпращате съобщения.
 msg_unlock_app_to_send	Отключете приложението, за да изпращате съобщения.

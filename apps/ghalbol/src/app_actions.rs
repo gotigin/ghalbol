@@ -116,10 +116,7 @@ impl MatchEvent for App {
                 }
                 Err(e) => {
                     let e = clamp_ui_display_line(&i18n::shown_error(&e));
-                    script_eval!(cx, {
-                        mod.state.status = #(e)
-                        ui.identity_copy.render()
-                    });
+                    self.show_identity_status(cx, &e);
                 }
             }
         }
@@ -141,10 +138,7 @@ impl MatchEvent for App {
                     Ok(session) => self.finish_import_backup(cx, session),
                     Err(e) => {
                         let e = clamp_ui_display_line(&e);
-                        script_eval!(cx, {
-                            mod.state.status = #(e)
-                            ui.identity_copy.render()
-                        });
+                        self.show_identity_status(cx, &e);
                     }
                 }
             }

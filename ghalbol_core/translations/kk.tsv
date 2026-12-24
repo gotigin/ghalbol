@@ -256,6 +256,7 @@ msg_password_changed	Құпиясөз өзгертілді. Жаңа сақты�
 msg_enter_current_and_new	Ағымдағы және жаңа құпиясөзді енгізіңіз.
 msg_passwords_do_not_match	Жаңа құпиясөз бен растау сәйкес келмейді.
 msg_choose_different_password	Басқа құпиясөз таңдаңыз.
+msg_password_advice	Кемінде 8 таңба қолданыңыз. Бір-біріне қатысы жоқ бірнеше сөзді есте сақтау оңай, ал табу қиын.
 msg_still_changing_password	Құпиясөз әлі өзгертілуде…
 msg_unlock_to_send	Хабар жіберу үшін құлыпты ашыңыз.
 msg_unlock_app_to_send	Хабар жіберу үшін қолданбаның құлпын ашыңыз.

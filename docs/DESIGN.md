@@ -116,6 +116,10 @@ Contacts, the transcript, voice notes and attachments live in the `ghalbol/` sub
 
 Do not cache live endpoints (coord presence, mDNS port, bridge tokens) on disk.
 
+### App password
+
+A password chosen now (new identity, imported private key, change password) needs 8 characters and must not be one of the first anyone would try (`require_good_new_password` in `host/identity.rs`). The advice next to the field suggests a few unrelated words. Unlocking and restoring a backup accept any password, so nobody with a shorter one from before is locked out.
+
 ## Process
 
 `host::unlock` installs the identity. `host::start_network` starts native connect. `host::poll_event` lets the UI refresh. Lock hides the hub and keeps the node running. Log out calls `host::lock`, which stops the node.
