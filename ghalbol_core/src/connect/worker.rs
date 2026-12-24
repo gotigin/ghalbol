@@ -26,6 +26,13 @@ const BRIDGE_PENDING_POLL_LOST_MS: i64 = 1_000;
 /// One attempt at a time to bring back the session of a running call.
 static CALL_SESSION_REOPENING: AtomicBool = AtomicBool::new(false);
 const CALL_SESSION_REOPEN_LIMIT: std::time::Duration = std::time::Duration::from_secs(8);
+/// A connected call in which nothing has arrived for this long gets a new session, also when the
+/// old one still looks open: after a network change nothing tells us that its TCP is dead. The
+/// direct path is silent by then too, so a working session would have carried the voice.
+const CALL_SESSION_SILENT_LIMIT: std::time::Duration = std::time::Duration::from_secs(3);
+/// A new session has this long to bring the voice back.
+const CALL_SESSION_RENEW_WAIT: std::time::Duration = std::time::Duration::from_secs(6);
+static CALL_SESSION_RENEWED: Mutex<Option<std::time::Instant>> = Mutex::new(None);
 static LAST_COORD_DIAL_SWEEP_MS: std::sync::atomic::AtomicI64 =
     std::sync::atomic::AtomicI64::new(0);
 /// Last observed OS default transport discriminant for handover detection.
@@ -465,7 +472,18 @@ fn reopen_call_session(
     };
     super::peer_session::prune_closed_writers(&registry.writers);
     if super::peer_session::writer_open_for_peer(&registry.writers, &peer) {
-        return false;
+        let Ok(mut renewed) = CALL_SESSION_RENEWED.lock() else {
+            return false;
+        };
+        if !call_session_is_dead(
+            call.quiet_since.map(|t| t.elapsed()),
+            renewed.map(|t| t.elapsed()),
+        ) {
+            return false;
+        }
+        *renewed = Some(std::time::Instant::now());
+        native_log::info("connect", format!("silent session closed call_id={}", call.call_id));
+        registry.remove_session(&peer);
     }
     if crate::coord_runtime::coord_is_configured()
         && crate::call_media::local_is_a(&identity.identity_wire(), &pk)
@@ -487,6 +505,16 @@ fn reopen_call_session(
         });
     }
     true
+}
+
+/// Whether an open session of a running call is to be replaced. `silence`: how long nothing has
+/// arrived from the peer; `renewed`: how long ago the session was last replaced.
+fn call_session_is_dead(
+    silence: Option<std::time::Duration>,
+    renewed: Option<std::time::Duration>,
+) -> bool {
+    silence.is_some_and(|s| s >= CALL_SESSION_SILENT_LIMIT)
+        && renewed.is_none_or(|r| r >= CALL_SESSION_RENEW_WAIT)
 }
 
 fn spawn_scheduled_coord_dials(
@@ -636,5 +664,23 @@ mod dial_policy_tests {
         assert!(!inflight.contains(&next));
         assert!(inflight.len() >= MAX_BRIDGE_ACCEPT_INFLIGHT);
         inflight.clear();
+    }
+}
+
+#[cfg(test)]
+mod call_session_tests {
+    use super::*;
+    use std::time::Duration;
+
+    #[test]
+    fn only_a_silent_call_gets_a_new_session_and_not_all_the_time() {
+        let secs = |s| Some(Duration::from_secs(s));
+        assert!(!call_session_is_dead(None, None), "the peer is heard");
+        assert!(!call_session_is_dead(secs(2), None), "a short gap");
+        assert!(call_session_is_dead(secs(3), None));
+        assert!(!call_session_is_dead(secs(5), secs(2)), "the new one is still starting");
+        assert!(call_session_is_dead(secs(9), secs(6)));
+        // The last network change was long ago.
+        assert!(call_session_is_dead(secs(3), secs(600)));
     }
 }

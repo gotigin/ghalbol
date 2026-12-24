@@ -270,7 +270,7 @@ pub fn call_banner() -> String {
         let voice = status.get("voice_active").and_then(|v| v.as_bool()) == Some(true);
         let video = call_shows_video_from(&status);
         let e2e = " · End-to-end encrypted";
-        let quiet = crate::p2p::call_active::snapshot().is_some_and(|s| s.quiet);
+        let quiet = crate::p2p::call_active::snapshot().is_some_and(|s| s.quiet());
         return if quiet {
             format!("Connecting · {peer_label}")
         } else if video {
@@ -385,7 +385,7 @@ pub fn call_view() -> CallView {
     let call_id = status.get("call_id").and_then(|v| v.as_str()).unwrap_or("").to_string();
     let media = crate::p2p::call_active::snapshot().filter(|s| s.call_id == call_id);
     CallView {
-        quiet: media.as_ref().is_some_and(|s| s.quiet),
+        quiet: media.as_ref().is_some_and(|s| s.quiet()),
         phase,
         video: call_shows_video_from(&status),
         camera_on: flag("camera_on"),

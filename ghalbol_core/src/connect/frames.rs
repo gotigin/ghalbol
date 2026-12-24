@@ -1290,19 +1290,12 @@ pub(crate) async fn start_call_media_for_peer(
     let key = call_key(&session, &pk, &call_id, call_id.clone());
     let local_is_a = crate::call_media::local_is_a(&session.identity.identity_wire(), &pk);
     let engine = crate::call_media::MediaEngine::new_opus(key, local_is_a)?;
-    #[cfg(target_os = "android")]
-    let route = (
-        crate::call_media::CallAudioRoute::start(),
-        crate::android_network::CallWifi::hold(),
-    );
-    let mut backend = crate::call_media::default_audio_backend();
-    let audio = backend
-        .start()
-        .map_err(|e| format!("call media: audio start: {e}"))?;
     let controls = crate::call_media::MediaControls::new();
     let (wire_out_tx, wire_out_rx) = mpsc::channel::<Vec<u8>>(256);
-    let (wire_in_tx, wire_in_rx) = mpsc::channel::<Vec<u8>>(256);
+    let (wire_in_tx, mut wire_in_rx) = mpsc::channel::<Vec<u8>>(256);
     session.call_media_register(call_id.clone(), peer.clone(), controls.clone(), wire_in_tx);
+    // Before the tasks below: one of them ends this call when the sound does not start.
+    crate::p2p::call_active::on_voice_start(&call_id, &pk);
     let header = serde_json::to_vec(&CallStreamHeader {
         call_id: call_id.clone(),
         receive_only: false,
@@ -1366,19 +1359,46 @@ pub(crate) async fn start_call_media_for_peer(
     });
     let session_ctl = controls.clone();
     tokio::spawn(async move {
+        // The sound device may take seconds, and this must not hold up the connect worker. When
+        // it fails, `wire_out_tx` closes here, which ends the call on both sides (see above).
+        let opened = tokio::task::spawn_blocking(|| {
+            #[cfg(target_os = "android")]
+            let route = (
+                crate::call_media::CallAudioRoute::start(),
+                crate::android_network::CallWifi::hold(),
+            );
+            #[cfg(not(target_os = "android"))]
+            let route = ();
+            let mut backend = crate::call_media::default_audio_backend();
+            let audio = backend.start()?;
+            Ok::<_, String>((route, backend, audio))
+        })
+        .await
+        .unwrap_or_else(|e| Err(e.to_string()));
+        let (route, mut backend, audio) = match opened {
+            Ok(opened) => opened,
+            Err(e) => {
+                native_log::warn("call_media", format!("sound start: {e}"));
+                return;
+            }
+        };
+        // What arrived meanwhile is late already.
+        while wire_in_rx.try_recv().is_ok() {}
         crate::call_media::run_media_session(engine, audio, wire_out_tx, wire_in_rx, session_ctl)
             .await;
-        backend.stop();
-        #[cfg(target_os = "android")]
-        drop(route);
+        // Closing the device may take as long.
+        let _ = tokio::task::spawn_blocking(move || {
+            let _route = route;
+            backend.stop();
+        })
+        .await;
     });
     let (quiet_session, quiet_controls) = (Arc::clone(&session), controls.clone());
     let (quiet_call, quiet_pk, quiet_events) = (call_id.clone(), pk.clone(), events_tx.clone());
     tokio::spawn(async move {
-        if peer_went_quiet(&quiet_controls, PEER_QUIET_LIMIT, |quiet| {
-            crate::p2p::call_active::set_quiet(&quiet_call, quiet);
-        })
-        .await {
+        let on_quiet = |silence| crate::p2p::call_active::set_quiet(&quiet_call, silence);
+        let ringing = || call_state::is_dialing(&quiet_call);
+        if peer_went_quiet(&quiet_controls, PEER_QUIET_LIMIT, ringing, on_quiet).await {
             end_call_without_signal(
                 quiet_session.as_ref(),
                 &quiet_call,
@@ -1389,7 +1409,6 @@ pub(crate) async fn start_call_media_for_peer(
         }
     });
     spawn_direct_path(&session, &call_id, &pk, &peer, local_is_a, controls, &events_tx);
-    crate::p2p::call_active::on_voice_start(&call_id, &pk);
     emit_call_media(&events_tx, &call_id, &pk, "voice_started", None);
     Ok(())
 }
@@ -1397,15 +1416,20 @@ pub(crate) async fn start_call_media_for_peer(
 /// How long the peer may be silent before the call ends. A muted peer still sends packets, so
 /// silence means that its app or its network is gone. A short network change must not end the call.
 const PEER_QUIET_LIMIT: Duration = Duration::from_secs(15);
+/// The same for a peer that was never heard, counted from the answer: its sound and the way to it
+/// may need longer to start.
+const PEER_FIRST_LIMIT: Duration = Duration::from_secs(30);
 /// After this much silence the call screen says that it is connecting.
 const PEER_QUIET_NOTICE: Duration = Duration::from_secs(2);
 
-/// Wait until voice packets that were arriving have stopped for `limit` (true), or until the
-/// call's media ends (false). `on_quiet` hears on every tick whether the peer is quiet now.
+/// Wait until voice packets have stopped for `limit`, or none came for [`PEER_FIRST_LIMIT`] after
+/// the answer (true), or until the call's media ends (false). `on_quiet` hears on every tick how
+/// long a peer that was heard before has been quiet.
 async fn peer_went_quiet(
     controls: &crate::call_media::MediaControls,
     limit: Duration,
-    on_quiet: impl Fn(bool),
+    ringing: impl Fn() -> bool,
+    on_quiet: impl Fn(Option<Duration>),
 ) -> bool {
     let mut tick = tokio::time::interval(Duration::from_millis(500));
     tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
@@ -1419,13 +1443,13 @@ async fn peer_went_quiet(
         let now_heard = controls
             .frames_received
             .load(std::sync::atomic::Ordering::Relaxed);
-        if now_heard != heard {
+        if now_heard != heard || (heard == 0 && ringing()) {
             heard = now_heard;
             heard_at = tokio::time::Instant::now();
         }
-        let quiet = if heard > 0 { heard_at.elapsed() } else { Duration::ZERO };
-        on_quiet(quiet >= PEER_QUIET_NOTICE);
-        if quiet >= limit {
+        let quiet = heard_at.elapsed();
+        on_quiet((heard > 0 && quiet >= PEER_QUIET_NOTICE).then_some(quiet));
+        if quiet >= if heard > 0 { limit } else { limit.max(PEER_FIRST_LIMIT) } {
             return true;
         }
     }
@@ -2001,13 +2025,27 @@ mod call_media_pump_tests {
         drop(wire_tx);
     }
 
+    #[tokio::test(start_paused = true)]
+    async fn a_peer_that_was_never_heard_ends_the_call_after_the_answer() {
+        use std::time::Duration;
+        let limit = Duration::from_secs(15);
+        let controls = crate::call_media::MediaControls::new();
+        let started = tokio::time::Instant::now();
+        let ringing = move || started.elapsed() < Duration::from_secs(40);
+        let never_quiet = |silence: Option<Duration>| assert_eq!(silence, None);
+        assert!(super::peer_went_quiet(&controls, limit, ringing, never_quiet).await);
+        let after_answer = started.elapsed() - Duration::from_secs(40);
+        assert!(after_answer >= super::PEER_FIRST_LIMIT - Duration::from_secs(1));
+        assert!(after_answer <= super::PEER_FIRST_LIMIT + Duration::from_secs(1));
+    }
+
     #[tokio::test]
     async fn silent_peer_is_noticed_only_after_it_was_heard() {
         use std::sync::atomic::Ordering::Relaxed;
         use std::time::Duration;
         let limit = Duration::from_millis(1_200);
         let controls = crate::call_media::MediaControls::new();
-        let wait = tokio::time::timeout(limit * 2, super::peer_went_quiet(&controls, limit, |_| {}));
+        let wait = tokio::time::timeout(limit * 2, super::peer_went_quiet(&controls, limit, || true, |_| {}));
         assert!(wait.await.is_err(), "ringing, nothing heard yet");
 
         let talking = controls.clone();
@@ -2018,12 +2056,12 @@ mod call_media_pump_tests {
             }
         });
         let started = std::time::Instant::now();
-        assert!(super::peer_went_quiet(&controls, limit, |_| {}).await);
+        assert!(super::peer_went_quiet(&controls, limit, || false, |_| {}).await);
         assert!(started.elapsed() >= Duration::from_millis(2_900));
         talk.await.unwrap();
 
         controls.request_stop();
-        assert!(!super::peer_went_quiet(&controls, limit, |_| {}).await);
+        assert!(!super::peer_went_quiet(&controls, limit, || false, |_| {}).await);
     }
 }
 
