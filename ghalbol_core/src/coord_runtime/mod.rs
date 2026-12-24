@@ -41,4 +41,6 @@ pub use register::{
     coord_register_now_json, coord_register_tick,
     rebuild_coord_endpoints_from_listen, schedule_register_presence, sync_published_listen_addrs,
 };
+#[cfg(test)]
+pub(crate) use state::lookup_backoff_test_lock;
 pub use state::{coord_note_relay_bootstrap_addrs, coord_set_local_peer_id};
