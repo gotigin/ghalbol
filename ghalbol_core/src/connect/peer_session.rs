@@ -47,7 +47,7 @@ pub(crate) enum SessionWireItem {
     Mux { channel: u32, payload: Vec<u8> },
     /// A call's picture packet; `waiting` ends when it has been written.
     Video { payload: Vec<u8>, waiting: Waiting },
-    /// A call invitation went out: find out soon whether the peer still hears us.
+    /// Find out soon whether the peer still hears us, see [`ask_still_there`].
     StillThere,
 }
 
@@ -340,12 +340,13 @@ pub(crate) fn queue_mux_for_peer(
     queue_item_for_peer(writers, peer, SessionWireItem::Mux { channel, payload })
 }
 
-/// Queue one picture packet and count it in `backlog` until it is written.
-/// Ask a peer that has just been sent a call invitation whether it is still there.
+/// Ask a peer whether it is still there, and close the session if it does not answer: after a call
+/// invitation, after a change of our network, and when the peer asks for a new connection.
 pub(crate) fn ask_still_there(writers: &SessionWriters, peer: &SessionPeer) {
     let _ = queue_item_for_peer(writers, peer, SessionWireItem::StillThere);
 }
 
+/// Queue one picture packet and count it in `backlog` until it is written.
 pub(crate) fn queue_video_for_peer(
     writers: &SessionWriters,
     peer: &SessionPeer,
@@ -690,7 +691,7 @@ pub(crate) async fn start_session_io<R, W>(
             outbox.still_there.take_if(|since| since.elapsed() >= STILL_THERE_FOR);
             let still_there = outbox.still_there.is_some();
             if still_there && path_w.unanswered(Instant::now()) >= NO_ANSWER_LIMIT {
-                native_log::info("connect", "no answer after a call invitation".to_string());
+                native_log::info("connect", "the peer does not answer".to_string());
                 break;
             }
             let pictures = pictures_at.is_none_or(|t| t.elapsed() < PATH_CHECK_FOR);

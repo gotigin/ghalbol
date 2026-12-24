@@ -364,6 +364,10 @@ fn run_connect_upkeep(
             ),
         );
         crate::coord_runtime::coord_invalidate_presence_on_network_change();
+        // A session of the old network looks open for a long time, and nothing arrives on it.
+        for peer in registry.session_peers() {
+            super::peer_session::ask_still_there(&registry.writers, &peer);
+        }
     }
     crate::coord_runtime::coord_register_tick(&[]);
 
@@ -425,6 +429,8 @@ fn run_connect_upkeep(
             // Skip only when a live writer exists — a stale registry entry must not
             // block WAN bridge accept (cell↔Wi‑Fi calls).
             if super::peer_session::writer_open_for_peer(&reg.writers, &caller) {
+                // They ask because they have none: ours may be dead without our knowing.
+                super::peer_session::ask_still_there(&reg.writers, &caller);
                 continue;
             }
             let now_ms = chrono_now_ms();
