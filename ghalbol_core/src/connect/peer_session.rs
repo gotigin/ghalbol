@@ -91,6 +91,11 @@ impl Outbox {
 #[cfg(any(target_os = "linux", target_os = "android"))]
 const MAX_UNSENT_BYTES: u32 = 4 * 1024;
 
+/// A connection on which the peer's system confirms nothing for this long is closed. When a peer
+/// changes networks its old connection stays open here, and a call sent into it would be lost.
+#[cfg(any(target_os = "linux", target_os = "android"))]
+const UNCONFIRMED_LIMIT: Duration = Duration::from_secs(4);
+
 /// While pictures go out, ask this often how long the way takes. Every version answers.
 const PATH_CHECK: Duration = Duration::from_millis(500);
 const PATH_CHECK_FOR: Duration = Duration::from_secs(2);
@@ -99,7 +104,11 @@ const PATH_CHECK_FOR: Duration = Duration::from_secs(2);
 pub(crate) fn tune_for_calls(stream: &TcpStream) {
     let _ = stream.set_nodelay(true);
     #[cfg(any(target_os = "linux", target_os = "android"))]
-    let _ = socket2::SockRef::from(stream).set_tcp_notsent_lowat(MAX_UNSENT_BYTES);
+    {
+        let socket = socket2::SockRef::from(stream);
+        let _ = socket.set_tcp_notsent_lowat(MAX_UNSENT_BYTES);
+        let _ = socket.set_tcp_user_timeout(Some(UNCONFIRMED_LIMIT));
+    }
 }
 
 struct ActiveSession {
