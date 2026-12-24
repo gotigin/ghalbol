@@ -33,12 +33,9 @@ remove	Poista
 share	Jaa kutsu
 paste	Liitä kutsulinkki
 paste_body	Liitä ghalbol://- tai https://ghalbol.com/connect/-linkki.
-add	Lisää yhteystieto julkisella avaimella
-add_body	Vieras tallentaa isännän julkisen avaimen. Isäntä ei tarvitse ensin sinun avaintasi.
 none	Ei vielä yhteystietoja
 blocked	Estetyt yhteystiedot
-blocked_empty	Ei estettyjä yhteystietoja. Liitä julkinen avain alle, niin voit estää jonkun, joka on jo listallasi.
-blocked_help	Liitä julkinen avain alle ja poista esto napauttamalla Vaihda esto.
+blocked_empty	Ei estettyjä yhteystietoja.
 tap_to_resend	Lähetä uudelleen napauttamalla
 decline	Hylkää
 flip_camera	Käännä kamera
@@ -136,30 +133,21 @@ release_to_send	{time} · lähetä vapauttamalla
 unmute	Poista mykistys
 send_a_file	Lähetä tiedosto
 joining	Liitytään…
-contacts_pane_body	Ihmiset, joiden kanssa keskustelet. Lisää julkisella avaimella, nimeä uudelleen tai poista. Esto koskee vain tätä laitetta.
-nav_contacts	Yhteystiedot — lisää, nimeä uudelleen tai poista julkisella avaimella
 nav_blocked	Estetyt yhteystiedot — henkilöt, jotka estit tällä laitteella
 contacts_help_no_chat	Avaa ensin keskustelu, jos haluat nimetä yhteystiedon uudelleen tai poistaa sen. Kirjoita uusi nimi kenttään Näyttönimi ja valitse Tallenna; jos jätät nimen tyhjäksi ja valitset Tallenna, yhteystieto poistetaan.
 contacts_help_open_chat	Avoin keskustelu: {key}\nKirjoita uusi nimi kenttään Näyttönimi → Tallenna nimeää uudelleen.\nTyhjennä nimi ja valitse Tallenna, niin yhteystieto poistetaan.
-invite_pane_body	Jaa kutsusi, jotta vieras voi tallentaa julkisen avaimesi ja soittaa. Et tarvitse ensin hänen avaintaan.
 show_qr_invitation	Näytä QR-kutsu
 copy_invitation_link	Kopioi kutsulinkki
 copy_public_key	Kopioi julkinen avain
 join_someone	Liity jonkun kutsulla
-nav_paste_invite	Liitä kutsulinkki tai ghalbol://-URI
 nav_scan_invite	Skannaa kutsun QR kameralla
 nav_qr_picture	Liity QR-kuvasta — PNG tai JPEG
 your_qr_invitation	QR-kutsusi
-invite_qr_body	QR sisältää https://ghalbol.com-kutsusi (julkinen avain ja näyttönimi). Toinen henkilö napauttaa Liity ja skannaa koodin tai liittää linkin.
 copy_link	Kopioi linkki
 invitation_link	Kutsulinkki
-scan_body	Osoita kameralla Ghal Bol -kutsun QR-koodia (https://ghalbol.com/connect/… tai ghalbol://). Esikatselu näkyy alla; skannaus jatkuu, kunnes kutsu luetaan tai palaat Takaisin.
 scan_again	Skannaa uudelleen
 choose_qr_picture	Valitse QR-kuva
 pictures	Kuvat
-your_identity	Identiteettisi
-identity_blurb	QR ja kutsulinkit sisältävät identiteettisi julkisen avaimen — eivät IP-osoitteita. Kun joku lisää sinut, sovellus löytää sinut koordinaatiopalvelun tai saman Wi‑Fi-verkon kautta tai kun itse yhdistät häneen.
-identity_detail	Nimiavaruus: {namespace}\nIdentiteetti (jaa tämä):\n{key}
 display_name_title	Näyttönimi kutsuissa
 display_name_help	Valinnainen nimi, jonka vieraat näkevät skannatessaan QR-koodisi. Tallennetaan tälle laitteelle.
 your_name_optional	Nimesi (valinnainen)
@@ -180,7 +168,6 @@ current_password	Nykyinen salasana
 new_password	Uusi salasana
 confirm_new_password	Vahvista uusi salasana
 paste_keystore_backup	Liitä avainsäilön JSON-varmuuskopio
-public_key	Julkinen avain
 display_name	Näyttönimi
 custom_status	Oma tila
 status_available	Tavoitettavissa
@@ -403,3 +390,6 @@ report	Ilmoita
 report_body	Kirjoita osoitteeseen {email}, mitä tapahtui. Voit myös estää henkilön.
 problem_nav	Ghal Bolissa oli ongelma — lähetä raportti
 problem_body	Raportti kertoo, missä sovellus epäonnistui. Siinä ei ole viestejä, nimiä eikä avaimia.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol on päällä — voit vastaanottaa viestejä ja puheluita

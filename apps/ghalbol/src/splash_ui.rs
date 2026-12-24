@@ -1240,13 +1240,8 @@ script_mod! {
                                     draw_text.color: #0B1220
                                     draw_text.text_style.font_size: 24
                                 }
-                                contacts_body_lbl := Selectable{
-                                    width: Fill
-                                    text: "People you chat with. Add by public key, rename, or remove. Blocking is local to this device."
-                                    draw_text.color: #5A6B7D
-                                }
-                                contacts_button := HubDestBtn{ text: "Contacts — add, rename, or remove by public key" }
-                                add_contact_button := HubDestBtn{ text: "Add contact by public key" }
+                                contacts_button := HubDestBtn{ text: "Contacts" }
+                                add_contact_button := HubDestBtn{ text: "Add contact" }
                                 blocked_button := HubDestBtn{ text: "Blocked contacts — people you blocked on this device" }
                             }
                             }
@@ -1271,22 +1266,22 @@ script_mod! {
                                     draw_text.color: #0B1220
                                     draw_text.text_style.font_size: 24
                                 }
-                                invite_body_lbl := Selectable{
-                                    width: Fill
-                                    text: "Share your invitation so a guest can store your public key and dial. You do not need theirs first."
-                                    draw_text.color: #5A6B7D
-                                }
                                 invite_button_id := StackPrimaryBtn{ text: "Show QR invitation" }
                                 ActionStack{
                                     invite_copy_button := StackSecondaryBtn{ text: "Copy invitation link" }
-                                    key_copy_button := StackSecondaryBtn{ text: "Copy public key" }
+                                }
+                                invite_note_lbl := Selectable{
+                                    width: Fill
+                                    visible: false
+                                    text: ""
+                                    draw_text.color: #5A6B7D
                                 }
                                 join_title_lbl := Selectable{
                                     text: "Join someone"
                                     draw_text.color: #0B1220
                                     draw_text.text_style.font_size: 18
                                 }
-                                join_nav_button := HubDestBtn{ text: "Paste invitation link or ghalbol:// URI" }
+                                join_nav_button := HubDestBtn{ text: "Paste invitation link" }
                                 scan_nav_button := HubDestBtn{ text: "Scan invitation QR with camera" }
                                 scan_file_button := HubDestBtn{ text: "Join from QR picture — PNG or JPEG" }
                             }
@@ -1312,21 +1307,6 @@ script_mod! {
                                     draw_text.color: #0B1220
                                     draw_text.text_style.font_size: 24
                                 }
-                                identity_blurb_lbl := Selectable{
-                                    width: Fill
-                                    text: state.identity_blurb
-                                    draw_text.color: #5A6B7D
-                                }
-                                identity_title_lbl := Selectable{
-                                    text: "Your identity"
-                                    draw_text.color: #0B1220
-                                    draw_text.text_style.font_size: 18
-                                }
-                                identity_detail_lbl := Selectable{
-                                    width: Fill
-                                    text: state.identity_detail
-                                    draw_text.color: #0B1220
-                                }
                                 display_name_title_lbl := Selectable{
                                     text: "Display name on invitations"
                                     draw_text.color: #0B1220
@@ -1342,6 +1322,12 @@ script_mod! {
                                     width: Fill
                                 }
                                 save_display_name_button := StackSecondaryBtn{ text: "Save display name" }
+                                settings_note_lbl := Selectable{
+                                    width: Fill
+                                    visible: false
+                                    text: ""
+                                    draw_text.color: #5A6B7D
+                                }
                                 hide_address_switch := Switch{ text: "Hide my address" }
                                 hide_address_warning_lbl := WarningText{
                                     text: "This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted."
@@ -1355,6 +1341,7 @@ script_mod! {
                                     key_button := StackSecondaryBtn{ text: "Show private key" }
                                     backup_button := StackSecondaryBtn{ text: "Export backup" }
                                     password_button := StackSecondaryBtn{ text: "Change password" }
+                                    key_copy_button := StackSecondaryBtn{ text: "Copy public key" }
                                 }
                                 biometric_enable_button := HubDestBtn{ text: "Enable biometric unlock" visible: false }
                                 biometric_disable_button := StackSecondaryBtn{ text: "Disable biometric unlock" visible: false }
@@ -1537,7 +1524,7 @@ script_mod! {
                                 spacing: 8
                                 align: Align{y: 0.5}
                                 pk_input := Field{
-                                    empty_text: "Public key"
+                                    empty_text: "Display name"
                                     width: Fill
                                     height: Fit
                                 }

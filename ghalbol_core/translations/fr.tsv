@@ -37,12 +37,9 @@ remove	Supprimer
 share	Partager l’invitation
 paste	Coller le lien d’invitation
 paste_body	Collez un lien ghalbol:// ou https://ghalbol.com/connect/.
-add	Ajouter un contact par clé publique
-add_body	L’invité enregistre la clé publique de l’hôte. L’hôte n’a pas besoin de la vôtre d’abord.
 none	Aucun contact pour l’instant
 blocked	Contacts bloqués
-blocked_empty	Aucun contact bloqué. Collez une clé publique ci-dessous pour bloquer quelqu’un de votre liste.
-blocked_help	Collez une clé publique ci-dessous et touchez Bloquer/débloquer pour débloquer.
+blocked_empty	Aucun contact bloqué.
 tap_to_resend	Touchez pour renvoyer
 decline	Refuser
 flip_camera	Changer de caméra
@@ -144,34 +141,25 @@ release_to_send	{time} · relâchez pour envoyer
 unmute	Réactiver le micro
 send_a_file	Envoyer un fichier
 joining	Connexion…
-contacts_pane_body	Les personnes avec qui vous discutez. Ajoutez-les par clé publique, renommez-les ou supprimez-les. Le blocage ne s’applique qu’à cet appareil.
-nav_contacts	Contacts — ajouter, renommer ou supprimer par clé publique
 nav_blocked	Contacts bloqués — personnes bloquées sur cet appareil
 contacts_help_no_chat	Ouvrez d’abord une discussion pour renommer ou supprimer ce contact. Saisissez un nouveau nom dans Nom affiché, puis Enregistrer pour renommer ; laissez le nom vide et Enregistrer pour supprimer.
 contacts_help_open_chat	Discussion ouverte : {key}\nSaisissez un nouveau nom dans Nom affiché → Enregistrer pour renommer.\nEffacez le nom et Enregistrer pour supprimer.
 
 # ——— Invite ———
-invite_pane_body	Partagez votre invitation pour qu’un invité enregistre votre clé publique et vous appelle. Vous n’avez pas besoin de la sienne d’abord.
 show_qr_invitation	Afficher l’invitation QR
 copy_invitation_link	Copier le lien d’invitation
 copy_public_key	Copier la clé publique
 join_someone	Rejoindre quelqu’un
-nav_paste_invite	Coller un lien d’invitation ou une URI ghalbol://
 nav_scan_invite	Scanner le QR d’invitation avec la caméra
 nav_qr_picture	Rejoindre depuis une image QR — PNG ou JPEG
 your_qr_invitation	Votre invitation QR
-invite_qr_body	Le QR contient votre invitation https://ghalbol.com (clé publique et nom affiché). L’autre personne touche Rejoindre et scanne ce code, ou colle le lien.
 copy_link	Copier le lien
 invitation_link	Lien d’invitation
-scan_body	Pointez la caméra vers un QR d’invitation Ghal Bol (https://ghalbol.com/connect/… ou ghalbol://). Aperçu ci-dessous ; le scan continue jusqu’à la lecture d’une invitation ou jusqu’à Retour.
 scan_again	Scanner à nouveau
 choose_qr_picture	Choisir une image QR
 pictures	Images
 
 # ——— Settings ———
-your_identity	Votre identité
-identity_blurb	Le QR et les liens d’invitation contiennent la clé publique de votre identité — pas d’adresse IP. Une fois que quelqu’un vous a ajouté, l’app vous trouve via la coordination, le même Wi‑Fi ou quand vous vous connectez à lui.
-identity_detail	Espace de noms : {namespace}\nIdentité (à partager) :\n{key}
 display_name_title	Nom affiché sur les invitations
 display_name_help	Nom facultatif que voient les invités en scannant votre QR. Enregistré sur cet appareil.
 your_name_optional	Votre nom (facultatif)
@@ -192,7 +180,6 @@ current_password	Mot de passe actuel
 new_password	Nouveau mot de passe
 confirm_new_password	Confirmer le nouveau mot de passe
 paste_keystore_backup	Coller la sauvegarde JSON du coffre de clés
-public_key	Clé publique
 display_name	Nom affiché
 custom_status	Statut personnalisé
 status_available	Disponible
@@ -425,3 +412,6 @@ report	Signaler
 report_body	Écrivez à {email} ce qui s'est passé. Vous pouvez aussi bloquer cette personne.
 problem_nav	Ghal Bol a rencontré un problème — envoyer un rapport
 problem_body	Le rapport indique où l'application a échoué. Il ne contient ni messages, ni noms, ni clés.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol est actif — vous pouvez recevoir des messages et des appels

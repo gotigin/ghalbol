@@ -79,7 +79,7 @@ fn open(address: &str) -> Result<(), String> {
         return Err("android context is not installed".into());
     }
     const FLAG_ACTIVITY_NEW_TASK: i32 = 0x1000_0000;
-    let ctx = ndk_context::android_context();
+    let ctx = crate::android_app::current();
     let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
     vm.attach_current_thread(|env| -> jni::errors::Result<()> {
         let activity = unsafe { JObject::from_raw(env, ctx.context() as jni::sys::jobject) };

@@ -152,10 +152,19 @@ impl PreferencesV1 {
 }
 
 /// Encrypt the private part of a file written by an earlier version.
-pub(crate) fn seal_private_preferences(cfg: &StorageConfig) -> Result<(), KeystoreStorageError> {
+pub(crate) fn seal_private_preferences(
+    cfg: &StorageConfig,
+    own_public_key: Option<&str>,
+) -> Result<(), KeystoreStorageError> {
     with_prefs_io(|| {
         if read_preferences(cfg)?.has_plain_private() {
-            save_preferences_v1(cfg, &load_preferences_v1(cfg)?)?;
+            let mut prefs = load_preferences_v1(cfg)?;
+            // The Flutter version kept the person's own name under their public key.
+            if prefs.local_display_name.is_none() {
+                prefs.local_display_name = own_public_key
+                    .and_then(|key| prefs.peer_display_aliases.remove(&key.to_lowercase()));
+            }
+            save_preferences_v1(cfg, &prefs)?;
         }
         Ok(())
     })
@@ -394,7 +403,7 @@ pub fn sanitize_peer_display_alias(raw: &str) -> Option<String> {
     }
     const MAX: usize = 64;
     if t.len() > MAX {
-        t.truncate(MAX);
+        t.truncate(t.floor_char_boundary(MAX));
         while !t.is_empty() && t.ends_with(' ') {
             t.pop();
         }
@@ -667,7 +676,7 @@ mod tests {
         let path = preferences_v1_path(&cfg).unwrap();
         fs::create_dir_all(path.parent().unwrap()).unwrap();
         fs::write(&path, r#"{"format_version":1,"hide_address":true}"#).unwrap();
-        seal_private_preferences(&cfg).unwrap();
+        seal_private_preferences(&cfg, None).unwrap();
         assert!(!fs::read_to_string(&path).unwrap().contains("hide_address"));
         assert!(hide_address_get(&cfg).unwrap());
         hide_address_set(&cfg, false).unwrap();
@@ -733,6 +742,12 @@ mod tests {
         assert_eq!(p.coord_base_url, None);
         assert_eq!(p.availability_status.as_deref(), Some("Ok"));
         assert_eq!(p.ui_locale.as_deref(), Some("en"));
+    }
+
+    #[test]
+    fn a_long_name_is_cut_between_letters() {
+        let name = sanitize_peer_display_alias(&"नदी ".repeat(20)).unwrap();
+        assert!(name.len() <= 64 && name.starts_with("नदी नदी"));
     }
 
     #[test]

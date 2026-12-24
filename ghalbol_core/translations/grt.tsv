@@ -37,12 +37,9 @@ remove	Galbo
 share	Invitation-ko ra·rimbo
 paste	Invitation link paste ka·bo
 paste_body	ghalbol:// ba https://ghalbol.com/connect/ link-ko paste ka·bo.
-add	Mesokna chabi-chi contact add ka·bo
-add_body	Guest-a host-ni mesokna chabi-ko ra·kinga. Host-na nang·ni chabi-ko skang nangja.
 none	Da·o ba·sa contact dongja
 blocked	Block ka·gipa contactrang
-blocked_empty	Block ka·gipa contact dongja. Nang·ni list-o dongenggipa mande-ko block ka·na ning·o mesokna chabi-ko paste ka·bo.
-blocked_help	Ning·o mesokna chabi-ko paste ka·bo, aro block-ko ong·katna «Block dakgrikbo»-ko tipbo.
+blocked_empty	Block ka·gipa contact dongja.
 tap_to_resend	Gimik watatna tipbo
 decline	Ra·jawa
 flip_camera	Camera dakgrikbo
@@ -144,34 +141,25 @@ release_to_send	{time} · watatna an·tibo
 unmute	Ku·rang ka·bo
 send_a_file	File watatbo
 joining	Bakrimenga…
-contacts_pane_body	Nang·a golpo ka·gipa mande-rang. Mesokna chabi-chi add ka·bo, bimung dakgrikbo, ba galbo. Block ka·ana ia device-o mancha.
-nav_contacts	Contactrang — mesokna chabi-chi add ka·bo, bimung dakgrikbo ba galbo
 nav_blocked	Block ka·gipa contactrang — ia device-o nang·a block ka·gipa mande-rang
 contacts_help_no_chat	Uan contact-ni bimung dakgrikna ba galna skang golpo-ko ka·bo. «Mesokna bimung»-o gital bimung seokbo, uni ja·mano Ra·kingbo; galna bimung-ko kangkalbo aro Ra·kingbo.
 contacts_help_open_chat	Ka·gipa golpo: {key}\n«Mesokna bimung»-o gital bimung seokbo → bimung dakgrikna Ra·kingbo.\nGalna bimung-ko kangkalbo aro Ra·kingbo.
 
 # ——— Invite ———
-invite_pane_body	Guest-a nang·ni mesokna chabi-ko ra·kingna aro call ka·na nang·ni invitation-ko ra·rimbo. Uamang·ni chabi-ko skang nangja.
 show_qr_invitation	QR invitation mesokbo
 copy_invitation_link	Invitation link copy ka·bo
 copy_public_key	Mesokna chabi copy ka·bo
 join_someone	Sawiba-ming bakrimbo
-nav_paste_invite	Invitation link ba ghalbol:// URI paste ka·bo
 nav_scan_invite	Camera-chi invitation QR scan ka·bo
 nav_qr_picture	QR-ni sawi-oni bakrimbo — PNG ba JPEG
 your_qr_invitation	Nang·ni QR invitation
-invite_qr_body	QR-o nang·ni https://ghalbol.com invitation dong·a (mesokna chabi aro mesokna bimung). Gipin mande-a Bakrimbo-ko tipa aro ia code-ko scan ka·a, ba link-ko paste ka·a.
 copy_link	Link copy ka·bo
 invitation_link	Invitation link
-scan_body	Camera-ko Ghal Bol invitation QR-chi (https://ghalbol.com/connect/… ba ghalbol://) nikatbo. Ning·o nikna man·a; invitation-ko poraina ba nang·a Ja·man re·angna skang scan ka·enggen.
 scan_again	Gimik scan ka·bo
 choose_qr_picture	QR-ni sawi sebo
 pictures	Sawirang
 
 # ——— Settings ———
-your_identity	Nang·ni identity
-identity_blurb	QR aro invitation linkrang-o nang·ni identity-ni mesokna chabi dong·a — IP address dongja. Sawiba nang·na add ka·ode, app-a coordination server, sakantang Wi‑Fi, ba nang·a uamang·ming bakrimode nang·na sandia.
-identity_detail	Namespace: {namespace}\nIdentity (ia-ko ra·rimbo):\n{key}
 display_name_title	Invitation-o mesokna bimung
 display_name_help	Guestrang-a nang·ni QR-ko scan ka·ode nikgipa bimung, nang·a ske·ode. Ia device-o ra·kinga.
 your_name_optional	Nang·ni bimung (ske·ode)
@@ -192,7 +180,6 @@ current_password	Da·oni password
 new_password	Gital password
 confirm_new_password	Gital password-ko gimik seokbo
 paste_keystore_backup	Keystore JSON backup paste ka·bo
-public_key	Mesokna chabi
 display_name	Mesokna bimung
 custom_status	An·tangni status
 status_available	Dong·a
@@ -425,3 +412,6 @@ report	Report ka·bo
 report_body	Maiko ong·ahachim uko {email}-ona sebo. Na·a ia mandeko block-ba ka·na man·gen.
 problem_nav	Ghal Bol-o jelgni ong·aha — report watatbo
 problem_body	App bano gital ong·jahachim uko report agana. Iano katta, bimung aro chabi dongja.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol on ong·enga — na·a katta aro callko man·gen

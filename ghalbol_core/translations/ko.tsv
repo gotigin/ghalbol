@@ -37,12 +37,9 @@ remove	삭제
 share	초대 공유
 paste	초대 링크 붙여넣기
 paste_body	ghalbol:// 또는 https://ghalbol.com/connect/ 링크를 붙여넣으세요.
-add	공개 키로 연락처 추가
-add_body	게스트가 호스트의 공개 키를 저장합니다. 호스트가 먼저 내 공개 키를 가지고 있을 필요는 없습니다.
 none	아직 연락처가 없습니다
 blocked	차단한 연락처
-blocked_empty	차단한 연락처가 없습니다. 목록에 있는 사람을 차단하려면 아래에 공개 키를 붙여넣으세요.
-blocked_help	차단을 해제하려면 아래에 공개 키를 붙여넣고 '차단 전환'을 탭하세요.
+blocked_empty	차단한 연락처가 없습니다.
 tap_to_resend	탭하여 다시 보내기
 decline	거절
 flip_camera	카메라 전환
@@ -144,34 +141,25 @@ release_to_send	{time} · 손을 떼면 전송
 unmute	음소거 해제
 send_a_file	파일 보내기
 joining	참여 중…
-contacts_pane_body	채팅하는 사람들입니다. 공개 키로 추가하고, 이름을 바꾸거나 삭제할 수 있습니다. 차단은 이 기기에서만 적용됩니다.
-nav_contacts	연락처 — 공개 키로 추가, 이름 변경, 삭제
 nav_blocked	차단한 연락처 — 이 기기에서 차단한 사람
 contacts_help_no_chat	연락처의 이름을 바꾸거나 삭제하려면 먼저 해당 채팅을 여세요. '표시 이름'에 새 이름을 입력하고 '저장'하면 이름이 바뀌고, 이름을 비우고 '저장'하면 삭제됩니다.
 contacts_help_open_chat	열린 채팅: {key}\n'표시 이름'에 새 이름 입력 → '저장'하면 이름 변경.\n이름을 비우고 '저장'하면 삭제.
 
 # ——— Invite ———
-invite_pane_body	초대를 공유하면 게스트가 내 공개 키를 저장하고 전화를 걸 수 있습니다. 상대의 공개 키를 먼저 가지고 있을 필요는 없습니다.
 show_qr_invitation	QR 초대 보기
 copy_invitation_link	초대 링크 복사
 copy_public_key	공개 키 복사
 join_someone	초대로 참여
-nav_paste_invite	초대 링크 또는 ghalbol:// 주소 붙여넣기
 nav_scan_invite	카메라로 초대 QR 스캔
 nav_qr_picture	QR 사진으로 참여 — PNG 또는 JPEG
 your_qr_invitation	내 QR 초대
-invite_qr_body	QR에는 내 https://ghalbol.com 초대(공개 키와 표시 이름)가 담겨 있습니다. 상대방이 '참여'를 탭하고 이 코드를 스캔하거나 링크를 붙여넣으면 됩니다.
 copy_link	링크 복사
 invitation_link	초대 링크
-scan_body	카메라를 Ghal Bol 초대 QR(https://ghalbol.com/connect/… 또는 ghalbol://)에 맞추세요. 아래에 실시간 화면이 표시되며, 초대를 읽거나 '뒤로'를 누를 때까지 스캔이 계속됩니다.
 scan_again	다시 스캔
 choose_qr_picture	QR 사진 선택
 pictures	사진
 
 # ——— Settings ———
-your_identity	내 신원
-identity_blurb	QR과 초대 링크에는 IP 주소가 아니라 내 신원 공개 키가 담깁니다. 누군가 나를 추가하면, 앱은 조정 서버나 같은 Wi‑Fi를 통해, 또는 내가 상대에게 연결할 때 나를 찾습니다.
-identity_detail	네임스페이스: {namespace}\n신원(이것을 공유하세요):\n{key}
 display_name_title	초대에 표시할 이름
 display_name_help	게스트가 내 QR을 스캔할 때 보이는 이름(선택 사항). 이 기기에 저장됩니다.
 your_name_optional	이름(선택 사항)
@@ -192,7 +180,6 @@ current_password	현재 비밀번호
 new_password	새 비밀번호
 confirm_new_password	새 비밀번호 확인
 paste_keystore_backup	키 저장소 JSON 백업 붙여넣기
-public_key	공개 키
 display_name	표시 이름
 custom_status	사용자 지정 상태
 status_available	대화 가능
@@ -425,3 +412,6 @@ report	신고
 report_body	무슨 일이 있었는지 {email}로 알려 주세요. 이 사람을 차단할 수도 있습니다.
 problem_nav	Ghal Bol에 문제가 있었습니다 — 보고서 보내기
 problem_body	보고서는 앱의 어느 부분에서 문제가 생겼는지 알려 줍니다. 메시지, 이름, 키는 들어 있지 않습니다.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol이 켜져 있습니다 — 메시지와 전화를 받을 수 있습니다

@@ -33,12 +33,9 @@ remove	Noņemt
 share	Kopīgot uzaicinājumu
 paste	Ielīmēt uzaicinājuma saiti
 paste_body	Ielīmējiet ghalbol:// vai https://ghalbol.com/connect/ saiti.
-add	Pievienot kontaktu pēc publiskās atslēgas
-add_body	Viesis saglabā saimnieka publisko atslēgu. Saimniekam jūsu atslēga sākumā nav vajadzīga.
 none	Vēl nav kontaktu
 blocked	Bloķētie kontakti
-blocked_empty	Nav bloķētu kontaktu. Ielīmējiet publisko atslēgu zemāk, lai bloķētu kādu, kas jau ir jūsu sarakstā.
-blocked_help	Ielīmējiet publisko atslēgu zemāk un pieskarieties “Bloķēt/atbloķēt”, lai atbloķētu.
+blocked_empty	Nav bloķētu kontaktu.
 tap_to_resend	Pieskarieties, lai sūtītu vēlreiz
 decline	Noraidīt
 flip_camera	Apgriezt kameru
@@ -136,30 +133,21 @@ release_to_send	{time} · atlaidiet, lai nosūtītu
 unmute	Ieslēgt skaņu
 send_a_file	Sūtīt failu
 joining	Pievienojas…
-contacts_pane_body	Cilvēki, ar kuriem tērzējat. Pievienojiet pēc publiskās atslēgas, pārdēvējiet vai noņemiet. Bloķēšana attiecas tikai uz šo ierīci.
-nav_contacts	Kontakti — pievienot, pārdēvēt vai noņemt pēc publiskās atslēgas
 nav_blocked	Bloķētie kontakti — cilvēki, kurus bloķējāt šajā ierīcē
 contacts_help_no_chat	Vispirms atveriet tērzēšanu, lai pārdēvētu vai noņemtu šo kontaktu. Ierakstiet jaunu vārdu laukā “Parādāmais vārds” un nospiediet “Saglabāt”, lai pārdēvētu; atstājiet vārdu tukšu un nospiediet “Saglabāt”, lai noņemtu.
 contacts_help_open_chat	Atvērta tērzēšana: {key}\nIerakstiet jaunu vārdu laukā “Parādāmais vārds” → “Saglabāt”, lai pārdēvētu.\nNotīriet vārdu un nospiediet “Saglabāt”, lai noņemtu.
-invite_pane_body	Kopīgojiet savu uzaicinājumu, lai viesis varētu saglabāt jūsu publisko atslēgu un piezvanīt. Jums viesa atslēga sākumā nav vajadzīga.
 show_qr_invitation	Rādīt QR uzaicinājumu
 copy_invitation_link	Kopēt uzaicinājuma saiti
 copy_public_key	Kopēt publisko atslēgu
 join_someone	Pievienoties kādam
-nav_paste_invite	Ielīmēt uzaicinājuma saiti vai ghalbol:// URI
 nav_scan_invite	Skenēt uzaicinājuma QR ar kameru
 nav_qr_picture	Pievienoties no QR attēla — PNG vai JPEG
 your_qr_invitation	Jūsu QR uzaicinājums
-invite_qr_body	QR satur jūsu https://ghalbol.com uzaicinājumu (publisko atslēgu un parādāmo vārdu). Otra persona pieskaras “Pievienoties” un noskenē šo kodu vai ielīmē saiti.
 copy_link	Kopēt saiti
 invitation_link	Uzaicinājuma saite
-scan_body	Pavērsiet kameru pret Ghal Bol uzaicinājuma QR (https://ghalbol.com/connect/… vai ghalbol://). Priekšskatījums ir zemāk; skenēšana turpinās, līdz tiek nolasīts uzaicinājums vai nospiežat “Atpakaļ”.
 scan_again	Skenēt vēlreiz
 choose_qr_picture	Izvēlieties QR attēlu
 pictures	Attēli
-your_identity	Jūsu identitāte
-identity_blurb	QR un uzaicinājuma saites satur jūsu identitātes publisko atslēgu — nevis IP adreses. Kad kāds jūs pievieno, lietotne jūs atrod ar koordinācijas palīdzību, tajā pašā Wi‑Fi tīklā vai kad jūs sazināties ar viņu.
-identity_detail	Nosaukumvieta: {namespace}\nIdentitāte (kopīgojiet šo):\n{key}
 display_name_title	Parādāmais vārds uzaicinājumos
 display_name_help	Neobligāts vārds, ko viesi redz, noskenējot jūsu QR. Saglabāts šajā ierīcē.
 your_name_optional	Jūsu vārds (neobligāti)
@@ -180,7 +168,6 @@ current_password	Pašreizējā parole
 new_password	Jaunā parole
 confirm_new_password	Apstipriniet jauno paroli
 paste_keystore_backup	Ielīmējiet atslēgu krātuves JSON rezerves kopiju
-public_key	Publiskā atslēga
 display_name	Parādāmais vārds
 custom_status	Pielāgots statuss
 status_available	Pieejams
@@ -403,3 +390,6 @@ report	Ziņot
 report_body	Rakstiet uz {email}, kas notika. Varat šo personu arī bloķēt.
 problem_nav	Ghal Bol radās problēma — nosūtīt atskaiti
 problem_body	Atskaite norāda, kur lietotne kļūdījās. Tajā nav ziņu, vārdu vai atslēgu.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol ir ieslēgts — varat saņemt ziņas un zvanus

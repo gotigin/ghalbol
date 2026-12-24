@@ -32,7 +32,7 @@ pub const EN: &[(&str, &str)] = &[
     ("hero_alt", "Ghal Bol: private encrypted messaging and calls"),
     ("product_eyebrow", "Product"),
     ("product_title", "Ghal Bol messenger"),
-    ("product_lead", "The shipping product under the Ghal Bol brand — end-to-end encrypted 1:1 text, voice notes and files through the delivery mailbox, delivery and read receipts, and native voice/video calls. No customer cloud plan is required. The public app name is Ghal Bol (com.ghalbol)."),
+    ("product_lead", "The shipping product under the Ghal Bol brand — end-to-end encrypted 1:1 text, voice notes and files through the delivery mailbox, delivery and read receipts, and native voice/video calls. The public app name is Ghal Bol (com.ghalbol)."),
     ("feat_e2e_title", "End-to-end chat"),
     ("feat_e2e_body", "Messages are sealed on your device. The delivery mailbox holds only opaque ciphertext until the recipient acknowledges it."),
     ("feat_call_title", "Voice & video calls"),

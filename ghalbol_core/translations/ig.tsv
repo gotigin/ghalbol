@@ -37,12 +37,9 @@ remove	Wepụ
 share	Kesaa ọkpụkpọ
 paste	Mado njikọ ọkpụkpọ
 paste_body	Mado njikọ ghalbol:// ma ọ bụ https://ghalbol.com/connect/.
-add	Tinye kọntaktị site na igodo ọha
-add_body	Ọbịa na-echekwa igodo ọha nke onye ọkpụkpọ. Onye ọkpụkpọ achọghị nke gị na mbụ.
 none	Enweghị kọntaktị ka ugbu a
 blocked	Kọntaktị egbochiri
-blocked_empty	Enweghị kọntaktị egbochiri. Mado igodo ọha n'okpuru ka ị gbochie onye nọbu na ndepụta gị.
-blocked_help	Mado igodo ọha n'okpuru wee pịa Gbochie/kwe ka ị kwụsị igbochi.
+blocked_empty	Enweghị kọntaktị egbochiri.
 tap_to_resend	Pịa ka i zigaghachi
 decline	Jụ
 flip_camera	Tụgharịa kamera
@@ -144,34 +141,25 @@ release_to_send	{time} · hapụ ka i ziga
 unmute	Meghee olu
 send_a_file	Ziga faịlụ
 joining	Na-esonye…
-contacts_pane_body	Ndị gị na ha na-akparịta ụka. Tinye site na igodo ọha, gbanwee aha, ma ọ bụ wepụ. Igbochi na-arụ ọrụ naanị na ngwaọrụ a.
-nav_contacts	Kọntaktị — tinye, gbanwee aha, ma ọ bụ wepụ site na igodo ọha
 nav_blocked	Kọntaktị egbochiri — ndị i gbochiri na ngwaọrụ a
 contacts_help_no_chat	Buru ụzọ mepee nkata ka ị gbanwee aha ma ọ bụ wepụ kọntaktị ahụ. Pịnye aha ọhụrụ na Aha ngosi, wee pịa Chekwaa ka ị gbanwee aha; hapụ aha ahụ efu wee pịa Chekwaa ka i wepụ.
 contacts_help_open_chat	Nkata mepere emepe: {key}\nPịnye aha ọhụrụ na Aha ngosi → Chekwaa ka ị gbanwee aha.\nHichapụ aha ahụ wee pịa Chekwaa ka i wepụ.
 
 # ——— Invite ———
-invite_pane_body	Kesaa ọkpụkpọ gị ka ọbịa nwee ike ichekwa igodo ọha gị wee kpọọ gị oku. Ị chọghị nke ha na mbụ.
 show_qr_invitation	Gosi ọkpụkpọ QR
 copy_invitation_link	Detuo njikọ ọkpụkpọ
 copy_public_key	Detuo igodo ọha
 join_someone	Sonyere mmadụ
-nav_paste_invite	Mado njikọ ọkpụkpọ ma ọ bụ URI ghalbol://
 nav_scan_invite	Nyochaa QR ọkpụkpọ site na kamera
 nav_qr_picture	Sonye site na foto QR — PNG ma ọ bụ JPEG
 your_qr_invitation	Ọkpụkpọ QR gị
-invite_qr_body	QR ahụ nwere ọkpụkpọ https://ghalbol.com gị (igodo ọha na aha ngosi). Onye nke ọzọ na-apị Sonye wee nyochaa koodu a, ma ọ bụ mado njikọ ahụ.
 copy_link	Detuo njikọ
 invitation_link	Njikọ ọkpụkpọ
-scan_body	Tụọ kamera na QR ọkpụkpọ Ghal Bol (https://ghalbol.com/connect/… ma ọ bụ ghalbol://). Nlele ndụ dị n'okpuru; nyocha na-aga n'ihu ruo mgbe a gụrụ ọkpụkpọ ma ọ bụ ị laghachi Azụ.
 scan_again	Nyochaa ọzọ
 choose_qr_picture	Họrọ foto QR
 pictures	Foto
 
 # ——— Settings ———
-your_identity	Njirimara gị
-identity_blurb	QR na njikọ ọkpụkpọ nwere igodo ọha nke njirimara gị — ọ bụghị adreesị IP. Mgbe mmadụ tinyere gị, ngwa ahụ na-achọta gị site na nhazi, otu Wi‑Fi ahụ, ma ọ bụ mgbe ị jikọrọ na ha.
-identity_detail	Oghere aha: {namespace}\nNjirimara (kesaa nke a):\n{key}
 display_name_title	Aha ngosi na ọkpụkpọ
 display_name_help	Aha nhọrọ ndị ọbịa na-ahụ mgbe ha nyochara QR gị. Echekwara ya na ngwaọrụ a.
 your_name_optional	Aha gị (nhọrọ)
@@ -192,7 +180,6 @@ current_password	Okwuntughe ugbu a
 new_password	Okwuntughe ọhụrụ
 confirm_new_password	Kwado okwuntughe ọhụrụ
 paste_keystore_backup	Mado ndabere JSON nke ebe nchekwa igodo
-public_key	Igodo ọha
 display_name	Aha ngosi
 custom_status	Ọnọdụ nke gị
 status_available	Ọ dị njikere
@@ -425,3 +412,6 @@ report	Kpesa
 report_body	Degara {email} ihe mere. Ị nwekwara ike igbochi onye a.
 problem_nav	Ghal Bol nwere nsogbu — zipu akụkọ
 problem_body	Akụkọ ahụ na-ekwu ebe ngwa ahụ dara. O nweghị ozi, aha ma ọ bụ igodo.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol na-arụ ọrụ — ị nwere ike ịnata ozi na oku

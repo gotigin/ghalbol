@@ -1,8 +1,8 @@
 # Identity model
 
-Ghal Bol uses a **local-first cryptographic identity** combined with optional premium infrastructure (see [PREMIUM_SERVICES.md](PREMIUM_SERVICES.md)). Communication and payments are intentionally separate.
+Ghal Bol uses a **local-first cryptographic identity**.
 
-The coordination server does **not** own identities. Identity exists independently from phone numbers, email, centralized accounts, and payment providers.
+The coordination server does **not** own identities. Identity exists independently from phone numbers, email, and centralized accounts.
 
 ---
 
@@ -199,6 +199,5 @@ See `ghalbol_core/src/host.rs` and `apps/ghalbol/src/main.rs`.
 ## Related docs
 
 - [MULTI_ALGO.md](MULTI_ALGO.md) — multi-algorithm identity spec, identity vs transport/E2E
-- [PREMIUM_SERVICES.md](PREMIUM_SERVICES.md) — paid Tier 3 relay, payment rails, membership vs identity
 - [GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md) — invites and coordination lookup
 - [TRANSPORT.md](TRANSPORT.md) — WAN/LAN dial policy

@@ -53,7 +53,7 @@ pub(crate) fn resolved_storage_config(ns: &str) -> StorageConfig {
 
 const UI_DATA_DIR_NAME: &str = "ghalbol";
 /// Store folder name written before the `ghal_bol` → `ghalbol` rename.
-const LEGACY_UI_DATA_DIR_NAME: &str = "ghal_bol";
+pub(crate) const LEGACY_UI_DATA_DIR_NAME: &str = "ghal_bol";
 /// Unencrypted stores of earlier versions. The names still identify each store and its lock file.
 pub(crate) const CONTACTS_FILE: &str = "contacts_v1.json";
 pub(crate) const TRANSCRIPT_FILE: &str = "chat_transcript_v1.json";

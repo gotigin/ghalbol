@@ -37,12 +37,9 @@ remove	Kendu
 share	Partekatu gonbidapena
 paste	Itsatsi gonbidapen-esteka
 paste_body	Itsatsi ghalbol:// edo https://ghalbol.com/connect/ esteka bat.
-add	Gehitu kontaktua gako publikoaren bidez
-add_body	Gonbidatuak ostalariaren gako publikoa gordetzen du. Ostalariak ez du zurea behar lehenik.
 none	Oraindik ez dago kontakturik
 blocked	Blokeatutako kontaktuak
-blocked_empty	Ez dago blokeatutako kontakturik. Itsatsi gako publiko bat behean, zure zerrendan dagoen norbait blokeatzeko.
-blocked_help	Itsatsi gako publiko bat behean eta sakatu Aldatu blokeoa desblokeatzeko.
+blocked_empty	Ez dago blokeatutako kontakturik.
 tap_to_resend	Sakatu berriro bidaltzeko
 decline	Ukatu
 flip_camera	Aldatu kamera
@@ -144,34 +141,25 @@ release_to_send	{time} · askatu bidaltzeko
 unmute	Aktibatu soinua
 send_a_file	Bidali fitxategi bat
 joining	Batzen…
-contacts_pane_body	Zurekin txateatzen duten pertsonak. Gehitu gako publikoaren bidez, aldatu izena edo kendu. Blokeoa gailu honetan bakarrik aplikatzen da.
-nav_contacts	Kontaktuak — gehitu, aldatu izena edo kendu gako publikoaren bidez
 nav_blocked	Blokeatutako kontaktuak — gailu honetan blokeatu dituzun pertsonak
 contacts_help_no_chat	Ireki txat bat lehenik kontaktu horren izena aldatzeko edo kentzeko. Idatzi izen berria Bistaratzeko izena eremuan eta sakatu Gorde izena aldatzeko; utzi izena hutsik eta sakatu Gorde kentzeko.
 contacts_help_open_chat	Txat irekia: {key}\nIdatzi izen berria Bistaratzeko izena eremuan → Gorde izena aldatzeko.\nGarbitu izena eta sakatu Gorde kentzeko.
 
 # ——— Invite ———
-invite_pane_body	Partekatu zure gonbidapena, gonbidatu batek zure gako publikoa gorde eta dei zaitzan. Ez duzu haren gakoa behar lehenik.
 show_qr_invitation	Erakutsi QR gonbidapena
 copy_invitation_link	Kopiatu gonbidapen-esteka
 copy_public_key	Kopiatu gako publikoa
 join_someone	Batu norbaitekin
-nav_paste_invite	Itsatsi gonbidapen-esteka edo ghalbol:// URI-a
 nav_scan_invite	Eskaneatu gonbidapen-QR-a kamerarekin
 nav_qr_picture	Batu QR irudi batetik — PNG edo JPEG
 your_qr_invitation	Zure QR gonbidapena
-invite_qr_body	QR-ak zure https://ghalbol.com gonbidapena dauka (gako publikoa eta bistaratzeko izena). Beste pertsonak Batu sakatu eta kode hau eskaneatzen du, edo esteka itsasten du.
 copy_link	Kopiatu esteka
 invitation_link	Gonbidapen-esteka
-scan_body	Zuzendu kamera Ghal Bol gonbidapen-QR batera (https://ghalbol.com/connect/… edo ghalbol://). Aurrebista behean dago; eskaneatzen jarraituko du gonbidapen bat irakurri arte edo Atzera sakatu arte.
 scan_again	Eskaneatu berriro
 choose_qr_picture	Aukeratu QR irudi bat
 pictures	Irudiak
 
 # ——— Settings ———
-your_identity	Zure identitatea
-identity_blurb	QR-ek eta gonbidapen-estekek zure identitatearen gako publikoa daukate, ez IP helbideak. Norbaitek gehitzen zaituenean, aplikazioak koordinazioaren bidez, Wi‑Fi sare beraren bidez edo zu haiekin konektatzean aurkitzen zaitu.
-identity_detail	Izen-eremua: {namespace}\nIdentitatea (partekatu hau):\n{key}
 display_name_title	Gonbidapenetako bistaratzeko izena
 display_name_help	Gonbidatuek zure QR-a eskaneatzean ikusten duten aukerako izena. Gailu honetan gordetzen da.
 your_name_optional	Zure izena (aukerakoa)
@@ -192,7 +180,6 @@ current_password	Uneko pasahitza
 new_password	Pasahitz berria
 confirm_new_password	Berretsi pasahitz berria
 paste_keystore_backup	Itsatsi gako-biltegiaren JSON babeskopia
-public_key	Gako publikoa
 display_name	Bistaratzeko izena
 custom_status	Egoera pertsonalizatua
 status_available	Erabilgarri
@@ -425,3 +412,6 @@ report	Salatu
 report_body	Idatzi {email} helbidera zer gertatu den. Pertsona hau blokeatu ere egin dezakezu.
 problem_nav	Ghal Bol-ek arazo bat izan du — bidali txostena
 problem_body	Txostenak aplikazioak non huts egin duen esaten du. Ez dauka mezurik, izenik edo gakorik.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol piztuta dago — mezuak eta deiak jaso ditzakezu

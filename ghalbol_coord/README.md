@@ -1,8 +1,8 @@
 # ghalbol_coord
 
-Production **Tier 1 coordination** server for Ghal Bol: signed peer registration, SQLite presence, endpoint lookup, and a co-located **WAN call byte bridge** (pairs two outbound WebSockets and forwards opaque ciphertext — see [docs/GHALBOL_CONNECT_V1.md](../docs/GHALBOL_CONNECT_V1.md)).
+Production **coordination** server for Ghal Bol: signed peer registration, SQLite presence, endpoint lookup, and a co-located **WAN call byte bridge** (pairs two outbound WebSockets and forwards opaque ciphertext — see [docs/GHALBOL_CONNECT_V1.md](../docs/GHALBOL_CONNECT_V1.md)).
 
-The bridge does **not** store message bodies or transcripts, and is **not** the Tier 2 peer blob relay or the Tier 3 paid backup relay (see [docs/PREMIUM_SERVICES.md](../docs/PREMIUM_SERVICES.md)).
+The bridge does **not** store message bodies or transcripts. Files and backups never go through it.
 
 **Dev = local, release = production.** Development builds of the app talk only to a local coord started by `scripts/dev-servers.sh up` (`http://127.0.0.1:18865`); release builds only to `https://*.ghalbol.com`.
 

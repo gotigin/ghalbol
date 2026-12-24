@@ -33,12 +33,9 @@ remove	Aýyr
 share	Çakylygy paýlaş
 paste	Çakylyk baglanyşygyny goý
 paste_body	ghalbol:// ýa-da https://ghalbol.com/connect/ baglanyşygyny goýuň.
-add	Açyk açar boýunça kontakt goş
-add_body	Myhman öý eýesiniň açyk açaryny saklaýar. Öý eýesine ilki siziň açaryňyz gerek däl.
 none	Entek kontakt ýok
 blocked	Petiklenen kontaktlar
-blocked_empty	Petiklenen kontakt ýok. Sanawyňyzdaky birini petiklemek üçin aşakda onuň açyk açaryny goýuň.
-blocked_help	Petigi aýyrmak üçin aşakda açyk açary goýuň we «Petikle / aç» düwmesine basyň.
+blocked_empty	Petiklenen kontakt ýok.
 tap_to_resend	Gaýtadan ibermek üçin basyň
 decline	Ret et
 flip_camera	Kamerany öwür
@@ -136,30 +133,21 @@ release_to_send	{time} · ibermek üçin goýberiň
 unmute	Sesi aç
 send_a_file	Faýl iber
 joining	Goşulýar…
-contacts_pane_body	Söhbetdeş bolýan adamlaryňyz. Açyk açar boýunça goşuň, adyny üýtgediň ýa-da aýyryň. Petiklemek diňe şu enjamda işleýär.
-nav_contacts	Kontaktlar — açyk açar boýunça goş, adyny üýtget ýa-da aýyr
 nav_blocked	Petiklenen kontaktlar — şu enjamda petiklän adamlaryňyz
 contacts_help_no_chat	Kontaktyň adyny üýtgetmek ýa-da ony aýyrmak üçin ilki onuň söhbetini açyň. «Görkezilýän at» meýdanyna täze at ýazyň we «Sakla» basyň; aýyrmak üçin ady boş goýuň we «Sakla» basyň.
 contacts_help_open_chat	Açyk söhbet: {key}\n«Görkezilýän at» meýdanyna täze at ýazyň → adyny üýtgetmek üçin «Sakla».\nAýyrmak üçin ady arassalaň we «Sakla» basyň.
-invite_pane_body	Myhman siziň açyk açaryňyzy saklap, size jaň edip bilmegi üçin çakylygyňyzy paýlaşyň. Size ilki onuň açary gerek däl.
 show_qr_invitation	QR çakylygy görkez
 copy_invitation_link	Çakylyk baglanyşygyny göçür
 copy_public_key	Açyk açary göçür
 join_someone	Birine goşul
-nav_paste_invite	Çakylyk baglanyşygyny ýa-da ghalbol:// salgysyny goý
 nav_scan_invite	Çakylyk QR koduny kamera bilen skanirle
 nav_qr_picture	QR suratyndan goşul — PNG ýa-da JPEG
 your_qr_invitation	Siziň QR çakylygyňyz
-invite_qr_body	QR siziň https://ghalbol.com çakylygyňyzy saklaýar (açyk açar we görkezilýän at). Beýleki adam «Goşul» basyp, bu kody skanirleýär ýa-da baglanyşygy goýýar.
 copy_link	Baglanyşygy göçür
 invitation_link	Çakylyk baglanyşygy
-scan_body	Kamerany Ghal Bol çakylygynyň QR koduna (https://ghalbol.com/connect/… ýa-da ghalbol://) gönükdiriň. Aşakda göni görnüş; çakylyk okalýança ýa-da «Yzyna» basylýança skanirlemek dowam edýär.
 scan_again	Täzeden skanirle
 choose_qr_picture	QR suratyny saýla
 pictures	Suratlar
-your_identity	Siziň şahsyýetiňiz
-identity_blurb	QR we çakylyk baglanyşyklary ulgam salgylaryny däl-de, şahsyýetiňiziň açyk açaryny saklaýar. Kimdir biri sizi goşandan soň, programma sizi utgaşdyryjy serwer, şol bir Wi‑Fi arkaly ýa-da siz oňa birikeniňizde tapýar.
-identity_detail	At giňişligi: {namespace}\nŞahsyýet (muny paýlaşyň):\n{key}
 display_name_title	Çakylyklarda görkezilýän at
 display_name_help	Myhmanlar QR koduňyzy skanirlände görýän islege bagly at. Şu enjamda saklanýar.
 your_name_optional	Adyňyz (islege görä)
@@ -180,7 +168,6 @@ current_password	Häzirki parol
 new_password	Täze parol
 confirm_new_password	Täze paroly tassyklaň
 paste_keystore_backup	Açar ammarynyň JSON nusgasyny goýuň
-public_key	Açyk açar
 display_name	Görkezilýän at
 custom_status	Öz ýagdaýyňyz
 status_available	Elýeterli
@@ -403,3 +390,6 @@ report	Şikaýat et
 report_body	Näme bolandygyny {email} salgysyna ýazyň. Bu adamy petikläp hem bilersiňiz.
 problem_nav	Ghal Bol-da näsazlyk boldy — hasabat iberiň
 problem_body	Hasabat programmanyň nirede bozulandygyny aýdýar. Onda habar, at ýa-da açar ýok.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol açyk — habar we jaň alyp bilersiňiz

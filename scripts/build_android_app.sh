@@ -55,12 +55,27 @@ if [[ ! -f "$ENV_FILE" ]]; then
   exit 1
 fi
 
-if ! command -v cargo-makepad >/dev/null 2>&1; then
-  cargo install --git https://github.com/makepad/makepad --rev "$REV" cargo-makepad --locked
-fi
-
 # Soft Back → moveTaskToBack, cold-start compile cover, mouse-back / MSDF patches.
+MAKEPAD_SRC="$(ls -d "${CARGO_HOME:-$HOME/.cargo}"/git/checkouts/makepad-*/"${REV:0:7}" 2>/dev/null | head -1 || true)"
+if [[ -z "$MAKEPAD_SRC" ]]; then
+  cargo fetch
+  MAKEPAD_SRC="$(ls -d "${CARGO_HOME:-$HOME/.cargo}"/git/checkouts/makepad-*/"${REV:0:7}" | head -1)"
+fi
 "$ROOT/scripts/apply-android-ux-bridge.sh" || true
+
+# cargo-makepad knows the Java files it compiles by name, so a tool installed before the step above
+# leaves ours out without a word: no ringing, no restart notice, no fingerprint. Build our own from
+# the patched source; the one in ~/.cargo/bin may serve other projects.
+TOOL_DIR="$ROOT/target/cargo-makepad"
+if [[ ! -x "$TOOL_DIR/bin/cargo-makepad" ]] \
+  || [[ "$MAKEPAD_SRC/tools/cargo_makepad/src/android/compile.rs" -nt "$TOOL_DIR/bin/cargo-makepad" ]] \
+  || [[ "$MAKEPAD_SRC/tools/cargo_makepad/src/android/sdk.rs" -nt "$TOOL_DIR/bin/cargo-makepad" ]]; then
+  # From scratch: cargo does not look for changes in sources under ~/.cargo.
+  rm -rf "$TOOL_DIR/target"
+  CARGO_TARGET_DIR="$TOOL_DIR/target" cargo install --force --locked \
+    --path "$MAKEPAD_SRC/tools/cargo_makepad" --root "$TOOL_DIR"
+fi
+export PATH="$TOOL_DIR/bin:$PATH"
 
 # Stripped (default) NDK lacks cmake toolchain files; aws-lc-sys needs --full-ndk.
 if [[ ! -f "$NDK_DIR/source.properties" || ! -f "$NDK_DIR/build/cmake/android.toolchain.cmake" ]]; then
@@ -68,6 +83,19 @@ if [[ ! -f "$NDK_DIR/source.properties" || ! -f "$NDK_DIR/build/cmake/android.to
   mkdir -p "$(dirname "$SDK_DIR")"
   rm -rf "$SDK_DIR/ndk"
   cargo makepad android --sdk-path="$SDK_DIR" install-toolchain --full-ndk
+fi
+
+# The compile SDK named in the patched sdk.rs; an SDK folder installed earlier has an older one.
+PLATFORM="$(sed -n 's/^    platform: "\(.*\)",$/\1/p' "$MAKEPAD_SRC/tools/cargo_makepad/src/android/sdk.rs" | head -1)"
+if [[ ! -f "$SDK_DIR/platforms/$PLATFORM/android.jar" ]]; then
+  PLATFORM_URL="$(sed -n 's/^    platform_dl: "\(.*\)",$/\1/p' "$MAKEPAD_SRC/tools/cargo_makepad/src/android/sdk.rs" | head -1)"
+  echo "Fetching $PLATFORM (once)…" >&2
+  PLATFORM_TMP="$(mktemp -d)"
+  curl -fsSL "$PLATFORM_URL" -o "$PLATFORM_TMP/platform.zip"
+  unzip -q "$PLATFORM_TMP/platform.zip" "$PLATFORM/android.jar" -d "$PLATFORM_TMP"
+  mkdir -p "$SDK_DIR/platforms/$PLATFORM"
+  mv "$PLATFORM_TMP/$PLATFORM/android.jar" "$SDK_DIR/platforms/$PLATFORM/android.jar"
+  rm -rf "$PLATFORM_TMP"
 fi
 
 # Do NOT source android-ndk-env.sh here — it points CC_* / AR_* at Studio's NDK and
@@ -92,7 +120,7 @@ unset CC_aarch64_linux_android CXX_aarch64_linux_android \
 
 cd "$ROOT"
 if [[ "$GHALBOL_ENV" == "production" ]]; then
-  "$ROOT/scripts/third_party_licences.py" --check
+  cargo run -q --manifest-path "$ROOT/Cargo.toml" -p third-party-licences -- --check
 fi
 # Agent shells may set CARGO_TARGET_DIR to a sandbox cache; keep the repo target/.
 unset CARGO_TARGET_DIR || true
@@ -144,6 +172,16 @@ if [[ "$GHALBOL_ENV" == "production" && ( "$MODE" == "build" || "$MODE" == "buil
     alias="${GHALBOL_ANDROID_KEY_ALIAS:-}"
     if [[ -z "$alias" && -f "${ks}.makepad" ]]; then
       alias="$(sed -n 's/^[[:space:]]*alias[[:space:]]*=[[:space:]]*"\{0,1\}\([^"]*\)"\{0,1\}[[:space:]]*$/\1/p' "${ks}.makepad" | head -1)"
+    fi
+    if [[ -z "$alias" ]] && command -v keytool >/dev/null; then
+      # A keystore with one key says its name itself.
+      alias="$(LC_ALL=C keytool -list -keystore "$ks" -storepass:env MAKEPAD_KEYSTORE_PASS 2>/dev/null \
+        | sed -n 's/^\(.*\), [^,]*, [^,]*, PrivateKeyEntry, *$/\1/p')" \
+        || { echo "The password does not open $ks." >&2; exit 1; }
+      if [[ "$alias" == *$'\n'* ]]; then
+        echo "$ks holds several keys: set GHALBOL_ANDROID_KEY_ALIAS." >&2
+        exit 1
+      fi
     fi
     alias="${alias:-upload}"
     SIGN_ARGS=(--keystore="$ks" --keystore-key-alias="$alias")

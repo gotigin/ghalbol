@@ -33,12 +33,9 @@ remove	ਹਟਾਓ
 share	ਸੱਦਾ ਸਾਂਝਾ ਕਰੋ
 paste	ਸੱਦਾ ਲਿੰਕ ਪੇਸਟ ਕਰੋ
 paste_body	ghalbol:// ਜਾਂ https://ghalbol.com/connect/ ਲਿੰਕ ਪੇਸਟ ਕਰੋ।
-add	ਜਨਤਕ ਕੁੰਜੀ ਨਾਲ ਸੰਪਰਕ ਜੋੜੋ
-add_body	ਮਹਿਮਾਨ ਮੇਜ਼ਬਾਨ ਦੀ ਜਨਤਕ ਕੁੰਜੀ ਸੰਭਾਲਦਾ ਹੈ। ਮੇਜ਼ਬਾਨ ਨੂੰ ਪਹਿਲਾਂ ਤੁਹਾਡੀ ਕੁੰਜੀ ਦੀ ਲੋੜ ਨਹੀਂ।
 none	ਅਜੇ ਕੋਈ ਸੰਪਰਕ ਨਹੀਂ
 blocked	ਬਲਾਕ ਕੀਤੇ ਸੰਪਰਕ
-blocked_empty	ਕੋਈ ਬਲਾਕ ਕੀਤਾ ਸੰਪਰਕ ਨਹੀਂ। ਆਪਣੀ ਸੂਚੀ ਵਿੱਚੋਂ ਕਿਸੇ ਨੂੰ ਬਲਾਕ ਕਰਨ ਲਈ ਹੇਠਾਂ ਉਸਦੀ ਜਨਤਕ ਕੁੰਜੀ ਪੇਸਟ ਕਰੋ।
-blocked_help	ਅਨਬਲਾਕ ਕਰਨ ਲਈ ਹੇਠਾਂ ਜਨਤਕ ਕੁੰਜੀ ਪੇਸਟ ਕਰੋ ਅਤੇ ਬਲਾਕ ਚਾਲੂ/ਬੰਦ 'ਤੇ ਟੈਪ ਕਰੋ।
+blocked_empty	ਕੋਈ ਬਲਾਕ ਕੀਤਾ ਸੰਪਰਕ ਨਹੀਂ।
 tap_to_resend	ਦੁਬਾਰਾ ਭੇਜਣ ਲਈ ਟੈਪ ਕਰੋ
 decline	ਇਨਕਾਰ ਕਰੋ
 flip_camera	ਕੈਮਰਾ ਬਦਲੋ
@@ -136,30 +133,21 @@ release_to_send	{time} · ਭੇਜਣ ਲਈ ਛੱਡੋ
 unmute	ਅਨਮਿਊਟ
 send_a_file	ਫ਼ਾਈਲ ਭੇਜੋ
 joining	ਜੁੜ ਰਿਹਾ ਹੈ…
-contacts_pane_body	ਉਹ ਲੋਕ ਜਿਨ੍ਹਾਂ ਨਾਲ ਤੁਸੀਂ ਚੈਟ ਕਰਦੇ ਹੋ। ਜਨਤਕ ਕੁੰਜੀ ਨਾਲ ਜੋੜੋ, ਨਾਮ ਬਦਲੋ ਜਾਂ ਹਟਾਓ। ਬਲਾਕ ਕਰਨਾ ਸਿਰਫ਼ ਇਸ ਡਿਵਾਈਸ ਤੱਕ ਸੀਮਤ ਹੈ।
-nav_contacts	ਸੰਪਰਕ — ਜਨਤਕ ਕੁੰਜੀ ਨਾਲ ਜੋੜੋ, ਨਾਮ ਬਦਲੋ ਜਾਂ ਹਟਾਓ
 nav_blocked	ਬਲਾਕ ਕੀਤੇ ਸੰਪਰਕ — ਉਹ ਲੋਕ ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਸੀਂ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਬਲਾਕ ਕੀਤਾ
 contacts_help_no_chat	ਉਸ ਸੰਪਰਕ ਦਾ ਨਾਮ ਬਦਲਣ ਜਾਂ ਹਟਾਉਣ ਲਈ ਪਹਿਲਾਂ ਉਸਦੀ ਚੈਟ ਖੋਲ੍ਹੋ। ਨਾਮ ਬਦਲਣ ਲਈ ਡਿਸਪਲੇ ਨਾਮ ਵਿੱਚ ਨਵਾਂ ਨਾਮ ਲਿਖ ਕੇ ਸੇਵ ਕਰੋ ਦਬਾਓ; ਹਟਾਉਣ ਲਈ ਨਾਮ ਖਾਲੀ ਛੱਡ ਕੇ ਸੇਵ ਕਰੋ ਦਬਾਓ।
 contacts_help_open_chat	ਖੁੱਲ੍ਹੀ ਚੈਟ: {key}\nਨਾਮ ਬਦਲਣ ਲਈ ਡਿਸਪਲੇ ਨਾਮ ਵਿੱਚ ਨਵਾਂ ਨਾਮ ਲਿਖੋ → ਸੇਵ ਕਰੋ।\nਹਟਾਉਣ ਲਈ ਨਾਮ ਮਿਟਾਓ ਅਤੇ ਸੇਵ ਕਰੋ।
-invite_pane_body	ਆਪਣਾ ਸੱਦਾ ਸਾਂਝਾ ਕਰੋ ਤਾਂ ਜੋ ਮਹਿਮਾਨ ਤੁਹਾਡੀ ਜਨਤਕ ਕੁੰਜੀ ਸੰਭਾਲ ਕੇ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰ ਸਕੇ। ਤੁਹਾਨੂੰ ਪਹਿਲਾਂ ਉਸਦੀ ਕੁੰਜੀ ਦੀ ਲੋੜ ਨਹੀਂ।
 show_qr_invitation	QR ਸੱਦਾ ਦਿਖਾਓ
 copy_invitation_link	ਸੱਦਾ ਲਿੰਕ ਕਾਪੀ ਕਰੋ
 copy_public_key	ਜਨਤਕ ਕੁੰਜੀ ਕਾਪੀ ਕਰੋ
 join_someone	ਕਿਸੇ ਨਾਲ ਜੁੜੋ
-nav_paste_invite	ਸੱਦਾ ਲਿੰਕ ਜਾਂ ghalbol:// ਲਿੰਕ ਪੇਸਟ ਕਰੋ
 nav_scan_invite	ਕੈਮਰੇ ਨਾਲ ਸੱਦਾ QR ਸਕੈਨ ਕਰੋ
 nav_qr_picture	QR ਤਸਵੀਰ ਤੋਂ ਜੁੜੋ — PNG ਜਾਂ JPEG
 your_qr_invitation	ਤੁਹਾਡਾ QR ਸੱਦਾ
-invite_qr_body	QR ਵਿੱਚ ਤੁਹਾਡਾ https://ghalbol.com ਸੱਦਾ ਹੈ (ਜਨਤਕ ਕੁੰਜੀ ਅਤੇ ਡਿਸਪਲੇ ਨਾਮ)। ਦੂਜਾ ਵਿਅਕਤੀ ਜੁੜੋ 'ਤੇ ਟੈਪ ਕਰਕੇ ਇਹ ਕੋਡ ਸਕੈਨ ਕਰੇ, ਜਾਂ ਲਿੰਕ ਪੇਸਟ ਕਰੇ।
 copy_link	ਲਿੰਕ ਕਾਪੀ ਕਰੋ
 invitation_link	ਸੱਦਾ ਲਿੰਕ
-scan_body	ਕੈਮਰੇ ਨੂੰ Ghal Bol ਸੱਦਾ QR (https://ghalbol.com/connect/… ਜਾਂ ghalbol://) ਵੱਲ ਕਰੋ। ਹੇਠਾਂ ਲਾਈਵ ਝਲਕ ਹੈ; ਸੱਦਾ ਪੜ੍ਹੇ ਜਾਣ ਜਾਂ ਤੁਹਾਡੇ ਪਿੱਛੇ ਜਾਣ ਤੱਕ ਸਕੈਨਿੰਗ ਚੱਲਦੀ ਰਹਿੰਦੀ ਹੈ।
 scan_again	ਦੁਬਾਰਾ ਸਕੈਨ ਕਰੋ
 choose_qr_picture	QR ਤਸਵੀਰ ਚੁਣੋ
 pictures	ਤਸਵੀਰਾਂ
-your_identity	ਤੁਹਾਡੀ ਪਛਾਣ
-identity_blurb	QR ਅਤੇ ਸੱਦਾ ਲਿੰਕ ਵਿੱਚ ਤੁਹਾਡੀ ਪਛਾਣ ਦੀ ਜਨਤਕ ਕੁੰਜੀ ਹੁੰਦੀ ਹੈ — ਆਈਪੀ ਪਤੇ ਨਹੀਂ। ਕਿਸੇ ਦੇ ਤੁਹਾਨੂੰ ਜੋੜਨ ਤੋਂ ਬਾਅਦ ਐਪ ਤੁਹਾਨੂੰ ਕੋਆਰਡੀਨੇਸ਼ਨ ਸਰਵਰ, ਇੱਕੋ Wi‑Fi, ਜਾਂ ਤੁਹਾਡੇ ਉਨ੍ਹਾਂ ਨਾਲ ਜੁੜਨ 'ਤੇ ਲੱਭ ਲੈਂਦੀ ਹੈ।
-identity_detail	ਨੇਮਸਪੇਸ: {namespace}\nਪਛਾਣ (ਇਹ ਸਾਂਝੀ ਕਰੋ):\n{key}
 display_name_title	ਸੱਦਿਆਂ 'ਤੇ ਡਿਸਪਲੇ ਨਾਮ
 display_name_help	ਤੁਹਾਡਾ QR ਸਕੈਨ ਕਰਨ ਵਾਲੇ ਮਹਿਮਾਨਾਂ ਨੂੰ ਦਿਸਣ ਵਾਲਾ ਵਿਕਲਪਿਕ ਨਾਮ। ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸੇਵ ਹੁੰਦਾ ਹੈ।
 your_name_optional	ਤੁਹਾਡਾ ਨਾਮ (ਵਿਕਲਪਿਕ)
@@ -180,7 +168,6 @@ current_password	ਮੌਜੂਦਾ ਪਾਸਵਰਡ
 new_password	ਨਵਾਂ ਪਾਸਵਰਡ
 confirm_new_password	ਨਵਾਂ ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਲਿਖੋ
 paste_keystore_backup	ਕੀ-ਸਟੋਰ JSON ਬੈਕਅੱਪ ਪੇਸਟ ਕਰੋ
-public_key	ਜਨਤਕ ਕੁੰਜੀ
 display_name	ਡਿਸਪਲੇ ਨਾਮ
 custom_status	ਤੁਹਾਡਾ ਸਟੇਟਸ
 status_available	ਉਪਲਬਧ
@@ -403,3 +390,6 @@ report	ਸ਼ਿਕਾਇਤ ਕਰੋ
 report_body	ਕੀ ਹੋਇਆ, {email} 'ਤੇ ਲਿਖੋ। ਤੁਸੀਂ ਇਸ ਵਿਅਕਤੀ ਨੂੰ ਬਲੌਕ ਵੀ ਕਰ ਸਕਦੇ ਹੋ।
 problem_nav	Ghal Bol ਵਿੱਚ ਸਮੱਸਿਆ ਆਈ ਸੀ — ਰਿਪੋਰਟ ਭੇਜੋ
 problem_body	ਰਿਪੋਰਟ ਦੱਸਦੀ ਹੈ ਕਿ ਐਪ ਕਿੱਥੇ ਰੁਕੀ। ਇਸ ਵਿੱਚ ਕੋਈ ਸੁਨੇਹਾ, ਨਾਂ ਜਾਂ ਕੁੰਜੀ ਨਹੀਂ ਹੈ।
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol ਚਾਲੂ ਹੈ — ਤੁਹਾਨੂੰ ਸੁਨੇਹੇ ਅਤੇ ਕਾਲਾਂ ਮਿਲ ਸਕਦੀਆਂ ਹਨ

@@ -37,12 +37,9 @@ remove	لرې کړئ
 share	بلنه شریکه کړئ
 paste	د بلنې لینک پېست کړئ
 paste_body	یو ghalbol:// یا https://ghalbol.com/connect/ لینک پېست کړئ.
-add	اړیکه د عامه کیلي له لارې زیاته کړئ
-add_body	مېلمه د کوربه عامه کیلي ساتي. کوربه ته لومړی ستاسو کیلي نه ده پکار.
 none	تر اوسه هېڅ اړیکه نشته
 blocked	بلاک شوې اړیکې
-blocked_empty	هېڅ بلاک شوې اړیکه نشته. د هغه چا د بلاک کولو لپاره چې ستاسو په لېست کې دی، لاندې یې عامه کیلي پېست کړئ.
-blocked_help	د بلاک لرې کولو لپاره لاندې عامه کیلي پېست کړئ او «بلاک بدل کړئ» ټک کړئ.
+blocked_empty	هېڅ بلاک شوې اړیکه نشته.
 tap_to_resend	د بیا لېږلو لپاره ټک کړئ
 decline	ردول
 flip_camera	کمره واړوئ
@@ -144,34 +141,25 @@ release_to_send	{time} · د لېږلو لپاره یې پرېږدئ
 unmute	غږ خلاص کړئ
 send_a_file	فایل ولېږئ
 joining	ګډون کېږي…
-contacts_pane_body	هغه کسان چې ورسره خبرې کوئ. د عامه کیلي له لارې یې زیات کړئ، نوم یې بدل کړئ یا یې لرې کړئ. بلاک کول یوازې په دې وسیله کې اغېز لري.
-nav_contacts	اړیکې — د عامه کیلي له لارې زیاتول، نوم بدلول یا لرې کول
 nav_blocked	بلاک شوې اړیکې — هغه کسان چې په دې وسیله کې مو بلاک کړي
 contacts_help_no_chat	د یوې اړیکې د نوم بدلولو یا لرې کولو لپاره لومړی د هغې چیټ خلاص کړئ. د نوم بدلولو لپاره په «ښکاره نوم» کې نوی نوم ولیکئ او «خوندي کړئ» ټک کړئ؛ د لرې کولو لپاره نوم تش پرېږدئ او «خوندي کړئ» ټک کړئ.
 contacts_help_open_chat	خلاص چیټ: {key}\nپه «ښکاره نوم» کې نوی نوم ولیکئ ← «خوندي کړئ» د نوم بدلولو لپاره.\nنوم پاک کړئ او «خوندي کړئ» ټک کړئ ترڅو لرې شي.
 
 # ——— Invite ———
-invite_pane_body	خپله بلنه شریکه کړئ ترڅو مېلمه ستاسو عامه کیلي وساتي او زنګ ووهي. تاسو ته لومړی د هغه کیلي نه ده پکار.
 show_qr_invitation	د QR بلنه وښایئ
 copy_invitation_link	د بلنې لینک کاپي کړئ
 copy_public_key	عامه کیلي کاپي کړئ
 join_someone	له یو چا سره ګډون
-nav_paste_invite	د بلنې لینک یا ghalbol:// پته پېست کړئ
 nav_scan_invite	د بلنې QR په کمره سکین کړئ
 nav_qr_picture	د QR له انځور څخه ګډون — PNG یا JPEG
 your_qr_invitation	ستاسو د QR بلنه
-invite_qr_body	دا QR ستاسو د https://ghalbol.com بلنه لري (عامه کیلي او ښکاره نوم). بل کس «ګډون» ټک کوي او دا کوډ سکین کوي، یا لینک پېست کوي.
 copy_link	لینک کاپي کړئ
 invitation_link	د بلنې لینک
-scan_body	کمره د Ghal Bol د بلنې QR ته ونیسئ (https://ghalbol.com/connect/… یا ghalbol://). ژوندۍ مخکتنه لاندې ده؛ سکین تر هغه دوام کوي چې بلنه ولوستل شي یا تاسو «شاته» ټک کړئ.
 scan_again	بیا سکین کړئ
 choose_qr_picture	د QR انځور وټاکئ
 pictures	انځورونه
 
 # ——— Settings ———
-your_identity	ستاسو هویت
-identity_blurb	QR او د بلنې لینکونه ستاسو د هویت عامه کیلي لري — نه IP پتې. کله چې څوک تاسو زیات کړي، اپ تاسو د همغږۍ سرور، هماغه Wi‑Fi، یا هغه وخت مومي چې تاسو ورسره ونښلئ.
-identity_detail	نوم‌ځای: {namespace}\nهویت (دا شریک کړئ):\n{key}
 display_name_title	په بلنو کې ښکاره نوم
 display_name_help	اختیاري نوم چې مېلمانه یې ستاسو د QR د سکین پر وخت ویني. په دې وسیله کې خوندي کېږي.
 your_name_optional	ستاسو نوم (اختیاري)
@@ -192,7 +180,6 @@ current_password	اوسنی پټنوم
 new_password	نوی پټنوم
 confirm_new_password	نوی پټنوم تایید کړئ
 paste_keystore_backup	د کیليو زېرمې JSON بیک اپ پېست کړئ
-public_key	عامه کیلي
 display_name	ښکاره نوم
 custom_status	خپل حالت
 status_available	شته
@@ -425,3 +412,6 @@ report	راپور ورکړئ
 report_body	څه چې پېښ شوي، {email} ته یې ولیکئ. تاسو دا کس بندولی هم شئ.
 problem_nav	Ghal Bol له ستونزې سره مخ شو — راپور ولېږئ
 problem_body	راپور وايي چې اپلیکېشن چېرته پاتې راغی. پیغامونه، نومونه یا کیلي پکې نشته.
+
+# ——— Android: the notice of the background service ———
+notify_on	Ghal Bol چالان دی — تاسو پیغامونه او زنګونه ترلاسه کولی شئ

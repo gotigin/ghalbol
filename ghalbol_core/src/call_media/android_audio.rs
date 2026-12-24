@@ -41,7 +41,7 @@ mod imp {
         if !is_android_audio_ready() {
             return Err("android audio not initialized (initAndroidAudio)".into());
         }
-        let ctx = ndk_context::android_context();
+        let ctx = crate::android_app::current();
         let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
         vm.attach_current_thread(|env| -> jni::errors::Result<T> {
             let context = unsafe { JObject::from_raw(env, ctx.context() as jni::sys::jobject) };
@@ -250,6 +250,9 @@ mod imp {
         pub fn start() -> Self {
             if let Ok(mut active) = ACTIVE.lock() {
                 *active += 1;
+                if *active == 1 {
+                    crate::incoming_call_android::hold_microphone(true);
+                }
                 if let Err(e) = set_mode(MODE_IN_COMMUNICATION) {
                     log_audio_warn(format!("call mode: {e}"));
                 }
@@ -277,6 +280,7 @@ mod imp {
             if let Ok(mut active) = ACTIVE.lock() {
                 *active = active.saturating_sub(1);
                 if *active == 0 {
+                    crate::incoming_call_android::hold_microphone(false);
                     if let Err(e) = release_device().and_then(|()| set_mode(MODE_NORMAL)) {
                         log_audio_warn(format!("normal mode: {e}"));
                     }
