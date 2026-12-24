@@ -80,6 +80,7 @@ Rule: a gesture people know from other call apps does the same thing here. Anyth
 
 - The graphics driver compiles a program for every kind of thing the app draws, once per device: after an install, for the changed ones after an update, for all of them after an Android update. On an old tablet one takes seconds.
 - The first screen waits only for the programs it draws with. Threads compile them (`patches/makepad/first_screen_shaders.rs.patch`, up to four, one core stays free), and the others afterwards, behind the open app. A later screen that is opened before its programs are ready appears in parts.
+- The start picture (the "cover") lies over the app's own surface from `onCreate` until the first frame is drawn, on every start, because that surface is black until then. The bridge script stops the build when it can't put it there.
 - While the first screen waits longer than 0.7 s, the cover shows `first_start_note` and a bar (`MakepadShaderCompileScreen.java`). Its language comes from `ghalbol_notice_texts.tsv`, so it is right on the very first start too.
 - The log has one line per program: `Shader 12 (7889 + 8425 bytes) compiled in 340 ms, for this screen`. **Loops are what an old driver finds hard**: the text program had some for a way of drawing letters that Android never uses, and one took 45 s (`patches/makepad/android_text_without_curves.rs.patch`). To see the threads work on Linux: `MAKEPAD_SHADER_THREADS=1`, with `XDG_CACHE_HOME` set to an empty folder and `MESA_SHADER_CACHE_DISABLE=true`.
 

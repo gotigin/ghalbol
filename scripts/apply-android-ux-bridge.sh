@@ -124,8 +124,8 @@ if grep -qF 'showShaderCompileScreen' "$JAVA"; then
 fi
 if ! grep -qF 'showFirstStartProgress' "$JAVA"; then
   # Fields beside the cover overlay, then the methods before onBackPressed.
-  if ! grep -qF mIsCoverWaitingForFirstFrame "$JAVA" && grep -qF '    private FrameLayout mSurfaceCoverOverlay;' "$JAVA"; then
-    sed -i 's|^    private FrameLayout mSurfaceCoverOverlay;$|    private FrameLayout mSurfaceCoverOverlay;\n    private boolean mIsCoverWaitingForFirstFrame = false;\n    private MakepadShaderCompileScreen mShaderCompileScreen;\n    private int mAppBackgroundColor = 0xFFF5F5F5;|' "$JAVA"
+  if ! grep -qF 'MakepadShaderCompileScreen mShaderCompileScreen;' "$JAVA" && grep -qF '    private FrameLayout mSurfaceCoverOverlay;' "$JAVA"; then
+    sed -i 's|^    private FrameLayout mSurfaceCoverOverlay;$|    private FrameLayout mSurfaceCoverOverlay;\n    private MakepadShaderCompileScreen mShaderCompileScreen;\n    private int mAppBackgroundColor = 0xFFF5F5F5;|' "$JAVA"
   fi
   if grep -qF '    public void onBackPressed()' "$JAVA"; then
     # Above the annotations of onBackPressed: they must stay on that method.
@@ -145,11 +145,12 @@ if ! grep -qF '            removeShaderCompileScreen();' "$JAVA"; then
   sed -i 's|^    private void applySurfaceCoverVisibility(boolean visible) {$|&\n        if (!visible) {\n            removeShaderCompileScreen();\n        }|' "$JAVA"
 fi
 
-# Ensure cover starts visible for cold first frame when possible
-if grep -qF 'mSurfaceCoverOverlay.setVisibility(View.GONE);' "$JAVA" \
-  && ! grep -qF 'mIsCoverWaitingForFirstFrame = true;' "$JAVA"; then
-  sed -i 's|mSurfaceCoverOverlay.setVisibility(View.GONE);|mSurfaceCoverOverlay.setVisibility(View.VISIBLE);\n        mIsCoverWaitingForFirstFrame = true;|' "$JAVA" || true
-  echo "  armed cover VISIBLE on create (best-effort)"
+# The start picture covers the app's own surface, which is black, from the first moment until the
+# first frame is drawn. Only the line in onCreate, just before the cover joins the layout.
+sed -i -z 's|        mSurfaceCoverOverlay.setVisibility(View.GONE);\n        mRootLayout.addView(mSurfaceCoverOverlay);|        mSurfaceCoverOverlay.setVisibility(View.VISIBLE);\n        mRootLayout.addView(mSurfaceCoverOverlay);|' "$JAVA"
+if ! grep -zqP 'mSurfaceCoverOverlay\.setVisibility\(View\.VISIBLE\);\n        mRootLayout\.addView\(mSurfaceCoverOverlay\);' "$JAVA"; then
+  echo "error: the start picture could not be put over the first frame in $JAVA" >&2
+  exit 1
 fi
 
 # InputDevice.isEnabled came with Android 8.1; on 8.0 (our oldest) the app stopped at launch.

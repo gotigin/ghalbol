@@ -7,7 +7,6 @@
                     return;
                 }
                 if (mShaderCompileScreen == null) {
-                    mIsCoverWaitingForFirstFrame = true;
                     mSurfaceCoverOverlay.setAlpha(1.0f);
                     mSurfaceCoverOverlay.setVisibility(View.VISIBLE);
                     mSurfaceCoverOverlay.bringToFront();
@@ -25,7 +24,6 @@
         if (mShaderCompileScreen != null) {
             mSurfaceCoverOverlay.removeView(mShaderCompileScreen);
             mShaderCompileScreen = null;
-            mIsCoverWaitingForFirstFrame = false;
         }
     }
 
