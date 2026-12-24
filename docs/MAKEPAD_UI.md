@@ -57,7 +57,7 @@ Rule: a gesture people know from other call apps does the same thing here. Anyth
 - `call_view` lies over the other screens (`body` is an `Overlay`). Shrunk, only the stage is shown, and it takes touches only on the small window.
 - The own picture is mirrored for the person themselves (front or desktop camera). The other person gets it unmirrored.
 - **Direct** stands first in the status line, which has the full width under the buttons, when the media goes straight between the two devices, not over the bridge.
-- The line says **Video call** while either camera is on and **Voice call** when both are off, so both devices say the same.
+- The line says **Video call** while either camera is on and **Voice call** when both are off, so both devices say the same. The screen follows the same rule: with both cameras off it is the plain voice screen. In the chat, a call in which a camera was ever on is listed as a video call.
 - When nothing arrives from the other side the line says **Connecting** and the buttons stay in sight.
 - A side whose camera is off, or that has sent no picture yet, shows its avatar. Never draw the empty planes: zeroes in YUV are green.
 - A voice call shows the avatar, and its buttons never hide. **Camera** turns it into a video call.
