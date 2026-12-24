@@ -97,6 +97,7 @@ hide	Masquer
 unlock_with_biometrics	Déverrouiller par biométrie
 forgot_password	Mot de passe oublié ?
 delete_identity	Supprimer l’identité de cet appareil
+delete_identity_warning	Cela supprime votre identité de cet appareil. Sans votre clé privée et son algorithme, vos messages et contacts ne pourront plus jamais être ouverts. Enregistrez d’abord la clé et l’algorithme.
 import_keystore_backup	Importer une sauvegarde du coffre de clés
 import_backup_body	Collez tout le JSON du coffre de clés (le fichier enregistré sous ghalbol-keystore.json). Utilisez le même mot de passe de l’app que sur l’écran de déverrouillage.
 import	Importer

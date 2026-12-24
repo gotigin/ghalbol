@@ -97,6 +97,7 @@ hide	隐藏
 unlock_with_biometrics	使用生物识别解锁
 forgot_password	忘记密码？
 delete_identity	删除此设备上的身份
+delete_identity_warning	这会从此设备删除你的身份。没有私钥及其算法，你的消息和联系人将永远无法再打开。请先保存私钥和算法。
 import_keystore_backup	导入密钥库备份
 import_backup_body	粘贴完整的密钥库 JSON（保存为 ghalbol-keystore.json 的文件）。请使用你在解锁界面输入的同一个应用密码。
 import	导入

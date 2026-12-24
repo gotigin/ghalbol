@@ -91,6 +91,7 @@ hide	Slėpti
 unlock_with_biometrics	Atrakinti biometrija
 forgot_password	Pamiršote slaptažodį?
 delete_identity	Ištrinti tapatybę iš šio įrenginio
+delete_identity_warning	Tai ištrina jūsų tapatybę iš šio įrenginio. Be privačiojo rakto ir jo algoritmo jūsų žinučių ir kontaktų daugiau niekada nebus galima atidaryti. Pirmiausia išsaugokite raktą ir algoritmą.
 import_keystore_backup	Importuoti raktų saugyklos atsarginę kopiją
 import_backup_body	Įklijuokite visą raktų saugyklos JSON (failą, išsaugotą kaip ghalbol-keystore.json). Naudokite tą patį programos slaptažodį, kurį įvedate atrakinimo ekrane.
 import	Importuoti

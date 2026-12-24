@@ -97,6 +97,7 @@ hide	Ẩn
 unlock_with_biometrics	Mở khóa bằng sinh trắc học
 forgot_password	Quên mật khẩu?
 delete_identity	Xóa danh tính trên thiết bị này
+delete_identity_warning	Thao tác này xóa danh tính của bạn khỏi thiết bị này. Nếu không có khóa riêng tư và thuật toán của khóa, tin nhắn và danh bạ của bạn sẽ không bao giờ mở lại được. Hãy lưu khóa và thuật toán trước.
 import_keystore_backup	Nhập bản sao lưu kho khóa
 import_backup_body	Dán toàn bộ JSON kho khóa (tệp đã lưu với tên ghalbol-keystore.json). Dùng cùng mật khẩu ứng dụng bạn nhập ở màn hình mở khóa.
 import	Nhập

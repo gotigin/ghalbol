@@ -91,6 +91,7 @@ hide	Fela
 unlock_with_biometrics	Opna með lífkennum
 forgot_password	Gleymdirðu lykilorðinu?
 delete_identity	Eyða auðkenni af þessu tæki
+delete_identity_warning	Þetta eyðir auðkenninu þínu af þessu tæki. Án einkalykilsins og reikniritsins er aldrei aftur hægt að opna skilaboðin þín og tengiliði. Vistaðu fyrst lykilinn og reikniritið.
 import_keystore_backup	Flytja inn öryggisafrit lyklageymslu
 import_backup_body	Límdu allt JSON-efni lyklageymslunnar (skráin sem var vistuð sem ghalbol-keystore.json). Notaðu sama lykilorð forritsins og á opnunarskjánum.
 import	Flytja inn

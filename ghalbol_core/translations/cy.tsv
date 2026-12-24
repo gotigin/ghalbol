@@ -91,6 +91,7 @@ hide	Cuddio
 unlock_with_biometrics	Datgloi â biometreg
 forgot_password	Wedi anghofio'ch cyfrinair?
 delete_identity	Dileu'r hunaniaeth ar y ddyfais hon
+delete_identity_warning	Mae hyn yn dileu eich hunaniaeth o'r ddyfais hon. Heb eich allwedd breifat a'i halgorithm, ni ellir byth agor eich negeseuon na'ch cysylltiadau eto. Cadwch yr allwedd a'r algorithm yn gyntaf.
 import_keystore_backup	Mewnforio copi wrth gefn o'r storfa allweddi
 import_backup_body	Gludwch JSON cyfan y storfa allweddi (y ffeil a gadwyd fel ghalbol-keystore.json). Defnyddiwch yr un cyfrinair ap ag a roddwch ar y sgrin datgloi.
 import	Mewnforio

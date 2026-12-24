@@ -97,6 +97,7 @@ hide	Skrij
 unlock_with_biometrics	Odkleni z biometrijo
 forgot_password	Ste pozabili geslo?
 delete_identity	Izbriši identiteto iz te naprave
+delete_identity_warning	S tem izbrišete svojo identiteto iz te naprave. Brez zasebnega ključa in njegovega algoritma vaših sporočil in stikov ne bo nikoli več mogoče odpreti. Najprej shranite ključ in algoritem.
 import_keystore_backup	Uvozi varnostno kopijo shrambe ključev
 import_backup_body	Prilepite celoten JSON shrambe ključev (datoteka, shranjena kot ghalbol-keystore.json). Uporabite isto geslo aplikacije, kot ga vnašate na zaslonu za odklepanje.
 import	Uvozi

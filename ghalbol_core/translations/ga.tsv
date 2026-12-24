@@ -91,6 +91,7 @@ hide	Folaigh
 unlock_with_biometrics	Díghlasáil le bithmhéadracht
 forgot_password	An ndearna tú dearmad ar an bpasfhocal?
 delete_identity	Scrios an t-aitheantas ar an ngléas seo
+delete_identity_warning	Scriosann sé seo d'aitheantas ón ngléas seo. Gan d'eochair phríobháideach agus a halgartam, ní féidir do theachtaireachtaí ná do theagmhálaithe a oscailt arís go deo. Sábháil an eochair agus an t-algartam ar dtús.
 import_keystore_backup	Iompórtáil cúltaca den stór eochracha
 import_backup_body	Greamaigh JSON iomlán an stóir eochracha (an comhad darb ainm ghalbol-keystore.json). Úsáid an pasfhocal aipe céanna a chuireann tú isteach ar an scáileán díghlasála.
 import	Iompórtáil

@@ -97,6 +97,7 @@ hide	Mesokjabo
 unlock_with_biometrics	Jakskil ba mikkang-chi tala ka·bo
 forgot_password	Password-ko gualma?
 delete_identity	Ia device-oni identity-ko galbo
+delete_identity_warning	Ia nang·ni identity-ko ia device-oni galgen. Nang·ni an·tangni chabi aro uni algorithm gri, nang·ni message aro contactrang-ko dakgipin khuliba man·jawa. Skang chabi aro algorithm-ko rakkibo.
 import_keystore_backup	Keystore backup ra·bao
 import_backup_body	Keystore JSON-ko bilakgipa paste ka·bo (ghalbol-keystore.json bimungchi ra·kinggipa file). Tala ka·ani screen-o seokgipa app password-ko ba·ra·bo.
 import	Ra·bao

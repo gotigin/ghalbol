@@ -91,6 +91,7 @@ hide	Ascunde
 unlock_with_biometrics	Deblochează biometric
 forgot_password	Ai uitat parola?
 delete_identity	Șterge identitatea de pe acest dispozitiv
+delete_identity_warning	Aceasta șterge identitatea ta de pe acest dispozitiv. Fără cheia privată și algoritmul ei, mesajele și contactele tale nu vor mai putea fi deschise niciodată. Salvează mai întâi cheia și algoritmul.
 import_keystore_backup	Importă copia depozitului de chei
 import_backup_body	Lipește întregul JSON al depozitului de chei (fișierul salvat ca ghalbol-keystore.json). Folosește aceeași parolă a aplicației pe care o introduci la deblocare.
 import	Importă

@@ -97,6 +97,7 @@ hide	Buhrieh
 unlock_with_biometrics	Plie da ka shaphlang ne ka khmat
 forgot_password	Phi klet ia ka ktien rieh?
 delete_identity	Pyndam ia ka jingithuh na kane ka tiar
+delete_identity_warning	Kane kan pyndam ia ka jingithuh jong phi na kane ka tiar. Khlem ka kunji shimet bad ka algorithm jong ka, ki message bad ki kontak jong phi kin ym lah shuh ban plie. Buh shwa ia ka kunji bad ka algorithm.
 import_keystore_backup	Wallam ia ka jingpynneh kunji
 import_backup_body	Pynshong ka JSON kunji baroh (ka file ba la pynsah kum ghalbol-keystore.json). Pyndonkam ia ka ktien rieh app ba phi thoh ha ka jaka plie.
 import	Wallam

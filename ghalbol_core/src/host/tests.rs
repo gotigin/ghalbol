@@ -26,6 +26,23 @@
     }
 
     #[test]
+    fn wrong_passwords_are_limited_everywhere_and_the_right_one_clears_them() {
+        let _iso = Isolate::new();
+        let ns = "test.host.attempts";
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
+        for _ in 0..7 {
+            assert!(reveal_secret(ns, "wrong lamp").is_err());
+        }
+        reveal_secret(ns, "river lamp").unwrap();
+        for _ in 0..8 {
+            assert!(reveal_secret(ns, "wrong lamp").is_err());
+        }
+        // Now even the right one has to wait, wherever it is typed.
+        assert!(reveal_secret(ns, "river lamp").err().unwrap().contains("Too many"));
+        assert!(unlock(ns, "river lamp").err().unwrap().contains("Too many"));
+    }
+
+    #[test]
     fn identity_invite_password_and_locale() {
         let _iso = Isolate::new();
         let ns = "test.host.production";

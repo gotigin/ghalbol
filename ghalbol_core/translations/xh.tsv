@@ -97,6 +97,7 @@ hide	Fihla
 unlock_with_biometrics	Vula nge-biometric
 forgot_password	Ulibele iphasiwedi?
 delete_identity	Cima isazisi kwesi sixhobo
+delete_identity_warning	Oku kucima isazisi sakho kwesi sixhobo. Ngaphandle kwesitshixo sakho sabucala ne-algorithm yaso, imiyalezo nabaqhagamshelwano bakho abasayi kuphinda bavuleke. Gcina kuqala isitshixo ne-algorithm.
 import_keystore_backup	Ngenisa ikopi yogcino yezitshixo
 import_backup_body	Ncamathisela yonke i-JSON yezitshixo (ifayile egcinwe njenge-ghalbol-keystore.json). Sebenzisa iphasiwedi yosetyenziso efanayo oyifaka kwiskrini sokuvula.
 import	Ngenisa

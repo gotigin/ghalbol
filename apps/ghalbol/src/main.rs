@@ -92,6 +92,15 @@ pub struct App {
     /// Unlock screen: open with the private key because the app password is forgotten.
     #[rust]
     use_key: bool,
+    /// Unlock screen: "Delete identity" was tapped. Asks first, and offers to show the private key.
+    #[rust]
+    confirm_delete: bool,
+    /// The private key is on the screen (delete question or Settings).
+    #[rust]
+    key_shown: bool,
+    /// Sheet whose fields take app passwords; its fields are emptied when it closes.
+    #[rust]
+    password_page: String,
     #[rust]
     create_new: bool,
     #[rust]
@@ -303,6 +312,13 @@ impl AppMain for App {
     }
 
     fn handle_event(&mut self, cx: &mut Cx, event: &Event) {
+        self.on_event(cx, event);
+        self.hold_lock(cx);
+    }
+}
+
+impl App {
+    fn on_event(&mut self, cx: &mut Cx, event: &Event) {
         if self.namespace.is_empty() {
             self.namespace = host::default_app_namespace();
             self.create_new = true;
@@ -405,6 +421,9 @@ impl AppMain for App {
                 }
             }
             _ => {}
+        }
+        if matches!(event, Event::Background | Event::Pause) {
+            self.hide_shown_key(cx);
         }
         let panned = self.strip_pan(cx, event);
         let event = panned.as_ref().unwrap_or(event);

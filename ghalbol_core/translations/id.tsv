@@ -91,6 +91,7 @@ hide	Sembunyikan
 unlock_with_biometrics	Buka dengan biometrik
 forgot_password	Lupa kata sandi?
 delete_identity	Hapus identitas di perangkat ini
+delete_identity_warning	Ini menghapus identitas Anda dari perangkat ini. Tanpa kunci pribadi dan algoritmanya, pesan dan kontak Anda tidak akan pernah bisa dibuka lagi. Simpan dulu kunci dan algoritmanya.
 import_keystore_backup	Impor cadangan keystore
 import_backup_body	Tempel seluruh JSON keystore (file yang disimpan sebagai ghalbol-keystore.json). Gunakan kata sandi aplikasi yang sama dengan yang Anda masukkan di layar buka kunci.
 import	Impor

@@ -97,6 +97,7 @@ hide	ደብቅ
 unlock_with_biometrics	በባዮሜትሪክ ክፈት
 forgot_password	የይለፍ ቃል ረሱ?
 delete_identity	በዚህ መሣሪያ ላይ ያለውን ማንነት ሰርዝ
+delete_identity_warning	ይህ ማንነትዎን ከዚህ መሣሪያ ይሰርዛል። ያለ የግል ቁልፍዎና ስልተ ቀመሩ መልእክቶችዎና እውቂያዎችዎ ዳግም ሊከፈቱ አይችሉም። መጀመሪያ ቁልፉንና ስልተ ቀመሩን ያስቀምጡ።
 import_keystore_backup	የቁልፍ ማከማቻ ምትኬ አስገባ
 import_backup_body	ሙሉውን የቁልፍ ማከማቻ JSON ይለጥፉ (ghalbol-keystore.json ተብሎ የተቀመጠው ፋይል)። በመክፈቻ ገጹ ላይ የሚያስገቡትን ተመሳሳይ የመተግበሪያ የይለፍ ቃል ይጠቀሙ።
 import	አስገባ

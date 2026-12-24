@@ -5,6 +5,7 @@ use makepad_widgets::*;
 
 use crate::App;
 use crate::chat_helpers::*;
+use crate::chat_photo;
 use crate::env_load::*;
 use crate::i18n;
 
@@ -375,6 +376,19 @@ impl App {
             && let Some(pinned) = self.pinned.clone()
         {
             self.jump_to_message(cx, pinned.id);
+        }
+    }
+
+    /// Lock and logout: message texts and photos leave the screens' memory.
+    pub(crate) fn forget_messages(&mut self, cx: &mut Cx) {
+        chat_photo::forget_all();
+        self.close_message_menu(cx);
+        self.set_reply(cx, None);
+        self.show_pinned(cx, None);
+        self.chat_rows.clear();
+        self.ui.button(cx, ids!(pinned_button)).set_text(cx, "");
+        for id in [ids!(message_words), ids!(reply_who), ids!(reply_words)] {
+            self.ui.label(cx, id).set_text(cx, "");
         }
     }
 

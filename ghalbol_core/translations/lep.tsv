@@ -97,6 +97,7 @@ hide	Matón
 unlock_with_biometrics	Biometric ká unlock zuk
 forgot_password	Password mak-á?
 delete_identity	Áre device nun identity phyung
+delete_identity_warning	Áre ho sá identity áre device nun phyung. Ho sá go sá chabi sá algorithm mányin-ná, ho sá message sá contact-rem lóng-lá khulmá-khin. Chabi sá algorithm ótbú dop.
 import_keystore_backup	Keystore backup nyot-di
 import_backup_body	Keystore JSON gum paste zuk (ghalbol-keystore.json ming-ká zóm-á file). Unlock screen-ló brí-sá app password ót nyen.
 import	Nyot-di

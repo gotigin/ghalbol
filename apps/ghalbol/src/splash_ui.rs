@@ -254,7 +254,8 @@ script_mod! {
                                     }
                                 }
                             }
-                            delete_button := StackStopBtn{ text: "Delete identity on this device" }
+                            // Well apart from the buttons people use every day.
+                            delete_button := StackStopBtn{ margin: Inset{top: 40.} text: "Delete identity on this device" }
                             import_backup_button := StackSecondaryBtn{ text: "Import keystore backup" }
                             }
                             }
