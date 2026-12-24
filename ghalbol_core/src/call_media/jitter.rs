@@ -322,6 +322,30 @@ mod tests {
         assert_eq!(once.rx.buffered_ms(), twice.rx.buffered_ms());
     }
 
+    /// The direct path adds an older copy when it loses several packets in a row.
+    #[test]
+    fn an_older_copy_covers_groups_of_lost_packets() {
+        const COPY_BACK: u64 = 5;
+        let concealed_ms = |older_copy: bool| {
+            let mut rig = Rig::new();
+            for seq in COPY_BACK..3000 {
+                // Four lost in a row, more than once a second.
+                if seq % 62 >= 4 {
+                    if older_copy {
+                        rig.push(seq - COPY_BACK);
+                    }
+                    rig.push(seq - 1);
+                    rig.push(seq);
+                }
+                rig.tick();
+            }
+            rig.rx.neteq.lifetime_statistics().concealed_samples
+                / (u64::from(SAMPLE_RATE_HZ) / 1000)
+        };
+        let (with, without) = (concealed_ms(true), concealed_ms(false));
+        assert!(with * 10 < without, "with {with} ms, without {without} ms");
+    }
+
     #[test]
     fn a_lost_packet_is_concealed() {
         let mut rig = Rig::new();

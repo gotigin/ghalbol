@@ -16,10 +16,16 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::Duration;
 
 use tokio::sync::mpsc;
+use tokio::time::Instant;
 
 use super::{FRAME_SAMPLES, MediaEngine, log_audio_info};
 
 const REPORT_PERIOD: Duration = Duration::from_secs(10);
+/// How late the microphone may be before silence is sent in its place. Longer than the bursts in
+/// which slow devices deliver sound.
+const MIC_LATE: Duration = Duration::from_millis(100);
+/// How long the speaker may ask for nothing before received voice is skipped.
+const SPEAKER_LATE: Duration = Duration::from_millis(250);
 
 /// Channels handed back by an [`AudioBackend`] when capture/playback start.
 pub struct AudioStreams {
@@ -81,6 +87,20 @@ pub async fn run_media_session(
     let mut out = Vec::with_capacity(FRAME_SAMPLES);
     let silence = vec![0i16; FRAME_SAMPLES];
     let mut aec = super::aec::CallAec::new();
+    let frame_time = Duration::from_millis(super::FRAME_MS as u64);
+    // When the next frame of each is due, and when we stop waiting for it.
+    let mut mic_due = Instant::now();
+    let mut mic_limit = mic_due + MIC_LATE;
+    let mut play_due = mic_due;
+    let mut play_limit = play_due + SPEAKER_LATE;
+    let send = |engine: &mut MediaEngine, pcm: &[i16]| {
+        if let Ok(wire) = engine.on_capture(pcm) {
+            // If the transport is backed up, skip rather than block the audio path.
+            if wire_out.try_send(wire).is_ok() {
+                controls.frames_sent.fetch_add(1, Ordering::Relaxed);
+            }
+        }
+    };
 
     loop {
         if controls.stop.load(Ordering::Relaxed) {
@@ -98,17 +118,22 @@ pub async fn run_media_session(
                         };
                         if src.len() == FRAME_SAMPLES {
                             let cleaned = aec.clean_capture(src);
-                            if let Ok(wire) = engine.on_capture(&cleaned) {
-                                // Drop-oldest: if the transport is backed up, skip
-                                // rather than block the audio path (latency control).
-                                if wire_out.try_send(wire).is_ok() {
-                                    controls.frames_sent.fetch_add(1, Ordering::Relaxed);
-                                }
-                            }
+                            send(&mut engine, &cleaned);
+                            mic_due = Instant::now() + frame_time;
+                            mic_limit = mic_due + MIC_LATE;
                         }
                     }
                     None => break, // capture ended
                 }
+            }
+            // No microphone, or it is being opened again. The peer cannot tell that from a slow
+            // network, and would hold back all later sound by the length of the gap.
+            _ = tokio::time::sleep_until(mic_limit) => {
+                while mic_due <= Instant::now() {
+                    send(&mut engine, &silence);
+                    mic_due += frame_time;
+                }
+                mic_limit = mic_due;
             }
             // Transport → open/unseal → jitter buffer.
             w = wire_in.recv() => {
@@ -126,6 +151,8 @@ pub async fn run_media_session(
                 if want.is_none() {
                     break; // speaker closed
                 }
+                play_due = Instant::now() + frame_time;
+                play_limit = play_due + SPEAKER_LATE;
                 engine.on_playout(&mut out);
                 #[cfg(not(target_os = "android"))]
                 if !crate::call_media::desktop_speaker_on() {
@@ -133,6 +160,15 @@ pub async fn run_media_session(
                 }
                 aec.observe_playout(&out);
                 let _ = audio.playout_tx.try_send(out.clone());
+            }
+            // The speaker is being opened again. Skip what it cannot play, or the call would be
+            // late by that much when it is back.
+            _ = tokio::time::sleep_until(play_limit) => {
+                while play_due <= Instant::now() {
+                    engine.on_playout(&mut out);
+                    play_due += frame_time;
+                }
+                play_limit = play_due;
             }
             _ = report.tick() => log_audio_info(engine.receive_report()),
             _ = stop_poll.tick() => {}
@@ -292,6 +328,89 @@ mod tests {
             played.iter().any(|f| f.iter().any(|&s| s != 0)),
             "B never played non-silent audio from A",
         );
+    }
+
+    /// Sound that stays under our control: nothing is captured or played unless a test does it.
+    fn idle_audio() -> (
+        AudioStreams,
+        mpsc::Sender<Vec<i16>>,
+        mpsc::Sender<()>,
+        mpsc::Receiver<Vec<i16>>,
+    ) {
+        let (cap_tx, capture_rx) = mpsc::channel(64);
+        let (want_tx, playout_want) = mpsc::channel(64);
+        let (playout_tx, playout_rx) = mpsc::channel(256);
+        let audio = AudioStreams {
+            capture_rx,
+            playout_tx,
+            playout_want,
+        };
+        (audio, cap_tx, want_tx, playout_rx)
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn silence_fills_in_for_a_missing_microphone() {
+        let (audio, cap_tx, _want_tx, _playout_rx) = idle_audio();
+        let (out_tx, mut out_rx) = mpsc::channel(1024);
+        let (_in_tx, in_rx) = mpsc::channel(8);
+        let ctl = MediaControls::new();
+        tokio::spawn(run_media_session(
+            engine(true),
+            audio,
+            out_tx,
+            in_rx,
+            ctl.clone(),
+        ));
+        let mut sent = || std::iter::from_fn(|| out_rx.try_recv().ok()).count();
+        // The mic works for 1 s, is away for 1 s, and works again.
+        for mic in [true, false, true] {
+            for _ in 0..50 {
+                if mic {
+                    cap_tx.send(tone(1)).await.unwrap();
+                }
+                tokio::time::sleep(Duration::from_millis(20)).await;
+            }
+        }
+        let sent = sent();
+        assert!((149..=151).contains(&sent), "{sent} frames for 3 s");
+        ctl.request_stop();
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn voice_does_not_pile_up_while_the_speaker_is_away() {
+        let (audio, _cap_tx, want_tx, mut playout_rx) = idle_audio();
+        let (out_tx, _out_rx) = mpsc::channel(1024);
+        let (in_tx, in_rx) = mpsc::channel(1024);
+        let ctl = MediaControls::new();
+        tokio::spawn(run_media_session(
+            engine(false),
+            audio,
+            out_tx,
+            in_rx,
+            ctl.clone(),
+        ));
+        let mut peer = engine(true);
+        // The level tells how old the sound is.
+        let mut now = 0;
+        for (speaker, frames) in [(true, 50), (false, 30), (true, 25)] {
+            for _ in 0..frames {
+                now += 100;
+                in_tx
+                    .send(peer.on_capture(&vec![now; FRAME_SAMPLES]).unwrap())
+                    .await
+                    .unwrap();
+                if speaker {
+                    want_tx.send(()).await.unwrap();
+                }
+                tokio::time::sleep(Duration::from_millis(20)).await;
+            }
+        }
+        let last = std::iter::from_fn(|| playout_rx.try_recv().ok())
+            .last()
+            .unwrap();
+        let late = (now - last[0]) / 100;
+        assert!((0..=10).contains(&late), "{late} frames late");
+        ctl.request_stop();
     }
 
     #[tokio::test]
