@@ -270,12 +270,6 @@ script_mod! {
         draw_text.text_style.font_family: WorldFonts
         draw_text.text_style.font_size: 14
     }
-    // Red on every light panel of the app (at least 4.5:1).
-    let WarningText = Label{
-        width: Fill
-        draw_text.color: #C62828
-        draw_text.text_style.font_size: 13
-    }
     let Field = TextInput{
         width: Fill
         height: Fit
@@ -389,6 +383,18 @@ script_mod! {
         draw_selection.color_focus: #0183FB55
         draw_selection.color_down: #0183FB66
         blink_speed: 0.0
+    }
+    // A warning that must be readable in full: wraps the same way as the help texts around it.
+    // Red on every light panel of the app (at least 4.5:1).
+    let WarningText = Selectable{
+        draw_text.color: #C62828
+        draw_text.color_hover: #C62828
+        draw_text.color_focus: #C62828
+        draw_text.color_down: #C62828
+        draw_text.color_empty: #C62828
+        draw_text.color_empty_hover: #C62828
+        draw_text.color_empty_focus: #C62828
+        draw_text.text_style.font_size: 13
     }
     // Chat text bubble — Label in a rounded box. Deliberately NOT a TextInput:
     // a read-only TextInput takes key focus on the finger-down that starts a

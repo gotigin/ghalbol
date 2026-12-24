@@ -437,9 +437,12 @@ impl App {
         self.chat_menu_open = open;
         if open {
             self.sync_contact_hide_address(cx);
+            self.ui
+                .view(cx, ids!(chat_menu))
+                .set_scroll_pos(cx, dvec2(0.0, 0.0));
         }
         self.ui.widget(cx, ids!(chat_menu)).set_visible(cx, open);
-        self.ui.view(cx, ids!(chat_bar)).redraw(cx);
+        self.ui.view(cx, ids!(chat_col)).redraw(cx);
     }
 
     /// "Hide my address" in the ⋮ menu, for the open contact. People outside the contacts never see
@@ -458,7 +461,7 @@ impl App {
                 .set_active(cx, c.hide_address, Animate::No);
             let warning = format!("{}: {}", c.title, i18n::tr("hide_address_warning"));
             self.ui
-                .label(cx, ids!(contact_hide_address_warning_lbl))
+                .text_input(cx, ids!(contact_hide_address_warning_lbl))
                 .set_text(cx, &warning);
         }
     }
@@ -780,7 +783,7 @@ impl App {
             self.ui.check_box(cx, id).set_text(&tx("hide_address"));
         }
         self.ui
-            .label(cx, ids!(hide_address_warning_lbl))
+            .text_input(cx, ids!(hide_address_warning_lbl))
             .set_text(cx, &tx("hide_address_warning"));
         script_eval!(cx, {
             ui.new_chat_button.set_text(#(new_chat))
