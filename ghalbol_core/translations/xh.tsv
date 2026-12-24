@@ -406,3 +406,14 @@ msg_preview_deleted	Lo myalezo ucinyiwe
 saved_not_encrypted	Ikopi egciniweyo ayifihlwanga ngekhowudi.
 hide_address	Fihla idilesi yam
 hide_address_warning	Oku kucima iminxeba ethe ngqo (p2p). Iminxeba ihamba ngeseva yethu, ngoko isenokucotha. Ihlala ifihliwe ngekhowudi.
+
+# ——— Terms, help, reports ———
+terms_agree	Ngokuqhubeka, wamkela imiqathango yokusebenzisa nomgaqo-nkqubo wabucala.
+terms	Imiqathango yokusebenzisa
+privacy	Umgaqo-nkqubo wabucala
+help	Uncedo
+licences	Iilayisenisi zomthombo ovulekileyo
+report	Xela
+report_body	Bhalela u-{email} ngento eyenzekileyo. Ungambhloka nokumbhloka lo mntu.
+problem_nav	I-Ghal Bol ibe nengxaki — thumela ingxelo
+problem_body	Ingxelo ichaza apho usetyenziso lusilele khona. Akukho miyalezo, magama okanye zitshixo kuyo.

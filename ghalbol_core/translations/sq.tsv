@@ -406,3 +406,14 @@ msg_preview_deleted	Ky mesazh u fshi
 saved_not_encrypted	Kopja e ruajtur nuk është e enkriptuar.
 hide_address	Fshih adresën time
 hide_address_warning	Kjo çaktivizon thirrjet e drejtpërdrejta (p2p). Thirrjet kalojnë përmes serverit tonë, prandaj mund të jenë më të ngadalta. Ato mbeten të enkriptuara.
+
+# ——— Terms, help, reports ———
+terms_agree	Duke vazhduar, pranon kushtet e përdorimit dhe politikën e privatësisë.
+terms	Kushtet e përdorimit
+privacy	Politika e privatësisë
+help	Ndihmë
+licences	Licencat me kod të hapur
+report	Raporto
+report_body	Shkruaj te {email} çfarë ndodhi. Mund ta bllokosh edhe këtë person.
+problem_nav	Ghal Bol pati një problem — dërgo një raport
+problem_body	Raporti tregon ku dështoi aplikacioni. Nuk përmban mesazhe, emra apo çelësa.

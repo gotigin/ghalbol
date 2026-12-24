@@ -51,6 +51,7 @@ The app keeps data **locally** under your control, including:
 - **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device only**, encrypted. They open with your app password. If you **open** a file in another app, that app can read that one file until you open another file, lock the app or log out. On Android nothing unencrypted is written for this; on a computer a temporary unencrypted copy is made, and also removed when the app next starts; if you **save** a file, it goes to your Downloads unencrypted. **Delete for everyone** erases your message from both devices once the other device gets the request; an old version of the app or a saved copy can still keep it.
 - **Preferences** — including the coordination server URL you use.
 - **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory and exportable **only if you choose** to share it (e.g. via the system share sheet).
+- **Problem note** — if the app fails, it writes down its version, your system, and the place in the program that failed. It holds no messages, names, or keys, and is never sent by itself: Settings offers to put it in an email to us, and it is deleted once you have done so.
 
 Your **app password** is used to unlock the keystore on the device. It is **not** transmitted to Ghal Bol servers. On Android you may enable biometric unlock; the password is then wrapped with a key in Android Keystore and still never sent to our servers.
 
@@ -122,6 +123,12 @@ Invites (e.g. `https://ghalbol.com/connect/<public_key_hex>` or `ghalbol://conne
 ## Android background processing
 
 On Android, networking runs in the app process (there is no separate background service). Incoming calls, new messages and a locked keystore post notifications. A new-message notification shows the contact's name and only "New message", "Voice message" or "File" — never the message text. After a phone restart or an app update, `GhalbolBootReceiver` posts a notification saying Ghal Bol is off until you open and unlock it (it cannot open the app by itself on Android 10+); the notification holds no contact or message data. OEM battery limits may still delay mail until the process is running. The app sets `android:allowBackup="false"` so the OS does not include the encrypted keystore or chat stores in automatic cloud / adb backups.
+
+---
+
+## When you write to us
+
+Help, **Report** (in a chat's menu) and the problem report open your own mail app. Nothing goes out until you send the email. A report about a person names their public key, never your messages. We receive your email address and what you wrote, and keep it only as long as we need it to answer and to handle the report.
 
 ---
 

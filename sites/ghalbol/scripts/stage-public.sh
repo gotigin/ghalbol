@@ -137,6 +137,7 @@ fi
 for html in \
   "$OUT/privacy/index.html" \
   "$OUT/terms/index.html" \
+  "$OUT/licences/index.html" \
   "$OUT/support/index.html" \
   "$OUT/about/index.html" \
   "$OUT/data-deletion/index.html" \
@@ -167,6 +168,7 @@ PREVIEW_V="$(sha256sum "$PREVIEW" | cut -c1-10)"
 for html in "$INDEX" \
   "$OUT/privacy/index.html" \
   "$OUT/terms/index.html" \
+  "$OUT/licences/index.html" \
   "$OUT/support/index.html" \
   "$OUT/about/index.html" \
   "$OUT/data-deletion/index.html" \

@@ -406,3 +406,14 @@ msg_preview_deleted	A ti pa àtẹ̀jíṣẹ́ yìí rẹ́
 saved_not_encrypted	Ẹ̀dà tí a fi pamọ́ kò ní ìfipamọ́ aláṣìírí.
 hide_address	Fi àdírẹ́sì mi pamọ́
 hide_address_warning	Èyí ń pa àwọn ìpè tààrà (p2p). Àwọn ìpè ń gba orí sáfà wa kọjá, nítorí náà wọ́n lè lọ́ra. Wọ́n ṣì wà ní ìpàrokò.
+
+# ——— Terms, help, reports ———
+terms_agree	Bí o bá ń tẹ̀síwájú, o gba àwọn òfin ìlò àti ìlànà àṣírí.
+terms	Àwọn òfin ìlò
+privacy	Ìlànà àṣírí
+help	Ìrànlọ́wọ́
+licences	Àwọn ìwé-àṣẹ orísun ṣíṣí
+report	Fi sùn
+report_body	Kọ ohun tó ṣẹlẹ̀ sí {email}. O tún lè dènà ẹni yìí.
+problem_nav	Ghal Bol ní ìṣòro — fi ìjábọ̀ ránṣẹ́
+problem_body	Ìjábọ̀ náà sọ ibi tí áàpù náà ti kùnà. Kò sí àtẹ̀jíṣẹ́, orúkọ tàbí kọ́kọ́rọ́ nínú rẹ̀.

@@ -90,7 +90,7 @@ sed -e "s/__APP_ID__/$APP_ID/g" -e "s/__APP_LABEL__/$LABEL/g" -e "s/__BIN_NAME__
 sed -e "s/__APP_ID__/$APP_ID/g" -e "s/__APP_LABEL__/$LABEL/g" -e "s/__BIN_NAME__/$BIN/g" \
   "$ROOT/scripts/msi-post-install.js" >"$PKG/msi-post-install.js"
 VER="$(sed -n '/^\[package\]/,/^\[/p' "$APP_DIR/Cargo.toml" | sed -n 's/^version = "\(.*\)"/\1/p' | head -1)"
-[[ -n "$VER" ]] || VER="0.1.0"
+[[ -n "$VER" ]] || { echo "no version in $APP_DIR/Cargo.toml" >&2; exit 1; }
 
 xml_escape() {
   sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g; s/"/\&quot;/g'

@@ -303,6 +303,11 @@ pub fn delivery_offline_hint() -> Option<String> {
     }
 }
 
+/// A line of the app itself for the in-app log.
+pub fn log_warning(tag: &str, message: &str) {
+    crate::p2p::native_log::warn(tag, message);
+}
+
 pub fn app_log_text() -> String {
     let lines = crate::p2p::native_log::recent_lines();
     if lines.is_empty() {

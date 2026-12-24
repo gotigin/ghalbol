@@ -406,3 +406,14 @@ msg_preview_deleted	Ia katta-ko galaha
 saved_not_encrypted	Rakkigipa copy encrypt ka·gipa ong·ja.
 hide_address	Ang·ni address-ko donnubo
 hide_address_warning	Ia direct (p2p) callrang-ko chipa. Callrang ching·ni server-chi re·anga, uni gimin ka·sinbata ong·na man·gen. Uarang encrypt ka·gipa-n dongenga.
+
+# ——— Terms, help, reports ———
+terms_agree	Skangona re·angode, na·a jakkalani niamrangko aro privacy policy-ko ra·chaka.
+terms	Jakkalani niamrang
+privacy	Privacy policy
+help	Dakchakani
+licences	Open source licenserang
+report	Report ka·bo
+report_body	Maiko ong·ahachim uko {email}-ona sebo. Na·a ia mandeko block-ba ka·na man·gen.
+problem_nav	Ghal Bol-o jelgni ong·aha — report watatbo
+problem_body	App bano gital ong·jahachim uko report agana. Iano katta, bimung aro chabi dongja.

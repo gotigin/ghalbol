@@ -77,7 +77,8 @@ VER="$(
     | sed -E 's/^version[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/'
 )"
 if [[ -z "$VER" ]]; then
-  VER="0.1.0"
+  echo "no version in $GHALBOL_APP_DIR/Cargo.toml" >&2
+  exit 1
 fi
 
 ICON=""

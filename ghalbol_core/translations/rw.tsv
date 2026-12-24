@@ -406,3 +406,14 @@ msg_preview_deleted	Ubu butumwa bwasibwe
 saved_not_encrypted	Kopi yabitswe ntirinzwe na encryption.
 hide_address	Hisha aderesi yanjye
 hide_address_warning	Ibi bizimya guhamagara mu buryo butaziguye (p2p). Guhamagara binyura kuri seriveri yacu, bityo bishobora gutinda. Bikomeza kuba bihishe mu ibanga.
+
+# ——— Terms, help, reports ———
+terms_agree	Ukomeje, uba wemeye amategeko agenga imikoreshereze na politiki y'ibanga.
+terms	Amategeko agenga imikoreshereze
+privacy	Politiki y'ibanga
+help	Ubufasha
+licences	Impushya za porogaramu zifunguye
+report	Tanga raporo
+report_body	Andikira {email} ibyabaye. Ushobora no guhagarika uyu muntu.
+problem_nav	Ghal Bol yagize ikibazo — ohereza raporo
+problem_body	Raporo ivuga aho porogaramu yananiriwe. Nta butumwa, amazina cyangwa imfunguzo birimo.
