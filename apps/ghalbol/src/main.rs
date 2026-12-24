@@ -545,6 +545,7 @@ impl App {
         self.sync_open_chat(cx);
         self.sync_message_option(cx);
         self.sync_play(cx);
+        self.sync_language(cx);
         if let Event::Signal = event {
             // Pictures come up to 60 times a second: draw them without the full poll.
             let picture_only = take_picture_signal();
