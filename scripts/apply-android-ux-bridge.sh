@@ -78,6 +78,15 @@ else
   echo "  Back key already goes to onBackPressed"
 fi
 
+# A keyboard with real keys: the on-screen keyboard takes a key's press and writes the letter itself, but
+# the release can still arrive here, where it wrote the letter once more. So a release writes only when
+# its press came here too.
+if ! grep -qF 'Ghalbol: presses seen here' "$JAVA"; then
+  perl -0pi -e 's{(        if \(event\.getAction\(\) == KeyEvent\.ACTION_UP) \|\| (event\.getAction\(\) == KeyEvent\.ACTION_MULTIPLE\) \{\n)}{        // Ghalbol: presses seen here\n        if (event.getAction() == KeyEvent.ACTION_DOWN) {\n            mPressedKeys.add(keyCode);\n        }\n        boolean pressedHere = event.getAction() == KeyEvent.ACTION_UP && mPressedKeys.remove(keyCode);\n        if (pressedHere || $2}; s{(    \@SuppressWarnings\("deprecation"\)\n    \@Override\n    public boolean onKey\()}{    private final java.util.HashSet<Integer> mPressedKeys = new java.util.HashSet<>();\n\n$1}' "$JAVA"
+  { grep -qF 'Ghalbol: presses seen here' "$JAVA" && grep -qF 'HashSet<Integer> mPressedKeys' "$JAVA"; } || { echo "keyboard letters patch did not apply" >&2; exit 1; }
+  echo "  a released key writes only what was pressed here"
+fi
+
 # The keyboard before Android 11: with "adjust nothing" the system tells nobody that it is there, so it
 # covers the message box and its closing goes unnoticed. "Pan" reports it, and moves nothing here:
 # the field Android sees is the whole surface, which is taller than the room left.
