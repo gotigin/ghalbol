@@ -50,6 +50,10 @@ const LET_LEAD: Duration = Duration::from_secs(6);
 /// A new session gets this long to settle before its opening is given up.
 const SETTLE: Duration = Duration::from_secs(1);
 
+/// The device stays awake this long after the last piece, enough to get through again once.
+#[cfg(target_os = "android")]
+const STAY_AWAKE: Duration = Duration::from_secs(60);
+
 /// How a transfer stands, for the chat.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(crate) struct Progress {
@@ -91,6 +95,8 @@ pub(super) struct Peer {
     offered: watch::Sender<Option<Offer>>,
     wake: Notify,
     running: Mutex<bool>,
+    /// When a part of a file last moved.
+    moved_at: Mutex<Option<Instant>>,
 }
 
 struct Lane {
@@ -111,7 +117,18 @@ impl Peer {
             offered: watch::Sender::new(None),
             wake: Notify::new(),
             running: Mutex::new(false),
+            moved_at: Mutex::default(),
         }
+    }
+
+    fn moved(&self) {
+        *locked(&self.moved_at) = Some(Instant::now());
+    }
+
+    /// Whether a file moves, or stopped so recently that it may go on at once.
+    #[cfg(target_os = "android")]
+    fn moves(&self) -> bool {
+        locked(&self.moved_at).is_some_and(|at| at.elapsed() < STAY_AWAKE)
     }
 
     pub(super) fn set_direct(&self, way: Option<mpsc::Sender<Vec<u8>>>) {
@@ -434,12 +451,17 @@ impl Hub {
             hub.ended(&to, &entry, result);
         });
         lanes.insert(key, Lane { say: say.clone(), task: task.abort_handle() });
+        drop(lanes);
+        peer.moved();
+        // `keep` also keeps the device awake.
+        self.wake(&peer.wire);
         say
     }
 
     async fn exchange(self: &Arc<Self>, peer: &Arc<Peer>, entry: &Entry, mut way: Way) -> Result<(), Stopped> {
         let progress = |bytes| {
             self.note(&entry.id, |p| p.bytes = bytes);
+            peer.moved();
             let mut shown = locked(&self.shown_at);
             if shown.is_none_or(|at| at.elapsed() >= TICK) {
                 *shown = Some(Instant::now());
@@ -531,7 +553,15 @@ impl Hub {
         // Only a way that was opened for files is closed after them.
         let mut opened = false;
         let mut idle_since: Option<Instant> = None;
+        #[cfg(target_os = "android")]
+        let mut awake = None;
         while self.session.strong_count() > 0 {
+            #[cfg(target_os = "android")]
+            if !peer.moves() {
+                awake = None;
+            } else if awake.is_none() {
+                awake = Some(crate::android_network::Awake::for_files());
+            }
             let waiting = self.waiting_with(&peer);
             let busy = !locked(&peer.lanes).is_empty();
             if waiting.is_empty() && !busy {

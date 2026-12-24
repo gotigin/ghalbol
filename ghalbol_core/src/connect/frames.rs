@@ -1405,7 +1405,7 @@ pub(crate) async fn start_call_media_for_peer(
             #[cfg(target_os = "android")]
             let route = (
                 crate::call_media::CallAudioRoute::start(),
-                crate::android_network::CallWifi::hold(),
+                crate::android_network::Awake::for_call(),
             );
             #[cfg(not(target_os = "android"))]
             let route = ();

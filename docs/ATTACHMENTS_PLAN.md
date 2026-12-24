@@ -68,6 +68,7 @@ Code: `ghalbol_core/src/file_transfer/`.
 4. **Pace.** The pieces under way follow the delay (`pace.rs`), so that a call on the same line is not held up. During a call nothing goes through the bridge. At most 24 pieces are under way there, because it closes a leg whose queue of 64 frames is full.
 5. **Breaks.** Unfinished transfers are kept in the sealed document `file-transfers`, what has arrived in an encrypted piece file. Both go on after a restart, a lost connection or a change of network. B checks the hash of the whole file before the chat shows it as there.
 6. **Who starts it.** From a known contact a file starts by itself; from anyone else after a tap. Either side can pause, continue and cancel. A blocked person can neither offer nor send nor fetch a file, on any path, and what is running stops with the block; to them it looks as if this device were offline. Deleting the message, on either device, ends the transfer and removes what has arrived.
+7. **In the background (Android).** `GhalbolOnlineService` keeps the process, not the processor or the Wi-Fi radio. While pieces move, and for a minute after, the app holds both awake (`android_network::Awake::for_files`). A file that only waits holds nothing.
 
 ### LAN mux (without a delivery server, or from older versions)
 
