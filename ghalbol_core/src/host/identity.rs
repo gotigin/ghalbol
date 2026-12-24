@@ -555,6 +555,16 @@ pub fn set_hide_address(app_namespace: &str, hide: bool) -> Result<(), String> {
     preferences_v1::hide_address_set(&cfg(app_namespace), hide).map_err(|e| e.to_string())
 }
 
+/// Width of the chat list beside an open room, if the person has set one.
+pub fn chat_list_width(app_namespace: &str) -> Option<f64> {
+    preferences_v1::chat_list_width_get(&cfg(app_namespace)).ok().flatten()
+}
+
+/// `None` goes back to the usual width.
+pub fn set_chat_list_width(app_namespace: &str, width: Option<f64>) -> Result<(), String> {
+    preferences_v1::chat_list_width_set(&cfg(app_namespace), width).map_err(|e| e.to_string())
+}
+
 pub fn ui_locale(app_namespace: &str) -> Option<String> {
     preferences_v1::ui_locale_get(&cfg(app_namespace)).ok().flatten()
 }

@@ -136,6 +136,17 @@ impl App {
         let _ = cx.new_next_frame();
     }
 
+    /// The room is about to change its width, and with it the height of every message.
+    pub(crate) fn keep_chat_while_resizing(&mut self, cx: &mut Cx) {
+        if let Some(place) = self.held.take().map(|(place, _)| place) {
+            self.keep_place(cx, place);
+        } else if self.pin.is_some() || self.chat_log_near_bottom(cx) {
+            self.pin_chat_bottom(cx);
+        } else if let Some(place) = self.chat_place(cx) {
+            self.keep_place(cx, place);
+        }
+    }
+
     pub(crate) fn settle_chat(&mut self, cx: &mut Cx) {
         let height = if self.pin.is_some() || self.held.is_some() { self.chat_height(cx) } else { 0.0 };
         if let Some(mut pin) = self.pin.take() {
