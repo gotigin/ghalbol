@@ -639,6 +639,17 @@ mod tests {
             }
             Ok(newest)
         }
+
+        /// Like `on_render`, once the next picture's turn has come. On a busy machine pictures
+        /// arrive unevenly, and one may wait a little.
+        fn on_next_render(&mut self) -> Option<RawVideoFrame> {
+            while let Some(seq) = self.engine.jitter.next_ready()
+                && !self.engine.playout.is_due(seq, std::time::Instant::now())
+            {
+                std::thread::sleep(std::time::Duration::from_millis(1));
+            }
+            self.on_render().unwrap()
+        }
     }
 
     impl std::ops::Deref for Rig {
@@ -700,19 +711,19 @@ mod tests {
         // The last one is still under way when the sender restarts.
         let shown = &before[..before.len() - 1];
         shown.iter().for_each(|w| b.on_wire(w).unwrap());
-        while b.on_render().unwrap().is_some() {}
+        while b.on_next_render().is_some() {}
         for i in 100..103u8 {
             let mut a = engine_a();
             for (picture, key) in [(i, true), (i + 50, false)] {
                 for w in &a.on_capture(&frame(16, 16, picture, 20), key).unwrap() {
                     b.on_wire(w).unwrap();
                 }
-                assert_eq!(b.on_render().unwrap().unwrap(), frame(16, 16, picture, 20));
+                assert_eq!(b.on_next_render().unwrap(), frame(16, 16, picture, 20));
             }
             assert!(b.lag_ms() < MAX_LAG_MS);
             // Pictures from before the restart do not play again.
             before.iter().for_each(|w| b.on_wire(w).unwrap());
-            assert!(b.on_render().unwrap().is_none());
+            assert!(b.on_next_render().is_none());
         }
         assert!(!b.take_keyframe_request());
     }
@@ -729,7 +740,7 @@ mod tests {
                 for w in &a.on_capture(&frame(16, 16, i, 20), i == 0).unwrap() {
                     b.on_wire(w).unwrap();
                 }
-                assert_eq!(b.on_render().unwrap().unwrap(), frame(16, 16, i, 20), "{restarts}");
+                assert_eq!(b.on_next_render().unwrap(), frame(16, 16, i, 20), "{restarts}");
             }
         }
     }

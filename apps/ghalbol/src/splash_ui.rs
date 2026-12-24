@@ -640,314 +640,342 @@ script_mod! {
                                     menu_report_button := MenuRow{ text: "" }
                                     menu_lock_button := MenuRow{ text: "Lock" }
                                 }
-                                chat_log := VScroll{
-                                    spacing: 10
-                                    padding: 16
-                                    on_render: ||{
-                                        // Labels, not Selectable: nothing in the scrolling log may
-                                        // take key focus from the composer.
-                                        // Label's own max_lines / text_overflow, not
-                                        // draw_text.…: Label copies its own two fields
-                                        // over draw_text on every draw.
-                                        call_label := Label{
-                                            width: Fill
-                                            max_lines: 4
-                                            text_overflow: Ellipsis
-                                            text: state.call_line
-                                            if state.call_line_is_error == "1"
-                                                draw_text.color: #C62828
-                                            else
-                                                draw_text.color: #7A8B9C
-                                        }
-                                        // Two statements (see roster_list): `if … else
-                                        // for …` dropped this label, so an empty room and
-                                        // a load error both showed a blank log.
-                                        if state.lines.len() == 0 {
-                                            Label{
+                                chat_area := View{
+                                    width: Fill
+                                    height: Fill
+                                    flow: Overlay
+                                    chat_log := VScroll{
+                                        spacing: 10
+                                        padding: 16
+                                        on_render: ||{
+                                            // Labels, not Selectable: nothing in the scrolling log may
+                                            // take key focus from the composer.
+                                            // Label's own max_lines / text_overflow, not
+                                            // draw_text.…: Label copies its own two fields
+                                            // over draw_text on every draw.
+                                            // A box of its own: `scroll_chat_by` reads the scroll position off its top.
+                                            View{
                                                 width: Fill
-                                                text: state.transcript
-                                                draw_text.color: #5A6B7D
-                                            }
-                                        }
-                                        for i, line in state.lines {
-                                            if line.day != "" {
-                                                DayMark{ chip.name.text: line.day }
-                                            }
-                                            // Outgoing (right) / inbound (left). Opposite-side
-                                            // gutter (~48) so chips are not full-bleed; ticks +
-                                            // caption live inside the bubble meta row (Flutter).
-                                            if line.side == "out"
-                                                View{
+                                                height: Fit
+                                                call_label := Label{
                                                     width: Fill
-                                                    height: Fit
-                                                    flow: Right
-                                                    align: Align{x: 1.0}
-                                                    padding: Inset{left: 48. right: 8. top: 0. bottom: 0.}
-                                                    if line.action == "photo"
-                                                        PhotoBubble{
-                                                            draw_bg.color: #D6E8FF
-                                                            photo.path: line.path
-                                                            meta.caption.text: line.caption
-                                                            meta.tick.text: line.tick
-                                                            if line.read == "1"
-                                                                meta.tick.draw_text.color: #34B7F1
-                                                        }
-                                                    else if line.action != ""
-                                                        View{
-                                                            width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-                                                            height: Fit
-                                                            flow: Down
-                                                            spacing: 2
-                                                            Bubble{
-                                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                    max_lines: 4
+                                                    text_overflow: Ellipsis
+                                                    text: state.call_line
+                                                    if state.call_line_is_error == "1"
+                                                        draw_text.color: #C62828
+                                                    else
+                                                        draw_text.color: #7A8B9C
+                                                }
+                                            }
+                                            // Two statements (see roster_list): `if … else
+                                            // for …` dropped this label, so an empty room and
+                                            // a load error both showed a blank log.
+                                            if state.lines.len() == 0 {
+                                                Label{
+                                                    width: Fill
+                                                    text: state.transcript
+                                                    draw_text.color: #5A6B7D
+                                                }
+                                            }
+                                            for i, line in state.lines {
+                                                if line.day != "" {
+                                                    DayMark{ chip.name.text: line.day }
+                                                }
+                                                // Outgoing (right) / inbound (left). Opposite-side
+                                                // gutter (~48) so chips are not full-bleed; ticks +
+                                                // caption live inside the bubble meta row (Flutter).
+                                                if line.side == "out"
+                                                    View{
+                                                        width: Fill
+                                                        height: Fit
+                                                        flow: Right
+                                                        align: Align{x: 1.0}
+                                                        padding: Inset{left: 48. right: 8. top: 0. bottom: 0.}
+                                                        margin: 0
+                                                        if line.action == "photo"
+                                                            PhotoBubble{
                                                                 draw_bg.color: #D6E8FF
-                                                                draw_bg.color_hover: #BFD9FF
-                                                                draw_bg.color_down: #A8CBFF
-                                                                draw_bg.border_color: #D6E8FF
-                                                                draw_text.color: #0B1220
-                                                                text: line.body
-                                                                on_click: ||{
-                                                                    mod.state.play_path = line.path
-                                                                    mod.state.play_action = line.action
-                                                                    mod.state.play_voice_mid = line.voice_mid
-                                                                    mod.state.play_gen = mod.state.play_gen + 1
+                                                                photo.path: line.path
+                                                                meta.caption.text: line.caption
+                                                                meta.tick.visible: true
+                                                                meta.tick.text: line.tick
+                                                                if line.read == "1"
+                                                                    meta.tick.draw_text.color: #34B7F1
+                                                                else if line.read == "failed"
+                                                                    meta.tick.draw_text.color: #D84315
+                                                                else
+                                                                    meta.tick.draw_text.color: #7A8B9C
+                                                            }
+                                                        else if line.action != ""
+                                                            View{
+                                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                height: Fit
+                                                                flow: Down
+                                                                spacing: 2
+                                                                Bubble{
+                                                                    width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                    draw_bg.color: #D6E8FF
+                                                                    draw_bg.color_hover: #BFD9FF
+                                                                    draw_bg.color_down: #A8CBFF
+                                                                    draw_bg.border_color: #D6E8FF
+                                                                    draw_text.color: #0B1220
+                                                                    text: line.body
+                                                                    on_click: ||{
+                                                                        mod.state.play_path = line.path
+                                                                        mod.state.play_action = line.action
+                                                                        mod.state.play_voice_mid = line.voice_mid
+                                                                        mod.state.play_gen = mod.state.play_gen + 1
+                                                                    }
+                                                                }
+                                                                View{
+                                                                    width: Fill
+                                                                    height: Fit
+                                                                    flow: Right
+                                                                    spacing: 4
+                                                                    align: Align{x: 1.0 y: 0.5}
+                                                                    Label{
+                                                                        text: line.caption
+                                                                        draw_text.color: #7A8B9C
+                                                                        draw_text.text_style.font_size: 11
+                                                                    }
+                                                                    if line.read == "1"
+                                                                        Label{
+                                                                            text: line.tick
+                                                                            draw_text.color: #34B7F1
+                                                                            draw_text.text_style.font_size: 12
+                                                                        }
+                                                                    else if line.read == "failed"
+                                                                        Label{
+                                                                            text: line.tick
+                                                                            draw_text.color: #D84315
+                                                                            draw_text.text_style.font_size: 12
+                                                                        }
+                                                                    else
+                                                                        Label{
+                                                                            text: line.tick
+                                                                            draw_text.color: #7A8B9C
+                                                                            draw_text.text_style.font_size: 12
+                                                                        }
                                                                 }
                                                             }
+                                                        else if line.read == "1"
+                                                            TextBubble{
+                                                                draw_bg.color: #D6E8FF
+                                                                main.body.text: line.body
+                                                                main.quote.visible: line.quote != ""
+                                                                main.quote.who.text: line.quote_who
+                                                                main.quote.words.text: line.quote
+                                                                meta.caption.text: line.caption
+                                                                meta.tick.visible: true
+                                                                meta.tick.text: line.tick
+                                                                meta.tick.draw_text.color: #34B7F1
+                                                            }
+                                                        else if line.read == "failed"
+                                                            TextBubble{
+                                                                draw_bg.color: #D6E8FF
+                                                                main.body.text: line.body
+                                                                main.quote.visible: line.quote != ""
+                                                                main.quote.who.text: line.quote_who
+                                                                main.quote.words.text: line.quote
+                                                                meta.caption.text: line.caption
+                                                                meta.tick.visible: true
+                                                                meta.tick.text: line.tick
+                                                                meta.tick.draw_text.color: #D84315
+                                                            }
+                                                        else
+                                                            TextBubble{
+                                                                draw_bg.color: #D6E8FF
+                                                                main.body.text: line.body
+                                                                main.quote.visible: line.quote != ""
+                                                                main.quote.who.text: line.quote_who
+                                                                main.quote.words.text: line.quote
+                                                                meta.caption.text: line.caption
+                                                                meta.tick.visible: true
+                                                                meta.tick.text: line.tick
+                                                            }
+                                                    }
+                                                else
+                                                    View{
+                                                        width: Fill
+                                                        height: Fit
+                                                        flow: Right
+                                                        align: Align{x: 0.0}
+                                                        padding: Inset{left: 8. right: 48. top: 0. bottom: 0.}
+                                                        margin: 0
+                                                        if line.action == "photo"
+                                                            PhotoBubble{
+                                                                draw_bg.color: #FFFFFF
+                                                                photo.path: line.path
+                                                                meta.caption.text: line.caption
+                                                                meta.tick.visible: false
+                                                            }
+                                                        else if line.action == "fetch"
                                                             View{
-                                                                width: Fill
+                                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                 height: Fit
-                                                                flow: Right
+                                                                flow: Down
                                                                 spacing: 4
-                                                                align: Align{x: 1.0 y: 0.5}
+                                                                RoundedView{
+                                                                    width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                    height: Fit
+                                                                    flow: Down
+                                                                    spacing: 6
+                                                                    padding: Inset{left: 12. right: 12. top: 10. bottom: 8.}
+                                                                    draw_bg.border_radius: 12.0
+                                                                    draw_bg.border_size: 0.0
+                                                                    draw_bg.color: #FFFFFF
+                                                                    Label{
+                                                                        width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                        text: line.body
+                                                                        draw_text.color: #0B1220
+                                                                        draw_text.text_style.font_size: 14
+                                                                        max_lines: 2
+                                                                        text_overflow: Ellipsis
+                                                                    }
+                                                                    Label{
+                                                                        text: line.detail
+                                                                        draw_text.color: #7A8B9C
+                                                                        draw_text.text_style.font_size: 12
+                                                                    }
+                                                                    View{
+                                                                        width: Fit
+                                                                        height: Fit
+                                                                        flow: Right
+                                                                        spacing: 4
+                                                                        align: Align{y: 0.5}
+                                                                        Bubble{
+                                                                            width: Fit
+                                                                            text: state.t_download
+                                                                            padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
+                                                                            on_click: ||{
+                                                                                mod.state.play_path = line.path
+                                                                                mod.state.play_action = "fetch"
+                                                                                mod.state.play_gen = mod.state.play_gen + 1
+                                                                            }
+                                                                        }
+                                                                        Label{
+                                                                            text: line.caption
+                                                                            draw_text.color: #7A8B9C
+                                                                            draw_text.text_style.font_size: 11
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        else if line.action == "file"
+                                                            View{
+                                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                height: Fit
+                                                                flow: Down
+                                                                spacing: 4
+                                                                RoundedView{
+                                                                    width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                    height: Fit
+                                                                    flow: Down
+                                                                    spacing: 6
+                                                                    padding: Inset{left: 12. right: 12. top: 10. bottom: 8.}
+                                                                    draw_bg.border_radius: 12.0
+                                                                    draw_bg.border_size: 0.0
+                                                                    draw_bg.color: #FFFFFF
+                                                                    Label{
+                                                                        width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                        text: line.body
+                                                                        draw_text.color: #0B1220
+                                                                        draw_text.text_style.font_size: 14
+                                                                        max_lines: 2
+                                                                        text_overflow: Ellipsis
+                                                                    }
+                                                                    Label{
+                                                                        text: line.detail
+                                                                        draw_text.color: #7A8B9C
+                                                                        draw_text.text_style.font_size: 12
+                                                                    }
+                                                                    View{
+                                                                        width: Fit
+                                                                        height: Fit
+                                                                        flow: Right
+                                                                        spacing: 4
+                                                                        Bubble{
+                                                                            width: Fit
+                                                                            text: state.t_open
+                                                                            padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
+                                                                            on_click: ||{
+                                                                                mod.state.play_path = line.path
+                                                                                mod.state.play_action = "file"
+                                                                                mod.state.play_gen = mod.state.play_gen + 1
+                                                                            }
+                                                                        }
+                                                                        Bubble{
+                                                                            width: Fit
+                                                                            text: state.t_save
+                                                                            padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
+                                                                            on_click: ||{
+                                                                                mod.state.play_path = line.path
+                                                                                mod.state.play_action = "save"
+                                                                                mod.state.play_gen = mod.state.play_gen + 1
+                                                                            }
+                                                                        }
+                                                                        Label{
+                                                                            text: line.caption
+                                                                            draw_text.color: #7A8B9C
+                                                                            draw_text.text_style.font_size: 11
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        else if line.action != ""
+                                                            View{
+                                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                height: Fit
+                                                                flow: Down
+                                                                spacing: 2
+                                                                Bubble{
+                                                                    width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                    draw_bg.color: #FFFFFF
+                                                                    draw_bg.color_hover: #E4EAF3
+                                                                    draw_bg.color_down: #DCE4F0
+                                                                    draw_bg.border_color: #FFFFFF
+                                                                    draw_text.color: #0B1220
+                                                                    text: line.body
+                                                                    on_click: ||{
+                                                                        mod.state.play_path = line.path
+                                                                        mod.state.play_action = line.action
+                                                                        mod.state.play_voice_mid = line.voice_mid
+                                                                        mod.state.play_gen = mod.state.play_gen + 1
+                                                                    }
+                                                                }
                                                                 Label{
                                                                     text: line.caption
                                                                     draw_text.color: #7A8B9C
                                                                     draw_text.text_style.font_size: 11
                                                                 }
-                                                                if line.read == "1"
-                                                                    Label{
-                                                                        text: line.tick
-                                                                        draw_text.color: #34B7F1
-                                                                        draw_text.text_style.font_size: 12
-                                                                    }
-                                                                else if line.read == "failed"
-                                                                    Label{
-                                                                        text: line.tick
-                                                                        draw_text.color: #D84315
-                                                                        draw_text.text_style.font_size: 12
-                                                                    }
-                                                                else
-                                                                    Label{
-                                                                        text: line.tick
-                                                                        draw_text.color: #7A8B9C
-                                                                        draw_text.text_style.font_size: 12
-                                                                    }
                                                             }
-                                                        }
-                                                    else if line.read == "1"
-                                                        TextBubble{
-                                                            draw_bg.color: #D6E8FF
-                                                            main.body.text: line.body
-                                                            main.quote.visible: line.quote != ""
-                                                            main.quote.who.text: line.quote_who
-                                                            main.quote.words.text: line.quote
-                                                            meta.caption.text: line.caption
-                                                            meta.tick.text: line.tick
-                                                            meta.tick.draw_text.color: #34B7F1
-                                                        }
-                                                    else if line.read == "failed"
-                                                        TextBubble{
-                                                            draw_bg.color: #D6E8FF
-                                                            main.body.text: line.body
-                                                            main.quote.visible: line.quote != ""
-                                                            main.quote.who.text: line.quote_who
-                                                            main.quote.words.text: line.quote
-                                                            meta.caption.text: line.caption
-                                                            meta.tick.text: line.tick
-                                                            meta.tick.draw_text.color: #D84315
-                                                        }
+                                                        else
+                                                            TextBubble{
+                                                                main.body.text: line.body
+                                                                main.quote.visible: line.quote != ""
+                                                                main.quote.who.text: line.quote_who
+                                                                main.quote.words.text: line.quote
+                                                                meta.caption.text: line.caption
+                                                                meta.tick.visible: false
+                                                            }
+                                                    }
+                                                if line.reactions != "" {
+                                                    if line.side == "out"
+                                                        ReactionRow{ align: Align{x: 1.0} chip.faces.text: line.reactions }
                                                     else
-                                                        TextBubble{
-                                                            draw_bg.color: #D6E8FF
-                                                            main.body.text: line.body
-                                                            main.quote.visible: line.quote != ""
-                                                            main.quote.who.text: line.quote_who
-                                                            main.quote.words.text: line.quote
-                                                            meta.caption.text: line.caption
-                                                            meta.tick.text: line.tick
-                                                        }
+                                                        ReactionRow{ chip.faces.text: line.reactions }
                                                 }
-                                            else
-                                                View{
-                                                    width: Fill
-                                                    height: Fit
-                                                    flow: Right
-                                                    align: Align{x: 0.0}
-                                                    padding: Inset{left: 8. right: 48. top: 0. bottom: 0.}
-                                                    if line.action == "photo"
-                                                        PhotoBubble{
-                                                            draw_bg.color: #FFFFFF
-                                                            photo.path: line.path
-                                                            meta.caption.text: line.caption
-                                                            meta.tick.visible: false
-                                                        }
-                                                    else if line.action == "fetch"
-                                                        View{
-                                                            width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-                                                            height: Fit
-                                                            flow: Down
-                                                            spacing: 4
-                                                            RoundedView{
-                                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-                                                                height: Fit
-                                                                flow: Down
-                                                                spacing: 6
-                                                                padding: Inset{left: 12. right: 12. top: 10. bottom: 8.}
-                                                                draw_bg.border_radius: 12.0
-                                                                draw_bg.border_size: 0.0
-                                                                draw_bg.color: #FFFFFF
-                                                                Label{
-                                                                    width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-                                                                    text: line.body
-                                                                    draw_text.color: #0B1220
-                                                                    draw_text.text_style.font_size: 14
-                                                                    max_lines: 2
-                                                                    text_overflow: Ellipsis
-                                                                }
-                                                                Label{
-                                                                    text: line.detail
-                                                                    draw_text.color: #7A8B9C
-                                                                    draw_text.text_style.font_size: 12
-                                                                }
-                                                                View{
-                                                                    width: Fit
-                                                                    height: Fit
-                                                                    flow: Right
-                                                                    spacing: 4
-                                                                    align: Align{y: 0.5}
-                                                                    Bubble{
-                                                                        width: Fit
-                                                                        text: state.t_download
-                                                                        padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
-                                                                        on_click: ||{
-                                                                            mod.state.play_path = line.path
-                                                                            mod.state.play_action = "fetch"
-                                                                            mod.state.play_gen = mod.state.play_gen + 1
-                                                                        }
-                                                                    }
-                                                                    Label{
-                                                                        text: line.caption
-                                                                        draw_text.color: #7A8B9C
-                                                                        draw_text.text_style.font_size: 11
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    else if line.action == "file"
-                                                        View{
-                                                            width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-                                                            height: Fit
-                                                            flow: Down
-                                                            spacing: 4
-                                                            RoundedView{
-                                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-                                                                height: Fit
-                                                                flow: Down
-                                                                spacing: 6
-                                                                padding: Inset{left: 12. right: 12. top: 10. bottom: 8.}
-                                                                draw_bg.border_radius: 12.0
-                                                                draw_bg.border_size: 0.0
-                                                                draw_bg.color: #FFFFFF
-                                                                Label{
-                                                                    width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-                                                                    text: line.body
-                                                                    draw_text.color: #0B1220
-                                                                    draw_text.text_style.font_size: 14
-                                                                    max_lines: 2
-                                                                    text_overflow: Ellipsis
-                                                                }
-                                                                Label{
-                                                                    text: line.detail
-                                                                    draw_text.color: #7A8B9C
-                                                                    draw_text.text_style.font_size: 12
-                                                                }
-                                                                View{
-                                                                    width: Fit
-                                                                    height: Fit
-                                                                    flow: Right
-                                                                    spacing: 4
-                                                                    Bubble{
-                                                                        width: Fit
-                                                                        text: state.t_open
-                                                                        padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
-                                                                        on_click: ||{
-                                                                            mod.state.play_path = line.path
-                                                                            mod.state.play_action = "file"
-                                                                            mod.state.play_gen = mod.state.play_gen + 1
-                                                                        }
-                                                                    }
-                                                                    Bubble{
-                                                                        width: Fit
-                                                                        text: state.t_save
-                                                                        padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
-                                                                        on_click: ||{
-                                                                            mod.state.play_path = line.path
-                                                                            mod.state.play_action = "save"
-                                                                            mod.state.play_gen = mod.state.play_gen + 1
-                                                                        }
-                                                                    }
-                                                                    Label{
-                                                                        text: line.caption
-                                                                        draw_text.color: #7A8B9C
-                                                                        draw_text.text_style.font_size: 11
-                                                                    }
-                                                                }
-                                                            }
-                                                        }
-                                                    else if line.action != ""
-                                                        View{
-                                                            width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-                                                            height: Fit
-                                                            flow: Down
-                                                            spacing: 2
-                                                            Bubble{
-                                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
-                                                                draw_bg.color: #FFFFFF
-                                                                draw_bg.color_hover: #E4EAF3
-                                                                draw_bg.color_down: #DCE4F0
-                                                                draw_bg.border_color: #FFFFFF
-                                                                draw_text.color: #0B1220
-                                                                text: line.body
-                                                                on_click: ||{
-                                                                    mod.state.play_path = line.path
-                                                                    mod.state.play_action = line.action
-                                                                    mod.state.play_voice_mid = line.voice_mid
-                                                                    mod.state.play_gen = mod.state.play_gen + 1
-                                                                }
-                                                            }
-                                                            Label{
-                                                                text: line.caption
-                                                                draw_text.color: #7A8B9C
-                                                                draw_text.text_style.font_size: 11
-                                                            }
-                                                        }
-                                                    else
-                                                        TextBubble{
-                                                            main.body.text: line.body
-                                                            main.quote.visible: line.quote != ""
-                                                            main.quote.who.text: line.quote_who
-                                                            main.quote.words.text: line.quote
-                                                            meta.caption.text: line.caption
-                                                            meta.tick.visible: false
-                                                        }
-                                                }
-                                            if line.reactions != "" {
-                                                if line.side == "out"
-                                                    ReactionRow{ align: Align{x: 1.0} chip.faces.text: line.reactions }
-                                                else
-                                                    ReactionRow{ chip.faces.text: line.reactions }
                                             }
                                         }
+                                    }
+                                    View{
+                                        width: Fill
+                                        height: Fill
+                                        align: Align{x: 1.0 y: 1.0}
+                                        padding: Inset{right: 14. bottom: 12.}
+                                        // Shown while scrolled up; see `sync_newest_button`.
+                                        newest_button := BarChip{ text: "" visible: false }
                                     }
                                 }
                                 // Options for one message (hold it, or right-click), in the place

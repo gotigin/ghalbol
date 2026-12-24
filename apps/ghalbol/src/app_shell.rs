@@ -1141,10 +1141,12 @@ impl App {
         self.sync_sheet_body_text(cx, &body);
     }
 
-    /// Tell the engine which room is read, for read receipts. A locked app reads none.
+    /// Tell the engine which room is read, for read receipts and the unread count. A locked app
+    /// reads none.
     pub(crate) fn enter_room(&self, peer: &str) {
         if !self.ui_locked {
             host::set_open_room(Some(peer));
+            host::clear_unread(&self.namespace, peer);
         }
     }
 
@@ -1153,6 +1155,7 @@ impl App {
             || self.open_peer.is_empty()
             || !self.page.is_empty()
             || self.hub_tab != 0
+            || !(self.shell_split || self.narrow_show_room)
         {
             return;
         }
