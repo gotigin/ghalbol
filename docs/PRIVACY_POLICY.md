@@ -38,7 +38,7 @@ This policy applies to anyone who installs or uses Ghal Bol and, where relevant,
 
 ## What Ghal Bol is (and is not)
 
-Ghal Bol provides **encrypted 1:1 text chat**, **voice notes**, **files**, **delivery/read receipts**, and **voice/video calls** between people who connect via **QR code or invite link**. It is **not** a traditional cloud messenger: there is **no central chat archive** operated by us. When the recipient is offline, a message waits on the delivery server as end-to-end encrypted ciphertext and is removed once the recipient's device acknowledges it (or when it expires). Each device keeps its own chat history. The shipping app uses Ghal Bol-operated coordination and delivery; a customer cloud plan is not required.
+Ghal Bol provides **encrypted 1:1 text chat**, **voice notes**, **files**, **delivery/read receipts**, and **voice/video calls** between people who connect via **QR code or invite link**. It is **not** a traditional cloud messenger: there is **no central chat archive** operated by us. When the recipient is offline, a message waits on the delivery server as end-to-end encrypted ciphertext and is removed once the recipient's device acknowledges it (or when it expires). Each device keeps its own chat history. The app uses Ghal Bol-operated coordination and delivery.
 
 ---
 
@@ -84,7 +84,7 @@ When you place a **voice or video call**:
 
 ## Coordination server (presence only)
 
-To help peers find each other on the internet, the app registers with a **coordination server** (default: `https://coord.ghalbol.com`). This service is **Tier 1 discovery only** — it does **not** store chats or call content.
+To help peers find each other on the internet, the app registers with a **coordination server** (default: `https://coord.ghalbol.com`). This service is for **finding people only** — it does **not** store chats or call content.
 
 When your app is online and registered, the server may store:
 

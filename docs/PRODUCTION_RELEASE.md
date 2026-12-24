@@ -5,7 +5,7 @@ Checklist for shipping Ghal Bol. The UI is `ghalbol_app` (Makepad 2). It links `
 **Live coord:** `https://coord.ghalbol.com`  
 **Live delivery:** `wss://delivery.ghalbol.com:55003`
 
-The production app talks to those Ghal Bol servers. It does **not** need a customer cloud plan, premium relay, or self-hosted coord. Premium / customer cloud stay in [PREMIUM_SERVICES.md](PREMIUM_SERVICES.md) for later.
+The production app talks to those Ghal Bol servers. It does **not** need a self-hosted coord. Paid services and storage on our servers were dropped ([PREMIUM_SERVICES.md](PREMIUM_SERVICES.md)).
 
 Reachability: always direct first; Tor/WebTunnel only after a classified block — [REACHABILITY_PLAN.md](REACHABILITY_PLAN.md). Desktop packages copy `tor` / WebTunnel sidecars when they exist on the build host. Without sidecars the app is still a complete production client on clearnet.
 

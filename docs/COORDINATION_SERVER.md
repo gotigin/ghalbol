@@ -1,12 +1,11 @@
 # Coordination server (`ghalbol_coord`)
 
-**Tier 1** — signed peer **presence**, **endpoint lookup**, and a co-located **WAN call byte bridge**. No message bodies, transcripts, or DM mailboxes.
+Signed peer **presence**, **endpoint lookup**, and a co-located **WAN call byte bridge**. No message bodies, transcripts, or DM mailboxes.
 
-| Tier | Role | Product path |
+| Server | Role | Product path |
 |------|------|----------------|
-| **1 — coord** | Who is online, dialable public TCP (when any), pair outbound WSS for calls | This doc |
-| **2 — delivery** | **Text** mailbox (E2E, offline) | [GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md) |
-| **3 — premium relay** | Optional paid backup (not shipping) | [PREMIUM_SERVICES.md](PREMIUM_SERVICES.md) |
+| **coord** | Who is online, dialable public TCP (when any), pair outbound WSS for calls | This doc |
+| **delivery** | Mailbox for encrypted messages until they are delivered | [GHALBOL_DELIVERY.md](GHALBOL_DELIVERY.md) |
 
 The Makepad app (`ghalbol_app`) calls **`ghalbol_core::host`** in-process. After unlock, **`host::start_network`** starts native connect (calls) and delivery (text); **`coord_runtime`** talks to coord over HTTPS. **Text** always uses the delivery server when configured; **voice/video calls** use native connect (LAN or coord bridge). See [DESIGN.md](DESIGN.md), [AGENTS.md](../AGENTS.md), and [TRANSPORT.md](TRANSPORT.md).
 

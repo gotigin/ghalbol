@@ -12,7 +12,7 @@ Encrypted 1:1 chat & voice/video calls. No phone number. You own your identity.
 
 ## Full description
 
-Ghal Bol is encrypted 1:1 messaging. Chat history stays on your device. You do not need a phone number or a customer cloud plan.
+Ghal Bol is encrypted 1:1 messaging. Chat history stays on your device. You do not need a phone number or an email address.
 
 **What you get**
 - Encrypted 1:1 text, voice notes, and files with delivery, read, and played receipts

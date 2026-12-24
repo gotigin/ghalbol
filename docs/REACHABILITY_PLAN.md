@@ -1,6 +1,6 @@
 # Censorship-resistant reachability
 
-**Status:** Shipping in `ghalbol_core::reachability`. Direct HTTPS/WSS is always first. The client classifies failures and escalates to Tor SOCKS (optional WebTunnel PT) only when the failure looks like blocking. Premium / customer-cloud tiers are unrelated — the free Ghal Bol app talks to company coord and delivery.
+**Status:** Shipping in `ghalbol_core::reachability`. Direct HTTPS/WSS is always first. The client classifies failures and escalates to Tor SOCKS (optional WebTunnel PT) only when the failure looks like blocking. The app talks to Ghal Bol coord and delivery.
 
 **Canonical product split:** unchanged — see [DESIGN.md](DESIGN.md) § Goals and [TRANSPORT.md](TRANSPORT.md).
 
@@ -17,7 +17,7 @@ Do **not** redesign delivery or coord (no DHT-for-mail, no “text becomes P2P�
 
 Production clients use company endpoints (`coord.ghalbol.com`, `delivery.ghalbol.com`). If a network **blocks those names/IPs/SNI**, the app may install but **cannot reach** the same services. The servers and protocols stay the same; the issue is **reachability**.
 
-Normal production use on an unblocked network does **not** need Tor. The mailbox and coord remain Ghal Bol-operated Tier 1 services. Customer cloud plans are later ([PREMIUM_SERVICES.md](PREMIUM_SERVICES.md)).
+Normal production use on an unblocked network does **not** need Tor. The mailbox and coord remain Ghal Bol-operated services.
 
 ## Dial order (non-negotiable)
 
@@ -81,7 +81,6 @@ Host API: `reachability_status()` / `reachability_force_direct()`.
 - Putting call media on Tor whenever a direct path exists
 - Claiming Tor alone defeats every censor
 - Using Tor/WebTunnel as the **first** attempt
-- Waiting on customer-cloud or premium relays for the free app to work
 
 ## Related
 
