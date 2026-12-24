@@ -99,9 +99,17 @@ impl StorageConfig {
     }
 }
 
+/// A wrong password is everyday news: say it plainly (`msg_wrong_password`).
+fn keystore_error_text(e: &KeystoreError) -> String {
+    match e {
+        KeystoreError::Decrypt => e.to_string(),
+        _ => format!("keystore crypto: {e}"),
+    }
+}
+
 #[derive(Debug, Error)]
 pub enum KeystoreStorageError {
-    #[error("keystore crypto: {0}")]
+    #[error("{}", keystore_error_text(.0))]
     Crypto(#[from] KeystoreError),
 
     #[error("This private key belongs to a different identity.")]
@@ -758,8 +766,7 @@ mod tests {
 
         let _ = create_or_unlock_identity_v1(&cfg, "pw").unwrap();
         let err = create_or_unlock_identity_v1(&cfg, "nope").unwrap_err();
-        let msg = err.to_string();
-        assert!(msg.contains("decrypt failed") || msg.contains("kdf failed"));
+        assert_eq!(err.to_string(), crate::i18n::t("en", "msg_wrong_password"));
     }
 
     #[test]

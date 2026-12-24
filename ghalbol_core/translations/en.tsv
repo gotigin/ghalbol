@@ -241,7 +241,7 @@ msg_app_password_too_long	App password is too long.
 msg_app_namespace_required	App namespace is required.
 msg_invalid_app_namespace	Invalid app namespace.
 msg_too_many_unlock_attempts	Too many unlock attempts. Try again shortly.
-msg_wrong_password	keystore crypto: decrypt failed (wrong password or corrupted data)
+msg_wrong_password	Wrong password, or the saved data is damaged.
 msg_key_other_identity	This private key belongs to a different identity.
 msg_biometric_not_available	Biometric unlock is not available.
 msg_biometric_enabled	Biometric unlock enabled. You can unlock from the identity screen.
