@@ -23,19 +23,7 @@ fn maybe_maintain_poll_queue(now_ms: i64) {
     }
     LAST_POLL_MAINTENANCE_MS.store(now_ms, Ordering::Relaxed);
     purge_stale_pending_call_invites(now_ms);
-    let expired = call_state::expire_stale_ringing(now_ms);
-    if !expired.is_empty() {
-        crate::incoming_call_notify::dismiss_incoming_call();
-        for ring in expired {
-            let reason = if ring.incoming { "missed" } else { "ui_hangup" };
-            crate::call_history::record_ring_outcome(
-                &ring.call_id,
-                &ring.peer_public_key_hex,
-                ring.video_enabled,
-                reason,
-            );
-        }
-    }
+    super::calls::end_unanswered_calls(now_ms);
 }
 
 /// Drop buffered `invite` poll events so a late UI poll cannot ring after remote hangup.
