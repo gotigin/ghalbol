@@ -62,7 +62,7 @@ A user may have **thousands of contacts**, most **stale** (offline, never regist
 **Required behaviour:**
 
 - **Do not stop coord register/heartbeat** because mDNS found a contact on LAN.
-- **Do not stop mDNS browse/listen** because coord registered or a WAN call used the bridge.
+- **Do not stop mDNS browse/listen** because coord registered or a WAN call used the bridge. Only "Hide my address" for everyone stops it: the app then neither announces itself nor searches the local network (`LanDiscovery::disappear`).
 - **LAN connect is mDNS event-driven** — not a timer re-dial from cached ports (§ **Ephemeral LAN TCP ports**).
 - **Calls:** prefer live LAN writer; if none, `POST /v1/bridge/request` + outbound WSS (`connect/bridge_ws.rs`, `outbound.rs`).
 - **Text:** never gated on native connect `chat_ready`; delivery worker owns send/recv.
@@ -325,7 +325,7 @@ Typical flow ([GHALBOL_URI_SCHEME.md](GHALBOL_URI_SCHEME.md)):
 
 ## LAN dial policy and ephemeral ports
 
-**There is no stable LAN TCP port.** Each process start binds **`0.0.0.0:0`** (ephemeral port). LAN reachability comes from **live mDNS**, not remembered ports.
+**There is no stable LAN TCP port.** Each process start and each change of the LAN addresses binds **`0.0.0.0:0`** (ephemeral port). LAN reachability comes from **live mDNS**, not remembered ports.
 
 | Mistake | Effect |
 |---------|--------|

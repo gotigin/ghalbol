@@ -46,44 +46,51 @@ There is **no PeerId and no Multiaddr**. A remote peer is keyed by its normalize
 - The connect layer proves identity with a detached signature from the same device identity key
   used for `msg_v1` envelopes.
 
-### Identity commitment (mDNS privacy)
-
-LAN advertisements do not broadcast the full identity wire. They carry a 16-byte hex
-**identity commitment**:
-
-```text
-idc = hex( SHA-256( "ghalbol_connect_v1/idc" || identity_wire_normalized ) )[0..32]
-```
-
-Contacts already know each other's `identity_wire` (QR invite), so each side computes the
-commitments of its saved contacts and matches advertisements locally. Non-contacts on the same
-LAN learn only that *a* Ghal Bol node is present, not which identity.
-
 ---
 
 ## LAN discovery (mDNS)
 
-Service type: **`_ghalbol._tcp.local.`** via `mdns-sd`.
+Service type: **`_ghalbol._tcp.local.`** via `mdns-sd` (`lan_discovery.rs`), IPv4 on private
+addresses only. Everyone on the network can read what is announced, so it holds nothing that stays
+the same from one network to the next:
 
-- Instance name: the `idc` commitment (hex, 32 chars).
-- Port: the ephemeral TCP listen port of the connect listener (fresh every process start —
-  never cached on disk; see TRANSPORT.md "Caching policy").
-- TXT records:
+- Instance name (`lan_name.rs`): 12 random bytes and a check value, together 56 hex characters:
+  `random || SHA-256("ghalbol_connect_v1/lan-name" || random || identity_wire_normalized)[0..16]`.
+  Each side computes the check value for its saved contacts.
+- Host name: random. Never the device's own name.
+- Port: that of a TCP listener opened for this announcement (never cached on disk; see
+  TRANSPORT.md "Caching policy").
+- TXT: `v=2`.
 
-| Key | Value | Notes |
-|---|---|---|
-| `v` | `1` | Connect protocol version |
-| `idc` | identity commitment | Same as instance name (explicit for resolvers) |
+Name, host name, port and mDNS daemon are new whenever the device's LAN addresses change
+(`keep_address_private` in `worker.rs`, checked every second). The old announcement is then
+dropped without a goodbye, which would name it on the new network. With "Hide my address" on for
+everyone there is no announcement and no search.
 
 Events drive dial policy (never timers):
 
-- `ServiceResolved` for a known contact commitment → open one LAN TCP connection (in-flight
+- `ServiceResolved` for the name of a contact → open one LAN TCP connection (in-flight
   guard per identity; no parallel dial storm).
 - `ServiceRemoved` → close the LAN socket for that peer. **Delivery WS and WAN bridge are not
   touched** (see invariant below).
 
 Discovery cadence comes from the `mdns-sd` browse refresh — do not rebind the TCP listener or
 restart the node to force re-discovery.
+
+### Knock (LAN connections only)
+
+The listener is open to everyone on the network, so before it says who it is, the caller has to
+show that it is a contact who may see this address (`lan_knock.rs`):
+
+1. Called device sends 32 random bytes (`challenge`).
+2. Caller sends `length u16 BE || sealed`, sealed to the called identity as in
+   `offline_seal_v1.rs`. Inside, as JSON: `key_hex` (32 fresh random bytes), `identity_wire`, and
+   `sig_hex` over `"ghalbol_connect_v1/lan-knock" || challenge || key || called identity_wire`.
+
+Anything else closes the connection. The handshake below then runs as
+`Noise_XXpsk0_25519_ChaChaPoly_BLAKE2s` with `key` as the PSK, so that only the two of them can
+take part in it. Bridge sessions, and dials to an address that an older app registered with coord,
+have no knock and use the plain pattern.
 
 ---
 
@@ -97,7 +104,9 @@ encrypted handshake payloads:
 1. TCP connect. Initiator sends Noise XX message 1 (`-> e`).
 2. Responder sends message 2 (`<- e, ee, s, es`) with encrypted payload = **identity proof**.
 3. Initiator sends message 3 (`-> s, se`) with encrypted payload = **identity proof**.
-4. Both sides verify the peer proof; on failure the connection is closed immediately.
+4. Both sides verify the peer proof; on failure the connection is closed immediately. The
+   initiator does so before message 3, and also stops there if someone other than the contact it
+   called has answered.
 
 **Identity proof** (JSON, inside the Noise payload):
 

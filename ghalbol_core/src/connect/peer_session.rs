@@ -14,6 +14,7 @@ use super::channel_mux::{
     CHANNEL_CALL_AUDIO, CHANNEL_CALL_VIDEO, CHANNEL_KEEPALIVE, CHANNEL_MSG, MUX_HEADER_LEN,
 };
 use super::frames::{WireDispatchCtx, dispatch_mux_payload, on_session_ready};
+use super::lan_knock::{HandshakeKey, answer_knock, knock};
 use super::noise_session::ConnectNoiseSession;
 use super::session::{SessionState, chrono_now_ms};
 use super::types::{GossipChatEvent, SessionPeer};
@@ -23,6 +24,8 @@ use crate::p2p::native_log;
 
 /// Wall-clock guard for half-open TCP before transport mode (peer may stall mid-handshake).
 const NOISE_HANDSHAKE_TIMEOUT: Duration = Duration::from_secs(20);
+/// Two short messages on the local network.
+const KNOCK_TIMEOUT: Duration = Duration::from_secs(5);
 /// Cap parallel TCP dials so a coord addr list cannot pin unbounded `dial_inflight` entries.
 const MAX_DIAL_INFLIGHT: usize = 128;
 /// Cap live Noise/mux tasks (writers map mirrors this).
@@ -323,6 +326,8 @@ fn queue_item_for_peer(
         .map_err(|_| "connect session closed".to_string())
 }
 
+/// Dial an address of `peer_wire`. `on_lan`: found by LAN discovery, where the device answers only
+/// after a knock. Addresses published through coord are those of older apps, which don't know it.
 pub(crate) async fn dial_peer_tcp(
     registry: Arc<PeerSessionRegistry>,
     session: Arc<SessionState>,
@@ -331,6 +336,7 @@ pub(crate) async fn dial_peer_tcp(
     peer_wire: SessionPeer,
     host: String,
     port: u16,
+    on_lan: bool,
 ) {
     if !session.may_show_address_to(&peer_wire) {
         return;
@@ -339,7 +345,7 @@ pub(crate) async fn dial_peer_tcp(
         return;
     }
     native_log::info("connect", format!("dial {peer_wire} at {host}:{port}"));
-    let stream = match tokio::time::timeout(
+    let mut stream = match tokio::time::timeout(
         Duration::from_secs(4),
         TcpStream::connect((host.as_str(), port)),
     )
@@ -368,8 +374,25 @@ pub(crate) async fn dial_peer_tcp(
             return;
         }
     };
+    let mut knock_key = None;
+    if on_lan {
+        let knocked = async { knock(&identity, &peer_wire, &mut stream).await };
+        match tokio::time::timeout(KNOCK_TIMEOUT, knocked).await {
+            Ok(Ok(key)) => knock_key = Some(key),
+            Ok(Err(e)) => {
+                registry.end_dial(&peer_wire);
+                native_log::warn("connect", format!("no answer from {peer_wire}: {e}"));
+                return;
+            }
+            Err(_) => {
+                registry.end_dial(&peer_wire);
+                native_log::warn("connect", format!("no answer from {peer_wire}: timed out"));
+                return;
+            }
+        }
+    }
     start_session(
-        registry, session, identity, events_tx, peer_wire, true, stream,
+        registry, session, identity, events_tx, peer_wire, true, knock_key, stream,
     )
     .await;
 }
@@ -379,20 +402,33 @@ pub(crate) async fn accept_inbound_tcp(
     session: Arc<SessionState>,
     identity: crate::DecryptedIdentity,
     events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
-    stream: TcpStream,
+    mut stream: TcpStream,
     remote_addr: std::net::SocketAddr,
 ) {
     if crate::address_privacy::hidden_from_everyone(session.app_namespace.as_deref()) {
         return;
     }
     native_log::info("connect", format!("inbound TCP from {remote_addr}"));
+    let knocked = answer_knock(&identity, |who| session.may_show_address_to(who), &mut stream);
+    let (knock_key, caller) = match tokio::time::timeout(KNOCK_TIMEOUT, knocked).await {
+        Ok(Ok(v)) => v,
+        Ok(Err(e)) => {
+            native_log::info("connect", format!("close {remote_addr}: {e}"));
+            return;
+        }
+        Err(_) => {
+            native_log::info("connect", format!("close {remote_addr}: no knock"));
+            return;
+        }
+    };
     start_session(
         registry,
         session,
         identity,
         events_tx,
-        String::new(),
+        caller,
         false,
+        Some(knock_key),
         stream,
     )
     .await;
@@ -405,6 +441,7 @@ async fn start_session(
     events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
     expected_peer: SessionPeer,
     is_outbound: bool,
+    knock_key: Option<HandshakeKey>,
     stream: TcpStream,
 ) {
     tune_for_calls(&stream);
@@ -417,6 +454,7 @@ async fn start_session(
         expected_peer,
         is_outbound,
         true,
+        knock_key,
         read,
         write,
     )
@@ -431,6 +469,7 @@ pub(crate) async fn start_session_io<R, W>(
     expected_peer: SessionPeer,
     is_outbound: bool,
     direct: bool,
+    knock_key: Option<HandshakeKey>,
     read: R,
     write: W,
 ) where
@@ -438,11 +477,15 @@ pub(crate) async fn start_session_io<R, W>(
     W: AsyncWrite + Unpin + Send + 'static,
 {
     let transport_pk = session.transport_pk();
+    let knock_key = knock_key.as_ref();
     let hs_fut = async {
         if is_outbound {
-            ConnectNoiseSession::initiator(&identity, &transport_pk, read, write).await
+            ConnectNoiseSession::initiator(
+                &identity, &transport_pk, &expected_peer, knock_key, read, write,
+            )
+            .await
         } else {
-            ConnectNoiseSession::responder(&identity, &transport_pk, read, write).await
+            ConnectNoiseSession::responder(&identity, &transport_pk, knock_key, read, write).await
         }
     };
     let hs = tokio::time::timeout(NOISE_HANDSHAKE_TIMEOUT, hs_fut).await;

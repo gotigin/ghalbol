@@ -7,7 +7,9 @@ use std::sync::{Arc, Mutex};
 use tokio::net::TcpListener;
 use tokio::select;
 
-use super::lan_discovery::{LanDiscovery, LanDiscoveryEvent, spawn_event_forwarder};
+use super::lan_discovery::{
+    LanDiscovery, LanDiscoveryEvent, own_lan_addrs, spawn_event_forwarder,
+};
 use super::outbound::process_outbound_cmds;
 use super::outbox_acks::run_ack_upkeep;
 use super::peer_session::{PeerSessionRegistry, SessionWriters, accept_inbound_tcp, dial_peer_tcp};
@@ -78,11 +80,10 @@ pub async fn run_connect_node_with_std_io(
 
     let registry = Arc::new(PeerSessionRegistry::new(ident_wire.clone()));
 
-    let listener = TcpListener::bind("0.0.0.0:0")
+    let mut listener = TcpListener::bind("0.0.0.0:0")
         .await
         .map_err(ConnectError::Io)?;
     let local_addr = listener.local_addr().map_err(ConnectError::Io)?;
-    let listen_port = local_addr.port();
     let listen_str = format!("{}:{}", local_addr.ip(), local_addr.port());
     let _ = events_tx.send(GossipChatEvent::Listening(listen_str.clone()));
     native_log::info(
@@ -93,14 +94,14 @@ pub async fn run_connect_node_with_std_io(
         ),
     );
 
-    let mut discovery = LanDiscovery::new().map_err(ConnectError::Other)?;
+    let mut discovery = LanDiscovery::new();
     for p in &config.dm_peers {
         let _ = discovery.register_contact(&p.identity_wire);
     }
-    let mut announced = false;
+    let mut announced = Vec::new();
     let discovery = Arc::new(std::sync::Mutex::new(discovery));
     let (mdns_tx, mut mdns_rx) = tokio::sync::mpsc::unbounded_channel::<LanDiscoveryEvent>();
-    spawn_event_forwarder(Arc::clone(&discovery), mdns_tx);
+    spawn_event_forwarder(Arc::downgrade(&discovery), mdns_tx);
 
     let _ = events_tx.send(GossipChatEvent::NodeReady);
 
@@ -139,48 +140,28 @@ pub async fn run_connect_node_with_std_io(
 
         while let Ok(ev) = mdns_rx.try_recv() {
             match ev {
-                LanDiscoveryEvent::Discovered {
-                    identity_commitment,
-                    host,
-                    port,
-                } => {
-                    let peer_wire = discovery
-                        .lock()
-                        .ok()
-                        .and_then(|d| d.wire_for_commitment(&identity_commitment));
-                    if let Some(peer) = peer_wire {
-                        if super::peer_session::writer_open_for_peer(&registry.writers, &peer) {
-                            continue;
-                        }
-                        let now = chrono_now_ms();
-                        if lan_mdns_dial_backoff_active(&peer, &host, port, now) {
-                            continue;
-                        }
-                        record_lan_mdns_dial_attempt(&peer, &host, port, now);
-                        native_log::info(
-                            "connect",
-                            format!("mdns discovered {host}:{port} peer={peer}"),
-                        );
-                        let reg = Arc::clone(&registry);
-                        let sess = Arc::clone(&session);
-                        let id = identity.clone();
-                        let ev = events_tx.clone();
-                        tokio::spawn(dial_peer_tcp(reg, sess, id, ev, peer, host, port));
+                LanDiscoveryEvent::Discovered { peer, host, port } => {
+                    if super::peer_session::writer_open_for_peer(&registry.writers, &peer) {
+                        continue;
                     }
+                    let now = chrono_now_ms();
+                    if lan_mdns_dial_backoff_active(&peer, &host, port, now) {
+                        continue;
+                    }
+                    record_lan_mdns_dial_attempt(&peer, &host, port, now);
+                    native_log::info(
+                        "connect",
+                        format!("mdns discovered {host}:{port} peer={peer}"),
+                    );
+                    let reg = Arc::clone(&registry);
+                    let sess = Arc::clone(&session);
+                    let id = identity.clone();
+                    let ev = events_tx.clone();
+                    tokio::spawn(dial_peer_tcp(reg, sess, id, ev, peer, host, port, true));
                 }
-                LanDiscoveryEvent::Expired {
-                    identity_commitment,
-                } => {
-                    if let Some(peer) = discovery
-                        .lock()
-                        .ok()
-                        .and_then(|d| d.wire_for_commitment(&identity_commitment))
-                    {
-                        native_log::info("connect", format!("mdns expired {peer}"));
-                        clear_lan_mdns_dial_backoff_for_peer(&peer);
-                        registry.remove_session(&peer);
-                        session.set_peer_on_local_lan(&peer, false);
-                    }
+                LanDiscoveryEvent::Expired { peer } => {
+                    native_log::info("connect", format!("mdns expired {peer}"));
+                    forget_lan_peer(&registry, &session, &peer);
                 }
             }
         }
@@ -197,7 +178,10 @@ pub async fn run_connect_node_with_std_io(
                 }
             }
             _ = upkeep.tick() => {
-                keep_address_private(&session, &registry, &discovery, listen_port, &mut announced);
+                keep_address_private(
+                    &session, &registry, &discovery, &mut listener, &mut announced,
+                )
+                .await;
                 // Here and not only when the app asks for the call's state: with the screen off
                 // nothing asks, and the microphone must still stop.
                 crate::p2p_runtime::end_unanswered_calls(crate::call_state::now_ms());
@@ -232,6 +216,9 @@ pub async fn run_connect_node_with_std_io(
         }
     }
 
+    if let Ok(mut d) = discovery.lock() {
+        d.disappear();
+    }
     registry.abort_all_sessions();
     let _ = events_tx.send(GossipChatEvent::NodeStopped { error: None });
     Ok(())
@@ -282,25 +269,55 @@ fn os_default_transport_disc(
     }
 }
 
-/// Follow changes of the "Hide my address" switches and of the contacts while the app runs.
-fn keep_address_private(
+/// The contact left the local network. A connection through the bridge stays.
+fn forget_lan_peer(registry: &PeerSessionRegistry, session: &SessionState, peer: &SessionPeer) {
+    clear_lan_mdns_dial_backoff_for_peer(peer);
+    if registry.direct_peers().contains(peer) {
+        registry.remove_session(peer);
+    }
+    session.set_peer_on_local_lan(peer, false);
+}
+
+/// Follow changes of the "Hide my address" switches, of the contacts and of the local network
+/// while the app runs. `announced`: our addresses on the networks where we announced ourselves.
+async fn keep_address_private(
     session: &SessionState,
     registry: &PeerSessionRegistry,
     discovery: &std::sync::Mutex<LanDiscovery>,
-    listen_port: u16,
-    announced: &mut bool,
+    listener: &mut TcpListener,
+    announced: &mut Vec<std::net::Ipv4Addr>,
 ) {
     let hidden = crate::address_privacy::hidden_from_everyone(session.app_namespace.as_deref());
-    if *announced == hidden {
-        if let Ok(d) = discovery.lock() {
-            let changed = if hidden {
-                d.withdraw_listener(&registry.local_identity_wire)
+    let addrs = if hidden { Vec::new() } else { own_lan_addrs() };
+    if *announced != addrs {
+        // A new port too: the same one on two networks would show that it is the same device.
+        let port = match TcpListener::bind("0.0.0.0:0").await {
+            Ok(l) => {
+                *listener = l;
+                listener.local_addr().map(|a| a.port())
+            }
+            Err(e) => Err(e),
+        };
+        if let Ok(mut d) = discovery.lock() {
+            if hidden {
+                d.disappear();
             } else {
-                d.publish_listener(&registry.local_identity_wire, listen_port)
-            };
-            match changed {
-                Ok(()) => *announced = !hidden,
-                Err(e) => native_log::warn("connect", format!("lan announcement: {e}")),
+                let still_there = announced.iter().all(|a| addrs.contains(a));
+                for peer in d.leave_network() {
+                    if !still_there {
+                        forget_lan_peer(registry, session, &peer);
+                    }
+                }
+            }
+            announced.clear();
+            if !addrs.is_empty() {
+                let done = port
+                    .map_err(|e| e.to_string())
+                    .and_then(|p| d.appear(&registry.local_identity_wire, &addrs, p));
+                match done {
+                    Ok(()) => *announced = addrs,
+                    Err(e) => native_log::warn("connect", format!("lan announcement: {e}")),
+                }
             }
         }
     }
@@ -545,7 +562,7 @@ fn spawn_scheduled_coord_dials(
                 let ev = events_tx.clone();
                 let peer = pk.clone();
                 tokio::spawn(dial_peer_tcp(
-                    reg, sess, id, ev, peer, addr.host, addr.port,
+                    reg, sess, id, ev, peer, addr.host, addr.port, false,
                 ));
                 for _ in 0..DIAL_ADDR_ATTEMPT_WAIT_ITERS {
                     if super::peer_session::writer_open_for_peer(&registry.writers, &pk) {

@@ -273,6 +273,7 @@ pub async fn connect_bridge_session(
         peer_wire,
         noise_initiator,
         false,
+        None,
         read,
         write,
     )
