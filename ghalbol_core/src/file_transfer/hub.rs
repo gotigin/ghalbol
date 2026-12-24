@@ -255,6 +255,9 @@ impl Hub {
 
     /// How much of a file of `size` bytes may be under way now; `None`: nothing.
     fn limits(&self, peer: &Peer, size: u64) -> Option<Limits> {
+        if self.is_shut_out(peer) {
+            return None;
+        }
         let in_call = crate::p2p::call_active::snapshot().is_some();
         let most = match self.route(peer)? {
             Route::Direct => MOST_DIRECT,
@@ -268,6 +271,9 @@ impl Hub {
     /// Carry what one exchange says, each message on the best way at that moment.
     async fn carry(self: Arc<Self>, peer: Arc<Peer>, size: u64, mut messages: mpsc::Receiver<Vec<u8>>) {
         while let Some(mut message) = messages.recv().await {
+            if self.is_shut_out(&peer) {
+                continue;
+            }
             if let Some(way) = peer.direct() {
                 match way.send(message).await {
                     Ok(()) => continue,
@@ -308,12 +314,13 @@ impl Hub {
 
     /// Where a message belongs. `None` when nothing is left to do with it.
     pub(super) fn sort(self: &Arc<Self>, peer: &Arc<Peer>, message: &[u8]) -> Option<(mpsc::Sender<Say>, Say)> {
+        if self.is_shut_out(peer) {
+            return None;
+        }
         let (key, say) = Say::unpack(message)?;
         if let Say::Path(offer) = &say {
             // Someone who looks for a path has something to send or to ask for.
-            if let Ok(offer) = serde_json::from_slice::<Offer>(offer)
-                && !self.is_blocked(peer)
-            {
+            if let Ok(offer) = serde_json::from_slice::<Offer>(offer) {
                 peer.offered.send_replace(Some(offer));
                 self.wake(&peer.wire);
             }
@@ -332,9 +339,6 @@ impl Hub {
         // While the app is locked nothing can be said about it.
         let entries = list::all(&self.cfg()).ok()?;
         let entry = entries.into_iter().find(|e| e.key() == key && e.is_with(&peer.wire));
-        if self.is_blocked(peer) {
-            return None;
-        }
         let reply = |say: Say| {
             let _ = self.send_on_session(peer, say.pack(key));
         };
@@ -413,7 +417,7 @@ impl Hub {
         }
         let (say, incoming) = mpsc::channel(LANE);
         // Asked under the lock: `cut_off` comes after the block is saved, and takes the lock too.
-        if self.is_blocked(peer) {
+        if self.is_shut_out(peer) {
             return say;
         }
         let (out, messages) = mpsc::channel(4);
@@ -505,12 +509,13 @@ impl Hub {
 
     // --- reaching the other device ---
 
-    fn is_blocked(&self, peer: &Peer) -> bool {
-        crate::contacts_v1::is_blocked(&self.app_namespace, &peer.wire)
+    /// Nothing comes from them or goes to them.
+    fn is_shut_out(&self, peer: &Peer) -> bool {
+        crate::contacts_v1::is_shut_out(&self.app_namespace, &peer.wire)
     }
 
     fn waiting_with(&self, peer: &Peer) -> Vec<Entry> {
-        if self.is_blocked(peer) {
+        if self.is_shut_out(peer) {
             return Vec::new();
         }
         let mut entries = list::all(&self.cfg()).unwrap_or_default();

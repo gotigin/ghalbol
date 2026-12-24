@@ -378,9 +378,7 @@ fn inbound_text_already_in_transcript(
 
 fn contact_is_blocked(ns: &str, sender_pk: &str, from_key: &str) -> bool {
     if is_valid_public_key_hex(sender_pk) {
-        if let Ok(Some(c)) = find_by_public_key(ns, sender_pk) {
-            return c.is_blocked;
-        }
+        return crate::contacts_v1::is_shut_out(ns, sender_pk);
     }
     if let Ok(Some(c)) = find_by_peer_id(ns, from_key) {
         return c.is_blocked;
@@ -405,24 +403,11 @@ fn apply_inbound_availability_status(ns: &str, ev: &Value) -> bool {
     if is_valid_public_key_hex(&my_pk) && sender_pk == my_pk {
         return false;
     }
-    if find_by_public_key(ns, &sender_pk).ok().flatten().is_none() {
-        let _ = upsert_contact(
-            ns,
-            SavedContact {
-                public_key_hex: sender_pk.clone(),
-                display_alias: None,
-                availability_status: None,
-                last_message_preview: None,
-                last_message_at_ms: None,
-                unread_count: 0,
-                created_at_ms: None,
-                updated_at_ms: None,
-                is_known: false,
-                is_blocked: false,
-                chat_room_exit_at_ms: None,
-                hide_address: false,
-            },
-        );
+    // Only of people in the list: a status adds nobody.
+    if crate::contacts_v1::is_shut_out(ns, &sender_pk)
+        || !matches!(find_by_public_key(ns, &sender_pk), Ok(Some(_)))
+    {
+        return false;
     }
     match set_contact_availability_status(ns, &sender_pk, status.as_deref()) {
         Ok(_) => true,
@@ -1820,6 +1805,32 @@ mod tests {
             .find(|r| r.outgoing)
             .expect("outbound row");
         assert_eq!(row.delivery, "delivered");
+        clear_p2p_handler_context();
+    }
+
+    #[test]
+    fn a_status_counts_only_from_contacts_who_are_not_blocked() {
+        const NS: &str = "test.status.who";
+        let _store = isolated_store(NS);
+        let says = |text: &str| {
+            apply_p2p_event_json(&json!({
+                "kind": "dm_message",
+                "msg_kind": "availability_status",
+                "id": text,
+                "status": text,
+                "sender_public_key_hex": PK_A,
+            }))
+        };
+        let shown = || {
+            find_by_public_key(NS, PK_A).unwrap().map(|c| c.availability_status.unwrap_or_default())
+        };
+        assert!(!says("stranger"));
+        assert_eq!(shown(), None);
+        crate::host::add_contact(NS, PK_A, None).unwrap();
+        assert!(says("at home"));
+        crate::host::set_blocked(NS, PK_A, true).unwrap();
+        assert!(!says("blocked"));
+        assert_eq!(shown().as_deref(), Some("at home"));
         clear_p2p_handler_context();
     }
 
