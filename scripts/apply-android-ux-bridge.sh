@@ -138,7 +138,13 @@ if grep -qF 'mSurfaceCoverOverlay.setVisibility(View.GONE);' "$JAVA" \
   echo "  armed cover VISIBLE on create (best-effort)"
 fi
 
-# Biometric helper + boot receiver
+# InputDevice.isEnabled came with Android 8.1; on 8.0 (our oldest) the app stopped at launch.
+if grep -qE '^ *&& device\.isEnabled\(\)$' "$JAVA"; then
+  sed -i -E 's/^( *&& )device\.isEnabled\(\)$/\1(Build.VERSION.SDK_INT < 27 || device.isEnabled())/' "$JAVA"
+  echo "  Android 8.0: keyboard check without isEnabled"
+fi
+
+# Biometric helper, boot receiver, call page
 for j in GhalbolBiometricHelper.java GhalbolBootReceiver.java GhalbolCallActivity.java; do
   if [[ -f "$PATCHES/$j" ]]; then
     cp "$PATCHES/$j" "$MAKEPAD_ROOT/tools/cargo_makepad/src/android/java/dev/makepad/android/$j"
