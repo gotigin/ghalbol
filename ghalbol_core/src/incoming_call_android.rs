@@ -1143,15 +1143,8 @@ pub fn save_file_to_downloads(
     imp::save_to_downloads(content, display_name, mime)
 }
 
+/// The contact's name, else a short key.
 #[cfg(target_os = "android")]
 fn short_display_name(pk: &str) -> String {
-    let p = pk.trim();
-    if p.is_empty() {
-        return "Contact".into();
-    }
-    if p.len() >= 16 && p.is_ascii() {
-        format!("{}…", &p[..8])
-    } else {
-        p.chars().take(16).collect()
-    }
+    crate::host::peer_display_name(pk)
 }

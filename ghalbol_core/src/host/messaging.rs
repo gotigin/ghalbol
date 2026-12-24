@@ -66,7 +66,7 @@ fn validate_outbound_attachment_path(file_path: &str) -> Result<String, String> 
 pub fn send_attachment(peer_public_key_hex: &str, file_path: &str) -> Result<(), String> {
     let peer = require_contact_pk(peer_public_key_hex)?;
     let path = validate_outbound_attachment_path(file_path)?;
-    note_outbound_trust(&peer);
+    note_outbound_trust(&peer)?;
     let cfg = json!({ "file_path": path });
     json_error(
         &p2p_runtime::p2p_send_attachment(&peer, &cfg),
@@ -597,7 +597,7 @@ pub fn send_voice_note(
             crate::voice_msg_v1::VOICE_MAX_DURATION_MS
         ));
     }
-    note_outbound_trust(&peer);
+    note_outbound_trust(&peer)?;
     let v = p2p_runtime::p2p_send_voice_dm(&peer, duration_ms, opus);
     if v.get("ok").and_then(|x| x.as_bool()) == Some(false) {
         let err = v
@@ -866,7 +866,7 @@ fn send_about(peer: &str, text: &str, about: Option<&About>) -> Result<(), Strin
     if text.len() > MAX_TEXT_DM_BYTES {
         return Err(format!("message longer than {MAX_TEXT_DM_BYTES} bytes"));
     }
-    note_outbound_trust(peer);
+    note_outbound_trust(peer)?;
     let v = p2p_runtime::p2p_send_text_dm(peer, text, about);
     if v.get("ok").and_then(|x| x.as_bool()) == Some(false) {
         let err = v
