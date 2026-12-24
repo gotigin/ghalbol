@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · ακυρώθηκε
 msg_call_no_answer	{kind} · χωρίς απάντηση
 msg_call_declined	{kind} · απορρίφθηκε
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Σήμερα
+day_yesterday	Χθες
+
+# ——— Options for a message ———
+reply	Απάντηση
+copy	Αντιγραφή
+pin	Καρφίτσωμα
+unpin	Ξεκαρφίτσωμα
+delete_for_me	Διαγραφή για εμένα
+delete_for_everyone	Διαγραφή για όλους
+msg_preview_deleted	Αυτό το μήνυμα διαγράφηκε
+saved_not_encrypted	Το αποθηκευμένο αντίγραφο δεν είναι κρυπτογραφημένο.
 hide_address	Απόκρυψη της διεύθυνσής μου
 hide_address_warning	Αυτό απενεργοποιεί τις απευθείας (p2p) κλήσεις. Οι κλήσεις περνούν από τον διακομιστή μας και μπορεί να είναι πιο αργές. Παραμένουν κρυπτογραφημένες.

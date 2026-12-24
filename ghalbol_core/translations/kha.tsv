@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · la pynsangeh
 msg_call_no_answer	{kind} · ym don jubab
 msg_call_declined	{kind} · la kyntait
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Mynta
+day_yesterday	Hynnin
+
+# ——— Options for a message ———
+reply	Jubab
+copy	Kopi
+pin	Pin
+unpin	Weng ia ka pin
+delete_for_me	Pyndam na ka bynta nga
+delete_for_everyone	Pyndam na ka bynta baroh
+msg_preview_deleted	La pyndam ia kane ka jingthoh
+saved_not_encrypted	Ka kopi ba la buh kam dei kaba la encrypt.
 hide_address	Buhrieh ia ka address jong nga
 hide_address_warning	Kane ka pynlip ia ki khot beit (p2p). Ki khot ki leit lyngba ka server jong ngi, kumta ki lah ban suki. Ki dang sah kiba la encrypt.

@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · цуцлагдсан
 msg_call_no_answer	{kind} · хариу өгөөгүй
 msg_call_declined	{kind} · татгалзсан
 msg_call_duration	{kind} · {time}
+day_today	Өнөөдөр
+day_yesterday	Өчигдөр
+
+# ——— Options for a message ———
+reply	Хариулах
+copy	Хуулах
+pin	Бэхлэх
+unpin	Бэхэлгээг авах
+delete_for_me	Надаас устгах
+delete_for_everyone	Бүх хүнээс устгах
+msg_preview_deleted	Энэ мессежийг устгасан
+saved_not_encrypted	Хадгалсан хуулбар шифрлэгдээгүй.
 hide_address	Миний хаягийг нуух
 hide_address_warning	Энэ нь шууд (p2p) дуудлагыг унтраана. Дуудлага манай серверээр дамждаг тул удаан байж магадгүй. Шифрлэгдсэн хэвээр байна.

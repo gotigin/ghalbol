@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · रद्द
 msg_call_no_answer	{kind} · कउनो जवाब नाहीं
 msg_call_declined	{kind} · मना कीन गवा
 msg_call_duration	{kind} · {time}
+day_today	आजु
+day_yesterday	काल्हि
+
+# ——— Options for a message ———
+reply	जवाब दियौ
+copy	कॉपी करौ
+pin	पिन करौ
+unpin	पिन हटावौ
+delete_for_me	हमरे खातिर मिटावौ
+delete_for_everyone	सबके खातिर मिटावौ
+msg_preview_deleted	ई संदेस मिटाय दीन गा
+saved_not_encrypted	सेव कीन कॉपी एन्क्रिप्ट नाहीं है।
 hide_address	हमार पता छुपावा
 hide_address_warning	एहसे सीधी (p2p) कॉल बंद होइ जात हैं। कॉल हमरे सर्वर से होइके जात हैं, यहि से धीमी होइ सकत हैं। ऊ एन्क्रिप्टेड रहत हैं।

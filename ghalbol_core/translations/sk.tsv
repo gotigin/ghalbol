@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · zrušený
 msg_call_no_answer	{kind} · bez odpovede
 msg_call_declined	{kind} · odmietnutý
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Dnes
+day_yesterday	Včera
+
+# ——— Options for a message ———
+reply	Odpovedať
+copy	Kopírovať
+pin	Pripnúť
+unpin	Odopnúť
+delete_for_me	Odstrániť u mňa
+delete_for_everyone	Odstrániť u všetkých
+msg_preview_deleted	Táto správa bola odstránená
+saved_not_encrypted	Uložená kópia nie je šifrovaná.
 hide_address	Skryť moju adresu
 hide_address_warning	Toto vypne priame (p2p) hovory. Hovory idú cez náš server, takže môžu byť pomalšie. Zostávajú šifrované.

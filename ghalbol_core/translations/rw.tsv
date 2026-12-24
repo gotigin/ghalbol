@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · byahagaritswe
 msg_call_no_answer	{kind} · nta gisubizo
 msg_call_declined	{kind} · byanzwe
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Uyu munsi
+day_yesterday	Ejo hashize
+
+# ——— Options for a message ———
+reply	Subiza
+copy	Koporora
+pin	Pina
+unpin	Kuraho pini
+delete_for_me	Siba kuri njye
+delete_for_everyone	Siba kuri bose
+msg_preview_deleted	Ubu butumwa bwasibwe
+saved_not_encrypted	Kopi yabitswe ntirinzwe na encryption.
 hide_address	Hisha aderesi yanjye
 hide_address_warning	Ibi bizimya guhamagara mu buryo butaziguye (p2p). Guhamagara binyura kuri seriveri yacu, bityo bishobora gutinda. Bikomeza kuba bihishe mu ibanga.

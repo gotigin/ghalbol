@@ -134,6 +134,7 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
                     &ctx.peer,
                     &t.id,
                     &t.text,
+                    t.about.as_ref(),
                     &t.sender_public_key_hex,
                     t.created_at_ms,
                     received_at_ms,
@@ -906,11 +907,16 @@ pub(crate) fn build_pending_outbound_frame(
             transport,
         )?
     } else {
+        // The transcript row is the source of truth for what a queued text is about.
+        let about = session.app_namespace.as_deref().and_then(|ns| {
+            crate::dm_transcript_store::outgoing_about(ns, &p.recipient_public_key_hex, &p.message_id)
+        });
         build_text_envelope(
             &p.message_id,
             &session.identity,
             &recipient_wire,
             &p.text,
+            about.as_ref(),
             ts,
             transport,
         )?

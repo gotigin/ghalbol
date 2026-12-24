@@ -5,6 +5,7 @@ use std::sync::{Mutex, OnceLock};
 use serde_json::Value;
 
 use crate::app_paths::{chat_transcript_v1_path, contacts_v1_path, storage_config_for_namespace};
+use crate::chat_about::{About, AboutKind};
 use crate::session_runtime::unlocked_identity_clone;
 use crate::contacts_v1::{
     SavedContact, find_by_peer_id, find_by_public_key, is_valid_public_key_hex,
@@ -172,6 +173,7 @@ pub fn persist_inbound_text_on_wire(
     from_peer_id: &str,
     message_id: &str,
     text: &str,
+    about: Option<&About>,
     sender_public_key_hex: &str,
     created_at_ms: i64,
     received_at_ms: i64,
@@ -182,6 +184,7 @@ pub fn persist_inbound_text_on_wire(
         "id": message_id,
         "msg_kind": "text",
         "text": text,
+        "about": about.map(About::to_json),
         "sender_public_key_hex": sender_public_key_hex,
         "created_at_ms": created_at_ms,
         "received_at_ms": received_at_ms,
@@ -429,6 +432,29 @@ fn apply_inbound_availability_status(ns: &str, ev: &Value) -> bool {
     }
 }
 
+/// The sender deleted this message before it got here, so there is nothing to announce.
+fn already_deleted(ns: &str, conv_key: &str, message_id: &str) -> bool {
+    load_merged(ns, &[conv_key.to_string()], None).unwrap_or_default().iter().any(|row| {
+        let about = row.about.as_ref().filter(|a| a.kind == AboutKind::Delete);
+        !row.outgoing && about.is_some_and(|a| a.id == message_id)
+    })
+}
+
+/// The chat list must not keep showing a message that was deleted.
+pub(crate) fn refresh_preview(ns: &str, conv_key: &str, public_key_hex: &str) {
+    let last = match crate::dm_transcript_store::thread_view_limited(ns, &[conv_key.to_string()], None, Some(1)) {
+        Ok(view) => view.lines.into_iter().next(),
+        Err(e) => return flow_log::warn("DM/store", format!("preview not refreshed: {e}")),
+    };
+    let text = last.map_or(String::new(), |l| match l.line.msg_kind.as_str() {
+        crate::chat_about::DELETED => crate::chat_about::DELETED_TEXT.to_string(),
+        _ => l.line.text,
+    });
+    if let Err(e) = crate::contacts_v1::replace_preview(ns, public_key_hex, &text) {
+        flow_log::warn("DM/store", format!("preview not refreshed: {e}"));
+    }
+}
+
 fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
     let my_pk = unlocked_identity_clone()
         .ok()
@@ -439,7 +465,9 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
     let wire_peer_id = ev.get("from").and_then(|v| v.as_str()).unwrap_or("").trim();
     let text = ev.get("text").and_then(|v| v.as_str()).unwrap_or("");
     let msg_id = ev.get("id").and_then(|v| v.as_str()).unwrap_or("").trim();
-    if text.is_empty() || from_key.is_empty() {
+    let about = ev.get("about").and_then(About::from_json);
+    let is_message = crate::chat_about::is_message(about.as_ref());
+    if (text.is_empty() && is_message) || from_key.is_empty() {
         flow_log::warn(
             "DM/store",
             format!("inbound text dropped: empty text or from (id={msg_id})"),
@@ -531,7 +559,8 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
             .and_then(|v| v.as_i64())
             .filter(|&t| t > 0)
             .unwrap_or_else(now_ms);
-        if !poll_replay {
+        let show = is_message && !already_deleted(ns, &conv_key, msg_id);
+        if !poll_replay && show {
             let bump_unread = !skip_unread;
             let _ = record_inbound_preview(ns, &sender_pk, text, bump_unread, Some(at));
             if bump_unread {
@@ -571,6 +600,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
         received_at_ms: Some(received_at_ms),
         read_ack_sent: false,
         played_ack_sent: false,
+        about: about.clone(),
         msg_kind: "text".to_string(),
         duration_ms: None,
         audio_path: None,
@@ -592,6 +622,9 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
                 ),
             );
             changed = true;
+            if about.is_some_and(|a| a.kind == AboutKind::Delete) {
+                refresh_preview(ns, &conv_key, &sender_pk);
+            }
         }
         Err(e) => {
             flow_log::warn(
@@ -721,7 +754,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
             .and_then(|v| v.as_i64())
             .filter(|&t| t > 0)
             .unwrap_or_else(now_ms);
-        if !poll_replay {
+        if !poll_replay && !already_deleted(ns, &conv_key, msg_id) {
             let bump_unread = !skip_unread;
             let _ = record_inbound_preview(ns, &sender_pk, &preview, bump_unread, Some(at));
             if bump_unread {
@@ -761,6 +794,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
         received_at_ms: Some(received_at_ms),
         read_ack_sent: false,
         played_ack_sent: false,
+        about: None,
         msg_kind: "voice".to_string(),
         duration_ms,
         audio_path: Some(audio_path.to_string()),
@@ -890,7 +924,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
             .and_then(|v| v.as_i64())
             .filter(|&t| t > 0)
             .unwrap_or_else(now_ms);
-        if !poll_replay {
+        if !poll_replay && !already_deleted(ns, &conv_key, msg_id) {
             let _ = record_inbound_preview(ns, &sender_pk, &preview, !skip_unread, Some(at));
             if !skip_unread {
                 crate::message_notify::notify_inbound(
@@ -927,6 +961,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
         received_at_ms: Some(received_at_ms),
         read_ack_sent: false,
         played_ack_sent: false,
+        about: None,
         msg_kind: "attachment_offer".to_string(),
         duration_ms: None,
         audio_path: None,
@@ -1174,6 +1209,86 @@ mod tests {
         assert!(conversation_key_from_event(&ev).is_empty());
     }
 
+    fn inbound_about(id: &str, text: &str, kind: &str, target: &str, at: i64) -> Value {
+        json!({
+            "kind": "dm_message",
+            "msg_kind": "text",
+            "id": id,
+            "text": text,
+            "about": { "kind": kind, "id": target },
+            "sender_public_key_hex": PK_A,
+            "created_at_ms": at
+        })
+    }
+
+    #[test]
+    fn deletion_erases_the_message_whichever_arrives_first() {
+        const NS: &str = "test.about.delete";
+        let _store = isolated_store(NS);
+        let message = |id: &str, text: &str, at: i64| {
+            let mut ev = inbound_about(id, text, "", "", at);
+            ev["about"] = Value::Null;
+            ev
+        };
+        assert!(apply_p2p_event_json(&message("m1", "secret one", 1000)));
+        assert!(apply_p2p_event_json(&inbound_about("d1", "", "delete", "m1", 2000)));
+        assert!(apply_p2p_event_json(&inbound_about("d2", "", "delete", "m2", 4000)));
+        assert!(apply_p2p_event_json(&message("m2", "secret two", 3000)));
+
+        let raw = crate::dm_transcript_store::load_merged(NS, &[PK_A.to_string()], None).unwrap();
+        assert!(raw.iter().all(|l| l.text.is_empty()), "{raw:?}");
+        let view = crate::dm_transcript_store::thread_view_limited(NS, &[PK_A.to_string()], None, None);
+        let kinds: Vec<String> = view.unwrap().lines.into_iter().map(|l| l.line.msg_kind).collect();
+        assert_eq!(kinds, [crate::chat_about::DELETED, crate::chat_about::DELETED]);
+        // The resent original does not come back.
+        apply_p2p_event_json(&message("m1", "secret one", 1000));
+        let c = find_by_public_key(NS, PK_A).unwrap().unwrap();
+        assert_eq!(c.last_message_preview.as_deref(), Some(crate::chat_about::DELETED_TEXT));
+        clear_p2p_handler_context();
+    }
+
+    #[test]
+    fn peer_cannot_delete_our_message() {
+        const NS: &str = "test.about.foreign";
+        let _store = isolated_store(NS);
+        let ours = json!({
+            "local_id": "o1", "message_id": "o1", "text": "ours", "outgoing": true, "delivery": "sent"
+        });
+        append_if_new(NS, PK_A, StoredChatLine::from_json(&ours).unwrap()).unwrap();
+        apply_p2p_event_json(&inbound_about("d1", "", "delete", "o1", 2000));
+        let raw = crate::dm_transcript_store::load_merged(NS, &[PK_A.to_string()], None).unwrap();
+        assert!(raw.iter().any(|l| l.text == "ours"));
+        clear_p2p_handler_context();
+    }
+
+    #[test]
+    fn reaction_is_not_counted_as_an_unread_message() {
+        const NS: &str = "test.about.unread";
+        let _store = isolated_store(NS);
+        assert!(apply_p2p_event_json(&inbound_about("r1", "👍", "react", "o1", 2000)));
+        let c = find_by_public_key(NS, PK_A).unwrap().unwrap();
+        assert_eq!((c.unread_count, c.last_message_preview), (0, None));
+        assert!(apply_p2p_event_json(&inbound_about("a1", "yes", "reply", "o1", 3000)));
+        let c = find_by_public_key(NS, PK_A).unwrap().unwrap();
+        assert_eq!((c.unread_count, c.last_message_preview.as_deref()), (1, Some("yes")));
+        clear_p2p_handler_context();
+    }
+
+    #[test]
+    fn message_deleted_here_only_stays_away_when_resent() {
+        const NS: &str = "test.about.hide";
+        let _store = isolated_store(NS);
+        let mut ev = inbound_about("m1", "go away", "", "", 1000);
+        ev["about"] = Value::Null;
+        assert!(apply_p2p_event_json(&ev));
+        assert!(crate::dm_transcript_store::hide_message(NS, PK_A, "m1").unwrap());
+        apply_p2p_event_json(&ev);
+        let keys = [PK_A.to_string()];
+        let view = crate::dm_transcript_store::thread_view_limited(NS, &keys, None, None).unwrap();
+        assert!(view.lines.is_empty());
+        clear_p2p_handler_context();
+    }
+
     #[test]
     fn apply_inbound_text_poll_replay_peer_id_bucket_no_double_unread() {
         const NS: &str = "test.unread.peer_id_bucket";
@@ -1190,6 +1305,7 @@ mod tests {
             received_at_ms: Some(1000),
             read_ack_sent: false,
             played_ack_sent: false,
+            about: None,
             msg_kind: "text".into(),
             duration_ms: None,
             audio_path: None,
@@ -1318,6 +1434,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
                 audio_path: None,
@@ -1382,6 +1499,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            about: None,
             msg_kind: "text".into(),
             duration_ms: None,
             audio_path: None,
@@ -1449,6 +1567,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
                 audio_path: None,
@@ -1506,6 +1625,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
                 audio_path: None,
@@ -1591,6 +1711,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
                 audio_path: None,

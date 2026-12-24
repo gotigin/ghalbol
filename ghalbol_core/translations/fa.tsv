@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · لغو شد
 msg_call_no_answer	{kind} · بدون پاسخ
 msg_call_declined	{kind} · رد شد
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	امروز
+day_yesterday	دیروز
+
+# ——— Options for a message ———
+reply	پاسخ
+copy	کپی
+pin	سنجاق کردن
+unpin	برداشتن سنجاق
+delete_for_me	حذف برای من
+delete_for_everyone	حذف برای همه
+msg_preview_deleted	این پیام حذف شد
+saved_not_encrypted	نسخهٔ ذخیره‌شده رمزگذاری نشده است.
 hide_address	پنهان کردن نشانی من
 hide_address_warning	این کار تماس‌های مستقیم (p2p) را خاموش می‌کند. تماس‌ها از سرور ما می‌گذرند و شاید کندتر باشند. همچنان رمزگذاری‌شده می‌مانند.

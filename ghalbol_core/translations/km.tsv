@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · បាន​បោះបង់
 msg_call_no_answer	{kind} · គ្មាន​ចម្លើយ
 msg_call_declined	{kind} · បាន​បដិសេធ
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	ថ្ងៃនេះ
+day_yesterday	ម្សិលមិញ
+
+# ——— Options for a message ———
+reply	ឆ្លើយតប
+copy	ចម្លង
+pin	ខ្ទាស់
+unpin	ដកខ្ទាស់
+delete_for_me	លុប​សម្រាប់​ខ្ញុំ
+delete_for_everyone	លុប​សម្រាប់​ទាំងអស់​គ្នា
+msg_preview_deleted	សារ​នេះ​ត្រូវ​បាន​លុប
+saved_not_encrypted	ច្បាប់​ចម្លង​ដែល​បាន​រក្សា​ទុក​មិន​បាន​អ៊ិនគ្រីប​ទេ។
 hide_address	លាក់អាសយដ្ឋានរបស់ខ្ញុំ
 hide_address_warning	វាបិទការហៅផ្ទាល់ (p2p)។ ការហៅឆ្លងកាត់ម៉ាស៊ីនមេរបស់យើង ដូច្នេះអាចយឺតជាង។ ការហៅនៅតែត្រូវបានអ៊ិនគ្រីប។

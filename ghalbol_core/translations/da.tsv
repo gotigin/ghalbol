@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · annulleret
 msg_call_no_answer	{kind} · intet svar
 msg_call_declined	{kind} · afvist
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	I dag
+day_yesterday	I går
+
+# ——— Options for a message ———
+reply	Svar
+copy	Kopiér
+pin	Fastgør
+unpin	Frigør
+delete_for_me	Slet for mig
+delete_for_everyone	Slet for alle
+msg_preview_deleted	Denne besked blev slettet
+saved_not_encrypted	Den gemte kopi er ikke krypteret.
 hide_address	Skjul min adresse
 hide_address_warning	Dette slår direkte (p2p) opkald fra. Opkald går gennem vores server og kan derfor være langsommere. De forbliver krypterede.

@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · đã hủy
 msg_call_no_answer	{kind} · không trả lời
 msg_call_declined	{kind} · đã từ chối
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Hôm nay
+day_yesterday	Hôm qua
+
+# ——— Options for a message ———
+reply	Trả lời
+copy	Sao chép
+pin	Ghim
+unpin	Bỏ ghim
+delete_for_me	Xóa ở phía tôi
+delete_for_everyone	Xóa với mọi người
+msg_preview_deleted	Tin nhắn này đã bị xóa
+saved_not_encrypted	Bản đã lưu không được mã hóa.
 hide_address	Ẩn địa chỉ của tôi
 hide_address_warning	Tùy chọn này tắt cuộc gọi trực tiếp (p2p). Cuộc gọi đi qua máy chủ của chúng tôi nên có thể chậm hơn. Cuộc gọi vẫn được mã hóa.

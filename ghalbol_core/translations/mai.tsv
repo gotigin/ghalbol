@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · रद्द
 msg_call_no_answer	{kind} · कोनो उत्तर नहि
 msg_call_declined	{kind} · अस्वीकार कएल गेल
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	आइ
+day_yesterday	काल्हि
+
+# ——— Options for a message ———
+reply	उत्तर दिअ
+copy	कॉपी करू
+pin	पिन करू
+unpin	पिन हटाउ
+delete_for_me	हमरा लेल मेटाउ
+delete_for_everyone	सभक लेल मेटाउ
+msg_preview_deleted	ई संदेश मेटा देल गेल
+saved_not_encrypted	सहेजल कॉपी एन्क्रिप्टेड नहि अछि।
 hide_address	हमर पता नुकाउ
 hide_address_warning	एहिसँ सोझ (p2p) कॉल बन्न भऽ जाइत अछि। कॉल हमर सर्वर भऽ कऽ जाइत अछि, तेँ धीमा भऽ सकैत अछि। ओ एन्क्रिप्टेड रहैत अछि।

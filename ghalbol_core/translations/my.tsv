@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · ပယ်ဖျက်​လိုက်​သည်
 msg_call_no_answer	{kind} · ပြန်​မ​ဖြေ​ပါ
 msg_call_declined	{kind} · ငြင်းပယ်​လိုက်​သည်
 msg_call_duration	{kind} · {time}
+day_today	ယနေ့
+day_yesterday	မနေ့က
+
+# ——— Options for a message ———
+reply	စာပြန်ရန်
+copy	ကူးယူရန်
+pin	ပင်ထိုးရန်
+unpin	ပင်ဖြုတ်ရန်
+delete_for_me	ကျွန်ုပ်အတွက် ဖျက်ရန်
+delete_for_everyone	အားလုံးအတွက် ဖျက်ရန်
+msg_preview_deleted	ဤ​မက်ဆေ့ချ်​ကို ဖျက်​လိုက်ပါ​ပြီ
+saved_not_encrypted	သိမ်းထား​သော မိတ္တူကို ကုဒ်ဝှက်​မထားပါ။
 hide_address	ကျွန်ုပ်၏လိပ်စာကို ဖျောက်ရန်
 hide_address_warning	ဤအရာသည် တိုက်ရိုက် (p2p) ခေါ်ဆိုမှုများကို ပိတ်သည်။ ခေါ်ဆိုမှုများသည် ကျွန်ုပ်တို့၏ဆာဗာမှတစ်ဆင့် သွားသဖြင့် ပိုနှေးနိုင်သည်။ ၎င်းတို့ကို ကုဒ်ဝှက်ထားဆဲဖြစ်သည်။

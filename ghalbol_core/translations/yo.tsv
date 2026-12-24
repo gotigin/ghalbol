@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · a ti fagilé
 msg_call_no_answer	{kind} · kò sí ìdáhùn
 msg_call_declined	{kind} · a ti kọ̀
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Òní
+day_yesterday	Àná
+
+# ——— Options for a message ———
+reply	Fèsì
+copy	Ṣe àdàkọ
+pin	So mọ́kè
+unpin	Tú u sílẹ̀
+delete_for_me	Pa á rẹ́ fún mi
+delete_for_everyone	Pa á rẹ́ fún gbogbo ènìyàn
+msg_preview_deleted	A ti pa àtẹ̀jíṣẹ́ yìí rẹ́
+saved_not_encrypted	Ẹ̀dà tí a fi pamọ́ kò ní ìfipamọ́ aláṣìírí.
 hide_address	Fi àdírẹ́sì mi pamọ́
 hide_address_warning	Èyí ń pa àwọn ìpè tààrà (p2p). Àwọn ìpè ń gba orí sáfà wa kọjá, nítorí náà wọ́n lè lọ́ra. Wọ́n ṣì wà ní ìpàrokò.

@@ -229,6 +229,8 @@ impl App {
         let screen = screen_allowed(self.ui_locked, screen);
         self.hide_shown_key(cx);
         self.forget_typed_passwords(cx);
+        self.close_photo(cx);
+        self.close_message_menu(cx);
         self.ui.widget(cx, ids!(identity_view)).set_visible(cx, screen == "identity");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, screen == "hub");
         self.ui.widget(cx, ids!(sheet_view)).set_visible(cx, screen == "sheet");
@@ -406,6 +408,10 @@ impl App {
                 }
                 host::CallBackNav::None => {}
             }
+        }
+        if self.close_photo(cx) || self.close_message_menu(cx) || self.set_reply(cx, None) {
+            clear_exit_back_arm();
+            return true;
         }
         // First-time backup is required — back cannot leave until Save succeeds.
         if self.needs_backup {
@@ -1208,6 +1214,7 @@ impl App {
     /// stays, because messages and calls keep coming in.
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
         self.ui_locked = true;
+        self.forget_messages(cx);
         self.use_key = false;
         self.confirm_delete = false;
         host::remove_opened_copies();
@@ -1293,6 +1300,7 @@ impl App {
         }
         self.page.clear();
         host::lock();
+        self.forget_messages(cx);
         self.session = None;
         self.ui_locked = false;
         self.open_peer.clear();

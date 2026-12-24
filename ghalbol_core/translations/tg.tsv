@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · бекор шуд
 msg_call_no_answer	{kind} · бе ҷавоб
 msg_call_declined	{kind} · рад шуд
 msg_call_duration	{kind} · {time}
+day_today	Имрӯз
+day_yesterday	Дирӯз
+
+# ——— Options for a message ———
+reply	Ҷавоб додан
+copy	Нусха бардоштан
+pin	Часпондан
+unpin	Ҷудо кардан
+delete_for_me	Нест кардан барои ман
+delete_for_everyone	Нест кардан барои ҳама
+msg_preview_deleted	Ин паём нест карда шуд
+saved_not_encrypted	Нусхаи нигоҳдошташуда рамзгузорӣ нашудааст.
 hide_address	Нишонии маро пинҳон кунед
 hide_address_warning	Ин зангҳои мустақимро (p2p) хомӯш мекунад. Зангҳо аз сервери мо мегузаранд, аз ин рӯ метавонанд сусттар бошанд. Онҳо рамзгузоришуда мемонанд.

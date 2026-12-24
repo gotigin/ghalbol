@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · أُلغيت
 msg_call_no_answer	{kind} · لا رد
 msg_call_declined	{kind} · مرفوضة
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	اليوم
+day_yesterday	أمس
+
+# ——— Options for a message ———
+reply	رد
+copy	نسخ
+pin	تثبيت
+unpin	إلغاء التثبيت
+delete_for_me	حذف لديّ
+delete_for_everyone	حذف لدى الجميع
+msg_preview_deleted	تم حذف هذه الرسالة
+saved_not_encrypted	النسخة المحفوظة غير مشفّرة.
 hide_address	إخفاء عنواني
 hide_address_warning	يوقف هذا المكالمات المباشرة (p2p). تمر المكالمات عبر خادمنا، لذلك قد تكون أبطأ. وتبقى مشفّرة.

@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · отказан
 msg_call_no_answer	{kind} · без одговора
 msg_call_declined	{kind} · одбијен
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Данас
+day_yesterday	Јуче
+
+# ——— Options for a message ———
+reply	Одговори
+copy	Копирај
+pin	Закачи
+unpin	Откачи
+delete_for_me	Избриши за мене
+delete_for_everyone	Избриши за све
+msg_preview_deleted	Ова порука је избрисана
+saved_not_encrypted	Сачувана копија није шифрована.
 hide_address	Сакриј моју адресу
 hide_address_warning	Ово искључује директне (p2p) позиве. Позиви иду преко нашег сервера, па могу бити спорији. Остају шифровани.

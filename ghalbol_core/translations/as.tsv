@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · বাতিল
 msg_call_no_answer	{kind} · উত্তৰ নাই
 msg_call_declined	{kind} · নাকচ কৰা হ'ল
 msg_call_duration	{kind} · {time}
+day_today	আজি
+day_yesterday	কালি
+
+# ——— Options for a message ———
+reply	উত্তৰ দিয়ক
+copy	কপি কৰক
+pin	পিন কৰক
+unpin	আনপিন কৰক
+delete_for_me	মোৰ বাবে মচক
+delete_for_everyone	সকলোৰে বাবে মচক
+msg_preview_deleted	এই বাৰ্তাটো মচা হৈছে
+saved_not_encrypted	সংৰক্ষিত কপিটো এনক্ৰিপ্ট কৰা নহয়।
 hide_address	মোৰ ঠিকনা লুকুৱাওক
 hide_address_warning	ইয়ে পোনপটীয়া (p2p) কল বন্ধ কৰে। কলবোৰ আমাৰ চাৰ্ভাৰৰ মাজেৰে যায়, সেয়ে লেহেমীয়া হ'ব পাৰে। সেইবোৰ এনক্ৰিপ্টেড হৈয়ে থাকে।

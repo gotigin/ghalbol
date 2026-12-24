@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · रद्द
 msg_call_no_answer	{kind} · कवनो जवाब ना
 msg_call_declined	{kind} · मना कइल गइल
 msg_call_duration	{kind} · {time}
+day_today	आज
+day_yesterday	काल्ह
+
+# ——— Options for a message ———
+reply	जवाब दीं
+copy	कॉपी करीं
+pin	पिन करीं
+unpin	पिन हटाईं
+delete_for_me	हमरा खातिर मिटाईं
+delete_for_everyone	सबका खातिर मिटाईं
+msg_preview_deleted	ई संदेश मिटा दिहल गइल बा
+saved_not_encrypted	सेव कइल कॉपी एन्क्रिप्ट नइखे।
 hide_address	हमार पता छिपाईं
 hide_address_warning	एह से सीधा (p2p) कॉल बंद हो जाला। कॉल हमनी के सर्वर से होके जाला, एहसे धीमा हो सकेला। ऊ एन्क्रिप्टेड रहेला।

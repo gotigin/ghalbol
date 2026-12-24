@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · रद्द
 msg_call_no_answer	{kind} · कोई जवाब नऽ
 msg_call_declined	{kind} · मना कइल गेल
 msg_call_duration	{kind} · {time}
+day_today	आज
+day_yesterday	कल्ह
+
+# ——— Options for a message ———
+reply	जवाब दऽ
+copy	कॉपी करऽ
+pin	पिन करऽ
+unpin	पिन हटावऽ
+delete_for_me	हमरा ला मिटावऽ
+delete_for_everyone	सबके ला मिटावऽ
+msg_preview_deleted	ई संदेश मिटा देल गेलइ
+saved_not_encrypted	सेव कइल कॉपी एन्क्रिप्ट नञ् हे।
 hide_address	हमर पता छिपावऽ
 hide_address_warning	एकरा से सीधा (p2p) कॉल बंद हो जा हइ। कॉल हमनी के सर्वर से होके जा हइ, एहिसे धीमा हो सकऽ हइ। ऊ एन्क्रिप्टेड रहऽ हइ।

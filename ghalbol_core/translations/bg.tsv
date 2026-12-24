@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · отменено
 msg_call_no_answer	{kind} · без отговор
 msg_call_declined	{kind} · отказано
 msg_call_duration	{kind} · {time}
+day_today	Днес
+day_yesterday	Вчера
+
+# ——— Options for a message ———
+reply	Отговори
+copy	Копирай
+pin	Закачи
+unpin	Откачи
+delete_for_me	Изтрий при мен
+delete_for_everyone	Изтрий при всички
+msg_preview_deleted	Това съобщение беше изтрито
+saved_not_encrypted	Запазеното копие не е шифровано.
 hide_address	Скрий адреса ми
 hide_address_warning	Това изключва директните (p2p) обаждания. Обажданията минават през нашия сървър и може да са по-бавни. Те остават шифровани.

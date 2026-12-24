@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · ikhanseliwe
 msg_call_no_answer	{kind} · ayikho impendulo
 msg_call_declined	{kind} · yenqatshiwe
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Namuhla
+day_yesterday	Izolo
+
+# ——— Options for a message ———
+reply	Phendula
+copy	Kopisha
+pin	Phina
+unpin	Susa ukuphina
+delete_for_me	Sula kimi
+delete_for_everyone	Sula kuwo wonke umuntu
+msg_preview_deleted	Lo mlayezo usuliwe
+saved_not_encrypted	Ikhophi elondoloziwe ayibethelwe.
 hide_address	Fihla ikheli lami
 hide_address_warning	Lokhu kuvala izingcingo eziqondile (p2p). Izingcingo zidlula kuseva yethu, ngakho zingase zihambe kancane. Zihlala zibethelwe.

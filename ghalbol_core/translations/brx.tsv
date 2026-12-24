@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · केन्सेल जाबाय
 msg_call_no_answer	{kind} · फिननाय गैया
 msg_call_declined	{kind} · नेवसिजाबाय
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	दिनै
+day_yesterday	मैया
+
+# ——— Options for a message ———
+reply	फिननाय हो
+copy	कपि खालाम
+pin	पिन खालाम
+unpin	पिन बोखार
+delete_for_me	आंनि थाखाय बोखार
+delete_for_everyone	गासैबोनि थाखाय बोखार
+msg_preview_deleted	बे खौराङा बोखारजाबाय
+saved_not_encrypted	थिना दोननाय कपिया एनक्रिप्ट नङा।
 hide_address	आंनि ठिकाना एरसो
 hide_address_warning	बेयो थोंजों (p2p) कलखौ बन्द खालामो। कलफोरा जोंनि सार्भारजों थाङो, बेनिखायनो लासै जानो हागौ। बेफोरा एनक्रिप्ट खालामनायैनो थायो।

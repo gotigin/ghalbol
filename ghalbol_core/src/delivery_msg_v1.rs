@@ -2,6 +2,7 @@
 
 use serde_json::{Value, json};
 
+use crate::chat_about::About;
 use crate::delivery_auth::{sign_delivery_challenge, verify_delivery_signature};
 use crate::identity::Identity;
 use crate::keystore_v1::DecryptedIdentity;
@@ -47,13 +48,14 @@ pub fn build_text_envelope(
     message_id: &str,
     recipient_wire: &str,
     text: &str,
+    about: Option<&About>,
     created_at_ms: i64,
 ) -> Result<Value, String> {
     validate_delivery_message_id(message_id)?;
     let sender_wire = ident.identity_wire();
     let recipient_norm = normalize_contact_identity_wire(recipient_wire)?;
     let recipient_id = Identity::parse(&recipient_norm)?;
-    let inner = json!({ "text": text }).to_string();
+    let inner = crate::chat_about::text_inner(text, about).to_string();
     let sealed = seal_to_identity_public(
         recipient_id.algorithm,
         &recipient_id.public_key,
@@ -253,6 +255,7 @@ pub enum DeliveryOpenedMessage {
         message_id: String,
         sender_wire: String,
         text: String,
+        about: Option<About>,
     },
     Voice {
         message_id: String,
@@ -334,6 +337,7 @@ pub fn open_message_from_envelope(
         message_id,
         sender_wire,
         text,
+        about: crate::chat_about::about_of(&inner),
     })
 }
 
@@ -438,10 +442,26 @@ mod tests {
     fn roundtrip_secp256k1() {
         let (_ks_a, a) = crate::create_keystore_v1("pw", None).unwrap();
         let (_ks_b, b) = crate::create_keystore_v1("pw2", None).unwrap();
-        let env = build_text_envelope(&a, "msg-1", &b.identity_wire(), "hello", 1_000).unwrap();
+        let env = build_text_envelope(&a, "msg-1", &b.identity_wire(), "hello", None, 1_000).unwrap();
         verify_delivery_envelope(&env).unwrap();
         let (_id, _from, text) = open_text_from_envelope(&b, &env).unwrap();
         assert_eq!(text, "hello");
+    }
+
+    #[test]
+    fn mailbox_text_keeps_what_it_is_about_and_hides_it_from_the_server() {
+        let (_ks_a, a) = crate::create_keystore_v1("pw", None).unwrap();
+        let (_ks_b, b) = crate::create_keystore_v1("pw2", None).unwrap();
+        let sent = About::new(crate::chat_about::AboutKind::React, "msg-target");
+        let env =
+            build_text_envelope(&a, "msg-2", &b.identity_wire(), "👍", sent.as_ref(), 1_000).unwrap();
+        assert!(!env.to_string().contains("msg-target"));
+        match open_message_from_envelope(&b, &env).unwrap() {
+            DeliveryOpenedMessage::Text { text, about, .. } => {
+                assert_eq!((text.as_str(), about), ("👍", sent));
+            }
+            other => panic!("expected text, got {other:?}"),
+        }
     }
 
     #[test]
@@ -484,7 +504,7 @@ mod tests {
             None,
         )
         .unwrap();
-        let env = build_text_envelope(&a, "msg-ed", &b.identity_wire(), "ed hello", 1_000).unwrap();
+        let env = build_text_envelope(&a, "msg-ed", &b.identity_wire(), "ed hello", None, 1_000).unwrap();
         let (_id, _from, text) = open_text_from_envelope(&b, &env).unwrap();
         assert_eq!(text, "ed hello");
     }
@@ -504,7 +524,7 @@ mod tests {
         )
         .unwrap();
         let env =
-            build_text_envelope(&a, "msg-p256", &b.identity_wire(), "p256 hello", 1_000).unwrap();
+            build_text_envelope(&a, "msg-p256", &b.identity_wire(), "p256 hello", None, 1_000).unwrap();
         let (_id, _from, text) = open_text_from_envelope(&b, &env).unwrap();
         assert_eq!(text, "p256 hello");
     }
@@ -518,7 +538,7 @@ mod tests {
             None,
         )
         .unwrap();
-        let env = build_text_envelope(&a, "msg-x", &b.identity_wire(), "cross", 1_000).unwrap();
+        let env = build_text_envelope(&a, "msg-x", &b.identity_wire(), "cross", None, 1_000).unwrap();
         let (_id, _from, text) = open_text_from_envelope(&b, &env).unwrap();
         assert_eq!(text, "cross");
     }
@@ -527,7 +547,7 @@ mod tests {
     fn verify_rejects_wrong_format_version() {
         let (_ks_a, a) = crate::create_keystore_v1("pw", None).unwrap();
         let (_ks_b, b) = crate::create_keystore_v1("pw2", None).unwrap();
-        let mut env = build_text_envelope(&a, "msg-bad-fv", &b.identity_wire(), "x", 1).unwrap();
+        let mut env = build_text_envelope(&a, "msg-bad-fv", &b.identity_wire(), "x", None, 1).unwrap();
         env.as_object_mut()
             .unwrap()
             .insert("format_version".to_string(), json!(99_u64));
@@ -539,7 +559,7 @@ mod tests {
         let (_ks_a, a) = crate::create_keystore_v1("pw", None).unwrap();
         let (_ks_b, b) = crate::create_keystore_v1("pw2", None).unwrap();
         let mut env =
-            build_text_envelope(&a, "msg-big", &b.identity_wire(), "x", 1).unwrap();
+            build_text_envelope(&a, "msg-big", &b.identity_wire(), "x", None, 1).unwrap();
         let huge = hex::encode(vec![0u8; MAX_DELIVERY_CIPHERTEXT_BYTES + 1]);
         env.as_object_mut()
             .unwrap()
@@ -551,14 +571,14 @@ mod tests {
     fn verify_rejects_empty_ciphertext_and_bad_signature_hex() {
         let (_ks_a, a) = crate::create_keystore_v1("pw", None).unwrap();
         let (_ks_b, b) = crate::create_keystore_v1("pw2", None).unwrap();
-        let mut env = build_text_envelope(&a, "msg-empty-ct", &b.identity_wire(), "x", 1).unwrap();
+        let mut env = build_text_envelope(&a, "msg-empty-ct", &b.identity_wire(), "x", None, 1).unwrap();
         env.as_object_mut()
             .unwrap()
             .insert("ciphertext_hex".to_string(), json!(""));
         assert!(verify_delivery_envelope(&env).is_err());
 
         let mut env2 =
-            build_text_envelope(&a, "msg-bad-sig", &b.identity_wire(), "x", 1).unwrap();
+            build_text_envelope(&a, "msg-bad-sig", &b.identity_wire(), "x", None, 1).unwrap();
         env2.as_object_mut()
             .unwrap()
             .insert("signature_hex".to_string(), json!("zz"));
@@ -570,7 +590,7 @@ mod tests {
         let (_ks_a, a) = crate::create_keystore_v1("pw", None).unwrap();
         let (_ks_b, b) = crate::create_keystore_v1("pw2", None).unwrap();
         let mut env =
-            build_text_envelope(&a, "msg-tamper", &b.identity_wire(), "hi", 1).unwrap();
+            build_text_envelope(&a, "msg-tamper", &b.identity_wire(), "hi", None, 1).unwrap();
         env.as_object_mut()
             .unwrap()
             .insert("message_id".to_string(), json!("msg-other"));
@@ -582,9 +602,9 @@ mod tests {
         let (_ks_a, a) = crate::create_keystore_v1("pw", None).unwrap();
         let (_ks_b, b) = crate::create_keystore_v1("pw2", None).unwrap();
         let huge = "m".repeat(MAX_DELIVERY_MESSAGE_ID_BYTES + 1);
-        assert!(build_text_envelope(&a, &huge, &b.identity_wire(), "x", 1).is_err());
-        assert!(build_text_envelope(&a, "bad\nid", &b.identity_wire(), "x", 1).is_err());
-        let mut env = build_text_envelope(&a, "msg-ok", &b.identity_wire(), "x", 1).unwrap();
+        assert!(build_text_envelope(&a, &huge, &b.identity_wire(), "x", None, 1).is_err());
+        assert!(build_text_envelope(&a, "bad\nid", &b.identity_wire(), "x", None, 1).is_err());
+        let mut env = build_text_envelope(&a, "msg-ok", &b.identity_wire(), "x", None, 1).unwrap();
         env.as_object_mut()
             .unwrap()
             .insert("message_id".to_string(), json!(huge));
@@ -595,7 +615,7 @@ mod tests {
     fn verify_rejects_unknown_ghalbol_share() {
         let (_ks_a, a) = crate::create_keystore_v1("pw", None).unwrap();
         let (_ks_b, b) = crate::create_keystore_v1("pw2", None).unwrap();
-        let mut env = build_text_envelope(&a, "msg-share", &b.identity_wire(), "x", 1).unwrap();
+        let mut env = build_text_envelope(&a, "msg-share", &b.identity_wire(), "x", None, 1).unwrap();
         env.as_object_mut()
             .unwrap()
             .insert("ghalbol.share".to_string(), json!("legacy_share_v0"));
@@ -615,6 +635,7 @@ mod tests {
                 &format!("msg-perf-{i}"),
                 &b.identity_wire(),
                 "perf",
+                None,
                 1_000 + i,
             )
             .unwrap();

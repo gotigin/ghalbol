@@ -78,6 +78,33 @@ Inner JSON `{"text":"…"}` is AES-256-GCM via `ghalbol_core::symmetric_seal`. A
 
 **Transport hello:** on stream open each node sends one signed `transport_kem_hello` frame. It tells the peer that this side is ready, and the peer flushes what it had queued. The transport key itself comes from the handshake proof; it is new at every start of the app and never stored. Payload confidentiality is decoupled from identity **private** keys (identity wires still bind HKDF `info`).
 
+### Messages about a message
+
+A reply, a reaction, a pin and a deletion are normal **`text`** messages. Their sealed inner JSON has one
+more field, so no server and no one on the network can see what they are:
+
+```json
+{ "text": "👍", "about": { "kind": "react", "id": "<message id>" } }
+```
+
+| `kind` | `text` | Effect |
+|--------|--------|--------|
+| `reply` | the answer | Shown with a quote of the message `id`. |
+| `react` | one emoji, empty to take it back | The latest one of each person stands on the message. |
+| `delete` | empty | Erases the text, voice or file of `id` on both devices. |
+| `pin` | `📌` | `id` is the pinned message of the chat; the latest pin wins. |
+| `unpin` | empty | Takes the pin of `id` away. |
+
+- They are queued, resent, acknowledged and deduplicated exactly like any text.
+- `delete` counts only for a message **of the same sender**, and works when it arrives before the message.
+  The row stays with its id and no content, so a resent original does not come back.
+- Only a reply counts as unread, changes the chat list or notifies.
+- A version that does not know `about` shows a reply, a reaction or a pin as plain text and drops an empty one.
+  An unknown `kind` reads as a plain message.
+- Deleting for oneself sends nothing: the row is emptied and hidden on this device only.
+
+Code: `ghalbol_core/src/chat_about.rs`.
+
 ### Voice messages
 
 `kind: voice` uses the same signed envelope, transport KEM v2 seal, outbox retry, transcript patch, and `ack_received` / `ack_read` authority as native-connect text. The sealed inner JSON carries one Opus voice-note payload and metadata such as `duration_ms`, `sample_rate_hz`, and `channels`; poll/transcript rows expose only playback metadata (`msg_kind: "voice"`, `duration_ms`, `audio_path` / `local_path`) after native persists the local audio file.

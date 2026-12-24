@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · キャンセル
 msg_call_no_answer	{kind} · 応答なし
 msg_call_declined	{kind} · 拒否されました
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	今日
+day_yesterday	昨日
+
+# ——— Options for a message ———
+reply	返信
+copy	コピー
+pin	ピン留め
+unpin	ピン留めを外す
+delete_for_me	自分の画面から削除
+delete_for_everyone	全員の画面から削除
+msg_preview_deleted	このメッセージは削除されました
+saved_not_encrypted	保存したコピーは暗号化されていません。
 hide_address	自分のアドレスを隠す
 hide_address_warning	直接 (p2p) 通話がオフになります。通話は当社のサーバーを経由するため、遅くなることがあります。暗号化は保たれます。

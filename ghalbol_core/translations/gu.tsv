@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · રદ થયો
 msg_call_no_answer	{kind} · જવાબ નથી
 msg_call_declined	{kind} · નકાર્યો
 msg_call_duration	{kind} · {time}
+day_today	આજે
+day_yesterday	ગઈકાલે
+
+# ——— Options for a message ———
+reply	જવાબ આપો
+copy	કૉપિ કરો
+pin	પિન કરો
+unpin	અનપિન કરો
+delete_for_me	મારા માટે કાઢી નાખો
+delete_for_everyone	બધા માટે કાઢી નાખો
+msg_preview_deleted	આ સંદેશ કાઢી નાખવામાં આવ્યો
+saved_not_encrypted	સાચવેલી કૉપિ એન્ક્રિપ્ટેડ નથી.
 hide_address	મારું સરનામું છુપાવો
 hide_address_warning	આ સીધા (p2p) કૉલ બંધ કરે છે. કૉલ અમારા સર્વર દ્વારા જાય છે, તેથી ધીમા હોઈ શકે. તે એન્ક્રિપ્ટેડ રહે છે.

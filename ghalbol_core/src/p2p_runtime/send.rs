@@ -65,6 +65,7 @@ fn append_outbound_voice_transcript(
         received_at_ms: None,
         read_ack_sent: false,
         played_ack_sent: false,
+        about: None,
         msg_kind: "voice".to_string(),
         duration_ms: Some(duration_ms),
         audio_path: audio_path.clone(),
@@ -113,6 +114,7 @@ fn append_outbound_attachment_transcript(
         received_at_ms: None,
         read_ack_sent: false,
         played_ack_sent: false,
+        about: None,
         msg_kind: "attachment_offer".to_string(),
         duration_ms: None,
         audio_path: None,
@@ -444,10 +446,10 @@ fn maybe_mirror_text_on_lan_fast_path(message_id: &str, recipient: &str, text: &
     );
 }
 
-pub fn p2p_send_text_dm(recipient: &str, text: &str) -> Value {
+pub fn p2p_send_text_dm(recipient: &str, text: &str, about: Option<&crate::chat_about::About>) -> Value {
     let message_id = new_msg_id_for_ffi();
     if crate::text_transport::delivery_primary_text() {
-        let result = crate::delivery_runtime::delivery_send_text_dm(recipient, text, &message_id);
+        let result = crate::delivery_runtime::delivery_send_text_dm(recipient, text, about, &message_id);
         maybe_mirror_text_on_lan_fast_path(&message_id, recipient, text);
         return result;
     }
@@ -455,6 +457,12 @@ pub fn p2p_send_text_dm(recipient: &str, text: &str) -> Value {
         return json_err(
             "GHALBOL_DELIVERY_URL not set — WAN text requires delivery server; peer not on LAN",
         );
+    }
+    if about.is_some()
+        && let Some(ns) = crate::dm_event_handler::active_app_namespace()
+    {
+        // The frame builder reads from the row what the text is about.
+        crate::delivery_runtime::append_outbound_transcript(&ns, recipient, &message_id, text, about);
     }
     enqueue_send_text_dm(message_id, recipient.to_string(), text.to_string(), false)
 }

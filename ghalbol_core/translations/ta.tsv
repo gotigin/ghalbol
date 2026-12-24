@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · ரத்து செய்யப்பட்ட�
 msg_call_no_answer	{kind} · பதில் இல்லை
 msg_call_declined	{kind} · நிராகரிக்கப்பட்டது
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	இன்று
+day_yesterday	நேற்று
+
+# ——— Options for a message ———
+reply	பதிலளி
+copy	நகலெடு
+pin	பின் செய்
+unpin	பின்னை நீக்கு
+delete_for_me	எனக்கு மட்டும் நீக்கு
+delete_for_everyone	அனைவருக்கும் நீக்கு
+msg_preview_deleted	இந்தச் செய்தி நீக்கப்பட்டது
+saved_not_encrypted	சேமித்த நகல் குறியாக்கம் செய்யப்படவில்லை.
 hide_address	என் முகவரியை மறை
 hide_address_warning	இது நேரடி (p2p) அழைப்புகளை அணைக்கும். அழைப்புகள் எங்கள் சேவையகம் வழியாகச் செல்வதால் மெதுவாக இருக்கலாம். அவை குறியாக்கத்துடனே இருக்கும்.

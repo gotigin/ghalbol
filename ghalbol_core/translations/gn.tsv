@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · oñemboykéva
 msg_call_no_answer	{kind} · ndaipóri mbohovái
 msg_call_declined	{kind} · oñemboyke
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Ko ára
+day_yesterday	Kuehe
+
+# ——— Options for a message ———
+reply	Embohovái
+copy	Embohasa
+pin	Emopyta yvate
+unpin	Eipe'a yvategui
+delete_for_me	Embogue chéve g̃uarã
+delete_for_everyone	Embogue opavavépe g̃uarã
+msg_preview_deleted	Ko marandu oñembogue
+saved_not_encrypted	Pe kópia oñeñongatúva noñembokodigói.
 hide_address	Emoñemi che kundaharape
 hide_address_warning	Kóva ombogue umi ñehenói directo (p2p). Umi ñehenói ohasa ore servidor rupive, upévare ikatu imbegueve. Opyta ñemiguápe.

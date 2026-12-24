@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · ཆ་མེད་བཏང
 msg_call_no_answer	{kind} · ལན་མ་བྱུང
 msg_call_declined	{kind} · དང་ལེན་མ་བྱས
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	དེ་རིང་
+day_yesterday	ཁ་སང་
+
+# ——— Options for a message ———
+reply	ལན་འདེབས
+copy	འདྲ་བཤུས
+pin	གཟེར་བརྒྱབ
+unpin	གཟེར་བཀྲོལ
+delete_for_me	ང་རང་ལ་སུབ
+delete_for_everyone	ཚང་མར་སུབ
+msg_preview_deleted	འཕྲིན་ཡིག་འདི་བསུབས་ཟིན
+saved_not_encrypted	ཉར་ཚགས་བྱས་པའི་འདྲ་བཤུས་ལ་གསང་སྡོམ་མེད།
 hide_address	ངའི་ཁ་བྱང་སྦས།
 hide_address_warning	འདིས་ཐད་ཀར་ (p2p) ཁ་པར་སྒོ་རྒྱག་གི་རེད། ཁ་པར་ཚོ་ང་ཚོའི་ཞབས་ཞུ་ཆས་བརྒྱུད་ནས་འགྲོ་བས་དལ་དུ་འགྲོ་སྲིད། དེ་ཚོ་གསང་སྦས་ཅན་དུ་གནས་ཀྱི་རེད།

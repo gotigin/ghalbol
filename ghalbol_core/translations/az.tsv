@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · ləğv edildi
 msg_call_no_answer	{kind} · cavab yoxdur
 msg_call_declined	{kind} · imtina edildi
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Bu gün
+day_yesterday	Dünən
+
+# ——— Options for a message ———
+reply	Cavab ver
+copy	Kopyala
+pin	Sancaqla
+unpin	Sancağı götür
+delete_for_me	Məndən sil
+delete_for_everyone	Hamıdan sil
+msg_preview_deleted	Bu mesaj silinib
+saved_not_encrypted	Saxlanan nüsxə şifrələnməyib.
 hide_address	Ünvanımı gizlət
 hide_address_warning	Bu, birbaşa (p2p) zəngləri söndürür. Zənglər serverimizdən keçir, ona görə daha yavaş ola bilər. Onlar şifrəli qalır.

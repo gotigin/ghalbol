@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · റദ്ദാക്കി
 msg_call_no_answer	{kind} · മറുപടിയില്ല
 msg_call_declined	{kind} · നിരസിച്ചു
 msg_call_duration	{kind} · {time}
+day_today	ഇന്ന്
+day_yesterday	ഇന്നലെ
+
+# ——— Options for a message ———
+reply	മറുപടി നൽകുക
+copy	പകർത്തുക
+pin	പിൻ ചെയ്യുക
+unpin	അൺപിൻ ചെയ്യുക
+delete_for_me	എനിക്കായി ഇല്ലാതാക്കുക
+delete_for_everyone	എല്ലാവർക്കുമായി ഇല്ലാതാക്കുക
+msg_preview_deleted	ഈ സന്ദേശം ഇല്ലാതാക്കി
+saved_not_encrypted	സംരക്ഷിച്ച പകർപ്പ് എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ല.
 hide_address	എന്റെ വിലാസം മറയ്ക്കുക
 hide_address_warning	ഇത് നേരിട്ടുള്ള (p2p) കോളുകൾ ഓഫാക്കുന്നു. കോളുകൾ ഞങ്ങളുടെ സെർവർ വഴി പോകുന്നതിനാൽ വേഗം കുറഞ്ഞേക്കാം. അവ എൻക്രിപ്റ്റ് ചെയ്ത നിലയിൽ തുടരും.

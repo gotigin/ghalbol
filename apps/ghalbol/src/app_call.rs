@@ -96,7 +96,7 @@ impl App {
         }
     }
 
-    /// A finger here moves a call picture (see `edge_swipe_pointer`).
+    /// A finger here moves a call picture (see `edge_swipe_pointer`, `in_chat_log`).
     pub(crate) fn call_holds_pointer(&self, cx: &mut Cx, abs: DVec2) -> bool {
         self.call_open && self.stage(cx, |stage, cx| stage.holds(cx, abs)) == Some(true)
     }

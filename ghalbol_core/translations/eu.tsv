@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · bertan behera utzia
 msg_call_no_answer	{kind} · erantzunik ez
 msg_call_declined	{kind} · ukatua
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Gaur
+day_yesterday	Atzo
+
+# ——— Options for a message ———
+reply	Erantzun
+copy	Kopiatu
+pin	Finkatu
+unpin	Utzi finkatzeari
+delete_for_me	Ezabatu niretzat
+delete_for_everyone	Ezabatu denentzat
+msg_preview_deleted	Mezu hau ezabatu egin da
+saved_not_encrypted	Gordetako kopia ez dago enkriptatuta.
 hide_address	Ezkutatu nire helbidea
 hide_address_warning	Honek zuzeneko (p2p) deiak desaktibatzen ditu. Deiak gure zerbitzaritik igarotzen dira, eta motelagoak izan daitezke. Zifratuta jarraitzen dute.

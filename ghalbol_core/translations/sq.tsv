@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · u anulua
 msg_call_no_answer	{kind} · pa përgjigje
 msg_call_declined	{kind} · u refuzua
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Sot
+day_yesterday	Dje
+
+# ——— Options for a message ———
+reply	Përgjigju
+copy	Kopjo
+pin	Fikso
+unpin	Hiq fiksimin
+delete_for_me	Fshi për mua
+delete_for_everyone	Fshi për të gjithë
+msg_preview_deleted	Ky mesazh u fshi
+saved_not_encrypted	Kopja e ruajtur nuk është e enkriptuar.
 hide_address	Fshih adresën time
 hide_address_warning	Kjo çaktivizon thirrjet e drejtpërdrejta (p2p). Thirrjet kalojnë përmes serverit tonë, prandaj mund të jenë më të ngadalta. Ato mbeten të enkriptuara.

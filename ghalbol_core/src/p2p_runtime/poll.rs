@@ -69,6 +69,20 @@ pub fn enqueue_delivery_gossip_event(ev: GossipChatEvent) {
     }
 }
 
+fn quote_json(quote: &crate::chat_about::Quote) -> Value {
+    serde_json::json!({ "id": quote.id, "text": quote.text, "outgoing": quote.outgoing })
+}
+
+fn shown_line_json(shown: &crate::chat_about::ShownLine) -> Value {
+    let mut out = shown.line.to_json();
+    out["my_reaction"] = Value::String(shown.my_reaction.clone());
+    out["their_reaction"] = Value::String(shown.their_reaction.clone());
+    if let Some(quote) = &shown.reply_to {
+        out["reply_to"] = quote_json(quote);
+    }
+    out
+}
+
 pub fn p2p_transcript_load_merged(config: &Value) -> Value {
     let ns = config
         .get("app_namespace")
@@ -118,7 +132,8 @@ pub fn p2p_transcript_load_merged(config: &Value) -> Value {
         "ok": true,
         "revision": view.revision,
         "has_more": view.has_more,
-        "lines": view.lines.iter().map(|l| l.to_json()).collect::<Vec<_>>(),
+        "pinned": view.pinned.as_ref().map(quote_json),
+        "lines": view.lines.iter().map(shown_line_json).collect::<Vec<_>>(),
     }))
 }
 

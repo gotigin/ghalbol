@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · අවලංගු කළා
 msg_call_no_answer	{kind} · පිළිතුරක් නැත
 msg_call_declined	{kind} · ප්‍රතික්ෂේප කළා
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	අද
+day_yesterday	ඊයේ
+
+# ——— Options for a message ———
+reply	පිළිතුරු දෙන්න
+copy	පිටපත් කරන්න
+pin	අමුණන්න
+unpin	ඇමිණීම ඉවත් කරන්න
+delete_for_me	මට පමණක් මකන්න
+delete_for_everyone	සැමට මකන්න
+msg_preview_deleted	මෙම පණිවිඩය මකා ඇත
+saved_not_encrypted	සුරැකි පිටපත සංකේතනය කර නැත.
 hide_address	මගේ ලිපිනය සඟවන්න
 hide_address_warning	මෙය සෘජු (p2p) ඇමතුම් අක්‍රිය කරයි. ඇමතුම් අපගේ සේවාදායකය හරහා යන බැවින් මන්දගාමී විය හැක. ඒවා සංකේතනය වී පවතී.

@@ -56,7 +56,7 @@ pub enum KeystoreError {
     #[error("kdf failed")]
     Kdf,
 
-    #[error("decrypt failed (wrong password or corrupted data)")]
+    #[error("Wrong password, or the saved data is damaged.")]
     Decrypt,
 }
 

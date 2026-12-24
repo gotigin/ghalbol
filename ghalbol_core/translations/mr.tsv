@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · रद्द
 msg_call_no_answer	{kind} · उत्तर नाही
 msg_call_declined	{kind} · नाकारला
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	आज
+day_yesterday	काल
+
+# ——— Options for a message ———
+reply	उत्तर द्या
+copy	कॉपी करा
+pin	पिन करा
+unpin	पिन काढा
+delete_for_me	माझ्यासाठी हटवा
+delete_for_everyone	सर्वांसाठी हटवा
+msg_preview_deleted	हा संदेश हटवला गेला
+saved_not_encrypted	जतन केलेली प्रत एन्क्रिप्टेड नाही.
 hide_address	माझा पत्ता लपवा
 hide_address_warning	यामुळे थेट (p2p) कॉल बंद होतात. कॉल आमच्या सर्व्हरमधून जातात, त्यामुळे ते धीमे असू शकतात. ते एन्क्रिप्टेड राहतात.

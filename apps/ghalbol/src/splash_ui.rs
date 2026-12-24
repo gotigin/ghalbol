@@ -562,6 +562,24 @@ script_mod! {
                                             draw_text.color_focus: #C62828
                                         }
                                     }
+                                    // The pinned message; a tap goes to it.
+                                    pinned_button := Quiet{
+                                        visible: false
+                                        width: Fill
+                                        height: Fit
+                                        padding: Inset{left: 20. right: 20. top: 11. bottom: 11.}
+                                        margin: 0
+                                        align: Align{x: 0 y: 0.5}
+                                        label_walk: Walk{width: Fill, height: Fit}
+                                        grab_key_focus: false
+                                        draw_bg.border_radius: 0.0
+                                        draw_bg.color: #F4F7FB
+                                        draw_bg.border_size: 0.0
+                                        draw_text.color: #33475B
+                                        draw_text.max_lines: 1
+                                        draw_text.text_overflow: Ellipsis
+                                        draw_text.text_style.font_size: 13
+                                    }
                                 }
                                 // Flutter `_hubChatRoomPopupMenu` — toggled by ⋮. As tall as its rows,
                                 // but never taller than the room below the bar: then it scrolls.
@@ -627,6 +645,9 @@ script_mod! {
                                             }
                                         }
                                         for i, line in state.lines {
+                                            if line.day != "" {
+                                                DayMark{ chip.name.text: line.day }
+                                            }
                                             // Outgoing (right) / inbound (left). Opposite-side
                                             // gutter (~48) so chips are not full-bleed; ticks +
                                             // caption live inside the bubble meta row (Flutter).
@@ -637,7 +658,16 @@ script_mod! {
                                                     flow: Right
                                                     align: Align{x: 1.0}
                                                     padding: Inset{left: 48. right: 8. top: 0. bottom: 0.}
-                                                    if line.action != ""
+                                                    if line.action == "photo"
+                                                        PhotoBubble{
+                                                            draw_bg.color: #D6E8FF
+                                                            photo.path: line.path
+                                                            meta.caption.text: line.caption
+                                                            meta.tick.text: line.tick
+                                                            if line.read == "1"
+                                                                meta.tick.draw_text.color: #34B7F1
+                                                        }
+                                                    else if line.action != ""
                                                         View{
                                                             width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                             height: Fit
@@ -692,7 +722,10 @@ script_mod! {
                                                     else if line.read == "1"
                                                         TextBubble{
                                                             draw_bg.color: #D6E8FF
-                                                            body.text: line.body
+                                                            main.body.text: line.body
+                                                            main.quote.visible: line.quote != ""
+                                                            main.quote.who.text: line.quote_who
+                                                            main.quote.words.text: line.quote
                                                             meta.caption.text: line.caption
                                                             meta.tick.text: line.tick
                                                             meta.tick.draw_text.color: #34B7F1
@@ -700,7 +733,10 @@ script_mod! {
                                                     else if line.read == "failed"
                                                         TextBubble{
                                                             draw_bg.color: #D6E8FF
-                                                            body.text: line.body
+                                                            main.body.text: line.body
+                                                            main.quote.visible: line.quote != ""
+                                                            main.quote.who.text: line.quote_who
+                                                            main.quote.words.text: line.quote
                                                             meta.caption.text: line.caption
                                                             meta.tick.text: line.tick
                                                             meta.tick.draw_text.color: #D84315
@@ -708,7 +744,10 @@ script_mod! {
                                                     else
                                                         TextBubble{
                                                             draw_bg.color: #D6E8FF
-                                                            body.text: line.body
+                                                            main.body.text: line.body
+                                                            main.quote.visible: line.quote != ""
+                                                            main.quote.who.text: line.quote_who
+                                                            main.quote.words.text: line.quote
                                                             meta.caption.text: line.caption
                                                             meta.tick.text: line.tick
                                                         }
@@ -720,7 +759,14 @@ script_mod! {
                                                     flow: Right
                                                     align: Align{x: 0.0}
                                                     padding: Inset{left: 8. right: 48. top: 0. bottom: 0.}
-                                                    if line.action == "fetch"
+                                                    if line.action == "photo"
+                                                        PhotoBubble{
+                                                            draw_bg.color: #FFFFFF
+                                                            photo.path: line.path
+                                                            meta.caption.text: line.caption
+                                                            meta.tick.visible: false
+                                                        }
+                                                    else if line.action == "fetch"
                                                         View{
                                                             width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                             height: Fit
@@ -862,11 +908,92 @@ script_mod! {
                                                         }
                                                     else
                                                         TextBubble{
-                                                            body.text: line.body
+                                                            main.body.text: line.body
+                                                            main.quote.visible: line.quote != ""
+                                                            main.quote.who.text: line.quote_who
+                                                            main.quote.words.text: line.quote
                                                             meta.caption.text: line.caption
-                                                            meta.tick.text: ""
+                                                            meta.tick.visible: false
                                                         }
                                                 }
+                                            if line.reactions != "" {
+                                                if line.side == "out"
+                                                    ReactionRow{ align: Align{x: 1.0} chip.faces.text: line.reactions }
+                                                else
+                                                    ReactionRow{ chip.faces.text: line.reactions }
+                                            }
+                                        }
+                                    }
+                                }
+                                // Options for one message (hold it, or right-click), in the place
+                                // of the composer so that the message itself stays in sight.
+                                message_menu := SolidView{
+                                    visible: false
+                                    show_bg: true
+                                    draw_bg.color: #FFFFFF
+                                    width: Fill
+                                    height: Fit
+                                    flow: Down
+                                    padding: Inset{left: 8. right: 8. top: 8. bottom: 8.}
+                                    // The message they are for.
+                                    message_words := Label{
+                                        width: Fill
+                                        padding: Inset{left: 20. right: 20. top: 2. bottom: 8.}
+                                        text: ""
+                                        draw_text.color: #5A6B7D
+                                        draw_text.text_style.font_size: 13
+                                        max_lines: 1
+                                        text_overflow: Ellipsis
+                                    }
+                                    // Rendered apart from the panel: a render applies the declared
+                                    // `visible: false` again.
+                                    message_choices := View{
+                                        width: Fill
+                                        height: Fit
+                                        flow: Down
+                                        on_render: ||{
+                                            // An empty `for` would keep the faces drawn before.
+                                            if state.message_faces.len() > 0 { View{
+                                                width: Fill
+                                                height: Fit
+                                                flow: Right
+                                                spacing: 2
+                                                align: Align{x: 0.5 y: 0.5}
+                                                for i, face in state.message_faces {
+                                                    if face.mine == "1"
+                                                        IconBtn{
+                                                            text: face.text
+                                                            draw_text.text_style.font_size: 20
+                                                            draw_bg.color: #BFD9FF
+                                                            on_click: ||{
+                                                                mod.state.option = "react" + face.text
+                                                                mod.state.option_gen = mod.state.option_gen + 1
+                                                            }
+                                                        }
+                                                    else
+                                                        IconBtn{
+                                                            text: face.text
+                                                            draw_text.text_style.font_size: 20
+                                                            on_click: ||{
+                                                                mod.state.option = "react" + face.text
+                                                                mod.state.option_gen = mod.state.option_gen + 1
+                                                            }
+                                                        }
+                                                }
+                                            } }
+                                            for i, row in state.message_options {
+                                                MenuRow{
+                                                    text: row.label
+                                                    padding: Inset{left: 20. right: 20. top: 12. bottom: 12.}
+                                                    grab_key_focus: false
+                                                    if row.risky == "1"
+                                                        draw_text.color: #C62828
+                                                    on_click: ||{
+                                                        mod.state.option = row.action
+                                                        mod.state.option_gen = mod.state.option_gen + 1
+                                                    }
+                                                }
+                                            }
                                         }
                                     }
                                 }
@@ -881,6 +1008,47 @@ script_mod! {
                                     spacing: 4
                                     padding: Inset{left: 4. right: 4. top: 4. bottom: 4.}
                                     older_button := BarChip{ text: "Older messages" visible: false }
+                                    // The message being answered.
+                                    reply_bar := RoundedView{
+                                        visible: false
+                                        width: Fill
+                                        height: Fit
+                                        flow: Right
+                                        spacing: 6
+                                        align: Align{y: 0.5}
+                                        padding: Inset{left: 12. right: 2. top: 4. bottom: 4.}
+                                        draw_bg.border_size: 0.0
+                                        draw_bg.border_radius: 10.0
+                                        draw_bg.color: #FFFFFF
+                                        View{
+                                            width: Fill
+                                            height: Fit
+                                            flow: Down
+                                            spacing: 1
+                                            reply_who := Label{
+                                                width: Fill
+                                                text: ""
+                                                draw_text.color: #0B6FD6
+                                                draw_text.text_style.font_size: 12
+                                                max_lines: 1
+                                                text_overflow: Ellipsis
+                                            }
+                                            reply_words := Label{
+                                                width: Fill
+                                                text: ""
+                                                draw_text.color: #5A6B7D
+                                                draw_text.text_style.font_size: 13
+                                                max_lines: 1
+                                                text_overflow: Ellipsis
+                                            }
+                                        }
+                                        reply_cancel_button := IconBtn{
+                                            width: 40
+                                            height: 40
+                                            text: "\u{f00d}"
+                                            draw_text.text_style.font_size: 14
+                                        }
+                                    }
                                     // Flutter `_voiceRecordingBar`: Discard · red · timer · Send.
                                     // Shown while `host::voice_note_recording()`; hides composer_row.
                                     recording_bar := View{
@@ -1324,6 +1492,41 @@ script_mod! {
                         }
                         sheet_action := StackPrimaryBtn{ text: "Save" }
                         }
+                    }
+                    // One photo of the chat, full screen, without leaving the app.
+                    photo_view := SolidView{
+                        visible: false
+                        show_bg: true
+                        draw_bg.color: #000000
+                        width: Fill
+                        height: Fill
+                        flow: Down
+                        padding: Inset{
+                            top: (mod.widgets.SAFE_INSET_PAD_TOP)
+                            bottom: (mod.widgets.SAFE_INSET_PAD_BOTTOM)
+                            left: (mod.widgets.SAFE_INSET_PAD_LEFT)
+                            right: (mod.widgets.SAFE_INSET_PAD_RIGHT)
+                        }
+                        View{
+                            width: Fill
+                            height: Fit
+                            flow: Right
+                            spacing: 8
+                            padding: 10
+                            align: Align{y: 0.5}
+                            photo_back_button := IconBtn{ text: "\u{f060}" }
+                            photo_note := Label{
+                                width: Fill
+                                text: ""
+                                draw_text.color: #FFFFFF
+                                draw_text.text_style.font_size: 13
+                                max_lines: 2
+                                text_overflow: Ellipsis
+                                flow: Right{wrap: true}
+                            }
+                            photo_save_button := IconBtn{ text: "\u{f019}" }
+                        }
+                        photo_full := ChatPhoto{ full: true width: Fill height: Fill }
                     }
                     // The call. `call_stage` draws the pictures (`call_stage.rs`), on a voice call
                     // the avatar block takes their place; the bars lie over both and slide away.

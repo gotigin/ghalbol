@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · منسوخ
 msg_call_no_answer	{kind} · کوئی جواب نہیں
 msg_call_declined	{kind} · مسترد
 msg_call_duration	{kind} · {time}
+day_today	آج
+day_yesterday	گزشتہ کل
+
+# ——— Options for a message ———
+reply	جواب دیں
+copy	کاپی کریں
+pin	پن کریں
+unpin	پن ہٹائیں
+delete_for_me	میرے لیے حذف کریں
+delete_for_everyone	سب کے لیے حذف کریں
+msg_preview_deleted	یہ پیغام حذف کر دیا گیا
+saved_not_encrypted	محفوظ کی گئی کاپی انکرپٹڈ نہیں ہے۔
 hide_address	میرا پتا چھپائیں
 hide_address_warning	اس سے براہِ راست (p2p) کالیں بند ہو جاتی ہیں۔ کالیں ہمارے سرور سے گزرتی ہیں، اس لیے سست ہو سکتی ہیں۔ وہ انکرپٹڈ رہتی ہیں۔

@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · ተሰርዟል
 msg_call_no_answer	{kind} · መልስ የለም
 msg_call_declined	{kind} · ውድቅ ተደርጓል
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	ዛሬ
+day_yesterday	ትናንት
+
+# ——— Options for a message ———
+reply	መልስ ስጥ
+copy	ቅዳ
+pin	ሰካ
+unpin	ንቀል
+delete_for_me	ለእኔ ሰርዝ
+delete_for_everyone	ለሁሉም ሰርዝ
+msg_preview_deleted	ይህ መልዕክት ተሰርዟል
+saved_not_encrypted	የተቀመጠው ቅጂ አልተመሰጠረም።
 hide_address	አድራሻዬን ደብቅ
 hide_address_warning	ይህ ቀጥታ (p2p) ጥሪዎችን ያጠፋል። ጥሪዎች በአገልጋያችን በኩል ያልፋሉ፣ ስለዚህ ሊዘገዩ ይችላሉ። እንደተመሰጠሩ ይቆያሉ።

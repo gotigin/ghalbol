@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · annulé
 msg_call_no_answer	{kind} · sans réponse
 msg_call_declined	{kind} · refusé
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Aujourd’hui
+day_yesterday	Hier
+
+# ——— Options for a message ———
+reply	Répondre
+copy	Copier
+pin	Épingler
+unpin	Désépingler
+delete_for_me	Supprimer pour moi
+delete_for_everyone	Supprimer pour tous
+msg_preview_deleted	Ce message a été supprimé
+saved_not_encrypted	La copie enregistrée n’est pas chiffrée.
 hide_address	Masquer mon adresse
 hide_address_warning	Cela désactive les appels directs (p2p). Les appels passent par notre serveur et peuvent donc être plus lents. Ils restent chiffrés.

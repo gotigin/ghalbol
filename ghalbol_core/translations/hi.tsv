@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · रद्द
 msg_call_no_answer	{kind} · कोई जवाब नहीं
 msg_call_declined	{kind} · अस्वीकृत
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	आज
+day_yesterday	बीता कल
+
+# ——— Options for a message ———
+reply	जवाब दें
+copy	कॉपी करें
+pin	पिन करें
+unpin	पिन हटाएँ
+delete_for_me	मेरे लिए मिटाएँ
+delete_for_everyone	सबके लिए मिटाएँ
+msg_preview_deleted	यह संदेश मिटा दिया गया
+saved_not_encrypted	सहेजी गई कॉपी एन्क्रिप्टेड नहीं है।
 hide_address	मेरा पता छिपाएँ
 hide_address_warning	इससे सीधी (p2p) कॉल बंद हो जाती हैं। कॉल हमारे सर्वर से होकर जाती हैं, इसलिए धीमी हो सकती हैं। वे एन्क्रिप्टेड रहती हैं।

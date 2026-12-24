@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · preklican
 msg_call_no_answer	{kind} · ni odgovora
 msg_call_declined	{kind} · zavrnjen
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Danes
+day_yesterday	Včeraj
+
+# ——— Options for a message ———
+reply	Odgovori
+copy	Kopiraj
+pin	Pripni
+unpin	Odpni
+delete_for_me	Izbriši zame
+delete_for_everyone	Izbriši za vse
+msg_preview_deleted	To sporočilo je bilo izbrisano
+saved_not_encrypted	Shranjena kopija ni šifrirana.
 hide_address	Skrij moj naslov
 hide_address_warning	To izklopi neposredne (p2p) klice. Klici gredo prek našega strežnika, zato so lahko počasnejši. Ostanejo šifrirani.

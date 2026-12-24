@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · ikkanċellata
 msg_call_no_answer	{kind} · l-ebda risposta
 msg_call_declined	{kind} · irrifjutata
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Illum
+day_yesterday	Ilbieraħ
+
+# ——— Options for a message ———
+reply	Irrispondi
+copy	Ikkopja
+pin	Waħħal
+unpin	Neħħi t-twaħħil
+delete_for_me	Ħassar għalija
+delete_for_everyone	Ħassar għal kulħadd
+msg_preview_deleted	Dan il-messaġġ tħassar
+saved_not_encrypted	Il-kopja salvata mhijiex kriptata.
 hide_address	Aħbi l-indirizz tiegħi
 hide_address_warning	Dan jitfi t-telefonati diretti (p2p). It-telefonati jgħaddu mis-server tagħna, għalhekk jistgħu jkunu aktar bil-mod. Jibqgħu kriptati.

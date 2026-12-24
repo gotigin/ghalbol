@@ -95,6 +95,7 @@ pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
         received_at_ms: if outgoing { None } else { Some(now) },
         read_ack_sent: true,
         played_ack_sent: false,
+        about: None,
         msg_kind: "call_event".into(),
         duration_ms: Some(u32::try_from(talked).unwrap_or(u32::MAX)),
         audio_path: None,

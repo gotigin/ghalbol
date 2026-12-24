@@ -39,6 +39,7 @@ async fn client_reuses_op_nonce_after_quota_rejected_upload() {
             &recipient.identity_wire(),
             &oversized,
             None,
+            None,
         )
         .await;
     assert!(fail.is_err(), "expected quota rejection, got {fail:?}");
@@ -53,6 +54,7 @@ async fn client_reuses_op_nonce_after_quota_rejected_upload() {
             "quota-ok-mid",
             &recipient.identity_wire(),
             "ok",
+            None,
             None,
         )
         .await

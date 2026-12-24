@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · bekor qilindi
 msg_call_no_answer	{kind} · javob yoʻq
 msg_call_declined	{kind} · rad etildi
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Bugun
+day_yesterday	Kecha
+
+# ——— Options for a message ———
+reply	Javob berish
+copy	Nusxalash
+pin	Qadash
+unpin	Qadashni bekor qilish
+delete_for_me	Menda oʻchirish
+delete_for_everyone	Hammada oʻchirish
+msg_preview_deleted	Bu xabar oʻchirildi
+saved_not_encrypted	Saqlangan nusxa shifrlanmagan.
 hide_address	Manzilimni yashirish
 hide_address_warning	Bu to‘g‘ridan-to‘g‘ri (p2p) qo‘ng‘iroqlarni o‘chiradi. Qo‘ng‘iroqlar serverimiz orqali o‘tadi, shuning uchun sekinroq bo‘lishi mumkin. Ular shifrlangan holda qoladi.

@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · cancel·lada
 msg_call_no_answer	{kind} · sense resposta
 msg_call_declined	{kind} · rebutjada
 msg_call_duration	{kind} · {time}
+day_today	Avui
+day_yesterday	Ahir
+
+# ——— Options for a message ———
+reply	Respon
+copy	Copia
+pin	Fixa
+unpin	No fixis
+delete_for_me	Suprimeix per a mi
+delete_for_everyone	Suprimeix per a tothom
+msg_preview_deleted	Aquest missatge s'ha suprimit
+saved_not_encrypted	La còpia desada no està xifrada.
 hide_address	Amaga la meva adreça
 hide_address_warning	Això desactiva les trucades directes (p2p). Les trucades passen pel nostre servidor i poden ser més lentes. Continuen xifrades.

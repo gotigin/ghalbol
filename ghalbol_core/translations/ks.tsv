@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · منسوخ
 msg_call_no_answer	{kind} · کانٛہہ جواب نہٕ
 msg_call_declined	{kind} · نامنظور کرنہٕ آو
 msg_call_duration	{kind} · {time}
+day_today	اَز
+day_yesterday	راتھ
+
+# ——— Options for a message ———
+reply	جواب دِیو
+copy	کاپی کٔرِو
+pin	پِن کٔرِو
+unpin	پِن ہَٹٲوِو
+delete_for_me	میانہِ خٲطرٕ ڈیلیٹ کٔرِو
+delete_for_everyone	سارِنی خٲطرٕ ڈیلیٹ کٔرِو
+msg_preview_deleted	یہِ پیغام آو ڈیلیٹ کرنہٕ
+saved_not_encrypted	محفوظ کٔرمٕژ کاپی چھَنہٕ اِنکرِپٹ۔
 hide_address	میٚون پَتہٕ چھُپٲوِو
 hide_address_warning	یہِ چھُ براہِ راست (p2p) کال بند کران۔ کال چھِ سٲنِس سَروَرَس مَنٛزۍ گژھان، تَوَے ہیٚکن سُست ٲسِتھ۔ تِم چھِ اِنکرپٹڈ روزان۔

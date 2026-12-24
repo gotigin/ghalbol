@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · ବାତିଲ୍
 msg_call_no_answer	{kind} · ଉତ୍ତର ନାହିଁ
 msg_call_declined	{kind} · ପ୍ରତ୍ୟାଖ୍ୟାତ
 msg_call_duration	{kind} · {time}
+day_today	ଆଜି
+day_yesterday	ଗତକାଲି
+
+# ——— Options for a message ———
+reply	ଉତ୍ତର ଦିଅନ୍ତୁ
+copy	କପି କରନ୍ତୁ
+pin	ପିନ୍ କରନ୍ତୁ
+unpin	ପିନ୍ ହଟାନ୍ତୁ
+delete_for_me	ମୋ ପାଇଁ ଡିଲିଟ୍ କରନ୍ତୁ
+delete_for_everyone	ସମସ୍ତଙ୍କ ପାଇଁ ଡିଲିଟ୍ କରନ୍ତୁ
+msg_preview_deleted	ଏହି ମେସେଜ୍ ଡିଲିଟ୍ କରାଯାଇଛି
+saved_not_encrypted	ସେଭ୍ ହୋଇଥିବା କପି ଏନକ୍ରିପ୍ଟ ହୋଇନାହିଁ।
 hide_address	ମୋ ଠିକଣା ଲୁଚାନ୍ତୁ
 hide_address_warning	ଏହା ସିଧାସଳଖ (p2p) କଲ୍ ବନ୍ଦ କରେ। କଲ୍ ଆମ ସର୍ଭର ଦେଇ ଯାଏ, ତେଣୁ ଧୀର ହୋଇପାରେ। ସେଗୁଡ଼ିକ ଏନକ୍ରିପ୍ଟେଡ୍ ରହେ।

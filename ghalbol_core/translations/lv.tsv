@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · atcelts
 msg_call_no_answer	{kind} · bez atbildes
 msg_call_declined	{kind} · noraidīts
 msg_call_duration	{kind} · {time}
+day_today	Šodien
+day_yesterday	Vakar
+
+# ——— Options for a message ———
+reply	Atbildēt
+copy	Kopēt
+pin	Piespraust
+unpin	Atspraust
+delete_for_me	Dzēst man
+delete_for_everyone	Dzēst visiem
+msg_preview_deleted	Šī ziņa tika izdzēsta
+saved_not_encrypted	Saglabātā kopija nav šifrēta.
 hide_address	Slēpt manu adresi
 hide_address_warning	Tas izslēdz tiešos (p2p) zvanus. Zvani iet caur mūsu serveri, tāpēc var būt lēnāki. Tie paliek šifrēti.

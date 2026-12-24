@@ -390,5 +390,19 @@ msg_call_cancelled	{kind} · a kagburu
 msg_call_no_answer	{kind} · enweghị azịza
 msg_call_declined	{kind} · a jụrụ
 msg_call_duration	{kind} · {time}
+
+# ——— Day separators in a chat ———
+day_today	Taa
+day_yesterday	Ụnyaahụ
+
+# ——— Options for a message ———
+reply	Zaghachi
+copy	Detuo
+pin	Tụnye
+unpin	Wepụ ntụnye
+delete_for_me	Hichapụrụ m
+delete_for_everyone	Hichapụrụ onye ọ bụla
+msg_preview_deleted	E hichapụla ozi a
+saved_not_encrypted	Ezoghị akwụkwọ nnomi echekwara na nzuzo.
 hide_address	Zoo adreesị m
 hide_address_warning	Nke a na-agbanyụ oku ozugbo (p2p). Oku na-agafe na sava anyị, ya mere ha nwere ike ịdị nwayọ. Ha na-anọgide na nzuzo ezoro ezo.

@@ -370,5 +370,17 @@ msg_call_cancelled	{kind} · wedi'i chanslo
 msg_call_no_answer	{kind} · dim ateb
 msg_call_declined	{kind} · wedi'i gwrthod
 msg_call_duration	{kind} · {time}
+day_today	Heddiw
+day_yesterday	Ddoe
+
+# ——— Options for a message ———
+reply	Ateb
+copy	Copïo
+pin	Pinio
+unpin	Dadbinio
+delete_for_me	Dileu i mi
+delete_for_everyone	Dileu i bawb
+msg_preview_deleted	Cafodd y neges hon ei dileu
+saved_not_encrypted	Nid yw'r copi a gadwyd wedi'i amgryptio.
 hide_address	Cuddio fy nghyfeiriad
 hide_address_warning	Mae hyn yn diffodd galwadau uniongyrchol (p2p). Mae galwadau'n mynd trwy ein gweinydd, felly gallant fod yn arafach. Maent yn aros wedi'u hamgryptio.
