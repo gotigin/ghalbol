@@ -390,3 +390,6 @@ notify_on	Ghal Bol ಚಾಲನೆಯಲ್ಲಿದೆ — ನೀವು ಸಂ�
 
 # ——— First start ———
 first_start_note	ಆ್ಯಪ್ ಸಿದ್ಧವಾಗುತ್ತಿದೆ. ಇದು ಇನ್‌ಸ್ಟಾಲ್ ಅಥವಾ ಅಪ್‌ಡೇಟ್ ಮಾಡಿದ ನಂತರ ಮಾತ್ರ ಬೇಕಾಗುತ್ತದೆ.
+
+# ——— A newer version of the Linux package ———
+update_ready	ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧವಾಗಿದೆ: {version}

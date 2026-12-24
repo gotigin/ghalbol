@@ -412,3 +412,6 @@ notify_on	Ghal Bol açıqdır — mesaj və zəng ala bilərsiniz
 
 # ——— First start ———
 first_start_note	Tətbiq hazırlanır. Bu, yalnız quraşdırmadan və ya yeniləmədən sonra lazımdır.
+
+# ——— A newer version of the Linux package ———
+update_ready	Yeni versiya hazırdır: {version}

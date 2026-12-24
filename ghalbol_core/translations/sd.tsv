@@ -390,3 +390,6 @@ notify_on	Ghal Bol هلي رهيو آهي — اوهان کي پيغام ۽ ڪا
 
 # ——— First start ———
 first_start_note	ايپ تيار ٿي رهي آهي. اهو صرف انسٽال يا اپڊيٽ کان پوءِ گهربل آهي.
+
+# ——— A newer version of the Linux package ———
+update_ready	نئون ورزن تيار آهي: {version}

@@ -412,3 +412,6 @@ notify_on	Mandeha ny Ghal Bol — afaka mandray hafatra sy antso ianao
 
 # ——— First start ———
 first_start_note	Omanina ny fampiharana. Ilaina izany rehefa avy nametraka na nanavao ihany.
+
+# ——— A newer version of the Linux package ———
+update_ready	Vonona ny kinova vaovao: {version}

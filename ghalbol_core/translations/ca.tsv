@@ -390,3 +390,6 @@ notify_on	Ghal Bol està actiu — pots rebre missatges i trucades
 
 # ——— First start ———
 first_start_note	S'està preparant l'aplicació. Això només cal després d'instal·lar-la o actualitzar-la.
+
+# ——— A newer version of the Linux package ———
+update_ready	Hi ha una versió nova a punt: {version}

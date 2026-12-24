@@ -412,3 +412,6 @@ notify_on	Ghal Bol a kunne take — za ka iya karɓar saƙonni da kira
 
 # ——— First start ———
 first_start_note	Ana shirya manhajar. Ana bukatar wannan ne kawai bayan shigarwa ko sabuntawa.
+
+# ——— A newer version of the Linux package ———
+update_ready	Sabon siga ya shirya: {version}

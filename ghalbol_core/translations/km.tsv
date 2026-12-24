@@ -412,3 +412,6 @@ notify_on	Ghal Bol កំពុងដំណើរការ — អ្នកអ�
 
 # ——— First start ———
 first_start_note	កំពុង​រៀបចំ​កម្មវិធី។ ការ​នេះ​ត្រូវការ​តែ​ក្រោយ​ពេល​ដំឡើង ឬ​ធ្វើ​បច្ចុប្បន្នភាព​ប៉ុណ្ណោះ។
+
+# ——— A newer version of the Linux package ———
+update_ready	កំណែថ្មីរួចរាល់ហើយ៖ {version}

@@ -412,3 +412,6 @@ notify_on	Ghal Bol wà ní títàn — o lè gba àtẹ̀jíṣẹ́ àti ìpè
 
 # ——— First start ———
 first_start_note	A ń pèsè áàpù náà sílẹ̀. Èyí pọn dandan lẹ́yìn fífi sórí ẹ̀rọ tàbí àtúnṣe nìkan.
+
+# ——— A newer version of the Linux package ———
+update_ready	Ẹ̀yà tuntun ti ṣetán: {version}

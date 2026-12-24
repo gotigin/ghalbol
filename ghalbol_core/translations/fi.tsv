@@ -390,3 +390,6 @@ notify_on	Ghal Bol on päällä — voit vastaanottaa viestejä ja puheluita
 
 # ——— First start ———
 first_start_note	Sovellusta valmistellaan. Tämä on tarpeen vain asennuksen tai päivityksen jälkeen.
+
+# ——— A newer version of the Linux package ———
+update_ready	Uusi versio on valmis: {version}

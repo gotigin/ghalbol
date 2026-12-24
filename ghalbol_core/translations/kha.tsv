@@ -412,3 +412,6 @@ notify_on	Ghal Bol ka trei — phi lah ban ioh jingthoh bad khot
 
 # ——— First start ———
 first_start_note	Dang pynkhreh ia ka app. Donkam ia kane tang hadien ba la install lane pynthymmai.
+
+# ——— A newer version of the Linux package ———
+update_ready	Ka version thymmai ka la biang: {version}

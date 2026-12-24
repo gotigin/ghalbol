@@ -412,3 +412,6 @@ notify_on	Ghal Bol on nyí — ho message ká call thop khu
 
 # ——— First start ———
 first_start_note	App ká ready zuk bám. Áre install lyok update zuk-nun-re gót gát.
+
+# ——— A newer version of the Linux package ———
+update_ready	Version ál-bo tyár: {version}

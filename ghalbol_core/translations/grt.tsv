@@ -412,3 +412,6 @@ notify_on	Ghal Bol on ong·enga — na·a katta aro callko man·gen
 
 # ——— First start ———
 first_start_note	App-ko tariaienga. Iako install ba update dakani ja·mano-san nanga.
+
+# ——— A newer version of the Linux package ———
+update_ready	Gital version tariaha: {version}

@@ -390,3 +390,6 @@ notify_on	Tá Ghal Bol ar siúl — is féidir leat teachtaireachtaí agus glaon
 
 # ——— First start ———
 first_start_note	Tá an aip á hullmhú. Ní gá é seo ach tar éis suiteála nó nuashonraithe.
+
+# ——— A newer version of the Linux package ———
+update_ready	Tá leagan nua réidh: {version}

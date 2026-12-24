@@ -390,3 +390,6 @@ notify_on	Ghal Bol įjungta — galite gauti žinutes ir skambučius
 
 # ——— First start ———
 first_start_note	Programa ruošiama. To reikia tik po įdiegimo arba atnaujinimo.
+
+# ——— A newer version of the Linux package ———
+update_ready	Paruošta nauja versija: {version}

@@ -412,3 +412,6 @@ notify_on	Ghal Bol je zapnutý — môžete prijímať správy a hovory
 
 # ——— First start ———
 first_start_note	Aplikácia sa pripravuje. Je to potrebné len po inštalácii alebo aktualizácii.
+
+# ——— A newer version of the Linux package ———
+update_ready	Je pripravená nová verzia: {version}

@@ -412,3 +412,6 @@ notify_on	I-Ghal Bol ivuliwe — ungathola imilayezo nezingcingo
 
 # ——— First start ———
 first_start_note	Uhlelo lokusebenza luyalungiswa. Lokhu kudingeka kuphela ngemva kokufaka noma ukubuyekeza.
+
+# ——— A newer version of the Linux package ———
+update_ready	Inguqulo entsha isilungile: {version}

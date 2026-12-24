@@ -412,3 +412,6 @@ notify_on	Ghal Bol oikóhina — ikatu rehupyty marandu ha ñehenói
 
 # ——— First start ———
 first_start_note	Oñembosako'i hína pe aplicación. Kóva oñeikotevẽ oñemohenda térã oñembopyahu rire añoite.
+
+# ——— A newer version of the Linux package ———
+update_ready	Oĩma versión pyahu: {version}

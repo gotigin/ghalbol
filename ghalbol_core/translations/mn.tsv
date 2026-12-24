@@ -390,3 +390,6 @@ notify_on	Ghal Bol асаалттай — та мессеж, дуудлага х
 
 # ——— First start ———
 first_start_note	Аппыг бэлтгэж байна. Энэ нь зөвхөн суулгасны эсвэл шинэчилсний дараа хэрэгтэй.
+
+# ——— A newer version of the Linux package ———
+update_ready	Шинэ хувилбар бэлэн боллоо: {version}

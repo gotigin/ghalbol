@@ -412,3 +412,6 @@ notify_on	Ghal Bol është i ndezur — mund të marrësh mesazhe dhe thirrje
 
 # ——— First start ———
 first_start_note	Aplikacioni po përgatitet. Kjo nevojitet vetëm pas instalimit ose përditësimit.
+
+# ——— A newer version of the Linux package ———
+update_ready	Një version i ri është gati: {version}

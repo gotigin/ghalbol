@@ -390,3 +390,6 @@ notify_on	Mae Ghal Bol ymlaen — gallwch dderbyn negeseuon a galwadau
 
 # ——— First start ———
 first_start_note	Mae'r ap yn cael ei baratoi. Dim ond ar ôl gosod neu ddiweddaru y mae angen hyn.
+
+# ——— A newer version of the Linux package ———
+update_ready	Mae fersiwn newydd yn barod: {version}

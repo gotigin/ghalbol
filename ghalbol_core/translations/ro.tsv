@@ -390,3 +390,6 @@ notify_on	Ghal Bol este pornit — poți primi mesaje și apeluri
 
 # ——— First start ———
 first_start_note	Aplicația se pregătește. Acest lucru este necesar doar după instalare sau actualizare.
+
+# ——— A newer version of the Linux package ———
+update_ready	O versiune nouă este gata: {version}

@@ -412,3 +412,6 @@ notify_on	Ghal Bol је укључен — можете да примате по
 
 # ——— First start ———
 first_start_note	Апликација се припрема. То је потребно само после инсталирања или ажурирања.
+
+# ——— A newer version of the Linux package ———
+update_ready	Нова верзија је спремна: {version}

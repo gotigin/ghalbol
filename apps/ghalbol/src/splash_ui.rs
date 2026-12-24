@@ -409,6 +409,9 @@ script_mod! {
                                     width: Fill
                                     height: Fit
                                     padding: Inset{left: 16. right: 16. top: 12. bottom: 12.}
+                                    flow: Down
+                                    spacing: 10
+                                    update_button := HubDestBtn{ text: "" visible: false }
                                     search_input := Field{
                                         empty_text: "Search contacts…"
                                         width: Fill

@@ -413,3 +413,6 @@ notify_on	Ghal Bol is on — you can receive messages and calls
 
 # ——— First start ———
 first_start_note	Getting the app ready. This is only needed after installing or updating.
+
+# ——— A newer version of the Linux package ———
+update_ready	A new version is ready: {version}

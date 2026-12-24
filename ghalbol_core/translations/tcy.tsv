@@ -390,3 +390,6 @@ notify_on	Ghal Bol ನಡತೊಂದುಂಡು — ನಿಕ್ಲೆಗ್ �
 
 # ——— First start ———
 first_start_note	ಆ್ಯಪ್ ತಯಾರಾವೊಂದುಂಡು. ಉಂದು ಇನ್‌ಸ್ಟಾಲ್ ಅತ್ತಂಡ ಅಪ್‌ಡೇಟ್ ಮಲ್ತಿ ಬೊಕ್ಕ ಮಾತ್ರ ಬೋಡಾಪುಂಡು.
+
+# ——— A newer version of the Linux package ———
+update_ready	ಪೊಸ ಆವೃತ್ತಿ ತಯಾರ್ ಉಂಡು: {version}

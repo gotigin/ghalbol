@@ -412,3 +412,6 @@ notify_on	Ghal Bol-ը միացված է — կարող եք ստանալ հաղ�
 
 # ——— First start ———
 first_start_note	Հավելվածը պատրաստվում է։ Սա անհրաժեշտ է միայն տեղադրումից կամ թարմացումից հետո։
+
+# ——— A newer version of the Linux package ———
+update_ready	Նոր տարբերակը պատրաստ է՝ {version}

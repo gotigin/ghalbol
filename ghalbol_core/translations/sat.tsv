@@ -412,3 +412,6 @@ notify_on	Ghal Bol ᱪᱟᱹᱞᱩ ᱢᱮᱱᱟᱜᱼᱟ — ᱠᱷᱚᱵᱚᱨ 
 
 # ——— First start ———
 first_start_note	ᱮᱯ ᱥᱟᱯᱲᱟᱣᱜ ᱠᱟᱱᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱤᱱᱥᱴᱚᱞ ᱟᱨ ᱵᱟᱝ ᱟᱯᱰᱮᱴ ᱛᱟᱭᱚᱢ ᱜᱮ ᱞᱟᱹᱠᱛᱤᱜᱼᱟ᱾
+
+# ——— A newer version of the Linux package ———
+update_ready	ᱱᱟᱶᱟ ᱵᱷᱟᱨᱥᱚᱱ ᱥᱟᱯᱲᱟᱣ ᱟᱠᱟᱱᱟ: {version}

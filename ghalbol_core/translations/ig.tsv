@@ -412,3 +412,6 @@ notify_on	Ghal Bol na-arụ ọrụ — ị nwere ike ịnata ozi na oku
 
 # ——— First start ———
 first_start_note	A na-akwadebe ngwa ahụ. A na-achọ nke a naanị mgbe etinyechara ma ọ bụ melitechara ya.
+
+# ——— A newer version of the Linux package ———
+update_ready	Ụdị ọhụrụ adịla njikere: {version}

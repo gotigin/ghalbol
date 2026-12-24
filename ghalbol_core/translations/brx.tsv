@@ -412,3 +412,6 @@ notify_on	Ghal Bol चालु दं — नों खौरां आरो �
 
 # ——— First start ———
 first_start_note	एपखौ थियारि खालामगासिनो दं। बेयो इनस्टल एबा आपडेटनि उनाव ल' नांगौ।
+
+# ——— A newer version of the Linux package ———
+update_ready	गोदान भार्सन थियारि जाबाय: {version}

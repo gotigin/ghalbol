@@ -390,3 +390,6 @@ notify_on	Ghal Bol চালু আছে — আপনি বার্তা �
 
 # ——— First start ———
 first_start_note	অ্যাপটি প্রস্তুত হচ্ছে। এটি শুধু ইনস্টল বা আপডেটের পরে দরকার হয়।
+
+# ——— A newer version of the Linux package ———
+update_ready	নতুন সংস্করণ তৈরি: {version}

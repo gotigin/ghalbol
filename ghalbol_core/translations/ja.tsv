@@ -412,3 +412,6 @@ notify_on	Ghal Bol は動作中です — メッセージと通話を受けら�
 
 # ——— First start ———
 first_start_note	アプリを準備しています。これが必要なのは、インストールまたはアップデートの後だけです。
+
+# ——— A newer version of the Linux package ———
+update_ready	新しいバージョンがあります: {version}

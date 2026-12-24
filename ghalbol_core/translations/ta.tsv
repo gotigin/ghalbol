@@ -412,3 +412,6 @@ notify_on	Ghal Bol இயங்குகிறது — செய்திக�
 
 # ——— First start ———
 first_start_note	செயலி தயாராகிறது. நிறுவிய பிறகோ புதுப்பித்த பிறகோ மட்டுமே இது தேவை.
+
+# ——— A newer version of the Linux package ———
+update_ready	புதிய பதிப்பு தயார்: {version}

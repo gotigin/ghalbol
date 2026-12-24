@@ -412,3 +412,6 @@ notify_on	Ghal Bol қосулы — хабарлама мен қоңырау қ�
 
 # ——— First start ———
 first_start_note	Қолданба дайындалып жатыр. Бұл тек орнатқаннан немесе жаңартқаннан кейін қажет.
+
+# ——— A newer version of the Linux package ———
+update_ready	Жаңа нұсқа дайын: {version}

@@ -390,3 +390,6 @@ notify_on	Ghal Bol күйүк — билдирүү жана чалуу ала а
 
 # ——— First start ———
 first_start_note	Колдонмо даярдалууда. Бул орноткондон же жаңырткандан кийин гана керек.
+
+# ——— A newer version of the Linux package ———
+update_ready	Жаңы версия даяр: {version}

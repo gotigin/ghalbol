@@ -412,3 +412,6 @@ notify_on	Ghal Bol limen — ou ka resevwa mesaj ak apèl
 
 # ——— First start ———
 first_start_note	Aplikasyon an ap prepare. Sa nesesè sèlman apre enstalasyon oswa mizajou.
+
+# ——— A newer version of the Linux package ———
+update_ready	Yon nouvo vèsyon pare: {version}

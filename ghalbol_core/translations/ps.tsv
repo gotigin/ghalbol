@@ -412,3 +412,6 @@ notify_on	Ghal Bol چالان دی — تاسو پیغامونه او زنګون
 
 # ——— First start ———
 first_start_note	اپلیکېشن چمتو کېږي. دا یوازې له نصبولو یا تازه کولو وروسته اړین دی.
+
+# ——— A newer version of the Linux package ———
+update_ready	نوې نسخه چمتو ده: {version}

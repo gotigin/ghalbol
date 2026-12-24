@@ -390,3 +390,6 @@ notify_on	Ghal Bol staat aan — je kunt berichten en oproepen ontvangen
 
 # ——— First start ———
 first_start_note	De app wordt klaargemaakt. Dit is alleen nodig na het installeren of bijwerken.
+
+# ——— A newer version of the Linux package ———
+update_ready	Er is een nieuwe versie klaar: {version}

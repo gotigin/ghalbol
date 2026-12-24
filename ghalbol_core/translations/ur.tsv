@@ -390,3 +390,6 @@ notify_on	Ghal Bol چالو ہے — آپ کو پیغامات اور کالیں 
 
 # ——— First start ———
 first_start_note	ایپ تیار ہو رہی ہے۔ یہ صرف انسٹال یا اپ ڈیٹ کے بعد ضروری ہوتا ہے۔
+
+# ——— A newer version of the Linux package ———
+update_ready	نیا ورژن تیار ہے: {version}

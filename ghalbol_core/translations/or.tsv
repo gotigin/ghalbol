@@ -390,3 +390,6 @@ notify_on	Ghal Bol ଚାଲୁ ଅଛି — ଆପଣ ବାର୍ତ୍ତା
 
 # ——— First start ———
 first_start_note	ଆପ୍ ପ୍ରସ୍ତୁତ ହେଉଛି। ଏହା କେବଳ ଇନଷ୍ଟଲ୍ କିମ୍ବା ଅପଡେଟ୍ ପରେ ଦରକାର ହୁଏ।
+
+# ——— A newer version of the Linux package ———
+update_ready	ନୂଆ ସଂସ୍କରଣ ପ୍ରସ୍ତୁତ: {version}

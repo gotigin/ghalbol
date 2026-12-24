@@ -412,3 +412,6 @@ notify_on	O Ghal Bol está ligado — você pode receber mensagens e chamadas
 
 # ——— First start ———
 first_start_note	Preparando o aplicativo. Isso só é necessário depois de instalar ou atualizar.
+
+# ——— A newer version of the Linux package ———
+update_ready	Uma nova versão está pronta: {version}

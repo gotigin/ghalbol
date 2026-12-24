@@ -412,3 +412,6 @@ notify_on	Ghal Bol đang bật — bạn có thể nhận tin nhắn và cuộc 
 
 # ——— First start ———
 first_start_note	Đang chuẩn bị ứng dụng. Việc này chỉ cần sau khi cài đặt hoặc cập nhật.
+
+# ——— A newer version of the Linux package ———
+update_ready	Đã có phiên bản mới: {version}

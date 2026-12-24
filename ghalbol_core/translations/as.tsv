@@ -390,3 +390,6 @@ notify_on	Ghal Bol চলি আছে — আপুনি বাৰ্তা �
 
 # ——— First start ———
 first_start_note	এপটো সাজু কৰা হৈছে। ইনষ্টল বা আপডেট কৰাৰ পিছতহে ইয়াৰ প্ৰয়োজন হয়।
+
+# ——— A newer version of the Linux package ———
+update_ready	নতুন সংস্কৰণ সাজু: {version}
