@@ -241,6 +241,7 @@ msg_password_changed	गुप्तशब्दः परिवर्तित�
 msg_enter_current_and_new	वर्तमानं गुप्तशब्दं नूतनं गुप्तशब्दं च लिखतु।
 msg_passwords_do_not_match	नूतनः गुप्तशब्दः पुष्टिः च न मिलतः।
 msg_choose_different_password	अन्यं गुप्तशब्दं चिनोतु।
+msg_password_advice	न्यूनातिन्यूनम् 8 अक्षराणि प्रयोजयतु। परस्परम् असम्बद्धानि कतिचन पदानि स्मर्तुं सुकराणि ऊहितुं च दुष्कराणि।
 msg_still_changing_password	गुप्तशब्दः अद्यापि परिवर्त्यते…
 msg_unlock_to_send	सन्देशान् प्रेषयितुम् अनलॉक करोतु।
 msg_unlock_app_to_send	सन्देशान् प्रेषयितुम् अनुप्रयोगम् अनलॉक करोतु।
@@ -366,3 +367,5 @@ msg_call_missed_voice	अप्राप्तं ध्वनि-आह्व�
 msg_call_missed_video	अप्राप्तं चलचित्र-आह्वानम्
 msg_call_cancelled	{kind} · निरस्तम्
 msg_call_duration	{kind} · {time}
+hide_address	मम सङ्केतं गोपयतु
+hide_address_warning	एतेन साक्षात् (p2p) आह्वानानि निष्क्रियाणि भवन्ति। आह्वानानि अस्माकं सर्वर-द्वारा गच्छन्ति, अतः मन्दतराणि भवितुम् अर्हन्ति। तानि गूढीकृतानि एव तिष्ठन्ति।

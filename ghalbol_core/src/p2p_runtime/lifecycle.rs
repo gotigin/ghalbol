@@ -324,7 +324,7 @@ pub fn p2p_start(config: &Value) -> Value {
             .iter()
             .map(|p| p.identity_wire.clone())
             .collect();
-        if let Err(e) = crate::connect::connect_start(&ident.identity_wire(), &contacts) {
+        if let Err(e) = crate::connect::connect_start(&contacts) {
             native_log::warn("connect", format!("connect_start failed: {e}"));
         }
     }

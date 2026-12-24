@@ -259,6 +259,7 @@ msg_password_changed	Heslo změněno. Exportujte novou zálohu. Starší zálohy
 msg_enter_current_and_new	Zadejte současné heslo a nové heslo.
 msg_passwords_do_not_match	Nové heslo a potvrzení se neshodují.
 msg_choose_different_password	Zvolte jiné heslo.
+msg_password_advice	Použijte aspoň 8 znaků. Několik nesouvisejících slov se snadno pamatuje a těžko uhodne.
 msg_still_changing_password	Heslo se stále mění…
 msg_unlock_to_send	Pro odesílání zpráv odemkněte.
 msg_unlock_app_to_send	Pro odesílání zpráv odemkněte aplikaci.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Zmeškaný hlasový hovor
 msg_call_missed_video	Zmeškaný videohovor
 msg_call_cancelled	{kind} · zrušený
 msg_call_duration	{kind} · {time}
+hide_address	Skrýt moji adresu
+hide_address_warning	Tím se vypnou přímé (p2p) hovory. Hovory jdou přes náš server, takže mohou být pomalejší. Zůstávají šifrované.

@@ -259,6 +259,7 @@ msg_password_changed	የይለፍ ቃሉ ተቀይሯል። አዲስ ምትኬ 
 msg_enter_current_and_new	የአሁኑንና አዲስ የይለፍ ቃል ያስገቡ።
 msg_passwords_do_not_match	አዲሱ የይለፍ ቃልና ማረጋገጫው አይዛመዱም።
 msg_choose_different_password	የተለየ የይለፍ ቃል ይምረጡ።
+msg_password_advice	ቢያንስ 8 ቁምፊዎችን ይጠቀሙ። የማይዛመዱ ጥቂት ቃላት ለማስታወስ ቀላል፣ ለመገመት ግን ከባድ ናቸው።
 msg_still_changing_password	አሁንም የይለፍ ቃል በመቀየር ላይ…
 msg_unlock_to_send	መልዕክቶችን ለመላክ ይክፈቱ።
 msg_unlock_app_to_send	መልዕክቶችን ለመላክ መተግበሪያውን ይክፈቱ።
@@ -386,3 +387,5 @@ msg_call_missed_voice	ያመለጠ የድምፅ ጥሪ
 msg_call_missed_video	ያመለጠ የቪዲዮ ጥሪ
 msg_call_cancelled	{kind} · ተሰርዟል
 msg_call_duration	{kind} · {time}
+hide_address	አድራሻዬን ደብቅ
+hide_address_warning	ይህ ቀጥታ (p2p) ጥሪዎችን ያጠፋል። ጥሪዎች በአገልጋያችን በኩል ያልፋሉ፣ ስለዚህ ሊዘገዩ ይችላሉ። እንደተመሰጠሩ ይቆያሉ።

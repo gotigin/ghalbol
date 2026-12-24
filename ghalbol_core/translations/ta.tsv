@@ -259,6 +259,7 @@ msg_password_changed	கடவுச்சொல் மாற்றப்பட�
 msg_enter_current_and_new	தற்போதைய கடவுச்சொல்லையும் புதிய கடவுச்சொல்லையும் உள்ளிடவும்.
 msg_passwords_do_not_match	புதிய கடவுச்சொல்லும் உறுதிப்படுத்தலும் பொருந்தவில்லை.
 msg_choose_different_password	வேறு கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்.
+msg_password_advice	குறைந்தது 8 எழுத்துகளைப் பயன்படுத்தவும். ஒன்றுக்கொன்று தொடர்பில்லாத சில சொற்களை நினைவில் வைப்பது எளிது, ஊகிப்பது கடினம்.
 msg_still_changing_password	இன்னும் கடவுச்சொல்லை மாற்றுகிறது…
 msg_unlock_to_send	செய்திகளை அனுப்பத் திறக்கவும்.
 msg_unlock_app_to_send	செய்திகளை அனுப்ப செயலியைத் திறக்கவும்.
@@ -386,3 +387,5 @@ msg_call_missed_voice	தவறிய குரல் அழைப்பு
 msg_call_missed_video	தவறிய வீடியோ அழைப்பு
 msg_call_cancelled	{kind} · ரத்து செய்யப்பட்டது
 msg_call_duration	{kind} · {time}
+hide_address	என் முகவரியை மறை
+hide_address_warning	இது நேரடி (p2p) அழைப்புகளை அணைக்கும். அழைப்புகள் எங்கள் சேவையகம் வழியாகச் செல்வதால் மெதுவாக இருக்கலாம். அவை குறியாக்கத்துடனே இருக்கும்.

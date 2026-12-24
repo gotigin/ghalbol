@@ -241,6 +241,7 @@ msg_password_changed	पासवर्ड बदल गइल। नया ब�
 msg_enter_current_and_new	अभी के पासवर्ड आ नया पासवर्ड लिखीं।
 msg_passwords_do_not_match	नया पासवर्ड आ पक्का कइल पासवर्ड मेल नइखे खात।
 msg_choose_different_password	कवनो दोसर पासवर्ड चुनीं।
+msg_password_advice	कम से कम 8 अक्षर रखीं। कुछ बेमेल शब्द इयाद राखल आसान बा आ अंदाजा लगावल कठिन।
 msg_still_changing_password	अबहीं पासवर्ड बदल रहल बा…
 msg_unlock_to_send	संदेश भेजे खातिर अनलॉक करीं।
 msg_unlock_app_to_send	संदेश भेजे खातिर ऐप अनलॉक करीं।
@@ -366,3 +367,5 @@ msg_call_missed_voice	छूटल वॉइस कॉल
 msg_call_missed_video	छूटल वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
 msg_call_duration	{kind} · {time}
+hide_address	हमार पता छिपाईं
+hide_address_warning	एह से सीधा (p2p) कॉल बंद हो जाला। कॉल हमनी के सर्वर से होके जाला, एहसे धीमा हो सकेला। ऊ एन्क्रिप्टेड रहेला।

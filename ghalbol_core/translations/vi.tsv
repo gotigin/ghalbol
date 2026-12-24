@@ -259,6 +259,7 @@ msg_password_changed	Đã đổi mật khẩu. Hãy xuất bản sao lưu mới.
 msg_enter_current_and_new	Nhập mật khẩu hiện tại và mật khẩu mới.
 msg_passwords_do_not_match	Mật khẩu mới và mật khẩu xác nhận không khớp.
 msg_choose_different_password	Hãy chọn mật khẩu khác.
+msg_password_advice	Dùng ít nhất 8 ký tự. Vài từ không liên quan đến nhau thì dễ nhớ và khó đoán.
 msg_still_changing_password	Vẫn đang đổi mật khẩu…
 msg_unlock_to_send	Mở khóa để gửi tin nhắn.
 msg_unlock_app_to_send	Mở khóa ứng dụng để gửi tin nhắn.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Cuộc gọi thoại nhỡ
 msg_call_missed_video	Cuộc gọi video nhỡ
 msg_call_cancelled	{kind} · đã hủy
 msg_call_duration	{kind} · {time}
+hide_address	Ẩn địa chỉ của tôi
+hide_address_warning	Tùy chọn này tắt cuộc gọi trực tiếp (p2p). Cuộc gọi đi qua máy chủ của chúng tôi nên có thể chậm hơn. Cuộc gọi vẫn được mã hóa.

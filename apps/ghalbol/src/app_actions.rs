@@ -414,6 +414,21 @@ impl MatchEvent for App {
                 ui.identity_blurb_lbl.set_text(#(msg))
             });
         }
+        if let Some(hide) = self.ui.check_box(cx, ids!(hide_address_switch)).changed(actions) {
+            if let Err(e) = host::set_hide_address(&self.namespace, hide) {
+                let msg = i18n::shown_error(&e);
+                self.push_settings_pane(cx);
+                script_eval!(cx, { mod.state.identity_blurb = #(msg) });
+            }
+        }
+        if let Some(hide) = self.ui.check_box(cx, ids!(contact_hide_address_switch)).changed(actions) {
+            if let Err(e) =
+                host::set_contact_hide_address(&self.namespace, &self.open_peer, hide)
+            {
+                self.sync_contact_hide_address(cx);
+                self.show_chat_error(cx, e);
+            }
+        }
         if self.ui.button(cx, ids!(lock_button)).clicked(actions) {
             self.submit_lock(cx);
         }

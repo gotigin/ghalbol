@@ -259,6 +259,7 @@ msg_password_changed	Jelszó módosítva. Exportáljon új biztonsági mentést.
 msg_enter_current_and_new	Adja meg a jelenlegi és az új jelszót.
 msg_passwords_do_not_match	Az új jelszó és a megerősítés nem egyezik.
 msg_choose_different_password	Válasszon másik jelszót.
+msg_password_advice	Legalább 8 karaktert használjon. Néhány össze nem függő szót könnyű megjegyezni és nehéz kitalálni.
 msg_still_changing_password	A jelszó módosítása még folyamatban…
 msg_unlock_to_send	Az üzenetküldéshez oldja fel a zárolást.
 msg_unlock_app_to_send	Az üzenetküldéshez oldja fel az alkalmazást.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Nem fogadott hanghívás
 msg_call_missed_video	Nem fogadott videohívás
 msg_call_cancelled	{kind} · megszakítva
 msg_call_duration	{kind} · {time}
+hide_address	Címem elrejtése
+hide_address_warning	Ez kikapcsolja a közvetlen (p2p) hívásokat. A hívások a szerverünkön mennek át, ezért lassabbak lehetnek. Titkosítva maradnak.

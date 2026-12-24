@@ -37,7 +37,7 @@ pub fn contact_has_lan_connect_path(identity_wire: &str) -> bool {
     set.iter().any(|w| w.eq_ignore_ascii_case(wire))
 }
 
-pub fn connect_start(identity_wire: &str, contacts: &[String]) -> Result<(), String> {
+pub fn connect_start(contacts: &[String]) -> Result<(), String> {
     let mut slot = holder_mx()
         .lock()
         .map_err(|_| "connect mutex poisoned".to_string())?;
@@ -49,7 +49,6 @@ pub fn connect_start(identity_wire: &str, contacts: &[String]) -> Result<(), Str
     let (cmd_tx, cmd_rx) = std::sync::mpsc::channel::<ConnectOutboundCmd>();
     let stop_t = Arc::clone(&stop);
     let connected_t = Arc::clone(&connected);
-    let ident_wire = identity_wire.to_string();
     let contacts_owned: Vec<String> = contacts.to_vec();
     let join = std::thread::Builder::new()
         .name("ghalbol_connect".into())
@@ -65,7 +64,6 @@ pub fn connect_start(identity_wire: &str, contacts: &[String]) -> Result<(), Str
                 }
             };
             rt.block_on(connect_sidecar(
-                ident_wire,
                 contacts_owned,
                 stop_t,
                 connected_t,
@@ -94,7 +92,6 @@ pub fn connect_stop() {
 }
 
 async fn connect_sidecar(
-    identity_wire: String,
     contacts: Vec<String>,
     stop: Arc<AtomicBool>,
     connected: Arc<Mutex<HashSet<String>>>,
@@ -123,9 +120,6 @@ async fn connect_sidecar(
     };
     for c in &contacts {
         let _ = discovery.register_contact(c);
-    }
-    if let Err(e) = discovery.publish_listener(&identity_wire, local_port) {
-        native_log::warn("connect", format!("mdns publish: {e}"));
     }
     let discovery = Arc::new(Mutex::new(discovery));
     let (mdns_tx, mut mdns_rx) = mpsc::unbounded_channel::<LanDiscoveryEvent>();
@@ -173,9 +167,8 @@ mod connect_start_tests {
     fn connect_start_is_idempotent_under_mutex() {
         connect_stop();
         let peers = vec!["aa".repeat(32)];
-        let id = "id".repeat(32);
-        assert!(connect_start(&id, &peers).is_ok());
-        assert!(connect_start(&id, &peers).is_ok());
+        assert!(connect_start(&peers).is_ok());
+        assert!(connect_start(&peers).is_ok());
         connect_stop();
     }
 }

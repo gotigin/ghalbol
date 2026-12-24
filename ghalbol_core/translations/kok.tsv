@@ -241,6 +241,7 @@ msg_password_changed	पासवर्ड बदल्लो. नवो बॅ�
 msg_enter_current_and_new	सद्याचो पासवर्ड आनी एक नवो पासवर्ड घालात.
 msg_passwords_do_not_match	नवो पासवर्ड आनी खात्रेचो पासवर्ड जुळनात.
 msg_choose_different_password	दुसरो पासवर्ड वेंचात.
+msg_password_advice	उण्यांत उणीं 8 अक्षरां वापरात. एकामेकांक संबंद नाशिल्लीं थोडीं उतरां याद दवरपाक सोंपीं आनी अदमास करपाक कठीण.
 msg_still_changing_password	पासवर्ड अजून बदलता…
 msg_unlock_to_send	संदेश धाडपाक अनलॉक करात.
 msg_unlock_app_to_send	संदेश धाडपाक ॲप अनलॉक करात.
@@ -366,3 +367,5 @@ msg_call_missed_voice	चुकिल्लो व्हॉयस कॉल
 msg_call_missed_video	चुकिल्लो व्हिडिओ कॉल
 msg_call_cancelled	{kind} · रद्द
 msg_call_duration	{kind} · {time}
+hide_address	म्हजो पत्तो लिपय
+hide_address_warning	हाका लागून थेट (p2p) कॉल बंद जातात. कॉल आमच्या सर्वरांतल्यान वतात, देखून ते मंद आसूं येतात. ते एन्क्रिप्टेड उरतात.

@@ -241,6 +241,7 @@ msg_password_changed	পাসওয়ার্ড সলাইখা। কৗ
 msg_enter_current_and_new	তাবুকনি পাসওয়ার্ড তেই কৗতাল পাসওয়ার্ড কাইসা সৗইদি।
 msg_passwords_do_not_match	কৗতাল পাসওয়ার্ড তেই নিশ্চিত খালাইমানি পাসওয়ার্ড সামান তংয়া।
 msg_choose_different_password	কৗবাং পাসওয়ার্ড কাইসা চংদি।
+msg_password_advice	কিসা উই 8 হরফ তংনাই। বাকসা মিল কৗরৗই কিসা কক উয়ানসুকনা খিলি, বাই রৗমনা কাহাম কৗরাক।
 msg_still_changing_password	তাবুকসা পাসওয়ার্ড সলাইগৗ তং…
 msg_unlock_to_send	খবর থাংনা বাগই লচক খুলকদি।
 msg_unlock_app_to_send	খবর থাংনা বাগই অ্যাপ লচক খুলকদি।
@@ -366,3 +367,5 @@ msg_call_missed_voice	ধরয়াজাক ভয়েস কল
 msg_call_missed_video	ধরয়াজাক ভিডিও কল
 msg_call_cancelled	{kind} · বাতিল
 msg_call_duration	{kind} · {time}
+hide_address	আনি ঠিকানা হুইদি
+hide_address_warning	অব সরাসরি (p2p) কল বন্ধ খালাইয়ো। কলরগ চিনি সার্ভার বাই থাংগো, আবনি বাগই কচাং অংমানো। বরগ এনক্রিপ্টেড ন তংগো।

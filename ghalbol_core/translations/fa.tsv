@@ -259,6 +259,7 @@ msg_password_changed	گذرواژه تغییر کرد. یک پشتیبان تا�
 msg_enter_current_and_new	گذرواژه فعلی و یک گذرواژه تازه وارد کنید.
 msg_passwords_do_not_match	گذرواژه جدید و تکرار آن یکسان نیستند.
 msg_choose_different_password	گذرواژه دیگری انتخاب کنید.
+msg_password_advice	دست‌کم 8 نویسه به کار ببرید. چند واژهٔ بی‌ربط را آسان می‌توان به خاطر سپرد و سخت می‌توان حدس زد.
 msg_still_changing_password	هنوز در حال تغییر گذرواژه…
 msg_unlock_to_send	برای ارسال پیام قفل را باز کنید.
 msg_unlock_app_to_send	برای ارسال پیام قفل برنامه را باز کنید.
@@ -386,3 +387,5 @@ msg_call_missed_voice	تماس صوتی بی‌پاسخ
 msg_call_missed_video	تماس تصویری بی‌پاسخ
 msg_call_cancelled	{kind} · لغو شد
 msg_call_duration	{kind} · {time}
+hide_address	پنهان کردن نشانی من
+hide_address_warning	این کار تماس‌های مستقیم (p2p) را خاموش می‌کند. تماس‌ها از سرور ما می‌گذرند و شاید کندتر باشند. همچنان رمزگذاری‌شده می‌مانند.

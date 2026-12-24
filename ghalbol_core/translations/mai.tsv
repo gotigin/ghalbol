@@ -259,6 +259,7 @@ msg_password_changed	पासवर्ड बदलि गेल। नव ब�
 msg_enter_current_and_new	वर्तमान पासवर्ड आ नव पासवर्ड लिखू।
 msg_passwords_do_not_match	नव पासवर्ड आ पुष्टि मेल नहि खाइत अछि।
 msg_choose_different_password	दोसर पासवर्ड चुनू।
+msg_password_advice	कम सँ कम 8 अक्षर राखू। किछु असंबद्ध शब्द मोन राखब आसान आ अनुमान लगायब कठिन होइत अछि।
 msg_still_changing_password	एखनो पासवर्ड बदलल जा रहल अछि…
 msg_unlock_to_send	संदेश पठेबाक लेल खोलू।
 msg_unlock_app_to_send	संदेश पठेबाक लेल ऐप खोलू।
@@ -386,3 +387,5 @@ msg_call_missed_voice	छूटल वॉइस कॉल
 msg_call_missed_video	छूटल वीडियो कॉल
 msg_call_cancelled	{kind} · रद्द
 msg_call_duration	{kind} · {time}
+hide_address	हमर पता नुकाउ
+hide_address_warning	एहिसँ सोझ (p2p) कॉल बन्न भऽ जाइत अछि। कॉल हमर सर्वर भऽ कऽ जाइत अछि, तेँ धीमा भऽ सकैत अछि। ओ एन्क्रिप्टेड रहैत अछि।

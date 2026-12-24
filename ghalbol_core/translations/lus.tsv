@@ -259,6 +259,7 @@ msg_password_changed	Password thlak a ni. Backup thar chhuah rawh. Backup hlui c
 msg_enter_current_and_new	Password tuna leh password thar ziak rawh.
 msg_passwords_do_not_match	Password thar leh nemnghetna a inmil lo.
 msg_choose_different_password	Password dang thlang rawh.
+msg_password_advice	A tlem berah hawrawp 8 hmang rawh. Thu inlaichin lo tlemte hi hriatreng a awlsam a, chhut chhuah a har.
 msg_still_changing_password	Password thlak mek zel…
 msg_unlock_to_send	Thuchah thawn turin hawng rawh.
 msg_unlock_app_to_send	Thuchah thawn turin app hawng rawh.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Aw call chhan loh
 msg_call_missed_video	Video call chhan loh
 msg_call_cancelled	{kind} · tihtawp
 msg_call_duration	{kind} · {time}
+hide_address	Ka address thup rawh
+hide_address_warning	Hei hian call direct (p2p) a titawp. Call te chu kan server atangin a kal a, chuvangin a muang deuh thei. Encrypt-in an awm reng.

@@ -259,6 +259,7 @@ msg_password_changed	Il-password inbidlet. Esporta backup ġdid. Il-backups qodm
 msg_enter_current_and_new	Daħħal il-password attwali u password ġdida.
 msg_passwords_do_not_match	Il-password il-ġdida u l-konferma ma jaqblux.
 msg_choose_different_password	Agħżel password differenti.
+msg_password_advice	Uża mill-inqas 8 karattri. Ftit kliem li m’għandux x’jaqsam ma’ xulxin faċli tiftakru u diffiċli taqtgħu.
 msg_still_changing_password	Għadha qed tinbidel il-password…
 msg_unlock_to_send	Iftaħ biex tibgħat messaġġi.
 msg_unlock_app_to_send	Iftaħ l-app biex tibgħat messaġġi.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Sejħa bil-vuċi mitlufa
 msg_call_missed_video	Sejħa bil-vidjo mitlufa
 msg_call_cancelled	{kind} · ikkanċellata
 msg_call_duration	{kind} · {time}
+hide_address	Aħbi l-indirizz tiegħi
+hide_address_warning	Dan jitfi t-telefonati diretti (p2p). It-telefonati jgħaddu mis-server tagħna, għalhekk jistgħu jkunu aktar bil-mod. Jibqgħu kriptati.

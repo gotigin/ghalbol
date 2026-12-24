@@ -259,6 +259,7 @@ msg_password_changed	Pakasqa simi tikrasqa. Musuq waqaychasqata hurquy. Ñawpaq 
 msg_enter_current_and_new	Kunan pakasqa simita musuq pakasqa simitawan qillqay.
 msg_passwords_do_not_match	Musuq pakasqa simi takyachiywan manam kaqllachu.
 msg_choose_different_password	Huk pakasqa simita akllay.
+msg_password_advice	Aswan pisi 8 sananpakunata llamk’achiy. Mana tupanakuq iskay kinsa simikunaqa yuyarinapaq facilmi, watunapaqtaq sasa.
 msg_still_changing_password	Pakasqa simita tikrachkanraq…
 msg_unlock_to_send	Willakuykunata apachinaykipaq kichay.
 msg_unlock_app_to_send	Willakuykunata apachinaykipaq appta kichay.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Chinkachisqa kunka waqyay
 msg_call_missed_video	Chinkachisqa video waqyay
 msg_call_cancelled	{kind} · saqisqa
 msg_call_duration	{kind} · {time}
+hide_address	Direccionniyta pakay
+hide_address_warning	Kayqa chiqan (p2p) waqyaykunata wañuchin. Waqyaykunaqa servidorniykuta pasan, chayrayku aswan allilla kanman. Pakasqa kachkanku.

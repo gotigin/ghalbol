@@ -19,19 +19,28 @@ pub struct ConnectNoiseSession {
     transport: TransportState,
 }
 
+/// Who answered, from the proof in its handshake message.
+pub struct RemotePeer {
+    pub identity_wire: String,
+    /// Key for the inner layer of calls; `None` from an app that does not send one. Nobody on the
+    /// way can take it out: it is in the encrypted handshake payload of the proven identity.
+    pub transport_pk: Option<[u8; 32]>,
+}
+
 impl ConnectNoiseSession {
     /// Initiator: outbound TCP already connected.
     pub async fn initiator<R, W>(
         ident: &crate::DecryptedIdentity,
-        static_key: &StaticSecret,
+        transport_pk: &[u8; 32],
         mut read: R,
         mut write: W,
-    ) -> Result<(Self, String, R, W), String>
+    ) -> Result<(Self, RemotePeer, R, W), String>
     where
         R: AsyncRead + Unpin,
         W: AsyncWrite + Unpin,
     {
-        let mut hs = build_handshake(static_key, true)?;
+        let static_key = StaticSecret::random_from_rng(rand_core::OsRng);
+        let mut hs = build_handshake(&static_key, true)?;
         let mut msg_buf = vec![0u8; MAX_NOISE_MSG];
         let n1 = hs
             .write_message(&[], &mut msg_buf)
@@ -52,9 +61,9 @@ impl ConnectNoiseSession {
             .get_remote_static()
             .ok_or("missing remote static after msg2")?
             .to_vec();
-        let peer_wire = verify_remote_proof(&payload2, &hash_before_msg2, &remote_static)?;
+        let peer = verify_remote_proof(&payload2, &hash_before_msg2, &remote_static)?;
 
-        let proof = build_identity_proof(ident, &hs)?;
+        let proof = build_identity_proof(ident, &hs, &static_key, transport_pk)?;
         let n3 = hs
             .write_message(proof.as_bytes(), &mut msg_buf)
             .map_err(|e| e.to_string())?;
@@ -63,25 +72,26 @@ impl ConnectNoiseSession {
             .map_err(|e| e.to_string())?;
 
         let transport = hs.into_transport_mode().map_err(|e| e.to_string())?;
-        Ok((Self { transport }, peer_wire, read, write))
+        Ok((Self { transport }, peer, read, write))
     }
 
     /// Responder: accepted inbound TCP.
     pub async fn responder<R, W>(
         ident: &crate::DecryptedIdentity,
-        static_key: &StaticSecret,
+        transport_pk: &[u8; 32],
         mut read: R,
         mut write: W,
-    ) -> Result<(Self, String, R, W), String>
+    ) -> Result<(Self, RemotePeer, R, W), String>
     where
         R: AsyncRead + Unpin,
         W: AsyncWrite + Unpin,
     {
-        let mut hs = build_handshake(static_key, false)?;
+        let static_key = StaticSecret::random_from_rng(rand_core::OsRng);
+        let mut hs = build_handshake(&static_key, false)?;
         let msg1 = read_message(&mut read).await?;
         hs.read_message(&msg1, &mut []).map_err(|e| e.to_string())?;
 
-        let proof = build_identity_proof(ident, &hs)?;
+        let proof = build_identity_proof(ident, &hs, &static_key, transport_pk)?;
         let mut msg_buf = vec![0u8; MAX_NOISE_MSG];
         let n2 = hs
             .write_message(proof.as_bytes(), &mut msg_buf)
@@ -101,10 +111,10 @@ impl ConnectNoiseSession {
             .get_remote_static()
             .ok_or("missing remote static after msg3")?
             .to_vec();
-        let peer_wire = verify_remote_proof(&payload3, &hash_before_msg3, &remote_static)?;
+        let peer = verify_remote_proof(&payload3, &hash_before_msg3, &remote_static)?;
 
         let transport = hs.into_transport_mode().map_err(|e| e.to_string())?;
-        Ok((Self { transport }, peer_wire, read, write))
+        Ok((Self { transport }, peer, read, write))
     }
 
     /// Encrypt one Noise transport message (no IO) — safe under a short mutex hold.
@@ -154,27 +164,15 @@ fn build_handshake(static_key: &StaticSecret, initiator: bool) -> Result<Handsha
     }
 }
 
-fn transport_static_secret(ident: &crate::DecryptedIdentity) -> StaticSecret {
-    use sha2::{Digest, Sha256};
-    let mut h = Sha256::new();
-    h.update(b"ghalbol_connect_v1/transport_sk");
-    h.update(ident.identity_wire().as_bytes());
-    let digest: [u8; 32] = h.finalize().into();
-    StaticSecret::from(digest)
-}
-
-pub fn transport_static_secret_for_identity(ident: &crate::DecryptedIdentity) -> StaticSecret {
-    transport_static_secret(ident)
-}
-
 fn build_identity_proof(
     ident: &crate::DecryptedIdentity,
     hs: &HandshakeState,
+    static_key: &StaticSecret,
+    transport_pk: &[u8; 32],
 ) -> Result<String, String> {
     let wire = ident.identity_wire();
     let hash = hs.get_handshake_hash();
-    let sk = transport_static_secret(ident);
-    let static_pub = PublicKey::from(&sk);
+    let static_pub = PublicKey::from(static_key);
     let mut sign_bytes = Vec::new();
     sign_bytes.extend_from_slice(PROOF_DOMAIN);
     sign_bytes.extend_from_slice(hash);
@@ -183,6 +181,7 @@ fn build_identity_proof(
     Ok(serde_json::json!({
         "identity_wire": wire,
         "sig_hex": hex::encode(sig),
+        "transport_x25519_hex": hex::encode(transport_pk),
     })
     .to_string())
 }
@@ -191,7 +190,7 @@ fn verify_remote_proof(
     payload: &[u8],
     handshake_hash_before_msg: &[u8],
     remote_static_pub: &[u8],
-) -> Result<String, String> {
+) -> Result<RemotePeer, String> {
     if payload.len() > MAX_PROOF_PAYLOAD {
         return Err("proof payload too large".into());
     }
@@ -219,7 +218,16 @@ fn verify_remote_proof(
     sign_bytes.extend_from_slice(handshake_hash_before_msg);
     sign_bytes.extend_from_slice(remote_static_pub);
     crate::identity_sign::verify_identity_signature(wire, &sign_bytes, &sig)?;
-    Ok(wire.to_string())
+    let transport_pk = match v.get("transport_x25519_hex") {
+        Some(x) => Some(crate::transport_kem_v1::parse_transport_pubkey_hex(
+            x.as_str().ok_or("proof transport_x25519_hex invalid")?,
+        )?),
+        None => None,
+    };
+    Ok(RemotePeer {
+        identity_wire: wire.to_string(),
+        transport_pk,
+    })
 }
 
 pub(crate) async fn write_sealed_frame<W: AsyncWrite + Unpin>(
@@ -276,31 +284,31 @@ mod tests {
         let b = test_identity("pw-b");
         let wire_a = a.identity_wire();
         let wire_b = b.identity_wire();
-        let sk_a = transport_static_secret_for_identity(&a);
-        let sk_b = transport_static_secret_for_identity(&b);
 
         let (client, server) = tokio::io::duplex(64 * 1024);
         let (c_read, c_write) = tokio::io::split(client);
         let (s_read, s_write) = tokio::io::split(server);
 
         let init = tokio::spawn(async move {
-            ConnectNoiseSession::initiator(&a, &sk_a, c_read, c_write).await
+            ConnectNoiseSession::initiator(&a, &[1u8; 32], c_read, c_write).await
         });
         let resp = tokio::spawn(async move {
-            ConnectNoiseSession::responder(&b, &sk_b, s_read, s_write).await
+            ConnectNoiseSession::responder(&b, &[2u8; 32], s_read, s_write).await
         });
 
         let (init_r, resp_r) = tokio::join!(init, resp);
         let (_sess_a, peer_b, _, _) = init_r.unwrap().expect("initiator");
         let (_sess_b, peer_a, _, _) = resp_r.unwrap().expect("responder");
-        assert_eq!(peer_b, wire_b);
-        assert_eq!(peer_a, wire_a);
+        assert_eq!(peer_b.identity_wire, wire_b);
+        assert_eq!(peer_a.identity_wire, wire_a);
+        assert_eq!(peer_b.transport_pk, Some([2u8; 32]));
+        assert_eq!(peer_a.transport_pk, Some([1u8; 32]));
     }
 
     #[test]
     fn verify_remote_proof_rejects_oversized_payload() {
         let big = vec![b' '; MAX_PROOF_PAYLOAD + 1];
-        let err = verify_remote_proof(&big, &[0u8; 32], &[0u8; 32]).unwrap_err();
+        let err = verify_remote_proof(&big, &[0u8; 32], &[0u8; 32]).err().unwrap();
         assert!(err.contains("too large"), "{err}");
     }
 
@@ -315,7 +323,8 @@ mod tests {
             &[0u8; 32],
             &[0u8; 32],
         )
-        .unwrap_err();
+        .err()
+        .unwrap();
         assert!(err.contains("identity_wire"), "{err}");
     }
 
@@ -330,7 +339,8 @@ mod tests {
             &[0u8; 32],
             &[0u8; 32],
         )
-        .unwrap_err();
+        .err()
+        .unwrap();
         assert!(err.contains("sig_hex"), "{err}");
     }
 
@@ -352,16 +362,14 @@ mod tests {
     async fn seal_rejects_plaintext_larger_than_max_noise_msg() {
         let a = test_identity("pw-seal-a");
         let b = test_identity("pw-seal-b");
-        let sk_a = transport_static_secret_for_identity(&a);
-        let sk_b = transport_static_secret_for_identity(&b);
         let (client, server) = tokio::io::duplex(64 * 1024);
         let (c_read, c_write) = tokio::io::split(client);
         let (s_read, s_write) = tokio::io::split(server);
         let init = tokio::spawn(async move {
-            ConnectNoiseSession::initiator(&a, &sk_a, c_read, c_write).await
+            ConnectNoiseSession::initiator(&a, &[1u8; 32], c_read, c_write).await
         });
         let resp = tokio::spawn(async move {
-            ConnectNoiseSession::responder(&b, &sk_b, s_read, s_write).await
+            ConnectNoiseSession::responder(&b, &[2u8; 32], s_read, s_write).await
         });
         let (mut sess, _, _, _) = tokio::join!(init, resp).0.unwrap().expect("initiator");
         let big = vec![0u8; MAX_NOISE_MSG + 1];

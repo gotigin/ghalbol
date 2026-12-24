@@ -259,6 +259,7 @@ msg_password_changed	Лозинка је промењена. Извезите н
 msg_enter_current_and_new	Унесите тренутну и нову лозинку.
 msg_passwords_do_not_match	Нова лозинка и потврда се не подударају.
 msg_choose_different_password	Изаберите другу лозинку.
+msg_password_advice	Користите најмање 8 знакова. Неколико неповезаних речи лако се памти, а тешко погађа.
 msg_still_changing_password	Лозинка се још мења…
 msg_unlock_to_send	Откључајте за слање порука.
 msg_unlock_app_to_send	Откључајте апликацију за слање порука.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Пропуштени гласовни позив
 msg_call_missed_video	Пропуштени видео-позив
 msg_call_cancelled	{kind} · отказан
 msg_call_duration	{kind} · {time}
+hide_address	Сакриј моју адресу
+hide_address_warning	Ово искључује директне (p2p) позиве. Позиви иду преко нашег сервера, па могу бити спорији. Остају шифровани.

@@ -25,7 +25,8 @@ pub fn build_reqwest_blocking_client(
         b = b.resolve(host, addr);
     }
     if let HttpDial::Socks(socks) = dial {
-        let proxy_url = format!("socks5://{socks}");
+        // `socks5h`: Tor looks the name up, so the local network does not see the question.
+        let proxy_url = format!("socks5h://{socks}");
         let proxy = reqwest::Proxy::all(&proxy_url).map_err(|e| e.to_string())?;
         b = b.proxy(proxy);
     }

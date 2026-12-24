@@ -76,7 +76,7 @@ fn earlier_data_is_encrypted_on_unlock_and_stays_readable() {
     }
     let contacts = json!({ NS: [{
         "public_key_hex": PEER, "display_alias": "Amina", "is_known": true,
-        "last_message_preview": "see you at noon", "unread_count": 1,
+        "last_message_preview": "see you at noon", "unread_count": 1, "hide_address": true,
     }]});
     let chats = json!({ NS: { PEER: [
         { "local_id": "m1", "message_id": "m1", "text": "see you at noon", "outgoing": false,
@@ -87,7 +87,7 @@ fn earlier_data_is_encrypted_on_unlock_and_stays_readable() {
     ]}});
     let prefs = json!({
         "format_version": 1, "availability_status": "At the shop",
-        "local_display_name": "Bilal", "ui_locale": "en",
+        "local_display_name": "Bilal", "ui_locale": "en", "hide_address": true,
     });
     fs::write(store.join("contacts_v1.json"), contacts.to_string()).unwrap();
     fs::write(store.join("chat_transcript_v1.json"), chats.to_string()).unwrap();
@@ -103,8 +103,13 @@ fn earlier_data_is_encrypted_on_unlock_and_stays_readable() {
     }
     assert_eq!(leaks(home.path()), Vec::<String>::new());
 
+    let check_hidden = |everyone: bool, contact: bool| {
+        assert_eq!(host::hide_address(NS), everyone);
+        assert_eq!(host::list_roster(NS).unwrap()[0].hide_address, contact);
+    };
     let check = || {
         assert_eq!(host::list_roster(NS).unwrap().len(), 1);
+        check_hidden(true, true);
         assert_eq!(first_message(), "see you at noon");
         assert_eq!(host::local_display_name(NS), "Bilal");
         assert_eq!(host::ui_locale(NS).as_deref(), Some("en"));
@@ -123,6 +128,8 @@ fn earlier_data_is_encrypted_on_unlock_and_stays_readable() {
     assert!(host::load_transcript(NS, PEER, 50).is_err());
     assert!(host::save_attachment(photo.to_str().unwrap()).is_err());
     assert_eq!(host::local_display_name(NS), "");
+    assert!(host::hide_address(NS));
+    assert!(host::set_hide_address(NS, false).is_err());
     host::set_ui_locale(NS, "en").unwrap();
     assert!(host::unlock(NS, "wrong password").is_err());
     assert!(host::list_roster(NS).is_err());
@@ -179,5 +186,14 @@ fn earlier_data_is_encrypted_on_unlock_and_stays_readable() {
     check();
     host::save_attachment(photo.to_str().unwrap()).unwrap();
     assert_eq!(fs::read(&saved).unwrap(), b"picture-bytes");
+
+    // "Hide my address" switched off stays off too, for everyone and for the contact separately.
+    host::set_hide_address(NS, false).unwrap();
+    check_hidden(false, true);
+    host::set_contact_hide_address(NS, PEER, false).unwrap();
+    host::lock();
+    host::set_ui_locale(NS, "hi").unwrap();
+    host::unlock(NS, "new device").unwrap();
+    check_hidden(false, false);
     host::lock();
 }

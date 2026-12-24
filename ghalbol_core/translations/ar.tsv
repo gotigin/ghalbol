@@ -259,6 +259,7 @@ msg_password_changed	تم تغيير كلمة المرور. صدّر نسخة ا
 msg_enter_current_and_new	أدخل كلمة المرور الحالية وكلمة مرور جديدة.
 msg_passwords_do_not_match	كلمة المرور الجديدة وتأكيدها غير متطابقين.
 msg_choose_different_password	اختر كلمة مرور مختلفة.
+msg_password_advice	استخدم 8 أحرف على الأقل. بضع كلمات لا رابط بينها يسهل تذكرها ويصعب تخمينها.
 msg_still_changing_password	ما زال تغيير كلمة المرور جاريًا…
 msg_unlock_to_send	افتح القفل لإرسال الرسائل.
 msg_unlock_app_to_send	افتح قفل التطبيق لإرسال الرسائل.
@@ -386,3 +387,5 @@ msg_call_missed_voice	مكالمة صوتية فائتة
 msg_call_missed_video	مكالمة فيديو فائتة
 msg_call_cancelled	{kind} · أُلغيت
 msg_call_duration	{kind} · {time}
+hide_address	إخفاء عنواني
+hide_address_warning	يوقف هذا المكالمات المباشرة (p2p). تمر المكالمات عبر خادمنا، لذلك قد تكون أبطأ. وتبقى مشفّرة.

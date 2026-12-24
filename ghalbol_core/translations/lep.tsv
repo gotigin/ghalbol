@@ -259,6 +259,7 @@ msg_password_changed	Password phyó-á. Backup thóm thón. Backup nyim-rem pass
 msg_enter_current_and_new	Áre-sá password ká password thóm brí.
 msg_passwords_do_not_match	Password thóm ká kasu brí-sá password kát mányó.
 msg_choose_different_password	Password nyím select zuk.
+msg_password_advice	8 áming len nyung-ma zuk. Ring kát nyet ma-thóm-bo re sák-chíng ká jóng, tyak ká krám.
 msg_still_changing_password	Password phyó ka-nyí…
 msg_unlock_to_send	Message lyo-ná unlock zuk.
 msg_unlock_app_to_send	Message lyo-ná app unlock zuk.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Thop mányó-sá aw call
 msg_call_missed_video	Thop mányó-sá video sá call
 msg_call_cancelled	{kind} · chót-á
 msg_call_duration	{kind} · {time}
+hide_address	Ká-sá address mát
+hide_address_warning	Áre direct (p2p) call-rem dyep. Call-rem ká-yú-sá server lam nóng, áre-ren nyóm khu. Ho-rem encrypt mát-tet nyí.

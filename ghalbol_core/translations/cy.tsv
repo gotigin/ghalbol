@@ -241,6 +241,7 @@ msg_password_changed	Cyfrinair wedi'i newid. Allforiwch gopi wrth gefn newydd. M
 msg_enter_current_and_new	Rhowch y cyfrinair presennol a chyfrinair newydd.
 msg_passwords_do_not_match	Dydy'r cyfrinair newydd a'r cadarnhad ddim yn cyfateb.
 msg_choose_different_password	Dewiswch gyfrinair gwahanol.
+msg_password_advice	Defnyddiwch o leiaf 8 nod. Mae ambell air digyswllt yn hawdd ei gofio ac yn anodd ei ddyfalu.
 msg_still_changing_password	Yn dal i newid y cyfrinair…
 msg_unlock_to_send	Datglowch i anfon negeseuon.
 msg_unlock_app_to_send	Datglowch yr ap i anfon negeseuon.
@@ -366,3 +367,5 @@ msg_call_missed_voice	Galwad llais a gollwyd
 msg_call_missed_video	Galwad fideo a gollwyd
 msg_call_cancelled	{kind} · wedi'i chanslo
 msg_call_duration	{kind} · {time}
+hide_address	Cuddio fy nghyfeiriad
+hide_address_warning	Mae hyn yn diffodd galwadau uniongyrchol (p2p). Mae galwadau'n mynd trwy ein gweinydd, felly gallant fod yn arafach. Maent yn aros wedi'u hamgryptio.

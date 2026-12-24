@@ -241,6 +241,7 @@ msg_password_changed	Password cambiata. Esporta un nuovo backup. I backup preced
 msg_enter_current_and_new	Inserisci la password attuale e una nuova password.
 msg_passwords_do_not_match	La nuova password e la conferma non coincidono.
 msg_choose_different_password	Scegli una password diversa.
+msg_password_advice	Usa almeno 8 caratteri. Alcune parole senza legame tra loro sono facili da ricordare e difficili da indovinare.
 msg_still_changing_password	Cambio password ancora in corso…
 msg_unlock_to_send	Sblocca per inviare messaggi.
 msg_unlock_app_to_send	Sblocca l'app per inviare messaggi.
@@ -366,3 +367,5 @@ msg_call_missed_voice	Chiamata vocale persa
 msg_call_missed_video	Videochiamata persa
 msg_call_cancelled	{kind} · annullata
 msg_call_duration	{kind} · {time}
+hide_address	Nascondi il mio indirizzo
+hide_address_warning	Questo disattiva le chiamate dirette (p2p). Le chiamate passano dal nostro server e possono essere più lente. Restano crittografate.

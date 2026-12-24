@@ -241,6 +241,7 @@ msg_password_changed	پاسورڊ بدلجي ويو. نئون بيڪ اپ برآ
 msg_enter_current_and_new	موجوده پاسورڊ ۽ نئون پاسورڊ لکو.
 msg_passwords_do_not_match	نئون پاسورڊ ۽ تصديقي پاسورڊ ساڳيا ناهن.
 msg_choose_different_password	ڪو ٻيو پاسورڊ چونڊيو.
+msg_password_advice	گهٽ ۾ گهٽ 8 اکر استعمال ڪريو. هڪ ٻئي سان لاڳاپو نہ رکندڙ ڪجهہ لفظ ياد رکڻ ۾ سولا ۽ اندازو لڳائڻ ۾ ڏکيا آهن.
 msg_still_changing_password	اڃا پاسورڊ بدلايو پيو وڃي…
 msg_unlock_to_send	پيغام موڪلڻ لاءِ ان لاڪ ڪريو.
 msg_unlock_app_to_send	پيغام موڪلڻ لاءِ ايپ ان لاڪ ڪريو.
@@ -366,3 +367,5 @@ msg_call_missed_voice	مس ٿيل آواز ڪال
 msg_call_missed_video	مس ٿيل وڊيو ڪال
 msg_call_cancelled	{kind} · منسوخ
 msg_call_duration	{kind} · {time}
+hide_address	منهنجو پتو لڪايو
+hide_address_warning	هي سڌيون (p2p) ڪالون بند ڪري ٿو. ڪالون اسان جي سرور ذريعي وڃن ٿيون، تنهنڪري سست ٿي سگهن ٿيون. اهي انڪرپٽ ٿيل رهن ٿيون.

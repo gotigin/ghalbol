@@ -101,7 +101,7 @@ New inbound text, voice notes and files post a notification when they bump unrea
 
 ## Invites
 
-Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `public_key_hex` still parses). Encode and decode live in `connect_invite_v1.rs`. The desktop app registers `ghalbol://`. A link passed on the command line is joined after unlock.
+Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `public_key_hex` still parses). Encode and decode live in `connect_invite_v1.rs`. The desktop app registers `ghalbol://`. A link opened from outside the app (web page, another app, command line) shows who it is for after unlock; nobody is added before **Join**. A link pasted or a code scanned in the app joins at once.
 
 ## Persistence
 
@@ -112,7 +112,7 @@ Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `pub
 | `ghalbol/chats-{key id}.sealed` | Lines, `delivery`, `received_at_ms`, `read_ack_sent` |
 | `ghalbol/media/{hidden name}.sealed` | Voice notes, photos and files |
 | `ghalbol/open/` | Unencrypted copy of the one file another app is showing (**Open**). Never used on Android; on Linux only without `XDG_RUNTIME_DIR` |
-| `preferences_v1.json` | Locale and coord URL, readable before unlock. Display name and availability, sealed in `sealed_private` |
+| `preferences_v1.json` | Locale and coord URL, readable before unlock. Display name, availability and "Hide my address", sealed in `sealed_private`. If they do not open, the address stays hidden |
 
 ### Encrypted storage
 
@@ -133,6 +133,10 @@ Not encrypted, because it holds nothing private or is needed before unlock: loca
 Contacts, the transcript and media live in the `ghalbol/` subfolder of the data directory. Builds from before the `ghal_bol` → `ghalbol` rename wrote `ghal_bol/` and sealed the keystore with a `ghal_bol.keystore.v1` AAD; `app_paths.rs` moves the old folder on first use (leaving a `ghal_bol` symlink on Unix so stored file paths still open) and `keystore_v1.rs` still unlocks the old AAD. Peers and servers from before the rename do **not** interoperate with new builds (handshake, KDF and signing domains changed) — redeploy coord and delivery from the same commit as the apps.
 
 Do not cache live endpoints (coord presence, mDNS port, bridge tokens) on disk.
+
+### App password
+
+A password chosen now (new identity, imported private key, forgotten or changed password) needs 8 characters and must not be one of the first anyone would try (`require_good_new_password` in `host/identity.rs`). The advice next to the field suggests a few unrelated words. Unlocking and restoring a backup accept any password, so nobody with a shorter one from before is locked out.
 
 ## Process
 

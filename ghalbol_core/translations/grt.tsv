@@ -259,6 +259,7 @@ msg_password_changed	Password dakgrikaha. Gital backup ong·katbo. Gimin backupr
 msg_enter_current_and_new	Da·oni password aro gital password-ko seokbo.
 msg_passwords_do_not_match	Gital password aro gimik seokgipa password-a mingsaja.
 msg_choose_different_password	Gipin password sebo.
+msg_password_advice	8 characteroni komigipa dongja, uandake jakkalbo. Nangrimgrikgijagipa katta sakantiko gisik ra·na altua aro sengna rakbea.
 msg_still_changing_password	Da·o ba·sa password dakgrikenga…
 msg_unlock_to_send	Katta watatna tala ka·bo.
 msg_unlock_app_to_send	Katta watatna app-ni tala ka·bo.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Ra·jagipa ku·rang call
 msg_call_missed_video	Ra·jagipa video-chi call
 msg_call_cancelled	{kind} · bon·aha
 msg_call_duration	{kind} · {time}
+hide_address	Ang·ni address-ko donnubo
+hide_address_warning	Ia direct (p2p) callrang-ko chipa. Callrang ching·ni server-chi re·anga, uni gimin ka·sinbata ong·na man·gen. Uarang encrypt ka·gipa-n dongenga.

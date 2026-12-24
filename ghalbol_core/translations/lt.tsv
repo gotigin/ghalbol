@@ -241,6 +241,7 @@ msg_password_changed	Slaptažodis pakeistas. Eksportuokite naują atsarginę kop
 msg_enter_current_and_new	Įveskite dabartinį ir naują slaptažodį.
 msg_passwords_do_not_match	Naujas slaptažodis ir patvirtinimas nesutampa.
 msg_choose_different_password	Pasirinkite kitą slaptažodį.
+msg_password_advice	Naudokite bent 8 ženklus. Kelis nesusijusius žodžius lengva įsiminti ir sunku atspėti.
 msg_still_changing_password	Slaptažodis vis dar keičiamas…
 msg_unlock_to_send	Atrakinkite, kad galėtumėte siųsti žinutes.
 msg_unlock_app_to_send	Atrakinkite programą, kad galėtumėte siųsti žinutes.
@@ -366,3 +367,5 @@ msg_call_missed_voice	Praleistas balso skambutis
 msg_call_missed_video	Praleistas vaizdo skambutis
 msg_call_cancelled	{kind} · atšauktas
 msg_call_duration	{kind} · {time}
+hide_address	Slėpti mano adresą
+hide_address_warning	Tai išjungia tiesioginius (p2p) skambučius. Skambučiai eina per mūsų serverį, todėl gali būti lėtesni. Jie lieka užšifruoti.

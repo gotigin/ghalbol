@@ -587,8 +587,6 @@ async fn deliver_pending_inbound(recipient_wire: &str, state: &Arc<WsState>, gen
             }
             let Some(envelope) = envelope_for_pending_replay(&blob) else {
                 tracing::warn!(
-                    recipient_wire = %recipient_wire,
-                    message_id = %message_id,
                     "skipped pending replay: corrupt or invalid stored envelope"
                 );
                 continue;
@@ -702,7 +700,6 @@ async fn push_quota_warning(state: &Arc<WsState>, sender: &str, quota: &QuotaSta
         return;
     }
     tracing::info!(
-        sender_wire = %sender,
         used_bytes = quota.used_bytes,
         allocated_bytes = quota.allocated_bytes,
         "quota warning"
@@ -982,6 +979,9 @@ fn error_frame(code: &str, message: &str, request_id: Option<Value>) -> Value {
     v
 }
 
+/// As long as the longest time a message may wait for its recipient.
+const FINISHED_RETENTION: Duration = Duration::from_secs(30 * 24 * 3600);
+
 pub fn spawn_ttl_sweeper(
     store: Arc<MailboxStore>,
     registry: SessionRegistry,
@@ -1004,6 +1004,9 @@ pub fn spawn_ttl_sweeper(
                     }
                 }
                 _ = interval.tick() => {
+                    if let Err(e) = store.purge_finished(FINISHED_RETENTION) {
+                        tracing::warn!(error = %e, "purge of finished messages failed");
+                    }
                     if let Ok(expired) = store.sweep_expired() {
                         let n = expired.len() as u64;
                         if n > 0 {

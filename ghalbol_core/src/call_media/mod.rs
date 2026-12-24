@@ -57,6 +57,9 @@ pub fn desktop_speaker_on() -> bool {
     SPEAKER_ON.load(Ordering::Relaxed)
 }
 
+pub use crypto::CallKey;
+pub(crate) use crypto::{MediaCrypto, first_counter};
+
 fn log_audio_info(msg: String) {
     crate::p2p::native_log::info("call_audio", &msg);
 }
@@ -66,7 +69,6 @@ fn log_audio_warn(msg: String) {
 }
 
 use crypto::MAX_AUDIO_CODEC_BYTES;
-pub(crate) use crypto::MediaCrypto;
 use jitter::{DecoderFactory, VoiceReceiver};
 use neteq::api::clock::SystemClock;
 
@@ -110,16 +112,16 @@ pub struct MediaEngine {
 
 impl MediaEngine {
     pub fn new(
-        frame_key: &[u8; 32],
+        key: impl Into<CallKey>,
         local_is_a: bool,
         encoder: Box<dyn AudioCodec>,
         decoder: DecoderFactory,
     ) -> Result<Self, String> {
         Ok(Self {
-            crypto: MediaCrypto::new(frame_key, local_is_a),
+            crypto: MediaCrypto::new(key, local_is_a),
             encoder,
             receiver: VoiceReceiver::new(decoder, Arc::new(SystemClock))?,
-            tx_seq: 0,
+            tx_seq: first_counter(),
             #[cfg(test)]
             rx_count: 0,
             #[cfg(test)]
@@ -128,10 +130,10 @@ impl MediaEngine {
     }
 
     /// Production engine using Opus (Voip + FEC) encoder/decoder.
-    pub fn new_opus(frame_key: &[u8; 32], local_is_a: bool) -> Result<Self, String> {
+    pub fn new_opus(key: impl Into<CallKey>, local_is_a: bool) -> Result<Self, String> {
         let encoder = Box::new(OpusEncoderCodec::new()?);
         let decoder: DecoderFactory = Arc::new(|| Ok(Box::new(OpusDecoderCodec::new()?)));
-        Self::new(frame_key, local_is_a, encoder, decoder)
+        Self::new(key, local_is_a, encoder, decoder)
     }
 
     /// Capture path: encode + seal one 20 ms PCM frame into wire bytes to send.
@@ -247,6 +249,37 @@ mod tests {
     }
     fn engine_b() -> MediaEngine {
         null_engine(&key(), false)
+    }
+
+    /// Direction and counter of a sealed packet: its nonce.
+    fn nonce(wire: &[u8]) -> [u8; 9] {
+        wire[..9].try_into().unwrap()
+    }
+
+    #[test]
+    fn restarted_voice_continues_the_counter() {
+        let mut seen = std::collections::HashSet::new();
+        for _ in 0..5 {
+            for mut side in [engine_a(), engine_b()] {
+                for i in 0..50 {
+                    assert!(seen.insert(nonce(&side.on_capture(&ramp(i)).unwrap())));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn voice_is_heard_after_the_sender_restarts() {
+        let mut b = engine_b();
+        let mut out = Vec::new();
+        for level in [5_000i16, 9_000, 3_000] {
+            let mut a = engine_a();
+            for _ in 0..50 {
+                b.on_wire(&a.on_capture(&vec![level; FRAME_SAMPLES]).unwrap()).unwrap();
+                b.on_playout(&mut out);
+            }
+            assert!(out == vec![level; FRAME_SAMPLES], "sender with level {level}");
+        }
     }
 
     /// The voice, once it plays, must hold what was sent.

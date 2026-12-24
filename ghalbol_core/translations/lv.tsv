@@ -241,6 +241,7 @@ msg_password_changed	Parole nomainīta. Eksportējiet jaunu rezerves kopiju. Vec
 msg_enter_current_and_new	Ievadiet pašreizējo paroli un jaunu paroli.
 msg_passwords_do_not_match	Jaunā parole un apstiprinājums nesakrīt.
 msg_choose_different_password	Izvēlieties citu paroli.
+msg_password_advice	Izmantojiet vismaz 8 rakstzīmes. Dažus savstarpēji nesaistītus vārdus ir viegli atcerēties un grūti uzminēt.
 msg_still_changing_password	Joprojām maina paroli…
 msg_unlock_to_send	Atbloķējiet, lai sūtītu ziņas.
 msg_unlock_app_to_send	Atbloķējiet lietotni, lai sūtītu ziņas.
@@ -366,3 +367,5 @@ msg_call_missed_voice	Neatbildēts balss zvans
 msg_call_missed_video	Neatbildēts videozvans
 msg_call_cancelled	{kind} · atcelts
 msg_call_duration	{kind} · {time}
+hide_address	Slēpt manu adresi
+hide_address_warning	Tas izslēdz tiešos (p2p) zvanus. Zvani iet caur mūsu serveri, tāpēc var būt lēnāki. Tie paliek šifrēti.

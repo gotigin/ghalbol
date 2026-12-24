@@ -435,8 +435,35 @@ impl App {
             return;
         }
         self.chat_menu_open = open;
+        if open {
+            self.sync_contact_hide_address(cx);
+            self.ui
+                .view(cx, ids!(chat_menu))
+                .set_scroll_pos(cx, dvec2(0.0, 0.0));
+        }
         self.ui.widget(cx, ids!(chat_menu)).set_visible(cx, open);
-        self.ui.view(cx, ids!(chat_bar)).redraw(cx);
+        self.ui.view(cx, ids!(chat_col)).redraw(cx);
+    }
+
+    /// "Hide my address" in the ⋮ menu, for the open contact. People outside the contacts never see
+    /// the address, so there is nothing to switch for them.
+    pub(crate) fn sync_contact_hide_address(&mut self, cx: &mut Cx) {
+        let contact = host::list_roster(&self.namespace)
+            .unwrap_or_default()
+            .into_iter()
+            .find(|r| r.is_known && peer_public_key_eq(&r.public_key_hex, &self.open_peer));
+        self.ui
+            .widget(cx, ids!(menu_hide_address))
+            .set_visible(cx, contact.is_some());
+        if let Some(c) = contact {
+            self.ui
+                .check_box(cx, ids!(contact_hide_address_switch))
+                .set_active(cx, c.hide_address, Animate::No);
+            let warning = format!("{}: {}", c.title, i18n::tr("hide_address_warning"));
+            self.ui
+                .text_input(cx, ids!(contact_hide_address_warning_lbl))
+                .set_text(cx, &warning);
+        }
     }
 
     pub(crate) fn open_languages(&mut self, cx: &mut Cx) {
@@ -505,6 +532,9 @@ impl App {
             return;
         }
         let peer = self.open_peer.clone();
+        // **Open** on a file that would run as a program saves it instead.
+        let save_instead =
+            !matches!(action.as_str(), "voice" | "fetch" | "save" | "resend") && host::file_can_run(&path);
         let msg: Result<String, String> = if action == "voice" {
             if !peer.is_empty() && !voice_mid.is_empty() {
                 host::play_voice_note(&peer, &voice_mid, &path)
@@ -519,7 +549,7 @@ impl App {
             } else {
                 Ok("Downloading".into())
             }
-        } else if action == "save" {
+        } else if action == "save" || save_instead {
             host::save_attachment(&path)
         } else if action == "resend" {
             host::resend_failed(&peer, &path).map(|()| "Resent".into())
@@ -527,7 +557,10 @@ impl App {
             host::open_local_file(&path).map(|()| "Opened".into())
         };
         let note = match &msg {
-            Ok(text) if action == "fetch" || action == "voice" || action == "resend" => {
+            Ok(text)
+                if matches!(action.as_str(), "fetch" | "voice" | "resend")
+                    || save_instead =>
+            {
                 text.clone()
             }
             Err(e) => e.clone(),
@@ -746,6 +779,12 @@ impl App {
         for (id, hint) in field_hints {
             self.ui.text_input(cx, id).set_empty_text(cx, hint);
         }
+        for id in [ids!(hide_address_switch), ids!(contact_hide_address_switch)] {
+            self.ui.check_box(cx, id).set_text(&tx("hide_address"));
+        }
+        self.ui
+            .text_input(cx, ids!(hide_address_warning_lbl))
+            .set_text(cx, &tx("hide_address_warning"));
         script_eval!(cx, {
             ui.new_chat_button.set_text(#(new_chat))
             // ActionBar chips stay short so New chat · Invite · Join · Scan fit at 360
@@ -1236,6 +1275,9 @@ impl App {
             ui.biometric_enable_button.set_visible(#(!bio_on && bio_can))
             ui.biometric_disable_button.set_visible(#(bio_on))
         });
+        self.ui
+            .check_box(cx, ids!(hide_address_switch))
+            .set_active(cx, host::hide_address(&session.app_namespace), Animate::No);
         self.ui
             .widget(cx, ids!(biometric_enable_button))
             .set_visible(cx, !bio_on && bio_can);

@@ -241,6 +241,7 @@ msg_password_changed	പാസ്‌വേഡ് മാറ്റി. പുത�
 msg_enter_current_and_new	നിലവിലെ പാസ്‌വേഡും പുതിയ പാസ്‌വേഡും നൽകുക.
 msg_passwords_do_not_match	പുതിയ പാസ്‌വേഡും സ്ഥിരീകരണവും പൊരുത്തപ്പെടുന്നില്ല.
 msg_choose_different_password	മറ്റൊരു പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക.
+msg_password_advice	കുറഞ്ഞത് 8 അക്ഷരങ്ങൾ ഉപയോഗിക്കുക. പരസ്പര ബന്ധമില്ലാത്ത ഏതാനും വാക്കുകൾ ഓർക്കാൻ എളുപ്പവും ഊഹിക്കാൻ പ്രയാസവുമാണ്.
 msg_still_changing_password	ഇപ്പോഴും പാസ്‌വേഡ് മാറ്റുന്നു…
 msg_unlock_to_send	സന്ദേശങ്ങൾ അയയ്ക്കാൻ അൺലോക്ക് ചെയ്യുക.
 msg_unlock_app_to_send	സന്ദേശങ്ങൾ അയയ്ക്കാൻ ആപ്പ് അൺലോക്ക് ചെയ്യുക.
@@ -366,3 +367,5 @@ msg_call_missed_voice	മിസ്ഡ് വോയ്‌സ് കോൾ
 msg_call_missed_video	മിസ്ഡ് വീഡിയോ കോൾ
 msg_call_cancelled	{kind} · റദ്ദാക്കി
 msg_call_duration	{kind} · {time}
+hide_address	എന്റെ വിലാസം മറയ്ക്കുക
+hide_address_warning	ഇത് നേരിട്ടുള്ള (p2p) കോളുകൾ ഓഫാക്കുന്നു. കോളുകൾ ഞങ്ങളുടെ സെർവർ വഴി പോകുന്നതിനാൽ വേഗം കുറഞ്ഞേക്കാം. അവ എൻക്രിപ്റ്റ് ചെയ്ത നിലയിൽ തുടരും.

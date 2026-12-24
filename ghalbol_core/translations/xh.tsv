@@ -259,6 +259,7 @@ msg_password_changed	Iphasiwedi itshintshiwe. Thumela ngaphandle ikopi yogcino e
 msg_enter_current_and_new	Faka iphasiwedi yangoku kunye nephasiwedi entsha.
 msg_passwords_do_not_match	Iphasiwedi entsha kunye nesiqinisekiso azifani.
 msg_choose_different_password	Khetha iphasiwedi eyahlukileyo.
+msg_password_advice	Sebenzisa oonobumba abangama-8 ubuncinane. Amagama ambalwa angahambelaniyo kulula ukuwakhumbula kwaye kunzima ukuwaqikelela.
 msg_still_changing_password	Isatshintsha iphasiwedi…
 msg_unlock_to_send	Vula ukuze uthumele imiyalezo.
 msg_unlock_app_to_send	Vula usetyenziso ukuze uthumele imiyalezo.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Umnxeba welizwi ongaphendulwanga
 msg_call_missed_video	Umnxeba wevidiyo ongaphendulwanga
 msg_call_cancelled	{kind} · urhoxisiwe
 msg_call_duration	{kind} · {time}
+hide_address	Fihla idilesi yam
+hide_address_warning	Oku kucima iminxeba ethe ngqo (p2p). Iminxeba ihamba ngeseva yethu, ngoko isenokucotha. Ihlala ifihliwe ngekhowudi.

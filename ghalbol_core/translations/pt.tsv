@@ -259,6 +259,7 @@ msg_password_changed	Palavra-passe alterada. Exporte uma nova cópia. As cópias
 msg_enter_current_and_new	Introduza a palavra-passe atual e uma nova.
 msg_passwords_do_not_match	A nova palavra-passe e a confirmação não coincidem.
 msg_choose_different_password	Escolha outra palavra-passe.
+msg_password_advice	Utilize pelo menos 8 caracteres. Algumas palavras sem relação entre si são fáceis de memorizar e difíceis de adivinhar.
 msg_still_changing_password	Ainda a alterar a palavra-passe…
 msg_unlock_to_send	Desbloqueie para enviar mensagens.
 msg_unlock_app_to_send	Desbloqueie a app para enviar mensagens.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Chamada de voz perdida
 msg_call_missed_video	Videochamada perdida
 msg_call_cancelled	{kind} · cancelada
 msg_call_duration	{kind} · {time}
+hide_address	Ocultar o meu endereço
+hide_address_warning	Isto desativa as chamadas diretas (p2p). As chamadas passam pelo nosso servidor e podem ser mais lentas. Continuam encriptadas.

@@ -259,6 +259,7 @@ msg_password_changed	პაროლი შეიცვალა. გაიტ�
 msg_enter_current_and_new	შეიყვანეთ მიმდინარე და ახალი პაროლი.
 msg_passwords_do_not_match	ახალი პაროლი და დადასტურება არ ემთხვევა.
 msg_choose_different_password	აირჩიეთ სხვა პაროლი.
+msg_password_advice	გამოიყენეთ მინიმუმ 8 სიმბოლო. რამდენიმე ერთმანეთთან დაუკავშირებელი სიტყვა ადვილი დასამახსოვრებელია და ძნელი გამოსაცნობი.
 msg_still_changing_password	პაროლი ჯერ კიდევ იცვლება…
 msg_unlock_to_send	შეტყობინებების გასაგზავნად განბლოკეთ.
 msg_unlock_app_to_send	შეტყობინებების გასაგზავნად განბლოკეთ აპი.
@@ -386,3 +387,5 @@ msg_call_missed_voice	გამოტოვებული ხმოვანი
 msg_call_missed_video	გამოტოვებული ვიდეოზარი
 msg_call_cancelled	{kind} · გაუქმდა
 msg_call_duration	{kind} · {time}
+hide_address	ჩემი მისამართის დამალვა
+hide_address_warning	ეს თიშავს პირდაპირ (p2p) ზარებს. ზარები ჩვენი სერვერით გადის, ამიტომ შეიძლება უფრო ნელი იყოს. ისინი დაშიფრული რჩება.

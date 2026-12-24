@@ -259,6 +259,7 @@ msg_password_changed	Գաղտնաբառը փոխվեց։ Արտահանեք նո
 msg_enter_current_and_new	Մուտքագրեք ներկայիս գաղտնաբառը և նոր գաղտնաբառ։
 msg_passwords_do_not_match	Նոր գաղտնաբառը և հաստատումը չեն համընկնում։
 msg_choose_different_password	Ընտրեք այլ գաղտնաբառ։
+msg_password_advice	Օգտագործեք առնվազն 8 նիշ։ Իրար հետ չկապված մի քանի բառը հեշտ է հիշել և դժվար է գուշակել։
 msg_still_changing_password	Գաղտնաբառը դեռ փոխվում է…
 msg_unlock_to_send	Ապակողպեք՝ հաղորդագրություններ ուղարկելու համար։
 msg_unlock_app_to_send	Ապակողպեք հավելվածը՝ հաղորդագրություններ ուղարկելու համար։
@@ -386,3 +387,5 @@ msg_call_missed_voice	Բաց թողնված ձայնային զանգ
 msg_call_missed_video	Բաց թողնված տեսազանգ
 msg_call_cancelled	{kind} · չեղարկված
 msg_call_duration	{kind} · {time}
+hide_address	Թաքցնել իմ հասցեն
+hide_address_warning	Սա անջատում է ուղիղ (p2p) զանգերը։ Զանգերն անցնում են մեր սերվերով, ուստի կարող են ավելի դանդաղ լինել։ Դրանք մնում են գաղտնագրված։

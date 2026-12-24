@@ -241,6 +241,7 @@ msg_password_changed	পাছৱৰ্ড সলনি হ'ল। নতুন 
 msg_enter_current_and_new	বৰ্তমানৰ পাছৱৰ্ড আৰু এটা নতুন পাছৱৰ্ড দিয়ক।
 msg_passwords_do_not_match	নতুন পাছৱৰ্ড আৰু নিশ্চিতকৰণ মিলা নাই।
 msg_choose_different_password	বেলেগ এটা পাছৱৰ্ড বাছক।
+msg_password_advice	অন্ততঃ 8টা আখৰ ব্যৱহাৰ কৰক। পৰস্পৰ সম্পৰ্ক নথকা কেইটামান শব্দ মনত ৰখা সহজ আৰু অনুমান কৰা কঠিন।
 msg_still_changing_password	এতিয়াও পাছৱৰ্ড সলনি কৰা হৈছে…
 msg_unlock_to_send	বাৰ্তা পঠিয়াবলৈ আনলক কৰক।
 msg_unlock_app_to_send	বাৰ্তা পঠিয়াবলৈ এপ আনলক কৰক।
@@ -366,3 +367,5 @@ msg_call_missed_voice	মিছড ভইচ কল
 msg_call_missed_video	মিছড ভিডিঅ' কল
 msg_call_cancelled	{kind} · বাতিল
 msg_call_duration	{kind} · {time}
+hide_address	মোৰ ঠিকনা লুকুৱাওক
+hide_address_warning	ইয়ে পোনপটীয়া (p2p) কল বন্ধ কৰে। কলবোৰ আমাৰ চাৰ্ভাৰৰ মাজেৰে যায়, সেয়ে লেহেমীয়া হ'ব পাৰে। সেইবোৰ এনক্ৰিপ্টেড হৈয়ে থাকে।

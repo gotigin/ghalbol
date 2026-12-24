@@ -316,7 +316,7 @@ pub struct VideoEngine {
 
 impl VideoEngine {
     pub fn with_params(
-        frame_key: &[u8; 32],
+        key: impl Into<crate::call_media::CallKey>,
         local_is_a: bool,
         chunk_data_bytes: usize,
         reassembly_pending: usize,
@@ -324,7 +324,7 @@ impl VideoEngine {
     ) -> Self {
         Self {
             crypto: MediaCrypto::with_limits(
-                frame_key,
+                key,
                 local_is_a,
                 MAX_VIDEO_MEDIA_WIRE,
                 MAX_VIDEO_MEDIA_PLAINTEXT,
@@ -332,7 +332,7 @@ impl VideoEngine {
             reasm: Reassembler::new(reassembly_pending),
             jitter: VideoJitter::new(jitter_max),
             chunk_data_bytes: chunk_data_bytes.max(1),
-            tx_chunk_seq: 0,
+            tx_chunk_seq: crate::call_media::first_counter(),
             tx_frame_seq: 0,
             flow: flow::SendFlow::default(),
             playout: playout::Playout::new(),
@@ -607,6 +607,26 @@ mod tests {
             width: w,
             height: h,
             data: vec![fill; len],
+        }
+    }
+
+    #[test]
+    fn restarted_video_continues_the_counter() {
+        let picture = EncodedVideoFrame { keyframe: true, data: vec![7; 5_000] };
+        let start = |local_is_a| VideoEngine::with_params(&key(), local_is_a, 1024, 8, 16);
+        let mut seen = std::collections::HashSet::new();
+        let mut note = |wire: &[u8]| assert!(seen.insert(wire[..9].to_vec()));
+        for _ in 0..5 {
+            let (mut a, mut b) = (start(true), start(false));
+            for _ in 0..10 {
+                // Pictures and acknowledgements share one counter, on both sides.
+                let (from_a, from_b) =
+                    (a.seal_frame(&picture, 0).unwrap(), b.seal_frame(&picture, 0).unwrap());
+                from_a.iter().for_each(|w| b.on_wire(w).unwrap());
+                from_b.iter().for_each(|w| a.on_wire(w).unwrap());
+                let acks = [a.take_ack().unwrap(), b.take_ack().unwrap()];
+                from_a.iter().chain(&from_b).chain(&acks).for_each(|w| note(w));
+            }
         }
     }
 

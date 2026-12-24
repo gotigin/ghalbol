@@ -225,6 +225,51 @@ script_mod! {
         draw_text.text_overflow: Ellipsis
         draw_text.text_style.font_size: 14
     }
+    let Switch = Toggle{
+        width: Fill
+        height: Fit
+        padding: Inset{left: 4. right: 4. top: 12. bottom: 12.}
+        align: Align{x: 0. y: 0.5}
+        label_walk +: {width: Fill margin: Inset{left: 48. right: 2. top: 0. bottom: 0.}}
+        draw_bg +: {
+            size: 24.0
+            border_size: 1.0
+            border_radius: 12.0
+            color: #FFFFFF
+            color_focus: #FFFFFF
+            color_active: #0183FB
+            border_color: #7A8B9C
+            border_color_focus: #0183FB
+            border_color_active: #015CB5
+            mark_color: #5A6B7D
+            mark_color_active: #FFFFFF
+        }
+        draw_text +: {
+            color: #0B1220
+            color_focus: #0B1220
+            color_active: #0B1220
+        }
+        // Makepad's hover colours cover the "on" colour, so a switch just tapped looked off.
+        animator +: {
+            hover: {
+                default: @off
+                off: AnimatorState{
+                    from: {all: Snap}
+                    apply: {draw_bg: {down: 0.0, hover: 0.0} draw_text: {down: 0.0, hover: 0.0}}
+                }
+                on: AnimatorState{
+                    from: {all: Snap}
+                    apply: {draw_bg: {down: 0.0, hover: 0.0} draw_text: {down: 0.0, hover: 0.0}}
+                }
+                down: AnimatorState{
+                    from: {all: Snap}
+                    apply: {draw_bg: {down: 0.0, hover: 0.0} draw_text: {down: 0.0, hover: 0.0}}
+                }
+            }
+        }
+        draw_text.text_style.font_family: WorldFonts
+        draw_text.text_style.font_size: 14
+    }
     let Field = TextInput{
         width: Fill
         height: Fit
@@ -338,6 +383,18 @@ script_mod! {
         draw_selection.color_focus: #0183FB55
         draw_selection.color_down: #0183FB66
         blink_speed: 0.0
+    }
+    // A warning that must be readable in full: wraps the same way as the help texts around it.
+    // Red on every light panel of the app (at least 4.5:1).
+    let WarningText = Selectable{
+        draw_text.color: #C62828
+        draw_text.color_hover: #C62828
+        draw_text.color_focus: #C62828
+        draw_text.color_down: #C62828
+        draw_text.color_empty: #C62828
+        draw_text.color_empty_hover: #C62828
+        draw_text.color_empty_focus: #C62828
+        draw_text.text_style.font_size: 13
     }
     // Chat text bubble — Label in a rounded box. Deliberately NOT a TextInput:
     // a read-only TextInput takes key focus on the finger-down that starts a
@@ -742,6 +799,8 @@ script_mod! {
     mod.widgets.StackStopBtn = StackStopBtn
     mod.widgets.ActionStack = ActionStack
     mod.widgets.HubDestBtn = HubDestBtn
+    mod.widgets.Switch = Switch
+    mod.widgets.WarningText = WarningText
     mod.widgets.Field = Field
     mod.widgets.IconBtn = IconBtn
     mod.widgets.IconGo = IconGo

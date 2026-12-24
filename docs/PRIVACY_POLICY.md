@@ -1,6 +1,6 @@
 # Ghal Bol — Privacy Policy
 
-**Last updated:** 18 December 2026
+**Last updated:** 24 December 2026
 
 | | |
 | --- | --- |
@@ -90,13 +90,14 @@ When your app is online and registered, the server may store:
 | Data | Purpose |
 |------|---------|
 | **Public key** (66-character hex identity) | Identify your peer for lookup |
-| **Reachable endpoints** (e.g. IP addresses, ports, native endpoints, transport capabilities) | Allow other peers to dial you |
-| **Optional IPv4 / IPv6 hints** | Assist connection setup |
+| **Reachable endpoints and IP hints** — older versions of the app only | Allowed other peers to dial you |
 | **Last heartbeat timestamp** | Know whether you are currently reachable |
 
-Registration uses a **challenge–response**: you sign a server nonce with your private key so only the holder of that identity can register endpoints for that public key.
+Registration uses a **challenge–response**: you sign a server nonce with your private key so only the holder of that identity can register that public key. The current app no longer registers your IP address, so nobody can look it up there. It signs in with your public key to make and receive calls.
 
-**Retention:** Presence records are **ephemeral**. Entries expire after heartbeats stop (short TTL; stale peers are purged). There is **no** message archive on the server.
+**Retention:** Presence records are **ephemeral**. Entries expire after heartbeats stop (short TTL; stale peers are purged). There is **no** message archive on the server. The server does not log who asked for whom.
+
+**Who can ask:** Only a device that has signed in with its own identity can ask whether a given public key is online. There is no list of people who are online.
 
 **HTTPS:** Production coordination uses TLS. The app may be configured to use other URLs (including local development servers).
 
@@ -106,7 +107,9 @@ Registration uses a **challenge–response**: you sign a server nonce with your 
 
 Calls use **native encrypted media** over native connect (`/ghalbol/call/1.0.0` for voice, `/ghalbol/call-video/1.0.0` for video). **Call signaling** (invite, accept, hangup, video on/off) is exchanged over the **native connect** path, not through the delivery mailbox. **Chat text** uses the delivery server.
 
-Media is intended to flow **peer-to-peer** (direct over the internet or LAN, or through the coord byte bridge when no direct path works). To find a direct path, the two devices of an answered call exchange their IP addresses in an encrypted message, and each asks the coordination server which public address it is seen at. The server does not store that question. We do not operate a media server that decrypts call content.
+Media is intended to flow **peer-to-peer** (direct over the internet or LAN, or through the coord byte bridge when no direct path works). **Who sees your IP address:** only people in your contacts, during a call. Calls with anyone else go through our bridge, so they do not see it. **Hide my address** in Settings sends all calls through the bridge, and the same switch in a contact's menu does so for that contact; the contact is not told. Calls through the bridge stay end-to-end encrypted, and the bridge sees the IP address of both devices. On a shared Wi-Fi the app announces itself so that contacts there can connect directly, unless Hide my address in Settings is on.
+
+To find a direct path, the two devices of an answered call exchange their IP addresses in an encrypted message, and each asks the coordination server which public address it is seen at. The server does not store that question. We do not operate a media server that decrypts call content.
 
 ---
 
@@ -143,7 +146,7 @@ You can deny permissions; related features may not work (e.g. no QR scan without
 | Service | Role | Data involved |
 |---------|------|----------------|
 | **Ghal Bol coordination server** | Presence, endpoint lookup, WAN call byte bridge | Public key, endpoints, heartbeats; opaque bridged call bytes (not decrypted) |
-| **Ghal Bol delivery server** | Temporary text mailbox | Opaque E2E ciphertext until delivery ack; metadata for acks/TTL |
+| **Ghal Bol delivery server** | Temporary text mailbox | Opaque E2E ciphertext until delivery ack; metadata for acks/TTL, deleted 30 days after delivery or expiry |
 | **On-device camera / QR decode** | Decode invitation QR | Processing is **on-device** |
 | **Neutral connectivity probe** | `connectivitycheck.gstatic.com` when a Ghal Bol host failed | Whether general HTTPS works; not used for ads |
 | **Tor network** (only after a classified block, when Tor is available) | Alternate path to the **same** coord/delivery | Relays see encrypted Tor traffic, not chat plaintext |

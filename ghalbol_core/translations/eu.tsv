@@ -259,6 +259,7 @@ msg_password_changed	Pasahitza aldatu da. Esportatu babeskopia berri bat. Babesk
 msg_enter_current_and_new	Idatzi uneko pasahitza eta pasahitz berri bat.
 msg_passwords_do_not_match	Pasahitz berria eta berrespena ez datoz bat.
 msg_choose_different_password	Aukeratu beste pasahitz bat.
+msg_password_advice	Erabili gutxienez 8 karaktere. Elkarrekin loturarik ez duten hitz batzuk gogoratzen errazak eta asmatzen zailak dira.
 msg_still_changing_password	Oraindik pasahitza aldatzen…
 msg_unlock_to_send	Desblokeatu mezuak bidaltzeko.
 msg_unlock_app_to_send	Desblokeatu aplikazioa mezuak bidaltzeko.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Galdutako ahots-deia
 msg_call_missed_video	Galdutako bideo-deia
 msg_call_cancelled	{kind} · bertan behera utzia
 msg_call_duration	{kind} · {time}
+hide_address	Ezkutatu nire helbidea
+hide_address_warning	Honek zuzeneko (p2p) deiak desaktibatzen ditu. Deiak gure zerbitzaritik igarotzen dira, eta motelagoak izan daitezke. Zifratuta jarraitzen dute.

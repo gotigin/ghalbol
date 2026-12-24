@@ -259,6 +259,7 @@ msg_password_changed	पासवर्ड बदलला. नवीन बॅ�
 msg_enter_current_and_new	सध्याचा पासवर्ड आणि नवीन पासवर्ड टाका.
 msg_passwords_do_not_match	नवीन पासवर्ड आणि पुष्टी जुळत नाहीत.
 msg_choose_different_password	वेगळा पासवर्ड निवडा.
+msg_password_advice	किमान 8 अक्षरे वापरा. एकमेकांशी संबंध नसलेले काही शब्द लक्षात ठेवायला सोपे आणि ओळखायला अवघड असतात.
 msg_still_changing_password	अजून पासवर्ड बदलत आहे…
 msg_unlock_to_send	संदेश पाठवण्यासाठी अनलॉक करा.
 msg_unlock_app_to_send	संदेश पाठवण्यासाठी ॲप अनलॉक करा.
@@ -386,3 +387,5 @@ msg_call_missed_voice	मिस्ड व्हॉइस कॉल
 msg_call_missed_video	मिस्ड व्हिडिओ कॉल
 msg_call_cancelled	{kind} · रद्द
 msg_call_duration	{kind} · {time}
+hide_address	माझा पत्ता लपवा
+hide_address_warning	यामुळे थेट (p2p) कॉल बंद होतात. कॉल आमच्या सर्व्हरमधून जातात, त्यामुळे ते धीमे असू शकतात. ते एन्क्रिप्टेड राहतात.

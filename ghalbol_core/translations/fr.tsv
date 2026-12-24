@@ -259,6 +259,7 @@ msg_password_changed	Mot de passe changé. Exportez une nouvelle sauvegarde. Les
 msg_enter_current_and_new	Saisissez le mot de passe actuel et un nouveau mot de passe.
 msg_passwords_do_not_match	Le nouveau mot de passe et la confirmation ne correspondent pas.
 msg_choose_different_password	Choisissez un autre mot de passe.
+msg_password_advice	Utilisez au moins 8 caractères. Quelques mots sans rapport entre eux sont faciles à retenir et difficiles à deviner.
 msg_still_changing_password	Changement du mot de passe en cours…
 msg_unlock_to_send	Déverrouillez pour envoyer des messages.
 msg_unlock_app_to_send	Déverrouillez l’app pour envoyer des messages.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Appel vocal manqué
 msg_call_missed_video	Appel vidéo manqué
 msg_call_cancelled	{kind} · annulé
 msg_call_duration	{kind} · {time}
+hide_address	Masquer mon adresse
+hide_address_warning	Cela désactive les appels directs (p2p). Les appels passent par notre serveur et peuvent donc être plus lents. Ils restent chiffrés.

@@ -278,7 +278,7 @@ cmd_up() {
     note "delivery already running (pid $(<"$RUN_DIR/delivery.pid"))"
   else
     start_server delivery \
-      "RUST_LOG=info" \
+      "RUST_LOG=info,ghalbol_delivery=debug" \
       "GHALBOL_DELIVERY_LISTEN=$BIND:$DELIVERY_PORT" \
       "GHALBOL_DELIVERY_DATA_DIR=$DELIVERY_DATA" \
       "GHALBOL_DELIVERY_INSTANCE_ID=dev-local" ||

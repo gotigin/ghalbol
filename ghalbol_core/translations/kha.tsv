@@ -259,6 +259,7 @@ msg_password_changed	La kylla ia ka ktien rieh. Pynmih ia ka jingpynneh thymmai.
 msg_enter_current_and_new	Thoh ka ktien rieh kaba mynta bad ka ktien rieh thymmai.
 msg_passwords_do_not_match	Ka ktien rieh thymmai bad ka jingpynshisha kim iadei.
 msg_choose_different_password	Jied kawei pat ka ktien rieh.
+msg_password_advice	Pyndonkam khamtam 8 tylli ki dak. Katto katne ki ktien ki bym iadei lang ki suk ban kynmaw bad ki eh ban antad.
 msg_still_changing_password	Dang kylla ia ka ktien rieh…
 msg_unlock_to_send	Plie ban phah jingthoh.
 msg_unlock_app_to_send	Plie ia ka app ban phah jingthoh.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Khot da sur ba la duh
 msg_call_missed_video	Khot da video ba la duh
 msg_call_cancelled	{kind} · la pynsangeh
 msg_call_duration	{kind} · {time}
+hide_address	Buhrieh ia ka address jong nga
+hide_address_warning	Kane ka pynlip ia ki khot beit (p2p). Ki khot ki leit lyngba ka server jong ngi, kumta ki lah ban suki. Ki dang sah kiba la encrypt.

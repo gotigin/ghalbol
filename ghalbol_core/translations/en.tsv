@@ -260,6 +260,7 @@ msg_password_changed	Password changed. Export a new backup. Older backups still 
 msg_enter_current_and_new	Enter the current password and a new password.
 msg_passwords_do_not_match	New password and confirmation do not match.
 msg_choose_different_password	Choose a different password.
+msg_password_advice	Use at least 8 characters. A few unrelated words are easy to remember and hard to guess.
 msg_still_changing_password	Still changing password…
 msg_unlock_to_send	Unlock to send messages.
 msg_unlock_app_to_send	Unlock the app to send messages.
@@ -387,3 +388,5 @@ msg_call_missed_voice	Missed Voice call
 msg_call_missed_video	Missed Video call
 msg_call_cancelled	{kind} · cancelled
 msg_call_duration	{kind} · {time}
+hide_address	Hide my address
+hide_address_warning	This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted.

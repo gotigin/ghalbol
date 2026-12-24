@@ -241,6 +241,7 @@ msg_password_changed	Salasana vaihdettu. Vie uusi varmuuskopio. Vanhat varmuusko
 msg_enter_current_and_new	Anna nykyinen salasana ja uusi salasana.
 msg_passwords_do_not_match	Uusi salasana ja vahvistus eivät täsmää.
 msg_choose_different_password	Valitse eri salasana.
+msg_password_advice	Käytä vähintään 8 merkkiä. Muutama toisiinsa liittymätön sana on helppo muistaa ja vaikea arvata.
 msg_still_changing_password	Salasanaa vaihdetaan yhä…
 msg_unlock_to_send	Avaa lukitus, jotta voit lähettää viestejä.
 msg_unlock_app_to_send	Avaa sovelluksen lukitus, jotta voit lähettää viestejä.
@@ -366,3 +367,5 @@ msg_call_missed_voice	Vastaamaton äänipuhelu
 msg_call_missed_video	Vastaamaton videopuhelu
 msg_call_cancelled	{kind} · peruttu
 msg_call_duration	{kind} · {time}
+hide_address	Piilota osoitteeni
+hide_address_warning	Tämä poistaa suorat (p2p) puhelut käytöstä. Puhelut kulkevat palvelimemme kautta, joten ne voivat olla hitaampia. Ne pysyvät salattuina.

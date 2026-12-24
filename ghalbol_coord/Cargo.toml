@@ -17,6 +17,7 @@ path = "src/bin/coord_client.rs"
 axum = { version = "0.8", features = ["json", "ws"] }
 bytes = "1"
 hex = "0.4"
+hmac = "0.13"
 rand = "0.10"
 secp256k1 = { version = "0.31", features = ["rand", "serde"] }
 ed25519-dalek = { version = "2", features = ["rand_core"] }

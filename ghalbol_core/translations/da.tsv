@@ -259,6 +259,7 @@ msg_password_changed	Adgangskoden er skiftet. Eksportér en ny sikkerhedskopi. �
 msg_enter_current_and_new	Indtast den nuværende adgangskode og en ny adgangskode.
 msg_passwords_do_not_match	Den nye adgangskode og bekræftelsen er ikke ens.
 msg_choose_different_password	Vælg en anden adgangskode.
+msg_password_advice	Brug mindst 8 tegn. Et par ord uden sammenhæng er lette at huske og svære at gætte.
 msg_still_changing_password	Skifter stadig adgangskode…
 msg_unlock_to_send	Lås op for at sende beskeder.
 msg_unlock_app_to_send	Lås appen op for at sende beskeder.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Ubesvaret taleopkald
 msg_call_missed_video	Ubesvaret videoopkald
 msg_call_cancelled	{kind} · annulleret
 msg_call_duration	{kind} · {time}
+hide_address	Skjul min adresse
+hide_address_warning	Dette slår direkte (p2p) opkald fra. Opkald går gennem vores server og kan derfor være langsommere. De forbliver krypterede.

@@ -259,6 +259,7 @@ msg_password_changed	Passordet er endret. Eksporter en ny sikkerhetskopi. Eldre 
 msg_enter_current_and_new	Skriv inn nåværende passord og et nytt passord.
 msg_passwords_do_not_match	Det nye passordet og bekreftelsen er ikke like.
 msg_choose_different_password	Velg et annet passord.
+msg_password_advice	Bruk minst 8 tegn. Noen få ord uten sammenheng er lette å huske og vanskelige å gjette.
 msg_still_changing_password	Endrer fortsatt passord…
 msg_unlock_to_send	Lås opp for å sende meldinger.
 msg_unlock_app_to_send	Lås opp appen for å sende meldinger.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Tapt taleanrop
 msg_call_missed_video	Tapt videoanrop
 msg_call_cancelled	{kind} · avbrutt
 msg_call_duration	{kind} · {time}
+hide_address	Skjul adressen min
+hide_address_warning	Dette slår av direkte (p2p) samtaler. Samtaler går gjennom serveren vår og kan derfor være tregere. De forblir kryptert.

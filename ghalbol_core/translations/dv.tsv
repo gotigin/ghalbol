@@ -259,6 +259,7 @@ msg_password_changed	ޕާސްވަރޑް ބަދަލުކުރެވިއްޖެ. އައ
 msg_enter_current_and_new	މިހާރުގެ ޕާސްވަރޑާއި އައު ޕާސްވަރޑެއް ޖައްސަވާ.
 msg_passwords_do_not_match	އައު ޕާސްވަރޑާއި ކަށަވަރުކުރި ޕާސްވަރޑް ދިމައެއް ނުވޭ.
 msg_choose_different_password	އެހެން ޕާސްވަރޑެއް ހޮވައްވާ.
+msg_password_advice	މަދުވެގެން 8 އަކުރު ބޭނުންކުރައްވާ. ގުޅުމެއްނެތް ބައެއް ބަސްތައް ހަނދާންބަހައްޓަން ފަސޭހަވެ، އަންދާޒާކުރަން އުނދަގުލެވެ.
 msg_still_changing_password	އަދިވެސް ޕާސްވަރޑް ބަދަލުކުރަނީ…
 msg_unlock_to_send	މެސެޖް ފޮނުވުމަށް ހުޅުއްވާ.
 msg_unlock_app_to_send	މެސެޖް ފޮނުވުމަށް އެޕް ހުޅުއްވާ.
@@ -386,3 +387,5 @@ msg_call_missed_voice	ނުނެގުނު ވޮއިސް ކޯލް
 msg_call_missed_video	ނުނެގުނު ވީޑިއޯ ކޯލް
 msg_call_cancelled	{kind} · ކެންސަލްކުރެވިއްޖެ
 msg_call_duration	{kind} · {time}
+hide_address	އަހަރެންގެ އެޑްރެސް ފޮރުވާ
+hide_address_warning	މިއިން ސީދާ (p2p) ކޯލުތައް ނިވޭ. ކޯލުތައް ދަނީ އަހަރެމެންގެ ސަރވަރު މެދުވެރިކޮށެވެ. އެހެންވެ ލަސްވެދާނެ. އެ ކޯލުތައް އެންކްރިޕްޓްކޮށް ހުންނާނެ.

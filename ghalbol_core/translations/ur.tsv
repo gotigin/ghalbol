@@ -241,6 +241,7 @@ msg_password_changed	پاس ورڈ بدل گیا۔ نیا بیک اپ برآمد
 msg_enter_current_and_new	موجودہ پاس ورڈ اور نیا پاس ورڈ لکھیں۔
 msg_passwords_do_not_match	نیا پاس ورڈ اور تصدیقی پاس ورڈ ایک جیسے نہیں ہیں۔
 msg_choose_different_password	کوئی دوسرا پاس ورڈ منتخب کریں۔
+msg_password_advice	کم از کم 8 حروف استعمال کریں۔ آپس میں غیر متعلق چند الفاظ یاد رکھنا آسان اور بوجھنا مشکل ہوتا ہے۔
 msg_still_changing_password	ابھی پاس ورڈ بدلا جا رہا ہے…
 msg_unlock_to_send	پیغامات بھیجنے کے لیے ان لاک کریں۔
 msg_unlock_app_to_send	پیغامات بھیجنے کے لیے ایپ ان لاک کریں۔
@@ -366,3 +367,5 @@ msg_call_missed_voice	مسڈ وائس کال
 msg_call_missed_video	مسڈ ویڈیو کال
 msg_call_cancelled	{kind} · منسوخ
 msg_call_duration	{kind} · {time}
+hide_address	میرا پتا چھپائیں
+hide_address_warning	اس سے براہِ راست (p2p) کالیں بند ہو جاتی ہیں۔ کالیں ہمارے سرور سے گزرتی ہیں، اس لیے سست ہو سکتی ہیں۔ وہ انکرپٹڈ رہتی ہیں۔

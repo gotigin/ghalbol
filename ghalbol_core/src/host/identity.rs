@@ -155,6 +155,56 @@ fn require_app_password(password: &str) -> Result<(), String> {
     reject_oversized_password(password)
 }
 
+/// Shown next to a new password field, and as the reason when a new password is too short.
+const PASSWORD_ADVICE: &str =
+    "Use at least 8 characters. A few unrelated words are easy to remember and hard to guess.";
+const MIN_NEW_PASSWORD_CHARS: usize = 8;
+
+/// Rule for a password being chosen now. Unlocking and restoring a backup never apply it, so a
+/// shorter password from before keeps working.
+fn require_good_new_password(password: &str) -> Result<(), String> {
+    require_app_password(password)?;
+    let chars: Vec<char> = password.trim().to_lowercase().chars().collect();
+    if chars.len() < MIN_NEW_PASSWORD_CHARS {
+        return Err(PASSWORD_ADVICE.into());
+    }
+    if easily_guessed(&chars) {
+        return Err("Choose a different password.".into());
+    }
+    Ok(())
+}
+
+/// Passwords tried first by anyone guessing. `chars` is lowercase.
+fn easily_guessed(chars: &[char]) -> bool {
+    // Endings people add to a common word: "password123!".
+    let word: String = chars.iter().collect();
+    let word =
+        word.trim_end_matches(|c: char| c.is_ascii_digit() || c.is_ascii_punctuation() || c == ' ');
+    const WORDS: &[&str] = &[
+        "password", "passwort", "passw0rd", "p@ssw0rd", "p@ssword", "pass", "admin",
+        "administrator", "welcome", "letmein", "iloveyou", "sunshine", "princess", "football",
+        "baseball", "superman", "batman", "starwars", "whatever", "trustno", "master", "dragon",
+        "monkey", "shadow", "michael", "jennifer", "computer", "internet", "samsung", "google",
+        "facebook", "whatsapp", "ghalbol", "ghal bol", "india", "krishna", "bismillah", "pakistan",
+        "qwerty", "qwertyui", "qwertyuiop", "qwertz", "azerty", "azertyuiop", "asdfgh", "asdfghjk",
+        "asdfghjkl", "zxcvbnm", "abcd", "abc", "aa", "q1w2e3r4t", "q1w2e3r", "1q2w3e4r5t", "1q2w3e4r",
+        "1qaz2wsx", "1qaz2wsx3edc", "qazwsx", "qazwsxedc", "changeme", "secret",
+    ];
+    if word.is_empty() && chars.len() < 12 {
+        // Only digits and signs: dates, phone numbers, "12345678".
+        return true;
+    }
+    if WORDS.contains(&word) {
+        return true;
+    }
+    // One step repeated all the way: "aaaaaaaa", "abcdefgh", "987654321098".
+    let steps: Vec<i64> = chars.windows(2).map(|w| w[1] as i64 - w[0] as i64).collect();
+    let run = |step: i64| steps.iter().filter(|&&s| s == step).count() + 2 >= steps.len();
+    // A short piece repeated: "abab1abab1", "12341234".
+    let repeated = (1..=chars.len() / 2).any(|n| chars.iter().zip(&chars[n..]).all(|(a, b)| a == b));
+    run(0) || run(1) || run(-1) || repeated
+}
+
 pub fn unlock(app_namespace: &str, password: &str) -> Result<UnlockedSession, String> {
     require_app_password(password)?;
     allow_unlock_attempt(app_namespace)?;
@@ -204,6 +254,7 @@ pub fn unlock_with_options(
     if keystore_exists(app_namespace) {
         return unlock(app_namespace, password);
     }
+    require_good_new_password(password)?;
     allow_unlock_attempt(app_namespace)?;
     let algorithm = match create_algorithm {
         Some(id) => crate::IdentityAlgorithm::from_wire_id(id)?,
@@ -330,7 +381,7 @@ pub fn change_password(
     new_password: &str,
 ) -> Result<(), String> {
     require_app_password(old_password)?;
-    require_app_password(new_password)?;
+    require_good_new_password(new_password)?;
     allow_unlock_attempt(app_namespace)?;
     let ident = crate::change_password_v1(
         &cfg(app_namespace),
@@ -390,6 +441,20 @@ mod password_gate_tests {
     }
 
     #[test]
+    fn new_password_must_be_long_and_not_obvious() {
+        use super::require_good_new_password;
+        for bad in [
+            "short", "1234567", "12345678", "password", "Password123!", "qwerty12", "aaaaaaaa",
+            "abcdefgh", "24121990", "1234 5678", "abab1abab1", "Ghalbol2026", "  seven77  ",
+        ] {
+            assert!(require_good_new_password(bad).is_err(), "{bad}");
+        }
+        for good in ["river lamp sofa", "tr8kv!pz", "नदी दीपक कुर्सी", "passwordless otter"] {
+            assert!(require_good_new_password(good).is_ok(), "{good}");
+        }
+    }
+
+    #[test]
     fn unlock_attempt_rate_limit_trips_then_resets_on_clear() {
         use super::{
             UNLOCK_MAX_ATTEMPTS, allow_unlock_attempt, reset_unlock_rate_limits_for_test,
@@ -441,7 +506,7 @@ pub fn unlock_with_private_key(
     algorithm: &str,
     new_password: &str,
 ) -> Result<UnlockedSession, String> {
-    require_app_password(new_password)?;
+    require_good_new_password(new_password)?;
     let algorithm = crate::IdentityAlgorithm::from_wire_id(algorithm)?;
     let ident = crate::reset_password_with_secret_hex_v1(
         &cfg(app_namespace),
@@ -469,6 +534,15 @@ fn install_unlocked(
         public_key_hex,
         identity_wire,
     })
+}
+
+/// "Hide my address" in settings: every call goes through the bridge.
+pub fn hide_address(app_namespace: &str) -> bool {
+    crate::address_privacy::hidden_from_everyone(Some(app_namespace))
+}
+
+pub fn set_hide_address(app_namespace: &str, hide: bool) -> Result<(), String> {
+    preferences_v1::hide_address_set(&cfg(app_namespace), hide).map_err(|e| e.to_string())
 }
 
 pub fn ui_locale(app_namespace: &str) -> Option<String> {

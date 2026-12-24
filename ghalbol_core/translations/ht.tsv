@@ -259,6 +259,7 @@ msg_password_changed	Modpas la chanje. Ekspòte yon nouvo sovgad. Ansyen sovgad 
 msg_enter_current_and_new	Antre modpas kounye a ak yon nouvo modpas.
 msg_passwords_do_not_match	Nouvo modpas la ak konfimasyon an pa menm.
 msg_choose_different_password	Chwazi yon lòt modpas.
+msg_password_advice	Sèvi ak omwen 8 karaktè. Kèk mo ki pa gen rapò youn ak lòt fasil pou sonje epi difisil pou devine.
 msg_still_changing_password	Toujou ap chanje modpas…
 msg_unlock_to_send	Debloke pou voye mesaj.
 msg_unlock_app_to_send	Debloke aplikasyon an pou voye mesaj.
@@ -386,3 +387,5 @@ msg_call_missed_voice	Apèl vwa rate
 msg_call_missed_video	Apèl videyo rate
 msg_call_cancelled	{kind} · anile
 msg_call_duration	{kind} · {time}
+hide_address	Kache adrès mwen
+hide_address_warning	Sa etenn apèl dirèk (p2p) yo. Apèl yo pase sou sèvè nou an, kidonk yo ka pi dousman. Yo rete chifre.
