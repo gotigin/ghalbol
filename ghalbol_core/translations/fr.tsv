@@ -60,7 +60,7 @@ about	À propos de Ghal Bol
 about_body	Messagerie chiffrée de bout en bout. Chaque appareil garde son propre historique.
 no_status	Aucun statut
 save_backup	Enregistrez votre sauvegarde
-save_backup_body	Enregistrez la sauvegarde chiffrée avant de discuter. Sans elle et sans le mot de passe de l’app, cette identité est irrécupérable.
+save_backup_body	Enregistrez la sauvegarde chiffrée avant de discuter.
 back	Retour
 join_go	Rejoindre
 add_go	Ajouter le contact
@@ -94,6 +94,7 @@ private_key_hex	Clé privée (hex)
 show	Afficher
 hide	Masquer
 unlock_with_biometrics	Déverrouiller par biométrie
+forgot_password	Mot de passe oublié ?
 delete_identity	Supprimer l’identité de cet appareil
 import_keystore_backup	Importer une sauvegarde du coffre de clés
 import_backup_body	Collez tout le JSON du coffre de clés (le fichier enregistré sous ghalbol-keystore.json). Utilisez le même mot de passe de l’app que sur l’écran de déverrouillage.
@@ -240,6 +241,7 @@ msg_app_namespace_required	L’espace de noms de l’app est requis.
 msg_invalid_app_namespace	Espace de noms de l’app non valide.
 msg_too_many_unlock_attempts	Trop de tentatives de déverrouillage. Réessayez dans un instant.
 msg_wrong_password	Mot de passe incorrect, ou les données enregistrées sont endommagées.
+msg_key_other_identity	Cette clé privée appartient à une autre identité.
 msg_biometric_not_available	Le déverrouillage biométrique n’est pas disponible.
 msg_biometric_enabled	Déverrouillage biométrique activé. Vous pouvez déverrouiller depuis l’écran d’identité.
 msg_identity_deleted	Identité supprimée de cet appareil
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	La sauvegarde collée dépasse {mb} MB
 msg_paste_keystore_backup	Collez la sauvegarde JSON du coffre de clés.
 msg_not_a_backup_json	Cela ne ressemble pas à une sauvegarde JSON du coffre de clés Ghal Bol.
 msg_not_a_backup_file	Ce fichier n’est pas une sauvegarde JSON du coffre de clés.
-msg_reveal_key_warning	Toute personne disposant de cette clé et de votre mot de passe peut contrôler cette identité.
+msg_reveal_key_warning	Toute personne disposant de cette clé peut contrôler cette identité.
 msg_password_changed	Mot de passe changé. Exportez une nouvelle sauvegarde. Les anciennes sauvegardes gardent l’ancien mot de passe.
 msg_enter_current_and_new	Saisissez le mot de passe actuel et un nouveau mot de passe.
 msg_passwords_do_not_match	Le nouveau mot de passe et la confirmation ne correspondent pas.

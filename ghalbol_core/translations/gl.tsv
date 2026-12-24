@@ -60,7 +60,7 @@ about	Acerca de Ghal Bol
 about_body	Mensaxería cifrada de extremo a extremo. Cada dispositivo garda o seu propio historial.
 no_status	Sen estado
 save_backup	Garda a túa copia
-save_backup_body	Garda a copia cifrada antes de usar a conversa. Esta identidade non se pode recuperar sen ela e sen o contrasinal da app.
+save_backup_body	Garda a copia cifrada antes de usar a conversa.
 back	Atrás
 join_go	Unirse
 add_go	Engadir contacto
@@ -94,6 +94,7 @@ private_key_hex	Chave privada (hex)
 show	Mostrar
 hide	Ocultar
 unlock_with_biometrics	Desbloquear con biometría
+forgot_password	Esqueciches o contrasinal?
 delete_identity	Eliminar a identidade deste dispositivo
 import_keystore_backup	Importar copia do almacén de chaves
 import_backup_body	Pega o JSON completo do almacén de chaves (o ficheiro gardado como ghalbol-keystore.json). Usa o mesmo contrasinal da app que escribes na pantalla de desbloqueo.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Precísase o espazo de nomes da app.
 msg_invalid_app_namespace	O espazo de nomes da app non é válido.
 msg_too_many_unlock_attempts	Demasiados intentos de desbloqueo. Téntao de novo nun momento.
 msg_wrong_password	Contrasinal incorrecto, ou os datos gardados están danados.
+msg_key_other_identity	Esta chave privada pertence a outra identidade.
 msg_biometric_not_available	O desbloqueo biométrico non está dispoñible.
 msg_biometric_enabled	Desbloqueo biométrico activado. Podes desbloquear desde a pantalla de identidade.
 msg_identity_deleted	Identidade eliminada deste dispositivo
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	A copia pegada supera os {mb} MB
 msg_paste_keystore_backup	Pega a copia JSON do almacén de chaves.
 msg_not_a_backup_json	Iso non parece unha copia JSON do almacén de chaves de Ghal Bol.
 msg_not_a_backup_file	Ese ficheiro non é unha copia JSON do almacén de chaves.
-msg_reveal_key_warning	Calquera persoa con esta chave e o teu contrasinal pode controlar esta identidade.
+msg_reveal_key_warning	Calquera persoa con esta chave pode controlar esta identidade.
 msg_password_changed	Contrasinal cambiado. Exporta unha copia nova. As copias antigas seguen usando o contrasinal antigo.
 msg_enter_current_and_new	Escribe o contrasinal actual e un novo.
 msg_passwords_do_not_match	O novo contrasinal e a confirmación non coinciden.

@@ -1,5 +1,6 @@
 //! Unified message state (E) — single on-disk transcript for all LAN/WAN paths.
-//! Full read/write access to `chat_transcript_v1.json` (Makepad [ChatTranscriptStore] is read-only reload).
+//! Full read/write access to the chat transcript, encrypted on disk by [`crate::local_store`].
+//! The unencrypted `chat_transcript_v1.json` of earlier versions is taken in on first read.
 
 use std::collections::{HashMap, HashSet};
 use std::fs::{self, File, OpenOptions};
@@ -11,6 +12,7 @@ use serde_json::Value;
 use thiserror::Error;
 
 use crate::app_paths::{chat_transcript_v1_path, storage_config_for_namespace};
+use crate::local_store::{self, Document};
 use crate::contacts_v1::{find_by_peer_id, find_by_public_key, is_valid_public_key_hex};
 use crate::flow_log;
 use crate::public_key_util::{
@@ -455,7 +457,8 @@ fn adopt_durable_tmp(path: &Path, tmp_path: &Path) -> Result<(), TranscriptStore
     Ok(())
 }
 
-pub(crate) fn read_root_unlocked(path: &Path) -> Result<Value, TranscriptStoreError> {
+/// The unencrypted file earlier versions wrote, including what an interrupted save left in its tmp.
+fn read_plain_root(path: &Path) -> Result<Value, TranscriptStoreError> {
     let tmp_path = path.with_extension("json.tmp");
     let main_raw = read_root_bytes_capped(path)?;
     let tmp_raw = read_root_bytes_capped(&tmp_path)?;
@@ -497,26 +500,96 @@ pub(crate) fn read_root_unlocked(path: &Path) -> Result<Value, TranscriptStoreEr
     Ok(serde_json::json!({}))
 }
 
-fn write_root_unlocked(path: &Path, root: &Value) -> Result<(), TranscriptStoreError> {
-    use std::io::Write;
-    if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent)?;
+fn chats_document(path: &Path) -> Document<'_> {
+    Document {
+        plain: path,
+        label: "chats",
+        max_bytes: MAX_TRANSCRIPT_JSON_BYTES,
     }
-    let json = serde_json::to_string_pretty(root)?;
-    let tmp = path.with_extension("json.tmp");
-    {
-        let mut f = fs::File::create(&tmp)?;
-        f.write_all(json.as_bytes())?;
-        // Durable before rename so a crash mid-write cannot leave a truncated final file.
-        f.sync_all()?;
+}
+
+/// `path` names the store by its unencrypted file; the data itself is in the sealed document.
+/// An unencrypted file found next to it is merged in and removed here, before anything is returned.
+pub(crate) fn read_root_unlocked(path: &Path) -> Result<Value, TranscriptStoreError> {
+    let doc = chats_document(path);
+    let key = local_store::current_key()?;
+    let sealed = match doc.read(&key)? {
+        Some(json) => serde_json::from_slice(&json)?,
+        None => serde_json::json!({}),
+    };
+    if !doc.has_plain() {
+        return Ok(sealed);
     }
-    fs::rename(&tmp, path)?;
-    // Best-effort directory fsync so the rename itself survives power loss (Unix).
-    if let Some(parent) = path.parent() {
-        if let Ok(dir) = fs::File::open(parent) {
-            let _ = dir.sync_all();
+    let unreadable = doc.unreadable_plain(plain_is_readable)?;
+    let merged = merge_roots(sealed, read_plain_root(path)?);
+    doc.replace_plain(&key, &serde_json::to_vec(&merged)?, &unreadable)?;
+    Ok(merged)
+}
+
+fn plain_is_readable(path: &Path) -> Result<bool, TranscriptStoreError> {
+    Ok(read_root_bytes_capped(path)?
+        .as_deref()
+        .and_then(decode_root_lenient)
+        .is_some())
+}
+
+/// Add every thread and line of `from` that `into` lacks.
+fn merge_roots(mut into: Value, from: Value) -> Value {
+    let (Some(into_ns), Value::Object(from_ns)) = (into.as_object_mut(), from) else {
+        return into;
+    };
+    for (ns, threads) in from_ns {
+        let Value::Object(threads) = threads else {
+            continue;
+        };
+        let target = into_ns.entry(ns).or_insert_with(|| serde_json::json!({}));
+        let Some(target) = target.as_object_mut() else {
+            continue;
+        };
+        for (conversation, lines) in threads {
+            match target.get_mut(&conversation) {
+                Some(have) => *have = merge_threads(have, &lines),
+                None => {
+                    target.insert(conversation, lines);
+                }
+            }
         }
     }
+    into
+}
+
+fn merge_threads(have: &Value, add: &Value) -> Value {
+    let parse = |v: &Value| -> Vec<StoredChatLine> {
+        v.as_array()
+            .map(|a| a.iter().filter_map(StoredChatLine::from_json).collect())
+            .unwrap_or_default()
+    };
+    let mut lines = parse(have);
+    let known: HashSet<String> = lines.iter().map(|l| l.local_id.clone()).collect();
+    lines.extend(parse(add).into_iter().filter(|l| {
+        // Lines with a message id are matched by `dedupe_lines`.
+        !l.message_id.as_deref().unwrap_or("").trim().is_empty() || !known.contains(&l.local_id)
+    }));
+    Value::Array(dedupe_lines(lines).iter().map(|l| l.to_json()).collect())
+}
+
+fn write_root_unlocked(path: &Path, root: &Value) -> Result<(), TranscriptStoreError> {
+    let json = serde_json::to_vec(root)?;
+    chats_document(path).write(&local_store::current_key()?, &json)?;
+    Ok(())
+}
+
+/// Take in the unencrypted transcript of an abandoned folder, then remove it there.
+pub(crate) fn absorb_plain_transcript(
+    app_namespace: &str,
+    abandoned: &Path,
+) -> Result<(), TranscriptStoreError> {
+    let (_guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
+    let old = chats_document(abandoned);
+    let unreadable = old.unreadable_plain(plain_is_readable)?;
+    let merged = merge_roots(read_root_unlocked(&path)?, read_plain_root(abandoned)?);
+    write_root_unlocked(&path, &merged)?;
+    old.discard_plain(&local_store::current_key()?, &unreadable, &path)?;
     Ok(())
 }
 
@@ -1095,7 +1168,7 @@ pub fn patch_inbound_read_ack_sent_at_path(
 ) -> Result<bool, TranscriptStoreError> {
     with_transcript_path(path, |path| {
         let mid = message_id.trim();
-        if mid.is_empty() || !path.exists() {
+        if mid.is_empty() {
             return Ok(false);
         }
         let mut all = read_root_unlocked(path)?;
@@ -1169,7 +1242,7 @@ pub fn patch_inbound_played_ack_sent_at_path(
 ) -> Result<bool, TranscriptStoreError> {
     with_transcript_path(path, |path| {
         let mid = message_id.trim();
-        if mid.is_empty() || !path.exists() {
+        if mid.is_empty() {
             return Ok(false);
         }
         let mut all = read_root_unlocked(path)?;
@@ -1197,6 +1270,94 @@ pub fn patch_inbound_played_ack_sent_global(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// What an earlier version would have on disk: the same chats, unencrypted, and no sealed file.
+    fn as_earlier_version(path: &Path) -> String {
+        let json = serde_json::to_string_pretty(&read_root_unlocked(path).unwrap()).unwrap();
+        let key = local_store::current_key().unwrap();
+        fs::remove_file(chats_document(path).sealed_path(&key)).unwrap();
+        json
+    }
+
+    fn line(id: &str, mid: Option<&str>, text: &str, at: i64) -> StoredChatLine {
+        StoredChatLine::from_json(&serde_json::json!({
+            "local_id": id,
+            "message_id": mid,
+            "text": text,
+            "outgoing": true,
+            "delivery": "sent",
+            "created_at_ms": at,
+        }))
+        .unwrap()
+    }
+
+    #[test]
+    fn unencrypted_chats_are_taken_in_and_removed() {
+        let _guard = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let td = tempfile::TempDir::new().unwrap();
+        crate::app_paths::configure_android_data_directory(td.path().to_str().unwrap());
+        let ns = "dev.transcript.move";
+        let path = resolve_transcript_path(ns).unwrap();
+        append_if_new(ns, "peer", line("a", Some("m1"), "meet at noon", 1)).unwrap();
+        append_if_new(ns, "peer", line("call", None, "call note", 2)).unwrap();
+        let plain = as_earlier_version(&path);
+        fs::write(&path, &plain).unwrap();
+
+        let texts = || -> Vec<String> {
+            load_merged(ns, &["peer".to_string()], None)
+                .unwrap()
+                .into_iter()
+                .map(|l| l.text)
+                .collect()
+        };
+        assert_eq!(texts(), ["meet at noon", "call note"]);
+        assert!(!path.exists());
+        for entry in fs::read_dir(path.parent().unwrap()).unwrap().flatten() {
+            let raw = fs::read(entry.path()).unwrap();
+            assert!(!raw.windows(4).any(|w| w == b"noon"), "{entry:?}");
+        }
+
+        // Crash after the encrypted file was written but before the old one was removed, with a
+        // message that arrived since: nothing is lost and nothing doubles.
+        append_if_new(ns, "peer", line("b", Some("m2"), "later", 3)).unwrap();
+        fs::write(&path, &plain).unwrap();
+        assert_eq!(texts(), ["meet at noon", "call note", "later"]);
+        assert!(!path.exists());
+    }
+
+    #[test]
+    fn unreadable_plain_file_is_kept_but_encrypted() {
+        let _guard = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let td = tempfile::TempDir::new().unwrap();
+        crate::app_paths::configure_android_data_directory(td.path().to_str().unwrap());
+        let ns = "dev.transcript.unreadable";
+        let path = resolve_transcript_path(ns).unwrap();
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(&path, "<<meet at noon>>").unwrap();
+        assert!(load_merged(ns, &["peer".to_string()], None).unwrap().is_empty());
+        assert!(!path.exists());
+        let kept = fs::read_dir(path.parent().unwrap())
+            .unwrap()
+            .flatten()
+            .find(|e| e.file_name().to_string_lossy().contains("unreadable"))
+            .unwrap();
+        let raw = fs::read(kept.path()).unwrap();
+        assert!(!raw.windows(4).any(|w| w == b"noon"));
+        let key = local_store::current_key().unwrap();
+        assert_eq!(key.open("chat_transcript_v1.json", raw).unwrap(), b"<<meet at noon>>");
+
+        // A half-written tmp next to a good file must not stop the good one.
+        let good = serde_json::json!({ ns: { "peer": [line("a", Some("m1"), "ok", 1).to_json()] } });
+        fs::write(&path, good.to_string()).unwrap();
+        let tmp = path.with_extension("json.tmp");
+        fs::write(&tmp, "{\"cut").unwrap();
+        assert_eq!(load_merged(ns, &["peer".to_string()], None).unwrap().len(), 1);
+        assert!(!path.exists() && !tmp.exists());
+    }
 
     #[test]
     fn delivery_rank_monotonic_read_wins() {
@@ -1554,7 +1715,7 @@ mod tests {
             },
         )
         .unwrap();
-        let good = fs::read_to_string(&path).unwrap();
+        let good = as_earlier_version(&path);
         fs::write(&path, format!("{good}<<<<corrupt>>>>")).unwrap();
         append_if_new(
             ns,
@@ -1815,7 +1976,7 @@ mod tests {
             },
         )
         .unwrap();
-        let good = fs::read(&path).unwrap();
+        let good = as_earlier_version(&path);
         fs::write(&path, &[0xff, 0xfe, 0x80]).unwrap();
         fs::write(&tmp, &good).unwrap();
         let rows = load_merged(ns, &["peerpk".to_string()], None).unwrap();
@@ -1862,9 +2023,9 @@ mod tests {
             local_path: None,
         };
         append_if_new(ns, pk, line("a", "stale-only", "mid-a")).unwrap();
-        let stale_main = fs::read_to_string(&path).unwrap();
+        let stale_main = serde_json::to_string(&read_root_unlocked(&path).unwrap()).unwrap();
         append_if_new(ns, pk, line("b", "from-tmp", "mid-b")).unwrap();
-        let durable_tmp = fs::read_to_string(&path).unwrap();
+        let durable_tmp = as_earlier_version(&path);
         fs::write(&path, stale_main).unwrap();
         thread::sleep(Duration::from_millis(20));
         fs::write(&tmp, durable_tmp).unwrap();
@@ -1874,8 +2035,8 @@ mod tests {
         assert_eq!(rows[0].text, "stale-only");
         assert_eq!(rows[1].text, "from-tmp");
         assert!(!tmp.exists());
-        let promoted = fs::read_to_string(&path).unwrap();
-        assert!(promoted.contains("from-tmp"));
+        assert!(!path.exists());
+        assert!(read_root_unlocked(&path).unwrap().to_string().contains("from-tmp"));
     }
 
     #[test]
@@ -1980,7 +2141,7 @@ mod tests {
         let rows = load_merged(ns, &[pk.to_string()], None).unwrap();
         assert_eq!(rows.len(), 1);
         assert_eq!(rows[0].text, "kept");
-        let raw = fs::read_to_string(&path).unwrap();
+        let raw = read_root_unlocked(&path).unwrap().to_string();
         assert!(!raw.contains("rejected"));
     }
 

@@ -56,7 +56,7 @@ about	Ghal Bol विशीं
 about_body	एंड-टू-एंड एनक्रिप्ट केल्लो मेसेंजर. दर एक डिव्हायस आपलो चॅट रेकॉर्ड आपूणूच दवरता.
 no_status	स्टेटस घाला ना
 save_backup	तुमचो बॅकअप सांबाळात
-save_backup_body	चॅट वापरचे पयलीं एनक्रिप्ट केल्लो बॅकअप सांबाळात. हो बॅकअप आनी तुमचो ॲप पासवर्ड नासतना ही वळख परत मेळोवंक जायना.
+save_backup_body	चॅट वापरचे पयलीं एनक्रिप्ट केल्लो बॅकअप सांबाळात.
 back	फाटीं
 join_go	जोडात
 add_go	संपर्क जोडात
@@ -88,6 +88,7 @@ private_key_hex	प्रायव्हेट की (हेक्स)
 show	दाखयात
 hide	लिपयात
 unlock_with_biometrics	बायोमेट्रिकान अनलॉक करात
+forgot_password	पासवर्ड विसरले?
 delete_identity	ह्या डिव्हायसाचेर वळख काडून उडयात
 import_keystore_backup	कीस्टोर बॅकअप इम्पोर्ट करात
 import_backup_body	पुराय कीस्टोर JSON पेस्ट करात (ghalbol-keystore.json नांवान सांबाळिल्ली फायल). अनलॉक स्क्रीनार तुमी घालतात तोच ॲप पासवर्ड वापरात.
@@ -222,6 +223,7 @@ msg_app_namespace_required	ॲप नेमस्पेस गरजेचें
 msg_invalid_app_namespace	ॲप नेमस्पेस चुकीचें.
 msg_too_many_unlock_attempts	अनलॉक करपाचे चड प्रयत्न जाले. थोड्या वेळान परत प्रयत्न करात.
 msg_wrong_password	चुकीचो पासवर्ड, वा सांबाळिल्लो डेटा बिगडला.
+msg_key_other_identity	ही प्रायव्हेट की दुसऱ्या वळखीची आसा.
 msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध ना.
 msg_biometric_enabled	बायोमेट्रिक अनलॉक सुरू जालें. तुमी वळखीच्या स्क्रीनावयल्यान अनलॉक करूंक शकतात.
 msg_identity_deleted	ह्या डिव्हायसावयल्यान वळख काडून उडयली
@@ -233,7 +235,7 @@ msg_backup_paste_too_large	पेस्ट केल्लो बॅकअप {m
 msg_paste_keystore_backup	कीस्टोर JSON बॅकअप पेस्ट करात.
 msg_not_a_backup_json	हें Ghal Bol कीस्टोर बॅकअप JSON भशेन दिसना.
 msg_not_a_backup_file	ही फायल कीस्टोर बॅकअप JSON न्हय.
-msg_reveal_key_warning	जाचे कडेन ही की आनी तुमचो पासवर्ड आसा, तो ही वळख चलोवंक शकता.
+msg_reveal_key_warning	जाचे कडेन ही की आसा, तो ही वळख चलोवंक शकता.
 msg_password_changed	पासवर्ड बदल्लो. नवो बॅकअप एक्सपोर्ट करात. पोरने बॅकअप पोरन्या पासवर्डानूच उगडटात.
 msg_enter_current_and_new	सद्याचो पासवर्ड आनी एक नवो पासवर्ड घालात.
 msg_passwords_do_not_match	नवो पासवर्ड आनी खात्रेचो पासवर्ड जुळनात.

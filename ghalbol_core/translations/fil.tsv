@@ -56,7 +56,7 @@ about	Tungkol sa Ghal Bol
 about_body	Messenger na naka-encrypt mula dulo hanggang dulo. Bawat device ay may sariling kopya ng usapan.
 no_status	Walang nakatakdang status
 save_backup	I-save ang iyong backup
-save_backup_body	I-save ang naka-encrypt na backup bago gumamit ng chat. Hindi na mababawi ang identity na ito kung wala ito at ang password ng app mo.
+save_backup_body	I-save ang naka-encrypt na backup bago gumamit ng chat.
 back	Bumalik
 join_go	Sumali
 add_go	Idagdag ang contact
@@ -88,6 +88,7 @@ private_key_hex	Pribadong key (hex)
 show	Ipakita
 hide	Itago
 unlock_with_biometrics	I-unlock gamit ang biometrics
+forgot_password	Nakalimutan ang password?
 delete_identity	Burahin ang identity sa device na ito
 import_keystore_backup	Mag-import ng backup ng keystore
 import_backup_body	I-paste ang buong JSON ng keystore (ang file na na-save bilang ghalbol-keystore.json). Gamitin ang parehong password ng app na inilalagay mo sa screen ng pag-unlock.
@@ -222,6 +223,7 @@ msg_app_namespace_required	Kailangan ang namespace ng app.
 msg_invalid_app_namespace	Hindi valid ang namespace ng app.
 msg_too_many_unlock_attempts	Masyadong maraming pagsubok na mag-unlock. Subukan ulit mamaya.
 msg_wrong_password	Mali ang password, o sira ang naka-save na data.
+msg_key_other_identity	Ang pribadong key na ito ay sa ibang identity.
 msg_biometric_not_available	Hindi available ang biometric unlock.
 msg_biometric_enabled	Naka-on na ang biometric unlock. Puwede kang mag-unlock mula sa screen ng identity.
 msg_identity_deleted	Nabura ang identity sa device na ito
@@ -233,7 +235,7 @@ msg_backup_paste_too_large	Mas malaki sa {mb} MB ang na-paste na backup
 msg_paste_keystore_backup	I-paste ang JSON backup ng keystore.
 msg_not_a_backup_json	Mukhang hindi ito JSON backup ng keystore ng Ghal Bol.
 msg_not_a_backup_file	Hindi JSON backup ng keystore ang file na iyon.
-msg_reveal_key_warning	Sinumang may key na ito at ang iyong password ay makokontrol ang identity na ito.
+msg_reveal_key_warning	Sinumang may key na ito ay makokontrol ang identity na ito.
 msg_password_changed	Napalitan ang password. Mag-export ng bagong backup. Ginagamit pa rin ng mga lumang backup ang lumang password.
 msg_enter_current_and_new	Ilagay ang kasalukuyang password at ang bagong password.
 msg_passwords_do_not_match	Hindi magkatugma ang bagong password at ang kumpirmasyon.

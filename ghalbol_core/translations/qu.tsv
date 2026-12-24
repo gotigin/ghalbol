@@ -60,7 +60,7 @@ about	Ghal Bolmanta
 about_body	Puntanmanta puntankama pakasqa willakuy app. Sapa antachan kikin rimanakuy qillqasqanta waqaychan.
 no_status	Mana imayna kasqa kanchu
 save_backup	Waqaychasqaykita waqaychay
-save_backup_body	Rimanakuyta llamk'achinaykipaq ñawpaqta pakasqa waqaychasqata waqaychay. Mana chaywan app pakasqa simiykiwan kaqtinqa, kay runa kayqa manam kutichiy atikunchu.
+save_backup_body	Rimanakuyta llamk'achinaykipaq ñawpaqta pakasqa waqaychasqata waqaychay.
 back	Kutiy
 join_go	Yaykuy
 add_go	Kontaktota yapay
@@ -94,6 +94,7 @@ private_key_hex	Pakasqa kichana (hex)
 show	Rikuchiy
 hide	Pakay
 unlock_with_biometrics	Biometríawan kichay
+forgot_password	Pakasqa simita qunqarqankichu?
 delete_identity	Kay antachapi runa kayta pichay
 import_keystore_backup	Kichana waqaychanapa waqaychasqanta apamuy
 import_backup_body	Kichana waqaychanapa lliw JSON nisqanta k'askachiy (ghalbol-keystore.json sutiwan waqaychasqa archivo). Kichana pantallapi qillqasqayki kikin app pakasqa simita llamk'achiy.
@@ -240,6 +241,7 @@ msg_app_namespace_required	App suti suyum munakun.
 msg_invalid_app_namespace	App suti suyuqa manam allinchu.
 msg_too_many_unlock_attempts	Ancha achka kutitam kichayta munarqanki. Pisi qhipallata wakmanta ruway.
 msg_wrong_password	Pakasqa simiqa manam allinchu, utaq waqaychasqa willakunakuna waqllisqam.
+msg_key_other_identity	Kay pakasqa kichanaqa huk runa kaypaqmi.
 msg_biometric_not_available	Biometría kichayqa manam kanchu.
 msg_biometric_enabled	Biometría kichay hap'ichisqa. Runa kay pantallamanta kichawaqmi.
 msg_identity_deleted	Runa kay kay antachamanta pichasqa
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	K'askachisqa waqaychasqaqa {mb} MB nisqamanta aswan h
 msg_paste_keystore_backup	Kichana waqaychanapa JSON waqaychasqanta k'askachiy.
 msg_not_a_backup_json	Chayqa manam Ghal Bol kichana waqaychanapa JSON waqaychasqanchu rikch'akun.
 msg_not_a_backup_file	Chay archivoqa manam kichana waqaychanapa JSON waqaychasqanchu.
-msg_reveal_key_warning	Pipas kay kichanayuq pakasqa simiykiyuq kaspaqa kay runa kayta kamachinmanmi.
+msg_reveal_key_warning	Pipas kay kichanayuq kaspaqa kay runa kayta kamachinmanmi.
 msg_password_changed	Pakasqa simi tikrasqa. Musuq waqaychasqata hurquy. Ñawpaq waqaychasqakunaqa mawk'a pakasqa simiwanraqmi llamk'anku.
 msg_enter_current_and_new	Kunan pakasqa simita musuq pakasqa simitawan qillqay.
 msg_passwords_do_not_match	Musuq pakasqa simi takyachiywan manam kaqllachu.

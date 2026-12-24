@@ -4,6 +4,9 @@ All 113 packs in `ghalbol_core/translations/` were written on 2026-12-19 by Clau
 translator). They pass the format tests (every key, placeholders, nothing left in English), but
 wording has not been read by native speakers. Notes below are the translators' own doubts, per pack.
 
+**Added 2026-12-24, also unread:** `forgot_password` and `msg_key_other_identity` in every pack, and
+`msg_reveal_key_warning` shortened to say that the private key alone is enough.
+
 **Most in need of a native rewrite or full review:** `lep` (Lepcha, Latin transliteration; no
 Lepcha-script font in the app), `trp` (Kokborok), `sat` (Santali), `tcy` (Tulu), `qu` (Quechua),
 `gn` (Guarani), `grt` (Garo), `kha` (Khasi), `xh` (Xhosa), `mni` (Manipuri), `brx` (Bodo).

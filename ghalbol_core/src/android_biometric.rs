@@ -59,6 +59,18 @@ mod imp {
         Ok(buf.into_iter().map(|b| b as u8).collect())
     }
 
+    pub fn leave_secret_fields() -> Result<(), String> {
+        with_activity(|env, activity| {
+            let left =
+                env.call_method(activity, jni_str!("leaveSecretField"), jni_sig!("()V"), &[]);
+            // A Java error left pending would stop the app at its next call.
+            if left.is_err() {
+                env.exception_clear();
+            }
+            left.map(|_| ())
+        })
+    }
+
     pub fn biometric_hardware_available() -> Result<bool, String> {
         with_activity(|env, activity| {
             let helper =
@@ -293,6 +305,9 @@ pub fn disable_biometric(_namespace: &str) {}
 pub fn biometric_unlock_password(_namespace: &str) -> Result<Zeroizing<String>, String> {
     Err("not available".into())
 }
+
+#[cfg(target_os = "android")]
+pub(crate) use imp::leave_secret_fields;
 
 pub(crate) fn on_identity_removed(namespace: &str) {
     disable_biometric(namespace);

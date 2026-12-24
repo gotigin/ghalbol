@@ -131,7 +131,7 @@ Identity may still be used for **signatures** on envelopes (algorithm-specific v
 |---------|--------------|-------|--------|
 | Connect invite URI | path / query | Full `Identity` wire; format **v3** shipped (`global_alias`, algo-aware) | v2 still parsed for older QR/links |
 | `ghalbol_connect_v1` wire map | `public_key_hex` | Full identity wire (algo prefix when non-secp) | — |
-| [`contacts_v1.json`](../ghalbol_core/src/contacts_v1.rs) | contact key | Full identity wire | — |
+| [contacts](../ghalbol_core/src/contacts_v1.rs) | contact key | Full identity wire | — |
 | [`keystore_v1.json`](../ghalbol_core/src/keystore_v1.rs) | `identity_algorithm` + encrypted secret | secp256k1 default; ed25519/ecdsa-p256 optional | — |
 | DM frames ([`ghalbol_msg_v1`](GHALBOL_DM_MSG_V1.md)) | `sender_public_key_hex` | Identity wire; mailbox seal for all three algos; transport KEM v2 when online | — |
 | Coord `GET /v1/peers/{[algo:]hex}` | path key | Identity wire (URL-encoded) | — |
@@ -236,7 +236,7 @@ Phases 0–4 track feature completeness in the repo. **All shipping apps use the
 - Wire: `format_version: 3`, `identity_wire`, optional `global_alias` (`connect_invite_v1.rs`).
 - URI path segment remains the identity wire; `?alias=` is a hint mapped to `global_alias` on encode.
 - v2 invites (`public_key_hex`, `peer_alias`) still parse; new emits use v3.
-- **Global alias** travels on invites and may seed a contact row; **local alias** (`display_alias` in `contacts_v1.json`) is per-device only.
+- **Global alias** travels on invites and may seed a contact row; **local alias** (`display_alias` in the encrypted contacts) is per-device only.
 
 ---
 

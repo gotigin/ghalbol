@@ -60,7 +60,7 @@ about	Konsènan Ghal Bol
 about_body	Mesaj chifre de bout an bout. Chak aparèy kenbe pwòp istwa konvèsasyon pa l.
 no_status	Pa gen estati
 save_backup	Sere sovgad ou
-save_backup_body	Sere sovgad chifre a anvan w sèvi ak chat la. Yo pa ka rekipere idantite sa a san li ak modpas aplikasyon an.
+save_backup_body	Sere sovgad chifre a anvan w sèvi ak chat la.
 back	Retounen
 join_go	Antre
 add_go	Ajoute kontak
@@ -94,6 +94,7 @@ private_key_hex	Kle prive (hex)
 show	Montre
 hide	Kache
 unlock_with_biometrics	Debloke ak biyometri
+forgot_password	Ou bliye modpas la?
 delete_identity	Efase idantite sou aparèy sa a
 import_keystore_backup	Enpòte sovgad depo kle
 import_backup_body	Kole tout JSON depo kle a (fichye ki sere sou non ghalbol-keystore.json). Sèvi ak menm modpas aplikasyon ou tape sou ekran deblokaj la.
@@ -240,6 +241,7 @@ msg_app_namespace_required	Ou bezwen espas non aplikasyon an.
 msg_invalid_app_namespace	Espas non aplikasyon an pa valab.
 msg_too_many_unlock_attempts	Twòp tantativ deblokaj. Eseye ankò talè.
 msg_wrong_password	Modpas la pa bon, oswa done ki sere yo domaje.
+msg_key_other_identity	Kle prive sa a se pou yon lòt idantite.
 msg_biometric_not_available	Deblokaj biyometrik pa disponib.
 msg_biometric_enabled	Deblokaj biyometrik aktive. Ou ka debloke sou ekran idantite a.
 msg_identity_deleted	Idantite efase sou aparèy sa a
@@ -251,7 +253,7 @@ msg_backup_paste_too_large	Sovgad ou kole a depase {mb} MB
 msg_paste_keystore_backup	Kole sovgad JSON depo kle a.
 msg_not_a_backup_json	Sa pa sanble yon sovgad JSON depo kle Ghal Bol.
 msg_not_a_backup_file	Fichye sa a pa yon sovgad JSON depo kle.
-msg_reveal_key_warning	Nenpòt moun ki gen kle sa a ak modpas ou ka kontwole idantite sa a.
+msg_reveal_key_warning	Nenpòt moun ki gen kle sa a ka kontwole idantite sa a.
 msg_password_changed	Modpas la chanje. Ekspòte yon nouvo sovgad. Ansyen sovgad yo toujou sèvi ak ansyen modpas la.
 msg_enter_current_and_new	Antre modpas kounye a ak yon nouvo modpas.
 msg_passwords_do_not_match	Nouvo modpas la ak konfimasyon an pa menm.

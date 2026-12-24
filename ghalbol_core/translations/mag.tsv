@@ -56,7 +56,7 @@ about	Ghal Bol के बारे में
 about_body	एंड-टू-एंड एन्क्रिप्टेड मैसेंजर। हर डिवाइस अपन बातचीत अलगे रखऽ हे।
 no_status	कोई स्टेटस नञ हे
 save_backup	अपन बैकअप सहेजऽ
-save_backup_body	चैट से पहिले एन्क्रिप्टेड बैकअप सहेजऽ। बैकअप आउ ऐप पासवर्ड बिना ई पहचान फेनु नञ मिलतइ।
+save_backup_body	चैट से पहिले एन्क्रिप्टेड बैकअप सहेजऽ।
 back	वापस
 join_go	जुड़ऽ
 add_go	संपर्क जोड़ऽ
@@ -88,6 +88,7 @@ private_key_hex	निजी चाबी (हेक्स)
 show	देखावऽ
 hide	नुकावऽ
 unlock_with_biometrics	बायोमेट्रिक से अनलॉक करऽ
+forgot_password	पासवर्ड भुला गेलइ?
 delete_identity	ई डिवाइस से पहचान मिटावऽ
 import_keystore_backup	कीस्टोर बैकअप इंपोर्ट करऽ
 import_backup_body	पूरा कीस्टोर JSON चिपकावऽ (जे फाइल ghalbol-keystore.json नाम से सहेजल हे)। उहे ऐप पासवर्ड लगावऽ जे अनलॉक स्क्रीन पर लिखऽ हऽ।
@@ -222,6 +223,7 @@ msg_app_namespace_required	ऐप नेमस्पेस जरूरी ह�
 msg_invalid_app_namespace	ऐप नेमस्पेस सही नञ हे।
 msg_too_many_unlock_attempts	अनलॉक करे के बहुत कोसिस हो गेल। तनी देर बाद फेनु आजमावऽ।
 msg_wrong_password	पासवर्ड गलत हे, भा सहेजल डेटा खराब हो गेल हे।
+msg_key_other_identity	ई निजी चाबी कोनो दोसर पहचान के हई।
 msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नञ हे।
 msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू हो गेल। अपने पहचान वला स्क्रीन से अनलॉक कर सकऽ हऽ।
 msg_identity_deleted	पहचान ई डिवाइस से मिटा देल गेल
@@ -233,7 +235,7 @@ msg_backup_paste_too_large	चिपकावल बैकअप {mb} MB से 
 msg_paste_keystore_backup	कीस्टोर JSON बैकअप चिपकावऽ।
 msg_not_a_backup_json	ई Ghal Bol कीस्टोर बैकअप JSON नियन नञ लगऽ हे।
 msg_not_a_backup_file	ई फाइल कीस्टोर बैकअप JSON नञ हे।
-msg_reveal_key_warning	जेकरा भिर ई चाबी आउ अपने के पासवर्ड होतइ, ऊ ई पहचान चला सकऽ हे।
+msg_reveal_key_warning	जेकरा भिर ई चाबी होतइ, ऊ ई पहचान चला सकऽ हे।
 msg_password_changed	पासवर्ड बदल गेल। नया बैकअप एक्सपोर्ट करऽ। पुरान बैकअप में अभियो पुराने पासवर्ड चलतइ।
 msg_enter_current_and_new	अभी के पासवर्ड आउ नया पासवर्ड लिखऽ।
 msg_passwords_do_not_match	नया पासवर्ड आउ पक्का कइल पासवर्ड मेल नञ खा हे।

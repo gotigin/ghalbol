@@ -84,6 +84,9 @@ pub struct App {
     open_peer: String,
     #[rust]
     seen_open_gen: f64,
+    /// Unlock screen: open with the private key because the app password is forgotten.
+    #[rust]
+    use_key: bool,
     #[rust]
     create_new: bool,
     #[rust]
@@ -287,6 +290,8 @@ impl AppMain for App {
                     self.pending_invite = url;
                 }
             }
+            // Before unlock: a copy opened in another app may be left from the last run.
+            host::remove_opened_copies();
             host::desktop_session_start(&self.namespace);
             if let Some(arg) = std::env::args().skip(1).find(|arg| {
                 let t = arg.trim();
@@ -395,8 +400,10 @@ impl AppMain for App {
         self.ui.handle_event(cx, event, &mut Scope::empty());
         // `roster_list.on_item_tap` bumps `open_gen` during the FingerUp above;
         // that path does not always emit a WidgetAction, so open the room here
-        // rather than waiting for a later Event::Actions.
+        // rather than waiting for a later Event::Actions. Buttons in a chat that call the
+        // script (`on_click`) are the same.
         self.sync_open_chat(cx);
+        self.sync_play(cx);
         if let Event::Signal = event {
             // Pictures come up to 60 times a second: draw them without the full poll.
             let picture_only = take_picture_signal();

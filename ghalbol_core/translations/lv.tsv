@@ -56,7 +56,7 @@ about	Par Ghal Bol
 about_body	Pilnībā šifrēta ziņapmaiņas lietotne. Katra ierīce glabā savu sarakstes vēsturi.
 no_status	Statuss nav iestatīts
 save_backup	Saglabājiet rezerves kopiju
-save_backup_body	Pirms tērzēšanas saglabājiet šifrēto rezerves kopiju. Bez tās un lietotnes paroles šo identitāti nevar atjaunot.
+save_backup_body	Pirms tērzēšanas saglabājiet šifrēto rezerves kopiju.
 back	Atpakaļ
 join_go	Pievienoties
 add_go	Pievienot kontaktu
@@ -88,6 +88,7 @@ private_key_hex	Privātā atslēga (hex)
 show	Rādīt
 hide	Slēpt
 unlock_with_biometrics	Atbloķēt ar biometriju
+forgot_password	Aizmirsāt paroli?
 delete_identity	Dzēst identitāti šajā ierīcē
 import_keystore_backup	Importēt atslēgu krātuves rezerves kopiju
 import_backup_body	Ielīmējiet visu atslēgu krātuves JSON (failu, kas saglabāts kā ghalbol-keystore.json). Izmantojiet to pašu lietotnes paroli, ko ievadāt atbloķēšanas ekrānā.
@@ -222,6 +223,7 @@ msg_app_namespace_required	Nepieciešama lietotnes nosaukumvieta.
 msg_invalid_app_namespace	Nederīga lietotnes nosaukumvieta.
 msg_too_many_unlock_attempts	Pārāk daudz atbloķēšanas mēģinājumu. Drīz mēģiniet vēlreiz.
 msg_wrong_password	Nepareiza parole, vai arī saglabātie dati ir bojāti.
+msg_key_other_identity	Šī privātā atslēga pieder citai identitātei.
 msg_biometric_not_available	Biometriskā atbloķēšana nav pieejama.
 msg_biometric_enabled	Biometriskā atbloķēšana ieslēgta. Varat atbloķēt identitātes ekrānā.
 msg_identity_deleted	Identitāte izdzēsta no šīs ierīces
@@ -233,7 +235,7 @@ msg_backup_paste_too_large	Ielīmētā rezerves kopija ir lielāka par {mb} MB
 msg_paste_keystore_backup	Ielīmējiet atslēgu krātuves JSON rezerves kopiju.
 msg_not_a_backup_json	Tas neizskatās pēc Ghal Bol atslēgu krātuves JSON rezerves kopijas.
 msg_not_a_backup_file	Šis fails nav atslēgu krātuves JSON rezerves kopija.
-msg_reveal_key_warning	Ikviens, kam ir šī atslēga un jūsu parole, var pārvaldīt šo identitāti.
+msg_reveal_key_warning	Ikviens, kam ir šī atslēga, var pārvaldīt šo identitāti.
 msg_password_changed	Parole nomainīta. Eksportējiet jaunu rezerves kopiju. Vecākās rezerves kopijas joprojām izmanto veco paroli.
 msg_enter_current_and_new	Ievadiet pašreizējo paroli un jaunu paroli.
 msg_passwords_do_not_match	Jaunā parole un apstiprinājums nesakrīt.
