@@ -505,14 +505,8 @@ script_mod! {
                                     }
                                 }
                             }
-                            // List and room headers share one colour; without this they ran together.
-                            chat_divider := SolidView{
-                                visible: false
-                                show_bg: true
-                                draw_bg.color: #C5D0DE
-                                width: 1
-                                height: Fill
-                            }
+                            // Drag it to share out the width (`pane_divider.rs`).
+                            chat_divider := PaneDivider{ visible: false }
                             chat_col := SolidView{
                                 show_bg: true
                                 draw_bg.color: #ECE5DD

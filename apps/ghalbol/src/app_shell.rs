@@ -723,10 +723,11 @@ impl App {
         let form_w = (window_w - 48.0).clamp(240.0, 360.0);
         let rail = if window_w >= 1100.0 { 220.0 } else { 176.0 };
         let roster_w = if split && show_chat {
-            (window_w * 0.34).clamp(280.0, 400.0)
+            crate::pane_divider::list_width(window_w, rail, self.chosen_list_w)
         } else {
             0.0
         };
+        self.list_w = roster_w;
         // Cheap fingerprint — geom spam / no-op tab presses must not repaint hub+identity.
         let sig = (window_w as u64)
             ^ ((self.hub_tab as u64) << 40)
@@ -1193,6 +1194,7 @@ impl App {
             true
         });
         self.push_roster_rows(cx, roster);
+        self.chosen_list_w = host::chat_list_width(&self.namespace);
         script_eval!(cx, {
             ui.roster_list.render()
             ui.chat_log.render()
