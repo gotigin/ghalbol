@@ -430,7 +430,7 @@ copy_open	打开我的账号
 copy_use_file	使用我的账号文件
 copy_new_account	使用新账号开始
 old_ask	找回旧消息
-old_ask_body	这个聊天的消息丢失了吗，例如因为您重新安装了应用？对方同意的话，可以把它们发给您。照片和语音消息不会回来。您只为自己删除的消息会回来。
+old_ask_body	这个聊天的消息丢失了吗，例如因为您重新安装了应用？对方同意的话，可以把它们发给您。照片和语音消息不会回来。您只为自己删除的消息，只有在重新安装应用之后才会回来。
 old_ask_text	我的旧消息不见了。可以把我们的聊天再发给我一次吗？
 msg_old_waiting	正在等待答复
 old_tap	点按即可答复
@@ -464,7 +464,7 @@ your_turn_empty	没有人在等你
 your_turn_empty_body	对方最后发言的聊天会显示在这里。
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} 还没有收到这条消息。如果为所有人删除，它会消失，不留痕迹。
+delete_not_arrived	{name} 还没有收到这条消息。如果为所有人删除，它会消失，不留痕迹。如果它已经在发送途中，对方会看到“此消息已删除”。
 delete_arrived	{name} 已经收到这条消息。如果为所有人删除，你们双方都会看到有一条消息已删除。
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

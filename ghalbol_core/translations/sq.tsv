@@ -430,7 +430,7 @@ copy_open	Hap llogarinë time
 copy_use_file	Përdor skedarin e llogarisë sime
 copy_new_account	Fillo me një llogari të re
 old_ask	Kthe mesazhet e vjetra
-old_ask_body	I humbët mesazhet e kësaj bisede, për shembull sepse e instaluat sërish aplikacionin? Personi tjetër mund t'jua dërgojë, nëse pranon. Fotot dhe mesazhet zanore nuk kthehen. Mesazhet që i fshitë vetëm për vete kthehen.
+old_ask_body	I humbët mesazhet e kësaj bisede, për shembull sepse e instaluat sërish aplikacionin? Personi tjetër mund t'jua dërgojë, nëse pranon. Fotot dhe mesazhet zanore nuk kthehen. Mesazhet që i fshitë vetëm për vete kthehen vetëm pasi aplikacioni të instalohet sërish.
 old_ask_text	Mesazhet e mia të vjetra humbën. A mund të ma dërgosh sërish bisedën tonë?
 msg_old_waiting	Në pritje të përgjigjes
 old_tap	Prekni për t'u përgjigjur
@@ -464,7 +464,7 @@ your_turn_empty	Askush nuk ju pret
 your_turn_empty_body	Bisedat shfaqen këtu kur personi tjetër ka shkruar i fundit.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} nuk e ka marrë ende këtë mesazh. Nëse e fshini për të gjithë, zhduket pa lënë gjurmë.
+delete_not_arrived	{name} nuk e ka marrë ende këtë mesazh. Nëse e fshini për të gjithë, zhduket pa lënë gjurmë. Nëse është tashmë në rrugë, atje do të shfaqet «Ky mesazh u fshi».
 delete_arrived	{name} e ka tashmë këtë mesazh. Nëse e fshini për të gjithë, do ta shihni të dy që një mesazh u fshi.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

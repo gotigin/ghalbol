@@ -408,7 +408,7 @@ copy_open	Obre el meu compte
 copy_use_file	Fes servir el fitxer del meu compte
 copy_new_account	Comença amb un compte nou
 old_ask	Recupera els missatges antics
-old_ask_body	Has perdut els missatges d'aquest xat, per exemple perquè has tornat a instal·lar l'aplicació? L'altra persona te'ls pot enviar si hi està d'acord. Les fotos i els missatges de veu no tornen. Els missatges que vas suprimir només per a tu sí que tornen.
+old_ask_body	Has perdut els missatges d'aquest xat, per exemple perquè has tornat a instal·lar l'aplicació? L'altra persona te'ls pot enviar si hi està d'acord. Les fotos i els missatges de veu no tornen. Els missatges que vas suprimir només per a tu tornen només després de tornar a instal·lar l'aplicació.
 old_ask_text	He perdut els missatges antics. Em pots tornar a enviar el nostre xat?
 msg_old_waiting	S'està esperant la resposta
 old_tap	Toca per respondre
@@ -442,7 +442,7 @@ your_turn_empty	Ningú no t’espera
 your_turn_empty_body	Els xats apareixen aquí quan l’altra persona ha escrit l’última.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} encara no ha rebut aquest missatge. Si el suprimeixes per a tothom, desapareixerà sense deixar rastre.
+delete_not_arrived	{name} encara no ha rebut aquest missatge. Si el suprimeixes per a tothom, desapareixerà sense deixar rastre. Si ja està de camí, allà es mostrarà «Aquest missatge s'ha suprimit».
 delete_arrived	{name} ja té aquest missatge. Si el suprimeixes per a tothom, tots dos veureu que s'ha suprimit un missatge.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
