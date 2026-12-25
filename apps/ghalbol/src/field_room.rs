@@ -5,6 +5,9 @@ use crate::App;
 /// Room above the keyboard, in layout points, from which a sheet keeps its button at the bottom.
 const MIN_HEIGHT_FOR_SHEET_BUTTON: f64 = 200.0;
 
+/// What a sheet keeps free below itself, as in `splash_ui.rs`.
+const SHEET_BOTTOM: f64 = 16.0;
+
 /// Draws after the keyboard or the cursor moved in which the page may still change its height.
 const SETTLE_DRAWS: u8 = 4;
 
@@ -50,6 +53,18 @@ impl App {
         self.show_sheet_button(cx, free);
         self.apply_shell_layout(cx);
         self.field_draws = if self.keyboard_up { SETTLE_DRAWS } else { 0 };
+        self.ui.redraw(cx);
+    }
+
+    /// The pages keep Android's bar at the bottom edge free. The keyboard's height counts it too, so
+    /// above the keyboard it would be a strip of nothing.
+    pub(crate) fn keep_edge_free(&mut self, cx: &mut Cx) {
+        let edge = (cx.display_context.safe_area_insets.bottom - self.keyboard_height).max(0.0);
+        for (page, more) in [(ids!(identity_view), 0.0), (ids!(hub_view), 0.0), (ids!(sheet_view), SHEET_BOTTOM)] {
+            if let Some(mut page) = self.ui.view(cx, page).borrow_mut() {
+                page.layout.padding.bottom = edge + more;
+            }
+        }
         self.ui.redraw(cx);
     }
 

@@ -210,6 +210,9 @@ pub struct App {
     /// Points of the window above the keyboard.
     #[rust]
     keyboard_free: f64,
+    /// 0 while it is down, or when it floats.
+    #[rust]
+    keyboard_height: f64,
     /// The height up to which the message box grows, in layout points. 0: as the screen sets it.
     #[rust]
     composer_max: f64,
@@ -454,6 +457,7 @@ impl App {
             // The widths of the columns are set anew with the screens too.
             self.shell_layout_sig = u64::MAX;
             self.composer_max = 0.0;
+            self.keep_edge_free(cx);
             self.apply_shell_layout(cx);
             if self.only_chat {
                 self.sync_only_chat(cx);
@@ -529,6 +533,8 @@ impl App {
             | Event::VirtualKeyboard(VirtualKeyboardEvent::WillShow { height, .. }) => {
                 self.keyboard_up = true;
                 // In landscape the bars would push the message box under the keyboard.
+                self.keyboard_height = *height;
+                self.keep_edge_free(cx);
                 self.keyboard_free = self.window_height - height;
                 self.cramped = self.keyboard_free < MIN_HEIGHT_FOR_CHAT_ACTIONS;
                 self.show_chat_rows(cx);
@@ -545,6 +551,8 @@ impl App {
             // hides the soft keyboard on its own while typing continues.
             Event::VirtualKeyboard(VirtualKeyboardEvent::DidHide { .. }) => {
                 self.keyboard_up = false;
+                self.keyboard_height = 0.0;
+                self.keep_edge_free(cx);
                 self.cramped = false;
                 self.show_chat_rows(cx);
                 self.make_room_for_field(cx, self.window_height);
