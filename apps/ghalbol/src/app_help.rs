@@ -1,10 +1,15 @@
 //! Terms, privacy, help, version, reporting a person, and the note about the app's own failures.
+use std::time::{Duration, Instant};
+
 use makepad_widgets::*;
 use ghalbol_core::host;
 use ghalbol_core::links::{self, Page, SUPPORT_EMAIL};
 use ghalbol_core::problem_note;
 use crate::App;
 use crate::i18n;
+
+/// The clocks notice a pause up to two seconds after the app runs again.
+const LOOK_FOR_PAUSE: Duration = Duration::from_secs(4);
 
 /// The one version number of every package, from `Cargo.toml` (baked by `build.rs`).
 pub(crate) const VERSION: &str = env!("GHALBOL_VERSION");
@@ -102,9 +107,17 @@ impl App {
         if busy {
             return;
         }
-        self.look_at_background = false;
         if host::take_background_notice(&self.namespace) {
+            self.look_at_background = false;
             self.open_page(cx, "background");
+            return;
+        }
+        // Resume can come before the clocks have compared: keep looking until they have.
+        if self
+            .look_at_background_at
+            .is_some_and(|at| at.elapsed() >= LOOK_FOR_PAUSE)
+        {
+            self.look_at_background = false;
         }
     }
 
@@ -112,6 +125,7 @@ impl App {
     #[cfg(target_os = "android")]
     pub(crate) fn look_at_background_again(&mut self, cx: &mut Cx) {
         self.look_at_background = true;
+        self.look_at_background_at = Some(Instant::now());
         if self.page == "background" {
             self.show_background_sheet(cx);
         }

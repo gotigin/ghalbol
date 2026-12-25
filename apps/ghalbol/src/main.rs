@@ -222,6 +222,9 @@ pub struct App {
     /// Back on the screen: the phone may have stopped the app meanwhile.
     #[rust]
     look_at_background: bool,
+    /// When the app came back: a pause is noticed up to two seconds later.
+    #[rust]
+    look_at_background_at: Option<std::time::Instant>,
     /// Account file chosen to open, before its password is given.
     #[rust]
     account_file: Option<Vec<u8>>,
