@@ -46,7 +46,7 @@ Play App Signing uses the **app signing** certificate in `sites/ghalbol/static/.
 
 `--release` / `--apk` are device or sideload builds (production env). `--aab` is the Play bundle. Artifacts land under `target/makepad-android-apk/`.
 
-`minSdkVersion` is **26** (Cargo). `targetSdkVersion` is **36**: Play has refused anything lower since 2026-08-31. The pinned cargo-makepad says 35; `scripts/apply-android-ux-bridge.sh` raises it, and moves the compile SDK to Android 14, which `build_android_app.sh` downloads once. The manifest turns off `enableOnBackInvokedCallback`, because Back goes through `onBackPressed`.
+`minSdkVersion` is **26** (Cargo). `targetSdkVersion` is **36**: Play has refused anything lower since 2026-08-31. The pinned cargo-makepad says 35; `scripts/apply-android-ux-bridge.sh` raises it, and moves the compile SDK to Android 14, which `build_android_app.sh` downloads once. The same script tells D8, which converts the Java part, both the lowest version and Android's own classes; without that a long press ended the app on Android 14 and newer. The manifest turns off `enableOnBackInvokedCallback`, because Back goes through `onBackPressed`.
 
 Manifest already sets `GhalbolBackupAgent` for Android's backup ([ACCOUNT_COPY.md](ACCOUNT_COPY.md)), camera/mic as optional features, `ghalbol://connect`, and verified `https://ghalbol.com/connect`.
 
