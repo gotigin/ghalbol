@@ -460,6 +460,7 @@ pub(crate) mod android_pick {
     pub const ATTACHMENT: LiveId = live_id!(pick_attachment);
     pub const ACCOUNT_FILE: LiveId = live_id!(pick_account_file);
     pub const QR_PICTURE: LiveId = live_id!(pick_qr_picture);
+    pub const SAVED_FILE: LiveId = live_id!(pick_saved_file);
 
     /// Chat that was open when Attach was tapped; the answer may arrive after a room switch.
     static ATTACH_PEER: Mutex<String> = Mutex::new(String::new());
@@ -475,7 +476,7 @@ pub(crate) mod android_pick {
         Picked(LiveId, String),
         Cancelled(LiveId),
         /// The document that the save dialog made.
-        SaveTo(String),
+        SaveTo(LiveId, String),
     }
 
     pub fn open(cx: &mut Cx, id: LiveId, title: &str, filter: Option<(&str, &[&str])>) {
@@ -489,9 +490,9 @@ pub(crate) mod android_pick {
         cx.open_select_file_dialog(dialog);
     }
 
-    /// Ask where the account file goes.
-    pub fn save_account_file(cx: &mut Cx, name: String) {
-        cx.open_save_file_dialog(FileDialog::new().set_id(ACCOUNT_FILE).set_filename(name));
+    /// Ask where a file goes.
+    pub fn ask_where_to_save(cx: &mut Cx, id: LiveId, name: String) {
+        cx.open_save_file_dialog(FileDialog::new().set_id(id).set_filename(name));
     }
 
     pub fn pick_attachment(cx: &mut Cx, peer: &str) {
@@ -510,8 +511,8 @@ pub(crate) mod android_pick {
                 paths.first()?.to_string_lossy().into_owned(),
             )),
             FileDialogAction::FileCancelled { id } => Some(Answer::Cancelled(*id)),
-            FileDialogAction::SaveFileSelected { id, path } if *id == ACCOUNT_FILE => {
-                Some(Answer::SaveTo(path.to_string_lossy().into_owned()))
+            FileDialogAction::SaveFileSelected { id, path } => {
+                Some(Answer::SaveTo(*id, path.to_string_lossy().into_owned()))
             }
             _ => None,
         }
