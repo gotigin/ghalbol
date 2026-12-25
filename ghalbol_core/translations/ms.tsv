@@ -117,7 +117,6 @@ pause	Jeda
 resume	Teruskan
 cancel	Batal
 playing	Dimainkan
-voice_note_secs	Nota suara  {secs} saat
 voice_note_progress	Nota suara  {elapsed} / {total}
 release_to_send	{time} · lepaskan untuk menghantar
 unmute	Nyahsenyap

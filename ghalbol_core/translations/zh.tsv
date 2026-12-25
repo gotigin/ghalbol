@@ -125,7 +125,6 @@ pause	暂停
 resume	继续
 cancel	取消
 playing	正在播放
-voice_note_secs	语音消息  {secs} 秒
 voice_note_progress	语音消息  {elapsed} / {total}
 release_to_send	{time} · 松开发送
 unmute	取消静音

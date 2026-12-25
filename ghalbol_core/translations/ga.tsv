@@ -117,7 +117,6 @@ pause	Cuir ar sos
 resume	Lean ar aghaidh
 cancel	Cealaigh
 playing	Á sheinm
-voice_note_secs	Nóta gutha  {secs}s
 voice_note_progress	Nóta gutha  {elapsed} / {total}
 release_to_send	{time} · scaoil chun é a sheoladh
 unmute	Díbhalbhaigh

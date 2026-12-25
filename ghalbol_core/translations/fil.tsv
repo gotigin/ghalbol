@@ -117,7 +117,6 @@ pause	I-pause
 resume	Ituloy
 cancel	Kanselahin
 playing	Nagpe-play
-voice_note_secs	Mensaheng boses  {secs} seg
 voice_note_progress	Mensaheng boses  {elapsed} / {total}
 release_to_send	{time} · bitawan para ipadala
 unmute	I-unmute

@@ -117,7 +117,6 @@ pause	Түр зогсоох
 resume	Үргэлжлүүлэх
 cancel	Цуцлах
 playing	Тоглуулж байна
-voice_note_secs	Дуут мессеж  {secs} сек
 voice_note_progress	Дуут мессеж  {elapsed} / {total}
 release_to_send	{time} · илгээхийн тулд суллана уу
 unmute	Дуу нээх

@@ -117,7 +117,6 @@ pause	Pausa
 resume	Continua
 cancel	Cancel·la
 playing	S'està reproduint
-voice_note_secs	Nota de veu  {secs} s
 voice_note_progress	Nota de veu  {elapsed} / {total}
 release_to_send	{time} · deixa anar per enviar
 unmute	Activa el so

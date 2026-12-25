@@ -1108,6 +1108,8 @@ impl App {
                 self.configure_secret_field(cx, ids!(secret_input), ids!(secret_eye), true);
                 let pk = session.public_key_hex.clone();
                 self.session = Some(session);
+                self.drafts = host::drafts(&self.namespace);
+                self.drafts_saved = self.drafts.clone();
                 self.use_saved_language(cx);
                 if creating {
                     self.must_choose_copies = true;
@@ -1364,6 +1366,7 @@ impl App {
         }
         self.page.clear();
         self.end_live();
+        self.save_drafts(cx);
         host::lock();
         self.forget_messages(cx);
         self.session = None;
@@ -1373,6 +1376,7 @@ impl App {
         self.set_open_peer(cx, String::new());
         self.composer.clear();
         self.drafts.clear();
+        self.drafts_saved.clear();
         self.filter = Default::default();
         self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
         self.password.clear();
@@ -1737,6 +1741,8 @@ impl App {
         };
         let shown = !line.is_empty();
         let error = self.chat_notice_error;
+        // A label ends where its last letter does, and some, as in Hindi, are drawn a little wider.
+        let line = format!("{line}\u{a0}");
         self.ui.label(cx, ids!(notice_lbl)).set_text(cx, &line);
         self.ui.label(cx, ids!(error_lbl)).set_text(cx, &line);
         self.ui.widget(cx, ids!(notice_box)).set_visible(cx, shown && !error);

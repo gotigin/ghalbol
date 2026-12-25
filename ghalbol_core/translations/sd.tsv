@@ -117,7 +117,6 @@ pause	روڪيو
 resume	جاري رکو
 cancel	رد ڪريو
 playing	هلي رهيو آهي
-voice_note_secs	آواز نوٽ  {secs} سيڪنڊ
 voice_note_progress	آواز نوٽ  {elapsed} / {total}
 release_to_send	{time} · موڪلڻ لاءِ ڇڏيو
 unmute	آواز کوليو

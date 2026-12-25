@@ -117,7 +117,6 @@ pause	Thiridi
 resume	Chaludi
 cancel	Cancel khlaidi
 playing	বাজাইগৗ তং
-voice_note_secs	ভয়েস নোট  {secs} সে.
 voice_note_progress	ভয়েস নোট  {elapsed} / {total}
 release_to_send	{time} · রিখা থাংনাই
 unmute	আনমিউট

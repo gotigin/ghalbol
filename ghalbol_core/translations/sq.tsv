@@ -125,7 +125,6 @@ pause	Vendos në pauzë
 resume	Vazhdo
 cancel	Anulo
 playing	Po luhet
-voice_note_secs	Mesazh zanor  {secs} s
 voice_note_progress	Mesazh zanor  {elapsed} / {total}
 release_to_send	{time} · lësho për ta dërguar
 unmute	Rikthe zërin

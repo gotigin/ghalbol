@@ -125,7 +125,6 @@ pause	ផ្អាក
 resume	បន្ត
 cancel	បោះបង់
 playing	កំពុង​ចាក់
-voice_note_secs	សារ​សំឡេង  {secs} វិនាទី
 voice_note_progress	សារ​សំឡេង  {elapsed} / {total}
 release_to_send	{time} · លែង​ដើម្បី​ផ្ញើ
 unmute	បើក​សំឡេង

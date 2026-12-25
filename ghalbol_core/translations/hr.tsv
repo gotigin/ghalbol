@@ -125,7 +125,6 @@ pause	Pauziraj
 resume	Nastavi
 cancel	Odustani
 playing	Reproducira se
-voice_note_secs	Glasovna poruka  {secs} s
 voice_note_progress	Glasovna poruka  {elapsed} / {total}
 release_to_send	{time} · otpustite za slanje
 unmute	Uključi zvuk

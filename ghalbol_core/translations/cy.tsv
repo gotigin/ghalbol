@@ -117,7 +117,6 @@ pause	Oedi
 resume	Parhau
 cancel	Canslo
 playing	Yn chwarae
-voice_note_secs	Nodyn llais  {secs} e
 voice_note_progress	Nodyn llais  {elapsed} / {total}
 release_to_send	{time} · gollyngwch i anfon
 unmute	Dad-dewi

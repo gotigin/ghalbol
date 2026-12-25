@@ -125,7 +125,6 @@ pause	Pausa
 resume	Fortsätt
 cancel	Avbryt
 playing	Spelar upp
-voice_note_secs	Röstmeddelande  {secs} s
 voice_note_progress	Röstmeddelande  {elapsed} / {total}
 release_to_send	{time} · släpp för att skicka
 unmute	Ljud på

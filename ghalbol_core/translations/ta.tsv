@@ -125,7 +125,6 @@ pause	இடைநிறுத்து
 resume	தொடர்
 cancel	ரத்துசெய்
 playing	இயங்குகிறது
-voice_note_secs	குரல் குறிப்பு  {secs} வி
 voice_note_progress	குரல் குறிப்பு  {elapsed} / {total}
 release_to_send	{time} · அனுப்ப விடுவிக்கவும்
 unmute	ஒலியை இயக்கு

@@ -125,7 +125,6 @@ pause	Pausar
 resume	Continuar
 cancel	Cancelar
 playing	Reproduciendo
-voice_note_secs	Nota de voz  {secs} s
 voice_note_progress	Nota de voz  {elapsed} / {total}
 release_to_send	{time} · suelta para enviar
 unmute	Activar sonido

@@ -125,7 +125,6 @@ pause	Fasilə ver
 resume	Davam et
 cancel	Ləğv et
 playing	Səsləndirilir
-voice_note_secs	Səsli mesaj  {secs} san
 voice_note_progress	Səsli mesaj  {elapsed} / {total}
 release_to_send	{time} · göndərmək üçün buraxın
 unmute	Səsi aç

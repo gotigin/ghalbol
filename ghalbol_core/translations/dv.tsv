@@ -125,7 +125,6 @@ pause	މަޑުކުރޭ
 resume	ކުރިއަށް ގެންދޭ
 cancel	ކެންސަލްކުރޭ
 playing	ޕްލޭކުރަނީ
-voice_note_secs	ވޮއިސް ނޯޓް  {secs} ސިކުންތު
 voice_note_progress	ވޮއިސް ނޯޓް  {elapsed} / {total}
 release_to_send	{time} · ފޮނުވުމަށް ދޫކޮށްލާ
 unmute	އަޑު އަނބުރާ ހުޅުވާ

@@ -125,7 +125,6 @@ pause	Mete an poz
 resume	Kontinye
 cancel	Anile
 playing	Ap jwe
-voice_note_secs	Nòt vokal  {secs} s
 voice_note_progress	Nòt vokal  {elapsed} / {total}
 release_to_send	{time} · lage pou voye
 unmute	Remete son

@@ -125,7 +125,6 @@ pause	रोको
 resume	चालू राखो
 cancel	रद्द करो
 playing	चाल रियो है
-voice_note_secs	वॉइस नोट  {secs} सेकंड
 voice_note_progress	वॉइस नोट  {elapsed} / {total}
 release_to_send	{time} · भेजबा सारू छोड़ो
 unmute	आवाज चालू

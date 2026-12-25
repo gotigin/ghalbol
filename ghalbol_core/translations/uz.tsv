@@ -125,7 +125,6 @@ pause	To‘xtatib turish
 resume	Davom etish
 cancel	Bekor qilish
 playing	Ijro etilmoqda
-voice_note_secs	Ovozli xabar  {secs} s
 voice_note_progress	Ovozli xabar  {elapsed} / {total}
 release_to_send	{time} · yuborish uchun barmogʻingizni qoʻyib yuboring
 unmute	Ovozni yoqish

@@ -125,7 +125,6 @@ pause	შეჩერება
 resume	გაგრძელება
 cancel	გაუქმება
 playing	უკრავს
-voice_note_secs	ხმოვანი შეტყობინება  {secs} წმ
 voice_note_progress	ხმოვანი შეტყობინება  {elapsed} / {total}
 release_to_send	{time} · გაუშვით გასაგზავნად
 unmute	ხმის ჩართვა

@@ -125,7 +125,6 @@ pause	一時停止
 resume	続ける
 cancel	キャンセル
 playing	再生中
-voice_note_secs	ボイスメッセージ  {secs}秒
 voice_note_progress	ボイスメッセージ  {elapsed} / {total}
 release_to_send	{time} · 指を離すと送信
 unmute	ミュート解除

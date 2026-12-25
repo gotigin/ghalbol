@@ -117,7 +117,6 @@ pause	Setja í bið
 resume	Halda áfram
 cancel	Hætta við
 playing	Spilar
-voice_note_secs	Talskilaboð  {secs} s
 voice_note_progress	Talskilaboð  {elapsed} / {total}
 release_to_send	{time} · slepptu til að senda
 unmute	Kveikja á hljóði

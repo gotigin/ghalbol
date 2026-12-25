@@ -117,7 +117,6 @@ pause	Pauzēt
 resume	Turpināt
 cancel	Atcelt
 playing	Atskaņo
-voice_note_secs	Balss ziņa  {secs} s
 voice_note_progress	Balss ziņa  {elapsed} / {total}
 release_to_send	{time} · atlaidiet, lai nosūtītu
 unmute	Ieslēgt skaņu

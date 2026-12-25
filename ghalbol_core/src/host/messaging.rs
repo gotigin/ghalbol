@@ -771,6 +771,26 @@ pub fn play_voice_draft(opus: &[u8]) -> Result<bool, String> {
     crate::voice_note::play_opus_bytes(VOICE_DRAFT, opus)
 }
 
+/// Text written and not sent yet, by contact key.
+pub fn drafts(app_namespace: &str) -> std::collections::HashMap<String, String> {
+    crate::drafts::load(&cfg(app_namespace)).unwrap_or_else(|e| {
+        crate::flow_log::warn("Storage", format!("drafts: {e}"));
+        Default::default()
+    })
+}
+
+pub fn save_drafts(
+    app_namespace: &str,
+    drafts: &std::collections::HashMap<String, String>,
+) -> Result<(), String> {
+    crate::drafts::save(&cfg(app_namespace), drafts)
+}
+
+/// The line for a voice note of this length, in the chat list and in the chat.
+pub fn voice_line(duration_ms: u32) -> String {
+    crate::voice_msg_v1::voice_preview(duration_ms)
+}
+
 /// Active voice-note playback `(path, elapsed_ms, duration_ms)`, if any.
 pub fn voice_play_progress() -> Option<(String, u32, u32)> {
     crate::voice_note::voice_play_progress()

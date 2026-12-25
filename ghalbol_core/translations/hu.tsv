@@ -125,7 +125,6 @@ pause	Szünet
 resume	Folytatás
 cancel	Mégse
 playing	Lejátszás
-voice_note_secs	Hangüzenet  {secs} mp
 voice_note_progress	Hangüzenet  {elapsed} / {total}
 release_to_send	{time} · engedje el a küldéshez
 unmute	Némítás feloldása

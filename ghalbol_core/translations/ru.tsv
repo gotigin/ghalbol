@@ -117,7 +117,6 @@ pause	Приостановить
 resume	Продолжить
 cancel	Отменить
 playing	Воспроизведение
-voice_note_secs	Голосовое сообщение  {secs} с
 voice_note_progress	Голосовое сообщение  {elapsed} / {total}
 release_to_send	{time} · отпустите, чтобы отправить
 unmute	Вкл. микрофон

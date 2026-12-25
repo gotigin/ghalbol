@@ -125,7 +125,6 @@ pause	ຢຸດຊົ່ວຄາວ
 resume	ສືບຕໍ່
 cancel	ຍົກເລີກ
 playing	ກຳລັງ​ຫຼິ້ນ
-voice_note_secs	ຂໍ້ຄວາມ​ສຽງ  {secs} ວິນາທີ
 voice_note_progress	ຂໍ້ຄວາມ​ສຽງ  {elapsed} / {total}
 release_to_send	{time} · ປ່ອຍ​ເພື່ອ​ສົ່ງ
 unmute	ເປີດ​ໄມ

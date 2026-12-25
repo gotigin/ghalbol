@@ -125,7 +125,6 @@ pause	Mettre en pause
 resume	Continuer
 cancel	Annuler
 playing	Lecture
-voice_note_secs	Message vocal  {secs} s
 voice_note_progress	Message vocal  {elapsed} / {total}
 release_to_send	{time} · relâchez pour envoyer
 unmute	Réactiver le micro

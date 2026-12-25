@@ -125,7 +125,6 @@ pause	Hagarika by’agateganyo
 resume	Komeza
 cancel	Kureka
 playing	Birimo gukina
-voice_note_secs	Ubutumwa bw'ijwi  {secs}s
 voice_note_progress	Ubutumwa bw'ijwi  {elapsed} / {total}
 release_to_send	{time} · rekura wohereze
 unmute	Kuraho guceceka

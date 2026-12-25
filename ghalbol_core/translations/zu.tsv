@@ -125,7 +125,6 @@ pause	Misa okwesikhashana
 resume	Qhubeka
 cancel	Khansela
 playing	Kuyadlala
-voice_note_secs	Inothi lezwi  {secs}s
 voice_note_progress	Inothi lezwi  {elapsed} / {total}
 release_to_send	{time} · yekela ukuze uthumele
 unmute	Susa ukuthulisa

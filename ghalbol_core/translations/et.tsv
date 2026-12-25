@@ -117,7 +117,6 @@ pause	Peata
 resume	Jätka
 cancel	Tühista
 playing	Esitamine
-voice_note_secs	Häälsõnum  {secs} s
 voice_note_progress	Häälsõnum  {elapsed} / {total}
 release_to_send	{time} · saatmiseks vabasta
 unmute	Tühista vaigistus

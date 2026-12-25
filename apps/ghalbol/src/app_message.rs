@@ -148,7 +148,7 @@ impl Fresh {
 /// An own message being edited, and what stood in the composer before.
 pub(crate) struct Editing {
     pub(crate) id: String,
-    draft: String,
+    pub(crate) draft: String,
 }
 
 /// Finger that may be answering a message.

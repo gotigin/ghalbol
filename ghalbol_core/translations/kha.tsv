@@ -125,7 +125,6 @@ pause	Sangeh
 resume	Bteng
 cancel	Pynduh noh
 playing	Dang sawa
-voice_note_secs	Jingthoh sur  {secs} sekond
 voice_note_progress	Jingthoh sur  {elapsed} / {total}
 release_to_send	{time} · ailad ban phah
 unmute	Pynwan sur

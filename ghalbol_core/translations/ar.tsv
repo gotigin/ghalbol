@@ -125,7 +125,6 @@ pause	إيقاف مؤقت
 resume	متابعة
 cancel	إلغاء
 playing	قيد التشغيل
-voice_note_secs	رسالة صوتية  {secs} ث
 voice_note_progress	رسالة صوتية  {elapsed} / {total}
 release_to_send	{time} · أفلِت للإرسال
 unmute	إلغاء الكتم

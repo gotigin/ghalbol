@@ -117,7 +117,6 @@ pause	Anhalten
 resume	Fortsetzen
 cancel	Abbrechen
 playing	Wird abgespielt
-voice_note_secs	Sprachnachricht  {secs} s
 voice_note_progress	Sprachnachricht  {elapsed} / {total}
 release_to_send	{time} · zum Senden loslassen
 unmute	Ton an

@@ -117,7 +117,6 @@ pause	विरमयतु
 resume	अनुवर्तयतु
 cancel	निरस्यतु
 playing	वाद्यते
-voice_note_secs	ध्वनि-सन्देशः  {secs} क्षणाः
 voice_note_progress	ध्वनि-सन्देशः  {elapsed} / {total}
 release_to_send	{time} · प्रेषयितुं मुञ्चतु
 unmute	मौनं त्यजतु

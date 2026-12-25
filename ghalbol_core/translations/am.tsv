@@ -125,7 +125,6 @@ pause	ለጊዜው አቁም
 resume	ቀጥል
 cancel	ሰርዝ
 playing	በመጫወት ላይ
-voice_note_secs	የድምፅ መልዕክት  {secs} ሰ
 voice_note_progress	የድምፅ መልዕክት  {elapsed} / {total}
 release_to_send	{time} · ለመላክ ይልቀቁ
 unmute	ድምፅ አብራ

@@ -125,7 +125,6 @@ pause	Παύση
 resume	Συνέχεια
 cancel	Ακύρωση
 playing	Αναπαραγωγή
-voice_note_secs	Φωνητικό μήνυμα  {secs} δ
 voice_note_progress	Φωνητικό μήνυμα  {elapsed} / {total}
 release_to_send	{time} · αφήστε για αποστολή
 unmute	Κατάργηση σίγασης

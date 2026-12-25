@@ -125,7 +125,6 @@ pause	השהיה
 resume	המשך
 cancel	ביטול
 playing	מתנגן
-voice_note_secs	הודעה קולית  {secs} שנ׳
 voice_note_progress	הודעה קולית  {elapsed} / {total}
 release_to_send	{time} · שחררו כדי לשלוח
 unmute	בטל השתקה

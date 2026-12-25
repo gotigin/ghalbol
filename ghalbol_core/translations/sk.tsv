@@ -125,7 +125,6 @@ pause	Pozastaviť
 resume	Pokračovať
 cancel	Zrušiť
 playing	Prehráva sa
-voice_note_secs	Hlasová správa  {secs} s
 voice_note_progress	Hlasová správa  {elapsed} / {total}
 release_to_send	{time} · pustite na odoslanie
 unmute	Zrušiť stlmenie

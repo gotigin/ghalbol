@@ -125,7 +125,6 @@ pause	Pausatu
 resume	Jarraitu
 cancel	Utzi
 playing	Erreproduzitzen
-voice_note_secs	Ahots-oharra  {secs} s
 voice_note_progress	Ahots-oharra  {elapsed} / {total}
 release_to_send	{time} · askatu bidaltzeko
 unmute	Aktibatu soinua

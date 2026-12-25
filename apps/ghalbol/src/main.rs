@@ -99,6 +99,11 @@ pub struct App {
     /// Text typed but not sent, for each chat that is not open.
     #[rust]
     drafts: HashMap<String, String>,
+    /// The unsent text as it was saved last, and when.
+    #[rust]
+    drafts_saved: HashMap<String, String>,
+    #[rust]
+    drafts_saved_at: Option<std::time::Instant>,
     /// Shown above the transcript when the delivery mailbox is down after a send.
     #[rust]
     delivery_hint: String,
@@ -498,6 +503,7 @@ impl App {
         }
         match event {
             Event::Shutdown | Event::QuitRequested(_) => {
+                self.save_drafts(cx);
                 let _ = host::end_call();
                 self.call_open = false;
             }
@@ -587,6 +593,7 @@ impl App {
             _ => {}
         }
         if matches!(event, Event::Background | Event::Pause) {
+            self.save_drafts(cx);
             self.hide_shown_key(cx);
         }
         // Not on a pause: Android's question about the microphone is one.

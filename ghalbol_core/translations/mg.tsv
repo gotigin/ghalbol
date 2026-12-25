@@ -125,7 +125,6 @@ pause	Ato
 resume	Tohizo
 cancel	Foano
 playing	Mandeha
-voice_note_secs	Hafatra am-peo  {secs}s
 voice_note_progress	Hafatra am-peo  {elapsed} / {total}
 release_to_send	{time} · avelao handefasana
 unmute	Avereno ny feo

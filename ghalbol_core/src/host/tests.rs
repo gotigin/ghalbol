@@ -43,6 +43,32 @@
     }
 
     #[test]
+    fn unsent_text_is_kept_encrypted() {
+        let iso = Isolate::new();
+        let ns = "test.host.drafts";
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
+        assert!(drafts(ns).is_empty());
+        let unsent = std::collections::HashMap::from([("02ab".to_string(), "see you at the bridge".to_string())]);
+        save_drafts(ns, &unsent).unwrap();
+        lock();
+        unlock(ns, "river lamp").unwrap();
+        assert_eq!(drafts(ns), unsent);
+        let dir = iso._dir.path().join(ns).join("ghalbol");
+        let files = || -> Vec<_> {
+            std::fs::read_dir(&dir)
+                .unwrap()
+                .map(|f| f.unwrap().path())
+                .filter(|p| p.file_name().unwrap().to_string_lossy().starts_with("drafts"))
+                .collect()
+        };
+        assert_eq!(files().len(), 1);
+        let raw = std::fs::read(&files()[0]).unwrap();
+        assert!(!raw.windows(6).any(|w| w == b"bridge" || w == b"\"02ab\""));
+        save_drafts(ns, &Default::default()).unwrap();
+        assert!(files().is_empty());
+    }
+
+    #[test]
     fn identity_invite_password_and_locale() {
         let _iso = Isolate::new();
         let ns = "test.host.production";

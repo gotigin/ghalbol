@@ -125,7 +125,6 @@ pause	Паузирај
 resume	Продолжи
 cancel	Откажи
 playing	Се репродуцира
-voice_note_secs	Гласовна порака  {secs} с
 voice_note_progress	Гласовна порака  {elapsed} / {total}
 release_to_send	{time} · пуштете за да испратите
 unmute	Вклучи звук

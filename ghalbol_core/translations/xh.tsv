@@ -125,7 +125,6 @@ pause	Nqumamisa
 resume	Qhubeka
 cancel	Rhoxisa
 playing	Kuyadlala
-voice_note_secs	Inowuthi yelizwi  {secs}s
 voice_note_progress	Inowuthi yelizwi  {elapsed} / {total}
 release_to_send	{time} · yeka ukuze uthumele
 unmute	Susa ukuthulisa

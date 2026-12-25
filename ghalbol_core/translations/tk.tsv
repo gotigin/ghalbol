@@ -117,7 +117,6 @@ pause	Sakla
 resume	Dowam et
 cancel	Ýatyr
 playing	Oýnadylýar
-voice_note_secs	Sesli habar  {secs} sek
 voice_note_progress	Sesli habar  {elapsed} / {total}
 release_to_send	{time} · ibermek üçin goýberiň
 unmute	Sesi aç

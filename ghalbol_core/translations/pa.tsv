@@ -117,7 +117,6 @@ pause	ਰੋਕੋ
 resume	ਜਾਰੀ ਰੱਖੋ
 cancel	ਰੱਦ ਕਰੋ
 playing	ਚੱਲ ਰਿਹਾ ਹੈ
-voice_note_secs	ਵੌਇਸ ਨੋਟ  {secs} ਸਕਿੰਟ
 voice_note_progress	ਵੌਇਸ ਨੋਟ  {elapsed} / {total}
 release_to_send	{time} · ਭੇਜਣ ਲਈ ਛੱਡੋ
 unmute	ਅਨਮਿਊਟ

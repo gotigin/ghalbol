@@ -816,6 +816,39 @@ impl App {
         composer.set_text(cx, &self.composer);
     }
 
+    /// Unsent text is still there when the app starts again.
+    pub(crate) fn save_drafts(&mut self, cx: &mut Cx) {
+        if self.session.is_none() {
+            return;
+        }
+        self.drafts_saved_at = Some(std::time::Instant::now());
+        let mut unsent = self.drafts.clone();
+        if !self.open_peer.is_empty() {
+            // A message being edited is no unsent text.
+            let text = match &self.editing {
+                Some(editing) => editing.draft.clone(),
+                None => self.ui.text_input(cx, ids!(composer)).text(),
+            };
+            if !text.trim().is_empty() {
+                unsent.insert(self.open_peer.clone(), text);
+            }
+        }
+        if unsent == self.drafts_saved {
+            return;
+        }
+        if let Err(e) = host::save_drafts(&self.namespace, &unsent) {
+            host::log_warning("Storage", &format!("drafts: {e}"));
+        }
+        self.drafts_saved = unsent;
+    }
+
+    fn save_drafts_now_and_then(&mut self, cx: &mut Cx) {
+        let every = std::time::Duration::from_secs(3);
+        if self.drafts_saved_at.is_none_or(|at| at.elapsed() >= every) {
+            self.save_drafts(cx);
+        }
+    }
+
     /// Leave the open room entirely (block, remove): native leave drain via
     /// `set_open_room(None)`, hub state cleared so the poll does not reopen it.
     pub(crate) fn close_open_room(&mut self, cx: &mut Cx) {
@@ -1258,7 +1291,8 @@ impl App {
                 host::live_sent(&peer);
                 self.set_reply(cx, None);
                 self.composer.clear();
-                script_eval!(cx, { ui.composer.set_text("") });
+                self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
+                self.save_drafts(cx);
                 self.clear_chat_notice();
                 self.delivery_hint = host::delivery_offline_hint().unwrap_or_default();
                 self.refresh_transcript(cx);
@@ -1323,6 +1357,7 @@ impl App {
             self.refresh_call_line(cx);
         }
         self.tick_call(cx);
+        self.save_drafts_now_and_then(cx);
         if self.ui_locked {
             return;
         }

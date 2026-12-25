@@ -125,7 +125,6 @@ pause	ودروئ
 resume	دوام ورکړئ
 cancel	لغوه کړئ
 playing	غږېږي
-voice_note_secs	غږیز پیغام  {secs} ثانیې
 voice_note_progress	غږیز پیغام  {elapsed} / {total}
 release_to_send	{time} · د لېږلو لپاره یې پرېږدئ
 unmute	غږ خلاص کړئ

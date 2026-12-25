@@ -117,7 +117,6 @@ pause	Тындыруу
 resume	Улантуу
 cancel	Жокко чыгаруу
 playing	Ойнотулууда
-voice_note_secs	Үн билдирүү  {secs} сек
 voice_note_progress	Үн билдирүү  {elapsed} / {total}
 release_to_send	{time} · жөнөтүү үчүн коё бериңиз
 unmute	Үнүн кайтаруу

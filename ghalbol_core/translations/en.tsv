@@ -126,7 +126,6 @@ pause	Pause
 resume	Continue
 cancel	Cancel
 playing	Playing
-voice_note_secs	Voice note  {secs}s
 voice_note_progress	Voice note  {elapsed} / {total}
 release_to_send	{time} · release to send
 unmute	Unmute

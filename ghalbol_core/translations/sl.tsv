@@ -125,7 +125,6 @@ pause	Začasno ustavi
 resume	Nadaljuj
 cancel	Prekliči
 playing	Predvajanje
-voice_note_secs	Glasovno sporočilo  {secs} s
 voice_note_progress	Glasovno sporočilo  {elapsed} / {total}
 release_to_send	{time} · spustite za pošiljanje
 unmute	Vklopi zvok

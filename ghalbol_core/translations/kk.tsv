@@ -125,7 +125,6 @@ pause	Кідірту
 resume	Жалғастыру
 cancel	Бас тарту
 playing	Ойнатылуда
-voice_note_secs	Дауыстық хабар  {secs} с
 voice_note_progress	Дауыстық хабар  {elapsed} / {total}
 release_to_send	{time} · жіберу үшін саусағыңызды босатыңыз
 unmute	Дыбысын қосу

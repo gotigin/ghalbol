@@ -125,7 +125,6 @@ pause	Tạm dừng
 resume	Tiếp tục
 cancel	Hủy
 playing	Đang phát
-voice_note_secs	Tin nhắn thoại  {secs} giây
 voice_note_progress	Tin nhắn thoại  {elapsed} / {total}
 release_to_send	{time} · thả ra để gửi
 unmute	Bật tiếng

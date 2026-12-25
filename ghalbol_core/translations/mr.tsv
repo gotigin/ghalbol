@@ -125,7 +125,6 @@ pause	थांबवा
 resume	सुरू ठेवा
 cancel	रद्द करा
 playing	वाजत आहे
-voice_note_secs	व्हॉइस नोट  {secs} से.
 voice_note_progress	व्हॉइस नोट  {elapsed} / {total}
 release_to_send	{time} · पाठवण्यासाठी सोडा
 unmute	अनम्यूट

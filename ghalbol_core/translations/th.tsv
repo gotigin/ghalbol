@@ -125,7 +125,6 @@ pause	หยุดชั่วคราว
 resume	ทำต่อ
 cancel	ยกเลิก
 playing	กำลัง​เล่น
-voice_note_secs	ข้อความ​เสียง  {secs} วินาที
 voice_note_progress	ข้อความ​เสียง  {elapsed} / {total}
 release_to_send	{time} · ปล่อย​เพื่อ​ส่ง
 unmute	เปิด​ไมค์

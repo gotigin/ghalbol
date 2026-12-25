@@ -117,7 +117,6 @@ pause	Пауза
 resume	Продължаване
 cancel	Отказ
 playing	Възпроизвежда се
-voice_note_secs	Гласово съобщение  {secs} сек
 voice_note_progress	Гласово съобщение  {elapsed} / {total}
 release_to_send	{time} · пуснете, за да изпратите
 unmute	Вкл. микрофон

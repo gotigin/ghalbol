@@ -125,7 +125,6 @@ pause	توقف موقت
 resume	ادامه
 cancel	لغو
 playing	در حال پخش
-voice_note_secs	پیام صوتی  {secs} ثانیه
 voice_note_progress	پیام صوتی  {elapsed} / {total}
 release_to_send	{time} · برای ارسال رها کنید
 unmute	صدادار کردن

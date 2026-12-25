@@ -125,7 +125,6 @@ pause	Sæt på pause
 resume	Fortsæt
 cancel	Annuller
 playing	Afspiller
-voice_note_secs	Talebesked  {secs} s
 voice_note_progress	Talebesked  {elapsed} / {total}
 release_to_send	{time} · slip for at sende
 unmute	Lyd til

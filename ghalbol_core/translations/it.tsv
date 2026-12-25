@@ -117,7 +117,6 @@ pause	Metti in pausa
 resume	Continua
 cancel	Annulla
 playing	In riproduzione
-voice_note_secs	Messaggio vocale  {secs} s
 voice_note_progress	Messaggio vocale  {elapsed} / {total}
 release_to_send	{time} · rilascia per inviare
 unmute	Riattiva audio

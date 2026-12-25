@@ -125,7 +125,6 @@ pause	Դադարեցնել
 resume	Շարունակել
 cancel	Չեղարկել
 playing	Նվագարկվում է
-voice_note_secs	Ձայնային հաղորդագրություն  {secs} վ
 voice_note_progress	Ձայնային հաղորդագրություն  {elapsed} / {total}
 release_to_send	{time} · բաց թողեք՝ ուղարկելու համար
 unmute	Միացնել ձայնը

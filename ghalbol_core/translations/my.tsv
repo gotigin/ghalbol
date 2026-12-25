@@ -117,7 +117,6 @@ pause	ခဏရပ်ရန်
 resume	ဆက်လုပ်ရန်
 cancel	မလုပ်တော့ပါ
 playing	ဖွင့်​နေ​သည်
-voice_note_secs	အသံ​မက်ဆေ့ချ်  {secs}​စက္ကန့်
 voice_note_progress	အသံ​မက်ဆေ့ချ်  {elapsed} / {total}
 release_to_send	{time} · ပို့​ရန်​လွှတ်​ပါ
 unmute	အသံ​ဖွင့်​ရန်

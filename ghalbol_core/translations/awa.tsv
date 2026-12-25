@@ -117,7 +117,6 @@ pause	रोकौ
 resume	जारी राखौ
 cancel	रद्द करौ
 playing	बाजत है
-voice_note_secs	वॉइस नोट  {secs} सेकंड
 voice_note_progress	वॉइस नोट  {elapsed} / {total}
 release_to_send	{time} · भेजै खातिर छोड़ौ
 unmute	म्यूट हटावौ

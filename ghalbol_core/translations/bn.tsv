@@ -117,7 +117,6 @@ pause	থামান
 resume	চালিয়ে যান
 cancel	বাতিল করুন
 playing	চলছে
-voice_note_secs	ভয়েস নোট  {secs} সে.
 voice_note_progress	ভয়েস নোট  {elapsed} / {total}
 release_to_send	{time} · ছাড়লে পাঠানো হবে
 unmute	আনমিউট

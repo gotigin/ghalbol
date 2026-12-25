@@ -125,7 +125,6 @@ pause	暫停
 resume	繼續
 cancel	取消
 playing	正在播放
-voice_note_secs	語音訊息  {secs} 秒
 voice_note_progress	語音訊息  {elapsed} / {total}
 release_to_send	{time} · 放開即可傳送
 unmute	取消靜音
