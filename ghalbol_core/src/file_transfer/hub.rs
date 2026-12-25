@@ -6,6 +6,7 @@
 //! The way may change at any moment; an exchange notices only that pieces are missing.
 
 use std::collections::{HashMap, HashSet};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, Weak};
 use std::time::{Duration, Instant};
 
@@ -39,6 +40,8 @@ const MOST_AT_ONCE: usize = 2;
 /// Small files with one person at the same time, in either direction. They are held in memory.
 const MOST_SMALL: usize = 4;
 const TICK: Duration = Duration::from_secs(1);
+/// Connected devices find a direct path within this time, or not at all.
+pub(super) const FIND_WAY: Duration = Duration::from_secs(10);
 /// Without any way for this long, an exchange ends and waits for the next one.
 const NO_WAY: Duration = Duration::from_secs(5);
 /// How often a waiting file is mentioned to the other side.
@@ -98,6 +101,10 @@ pub(super) struct Peer {
     offered: watch::Sender<Option<Offer>>,
     wake: Notify,
     running: Mutex<bool>,
+    /// A file waits or moves between us, as of the last look of [`Hub::keep`].
+    has_files: AtomicBool,
+    /// A path is looked for until then, for a small file of ours or because the other device asked.
+    look_until: Mutex<Option<Instant>>,
     /// When a part of a file last moved.
     moved_at: Mutex<Option<Instant>>,
     live: Mutex<Live>,
@@ -123,6 +130,8 @@ impl Peer {
             offered: watch::Sender::new(None),
             wake: Notify::new(),
             running: Mutex::new(false),
+            has_files: AtomicBool::new(false),
+            look_until: Mutex::default(),
             moved_at: Mutex::default(),
             live: Mutex::default(),
         }
@@ -267,6 +276,8 @@ impl Hub {
             return Err("Live is not possible while your address is hidden.".into());
         }
         locked(&peer.live).turn_on(Instant::now());
+        // They have to hear of it before the path is looked for.
+        self.say_live(&peer, &LiveSay::On);
         self.wake(&peer.wire);
         Ok(())
     }
@@ -373,6 +384,21 @@ impl Hub {
         crate::address_privacy::may_show_to(Some(&self.app_namespace), &peer.wire)
     }
 
+    /// Whether there is a reason to exchange addresses: a file, or "Live" that both people have
+    /// turned on. An invitation is none.
+    pub(super) fn wants_path(&self, peer: &Peer) -> bool {
+        let now = Instant::now();
+        peer.has_files.load(Ordering::Relaxed)
+            || locked(&peer.look_until).is_some_and(|until| now < until)
+            || locked(&peer.live).is_agreed(now)
+    }
+
+    /// Look for a direct path although no transfer is under way yet.
+    pub(super) fn look_for_path(self: &Arc<Self>, peer: &Peer) {
+        *locked(&peer.look_until) = Some(Instant::now() + FIND_WAY);
+        self.wake(&peer.wire);
+    }
+
     pub(super) fn has_session(&self, peer: &Peer) -> bool {
         self.worker.registry.writer_open(&peer.wire)
     }
@@ -469,10 +495,14 @@ impl Hub {
         }
         let (key, say) = Say::unpack(message)?;
         if let Say::Path(offer) = &say {
-            // Someone who looks for a path has something to send or to ask for.
+            // Someone who looks for a path has something to send or to ask for. Not answered while
+            // "Live" is only an invitation: its person has not agreed to show an address.
+            if locked(&peer.live).is_invitation(Instant::now()) && !self.wants_path(peer) {
+                return None;
+            }
             if let Ok(offer) = serde_json::from_slice::<Offer>(offer) {
                 peer.offered.send_replace(Some(offer));
-                self.wake(&peer.wire);
+                self.look_for_path(peer);
             }
             return None;
         }
@@ -772,6 +802,7 @@ impl Hub {
                 crate::dm_transcript_store::bump_transcript_revision(&self.app_namespace, &peer.wire);
                 shown_without = without;
             }
+            peer.has_files.store(!waiting.is_empty() || !locked(&peer.lanes).is_empty(), Ordering::Relaxed);
             // A small file does not open a way, and stops when its own is gone.
             let way = self.route(&peer).is_some();
             let busy = locked(&peer.lanes).values().any(|lane| way || !lane.small) | self.keep_live(&peer);
@@ -814,6 +845,7 @@ impl Hub {
             let _ = tokio::time::timeout(TICK, peer.wake.notified()).await;
         }
         path.abort();
+        peer.has_files.store(false, Ordering::Relaxed);
         peer.set_direct(None);
         peer.offered.send_replace(None);
         *locked(&peer.running) = false;
@@ -990,7 +1022,7 @@ mod tests {
         friends(&a, &b);
         connect(&a, &b).await;
         for (from, to) in [(&a, &b), (&b, &a)] {
-            from.hub.wake(&to.id.identity_wire());
+            from.hub.look_for_path(&from.hub.peer(&to.id.identity_wire()).unwrap());
         }
         let direct = |d: &Device, to: &Device| d.hub.peer(&to.id.identity_wire()).unwrap().direct().is_some();
         until("direct path", || direct(&a, &b) && direct(&b, &a)).await;
@@ -1087,6 +1119,57 @@ mod tests {
         assert_eq!(b.hub.live_view(&a_wire).words, "");
     }
 
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_invitation_to_live_gives_no_address_to_either_side() {
+        use crate::file_transfer::live::{LiveStanding, Why};
+        let _iso = Isolate::new();
+        let (a, b) = (device("dev.files.a"), device("dev.files.b"));
+        let (a_wire, b_wire) = (a.id.identity_wire(), b.id.identity_wire());
+        connect(&a, &b).await;
+        friends(&a, &b);
+        let (to_b, to_a) = (a.hub.peer(&b_wire).unwrap(), b.hub.peer(&a_wire).unwrap());
+        for d in [&a, &b] {
+            crate::host::set_hide_address(&d.hub.app_namespace, false).unwrap();
+        }
+        let nothing_given = |what: &'static str| {
+            let (to_a, to_b) = (Arc::clone(&to_a), Arc::clone(&to_b));
+            async move {
+                let started = Instant::now();
+                while started.elapsed() < Duration::from_secs(4) {
+                    assert!(to_a.offered().is_none() && to_b.offered().is_none(), "{what}");
+                    tokio::time::sleep(Duration::from_millis(20)).await;
+                }
+            }
+        };
+        let invited = || b.hub.live_view(&a_wire).standing == LiveStanding::Invited;
+
+        a.hub.start_live(&b_wire).unwrap();
+        until("invited", invited).await;
+        nothing_given("ignored").await;
+        assert!(invited());
+        // Nor to a device that asks for it with an offer of its own.
+        let own = crate::call_direct::Prepared::new(1, crate::call_direct::Way::Direct).await.unwrap();
+        let asks = Say::Path(serde_json::to_vec(&own.offer).unwrap()).pack(Key::NONE);
+        assert!(b.hub.sort(&to_a, &asks).is_none());
+        nothing_given("asked for").await;
+
+        b.hub.end_live(&a_wire);
+        until("declined", || a.hub.live_view(&b_wire).standing == LiveStanding::Ended(Why::OtherSide)).await;
+        nothing_given("declined").await;
+
+        a.hub.start_live(&b_wire).unwrap();
+        until("invited again", invited).await;
+        locked(&to_b.live).asked_earlier(Duration::from_secs(61));
+        until("ran out", || a.hub.live_view(&b_wire).standing == LiveStanding::Ended(Why::NoAnswer)).await;
+        nothing_given("ran out").await;
+
+        a.hub.start_live(&b_wire).unwrap();
+        until("invited once more", invited).await;
+        b.hub.start_live(&a_wire).unwrap();
+        until("on", || a.hub.live_view(&b_wire).is_on() && b.hub.live_view(&a_wire).is_on()).await;
+        assert!(to_a.offered().is_some() && to_b.offered().is_some());
+    }
+
     /// On a session, and on a direct path, that are older than the block.
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
     async fn a_file_stops_when_its_sender_is_blocked_and_goes_on_after_that() {
@@ -1105,8 +1188,7 @@ mod tests {
                 if blocked { b.hub.cut_off(&a_wire) } else { b.hub.wake(&a_wire) }
             };
             if direct {
-                a.hub.wake(&b_wire);
-                b.hub.wake(&a_wire);
+                a.hub.look_for_path(&a.hub.peer(&b_wire).unwrap());
                 until("direct path", || b.hub.peer(&a_wire).unwrap().direct().is_some()).await;
             }
             let to = offer(&iso, &a, &b, "m4");

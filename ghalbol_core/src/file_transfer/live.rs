@@ -150,6 +150,21 @@ impl Live {
         self.mine.is_some()
     }
 
+    /// Both people have it on. Before that, neither device tells the other its address for it.
+    pub(super) fn is_agreed(&self, now: Instant) -> bool {
+        self.mine.is_some() && self.theirs(now)
+    }
+
+    /// One of the two has it on and waits for the other.
+    pub(super) fn is_invitation(&self, now: Instant) -> bool {
+        self.mine.is_some() != self.theirs(now)
+    }
+
+    #[cfg(test)]
+    pub(super) fn asked_earlier(&mut self, by: Duration) {
+        self.mine = self.mine.and_then(|at| at.checked_sub(by));
+    }
+
     fn theirs(&self, now: Instant) -> bool {
         self.theirs.is_some_and(|at| now - at < SIGN_LIMIT)
     }
@@ -162,7 +177,7 @@ impl Live {
 
     /// Returns voice to be played.
     pub(super) fn heard(&mut self, said: LiveSay, now: Instant) -> Option<Vec<u8>> {
-        let both = self.mine.is_some() && self.theirs(now);
+        let both = self.is_agreed(now);
         match said {
             LiveSay::On if self.quiet_until.is_some_and(|until| now < until) && self.mine.is_none() => {}
             LiveSay::On => self.theirs = Some(now),

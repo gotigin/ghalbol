@@ -106,7 +106,7 @@ One store, encrypted on disk (§ Encrypted storage), for LAN and WAN. Load a thr
 "Live" shows words while they are written and carries voice while a button is held (`file_transfer/live.rs`, `live_voice.rs`; screen: [MAKEPAD_UI.md](MAKEPAD_UI.md)).
 
 - Off until both people turn it on for this chat. Each device says once a second that it is on; without that sign for 8 s it ends. Contacts only.
-- It uses the ways of large files (`file_transfer/hub.rs`), message kind 9. Whether it is on may travel sealed through our server, which connects the devices first. Words and voice go **only** over a direct path or the same network, end-to-end encrypted, never through our server. Without such a way it ends and says so.
+- It uses the ways of large files (`file_transfer/hub.rs`), message kind 9. Whether it is on may travel sealed through our server, which connects the devices first. Words and voice go **only** over a direct path or the same network, end-to-end encrypted, never through our server. Without such a way it ends and says so. The devices exchange their addresses for it only after both people have turned it on (`Hub::wants_path`): an invitation that is ignored, declined or runs out gives neither side an address.
 - While "Hide my address" is on it cannot be started, except on the same network.
 - Words that are not sent are kept in memory only and are neither stored nor logged. Voice is not recorded.
 - Apps from before it ignore kind 9; the person who asked reads "no answer" after a minute.
