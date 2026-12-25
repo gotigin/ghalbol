@@ -6,6 +6,7 @@
 use ghalbol_core::host::{self, LiveEnd, LiveMicrophone, LiveStanding, LiveView};
 use makepad_widgets::event::TouchState;
 use makepad_widgets::*;
+use unicode_segmentation::UnicodeSegmentation;
 
 use crate::App;
 use crate::app_call::AfterQuestion;
@@ -160,6 +161,8 @@ fn tail(words: &str, lines: usize, chars: usize) -> String {
         })
         .last()
         .map_or(words.len(), |(at, _)| at);
+    // Not between a letter and its marks.
+    let from = words.grapheme_indices(true).map(|(at, _)| at).find(|at| *at >= from).unwrap_or(words.len());
     match line.max(from) {
         0 => words.to_string(),
         from => format!("… {}", &words[from..]),
@@ -450,19 +453,24 @@ impl App {
         if self.live_chat.painted.room != Room::Cramped || self.live_chat.painted.words.is_empty() {
             return;
         }
-        let room = self.ui.widget(cx, ids!(live_words_row)).area().rect(cx).size.x;
-        let label = self.ui.label(cx, ids!(live_words_low));
-        let words = label.area().rect(cx).size.x;
+        let row = self.ui.view(cx, ids!(live_words_row));
+        let room = row.area().rect(cx).size.x;
         // Not drawn yet.
-        if room <= 0.0 || words <= 0.0 {
+        if room <= 0.0 {
             return;
         }
-        let left = (room - words).min(0.0).floor();
-        if let Some(mut label) = label.borrow_mut()
-            && label.walk.margin.left != left
+        // The area of a label is that of its first letter.
+        let words = self.ui.label(cx, ids!(live_words_low)).borrow().map_or(0.0, |label| {
+            let text = &self.live_chat.painted.words;
+            let laid_out = label.draw_text.layout(cx, 0.0, 0.0, None, false, Align::default(), text);
+            f64::from(laid_out.size_in_lpxs.width * label.draw_text.font_scale)
+        });
+        let past = (words - room).max(0.0).ceil();
+        if let Some(mut row) = row.borrow_mut()
+            && row.layout.scroll.x != past
         {
-            label.walk.margin.left = left;
-            label.redraw(cx);
+            row.layout.scroll.x = past;
+            row.redraw(cx);
         }
     }
 
@@ -488,6 +496,8 @@ mod tests {
         assert_eq!(long.chars().count(), CHARS + 2);
         assert_eq!(tail(&"字".repeat(40), LINES_LOW, CHARS_LOW).chars().count(), CHARS_LOW / 2 + 2);
         assert_eq!(tail("", LINES_LOW, CHARS_LOW), "");
+        // The first letter that would be cut is "व्य".
+        assert_eq!(tail("व्यक्ति", 1, 6), "… क्ति");
     }
 
     #[test]

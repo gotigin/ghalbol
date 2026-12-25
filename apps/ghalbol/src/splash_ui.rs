@@ -1307,8 +1307,10 @@ script_mod! {
                                                     visible: false
                                                     width: Fill
                                                     height: Fit
+                                                    margin: Inset{left: 6}
                                                     live_words_low := Label{
                                                         width: Fit
+                                                        padding: theme.mspace_v_1
                                                         flow: Right
                                                         text: ""
                                                         draw_text.color: #0B1220

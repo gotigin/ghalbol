@@ -1848,6 +1848,7 @@ dependencies = [
  "makepad-widgets",
  "qrcode",
  "rfd",
+ "unicode-segmentation 1.13.3",
 ]
 
 [[package]]
