@@ -408,7 +408,7 @@ copy_open	Deschide contul meu
 copy_use_file	Folosește fișierul contului meu
 copy_new_account	Începe cu un cont nou
 old_ask	Recuperează mesajele vechi
-old_ask_body	Ai pierdut mesajele acestei conversații, de exemplu pentru că ai instalat din nou aplicația? Cealaltă persoană ți le poate trimite, dacă este de acord. Fotografiile și mesajele vocale nu revin. Mesajele pe care le-ai șters doar pentru tine revin.
+old_ask_body	Ai pierdut mesajele acestei conversații, de exemplu pentru că ai instalat din nou aplicația? Cealaltă persoană ți le poate trimite, dacă este de acord. Fotografiile și mesajele vocale nu revin. Mesajele pe care le-ai șters doar pentru tine revin numai după ce aplicația este instalată din nou.
 old_ask_text	Mesajele mele vechi au dispărut. Îmi poți trimite din nou conversația noastră?
 msg_old_waiting	Se așteaptă răspunsul
 old_tap	Atinge pentru a răspunde
@@ -442,7 +442,7 @@ your_turn_empty	Nu te așteaptă nimeni
 your_turn_empty_body	Chaturile apar aici când cealaltă persoană a scris ultima.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} nu a primit încă acest mesaj. Dacă îl ștergi pentru toți, dispare fără urmă.
+delete_not_arrived	{name} nu a primit încă acest mesaj. Dacă îl ștergi pentru toți, dispare fără urmă. Dacă este deja pe drum, acolo va apărea „Acest mesaj a fost șters”.
 delete_arrived	{name} are deja acest mesaj. Dacă îl ștergi pentru toți, veți vedea amândoi că un mesaj a fost șters.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

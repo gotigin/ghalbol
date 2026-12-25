@@ -96,6 +96,11 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   speakers. `live_declined` is said when the other person did not accept, without naming a reason. Verb forms may show
   a gender in Amharic, Hausa, Kashmiri, Khasi, Maltese, Sindhi and Somali. Weakest: Lepcha, Garo, Kokborok, Bodo, Quechua.
   Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
+- 2026-12-25: the last sentences of `delete_not_arrived` and `old_ask_body` were rewritten in every pack by Claude,
+  because the old ones promised too much. Not read by native speakers. The first says what the other person sees if the
+  message is already on its way, in the words of `msg_preview_deleted`. The second: messages deleted only for oneself
+  come back only after the app was installed again.
+  Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

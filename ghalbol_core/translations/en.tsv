@@ -431,7 +431,7 @@ copy_open	Open my account
 copy_use_file	Use my account file
 copy_new_account	Start with a new account
 old_ask	Get old messages back
-old_ask_body	Did you lose the messages of this chat, for example because you installed the app again? The other person can send them to you, if they agree. Photos and voice messages do not come back. Messages that you deleted only for yourself do.
+old_ask_body	Did you lose the messages of this chat, for example because you installed the app again? The other person can send them to you, if they agree. Photos and voice messages do not come back. Messages that you deleted only for yourself come back only after the app was installed again.
 old_ask_text	My old messages are gone. Can you send me our chat again?
 msg_old_waiting	Waiting for the answer
 old_tap	Tap to answer
@@ -465,7 +465,7 @@ your_turn_empty	Nobody is waiting for you
 your_turn_empty_body	Chats appear here when the other person wrote last.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} has not received this message yet. If you delete it for everyone, it disappears without a trace.
+delete_not_arrived	{name} has not received this message yet. If you delete it for everyone, it disappears without a trace. If it is already on its way, “This message was deleted” is shown there.
 delete_arrived	{name} already has this message. If you delete it for everyone, both of you will see that a message was deleted.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

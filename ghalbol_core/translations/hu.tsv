@@ -430,7 +430,7 @@ copy_open	Fiókom megnyitása
 copy_use_file	Fiókfájlom használata
 copy_new_account	Kezdés új fiókkal
 old_ask	Régi üzenetek visszaszerzése
-old_ask_body	Elvesztek ennek a csevegésnek az üzenetei, például mert újra telepítetted az alkalmazást? A másik személy elküldheti őket neked, ha beleegyezik. A fotók és a hangüzenetek nem jönnek vissza. Azok az üzenetek, amelyeket csak magadnál töröltél, visszajönnek.
+old_ask_body	Elvesztek ennek a csevegésnek az üzenetei, például mert újra telepítetted az alkalmazást? A másik személy elküldheti őket neked, ha beleegyezik. A fotók és a hangüzenetek nem jönnek vissza. Azok az üzenetek, amelyeket csak magadnál töröltél, csak az alkalmazás újratelepítése után jönnek vissza.
 old_ask_text	Elvesztek a régi üzeneteim. El tudod küldeni újra a csevegésünket?
 msg_old_waiting	Várakozás a válaszra
 old_tap	Koppints a válaszhoz
@@ -464,7 +464,7 @@ your_turn_empty	Senki sem vár Önre
 your_turn_empty_body	A csevegések akkor jelennek meg itt, ha a másik fél írt utoljára.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} még nem kapta meg ezt az üzenetet. Ha mindenkinél törli, nyomtalanul eltűnik.
+delete_not_arrived	{name} még nem kapta meg ezt az üzenetet. Ha mindenkinél törli, nyomtalanul eltűnik. Ha már úton van, ott ez jelenik meg: „Ezt az üzenetet törölték”.
 delete_arrived	{name} már megkapta ezt az üzenetet. Ha mindenkinél törli, mindketten látják, hogy egy üzenetet töröltek.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

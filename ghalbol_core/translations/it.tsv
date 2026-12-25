@@ -408,7 +408,7 @@ copy_open	Apri il mio account
 copy_use_file	Usa il file del mio account
 copy_new_account	Inizia con un nuovo account
 old_ask	Recupera i vecchi messaggi
-old_ask_body	Hai perso i messaggi di questa chat, per esempio perché hai reinstallato l'app? L'altra persona può inviarteli, se accetta. Le foto e i messaggi vocali non tornano. I messaggi che avevi eliminato solo per te invece tornano.
+old_ask_body	Hai perso i messaggi di questa chat, per esempio perché hai reinstallato l'app? L'altra persona può inviarteli, se accetta. Le foto e i messaggi vocali non tornano. I messaggi che avevi eliminato solo per te tornano solo dopo una nuova installazione dell'app.
 old_ask_text	I miei vecchi messaggi sono spariti. Puoi rimandarmi la nostra chat?
 msg_old_waiting	In attesa della risposta
 old_tap	Tocca per rispondere
@@ -442,7 +442,7 @@ your_turn_empty	Nessuno ti sta aspettando
 your_turn_empty_body	Le chat compaiono qui quando l’altra persona ha scritto per ultima.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} non ha ancora ricevuto questo messaggio. Se lo elimini per tutti, sparirà senza lasciare traccia.
+delete_not_arrived	{name} non ha ancora ricevuto questo messaggio. Se lo elimini per tutti, sparirà senza lasciare traccia. Se è già in arrivo, lì comparirà «Questo messaggio è stato eliminato».
 delete_arrived	{name} ha già questo messaggio. Se lo elimini per tutti, entrambi vedrete che un messaggio è stato eliminato.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

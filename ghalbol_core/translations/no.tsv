@@ -430,7 +430,7 @@ copy_open	Åpne kontoen min
 copy_use_file	Bruk kontofilen min
 copy_new_account	Start med en ny konto
 old_ask	Få tilbake gamle meldinger
-old_ask_body	Har du mistet meldingene i denne chatten, for eksempel fordi du installerte appen på nytt? Den andre personen kan sende dem til deg hvis vedkommende sier ja. Bilder og talemeldinger kommer ikke tilbake. Meldinger du bare har slettet for deg selv, kommer tilbake.
+old_ask_body	Har du mistet meldingene i denne chatten, for eksempel fordi du installerte appen på nytt? Den andre personen kan sende dem til deg hvis vedkommende sier ja. Bilder og talemeldinger kommer ikke tilbake. Meldinger du bare har slettet for deg selv, kommer bare tilbake etter at appen er installert på nytt.
 old_ask_text	De gamle meldingene mine er borte. Kan du sende meg chatten vår på nytt?
 msg_old_waiting	Venter på svaret
 old_tap	Trykk for å svare
@@ -464,7 +464,7 @@ your_turn_empty	Ingen venter på deg
 your_turn_empty_body	Chatter vises her når den andre skrev sist.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} har ikke fått denne meldingen ennå. Hvis du sletter den for alle, forsvinner den sporløst.
+delete_not_arrived	{name} har ikke fått denne meldingen ennå. Hvis du sletter den for alle, forsvinner den sporløst. Hvis den allerede er på vei, vises «Denne meldingen ble slettet» der.
 delete_arrived	{name} har allerede denne meldingen. Hvis du sletter den for alle, ser dere begge at en melding ble slettet.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

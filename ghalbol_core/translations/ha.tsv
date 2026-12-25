@@ -430,7 +430,7 @@ copy_open	Buɗe asusuna
 copy_use_file	Yi amfani da fayil ɗin asusuna
 copy_new_account	Fara da sabon asusu
 old_ask	Dawo da tsofaffin saƙonni
-old_ask_body	Ka rasa saƙonnin wannan hira, misali saboda ka sake shigar da manhajar? Ɗayan mutumin zai iya aika maka su idan ya yarda. Hotuna da saƙonnin murya ba sa dawowa. Saƙonnin da ka goge wa kanka kawai suna dawowa.
+old_ask_body	Ka rasa saƙonnin wannan hira, misali saboda ka sake shigar da manhajar? Ɗayan mutumin zai iya aika maka su idan ya yarda. Hotuna da saƙonnin murya ba sa dawowa. Saƙonnin da ka goge wa kanka kawai suna dawowa ne kawai bayan an sake shigar da manhajar.
 old_ask_text	Tsofaffin saƙonnina sun ɓace. Za ka iya sake aiko mini hirarmu?
 msg_old_waiting	Ana jiran amsa
 old_tap	Taɓa don amsawa
@@ -464,7 +464,7 @@ your_turn_empty	Babu mai jiranka
 your_turn_empty_body	Hirarraki suna bayyana a nan idan ɗayan ne ya rubuta na ƙarshe.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} bai samu wannan saƙo ba tukuna. Idan ka share shi wa kowa, zai ɓace ba tare da wata alama ba.
+delete_not_arrived	{name} bai samu wannan saƙo ba tukuna. Idan ka share shi wa kowa, zai ɓace ba tare da wata alama ba. Idan ya riga ya kama hanya, a can za a ga “An share wannan saƙon”.
 delete_arrived	{name} ya riga ya samu wannan saƙo. Idan ka share shi wa kowa, ku biyu za ku ga cewa an share saƙo.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

@@ -430,7 +430,7 @@ copy_open	開啟我的帳號
 copy_use_file	使用我的帳號檔案
 copy_new_account	使用新帳號開始
 old_ask	取回舊訊息
-old_ask_body	這個聊天的訊息不見了嗎，例如因為您重新安裝了應用程式？對方同意的話，可以把它們傳給您。照片和語音訊息不會回來。您只為自己刪除的訊息會回來。
+old_ask_body	這個聊天的訊息不見了嗎，例如因為您重新安裝了應用程式？對方同意的話，可以把它們傳給您。照片和語音訊息不會回來。您只為自己刪除的訊息，只有在重新安裝應用程式之後才會回來。
 old_ask_text	我的舊訊息不見了。可以把我們的聊天再傳給我一次嗎？
 msg_old_waiting	正在等待答覆
 old_tap	點一下即可答覆
@@ -464,7 +464,7 @@ your_turn_empty	沒有人在等你
 your_turn_empty_body	對方最後發言的聊天會顯示在這裡。
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} 還沒有收到這則訊息。如果為所有人刪除，它會消失，不留痕跡。
+delete_not_arrived	{name} 還沒有收到這則訊息。如果為所有人刪除，它會消失，不留痕跡。如果它已經在傳送途中，對方會看到「此訊息已刪除」。
 delete_arrived	{name} 已經收到這則訊息。如果為所有人刪除，你們雙方都會看到有一則訊息已刪除。
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
