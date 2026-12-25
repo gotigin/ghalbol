@@ -12,7 +12,9 @@ use std::sync::{Mutex, OnceLock};
 use crate::contacts_v1::is_valid_public_key_hex;
 use crate::delivery_client::DeliverySession;
 use crate::dm_event_handler::active_app_namespace;
-use crate::dm_transcript_store::{StoredChatLine, load_merged, patch_inbound_read_ack_sent_global};
+use crate::dm_transcript_store::{
+    StoredChatLine, load_merged, merged_lines, patch_inbound_read_ack_sent_global, read_chats,
+};
 use crate::p2p::may_send_read_ack_for_contact_pk;
 use crate::p2p::native_log;
 
@@ -254,14 +256,14 @@ pub async fn try_read_ack_after_inbound_async(
     let _ = send_inbox_read(ident, session, message_id, &sender).await;
 }
 
-/// Contacts left without `dispatch_delivery_leave_drain` (e.g. foreground synced before
-/// `SetForegroundPeer`) still need leave backlog seeded from `chat_room_exit_at_ms`.
-const MAX_FROZEN_LEAVE_SEED_PER_TICK: usize = 2;
-
 /// What the backlogs depend on, as of the last pass. Each pass reads and decrypts all chats.
 type SeedState = (String, u64, u64, bool, Option<String>);
 static SEEDED: std::sync::Mutex<Option<SeedState>> = std::sync::Mutex::new(None);
 
+/// Contacts left without `dispatch_delivery_leave_drain` (e.g. foreground synced before
+/// `SetForegroundPeer`) still need leave backlog seeded from `chat_room_exit_at_ms`.
+/// Every such contact is looked at: the pass runs only when something changed, and a contact
+/// left out would keep its waiting receipts until its chat is opened again.
 fn seed_frozen_leave_backlogs() {
     let Some(ns) = active_app_namespace() else {
         return;
@@ -279,11 +281,11 @@ fn seed_frozen_leave_backlogs() {
     let Ok(contacts) = crate::contacts_v1::list_contacts(&ns) else {
         return;
     };
-    let mut seeded = 0usize;
+    // A failed read must not count as done: the next pass has to try again.
+    let Ok(chats) = read_chats(&ns) else {
+        return;
+    };
     for c in contacts {
-        if seeded >= MAX_FROZEN_LEAVE_SEED_PER_TICK {
-            break;
-        }
         let pk = normalize_pk(&c.public_key_hex);
         if !is_valid_public_key_hex(&pk) {
             continue;
@@ -294,11 +296,8 @@ fn seed_frozen_leave_backlogs() {
         if c.chat_room_exit_at_ms.filter(|t| *t > 0).is_none() {
             continue;
         }
-        // A failed read must not count as done: the next pass has to try again.
-        if !seed_read_acks_for_sender(&pk) {
-            return;
-        }
-        seeded += 1;
+        let keys = lookup_keys_for_sender(&ns, &pk);
+        queue_leave_read_acks(&pk, merged_lines(&chats, &ns, &keys, None));
     }
     if let Ok(mut cached) = SEEDED.lock() {
         *cached = Some(state);
@@ -314,15 +313,19 @@ pub async fn delivery_read_ack_upkeep(ident: &crate::DecryptedIdentity, session:
     drain_pending_read_acks(ident, session).await;
 }
 
-fn seed_read_acks_for_sender(sender_pk: &str) -> bool {
+fn seed_read_acks_for_sender(sender_pk: &str) {
     let Some(ns) = active_app_namespace() else {
-        return false;
+        return;
     };
-    let cutoff = read_ack_cutoff_ms(sender_pk);
     let keys = lookup_keys_for_sender(&ns, sender_pk);
     let Ok(rows) = load_merged(&ns, &keys, None) else {
-        return false;
+        return;
     };
+    queue_leave_read_acks(sender_pk, rows);
+}
+
+fn queue_leave_read_acks(sender_pk: &str, rows: Vec<StoredChatLine>) {
+    let cutoff = read_ack_cutoff_ms(sender_pk);
     let mut seeded = 0usize;
     for row in rows {
         if row.outgoing || row.read_ack_sent {
@@ -351,7 +354,6 @@ fn seed_read_acks_for_sender(sender_pk: &str) -> bool {
             format!("seeded {seeded} pending inbox.read for {sender_pk} cutoff_ms={cutoff}"),
         );
     }
-    true
 }
 
 enum ReadAckDrainAction {
@@ -1113,6 +1115,110 @@ mod tests {
         assert!(seeded);
         dequeue_pending(mid, &left);
         crate::p2p::sync_foreground_peer_now(None);
+        crate::p2p::set_app_ack_read_enabled(false);
+        crate::dm_event_handler::clear_p2p_handler_context();
+    }
+
+    /// A waiting receipt of a contact that is not among the first ones looked at is still queued.
+    #[test]
+    fn one_pass_queues_the_waiting_receipt_of_every_contact_that_was_left() {
+        use crate::app_paths::configure_android_data_directory;
+        use crate::contacts_v1::{SavedContact, upsert_contact};
+        use crate::dm_event_handler::set_p2p_handler_context;
+        use crate::storage::{StorageConfig, create_or_unlock_identity_v1};
+        use tempfile::TempDir;
+
+        let _guard = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let _serial = pending_test_lock();
+        let td = TempDir::new().unwrap();
+        configure_android_data_directory(td.path().to_str().unwrap());
+        let ns = "test.read.frozen.leave.third";
+        let cfg = StorageConfig::new(ns).with_override_data_dir(td.path());
+        let _id = create_or_unlock_identity_v1(&cfg, "pw").unwrap();
+        set_p2p_handler_context(ns);
+        let contact = || {
+            let secret = crate::identity::generate_secret(crate::identity::IdentityAlgorithm::Secp256k1)
+                .expect("secret");
+            let pk = crate::identity::public_key_from_secret(
+                crate::identity::IdentityAlgorithm::Secp256k1,
+                &secret,
+            )
+            .expect("pk");
+            hex::encode(pk)
+        };
+        let people = [contact(), contact(), contact()];
+        for pk in &people {
+            upsert_contact(
+                ns,
+                SavedContact {
+                    public_key_hex: pk.clone(),
+                    display_alias: None,
+                    availability_status: None,
+                    last_message_preview: None,
+                    last_message_at_ms: None,
+                    unread_count: 0,
+                    created_at_ms: None,
+                    updated_at_ms: None,
+                    is_known: true,
+                    is_blocked: false,
+                    chat_room_exit_at_ms: Some(5_000),
+                    hide_address: false,
+                    your_turn: false,
+                },
+            )
+            .unwrap();
+        }
+        // The one looked at last, whichever order the contacts are kept in.
+        let listed = crate::contacts_v1::list_contacts(ns).unwrap();
+        let third = normalize_pk(&listed.last().expect("three contacts").public_key_hex);
+        let mid = "frozen-leave-third";
+        let _ = crate::dm_transcript_store::append_if_new(
+            ns,
+            &third,
+            StoredChatLine {
+                local_id: mid.to_string(),
+                text: mid.to_string(),
+                outgoing: false,
+                from: Some(third.clone()),
+                message_id: Some(mid.to_string()),
+                delivery: "pending".to_string(),
+                created_at_ms: Some(4_000),
+                received_at_ms: Some(4_000),
+                read_ack_sent: false,
+                played_ack_sent: false,
+                no_proof: false,
+                proof: None,
+                receipt: None,
+                about: None,
+                msg_kind: "text".into(),
+                duration_ms: None,
+                audio_path: None,
+                file_name: None,
+                mime_type: None,
+                size_bytes: None,
+                local_path: None,
+            },
+        );
+        {
+            let Ok(mut q) = pending_mx().lock() else {
+                return;
+            };
+            q.retain(|p| p.sender_wire != normalize_pk(&third));
+        }
+        crate::p2p::sync_foreground_peer_now(None);
+        crate::p2p::set_app_ack_read_enabled(true);
+        seed_frozen_leave_backlogs();
+        let seeded = pending_mx()
+            .lock()
+            .map(|q| {
+                q.iter()
+                    .any(|p| p.message_id == mid && p.sender_wire == normalize_pk(&third))
+            })
+            .unwrap_or(false);
+        assert!(seeded, "the third contact's waiting receipt was not queued");
+        dequeue_pending(mid, &third);
         crate::p2p::set_app_ack_read_enabled(false);
         crate::dm_event_handler::clear_p2p_handler_context();
     }

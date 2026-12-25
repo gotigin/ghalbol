@@ -933,9 +933,32 @@ fn load_merged_unlocked(
     path: &Path,
 ) -> Result<Vec<StoredChatLine>, TranscriptStoreError> {
     let all = read_root_unlocked(path)?;
+    Ok(merged_lines(
+        &all,
+        app_namespace,
+        conversation_keys,
+        match_inbound_from_peer_id,
+    ))
+}
+
+/// Every chat, read and decrypted once. A pass over several chats then takes each one's lines from
+/// this, instead of reading the file again for every chat.
+pub(crate) fn read_chats(app_namespace: &str) -> Result<Value, TranscriptStoreError> {
+    let path = resolve_transcript_path(app_namespace)?;
+    let _guard = TranscriptIoGuard::acquire(&path)?;
+    read_root_unlocked(&path)
+}
+
+/// The lines of one chat, from chats already read with [`read_chats`].
+pub(crate) fn merged_lines(
+    all: &Value,
+    app_namespace: &str,
+    conversation_keys: &[String],
+    match_inbound_from_peer_id: Option<&str>,
+) -> Vec<StoredChatLine> {
     let ns = all.get(app_namespace);
     let Some(ns_obj) = ns.and_then(|v| v.as_object()) else {
-        return Ok(Vec::new());
+        return Vec::new();
     };
     let expanded = expand_conversation_keys(app_namespace, conversation_keys);
     let keys: HashSet<&str> = expanded
@@ -980,9 +1003,7 @@ fn load_merged_unlocked(
             }
         }
     }
-    Ok(dedupe_lines(
-        by_mid.into_values().chain(no_mid.into_values()).collect(),
-    ))
+    dedupe_lines(by_mid.into_values().chain(no_mid.into_values()).collect())
 }
 
 /// Same merge buckets [`load_merged_unlocked`] dedupes — block re-append under an alternate key.
