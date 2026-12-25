@@ -824,6 +824,52 @@ mod imp {
         Ok(())
     }
 
+    /// Fill the document that the system's save dialog made at `uri` with what `content` gives. If
+    /// that fails, the document goes again.
+    pub fn save_to_document(
+        content: &dyn Fn(&mut dyn std::io::Write) -> Result<(), String>,
+        uri: &str,
+    ) -> Result<(), String> {
+        let mut written = Ok(());
+        let opened = with_context(|env, context| {
+            let resolver = env
+                .call_method(
+                    context,
+                    jni_str!("getContentResolver"),
+                    jni_sig!(() -> android.content.ContentResolver),
+                    &[],
+                )?
+                .l()?;
+            let uri_class = env.find_class(jni_str!("android/net/Uri"))?;
+            let uri_text = env.new_string(uri)?;
+            let juri = env
+                .call_static_method(
+                    &uri_class,
+                    jni_str!("parse"),
+                    jni_sig!("(Ljava/lang/String;)Landroid/net/Uri;"),
+                    &[JValue::Object(&uri_text)],
+                )?
+                .l()?;
+            // "wt": an older and longer file under the same name is cut first.
+            let mut file = open_descriptor(env, &resolver, &juri, "wt")?;
+            written = content(&mut file);
+            drop(file);
+            if written.is_err() {
+                let documents = env.find_class(jni_str!("android/provider/DocumentsContract"))?;
+                env.call_static_method(
+                    &documents,
+                    jni_str!("deleteDocument"),
+                    jni_sig!("(Landroid/content/ContentResolver;Landroid/net/Uri;)Z"),
+                    &[JValue::Object(&resolver), JValue::Object(&juri)],
+                )?;
+            }
+            Ok(())
+        });
+        written
+            .and(opened.map_err(|e| e.to_string()))
+            .map_err(|e| format!("Could not save attachment: {e}"))
+    }
+
     /// Write what `content` gives into MediaStore Downloads as `display_name` with `mime`. Other apps
     /// see the file only once it is complete.
     pub fn save_to_downloads(
@@ -1303,7 +1349,16 @@ pub fn open_content_uri(uri: &str) -> Result<(String, Option<u64>, std::fs::File
     imp::open_content_uri(uri)
 }
 
-/// Write a file into MediaStore Downloads.
+/// Write a file to the document that the system's save dialog made.
+#[cfg(target_os = "android")]
+pub(crate) fn save_file_to_document(
+    content: &dyn Fn(&mut dyn std::io::Write) -> Result<(), String>,
+    uri: &str,
+) -> Result<(), String> {
+    imp::save_to_document(content, uri)
+}
+
+/// Write a file into MediaStore Downloads, which Android 10 and newer have.
 #[cfg(target_os = "android")]
 pub fn save_file_to_downloads(
     content: &dyn Fn(&mut dyn std::io::Write) -> Result<(), String>,

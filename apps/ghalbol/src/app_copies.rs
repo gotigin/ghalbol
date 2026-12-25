@@ -227,7 +227,7 @@ impl App {
     #[cfg(target_os = "android")]
     fn save_account_file(&mut self, cx: &mut Cx, bytes: Vec<u8>) {
         self.file_to_save = bytes;
-        android_pick::save_account_file(cx, host::account_file_name());
+        android_pick::ask_where_to_save(cx, android_pick::ACCOUNT_FILE, host::account_file_name());
     }
 
     #[cfg(not(target_os = "android"))]
