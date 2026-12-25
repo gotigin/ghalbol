@@ -182,8 +182,12 @@ impl Hub {
 
     /// Go on with everything that waits, after a start of the app.
     pub(crate) fn resume_all(self: &Arc<Self>) {
-        let waiting: HashSet<String> = list::all(&self.cfg())
-            .unwrap_or_default()
+        let entries = list::all(&self.cfg()).unwrap_or_default();
+        for given_up in entries.iter().filter(|e| e.incoming && matches!(e.state, State::Cancelled | State::Gone)) {
+            // It was still being written when it was removed.
+            local_media::discard_download(&self.cfg(), &given_up.path);
+        }
+        let waiting: HashSet<String> = entries
             .into_iter()
             .filter(|e| e.state == State::Waiting)
             .map(|e| e.peer)
@@ -217,6 +221,14 @@ impl Hub {
         }
         self.note(&entry.id, |p| p.moving = false);
         let _ = self.send_on_session(&peer, say.pack(entry.key()));
+    }
+
+    /// The person continues `entry`. The other side only asks for a file again when it hears of it.
+    pub(crate) fn go_on(self: &Arc<Self>, entry: &Entry) {
+        if let Some(peer) = self.peer(&entry.peer).filter(|_| !entry.incoming) {
+            let _ = self.send_on_session(&peer, Say::Ready.pack(entry.key()));
+        }
+        self.wake(&entry.peer);
     }
 
     /// End everything with a person who was just blocked. To them it looks as if we were offline.
@@ -408,7 +420,13 @@ impl Hub {
 
     fn set_state(&self, entry: &Entry, state: State) {
         match list::set_state(&self.cfg(), &entry.id, state) {
-            Ok(true) => self.show(entry),
+            Ok(true) => {
+                if state == State::Gone && entry.incoming {
+                    // It does not go on, so what has arrived of it is of no use.
+                    local_media::discard_download(&self.cfg(), &entry.path);
+                }
+                self.show(entry);
+            }
             Ok(false) => {}
             Err(e) => native_log::warn("files", format!("state not saved: {e}")),
         }
@@ -561,6 +579,15 @@ impl Hub {
         entries
     }
 
+    /// Until there is a reason to look again: a sign of `peer`, or a session that it opened.
+    async fn until_reached(&self, peer: &Peer) {
+        while self.route(peer).is_none() {
+            if tokio::time::timeout(TICK, peer.wake.notified()).await.is_ok() {
+                return;
+            }
+        }
+    }
+
     /// Works for as long as something waits between us and `peer`.
     async fn keep(self: Arc<Self>, peer: Arc<Peer>) {
         let path = tokio::spawn(super::path::keep(Arc::clone(&self), Arc::clone(&peer)));
@@ -569,6 +596,8 @@ impl Hub {
         // Only a way that was opened for files is closed after them.
         let mut opened = false;
         let mut idle_since: Option<Instant> = None;
+        // Files that the chat shows as waiting for a direct way.
+        let mut shown_without = HashSet::new();
         #[cfg(target_os = "android")]
         let mut awake = None;
         while self.session.strong_count() > 0 {
@@ -579,6 +608,12 @@ impl Hub {
                 awake = Some(crate::android_network::Awake::for_files());
             }
             let waiting = self.waiting_with(&peer);
+            let without: HashSet<String> =
+                waiting.iter().filter(|e| self.needs_direct_way(e)).map(|e| e.id.clone()).collect();
+            if without != shown_without {
+                crate::dm_transcript_store::bump_transcript_revision(&self.app_namespace, &peer.wire);
+                shown_without = without;
+            }
             let busy = !locked(&peer.lanes).is_empty();
             if waiting.is_empty() && !busy {
                 // The other side may still have something, and a next file may follow.
@@ -593,7 +628,7 @@ impl Hub {
                         opened = true;
                         retry = RETRY_FIRST;
                     } else {
-                        let _ = tokio::time::timeout(retry, peer.wake.notified()).await;
+                        let _ = tokio::time::timeout(retry, self.until_reached(&peer)).await;
                         retry = (retry * 2).min(RETRY_MAX);
                     }
                     continue;
@@ -831,6 +866,8 @@ mod tests {
             let to = offer(&iso, &a, &b, "m4");
             until("started", || b.hub.progress("m4").bytes > 0).await;
             block(true);
+            // A piece that is being written at this moment is still kept.
+            tokio::time::sleep(Duration::from_millis(300)).await;
             let arrived = b.hub.progress("m4").bytes;
             assert!(arrived < LEN as u64, "stopped before its end");
             a.hub.wake(&b_wire);
@@ -908,10 +945,29 @@ mod tests {
         until("held there", || state(&b) == Some(State::PausedThere)).await;
         assert_eq!(state(&a), Some(State::Paused));
         list::set_state(&a.cfg, "m3", State::Waiting).unwrap();
-        a.hub.wake(&b.id.identity_wire());
+        a.hub.go_on(&list::get(&a.cfg, "m3").unwrap());
+        let asked = Instant::now();
+        until("goes on", || state(&b) == Some(State::Waiting)).await;
+        assert!(asked.elapsed() < READY_AGAIN / 3, "at once, not with the next reminder");
         set(&b, State::Cancelled, Say::Gone);
         until("gone there", || state(&a) == Some(State::Gone)).await;
         assert_eq!(state(&b), Some(State::Cancelled));
+
+        // Nothing stays of what had arrived when the sender gives a file up.
+        let parts = || {
+            let dir = crate::app_paths::ui_data_dir(&b.cfg).unwrap().join(local_media::MEDIA_DIR);
+            std::fs::read_dir(dir).map_or(0, |all| {
+                all.flatten().filter(|f| f.path().extension().is_some_and(|e| e == "part")).count()
+            })
+        };
+        b.hub.resume_all();
+        assert_eq!(parts(), 0);
+        let _ = offer(&iso, &a, &b, "m7");
+        until("started", || b.hub.progress("m7").bytes > 0).await;
+        assert_eq!(parts(), 1);
+        list::set_state(&a.cfg, "m7", State::Cancelled).unwrap();
+        a.hub.stop(&list::get(&a.cfg, "m7").unwrap(), Say::Gone);
+        until("given up", || list::get(&b.cfg, "m7").map(|e| e.state) == Some(State::Gone) && parts() == 0).await;
     }
 
     /// The sender's list still has a file that this device has, or never gets: the chat came back
@@ -962,5 +1018,37 @@ mod tests {
         list::add(&b.cfg, entry).unwrap();
         b.hub.wake(&a_wire);
         until("not there any more", || list::get(&b.cfg, "lost").map(|e| e.state) == Some(State::Gone)).await;
+    }
+
+    /// The chat reads its lines again only when it is told that something changed.
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn the_open_chat_hears_that_a_file_needs_a_direct_way() {
+        let _iso = Isolate::new();
+        let (a, b) = (device("dev.files.a"), device("dev.files.b"));
+        let (a_wire, b_wire) = (a.id.identity_wire(), b.id.identity_wire());
+        for (d, peer, incoming) in [(&a, &b_wire, false), (&b, &a_wire, true)] {
+            let entry = Entry {
+                id: "huge".into(),
+                peer: peer.clone(),
+                incoming,
+                path: String::new(),
+                size: SERVER_MAX_BYTES + 1,
+                sha256: String::new(),
+                state: State::Waiting,
+            };
+            list::add(&d.cfg, entry).unwrap();
+        }
+        let revision = |d: &Device, peer: &str| crate::dm_transcript_store::thread_revision_for_view(&d.hub.app_namespace, peer);
+        let before = (revision(&a, &b_wire), revision(&b, &a_wire));
+        connect(&a, &b).await;
+        a.hub.wake(&b_wire);
+        b.hub.wake(&a_wire);
+        until("told", || revision(&a, &b_wire) > before.0 && revision(&b, &a_wire) > before.1).await;
+        let huge = list::get(&a.cfg, "huge").unwrap();
+        assert!(a.hub.needs_direct_way(&huge));
+        let connected = revision(&a, &b_wire);
+        a.registry.abort_all_sessions();
+        b.registry.abort_all_sessions();
+        until("told again", || revision(&a, &b_wire) > connected && !a.hub.needs_direct_way(&huge)).await;
     }
 }

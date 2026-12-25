@@ -189,7 +189,7 @@ pub(crate) fn act(app_namespace: &str, message_id: &str, action: Action) -> Resu
     list::set_state(&cfg, message_id, state)?;
     match (running(), say) {
         (Some(hub), Some(say)) => hub.stop(&entry, say),
-        (Some(hub), None) => hub.wake(&entry.peer),
+        (Some(hub), None) => hub.go_on(&entry),
         (None, _) => {}
     }
     if action == Action::Cancel && entry.incoming {

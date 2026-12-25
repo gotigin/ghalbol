@@ -844,6 +844,8 @@ script_mod! {
                                                         else if line.action == "fetch"
                                                             View{
                                                                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                // Named, or the row keeps that of a text drawn here before.
+                                                                padding: 0
                                                                 height: Fit
                                                                 flow: Down
                                                                 spacing: 4
@@ -865,9 +867,12 @@ script_mod! {
                                                                         text_overflow: Ellipsis
                                                                     }
                                                                     Label{
+                                                                        width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                        flow: Right{wrap: true}
                                                                         text: line.detail
                                                                         draw_text.color: #7A8B9C
                                                                         draw_text.text_style.font_size: 12
+                                                                        max_lines: 4
                                                                     }
                                                                     View{
                                                                         width: Fit
@@ -896,6 +901,8 @@ script_mod! {
                                                         else if line.action == "file"
                                                             View{
                                                                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                // Named, or the row keeps that of a text drawn here before.
+                                                                padding: 0
                                                                 height: Fit
                                                                 flow: Down
                                                                 spacing: 4
@@ -917,9 +924,12 @@ script_mod! {
                                                                         text_overflow: Ellipsis
                                                                     }
                                                                     Label{
+                                                                        width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                        flow: Right{wrap: true}
                                                                         text: line.detail
                                                                         draw_text.color: #7A8B9C
                                                                         draw_text.text_style.font_size: 12
+                                                                        max_lines: 4
                                                                     }
                                                                     View{
                                                                         width: Fit
@@ -957,6 +967,8 @@ script_mod! {
                                                         else if line.action != ""
                                                             View{
                                                                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                // Named, or the row keeps that of a text drawn here before.
+                                                                padding: 0
                                                                 height: Fit
                                                                 flow: Down
                                                                 spacing: 2

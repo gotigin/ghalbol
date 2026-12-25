@@ -82,8 +82,9 @@ impl Row {
                 Some(FileStanding::Paused(_) | FileStanding::PausedThere(_) | FileStanding::Failed) => {
                     out.extend([("file_resume", "resume"), ("file_cancel", "cancel")]);
                 }
-                Some(FileStanding::Cancelled) => out.push(("file_resume", "resume")),
-                Some(FileStanding::Gone) | None => {}
+                // The other side still offers it. What we take back ourselves is gone for both.
+                Some(FileStanding::Cancelled) if !self.outgoing => out.push(("file_resume", "resume")),
+                Some(FileStanding::Cancelled | FileStanding::Gone) | None => {}
             }
             out.push(("reply", "reply"));
             if self.is_text() {

@@ -224,7 +224,7 @@ fn transfer_words(standing: FileStanding, size: u64, outgoing: bool, peer_title:
 fn file_is_missing(line: &ChatLine) -> bool {
     match line.kind.as_str() {
         "voice" => line.audio_path.is_empty(),
-        "attachment_offer" => line.local_path.is_empty() && !can_fetch(line),
+        "attachment_offer" => line.local_path.is_empty() && line.transfer.is_none() && !can_fetch(line),
         _ => false,
     }
 }
@@ -235,7 +235,10 @@ pub(crate) fn can_fetch(line: &ChatLine) -> bool {
         && line.local_path.is_empty()
         && !line.message_id.is_empty()
         && !line.outgoing
-        && (line.delivery != "not_here" || line.transfer.is_some())
+        && match line.transfer {
+            Some(standing) => standing != FileStanding::Gone,
+            None => line.delivery != "not_here",
+        }
 }
 
 pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
@@ -252,7 +255,11 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
     };
     let caption = match line.transfer {
         // Only the bubble with Download has another line for this.
-        Some(standing) if line.outgoing || !line.photo.is_empty() || matches!(standing, FileStanding::Moving(_)) => {
+        Some(standing)
+            if line.outgoing
+                || !line.photo.is_empty()
+                || matches!(standing, FileStanding::Moving(_) | FileStanding::Gone) =>
+        {
             format!("{} · {caption}", transfer_words(standing, line.size_bytes, line.outgoing, peer_title))
         }
         _ => caption,
@@ -623,6 +630,11 @@ pub(crate) mod bubble_tests {
         (offered.kind, offered.message_id) = ("attachment_offer".into(), "m1".into());
         offered.transfer = Some(ghalbol_core::host::FileStanding::Waiting(0));
         assert!(can_fetch(&offered));
+        // Given up by its sender.
+        offered.transfer = Some(ghalbol_core::host::FileStanding::Gone);
+        let bubble = bubble_of(&offered, "");
+        let gone = crate::i18n::tr("msg_attachment_offer_expired");
+        assert!(!can_fetch(&offered) && bubble.caption.starts_with(&gone) && !bubble.body.contains('\n'));
     }
 
     #[test]

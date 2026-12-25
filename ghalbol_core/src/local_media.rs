@@ -20,7 +20,7 @@ use crate::local_store::{self, StoreKey};
 use crate::piece_file::{self, PIECE_BYTES, PieceFile, piece_count, piece_len};
 use crate::storage::StorageConfig;
 
-const MEDIA_DIR: &str = "media";
+pub(crate) const MEDIA_DIR: &str = "media";
 /// Unencrypted copies made only so another app can show a file. Never written on Android.
 const OPEN_DIR: &str = "open";
 

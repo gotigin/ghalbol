@@ -1025,7 +1025,9 @@ impl App {
         // sends. What arrives moves the view only if it was already near the end.
         let fresh = if room_changed { Fresh::default() } else { Fresh::of(&self.chat_rows, &page.lines) };
         let grew = fresh.count > 0 || page.lines.len() > self.chat_lines_len;
-        let follow = room_changed || fresh.own || (grew && self.chat_log_near_bottom(cx));
+        // A message may only get taller, such as a file that is paused or has arrived.
+        let at_end = self.message_menu.is_empty() && (self.pin.is_some() || self.chat_end.is_some());
+        let follow = room_changed || fresh.own || at_end || (grew && self.chat_log_near_bottom(cx));
         if !follow && fresh.count > 0 && page.has_more {
             // The oldest lines fell out of the window, which would move what is being read.
             self.window_limit = self.transcript_limit() + fresh.count;
