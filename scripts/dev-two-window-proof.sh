@@ -70,7 +70,7 @@
 # (Do not run dev-servers.sh up / down while a proof runs.)
 #
 # Exit status — 0 only when both apps started with the local-only development env, A's text
-# reached B (B's transcript and B's chat pane) AND B's reply reached A (A's transcript and chat
+# reached B (B's app saved it and B's chat pane shows it) AND B's reply reached A (the same
 # pane), every remote address both apps used was local, and the production units were
 # untouched — and with --call, the call connected on both sides and media arrived both ways.
 # 1 setup error, 2 A → B did not arrive, 3 safety check failed (an app's env not local-only, a
@@ -121,11 +121,11 @@ DEV_RUN_DIR="$ROOT/.dev/run"
 MAILBOX_DB="$ROOT/.dev/delivery/mailbox.db"
 # The app window's design size (apps/ghalbol/src/splash_ui.rs, window.inner_size) and, at that
 # size, the open chat's message area as WxH+X+Y in the window: right of the rail (220 px), its
-# divider (1) and the chat list (400 — apps/ghalbol/src/app_shell.rs, apply_shell_layout),
+# divider (1) and the chat list (its width: apps/ghalbol/src/app_shell.rs, apply_shell_layout),
 # below the chat header and above the composer. A phrase read there is a chat bubble, never the
 # chat list's preview line.
 APP_WIN_SIZE=1180x760
-CHAT_AREA=559x566+621+146
+CHAT_AREA=612x566+568+146
 # --call: seconds the connected call runs before A hangs up, and each side's microphone tone
 # (Hz). The app rings at 880 Hz and plays a 440 Hz ringback (linux_desktop_launch.rs), so the
 # tones avoid both.
@@ -1089,22 +1089,28 @@ fail() {
 
 result() { echo "$1=$2" >>"$OUT/run/result.env"; }
 
-transcript_file() { echo "${HOMEDIR[$1]}/.local/share/com.ghalbol.debug/ghalbol/chat_transcript_v1.json"; }
+# The chat files are encrypted, so whether a message arrived is read from what the apps log, never
+# from the files. The receiver logs "transcript append inbound id=<id> conv=… from=<key> len=<bytes>"
+# once it has saved a text; the sender must have logged the same id as sent. The log never holds
+# the text: that is read in the receiver's chat pane.
 
-# transcript_line <side> <text> <outgoing true|false> → "message_id from delivery"
-transcript_line() {
-  local f
-  f="$(transcript_file "$1")"
-  [[ -s "$f" ]] || return 1
-  jq -r --arg t "$2" --argjson o "$3" '
-    [.[] | objects | .[] | arrays | .[] | select(.text == $t and .outgoing == $o)]
-    | first // empty | "\(.message_id) \(.from // "-") \(.delivery // "-")"' "$f" 2>/dev/null | grep .
+# received_line <receiver> <sender> <text> → "message_id from"
+received_line() {
+  local len id from
+  len="$(printf %s "$3" | wc -c)"
+  while read -r id from; do
+    if grep -aqE "(upload ok message_id=|patched outgoing delivery=(sent|delivered|read) mid=)$id( |\$)" "$OUT/app-$2.log"; then
+      echo "$id $from"
+      return 0
+    fi
+  done < <(sed -nE "s/.*transcript append inbound id=([^ ]+) conv=[^ ]+ from=([^ ]+) len=$len\$/\1 \2/p" "$OUT/app-$1.log")
+  return 1
 }
 
-wait_transcript() { # <side> <seconds> <text> <outgoing>
-  local end=$((SECONDS + $2)) line
+wait_received() { # <receiver> <sender> <seconds> <text>
+  local end=$((SECONDS + $3)) line
   while ((SECONDS < end)); do
-    if line="$(transcript_line "$1" "$3" "$4")"; then
+    if line="$(received_line "$1" "$2" "$4")"; then
       echo "$line"
       return 0
     fi
@@ -1191,12 +1197,12 @@ drive() {
   fill_field A Message "$MSG_AB"
   key A Return
   log "A: sent \"$MSG_AB\""
-  line="$(wait_transcript B 90 "$MSG_AB" false)" || fail "B: \"$MSG_AB\" not in B's transcript after 90 s"
-  read -r ab_id a_wire _ <<<"$line"
+  line="$(wait_received B A 90 "$MSG_AB")" || fail "B: \"$MSG_AB\" from A not saved after 90 s (by the apps' logs)"
+  read -r ab_id a_wire <<<"$line"
   result MESSAGE_ARRIVED yes
   result AB_ID "$ab_id"
   result A_WIRE "$a_wire"
-  log "B: transcript has A's text as inbound ($ab_id from ${a_wire:0:16}…)"
+  log "B: saved A's text as inbound ($ab_id from ${a_wire:0:16}…)"
   shot A 07-sent
   # B's roster shows the new chat; open it the way a person would and read the bubble — in the
   # chat pane only (the roster's preview line holds the same text).
@@ -1216,14 +1222,14 @@ drive() {
   fill_field B Message "$MSG_BA"
   key B Return
   log "B: sent \"$MSG_BA\""
-  line="$(wait_transcript A 90 "$MSG_BA" false)" || {
+  line="$(wait_received A B 90 "$MSG_BA")" || {
     result REPLY_ARRIVED no
-    fail "A: \"$MSG_BA\" not in A's transcript after 90 s"
+    fail "A: \"$MSG_BA\" from B not saved after 90 s (by the apps' logs)"
   }
-  read -r ba_id _ _ <<<"$line"
+  read -r ba_id _ <<<"$line"
   result REPLY_ARRIVED yes
   result BA_ID "$ba_id"
-  log "A: transcript has B's reply as inbound ($ba_id)"
+  log "A: saved B's reply as inbound ($ba_id)"
   if xy="$(wait_text A 30 chat "$MSG_BA")"; then
     result REPLY_SHOWN yes
     log "A: chat pane shows \"$MSG_BA\" (bubble at $xy)"
@@ -2036,8 +2042,7 @@ inner_main() {
 
   # Evidence, then stop in order: apps (and what they spawned), poller, displays, servers.
   for n in A B; do
-    cp "$(transcript_file "$n")" "$OUT/data/$n-chat_transcript_v1.json" 2>/dev/null || true
-    cp "${HOMEDIR[$n]}/.local/share/com.ghalbol.debug/ghalbol/contacts_v1.json" "$OUT/data/$n-contacts_v1.json" 2>/dev/null || true
+    grep -aE "transcript append inbound|patched outgoing" "$OUT/app-$n.log" >"$OUT/data/$n-message-log.txt" 2>/dev/null || true
   done
   {
     echo "# processes in this run (mode $mode) just before the stop"
