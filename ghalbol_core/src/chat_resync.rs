@@ -264,7 +264,7 @@ fn from_wire(raw: &Value, me: &str, peer: &str, asked_at: i64) -> Option<StoredC
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::DecryptedIdentity;
     use crate::delivery_msg_v1::{DeliveryOpenedMessage, build_history_envelope, open_message_from_envelope};
@@ -278,7 +278,7 @@ mod tests {
     }
 
     /// A message from `writer` to `reader` as the device of `keeper` has it.
-    fn row(
+    pub(crate) fn row(
         writer: &DecryptedIdentity,
         reader: &DecryptedIdentity,
         keeper: &DecryptedIdentity,
@@ -422,6 +422,59 @@ mod tests {
             raw[name] = value;
             assert!(take(raw).is_none(), "{name}");
         }
+    }
+
+    /// Only what is known about it comes back: neither the file nor the sound is sent.
+    #[test]
+    fn a_file_and_a_voice_note_come_back_as_entries_without_content() {
+        let (a, b) = (person(), person());
+        let (a_wire, b_wire) = (a.identity_wire(), b.identity_wire());
+        let photo = Content::File { sha256: "00ff", name: "tea.jpg", mime: "image/jpeg", size: 9 };
+        let sound = Content::Voice { sha256: "00ff", duration_ms: 2_000 };
+        for (writer, reader) in [(&a, &b), (&b, &a)] {
+            for (kind, content) in [("attachment_offer", &photo), ("voice", &sound)] {
+                // As B's device has it.
+                let mut kept = row(writer, reader, &b, "f1", "", None, 10);
+                kept.proof = Some(Proof::sign(writer, &reader.identity_wire(), "f1", 10, content).unwrap());
+                kept.msg_kind = kind.into();
+                if kind == "voice" {
+                    (kept.duration_ms, kept.audio_path) = (Some(2_000), Some("/b/f1.opus".into()));
+                } else {
+                    (kept.file_name, kept.mime_type) = (Some("tea.jpg".into()), Some("image/jpeg".into()));
+                    (kept.size_bytes, kept.local_path) = (Some(9), Some("/b/tea.jpg".into()));
+                }
+                let sent = to_wire(&kept);
+                assert!(!sent.to_string().contains("/b/"), "{sent}");
+                let back = from_wire(&sent, &a_wire, &b_wire, 100).unwrap();
+                let mine = writer.identity_wire() == a_wire;
+                assert_eq!((back.outgoing, back.msg_kind.as_str(), back.no_proof), (mine, kind, false));
+                assert_eq!(back.delivery, if mine { "delivered" } else { "not_here" });
+                assert!(back.audio_path.is_none() && back.local_path.is_none());
+                let mut other = sent.clone();
+                other[if kind == "voice" { "duration_ms" } else { "file_name" }] =
+                    if kind == "voice" { json!(9_000) } else { json!("other.jpg") };
+                assert!(from_wire(&other, &a_wire, &b_wire, 100).is_none(), "{kind} is not what was signed");
+            }
+        }
+    }
+
+    /// Versions before this one look only for `text`, and take `status` or another `kind` for
+    /// something else.
+    #[test]
+    fn an_older_app_shows_the_question_as_a_message() {
+        let (a, b) = (person(), person());
+        let ask = about(AboutKind::AskHistory, "chat");
+        let question = "Can you send me our chat again?";
+        let envelope = crate::delivery_msg_v1::build_text_envelope(
+            &a, "q1", &b.identity_wire(), question, ask.as_ref(), 100, 100,
+        )
+        .unwrap();
+        let (.., plain) = crate::delivery_msg_v1::open_plain_from_envelope(&b, &envelope).unwrap();
+        let inner: Value = serde_json::from_slice(&plain).unwrap();
+        assert_eq!(inner["text"], question);
+        let mut names: Vec<&str> = inner.as_object().unwrap().keys().map(String::as_str).collect();
+        names.sort_unstable();
+        assert_eq!(names, ["about", "proof", "text"]);
     }
 
     #[test]
