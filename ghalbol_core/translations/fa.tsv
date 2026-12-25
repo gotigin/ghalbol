@@ -125,7 +125,6 @@ pause	توقف موقت
 resume	ادامه
 cancel	لغو
 playing	در حال پخش
-voice_note_secs	پیام صوتی  {secs} ثانیه
 voice_note_progress	پیام صوتی  {elapsed} / {total}
 release_to_send	{time} · برای ارسال رها کنید
 unmute	صدادار کردن
@@ -474,3 +473,15 @@ your_turn_empty_body	وقتی آخرین پیام را طرف مقابل نوش�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} هنوز این پیام را دریافت نکرده است. اگر آن را برای همه حذف کنید، بدون هیچ ردی ناپدید می‌شود.
 delete_arrived	{name} این پیام را دریافت کرده است. اگر آن را برای همه حذف کنید، هر دو می‌بینید که پیامی حذف شده است.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	شروع Live
+live_asked	در انتظار اینکه {name} هم Live را شروع کند…
+live_invited	{name} می‌خواهد Live را شروع کند. هر دو کلمات را هنگام نوشتن می‌بینید.
+live_on	Live: {name} آنچه می‌نویسید را می‌بیند.
+live_ended	{name} Live را پایان داد.
+live_no_way	Live به اتصال مستقیم نیاز دارد و اکنون اتصالی نیست.
+live_talk	برای صحبت نگه دارید
+live_speaks	{name} در حال صحبت است
+live_declined	{name} اکنون نمی‌تواند Live را روشن کند.
+msg_live_hidden	تا وقتی نشانی شما پنهان است، Live ممکن نیست.

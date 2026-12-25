@@ -117,7 +117,6 @@ pause	Metti in pausa
 resume	Continua
 cancel	Annulla
 playing	In riproduzione
-voice_note_secs	Messaggio vocale  {secs} s
 voice_note_progress	Messaggio vocale  {elapsed} / {total}
 release_to_send	{time} · rilascia per inviare
 unmute	Riattiva audio
@@ -452,3 +451,15 @@ your_turn_empty_body	Le chat compaiono qui quando l’altra persona ha scritto p
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} non ha ancora ricevuto questo messaggio. Se lo elimini per tutti, sparirà senza lasciare traccia.
 delete_arrived	{name} ha già questo messaggio. Se lo elimini per tutti, entrambi vedrete che un messaggio è stato eliminato.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Avvia Live
+live_asked	In attesa che anche {name} avvii Live…
+live_invited	{name} vuole avviare Live. Vedrete entrambi le parole mentre vengono scritte.
+live_on	Live: {name} vede quello che scrivi.
+live_ended	{name} ha terminato Live.
+live_no_way	Live ha bisogno di una connessione diretta, e ora non c’è.
+live_talk	Tieni premuto per parlare
+live_speaks	{name} sta parlando
+live_declined	{name} non può attivare Live adesso.
+msg_live_hidden	Live non è possibile mentre il tuo indirizzo è nascosto.

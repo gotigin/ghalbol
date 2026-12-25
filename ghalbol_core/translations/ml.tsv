@@ -117,7 +117,6 @@ pause	താൽക്കാലികമായി നിർത്തുക
 resume	തുടരുക
 cancel	റദ്ദാക്കുക
 playing	പ്ലേ ചെയ്യുന്നു
-voice_note_secs	വോയ്‌സ് നോട്ട്  {secs} സെ
 voice_note_progress	വോയ്‌സ് നോട്ട്  {elapsed} / {total}
 release_to_send	{time} · അയയ്ക്കാൻ വിടുക
 unmute	അൺമ്യൂട്ട്
@@ -452,3 +451,15 @@ your_turn_empty_body	മറ്റേയാൾ അവസാനം എഴുതി
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} എന്നയാൾക്ക് ഈ സന്ദേശം ഇതുവരെ കിട്ടിയിട്ടില്ല. എല്ലാവർക്കുമായി ഇല്ലാതാക്കിയാൽ ഒരു അടയാളവും ബാക്കിയില്ലാതെ അത് മായും.
 delete_arrived	{name} എന്നയാൾക്ക് ഈ സന്ദേശം കിട്ടിക്കഴിഞ്ഞു. എല്ലാവർക്കുമായി ഇല്ലാതാക്കിയാൽ ഒരു സന്ദേശം ഇല്ലാതാക്കിയെന്ന് നിങ്ങൾ രണ്ടുപേരും കാണും.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live തുടങ്ങുക
+live_asked	{name} കൂടി Live തുടങ്ങാൻ കാത്തിരിക്കുന്നു…
+live_invited	{name} Live തുടങ്ങാൻ ആഗ്രഹിക്കുന്നു. എഴുതുമ്പോൾത്തന്നെ നിങ്ങൾ ഇരുവരും വാക്കുകൾ കാണും.
+live_on	Live: നിങ്ങൾ എഴുതുന്നത് {name} കാണുന്നുണ്ട്.
+live_ended	{name} Live അവസാനിപ്പിച്ചു.
+live_no_way	Live-ന് നേരിട്ടുള്ള കണക്ഷൻ വേണം, ഇപ്പോൾ അതില്ല.
+live_talk	സംസാരിക്കാൻ അമർത്തിപ്പിടിക്കുക
+live_speaks	{name} സംസാരിക്കുന്നു
+live_declined	{name}-ന് ഇപ്പോൾ Live ആകാൻ കഴിയില്ല.
+msg_live_hidden	നിങ്ങളുടെ വിലാസം മറച്ചിരിക്കുമ്പോൾ Live സാധ്യമല്ല.

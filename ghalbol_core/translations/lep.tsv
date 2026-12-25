@@ -125,7 +125,6 @@ pause	Pause
 resume	Continue zuk
 cancel	Cancel zuk
 playing	Aw pe ka-nyí
-voice_note_secs	Aw message  {secs} sec
 voice_note_progress	Aw message  {elapsed} / {total}
 release_to_send	{time} · lyo-ná ká bryól
 unmute	Aw nyí
@@ -474,3 +473,15 @@ your_turn_empty_body	Chat-rem aba kyoksho kaku maró-nun ótá-ká pí-ba.
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} re áre message ma-thopne. Gun re phyung gang, sáre tyá ma-nyinne mak-non-sho.
 delete_arrived	{name} re áre message thop-non. Gun re phyung gang, ányi nyum-ba message phyung-non-ba shi-sho.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live phyung
+live_asked	{name} lyang Live phyung-sá nyí…
+live_invited	{name} re Live phyung-sá gát. Ádo nyet-ká áring zuk-bam-sá tsát shi-sho.
+live_on	Live: ádo zuk-bam-re {name} shi-bam.
+live_ended	{name} re Live tel-fat.
+live_no_way	Live-ká direct connection gát, áláng ma-nyinne.
+live_talk	Ring lí-sá nám tho
+live_speaks	{name} ring bám
+live_declined	{name} álá Live zuk ma khu ne.
+msg_live_hidden	Ádo-sá address mát-bam gang Live ma-khánne.

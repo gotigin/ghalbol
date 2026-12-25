@@ -125,7 +125,6 @@ pause	Vendos në pauzë
 resume	Vazhdo
 cancel	Anulo
 playing	Po luhet
-voice_note_secs	Mesazh zanor  {secs} s
 voice_note_progress	Mesazh zanor  {elapsed} / {total}
 release_to_send	{time} · lësho për ta dërguar
 unmute	Rikthe zërin
@@ -474,3 +473,15 @@ your_turn_empty_body	Bisedat shfaqen këtu kur personi tjetër ka shkruar i fund
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} nuk e ka marrë ende këtë mesazh. Nëse e fshini për të gjithë, zhduket pa lënë gjurmë.
 delete_arrived	{name} e ka tashmë këtë mesazh. Nëse e fshini për të gjithë, do ta shihni të dy që një mesazh u fshi.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Nis Live
+live_asked	Në pritje që edhe {name} të nisë Live…
+live_invited	{name} dëshiron të nisë Live. Të dy do t’i shihni fjalët ndërsa shkruhen.
+live_on	Live: {name} sheh çfarë shkruani.
+live_ended	{name} e mbylli Live.
+live_no_way	Live kërkon një lidhje të drejtpërdrejtë, dhe tani nuk ka.
+live_talk	Mbajeni shtypur për të folur
+live_speaks	{name} po flet
+live_declined	{name} nuk mund ta ndezë Live tani.
+msg_live_hidden	Live nuk është i mundur ndërsa adresa juaj është e fshehur.

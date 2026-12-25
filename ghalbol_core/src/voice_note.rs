@@ -12,7 +12,7 @@ use std::time::Instant;
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{FromSample, Sample};
 
-use crate::call_media::SAMPLE_RATE_HZ;
+use crate::call_media::{LinearResampler, SAMPLE_RATE_HZ};
 use crate::voice_msg_v1::{self, VOICE_MAX_DURATION_MS, decode_opus_blob_to_pcm, encode_pcm_to_opus_blob};
 
 struct Recording {
@@ -217,7 +217,8 @@ fn play_opus(
         // A played receipt means the person heard it: never send one when no output
         // device opened (or `play()` failed) and nothing came out of the speaker.
         let mut audible = false;
-        let output = start_output(pcm)
+        let mut pcm = pcm.into_iter();
+        let output = start_output(move || pcm.next().unwrap_or(0))
             .and_then(|s| s.play().map(|()| s).map_err(|e| format!("speaker start: {e}")));
         if let Err(e) = &output {
             crate::flow_log::warn("Voice", format!("voice note not played: {e}"));
@@ -253,7 +254,7 @@ fn play_opus(
     Ok(true)
 }
 
-fn start_input(pcm: Arc<Mutex<Vec<i16>>>) -> Result<cpal::Stream, String> {
+pub(crate) fn start_input(pcm: Arc<Mutex<Vec<i16>>>) -> Result<cpal::Stream, String> {
     let host = cpal::default_host();
     let device = host
         .default_input_device()
@@ -286,36 +287,23 @@ where
     f32: FromSample<T>,
 {
     let channels = channels.max(1) as usize;
-    let mut pos = 0.0f64;
-    let step = f64::from(rate) / f64::from(SAMPLE_RATE_HZ);
+    let mut to_ours = LinearResampler::new(rate, SAMPLE_RATE_HZ);
+    let (mut mono, mut ours) = (Vec::new(), Vec::new());
     device
         .build_input_stream(
             cfg,
             move |data: &[T], _: &cpal::InputCallbackInfo| {
-                let mut guard = match pcm.lock() {
-                    Ok(g) => g,
-                    Err(_) => return,
-                };
-                if guard.len() >= max_samples {
+                mono.clear();
+                mono.extend(data.chunks_exact(channels).map(|frame| {
+                    frame.iter().map(|&v| f32::from_sample(v)).sum::<f32>() / channels as f32
+                }));
+                ours.clear();
+                to_ours.process(&mono, &mut ours);
+                let Ok(mut pcm) = pcm.lock() else {
                     return;
-                }
-                let frames = data.len() / channels;
-                for i in 0..frames {
-                    let mut sum = 0.0f32;
-                    for c in 0..channels {
-                        sum += f32::from_sample(data[i * channels + c]);
-                    }
-                    let sample = sum / channels as f32;
-                    pos += 1.0;
-                    if pos >= step {
-                        pos -= step;
-                        let v = (sample.clamp(-1.0, 1.0) * i16::MAX as f32) as i16;
-                        guard.push(v);
-                        if guard.len() >= max_samples {
-                            break;
-                        }
-                    }
-                }
+                };
+                let room = max_samples.saturating_sub(pcm.len());
+                pcm.extend(ours.iter().take(room).map(|v| (v.clamp(-1.0, 1.0) * i16::MAX as f32) as i16));
             },
             |e| eprintln!("ghalbol voice note mic: {e}"),
             None,
@@ -323,7 +311,8 @@ where
         .map_err(|e| format!("mic stream: {e}"))
 }
 
-fn start_output(pcm: Vec<i16>) -> Result<cpal::Stream, String> {
+/// `next` gives one sample after the other, mono at 48 kHz.
+pub(crate) fn start_output(next: impl FnMut() -> i16 + Send + 'static) -> Result<cpal::Stream, String> {
     let host = cpal::default_host();
     let device = host
         .default_output_device()
@@ -335,9 +324,9 @@ fn start_output(pcm: Vec<i16>) -> Result<cpal::Stream, String> {
     let rate = cfg.sample_rate.0;
     let channels = cfg.channels.max(1) as usize;
     match supported.sample_format() {
-        cpal::SampleFormat::F32 => output_typed::<f32>(&device, &cfg, rate, channels, pcm),
-        cpal::SampleFormat::I16 => output_typed::<i16>(&device, &cfg, rate, channels, pcm),
-        cpal::SampleFormat::U16 => output_typed::<u16>(&device, &cfg, rate, channels, pcm),
+        cpal::SampleFormat::F32 => output_typed::<f32>(&device, &cfg, rate, channels, next),
+        cpal::SampleFormat::I16 => output_typed::<i16>(&device, &cfg, rate, channels, next),
+        cpal::SampleFormat::U16 => output_typed::<u16>(&device, &cfg, rate, channels, next),
         other => Err(format!("unsupported speaker format {other:?}")),
     }
 }
@@ -347,11 +336,12 @@ fn output_typed<T>(
     cfg: &cpal::StreamConfig,
     rate: u32,
     channels: usize,
-    pcm: Vec<i16>,
+    mut next: impl FnMut() -> i16 + Send + 'static,
 ) -> Result<cpal::Stream, String>
 where
     T: cpal::SizedSample + FromSample<f32>,
 {
+    let mut sample = next();
     let mut index = 0.0f64;
     let step = f64::from(SAMPLE_RATE_HZ) / f64::from(rate.max(1));
     device
@@ -359,13 +349,12 @@ where
             cfg,
             move |data: &mut [T], _: &cpal::OutputCallbackInfo| {
                 for frame in data.chunks_mut(channels) {
-                    let sample = if (index as usize) < pcm.len() {
-                        pcm[index as usize] as f32 / i16::MAX as f32
-                    } else {
-                        0.0
-                    };
+                    let out = T::from_sample(sample as f32 / i16::MAX as f32);
                     index += step;
-                    let out = T::from_sample(sample);
+                    while index >= 1.0 {
+                        index -= 1.0;
+                        sample = next();
+                    }
                     for slot in frame.iter_mut() {
                         *slot = out;
                     }
@@ -379,7 +368,18 @@ where
 
 #[cfg(test)]
 mod tests {
-    use super::read_voice_file;
+    use super::{LinearResampler, SAMPLE_RATE_HZ, read_voice_file};
+
+    #[test]
+    fn a_second_stays_a_second_with_every_microphone() {
+        for rate in [8000, 16_000, 44_100, 48_000, 96_000] {
+            let heard: Vec<f32> = (0..rate).map(|i| i as f32 / rate as f32).collect();
+            let mut ours = Vec::new();
+            LinearResampler::new(rate, SAMPLE_RATE_HZ).process(&heard, &mut ours);
+            assert!(ours.len().abs_diff(SAMPLE_RATE_HZ as usize) <= 6, "{rate}: {}", ours.len());
+            assert!((ours[ours.len() / 2] - 0.5).abs() < 0.001, "{rate}");
+        }
+    }
 
     #[test]
     fn voice_play_rejects_path_climb_and_wrong_ext() {

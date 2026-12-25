@@ -79,7 +79,7 @@ pub(crate) fn is_android_audio_ready() -> bool {
 /// Downsampling (48 kHz engine → 44.1 kHz device, step ≈ 1.09) must skip input
 /// samples. Treating that step as one output per input plays the engine clock
 /// at the device clock and drops every tone by 44100/48000.
-struct LinearResampler {
+pub(crate) struct LinearResampler {
     /// Output spacing measured in input samples (`in_rate / out_rate`).
     step: f64,
     /// Read position inside the current input interval, in input samples.
@@ -90,7 +90,7 @@ struct LinearResampler {
 }
 
 impl LinearResampler {
-    fn new(in_rate: u32, out_rate: u32) -> Self {
+    pub(crate) fn new(in_rate: u32, out_rate: u32) -> Self {
         let step = in_rate.max(1) as f64 / out_rate.max(1) as f64;
         Self {
             step,
@@ -100,7 +100,7 @@ impl LinearResampler {
         }
     }
 
-    fn process(&mut self, input: &[f32], out: &mut Vec<f32>) {
+    pub(crate) fn process(&mut self, input: &[f32], out: &mut Vec<f32>) {
         for &s in input {
             if !self.have_prev {
                 self.prev = s;

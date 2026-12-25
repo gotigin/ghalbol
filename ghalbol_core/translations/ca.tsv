@@ -117,7 +117,6 @@ pause	Pausa
 resume	Continua
 cancel	Cancel·la
 playing	S'està reproduint
-voice_note_secs	Nota de veu  {secs} s
 voice_note_progress	Nota de veu  {elapsed} / {total}
 release_to_send	{time} · deixa anar per enviar
 unmute	Activa el so
@@ -452,3 +451,15 @@ your_turn_empty_body	Els xats apareixen aquí quan l’altra persona ha escrit l
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} encara no ha rebut aquest missatge. Si el suprimeixes per a tothom, desapareixerà sense deixar rastre.
 delete_arrived	{name} ja té aquest missatge. Si el suprimeixes per a tothom, tots dos veureu que s'ha suprimit un missatge.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Comença Live
+live_asked	S’espera que {name} també comenci Live…
+live_invited	{name} vol començar Live. Tots dos veureu les paraules mentre s’escriuen.
+live_on	Live: {name} veu el que escrius.
+live_ended	{name} ha acabat Live.
+live_no_way	Live necessita una connexió directa, i ara no n’hi ha cap.
+live_talk	Mantén premut per parlar
+live_speaks	{name} parla
+live_declined	{name} no pot activar Live ara.
+msg_live_hidden	Live no és possible mentre la teva adreça està amagada.

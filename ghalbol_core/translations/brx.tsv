@@ -125,7 +125,6 @@ pause	थाद'
 resume	जारि लाखि
 cancel	नेवसि
 playing	बाजिगासिनो दं
-voice_note_secs	भइस नट  {secs}s
 voice_note_progress	भइस नट  {elapsed} / {total}
 release_to_send	{time} · हरनो आगान्थि बोखार
 unmute	म्युट बोखार
@@ -474,3 +473,15 @@ your_turn_empty_body	गुबुन सुबुङा जोबनायाव
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} आ बे खौरांखौ दासिम मोनाखै। गासैबोनि थाखाय बोखारोब्ला, बेयो जेबो नेरसोन गैयालासे गोमागोन।
 delete_arrived	{name} आ बे खौरांखौ मोनखांबाय। गासैबोनि थाखाय बोखारोब्ला, नोंथां मोननैबो खौरां बोखारनायखौ नुगोन।
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live जागाय
+live_asked	{name} आबो Live जागायनाय नेबाय थादों…
+live_invited	{name} आ Live जागायनो लुबैदों। लिरनाय समावनो नोंथां मोननैबो सोदोबखौ नुगोन।
+live_on	Live: नोंथाङा लिरनायखौ {name} आ नुदों।
+live_ended	{name} आ Live फोजोबबाय।
+live_no_way	Live नि थाखाय थोंजों फोनांजाबनाय नांगौ, दा गैया।
+live_talk	रायज्लायनो नारना ला
+live_speaks	{name} आ रायज्लाय गासिनो दं
+live_declined	{name} आ दा Live जानो हाया।
+msg_live_hidden	नोंथांनि ठिकाना एरसोनाय अब्लाव Live जानाय हाया।

@@ -125,7 +125,6 @@ pause	Pausar
 resume	Continuar
 cancel	Cancelar
 playing	Reproduzindo
-voice_note_secs	Mensagem de voz  {secs} s
 voice_note_progress	Mensagem de voz  {elapsed} / {total}
 release_to_send	{time} · solte para enviar
 unmute	Ativar som
@@ -474,3 +473,15 @@ your_turn_empty_body	As conversas aparecem aqui quando a outra pessoa escreveu p
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} ainda não recebeu esta mensagem. Se você apagar para todos, ela some sem deixar rastro.
 delete_arrived	{name} já tem esta mensagem. Se você apagar para todos, vocês dois verão que uma mensagem foi apagada.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Iniciar Live
+live_asked	Aguardando {name} também iniciar o Live…
+live_invited	{name} quer iniciar o Live. Vocês dois verão as palavras enquanto são escritas.
+live_on	Live: {name} vê o que você escreve.
+live_ended	{name} encerrou o Live.
+live_no_way	O Live precisa de uma conexão direta, e agora não há nenhuma.
+live_talk	Segure para falar
+live_speaks	{name} está falando
+live_declined	{name} não pode ativar o Live agora.
+msg_live_hidden	O Live não é possível enquanto seu endereço está oculto.

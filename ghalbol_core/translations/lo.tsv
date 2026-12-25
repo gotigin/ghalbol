@@ -125,7 +125,6 @@ pause	ຢຸດຊົ່ວຄາວ
 resume	ສືບຕໍ່
 cancel	ຍົກເລີກ
 playing	ກຳລັງ​ຫຼິ້ນ
-voice_note_secs	ຂໍ້ຄວາມ​ສຽງ  {secs} ວິນາທີ
 voice_note_progress	ຂໍ້ຄວາມ​ສຽງ  {elapsed} / {total}
 release_to_send	{time} · ປ່ອຍ​ເພື່ອ​ສົ່ງ
 unmute	ເປີດ​ໄມ
@@ -474,3 +473,15 @@ your_turn_empty_body	ແຊັດ​ຈະ​ສະແດງ​ຢູ່​ນ�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} ຍັງ​ບໍ່​ໄດ້​ຮັບ​ຂໍ້ຄວາມ​ນີ້. ຖ້າ​ທ່ານ​ລຶບ​ສຳລັບ​ທຸກ​ຄົນ ມັນ​ຈະ​ຫາຍ​ໄປ​ໂດຍ​ບໍ່​ມີ​ຮ່ອງຮອຍ.
 delete_arrived	{name} ໄດ້​ຮັບ​ຂໍ້ຄວາມ​ນີ້​ແລ້ວ. ຖ້າ​ທ່ານ​ລຶບ​ສຳລັບ​ທຸກ​ຄົນ ທ່ານ​ທັງ​ສອງ​ຈະ​ເຫັນ​ວ່າ​ມີ​ຂໍ້ຄວາມ​ຖືກ​ລຶບ.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	ເລີ່ມ Live
+live_asked	ກຳລັງລໍຖ້າໃຫ້ {name} ເລີ່ມ Live ຄືກັນ…
+live_invited	{name} ຢາກເລີ່ມ Live. ທັງສອງຈະເຫັນຄຳສັບໃນຂະນະທີ່ກຳລັງຂຽນ.
+live_on	Live: {name} ເຫັນສິ່ງທີ່ທ່ານຂຽນ.
+live_ended	{name} ໄດ້ຈົບ Live.
+live_no_way	Live ຕ້ອງການການເຊື່ອມຕໍ່ໂດຍກົງ, ແຕ່ດຽວນີ້ບໍ່ມີ.
+live_talk	ກົດຄ້າງໄວ້ເພື່ອເວົ້າ
+live_speaks	{name} ກຳລັງ​ເວົ້າ
+live_declined	{name} ບໍ່​ສາມາດ​ເຂົ້າ Live ໄດ້​ໃນ​ຕອນ​ນີ້.
+msg_live_hidden	ບໍ່ສາມາດໃຊ້ Live ໄດ້ໃນຂະນະທີ່ທີ່ຢູ່ຂອງທ່ານຖືກເຊື່ອງໄວ້.

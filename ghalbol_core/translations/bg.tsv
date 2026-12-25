@@ -117,7 +117,6 @@ pause	Пауза
 resume	Продължаване
 cancel	Отказ
 playing	Възпроизвежда се
-voice_note_secs	Гласово съобщение  {secs} сек
 voice_note_progress	Гласово съобщение  {elapsed} / {total}
 release_to_send	{time} · пуснете, за да изпратите
 unmute	Вкл. микрофон
@@ -452,3 +451,15 @@ your_turn_empty_body	Чатовете се появяват тук, когато
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} още не е получил(а) това съобщение. Ако го изтриете при всички, ще изчезне без следа.
 delete_arrived	{name} вече има това съобщение. Ако го изтриете при всички, и двамата ще видите, че е изтрито съобщение.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Започни Live
+live_asked	Изчаква се {name} също да започне Live…
+live_invited	{name} иска да започне Live. И двамата ще виждате думите, докато се пишат.
+live_on	Live: {name} вижда какво пишете.
+live_ended	{name} приключи Live.
+live_no_way	Live изисква директна връзка, а в момента няма такава.
+live_talk	Задръжте, за да говорите
+live_speaks	{name} говори
+live_declined	{name} не може да включи Live сега.
+msg_live_hidden	Live не е възможен, докато адресът ви е скрит.

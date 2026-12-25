@@ -117,7 +117,6 @@ pause	Jeda
 resume	Teruskan
 cancel	Batal
 playing	Dimainkan
-voice_note_secs	Nota suara  {secs} saat
 voice_note_progress	Nota suara  {elapsed} / {total}
 release_to_send	{time} · lepaskan untuk menghantar
 unmute	Nyahsenyap
@@ -452,3 +451,15 @@ your_turn_empty_body	Sembang muncul di sini apabila orang lain yang terakhir men
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} belum menerima mesej ini. Jika anda memadamnya untuk semua, mesej ini hilang tanpa kesan.
 delete_arrived	{name} sudah menerima mesej ini. Jika anda memadamnya untuk semua, anda berdua akan melihat bahawa satu mesej dipadamkan.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Mulakan Live
+live_asked	Menunggu {name} memulakan Live juga…
+live_invited	{name} mahu memulakan Live. Anda berdua akan melihat perkataan semasa ditulis.
+live_on	Live: {name} melihat apa yang anda tulis.
+live_ended	{name} menamatkan Live.
+live_no_way	Live memerlukan sambungan terus, dan sekarang tiada.
+live_talk	Tahan untuk bercakap
+live_speaks	{name} sedang bercakap
+live_declined	{name} tidak boleh Live sekarang.
+msg_live_hidden	Live tidak boleh digunakan semasa alamat anda disembunyikan.

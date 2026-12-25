@@ -17,6 +17,7 @@ mod crypto;
 mod jitter;
 mod session;
 
+pub(crate) use audio_device::LinearResampler;
 pub use audio_device::default_audio_backend;
 #[cfg(target_os = "android")]
 pub use audio_device::set_android_audio_ready;

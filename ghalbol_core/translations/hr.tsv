@@ -125,7 +125,6 @@ pause	Pauziraj
 resume	Nastavi
 cancel	Odustani
 playing	Reproducira se
-voice_note_secs	Glasovna poruka  {secs} s
 voice_note_progress	Glasovna poruka  {elapsed} / {total}
 release_to_send	{time} · otpustite za slanje
 unmute	Uključi zvuk
@@ -474,3 +473,15 @@ your_turn_empty_body	Razgovori se pojavljuju ovdje kada je druga osoba posljednj
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} još nema ovu poruku. Ako je izbrišete za sve, nestat će bez traga.
 delete_arrived	{name} već ima ovu poruku. Ako je izbrišete za sve, oboje ćete vidjeti da je poruka izbrisana.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Pokreni Live
+live_asked	Čeka se da i {name} pokrene Live…
+live_invited	{name} želi pokrenuti Live. Oboje ćete vidjeti riječi dok se pišu.
+live_on	Live: {name} vidi što pišete.
+live_ended	{name}: Live je završen.
+live_no_way	Live treba izravnu vezu, a trenutačno je nema.
+live_talk	Držite za govor
+live_speaks	{name} govori
+live_declined	{name} sada ne može uključiti Live.
+msg_live_hidden	Live nije moguć dok je vaša adresa skrivena.

@@ -125,7 +125,6 @@ pause	Dá dúró díẹ̀
 resume	Tẹ̀síwájú
 cancel	Fagilé
 playing	Ó ń dún
-voice_note_secs	Àtẹ̀jíṣẹ́ ohùn  ìṣẹ́jú-àáyá {secs}
 voice_note_progress	Àtẹ̀jíṣẹ́ ohùn  {elapsed} / {total}
 release_to_send	{time} · fi sílẹ̀ láti fi ránṣẹ́
 unmute	Ṣí ohùn
@@ -474,3 +473,15 @@ your_turn_empty_body	Ìjíròrò máa ń hàn níbí nígbà tí ẹnì kejì b�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} kò tíì gba àtẹ̀jíṣẹ́ yìí. Tí o bá pa á rẹ́ fún gbogbo ènìyàn, yóò pòórá láìsí àmì kankan.
 delete_arrived	{name} ti gba àtẹ̀jíṣẹ́ yìí. Tí o bá pa á rẹ́ fún gbogbo ènìyàn, ẹ̀yin méjèèjì yóò rí i pé a pa àtẹ̀jíṣẹ́ kan rẹ́.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Bẹ̀rẹ̀ Live
+live_asked	A ń dúró de {name} láti bẹ̀rẹ̀ Live pẹ̀lú…
+live_invited	{name} fẹ́ bẹ̀rẹ̀ Live. Ẹ̀yin méjèèjì yóò rí ọ̀rọ̀ bí a ṣe ń kọ ọ́.
+live_on	Live: {name} ń rí ohun tí o ń kọ.
+live_ended	{name} ti parí Live.
+live_no_way	Live nílò ìsopọ̀ tààrà, kò sì sí báyìí.
+live_talk	Dì í mú láti sọ̀rọ̀
+live_speaks	{name} ń sọ̀rọ̀
+live_declined	{name} kò lè wọ Live báyìí.
+msg_live_hidden	Live kò ṣeé ṣe nígbà tí àdírẹ́sì rẹ bá wà ní ìpamọ́.

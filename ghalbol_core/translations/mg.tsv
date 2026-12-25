@@ -125,7 +125,6 @@ pause	Ato
 resume	Tohizo
 cancel	Foano
 playing	Mandeha
-voice_note_secs	Hafatra am-peo  {secs}s
 voice_note_progress	Hafatra am-peo  {elapsed} / {total}
 release_to_send	{time} · avelao handefasana
 unmute	Avereno ny feo
@@ -474,3 +473,15 @@ your_turn_empty_body	Miseho eto ny resaka rehefa ny olona iray no nanoratra fara
 # ——— What deleting an own message does ———
 delete_not_arrived	Mbola tsy naharay ity hafatra ity i {name}. Raha fafanao ho an'ny rehetra izy, dia ho foana tsy misy soritra.
 delete_arrived	Efa manana ity hafatra ity i {name}. Raha fafanao ho an'ny rehetra izy, dia samy hahita ianareo roa fa nisy hafatra voafafa.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Atombohy ny Live
+live_asked	Miandry an'i {name} hanomboka Live koa…
+live_invited	Te hanomboka Live i {name}. Samy hahita ny teny eo am-panoratana ianareo roa.
+live_on	Live: hitan'i {name} izay soratanao.
+live_ended	Nofaranan'i {name} ny Live.
+live_no_way	Mila fifandraisana mivantana ny Live, ary tsy misy izao.
+live_talk	Tsindrio tsy avela mba hitenenana
+live_speaks	Miteny i {name}
+live_declined	Tsy afaka mandeha Live i {name} izao.
+msg_live_hidden	Tsy azo atao ny Live raha mbola miafina ny adiresinao.

@@ -125,7 +125,6 @@ pause	විරාම කරන්න
 resume	දිගටම කරගෙන යන්න
 cancel	අවලංගු කරන්න
 playing	වාදනය වෙමින්
-voice_note_secs	හඬ සටහන  තත්පර {secs}
 voice_note_progress	හඬ සටහන  {elapsed} / {total}
 release_to_send	{time} · යැවීමට අතහරින්න
 unmute	හඬ සක්‍රිය කරන්න
@@ -474,3 +473,15 @@ your_turn_empty_body	අනෙක් පුද්ගලයා අවසානය
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} වෙත මෙම පණිවිඩය තවම ලැබී නැත. සැමට මැකුවහොත් එය කිසිදු සලකුණක් නැතිව අතුරුදහන් වේ.
 delete_arrived	{name} වෙත මෙම පණිවිඩය දැනටමත් ලැබී ඇත. සැමට මැකුවහොත් පණිවිඩයක් මකා ඇති බව ඔබ දෙදෙනාටම පෙනේ.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live අරඹන්න
+live_asked	{name} ද Live අරඹන තෙක් රැඳී සිටී…
+live_invited	{name} Live ඇරඹීමට කැමතියි. ලියන විටම ඔබ දෙදෙනාටම වචන පෙනේ.
+live_on	Live: ඔබ ලියන දේ {name} දකී.
+live_ended	{name} Live අවසන් කළා.
+live_no_way	Live සඳහා සෘජු සම්බන්ධතාවක් අවශ්‍යයි, දැන් එය නැත.
+live_talk	කතා කිරීමට ඔබාගෙන සිටින්න
+live_speaks	{name} කතා කරයි
+live_declined	{name}ට දැන් Live විය නොහැක.
+msg_live_hidden	ඔබේ ලිපිනය සඟවා ඇති විට Live කළ නොහැක.

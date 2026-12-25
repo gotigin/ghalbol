@@ -117,7 +117,6 @@ pause	Peata
 resume	Jätka
 cancel	Tühista
 playing	Esitamine
-voice_note_secs	Häälsõnum  {secs} s
 voice_note_progress	Häälsõnum  {elapsed} / {total}
 release_to_send	{time} · saatmiseks vabasta
 unmute	Tühista vaigistus
@@ -452,3 +451,15 @@ your_turn_empty_body	Vestlused ilmuvad siia, kui viimasena kirjutas teine inimen
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} pole seda sõnumit veel saanud. Kui kustutad selle kõigi jaoks, kaob see jäljetult.
 delete_arrived	{name} on selle sõnumi juba saanud. Kui kustutad selle kõigi jaoks, näete mõlemad, et sõnum kustutati.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Alusta Live’i
+live_asked	Ootame, kuni ka {name} alustab Live’i…
+live_invited	{name} soovib alustada Live’i. Mõlemad näete sõnu juba kirjutamise ajal.
+live_on	Live: {name} näeb, mida sa kirjutad.
+live_ended	{name} lõpetas Live’i.
+live_no_way	Live vajab otseühendust, aga praegu seda pole.
+live_talk	Rääkimiseks hoia all
+live_speaks	{name} räägib
+live_declined	{name} ei saa praegu Live’i minna.
+msg_live_hidden	Live pole võimalik, kui su aadress on peidetud.

@@ -117,7 +117,6 @@ pause	Прыпыніць
 resume	Працягнуць
 cancel	Скасаваць
 playing	Прайграванне
-voice_note_secs	Галасавое паведамленне  {secs} с
 voice_note_progress	Галасавое паведамленне  {elapsed} / {total}
 release_to_send	{time} · адпусціце, каб адправіць
 unmute	Укл. мікрафон
@@ -452,3 +451,15 @@ your_turn_empty_body	Чаты з’яўляюцца тут, калі апошн�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} яшчэ не мае гэтага паведамлення. Калі выдаліць яго ва ўсіх, яно знікне без следу.
 delete_arrived	{name} ужо мае гэта паведамленне. Калі выдаліць яго ва ўсіх, вы абодва ўбачыце, што паведамленне выдалена.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Пачаць Live
+live_asked	Чакаем, пакуль {name} таксама пачне Live…
+live_invited	{name} хоча пачаць Live. Вы абое будзеце бачыць словы падчас набору.
+live_on	Live: {name} бачыць, што вы пішаце.
+live_ended	{name}: Live завершаны.
+live_no_way	Для Live патрэбна прамое злучэнне, а яго зараз няма.
+live_talk	Утрымлівайце, каб гаварыць
+live_speaks	{name} гаворыць
+live_declined	{name} зараз не можа ўключыць Live.
+msg_live_hidden	Live немагчымы, пакуль ваш адрас схаваны.

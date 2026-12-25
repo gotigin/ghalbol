@@ -6,6 +6,7 @@ mod account_copy;
 mod calls;
 mod contacts;
 mod identity;
+mod live;
 mod messaging;
 mod platform;
 
@@ -18,6 +19,7 @@ pub use crate::background::{Background, background, open_background_settings, ta
 pub use calls::*;
 pub use contacts::*;
 pub use identity::*;
+pub use live::*;
 pub use messaging::*;
 pub use platform::*;
 

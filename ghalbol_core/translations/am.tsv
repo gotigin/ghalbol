@@ -125,7 +125,6 @@ pause	ለጊዜው አቁም
 resume	ቀጥል
 cancel	ሰርዝ
 playing	በመጫወት ላይ
-voice_note_secs	የድምፅ መልዕክት  {secs} ሰ
 voice_note_progress	የድምፅ መልዕክት  {elapsed} / {total}
 release_to_send	{time} · ለመላክ ይልቀቁ
 unmute	ድምፅ አብራ
@@ -474,3 +473,15 @@ your_turn_empty_body	ሌላው ሰው መጨረሻ ላይ ሲጽፍ ውይይቶ
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} ይህን መልዕክት ገና አልደረሰውም። ለሁሉም ከሰረዙት ያለ ምንም ዱካ ይጠፋል።
 delete_arrived	{name} ይህ መልዕክት አስቀድሞ ደርሶታል። ለሁሉም ከሰረዙት መልዕክት እንደተሰረዘ ሁለታችሁም ታያላችሁ።
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live ጀምር
+live_asked	{name} Live እንዲጀምር በመጠበቅ ላይ…
+live_invited	{name} Live መጀመር ይፈልጋል። ሁለታችሁም ቃላት ሲጻፉ ታያላችሁ።
+live_on	Live፦ {name} የሚጽፉትን ያያል።
+live_ended	{name} Live አብቅቷል።
+live_no_way	Live ቀጥተኛ ግንኙነት ያስፈልገዋል፤ አሁን ግን የለም።
+live_talk	ለመናገር ተጭነው ይያዙ
+live_speaks	{name} እየተናገረ ነው
+live_declined	{name} አሁን Live መሆን አይችልም።
+msg_live_hidden	አድራሻዎ ተደብቆ እያለ Live አይቻልም።

@@ -125,7 +125,6 @@ pause	Sett på pause
 resume	Fortsett
 cancel	Avbryt
 playing	Spiller av
-voice_note_secs	Talemelding  {secs} s
 voice_note_progress	Talemelding  {elapsed} / {total}
 release_to_send	{time} · slipp for å sende
 unmute	Lyd på
@@ -474,3 +473,15 @@ your_turn_empty_body	Chatter vises her når den andre skrev sist.
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} har ikke fått denne meldingen ennå. Hvis du sletter den for alle, forsvinner den sporløst.
 delete_arrived	{name} har allerede denne meldingen. Hvis du sletter den for alle, ser dere begge at en melding ble slettet.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Start Live
+live_asked	Venter på at {name} også starter Live…
+live_invited	{name} vil starte Live. Dere ser begge ordene mens de skrives.
+live_on	Live: {name} ser det du skriver.
+live_ended	{name} avsluttet Live.
+live_no_way	Live trenger en direkte forbindelse, og det er ingen akkurat nå.
+live_talk	Hold inne for å snakke
+live_speaks	{name} snakker
+live_declined	{name} kan ikke gå Live nå.
+msg_live_hidden	Live er ikke mulig mens adressen din er skjult.

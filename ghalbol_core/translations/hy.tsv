@@ -125,7 +125,6 @@ pause	Դադարեցնել
 resume	Շարունակել
 cancel	Չեղարկել
 playing	Նվագարկվում է
-voice_note_secs	Ձայնային հաղորդագրություն  {secs} վ
 voice_note_progress	Ձայնային հաղորդագրություն  {elapsed} / {total}
 release_to_send	{time} · բաց թողեք՝ ուղարկելու համար
 unmute	Միացնել ձայնը
@@ -474,3 +473,15 @@ your_turn_empty_body	Զրույցներն այստեղ երևում են, երբ
 # ——— What deleting an own message does ———
 delete_not_arrived	{name}. այս հաղորդագրությունը դեռ չի հասել։ Եթե ջնջեք բոլորի մոտ, այն կանհետանա առանց հետքի։
 delete_arrived	{name}. այս հաղորդագրությունն արդեն հասել է։ Եթե ջնջեք բոլորի մոտ, երկուսդ էլ կտեսնեք, որ հաղորդագրություն է ջնջվել։
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Սկսել Live
+live_asked	Սպասում ենք, որ {name} նույնպես սկսի Live…
+live_invited	{name} ուզում է սկսել Live։ Երկուսդ էլ կտեսնեք բառերը գրելու ընթացքում։
+live_on	Live. {name} տեսնում է, թե ինչ եք գրում։
+live_ended	{name} ավարտեց Live-ը։
+live_no_way	Live-ին ուղիղ կապ է պետք, իսկ հիմա այն չկա։
+live_talk	Պահեք խոսելու համար
+live_speaks	{name} խոսում է
+live_declined	{name} հիմա չի կարող միացնել Live-ը։
+msg_live_hidden	Live-ը հնարավոր չէ, քանի դեռ ձեր հասցեն թաքցված է։

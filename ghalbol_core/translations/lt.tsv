@@ -117,7 +117,6 @@ pause	Pristabdyti
 resume	Tęsti
 cancel	Atšaukti
 playing	Leidžiama
-voice_note_secs	Balso žinutė  {secs} s
 voice_note_progress	Balso žinutė  {elapsed} / {total}
 release_to_send	{time} · atleiskite, kad išsiųstumėte
 unmute	Įjungti garsą
@@ -452,3 +451,15 @@ your_turn_empty_body	Pokalbiai čia rodomi, kai paskutinis rašė kitas žmogus.
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} šios žinutės dar negavo. Jei ištrinsite ją visiems, ji dings be pėdsakų.
 delete_arrived	{name} šią žinutę jau turi. Jei ištrinsite ją visiems, abu matysite, kad žinutė ištrinta.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Pradėti Live
+live_asked	Laukiama, kol {name} taip pat pradės Live…
+live_invited	{name} nori pradėti Live. Abu matysite žodžius juos rašant.
+live_on	Live: {name} mato, ką rašote.
+live_ended	{name} baigė Live.
+live_no_way	Live reikia tiesioginio ryšio, o dabar jo nėra.
+live_talk	Laikykite ir kalbėkite
+live_speaks	{name} kalba
+live_declined	{name} dabar negali įjungti Live.
+msg_live_hidden	Live negalimas, kol jūsų adresas paslėptas.

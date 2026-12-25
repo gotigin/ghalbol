@@ -125,7 +125,6 @@ pause	إيقاف مؤقت
 resume	متابعة
 cancel	إلغاء
 playing	قيد التشغيل
-voice_note_secs	رسالة صوتية  {secs} ث
 voice_note_progress	رسالة صوتية  {elapsed} / {total}
 release_to_send	{time} · أفلِت للإرسال
 unmute	إلغاء الكتم
@@ -474,3 +473,15 @@ your_turn_empty_body	تظهر المحادثات هنا عندما يكون ال
 # ——— What deleting an own message does ———
 delete_not_arrived	لم تصل هذه الرسالة إلى {name} بعد. إذا حذفتها لدى الجميع فستختفي دون أثر.
 delete_arrived	وصلت هذه الرسالة إلى {name} بالفعل. إذا حذفتها لدى الجميع فسيرى كلاكما أن رسالة قد حُذفت.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	بدء Live
+live_asked	بانتظار أن يبدأ {name} وضع Live أيضًا…
+live_invited	{name} يريد بدء Live. سترى أنت وهو الكلمات أثناء كتابتها.
+live_on	Live: يرى {name} ما تكتبه.
+live_ended	أنهى {name} وضع Live.
+live_no_way	يحتاج Live إلى اتصال مباشر، ولا يوجد اتصال الآن.
+live_talk	اضغط باستمرار للتحدث
+live_speaks	{name} يتحدث الآن
+live_declined	لا يمكن تشغيل Live مع {name} الآن.
+msg_live_hidden	لا يمكن استخدام Live وعنوانك مخفي.

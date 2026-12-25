@@ -400,6 +400,7 @@ impl App {
             self.call_open = true;
             // The microphone and the speaker are the call's now.
             self.keep_recording(cx);
+            self.stop_live_talk(cx);
             host::stop_voice_play();
             self.call.mic_refused = host::microphone_refused();
             self.read_call();

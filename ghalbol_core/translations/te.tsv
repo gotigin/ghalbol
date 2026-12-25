@@ -117,7 +117,6 @@ pause	పాజ్ చేయండి
 resume	కొనసాగించండి
 cancel	రద్దు చేయండి
 playing	ప్లే అవుతోంది
-voice_note_secs	వాయిస్ నోట్  {secs} సె
 voice_note_progress	వాయిస్ నోట్  {elapsed} / {total}
 release_to_send	{time} · పంపడానికి వదలండి
 unmute	అన్‌మ్యూట్
@@ -452,3 +451,15 @@ your_turn_empty_body	అవతలి వ్యక్తి చివరిగా
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} కు ఈ సందేశం ఇంకా అందలేదు. అందరికీ తొలగిస్తే, ఏ ఆనవాలూ లేకుండా మాయమవుతుంది.
 delete_arrived	{name} కు ఈ సందేశం ఇప్పటికే అందింది. అందరికీ తొలగిస్తే, ఒక సందేశం తొలగించబడిందని మీ ఇద్దరికీ కనిపిస్తుంది.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live ప్రారంభించు
+live_asked	{name} కూడా Live ప్రారంభించడం కోసం వేచి ఉంది…
+live_invited	{name} Live ప్రారంభించాలనుకుంటున్నారు. రాస్తున్నప్పుడే మీ ఇద్దరికీ పదాలు కనిపిస్తాయి.
+live_on	Live: మీరు రాసేది {name} చూస్తున్నారు.
+live_ended	{name} Live ముగించారు.
+live_no_way	Live కు నేరుగా కనెక్షన్ కావాలి, ఇప్పుడు అది లేదు.
+live_talk	మాట్లాడటానికి నొక్కి పట్టుకోండి
+live_speaks	{name} మాట్లాడుతున్నారు
+live_declined	{name} ఇప్పుడు Live కాలేరు.
+msg_live_hidden	మీ చిరునామా దాచి ఉన్నప్పుడు Live సాధ్యం కాదు.

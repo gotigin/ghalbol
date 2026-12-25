@@ -125,7 +125,6 @@ pause	Tạm dừng
 resume	Tiếp tục
 cancel	Hủy
 playing	Đang phát
-voice_note_secs	Tin nhắn thoại  {secs} giây
 voice_note_progress	Tin nhắn thoại  {elapsed} / {total}
 release_to_send	{time} · thả ra để gửi
 unmute	Bật tiếng
@@ -474,3 +473,15 @@ your_turn_empty_body	Cuộc trò chuyện hiện ở đây khi người kia là 
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} chưa nhận được tin nhắn này. Nếu bạn xóa với mọi người, tin nhắn sẽ biến mất không để lại dấu vết.
 delete_arrived	{name} đã nhận được tin nhắn này. Nếu bạn xóa với mọi người, cả hai sẽ thấy rằng một tin nhắn đã bị xóa.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Bắt đầu Live
+live_asked	Đang chờ {name} cũng bắt đầu Live…
+live_invited	{name} muốn bắt đầu Live. Cả hai sẽ thấy từng chữ trong lúc viết.
+live_on	Live: {name} thấy những gì bạn viết.
+live_ended	{name} đã kết thúc Live.
+live_no_way	Live cần kết nối trực tiếp, và hiện không có.
+live_talk	Giữ để nói
+live_speaks	{name} đang nói
+live_declined	{name} không thể vào Live lúc này.
+msg_live_hidden	Không thể dùng Live khi địa chỉ của bạn đang ẩn.

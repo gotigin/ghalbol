@@ -125,7 +125,6 @@ pause	Mete an poz
 resume	Kontinye
 cancel	Anile
 playing	Ap jwe
-voice_note_secs	Nòt vokal  {secs} s
 voice_note_progress	Nòt vokal  {elapsed} / {total}
 release_to_send	{time} · lage pou voye
 unmute	Remete son
@@ -474,3 +473,15 @@ your_turn_empty_body	Chat yo parèt isit la lè se lòt moun nan ki ekri an dèn
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} poko resevwa mesaj sa a. Si w efase li pou tout moun, l ap disparèt san kite tras.
 delete_arrived	{name} gen mesaj sa a deja. Si w efase li pou tout moun, nou toulède ap wè yo efase yon mesaj.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Kòmanse Live
+live_asked	N ap tann {name} kòmanse Live tou…
+live_invited	{name} vle kòmanse Live. Nou tou de ap wè mo yo pandan y ap ekri yo.
+live_on	Live: {name} wè sa w ap ekri.
+live_ended	{name} fini ak Live.
+live_no_way	Live bezwen yon koneksyon dirèk, e pa gen youn kounye a.
+live_talk	Kenbe peze pou w pale
+live_speaks	{name} ap pale
+live_declined	{name} pa ka pase an Live kounye a.
+msg_live_hidden	Live pa posib pandan adrès ou kache.

@@ -12,7 +12,7 @@ use std::time::{Duration, Instant};
 use sha2::{Digest, Sha256};
 
 use super::exchange::{self, Stopped, Way};
-use super::hub::{Hub, Peer, Route};
+use super::hub::{FIND_WAY, Hub, Peer, Route};
 use super::wire::{Key, Say};
 use crate::attach_v1::{AttachmentInner, is_large, now_ms};
 use crate::delivery_msg_v1::{DeliveryOpenedMessage, build_attachment_envelope, open_message_from_envelope};
@@ -20,8 +20,6 @@ use crate::local_media::Source;
 use crate::p2p::native_log;
 use crate::piece_file::{piece_count, piece_len};
 
-/// Connected devices find a direct path within this time, or not at all.
-const FIND_WAY: Duration = Duration::from_secs(10);
 /// After this long the mailbox is no slower.
 const LIMIT: Duration = Duration::from_secs(90);
 const SILENT: Duration = Duration::from_secs(10);
@@ -143,7 +141,7 @@ async fn until_direct(hub: &Arc<Hub>, peer: &Arc<Peer>) -> bool {
     if !hub.has_session(peer) || !hub.may_show_address(peer) {
         return false;
     }
-    hub.wake(&peer.wire);
+    hub.look_for_path(peer);
     let since = Instant::now();
     while since.elapsed() < FIND_WAY {
         if is_direct(hub, peer) {
