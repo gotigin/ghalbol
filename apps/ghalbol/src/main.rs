@@ -413,6 +413,7 @@ impl App {
     fn on_event(&mut self, cx: &mut Cx, event: &Event) {
         if matches!(event, Event::LiveEdit | Event::ScriptReapply) {
             self.mask_fields_again(cx);
+            self.show_switches_again(cx);
             // The widths of the columns are set anew with the screens too.
             self.shell_layout_sig = u64::MAX;
             self.apply_shell_layout(cx);

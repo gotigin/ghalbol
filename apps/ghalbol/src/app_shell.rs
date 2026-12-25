@@ -1518,6 +1518,21 @@ impl App {
         self.mask_page_fields(cx);
     }
 
+    /// Switches keep their choice when the screens are set anew, but are drawn as off.
+    pub(crate) fn show_switches_again(&self, cx: &mut Cx) {
+        for id in [
+            ids!(hide_address_switch),
+            ids!(contact_hide_address_switch),
+            ids!(google_switch),
+            ids!(file_switch),
+            ids!(messages_switch),
+        ] {
+            let switch = self.ui.check_box(cx, id);
+            let on = switch.active(cx);
+            switch.set_active(cx, on, Animate::No);
+        }
+    }
+
     /// Mask a field and show a Show/Hide control, or clear masking for ordinary text.
     pub(crate) fn configure_secret_field(
         &mut self,
