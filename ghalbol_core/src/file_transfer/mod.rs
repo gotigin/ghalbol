@@ -6,6 +6,7 @@
 //!
 //! - [`list`]: the transfers that are not finished, kept over a restart.
 //! - [`hub`]: reaches the other device, looks for a direct path and runs the transfers.
+//! - [`small`]: a file that is in the mailbox too, sent ahead over a way that is already there.
 //! - [`exchange`]: one file over whatever way there is; [`wire`]: what the devices say meanwhile.
 //! - [`pace`]: keeps the pieces under way few enough that a call on the same line is not delayed.
 
@@ -14,6 +15,7 @@ pub(crate) mod hub;
 pub(crate) mod list;
 mod pace;
 mod path;
+mod small;
 mod wire;
 
 use std::sync::{Arc, Mutex, Weak};
@@ -22,6 +24,7 @@ use sha2::{Digest, Sha256};
 
 use self::hub::Hub;
 use self::list::{Entry, State};
+pub(crate) use self::small::Ahead;
 use self::wire::Say;
 use crate::attach_v1::AttachmentInner;
 use crate::p2p::native_log;
@@ -50,6 +53,11 @@ pub(crate) fn wake(peer: &str) {
     if let Some(hub) = running() {
         hub.wake(peer);
     }
+}
+
+/// Send a small file on a direct way if the devices are connected. `None`: they are not.
+pub(crate) fn send_at_once(peer: &str, message_id: &str, file: &AttachmentInner, written_at_ms: i64) -> Option<Ahead> {
+    small::send(running()?, peer.to_string(), message_id.to_string(), file.clone(), written_at_ms)
 }
 
 /// `peer` was blocked, or is not any more.

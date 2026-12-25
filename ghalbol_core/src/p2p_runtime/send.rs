@@ -369,16 +369,23 @@ fn enqueue_send_attachment_offer(
     }))
 }
 
+/// Text, sound or a file of at most this size fits, sealed and as hex, into one frame of a connect
+/// session.
+const MAX_IN_ONE_FRAME: usize = 20 * 1024;
+
+fn may_mirror_on_lan(recipient: &str, len: usize) -> bool {
+    len <= MAX_IN_ONE_FRAME
+        && crate::text_transport::lan_fast_path_enabled()
+        && crate::p2p::contact_has_lan_p2p_text_path(recipient)
+}
+
 fn maybe_mirror_voice_on_lan_fast_path(
     message_id: &str,
     recipient: &str,
     duration_ms: u32,
     opus_blob: &[u8],
 ) {
-    if !crate::text_transport::lan_fast_path_enabled() {
-        return;
-    }
-    if !crate::p2p::contact_has_lan_p2p_text_path(recipient) {
+    if !may_mirror_on_lan(recipient, opus_blob.len()) {
         return;
     }
     let _ = enqueue_send_voice_dm(
@@ -391,10 +398,7 @@ fn maybe_mirror_voice_on_lan_fast_path(
 }
 
 fn maybe_mirror_text_on_lan_fast_path(message_id: &str, recipient: &str, text: &str) {
-    if !crate::text_transport::lan_fast_path_enabled() {
-        return;
-    }
-    if !crate::p2p::contact_has_lan_p2p_text_path(recipient) {
+    if !may_mirror_on_lan(recipient, text.len()) {
         return;
     }
     let _ = enqueue_send_text_dm(
@@ -501,6 +505,7 @@ pub fn p2p_send_attachment(recipient: &str, config: &Value) -> Value {
                     offer,
                     &message_id,
                     written_at_ms,
+                    None,
                 );
                 crate::file_transfer::wake(recipient);
                 return result;
@@ -532,19 +537,26 @@ pub fn p2p_send_attachment(recipient: &str, config: &Value) -> Value {
                 Err(e) => return json_err(e),
             };
             if crate::text_transport::delivery_primary_text() {
-                let result = crate::delivery_runtime::delivery_send_attachment(
+                // The mailbox may be slow. What arrives twice is shown once.
+                let mut ahead = None;
+                if may_mirror_on_lan(recipient, inner.size_plaintext as usize) {
+                    let _ = enqueue_send_attachment_offer(
+                        message_id.clone(),
+                        recipient.to_string(),
+                        preview,
+                        offer_json,
+                        false,
+                    );
+                } else {
+                    ahead = crate::file_transfer::send_at_once(recipient, &message_id, &inner, written_at_ms);
+                }
+                return crate::delivery_runtime::delivery_send_attachment(
                     recipient,
                     inner,
                     &message_id,
                     written_at_ms,
+                    ahead,
                 );
-                maybe_mirror_attachment_on_lan_fast_path(
-                    &message_id,
-                    recipient,
-                    &preview,
-                    offer_json,
-                );
-                return result;
             }
             if !crate::p2p::contact_has_lan_p2p_text_path(recipient) {
                 return json_err(
@@ -607,27 +619,6 @@ pub fn p2p_send_attachment(recipient: &str, config: &Value) -> Value {
             result
         }
     }
-}
-
-fn maybe_mirror_attachment_on_lan_fast_path(
-    message_id: &str,
-    recipient: &str,
-    preview: &str,
-    offer_json: Value,
-) {
-    if !crate::text_transport::lan_fast_path_enabled() {
-        return;
-    }
-    if !crate::p2p::contact_has_lan_p2p_text_path(recipient) {
-        return;
-    }
-    let _ = enqueue_send_attachment_offer(
-        message_id.to_string(),
-        recipient.to_string(),
-        preview.to_string(),
-        offer_json,
-        false,
-    );
 }
 
 /// Default grace when `wait_for_start` / explicit `start_grace_ms` is used (tests, non-UI callers).

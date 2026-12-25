@@ -44,6 +44,9 @@ struct DeliveryMirror {
     quota_warning: Option<String>,
 }
 
+/// A file that went directly leaves only its message in the mailbox, which the server needs to pass
+/// on that it was read. Nothing but that mark is lost when this fails.
+const RECEIPT_ROW_RETRIES: [Duration; 3] = [Duration::from_secs(5), Duration::from_secs(30), Duration::from_secs(120)];
 const MISSED_RECEIPT_TRIES: u32 = 3;
 /// Older messages no longer make the app ask for receipts.
 const MISSED_RECEIPT_MAX_AGE_MS: i64 = 30 * 24 * 60 * 60 * 1000;
@@ -578,31 +581,13 @@ async fn handle_push_frame(
                     inner,
                     proof,
                 }) => {
-                    let now = now_ms();
-                    let created = envelope
-                        .get("created_at_ms")
-                        .and_then(|v| v.as_i64())
-                        .unwrap_or(now);
-                    let Some(ns) = active_app_namespace() else {
-                        native_log::warn(
-                            "delivery",
-                            "attachment inbound skipped: app namespace not set",
-                        );
-                        return;
-                    };
-                    let kept = if inner.direct {
-                        crate::file_transfer::offered(&ns, &message_id, &sender_wire, &inner).map(|()| None)
-                    } else {
-                        inner.file_bytes().map(Some)
-                    };
-                    let plain = match kept {
-                        Ok(p) => p,
+                    let created = envelope.get("created_at_ms").and_then(|v| v.as_i64());
+                    let content = match (!inner.direct).then(|| inner.file_bytes()).transpose() {
+                        Ok(content) => content,
                         Err(e) => {
                             native_log::warn(
                                 "delivery",
-                                format!(
-                                    "attachment inbound decode failed message_id={message_id}: {e}"
-                                ),
+                                format!("attachment inbound decode failed message_id={message_id}: {e}"),
                             );
                             if is_permanent_inbound_open_error(&e) {
                                 mark_inbound_poison(&message_id);
@@ -610,47 +595,14 @@ async fn handle_push_frame(
                             return;
                         }
                     };
-                    let write = |plain: Vec<u8>| {
-                        crate::attach_v1::write_attachment_file(&ns, &message_id, &inner.file_name, &plain)
-                    };
-                    let local_path = match plain.map(write).transpose() {
-                        Ok(p) => p,
-                        Err(e) => {
-                            native_log::warn(
-                                "delivery",
-                                format!(
-                                    "attachment inbound write failed message_id={message_id}: {e}"
-                                ),
-                            );
-                            return;
-                        }
-                    };
-                    let updated =
-                        crate::dm_event_handler::persist_inbound_attachment_offer_on_wire(
-                            "",
-                            &message_id,
-                            &inner.file_name,
-                            &inner.mime_type,
-                            inner.size_plaintext,
-                            proof.as_ref(),
-                            &sender_wire,
-                            created,
-                            now,
-                            local_path.as_deref(),
+                    if let Err(e) =
+                        keep_attachment(&message_id, &sender_wire, &inner, content.as_deref(), proof.as_ref(), created)
+                    {
+                        native_log::warn(
+                            "delivery",
+                            format!("attachment inbound not kept message_id={message_id}: {e}"),
                         );
-                    if inner.direct {
-                        crate::file_transfer::wake(&sender_wire);
-                    }
-                    if updated {
-                        enqueue_dm_poll(
-                            &sender_wire,
-                            &message_id,
-                            "attachment_offer",
-                            Some(crate::attach_v1::attachment_preview(&inner.file_name)),
-                            None,
-                            created,
-                            Some(now),
-                        );
+                        return;
                     }
                     if let Err(e) = session.inbox_ack(ident, &message_id, &sender_wire).await {
                         native_log::warn(
@@ -783,6 +735,83 @@ async fn handle_push_frame(
         }
         _ => {}
     }
+}
+
+/// Save a file, or the offer of a large one when there is no `content`, and show it. The same
+/// message may come from the mailbox and directly, even at the same moment; the first one counts.
+pub(crate) fn keep_attachment(
+    message_id: &str,
+    sender_wire: &str,
+    inner: &crate::attach_v1::AttachmentInner,
+    content: Option<&[u8]>,
+    proof: Option<&Proof>,
+    created_at_ms: Option<i64>,
+) -> Result<(), String> {
+    static ONE_AT_A_TIME: Mutex<()> = Mutex::new(());
+    let _guard = ONE_AT_A_TIME.lock().unwrap_or_else(|e| e.into_inner());
+    let ns = active_app_namespace().ok_or("app namespace not set")?;
+    if has_inbound(&ns, sender_wire, message_id) {
+        return Ok(());
+    }
+    let now = now_ms();
+    let created = created_at_ms.unwrap_or(now);
+    let local_path = match content {
+        Some(content) => {
+            Some(crate::attach_v1::write_attachment_file(&ns, message_id, &inner.file_name, content)?)
+        }
+        None => {
+            crate::file_transfer::offered(&ns, message_id, sender_wire, inner)?;
+            None
+        }
+    };
+    let updated = crate::dm_event_handler::persist_inbound_attachment_offer_on_wire(
+        "",
+        message_id,
+        &inner.file_name,
+        &inner.mime_type,
+        inner.size_plaintext,
+        proof,
+        sender_wire,
+        created,
+        now,
+        local_path.as_deref(),
+    );
+    if inner.direct && content.is_none() {
+        crate::file_transfer::wake(sender_wire);
+    }
+    if updated {
+        enqueue_dm_poll(
+            sender_wire,
+            message_id,
+            "attachment_offer",
+            Some(crate::attach_v1::attachment_preview(&inner.file_name)),
+            None,
+            created,
+            Some(now),
+        );
+    }
+    Ok(())
+}
+
+/// Whether the chat has this message, also when it was deleted since.
+pub(crate) fn has_inbound(ns: &str, sender_wire: &str, message_id: &str) -> bool {
+    load_merged(ns, &[sender_wire.to_string()], None)
+        .unwrap_or_default()
+        .iter()
+        .any(|row| !row.outgoing && row.message_id.as_deref() == Some(message_id))
+}
+
+/// The recipient's device said so itself, not the mailbox.
+pub(crate) fn has_arrived(recipient: &str, message_id: &str) {
+    let _ = apply_p2p_event_json(&json!({
+        "kind": "dm_message",
+        "msg_kind": "ack_received",
+        "ref_id": message_id,
+        "id": format!("ack_received:{message_id}"),
+        "sender_public_key_hex": recipient,
+        "public_key_hex": recipient,
+    }));
+    enqueue_delivery_ack_poll(recipient, message_id, "ack_received");
 }
 
 fn update_mirror_connected(quota: &Value, policy: &Value) {
@@ -1217,6 +1246,7 @@ fn spawn_delivery_attachment_upload(
     inner: crate::attach_v1::AttachmentInner,
     message_id: String,
     written_at_ms: i64,
+    ahead: Option<crate::file_transfer::Ahead>,
 ) {
     let Some(url) = delivery_url() else {
         return;
@@ -1230,7 +1260,18 @@ fn spawn_delivery_attachment_upload(
         .name("delivery_upload".into())
         .spawn(move || {
             let _guard = OutboxUploadGuard::new(&mid);
-            let result = blocking_upload_attachment(&url, &recipient, &inner, &mid, written_at_ms, None);
+            let there = ahead.is_some_and(|ahead| ahead.is_there());
+            let inner = if there { inner.without_content() } else { inner };
+            let upload = || blocking_upload_attachment(&url, &recipient, &inner, &mid, written_at_ms, None);
+            let mut result = upload();
+            // The message counts as delivered, so the outbox does not send it again.
+            for wait in RECEIPT_ROW_RETRIES.iter().filter(|_| there) {
+                if result.is_ok() || stop_flag().load(Ordering::SeqCst) {
+                    break;
+                }
+                std::thread::sleep(*wait);
+                result = upload();
+            }
             match result {
                 Ok(resp) => apply_delivery_upload_ok(&recipient, &mid, &resp),
                 Err(e) => {
@@ -1403,6 +1444,7 @@ pub fn delivery_outbox_upkeep() {
                                 inner,
                                 mid.to_string(),
                                 written_at_ms,
+                                None,
                             );
                             spawned += 1;
                         }
@@ -1559,6 +1601,7 @@ pub fn delivery_send_attachment(
     inner: crate::attach_v1::AttachmentInner,
     message_id: &str,
     written_at_ms: i64,
+    ahead: Option<crate::file_transfer::Ahead>,
 ) -> Value {
     if delivery_url().is_none() {
         return json!({ "ok": false, "error": "GHALBOL_DELIVERY_URL not set" });
@@ -1570,7 +1613,7 @@ pub fn delivery_send_attachment(
             return json!({ "ok": false, "error": "cannot send DM to own identity" });
         }
     }
-    spawn_delivery_attachment_upload(recipient.to_string(), inner, message_id.to_string(), written_at_ms);
+    spawn_delivery_attachment_upload(recipient.to_string(), inner, message_id.to_string(), written_at_ms, ahead);
     json!({
         "ok": true,
         "message_id": message_id,

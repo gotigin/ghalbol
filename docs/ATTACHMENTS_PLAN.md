@@ -34,7 +34,7 @@ WAN (delivery URL set):
   B: open envelope → write downloads/ → transcript local_path set (no download tap)
 
 LAN (peer on native connect):
-  Same sealed DM inner when under mailbox cap
+  Same sealed DM inner up to 20 KiB; above that see § Small files ahead of the mailbox
   Oversized only: stage ciphertext + attach mux fetch on CHANNEL_ATTACH
 ```
 
@@ -69,6 +69,19 @@ Code: `ghalbol_core/src/file_transfer/`.
 5. **Breaks.** Unfinished transfers are kept in the sealed document `file-transfers`, what has arrived in an encrypted piece file. Both go on after a restart, a lost connection or a change of network. B checks the hash of the whole file before the chat shows it as there.
 6. **Who starts it.** From a known contact a file starts by itself; from anyone else after a tap. Either side can pause, continue and cancel. What the sender cancels is over for both and what had arrived is removed; what the receiver cancels is removed there and can be fetched again from the start while the sender still has it. A blocked person can neither offer nor send nor fetch a file, on any path, and what is running stops with the block; to them it looks as if this device were offline. Deleting the message, on either device, ends the transfer and removes what has arrived.
 7. **In the background (Android).** `GhalbolOnlineService` keeps the process, not the processor or the Wi-Fi radio. While pieces move, and for a minute after, the app holds both awake (`android_network::Awake::for_files`). A file that only waits holds nothing.
+
+### Small files ahead of the mailbox
+
+Code: `ghalbol_core/src/file_transfer/small.rs`.
+
+The mailbox may be slow. When the two devices are connected at the moment a small file is sent, it goes directly first:
+
+1. **When.** Both are contacts, a connect session or a direct path for files is up (during a call, during or shortly after a large file), and there is a direct path or the same network within 10 seconds. Never through the bridge. No connection is opened for it.
+2. **What.** A sends `Small`: the message sealed and signed as for the mailbox, but without `file_b64`, and the size. B asks for the pieces like for a large file, checks sender, signature and hash, and saves it. An older version does not answer.
+3. **Once.** Both copies have the same message id. The one that comes second changes nothing, also after the message was deleted (`delivery_runtime::keep_attachment`).
+4. **Mailbox.** The upload waits up to 5 seconds for B to ask and then up to 30 for B to confirm that the file is saved and in the chat. After that only the message without the file is uploaded, so that the server can pass on that it was read. In every other case (no answer, a broken way, too slow) the mailbox gets the whole file. Until one of the two has happened the message is `pending`, so a restart sends the whole file.
+
+On the same network, text, voice notes and files up to 20 KiB go as one frame on channel 0 instead. A frame above `MAX_MUX_PAYLOAD` is refused, because it would end the session.
 
 ### LAN mux (without a delivery server, or from older versions)
 
