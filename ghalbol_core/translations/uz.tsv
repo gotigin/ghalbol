@@ -125,7 +125,6 @@ pause	To‘xtatib turish
 resume	Davom etish
 cancel	Bekor qilish
 playing	Ijro etilmoqda
-voice_note_secs	Ovozli xabar  {secs} s
 voice_note_progress	Ovozli xabar  {elapsed} / {total}
 release_to_send	{time} · yuborish uchun barmogʻingizni qoʻyib yuboring
 unmute	Ovozni yoqish
@@ -467,3 +466,15 @@ your_turn_empty_body	Oxirgi boʻlib suhbatdosh yozganda chatlar shu yerda koʻri
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} bu xabarni hali olmagan. Hammada oʻchirsangiz, u izsiz yoʻqoladi.
 delete_arrived	{name} bu xabarni allaqachon olgan. Hammada oʻchirsangiz, xabar oʻchirilganini ikkovingiz ham koʻrasiz.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live boshlash
+live_asked	{name} ham Live boshlashi kutilmoqda…
+live_invited	{name} Live boshlamoqchi. Ikkalangiz ham so‘zlarni yozilayotganda ko‘rasiz.
+live_on	Live: {name} yozayotganingizni ko‘ryapti.
+live_ended	{name} Live’ni tugatdi.
+live_no_way	Live uchun to‘g‘ridan-to‘g‘ri ulanish kerak, hozir esa u yo‘q.
+live_talk	Gapirish uchun bosib turing
+live_speaks	{name} gapirmoqda
+live_declined	{name} hozir Live’ni yoqa olmaydi.
+msg_live_hidden	Manzilingiz yashirilgan paytda Live mumkin emas.

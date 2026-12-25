@@ -117,7 +117,6 @@ pause	ৰখাওক
 resume	অব্যাহত ৰাখক
 cancel	বাতিল কৰক
 playing	বাজি আছে
-voice_note_secs	ভইচ নোট  {secs} ছে.
 voice_note_progress	ভইচ নোট  {elapsed} / {total}
 release_to_send	{time} · এৰি দিলে পঠিওৱা হ'ব
 unmute	আনমিউট
@@ -445,3 +444,15 @@ your_turn_empty_body	আনজনে শেষত লিখিলে চেট�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name}-এ এই বাৰ্তাটো এতিয়াও পোৱা নাই। সকলোৰে বাবে মচিলে ই কোনো চিন নোহোৱাকৈ নাইকিয়া হ’ব।
 delete_arrived	{name}-এ এই বাৰ্তাটো ইতিমধ্যে পাইছে। সকলোৰে বাবে মচিলে আপোনালোক দুয়োজনে এটা বাৰ্তা মচা হোৱা বুলি দেখিব।
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live আৰম্ভ কৰক
+live_asked	{name}-এও Live আৰম্ভ কৰাৰ বাবে অপেক্ষা কৰা হৈছে…
+live_invited	{name}-এ Live আৰম্ভ কৰিব বিচাৰে। লিখি থাকোঁতেই আপোনালোক দুয়োজনে শব্দবোৰ দেখিব।
+live_on	Live: আপুনি লিখা কথা {name}-এ দেখি আছে।
+live_ended	{name}-এ Live শেষ কৰিলে।
+live_no_way	Live-ৰ বাবে পোনপটীয়া সংযোগ লাগে, এতিয়া সেয়া নাই।
+live_talk	কথা ক’বলৈ হেঁচি ধৰক
+live_speaks	{name}-এ কথা কৈ আছে
+live_declined	{name} এতিয়া Live হ’ব নোৱাৰে।
+msg_live_hidden	আপোনাৰ ঠিকনা লুকুৱাই ৰাখিলে Live সম্ভৱ নহয়।

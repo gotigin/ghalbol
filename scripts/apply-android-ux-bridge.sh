@@ -104,6 +104,12 @@ after_back MakepadActivity-move-task-back.java 'public void moveTaskToBackFromNa
 before '    // Configure keyboard settings - called from Rust' MakepadSurface-leave-secret-field.java \
   '    void leaveSecretField()'
 after_back MakepadActivity-leave-secret-field.java 'public void leaveSecretField()'
+# A gesture of Android's own takes the fingers away (ACTION_CANCEL), which the Rust side leaves out. What
+# goes on only while a finger holds a button, such as the microphone of "Live", has to know.
+# shellcheck disable=SC2016
+edit "$ACTIVITY" "lost touches" 'sTouchesLost++;' perl -0pe \
+  's{(    \@Override\n    public boolean onTouch\(View view, MotionEvent event\) \{\n)}{    static volatile int sTouchesLost;\n\n$1        if (event.getActionMasked() == MotionEvent.ACTION_CANCEL) {\n            sTouchesLost++;\n        }\n}'
+after_back MakepadActivity-touches-lost.java 'public int touchesLost()'
 # With its content provider, which AndroidManifest.xml.template names.
 after_back MakepadActivity-open-file.java 'class OpenFileProvider'
 

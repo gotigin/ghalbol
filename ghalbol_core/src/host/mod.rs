@@ -6,6 +6,7 @@ mod account_copy;
 mod calls;
 mod contacts;
 mod identity;
+mod live;
 mod messaging;
 mod platform;
 
@@ -17,6 +18,7 @@ pub use account_copy::*;
 pub use calls::*;
 pub use contacts::*;
 pub use identity::*;
+pub use live::*;
 pub use messaging::*;
 pub use platform::*;
 

@@ -126,7 +126,6 @@ pause	Pause
 resume	Continue
 cancel	Cancel
 playing	Playing
-voice_note_secs	Voice note  {secs}s
 voice_note_progress	Voice note  {elapsed} / {total}
 release_to_send	{time} · release to send
 unmute	Unmute
@@ -468,3 +467,15 @@ your_turn_empty_body	Chats appear here when the other person wrote last.
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} has not received this message yet. If you delete it for everyone, it disappears without a trace.
 delete_arrived	{name} already has this message. If you delete it for everyone, both of you will see that a message was deleted.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Go live
+live_asked	Waiting for {name} to go live too…
+live_invited	{name} wants to go live. You would both see words as they are written.
+live_on	Live: {name} sees what you write.
+live_ended	{name} ended Live.
+live_no_way	Live needs a direct connection, and there is none right now.
+live_talk	Hold to talk
+live_speaks	{name} is speaking
+live_declined	{name} can't go live right now.
+msg_live_hidden	Live is not possible while your address is hidden.

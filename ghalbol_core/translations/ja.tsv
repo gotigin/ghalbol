@@ -125,7 +125,6 @@ pause	一時停止
 resume	続ける
 cancel	キャンセル
 playing	再生中
-voice_note_secs	ボイスメッセージ  {secs}秒
 voice_note_progress	ボイスメッセージ  {elapsed} / {total}
 release_to_send	{time} · 指を離すと送信
 unmute	ミュート解除
@@ -467,3 +466,15 @@ your_turn_empty_body	相手が最後に書いたチャットがここに表示�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name}さんにはまだ届いていません。全員の画面から削除すると、跡形もなく消えます。
 delete_arrived	{name}さんにはすでに届いています。全員の画面から削除すると、メッセージが削除されたことが双方に表示されます。
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live を始める
+live_asked	{name}さんも Live を始めるのを待っています…
+live_invited	{name}さんが Live を始めたいそうです。お互いに、入力中の文字が見えるようになります。
+live_on	Live：入力中の文字が{name}さんに見えています。
+live_ended	{name}さんが Live を終了しました。
+live_no_way	Live には直接接続が必要ですが、今はありません。
+live_talk	押している間話せます
+live_speaks	{name}さんが話しています
+live_declined	{name}さんは今 Live にできません。
+msg_live_hidden	アドレスを隠している間は Live を使えません。

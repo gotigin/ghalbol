@@ -117,7 +117,6 @@ pause	Cuir ar sos
 resume	Lean ar aghaidh
 cancel	Cealaigh
 playing	Á sheinm
-voice_note_secs	Nóta gutha  {secs}s
 voice_note_progress	Nóta gutha  {elapsed} / {total}
 release_to_send	{time} · scaoil chun é a sheoladh
 unmute	Díbhalbhaigh
@@ -445,3 +444,15 @@ your_turn_empty_body	Feictear comhráite anseo nuair is é an duine eile a scrí
 # ——— What deleting an own message does ———
 delete_not_arrived	Níl an teachtaireacht seo faighte ag {name} fós. Má scriosann tú do chách í, imeoidh sí gan rian.
 delete_arrived	Tá an teachtaireacht seo ag {name} cheana. Má scriosann tú do chách í, feicfidh an bheirt agaibh gur scriosadh teachtaireacht.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Tosaigh Live
+live_asked	Ag fanacht le {name} Live a thosú freisin…
+live_invited	Tá {name} ag iarraidh Live a thosú. D’fheicfeadh an bheirt agaibh focail agus iad á scríobh.
+live_on	Live: feiceann {name} an méid a scríobhann tú.
+live_ended	Chuir {name} deireadh le Live.
+live_no_way	Teastaíonn nasc díreach ó Live, agus níl ceann ann anois.
+live_talk	Coinnigh síos chun labhairt
+live_speaks	Tá {name} ag caint
+live_declined	Ní féidir le {name} dul Live anois.
+msg_live_hidden	Ní féidir Live a úsáid fad is atá do sheoladh folaithe.

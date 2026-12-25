@@ -117,7 +117,6 @@ pause	Sakla
 resume	Dowam et
 cancel	Ýatyr
 playing	Oýnadylýar
-voice_note_secs	Sesli habar  {secs} sek
 voice_note_progress	Sesli habar  {elapsed} / {total}
 release_to_send	{time} · ibermek üçin goýberiň
 unmute	Sesi aç
@@ -445,3 +444,15 @@ your_turn_empty_body	Soňky bolup beýleki adam ýazanda söhbetler şu ýerde g
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} bu habary entek almady. Hemmelerde pozsaňyz, yzsyz ýitip gider.
 delete_arrived	{name} bu habary eýýäm aldy. Hemmelerde pozsaňyz, habaryň pozulandygyny ikiňiz hem görersiňiz.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live başlat
+live_asked	{name} hem Live başlatmagyna garaşylýar…
+live_invited	{name} Live başlatmak isleýär. Ikiňiz hem sözleri ýazylýarka görersiňiz.
+live_on	Live: {name} ýazýanyňyzy görýär.
+live_ended	{name} Live tamamlady.
+live_no_way	Live üçin göni baglanyşyk gerek, häzir bolsa ýok.
+live_talk	Gürlemek üçin basyp duruň
+live_speaks	{name} gürleýär
+live_declined	{name} häzir Live açyp bilmeýär.
+msg_live_hidden	Salgyňyz gizlinkä Live mümkin däl.

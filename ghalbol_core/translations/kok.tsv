@@ -117,7 +117,6 @@ pause	थांबयात
 resume	चालू दवरात
 cancel	रद्द करात
 playing	वाजता
-voice_note_secs	व्हॉयस नोट  {secs} सेकंद
 voice_note_progress	व्हॉयस नोट  {elapsed} / {total}
 release_to_send	{time} · धाडपाक सोडात
 unmute	अनम्यूट
@@ -445,3 +444,15 @@ your_turn_empty_body	दुसऱ्या मनशान निमाणें
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} हांकां हो संदेश अजून मेळूंक ना. सगळ्यां खातीर काडून उडयल्यार तो कसलीच खूण उरनासतना ना जातलो.
 delete_arrived	{name} हांकां हो संदेश मेळ्ळा. सगळ्यां खातीर काडून उडयल्यार संदेश काडला हें तुमकां दोगांकूय दिसतलें.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live सुरू करात
+live_asked	{name} हांणीय Live सुरू करपाची वाट पळयतात…
+live_invited	{name} हांकां Live सुरू करपाचें आसा. बरयतनाच तुमकां दोगांयकूय उतरां दिसतलीं.
+live_on	Live: तुमी बरयतात तें {name} पळयतात.
+live_ended	{name} हांणी Live सोंपयलें.
+live_no_way	Live खातीर थेट जोडणी जाय, आनी आतां ती ना.
+live_talk	उलोवपाक दामून धरात
+live_speaks	{name} उलयतात
+live_declined	{name} आतां Live जावंक शकनात.
+msg_live_hidden	तुमचो पत्तो लिपयिल्लो आसतना Live शक्य ना.

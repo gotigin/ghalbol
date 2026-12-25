@@ -117,7 +117,6 @@ pause	ବିରତ କରନ୍ତୁ
 resume	ଜାରି ରଖନ୍ତୁ
 cancel	ବାତିଲ୍ କରନ୍ତୁ
 playing	ଚାଲୁଛି
-voice_note_secs	ଭଏସ୍ ନୋଟ୍  {secs} ସେ.
 voice_note_progress	ଭଏସ୍ ନୋଟ୍  {elapsed} / {total}
 release_to_send	{time} · ଛାଡ଼ିଲେ ପଠାଯିବ
 unmute	ଅନମ୍ୟୁଟ୍
@@ -445,3 +444,15 @@ your_turn_empty_body	ଅନ୍ୟ ଜଣକ ଶେଷରେ ଲେଖିଥି�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name}ଙ୍କୁ ଏହି ମେସେଜ୍ ଏପର୍ଯ୍ୟନ୍ତ ମିଳିନାହିଁ। ସମସ୍ତଙ୍କ ପାଇଁ ଡିଲିଟ୍ କଲେ ଏହା କୌଣସି ଚିହ୍ନ ନ ରଖି ହଜିଯିବ।
 delete_arrived	{name}ଙ୍କୁ ଏହି ମେସେଜ୍ ମିଳିସାରିଛି। ସମସ୍ତଙ୍କ ପାଇଁ ଡିଲିଟ୍ କଲେ ଗୋଟିଏ ମେସେଜ୍ ଡିଲିଟ୍ ହୋଇଛି ବୋଲି ଆପଣ ଦୁହେଁ ଦେଖିବେ।
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live ଆରମ୍ଭ କରନ୍ତୁ
+live_asked	{name} ମଧ୍ୟ Live ଆରମ୍ଭ କରିବାକୁ ଅପେକ୍ଷା କରାଯାଉଛି…
+live_invited	{name} Live ଆରମ୍ଭ କରିବାକୁ ଚାହାନ୍ତି। ଲେଖାଯାଉଥିବା ବେଳେ ଆପଣ ଦୁହେଁ ଶବ୍ଦ ଦେଖିବେ।
+live_on	Live: ଆପଣ ଯାହା ଲେଖୁଛନ୍ତି {name} ତାହା ଦେଖୁଛନ୍ତି।
+live_ended	{name} Live ଶେଷ କଲେ।
+live_no_way	Live ପାଇଁ ସିଧାସଳଖ ସଂଯୋଗ ଦରକାର, ଏବେ ତାହା ନାହିଁ।
+live_talk	କଥା କହିବାକୁ ଦବାଇ ଧରନ୍ତୁ
+live_speaks	{name} କଥା କହୁଛନ୍ତି
+live_declined	{name} ବର୍ତ୍ତମାନ Live ହୋଇପାରିବେ ନାହିଁ।
+msg_live_hidden	ଆପଣଙ୍କ ଠିକଣା ଲୁଚିଥିବା ବେଳେ Live ସମ୍ଭବ ନୁହେଁ।

@@ -117,7 +117,6 @@ pause	Pune pe pauză
 resume	Continuă
 cancel	Anulează
 playing	Se redă
-voice_note_secs	Mesaj vocal  {secs} s
 voice_note_progress	Mesaj vocal  {elapsed} / {total}
 release_to_send	{time} · eliberează pentru a trimite
 unmute	Pornește sunetul
@@ -445,3 +444,15 @@ your_turn_empty_body	Chaturile apar aici când cealaltă persoană a scris ultim
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} nu a primit încă acest mesaj. Dacă îl ștergi pentru toți, dispare fără urmă.
 delete_arrived	{name} are deja acest mesaj. Dacă îl ștergi pentru toți, veți vedea amândoi că un mesaj a fost șters.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Pornește Live
+live_asked	Se așteaptă ca și {name} să pornească Live…
+live_invited	{name} vrea să pornească Live. Amândoi veți vedea cuvintele în timp ce sunt scrise.
+live_on	Live: {name} vede ce scrii.
+live_ended	{name} a încheiat Live.
+live_no_way	Live are nevoie de o conexiune directă, iar acum nu există.
+live_talk	Ține apăsat ca să vorbești
+live_speaks	{name} vorbește
+live_declined	{name} nu poate porni Live acum.
+msg_live_hidden	Live nu este posibil cât timp adresa ta este ascunsă.

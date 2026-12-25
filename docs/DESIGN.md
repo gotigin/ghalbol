@@ -102,6 +102,18 @@ One store, encrypted on disk (§ Encrypted storage), for LAN and WAN. Load a thr
 
 `host::start_voice_call`, `host::start_video_call`, `host::accept_incoming_call`, `host::set_mic_muted`, `host::end_call`. While video is connected, `host::call_pictures` is the local and remote picture. Ending a call stops media. Log out stops the node, which ends an active call.
 
+## Live
+
+"Live" shows words while they are written and carries voice while a button is held (`file_transfer/live.rs`, `live_voice.rs`; screen: [MAKEPAD_UI.md](MAKEPAD_UI.md)).
+
+- Off until both people turn it on for this chat. Each device says once a second that it is on; without that sign for 8 s it ends. Contacts only.
+- It uses the ways of large files (`file_transfer/hub.rs`), message kind 9. Whether it is on may travel sealed through our server, which connects the devices first. Words and voice go **only** over a direct path or the same network, end-to-end encrypted, never through our server. Without such a way it ends and says so. The devices exchange their addresses for it only after both people have turned it on (`Hub::wants_path`): an invitation that is ignored, declined or runs out gives neither side an address.
+- While "Hide my address" is on it cannot be started, except on the same network.
+- Words that are not sent are kept in memory only and are neither stored nor logged. Voice is not recorded.
+- The microphone is open only while a finger is known to hold the button. The app notes the finger before anything else hears of an event (`app_live.rs`, `Hold`); lifting it anywhere, a lost touch, a lost window focus, the background, a call, or anything that comes in front of the chat ends it. The voice thread also ends by itself: when the app has not confirmed the finger for 1.5 s, when a call begins, when Live ends, and after 60 s. When both begin at once, one of the two devices gives way (`Hub::leads`).
+- The microphone closes first when the button is let go, and what it had heard is still sent.
+- Apps from before it ignore kind 9; the person who asked reads "no answer" after a minute.
+
 ## Notifications
 
 New inbound text, voice notes and files post a notification when they bump unread — that is, the message is new (not a poll replay) and the chat is not open with read receipts on. One notification per chat, replaced by newer mail and removed by `host::set_open_room(Some(peer))`. The body says what arrived ("New message", "Voice message", "File"), never the message text. Blocked contacts never notify. Code: `ghalbol_core/src/message_notify.rs`. Incoming calls keep their own notification (`incoming_call_notify.rs`). A ring that ends without an answer leaves a missed call notification with the name and the time, also when the caller hung up, but not after **Decline**; `call_history.rs` posts it together with the line in the chat, once per call.
@@ -118,6 +130,7 @@ Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `pub
 | `ghalbol/contacts-{key id}.sealed` | Roster, alias, preview, unread, trust, `chat_room_exit_at_ms` |
 | `ghalbol/chats-{key id}.sealed` | Lines, `delivery`, `received_at_ms`, `read_ack_sent`, the sender's signature of each message (`proof`), and the recipient's signed receipt (`receipt`); [GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md) § Lasting signature |
 | `ghalbol/media/{hidden name}.sealed` | Voice notes, photos and files |
+| `ghalbol/drafts-{key id}.sealed` | Text written and not sent yet, by chat (`drafts.rs`). Not in a copy of the account. Removed when there is none |
 | `ghalbol/open/` | Unencrypted copy of the one file another app is showing (**Open**). Never used on Android; on Linux only without `XDG_RUNTIME_DIR` |
 | `preferences_v1.json` | Locale and coord URL, readable before unlock. Display name, availability and "Hide my address", sealed in `sealed_private`. If they do not open, the address stays hidden |
 

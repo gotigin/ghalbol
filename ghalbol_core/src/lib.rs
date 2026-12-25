@@ -86,6 +86,7 @@ pub mod endpoint_policy;
 mod endpoint_guard;
 #[cfg(not(target_arch = "wasm32"))]
 mod dm_transport;
+mod drafts;
 mod file_transfer;
 mod flow_log;
 pub mod i18n;
@@ -152,6 +153,8 @@ mod android_qr;
 mod desktop_media;
 #[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
 mod voice_note;
+#[cfg(any(target_os = "linux", target_os = "macos", target_os = "windows", target_os = "android"))]
+mod live_voice;
 
 pub use identity::{Identity, IdentityAlgorithm, normalize_identity_wire, same_contact_identity};
 pub use keystore_v1::{

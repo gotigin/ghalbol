@@ -117,7 +117,6 @@ pause	ಉಂತಾಲೆ
 resume	ದುಂಬರಿಲೆ
 cancel	ರದ್ದ್ ಮಲ್ಪುಲೆ
 playing	ಪ್ಲೇ ಆವೊಂದುಂಡು
-voice_note_secs	ವಾಯ್ಸ್ ನೋಟ್  {secs} ಸೆ
 voice_note_progress	ವಾಯ್ಸ್ ನೋಟ್  {elapsed} / {total}
 release_to_send	{time} · ಕಡಪುಡೆರೆ ಬುಡ್ಲೆ
 unmute	ಅನ್‌ಮ್ಯೂಟ್
@@ -445,3 +444,15 @@ your_turn_empty_body	ಬೇತೆ ಜನ ಅಕೇರಿಗ್ ಬರೆಯಿ�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} ಮೆರೆಗ್ ಈ ಸಂದೇಶ ನನಲಾ ತಿಕ್ಕ್‌ದಿಜ್ಜಿ. ಮಾತೆರೆಗ್ಲಾ ಡಿಲೀಟ್ ಮಲ್ತ್ಂಡ ಅವು ಒವ್ವೇ ಗುರ್ತ ಇಜ್ಜಾಂದೆ ಮಾಯ ಆಪುಂಡು.
 delete_arrived	{name} ಮೆರೆಗ್ ಈ ಸಂದೇಶ ತಿಕ್ಕ್‌ದ್ಂಡ್. ಮಾತೆರೆಗ್ಲಾ ಡಿಲೀಟ್ ಮಲ್ತ್ಂಡ ಒಂಜಿ ಸಂದೇಶ ಡಿಲೀಟ್ ಆತ್ಂಡ್ ಪಂಡ್‌ದ್ ಇರೆಗ್ ರಡ್ಡ್ ಜನಕ್‌ಲಾ ತೋಜುಂಡು.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live ಸುರು ಮಲ್ಪುಲೆ
+live_asked	{name} ಲಾ Live ಸುರು ಮಲ್ಪೆರೆ ಕಾತೊಂದುಂಡು…
+live_invited	{name} Live ಸುರು ಮಲ್ಪೆರೆ ಬಯಕುವೆರ್. ಬರೆಪುನಗನೇ ನಿಕುಲು ಇರ್ವೆರ್‌ಲಾ ಪದೊಕುಲೆನ್ ತೂಪರ್.
+live_on	Live: ಈರ್ ಬರೆಪುನೆನ್ {name} ತೂವೊಂದುಲ್ಲೆರ್.
+live_ended	{name} Live ಮುಗಿತೆರ್.
+live_no_way	Live ಗ್ ನೇರ ಸಂಪರ್ಕ ಬೋಡು, ಇತ್ತೆ ಅವು ಇಜ್ಜಿ.
+live_talk	ಪಾತೆರೆರೆ ಒತ್ತುದು ಪತ್ತ್‌ಲೆ
+live_speaks	{name} ಪಾತೆರೊಂದುಲ್ಲೆರ್
+live_declined	{name} ಇತ್ತೆ Live ಆಪುಜೆರ್.
+msg_live_hidden	ಇರೆನ ವಿಳಾಸ ದೆಂಗಾದುಪ್ಪುನಗ Live ಸಾಧ್ಯ ಇಜ್ಜಿ.

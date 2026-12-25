@@ -117,7 +117,6 @@ pause	Keskeytä
 resume	Jatka
 cancel	Peruuta
 playing	Toistetaan
-voice_note_secs	Ääniviesti  {secs} s
 voice_note_progress	Ääniviesti  {elapsed} / {total}
 release_to_send	{time} · lähetä vapauttamalla
 unmute	Poista mykistys
@@ -445,3 +444,15 @@ your_turn_empty_body	Keskustelut näkyvät täällä, kun toinen on kirjoittanut
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} ei ole vielä saanut tätä viestiä. Jos poistat sen kaikilta, se katoaa jäljettömiin.
 delete_arrived	{name} on jo saanut tämän viestin. Jos poistat sen kaikilta, näette molemmat, että viesti poistettiin.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Aloita Live
+live_asked	Odotetaan, että {name} aloittaa myös Liven…
+live_invited	{name} haluaa aloittaa Liven. Näette molemmat sanat jo kirjoitettaessa.
+live_on	Live: {name} näkee, mitä kirjoitat.
+live_ended	{name} lopetti Liven.
+live_no_way	Live tarvitsee suoran yhteyden, eikä sellaista nyt ole.
+live_talk	Puhu pitämällä painettuna
+live_speaks	{name} puhuu
+live_declined	{name} ei voi nyt aloittaa Liveä.
+msg_live_hidden	Live ei ole mahdollinen, kun osoitteesi on piilotettu.
