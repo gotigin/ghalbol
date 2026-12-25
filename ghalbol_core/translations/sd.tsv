@@ -117,7 +117,6 @@ pause	روڪيو
 resume	جاري رکو
 cancel	رد ڪريو
 playing	هلي رهيو آهي
-voice_note_secs	آواز نوٽ  {secs} سيڪنڊ
 voice_note_progress	آواز نوٽ  {elapsed} / {total}
 release_to_send	{time} · موڪلڻ لاءِ ڇڏيو
 unmute	آواز کوليو
@@ -445,3 +444,15 @@ your_turn_empty_body	جڏهن ٻئي شخص آخر ۾ لکيو هجي ته چي�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} کي هي پيغام اڃا نه مليو آهي. سڀني لاءِ ختم ڪندؤ ته اهو ڪنهن نشان کان سواءِ غائب ٿي ويندو.
 delete_arrived	{name} کي هي پيغام ملي چڪو آهي. سڀني لاءِ ختم ڪندؤ ته توهان ٻئي ڏسندؤ ته هڪ پيغام ختم ڪيو ويو.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live شروع ڪريو
+live_asked	{name} جي به Live شروع ڪرڻ جو انتظار…
+live_invited	{name} Live شروع ڪرڻ چاهي ٿو. لکڻ مهل ئي توهان ٻئي لفظ ڏسندؤ.
+live_on	Live: توهان جيڪو لکو ٿا، {name} ڏسي ٿو.
+live_ended	{name} Live ختم ڪيو.
+live_no_way	Live لاءِ سڌو ڳنڍڻ گهرجي، ۽ هاڻي اهو ناهي.
+live_talk	ڳالهائڻ لاءِ دٻائي رکو
+live_speaks	{name} ڳالهائي رهيو آهي
+live_declined	{name} هينئر Live نٿو ٿي سگهي.
+msg_live_hidden	توهان جو پتو لڪل هجي ته Live ممڪن ناهي.

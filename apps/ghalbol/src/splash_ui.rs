@@ -676,6 +676,7 @@ script_mod! {
                                     padding: Inset{left: 8. right: 8. top: 4. bottom: 8.}
                                     menu_call_button := MenuRow{ text: "Voice call" }
                                     menu_video_button := MenuRow{ text: "Video call" }
+                                    menu_live_button := MenuRow{ visible: false text: "" }
                                     menu_share_button := MenuRow{ text: "Share invitation" }
                                     menu_join_button := MenuRow{ text: "Join someone" }
                                     menu_add_button := MenuRow{ text: "Add contact" }
@@ -1079,7 +1080,7 @@ script_mod! {
                                         padding: Inset{left: 14. right: 14. bottom: 12.}
                                         notice_box := RoundedView{
                                             visible: false
-                                            width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                            width: Fit
                                             height: Fit
                                             flow: Down
                                             padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
@@ -1087,9 +1088,10 @@ script_mod! {
                                             draw_bg.border_size: 0.0
                                             draw_bg.color: #2B3A4E
                                             notice_lbl := Label{
-                                                // Its own padding would be taken off twice, and long words cut.
                                                 padding: 0
-                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                // `paint_chat_notice` sets the most it can be: Base.Line would leave out the
+                                                // room on the right, and long lines would be cut.
+                                                width: Fit{max: FitBound.Abs(260.0)}
                                                 max_lines: 4
                                                 text_overflow: Ellipsis
                                                 text: ""
@@ -1099,7 +1101,7 @@ script_mod! {
                                         }
                                         error_box := RoundedView{
                                             visible: false
-                                            width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                            width: Fit
                                             height: Fit
                                             flow: Down
                                             padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
@@ -1108,7 +1110,7 @@ script_mod! {
                                             draw_bg.color: #B3261E
                                             error_lbl := Label{
                                                 padding: 0
-                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                width: Fit{max: FitBound.Abs(260.0)}
                                                 max_lines: 4
                                                 text_overflow: Ellipsis
                                                 text: ""
@@ -1251,6 +1253,112 @@ script_mod! {
                                     spacing: 4
                                     padding: Inset{left: 4. right: 4. top: 4. bottom: 4.}
                                     older_button := BarChip{ text: "Older messages" visible: false }
+                                    // "Live" (`app_live.rs`).
+                                    live_bar := RoundedView{
+                                        visible: false
+                                        width: Fill
+                                        height: Fit
+                                        flow: Down
+                                        spacing: 4
+                                        padding: Inset{left: 12. right: 2. top: 2. bottom: 4.}
+                                        draw_bg.border_size: 0.0
+                                        draw_bg.border_radius: 10.0
+                                        draw_bg.color: #E3F6EA
+                                        View{
+                                            width: Fill
+                                            height: Fit
+                                            flow: Right
+                                            spacing: 6
+                                            align: Align{y: 0.5}
+                                            View{
+                                                width: Fill
+                                                height: Fit
+                                                flow: Down
+                                                spacing: 4
+                                                live_line := Label{
+                                                    width: Fill
+                                                    flow: Right{wrap: true}
+                                                    max_lines: 3
+                                                    text_overflow: Ellipsis
+                                                    text: ""
+                                                    draw_text.color: #14663A
+                                                    draw_text.text_style.font_size: 12
+                                                }
+                                                live_line_low := Label{
+                                                    visible: false
+                                                    width: Fill
+                                                    max_lines: 1
+                                                    text_overflow: Ellipsis
+                                                    text: ""
+                                                    draw_text.color: #14663A
+                                                    draw_text.text_style.font_size: 12
+                                                }
+                                                live_words := Label{
+                                                    visible: false
+                                                    width: Fill
+                                                    flow: Right{wrap: true}
+                                                    max_lines: 6
+                                                    text: ""
+                                                    draw_text.color: #0B1220
+                                                    draw_text.text_style.font_size: 14
+                                                }
+                                                // One line, which `show_last_words` moves to its end.
+                                                live_words_row := View{
+                                                    visible: false
+                                                    width: Fill
+                                                    height: Fit
+                                                    margin: Inset{left: 6}
+                                                    live_words_low := Label{
+                                                        width: Fit
+                                                        padding: theme.mspace_v_1
+                                                        flow: Right
+                                                        text: ""
+                                                        draw_text.color: #0B1220
+                                                        draw_text.text_style.font_size: 14
+                                                    }
+                                                }
+                                            }
+                                            live_agree_button := BarChip{ visible: false text: "" }
+                                            live_end_button := IconBtn{
+                                                width: 40
+                                                height: 40
+                                                text: "\u{f00d}"
+                                                draw_text.text_style.font_size: 14
+                                            }
+                                        }
+                                        live_talk_row := View{
+                                            visible: false
+                                            width: Fill
+                                            height: Fit
+                                            flow: Overlay
+                                            margin: Inset{right: 10. bottom: 4.}
+                                            live_talk_button := Quiet{
+                                                visible: false
+                                                width: Fill
+                                                height: 40
+                                                padding: 0
+                                                draw_bg.border_radius: 20.0
+                                                draw_text.text_style.font_family: WorldFonts
+                                                text: ""
+                                            }
+                                            // Over the button, which goes on hearing the finger.
+                                            live_microphone := RoundedView{
+                                                visible: false
+                                                width: Fill
+                                                height: 40
+                                                align: Center
+                                                draw_bg.border_size: 0.0
+                                                draw_bg.border_radius: 20.0
+                                                draw_bg.color: #C62828
+                                                live_microphone_line := Label{
+                                                    width: Fit
+                                                    text: ""
+                                                    draw_text.color: #FFFFFF
+                                                    draw_text.text_style.font_size: 12
+                                                }
+                                            }
+                                        }
+                                    }
                                     // The message being answered.
                                     reply_bar := RoundedView{
                                         visible: false
@@ -1889,14 +1997,28 @@ script_mod! {
                             padding: 10
                             align: Align{y: 0.5}
                             photo_back_button := IconBtn{ text: "\u{f060}" }
-                            photo_note := Label{
+                            View{
                                 width: Fill
-                                text: ""
-                                draw_text.color: #FFFFFF
-                                draw_text.text_style.font_size: 13
-                                max_lines: 2
-                                text_overflow: Ellipsis
-                                flow: Right{wrap: true}
+                                height: Fit
+                                flow: Down
+                                photo_note := Label{
+                                    width: Fill
+                                    text: ""
+                                    draw_text.color: #FFFFFF
+                                    draw_text.text_style.font_size: 13
+                                    max_lines: 2
+                                    text_overflow: Ellipsis
+                                    flow: Right{wrap: true}
+                                }
+                                // Never cut off: that the saved copy is not encrypted.
+                                photo_note_more := Label{
+                                    visible: false
+                                    width: Fill
+                                    text: ""
+                                    draw_text.color: #FFFFFF
+                                    draw_text.text_style.font_size: 13
+                                    flow: Right{wrap: true}
+                                }
                             }
                             photo_save_button := IconBtn{ text: "\u{f019}" }
                         }

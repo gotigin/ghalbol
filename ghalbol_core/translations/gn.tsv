@@ -125,7 +125,6 @@ pause	Mombyta
 resume	Eku’ejey
 cancel	Heja
 playing	Ombopúhína
-voice_note_secs	Ñe'ẽ marandu  {secs} s
 voice_note_progress	Ñe'ẽ marandu  {elapsed} / {total}
 release_to_send	{time} · eheja remondo hag̃ua
 unmute	Mbopu jey
@@ -467,3 +466,15 @@ your_turn_empty_body	Umi ñomongeta ojehechauka ko'ápe pe ambue ohai jave ipaha
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} ndohupytýi gueteri ko marandu. Rembogue ramo opavavépe g̃uarã, okañýta mba'eve rapykuere'ỹre.
 delete_arrived	{name} oguerekóma ko marandu. Rembogue ramo opavavépe g̃uarã, mokõive pehecháta oñembogue hague peteĩ marandu.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Emoñepyrũ Live
+live_asked	Oñeha’arõ {name} omoñepyrũ avei Live…
+live_invited	{name} omoñepyrũse Live. Peẽ mokõivéva pehecháta umi ñe’ẽ ojehai aja.
+live_on	Live: {name} ohecha rehaíva.
+live_ended	{name} omohu’ã Live.
+live_no_way	Live oikotevẽ joaju direkto, ha ko’ág̃a ndaipóri.
+live_talk	Ejopy are reñe’ẽ hag̃ua
+live_speaks	{name} oñe’ẽ hína
+live_declined	{name} ndaikatúi oike Live-pe ko’ág̃a.
+msg_live_hidden	Live ndaikatúi nde kundaharape oñemoñemi aja.

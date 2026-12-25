@@ -125,7 +125,6 @@ pause	ផ្អាក
 resume	បន្ត
 cancel	បោះបង់
 playing	កំពុង​ចាក់
-voice_note_secs	សារ​សំឡេង  {secs} វិនាទី
 voice_note_progress	សារ​សំឡេង  {elapsed} / {total}
 release_to_send	{time} · លែង​ដើម្បី​ផ្ញើ
 unmute	បើក​សំឡេង
@@ -467,3 +466,15 @@ your_turn_empty_body	ការ​ជជែក​បង្ហាញ​នៅ​�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} មិន​ទាន់​ទទួល​បាន​សារ​នេះ​ទេ។ បើ​អ្នក​លុប​សម្រាប់​ទាំងអស់​គ្នា វា​នឹង​បាត់​ដោយ​គ្មាន​ដាន។
 delete_arrived	{name} បាន​ទទួល​សារ​នេះ​ហើយ។ បើ​អ្នក​លុប​សម្រាប់​ទាំងអស់​គ្នា អ្នក​ទាំង​ពីរ​នឹង​ឃើញ​ថា​មាន​សារ​មួយ​ត្រូវ​បាន​លុប។
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	ចាប់ផ្ដើម Live
+live_asked	កំពុងរង់ចាំ {name} ចាប់ផ្ដើម Live ដែរ…
+live_invited	{name} ចង់ចាប់ផ្ដើម Live។ អ្នកទាំងពីរនឹងឃើញពាក្យនៅពេលកំពុងសរសេរ។
+live_on	Live៖ {name} ឃើញអ្វីដែលអ្នកសរសេរ។
+live_ended	{name} បានបញ្ចប់ Live។
+live_no_way	Live ត្រូវការការតភ្ជាប់ផ្ទាល់ ហើយឥឡូវនេះមិនមានទេ។
+live_talk	សង្កត់ជាប់ដើម្បីនិយាយ
+live_speaks	{name} កំពុង​និយាយ
+live_declined	{name} មិន​អាច​ចូល Live នៅ​ពេល​នេះ​ទេ។
+msg_live_hidden	មិនអាចប្រើ Live បានទេ ពេលអាសយដ្ឋានរបស់អ្នកត្រូវបានលាក់។

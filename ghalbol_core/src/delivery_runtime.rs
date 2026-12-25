@@ -139,6 +139,11 @@ fn is_permanent_inbound_open_error(err: &str) -> bool {
 }
 
 fn is_hard_upload_error(err: &str) -> bool {
+    // Says nothing about the message: a Wi-Fi's sign-in page answers 403 as well, and an address or
+    // port may contain one of the numbers below.
+    if err.starts_with("ws connect") {
+        return false;
+    }
     let e = err.to_ascii_lowercase();
     e.contains("too large")
         || e.contains("oversize")
@@ -1870,6 +1875,8 @@ mod tests {
         assert!(!is_hard_upload_error("ws connect: tcp 127.0.0.1:40379: Connection refused (os error 111)"));
         assert!(!is_hard_upload_error("ws connect: tcp [2401:db8::1]:443: Network is unreachable"));
         assert!(!is_hard_upload_error("connection reset"));
+        assert!(!is_hard_upload_error("ws connect: ws handshake: HTTP error: 403 Forbidden"));
+        assert!(!is_hard_upload_error("ws connect: tcp 127.0.0.1:40129: Connection refused"));
         assert!(!is_hard_upload_error("timeout waiting for upload.ok"));
         // Avoid matching the substring "auth" inside unrelated words like "author".
         assert!(!is_hard_upload_error("authoritative relay unavailable"));

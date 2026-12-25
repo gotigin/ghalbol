@@ -51,6 +51,7 @@ impl App {
         self.close_message_menu(cx);
         self.set_reply(cx, None);
         self.keep_recording(cx);
+        self.end_live();
         self.release_composer_key_focus(cx);
         self.set_only_chat(true);
         self.sync_only_chat(cx);

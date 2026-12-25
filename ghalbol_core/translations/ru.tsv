@@ -117,7 +117,6 @@ pause	Приостановить
 resume	Продолжить
 cancel	Отменить
 playing	Воспроизведение
-voice_note_secs	Голосовое сообщение  {secs} с
 voice_note_progress	Голосовое сообщение  {elapsed} / {total}
 release_to_send	{time} · отпустите, чтобы отправить
 unmute	Вкл. микрофон
@@ -445,3 +444,15 @@ your_turn_empty_body	Чаты появляются здесь, когда пос
 # ——— What deleting an own message does ———
 delete_not_arrived	Это сообщение ещё не дошло ({name}). Если удалить его у всех, оно исчезнет бесследно.
 delete_arrived	Это сообщение уже дошло ({name}). Если удалить его у всех, вы оба увидите, что сообщение удалено.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Начать Live
+live_asked	Ждём, пока {name} тоже начнёт Live…
+live_invited	{name} хочет начать Live. Вы оба будете видеть слова во время набора.
+live_on	Live: {name} видит, что вы пишете.
+live_ended	{name}: Live завершён.
+live_no_way	Для Live нужно прямое соединение, а сейчас его нет.
+live_talk	Удерживайте, чтобы говорить
+live_speaks	{name} говорит
+live_declined	{name} сейчас не может включить Live.
+msg_live_hidden	Live невозможен, пока ваш адрес скрыт.

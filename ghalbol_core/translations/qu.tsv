@@ -125,7 +125,6 @@ pause	Sayachiy
 resume	Qatipay
 cancel	Chinkachiy
 playing	Uyarichichkan
-voice_note_secs	Kunka willakuy  {secs} s
 voice_note_progress	Kunka willakuy  {elapsed} / {total}
 release_to_send	{time} · apachinaykipaq kacharipay
 unmute	Kunkata kutichiy
@@ -467,3 +466,15 @@ your_turn_empty_body	Huk runa qhipata qillqaptin rimanakuykuna kaypi rikhurin.
 # ——— What deleting an own message does ———
 delete_not_arrived	{name}man kay willakuyqa manaraq chayanchu. Llapanpaq pichaptiyki, mana yupiyuq chinkanqa.
 delete_arrived	{name}man kay willakuyqa chayarqanña. Llapanpaq pichaptiyki, iskaykichik rikunkichik huk willakuy pichasqa kasqanta.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live qallariy
+live_asked	{name}pas Live qallarinanta suyachkan…
+live_invited	{name} Live qallariyta munan. Iskayniykichik simikunata qillqasqa kachkaptin rikunkichik.
+live_on	Live: qillqasqaykita {name} rikuchkan.
+live_ended	{name} Liveta tukurqun.
+live_no_way	Liveqa chiqan tinkiyta munan, kunanqa mana kanchu.
+live_talk	Rimanaykipaq ñitispa hap'iy
+live_speaks	{name} rimachkan
+live_declined	{name} kunanqa manam Live kayta atinchu.
+msg_live_hidden	Direccionniyki pakasqa kaptinqa Live mana atikunchu.

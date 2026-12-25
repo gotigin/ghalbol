@@ -252,7 +252,7 @@ pub(crate) fn can_fetch(line: &ChatLine) -> bool {
 }
 
 pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
-    use crate::i18n::{tr, trf};
+    use crate::i18n::tr;
     let time = chat_time::clock(line.at_ms);
     let caption = if !time.is_empty() {
         time
@@ -282,11 +282,8 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
     } else if line.kind == "call_event" {
         (crate::i18n::shown_preview(&line.text), String::new())
     } else if line.kind == "voice" {
-        let secs = (line.duration_ms / 1000).max(1);
-        (
-            format!("▶  {}", trf("voice_note_secs", &[("secs", &secs.to_string())])),
-            String::new(),
-        )
+        let words = crate::i18n::shown_preview(&host::voice_line(line.duration_ms));
+        (format!("▶  {words}"), String::new())
     } else if line.kind == "attachment_offer" {
         let name = if line.text.is_empty() {
             tr("file")

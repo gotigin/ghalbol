@@ -227,8 +227,10 @@ impl App {
         if peer != self.open_peer {
             self.set_chat_menu_open(cx, false);
             self.keep_recording(cx);
+            self.end_live();
             self.open_peer = peer;
             self.sync_voice_bar(cx);
+            self.sync_live(cx);
         }
         self.show_chat_title(cx);
     }
@@ -408,14 +410,21 @@ impl App {
     }
 
     fn show_photo_note(&mut self, cx: &mut Cx, saved: Result<String, String>) {
-        let note = saved.unwrap_or_else(|e| i18n::shown_error(&e));
-        self.ui.label(cx, ids!(photo_note)).set_text(cx, &note);
+        self.say_over_photo(cx, &saved.unwrap_or_else(|e| i18n::shown_error(&e)));
+    }
+
+    /// A long file name may be cut off, what stands in the lines below it may not.
+    fn say_over_photo(&mut self, cx: &mut Cx, note: &str) {
+        let (first, more) = note.split_once('\n').unwrap_or((note, ""));
+        self.ui.label(cx, ids!(photo_note)).set_text(cx, first);
+        self.ui.label(cx, ids!(photo_note_more)).set_text(cx, more);
+        self.ui.widget(cx, ids!(photo_note_more)).set_visible(cx, !more.is_empty());
     }
 
     /// Save to Downloads, and what to say about it. `None`: the system asks for the place first, and
     /// `save_file_to` goes on with the answer.
     fn save_file(&mut self, cx: &mut Cx, path: &str) -> Option<Result<String, String>> {
-        self.ui.label(cx, ids!(photo_note)).set_text(cx, "");
+        self.say_over_photo(cx, "");
         #[cfg(target_os = "android")]
         if let Some(name) = host::name_for_save_dialog(path) {
             self.attachment_to_save = path.to_string();
@@ -448,7 +457,7 @@ impl App {
         // There is nothing worth saving before the photo itself has arrived.
         self.ui.widget(cx, ids!(photo_save_button)).set_visible(cx, !host::is_small_copy(&path));
         self.open_photo = path;
-        self.ui.label(cx, ids!(photo_note)).set_text(cx, "");
+        self.say_over_photo(cx, "");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, false);
         self.ui.widget(cx, ids!(photo_view)).set_visible(cx, true);
         self.ui.widget(cx, ids!(photo_view)).redraw(cx);
@@ -655,6 +664,7 @@ impl App {
         self.ui.label(cx, ids!(message_unsigned)).set_text(cx, &tx("not_signed_why"));
         self.push_contact_texts(cx);
         self.push_only_chat_texts(cx);
+        self.push_live_texts(cx);
         self.ui.button(cx, ids!(menu_old_button)).set_text(cx, &tx("old_ask"));
         script_eval!(cx, {
             mod.state.t_download = #(t_download)
@@ -845,6 +855,39 @@ impl App {
         }
         self.composer = self.drafts.remove(to).unwrap_or_default();
         composer.set_text(cx, &self.composer);
+    }
+
+    /// Unsent text is still there when the app starts again.
+    pub(crate) fn save_drafts(&mut self, cx: &mut Cx) {
+        if self.session.is_none() {
+            return;
+        }
+        self.drafts_saved_at = Some(std::time::Instant::now());
+        let mut unsent = self.drafts.clone();
+        if !self.open_peer.is_empty() {
+            // A message being edited is no unsent text.
+            let text = match &self.editing {
+                Some(editing) => editing.draft.clone(),
+                None => self.ui.text_input(cx, ids!(composer)).text(),
+            };
+            if !text.trim().is_empty() {
+                unsent.insert(self.open_peer.clone(), text);
+            }
+        }
+        if unsent == self.drafts_saved {
+            return;
+        }
+        if let Err(e) = host::save_drafts(&self.namespace, &unsent) {
+            host::log_warning("Storage", &format!("drafts: {e}"));
+        }
+        self.drafts_saved = unsent;
+    }
+
+    fn save_drafts_now_and_then(&mut self, cx: &mut Cx) {
+        let every = std::time::Duration::from_secs(3);
+        if self.drafts_saved_at.is_none_or(|at| at.elapsed() >= every) {
+            self.save_drafts(cx);
+        }
     }
 
     /// Leave the open room entirely (block, remove): native leave drain via
@@ -1149,7 +1192,9 @@ impl App {
             let pk = row.public_key_hex.clone();
             let initial = roster_initial(&row);
             let status = i18n::shown_preview(&row.availability);
-            let preview = if row.preview.is_empty() {
+            let preview = if self.is_invited_live(&pk) {
+                i18n::trf("live_invited", &[("name", &title)])
+            } else if row.preview.is_empty() {
                 i18n::tr("tap_to_open_chat")
             } else {
                 i18n::shown_preview(&row.preview)
@@ -1231,10 +1276,10 @@ impl App {
     /// The rows a chat gives up while the keyboard leaves little room.
     pub(crate) fn show_chat_rows(&mut self, cx: &mut Cx) {
         let roomy = !self.cramped;
-        self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, roomy && !self.only_chat);
+        self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, roomy && !self.only_chat && !(self.live_needs_room() && self.live_chat.tight));
         self.ui
             .widget(cx, ids!(older_button))
-            .set_visible(cx, roomy && self.has_more);
+            .set_visible(cx, roomy && self.has_more && !self.live_needs_room());
     }
 
     pub(crate) fn submit_send(&mut self, cx: &mut Cx) {
@@ -1284,9 +1329,11 @@ impl App {
         };
         match sent {
             Ok(()) => {
+                host::live_sent(&peer);
                 self.set_reply(cx, None);
                 self.composer.clear();
-                script_eval!(cx, { ui.composer.set_text("") });
+                self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
+                self.save_drafts(cx);
                 self.clear_chat_notice();
                 self.delivery_hint = host::delivery_offline_hint().unwrap_or_default();
                 self.refresh_transcript(cx);
@@ -1351,6 +1398,7 @@ impl App {
             self.refresh_call_line(cx);
         }
         self.tick_call(cx);
+        self.save_drafts_now_and_then(cx);
         if self.ui_locked {
             return;
         }
@@ -1373,6 +1421,7 @@ impl App {
             }
         }
         self.sync_voice_bar(cx);
+        self.sync_live(cx);
         self.paint_chat_notice(cx);
         // Voice-note play progress (VOICE_MESSAGES_PLAN optional progress follow-up).
         match host::voice_play_progress() {

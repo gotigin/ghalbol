@@ -6,6 +6,7 @@
 //! The way may change at any moment; an exchange notices only that pieces are missing.
 
 use std::collections::{HashMap, HashSet};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, Weak};
 use std::time::{Duration, Instant};
 
@@ -15,6 +16,7 @@ use tokio::task::AbortHandle;
 use super::SERVER_MAX_BYTES;
 use super::exchange::{self, Stopped, Way};
 use super::list::{self, Entry, State};
+use super::live::{Live, LiveSay, LiveView};
 use super::pace::Limits;
 use super::wire::{Key, Say};
 use crate::call_direct::Offer;
@@ -38,6 +40,8 @@ const MOST_AT_ONCE: usize = 2;
 /// Small files with one person at the same time, in either direction. They are held in memory.
 const MOST_SMALL: usize = 4;
 const TICK: Duration = Duration::from_secs(1);
+/// Connected devices find a direct path within this time, or not at all.
+pub(super) const FIND_WAY: Duration = Duration::from_secs(10);
 /// Without any way for this long, an exchange ends and waits for the next one.
 const NO_WAY: Duration = Duration::from_secs(5);
 /// How often a waiting file is mentioned to the other side.
@@ -97,8 +101,13 @@ pub(super) struct Peer {
     offered: watch::Sender<Option<Offer>>,
     wake: Notify,
     running: Mutex<bool>,
+    /// A file waits or moves between us, as of the last look of [`Hub::keep`].
+    has_files: AtomicBool,
+    /// A path is looked for until then, for a small file of ours or because the other device asked.
+    look_until: Mutex<Option<Instant>>,
     /// When a part of a file last moved.
     moved_at: Mutex<Option<Instant>>,
+    live: Mutex<Live>,
 }
 
 struct Lane {
@@ -121,7 +130,10 @@ impl Peer {
             offered: watch::Sender::new(None),
             wake: Notify::new(),
             running: Mutex::new(false),
+            has_files: AtomicBool::new(false),
+            look_until: Mutex::default(),
             moved_at: Mutex::default(),
+            live: Mutex::default(),
         }
     }
 
@@ -244,16 +256,151 @@ impl Hub {
             lane.task.abort();
         }
         peer.set_direct(None);
+        locked(&peer.live).forget();
+        super::live::changed();
         for entry in list::all(&self.cfg()).unwrap_or_default().iter().filter(|e| e.is_with(&peer.wire)) {
             self.note(&entry.id, |p| p.moving = false);
             self.show(entry);
         }
     }
 
+    // --- "Live" ---
+
+    /// The person turns it on, or agrees to it.
+    pub(crate) fn start_live(self: &Arc<Self>, peer: &str) -> Result<(), String> {
+        let peer = self.peer(peer).ok_or("invalid key")?;
+        if !self.live_with(&peer) {
+            return Err("Live is only for your contacts".into());
+        }
+        if !self.may_show_address(&peer) && self.route(&peer) != Some(Route::SameNetwork) {
+            return Err("Live is not possible while your address is hidden.".into());
+        }
+        locked(&peer.live).turn_on(Instant::now());
+        // They have to hear of it before the path is looked for.
+        self.say_live(&peer, &LiveSay::On);
+        self.wake(&peer.wire);
+        Ok(())
+    }
+
+    pub(crate) fn end_live(&self, peer: &str) {
+        let Some(peer) = self.peer(peer) else {
+            return;
+        };
+        if locked(&peer.live).turn_off(Instant::now()) {
+            self.say_live(&peer, &LiveSay::Off);
+        }
+    }
+
+    pub(crate) fn live_peers(&self) -> Vec<(SessionPeer, LiveView)> {
+        let peers: Vec<_> = locked(&self.peers).values().cloned().collect();
+        peers.into_iter().map(|p| (p.wire.clone(), self.live_view_of(&p))).collect()
+    }
+
+    pub(crate) fn live_view(&self, peer: &str) -> LiveView {
+        self.peer(peer).map(|p| self.live_view_of(&p)).unwrap_or_default()
+    }
+
+    fn live_view_of(&self, peer: &Peer) -> LiveView {
+        locked(&peer.live).view(Instant::now(), self.private_way(peer))
+    }
+
+    /// Words and voice, only while both have it on, and only on a direct way: never through our
+    /// server, also not sealed.
+    pub(crate) fn send_live(&self, peer: &str, said: &LiveSay) -> bool {
+        let Some(peer) = self.peer(peer) else {
+            return false;
+        };
+        if !self.live_view_of(&peer).is_on() || !self.live_with(&peer) {
+            return false;
+        }
+        self.say_private(&peer, said)
+    }
+
+    fn live_with(&self, peer: &Peer) -> bool {
+        let contact = crate::contacts_v1::find_by_public_key(&self.app_namespace, &peer.wire);
+        matches!(contact, Ok(Some(c)) if c.is_known && !c.is_blocked)
+    }
+
+    fn private_way(&self, peer: &Peer) -> bool {
+        matches!(self.route(peer), Some(Route::Direct | Route::SameNetwork))
+    }
+
+    fn say_private(&self, peer: &Peer, said: &LiveSay) -> bool {
+        let message = Say::Live(said.pack()).pack(Key::NONE);
+        if let Some(way) = peer.direct() {
+            // A full way is a slow one: the next words hold these too.
+            return way.try_send(message).is_ok();
+        }
+        self.private_way(peer) && self.send_on_session(peer, message).is_ok()
+    }
+
+    /// Whether it is on may also travel sealed through our server, which connects the devices first.
+    fn say_live(&self, peer: &Peer, said: &LiveSay) {
+        if !self.say_private(peer, said) {
+            let _ = self.send_on_session(peer, Say::Live(said.pack()).pack(Key::NONE));
+        }
+    }
+
+    fn on_live(&self, peer: &Peer, said: &[u8]) {
+        let Some(said) = LiveSay::unpack(said) else {
+            return;
+        };
+        if said == LiveSay::On && !self.live_with(peer) {
+            return;
+        }
+        let before = self.live_view_of(peer);
+        let voice = locked(&peer.live).heard(said, Instant::now());
+        if let Some(packet) = voice {
+            // Both pressed at the same moment: one of the two lets the other speak.
+            if !self.leads(peer) {
+                crate::live_voice::stop_talking();
+            }
+            crate::live_voice::play(&packet);
+        }
+        if self.live_view_of(peer) != before {
+            super::live::changed();
+        }
+    }
+
+    /// Called every second while `peer` matters. Whether "Live" needs a way to it.
+    fn keep_live(&self, peer: &Peer) -> bool {
+        let way = self.private_way(peer);
+        let (on, ended) = {
+            let mut live = locked(&peer.live);
+            let ended = live.tick(Instant::now(), way, self.route(peer).is_some());
+            (live.is_mine(), ended)
+        };
+        if on {
+            peer.moved();
+            self.say_live(peer, &LiveSay::On);
+        }
+        if let Some(why) = ended {
+            native_log::info("live", format!("ended: {why:?}"));
+            self.say_live(peer, &LiveSay::Off);
+            super::live::changed();
+        }
+        on
+    }
+
     // --- ways ---
 
     pub(super) fn may_show_address(&self, peer: &Peer) -> bool {
         crate::address_privacy::may_show_to(Some(&self.app_namespace), &peer.wire)
+    }
+
+    /// Whether there is a reason to exchange addresses: a file, or "Live" that both people have
+    /// turned on. An invitation is none.
+    pub(super) fn wants_path(&self, peer: &Peer) -> bool {
+        let now = Instant::now();
+        peer.has_files.load(Ordering::Relaxed)
+            || locked(&peer.look_until).is_some_and(|until| now < until)
+            || locked(&peer.live).is_agreed(now)
+    }
+
+    /// Look for a direct path although no transfer is under way yet.
+    pub(super) fn look_for_path(self: &Arc<Self>, peer: &Peer) {
+        *locked(&peer.look_until) = Some(Instant::now() + FIND_WAY);
+        self.wake(&peer.wire);
     }
 
     pub(super) fn has_session(&self, peer: &Peer) -> bool {
@@ -352,15 +499,23 @@ impl Hub {
         }
         let (key, say) = Say::unpack(message)?;
         if let Say::Path(offer) = &say {
-            // Someone who looks for a path has something to send or to ask for.
+            // Someone who looks for a path has something to send or to ask for. Not answered while
+            // "Live" is only an invitation: its person has not agreed to show an address.
+            if locked(&peer.live).is_invitation(Instant::now()) && !self.wants_path(peer) {
+                return None;
+            }
             if let Ok(offer) = serde_json::from_slice::<Offer>(offer) {
                 peer.offered.send_replace(Some(offer));
-                self.wake(&peer.wire);
+                self.look_for_path(peer);
             }
             return None;
         }
         if let Say::Small { size, head } = say {
             super::small::offered(self, peer, key, size, head);
+            return None;
+        }
+        if let Say::Live(said) = &say {
+            self.on_live(peer, said);
             return None;
         }
         if let Some(lane) = locked(&peer.lanes).get(&key).map(|lane| lane.say.clone()) {
@@ -651,9 +806,10 @@ impl Hub {
                 crate::dm_transcript_store::bump_transcript_revision(&self.app_namespace, &peer.wire);
                 shown_without = without;
             }
+            peer.has_files.store(!waiting.is_empty() || !locked(&peer.lanes).is_empty(), Ordering::Relaxed);
             // A small file does not open a way, and stops when its own is gone.
             let way = self.route(&peer).is_some();
-            let busy = locked(&peer.lanes).values().any(|lane| way || !lane.small);
+            let busy = locked(&peer.lanes).values().any(|lane| way || !lane.small) | self.keep_live(&peer);
             if waiting.is_empty() && !busy {
                 // The other side may still have something, and a next file may follow.
                 if idle_since.get_or_insert_with(Instant::now).elapsed() > READY_AGAIN {
@@ -693,6 +849,7 @@ impl Hub {
             let _ = tokio::time::timeout(TICK, peer.wake.notified()).await;
         }
         path.abort();
+        peer.has_files.store(false, Ordering::Relaxed);
         peer.set_direct(None);
         peer.offered.send_replace(None);
         *locked(&peer.running) = false;
@@ -869,7 +1026,7 @@ mod tests {
         friends(&a, &b);
         connect(&a, &b).await;
         for (from, to) in [(&a, &b), (&b, &a)] {
-            from.hub.wake(&to.id.identity_wire());
+            from.hub.look_for_path(&from.hub.peer(&to.id.identity_wire()).unwrap());
         }
         let direct = |d: &Device, to: &Device| d.hub.peer(&to.id.identity_wire()).unwrap().direct().is_some();
         until("direct path", || direct(&a, &b) && direct(&b, &a)).await;
@@ -928,6 +1085,95 @@ mod tests {
         }
     }
 
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn live_is_only_between_contacts_who_both_want_it_and_reach_each_other_directly() {
+        use crate::file_transfer::live::{LiveStanding, Why};
+        let _iso = Isolate::new();
+        let (a, b) = (device("dev.files.a"), device("dev.files.b"));
+        let (a_wire, b_wire) = (a.id.identity_wire(), b.id.identity_wire());
+        let hide = |on| crate::host::set_hide_address(&a.hub.app_namespace, on).unwrap();
+        let words = |number, text: &str| LiveSay::Words { number, text: text.into() };
+        connect(&a, &b).await;
+        assert!(a.hub.start_live(&b_wire).is_err(), "not a contact");
+        friends(&a, &b);
+        hide(true);
+        assert!(a.hub.start_live(&b_wire).is_err(), "the address is hidden");
+        hide(false);
+
+        a.hub.start_live(&b_wire).unwrap();
+        until("invited", || b.hub.live_view(&a_wire).standing == LiveStanding::Invited).await;
+        assert!(!a.hub.send_live(&b_wire, &words(1, "nobody agreed yet")));
+        b.hub.start_live(&a_wire).unwrap();
+        until("on", || a.hub.live_view(&b_wire).is_on() && b.hub.live_view(&a_wire).is_on()).await;
+        assert!(a.hub.send_live(&b_wire, &words(2, "hel")));
+        until("words", || b.hub.live_view(&a_wire).words == "hel").await;
+
+        // Without a direct way nothing more is said, although the devices are still connected.
+        for (d, other) in [(&a, &b_wire), (&b, &a_wire)] {
+            d.hub.peer(other).unwrap().set_direct(None);
+        }
+        hide(true);
+        until("no way", || a.hub.route(&a.hub.peer(&b_wire).unwrap()) == Some(Route::Server)).await;
+        assert!(!a.hub.send_live(&b_wire, &words(3, "through the server")));
+        assert_eq!(b.hub.live_view(&a_wire).words, "hel");
+
+        a.hub.end_live(&b_wire);
+        assert_eq!(a.hub.live_view(&b_wire), LiveView::default());
+        until("ended there", || matches!(b.hub.live_view(&a_wire).standing, LiveStanding::Ended(Why::OtherSide))).await;
+        assert_eq!(b.hub.live_view(&a_wire).words, "");
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_invitation_to_live_gives_no_address_to_either_side() {
+        use crate::file_transfer::live::{LiveStanding, Why};
+        let _iso = Isolate::new();
+        let (a, b) = (device("dev.files.a"), device("dev.files.b"));
+        let (a_wire, b_wire) = (a.id.identity_wire(), b.id.identity_wire());
+        connect(&a, &b).await;
+        friends(&a, &b);
+        let (to_b, to_a) = (a.hub.peer(&b_wire).unwrap(), b.hub.peer(&a_wire).unwrap());
+        for d in [&a, &b] {
+            crate::host::set_hide_address(&d.hub.app_namespace, false).unwrap();
+        }
+        let nothing_given = |what: &'static str| {
+            let (to_a, to_b) = (Arc::clone(&to_a), Arc::clone(&to_b));
+            async move {
+                let started = Instant::now();
+                while started.elapsed() < Duration::from_secs(4) {
+                    assert!(to_a.offered().is_none() && to_b.offered().is_none(), "{what}");
+                    tokio::time::sleep(Duration::from_millis(20)).await;
+                }
+            }
+        };
+        let invited = || b.hub.live_view(&a_wire).standing == LiveStanding::Invited;
+
+        a.hub.start_live(&b_wire).unwrap();
+        until("invited", invited).await;
+        nothing_given("ignored").await;
+        assert!(invited());
+        // Nor to a device that asks for it with an offer of its own.
+        let own = crate::call_direct::Prepared::new(1, crate::call_direct::Way::Direct).await.unwrap();
+        let asks = Say::Path(serde_json::to_vec(&own.offer).unwrap()).pack(Key::NONE);
+        assert!(b.hub.sort(&to_a, &asks).is_none());
+        nothing_given("asked for").await;
+
+        b.hub.end_live(&a_wire);
+        until("declined", || a.hub.live_view(&b_wire).standing == LiveStanding::Ended(Why::Declined)).await;
+        nothing_given("declined").await;
+
+        a.hub.start_live(&b_wire).unwrap();
+        until("invited again", invited).await;
+        locked(&to_b.live).asked_earlier(Duration::from_secs(61));
+        until("ran out", || a.hub.live_view(&b_wire).standing == LiveStanding::Ended(Why::NoAnswer)).await;
+        nothing_given("ran out").await;
+
+        a.hub.start_live(&b_wire).unwrap();
+        until("invited once more", invited).await;
+        b.hub.start_live(&a_wire).unwrap();
+        until("on", || a.hub.live_view(&b_wire).is_on() && b.hub.live_view(&a_wire).is_on()).await;
+        assert!(to_a.offered().is_some() && to_b.offered().is_some());
+    }
+
     /// On a session, and on a direct path, that are older than the block.
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
     async fn a_file_stops_when_its_sender_is_blocked_and_goes_on_after_that() {
@@ -946,8 +1192,7 @@ mod tests {
                 if blocked { b.hub.cut_off(&a_wire) } else { b.hub.wake(&a_wire) }
             };
             if direct {
-                a.hub.wake(&b_wire);
-                b.hub.wake(&a_wire);
+                a.hub.look_for_path(&a.hub.peer(&b_wire).unwrap());
                 until("direct path", || b.hub.peer(&a_wire).unwrap().direct().is_some()).await;
             }
             let to = offer(&iso, &a, &b, "m4");

@@ -125,7 +125,6 @@ pause	暂停
 resume	继续
 cancel	取消
 playing	正在播放
-voice_note_secs	语音消息  {secs} 秒
 voice_note_progress	语音消息  {elapsed} / {total}
 release_to_send	{time} · 松开发送
 unmute	取消静音
@@ -467,3 +466,15 @@ your_turn_empty_body	对方最后发言的聊天会显示在这里。
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} 还没有收到这条消息。如果为所有人删除，它会消失，不留痕迹。
 delete_arrived	{name} 已经收到这条消息。如果为所有人删除，你们双方都会看到有一条消息已删除。
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	开始 Live
+live_asked	正在等待 {name} 也开始 Live…
+live_invited	{name} 想开始 Live。双方都会看到正在输入的文字。
+live_on	Live：{name} 能看到您正在输入的内容。
+live_ended	{name} 结束了 Live。
+live_no_way	Live 需要直接连接，目前没有。
+live_talk	按住说话
+live_speaks	{name} 正在说话
+live_declined	{name} 现在无法进入 Live。
+msg_live_hidden	隐藏地址时无法使用 Live。

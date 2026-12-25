@@ -50,6 +50,8 @@ pub(crate) enum Say {
     /// Sender: a small file whose message is in the mailbox too. `head` is that message, sealed as
     /// for the mailbox, without the `size` bytes of the file.
     Small { size: u64, head: Vec<u8> },
+    /// Not about files: [`super::live`] uses the same ways.
+    Live(Vec<u8>),
 }
 
 impl Say {
@@ -64,6 +66,7 @@ impl Say {
             Say::Ready => (7, None, &[]),
             Say::Path(offer) => (8, None, offer),
             Say::Small { size, head } => (9, Some(*size), head),
+            Say::Live(said) => (10, None, said),
         };
         let mut out = Vec::with_capacity(PIECE_HEAD + bytes.len());
         out.extend([MARK, kind]);
@@ -93,6 +96,7 @@ impl Say {
             7 => Say::Ready,
             8 => Say::Path(body.to_vec()),
             9 => Say::Small { size: number()?, head: body[8..].to_vec() },
+            10 => Say::Live(body.to_vec()),
             _ => return None,
         };
         Some((key, say))
@@ -116,6 +120,7 @@ mod tests {
             Say::Ready,
             Say::Path(b"{}".to_vec()),
             Say::Small { size: 5, head: b"{}".to_vec() },
+            Say::Live(b"x".to_vec()),
         ] {
             assert_eq!(Say::unpack(&say.pack(key)), Some((key, say)));
         }

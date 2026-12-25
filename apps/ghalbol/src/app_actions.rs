@@ -22,6 +22,7 @@ impl MatchEvent for App {
         self.on_help_actions(cx, actions);
         self.on_old_messages_actions(cx, actions);
         self.on_only_chat_actions(cx, actions);
+        self.on_live_actions(cx, actions);
         self.on_copies_actions(cx, actions);
         self.on_contact_actions(cx, actions);
         self.on_chat_list_actions(cx, actions);
@@ -31,6 +32,7 @@ impl MatchEvent for App {
         }
         if let Some(text) = self.ui.text_input(cx, ids!(composer)).changed(actions) {
             self.composer = text;
+            self.sync_live(cx);
         }
         let unlock = self.ui.button(cx, ids!(unlock_button)).clicked(actions)
             || self

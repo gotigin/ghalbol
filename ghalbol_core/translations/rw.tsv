@@ -125,7 +125,6 @@ pause	Hagarika by’agateganyo
 resume	Komeza
 cancel	Kureka
 playing	Birimo gukina
-voice_note_secs	Ubutumwa bw'ijwi  {secs}s
 voice_note_progress	Ubutumwa bw'ijwi  {elapsed} / {total}
 release_to_send	{time} · rekura wohereze
 unmute	Kuraho guceceka
@@ -467,3 +466,15 @@ your_turn_empty_body	Ibiganiro bigaragara hano iyo undi muntu ari we wanditse ny
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} ntarabona ubu butumwa. Nubusiba kuri bose, burabura nta kimenyetso busize.
 delete_arrived	{name} yamaze kubona ubu butumwa. Nubusiba kuri bose, mwembi murabona ko hari ubutumwa bwasibwe.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Tangira Live
+live_asked	Dutegereje ko {name} na we atangira Live…
+live_invited	{name} arashaka gutangira Live. Mwembi muzajya mubona amagambo uko yandikwa.
+live_on	Live: {name} abona ibyo wandika.
+live_ended	{name} yarangije Live.
+live_no_way	Live ikeneye ihuza ritaziguye, kandi ubu ntarihari.
+live_talk	Kanda ufate kugira ngo uvuge
+live_speaks	{name} aravuga
+live_declined	{name} ntashobora kujya kuri Live ubu.
+msg_live_hidden	Live ntishoboka igihe aderesi yawe ihishe.
