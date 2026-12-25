@@ -121,7 +121,7 @@ fn seal_json(key: &StoreKey, label: &str, value: &Value) -> Result<Vec<u8>, Stri
 
 /// Contacts and settings. The last message of each chat is left out unless messages are wanted.
 fn account_json(cfg: &StorageConfig, messages: bool) -> Result<Value, String> {
-    let contacts: Vec<Value> = contacts_v1::list_contacts(&cfg.app_namespace)
+    let contacts: Vec<Value> = contacts_v1::stored_contacts(&cfg.app_namespace)
         .map_err(|e| e.to_string())?
         .into_iter()
         .map(|mut c| {

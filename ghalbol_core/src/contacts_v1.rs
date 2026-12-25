@@ -571,7 +571,7 @@ pub fn list_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, ContactsE
 }
 
 /// Every entry in the store, removed contacts too.
-fn stored_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, ContactsError> {
+pub(crate) fn stored_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, ContactsError> {
     let (_guard, path) = ContactsIoGuard::for_namespace(app_namespace)?;
     let mut all = read_all(&path)?;
     let mut dirty = false;

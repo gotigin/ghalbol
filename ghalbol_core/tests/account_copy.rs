@@ -181,6 +181,17 @@ fn an_account_comes_back_on_a_new_device() {
     assert!(friend().is_blocked);
     assert!(host::add_contact(NS, FRIEND, None).is_err());
 
+    // Somebody who was removed stays away, and "Hide my address" for them is not forgotten.
+    new_device(&home);
+    host::open_copy(NS, CopySource::File(small_file.clone()), PASSWORD).unwrap();
+    host::remove_contact(NS, FRIEND).unwrap();
+    let removed_file = host::account_file(NS).unwrap();
+    new_device(&home);
+    host::open_copy(NS, CopySource::File(removed_file), PASSWORD).unwrap();
+    assert!(host::list_roster(NS).unwrap().is_empty());
+    host::add_contact(NS, FRIEND, None).unwrap();
+    assert!(friend().hide_address);
+
     // Deleting the account takes the copy out of the Google backup.
     let data = new_device(&home);
     host::unlock_with_options(NS, PASSWORD, None, None).unwrap();
