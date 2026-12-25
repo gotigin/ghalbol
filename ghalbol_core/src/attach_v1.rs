@@ -255,6 +255,11 @@ impl AttachmentInner {
         }
     }
 
+    /// The same message for someone who has the file already.
+    pub(crate) fn without_content(&self) -> Self {
+        Self::offer(&self.file_name, &self.mime_type, self.size_plaintext, &self.sha256_plaintext)
+    }
+
     pub(crate) fn with_small_copy(mut self, jpeg: Option<&[u8]>) -> Self {
         self.small_b64 = jpeg.map(|j| B64.encode(j)).unwrap_or_default();
         self

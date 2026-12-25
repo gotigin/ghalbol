@@ -762,6 +762,9 @@ script_mod! {
                                                                     spacing: 4
                                                                     align: Align{x: 1.0 y: 0.5}
                                                                     Label{
+                                                                        width: Fit{max: FitBound.Abs(240.)}
+                                                                        flow: Right{wrap: true}
+                                                                        max_lines: 4
                                                                         text: line.caption
                                                                         draw_text.color: #7A8B9C
                                                                         draw_text.text_style.font_size: 11
@@ -862,11 +865,13 @@ script_mod! {
                                                                     height: Fit
                                                                     flow: Down
                                                                     spacing: 6
-                                                                    padding: Inset{left: 12. right: 12. top: 10. bottom: 8.}
+                                                                    // The widest a label can be leaves out padding on the right, but not its own margin.
+                                                                    padding: Inset{left: 12. right: 0. top: 10. bottom: 8.}
                                                                     draw_bg.border_radius: 12.0
                                                                     draw_bg.border_size: 0.0
                                                                     draw_bg.color: #FFFFFF
                                                                     Label{
+                                                                        margin: Inset{left: 0. right: 12. top: 0. bottom: 0.}
                                                                         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                         text: line.body
                                                                         draw_text.color: #0B1220
@@ -875,6 +880,7 @@ script_mod! {
                                                                         text_overflow: Ellipsis
                                                                     }
                                                                     Label{
+                                                                        margin: Inset{left: 0. right: 12. top: 0. bottom: 0.}
                                                                         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                         flow: Right{wrap: true}
                                                                         text: line.detail
@@ -883,6 +889,7 @@ script_mod! {
                                                                         max_lines: 4
                                                                     }
                                                                     View{
+                                                                        margin: Inset{left: 0. right: 12. top: 0. bottom: 0.}
                                                                         width: Fit
                                                                         height: Fit
                                                                         flow: Right
@@ -919,11 +926,13 @@ script_mod! {
                                                                     height: Fit
                                                                     flow: Down
                                                                     spacing: 6
-                                                                    padding: Inset{left: 12. right: 12. top: 10. bottom: 8.}
+                                                                    // The widest a label can be leaves out padding on the right, but not its own margin.
+                                                                    padding: Inset{left: 12. right: 0. top: 10. bottom: 8.}
                                                                     draw_bg.border_radius: 12.0
                                                                     draw_bg.border_size: 0.0
                                                                     draw_bg.color: #FFFFFF
                                                                     Label{
+                                                                        margin: Inset{left: 0. right: 12. top: 0. bottom: 0.}
                                                                         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                         text: line.body
                                                                         draw_text.color: #0B1220
@@ -932,6 +941,7 @@ script_mod! {
                                                                         text_overflow: Ellipsis
                                                                     }
                                                                     Label{
+                                                                        margin: Inset{left: 0. right: 12. top: 0. bottom: 0.}
                                                                         width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                         flow: Right{wrap: true}
                                                                         text: line.detail
@@ -940,6 +950,7 @@ script_mod! {
                                                                         max_lines: 4
                                                                     }
                                                                     View{
+                                                                        margin: Inset{left: 0. right: 12. top: 0. bottom: 0.}
                                                                         width: Fit
                                                                         height: Fit
                                                                         flow: Right
