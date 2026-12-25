@@ -454,3 +454,12 @@ call_not_heard	Maro kát-sang adom-nun thyo ma-khan. Mic byi-shang tap zuk.
 # ——— Show only this chat ———
 only_chat	Aré chat zóng tón
 only_chat_line	Aré chat zóng open nyí. Gun-ná ho sá password gát.
+
+# ——— Your turn ———
+filter_all	Gumdung
+filter_unread	Ma-rókne
+your_turn	Hó-sá pálá
+no_reply_needed	Jawab ma-gátne
+unread_empty	Ma-rókne message mányó
+your_turn_empty	Tole hó-kón ngók ma-nyinne
+your_turn_empty_body	Chat-rem aba kyoksho kaku maró-nun ótá-ká pí-ba.

@@ -432,3 +432,12 @@ call_not_heard	Teine inimene ei kuule sind. Puuduta, et lubada mikrofon.
 # ——— Show only this chat ———
 only_chat	Näita ainult seda vestlust
 only_chat_line	Avatud on ainult see vestlus. Kõik muu nõuab sinu parooli.
+
+# ——— Your turn ———
+filter_all	Kõik
+filter_unread	Lugemata
+your_turn	Sinu kord
+no_reply_needed	Vastust pole vaja
+unread_empty	Lugemata sõnumeid pole
+your_turn_empty	Keegi ei oota sind
+your_turn_empty_body	Vestlused ilmuvad siia, kui viimasena kirjutas teine inimene.

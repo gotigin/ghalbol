@@ -423,6 +423,16 @@ script_mod! {
                                         empty_text: "Search contacts…"
                                         width: Fill
                                     }
+                                    // Which chats the list shows (`app_chat_list.rs`).
+                                    roster_filters := HScroll{
+                                        width: Fill
+                                        height: 44
+                                        padding: 0
+                                        spacing: 8
+                                        filter_all := BarChip{ text: "" }
+                                        filter_unread := BarChip{ text: "" }
+                                        filter_turn := BarChip{ text: "" }
+                                    }
                                 }
                                 // Stable ids — Splash on_render empty branch kept the first
                                 // title when the list stayed empty and only the copy changed
@@ -471,7 +481,36 @@ script_mod! {
                                         // Rows only — empty copy lives in roster_empty_block.
                                         // Without any child the list would keep the rows drawn before.
                                         if state.roster.len() == 0 { View{ width: Fill height: 0 } }
-                                        for i, row in state.roster {
+                                        // One child for each row: `on_item_tap` counts them.
+                                        if state.your_turn == "1" { for i, row in state.roster {
+                                            View{
+                                                width: Fill
+                                                height: Fit
+                                                flow: Down
+                                                spacing: 0
+                                                padding: 0
+                                                RosterRow{
+                                                    avatar.initial.text: row.initial
+                                                    body.title.text: row.title
+                                                    body.status.text: row.status
+                                                    body.status.visible: row.status != ""
+                                                    body.preview.text: row.preview
+                                                    side.chip.visible: row.unknown == "1"
+                                                    side.chip.label.text: state.t_unknown
+                                                    side.badge.visible: row.unread != "0"
+                                                    side.badge.count.text: row.unread
+                                                }
+                                                BarChip{
+                                                    text: state.t_no_reply
+                                                    margin: Inset{left: 68. bottom: 8.}
+                                                    on_click: ||{
+                                                        mod.state.answered = row.pk
+                                                        mod.state.answered_gen = mod.state.answered_gen + 1
+                                                    }
+                                                }
+                                            }
+                                        } }
+                                        else for i, row in state.roster {
                                             // Open room = green wash, unread = blue wash with a
                                             // count badge (Flutter roster chrome).
                                             if row.pk == state.selected_pk

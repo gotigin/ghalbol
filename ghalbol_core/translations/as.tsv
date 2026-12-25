@@ -432,3 +432,12 @@ call_not_heard	আনজন ব্যক্তিয়ে আপোনাক �
 # ——— Show only this chat ———
 only_chat	কেৱল এই চেটটো দেখুৱাওক
 only_chat_line	কেৱল এই চেটটো খোলা আছে। বাকী সকলোৰে বাবে আপোনাৰ পাছৱৰ্ড লাগিব।
+
+# ——— Your turn ———
+filter_all	সকলো
+filter_unread	নপঢ়া
+your_turn	আপোনাৰ পাল
+no_reply_needed	উত্তৰৰ প্ৰয়োজন নাই
+unread_empty	কোনো নপঢ়া বাৰ্তা নাই
+your_turn_empty	আপোনাৰ বাবে কোনেও অপেক্ষা কৰা নাই
+your_turn_empty_body	আনজনে শেষত লিখিলে চেটবোৰ ইয়াত দেখা যায়।

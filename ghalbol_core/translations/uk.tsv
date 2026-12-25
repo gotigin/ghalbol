@@ -432,3 +432,12 @@ call_not_heard	Співрозмовник вас не чує. Натисніть
 # ——— Show only this chat ———
 only_chat	Показати лише цей чат
 only_chat_line	Відкрито лише цей чат. Для всього іншого потрібен ваш пароль.
+
+# ——— Your turn ———
+filter_all	Усі
+filter_unread	Непрочитані
+your_turn	Ваша черга
+no_reply_needed	Відповідь не потрібна
+unread_empty	Немає непрочитаних повідомлень
+your_turn_empty	На вас ніхто не чекає
+your_turn_empty_body	Чати з’являються тут, коли останнім писав співрозмовник.

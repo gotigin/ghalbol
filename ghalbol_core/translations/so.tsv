@@ -454,3 +454,12 @@ call_not_heard	Qofka kale kuma maqli karo. Taabo si aad u oggolaato makarafoonka
 # ——— Show only this chat ———
 only_chat	Muuji sheekadan oo keliya
 only_chat_line	Sheekadan oo keliya ayaa furan. Wax kasta oo kale waxay u baahan yihiin eraygaaga sirta ah.
+
+# ——— Your turn ———
+filter_all	Dhammaan
+filter_unread	Aan la akhrin
+your_turn	Waa markaaga
+no_reply_needed	Jawaab looma baahna
+unread_empty	Ma jirto fariin aan la akhrin
+your_turn_empty	Cidna kuma sugayso
+your_turn_empty_body	Sheekooyinku halkan ayay ka soo muuqdaan marka qofka kale uu ugu dambeeyay qoraalka.

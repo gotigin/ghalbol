@@ -432,3 +432,12 @@ call_not_heard	ٻيو ماڻهو توهان کي ٻڌي نٿو سگهي. مائ�
 # ——— Show only this chat ———
 only_chat	رڳو هيءَ چيٽ ڏيکاريو
 only_chat_line	رڳو هيءَ چيٽ کليل آهي. باقي سڀني لاءِ توهان جو پاسورڊ گهرجي.
+
+# ——— Your turn ———
+filter_all	سڀ
+filter_unread	اڻ پڙهيل
+your_turn	توهان جو وارو
+no_reply_needed	جواب جي ضرورت ناهي
+unread_empty	ڪو اڻ پڙهيل پيغام ناهي
+your_turn_empty	ڪو به توهان جو انتظار نٿو ڪري
+your_turn_empty_body	جڏهن ٻئي شخص آخر ۾ لکيو هجي ته چيٽون هتي نظر اينديون آهن.

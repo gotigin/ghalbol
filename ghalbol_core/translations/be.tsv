@@ -432,3 +432,12 @@ call_not_heard	Суразмоўца вас не чуе. Націсніце, ка
 # ——— Show only this chat ———
 only_chat	Паказаць толькі гэты чат
 only_chat_line	Адкрыты толькі гэты чат. Для ўсяго астатняга патрэбны ваш пароль.
+
+# ——— Your turn ———
+filter_all	Усе
+filter_unread	Непрачытаныя
+your_turn	Ваша чарга
+no_reply_needed	Адказ не патрэбны
+unread_empty	Няма непрачытаных паведамленняў
+your_turn_empty	Вас ніхто не чакае
+your_turn_empty_body	Чаты з’яўляюцца тут, калі апошнім пісаў суразмоўца.

@@ -432,3 +432,12 @@ call_not_heard	अन्यः जनः भवन्तं श्रोतु�
 # ——— Show only this chat ———
 only_chat	केवलम् एतं संवादं दर्शयतु
 only_chat_line	केवलम् एषः संवादः उद्घाटितः। अन्यस्य सर्वस्य कृते भवतः गुप्तशब्दः आवश्यकः।
+
+# ——— Your turn ———
+filter_all	सर्वे
+filter_unread	अपठिताः
+your_turn	भवतः पर्यायः
+no_reply_needed	उत्तरं नावश्यकम्
+unread_empty	अपठितः सन्देशः नास्ति
+your_turn_empty	कोऽपि भवन्तं न प्रतीक्षते
+your_turn_empty_body	यदा अन्यः जनः अन्ते लिखितवान्, तदा संवादाः अत्र दृश्यन्ते।

@@ -432,3 +432,12 @@ call_not_heard	മറ്റേയാൾക്ക് നിങ്ങളെ കേ
 # ——— Show only this chat ———
 only_chat	ഈ ചാറ്റ് മാത്രം കാണിക്കുക
 only_chat_line	ഈ ചാറ്റ് മാത്രമാണ് തുറന്നിരിക്കുന്നത്. മറ്റെല്ലാത്തിനും നിങ്ങളുടെ പാസ്‌വേഡ് വേണം.
+
+# ——— Your turn ———
+filter_all	എല്ലാം
+filter_unread	വായിക്കാത്തവ
+your_turn	നിങ്ങളുടെ ഊഴം
+no_reply_needed	മറുപടി വേണ്ട
+unread_empty	വായിക്കാത്ത സന്ദേശങ്ങളില്ല
+your_turn_empty	ആരും നിങ്ങളെ കാത്തിരിക്കുന്നില്ല
+your_turn_empty_body	മറ്റേയാൾ അവസാനം എഴുതിയ ചാറ്റുകൾ ഇവിടെ കാണാം.

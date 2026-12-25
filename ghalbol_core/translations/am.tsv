@@ -454,3 +454,12 @@ call_not_heard	ሌላው ሰው አይሰማዎትም። ማይክሮፎኑን �
 # ——— Show only this chat ———
 only_chat	ይህን ውይይት ብቻ አሳይ
 only_chat_line	ይህ ውይይት ብቻ ክፍት ነው። ሌላው ሁሉ የይለፍ ቃልዎን ይፈልጋል።
+
+# ——— Your turn ———
+filter_all	ሁሉም
+filter_unread	ያልተነበቡ
+your_turn	የእርስዎ ተራ
+no_reply_needed	መልስ አያስፈልግም
+unread_empty	ያልተነበበ መልዕክት የለም
+your_turn_empty	ማንም እየጠበቀዎት አይደለም
+your_turn_empty_body	ሌላው ሰው መጨረሻ ላይ ሲጽፍ ውይይቶች እዚህ ይታያሉ።

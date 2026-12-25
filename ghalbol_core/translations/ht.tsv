@@ -454,3 +454,12 @@ call_not_heard	Lòt moun nan pa ka tande ou. Tape pou pèmèt mikwo a.
 # ——— Show only this chat ———
 only_chat	Montre chat sa a sèlman
 only_chat_line	Se chat sa a sèlman ki louvri. Tout rès la mande modpas ou.
+
+# ——— Your turn ———
+filter_all	Tout
+filter_unread	Pa li
+your_turn	Se tou pa ou
+no_reply_needed	Pa bezwen reponn
+unread_empty	Pa gen mesaj ki pa li
+your_turn_empty	Pèsonn pap tann ou
+your_turn_empty_body	Chat yo parèt isit la lè se lòt moun nan ki ekri an dènye.

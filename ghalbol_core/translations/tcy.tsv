@@ -432,3 +432,12 @@ call_not_heard	ಬೊಕೊರಿ ಜನಕ್ಕ್ ಈರೆನ ಪಾತೆ�
 # ——— Show only this chat ———
 only_chat	ಈ ಚಾಟ್ ಮಾತ್ರ ತೋಜಾಲೆ
 only_chat_line	ಈ ಚಾಟ್ ಮಾತ್ರ ತೆರೆದ್ಂಡ್. ಒರಿದಿನ ಮಾತೆಕ್ಲಾ ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್ ಬೋಡು.
+
+# ——— Your turn ———
+filter_all	ಮಾತ
+filter_unread	ಓದಂದಿನ
+your_turn	ಇರೆನ ಸರದಿ
+no_reply_needed	ಉತ್ತರ ಬೊಡ್ಚಿ
+unread_empty	ಓದಂದಿನ ಸಂದೇಶೊಲು ಇಜ್ಜಿ
+your_turn_empty	ಏರ್‌ಲಾ ಇರೆಗಾದ್ ಕಾತೊಂದು ಇಜ್ಜೆರ್
+your_turn_empty_body	ಬೇತೆ ಜನ ಅಕೇರಿಗ್ ಬರೆಯಿನ ಚಾಟ್‌ಲು ಮುಲ್ಪ ತೋಜುಂಡು.

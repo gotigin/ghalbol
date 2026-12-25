@@ -18,6 +18,8 @@ pub struct RosterEntry {
     pub availability: String,
     /// "Hide my address" for this contact.
     pub hide_address: bool,
+    /// They wrote last and wait for an answer.
+    pub your_turn: bool,
 }
 
 /// What someone reads who opens, scans or pastes the invitation they made themselves.
@@ -72,6 +74,7 @@ pub fn add_contact(
         is_blocked: false,
         chat_room_exit_at_ms: None,
         hide_address: false,
+        your_turn: false,
     };
     let saved = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
     if saved.last_message_at_ms.is_none() {
@@ -79,6 +82,11 @@ pub fn add_contact(
     }
     let _ = p2p_runtime::p2p_register_dm_peer(&saved.public_key_hex);
     Ok(())
+}
+
+/// The last message of this contact needs no answer.
+pub fn no_reply_needed(app_namespace: &str, public_key_hex: &str) -> Result<(), String> {
+    contacts_v1::set_your_turn(app_namespace, public_key_hex, false).map_err(|e| e.to_string())
 }
 
 /// Rename (or clear) a contact's display alias. Empty alias clears the name.
@@ -104,6 +112,7 @@ pub fn rename_contact(
         is_blocked: false,
         chat_room_exit_at_ms: None,
         hide_address: false,
+        your_turn: false,
     };
     let _ = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
     Ok(())
@@ -143,6 +152,7 @@ pub fn remove_contact(app_namespace: &str, public_key_hex: &str) -> Result<(), S
         is_blocked: false,
         chat_room_exit_at_ms: None,
         hide_address: false,
+        your_turn: false,
     };
     contacts_v1::remove_contact(app_namespace, &contact).map_err(|e| e.to_string())
 }
@@ -275,6 +285,7 @@ fn roster_entry(c: SavedContact) -> RosterEntry {
         is_blocked: c.is_blocked,
         availability: c.availability_status.unwrap_or_default(),
         hide_address: c.hide_address,
+        your_turn: c.your_turn,
     }
 }
 

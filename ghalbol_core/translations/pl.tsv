@@ -454,3 +454,12 @@ call_not_heard	Druga osoba Cię nie słyszy. Dotknij, aby zezwolić na mikrofon.
 # ——— Show only this chat ———
 only_chat	Pokaż tylko ten czat
 only_chat_line	Otwarty jest tylko ten czat. Wszystko inne wymaga hasła.
+
+# ——— Your turn ———
+filter_all	Wszystkie
+filter_unread	Nieprzeczytane
+your_turn	Twoja kolej
+no_reply_needed	Nie trzeba odpowiadać
+unread_empty	Brak nieprzeczytanych wiadomości
+your_turn_empty	Nikt na Ciebie nie czeka
+your_turn_empty_body	Czaty pojawiają się tutaj, gdy druga osoba napisała ostatnia.

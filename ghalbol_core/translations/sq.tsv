@@ -454,3 +454,12 @@ call_not_heard	Personi tjetër nuk ju dëgjon. Prekni për të lejuar mikrofonin
 # ——— Show only this chat ———
 only_chat	Shfaq vetëm këtë bisedë
 only_chat_line	Vetëm kjo bisedë është e hapur. Për gjithçka tjetër duhet fjalëkalimi yt.
+
+# ——— Your turn ———
+filter_all	Të gjitha
+filter_unread	Të palexuara
+your_turn	Radha juaj
+no_reply_needed	Nuk duhet përgjigje
+unread_empty	Nuk ka mesazhe të palexuara
+your_turn_empty	Askush nuk ju pret
+your_turn_empty_body	Bisedat shfaqen këtu kur personi tjetër ka shkruar i fundit.

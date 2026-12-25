@@ -454,3 +454,12 @@ call_not_heard	Qarşı tərəf sizi eşitmir. Mikrofona icazə vermək üçün t
 # ——— Show only this chat ———
 only_chat	Yalnız bu söhbəti göstər
 only_chat_line	Yalnız bu söhbət açıqdır. Qalan hər şey üçün parolunuz lazımdır.
+
+# ——— Your turn ———
+filter_all	Hamısı
+filter_unread	Oxunmamış
+your_turn	Növbə sizdə
+no_reply_needed	Cavab lazım deyil
+unread_empty	Oxunmamış mesaj yoxdur
+your_turn_empty	Sizi gözləyən yoxdur
+your_turn_empty_body	Sonuncu yazan qarşı tərəf olduqda söhbətlər burada görünür.

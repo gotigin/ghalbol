@@ -454,3 +454,12 @@ call_not_heard	Suhbatdosh sizni eshitmayapti. Mikrofonga ruxsat berish uchun bos
 # ——— Show only this chat ———
 only_chat	Faqat shu chatni koʻrsatish
 only_chat_line	Faqat shu chat ochiq. Qolgan hammasi uchun parolingiz kerak.
+
+# ——— Your turn ———
+filter_all	Hammasi
+filter_unread	Oʻqilmagan
+your_turn	Navbat sizda
+no_reply_needed	Javob shart emas
+unread_empty	Oʻqilmagan xabar yoʻq
+your_turn_empty	Sizni hech kim kutmayapti
+your_turn_empty_body	Oxirgi boʻlib suhbatdosh yozganda chatlar shu yerda koʻrinadi.

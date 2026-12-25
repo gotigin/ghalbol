@@ -432,3 +432,12 @@ call_not_heard	સામેની વ્યક્તિ તમને સાં�
 # ——— Show only this chat ———
 only_chat	ફક્ત આ ચેટ બતાવો
 only_chat_line	ફક્ત આ ચેટ ખુલ્લી છે. બાકી બધા માટે તમારો પાસવર્ડ જોઈએ.
+
+# ——— Your turn ———
+filter_all	બધી
+filter_unread	ન વાંચેલી
+your_turn	તમારો વારો
+no_reply_needed	જવાબની જરૂર નથી
+unread_empty	કોઈ ન વાંચેલો સંદેશ નથી
+your_turn_empty	કોઈ તમારી રાહ જોતું નથી
+your_turn_empty_body	સામેની વ્યક્તિએ છેલ્લે લખ્યું હોય ત્યારે ચેટ અહીં દેખાય છે.

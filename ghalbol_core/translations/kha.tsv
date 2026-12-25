@@ -454,3 +454,12 @@ call_not_heard	U/ka briew kawei pat ym lah ban iohsngew ia phi. Nion ban shah ia
 # ——— Show only this chat ———
 only_chat	Pyni tang ia kane ka jingiakren
 only_chat_line	Tang kane ka jingiakren kaba plie. Kiwei pat baroh ki donkam ia ka ktien rieh jong phi.
+
+# ——— Your turn ———
+filter_all	Baroh
+filter_unread	Ym pat pule
+your_turn	Ka kyllain jong phi
+no_reply_needed	Ym donkam jubab
+unread_empty	Ym don jingthoh ba ym pat pule
+your_turn_empty	Ym don uno uno uba ap ia phi
+your_turn_empty_body	Ki jingiakren ki paw hangne haba uta uwei pat u la thoh khatduh.

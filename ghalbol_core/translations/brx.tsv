@@ -454,3 +454,12 @@ call_not_heard	गुबुन सुबुंआ नोंथांखौ ख�
 # ——— Show only this chat ———
 only_chat	बे चेटफोरखौल' दिन्थि
 only_chat_line	बे चेटफोरल' खेवनाय दं। गासै गुबुननो नोंथांनि पासवार्ड नांगौ।
+
+# ——— Your turn ———
+filter_all	गासै
+filter_unread	फराय
+your_turn	नोंथांनि फाला
+no_reply_needed	फिननायनि गोनांथि गैया
+unread_empty	फराय खौरां गैया
+your_turn_empty	नोंथांखौ सोरबो नेनाय नङा
+your_turn_empty_body	गुबुन सुबुङा जोबनायाव लिरनाय समाव चेटफोर बेयाव नुजायो।

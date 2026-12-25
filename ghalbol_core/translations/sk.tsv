@@ -454,3 +454,12 @@ call_not_heard	Druhá osoba vás nepočuje. Klepnutím povolíte mikrofón.
 # ——— Show only this chat ———
 only_chat	Zobraziť len tento chat
 only_chat_line	Otvorený je len tento chat. Všetko ostatné vyžaduje vaše heslo.
+
+# ——— Your turn ———
+filter_all	Všetky
+filter_unread	Neprečítané
+your_turn	Ste na rade
+no_reply_needed	Odpoveď nie je potrebná
+unread_empty	Žiadne neprečítané správy
+your_turn_empty	Nikto na vás nečaká
+your_turn_empty_body	Chaty sa tu objavia, keď druhá osoba napísala ako posledná.

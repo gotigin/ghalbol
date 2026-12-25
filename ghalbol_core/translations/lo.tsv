@@ -454,3 +454,12 @@ call_not_heard	ອີກ​ຝ່າຍ​ບໍ່​ໄດ້​ຍິນ​�
 # ——— Show only this chat ———
 only_chat	ສະແດງ​ແຊັດ​ນີ້​ເທົ່ານັ້ນ
 only_chat_line	ເປີດ​ຢູ່​ພຽງ​ແຊັດ​ນີ້ ສ່ວນ​ອື່ນ​ທັງໝົດ​ຕ້ອງ​ໃຊ້​ລະຫັດຜ່ານ​ຂອງ​ທ່ານ
+
+# ——— Your turn ———
+filter_all	ທັງໝົດ
+filter_unread	ຍັງ​ບໍ່​ໄດ້​ອ່ານ
+your_turn	ຮອດ​ຜຽນ​ທ່ານ
+no_reply_needed	ບໍ່​ຕ້ອງ​ຕອບ
+unread_empty	ບໍ່​ມີ​ຂໍ້ຄວາມ​ທີ່​ຍັງ​ບໍ່​ໄດ້​ອ່ານ
+your_turn_empty	ບໍ່​ມີ​ໃຜ​ລໍຖ້າ​ທ່ານ
+your_turn_empty_body	ແຊັດ​ຈະ​ສະແດງ​ຢູ່​ນີ້​ເມື່ອ​ອີກ​ຝ່າຍ​ຂຽນ​ຫຼ້າສຸດ.

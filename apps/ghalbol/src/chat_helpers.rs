@@ -559,7 +559,21 @@ pub(crate) fn apply_algo_chip_style(cx: &mut Cx, button: &mut WidgetRef, on: boo
 #[cfg(test)]
 pub(crate) mod bubble_tests {
     use super::{bubble_of, can_fetch, earlier_of};
-    use ghalbol_core::host::ChatLine;
+    use ghalbol_core::host::{ChatLine, RosterEntry};
+
+    pub(crate) fn contact() -> RosterEntry {
+        RosterEntry {
+            title: "Bob".into(),
+            public_key_hex: "aabbcc".into(),
+            preview: "See you".into(),
+            unread: 0,
+            availability: String::new(),
+            is_known: true,
+            is_blocked: false,
+            hide_address: false,
+            your_turn: false,
+        }
+    }
 
     pub(crate) fn line(outgoing: bool, delivery: &str, text: &str) -> ChatLine {
         ChatLine {
@@ -736,17 +750,7 @@ pub(crate) mod bubble_tests {
 
     #[test]
     fn roster_matches_title_preview_and_key() {
-        use ghalbol_core::host::RosterEntry;
-        let row = RosterEntry {
-            title: "Bob".into(),
-            public_key_hex: "aabbcc".into(),
-            preview: "See you".into(),
-            unread: 0,
-            availability: String::new(),
-            is_known: true,
-            is_blocked: false,
-            hide_address: false,
-        };
+        let row = contact();
         assert!(super::roster_matches(&row, "bob"));
         assert!(super::roster_matches(&row, "AABB"));
         assert!(super::roster_matches(&row, "see"));

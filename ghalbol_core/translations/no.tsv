@@ -454,3 +454,12 @@ call_not_heard	Den andre personen hører deg ikke. Trykk for å tillate mikrofon
 # ——— Show only this chat ———
 only_chat	Vis bare denne chatten
 only_chat_line	Bare denne chatten er åpen. Alt annet krever passordet ditt.
+
+# ——— Your turn ———
+filter_all	Alle
+filter_unread	Uleste
+your_turn	Din tur
+no_reply_needed	Trenger ikke svar
+unread_empty	Ingen uleste meldinger
+your_turn_empty	Ingen venter på deg
+your_turn_empty_body	Chatter vises her når den andre skrev sist.

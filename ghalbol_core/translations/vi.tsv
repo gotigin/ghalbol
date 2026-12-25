@@ -454,3 +454,12 @@ call_not_heard	Người kia không nghe thấy bạn. Chạm để cho phép mic
 # ——— Show only this chat ———
 only_chat	Chỉ hiện cuộc trò chuyện này
 only_chat_line	Chỉ cuộc trò chuyện này đang mở. Mọi thứ khác đều cần mật khẩu của bạn.
+
+# ——— Your turn ———
+filter_all	Tất cả
+filter_unread	Chưa đọc
+your_turn	Đến lượt bạn
+no_reply_needed	Không cần trả lời
+unread_empty	Không có tin nhắn chưa đọc
+your_turn_empty	Không ai đang chờ bạn
+your_turn_empty_body	Cuộc trò chuyện hiện ở đây khi người kia là người viết cuối cùng.

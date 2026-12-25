@@ -454,3 +454,12 @@ call_not_heard	Екінші адам сізді естімейді. Микроф
 # ——— Show only this chat ———
 only_chat	Тек осы чатты көрсету
 only_chat_line	Тек осы чат ашық. Қалғанының бәріне құпиясөзіңіз керек.
+
+# ——— Your turn ———
+filter_all	Барлығы
+filter_unread	Оқылмаған
+your_turn	Сіздің кезегіңіз
+no_reply_needed	Жауап қажет емес
+unread_empty	Оқылмаған хабар жоқ
+your_turn_empty	Сізді ешкім күтіп тұрған жоқ
+your_turn_empty_body	Соңғы болып екінші адам жазса, чат осында көрінеді.

@@ -454,3 +454,12 @@ call_not_heard	对方听不到你的声音。点按以允许使用麦克风。
 # ——— Show only this chat ———
 only_chat	只显示这个聊天
 only_chat_line	目前只打开这个聊天。其他内容都需要您的密码。
+
+# ——— Your turn ———
+filter_all	全部
+filter_unread	未读
+your_turn	轮到你了
+no_reply_needed	不用回复
+unread_empty	没有未读消息
+your_turn_empty	没有人在等你
+your_turn_empty_body	对方最后发言的聊天会显示在这里。

@@ -432,3 +432,12 @@ call_not_heard	L'altra persona non ti sente. Tocca per consentire il microfono.
 # ——— Show only this chat ———
 only_chat	Mostra solo questa chat
 only_chat_line	Solo questa chat è aperta. Per tutto il resto serve la tua password.
+
+# ——— Your turn ———
+filter_all	Tutte
+filter_unread	Non lette
+your_turn	Tocca a te
+no_reply_needed	Non serve rispondere
+unread_empty	Nessun messaggio non letto
+your_turn_empty	Nessuno ti sta aspettando
+your_turn_empty_body	Le chat compaiono qui quando l’altra persona ha scritto per ultima.

@@ -432,3 +432,12 @@ call_not_heard	De ander hoort je niet. Tik om de microfoon toe te staan.
 # ——— Show only this chat ———
 only_chat	Alleen deze chat tonen
 only_chat_line	Alleen deze chat is open. Voor al het andere is je wachtwoord nodig.
+
+# ——— Your turn ———
+filter_all	Alle
+filter_unread	Ongelezen
+your_turn	Jouw beurt
+no_reply_needed	Geen antwoord nodig
+unread_empty	Geen ongelezen berichten
+your_turn_empty	Niemand wacht op je
+your_turn_empty_body	Chats verschijnen hier als de ander het laatst heeft geschreven.

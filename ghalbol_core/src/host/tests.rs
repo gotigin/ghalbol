@@ -181,6 +181,33 @@
         assert_eq!(kept.last_message_at_ms, Some(2000));
     }
 
+    #[test]
+    fn it_is_my_turn_after_their_message_until_i_answer_or_need_not() {
+        let _iso = Isolate::new();
+        let ns = "test.host.turn";
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
+        add_contact(ns, PEER, Some("Ada")).unwrap();
+        let turn = || list_roster(ns).unwrap()[0].your_turn;
+        let theirs = |at| contacts_v1::record_inbound_preview(ns, PEER, "hi", true, Some(at)).unwrap();
+        assert!(!turn());
+        theirs(10);
+        clear_unread(ns, PEER);
+        assert!(turn(), "reading it is not answering it");
+        contacts_v1::record_thread_message_preview(ns, PEER, "hello", false, Some(20)).unwrap();
+        assert!(!turn());
+        // Written before the answer, but it came later.
+        theirs(15);
+        assert!(!turn());
+        theirs(30);
+        assert!(turn());
+        no_reply_needed(ns, PEER).unwrap();
+        assert!(!turn());
+        theirs(40);
+        assert!(turn());
+        crate::dm_event_handler::refresh_preview(ns, PEER, PEER);
+        assert!(!turn(), "nothing is left to answer");
+    }
+
     fn unknown_peer(ns: &str) {
         contacts_v1::upsert_contact(
             ns,
@@ -197,6 +224,7 @@
                 is_blocked: true,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();

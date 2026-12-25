@@ -454,3 +454,12 @@ call_not_heard	ꯑꯇꯣꯞꯄ ꯃꯤꯑꯣꯏ ꯑꯗꯨꯅ ꯅꯍꯥꯛꯄꯨ �
 # ——— Show only this chat ———
 only_chat	ꯆꯦꯠ ꯑꯁꯤꯈꯛꯇ ꯎꯠꯂꯨ
 only_chat_line	ꯆꯦꯠ ꯑꯁꯤꯈꯛꯇ ꯍꯥꯡꯏ꯫ ꯑꯇꯩ ꯄꯨꯝꯅꯃꯛꯇ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯃꯊꯧ ꯇꯥꯏ꯫
+
+# ——— Your turn ———
+filter_all	ꯄꯨꯝꯅꯃꯛ
+filter_unread	ꯄꯥꯗ꯭ꯔꯤꯕ
+your_turn	ꯅꯍꯥꯛꯀꯤ ꯄꯥꯂꯤ
+no_reply_needed	ꯄꯥꯎꯈꯨꯝ ꯃꯊꯧ ꯇꯥꯗꯦ
+unread_empty	ꯄꯥꯗ꯭ꯔꯤꯕ ꯃꯦꯁꯦꯖ ꯂꯩꯇꯦ
+your_turn_empty	ꯀꯅꯥꯅꯁꯨ ꯅꯍꯥꯛꯄꯨ ꯉꯥꯏꯗꯦ
+your_turn_empty_body	ꯑꯇꯣꯞꯄ ꯃꯤ ꯑꯗꯨꯅ ꯑꯔꯣꯏꯕꯗ ꯏꯕ ꯃꯇꯃꯗ ꯆꯦꯠꯁꯤꯡ ꯃꯐꯃꯁꯤꯗ ꯎꯒꯅꯤ꯫

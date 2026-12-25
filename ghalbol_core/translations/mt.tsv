@@ -454,3 +454,12 @@ call_not_heard	Il-persuna l-oħra ma tistax tismgħek. Agħfas biex tippermetti 
 # ——— Show only this chat ———
 only_chat	Uri dan iċ-chat biss
 only_chat_line	Dan iċ-chat biss huwa miftuħ. Għal kull ħaġa oħra trid il-password tiegħek.
+
+# ——— Your turn ———
+filter_all	Kollha
+filter_unread	Mhux moqrija
+your_turn	Imissek int
+no_reply_needed	M'hemmx bżonn risposta
+unread_empty	M'hemm l-ebda messaġġ mhux moqri
+your_turn_empty	Ħadd mhu qed jistenniek
+your_turn_empty_body	Iċ-chats jidhru hawn meta l-persuna l-oħra tkun kitbet l-aħħar.

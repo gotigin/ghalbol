@@ -454,3 +454,12 @@ call_not_heard	მეორე ადამიანს თქვენი ა�
 # ——— Show only this chat ———
 only_chat	მხოლოდ ამ ჩატის ჩვენება
 only_chat_line	გახსნილია მხოლოდ ეს ჩატი. დანარჩენს თქვენი პაროლი სჭირდება.
+
+# ——— Your turn ———
+filter_all	ყველა
+filter_unread	წაუკითხავი
+your_turn	თქვენი ჯერია
+no_reply_needed	პასუხი საჭირო არ არის
+unread_empty	წაუკითხავი შეტყობინებები არ არის
+your_turn_empty	არავინ გელოდებათ
+your_turn_empty_body	ჩატები აქ ჩნდება, როცა ბოლოს მეორე ადამიანმა მოგწერათ.

@@ -25,7 +25,11 @@ struct Strip {
     bar_band: f64,
 }
 
-const STRIPS: [Strip; 3] = [
+const STRIPS: [Strip; 4] = [
+    Strip {
+        path: &[ids!(hub_view), ids!(chats_pane), ids!(roster_col), ids!(roster_filters)],
+        bar_band: 0.0,
+    },
     Strip {
         path: &[ids!(hub_view), ids!(chats_pane), ids!(roster_col), ids!(roster_actions)],
         bar_band: 20.0,
@@ -1381,6 +1385,7 @@ impl App {
         self.set_open_peer(cx, String::new());
         self.composer.clear();
         self.drafts.clear();
+        self.filter = Default::default();
         self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
         self.password.clear();
         self.delivery_hint.clear();

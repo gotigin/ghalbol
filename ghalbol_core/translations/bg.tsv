@@ -432,3 +432,12 @@ call_not_heard	Другият човек не ви чува. Докоснете,
 # ——— Show only this chat ———
 only_chat	Покажи само този чат
 only_chat_line	Отворен е само този чат. За всичко останало е нужна паролата ви.
+
+# ——— Your turn ———
+filter_all	Всички
+filter_unread	Непрочетени
+your_turn	Ваш ред е
+no_reply_needed	Не е нужен отговор
+unread_empty	Няма непрочетени съобщения
+your_turn_empty	Никой не ви чака
+your_turn_empty_body	Чатовете се появяват тук, когато другият човек е писал последен.

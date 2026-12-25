@@ -454,3 +454,12 @@ call_not_heard	相手にあなたの声が聞こえていません。タップ�
 # ——— Show only this chat ———
 only_chat	このチャットだけを表示
 only_chat_line	開いているのはこのチャットだけです。それ以外はすべてパスワードが必要です。
+
+# ——— Your turn ———
+filter_all	すべて
+filter_unread	未読
+your_turn	あなたの番
+no_reply_needed	返信不要
+unread_empty	未読メッセージはありません
+your_turn_empty	あなたを待っている人はいません
+your_turn_empty_body	相手が最後に書いたチャットがここに表示されます。

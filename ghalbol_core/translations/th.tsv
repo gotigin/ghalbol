@@ -454,3 +454,12 @@ call_not_heard	อีกฝ่าย​ไม่ได้ยิน​เสี�
 # ——— Show only this chat ———
 only_chat	แสดง​เฉพาะ​แชท​นี้
 only_chat_line	เปิด​อยู่​เฉพาะ​แชท​นี้ ส่วน​อื่น​ทั้งหมด​ต้อง​ใช้​รหัสผ่าน​ของ​คุณ
+
+# ——— Your turn ———
+filter_all	ทั้งหมด
+filter_unread	ยัง​ไม่​ได้​อ่าน
+your_turn	ตา​คุณ​แล้ว
+no_reply_needed	ไม่​ต้อง​ตอบ
+unread_empty	ไม่​มี​ข้อความ​ที่​ยัง​ไม่​ได้​อ่าน
+your_turn_empty	ไม่​มี​ใคร​รอ​คุณ​อยู่
+your_turn_empty_body	แชท​จะ​แสดง​ที่​นี่​เมื่อ​อีก​ฝ่าย​เขียน​เป็น​คน​ล่าสุด

@@ -432,3 +432,12 @@ call_not_heard	Dydy'r person arall ddim yn eich clywed. Tapiwch i ganiatáu'r me
 # ——— Show only this chat ———
 only_chat	Dangos y sgwrs hon yn unig
 only_chat_line	Dim ond y sgwrs hon sydd ar agor. Mae angen eich cyfrinair ar gyfer popeth arall.
+
+# ——— Your turn ———
+filter_all	Pob un
+filter_unread	Heb eu darllen
+your_turn	Eich tro chi
+no_reply_needed	Dim angen ateb
+unread_empty	Dim negeseuon heb eu darllen
+your_turn_empty	Does neb yn aros amdanoch
+your_turn_empty_body	Mae sgyrsiau’n ymddangos yma pan mai’r person arall ysgrifennodd ddiwethaf.

@@ -454,3 +454,12 @@ call_not_heard	Undi muntu ntakumva. Kanda kugira ngo wemere mikoro.
 # ——— Show only this chat ———
 only_chat	Erekana iki kiganiro gusa
 only_chat_line	Iki kiganiro ni cyo cyonyine gifunguye. Ibindi byose bisaba ijambobanga ryawe.
+
+# ——— Your turn ———
+filter_all	Byose
+filter_unread	Bitarasomwa
+your_turn	Ni wowe utahiwe
+no_reply_needed	Si ngombwa gusubiza
+unread_empty	Nta butumwa butarasomwa
+your_turn_empty	Nta muntu ugutegereje
+your_turn_empty_body	Ibiganiro bigaragara hano iyo undi muntu ari we wanditse nyuma.

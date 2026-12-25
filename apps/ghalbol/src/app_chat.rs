@@ -3,6 +3,7 @@ use makepad_widgets::*;
 use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, FileStanding, RosterEntry};
 use crate::app_call::AfterQuestion;
+use crate::app_chat_list::ListFilter;
 use crate::App;
 use crate::app_message::Fresh;
 use crate::chat_helpers::*;
@@ -1235,10 +1236,21 @@ impl App {
         self.roster_rows.clear();
         let searching = !self.search.trim().is_empty();
         let mut shown = 0usize;
-        for row in roster
-            .into_iter()
-            .filter(|row| !row.is_blocked && roster_matches(row, &self.search))
-        {
+        self.show_filters(cx, roster.iter().filter(|r| r.your_turn && !r.is_blocked).count());
+        let filter = self.list_filter();
+        let ask = if filter == ListFilter::YourTurn { "1" } else { "0" };
+        script_eval!(cx, {
+            mod.state.your_turn = #(ask)
+            mod.state.t_no_reply = #(i18n::tr("no_reply_needed"))
+            true
+        });
+        for row in roster {
+            // The name of the open chat comes from here, also when the list leaves it out.
+            self.roster_rows.push((row.public_key_hex.clone(), row.title.clone()));
+            let open = self.shell_split && peer_public_key_eq(&row.public_key_hex, &self.open_peer);
+            if row.is_blocked || !roster_matches(&row, &self.search) || !filter.shows(&row, open) {
+                continue;
+            }
             let title = row.title.clone();
             let pk = row.public_key_hex.clone();
             let initial = roster_initial(&row);
@@ -1250,7 +1262,6 @@ impl App {
             };
             let unknown = if row.is_known { "0" } else { "1" };
             let unread = row.unread.to_string();
-            self.roster_rows.push((pk.clone(), title.clone()));
             shown += 1;
             script_eval!(cx, {
                 mod.state.roster.push({
@@ -1271,7 +1282,7 @@ impl App {
         let (empty_title, empty_body) = if shown == 0 && searching {
             (i18n::tr("no_matches"), i18n::tr("try_different_search"))
         } else {
-            (i18n::tr("no_chats_yet"), i18n::tr("no_chats_body"))
+            filter.empty_texts()
         };
         let show_empty = shown == 0;
         let title_lbl = empty_title.clone();

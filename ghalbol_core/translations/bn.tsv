@@ -432,3 +432,12 @@ call_not_heard	অন্য ব্যক্তি আপনাকে শুন�
 # ——— Show only this chat ———
 only_chat	শুধু এই চ্যাট দেখান
 only_chat_line	শুধু এই চ্যাটটি খোলা আছে। বাকি সবকিছুর জন্য আপনার পাসওয়ার্ড লাগবে।
+
+# ——— Your turn ———
+filter_all	সব
+filter_unread	অপঠিত
+your_turn	আপনার পালা
+no_reply_needed	উত্তরের দরকার নেই
+unread_empty	কোনো অপঠিত মেসেজ নেই
+your_turn_empty	কেউ আপনার অপেক্ষায় নেই
+your_turn_empty_body	অন্যজন শেষে লিখলে চ্যাট এখানে দেখা যায়।

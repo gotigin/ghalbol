@@ -92,6 +92,8 @@ pub struct SavedContact {
     /// Calls with this contact go through the bridge ([`crate::address_privacy`]). Changed only by
     /// [`set_contact_hide_address`]; never sent to anyone.
     pub hide_address: bool,
+    /// They wrote last, and the person has neither answered nor said that no reply is needed.
+    pub your_turn: bool,
 }
 
 impl SavedContact {
@@ -110,6 +112,7 @@ impl SavedContact {
             is_blocked: false,
             chat_room_exit_at_ms: None,
             hide_address: false,
+            your_turn: false,
         }
     }
 
@@ -136,6 +139,7 @@ impl SavedContact {
             "is_known": self.is_known,
             "is_blocked": self.is_blocked,
             "hide_address": self.hide_address,
+            "your_turn": self.your_turn,
         });
         if !self.public_key_hex.is_empty() {
             m["public_key_hex"] = Value::String(self.public_key_hex.clone());
@@ -226,6 +230,10 @@ impl SavedContact {
                 .get("hide_address")
                 .and_then(|v| v.as_bool())
                 .unwrap_or(false),
+            // Saved before there was such a list: what is unread is still waiting.
+            your_turn: obj.get("your_turn").and_then(|v| v.as_bool()).unwrap_or_else(|| {
+                obj.get("unread_count").and_then(|v| v.as_u64()).is_some_and(|n| n > 0)
+            }),
         })
     }
 }
@@ -354,6 +362,7 @@ fn merge_loaded_contacts(a: &SavedContact, b: &SavedContact) -> SavedContact {
         chat_room_exit_at_ms: newer.chat_room_exit_at_ms.or(older.chat_room_exit_at_ms),
         // Showing the address by mistake is worse than hiding it.
         hide_address: a.hide_address || b.hide_address,
+        your_turn: newer.your_turn,
     }
 }
 
@@ -751,6 +760,7 @@ pub fn upsert_contact(
             is_blocked: contact.is_blocked || base.is_blocked,
             chat_room_exit_at_ms: contact.chat_room_exit_at_ms.or(base.chat_room_exit_at_ms),
             hide_address: base.hide_address,
+            your_turn: base.your_turn,
         };
         if let Some(i) = idx {
             list[i] = next.clone();
@@ -814,6 +824,7 @@ pub fn merge_discovered_peer_id(
             is_blocked: false,
             chat_room_exit_at_ms: None,
             hide_address: false,
+            your_turn: false,
         },
     )?;
     Ok(())
@@ -953,7 +964,27 @@ pub fn chat_room_exit_at_ms(
     Ok(find_by_public_key(app_namespace, public_key_hex)?.and_then(|c| c.chat_room_exit_at_ms))
 }
 
-/// Hub preview for the latest line in a DM thread (`contact_public_key_hex` is the **other** party).
+/// Whether it is this person's turn to write in the chat with a contact.
+pub(crate) fn set_your_turn(
+    app_namespace: &str,
+    contact_public_key_hex: &str,
+    your_turn: bool,
+) -> Result<(), ContactsError> {
+    let same = find_by_public_key(app_namespace, contact_public_key_hex)?.is_none_or(|c| c.your_turn == your_turn);
+    if same {
+        return Ok(());
+    }
+    with_store(app_namespace, |_path, mut all| {
+        let list = all.entry(app_namespace.to_string()).or_default();
+        if let Some(i) = index_of_public_key_hex(list, contact_public_key_hex) {
+            list[i].your_turn = your_turn;
+        }
+        Ok(((), all))
+    })
+}
+
+/// Hub preview for the latest line in a DM thread (`contact_public_key_hex` is the **other** party)
+/// when nobody has to answer it: it is ours, or it is only shown again.
 pub fn record_thread_message_preview(
     app_namespace: &str,
     contact_public_key_hex: &str,
@@ -961,13 +992,7 @@ pub fn record_thread_message_preview(
     mark_unread: bool,
     message_at_ms: Option<i64>,
 ) -> Result<(), ContactsError> {
-    record_inbound_preview(
-        app_namespace,
-        contact_public_key_hex,
-        preview,
-        mark_unread,
-        message_at_ms,
-    )
+    record_preview(app_namespace, contact_public_key_hex, preview, mark_unread, message_at_ms, false)
 }
 
 /// Change only the words of the preview, not its time or the unread count.
@@ -986,14 +1011,25 @@ pub(crate) fn replace_preview(
     })
 }
 
-/// Update contact list preview for the latest message in a thread (`contact_public_key_hex`
-/// is the **other** party — inbound sender or outbound recipient).
+/// Contact list preview for a message that this contact sent.
 pub fn record_inbound_preview(
     app_namespace: &str,
     contact_public_key_hex: &str,
     preview: &str,
     mark_unread: bool,
     message_at_ms: Option<i64>,
+) -> Result<(), ContactsError> {
+    record_preview(app_namespace, contact_public_key_hex, preview, mark_unread, message_at_ms, true)
+}
+
+/// `contact_public_key_hex` is the **other** party, whoever wrote.
+fn record_preview(
+    app_namespace: &str,
+    contact_public_key_hex: &str,
+    preview: &str,
+    mark_unread: bool,
+    message_at_ms: Option<i64>,
+    your_turn: bool,
 ) -> Result<(), ContactsError> {
     let pk = contact_public_key_hex.trim().to_lowercase();
     if !is_valid_public_key_hex(&pk) {
@@ -1038,6 +1074,7 @@ pub fn record_inbound_preview(
             is_blocked: c.is_blocked,
             chat_room_exit_at_ms: c.chat_room_exit_at_ms,
             hide_address: c.hide_address,
+            your_turn,
         };
         Ok(((), all))
     })
@@ -1148,6 +1185,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();
@@ -1167,6 +1205,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();
@@ -1188,6 +1227,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();
@@ -1217,6 +1257,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();
@@ -1246,6 +1287,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();
@@ -1280,6 +1322,7 @@ mod tests {
                 is_blocked: true,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();
@@ -1301,6 +1344,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();
@@ -1324,6 +1368,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();
@@ -1410,6 +1455,7 @@ mod tests {
                             is_blocked: false,
                             chat_room_exit_at_ms: None,
                             hide_address: false,
+                            your_turn: false,
                         },
                     )
                 })
@@ -1446,6 +1492,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();
@@ -1467,6 +1514,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();
@@ -1589,6 +1637,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();
@@ -1638,6 +1687,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();

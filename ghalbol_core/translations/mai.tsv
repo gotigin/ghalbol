@@ -454,3 +454,12 @@ call_not_heard	दोसर व्यक्ति अहाँकेँ नह�
 # ——— Show only this chat ———
 only_chat	केवल ई चैट देखाउ
 only_chat_line	केवल ई चैट खुजल अछि। बाकी सभक लेल अहाँक पासवर्ड चाही।
+
+# ——— Your turn ———
+filter_all	सब
+filter_unread	बिनु पढ़ल
+your_turn	अहाँक बारी
+no_reply_needed	उत्तरक आवश्यकता नहि
+unread_empty	कोनो बिनु पढ़ल संदेश नहि
+your_turn_empty	केओ अहाँक प्रतीक्षा नहि कऽ रहल अछि
+your_turn_empty_body	जखन दोसर व्यक्ति अन्तमे लिखने होथि, तखन चैट एतय देखाइत अछि।

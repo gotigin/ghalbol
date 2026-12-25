@@ -432,3 +432,12 @@ call_not_heard	दोसर आदमी रउआ के नइखे सुन
 # ——— Show only this chat ———
 only_chat	खाली ई चैट देखाईं
 only_chat_line	खाली ई चैट खुलल बा। बाकी सब खातिर रउआ पासवर्ड चाहीं।
+
+# ——— Your turn ———
+filter_all	सब
+filter_unread	बिना पढ़ल
+your_turn	राउर बारी
+no_reply_needed	जवाब के जरूरत नइखे
+unread_empty	कवनो बिना पढ़ल संदेश नइखे
+your_turn_empty	केहू राउर इंतजार नइखे करत
+your_turn_empty_body	जब सामने वाला आखिर में लिखले होखे, तब चैट इहाँ लउकेला।

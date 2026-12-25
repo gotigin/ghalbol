@@ -432,3 +432,12 @@ call_not_heard	दोसर अदमी अपने के न सुन स�
 # ——— Show only this chat ———
 only_chat	खाली ई चैट देखावऽ
 only_chat_line	खाली ई चैट खुलल हे। बाकी सब ला तोहर पासवर्ड चाही।
+
+# ——— Your turn ———
+filter_all	सब
+filter_unread	बिना पढ़ल
+your_turn	अपने के बारी
+no_reply_needed	जवाब के जरूरत नञ हे
+unread_empty	कोई बिना पढ़ल संदेश नञ हे
+your_turn_empty	कोई अपने के इंतजार नञ कर रहल हे
+your_turn_empty_body	जब सामने वाला आखिर में लिखलक हे, तब चैट हियाँ देखाई दे हे।

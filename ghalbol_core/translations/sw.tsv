@@ -454,3 +454,12 @@ call_not_heard	Mtu mwingine hawezi kukusikia. Gusa ili kuruhusu maikrofoni.
 # ——— Show only this chat ———
 only_chat	Onyesha gumzo hili tu
 only_chat_line	Gumzo hili tu ndilo limefunguliwa. Mengine yote yanahitaji nenosiri lako.
+
+# ——— Your turn ———
+filter_all	Zote
+filter_unread	Hazijasomwa
+your_turn	Zamu yako
+no_reply_needed	Hakuna haja ya kujibu
+unread_empty	Hakuna ujumbe ambao haujasomwa
+your_turn_empty	Hakuna anayekusubiri
+your_turn_empty_body	Gumzo huonekana hapa mtu mwingine anapokuwa ameandika mwisho.

@@ -432,3 +432,12 @@ call_not_heard	दूसर मनई आपका नाहीं सुनि 
 # ——— Show only this chat ———
 only_chat	खाली इहै चैट देखावौ
 only_chat_line	खाली इहै चैट खुली है। बाकी सब खातिर आपन पासवर्ड चाही।
+
+# ——— Your turn ———
+filter_all	सब
+filter_unread	बिन पढ़ा
+your_turn	आपकै बारी
+no_reply_needed	जवाब जरूरी नाहीं
+unread_empty	कौनो बिन पढ़ा संदेस नाहीं
+your_turn_empty	केहू आपकै राह नाहीं देखत अहै
+your_turn_empty_body	जब दूसर मनई आखिर मा लिखे होय, तब चैट इहाँ देखाई देत हैं।

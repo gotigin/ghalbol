@@ -454,3 +454,12 @@ call_not_heard	A outra pessoa não o ouve. Toque para permitir o microfone.
 # ——— Show only this chat ———
 only_chat	Mostrar só esta conversa
 only_chat_line	Só esta conversa está aberta. Tudo o resto precisa da sua palavra-passe.
+
+# ——— Your turn ———
+filter_all	Todas
+filter_unread	Não lidas
+your_turn	É a sua vez
+no_reply_needed	Não é preciso responder
+unread_empty	Sem mensagens por ler
+your_turn_empty	Ninguém está à sua espera
+your_turn_empty_body	As conversas aparecem aqui quando a outra pessoa escreveu por último.

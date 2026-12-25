@@ -432,3 +432,12 @@ call_not_heard	Beýleki adam sizi eşitmeýär. Mikrofona rugsat bermek üçin b
 # ——— Show only this chat ———
 only_chat	Diňe şu söhbeti görkez
 only_chat_line	Diňe şu söhbet açyk. Galan ähli zat üçin parolyňyz gerek.
+
+# ——— Your turn ———
+filter_all	Hemmesi
+filter_unread	Okalmadyk
+your_turn	Siziň nobatyňyz
+no_reply_needed	Jogap gerek däl
+unread_empty	Okalmadyk habar ýok
+your_turn_empty	Size garaşýan ýok
+your_turn_empty_body	Soňky bolup beýleki adam ýazanda söhbetler şu ýerde görünýär.

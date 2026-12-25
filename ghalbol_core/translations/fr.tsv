@@ -454,3 +454,12 @@ call_not_heard	L'autre personne ne vous entend pas. Appuyez pour autoriser le mi
 # ——— Show only this chat ———
 only_chat	Afficher seulement cette discussion
 only_chat_line	Seule cette discussion est ouverte. Tout le reste demande votre mot de passe.
+
+# ——— Your turn ———
+filter_all	Toutes
+filter_unread	Non lues
+your_turn	À vous
+no_reply_needed	Pas de réponse nécessaire
+unread_empty	Aucun message non lu
+your_turn_empty	Personne ne vous attend
+your_turn_empty_body	Les discussions apparaissent ici quand l’autre personne a écrit en dernier.

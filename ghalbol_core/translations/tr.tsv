@@ -454,3 +454,12 @@ call_not_heard	Karşıdaki kişi sizi duyamıyor. Mikrofona izin vermek için do
 # ——— Show only this chat ———
 only_chat	Yalnızca bu sohbeti göster
 only_chat_line	Yalnızca bu sohbet açık. Geri kalan her şey için parolanız gerekir.
+
+# ——— Your turn ———
+filter_all	Tümü
+filter_unread	Okunmamış
+your_turn	Sıra sizde
+no_reply_needed	Yanıt gerekmiyor
+unread_empty	Okunmamış mesaj yok
+your_turn_empty	Sizi bekleyen yok
+your_turn_empty_body	Son yazan karşı taraf olduğunda sohbetler burada görünür.

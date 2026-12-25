@@ -454,3 +454,12 @@ call_not_heard	Մյուս անձը ձեզ չի լսում։ Հպեք՝ խոսա�
 # ——— Show only this chat ———
 only_chat	Ցույց տալ միայն այս զրույցը
 only_chat_line	Բաց է միայն այս զրույցը։ Մնացած ամեն ինչի համար պետք է ձեր գաղտնաբառը։
+
+# ——— Your turn ———
+filter_all	Բոլորը
+filter_unread	Չկարդացված
+your_turn	Ձեր հերթն է
+no_reply_needed	Պատասխան պետք չէ
+unread_empty	Չկարդացված հաղորդագրություններ չկան
+your_turn_empty	Ոչ ոք ձեզ չի սպասում
+your_turn_empty_body	Զրույցներն այստեղ երևում են, երբ վերջինը գրել է մյուս կողմը։

@@ -454,3 +454,12 @@ call_not_heard	Omunye umuntu akakuzwa. Thepha ukuze uvumele imakrofoni.
 # ——— Show only this chat ———
 only_chat	Bonisa le ngxoxo kuphela
 only_chat_line	Le ngxoxo kuphela evuliwe. Konke okunye kudinga iphasiwedi yakho.
+
+# ——— Your turn ———
+filter_all	Zonke
+filter_unread	Ezingafundiwe
+your_turn	Ithuba lakho
+no_reply_needed	Akudingeki impendulo
+unread_empty	Awukho umlayezo ongafundiwe
+your_turn_empty	Akekho okulindile
+your_turn_empty_body	Izingxoxo zivela lapha uma omunye umuntu ebhale okokugcina.

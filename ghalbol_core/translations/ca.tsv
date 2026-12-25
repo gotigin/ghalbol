@@ -432,3 +432,12 @@ call_not_heard	L'altra persona no et sent. Toca per permetre el micròfon.
 # ——— Show only this chat ———
 only_chat	Mostra només aquest xat
 only_chat_line	Només aquest xat és obert. Per a tota la resta cal la contrasenya.
+
+# ——— Your turn ———
+filter_all	Tots
+filter_unread	No llegits
+your_turn	Et toca
+no_reply_needed	No cal respondre
+unread_empty	No hi ha missatges sense llegir
+your_turn_empty	Ningú no t’espera
+your_turn_empty_body	Els xats apareixen aquí quan l’altra persona ha escrit l’última.

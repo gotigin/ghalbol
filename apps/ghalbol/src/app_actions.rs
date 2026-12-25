@@ -24,6 +24,7 @@ impl MatchEvent for App {
         self.on_only_chat_actions(cx, actions);
         self.on_copies_actions(cx, actions);
         self.on_contact_actions(cx, actions);
+        self.on_chat_list_actions(cx, actions);
         self.sync_algorithm(cx);
         if let Some(text) = self.ui.text_input(cx, ids!(password_input)).changed(actions) {
             self.password = text;

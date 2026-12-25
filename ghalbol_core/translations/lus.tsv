@@ -454,3 +454,12 @@ call_not_heard	Mi dangin an hre thei lo che. Microphone phalna pe turin hmet raw
 # ——— Show only this chat ———
 only_chat	He chat chauh hi entir rawh
 only_chat_line	He chat chauh hi a inhawng. A dang zawng chuan i password a mamawh.
+
+# ——— Your turn ———
+filter_all	Zawng zawng
+filter_unread	Chhiar loh
+your_turn	I chhang tur
+no_reply_needed	Chhan a ngai lo
+unread_empty	Thuchah chhiar loh a awm lo
+your_turn_empty	Tumahin an nghak lo che
+your_turn_empty_body	Mi dangin a ziah hnuhnun ber chuan chat-te chu hetah hian a lang ang.

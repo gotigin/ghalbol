@@ -454,3 +454,12 @@ call_not_heard	අනෙක් පුද්ගලයාට ඔබව ඇසෙ�
 # ——— Show only this chat ———
 only_chat	මෙම කතාබහ පමණක් පෙන්වන්න
 only_chat_line	මෙම කතාබහ පමණක් විවෘතයි. අන් සියල්ලට ඔබේ මුරපදය අවශ්‍යයි.
+
+# ——— Your turn ———
+filter_all	සියල්ල
+filter_unread	නොකියවූ
+your_turn	ඔබේ වාරය
+no_reply_needed	පිළිතුරක් අවශ්‍ය නැත
+unread_empty	නොකියවූ පණිවිඩ නැත
+your_turn_empty	කිසිවෙකු ඔබ එනතුරු බලා නැත
+your_turn_empty_body	අනෙක් පුද්ගලයා අවසානයට ලියූ විට කතාබහ මෙහි පෙනේ.

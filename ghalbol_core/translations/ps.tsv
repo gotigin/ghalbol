@@ -454,3 +454,12 @@ call_not_heard	بل کس ستاسو غږ نه اوري. د مایکروفون د
 # ——— Show only this chat ———
 only_chat	یوازې دا چیټ وښایئ
 only_chat_line	یوازې دا چیټ خلاص دی. نور ټول ستاسو پټنوم ته اړتیا لري.
+
+# ——— Your turn ———
+filter_all	ټول
+filter_unread	نالوستي
+your_turn	ستاسو وار
+no_reply_needed	ځواب ته اړتیا نشته
+unread_empty	هېڅ نالوستی پیغام نشته
+your_turn_empty	هېڅوک ستاسو په تمه نه دي
+your_turn_empty_body	کله چې بل کس وروستی لیکلي وي، چیټونه دلته ښکاري.

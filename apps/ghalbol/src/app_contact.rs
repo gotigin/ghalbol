@@ -234,6 +234,7 @@ mod tests {
             is_blocked,
             availability: String::new(),
             hide_address: false,
+            your_turn: false,
         }
     }
 

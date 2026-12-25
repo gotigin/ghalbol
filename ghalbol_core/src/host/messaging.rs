@@ -843,7 +843,13 @@ pub fn edit_message(peer_public_key_hex: &str, message_id: &str, text: &str) -> 
 
 /// Put `emoji` on a message, in place of an earlier reaction. Empty takes it back.
 pub fn react(peer_public_key_hex: &str, message_id: &str, emoji: &str) -> Result<(), String> {
-    send_change(peer_public_key_hex, emoji, AboutKind::React, message_id)
+    send_change(peer_public_key_hex, emoji, AboutKind::React, message_id)?;
+    if !emoji.is_empty() {
+        // That is an answer too.
+        let ns = crate::dm_event_handler::active_app_namespace().ok_or("not unlocked")?;
+        super::no_reply_needed(&ns, peer_public_key_hex)?;
+    }
+    Ok(())
 }
 
 /// Pin a message at the top of the chat for both people, or take the pin away.

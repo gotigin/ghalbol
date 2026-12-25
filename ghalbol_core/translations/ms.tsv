@@ -432,3 +432,12 @@ call_not_heard	Orang di sana tidak dapat mendengar anda. Ketik untuk membenarkan
 # ——— Show only this chat ———
 only_chat	Tunjukkan sembang ini sahaja
 only_chat_line	Hanya sembang ini dibuka. Yang lain semuanya memerlukan kata laluan anda.
+
+# ——— Your turn ———
+filter_all	Semua
+filter_unread	Belum dibaca
+your_turn	Giliran anda
+no_reply_needed	Tidak perlu dibalas
+unread_empty	Tiada mesej belum dibaca
+your_turn_empty	Tiada sesiapa menunggu anda
+your_turn_empty_body	Sembang muncul di sini apabila orang lain yang terakhir menulis.

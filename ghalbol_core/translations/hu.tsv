@@ -454,3 +454,12 @@ call_not_heard	A másik fél nem hall téged. Koppints a mikrofon engedélyezés
 # ——— Show only this chat ———
 only_chat	Csak ezt a csevegést mutassa
 only_chat_line	Csak ez a csevegés van nyitva. Minden máshoz a jelszava kell.
+
+# ——— Your turn ———
+filter_all	Összes
+filter_unread	Olvasatlan
+your_turn	Ön jön
+no_reply_needed	Nem kell válasz
+unread_empty	Nincs olvasatlan üzenet
+your_turn_empty	Senki sem vár Önre
+your_turn_empty_body	A csevegések akkor jelennek meg itt, ha a másik fél írt utoljára.

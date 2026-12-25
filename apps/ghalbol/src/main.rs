@@ -23,6 +23,7 @@ mod bg_jobs;
 mod app_actions;
 mod app_call;
 mod app_chat;
+mod app_chat_list;
 mod app_copies;
 mod app_contact;
 mod app_help;
@@ -38,6 +39,7 @@ use makepad_widgets::*;
 
 use ghalbol_core::host::{self, UnlockedSession};
 use app_call::{AfterQuestion, CallScreen};
+use app_chat_list::ListFilter;
 use hub_history::*;
 use env_load::*;
 
@@ -241,14 +243,17 @@ pub struct App {
     #[rust]
     roster_query: String,
     #[rust]
+    filter: ListFilter,
+    #[rust]
+    seen_answered: f64,
+    #[rust]
     hub_history: HubHistoryStack,
     #[rust]
     history_suppress: bool,
     /// Skip `apply_shell_layout` redraw when chrome flags/walks are unchanged.
     #[rust]
     shell_layout_sig: u64,
-    /// `(public_key_hex, title)` per rendered roster row, same order as
-    /// `roster_list` children — maps a tapped child index back to a peer.
+    /// `(public_key_hex, title)` of everybody with a chat, also those the list leaves out now.
     #[rust]
     roster_rows: Vec<(String, String)>,
     /// Set while `chat_log` goes to its end and its height still changes.
@@ -402,6 +407,11 @@ impl AppMain for App {
                     people_action: ""
                     person: ""
                     person_gen: 0
+                    // "No reply needed" of the chat list.
+                    answered: ""
+                    answered_gen: 0
+                    your_turn: "0"
+                    t_no_reply: ""
                     // Words inside list templates; apply_language translates them.
                     t_download: "Download"
                     t_open: "Open"
@@ -619,6 +629,7 @@ impl App {
         self.sync_open_chat(cx);
         self.sync_message_option(cx);
         self.sync_person(cx);
+        self.sync_no_reply(cx);
         self.sync_play(cx);
         self.sync_language(cx);
         if let Event::Signal = event {

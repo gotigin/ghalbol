@@ -432,3 +432,12 @@ call_not_heard	दूसर मनखे तुंहर बात नइ सु
 # ——— Show only this chat ———
 only_chat	सिरिफ ए चैट देखावव
 only_chat_line	सिरिफ ए चैट खुले हे। बाकी सब बर तुंहर पासवर्ड चाही।
+
+# ——— Your turn ———
+filter_all	सब्बो
+filter_unread	बिन पढ़े
+your_turn	तुंहर पारी
+no_reply_needed	जवाब के जरूरत नइ हे
+unread_empty	कोनो बिन पढ़े संदेस नइ हे
+your_turn_empty	कोनो तुंहर अगोरा नइ करत हे
+your_turn_empty_body	जब दूसर मनखे आखिर मा लिखे हे, तब चैट इहाँ दिखथे।
