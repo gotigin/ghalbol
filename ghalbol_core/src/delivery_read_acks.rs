@@ -279,9 +279,6 @@ fn seed_frozen_leave_backlogs() {
     let Ok(contacts) = crate::contacts_v1::list_contacts(&ns) else {
         return;
     };
-    if let Ok(mut seeded) = SEEDED.lock() {
-        *seeded = Some(state);
-    }
     let mut seeded = 0usize;
     for c in contacts {
         if seeded >= MAX_FROZEN_LEAVE_SEED_PER_TICK {
@@ -297,8 +294,14 @@ fn seed_frozen_leave_backlogs() {
         if c.chat_room_exit_at_ms.filter(|t| *t > 0).is_none() {
             continue;
         }
-        seed_read_acks_for_sender(&pk);
+        // A failed read must not count as done: the next pass has to try again.
+        if !seed_read_acks_for_sender(&pk) {
+            return;
+        }
         seeded += 1;
+    }
+    if let Ok(mut cached) = SEEDED.lock() {
+        *cached = Some(state);
     }
 }
 
@@ -311,14 +314,14 @@ pub async fn delivery_read_ack_upkeep(ident: &crate::DecryptedIdentity, session:
     drain_pending_read_acks(ident, session).await;
 }
 
-fn seed_read_acks_for_sender(sender_pk: &str) {
+fn seed_read_acks_for_sender(sender_pk: &str) -> bool {
     let Some(ns) = active_app_namespace() else {
-        return;
+        return false;
     };
     let cutoff = read_ack_cutoff_ms(sender_pk);
     let keys = lookup_keys_for_sender(&ns, sender_pk);
     let Ok(rows) = load_merged(&ns, &keys, None) else {
-        return;
+        return false;
     };
     let mut seeded = 0usize;
     for row in rows {
@@ -348,6 +351,7 @@ fn seed_read_acks_for_sender(sender_pk: &str) {
             format!("seeded {seeded} pending inbox.read for {sender_pk} cutoff_ms={cutoff}"),
         );
     }
+    true
 }
 
 enum ReadAckDrainAction {
