@@ -430,7 +430,7 @@ copy_open	Otvoriť môj účet
 copy_use_file	Použiť súbor môjho účtu
 copy_new_account	Začať s novým účtom
 old_ask	Získať späť staré správy
-old_ask_body	Stratili ste správy z tohto četu, napríklad preto, že ste aplikáciu znova nainštalovali? Druhá osoba vám ich môže poslať, ak bude súhlasiť. Fotky a hlasové správy sa nevrátia. Správy, ktoré ste vymazali len u seba, sa vrátia.
+old_ask_body	Stratili ste správy z tohto četu, napríklad preto, že ste aplikáciu znova nainštalovali? Druhá osoba vám ich môže poslať, ak bude súhlasiť. Fotky a hlasové správy sa nevrátia. Správy, ktoré ste vymazali len u seba, sa vrátia až po novej inštalácii aplikácie.
 old_ask_text	Moje staré správy sú preč. Môžeš mi náš čet poslať ešte raz?
 msg_old_waiting	Čaká sa na odpoveď
 old_tap	Ťuknutím odpoviete
@@ -464,7 +464,7 @@ your_turn_empty	Nikto na vás nečaká
 your_turn_empty_body	Chaty sa tu objavia, keď druhá osoba napísala ako posledná.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} túto správu ešte nemá. Ak ju odstránite u všetkých, zmizne bez stopy.
+delete_not_arrived	{name} túto správu ešte nemá. Ak ju odstránite u všetkých, zmizne bez stopy. Ak je už na ceste, zobrazí sa tam „Táto správa bola odstránená“.
 delete_arrived	{name} už túto správu má. Ak ju odstránite u všetkých, obaja uvidíte, že správa bola odstránená.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

@@ -430,7 +430,7 @@ copy_open	Ka account hawng rawh
 copy_use_file	Ka account file hmang rawh
 copy_new_account	Account thar nen ṭan rawh
 old_ask	Message hlui te lak lehna
-old_ask_body	He chat-a message te hi i hloh em, entirnan app i install leh avangin? Mi dang chuan a remtih chuan a rawn thawn thei che. Thlalak leh aw message te an kir leh lo. Nangmah tan chauha i paih message te chu an kir leh ang.
+old_ask_body	He chat-a message te hi i hloh em, entirnan app i install leh avangin? Mi dang chuan a remtih chuan a rawn thawn thei che. Thlalak leh aw message te an kir leh lo. Nangmah tan chauha i paih message te chu app install leh hnuah chauh an kir leh ang.
 old_ask_text	Ka message hlui te a bo vek. Kan chat kha min rawn thawn leh thei em?
 msg_old_waiting	Chhanna nghah mek
 old_tap	Chhang turin hmet rawh
@@ -464,7 +464,7 @@ your_turn_empty	Tumahin an nghak lo che
 your_turn_empty_body	Mi dangin a ziah hnuhnun ber chuan chat-te chu hetah hian a lang ang.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} hian he thuchah hi a la dawng lo. Mi zawng tan i paih chuan chhinchhiahna awm lovin a bo ang.
+delete_not_arrived	{name} hian he thuchah hi a la dawng lo. Mi zawng tan i paih chuan chhinchhiahna awm lovin a bo ang. Kawnga a awm tawh chuan, chutah chuan “He thuchah hi paih a ni tawh” tih a lang ang.
 delete_arrived	{name} hian he thuchah hi a dawng tawh. Mi zawng tan i paih chuan in pahnih hian thuchah paih a nih tih in hmu ang.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

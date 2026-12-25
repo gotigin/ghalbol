@@ -408,7 +408,7 @@ copy_open	Avaa tilini
 copy_use_file	Käytä tilitiedostoani
 copy_new_account	Aloita uudella tilillä
 old_ask	Palauta vanhat viestit
-old_ask_body	Katosivatko tämän keskustelun viestit, esimerkiksi koska asensit sovelluksen uudelleen? Toinen henkilö voi lähettää ne sinulle, jos hän suostuu. Kuvat ja ääniviestit eivät palaa. Viestit, jotka poistit vain itseltäsi, palaavat.
+old_ask_body	Katosivatko tämän keskustelun viestit, esimerkiksi koska asensit sovelluksen uudelleen? Toinen henkilö voi lähettää ne sinulle, jos hän suostuu. Kuvat ja ääniviestit eivät palaa. Viestit, jotka poistit vain itseltäsi, palaavat vain, kun sovellus on asennettu uudelleen.
 old_ask_text	Vanhat viestini ovat kadonneet. Voitko lähettää keskustelumme minulle uudelleen?
 msg_old_waiting	Odotetaan vastausta
 old_tap	Vastaa napauttamalla
@@ -442,7 +442,7 @@ your_turn_empty	Kukaan ei odota sinua
 your_turn_empty_body	Keskustelut näkyvät täällä, kun toinen on kirjoittanut viimeksi.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} ei ole vielä saanut tätä viestiä. Jos poistat sen kaikilta, se katoaa jäljettömiin.
+delete_not_arrived	{name} ei ole vielä saanut tätä viestiä. Jos poistat sen kaikilta, se katoaa jäljettömiin. Jos se on jo matkalla, siellä näkyy “Tämä viesti poistettiin”.
 delete_arrived	{name} on jo saanut tämän viestin. Jos poistat sen kaikilta, näette molemmat, että viesti poistettiin.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

@@ -430,7 +430,7 @@ copy_open	Otwórz moje konto
 copy_use_file	Użyj pliku mojego konta
 copy_new_account	Zacznij z nowym kontem
 old_ask	Odzyskaj stare wiadomości
-old_ask_body	Wiadomości z tego czatu zniknęły, na przykład po ponownym zainstalowaniu aplikacji? Druga osoba może ci je wysłać, jeśli się zgodzi. Zdjęcia i wiadomości głosowe nie wracają. Wiadomości usunięte tylko u ciebie wracają.
+old_ask_body	Wiadomości z tego czatu zniknęły, na przykład po ponownym zainstalowaniu aplikacji? Druga osoba może ci je wysłać, jeśli się zgodzi. Zdjęcia i wiadomości głosowe nie wracają. Wiadomości usunięte tylko u ciebie wracają dopiero po ponownym zainstalowaniu aplikacji.
 old_ask_text	Moje stare wiadomości zniknęły. Czy możesz wysłać mi nasz czat jeszcze raz?
 msg_old_waiting	Oczekiwanie na odpowiedź
 old_tap	Dotknij, aby odpowiedzieć
@@ -464,7 +464,7 @@ your_turn_empty	Nikt na Ciebie nie czeka
 your_turn_empty_body	Czaty pojawiają się tutaj, gdy druga osoba napisała ostatnia.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} nie ma jeszcze tej wiadomości. Jeśli usuniesz ją u wszystkich, zniknie bez śladu.
+delete_not_arrived	{name} nie ma jeszcze tej wiadomości. Jeśli usuniesz ją u wszystkich, zniknie bez śladu. Jeśli jest już w drodze, pojawi się tam „Ta wiadomość została usunięta”.
 delete_arrived	{name} ma już tę wiadomość. Jeśli usuniesz ją u wszystkich, oboje zobaczycie, że usunięto wiadomość.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

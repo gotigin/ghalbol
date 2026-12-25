@@ -408,7 +408,7 @@ copy_open	Atidaryti mano paskyrą
 copy_use_file	Naudoti mano paskyros failą
 copy_new_account	Pradėti su nauja paskyra
 old_ask	Susigrąžinti senas žinutes
-old_ask_body	Praradote šio pokalbio žinutes, pavyzdžiui, nes iš naujo įdiegėte programėlę? Kitas asmuo gali jas jums atsiųsti, jei sutiks. Nuotraukos ir balso žinutės negrįžta. Žinutės, kurias ištrynėte tik sau, grįžta.
+old_ask_body	Praradote šio pokalbio žinutes, pavyzdžiui, nes iš naujo įdiegėte programėlę? Kitas asmuo gali jas jums atsiųsti, jei sutiks. Nuotraukos ir balso žinutės negrįžta. Žinutės, kurias ištrynėte tik sau, grįžta tik iš naujo įdiegus programėlę.
 old_ask_text	Mano senos žinutės dingo. Ar gali man vėl atsiųsti mūsų pokalbį?
 msg_old_waiting	Laukiama atsakymo
 old_tap	Bakstelėkite, kad atsakytumėte
@@ -442,7 +442,7 @@ your_turn_empty	Niekas jūsų nelaukia
 your_turn_empty_body	Pokalbiai čia rodomi, kai paskutinis rašė kitas žmogus.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} šios žinutės dar negavo. Jei ištrinsite ją visiems, ji dings be pėdsakų.
+delete_not_arrived	{name} šios žinutės dar negavo. Jei ištrinsite ją visiems, ji dings be pėdsakų. Jei ji jau pakeliui, ten bus rodoma „Ši žinutė ištrinta“.
 delete_arrived	{name} šią žinutę jau turi. Jei ištrinsite ją visiems, abu matysite, kad žinutė ištrinta.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

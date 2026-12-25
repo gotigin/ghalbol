@@ -430,7 +430,7 @@ copy_open	Louvri kont mwen
 copy_use_file	Itilize fichye kont mwen
 copy_new_account	Kòmanse ak yon nouvo kont
 old_ask	Jwenn ansyen mesaj yo ankò
-old_ask_body	Èske ou pèdi mesaj chat sa a, pa egzanp paske ou enstale aplikasyon an ankò? Lòt moun nan ka voye yo ba ou si li dakò. Foto ak mesaj vwa pa tounen. Mesaj ou te efase pou tèt ou sèlman yo tounen.
+old_ask_body	Èske ou pèdi mesaj chat sa a, pa egzanp paske ou enstale aplikasyon an ankò? Lòt moun nan ka voye yo ba ou si li dakò. Foto ak mesaj vwa pa tounen. Mesaj ou te efase pou tèt ou sèlman yo tounen sèlman apre yo fin enstale aplikasyon an ankò.
 old_ask_text	Ansyen mesaj mwen yo pèdi. Èske ou ka voye chat nou an ban mwen ankò?
 msg_old_waiting	Ap tann repons lan
 old_tap	Peze pou reponn
@@ -464,7 +464,7 @@ your_turn_empty	Pèsonn pap tann ou
 your_turn_empty_body	Chat yo parèt isit la lè se lòt moun nan ki ekri an dènye.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} poko resevwa mesaj sa a. Si w efase li pou tout moun, l ap disparèt san kite tras.
+delete_not_arrived	{name} poko resevwa mesaj sa a. Si w efase li pou tout moun, l ap disparèt san kite tras. Si l deja sou wout, y ap wè “Yo efase mesaj sa a” la.
 delete_arrived	{name} gen mesaj sa a deja. Si w efase li pou tout moun, nou toulède ap wè yo efase yon mesaj.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
