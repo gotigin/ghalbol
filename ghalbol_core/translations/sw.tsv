@@ -463,3 +463,7 @@ no_reply_needed	Hakuna haja ya kujibu
 unread_empty	Hakuna ujumbe ambao haujasomwa
 your_turn_empty	Hakuna anayekusubiri
 your_turn_empty_body	Gumzo huonekana hapa mtu mwingine anapokuwa ameandika mwisho.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} bado hajapokea ujumbe huu. Ukiufuta kwa wote, utatoweka bila kuacha alama.
+delete_arrived	{name} tayari ana ujumbe huu. Ukiufuta kwa wote, nyote wawili mtaona kwamba ujumbe umefutwa.

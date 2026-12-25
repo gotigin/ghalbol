@@ -441,3 +441,7 @@ no_reply_needed	Tidak perlu dibalas
 unread_empty	Tiada mesej belum dibaca
 your_turn_empty	Tiada sesiapa menunggu anda
 your_turn_empty_body	Sembang muncul di sini apabila orang lain yang terakhir menulis.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} belum menerima mesej ini. Jika anda memadamnya untuk semua, mesej ini hilang tanpa kesan.
+delete_arrived	{name} sudah menerima mesej ini. Jika anda memadamnya untuk semua, anda berdua akan melihat bahawa satu mesej dipadamkan.

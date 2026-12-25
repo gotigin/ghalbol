@@ -463,3 +463,7 @@ no_reply_needed	Yanıt gerekmiyor
 unread_empty	Okunmamış mesaj yok
 your_turn_empty	Sizi bekleyen yok
 your_turn_empty_body	Son yazan karşı taraf olduğunda sohbetler burada görünür.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} bu mesajı henüz almadı. Herkesten silerseniz iz bırakmadan kaybolur.
+delete_arrived	{name} bu mesajı zaten aldı. Herkesten silerseniz ikiniz de bir mesajın silindiğini görürsünüz.

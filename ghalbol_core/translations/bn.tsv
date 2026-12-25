@@ -441,3 +441,7 @@ no_reply_needed	উত্তরের দরকার নেই
 unread_empty	কোনো অপঠিত মেসেজ নেই
 your_turn_empty	কেউ আপনার অপেক্ষায় নেই
 your_turn_empty_body	অন্যজন শেষে লিখলে চ্যাট এখানে দেখা যায়।
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} এখনও এই মেসেজটি পাননি। সবার জন্য মুছলে এটি কোনো চিহ্ন না রেখে মুছে যাবে।
+delete_arrived	{name} ইতিমধ্যে এই মেসেজটি পেয়েছেন। সবার জন্য মুছলে আপনারা দুজনেই দেখবেন যে একটি মেসেজ মুছে ফেলা হয়েছে।

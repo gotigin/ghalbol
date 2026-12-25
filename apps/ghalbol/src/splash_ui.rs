@@ -1149,6 +1149,16 @@ script_mod! {
                                         draw_text.color: #5A6B7D
                                         draw_text.text_style.font_size: 13
                                     }
+                                    // Asked to remove an own message: what the other person will see.
+                                    message_told := Label{
+                                        visible: false
+                                        width: Fill
+                                        flow: Right{wrap: true}
+                                        padding: Inset{left: 20. right: 20. top: 0. bottom: 8.}
+                                        text: ""
+                                        draw_text.color: #5A6B7D
+                                        draw_text.text_style.font_size: 13
+                                    }
                                     // Rendered apart from the panel: a render applies the declared
                                     // `visible: false` again.
                                     message_choices := View{

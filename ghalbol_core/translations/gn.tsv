@@ -463,3 +463,7 @@ no_reply_needed	Natekotevẽi mbohovái
 unread_empty	Ndaipóri marandu oñemoñe'ẽ'ỹva
 your_turn_empty	Avave nandeharõi
 your_turn_empty_body	Umi ñomongeta ojehechauka ko'ápe pe ambue ohai jave ipahaite.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} ndohupytýi gueteri ko marandu. Rembogue ramo opavavépe g̃uarã, okañýta mba'eve rapykuere'ỹre.
+delete_arrived	{name} oguerekóma ko marandu. Rembogue ramo opavavépe g̃uarã, mokõive pehecháta oñembogue hague peteĩ marandu.

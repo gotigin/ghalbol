@@ -441,3 +441,7 @@ no_reply_needed	Jogap gerek däl
 unread_empty	Okalmadyk habar ýok
 your_turn_empty	Size garaşýan ýok
 your_turn_empty_body	Soňky bolup beýleki adam ýazanda söhbetler şu ýerde görünýär.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} bu habary entek almady. Hemmelerde pozsaňyz, yzsyz ýitip gider.
+delete_arrived	{name} bu habary eýýäm aldy. Hemmelerde pozsaňyz, habaryň pozulandygyny ikiňiz hem görersiňiz.

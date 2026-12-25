@@ -463,3 +463,7 @@ no_reply_needed	Không cần trả lời
 unread_empty	Không có tin nhắn chưa đọc
 your_turn_empty	Không ai đang chờ bạn
 your_turn_empty_body	Cuộc trò chuyện hiện ở đây khi người kia là người viết cuối cùng.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} chưa nhận được tin nhắn này. Nếu bạn xóa với mọi người, tin nhắn sẽ biến mất không để lại dấu vết.
+delete_arrived	{name} đã nhận được tin nhắn này. Nếu bạn xóa với mọi người, cả hai sẽ thấy rằng một tin nhắn đã bị xóa.

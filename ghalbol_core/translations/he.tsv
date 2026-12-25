@@ -463,3 +463,7 @@ no_reply_needed	אין צורך בתשובה
 unread_empty	אין הודעות שלא נקראו
 your_turn_empty	אף אחד לא מחכה לכם
 your_turn_empty_body	צ׳אטים מופיעים כאן כשהצד השני כתב אחרון.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	ההודעה הזאת עוד לא הגיעה אל {name}. אם תמחקו אותה אצל כולם, היא תיעלם בלי להשאיר סימן.
+delete_arrived	ההודעה הזאת כבר הגיעה אל {name}. אם תמחקו אותה אצל כולם, שני הצדדים יראו שנמחקה הודעה.

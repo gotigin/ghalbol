@@ -463,3 +463,7 @@ no_reply_needed	Akudingeki impendulo
 unread_empty	Awukho umlayezo ongafundiwe
 your_turn_empty	Akekho okulindile
 your_turn_empty_body	Izingxoxo zivela lapha uma omunye umuntu ebhale okokugcina.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	U-{name} akakawutholi lo mlayezo. Uma uwusula kuwo wonke umuntu, uzonyamalala ungashiyi mkhondo.
+delete_arrived	U-{name} usenawo lo mlayezo. Uma uwusula kuwo wonke umuntu, nobabili nizobona ukuthi kukhona umlayezo osuliwe.

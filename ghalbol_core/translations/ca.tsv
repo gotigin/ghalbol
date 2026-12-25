@@ -441,3 +441,7 @@ no_reply_needed	No cal respondre
 unread_empty	No hi ha missatges sense llegir
 your_turn_empty	Ningú no t’espera
 your_turn_empty_body	Els xats apareixen aquí quan l’altra persona ha escrit l’última.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} encara no ha rebut aquest missatge. Si el suprimeixes per a tothom, desapareixerà sense deixar rastre.
+delete_arrived	{name} ja té aquest missatge. Si el suprimeixes per a tothom, tots dos veureu que s'ha suprimit un missatge.

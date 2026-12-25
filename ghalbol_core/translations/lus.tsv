@@ -463,3 +463,7 @@ no_reply_needed	Chhan a ngai lo
 unread_empty	Thuchah chhiar loh a awm lo
 your_turn_empty	Tumahin an nghak lo che
 your_turn_empty_body	Mi dangin a ziah hnuhnun ber chuan chat-te chu hetah hian a lang ang.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} hian he thuchah hi a la dawng lo. Mi zawng tan i paih chuan chhinchhiahna awm lovin a bo ang.
+delete_arrived	{name} hian he thuchah hi a dawng tawh. Mi zawng tan i paih chuan in pahnih hian thuchah paih a nih tih in hmu ang.

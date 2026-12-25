@@ -463,3 +463,7 @@ no_reply_needed	لا حاجة للرد
 unread_empty	لا توجد رسائل غير مقروءة
 your_turn_empty	لا أحد ينتظرك
 your_turn_empty_body	تظهر المحادثات هنا عندما يكون الطرف الآخر آخر من كتب.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	لم تصل هذه الرسالة إلى {name} بعد. إذا حذفتها لدى الجميع فستختفي دون أثر.
+delete_arrived	وصلت هذه الرسالة إلى {name} بالفعل. إذا حذفتها لدى الجميع فسيرى كلاكما أن رسالة قد حُذفت.

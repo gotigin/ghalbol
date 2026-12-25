@@ -441,3 +441,7 @@ no_reply_needed	Þarf ekki svar
 unread_empty	Engin ólesin skilaboð
 your_turn_empty	Enginn bíður eftir þér
 your_turn_empty_body	Spjall birtist hér þegar hinn aðilinn skrifaði síðast.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} hefur ekki fengið þessi skilaboð enn. Ef þú eyðir þeim hjá öllum hverfa þau sporlaust.
+delete_arrived	{name} hefur þegar fengið þessi skilaboð. Ef þú eyðir þeim hjá öllum sjáið þið bæði að skilaboðum var eytt.

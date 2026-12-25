@@ -870,10 +870,21 @@ pub fn pin_message(peer_public_key_hex: &str, message_id: &str, pinned: bool) ->
     send_change(peer_public_key_hex, text, kind, message_id)
 }
 
-/// Remove one of our own messages here and on the other person's device.
+/// Remove one of our own messages here and on the other person's device. What the other device does
+/// not have yet is taken out of the mailbox, so that nobody there learns of it.
 pub fn delete_for_everyone(peer_public_key_hex: &str, message_id: &str) -> Result<(), String> {
     send_change(peer_public_key_hex, "", AboutKind::Delete, message_id)?;
     refresh_preview(peer_public_key_hex)
+}
+
+/// Whether the other device has this own message, as far as its receipts say.
+pub fn has_arrived(peer_public_key_hex: &str, message_id: &str) -> bool {
+    let rows = require_contact_pk(peer_public_key_hex).ok().and_then(|peer| {
+        let ns = crate::dm_event_handler::active_app_namespace()?;
+        crate::dm_transcript_store::load_merged(&ns, &[peer], None).ok()
+    });
+    let row = rows.into_iter().flatten().find(|l| l.message_id.as_deref() == Some(message_id));
+    row.is_none_or(|l| !l.outgoing || !matches!(l.delivery.as_str(), "pending" | "failed" | "sent"))
 }
 
 /// Remove a message on this device only.
@@ -936,6 +947,13 @@ fn send_change(
     }
     if kind == AboutKind::Edit && !(target.outgoing && crate::chat_about::is_text(&target)) {
         return Err("Only your own text can be edited".into());
+    }
+    if kind == AboutKind::Delete {
+        // Before the deletion is stored: that one makes a message here say that it was deleted.
+        let ids = crate::dm_transcript_store::take_back(&ns, &peer, &about.id).map_err(|e| e.to_string())?;
+        if !ids.is_empty() {
+            crate::delivery_runtime::taken_back(&peer, &ids);
+        }
     }
     send_about(&peer, text, Some(&about))
 }

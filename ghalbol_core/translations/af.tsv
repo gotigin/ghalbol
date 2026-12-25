@@ -463,3 +463,7 @@ no_reply_needed	Geen antwoord nodig nie
 unread_empty	Geen ongeleesde boodskappe nie
 your_turn_empty	Niemand wag vir jou nie
 your_turn_empty_body	Kletse verskyn hier wanneer die ander persoon laaste geskryf het.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} het hierdie boodskap nog nie ontvang nie. As jy dit vir almal skrap, verdwyn dit sonder ’n spoor.
+delete_arrived	{name} het reeds hierdie boodskap. As jy dit vir almal skrap, sien julle albei dat ’n boodskap geskrap is.

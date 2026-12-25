@@ -463,3 +463,7 @@ no_reply_needed	M'hemmx bżonn risposta
 unread_empty	M'hemm l-ebda messaġġ mhux moqri
 your_turn_empty	Ħadd mhu qed jistenniek
 your_turn_empty_body	Iċ-chats jidhru hawn meta l-persuna l-oħra tkun kitbet l-aħħar.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	Dan il-messaġġ għadu ma wasalx għand {name}. Jekk tħassru għal kulħadd, jisparixxi mingħajr traċċa.
+delete_arrived	Dan il-messaġġ diġà wasal għand {name}. Jekk tħassru għal kulħadd, it-tnejn li intom taraw li tħassar messaġġ.

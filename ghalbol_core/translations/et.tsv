@@ -441,3 +441,7 @@ no_reply_needed	Vastust pole vaja
 unread_empty	Lugemata sõnumeid pole
 your_turn_empty	Keegi ei oota sind
 your_turn_empty_body	Vestlused ilmuvad siia, kui viimasena kirjutas teine inimene.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} pole seda sõnumit veel saanud. Kui kustutad selle kõigi jaoks, kaob see jäljetult.
+delete_arrived	{name} on selle sõnumi juba saanud. Kui kustutad selle kõigi jaoks, näete mõlemad, et sõnum kustutati.

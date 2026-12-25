@@ -441,3 +441,7 @@ no_reply_needed	Atbilde nav vajadzīga
 unread_empty	Nav nelasītu ziņu
 your_turn_empty	Neviens jūs negaida
 your_turn_empty_body	Tērzēšanas šeit parādās, kad pēdējais rakstījis otrs cilvēks.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} šo ziņu vēl nav saņēmis(-usi). Ja izdzēsīsiet to visiem, tā pazudīs bez pēdām.
+delete_arrived	{name} šo ziņu jau ir saņēmis(-usi). Ja izdzēsīsiet to visiem, abi redzēsiet, ka ziņa tika izdzēsta.

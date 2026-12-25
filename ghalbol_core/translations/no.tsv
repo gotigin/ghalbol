@@ -463,3 +463,7 @@ no_reply_needed	Trenger ikke svar
 unread_empty	Ingen uleste meldinger
 your_turn_empty	Ingen venter på deg
 your_turn_empty_body	Chatter vises her når den andre skrev sist.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} har ikke fått denne meldingen ennå. Hvis du sletter den for alle, forsvinner den sporløst.
+delete_arrived	{name} har allerede denne meldingen. Hvis du sletter den for alle, ser dere begge at en melding ble slettet.

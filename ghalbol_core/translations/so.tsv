@@ -463,3 +463,7 @@ no_reply_needed	Jawaab looma baahna
 unread_empty	Ma jirto fariin aan la akhrin
 your_turn_empty	Cidna kuma sugayso
 your_turn_empty_body	Sheekooyinku halkan ayay ka soo muuqdaan marka qofka kale uu ugu dambeeyay qoraalka.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} weli ma helin fariintan. Haddii aad u tirtirto qof walba, way baaba'aysaa iyada oo aan raad ka tegin.
+delete_arrived	{name} hore ayuu u helay fariintan. Haddii aad u tirtirto qof walba, labadiinuba waxaad arki doontaan in fariin la tirtiray.

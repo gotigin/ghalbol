@@ -463,3 +463,7 @@ no_reply_needed	መልስ አያስፈልግም
 unread_empty	ያልተነበበ መልዕክት የለም
 your_turn_empty	ማንም እየጠበቀዎት አይደለም
 your_turn_empty_body	ሌላው ሰው መጨረሻ ላይ ሲጽፍ ውይይቶች እዚህ ይታያሉ።
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} ይህን መልዕክት ገና አልደረሰውም። ለሁሉም ከሰረዙት ያለ ምንም ዱካ ይጠፋል።
+delete_arrived	{name} ይህ መልዕክት አስቀድሞ ደርሶታል። ለሁሉም ከሰረዙት መልዕክት እንደተሰረዘ ሁለታችሁም ታያላችሁ።

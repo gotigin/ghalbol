@@ -441,3 +441,7 @@ no_reply_needed	Geen antwoord nodig
 unread_empty	Geen ongelezen berichten
 your_turn_empty	Niemand wacht op je
 your_turn_empty_body	Chats verschijnen hier als de ander het laatst heeft geschreven.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} heeft dit bericht nog niet ontvangen. Als je het voor iedereen verwijdert, verdwijnt het spoorloos.
+delete_arrived	{name} heeft dit bericht al. Als je het voor iedereen verwijdert, zien jullie allebei dat er een bericht is verwijderd.

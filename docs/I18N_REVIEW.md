@@ -85,6 +85,10 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   `your_turn_empty_body` (which chats the list shows) added to every pack by Claude. Not read by native speakers.
   `filter_all` and `filter_unread` speak of chats, so their gender and number follow the pack's word for a chat.
   Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
+- 2026-12-25: `delete_not_arrived` and `delete_arrived` (what the other person sees after a deletion) added to
+  every pack by Claude. Not read by native speakers. `{name}` is a person of unknown gender. Check that the
+  first one promises only what it says: gone without a trace, because it never arrived.
+  Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

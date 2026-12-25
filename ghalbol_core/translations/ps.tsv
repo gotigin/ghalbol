@@ -463,3 +463,7 @@ no_reply_needed	ځواب ته اړتیا نشته
 unread_empty	هېڅ نالوستی پیغام نشته
 your_turn_empty	هېڅوک ستاسو په تمه نه دي
 your_turn_empty_body	کله چې بل کس وروستی لیکلي وي، چیټونه دلته ښکاري.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} ته دا پیغام لا نه دی رسېدلی. که یې د ټولو لپاره ړنګ کړئ، بې نښې به ورک شي.
+delete_arrived	{name} ته دا پیغام رسېدلی دی. که یې د ټولو لپاره ړنګ کړئ، تاسو دواړه به وګورئ چې یو پیغام ړنګ شوی دی.

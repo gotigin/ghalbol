@@ -463,3 +463,7 @@ no_reply_needed	ꯄꯥꯎꯈꯨꯝ ꯃꯊꯧ ꯇꯥꯗꯦ
 unread_empty	ꯄꯥꯗ꯭ꯔꯤꯕ ꯃꯦꯁꯦꯖ ꯂꯩꯇꯦ
 your_turn_empty	ꯀꯅꯥꯅꯁꯨ ꯅꯍꯥꯛꯄꯨ ꯉꯥꯏꯗꯦ
 your_turn_empty_body	ꯑꯇꯣꯞꯄ ꯃꯤ ꯑꯗꯨꯅ ꯑꯔꯣꯏꯕꯗ ꯏꯕ ꯃꯇꯃꯗ ꯆꯦꯠꯁꯤꯡ ꯃꯐꯃꯁꯤꯗ ꯎꯒꯅꯤ꯫
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} ꯅ ꯃꯦꯁꯦꯖ ꯑꯁꯤ ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕ ꯐꯪꯗ꯭ꯔꯤ꯫ ꯄꯨꯝꯅꯃꯛꯀꯤꯗꯃꯛ ꯃꯨꯠꯊꯠꯂꯕꯗꯤ ꯈꯨꯗꯝ ꯑꯃꯠꯇ ꯂꯩꯇꯅ ꯃꯥꯡꯈꯤꯒꯅꯤ꯫
+delete_arrived	{name} ꯅ ꯃꯦꯁꯦꯖ ꯑꯁꯤ ꯐꯪꯈ꯭ꯔꯦ꯫ ꯄꯨꯝꯅꯃꯛꯀꯤꯗꯃꯛ ꯃꯨꯠꯊꯠꯂꯕꯗꯤ ꯃꯦꯁꯦꯖ ꯑꯃ ꯃꯨꯠꯊꯠꯈ꯭ꯔꯦ ꯍꯥꯏꯕ ꯅꯈꯣꯏ ꯑꯅꯤꯃꯛꯅ ꯎꯒꯅꯤ꯫

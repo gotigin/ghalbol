@@ -463,3 +463,7 @@ no_reply_needed	不用回覆
 unread_empty	沒有未讀訊息
 your_turn_empty	沒有人在等你
 your_turn_empty_body	對方最後發言的聊天會顯示在這裡。
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} 還沒有收到這則訊息。如果為所有人刪除，它會消失，不留痕跡。
+delete_arrived	{name} 已經收到這則訊息。如果為所有人刪除，你們雙方都會看到有一則訊息已刪除。

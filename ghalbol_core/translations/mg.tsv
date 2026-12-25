@@ -463,3 +463,7 @@ no_reply_needed	Tsy mila valiny
 unread_empty	Tsy misy hafatra tsy voavaky
 your_turn_empty	Tsy misy miandry anao
 your_turn_empty_body	Miseho eto ny resaka rehefa ny olona iray no nanoratra farany.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	Mbola tsy naharay ity hafatra ity i {name}. Raha fafanao ho an'ny rehetra izy, dia ho foana tsy misy soritra.
+delete_arrived	Efa manana ity hafatra ity i {name}. Raha fafanao ho an'ny rehetra izy, dia samy hahita ianareo roa fa nisy hafatra voafafa.

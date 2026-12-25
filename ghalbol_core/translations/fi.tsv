@@ -441,3 +441,7 @@ no_reply_needed	Ei vaadi vastausta
 unread_empty	Ei lukemattomia viestejä
 your_turn_empty	Kukaan ei odota sinua
 your_turn_empty_body	Keskustelut näkyvät täällä, kun toinen on kirjoittanut viimeksi.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} ei ole vielä saanut tätä viestiä. Jos poistat sen kaikilta, se katoaa jäljettömiin.
+delete_arrived	{name} on jo saanut tämän viestin. Jos poistat sen kaikilta, näette molemmat, että viesti poistettiin.

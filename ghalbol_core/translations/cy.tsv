@@ -441,3 +441,7 @@ no_reply_needed	Dim angen ateb
 unread_empty	Dim negeseuon heb eu darllen
 your_turn_empty	Does neb yn aros amdanoch
 your_turn_empty_body	Mae sgyrsiau’n ymddangos yma pan mai’r person arall ysgrifennodd ddiwethaf.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	Nid yw {name} wedi cael y neges hon eto. Os dilëwch hi i bawb, bydd yn diflannu heb adael ôl.
+delete_arrived	Mae'r neges hon gan {name} yn barod. Os dilëwch hi i bawb, bydd y ddau ohonoch yn gweld bod neges wedi'i dileu.

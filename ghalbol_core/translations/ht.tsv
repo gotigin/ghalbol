@@ -463,3 +463,7 @@ no_reply_needed	Pa bezwen reponn
 unread_empty	Pa gen mesaj ki pa li
 your_turn_empty	Pèsonn pap tann ou
 your_turn_empty_body	Chat yo parèt isit la lè se lòt moun nan ki ekri an dènye.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} poko resevwa mesaj sa a. Si w efase li pou tout moun, l ap disparèt san kite tras.
+delete_arrived	{name} gen mesaj sa a deja. Si w efase li pou tout moun, nou toulède ap wè yo efase yon mesaj.

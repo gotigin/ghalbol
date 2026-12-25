@@ -463,3 +463,7 @@ no_reply_needed	Nem kell válasz
 unread_empty	Nincs olvasatlan üzenet
 your_turn_empty	Senki sem vár Önre
 your_turn_empty_body	A csevegések akkor jelennek meg itt, ha a másik fél írt utoljára.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} még nem kapta meg ezt az üzenetet. Ha mindenkinél törli, nyomtalanul eltűnik.
+delete_arrived	{name} már megkapta ezt az üzenetet. Ha mindenkinél törli, mindketten látják, hogy egy üzenetet töröltek.

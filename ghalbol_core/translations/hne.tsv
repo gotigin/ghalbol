@@ -441,3 +441,7 @@ no_reply_needed	जवाब के जरूरत नइ हे
 unread_empty	कोनो बिन पढ़े संदेस नइ हे
 your_turn_empty	कोनो तुंहर अगोरा नइ करत हे
 your_turn_empty_body	जब दूसर मनखे आखिर मा लिखे हे, तब चैट इहाँ दिखथे।
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} ला ए संदेस अभी नइ मिले हे। सबो बर मिटाहू त ए बिना कोनो चिन्हा के गायब हो जाही।
+delete_arrived	{name} ला ए संदेस मिल गे हे। सबो बर मिटाहू त तुमन दूनो देखहू कि संदेस मिटाय गे हे।

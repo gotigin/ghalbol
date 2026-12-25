@@ -441,3 +441,7 @@ no_reply_needed	जवाब के जरूरत नञ हे
 unread_empty	कोई बिना पढ़ल संदेश नञ हे
 your_turn_empty	कोई अपने के इंतजार नञ कर रहल हे
 your_turn_empty_body	जब सामने वाला आखिर में लिखलक हे, तब चैट हियाँ देखाई दे हे।
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} के ई संदेश अभी नञ मिलल हे। सबके ला मिटइबऽ त ई बिना कोई निशान के गायब हो जइतइ।
+delete_arrived	{name} के ई संदेश मिल चुकल हे। सबके ला मिटइबऽ त दुन्नो अदमी देखबऽ कि संदेश मिटावल गेल हे।
