@@ -289,7 +289,7 @@ Before changing ack policy, verify:
 6. **Sender outbox:** resend **text** only until `ack_received` or `ack_read`.
 7. **Never** skip `ack_received` because native still has a stale foreground peer after the UI exited.
 8. **Read retry throttle:** after a successful wire `ack_read`, set `last_send_ms`; do not resend the same id until `OUTBOX_RESEND_INTERVAL_MS` unless never sent.
-9. **Room-enter / leave backlog:** **`dispatch_read_ack_pass`** — seed only when `received_at_ms` set, `read_ack_sent: false`, and `received_at_ms ≤ cutoff_ms` (`chat_room_exit_at_ms` or live session); one drain pass; no multi-hundred-round bursts.
+9. **Room-enter / leave backlog:** **`dispatch_read_ack_pass`** — seed only when `received_at_ms` set, `read_ack_sent: false`, and `received_at_ms ≤ cutoff_ms` (`chat_room_exit_at_ms`, or now while the chat is open); one drain pass; no multi-hundred-round bursts.
 10. **Read-ack eligibility:** never queue `ack_read` without **`received_at_ms`** (not received locally). **`ack_received`** on the wire includes **`received_at_ms`** (recipient authority; stable on duplicate text).
 11. **Poll emit gate:** `GossipChatEvent::DmMessage` for acks only when outbox/transcript state actually advances (see DESIGN.md § Room open — near-single-shot read acks).
 12. **`apply_inbound_ack`:** return `stores_updated = false` when `patch_outgoing_delivery` / `patch_inbound_read_ack_sent` returns unchanged.

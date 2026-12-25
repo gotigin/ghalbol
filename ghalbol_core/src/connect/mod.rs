@@ -20,7 +20,9 @@ pub mod ui_session;
 pub mod util;
 pub mod worker;
 
-pub use chat_room_session::{chat_room_session_at_ms, freeze_open_chat_room_session};
+pub use chat_room_session::freeze_open_chat_room_session;
+#[cfg(test)]
+pub(crate) use chat_room_session::{clear_chat_room_session, set_chat_room_session_at_ms};
 
 pub use notify::{
     notify_dm_presence_wake, notify_network_change, notify_relay_refresh,
