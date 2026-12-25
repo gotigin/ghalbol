@@ -238,6 +238,8 @@ fn chosen_people(app_namespace: &str) -> Result<Vec<Person>, String> {
 struct LastCopy {
     contacts: u64,
     people: Vec<Person>,
+    /// The person's own ones: address hidden, name, language…
+    settings: serde_json::Value,
     chats: Option<(std::time::SystemTime, u64)>,
     screen_lock: bool,
     at: Option<Instant>,
@@ -291,20 +293,26 @@ fn refresh_google_copy(app_namespace: &str, last: &mut LastCopy) -> Result<(), S
     }
     let contacts = contacts_v1::contacts_change_version();
     let chats = crate::dm_transcript_store::chats_stamp(app_namespace);
-    let unchanged = contacts == last.contacts && (chats == last.chats || !settings.messages);
+    let own_settings = crate::preferences_v1::export_for_copy(&cfg).map_err(|e| e.to_string())?;
+    let same_settings = own_settings == last.settings;
+    let unchanged =
+        same_settings && contacts == last.contacts && (chats == last.chats || !settings.messages);
     // Android asked for the copy while there was no screen lock, got nothing, and must be told again.
     let screen_lock = screen_lock_set();
     let lock_is_new = screen_lock && !last.screen_lock;
     if unchanged && !lock_is_new && last.at.is_some() {
         return Ok(());
     }
-    // Every message changes the contact list too, so messages wait. A change of people does not.
+    // Every message changes the contact list too, so messages wait. A change of people or
+    // settings does not.
     let people = chosen_people(app_namespace)?;
-    if people == last.people && !lock_is_new && last.at.is_some_and(|at| at.elapsed() < MESSAGES_EVERY) {
+    let only_messages = people == last.people && same_settings && !lock_is_new;
+    if only_messages && last.at.is_some_and(|at| at.elapsed() < MESSAGES_EVERY) {
         return Ok(());
     }
     GoogleFiles::new(&cfg)?.write(&cfg, &ident, settings.messages, now_ms())?;
-    *last = LastCopy { contacts, people, chats, screen_lock, at: Some(Instant::now()) };
+    let at = Some(Instant::now());
+    *last = LastCopy { contacts, people, settings: own_settings, chats, screen_lock, at };
     tell_backup_service();
     Ok(())
 }
@@ -353,6 +361,13 @@ mod tests {
         assert!(!renews(), "a message, and a stranger");
         host::remove_contact(NS, FRIEND).unwrap();
         assert!(renews(), "removed");
+        for hide in [true, false] {
+            host::set_hide_address(NS, hide).unwrap();
+            assert!(renews(), "address hidden: {hide}");
+        }
+        host::set_ui_locale(NS, "ur").unwrap();
+        assert!(renews(), "language");
+        assert!(!renews(), "nothing changed since");
     }
 
     /// The fingerprint only fetches the password for `unlock`.
