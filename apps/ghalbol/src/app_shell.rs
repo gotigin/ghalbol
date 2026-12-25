@@ -1372,7 +1372,6 @@ impl App {
         let _ = host::end_call();
         self.call_open = false;
         self.painted_call_strip.clear();
-        self.painted_call_strip_error = false;
         if self.page == "scan" {
             self.end_qr_scan_ui();
         }
@@ -1724,13 +1723,42 @@ impl App {
     pub(crate) fn clear_chat_notice(&mut self) {
         self.chat_notice.clear();
         self.chat_notice_error = false;
+        self.chat_notice_until = None;
         self.painted_call_strip.clear();
-        self.painted_call_strip_error = false;
     }
 
-    pub(crate) fn set_chat_notice(&mut self, msg: String, is_error: bool) {
+    fn show_chat_notice(&mut self, cx: &mut Cx, msg: String, is_error: bool) {
         self.chat_notice = crate::chat_helpers::clamp_ui_display_line(&msg);
         self.chat_notice_error = is_error;
+        self.chat_notice_until = Some(std::time::Instant::now() + notice_time(&self.chat_notice));
+        // The same words again are a new notice.
+        self.painted_notice.clear();
+        self.paint_chat_notice(cx);
+    }
+
+    /// Show the notice, and take it away when its time is over.
+    pub(crate) fn paint_chat_notice(&mut self, cx: &mut Cx) {
+        if self.chat_notice_until.is_some_and(|until| until <= std::time::Instant::now()) {
+            self.chat_notice.clear();
+            self.chat_notice_until = None;
+        }
+        if self.painted_notice == self.chat_notice {
+            return;
+        }
+        self.painted_notice = self.chat_notice.clone();
+        // Notices are written in English; read them in the chosen language here, at the screen.
+        let line = if self.chat_notice_error {
+            i18n::shown_error(&self.chat_notice)
+        } else {
+            i18n::shown(&self.chat_notice)
+        };
+        let shown = !line.is_empty();
+        let error = self.chat_notice_error;
+        self.ui.label(cx, ids!(notice_lbl)).set_text(cx, &line);
+        self.ui.label(cx, ids!(error_lbl)).set_text(cx, &line);
+        self.ui.widget(cx, ids!(notice_box)).set_visible(cx, shown && !error);
+        self.ui.widget(cx, ids!(error_box)).set_visible(cx, shown && error);
+        self.ui.view(cx, ids!(chat_area)).redraw(cx);
     }
 
     /// The password and private key fields are off screen: none keeps the keyboard, and the phone
@@ -1767,46 +1795,28 @@ impl App {
 
     /// Status line above the transcript / call chrome.
     /// Error notices beat the call banner so mute/dial failures stay visible on poll.
-    pub(crate) fn chat_status_text(&self, call: &str) -> (String, bool) {
-        resolve_chat_status_line(
-            call,
-            &self.chat_notice,
-            self.chat_notice_error,
-            &self.delivery_hint,
-        )
-    }
-
+    /// The line above the transcript: the call, or else what the mailbox reports.
     pub(crate) fn paint_chat_status_line(&mut self, cx: &mut Cx, call: &str) {
-        let (line, is_error) = self.chat_status_text(call);
-        if line == self.painted_call_strip && is_error == self.painted_call_strip_error {
+        let line = if call.is_empty() { self.delivery_hint.clone() } else { call.to_string() };
+        if line == self.painted_call_strip {
             return;
         }
         self.painted_call_strip = line.clone();
-        self.painted_call_strip_error = is_error;
-        let err_flag = if is_error { "1" } else { "0" };
-        // Engine banners and notices are written in English; read them in
-        // the chosen language here, at the screen.
-        let line = if is_error {
-            i18n::shown_error(&line)
-        } else {
-            i18n::shown(&line)
-        };
+        // Both are written in English; read them in the chosen language here, at the screen.
+        let line = i18n::shown(&line);
         script_eval!(cx, {
             mod.state.call_line = #(line)
-            mod.state.call_line_is_error = #(err_flag)
             ui.chat_log.render()
         });
     }
 
-    /// Status line above the transcript (attach / QR picture / join results).
+    /// What came of something the person did (attach / QR picture / join results).
     pub(crate) fn show_call_line(&mut self, cx: &mut Cx, msg: String) {
-        self.set_chat_notice(msg, false);
-        self.paint_chat_status_line(cx, &host::call_banner());
+        self.show_chat_notice(cx, msg, false);
     }
 
     pub(crate) fn show_chat_error(&mut self, cx: &mut Cx, msg: String) {
-        self.set_chat_notice(msg, true);
-        self.paint_chat_status_line(cx, &host::call_banner());
+        self.show_chat_notice(cx, msg, true);
     }
 
     pub(crate) fn show_attach_result(&mut self, cx: &mut Cx, sent: Result<(), String>) {
@@ -1891,26 +1901,9 @@ pub(crate) fn invite_join_error_targets_chat(
     !open_peer.is_empty() && page.is_empty() && !ui_locked
 }
 
-/// Pure priority for the chat/call status strip (unit-tested).
-pub(crate) fn resolve_chat_status_line(
-    call: &str,
-    notice: &str,
-    notice_error: bool,
-    delivery_hint: &str,
-) -> (String, bool) {
-    if notice_error && !notice.is_empty() {
-        return (notice.to_string(), true);
-    }
-    if !call.is_empty() {
-        return (call.to_string(), false);
-    }
-    if !notice.is_empty() {
-        return (notice.to_string(), false);
-    }
-    if !delivery_hint.is_empty() {
-        return (delivery_hint.to_string(), false);
-    }
-    (String::new(), false)
+/// How long a notice stays: long enough to read it.
+fn notice_time(words: &str) -> std::time::Duration {
+    std::time::Duration::from_millis(3000 + 60 * words.chars().count() as u64)
 }
 
 /// Which fields of a page hold a password: `paste_input`, `pk_input`, `alias_input`.
@@ -1921,7 +1914,7 @@ fn secret_fields(page: &str) -> [bool; 3] {
 
 #[cfg(test)]
 mod chat_status_tests {
-    use super::{invite_join_error_targets_chat, resolve_chat_status_line, screen_allowed};
+    use super::{invite_join_error_targets_chat, notice_time, screen_allowed};
 
     #[test]
     fn a_locked_app_has_only_the_password_screen_and_the_call() {
@@ -1944,35 +1937,8 @@ mod chat_status_tests {
     }
 
     #[test]
-    fn error_notice_beats_call_banner() {
-        let (line, err) = resolve_chat_status_line(
-            "Connected",
-            "Microphone unavailable",
-            true,
-            "",
-        );
-        assert!(err);
-        assert_eq!(line, "Microphone unavailable");
-    }
-
-    #[test]
-    fn call_banner_beats_success_notice_and_hint() {
-        let (line, err) = resolve_chat_status_line("Calling…", "File queued", false, "Offline");
-        assert!(!err);
-        assert_eq!(line, "Calling…");
-    }
-
-    #[test]
-    fn notice_beats_delivery_hint_without_call() {
-        let (line, err) = resolve_chat_status_line("", "Added", false, "Mailbox down");
-        assert!(!err);
-        assert_eq!(line, "Added");
-    }
-
-    #[test]
-    fn delivery_hint_when_nothing_else() {
-        let (line, err) = resolve_chat_status_line("", "", false, "Queued until online");
-        assert!(!err);
-        assert_eq!(line, "Queued until online");
+    fn a_longer_notice_stays_longer() {
+        assert!(notice_time("Added").as_secs() < 4);
+        assert!(notice_time(&"word ".repeat(20)).as_secs() >= 9);
     }
 }

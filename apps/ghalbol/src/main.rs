@@ -100,11 +100,16 @@ pub struct App {
     /// Shown above the transcript when the delivery mailbox is down after a send.
     #[rust]
     delivery_hint: String,
-    /// Ephemeral chat/call feedback shown above the transcript (survives poll ticks).
+    /// What came of something the person did, shown over the end of the chat for a while.
     #[rust]
     chat_notice: String,
     #[rust]
     chat_notice_error: bool,
+    #[rust]
+    chat_notice_until: Option<std::time::Instant>,
+    /// The notice as it is on screen.
+    #[rust]
+    painted_notice: String,
     #[rust]
     namespace: String,
     #[rust]
@@ -339,8 +344,6 @@ pub struct App {
     /// Last status strip painted above the transcript (skip `chat_log.render` on poll).
     #[rust]
     painted_call_strip: String,
-    #[rust]
-    painted_call_strip_error: bool,
 }
 
 impl AppMain for App {
@@ -384,7 +387,6 @@ impl AppMain for App {
                     selected_pk: ""
                     selected_title: "Select a chat"
                     call_line: ""
-                    call_line_is_error: ""
                     open_gen: 0
                     play_gen: 0
                     play_path: ""
@@ -440,6 +442,7 @@ impl App {
                 self.sync_only_chat(cx);
             }
             self.show_voice_bar_again(cx);
+            self.painted_notice.clear();
         }
         self.watch_voice_slide(cx, event);
         if self.namespace.is_empty() {

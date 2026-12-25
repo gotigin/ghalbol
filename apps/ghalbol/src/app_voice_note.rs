@@ -238,7 +238,6 @@ impl App {
             Ok(()) => {
                 self.voice.waiting.remove(&peer);
                 self.sync_voice_bar(cx);
-                self.show_call_line(cx, "Voice note sent".into());
                 self.refresh_transcript(cx);
             }
             Err(e) => {

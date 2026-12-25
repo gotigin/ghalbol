@@ -727,10 +727,7 @@ script_mod! {
                                                     max_lines: 4
                                                     text_overflow: Ellipsis
                                                     text: state.call_line
-                                                    if state.call_line_is_error == "1"
-                                                        draw_text.color: #C62828
-                                                    else
-                                                        draw_text.color: #7A8B9C
+                                                    draw_text.color: #7A8B9C
                                                 }
                                             }
                                             // Two statements (see roster_list): `if … else
@@ -1060,6 +1057,50 @@ script_mod! {
                                                     else
                                                         ReactionRow{ chip.faces.text: line.reactions }
                                                 }
+                                            }
+                                        }
+                                    }
+                                    // What came of something the person did (`paint_chat_notice`).
+                                    View{
+                                        width: Fill
+                                        height: Fill
+                                        flow: Down
+                                        align: Align{x: 0.5 y: 1.0}
+                                        padding: Inset{left: 14. right: 14. bottom: 12.}
+                                        notice_box := RoundedView{
+                                            visible: false
+                                            width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                            height: Fit
+                                            flow: Down
+                                            padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
+                                            draw_bg.border_radius: 16.0
+                                            draw_bg.border_size: 0.0
+                                            draw_bg.color: #2B3A4E
+                                            notice_lbl := Label{
+                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                max_lines: 4
+                                                text_overflow: Ellipsis
+                                                text: ""
+                                                draw_text.color: #FFFFFF
+                                                draw_text.text_style.font_size: 13
+                                            }
+                                        }
+                                        error_box := RoundedView{
+                                            visible: false
+                                            width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                            height: Fit
+                                            flow: Down
+                                            padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
+                                            draw_bg.border_radius: 16.0
+                                            draw_bg.border_size: 0.0
+                                            draw_bg.color: #B3261E
+                                            error_lbl := Label{
+                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                max_lines: 4
+                                                text_overflow: Ellipsis
+                                                text: ""
+                                                draw_text.color: #FFFFFF
+                                                draw_text.text_style.font_size: 13
                                             }
                                         }
                                     }

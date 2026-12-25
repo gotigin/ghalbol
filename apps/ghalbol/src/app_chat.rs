@@ -355,7 +355,8 @@ impl App {
             host::open_local_file(&path).map(|()| "Opened".into())
         };
         let note = match &msg {
-            Ok(text) if action != "file" || save_instead => {
+            // A note that plays shows it itself.
+            Ok(text) if !matches!(action.as_str(), "file" | "voice") || save_instead => {
                 text.clone()
             }
             Err(e) => e.clone(),
@@ -1345,6 +1346,7 @@ impl App {
             }
         }
         self.sync_voice_bar(cx);
+        self.paint_chat_notice(cx);
         // Voice-note play progress (VOICE_MESSAGES_PLAN optional progress follow-up).
         match host::voice_play_progress() {
             Some((_, elapsed, _)) => {
