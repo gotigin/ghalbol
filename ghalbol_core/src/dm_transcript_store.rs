@@ -706,9 +706,10 @@ fn delivery_rank(delivery: &str) -> i32 {
         "failed" => 1,
         "sent" => 2,
         "delivered" => 3,
-        "read" => 4,
+        // A large file can arrive while the app of the other person is closed, and be seen later.
         "downloaded" => 4,
-        "played" => 5,
+        "read" => 5,
+        "played" => 6,
         _ => 0,
     }
 }
@@ -1397,7 +1398,7 @@ pub fn awaits_receipts(app_namespace: &str, since_ms: i64) -> Result<bool, Trans
         .filter_map(StoredChatLine::from_json)
         .any(|row| {
             row.outgoing
-                && matches!(row.delivery.as_str(), "sent" | "delivered")
+                && matches!(row.delivery.as_str(), "sent" | "delivered" | "downloaded")
                 && row.created_at_ms.unwrap_or(0) >= since_ms
         }))
 }
@@ -1788,7 +1789,8 @@ mod tests {
 
     #[test]
     fn delivery_rank_monotonic_read_wins() {
-        assert!(delivery_rank("read") > delivery_rank("delivered"));
+        assert!(delivery_rank("downloaded") > delivery_rank("delivered"));
+        assert!(delivery_rank("read") > delivery_rank("downloaded"));
         assert!(delivery_rank("delivered") > delivery_rank("sent"));
         assert!(delivery_rank("read") > delivery_rank("pending"));
         assert!(delivery_rank("played") > delivery_rank("read"));

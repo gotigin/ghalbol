@@ -47,6 +47,9 @@ pub(crate) enum Say {
     Ready,
     /// Either side: its addresses for a direct path, as JSON.
     Path(Vec<u8>),
+    /// Sender: a small file whose message is in the mailbox too. `head` is that message, sealed as
+    /// for the mailbox, without the `size` bytes of the file.
+    Small { size: u64, head: Vec<u8> },
 }
 
 impl Say {
@@ -60,6 +63,7 @@ impl Say {
             Say::Gone => (6, None, &[]),
             Say::Ready => (7, None, &[]),
             Say::Path(offer) => (8, None, offer),
+            Say::Small { size, head } => (9, Some(*size), head),
         };
         let mut out = Vec::with_capacity(PIECE_HEAD + bytes.len());
         out.extend([MARK, kind]);
@@ -88,6 +92,7 @@ impl Say {
             6 => Say::Gone,
             7 => Say::Ready,
             8 => Say::Path(body.to_vec()),
+            9 => Say::Small { size: number()?, head: body[8..].to_vec() },
             _ => return None,
         };
         Some((key, say))
@@ -110,6 +115,7 @@ mod tests {
             Say::Gone,
             Say::Ready,
             Say::Path(b"{}".to_vec()),
+            Say::Small { size: 5, head: b"{}".to_vec() },
         ] {
             assert_eq!(Say::unpack(&say.pack(key)), Some((key, say)));
         }
