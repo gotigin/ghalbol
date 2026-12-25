@@ -175,7 +175,7 @@ pub async fn connect_and_auth(
         .await
         .map_err(|e| format!("ws send: {e}"))?;
 
-    let mut prefetched = VecDeque::new();
+    let mut prefetched = Meanwhile::default();
     let challenge = recv_until_type(
         &mut read,
         &mut write,
@@ -239,12 +239,28 @@ pub async fn connect_and_auth(
     })
 }
 
+/// What else arrives while a typed answer is awaited.
+#[derive(Default)]
+struct Meanwhile {
+    frames: VecDeque<Value>,
+    /// Number of the last ping, which the server sends back, and whether it did.
+    pinged: u64,
+    ponged: bool,
+}
+
+impl Meanwhile {
+    /// The answer to an earlier ping may have waited here since before a pause of the app.
+    fn note_pong(&mut self, payload: &[u8]) {
+        self.ponged |= payload == self.pinged.to_be_bytes();
+    }
+}
+
 pub struct DeliverySession {
     write: WsWrite,
     read: WsRead,
     arrived: Arc<AtomicU64>,
     /// Server may push `message.inbound` before `session.ready` is read — keep for `recv_push`.
-    prefetched: VecDeque<Value>,
+    prefetched: Meanwhile,
     pub op_nonce_hex: Option<String>,
     pub policy: Value,
     pub quota: Value,
@@ -622,17 +638,24 @@ impl DeliverySession {
         self.arrived.load(Ordering::Relaxed)
     }
 
-    /// Ask whether the server is still there. The answer comes back as `None` from
-    /// [`Self::recv_push`].
+    /// Ask whether the server is still there. [`Self::take_pong`] tells when it answered.
     pub(crate) async fn ping(&mut self) -> Result<(), String> {
-        self.write.send(Message::Ping(Vec::new().into())).await.map_err(|e| format!("ws ping: {e}"))
+        self.prefetched.pinged += 1;
+        self.prefetched.ponged = false;
+        let number = self.prefetched.pinged.to_be_bytes().to_vec();
+        self.write.send(Message::Ping(number.into())).await.map_err(|e| format!("ws ping: {e}"))
+    }
+
+    /// Whether the answer to the last ping came, also while a request waited for its own.
+    pub(crate) fn take_pong(&mut self) -> bool {
+        std::mem::take(&mut self.prefetched.ponged)
     }
 
     pub async fn recv_push(&mut self) -> Result<Option<Value>, String> {
         if delivery_canceled(self.cancel) {
             return Err("delivery stopped".into());
         }
-        if let Some(v) = self.prefetched.pop_front() {
+        if let Some(v) = self.prefetched.frames.pop_front() {
             return Ok(Some(v));
         }
         tokio::select! {
@@ -644,6 +667,10 @@ impl DeliverySession {
                     }
                     Some(Ok(Message::Ping(p))) => {
                         let _ = self.write.send(Message::Pong(p)).await;
+                        Ok(None)
+                    }
+                    Some(Ok(Message::Pong(p))) => {
+                        self.prefetched.note_pong(&p);
                         Ok(None)
                     }
                     Some(Ok(Message::Binary(_))) => Err("ws binary frame".to_string()),
@@ -771,11 +798,11 @@ async fn recv_until_type(
     read: &mut WsRead,
     write: &mut WsWrite,
     want: &str,
-    prefetch: &mut VecDeque<Value>,
+    meanwhile: &mut Meanwhile,
     cancel: Option<&'static AtomicBool>,
 ) -> Result<Value, String> {
     for _ in 0..128 {
-        if let Some(v) = take_typed_from_prefetch(prefetch, want) {
+        if let Some(v) = take_typed_from_prefetch(&mut meanwhile.frames, want) {
             return Ok(v);
         }
         if delivery_canceled(cancel) {
@@ -795,6 +822,10 @@ async fn recv_until_type(
                     .map_err(|e| format!("ws pong: {e}"))?;
                 continue;
             }
+            Message::Pong(p) => {
+                meanwhile.note_pong(&p);
+                continue;
+            }
             Message::Binary(_) => return Err("ws binary frame".to_string()),
             Message::Close(_) => return Err("ws closed".to_string()),
             _ => continue,
@@ -812,7 +843,7 @@ async fn recv_until_type(
             return Ok(v);
         }
         if !ty.is_empty() {
-            push_prefetch(prefetch, v, want);
+            push_prefetch(&mut meanwhile.frames, v, want);
         }
     }
     Err(format!("too many unrelated frames waiting for {want}"))
@@ -1039,8 +1070,17 @@ mod tests {
         delivery_ws_reconnect_backoff_step, parse_nonce32, parse_ws_json_text, push_prefetch,
         take_typed_from_prefetch, update_op_nonce_from_response, ws_json_type_key_valid,
         ws_url_from_base, DELIVERY_WS_RECONNECT_BACKOFF_CAP_SECS, MAX_PREFETCHED_PUSH_FRAMES,
-        MAX_WS_FRAME_TYPE_LEN, MAX_WS_TEXT_FRAME_BYTES,
+        MAX_WS_FRAME_TYPE_LEN, MAX_WS_TEXT_FRAME_BYTES, Meanwhile,
     };
+
+    #[test]
+    fn only_the_answer_to_the_last_ping_counts() {
+        let mut meanwhile = Meanwhile { pinged: 2, ..Default::default() };
+        meanwhile.note_pong(&1u64.to_be_bytes());
+        assert!(!meanwhile.ponged);
+        meanwhile.note_pong(&2u64.to_be_bytes());
+        assert!(meanwhile.ponged);
+    }
 
     #[test]
     fn take_typed_from_prefetch_returns_matching_without_socket() {

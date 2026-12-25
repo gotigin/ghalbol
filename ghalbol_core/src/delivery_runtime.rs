@@ -380,7 +380,7 @@ fn delivery_worker_loop(ws_url: String) {
                             session.recv_push(),
                         )
                         .await;
-                        if matches!(push, Ok(Ok(None))) {
+                        if session.take_pong() {
                             pulse.answered();
                         }
                         let (arrived, doubts) = (session.arrived(), crate::background::doubts());
@@ -2019,10 +2019,17 @@ mod tests {
         let us = crate::create_keystore_v1("pw", None).unwrap().1;
         let mut session = connect_and_auth(&url, &us, None).await.unwrap();
         session.ping().await.unwrap();
+        assert!(!session.take_pong());
         let before = session.arrived();
         let answer = tokio::time::timeout(Duration::from_secs(5), session.recv_push()).await;
         assert!(session.arrived() > before);
         assert!(matches!(answer, Ok(Ok(None))), "{answer:?}");
+        assert!(session.take_pong() && !session.take_pong());
+
+        // The answer comes before that of a request which was sent after the question.
+        session.ping().await.unwrap();
+        session.mailbox_list(true).await.unwrap();
+        assert!(session.take_pong());
     }
 
     #[test]
