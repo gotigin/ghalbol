@@ -287,12 +287,12 @@ mod imp {
         })
     }
 
-    pub fn check_connections_by_alarm(on: bool) -> Result<(), String> {
+    pub fn set_alarm(on: bool) -> Result<(), String> {
         with_context(|env, context| {
             let battery = app_class(env, context, BATTERY)?;
             env.call_static_method(
                 &battery,
-                jni_str!("setChecking"),
+                jni_str!("setAlarm"),
                 jni_sig!("(Landroid/content/Context;Z)V"),
                 &[JValue::Object(context), JValue::Bool(on)],
             )?;
@@ -1118,9 +1118,9 @@ pub(crate) fn keep_awake(time: std::time::Duration) {
 }
 
 #[cfg(target_os = "android")]
-pub(crate) fn check_connections_by_alarm(on: bool) {
-    if let Err(e) = imp::check_connections_by_alarm(on) {
-        crate::flow_log::warn("app", format!("alarm for the connections: {e}"));
+pub(crate) fn set_alarm(on: bool) {
+    if let Err(e) = imp::set_alarm(on) {
+        crate::flow_log::warn("app", format!("alarm: {e}"));
     }
 }
 
@@ -1137,15 +1137,6 @@ pub(crate) fn open_battery_settings(maker: bool) {
     if let Err(e) = imp::open_battery_settings(maker) {
         crate::flow_log::warn("app", format!("battery settings: {e}"));
     }
-}
-
-#[cfg(target_os = "android")]
-#[unsafe(no_mangle)]
-pub extern "system" fn Java_dev_makepad_android_GhalbolBattery_checkConnections(
-    _env: *mut jni::sys::JNIEnv,
-    _class: jni::sys::jclass,
-) {
-    crate::background::look_at_connections();
 }
 
 /// A call's sound is up: the microphone must go on when another app comes in front.

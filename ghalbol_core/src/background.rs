@@ -46,16 +46,30 @@ fn stop_between(running: Duration, wall: Duration) -> Option<Stop> {
 /// Odd while [`start`] is in force. A thread of an earlier one sees another number and ends.
 static WATCH: AtomicU64 = AtomicU64::new(0);
 
-/// From unlock to log out: notice stops, and on Android have an alarm look at the connections.
+/// While the app runs, the alarm is put off before it rings: it is for a phone that sleeps.
+const PUT_OFF_ALARM: Duration = Duration::from_secs(5 * 60);
+
+fn set_alarm(on: bool) {
+    #[cfg(target_os = "android")]
+    crate::incoming_call_android::set_alarm(on);
+    #[cfg(not(target_os = "android"))]
+    let _ = on;
+}
+
+/// From unlock to log out: notice stops, and on Android have an alarm end a long sleep.
 pub(crate) fn start() {
     let mine = WATCH.load(Ordering::SeqCst) + 1;
     if mine % 2 == 0 || WATCH.compare_exchange(mine - 1, mine, Ordering::SeqCst, Ordering::SeqCst).is_err() {
         return;
     }
-    #[cfg(target_os = "android")]
-    crate::incoming_call_android::check_connections_by_alarm(true);
     let watching = std::thread::Builder::new().name("ghalbol_clocks".into()).spawn(move || {
+        let mut alarm_set: Option<SystemTime> = None;
         while WATCH.load(Ordering::SeqCst) == mine {
+            // Short sleeps count here, as they do for the alarm.
+            if alarm_set.is_none_or(|at| at.elapsed().map_or(true, |t| t > PUT_OFF_ALARM)) {
+                set_alarm(true);
+                alarm_set = Some(SystemTime::now());
+            }
             let (running, wall) = (Instant::now(), SystemTime::now());
             std::thread::sleep(LOOK_EVERY);
             // A clock that was set only makes us ask once too often.
@@ -69,7 +83,12 @@ pub(crate) fn start() {
                     remember_pause(phone_setting());
                 }
             }
+            alarm_set = None;
             look_at_connections();
+        }
+        // Log out may have come just before the alarm was set.
+        if WATCH.load(Ordering::SeqCst) % 2 == 0 {
+            set_alarm(false);
         }
     });
     if let Err(e) = watching {
@@ -82,12 +101,11 @@ pub(crate) fn stop() {
     if now % 2 == 1 {
         let _ = WATCH.compare_exchange(now, now + 1, Ordering::SeqCst, Ordering::SeqCst);
     }
-    #[cfg(target_os = "android")]
-    crate::incoming_call_android::check_connections_by_alarm(false);
+    set_alarm(false);
 }
 
-/// After a stop, or when the phone's alarm rings: long enough awake to ask, and the asking.
-pub(crate) fn look_at_connections() {
+/// After a stop: long enough awake to ask, and the asking.
+fn look_at_connections() {
     keep_awake(Duration::from_secs(8));
     crate::connect::ask_for_calls_again();
     doubt_connections();

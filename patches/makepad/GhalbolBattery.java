@@ -10,30 +10,33 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.PowerManager;
 import android.os.SystemClock;
 import android.provider.Settings;
 
 /**
  * What the phone's power saving means for the app: whether the app may run while nobody looks at
- * it, the page where that is set, and an alarm that has the connections checked, because a phone
- * that sleeps or pauses the app does not say so.
+ * it, the page where that is set, and an alarm that wakes a sleeping phone, so that the app can check
+ * its connections.
+ *
+ * <p>Android starts the receiver of the alarm in a process of its own (see the manifest). A phone may
+ * pause the app just when the alarm comes; Android then counts it as not responding and may close the
+ * process that should have answered, which must not be the one that holds the connections.
  */
 public final class GhalbolBattery extends BroadcastReceiver {
     /**
      * Fewer than ten times an hour, which Google counts as reasonable, and often enough for most
      * networks to keep a quiet connection.
      */
-    private static final long CHECK_EVERY_MS = 7 * 60 * 1000;
+    private static final long ALARM_AFTER_MS = 7 * 60 * 1000;
 
-    private static final long CHECK_TAKES_MS = 10 * 1000;
+    /** Long enough for the app to notice that the phone slept, see background.rs. */
+    private static final long AWAKE_FOR_MS = 5 * 1000;
 
     private static PowerManager.WakeLock sAwake;
     private static long sAwakeUntil;
-    /** False in a process that Android started only for the alarm: Rust isn't there. */
-    private static volatile boolean sChecking;
-
-    private static native void checkConnections();
 
     // ---- Called from Rust on any thread ----
 
@@ -52,13 +55,23 @@ public final class GhalbolBattery extends BroadcastReceiver {
         sAwakeUntil = until;
     }
 
-    public static void setChecking(Context context, boolean on) {
+    /** Ring once, {@link #ALARM_AFTER_MS} from now, instead of an earlier alarm; or not at all. */
+    public static void setAlarm(Context context, boolean on) {
         Context app = context.getApplicationContext();
-        sChecking = on;
+        AlarmManager alarms = (AlarmManager) app.getSystemService(Context.ALARM_SERVICE);
+        PendingIntent alarm =
+                PendingIntent.getBroadcast(
+                        app,
+                        0,
+                        new Intent(app, GhalbolBattery.class),
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         if (on) {
-            next(app);
+            alarms.setAndAllowWhileIdle(
+                    AlarmManager.ELAPSED_REALTIME_WAKEUP,
+                    SystemClock.elapsedRealtime() + ALARM_AFTER_MS,
+                    alarm);
         } else {
-            alarms(app).cancel(alarm(app));
+            alarms.cancel(alarm);
         }
     }
 
@@ -158,34 +171,21 @@ public final class GhalbolBattery extends BroadcastReceiver {
         }
     }
 
-    // ---- The alarm ----
+    // ---- The alarm, in its own process ----
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        if (!sChecking) {
-            return;
-        }
-        keepAwake(context, (int) CHECK_TAKES_MS);
-        next(context.getApplicationContext());
-        checkConnections();
-    }
-
-    private static void next(Context app) {
-        alarms(app)
-                .setAndAllowWhileIdle(
-                        AlarmManager.ELAPSED_REALTIME_WAKEUP,
-                        SystemClock.elapsedRealtime() + CHECK_EVERY_MS,
-                        alarm(app));
-    }
-
-    private static AlarmManager alarms(Context app) {
-        return (AlarmManager) app.getSystemService(Context.ALARM_SERVICE);
-    }
-
-    private static PendingIntent alarm(Context app) {
-        Intent intent = new Intent(app, GhalbolBattery.class);
-        intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
-        return PendingIntent.getBroadcast(
-                app, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        // The phone stays awake until this is finished. A wake lock would stay for good if this
+        // process were paused before its end.
+        final PendingResult done = goAsync();
+        new Handler(Looper.getMainLooper())
+                .postDelayed(
+                        new Runnable() {
+                            @Override
+                            public void run() {
+                                done.finish();
+                            }
+                        },
+                        AWAKE_FOR_MS);
     }
 }

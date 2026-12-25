@@ -48,8 +48,9 @@ OWN_PATCHES=(mouse_back_button android_back_and_shader_ghalbol_1f60033 android_s
   first_screen_shaders android_text_without_curves text_input_focus_on_tap check_box_change_on_tap)
 # rtl_cluster_order_layouter: right-to-left text (Arabic, Urdu, Persian, Hebrew…) must not panic in
 # Selectable / TextInput cursor maths (glyph clusters come in visual, descending order).
-# apply-makepad-web-patches.sh patches the files of these two as well.
-SHARED_PATCHES=(android_slug_msdf_first_paint rtl_cluster_order_layouter)
+# sentence_marks_layouter: the full stop of Hindi, Urdu, Chinese and others must not stand alone on a line.
+# apply-makepad-web-patches.sh patches the files of these as well.
+SHARED_PATCHES=(android_slug_msdf_first_paint rtl_cluster_order_layouter sentence_marks_layouter)
 
 # --- 1. Make our files in WORK -------------------------------------------------------------------
 WORK="$(mktemp -d)"

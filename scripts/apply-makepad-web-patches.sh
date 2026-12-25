@@ -52,3 +52,5 @@ apply_one android_slug_msdf_first_paint android_slug_msdf_first_paint.rs.patch
 apply_one wasm_sync_msdf_no_threads wasm_sync_msdf_no_threads.rs.patch
 # Right-to-left UI text must not panic in cursor maths (all targets; desktop too).
 apply_one rtl_cluster_order_layouter rtl_cluster_order_layouter.rs.patch
+# The full stop of Hindi, Urdu, Chinese and others must not stand alone on a line.
+apply_one sentence_marks_layouter sentence_marks_layouter.rs.patch
