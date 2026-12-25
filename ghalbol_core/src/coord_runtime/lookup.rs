@@ -1,6 +1,6 @@
 //! Coord peer lookup (dial addrs / multiaddrs / JSON).
 
-use crate::coord::CoordEndpoint;
+use crate::coord::{CoordEndpoint, CoordError};
 use crate::dm_transport::{DmDialAddr, coord_endpoints_to_dial_addrs};
 use crate::multiaddr_local::Multiaddr;
 use super::config::{
@@ -47,13 +47,13 @@ pub(super) fn coord_endpoints_to_dial_multiaddrs(endpoints: &[CoordEndpoint]) ->
     let out = crate::p2p::network_transport::filter_coord_dial_addrs(out);
     crate::p2p::network_transport::filter_coord_relay_dial_platform(out)
 }
-pub fn lookup_bootstrap_multiaddrs(public_key_hex: &str) -> Result<Vec<String>, String> {
+pub fn lookup_bootstrap_multiaddrs(public_key_hex: &str) -> Result<Vec<String>, CoordError> {
     let urls = coord_base_urls();
     if urls.is_empty() {
         return Err("coord base url not set".into());
     }
     let ident = crate::session_runtime::unlocked_identity_clone()?;
-    let mut last_err = "coord lookup failed".to_string();
+    let mut last_err = CoordError::from("coord lookup failed");
     for base in &urls {
         let Ok(client) = client_for(base) else {
             continue;
@@ -70,13 +70,14 @@ pub fn lookup_bootstrap_multiaddrs(public_key_hex: &str) -> Result<Vec<String>, 
                 last_err = format!(
                     "coord lookup ok but peer has no dialable endpoints ({} on record)",
                     record.endpoints.len()
-                );
+                )
+                .into();
             }
             Err(e) => {
                 if coord_lookup_err_means_http_reachable(&e) {
                     note_coord_transport_ok();
                 }
-                last_err = e.to_string();
+                last_err = e;
             }
         }
     }
@@ -114,8 +115,7 @@ pub fn coord_lookup_peer_json(public_key_hex: &str) -> serde_json::Value {
         }
         Err(e) => {
             // Exponential backoff on 404/not-found; shorter backoff on transient reachability errors.
-            let es = e.to_string();
-            let not_found = es.contains("404") || es.contains("peer_not_on_server");
+            let not_found = e.status == Some(404);
             let base = if not_found { 800u64 } else { 5_000u64 };
             let mut step = base;
             let mut next = now.saturating_add(step);
@@ -138,7 +138,7 @@ pub fn coord_lookup_peer_json(public_key_hex: &str) -> serde_json::Value {
                     },
                 );
             }
-            serde_json::json!({ "ok": false, "error": e })
+            serde_json::json!({ "ok": false, "error": e.to_string() })
         }
     }
 }

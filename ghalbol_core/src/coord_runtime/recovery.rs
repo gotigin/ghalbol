@@ -61,8 +61,8 @@ pub(super) fn should_log_coord_heartbeat_fail(now: u64) -> bool {
     COORD_HEARTBEAT_FAIL_LOG_LAST_MS.store(now, Ordering::Relaxed);
     true
 }
-pub(super) fn heartbeat_err_peer_not_on_coord(err: &str) -> bool {
-    err.contains("404") || err.contains("not registered")
+pub(super) fn heartbeat_err_peer_not_on_coord(err: &crate::coord::CoordError) -> bool {
+    err.status == Some(404)
 }
 
 pub(super) fn recover_coord_presence_after_server_drop(pk: &str) {
