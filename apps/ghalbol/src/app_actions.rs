@@ -134,17 +134,13 @@ impl MatchEvent for App {
                 Ok(()) => {
                     self.session = None;
                     self.ui_locked = false;
-                    self.only_chat = false;
+                    self.set_only_chat(false);
                     self.call_open = false;
                     self.clear_unlock_fields(cx);
                     self.confirm_delete = false;
                     self.begin_new_account();
                     script_eval!(cx, {
                         mod.state.screen = "identity"
-                        ui.hub_view.set_visible(false)
-                        ui.sheet_view.set_visible(false)
-                        ui.call_view.set_visible(false)
-                        ui.identity_view.set_visible(true)
                     });
                     self.show_identity_status(cx, &i18n::tr("msg_identity_deleted"));
                     self.set_screen(cx, "identity");

@@ -22,12 +22,6 @@ impl App {
             self.end_qr_scan_ui();
         }
         self.page.clear();
-        script_eval!(cx, {
-            ui.sheet_view.set_visible(false)
-            ui.identity_view.set_visible(false)
-            ui.call_view.set_visible(false)
-            ui.hub_view.set_visible(true)
-        });
         self.set_screen(cx, "hub");
         self.refresh_roster(cx);
         // Finished a sheet via Back button / action — replace so Forward does not
@@ -269,8 +263,6 @@ impl App {
             mod.state.sheet_body = #(lang_body)
             mod.state.languages = []
             mod.state.people = []
-            ui.hub_view.set_visible(false)
-            ui.sheet_view.set_visible(true)
             true
         });
         let mut last_region = "";
@@ -1292,9 +1284,6 @@ impl App {
         if wake_unlock && self.session.is_none() {
             script_eval!(cx, {
                 mod.state.screen = "identity"
-                ui.identity_view.set_visible(true)
-                ui.hub_view.set_visible(false)
-                ui.call_view.set_visible(false)
                 ui.identity_copy.render()
             });
             self.set_screen(cx, "identity");
@@ -1306,10 +1295,6 @@ impl App {
         if wake_unlock && self.ui_locked {
             script_eval!(cx, {
                 mod.state.screen = "identity"
-                ui.identity_view.set_visible(true)
-                ui.hub_view.set_visible(false)
-                ui.call_view.set_visible(false)
-                ui.sheet_view.set_visible(false)
                 ui.identity_copy.render()
             });
             self.set_screen(cx, "identity");
@@ -1322,14 +1307,8 @@ impl App {
             return;
         }
         // A reopened app asks for the password before it is marked as locked.
-        if self.session.is_some()
-            && !self.only_chat
-            && let Some(peer) = host::take_tapped_chat(&self.namespace)
-        {
-            if !self.page.is_empty() {
-                self.close_sheet(cx);
-            }
-            self.open_joined_peer_chat(cx, &peer);
+        if self.session.is_some() {
+            self.open_tapped_chat(cx);
         }
         if self.page.is_empty() {
             // Roster only when contacts_version moved (refresh_roster no-ops otherwise).
@@ -1511,6 +1490,19 @@ impl App {
     }
 
     /// After a successful invite accept, land on Chats with the new room open.
+    /// The chat whose notice was tapped.
+    pub(crate) fn open_tapped_chat(&mut self, cx: &mut Cx) {
+        if self.only_chat {
+            return;
+        }
+        if let Some(peer) = host::take_tapped_chat(&self.namespace) {
+            if !self.page.is_empty() {
+                self.close_sheet(cx);
+            }
+            self.open_joined_peer_chat(cx, &peer);
+        }
+    }
+
     pub(crate) fn open_joined_peer_chat(&mut self, cx: &mut Cx, pk: &str) {
         if self.only_chat {
             return;

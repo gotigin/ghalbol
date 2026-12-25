@@ -134,6 +134,22 @@
     }
 
     #[test]
+    fn with_one_chat_open_nobody_else_is_named() {
+        let _iso = Isolate::new();
+        let ns = "test.host.name_only";
+        const PEER: &str = "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798";
+        const OTHER: &str = "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5";
+        crate::set_p2p_handler_context(ns);
+        add_contact(ns, PEER, Some("Ada")).unwrap();
+        add_contact(ns, OTHER, Some("Bo")).unwrap();
+        name_only(Some(PEER));
+        assert_eq!((peer_display_name(PEER), peer_display_name(OTHER)), ("Ada".into(), "Ghal Bol".into()));
+        name_only(None);
+        assert_eq!(peer_display_name(OTHER), "Bo");
+        crate::dm_event_handler::clear_p2p_handler_context();
+    }
+
+    #[test]
     fn a_contact_added_again_keeps_hide_my_address() {
         let _iso = Isolate::new();
         let ns = "test.host.hide.again";

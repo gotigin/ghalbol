@@ -924,7 +924,7 @@ script_mod! {
                                                                         flow: Right
                                                                         spacing: 4
                                                                         align: Align{y: 0.5}
-                                                                        Bubble{
+                                                                        if state.read_only == "" Bubble{
                                                                             width: Fit
                                                                             text: state.t_download
                                                                             padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
@@ -980,7 +980,7 @@ script_mod! {
                                                                         height: Fit
                                                                         flow: Right
                                                                         spacing: 4
-                                                                        Bubble{
+                                                                        if state.read_only == "" Bubble{
                                                                             width: Fit
                                                                             text: state.t_open
                                                                             padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
@@ -990,7 +990,7 @@ script_mod! {
                                                                                 mod.state.play_gen = mod.state.play_gen + 1
                                                                             }
                                                                         }
-                                                                        Bubble{
+                                                                        if state.read_only == "" Bubble{
                                                                             width: Fit
                                                                             text: state.t_save
                                                                             padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}

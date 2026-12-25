@@ -410,6 +410,8 @@ impl AppMain for App {
                     answered_gen: 0
                     your_turn: "0"
                     t_no_reply: ""
+                    // "Show only this chat".
+                    read_only: ""
                     // Words inside list templates; apply_language translates them.
                     t_download: "Download"
                     t_open: "Open"

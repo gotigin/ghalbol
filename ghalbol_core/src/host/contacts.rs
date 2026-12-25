@@ -236,11 +236,32 @@ pub fn clear_unread(app_namespace: &str, public_key_hex: &str) {
     let _ = contacts_v1::clear_unread(app_namespace, public_key_hex);
 }
 
+/// While somebody else may hold the device: the only person that may be named.
+static NAME_ONLY: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+
+/// Until this is called with `None`, notices and calls name only `peer`, and the notices of other
+/// people that are on screen go away.
+pub fn name_only(peer: Option<&str>) {
+    *NAME_ONLY.lock().unwrap_or_else(|e| e.into_inner()) = peer.map(str::to_string);
+    let (Some(peer), Some(ns)) = (peer, crate::dm_event_handler::active_app_namespace()) else {
+        return;
+    };
+    for contact in contacts_v1::list_contacts(&ns).unwrap_or_default() {
+        if !contact.public_key_hex.eq_ignore_ascii_case(peer) {
+            crate::message_notify::clear_for_peer(&contact.public_key_hex);
+        }
+    }
+}
+
 /// Contact alias, else a short key — call banner and message notifications.
 pub(crate) fn peer_display_name(peer_pk_hex: &str) -> String {
     let pk = peer_pk_hex.trim();
     if pk.is_empty() {
         return String::new();
+    }
+    let only = NAME_ONLY.lock().unwrap_or_else(|e| e.into_inner()).clone();
+    if only.is_some_and(|only| !only.eq_ignore_ascii_case(pk)) {
+        return "Ghal Bol".into();
     }
     if let Some(ns) = crate::dm_event_handler::active_app_namespace() {
         if let Ok(rows) = contacts_v1::list_contacts(&ns) {

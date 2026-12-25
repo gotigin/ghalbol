@@ -183,6 +183,8 @@ impl App {
         // A read-only Selectable bound to state can skip relayout; push the words.
         self.ui.text_input(cx, ids!(hint_label)).set_text(cx, &hint);
         self.ui.widget(cx, ids!(mode_button)).set_visible(cx, show_mode);
+        // One "Back" at a time: here it leads back to the password.
+        self.ui.widget(cx, ids!(only_back_button)).set_visible(cx, self.only_chat && !by_key && !deleting);
         self.ui.widget(cx, ids!(secret_row)).set_visible(cx, show_secret);
         self.ui.widget(cx, ids!(advanced_button)).set_visible(cx, show_advanced);
         self.ui.widget(cx, ids!(algo_row)).set_visible(cx, show_algo);
@@ -252,6 +254,8 @@ impl App {
         apply_algo_chip_style(cx, &mut self.ui.widget(cx, path), on);
     }
 
+    /// Only this shows and hides the screens. A script can finish after the event it belongs to, and
+    /// would undo what has been opened or closed meanwhile.
     pub(crate) fn set_screen(&mut self, cx: &mut Cx, screen: &str) {
         let screen = screen_allowed(self.ui_locked, self.only_chat, screen);
         self.hide_shown_key(cx);
@@ -410,12 +414,6 @@ impl App {
             "identity"
         };
         let show_hub = screen == "hub";
-        script_eval!(cx, {
-            ui.sheet_view.set_visible(false)
-            ui.call_view.set_visible(false)
-            ui.hub_view.set_visible(#(show_hub))
-            ui.identity_view.set_visible(#(!show_hub))
-        });
         self.set_screen(cx, screen);
         if show_hub {
             self.refresh_roster(cx);
@@ -1088,7 +1086,7 @@ impl App {
             crate::bg_jobs::UnlockOutcome::RelockOk { .. } if !self.ui_locked => {}
             crate::bg_jobs::UnlockOutcome::RelockOk { public_key_hex } => {
                 self.ui_locked = false;
-                self.only_chat = false;
+                self.set_only_chat(false);
                 self.use_key = false;
                 self.confirm_delete = false;
                 self.clear_unlock_fields(cx);
@@ -1254,9 +1252,6 @@ impl App {
             mod.state.selected_title = #(select_chat)
             mod.state.transcript = ""
             mod.state.roster = []
-            ui.identity_view.set_visible(false)
-            ui.sheet_view.set_visible(false)
-            ui.hub_view.set_visible(true)
             true
         });
         self.push_roster_rows(cx, roster);
@@ -1279,6 +1274,8 @@ impl App {
         // Only a chat that was open before a lock is open here.
         self.refresh_transcript(cx);
         if let Some(raw) = pending_invite {
+            // First, or it would close the question about the invitation.
+            self.open_tapped_chat(cx);
             self.ask_to_join(cx, &raw);
         }
         self.reopen_read_gate_if_needed();
@@ -1380,7 +1377,7 @@ impl App {
         self.forget_messages(cx);
         self.session = None;
         self.ui_locked = false;
-        self.only_chat = false;
+        self.set_only_chat(false);
         self.forget_voice_notes(cx);
         self.set_open_peer(cx, String::new());
         self.composer.clear();
@@ -1400,9 +1397,6 @@ impl App {
             mod.state.roster = []
             mod.state.selected_pk = ""
             mod.state.open_gen = 0
-            ui.hub_view.set_visible(false)
-            ui.sheet_view.set_visible(false)
-            ui.identity_view.set_visible(true)
         });
         self.show_identity_status(cx, "");
         self.seen_open_gen = 0.0;
@@ -1480,8 +1474,6 @@ impl App {
             ui.paste_row.set_visible(#(show_paste))
             ui.pk_row.set_visible(#(show_pk))
             ui.alias_row.set_visible(#(show_alias))
-            ui.hub_view.set_visible(false)
-            ui.sheet_view.set_visible(true)
             ui.sheet_copy.render()
         });
         self.sync_sheet_copy_text(cx, &title_sync, &body_sync);
