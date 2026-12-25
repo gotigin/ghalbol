@@ -90,7 +90,7 @@ One store, encrypted on disk (§ Encrypted storage), for LAN and WAN. Load a thr
 - A scanned or manually added contact starts `is_known: true`.
 - A row created by the first inbound message starts `is_known: false`.
 - Unknown peers still receive messages and still get `ack_received`.
-- Add, or the first outbound send, sets `is_known: true`. Block sets `is_blocked: true`, and only Unblock takes it back: a blocked person can't be added, called or written to, renaming keeps the block, and removing the contact keeps it without the name.
+- Add, or the first outbound send, sets `is_known: true`. Block sets `is_blocked: true`, and only Unblock takes it back: a blocked person can't be added, called or written to, renaming keeps the block, and removing the contact keeps it without the name. "Hide my address" for a contact is kept the same way: a removed contact is in no list, and the choice counts again when they are added or write.
 - A blocked person gets no session with this device, neither direct nor through the bridge. Their calls don't ring, and nothing they send is stored. They are not told: a call looks as if the device were offline, and a message is taken off the delivery server and dropped, so it reads as delivered.
 - Blocking ends a call with that person, ringing or running, and closes an open session with them within two seconds.
 - What a blocked person sends is taken from the mailbox and dropped before anything is saved. They get no read or played marks and not our availability, and theirs is ignored. Availability never adds a contact.
