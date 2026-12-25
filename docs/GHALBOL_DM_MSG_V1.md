@@ -104,6 +104,12 @@ more field, so no server and no one on the network can see what they are:
   tick shows how far the newest one got, and a new version is neither unread nor notified.
 - `delete` counts only for a message **of the same sender**, and works when it arrives before the message.
   The row stays with its id and no content, so a resent original does not come back, nor does an edit.
+- **Taken back before it arrived.** When the sender has no receipt for the message yet, it and its edits are
+  erased in the sender's chat and replaced in the mailbox: the same `message_id` goes up again with an empty
+  text about itself of kind `unpin` (`nothing_for`), which every version stores and shows as nothing. The
+  mailbox needs no change for it (resend-replace). The `delete` is still sent, for a message that was being
+  fetched at that moment: the other device then shows it as deleted. If the mailbox no longer held the
+  message (`replaced` is false), or a receipt comes first, the sender's chat says that it was deleted.
 - Only a reply counts as unread, changes the chat list or notifies.
 - A version that does not know `about` shows a reply, a reaction or a pin as plain text and drops an empty one.
   An unknown `kind` reads as a plain message: a version without `edit` shows the new text as one more message.

@@ -454,3 +454,16 @@ call_not_heard	A outra persoa non te oe. Toca para permitir o micrófono.
 # ——— Show only this chat ———
 only_chat	Mostrar só esta conversa
 only_chat_line	Só está aberta esta conversa. Para todo o demais cómpre o teu contrasinal.
+
+# ——— Your turn ———
+filter_all	Todas
+filter_unread	Sen ler
+your_turn	Tócache
+no_reply_needed	Non fai falta responder
+unread_empty	Non hai mensaxes sen ler
+your_turn_empty	Ninguén te está esperando
+your_turn_empty_body	As conversas aparecen aquí cando a outra persoa escribiu a última.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} aínda non recibiu esta mensaxe. Se a eliminas para todos, desaparecerá sen deixar rastro.
+delete_arrived	{name} xa ten esta mensaxe. Se a eliminas para todos, os dous veredes que se eliminou unha mensaxe.

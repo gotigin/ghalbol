@@ -454,3 +454,16 @@ call_not_heard	Другото лице не ве слуша. Допрете за
 # ——— Show only this chat ———
 only_chat	Прикажи го само овој разговор
 only_chat_line	Отворен е само овој разговор. За сè друго е потребна вашата лозинка.
+
+# ——— Your turn ———
+filter_all	Сите
+filter_unread	Непрочитани
+your_turn	Ваш ред е
+no_reply_needed	Не треба одговор
+unread_empty	Нема непрочитани пораки
+your_turn_empty	Никој не ве чека
+your_turn_empty_body	Разговорите се појавуваат тука кога другото лице пишувало последно.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} сè уште ја нема оваа порака. Ако ја избришете кај сите, ќе исчезне без трага.
+delete_arrived	{name} веќе ја има оваа порака. Ако ја избришете кај сите, и двајцата ќе видите дека е избришана порака.

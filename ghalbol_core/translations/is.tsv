@@ -432,3 +432,16 @@ call_not_heard	Hinn aðilinn heyrir ekki í þér. Ýttu til að leyfa hljóðne
 # ——— Show only this chat ———
 only_chat	Sýna aðeins þetta spjall
 only_chat_line	Aðeins þetta spjall er opið. Allt annað krefst lykilorðsins þíns.
+
+# ——— Your turn ———
+filter_all	Allt
+filter_unread	Ólesið
+your_turn	Þú átt leik
+no_reply_needed	Þarf ekki svar
+unread_empty	Engin ólesin skilaboð
+your_turn_empty	Enginn bíður eftir þér
+your_turn_empty_body	Spjall birtist hér þegar hinn aðilinn skrifaði síðast.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} hefur ekki fengið þessi skilaboð enn. Ef þú eyðir þeim hjá öllum hverfa þau sporlaust.
+delete_arrived	{name} hefur þegar fengið þessi skilaboð. Ef þú eyðir þeim hjá öllum sjáið þið bæði að skilaboðum var eytt.

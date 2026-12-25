@@ -714,6 +714,7 @@ async fn receive(
     let conn = &link.conn;
     let way = if relay.is_some() { Way::Relay } else { Way::Direct };
     let mut joined_at = Instant::now();
+    let mut joined_on = crate::connect::outbound::network_changes();
     let bridge = relay.map(|r| r.bridge_id().to_string());
     let mut network = WorkingNetwork::new(local_addrs(port));
     let mut heard = conn.stats().udp_rx.datagrams;
@@ -787,13 +788,17 @@ async fn receive(
                     );
                 }
                 if let Some(relay) = relay {
-                    if silent && has_new_bridge(&hooks.peer, &bridge) {
+                    // The old one has ended with its place here, or is about to.
+                    if has_new_bridge(&hooks.peer, &bridge) {
                         return Err("the bridge was replaced".into());
                     }
                     if heard_at.elapsed() > RELAY_LOST {
                         return Err("the bridge passes nothing on over UDP".into());
                     }
-                    if joined_at.elapsed() > if silent { REJOIN_SILENT } else { REJOIN } {
+                    let network = crate::connect::outbound::network_changes();
+                    let every = if silent { REJOIN_SILENT } else { REJOIN };
+                    if joined_at.elapsed() > every || network != joined_on {
+                        joined_on = network;
                         joined_at = Instant::now();
                         relay.rejoin();
                     }

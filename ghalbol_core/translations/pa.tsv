@@ -432,3 +432,16 @@ call_not_heard	ਦੂਜਾ ਵਿਅਕਤੀ ਤੁਹਾਨੂੰ ਨਹੀ�
 # ——— Show only this chat ———
 only_chat	ਸਿਰਫ਼ ਇਹ ਚੈਟ ਦਿਖਾਓ
 only_chat_line	ਸਿਰਫ਼ ਇਹ ਚੈਟ ਖੁੱਲ੍ਹੀ ਹੈ। ਬਾਕੀ ਸਭ ਲਈ ਤੁਹਾਡਾ ਪਾਸਵਰਡ ਚਾਹੀਦਾ ਹੈ।
+
+# ——— Your turn ———
+filter_all	ਸਾਰੀਆਂ
+filter_unread	ਅਣਪੜ੍ਹੀਆਂ
+your_turn	ਤੁਹਾਡੀ ਵਾਰੀ
+no_reply_needed	ਜਵਾਬ ਦੀ ਲੋੜ ਨਹੀਂ
+unread_empty	ਕੋਈ ਅਣਪੜ੍ਹਿਆ ਸੁਨੇਹਾ ਨਹੀਂ
+your_turn_empty	ਕੋਈ ਤੁਹਾਡੀ ਉਡੀਕ ਨਹੀਂ ਕਰ ਰਿਹਾ
+your_turn_empty_body	ਜਦੋਂ ਦੂਜੇ ਵਿਅਕਤੀ ਨੇ ਅਖੀਰ ਵਿੱਚ ਲਿਖਿਆ ਹੋਵੇ, ਚੈਟਾਂ ਇੱਥੇ ਦਿਖਦੀਆਂ ਹਨ।
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} ਨੂੰ ਇਹ ਸੁਨੇਹਾ ਅਜੇ ਨਹੀਂ ਮਿਲਿਆ। ਸਭ ਲਈ ਮਿਟਾਉਣ 'ਤੇ ਇਹ ਬਿਨਾਂ ਕਿਸੇ ਨਿਸ਼ਾਨ ਦੇ ਗਾਇਬ ਹੋ ਜਾਵੇਗਾ।
+delete_arrived	{name} ਨੂੰ ਇਹ ਸੁਨੇਹਾ ਮਿਲ ਚੁੱਕਾ ਹੈ। ਸਭ ਲਈ ਮਿਟਾਉਣ 'ਤੇ ਤੁਸੀਂ ਦੋਵੇਂ ਦੇਖੋਗੇ ਕਿ ਇੱਕ ਸੁਨੇਹਾ ਮਿਟਾਇਆ ਗਿਆ ਹੈ।

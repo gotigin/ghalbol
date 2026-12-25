@@ -3,8 +3,8 @@
 //! It is a lock with one chat left open. "Unlock" goes through the real lock and its password
 //! screen, so every way that opens a locked app also ends this. Kept in memory only: an app that
 //! starts again asks for the password anyway.
-use makepad_widgets::*;
 use ghalbol_core::host;
+use makepad_widgets::*;
 use crate::App;
 use crate::i18n;
 
@@ -37,6 +37,12 @@ impl App {
         }
     }
 
+    /// Notices and calls name nobody else meanwhile.
+    pub(crate) fn set_only_chat(&mut self, only: bool) {
+        self.only_chat = only;
+        host::name_only(only.then_some(self.open_peer.as_str()));
+    }
+
     fn start_only_chat(&mut self, cx: &mut Cx) {
         self.set_chat_menu_open(cx, false);
         if self.open_peer.is_empty() || self.ui_locked {
@@ -44,9 +50,9 @@ impl App {
         }
         self.close_message_menu(cx);
         self.set_reply(cx, None);
-        self.drop_recording(cx);
+        self.keep_recording(cx);
         self.release_composer_key_focus(cx);
-        self.only_chat = true;
+        self.set_only_chat(true);
         self.sync_only_chat(cx);
         self.apply_shell_layout(cx);
         self.pin_chat_bottom(cx);
@@ -73,7 +79,6 @@ impl App {
         for (id, shown) in [
             (ids!(only_unlock_button), only),
             (ids!(only_bar), only),
-            (ids!(only_back_button), only),
             (ids!(composer_bar), !only),
             (ids!(photo_save_button), !only),
         ] {
@@ -82,16 +87,14 @@ impl App {
         if only {
             self.ui.widget(cx, ids!(trust_banner)).set_visible(cx, false);
         }
+        // What can be done with a file is not offered.
+        let read_only = if only { "1" } else { "" };
+        script_eval!(cx, {
+            mod.state.read_only = #(read_only)
+            ui.chat_log.render()
+            true
+        });
         self.show_chat_rows(cx);
         self.ui.view(cx, ids!(chat_col)).redraw(cx);
-    }
-
-    /// A voice note that is being recorded is thrown away.
-    pub(crate) fn drop_recording(&mut self, cx: &mut Cx) {
-        if self.recording_ui || self.voice_hold_active || host::voice_note_recording() {
-            self.voice_hold_active = false;
-            let _ = host::voice_note_cancel();
-            self.sync_recording_bar(cx);
-        }
     }
 }

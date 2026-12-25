@@ -83,6 +83,12 @@ impl SendFlow {
         }
     }
 
+    /// What was on the way is lost, and the next frames take another path.
+    pub fn restart(&mut self) {
+        self.in_flight.clear();
+        self.last_rtt = Duration::ZERO;
+    }
+
     pub fn set_path(&mut self, path: Option<(Duration, Duration)>) {
         self.path = path;
     }
@@ -171,6 +177,20 @@ mod tests {
         f.on_sent(1, 1_000, t + ms(300));
         assert!(!f.can_send(t + ms(2_000)));
         assert!(f.can_send(t + ms(3_400)));
+    }
+
+    #[test]
+    fn a_new_session_does_not_wait_for_what_the_old_one_lost() {
+        let t = Instant::now();
+        let mut f = SendFlow::default();
+        f.on_sent(0, 1_000, t);
+        f.on_ack(0, t + ms(300));
+        f.on_sent(1, 1_000, t + ms(300));
+        assert!(!f.can_send(t + ms(2_000)));
+        f.restart();
+        assert!(f.can_send(t + ms(2_000)));
+        f.on_sent(2, 1_000, t + ms(2_000));
+        assert!(f.can_send(t + ms(2_300)));
     }
 
     #[test]

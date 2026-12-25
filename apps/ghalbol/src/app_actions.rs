@@ -24,6 +24,7 @@ impl MatchEvent for App {
         self.on_only_chat_actions(cx, actions);
         self.on_copies_actions(cx, actions);
         self.on_contact_actions(cx, actions);
+        self.on_chat_list_actions(cx, actions);
         self.sync_algorithm(cx);
         if let Some(text) = self.ui.text_input(cx, ids!(password_input)).changed(actions) {
             self.password = text;
@@ -120,7 +121,7 @@ impl MatchEvent for App {
             self.algorithm = "ecdsa-p256".into();
             self.mark_algorithm(cx);
         }
-        let delete = self.ui.button(cx, ids!(delete_button)).clicked(actions);
+        let delete = !self.only_chat && self.ui.button(cx, ids!(delete_button)).clicked(actions);
         if delete && !self.confirm_delete {
             // The first tap only asks; the same button on that question deletes.
             self.confirm_delete = true;
@@ -133,17 +134,13 @@ impl MatchEvent for App {
                 Ok(()) => {
                     self.session = None;
                     self.ui_locked = false;
-                    self.only_chat = false;
+                    self.set_only_chat(false);
                     self.call_open = false;
                     self.clear_unlock_fields(cx);
                     self.confirm_delete = false;
                     self.begin_new_account();
                     script_eval!(cx, {
                         mod.state.screen = "identity"
-                        ui.hub_view.set_visible(false)
-                        ui.sheet_view.set_visible(false)
-                        ui.call_view.set_visible(false)
-                        ui.identity_view.set_visible(true)
                     });
                     self.show_identity_status(cx, &i18n::tr("msg_identity_deleted"));
                     self.set_screen(cx, "identity");
@@ -354,14 +351,7 @@ impl MatchEvent for App {
             self.set_chat_menu_open(cx, false);
             self.submit_lock(cx);
         }
-        if self.ui.button(cx, ids!(record_discard_button)).clicked(actions) {
-            self.cancel_voice_note(cx);
-        }
-        if self.ui.button(cx, ids!(record_send_button)).clicked(actions)
-            || self.ui.button(cx, ids!(record_send_button)).pressed(actions)
-        {
-            self.stop_voice_note_and_send(cx);
-        }
+        self.on_voice_note_actions(cx, actions);
         if self.ui.button(cx, ids!(choose_file_button)).clicked(actions) {
             let peer = self.open_peer.clone();
             if peer.is_empty() {
@@ -430,17 +420,6 @@ impl MatchEvent for App {
             if self.has_more {
                 self.load_older(cx);
             }
-        }
-        // Hold-to-record: press starts, release on mic sends, slide-off cancels.
-        let record = self.ui.button(cx, ids!(record_button));
-        if record.pressed(actions) {
-            self.begin_voice_hold(cx);
-        }
-        if record.clicked(actions) {
-            self.finish_voice_hold_send(cx);
-        }
-        if record.released(actions) {
-            self.finish_voice_hold_cancel(cx);
         }
         // Send on Pressed (finger-down), not Clicked: with the IME up, Android
         // reflow can move the button before FingerUp so Clicked never fires.

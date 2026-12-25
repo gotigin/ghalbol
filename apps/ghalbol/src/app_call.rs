@@ -398,6 +398,9 @@ impl App {
             self.mic_muted = false;
             self.stage(cx, |stage, cx| stage.reset(cx));
             self.call_open = true;
+            // The microphone and the speaker are the call's now.
+            self.keep_recording(cx);
+            host::stop_voice_play();
             self.call.mic_refused = host::microphone_refused();
             self.read_call();
             self.open_call(cx);

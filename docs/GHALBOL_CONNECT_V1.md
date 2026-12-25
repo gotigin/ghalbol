@@ -264,6 +264,24 @@ A network change during a call (`run_connect_upkeep`, `call_direct::receive`):
   of the latest answers, but at least 1 and at most 3 seconds, and 3 seconds if no answer has come
   yet. The connection stays open as long as anything arrives. It also counts as no answer when a
   packet of up to 4 KB cannot be written for that long, because the question then waits behind it.
+- Either device of a running call may ask the server for the new bridge. The one with the smaller key
+  asks at once. The other one does so within 10 seconds of a change of its own network, and otherwise
+  after 2 seconds without a session. A bridge offered for the running call replaces a session that
+  still looks open, because the peer asks only when its own end is gone.
+- When both ask at the same moment, the bridge of the larger key stays. The larger one does not join
+  the other bridge while its own comes up, and turns it down in the first 2 seconds of the new
+  session. In the first 4 seconds an offer does not replace a session; the peer is asked whether it
+  is still there instead. The relay follows the bridge that carries the session. Older apps ask only
+  as the smaller key, and join an offered bridge once their own session has ended.
+- During a call, a request to coord without an answer after 1.2 seconds goes out again on a new
+  connection, three times at most, and the first answer counts (`CoordHttpClient::ask_in_call`): the
+  change may silence a connection that was only just made. While the call has no session, offers are
+  asked for again and again instead of with one open question. A bridge that was coming up at the
+  moment of the change is given up 1.5 seconds later.
+- The relay is told the new address at once, and packets to it leave from whatever address the
+  device has now. A new bridge replaces the path through the relay without waiting for silence.
+- When the pictures move to a new session, the sender forgets the ones that were still on the way
+  and begins with a complete picture (`VideoControls::new_session`).
 - An invitation, a hangup or a refusal that finds no connection opens one, and only one at a time
   for each contact: two would replace each other's session. If that fails, it is tried again about
   every 2 seconds for as long as a call may ring. Without the hangup the peer would ring on.

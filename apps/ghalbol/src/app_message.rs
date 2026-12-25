@@ -333,6 +333,7 @@ impl App {
         }
         self.ui.widget(cx, ids!(composer_bar)).set_visible(cx, false);
         self.ui.widget(cx, ids!(message_menu)).set_visible(cx, true);
+        self.ui.widget(cx, ids!(message_told)).set_visible(cx, false);
         self.show_message_options(cx, self.chat_rows[row].options(pinned));
         self.reveal_message(cx, self.message_menu.clone(), false);
         self.ui.view(cx, ids!(chat_col)).redraw(cx);
@@ -390,6 +391,7 @@ impl App {
                 mod.state.message_faces = []
                 true
             });
+            self.tell_what_removing_does(cx, row);
             self.show_message_options(cx, self.chat_rows[row].remove_options());
             return;
         }
@@ -429,6 +431,21 @@ impl App {
             }
             Err(e) => self.show_chat_error(cx, e),
         }
+    }
+
+    /// Whether the other person will know that something was deleted.
+    fn tell_what_removing_does(&mut self, cx: &mut Cx, row: usize) {
+        let row = &self.chat_rows[row];
+        let shared = row.outgoing && row.is_live();
+        if shared {
+            let arrived = host::has_arrived(&self.open_peer, &row.id);
+            let key = if arrived { "delete_arrived" } else { "delete_not_arrived" };
+            let name = crate::chat_helpers::roster_title_for_key(&self.roster_rows, &self.open_peer)
+                .unwrap_or_else(|| crate::short_key(&self.open_peer));
+            let words = i18n::trf(key, &[("name", &name)]);
+            self.ui.label(cx, ids!(message_told)).set_text(cx, &words);
+        }
+        self.ui.widget(cx, ids!(message_told)).set_visible(cx, shared);
     }
 
     fn reply_to_row(&mut self, cx: &mut Cx, row: usize) {

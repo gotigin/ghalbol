@@ -454,3 +454,16 @@ call_not_heard	Ɗayan mutumin ba ya jin ka. Taɓa don ba da izinin makirufo.
 # ——— Show only this chat ———
 only_chat	Nuna wannan hira kaɗai
 only_chat_line	Wannan hira kaɗai ce a buɗe. Duk sauran suna buƙatar kalmar wucewarka.
+
+# ——— Your turn ———
+filter_all	Duka
+filter_unread	Ba a karanta ba
+your_turn	Lokacinka
+no_reply_needed	Ba a buƙatar amsa
+unread_empty	Babu saƙon da ba a karanta ba
+your_turn_empty	Babu mai jiranka
+your_turn_empty_body	Hirarraki suna bayyana a nan idan ɗayan ne ya rubuta na ƙarshe.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} bai samu wannan saƙo ba tukuna. Idan ka share shi wa kowa, zai ɓace ba tare da wata alama ba.
+delete_arrived	{name} ya riga ya samu wannan saƙo. Idan ka share shi wa kowa, ku biyu za ku ga cewa an share saƙo.

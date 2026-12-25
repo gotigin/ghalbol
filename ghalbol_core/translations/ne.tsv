@@ -454,3 +454,16 @@ call_not_heard	अर्को व्यक्तिले तपाईंला
 # ——— Show only this chat ———
 only_chat	यो च्याट मात्र देखाउनुहोस्
 only_chat_line	यो च्याट मात्र खुला छ। अरू सबैका लागि तपाईंको पासवर्ड चाहिन्छ।
+
+# ——— Your turn ———
+filter_all	सबै
+filter_unread	नपढिएका
+your_turn	तपाईंको पालो
+no_reply_needed	जवाफ चाहिँदैन
+unread_empty	कुनै नपढिएको सन्देश छैन
+your_turn_empty	कसैले तपाईंलाई पर्खिरहेको छैन
+your_turn_empty_body	अर्को व्यक्तिले अन्तिममा लेखेको हुँदा च्याट यहाँ देखिन्छ।
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} ले यो सन्देश अझै पाएको छैन। सबैका लागि मेटाउनुभयो भने यो कुनै चिन्ह नछोडी हराउँछ।
+delete_arrived	{name} ले यो सन्देश पाइसकेको छ। सबैका लागि मेटाउनुभयो भने सन्देश मेटाइएको तपाईं दुवैले देख्नुहुनेछ।

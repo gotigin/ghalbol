@@ -2,8 +2,8 @@
 
 use std::collections::HashMap;
 use std::net::SocketAddr;
-use std::sync::Mutex;
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{LazyLock, Mutex, mpsc};
 use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
@@ -113,11 +113,76 @@ const WARM_ANSWER_WAIT: Duration = Duration::from_secs(4);
 /// The same on the alternate path, which is slower.
 const WARM_ANSWER_WAIT_SOCKS: Duration = Duration::from_secs(10);
 
+/// During a call, a request without an answer after this long goes out again on a new connection,
+/// and the first answer counts. A phone that changes networks can lose a connection that it has
+/// only just made, and every second without an answer is a second of silence. The first request
+/// goes on waiting, so a slow network costs nothing but the second one.
+const CALL_ASK_AGAIN: Duration = Duration::from_millis(1200);
+const CALL_ASKS: usize = 3;
+/// The longest that one request takes.
+const ASK_LIMIT: Duration = Duration::from_secs(25);
+
 /// Notices a dead connection while a question is open on it.
 const H2_PING_EVERY: Duration = Duration::from_secs(10);
 /// How long a question for call offers may stay open. Shorter than `WARM_KEPT`, so that the
 /// connection still counts as open meanwhile.
 const OFFER_WAIT: Duration = Duration::from_secs(25);
+
+/// A request to coord that failed.
+#[derive(Clone, Debug, PartialEq)]
+pub struct CoordError {
+    /// What coord answered. `None`: no usable answer. Never look for the number in the text: that
+    /// also names addresses, ports and public keys.
+    pub status: Option<u16>,
+    text: String,
+}
+
+impl CoordError {
+    fn refused(status: reqwest::StatusCode, text: String) -> Self {
+        Self { status: Some(status.as_u16()), text }
+    }
+}
+
+impl std::fmt::Display for CoordError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.text)
+    }
+}
+
+impl std::error::Error for CoordError {}
+
+impl From<String> for CoordError {
+    fn from(text: String) -> Self {
+        Self { status: None, text }
+    }
+}
+
+impl From<&str> for CoordError {
+    fn from(text: &str) -> Self {
+        text.to_string().into()
+    }
+}
+
+impl From<CoordError> for String {
+    fn from(e: CoordError) -> Self {
+        e.text
+    }
+}
+
+/// The status with which a server refused a WebSocket, from the text of that error
+/// (`HTTP error: 401 Unauthorized`). Numbers elsewhere, such as in an address, don't count.
+pub(crate) fn ws_refusal_status(err: &str) -> Option<u16> {
+    let (_, rest) = err.split_once("HTTP error: ")?;
+    let digits = rest.split(|c: char| !c.is_ascii_digit()).next()?;
+    digits.parse().ok().filter(|_| digits.len() == 3)
+}
+
+/// Why there is no answer from coord.
+enum Unanswered {
+    /// No connection: the alternate path may still work.
+    Unreachable(String),
+    Final(String),
+}
 
 struct WarmClient {
     host: String,
@@ -149,6 +214,7 @@ fn drop_apart(old: Vec<WarmClient>) {
     }
 }
 
+#[derive(Clone)]
 pub struct CoordHttpClient {
     base: String,
     host: String,
@@ -174,7 +240,7 @@ fn build_http_client(
     let mut b = reqwest::blocking::Client::builder()
         .connect_timeout(std::time::Duration::from_secs(4))
         .pool_idle_timeout(WARM_KEPT)
-        .timeout(std::time::Duration::from_secs(25));
+        .timeout(ASK_LIMIT);
     if let Some(addr) = override_addr {
         b = b.resolve(host, addr);
     }
@@ -291,16 +357,19 @@ impl CoordHttpClient {
 
     /// Try the address that answers before plain system DNS, so that one that stays silent cannot
     /// stall every bridge pending poll.
-    fn send_with_transport_retry(
+    fn ask(
         &self,
-        build: impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
-    ) -> Result<reqwest::blocking::Response, String> {
+        build: &impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
+        use_warm: bool,
+    ) -> Result<reqwest::blocking::Response, Unanswered> {
         let mut last = "coord: no dial candidates".to_string();
         // Already on the alternate path (delivery or bridge found the hosts blocked): use it
         // first, like the WSS clients do, instead of paying direct timeouts on every request.
         if let Some(socks) = crate::reachability::active_socks() {
-            if let Some(resp) = self.ask_warm(Some(socks), Duration::ZERO, &build) {
-                return Ok(resp);
+            if use_warm {
+                if let Some(resp) = self.ask_warm(Some(socks), Duration::ZERO, build) {
+                    return Ok(resp);
+                }
             }
             if let Ok(http) = crate::reachability::build_reqwest_blocking_client(
                 crate::reachability::HttpDial::Socks(socks),
@@ -317,9 +386,11 @@ impl CoordHttpClient {
                 }
             }
         }
-        if let Some(resp) = self.ask_warm(None, Duration::ZERO, &build) {
-            crate::reachability::reset_to_direct_on_success();
-            return Ok(resp);
+        if use_warm {
+            if let Some(resp) = self.ask_warm(None, Duration::ZERO, build) {
+                crate::reachability::reset_to_direct_on_success();
+                return Ok(resp);
+            }
         }
         for choice in self.dial_plan() {
             let http = match self.client_for(choice) {
@@ -352,9 +423,75 @@ impl CoordHttpClient {
                         Err(e2) => last = e2.to_string(),
                     }
                 }
-                Err(e) => return Err(e.to_string()),
+                Err(e) => return Err(Unanswered::Final(e.to_string())),
             }
         }
+        Err(Unanswered::Unreachable(last))
+    }
+
+    /// [`Self::ask`] for a running call, see [`CALL_ASK_AGAIN`]. A request that can be answered only
+    /// once is refused the second time, which its caller has to expect.
+    fn ask_in_call(
+        &self,
+        build: &impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
+    ) -> Result<reqwest::blocking::Response, Unanswered> {
+        // Only puts requests together, and sends none.
+        static WRITER: LazyLock<Option<reqwest::blocking::Client>> =
+            LazyLock::new(|| build_http_client("localhost", false, None).ok());
+        let Some(writer) = WRITER.as_ref() else {
+            return self.ask(build, true);
+        };
+        let request = build(writer).build().map_err(|e| Unanswered::Final(e.to_string()))?;
+        let (tell, answers) = mpsc::channel();
+        let mut asked = 0;
+        let mut failed = 0;
+        loop {
+            if asked < CALL_ASKS {
+                let copy = || request.try_clone().ok_or("coord: request without a copy");
+                let copy = copy().map_err(|e| Unanswered::Final(e.into()))?;
+                let (client, tell, use_warm) = (self.clone(), tell.clone(), asked == 0);
+                std::thread::spawn(move || {
+                    let build = |http: &reqwest::blocking::Client| {
+                        let again = copy.try_clone().expect("copied before");
+                        reqwest::blocking::RequestBuilder::from_parts(http.clone(), again)
+                    };
+                    let _ = tell.send(client.ask(&build, use_warm));
+                });
+                asked += 1;
+            }
+            let wait = if asked < CALL_ASKS { CALL_ASK_AGAIN } else { ASK_LIMIT };
+            match answers.recv_timeout(wait) {
+                Ok(Err(e)) => {
+                    failed += 1;
+                    if failed == asked {
+                        return Err(e);
+                    }
+                }
+                Ok(answer) => return answer,
+                Err(_) if asked == CALL_ASKS => {
+                    return Err(Unanswered::Final("coord: no answer".into()));
+                }
+                Err(_) => {}
+            }
+        }
+    }
+
+    fn send_with_transport_retry(
+        &self,
+        build: impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
+    ) -> Result<reqwest::blocking::Response, String> {
+        // The alternate path takes seconds for every answer.
+        let direct = crate::reachability::active_socks().is_none();
+        let answer = if direct && crate::p2p::call_active::snapshot().is_some() {
+            self.ask_in_call(&build)
+        } else {
+            self.ask(&build, true)
+        };
+        let mut last = match answer {
+            Ok(resp) => return Ok(resp),
+            Err(Unanswered::Final(e)) => return Err(e),
+            Err(Unanswered::Unreachable(e)) => e,
+        };
         if crate::reachability::on_direct_transport_failed(&last, Some(&self.host)) {
             match crate::reachability::ensure_alternate_socks() {
                 Ok(socks) => {
@@ -414,7 +551,7 @@ impl CoordHttpClient {
         endpoints: &[CoordEndpoint],
         ipv4: Option<&str>,
         ipv6: Option<&str>,
-    ) -> Result<CoordPeerRecord, String> {
+    ) -> Result<CoordPeerRecord, CoordError> {
         validate_register_endpoints(endpoints)?;
         validate_ip_hint(ipv4, "ipv4")?;
         validate_ip_hint(ipv6, "ipv6")?;
@@ -427,11 +564,8 @@ impl CoordHttpClient {
         let ch_status = ch_resp.status();
         let ch_body = read_coord_http_body(ch_resp)?;
         if !ch_status.is_success() {
-            return Err(format!(
-                "register challenge HTTP {}: {}",
-                ch_status,
-                truncate_body(&ch_body)
-            ));
+            let text = format!("register challenge HTTP {ch_status}: {}", truncate_body(&ch_body));
+            return Err(CoordError::refused(ch_status, text));
         }
         let ch: serde_json::Value = serde_json::from_str(&ch_body).map_err(|e| e.to_string())?;
         let nonce_hex = ch["nonce_hex"].as_str().ok_or("missing nonce_hex")?;
@@ -456,11 +590,8 @@ impl CoordHttpClient {
         let status = resp.status();
         let body = read_coord_http_body(resp)?;
         if !status.is_success() {
-            return Err(format!(
-                "register HTTP {}: {}",
-                status,
-                truncate_body(&body)
-            ));
+            let text = format!("register HTTP {status}: {}", truncate_body(&body));
+            return Err(CoordError::refused(status, text));
         }
         let v: serde_json::Value = serde_json::from_str(&body).map_err(|e| e.to_string())?;
         let peer = v.get("peer").ok_or("register response missing peer")?;
@@ -488,7 +619,7 @@ impl CoordHttpClient {
     }
 
     /// Prove the identity to coord and remember the token it gives.
-    fn sign_in(&self, ident: &DecryptedIdentity, wire: &str) -> Result<CoordSession, String> {
+    fn sign_in(&self, ident: &DecryptedIdentity, wire: &str) -> Result<CoordSession, CoordError> {
         let ch_url = format!("{}/v1/session/challenge", self.base);
         let body = serde_json::json!({ "identity_wire": wire });
         let resp = self
@@ -532,7 +663,7 @@ impl CoordHttpClient {
         &self,
         ident: &DecryptedIdentity,
         build: impl Fn(&reqwest::blocking::Client, bool) -> reqwest::blocking::RequestBuilder,
-    ) -> Result<reqwest::blocking::Response, String> {
+    ) -> Result<reqwest::blocking::Response, CoordError> {
         let wire = normalize_contact_identity_wire(&ident.identity_wire())?;
         let cached = self.cached_session(&wire);
         let fresh = cached.is_none();
@@ -551,7 +682,7 @@ impl CoordHttpClient {
             return Ok(resp);
         }
         self.store_session(&wire, None);
-        send(&self.sign_in(ident, &wire)?)
+        Ok(send(&self.sign_in(ident, &wire)?)?)
     }
 
     /// Like [`Self::bridge_pending`], but a coord that can keeps the question open until there is an
@@ -573,7 +704,7 @@ impl CoordHttpClient {
     }
 
     /// Call offers waiting for this identity.
-    pub fn bridge_pending(&self, ident: &DecryptedIdentity) -> Result<serde_json::Value, String> {
+    pub fn bridge_pending(&self, ident: &DecryptedIdentity) -> Result<serde_json::Value, CoordError> {
         let url = format!("{}/v1/bridge/pending", self.base);
         let wire = normalize_contact_identity_wire(&ident.identity_wire())?;
         let named = format!(
@@ -586,12 +717,13 @@ impl CoordHttpClient {
         let status = resp.status();
         let body = read_coord_http_body(resp)?;
         if !status.is_success() {
-            return Err(format!("bridge pending HTTP {status}: {}", truncate_body(&body)));
+            let text = format!("bridge pending HTTP {status}: {}", truncate_body(&body));
+            return Err(CoordError::refused(status, text));
         }
-        serde_json::from_str(&body).map_err(|e| e.to_string())
+        Ok(serde_json::from_str(&body).map_err(|e| e.to_string())?)
     }
 
-    pub fn heartbeat(&self, ident: &DecryptedIdentity) -> Result<CoordPeerRecord, String> {
+    pub fn heartbeat(&self, ident: &DecryptedIdentity) -> Result<CoordPeerRecord, CoordError> {
         let wire = normalize_contact_identity_wire(&ident.identity_wire())?;
         let url = format!("{}/v1/heartbeat", self.base);
         let resp = self.send_signed_in(ident, |http, _| {
@@ -601,7 +733,7 @@ impl CoordHttpClient {
         let status = resp.status();
         let body = read_coord_http_body(resp)?;
         if !status.is_success() {
-            return Err(format!("heartbeat HTTP {}", status));
+            return Err(CoordError::refused(status, format!("heartbeat HTTP {status}")));
         }
         let v: serde_json::Value = serde_json::from_str(&body).map_err(|e| e.to_string())?;
         let peer = v.get("peer").ok_or("heartbeat response missing peer")?;
@@ -618,20 +750,16 @@ impl CoordHttpClient {
         &self,
         url: &str,
         body: &serde_json::Value,
-    ) -> Result<serde_json::Value, String> {
+    ) -> Result<serde_json::Value, CoordError> {
         let resp =
             self.send_with_transport_retry(|http| self.with_headers(http.post(url)).json(body))?;
         let status = resp.status();
         let body = read_coord_http_body(resp)?;
         if !status.is_success() {
-            return Err(format!(
-                "POST {} HTTP {}: {}",
-                url,
-                status,
-                truncate_body(&body)
-            ));
+            let text = format!("POST {url} HTTP {status}: {}", truncate_body(&body));
+            return Err(CoordError::refused(status, text));
         }
-        serde_json::from_str(&body).map_err(|e| e.to_string())
+        Ok(serde_json::from_str(&body).map_err(|e| e.to_string())?)
     }
 
     /// Ask, as `ident`, how to reach `identity_wire`.
@@ -639,7 +767,7 @@ impl CoordHttpClient {
         &self,
         ident: &DecryptedIdentity,
         identity_wire: &str,
-    ) -> Result<CoordPeerRecord, String> {
+    ) -> Result<CoordPeerRecord, CoordError> {
         let pk = normalize_contact_identity_wire(identity_wire)?;
         let encoded = crate::identity::percent_encode_uri_component(&pk);
         let url = format!("{}/v1/peers/{}", self.base, encoded);
@@ -647,7 +775,8 @@ impl CoordHttpClient {
         let status = resp.status();
         let body = read_coord_http_body(resp)?;
         if !status.is_success() {
-            return Err(format!("lookup HTTP {}: {}", status, truncate_body(&body)));
+            let text = format!("lookup HTTP {status}: {}", truncate_body(&body));
+            return Err(CoordError::refused(status, text));
         }
         let record: CoordPeerRecord =
             serde_json::from_str(&body).map_err(|e| {
@@ -657,13 +786,14 @@ impl CoordHttpClient {
     }
 }
 
-fn read_session_reply(resp: reqwest::blocking::Response) -> Result<serde_json::Value, String> {
+fn read_session_reply(resp: reqwest::blocking::Response) -> Result<serde_json::Value, CoordError> {
     let status = resp.status();
     let body = read_coord_http_body(resp)?;
     if !status.is_success() {
-        return Err(format!("session HTTP {status}: {}", truncate_body(&body)));
+        let text = format!("session HTTP {status}: {}", truncate_body(&body));
+        return Err(CoordError::refused(status, text));
     }
-    serde_json::from_str(&body).map_err(|e| e.to_string())
+    Ok(serde_json::from_str(&body).map_err(|e| e.to_string())?)
 }
 
 fn read_coord_http_body(resp: reqwest::blocking::Response) -> Result<String, String> {
@@ -718,7 +848,7 @@ mod tests {
         bound_coord_peer_record, coord_effective_insecure_tls, parse_coord_nonce32,
         truncate_body, validate_ip_hint, validate_register_endpoints, CoordEndpoint,
         CoordHttpClient, CoordPeerRecord, MAX_COORD_HTTP_BODY_BYTES, MAX_COORD_PEER_ENDPOINTS,
-        WARM_ANSWER_WAIT,
+        CALL_ASK_AGAIN, WARM_ANSWER_WAIT, ws_refusal_status,
     };
     use std::io::{BufRead, Write};
     use std::sync::Arc;
@@ -771,6 +901,77 @@ mod tests {
         assert_eq!(connections.load(Ordering::SeqCst), made + 1);
         assert_eq!(ask(), Ok(true));
         assert_eq!(connections.load(Ordering::SeqCst), made + 1);
+    }
+
+    #[test]
+    fn an_error_knows_what_coord_answered() {
+        let _no_network_change = crate::coord_runtime::lookup_backoff_test_lock();
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", listener.local_addr().unwrap());
+        let server = std::thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            let mut lines = std::io::BufReader::new(stream.try_clone().unwrap()).lines();
+            while lines.next().is_some_and(|l| l.is_ok_and(|l| !l.is_empty())) {}
+            let answer = "HTTP/1.1 429 Too Many Requests\r\ncontent-length: 3\r\n\r\n404";
+            stream.write_all(answer.as_bytes()).unwrap();
+            // Closes the port as well: the next request finds nobody.
+        });
+        let client = CoordHttpClient::new(&base, false).unwrap();
+        let ask = || client.post_json(&format!("{base}/v1/404"), &serde_json::json!({}));
+        assert_eq!(ask().unwrap_err().status, Some(429));
+        server.join().unwrap();
+        let unreachable = ask().unwrap_err();
+        assert!(unreachable.to_string().contains("404"), "{unreachable}");
+        assert_eq!(unreachable.status, None);
+    }
+
+    #[test]
+    fn only_the_status_of_a_refused_websocket_counts() {
+        use tokio_tungstenite::tungstenite;
+        let refused = tungstenite::http::Response::builder().status(401).body(None).unwrap();
+        let refused = tungstenite::Error::Http(Box::new(refused));
+        assert_eq!(ws_refusal_status(&format!("wss handshake: {refused}")), Some(401));
+        for err in [
+            "tcp 127.0.0.1:40379: Connection refused (os error 111)",
+            "tcp [2401:db8::1]:443: Network is unreachable (os error 101)",
+            "HTTP error: ",
+        ] {
+            assert_eq!(ws_refusal_status(err), None, "{err}");
+        }
+    }
+
+    #[test]
+    fn a_request_of_a_call_does_not_wait_for_a_silent_connection() {
+        let _no_network_change = crate::coord_runtime::lookup_backoff_test_lock();
+        let (base, connections, old_are_silent) = counting_server();
+        let client = CoordHttpClient::new(&base, false).unwrap();
+        let url = format!("{base}/health");
+        let ask = || {
+            let began = Instant::now();
+            let answer = client.ask_in_call(&|http| http.get(&url));
+            assert!(answer.is_ok_and(|a| a.status().is_success()));
+            began.elapsed()
+        };
+        // The connection falls silent right after it was made, with the request on it.
+        old_are_silent.store(true, Ordering::SeqCst);
+        assert!((CALL_ASK_AGAIN..WARM_ANSWER_WAIT).contains(&ask()));
+        assert_eq!(connections.load(Ordering::SeqCst), 2);
+        assert!(ask() < CALL_ASK_AGAIN, "the connection that answered is kept");
+        assert_eq!(connections.load(Ordering::SeqCst), 2);
+    }
+
+    #[test]
+    fn a_kept_connection_that_fell_silent_holds_up_a_call_only_briefly() {
+        let _no_network_change = crate::coord_runtime::lookup_backoff_test_lock();
+        let (base, connections, old_are_silent) = counting_server();
+        let client = CoordHttpClient::new(&base, false).unwrap();
+        let url = format!("{base}/health");
+        assert!(client.ask_in_call(&|http| http.get(&url)).is_ok());
+        old_are_silent.store(true, Ordering::SeqCst);
+        let began = Instant::now();
+        assert!(client.ask_in_call(&|http| http.get(&url)).is_ok());
+        assert!((CALL_ASK_AGAIN..WARM_ANSWER_WAIT).contains(&began.elapsed()));
+        assert_eq!(connections.load(Ordering::SeqCst), 2);
     }
 
     #[test]

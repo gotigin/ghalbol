@@ -432,3 +432,16 @@ call_not_heard	Hindi ka naririnig ng kausap mo. I-tap para payagan ang mikropono
 # ——— Show only this chat ———
 only_chat	Ipakita lang ang chat na ito
 only_chat_line	Ang chat na ito lang ang bukas. Kailangan ang password mo para sa lahat ng iba pa.
+
+# ——— Your turn ———
+filter_all	Lahat
+filter_unread	Hindi pa nabasa
+your_turn	Ikaw na
+no_reply_needed	Hindi kailangang sumagot
+unread_empty	Walang hindi nabasang mensahe
+your_turn_empty	Walang naghihintay sa iyo
+your_turn_empty_body	Lumalabas dito ang mga chat kapag ang kausap mo ang huling sumulat.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	Hindi pa natatanggap ni {name} ang mensaheng ito. Kung buburahin mo para sa lahat, mawawala ito nang walang bakas.
+delete_arrived	Nasa kay {name} na ang mensaheng ito. Kung buburahin mo para sa lahat, makikita ninyong dalawa na may binurang mensahe.

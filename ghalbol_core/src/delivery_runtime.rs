@@ -24,7 +24,7 @@ use crate::dm_event_handler::{
     apply_p2p_event_json, persist_inbound_text_on_wire, persist_inbound_voice_on_wire,
 };
 use crate::dm_transcript_store::{
-    StoredChatLine, append_if_new, load_merged, patch_outgoing_delivery, patch_outgoing_from_mailbox,
+    StoredChatLine, append_if_new, load_merged, patch_outgoing_from_mailbox,
 };
 use crate::p2p::GossipChatEvent;
 use crate::p2p::native_log;
@@ -140,12 +140,10 @@ fn is_permanent_inbound_open_error(err: &str) -> bool {
 
 fn is_hard_upload_error(err: &str) -> bool {
     let e = err.to_ascii_lowercase();
-    // Whole numbers only: the text of a failed connection names a port, such as 40363.
-    let has_code = |code| e.split(|c: char| !c.is_ascii_alphanumeric()).any(|word| word == code);
     e.contains("too large")
         || e.contains("oversize")
-        || has_code("401")
-        || has_code("403")
+        // As a number of its own: ports and IPv6 addresses contain these digits too.
+        || e.split(|c: char| !c.is_ascii_alphanumeric()).any(|word| word == "401" || word == "403")
         || e.contains("unauthorized")
         || e.contains("forbidden")
         || e.contains("unsupported")
@@ -1097,10 +1095,12 @@ async fn sleep_secs_interruptible(secs: u64, stop: &AtomicBool) {
     }
 }
 
-fn apply_delivery_upload_ok(recipient: &str, message_id: &str, resp: &Value) {
+/// `nothing`: what went up is only the place of a message that was taken back.
+fn apply_delivery_upload_ok(recipient: &str, message_id: &str, resp: &Value, nothing: bool) {
     clear_outbox_attempt(message_id);
     if let Some(ns) = active_app_namespace() {
-        let _ = patch_outgoing_delivery(&ns, recipient, message_id, "sent");
+        let replaced = resp.get("replaced").and_then(Value::as_bool).unwrap_or(false);
+        let _ = crate::dm_transcript_store::uploaded(&ns, recipient, message_id, nothing, replaced);
     }
     enqueue_delivery_gossip_event(GossipChatEvent::OutboundSent {
         message_id: message_id.to_string(),
@@ -1161,6 +1161,24 @@ fn next_text(recipient: &str) -> Option<TextUpload> {
     next
 }
 
+/// These messages were taken back: the texts that still stand in the line must not go out, and
+/// what replaces them in the mailbox goes at once.
+pub(crate) fn taken_back(recipient: &str, ids: &[String]) {
+    if let Ok(mut lines) = text_lines_mx().lock()
+        && let Some(line) = lines.get_mut(recipient)
+    {
+        line.texts.retain(|t| {
+            let stays = !ids.contains(&t.message_id);
+            if !stays {
+                release_outbox_upload(&t.message_id);
+            }
+            stays
+        });
+    }
+    ids.iter().for_each(|id| clear_outbox_attempt(id));
+    delivery_outbox_upkeep();
+}
+
 /// The rest stays pending in the transcript, for the next [`delivery_outbox_upkeep`].
 fn stop_line(recipient: &str) {
     if let Some(line) = text_lines_mx().lock().ok().as_mut().and_then(|l| l.get_mut(recipient)) {
@@ -1175,7 +1193,8 @@ fn text_done(recipient: &str, t: &TextUpload, sent: Result<Value, String>) -> bo
     let _guard = OutboxUploadGuard::new(&t.message_id);
     let e = match sent {
         Ok(resp) => {
-            apply_delivery_upload_ok(recipient, &t.message_id, &resp);
+            let nothing = crate::chat_about::is_taken_back(&t.message_id, t.about.as_ref());
+            apply_delivery_upload_ok(recipient, &t.message_id, &resp, nothing);
             return true;
         }
         Err(e) => e,
@@ -1214,7 +1233,7 @@ fn spawn_delivery_voice_upload(
             let result =
                 blocking_upload_voice(&url, &recipient, duration_ms, &opus_blob, &mid, written_at_ms, None);
             match result {
-                Ok(resp) => apply_delivery_upload_ok(&recipient, &mid, &resp),
+                Ok(resp) => apply_delivery_upload_ok(&recipient, &mid, &resp, false),
                 Err(e) => {
                     native_log::warn(
                         "delivery",
@@ -1273,7 +1292,7 @@ fn spawn_delivery_attachment_upload(
                 result = upload();
             }
             match result {
-                Ok(resp) => apply_delivery_upload_ok(&recipient, &mid, &resp),
+                Ok(resp) => apply_delivery_upload_ok(&recipient, &mid, &resp, false),
                 Err(e) => {
                     native_log::warn(
                         "delivery",
@@ -1315,7 +1334,7 @@ fn spawn_delivery_history_upload(ns: &str, recipient: String, question: String, 
         let sent = crate::chat_resync::part(&ns, &recipient, &range)
             .and_then(|rows| blocking_upload_history(&url, &recipient, &question, rows, &mid));
         match sent {
-            Ok(resp) => apply_delivery_upload_ok(&recipient, &mid, &resp),
+            Ok(resp) => apply_delivery_upload_ok(&recipient, &mid, &resp, false),
             Err(e) => {
                 native_log::warn("delivery", format!("old messages not sent message_id={mid}: {e}"));
                 if is_hard_upload_error(&e) {
@@ -1368,7 +1387,7 @@ pub fn delivery_outbox_upkeep() {
             else {
                 continue;
             };
-            let is_text = matches!(row.msg_kind.trim(), "text" | "");
+            let is_text = matches!(row.msg_kind.trim(), "text" | "" | crate::chat_about::HELD);
             if outbox_upload_in_flight(mid) || (behind && is_text) {
                 continue;
             }
@@ -1467,7 +1486,7 @@ pub fn delivery_outbox_upkeep() {
                         }
                     }
                 }
-                "text" | "" => {
+                "text" | "" | crate::chat_about::HELD => {
                     due_text.push(TextUpload {
                         message_id: mid.to_string(),
                         text: row.text.clone(),
@@ -1848,8 +1867,9 @@ mod tests {
         assert!(is_hard_upload_error("payload too large"));
         assert!(is_hard_upload_error("HTTP 401 unauthorized"));
         assert!(is_hard_upload_error("quota exceeded"));
+        assert!(!is_hard_upload_error("ws connect: tcp 127.0.0.1:40379: Connection refused (os error 111)"));
+        assert!(!is_hard_upload_error("ws connect: tcp [2401:db8::1]:443: Network is unreachable"));
         assert!(!is_hard_upload_error("connection reset"));
-        assert!(!is_hard_upload_error("ws connect: tcp 127.0.0.1:40363: Connection refused (os error 111)"));
         assert!(!is_hard_upload_error("timeout waiting for upload.ok"));
         // Avoid matching the substring "auth" inside unrelated words like "author".
         assert!(!is_hard_upload_error("authoritative relay unavailable"));
@@ -1958,6 +1978,101 @@ mod tests {
         }
         let wanted: Vec<_> = (0..42).map(|i| format!("order-{i}")).collect();
         assert_eq!(got, wanted);
+
+        set_delivery_url(None);
+        clear_delivery_outbox_in_flight();
+        crate::session_runtime::lock_identity();
+        crate::dm_event_handler::clear_p2p_handler_context();
+        crate::app_paths::clear_test_data_directory();
+    }
+
+    /// Against a mailbox server in this process: what is taken back before the other device fetched
+    /// it leaves nothing there; what was fetched is shown as deleted on both.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_message_deleted_before_it_arrives_leaves_nothing() {
+        use crate::chat_about::{DELETED, HELD};
+        const NS: &str = "dev.delivery.take_back";
+        let _storage = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let _serial = outbox_test_lock();
+        let state = ghalbol_delivery::AppState::new_in_memory(Default::default()).unwrap();
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("ws://{}/v1/ws", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, ghalbol_delivery::app(state)).await });
+
+        let identity = || crate::create_keystore_v1("pw", None).unwrap().1;
+        let (a, b) = (identity(), identity());
+        let (a_wire, b_wire) = (a.identity_wire(), b.identity_wire());
+        let (a_dir, b_dir) = (tempfile::TempDir::new().unwrap(), tempfile::TempDir::new().unwrap());
+        let device = |dir: &tempfile::TempDir, who: &crate::DecryptedIdentity, contact: &str| {
+            crate::app_paths::configure_android_data_directory(dir.path().to_str().unwrap());
+            crate::set_p2p_handler_context(NS);
+            crate::session_runtime::install_unlocked_identity(who.clone()).unwrap();
+            if crate::contacts_v1::find_by_public_key(NS, contact).unwrap().is_none() {
+                crate::host::add_contact(NS, contact, None).unwrap();
+            }
+        };
+        let raw = |peer: &str| load_merged(NS, &[peer.to_string()], None).unwrap();
+        let view = |peer: &str| {
+            let keys = [peer.to_string()];
+            let view = crate::dm_transcript_store::thread_view_limited(NS, &keys, None, None).unwrap();
+            view.lines.into_iter().map(|l| (l.line.msg_kind, l.line.text)).collect::<Vec<_>>()
+        };
+        let all_sent = async || {
+            for _ in 0..100 {
+                if raw(&b_wire).iter().all(|r| r.delivery != "pending") {
+                    return;
+                }
+                tokio::task::spawn_blocking(delivery_outbox_upkeep).await.unwrap();
+                tokio::time::sleep(Duration::from_millis(200)).await;
+            }
+            panic!("not sent: {:?}", raw(&b_wire));
+        };
+        let fetch = async || {
+            let mut session = connect_and_auth(&url, &b, None).await.unwrap();
+            while let Ok(frame) = tokio::time::timeout(Duration::from_secs(2), session.recv_push()).await {
+                handle_push_frame(&b, &mut session, &frame.unwrap().unwrap()).await;
+            }
+        };
+        let kind = |k: &str, text: &str| (k.to_string(), text.to_string());
+
+        device(&a_dir, &a, &b_wire);
+        set_delivery_url(Some(&url));
+        crate::host::send_text(&b_wire, "a secret").unwrap();
+        let first = raw(&b_wire)[0].message_id.clone().unwrap();
+        all_sent().await;
+        crate::host::edit_message(&b_wire, &first, "a secret, edited").unwrap();
+        all_sent().await;
+        crate::host::send_text(&b_wire, "stays").unwrap();
+        assert!(!crate::host::has_arrived(&b_wire, &first));
+        crate::host::delete_for_everyone(&b_wire, &first).unwrap();
+        assert_eq!(view(&b_wire), [kind("text", "stays")], "gone here at once");
+        all_sent().await;
+        assert!(raw(&b_wire).iter().all(|r| r.msg_kind != HELD && !r.text.contains("secret")));
+
+        device(&b_dir, &b, &a_wire);
+        fetch().await;
+        assert_eq!(view(&a_wire), [kind("text", "stays")]);
+        assert!(raw(&a_wire).iter().all(|r| !r.text.contains("secret")), "{:?}", raw(&a_wire));
+        let contact = crate::contacts_v1::find_by_public_key(NS, &a_wire).unwrap().unwrap();
+        assert_eq!((contact.unread_count, contact.last_message_preview.as_deref()), (1, Some("stays")));
+
+        // The other device has this one, and the receipt did not come here.
+        device(&a_dir, &a, &b_wire);
+        crate::host::send_text(&b_wire, "too late").unwrap();
+        let late = raw(&b_wire).into_iter().find(|r| r.text == "too late").unwrap().message_id.unwrap();
+        all_sent().await;
+        device(&b_dir, &b, &a_wire);
+        fetch().await;
+        assert_eq!(view(&a_wire).len(), 2);
+        device(&a_dir, &a, &b_wire);
+        crate::host::delete_for_everyone(&b_wire, &late).unwrap();
+        all_sent().await;
+        assert_eq!(view(&b_wire), [kind("text", "stays"), kind(DELETED, "")]);
+        device(&b_dir, &b, &a_wire);
+        fetch().await;
+        assert_eq!(view(&a_wire), [kind("text", "stays"), kind(DELETED, "")]);
 
         set_delivery_url(None);
         clear_delivery_outbox_in_flight();

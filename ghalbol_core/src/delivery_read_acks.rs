@@ -532,6 +532,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: Some(exit_ms),
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();
@@ -672,6 +673,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: Some(exit_ms),
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();
@@ -944,6 +946,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();
@@ -1037,6 +1040,7 @@ mod tests {
                     is_blocked: false,
                     chat_room_exit_at_ms: exit,
                     hide_address: false,
+                    your_turn: false,
                 },
             )
             .unwrap();
@@ -1133,6 +1137,7 @@ mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();

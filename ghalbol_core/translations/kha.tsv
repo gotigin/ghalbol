@@ -454,3 +454,16 @@ call_not_heard	U/ka briew kawei pat ym lah ban iohsngew ia phi. Nion ban shah ia
 # ——— Show only this chat ———
 only_chat	Pyni tang ia kane ka jingiakren
 only_chat_line	Tang kane ka jingiakren kaba plie. Kiwei pat baroh ki donkam ia ka ktien rieh jong phi.
+
+# ——— Your turn ———
+filter_all	Baroh
+filter_unread	Ym pat pule
+your_turn	Ka kyllain jong phi
+no_reply_needed	Ym donkam jubab
+unread_empty	Ym don jingthoh ba ym pat pule
+your_turn_empty	Ym don uno uno uba ap ia phi
+your_turn_empty_body	Ki jingiakren ki paw hangne haba uta uwei pat u la thoh khatduh.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} ym pat ioh ia kane ka jingthoh. Lada phi pyndam na ka bynta baroh, kan jah khlem dak khlem shin.
+delete_arrived	{name} la ioh ia kane ka jingthoh. Lada phi pyndam na ka bynta baroh, phi baroh ar ngut phin iohi ba la pyndam ia ka jingthoh.

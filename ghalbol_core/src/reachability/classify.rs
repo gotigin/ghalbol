@@ -33,9 +33,9 @@ fn err_looks_offline(e: &str) -> bool {
         || e.contains("offline")
 }
 
-fn err_looks_auth(e: &str) -> bool {
-    let e = lower(e);
-    e.contains("401")
+fn err_looks_auth(err: &str) -> bool {
+    let e = lower(err);
+    crate::coord::ws_refusal_status(err) == Some(401)
         || e.contains("unauthorized")
         || (e.contains("forbidden") && e.contains("auth"))
         || e.contains("wrong password")
@@ -179,12 +179,30 @@ mod tests {
     #[test]
     fn unauthorized_is_auth() {
         let (c, _) = classify_direct_failure(
-            "HTTP 401 Unauthorized",
+            "ws connect: wss handshake: HTTP error: 401",
             Some("coord.ghalbol.com"),
             &online_os(),
             Some(true),
         );
         assert_eq!(c, FailureClass::AuthOrConfig);
+    }
+
+    /// With the wrong class the app never tries the other way to a blocked server.
+    #[test]
+    fn numbers_in_addresses_and_keys_are_not_a_refusal() {
+        for err in [
+            "error sending request for url (https://coord.ghalbol.com/v1/peers/02401a)",
+            "tcp coord.ghalbol.com:40199: connection reset",
+            "tcp [2401:db8::1]:443 coord.ghalbol.com: connection timed out",
+        ] {
+            let (c, _) = classify_direct_failure(
+                err,
+                Some("coord.ghalbol.com"),
+                &online_os(),
+                Some(true),
+            );
+            assert_eq!(c, FailureClass::LikelyCensorship, "{err}");
+        }
     }
 
     #[test]

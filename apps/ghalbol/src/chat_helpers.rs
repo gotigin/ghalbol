@@ -4,6 +4,8 @@ use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, ChatLine, FileStanding, RosterEntry};
 use makepad_widgets::*;
 
+use crate::{i18n, short_key};
+
 /// Pack RGBA → BGRA u32 words for Makepad textures. Short buffers become opaque black.
 pub(crate) fn pack_rgba_to_bgra_u32(w: u32, h: u32, rgba: &[u8]) -> Vec<u32> {
     let pixels = (w as usize).saturating_mul(h as usize);
@@ -86,6 +88,14 @@ pub(crate) fn roster_title_for_key(rows: &[(String, String)], pk: &str) -> Optio
     rows.iter()
         .find(|(row_pk, _)| peer_public_key_eq(row_pk, pk))
         .map(|(_, title)| title.clone())
+}
+
+/// What stands over the chat with `open_peer`.
+pub(crate) fn chat_title(rows: &[(String, String)], open_peer: &str) -> String {
+    if open_peer.is_empty() {
+        return i18n::tr("select_a_chat");
+    }
+    roster_title_for_key(rows, open_peer).unwrap_or_else(|| short_key(open_peer))
 }
 
 /// Mirror `preferences_v1::sanitize_peer_display_alias` before save (UI feedback matches wire).
@@ -450,6 +460,7 @@ pub(crate) mod android_pick {
     pub const ATTACHMENT: LiveId = live_id!(pick_attachment);
     pub const ACCOUNT_FILE: LiveId = live_id!(pick_account_file);
     pub const QR_PICTURE: LiveId = live_id!(pick_qr_picture);
+    pub const SAVED_FILE: LiveId = live_id!(pick_saved_file);
 
     /// Chat that was open when Attach was tapped; the answer may arrive after a room switch.
     static ATTACH_PEER: Mutex<String> = Mutex::new(String::new());
@@ -465,7 +476,7 @@ pub(crate) mod android_pick {
         Picked(LiveId, String),
         Cancelled(LiveId),
         /// The document that the save dialog made.
-        SaveTo(String),
+        SaveTo(LiveId, String),
     }
 
     pub fn open(cx: &mut Cx, id: LiveId, title: &str, filter: Option<(&str, &[&str])>) {
@@ -479,9 +490,9 @@ pub(crate) mod android_pick {
         cx.open_select_file_dialog(dialog);
     }
 
-    /// Ask where the account file goes.
-    pub fn save_account_file(cx: &mut Cx, name: String) {
-        cx.open_save_file_dialog(FileDialog::new().set_id(ACCOUNT_FILE).set_filename(name));
+    /// Ask where a file goes.
+    pub fn ask_where_to_save(cx: &mut Cx, id: LiveId, name: String) {
+        cx.open_save_file_dialog(FileDialog::new().set_id(id).set_filename(name));
     }
 
     pub fn pick_attachment(cx: &mut Cx, peer: &str) {
@@ -500,8 +511,8 @@ pub(crate) mod android_pick {
                 paths.first()?.to_string_lossy().into_owned(),
             )),
             FileDialogAction::FileCancelled { id } => Some(Answer::Cancelled(*id)),
-            FileDialogAction::SaveFileSelected { id, path } if *id == ACCOUNT_FILE => {
-                Some(Answer::SaveTo(path.to_string_lossy().into_owned()))
+            FileDialogAction::SaveFileSelected { id, path } => {
+                Some(Answer::SaveTo(*id, path.to_string_lossy().into_owned()))
             }
             _ => None,
         }
@@ -562,8 +573,54 @@ pub(crate) fn apply_algo_chip_style(cx: &mut Cx, button: &mut WidgetRef, on: boo
 
 #[cfg(test)]
 pub(crate) mod bubble_tests {
-    use super::{bubble_of, can_fetch, earlier_of};
-    use ghalbol_core::host::ChatLine;
+    use super::{bubble_of, can_fetch, chat_title, earlier_of};
+    use ghalbol_core::host::{ChatLine, RosterEntry};
+
+    #[test]
+    fn the_title_names_the_person_written_to() {
+        let rows = [("aabbcc".to_string(), "Bob".to_string()), ("ddeeff".into(), "Eve".into())];
+        assert_eq!(chat_title(&rows, "aabbcc"), "Bob");
+        assert_eq!(chat_title(&rows, "ddeeff"), "Eve");
+        // Somebody unknown stands with the key.
+        assert_eq!(chat_title(&rows, "112233"), crate::short_key("112233"));
+        assert_eq!(chat_title(&rows, ""), crate::i18n::tr("select_a_chat"));
+    }
+
+    /// The label over the chat has one writer.
+    #[test]
+    fn only_one_place_writes_the_title() {
+        let label = concat!("chat_title", "_label");
+        let sources = [
+            include_str!("app_actions.rs"),
+            include_str!("app_call.rs"),
+            include_str!("app_chat.rs"),
+            include_str!("app_contact.rs"),
+            include_str!("app_message.rs"),
+            include_str!("app_only_chat.rs"),
+            include_str!("app_shell.rs"),
+            include_str!("main.rs"),
+            include_str!("splash_ui.rs"),
+        ];
+        let uses: usize = sources.iter().map(|s| s.matches(label).count()).sum();
+        assert_eq!(uses, 2, "the label itself and `show_chat_title`");
+        let set = concat!("self.open_peer", " = ");
+        let sets: usize = sources.iter().map(|s| s.matches(set).count()).sum();
+        assert_eq!(sets, 1, "`set_open_peer`, which shows the title too");
+    }
+
+    pub(crate) fn contact() -> RosterEntry {
+        RosterEntry {
+            title: "Bob".into(),
+            public_key_hex: "aabbcc".into(),
+            preview: "See you".into(),
+            unread: 0,
+            availability: String::new(),
+            is_known: true,
+            is_blocked: false,
+            hide_address: false,
+            your_turn: false,
+        }
+    }
 
     pub(crate) fn line(outgoing: bool, delivery: &str, text: &str) -> ChatLine {
         ChatLine {
@@ -740,17 +797,7 @@ pub(crate) mod bubble_tests {
 
     #[test]
     fn roster_matches_title_preview_and_key() {
-        use ghalbol_core::host::RosterEntry;
-        let row = RosterEntry {
-            title: "Bob".into(),
-            public_key_hex: "aabbcc".into(),
-            preview: "See you".into(),
-            unread: 0,
-            availability: String::new(),
-            is_known: true,
-            is_blocked: false,
-            hide_address: false,
-        };
+        let row = contact();
         assert!(super::roster_matches(&row, "bob"));
         assert!(super::roster_matches(&row, "AABB"));
         assert!(super::roster_matches(&row, "see"));

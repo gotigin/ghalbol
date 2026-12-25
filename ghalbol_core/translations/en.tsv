@@ -455,3 +455,16 @@ call_not_heard	The other person can't hear you. Tap to allow the microphone.
 # ——— Show only this chat ———
 only_chat	Show only this chat
 only_chat_line	Only this chat is open. Everything else needs your password.
+
+# ——— Which chats the list shows ———
+filter_all	All
+filter_unread	Unread
+your_turn	Your turn
+no_reply_needed	No reply needed
+unread_empty	No unread messages
+your_turn_empty	Nobody is waiting for you
+your_turn_empty_body	Chats appear here when the other person wrote last.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} has not received this message yet. If you delete it for everyone, it disappears without a trace.
+delete_arrived	{name} already has this message. If you delete it for everyone, both of you will see that a message was deleted.

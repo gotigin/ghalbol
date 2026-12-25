@@ -454,3 +454,16 @@ call_not_heard	Huk runaqa manam uyarisunkichu. Micrófonota saqinaykipaq ñitiy.
 # ——— Show only this chat ———
 only_chat	Kay rimanakuyllata rikuchiy
 only_chat_line	Kay rimanakuylla kichasqa kachkan. Wakin tukuypaqqa pakasqa simiykin necesario.
+
+# ——— Your turn ———
+filter_all	Llapan
+filter_unread	Mana ñawinchasqa
+your_turn	Qampa kutiyki
+no_reply_needed	Mana kutichiychu necesario
+unread_empty	Mana ñawinchasqa willakuy kanchu
+your_turn_empty	Mana pipas suyashasunkichu
+your_turn_empty_body	Huk runa qhipata qillqaptin rimanakuykuna kaypi rikhurin.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name}man kay willakuyqa manaraq chayanchu. Llapanpaq pichaptiyki, mana yupiyuq chinkanqa.
+delete_arrived	{name}man kay willakuyqa chayarqanña. Llapanpaq pichaptiyki, iskaykichik rikunkichik huk willakuy pichasqa kasqanta.

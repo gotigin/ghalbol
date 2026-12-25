@@ -454,3 +454,16 @@ call_not_heard	L'autre personne ne vous entend pas. Appuyez pour autoriser le mi
 # ——— Show only this chat ———
 only_chat	Afficher seulement cette discussion
 only_chat_line	Seule cette discussion est ouverte. Tout le reste demande votre mot de passe.
+
+# ——— Your turn ———
+filter_all	Toutes
+filter_unread	Non lues
+your_turn	À vous
+no_reply_needed	Pas de réponse nécessaire
+unread_empty	Aucun message non lu
+your_turn_empty	Personne ne vous attend
+your_turn_empty_body	Les discussions apparaissent ici quand l’autre personne a écrit en dernier.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} n’a pas encore reçu ce message. Si vous le supprimez pour tous, il disparaîtra sans laisser de trace.
+delete_arrived	{name} a déjà ce message. Si vous le supprimez pour tous, vous verrez tous les deux qu’un message a été supprimé.

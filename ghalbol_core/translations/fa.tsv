@@ -454,3 +454,16 @@ call_not_heard	طرف مقابل صدای شما را نمی‌شنود. برا�
 # ——— Show only this chat ———
 only_chat	فقط همین گفتگو نمایش داده شود
 only_chat_line	فقط همین گفتگو باز است. برای بقیه گذرواژه شما لازم است.
+
+# ——— Your turn ———
+filter_all	همه
+filter_unread	خوانده‌نشده
+your_turn	نوبت شما
+no_reply_needed	نیازی به پاسخ نیست
+unread_empty	پیام خوانده‌نشده‌ای ندارید
+your_turn_empty	کسی منتظر شما نیست
+your_turn_empty_body	وقتی آخرین پیام را طرف مقابل نوشته باشد، گفتگو اینجا دیده می‌شود.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} هنوز این پیام را دریافت نکرده است. اگر آن را برای همه حذف کنید، بدون هیچ ردی ناپدید می‌شود.
+delete_arrived	{name} این پیام را دریافت کرده است. اگر آن را برای همه حذف کنید، هر دو می‌بینید که پیامی حذف شده است.

@@ -432,3 +432,16 @@ call_not_heard	دوسرا شخص آپ کو نہیں سن سکتا۔ مائیکر
 # ——— Show only this chat ———
 only_chat	صرف یہ چیٹ دکھائیں
 only_chat_line	صرف یہ چیٹ کھلی ہے۔ باقی سب کے لیے آپ کا پاس ورڈ چاہیے۔
+
+# ——— Your turn ———
+filter_all	سب
+filter_unread	بغیر پڑھے
+your_turn	آپ کی باری
+no_reply_needed	جواب ضروری نہیں
+unread_empty	کوئی بغیر پڑھا پیغام نہیں
+your_turn_empty	کوئی آپ کا انتظار نہیں کر رہا
+your_turn_empty_body	جب دوسرے شخص نے آخر میں لکھا ہو تو چیٹس یہاں نظر آتی ہیں۔
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} کو یہ پیغام ابھی نہیں ملا۔ سب کے لیے حذف کرنے پر یہ بغیر کسی نشان کے غائب ہو جائے گا۔
+delete_arrived	{name} کو یہ پیغام مل چکا ہے۔ سب کے لیے حذف کرنے پر آپ دونوں دیکھیں گے کہ ایک پیغام حذف کیا گیا ہے۔

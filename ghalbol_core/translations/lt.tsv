@@ -432,3 +432,16 @@ call_not_heard	Kitas asmuo jūsų negirdi. Palieskite, kad leistumėte mikrofon�
 # ——— Show only this chat ———
 only_chat	Rodyti tik šį pokalbį
 only_chat_line	Atidarytas tik šis pokalbis. Visam kitam reikia jūsų slaptažodžio.
+
+# ——— Your turn ———
+filter_all	Visi
+filter_unread	Neskaityti
+your_turn	Jūsų eilė
+no_reply_needed	Atsakyti nereikia
+unread_empty	Neskaitytų žinučių nėra
+your_turn_empty	Niekas jūsų nelaukia
+your_turn_empty_body	Pokalbiai čia rodomi, kai paskutinis rašė kitas žmogus.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} šios žinutės dar negavo. Jei ištrinsite ją visiems, ji dings be pėdsakų.
+delete_arrived	{name} šią žinutę jau turi. Jei ištrinsite ją visiems, abu matysite, kad žinutė ištrinta.

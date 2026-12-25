@@ -432,3 +432,16 @@ call_not_heard	Die andere Person hört dich nicht. Tippe, um das Mikrofon zu erl
 # ——— Show only this chat ———
 only_chat	Nur diesen Chat zeigen
 only_chat_line	Nur dieser Chat ist offen. Für alles andere ist Ihr Passwort nötig.
+
+# ——— Your turn ———
+filter_all	Alle
+filter_unread	Ungelesen
+your_turn	Sie sind dran
+no_reply_needed	Keine Antwort nötig
+unread_empty	Keine ungelesenen Nachrichten
+your_turn_empty	Niemand wartet auf Sie
+your_turn_empty_body	Chats erscheinen hier, wenn die andere Person zuletzt geschrieben hat.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} hat diese Nachricht noch nicht erhalten. Wenn Sie sie für alle löschen, verschwindet sie spurlos.
+delete_arrived	{name} hat diese Nachricht schon. Wenn Sie sie für alle löschen, sehen Sie beide, dass eine Nachricht gelöscht wurde.

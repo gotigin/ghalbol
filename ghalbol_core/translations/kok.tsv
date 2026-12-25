@@ -432,3 +432,16 @@ call_not_heard	दुसऱ्या मनशाक तुमचें आय�
 # ——— Show only this chat ———
 only_chat	फकत हो चॅट दाखयात
 only_chat_line	फकत हो चॅट उगडो आसा. हेर सगळ्यांक तुमचो पासवर्ड जाय.
+
+# ——— Your turn ———
+filter_all	सगळे
+filter_unread	वाचूंक नाशिल्ले
+your_turn	तुमची पाळी
+no_reply_needed	जापेची गरज नात
+unread_empty	वाचूंक नाशिल्लो संदेश नात
+your_turn_empty	कोणूच तुमची वाट पळयना
+your_turn_empty_body	दुसऱ्या मनशान निमाणें बरयलें जाल्यार चॅट हांगा दिसता.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} हांकां हो संदेश अजून मेळूंक ना. सगळ्यां खातीर काडून उडयल्यार तो कसलीच खूण उरनासतना ना जातलो.
+delete_arrived	{name} हांकां हो संदेश मेळ्ळा. सगळ्यां खातीर काडून उडयल्यार संदेश काडला हें तुमकां दोगांकूय दिसतलें.

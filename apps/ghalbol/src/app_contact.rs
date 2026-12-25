@@ -206,16 +206,7 @@ impl App {
 
     /// The open chat again, with its present name in the bar and in the quotes.
     fn show_open_title(&mut self, cx: &mut Cx) {
-        let Some(title) = roster_title_for_key(&self.roster_rows, &self.open_peer)
-            .or_else(|| self.roster_entry_of(&self.open_peer).map(|c| c.title))
-        else {
-            return;
-        };
-        let label = title.clone();
-        script_eval!(cx, {
-            mod.state.selected_title = #(title)
-            ui.chat_title_label.set_text(#(label))
-        });
+        self.show_chat_title(cx);
         self.refresh_transcript(cx);
     }
 }
@@ -234,6 +225,7 @@ mod tests {
             is_blocked,
             availability: String::new(),
             hide_address: false,
+            your_turn: false,
         }
     }
 

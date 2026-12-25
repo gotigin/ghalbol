@@ -432,3 +432,16 @@ call_not_heard	అవతలి వ్యక్తికి మీ మాట వ�
 # ——— Show only this chat ———
 only_chat	ఈ చాట్ మాత్రమే చూపించు
 only_chat_line	ఈ చాట్ మాత్రమే తెరిచి ఉంది. మిగతా అన్నిటికీ మీ పాస్‌వర్డ్ కావాలి.
+
+# ——— Your turn ———
+filter_all	అన్నీ
+filter_unread	చదవనివి
+your_turn	మీ వంతు
+no_reply_needed	జవాబు అవసరం లేదు
+unread_empty	చదవని సందేశాలు లేవు
+your_turn_empty	మీ కోసం ఎవరూ ఎదురుచూడటం లేదు
+your_turn_empty_body	అవతలి వ్యక్తి చివరిగా రాసినప్పుడు చాట్‌లు ఇక్కడ కనిపిస్తాయి.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} కు ఈ సందేశం ఇంకా అందలేదు. అందరికీ తొలగిస్తే, ఏ ఆనవాలూ లేకుండా మాయమవుతుంది.
+delete_arrived	{name} కు ఈ సందేశం ఇప్పటికే అందింది. అందరికీ తొలగిస్తే, ఒక సందేశం తొలగించబడిందని మీ ఇద్దరికీ కనిపిస్తుంది.

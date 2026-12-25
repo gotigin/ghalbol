@@ -93,7 +93,7 @@ impl App {
         if most != self.composer_max {
             self.composer_max = most;
             let mut field = self.ui.widget(cx, ids!(composer));
-            script_apply_eval!(cx, field, { height: Fit{max: FitBound.Abs(#(most))} });
+            script_apply_eval!(cx, field, { height: mod.prelude.widgets.Fit{max: mod.prelude.widgets.FitBound.Abs(#(most))} });
             self.ui.redraw(cx);
         }
     }

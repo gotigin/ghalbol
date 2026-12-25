@@ -432,3 +432,16 @@ call_not_heard	Ní chloiseann an duine eile thú. Tapáil chun an micreafón a c
 # ——— Show only this chat ———
 only_chat	Taispeáin an comhrá seo amháin
 only_chat_line	Níl ach an comhrá seo oscailte. Tá do phasfhocal ag teastáil do gach rud eile.
+
+# ——— Your turn ———
+filter_all	Gach ceann
+filter_unread	Gan léamh
+your_turn	Do shealsa
+no_reply_needed	Ní gá freagra
+unread_empty	Níl aon teachtaireacht gan léamh
+your_turn_empty	Níl aon duine ag fanacht leat
+your_turn_empty_body	Feictear comhráite anseo nuair is é an duine eile a scríobh go deireanach.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	Níl an teachtaireacht seo faighte ag {name} fós. Má scriosann tú do chách í, imeoidh sí gan rian.
+delete_arrived	Tá an teachtaireacht seo ag {name} cheana. Má scriosann tú do chách í, feicfidh an bheirt agaibh gur scriosadh teachtaireacht.

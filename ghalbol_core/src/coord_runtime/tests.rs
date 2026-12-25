@@ -6,7 +6,7 @@ mod tests {
     };
     use super::super::recovery::{
         clear_coord_lookup_backoff_for_pk, coord_invalidate_presence_on_network_change,
-        coord_recovery_throttled, note_coord_recovery_attempt, relay_presence_reschedule_min_ms,
+        coord_recovery_throttled, heartbeat_err_peer_not_on_coord, note_coord_recovery_attempt, relay_presence_reschedule_min_ms,
         sync_coord_lookup_peer_not_found,
     };
     use super::super::presence::peer_record_has_coord_presence;
@@ -15,7 +15,7 @@ mod tests {
     };
     use super::super::state::{insert_lookup_backoff, MAX_LOOKUP_BACKOFF_ENTRIES};
     use crate::coord::CoordPeerRecord;
-    use crate::coord::CoordEndpoint;
+    use crate::coord::{CoordEndpoint, CoordError};
     use super::super::state::{lookup_backoff_map, CoordLookupBackoff, *};
     use std::sync::atomic::Ordering;
 
@@ -28,13 +28,18 @@ mod tests {
     }
 
     #[test]
-    fn coord_lookup_404_counts_as_http_reachable() {
-        assert!(coord_lookup_err_means_http_reachable(
-            "HTTP 404 peer_not_on_server"
-        ));
-        assert!(!coord_lookup_err_means_http_reachable(
-            "error sending request for url"
-        ));
+    fn only_an_answer_of_404_counts_as_http_reachable() {
+        let answered = |status| {
+            let mut err = CoordError::from("lookup");
+            err.status = status;
+            err
+        };
+        assert!(coord_lookup_err_means_http_reachable(&answered(Some(404))));
+        assert!(!coord_lookup_err_means_http_reachable(&answered(Some(502))));
+        let no_answer =
+            CoordError::from("error sending request for url (http://[2404::1]:40404/v1/peers/02404a)");
+        assert!(!coord_lookup_err_means_http_reachable(&no_answer));
+        assert!(!heartbeat_err_peer_not_on_coord(&no_answer));
     }
 
     #[test]
