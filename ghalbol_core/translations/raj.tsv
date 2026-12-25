@@ -444,3 +444,7 @@ update_ready	नुवो वर्जन त्यार है: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दूजो मिनख थांनै कोनी सुण सकै। माइक री इजाजत देवण सारू दबाओ।
+
+# ——— Show only this chat ———
+only_chat	खाली आ चैट दिखाओ
+only_chat_line	खाली आ चैट खुली है। बाकी सब सारू थारो पासवर्ड चाईजै।

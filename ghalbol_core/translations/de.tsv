@@ -422,3 +422,7 @@ update_ready	Eine neue Version ist bereit: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Die andere Person hört dich nicht. Tippe, um das Mikrofon zu erlauben.
+
+# ——— Show only this chat ———
+only_chat	Nur diesen Chat zeigen
+only_chat_line	Nur dieser Chat ist offen. Für alles andere ist Ihr Passwort nötig.

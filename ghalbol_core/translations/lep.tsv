@@ -444,3 +444,7 @@ update_ready	Version ál-bo tyár: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Maro kát-sang adom-nun thyo ma-khan. Mic byi-shang tap zuk.
+
+# ——— Show only this chat ———
+only_chat	Aré chat zóng tón
+only_chat_line	Aré chat zóng open nyí. Gun-ná ho sá password gát.

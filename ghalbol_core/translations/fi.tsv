@@ -422,3 +422,7 @@ update_ready	Uusi versio on valmis: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Toinen henkilö ei kuule sinua. Salli mikrofoni napauttamalla.
+
+# ——— Show only this chat ———
+only_chat	Näytä vain tämä keskustelu
+only_chat_line	Vain tämä keskustelu on auki. Kaikki muu vaatii salasanasi.

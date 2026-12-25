@@ -422,3 +422,7 @@ update_ready	नमां वर्जन त्यार ऐ: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दूआ माह्नू तुंदी गल्ल नेईं सुनी सकदा। माइक्रोफोन दी इजाजत देने आस्तै दबाओ।
+
+# ——— Show only this chat ———
+only_chat	सिर्फ एह् चैट दस्सो
+only_chat_line	सिर्फ एह् चैट खु'ल्ली दी ऐ। बाकी सब्भनें आस्तै तुं'दा पासवर्ड चाहिदा।

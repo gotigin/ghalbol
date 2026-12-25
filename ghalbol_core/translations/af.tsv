@@ -444,3 +444,7 @@ update_ready	'n Nuwe weergawe is gereed: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Die ander persoon kan jou nie hoor nie. Tik om die mikrofoon toe te laat.
+
+# ——— Show only this chat ———
+only_chat	Wys net hierdie klets
+only_chat_line	Net hierdie klets is oop. Alles anders vereis jou wagwoord.

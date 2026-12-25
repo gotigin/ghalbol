@@ -444,3 +444,7 @@ update_ready	Hay una versión nueva lista: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	La otra persona no te oye. Toca para permitir el micrófono.
+
+# ——— Show only this chat ———
+only_chat	Mostrar solo este chat
+only_chat_line	Solo este chat está abierto. Para todo lo demás hace falta tu contraseña.

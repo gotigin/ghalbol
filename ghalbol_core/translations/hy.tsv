@@ -444,3 +444,7 @@ update_ready	Նոր տարբերակը պատրաստ է՝ {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Մյուս անձը ձեզ չի լսում։ Հպեք՝ խոսափողը թույլատրելու համար։
+
+# ——— Show only this chat ———
+only_chat	Ցույց տալ միայն այս զրույցը
+only_chat_line	Բաց է միայն այս զրույցը։ Մնացած ամեն ինչի համար պետք է ձեր գաղտնաբառը։

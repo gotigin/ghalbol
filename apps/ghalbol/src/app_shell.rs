@@ -249,7 +249,7 @@ impl App {
     }
 
     pub(crate) fn set_screen(&mut self, cx: &mut Cx, screen: &str) {
-        let screen = screen_allowed(self.ui_locked, screen);
+        let screen = screen_allowed(self.ui_locked, self.only_chat, screen);
         self.hide_shown_key(cx);
         self.forget_typed_passwords(cx);
         self.close_photo(cx);
@@ -285,6 +285,7 @@ impl App {
     }
 
     pub(crate) fn set_hub_tab(&mut self, cx: &mut Cx, tab: u8) {
+        let tab = if self.only_chat { 0 } else { tab };
         self.pane_note(cx, ids!(invite_note_lbl), "");
         self.pane_note(cx, ids!(settings_note_lbl), "");
         crate::bg_jobs::look_for_update();
@@ -464,8 +465,13 @@ impl App {
             self.reset_unlock_screen(cx);
             return true;
         }
+        if self.only_chat && self.ui_locked {
+            clear_exit_back_arm();
+            self.back_to_only_chat(cx);
+            return true;
+        }
         // Back never opens a locked app: there it only leaves the app.
-        if !self.ui_locked && self.hub_history.can_go_back() {
+        if !self.ui_locked && !self.only_chat && self.hub_history.can_go_back() {
             let before = self.hub_snapshot();
             if let Some(prev) = self.hub_history.go_back() {
                 self.apply_hub_history(cx, prev);
@@ -517,7 +523,7 @@ impl App {
 
     /// Mouse forward / Alt+Right / browser-style forward through hub history.
     pub(crate) fn navigate_forward(&mut self, cx: &mut Cx) -> bool {
-        if self.call_covers_app() || self.ui_locked || self.must_choose_copies {
+        if self.call_covers_app() || self.ui_locked || self.only_chat || self.must_choose_copies {
             return false;
         }
         if self.session.is_none() {
@@ -758,14 +764,15 @@ impl App {
         let chats = self.hub_tab == 0;
         let room_open = !self.open_peer.is_empty()
             && chats
-            && (split || self.narrow_show_room);
-        let show_rail = on_hub && split;
-        let show_bottom = on_hub && !split && !(chats && self.narrow_show_room);
-        let show_roster = chats && (split || !self.narrow_show_room);
+            && (split || self.narrow_show_room || self.only_chat);
+        let only = self.only_chat;
+        let show_rail = on_hub && split && !only;
+        let show_bottom = on_hub && !split && !only && !(chats && self.narrow_show_room);
+        let show_roster = chats && !only && (split || !self.narrow_show_room);
         let show_chat = chats && room_open;
         let form_w = (window_w - 48.0).clamp(240.0, 360.0);
         let rail = if window_w >= 1100.0 { 220.0 } else { 176.0 };
-        let roster_w = if split && show_chat {
+        let roster_w = if split && show_chat && show_roster {
             crate::pane_divider::list_width(window_w, rail, self.chosen_list_w)
         } else {
             0.0
@@ -782,6 +789,7 @@ impl App {
             ^ ((self.narrow_show_room as u64) << 49)
             ^ ((self.ui_locked as u64) << 50)
             ^ ((self.cramped as u64) << 51)
+            ^ ((only as u64) << 52)
             ^ ((form_w as u64) << 8)
             ^ ((rail as u64) << 20)
             ^ ((roster_w as u64) << 28);
@@ -835,7 +843,7 @@ impl App {
         if !show_chat {
             self.release_composer_key_focus(cx);
         }
-        self.ui.widget(cx, ids!(chat_back_button)).set_visible(cx, show_chat && !split);
+        self.ui.widget(cx, ids!(chat_back_button)).set_visible(cx, show_chat && !split && !only);
         // Flutter puts Lock in the list AppBar on narrow; the side rail owns it on wide.
         self.ui
             .widget(cx, ids!(hub_lock_button))
@@ -1072,8 +1080,11 @@ impl App {
             crate::bg_jobs::patch_relock_pk(&mut outcome, pk);
         }
         match outcome {
+            // Back to the one open chat was pressed before the password was checked.
+            crate::bg_jobs::UnlockOutcome::RelockOk { .. } if !self.ui_locked => {}
             crate::bg_jobs::UnlockOutcome::RelockOk { public_key_hex } => {
                 self.ui_locked = false;
+                self.only_chat = false;
                 self.use_key = false;
                 self.confirm_delete = false;
                 self.clear_unlock_fields(cx);
@@ -1214,7 +1225,8 @@ impl App {
     }
 
     pub(crate) fn show_hub(&mut self, cx: &mut Cx, public_key_hex: &str, status: &str) {
-        let pending_invite = self.take_pending_invite_raw();
+        // With only one chat open the invitation waits for the password.
+        let pending_invite = if self.only_chat { None } else { self.take_pending_invite_raw() };
         let status = crate::chat_helpers::clamp_ui_display_line(&i18n::shown(status));
         let self_line = i18n::trf("you_key", &[("key", &short_key(public_key_hex))]);
         let roster = host::list_roster(&self.namespace).unwrap_or_else(|_| {
@@ -1254,7 +1266,8 @@ impl App {
         self.apply_language(cx);
         self.hub_tab = 0;
         crate::bg_jobs::look_for_update();
-        self.narrow_show_room = false;
+        self.narrow_show_room = self.only_chat;
+        self.sync_only_chat(cx);
         self.hub_history.reset(self.hub_snapshot());
         self.set_screen(cx, "hub");
         self.paint_nav_tabs(cx);
@@ -1281,11 +1294,7 @@ impl App {
         self.clear_unlock_fields(cx);
         self.release_composer_key_focus(cx);
         host::set_open_room(None);
-        if self.recording_ui || self.voice_hold_active || host::voice_note_recording() {
-            self.voice_hold_active = false;
-            let _ = host::voice_note_cancel();
-            self.sync_recording_bar(cx);
-        }
+        self.drop_recording(cx);
         if self.page == "scan" {
             self.end_qr_scan_ui();
         }
@@ -1336,16 +1345,21 @@ impl App {
     }
 
     /// Runs after every event. Whatever happened (a link, a finished job, a key, a call that
-    /// ended), a locked app shows the password screen, or a call over it, and nothing else.
+    /// ended), a locked app shows the password screen, or a call over it, and nothing else. With
+    /// "Show only this chat" it is that chat instead of the password screen.
     pub(crate) fn hold_lock(&mut self, cx: &mut Cx) {
-        if !self.ui_locked {
+        let (never, own): (&[&[LiveId]], _) = if self.ui_locked {
+            (&[ids!(hub_view), ids!(sheet_view)], "identity")
+        } else if self.only_chat {
+            (&[ids!(sheet_view)], "hub")
+        } else {
             return;
-        }
-        let open = [ids!(hub_view), ids!(sheet_view)]
-            .into_iter()
-            .any(|id| self.ui.widget(cx, id).visible());
-        if open {
-            let screen = if self.call_covers_app() { "call" } else { "identity" };
+        };
+        if never.iter().any(|id| self.ui.widget(cx, id).visible()) {
+            if !self.ui_locked {
+                self.page.clear();
+            }
+            let screen = if self.call_covers_app() { "call" } else { own };
             self.set_screen(cx, screen);
         }
     }
@@ -1363,6 +1377,7 @@ impl App {
         self.forget_messages(cx);
         self.session = None;
         self.ui_locked = false;
+        self.only_chat = false;
         self.set_open_peer(cx, String::new());
         self.composer.clear();
         self.drafts.clear();
@@ -1420,6 +1435,9 @@ impl App {
     }
 
     pub(crate) fn show_sheet(&mut self, cx: &mut Cx, page: &str, title: &str, body: String, action: &str) {
+        if self.shows_only_chat() {
+            return;
+        }
         if !self.history_suppress {
             // Pin hub/room under this sheet before page changes.
             self.hub_history.replace_top(self.hub_snapshot());
@@ -1565,6 +1583,9 @@ impl App {
     }
 
     pub(crate) fn open_page(&mut self, cx: &mut Cx, page: &str) {
+        if self.shows_only_chat() {
+            return;
+        }
         let Some(session) = self.session.clone() else {
             return;
         };
@@ -1844,9 +1865,15 @@ impl App {
     }
 }
 
-/// The screen to show for `screen`: a locked app has only the password screen and the call.
-fn screen_allowed(ui_locked: bool, screen: &str) -> &str {
-    if ui_locked && screen != "call" { "identity" } else { screen }
+/// The screen to show for `screen`: a locked app has only the password screen and the call, and
+/// one that shows only one chat has that chat instead of the password screen.
+fn screen_allowed(ui_locked: bool, only_chat: bool, screen: &str) -> &str {
+    match screen {
+        "call" => screen,
+        _ if ui_locked => "identity",
+        _ if only_chat => "hub",
+        _ => screen,
+    }
 }
 
 /// True when a join error should use the chat status strip (room visible).
@@ -1893,10 +1920,13 @@ mod chat_status_tests {
     #[test]
     fn a_locked_app_has_only_the_password_screen_and_the_call() {
         for screen in ["hub", "sheet", "identity"] {
-            assert_eq!(screen_allowed(true, screen), "identity");
-            assert_eq!(screen_allowed(false, screen), screen);
+            assert_eq!(screen_allowed(true, false, screen), "identity");
+            assert_eq!(screen_allowed(true, true, screen), "identity");
+            assert_eq!(screen_allowed(false, false, screen), screen);
+            assert_eq!(screen_allowed(false, true, screen), "hub");
         }
-        assert_eq!(screen_allowed(true, "call"), "call");
+        assert_eq!(screen_allowed(true, false, "call"), "call");
+        assert_eq!(screen_allowed(false, true, "call"), "call");
     }
 
     #[test]

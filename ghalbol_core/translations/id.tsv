@@ -422,3 +422,7 @@ update_ready	Versi baru sudah siap: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Lawan bicara tidak bisa mendengar Anda. Ketuk untuk mengizinkan mikrofon.
+
+# ——— Show only this chat ———
+only_chat	Tampilkan obrolan ini saja
+only_chat_line	Hanya obrolan ini yang terbuka. Yang lainnya memerlukan kata sandi Anda.

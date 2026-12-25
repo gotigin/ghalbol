@@ -444,3 +444,7 @@ update_ready	Version thar a inpeih: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Mi dangin an hre thei lo che. Microphone phalna pe turin hmet rawh.
+
+# ——— Show only this chat ———
+only_chat	He chat chauh hi entir rawh
+only_chat_line	He chat chauh hi a inhawng. A dang zawng chuan i password a mamawh.

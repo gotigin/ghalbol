@@ -422,3 +422,7 @@ update_ready	नवी आवृत्ती तयार आसा: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दुसऱ्या मनशाक तुमचें आयकूंक येना. मायक्रोफोनाक परवानगी दिवपाक दाबात.
+
+# ——— Show only this chat ———
+only_chat	फकत हो चॅट दाखयात
+only_chat_line	फकत हो चॅट उगडो आसा. हेर सगळ्यांक तुमचो पासवर्ड जाय.

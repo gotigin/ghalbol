@@ -227,7 +227,7 @@ impl App {
                             self.end_swipe(cx);
                             self.swipe = self
                                 .row_at(cx, touch.abs)
-                                .filter(|&row| self.chat_rows[row].is_live())
+                                .filter(|&row| !self.only_chat && self.chat_rows[row].is_live())
                                 .map(|row| Swipe { touch: touch.uid, start: touch.abs, row, moving: false });
                         }
                         TouchState::Move => self.move_swipe(cx, touch.uid, touch.abs),
@@ -293,6 +293,9 @@ impl App {
     }
 
     fn open_message_menu(&mut self, cx: &mut Cx, row: usize) {
+        if self.only_chat {
+            return;
+        }
         self.release_composer_key_focus(cx);
         self.message_menu = self.chat_rows[row].id.clone();
         let words = match self.chat_rows[row].kind.as_str() {

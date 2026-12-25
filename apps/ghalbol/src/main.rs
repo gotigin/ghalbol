@@ -28,6 +28,7 @@ mod app_contact;
 mod app_help;
 mod app_message;
 mod app_old_messages;
+mod app_only_chat;
 mod app_shell;
 mod page_drag;
 mod pane_divider;
@@ -203,6 +204,9 @@ pub struct App {
     window_height: f64,
     #[rust]
     ui_locked: bool,
+    /// "Show only this chat": only the open chat can be read until the password is given.
+    #[rust]
+    only_chat: bool,
     /// A new account: the choice of copies must be answered once.
     #[rust]
     must_choose_copies: bool,
@@ -426,6 +430,9 @@ impl App {
             self.shell_layout_sig = u64::MAX;
             self.composer_max = 0.0;
             self.apply_shell_layout(cx);
+            if self.only_chat {
+                self.sync_only_chat(cx);
+            }
         }
         if self.namespace.is_empty() {
             self.namespace = host::default_app_namespace();
@@ -586,7 +593,7 @@ impl App {
                 self.look_at_microphone(cx);
                 self.look_at_copies_again(cx);
                 if let Some(url) = host::take_view_invite() {
-                    if self.session.is_some() && !self.ui_locked {
+                    if self.session.is_some() && !self.ui_locked && !self.only_chat {
                         self.ask_to_join(cx, &url);
                     } else {
                         self.pending_invite = url;

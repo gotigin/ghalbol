@@ -444,3 +444,7 @@ update_ready	Ka version thymmai ka la biang: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	U/ka briew kawei pat ym lah ban iohsngew ia phi. Nion ban shah ia ka mic.
+
+# ——— Show only this chat ———
+only_chat	Pyni tang ia kane ka jingiakren
+only_chat_line	Tang kane ka jingiakren kaba plie. Kiwei pat baroh ki donkam ia ka ktien rieh jong phi.

@@ -444,3 +444,7 @@ update_ready	Nooc cusub ayaa diyaar ah: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Qofka kale kuma maqli karo. Taabo si aad u oggolaato makarafoonka.
+
+# ——— Show only this chat ———
+only_chat	Muuji sheekadan oo keliya
+only_chat_line	Sheekadan oo keliya ayaa furan. Wax kasta oo kale waxay u baahan yihiin eraygaaga sirta ah.

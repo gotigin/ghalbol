@@ -444,3 +444,7 @@ update_ready	Nova različica je pripravljena: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Druga oseba vas ne sliši. Tapnite, da dovolite mikrofon.
+
+# ——— Show only this chat ———
+only_chat	Pokaži samo ta klepet
+only_chat_line	Odprt je samo ta klepet. Za vse drugo je potrebno vaše geslo.

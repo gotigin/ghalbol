@@ -444,3 +444,7 @@ update_ready	Yeni bir sürüm hazır: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Karşıdaki kişi sizi duyamıyor. Mikrofona izin vermek için dokunun.
+
+# ——— Show only this chat ———
+only_chat	Yalnızca bu sohbeti göster
+only_chat_line	Yalnızca bu sohbet açık. Geri kalan her şey için parolanız gerekir.

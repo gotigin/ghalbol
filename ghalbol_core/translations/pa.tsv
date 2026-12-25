@@ -422,3 +422,7 @@ update_ready	ਨਵਾਂ ਵਰਜਨ ਤਿਆਰ ਹੈ: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	ਦੂਜਾ ਵਿਅਕਤੀ ਤੁਹਾਨੂੰ ਨਹੀਂ ਸੁਣ ਸਕਦਾ। ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ ਟੈਪ ਕਰੋ।
+
+# ——— Show only this chat ———
+only_chat	ਸਿਰਫ਼ ਇਹ ਚੈਟ ਦਿਖਾਓ
+only_chat_line	ਸਿਰਫ਼ ਇਹ ਚੈਟ ਖੁੱਲ੍ਹੀ ਹੈ। ਬਾਕੀ ਸਭ ਲਈ ਤੁਹਾਡਾ ਪਾਸਵਰਡ ਚਾਹੀਦਾ ਹੈ।

@@ -444,3 +444,7 @@ update_ready	አዲስ ስሪት ዝግጁ ነው፦ {version}
 
 # ——— Call without a microphone ———
 call_not_heard	ሌላው ሰው አይሰማዎትም። ማይክሮፎኑን ለመፍቀድ ይንኩ።
+
+# ——— Show only this chat ———
+only_chat	ይህን ውይይት ብቻ አሳይ
+only_chat_line	ይህ ውይይት ብቻ ክፍት ነው። ሌላው ሁሉ የይለፍ ቃልዎን ይፈልጋል።

@@ -422,3 +422,7 @@ update_ready	ಪೊಸ ಆವೃತ್ತಿ ತಯಾರ್ ಉಂಡು: {vers
 
 # ——— Call without a microphone ———
 call_not_heard	ಬೊಕೊರಿ ಜನಕ್ಕ್ ಈರೆನ ಪಾತೆರ ಕೇನುಜಿ. ಮೈಕ್ರೊಫೋನ್‌ಗ್ ಅನುಮತಿ ಕೊರ್ಯೆರೆ ಒತ್ತುಲೆ.
+
+# ——— Show only this chat ———
+only_chat	ಈ ಚಾಟ್ ಮಾತ್ರ ತೋಜಾಲೆ
+only_chat_line	ಈ ಚಾಟ್ ಮಾತ್ರ ತೆರೆದ್ಂಡ್. ಒರಿದಿನ ಮಾತೆಕ್ಲಾ ನಿಕ್ಲೆನ ಪಾಸ್‌ವರ್ಡ್ ಬೋಡು.

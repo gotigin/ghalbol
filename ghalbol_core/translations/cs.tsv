@@ -444,3 +444,7 @@ update_ready	Je připravena nová verze: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Druhá osoba vás neslyší. Klepnutím povolíte mikrofon.
+
+# ——— Show only this chat ———
+only_chat	Zobrazit jen tento chat
+only_chat_line	Otevřený je jen tento chat. Vše ostatní vyžaduje vaše heslo.

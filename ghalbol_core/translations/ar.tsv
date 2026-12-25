@@ -444,3 +444,7 @@ update_ready	يتوفر إصدار جديد: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	لا يستطيع الطرف الآخر سماعك. اضغط للسماح باستخدام الميكروفون.
+
+# ——— Show only this chat ———
+only_chat	إظهار هذه المحادثة فقط
+only_chat_line	هذه المحادثة وحدها مفتوحة. كل ما عداها يحتاج إلى كلمة المرور.

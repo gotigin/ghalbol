@@ -422,3 +422,7 @@ update_ready	Paruošta nauja versija: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Kitas asmuo jūsų negirdi. Palieskite, kad leistumėte mikrofoną.
+
+# ——— Show only this chat ———
+only_chat	Rodyti tik šį pokalbį
+only_chat_line	Atidarytas tik šis pokalbis. Visam kitam reikia jūsų slaptažodžio.

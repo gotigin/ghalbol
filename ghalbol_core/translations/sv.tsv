@@ -444,3 +444,7 @@ update_ready	En ny version är klar: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Den andra personen hör dig inte. Tryck för att tillåta mikrofonen.
+
+# ——— Show only this chat ———
+only_chat	Visa bara den här chatten
+only_chat_line	Bara den här chatten är öppen. Allt annat kräver ditt lösenord.

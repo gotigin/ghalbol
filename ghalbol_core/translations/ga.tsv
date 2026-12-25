@@ -422,3 +422,7 @@ update_ready	Tá leagan nua réidh: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Ní chloiseann an duine eile thú. Tapáil chun an micreafón a cheadú.
+
+# ——— Show only this chat ———
+only_chat	Taispeáin an comhrá seo amháin
+only_chat_line	Níl ach an comhrá seo oscailte. Tá do phasfhocal ag teastáil do gach rud eile.
