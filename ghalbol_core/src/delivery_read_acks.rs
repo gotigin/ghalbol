@@ -13,7 +13,6 @@ use crate::contacts_v1::is_valid_public_key_hex;
 use crate::delivery_client::DeliverySession;
 use crate::dm_event_handler::active_app_namespace;
 use crate::dm_transcript_store::{StoredChatLine, load_merged, patch_inbound_read_ack_sent_global};
-use crate::p2p::chat_room_session_at_ms;
 use crate::p2p::may_send_read_ack_for_contact_pk;
 use crate::p2p::native_log;
 
@@ -49,10 +48,7 @@ fn normalize_pk(pk: &str) -> String {
 
 fn read_ack_cutoff_ms(sender_pk: &str) -> i64 {
     if may_send_read_ack_for_contact_pk(sender_pk) {
-        let live = chat_room_session_at_ms();
-        if live > 0 {
-            return live;
-        }
+        // Not the session clock: right after a chat opens it still shows the end of the visit before.
         return now_ms();
     }
     let Some(ns) = active_app_namespace() else {
@@ -970,6 +966,10 @@ mod tests {
         crate::p2p::set_app_ack_read_enabled(true);
         assert!(may_send_read_ack_for_contact_pk(&sender));
         assert!(patch_already_sent(ns, &sender, mid));
+        // What came between two visits to the chat is read as soon as it opens again.
+        crate::connect::set_chat_room_session_at_ms(5_000);
+        assert!(read_ack_cutoff_ms(&sender) > 5_000);
+        crate::connect::clear_chat_room_session();
         crate::p2p::sync_foreground_peer_now(None);
         crate::p2p::set_app_ack_read_enabled(false);
         crate::dm_event_handler::clear_p2p_handler_context();
