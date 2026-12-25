@@ -1,8 +1,48 @@
 diff --git a/widgets/src/text_input.rs b/widgets/src/text_input.rs
-index aa3821b4..c5da730d 100644
 --- a/widgets/src/text_input.rs
 +++ b/widgets/src/text_input.rs
-@@ -2651,7 +2651,10 @@ fn handle_event(&mut self, cx: &mut Cx, event: &Event, _scope: &mut Scope) {
+@@ -649,6 +649,8 @@
+     /// Touch that started outside this input while focused and may blur on release.
+     #[rust]
+     pending_outside_focus_loss_touch: Option<u64>,
++    #[rust]
++    outside_tap: NextFrame,
+     /// IME composition tracking - byte index where composition starts
+     #[rust]
+     composition_start: usize,
+@@ -2502,7 +2504,6 @@
+                 Event::MouseUp(mu) => !rect.contains(mu.abs),
+                 // Handle mobile touch events
+                 Event::TouchUpdate(tu) => {
+-                    let mut should_lose_focus = false;
+                     for touch in &tu.touches {
+                         match touch.state {
+                             TouchState::Start => {
+@@ -2514,16 +2515,20 @@
+                             }
+                             TouchState::Stop => {
+                                 if self.pending_outside_focus_loss_touch == Some(touch.uid) {
+-                                    should_lose_focus = !rect.contains(touch.abs);
++                                    // The same tap may give the focus to another field, before or
++                                    // after this one hears of it: look again once that is done.
++                                    if !rect.contains(touch.abs) {
++                                        self.outside_tap = cx.new_next_frame();
++                                    }
+                                     self.pending_outside_focus_loss_touch = None;
+                                 }
+                             }
+                             _ => {}
+                         }
+                     }
+-                    should_lose_focus
++                    false
+                 }
+-                _ => false,
++                _ => self.outside_tap.is_event(event).is_some(),
+             };
+ 
+             if should_lose_focus {
+@@ -2651,7 +2656,10 @@
                  ..
              }) if device.is_primary_hit() && !scrollbar_captured => {
                  self.reset_blink_timer(cx);
@@ -14,7 +54,7 @@ index aa3821b4..c5da730d 100644
                  let rel = abs - self.text_area.rect(cx).pos;
                  let Ok(cursor) =
                      self.point_in_lpxs_to_cursor(Point::new(rel.x as f32, rel.y as f32))
-@@ -2719,6 +2722,9 @@ fn handle_event(&mut self, cx: &mut Cx, event: &Event, _scope: &mut Scope) {
+@@ -2719,6 +2727,9 @@
                  }
  
                  if fe.is_over && fe.was_tap() {
@@ -24,7 +64,7 @@ index aa3821b4..c5da730d 100644
                      if fe.has_hovers() {
                          self.animator_play(cx, ids!(hover.on));
                      } else {
-@@ -2729,6 +2735,9 @@ fn handle_event(&mut self, cx: &mut Cx, event: &Event, _scope: &mut Scope) {
+@@ -2729,6 +2740,9 @@
                  }
              }
              Hit::FingerLongPress(lp) => {
@@ -34,7 +74,7 @@ index aa3821b4..c5da730d 100644
                  self.preserved_selection_cursor = None;
  
                  // Select word at long press position
-@@ -2768,6 +2777,10 @@ fn handle_event(&mut self, cx: &mut Cx, event: &Event, _scope: &mut Scope) {
+@@ -2768,6 +2782,10 @@
                      return;
                  }
  
