@@ -1080,7 +1080,7 @@ script_mod! {
                                         padding: Inset{left: 14. right: 14. bottom: 12.}
                                         notice_box := RoundedView{
                                             visible: false
-                                            width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                            width: Fit
                                             height: Fit
                                             flow: Down
                                             padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
@@ -1088,9 +1088,10 @@ script_mod! {
                                             draw_bg.border_size: 0.0
                                             draw_bg.color: #2B3A4E
                                             notice_lbl := Label{
-                                                // Its own padding would be taken off twice, and long words cut.
                                                 padding: 0
-                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                // `paint_chat_notice` sets the most it can be: Base.Line would leave out the
+                                                // room on the right, and long lines would be cut.
+                                                width: Fit{max: FitBound.Abs(260.0)}
                                                 max_lines: 4
                                                 text_overflow: Ellipsis
                                                 text: ""
@@ -1100,7 +1101,7 @@ script_mod! {
                                         }
                                         error_box := RoundedView{
                                             visible: false
-                                            width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                            width: Fit
                                             height: Fit
                                             flow: Down
                                             padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
@@ -1109,7 +1110,7 @@ script_mod! {
                                             draw_bg.color: #B3261E
                                             error_lbl := Label{
                                                 padding: 0
-                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                width: Fit{max: FitBound.Abs(260.0)}
                                                 max_lines: 4
                                                 text_overflow: Ellipsis
                                                 text: ""
@@ -1269,14 +1270,38 @@ script_mod! {
                                             flow: Right
                                             spacing: 6
                                             align: Align{y: 0.5}
-                                            live_line := Label{
+                                            View{
                                                 width: Fill
-                                                flow: Right{wrap: true}
-                                                max_lines: 3
-                                                text_overflow: Ellipsis
-                                                text: ""
-                                                draw_text.color: #14663A
-                                                draw_text.text_style.font_size: 12
+                                                height: Fit
+                                                flow: Down
+                                                spacing: 4
+                                                live_line := Label{
+                                                    width: Fill
+                                                    flow: Right{wrap: true}
+                                                    max_lines: 3
+                                                    text_overflow: Ellipsis
+                                                    text: ""
+                                                    draw_text.color: #14663A
+                                                    draw_text.text_style.font_size: 12
+                                                }
+                                                live_line_low := Label{
+                                                    visible: false
+                                                    width: Fill
+                                                    max_lines: 1
+                                                    text_overflow: Ellipsis
+                                                    text: ""
+                                                    draw_text.color: #14663A
+                                                    draw_text.text_style.font_size: 12
+                                                }
+                                                live_words := Label{
+                                                    visible: false
+                                                    width: Fill
+                                                    flow: Right{wrap: true}
+                                                    max_lines: 6
+                                                    text: ""
+                                                    draw_text.color: #0B1220
+                                                    draw_text.text_style.font_size: 14
+                                                }
                                             }
                                             live_agree_button := BarChip{ visible: false text: "" }
                                             live_end_button := IconBtn{
@@ -1285,16 +1310,6 @@ script_mod! {
                                                 text: "\u{f00d}"
                                                 draw_text.text_style.font_size: 14
                                             }
-                                        }
-                                        live_words := Label{
-                                            visible: false
-                                            width: Fill
-                                            flow: Right{wrap: true}
-                                            max_lines: 6
-                                            padding: Inset{right: 10.}
-                                            text: ""
-                                            draw_text.color: #0B1220
-                                            draw_text.text_style.font_size: 14
                                         }
                                         View{
                                             width: Fill

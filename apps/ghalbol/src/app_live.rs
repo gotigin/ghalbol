@@ -14,9 +14,26 @@ use crate::i18n;
 
 /// The box beside the message field is small: it shows the end of what the other person writes.
 const LINES: usize = 4;
-/// Beside the keyboard in landscape.
-const LINES_CRAMPED: usize = 2;
+/// On a phone in landscape.
+const LINES_LOW: usize = 2;
+/// What fits into the lines, as Latin letters. In landscape the chat stands beside the chat list.
 const CHARS: usize = 240;
+const CHARS_LOW: usize = 50;
+/// A longer name would push out what is said about the person.
+const NAME: usize = 18;
+/// A window lower than this is a phone in landscape.
+const LOW: f64 = 480.0;
+
+/// The room for the bar.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub(crate) enum Room {
+    #[default]
+    Plenty,
+    /// A phone in landscape.
+    Low,
+    /// With the keyboard as well.
+    Cramped,
+}
 
 #[derive(Default)]
 pub(crate) struct LiveChat {
@@ -25,6 +42,8 @@ pub(crate) struct LiveChat {
     on: bool,
     /// The bar as it is on screen.
     painted: Painted,
+    /// It needs the room of the buttons for calls and the menu too (`fit_composer`).
+    pub(crate) tight: bool,
     invited_by: Vec<String>,
     hold: Hold,
     /// The finger holds "Hold to talk".
@@ -114,6 +133,7 @@ fn next_talk(talk: Talk, allowed: bool, microphone: LiveMicrophone, theirs: bool
 struct Painted {
     shown: bool,
     line: String,
+    room: Room,
     words: String,
     agree: bool,
     talk: Option<String>,
@@ -121,18 +141,39 @@ struct Painted {
     microphone: bool,
 }
 
-fn tail(words: &str, lines: usize) -> String {
+fn tail(words: &str, lines: usize, chars: usize) -> String {
     let words = words.trim_end();
     let line = words.char_indices().rev().filter(|(_, c)| *c == '\n').nth(lines - 1).map_or(0, |(at, _)| at + 1);
-    let chars = words.char_indices().rev().nth(lines * CHARS / LINES - 1).map_or(0, |(at, _)| at);
-    match line.max(chars) {
+    let mut width = 0;
+    let from = words
+        .char_indices()
+        .rev()
+        .take_while(|(_, c)| {
+            // Chinese, Japanese and Korean letters are twice as wide.
+            width += if *c >= '\u{1100}' { 2 } else { 1 };
+            width <= chars
+        })
+        .last()
+        .map_or(words.len(), |(at, _)| at);
+    match line.max(from) {
         0 => words.to_string(),
         from => format!("… {}", &words[from..]),
     }
 }
 
-/// `arrived`: the last message of the other person. `cramped`: the keyboard leaves little room.
-fn paint(view: &LiveView, name: &str, arrived: Option<&str>, microphone: LiveMicrophone, cramped: bool) -> Painted {
+fn short_name(name: &str) -> String {
+    // Not between a letter and its marks: only whole words are left out, or a very long one is cut.
+    if name.chars().count() <= NAME {
+        return name.to_string();
+    }
+    let end = name.char_indices().nth(NAME).map_or(name.len(), |(at, _)| at);
+    let end = name[..end].rfind(char::is_whitespace).filter(|at| *at > 0).unwrap_or(end);
+    format!("{}…", name[..end].trim_end())
+}
+
+/// `arrived`: the last message of the other person.
+fn paint(view: &LiveView, name: &str, arrived: Option<&str>, microphone: LiveMicrophone, room: Room) -> Painted {
+    let name = &short_name(name);
     let named = |key: &str| i18n::trf(key, &[("name", name)]);
     let line = match view.standing {
         LiveStanding::Off | LiveStanding::Ended(_) => return Painted::default(),
@@ -141,20 +182,22 @@ fn paint(view: &LiveView, name: &str, arrived: Option<&str>, microphone: LiveMic
         LiveStanding::Connecting => i18n::tr("file_no_direct"),
         LiveStanding::On => named("live_on"),
     };
-    let on = view.is_on();
+    // The button gives way too.
+    let button = view.is_on() && room != Room::Cramped;
     // The message itself is there now.
     let words = if arrived.is_some_and(|text| text.trim() == view.words.trim()) { "" } else { &view.words };
     Painted {
         shown: true,
         line,
-        words: tail(words, if cramped { LINES_CRAMPED } else { LINES }),
+        room,
+        words: if room == Room::Plenty { tail(words, LINES, CHARS) } else { tail(words, LINES_LOW, CHARS_LOW) },
         agree: view.standing == LiveStanding::Invited,
-        talk: (on && !cramped).then(|| if view.talking {
+        talk: button.then(|| if view.talking {
             format!("\u{f028}   {}", named("live_speaks"))
         } else {
             i18n::tr("live_talk")
         }),
-        microphone: on && !cramped && microphone == LiveMicrophone::On,
+        microphone: button && microphone == LiveMicrophone::On,
     }
 }
 
@@ -313,7 +356,7 @@ impl App {
             self.show_call_line(cx, told);
         }
         let arrived = self.chat_rows.iter().rev().find_map(|row| row.inbound_text());
-        let bar = paint(&view, &name, arrived, host::live_microphone(), self.cramped);
+        let bar = paint(&view, &name, arrived, host::live_microphone(), self.live_room());
         if bar != self.live_chat.painted {
             self.live_chat.painted = bar;
             self.show_live_bar(cx);
@@ -336,10 +379,31 @@ impl App {
         }
     }
 
+    fn live_room(&self) -> Room {
+        if self.cramped {
+            Room::Cramped
+        } else if (if self.keyboard_up { self.keyboard_free } else { self.window_height }) < LOW {
+            Room::Low
+        } else {
+            Room::Plenty
+        }
+    }
+
+    /// Whether the bar needs the room of rows that can be done without.
+    pub(crate) fn live_needs_room(&self) -> bool {
+        self.live_chat.painted.shown && self.live_chat.painted.room != Room::Plenty
+    }
+
     pub(crate) fn show_live_bar(&mut self, cx: &mut Cx) {
+        self.show_chat_rows(cx);
         let bar = &self.live_chat.painted;
+        let low = bar.room != Room::Plenty;
+        // The words say as well that it is on.
+        let line = !(low && !bar.words.is_empty());
         for (id, shown) in [
             (ids!(live_bar), bar.shown),
+            (ids!(live_line), line && !low),
+            (ids!(live_line_low), line && low),
             (ids!(live_agree_button), bar.agree),
             (ids!(live_words), !bar.words.is_empty()),
             (ids!(live_talk_button), bar.talk.is_some()),
@@ -347,7 +411,9 @@ impl App {
         ] {
             self.ui.widget(cx, id).set_visible(cx, shown);
         }
-        self.ui.label(cx, ids!(live_line)).set_text(cx, &bar.line);
+        for id in [ids!(live_line), ids!(live_line_low)] {
+            self.ui.label(cx, id).set_text(cx, &bar.line);
+        }
         self.ui.label(cx, ids!(live_words)).set_text(cx, &bar.words);
         if let Some(talk) = &bar.talk {
             self.ui.button(cx, ids!(live_talk_button)).set_text(cx, talk);
@@ -370,27 +436,40 @@ mod tests {
 
     #[test]
     fn long_words_are_shown_from_their_end() {
-        assert_eq!(tail("short \n", LINES), "short");
-        assert_eq!(tail("1\n2\n3\n4", LINES), "1\n2\n3\n4");
-        assert_eq!(tail("1\n2\n3\n4\n5", LINES), "… 2\n3\n4\n5");
-        let long = tail(&"é".repeat(CHARS + 1), LINES);
+        assert_eq!(tail("short \n", LINES, CHARS), "short");
+        assert_eq!(tail("1\n2\n3\n4", LINES, CHARS), "1\n2\n3\n4");
+        assert_eq!(tail("1\n2\n3\n4\n5", LINES, CHARS), "… 2\n3\n4\n5");
+        let long = tail(&"é".repeat(CHARS + 1), LINES, CHARS);
         assert_eq!(long.chars().count(), CHARS + 2);
+        assert_eq!(tail(&"字".repeat(40), LINES_LOW, CHARS_LOW).chars().count(), CHARS_LOW / 2 + 2);
+        assert_eq!(tail("", LINES_LOW, CHARS_LOW), "");
     }
 
     #[test]
     fn the_bar_shows_what_can_be_done() {
-        assert!(!paint(&view(LiveStanding::Off, "", false), "Kim", None, LiveMicrophone::Off, false).shown);
-        let invited = paint(&view(LiveStanding::Invited, "", false), "Kim", None, LiveMicrophone::Off, false);
+        assert!(!paint(&view(LiveStanding::Off, "", false), "Kim", None, LiveMicrophone::Off, Room::Plenty).shown);
+        let invited = paint(&view(LiveStanding::Invited, "", false), "Kim", None, LiveMicrophone::Off, Room::Plenty);
         assert!(invited.agree && invited.talk.is_none() && invited.line.contains("Kim"));
         let on = view(LiveStanding::On, "hello ", true);
-        assert_eq!(paint(&on, "Kim", Some("before"), LiveMicrophone::Off, false).words, "hello");
-        assert_eq!(paint(&on, "Kim", Some("hello"), LiveMicrophone::Off, false).words, "", "the message has arrived");
-        assert!(paint(&on, "Kim", None, LiveMicrophone::Off, false).talk.unwrap().contains("Kim"));
+        assert_eq!(paint(&on, "Kim", Some("before"), LiveMicrophone::Off, Room::Plenty).words, "hello");
+        assert_eq!(paint(&on, "Kim", Some("hello"), LiveMicrophone::Off, Room::Plenty).words, "", "the message has arrived");
+        assert!(paint(&on, "Kim", None, LiveMicrophone::Off, Room::Plenty).talk.unwrap().contains("Kim"));
         let quiet = view(LiveStanding::On, "", false);
-        assert!(!paint(&quiet, "Kim", None, LiveMicrophone::Opening, false).microphone, "it hears nothing yet");
-        assert!(paint(&quiet, "Kim", None, LiveMicrophone::On, false).microphone);
-        let cramped = paint(&LiveView { words: "1\n2\n3".into(), ..on }, "Kim", None, LiveMicrophone::On, true);
+        assert!(!paint(&quiet, "Kim", None, LiveMicrophone::Opening, Room::Plenty).microphone, "it hears nothing yet");
+        assert!(paint(&quiet, "Kim", None, LiveMicrophone::On, Room::Plenty).microphone);
+        let long = LiveView { words: "1\n2\n3".into(), ..on };
+        let cramped = paint(&long, "Kim", None, LiveMicrophone::On, Room::Cramped);
         assert!(cramped.talk.is_none() && !cramped.microphone && cramped.words == "… 2\n3");
+        let low = paint(&long, "Kim", None, LiveMicrophone::Off, Room::Low);
+        assert!(low.talk.is_some() && low.words == "… 2\n3");
+    }
+
+    #[test]
+    fn a_long_name_leaves_room_for_what_is_said() {
+        assert_eq!(short_name("Kim"), "Kim");
+        assert_eq!(short_name("Bartholomew Featherstonehaugh"), "Bartholomew…");
+        assert_eq!(short_name(&"x".repeat(40)), format!("{}…", "x".repeat(NAME)));
+        assert_eq!(short_name("श्रीमती राजलक्ष्मी वेंकटरमण"), "श्रीमती…");
     }
 
     fn mouse_down(button: MouseButton) -> Event {

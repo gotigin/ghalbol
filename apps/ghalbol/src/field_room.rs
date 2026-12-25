@@ -11,6 +11,8 @@ const SETTLE_DRAWS: u8 = 4;
 /// The height of a title row, and the least and most the message box may take. Above the most, its
 /// text scrolls inside it.
 const TITLE_ROW: f64 = 52.0;
+/// The buttons for calls and the menu, below the title.
+const ACTIONS_ROW: f64 = 96.0;
 const COMPOSER_LINE: f64 = 40.0;
 const COMPOSER_MOST: f64 = 100.0;
 
@@ -82,6 +84,12 @@ impl App {
         // Not on screen, or not drawn this time.
         if chat <= 0.0 || bar <= 0.0 || composer <= 0.0 {
             return;
+        }
+        let tight = !self.cramped && self.live_needs_room() && bar + TITLE_ROW + ACTIONS_ROW > chat;
+        if tight != self.live_chat.tight {
+            self.live_chat.tight = tight;
+            self.show_chat_rows(cx);
+            self.ui.redraw(cx);
         }
         let title = !self.cramped || bar + TITLE_ROW <= chat;
         let title_row = self.ui.widget(cx, ids!(chat_title_row));

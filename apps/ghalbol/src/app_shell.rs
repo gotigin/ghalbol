@@ -1741,6 +1741,12 @@ impl App {
         };
         let shown = !line.is_empty();
         let error = self.chat_notice_error;
+        // Less the room beside the box and beside its words.
+        let most = (self.ui.widget(cx, ids!(chat_area)).area().rect(cx).size.x - 56.0).max(200.0).floor();
+        for id in [ids!(notice_lbl), ids!(error_lbl)] {
+            let mut label = self.ui.widget(cx, id);
+            script_apply_eval!(cx, label, { width: mod.prelude.widgets.Fit{max: mod.prelude.widgets.FitBound.Abs(#(most))} });
+        }
         // A label ends where its last letter does, and some, as in Hindi, are drawn a little wider.
         let line = format!("{line}\u{a0}");
         self.ui.label(cx, ids!(notice_lbl)).set_text(cx, &line);
