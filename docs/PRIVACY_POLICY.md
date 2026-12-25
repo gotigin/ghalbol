@@ -130,7 +130,7 @@ Calls use **native encrypted media** over native connect (`/ghalbol/call/1.0.0` 
 
 Media is intended to flow **peer-to-peer** (direct over the internet or LAN, or through the coord byte bridge when no direct path works). **Who sees your IP address:** only people in your contacts, during a call or while a large file goes straight between your devices. Calls and files with anyone else go through our bridge, so they do not see it. **Hide my address** in Settings sends all calls and files between devices through the bridge, and the same switch in a contact's menu does so for that contact; the contact is not told. Calls through the bridge stay end-to-end encrypted, and the bridge sees the IP address of both devices. On a shared Wi-Fi the app announces itself so that contacts there can connect directly, unless Hide my address in Settings is on.
 
-To find a direct path, the two devices of an answered call or a large file exchange their IP addresses in an encrypted message, and each asks the coordination server which public address it is seen at. The server does not store that question. We do not operate a media server that decrypts call content.
+To find a direct path, the two devices of an answered call, a large file or "Live" exchange their IP addresses in an encrypted message, and each asks the coordination server which public address it is seen at. The server does not store that question. We do not operate a media server that decrypts call content.
 
 ---
 

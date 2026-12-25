@@ -27,6 +27,7 @@ mod app_chat_list;
 mod app_copies;
 mod app_contact;
 mod app_help;
+mod app_live;
 mod app_message;
 mod app_old_messages;
 mod app_only_chat;
@@ -42,6 +43,7 @@ use ghalbol_core::host::{self, UnlockedSession};
 use app_call::{AfterQuestion, CallScreen};
 use app_chat_list::ListFilter;
 use app_voice_note::VoiceNotes;
+use app_live::LiveChat;
 use hub_history::*;
 use env_load::*;
 
@@ -335,6 +337,9 @@ pub struct App {
     /// Voice notes being recorded or waiting to be sent.
     #[rust]
     voice: VoiceNotes,
+    /// Live with the person of the open chat (`app_live.rs`).
+    #[rust]
+    live_chat: LiveChat,
     /// Voice-note playback was active on the previous poll (drives progress refresh).
     #[rust]
     voice_playing_ui: bool,
@@ -444,6 +449,8 @@ impl App {
             }
             self.show_voice_bar_again(cx);
             self.show_chat_title(cx);
+            host::live_stop_talking();
+            self.show_live_bar(cx);
             self.painted_notice.clear();
         }
         self.watch_voice_slide(cx, event);
@@ -485,6 +492,7 @@ impl App {
             }
             start_ui_poll();
             host::on_call_picture(signal_picture);
+            host::on_live_change(signal_live);
             self.push_identity_copy(cx);
             self.apply_language(cx);
         }
@@ -581,6 +589,10 @@ impl App {
         if matches!(event, Event::Background | Event::Pause) {
             self.hide_shown_key(cx);
         }
+        // Not on a pause: Android's question about the microphone is one.
+        if matches!(event, Event::Background) {
+            self.end_live();
+        }
         if self.divider_pointer(cx, event) {
             return;
         }
@@ -637,10 +649,14 @@ impl App {
         self.sync_language(cx);
         if let Event::Signal = event {
             // Pictures come up to 60 times a second: draw them without the full poll.
-            let picture_only = take_picture_signal();
-            if picture_only {
+            let due = take_signal();
+            if due.live {
+                self.sync_live(cx);
+            }
+            if due.picture {
                 self.refresh_pictures(cx);
-            } else {
+            }
+            if due.poll {
                 self.show_decoded_photos(cx);
                 self.drain_events(cx);
                 // Poll may join via QR / roster bumps — open the room same frame.

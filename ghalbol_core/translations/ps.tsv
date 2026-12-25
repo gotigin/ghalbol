@@ -467,3 +467,13 @@ your_turn_empty_body	کله چې بل کس وروستی لیکلي وي، چیټ
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} ته دا پیغام لا نه دی رسېدلی. که یې د ټولو لپاره ړنګ کړئ، بې نښې به ورک شي.
 delete_arrived	{name} ته دا پیغام رسېدلی دی. که یې د ټولو لپاره ړنګ کړئ، تاسو دواړه به وګورئ چې یو پیغام ړنګ شوی دی.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live پیل کړئ
+live_asked	انتظار دی چې {name} هم Live پیل کړي…
+live_invited	{name} غواړي Live پیل کړي. د لیکلو پر مهال به تاسو دواړه کلمې وینئ.
+live_on	Live: {name} هغه څه ویني چې تاسو یې لیکئ.
+live_ended	{name} Live پای ته ورساوه.
+live_no_way	Live نېغې اړیکې ته اړتیا لري، او اوس نشته.
+live_talk	د خبرو لپاره یې کېکاږلې ونیسئ
+msg_live_hidden	تر څو چې ستاسو پته پټه وي، Live ممکن نه دی.

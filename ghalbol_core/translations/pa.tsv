@@ -445,3 +445,13 @@ your_turn_empty_body	ਜਦੋਂ ਦੂਜੇ ਵਿਅਕਤੀ ਨੇ ਅਖ�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} ਨੂੰ ਇਹ ਸੁਨੇਹਾ ਅਜੇ ਨਹੀਂ ਮਿਲਿਆ। ਸਭ ਲਈ ਮਿਟਾਉਣ 'ਤੇ ਇਹ ਬਿਨਾਂ ਕਿਸੇ ਨਿਸ਼ਾਨ ਦੇ ਗਾਇਬ ਹੋ ਜਾਵੇਗਾ।
 delete_arrived	{name} ਨੂੰ ਇਹ ਸੁਨੇਹਾ ਮਿਲ ਚੁੱਕਾ ਹੈ। ਸਭ ਲਈ ਮਿਟਾਉਣ 'ਤੇ ਤੁਸੀਂ ਦੋਵੇਂ ਦੇਖੋਗੇ ਕਿ ਇੱਕ ਸੁਨੇਹਾ ਮਿਟਾਇਆ ਗਿਆ ਹੈ।
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live ਸ਼ੁਰੂ ਕਰੋ
+live_asked	{name} ਦੇ ਵੀ Live ਸ਼ੁਰੂ ਕਰਨ ਦੀ ਉਡੀਕ…
+live_invited	{name} Live ਸ਼ੁਰੂ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹਨ। ਲਿਖਣ ਵੇਲੇ ਹੀ ਤੁਸੀਂ ਦੋਵੇਂ ਸ਼ਬਦ ਵੇਖੋਗੇ।
+live_on	Live: ਤੁਸੀਂ ਜੋ ਲਿਖਦੇ ਹੋ, {name} ਵੇਖਦੇ ਹਨ।
+live_ended	{name} ਨੇ Live ਖਤਮ ਕੀਤਾ।
+live_no_way	Live ਲਈ ਸਿੱਧਾ ਕਨੈਕਸ਼ਨ ਚਾਹੀਦਾ ਹੈ, ਜੋ ਹੁਣ ਨਹੀਂ ਹੈ।
+live_talk	ਬੋਲਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ
+msg_live_hidden	ਤੁਹਾਡਾ ਪਤਾ ਲੁਕਿਆ ਹੋਣ ਵੇਲੇ Live ਸੰਭਵ ਨਹੀਂ ਹੈ।

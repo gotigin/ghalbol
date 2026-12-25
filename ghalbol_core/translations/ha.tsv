@@ -467,3 +467,13 @@ your_turn_empty_body	Hirarraki suna bayyana a nan idan ɗayan ne ya rubuta na ƙ
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} bai samu wannan saƙo ba tukuna. Idan ka share shi wa kowa, zai ɓace ba tare da wata alama ba.
 delete_arrived	{name} ya riga ya samu wannan saƙo. Idan ka share shi wa kowa, ku biyu za ku ga cewa an share saƙo.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Fara Live
+live_asked	Ana jiran {name} ma ya fara Live…
+live_invited	{name} na son fara Live. Ku biyu za ku ga kalmomi yayin da ake rubuta su.
+live_on	Live: {name} na ganin abin da kake rubutawa.
+live_ended	{name} ya gama Live.
+live_no_way	Live na buƙatar haɗin kai tsaye, kuma babu shi yanzu.
+live_talk	Riƙe don yin magana
+msg_live_hidden	Live ba zai yiwu ba yayin da adireshinka yake a ɓoye.

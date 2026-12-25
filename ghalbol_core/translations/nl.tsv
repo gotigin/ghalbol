@@ -445,3 +445,13 @@ your_turn_empty_body	Chats verschijnen hier als de ander het laatst heeft geschr
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} heeft dit bericht nog niet ontvangen. Als je het voor iedereen verwijdert, verdwijnt het spoorloos.
 delete_arrived	{name} heeft dit bericht al. Als je het voor iedereen verwijdert, zien jullie allebei dat er een bericht is verwijderd.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live starten
+live_asked	Wachten tot {name} ook Live start…
+live_invited	{name} wil Live starten. Jullie zien dan allebei de woorden terwijl ze worden geschreven.
+live_on	Live: {name} ziet wat je schrijft.
+live_ended	{name} heeft Live beëindigd.
+live_no_way	Live heeft een directe verbinding nodig, en die is er nu niet.
+live_talk	Houd ingedrukt om te praten
+msg_live_hidden	Live is niet mogelijk zolang je adres verborgen is.

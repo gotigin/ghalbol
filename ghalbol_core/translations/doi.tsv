@@ -445,3 +445,13 @@ your_turn_empty_body	जिसलै दूआ माह्‌नू आखर �
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} गी एह् संदेश अजें नेईं मिलेआ। सारें आस्तै मटाओ तां एह् बिना कुसै नशान दे गायब होई जाग।
 delete_arrived	{name} गी एह् संदेश मिली चुके दा ऐ। सारें आस्तै मटाओ तां तुस दोऐ दिक्खगेओ जे संदेश मटाया गेआ ऐ।
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live शुरू करो
+live_asked	{name} दे Live शुरू करने दी बलगा करदे…
+live_invited	{name} Live शुरू करना चांह्दे न। लिखदे बेल्लै गै तुस दोऐ शब्द दिखगेओ।
+live_on	Live: तुस जे लिखदे ओ, {name} दिखदे न।
+live_ended	{name} ने Live खतम कीता।
+live_no_way	Live आस्तै सिद्धा कनेक्शन चाहिदा, अजें नेईं ऐ।
+live_talk	बोलने आस्तै दबाई रक्खो
+msg_live_hidden	पता छपे दा होऐ तां Live नेईं होई सकदा।

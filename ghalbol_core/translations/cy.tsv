@@ -445,3 +445,13 @@ your_turn_empty_body	Mae sgyrsiau’n ymddangos yma pan mai’r person arall ysg
 # ——— What deleting an own message does ———
 delete_not_arrived	Nid yw {name} wedi cael y neges hon eto. Os dilëwch hi i bawb, bydd yn diflannu heb adael ôl.
 delete_arrived	Mae'r neges hon gan {name} yn barod. Os dilëwch hi i bawb, bydd y ddau ohonoch yn gweld bod neges wedi'i dileu.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Dechrau Live
+live_asked	Yn aros i {name} ddechrau Live hefyd…
+live_invited	Mae {name} eisiau dechrau Live. Byddech chi’ch dau’n gweld geiriau wrth iddynt gael eu hysgrifennu.
+live_on	Live: mae {name} yn gweld beth rydych chi’n ei ysgrifennu.
+live_ended	Mae {name} wedi gorffen Live.
+live_no_way	Mae angen cysylltiad uniongyrchol ar Live, ac nid oes un ar hyn o bryd.
+live_talk	Daliwch i siarad
+msg_live_hidden	Nid yw Live yn bosibl tra bo eich cyfeiriad wedi’i guddio.

@@ -467,3 +467,13 @@ your_turn_empty_body	Разговорите се појавуваат тука �
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} сè уште ја нема оваа порака. Ако ја избришете кај сите, ќе исчезне без трага.
 delete_arrived	{name} веќе ја има оваа порака. Ако ја избришете кај сите, и двајцата ќе видите дека е избришана порака.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Започни Live
+live_asked	Се чека и {name} да започне Live…
+live_invited	{name} сака да започне Live. Двајцата ќе ги гледате зборовите додека се пишуваат.
+live_on	Live: {name} гледа што пишувате.
+live_ended	{name}: Live заврши.
+live_no_way	За Live е потребна директна врска, а сега ја нема.
+live_talk	Држете за да зборувате
+msg_live_hidden	Live не е можен додека вашата адреса е сокриена.

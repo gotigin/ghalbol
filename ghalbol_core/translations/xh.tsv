@@ -467,3 +467,13 @@ your_turn_empty_body	Iincoko zivela apha xa omnye umntu ebhale okokugqibela.
 # ——— What deleting an own message does ———
 delete_not_arrived	U-{name} akakawufumani lo myalezo. Ukuba uwucima kuye wonke umntu, uya kunyamalala ungashiyi mkhondo.
 delete_arrived	U-{name} sele enawo lo myalezo. Ukuba uwucima kuye wonke umntu, nobabini niya kubona ukuba kukho umyalezo ocinyiweyo.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Qalisa i-Live
+live_asked	Kulindwe u-{name} aqalise i-Live naye…
+live_invited	U-{name} ufuna ukuqalisa i-Live. Nobabini niya kubona amagama njengoko ebhalwa.
+live_on	Live: u-{name} uyakubona okubhalayo.
+live_ended	U-{name} uyigqibile i-Live.
+live_no_way	I-Live idinga uqhagamshelwano oluthe ngqo, kwaye alukho ngoku.
+live_talk	Bamba ukuze uthethe
+msg_live_hidden	I-Live ayinakwenzeka ngelixa idilesi yakho ifihliwe.

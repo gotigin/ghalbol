@@ -445,3 +445,13 @@ your_turn_empty_body	जब सामने वाला आखिर में 
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} के ई संदेश अबहीं नइखे मिलल। सबका खातिर मिटाईं त ई बिना कवनो निशान के गायब हो जाई।
 delete_arrived	{name} के ई संदेश मिल चुकल बा। सबका खातिर मिटाईं त रउआ दुनू जाना देखब कि संदेश मिटावल गइल बा।
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live सुरू करीं
+live_asked	{name} के Live सुरू करे के इंतजार बा…
+live_invited	{name} Live सुरू कइल चाहत बाड़ें। लिखत घरी रउआ दुनू लोग शब्द देखब।
+live_on	Live: रउआ जवन लिखत बानी, {name} देखत बाड़ें।
+live_ended	{name} Live बंद कर दिहलें।
+live_no_way	Live खातिर सीधा कनेक्शन चाहीं, अबहीं नइखे।
+live_talk	बोले खातिर दबवले रहीं
+msg_live_hidden	पता छिपल होखे त Live ना हो सके।

@@ -74,6 +74,9 @@ impl App {
         ] {
             self.ui.widget(cx, id).set_visible(cx, contact.is_some());
         }
+        let live = contact.as_ref().is_some_and(|c| !c.is_blocked)
+            && host::live_view(&self.open_peer).standing == host::LiveStanding::Off;
+        self.ui.widget(cx, ids!(menu_live_button)).set_visible(cx, live);
         self.ui
             .widget(cx, ids!(menu_add_button))
             .set_visible(cx, contact.is_none());

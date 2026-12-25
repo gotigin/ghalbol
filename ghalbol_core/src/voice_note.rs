@@ -217,7 +217,8 @@ fn play_opus(
         // A played receipt means the person heard it: never send one when no output
         // device opened (or `play()` failed) and nothing came out of the speaker.
         let mut audible = false;
-        let output = start_output(pcm)
+        let mut pcm = pcm.into_iter();
+        let output = start_output(move || pcm.next().unwrap_or(0))
             .and_then(|s| s.play().map(|()| s).map_err(|e| format!("speaker start: {e}")));
         if let Err(e) = &output {
             crate::flow_log::warn("Voice", format!("voice note not played: {e}"));
@@ -253,7 +254,7 @@ fn play_opus(
     Ok(true)
 }
 
-fn start_input(pcm: Arc<Mutex<Vec<i16>>>) -> Result<cpal::Stream, String> {
+pub(crate) fn start_input(pcm: Arc<Mutex<Vec<i16>>>) -> Result<cpal::Stream, String> {
     let host = cpal::default_host();
     let device = host
         .default_input_device()
@@ -323,7 +324,8 @@ where
         .map_err(|e| format!("mic stream: {e}"))
 }
 
-fn start_output(pcm: Vec<i16>) -> Result<cpal::Stream, String> {
+/// `next` gives one sample after the other, mono at 48 kHz.
+pub(crate) fn start_output(next: impl FnMut() -> i16 + Send + 'static) -> Result<cpal::Stream, String> {
     let host = cpal::default_host();
     let device = host
         .default_output_device()
@@ -335,9 +337,9 @@ fn start_output(pcm: Vec<i16>) -> Result<cpal::Stream, String> {
     let rate = cfg.sample_rate.0;
     let channels = cfg.channels.max(1) as usize;
     match supported.sample_format() {
-        cpal::SampleFormat::F32 => output_typed::<f32>(&device, &cfg, rate, channels, pcm),
-        cpal::SampleFormat::I16 => output_typed::<i16>(&device, &cfg, rate, channels, pcm),
-        cpal::SampleFormat::U16 => output_typed::<u16>(&device, &cfg, rate, channels, pcm),
+        cpal::SampleFormat::F32 => output_typed::<f32>(&device, &cfg, rate, channels, next),
+        cpal::SampleFormat::I16 => output_typed::<i16>(&device, &cfg, rate, channels, next),
+        cpal::SampleFormat::U16 => output_typed::<u16>(&device, &cfg, rate, channels, next),
         other => Err(format!("unsupported speaker format {other:?}")),
     }
 }
@@ -347,11 +349,12 @@ fn output_typed<T>(
     cfg: &cpal::StreamConfig,
     rate: u32,
     channels: usize,
-    pcm: Vec<i16>,
+    mut next: impl FnMut() -> i16 + Send + 'static,
 ) -> Result<cpal::Stream, String>
 where
     T: cpal::SizedSample + FromSample<f32>,
 {
+    let mut sample = next();
     let mut index = 0.0f64;
     let step = f64::from(SAMPLE_RATE_HZ) / f64::from(rate.max(1));
     device
@@ -359,13 +362,12 @@ where
             cfg,
             move |data: &mut [T], _: &cpal::OutputCallbackInfo| {
                 for frame in data.chunks_mut(channels) {
-                    let sample = if (index as usize) < pcm.len() {
-                        pcm[index as usize] as f32 / i16::MAX as f32
-                    } else {
-                        0.0
-                    };
+                    let out = T::from_sample(sample as f32 / i16::MAX as f32);
                     index += step;
-                    let out = T::from_sample(sample);
+                    while index >= 1.0 {
+                        index -= 1.0;
+                        sample = next();
+                    }
                     for slot in frame.iter_mut() {
                         *slot = out;
                     }

@@ -445,3 +445,13 @@ your_turn_empty_body	ییٚلہِ دۄیِم نفر آخرَس پؠٹھ لیکھ
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} یَس چھُنہٕ یہِ پیغام وُنی میوٗلمُت۔ سارِنی خٲطرٕ ڈیلیٹ کٔرِو تہٕ یہِ گژھِ بغٲر کُنہِ نِشانہٕ غٲیِب۔
 delete_arrived	{name} یَس چھُ یہِ پیغام میوٗلمُت۔ سارِنی خٲطرٕ ڈیلیٹ کٔرِو تہٕ تُہۍ دۄشوَے وُچھِو زِ پیغام آو ڈیلیٹ کرنہٕ۔
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live شروٗع کٔرِو
+live_asked	{name} سٕنٛدِ Live شروٗع کرنُک اِنتِظار…
+live_invited	{name} چھُ یَژھان Live شروٗع کرُن۔ لیکھنہٕ وِزِ وُچھِو تُہۍ دۄشوَے لفظ۔
+live_on	Live: تُہۍ یہِ لیکھان چھِو، تہِ چھُ {name} وُچھان۔
+live_ended	{name} کوٚر Live خَتَم۔
+live_no_way	Live خٲطرٕ چھُ سیٖدٕ کنکشن ضروٗری، وُنۍ چھُنہٕ۔
+live_talk	کَتھ کرنہٕ خٲطرٕ دَبٲوِتھ تھٲوِو
+msg_live_hidden	پَتہٕ چھُپِتھ آسنَس دوران چھُنہٕ Live مُمکِن۔

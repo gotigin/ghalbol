@@ -467,3 +467,13 @@ your_turn_empty_body	Sheekooyinku halkan ayay ka soo muuqdaan marka qofka kale u
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} weli ma helin fariintan. Haddii aad u tirtirto qof walba, way baaba'aysaa iyada oo aan raad ka tegin.
 delete_arrived	{name} hore ayuu u helay fariintan. Haddii aad u tirtirto qof walba, labadiinuba waxaad arki doontaan in fariin la tirtiray.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Bilow Live
+live_asked	Waxaa la sugayaa in {name} sidoo kale bilaabo Live…
+live_invited	{name} wuxuu rabaa inuu bilaabo Live. Labadiinnuba waxaad arki doontaan erayada marka la qorayo.
+live_on	Live: {name} wuu arkaa waxaad qorayso.
+live_ended	{name} wuu dhammeeyey Live.
+live_no_way	Live wuxuu u baahan yahay xiriir toos ah, hadda ma jiro.
+live_talk	Hay si aad u hadasho
+msg_live_hidden	Live suurtagal ma aha inta cinwaankaagu qarsoon yahay.

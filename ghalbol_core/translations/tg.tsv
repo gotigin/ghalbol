@@ -445,3 +445,13 @@ your_turn_empty_body	Сӯҳбатҳо ин ҷо пайдо мешаванд, в�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} ин паёмро ҳоло нагирифтааст. Агар онро барои ҳама нест кунед, он бе осор нопадид мешавад.
 delete_arrived	{name} ин паёмро аллакай гирифтааст. Агар онро барои ҳама нест кунед, ҳардуятон мебинед, ки паём нест карда шуд.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Оғози Live
+live_asked	Интизори он ки {name} низ Live-ро оғоз кунад…
+live_invited	{name} мехоҳад Live-ро оғоз кунад. Ҳардуи шумо калимаҳоро ҳангоми навиштан мебинед.
+live_on	Live: {name} он чиро, ки менависед, мебинад.
+live_ended	{name} Live-ро анҷом дод.
+live_no_way	Ба Live пайвасти мустақим лозим аст, ҳоло он нест.
+live_talk	Барои гап задан пахш карда истед
+msg_live_hidden	То нишонии шумо пинҳон аст, Live имконнопазир аст.

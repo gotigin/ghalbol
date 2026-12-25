@@ -8,7 +8,7 @@ Paste guidance for Play Console. The public policy is https://ghalbol.com/privac
 | Account / phone / email | Not required. No cloud account |
 | Messages | Not collected as plaintext. Text, voice notes, and files are end-to-end sealed. The delivery server stores opaque ciphertext until ack or expiry |
 | Contacts | Stored on the device, encrypted, and in a copy of the account if the person keeps one (Backups below). We never receive them |
-| Audio / video | Call media and voice notes are end-to-end encrypted. The coordination bridge does not decrypt call media. Voice notes ride the mailbox as ciphertext. Large files go from device to device, or through the bridge without being stored, end-to-end encrypted. Not stored as plaintext on our servers |
+| Audio / video | Call media and voice notes are end-to-end encrypted. The coordination bridge does not decrypt call media. Voice notes ride the mailbox as ciphertext. With "Live" on, words being written and speech go only from device to device and are not kept. Large files go from device to device, or through the bridge without being stored, end-to-end encrypted. Not stored as plaintext on our servers |
 | Location | No location permission. Optional IP hints are connection endpoints, not a location product |
 | Encrypted in transit | Yes |
 | Data sold | No |

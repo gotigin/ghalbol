@@ -445,3 +445,13 @@ your_turn_empty_body	Tērzēšanas šeit parādās, kad pēdējais rakstījis ot
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} šo ziņu vēl nav saņēmis(-usi). Ja izdzēsīsiet to visiem, tā pazudīs bez pēdām.
 delete_arrived	{name} šo ziņu jau ir saņēmis(-usi). Ja izdzēsīsiet to visiem, abi redzēsiet, ka ziņa tika izdzēsta.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Sākt Live
+live_asked	Gaida, kad arī {name} sāks Live…
+live_invited	{name} vēlas sākt Live. Jūs abi redzēsiet vārdus rakstīšanas laikā.
+live_on	Live: {name} redz, ko rakstāt.
+live_ended	{name} beidza Live.
+live_no_way	Live vajag tiešu savienojumu, bet pašlaik tā nav.
+live_talk	Turiet, lai runātu
+msg_live_hidden	Live nav iespējams, kamēr jūsu adrese ir paslēpta.

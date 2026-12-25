@@ -445,3 +445,13 @@ your_turn_empty_body	কুবুন বরক পাইথাকঅ সাই�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} ও খবরনো তাবুকসা মানয়া। জতনি বাগৗই সুকাকখে, চিনহা কৗরৗইখে কমানাই।
 delete_arrived	{name} ও খবরনো মানজাখা। জতনি বাগৗই সুকাকখে, নরক খরকনৗইবো খবর সুকাকজাখা হৗনৗই নুকনাই।
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live চেংদি
+live_asked	{name} ব Live চেংনানি নাইসিংগ্বি তংগ…
+live_invited	{name} Live চেংনানি মুচুংগ। সুইমানি জরাগন নরক কনুই ককথাই নুকনাই।
+live_on	Live: নুং সুইমানি {name} নুগ।
+live_ended	{name} Live পাইখা।
+live_no_way	Live নি বাগ্বি direct connection নাংগ, তাবুক কুরুই।
+live_talk	কক সানানি নারঅই রমদি
+msg_live_hidden	নিনি ঠিকানা হুইজাক জরা Live অংয়া।

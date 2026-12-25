@@ -467,3 +467,13 @@ your_turn_empty_body	Ki jingiakren ki paw hangne haba uta uwei pat u la thoh kha
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} ym pat ioh ia kane ka jingthoh. Lada phi pyndam na ka bynta baroh, kan jah khlem dak khlem shin.
 delete_arrived	{name} la ioh ia kane ka jingthoh. Lada phi pyndam na ka bynta baroh, phi baroh ar ngut phin iohi ba la pyndam ia ka jingthoh.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Sdang Live
+live_asked	Dang ap ba {name} ruh un sdang Live…
+live_invited	{name} u kwah ban sdang Live. Phi baroh ar ngut phin iohi ia ki kyntien katba dang thoh.
+live_on	Live: {name} u iohi ia kaba phi thoh.
+live_ended	{name} u la pynkut ia ka Live.
+live_no_way	Ka Live ka donkam ia ka jingïasnoh beit, bad mynta kam don.
+live_talk	Bat ban kren
+msg_live_hidden	Ym lah ban leh Live haba la buhrieh ia ka address jong phi.

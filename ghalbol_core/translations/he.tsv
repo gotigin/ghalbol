@@ -467,3 +467,13 @@ your_turn_empty_body	צ׳אטים מופיעים כאן כשהצד השני כת
 # ——— What deleting an own message does ———
 delete_not_arrived	ההודעה הזאת עוד לא הגיעה אל {name}. אם תמחקו אותה אצל כולם, היא תיעלם בלי להשאיר סימן.
 delete_arrived	ההודעה הזאת כבר הגיעה אל {name}. אם תמחקו אותה אצל כולם, שני הצדדים יראו שנמחקה הודעה.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	התחלת Live
+live_asked	ממתינים שגם {name} יתחיל Live…
+live_invited	בקשה מאת {name} להתחיל Live. שניכם תראו את המילים בזמן הכתיבה.
+live_on	Live: מה שאתם כותבים גלוי אל {name}.
+live_ended	Live הסתיים על ידי {name}.
+live_no_way	Live דורש חיבור ישיר, וכרגע אין כזה.
+live_talk	החזיקו כדי לדבר
+msg_live_hidden	Live אינו אפשרי כשהכתובת שלכם מוסתרת.

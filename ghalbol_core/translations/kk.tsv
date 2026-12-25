@@ -467,3 +467,13 @@ your_turn_empty_body	Соңғы болып екінші адам жазса, ч�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} бұл хабарды әлі алған жоқ. Барлығында жойсаңыз, ол із қалдырмай жоғалады.
 delete_arrived	{name} бұл хабарды алып қойған. Барлығында жойсаңыз, хабар жойылғанын екеуіңіз де көресіз.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live бастау
+live_asked	{name} да Live бастауын күтудеміз…
+live_invited	{name} Live бастағысы келеді. Сөздер жазылып жатқанда екеуіңіз де көресіздер.
+live_on	Live: {name} жазғаныңызды көріп тұр.
+live_ended	{name} Live-ты аяқтады.
+live_no_way	Live үшін тікелей байланыс керек, ал қазір ол жоқ.
+live_talk	Сөйлеу үшін басып тұрыңыз
+msg_live_hidden	Мекенжайыңыз жасырын кезде Live мүмкін емес.

@@ -658,7 +658,7 @@ impl App {
         };
         match event {
             Event::MouseDown(e) if e.button.is_primary() => {
-                let held = self.call_holds_pointer(cx, e.abs) || self.on_microphone(cx, e.abs);
+                let held = self.call_holds_pointer(cx, e.abs) || self.on_microphone(cx, e.abs) || self.on_talk_button(cx, e.abs);
                 let mut o = lock_mx(mouse);
                 if held {
                     *o = None;
@@ -689,7 +689,10 @@ impl App {
                             if o.is_some_and(|(uid, ..)| uid == t.uid) {
                                 *o = None;
                             }
-                            if self.call_holds_pointer(cx, t.abs) || self.on_microphone(cx, t.abs) {
+                            if self.call_holds_pointer(cx, t.abs) 
+                                || self.on_microphone(cx, t.abs)
+                                || self.on_talk_button(cx, t.abs)
+                            {
                                 continue;
                             }
                             if t.abs.x < 64.0 {
@@ -1273,6 +1276,7 @@ impl App {
     /// (see [`Self::hold_lock`]), and what was readable leaves the screens' memory. The session
     /// stays, because messages and calls keep coming in.
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
+        self.end_live();
         self.ui_locked = true;
         self.forget_messages(cx);
         self.use_key = false;
@@ -1359,6 +1363,7 @@ impl App {
             self.end_qr_scan_ui();
         }
         self.page.clear();
+        self.end_live();
         host::lock();
         self.forget_messages(cx);
         self.session = None;

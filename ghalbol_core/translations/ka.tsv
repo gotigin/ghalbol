@@ -467,3 +467,13 @@ your_turn_empty_body	ჩატები აქ ჩნდება, როცა 
 # ——— What deleting an own message does ———
 delete_not_arrived	{name}: ეს შეტყობინება ჯერ არ მისულა. თუ ყველასთვის წაშლით, უკვალოდ გაქრება.
 delete_arrived	{name}: ეს შეტყობინება უკვე მივიდა. თუ ყველასთვის წაშლით, ორივე დაინახავთ, რომ შეტყობინება წაიშალა.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live-ის დაწყება
+live_asked	ველოდებით, რომ {name} ასევე დაიწყებს Live-ს…
+live_invited	{name}: სურს Live-ის დაწყება. ორივე დაინახავთ სიტყვებს წერის დროს.
+live_on	Live: {name} ხედავს, რას წერთ.
+live_ended	{name}: Live დასრულდა.
+live_no_way	Live-ს პირდაპირი კავშირი სჭირდება და ახლა ის არ არის.
+live_talk	სალაპარაკოდ დააჭირეთ და გეჭიროთ
+msg_live_hidden	Live შეუძლებელია, სანამ თქვენი მისამართი დამალულია.

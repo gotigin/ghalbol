@@ -467,3 +467,13 @@ your_turn_empty_body	Czaty pojawiają się tutaj, gdy druga osoba napisała osta
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} nie ma jeszcze tej wiadomości. Jeśli usuniesz ją u wszystkich, zniknie bez śladu.
 delete_arrived	{name} ma już tę wiadomość. Jeśli usuniesz ją u wszystkich, oboje zobaczycie, że usunięto wiadomość.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Włącz Live
+live_asked	Oczekiwanie, aż {name} też włączy Live…
+live_invited	{name} chce włączyć Live. Oboje będziecie widzieć słowa w trakcie pisania.
+live_on	Live: {name} widzi, co piszesz.
+live_ended	{name}: Live zakończone.
+live_no_way	Live wymaga bezpośredniego połączenia, a teraz go nie ma.
+live_talk	Przytrzymaj, aby mówić
+msg_live_hidden	Live nie jest możliwe, gdy Twój adres jest ukryty.

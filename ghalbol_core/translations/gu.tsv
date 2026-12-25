@@ -445,3 +445,13 @@ your_turn_empty_body	સામેની વ્યક્તિએ છેલ્લ
 # ——— What deleting an own message does ———
 delete_not_arrived	{name}ને આ સંદેશ હજી મળ્યો નથી. બધા માટે કાઢી નાખશો તો તે કોઈ નિશાન વિના અદૃશ્ય થઈ જશે.
 delete_arrived	{name}ને આ સંદેશ મળી ગયો છે. બધા માટે કાઢી નાખશો તો તમને બંનેને દેખાશે કે એક સંદેશ કાઢી નાખવામાં આવ્યો.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live શરૂ કરો
+live_asked	{name} પણ Live શરૂ કરે તેની રાહ જોવાય છે…
+live_invited	{name} Live શરૂ કરવા માગે છે. લખાતા હોય ત્યારે જ તમે બંને શબ્દો જોશો.
+live_on	Live: તમે જે લખો છો તે {name} જુએ છે.
+live_ended	{name}એ Live બંધ કર્યું.
+live_no_way	Live માટે સીધું જોડાણ જોઈએ, અને હમણાં તે નથી.
+live_talk	બોલવા માટે દબાવી રાખો
+msg_live_hidden	તમારું સરનામું છુપાયેલું હોય ત્યારે Live શક્ય નથી.

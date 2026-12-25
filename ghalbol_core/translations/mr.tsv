@@ -467,3 +467,13 @@ your_turn_empty_body	समोरच्या व्यक्तीने शे
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} यांना हा संदेश अजून मिळालेला नाही. सर्वांसाठी हटवल्यास तो कोणतीही खूण न ठेवता नाहीसा होईल.
 delete_arrived	{name} यांना हा संदेश आधीच मिळाला आहे. सर्वांसाठी हटवल्यास एक संदेश हटवला गेल्याचे तुम्हा दोघांना दिसेल.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live सुरू करा
+live_asked	{name} यांनीही Live सुरू करण्याची वाट पाहत आहे…
+live_invited	{name} यांना Live सुरू करायचे आहे. लिहिताना तुम्ही दोघे शब्द पाहाल.
+live_on	Live: तुम्ही जे लिहिता ते {name} पाहत आहेत.
+live_ended	{name} यांनी Live संपवले.
+live_no_way	Live साठी थेट कनेक्शन लागते, आणि आत्ता ते नाही.
+live_talk	बोलण्यासाठी दाबून ठेवा
+msg_live_hidden	तुमचा पत्ता लपवलेला असताना Live शक्य नाही.

@@ -41,6 +41,11 @@ pub(crate) struct Row {
 }
 
 impl Row {
+    /// A message of the other person.
+    pub(crate) fn inbound_text(&self) -> Option<&str> {
+        (!self.outgoing).then_some(self.text.as_str())
+    }
+
     pub(crate) fn new(line: &ChatLine, day_above: bool, reactions_below: bool) -> Self {
         Self {
             id: line.message_id.clone(),

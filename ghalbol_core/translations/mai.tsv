@@ -467,3 +467,13 @@ your_turn_empty_body	जखन दोसर व्यक्ति अन्त�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} केँ ई संदेश एखन धरि नहि भेटल अछि। सभक लेल मेटायब तँ ई बिना कोनो चिह्नक बिला जायत।
 delete_arrived	{name} केँ ई संदेश भेटि चुकल अछि। सभक लेल मेटायब तँ अहाँ दुनू गोटे देखब जे संदेश मेटाओल गेल अछि।
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live शुरू करू
+live_asked	{name} केँ सेहो Live शुरू करबाक प्रतीक्षा…
+live_invited	{name} Live शुरू करय चाहैत छथि। लिखैत काल अहाँ दुनू गोटे शब्द देखब।
+live_on	Live: अहाँ जे लिखैत छी, {name} देखैत छथि।
+live_ended	{name} Live समाप्त कयलनि।
+live_no_way	Live लेल सोझ कनेक्शन चाही, एखन नहि अछि।
+live_talk	बजबाक लेल दबौने रहू
+msg_live_hidden	पता नुकायल रहला पर Live संभव नहि अछि।

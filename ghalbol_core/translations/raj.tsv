@@ -467,3 +467,13 @@ your_turn_empty_body	जद सामलो मिनख छेकड़ मे�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} नै ओ संदेसो हाल तांई कोनी मिल्यो। सगळां खातर मिटावोला तो ओ बिना किणी निसाण रै गायब हो जावैला।
 delete_arrived	{name} नै ओ संदेसो मिल चुक्यो है। सगळां खातर मिटावोला तो थे दोनूं देखोला कै संदेसो मिटायो गयो है।
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live सरू करो
+live_asked	{name} रै ई Live सरू करण री उडीक…
+live_invited	{name} Live सरू करणो चावै। लिखती बगत थे दोन्यूं सबद देखोला।
+live_on	Live: थे जको लिखो, {name} देखै।
+live_ended	{name} Live बंद कर दियो।
+live_no_way	Live सारू सीधो कनेक्शन चाईजै, अबार कोनी।
+live_talk	बोलण सारू दबायां राखो
+msg_live_hidden	पतो लुक्योड़ो हुवै जद Live कोनी हो सकै।

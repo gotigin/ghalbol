@@ -467,3 +467,13 @@ your_turn_empty_body	Les discussions apparaissent ici quand l’autre personne a
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} n’a pas encore reçu ce message. Si vous le supprimez pour tous, il disparaîtra sans laisser de trace.
 delete_arrived	{name} a déjà ce message. Si vous le supprimez pour tous, vous verrez tous les deux qu’un message a été supprimé.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Démarrer Live
+live_asked	En attente que {name} démarre aussi Live…
+live_invited	{name} souhaite démarrer Live. Vous verrez tous les deux les mots pendant leur saisie.
+live_on	Live : {name} voit ce que vous écrivez.
+live_ended	{name} a mis fin à Live.
+live_no_way	Live a besoin d’une connexion directe, et il n’y en a pas en ce moment.
+live_talk	Maintenir pour parler
+msg_live_hidden	Live n’est pas possible tant que votre adresse est masquée.

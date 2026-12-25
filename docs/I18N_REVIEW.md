@@ -89,6 +89,10 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   every pack by Claude. Not read by native speakers. `{name}` is a person of unknown gender. Check that the
   first one promises only what it says: gone without a trace, because it never arrived.
   Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
+- 2026-12-25: the eight texts of "Live" (`live_*`, `msg_live_hidden`) added to every pack by Claude. Not read by
+  native speakers. "Live" stays in Latin letters as the name of the function. `{name}` is a person of unknown gender.
+  `live_talk` means: keep the button pressed while speaking.
+  Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

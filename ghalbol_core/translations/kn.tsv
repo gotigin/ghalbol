@@ -445,3 +445,13 @@ your_turn_empty_body	ಇನ್ನೊಬ್ಬರು ಕೊನೆಯದಾಗಿ 
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} ಅವರಿಗೆ ಈ ಸಂದೇಶ ಇನ್ನೂ ತಲುಪಿಲ್ಲ. ಎಲ್ಲರಿಗಾಗಿ ಅಳಿಸಿದರೆ ಅದು ಯಾವುದೇ ಗುರುತಿಲ್ಲದೆ ಮಾಯವಾಗುತ್ತದೆ.
 delete_arrived	{name} ಅವರಿಗೆ ಈ ಸಂದೇಶ ಈಗಾಗಲೇ ತಲುಪಿದೆ. ಎಲ್ಲರಿಗಾಗಿ ಅಳಿಸಿದರೆ ಸಂದೇಶವನ್ನು ಅಳಿಸಲಾಗಿದೆ ಎಂದು ನಿಮ್ಮಿಬ್ಬರಿಗೂ ಕಾಣುತ್ತದೆ.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live ಪ್ರಾರಂಭಿಸಿ
+live_asked	{name} ಕೂಡ Live ಪ್ರಾರಂಭಿಸಲು ಕಾಯಲಾಗುತ್ತಿದೆ…
+live_invited	{name} Live ಪ್ರಾರಂಭಿಸಲು ಬಯಸುತ್ತಾರೆ. ಬರೆಯುತ್ತಿರುವಾಗಲೇ ಪದಗಳು ನಿಮ್ಮಿಬ್ಬರಿಗೂ ಕಾಣುತ್ತವೆ.
+live_on	Live: ನೀವು ಬರೆಯುವುದು {name} ಅವರಿಗೆ ಕಾಣುತ್ತಿದೆ.
+live_ended	{name} Live ಮುಗಿಸಿದರು.
+live_no_way	Live ಗೆ ನೇರ ಸಂಪರ್ಕ ಬೇಕು, ಈಗ ಅದು ಇಲ್ಲ.
+live_talk	ಮಾತನಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ
+msg_live_hidden	ನಿಮ್ಮ ವಿಳಾಸ ಮರೆಮಾಡಿರುವಾಗ Live ಸಾಧ್ಯವಿಲ್ಲ.

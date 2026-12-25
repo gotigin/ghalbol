@@ -467,3 +467,13 @@ your_turn_empty_body	Chaty sa tu objavia, keď druhá osoba napísala ako posled
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} túto správu ešte nemá. Ak ju odstránite u všetkých, zmizne bez stopy.
 delete_arrived	{name} už túto správu má. Ak ju odstránite u všetkých, obaja uvidíte, že správa bola odstránená.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Zapnúť Live
+live_asked	Čaká sa, kým Live zapne aj {name}…
+live_invited	{name} chce zapnúť Live. Obaja uvidíte slová už pri písaní.
+live_on	Live: {name} vidí, čo píšete.
+live_ended	{name}: Live sa skončilo.
+live_no_way	Live potrebuje priame spojenie a to teraz nie je.
+live_talk	Podržte a hovorte
+msg_live_hidden	Live nie je možné, kým je vaša adresa skrytá.

@@ -467,3 +467,13 @@ your_turn_empty_body	Οι συνομιλίες εμφανίζονται εδώ �
 # ——— What deleting an own message does ———
 delete_not_arrived	Το μήνυμα δεν έχει φτάσει ακόμη στην άλλη πλευρά ({name}). Αν το διαγράψετε για όλους, θα εξαφανιστεί χωρίς ίχνος.
 delete_arrived	Το μήνυμα έχει ήδη φτάσει στην άλλη πλευρά ({name}). Αν το διαγράψετε για όλους, θα δείτε και οι δύο ότι διαγράφηκε ένα μήνυμα.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Έναρξη Live
+live_asked	Αναμονή να ξεκινήσει το Live και {name}…
+live_invited	Πρόταση για Live ({name}). Θα βλέπετε και οι δύο τις λέξεις καθώς γράφονται.
+live_on	Live: η άλλη πλευρά ({name}) βλέπει ό,τι γράφετε.
+live_ended	Το Live τερματίστηκε ({name}).
+live_no_way	Το Live χρειάζεται απευθείας σύνδεση και τώρα δεν υπάρχει.
+live_talk	Κρατήστε πατημένο για ομιλία
+msg_live_hidden	Το Live δεν είναι δυνατό όσο η διεύθυνσή σας είναι κρυμμένη.

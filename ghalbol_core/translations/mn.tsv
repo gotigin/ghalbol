@@ -445,3 +445,13 @@ your_turn_empty_body	Нөгөө хүн хамгийн сүүлд бичсэн ч
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} энэ мессежийг хараахан аваагүй байна. Бүх хүнээс устгавал ул мөргүй алга болно.
 delete_arrived	{name} энэ мессежийг аль хэдийн авсан. Бүх хүнээс устгавал мессеж устгасныг та хоёр хоёулаа харна.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live эхлүүлэх
+live_asked	{name} бас Live эхлүүлэхийг хүлээж байна…
+live_invited	{name} Live эхлүүлэхийг хүсэж байна. Та хоёр үгсийг бичиж байх үед нь харна.
+live_on	Live: {name} таны бичиж буйг харж байна.
+live_ended	{name} Live-г дуусгалаа.
+live_no_way	Live-д шууд холболт хэрэгтэй, одоо байхгүй байна.
+live_talk	Ярихын тулд дараад барина уу
+msg_live_hidden	Таны хаяг нуугдсан үед Live боломжгүй.

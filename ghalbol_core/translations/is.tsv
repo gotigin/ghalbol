@@ -445,3 +445,13 @@ your_turn_empty_body	Spjall birtist hér þegar hinn aðilinn skrifaði síðast
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} hefur ekki fengið þessi skilaboð enn. Ef þú eyðir þeim hjá öllum hverfa þau sporlaust.
 delete_arrived	{name} hefur þegar fengið þessi skilaboð. Ef þú eyðir þeim hjá öllum sjáið þið bæði að skilaboðum var eytt.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Hefja Live
+live_asked	Beðið eftir að {name} hefji líka Live…
+live_invited	{name} vill hefja Live. Þið sjáið þá bæði orðin um leið og þau eru skrifuð.
+live_on	Live: {name} sér það sem þú skrifar.
+live_ended	{name} lauk Live.
+live_no_way	Live þarf beina tengingu og hún er ekki til staðar núna.
+live_talk	Haltu inni til að tala
+msg_live_hidden	Live er ekki hægt á meðan vistfangið þitt er falið.

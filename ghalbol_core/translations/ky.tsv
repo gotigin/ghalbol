@@ -445,3 +445,13 @@ your_turn_empty_body	Акыркы болуп экинчи адам жазса, �
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} бул билдирүүнү али ала элек. Баарынан өчүрсөңүз, ал изсиз жоголот.
 delete_arrived	{name} бул билдирүүнү алып койгон. Баарынан өчүрсөңүз, билдирүү өчүрүлгөнүн экөөңүз тең көрөсүз.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live баштоо
+live_asked	{name} да Live баштаганын күтүүдө…
+live_invited	{name} Live баштагысы келет. Сөздөр жазылып жатканда экөөңөр тең көрөсүңөр.
+live_on	Live: {name} жазганыңызды көрүп турат.
+live_ended	{name} Live'ды аяктады.
+live_no_way	Live үчүн түз байланыш керек, азыр ал жок.
+live_talk	Сүйлөө үчүн басып туруңуз
+msg_live_hidden	Дарегиңиз жашырылып турганда Live мүмкүн эмес.

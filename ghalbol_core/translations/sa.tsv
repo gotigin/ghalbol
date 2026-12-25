@@ -445,3 +445,13 @@ your_turn_empty_body	यदा अन्यः जनः अन्ते लि�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} इत्यनेन अयं सन्देशः अद्यापि न प्राप्तः। सर्वेषां कृते विलोपितः चेत् चिह्नं विना अदृश्यः भविष्यति।
 delete_arrived	{name} इत्यनेन अयं सन्देशः प्राप्तः एव। सर्वेषां कृते विलोपितः चेत् सन्देशः विलोपितः इति उभौ द्रक्ष्यथः।
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live आरभताम्
+live_asked	{name} अपि Live आरभेत इति प्रतीक्ष्यते…
+live_invited	{name} Live आरब्धुम् इच्छति। लेखनसमये एव भवन्तौ उभौ शब्दान् द्रक्ष्यतः।
+live_on	Live: भवान् यत् लिखति तत् {name} पश्यति।
+live_ended	{name} इत्यनेन Live समापितम्।
+live_no_way	Live कृते साक्षात् सम्पर्कः आवश्यकः, सः इदानीं नास्ति।
+live_talk	वक्तुं नुत्वा धारयतु
+msg_live_hidden	भवतः सङ्केतः गोपितः चेत् Live न शक्यते।

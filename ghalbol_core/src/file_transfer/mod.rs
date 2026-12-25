@@ -8,11 +8,13 @@
 //! - [`hub`]: reaches the other device, looks for a direct path and runs the transfers.
 //! - [`small`]: a file that is in the mailbox too, sent ahead over a way that is already there.
 //! - [`exchange`]: one file over whatever way there is; [`wire`]: what the devices say meanwhile.
+//! - [`live`]: "Live" in a chat, over the same direct ways.
 //! - [`pace`]: keeps the pieces under way few enough that a call on the same line is not delayed.
 
 mod exchange;
 pub(crate) mod hub;
 pub(crate) mod list;
+pub(crate) mod live;
 mod pace;
 mod path;
 mod small;

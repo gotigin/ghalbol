@@ -467,3 +467,13 @@ your_turn_empty_body	對方最後發言的聊天會顯示在這裡。
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} 還沒有收到這則訊息。如果為所有人刪除，它會消失，不留痕跡。
 delete_arrived	{name} 已經收到這則訊息。如果為所有人刪除，你們雙方都會看到有一則訊息已刪除。
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	開始 Live
+live_asked	正在等待 {name} 也開始 Live…
+live_invited	{name} 想開始 Live。雙方都會看到正在輸入的文字。
+live_on	Live：{name} 能看到您正在輸入的內容。
+live_ended	{name} 結束了 Live。
+live_no_way	Live 需要直接連線，目前沒有。
+live_talk	按住說話
+msg_live_hidden	隱藏地址時無法使用 Live。

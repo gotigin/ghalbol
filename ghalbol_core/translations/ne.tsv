@@ -467,3 +467,13 @@ your_turn_empty_body	अर्को व्यक्तिले अन्ति
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} ले यो सन्देश अझै पाएको छैन। सबैका लागि मेटाउनुभयो भने यो कुनै चिन्ह नछोडी हराउँछ।
 delete_arrived	{name} ले यो सन्देश पाइसकेको छ। सबैका लागि मेटाउनुभयो भने सन्देश मेटाइएको तपाईं दुवैले देख्नुहुनेछ।
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live सुरु गर्नुहोस्
+live_asked	{name} ले पनि Live सुरु गर्ने प्रतीक्षा गर्दै…
+live_invited	{name} Live सुरु गर्न चाहनुहुन्छ। लेख्दालेख्दै तपाईंहरू दुवैले शब्दहरू देख्नुहुनेछ।
+live_on	Live: तपाईंले लेखेको {name} ले देख्नुहुन्छ।
+live_ended	{name} ले Live अन्त्य गर्नुभयो।
+live_no_way	Live लाई सिधा जडान चाहिन्छ, र अहिले छैन।
+live_talk	बोल्न थिचिराख्नुहोस्
+msg_live_hidden	तपाईंको ठेगाना लुकाइएको बेला Live सम्भव छैन।

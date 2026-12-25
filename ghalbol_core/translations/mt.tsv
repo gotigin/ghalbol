@@ -467,3 +467,13 @@ your_turn_empty_body	Iċ-chats jidhru hawn meta l-persuna l-oħra tkun kitbet l-
 # ——— What deleting an own message does ———
 delete_not_arrived	Dan il-messaġġ għadu ma wasalx għand {name}. Jekk tħassru għal kulħadd, jisparixxi mingħajr traċċa.
 delete_arrived	Dan il-messaġġ diġà wasal għand {name}. Jekk tħassru għal kulħadd, it-tnejn li intom taraw li tħassar messaġġ.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Ibda Live
+live_asked	Qed nistennew li {name} jibda Live ukoll…
+live_invited	{name} jixtieq jibda Live. It-tnejn li intom taraw il-kliem waqt li jinkiteb.
+live_on	Live: {name} jara dak li tikteb.
+live_ended	{name} temm Live.
+live_no_way	Live jeħtieġ konnessjoni diretta, u bħalissa m’hemmx waħda.
+live_talk	Żomm biex titkellem
+msg_live_hidden	Live mhux possibbli waqt li l-indirizz tiegħek ikun moħbi.

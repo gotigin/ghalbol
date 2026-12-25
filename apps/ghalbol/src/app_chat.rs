@@ -227,8 +227,10 @@ impl App {
         if peer != self.open_peer {
             self.set_chat_menu_open(cx, false);
             self.keep_recording(cx);
+            self.end_live();
             self.open_peer = peer;
             self.sync_voice_bar(cx);
+            self.sync_live(cx);
         }
         self.show_chat_title(cx);
     }
@@ -621,6 +623,7 @@ impl App {
         self.ui.label(cx, ids!(message_unsigned)).set_text(cx, &tx("not_signed_why"));
         self.push_contact_texts(cx);
         self.push_only_chat_texts(cx);
+        self.push_live_texts(cx);
         self.ui.button(cx, ids!(menu_old_button)).set_text(cx, &tx("old_ask"));
         script_eval!(cx, {
             mod.state.t_download = #(t_download)
@@ -1115,7 +1118,9 @@ impl App {
             let pk = row.public_key_hex.clone();
             let initial = roster_initial(&row);
             let status = i18n::shown_preview(&row.availability);
-            let preview = if row.preview.is_empty() {
+            let preview = if self.is_invited_live(&pk) {
+                i18n::trf("live_invited", &[("name", &title)])
+            } else if row.preview.is_empty() {
                 i18n::tr("tap_to_open_chat")
             } else {
                 i18n::shown_preview(&row.preview)
@@ -1250,6 +1255,7 @@ impl App {
         };
         match sent {
             Ok(()) => {
+                host::live_sent(&peer);
                 self.set_reply(cx, None);
                 self.composer.clear();
                 script_eval!(cx, { ui.composer.set_text("") });
@@ -1339,6 +1345,7 @@ impl App {
             }
         }
         self.sync_voice_bar(cx);
+        self.sync_live(cx);
         self.paint_chat_notice(cx);
         // Voice-note play progress (VOICE_MESSAGES_PLAN optional progress follow-up).
         match host::voice_play_progress() {

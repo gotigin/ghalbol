@@ -445,3 +445,13 @@ your_turn_empty_body	တစ်ဖက်​လူ​က​နောက်ဆု�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} သည် ဤ​မက်ဆေ့ချ်​ကို မ​ရ​သေး​ပါ။ အားလုံးအတွက် ဖျက်​လျှင် အစအန​မ​ကျန်​ဘဲ ပျောက်​သွား​ပါ​မည်။
 delete_arrived	{name} သည် ဤ​မက်ဆေ့ချ်​ကို ရ​ပြီး​ပါ​ပြီ။ အားလုံးအတွက် ဖျက်​လျှင် မက်ဆေ့ချ်​တစ်​ခု ဖျက်​ထား​ကြောင်း နှစ်​ဦး​လုံး မြင်​ရ​ပါ​မည်။
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live စတင်ရန်
+live_asked	{name} ကလည်း Live စတင်ရန် စောင့်နေသည်…
+live_invited	{name} က Live စတင်လိုသည်။ ရေးနေစဉ်မှာပင် စာလုံးများကို နှစ်ဦးစလုံး မြင်ရမည်။
+live_on	Live - သင်ရေးနေသည်ကို {name} မြင်နေရသည်။
+live_ended	{name} က Live ကို အဆုံးသတ်လိုက်သည်။
+live_no_way	Live အတွက် တိုက်ရိုက်ချိတ်ဆက်မှု လိုသည်၊ ယခု မရှိပါ။
+live_talk	စကားပြောရန် ဖိထားပါ
+msg_live_hidden	သင့်လိပ်စာကို ဖျောက်ထားစဉ် Live မသုံးနိုင်ပါ။

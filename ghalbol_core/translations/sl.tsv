@@ -467,3 +467,13 @@ your_turn_empty_body	Klepeti se prikažejo tukaj, ko je druga oseba pisala zadnj
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} tega sporočila še nima. Če ga izbrišete za vse, izgine brez sledu.
 delete_arrived	{name} to sporočilo že ima. Če ga izbrišete za vse, bosta oba videla, da je bilo sporočilo izbrisano.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Začni Live
+live_asked	Čakanje, da tudi {name} začne Live…
+live_invited	{name} želi začeti Live. Oba bosta videla besede med pisanjem.
+live_on	Live: {name} vidi, kaj pišete.
+live_ended	{name}: Live je končan.
+live_no_way	Live potrebuje neposredno povezavo, ki je zdaj ni.
+live_talk	Držite za govor
+msg_live_hidden	Live ni mogoč, dokler je vaš naslov skrit.

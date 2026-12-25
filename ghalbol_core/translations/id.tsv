@@ -445,3 +445,13 @@ your_turn_empty_body	Obrolan muncul di sini jika orang lain yang terakhir menuli
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} belum menerima pesan ini. Jika Anda menghapusnya untuk semua, pesan ini hilang tanpa jejak.
 delete_arrived	{name} sudah menerima pesan ini. Jika Anda menghapusnya untuk semua, Anda berdua akan melihat bahwa sebuah pesan dihapus.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Mulai Live
+live_asked	Menunggu {name} juga memulai Live…
+live_invited	{name} ingin memulai Live. Kalian berdua akan melihat kata-kata saat ditulis.
+live_on	Live: {name} melihat yang Anda tulis.
+live_ended	{name} mengakhiri Live.
+live_no_way	Live memerlukan koneksi langsung, dan saat ini tidak ada.
+live_talk	Tahan untuk berbicara
+msg_live_hidden	Live tidak bisa digunakan selama alamat Anda disembunyikan.
