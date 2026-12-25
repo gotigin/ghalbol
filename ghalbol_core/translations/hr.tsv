@@ -454,3 +454,16 @@ call_not_heard	Druga osoba vas ne čuje. Dodirnite da dopustite mikrofon.
 # ——— Show only this chat ———
 only_chat	Prikaži samo ovaj razgovor
 only_chat_line	Otvoren je samo ovaj razgovor. Za sve ostalo potrebna je vaša lozinka.
+
+# ——— Your turn ———
+filter_all	Sve
+filter_unread	Nepročitano
+your_turn	Vi ste na redu
+no_reply_needed	Odgovor nije potreban
+unread_empty	Nema nepročitanih poruka
+your_turn_empty	Nitko ne čeka na vas
+your_turn_empty_body	Razgovori se pojavljuju ovdje kada je druga osoba posljednja pisala.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} još nema ovu poruku. Ako je izbrišete za sve, nestat će bez traga.
+delete_arrived	{name} već ima ovu poruku. Ako je izbrišete za sve, oboje ćete vidjeti da je poruka izbrisana.

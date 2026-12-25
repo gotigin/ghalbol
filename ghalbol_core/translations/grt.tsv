@@ -454,3 +454,16 @@ call_not_heard	Gipin mande nang·ko knana man·ja. Mic-ko on·na gita tipbo.
 # ——— Show only this chat ———
 only_chat	Ia golporangkosan mesokbo
 only_chat_line	Ia golporangsan kaoenga. Gipin pilaknan nang·ni password nanga.
+
+# ——— Your turn ———
+filter_all	Pilak
+filter_unread	Poraigija
+your_turn	Na·ni somoi
+no_reply_needed	Aganchakna nanga·ja
+unread_empty	Poraigija katta dongja
+your_turn_empty	Na·na darangba sengsoenga ong·ja
+your_turn_empty_body	Gipin manderang bon·kamao seoba golporang iano nika.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} ia katta-ko da·o ba·sa man·jaha. Pilaknan galode, ia mamung chinko dongja gimaani.
+delete_arrived	{name} ia katta-ko man·jok. Pilaknan galode, na·song gnisan katta galako nikgen.

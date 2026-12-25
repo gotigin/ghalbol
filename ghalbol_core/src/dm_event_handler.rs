@@ -436,6 +436,9 @@ fn already_deleted(ns: &str, conv_key: &str, message_id: &str) -> bool {
 pub(crate) fn refresh_preview(ns: &str, conv_key: &str, public_key_hex: &str) {
     let done = newest_message(ns, conv_key).and_then(|last| {
         let text = last.map_or(String::new(), |(text, _)| text);
+        if text.is_empty() || text == crate::chat_about::DELETED_TEXT {
+            crate::contacts_v1::set_your_turn(ns, public_key_hex, false).map_err(|e| e.to_string())?;
+        }
         crate::contacts_v1::replace_preview(ns, public_key_hex, &text).map_err(|e| e.to_string())
     });
     if let Err(e) = done {
@@ -587,6 +590,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
                     is_blocked: false,
                     chat_room_exit_at_ms: None,
                     hide_address: false,
+                    your_turn: false,
                 },
             );
         }
@@ -784,6 +788,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
                     is_blocked: false,
                     chat_room_exit_at_ms: None,
                     hide_address: false,
+                    your_turn: false,
                 },
             );
         }
@@ -956,6 +961,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
                     is_blocked: false,
                     chat_room_exit_at_ms: None,
                     hide_address: false,
+                    your_turn: false,
                 },
             );
         }
@@ -1554,6 +1560,7 @@ pub(crate) mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         );
         append_if_new(
@@ -1624,6 +1631,7 @@ pub(crate) mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         );
         let line = StoredChatLine {
@@ -1691,6 +1699,7 @@ pub(crate) mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         );
         append_if_new(
@@ -1839,6 +1848,7 @@ pub(crate) mod tests {
                 is_blocked: false,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         );
         append_if_new(

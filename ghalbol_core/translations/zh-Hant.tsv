@@ -454,3 +454,16 @@ call_not_heard	對方聽不到你的聲音。輕觸以允許使用麥克風。
 # ——— Show only this chat ———
 only_chat	只顯示這個聊天
 only_chat_line	目前只開啟這個聊天。其他內容都需要您的密碼。
+
+# ——— Your turn ———
+filter_all	全部
+filter_unread	未讀
+your_turn	輪到你了
+no_reply_needed	不用回覆
+unread_empty	沒有未讀訊息
+your_turn_empty	沒有人在等你
+your_turn_empty_body	對方最後發言的聊天會顯示在這裡。
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} 還沒有收到這則訊息。如果為所有人刪除，它會消失，不留痕跡。
+delete_arrived	{name} 已經收到這則訊息。如果為所有人刪除，你們雙方都會看到有一則訊息已刪除。

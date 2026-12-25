@@ -454,3 +454,16 @@ call_not_heard	Den anden person kan ikke høre dig. Tryk for at tillade mikrofon
 # ——— Show only this chat ———
 only_chat	Vis kun denne chat
 only_chat_line	Kun denne chat er åben. Alt andet kræver din adgangskode.
+
+# ——— Your turn ———
+filter_all	Alle
+filter_unread	Ulæste
+your_turn	Din tur
+no_reply_needed	Intet svar nødvendigt
+unread_empty	Ingen ulæste beskeder
+your_turn_empty	Ingen venter på dig
+your_turn_empty_body	Chats vises her, når den anden har skrevet sidst.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} har ikke modtaget denne besked endnu. Hvis du sletter den for alle, forsvinder den sporløst.
+delete_arrived	{name} har allerede denne besked. Hvis du sletter den for alle, kan I begge se, at en besked blev slettet.

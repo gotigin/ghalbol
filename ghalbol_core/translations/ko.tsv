@@ -454,3 +454,16 @@ call_not_heard	상대방에게 내 목소리가 들리지 않습니다. 탭하�
 # ——— Show only this chat ———
 only_chat	이 채팅만 표시
 only_chat_line	이 채팅만 열려 있습니다. 나머지는 모두 비밀번호가 필요합니다.
+
+# ——— Your turn ———
+filter_all	전체
+filter_unread	읽지 않음
+your_turn	내 차례
+no_reply_needed	답장 필요 없음
+unread_empty	읽지 않은 메시지가 없습니다
+your_turn_empty	기다리는 사람이 없습니다
+your_turn_empty_body	상대방이 마지막으로 쓴 채팅이 여기에 표시됩니다.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} 님이 아직 이 메시지를 받지 않았습니다. 모두에게서 삭제하면 흔적 없이 사라집니다.
+delete_arrived	{name} 님이 이미 이 메시지를 받았습니다. 모두에게서 삭제하면 메시지가 삭제되었다는 표시가 두 사람 모두에게 보입니다.

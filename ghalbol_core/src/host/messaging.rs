@@ -759,6 +759,18 @@ pub fn play_voice_note(
     }
 }
 
+/// The longest voice note. Nothing after it is recorded.
+pub const VOICE_LONGEST_MS: u32 = crate::voice_msg_v1::VOICE_MAX_DURATION_MS;
+
+/// What [`voice_play_progress`] calls a recording that is not sent yet.
+pub const VOICE_DRAFT: &str = "draft";
+
+/// Play a recording that is not sent yet, or stop it when it plays. It stays in memory: nothing
+/// is written to the device, and nobody is told.
+pub fn play_voice_draft(opus: &[u8]) -> Result<bool, String> {
+    crate::voice_note::play_opus_bytes(VOICE_DRAFT, opus)
+}
+
 /// Active voice-note playback `(path, elapsed_ms, duration_ms)`, if any.
 pub fn voice_play_progress() -> Option<(String, u32, u32)> {
     crate::voice_note::voice_play_progress()
@@ -843,7 +855,13 @@ pub fn edit_message(peer_public_key_hex: &str, message_id: &str, text: &str) -> 
 
 /// Put `emoji` on a message, in place of an earlier reaction. Empty takes it back.
 pub fn react(peer_public_key_hex: &str, message_id: &str, emoji: &str) -> Result<(), String> {
-    send_change(peer_public_key_hex, emoji, AboutKind::React, message_id)
+    send_change(peer_public_key_hex, emoji, AboutKind::React, message_id)?;
+    if !emoji.is_empty() {
+        // That is an answer too.
+        let ns = crate::dm_event_handler::active_app_namespace().ok_or("not unlocked")?;
+        super::no_reply_needed(&ns, peer_public_key_hex)?;
+    }
+    Ok(())
 }
 
 /// Pin a message at the top of the chat for both people, or take the pin away.
@@ -852,10 +870,21 @@ pub fn pin_message(peer_public_key_hex: &str, message_id: &str, pinned: bool) ->
     send_change(peer_public_key_hex, text, kind, message_id)
 }
 
-/// Remove one of our own messages here and on the other person's device.
+/// Remove one of our own messages here and on the other person's device. What the other device does
+/// not have yet is taken out of the mailbox, so that nobody there learns of it.
 pub fn delete_for_everyone(peer_public_key_hex: &str, message_id: &str) -> Result<(), String> {
     send_change(peer_public_key_hex, "", AboutKind::Delete, message_id)?;
     refresh_preview(peer_public_key_hex)
+}
+
+/// Whether the other device has this own message, as far as its receipts say.
+pub fn has_arrived(peer_public_key_hex: &str, message_id: &str) -> bool {
+    let rows = require_contact_pk(peer_public_key_hex).ok().and_then(|peer| {
+        let ns = crate::dm_event_handler::active_app_namespace()?;
+        crate::dm_transcript_store::load_merged(&ns, &[peer], None).ok()
+    });
+    let row = rows.into_iter().flatten().find(|l| l.message_id.as_deref() == Some(message_id));
+    row.is_none_or(|l| !l.outgoing || !matches!(l.delivery.as_str(), "pending" | "failed" | "sent"))
 }
 
 /// Remove a message on this device only.
@@ -918,6 +947,13 @@ fn send_change(
     }
     if kind == AboutKind::Edit && !(target.outgoing && crate::chat_about::is_text(&target)) {
         return Err("Only your own text can be edited".into());
+    }
+    if kind == AboutKind::Delete {
+        // Before the deletion is stored: that one makes a message here say that it was deleted.
+        let ids = crate::dm_transcript_store::take_back(&ns, &peer, &about.id).map_err(|e| e.to_string())?;
+        if !ids.is_empty() {
+            crate::delivery_runtime::taken_back(&peer, &ids);
+        }
     }
     send_about(&peer, text, Some(&about))
 }

@@ -454,3 +454,16 @@ call_not_heard	दूसरा व्यक्ति आपको नहीं �
 # ——— Show only this chat ———
 only_chat	सिर्फ़ यह चैट दिखाएँ
 only_chat_line	सिर्फ़ यह चैट खुली है। बाकी सबके लिए आपका पासवर्ड चाहिए।
+
+# ——— Your turn ———
+filter_all	सभी
+filter_unread	बिना पढ़े
+your_turn	आपकी बारी
+no_reply_needed	जवाब ज़रूरी नहीं
+unread_empty	कोई बिना पढ़ा संदेश नहीं
+your_turn_empty	कोई आपका इंतज़ार नहीं कर रहा
+your_turn_empty_body	जब सामने वाले ने आख़िर में लिखा हो, तब चैट यहाँ दिखती है।
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} को यह संदेश अभी नहीं मिला है। सबके लिए मिटाने पर यह बिना किसी निशान के गायब हो जाएगा।
+delete_arrived	{name} को यह संदेश मिल चुका है। सबके लिए मिटाने पर आप दोनों देखेंगे कि एक संदेश मिटाया गया है।

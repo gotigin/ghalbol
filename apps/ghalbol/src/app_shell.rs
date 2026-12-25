@@ -25,7 +25,11 @@ struct Strip {
     bar_band: f64,
 }
 
-const STRIPS: [Strip; 3] = [
+const STRIPS: [Strip; 4] = [
+    Strip {
+        path: &[ids!(hub_view), ids!(chats_pane), ids!(roster_col), ids!(roster_filters)],
+        bar_band: 0.0,
+    },
     Strip {
         path: &[ids!(hub_view), ids!(chats_pane), ids!(roster_col), ids!(roster_actions)],
         bar_band: 20.0,
@@ -141,7 +145,8 @@ impl App {
         let setup = !exists && !copy && !self.ui_locked;
         let show_file = !exists && !by_key && !self.ui_locked;
         let show_new = copy && !by_key;
-        let show_delete = exists && !by_key;
+        // Somebody who was handed the phone with one chat open gets here with **Unlock**.
+        let show_delete = exists && !by_key && !self.only_chat;
         let show_mode = setup || exists || copy;
         // Most people never need to know that there is an algorithm.
         let show_advanced = setup && self.create_new && !self.choose_algorithm;
@@ -179,6 +184,8 @@ impl App {
         // A read-only Selectable bound to state can skip relayout; push the words.
         self.ui.text_input(cx, ids!(hint_label)).set_text(cx, &hint);
         self.ui.widget(cx, ids!(mode_button)).set_visible(cx, show_mode);
+        // One "Back" at a time: here it leads back to the password.
+        self.ui.widget(cx, ids!(only_back_button)).set_visible(cx, self.only_chat && !by_key && !deleting);
         self.ui.widget(cx, ids!(secret_row)).set_visible(cx, show_secret);
         self.ui.widget(cx, ids!(advanced_button)).set_visible(cx, show_advanced);
         self.ui.widget(cx, ids!(algo_row)).set_visible(cx, show_algo);
@@ -248,6 +255,8 @@ impl App {
         apply_algo_chip_style(cx, &mut self.ui.widget(cx, path), on);
     }
 
+    /// Only this shows and hides the screens. A script can finish after the event it belongs to, and
+    /// would undo what has been opened or closed meanwhile.
     pub(crate) fn set_screen(&mut self, cx: &mut Cx, screen: &str) {
         let screen = screen_allowed(self.ui_locked, self.only_chat, screen);
         self.hide_shown_key(cx);
@@ -265,6 +274,9 @@ impl App {
         if screen == "hub" {
             self.leave_secret_fields(cx);
             self.set_hub_tab(cx, self.hub_tab);
+            if self.pin.is_some() {
+                self.pin_chat_bottom(cx);
+            }
         }
         // Only the screen that just became visible — redrawing all four roots
         // on every hop was the navigation stall, not APK size.
@@ -348,19 +360,7 @@ impl App {
             self.change_draft(cx, &pk);
         }
         self.set_open_peer(cx, pk.clone());
-        let title = if pk.is_empty() {
-            "Select a chat".to_string()
-        } else {
-            // Roster display name when known (Flutter showed the alias, not the key).
-            roster_title_for_key(&self.roster_rows, &pk).unwrap_or_else(|| short_key(&pk))
-        };
-        let pk_script = pk.clone();
-        let title_script = title.clone();
-        script_eval!(cx, {
-            mod.state.selected_pk = #(pk_script)
-            mod.state.selected_title = #(title_script)
-            ui.chat_title_label.set_text(#(title))
-        });
+        script_eval!(cx, { mod.state.selected_pk = #(pk.clone()) });
         // Apply tab first (may clear narrow_show_room), then restore room flag.
         self.set_hub_tab(cx, entry.hub_tab);
         self.narrow_show_room = entry.narrow_show_room;
@@ -406,12 +406,6 @@ impl App {
             "identity"
         };
         let show_hub = screen == "hub";
-        script_eval!(cx, {
-            ui.sheet_view.set_visible(false)
-            ui.call_view.set_visible(false)
-            ui.hub_view.set_visible(#(show_hub))
-            ui.identity_view.set_visible(#(!show_hub))
-        });
         self.set_screen(cx, screen);
         if show_hub {
             self.refresh_roster(cx);
@@ -424,6 +418,9 @@ impl App {
     /// signalling and the forced first-time backup sheet. UI lock is dismissed as one step
     /// (not a hub history entry). Otherwise: `go_back` + apply. At root, `allow_quit` exits.
     pub(crate) fn navigate_back(&mut self, cx: &mut Cx, allow_quit: bool) -> bool {
+        if self.back_while_held(cx) {
+            return true;
+        }
         // The Back key or gesture; the arrow on the screen goes back at once.
         if allow_quit && std::mem::take(&mut self.keyboard_up) {
             Self::close_keyboard(cx);
@@ -661,7 +658,7 @@ impl App {
         };
         match event {
             Event::MouseDown(e) if e.button.is_primary() => {
-                let held = self.call_holds_pointer(cx, e.abs);
+                let held = self.call_holds_pointer(cx, e.abs) || self.on_microphone(cx, e.abs);
                 let mut o = lock_mx(mouse);
                 if held {
                     *o = None;
@@ -688,7 +685,11 @@ impl App {
                 for t in &e.touches {
                     match t.state {
                         TouchState::Start => {
-                            if self.call_holds_pointer(cx, t.abs) {
+                            // Android's own gesture ends a touch without a word.
+                            if o.is_some_and(|(uid, ..)| uid == t.uid) {
+                                *o = None;
+                            }
+                            if self.call_holds_pointer(cx, t.abs) || self.on_microphone(cx, t.abs) {
                                 continue;
                             }
                             if t.abs.x < 64.0 {
@@ -1084,7 +1085,7 @@ impl App {
             crate::bg_jobs::UnlockOutcome::RelockOk { .. } if !self.ui_locked => {}
             crate::bg_jobs::UnlockOutcome::RelockOk { public_key_hex } => {
                 self.ui_locked = false;
-                self.only_chat = false;
+                self.set_only_chat(false);
                 self.use_key = false;
                 self.confirm_delete = false;
                 self.clear_unlock_fields(cx);
@@ -1233,26 +1234,12 @@ impl App {
             // First hub paint after unlock — keep empty until poll can list contacts.
             Vec::new()
         });
-        // After a lock the same chat opens again.
-        let select_chat = if self.open_peer.is_empty() {
-            i18n::tr("select_a_chat")
-        } else {
-            roster
-                .iter()
-                .find(|r| peer_public_key_eq(&r.public_key_hex, &self.open_peer))
-                .map_or_else(|| short_key(&self.open_peer), |r| r.title.clone())
-        };
-        let select_chat_label = select_chat.clone();
         script_eval!(cx, {
             mod.state.screen = "hub"
             mod.state.status = #(status)
             mod.state.self_line = #(self_line)
-            mod.state.selected_title = #(select_chat)
             mod.state.transcript = ""
             mod.state.roster = []
-            ui.identity_view.set_visible(false)
-            ui.sheet_view.set_visible(false)
-            ui.hub_view.set_visible(true)
             true
         });
         self.push_roster_rows(cx, roster);
@@ -1260,7 +1247,6 @@ impl App {
         script_eval!(cx, {
             ui.roster_list.render()
             ui.chat_log.render()
-            ui.chat_title_label.set_text(#(select_chat_label))
         });
         self.push_settings_pane(cx);
         self.apply_language(cx);
@@ -1275,6 +1261,8 @@ impl App {
         // Only a chat that was open before a lock is open here.
         self.refresh_transcript(cx);
         if let Some(raw) = pending_invite {
+            // First, or it would close the question about the invitation.
+            self.open_tapped_chat(cx);
             self.ask_to_join(cx, &raw);
         }
         self.reopen_read_gate_if_needed();
@@ -1294,7 +1282,7 @@ impl App {
         self.clear_unlock_fields(cx);
         self.release_composer_key_focus(cx);
         host::set_open_room(None);
-        self.drop_recording(cx);
+        self.forget_voice_notes(cx);
         if self.page == "scan" {
             self.end_qr_scan_ui();
         }
@@ -1314,6 +1302,7 @@ impl App {
         self.chat_lines_len = 0;
         self.roster_ver = u64::MAX;
         self.roster_rows.clear();
+        self.show_chat_title(cx);
         self.paste.clear();
         self.add_pk.clear();
         self.add_alias.clear();
@@ -1322,11 +1311,9 @@ impl App {
             mod.state.roster = []
             mod.state.lines = []
             mod.state.transcript = ""
-            mod.state.selected_title = ""
             mod.state.sheet_title = ""
             mod.state.sheet_body = ""
             mod.state.people = []
-            ui.chat_title_label.set_text("")
             ui.roster_list.render()
             ui.chat_log.render()
             ui.sheet_copy.render()
@@ -1368,7 +1355,6 @@ impl App {
         let _ = host::end_call();
         self.call_open = false;
         self.painted_call_strip.clear();
-        self.painted_call_strip_error = false;
         if self.page == "scan" {
             self.end_qr_scan_ui();
         }
@@ -1377,10 +1363,12 @@ impl App {
         self.forget_messages(cx);
         self.session = None;
         self.ui_locked = false;
-        self.only_chat = false;
+        self.set_only_chat(false);
+        self.forget_voice_notes(cx);
         self.set_open_peer(cx, String::new());
         self.composer.clear();
         self.drafts.clear();
+        self.filter = Default::default();
         self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
         self.password.clear();
         self.delivery_hint.clear();
@@ -1395,9 +1383,6 @@ impl App {
             mod.state.roster = []
             mod.state.selected_pk = ""
             mod.state.open_gen = 0
-            ui.hub_view.set_visible(false)
-            ui.sheet_view.set_visible(false)
-            ui.identity_view.set_visible(true)
         });
         self.show_identity_status(cx, "");
         self.seen_open_gen = 0.0;
@@ -1475,8 +1460,6 @@ impl App {
             ui.paste_row.set_visible(#(show_paste))
             ui.pk_row.set_visible(#(show_pk))
             ui.alias_row.set_visible(#(show_alias))
-            ui.hub_view.set_visible(false)
-            ui.sheet_view.set_visible(true)
             ui.sheet_copy.render()
         });
         self.sync_sheet_copy_text(cx, &title_sync, &body_sync);
@@ -1718,13 +1701,42 @@ impl App {
     pub(crate) fn clear_chat_notice(&mut self) {
         self.chat_notice.clear();
         self.chat_notice_error = false;
+        self.chat_notice_until = None;
         self.painted_call_strip.clear();
-        self.painted_call_strip_error = false;
     }
 
-    pub(crate) fn set_chat_notice(&mut self, msg: String, is_error: bool) {
+    fn show_chat_notice(&mut self, cx: &mut Cx, msg: String, is_error: bool) {
         self.chat_notice = crate::chat_helpers::clamp_ui_display_line(&msg);
         self.chat_notice_error = is_error;
+        self.chat_notice_until = Some(std::time::Instant::now() + notice_time(&self.chat_notice));
+        // The same words again are a new notice.
+        self.painted_notice.clear();
+        self.paint_chat_notice(cx);
+    }
+
+    /// Show the notice, and take it away when its time is over.
+    pub(crate) fn paint_chat_notice(&mut self, cx: &mut Cx) {
+        if self.chat_notice_until.is_some_and(|until| until <= std::time::Instant::now()) {
+            self.chat_notice.clear();
+            self.chat_notice_until = None;
+        }
+        if self.painted_notice == self.chat_notice {
+            return;
+        }
+        self.painted_notice = self.chat_notice.clone();
+        // Notices are written in English; read them in the chosen language here, at the screen.
+        let line = if self.chat_notice_error {
+            i18n::shown_error(&self.chat_notice)
+        } else {
+            i18n::shown(&self.chat_notice)
+        };
+        let shown = !line.is_empty();
+        let error = self.chat_notice_error;
+        self.ui.label(cx, ids!(notice_lbl)).set_text(cx, &line);
+        self.ui.label(cx, ids!(error_lbl)).set_text(cx, &line);
+        self.ui.widget(cx, ids!(notice_box)).set_visible(cx, shown && !error);
+        self.ui.widget(cx, ids!(error_box)).set_visible(cx, shown && error);
+        self.ui.view(cx, ids!(chat_area)).redraw(cx);
     }
 
     /// The password and private key fields are off screen: none keeps the keyboard, and the phone
@@ -1761,46 +1773,28 @@ impl App {
 
     /// Status line above the transcript / call chrome.
     /// Error notices beat the call banner so mute/dial failures stay visible on poll.
-    pub(crate) fn chat_status_text(&self, call: &str) -> (String, bool) {
-        resolve_chat_status_line(
-            call,
-            &self.chat_notice,
-            self.chat_notice_error,
-            &self.delivery_hint,
-        )
-    }
-
+    /// The line above the transcript: the call, or else what the mailbox reports.
     pub(crate) fn paint_chat_status_line(&mut self, cx: &mut Cx, call: &str) {
-        let (line, is_error) = self.chat_status_text(call);
-        if line == self.painted_call_strip && is_error == self.painted_call_strip_error {
+        let line = if call.is_empty() { self.delivery_hint.clone() } else { call.to_string() };
+        if line == self.painted_call_strip {
             return;
         }
         self.painted_call_strip = line.clone();
-        self.painted_call_strip_error = is_error;
-        let err_flag = if is_error { "1" } else { "0" };
-        // Engine banners and notices are written in English; read them in
-        // the chosen language here, at the screen.
-        let line = if is_error {
-            i18n::shown_error(&line)
-        } else {
-            i18n::shown(&line)
-        };
+        // Both are written in English; read them in the chosen language here, at the screen.
+        let line = i18n::shown(&line);
         script_eval!(cx, {
             mod.state.call_line = #(line)
-            mod.state.call_line_is_error = #(err_flag)
             ui.chat_log.render()
         });
     }
 
-    /// Status line above the transcript (attach / QR picture / join results).
+    /// What came of something the person did (attach / QR picture / join results).
     pub(crate) fn show_call_line(&mut self, cx: &mut Cx, msg: String) {
-        self.set_chat_notice(msg, false);
-        self.paint_chat_status_line(cx, &host::call_banner());
+        self.show_chat_notice(cx, msg, false);
     }
 
     pub(crate) fn show_chat_error(&mut self, cx: &mut Cx, msg: String) {
-        self.set_chat_notice(msg, true);
-        self.paint_chat_status_line(cx, &host::call_banner());
+        self.show_chat_notice(cx, msg, true);
     }
 
     pub(crate) fn show_attach_result(&mut self, cx: &mut Cx, sent: Result<(), String>) {
@@ -1885,26 +1879,9 @@ pub(crate) fn invite_join_error_targets_chat(
     !open_peer.is_empty() && page.is_empty() && !ui_locked
 }
 
-/// Pure priority for the chat/call status strip (unit-tested).
-pub(crate) fn resolve_chat_status_line(
-    call: &str,
-    notice: &str,
-    notice_error: bool,
-    delivery_hint: &str,
-) -> (String, bool) {
-    if notice_error && !notice.is_empty() {
-        return (notice.to_string(), true);
-    }
-    if !call.is_empty() {
-        return (call.to_string(), false);
-    }
-    if !notice.is_empty() {
-        return (notice.to_string(), false);
-    }
-    if !delivery_hint.is_empty() {
-        return (delivery_hint.to_string(), false);
-    }
-    (String::new(), false)
+/// How long a notice stays: long enough to read it.
+fn notice_time(words: &str) -> std::time::Duration {
+    std::time::Duration::from_millis(3000 + 60 * words.chars().count() as u64)
 }
 
 /// Which fields of a page hold a password: `paste_input`, `pk_input`, `alias_input`.
@@ -1915,7 +1892,7 @@ fn secret_fields(page: &str) -> [bool; 3] {
 
 #[cfg(test)]
 mod chat_status_tests {
-    use super::{invite_join_error_targets_chat, resolve_chat_status_line, screen_allowed};
+    use super::{invite_join_error_targets_chat, notice_time, screen_allowed};
 
     #[test]
     fn a_locked_app_has_only_the_password_screen_and_the_call() {
@@ -1938,35 +1915,8 @@ mod chat_status_tests {
     }
 
     #[test]
-    fn error_notice_beats_call_banner() {
-        let (line, err) = resolve_chat_status_line(
-            "Connected",
-            "Microphone unavailable",
-            true,
-            "",
-        );
-        assert!(err);
-        assert_eq!(line, "Microphone unavailable");
-    }
-
-    #[test]
-    fn call_banner_beats_success_notice_and_hint() {
-        let (line, err) = resolve_chat_status_line("Calling…", "File queued", false, "Offline");
-        assert!(!err);
-        assert_eq!(line, "Calling…");
-    }
-
-    #[test]
-    fn notice_beats_delivery_hint_without_call() {
-        let (line, err) = resolve_chat_status_line("", "Added", false, "Mailbox down");
-        assert!(!err);
-        assert_eq!(line, "Added");
-    }
-
-    #[test]
-    fn delivery_hint_when_nothing_else() {
-        let (line, err) = resolve_chat_status_line("", "", false, "Queued until online");
-        assert!(!err);
-        assert_eq!(line, "Queued until online");
+    fn a_longer_notice_stays_longer() {
+        assert!(notice_time("Added").as_secs() < 4);
+        assert!(notice_time(&"word ".repeat(20)).as_secs() >= 9);
     }
 }

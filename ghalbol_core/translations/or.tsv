@@ -432,3 +432,16 @@ call_not_heard	ଅନ୍ୟ ବ୍ୟକ୍ତି ଆପଣଙ୍କୁ ଶୁ�
 # ——— Show only this chat ———
 only_chat	କେବଳ ଏହି ଚାଟ୍ ଦେଖାନ୍ତୁ
 only_chat_line	କେବଳ ଏହି ଚାଟ୍ ଖୋଲା ଅଛି। ଅନ୍ୟ ସବୁଥିପାଇଁ ଆପଣଙ୍କ ପାସୱାର୍ଡ ଦରକାର।
+
+# ——— Your turn ———
+filter_all	ସବୁ
+filter_unread	ନ ପଢ଼ା
+your_turn	ଆପଣଙ୍କ ପାଳି
+no_reply_needed	ଉତ୍ତର ଦରକାର ନାହିଁ
+unread_empty	କୌଣସି ନ ପଢ଼ା ମେସେଜ୍ ନାହିଁ
+your_turn_empty	କେହି ଆପଣଙ୍କୁ ଅପେକ୍ଷା କରୁନାହାନ୍ତି
+your_turn_empty_body	ଅନ୍ୟ ଜଣକ ଶେଷରେ ଲେଖିଥିଲେ ଚାଟ୍ ଏଠାରେ ଦେଖାଯାଏ।
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name}ଙ୍କୁ ଏହି ମେସେଜ୍ ଏପର୍ଯ୍ୟନ୍ତ ମିଳିନାହିଁ। ସମସ୍ତଙ୍କ ପାଇଁ ଡିଲିଟ୍ କଲେ ଏହା କୌଣସି ଚିହ୍ନ ନ ରଖି ହଜିଯିବ।
+delete_arrived	{name}ଙ୍କୁ ଏହି ମେସେଜ୍ ମିଳିସାରିଛି। ସମସ୍ତଙ୍କ ପାଇଁ ଡିଲିଟ୍ କଲେ ଗୋଟିଏ ମେସେଜ୍ ଡିଲିଟ୍ ହୋଇଛି ବୋଲି ଆପଣ ଦୁହେଁ ଦେଖିବେ।

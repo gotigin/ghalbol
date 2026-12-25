@@ -134,6 +134,22 @@
     }
 
     #[test]
+    fn with_one_chat_open_nobody_else_is_named() {
+        let _iso = Isolate::new();
+        let ns = "test.host.name_only";
+        const PEER: &str = "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798";
+        const OTHER: &str = "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5";
+        crate::set_p2p_handler_context(ns);
+        add_contact(ns, PEER, Some("Ada")).unwrap();
+        add_contact(ns, OTHER, Some("Bo")).unwrap();
+        name_only(Some(PEER));
+        assert_eq!((peer_display_name(PEER), peer_display_name(OTHER)), ("Ada".into(), "Ghal Bol".into()));
+        name_only(None);
+        assert_eq!(peer_display_name(OTHER), "Bo");
+        crate::dm_event_handler::clear_p2p_handler_context();
+    }
+
+    #[test]
     fn a_contact_added_again_keeps_hide_my_address() {
         let _iso = Isolate::new();
         let ns = "test.host.hide.again";
@@ -181,6 +197,33 @@
         assert_eq!(kept.last_message_at_ms, Some(2000));
     }
 
+    #[test]
+    fn it_is_my_turn_after_their_message_until_i_answer_or_need_not() {
+        let _iso = Isolate::new();
+        let ns = "test.host.turn";
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
+        add_contact(ns, PEER, Some("Ada")).unwrap();
+        let turn = || list_roster(ns).unwrap()[0].your_turn;
+        let theirs = |at| contacts_v1::record_inbound_preview(ns, PEER, "hi", true, Some(at)).unwrap();
+        assert!(!turn());
+        theirs(10);
+        clear_unread(ns, PEER);
+        assert!(turn(), "reading it is not answering it");
+        contacts_v1::record_thread_message_preview(ns, PEER, "hello", false, Some(20)).unwrap();
+        assert!(!turn());
+        // Written before the answer, but it came later.
+        theirs(15);
+        assert!(!turn());
+        theirs(30);
+        assert!(turn());
+        no_reply_needed(ns, PEER).unwrap();
+        assert!(!turn());
+        theirs(40);
+        assert!(turn());
+        crate::dm_event_handler::refresh_preview(ns, PEER, PEER);
+        assert!(!turn(), "nothing is left to answer");
+    }
+
     fn unknown_peer(ns: &str) {
         contacts_v1::upsert_contact(
             ns,
@@ -197,6 +240,7 @@
                 is_blocked: true,
                 chat_room_exit_at_ms: None,
                 hide_address: false,
+                your_turn: false,
             },
         )
         .unwrap();

@@ -15,6 +15,8 @@ use crate::dm_transcript_store::StoredChatLine;
 pub(crate) const DELETED: &str = "deleted";
 /// Row removed only on this device; kept without content so that a resend does not bring it back.
 pub(crate) const HIDDEN: &str = "hidden";
+/// Row taken back before the other device had it, while the mailbox still holds the message.
+pub(crate) const HELD: &str = "held";
 /// Shown for a deleted message; the `msg_preview_deleted` key translates it.
 pub(crate) const DELETED_TEXT: &str = "This message was deleted";
 
@@ -79,6 +81,18 @@ impl About {
 /// True for a row that is itself a message to show, not a change to another one.
 pub(crate) fn is_message(about: Option<&About>) -> bool {
     about.is_none_or(|a| matches!(a.kind, AboutKind::Reply | AboutKind::AskHistory))
+}
+
+/// What stands in the place of a message taken back before it arrived: a text that changes nothing,
+/// under the id of the message. The mailbox puts it in the place of the message it holds, and an
+/// app that receives it shows nothing.
+pub(crate) fn nothing_for(message_id: &str) -> Option<About> {
+    About::new(AboutKind::Unpin, message_id)
+}
+
+/// Whether what is sent or stored under `message_id` is only [`nothing_for`] it.
+pub(crate) fn is_taken_back(message_id: &str, about: Option<&About>) -> bool {
+    about.is_some_and(|a| a.kind == AboutKind::Unpin && a.id == message_id.trim())
 }
 
 /// The part of a text message that is sealed.

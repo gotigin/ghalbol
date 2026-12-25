@@ -454,3 +454,16 @@ call_not_heard	ཕ་རོལ་པོས་ཁྱེད་ཀྱི་སྐ�
 # ——— Show only this chat ———
 only_chat	གླེང་མོལ་འདི་ཁོ་ན་སྟོན།
 only_chat_line	གླེང་མོལ་འདི་ཁོ་ན་ཁ་ཕྱེ་ཡོད། གཞན་ཚང་མར་ཁྱེད་ཀྱི་གསང་གྲངས་དགོས།
+
+# ——— Your turn ———
+filter_all	ཚང་མ
+filter_unread	མ་བཀླགས་པ
+your_turn	ཁྱེད་ཀྱི་རེས
+no_reply_needed	ལན་མི་དགོས
+unread_empty	མ་བཀླགས་པའི་འཕྲིན་ཡིག་མེད
+your_turn_empty	སུས་ཀྱང་ཁྱེད་ལ་སྒུག་མི་འདུག
+your_turn_empty_body	ཁ་པར་གཞན་མས་མཐའ་མར་བྲིས་པའི་སྐབས་གླེང་མོལ་འདིར་མངོན།
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} ལ་འཕྲིན་ཡིག་འདི་ད་དུང་འབྱོར་མེད། ཚང་མར་བསུབས་ན་རྗེས་ཤུལ་མེད་པར་ཡལ་འགྲོ།
+delete_arrived	{name} ལ་འཕྲིན་ཡིག་འདི་འབྱོར་ཟིན། ཚང་མར་བསུབས་ན་འཕྲིན་ཡིག་ཅིག་བསུབས་པ་ཁྱེད་གཉིས་ཀས་མཐོང་།

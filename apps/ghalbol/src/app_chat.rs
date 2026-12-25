@@ -3,6 +3,7 @@ use makepad_widgets::*;
 use ghalbol_core::chat_time;
 use ghalbol_core::host::{self, FileStanding, RosterEntry};
 use crate::app_call::AfterQuestion;
+use crate::app_chat_list::ListFilter;
 use crate::App;
 use crate::app_message::Fresh;
 use crate::chat_helpers::*;
@@ -21,12 +22,6 @@ impl App {
             self.end_qr_scan_ui();
         }
         self.page.clear();
-        script_eval!(cx, {
-            ui.sheet_view.set_visible(false)
-            ui.identity_view.set_visible(false)
-            ui.call_view.set_visible(false)
-            ui.hub_view.set_visible(true)
-        });
         self.set_screen(cx, "hub");
         self.refresh_roster(cx);
         // Finished a sheet via Back button / action — replace so Forward does not
@@ -225,161 +220,32 @@ impl App {
         if self.window_limit == 0 { 50 } else { self.window_limit }
     }
 
-    /// Hold-to-record: finger/mouse down on the mic starts capture.
-    /// Composer stays up so the same control still receives FingerUp.
-    pub(crate) fn begin_voice_hold(&mut self, cx: &mut Cx) {
-        if self.voice_hold_active || host::voice_note_recording() {
-            return;
-        }
-        let peer = self.open_peer.clone();
-        if peer.is_empty() {
-            self.show_chat_error(cx, "Select a chat first".into());
-            return;
-        }
-        // The microphone is the call's: a note would also be heard by the other person.
-        if self.call_open {
-            self.show_chat_error(cx, i18n::tr("msg_microphone_unavailable"));
-            return;
-        }
-        if self.ask_first(true, false, AfterQuestion::VoiceNote) {
-            return;
-        }
-        match host::voice_note_toggle() {
-            Ok(None) => {
-                self.voice_hold_active = true;
-                self.sync_recording_bar(cx);
-            }
-            Ok(Some(_)) => {
-                // Should not start-and-stop in one call; treat as idle.
-                self.voice_hold_active = false;
-                self.sync_recording_bar(cx);
-            }
-            Err(e) => {
-                self.voice_hold_active = false;
-                self.sync_recording_bar(cx);
-                self.show_chat_error(cx, e);
-            }
-        }
-    }
-
-    /// Release on the mic → stop and send.
-    pub(crate) fn finish_voice_hold_send(&mut self, cx: &mut Cx) {
-        if !self.voice_hold_active && !host::voice_note_recording() {
-            return;
-        }
-        self.stop_voice_note_and_send(cx);
-    }
-
-    /// Release off the mic (slide away) → discard.
-    pub(crate) fn finish_voice_hold_cancel(&mut self, cx: &mut Cx) {
-        if !self.voice_hold_active {
-            return;
-        }
-        self.cancel_voice_note(cx);
-    }
-
-    /// Stop the in-progress note and send it (hold release or recording-bar Send).
-    pub(crate) fn stop_voice_note_and_send(&mut self, cx: &mut Cx) {
-        self.voice_hold_active = false;
-        let peer = self.open_peer.clone();
-        if peer.is_empty() {
-            let _ = host::voice_note_cancel();
-            self.sync_recording_bar(cx);
-            return;
-        }
-        if !host::voice_note_recording() {
-            self.sync_recording_bar(cx);
-            return;
-        }
-        let msg = match host::voice_note_toggle() {
-            Ok(None) => {
-                self.sync_recording_bar(cx);
-                String::new()
-            }
-            Ok(Some((duration_ms, opus))) => {
-                self.sync_recording_bar(cx);
-                if duration_ms < 400 {
-                    "Recording too short".into()
-                } else {
-                    match host::send_voice_note(&peer, duration_ms, opus) {
-                        Ok(()) => "Voice note sent".into(),
-                        Err(e) => e,
-                    }
-                }
-            }
-            Err(e) => {
-                self.sync_recording_bar(cx);
-                e
-            }
-        };
-        let sent = msg == "Voice note sent";
-        if !msg.is_empty() {
-            if sent {
-                self.show_call_line(cx, msg);
-            } else {
-                self.show_chat_error(cx, msg);
-            }
-        }
-        if sent {
-            self.refresh_transcript(cx);
-        }
-    }
-
-    pub(crate) fn cancel_voice_note(&mut self, cx: &mut Cx) {
-        self.voice_hold_active = false;
-        let _ = host::voice_note_cancel();
-        self.sync_recording_bar(cx);
-        self.show_call_line(cx, "Recording discarded".into());
-    }
-
-    /// Show/hide the recording timer strip and refresh the elapsed timer.
-    /// During hold-to-record the composer (and mic) stay visible so FingerUp lands.
-    pub(crate) fn sync_recording_bar(&mut self, cx: &mut Cx) {
-        let recording = host::voice_note_recording();
-        let hold = self.voice_hold_active && recording;
-        // Chrome only changes when recording or hold flips. Compare with what was last
-        // applied, not with the live hold flag (which may already have changed).
-        if recording != self.recording_ui || hold != self.recording_hold_ui {
-            self.recording_ui = recording;
-            self.recording_hold_ui = hold;
-            self.ui
-                .widget(cx, ids!(recording_bar))
-                .set_visible(cx, recording);
-            self.ui
-                .widget(cx, ids!(composer_row))
-                .set_visible(cx, !recording || hold);
-            self.ui
-                .widget(cx, ids!(record_discard_button))
-                .set_visible(cx, recording && !hold);
-            self.ui
-                .widget(cx, ids!(record_send_button))
-                .set_visible(cx, recording && !hold);
-            self.ui.view(cx, ids!(composer_bar)).redraw(cx);
-        }
-        if recording {
-            let ms = host::voice_note_elapsed_ms().unwrap_or(0);
-            let label = if hold {
-                i18n::trf("release_to_send", &[("time", &format_mmss(ms))])
-            } else {
-                format_mmss(ms)
-            };
-            script_eval!(cx, { ui.record_timer_label.set_text(#(label)) });
-        }
-    }
-
     /// The ⋮ menu shows and changes settings of the open contact, so it closes with the chat it was
-    /// opened in, and a voice note still being recorded for that contact is dropped. Beside the
-    /// chat list the next chat opens without going back first.
+    /// opened in, and a voice note still being recorded for that contact stops and waits there.
+    /// Beside the chat list the next chat opens without going back first.
     pub(crate) fn set_open_peer(&mut self, cx: &mut Cx, peer: String) {
         if peer != self.open_peer {
             self.set_chat_menu_open(cx, false);
-            if self.recording_ui || self.voice_hold_active {
-                self.voice_hold_active = false;
-                let _ = host::voice_note_cancel();
-                self.sync_recording_bar(cx);
-            }
+            self.keep_recording(cx);
+            self.open_peer = peer;
+            self.sync_voice_bar(cx);
         }
-        self.open_peer = peer;
+        self.show_chat_title(cx);
+    }
+
+    /// The name over the chat comes from `open_peer`, as everything in the chat does. Only this
+    /// writes it.
+    pub(crate) fn show_chat_title(&mut self, cx: &mut Cx) {
+        let title = if self.ui_locked {
+            String::new()
+        } else {
+            chat_title(&self.roster_rows, &self.open_peer)
+        };
+        let label = self.ui.label(cx, ids!(chat_title_label));
+        if label.text() != title {
+            label.set_text(cx, &title);
+            self.ui.view(cx, ids!(chat_bar)).redraw(cx);
+        }
     }
 
     pub(crate) fn set_chat_menu_open(&mut self, cx: &mut Cx, open: bool) {
@@ -413,8 +279,6 @@ impl App {
             mod.state.sheet_body = #(lang_body)
             mod.state.languages = []
             mod.state.people = []
-            ui.hub_view.set_visible(false)
-            ui.sheet_view.set_visible(true)
             true
         });
         let mut last_region = "";
@@ -499,7 +363,8 @@ impl App {
             host::open_local_file(&path).map(|()| "Opened".into())
         };
         let note = match &msg {
-            Ok(text) if action != "file" || save_instead => {
+            // A note that plays shows it itself.
+            Ok(text) if !matches!(action.as_str(), "file" | "voice") || save_instead => {
                 text.clone()
             }
             Err(e) => e.clone(),
@@ -875,18 +740,23 @@ impl App {
         }
         let open_val = script_eval!(cx, { mod.state.open_gen });
         let open_gen = splash_f64(cx, open_val);
-        let pk_val = script_eval!(cx, { mod.state.selected_pk });
-        let pk = splash_string(cx, pk_val);
-        if open_gen == self.seen_open_gen && pk == self.open_peer {
+        // Counted up by a tap in the list.
+        if open_gen == self.seen_open_gen {
             return;
         }
         self.seen_open_gen = open_gen;
+        let pk_val = script_eval!(cx, { mod.state.selected_pk });
+        let pk = splash_string(cx, pk_val);
+        self.open_chat(cx, &pk);
+    }
+
+    fn open_chat(&mut self, cx: &mut Cx, pk: &str) {
+        let pk = canonical_peer_key(pk);
         let peer_changed = pk != self.open_peer;
         if peer_changed {
             self.clear_chat_notice();
             self.leave_messages(cx);
         }
-        let pk = canonical_peer_key(&pk);
         self.change_draft(cx, &pk);
         self.set_open_peer(cx, pk.clone());
         if pk.is_empty() {
@@ -914,11 +784,6 @@ impl App {
         // (not only after the next contacts_version bump).
         self.roster_ver = u64::MAX;
         self.refresh_roster(cx);
-        let title_val = script_eval!(cx, { mod.state.selected_title });
-        let title = splash_string(cx, title_val);
-        if !title.is_empty() {
-            script_eval!(cx, { ui.chat_title_label.set_text(#(title)) });
-        }
         self.apply_shell_layout(cx);
         let rev = host::transcript_revision(&self.namespace, &pk);
         if should_refresh_transcript_on_open(
@@ -960,14 +825,10 @@ impl App {
         self.chat_lines_len = 0;
         self.clear_chat_notice();
         self.release_composer_key_focus(cx);
-        let select_chat = i18n::tr("select_a_chat");
-        let select_chat_label = select_chat.clone();
         script_eval!(cx, {
             mod.state.selected_pk = ""
-            mod.state.selected_title = #(select_chat)
             mod.state.lines = []
             mod.state.transcript = ""
-            ui.chat_title_label.set_text(#(select_chat_label))
             ui.chat_log.render()
         });
         self.roster_ver = u64::MAX;
@@ -1235,10 +1096,21 @@ impl App {
         self.roster_rows.clear();
         let searching = !self.search.trim().is_empty();
         let mut shown = 0usize;
-        for row in roster
-            .into_iter()
-            .filter(|row| !row.is_blocked && roster_matches(row, &self.search))
-        {
+        self.show_filters(cx, roster.iter().filter(|r| r.your_turn && !r.is_blocked).count());
+        let filter = self.list_filter();
+        let ask = if filter == ListFilter::YourTurn { "1" } else { "0" };
+        script_eval!(cx, {
+            mod.state.your_turn = #(ask)
+            mod.state.t_no_reply = #(i18n::tr("no_reply_needed"))
+            true
+        });
+        for row in roster {
+            // The name of the open chat comes from here, also when the list leaves it out.
+            self.roster_rows.push((row.public_key_hex.clone(), row.title.clone()));
+            let open = self.shell_split && peer_public_key_eq(&row.public_key_hex, &self.open_peer);
+            if row.is_blocked || !roster_matches(&row, &self.search) || !filter.shows(&row, open) {
+                continue;
+            }
             let title = row.title.clone();
             let pk = row.public_key_hex.clone();
             let initial = roster_initial(&row);
@@ -1250,7 +1122,6 @@ impl App {
             };
             let unknown = if row.is_known { "0" } else { "1" };
             let unread = row.unread.to_string();
-            self.roster_rows.push((pk.clone(), title.clone()));
             shown += 1;
             script_eval!(cx, {
                 mod.state.roster.push({
@@ -1271,7 +1142,7 @@ impl App {
         let (empty_title, empty_body) = if shown == 0 && searching {
             (i18n::tr("no_matches"), i18n::tr("try_different_search"))
         } else {
-            (i18n::tr("no_chats_yet"), i18n::tr("no_chats_body"))
+            filter.empty_texts()
         };
         let show_empty = shown == 0;
         let title_lbl = empty_title.clone();
@@ -1284,6 +1155,8 @@ impl App {
             ui.roster_empty_body_lbl.set_text(#(body_lbl))
             ui.roster_empty_block.set_visible(#(show_empty))
         });
+        // The open contact may have a new name.
+        self.show_chat_title(cx);
     }
 
     pub(crate) fn push_settings_pane(&self, cx: &mut Cx) {
@@ -1425,9 +1298,6 @@ impl App {
         if wake_unlock && self.session.is_none() {
             script_eval!(cx, {
                 mod.state.screen = "identity"
-                ui.identity_view.set_visible(true)
-                ui.hub_view.set_visible(false)
-                ui.call_view.set_visible(false)
                 ui.identity_copy.render()
             });
             self.set_screen(cx, "identity");
@@ -1439,10 +1309,6 @@ impl App {
         if wake_unlock && self.ui_locked {
             script_eval!(cx, {
                 mod.state.screen = "identity"
-                ui.identity_view.set_visible(true)
-                ui.hub_view.set_visible(false)
-                ui.call_view.set_visible(false)
-                ui.sheet_view.set_visible(false)
                 ui.identity_copy.render()
             });
             self.set_screen(cx, "identity");
@@ -1455,14 +1321,8 @@ impl App {
             return;
         }
         // A reopened app asks for the password before it is marked as locked.
-        if self.session.is_some()
-            && !self.only_chat
-            && let Some(peer) = host::take_tapped_chat(&self.namespace)
-        {
-            if !self.page.is_empty() {
-                self.close_sheet(cx);
-            }
-            self.open_joined_peer_chat(cx, &peer);
+        if self.session.is_some() {
+            self.open_tapped_chat(cx);
         }
         if self.page.is_empty() {
             // Roster only when contacts_version moved (refresh_roster no-ops otherwise).
@@ -1478,9 +1338,8 @@ impl App {
                 self.sync_newest_button(cx);
             }
         }
-        if self.recording_ui || host::voice_note_recording() {
-            self.sync_recording_bar(cx);
-        }
+        self.sync_voice_bar(cx);
+        self.paint_chat_notice(cx);
         // Voice-note play progress (VOICE_MESSAGES_PLAN optional progress follow-up).
         match host::voice_play_progress() {
             Some((_, elapsed, _)) => {
@@ -1645,25 +1504,27 @@ impl App {
     }
 
     /// After a successful invite accept, land on Chats with the new room open.
+    /// The chat whose notice was tapped.
+    pub(crate) fn open_tapped_chat(&mut self, cx: &mut Cx) {
+        if self.only_chat {
+            return;
+        }
+        if let Some(peer) = host::take_tapped_chat(&self.namespace) {
+            if !self.page.is_empty() {
+                self.close_sheet(cx);
+            }
+            self.open_joined_peer_chat(cx, &peer);
+        }
+    }
+
     pub(crate) fn open_joined_peer_chat(&mut self, cx: &mut Cx, pk: &str) {
         if self.only_chat {
             return;
         }
         self.set_hub_tab(cx, 0);
         let pk = canonical_peer_key(pk);
-        self.set_open_peer(cx, pk.clone());
-        self.refresh_roster(cx);
-        let title = roster_title_for_key(&self.roster_rows, &pk)
-            .unwrap_or_else(|| short_key(&pk));
-        let pk_script = pk.to_string();
-        let title_script = title.clone();
-        script_eval!(cx, {
-            mod.state.selected_pk = #(pk_script)
-            mod.state.selected_title = #(title_script)
-            mod.state.open_gen = mod.state.open_gen + 1
-            ui.chat_title_label.set_text(#(title))
-        });
-        self.sync_open_chat(cx);
+        script_eval!(cx, { mod.state.selected_pk = #(pk.clone()) });
+        self.open_chat(cx, &pk);
     }
 
     pub(crate) fn take_qr(&mut self, cx: &mut Cx) {

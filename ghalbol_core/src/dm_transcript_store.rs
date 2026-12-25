@@ -12,7 +12,10 @@ use serde_json::Value;
 use thiserror::Error;
 
 use crate::message_proof::Proof;
-use crate::chat_about::{About, AboutKind, DELETED, HIDDEN, Quote, Shown, ShownLine, erase, shown};
+use crate::chat_about::{
+    About, AboutKind, DELETED, HELD, HIDDEN, Quote, Shown, ShownLine, erase, is_message, is_taken_back, nothing_for,
+    shown,
+};
 use crate::app_paths::{chat_transcript_v1_path, storage_config_for_namespace};
 use crate::local_store::{self, Document};
 use crate::contacts_v1::{find_by_peer_id, find_by_public_key, is_valid_public_key_hex};
@@ -1076,7 +1079,8 @@ fn settle_deletions(
     } else {
         erase_rows(threads, &keys, |line| {
             let id = line.message_id.clone()?;
-            gone.contains(&(id, line.outgoing)).then_some(DELETED)
+            // A message taken back before it arrived left a row that shows nothing.
+            (is_message(line.about.as_ref()) && gone.contains(&(id, line.outgoing))).then_some(DELETED)
         })
     };
     erase_edits_of_erased(threads, &keys);
@@ -1099,6 +1103,124 @@ fn erase_edits_of_erased(threads: &mut serde_json::Map<String, Value>, keys: &[S
         let about = line.about.as_ref().filter(|a| a.kind == AboutKind::Edit)?;
         erased.contains(&about.id).then_some(HIDDEN)
     });
+}
+
+fn taken_back(line: &StoredChatLine) -> bool {
+    line.outgoing && line.message_id.as_deref().is_some_and(|id| is_taken_back(id, line.about.as_ref()))
+}
+
+/// Set how far an outgoing row got. A receipt for a message that is still to be replaced in the
+/// mailbox says that the other device has the message itself, so the chat shows that it was deleted.
+fn with_delivery(row: StoredChatLine, delivery: &str) -> StoredChatLine {
+    let arrived = delivery_rank(delivery) >= delivery_rank("delivered");
+    let mut next = if arrived && row.delivery == "pending" && taken_back(&row) { erase(&row, DELETED) } else { row };
+    next.delivery = delivery.to_string();
+    next
+}
+
+/// Take back what the other device does not have yet of an own message: the message and its edits.
+/// Nothing of them stays here, and [`nothing_for`] each one waits to be sent in its place. Returns
+/// their ids.
+pub(crate) fn take_back(
+    app_namespace: &str,
+    conversation_key: &str,
+    message_id: &str,
+) -> Result<Vec<String>, TranscriptStoreError> {
+    let (guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
+    let mut all = read_root_unlocked(&path)?;
+    let Some(threads) = all.get_mut(app_namespace).and_then(|v| v.as_object_mut()) else {
+        return Ok(Vec::new());
+    };
+    let (mut ids, mut left) = (Vec::new(), Leftovers::default());
+    for key in expand_conversation_keys(app_namespace, &[conversation_key.to_string()]) {
+        for item in threads.get_mut(&key).and_then(Value::as_array_mut).into_iter().flatten() {
+            let Some(line) = StoredChatLine::from_json(item) else {
+                continue;
+            };
+            let id = line.message_id.clone().unwrap_or_default();
+            let part = match &line.about {
+                Some(a) if a.kind == AboutKind::Edit => a.id == message_id,
+                about => id == message_id && is_message(about.as_ref()),
+            };
+            let waits = matches!(line.delivery.as_str(), "pending" | "failed" | "sent");
+            let gone = matches!(line.msg_kind.as_str(), DELETED | HIDDEN | "call_event");
+            if !(line.outgoing && part && waits) || gone {
+                continue;
+            }
+            let mut nothing = erase(&line, if line.delivery == "sent" { HELD } else { "text" });
+            nothing.about = nothing_for(&id);
+            nothing.delivery = "pending".to_string();
+            *item = nothing.to_json();
+            if line.msg_kind == "attachment_offer" {
+                left.messages.push(id.clone());
+            }
+            ids.push(id);
+            left.files.extend(line.local_path.into_iter().chain(line.audio_path));
+        }
+    }
+    if !ids.is_empty() {
+        write_root_unlocked(&path, &all)?;
+        bump_transcript_revision(app_namespace, conversation_key);
+    }
+    drop(guard);
+    remove_leftovers(app_namespace, left);
+    Ok(ids)
+}
+
+/// The mailbox took what was sent under this id. `nothing`: that was only [`nothing_for`] the
+/// message; `replaced`: it stands in the place of what the mailbox held.
+pub(crate) fn uploaded(
+    app_namespace: &str,
+    conversation_key: &str,
+    message_id: &str,
+    nothing: bool,
+    replaced: bool,
+) -> Result<bool, TranscriptStoreError> {
+    let changed = change_taken_back(app_namespace, conversation_key, message_id, |row| {
+        if !nothing {
+            // The message itself was on its way when it was taken back.
+            row.msg_kind = HELD.to_string();
+            return;
+        }
+        // Not held any more: the other device had fetched it already.
+        let too_late = row.msg_kind == HELD && !replaced;
+        *row = if too_late { erase(row, DELETED) } else { row.clone() };
+        if !too_late {
+            row.msg_kind = "text".to_string();
+        }
+        row.delivery = "sent".to_string();
+    })?;
+    if changed { Ok(true) } else { patch_outgoing_delivery(app_namespace, conversation_key, message_id, "sent") }
+}
+
+fn change_taken_back(
+    app_namespace: &str,
+    conversation_key: &str,
+    message_id: &str,
+    change: impl Fn(&mut StoredChatLine),
+) -> Result<bool, TranscriptStoreError> {
+    let (_guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
+    let mut all = read_root_unlocked(&path)?;
+    let Some(threads) = all.get_mut(app_namespace).and_then(|v| v.as_object_mut()) else {
+        return Ok(false);
+    };
+    let mut changed = false;
+    for key in expand_conversation_keys(app_namespace, &[conversation_key.to_string()]) {
+        for item in threads.get_mut(&key).and_then(Value::as_array_mut).into_iter().flatten() {
+            let row = StoredChatLine::from_json(item);
+            let row = row.filter(|r| r.message_id.as_deref() == Some(message_id) && r.delivery == "pending");
+            if let Some(mut row) = row.filter(taken_back) {
+                change(&mut row);
+                *item = row.to_json();
+                changed = true;
+            }
+        }
+    }
+    if changed {
+        write_root_unlocked(&path, &all)?;
+        bump_transcript_revision(app_namespace, conversation_key);
+    }
+    Ok(changed)
 }
 
 /// Remove one message on this device only.
@@ -1238,9 +1360,7 @@ pub fn patch_outgoing_delivery(
             };
             if parsed.outgoing && parsed.message_id.as_deref().unwrap_or("").trim() == mid {
                 if delivery_rank(&parsed.delivery) < target_rank {
-                    let mut next = parsed;
-                    next.delivery = delivery.to_string();
-                    *item = next.to_json();
+                    *item = with_delivery(parsed, delivery).to_json();
                     changed = true;
                 }
             }
@@ -1300,7 +1420,7 @@ pub fn patch_outgoing_from_mailbox(
     for (conversation, thread) in ns_obj.iter_mut() {
         let before = changed;
         for item in thread.as_array_mut().into_iter().flatten() {
-            let Some(mut row) = StoredChatLine::from_json(item) else {
+            let Some(row) = StoredChatLine::from_json(item) else {
                 continue;
             };
             let Some(state) = row.message_id.as_deref().and_then(|m| states.get(m.trim())) else {
@@ -1316,8 +1436,7 @@ pub fn patch_outgoing_from_mailbox(
                 _ => continue,
             };
             if row.outgoing {
-                row.delivery = next.to_string();
-                *item = row.to_json();
+                *item = with_delivery(row, next).to_json();
                 changed += 1;
             }
         }

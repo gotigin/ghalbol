@@ -432,3 +432,16 @@ call_not_heard	Суразмоўца вас не чуе. Націсніце, ка
 # ——— Show only this chat ———
 only_chat	Паказаць толькі гэты чат
 only_chat_line	Адкрыты толькі гэты чат. Для ўсяго астатняга патрэбны ваш пароль.
+
+# ——— Your turn ———
+filter_all	Усе
+filter_unread	Непрачытаныя
+your_turn	Ваша чарга
+no_reply_needed	Адказ не патрэбны
+unread_empty	Няма непрачытаных паведамленняў
+your_turn_empty	Вас ніхто не чакае
+your_turn_empty_body	Чаты з’яўляюцца тут, калі апошнім пісаў суразмоўца.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} яшчэ не мае гэтага паведамлення. Калі выдаліць яго ва ўсіх, яно знікне без следу.
+delete_arrived	{name} ужо мае гэта паведамленне. Калі выдаліць яго ва ўсіх, вы абодва ўбачыце, што паведамленне выдалена.

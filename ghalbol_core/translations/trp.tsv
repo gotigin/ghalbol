@@ -432,3 +432,16 @@ call_not_heard	উব' বরকন' নিনি কক খনা মানয�
 # ——— Show only this chat ———
 only_chat	খালি অ চ্যাট ফুনুকদি
 only_chat_line	খালি অ চ্যাট খুলকজাক তংগো। বাকি জতনি বাগই নিনি পাসওয়ার্ড নাংগো।
+
+# ——— Your turn ———
+filter_all	জত
+filter_unread	পরিয়া
+your_turn	নিনি পালা
+no_reply_needed	ফিরক নাংয়া
+unread_empty	পরিয়া খবর তংয়া
+your_turn_empty	নন সাবফানো নাইসিং তংয়া
+your_turn_empty_body	কুবুন বরক পাইথাকঅ সাইমানি চ্যাট অরঅ নুকজাকঅ।
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} ও খবরনো তাবুকসা মানয়া। জতনি বাগৗই সুকাকখে, চিনহা কৗরৗইখে কমানাই।
+delete_arrived	{name} ও খবরনো মানজাখা। জতনি বাগৗই সুকাকখে, নরক খরকনৗইবো খবর সুকাকজাখা হৗনৗই নুকনাই।

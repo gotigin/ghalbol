@@ -432,3 +432,16 @@ call_not_heard	Cealaltă persoană nu te aude. Atinge pentru a permite microfonu
 # ——— Show only this chat ———
 only_chat	Arată doar acest chat
 only_chat_line	Doar acest chat este deschis. Pentru orice altceva este nevoie de parola ta.
+
+# ——— Your turn ———
+filter_all	Toate
+filter_unread	Necitite
+your_turn	E rândul tău
+no_reply_needed	Nu e nevoie de răspuns
+unread_empty	Niciun mesaj necitit
+your_turn_empty	Nu te așteaptă nimeni
+your_turn_empty_body	Chaturile apar aici când cealaltă persoană a scris ultima.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} nu a primit încă acest mesaj. Dacă îl ștergi pentru toți, dispare fără urmă.
+delete_arrived	{name} are deja acest mesaj. Dacă îl ștergi pentru toți, veți vedea amândoi că un mesaj a fost șters.

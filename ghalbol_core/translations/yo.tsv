@@ -454,3 +454,16 @@ call_not_heard	Ẹni kejì kò gbọ́ ọ. Tẹ̀ láti gba máíkì láyè.
 # ——— Show only this chat ———
 only_chat	Fi ìjíròrò yìí nìkan hàn
 only_chat_line	Ìjíròrò yìí nìkan ló ṣí sílẹ̀. Gbogbo ohun mìíràn nílò ọ̀rọ̀ ìgbaniwọlé rẹ.
+
+# ——— Your turn ———
+filter_all	Gbogbo
+filter_unread	Àìkà
+your_turn	Ó kàn ọ́
+no_reply_needed	Kò nílò èsì
+unread_empty	Kò sí àtẹ̀jíṣẹ́ tí a kò tíì kà
+your_turn_empty	Kò sí ẹni tó ń dúró dè ọ́
+your_turn_empty_body	Ìjíròrò máa ń hàn níbí nígbà tí ẹnì kejì bá kọ̀wé kẹ́yìn.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} kò tíì gba àtẹ̀jíṣẹ́ yìí. Tí o bá pa á rẹ́ fún gbogbo ènìyàn, yóò pòórá láìsí àmì kankan.
+delete_arrived	{name} ti gba àtẹ̀jíṣẹ́ yìí. Tí o bá pa á rẹ́ fún gbogbo ènìyàn, ẹ̀yin méjèèjì yóò rí i pé a pa àtẹ̀jíṣẹ́ kan rẹ́.

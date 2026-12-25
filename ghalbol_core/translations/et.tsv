@@ -432,3 +432,16 @@ call_not_heard	Teine inimene ei kuule sind. Puuduta, et lubada mikrofon.
 # ——— Show only this chat ———
 only_chat	Näita ainult seda vestlust
 only_chat_line	Avatud on ainult see vestlus. Kõik muu nõuab sinu parooli.
+
+# ——— Your turn ———
+filter_all	Kõik
+filter_unread	Lugemata
+your_turn	Sinu kord
+no_reply_needed	Vastust pole vaja
+unread_empty	Lugemata sõnumeid pole
+your_turn_empty	Keegi ei oota sind
+your_turn_empty_body	Vestlused ilmuvad siia, kui viimasena kirjutas teine inimene.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} pole seda sõnumit veel saanud. Kui kustutad selle kõigi jaoks, kaob see jäljetult.
+delete_arrived	{name} on selle sõnumi juba saanud. Kui kustutad selle kõigi jaoks, näete mõlemad, et sõnum kustutati.

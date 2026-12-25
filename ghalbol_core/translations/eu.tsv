@@ -454,3 +454,16 @@ call_not_heard	Beste pertsonak ez zaitu entzuten. Sakatu mikrofonoa baimentzeko.
 # ——— Show only this chat ———
 only_chat	Erakutsi txat hau bakarrik
 only_chat_line	Txat hau bakarrik dago irekita. Gainerako guztirako zure pasahitza behar da.
+
+# ——— Your turn ———
+filter_all	Denak
+filter_unread	Irakurri gabeak
+your_turn	Zure txanda
+no_reply_needed	Ez du erantzunik behar
+unread_empty	Ez dago irakurri gabeko mezurik
+your_turn_empty	Inor ez dago zure zain
+your_turn_empty_body	Txatak hemen agertzen dira beste pertsonak idatzi duenean azkena.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name}: mezu hau oraindik ez zaio iritsi. Denentzat ezabatzen baduzu, arrastorik utzi gabe desagertuko da.
+delete_arrived	{name}: mezu hau iritsi zaio jada. Denentzat ezabatzen baduzu, biok ikusiko duzue mezu bat ezabatu dela.

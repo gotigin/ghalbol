@@ -423,6 +423,16 @@ script_mod! {
                                         empty_text: "Search contacts…"
                                         width: Fill
                                     }
+                                    // Which chats the list shows (`app_chat_list.rs`).
+                                    roster_filters := HScroll{
+                                        width: Fill
+                                        height: 44
+                                        padding: 0
+                                        spacing: 8
+                                        filter_all := BarChip{ text: "" }
+                                        filter_unread := BarChip{ text: "" }
+                                        filter_turn := BarChip{ text: "" }
+                                    }
                                 }
                                 // Stable ids — Splash on_render empty branch kept the first
                                 // title when the list stayed empty and only the copy changed
@@ -463,7 +473,6 @@ script_mod! {
                                         if index >= state.roster.len() { return }
                                         let row = state.roster[index]
                                         mod.state.selected_pk = row.pk
-                                        mod.state.selected_title = row.title
                                         mod.state.open_gen = mod.state.open_gen + 1
                                         ui.chat_log.render()
                                     }
@@ -471,7 +480,36 @@ script_mod! {
                                         // Rows only — empty copy lives in roster_empty_block.
                                         // Without any child the list would keep the rows drawn before.
                                         if state.roster.len() == 0 { View{ width: Fill height: 0 } }
-                                        for i, row in state.roster {
+                                        // One child for each row: `on_item_tap` counts them.
+                                        if state.your_turn == "1" { for i, row in state.roster {
+                                            View{
+                                                width: Fill
+                                                height: Fit
+                                                flow: Down
+                                                spacing: 0
+                                                padding: 0
+                                                RosterRow{
+                                                    avatar.initial.text: row.initial
+                                                    body.title.text: row.title
+                                                    body.status.text: row.status
+                                                    body.status.visible: row.status != ""
+                                                    body.preview.text: row.preview
+                                                    side.chip.visible: row.unknown == "1"
+                                                    side.chip.label.text: state.t_unknown
+                                                    side.badge.visible: row.unread != "0"
+                                                    side.badge.count.text: row.unread
+                                                }
+                                                BarChip{
+                                                    text: state.t_no_reply
+                                                    margin: Inset{left: 68. bottom: 8.}
+                                                    on_click: ||{
+                                                        mod.state.answered = row.pk
+                                                        mod.state.answered_gen = mod.state.answered_gen + 1
+                                                    }
+                                                }
+                                            }
+                                        } }
+                                        else for i, row in state.roster {
                                             // Open room = green wash, unread = blue wash with a
                                             // count badge (Flutter roster chrome).
                                             if row.pk == state.selected_pk
@@ -540,7 +578,7 @@ script_mod! {
                                     chat_title_row := HeadRow{
                                         chat_back_button := IconBtn{ text: "\u{f060}" visible: false }
                                         chat_title_label := Label{
-                                            text: state.selected_title
+                                            text: "" // `show_chat_title`
                                             padding: 0
                                             draw_text.color: #0B1220
                                             draw_text.text_style.font_size: 17
@@ -688,10 +726,7 @@ script_mod! {
                                                     max_lines: 4
                                                     text_overflow: Ellipsis
                                                     text: state.call_line
-                                                    if state.call_line_is_error == "1"
-                                                        draw_text.color: #C62828
-                                                    else
-                                                        draw_text.color: #7A8B9C
+                                                    draw_text.color: #7A8B9C
                                                 }
                                             }
                                             // Two statements (see roster_list): `if … else
@@ -895,7 +930,7 @@ script_mod! {
                                                                         flow: Right
                                                                         spacing: 4
                                                                         align: Align{y: 0.5}
-                                                                        Bubble{
+                                                                        if state.read_only == "" Bubble{
                                                                             width: Fit
                                                                             text: state.t_download
                                                                             padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
@@ -955,7 +990,7 @@ script_mod! {
                                                                         height: Fit
                                                                         flow: Right
                                                                         spacing: 4
-                                                                        Bubble{
+                                                                        if state.read_only == "" Bubble{
                                                                             width: Fit
                                                                             text: state.t_open
                                                                             padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
@@ -965,7 +1000,7 @@ script_mod! {
                                                                                 mod.state.play_gen = mod.state.play_gen + 1
                                                                             }
                                                                         }
-                                                                        Bubble{
+                                                                        if state.read_only == "" Bubble{
                                                                             width: Fit
                                                                             text: state.t_save
                                                                             padding: Inset{left: 12. right: 12. top: 8. bottom: 8.}
@@ -1035,6 +1070,53 @@ script_mod! {
                                             }
                                         }
                                     }
+                                    // What came of something the person did (`paint_chat_notice`).
+                                    View{
+                                        width: Fill
+                                        height: Fill
+                                        flow: Down
+                                        align: Align{x: 0.5 y: 1.0}
+                                        padding: Inset{left: 14. right: 14. bottom: 12.}
+                                        notice_box := RoundedView{
+                                            visible: false
+                                            width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                            height: Fit
+                                            flow: Down
+                                            padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
+                                            draw_bg.border_radius: 16.0
+                                            draw_bg.border_size: 0.0
+                                            draw_bg.color: #2B3A4E
+                                            notice_lbl := Label{
+                                                // Its own padding would be taken off twice, and long words cut.
+                                                padding: 0
+                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                max_lines: 4
+                                                text_overflow: Ellipsis
+                                                text: ""
+                                                draw_text.color: #FFFFFF
+                                                draw_text.text_style.font_size: 13
+                                            }
+                                        }
+                                        error_box := RoundedView{
+                                            visible: false
+                                            width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                            height: Fit
+                                            flow: Down
+                                            padding: Inset{left: 14. right: 14. top: 8. bottom: 8.}
+                                            draw_bg.border_radius: 16.0
+                                            draw_bg.border_size: 0.0
+                                            draw_bg.color: #B3261E
+                                            error_lbl := Label{
+                                                padding: 0
+                                                width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                max_lines: 4
+                                                text_overflow: Ellipsis
+                                                text: ""
+                                                draw_text.color: #FFFFFF
+                                                draw_text.text_style.font_size: 13
+                                            }
+                                        }
+                                    }
                                     View{
                                         width: Fill
                                         height: Fill
@@ -1072,6 +1154,16 @@ script_mod! {
                                     }
                                     // What "Not signed" means, for a message that is not.
                                     message_unsigned := Label{
+                                        visible: false
+                                        width: Fill
+                                        flow: Right{wrap: true}
+                                        padding: Inset{left: 20. right: 20. top: 0. bottom: 8.}
+                                        text: ""
+                                        draw_text.color: #5A6B7D
+                                        draw_text.text_style.font_size: 13
+                                    }
+                                    // Asked to remove an own message: what the other person will see.
+                                    message_told := Label{
                                         visible: false
                                         width: Fill
                                         flow: Right{wrap: true}
@@ -1200,8 +1292,9 @@ script_mod! {
                                             draw_text.text_style.font_size: 14
                                         }
                                     }
-                                    // Flutter `_voiceRecordingBar`: Discard · red · timer · Send.
-                                    // Shown while `host::voice_note_recording()`; hides composer_row.
+                                    // A voice note being recorded, or waiting to be heard and sent
+                                    // (`app_voice_note.rs`). While the finger is on the microphone the
+                                    // lock stands right above it, and composer_row stays below.
                                     recording_bar := View{
                                         visible: false
                                         width: Fill
@@ -1209,7 +1302,16 @@ script_mod! {
                                         flow: Right
                                         spacing: 4
                                         align: Align{y: 0.5}
+                                        record_lock_button := IconBtn{
+                                            visible: false
+                                            width: 40
+                                            height: 40
+                                            text: "\u{f09c}"
+                                            draw_text.text_style.font_size: 16
+                                            draw_text.color: #0160BC
+                                        }
                                         record_discard_button := IconBtn{
+                                            visible: false
                                             width: 40
                                             height: 40
                                             text: "\u{f1f8}"
@@ -1219,18 +1321,29 @@ script_mod! {
                                             draw_text.color_down: #B71C1C
                                             draw_text.color_focus: #D32F2F
                                         }
+                                        record_play_button := IconBtn{
+                                            visible: false
+                                            width: 40
+                                            height: 40
+                                            text: "\u{f04b}"
+                                            draw_text.text_style.font_size: 16
+                                            draw_text.color: #0160BC
+                                            draw_text.color_hover: #0160BC
+                                            draw_text.color_down: #0B1220
+                                            draw_text.color_focus: #0160BC
+                                        }
                                         RoundedView{
                                             width: Fill
                                             height: 40
                                             flow: Right
                                             spacing: 8
-                                            padding: Inset{left: 10. right: 10. top: 6. bottom: 6.}
+                                            padding: Inset{left: 10. right: 10.}
                                             align: Align{y: 0.5}
                                             draw_bg.border_radius: 20.0
                                             draw_bg.border_size: 1.0
                                             draw_bg.border_color: #C5D0DE
                                             draw_bg.color: #FFFFFF
-                                            RoundedView{
+                                            record_dot := RoundedView{
                                                 width: 8
                                                 height: 8
                                                 draw_bg.border_radius: 4.0
@@ -1242,6 +1355,17 @@ script_mod! {
                                                 draw_text.color: #0B1220
                                                 draw_text.text_style.font_size: 14
                                             }
+                                        }
+                                        record_stop_button := IconBtn{
+                                            visible: false
+                                            width: 40
+                                            height: 40
+                                            text: "\u{f04d}"
+                                            draw_text.text_style.font_size: 16
+                                            draw_text.color: #0B1220
+                                            draw_text.color_hover: #0B1220
+                                            draw_text.color_down: #0160BC
+                                            draw_text.color_focus: #0B1220
                                         }
                                         record_send_button := IconGo{
                                             width: 40

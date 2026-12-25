@@ -454,3 +454,16 @@ call_not_heard	Omnye umntu akakuva. Cofa ukuze uvumele imayikrofoni.
 # ——— Show only this chat ———
 only_chat	Bonisa le ncoko kuphela
 only_chat_line	Le ncoko kuphela evulekileyo. Konke okunye kufuna iphasiwedi yakho.
+
+# ——— Your turn ———
+filter_all	Zonke
+filter_unread	Ezingafundwanga
+your_turn	Lithuba lakho
+no_reply_needed	Akuyomfuneko ukuphendula
+unread_empty	Akukho myalezo ungafundwanga
+your_turn_empty	Akukho mntu ukulindileyo
+your_turn_empty_body	Iincoko zivela apha xa omnye umntu ebhale okokugqibela.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	U-{name} akakawufumani lo myalezo. Ukuba uwucima kuye wonke umntu, uya kunyamalala ungashiyi mkhondo.
+delete_arrived	U-{name} sele enawo lo myalezo. Ukuba uwucima kuye wonke umntu, nobabini niya kubona ukuba kukho umyalezo ocinyiweyo.

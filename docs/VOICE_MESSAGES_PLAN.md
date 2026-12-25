@@ -136,6 +136,7 @@ Hub preview: e.g. `"Voice message"` or `"🎤 0:45"` via `contacts_v1` preview h
 ## Makepad UX (v1)
 
 - **Hold-to-record** on the composer mic: press starts (`host::voice_note_toggle`), release on the mic stops and sends (`host::send_voice_note`), slide/release off the mic cancels (`host::voice_note_cancel`). The composer stays visible while holding so FingerUp still hits the mic.
+- **Listen before sending**: a slide up to the lock, or a short tap, records on without the finger; Stop keeps the note in memory, `host::play_voice_draft` plays it (no file, no played receipt), Send or Discard ends it. See `MAKEPAD_UI.md`.
 - **Timer** visible (`mm:ss · release to send` while holding); hard stop at **2:00**.
 - Outbound bubble: duration + sending spinner → ticks when native says so.
 - Inbound bubble: play/pause; simple progress (`elapsed / duration` via `host::voice_play_progress`).

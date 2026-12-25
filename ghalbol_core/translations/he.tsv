@@ -454,3 +454,16 @@ call_not_heard	הצד השני לא שומע אותך. יש להקיש כדי ל
 # ——— Show only this chat ———
 only_chat	הצג רק את הצ׳אט הזה
 only_chat_line	רק הצ׳אט הזה פתוח. לכל השאר נדרשת הסיסמה שלכם.
+
+# ——— Your turn ———
+filter_all	הכול
+filter_unread	לא נקראו
+your_turn	תורכם
+no_reply_needed	אין צורך בתשובה
+unread_empty	אין הודעות שלא נקראו
+your_turn_empty	אף אחד לא מחכה לכם
+your_turn_empty_body	צ׳אטים מופיעים כאן כשהצד השני כתב אחרון.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	ההודעה הזאת עוד לא הגיעה אל {name}. אם תמחקו אותה אצל כולם, היא תיעלם בלי להשאיר סימן.
+delete_arrived	ההודעה הזאת כבר הגיעה אל {name}. אם תמחקו אותה אצל כולם, שני הצדדים יראו שנמחקה הודעה.

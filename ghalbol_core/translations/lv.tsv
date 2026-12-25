@@ -432,3 +432,16 @@ call_not_heard	Otra persona jūs nedzird. Pieskarieties, lai atļautu mikrofonu.
 # ——— Show only this chat ———
 only_chat	Rādīt tikai šo tērzēšanu
 only_chat_line	Atvērta ir tikai šī tērzēšana. Visam pārējam vajadzīga jūsu parole.
+
+# ——— Your turn ———
+filter_all	Visas
+filter_unread	Nelasītās
+your_turn	Jūsu kārta
+no_reply_needed	Atbilde nav vajadzīga
+unread_empty	Nav nelasītu ziņu
+your_turn_empty	Neviens jūs negaida
+your_turn_empty_body	Tērzēšanas šeit parādās, kad pēdējais rakstījis otrs cilvēks.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} šo ziņu vēl nav saņēmis(-usi). Ja izdzēsīsiet to visiem, tā pazudīs bez pēdām.
+delete_arrived	{name} šo ziņu jau ir saņēmis(-usi). Ja izdzēsīsiet to visiem, abi redzēsiet, ka ziņa tika izdzēsta.

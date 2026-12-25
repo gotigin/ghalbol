@@ -18,6 +18,8 @@ pub struct RosterEntry {
     pub availability: String,
     /// "Hide my address" for this contact.
     pub hide_address: bool,
+    /// They wrote last and wait for an answer.
+    pub your_turn: bool,
 }
 
 /// What someone reads who opens, scans or pastes the invitation they made themselves.
@@ -72,6 +74,7 @@ pub fn add_contact(
         is_blocked: false,
         chat_room_exit_at_ms: None,
         hide_address: false,
+        your_turn: false,
     };
     let saved = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
     if saved.last_message_at_ms.is_none() {
@@ -79,6 +82,11 @@ pub fn add_contact(
     }
     let _ = p2p_runtime::p2p_register_dm_peer(&saved.public_key_hex);
     Ok(())
+}
+
+/// The last message of this contact needs no answer.
+pub fn no_reply_needed(app_namespace: &str, public_key_hex: &str) -> Result<(), String> {
+    contacts_v1::set_your_turn(app_namespace, public_key_hex, false).map_err(|e| e.to_string())
 }
 
 /// Rename (or clear) a contact's display alias. Empty alias clears the name.
@@ -104,6 +112,7 @@ pub fn rename_contact(
         is_blocked: false,
         chat_room_exit_at_ms: None,
         hide_address: false,
+        your_turn: false,
     };
     let _ = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
     Ok(())
@@ -143,6 +152,7 @@ pub fn remove_contact(app_namespace: &str, public_key_hex: &str) -> Result<(), S
         is_blocked: false,
         chat_room_exit_at_ms: None,
         hide_address: false,
+        your_turn: false,
     };
     contacts_v1::remove_contact(app_namespace, &contact).map_err(|e| e.to_string())
 }
@@ -226,11 +236,32 @@ pub fn clear_unread(app_namespace: &str, public_key_hex: &str) {
     let _ = contacts_v1::clear_unread(app_namespace, public_key_hex);
 }
 
+/// While somebody else may hold the device: the only person that may be named.
+static NAME_ONLY: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+
+/// Until this is called with `None`, notices and calls name only `peer`, and the notices of other
+/// people that are on screen go away.
+pub fn name_only(peer: Option<&str>) {
+    *NAME_ONLY.lock().unwrap_or_else(|e| e.into_inner()) = peer.map(str::to_string);
+    let (Some(peer), Some(ns)) = (peer, crate::dm_event_handler::active_app_namespace()) else {
+        return;
+    };
+    for contact in contacts_v1::list_contacts(&ns).unwrap_or_default() {
+        if !contact.public_key_hex.eq_ignore_ascii_case(peer) {
+            crate::message_notify::clear_for_peer(&contact.public_key_hex);
+        }
+    }
+}
+
 /// Contact alias, else a short key — call banner and message notifications.
 pub(crate) fn peer_display_name(peer_pk_hex: &str) -> String {
     let pk = peer_pk_hex.trim();
     if pk.is_empty() {
         return String::new();
+    }
+    let only = NAME_ONLY.lock().unwrap_or_else(|e| e.into_inner()).clone();
+    if only.is_some_and(|only| !only.eq_ignore_ascii_case(pk)) {
+        return "Ghal Bol".into();
     }
     if let Some(ns) = crate::dm_event_handler::active_app_namespace() {
         if let Ok(rows) = contacts_v1::list_contacts(&ns) {
@@ -275,6 +306,7 @@ fn roster_entry(c: SavedContact) -> RosterEntry {
         is_blocked: c.is_blocked,
         availability: c.availability_status.unwrap_or_default(),
         hide_address: c.hide_address,
+        your_turn: c.your_turn,
     }
 }
 

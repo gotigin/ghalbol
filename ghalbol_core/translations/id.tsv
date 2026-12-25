@@ -432,3 +432,16 @@ call_not_heard	Lawan bicara tidak bisa mendengar Anda. Ketuk untuk mengizinkan m
 # ——— Show only this chat ———
 only_chat	Tampilkan obrolan ini saja
 only_chat_line	Hanya obrolan ini yang terbuka. Yang lainnya memerlukan kata sandi Anda.
+
+# ——— Your turn ———
+filter_all	Semua
+filter_unread	Belum dibaca
+your_turn	Giliran Anda
+no_reply_needed	Tidak perlu dibalas
+unread_empty	Tidak ada pesan yang belum dibaca
+your_turn_empty	Tidak ada yang menunggu Anda
+your_turn_empty_body	Obrolan muncul di sini jika orang lain yang terakhir menulis.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} belum menerima pesan ini. Jika Anda menghapusnya untuk semua, pesan ini hilang tanpa jejak.
+delete_arrived	{name} sudah menerima pesan ini. Jika Anda menghapusnya untuk semua, Anda berdua akan melihat bahwa sebuah pesan dihapus.

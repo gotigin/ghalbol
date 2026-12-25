@@ -23,6 +23,7 @@ mod bg_jobs;
 mod app_actions;
 mod app_call;
 mod app_chat;
+mod app_chat_list;
 mod app_copies;
 mod app_contact;
 mod app_help;
@@ -30,6 +31,7 @@ mod app_message;
 mod app_old_messages;
 mod app_only_chat;
 mod app_shell;
+mod app_voice_note;
 mod page_drag;
 mod pane_divider;
 
@@ -38,6 +40,8 @@ use makepad_widgets::*;
 
 use ghalbol_core::host::{self, UnlockedSession};
 use app_call::{AfterQuestion, CallScreen};
+use app_chat_list::ListFilter;
+use app_voice_note::VoiceNotes;
 use hub_history::*;
 use env_load::*;
 
@@ -96,11 +100,16 @@ pub struct App {
     /// Shown above the transcript when the delivery mailbox is down after a send.
     #[rust]
     delivery_hint: String,
-    /// Ephemeral chat/call feedback shown above the transcript (survives poll ticks).
+    /// What came of something the person did, shown over the end of the chat for a while.
     #[rust]
     chat_notice: String,
     #[rust]
     chat_notice_error: bool,
+    #[rust]
+    chat_notice_until: Option<std::time::Instant>,
+    /// The notice as it is on screen.
+    #[rust]
+    painted_notice: String,
     #[rust]
     namespace: String,
     #[rust]
@@ -241,14 +250,17 @@ pub struct App {
     #[rust]
     roster_query: String,
     #[rust]
+    filter: ListFilter,
+    #[rust]
+    seen_answered: f64,
+    #[rust]
     hub_history: HubHistoryStack,
     #[rust]
     history_suppress: bool,
     /// Skip `apply_shell_layout` redraw when chrome flags/walks are unchanged.
     #[rust]
     shell_layout_sig: u64,
-    /// `(public_key_hex, title)` per rendered roster row, same order as
-    /// `roster_list` children — maps a tapped child index back to a peer.
+    /// `(public_key_hex, title)` of everybody with a chat, also those the list leaves out now.
     #[rust]
     roster_rows: Vec<(String, String)>,
     /// Set while `chat_log` goes to its end and its height still changes.
@@ -320,15 +332,9 @@ pub struct App {
     /// Nav WebP marks loaded once into rail Image widgets.
     #[rust]
     nav_icons_loaded: bool,
-    /// Last recording-bar visibility we applied (avoids redraw spam).
+    /// Voice notes being recorded or waiting to be sent.
     #[rust]
-    recording_ui: bool,
-    /// Mic finger/mouse is down for hold-to-record (release-on-mic sends, slide-off cancels).
-    #[rust]
-    voice_hold_active: bool,
-    /// Hold state last applied to the recording chrome (pairs with `recording_ui`).
-    #[rust]
-    recording_hold_ui: bool,
+    voice: VoiceNotes,
     /// Voice-note playback was active on the previous poll (drives progress refresh).
     #[rust]
     voice_playing_ui: bool,
@@ -338,8 +344,6 @@ pub struct App {
     /// Last status strip painted above the transcript (skip `chat_log.render` on poll).
     #[rust]
     painted_call_strip: String,
-    #[rust]
-    painted_call_strip_error: bool,
 }
 
 impl AppMain for App {
@@ -381,9 +385,7 @@ impl AppMain for App {
                     transcript: ""
                     lines: []
                     selected_pk: ""
-                    selected_title: "Select a chat"
                     call_line: ""
-                    call_line_is_error: ""
                     open_gen: 0
                     play_gen: 0
                     play_path: ""
@@ -402,6 +404,13 @@ impl AppMain for App {
                     people_action: ""
                     person: ""
                     person_gen: 0
+                    // "No reply needed" of the chat list.
+                    answered: ""
+                    answered_gen: 0
+                    your_turn: "0"
+                    t_no_reply: ""
+                    // "Show only this chat".
+                    read_only: ""
                     // Words inside list templates; apply_language translates them.
                     t_download: "Download"
                     t_open: "Open"
@@ -433,7 +442,11 @@ impl App {
             if self.only_chat {
                 self.sync_only_chat(cx);
             }
+            self.show_voice_bar_again(cx);
+            self.show_chat_title(cx);
+            self.painted_notice.clear();
         }
+        self.watch_voice_slide(cx, event);
         if self.namespace.is_empty() {
             self.namespace = host::default_app_namespace();
             self.begin_new_account();
@@ -619,6 +632,7 @@ impl App {
         self.sync_open_chat(cx);
         self.sync_message_option(cx);
         self.sync_person(cx);
+        self.sync_no_reply(cx);
         self.sync_play(cx);
         self.sync_language(cx);
         if let Event::Signal = event {

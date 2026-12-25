@@ -454,3 +454,16 @@ call_not_heard	Den andra personen hör dig inte. Tryck för att tillåta mikrofo
 # ——— Show only this chat ———
 only_chat	Visa bara den här chatten
 only_chat_line	Bara den här chatten är öppen. Allt annat kräver ditt lösenord.
+
+# ——— Your turn ———
+filter_all	Alla
+filter_unread	Olästa
+your_turn	Din tur
+no_reply_needed	Inget svar behövs
+unread_empty	Inga olästa meddelanden
+your_turn_empty	Ingen väntar på dig
+your_turn_empty_body	Chattar visas här när den andra personen skrev senast.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} har inte fått det här meddelandet än. Om du raderar det för alla försvinner det spårlöst.
+delete_arrived	{name} har redan det här meddelandet. Om du raderar det för alla ser ni båda att ett meddelande raderades.

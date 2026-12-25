@@ -432,3 +432,16 @@ call_not_heard	Экинчи адам сизди укпай жатат. Микр�
 # ——— Show only this chat ———
 only_chat	Ушул маекти гана көрсөтүү
 only_chat_line	Ушул маек гана ачык. Калганынын баарына сырсөзүңүз керек.
+
+# ——— Your turn ———
+filter_all	Баары
+filter_unread	Окулбаган
+your_turn	Сиздин кезегиңиз
+no_reply_needed	Жооптун кереги жок
+unread_empty	Окулбаган билдирүү жок
+your_turn_empty	Сизди эч ким күтүп жаткан жок
+your_turn_empty_body	Акыркы болуп экинчи адам жазса, маек ушул жерде көрүнөт.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} бул билдирүүнү али ала элек. Баарынан өчүрсөңүз, ал изсиз жоголот.
+delete_arrived	{name} бул билдирүүнү алып койгон. Баарынан өчүрсөңүз, билдирүү өчүрүлгөнүн экөөңүз тең көрөсүз.

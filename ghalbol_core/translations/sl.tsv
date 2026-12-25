@@ -454,3 +454,16 @@ call_not_heard	Druga oseba vas ne sliši. Tapnite, da dovolite mikrofon.
 # ——— Show only this chat ———
 only_chat	Pokaži samo ta klepet
 only_chat_line	Odprt je samo ta klepet. Za vse drugo je potrebno vaše geslo.
+
+# ——— Your turn ———
+filter_all	Vsi
+filter_unread	Neprebrano
+your_turn	Vi ste na vrsti
+no_reply_needed	Odgovor ni potreben
+unread_empty	Ni neprebranih sporočil
+your_turn_empty	Nihče vas ne čaka
+your_turn_empty_body	Klepeti se prikažejo tukaj, ko je druga oseba pisala zadnja.
+
+# ——— What deleting an own message does ———
+delete_not_arrived	{name} tega sporočila še nima. Če ga izbrišete za vse, izgine brez sledu.
+delete_arrived	{name} to sporočilo že ima. Če ga izbrišete za vse, bosta oba videla, da je bilo sporočilo izbrisano.
