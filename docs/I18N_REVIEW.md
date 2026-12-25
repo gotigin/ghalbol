@@ -18,9 +18,9 @@ Arabic and Urdu). The Makepad patches for this, for right-to-left text in fields
 breaks (no full stop alone on a line; Thai, Lao, Khmer and Burmese break at spaces, not inside
 words) are the list in `scripts/makepad-text-patches.sh`; the Android, web and desktop scripts all
 apply it. A run of Thai, Lao, Khmer or Burmese wider than a whole row still breaks anywhere, so
-write spaces between phrases; a zero-width space marks a further place to break. A test finds phrases
-longer than 30 characters. The breaks in these four packs were placed with a word list and
-looked over by a machine, not by a native speaker.
+write spaces between phrases; a zero-width space marks a further place to break. `old_ask_text` goes
+out as a message and has none. A test finds other phrases longer than 30 characters. The breaks in
+these four packs were placed with a word list and looked over by a machine, not by a native speaker.
 The Android first-launch "Compiling shaders" screen is Makepad's and stays English.
 
 **Status (2026-12-20):**
