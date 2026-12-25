@@ -1,0 +1,17 @@
+--- a/draw/src/text/layouter.rs
++++ b/draw/src/text/layouter.rs
+@@ -876,6 +876,14 @@
+         '.' | ',' | ':' | ';'
+         // EX: Exclamation / Interrogation
+         | '!' | '?'
++        // The same marks in more scripts
++        | '\u{055B}'..='\u{055E}' | '\u{0589}' // Armenian
++        | '\u{0F0B}' | '\u{0F0D}' | '\u{0F0E}' // Tibetan
++        | '\u{104A}'..='\u{104F}' // Burmese
++        | '\u{1361}'..='\u{1368}' // Ethiopic
++        | '\u{17D4}'..='\u{17D6}' // Khmer
++        | '\u{1C7E}' | '\u{1C7F}' // Ol Chiki
++        | '\u{ABEB}' // Meetei Mayek
+         // CP: Close Parenthesis, CL: Close Punctuation
+         | ')' | ']' | '}'
+         // CL: Closing quotation marks

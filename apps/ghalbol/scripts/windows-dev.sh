@@ -16,7 +16,7 @@ source "$ROOT/scripts/desktop-resources.sh"
 source "$ROOT/scripts/desktop-ids.sh"
 source "$ROOT/scripts/stage-desktop-package.sh"
 source "$ROOT/scripts/cargo-target-dir.sh"
-source "$ROOT/scripts/makepad-rtl-patch.sh"
+source "$ROOT/scripts/makepad-text-patches.sh"
 
 export GHALBOL_ROOT="$ROOT"
 load_ghalbol_env development
@@ -37,7 +37,7 @@ if [[ "$(uname -s)" == MINGW* || "$(uname -s)" == MSYS* || "$(uname -s)" == CYGW
 else
   windows_ensure_toolchain
 fi
-ensure_makepad_rtl_patch --release --target "$TARGET"
+ensure_makepad_text_patches --release --target "$TARGET"
 cargo build -p ghalbol_app --release --target "$TARGET"
 
 TARGET_DIR="$(cargo_target_dir)"

@@ -78,17 +78,6 @@ recompiles everything once (std included).
   [`docs/WEB_SITE.md`](../../docs/WEB_SITE.md) § Makepad patches):
   - `wasm_draw_vars_no_tail_padding` — text drew as coloured bars on wasm32.
     App: no visible change.
-  - `rtl_paragraph_direction` — paragraphs that start with U+200F / U+061C
-    are laid out right to left. App: the same for its text with that mark.
-  - `rtl_row_hanging_space` — a full RTL row started a space short of the
-    right margin. App: wrapped RTL rows (with the mark) meet the margin.
-  - `line_break_script_punctuation` — Arabic / Urdu, Devanagari and CJK
-    closing punctuation no longer starts a row. App: same wrapping change.
-  - `line_break_cjk_opening_brackets` — `〈《「『【（` no longer end a row.
-    App: same wrapping change.
-  - `line_break_complex_runs_whole` — Thai, Lao, Khmer and Burmese wrap at
-    spaces and zero-width spaces, not inside words. App: same; a run wider
-    than a row still breaks between grapheme clusters.
   - `button_light_page_label_hover` — light home nav labels stay ink on hover
     (no white-on-white wash from the dark-theme label mixes). App: none.
   - `sdf_hairline_glyph_no_box` — `。` and other hairline glyphs no longer

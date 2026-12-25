@@ -158,7 +158,9 @@ build, `sites/ghalbol/scripts/makepad-tools.sh` applies, in this order:
 1. the workspace web patches (`scripts/apply-makepad-web-patches.sh`, files in
    `patches/makepad/`): `wasm_no_instant_retained_upload`,
    `no_duplicate_vulkan_bitflags_cfg_if`, `android_slug_msdf_first_paint`,
-   `wasm_sync_msdf_no_threads`;
+   `wasm_sync_msdf_no_threads`, and the text patches that every platform uses
+   (`MAKEPAD_TEXT_PATCHES` in `scripts/makepad-text-patches.sh`: directions and
+   line breaks, see the second table);
 2. every `sites/ghalbol/patches/makepad/*.patch`, in name order. A patch that
    is already in the checkout is skipped; one that neither applies nor is
    already there stops the build.
@@ -179,17 +181,24 @@ uses as context; tests go inside a test module, not at its end).
 |------------|---------------------------|-------------------------------------|
 | `button_light_page_label_hover` | Nav chips on the light home set `draw_text.color` to ink but the stock dark theme still mixes hover/focus/down toward light label tokens, so a pointer over Messenger (or focus on the first chip) washed the label to white on `PanelBg` | Resting label ink is kept through focus, hover and down (disabled still uses `color_disabled`); dark-theme apps that rely on light label mixes on hover are unchanged because their resting `color` already matches those tokens |
 | `wasm_draw_vars_no_tail_padding` | `DrawVars` ended in 4 bytes of padding on wasm32, so every shader read its instances one float early (text drew as coloured bars) | No visible change: the field moves on every target (native text drew correctly before), and a compile-time check now asserts the layout the shaders rely on |
-| `rtl_paragraph_direction` | Arabic, Urdu, Persian and Hebrew copy laid out right to left (a paragraph that starts with U+200F or U+061C) | Text that starts with RIGHT-TO-LEFT MARK or ARABIC LETTER MARK is now laid out right to left (Latin words and numbers keep their place in the sentence); text without the mark is unchanged |
-| `line_break_script_punctuation` | A sentence's last mark wrapped onto a row of its own | Wrapping: Arabic / Urdu comma, semicolon, question mark and full stop, the Devanagari dandas and CJK / full-width closing punctuation no longer start a row |
-| `line_break_cjk_opening_brackets` | `（` ended a row and left the text it opens on the next (zh home, 390 px) | Wrapping: the CJK / full-width opening brackets and quotes `〈《「『【（` no longer end a row |
-| `line_break_complex_runs_whole` | Thai split inside words (`ไม่มีเบอ` / `ร์โทร`): word bounds broke between every two grapheme clusters, ignoring the pack's zero-width spaces | Wrapping: a run of Thai, Lao, Khmer or Burmese stays whole between spaces and zero-width spaces, like a word; a zero-width space stays at the end of its row. A run wider than a whole row still breaks between grapheme clusters. Thai typed without spaces therefore wraps a whole phrase at a time |
-| `rtl_row_hanging_space` | A full right-to-left row kept its trailing space on the right, so it started one space short of the right margin and could clip on the left | Right-to-left paragraphs (from `rtl_paragraph_direction`): the space that ends a wrapped row sits on its left; a Latin-only row in such a paragraph also goes through the bidi pass. No change to left-to-right text |
 | `sdf_hairline_glyph_no_box` | A glyph made only of hairlines (`。` at some sizes) drew as a grey box once its distance field came out flat | Same fix in every SDF glyph — the app rasterizes small text as SDF, so CJK full stops and other thin marks in chats no longer risk a grey box. Other glyphs are unchanged |
 | `text_atlas_pressure` | When one frame's glyphs did not fit the 2048² atlas even after a reset, every frame reset it again and text drew garbled (CJK at a high pixel ratio) | Only when the glyph atlas is full: an optional MSDF upgrade that does not fit is declined (the glyph stays SDF until the next reset) instead of resetting the atlas; if the atlas overflows twice in a row, outline glyphs are rasterized at 75 % size from then on (75 % again on each further overflow, down to 25 %), so text gets slightly softer instead of garbled, and `text atlas full after a reset` is logged |
 | `text_flow_paragraph_align` | Right-aligned right-to-left prose in `TextFlow` | None: the new `paragraph_align_x` defaults to left |
 | `wasm_no_threads_sdf_outlines` | Each page load logged `Cx::spawn_worker is unsupported on wasm without atomics`; MSDF upgrades ran on the UI thread and took an atlas slot on all four planes next to the SDF already drawn | None: only a wasm build without atomics. There, outlines are SDF only and no MSDF worker is requested |
 | `web_font_pending_not_missing` | A font still downloading was reported as "not packaged" | None: native fonts are never pending |
 | `web_manifest_dir_no_host_path` | The wasm carried the build machine's folders — ghalbol-site and the makepad-platform, -draw and -widgets checkout folders under `$HOME/.cargo/git/checkouts` (the OS user name) — and every visitor's console printed one (`crate_resource_unmapped … abs_path=/home/…`). A wasm32 build now records `/makepad/<dir in the checkout>` or `/workspace/sites/ghalbol` (`script_mod!`, `desktop_style.rs`); the loader only matches resource paths against these, so every resource URL is unchanged, and that log line drops `abs_path` | None: every native target still records the real crate folder (`env!("CARGO_MANIFEST_DIR")`, the same value as before), which the app reads its `self:` resources from; the log line is wasm-only code |
+
+The text patches are applied by the Android, desktop and web scripts alike:
+
+| Text patch | What it fixes | Effect |
+|------------|---------------|--------|
+| `rtl_cluster_order_layouter` | The app stopped when a person moved in right-to-left text | Fields with Arabic, Urdu, Persian and Hebrew work |
+| `rtl_paragraph_direction` | Arabic, Urdu, Persian and Hebrew copy laid out right to left (a paragraph that starts with U+200F or U+061C) | Text that starts with RIGHT-TO-LEFT MARK or ARABIC LETTER MARK is now laid out right to left (Latin words and numbers keep their place in the sentence); text without the mark is unchanged |
+| `line_break_script_punctuation` | A sentence's last mark wrapped onto a row of its own | Wrapping: Arabic / Urdu comma, semicolon, question mark and full stop, the Devanagari dandas and CJK / full-width closing punctuation no longer start a row |
+| `line_break_cjk_opening_brackets` | `（` ended a row and left the text it opens on the next (zh home, 390 px) | Wrapping: the CJK / full-width opening brackets and quotes `〈《「『【（` no longer end a row |
+| `line_break_complex_runs_whole` | Thai split inside words (`ไม่มีเบอ` / `ร์โทร`): word bounds broke between every two grapheme clusters, ignoring the pack's zero-width spaces | Wrapping: a run of Thai, Lao, Khmer or Burmese stays whole between spaces and zero-width spaces, like a word; a zero-width space stays at the end of its row. A run wider than a whole row still breaks between grapheme clusters. Thai typed without spaces therefore wraps a whole phrase at a time |
+| `rtl_row_hanging_space` | A full right-to-left row kept its trailing space on the right, so it started one space short of the right margin and could clip on the left | Right-to-left paragraphs (from `rtl_paragraph_direction`): the space that ends a wrapped row sits on its left; a Latin-only row in such a paragraph also goes through the bidi pass. No change to left-to-right text |
+| `line_break_more_scripts` | The same as `line_break_script_punctuation` for more scripts | Wrapping: the full stops and commas of Armenian, Tibetan, Burmese, Ethiopic, Khmer, Ol Chiki and Meetei Mayek no longer start a row |
 
 Checked and **not** ported from Kumkaj (rev 915ce7c):
 `web_to_wasm_block_skip` — 1f60033 already contains the upstream fix

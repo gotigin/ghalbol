@@ -121,7 +121,7 @@ jobs:
         run: ./scripts/check_stage_desktop_package.sh
 
       - name: Right-to-left text patch regression
-        run: ./scripts/check_makepad_rtl_patch.sh
+        run: ./scripts/check_makepad_text_patches.sh
 
       - name: PowerShell syntax (Windows installer)
         shell: pwsh

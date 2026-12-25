@@ -70,7 +70,7 @@ apply_site_makepad_patches() {
   local stamp="$stamp_dir/.ghalbol-site-patches"
   local want spec
   local crates=(-p makepad-platform -p makepad-draw -p makepad-widgets -p sdfer -p makepad-script-derive)
-  want="$(cat "$dir"/*.patch | sha256sum | cut -c1-16)"
+  want="$(cat "$dir"/*.patch "$root"/patches/makepad/{rtl,line_break}_*.patch | sha256sum | cut -c1-16)"
   if [[ "$(cat "$stamp" 2>/dev/null)" != "$want" ]]; then
     for spec in "$stamp_dir"/{single,threads}/wasm32-unknown-unknown.json; do
       [[ -f "$spec" ]] || continue

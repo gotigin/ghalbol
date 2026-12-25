@@ -245,7 +245,7 @@ pub fn t(lang: &str, key: &str) -> String {
 }
 
 /// RIGHT-TO-LEFT MARK. Makepad lays out a paragraph that starts with it
-/// right to left (vendor patch `rtl_paragraph_direction`), so a sentence
+/// right to left (Makepad patch `rtl_paragraph_direction`), so a sentence
 /// ends on the left and "label: value" reads in Arabic order.
 pub const RLM: char = '\u{200F}';
 

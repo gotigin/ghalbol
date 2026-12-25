@@ -253,3 +253,20 @@ fn right_to_left_text_starts_every_line_with_a_mark() {
     assert_eq!(shown_error("ar", &shown_ar), shown_ar);
     assert_eq!(message_key(&format!("{RLM}Contact added")).unwrap().0, "msg_contact_added");
 }
+
+/// Thai, Lao, Khmer and Burmese have no spaces between words: a line breaks at spaces and at
+/// zero-width spaces (U+200B). A phrase wider than a line would break inside a word.
+#[test]
+fn long_phrases_without_spaces_say_where_they_may_break() {
+    const MOST: usize = 30;
+    let spaceless = |c: char| matches!(c, '\u{0E00}'..='\u{0EFF}' | '\u{1000}'..='\u{109F}' | '\u{1780}'..='\u{17FF}');
+    let mut too_long = Vec::new();
+    for code in ["th", "lo", "km", "my"] {
+        for (key, text) in table(code).unwrap() {
+            for phrase in text.split(|c| !spaceless(c)).filter(|p| p.chars().count() > MOST) {
+                too_long.push(format!("{code}: {key}: {phrase}"));
+            }
+        }
+    }
+    assert!(too_long.is_empty(), "put zero-width spaces between words:\n{}", too_long.join("\n"));
+}
