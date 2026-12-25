@@ -1,16 +1,51 @@
 diff --git a/widgets/src/text_input.rs b/widgets/src/text_input.rs
 --- a/widgets/src/text_input.rs
 +++ b/widgets/src/text_input.rs
-@@ -649,6 +649,8 @@
+@@ -525,6 +525,10 @@
+     }
+ }
+ 
++/// The field that took the focus last and wants the keyboard.
++#[derive(Default)]
++struct LastTextFocus(Option<Area>);
++
+ #[derive(Script, Widget, Animator)]
+ pub struct TextInput {
+     #[uid]
+@@ -649,6 +653,11 @@
      /// Touch that started outside this input while focused and may blur on release.
      #[rust]
      pending_outside_focus_loss_touch: Option<u64>,
 +    #[rust]
 +    outside_tap: NextFrame,
++    /// What took the focus from this field, looked at one frame later.
++    #[rust]
++    focus_went_to: Option<(NextFrame, Area)>,
      /// IME composition tracking - byte index where composition starts
      #[rust]
      composition_start: usize,
-@@ -2502,7 +2504,6 @@
+@@ -1865,7 +1874,6 @@
+         self.animator_play(cx, ids!(focus.off));
+         self.animator_play(cx, ids!(blink.on));
+         cx.stop_timer(self.blink_timer);
+-        cx.hide_text_ime();
+         self.composition_start = 0;
+         self.composition_end = 0;
+         self.pending_outside_focus_loss_touch = None;
+@@ -2484,6 +2492,12 @@
+ 
+         let uid = self.widget_uid();
+ 
++        if let Some((_, focus)) = self.focus_went_to.take_if(|(frame, _)| frame.is_event(event).is_some()) {
++            if cx.global::<LastTextFocus>().0 != Some(focus) {
++                cx.hide_text_ime();
++            }
++        }
++
+         // Self-detect focus loss from taps outside our area
+         // But NOT if we've captured the finger (e.g., during a selection drag that ends outside)
+         // And only from a LIVE area: an input not drawn in its list's current
+@@ -2502,7 +2516,6 @@
                  Event::MouseUp(mu) => !rect.contains(mu.abs),
                  // Handle mobile touch events
                  Event::TouchUpdate(tu) => {
@@ -18,7 +53,7 @@ diff --git a/widgets/src/text_input.rs b/widgets/src/text_input.rs
                      for touch in &tu.touches {
                          match touch.state {
                              TouchState::Start => {
-@@ -2514,16 +2515,20 @@
+@@ -2514,16 +2527,20 @@
                              }
                              TouchState::Stop => {
                                  if self.pending_outside_focus_loss_touch == Some(touch.uid) {
@@ -42,7 +77,40 @@ diff --git a/widgets/src/text_input.rs b/widgets/src/text_input.rs
              };
  
              if should_lose_focus {
-@@ -2651,7 +2656,10 @@
+@@ -2531,6 +2548,7 @@
+                 cx.set_key_focus(Area::Empty);
+                 // Handle focus loss locally
+                 self.handle_focus_lost(cx, uid);
++                cx.hide_text_ime();
+             }
+         }
+ 
+@@ -2609,7 +2627,10 @@
+                 cx.set_cursor(MouseCursor::Default);
+                 self.animator_play(cx, ids!(hover.off));
+             }
+-            Hit::KeyFocus(_) => {
++            Hit::KeyFocus(change) => {
++                if !self.is_read_only {
++                    cx.global::<LastTextFocus>().0 = Some(change.focus);
++                }
+                 self.animator_play(cx, ids!(focus.on));
+                 self.reset_blink_timer(cx);
+                 // Sync text state to platform IME before keyboard shows
+@@ -2625,8 +2646,11 @@
+                 self.last_sent_ime_sel_end = self.selection.end().index;
+                 cx.widget_action(uid, TextInputAction::KeyFocus);
+             }
+-            Hit::KeyFocusLost(_) => {
++            Hit::KeyFocusLost(change) => {
+                 self.handle_focus_lost(cx, uid);
++                // Another field keeps the keyboard. Closed and opened again, a slow device reports
++                // it closed when that field has the focus already.
++                self.focus_went_to = Some((cx.new_next_frame(), change.focus));
+             }
+             Hit::KeyDown(event) if self.handle_navigation_key(cx, uid, event) => {}
+             Hit::KeyDown(KeyEvent {
+@@ -2651,7 +2675,10 @@
                  ..
              }) if device.is_primary_hit() && !scrollbar_captured => {
                  self.reset_blink_timer(cx);
@@ -54,7 +122,7 @@ diff --git a/widgets/src/text_input.rs b/widgets/src/text_input.rs
                  let rel = abs - self.text_area.rect(cx).pos;
                  let Ok(cursor) =
                      self.point_in_lpxs_to_cursor(Point::new(rel.x as f32, rel.y as f32))
-@@ -2719,6 +2727,9 @@
+@@ -2719,6 +2746,9 @@
                  }
  
                  if fe.is_over && fe.was_tap() {
@@ -64,7 +132,7 @@ diff --git a/widgets/src/text_input.rs b/widgets/src/text_input.rs
                      if fe.has_hovers() {
                          self.animator_play(cx, ids!(hover.on));
                      } else {
-@@ -2729,6 +2740,9 @@
+@@ -2729,6 +2759,9 @@
                  }
              }
              Hit::FingerLongPress(lp) => {
@@ -74,7 +142,7 @@ diff --git a/widgets/src/text_input.rs b/widgets/src/text_input.rs
                  self.preserved_selection_cursor = None;
  
                  // Select word at long press position
-@@ -2768,6 +2782,10 @@
+@@ -2768,6 +2801,10 @@
                      return;
                  }
  
