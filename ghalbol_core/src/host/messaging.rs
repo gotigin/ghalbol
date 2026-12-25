@@ -2,7 +2,7 @@
 
 use serde_json::{json, Value};
 
-pub use crate::chat_about::{Quote, Version};
+pub use crate::chat_about::{Question, Quote, Version};
 pub use crate::file_transfer::{Action as FileAction, Standing as FileStanding};
 use crate::chat_about::{About, AboutKind};
 use crate::coord_runtime::parse_coord_urls;
@@ -468,10 +468,12 @@ pub struct ChatLine {
     pub earlier: Vec<Version>,
     /// What `resend_failed` takes: the message, or its last edit.
     pub resend_id: String,
-    /// It came without a signature although the sender's app signs messages.
+    /// Nothing proves who wrote it, although the sender's app signs messages.
     pub unsigned: bool,
     /// How a large file stands that has not arrived yet.
     pub transfer: Option<FileStanding>,
+    /// It asks for the old messages of this chat.
+    pub question: Option<Question>,
 }
 
 pub struct TranscriptPage {
@@ -609,6 +611,11 @@ pub fn load_transcript(
                 size_bytes: line.get("size_bytes").and_then(|x| x.as_u64()).unwrap_or(0),
                 at_ms: line.get("created_at_ms").and_then(|x| x.as_i64()).unwrap_or(0),
                 unsigned: line.get("unsigned").and_then(|x| x.as_bool()) == Some(true),
+                question: match line.get("question").and_then(|x| x.as_str()) {
+                    Some("open") => Some(Question::Open),
+                    Some(_) => Some(Question::Answered),
+                    None => None,
+                },
                 edited_ms: line.get("edited_ms").and_then(|x| x.as_i64()).unwrap_or(0),
                 earlier: versions_of(&line),
                 resend_id: text_of(&line, "resend_id"),
@@ -857,6 +864,32 @@ pub fn delete_for_me(peer_public_key_hex: &str, message_id: &str) -> Result<(), 
     let ns = crate::dm_event_handler::active_app_namespace().ok_or("not unlocked")?;
     crate::dm_transcript_store::hide_message(&ns, &peer, message_id).map_err(|e| e.to_string())?;
     refresh_preview(&peer)
+}
+
+fn now_ms() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_millis() as i64)
+}
+
+/// Ask the other person for the messages of this chat, with `text` as what they read.
+pub fn ask_for_old_messages(peer_public_key_hex: &str, text: &str) -> Result<(), String> {
+    let peer = require_contact_pk(peer_public_key_hex)?;
+    let ns = crate::dm_event_handler::active_app_namespace().ok_or("not unlocked")?;
+    if crate::chat_resync::is_waiting(&ns, &peer, now_ms())? {
+        return Err("Waiting for the answer".into());
+    }
+    let about = About::new(AboutKind::AskHistory, "chat").ok_or("message id invalid")?;
+    send_about(&peer, text, Some(&about))
+}
+
+/// Send the messages of this chat to the person who asked for them with message `question`.
+pub fn send_old_messages(peer_public_key_hex: &str, question: &str) -> Result<(), String> {
+    let peer = require_contact_pk(peer_public_key_hex)?;
+    let ns = crate::dm_event_handler::active_app_namespace().ok_or("not unlocked")?;
+    crate::chat_resync::answer(&ns, &peer, question, now_ms())?;
+    crate::delivery_runtime::delivery_outbox_upkeep();
+    Ok(())
 }
 
 fn refresh_preview(peer_public_key_hex: &str) -> Result<(), String> {

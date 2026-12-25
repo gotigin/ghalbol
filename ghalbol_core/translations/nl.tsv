@@ -408,6 +408,14 @@ copy_file_found	Dit is je accountbestand. Voer het wachtwoord in dat je had toen
 copy_open	Mijn account openen
 copy_use_file	Mijn accountbestand gebruiken
 copy_new_account	Beginnen met een nieuw account
+old_ask	Oude berichten terughalen
+old_ask_body	Ben je de berichten van deze chat kwijt, bijvoorbeeld omdat je de app opnieuw hebt geïnstalleerd? De ander kan ze je sturen als die ermee instemt. Foto's en spraakberichten komen niet terug. Berichten die je alleen voor jezelf had verwijderd wel.
+old_ask_text	Mijn oude berichten zijn weg. Kun je me onze chat nog eens sturen?
+msg_old_waiting	Wachten op het antwoord
+old_tap	Tik om te antwoorden
+old_send	Oude berichten sturen
+old_send_body	Deze persoon vraagt om alle berichten van deze chat. Controleer eerst of het echt diegene is, bijvoorbeeld door te bellen: iemand anders kan de telefoon of het account gebruiken.
+old_sent	Oude berichten verstuurd
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol staat aan — je kunt berichten en oproepen ontvangen

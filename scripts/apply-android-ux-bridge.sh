@@ -178,6 +178,17 @@ edit "$SDK_RS" "compile SDK 34" '    platform: "android-34",' \
 edit "$SDK_RS" "download of compile SDK 34" 'platform-34-ext7_r03.zip' \
   sed 's|platform-33-ext4_r01\.zip|platform-34-ext7_r03.zip|'
 
+# D8 has to know Android's own classes as the system library and the oldest version the app runs on.
+# Without that it sends the default methods of their interfaces to helper classes that no device has:
+# holding a finger on the screen ended the app on Android 14 and newer.
+edit "$COMPILE_RS" "Android's classes for D8" '"--min-api",' sed -E '/^fn build_dex\(/,/^}/{
+  s|^( +)let android_jar = android_jar_path\(sdk_dir, urls\);$|&\n\1let min_api = urls.sdk_version.to_string();|
+  s|^( +)"--classpath",$|\1"--min-api",\n\1\&min_api,\n\1"--lib",|
+}'
+for text in 'let min_api = urls.sdk_version.to_string();' '"--lib",'; do
+  grep -qF -- "$text" "$WORK/$COMPILE_RS" || die "Android's classes for D8 do not fit compile.rs of $REV"
+done
+
 # jarsigner gets the passwords of the signing key through its environment: arguments of a program
 # can be read by every other program on the computer.
 edit "$COMPILE_RS" "signing passwords" '("SIGN_KEYPASS", &opts.keypass)' sed -E '/^fn sign_aab\(/,/^}/{

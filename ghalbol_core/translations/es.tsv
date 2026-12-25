@@ -430,6 +430,14 @@ copy_file_found	Este es el archivo de tu cuenta. Escribe la contraseña que ten�
 copy_open	Abrir mi cuenta
 copy_use_file	Usar el archivo de mi cuenta
 copy_new_account	Empezar con una cuenta nueva
+old_ask	Recuperar mensajes antiguos
+old_ask_body	¿Perdiste los mensajes de este chat, por ejemplo porque volviste a instalar la aplicación? La otra persona puede enviártelos si acepta. Las fotos y los mensajes de voz no vuelven. Los mensajes que borraste solo para ti sí vuelven.
+old_ask_text	Perdí mis mensajes antiguos. ¿Puedes enviarme nuestro chat otra vez?
+msg_old_waiting	Esperando la respuesta
+old_tap	Toca para responder
+old_send	Enviar mensajes antiguos
+old_send_body	Esta persona pide todos los mensajes de este chat. Primero asegúrate de que es realmente ella, por ejemplo con una llamada: otra persona podría estar usando su teléfono o su cuenta.
+old_sent	Mensajes antiguos enviados
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol está activo: puedes recibir mensajes y llamadas

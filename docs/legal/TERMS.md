@@ -1,6 +1,6 @@
 # Ghal Bol terms of use
 
-_Last updated: 24 December 2026_
+_Last updated: 25 December 2026_
 
 ## Agreement
 
@@ -14,7 +14,7 @@ Data deletion: [ghalbol.com/data-deletion](https://ghalbol.com/data-deletion)
 
 ## The product
 
-Ghal Bol is an encrypted 1:1 messenger. Chat history stays on devices. A delivery server holds temporary ciphertext it cannot read. Calls are designed to travel peer-to-peer or through an opaque coordination bridge. There is no phone-number account and no cloud chat archive operated by us. The app is free and uses Ghal Bol-operated coordination and delivery.
+Ghal Bol is an encrypted 1:1 messenger. Chat history stays on devices, and in a copy if you choose to keep one. A delivery server holds temporary ciphertext it cannot read. Calls are designed to travel peer-to-peer or through an opaque coordination bridge. There is no phone-number account and no cloud chat archive operated by us. The app is free and uses Ghal Bol-operated coordination and delivery.
 
 ## Licence
 

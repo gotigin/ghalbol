@@ -19,7 +19,7 @@ const MAX_DELIVERY_SIGNATURE_BYTES: usize = 256;
 /// Match `ghalbol_delivery::envelope::MAX_MESSAGE_ID_BYTES`.
 const MAX_DELIVERY_MESSAGE_ID_BYTES: usize = 128;
 
-fn validate_delivery_message_id(message_id: &str) -> Result<(), String> {
+pub(crate) fn validate_delivery_message_id(message_id: &str) -> Result<(), String> {
     let t = message_id.trim();
     if t.is_empty() || t.len() > MAX_DELIVERY_MESSAGE_ID_BYTES || t.chars().any(|c| c.is_control()) {
         return Err("message_id invalid".into());
@@ -168,6 +168,36 @@ pub fn build_attachment_envelope(
     }))
 }
 
+/// One part of a chat for the person who asked for it with message `question`.
+pub fn build_history_envelope(
+    ident: &DecryptedIdentity,
+    message_id: &str,
+    recipient_wire: &str,
+    question: &str,
+    rows: &[Value],
+    created_at_ms: i64,
+) -> Result<Value, String> {
+    validate_delivery_message_id(message_id)?;
+    let sender_wire = ident.identity_wire();
+    let recipient_norm = normalize_contact_identity_wire(recipient_wire)?;
+    let recipient_id = Identity::parse(&recipient_norm)?;
+    let inner = json!({ "kind": crate::chat_resync::PART, "question": question, "rows": rows }).to_string();
+    let sealed = seal_to_identity_public(recipient_id.algorithm, &recipient_id.public_key, inner.as_bytes())?;
+    let ciphertext_hex = hex::encode(&sealed);
+    let sign_bytes = envelope_sign_bytes(message_id, &sender_wire, &recipient_norm, created_at_ms, &ciphertext_hex)?;
+    let signature = sign_delivery_challenge(ident, &sign_bytes)?;
+    Ok(json!({
+        "ghalbol.share": DELIVERY_MSG_SHARE,
+        "format_version": DELIVERY_MSG_FORMAT_VERSION,
+        "message_id": message_id,
+        "sender_wire": sender_wire,
+        "recipient_wire": recipient_norm,
+        "created_at_ms": created_at_ms,
+        "ciphertext_hex": ciphertext_hex,
+        "signature_hex": hex::encode(signature),
+    }))
+}
+
 /// Control upload: availability status (no chat bubble; short TTL on the mailbox).
 pub fn build_availability_envelope(
     ident: &DecryptedIdentity,
@@ -280,6 +310,13 @@ pub enum DeliveryOpenedMessage {
         inner: crate::attach_v1::AttachmentInner,
         proof: Option<Proof>,
     },
+    /// One part of a chat that the other person sends again, see `chat_resync.rs`.
+    History {
+        message_id: String,
+        sender_wire: String,
+        question: String,
+        rows: Vec<Value>,
+    },
     /// Control: peer availability text — not a chat bubble.
     AvailabilityStatus {
         message_id: String,
@@ -296,6 +333,7 @@ impl DeliveryOpenedMessage {
             Self::Text { message_id, sender_wire, .. }
             | Self::Voice { message_id, sender_wire, .. }
             | Self::Attachment { message_id, sender_wire, .. }
+            | Self::History { message_id, sender_wire, .. }
             | Self::AvailabilityStatus { message_id, sender_wire, .. } => (message_id, sender_wire),
         }
     }
@@ -338,6 +376,11 @@ pub fn open_message_from_envelope(
         .get("kind")
         .and_then(|v| v.as_str())
         .unwrap_or("");
+    if kind == crate::chat_resync::PART {
+        let rows = inner.get("rows").and_then(Value::as_array).ok_or("missing rows")?.clone();
+        let question = inner.get("question").and_then(Value::as_str).ok_or("missing question")?.to_string();
+        return Ok(DeliveryOpenedMessage::History { message_id, sender_wire, question, rows });
+    }
     if kind == "availability_status"
         || (inner.get("status").is_some()
             && inner.get("updated_at_ms").is_some()

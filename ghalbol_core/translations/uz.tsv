@@ -430,6 +430,14 @@ copy_file_found	Bu hisob faylingiz. Uni saqlagan paytdagi parolingizni kiriting.
 copy_open	Hisobimni ochish
 copy_use_file	Hisob faylimdan foydalanish
 copy_new_account	Yangi hisob bilan boshlash
+old_ask	Eski xabarlarni qaytarish
+old_ask_body	Bu suhbatdagi xabarlar yo‘qoldimi, masalan, ilovani qayta o‘rnatganingiz uchun? Boshqa odam rozi bo‘lsa, ularni sizga yuborishi mumkin. Suratlar va ovozli xabarlar qaytmaydi. Faqat o‘zingiz uchun o‘chirgan xabarlaringiz qaytadi.
+old_ask_text	Eski xabarlarim yo‘qoldi. Suhbatimizni menga yana yubora olasanmi?
+msg_old_waiting	Javob kutilmoqda
+old_tap	Javob berish uchun bosing
+old_send	Eski xabarlarni yuborish
+old_send_body	Bu odam ushbu suhbatdagi barcha xabarlarni so‘rayapti. Avval bu haqiqatan ham o‘sha odam ekaniga ishonch hosil qiling, masalan, qo‘ng‘iroq qilib: uning telefoni yoki hisobidan boshqa kimdir foydalanayotgan bo‘lishi mumkin.
+old_sent	Eski xabarlar yuborildi
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol yoniq — xabar va qoʻngʻiroqlarni qabul qila olasiz

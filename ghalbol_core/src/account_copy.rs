@@ -156,6 +156,11 @@ fn sealed_messages(key: &StoreKey, chats: Value, max_bytes: usize) -> Result<Opt
             let age = target.and_then(|id| written.get(&id).copied()).unwrap_or_else(|| time(&row));
             if let Some(fields) = row.as_object_mut() {
                 LOCAL_FIELDS.iter().for_each(|name| drop(fields.remove(*name)));
+                let is = |name: &str, value: Value| fields.get(name) == Some(&value);
+                if is("msg_kind", json!("attachment_offer")) && is("outgoing", json!(false)) {
+                    // As in `chat_resync`: nobody holds the file ready for the device that opens the copy.
+                    fields.insert("delivery".into(), json!("not_here"));
+                }
             }
             rows.push((age, conversation.clone(), row));
         }
@@ -418,6 +423,11 @@ mod tests {
         assert_eq!(back["b"][0]["message_id"], "m5000");
         assert!(back["b"][0].get("local_path").is_none() && back["b"][0].get("audio_path").is_none());
         assert_eq!(sealed_messages(&key, chats, 50).unwrap(), None);
+        let file = |outgoing| json!({ "message_id": "f", "msg_kind": "attachment_offer", "outgoing": outgoing, "delivery": "delivered" });
+        let files = json!({ "a": [file(false), file(true)] });
+        let back = open_json(&key, MESSAGES_LABEL, &sealed_messages(&key, files, usize::MAX).unwrap().unwrap()).unwrap();
+        let of = |outgoing: bool| back["a"].as_array().unwrap().iter().find(|r| r["outgoing"] == outgoing).unwrap()["delivery"].clone();
+        assert_eq!((of(false), of(true)), (json!("not_here"), json!("delivered")));
         assert_eq!(sealed_messages(&key, json!({}), 50).unwrap(), None);
     }
 

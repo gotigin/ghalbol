@@ -123,6 +123,7 @@ impl App {
             }
             "log" => Ok(String::new()),
             "report" | "problem" => self.send_mail_sheet(cx, &page),
+            "old_ask" | "old_send" => self.answer_old_messages_sheet(&page),
             "invite" => {
                 let link = self.paste.trim();
                 if link.is_empty() {
@@ -203,6 +204,10 @@ impl App {
                     self.key_shown = page == "key";
                 } else {
                     self.close_sheet(cx);
+                    if page.starts_with("old_") {
+                        self.chat_rev = 0;
+                        self.refresh_transcript(cx);
+                    }
                 }
             }
             Err(e) => {
@@ -611,6 +616,17 @@ impl App {
         self.close_sheet(cx);
     }
 
+    /// Getting an account back brings its language along.
+    pub(crate) fn use_saved_language(&mut self, cx: &mut Cx) {
+        let Some(code) = host::ui_locale(&self.namespace).filter(|code| *code != self.lang) else {
+            return;
+        };
+        i18n::set_lang(&code);
+        self.lang = code;
+        self.apply_language(cx);
+        self.push_identity_copy(cx);
+    }
+
     pub(crate) fn apply_language(&self, cx: &mut Cx) {
         let lang = self.lang.as_str();
         let unlock = i18n::text(lang, i18n::Key::Unlock).to_string();
@@ -735,6 +751,7 @@ impl App {
         self.push_copies_texts(cx);
         self.ui.label(cx, ids!(message_unsigned)).set_text(cx, &tx("not_signed_why"));
         self.push_contact_texts(cx);
+        self.ui.button(cx, ids!(menu_old_button)).set_text(cx, &tx("old_ask"));
         script_eval!(cx, {
             mod.state.t_download = #(t_download)
             mod.state.t_open = #(t_open)
@@ -1096,7 +1113,7 @@ impl App {
                 line.audio_path.clone()
             } else if !line.local_path.is_empty() {
                 line.local_path.clone()
-            } else if line.kind == "attachment_offer" && !line.message_id.is_empty() {
+            } else if can_fetch(&line) {
                 line.message_id.clone()
             } else {
                 String::new()
@@ -1117,7 +1134,7 @@ impl App {
             } else if matches!(line.transfer, Some(FileStanding::Moving(_))) && !line.outgoing {
                 // Holding the message offers pause and cancel.
                 (open, String::new())
-            } else if line.kind == "attachment_offer" && line.local_path.is_empty() && !line.message_id.is_empty() {
+            } else if can_fetch(&line) {
                 (line.message_id.clone(), "fetch".to_string())
             } else if line.kind == "attachment_offer" && !line.local_path.is_empty() {
                 (open, "file".to_string())

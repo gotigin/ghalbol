@@ -430,6 +430,14 @@ copy_file_found	Dit is jou rekeninglêer. Voer die wagwoord in wat jy gehad het 
 copy_open	Maak my rekening oop
 copy_use_file	Gebruik my rekeninglêer
 copy_new_account	Begin met 'n nuwe rekening
+old_ask	Kry ou boodskappe terug
+old_ask_body	Het jy die boodskappe van hierdie klets verloor, byvoorbeeld omdat jy die app weer geïnstalleer het? Die ander persoon kan dit vir jou stuur as hulle instem. Foto's en stemboodskappe kom nie terug nie. Boodskappe wat jy net vir jouself geskrap het, kom wel terug.
+old_ask_text	My ou boodskappe is weg. Kan jy ons klets weer vir my stuur?
+msg_old_waiting	Wag vir die antwoord
+old_tap	Tik om te antwoord
+old_send	Stuur ou boodskappe
+old_send_body	Hierdie persoon vra al die boodskappe van hierdie klets. Maak eers seker dat dit werklik hulle is, byvoorbeeld met 'n oproep: iemand anders kan hul foon of rekening gebruik.
+old_sent	Ou boodskappe gestuur
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol is aan — jy kan boodskappe en oproepe ontvang

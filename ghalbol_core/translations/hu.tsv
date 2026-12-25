@@ -430,6 +430,14 @@ copy_file_found	Ez a fiókfájlod. Írd be azt a jelszót, amely a mentésekor v
 copy_open	Fiókom megnyitása
 copy_use_file	Fiókfájlom használata
 copy_new_account	Kezdés új fiókkal
+old_ask	Régi üzenetek visszaszerzése
+old_ask_body	Elvesztek ennek a csevegésnek az üzenetei, például mert újra telepítetted az alkalmazást? A másik személy elküldheti őket neked, ha beleegyezik. A fotók és a hangüzenetek nem jönnek vissza. Azok az üzenetek, amelyeket csak magadnál töröltél, visszajönnek.
+old_ask_text	Elvesztek a régi üzeneteim. El tudod küldeni újra a csevegésünket?
+msg_old_waiting	Várakozás a válaszra
+old_tap	Koppints a válaszhoz
+old_send	Régi üzenetek küldése
+old_send_body	Ez a személy a csevegés összes üzenetét kéri. Előbb győződj meg róla, hogy valóban ő az, például egy hívással: lehet, hogy valaki más használja a telefonját vagy a fiókját.
+old_sent	Régi üzenetek elküldve
 
 # ——— Android: the notice of the background service ———
 notify_on	A Ghal Bol be van kapcsolva — fogadhat üzeneteket és hívásokat

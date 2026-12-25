@@ -430,6 +430,14 @@ copy_file_found	To jest plik Twojego konta. Wpisz hasło, które było ustawione
 copy_open	Otwórz moje konto
 copy_use_file	Użyj pliku mojego konta
 copy_new_account	Zacznij z nowym kontem
+old_ask	Odzyskaj stare wiadomości
+old_ask_body	Wiadomości z tego czatu zniknęły, na przykład po ponownym zainstalowaniu aplikacji? Druga osoba może ci je wysłać, jeśli się zgodzi. Zdjęcia i wiadomości głosowe nie wracają. Wiadomości usunięte tylko u ciebie wracają.
+old_ask_text	Moje stare wiadomości zniknęły. Czy możesz wysłać mi nasz czat jeszcze raz?
+msg_old_waiting	Oczekiwanie na odpowiedź
+old_tap	Dotknij, aby odpowiedzieć
+old_send	Wyślij stare wiadomości
+old_send_body	Ta osoba prosi o wszystkie wiadomości z tego czatu. Najpierw upewnij się, że to naprawdę ona, na przykład dzwoniąc: ktoś inny może używać jej telefonu lub konta.
+old_sent	Stare wiadomości wysłane
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol działa — możesz odbierać wiadomości i połączenia

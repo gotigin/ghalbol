@@ -408,6 +408,14 @@ copy_file_found	See on teie kontofail. Sisestage parool, mis teil salvestamise a
 copy_open	Ava minu konto
 copy_use_file	Kasuta minu kontofaili
 copy_new_account	Alusta uue kontoga
+old_ask	Too vanad sõnumid tagasi
+old_ask_body	Kas selle vestluse sõnumid läksid kaduma, näiteks kuna paigaldasid rakenduse uuesti? Teine inimene saab need sulle saata, kui ta nõustub. Fotod ja häälsõnumid tagasi ei tule. Sõnumid, mille kustutasid ainult enda jaoks, tulevad tagasi.
+old_ask_text	Mu vanad sõnumid on kadunud. Kas saad mulle meie vestluse uuesti saata?
+msg_old_waiting	Vastuse ootel
+old_tap	Vastamiseks puuduta
+old_send	Saada vanad sõnumid
+old_send_body	See inimene küsib kõiki selle vestluse sõnumeid. Veendu enne, et see on tõesti tema, näiteks helistades: keegi teine võib kasutada tema telefoni või kontot.
+old_sent	Vanad sõnumid saadetud
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol töötab — saad sõnumeid ja kõnesid vastu võtta

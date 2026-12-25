@@ -408,6 +408,14 @@ copy_file_found	Ito ang file ng iyong account. Ilagay ang password na gamit mo n
 copy_open	Buksan ang account ko
 copy_use_file	Gamitin ang file ng account ko
 copy_new_account	Magsimula sa bagong account
+old_ask	Ibalik ang mga lumang mensahe
+old_ask_body	Nawala ba ang mga mensahe sa chat na ito, halimbawa dahil in-install mong muli ang app? Maipapadala ito sa iyo ng kabilang tao kung papayag siya. Hindi bumabalik ang mga larawan at voice message. Bumabalik ang mga mensaheng binura mo para sa sarili mo lang.
+old_ask_text	Nawala ang mga luma kong mensahe. Maipapadala mo ba ulit sa akin ang chat natin?
+msg_old_waiting	Hinihintay ang sagot
+old_tap	I-tap para sumagot
+old_send	Ipadala ang mga lumang mensahe
+old_send_body	Hinihingi ng taong ito ang lahat ng mensahe sa chat na ito. Tiyakin muna na siya talaga ito, halimbawa sa isang tawag: baka may ibang gumagamit ng telepono o account niya.
+old_sent	Naipadala ang mga lumang mensahe
 
 # ——— Android: the notice of the background service ———
 notify_on	Naka-on ang Ghal Bol — makakatanggap ka ng mga mensahe at tawag

@@ -408,6 +408,14 @@ copy_file_found	Aquest és el fitxer del teu compte. Introdueix la contrasenya q
 copy_open	Obre el meu compte
 copy_use_file	Fes servir el fitxer del meu compte
 copy_new_account	Comença amb un compte nou
+old_ask	Recupera els missatges antics
+old_ask_body	Has perdut els missatges d'aquest xat, per exemple perquè has tornat a instal·lar l'aplicació? L'altra persona te'ls pot enviar si hi està d'acord. Les fotos i els missatges de veu no tornen. Els missatges que vas suprimir només per a tu sí que tornen.
+old_ask_text	He perdut els missatges antics. Em pots tornar a enviar el nostre xat?
+msg_old_waiting	S'està esperant la resposta
+old_tap	Toca per respondre
+old_send	Envia els missatges antics
+old_send_body	Aquesta persona demana tots els missatges d'aquest xat. Primer assegura't que és realment ella, per exemple amb una trucada: algú altre podria estar fent servir el seu telèfon o compte.
+old_sent	Missatges antics enviats
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol està actiu — pots rebre missatges i trucades

@@ -430,6 +430,14 @@ copy_file_found	Kóva ne mba'ete marandurenda. Ehai ñe'ẽñemi reguereko vaeku
 copy_open	Eipe'a che mba'ete
 copy_use_file	Eipuru che mba'ete marandurenda
 copy_new_account	Eñepyrũ mba'ete pyahúpe
+old_ask	Egueru jey marandu tuja
+old_ask_body	Okañýpa ndehegui ko ñomongeta marandukuéra, techapyrã remohenda jey rupi app? Pe ambue tapicha ikatu omondo ndéve oĩramo de acuerdo. Ta'ãnga ha ñe'ẽ marandu ndoujeýi. Marandu rembogue vaekue ndejupe g̃uarãnte ou jey.
+old_ask_text	Che marandu tuja okañy. Ikatúpa remondo jey chéve ñane ñomongeta?
+msg_old_waiting	Oñeha'arõ ñembohovái
+old_tap	Eikutu embohovái hag̃ua
+old_send	Emondo marandu tuja
+old_send_body	Ko tapicha ojerure opa marandu ko ñomongeta pegua. Ehecha raẽ añetépa ha'e, techapyrã ehenói chupe: ikatu ambue oipuru ipumbyry térã imba'ete.
+old_sent	Marandu tuja oñemondóma
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol oikóhina — ikatu rehupyty marandu ha ñehenói

@@ -20,6 +20,7 @@ impl MatchEvent for App {
         self.on_photo_actions(cx, actions);
         self.on_message_actions(cx, actions);
         self.on_help_actions(cx, actions);
+        self.on_old_messages_actions(cx, actions);
         self.on_copies_actions(cx, actions);
         self.on_contact_actions(cx, actions);
         self.sync_algorithm(cx);

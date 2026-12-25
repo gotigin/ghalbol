@@ -31,6 +31,8 @@ pub(crate) struct Row {
     reply_to: String,
     edited: bool,
     unsigned: bool,
+    /// Asks for our copy of the chat and has no answer yet.
+    asks: bool,
     failed: bool,
     transfer: Option<FileStanding>,
     /// Other children of `chat_log` that belong to it.
@@ -49,6 +51,7 @@ impl Row {
             reply_to: line.reply_to.as_ref().map(|q| q.id.clone()).unwrap_or_default(),
             edited: !line.earlier.is_empty(),
             unsigned: line.unsigned,
+            asks: line.question == Some(host::Question::Open) && !line.outgoing && !line.unsigned,
             failed: line.delivery == "failed",
             transfer: line.transfer,
             day_above,
@@ -526,7 +529,8 @@ impl App {
     }
 
     /// A tap on the quote in an answer goes to the message it quotes; one on an edited message
-    /// shows its earlier versions, or puts them away, and one on "Not signed" says what that means.
+    /// shows its earlier versions, or puts them away, one on a question for old messages opens the
+    /// page that answers it, and one on "Not signed" says what that means.
     fn tap_message(&mut self, cx: &mut Cx, at: DVec2) {
         let Some(row) = self.row_at(cx, at) else {
             return;
@@ -538,6 +542,10 @@ impl App {
             if self.in_part(cx, row, ids!(meta), at) {
                 self.open_message_menu(cx, row);
             }
+        } else if self.chat_rows[row].asks
+            && (self.in_part(cx, row, ids!(main), at) || self.in_part(cx, row, ids!(meta), at))
+        {
+            self.open_question(cx, self.chat_rows[row].id.clone());
         } else if (self.chat_rows[row].edited || self.chat_rows[row].unsigned)
             && (self.in_part(cx, row, ids!(main), at) || self.in_part(cx, row, ids!(meta), at))
         {
@@ -630,6 +638,7 @@ mod tests {
             failed: false,
             transfer: None,
             unsigned: false,
+            asks: false,
             day_above,
             reactions_below,
         }
@@ -667,6 +676,7 @@ mod tests {
             edited_ms: 0,
             unsigned: false,
             transfer: None,
+            question: None,
             earlier: Vec::new(),
             resend_id: String::new(),
         };

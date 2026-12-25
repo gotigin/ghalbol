@@ -430,6 +430,14 @@ copy_file_found	Kayqa cuentaykipa willañiqinmi. Waqaychasqayki pacha pakasqa si
 copy_open	Cuentayta kichay
 copy_use_file	Cuentaypa willañiqinta llamk'achiy
 copy_new_account	Musuq cuentawan qallariy
+old_ask	Ñawpa willaykunata kutichimuy
+old_ask_body	¿Kay rimanakuypa willayninkuna chinkarqanchu, appta musuqmanta churasqaykirayku? Huk runaqa apachimusunkiman munaspanqa. Fotokuna, kunka willaykunapas manan kutimunchu. Qanllapaq pichasqayki willaykunaqa kutimun.
+old_ask_text	Ñawpa willayniykuna chinkarqun. ¿Rimanakuyninchikta yapamanta apachimuwankimanchu?
+msg_old_waiting	Kutichiyta suyachkan
+old_tap	Kutichinaykipaq ñit'iy
+old_send	Ñawpa willaykunata apachiy
+old_send_body	Kay runaqa kay rimanakuypa llapan willayninkunata mañakuchkan. Ñawpaqta sut'ita yachay pay kasqanta, waqyaspa hina: huk runachá telefononta utaq cuentanta llamk'achichkan.
+old_sent	Ñawpa willaykuna apachisqaña
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol kawsachkan — willakuykunata waqyaykunatapas chaskiyta atinki

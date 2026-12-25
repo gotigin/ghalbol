@@ -430,6 +430,14 @@ copy_file_found	Ia nang·ni account file ong·a. Uko rakkiengon dongipa password
 copy_open	Angni account-ko khulibo
 copy_use_file	Angni account file-ko jakkalbo
 copy_new_account	Gital account-chi a·bachengbo
+old_ask	Gitcham messagerangko man·taibo
+old_ask_body	Ia chat-ni messagerang gimaama, jekai app-ko install dakpilani gimin? Gipin manderang ku·rachakode nang·na watatna man·gen. Photorang aro ku·rang messagerang re·bapiljawa. Nang·tangnasan galgipa messagerang re·bapilgen.
+old_ask_text	Angni gitcham messagerang gimaaha. Chingni chat-ko angna watataina man·genma?
+msg_old_waiting	Aganchakaniko sengenga
+old_tap	Aganchakna tipbo
+old_send	Gitcham messagerangko watatbo
+old_send_body	Ia mande ia chat-ni pilak messagerangko bi·enga. Skang u·an ong·amako nibo, jekai call dake: gipin mande uni phone ba account-ko jakkalenga ong·na man·a.
+old_sent	Gitcham messagerangko watataha
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol on ong·enga — na·a katta aro callko man·gen

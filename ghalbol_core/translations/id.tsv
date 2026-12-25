@@ -408,6 +408,14 @@ copy_file_found	Ini file akun Anda. Masukkan kata sandi yang Anda pakai saat men
 copy_open	Buka akun saya
 copy_use_file	Pakai file akun saya
 copy_new_account	Mulai dengan akun baru
+old_ask	Dapatkan kembali pesan lama
+old_ask_body	Apakah pesan di obrolan ini hilang, misalnya karena Anda memasang aplikasi lagi? Orang itu bisa mengirimkannya kepada Anda jika ia setuju. Foto dan pesan suara tidak kembali. Pesan yang hanya Anda hapus untuk diri sendiri akan kembali.
+old_ask_text	Pesan lama saya hilang. Bisakah kamu mengirim obrolan kita lagi?
+msg_old_waiting	Menunggu jawaban
+old_tap	Ketuk untuk menjawab
+old_send	Kirim pesan lama
+old_send_body	Orang ini meminta semua pesan di obrolan ini. Pastikan dulu bahwa itu benar-benar dia, misalnya dengan menelepon: orang lain mungkin memakai ponsel atau akunnya.
+old_sent	Pesan lama terkirim
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol aktif — Anda dapat menerima pesan dan panggilan

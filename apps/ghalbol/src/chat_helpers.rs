@@ -219,6 +219,25 @@ fn transfer_words(standing: FileStanding, size: u64, outgoing: bool, peer_title:
     format!("{words} · {}", arrived(bytes))
 }
 
+/// The file of a voice message or attachment that this device does not have and cannot load: it
+/// came back from the other person or a backup without it.
+fn file_is_missing(line: &ChatLine) -> bool {
+    match line.kind.as_str() {
+        "voice" => line.audio_path.is_empty(),
+        "attachment_offer" => line.local_path.is_empty() && !can_fetch(line),
+        _ => false,
+    }
+}
+
+/// An attachment that still waits on the sender's device.
+pub(crate) fn can_fetch(line: &ChatLine) -> bool {
+    line.kind == "attachment_offer"
+        && line.local_path.is_empty()
+        && !line.message_id.is_empty()
+        && !line.outgoing
+        && (line.delivery != "not_here" || line.transfer.is_some())
+}
+
 pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
     use crate::i18n::{tr, trf};
     let time = chat_time::clock(line.at_ms);
@@ -239,6 +258,10 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
         _ => caption,
     };
     let caption = if line.edited_ms > 0 { format!("{} · {caption}", tr("edited")) } else { caption };
+    let caption = match crate::app_old_messages::state_of(line) {
+        Some(state) => format!("{state} · {caption}"),
+        None => caption,
+    };
     let caption = if line.unsigned { format!("{} · {caption}", tr("not_signed")) } else { caption };
     let (body, detail) = if line.kind == "deleted" {
         (tr("msg_preview_deleted"), String::new())
@@ -278,6 +301,7 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
     } else {
         (line.text.clone(), String::new())
     };
+    let body = if file_is_missing(line) { format!("{body}\n{}", tr("msg_file_not_on_device")) } else { body };
     if !line.outgoing || line.kind == "deleted" {
         return Bubble {
             body,
@@ -526,11 +550,11 @@ pub(crate) fn apply_algo_chip_style(cx: &mut Cx, button: &mut WidgetRef, on: boo
 /// Overlay idle+active faces painted from `hub_tab` (kumkaj lesson).
 
 #[cfg(test)]
-mod bubble_tests {
-    use super::{bubble_of, earlier_of};
+pub(crate) mod bubble_tests {
+    use super::{bubble_of, can_fetch, earlier_of};
     use ghalbol_core::host::ChatLine;
 
-    fn line(outgoing: bool, delivery: &str, text: &str) -> ChatLine {
+    pub(crate) fn line(outgoing: bool, delivery: &str, text: &str) -> ChatLine {
         ChatLine {
             outgoing,
             text: text.into(),
@@ -549,6 +573,7 @@ mod bubble_tests {
             edited_ms: 0,
             unsigned: false,
             transfer: None,
+            question: None,
             earlier: Vec::new(),
             resend_id: String::new(),
         }
@@ -581,6 +606,23 @@ mod bubble_tests {
         let failed = bubble_of(&line(true, "failed", "oops"), "Bob");
         assert!(failed.failed);
         assert_eq!(failed.tick, "!");
+    }
+
+    #[test]
+    fn missing_file_says_so_and_a_waiting_one_can_be_loaded() {
+        let missing = |outgoing, delivery: &str| {
+            let mut photo = line(outgoing, delivery, "beach.jpg");
+            (photo.kind, photo.message_id) = ("attachment_offer".into(), "m1".into());
+            (bubble_of(&photo, "").body.contains(&crate::i18n::tr("msg_file_not_on_device")), can_fetch(&photo))
+        };
+        assert_eq!(missing(false, "pending"), (false, true));
+        assert_eq!(missing(false, "not_here"), (true, false));
+        assert_eq!(missing(true, "delivered"), (true, false));
+        // Offered again by its sender after the chat came back.
+        let mut offered = line(false, "not_here", "beach.jpg");
+        (offered.kind, offered.message_id) = ("attachment_offer".into(), "m1".into());
+        offered.transfer = Some(ghalbol_core::host::FileStanding::Waiting(0));
+        assert!(can_fetch(&offered));
     }
 
     #[test]

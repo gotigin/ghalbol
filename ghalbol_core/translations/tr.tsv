@@ -430,6 +430,14 @@ copy_file_found	Bu sizin hesap dosyanız. Kaydettiğiniz sıradaki parolanızı 
 copy_open	Hesabımı aç
 copy_use_file	Hesap dosyamı kullan
 copy_new_account	Yeni bir hesapla başla
+old_ask	Eski mesajları geri al
+old_ask_body	Bu sohbetin mesajlarını kaybettiniz mi, örneğin uygulamayı yeniden yüklediğiniz için? Karşıdaki kişi kabul ederse size gönderebilir. Fotoğraflar ve sesli mesajlar geri gelmez. Yalnızca kendiniz için sildiğiniz mesajlar geri gelir.
+old_ask_text	Eski mesajlarım gitti. Sohbetimizi bana tekrar gönderebilir misin?
+msg_old_waiting	Yanıt bekleniyor
+old_tap	Yanıtlamak için dokunun
+old_send	Eski mesajları gönder
+old_send_body	Bu kişi bu sohbetin tüm mesajlarını istiyor. Önce gerçekten o olduğundan emin olun, örneğin arayarak: başka biri onun telefonunu veya hesabını kullanıyor olabilir.
+old_sent	Eski mesajlar gönderildi
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol açık — mesaj ve arama alabilirsiniz

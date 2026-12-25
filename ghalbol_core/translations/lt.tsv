@@ -408,6 +408,14 @@ copy_file_found	Tai jūsų paskyros failas. Įveskite slaptažodį, kurį turėj
 copy_open	Atidaryti mano paskyrą
 copy_use_file	Naudoti mano paskyros failą
 copy_new_account	Pradėti su nauja paskyra
+old_ask	Susigrąžinti senas žinutes
+old_ask_body	Praradote šio pokalbio žinutes, pavyzdžiui, nes iš naujo įdiegėte programėlę? Kitas asmuo gali jas jums atsiųsti, jei sutiks. Nuotraukos ir balso žinutės negrįžta. Žinutės, kurias ištrynėte tik sau, grįžta.
+old_ask_text	Mano senos žinutės dingo. Ar gali man vėl atsiųsti mūsų pokalbį?
+msg_old_waiting	Laukiama atsakymo
+old_tap	Bakstelėkite, kad atsakytumėte
+old_send	Siųsti senas žinutes
+old_send_body	Šis asmuo prašo visų šio pokalbio žinučių. Pirmiausia įsitikinkite, kad tai tikrai jis, pavyzdžiui, paskambinę: jo telefonu ar paskyra gali naudotis kas nors kitas.
+old_sent	Senos žinutės išsiųstos
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol įjungta — galite gauti žinutes ir skambučius

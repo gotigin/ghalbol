@@ -430,6 +430,14 @@ copy_file_found	Áre ho-sá account file gó. Dop-bá nyí-bo password brí.
 copy_open	Kasu account khul
 copy_use_file	Kasu account file zuk
 copy_new_account	Áre lyáng account-nun zuk
+old_ask	Áyáng message lát-khin
+old_ask_body	Áre chat-sá message-rem mát-bo á, app lyáng install zuk-bo-nun? Kát-bo maró gát-gang ho-ká lyo-khin. Photo sá áming message-rem ma-lát. Ho-do re gun phyung-bo message-rem lát.
+old_ask_text	Kasu áyáng message-rem mát-bo. Ká-yú chat kasu-ká lóng-lá lyo-khin á?
+msg_old_waiting	Lóng ngák-nyí
+old_tap	Lóng byí-re tap zuk
+old_send	Áyáng message lyo
+old_send_body	Áre maró áre chat-sá message gun mát-nyí. Thóm-ká ho-re nyí á yá zuk, call zuk-lung: kát-bo maró-nun hudo-sá phone yáng account zuk-nyí khin.
+old_sent	Áyáng message lyo-bo
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol on nyí — ho message ká call thop khu

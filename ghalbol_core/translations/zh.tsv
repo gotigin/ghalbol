@@ -430,6 +430,14 @@ copy_file_found	这是你的账号文件。请输入保存它时使用的密码�
 copy_open	打开我的账号
 copy_use_file	使用我的账号文件
 copy_new_account	使用新账号开始
+old_ask	找回旧消息
+old_ask_body	这个聊天的消息丢失了吗，例如因为您重新安装了应用？对方同意的话，可以把它们发给您。照片和语音消息不会回来。您只为自己删除的消息会回来。
+old_ask_text	我的旧消息不见了。可以把我们的聊天再发给我一次吗？
+msg_old_waiting	正在等待答复
+old_tap	点按即可答复
+old_send	发送旧消息
+old_send_body	此人想要这个聊天的所有消息。请先确认确实是本人，例如打个电话：可能有别人正在使用他的手机或账号。
+old_sent	旧消息已发送
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol 已开启 — 你可以接收消息和来电

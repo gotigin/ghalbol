@@ -76,6 +76,9 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
   Those who can read one of them should check `copy_none_body` first, because it warns of a loss.
 - 2026-12-24: `advanced` was added, and the first sentence of `hint_create` no longer names the algorithm
   (unread by native speakers).
+- 2026-12-24: the texts for asking somebody for the old messages of a chat (`old_*`, `msg_old_waiting`) were
+  added to every pack by Claude. Not read by native speakers. Check `old_send_body` first: it warns that
+  somebody else could be asking. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

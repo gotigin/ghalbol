@@ -408,6 +408,14 @@ copy_file_found	Dyma ffeil eich cyfrif. Rhowch y cyfrinair oedd gennych pan gadw
 copy_open	Agor fy nghyfrif
 copy_use_file	Defnyddio ffeil fy nghyfrif
 copy_new_account	Dechrau gyda chyfrif newydd
+old_ask	Cael hen negeseuon yn ôl
+old_ask_body	Ydych chi wedi colli negeseuon y sgwrs hon, er enghraifft am eich bod wedi gosod yr ap eto? Gall y person arall eu hanfon atoch os bydd yn cytuno. Nid yw lluniau na negeseuon llais yn dod yn ôl. Mae negeseuon y gwnaethoch eu dileu i chi'ch hun yn unig yn dod yn ôl.
+old_ask_text	Mae fy hen negeseuon wedi mynd. Alli di anfon ein sgwrs ata i eto?
+msg_old_waiting	Yn aros am yr ateb
+old_tap	Tapiwch i ateb
+old_send	Anfon hen negeseuon
+old_send_body	Mae'r person hwn yn gofyn am holl negeseuon y sgwrs hon. Yn gyntaf gwnewch yn siŵr mai nhw sydd yno mewn gwirionedd, er enghraifft drwy ffonio: gallai rhywun arall fod yn defnyddio eu ffôn neu eu cyfrif.
+old_sent	Hen negeseuon wedi'u hanfon
 
 # ——— Android: the notice of the background service ———
 notify_on	Mae Ghal Bol ymlaen — gallwch dderbyn negeseuon a galwadau

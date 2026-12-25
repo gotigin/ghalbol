@@ -12,7 +12,7 @@ use crate::chat_about::About;
 use crate::message_proof::{Content, Proof, sha256_hex};
 use crate::contacts_v1::{is_valid_public_key_hex, record_thread_message_preview};
 use crate::delivery_client::{
-    DeliverySession, TextUpload, blocking_upload_attachment, blocking_upload_texts,
+    DeliverySession, TextUpload, blocking_upload_attachment, blocking_upload_history, blocking_upload_texts,
     blocking_upload_voice, connect_and_auth, ws_url_from_base,
 };
 use crate::delivery_msg_v1::{DeliveryOpenedMessage, open_message_from_envelope};
@@ -632,6 +632,22 @@ async fn handle_push_frame(
                     }
                     try_read_ack_after_inbound_async(session, &message_id, &sender_wire).await;
                 }
+                Ok(DeliveryOpenedMessage::History { message_id, sender_wire, question, rows }) => {
+                    let Some(ns) = active_app_namespace() else {
+                        native_log::warn("delivery", "old messages skipped: app namespace not set");
+                        return;
+                    };
+                    let taken = crate::dm_event_handler::persist_inbound_history(
+                        &ns, &ident.identity_wire(), &sender_wire, &message_id, &question, &rows, now_ms(),
+                    );
+                    if let Err(e) = taken {
+                        native_log::warn("delivery", format!("old messages not kept message_id={message_id}: {e}"));
+                        return;
+                    }
+                    if let Err(e) = session.inbox_ack(&message_id, &sender_wire).await {
+                        native_log::warn("delivery", format!("inbox.ack failed message_id={message_id}: {e}"));
+                    }
+                }
                 Ok(DeliveryOpenedMessage::AvailabilityStatus {
                     message_id,
                     sender_wire,
@@ -957,6 +973,7 @@ pub(crate) fn append_outbound_transcript(
         received_at_ms: None,
         read_ack_sent: false,
         played_ack_sent: false,
+        no_proof: false,
         proof: Proof::for_own_row(&conv_key, message_id, created_at_ms, &Content::text(text, about)),
         about: about.cloned(),
         msg_kind: "text".to_string(),
@@ -1011,6 +1028,7 @@ pub(crate) fn append_outbound_voice_transcript(
         received_at_ms: None,
         read_ack_sent: false,
         played_ack_sent: false,
+        no_proof: false,
         proof: Proof::for_own_row(&conv_key, message_id, created_at_ms, &sound),
         about: None,
         msg_kind: "voice".to_string(),
@@ -1305,6 +1323,36 @@ fn spawn_delivery_attachment_upload(
     }
 }
 
+/// Upload one part of a chat that the other person asked for.
+fn spawn_delivery_history_upload(ns: &str, recipient: String, question: String, range: String, message_id: String) {
+    let Some(url) = delivery_url() else {
+        return;
+    };
+    if !try_claim_outbox_upload(&message_id) {
+        return;
+    }
+    mark_outbox_attempt(&message_id, now_ms());
+    let (ns, mid) = (ns.to_string(), message_id.clone());
+    let spawned = std::thread::Builder::new().name("delivery_upload".into()).spawn(move || {
+        let _guard = OutboxUploadGuard::new(&mid);
+        let sent = crate::chat_resync::part(&ns, &recipient, &range)
+            .and_then(|rows| blocking_upload_history(&url, &recipient, &question, rows, &mid));
+        match sent {
+            Ok(resp) => apply_delivery_upload_ok(&recipient, &mid, &resp),
+            Err(e) => {
+                native_log::warn("delivery", format!("old messages not sent message_id={mid}: {e}"));
+                if is_hard_upload_error(&e) {
+                    let _ = crate::dm_transcript_store::patch_outgoing_failed(&ns, &recipient, &mid);
+                }
+            }
+        }
+    });
+    if let Err(e) = spawned {
+        release_outbox_upload(&message_id);
+        native_log::warn("delivery", format!("upload thread spawn failed message_id={message_id}: {e}"));
+    }
+}
+
 /// Retry outbound transcript rows stuck at `delivery=pending` (failed one-shot uploads).
 pub fn delivery_outbox_upkeep() {
     if !delivery_mode_enabled() {
@@ -1449,6 +1497,16 @@ pub fn delivery_outbox_upkeep() {
                         written_at_ms,
                     });
                     text_count += 1;
+                }
+                crate::chat_resync::PART => {
+                    if crate::chat_resync::may_have(&ns, pk) == Ok(false) {
+                        let _ = crate::dm_transcript_store::patch_outgoing_failed(&ns, pk, mid);
+                    } else if let Some(about) = &row.about {
+                        spawn_delivery_history_upload(
+                            &ns, pk.to_string(), about.id.clone(), row.text.clone(), mid.to_string(),
+                        );
+                        spawned += 1;
+                    }
                 }
                 // call_event / availability_status / unknown — never re-upload as text.
                 other => {

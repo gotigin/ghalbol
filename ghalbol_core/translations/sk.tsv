@@ -430,6 +430,14 @@ copy_file_found	Toto je súbor vášho účtu. Zadajte heslo, ktoré ste mali, k
 copy_open	Otvoriť môj účet
 copy_use_file	Použiť súbor môjho účtu
 copy_new_account	Začať s novým účtom
+old_ask	Získať späť staré správy
+old_ask_body	Stratili ste správy z tohto četu, napríklad preto, že ste aplikáciu znova nainštalovali? Druhá osoba vám ich môže poslať, ak bude súhlasiť. Fotky a hlasové správy sa nevrátia. Správy, ktoré ste vymazali len u seba, sa vrátia.
+old_ask_text	Moje staré správy sú preč. Môžeš mi náš čet poslať ešte raz?
+msg_old_waiting	Čaká sa na odpoveď
+old_tap	Ťuknutím odpoviete
+old_send	Poslať staré správy
+old_send_body	Táto osoba žiada o všetky správy z tohto četu. Najprv sa uistite, že je to naozaj ona, napríklad hovorom: jej telefón alebo účet môže používať niekto iný.
+old_sent	Staré správy odoslané
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol je zapnutý — môžete prijímať správy a hovory

@@ -430,6 +430,14 @@ copy_file_found	Bu, hesab faylınızdır. Onu saxlayanda olan parolunuzu daxil e
 copy_open	Hesabımı aç
 copy_use_file	Hesab faylımı istifadə et
 copy_new_account	Yeni hesabla başla
+old_ask	Köhnə mesajları geri al
+old_ask_body	Bu söhbətin mesajlarını itirmisiniz, məsələn, tətbiqi yenidən quraşdırdığınız üçün? Qarşı tərəf razı olsa, onları sizə göndərə bilər. Şəkillər və səsli mesajlar qayıtmır. Yalnız özünüz üçün sildiyiniz mesajlar isə qayıdır.
+old_ask_text	Köhnə mesajlarım itib. Söhbətimizi mənə yenidən göndərə bilərsən?
+msg_old_waiting	Cavab gözlənilir
+old_tap	Cavab vermək üçün toxunun
+old_send	Köhnə mesajları göndər
+old_send_body	Bu şəxs bu söhbətin bütün mesajlarını istəyir. Əvvəlcə bunun həqiqətən o olduğuna əmin olun, məsələn, zəng edərək: başqa biri onun telefonundan və ya hesabından istifadə edə bilər.
+old_sent	Köhnə mesajlar göndərildi
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol açıqdır — mesaj və zəng ala bilərsiniz

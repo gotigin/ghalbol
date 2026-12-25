@@ -227,6 +227,8 @@ pub struct StoredChatLine {
     pub about: Option<About>,
     /// Signature of the sender over this message; none from versions before it existed.
     pub proof: Option<Proof>,
+    /// The other person sent it again after we lost it, and nothing proves who wrote it.
+    pub no_proof: bool,
     /// `"text"` (default), `"voice"`, `"attachment_offer"`, …
     pub msg_kind: String,
     pub duration_ms: Option<u32>,
@@ -269,6 +271,9 @@ impl StoredChatLine {
         }
         if let Some(proof) = &self.proof {
             m["proof"] = proof.to_json();
+        }
+        if self.no_proof {
+            m["no_proof"] = Value::Bool(true);
         }
         let kind = self.msg_kind.trim();
         if !kind.is_empty() && kind != "text" {
@@ -355,6 +360,7 @@ impl StoredChatLine {
             played_ack_sent: obj.get("played_ack_sent").and_then(|v| v.as_bool()) == Some(true),
             about: obj.get("about").and_then(About::from_json),
             proof: obj.get("proof").and_then(Proof::from_json),
+            no_proof: obj.get("no_proof").and_then(|v| v.as_bool()) == Some(true),
             msg_kind,
             duration_ms: obj
                 .get("duration_ms")
@@ -625,6 +631,38 @@ pub(crate) fn merge_chats(app_namespace: &str, chats: Value) -> Result<(), Trans
     for conversation in &conversations {
         bump_transcript_revision(app_namespace, conversation);
     }
+    Ok(())
+}
+
+/// Add messages of one chat that came back from the other person, or rows for parts of such an
+/// answer. What is here already stays as it is, and what was deleted here stays deleted.
+pub(crate) fn add_history(
+    app_namespace: &str,
+    conversation_key: &str,
+    lines: Vec<StoredChatLine>,
+) -> Result<(), TranscriptStoreError> {
+    let (guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
+    let mut all = read_root_unlocked(&path)?;
+    let mut seen: HashSet<String> = expand_conversation_keys(app_namespace, &[conversation_key.to_string()])
+        .iter()
+        .filter_map(|key| all.get(app_namespace)?.get(key)?.as_array())
+        .flatten()
+        .filter_map(|row| Some(row.get("message_id")?.as_str()?.trim().to_string()))
+        .collect();
+    let new: Vec<Value> = lines
+        .into_iter()
+        .filter(|l| l.message_id.as_ref().is_some_and(|id| seen.insert(id.trim().to_string())))
+        .map(|l| l.to_json())
+        .collect();
+    all = merge_roots(all, serde_json::json!({ app_namespace: { conversation_key: new } }));
+    let left = match all.get_mut(app_namespace).and_then(Value::as_object_mut) {
+        Some(threads) => settle_deletions(app_namespace, conversation_key, threads),
+        None => Leftovers::default(),
+    };
+    write_root_unlocked(&path, &all)?;
+    bump_transcript_revision(app_namespace, conversation_key);
+    drop(guard);
+    remove_leftovers(app_namespace, left);
     Ok(())
 }
 
@@ -1663,6 +1701,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            no_proof: false,
             proof: None,
             about: None,
             msg_kind: "text".into(),
@@ -1738,6 +1777,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            no_proof: false,
             proof: None,
             about: None,
             msg_kind: "text".into(),
@@ -1773,6 +1813,7 @@ mod tests {
             received_at_ms: Some(1000),
             read_ack_sent: false,
             played_ack_sent: false,
+            no_proof: false,
             proof: None,
             about: None,
             msg_kind: "text".into(),
@@ -1831,6 +1872,7 @@ mod tests {
                     received_at_ms: Some(1000 + i as i64),
                     read_ack_sent: false,
                     played_ack_sent: false,
+                    no_proof: false,
                     proof: None,
                     about: None,
                     msg_kind: "text".into(),
@@ -1885,6 +1927,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            no_proof: false,
             proof: None,
             about: None,
             msg_kind: "text".into(),
@@ -1906,6 +1949,7 @@ mod tests {
             received_at_ms: Some(1500),
             read_ack_sent: false,
             played_ack_sent: false,
+            no_proof: false,
             proof: None,
             about: None,
             msg_kind: "text".into(),
@@ -2033,6 +2077,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 about: None,
                 msg_kind: "text".into(),
@@ -2061,6 +2106,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 about: None,
                 msg_kind: "text".into(),
@@ -2159,6 +2205,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 about: None,
                 msg_kind: "text".into(),
@@ -2185,6 +2232,7 @@ mod tests {
                 received_at_ms: Some(20),
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 about: None,
                 msg_kind: "text".into(),
@@ -2253,6 +2301,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            no_proof: false,
             proof: None,
             about: None,
             msg_kind: "text".into(),
@@ -2304,6 +2353,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 about: None,
                 msg_kind: "text".into(),
@@ -2354,6 +2404,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            no_proof: false,
             proof: None,
             about: None,
             msg_kind: "text".into(),
@@ -2470,6 +2521,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 about: None,
                 msg_kind: "text".into(),
@@ -2526,6 +2578,7 @@ mod tests {
                             received_at_ms: None,
                             read_ack_sent: false,
                             played_ack_sent: false,
+                            no_proof: false,
                             proof: None,
                             about: None,
                             msg_kind: "text".into(),

@@ -430,6 +430,14 @@ copy_file_found	Ovo je datoteka vašeg računa. Unesite lozinku koju ste imali k
 copy_open	Otvori moj račun
 copy_use_file	Koristi datoteku mog računa
 copy_new_account	Počni s novim računom
+old_ask	Vrati stare poruke
+old_ask_body	Jeste li izgubili poruke ovog razgovora, na primjer jer ste ponovno instalirali aplikaciju? Druga osoba vam ih može poslati ako pristane. Fotografije i glasovne poruke ne vraćaju se. Poruke koje ste izbrisali samo za sebe vraćaju se.
+old_ask_text	Moje stare poruke su nestale. Možeš li mi ponovno poslati naš razgovor?
+msg_old_waiting	Čeka se odgovor
+old_tap	Dodirnite za odgovor
+old_send	Pošalji stare poruke
+old_send_body	Ova osoba traži sve poruke ovog razgovora. Najprije provjerite da je to zaista ona, na primjer pozivom: netko drugi možda koristi njezin telefon ili račun.
+old_sent	Stare poruke poslane
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol je uključen — možete primati poruke i pozive

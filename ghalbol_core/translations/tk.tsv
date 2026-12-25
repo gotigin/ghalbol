@@ -408,6 +408,14 @@ copy_file_found	Bu siziň hasap faýlyňyz. Ony saklan wagtyňyzdaky parolyňyzy
 copy_open	Hasabymy aç
 copy_use_file	Hasap faýlymy ulan
 copy_new_account	Täze hasap bilen başla
+old_ask	Köne habarlary yzyna al
+old_ask_body	Bu söhbetdäki habarlar ýitdimi, mysal üçin, programmany täzeden gurnanyňyz üçin? Beýleki adam razy bolsa, olary size iberip biler. Suratlar we sesli habarlar yzyna gelmeýär. Diňe özüňiz üçin pozan habarlaryňyz yzyna gelýär.
+old_ask_text	Köne habarlarym ýitdi. Söhbetimizi maňa ýene iberip bilersiňmi?
+msg_old_waiting	Jogaba garaşylýar
+old_tap	Jogap bermek üçin basyň
+old_send	Köne habarlary iber
+old_send_body	Bu adam şu söhbetdäki ähli habarlary soraýar. Ilki bilen onuň hakykatdan-da şol adamdygyna göz ýetiriň, mysal üçin, jaň edip: onuň telefonyny ýa-da hasabyny başga biri ulanýan bolmagy mümkin.
+old_sent	Köne habarlar iberildi
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol açyk — habar we jaň alyp bilersiňiz

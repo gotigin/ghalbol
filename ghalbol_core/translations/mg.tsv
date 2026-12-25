@@ -430,6 +430,14 @@ copy_file_found	Ity ny rakitry ny kaontinao. Ampidiro ny teny miafina nanananao 
 copy_open	Sokafy ny kaontiko
 copy_use_file	Ampiasao ny rakitry ny kaontiko
 copy_new_account	Manomboka amin'ny kaonty vaovao
+old_ask	Averina ny hafatra taloha
+old_ask_body	Very ve ny hafatra tamin'ity resaka ity, ohatra noho ianao nametraka indray ny app? Afaka mandefa azy aminao ilay olona raha manaiky. Tsy miverina ny sary sy ny hafatra feo. Miverina ny hafatra nofafanao ho anao irery.
+old_ask_text	Very ny hafatro taloha. Azonao alefa amiko indray ve ny resatsika?
+msg_old_waiting	Miandry ny valiny
+old_tap	Tsindrio raha hamaly
+old_send	Alefaso ny hafatra taloha
+old_send_body	Mangataka ny hafatra rehetra amin'ity resaka ity ity olona ity. Hamarino aloha fa izy tokoa io, ohatra amin'ny antso: mety misy olon-kafa mampiasa ny findainy na ny kaontiny.
+old_sent	Lasa ny hafatra taloha
 
 # ——— Android: the notice of the background service ———
 notify_on	Mandeha ny Ghal Bol — afaka mandray hafatra sy antso ianao

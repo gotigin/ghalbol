@@ -408,6 +408,14 @@ copy_file_found	Das ist Ihre Kontodatei. Geben Sie das Passwort ein, das Sie bei
 copy_open	Mein Konto öffnen
 copy_use_file	Meine Kontodatei verwenden
 copy_new_account	Mit einem neuen Konto beginnen
+old_ask	Alte Nachrichten zurückholen
+old_ask_body	Sind die Nachrichten dieses Chats weg, zum Beispiel weil du die App neu installiert hast? Die andere Person kann sie dir schicken, wenn sie zustimmt. Fotos und Sprachnachrichten kommen nicht zurück. Nachrichten, die du nur bei dir gelöscht hast, schon.
+old_ask_text	Meine alten Nachrichten sind weg. Kannst du mir unseren Chat noch einmal schicken?
+msg_old_waiting	Warten auf die Antwort
+old_tap	Zum Antworten tippen
+old_send	Alte Nachrichten senden
+old_send_body	Diese Person bittet um alle Nachrichten dieses Chats. Vergewissere dich zuerst, dass sie es wirklich ist, zum Beispiel mit einem Anruf: Jemand anderes könnte ihr Telefon oder Konto benutzen.
+old_sent	Alte Nachrichten gesendet
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ist an — Sie können Nachrichten und Anrufe empfangen

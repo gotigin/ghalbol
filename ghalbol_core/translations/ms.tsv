@@ -408,6 +408,14 @@ copy_file_found	Ini fail akaun anda. Masukkan kata laluan yang anda ada semasa m
 copy_open	Buka akaun saya
 copy_use_file	Gunakan fail akaun saya
 copy_new_account	Mula dengan akaun baharu
+old_ask	Dapatkan semula mesej lama
+old_ask_body	Adakah mesej sembang ini hilang, contohnya kerana anda memasang aplikasi semula? Orang itu boleh menghantarnya kepada anda jika dia setuju. Foto dan mesej suara tidak kembali. Mesej yang anda padam untuk diri sendiri sahaja akan kembali.
+old_ask_text	Mesej lama saya hilang. Boleh hantar sembang kita sekali lagi?
+msg_old_waiting	Menunggu jawapan
+old_tap	Ketik untuk menjawab
+old_send	Hantar mesej lama
+old_send_body	Orang ini meminta semua mesej sembang ini. Pastikan dahulu bahawa itu benar-benar dia, contohnya dengan panggilan: orang lain mungkin menggunakan telefon atau akaunnya.
+old_sent	Mesej lama dihantar
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol dihidupkan — anda boleh menerima mesej dan panggilan

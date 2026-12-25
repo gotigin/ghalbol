@@ -1086,6 +1086,7 @@ impl App {
                 self.configure_secret_field(cx, ids!(secret_input), ids!(secret_eye), true);
                 let pk = session.public_key_hex.clone();
                 self.session = Some(session);
+                self.use_saved_language(cx);
                 if creating {
                     self.must_choose_copies = true;
                     self.open_page(cx, "copies");
@@ -1635,6 +1636,7 @@ impl App {
             }
             "report" | "problem" => self.show_mail_sheet(cx, page),
             "rename" | "remove_contact" => self.show_contact_sheet(cx, page),
+            "old_ask" | "old_send" => self.show_old_messages_sheet(cx, page),
             "key" => self.show_sheet(
                 cx,
                 page,

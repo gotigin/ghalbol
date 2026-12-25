@@ -937,7 +937,7 @@ mod tests {
             list::add(&a.cfg, entry).unwrap();
             if id != "unknown" {
                 let line = serde_json::json!({
-                    "local_id": id, "message_id": id, "text": "", "outgoing": false, "delivery": "received",
+                    "local_id": id, "message_id": id, "text": "", "outgoing": false, "delivery": "not_here",
                     "msg_kind": "attachment_offer", "file_name": "holiday.mov", "local_path": path,
                 });
                 append_if_new(&b.hub.app_namespace, &a_wire, StoredChatLine::from_json(&line).unwrap()).unwrap();
@@ -948,5 +948,19 @@ mod tests {
         until("arrived", || state("kept").is_none()).await;
         until("gone", || state("restored") == Some(State::Gone)).await;
         assert_eq!(state("unknown"), Some(State::Waiting));
+
+        // The other way round: the sender is the one who lost its list.
+        let entry = Entry {
+            id: "lost".into(),
+            peer: a_wire.clone(),
+            incoming: true,
+            path: crate::attach_v1::download_path(&b.hub.app_namespace, "lost", "holiday.mov").unwrap().to_string_lossy().into(),
+            size: LEN as u64,
+            sha256: String::new(),
+            state: State::Waiting,
+        };
+        list::add(&b.cfg, entry).unwrap();
+        b.hub.wake(&a_wire);
+        until("not there any more", || list::get(&b.cfg, "lost").map(|e| e.state) == Some(State::Gone)).await;
     }
 }

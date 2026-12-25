@@ -1,6 +1,6 @@
 # Ghal Bol — Privacy Policy
 
-**Last updated:** 24 December 2026
+**Last updated:** 25 December 2026
 
 | | |
 | --- | --- |
@@ -49,7 +49,7 @@ The app keeps data **locally** under your control, including:
 
 - **Cryptographic identity** — a local key pair (`secp256k1`, `ed25519`, or `ecdsa-p256`). The private key is stored in an encrypted **keystore** (`keystore_v1.json`, protected with your **app password** using Argon2id and ChaCha20-Poly1305).
 - **Contacts** — names, public keys, chat previews, unread counts, and trust/block flags, encrypted on the device.
-- **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device only**, encrypted. They open with your app password. If you **open** a file in another app, that app can read that one file until you open another file, lock the app or log out. On Android nothing unencrypted is written for this; on a computer a temporary unencrypted copy is made, and also removed when the app next starts; if you **save** a file, it goes to your Downloads unencrypted. **Delete for everyone** erases your message from both devices once the other device gets the request; an old version of the app or a saved copy can still keep it.
+- **Chat transcripts** — message text, voice notes, files, timestamps, and delivery state on **your device**, encrypted, and in a copy only if you keep one (next section). They open with your app password. If you **open** a file in another app, that app can read that one file until you open another file, lock the app or log out. On Android nothing unencrypted is written for this; on a computer a temporary unencrypted copy is made, and also removed when the app next starts; if you **save** a file, it goes to your Downloads unencrypted. **Delete for everyone** erases your message from both devices once the other device gets the request; an old version of the app or a saved copy can still keep it.
 - **Preferences** — such as your language and whether to hide your address.
 - **In-app diagnostic log** (optional, for troubleshooting) — kept in app memory and exportable **only if you choose** to share it (e.g. via the system share sheet).
 - **Problem note** — if the app fails, it writes down its version, your system, and the place in the program that failed. It holds no messages, names, or keys, and is never sent by itself: Settings offers to put it in an email to us, and it is deleted once you have done so.
@@ -64,12 +64,14 @@ You may keep a **copy of your account** (next section) or (after re-entering you
 
 So that you can get your account back after losing a device or removing the app, you can keep a copy. Nothing is copied unless you choose it, and you can change your choice in Settings at any time. We never receive a copy.
 
-A copy holds your identity, your contacts and your settings. It also holds your **messages**, unless you switch that off. Photos, voice recordings and other files are not in it. Your app password locks the identity in the copy. Your private key, together with its algorithm, encrypts the rest, so nobody without your password or your private key can read it.
+A copy holds your identity, your contacts and your settings. It also holds your **messages**, unless you switch that off. A photo, voice recording or other file is only named in it; the file itself is left out. Your app password locks the identity in the copy. Your private key, together with its algorithm, encrypts the rest, so nobody without your password or your private key can read it.
 
-- **Copy in your Google backup** (Android 9 or later). The app hands the encrypted copy to Android, which stores it with the other backups in **your own Google account**. Android encrypts it once more with your screen lock; without a screen lock the app hands over nothing. Google can see that you use Ghal Bol, and the time and size of the copy, but not what is in it. Google handles the backup under [its own privacy policy](https://policies.google.com/privacy). If you turn the copy off or delete your identity in the app, the app asks Android to delete it. After you uninstall the app, the copy stays in your Google account for as long as Google keeps it, so that you can get it back; you can delete it there.
+- **Copy in your Google backup** (Android 9 or later). The app hands the encrypted copy to Android, which stores it with the other backups in **your own Google account**. Android encrypts it once more with your screen lock; without a screen lock the app hands over nothing, except when Android copies your apps straight to a new phone. Google can see that you use Ghal Bol, and the time and size of the copy, but not what is in it. Google handles the backup under [its own privacy policy](https://policies.google.com/privacy). If you turn the copy off or delete your identity in the app, the app asks Android to delete it with the next backup. After you uninstall the app, the copy stays in your Google account, so that you can get it back. Google says that it erases the backup of a phone that was not used for 57 days, or when you turn off backup on the phone.
 - **A file that you keep.** You choose where to save it. Whoever has the file can see when it was made, but not whose it is or what is in it. It stays wherever you put it until you delete it.
 
 **Delete for everyone** does not reach into copies: a message stays in the copy in the Google backup until the next one is made, and in a file for good.
+
+**Old messages from the other person.** Somebody who lost the messages of your chat can ask you for them in the app. Your app sends them only if you agree each time, encrypted like every message, and only the messages of that chat. Voice notes, photos and files are not sent again.
 
 ---
 
@@ -82,6 +84,8 @@ When you send a **chat message**:
 3. The recipient downloads, decrypts locally, and sends delivery/read signals through the same mailbox path.
 
 **Signatures:** Each message you send carries your digital signature. It is stored with the message on your device and on the recipient's device, inside the encrypted part, so our servers don't see it. It lets the recipient be sure the message is from you, and it could also let them prove to others what you wrote. Deleting a message for everyone also asks the recipient's app to erase its signature.
+
+**Large files** (above about 2 MB) don't go to the mailbox; it gets only an encrypted note about them, for a photo with a small picture. They go straight from one device to the other: on the same local network, and in versions of the app that can do it, also over the internet. In those versions, if the two devices can't reach each other directly, if one side hides its address, or if you are not in each other's contacts, a file of up to 50 MB can pass through our bridge. It stays encrypted, and the bridge stores nothing. Until both devices are online, the file stays on yours.
 
 When you place a **voice or video call**:
 
@@ -124,9 +128,9 @@ Registration uses a **challenge–response**: you sign a server nonce with your 
 
 Calls use **native encrypted media** over native connect (`/ghalbol/call/1.0.0` for voice, `/ghalbol/call-video/1.0.0` for video). **Call signaling** (invite, accept, hangup, video on/off) is exchanged over the **native connect** path, not through the delivery mailbox. **Chat text** uses the delivery server.
 
-Media is intended to flow **peer-to-peer** (direct over the internet or LAN, or through the coord byte bridge when no direct path works). **Who sees your IP address:** only people in your contacts, during a call. Calls with anyone else go through our bridge, so they do not see it. **Hide my address** in Settings sends all calls through the bridge, and the same switch in a contact's menu does so for that contact; the contact is not told. Calls through the bridge stay end-to-end encrypted, and the bridge sees the IP address of both devices. On a shared Wi-Fi the app announces itself so that contacts there can connect directly, unless Hide my address in Settings is on.
+Media is intended to flow **peer-to-peer** (direct over the internet or LAN, or through the coord byte bridge when no direct path works). **Who sees your IP address:** only people in your contacts, during a call or while a large file goes straight between your devices. Calls and files with anyone else go through our bridge, so they do not see it. **Hide my address** in Settings sends all calls and files between devices through the bridge, and the same switch in a contact's menu does so for that contact; the contact is not told. Calls through the bridge stay end-to-end encrypted, and the bridge sees the IP address of both devices. On a shared Wi-Fi the app announces itself so that contacts there can connect directly, unless Hide my address in Settings is on.
 
-To find a direct path, the two devices of an answered call exchange their IP addresses in an encrypted message, and each asks the coordination server which public address it is seen at. The server does not store that question. We do not operate a media server that decrypts call content.
+To find a direct path, the two devices of an answered call or a large file exchange their IP addresses in an encrypted message, and each asks the coordination server which public address it is seen at. The server does not store that question. We do not operate a media server that decrypts call content.
 
 ---
 
@@ -208,7 +212,7 @@ We use industry-standard cryptography for identity and message sealing on the wi
 - **Keep a copy of your account, or none**, with or without messages (Settings, **Getting your account back**).
 - **Export or delete** local identity and data as described above.
 - **Block contacts** locally (`is_blocked`); this affects your device’s behavior, not a global account system.
-- **Uninstall** the app to remove local data from your device (coordination presence will expire on its own; a copy you chose to keep stays until you delete it).
+- **Uninstall** the app to remove local data from your device (coordination presence will expire on its own; a copy you chose to keep stays, see “Copies of your account”).
 
 Because there is no central chat account, **“delete my messages from the cloud”** does not apply to us — we do not host them. Peers may retain their own copy of conversations on their devices.
 

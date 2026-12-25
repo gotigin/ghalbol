@@ -1,6 +1,6 @@
 # Ghal Bol support
 
-_Last updated: 20 November 2026_
+_Last updated: 25 December 2026_
 
 ## Contact
 
@@ -23,7 +23,7 @@ Use this email for Google Play and Microsoft Store support fields.
 
 ## What stays on your device
 
-Chat text, the app password, and the private key are not on our servers. We cannot recover a forgotten app password or a deleted keystore. If you saved your private key, it opens your identity and everything saved with it: choose **Forgot password?** on the unlock screen, or import the key on a new device.
+Chat text, the app password, and the private key are not on our servers. A copy of your account is only where you chose to keep it, in your own Google backup or in a file, and opens with the app password it was made with. We cannot recover a forgotten app password or an account without a copy. If you saved your private key, it opens your identity and everything saved with it: choose **Forgot password?** on the unlock screen, or import the key on a new device.
 
 ## Legal
 

@@ -430,6 +430,14 @@ copy_file_found	Le yifayile ye-akhawunti yakho. Faka iphasiwedi obunayo xa wawuy
 copy_open	Vula i-akhawunti yam
 copy_use_file	Sebenzisa ifayile ye-akhawunti yam
 copy_new_account	Qala nge-akhawunti entsha
+old_ask	Buyisa imiyalezo emidala
+old_ask_body	Ingaba ulahlekelwe yimiyalezo yale ncoko, umzekelo kuba uphinde wafaka usetyenziso? Omnye umntu angakuthumelela yona ukuba uyavuma. Iifoto nemiyalezo yelizwi ayibuyi. Imiyalezo oyicime kuwe kuphela iyabuya.
+old_ask_text	Imiyalezo yam emidala ilahlekile. Ungandithumelela incoko yethu kwakhona?
+msg_old_waiting	Kulindwe impendulo
+old_tap	Cofa ukuze uphendule
+old_send	Thumela imiyalezo emidala
+old_send_body	Lo mntu ucela yonke imiyalezo yale ncoko. Qala uqinisekise ukuba nguye ngokwenene, umzekelo ngokumtsalela umnxeba: omnye umntu usenokuba usebenzisa ifowuni okanye iakhawunti yakhe.
+old_sent	Imiyalezo emidala ithunyelwe
 
 # ——— Android: the notice of the background service ———
 notify_on	I-Ghal Bol ivuliwe — ungafumana imiyalezo neefowuni

@@ -430,6 +430,14 @@ copy_file_found	Kane ka dei ka file account jong phi. Thoh ka ktien rieh kaba ph
 copy_open	Plie ia ka account jong nga
 copy_use_file	Pyndonkam ia ka file account jong nga
 copy_new_account	Sdang da ka account thymmai
+old_ask	Ioh pat ia ki message barim
+old_ask_body	Hato phi la duh ia ki message jong kane ka chat, kum ba phi la install biang ia ka app? Uta uwei pat u briew u lah ban phah ia ki sha phi lada u mynjur. Ki dur bad ki message ktien kim wan phai. Ki message ba phi la pyndam tang na ka bynta lade ki wan phai.
+old_ask_text	Ki message barim jong nga ki la jah. Phi lah ban phah biang ia ka chat jong ngi?
+msg_old_waiting	Dang ap ia ka jubab
+old_tap	Nion ban jubab
+old_send	Phah ia ki message barim
+old_send_body	Une u briew u pan ia baroh ki message jong kane ka chat. Shwa thikna ba dei shisha u, kum da ka call: lah ban don uwei pat uba pyndonkam ia ka phone ne ka account jong u.
+old_sent	La phah ia ki message barim
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ka trei — phi lah ban ioh jingthoh bad khot

@@ -430,6 +430,14 @@ copy_file_found	這是你的帳號檔案。請輸入儲存它時使用的密碼�
 copy_open	開啟我的帳號
 copy_use_file	使用我的帳號檔案
 copy_new_account	使用新帳號開始
+old_ask	取回舊訊息
+old_ask_body	這個聊天的訊息不見了嗎，例如因為您重新安裝了應用程式？對方同意的話，可以把它們傳給您。照片和語音訊息不會回來。您只為自己刪除的訊息會回來。
+old_ask_text	我的舊訊息不見了。可以把我們的聊天再傳給我一次嗎？
+msg_old_waiting	正在等待答覆
+old_tap	點一下即可答覆
+old_send	傳送舊訊息
+old_send_body	這個人想要這個聊天的所有訊息。請先確認真的是本人，例如打個電話：可能有別人正在使用他的手機或帳號。
+old_sent	舊訊息已傳送
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol 已開啟 — 你可以接收訊息和來電

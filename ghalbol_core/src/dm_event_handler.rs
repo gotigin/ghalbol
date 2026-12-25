@@ -447,6 +447,29 @@ pub(crate) fn refresh_preview(ns: &str, conv_key: &str, public_key_hex: &str) {
     }
 }
 
+/// Keep one part of a chat that `sender` sends again because we asked. True if it was one.
+pub(crate) fn persist_inbound_history(
+    ns: &str,
+    me: &str,
+    sender: &str,
+    message_id: &str,
+    question: &str,
+    rows: &[Value],
+    now_ms: i64,
+) -> Result<bool, String> {
+    let sender = crate::public_key_util::normalize_contact_identity_wire(sender)?;
+    let contact = find_by_public_key(ns, &sender).map_err(|e| e.to_string())?;
+    let Some(contact) = contact.filter(|_| !crate::contacts_v1::is_shut_out(ns, &sender)) else {
+        return Ok(false);
+    };
+    let peer = contact.public_key_hex.trim();
+    let kept = crate::chat_resync::receive(ns, me, peer, message_id, question, rows, now_ms)?;
+    if kept {
+        refresh_preview(ns, &contact.conversation_key(), peer);
+    }
+    Ok(kept)
+}
+
 fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
     let my_pk = unlocked_identity_clone()
         .ok()
@@ -592,6 +615,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
         received_at_ms: Some(received_at_ms),
         read_ack_sent: false,
         played_ack_sent: false,
+        no_proof: false,
         proof: ev.get("proof").and_then(Proof::from_json),
         about: about.clone(),
         msg_kind: "text".to_string(),
@@ -787,6 +811,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
         received_at_ms: Some(received_at_ms),
         read_ack_sent: false,
         played_ack_sent: false,
+        no_proof: false,
         proof: ev.get("proof").and_then(Proof::from_json),
         about: None,
         msg_kind: "voice".to_string(),
@@ -955,6 +980,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
         received_at_ms: Some(received_at_ms),
         read_ack_sent: false,
         played_ack_sent: false,
+        no_proof: false,
         proof: ev.get("proof").and_then(Proof::from_json),
         about: None,
         msg_kind: "attachment_offer".to_string(),
@@ -1243,6 +1269,30 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn somebody_blocked_can_neither_ask_for_old_messages_nor_send_any() {
+        const NS: &str = "test.history.blocked";
+        const ME: &str = "ed25519:aa";
+        let _store = isolated_store(NS);
+        let mut asked = inbound_about("m1", "hello", "", "", 1000);
+        asked["about"] = Value::Null;
+        assert!(apply_p2p_event_json(&asked));
+        let ours = json!({ "local_id": "q1", "message_id": "q1", "text": "Please", "outgoing": true,
+            "delivery": "sent", "created_at_ms": 2000, "about": { "kind": "ask_history", "id": "chat" } });
+        append_if_new(NS, PK_A, StoredChatLine::from_json(&ours).unwrap()).unwrap();
+        let old = [json!({ "local_id": "o1", "message_id": "o1", "text": "before", "outgoing": true, "msg_kind": "text", "created_at_ms": 10 })];
+        let count = || load_merged(NS, &[PK_A.to_string()], None).unwrap().len();
+
+        crate::host::set_blocked(NS, PK_A, true).unwrap();
+        assert!(!apply_p2p_event_json(&inbound_about("q2", "Send me our chat", "ask_history", "chat", 3000)));
+        assert!(!persist_inbound_history(NS, ME, PK_A, "p1", "q1", &old, 4000).unwrap());
+        assert_eq!(count(), 2);
+        crate::host::set_blocked(NS, PK_A, false).unwrap();
+        assert!(persist_inbound_history(NS, ME, PK_A, "p1", "q1", &old, 4000).unwrap());
+        assert_eq!(count(), 4, "the old message and the note that the answer came");
+        clear_p2p_handler_context();
+    }
+
+    #[test]
     fn edited_message_is_not_unread_again_and_its_deletion_takes_every_version() {
         const NS: &str = "test.about.edit";
         let _store = isolated_store(NS);
@@ -1368,6 +1418,7 @@ pub(crate) mod tests {
             received_at_ms: Some(1000),
             read_ack_sent: false,
             played_ack_sent: false,
+            no_proof: false,
             proof: None,
             about: None,
             msg_kind: "text".into(),
@@ -1498,6 +1549,7 @@ pub(crate) mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 about: None,
                 msg_kind: "text".into(),
@@ -1564,6 +1616,7 @@ pub(crate) mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            no_proof: false,
             proof: None,
             about: None,
             msg_kind: "text".into(),
@@ -1633,6 +1686,7 @@ pub(crate) mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 about: None,
                 msg_kind: "text".into(),
@@ -1692,6 +1746,7 @@ pub(crate) mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 about: None,
                 msg_kind: "text".into(),
@@ -1779,6 +1834,7 @@ pub(crate) mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 about: None,
                 msg_kind: "text".into(),
