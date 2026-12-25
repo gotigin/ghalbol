@@ -326,15 +326,15 @@ impl Pulse {
 }
 
 /// `false` when something happened that makes another try worth it before the time is over.
-async fn wait_before_retry(secs: u64, stop: &AtomicBool) -> bool {
-    let doubts = crate::background::doubts();
+/// `doubts`: as of before the try that failed, which may have failed for that very reason.
+async fn wait_before_retry(secs: u64, doubts: u64, stop: &AtomicBool) -> bool {
     for _ in 0..secs {
-        sleep_secs_interruptible(1, stop).await;
         if crate::background::doubts() != doubts {
             return false;
         }
+        sleep_secs_interruptible(1, stop).await;
     }
-    true
+    crate::background::doubts() == doubts
 }
 
 fn delivery_worker_loop(ws_url: String) {
@@ -442,7 +442,7 @@ fn delivery_worker_loop(ws_url: String) {
                             "delivery",
                             format!("session dropped; reconnect in {wait}s"),
                         );
-                        if !wait_before_retry(wait, stop).await {
+                        if !wait_before_retry(wait, pulse.doubts, stop).await {
                             reconnect_backoff_secs = 1;
                         }
                     }
@@ -454,7 +454,7 @@ fn delivery_worker_loop(ws_url: String) {
                     set_mirror_error(&e);
                     let (wait, next) = delivery_reconnect_backoff_step(reconnect_backoff_secs);
                     reconnect_backoff_secs = next;
-                    if !wait_before_retry(wait, stop).await {
+                    if !wait_before_retry(wait, pulse.doubts, stop).await {
                         reconnect_backoff_secs = 1;
                     }
                 }
@@ -2008,6 +2008,15 @@ mod tests {
         assert_eq!(pulse.next(at(407), 700, 2), Beat::Fine);
         assert_eq!(pulse.next(at(414), 900, 2), Beat::Fine);
         assert_eq!(pulse.next(at(422), 900, 2), Beat::Lost);
+    }
+
+    #[tokio::test]
+    async fn a_doubt_during_the_try_that_failed_cuts_the_wait_short() {
+        let stop = AtomicBool::new(false);
+        let before = crate::background::doubts();
+        crate::background::doubt_connections();
+        let wait = wait_before_retry(60, before, &stop);
+        assert!(!tokio::time::timeout(Duration::from_secs(5), wait).await.unwrap());
     }
 
     #[tokio::test]
