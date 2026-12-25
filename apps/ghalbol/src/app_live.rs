@@ -19,8 +19,8 @@ const LINES_LOW: usize = 2;
 /// What fits into the lines, as Latin letters. In landscape the chat stands beside the chat list.
 const CHARS: usize = 240;
 const CHARS_LOW: usize = 50;
-/// With the keyboard as well there is one line, and the buttons beside it are lower.
-const CHARS_CRAMPED: usize = 28;
+/// With the keyboard as well there is one line (`show_last_words`), and the buttons beside it are
+/// lower.
 const AGREE_BUTTON: f64 = 44.0;
 const END_BUTTON: f64 = 40.0;
 const BUTTON_CRAMPED: f64 = 32.0;
@@ -198,7 +198,7 @@ fn paint(view: &LiveView, name: &str, arrived: Option<&str>, microphone: LiveMic
         words: match room {
             Room::Plenty => tail(words, LINES, CHARS),
             Room::Low => tail(words, LINES_LOW, CHARS_LOW),
-            Room::Cramped => tail(words, 1, CHARS_CRAMPED),
+            Room::Cramped => tail(words, 1, CHARS_LOW),
         },
         agree: view.standing == LiveStanding::Invited,
         talk: button.then(|| if view.talking {
@@ -416,7 +416,7 @@ impl App {
             (ids!(live_line_low), line && low),
             (ids!(live_agree_button), bar.agree),
             (ids!(live_words), !bar.words.is_empty() && !cramped),
-            (ids!(live_words_low), !bar.words.is_empty() && cramped),
+            (ids!(live_words_row), !bar.words.is_empty() && cramped),
             // Without the button its row would still take room.
             (ids!(live_talk_row), bar.talk.is_some()),
             (ids!(live_talk_button), bar.talk.is_some()),
@@ -442,6 +442,28 @@ impl App {
             self.ui.button(cx, ids!(live_talk_button)).set_text(cx, talk);
         }
         self.ui.view(cx, ids!(chat_col)).redraw(cx);
+    }
+
+    /// After a draw: words wider than their one line are moved to the left, so that the last ones are
+    /// seen in every script and at every width.
+    pub(crate) fn show_last_words(&mut self, cx: &mut Cx) {
+        if self.live_chat.painted.room != Room::Cramped || self.live_chat.painted.words.is_empty() {
+            return;
+        }
+        let room = self.ui.widget(cx, ids!(live_words_row)).area().rect(cx).size.x;
+        let label = self.ui.label(cx, ids!(live_words_low));
+        let words = label.area().rect(cx).size.x;
+        // Not drawn yet.
+        if room <= 0.0 || words <= 0.0 {
+            return;
+        }
+        let left = (room - words).min(0.0).floor();
+        if let Some(mut label) = label.borrow_mut()
+            && label.walk.margin.left != left
+        {
+            label.walk.margin.left = left;
+            label.redraw(cx);
+        }
     }
 
     pub(crate) fn is_invited_live(&self, peer: &str) -> bool {

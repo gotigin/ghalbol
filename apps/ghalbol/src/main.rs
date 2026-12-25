@@ -657,6 +657,7 @@ impl App {
             self.stay_at_end(cx);
             self.keep_field_in_view(cx);
             self.fit_composer(cx);
+            self.show_last_words(cx);
         }
         // `roster_list.on_item_tap` bumps `open_gen` during the FingerUp above;
         // that path does not always emit a WidgetAction, so open the room here

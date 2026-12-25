@@ -1302,14 +1302,18 @@ script_mod! {
                                                     draw_text.color: #0B1220
                                                     draw_text.text_style.font_size: 14
                                                 }
-                                                live_words_low := Label{
+                                                // One line, which `show_last_words` moves to its end.
+                                                live_words_row := View{
                                                     visible: false
                                                     width: Fill
-                                                    max_lines: 1
-                                                    text_overflow: Ellipsis
-                                                    text: ""
-                                                    draw_text.color: #0B1220
-                                                    draw_text.text_style.font_size: 14
+                                                    height: Fit
+                                                    live_words_low := Label{
+                                                        width: Fit
+                                                        flow: Right
+                                                        text: ""
+                                                        draw_text.color: #0B1220
+                                                        draw_text.text_style.font_size: 14
+                                                    }
                                                 }
                                             }
                                             live_agree_button := BarChip{ visible: false text: "" }
