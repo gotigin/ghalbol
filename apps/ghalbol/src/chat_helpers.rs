@@ -255,12 +255,9 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
     };
     let caption = match line.transfer {
         // Only the bubble with Download has another line for this.
-        Some(standing)
-            if line.outgoing
-                || !line.photo.is_empty()
-                || matches!(standing, FileStanding::Moving(_) | FileStanding::Gone) =>
-        {
-            format!("{} · {caption}", transfer_words(standing, line.size_bytes, line.outgoing, peer_title))
+        Some(standing) if line.outgoing || !line.photo.is_empty() || matches!(standing, FileStanding::Moving(_)) => {
+            let between = if matches!(standing, FileStanding::Moving(_)) { " · " } else { "\n" };
+            format!("{}{between}{caption}", transfer_words(standing, line.size_bytes, line.outgoing, peer_title))
         }
         _ => caption,
     };
@@ -308,7 +305,14 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
     } else {
         (line.text.clone(), String::new())
     };
-    let body = if file_is_missing(line) { format!("{body}\n{}", tr("msg_file_not_on_device")) } else { body };
+    let body = if file_is_missing(line) {
+        format!("{body}\n{}", tr("msg_file_not_on_device"))
+    } else if line.transfer == Some(FileStanding::Gone) && !line.outgoing && line.photo.is_empty() {
+        // The line with the time is a single one here.
+        format!("{body}\n{detail}")
+    } else {
+        body
+    };
     if !line.outgoing || line.kind == "deleted" {
         return Bubble {
             body,
@@ -634,7 +638,7 @@ pub(crate) mod bubble_tests {
         offered.transfer = Some(ghalbol_core::host::FileStanding::Gone);
         let bubble = bubble_of(&offered, "");
         let gone = crate::i18n::tr("msg_attachment_offer_expired");
-        assert!(!can_fetch(&offered) && bubble.caption.starts_with(&gone) && !bubble.body.contains('\n'));
+        assert!(!can_fetch(&offered) && bubble.body == format!("beach.jpg\n{gone}") && !bubble.caption.contains(&gone));
     }
 
     #[test]
