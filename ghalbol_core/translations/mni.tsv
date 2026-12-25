@@ -23,6 +23,7 @@ accept	ꯂꯧꯎ
 mute	ꯈꯣꯟꯖꯦꯜ ꯊꯤꯡꯎ
 end_call	ꯀꯣꯜ ꯂꯣꯏꯁꯤꯟꯎ
 block	ꯕ꯭ꯂꯣꯛ ꯇꯧ
+unblock	ꯕ꯭ꯂꯣꯛ ꯂꯧꯊꯣꯛꯎ
 voice_note	ꯚꯣꯏꯁ ꯅꯣꯠ
 choose_file_short	ꯐꯥꯏꯜ ꯈꯅꯎ
 send	ꯊꯥꯎ
@@ -34,6 +35,9 @@ settings	ꯁꯦꯝꯐꯝ
 
 # ——— Sheets ———
 remove	ꯂꯧꯊꯣꯛꯎ
+rename	ꯃꯃꯤꯡ ꯍꯣꯡꯗꯣꯛꯎ
+remove_contact	ꯀꯟꯇꯦꯛ ꯂꯧꯊꯣꯛꯎ
+remove_contact_body	{name} ꯅꯍꯥꯛꯀꯤ ꯀꯟꯇꯦꯛꯇ ꯂꯩꯔꯔꯣꯏ꯫ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯂꯩꯒꯅꯤ꯫
 share	ꯏꯅꯚꯥꯏꯠ ꯁꯦꯌꯔ ꯇꯧ
 paste	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯄꯦꯁ꯭ꯠ ꯇꯧ
 paste_body	ghalbol:// ꯅꯠꯇ꯭ꯔꯒ https://ghalbol.com/connect/ ꯂꯤꯡꯛ ꯑꯃ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
@@ -62,7 +66,6 @@ back	ꯍꯟꯖꯤꯜꯂꯨ
 join_go	ꯁꯔꯨꯛ ꯌꯥꯎ
 add_go	ꯀꯟꯇꯦꯛ ꯍꯥꯞꯆꯤꯟꯎ
 add_short	ꯍꯥꯞꯆꯤꯟꯎ
-toggle	ꯕ꯭ꯂꯣꯛ / ꯍꯥꯡꯗꯣꯛ
 refresh	ꯑꯅꯧ ꯇꯧꯕꯤꯌꯨ
 show_key	ꯀꯤ ꯎꯠꯎ
 save	ꯕꯦꯛꯑꯞ ꯊꯝꯃꯨ
@@ -136,8 +139,6 @@ unmute	ꯈꯣꯟꯖꯦꯜ ꯍꯥꯡꯗꯣꯛꯎ
 send_a_file	ꯐꯥꯏꯜ ꯊꯥꯎ
 joining	ꯁꯔꯨꯛ ꯌꯥꯔꯤ…
 nav_blocked	ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕ ꯀꯟꯇꯦꯛꯁꯤꯡ — ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯅꯍꯥꯛꯅ ꯕ꯭ꯂꯣꯛ ꯇꯧꯈꯤꯕ ꯃꯤꯁꯤꯡ
-contacts_help_no_chat	ꯀꯟꯇꯦꯛ ꯑꯗꯨꯒꯤ ꯃꯃꯤꯡ ꯍꯣꯡꯅꯕ ꯅꯠꯇ꯭ꯔꯒ ꯂꯧꯊꯣꯛꯅꯕ ꯃꯃꯥꯡꯗ ꯃꯍꯥꯛꯀꯤ ꯆꯦꯠ ꯍꯥꯡꯗꯣꯛꯎ꯫ ꯎꯠꯄ ꯃꯃꯤꯡꯗ ꯑꯅꯧꯕ ꯃꯃꯤꯡ ꯏꯔꯒ ꯊꯝꯃꯨ ꯅꯝꯂꯕꯗꯤ ꯃꯃꯤꯡ ꯍꯣꯡꯒꯅꯤ; ꯃꯃꯤꯡ ꯑꯍꯥꯡꯕ ꯊꯃꯗꯨꯅ ꯊꯝꯃꯨ ꯅꯝꯂꯕꯗꯤ ꯂꯧꯊꯣꯛꯒꯅꯤ꯫
-contacts_help_open_chat	ꯍꯥꯡꯗꯣꯛꯂꯕ ꯆꯦꯠ: {key}\nꯎꯠꯄ ꯃꯃꯤꯡꯗ ꯑꯅꯧꯕ ꯃꯃꯤꯡ ꯏꯌꯨ → ꯃꯃꯤꯡ ꯍꯣꯡꯅꯕ ꯊꯝꯃꯨ꯫\nꯃꯃꯤꯡ ꯂꯧꯊꯣꯛꯇꯨꯅ ꯊꯝꯃꯨ ꯅꯝꯂꯕꯗꯤ ꯂꯧꯊꯣꯛꯒꯅꯤ꯫
 
 # ——— Invite ———
 show_qr_invitation	QR ꯏꯅꯚꯥꯏꯠ ꯎꯠꯎ
@@ -260,12 +261,9 @@ msg_could_not_start_join	ꯁꯔꯨꯛ ꯌꯥꯕ ꯍꯧꯕ ꯉꯃꯈꯤꯗꯦ꯫
 msg_joined	{key} ꯒ ꯁꯔꯨꯛ ꯌꯥꯔꯦ
 msg_contact_added	ꯀꯟꯇꯦꯛ ꯍꯥꯞꯆꯤꯟꯂꯦ
 msg_added	ꯍꯥꯞꯆꯤꯟꯂꯦ
-msg_removed	ꯂꯧꯊꯣꯛꯂꯦ
-msg_renamed	ꯃꯃꯤꯡ ꯍꯣꯡꯂꯦ
 msg_blocked	ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯦ
-msg_unblocked	ꯕ꯭ꯂꯣꯛ ꯂꯧꯊꯣꯛꯂꯦ
-msg_open_chat_first	ꯑꯍꯥꯅꯕꯗ ꯆꯦꯠ ꯑꯃ ꯍꯥꯡꯗꯣꯛꯎ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯀꯟꯇꯦꯛ ꯑꯗꯨꯒꯤ ꯃꯃꯤꯡ ꯍꯣꯡꯎ ꯅꯠꯇ꯭ꯔꯒ ꯂꯧꯊꯣꯛꯎ꯫
 msg_invitation_link_empty	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯑꯍꯥꯡꯕ ꯑꯣꯏꯔꯤ꯫
+msg_own_invitation	ꯃꯁꯤ ꯅꯍꯥꯛꯀꯤ ꯏꯁꯥꯒꯤ ꯏꯅꯚꯥꯏꯠꯅꯤ꯫ ꯅꯍꯥꯛꯅ ꯋꯥꯔꯤ ꯁꯥꯅꯅꯤꯡꯕ ꯃꯤꯗꯨꯗ ꯊꯥꯎ꯫
 msg_invitation_copied	ꯏꯅꯚꯥꯏꯠ ꯀꯣꯄꯤ ꯇꯧꯔꯦ
 msg_invitation_copied_join	ꯏꯅꯚꯥꯏꯠ ꯀꯣꯄꯤ ꯇꯧꯔꯦ꯫ ꯑꯇꯣꯞꯄ ꯗꯤꯚꯥꯏꯁꯇ ꯁꯔꯨꯛ ꯌꯥꯎꯒꯤ ꯃꯈꯥꯗ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
 msg_public_key_copied	ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯀꯣꯄꯤ ꯇꯧꯔꯦ

@@ -23,6 +23,7 @@ accept	Aceitar
 mute	Silenciar
 end_call	Terminar
 block	Bloquear contacto
+unblock	Desbloquear
 voice_note	Nota de voz
 choose_file_short	Escolher ficheiro
 send	Enviar
@@ -34,6 +35,9 @@ settings	Definições
 
 # ——— Sheets ———
 remove	Remover
+rename	Mudar o nome
+remove_contact	Remover contacto
+remove_contact_body	{name} deixa de estar nos seus contactos. As mensagens ficam neste dispositivo.
 share	Partilhar convite
 paste	Colar ligação de convite
 paste_body	Cole uma ligação ghalbol:// ou https://ghalbol.com/connect/.
@@ -62,7 +66,6 @@ back	Voltar
 join_go	Aderir
 add_go	Adicionar contacto
 add_short	Adicionar
-toggle	Bloquear/desbloquear
 refresh	Atualizar
 show_key	Mostrar chave
 save	Guardar cópia
@@ -136,8 +139,6 @@ unmute	Ativar som
 send_a_file	Enviar um ficheiro
 joining	A aderir…
 nav_blocked	Contactos bloqueados — pessoas que bloqueou neste dispositivo
-contacts_help_no_chat	Abra primeiro uma conversa para mudar o nome ou remover esse contacto. Escreva um novo nome em Nome visível e toque em Guardar para mudar o nome; deixe o nome vazio e toque em Guardar para remover.
-contacts_help_open_chat	Conversa aberta: {key}\nEscreva um novo nome em Nome visível → Guardar para mudar o nome.\nApague o nome e toque em Guardar para remover.
 
 # ——— Invite ———
 show_qr_invitation	Mostrar convite QR
@@ -260,12 +261,9 @@ msg_could_not_start_join	Não foi possível iniciar a adesão.
 msg_joined	Aderiu a {key}
 msg_contact_added	Contacto adicionado
 msg_added	Adicionado
-msg_removed	Removido
-msg_renamed	Nome alterado
 msg_blocked	Bloqueado
-msg_unblocked	Desbloqueado
-msg_open_chat_first	Abra primeiro uma conversa e depois mude o nome ou remova esse contacto.
 msg_invitation_link_empty	A ligação de convite está vazia.
+msg_own_invitation	Este é o seu próprio convite. Envie-o à pessoa com quem quer falar.
 msg_invitation_copied	Convite copiado
 msg_invitation_copied_join	Convite copiado. Cole-o no outro dispositivo, em Aderir.
 msg_public_key_copied	Chave pública copiada

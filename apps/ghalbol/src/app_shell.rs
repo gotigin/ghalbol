@@ -747,6 +747,7 @@ impl App {
             ^ ((show_chat as u64) << 48)
             ^ ((self.narrow_show_room as u64) << 49)
             ^ ((self.ui_locked as u64) << 50)
+            ^ ((self.cramped as u64) << 51)
             ^ ((form_w as u64) << 8)
             ^ ((rail as u64) << 20)
             ^ ((roster_w as u64) << 28);
@@ -791,7 +792,7 @@ impl App {
 
         self.ui.widget(cx, ids!(nav_rail)).set_visible(cx, show_rail);
         self.ui.widget(cx, ids!(rail_divider)).set_visible(cx, show_rail);
-        self.ui.widget(cx, ids!(bottom_nav)).set_visible(cx, show_bottom);
+        self.ui.widget(cx, ids!(bottom_nav)).set_visible(cx, show_bottom && !self.cramped);
         self.ui.widget(cx, ids!(roster_col)).set_visible(cx, show_roster);
         self.ui.widget(cx, ids!(chat_col)).set_visible(cx, show_chat);
         self.ui
@@ -858,6 +859,7 @@ impl App {
                 },
             );
         }
+        self.ui.widget(cx, ids!(sheet_view)).redraw(cx);
         if on_hub {
             self.ui.widget(cx, ids!(hub_view)).redraw(cx);
         } else {
@@ -983,6 +985,10 @@ impl App {
             return;
         }
         self.password_page.clear();
+        self.empty_sheet_fields(cx);
+    }
+
+    fn empty_sheet_fields(&mut self, cx: &mut Cx) {
         self.paste.clear();
         self.add_pk.clear();
         self.add_alias.clear();
@@ -1109,6 +1115,7 @@ impl App {
     /// contact may see this device's address in a call, so nobody is added before **Join**.
     pub(crate) fn ask_to_join(&mut self, cx: &mut Cx, invite: &str) {
         let body = match host::invite_preview(invite) {
+            Ok((wire, _)) if host::is_own_key(&wire) => i18n::shown_error(host::OWN_INVITATION),
             Ok((wire, Some(name))) => format!("{name}\n{}", short_key(&wire)),
             Ok((wire, None)) => short_key(&wire),
             Err(e) => i18n::shown_error(&e),
@@ -1133,9 +1140,6 @@ impl App {
 
     fn show_join_sheet(&mut self, cx: &mut Cx, title: &str, body: String, invite: Option<&str>) {
         let lang = self.lang.clone();
-        if let Some(text) = invite {
-            self.paste = text.to_string();
-        }
         self.show_sheet(
             cx,
             "join",
@@ -1144,6 +1148,7 @@ impl App {
             &i18n::phrase(&lang, "join_go"),
         );
         if let Some(text) = invite {
+            self.paste = text.to_string();
             self.ui
                 .text_input(cx, ids!(paste_input))
                 .set_text(cx, text);
@@ -1275,6 +1280,7 @@ impl App {
             mod.state.selected_title = ""
             mod.state.sheet_title = ""
             mod.state.sheet_body = ""
+            mod.state.people = []
             ui.chat_title_label.set_text("")
             ui.roster_list.render()
             ui.chat_log.render()
@@ -1374,6 +1380,11 @@ impl App {
         if self.page == "scan" && page != "scan" {
             self.end_qr_scan_ui();
         }
+        // The pages share their fields: "Paste invitation link" must not open with the own link that
+        // "Show QR invitation" left there.
+        if self.page != page {
+            self.empty_sheet_fields(cx);
+        }
         self.page = page.to_string();
         if page == "scan" {
             host::set_qr_scan_ui_active(true);
@@ -1387,8 +1398,8 @@ impl App {
             page,
             "join" | "key" | "password" | "invite" | "import_backup" | "delivery" | "biometric"
         );
-        let show_pk = matches!(page, "blocked" | "password");
-        let show_alias = matches!(page, "about" | "password" | "contacts");
+        let show_pk = page == "password";
+        let show_alias = matches!(page, "about" | "password" | "rename");
         let [paste_secret, pk_secret, _] = secret_fields(page);
         let title_sync = title.clone();
         let body_sync = body.clone();
@@ -1396,6 +1407,7 @@ impl App {
             mod.state.sheet_title = #(title)
             mod.state.sheet_body = #(body)
             mod.state.languages = []
+            mod.state.people = []
             ui.sheet_action.set_text(#(action))
             ui.status_row.set_visible(false)
             ui.invite_frame.set_visible(#(show_invite))
@@ -1408,7 +1420,7 @@ impl App {
             ui.sheet_copy.render()
         });
         self.sync_sheet_copy_text(cx, &title_sync, &body_sync);
-        self.ui.widget(cx, ids!(sheet_action)).set_visible(cx, true);
+        self.show_sheet_button(cx, self.keyboard_free);
         self.ui.widget(cx, ids!(status_row)).set_visible(cx, false);
         self.ui.widget(cx, ids!(invite_frame)).set_visible(cx, show_invite);
         self.ui.widget(cx, ids!(scan_frame)).set_visible(cx, show_scan);
@@ -1432,10 +1444,10 @@ impl App {
         if pk_secret {
             self.ui
                 .text_input(cx, ids!(pk_input))
-                .set_empty_text(cx, i18n::tr("confirm_new_password"));
+                .set_empty_text(cx, i18n::tr("new_password"));
             self.ui
                 .text_input(cx, ids!(alias_input))
-                .set_empty_text(cx, i18n::tr("new_password"));
+                .set_empty_text(cx, i18n::tr("confirm_new_password"));
         } else {
             if show_pk {
                 self.ui
@@ -1503,12 +1515,11 @@ impl App {
             return;
         };
         let lang = self.lang.clone();
-        let roster = host::list_roster(&self.namespace).unwrap_or_default();
         match page {
             "invite" => {
                 let alias = host::local_display_name(&self.namespace);
                 let links = host::invite_links(
-                    &session.public_key_hex,
+                    &session.identity_wire,
                     if alias.is_empty() {
                         None
                     } else {
@@ -1556,51 +1567,7 @@ impl App {
                 let started = self.start_qr_scan();
                 self.show_scan(cx, started);
             }
-            "contacts" => {
-                let body = roster
-                    .iter()
-                    .filter(|r| !r.is_blocked)
-                    .map(|r| r.title.clone())
-                    .collect::<Vec<_>>()
-                    .join("\n");
-                let body = if body.is_empty() {
-                    i18n::phrase(&lang, "none")
-                } else {
-                    body
-                };
-                self.sheet_peer = self.open_peer.clone();
-                let target = roster_title_for_key(&self.roster_rows, &self.sheet_peer)
-                    .unwrap_or_else(|| short_key(&self.sheet_peer));
-                let body = if self.sheet_peer.is_empty() {
-                    format!("{body}\n\n{}", i18n::tr("contacts_help_no_chat"))
-                } else {
-                    format!(
-                        "{body}\n\n{}",
-                        i18n::trf("contacts_help_open_chat", &[("key", &target)])
-                    )
-                };
-                self.show_sheet(
-                    cx,
-                    page,
-                    &i18n::phrase(&lang, "contacts"),
-                    body,
-                    &i18n::tr("save_short"),
-                );
-            }
-            "blocked" => {
-                let body = roster
-                    .iter()
-                    .filter(|r| r.is_blocked)
-                    .map(|r| r.title.clone())
-                    .collect::<Vec<_>>()
-                    .join("\n");
-                let body = if body.is_empty() {
-                    i18n::phrase(&lang, "blocked_empty")
-                } else {
-                    body
-                };
-                self.show_sheet(cx, page, &i18n::phrase(&lang, "blocked"), body, &i18n::phrase(&lang, "toggle"));
-            }
+            "contacts" | "blocked" => self.show_people(cx, page),
             "delivery" => {
                 let body = if crate::bg_jobs::delivery_busy() {
                     i18n::tr("loading_delivery_mailbox")
@@ -1621,6 +1588,7 @@ impl App {
                 self.show_sheet(cx, page, &i18n::phrase(&lang, "log"), host::app_log_text(), &i18n::phrase(&lang, "refresh"));
             }
             "report" | "problem" => self.show_mail_sheet(cx, page),
+            "rename" | "remove_contact" => self.show_contact_sheet(cx, page),
             "key" => self.show_sheet(
                 cx,
                 page,

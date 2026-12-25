@@ -23,6 +23,7 @@ accept	Chấp nhận
 mute	Tắt tiếng
 end_call	Kết thúc
 block	Chặn
+unblock	Bỏ chặn
 voice_note	Tin nhắn thoại
 choose_file_short	Chọn tệp
 send	Gửi
@@ -34,6 +35,9 @@ settings	Cài đặt
 
 # ——— Sheets ———
 remove	Xóa
+rename	Đổi tên
+remove_contact	Xóa liên hệ
+remove_contact_body	{name} sẽ không còn trong danh bạ của bạn. Tin nhắn vẫn ở trên thiết bị này.
 share	Chia sẻ lời mời
 paste	Dán liên kết mời
 paste_body	Dán liên kết ghalbol:// hoặc https://ghalbol.com/connect/.
@@ -62,7 +66,6 @@ back	Quay lại
 join_go	Tham gia
 add_go	Thêm liên hệ
 add_short	Thêm
-toggle	Bật/tắt chặn
 refresh	Làm mới
 show_key	Hiện khóa
 save	Lưu bản sao lưu
@@ -136,8 +139,6 @@ unmute	Bật tiếng
 send_a_file	Gửi tệp
 joining	Đang tham gia…
 nav_blocked	Liên hệ đã chặn — những người bạn đã chặn trên thiết bị này
-contacts_help_no_chat	Hãy mở một cuộc trò chuyện trước để đổi tên hoặc xóa liên hệ đó. Nhập tên mới vào Tên hiển thị rồi Lưu để đổi tên; để trống tên rồi Lưu để xóa.
-contacts_help_open_chat	Đang mở: {key}\nNhập tên mới vào Tên hiển thị → Lưu để đổi tên.\nXóa tên rồi Lưu để xóa liên hệ.
 
 # ——— Invite ———
 show_qr_invitation	Hiện mã QR mời
@@ -260,12 +261,9 @@ msg_could_not_start_join	Không thể bắt đầu tham gia.
 msg_joined	Đã tham gia {key}
 msg_contact_added	Đã thêm liên hệ
 msg_added	Đã thêm
-msg_removed	Đã xóa
-msg_renamed	Đã đổi tên
 msg_blocked	Đã chặn
-msg_unblocked	Đã bỏ chặn
-msg_open_chat_first	Hãy mở một cuộc trò chuyện trước, rồi đổi tên hoặc xóa liên hệ đó.
 msg_invitation_link_empty	Liên kết mời đang trống.
+msg_own_invitation	Đây là lời mời của chính bạn. Hãy gửi cho người bạn muốn trò chuyện.
 msg_invitation_copied	Đã sao chép lời mời
 msg_invitation_copied_join	Đã sao chép lời mời. Hãy dán vào mục Tham gia trên thiết bị kia.
 msg_public_key_copied	Đã sao chép khóa công khai

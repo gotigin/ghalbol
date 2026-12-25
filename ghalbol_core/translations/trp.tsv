@@ -21,6 +21,7 @@ accept	কল ধরদি
 mute	মিউট
 end_call	কল বন্ধ খালাইদি
 block	ব্লক
+unblock	আনব্লক খালাইদি
 voice_note	ভয়েস নোট
 choose_file_short	ফাইল চংদি
 send	থাংদি
@@ -30,6 +31,9 @@ chats	চ্যাট
 invite	নিমন্ত্রণ
 settings	সেটিং
 remove	বাদ খালাইদি
+rename	মুং সলাইদি
+remove_contact	কনট্যাক্ট বাদ খালাইদি
+remove_contact_body	{name} নিনি কনট্যাক্টঅ তংগ্লাক। মেসেজরগ অ ডিভাইসঅ তংনাই।
 share	নিমন্ত্রণ শেয়ার খালাইদি
 paste	নিমন্ত্রণ লিংক পেস্ট খালাইদি
 paste_body	ghalbol:// এবা https://ghalbol.com/connect/ লিংক কাইসা পেস্ট খালাইদি।
@@ -58,7 +62,6 @@ back	ফাই
 join_go	জরা খালাইদি
 add_go	কনট্যাক্ট যোগ খালাইদি
 add_short	যোগ খালাইদি
-toggle	ব্লক অন/অফ
 refresh	কৗতাল খালাইদি
 show_key	কী ফুনুকদি
 save	ব্যাকআপ মুথাংদি
@@ -128,8 +131,6 @@ unmute	আনমিউট
 send_a_file	ফাইল থাংদি
 joining	জরা খালাইগৗ তং…
 nav_blocked	ব্লক খালাইজাক কনট্যাক্ট — ও ডিভাইসও নুং ব্লক খালাইজাক বরকরগ
-contacts_help_no_chat	কনট্যাক্ট কাইসানি মুং সলাইনা এবা বাদ খালাইনা বাগই সাকাংও বোনি চ্যাট খুলকদি। মুং সলাইনা বাগই «ফুনুকনানি মুং»ও কৗতাল মুং সৗইদি তেই মুথাংদি; বাদ খালাইনা বাগই মুং খালি রাকদি তেই মুথাংদি।
-contacts_help_open_chat	খুলকজাক চ্যাট: {key}\n«ফুনুকনানি মুং»ও কৗতাল মুং সৗইদি → মুথাংদি, মুং সলাইনাই।\nমুং সুকাকদি তেই মুথাংদি, বাদ খালাইনাই।
 show_qr_invitation	QR নিমন্ত্রণ ফুনুকদি
 copy_invitation_link	নিমন্ত্রণ লিংক কপি খালাইদি
 copy_public_key	পাবলিক কী কপি খালাইদি
@@ -242,12 +243,9 @@ msg_could_not_start_join	জরা খালাইমা আরম্ভ খা�
 msg_joined	{key} বাই জরা খালাইখা
 msg_contact_added	কনট্যাক্ট যোগ খালাইখা
 msg_added	যোগ খালাইখা
-msg_removed	বাদ খালাইখা
-msg_renamed	মুং সলাইখা
 msg_blocked	ব্লক খালাইখা
-msg_unblocked	আনব্লক খালাইখা
-msg_open_chat_first	সাকাংও চ্যাট খুলকদি, আবনি উল বো কনট্যাক্টনি মুং সলাইদি এবা বাদ খালাইদি।
 msg_invitation_link_empty	নিমন্ত্রণ লিংক খালি।
+msg_own_invitation	অ নিনি সাকনি নিমন্ত্রণ। নুং জাগো কক সানানি নাইঅ বনো রহরদি।
 msg_invitation_copied	নিমন্ত্রণ কপি খালাইখা
 msg_invitation_copied_join	নিমন্ত্রণ কপি খালাইখা। কৗবাং ডিভাইসও «জরা খালাইদি»-ও পেস্ট খালাইদি।
 msg_public_key_copied	পাবলিক কী কপি খালাইখা

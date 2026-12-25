@@ -23,6 +23,7 @@ accept	Přijmout
 mute	Ztlumit
 end_call	Ukončit hovor
 block	Blokovat
+unblock	Odblokovat
 voice_note	Hlasová zpráva
 choose_file_short	Vybrat soubor
 send	Odeslat
@@ -34,6 +35,9 @@ settings	Nastavení
 
 # ——— Sheets ———
 remove	Odebrat
+rename	Přejmenovat
+remove_contact	Odebrat kontakt
+remove_contact_body	{name} už nebude ve vašich kontaktech. Zprávy zůstanou v tomto zařízení.
 share	Sdílet pozvánku
 paste	Vložit odkaz na pozvánku
 paste_body	Vložte odkaz ghalbol:// nebo https://ghalbol.com/connect/.
@@ -62,7 +66,6 @@ back	Zpět
 join_go	Připojit se
 add_go	Přidat kontakt
 add_short	Přidat
-toggle	Přepnout blokování
 refresh	Obnovit
 show_key	Zobrazit klíč
 save	Uložit zálohu
@@ -136,8 +139,6 @@ unmute	Zrušit ztlumení
 send_a_file	Odeslat soubor
 joining	Připojování…
 nav_blocked	Blokované kontakty — lidé, které jste na tomto zařízení zablokovali
-contacts_help_no_chat	Chcete-li kontakt přejmenovat nebo odebrat, nejdřív otevřete jeho chat. Napište nové jméno do pole Zobrazované jméno a dejte Uložit; pro odebrání nechte jméno prázdné a dejte Uložit.
-contacts_help_open_chat	Otevřený chat: {key}\nNapište nové jméno do pole Zobrazované jméno → Uložit pro přejmenování.\nVymažte jméno a dejte Uložit pro odebrání.
 
 # ——— Invite ———
 show_qr_invitation	Zobrazit QR pozvánku
@@ -260,12 +261,9 @@ msg_could_not_start_join	Připojení se nepodařilo zahájit.
 msg_joined	Připojeno: {key}
 msg_contact_added	Kontakt přidán
 msg_added	Přidáno
-msg_removed	Odebráno
-msg_renamed	Přejmenováno
 msg_blocked	Zablokováno
-msg_unblocked	Odblokováno
-msg_open_chat_first	Nejdřív otevřete chat, pak kontakt přejmenujte nebo odeberte.
 msg_invitation_link_empty	Odkaz na pozvánku je prázdný.
+msg_own_invitation	Toto je vaše vlastní pozvánka. Pošlete ji člověku, se kterým chcete mluvit.
 msg_invitation_copied	Pozvánka zkopírována
 msg_invitation_copied_join	Pozvánka zkopírována. Vložte ji na druhém zařízení v části Připojit se.
 msg_public_key_copied	Veřejný klíč zkopírován

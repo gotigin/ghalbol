@@ -21,6 +21,7 @@ accept	Annehmen
 mute	Stumm
 end_call	Auflegen
 block	Blockieren
+unblock	Blockierung aufheben
 voice_note	Sprachnachricht
 choose_file_short	Datei wählen
 send	Senden
@@ -30,6 +31,9 @@ chats	Chats
 invite	Einladen
 settings	Einstellungen
 remove	Entfernen
+rename	Umbenennen
+remove_contact	Kontakt entfernen
+remove_contact_body	{name} ist dann nicht mehr in Ihren Kontakten. Die Nachrichten bleiben auf diesem Gerät.
 share	Einladung teilen
 paste	Einladungslink einfügen
 paste_body	Fügen Sie einen ghalbol://- oder https://ghalbol.com/connect/-Link ein.
@@ -58,7 +62,6 @@ back	Zurück
 join_go	Beitreten
 add_go	Kontakt hinzufügen
 add_short	Hinzufügen
-toggle	Blockierung umschalten
 refresh	Aktualisieren
 show_key	Schlüssel anzeigen
 save	Sicherung speichern
@@ -128,8 +131,6 @@ unmute	Ton an
 send_a_file	Datei senden
 joining	Beitritt läuft…
 nav_blocked	Blockierte Kontakte — Personen, die Sie auf diesem Gerät blockiert haben
-contacts_help_no_chat	Öffnen Sie zuerst einen Chat, um diesen Kontakt umzubenennen oder zu entfernen. Geben Sie unter Anzeigename einen neuen Namen ein und tippen Sie zum Umbenennen auf Speichern; lassen Sie den Namen leer und tippen Sie auf Speichern, um ihn zu entfernen.
-contacts_help_open_chat	Offener Chat: {key}\nNeuen Namen unter Anzeigename eingeben → Speichern zum Umbenennen.\nNamen löschen und Speichern zum Entfernen.
 show_qr_invitation	QR-Einladung anzeigen
 copy_invitation_link	Einladungslink kopieren
 copy_public_key	Öffentlichen Schlüssel kopieren
@@ -242,12 +243,9 @@ msg_could_not_start_join	Beitritt konnte nicht gestartet werden.
 msg_joined	Beigetreten: {key}
 msg_contact_added	Kontakt hinzugefügt
 msg_added	Hinzugefügt
-msg_removed	Entfernt
-msg_renamed	Umbenannt
 msg_blocked	Blockiert
-msg_unblocked	Blockierung aufgehoben
-msg_open_chat_first	Öffnen Sie zuerst einen Chat, um diesen Kontakt umzubenennen oder zu entfernen.
 msg_invitation_link_empty	Der Einladungslink ist leer.
+msg_own_invitation	Das ist Ihre eigene Einladung. Senden Sie sie der Person, mit der Sie sprechen möchten.
 msg_invitation_copied	Einladung kopiert
 msg_invitation_copied_join	Einladung kopiert. Fügen Sie sie auf dem anderen Gerät unter Beitreten ein.
 msg_public_key_copied	Öffentlicher Schlüssel kopiert

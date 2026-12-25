@@ -23,6 +23,7 @@ accept	Прифати
 mute	Исклучи звук
 end_call	Заврши повик
 block	Блокирај
+unblock	Одблокирај
 voice_note	Гласовна порака
 choose_file_short	Избери датотека
 send	Испрати
@@ -34,6 +35,9 @@ settings	Поставки
 
 # ——— Sheets ———
 remove	Отстрани
+rename	Преименувај
+remove_contact	Отстрани контакт
+remove_contact_body	{name} веќе нема да биде во вашите контакти. Пораките остануваат на овој уред.
 share	Сподели покана
 paste	Залепи врска за покана
 paste_body	Залепете врска ghalbol:// или https://ghalbol.com/connect/.
@@ -62,7 +66,6 @@ back	Назад
 join_go	Приклучи се
 add_go	Додај контакт
 add_short	Додај
-toggle	Блокирај / одблокирај
 refresh	Освежи
 show_key	Прикажи клуч
 save	Зачувај копија
@@ -136,8 +139,6 @@ unmute	Вклучи звук
 send_a_file	Испрати датотека
 joining	Се приклучува…
 nav_blocked	Блокирани контакти — луѓе што сте ги блокирале на овој уред
-contacts_help_no_chat	Прво отворете разговор за да го преименувате или отстраните тој контакт. Внесете ново име во Име за прикажување, па Зачувај за преименување; оставете го името празно и Зачувај за отстранување.
-contacts_help_open_chat	Отворен разговор: {key}\nВнесете ново име во Име за прикажување → Зачувај за преименување.\nИзбришете го името и Зачувај за отстранување.
 
 # ——— Invite ———
 show_qr_invitation	Прикажи QR покана
@@ -260,12 +261,9 @@ msg_could_not_start_join	Приклучувањето не можеше да з�
 msg_joined	Приклучено: {key}
 msg_contact_added	Контактот е додаден
 msg_added	Додадено
-msg_removed	Отстрането
-msg_renamed	Преименувано
 msg_blocked	Блокирано
-msg_unblocked	Одблокирано
-msg_open_chat_first	Прво отворете разговор, па преименувајте го или отстранете го тој контакт.
 msg_invitation_link_empty	Врската за покана е празна.
+msg_own_invitation	Ова е вашата сопствена покана. Испратете ја на лицето со кое сакате да зборувате.
 msg_invitation_copied	Поканата е копирана
 msg_invitation_copied_join	Поканата е копирана. Залепете ја на другиот уред под Приклучи се.
 msg_public_key_copied	Јавниот клуч е копиран

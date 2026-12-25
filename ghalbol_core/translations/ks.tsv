@@ -21,6 +21,7 @@ accept	قبول کٔرِو
 mute	میوٹ
 end_call	کال ختم کٔرِو
 block	بلاک کٔرِو
+unblock	انبلاک کٔرِو
 voice_note	وائس نوٹ
 choose_file_short	فائل ژٲرِو
 send	سوزِو
@@ -30,6 +31,9 @@ chats	چیٹ
 invite	دعوت
 settings	سیٹنگ
 remove	ہٹٲوِو
+rename	ناو بدلٲوِو
+remove_contact	رابطہٕ ہٹٲوِو
+remove_contact_body	{name} روزِ نہٕ وۄنۍ تُہنٛدیٚن رابطن منٛز۔ پیغام روزن یتھ ڈیوائسس پؠٹھ۔
 share	دعوت شیئر کٔرِو
 paste	دعوت لِنک پیسٹ کٔرِو
 paste_body	اکھ ghalbol:// یا https://ghalbol.com/connect/ لِنک پیسٹ کٔرِو۔
@@ -58,7 +62,6 @@ back	واپس
 join_go	شٲمِل گژھِو
 add_go	رابطہٕ جوڑِو
 add_short	جوڑِو
-toggle	بلاک بدلٲوِو
 refresh	تازہ کٔرِو
 show_key	کی ہٲوِو
 save	بیک اپ محفوظ کٔرِو
@@ -128,8 +131,6 @@ unmute	انمیوٹ
 send_a_file	فائل سوزِو
 joining	شٲمِل گژھان…
 nav_blocked	بلاک کرنہٕ آمٕتۍ رابطہٕ — یِم تُہۍ یتھ ڈیوائسس پیٹھ بلاک کٔرۍ
-contacts_help_no_chat	سُہ رابطہٕ ناو بدلاونہٕ یا ہٹاونہٕ خٲطرٕ کھولِو گۄڈٕ تٔمۍ سُنٛد چیٹ۔ ناو بدلاونہٕ خٲطرٕ «ڈسپلے ناو» منٛز لیٚکھِو نوٚو ناو تہٕ دبٲوِو «محفوظ کٔرِو»؛ ہٹاونہٕ خٲطرٕ تھٲوِو ناو خٲلی تہٕ دبٲوِو «محفوظ کٔرِو»۔
-contacts_help_open_chat	کھولمُت چیٹ: {key}\n«ڈسپلے ناو» منٛز نوٚو ناو لیٚکھِو → ناو بدلاونہٕ خٲطرٕ «محفوظ کٔرِو»۔\nناو صاف کٔرِتھ «محفوظ کٔرِو» دبٲوِو، رابطہٕ ہٹِ۔
 show_qr_invitation	QR دعوت ہٲوِو
 copy_invitation_link	دعوت لِنک کاپی کٔرِو
 copy_public_key	پبلک کی کاپی کٔرِو
@@ -242,12 +243,9 @@ msg_could_not_start_join	شٲمِل گژھُن ہیوٚک نہٕ شروٗع گٔ
 msg_joined	{key} سٟتؠ جُڑیوو
 msg_contact_added	رابطہٕ جوڑنہٕ آو
 msg_added	جوڑنہٕ آو
-msg_removed	ہٹاونہٕ آو
-msg_renamed	ناو بدلاونہٕ آو
 msg_blocked	بلاک کرنہٕ آو
-msg_unblocked	انبلاک کرنہٕ آو
-msg_open_chat_first	گۄڈٕ کھولِو چیٹ، پتہٕ بدلٲوِو سُہ رابطہٕ سُنٛد ناو یا ہٹٲوِو سُہ۔
 msg_invitation_link_empty	دعوت لِنک چھُ خٲلی۔
+msg_own_invitation	یہِ چھِ تُہنٛز پننی دعوت۔ یَس سٟتؠ توٚہہ کتھ کرٕنۍ یژھان چھِو، تَس سوزِو۔
 msg_invitation_copied	دعوت آیہ کاپی کرنہٕ
 msg_invitation_copied_join	دعوت آیہ کاپی کرنہٕ۔ بیٚیِس ڈیوائسس پیٹھ «شٲمِل گژھِو» منٛز کٔرِو پیسٹ۔
 msg_public_key_copied	پبلک کی آیہ کاپی کرنہٕ

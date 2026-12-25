@@ -21,6 +21,7 @@ accept	Accepta
 mute	Silencia
 end_call	Penja
 block	Bloqueja
+unblock	Desbloqueja
 voice_note	Nota de veu
 choose_file_short	Tria un fitxer
 send	Envia
@@ -30,6 +31,9 @@ chats	Xats
 invite	Convida
 settings	Configuració
 remove	Elimina
+rename	Canvia el nom
+remove_contact	Elimina el contacte
+remove_contact_body	{name} ja no serà als teus contactes. Els missatges es queden en aquest dispositiu.
 share	Comparteix la invitació
 paste	Enganxa l'enllaç d'invitació
 paste_body	Enganxa un enllaç ghalbol:// o https://ghalbol.com/connect/.
@@ -58,7 +62,6 @@ back	Enrere
 join_go	Uneix-t'hi
 add_go	Afegeix el contacte
 add_short	Afegeix
-toggle	Bloqueja/desbloqueja
 refresh	Actualitza
 show_key	Mostra la clau
 save	Desa la còpia
@@ -128,8 +131,6 @@ unmute	Activa el so
 send_a_file	Envia un fitxer
 joining	S'està unint…
 nav_blocked	Contactes bloquejats — persones que has bloquejat en aquest dispositiu
-contacts_help_no_chat	Primer obre un xat per canviar el nom d'aquest contacte o eliminar-lo. Escriu un nom nou a Nom visible i toca Desa per canviar-lo; deixa el nom buit i toca Desa per eliminar-lo.
-contacts_help_open_chat	Xat obert: {key}\nEscriu un nom nou a Nom visible → Desa per canviar-lo.\nBuida el nom i toca Desa per eliminar-lo.
 show_qr_invitation	Mostra la invitació QR
 copy_invitation_link	Copia l'enllaç d'invitació
 copy_public_key	Copia la clau pública
@@ -242,12 +243,9 @@ msg_could_not_start_join	No s'ha pogut iniciar la unió.
 msg_joined	T'has unit a {key}
 msg_contact_added	Contacte afegit
 msg_added	Afegit
-msg_removed	Eliminat
-msg_renamed	Nom canviat
 msg_blocked	Bloquejat
-msg_unblocked	Desbloquejat
-msg_open_chat_first	Primer obre un xat i després canvia el nom d'aquest contacte o elimina'l.
 msg_invitation_link_empty	L'enllaç d'invitació és buit.
+msg_own_invitation	Aquesta és la teva pròpia invitació. Envia-la a la persona amb qui vols parlar.
 msg_invitation_copied	S'ha copiat la invitació
 msg_invitation_copied_join	S'ha copiat la invitació. Enganxa-la a l'altre dispositiu a Uneix-t'hi.
 msg_public_key_copied	S'ha copiat la clau pública

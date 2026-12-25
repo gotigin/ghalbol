@@ -21,6 +21,7 @@ accept	Terima
 mute	Bisukan
 end_call	Akhiri
 block	Blokir
+unblock	Buka blokir
 voice_note	Pesan suara
 choose_file_short	Pilih file
 send	Kirim
@@ -30,6 +31,9 @@ chats	Obrolan
 invite	Undang
 settings	Pengaturan
 remove	Hapus
+rename	Ganti nama
+remove_contact	Hapus kontak
+remove_contact_body	{name} tidak akan ada lagi di kontak Anda. Pesan tetap ada di perangkat ini.
 share	Bagikan undangan
 paste	Tempel tautan undangan
 paste_body	Tempel tautan ghalbol:// atau https://ghalbol.com/connect/.
@@ -58,7 +62,6 @@ back	Kembali
 join_go	Gabung
 add_go	Tambah kontak
 add_short	Tambah
-toggle	Ubah blokir
 refresh	Muat ulang
 show_key	Tampilkan kunci
 save	Simpan cadangan
@@ -128,8 +131,6 @@ unmute	Bunyikan
 send_a_file	Kirim file
 joining	Bergabung…
 nav_blocked	Kontak yang diblokir — orang yang Anda blokir di perangkat ini
-contacts_help_no_chat	Buka obrolan dulu untuk mengganti nama atau menghapus kontak itu. Ketik nama baru di Nama tampilan, lalu Simpan untuk mengganti nama; kosongkan nama lalu Simpan untuk menghapus.
-contacts_help_open_chat	Obrolan terbuka: {key}\nKetik nama baru di Nama tampilan → Simpan untuk mengganti nama.\nKosongkan nama lalu Simpan untuk menghapus.
 show_qr_invitation	Tampilkan undangan QR
 copy_invitation_link	Salin tautan undangan
 copy_public_key	Salin kunci publik
@@ -242,12 +243,9 @@ msg_could_not_start_join	Tidak dapat mulai bergabung.
 msg_joined	Bergabung dengan {key}
 msg_contact_added	Kontak ditambahkan
 msg_added	Ditambahkan
-msg_removed	Dihapus
-msg_renamed	Nama diubah
 msg_blocked	Diblokir
-msg_unblocked	Blokir dibuka
-msg_open_chat_first	Buka obrolan dulu, lalu ganti nama atau hapus kontak itu.
 msg_invitation_link_empty	Tautan undangan kosong.
+msg_own_invitation	Ini undangan Anda sendiri. Kirimkan kepada orang yang ingin Anda ajak bicara.
 msg_invitation_copied	Undangan disalin
 msg_invitation_copied_join	Undangan disalin. Tempel di perangkat lain pada menu Gabung.
 msg_public_key_copied	Kunci publik disalin

@@ -21,6 +21,7 @@ accept	Kabul et
 mute	Sesi öçür
 end_call	Jaňy gutar
 block	Petikle
+unblock	Petigi aýyr
 voice_note	Sesli habar
 choose_file_short	Faýl saýla
 send	Iber
@@ -30,6 +31,9 @@ chats	Söhbetler
 invite	Çakyr
 settings	Sazlamalar
 remove	Aýyr
+rename	Adyny üýtget
+remove_contact	Kontakty aýyr
+remove_contact_body	{name} indi kontaktlaryňyzda bolmaz. Habarlar şu enjamda galýar.
 share	Çakylygy paýlaş
 paste	Çakylyk baglanyşygyny goý
 paste_body	ghalbol:// ýa-da https://ghalbol.com/connect/ baglanyşygyny goýuň.
@@ -58,7 +62,6 @@ back	Yzyna
 join_go	Goşul
 add_go	Kontakt goş
 add_short	Goş
-toggle	Petikle / aç
 refresh	Täzele
 show_key	Açary görkez
 save	Nusgany sakla
@@ -128,8 +131,6 @@ unmute	Sesi aç
 send_a_file	Faýl iber
 joining	Goşulýar…
 nav_blocked	Petiklenen kontaktlar — şu enjamda petiklän adamlaryňyz
-contacts_help_no_chat	Kontaktyň adyny üýtgetmek ýa-da ony aýyrmak üçin ilki onuň söhbetini açyň. «Görkezilýän at» meýdanyna täze at ýazyň we «Sakla» basyň; aýyrmak üçin ady boş goýuň we «Sakla» basyň.
-contacts_help_open_chat	Açyk söhbet: {key}\n«Görkezilýän at» meýdanyna täze at ýazyň → adyny üýtgetmek üçin «Sakla».\nAýyrmak üçin ady arassalaň we «Sakla» basyň.
 show_qr_invitation	QR çakylygy görkez
 copy_invitation_link	Çakylyk baglanyşygyny göçür
 copy_public_key	Açyk açary göçür
@@ -242,12 +243,9 @@ msg_could_not_start_join	Goşulmagy başlap bolmady.
 msg_joined	Goşuldy: {key}
 msg_contact_added	Kontakt goşuldy
 msg_added	Goşuldy
-msg_removed	Aýryldy
-msg_renamed	Ady üýtgedildi
 msg_blocked	Petiklendi
-msg_unblocked	Petik aýryldy
-msg_open_chat_first	Ilki söhbeti açyň, soňra şol kontaktyň adyny üýtgediň ýa-da ony aýyryň.
 msg_invitation_link_empty	Çakylyk baglanyşygy boş.
+msg_own_invitation	Bu siziň öz çakylygyňyz. Ony gürleşmek isleýän adamyňyza iberiň.
 msg_invitation_copied	Çakylyk göçürildi
 msg_invitation_copied_join	Çakylyk göçürildi. Ony beýleki enjamda «Goşul» bölüminde goýuň.
 msg_public_key_copied	Açyk açar göçürildi

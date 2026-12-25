@@ -23,6 +23,7 @@ accept	接聽
 mute	靜音
 end_call	結束通話
 block	封鎖
+unblock	解除封鎖
 voice_note	語音訊息
 choose_file_short	選擇檔案
 send	傳送
@@ -34,6 +35,9 @@ settings	設定
 
 # ——— Sheets ———
 remove	移除
+rename	重新命名
+remove_contact	移除聯絡人
+remove_contact_body	{name} 將不再出現在你的聯絡人中。訊息會保留在這部裝置上。
 share	分享邀請
 paste	貼上邀請連結
 paste_body	貼上 ghalbol:// 或 https://ghalbol.com/connect/ 連結。
@@ -62,7 +66,6 @@ back	返回
 join_go	加入
 add_go	新增聯絡人
 add_short	新增
-toggle	切換封鎖
 refresh	重新整理
 show_key	顯示私鑰
 save	儲存備份
@@ -136,8 +139,6 @@ unmute	取消靜音
 send_a_file	傳送檔案
 joining	正在加入…
 nav_blocked	已封鎖的聯絡人 — 你在此裝置上封鎖的人
-contacts_help_no_chat	請先開啟聊天，才能重新命名或移除該聯絡人。在「顯示名稱」中輸入新名稱後輕觸「儲存」即可重新命名；清除名稱後輕觸「儲存」即可移除。
-contacts_help_open_chat	已開啟聊天：{key}\n在「顯示名稱」中輸入新名稱 → 輕觸「儲存」即可重新命名。\n清除名稱後輕觸「儲存」即可移除。
 
 # ——— Invite ———
 show_qr_invitation	顯示 QR 碼邀請
@@ -260,12 +261,9 @@ msg_could_not_start_join	無法開始加入。
 msg_joined	已加入 {key}
 msg_contact_added	已新增聯絡人
 msg_added	已新增
-msg_removed	已移除
-msg_renamed	已重新命名
 msg_blocked	已封鎖
-msg_unblocked	已解除封鎖
-msg_open_chat_first	請先開啟聊天，然後再重新命名或移除該聯絡人。
 msg_invitation_link_empty	邀請連結是空的。
+msg_own_invitation	這是你自己的邀請。請把它傳送給你想聊天的人。
 msg_invitation_copied	已複製邀請
 msg_invitation_copied_join	已複製邀請。請在另一部裝置的「加入」中貼上。
 msg_public_key_copied	已複製公鑰

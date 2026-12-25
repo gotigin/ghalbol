@@ -21,6 +21,7 @@ accept	उठावौ
 mute	म्यूट
 end_call	कॉल काटौ
 block	ब्लॉक करौ
+unblock	अनब्लॉक करौ
 voice_note	वॉइस नोट
 choose_file_short	फाइल चुनौ
 send	भेजौ
@@ -30,6 +31,9 @@ chats	चैट
 invite	न्योता
 settings	सेटिंग
 remove	हटावौ
+rename	नाम बदलौ
+remove_contact	संपर्क हटावौ
+remove_contact_body	{name} अब तोहरे संपर्क मा न रही। संदेस ई डिवाइस पर बने रहिहैं।
 share	न्योता भेजौ
 paste	न्योता लिंक चिपकावौ
 paste_body	ghalbol:// या https://ghalbol.com/connect/ लिंक चिपकावौ।
@@ -58,7 +62,6 @@ back	पाछे
 join_go	जुड़ौ
 add_go	संपर्क जोड़ौ
 add_short	जोड़ौ
-toggle	ब्लॉक बदलौ
 refresh	ताजा करौ
 show_key	चाभी देखावौ
 save	बैकअप सहेजौ
@@ -128,8 +131,6 @@ unmute	म्यूट हटावौ
 send_a_file	फाइल भेजौ
 joining	जुड़त है…
 nav_blocked	ब्लॉक कीन संपर्क — जिनका आप ई डिवाइस पै ब्लॉक कीन्ह्यो
-contacts_help_no_chat	नाम बदलै या संपर्क हटावै खातिर पहिले ओकर चैट खोलौ। नाम बदलै खातिर «देखावै वाला नाम» मा नवा नाम लिखौ अउर सहेजौ; हटावै खातिर नाम खाली छोड़ि कै सहेजौ।
-contacts_help_open_chat	खुली चैट: {key}\n«देखावै वाला नाम» मा नवा नाम लिखौ → नाम बदलै खातिर सहेजौ।\nहटावै खातिर नाम मिटाइ कै सहेजौ।
 show_qr_invitation	QR न्योता देखावौ
 copy_invitation_link	न्योता लिंक कॉपी करौ
 copy_public_key	सार्वजनिक चाभी कॉपी करौ
@@ -242,12 +243,9 @@ msg_could_not_start_join	जुड़ै कै काम सुरू नाह
 msg_joined	{key} से जुड़िगा
 msg_contact_added	संपर्क जुड़िगा
 msg_added	जुड़िगा
-msg_removed	हटाइ दीन गवा
-msg_renamed	नाम बदलि गवा
 msg_blocked	ब्लॉक होइगा
-msg_unblocked	अनब्लॉक होइगा
-msg_open_chat_first	पहिले चैट खोलौ, फिर वहि संपर्क कै नाम बदलौ या हटावौ।
 msg_invitation_link_empty	न्योता लिंक खाली है।
+msg_own_invitation	ई तोहार आपन न्योता है। जेहसे बात करै चाहत हौ, ओका भेजौ।
 msg_invitation_copied	न्योता कॉपी होइगा
 msg_invitation_copied_join	न्योता कॉपी होइगा। दूसर डिवाइस पै «जुड़ौ» मा जाइ कै चिपकावौ।
 msg_public_key_copied	सार्वजनिक चाभी कॉपी होइगै

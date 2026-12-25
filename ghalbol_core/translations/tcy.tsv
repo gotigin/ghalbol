@@ -21,6 +21,7 @@ accept	ಸ್ವೀಕಾರ
 mute	ಮ್ಯೂಟ್
 end_call	ಕಾಲ್ ಮುಗಿಪುಲೆ
 block	ಬ್ಲಾಕ್ ಮಲ್ಪುಲೆ
+unblock	ಅನ್‌ಬ್ಲಾಕ್ ಮಲ್ಪುಲೆ
 voice_note	ವಾಯ್ಸ್ ನೋಟ್
 choose_file_short	ಫೈಲ್ ಆಯ್ಕೆ
 send	ಕಡಪುಡುಲೆ
@@ -30,6 +31,9 @@ chats	ಚಾಟ್‌ಲು
 invite	ಆಹ್ವಾನ
 settings	ಸೆಟ್ಟಿಂಗ್ಸ್
 remove	ದೆಪ್ಪುಲೆ
+rename	ಪುದರ್ ಬದಲ್ ಮಲ್ಪುಲೆ
+remove_contact	ಸಂಪರ್ಕ ದೆಪ್ಪುಲೆ
+remove_contact_body	{name} ನನ ಇರೆನ ಸಂಪರ್ಕೊಡು ಉಪ್ಪುಜಿ. ಸಂದೇಶೊಲು ಈ ಸಾಧನೊಡೇ ಒರಿಪುಂಡು.
 share	ಆಹ್ವಾನ ಶೇರ್ ಮಲ್ಪುಲೆ
 paste	ಆಹ್ವಾನ ಲಿಂಕ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ
 paste_body	ghalbol:// ಅತ್ತ್ಂಡ https://ghalbol.com/connect/ ಲಿಂಕ್‌ನ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
@@ -58,7 +62,6 @@ back	ಪಿರ
 join_go	ಸೇರ್ಲೆ
 add_go	ಸಂಪರ್ಕ ಸೇರ್ಪಾಲೆ
 add_short	ಸೇರ್ಪಾಲೆ
-toggle	ಬ್ಲಾಕ್ / ಅನ್‌ಬ್ಲಾಕ್
 refresh	ರಿಫ್ರೆಶ್
 show_key	ಕೀ ತೋಜಾಲೆ
 save	ಬ್ಯಾಕಪ್ ಸೇವ್
@@ -128,8 +131,6 @@ unmute	ಅನ್‌ಮ್ಯೂಟ್
 send_a_file	ಫೈಲ್ ಕಡಪುಡುಲೆ
 joining	ಸೇರೊಂದುಂಡು…
 nav_blocked	ಬ್ಲಾಕ್ ಆಯಿನ ಸಂಪರ್ಕೊಲು — ಈ ಸಾಧನೊಡು ಈರ್ ಬ್ಲಾಕ್ ಮಲ್ತಿನಕುಲು
-contacts_help_no_chat	ಆ ಸಂಪರ್ಕದ ಪುದರ್ ಬದಲ್ ಮಲ್ಪೆರೆ ಅತ್ತ್ಂಡ ದೆಪ್ಪೆರೆ ಸುರುಕು ಚಾಟ್ ತೆರೆಲೆ. «ತೋಜುನ ಪುದರ್»ಡ್ ಪೊಸ ಪುದರ್ ಟೈಪ್ ಮಲ್ತ್ ಸೇವ್ ಮಲ್ತ್ಂಡ ಪುದರ್ ಬದಲ್ ಆಪುಂಡು; ಪುದರ್ ಖಾಲಿ ಬುಡ್ದು ಸೇವ್ ಮಲ್ತ್ಂಡ ಸಂಪರ್ಕ ದೆಪ್ಪಾವುಂಡು.
-contacts_help_open_chat	ತೆರೆತಿನ ಚಾಟ್: {key}\n«ತೋಜುನ ಪುದರ್»ಡ್ ಪೊಸ ಪುದರ್ ಟೈಪ್ ಮಲ್ಪುಲೆ → ಪುದರ್ ಬದಲ್ ಮಲ್ಪೆರೆ ಸೇವ್.\nಪುದರ್ ತೆರಿಪಾದ್ ಸೇವ್ ಮಲ್ತ್ಂಡ ಸಂಪರ್ಕ ದೆಪ್ಪಾವುಂಡು.
 show_qr_invitation	QR ಆಹ್ವಾನ ತೋಜಾಲೆ
 copy_invitation_link	ಆಹ್ವಾನ ಲಿಂಕ್ ಕಾಪಿ
 copy_public_key	ಸಾರ್ವಜನಿಕ ಕೀ ಕಾಪಿ
@@ -242,12 +243,9 @@ msg_could_not_start_join	ಸೇರುನ ಕೆಲಸ ಸುರು ಮಲ್ಪ�
 msg_joined	{key} ದೊಟ್ಟುಗು ಸೇರಿಯರ್
 msg_contact_added	ಸಂಪರ್ಕ ಸೇರ್ಪಡೆ ಆಂಡ್
 msg_added	ಸೇರ್ಪಡೆ ಆಂಡ್
-msg_removed	ದೆಪ್ಪಾಂಡ್
-msg_renamed	ಪುದರ್ ಬದಲ್ ಆಂಡ್
 msg_blocked	ಬ್ಲಾಕ್ ಆಂಡ್
-msg_unblocked	ಅನ್‌ಬ್ಲಾಕ್ ಆಂಡ್
-msg_open_chat_first	ಸುರುಕು ಚಾಟ್ ತೆರೆಲೆ, ಬೊಕ್ಕ ಆ ಸಂಪರ್ಕದ ಪುದರ್ ಬದಲ್ ಮಲ್ಪುಲೆ ಅತ್ತ್ಂಡ ದೆಪ್ಪುಲೆ.
 msg_invitation_link_empty	ಆಹ್ವಾನ ಲಿಂಕ್ ಖಾಲಿ ಉಂಡು.
+msg_own_invitation	ಉಂದು ಇರೆನನೇ ಆಹ್ವಾನ. ಈರ್ ಏರೆಡ ಪಾತೆರೊಡುಂದು ಉಂಡೋ ಅಕ್ಲೆಗ್ ಕಡಪುಡ್ಲೆ.
 msg_invitation_copied	ಆಹ್ವಾನ ಕಾಪಿ ಆಂಡ್
 msg_invitation_copied_join	ಆಹ್ವಾನ ಕಾಪಿ ಆಂಡ್. ಬೇತೆ ಸಾಧನೊಡು «ಸೇರ್ಲೆ» ತಿರ್ತ್ ಪೇಸ್ಟ್ ಮಲ್ಪುಲೆ.
 msg_public_key_copied	ಸಾರ್ವಜನಿಕ ಕೀ ಕಾಪಿ ಆಂಡ್

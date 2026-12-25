@@ -23,6 +23,7 @@ accept	Onartu
 mute	Isilarazi
 end_call	Amaitu deia
 block	Blokeatu
+unblock	Desblokeatu
 voice_note	Ahots-oharra
 choose_file_short	Aukeratu fitxategia
 send	Bidali
@@ -34,6 +35,9 @@ settings	Ezarpenak
 
 # ——— Sheets ———
 remove	Kendu
+rename	Aldatu izena
+remove_contact	Kendu kontaktua
+remove_contact_body	{name} ez da gehiago zure kontaktuetan egongo. Mezuak gailu honetan geratzen dira.
 share	Partekatu gonbidapena
 paste	Itsatsi gonbidapen-esteka
 paste_body	Itsatsi ghalbol:// edo https://ghalbol.com/connect/ esteka bat.
@@ -62,7 +66,6 @@ back	Atzera
 join_go	Batu
 add_go	Gehitu kontaktua
 add_short	Gehitu
-toggle	Aldatu blokeoa
 refresh	Freskatu
 show_key	Erakutsi gakoa
 save	Gorde babeskopia
@@ -136,8 +139,6 @@ unmute	Aktibatu soinua
 send_a_file	Bidali fitxategi bat
 joining	Batzen…
 nav_blocked	Blokeatutako kontaktuak — gailu honetan blokeatu dituzun pertsonak
-contacts_help_no_chat	Ireki txat bat lehenik kontaktu horren izena aldatzeko edo kentzeko. Idatzi izen berria Bistaratzeko izena eremuan eta sakatu Gorde izena aldatzeko; utzi izena hutsik eta sakatu Gorde kentzeko.
-contacts_help_open_chat	Txat irekia: {key}\nIdatzi izen berria Bistaratzeko izena eremuan → Gorde izena aldatzeko.\nGarbitu izena eta sakatu Gorde kentzeko.
 
 # ——— Invite ———
 show_qr_invitation	Erakutsi QR gonbidapena
@@ -260,12 +261,9 @@ msg_could_not_start_join	Ezin izan da batzea hasi.
 msg_joined	Batuta: {key}
 msg_contact_added	Kontaktua gehitu da
 msg_added	Gehituta
-msg_removed	Kenduta
-msg_renamed	Izena aldatuta
 msg_blocked	Blokeatuta
-msg_unblocked	Desblokeatuta
-msg_open_chat_first	Ireki txat bat lehenik, eta gero aldatu kontaktu horren izena edo kendu.
 msg_invitation_link_empty	Gonbidapen-esteka hutsik dago.
+msg_own_invitation	Hau zure gonbidapena da. Bidali hitz egin nahi duzun pertsonari.
 msg_invitation_copied	Gonbidapena kopiatu da
 msg_invitation_copied_join	Gonbidapena kopiatu da. Itsatsi beste gailuan, Batu atalean.
 msg_public_key_copied	Gako publikoa kopiatu da

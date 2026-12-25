@@ -21,6 +21,7 @@ accept	ਸਵੀਕਾਰ ਕਰੋ
 mute	ਮਿਊਟ
 end_call	ਕਾਲ ਖਤਮ ਕਰੋ
 block	ਬਲਾਕ
+unblock	ਅਨਬਲਾਕ ਕਰੋ
 voice_note	ਵੌਇਸ ਨੋਟ
 choose_file_short	ਫ਼ਾਈਲ ਚੁਣੋ
 send	ਭੇਜੋ
@@ -30,6 +31,9 @@ chats	ਚੈਟਾਂ
 invite	ਸੱਦਾ
 settings	ਸੈਟਿੰਗਾਂ
 remove	ਹਟਾਓ
+rename	ਨਾਮ ਬਦਲੋ
+remove_contact	ਸੰਪਰਕ ਹਟਾਓ
+remove_contact_body	{name} ਹੁਣ ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵਿੱਚ ਨਹੀਂ ਰਹੇਗਾ। ਸੁਨੇਹੇ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਰਹਿਣਗੇ।
 share	ਸੱਦਾ ਸਾਂਝਾ ਕਰੋ
 paste	ਸੱਦਾ ਲਿੰਕ ਪੇਸਟ ਕਰੋ
 paste_body	ghalbol:// ਜਾਂ https://ghalbol.com/connect/ ਲਿੰਕ ਪੇਸਟ ਕਰੋ।
@@ -58,7 +62,6 @@ back	ਪਿੱਛੇ
 join_go	ਜੁੜੋ
 add_go	ਸੰਪਰਕ ਜੋੜੋ
 add_short	ਜੋੜੋ
-toggle	ਬਲਾਕ ਚਾਲੂ/ਬੰਦ
 refresh	ਤਾਜ਼ਾ ਕਰੋ
 show_key	ਕੁੰਜੀ ਦਿਖਾਓ
 save	ਬੈਕਅੱਪ ਸੇਵ ਕਰੋ
@@ -128,8 +131,6 @@ unmute	ਅਨਮਿਊਟ
 send_a_file	ਫ਼ਾਈਲ ਭੇਜੋ
 joining	ਜੁੜ ਰਿਹਾ ਹੈ…
 nav_blocked	ਬਲਾਕ ਕੀਤੇ ਸੰਪਰਕ — ਉਹ ਲੋਕ ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਸੀਂ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਬਲਾਕ ਕੀਤਾ
-contacts_help_no_chat	ਉਸ ਸੰਪਰਕ ਦਾ ਨਾਮ ਬਦਲਣ ਜਾਂ ਹਟਾਉਣ ਲਈ ਪਹਿਲਾਂ ਉਸਦੀ ਚੈਟ ਖੋਲ੍ਹੋ। ਨਾਮ ਬਦਲਣ ਲਈ ਡਿਸਪਲੇ ਨਾਮ ਵਿੱਚ ਨਵਾਂ ਨਾਮ ਲਿਖ ਕੇ ਸੇਵ ਕਰੋ ਦਬਾਓ; ਹਟਾਉਣ ਲਈ ਨਾਮ ਖਾਲੀ ਛੱਡ ਕੇ ਸੇਵ ਕਰੋ ਦਬਾਓ।
-contacts_help_open_chat	ਖੁੱਲ੍ਹੀ ਚੈਟ: {key}\nਨਾਮ ਬਦਲਣ ਲਈ ਡਿਸਪਲੇ ਨਾਮ ਵਿੱਚ ਨਵਾਂ ਨਾਮ ਲਿਖੋ → ਸੇਵ ਕਰੋ।\nਹਟਾਉਣ ਲਈ ਨਾਮ ਮਿਟਾਓ ਅਤੇ ਸੇਵ ਕਰੋ।
 show_qr_invitation	QR ਸੱਦਾ ਦਿਖਾਓ
 copy_invitation_link	ਸੱਦਾ ਲਿੰਕ ਕਾਪੀ ਕਰੋ
 copy_public_key	ਜਨਤਕ ਕੁੰਜੀ ਕਾਪੀ ਕਰੋ
@@ -242,12 +243,9 @@ msg_could_not_start_join	ਜੁੜਨਾ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸ
 msg_joined	{key} ਨਾਲ ਜੁੜ ਗਏ
 msg_contact_added	ਸੰਪਰਕ ਜੁੜ ਗਿਆ
 msg_added	ਜੋੜਿਆ ਗਿਆ
-msg_removed	ਹਟਾਇਆ ਗਿਆ
-msg_renamed	ਨਾਮ ਬਦਲਿਆ ਗਿਆ
 msg_blocked	ਬਲਾਕ ਕੀਤਾ
-msg_unblocked	ਅਨਬਲਾਕ ਕੀਤਾ
-msg_open_chat_first	ਪਹਿਲਾਂ ਚੈਟ ਖੋਲ੍ਹੋ, ਫਿਰ ਉਸ ਸੰਪਰਕ ਦਾ ਨਾਮ ਬਦਲੋ ਜਾਂ ਉਸਨੂੰ ਹਟਾਓ।
 msg_invitation_link_empty	ਸੱਦਾ ਲਿੰਕ ਖਾਲੀ ਹੈ।
+msg_own_invitation	ਇਹ ਤੁਹਾਡਾ ਆਪਣਾ ਸੱਦਾ ਹੈ। ਇਸਨੂੰ ਉਸ ਵਿਅਕਤੀ ਨੂੰ ਭੇਜੋ ਜਿਸ ਨਾਲ ਤੁਸੀਂ ਗੱਲ ਕਰਨੀ ਚਾਹੁੰਦੇ ਹੋ।
 msg_invitation_copied	ਸੱਦਾ ਕਾਪੀ ਹੋ ਗਿਆ
 msg_invitation_copied_join	ਸੱਦਾ ਕਾਪੀ ਹੋ ਗਿਆ। ਦੂਜੀ ਡਿਵਾਈਸ 'ਤੇ ਜੁੜੋ ਵਿੱਚ ਇਸਨੂੰ ਪੇਸਟ ਕਰੋ।
 msg_public_key_copied	ਜਨਤਕ ਕੁੰਜੀ ਕਾਪੀ ਹੋ ਗਈ

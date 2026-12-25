@@ -23,6 +23,7 @@ accept	मानो
 mute	आवाज बंद
 end_call	कॉल खतम करो
 block	ब्लॉक करो
+unblock	अनब्लॉक करो
 voice_note	वॉइस नोट
 choose_file_short	फाइल चुणो
 send	भेजो
@@ -34,6 +35,9 @@ settings	सेटिंग्स
 
 # ——— Sheets ———
 remove	हटाओ
+rename	नांव बदळो
+remove_contact	संपर्क हटाओ
+remove_contact_body	{name} अबै थांरै संपर्कां मांय कोनी रैवैला। संदेस इण डिवाइस माथै रैवैला।
 share	न्यूतो साझा करो
 paste	न्यूता रो लिंक चिपकाओ
 paste_body	ghalbol:// या https://ghalbol.com/connect/ वाळो लिंक चिपकाओ।
@@ -62,7 +66,6 @@ back	पाछो
 join_go	जुड़ो
 add_go	संपर्क जोड़ो
 add_short	जोड़ो
-toggle	ब्लॉक बदलो
 refresh	ताजा करो
 show_key	की देखो
 save	बैकअप सेव करो
@@ -136,8 +139,6 @@ unmute	आवाज चालू
 send_a_file	फाइल भेजो
 joining	जुड़ रिया हां…
 nav_blocked	ब्लॉक करियोड़ा संपर्क — जिणां नै थूं इण डिवाइस माथै ब्लॉक करियो
-contacts_help_no_chat	किणी संपर्क रो नांव बदलबा या हटाबा सारू पैली उणरी चैट खोलो। «दिखाबा रो नांव» मांय नयो नांव लिखो, फेर नांव बदलबा सारू सेव करो; हटाबा सारू नांव खाली छोड़'र सेव करो।
-contacts_help_open_chat	खुली चैट: {key}\n«दिखाबा रो नांव» मांय नयो नांव लिखो → नांव बदलबा सारू सेव करो।\nहटाबा सारू नांव मिटा'र सेव करो।
 
 # ——— Invite ———
 show_qr_invitation	QR न्यूतो दिखाओ
@@ -260,12 +261,9 @@ msg_could_not_start_join	जुड़बो सरू कोनी हो सक
 msg_joined	{key} सूं जुड़ग्या
 msg_contact_added	संपर्क जुड़ग्यो
 msg_added	जुड़ग्यो
-msg_removed	हटग्यो
-msg_renamed	नांव बदलग्यो
 msg_blocked	ब्लॉक होग्यो
-msg_unblocked	अनब्लॉक होग्यो
-msg_open_chat_first	पैली चैट खोलो, फेर उण संपर्क रो नांव बदलो या हटाओ।
 msg_invitation_link_empty	न्यूता रो लिंक खाली है।
+msg_own_invitation	ओ थांरो खुद रो न्यूतो है। जिण सूं बात करणी चावो, उणनै भेजो।
 msg_invitation_copied	न्यूतो कॉपी होग्यो
 msg_invitation_copied_join	न्यूतो कॉपी होग्यो। दूजै डिवाइस माथै «जुड़ो» मांय चिपकाओ।
 msg_public_key_copied	पब्लिक की कॉपी होगी

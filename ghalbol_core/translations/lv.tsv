@@ -21,6 +21,7 @@ accept	Pieņemt
 mute	Izslēgt skaņu
 end_call	Beigt zvanu
 block	Bloķēt
+unblock	Noņemt bloķēšanu
 voice_note	Balss ziņa
 choose_file_short	Izvēlēties failu
 send	Sūtīt
@@ -30,6 +31,9 @@ chats	Tērzēšanas
 invite	Uzaicināt
 settings	Iestatījumi
 remove	Noņemt
+rename	Pārdēvēt
+remove_contact	Noņemt kontaktu
+remove_contact_body	{name} vairs nebūs jūsu kontaktos. Ziņas paliek šajā ierīcē.
 share	Kopīgot uzaicinājumu
 paste	Ielīmēt uzaicinājuma saiti
 paste_body	Ielīmējiet ghalbol:// vai https://ghalbol.com/connect/ saiti.
@@ -58,7 +62,6 @@ back	Atpakaļ
 join_go	Pievienoties
 add_go	Pievienot kontaktu
 add_short	Pievienot
-toggle	Bloķēt/atbloķēt
 refresh	Atsvaidzināt
 show_key	Rādīt atslēgu
 save	Saglabāt rezerves kopiju
@@ -128,8 +131,6 @@ unmute	Ieslēgt skaņu
 send_a_file	Sūtīt failu
 joining	Pievienojas…
 nav_blocked	Bloķētie kontakti — cilvēki, kurus bloķējāt šajā ierīcē
-contacts_help_no_chat	Vispirms atveriet tērzēšanu, lai pārdēvētu vai noņemtu šo kontaktu. Ierakstiet jaunu vārdu laukā “Parādāmais vārds” un nospiediet “Saglabāt”, lai pārdēvētu; atstājiet vārdu tukšu un nospiediet “Saglabāt”, lai noņemtu.
-contacts_help_open_chat	Atvērta tērzēšana: {key}\nIerakstiet jaunu vārdu laukā “Parādāmais vārds” → “Saglabāt”, lai pārdēvētu.\nNotīriet vārdu un nospiediet “Saglabāt”, lai noņemtu.
 show_qr_invitation	Rādīt QR uzaicinājumu
 copy_invitation_link	Kopēt uzaicinājuma saiti
 copy_public_key	Kopēt publisko atslēgu
@@ -242,12 +243,9 @@ msg_could_not_start_join	Nevarēja sākt pievienošanos.
 msg_joined	Pievienots: {key}
 msg_contact_added	Kontakts pievienots
 msg_added	Pievienots
-msg_removed	Noņemts
-msg_renamed	Pārdēvēts
 msg_blocked	Bloķēts
-msg_unblocked	Atbloķēts
-msg_open_chat_first	Vispirms atveriet tērzēšanu, pēc tam pārdēvējiet vai noņemiet šo kontaktu.
 msg_invitation_link_empty	Uzaicinājuma saite ir tukša.
+msg_own_invitation	Šis ir jūsu paša uzaicinājums. Nosūtiet to cilvēkam, ar kuru vēlaties runāt.
 msg_invitation_copied	Uzaicinājums nokopēts
 msg_invitation_copied_join	Uzaicinājums nokopēts. Ielīmējiet to otrā ierīcē sadaļā “Pievienoties”.
 msg_public_key_copied	Publiskā atslēga nokopēta

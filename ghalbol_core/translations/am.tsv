@@ -23,6 +23,7 @@ accept	ተቀበል
 mute	ድምፅ አጥፋ
 end_call	ጥሪ ጨርስ
 block	አግድ
+unblock	እገዳውን አንሳ
 voice_note	የድምፅ መልዕክት
 choose_file_short	ፋይል ምረጥ
 send	ላክ
@@ -34,6 +35,9 @@ settings	ቅንብሮች
 
 # ——— Sheets ———
 remove	አስወግድ
+rename	ስም ቀይር
+remove_contact	እውቂያን አስወግድ
+remove_contact_body	{name} ከእውቂያዎችዎ ውስጥ ይወጣል። መልዕክቶቹ በዚህ መሣሪያ ላይ ይቆያሉ።
 share	ግብዣ አጋራ
 paste	የግብዣ አገናኝ ለጥፍ
 paste_body	የghalbol:// ወይም የhttps://ghalbol.com/connect/ አገናኝ ይለጥፉ።
@@ -62,7 +66,6 @@ back	ተመለስ
 join_go	ተቀላቀል
 add_go	እውቂያ አክል
 add_short	አክል
-toggle	አግድ/እገዳ አንሳ
 refresh	አድስ
 show_key	ቁልፍ አሳይ
 save	ምትኬ አስቀምጥ
@@ -136,8 +139,6 @@ unmute	ድምፅ አብራ
 send_a_file	ፋይል ላክ
 joining	በመቀላቀል ላይ…
 nav_blocked	የታገዱ እውቂያዎች — በዚህ መሣሪያ ላይ ያገዷቸው ሰዎች
-contacts_help_no_chat	የዚያን እውቂያ ስም ለመቀየር ወይም ለማስወገድ መጀመሪያ ውይይቱን ይክፈቱ። በማሳያ ስም ውስጥ አዲስ ስም ይተይቡና ስም ለመቀየር አስቀምጥን ይንኩ፤ ለማስወገድ ስሙን ባዶ ትተው አስቀምጥን ይንኩ።
-contacts_help_open_chat	ክፍት ውይይት፦ {key}\nበማሳያ ስም ውስጥ አዲስ ስም ይተይቡ → ስም ለመቀየር አስቀምጥ።\nለማስወገድ ስሙን ያጥፉና አስቀምጥ።
 
 # ——— Invite ———
 show_qr_invitation	የQR ግብዣ አሳይ
@@ -260,12 +261,9 @@ msg_could_not_start_join	መቀላቀል መጀመር አልተቻለም።
 msg_joined	{key} ተቀላቅለዋል
 msg_contact_added	እውቂያ ታክሏል
 msg_added	ታክሏል
-msg_removed	ተወግዷል
-msg_renamed	ስሙ ተቀይሯል
 msg_blocked	ታግዷል
-msg_unblocked	እገዳው ተነስቷል
-msg_open_chat_first	መጀመሪያ ውይይቱን ይክፈቱ፣ ከዚያ የዚያን እውቂያ ስም ይቀይሩ ወይም ያስወግዱ።
 msg_invitation_link_empty	የግብዣ አገናኙ ባዶ ነው።
+msg_own_invitation	ይህ የራስዎ ግብዣ ነው። ሊያወሩት ለሚፈልጉት ሰው ይላኩት።
 msg_invitation_copied	ግብዣው ተቀድቷል
 msg_invitation_copied_join	ግብዣው ተቀድቷል። በሌላው መሣሪያ ላይ በተቀላቀል ስር ይለጥፉት።
 msg_public_key_copied	ይፋዊ ቁልፉ ተቀድቷል

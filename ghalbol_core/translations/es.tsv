@@ -23,6 +23,7 @@ accept	Aceptar
 mute	Silenciar
 end_call	Colgar
 block	Bloquear contacto
+unblock	Desbloquear
 voice_note	Nota de voz
 choose_file_short	Elegir archivo
 send	Enviar
@@ -34,6 +35,9 @@ settings	Ajustes
 
 # ——— Sheets ———
 remove	Eliminar
+rename	Renombrar
+remove_contact	Eliminar contacto
+remove_contact_body	{name} ya no estará en tus contactos. Los mensajes se quedan en este dispositivo.
 share	Compartir invitación
 paste	Pegar enlace de invitación
 paste_body	Pega un enlace ghalbol:// o https://ghalbol.com/connect/.
@@ -62,7 +66,6 @@ back	Atrás
 join_go	Unirse
 add_go	Añadir contacto
 add_short	Añadir
-toggle	Bloquear/desbloquear
 refresh	Actualizar
 show_key	Mostrar clave
 save	Guardar copia
@@ -136,8 +139,6 @@ unmute	Activar sonido
 send_a_file	Enviar un archivo
 joining	Uniéndote…
 nav_blocked	Contactos bloqueados — personas que bloqueaste en este dispositivo
-contacts_help_no_chat	Primero abre un chat para renombrar o eliminar ese contacto. Escribe un nombre nuevo en Nombre visible y toca Guardar para renombrarlo; deja el nombre vacío y toca Guardar para eliminarlo.
-contacts_help_open_chat	Chat abierto: {key}\nEscribe un nombre nuevo en Nombre visible → Guardar para renombrar.\nBorra el nombre y toca Guardar para eliminar.
 
 # ——— Invite ———
 show_qr_invitation	Mostrar invitación QR
@@ -260,12 +261,9 @@ msg_could_not_start_join	No se pudo empezar a unirse.
 msg_joined	Te uniste a {key}
 msg_contact_added	Contacto añadido
 msg_added	Añadido
-msg_removed	Eliminado
-msg_renamed	Nombre cambiado
 msg_blocked	Bloqueado
-msg_unblocked	Desbloqueado
-msg_open_chat_first	Primero abre un chat y luego renombra o elimina ese contacto.
 msg_invitation_link_empty	El enlace de invitación está vacío.
+msg_own_invitation	Esta es tu propia invitación. Envíala a la persona con la que quieres hablar.
 msg_invitation_copied	Invitación copiada
 msg_invitation_copied_join	Invitación copiada. Pégala en el otro dispositivo, en Unirse.
 msg_public_key_copied	Clave pública copiada

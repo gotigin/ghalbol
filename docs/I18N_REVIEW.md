@@ -53,6 +53,13 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - 2026-12-24: `not_signed` (a small mark on a message that came without its sender's signature) added to
   every pack by Claude. Not reviewed. Least sure: `lep`, `grt`, `trp`, `brx`, `sat`, `mni`, `bo`, `gn`, `ks`,
   `dv`, `lus`, `kha`, `rw`, `xh`.
+- 2026-12-24: new texts `rename`, `remove_contact` and `remove_contact_body` (the menu of a chat) written by
+  Claude in all packs. Not reviewed. Least sure: `lep`, `trp`, `brx`, `grt`, `sat`, `gn`, `qu`, `kha`, `tcy`,
+  `mni`, `dv`, `ks`, `bo`, `lus`.
+- 2026-12-24: new text `msg_own_invitation` written by Claude in all packs. Not reviewed. Least sure: the
+  same packs.
+- 2026-12-24: new word `unblock` written by Claude in all packs. Not reviewed. Least sure: the same packs. The
+  texts of the old contacts form (`contacts_help_*`, `toggle`) are gone.
 - 2026-12-24: `first_start_note` (under the app's icon while the first start after an install or update
   gets ready) added to every pack by Claude. Not reviewed. Least sure: the same packs, and `brx`, `tcy`, `qu`.
 - 2026-12-24: new text `update_ready` (Linux: a newer version can be downloaded) written by Claude in all

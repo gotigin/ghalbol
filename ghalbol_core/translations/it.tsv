@@ -21,6 +21,7 @@ accept	Rispondi
 mute	Muto
 end_call	Chiudi
 block	Blocca contatto
+unblock	Sblocca contatto
 voice_note	Messaggio vocale
 choose_file_short	Scegli file
 send	Invia
@@ -30,6 +31,9 @@ chats	Chat
 invite	Invita
 settings	Impostazioni
 remove	Rimuovi
+rename	Rinomina
+remove_contact	Rimuovi contatto
+remove_contact_body	{name} non sarà più nei tuoi contatti. I messaggi restano su questo dispositivo.
 share	Condividi invito
 paste	Incolla link di invito
 paste_body	Incolla un link ghalbol:// o https://ghalbol.com/connect/.
@@ -58,7 +62,6 @@ back	Indietro
 join_go	Unisciti
 add_go	Aggiungi contatto
 add_short	Aggiungi
-toggle	Blocca/sblocca
 refresh	Aggiorna
 show_key	Mostra chiave
 save	Salva backup
@@ -128,8 +131,6 @@ unmute	Riattiva audio
 send_a_file	Invia un file
 joining	Connessione in corso…
 nav_blocked	Contatti bloccati — persone che hai bloccato su questo dispositivo
-contacts_help_no_chat	Apri prima una chat per rinominare o rimuovere quel contatto. Scrivi un nuovo nome in Nome visualizzato, poi Salva per rinominare; lascia il nome vuoto e Salva per rimuovere.
-contacts_help_open_chat	Chat aperta: {key}\nScrivi un nuovo nome in Nome visualizzato → Salva per rinominare.\nCancella il nome e Salva per rimuovere.
 show_qr_invitation	Mostra invito QR
 copy_invitation_link	Copia link di invito
 copy_public_key	Copia chiave pubblica
@@ -242,12 +243,9 @@ msg_could_not_start_join	Impossibile avviare la connessione.
 msg_joined	Connesso a {key}
 msg_contact_added	Contatto aggiunto
 msg_added	Aggiunto
-msg_removed	Rimosso
-msg_renamed	Rinominato
 msg_blocked	Bloccato
-msg_unblocked	Sbloccato
-msg_open_chat_first	Apri prima una chat, poi rinomina o rimuovi quel contatto.
 msg_invitation_link_empty	Il link di invito è vuoto.
+msg_own_invitation	Questo è il tuo invito. Mandalo alla persona con cui vuoi parlare.
 msg_invitation_copied	Invito copiato
 msg_invitation_copied_join	Invito copiato. Incollalo sull'altro dispositivo in Unisciti.
 msg_public_key_copied	Chiave pubblica copiata

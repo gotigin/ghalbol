@@ -21,6 +21,7 @@ accept	ধৰক
 mute	মিউট
 end_call	কল কাটক
 block	ব্লক
+unblock	আনব্লক
 voice_note	ভইচ নোট
 choose_file_short	ফাইল বাছক
 send	পঠিয়াওক
@@ -30,6 +31,9 @@ chats	চেট
 invite	আমন্ত্ৰণ
 settings	ছেটিংছ
 remove	আঁতৰাওক
+rename	নাম সলনি কৰক
+remove_contact	যোগাযোগ আঁতৰাওক
+remove_contact_body	{name} আপোনাৰ যোগাযোগত আৰু নাথাকিব। বাৰ্তাবোৰ এই ডিভাইচত থাকিব।
 share	আমন্ত্ৰণ শ্বেয়াৰ কৰক
 paste	আমন্ত্ৰণ লিংক পেষ্ট কৰক
 paste_body	এটা ghalbol:// বা https://ghalbol.com/connect/ লিংক পেষ্ট কৰক।
@@ -58,7 +62,6 @@ back	উভতি যাওক
 join_go	যোগ দিয়ক
 add_go	যোগাযোগ যোগ কৰক
 add_short	যোগ কৰক
-toggle	ব্লক অন/অফ
 refresh	ৰিফ্ৰেছ
 show_key	কী দেখুৱাওক
 save	বেকআপ সংৰক্ষণ কৰক
@@ -128,8 +131,6 @@ unmute	আনমিউট
 send_a_file	ফাইল পঠিয়াওক
 joining	যোগ দি আছে…
 nav_blocked	ব্লক কৰা যোগাযোগ — এই ডিভাইচত আপুনি ব্লক কৰা লোকসকল
-contacts_help_no_chat	কোনো যোগাযোগৰ নাম সলনি কৰিবলৈ বা আঁতৰাবলৈ প্ৰথমে তেওঁৰ চেট খোলক। নাম সলনি কৰিবলৈ «প্ৰদৰ্শিত নাম»ত নতুন নাম লিখি সংৰক্ষণ কৰক; আঁতৰাবলৈ নাম খালী ৰাখি সংৰক্ষণ কৰক।
-contacts_help_open_chat	খোলা চেট: {key}\nনাম সলনি কৰিবলৈ «প্ৰদৰ্শিত নাম»ত নতুন নাম লিখক → সংৰক্ষণ।\nআঁতৰাবলৈ নাম মচি সংৰক্ষণ কৰক।
 show_qr_invitation	QR আমন্ত্ৰণ দেখুৱাওক
 copy_invitation_link	আমন্ত্ৰণ লিংক কপি কৰক
 copy_public_key	পাব্লিক কী কপি কৰক
@@ -242,12 +243,9 @@ msg_could_not_start_join	যোগদান আৰম্ভ কৰিব পৰ�
 msg_joined	{key}-ৰ সৈতে যোগ দিয়া হ'ল
 msg_contact_added	যোগাযোগ যোগ কৰা হ'ল
 msg_added	যোগ কৰা হ'ল
-msg_removed	আঁতৰোৱা হ'ল
-msg_renamed	নাম সলনি কৰা হ'ল
 msg_blocked	ব্লক কৰা হ'ল
-msg_unblocked	আনব্লক কৰা হ'ল
-msg_open_chat_first	প্ৰথমে চেট খোলক, তাৰ পিছত সেই যোগাযোগৰ নাম সলনি কৰক বা আঁতৰাওক।
 msg_invitation_link_empty	আমন্ত্ৰণ লিংক খালী।
+msg_own_invitation	এইখন আপোনাৰ নিজৰ আমন্ত্ৰণ। আপুনি যাৰ সৈতে কথা পাতিব বিচাৰে তেওঁলৈ পঠিয়াওক।
 msg_invitation_copied	আমন্ত্ৰণ কপি কৰা হ'ল
 msg_invitation_copied_join	আমন্ত্ৰণ কপি কৰা হ'ল। আনটো ডিভাইচত «যোগ দিয়ক»-ত পেষ্ট কৰক।
 msg_public_key_copied	পাব্লিক কী কপি কৰা হ'ল

@@ -23,6 +23,7 @@ accept	Nyen
 mute	Aw chót
 end_call	Call chót
 block	Chót
+unblock	Chót phyung
 voice_note	Aw message
 choose_file_short	File select zuk
 send	Lyo
@@ -34,6 +35,9 @@ settings	Setting-rem
 
 # ——— Sheets ———
 remove	Phyung
+rename	Ming phyó
+remove_contact	Contact phyung
+remove_contact_body	{name} hó-sá contact-ló má-nyin ne. Message-pang áre device-ló bam.
 share	Invitation zo
 paste	Invitation link paste zuk
 paste_body	ghalbol:// wá https://ghalbol.com/connect/ link paste zuk.
@@ -62,7 +66,6 @@ back	Nyim
 join_go	Nyot
 add_go	Contact nyot
 add_short	Nyot
-toggle	Chót phyó
 refresh	Thóm zuk
 show_key	Chabi tón
 save	Backup zóm
@@ -136,8 +139,6 @@ unmute	Aw nyí
 send_a_file	File lyo
 joining	Nyot ka-nyí…
 nav_blocked	Chót-á contact-rem — ho áre device-ló chót-á mí-rem
-contacts_help_no_chat	Óre contact sá ming phyó-ná wá phyung-ná kathóm chat open zuk. «Tón-sá ming»-ló ming thóm brí, ká Zóm; phyung-ná ming mányó ká Zóm.
-contacts_help_open_chat	Open zuk-á chat: {key}\n«Tón-sá ming»-ló ming thóm brí → ming phyó-ná Zóm.\nPhyung-ná ming phyung ká Zóm.
 
 # ——— Invite ———
 show_qr_invitation	QR invitation tón
@@ -260,12 +261,9 @@ msg_could_not_start_join	Nyot mathup.
 msg_joined	{key} ká nyot-á
 msg_contact_added	Contact nyot-á
 msg_added	Nyot-á
-msg_removed	Phyung-á
-msg_renamed	Ming phyó-á
 msg_blocked	Chót-á
-msg_unblocked	Chót phyung-á
-msg_open_chat_first	Kathóm chat open zuk, ká óre contact sá ming phyó wá phyung.
 msg_invitation_link_empty	Invitation link-ló kát mányó.
+msg_own_invitation	Are hó-sá invitation gum. Hó ring li-sha gat-bo maró-ká klóng-á.
 msg_invitation_copied	Invitation copy zuk-á
 msg_invitation_copied_join	Invitation copy zuk-á. Device nyím-ló Nyot-ló paste zuk.
 msg_public_key_copied	Public chabi copy zuk-á

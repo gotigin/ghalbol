@@ -23,6 +23,7 @@ accept	Pokea
 mute	Zima sauti
 end_call	Kata simu
 block	Zuia
+unblock	Ondoa kizuizi
 voice_note	Ujumbe wa sauti
 choose_file_short	Chagua faili
 send	Tuma
@@ -34,6 +35,9 @@ settings	Mipangilio
 
 # ——— Sheets ———
 remove	Ondoa
+rename	Badilisha jina
+remove_contact	Ondoa anwani
+remove_contact_body	{name} hatakuwa tena kwenye anwani zako. Ujumbe unabaki kwenye kifaa hiki.
 share	Shiriki mwaliko
 paste	Bandika kiungo cha mwaliko
 paste_body	Bandika kiungo cha ghalbol:// au https://ghalbol.com/connect/.
@@ -62,7 +66,6 @@ back	Rudi
 join_go	Jiunge
 add_go	Ongeza anwani
 add_short	Ongeza
-toggle	Zuia/ondoa kizuizi
 refresh	Onyesha upya
 show_key	Onyesha ufunguo
 save	Hifadhi nakala
@@ -136,8 +139,6 @@ unmute	Washa sauti
 send_a_file	Tuma faili
 joining	Inajiunga…
 nav_blocked	Anwani zilizozuiwa — watu uliowazuia kwenye kifaa hiki
-contacts_help_no_chat	Fungua gumzo kwanza ili kubadilisha jina au kuondoa anwani hiyo. Andika jina jipya kwenye Jina la kuonyesha, kisha Hifadhi ili kubadilisha jina; acha jina tupu na Hifadhi ili kuondoa.
-contacts_help_open_chat	Gumzo lililo wazi: {key}\nAndika jina jipya kwenye Jina la kuonyesha → Hifadhi ili kubadilisha jina.\nFuta jina na Hifadhi ili kuondoa.
 
 # ——— Invite ———
 show_qr_invitation	Onyesha mwaliko wa QR
@@ -260,12 +261,9 @@ msg_could_not_start_join	Imeshindwa kuanza kujiunga.
 msg_joined	Umejiunga na {key}
 msg_contact_added	Anwani imeongezwa
 msg_added	Imeongezwa
-msg_removed	Imeondolewa
-msg_renamed	Jina limebadilishwa
 msg_blocked	Imezuiwa
-msg_unblocked	Kizuizi kimeondolewa
-msg_open_chat_first	Fungua gumzo kwanza, kisha badilisha jina au ondoa anwani hiyo.
 msg_invitation_link_empty	Kiungo cha mwaliko ni tupu.
+msg_own_invitation	Huu ni mwaliko wako mwenyewe. Mtumie mtu unayetaka kuzungumza naye.
 msg_invitation_copied	Mwaliko umenakiliwa
 msg_invitation_copied_join	Mwaliko umenakiliwa. Ubandike kwenye kifaa kingine chini ya Jiunge.
 msg_public_key_copied	Ufunguo wa umma umenakiliwa

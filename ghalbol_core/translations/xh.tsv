@@ -23,6 +23,7 @@ accept	Yamkela
 mute	Thulisa
 end_call	Phelisa umnxeba
 block	Bhloka
+unblock	Yeka ukubhloka
 voice_note	Inowuthi yelizwi
 choose_file_short	Khetha ifayile
 send	Thumela
@@ -34,6 +35,9 @@ settings	Iisetingi
 
 # ——— Sheets ———
 remove	Susa
+rename	Thiya ngokutsha
+remove_contact	Susa umqhagamshelwano
+remove_contact_body	U-{name} akasayi kuba kwabo uqhagamshelana nabo. Imiyalezo ihlala kwesi sixhobo.
 share	Yabelana ngesimemo
 paste	Ncamathisela ikhonkco lesimemo
 paste_body	Ncamathisela ikhonkco le-ghalbol:// okanye le-https://ghalbol.com/connect/.
@@ -62,7 +66,6 @@ back	Emva
 join_go	Joyina
 add_go	Yongeza umqhagamshelwano
 add_short	Yongeza
-toggle	Bhloka/vula
 refresh	Hlaziya
 show_key	Bonisa isitshixo
 save	Gcina ikopi yogcino
@@ -136,8 +139,6 @@ unmute	Susa ukuthulisa
 send_a_file	Thumela ifayile
 joining	Kuyajoyinwa…
 nav_blocked	Abaqhagamshelwano ababhlokiweyo — abantu obabhlokileyo kwesi sixhobo
-contacts_help_no_chat	Vula incoko kuqala ukuze uthiye ngokutsha okanye ususe loo mqhagamshelwano. Chwetheza igama elitsha kwi-Igama eliboniswayo, uze ucofe Gcina ukuze uthiye ngokutsha; shiya igama lingenanto uze ucofe Gcina ukuze ususe.
-contacts_help_open_chat	Incoko evuliweyo: {key}\nChwetheza igama elitsha kwi-Igama eliboniswayo → Gcina ukuze uthiye ngokutsha.\nCima igama uze ucofe Gcina ukuze ususe.
 
 # ——— Invite ———
 show_qr_invitation	Bonisa isimemo se-QR
@@ -260,12 +261,9 @@ msg_could_not_start_join	Ayikwazanga ukuqalisa ukujoyina.
 msg_joined	Ujoyine {key}
 msg_contact_added	Umqhagamshelwano wongeziwe
 msg_added	Kongeziwe
-msg_removed	Kususiwe
-msg_renamed	Kuthiywe ngokutsha
 msg_blocked	Ubhlokiwe
-msg_unblocked	Akasabhlokwanga
-msg_open_chat_first	Vula incoko kuqala, uze uthiye ngokutsha okanye ususe loo mqhagamshelwano.
 msg_invitation_link_empty	Ikhonkco lesimemo alinanto.
+msg_own_invitation	Esi sisimemo sakho. Sithumele kumntu ofuna ukuthetha naye.
 msg_invitation_copied	Isimemo sikopiwe
 msg_invitation_copied_join	Isimemo sikopiwe. Sincamathisele kwesinye isixhobo phantsi kwe-Joyina.
 msg_public_key_copied	Isitshixo sikawonke-wonke sikopiwe

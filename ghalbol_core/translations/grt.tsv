@@ -23,6 +23,7 @@ accept	Ra·bo
 mute	Ku·rang bon·bo
 end_call	Call bon·bo
 block	Block ka·bo
+unblock	Block-ko tala ka·bo
 voice_note	Ku·rang katta
 choose_file_short	File sebo
 send	Watatbo
@@ -34,6 +35,9 @@ settings	Settingrang
 
 # ——— Sheets ———
 remove	Galbo
+rename	Bimungko dingtangata
+remove_contact	Contactko galbo
+remove_contact_body	{name} nang·ni contact-o dongjawa. Message-rang ia device-ona dongskagen.
 share	Invitation-ko ra·rimbo
 paste	Invitation link paste ka·bo
 paste_body	ghalbol:// ba https://ghalbol.com/connect/ link-ko paste ka·bo.
@@ -62,7 +66,6 @@ back	Ja·man
 join_go	Bakrimbo
 add_go	Contact add ka·bo
 add_short	Add ka·bo
-toggle	Block dakgrikbo
 refresh	Gital ka·bo
 show_key	Chabi mesokbo
 save	Backup ra·kingbo
@@ -136,8 +139,6 @@ unmute	Ku·rang ka·bo
 send_a_file	File watatbo
 joining	Bakrimenga…
 nav_blocked	Block ka·gipa contactrang — ia device-o nang·a block ka·gipa mande-rang
-contacts_help_no_chat	Uan contact-ni bimung dakgrikna ba galna skang golpo-ko ka·bo. «Mesokna bimung»-o gital bimung seokbo, uni ja·mano Ra·kingbo; galna bimung-ko kangkalbo aro Ra·kingbo.
-contacts_help_open_chat	Ka·gipa golpo: {key}\n«Mesokna bimung»-o gital bimung seokbo → bimung dakgrikna Ra·kingbo.\nGalna bimung-ko kangkalbo aro Ra·kingbo.
 
 # ——— Invite ———
 show_qr_invitation	QR invitation mesokbo
@@ -260,12 +261,9 @@ msg_could_not_start_join	Bakrimani a·bachengna man·jaha.
 msg_joined	{key}-ming bakrimaha
 msg_contact_added	Contact add ka·aha
 msg_added	Add ka·aha
-msg_removed	Galaha
-msg_renamed	Bimung dakgrikaha
 msg_blocked	Block ka·aha
-msg_unblocked	Block ong·kataha
-msg_open_chat_first	Skang golpo-ko ka·bo, uni ja·mano uan contact-ni bimung dakgrikbo ba galbo.
 msg_invitation_link_empty	Invitation link-o maiba dongja.
+msg_own_invitation	Ia na·ni an·tangni invitation ong·a. Na·a agangrikna sikgipa mandena iako watatbo.
 msg_invitation_copied	Invitation copy ka·aha
 msg_invitation_copied_join	Invitation copy ka·aha. Gipin device-o Bakrimbo-ni ning·o paste ka·bo.
 msg_public_key_copied	Mesokna chabi copy ka·aha

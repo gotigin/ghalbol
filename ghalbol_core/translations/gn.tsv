@@ -23,6 +23,7 @@ accept	Moneĩ
 mute	Mokirirĩ
 end_call	Mohu'ã ñehenói
 block	Joko
+unblock	Joko'o
 voice_note	Ñe'ẽ marandu
 choose_file_short	Eiporavo marandurenda
 send	Mondo
@@ -34,6 +35,9 @@ settings	Ñemboheko
 
 # ——— Sheets ———
 remove	Mboguete
+rename	Emoambue téra
+remove_contact	Emboguete kontakto
+remove_contact_body	{name} ndoikovéima ne kontakto apytépe. Umi ñe'ẽmondo opyta ko mba'e'okápe.
 share	Moherakuã invitasiõ
 paste	Mboja invitasiõ juajuha
 paste_body	Emboja peteĩ juajuha ghalbol:// térã https://ghalbol.com/connect/.
@@ -62,7 +66,6 @@ back	Tapykue
 join_go	Eike
 add_go	Mbojuaju kontakto
 add_short	Mbojuaju
-toggle	Moambue joko
 refresh	Mbopyahu
 show_key	Hechauka yave
 save	Ñongatu ñongatujey
@@ -136,8 +139,6 @@ unmute	Mbopu jey
 send_a_file	Mondo peteĩ marandurenda
 joining	Oikehína…
 nav_blocked	Kontakto jokopyre — tapicha rejokova'ekue ko mba'e'okápe
-contacts_help_no_chat	Embojuruja raẽ peteĩ ñomongeta remoambue hag̃ua upe kontakto réra térã remboguete hag̃ua. Ehai téra pyahu Téra ojehechaukáva-pe, upéi Ñongatu remoambue hag̃ua; eheja téra nandi ha Ñongatu remboguete hag̃ua.
-contacts_help_open_chat	Ñomongeta ojepe'áva: {key}\nEhai téra pyahu Téra ojehechaukáva-pe → Ñongatu remoambue hag̃ua.\nEmopotĩ téra ha Ñongatu remboguete hag̃ua.
 
 # ——— Invite ———
 show_qr_invitation	Hechauka QR invitasiõ
@@ -260,12 +261,9 @@ msg_could_not_start_join	Ndaikatúi oñepyrũ jeike.
 msg_joined	Ojoajúma {key} ndive
 msg_contact_added	Kontakto ojuajúma
 msg_added	Ojuajúma
-msg_removed	Oñemboguéma
-msg_renamed	Héra oñemoambuéma
 msg_blocked	Ojokóma
-msg_unblocked	Ojepe'áma
-msg_open_chat_first	Embojuruja raẽ peteĩ ñomongeta, upéi emoambue upe kontakto réra térã emboguete.
 msg_invitation_link_empty	Invitasiõ juajuha nandi.
+msg_own_invitation	Kóva ha'e ne invitasiõ. Emondo pe tapicha reñe'ẽségui hendive.
 msg_invitation_copied	Invitasiõ oñembohasáma
 msg_invitation_copied_join	Invitasiõ oñembohasáma. Emboja ambue mba'e'okápe, Eike-pe.
 msg_public_key_copied	Yave jeikuaapy oñembohasáma

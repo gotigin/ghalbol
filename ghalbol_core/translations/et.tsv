@@ -21,6 +21,7 @@ accept	Võta vastu
 mute	Vaigista
 end_call	Lõpeta kõne
 block	Blokeeri
+unblock	Eemalda blokeering
 voice_note	Häälsõnum
 choose_file_short	Vali fail
 send	Saada
@@ -30,6 +31,9 @@ chats	Vestlused
 invite	Kutse
 settings	Seaded
 remove	Eemalda
+rename	Nimeta ümber
+remove_contact	Eemalda kontakt
+remove_contact_body	{name} ei ole enam sinu kontaktide seas. Sõnumid jäävad sellesse seadmesse.
 share	Jaga kutset
 paste	Kleebi kutselink
 paste_body	Kleebi ghalbol:// või https://ghalbol.com/connect/ link.
@@ -58,7 +62,6 @@ back	Tagasi
 join_go	Liitu
 add_go	Lisa kontakt
 add_short	Lisa
-toggle	Lülita blokeering
 refresh	Värskenda
 show_key	Kuva võti
 save	Salvesta varukoopia
@@ -128,8 +131,6 @@ unmute	Tühista vaigistus
 send_a_file	Saada fail
 joining	Liitumine…
 nav_blocked	Blokeeritud kontaktid — inimesed, keda selles seadmes blokeerisid
-contacts_help_no_chat	Kontakti ümbernimetamiseks või eemaldamiseks ava esmalt vestlus. Ümbernimetamiseks kirjuta väljale Kuvatav nimi uus nimi ja vajuta Salvesta; eemaldamiseks jäta nimi tühjaks ja vajuta Salvesta.
-contacts_help_open_chat	Avatud vestlus: {key}\nKirjuta väljale Kuvatav nimi uus nimi → Salvesta nimetab ümber.\nTühjenda nimi ja vajuta eemaldamiseks Salvesta.
 show_qr_invitation	Kuva QR-kutse
 copy_invitation_link	Kopeeri kutselink
 copy_public_key	Kopeeri avalik võti
@@ -242,12 +243,9 @@ msg_could_not_start_join	Liitumist ei saanud alustada.
 msg_joined	Liitutud: {key}
 msg_contact_added	Kontakt lisatud
 msg_added	Lisatud
-msg_removed	Eemaldatud
-msg_renamed	Ümber nimetatud
 msg_blocked	Blokeeritud
-msg_unblocked	Blokeering eemaldatud
-msg_open_chat_first	Ava esmalt vestlus, seejärel nimeta kontakt ümber või eemalda see.
 msg_invitation_link_empty	Kutselink on tühi.
+msg_own_invitation	See on sinu enda kutse. Saada see inimesele, kellega soovid rääkida.
 msg_invitation_copied	Kutse kopeeritud
 msg_invitation_copied_join	Kutse kopeeritud. Kleebi see teises seadmes jaotises Liitu.
 msg_public_key_copied	Avalik võti kopeeritud

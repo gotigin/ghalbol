@@ -21,6 +21,7 @@ accept	Atsiliepti
 mute	Nutildyti
 end_call	Baigti skambutį
 block	Blokuoti
+unblock	Atblokuoti
 voice_note	Balso žinutė
 choose_file_short	Pasirinkti failą
 send	Siųsti
@@ -30,6 +31,9 @@ chats	Pokalbiai
 invite	Pakviesti
 settings	Nustatymai
 remove	Pašalinti
+rename	Pervadinti
+remove_contact	Pašalinti kontaktą
+remove_contact_body	{name} nebebus jūsų kontaktuose. Žinutės lieka šiame įrenginyje.
 share	Bendrinti pakvietimą
 paste	Įklijuoti pakvietimo nuorodą
 paste_body	Įklijuokite ghalbol:// arba https://ghalbol.com/connect/ nuorodą.
@@ -58,7 +62,6 @@ back	Atgal
 join_go	Prisijungti
 add_go	Pridėti kontaktą
 add_short	Pridėti
-toggle	Perjungti blokavimą
 refresh	Atnaujinti
 show_key	Rodyti raktą
 save	Išsaugoti atsarginę kopiją
@@ -128,8 +131,6 @@ unmute	Įjungti garsą
 send_a_file	Siųsti failą
 joining	Jungiamasi…
 nav_blocked	Užblokuoti kontaktai — žmonės, kuriuos užblokavote šiame įrenginyje
-contacts_help_no_chat	Pirmiausia atidarykite pokalbį, kad pervadintumėte ar pašalintumėte tą kontaktą. Įrašykite naują vardą lauke Rodomas vardas ir paspauskite Išsaugoti, kad pervadintumėte; palikite vardą tuščią ir paspauskite Išsaugoti, kad pašalintumėte.
-contacts_help_open_chat	Atidarytas pokalbis: {key}\nĮrašykite naują vardą lauke Rodomas vardas → Išsaugoti pervadina.\nIšvalykite vardą ir paspauskite Išsaugoti, kad pašalintumėte.
 show_qr_invitation	Rodyti QR pakvietimą
 copy_invitation_link	Kopijuoti pakvietimo nuorodą
 copy_public_key	Kopijuoti viešąjį raktą
@@ -242,12 +243,9 @@ msg_could_not_start_join	Nepavyko pradėti prisijungimo.
 msg_joined	Prisijungta: {key}
 msg_contact_added	Kontaktas pridėtas
 msg_added	Pridėta
-msg_removed	Pašalinta
-msg_renamed	Pervadinta
 msg_blocked	Užblokuota
-msg_unblocked	Atblokuota
-msg_open_chat_first	Pirmiausia atidarykite pokalbį, tada pervadinkite arba pašalinkite tą kontaktą.
 msg_invitation_link_empty	Pakvietimo nuoroda tuščia.
+msg_own_invitation	Tai jūsų pačių pakvietimas. Nusiųskite jį žmogui, su kuriuo norite kalbėtis.
 msg_invitation_copied	Pakvietimas nukopijuotas
 msg_invitation_copied_join	Pakvietimas nukopijuotas. Įklijuokite jį kitame įrenginyje skiltyje Prisijungti.
 msg_public_key_copied	Viešasis raktas nukopijuotas

@@ -23,6 +23,7 @@ accept	받기
 mute	음소거
 end_call	통화 종료
 block	차단
+unblock	차단 해제
 voice_note	음성 메시지
 choose_file_short	파일 선택
 send	보내기
@@ -34,6 +35,9 @@ settings	설정
 
 # ——— Sheets ———
 remove	삭제
+rename	이름 바꾸기
+remove_contact	연락처 삭제
+remove_contact_body	{name} 님이 더 이상 연락처에 표시되지 않습니다. 메시지는 이 기기에 남아 있습니다.
 share	초대 공유
 paste	초대 링크 붙여넣기
 paste_body	ghalbol:// 또는 https://ghalbol.com/connect/ 링크를 붙여넣으세요.
@@ -62,7 +66,6 @@ back	뒤로
 join_go	참여
 add_go	연락처 추가
 add_short	추가
-toggle	차단 전환
 refresh	새로고침
 show_key	키 표시
 save	백업 저장
@@ -136,8 +139,6 @@ unmute	음소거 해제
 send_a_file	파일 보내기
 joining	참여 중…
 nav_blocked	차단한 연락처 — 이 기기에서 차단한 사람
-contacts_help_no_chat	연락처의 이름을 바꾸거나 삭제하려면 먼저 해당 채팅을 여세요. '표시 이름'에 새 이름을 입력하고 '저장'하면 이름이 바뀌고, 이름을 비우고 '저장'하면 삭제됩니다.
-contacts_help_open_chat	열린 채팅: {key}\n'표시 이름'에 새 이름 입력 → '저장'하면 이름 변경.\n이름을 비우고 '저장'하면 삭제.
 
 # ——— Invite ———
 show_qr_invitation	QR 초대 보기
@@ -260,12 +261,9 @@ msg_could_not_start_join	참여를 시작할 수 없습니다.
 msg_joined	{key}에 참여했습니다
 msg_contact_added	연락처를 추가했습니다
 msg_added	추가했습니다
-msg_removed	삭제했습니다
-msg_renamed	이름을 변경했습니다
 msg_blocked	차단했습니다
-msg_unblocked	차단을 해제했습니다
-msg_open_chat_first	먼저 채팅을 연 다음 해당 연락처의 이름을 바꾸거나 삭제하세요.
 msg_invitation_link_empty	초대 링크가 비어 있습니다.
+msg_own_invitation	본인의 초대입니다. 대화하고 싶은 사람에게 보내세요.
 msg_invitation_copied	초대를 복사했습니다
 msg_invitation_copied_join	초대를 복사했습니다. 다른 기기의 '참여'에서 붙여넣으세요.
 msg_public_key_copied	공개 키를 복사했습니다

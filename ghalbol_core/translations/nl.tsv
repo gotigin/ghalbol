@@ -21,6 +21,7 @@ accept	Opnemen
 mute	Dempen
 end_call	Ophangen
 block	Blokkeren
+unblock	Deblokkeren
 voice_note	Spraakbericht
 choose_file_short	Bestand kiezen
 send	Versturen
@@ -30,6 +31,9 @@ chats	Chats
 invite	Uitnodigen
 settings	Instellingen
 remove	Verwijderen
+rename	Naam wijzigen
+remove_contact	Contact verwijderen
+remove_contact_body	{name} staat dan niet meer in je contacten. De berichten blijven op dit apparaat.
 share	Uitnodiging delen
 paste	Uitnodigingslink plakken
 paste_body	Plak een ghalbol://- of https://ghalbol.com/connect/-link.
@@ -58,7 +62,6 @@ back	Terug
 join_go	Deelnemen
 add_go	Contact toevoegen
 add_short	Toevoegen
-toggle	Blokkering wisselen
 refresh	Vernieuwen
 show_key	Sleutel tonen
 save	Back-up opslaan
@@ -128,8 +131,6 @@ unmute	Dempen opheffen
 send_a_file	Bestand versturen
 joining	Deelnemen…
 nav_blocked	Geblokkeerde contacten — mensen die je op dit apparaat hebt geblokkeerd
-contacts_help_no_chat	Open eerst een chat om dat contact te hernoemen of te verwijderen. Typ een nieuwe naam bij Weergavenaam en tik op Opslaan om te hernoemen; laat de naam leeg en tik op Opslaan om te verwijderen.
-contacts_help_open_chat	Open chat: {key}\nTyp een nieuwe naam bij Weergavenaam → Opslaan om te hernoemen.\nMaak de naam leeg en tik op Opslaan om te verwijderen.
 show_qr_invitation	QR-uitnodiging tonen
 copy_invitation_link	Uitnodigingslink kopiëren
 copy_public_key	Openbare sleutel kopiëren
@@ -242,12 +243,9 @@ msg_could_not_start_join	Deelnemen kon niet worden gestart.
 msg_joined	Deelgenomen: {key}
 msg_contact_added	Contact toegevoegd
 msg_added	Toegevoegd
-msg_removed	Verwijderd
-msg_renamed	Hernoemd
 msg_blocked	Geblokkeerd
-msg_unblocked	Gedeblokkeerd
-msg_open_chat_first	Open eerst een chat en hernoem of verwijder dan dat contact.
 msg_invitation_link_empty	Uitnodigingslink is leeg.
+msg_own_invitation	Dit is je eigen uitnodiging. Stuur hem naar de persoon met wie je wilt praten.
 msg_invitation_copied	Uitnodiging gekopieerd
 msg_invitation_copied_join	Uitnodiging gekopieerd. Plak die op het andere apparaat onder Deelnemen.
 msg_public_key_copied	Openbare sleutel gekopieerd

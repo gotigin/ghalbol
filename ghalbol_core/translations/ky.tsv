@@ -21,6 +21,7 @@ accept	Кабыл алуу
 mute	Үнүн өчүрүү
 end_call	Чалууну бүтүрүү
 block	Бөгөттөө
+unblock	Бөгөттөн чыгаруу
 voice_note	Үн билдирүү
 choose_file_short	Файл тандоо
 send	Жөнөтүү
@@ -30,6 +31,9 @@ chats	Маектер
 invite	Чакыруу
 settings	Орнотуулар
 remove	Өчүрүү
+rename	Атын өзгөртүү
+remove_contact	Байланышты өчүрүү
+remove_contact_body	{name} мындан ары байланыштарыңызда болбойт. Билдирүүлөр ушул түзмөктө калат.
 share	Чакырууну бөлүшүү
 paste	Чакыруу шилтемесин коюу
 paste_body	ghalbol:// же https://ghalbol.com/connect/ шилтемесин коюңуз.
@@ -58,7 +62,6 @@ back	Артка
 join_go	Кошулуу
 add_go	Байланыш кошуу
 add_short	Кошуу
-toggle	Бөгөттөө/чыгаруу
 refresh	Жаңылоо
 show_key	Ачкычты көрсөтүү
 save	Көчүрмөнү сактоо
@@ -128,8 +131,6 @@ unmute	Үнүн кайтаруу
 send_a_file	Файл жөнөтүү
 joining	Кошулууда…
 nav_blocked	Бөгөттөлгөн байланыштар — ушул түзмөктө бөгөттөгөн адамдар
-contacts_help_no_chat	Байланыштын атын өзгөртүү же өчүрүү үчүн адегенде анын маегин ачыңыз. «Көрсөтүлүүчү ат» талаасына жаңы ат жазып, «Сактоону» басыңыз; өчүрүү үчүн атты бош калтырып, «Сактоону» басыңыз.
-contacts_help_open_chat	Ачык маек: {key}\n«Көрсөтүлүүчү ат» талаасына жаңы ат жазыңыз → атын өзгөртүү үчүн «Сактоо».\nӨчүрүү үчүн атты тазалап, «Сактоону» басыңыз.
 show_qr_invitation	QR чакырууну көрсөтүү
 copy_invitation_link	Чакыруу шилтемесин көчүрүү
 copy_public_key	Ачык ачкычты көчүрүү
@@ -242,12 +243,9 @@ msg_could_not_start_join	Кошулууну баштоо мүмкүн болго
 msg_joined	Кошулду: {key}
 msg_contact_added	Байланыш кошулду
 msg_added	Кошулду
-msg_removed	Өчүрүлдү
-msg_renamed	Аты өзгөртүлдү
 msg_blocked	Бөгөттөлдү
-msg_unblocked	Бөгөттөн чыгарылды
-msg_open_chat_first	Адегенде маекти ачып, анан ал байланыштын атын өзгөртүңүз же өчүрүңүз.
 msg_invitation_link_empty	Чакыруу шилтемеси бош.
+msg_own_invitation	Бул — өзүңүздүн чакырууңуз. Аны сүйлөшкүңүз келген адамга жөнөтүңүз.
 msg_invitation_copied	Чакыруу көчүрүлдү
 msg_invitation_copied_join	Чакыруу көчүрүлдү. Аны башка түзмөктө «Кошулуу» бөлүмүнө коюңуз.
 msg_public_key_copied	Ачык ачкыч көчүрүлдү

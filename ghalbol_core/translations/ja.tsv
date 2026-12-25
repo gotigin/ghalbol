@@ -23,6 +23,7 @@ accept	応答
 mute	ミュート
 end_call	通話終了
 block	ブロック
+unblock	ブロックを解除
 voice_note	ボイスメッセージ
 choose_file_short	ファイルを選択
 send	送信
@@ -34,6 +35,9 @@ settings	設定
 
 # ——— Sheets ———
 remove	削除
+rename	名前を変更
+remove_contact	連絡先を削除
+remove_contact_body	{name}は連絡先に表示されなくなります。メッセージはこの端末に残ります。
 share	招待を共有
 paste	招待リンクを貼り付け
 paste_body	ghalbol:// または https://ghalbol.com/connect/ のリンクを貼り付けてください。
@@ -62,7 +66,6 @@ back	戻る
 join_go	参加
 add_go	連絡先を追加
 add_short	追加
-toggle	ブロック切替
 refresh	更新
 show_key	鍵を表示
 save	バックアップを保存
@@ -136,8 +139,6 @@ unmute	ミュート解除
 send_a_file	ファイルを送信
 joining	参加しています…
 nav_blocked	ブロック中の連絡先 — この端末でブロックした相手
-contacts_help_no_chat	連絡先の名前を変更・削除するには、先にそのチャットを開いてください。「表示名」に新しい名前を入力して「保存」すると名前が変わります。名前を空にして「保存」すると削除されます。
-contacts_help_open_chat	開いているチャット：{key}\n「表示名」に新しい名前を入力 → 「保存」で名前を変更。\n名前を空にして「保存」で削除。
 
 # ——— Invite ———
 show_qr_invitation	QR招待を表示
@@ -260,12 +261,9 @@ msg_could_not_start_join	参加を開始できませんでした。
 msg_joined	{key} に参加しました
 msg_contact_added	連絡先を追加しました
 msg_added	追加しました
-msg_removed	削除しました
-msg_renamed	名前を変更しました
 msg_blocked	ブロックしました
-msg_unblocked	ブロックを解除しました
-msg_open_chat_first	先にチャットを開いてから、その連絡先の名前を変更または削除してください。
 msg_invitation_link_empty	招待リンクが空です。
+msg_own_invitation	これはあなた自身の招待です。話したい相手に送ってください。
 msg_invitation_copied	招待をコピーしました
 msg_invitation_copied_join	招待をコピーしました。もう一方の端末の「参加」で貼り付けてください。
 msg_public_key_copied	公開鍵をコピーしました
