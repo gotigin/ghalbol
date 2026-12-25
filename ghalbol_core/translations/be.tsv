@@ -20,6 +20,7 @@ accept	Прыняць
 mute	Выкл. мікрафон
 end_call	Завяршыць
 block	Заблакіраваць
+unblock	Разблакіраваць
 voice_note	Галасавое паведамленне
 choose_file_short	Выбраць файл
 send	Адправіць
@@ -29,6 +30,9 @@ chats	Чаты
 invite	Запрасіць
 settings	Налады
 remove	Выдаліць
+rename	Перайменаваць
+remove_contact	Выдаліць кантакт
+remove_contact_body	{name} больш не будзе ў вашых кантактах. Паведамленні застануцца на гэтай прыладзе.
 share	Падзяліцца запрашэннем
 paste	Уставіць спасылку-запрашэнне
 paste_body	Устаўце спасылку ghalbol:// або https://ghalbol.com/connect/.
@@ -53,7 +57,6 @@ back	Назад
 join_go	Далучыцца
 add_go	Дадаць кантакт
 add_short	Дадаць
-toggle	Блакіроўка ўкл./выкл.
 refresh	Абнавіць
 show_key	Паказаць ключ
 change	Змяніць пароль
@@ -115,8 +118,6 @@ unmute	Укл. мікрафон
 send_a_file	Адправіць файл
 joining	Далучэнне…
 nav_blocked	Заблакіраваныя кантакты — людзі, якіх вы заблакіравалі на гэтай прыладзе
-contacts_help_no_chat	Спачатку адкрыйце чат, каб перайменаваць або выдаліць гэты кантакт. Каб перайменаваць, увядзіце новае імя ў полі «Бачнае імя» і націсніце «Захаваць»; каб выдаліць, пакіньце імя пустым і націсніце «Захаваць».
-contacts_help_open_chat	Адкрыты чат: {key}\nУвядзіце новае імя ў полі «Бачнае імя» → «Захаваць», каб перайменаваць.\nАчысціце імя і націсніце «Захаваць», каб выдаліць.
 show_qr_invitation	Паказаць QR-запрашэнне
 copy_invitation_link	Скапіяваць спасылку-запрашэнне
 copy_public_key	Скапіяваць адкрыты ключ
@@ -175,7 +176,6 @@ notify_update_body	Абнаўленне закрыла Ghal Bol. Націсні�
 biometric_prompt_title	Разблакіраваць Ghal Bol
 biometric_prompt_subtitle	Пацвердзіце біяметрыяй
 biometric_use_password	Увесці пароль
-fmt_error_detail	{reason} ({detail})
 err_camera	Не ўдалося скарыстацца камерай.
 err_video	Не ўдалося адправіць або паказаць відэа.
 err_sound	Не ўдалося запісаць або прайграць гук.
@@ -221,12 +221,9 @@ msg_could_not_start_join	Не ўдалося пачаць далучэнне.
 msg_joined	Вы далучыліся: {key}
 msg_contact_added	Кантакт дададзены
 msg_added	Дададзена
-msg_removed	Выдалена
-msg_renamed	Перайменавана
 msg_blocked	Заблакіравана
-msg_unblocked	Разблакіравана
-msg_open_chat_first	Спачатку адкрыйце чат, потым перайменуйце або выдаліце гэты кантакт.
 msg_invitation_link_empty	Спасылка-запрашэнне пустая.
+msg_own_invitation	Гэта ваша ўласнае запрашэнне. Адпраўце яго таму, з кім хочаце размаўляць.
 msg_invitation_copied	Запрашэнне скапіявана
 msg_invitation_copied_join	Запрашэнне скапіявана. Устаўце яго на іншай прыладзе ў раздзеле «Далучыцца».
 msg_public_key_copied	Адкрыты ключ скапіяваны
@@ -244,6 +241,7 @@ msg_empty_picture	Відарыс пусты.
 msg_file_path_not_allowed	Гэты шлях да файла забаронены.
 msg_chosen_file_too_large	Выбраны файл большы за {mb} MB
 msg_file_queued	Файл у чарзе на адпраўку
+msg_no_app_for_file	На гэтай прыладзе няма праграмы, якая можа адкрыць гэты файл.
 msg_downloading	Спампоўванне
 msg_resent	Адпраўлена паўторна
 msg_opened	Адкрыта
@@ -410,6 +408,9 @@ notify_on	Ghal Bol працуе — вы можаце атрымліваць п�
 
 # ——— First start ———
 first_start_note	Праграма рыхтуецца. Гэта патрэбна толькі пасля ўстаноўкі або абнаўлення.
+
+# ——— A newer version of the Linux package ———
+update_ready	Гатовая новая версія: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Суразмоўца вас не чуе. Націсніце, каб дазволіць мікрафон.

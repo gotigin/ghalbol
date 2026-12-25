@@ -22,6 +22,7 @@ accept	Gbà
 mute	Pa ohùn
 end_call	Parí ìpè
 block	Dènà
+unblock	Mú ìdènà kúrò
 voice_note	Àtẹ̀jíṣẹ́ ohùn
 choose_file_short	Yan fáìlì
 send	Fi ránṣẹ́
@@ -33,6 +34,9 @@ settings	Ètò
 
 # ——— Sheets ———
 remove	Yọ kúrò
+rename	Yí orúkọ padà
+remove_contact	Yọ olùbásọ̀rọ̀ kúrò
+remove_contact_body	{name} kò ní sí nínú àwọn olùbásọ̀rọ̀ rẹ mọ́. Àwọn ìfiránṣẹ́ wà lórí ẹ̀rọ yìí.
 share	Pín ìfiwépè
 paste	Lẹ ìlujá ìfiwépè
 paste_body	Lẹ ìlujá ghalbol:// tàbí https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Padà
 join_go	Darapọ̀
 add_go	Ṣàfikún olùbásọ̀rọ̀
 add_short	Ṣàfikún
-toggle	Dènà/Ṣí ìdènà
 refresh	Sọ di tuntun
 show_key	Fi kọ́kọ́rọ́ hàn
 change	Yí ọ̀rọ̀ ìgbaniwọlé padà
@@ -123,8 +126,6 @@ unmute	Ṣí ohùn
 send_a_file	Fi fáìlì ránṣẹ́
 joining	Ó ń darapọ̀…
 nav_blocked	Olùbásọ̀rọ̀ tí a dènà — àwọn ènìyàn tí o dènà lórí ẹ̀rọ yìí
-contacts_help_no_chat	Kọ́kọ́ ṣí ìjíròrò kan láti yí orúkọ olùbásọ̀rọ̀ náà padà tàbí yọ ọ́ kúrò. Tẹ orúkọ tuntun sí Orúkọ ìfihàn, lẹ́yìn náà Fi pamọ́ láti yí orúkọ padà; fi orúkọ sílẹ̀ ní òfo kí o sì Fi pamọ́ láti yọ ọ́ kúrò.
-contacts_help_open_chat	Ìjíròrò tí ó ṣí: {key}\nTẹ orúkọ tuntun sí Orúkọ ìfihàn → Fi pamọ́ láti yí orúkọ padà.\nPa orúkọ rẹ́ kí o sì Fi pamọ́ láti yọ ọ́ kúrò.
 
 # ——— Invite ———
 show_qr_invitation	Fi ìfiwépè QR hàn
@@ -190,8 +191,7 @@ biometric_prompt_title	Ṣí Ghal Bol sílẹ̀
 biometric_prompt_subtitle	Jẹ́rìí pẹ̀lú ìka tàbí ojú
 biometric_use_password	Lo ọ̀rọ̀ ìgbaniwọlé
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	A kò lè lo kámẹ́rà náà.
 err_video	A kò lè fi fídíò ránṣẹ́ tàbí fi hàn.
 err_sound	A kò lè gba ohùn sílẹ̀ tàbí dún un.
@@ -239,12 +239,9 @@ msg_could_not_start_join	A kò lè bẹ̀rẹ̀ ìdarapọ̀.
 msg_joined	O ti darapọ̀ mọ́ {key}
 msg_contact_added	A ti ṣàfikún olùbásọ̀rọ̀
 msg_added	A ti ṣàfikún
-msg_removed	A ti yọ ọ́ kúrò
-msg_renamed	A ti yí orúkọ padà
 msg_blocked	A ti dènà
-msg_unblocked	A ti mú ìdènà kúrò
-msg_open_chat_first	Kọ́kọ́ ṣí ìjíròrò kan, lẹ́yìn náà yí orúkọ olùbásọ̀rọ̀ náà padà tàbí yọ ọ́ kúrò.
 msg_invitation_link_empty	Ìlujá ìfiwépè ṣófo.
+msg_own_invitation	Ìfiwépè tìrẹ nìyí. Fi ránṣẹ́ sí ẹni tí o fẹ́ bá sọ̀rọ̀.
 msg_invitation_copied	A ti da ìfiwépè kọ
 msg_invitation_copied_join	A ti da ìfiwépè kọ. Lẹ ẹ́ sórí ẹ̀rọ kejì lábẹ́ Darapọ̀.
 msg_public_key_copied	A ti da kọ́kọ́rọ́ gbangba kọ
@@ -262,6 +259,7 @@ msg_empty_picture	Àwòrán náà ṣófo.
 msg_file_path_not_allowed	A kò gba ọ̀nà fáìlì yẹn láàyè.
 msg_chosen_file_too_large	Fáìlì tí o yàn tóbi ju {mb} MB lọ
 msg_file_queued	Fáìlì wà ní ìlà ìdúró
+msg_no_app_for_file	Kò sí áàpù lórí ẹ̀rọ yìí tó lè ṣí fáìlì yìí.
 msg_downloading	Ó ń gbà sílẹ̀
 msg_resent	A ti tún un fi ránṣẹ́
 msg_opened	A ti ṣí i
@@ -432,6 +430,9 @@ notify_on	Ghal Bol wà ní títàn — o lè gba àtẹ̀jíṣẹ́ àti ìpè
 
 # ——— First start ———
 first_start_note	A ń pèsè áàpù náà sílẹ̀. Èyí pọn dandan lẹ́yìn fífi sórí ẹ̀rọ tàbí àtúnṣe nìkan.
+
+# ——— A newer version of the Linux package ———
+update_ready	Ẹ̀yà tuntun ti ṣetán: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Ẹni kejì kò gbọ́ ọ. Tẹ̀ láti gba máíkì láyè.

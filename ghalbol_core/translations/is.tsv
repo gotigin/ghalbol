@@ -20,6 +20,7 @@ accept	Svara
 mute	Þagga
 end_call	Ljúka símtali
 block	Útiloka
+unblock	Aflétta útilokun
 voice_note	Talskilaboð
 choose_file_short	Velja skrá
 send	Senda
@@ -29,6 +30,9 @@ chats	Spjall
 invite	Bjóða
 settings	Stillingar
 remove	Fjarlægja
+rename	Endurnefna
+remove_contact	Fjarlægja tengilið
+remove_contact_body	{name} verður ekki lengur í tengiliðunum þínum. Skilaboðin verða áfram í þessu tæki.
 share	Deila boði
 paste	Líma boðstengil
 paste_body	Límdu ghalbol://- eða https://ghalbol.com/connect/-tengil.
@@ -53,7 +57,6 @@ back	Til baka
 join_go	Tengjast
 add_go	Bæta við tengilið
 add_short	Bæta við
-toggle	Víxla útilokun
 refresh	Endurnýja
 show_key	Sýna lykil
 change	Breyta lykilorði
@@ -115,8 +118,6 @@ unmute	Kveikja á hljóði
 send_a_file	Senda skrá
 joining	Tengist…
 nav_blocked	Útilokaðir tengiliðir — fólk sem þú útilokaðir á þessu tæki
-contacts_help_no_chat	Opnaðu fyrst spjall til að endurnefna eða fjarlægja þann tengilið. Sláðu inn nýtt nafn í Birtingarnafn og ýttu á Vista til að endurnefna; skildu nafnið eftir autt og ýttu á Vista til að fjarlægja.
-contacts_help_open_chat	Opið spjall: {key}\nSláðu inn nýtt nafn í Birtingarnafn → Vista til að endurnefna.\nHreinsaðu nafnið og ýttu á Vista til að fjarlægja.
 show_qr_invitation	Sýna QR-boð
 copy_invitation_link	Afrita boðstengil
 copy_public_key	Afrita dreifilykil
@@ -175,7 +176,6 @@ notify_update_body	Uppfærslan lokaði Ghal Bol. Ýttu hér til að opna forriti
 biometric_prompt_title	Opna Ghal Bol
 biometric_prompt_subtitle	Staðfestu með lífkennum
 biometric_use_password	Nota lykilorð
-fmt_error_detail	{reason} ({detail})
 err_camera	Ekki var hægt að nota myndavélina.
 err_video	Ekki var hægt að senda eða sýna myndskeið.
 err_sound	Ekki var hægt að taka upp eða spila hljóð.
@@ -221,12 +221,9 @@ msg_could_not_start_join	Ekki tókst að hefja tengingu.
 msg_joined	Tengt við {key}
 msg_contact_added	Tengilið bætt við
 msg_added	Bætt við
-msg_removed	Fjarlægt
-msg_renamed	Endurnefnt
 msg_blocked	Útilokað
-msg_unblocked	Útilokun aflétt
-msg_open_chat_first	Opnaðu fyrst spjall og endurnefndu eða fjarlægðu svo tengiliðinn.
 msg_invitation_link_empty	Boðstengillinn er auður.
+msg_own_invitation	Þetta er þitt eigið boð. Sendu það til þess sem þú vilt tala við.
 msg_invitation_copied	Boð afritað
 msg_invitation_copied_join	Boð afritað. Límdu það á hinu tækinu undir Tengjast.
 msg_public_key_copied	Dreifilykill afritaður
@@ -244,6 +241,7 @@ msg_empty_picture	Myndin er auð.
 msg_file_path_not_allowed	Þessi skráarslóð er ekki leyfð.
 msg_chosen_file_too_large	Valda skráin er stærri en {mb} MB
 msg_file_queued	Skrá í biðröð
+msg_no_app_for_file	Ekkert forrit í þessu tæki getur opnað þessa skrá.
 msg_downloading	Sækir
 msg_resent	Sent aftur
 msg_opened	Opnað
@@ -410,6 +408,9 @@ notify_on	Kveikt er á Ghal Bol — þú getur tekið á móti skilaboðum og s�
 
 # ——— First start ———
 first_start_note	Verið er að undirbúa forritið. Þess þarf aðeins eftir uppsetningu eða uppfærslu.
+
+# ——— A newer version of the Linux package ———
+update_ready	Ný útgáfa er tilbúin: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Hinn aðilinn heyrir ekki í þér. Ýttu til að leyfa hljóðnemann.

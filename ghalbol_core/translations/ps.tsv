@@ -22,6 +22,7 @@ accept	منل
 mute	غلی کول
 end_call	زنګ پای ته ورسوئ
 block	بلاک
+unblock	بلاک لرې کړئ
 voice_note	غږیز پیغام
 choose_file_short	فایل وټاکئ
 send	ولېږئ
@@ -33,6 +34,9 @@ settings	ترتیبات
 
 # ——— Sheets ———
 remove	لرې کړئ
+rename	نوم بدل کړئ
+remove_contact	اړیکه لرې کړئ
+remove_contact_body	{name} به نور ستاسو په اړیکو کې نه وي. پیغامونه په دې وسیله کې پاتې کېږي.
 share	بلنه شریکه کړئ
 paste	د بلنې لینک پېست کړئ
 paste_body	یو ghalbol:// یا https://ghalbol.com/connect/ لینک پېست کړئ.
@@ -57,7 +61,6 @@ back	شاته
 join_go	ګډون وکړئ
 add_go	اړیکه زیاته کړئ
 add_short	زیات کړئ
-toggle	بلاک بدل کړئ
 refresh	تازه کړئ
 show_key	کیلي وښایئ
 change	پټنوم بدل کړئ
@@ -123,8 +126,6 @@ unmute	غږ خلاص کړئ
 send_a_file	فایل ولېږئ
 joining	ګډون کېږي…
 nav_blocked	بلاک شوې اړیکې — هغه کسان چې په دې وسیله کې مو بلاک کړي
-contacts_help_no_chat	د یوې اړیکې د نوم بدلولو یا لرې کولو لپاره لومړی د هغې چیټ خلاص کړئ. د نوم بدلولو لپاره په «ښکاره نوم» کې نوی نوم ولیکئ او «خوندي کړئ» ټک کړئ؛ د لرې کولو لپاره نوم تش پرېږدئ او «خوندي کړئ» ټک کړئ.
-contacts_help_open_chat	خلاص چیټ: {key}\nپه «ښکاره نوم» کې نوی نوم ولیکئ ← «خوندي کړئ» د نوم بدلولو لپاره.\nنوم پاک کړئ او «خوندي کړئ» ټک کړئ ترڅو لرې شي.
 
 # ——— Invite ———
 show_qr_invitation	د QR بلنه وښایئ
@@ -190,8 +191,7 @@ biometric_prompt_title	Ghal Bol خلاص کړئ
 biometric_prompt_subtitle	د ګوتې نښې یا مخ په واسطه تایید کړئ
 biometric_use_password	پټنوم وکاروئ
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	کمره ونه کارول شوه.
 err_video	ویډیو ونه لېږل شوه یا ونه ښودل شوه.
 err_sound	غږ ثبت یا غږول نه شو.
@@ -239,12 +239,9 @@ msg_could_not_start_join	ګډون پیل نه شو.
 msg_joined	له {key} سره ګډون وشو
 msg_contact_added	اړیکه زیاته شوه
 msg_added	زیات شو
-msg_removed	لرې شو
-msg_renamed	نوم بدل شو
 msg_blocked	بلاک شو
-msg_unblocked	بلاک لرې شو
-msg_open_chat_first	لومړی یو چیټ خلاص کړئ، بیا د هغې اړیکې نوم بدل کړئ یا یې لرې کړئ.
 msg_invitation_link_empty	د بلنې لینک تش دی.
+msg_own_invitation	دا ستاسو خپله بلنه ده. هغه چا ته یې ولېږئ چې خبرې ورسره کول غواړئ.
 msg_invitation_copied	بلنه کاپي شوه
 msg_invitation_copied_join	بلنه کاپي شوه. په بله وسیله کې یې د «ګډون» لاندې پېست کړئ.
 msg_public_key_copied	عامه کیلي کاپي شوه
@@ -262,6 +259,7 @@ msg_empty_picture	انځور تش دی.
 msg_file_path_not_allowed	د دې فایل لاره اجازه نه لري.
 msg_chosen_file_too_large	ټاکل شوی فایل له {mb} MB لوی دی
 msg_file_queued	فایل په کتار کې دی
+msg_no_app_for_file	په دې وسیله کې داسې اپ نشته چې دا فایل خلاص کړي.
 msg_downloading	ډاونلوډ کېږي
 msg_resent	بیا ولېږل شو
 msg_opened	خلاص شو
@@ -432,6 +430,9 @@ notify_on	Ghal Bol چالان دی — تاسو پیغامونه او زنګون
 
 # ——— First start ———
 first_start_note	اپلیکېشن چمتو کېږي. دا یوازې له نصبولو یا تازه کولو وروسته اړین دی.
+
+# ——— A newer version of the Linux package ———
+update_ready	نوې نسخه چمتو ده: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	بل کس ستاسو غږ نه اوري. د مایکروفون د اجازې لپاره یې کېکاږئ.

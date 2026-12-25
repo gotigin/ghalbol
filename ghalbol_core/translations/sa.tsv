@@ -20,6 +20,7 @@ accept	स्वीकरोतु
 mute	मौनम्
 end_call	आह्वानं समापयतु
 block	अवरुणद्धु
+unblock	अवरोधं निवारयतु
 voice_note	ध्वनि-सन्देशः
 choose_file_short	सञ्चिकां चिनोतु
 send	प्रेषयतु
@@ -29,6 +30,9 @@ chats	संवादाः
 invite	आमन्त्रणम्
 settings	सेटिंग्स्
 remove	अपसारयतु
+rename	नाम परिवर्तयतु
+remove_contact	सम्पर्कम् अपसारयतु
+remove_contact_body	{name} इतः परं भवतः सम्पर्केषु न भविष्यति। सन्देशाः अस्मिन् उपकरणे तिष्ठन्ति।
 share	आमन्त्रणं प्रेषयतु
 paste	आमन्त्रण-लिङ्कं स्थापयतु
 paste_body	ghalbol:// अथवा https://ghalbol.com/connect/ लिङ्कं स्थापयतु।
@@ -53,7 +57,6 @@ back	पृष्ठतः
 join_go	सम्मिलतु
 add_go	सम्पर्कं योजयतु
 add_short	योजयतु
-toggle	अवरोधं परिवर्तयतु
 refresh	नवीकरोतु
 show_key	कुञ्चिकां दर्शयतु
 change	गुप्तशब्दं परिवर्तयतु
@@ -115,8 +118,6 @@ unmute	मौनं त्यजतु
 send_a_file	सञ्चिकां प्रेषयतु
 joining	सम्मिल्यते…
 nav_blocked	अवरुद्धाः सम्पर्काः — ये भवता अस्मिन् उपकरणे अवरुद्धाः
-contacts_help_no_chat	तस्य सम्पर्कस्य नाम परिवर्तयितुम् अपसारयितुं वा प्रथमं तस्य संवादम् उद्घाटयतु। नाम परिवर्तयितुं «प्रदर्श्य-नाम» इत्यत्र नूतनं नाम लिखित्वा «रक्षतु» स्पृशतु; अपसारयितुं नाम रिक्तं कृत्वा «रक्षतु» स्पृशतु।
-contacts_help_open_chat	उद्घाटितः संवादः: {key}\n«प्रदर्श्य-नाम» इत्यत्र नूतनं नाम लिखतु → नामपरिवर्तनाय «रक्षतु»।\nनाम मार्जयित्वा «रक्षतु» स्पृष्टे सम्पर्कः अपसार्यते।
 show_qr_invitation	QR आमन्त्रणं दर्शयतु
 copy_invitation_link	आमन्त्रण-लिङ्कं प्रतिलिखतु
 copy_public_key	सार्वजनिक-कुञ्चिकां प्रतिलिखतु
@@ -175,7 +176,6 @@ notify_update_body	नवीकरणेन Ghal Bol पिहितम्। �
 biometric_prompt_title	Ghal Bol अनलॉक करोतु
 biometric_prompt_subtitle	बायोमेट्रिक-द्वारा पुष्टिं करोतु
 biometric_use_password	गुप्तशब्दम् उपयुङ्क्ताम्
-fmt_error_detail	{reason} ({detail})
 err_camera	कैमरायाः उपयोगः कर्तुं न शक्यते स्म।
 err_video	चलचित्रं प्रेषयितुं दर्शयितुं वा न शक्यते स्म।
 err_sound	ध्वनिः अभिलेखयितुं वादयितुं वा न शक्यते स्म।
@@ -221,12 +221,9 @@ msg_could_not_start_join	सम्मेलनम् आरब्धुं न �
 msg_joined	{key} सह सम्मिलितम्
 msg_contact_added	सम्पर्कः योजितः
 msg_added	योजितम्
-msg_removed	अपसारितम्
-msg_renamed	नाम परिवर्तितम्
 msg_blocked	अवरुद्धम्
-msg_unblocked	अवरोधः निवारितः
-msg_open_chat_first	प्रथमं संवादम् उद्घाटयतु, ततः तस्य सम्पर्कस्य नाम परिवर्तयतु अथवा तम् अपसारयतु।
 msg_invitation_link_empty	आमन्त्रण-लिङ्कं रिक्तम् अस्ति।
+msg_own_invitation	इदं भवतः स्वकीयम् आमन्त्रणम्। येन सह सम्भाषितुम् इच्छति तस्मै प्रेषयतु।
 msg_invitation_copied	आमन्त्रणं प्रतिलिखितम्
 msg_invitation_copied_join	आमन्त्रणं प्रतिलिखितम्। अन्यस्मिन् उपकरणे «सम्मिलतु» इत्यत्र स्थापयतु।
 msg_public_key_copied	सार्वजनिक-कुञ्चिका प्रतिलिखिता
@@ -244,6 +241,7 @@ msg_empty_picture	चित्रं रिक्तम् अस्ति।
 msg_file_path_not_allowed	तस्याः सञ्चिकायाः मार्गः अनुमतः नास्ति।
 msg_chosen_file_too_large	चिता सञ्चिका {mb} MB तः बृहत्तरा अस्ति
 msg_file_queued	सञ्चिका पङ्क्तौ स्थापिता
+msg_no_app_for_file	अस्मिन् उपकरणे एतां सञ्चिकाम् उद्घाटयितुं समर्थः अनुप्रयोगः नास्ति।
 msg_downloading	अवारोप्यते
 msg_resent	पुनः प्रेषितम्
 msg_opened	उद्घाटितम्
@@ -410,6 +408,9 @@ notify_on	Ghal Bol सक्रियम् अस्ति — भवान् 
 
 # ——— First start ———
 first_start_note	अनुप्रयोगः सज्जीक्रियते। एतत् केवलं स्थापनात् नवीकरणात् वा परम् आवश्यकम्।
+
+# ——— A newer version of the Linux package ———
+update_ready	नूतनं संस्करणं सज्जम्: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	अन्यः जनः भवन्तं श्रोतुं न शक्नोति। माइक्रोफोनम् अनुमन्तुं स्पृशतु।

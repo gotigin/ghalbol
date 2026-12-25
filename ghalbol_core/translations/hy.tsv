@@ -22,6 +22,7 @@ accept	Պատասխանել
 mute	Անջատել ձայնը
 end_call	Ավարտել զանգը
 block	Արգելափակել
+unblock	Հանել արգելափակումը
 voice_note	Ձայնային հաղորդագրություն
 choose_file_short	Ընտրել ֆայլ
 send	Ուղարկել
@@ -33,6 +34,9 @@ settings	Կարգավորումներ
 
 # ——— Sheets ———
 remove	Հեռացնել
+rename	Վերանվանել
+remove_contact	Հեռացնել կոնտակտը
+remove_contact_body	{name}-ն այլևս ձեր կոնտակտներում չի լինի։ Հաղորդագրությունները մնում են այս սարքում։
 share	Կիսվել հրավերով
 paste	Տեղադրել հրավերի հղումը
 paste_body	Տեղադրեք ghalbol:// կամ https://ghalbol.com/connect/ հղում։
@@ -57,7 +61,6 @@ back	Հետ
 join_go	Միանալ
 add_go	Ավելացնել կոնտակտ
 add_short	Ավելացնել
-toggle	Արգելափակել/ապաարգելափակել
 refresh	Թարմացնել
 show_key	Ցույց տալ բանալին
 change	Փոխել գաղտնաբառը
@@ -123,8 +126,6 @@ unmute	Միացնել ձայնը
 send_a_file	Ուղարկել ֆայլ
 joining	Միանում է…
 nav_blocked	Արգելափակված կոնտակտներ — մարդիկ, ում արգելափակել եք այս սարքում
-contacts_help_no_chat	Նախ բացեք զրույցը՝ այդ կոնտակտը վերանվանելու կամ հեռացնելու համար։ Վերանվանելու համար «Ցուցադրվող անուն» դաշտում գրեք նոր անուն և սեղմեք «Պահել»․ հեռացնելու համար թողեք անունը դատարկ և սեղմեք «Պահել»։
-contacts_help_open_chat	Բաց զրույց՝ {key}\nՎերանվանելու համար «Ցուցադրվող անուն» դաշտում գրեք նոր անուն → «Պահել»։\nՀեռացնելու համար ջնջեք անունը և սեղմեք «Պահել»։
 
 # ——— Invite ———
 show_qr_invitation	Ցույց տալ QR հրավերը
@@ -190,8 +191,7 @@ biometric_prompt_title	Ապակողպել Ghal Bol-ը
 biometric_prompt_subtitle	Հաստատեք կենսաչափությամբ
 biometric_use_password	Օգտագործել գաղտնաբառը
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Չհաջողվեց օգտագործել տեսախցիկը։
 err_video	Չհաջողվեց ուղարկել կամ ցուցադրել տեսանյութը։
 err_sound	Չհաջողվեց ձայնագրել կամ նվագարկել ձայնը։
@@ -239,12 +239,9 @@ msg_could_not_start_join	Չհաջողվեց սկսել միացումը։
 msg_joined	Միացաք՝ {key}
 msg_contact_added	Կոնտակտն ավելացվեց
 msg_added	Ավելացվեց
-msg_removed	Հեռացվեց
-msg_renamed	Վերանվանվեց
 msg_blocked	Արգելափակվեց
-msg_unblocked	Արգելափակումը հանվեց
-msg_open_chat_first	Նախ բացեք զրույցը, ապա վերանվանեք կամ հեռացրեք այդ կոնտակտը։
 msg_invitation_link_empty	Հրավերի հղումը դատարկ է։
+msg_own_invitation	Սա ձեր սեփական հրավերն է։ Ուղարկեք այն մարդուն, ում հետ ուզում եք խոսել։
 msg_invitation_copied	Հրավերը պատճենվեց
 msg_invitation_copied_join	Հրավերը պատճենվեց։ Տեղադրեք այն մյուս սարքում՝ «Միանալ» բաժնում։
 msg_public_key_copied	Հանրային բանալին պատճենվեց
@@ -262,6 +259,7 @@ msg_empty_picture	Նկարը դատարկ է։
 msg_file_path_not_allowed	Ֆայլի այդ ուղին թույլատրված չէ։
 msg_chosen_file_too_large	Ընտրված ֆայլը {mb} MB-ից մեծ է
 msg_file_queued	Ֆայլը հերթագրվեց
+msg_no_app_for_file	Այս սարքում չկա հավելված, որը կարող է բացել այս ֆայլը։
 msg_downloading	Ներբեռնվում է
 msg_resent	Կրկին ուղարկվեց
 msg_opened	Բացվեց
@@ -432,6 +430,9 @@ notify_on	Ghal Bol-ը միացված է — կարող եք ստանալ հաղ�
 
 # ——— First start ———
 first_start_note	Հավելվածը պատրաստվում է։ Սա անհրաժեշտ է միայն տեղադրումից կամ թարմացումից հետո։
+
+# ——— A newer version of the Linux package ———
+update_ready	Նոր տարբերակը պատրաստ է՝ {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Մյուս անձը ձեզ չի լսում։ Հպեք՝ խոսափողը թույլատրելու համար։

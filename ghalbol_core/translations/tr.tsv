@@ -22,6 +22,7 @@ accept	Kabul et
 mute	Sesi kapat
 end_call	Aramayı bitir
 block	Engelle
+unblock	Engeli kaldır
 voice_note	Sesli mesaj
 choose_file_short	Dosya seç
 send	Gönder
@@ -33,6 +34,9 @@ settings	Ayarlar
 
 # ——— Sheets ———
 remove	Kaldır
+rename	Yeniden adlandır
+remove_contact	Kişiyi kaldır
+remove_contact_body	{name} artık kişilerinizde olmayacak. Mesajlar bu cihazda kalır.
 share	Daveti paylaş
 paste	Davet bağlantısını yapıştır
 paste_body	Bir ghalbol:// veya https://ghalbol.com/connect/ bağlantısı yapıştırın.
@@ -57,7 +61,6 @@ back	Geri
 join_go	Katıl
 add_go	Kişi ekle
 add_short	Ekle
-toggle	Engeli değiştir
 refresh	Yenile
 show_key	Anahtarı göster
 change	Parolayı değiştir
@@ -123,8 +126,6 @@ unmute	Sesi aç
 send_a_file	Dosya gönder
 joining	Katılınıyor…
 nav_blocked	Engellenen kişiler — bu cihazda engellediğiniz kişiler
-contacts_help_no_chat	Bir kişiyi yeniden adlandırmak veya kaldırmak için önce sohbetini açın. Yeniden adlandırmak için Görünen ad alanına yeni adı yazıp Kaydet'e dokunun; kaldırmak için adı boş bırakıp Kaydet'e dokunun.
-contacts_help_open_chat	Açık sohbet: {key}\nYeniden adlandırmak için Görünen ad alanına yeni adı yazın → Kaydet.\nKaldırmak için adı silin ve Kaydet'e dokunun.
 
 # ——— Invite ———
 show_qr_invitation	QR daveti göster
@@ -190,8 +191,7 @@ biometric_prompt_title	Ghal Bol kilidini aç
 biometric_prompt_subtitle	Biyometriyle onaylayın
 biometric_use_password	Parola kullan
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamera kullanılamadı.
 err_video	Video gönderilemedi veya gösterilemedi.
 err_sound	Ses kaydedilemedi veya çalınamadı.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Katılma başlatılamadı.
 msg_joined	Katılındı: {key}
 msg_contact_added	Kişi eklendi
 msg_added	Eklendi
-msg_removed	Kaldırıldı
-msg_renamed	Yeniden adlandırıldı
 msg_blocked	Engellendi
-msg_unblocked	Engel kaldırıldı
-msg_open_chat_first	Önce bir sohbet açın, ardından o kişiyi yeniden adlandırın veya kaldırın.
 msg_invitation_link_empty	Davet bağlantısı boş.
+msg_own_invitation	Bu sizin kendi davetiniz. Konuşmak istediğiniz kişiye gönderin.
 msg_invitation_copied	Davet kopyalandı
 msg_invitation_copied_join	Davet kopyalandı. Diğer cihazda Katıl bölümüne yapıştırın.
 msg_public_key_copied	Açık anahtar kopyalandı
@@ -262,6 +259,7 @@ msg_empty_picture	Resim boş.
 msg_file_path_not_allowed	Bu dosya yoluna izin verilmiyor.
 msg_chosen_file_too_large	Seçilen dosya {mb} MB'tan büyük
 msg_file_queued	Dosya sıraya alındı
+msg_no_app_for_file	Bu cihazda bu dosyayı açabilecek bir uygulama yok.
 msg_downloading	İndiriliyor
 msg_resent	Yeniden gönderildi
 msg_opened	Açıldı
@@ -432,6 +430,9 @@ notify_on	Ghal Bol açık — mesaj ve arama alabilirsiniz
 
 # ——— First start ———
 first_start_note	Uygulama hazırlanıyor. Bu yalnızca yükleme veya güncelleme sonrasında gerekir.
+
+# ——— A newer version of the Linux package ———
+update_ready	Yeni bir sürüm hazır: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Karşıdaki kişi sizi duyamıyor. Mikrofona izin vermek için dokunun.

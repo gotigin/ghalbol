@@ -21,6 +21,7 @@ impl MatchEvent for App {
         self.on_message_actions(cx, actions);
         self.on_help_actions(cx, actions);
         self.on_copies_actions(cx, actions);
+        self.on_contact_actions(cx, actions);
         self.sync_algorithm(cx);
         if let Some(text) = self.ui.text_input(cx, ids!(password_input)).changed(actions) {
             self.password = text;
@@ -197,7 +198,7 @@ impl MatchEvent for App {
             if let Some(session) = self.session.clone() {
                 let alias = host::local_display_name(&self.namespace);
                 let msg = match host::invite_links(
-                    &session.public_key_hex,
+                    &session.identity_wire,
                     if alias.is_empty() {
                         None
                     } else {
@@ -215,7 +216,7 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(key_copy_button)).clicked(actions) {
             if let Some(session) = self.session.clone() {
-                let msg = match copy_to_clipboard(cx, &session.public_key_hex) {
+                let msg = match copy_to_clipboard(cx, &session.identity_wire) {
                     Ok(()) => i18n::tr("msg_public_key_copied"),
                     Err(e) => i18n::shown_error(&e),
                 };
@@ -410,7 +411,7 @@ impl MatchEvent for App {
             if let Err(e) =
                 host::set_contact_hide_address(&self.namespace, &self.open_peer, hide)
             {
-                self.sync_contact_hide_address(cx);
+                self.sync_contact_rows(cx);
                 self.show_chat_error(cx, e);
             }
         }

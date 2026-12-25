@@ -22,6 +22,7 @@ accept	ᱦᱟᱛᱟᱣ ᱢᱮ
 mute	ᱟᱲᱟᱝ ᱵᱚᱸᱫᱚ
 end_call	ᱠᱚᱞ ᱵᱚᱸᱫᱚ ᱢᱮ
 block	ᱵᱞᱚᱠ ᱢᱮ
+unblock	ᱵᱞᱚᱠ ᱚᱪᱚᱜ ᱢᱮ
 voice_note	ᱟᱲᱟᱝ ᱠᱷᱚᱵᱚᱨ
 choose_file_short	ᱯᱷᱟᱭᱤᱞ ᱵᱟᱪᱷᱟᱣ
 send	ᱠᱩᱞ ᱢᱮ
@@ -33,6 +34,9 @@ settings	ᱥᱮᱴᱤᱝ
 
 # ——— Sheets ———
 remove	ᱚᱪᱚᱜ ᱢᱮ
+rename	ᱧᱩᱛᱩᱢ ᱵᱚᱫᱚᱞ ᱢᱮ
+remove_contact	ᱡᱚᱜᱟᱡᱚᱜ ᱚᱪᱚᱜ ᱢᱮ
+remove_contact_body	{name} ᱫᱚ ᱟᱢᱟᱜ ᱡᱚᱜᱟᱡᱚᱜ ᱨᱮ ᱵᱟᱭ ᱛᱟᱦᱮᱸᱱᱟ᱾ ᱢᱮᱥᱮᱡᱽ ᱠᱚ ᱱᱚᱶᱟ ᱰᱤᱵᱷᱟᱤᱥ ᱨᱮ ᱛᱟᱦᱮᱸᱱᱟ᱾
 share	ᱱᱮᱣᱛᱟ ᱦᱟᱹᱴᱤᱧ ᱢᱮ
 paste	ᱱᱮᱣᱛᱟ ᱞᱤᱝᱠ ᱯᱮᱥᱴ ᱢᱮ
 paste_body	ghalbol:// ᱟᱨᱵᱟᱝ https://ghalbol.com/connect/ ᱞᱤᱝᱠ ᱯᱮᱥᱴ ᱢᱮ᱾
@@ -57,7 +61,6 @@ back	ᱨᱩᱣᱟᱹᱲ ᱢᱮ
 join_go	ᱡᱚᱲᱟᱣᱚᱜ ᱢᱮ
 add_go	ᱡᱚᱜᱟᱡᱚᱜ ᱥᱮᱞᱮᱫ ᱢᱮ
 add_short	ᱥᱮᱞᱮᱫ ᱢᱮ
-toggle	ᱵᱞᱚᱠ / ᱡᱷᱤᱡᱽ
 refresh	ᱛᱟᱹᱯᱤᱥ ᱢᱮ
 show_key	ᱠᱤ ᱩᱫᱩᱜ ᱢᱮ
 change	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱚᱫᱚᱞ
@@ -123,8 +126,6 @@ unmute	ᱟᱲᱟᱝ ᱪᱟᱹᱞᱩ
 send_a_file	ᱯᱷᱟᱭᱤᱞ ᱠᱩᱞ ᱢᱮ
 joining	ᱡᱚᱲᱟᱣᱚᱜ ᱠᱟᱱᱟ…
 nav_blocked	ᱵᱞᱚᱠ ᱟᱠᱟᱱ ᱡᱚᱜᱟᱡᱚᱜ ᱠᱚ — ᱱᱚᱶᱟ ᱰᱤᱵᱟᱭᱤᱥ ᱨᱮ ᱟᱢ ᱵᱞᱚᱠ ᱟᱠᱟᱫ ᱦᱚᱲ ᱠᱚ
-contacts_help_no_chat	ᱡᱚᱜᱟᱡᱚᱜ ᱨᱮᱭᱟᱜ ᱧᱩᱛᱩᱢ ᱵᱚᱫᱚᱞ ᱟᱨᱵᱟᱝ ᱚᱪᱚᱜ ᱞᱟᱹᱜᱤᱫ ᱢᱟᱲᱟᱝ ᱚᱱᱟᱜ ᱪᱮᱴ ᱡᱷᱤᱡᱽ ᱢᱮ᱾ ᱧᱮᱞᱚᱜ ᱧᱩᱛᱩᱢ ᱨᱮ ᱱᱟᱶᱟ ᱧᱩᱛᱩᱢ ᱚᱞ ᱠᱟᱛᱮ ᱥᱟᱸᱪᱟᱣ ᱴᱮᱯ ᱠᱷᱟᱱ ᱧᱩᱛᱩᱢ ᱵᱚᱫᱚᱞᱚᱜᱼᱟ; ᱧᱩᱛᱩᱢ ᱠᱷᱟᱹᱞᱤ ᱫᱚᱦᱚ ᱠᱟᱛᱮ ᱥᱟᱸᱪᱟᱣ ᱴᱮᱯ ᱠᱷᱟᱱ ᱚᱪᱚᱜᱚᱜᱼᱟ᱾
-contacts_help_open_chat	ᱡᱷᱤᱡᱽ ᱪᱮᱴ: {key}\nᱧᱮᱞᱚᱜ ᱧᱩᱛᱩᱢ ᱨᱮ ᱱᱟᱶᱟ ᱧᱩᱛᱩᱢ ᱚᱞ ᱢᱮ → ᱧᱩᱛᱩᱢ ᱵᱚᱫᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱥᱟᱸᱪᱟᱣ᱾\nᱧᱩᱛᱩᱢ ᱢᱮᱴᱟᱣ ᱠᱟᱛᱮ ᱥᱟᱸᱪᱟᱣ ᱴᱮᱯ ᱠᱷᱟᱱ ᱚᱪᱚᱜᱚᱜᱼᱟ᱾
 
 # ——— Invite ———
 show_qr_invitation	QR ᱱᱮᱣᱛᱟ ᱩᱫᱩᱜ ᱢᱮ
@@ -190,8 +191,7 @@ biometric_prompt_title	Ghal Bol ᱡᱷᱤᱡᱽ ᱢᱮ
 biometric_prompt_subtitle	ᱵᱟᱭᱳᱢᱮᱴᱨᱤᱠ ᱛᱮ ᱥᱟᱹᱨᱤ ᱢᱮ
 biometric_use_password	ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱵᱮᱵᱷᱟᱨ ᱢᱮ
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	ᱠᱮᱢᱮᱨᱟ ᱵᱮᱵᱷᱟᱨ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱮᱱᱟ᱾
 err_video	ᱣᱤᱰᱤᱭᱳ ᱠᱩᱞ ᱟᱨᱵᱟᱝ ᱩᱫᱩᱜ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱮᱱᱟ᱾
 err_sound	ᱥᱟᱰᱮ ᱨᱮᱠᱚᱨᱰ ᱟᱨᱵᱟᱝ ᱵᱟᱡᱟᱣ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱮᱱᱟ᱾
@@ -239,12 +239,9 @@ msg_could_not_start_join	ᱡᱚᱲᱟᱣ ᱮᱦᱚᱵ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟ
 msg_joined	{key} ᱥᱟᱶ ᱡᱚᱲᱟᱣ ᱮᱱᱟ
 msg_contact_added	ᱡᱚᱜᱟᱡᱚᱜ ᱥᱮᱞᱮᱫ ᱮᱱᱟ
 msg_added	ᱥᱮᱞᱮᱫ ᱮᱱᱟ
-msg_removed	ᱚᱪᱚᱜ ᱮᱱᱟ
-msg_renamed	ᱧᱩᱛᱩᱢ ᱵᱚᱫᱚᱞ ᱮᱱᱟ
 msg_blocked	ᱵᱞᱚᱠ ᱮᱱᱟ
-msg_unblocked	ᱵᱞᱚᱠ ᱚᱪᱚᱜ ᱮᱱᱟ
-msg_open_chat_first	ᱢᱟᱲᱟᱝ ᱢᱤᱫᱴᱟᱹᱝ ᱪᱮᱴ ᱡᱷᱤᱡᱽ ᱢᱮ, ᱛᱟᱭᱚᱢ ᱚᱱᱟ ᱡᱚᱜᱟᱡᱚᱜ ᱨᱮᱭᱟᱜ ᱧᱩᱛᱩᱢ ᱵᱚᱫᱚᱞ ᱢᱮ ᱟᱨᱵᱟᱝ ᱚᱪᱚᱜ ᱢᱮ᱾
 msg_invitation_link_empty	ᱱᱮᱣᱛᱟ ᱞᱤᱝᱠ ᱠᱷᱟᱹᱞᱤ ᱜᱮᱭᱟ᱾
+msg_own_invitation	ᱱᱚᱣᱟ ᱫᱚ ᱟᱢᱟᱜ ᱱᱤᱡᱟᱨᱟᱜ ᱱᱮᱣᱛᱟ ᱠᱟᱱᱟ᱾ ᱚᱠᱚᱭ ᱥᱟᱶ ᱨᱚᱲ ᱥᱟᱱᱟᱢ ᱠᱟᱱᱟ ᱩᱱᱤ ᱴᱷᱮᱱ ᱠᱩᱞ ᱢᱮ᱾
 msg_invitation_copied	ᱱᱮᱣᱛᱟ ᱱᱚᱠᱚᱞ ᱮᱱᱟ
 msg_invitation_copied_join	ᱱᱮᱣᱛᱟ ᱱᱚᱠᱚᱞ ᱮᱱᱟ᱾ ᱮᱴᱟᱜ ᱰᱤᱵᱟᱭᱤᱥ ᱨᱮ ᱡᱚᱲᱟᱣᱚᱜ ᱛᱮ ᱯᱮᱥᱴ ᱢᱮ᱾
 msg_public_key_copied	ᱯᱟᱵᱞᱤᱠ ᱠᱤ ᱱᱚᱠᱚᱞ ᱮᱱᱟ
@@ -262,6 +259,7 @@ msg_empty_picture	ᱪᱤᱛᱟᱹᱨ ᱠᱷᱟᱹᱞᱤ ᱜᱮᱭᱟ᱾
 msg_file_path_not_allowed	ᱱᱚᱶᱟ ᱯᱷᱟᱭᱤᱞ ᱯᱟᱛᱷ ᱨᱮᱭᱟᱜ ᱦᱩᱠᱩᱢ ᱵᱟᱱᱩᱜᱼᱟ᱾
 msg_chosen_file_too_large	ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱱ ᱯᱷᱟᱭᱤᱞ {mb} MB ᱠᱷᱚᱱ ᱢᱟᱨᱟᱝ ᱜᱮᱭᱟ
 msg_file_queued	ᱯᱷᱟᱭᱤᱞ ᱠᱩᱞ ᱞᱟᱹᱜᱤᱫ ᱛᱟᱹᱝᱜᱤ ᱠᱟᱱᱟ
+msg_no_app_for_file	ᱱᱚᱶᱟ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱨᱮ ᱱᱚᱶᱟ ᱯᱷᱟᱭᱤᱞ ᱡᱷᱤᱡ ᱫᱟᱲᱮᱭᱟᱜ ᱮᱯ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾
 msg_downloading	ᱰᱟᱣᱩᱱᱞᱚᱰ ᱦᱩᱭ ᱠᱟᱱᱟ
 msg_resent	ᱫᱚᱦᱲᱟ ᱠᱩᱞ ᱮᱱᱟ
 msg_opened	ᱡᱷᱤᱡᱽ ᱮᱱᱟ
@@ -432,6 +430,9 @@ notify_on	Ghal Bol ᱪᱟᱹᱞᱩ ᱢᱮᱱᱟᱜᱼᱟ — ᱠᱷᱚᱵᱚᱨ 
 
 # ——— First start ———
 first_start_note	ᱮᱯ ᱥᱟᱯᱲᱟᱣᱜ ᱠᱟᱱᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱤᱱᱥᱴᱚᱞ ᱟᱨ ᱵᱟᱝ ᱟᱯᱰᱮᱴ ᱛᱟᱭᱚᱢ ᱜᱮ ᱞᱟᱹᱠᱛᱤᱜᱼᱟ᱾
+
+# ——— A newer version of the Linux package ———
+update_ready	ᱱᱟᱶᱟ ᱵᱷᱟᱨᱥᱚᱱ ᱥᱟᱯᱲᱟᱣ ᱟᱠᱟᱱᱟ: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	ᱮᱴᱟᱜ ᱦᱚᱲ ᱟᱢᱟᱜ ᱟᱲᱟᱝ ᱵᱟᱭ ᱟᱧᱡᱚᱢ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱱᱟ᱾ ᱢᱟᱭᱤᱠ ᱮᱢ ᱪᱷᱟᱹᱲ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟᱭ ᱢᱮ᱾

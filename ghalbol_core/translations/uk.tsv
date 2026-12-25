@@ -20,6 +20,7 @@ accept	Прийняти
 mute	Вимк. мікрофон
 end_call	Завершити
 block	Заблокувати
+unblock	Розблокувати
 voice_note	Голосове повідомлення
 choose_file_short	Вибрати файл
 send	Надіслати
@@ -29,6 +30,9 @@ chats	Чати
 invite	Запросити
 settings	Налаштування
 remove	Видалити
+rename	Перейменувати
+remove_contact	Видалити контакт
+remove_contact_body	{name} більше не буде у ваших контактах. Повідомлення залишаться на цьому пристрої.
 share	Поділитися запрошенням
 paste	Вставити посилання-запрошення
 paste_body	Вставте посилання ghalbol:// або https://ghalbol.com/connect/.
@@ -53,7 +57,6 @@ back	Назад
 join_go	Приєднатися
 add_go	Додати контакт
 add_short	Додати
-toggle	Блокування увімк./вимк.
 refresh	Оновити
 show_key	Показати ключ
 change	Змінити пароль
@@ -115,8 +118,6 @@ unmute	Увімк. мікрофон
 send_a_file	Надіслати файл
 joining	Приєднання…
 nav_blocked	Заблоковані контакти — люди, яких ви заблокували на цьому пристрої
-contacts_help_no_chat	Спершу відкрийте чат, щоб перейменувати або видалити цей контакт. Щоб перейменувати, введіть нове ім’я в полі «Відображуване ім’я» й натисніть «Зберегти»; щоб видалити, залиште ім’я порожнім і натисніть «Зберегти».
-contacts_help_open_chat	Відкрито чат: {key}\nВведіть нове ім’я в полі «Відображуване ім’я» → «Зберегти», щоб перейменувати.\nОчистьте ім’я й натисніть «Зберегти», щоб видалити.
 show_qr_invitation	Показати QR-запрошення
 copy_invitation_link	Копіювати посилання-запрошення
 copy_public_key	Копіювати відкритий ключ
@@ -175,7 +176,6 @@ notify_update_body	Оновлення закрило Ghal Bol. Натисніт�
 biometric_prompt_title	Розблокувати Ghal Bol
 biometric_prompt_subtitle	Підтвердьте біометрією
 biometric_use_password	Ввести пароль
-fmt_error_detail	{reason} ({detail})
 err_camera	Не вдалося скористатися камерою.
 err_video	Не вдалося надіслати або показати відео.
 err_sound	Не вдалося записати або відтворити звук.
@@ -221,12 +221,9 @@ msg_could_not_start_join	Не вдалося почати приєднання.
 msg_joined	Ви приєдналися: {key}
 msg_contact_added	Контакт додано
 msg_added	Додано
-msg_removed	Видалено
-msg_renamed	Перейменовано
 msg_blocked	Заблоковано
-msg_unblocked	Розблоковано
-msg_open_chat_first	Спершу відкрийте чат, потім перейменуйте або видаліть цей контакт.
 msg_invitation_link_empty	Посилання-запрошення порожнє.
+msg_own_invitation	Це ваше власне запрошення. Надішліть його тому, з ким хочете спілкуватися.
 msg_invitation_copied	Запрошення скопійовано
 msg_invitation_copied_join	Запрошення скопійовано. Вставте його на іншому пристрої в розділі «Приєднатися».
 msg_public_key_copied	Відкритий ключ скопійовано
@@ -244,6 +241,7 @@ msg_empty_picture	Зображення порожнє.
 msg_file_path_not_allowed	Цей шлях до файлу заборонено.
 msg_chosen_file_too_large	Вибраний файл більший за {mb} MB
 msg_file_queued	Файл у черзі на надсилання
+msg_no_app_for_file	На цьому пристрої немає застосунку, який може відкрити цей файл.
 msg_downloading	Завантаження
 msg_resent	Надіслано повторно
 msg_opened	Відкрито
@@ -410,6 +408,9 @@ notify_on	Ghal Bol увімкнено — ви можете отримувати
 
 # ——— First start ———
 first_start_note	Застосунок готується до роботи. Це потрібно лише після встановлення або оновлення.
+
+# ——— A newer version of the Linux package ———
+update_ready	Готова нова версія: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Співрозмовник вас не чує. Натисніть, щоб дозволити мікрофон.

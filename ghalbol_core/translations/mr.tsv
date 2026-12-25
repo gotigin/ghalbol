@@ -22,6 +22,7 @@ accept	स्वीकारा
 mute	म्यूट
 end_call	कॉल संपवा
 block	ब्लॉक करा
+unblock	अनब्लॉक करा
 voice_note	व्हॉइस नोट
 choose_file_short	फाइल निवडा
 send	पाठवा
@@ -33,6 +34,9 @@ settings	सेटिंग्ज
 
 # ——— Sheets ———
 remove	काढा
+rename	नाव बदला
+remove_contact	संपर्क काढा
+remove_contact_body	{name} आता तुमच्या संपर्कांमध्ये नसेल. संदेश या डिव्हाइसवर राहतील.
 share	निमंत्रण शेअर करा
 paste	निमंत्रण लिंक पेस्ट करा
 paste_body	ghalbol:// किंवा https://ghalbol.com/connect/ लिंक पेस्ट करा.
@@ -57,7 +61,6 @@ back	मागे
 join_go	सामील व्हा
 add_go	संपर्क जोडा
 add_short	जोडा
-toggle	ब्लॉक बदला
 refresh	ताजे करा
 show_key	की दाखवा
 change	पासवर्ड बदला
@@ -123,8 +126,6 @@ unmute	अनम्यूट
 send_a_file	फाइल पाठवा
 joining	सामील होत आहे…
 nav_blocked	ब्लॉक केलेले संपर्क — तुम्ही या डिव्हाइसवर ब्लॉक केलेले लोक
-contacts_help_no_chat	त्या संपर्काचे नाव बदलण्यासाठी किंवा तो काढण्यासाठी आधी त्याचे चॅट उघडा. नाव बदलण्यासाठी दिसणारे नाव मध्ये नवीन नाव लिहा, मग जतन करा दाबा; काढण्यासाठी नाव रिकामे ठेवून जतन करा दाबा.
-contacts_help_open_chat	उघडे चॅट: {key}\nनाव बदलण्यासाठी दिसणारे नाव मध्ये नवीन नाव लिहा → जतन करा.\nकाढण्यासाठी नाव पुसा आणि जतन करा.
 
 # ——— Invite ———
 show_qr_invitation	QR निमंत्रण दाखवा
@@ -190,8 +191,7 @@ biometric_prompt_title	Ghal Bol अनलॉक करा
 biometric_prompt_subtitle	बायोमेट्रिकने पुष्टी करा
 biometric_use_password	पासवर्ड वापरा
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	कॅमेरा वापरता आला नाही.
 err_video	व्हिडिओ पाठवता किंवा दाखवता आला नाही.
 err_sound	आवाज रेकॉर्ड किंवा प्ले करता आला नाही.
@@ -239,12 +239,9 @@ msg_could_not_start_join	सामील होणे सुरू करता 
 msg_joined	{key} शी जोडले
 msg_contact_added	संपर्क जोडला
 msg_added	जोडले
-msg_removed	काढले
-msg_renamed	नाव बदलले
 msg_blocked	ब्लॉक केले
-msg_unblocked	अनब्लॉक केले
-msg_open_chat_first	आधी चॅट उघडा, मग त्या संपर्काचे नाव बदला किंवा तो काढा.
 msg_invitation_link_empty	निमंत्रण लिंक रिकामी आहे.
+msg_own_invitation	हे तुमचे स्वतःचे निमंत्रण आहे. तुम्हाला ज्यांच्याशी बोलायचे आहे त्यांना ते पाठवा.
 msg_invitation_copied	निमंत्रण कॉपी केले
 msg_invitation_copied_join	निमंत्रण कॉपी केले. दुसऱ्या डिव्हाइसवर सामील व्हा मध्ये पेस्ट करा.
 msg_public_key_copied	सार्वजनिक की कॉपी केली
@@ -262,6 +259,7 @@ msg_empty_picture	चित्र रिकामे आहे.
 msg_file_path_not_allowed	त्या फाइल पाथला परवानगी नाही.
 msg_chosen_file_too_large	निवडलेली फाइल {mb} MB पेक्षा मोठी आहे
 msg_file_queued	फाइल रांगेत आहे
+msg_no_app_for_file	या डिव्हाइसवर ही फाइल उघडू शकणारे कोणतेही ॲप नाही.
 msg_downloading	डाउनलोड होत आहे
 msg_resent	पुन्हा पाठवले
 msg_opened	उघडले
@@ -432,6 +430,9 @@ notify_on	Ghal Bol सुरू आहे — तुम्हाला संद
 
 # ——— First start ———
 first_start_note	ॲप तयार होत आहे. हे फक्त इन्स्टॉल किंवा अपडेट केल्यानंतरच लागते.
+
+# ——— A newer version of the Linux package ———
+update_ready	नवीन आवृत्ती तयार आहे: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	समोरच्या व्यक्तीला तुमचा आवाज ऐकू येत नाही. मायक्रोफोनला परवानगी देण्यासाठी टॅप करा.

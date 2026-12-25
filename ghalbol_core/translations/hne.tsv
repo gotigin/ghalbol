@@ -20,6 +20,7 @@ accept	उठावव
 mute	म्यूट
 end_call	कॉल काटव
 block	ब्लॉक करव
+unblock	अनब्लॉक करव
 voice_note	वॉइस नोट
 choose_file_short	फाइल चुनव
 send	भेजव
@@ -29,6 +30,9 @@ chats	चैट
 invite	नेवता
 settings	सेटिंग
 remove	हटावव
+rename	नाव बदलव
+remove_contact	संपर्क हटावव
+remove_contact_body	{name} अब तुंहर संपर्क म नइ रही। संदेस ए डिवाइस म रइही।
 share	नेवता भेजव
 paste	नेवता लिंक चिपकावव
 paste_body	ghalbol:// या https://ghalbol.com/connect/ लिंक चिपकावव।
@@ -53,7 +57,6 @@ back	पाछू
 join_go	जुड़व
 add_go	संपर्क जोड़व
 add_short	जोड़व
-toggle	ब्लॉक बदलव
 refresh	ताजा करव
 show_key	चाबी देखावव
 change	पासवर्ड बदलव
@@ -115,8 +118,6 @@ unmute	म्यूट हटावव
 send_a_file	फाइल भेजव
 joining	जुड़त हे…
 nav_blocked	ब्लॉक करे संपर्क — जेमन ला तुमन ए डिवाइस म ब्लॉक करे हव
-contacts_help_no_chat	नाव बदले या संपर्क हटाए बर पहिली ओकर चैट खोलव। नाव बदले बर «देखाए के नाव» म नवा नाव लिखव अउ सहेजव; हटाए बर नाव खाली छोड़ के सहेजव।
-contacts_help_open_chat	खुले चैट: {key}\n«देखाए के नाव» म नवा नाव लिखव → नाव बदले बर सहेजव।\nहटाए बर नाव मिटा के सहेजव।
 show_qr_invitation	QR नेवता देखावव
 copy_invitation_link	नेवता लिंक कॉपी करव
 copy_public_key	सार्वजनिक चाबी कॉपी करव
@@ -175,7 +176,6 @@ notify_update_body	अपडेट ह Ghal Bol ला बंद कर दि�
 biometric_prompt_title	Ghal Bol अनलॉक करव
 biometric_prompt_subtitle	बायोमेट्रिक ले पक्का करव
 biometric_use_password	पासवर्ड लगावव
-fmt_error_detail	{reason} ({detail})
 err_camera	कैमरा नइ चल सकिस।
 err_video	वीडियो भेजे या देखाए नइ जा सकिस।
 err_sound	आवाज रिकॉर्ड या बजाए नइ जा सकिस।
@@ -221,12 +221,9 @@ msg_could_not_start_join	जुड़े के काम सुरू नइ �
 msg_joined	{key} ले जुड़गे
 msg_contact_added	संपर्क जुड़गे
 msg_added	जुड़गे
-msg_removed	हटा दे गिस
-msg_renamed	नाव बदलगे
 msg_blocked	ब्लॉक होगे
-msg_unblocked	अनब्लॉक होगे
-msg_open_chat_first	पहिली चैट खोलव, फेर ओ संपर्क के नाव बदलव या हटावव।
 msg_invitation_link_empty	नेवता लिंक खाली हे।
+msg_own_invitation	ए तुंहर अपन नेवता आय। जेकर संग गोठियाना हे, ओला भेजव।
 msg_invitation_copied	नेवता कॉपी होगे
 msg_invitation_copied_join	नेवता कॉपी होगे। दूसर डिवाइस म «जुड़व» म जा के चिपकावव।
 msg_public_key_copied	सार्वजनिक चाबी कॉपी होगे
@@ -244,6 +241,7 @@ msg_empty_picture	फोटू खाली हे।
 msg_file_path_not_allowed	ए फाइल पथ के इजाजत नइ हे।
 msg_chosen_file_too_large	चुने फाइल {mb} MB ले बड़े हे
 msg_file_queued	फाइल कतार म हे
+msg_no_app_for_file	ए डिवाइस म ए फाइल ल खोले बर कोनो ऐप नइ हे।
 msg_downloading	डाउनलोड होवत हे
 msg_resent	फेर भेजे गिस
 msg_opened	खुलगे
@@ -410,6 +408,9 @@ notify_on	Ghal Bol चालू हे — तुमन संदेस अउ �
 
 # ——— First start ———
 first_start_note	ऐप तियार होवत हे। ए ह सिरिफ इंस्टॉल या अपडेट के बाद जरूरी होथे।
+
+# ——— A newer version of the Linux package ———
+update_ready	नवा संस्करण तियार हे: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दूसर मनखे तुंहर बात नइ सुन सकय। माइक के अनुमति देय बर दबावव।

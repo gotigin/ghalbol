@@ -20,6 +20,7 @@ accept	قبول کریں
 mute	خاموش
 end_call	کال ختم کریں
 block	بلاک
+unblock	ان بلاک کریں
 voice_note	وائس نوٹ
 choose_file_short	فائل منتخب کریں
 send	بھیجیں
@@ -29,6 +30,9 @@ chats	چیٹس
 invite	دعوت
 settings	سیٹنگز
 remove	ہٹائیں
+rename	نام بدلیں
+remove_contact	رابطہ ہٹائیں
+remove_contact_body	{name} اب آپ کے رابطوں میں نہیں رہے گا۔ پیغامات اس ڈیوائس پر رہیں گے۔
 share	دعوت نامہ شیئر کریں
 paste	دعوت کا لنک پیسٹ کریں
 paste_body	ghalbol:// یا https://ghalbol.com/connect/ لنک پیسٹ کریں۔
@@ -53,7 +57,6 @@ back	واپس
 join_go	شامل ہوں
 add_go	رابطہ شامل کریں
 add_short	شامل کریں
-toggle	بلاک آن/آف
 refresh	تازہ کریں
 show_key	کلید دکھائیں
 change	پاس ورڈ بدلیں
@@ -115,8 +118,6 @@ unmute	آواز کھولیں
 send_a_file	فائل بھیجیں
 joining	شامل ہو رہا ہے…
 nav_blocked	بلاک شدہ رابطے — وہ لوگ جنہیں آپ نے اس ڈیوائس پر بلاک کیا
-contacts_help_no_chat	اس رابطے کا نام بدلنے یا ہٹانے کے لیے پہلے اس کی چیٹ کھولیں۔ نام بدلنے کے لیے ڈسپلے نام میں نیا نام لکھ کر محفوظ کریں دبائیں؛ ہٹانے کے لیے نام خالی چھوڑ کر محفوظ کریں دبائیں۔
-contacts_help_open_chat	کھلی چیٹ: {key}\nنام بدلنے کے لیے ڈسپلے نام میں نیا نام لکھیں ← محفوظ کریں۔\nہٹانے کے لیے نام مٹائیں اور محفوظ کریں۔
 show_qr_invitation	QR دعوت نامہ دکھائیں
 copy_invitation_link	دعوت کا لنک کاپی کریں
 copy_public_key	عوامی کلید کاپی کریں
@@ -175,7 +176,6 @@ notify_update_body	اپ ڈیٹ نے Ghal Bol بند کر دیا۔ اسے کھو�
 biometric_prompt_title	Ghal Bol ان لاک کریں
 biometric_prompt_subtitle	بایومیٹرکس سے تصدیق کریں
 biometric_use_password	پاس ورڈ استعمال کریں
-fmt_error_detail	{reason} ({detail})
 err_camera	کیمرا استعمال نہیں ہو سکا۔
 err_video	ویڈیو بھیجی یا دکھائی نہیں جا سکی۔
 err_sound	آواز ریکارڈ یا چلائی نہیں جا سکی۔
@@ -221,12 +221,9 @@ msg_could_not_start_join	شامل ہونے کا عمل شروع نہیں ہو س
 msg_joined	{key} سے جڑ گئے
 msg_contact_added	رابطہ شامل ہو گیا
 msg_added	شامل ہو گیا
-msg_removed	ہٹا دیا گیا
-msg_renamed	نام بدل دیا گیا
 msg_blocked	بلاک کر دیا
-msg_unblocked	ان بلاک کر دیا
-msg_open_chat_first	پہلے چیٹ کھولیں، پھر اس رابطے کا نام بدلیں یا اسے ہٹائیں۔
 msg_invitation_link_empty	دعوت کا لنک خالی ہے۔
+msg_own_invitation	یہ آپ کا اپنا دعوت نامہ ہے۔ اسے اس شخص کو بھیجیں جس سے آپ بات کرنا چاہتے ہیں۔
 msg_invitation_copied	دعوت نامہ کاپی ہو گیا
 msg_invitation_copied_join	دعوت نامہ کاپی ہو گیا۔ دوسرے ڈیوائس پر شامل ہوں میں اسے پیسٹ کریں۔
 msg_public_key_copied	عوامی کلید کاپی ہو گئی
@@ -244,6 +241,7 @@ msg_empty_picture	تصویر خالی ہے۔
 msg_file_path_not_allowed	اس فائل کے راستے کی اجازت نہیں ہے۔
 msg_chosen_file_too_large	منتخب کردہ فائل {mb} MB سے بڑی ہے
 msg_file_queued	فائل قطار میں ہے
+msg_no_app_for_file	اس ڈیوائس پر اس فائل کو کھولنے والی کوئی ایپ نہیں ہے۔
 msg_downloading	ڈاؤن لوڈ ہو رہی ہے
 msg_resent	دوبارہ بھیج دیا
 msg_opened	کھول دیا
@@ -410,6 +408,9 @@ notify_on	Ghal Bol چالو ہے — آپ کو پیغامات اور کالیں 
 
 # ——— First start ———
 first_start_note	ایپ تیار ہو رہی ہے۔ یہ صرف انسٹال یا اپ ڈیٹ کے بعد ضروری ہوتا ہے۔
+
+# ——— A newer version of the Linux package ———
+update_ready	نیا ورژن تیار ہے: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	دوسرا شخص آپ کو نہیں سن سکتا۔ مائیکروفون کی اجازت دینے کے لیے دبائیں۔

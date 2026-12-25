@@ -22,6 +22,7 @@ accept	Sprejmi
 mute	Utišaj
 end_call	Končaj klic
 block	Blokiraj
+unblock	Odblokiraj
 voice_note	Glasovno sporočilo
 choose_file_short	Izberi datoteko
 send	Pošlji
@@ -33,6 +34,9 @@ settings	Nastavitve
 
 # ——— Sheets ———
 remove	Odstrani
+rename	Preimenuj
+remove_contact	Odstrani stik
+remove_contact_body	{name} ne bo več med vašimi stiki. Sporočila ostanejo v tej napravi.
 share	Deli povabilo
 paste	Prilepi povezavo povabila
 paste_body	Prilepite povezavo ghalbol:// ali https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Nazaj
 join_go	Pridruži se
 add_go	Dodaj stik
 add_short	Dodaj
-toggle	Blokiraj / odblokiraj
 refresh	Osveži
 show_key	Prikaži ključ
 change	Spremeni geslo
@@ -123,8 +126,6 @@ unmute	Vklopi zvok
 send_a_file	Pošlji datoteko
 joining	Pridruževanje…
 nav_blocked	Blokirani stiki — osebe, ki ste jih blokirali v tej napravi
-contacts_help_no_chat	Najprej odprite klepet, da preimenujete ali odstranite ta stik. V Prikazno ime vnesite novo ime in tapnite Shrani za preimenovanje; pustite ime prazno in tapnite Shrani za odstranitev.
-contacts_help_open_chat	Odprt klepet: {key}\nV Prikazno ime vnesite novo ime → Shrani za preimenovanje.\nIzbrišite ime in Shrani za odstranitev.
 
 # ——— Invite ———
 show_qr_invitation	Prikaži QR povabilo
@@ -190,8 +191,7 @@ biometric_prompt_title	Odkleni Ghal Bol
 biometric_prompt_subtitle	Potrdite z biometrijo
 biometric_use_password	Uporabi geslo
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamere ni bilo mogoče uporabiti.
 err_video	Videa ni bilo mogoče poslati ali prikazati.
 err_sound	Zvoka ni bilo mogoče posneti ali predvajati.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Pridruževanja ni bilo mogoče začeti.
 msg_joined	Pridruženo: {key}
 msg_contact_added	Stik dodan
 msg_added	Dodano
-msg_removed	Odstranjeno
-msg_renamed	Preimenovano
 msg_blocked	Blokirano
-msg_unblocked	Odblokirano
-msg_open_chat_first	Najprej odprite klepet, nato preimenujte ali odstranite ta stik.
 msg_invitation_link_empty	Povezava povabila je prazna.
+msg_own_invitation	To je vaše lastno povabilo. Pošljite ga osebi, s katero se želite pogovarjati.
 msg_invitation_copied	Povabilo kopirano
 msg_invitation_copied_join	Povabilo kopirano. Prilepite ga v drugi napravi pod Pridruži se.
 msg_public_key_copied	Javni ključ kopiran
@@ -262,6 +259,7 @@ msg_empty_picture	Slika je prazna.
 msg_file_path_not_allowed	Ta pot do datoteke ni dovoljena.
 msg_chosen_file_too_large	Izbrana datoteka je večja od {mb} MB
 msg_file_queued	Datoteka je v čakalni vrsti
+msg_no_app_for_file	Nobena aplikacija v tej napravi ne more odpreti te datoteke.
 msg_downloading	Prenašanje
 msg_resent	Znova poslano
 msg_opened	Odprto
@@ -432,6 +430,9 @@ notify_on	Ghal Bol je vklopljen — lahko prejemate sporočila in klice
 
 # ——— First start ———
 first_start_note	Aplikacija se pripravlja. To je potrebno le po namestitvi ali posodobitvi.
+
+# ——— A newer version of the Linux package ———
+update_ready	Nova različica je pripravljena: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Druga oseba vas ne sliši. Tapnite, da dovolite mikrofon.

@@ -22,6 +22,7 @@ accept	Odbierz
 mute	Wycisz
 end_call	Zakończ
 block	Zablokuj
+unblock	Odblokuj
 voice_note	Wiadomość głosowa
 choose_file_short	Wybierz plik
 send	Wyślij
@@ -33,6 +34,9 @@ settings	Ustawienia
 
 # ——— Sheets ———
 remove	Usuń
+rename	Zmień nazwę
+remove_contact	Usuń kontakt
+remove_contact_body	{name} zniknie z Twoich kontaktów. Wiadomości zostaną na tym urządzeniu.
 share	Udostępnij zaproszenie
 paste	Wklej link z zaproszeniem
 paste_body	Wklej link ghalbol:// lub https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Wstecz
 join_go	Dołącz
 add_go	Dodaj kontakt
 add_short	Dodaj
-toggle	Przełącz blokadę
 refresh	Odśwież
 show_key	Pokaż klucz
 change	Zmień hasło
@@ -123,8 +126,6 @@ unmute	Wyłącz wyciszenie
 send_a_file	Wyślij plik
 joining	Dołączanie…
 nav_blocked	Zablokowane kontakty — osoby zablokowane na tym urządzeniu
-contacts_help_no_chat	Najpierw otwórz czat, aby zmienić nazwę kontaktu lub go usunąć. Wpisz nową nazwę w polu Nazwa wyświetlana i Zapisz, aby zmienić nazwę; zostaw pole puste i Zapisz, aby usunąć.
-contacts_help_open_chat	Otwarty czat: {key}\nWpisz nową nazwę w polu Nazwa wyświetlana → Zapisz, aby zmienić nazwę.\nWyczyść nazwę i Zapisz, aby usunąć.
 
 # ——— Invite ———
 show_qr_invitation	Pokaż zaproszenie QR
@@ -190,8 +191,7 @@ biometric_prompt_title	Odblokuj Ghal Bol
 biometric_prompt_subtitle	Potwierdź biometrią
 biometric_use_password	Użyj hasła
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Nie udało się użyć aparatu.
 err_video	Nie udało się wysłać ani wyświetlić wideo.
 err_sound	Nie udało się nagrać ani odtworzyć dźwięku.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Nie udało się rozpocząć dołączania.
 msg_joined	Dołączono: {key}
 msg_contact_added	Dodano kontakt
 msg_added	Dodano
-msg_removed	Usunięto
-msg_renamed	Zmieniono nazwę
 msg_blocked	Zablokowano
-msg_unblocked	Odblokowano
-msg_open_chat_first	Najpierw otwórz czat, a potem zmień nazwę kontaktu lub go usuń.
 msg_invitation_link_empty	Link z zaproszeniem jest pusty.
+msg_own_invitation	To Twoje własne zaproszenie. Wyślij je osobie, z którą chcesz rozmawiać.
 msg_invitation_copied	Skopiowano zaproszenie
 msg_invitation_copied_join	Skopiowano zaproszenie. Wklej je na drugim urządzeniu w sekcji Dołącz.
 msg_public_key_copied	Skopiowano klucz publiczny
@@ -262,6 +259,7 @@ msg_empty_picture	Obraz jest pusty.
 msg_file_path_not_allowed	Ta ścieżka pliku jest niedozwolona.
 msg_chosen_file_too_large	Wybrany plik jest większy niż {mb} MB
 msg_file_queued	Plik w kolejce
+msg_no_app_for_file	Żadna aplikacja na tym urządzeniu nie może otworzyć tego pliku.
 msg_downloading	Pobieranie
 msg_resent	Wysłano ponownie
 msg_opened	Otwarto
@@ -432,6 +430,9 @@ notify_on	Ghal Bol działa — możesz odbierać wiadomości i połączenia
 
 # ——— First start ———
 first_start_note	Przygotowywanie aplikacji. Jest to potrzebne tylko po instalacji lub aktualizacji.
+
+# ——— A newer version of the Linux package ———
+update_ready	Nowa wersja jest gotowa: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Druga osoba Cię nie słyszy. Dotknij, aby zezwolić na mikrofon.

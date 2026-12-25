@@ -22,6 +22,7 @@ accept	Aksepte
 mute	Koupe son
 end_call	Fini apèl
 block	Bloke
+unblock	Debloke
 voice_note	Nòt vokal
 choose_file_short	Chwazi fichye
 send	Voye
@@ -33,6 +34,9 @@ settings	Paramèt
 
 # ——— Sheets ———
 remove	Retire
+rename	Chanje non
+remove_contact	Retire kontak
+remove_contact_body	{name} p ap nan kontak ou yo ankò. Mesaj yo rete sou aparèy sa a.
 share	Pataje envitasyon
 paste	Kole lyen envitasyon
 paste_body	Kole yon lyen ghalbol:// oswa https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Retounen
 join_go	Antre
 add_go	Ajoute kontak
 add_short	Ajoute
-toggle	Chanje blokaj
 refresh	Rafrechi
 show_key	Montre kle
 change	Chanje modpas
@@ -123,8 +126,6 @@ unmute	Remete son
 send_a_file	Voye yon fichye
 joining	Ap antre…
 nav_blocked	Kontak ki bloke — moun ou bloke sou aparèy sa a
-contacts_help_no_chat	Louvri yon chat anvan pou chanje non kontak sa a oswa retire l. Tape yon nouvo non nan Non ki parèt, epi Sere pou chanje non an; kite non an vid epi Sere pou retire l.
-contacts_help_open_chat	Chat ki louvri: {key}\nTape yon nouvo non nan Non ki parèt → Sere pou chanje non an.\nEfase non an epi Sere pou retire l.
 
 # ——— Invite ———
 show_qr_invitation	Montre envitasyon QR
@@ -190,8 +191,7 @@ biometric_prompt_title	Debloke Ghal Bol
 biometric_prompt_subtitle	Konfime ak biyometri
 biometric_use_password	Sèvi ak modpas
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Pa t ka sèvi ak kamera a.
 err_video	Pa t ka voye oswa montre videyo a.
 err_sound	Pa t ka anrejistre oswa jwe son an.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Pa t ka kòmanse koneksyon an.
 msg_joined	Konekte ak {key}
 msg_contact_added	Kontak ajoute
 msg_added	Ajoute
-msg_removed	Retire
-msg_renamed	Non chanje
 msg_blocked	Bloke
-msg_unblocked	Debloke
-msg_open_chat_first	Louvri yon chat anvan, epi chanje non kontak sa a oswa retire l.
 msg_invitation_link_empty	Lyen envitasyon an vid.
+msg_own_invitation	Sa a se pwòp envitasyon ou. Voye l bay moun ou vle pale avè l la.
 msg_invitation_copied	Envitasyon kopye
 msg_invitation_copied_join	Envitasyon kopye. Kole l sou lòt aparèy la nan Antre.
 msg_public_key_copied	Kle piblik kopye
@@ -262,6 +259,7 @@ msg_empty_picture	Foto a vid.
 msg_file_path_not_allowed	Chemen fichye sa a pa pèmèt.
 msg_chosen_file_too_large	Fichye ou chwazi a depase {mb} MB
 msg_file_queued	Fichye an fil datant
+msg_no_app_for_file	Pa gen okenn aplikasyon sou aparèy sa a ki ka louvri fichye sa a.
 msg_downloading	Ap telechaje
 msg_resent	Voye ankò
 msg_opened	Louvri
@@ -432,6 +430,9 @@ notify_on	Ghal Bol limen — ou ka resevwa mesaj ak apèl
 
 # ——— First start ———
 first_start_note	Aplikasyon an ap prepare. Sa nesesè sèlman apre enstalasyon oswa mizajou.
+
+# ——— A newer version of the Linux package ———
+update_ready	Yon nouvo vèsyon pare: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Lòt moun nan pa ka tande ou. Tape pou pèmèt mikwo a.

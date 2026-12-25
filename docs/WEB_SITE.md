@@ -203,6 +203,7 @@ hide/show, blur/focus and external links on the home run without a panic.
 | `/` | Home (Makepad) — Play Store + **Download for Linux** |
 | `/download/linux` | Linux instructions + link to the tarball |
 | `/downloads/ghalbol-linux-x64.tar.gz` | Static file (when present under `static/downloads/`) |
+| `/downloads/linux-version.txt` | Version of that bundle, written with it. Installed copies compare it with their own once a day |
 | `/connect/<public-key-hex>` | Invite handoff — `ghalbol://connect/…`, copy web / app link |
 | `/licences` | Open-source licences |
 | `/privacy` | Privacy policy (keep in sync with [PRIVACY_POLICY.md](PRIVACY_POLICY.md)) |

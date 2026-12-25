@@ -22,6 +22,7 @@ accept	接听
 mute	静音
 end_call	挂断
 block	屏蔽
+unblock	取消屏蔽
 voice_note	语音消息
 choose_file_short	选择文件
 send	发送
@@ -33,6 +34,9 @@ settings	设置
 
 # ——— Sheets ———
 remove	移除
+rename	重命名
+remove_contact	移除联系人
+remove_contact_body	{name} 将不再出现在你的联系人中。消息会保留在这台设备上。
 share	分享邀请
 paste	粘贴邀请链接
 paste_body	粘贴 ghalbol:// 或 https://ghalbol.com/connect/ 链接。
@@ -57,7 +61,6 @@ back	返回
 join_go	加入
 add_go	添加联系人
 add_short	添加
-toggle	切换屏蔽
 refresh	刷新
 show_key	显示私钥
 change	更改密码
@@ -123,8 +126,6 @@ unmute	取消静音
 send_a_file	发送文件
 joining	正在加入…
 nav_blocked	已屏蔽的联系人 — 你在此设备上屏蔽的人
-contacts_help_no_chat	请先打开聊天，才能重命名或移除该联系人。在“显示名称”中输入新名称后点按“保存”即可重命名；清空名称后点按“保存”即可移除。
-contacts_help_open_chat	已打开聊天：{key}\n在“显示名称”中输入新名称 → 点按“保存”即可重命名。\n清空名称后点按“保存”即可移除。
 
 # ——— Invite ———
 show_qr_invitation	显示二维码邀请
@@ -190,8 +191,7 @@ biometric_prompt_title	解锁 Ghal Bol
 biometric_prompt_subtitle	使用生物识别确认
 biometric_use_password	使用密码
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason}（{detail}）
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	无法使用摄像头。
 err_video	无法发送或显示视频。
 err_sound	无法录制或播放声音。
@@ -239,12 +239,9 @@ msg_could_not_start_join	无法开始加入。
 msg_joined	已加入 {key}
 msg_contact_added	已添加联系人
 msg_added	已添加
-msg_removed	已移除
-msg_renamed	已重命名
 msg_blocked	已屏蔽
-msg_unblocked	已取消屏蔽
-msg_open_chat_first	请先打开聊天，然后再重命名或移除该联系人。
 msg_invitation_link_empty	邀请链接为空。
+msg_own_invitation	这是你自己的邀请。请把它发送给你想聊天的人。
 msg_invitation_copied	已复制邀请
 msg_invitation_copied_join	已复制邀请。请在另一台设备的“加入”中粘贴。
 msg_public_key_copied	已复制公钥
@@ -262,6 +259,7 @@ msg_empty_picture	图片是空的。
 msg_file_path_not_allowed	不允许使用该文件路径。
 msg_chosen_file_too_large	所选文件超过 {mb} MB
 msg_file_queued	文件已排队
+msg_no_app_for_file	此设备上没有可以打开这个文件的应用。
 msg_downloading	正在下载
 msg_resent	已重新发送
 msg_opened	已打开
@@ -432,6 +430,9 @@ notify_on	Ghal Bol 已开启 — 你可以接收消息和来电
 
 # ——— First start ———
 first_start_note	正在准备应用。只有在安装或更新后才需要。
+
+# ——— A newer version of the Linux package ———
+update_ready	新版本已就绪：{version}
 
 # ——— Call without a microphone ———
 call_not_heard	对方听不到你的声音。点按以允许使用麦克风。

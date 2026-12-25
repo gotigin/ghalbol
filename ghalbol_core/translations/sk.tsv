@@ -22,6 +22,7 @@ accept	Prijať
 mute	Stlmiť
 end_call	Ukončiť hovor
 block	Blokovať
+unblock	Odblokovať
 voice_note	Hlasová správa
 choose_file_short	Vybrať súbor
 send	Odoslať
@@ -33,6 +34,9 @@ settings	Nastavenia
 
 # ——— Sheets ———
 remove	Odstrániť
+rename	Premenovať
+remove_contact	Odstrániť kontakt
+remove_contact_body	{name} už nebude vo vašich kontaktoch. Správy zostanú v tomto zariadení.
 share	Zdieľať pozvánku
 paste	Vložiť odkaz na pozvánku
 paste_body	Vložte odkaz ghalbol:// alebo https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Späť
 join_go	Pripojiť sa
 add_go	Pridať kontakt
 add_short	Pridať
-toggle	Prepnúť blokovanie
 refresh	Obnoviť
 show_key	Zobraziť kľúč
 change	Zmeniť heslo
@@ -123,8 +126,6 @@ unmute	Zrušiť stlmenie
 send_a_file	Odoslať súbor
 joining	Pripájanie…
 nav_blocked	Blokované kontakty — ľudia, ktorých ste na tomto zariadení zablokovali
-contacts_help_no_chat	Ak chcete kontakt premenovať alebo odstrániť, najprv otvorte jeho chat. Napíšte nové meno do poľa Zobrazované meno a dajte Uložiť; na odstránenie nechajte meno prázdne a dajte Uložiť.
-contacts_help_open_chat	Otvorený chat: {key}\nNapíšte nové meno do poľa Zobrazované meno → Uložiť na premenovanie.\nVymažte meno a dajte Uložiť na odstránenie.
 
 # ——— Invite ———
 show_qr_invitation	Zobraziť QR pozvánku
@@ -190,8 +191,7 @@ biometric_prompt_title	Odomknúť Ghal Bol
 biometric_prompt_subtitle	Potvrďte biometrikou
 biometric_use_password	Použiť heslo
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Fotoaparát sa nedá použiť.
 err_video	Video sa nepodarilo odoslať ani zobraziť.
 err_sound	Zvuk sa nepodarilo nahrať ani prehrať.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Pripojenie sa nepodarilo spustiť.
 msg_joined	Pripojené: {key}
 msg_contact_added	Kontakt pridaný
 msg_added	Pridané
-msg_removed	Odstránené
-msg_renamed	Premenované
 msg_blocked	Zablokované
-msg_unblocked	Odblokované
-msg_open_chat_first	Najprv otvorte chat, potom kontakt premenujte alebo odstráňte.
 msg_invitation_link_empty	Odkaz na pozvánku je prázdny.
+msg_own_invitation	Toto je vaša vlastná pozvánka. Pošlite ju človeku, s ktorým sa chcete rozprávať.
 msg_invitation_copied	Pozvánka skopírovaná
 msg_invitation_copied_join	Pozvánka skopírovaná. Vložte ju na druhom zariadení v časti Pripojiť sa.
 msg_public_key_copied	Verejný kľúč skopírovaný
@@ -262,6 +259,7 @@ msg_empty_picture	Obrázok je prázdny.
 msg_file_path_not_allowed	Táto cesta k súboru nie je povolená.
 msg_chosen_file_too_large	Vybraný súbor je väčší ako {mb} MB
 msg_file_queued	Súbor v poradí
+msg_no_app_for_file	Žiadna aplikácia v tomto zariadení nedokáže otvoriť tento súbor.
 msg_downloading	Sťahovanie
 msg_resent	Odoslané znova
 msg_opened	Otvorené
@@ -432,6 +430,9 @@ notify_on	Ghal Bol je zapnutý — môžete prijímať správy a hovory
 
 # ——— First start ———
 first_start_note	Aplikácia sa pripravuje. Je to potrebné len po inštalácii alebo aktualizácii.
+
+# ——— A newer version of the Linux package ———
+update_ready	Je pripravená nová verzia: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Druhá osoba vás nepočuje. Klepnutím povolíte mikrofón.

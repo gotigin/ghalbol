@@ -20,6 +20,7 @@ accept	સ્વીકારો
 mute	મ્યૂટ
 end_call	કૉલ બંધ કરો
 block	બ્લૉક
+unblock	અનબ્લૉક કરો
 voice_note	વૉઇસ નોટ
 choose_file_short	ફાઇલ પસંદ કરો
 send	મોકલો
@@ -29,6 +30,9 @@ chats	ચેટ
 invite	આમંત્રણ
 settings	સેટિંગ્સ
 remove	દૂર કરો
+rename	નામ બદલો
+remove_contact	સંપર્ક દૂર કરો
+remove_contact_body	{name} હવે તમારા સંપર્કોમાં નહીં રહે. સંદેશા આ ડિવાઇસ પર રહેશે.
 share	આમંત્રણ શેર કરો
 paste	આમંત્રણ લિંક પેસ્ટ કરો
 paste_body	ghalbol:// અથવા https://ghalbol.com/connect/ લિંક પેસ્ટ કરો.
@@ -53,7 +57,6 @@ back	પાછળ
 join_go	જોડાઓ
 add_go	સંપર્ક ઉમેરો
 add_short	ઉમેરો
-toggle	બ્લૉક ચાલુ/બંધ
 refresh	તાજું કરો
 show_key	કી બતાવો
 change	પાસવર્ડ બદલો
@@ -115,8 +118,6 @@ unmute	અનમ્યૂટ
 send_a_file	ફાઇલ મોકલો
 joining	જોડાય છે…
 nav_blocked	બ્લૉક કરેલા સંપર્કો — આ ડિવાઇસ પર તમે બ્લૉક કરેલા લોકો
-contacts_help_no_chat	એ સંપર્કનું નામ બદલવા કે દૂર કરવા પહેલાં તેની ચેટ ખોલો. નામ બદલવા દેખાતું નામમાં નવું નામ લખી સાચવો દબાવો; દૂર કરવા નામ ખાલી રાખી સાચવો દબાવો.
-contacts_help_open_chat	ખુલેલી ચેટ: {key}\nનામ બદલવા દેખાતું નામમાં નવું નામ લખો → સાચવો.\nદૂર કરવા નામ ખાલી કરો અને સાચવો.
 show_qr_invitation	QR આમંત્રણ બતાવો
 copy_invitation_link	આમંત્રણ લિંક કૉપિ કરો
 copy_public_key	સાર્વજનિક કી કૉપિ કરો
@@ -175,7 +176,6 @@ notify_update_body	અપડેટને કારણે Ghal Bol બંધ થ�
 biometric_prompt_title	Ghal Bol અનલૉક કરો
 biometric_prompt_subtitle	બાયોમેટ્રિક્સથી ખાતરી કરો
 biometric_use_password	પાસવર્ડ વાપરો
-fmt_error_detail	{reason} ({detail})
 err_camera	કૅમેરા વાપરી શકાયો નહીં.
 err_video	વીડિયો મોકલી કે બતાવી શકાયો નહીં.
 err_sound	અવાજ રેકોર્ડ કે વગાડી શકાયો નહીં.
@@ -221,12 +221,9 @@ msg_could_not_start_join	જોડાવાનું શરૂ થઈ શક્�
 msg_joined	{key} સાથે જોડાયા
 msg_contact_added	સંપર્ક ઉમેરાયો
 msg_added	ઉમેરાયું
-msg_removed	દૂર કર્યું
-msg_renamed	નામ બદલાયું
 msg_blocked	બ્લૉક કર્યું
-msg_unblocked	અનબ્લૉક કર્યું
-msg_open_chat_first	પહેલાં ચેટ ખોલો, પછી એ સંપર્કનું નામ બદલો કે તેને દૂર કરો.
 msg_invitation_link_empty	આમંત્રણ લિંક ખાલી છે.
+msg_own_invitation	આ તમારું પોતાનું આમંત્રણ છે. તમે જેની સાથે વાત કરવા માંગો છો તેને મોકલો.
 msg_invitation_copied	આમંત્રણ કૉપિ થયું
 msg_invitation_copied_join	આમંત્રણ કૉપિ થયું. બીજા ડિવાઇસ પર જોડાઓ માં તેને પેસ્ટ કરો.
 msg_public_key_copied	સાર્વજનિક કી કૉપિ થઈ
@@ -244,6 +241,7 @@ msg_empty_picture	ચિત્ર ખાલી છે.
 msg_file_path_not_allowed	આ ફાઇલ પાથની મંજૂરી નથી.
 msg_chosen_file_too_large	પસંદ કરેલી ફાઇલ {mb} MB થી મોટી છે
 msg_file_queued	ફાઇલ કતારમાં મૂકી
+msg_no_app_for_file	આ ડિવાઇસ પર આ ફાઇલ ખોલી શકે એવી કોઈ ઍપ નથી.
 msg_downloading	ડાઉનલોડ થાય છે
 msg_resent	ફરી મોકલ્યું
 msg_opened	ખોલ્યું
@@ -410,6 +408,9 @@ notify_on	Ghal Bol ચાલુ છે — તમને સંદેશા અ�
 
 # ——— First start ———
 first_start_note	ઍપ તૈયાર થઈ રહી છે. આની જરૂર ફક્ત ઇન્સ્ટૉલ કે અપડેટ કર્યા પછી જ પડે છે.
+
+# ——— A newer version of the Linux package ———
+update_ready	નવું વર્ઝન તૈયાર છે: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	સામેની વ્યક્તિ તમને સાંભળી શકતી નથી. માઇક્રોફોનની મંજૂરી આપવા ટૅપ કરો.

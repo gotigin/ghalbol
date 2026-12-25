@@ -22,6 +22,7 @@ accept	පිළිගන්න
 mute	නිහඬ කරන්න
 end_call	ඇමතුම අවසන් කරන්න
 block	අවහිර කරන්න
+unblock	අවහිරය ඉවත් කරන්න
 voice_note	හඬ සටහන
 choose_file_short	ගොනුව තෝරන්න
 send	යවන්න
@@ -33,6 +34,9 @@ settings	සැකසීම්
 
 # ——— Sheets ———
 remove	ඉවත් කරන්න
+rename	නම වෙනස් කරන්න
+remove_contact	සම්බන්ධතාව ඉවත් කරන්න
+remove_contact_body	{name} තවදුරටත් ඔබේ සම්බන්ධතාවල නොසිටී. පණිවිඩ මෙම උපාංගයේ පවතී.
 share	ආරාධනාව බෙදාගන්න
 paste	ආරාධනා සබැඳිය අලවන්න
 paste_body	ghalbol:// හෝ https://ghalbol.com/connect/ සබැඳියක් අලවන්න.
@@ -57,7 +61,6 @@ back	ආපසු
 join_go	සම්බන්ධ වන්න
 add_go	සම්බන්ධතාව එක් කරන්න
 add_short	එක් කරන්න
-toggle	අවහිරය මාරු කරන්න
 refresh	යාවත්කාලීන කරන්න
 show_key	යතුර පෙන්වන්න
 change	මුරපදය වෙනස් කරන්න
@@ -123,8 +126,6 @@ unmute	හඬ සක්‍රිය කරන්න
 send_a_file	ගොනුවක් යවන්න
 joining	සම්බන්ධ වෙමින්…
 nav_blocked	අවහිර කළ සම්බන්ධතා — ඔබ මෙම උපාංගයේ අවහිර කළ අය
-contacts_help_no_chat	සම්බන්ධතාවක නම වෙනස් කිරීමට හෝ ඉවත් කිරීමට මුලින්ම එහි කතාබහ විවෘත කරන්න. නම වෙනස් කිරීමට «පෙන්වන නම» තුළ නව නමක් ලියා «සුරකින්න» ඔබන්න; ඉවත් කිරීමට නම හිස්ව තබා «සුරකින්න» ඔබන්න.
-contacts_help_open_chat	විවෘත කතාබහ: {key}\nනම වෙනස් කිරීමට «පෙන්වන නම» තුළ නව නමක් ලියන්න → «සුරකින්න».\nඉවත් කිරීමට නම මකා «සුරකින්න».
 
 # ——— Invite ———
 show_qr_invitation	QR ආරාධනාව පෙන්වන්න
@@ -190,8 +191,7 @@ biometric_prompt_title	Ghal Bol අගුළු හරින්න
 biometric_prompt_subtitle	ජෛවමිතික ලෙස තහවුරු කරන්න
 biometric_use_password	මුරපදය භාවිත කරන්න
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	කැමරාව භාවිත කළ නොහැකි විය.
 err_video	වීඩියෝව යැවීමට හෝ පෙන්වීමට නොහැකි විය.
 err_sound	ශබ්දය පටිගත කිරීමට හෝ වාදනය කිරීමට නොහැකි විය.
@@ -239,12 +239,9 @@ msg_could_not_start_join	සම්බන්ධ වීම ආරම්භ කළ 
 msg_joined	{key} හා සම්බන්ධ විය
 msg_contact_added	සම්බන්ධතාව එක් කළා
 msg_added	එක් කළා
-msg_removed	ඉවත් කළා
-msg_renamed	නම වෙනස් කළා
 msg_blocked	අවහිර කළා
-msg_unblocked	අවහිරය ඉවත් කළා
-msg_open_chat_first	මුලින්ම කතාබහක් විවෘත කරන්න, ඉන්පසු එම සම්බන්ධතාවේ නම වෙනස් කරන්න හෝ ඉවත් කරන්න.
 msg_invitation_link_empty	ආරාධනා සබැඳිය හිස්ය.
+msg_own_invitation	මෙය ඔබේම ආරාධනාවයි. ඔබ කතා කිරීමට කැමති පුද්ගලයාට එය යවන්න.
 msg_invitation_copied	ආරාධනාව පිටපත් කළා
 msg_invitation_copied_join	ආරාධනාව පිටපත් කළා. අනෙක් උපාංගයේ «සම්බන්ධ වන්න» යටතේ එය අලවන්න.
 msg_public_key_copied	පොදු යතුර පිටපත් කළා
@@ -262,6 +259,7 @@ msg_empty_picture	පින්තූරය හිස්ය.
 msg_file_path_not_allowed	එම ගොනු මාර්ගයට ඉඩ නැත.
 msg_chosen_file_too_large	තෝරාගත් ගොනුව {mb} MB ට වඩා විශාලයි
 msg_file_queued	ගොනුව පෝලිමට එක් කළා
+msg_no_app_for_file	මෙම උපාංගයේ මෙම ගොනුව විවෘත කළ හැකි යෙදුමක් නැත.
 msg_downloading	බාගනිමින්
 msg_resent	නැවත යැව්වා
 msg_opened	විවෘත කළා
@@ -432,6 +430,9 @@ notify_on	Ghal Bol ක්‍රියාත්මකයි — ඔබට පණ�
 
 # ——— First start ———
 first_start_note	යෙදුම සූදානම් වෙමින් පවතී. මෙය අවශ්‍ය වන්නේ ස්ථාපනය හෝ යාවත්කාලීන කිරීමෙන් පසුව පමණි.
+
+# ——— A newer version of the Linux package ———
+update_ready	නව අනුවාදයක් සූදානම්: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	අනෙක් පුද්ගලයාට ඔබව ඇසෙන්නේ නැත. මයික්‍රොෆෝනයට ඉඩ දීමට තට්ටු කරන්න.

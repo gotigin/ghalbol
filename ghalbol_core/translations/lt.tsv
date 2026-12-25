@@ -20,6 +20,7 @@ accept	Atsiliepti
 mute	Nutildyti
 end_call	Baigti skambutį
 block	Blokuoti
+unblock	Atblokuoti
 voice_note	Balso žinutė
 choose_file_short	Pasirinkti failą
 send	Siųsti
@@ -29,6 +30,9 @@ chats	Pokalbiai
 invite	Pakviesti
 settings	Nustatymai
 remove	Pašalinti
+rename	Pervadinti
+remove_contact	Pašalinti kontaktą
+remove_contact_body	{name} nebebus jūsų kontaktuose. Žinutės lieka šiame įrenginyje.
 share	Bendrinti pakvietimą
 paste	Įklijuoti pakvietimo nuorodą
 paste_body	Įklijuokite ghalbol:// arba https://ghalbol.com/connect/ nuorodą.
@@ -53,7 +57,6 @@ back	Atgal
 join_go	Prisijungti
 add_go	Pridėti kontaktą
 add_short	Pridėti
-toggle	Perjungti blokavimą
 refresh	Atnaujinti
 show_key	Rodyti raktą
 change	Keisti slaptažodį
@@ -115,8 +118,6 @@ unmute	Įjungti garsą
 send_a_file	Siųsti failą
 joining	Jungiamasi…
 nav_blocked	Užblokuoti kontaktai — žmonės, kuriuos užblokavote šiame įrenginyje
-contacts_help_no_chat	Pirmiausia atidarykite pokalbį, kad pervadintumėte ar pašalintumėte tą kontaktą. Įrašykite naują vardą lauke Rodomas vardas ir paspauskite Išsaugoti, kad pervadintumėte; palikite vardą tuščią ir paspauskite Išsaugoti, kad pašalintumėte.
-contacts_help_open_chat	Atidarytas pokalbis: {key}\nĮrašykite naują vardą lauke Rodomas vardas → Išsaugoti pervadina.\nIšvalykite vardą ir paspauskite Išsaugoti, kad pašalintumėte.
 show_qr_invitation	Rodyti QR pakvietimą
 copy_invitation_link	Kopijuoti pakvietimo nuorodą
 copy_public_key	Kopijuoti viešąjį raktą
@@ -175,7 +176,6 @@ notify_update_body	Atnaujinimas uždarė Ghal Bol. Palieskite čia, kad atidaryt
 biometric_prompt_title	Atrakinti Ghal Bol
 biometric_prompt_subtitle	Patvirtinkite biometrija
 biometric_use_password	Naudoti slaptažodį
-fmt_error_detail	{reason} ({detail})
 err_camera	Nepavyko naudoti kameros.
 err_video	Nepavyko išsiųsti ar parodyti vaizdo.
 err_sound	Nepavyko įrašyti ar paleisti garso.
@@ -221,12 +221,9 @@ msg_could_not_start_join	Nepavyko pradėti prisijungimo.
 msg_joined	Prisijungta: {key}
 msg_contact_added	Kontaktas pridėtas
 msg_added	Pridėta
-msg_removed	Pašalinta
-msg_renamed	Pervadinta
 msg_blocked	Užblokuota
-msg_unblocked	Atblokuota
-msg_open_chat_first	Pirmiausia atidarykite pokalbį, tada pervadinkite arba pašalinkite tą kontaktą.
 msg_invitation_link_empty	Pakvietimo nuoroda tuščia.
+msg_own_invitation	Tai jūsų pačių pakvietimas. Nusiųskite jį žmogui, su kuriuo norite kalbėtis.
 msg_invitation_copied	Pakvietimas nukopijuotas
 msg_invitation_copied_join	Pakvietimas nukopijuotas. Įklijuokite jį kitame įrenginyje skiltyje Prisijungti.
 msg_public_key_copied	Viešasis raktas nukopijuotas
@@ -244,6 +241,7 @@ msg_empty_picture	Paveikslėlis tuščias.
 msg_file_path_not_allowed	Šis failo kelias neleidžiamas.
 msg_chosen_file_too_large	Pasirinktas failas didesnis nei {mb} MB
 msg_file_queued	Failas eilėje
+msg_no_app_for_file	Šiame įrenginyje nėra programos, galinčios atidaryti šį failą.
 msg_downloading	Atsisiunčiama
 msg_resent	Išsiųsta iš naujo
 msg_opened	Atidaryta
@@ -410,6 +408,9 @@ notify_on	Ghal Bol įjungta — galite gauti žinutes ir skambučius
 
 # ——— First start ———
 first_start_note	Programa ruošiama. To reikia tik po įdiegimo arba atnaujinimo.
+
+# ——— A newer version of the Linux package ———
+update_ready	Paruošta nauja versija: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Kitas asmuo jūsų negirdi. Palieskite, kad leistumėte mikrofoną.

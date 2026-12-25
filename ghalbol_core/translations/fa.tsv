@@ -22,6 +22,7 @@ accept	پذیرفتن
 mute	بی‌صدا
 end_call	پایان تماس
 block	مسدود کردن
+unblock	رفع مسدودی
 voice_note	پیام صوتی
 choose_file_short	انتخاب پرونده
 send	ارسال
@@ -33,6 +34,9 @@ settings	تنظیمات
 
 # ——— Sheets ———
 remove	حذف
+rename	تغییر نام
+remove_contact	حذف مخاطب
+remove_contact_body	{name} دیگر در مخاطبان شما نخواهد بود. پیام‌ها در این دستگاه می‌مانند.
 share	اشتراک‌گذاری دعوت
 paste	چسباندن پیوند دعوت
 paste_body	یک پیوند ghalbol:// یا https://ghalbol.com/connect/ بچسبانید.
@@ -57,7 +61,6 @@ back	بازگشت
 join_go	پیوستن
 add_go	افزودن مخاطب
 add_short	افزودن
-toggle	تغییر مسدودی
 refresh	تازه‌سازی
 show_key	نمایش کلید
 change	تغییر گذرواژه
@@ -123,8 +126,6 @@ unmute	صدادار کردن
 send_a_file	ارسال پرونده
 joining	در حال پیوستن…
 nav_blocked	مخاطبان مسدودشده — کسانی که روی این دستگاه مسدود کرده‌اید
-contacts_help_no_chat	برای تغییر نام یا حذف یک مخاطب، ابتدا گفتگوی او را باز کنید. برای تغییر نام، نام تازه را در «نام نمایشی» بنویسید و «ذخیره» را بزنید؛ برای حذف، نام را خالی بگذارید و «ذخیره» را بزنید.
-contacts_help_open_chat	گفتگوی باز: {key}\nنام تازه را در «نام نمایشی» بنویسید ← «ذخیره» برای تغییر نام.\nنام را پاک کنید و «ذخیره» را بزنید تا حذف شود.
 
 # ——— Invite ———
 show_qr_invitation	نمایش دعوت QR
@@ -190,8 +191,7 @@ biometric_prompt_title	باز کردن قفل Ghal Bol
 biometric_prompt_subtitle	با اثر انگشت یا چهره تأیید کنید
 biometric_use_password	استفاده از گذرواژه
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	استفاده از دوربین ممکن نشد.
 err_video	ویدیو فرستاده یا نمایش داده نشد.
 err_sound	صدا ضبط یا پخش نشد.
@@ -239,12 +239,9 @@ msg_could_not_start_join	پیوستن آغاز نشد.
 msg_joined	به {key} پیوستید
 msg_contact_added	مخاطب افزوده شد
 msg_added	افزوده شد
-msg_removed	حذف شد
-msg_renamed	نام تغییر کرد
 msg_blocked	مسدود شد
-msg_unblocked	رفع مسدودی شد
-msg_open_chat_first	ابتدا یک گفتگو را باز کنید، سپس نام آن مخاطب را تغییر دهید یا حذفش کنید.
 msg_invitation_link_empty	پیوند دعوت خالی است.
+msg_own_invitation	این دعوت خود شماست. آن را برای کسی بفرستید که می‌خواهید با او صحبت کنید.
 msg_invitation_copied	دعوت کپی شد
 msg_invitation_copied_join	دعوت کپی شد. آن را در دستگاه دیگر در بخش «پیوستن» بچسبانید.
 msg_public_key_copied	کلید عمومی کپی شد
@@ -262,6 +259,7 @@ msg_empty_picture	تصویر خالی است.
 msg_file_path_not_allowed	این مسیر پرونده مجاز نیست.
 msg_chosen_file_too_large	پرونده انتخاب‌شده بزرگ‌تر از {mb} MB است
 msg_file_queued	پرونده در صف قرار گرفت
+msg_no_app_for_file	هیچ برنامه‌ای در این دستگاه نمی‌تواند این فایل را باز کند.
 msg_downloading	در حال دریافت
 msg_resent	دوباره ارسال شد
 msg_opened	باز شد
@@ -432,6 +430,9 @@ notify_on	Ghal Bol روشن است — می‌توانید پیام و تماس 
 
 # ——— First start ———
 first_start_note	برنامه در حال آماده شدن است. این کار فقط پس از نصب یا به‌روزرسانی لازم است.
+
+# ——— A newer version of the Linux package ———
+update_ready	نسخهٔ تازه آماده است: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	طرف مقابل صدای شما را نمی‌شنود. برای اجازه دادن به میکروفون بزنید.

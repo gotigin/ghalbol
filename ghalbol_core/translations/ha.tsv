@@ -22,6 +22,7 @@ accept	Amsa
 mute	Kashe murya
 end_call	Kashe kira
 block	Toshe
+unblock	Cire toshewa
 voice_note	Saƙon murya
 choose_file_short	Zaɓi fayil
 send	Aika
@@ -33,6 +34,9 @@ settings	Saituna
 
 # ——— Sheets ———
 remove	Cire
+rename	Canza suna
+remove_contact	Cire lambar sadarwa
+remove_contact_body	{name} ba zai ƙara kasancewa cikin lambobinka ba. Saƙonnin suna nan a wannan na'urar.
 share	Raba gayyata
 paste	Liƙa hanyar gayyata
 paste_body	Liƙa hanyar ghalbol:// ko https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Baya
 join_go	Shiga
 add_go	Ƙara lamba
 add_short	Ƙara
-toggle	Toshe/cire toshe
 refresh	Sabunta
 show_key	Nuna maɓalli
 change	Canza kalmar wucewa
@@ -123,8 +126,6 @@ unmute	Kunna murya
 send_a_file	Aika fayil
 joining	Ana shiga…
 nav_blocked	Lambobin da aka toshe — mutanen da ka toshe a wannan na'ura
-contacts_help_no_chat	Da farko buɗe hira don canza suna ko cire wannan lambar. Rubuta sabon suna a Sunan nuni, sannan Ajiye don canza suna; bar sunan babu komai ka Ajiye don cire.
-contacts_help_open_chat	Hira a buɗe: {key}\nRubuta sabon suna a Sunan nuni → Ajiye don canza suna.\nGoge sunan ka Ajiye don cire.
 
 # ——— Invite ———
 show_qr_invitation	Nuna gayyatar QR
@@ -190,8 +191,7 @@ biometric_prompt_title	Buɗe Ghal Bol
 biometric_prompt_subtitle	Tabbatar da yatsa ko fuska
 biometric_use_password	Yi amfani da kalmar wucewa
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ba a iya amfani da kyamara ba.
 err_video	Ba a iya aika ko nuna bidiyo ba.
 err_sound	Ba a iya ɗaukar ko kunna sauti ba.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Ba a iya fara shiga ba.
 msg_joined	An shiga {key}
 msg_contact_added	An ƙara lambar sadarwa
 msg_added	An ƙara
-msg_removed	An cire
-msg_renamed	An canza suna
 msg_blocked	An toshe
-msg_unblocked	An cire toshewa
-msg_open_chat_first	Da farko buɗe hira, sannan ka canza suna ko cire wannan lambar.
 msg_invitation_link_empty	Hanyar gayyata babu komai.
+msg_own_invitation	Wannan gayyatarka ce. Aika ta ga wanda kake son magana da shi.
 msg_invitation_copied	An kwafi gayyata
 msg_invitation_copied_join	An kwafi gayyata. Liƙa ta a ɗayan na'urar ƙarƙashin Shiga.
 msg_public_key_copied	An kwafi maɓallin jama'a
@@ -262,6 +259,7 @@ msg_empty_picture	Hoton babu komai.
 msg_file_path_not_allowed	Ba a yarda da wannan hanyar fayil ba.
 msg_chosen_file_too_large	Fayil ɗin da aka zaɓa ya fi MB {mb}
 msg_file_queued	Fayil yana jira a layi
+msg_no_app_for_file	Babu manhaja a wannan na'urar da za ta iya buɗe wannan fayil.
 msg_downloading	Ana saukewa
 msg_resent	An sake aikawa
 msg_opened	An buɗe
@@ -432,6 +430,9 @@ notify_on	Ghal Bol a kunne take — za ka iya karɓar saƙonni da kira
 
 # ——— First start ———
 first_start_note	Ana shirya manhajar. Ana bukatar wannan ne kawai bayan shigarwa ko sabuntawa.
+
+# ——— A newer version of the Linux package ———
+update_ready	Sabon siga ya shirya: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Ɗayan mutumin ba ya jin ka. Taɓa don ba da izinin makirufo.

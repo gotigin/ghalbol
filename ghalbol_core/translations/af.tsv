@@ -22,6 +22,7 @@ accept	Aanvaar
 mute	Demp
 end_call	Beëindig oproep
 block	Blokkeer
+unblock	Deblokkeer
 voice_note	Stemnota
 choose_file_short	Kies lêer
 send	Stuur
@@ -33,6 +34,9 @@ settings	Instellings
 
 # ——— Sheets ———
 remove	Verwyder
+rename	Hernoem
+remove_contact	Verwyder kontak
+remove_contact_body	{name} sal nie meer in jou kontakte wees nie. Die boodskappe bly op hierdie toestel.
 share	Deel uitnodiging
 paste	Plak uitnodigingskakel
 paste_body	Plak ’n ghalbol:// of https://ghalbol.com/connect/ skakel.
@@ -57,7 +61,6 @@ back	Terug
 join_go	Sluit aan
 add_go	Voeg kontak by
 add_short	Voeg by
-toggle	Wissel blokkering
 refresh	Herlaai
 show_key	Wys sleutel
 change	Verander wagwoord
@@ -123,8 +126,6 @@ unmute	Ontdemp
 send_a_file	Stuur ’n lêer
 joining	Sluit tans aan…
 nav_blocked	Geblokkeerde kontakte — mense wat jy op hierdie toestel geblokkeer het
-contacts_help_no_chat	Maak eers ’n klets oop om daardie kontak te hernoem of te verwyder. Tik ’n nuwe naam in Vertoonnaam en dan Stoor om te hernoem; laat die naam leeg en Stoor om te verwyder.
-contacts_help_open_chat	Oop klets: {key}\nTik ’n nuwe naam in Vertoonnaam → Stoor om te hernoem.\nMaak die naam leeg en Stoor om te verwyder.
 
 # ——— Invite ———
 show_qr_invitation	Wys QR-uitnodiging
@@ -190,8 +191,7 @@ biometric_prompt_title	Ontsluit Ghal Bol
 biometric_prompt_subtitle	Bevestig met biometrie
 biometric_use_password	Gebruik wagwoord
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Die kamera kon nie gebruik word nie.
 err_video	Video kon nie gestuur of gewys word nie.
 err_sound	Klank kon nie opgeneem of gespeel word nie.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Kon nie aansluiting begin nie.
 msg_joined	Aangesluit by {key}
 msg_contact_added	Kontak bygevoeg
 msg_added	Bygevoeg
-msg_removed	Verwyder
-msg_renamed	Hernoem
 msg_blocked	Geblokkeer
-msg_unblocked	Gedeblokkeer
-msg_open_chat_first	Maak eers ’n klets oop en hernoem of verwyder dan daardie kontak.
 msg_invitation_link_empty	Die uitnodigingskakel is leeg.
+msg_own_invitation	Dit is jou eie uitnodiging. Stuur dit vir die persoon met wie jy wil gesels.
 msg_invitation_copied	Uitnodiging gekopieer
 msg_invitation_copied_join	Uitnodiging gekopieer. Plak dit op die ander toestel onder Sluit aan.
 msg_public_key_copied	Publieke sleutel gekopieer
@@ -262,6 +259,7 @@ msg_empty_picture	Die prent is leeg.
 msg_file_path_not_allowed	Daardie lêerpad word nie toegelaat nie.
 msg_chosen_file_too_large	Die gekose lêer is groter as {mb} MB
 msg_file_queued	Lêer in tou
+msg_no_app_for_file	Geen app op hierdie toestel kan hierdie lêer oopmaak nie.
 msg_downloading	Laai tans af
 msg_resent	Weer gestuur
 msg_opened	Oopgemaak
@@ -432,6 +430,9 @@ notify_on	Ghal Bol is aan — jy kan boodskappe en oproepe ontvang
 
 # ——— First start ———
 first_start_note	Die app word gereed gemaak. Dit is net nodig ná installering of 'n opdatering.
+
+# ——— A newer version of the Linux package ———
+update_ready	'n Nuwe weergawe is gereed: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Die ander persoon kan jou nie hoor nie. Tik om die mikrofoon toe te laat.

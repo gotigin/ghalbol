@@ -22,6 +22,7 @@ accept	ஏற்கவும்
 mute	ஒலியடக்கு
 end_call	அழைப்பை முடி
 block	தடு
+unblock	தடையை நீக்கு
 voice_note	குரல் குறிப்பு
 choose_file_short	கோப்பைத் தேர்
 send	அனுப்பு
@@ -33,6 +34,9 @@ settings	அமைப்புகள்
 
 # ——— Sheets ———
 remove	நீக்கு
+rename	பெயரை மாற்று
+remove_contact	தொடர்பை நீக்கு
+remove_contact_body	{name} இனி உங்கள் தொடர்புகளில் இருக்காது. செய்திகள் இந்தச் சாதனத்தில் இருக்கும்.
 share	அழைப்பிதழைப் பகிர்
 paste	அழைப்பிதழ் இணைப்பை ஒட்டு
 paste_body	ghalbol:// அல்லது https://ghalbol.com/connect/ இணைப்பை ஒட்டவும்.
@@ -57,7 +61,6 @@ back	பின்செல்
 join_go	இணை
 add_go	தொடர்பைச் சேர்
 add_short	சேர்
-toggle	தடுப்பை மாற்று
 refresh	புதுப்பி
 show_key	சாவியைக் காட்டு
 change	கடவுச்சொல்லை மாற்று
@@ -123,8 +126,6 @@ unmute	ஒலியை இயக்கு
 send_a_file	கோப்பை அனுப்பு
 joining	இணைகிறது…
 nav_blocked	தடுக்கப்பட்ட தொடர்புகள் — இந்தச் சாதனத்தில் நீங்கள் தடுத்தவர்கள்
-contacts_help_no_chat	ஒரு தொடர்பின் பெயரை மாற்ற அல்லது நீக்க, முதலில் அதன் அரட்டையைத் திறக்கவும். பெயர் மாற்ற «காட்சிப் பெயர்» இல் புதிய பெயரை எழுதி «சேமி» அழுத்தவும்; நீக்க பெயரைக் காலியாக விட்டு «சேமி» அழுத்தவும்.
-contacts_help_open_chat	திறந்த அரட்டை: {key}\nபெயர் மாற்ற «காட்சிப் பெயர்» இல் புதிய பெயரை எழுதி → «சேமி».\nநீக்க பெயரை அழித்து «சேமி».
 
 # ——— Invite ———
 show_qr_invitation	QR அழைப்பிதழைக் காட்டு
@@ -190,8 +191,7 @@ biometric_prompt_title	Ghal Bol-ஐத் திற
 biometric_prompt_subtitle	பயோமெட்ரிக் மூலம் உறுதிப்படுத்தவும்
 biometric_use_password	கடவுச்சொல்லைப் பயன்படுத்து
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	கேமராவைப் பயன்படுத்த முடியவில்லை.
 err_video	வீடியோவை அனுப்பவோ காட்டவோ முடியவில்லை.
 err_sound	ஒலியைப் பதிவு செய்யவோ இயக்கவோ முடியவில்லை.
@@ -239,12 +239,9 @@ msg_could_not_start_join	இணைதலைத் தொடங்க முட�
 msg_joined	{key} உடன் இணைந்தது
 msg_contact_added	தொடர்பு சேர்க்கப்பட்டது
 msg_added	சேர்க்கப்பட்டது
-msg_removed	நீக்கப்பட்டது
-msg_renamed	பெயர் மாற்றப்பட்டது
 msg_blocked	தடுக்கப்பட்டது
-msg_unblocked	தடை நீக்கப்பட்டது
-msg_open_chat_first	முதலில் ஓர் அரட்டையைத் திறந்து, பிறகு அந்தத் தொடர்பின் பெயரை மாற்றவும் அல்லது நீக்கவும்.
 msg_invitation_link_empty	அழைப்பிதழ் இணைப்பு காலியாக உள்ளது.
+msg_own_invitation	இது உங்கள் சொந்த அழைப்பிதழ். நீங்கள் பேச விரும்பும் நபருக்கு இதை அனுப்பவும்.
 msg_invitation_copied	அழைப்பிதழ் நகலெடுக்கப்பட்டது
 msg_invitation_copied_join	அழைப்பிதழ் நகலெடுக்கப்பட்டது. மற்றச் சாதனத்தில் «இணை» என்பதில் அதை ஒட்டவும்.
 msg_public_key_copied	பொதுச் சாவி நகலெடுக்கப்பட்டது
@@ -262,6 +259,7 @@ msg_empty_picture	படம் காலியாக உள்ளது.
 msg_file_path_not_allowed	அந்தக் கோப்புப் பாதை அனுமதிக்கப்படவில்லை.
 msg_chosen_file_too_large	தேர்ந்தெடுத்த கோப்பு {mb} MB-ஐ விடப் பெரியது
 msg_file_queued	கோப்பு வரிசையில் சேர்க்கப்பட்டது
+msg_no_app_for_file	இந்தச் சாதனத்தில் இந்தக் கோப்பைத் திறக்கக்கூடிய ஆப்ஸ் எதுவும் இல்லை.
 msg_downloading	பதிவிறக்குகிறது
 msg_resent	மீண்டும் அனுப்பப்பட்டது
 msg_opened	திறக்கப்பட்டது
@@ -432,6 +430,9 @@ notify_on	Ghal Bol இயங்குகிறது — செய்திக�
 
 # ——— First start ———
 first_start_note	செயலி தயாராகிறது. நிறுவிய பிறகோ புதுப்பித்த பிறகோ மட்டுமே இது தேவை.
+
+# ——— A newer version of the Linux package ———
+update_ready	புதிய பதிப்பு தயார்: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	மறுமுனையில் இருப்பவருக்கு நீங்கள் பேசுவது கேட்கவில்லை. மைக்ரோஃபோனை அனுமதிக்கத் தட்டவும்.

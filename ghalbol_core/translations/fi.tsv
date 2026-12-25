@@ -20,6 +20,7 @@ accept	Vastaa
 mute	Mykistä
 end_call	Lopeta puhelu
 block	Estä
+unblock	Poista esto
 voice_note	Ääniviesti
 choose_file_short	Valitse tiedosto
 send	Lähetä
@@ -29,6 +30,9 @@ chats	Keskustelut
 invite	Kutsu
 settings	Asetukset
 remove	Poista
+rename	Nimeä uudelleen
+remove_contact	Poista yhteystieto
+remove_contact_body	{name} ei ole enää yhteystiedoissasi. Viestit jäävät tälle laitteelle.
 share	Jaa kutsu
 paste	Liitä kutsulinkki
 paste_body	Liitä ghalbol://- tai https://ghalbol.com/connect/-linkki.
@@ -53,7 +57,6 @@ back	Takaisin
 join_go	Liity
 add_go	Lisää yhteystieto
 add_short	Lisää
-toggle	Vaihda esto
 refresh	Päivitä
 show_key	Näytä avain
 change	Vaihda salasana
@@ -115,8 +118,6 @@ unmute	Poista mykistys
 send_a_file	Lähetä tiedosto
 joining	Liitytään…
 nav_blocked	Estetyt yhteystiedot — henkilöt, jotka estit tällä laitteella
-contacts_help_no_chat	Avaa ensin keskustelu, jos haluat nimetä yhteystiedon uudelleen tai poistaa sen. Kirjoita uusi nimi kenttään Näyttönimi ja valitse Tallenna; jos jätät nimen tyhjäksi ja valitset Tallenna, yhteystieto poistetaan.
-contacts_help_open_chat	Avoin keskustelu: {key}\nKirjoita uusi nimi kenttään Näyttönimi → Tallenna nimeää uudelleen.\nTyhjennä nimi ja valitse Tallenna, niin yhteystieto poistetaan.
 show_qr_invitation	Näytä QR-kutsu
 copy_invitation_link	Kopioi kutsulinkki
 copy_public_key	Kopioi julkinen avain
@@ -175,7 +176,6 @@ notify_update_body	Päivitys sulki Ghal Bol -sovelluksen. Avaa sovellus ja sen l
 biometric_prompt_title	Avaa Ghal Bol
 biometric_prompt_subtitle	Vahvista biometriikalla
 biometric_use_password	Käytä salasanaa
-fmt_error_detail	{reason} ({detail})
 err_camera	Kameraa ei voitu käyttää.
 err_video	Videota ei voitu lähettää tai näyttää.
 err_sound	Ääntä ei voitu tallentaa tai toistaa.
@@ -221,12 +221,9 @@ msg_could_not_start_join	Liittymistä ei voitu aloittaa.
 msg_joined	Liitytty: {key}
 msg_contact_added	Yhteystieto lisätty
 msg_added	Lisätty
-msg_removed	Poistettu
-msg_renamed	Nimetty uudelleen
 msg_blocked	Estetty
-msg_unblocked	Esto poistettu
-msg_open_chat_first	Avaa ensin keskustelu ja nimeä sitten yhteystieto uudelleen tai poista se.
 msg_invitation_link_empty	Kutsulinkki on tyhjä.
+msg_own_invitation	Tämä on oma kutsusi. Lähetä se henkilölle, jonka kanssa haluat keskustella.
 msg_invitation_copied	Kutsu kopioitu
 msg_invitation_copied_join	Kutsu kopioitu. Liitä se toisella laitteella kohtaan Liity.
 msg_public_key_copied	Julkinen avain kopioitu
@@ -244,6 +241,7 @@ msg_empty_picture	Kuva on tyhjä.
 msg_file_path_not_allowed	Tämä tiedostopolku ei ole sallittu.
 msg_chosen_file_too_large	Valittu tiedosto on suurempi kuin {mb} MB
 msg_file_queued	Tiedosto jonossa
+msg_no_app_for_file	Mikään tämän laitteen sovellus ei voi avata tätä tiedostoa.
 msg_downloading	Ladataan
 msg_resent	Lähetetty uudelleen
 msg_opened	Avattu
@@ -410,6 +408,9 @@ notify_on	Ghal Bol on päällä — voit vastaanottaa viestejä ja puheluita
 
 # ——— First start ———
 first_start_note	Sovellusta valmistellaan. Tämä on tarpeen vain asennuksen tai päivityksen jälkeen.
+
+# ——— A newer version of the Linux package ———
+update_ready	Uusi versio on valmis: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Toinen henkilö ei kuule sinua. Salli mikrofoni napauttamalla.

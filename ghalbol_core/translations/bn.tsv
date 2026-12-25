@@ -20,6 +20,7 @@ accept	ধরুন
 mute	মিউট
 end_call	কল কাটুন
 block	ব্লক
+unblock	আনব্লক
 voice_note	ভয়েস নোট
 choose_file_short	ফাইল বাছুন
 send	পাঠান
@@ -29,6 +30,9 @@ chats	চ্যাট
 invite	আমন্ত্রণ
 settings	সেটিংস
 remove	সরান
+rename	নাম বদলান
+remove_contact	পরিচিতি সরান
+remove_contact_body	{name} আর আপনার পরিচিতিতে থাকবে না। বার্তাগুলি এই ডিভাইসে থাকবে।
 share	আমন্ত্রণ শেয়ার করুন
 paste	আমন্ত্রণ লিঙ্ক পেস্ট করুন
 paste_body	একটি ghalbol:// বা https://ghalbol.com/connect/ লিঙ্ক পেস্ট করুন।
@@ -53,7 +57,6 @@ back	ফিরে যান
 join_go	যোগ দিন
 add_go	পরিচিতি যোগ করুন
 add_short	যোগ করুন
-toggle	ব্লক চালু/বন্ধ
 refresh	রিফ্রেশ
 show_key	কী দেখান
 change	পাসওয়ার্ড বদলান
@@ -115,8 +118,6 @@ unmute	আনমিউট
 send_a_file	ফাইল পাঠান
 joining	যোগ দেওয়া হচ্ছে…
 nav_blocked	ব্লক করা পরিচিতি — এই ডিভাইসে যাঁদের ব্লক করেছেন
-contacts_help_no_chat	কোনো পরিচিতির নাম বদলাতে বা সরাতে আগে তাঁর চ্যাট খুলুন। নাম বদলাতে «প্রদর্শিত নাম»-এ নতুন নাম লিখে সেভ করুন; সরাতে নাম খালি রেখে সেভ করুন।
-contacts_help_open_chat	খোলা চ্যাট: {key}\nনাম বদলাতে «প্রদর্শিত নাম»-এ নতুন নাম লিখুন → সেভ।\nসরাতে নাম মুছে সেভ করুন।
 show_qr_invitation	QR আমন্ত্রণ দেখান
 copy_invitation_link	আমন্ত্রণ লিঙ্ক কপি করুন
 copy_public_key	পাবলিক কী কপি করুন
@@ -175,7 +176,6 @@ notify_update_body	আপডেটের ফলে Ghal Bol বন্ধ হয�
 biometric_prompt_title	Ghal Bol আনলক করুন
 biometric_prompt_subtitle	বায়োমেট্রিক দিয়ে নিশ্চিত করুন
 biometric_use_password	পাসওয়ার্ড ব্যবহার করুন
-fmt_error_detail	{reason} ({detail})
 err_camera	ক্যামেরা ব্যবহার করা যায়নি।
 err_video	ভিডিও পাঠানো বা দেখানো যায়নি।
 err_sound	শব্দ রেকর্ড বা চালানো যায়নি।
@@ -221,12 +221,9 @@ msg_could_not_start_join	যোগ দেওয়া শুরু করা য
 msg_joined	{key}-এর সঙ্গে যোগ দেওয়া হয়েছে
 msg_contact_added	পরিচিতি যোগ হয়েছে
 msg_added	যোগ হয়েছে
-msg_removed	সরানো হয়েছে
-msg_renamed	নাম বদলানো হয়েছে
 msg_blocked	ব্লক করা হয়েছে
-msg_unblocked	আনব্লক করা হয়েছে
-msg_open_chat_first	আগে চ্যাট খুলুন, তারপর সেই পরিচিতির নাম বদলান বা সরান।
 msg_invitation_link_empty	আমন্ত্রণ লিঙ্ক খালি।
+msg_own_invitation	এটি আপনার নিজের আমন্ত্রণ। যাঁর সঙ্গে কথা বলতে চান তাঁকে এটি পাঠান।
 msg_invitation_copied	আমন্ত্রণ কপি হয়েছে
 msg_invitation_copied_join	আমন্ত্রণ কপি হয়েছে। অন্য ডিভাইসে «যোগ দিন»-এ গিয়ে পেস্ট করুন।
 msg_public_key_copied	পাবলিক কী কপি হয়েছে
@@ -244,6 +241,7 @@ msg_empty_picture	ছবিটি খালি।
 msg_file_path_not_allowed	এই ফাইলের পাথ অনুমোদিত নয়।
 msg_chosen_file_too_large	বাছা ফাইলটি {mb} MB-এর বেশি বড়
 msg_file_queued	ফাইল পাঠানোর সারিতে আছে
+msg_no_app_for_file	এই ডিভাইসে এই ফাইলটি খোলার মতো কোনো অ্যাপ নেই।
 msg_downloading	ডাউনলোড হচ্ছে
 msg_resent	আবার পাঠানো হয়েছে
 msg_opened	খোলা হয়েছে
@@ -410,6 +408,9 @@ notify_on	Ghal Bol চালু আছে — আপনি বার্তা �
 
 # ——— First start ———
 first_start_note	অ্যাপটি প্রস্তুত হচ্ছে। এটি শুধু ইনস্টল বা আপডেটের পরে দরকার হয়।
+
+# ——— A newer version of the Linux package ———
+update_ready	নতুন সংস্করণ তৈরি: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	অন্য ব্যক্তি আপনাকে শুনতে পাচ্ছেন না। মাইক্রোফোনের অনুমতি দিতে ট্যাপ করুন।

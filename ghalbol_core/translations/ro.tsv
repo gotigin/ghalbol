@@ -20,6 +20,7 @@ accept	Răspunde
 mute	Fără sunet
 end_call	Închide
 block	Blochează contactul
+unblock	Deblochează
 voice_note	Mesaj vocal
 choose_file_short	Alege fișier
 send	Trimite
@@ -29,6 +30,9 @@ chats	Chaturi
 invite	Invită
 settings	Setări
 remove	Elimină
+rename	Redenumește
+remove_contact	Elimină contactul
+remove_contact_body	{name} nu va mai fi în contactele tale. Mesajele rămân pe acest dispozitiv.
 share	Distribuie invitația
 paste	Lipește linkul de invitație
 paste_body	Lipește un link ghalbol:// sau https://ghalbol.com/connect/.
@@ -53,7 +57,6 @@ back	Înapoi
 join_go	Alătură-te
 add_go	Adaugă contact
 add_short	Adaugă
-toggle	Comută blocarea
 refresh	Reîmprospătează
 show_key	Afișează cheia
 change	Schimbă parola
@@ -115,8 +118,6 @@ unmute	Pornește sunetul
 send_a_file	Trimite un fișier
 joining	Se alătură…
 nav_blocked	Contacte blocate — persoane pe care le-ai blocat pe acest dispozitiv
-contacts_help_no_chat	Deschide mai întâi un chat pentru a redenumi sau elimina acel contact. Scrie un nume nou la Nume afișat, apoi Salvează pentru a redenumi; lasă numele gol și Salvează pentru a elimina.
-contacts_help_open_chat	Chat deschis: {key}\nScrie un nume nou la Nume afișat → Salvează pentru a redenumi.\nȘterge numele și Salvează pentru a elimina.
 show_qr_invitation	Afișează invitația QR
 copy_invitation_link	Copiază linkul de invitație
 copy_public_key	Copiază cheia publică
@@ -175,7 +176,6 @@ notify_update_body	Actualizarea a închis Ghal Bol. Atinge aici pentru a-l desch
 biometric_prompt_title	Deblochează Ghal Bol
 biometric_prompt_subtitle	Confirmă biometric
 biometric_use_password	Folosește parola
-fmt_error_detail	{reason} ({detail})
 err_camera	Camera nu a putut fi folosită.
 err_video	Videoclipul nu a putut fi trimis sau afișat.
 err_sound	Sunetul nu a putut fi înregistrat sau redat.
@@ -221,12 +221,9 @@ msg_could_not_start_join	Alăturarea nu a putut porni.
 msg_joined	Te-ai alăturat: {key}
 msg_contact_added	Contact adăugat
 msg_added	Adăugat
-msg_removed	Eliminat
-msg_renamed	Redenumit
 msg_blocked	Blocat
-msg_unblocked	Deblocat
-msg_open_chat_first	Deschide mai întâi un chat, apoi redenumește sau elimină acel contact.
 msg_invitation_link_empty	Linkul de invitație este gol.
+msg_own_invitation	Aceasta este propria ta invitație. Trimite-o persoanei cu care vrei să vorbești.
 msg_invitation_copied	Invitație copiată
 msg_invitation_copied_join	Invitație copiată. Lipește-o pe celălalt dispozitiv la Alătură-te.
 msg_public_key_copied	Cheie publică copiată
@@ -244,6 +241,7 @@ msg_empty_picture	Imaginea este goală.
 msg_file_path_not_allowed	Această cale de fișier nu este permisă.
 msg_chosen_file_too_large	Fișierul ales depășește {mb} MB
 msg_file_queued	Fișier în așteptare
+msg_no_app_for_file	Nicio aplicație de pe acest dispozitiv nu poate deschide acest fișier.
 msg_downloading	Se descarcă
 msg_resent	Retrimis
 msg_opened	Deschis
@@ -410,6 +408,9 @@ notify_on	Ghal Bol este pornit — poți primi mesaje și apeluri
 
 # ——— First start ———
 first_start_note	Aplicația se pregătește. Acest lucru este necesar doar după instalare sau actualizare.
+
+# ——— A newer version of the Linux package ———
+update_ready	O versiune nouă este gata: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Cealaltă persoană nu te aude. Atinge pentru a permite microfonul.

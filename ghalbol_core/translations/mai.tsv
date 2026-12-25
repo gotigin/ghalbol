@@ -22,6 +22,7 @@ accept	स्वीकार करू
 mute	म्यूट
 end_call	कॉल समाप्त
 block	ब्लॉक करू
+unblock	अनब्लॉक करू
 voice_note	वॉइस नोट
 choose_file_short	फाइल चुनू
 send	पठाउ
@@ -33,6 +34,9 @@ settings	सेटिंग
 
 # ——— Sheets ———
 remove	हटाउ
+rename	नाम बदलू
+remove_contact	संपर्क हटाउ
+remove_contact_body	{name} आब अहाँक संपर्कमे नहि रहत। संदेश एहि डिवाइस पर रहत।
 share	निमंत्रण साझा करू
 paste	निमंत्रण लिंक चिपकाउ
 paste_body	ghalbol:// वा https://ghalbol.com/connect/ लिंक चिपकाउ।
@@ -57,7 +61,6 @@ back	पाछाँ
 join_go	जुड़ू
 add_go	संपर्क जोड़ू
 add_short	जोड़ू
-toggle	ब्लॉक बदलू
 refresh	ताजा करू
 show_key	कुंजी देखाउ
 change	पासवर्ड बदलू
@@ -123,8 +126,6 @@ unmute	अनम्यूट
 send_a_file	फाइल पठाउ
 joining	जुड़ि रहल अछि…
 nav_blocked	ब्लॉक कएल संपर्क — जिनका अहाँ एहि डिवाइसपर ब्लॉक कएलहुँ
-contacts_help_no_chat	ओहि संपर्कक नाम बदलबाक वा हटेबाक लेल पहिने ओकर चैट खोलू। देखाइ देबए बला नाममे नव नाम लिखू, तखन नाम बदलबाक लेल सहेजू दबाउ; हटेबाक लेल नाम खाली छोड़ि सहेजू दबाउ।
-contacts_help_open_chat	खुजल चैट: {key}\nनाम बदलबाक लेल देखाइ देबए बला नाममे नव नाम लिखू → सहेजू।\nहटेबाक लेल नाम मेटाउ आ सहेजू।
 
 # ——— Invite ———
 show_qr_invitation	QR निमंत्रण देखाउ
@@ -190,8 +191,7 @@ biometric_prompt_title	Ghal Bol खोलू
 biometric_prompt_subtitle	बायोमेट्रिक सँ पुष्टि करू
 biometric_use_password	पासवर्ड उपयोग करू
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	कैमरा उपयोग नहि भऽ सकल।
 err_video	वीडियो पठाओल वा देखाओल नहि जा सकल।
 err_sound	आवाज रिकॉर्ड वा बजाओल नहि जा सकल।
@@ -239,12 +239,9 @@ msg_could_not_start_join	जुड़ब शुरू नहि भऽ सकल
 msg_joined	{key} सँ जुड़ि गेलहुँ
 msg_contact_added	संपर्क जोड़ल गेल
 msg_added	जोड़ल गेल
-msg_removed	हटाओल गेल
-msg_renamed	नाम बदलल गेल
 msg_blocked	ब्लॉक कएल गेल
-msg_unblocked	अनब्लॉक कएल गेल
-msg_open_chat_first	पहिने चैट खोलू, तखन ओहि संपर्कक नाम बदलू वा ओकरा हटाउ।
 msg_invitation_link_empty	निमंत्रण लिंक खाली अछि।
+msg_own_invitation	ई अहाँक अपन निमंत्रण अछि। जिनकासँ गप करय चाहैत छी, हुनका पठाउ।
 msg_invitation_copied	निमंत्रण कॉपी भेल
 msg_invitation_copied_join	निमंत्रण कॉपी भेल। दोसर डिवाइसपर जुड़ू मे चिपकाउ।
 msg_public_key_copied	सार्वजनिक कुंजी कॉपी भेल
@@ -262,6 +259,7 @@ msg_empty_picture	फोटो खाली अछि।
 msg_file_path_not_allowed	ओहि फाइल पाथक अनुमति नहि अछि।
 msg_chosen_file_too_large	चुनल फाइल {mb} MB सँ पैघ अछि
 msg_file_queued	फाइल कतारमे अछि
+msg_no_app_for_file	एहि डिवाइस पर ई फाइल खोलय वाला कोनो ऐप नहि अछि।
 msg_downloading	डाउनलोड भऽ रहल अछि
 msg_resent	फेर पठाओल गेल
 msg_opened	खोलल गेल
@@ -432,6 +430,9 @@ notify_on	Ghal Bol चालू अछि — अहाँ संदेश आ �
 
 # ——— First start ———
 first_start_note	ऐप तैयार भऽ रहल अछि। ई केवल इंस्टॉल वा अपडेटक बाद आवश्यक होइत अछि।
+
+# ——— A newer version of the Linux package ———
+update_ready	नव संस्करण तैयार अछि: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दोसर व्यक्ति अहाँकेँ नहि सुनि सकैत छथि। माइक्रोफोनक अनुमति देबाक लेल दबाउ।

@@ -22,6 +22,7 @@ accept	Қабылдау
 mute	Дыбысын өшіру
 end_call	Қоңырауды аяқтау
 block	Бұғаттау
+unblock	Бұғаттан шығару
 voice_note	Дауыстық хабар
 choose_file_short	Файл таңдау
 send	Жіберу
@@ -33,6 +34,9 @@ settings	Параметрлер
 
 # ——— Sheets ———
 remove	Жою
+rename	Атын өзгерту
+remove_contact	Контактіні жою
+remove_contact_body	{name} енді контактілеріңізде болмайды. Хабарлар осы құрылғыда қалады.
 share	Шақыруды бөлісу
 paste	Шақыру сілтемесін қою
 paste_body	ghalbol:// немесе https://ghalbol.com/connect/ сілтемесін қойыңыз.
@@ -57,7 +61,6 @@ back	Артқа
 join_go	Қосылу
 add_go	Контакт қосу
 add_short	Қосу
-toggle	Бұғаттауды ауыстыру
 refresh	Жаңарту
 show_key	Кілтті көрсету
 change	Құпиясөзді өзгерту
@@ -123,8 +126,6 @@ unmute	Дыбысын қосу
 send_a_file	Файл жіберу
 joining	Қосылуда…
 nav_blocked	Бұғатталған контактілер — осы құрылғыда бұғаттаған адамдарыңыз
-contacts_help_no_chat	Контактінің атын өзгерту немесе оны жою үшін алдымен онымен чатты ашыңыз. Атын өзгерту үшін «Көрсетілетін аты» өрісіне жаңа атты теріп, «Сақтау» түймесін түртіңіз; жою үшін атты бос қалдырып, «Сақтау» түймесін түртіңіз.
-contacts_help_open_chat	Ашық чат: {key}\nАтын өзгерту үшін «Көрсетілетін аты» өрісіне жаңа атты теріңіз → Сақтау.\nЖою үшін атты өшіріп, «Сақтау» түймесін түртіңіз.
 
 # ——— Invite ———
 show_qr_invitation	QR шақыруды көрсету
@@ -190,8 +191,7 @@ biometric_prompt_title	Ghal Bol құлпын ашу
 biometric_prompt_subtitle	Биометрия арқылы растаңыз
 biometric_use_password	Құпиясөзді пайдалану
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Камераны пайдалану мүмкін болмады.
 err_video	Бейне жіберілмеді немесе көрсетілмеді.
 err_sound	Дыбыс жазылмады немесе ойнатылмады.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Қосылуды бастау мүмкін болмад
 msg_joined	Қосылдыңыз: {key}
 msg_contact_added	Контакт қосылды
 msg_added	Қосылды
-msg_removed	Жойылды
-msg_renamed	Аты өзгертілді
 msg_blocked	Бұғатталды
-msg_unblocked	Бұғаттан шығарылды
-msg_open_chat_first	Алдымен чатты ашыңыз, содан кейін сол контактінің атын өзгертіңіз немесе жойыңыз.
 msg_invitation_link_empty	Шақыру сілтемесі бос.
+msg_own_invitation	Бұл — өз шақыруыңыз. Оны сөйлескіңіз келетін адамға жіберіңіз.
 msg_invitation_copied	Шақыру көшірілді
 msg_invitation_copied_join	Шақыру көшірілді. Оны басқа құрылғыда «Қосылу» бөліміне қойыңыз.
 msg_public_key_copied	Ашық кілт көшірілді
@@ -262,6 +259,7 @@ msg_empty_picture	Сурет бос.
 msg_file_path_not_allowed	Бұл файл жолына рұқсат жоқ.
 msg_chosen_file_too_large	Таңдалған файл {mb} MB-тан үлкен
 msg_file_queued	Файл кезекке қойылды
+msg_no_app_for_file	Бұл құрылғыда осы файлды аша алатын қолданба жоқ.
 msg_downloading	Жүктеп алынуда
 msg_resent	Қайта жіберілді
 msg_opened	Ашылды
@@ -432,6 +430,9 @@ notify_on	Ghal Bol қосулы — хабарлама мен қоңырау қ�
 
 # ——— First start ———
 first_start_note	Қолданба дайындалып жатыр. Бұл тек орнатқаннан немесе жаңартқаннан кейін қажет.
+
+# ——— A newer version of the Linux package ———
+update_ready	Жаңа нұсқа дайын: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Екінші адам сізді естімейді. Микрофонға рұқсат беру үшін түртіңіз.

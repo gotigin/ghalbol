@@ -22,6 +22,7 @@ accept	รับสาย
 mute	ปิด​ไมค์
 end_call	วางสาย
 block	บล็อก
+unblock	เลิก​บล็อก
 voice_note	ข้อความ​เสียง
 choose_file_short	เลือก​ไฟล์
 send	ส่ง
@@ -33,6 +34,9 @@ settings	การ​ตั้ง​ค่า
 
 # ——— Sheets ———
 remove	ลบ
+rename	เปลี่ยน​ชื่อ
+remove_contact	ลบ​รายชื่อ​ติดต่อ
+remove_contact_body	{name} จะ​ไม่​อยู่​ใน​รายชื่อ​ติดต่อ​ของ​คุณ​อีก ข้อความ​ยัง​อยู่​ใน​อุปกรณ์​นี้
 share	แชร์​คำ​เชิญ
 paste	วาง​ลิงก์​คำ​เชิญ
 paste_body	วาง​ลิงก์ ghalbol:// หรือ https://ghalbol.com/connect/
@@ -57,7 +61,6 @@ back	กลับ
 join_go	เข้า​ร่วม
 add_go	เพิ่ม​รายชื่อ
 add_short	เพิ่ม
-toggle	สลับ​การ​บล็อก
 refresh	รีเฟรช
 show_key	แสดง​คีย์
 change	เปลี่ยน​รหัสผ่าน
@@ -123,8 +126,6 @@ unmute	เปิด​ไมค์
 send_a_file	ส่ง​ไฟล์
 joining	กำลัง​เข้า​ร่วม…
 nav_blocked	รายชื่อ​ที่​บล็อก — คน​ที่​คุณ​บล็อก​บน​อุปกรณ์​นี้
-contacts_help_no_chat	เปิด​แชท​ก่อน​เพื่อ​เปลี่ยน​ชื่อ​หรือ​ลบ​รายชื่อ​นั้น พิมพ์​ชื่อ​ใหม่​ใน​ชื่อ​ที่​แสดง แล้ว​กด​บันทึก​เพื่อ​เปลี่ยน​ชื่อ เว้น​ชื่อ​ว่าง​แล้ว​กด​บันทึก​เพื่อ​ลบ
-contacts_help_open_chat	แชท​ที่​เปิด: {key}\nพิมพ์​ชื่อ​ใหม่​ใน​ชื่อ​ที่​แสดง → บันทึก​เพื่อ​เปลี่ยน​ชื่อ\nล้าง​ชื่อ​แล้ว​บันทึก​เพื่อ​ลบ
 
 # ——— Invite ———
 show_qr_invitation	แสดง QR คำ​เชิญ
@@ -190,8 +191,7 @@ biometric_prompt_title	ปลด​ล็อก Ghal Bol
 biometric_prompt_subtitle	ยืนยัน​ด้วย​ไบโอเมตริก
 biometric_use_password	ใช้​รหัสผ่าน
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	ใช้​กล้อง​ไม่​ได้
 err_video	ส่ง​หรือ​แสดง​วิดีโอ​ไม่​ได้
 err_sound	บันทึก​หรือ​เล่น​เสียง​ไม่​ได้
@@ -239,12 +239,9 @@ msg_could_not_start_join	เริ่ม​เข้า​ร่วม​ไม�
 msg_joined	เข้า​ร่วม {key} แล้ว
 msg_contact_added	เพิ่ม​รายชื่อ​แล้ว
 msg_added	เพิ่ม​แล้ว
-msg_removed	ลบ​แล้ว
-msg_renamed	เปลี่ยน​ชื่อ​แล้ว
 msg_blocked	บล็อก​แล้ว
-msg_unblocked	เลิก​บล็อก​แล้ว
-msg_open_chat_first	เปิด​แชท​ก่อน แล้ว​จึง​เปลี่ยน​ชื่อ​หรือ​ลบ​รายชื่อ​นั้น
 msg_invitation_link_empty	ลิงก์​คำ​เชิญ​ว่างเปล่า
+msg_own_invitation	นี่​คือ​คำ​เชิญ​ของ​คุณ​เอง ส่ง​ให้​คน​ที่​คุณ​อยาก​คุย​ด้วย
 msg_invitation_copied	คัดลอก​คำ​เชิญ​แล้ว
 msg_invitation_copied_join	คัดลอก​คำ​เชิญ​แล้ว วาง​ใน​เมนู​เข้า​ร่วม​บน​อุปกรณ์​อีก​เครื่อง
 msg_public_key_copied	คัดลอก​คีย์​สาธารณะ​แล้ว
@@ -262,6 +259,7 @@ msg_empty_picture	รูป​ว่างเปล่า
 msg_file_path_not_allowed	ไม่​อนุญาต​เส้นทาง​ไฟล์​นั้น
 msg_chosen_file_too_large	ไฟล์​ที่​เลือก​ใหญ่​กว่า {mb} MB
 msg_file_queued	ไฟล์​อยู่​ใน​คิว
+msg_no_app_for_file	ไม่มีแอปในอุปกรณ์นี้ที่เปิดไฟล์นี้ได้
 msg_downloading	กำลัง​ดาวน์โหลด
 msg_resent	ส่ง​อีกครั้ง​แล้ว
 msg_opened	เปิด​แล้ว
@@ -432,6 +430,9 @@ notify_on	Ghal Bol เปิดอยู่ — คุณรับข้อค�
 
 # ——— First start ———
 first_start_note	กำลัง​เตรียม​แอป จำเป็น​เฉพาะ​หลัง​ติดตั้ง​หรือ​อัปเดต​เท่านั้น
+
+# ——— A newer version of the Linux package ———
+update_ready	เวอร์ชันใหม่พร้อมแล้ว: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	อีกฝ่าย​ไม่ได้ยิน​เสียง​คุณ แตะ​เพื่อ​อนุญาต​ไมโครโฟน

@@ -22,6 +22,7 @@ accept	接聽
 mute	靜音
 end_call	結束通話
 block	封鎖
+unblock	解除封鎖
 voice_note	語音訊息
 choose_file_short	選擇檔案
 send	傳送
@@ -33,6 +34,9 @@ settings	設定
 
 # ——— Sheets ———
 remove	移除
+rename	重新命名
+remove_contact	移除聯絡人
+remove_contact_body	{name} 將不再出現在你的聯絡人中。訊息會保留在這部裝置上。
 share	分享邀請
 paste	貼上邀請連結
 paste_body	貼上 ghalbol:// 或 https://ghalbol.com/connect/ 連結。
@@ -57,7 +61,6 @@ back	返回
 join_go	加入
 add_go	新增聯絡人
 add_short	新增
-toggle	切換封鎖
 refresh	重新整理
 show_key	顯示私鑰
 change	變更密碼
@@ -123,8 +126,6 @@ unmute	取消靜音
 send_a_file	傳送檔案
 joining	正在加入…
 nav_blocked	已封鎖的聯絡人 — 你在此裝置上封鎖的人
-contacts_help_no_chat	請先開啟聊天，才能重新命名或移除該聯絡人。在「顯示名稱」中輸入新名稱後輕觸「儲存」即可重新命名；清除名稱後輕觸「儲存」即可移除。
-contacts_help_open_chat	已開啟聊天：{key}\n在「顯示名稱」中輸入新名稱 → 輕觸「儲存」即可重新命名。\n清除名稱後輕觸「儲存」即可移除。
 
 # ——— Invite ———
 show_qr_invitation	顯示 QR 碼邀請
@@ -190,8 +191,7 @@ biometric_prompt_title	解鎖 Ghal Bol
 biometric_prompt_subtitle	使用生物辨識確認
 biometric_use_password	使用密碼
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason}（{detail}）
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	無法使用相機。
 err_video	無法傳送或顯示視訊。
 err_sound	無法錄製或播放聲音。
@@ -239,12 +239,9 @@ msg_could_not_start_join	無法開始加入。
 msg_joined	已加入 {key}
 msg_contact_added	已新增聯絡人
 msg_added	已新增
-msg_removed	已移除
-msg_renamed	已重新命名
 msg_blocked	已封鎖
-msg_unblocked	已解除封鎖
-msg_open_chat_first	請先開啟聊天，然後再重新命名或移除該聯絡人。
 msg_invitation_link_empty	邀請連結是空的。
+msg_own_invitation	這是你自己的邀請。請把它傳送給你想聊天的人。
 msg_invitation_copied	已複製邀請
 msg_invitation_copied_join	已複製邀請。請在另一部裝置的「加入」中貼上。
 msg_public_key_copied	已複製公鑰
@@ -262,6 +259,7 @@ msg_empty_picture	圖片是空的。
 msg_file_path_not_allowed	不允許使用該檔案路徑。
 msg_chosen_file_too_large	所選檔案超過 {mb} MB
 msg_file_queued	檔案已排入佇列
+msg_no_app_for_file	此裝置上沒有可以開啟這個檔案的應用程式。
 msg_downloading	正在下載
 msg_resent	已重新傳送
 msg_opened	已開啟
@@ -432,6 +430,9 @@ notify_on	Ghal Bol 已開啟 — 你可以接收訊息和來電
 
 # ——— First start ———
 first_start_note	正在準備應用程式。只有在安裝或更新後才需要。
+
+# ——— A newer version of the Linux package ———
+update_ready	新版本已就緒：{version}
 
 # ——— Call without a microphone ———
 call_not_heard	對方聽不到你的聲音。輕觸以允許使用麥克風。

@@ -20,6 +20,7 @@ accept	Glac leis
 mute	Balbhaigh
 end_call	Críochnaigh an glao
 block	Bac
+unblock	Bain an bac
 voice_note	Nóta gutha
 choose_file_short	Roghnaigh comhad
 send	Seol
@@ -29,6 +30,9 @@ chats	Comhráite
 invite	Tabhair cuireadh
 settings	Socruithe
 remove	Bain
+rename	Athainmnigh
+remove_contact	Bain an teagmhálaí
+remove_contact_body	Ní bheidh {name} i measc do theagmhálaithe a thuilleadh. Fanann na teachtaireachtaí ar an ngléas seo.
 share	Comhroinn cuireadh
 paste	Greamaigh nasc cuiridh
 paste_body	Greamaigh nasc ghalbol:// nó https://ghalbol.com/connect/.
@@ -53,7 +57,6 @@ back	Siar
 join_go	Glac páirt
 add_go	Cuir teagmhálaí leis
 add_short	Cuir leis
-toggle	Bac/díbhac
 refresh	Athnuaigh
 show_key	Taispeáin an eochair
 change	Athraigh an pasfhocal
@@ -115,8 +118,6 @@ unmute	Díbhalbhaigh
 send_a_file	Seol comhad
 joining	Ag ceangal…
 nav_blocked	Teagmhálaithe bactha — daoine a bhac tú ar an ngléas seo
-contacts_help_no_chat	Oscail comhrá ar dtús chun an teagmhálaí sin a athainmniú nó a bhaint. Clóscríobh ainm nua in Ainm taispeána, ansin Sábháil chun athainmniú; fág an t-ainm folamh agus Sábháil chun é a bhaint.
-contacts_help_open_chat	Comhrá oscailte: {key}\nClóscríobh ainm nua in Ainm taispeána → Sábháil chun athainmniú.\nGlan an t-ainm agus Sábháil chun é a bhaint.
 show_qr_invitation	Taispeáin cuireadh QR
 copy_invitation_link	Cóipeáil nasc cuiridh
 copy_public_key	Cóipeáil eochair phoiblí
@@ -175,7 +176,6 @@ notify_update_body	Dhún an nuashonrú Ghal Bol. Tapáil anseo chun é a oscailt
 biometric_prompt_title	Díghlasáil Ghal Bol
 biometric_prompt_subtitle	Deimhnigh le bithmhéadracht
 biometric_use_password	Úsáid pasfhocal
-fmt_error_detail	{reason} ({detail})
 err_camera	Níorbh fhéidir an ceamara a úsáid.
 err_video	Níorbh fhéidir an físeán a sheoladh ná a thaispeáint.
 err_sound	Níorbh fhéidir an fhuaim a thaifeadadh ná a sheinm.
@@ -221,12 +221,9 @@ msg_could_not_start_join	Níorbh fhéidir an ceangal a thosú.
 msg_joined	Ceangailte le {key}
 msg_contact_added	Teagmhálaí curtha leis
 msg_added	Curtha leis
-msg_removed	Bainte
-msg_renamed	Athainmnithe
 msg_blocked	Bactha
-msg_unblocked	Bac bainte
-msg_open_chat_first	Oscail comhrá ar dtús, ansin athainmnigh nó bain an teagmhálaí sin.
 msg_invitation_link_empty	Tá an nasc cuiridh folamh.
+msg_own_invitation	Seo do chuireadh féin. Seol é chuig an duine ar mian leat labhairt leis.
 msg_invitation_copied	Cuireadh cóipeáilte
 msg_invitation_copied_join	Cuireadh cóipeáilte. Greamaigh ar an ngléas eile é faoi Glac páirt.
 msg_public_key_copied	Eochair phoiblí cóipeáilte
@@ -244,6 +241,7 @@ msg_empty_picture	Tá an pictiúr folamh.
 msg_file_path_not_allowed	Ní cheadaítear an chonair comhaid sin.
 msg_chosen_file_too_large	Tá an comhad roghnaithe níos mó ná {mb} MB
 msg_file_queued	Comhad sa scuaine
+msg_no_app_for_file	Níl aon aip ar an ngléas seo a fhéadann an comhad seo a oscailt.
 msg_downloading	Á íoslódáil
 msg_resent	Athsheolta
 msg_opened	Oscailte
@@ -410,6 +408,9 @@ notify_on	Tá Ghal Bol ar siúl — is féidir leat teachtaireachtaí agus glaon
 
 # ——— First start ———
 first_start_note	Tá an aip á hullmhú. Ní gá é seo ach tar éis suiteála nó nuashonraithe.
+
+# ——— A newer version of the Linux package ———
+update_ready	Tá leagan nua réidh: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Ní chloiseann an duine eile thú. Tapáil chun an micreafón a cheadú.

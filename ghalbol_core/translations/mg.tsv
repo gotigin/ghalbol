@@ -22,6 +22,7 @@ accept	Ekeo
 mute	Ampangino
 end_call	Atsaharo ny antso
 block	Sakano
+unblock	Esory ny fanakanana
 voice_note	Hafatra am-peo
 choose_file_short	Misafidiana rakitra
 send	Alefaso
@@ -33,6 +34,9 @@ settings	Fikirana
 
 # ——— Sheets ———
 remove	Esory
+rename	Hanova anarana
+remove_contact	Esory ny mpifandray
+remove_contact_body	Tsy ho ao amin'ny mpifandray aminao intsony i {name}. Mijanona ato amin'ity fitaovana ity ny hafatra.
 share	Zarao ny fanasana
 paste	Apetaho ny rohy fanasana
 paste_body	Apetaho rohy ghalbol:// na https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Hiverina
 join_go	Hiditra
 add_go	Hanampy mpifandray
 add_short	Hanampy
-toggle	Sakano/Avelao
 refresh	Havaozina
 show_key	Asehoy ny lakile
 change	Ovay ny teny miafina
@@ -123,8 +126,6 @@ unmute	Avereno ny feo
 send_a_file	Handefa rakitra
 joining	Miditra…
 nav_blocked	Mpifandray voasakana — olona nosakananao tamin'ity fitaovana ity
-contacts_help_no_chat	Sokafy aloha ny resaka vao afaka manova anarana na manala io mpifandray io. Soraty anarana vaovao ao amin'ny Anarana aseho, dia Tehirizo raha hanova; avelao ho foana ny anarana dia Tehirizo raha hanala.
-contacts_help_open_chat	Resaka misokatra: {key}\nSoraty anarana vaovao ao amin'ny Anarana aseho → Tehirizo raha hanova.\nFafao ny anarana dia Tehirizo raha hanala.
 
 # ——— Invite ———
 show_qr_invitation	Asehoy ny fanasana QR
@@ -190,8 +191,7 @@ biometric_prompt_title	Sokafy ny Ghal Bol
 biometric_prompt_subtitle	Hamafiso amin'ny dian-tanana na tarehy
 biometric_use_password	Ampiasao ny teny miafina
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Tsy azo nampiasaina ny fakan-tsary.
 err_video	Tsy azo nalefa na naseho ny horonan-tsary.
 err_sound	Tsy azo noraketina na nalefa ny feo.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Tsy azo natomboka ny fidirana.
 msg_joined	Niditra tao amin'i {key}
 msg_contact_added	Voampiana ny mpifandray
 msg_added	Voampiana
-msg_removed	Voaesotra
-msg_renamed	Voaova ny anarana
 msg_blocked	Voasakana
-msg_unblocked	Nesorina ny fanakanana
-msg_open_chat_first	Sokafy aloha ny resaka, dia ovay ny anarana na esory io mpifandray io.
 msg_invitation_link_empty	Foana ny rohy fanasana.
+msg_own_invitation	Ity ny fanasanao manokana. Alefaso any amin'ilay olona tianao hiresahana.
 msg_invitation_copied	Voadika ny fanasana
 msg_invitation_copied_join	Voadika ny fanasana. Apetaho ao amin'ny Hiditra amin'ilay fitaovana hafa.
 msg_public_key_copied	Voadika ny lakile ampahibemaso
@@ -262,6 +259,7 @@ msg_empty_picture	Foana ny sary.
 msg_file_path_not_allowed	Tsy azo ampiasaina io lalan-drakitra io.
 msg_chosen_file_too_large	Mihoatra ny {mb} MB ny rakitra nofidiana
 msg_file_queued	Miandry ho alefa ny rakitra
+msg_no_app_for_file	Tsy misy app eto amin'ity fitaovana ity afaka manokatra ity rakitra ity.
 msg_downloading	Maka
 msg_resent	Nalefa indray
 msg_opened	Nosokafana
@@ -432,6 +430,9 @@ notify_on	Mandeha ny Ghal Bol — afaka mandray hafatra sy antso ianao
 
 # ——— First start ———
 first_start_note	Omanina ny fampiharana. Ilaina izany rehefa avy nametraka na nanavao ihany.
+
+# ——— A newer version of the Linux package ———
+update_ready	Vonona ny kinova vaovao: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Tsy mandre anao ilay olona iray. Tsindrio raha hamela ny mikrô.

@@ -22,6 +22,7 @@ accept	Kdew
 mute	Pyntlot sur
 end_call	Kut ia ka khot
 block	Pynkhang
+unblock	Pynplie biang
 voice_note	Jingthoh sur
 choose_file_short	Jied file
 send	Phah
@@ -33,6 +34,9 @@ settings	Ki jingpynbeit
 
 # ——— Sheets ———
 remove	Pynduh noh
+rename	Kylla kyrteng
+remove_contact	Pynduh noh ia ka kontak
+remove_contact_body	{name} kan ym don shuh ha ki kontak jong phi. Ki khubor ki sah ha kane ka device.
 share	Iasam ia ka jingkhot
 paste	Pynshong link jingkhot
 paste_body	Pynshong ka link ghalbol:// ne https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Phai
 join_go	Iasoh
 add_go	Pyndap kontak
 add_short	Pyndap
-toggle	Kylla pynkhang
 refresh	Pynthymmai
 show_key	Pyni kunji
 change	Kylla ktien rieh
@@ -123,8 +126,6 @@ unmute	Pynwan sur
 send_a_file	Phah ka file
 joining	Dang iasoh…
 nav_blocked	Ki kontak ba la pynkhang — ki briew ba phi la pynkhang ha kane ka tiar
-contacts_help_no_chat	Plie shuwa ia ka jingiakren ban kylla kyrteng ne pynduh ia kata ka kontak. Thoh kyrteng thymmai ha «Kyrteng ban pyni», nangta Pynsah ban kylla; ieh ia ka kyrteng ba kyllain bad Pynsah ban pynduh noh.
-contacts_help_open_chat	Jingiakren ba plie: {key}\nThoh kyrteng thymmai ha «Kyrteng ban pyni» → Pynsah ban kylla.\nPynkhuid ia ka kyrteng bad Pynsah ban pynduh noh.
 
 # ——— Invite ———
 show_qr_invitation	Pyni ka jingkhot QR
@@ -190,8 +191,7 @@ biometric_prompt_title	Plie ia Ghal Bol
 biometric_prompt_subtitle	Pynshisha da ka shaphlang
 biometric_use_password	Pyndonkam ka ktien rieh
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ym lah ban pyndonkam ia ka kamera.
 err_video	Ym lah ban phah ne pyni ia ka video.
 err_sound	Ym lah ban rekod ne sawa ia ka sur.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Ym lah ban sdang ia ka jingiasoh.
 msg_joined	La iasoh bad {key}
 msg_contact_added	La pyndap ia ka kontak
 msg_added	La pyndap
-msg_removed	La pynduh noh
-msg_renamed	La kylla kyrteng
 msg_blocked	La pynkhang
-msg_unblocked	La pynplie biang
-msg_open_chat_first	Plie shuwa ia ka jingiakren, nangta kylla kyrteng ne pynduh ia kata ka kontak.
 msg_invitation_link_empty	Ka link jingkhot ka kyllain.
+msg_own_invitation	Kane ka dei ka jingkhot jong phi hi. Phah ia ka sha u briew uba phi kwah ban kren.
 msg_invitation_copied	La kopi ia ka jingkhot
 msg_invitation_copied_join	La kopi ia ka jingkhot. Pynshong ia ka ha kawei pat ka tiar hapoh Iasoh.
 msg_public_key_copied	La kopi ia ka kunji paidbah
@@ -262,6 +259,7 @@ msg_empty_picture	Ka dur ka kyllain.
 msg_file_path_not_allowed	Ym ailad ia kata ka lynti file.
 msg_chosen_file_too_large	Ka file ba la jied ka khraw palat ia {mb} MB
 msg_file_queued	Ka file ka dang ap ban phah
+msg_no_app_for_file	Ym don app ha kane ka device kaba lah ban plie ia kane ka file.
 msg_downloading	Dang download
 msg_resent	La phah biang
 msg_opened	La plie
@@ -432,6 +430,9 @@ notify_on	Ghal Bol ka trei — phi lah ban ioh jingthoh bad khot
 
 # ——— First start ———
 first_start_note	Dang pynkhreh ia ka app. Donkam ia kane tang hadien ba la install lane pynthymmai.
+
+# ——— A newer version of the Linux package ———
+update_ready	Ka version thymmai ka la biang: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	U/ka briew kawei pat ym lah ban iohsngew ia phi. Nion ban shah ia ka mic.

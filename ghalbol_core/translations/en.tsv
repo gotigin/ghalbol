@@ -23,6 +23,7 @@ accept	Accept
 mute	Mute
 end_call	End call
 block	Block
+unblock	Unblock
 voice_note	Voice note
 choose_file_short	Choose file
 send	Send
@@ -34,6 +35,9 @@ settings	Settings
 
 # ——— Sheets ———
 remove	Remove
+rename	Rename
+remove_contact	Remove contact
+remove_contact_body	{name} will no longer be in your contacts. The messages stay on this device.
 share	Share invitation
 paste	Paste invitation link
 paste_body	Paste a ghalbol:// or https://ghalbol.com/connect/ link.
@@ -58,7 +62,6 @@ back	Back
 join_go	Join
 add_go	Add contact
 add_short	Add
-toggle	Toggle block
 refresh	Refresh
 show_key	Show key
 change	Change password
@@ -124,8 +127,6 @@ unmute	Unmute
 send_a_file	Send a file
 joining	Joining…
 nav_blocked	Blocked contacts — people you blocked on this device
-contacts_help_no_chat	Open a chat first to rename or remove that contact. Type a new name in Display name, then Save to rename; leave the name empty and Save to remove.
-contacts_help_open_chat	Open chat: {key}\nType a new name in Display name → Save to rename.\nClear the name and Save to remove.
 
 # ——— Invite ———
 show_qr_invitation	Show QR invitation
@@ -191,8 +192,7 @@ biometric_prompt_title	Unlock Ghal Bol
 biometric_prompt_subtitle	Confirm with biometrics
 biometric_use_password	Use password
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	The camera could not be used.
 err_video	Video could not be sent or shown.
 err_sound	Sound could not be recorded or played.
@@ -240,12 +240,9 @@ msg_could_not_start_join	Could not start join.
 msg_joined	Joined {key}
 msg_contact_added	Contact added
 msg_added	Added
-msg_removed	Removed
-msg_renamed	Renamed
 msg_blocked	Blocked
-msg_unblocked	Unblocked
-msg_open_chat_first	Open a chat first, then rename or remove that contact.
 msg_invitation_link_empty	Invitation link is empty.
+msg_own_invitation	This is your own invitation. Send it to the person you want to talk to.
 msg_invitation_copied	Invitation copied
 msg_invitation_copied_join	Invitation copied. Paste it on the other device under Join.
 msg_public_key_copied	Public key copied
@@ -263,6 +260,7 @@ msg_empty_picture	empty picture
 msg_file_path_not_allowed	That file path is not allowed.
 msg_chosen_file_too_large	The chosen file is larger than {mb} MB
 msg_file_queued	File queued
+msg_no_app_for_file	No app on this device can open this file.
 msg_downloading	Downloading
 msg_resent	Resent
 msg_opened	Opened
@@ -433,6 +431,9 @@ notify_on	Ghal Bol is on — you can receive messages and calls
 
 # ——— First start ———
 first_start_note	Getting the app ready. This is only needed after installing or updating.
+
+# ——— A newer version of the Linux package ———
+update_ready	A new version is ready: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	The other person can't hear you. Tap to allow the microphone.

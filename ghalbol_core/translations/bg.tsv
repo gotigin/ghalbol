@@ -20,6 +20,7 @@ accept	Приеми
 mute	Изкл. микрофон
 end_call	Затвори
 block	Блокирай
+unblock	Отблокирай
 voice_note	Гласово съобщение
 choose_file_short	Избери файл
 send	Изпрати
@@ -29,6 +30,9 @@ chats	Чатове
 invite	Покани
 settings	Настройки
 remove	Премахни
+rename	Преименувай
+remove_contact	Премахни контакта
+remove_contact_body	{name} вече няма да е в контактите ви. Съобщенията остават на това устройство.
 share	Сподели покана
 paste	Постави линк за покана
 paste_body	Поставете линк ghalbol:// или https://ghalbol.com/connect/.
@@ -53,7 +57,6 @@ back	Назад
 join_go	Присъедини се
 add_go	Добави контакт
 add_short	Добави
-toggle	Блокиране вкл./изкл.
 refresh	Опресни
 show_key	Покажи ключа
 change	Смени паролата
@@ -115,8 +118,6 @@ unmute	Вкл. микрофон
 send_a_file	Изпрати файл
 joining	Присъединяване…
 nav_blocked	Блокирани контакти — хора, които сте блокирали на това устройство
-contacts_help_no_chat	Първо отворете чат, за да преименувате или премахнете този контакт. За преименуване въведете ново име в „Показвано име“ и натиснете „Запази“; за премахване оставете името празно и натиснете „Запази“.
-contacts_help_open_chat	Отворен чат: {key}\nВъведете ново име в „Показвано име“ → „Запази“, за да преименувате.\nИзчистете името и натиснете „Запази“, за да премахнете.
 show_qr_invitation	Покажи QR покана
 copy_invitation_link	Копирай линка за покана
 copy_public_key	Копирай публичния ключ
@@ -175,7 +176,6 @@ notify_update_body	Обновяването затвори Ghal Bol. Докос�
 biometric_prompt_title	Отключи Ghal Bol
 biometric_prompt_subtitle	Потвърдете с биометрия
 biometric_use_password	Използвай парола
-fmt_error_detail	{reason} ({detail})
 err_camera	Камерата не можа да бъде използвана.
 err_video	Видеото не можа да бъде изпратено или показано.
 err_sound	Звукът не можа да бъде записан или възпроизведен.
@@ -221,12 +221,9 @@ msg_could_not_start_join	Присъединяването не можа да з�
 msg_joined	Присъединихте се: {key}
 msg_contact_added	Контактът е добавен
 msg_added	Добавено
-msg_removed	Премахнато
-msg_renamed	Преименувано
 msg_blocked	Блокирано
-msg_unblocked	Отблокирано
-msg_open_chat_first	Първо отворете чат, после преименувайте или премахнете този контакт.
 msg_invitation_link_empty	Линкът за покана е празен.
+msg_own_invitation	Това е вашата собствена покана. Изпратете я на човека, с когото искате да говорите.
 msg_invitation_copied	Поканата е копирана
 msg_invitation_copied_join	Поканата е копирана. Поставете я на другото устройство в „Присъедини се“.
 msg_public_key_copied	Публичният ключ е копиран
@@ -244,6 +241,7 @@ msg_empty_picture	Картинката е празна.
 msg_file_path_not_allowed	Този път до файл не е разрешен.
 msg_chosen_file_too_large	Избраният файл е по-голям от {mb} MB
 msg_file_queued	Файлът чака за изпращане
+msg_no_app_for_file	На това устройство няма приложение, което може да отвори този файл.
 msg_downloading	Изтегляне
 msg_resent	Изпратено отново
 msg_opened	Отворено
@@ -410,6 +408,9 @@ notify_on	Ghal Bol работи — можете да получавате съ�
 
 # ——— First start ———
 first_start_note	Приложението се подготвя. Това е нужно само след инсталиране или обновяване.
+
+# ——— A newer version of the Linux package ———
+update_ready	Готова е нова версия: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Другият човек не ви чува. Докоснете, за да разрешите микрофона.

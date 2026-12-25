@@ -22,6 +22,7 @@ accept	Pokea
 mute	Zima sauti
 end_call	Kata simu
 block	Zuia
+unblock	Ondoa kizuizi
 voice_note	Ujumbe wa sauti
 choose_file_short	Chagua faili
 send	Tuma
@@ -33,6 +34,9 @@ settings	Mipangilio
 
 # ——— Sheets ———
 remove	Ondoa
+rename	Badilisha jina
+remove_contact	Ondoa anwani
+remove_contact_body	{name} hatakuwa tena kwenye anwani zako. Ujumbe unabaki kwenye kifaa hiki.
 share	Shiriki mwaliko
 paste	Bandika kiungo cha mwaliko
 paste_body	Bandika kiungo cha ghalbol:// au https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Rudi
 join_go	Jiunge
 add_go	Ongeza anwani
 add_short	Ongeza
-toggle	Zuia/ondoa kizuizi
 refresh	Onyesha upya
 show_key	Onyesha ufunguo
 change	Badilisha nenosiri
@@ -123,8 +126,6 @@ unmute	Washa sauti
 send_a_file	Tuma faili
 joining	Inajiunga…
 nav_blocked	Anwani zilizozuiwa — watu uliowazuia kwenye kifaa hiki
-contacts_help_no_chat	Fungua gumzo kwanza ili kubadilisha jina au kuondoa anwani hiyo. Andika jina jipya kwenye Jina la kuonyesha, kisha Hifadhi ili kubadilisha jina; acha jina tupu na Hifadhi ili kuondoa.
-contacts_help_open_chat	Gumzo lililo wazi: {key}\nAndika jina jipya kwenye Jina la kuonyesha → Hifadhi ili kubadilisha jina.\nFuta jina na Hifadhi ili kuondoa.
 
 # ——— Invite ———
 show_qr_invitation	Onyesha mwaliko wa QR
@@ -190,8 +191,7 @@ biometric_prompt_title	Fungua Ghal Bol
 biometric_prompt_subtitle	Thibitisha kwa bayometriki
 biometric_use_password	Tumia nenosiri
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamera haikuweza kutumika.
 err_video	Video haikuweza kutumwa au kuonyeshwa.
 err_sound	Sauti haikuweza kurekodiwa au kuchezwa.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Imeshindwa kuanza kujiunga.
 msg_joined	Umejiunga na {key}
 msg_contact_added	Anwani imeongezwa
 msg_added	Imeongezwa
-msg_removed	Imeondolewa
-msg_renamed	Jina limebadilishwa
 msg_blocked	Imezuiwa
-msg_unblocked	Kizuizi kimeondolewa
-msg_open_chat_first	Fungua gumzo kwanza, kisha badilisha jina au ondoa anwani hiyo.
 msg_invitation_link_empty	Kiungo cha mwaliko ni tupu.
+msg_own_invitation	Huu ni mwaliko wako mwenyewe. Mtumie mtu unayetaka kuzungumza naye.
 msg_invitation_copied	Mwaliko umenakiliwa
 msg_invitation_copied_join	Mwaliko umenakiliwa. Ubandike kwenye kifaa kingine chini ya Jiunge.
 msg_public_key_copied	Ufunguo wa umma umenakiliwa
@@ -262,6 +259,7 @@ msg_empty_picture	Picha ni tupu.
 msg_file_path_not_allowed	Njia hiyo ya faili hairuhusiwi.
 msg_chosen_file_too_large	Faili uliyochagua ni kubwa kuliko MB {mb}
 msg_file_queued	Faili iko foleni
+msg_no_app_for_file	Hakuna programu kwenye kifaa hiki inayoweza kufungua faili hii.
 msg_downloading	Inapakua
 msg_resent	Imetumwa tena
 msg_opened	Imefunguliwa
@@ -432,6 +430,9 @@ notify_on	Ghal Bol imewashwa — unaweza kupokea ujumbe na simu
 
 # ——— First start ———
 first_start_note	Programu inaandaliwa. Hii inahitajika tu baada ya kusakinisha au kusasisha.
+
+# ——— A newer version of the Linux package ———
+update_ready	Toleo jipya liko tayari: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Mtu mwingine hawezi kukusikia. Gusa ili kuruhusu maikrofoni.

@@ -150,6 +150,8 @@ Play packaging: [PUBLISH_PLAY_STORE.md](PUBLISH_PLAY_STORE.md). Windows: [PUBLIS
 
 ### P2.2 Linux download and deploy
 
+The package runs on Linux systems at least as new as the one it was built on: a build on Ubuntu 24.04 needs glibc 2.38 (Ubuntu 24.04, Debian 13, Fedora 39). `install.sh` says so on an older system and names missing libraries. Build on the oldest system you want to support, and keep the names in `scripts/linux/install.sh` in step.
+
 ```bash
 ./scripts/package_linux_release.sh
 ./sites/ghalbol/scripts/preview-web.sh    # local check

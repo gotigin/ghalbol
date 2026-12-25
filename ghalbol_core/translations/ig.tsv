@@ -22,6 +22,7 @@ accept	Nabata
 mute	Gbachie olu
 end_call	Kwụsị oku
 block	Gbochie
+unblock	Kwụsị igbochi
 voice_note	Ndekọ olu
 choose_file_short	Họrọ faịlụ
 send	Ziga
@@ -33,6 +34,9 @@ settings	Ntọala
 
 # ——— Sheets ———
 remove	Wepụ
+rename	Gbanwee aha
+remove_contact	Wepụ kọntaktị
+remove_contact_body	{name} agaghị anọkwa na kọntaktị gị. Ozi ndị ahụ ga-anọgide na ngwaọrụ a.
 share	Kesaa ọkpụkpọ
 paste	Mado njikọ ọkpụkpọ
 paste_body	Mado njikọ ghalbol:// ma ọ bụ https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Azụ
 join_go	Sonye
 add_go	Tinye kọntaktị
 add_short	Tinye
-toggle	Gbochie/kwe
 refresh	Mee ọhụrụ
 show_key	Gosi igodo
 change	Gbanwee okwuntughe
@@ -123,8 +126,6 @@ unmute	Meghee olu
 send_a_file	Ziga faịlụ
 joining	Na-esonye…
 nav_blocked	Kọntaktị egbochiri — ndị i gbochiri na ngwaọrụ a
-contacts_help_no_chat	Buru ụzọ mepee nkata ka ị gbanwee aha ma ọ bụ wepụ kọntaktị ahụ. Pịnye aha ọhụrụ na Aha ngosi, wee pịa Chekwaa ka ị gbanwee aha; hapụ aha ahụ efu wee pịa Chekwaa ka i wepụ.
-contacts_help_open_chat	Nkata mepere emepe: {key}\nPịnye aha ọhụrụ na Aha ngosi → Chekwaa ka ị gbanwee aha.\nHichapụ aha ahụ wee pịa Chekwaa ka i wepụ.
 
 # ——— Invite ———
 show_qr_invitation	Gosi ọkpụkpọ QR
@@ -190,8 +191,7 @@ biometric_prompt_title	Kpọghee Ghal Bol
 biometric_prompt_subtitle	Kwado site na biometrik
 biometric_use_password	Jiri okwuntughe
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Enweghị ike iji kamera ahụ.
 err_video	Enweghị ike iziga ma ọ bụ igosi vidiyo ahụ.
 err_sound	Enweghị ike idekọ ma ọ bụ ịkpọ ụda ahụ.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Enweghị ike ịmalite isonye.
 msg_joined	Esonyela {key}
 msg_contact_added	Etinyela kọntaktị
 msg_added	Etinyela
-msg_removed	Ewepụla
-msg_renamed	Agbanweela aha
 msg_blocked	Egbochiela
-msg_unblocked	Akwụsịla igbochi
-msg_open_chat_first	Buru ụzọ mepee nkata, wee gbanwee aha ma ọ bụ wepụ kọntaktị ahụ.
 msg_invitation_link_empty	Njikọ ọkpụkpọ ahụ tọgbọ chakoo.
+msg_own_invitation	Nke a bụ ọkpụkpọ nke gị. Zigara ya onye ị chọrọ ka gị na ya kwurịta okwu.
 msg_invitation_copied	Edetuola ọkpụkpọ
 msg_invitation_copied_join	Edetuola ọkpụkpọ. Mado ya na ngwaọrụ nke ọzọ n'okpuru Sonye.
 msg_public_key_copied	Edetuola igodo ọha
@@ -262,6 +259,7 @@ msg_empty_picture	Foto ahụ tọgbọ chakoo.
 msg_file_path_not_allowed	Anabataghị ụzọ faịlụ ahụ.
 msg_chosen_file_too_large	Faịlụ a họọrọ karịrị {mb} MB
 msg_file_queued	Faịlụ nọ n'ahịrị
+msg_no_app_for_file	Enweghị ngwa dị na ngwaọrụ a nwere ike imeghe faịlụ a.
 msg_downloading	Na-ebudata
 msg_resent	Ezigaghachiri
 msg_opened	Emepere
@@ -432,6 +430,9 @@ notify_on	Ghal Bol na-arụ ọrụ — ị nwere ike ịnata ozi na oku
 
 # ——— First start ———
 first_start_note	A na-akwadebe ngwa ahụ. A na-achọ nke a naanị mgbe etinyechara ma ọ bụ melitechara ya.
+
+# ——— A newer version of the Linux package ———
+update_ready	Ụdị ọhụrụ adịla njikere: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Onye nke ọzọ anaghị anụ olu gị. Pịa ka i kwe ka e jiri maikrofon.

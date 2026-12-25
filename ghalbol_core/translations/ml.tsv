@@ -20,6 +20,7 @@ accept	സ്വീകരിക്കുക
 mute	മ്യൂട്ട്
 end_call	കോൾ അവസാനിപ്പിക്കുക
 block	ബ്ലോക്ക്
+unblock	അൺബ്ലോക്ക് ചെയ്യുക
 voice_note	വോയ്‌സ് നോട്ട്
 choose_file_short	ഫയൽ തിരഞ്ഞെടുക്കുക
 send	അയയ്ക്കുക
@@ -29,6 +30,9 @@ chats	ചാറ്റുകൾ
 invite	ക്ഷണം
 settings	ക്രമീകരണങ്ങൾ
 remove	നീക്കം
+rename	പേര് മാറ്റുക
+remove_contact	കോൺടാക്റ്റ് നീക്കുക
+remove_contact_body	{name} ഇനി നിങ്ങളുടെ കോൺടാക്റ്റുകളിൽ ഉണ്ടാകില്ല. സന്ദേശങ്ങൾ ഈ ഉപകരണത്തിൽ തന്നെ ഉണ്ടാകും.
 share	ക്ഷണം പങ്കിടുക
 paste	ക്ഷണ ലിങ്ക് ഒട്ടിക്കുക
 paste_body	ghalbol:// അല്ലെങ്കിൽ https://ghalbol.com/connect/ ലിങ്ക് ഒട്ടിക്കുക.
@@ -53,7 +57,6 @@ back	പിന്നോട്ട്
 join_go	ചേരുക
 add_go	കോൺടാക്റ്റ് ചേർക്കുക
 add_short	ചേർക്കുക
-toggle	ബ്ലോക്ക് / അൺബ്ലോക്ക്
 refresh	പുതുക്കുക
 show_key	കീ കാണിക്കുക
 change	പാസ്‌വേഡ് മാറ്റുക
@@ -115,8 +118,6 @@ unmute	അൺമ്യൂട്ട്
 send_a_file	ഫയൽ അയയ്ക്കുക
 joining	ചേരുന്നു…
 nav_blocked	ബ്ലോക്ക് ചെയ്ത കോൺടാക്റ്റുകൾ — ഈ ഉപകരണത്തിൽ നിങ്ങൾ ബ്ലോക്ക് ചെയ്തവർ
-contacts_help_no_chat	ആ കോൺടാക്റ്റിന്റെ പേര് മാറ്റാനോ നീക്കം ചെയ്യാനോ ആദ്യം ചാറ്റ് തുറക്കുക. «പ്രദർശന നാമം» എന്നതിൽ പുതിയ പേര് ടൈപ്പ് ചെയ്ത് സേവ് ചെയ്താൽ പേര് മാറും; പേര് ശൂന്യമാക്കി സേവ് ചെയ്താൽ കോൺടാക്റ്റ് നീക്കം ചെയ്യപ്പെടും.
-contacts_help_open_chat	തുറന്ന ചാറ്റ്: {key}\n«പ്രദർശന നാമം» എന്നതിൽ പുതിയ പേര് ടൈപ്പ് ചെയ്യുക → പേര് മാറ്റാൻ സേവ്.\nപേര് മായ്ച്ച് സേവ് ചെയ്താൽ കോൺടാക്റ്റ് നീക്കം ചെയ്യപ്പെടും.
 show_qr_invitation	QR ക്ഷണം കാണിക്കുക
 copy_invitation_link	ക്ഷണ ലിങ്ക് പകർത്തുക
 copy_public_key	പബ്ലിക് കീ പകർത്തുക
@@ -175,7 +176,6 @@ notify_update_body	അപ്‌ഡേറ്റ് കാരണം Ghal Bol അ�
 biometric_prompt_title	Ghal Bol അൺലോക്ക് ചെയ്യുക
 biometric_prompt_subtitle	ബയോമെട്രിക്സ് ഉപയോഗിച്ച് സ്ഥിരീകരിക്കുക
 biometric_use_password	പാസ്‌വേഡ് ഉപയോഗിക്കുക
-fmt_error_detail	{reason} ({detail})
 err_camera	ക്യാമറ ഉപയോഗിക്കാനായില്ല.
 err_video	വീഡിയോ അയയ്ക്കാനോ കാണിക്കാനോ കഴിഞ്ഞില്ല.
 err_sound	ശബ്ദം റെക്കോർഡ് ചെയ്യാനോ പ്ലേ ചെയ്യാനോ കഴിഞ്ഞില്ല.
@@ -221,12 +221,9 @@ msg_could_not_start_join	ചേരൽ തുടങ്ങാനായില്ല
 msg_joined	{key} എന്നയാളുമായി ചേർന്നു
 msg_contact_added	കോൺടാക്റ്റ് ചേർത്തു
 msg_added	ചേർത്തു
-msg_removed	നീക്കം ചെയ്തു
-msg_renamed	പേര് മാറ്റി
 msg_blocked	ബ്ലോക്ക് ചെയ്തു
-msg_unblocked	അൺബ്ലോക്ക് ചെയ്തു
-msg_open_chat_first	ആദ്യം ചാറ്റ് തുറക്കുക, തുടർന്ന് ആ കോൺടാക്റ്റിന്റെ പേര് മാറ്റുക അല്ലെങ്കിൽ നീക്കം ചെയ്യുക.
 msg_invitation_link_empty	ക്ഷണ ലിങ്ക് ശൂന്യമാണ്.
+msg_own_invitation	ഇത് നിങ്ങളുടെ സ്വന്തം ക്ഷണമാണ്. നിങ്ങൾ സംസാരിക്കാൻ ആഗ്രഹിക്കുന്ന ആൾക്ക് ഇത് അയയ്ക്കുക.
 msg_invitation_copied	ക്ഷണം പകർത്തി
 msg_invitation_copied_join	ക്ഷണം പകർത്തി. മറ്റേ ഉപകരണത്തിൽ «ചേരുക» എന്നതിന് കീഴിൽ ഒട്ടിക്കുക.
 msg_public_key_copied	പബ്ലിക് കീ പകർത്തി
@@ -244,6 +241,7 @@ msg_empty_picture	ചിത്രം ശൂന്യമാണ്.
 msg_file_path_not_allowed	ആ ഫയൽ പാത്ത് അനുവദനീയമല്ല.
 msg_chosen_file_too_large	തിരഞ്ഞെടുത്ത ഫയൽ {mb} MB-യിൽ കൂടുതലാണ്
 msg_file_queued	ഫയൽ അയയ്ക്കാൻ ക്യൂവിലാണ്
+msg_no_app_for_file	ഈ ഉപകരണത്തിൽ ഈ ഫയൽ തുറക്കാൻ കഴിയുന്ന ആപ്പ് ഇല്ല.
 msg_downloading	ഡൗൺലോഡ് ചെയ്യുന്നു
 msg_resent	വീണ്ടും അയച്ചു
 msg_opened	തുറന്നു
@@ -410,6 +408,9 @@ notify_on	Ghal Bol പ്രവർത്തിക്കുന്നു — സ�
 
 # ——— First start ———
 first_start_note	ആപ്പ് തയ്യാറാക്കുന്നു. ഇൻസ്റ്റാൾ ചെയ്തതിനോ അപ്‌ഡേറ്റ് ചെയ്തതിനോ ശേഷം മാത്രമേ ഇത് ആവശ്യമുള്ളൂ.
+
+# ——— A newer version of the Linux package ———
+update_ready	പുതിയ പതിപ്പ് തയ്യാറാണ്: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	മറ്റേയാൾക്ക് നിങ്ങളെ കേൾക്കാനാകുന്നില്ല. മൈക്രോഫോൺ അനുവദിക്കാൻ ടാപ്പ് ചെയ്യുക.

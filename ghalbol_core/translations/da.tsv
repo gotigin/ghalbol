@@ -22,6 +22,7 @@ accept	Besvar
 mute	Lyd fra
 end_call	Afslut opkald
 block	Bloker
+unblock	Ophæv blokering
 voice_note	Talebesked
 choose_file_short	Vælg fil
 send	Send
@@ -33,6 +34,9 @@ settings	Indstillinger
 
 # ——— Sheets ———
 remove	Fjern
+rename	Omdøb
+remove_contact	Fjern kontakt
+remove_contact_body	{name} er ikke længere blandt dine kontakter. Beskederne bliver på denne enhed.
 share	Del invitation
 paste	Indsæt invitationslink
 paste_body	Indsæt et ghalbol://- eller https://ghalbol.com/connect/-link.
@@ -57,7 +61,6 @@ back	Tilbage
 join_go	Deltag
 add_go	Tilføj kontakt
 add_short	Tilføj
-toggle	Bloker/ophæv
 refresh	Opdater
 show_key	Vis nøgle
 change	Skift adgangskode
@@ -123,8 +126,6 @@ unmute	Lyd til
 send_a_file	Send en fil
 joining	Deltager…
 nav_blocked	Blokerede kontakter — personer, du har blokeret på denne enhed
-contacts_help_no_chat	Åbn først en chat for at omdøbe eller fjerne den kontakt. Skriv et nyt navn i Visningsnavn, og tryk på Gem for at omdøbe; lad navnet være tomt, og tryk på Gem for at fjerne.
-contacts_help_open_chat	Åben chat: {key}\nSkriv et nyt navn i Visningsnavn → Gem for at omdøbe.\nRyd navnet, og tryk på Gem for at fjerne.
 
 # ——— Invite ———
 show_qr_invitation	Vis QR-invitation
@@ -190,8 +191,7 @@ biometric_prompt_title	Lås Ghal Bol op
 biometric_prompt_subtitle	Bekræft med biometri
 biometric_use_password	Brug adgangskode
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kameraet kunne ikke bruges.
 err_video	Video kunne ikke sendes eller vises.
 err_sound	Lyd kunne ikke optages eller afspilles.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Kunne ikke begynde at deltage.
 msg_joined	Forbundet med {key}
 msg_contact_added	Kontakt tilføjet
 msg_added	Tilføjet
-msg_removed	Fjernet
-msg_renamed	Omdøbt
 msg_blocked	Blokeret
-msg_unblocked	Blokering ophævet
-msg_open_chat_first	Åbn først en chat, og omdøb eller fjern derefter kontakten.
 msg_invitation_link_empty	Invitationslinket er tomt.
+msg_own_invitation	Det er din egen invitation. Send den til den person, du vil tale med.
 msg_invitation_copied	Invitation kopieret
 msg_invitation_copied_join	Invitation kopieret. Indsæt den på den anden enhed under Deltag.
 msg_public_key_copied	Offentlig nøgle kopieret
@@ -262,6 +259,7 @@ msg_empty_picture	Billedet er tomt.
 msg_file_path_not_allowed	Den filsti er ikke tilladt.
 msg_chosen_file_too_large	Den valgte fil er større end {mb} MB
 msg_file_queued	Filen er sat i kø
+msg_no_app_for_file	Ingen app på denne enhed kan åbne denne fil.
 msg_downloading	Henter
 msg_resent	Sendt igen
 msg_opened	Åbnet
@@ -432,6 +430,9 @@ notify_on	Ghal Bol er tændt — du kan modtage beskeder og opkald
 
 # ——— First start ———
 first_start_note	Appen gøres klar. Det er kun nødvendigt efter installation eller opdatering.
+
+# ——— A newer version of the Linux package ———
+update_ready	En ny version er klar: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Den anden person kan ikke høre dig. Tryk for at tillade mikrofonen.

@@ -20,6 +20,7 @@ accept	Derbyn
 mute	Tewi
 end_call	Gorffen galwad
 block	Rhwystro
+unblock	Dadrwystro
 voice_note	Nodyn llais
 choose_file_short	Dewis ffeil
 send	Anfon
@@ -29,6 +30,9 @@ chats	Sgyrsiau
 invite	Gwahodd
 settings	Gosodiadau
 remove	Tynnu
+rename	Ailenwi
+remove_contact	Tynnu'r cyswllt
+remove_contact_body	Ni fydd {name} yn eich cysylltiadau mwyach. Bydd y negeseuon yn aros ar y ddyfais hon.
 share	Rhannu gwahoddiad
 paste	Gludo dolen gwahoddiad
 paste_body	Gludwch ddolen ghalbol:// neu https://ghalbol.com/connect/.
@@ -53,7 +57,6 @@ back	Nôl
 join_go	Ymuno
 add_go	Ychwanegu cyswllt
 add_short	Ychwanegu
-toggle	Rhwystro/dadrwystro
 refresh	Adnewyddu
 show_key	Dangos allwedd
 change	Newid cyfrinair
@@ -115,8 +118,6 @@ unmute	Dad-dewi
 send_a_file	Anfon ffeil
 joining	Yn ymuno…
 nav_blocked	Cysylltiadau wedi'u rhwystro — pobl rydych chi wedi'u rhwystro ar y ddyfais hon
-contacts_help_no_chat	Agorwch sgwrs yn gyntaf i ailenwi neu dynnu'r cyswllt hwnnw. Teipiwch enw newydd yn Enw dangos, yna Cadw i ailenwi; gadewch yr enw'n wag a Cadw i'w dynnu.
-contacts_help_open_chat	Sgwrs ar agor: {key}\nTeipiwch enw newydd yn Enw dangos → Cadw i ailenwi.\nCliriwch yr enw a Cadw i'w dynnu.
 show_qr_invitation	Dangos gwahoddiad QR
 copy_invitation_link	Copïo dolen gwahoddiad
 copy_public_key	Copïo allwedd gyhoeddus
@@ -175,7 +176,6 @@ notify_update_body	Caeodd y diweddariad Ghal Bol. Tapiwch yma i'w agor a'i ddatg
 biometric_prompt_title	Datgloi Ghal Bol
 biometric_prompt_subtitle	Cadarnhewch â biometreg
 biometric_use_password	Defnyddio cyfrinair
-fmt_error_detail	{reason} ({detail})
 err_camera	Doedd dim modd defnyddio'r camera.
 err_video	Doedd dim modd anfon na dangos y fideo.
 err_sound	Doedd dim modd recordio na chwarae'r sain.
@@ -221,12 +221,9 @@ msg_could_not_start_join	Doedd dim modd dechrau ymuno.
 msg_joined	Wedi ymuno â {key}
 msg_contact_added	Cyswllt wedi'i ychwanegu
 msg_added	Wedi'i ychwanegu
-msg_removed	Wedi'i dynnu
-msg_renamed	Wedi'i ailenwi
 msg_blocked	Wedi'i rwystro
-msg_unblocked	Wedi'i ddadrwystro
-msg_open_chat_first	Agorwch sgwrs yn gyntaf, yna ailenwch neu tynnwch y cyswllt hwnnw.
 msg_invitation_link_empty	Mae'r ddolen gwahoddiad yn wag.
+msg_own_invitation	Eich gwahoddiad chi eich hun yw hwn. Anfonwch ef at y person rydych am siarad ag ef.
 msg_invitation_copied	Gwahoddiad wedi'i gopïo
 msg_invitation_copied_join	Gwahoddiad wedi'i gopïo. Gludwch ef ar y ddyfais arall o dan Ymuno.
 msg_public_key_copied	Allwedd gyhoeddus wedi'i chopïo
@@ -244,6 +241,7 @@ msg_empty_picture	Mae'r llun yn wag.
 msg_file_path_not_allowed	Dydy llwybr y ffeil honno ddim yn cael ei ganiatáu.
 msg_chosen_file_too_large	Mae'r ffeil a ddewiswyd yn fwy na {mb} MB
 msg_file_queued	Ffeil yn y ciw
+msg_no_app_for_file	Nid oes ap ar y ddyfais hon sy'n gallu agor y ffeil hon.
 msg_downloading	Yn llwytho i lawr
 msg_resent	Wedi'i ailanfon
 msg_opened	Wedi'i agor
@@ -410,6 +408,9 @@ notify_on	Mae Ghal Bol ymlaen — gallwch dderbyn negeseuon a galwadau
 
 # ——— First start ———
 first_start_note	Mae'r ap yn cael ei baratoi. Dim ond ar ôl gosod neu ddiweddaru y mae angen hyn.
+
+# ——— A newer version of the Linux package ———
+update_ready	Mae fersiwn newydd yn barod: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Dydy'r person arall ddim yn eich clywed. Tapiwch i ganiatáu'r meicroffon.

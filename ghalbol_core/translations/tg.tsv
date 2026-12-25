@@ -20,6 +20,7 @@ accept	Қабул
 mute	Хомӯш кардан
 end_call	Анҷоми занг
 block	Манъ кардан
+unblock	Аз манъ баровардан
 voice_note	Паёми овозӣ
 choose_file_short	Интихоби файл
 send	Фиристодан
@@ -29,6 +30,9 @@ chats	Сӯҳбатҳо
 invite	Даъват
 settings	Танзимот
 remove	Нест кардан
+rename	Иваз кардани ном
+remove_contact	Нест кардани тамос
+remove_contact_body	{name} дигар дар тамосҳои шумо нахоҳад буд. Паёмҳо дар ин дастгоҳ мемонанд.
 share	Фиристодани даъватнома
 paste	Гузоштани пайванди даъват
 paste_body	Пайванди ghalbol:// ё https://ghalbol.com/connect/-ро гузоред.
@@ -53,7 +57,6 @@ back	Бозгашт
 join_go	Пайвастан
 add_go	Илова кардани тамос
 add_short	Илова
-toggle	Манъ / иҷозат
 refresh	Навсозӣ
 show_key	Нишон додани калид
 change	Иваз кардани парол
@@ -115,8 +118,6 @@ unmute	Фаъол кардани садо
 send_a_file	Фиристодани файл
 joining	Пайваст мешавад…
 nav_blocked	Тамосҳои манъшуда — одамоне, ки дар ин дастгоҳ манъ кардаед
-contacts_help_no_chat	Барои иваз кардани ном ё нест кардани тамос аввал сӯҳбати онро кушоед. Дар «Номи намоишӣ» номи нав нависед ва «Нигоҳ доштан»-ро пахш кунед; барои нест кардан номро холӣ гузоред ва «Нигоҳ доштан»-ро пахш кунед.
-contacts_help_open_chat	Сӯҳбати кушода: {key}\nДар «Номи намоишӣ» номи нав нависед → «Нигоҳ доштан» барои иваз кардани ном.\nНомро тоза кунед ва «Нигоҳ доштан»-ро пахш кунед, то нест шавад.
 show_qr_invitation	Нишон додани даъватномаи QR
 copy_invitation_link	Нусха бардоштани пайванди даъват
 copy_public_key	Нусха бардоштани калиди оммавӣ
@@ -175,7 +176,6 @@ notify_update_body	Навсозӣ Ghal Bol-ро баст. Барои кушод�
 biometric_prompt_title	Кушодани Ghal Bol
 biometric_prompt_subtitle	Бо биометрия тасдиқ кунед
 biometric_use_password	Истифодаи парол
-fmt_error_detail	{reason} ({detail})
 err_camera	Камераро истифода бурдан нашуд.
 err_video	Видеоро фиристодан ё нишон додан нашуд.
 err_sound	Садоро сабт ё пахш кардан нашуд.
@@ -221,12 +221,9 @@ msg_could_not_start_join	Пайвастанро оғоз кардан нашуд
 msg_joined	Пайваст шуд: {key}
 msg_contact_added	Тамос илова шуд
 msg_added	Илова шуд
-msg_removed	Нест шуд
-msg_renamed	Ном иваз шуд
 msg_blocked	Манъ шуд
-msg_unblocked	Аз манъ бароварда шуд
-msg_open_chat_first	Аввал сӯҳбатро кушоед, сипас номи он тамосро иваз кунед ё нест кунед.
 msg_invitation_link_empty	Пайванди даъват холӣ аст.
+msg_own_invitation	Ин даъватномаи худи шумост. Онро ба шахсе фиристед, ки бо ӯ гап задан мехоҳед.
 msg_invitation_copied	Даъватнома нусха бардошта шуд
 msg_invitation_copied_join	Даъватнома нусха бардошта шуд. Онро дар дастгоҳи дигар дар бахши «Пайвастан» гузоред.
 msg_public_key_copied	Калиди оммавӣ нусха бардошта шуд
@@ -244,6 +241,7 @@ msg_empty_picture	Расм холӣ аст.
 msg_file_path_not_allowed	Ин роҳи файл иҷозат дода намешавад.
 msg_chosen_file_too_large	Файли интихобшуда аз {mb} MB калонтар аст
 msg_file_queued	Файл ба навбат гузошта шуд
+msg_no_app_for_file	Дар ин дастгоҳ барномае нест, ки ин файлро кушода тавонад.
 msg_downloading	Боргирӣ мешавад
 msg_resent	Аз нав фиристода шуд
 msg_opened	Кушода шуд
@@ -410,6 +408,9 @@ notify_on	Ghal Bol фаъол аст — шумо метавонед паём в
 
 # ——— First start ———
 first_start_note	Барнома омода мешавад. Ин танҳо пас аз насб ё навсозӣ лозим аст.
+
+# ——— A newer version of the Linux package ———
+update_ready	Версияи нав омода аст: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Шахси дигар шуморо намешунавад. Барои иҷозат додани микрофон ламс кунед.

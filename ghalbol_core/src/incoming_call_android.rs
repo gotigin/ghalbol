@@ -518,7 +518,7 @@ mod imp {
         if opened {
             Ok(())
         } else {
-            Err("no app on this device opens this kind of file".into())
+            Err("No app on this device can open this file.".into())
         }
     }
 

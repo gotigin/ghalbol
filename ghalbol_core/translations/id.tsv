@@ -20,6 +20,7 @@ accept	Terima
 mute	Bisukan
 end_call	Akhiri
 block	Blokir
+unblock	Buka blokir
 voice_note	Pesan suara
 choose_file_short	Pilih file
 send	Kirim
@@ -29,6 +30,9 @@ chats	Obrolan
 invite	Undang
 settings	Pengaturan
 remove	Hapus
+rename	Ganti nama
+remove_contact	Hapus kontak
+remove_contact_body	{name} tidak akan ada lagi di kontak Anda. Pesan tetap ada di perangkat ini.
 share	Bagikan undangan
 paste	Tempel tautan undangan
 paste_body	Tempel tautan ghalbol:// atau https://ghalbol.com/connect/.
@@ -53,7 +57,6 @@ back	Kembali
 join_go	Gabung
 add_go	Tambah kontak
 add_short	Tambah
-toggle	Ubah blokir
 refresh	Muat ulang
 show_key	Tampilkan kunci
 change	Ubah kata sandi
@@ -115,8 +118,6 @@ unmute	Bunyikan
 send_a_file	Kirim file
 joining	Bergabung…
 nav_blocked	Kontak yang diblokir — orang yang Anda blokir di perangkat ini
-contacts_help_no_chat	Buka obrolan dulu untuk mengganti nama atau menghapus kontak itu. Ketik nama baru di Nama tampilan, lalu Simpan untuk mengganti nama; kosongkan nama lalu Simpan untuk menghapus.
-contacts_help_open_chat	Obrolan terbuka: {key}\nKetik nama baru di Nama tampilan → Simpan untuk mengganti nama.\nKosongkan nama lalu Simpan untuk menghapus.
 show_qr_invitation	Tampilkan undangan QR
 copy_invitation_link	Salin tautan undangan
 copy_public_key	Salin kunci publik
@@ -175,7 +176,6 @@ notify_update_body	Pembaruan menutup Ghal Bol. Ketuk di sini untuk membuka dan m
 biometric_prompt_title	Buka kunci Ghal Bol
 biometric_prompt_subtitle	Konfirmasi dengan biometrik
 biometric_use_password	Pakai kata sandi
-fmt_error_detail	{reason} ({detail})
 err_camera	Kamera tidak dapat digunakan.
 err_video	Video tidak dapat dikirim atau ditampilkan.
 err_sound	Suara tidak dapat direkam atau diputar.
@@ -221,12 +221,9 @@ msg_could_not_start_join	Tidak dapat mulai bergabung.
 msg_joined	Bergabung dengan {key}
 msg_contact_added	Kontak ditambahkan
 msg_added	Ditambahkan
-msg_removed	Dihapus
-msg_renamed	Nama diubah
 msg_blocked	Diblokir
-msg_unblocked	Blokir dibuka
-msg_open_chat_first	Buka obrolan dulu, lalu ganti nama atau hapus kontak itu.
 msg_invitation_link_empty	Tautan undangan kosong.
+msg_own_invitation	Ini undangan Anda sendiri. Kirimkan kepada orang yang ingin Anda ajak bicara.
 msg_invitation_copied	Undangan disalin
 msg_invitation_copied_join	Undangan disalin. Tempel di perangkat lain pada menu Gabung.
 msg_public_key_copied	Kunci publik disalin
@@ -244,6 +241,7 @@ msg_empty_picture	Gambar kosong.
 msg_file_path_not_allowed	Lokasi file itu tidak diizinkan.
 msg_chosen_file_too_large	File yang dipilih lebih besar dari {mb} MB
 msg_file_queued	File masuk antrean
+msg_no_app_for_file	Tidak ada aplikasi di perangkat ini yang dapat membuka file ini.
 msg_downloading	Mengunduh
 msg_resent	Dikirim ulang
 msg_opened	Dibuka
@@ -410,6 +408,9 @@ notify_on	Ghal Bol aktif — Anda dapat menerima pesan dan panggilan
 
 # ——— First start ———
 first_start_note	Aplikasi sedang disiapkan. Ini hanya diperlukan setelah pemasangan atau pembaruan.
+
+# ——— A newer version of the Linux package ———
+update_ready	Versi baru sudah siap: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Lawan bicara tidak bisa mendengar Anda. Ketuk untuk mengizinkan mikrofon.

@@ -53,10 +53,22 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - 2026-12-24: `not_signed` (a small mark on a message that came without its sender's signature) added to
   every pack by Claude. Not reviewed. Least sure: `lep`, `grt`, `trp`, `brx`, `sat`, `mni`, `bo`, `gn`, `ks`,
   `dv`, `lus`, `kha`, `rw`, `xh`.
+- 2026-12-24: new texts `rename`, `remove_contact` and `remove_contact_body` (the menu of a chat) written by
+  Claude in all packs. Not reviewed. Least sure: `lep`, `trp`, `brx`, `grt`, `sat`, `gn`, `qu`, `kha`, `tcy`,
+  `mni`, `dv`, `ks`, `bo`, `lus`.
+- 2026-12-24: new text `msg_own_invitation` written by Claude in all packs. Not reviewed. Least sure: the
+  same packs.
+- 2026-12-24: new word `unblock` written by Claude in all packs. Not reviewed. Least sure: the same packs. The
+  texts of the old contacts form (`contacts_help_*`, `toggle`) are gone.
 - 2026-12-24: `first_start_note` (under the app's icon while the first start after an install or update
   gets ready) added to every pack by Claude. Not reviewed. Least sure: the same packs, and `brx`, `tcy`, `qu`.
+- 2026-12-24: new text `update_ready` (Linux: a newer version can be downloaded) written by Claude in all
+  packs. Not reviewed. Least sure: the same packs.
 - 2026-12-24: `call_not_heard` (in a call without the microphone permission) added to every pack by Claude.
   Not reviewed. Least sure: the same packs, and `brx`, `tcy`, `qu`.
+- 2026-12-25: `msg_no_app_for_file` (no app can open a received file) added to every pack by Claude. Not
+  reviewed. Least sure: the same packs, and `brx`, `tcy`, `qu`. `fmt_error_detail` is gone: technical English no
+  longer follows an error.
 - 2026-12-24: the texts about getting an account back were added to every pack: all `copy_*` keys,
   `not_signed_why` and `msg_not_a_copy` (41 texts, unread by native speakers). They must stay easy to
   read and never say "private key" or "algorithm". The older texts about a keystore backup are gone.

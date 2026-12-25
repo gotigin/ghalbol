@@ -22,6 +22,7 @@ accept	Onartu
 mute	Isilarazi
 end_call	Amaitu deia
 block	Blokeatu
+unblock	Desblokeatu
 voice_note	Ahots-oharra
 choose_file_short	Aukeratu fitxategia
 send	Bidali
@@ -33,6 +34,9 @@ settings	Ezarpenak
 
 # ——— Sheets ———
 remove	Kendu
+rename	Aldatu izena
+remove_contact	Kendu kontaktua
+remove_contact_body	{name} ez da gehiago zure kontaktuetan egongo. Mezuak gailu honetan geratzen dira.
 share	Partekatu gonbidapena
 paste	Itsatsi gonbidapen-esteka
 paste_body	Itsatsi ghalbol:// edo https://ghalbol.com/connect/ esteka bat.
@@ -57,7 +61,6 @@ back	Atzera
 join_go	Batu
 add_go	Gehitu kontaktua
 add_short	Gehitu
-toggle	Aldatu blokeoa
 refresh	Freskatu
 show_key	Erakutsi gakoa
 change	Aldatu pasahitza
@@ -123,8 +126,6 @@ unmute	Aktibatu soinua
 send_a_file	Bidali fitxategi bat
 joining	Batzen…
 nav_blocked	Blokeatutako kontaktuak — gailu honetan blokeatu dituzun pertsonak
-contacts_help_no_chat	Ireki txat bat lehenik kontaktu horren izena aldatzeko edo kentzeko. Idatzi izen berria Bistaratzeko izena eremuan eta sakatu Gorde izena aldatzeko; utzi izena hutsik eta sakatu Gorde kentzeko.
-contacts_help_open_chat	Txat irekia: {key}\nIdatzi izen berria Bistaratzeko izena eremuan → Gorde izena aldatzeko.\nGarbitu izena eta sakatu Gorde kentzeko.
 
 # ——— Invite ———
 show_qr_invitation	Erakutsi QR gonbidapena
@@ -190,8 +191,7 @@ biometric_prompt_title	Desblokeatu Ghal Bol
 biometric_prompt_subtitle	Berretsi biometriaz
 biometric_use_password	Erabili pasahitza
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ezin izan da kamera erabili.
 err_video	Ezin izan da bideoa bidali edo erakutsi.
 err_sound	Ezin izan da soinua grabatu edo erreproduzitu.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Ezin izan da batzea hasi.
 msg_joined	Batuta: {key}
 msg_contact_added	Kontaktua gehitu da
 msg_added	Gehituta
-msg_removed	Kenduta
-msg_renamed	Izena aldatuta
 msg_blocked	Blokeatuta
-msg_unblocked	Desblokeatuta
-msg_open_chat_first	Ireki txat bat lehenik, eta gero aldatu kontaktu horren izena edo kendu.
 msg_invitation_link_empty	Gonbidapen-esteka hutsik dago.
+msg_own_invitation	Hau zure gonbidapena da. Bidali hitz egin nahi duzun pertsonari.
 msg_invitation_copied	Gonbidapena kopiatu da
 msg_invitation_copied_join	Gonbidapena kopiatu da. Itsatsi beste gailuan, Batu atalean.
 msg_public_key_copied	Gako publikoa kopiatu da
@@ -262,6 +259,7 @@ msg_empty_picture	Irudia hutsik dago.
 msg_file_path_not_allowed	Fitxategi-bide hori ez dago baimenduta.
 msg_chosen_file_too_large	Aukeratutako fitxategia {mb} MB baino handiagoa da
 msg_file_queued	Fitxategia ilaran
+msg_no_app_for_file	Gailu honetako aplikazio batek ere ezin du fitxategi hau ireki.
 msg_downloading	Deskargatzen
 msg_resent	Berriro bidalita
 msg_opened	Irekita
@@ -432,6 +430,9 @@ notify_on	Ghal Bol piztuta dago — mezuak eta deiak jaso ditzakezu
 
 # ——— First start ———
 first_start_note	Aplikazioa prestatzen ari da. Instalatu edo eguneratu ondoren bakarrik behar da.
+
+# ——— A newer version of the Linux package ———
+update_ready	Bertsio berri bat prest dago: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Beste pertsonak ez zaitu entzuten. Sakatu mikrofonoa baimentzeko.

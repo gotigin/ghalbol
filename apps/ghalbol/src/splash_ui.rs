@@ -412,6 +412,9 @@ script_mod! {
                                     width: Fill
                                     height: Fit
                                     padding: Inset{left: 16. right: 16. top: 12. bottom: 12.}
+                                    flow: Down
+                                    spacing: 10
+                                    update_button := HubDestBtn{ text: "" visible: false }
                                     search_input := Field{
                                         empty_text: "Search contacts…"
                                         width: Fill
@@ -462,6 +465,8 @@ script_mod! {
                                     }
                                     on_render: ||{
                                         // Rows only — empty copy lives in roster_empty_block.
+                                        // Without any child the list would keep the rows drawn before.
+                                        if state.roster.len() == 0 { View{ width: Fill height: 0 } }
                                         for i, row in state.roster {
                                             // Open room = green wash, unread = blue wash with a
                                             // count badge (Flutter roster chrome).
@@ -626,6 +631,7 @@ script_mod! {
                                     menu_share_button := MenuRow{ text: "Share invitation" }
                                     menu_join_button := MenuRow{ text: "Join someone" }
                                     menu_add_button := MenuRow{ text: "Add contact" }
+                                    menu_rename_button := MenuRow{ visible: false text: "" }
                                     // This contact only; the switch in Settings covers everyone.
                                     menu_hide_address := View{
                                         visible: false
@@ -638,6 +644,14 @@ script_mod! {
                                     }
                                     menu_block_button := MenuRow{ text: "Block" }
                                     menu_report_button := MenuRow{ text: "" }
+                                    menu_remove_button := MenuRow{
+                                        visible: false
+                                        text: ""
+                                        draw_text.color: #C62828
+                                        draw_text.color_hover: #C62828
+                                        draw_text.color_down: #C62828
+                                        draw_text.color_focus: #C62828
+                                    }
                                     menu_lock_button := MenuRow{ text: "Lock" }
                                 }
                                 chat_area := View{
@@ -1444,7 +1458,7 @@ script_mod! {
                             height: Fill
                             flow: Down
                             spacing: 12
-                        View{
+                        sheet_back_row := View{
                             width: Fill
                             height: Fit
                             flow: Right
@@ -1469,6 +1483,44 @@ script_mod! {
                                         width: Fill
                                         text: state.sheet_body
                                         draw_text.color: #5A6B7D
+                                    }
+                                    // One button a person: the name opens the chat; with an
+                                    // action the name stands beside the button for it.
+                                    for i, row in state.people {
+                                        if state.people_action == ""
+                                            Quiet{
+                                                width: Fill
+                                                align: Align{x: 0 y: 0.5}
+                                                label_walk: Walk{width: Fill, height: Fit}
+                                                text: row.name
+                                                on_click: ||{
+                                                    mod.state.person = row.pk
+                                                    mod.state.person_gen = mod.state.person_gen + 1
+                                                }
+                                            }
+                                        else
+                                            View{
+                                                width: Fill
+                                                height: Fit
+                                                flow: Right
+                                                spacing: 8
+                                                align: Align{y: 0.5}
+                                                Label{
+                                                    width: Fill
+                                                    text: row.name
+                                                    max_lines: 2
+                                                    text_overflow: Ellipsis
+                                                    draw_text.color: #0B1220
+                                                    draw_text.text_style.font_size: 14
+                                                }
+                                                Quiet{
+                                                    text: state.people_action
+                                                    on_click: ||{
+                                                        mod.state.person = row.pk
+                                                        mod.state.person_gen = mod.state.person_gen + 1
+                                                    }
+                                                }
+                                            }
                                     }
                                     if state.languages.len() > 0
                                         for i, row in state.languages {

@@ -22,6 +22,7 @@ accept	དང་ལེན
 mute	སྒྲ་སྐྱིལ
 end_call	ཁ་པར་མཇུག་སྒྲིལ
 block	བཀག་འགོག
+unblock	བཀག་འགོག་མེད་པར་བཟོ
 voice_note	སྒྲ་འཕྲིན
 choose_file_short	ཡིག་ཆ་འདེམས
 send	གཏོང་
@@ -33,6 +34,9 @@ settings	སྒྲིག་འགོད
 
 # ——— Sheets ———
 remove	ཕྱིར་འཐེན
+rename	མིང་བརྗེ
+remove_contact	འབྲེལ་མི་ཕྱིར་འཐེན
+remove_contact_body	{name} ཁྱེད་ཀྱི་འབྲེལ་མིའི་ནང་མེད་པར་འགྱུར། འཕྲིན་རྣམས་སྒྲིག་ཆས་འདིའི་ནང་གནས།
 share	གདན་འདྲེན་མཉམ་སྤྱོད
 paste	གདན་འདྲེན་སྦྲེལ་མཐུད་སྦྱར
 paste_body	ghalbol:// ཡང་ན་ https://ghalbol.com/connect/ སྦྲེལ་མཐུད་ཅིག་སྦྱར་རོགས།
@@ -57,7 +61,6 @@ back	ཕྱིར་ལོག
 join_go	མཉམ་ཞུགས
 add_go	འབྲེལ་མི་སྣོན
 add_short	སྣོན
-toggle	བཀག་འགོག་བརྗེ
 refresh	གསར་བརྗེ
 show_key	ལྡེ་མིག་སྟོན
 change	གསང་གྲངས་བརྗེ
@@ -123,8 +126,6 @@ unmute	སྒྲ་ཁ་ཕྱེ
 send_a_file	ཡིག་ཆ་གཏོང་
 joining	མཉམ་ཞུགས་བྱེད་བཞིན་པ…
 nav_blocked	བཀག་ཟིན་པའི་འབྲེལ་མི — ཁྱེད་ཀྱིས་སྒྲིག་ཆས་འདིའི་སྟེང་བཀག་པའི་མི
-contacts_help_no_chat	འབྲེལ་མི་ཞིག་གི་མིང་བརྗེ་བའམ་ཕྱིར་འཐེན་བྱེད་པར་སྔོན་ལ་དེའི་གླེང་མོལ་ཁ་ཕྱེ་རོགས། མིང་བརྗེ་བར་«མངོན་རྒྱུའི་མིང་»ནང་མིང་གསར་པ་བྲིས་ནས་«ཉར»ལ་མནན། ཕྱིར་འཐེན་པར་མིང་སྟོང་པར་བཞག་ནས་«ཉར»ལ་མནན།
-contacts_help_open_chat	ཁ་ཕྱེ་བའི་གླེང་མོལ། {key}\nམིང་བརྗེ་བར་«མངོན་རྒྱུའི་མིང་»ནང་མིང་གསར་པ་བྲིས → «ཉར»།\nཕྱིར་འཐེན་པར་མིང་སུབ་ནས་«ཉར»།
 
 # ——— Invite ———
 show_qr_invitation	QR གདན་འདྲེན་སྟོན
@@ -190,8 +191,7 @@ biometric_prompt_title	Ghal Bol ཟྭ་འབྱེད
 biometric_prompt_subtitle	སྐྱེ་དངོས་ངོས་འཛིན་གྱིས་གཏན་འཁེལ
 biometric_use_password	གསང་གྲངས་བེད་སྤྱོད
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	པར་ཆས་བེད་སྤྱོད་བྱེད་མ་ཐུབ།
 err_video	བརྙན་འཕྲིན་གཏོང་བའམ་སྟོན་མ་ཐུབ།
 err_sound	སྒྲ་ཕབ་པའམ་གཏོང་མ་ཐུབ།
@@ -239,12 +239,9 @@ msg_could_not_start_join	མཉམ་ཞུགས་འགོ་འཛུགས�
 msg_joined	{key} དང་མཉམ་ཞུགས་ཟིན
 msg_contact_added	འབྲེལ་མི་སྣོན་ཟིན
 msg_added	སྣོན་ཟིན
-msg_removed	ཕྱིར་འཐེན་ཟིན
-msg_renamed	མིང་བརྗེས་ཟིན
 msg_blocked	བཀག་ཟིན
-msg_unblocked	བཀག་འགོག་མེད་པར་བཟོས་ཟིན
-msg_open_chat_first	སྔོན་ལ་གླེང་མོལ་ཞིག་ཁ་ཕྱེ་ནས་འབྲེལ་མི་དེའི་མིང་བརྗེ་བའམ་ཕྱིར་འཐེན་བྱེད་རོགས།
 msg_invitation_link_empty	གདན་འདྲེན་སྦྲེལ་མཐུད་སྟོང་པ་རེད།
+msg_own_invitation	འདི་ཁྱེད་རང་གི་གདན་འདྲེན་རེད། ཁྱེད་ཀྱིས་སྐད་ཆ་བཤད་འདོད་པའི་མི་དེར་གཏོང་རོགས།
 msg_invitation_copied	གདན་འདྲེན་འདྲ་བཤུས་ཟིན
 msg_invitation_copied_join	གདན་འདྲེན་འདྲ་བཤུས་ཟིན། སྒྲིག་ཆས་གཞན་དེའི་«མཉམ་ཞུགས»འོག་ཏུ་སྦྱར་རོགས།
 msg_public_key_copied	སྤྱི་ཡི་ལྡེ་མིག་འདྲ་བཤུས་ཟིན
@@ -262,6 +259,7 @@ msg_empty_picture	པར་སྟོང་པ་རེད།
 msg_file_path_not_allowed	ཡིག་ཆའི་ལམ་བུ་དེ་ལ་ཆོག་མཆན་མེད།
 msg_chosen_file_too_large	འདེམས་པའི་ཡིག་ཆ་ {mb} MB ལས་ཆེ་བ་འདུག
 msg_file_queued	ཡིག་ཆ་གཏོང་རྒྱུའི་གྲལ་དུ་བཞག
+msg_no_app_for_file	སྒྲིག་ཆས་འདིའི་སྟེང་ཡིག་ཆ་འདི་ཁ་ཕྱེ་ཐུབ་པའི་མཉེན་ཆས་མི་འདུག
 msg_downloading	ཕབ་ལེན་བྱེད་བཞིན་པ
 msg_resent	ཡང་བསྐྱར་བཏང་ཟིན
 msg_opened	ཁ་ཕྱེ་ཟིན
@@ -432,6 +430,9 @@ notify_on	Ghal Bol སྤར་ཡོད་ — ཁྱེད་ཀྱིས་�
 
 # ——— First start ———
 first_start_note	མཉེན་ཆས་གྲ་སྒྲིག་བྱེད་བཞིན་པ། འདི་ནི་སྒྲིག་འཇུག་གམ་གསར་སྒྱུར་བྱས་རྗེས་ཁོ་ན་དགོས།
+
+# ——— A newer version of the Linux package ———
+update_ready	པར་གཞི་གསར་པ་གྲ་སྒྲིག་ཡོད། {version}
 
 # ——— Call without a microphone ———
 call_not_heard	ཕ་རོལ་པོས་ཁྱེད་ཀྱི་སྐད་གོ་མི་ཐུབ། སྐད་སྒྲ་ལེན་ཆས་ཆོག་མཆན་སྤྲོད་པར་མནན་རོགས།

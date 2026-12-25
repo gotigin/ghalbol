@@ -22,6 +22,7 @@ accept	Chaskiy
 mute	Upallachiy
 end_call	Waqyayta tukuy
 block	Hark'ay
+unblock	Hark'ayta qichuy
 voice_note	Kunka willakuy
 choose_file_short	Archivota akllay
 send	Apachiy
@@ -33,6 +34,9 @@ settings	Allichanakuna
 
 # ——— Sheets ———
 remove	Qichuy
+rename	Sutinta tikray
+remove_contact	Kontaktota qichuy
+remove_contact_body	{name} manañam kontaktoykikunapichu kanqa. Willakuykunaqa kay aparatopim qhipan.
 share	Minkakuyta rakiy
 paste	Minkakuy t'inkita k'askachiy
 paste_body	Huk ghalbol:// utaq https://ghalbol.com/connect/ t'inkita k'askachiy.
@@ -57,7 +61,6 @@ back	Kutiy
 join_go	Yaykuy
 add_go	Kontaktota yapay
 add_short	Yapay
-toggle	Hark'ayta tikray
 refresh	Musuqchay
 show_key	Kichanata rikuchiy
 change	Pakasqa simita tikray
@@ -123,8 +126,6 @@ unmute	Kunkata kutichiy
 send_a_file	Archivota apachiy
 joining	Yaykuchkan…
 nav_blocked	Hark'asqa kontaktokuna — kay antachapi hark'asqayki runakuna
-contacts_help_no_chat	Chay kontaktopa sutinta tikranaykipaq utaq qichunaykipaq ñawpaqta rimanakuyta kichay. Rikuchisqa suti nisqapi musuq sutita qillqay, hinaspa Waqaychay ñit'iy sutinta tikranaykipaq; sutita ch'usaqta saqiy, hinaspa Waqaychay ñit'iy qichunaykipaq.
-contacts_help_open_chat	Kichasqa rimanakuy: {key}\nRikuchisqa suti nisqapi musuq sutita qillqay → Waqaychay sutinta tikranaykipaq.\nSutita pichay, hinaspa Waqaychay qichunaykipaq.
 
 # ——— Invite ———
 show_qr_invitation	QR minkakuyta rikuchiy
@@ -190,8 +191,7 @@ biometric_prompt_title	Ghal Bol kichay
 biometric_prompt_subtitle	Biometríawan takyachiy
 biometric_use_password	Pakasqa simita llamk'achiy
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamarata mana llamk'achiy atikurqanchu.
 err_video	Videota mana apachiy nitaq rikuchiy atikurqanchu.
 err_sound	Kunkata mana waqaychay nitaq uyarichiy atikurqanchu.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Yaykuyta mana qallariy atikurqanchu.
 msg_joined	{key} nisqawan t'inkisqa
 msg_contact_added	Kontakto yapasqa
 msg_added	Yapasqa
-msg_removed	Qichusqa
-msg_renamed	Suti tikrasqa
 msg_blocked	Hark'asqa
-msg_unblocked	Kichasqa
-msg_open_chat_first	Ñawpaqta rimanakuyta kichay, hinaspa chay kontaktopa sutinta tikray utaq qichuy.
 msg_invitation_link_empty	Minkakuy t'inkiqa ch'usaqmi.
+msg_own_invitation	Kayqa kikiykip minkakuyniykim. Pi runawan rimayta munasqaykiman apachiy.
 msg_invitation_copied	Minkakuy kopiasqa
 msg_invitation_copied_join	Minkakuy kopiasqa. Huk antachapi Yaykuy nisqapi k'askachiy.
 msg_public_key_copied	Rikuchisqa kichana kopiasqa
@@ -262,6 +259,7 @@ msg_empty_picture	Siq'iqa ch'usaqmi.
 msg_file_path_not_allowed	Chay archivo ñanqa manam saqisqachu.
 msg_chosen_file_too_large	Akllasqa archivoqa {mb} MB nisqamanta aswan hatunmi
 msg_file_queued	Archivo suyachkan
+msg_no_app_for_file	Kay dispositivopi mana kanchu app kay archivo kichayta atiq.
 msg_downloading	Uraykachichkan
 msg_resent	Wakmanta apachisqa
 msg_opened	Kichasqa
@@ -432,6 +430,9 @@ notify_on	Ghal Bol kawsachkan — willakuykunata waqyaykunatapas chaskiyta atink
 
 # ——— First start ———
 first_start_note	Ruwana wakichikuchkan. Kayqa churasqa utaq musuqchasqa qhepallanmi necesario.
+
+# ——— A newer version of the Linux package ———
+update_ready	Musuq versionmi listo: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Huk runaqa manam uyarisunkichu. Micrófonota saqinaykipaq ñitiy.

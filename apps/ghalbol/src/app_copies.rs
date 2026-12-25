@@ -96,7 +96,6 @@ impl App {
             (ids!(file_save_button), kept),
             (ids!(copies_explain_button), kept),
             (ids!(no_copy_button), page == "no_copy"),
-            (ids!(sheet_action), !kept),
             // Nothing to go back to before the first choice is made.
             (ids!(back_button), !(choice && self.must_choose_copies)),
         ] {

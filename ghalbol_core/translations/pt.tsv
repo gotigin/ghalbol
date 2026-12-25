@@ -22,6 +22,7 @@ accept	Aceitar
 mute	Silenciar
 end_call	Terminar
 block	Bloquear contacto
+unblock	Desbloquear
 voice_note	Nota de voz
 choose_file_short	Escolher ficheiro
 send	Enviar
@@ -33,6 +34,9 @@ settings	Definições
 
 # ——— Sheets ———
 remove	Remover
+rename	Mudar o nome
+remove_contact	Remover contacto
+remove_contact_body	{name} deixa de estar nos seus contactos. As mensagens ficam neste dispositivo.
 share	Partilhar convite
 paste	Colar ligação de convite
 paste_body	Cole uma ligação ghalbol:// ou https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Voltar
 join_go	Aderir
 add_go	Adicionar contacto
 add_short	Adicionar
-toggle	Bloquear/desbloquear
 refresh	Atualizar
 show_key	Mostrar chave
 change	Alterar palavra-passe
@@ -123,8 +126,6 @@ unmute	Ativar som
 send_a_file	Enviar um ficheiro
 joining	A aderir…
 nav_blocked	Contactos bloqueados — pessoas que bloqueou neste dispositivo
-contacts_help_no_chat	Abra primeiro uma conversa para mudar o nome ou remover esse contacto. Escreva um novo nome em Nome visível e toque em Guardar para mudar o nome; deixe o nome vazio e toque em Guardar para remover.
-contacts_help_open_chat	Conversa aberta: {key}\nEscreva um novo nome em Nome visível → Guardar para mudar o nome.\nApague o nome e toque em Guardar para remover.
 
 # ——— Invite ———
 show_qr_invitation	Mostrar convite QR
@@ -190,8 +191,7 @@ biometric_prompt_title	Desbloquear Ghal Bol
 biometric_prompt_subtitle	Confirme com biometria
 biometric_use_password	Usar palavra-passe
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Não foi possível usar a câmara.
 err_video	Não foi possível enviar ou mostrar o vídeo.
 err_sound	Não foi possível gravar ou reproduzir o som.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Não foi possível iniciar a adesão.
 msg_joined	Aderiu a {key}
 msg_contact_added	Contacto adicionado
 msg_added	Adicionado
-msg_removed	Removido
-msg_renamed	Nome alterado
 msg_blocked	Bloqueado
-msg_unblocked	Desbloqueado
-msg_open_chat_first	Abra primeiro uma conversa e depois mude o nome ou remova esse contacto.
 msg_invitation_link_empty	A ligação de convite está vazia.
+msg_own_invitation	Este é o seu próprio convite. Envie-o à pessoa com quem quer falar.
 msg_invitation_copied	Convite copiado
 msg_invitation_copied_join	Convite copiado. Cole-o no outro dispositivo, em Aderir.
 msg_public_key_copied	Chave pública copiada
@@ -262,6 +259,7 @@ msg_empty_picture	A imagem está vazia.
 msg_file_path_not_allowed	Esse caminho de ficheiro não é permitido.
 msg_chosen_file_too_large	O ficheiro escolhido tem mais de {mb} MB
 msg_file_queued	Ficheiro em fila
+msg_no_app_for_file	Nenhuma aplicação neste dispositivo consegue abrir este ficheiro.
 msg_downloading	A transferir
 msg_resent	Reenviado
 msg_opened	Aberto
@@ -432,6 +430,9 @@ notify_on	O Ghal Bol está ligado — pode receber mensagens e chamadas
 
 # ——— First start ———
 first_start_note	A preparar a aplicação. Isto só é necessário depois de instalar ou atualizar.
+
+# ——— A newer version of the Linux package ———
+update_ready	Está pronta uma nova versão: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	A outra pessoa não o ouve. Toque para permitir o microfone.

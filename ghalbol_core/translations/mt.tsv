@@ -22,6 +22,7 @@ accept	Aċċetta
 mute	Itfi l-ħoss
 end_call	Agħlaq is-sejħa
 block	Imblokka
+unblock	Neħħi l-imblokk
 voice_note	Nota bil-vuċi
 choose_file_short	Agħżel fajl
 send	Ibgħat
@@ -33,6 +34,9 @@ settings	Għażliet
 
 # ——— Sheets ———
 remove	Neħħi
+rename	Ibdel l-isem
+remove_contact	Neħħi l-kuntatt
+remove_contact_body	{name} ma jibqax fil-kuntatti tiegħek. Il-messaġġi jibqgħu fuq dan l-apparat.
 share	Aqsam l-istedina
 paste	Waħħal il-link tal-istedina
 paste_body	Waħħal link ghalbol:// jew https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Lura
 join_go	Ingħaqad
 add_go	Żid kuntatt
 add_short	Żid
-toggle	Aqleb l-imblokk
 refresh	Aġġorna
 show_key	Uri ċ-ċavetta
 change	Ibdel il-password
@@ -123,8 +126,6 @@ unmute	Ixgħel il-ħoss
 send_a_file	Ibgħat fajl
 joining	Qed jingħaqad…
 nav_blocked	Kuntatti mblukkati — nies li imblukkajt fuq dan l-apparat
-contacts_help_no_chat	L-ewwel iftaħ chat biex tibdel l-isem jew tneħħi dak il-kuntatt. Ikteb isem ġdid f'Isem muri, imbagħad Salva biex tibdel l-isem; ħalli l-isem vojt u Salva biex tneħħi.
-contacts_help_open_chat	Chat miftuħ: {key}\nIkteb isem ġdid f'Isem muri → Salva biex tibdel l-isem.\nĦassar l-isem u Salva biex tneħħi.
 
 # ——— Invite ———
 show_qr_invitation	Uri l-istedina QR
@@ -190,8 +191,7 @@ biometric_prompt_title	Iftaħ Ghal Bol
 biometric_prompt_subtitle	Ikkonferma bil-bijometrika
 biometric_use_password	Uża l-password
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Il-kamera ma setgħetx tintuża.
 err_video	Il-vidjo ma setax jintbagħat jew jintwera.
 err_sound	Il-ħoss ma setax jiġi rrekordjat jew jindaqq.
@@ -239,12 +239,9 @@ msg_could_not_start_join	L-għaqda ma setgħetx tibda.
 msg_joined	Ingħaqadt ma' {key}
 msg_contact_added	Kuntatt miżjud
 msg_added	Miżjud
-msg_removed	Imneħħi
-msg_renamed	L-isem inbidel
 msg_blocked	Imblukkat
-msg_unblocked	L-imblokk tneħħa
-msg_open_chat_first	L-ewwel iftaħ chat, imbagħad ibdel l-isem jew neħħi dak il-kuntatt.
 msg_invitation_link_empty	Il-link tal-istedina huwa vojt.
+msg_own_invitation	Din hija l-istedina tiegħek stess. Ibgħatha lill-persuna li trid titkellem magħha.
 msg_invitation_copied	L-istedina ġiet ikkupjata
 msg_invitation_copied_join	L-istedina ġiet ikkupjata. Waħħalha fl-apparat l-ieħor taħt Ingħaqad.
 msg_public_key_copied	Iċ-ċavetta pubblika ġiet ikkupjata
@@ -262,6 +259,7 @@ msg_empty_picture	L-istampa hija vojta.
 msg_file_path_not_allowed	Dik il-mogħdija tal-fajl mhijiex permessa.
 msg_chosen_file_too_large	Il-fajl magħżul huwa akbar minn {mb} MB
 msg_file_queued	Il-fajl tpoġġa fil-kju
+msg_no_app_for_file	M'hemm l-ebda app fuq dan l-apparat li tista' tiftaħ dan il-fajl.
 msg_downloading	Qed jitniżżel
 msg_resent	Reġa' ntbagħat
 msg_opened	Miftuħ
@@ -432,6 +430,9 @@ notify_on	Ghal Bol mixgħul — tista' tirċievi messaġġi u telefonati
 
 # ——— First start ———
 first_start_note	L-app qed titħejja. Dan hu meħtieġ biss wara l-installazzjoni jew aġġornament.
+
+# ——— A newer version of the Linux package ———
+update_ready	Hemm verżjoni ġdida lesta: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Il-persuna l-oħra ma tistax tismgħek. Agħfas biex tippermetti l-mikrofonu.

@@ -22,6 +22,7 @@ accept	Accepter
 mute	Couper le micro
 end_call	Raccrocher
 block	Bloquer
+unblock	Débloquer
 voice_note	Message vocal
 choose_file_short	Choisir un fichier
 send	Envoyer
@@ -33,6 +34,9 @@ settings	Réglages
 
 # ——— Sheets ———
 remove	Supprimer
+rename	Renommer
+remove_contact	Supprimer le contact
+remove_contact_body	{name} ne sera plus dans vos contacts. Les messages restent sur cet appareil.
 share	Partager l’invitation
 paste	Coller le lien d’invitation
 paste_body	Collez un lien ghalbol:// ou https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Retour
 join_go	Rejoindre
 add_go	Ajouter le contact
 add_short	Ajouter
-toggle	Bloquer/débloquer
 refresh	Actualiser
 show_key	Afficher la clé
 change	Changer le mot de passe
@@ -123,8 +126,6 @@ unmute	Réactiver le micro
 send_a_file	Envoyer un fichier
 joining	Connexion…
 nav_blocked	Contacts bloqués — personnes bloquées sur cet appareil
-contacts_help_no_chat	Ouvrez d’abord une discussion pour renommer ou supprimer ce contact. Saisissez un nouveau nom dans Nom affiché, puis Enregistrer pour renommer ; laissez le nom vide et Enregistrer pour supprimer.
-contacts_help_open_chat	Discussion ouverte : {key}\nSaisissez un nouveau nom dans Nom affiché → Enregistrer pour renommer.\nEffacez le nom et Enregistrer pour supprimer.
 
 # ——— Invite ———
 show_qr_invitation	Afficher l’invitation QR
@@ -190,8 +191,7 @@ biometric_prompt_title	Déverrouiller Ghal Bol
 biometric_prompt_subtitle	Confirmez par biométrie
 biometric_use_password	Utiliser le mot de passe
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Impossible d’utiliser la caméra.
 err_video	Impossible d’envoyer ou d’afficher la vidéo.
 err_sound	Impossible d’enregistrer ou de lire le son.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Impossible de lancer la connexion.
 msg_joined	Connecté à {key}
 msg_contact_added	Contact ajouté
 msg_added	Ajouté
-msg_removed	Supprimé
-msg_renamed	Renommé
 msg_blocked	Bloqué
-msg_unblocked	Débloqué
-msg_open_chat_first	Ouvrez d’abord une discussion, puis renommez ou supprimez ce contact.
 msg_invitation_link_empty	Le lien d’invitation est vide.
+msg_own_invitation	C’est votre propre invitation. Envoyez-la à la personne avec qui vous voulez parler.
 msg_invitation_copied	Invitation copiée
 msg_invitation_copied_join	Invitation copiée. Collez-la sur l’autre appareil dans Rejoindre.
 msg_public_key_copied	Clé publique copiée
@@ -262,6 +259,7 @@ msg_empty_picture	L’image est vide.
 msg_file_path_not_allowed	Ce chemin de fichier n’est pas autorisé.
 msg_chosen_file_too_large	Le fichier choisi dépasse {mb} MB
 msg_file_queued	Fichier en file d’attente
+msg_no_app_for_file	Aucune application sur cet appareil ne peut ouvrir ce fichier.
 msg_downloading	Téléchargement
 msg_resent	Renvoyé
 msg_opened	Ouvert
@@ -432,6 +430,9 @@ notify_on	Ghal Bol est actif — vous pouvez recevoir des messages et des appels
 
 # ——— First start ———
 first_start_note	Préparation de l’application. Cela n’est nécessaire qu’après l’installation ou une mise à jour.
+
+# ——— A newer version of the Linux package ———
+update_ready	Une nouvelle version est prête : {version}
 
 # ——— Call without a microphone ———
 call_not_heard	L'autre personne ne vous entend pas. Appuyez pour autoriser le micro.

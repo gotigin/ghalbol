@@ -22,6 +22,7 @@ accept	応答
 mute	ミュート
 end_call	通話終了
 block	ブロック
+unblock	ブロックを解除
 voice_note	ボイスメッセージ
 choose_file_short	ファイルを選択
 send	送信
@@ -33,6 +34,9 @@ settings	設定
 
 # ——— Sheets ———
 remove	削除
+rename	名前を変更
+remove_contact	連絡先を削除
+remove_contact_body	{name}は連絡先に表示されなくなります。メッセージはこの端末に残ります。
 share	招待を共有
 paste	招待リンクを貼り付け
 paste_body	ghalbol:// または https://ghalbol.com/connect/ のリンクを貼り付けてください。
@@ -57,7 +61,6 @@ back	戻る
 join_go	参加
 add_go	連絡先を追加
 add_short	追加
-toggle	ブロック切替
 refresh	更新
 show_key	鍵を表示
 change	パスワードを変更
@@ -123,8 +126,6 @@ unmute	ミュート解除
 send_a_file	ファイルを送信
 joining	参加しています…
 nav_blocked	ブロック中の連絡先 — この端末でブロックした相手
-contacts_help_no_chat	連絡先の名前を変更・削除するには、先にそのチャットを開いてください。「表示名」に新しい名前を入力して「保存」すると名前が変わります。名前を空にして「保存」すると削除されます。
-contacts_help_open_chat	開いているチャット：{key}\n「表示名」に新しい名前を入力 → 「保存」で名前を変更。\n名前を空にして「保存」で削除。
 
 # ——— Invite ———
 show_qr_invitation	QR招待を表示
@@ -190,8 +191,7 @@ biometric_prompt_title	Ghal Bol のロックを解除
 biometric_prompt_subtitle	生体認証で確認
 biometric_use_password	パスワードを使用
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason}（{detail}）
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	カメラを使用できませんでした。
 err_video	ビデオを送信または表示できませんでした。
 err_sound	音声を録音または再生できませんでした。
@@ -239,12 +239,9 @@ msg_could_not_start_join	参加を開始できませんでした。
 msg_joined	{key} に参加しました
 msg_contact_added	連絡先を追加しました
 msg_added	追加しました
-msg_removed	削除しました
-msg_renamed	名前を変更しました
 msg_blocked	ブロックしました
-msg_unblocked	ブロックを解除しました
-msg_open_chat_first	先にチャットを開いてから、その連絡先の名前を変更または削除してください。
 msg_invitation_link_empty	招待リンクが空です。
+msg_own_invitation	これはあなた自身の招待です。話したい相手に送ってください。
 msg_invitation_copied	招待をコピーしました
 msg_invitation_copied_join	招待をコピーしました。もう一方の端末の「参加」で貼り付けてください。
 msg_public_key_copied	公開鍵をコピーしました
@@ -262,6 +259,7 @@ msg_empty_picture	画像が空です。
 msg_file_path_not_allowed	そのファイルの場所は使用できません。
 msg_chosen_file_too_large	選択したファイルが {mb} MB を超えています
 msg_file_queued	ファイルを送信待ちに追加しました
+msg_no_app_for_file	このファイルを開けるアプリがこのデバイスにありません。
 msg_downloading	ダウンロード中
 msg_resent	再送信しました
 msg_opened	開きました
@@ -432,6 +430,9 @@ notify_on	Ghal Bol は動作中です — メッセージと通話を受けら�
 
 # ——— First start ———
 first_start_note	アプリを準備しています。これが必要なのは、インストールまたはアップデートの後だけです。
+
+# ——— A newer version of the Linux package ———
+update_ready	新しいバージョンがあります: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	相手にあなたの声が聞こえていません。タップしてマイクを許可してください。

@@ -22,6 +22,7 @@ accept	लाबो
 mute	म्युट
 end_call	कल जोबहो
 block	ब्लक खालाम
+unblock	ब्लक खुलि
 voice_note	भइस नट
 choose_file_short	फाइल सायख
 send	हर
@@ -33,6 +34,9 @@ settings	सेटिं
 
 # ——— Sheets ———
 remove	बोखार
+rename	मुं सोलाय
+remove_contact	कन्टेक्ट बोखार
+remove_contact_body	{name} आ नोंथांनि कन्टेक्टाव थालाय। मेसेजफोरा बे डिभाइसाव थागोन।
 share	निमन्त्रण रान
 paste	निमन्त्रणनि लिंक फजं
 paste_body	ghalbol:// एबा https://ghalbol.com/connect/ लिंक फजं।
@@ -57,7 +61,6 @@ back	उनफिन
 join_go	फोनांजाब
 add_go	कन्टेक्ट दाजाब
 add_short	दाजाब
-toggle	ब्लक / खुलि
 refresh	फिन नुजा
 show_key	कि दिन्थि
 change	पासवार्ड सोलाय
@@ -123,8 +126,6 @@ unmute	म्युट बोखार
 send_a_file	फाइल हर
 joining	फोनांजाबगासिनो दं…
 nav_blocked	ब्लक खालामनाय कन्टेक्टफोर — बे डिभाइसआव नों ब्लक खालामनाय मानसिफोर
-contacts_help_no_chat	बे कन्टेक्टनि मुं सोलायनो एबा बोखारनो सिगां बेनि चेट खेव। दिन्थिनाय मुंआव गोदान मुं लिर, उनाव मुं सोलायनो थिना दोन; मुंखौ लांदा दोनना थिना दोनब्ला बोखारगोन।
-contacts_help_open_chat	खेवनाय चेट: {key}\nदिन्थिनाय मुंआव गोदान मुं लिर → मुं सोलायनो थिना दोन।\nमुंखौ बोखारना थिना दोनब्ला बोखारगोन।
 
 # ——— Invite ———
 show_qr_invitation	QR निमन्त्रण दिन्थि
@@ -190,8 +191,7 @@ biometric_prompt_title	Ghal Bol खुलि हो
 biometric_prompt_subtitle	बायअमेट्रिकजों थार खालाम
 biometric_use_password	पासवार्ड बाहाय
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	केमेरा बाहायनो हायाखै।
 err_video	भिडिअ हरनो एबा दिन्थिनो हायाखै।
 err_sound	सोदोब रेकर्ड खालामनो एबा बाजिनो हायाखै।
@@ -239,12 +239,9 @@ msg_could_not_start_join	फोनांजाबनाय जागायनो
 msg_joined	{key} जों फोनांजाबबाय
 msg_contact_added	कन्टेक्ट दाजाबबाय
 msg_added	दाजाबबाय
-msg_removed	बोखारबाय
-msg_renamed	मुं सोलायबाय
 msg_blocked	ब्लक खालामबाय
-msg_unblocked	ब्लक खुलि होबाय
-msg_open_chat_first	सिगां मोनसे चेट खेव, उनाव बे कन्टेक्टनि मुं सोलाय एबा बोखार।
 msg_invitation_link_empty	निमन्त्रणनि लिंकआ लांदा।
+msg_own_invitation	बेयो नोंथांनि गावनि निमन्त्रण। नोंथाङा जों रायज्लायनो लुबैयो बिनो दैथाय हर।
 msg_invitation_copied	निमन्त्रण कपि जाबाय
 msg_invitation_copied_join	निमन्त्रण कपि जाबाय। बेखौ गुबुन डिभाइसआव फोनांजाबनि सिंआव फजं।
 msg_public_key_copied	पाब्लिक कि कपि जाबाय
@@ -262,6 +259,7 @@ msg_empty_picture	सावगारिआ लांदा।
 msg_file_path_not_allowed	बे फाइल पाथखौ गनायथि होआ।
 msg_chosen_file_too_large	सायखनाय फाइलआ {mb} MB निख्रुय गेदेर
 msg_file_queued	फाइल हरनो लाइनआव दं
+msg_no_app_for_file	बे डिभाइसआव बे फाइलखौ खेवनो हानाय एप गैया।
 msg_downloading	डाउनल'ड जागासिनो दं
 msg_resent	फिन हरबाय
 msg_opened	खेवबाय
@@ -432,6 +430,9 @@ notify_on	Ghal Bol चालु दं — नों खौरां आरो �
 
 # ——— First start ———
 first_start_note	एपखौ थियारि खालामगासिनो दं। बेयो इनस्टल एबा आपडेटनि उनाव ल' नांगौ।
+
+# ——— A newer version of the Linux package ———
+update_ready	गोदान भार्सन थियारि जाबाय: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	गुबुन सुबुंआ नोंथांखौ खोनानो हाया। माइक्रफननि गनायथि होनो थाखाय नारसिन।

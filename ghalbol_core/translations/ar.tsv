@@ -22,6 +22,7 @@ accept	قبول
 mute	كتم
 end_call	إنهاء المكالمة
 block	حظر
+unblock	إلغاء الحظر
 voice_note	رسالة صوتية
 choose_file_short	اختيار ملف
 send	إرسال
@@ -33,6 +34,9 @@ settings	الإعدادات
 
 # ——— Sheets ———
 remove	إزالة
+rename	إعادة تسمية
+remove_contact	إزالة جهة الاتصال
+remove_contact_body	لن يبقى {name} ضمن جهات اتصالك. تبقى الرسائل على هذا الجهاز.
 share	مشاركة الدعوة
 paste	لصق رابط الدعوة
 paste_body	الصق رابط ghalbol:// أو https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	رجوع
 join_go	انضمام
 add_go	إضافة جهة اتصال
 add_short	إضافة
-toggle	تبديل الحظر
 refresh	تحديث
 show_key	عرض المفتاح
 change	تغيير كلمة المرور
@@ -123,8 +126,6 @@ unmute	إلغاء الكتم
 send_a_file	إرسال ملف
 joining	جارٍ الانضمام…
 nav_blocked	جهات الاتصال المحظورة — أشخاص حظرتهم على هذا الجهاز
-contacts_help_no_chat	افتح محادثة أولًا لإعادة تسمية جهة الاتصال تلك أو إزالتها. اكتب اسمًا جديدًا في «الاسم المعروض» ثم اضغط «حفظ» لإعادة التسمية؛ اترك الاسم فارغًا واضغط «حفظ» للإزالة.
-contacts_help_open_chat	المحادثة المفتوحة: {key}\nاكتب اسمًا جديدًا في «الاسم المعروض» ← «حفظ» لإعادة التسمية.\nامسح الاسم واضغط «حفظ» للإزالة.
 
 # ——— Invite ———
 show_qr_invitation	عرض دعوة QR
@@ -190,8 +191,7 @@ biometric_prompt_title	فتح قفل Ghal Bol
 biometric_prompt_subtitle	أكّد بالبصمة
 biometric_use_password	استخدام كلمة المرور
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	تعذّر استخدام الكاميرا.
 err_video	تعذّر إرسال الفيديو أو عرضه.
 err_sound	تعذّر تسجيل الصوت أو تشغيله.
@@ -239,12 +239,9 @@ msg_could_not_start_join	تعذّر بدء الانضمام.
 msg_joined	تم الانضمام إلى {key}
 msg_contact_added	تمت إضافة جهة الاتصال
 msg_added	تمت الإضافة
-msg_removed	تمت الإزالة
-msg_renamed	تمت إعادة التسمية
 msg_blocked	تم الحظر
-msg_unblocked	تم إلغاء الحظر
-msg_open_chat_first	افتح محادثة أولًا، ثم أعد تسمية جهة الاتصال تلك أو أزلها.
 msg_invitation_link_empty	رابط الدعوة فارغ.
+msg_own_invitation	هذه دعوتك أنت. أرسلها إلى الشخص الذي تريد التحدث معه.
 msg_invitation_copied	تم نسخ الدعوة
 msg_invitation_copied_join	تم نسخ الدعوة. الصقها على الجهاز الآخر في «انضمام».
 msg_public_key_copied	تم نسخ المفتاح العام
@@ -262,6 +259,7 @@ msg_empty_picture	الصورة فارغة.
 msg_file_path_not_allowed	مسار الملف هذا غير مسموح به.
 msg_chosen_file_too_large	الملف المختار أكبر من {mb} MB
 msg_file_queued	الملف في قائمة الانتظار
+msg_no_app_for_file	لا يوجد تطبيق على هذا الجهاز يمكنه فتح هذا الملف.
 msg_downloading	جارٍ التنزيل
 msg_resent	أُعيد الإرسال
 msg_opened	تم الفتح
@@ -432,6 +430,9 @@ notify_on	Ghal Bol يعمل — يمكنك تلقي الرسائل والمكا�
 
 # ——— First start ———
 first_start_note	يجري تجهيز التطبيق. هذا لازم فقط بعد التثبيت أو التحديث.
+
+# ——— A newer version of the Linux package ———
+update_ready	يتوفر إصدار جديد: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	لا يستطيع الطرف الآخر سماعك. اضغط للسماح باستخدام الميكروفون.

@@ -5,7 +5,9 @@
 
 use ghalbol_core::host::{self, UnlockedSession};
 use makepad_widgets::makepad_platform::SignalToUI;
+use ghalbol_core::update_check::newer_version;
 use std::sync::{Mutex, OnceLock};
+use std::time::{Duration, Instant};
 
 fn wake_ui() {
     crate::env_load::request_poll();
@@ -399,6 +401,36 @@ pub fn start_extend_ttl(mid: String) -> bool {
 
 pub fn take_extend_ttl() -> Option<Result<String, String>> {
     lock_slot(ttl_slot()).result.take()
+}
+
+// --- Newer version ----------------------------------------------------------
+
+fn update_slot() -> &'static Mutex<Option<String>> {
+    static S: OnceLock<Mutex<Option<String>>> = OnceLock::new();
+    S.get_or_init(|| Mutex::new(None))
+}
+
+/// Ask the website for a newer version, at most once a day.
+pub fn look_for_update() {
+    const EVERY: Duration = Duration::from_secs(24 * 60 * 60);
+    static ASKED: Mutex<Option<Instant>> = Mutex::new(None);
+    let mut asked = lock_slot(&ASKED);
+    if asked.is_some_and(|at| at.elapsed() < EVERY) {
+        return;
+    }
+    *asked = Some(Instant::now());
+    let _ = std::thread::Builder::new()
+        .name("ghalbol-update".into())
+        .spawn(|| {
+            if let Some(version) = newer_version(crate::app_help::VERSION) {
+                *lock_slot(update_slot()) = Some(version);
+                wake_ui();
+            }
+        });
+}
+
+pub fn take_update() -> Option<String> {
+    lock_slot(update_slot()).take()
 }
 
 // --- Accept invite (paste / deep link / QR text) --------------------------------

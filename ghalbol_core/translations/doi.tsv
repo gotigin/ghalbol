@@ -20,6 +20,7 @@ accept	मंजूर करो
 mute	म्यूट
 end_call	कॉल बंद करो
 block	ब्लॉक करो
+unblock	अनब्लॉक करो
 voice_note	वॉइस नोट
 choose_file_short	फाइल चुनो
 send	भेजो
@@ -29,6 +30,9 @@ chats	चैट
 invite	न्योता
 settings	सेटिंग्स
 remove	हटाओ
+rename	नां बदलो
+remove_contact	संपर्क हटाओ
+remove_contact_body	{name} हून तुंदे संपर्कें च नेईं रौह्ग। संदेश इस डिवाइस पर गै रौह्ङन।
 share	न्योता शेयर करो
 paste	न्योते दा लिंक पेस्ट करो
 paste_body	इक ghalbol:// जां https://ghalbol.com/connect/ लिंक पेस्ट करो।
@@ -53,7 +57,6 @@ back	वापस
 join_go	जुड़ो
 add_go	संपर्क जोड़ो
 add_short	जोड़ो
-toggle	ब्लॉक बदलो
 refresh	ताज़ा करो
 show_key	की दस्सो
 change	पासवर्ड बदलो
@@ -115,8 +118,6 @@ unmute	अनम्यूट
 send_a_file	फाइल भेजो
 joining	जुड़ा करदा ऐ…
 nav_blocked	ब्लॉक कीते गेदे संपर्क — जिनेंगी तुसें इस डिवाइस पर ब्लॉक कीता
-contacts_help_no_chat	उस संपर्क दा नां बदलने जां उसगी हटाने आस्तै पैह्लें उसदी चैट खोह्लो। नां बदलने आस्तै «डिस्प्ले नां» च नमां नां लिखो ते «सेव करो» दबाओ; हटाने आस्तै नां खाली छोड़ियै «सेव करो» दबाओ।
-contacts_help_open_chat	खुल्ली दी चैट: {key}\n«डिस्प्ले नां» च नमां नां लिखो → नां बदलने आस्तै «सेव करो»।\nनां मटाइयै «सेव करो» दबाओ तां संपर्क हटी जाग।
 show_qr_invitation	QR न्योता दस्सो
 copy_invitation_link	न्योते दा लिंक कॉपी करो
 copy_public_key	पब्लिक की कॉपी करो
@@ -175,7 +176,6 @@ notify_update_body	अपडेट ने Ghal Bol बंद करी दित
 biometric_prompt_title	Ghal Bol अनलॉक करो
 biometric_prompt_subtitle	बायोमेट्रिक कन्नै पक्का करो
 biometric_use_password	पासवर्ड बरतो
-fmt_error_detail	{reason} ({detail})
 err_camera	कैमरा बरतेआ नेईं जाई सकेआ।
 err_video	वीडियो भेजेआ जां दस्सेआ नेईं जाई सकेआ।
 err_sound	आवाज़ रिकॉर्ड जां चलाई नेईं जाई सकी।
@@ -221,12 +221,9 @@ msg_could_not_start_join	जुड़ना शुरू नेईं होई 
 msg_joined	{key} कन्नै जुड़ी गे
 msg_contact_added	संपर्क जोड़ी दित्ता
 msg_added	जोड़ी दित्ता
-msg_removed	हटाई दित्ता
-msg_renamed	नां बदली दित्ता
 msg_blocked	ब्लॉक करी दित्ता
-msg_unblocked	अनब्लॉक करी दित्ता
-msg_open_chat_first	पैह्लें चैट खोह्लो, फ्ही उस संपर्क दा नां बदलो जां उसगी हटाओ।
 msg_invitation_link_empty	न्योते दा लिंक खाली ऐ।
+msg_own_invitation	एह् तुंदा अपना न्योता ऐ। जिसदे कन्नै गल्ल करना चांह्दे ओ, उसी भेजो।
 msg_invitation_copied	न्योता कॉपी होई गेआ
 msg_invitation_copied_join	न्योता कॉपी होई गेआ। दूए डिवाइस पर «जुड़ो» च पेस्ट करो।
 msg_public_key_copied	पब्लिक की कॉपी होई गेई
@@ -244,6 +241,7 @@ msg_empty_picture	तस्वीर खाली ऐ।
 msg_file_path_not_allowed	उस फाइल दे रस्ते दी इजाज़त नेईं।
 msg_chosen_file_too_large	चुनी दी फाइल {mb} MB शा बड्डी ऐ
 msg_file_queued	फाइल कतार च लग्गी गेई
+msg_no_app_for_file	इस डिवाइस च इस फाइल गी खोलने आह्‌ला कोई ऐप नेईं ऐ।
 msg_downloading	डाउनलोड होआ करदा ऐ
 msg_resent	फ्ही भेजी दित्ता
 msg_opened	खोह्ली दित्ता
@@ -410,6 +408,9 @@ notify_on	Ghal Bol चालू ऐ — तुसेंगी संदेश �
 
 # ——— First start ———
 first_start_note	ऐप तैयार होआ दा ऐ। एह् सिर्फ इंस्टॉल जां अपडेट दे बाद जरूरी ऐ।
+
+# ——— A newer version of the Linux package ———
+update_ready	नमां वर्जन त्यार ऐ: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दूआ माह्नू तुंदी गल्ल नेईं सुनी सकदा। माइक्रोफोन दी इजाजत देने आस्तै दबाओ।

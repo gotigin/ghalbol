@@ -22,6 +22,7 @@ accept	Ra·bo
 mute	Ku·rang bon·bo
 end_call	Call bon·bo
 block	Block ka·bo
+unblock	Block-ko tala ka·bo
 voice_note	Ku·rang katta
 choose_file_short	File sebo
 send	Watatbo
@@ -33,6 +34,9 @@ settings	Settingrang
 
 # ——— Sheets ———
 remove	Galbo
+rename	Bimungko dingtangata
+remove_contact	Contactko galbo
+remove_contact_body	{name} nang·ni contact-o dongjawa. Message-rang ia device-ona dongskagen.
 share	Invitation-ko ra·rimbo
 paste	Invitation link paste ka·bo
 paste_body	ghalbol:// ba https://ghalbol.com/connect/ link-ko paste ka·bo.
@@ -57,7 +61,6 @@ back	Ja·man
 join_go	Bakrimbo
 add_go	Contact add ka·bo
 add_short	Add ka·bo
-toggle	Block dakgrikbo
 refresh	Gital ka·bo
 show_key	Chabi mesokbo
 change	Password dakgrikbo
@@ -123,8 +126,6 @@ unmute	Ku·rang ka·bo
 send_a_file	File watatbo
 joining	Bakrimenga…
 nav_blocked	Block ka·gipa contactrang — ia device-o nang·a block ka·gipa mande-rang
-contacts_help_no_chat	Uan contact-ni bimung dakgrikna ba galna skang golpo-ko ka·bo. «Mesokna bimung»-o gital bimung seokbo, uni ja·mano Ra·kingbo; galna bimung-ko kangkalbo aro Ra·kingbo.
-contacts_help_open_chat	Ka·gipa golpo: {key}\n«Mesokna bimung»-o gital bimung seokbo → bimung dakgrikna Ra·kingbo.\nGalna bimung-ko kangkalbo aro Ra·kingbo.
 
 # ——— Invite ———
 show_qr_invitation	QR invitation mesokbo
@@ -190,8 +191,7 @@ biometric_prompt_title	Ghal Bol-ni tala ka·bo
 biometric_prompt_subtitle	Jakskil ba mikkang-chi bebe ka·bo
 biometric_use_password	Password ba·ra·bo
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Camera-ko ba·ra·na man·jaha.
 err_video	Video-ko watatna ba mesokna man·jaha.
 err_sound	Ku·rang-ko record ka·na ba bajina man·jaha.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Bakrimani a·bachengna man·jaha.
 msg_joined	{key}-ming bakrimaha
 msg_contact_added	Contact add ka·aha
 msg_added	Add ka·aha
-msg_removed	Galaha
-msg_renamed	Bimung dakgrikaha
 msg_blocked	Block ka·aha
-msg_unblocked	Block ong·kataha
-msg_open_chat_first	Skang golpo-ko ka·bo, uni ja·mano uan contact-ni bimung dakgrikbo ba galbo.
 msg_invitation_link_empty	Invitation link-o maiba dongja.
+msg_own_invitation	Ia na·ni an·tangni invitation ong·a. Na·a agangrikna sikgipa mandena iako watatbo.
 msg_invitation_copied	Invitation copy ka·aha
 msg_invitation_copied_join	Invitation copy ka·aha. Gipin device-o Bakrimbo-ni ning·o paste ka·bo.
 msg_public_key_copied	Mesokna chabi copy ka·aha
@@ -262,6 +259,7 @@ msg_empty_picture	Sawi-o maiba dongja.
 msg_file_path_not_allowed	Uan file path-ko ka·na on·ja.
 msg_chosen_file_too_large	Segipa file-a {mb} MB-oni dal·bata
 msg_file_queued	File watatna sanenga
+msg_no_app_for_file	Ia device-o ia file-ko oprina man·gipa app dongja.
 msg_downloading	Download ka·enga
 msg_resent	Gimik watataha
 msg_opened	Ka·aha
@@ -432,6 +430,9 @@ notify_on	Ghal Bol on ong·enga — na·a katta aro callko man·gen
 
 # ——— First start ———
 first_start_note	App-ko tariaienga. Iako install ba update dakani ja·mano-san nanga.
+
+# ——— A newer version of the Linux package ———
+update_ready	Gital version tariaha: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Gipin mande nang·ko knana man·ja. Mic-ko on·na gita tipbo.

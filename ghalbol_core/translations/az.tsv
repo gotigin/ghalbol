@@ -22,6 +22,7 @@ accept	Qəbul et
 mute	Səsi bağla
 end_call	Zəngi bitir
 block	Blokla
+unblock	Blokdan çıxar
 voice_note	Səsli mesaj
 choose_file_short	Fayl seç
 send	Göndər
@@ -33,6 +34,9 @@ settings	Ayarlar
 
 # ——— Sheets ———
 remove	Sil
+rename	Adını dəyiş
+remove_contact	Kontaktı sil
+remove_contact_body	{name} artıq kontaktlarınızda olmayacaq. Mesajlar bu cihazda qalır.
 share	Dəvəti paylaş
 paste	Dəvət linkini yapışdır
 paste_body	ghalbol:// və ya https://ghalbol.com/connect/ linkini yapışdırın.
@@ -57,7 +61,6 @@ back	Geri
 join_go	Qoşul
 add_go	Kontakt əlavə et
 add_short	Əlavə et
-toggle	Bloku dəyiş
 refresh	Yenilə
 show_key	Açarı göstər
 change	Parolu dəyiş
@@ -123,8 +126,6 @@ unmute	Səsi aç
 send_a_file	Fayl göndər
 joining	Qoşulur…
 nav_blocked	Bloklanmış kontaktlar — bu cihazda blokladığınız şəxslər
-contacts_help_no_chat	Kontaktın adını dəyişmək və ya onu silmək üçün əvvəlcə onunla söhbəti açın. Ad dəyişmək üçün Görünən ad sahəsinə yeni ad yazıb Saxla düyməsinə toxunun; silmək üçün adı boş qoyub Saxla düyməsinə toxunun.
-contacts_help_open_chat	Açıq söhbət: {key}\nAd dəyişmək üçün Görünən ad sahəsinə yeni ad yazın → Saxla.\nSilmək üçün adı təmizləyin və Saxla düyməsinə toxunun.
 
 # ——— Invite ———
 show_qr_invitation	QR dəvəti göstər
@@ -190,8 +191,7 @@ biometric_prompt_title	Ghal Bol kilidini aç
 biometric_prompt_subtitle	Biometrika ilə təsdiqləyin
 biometric_use_password	Paroldan istifadə et
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kameradan istifadə etmək mümkün olmadı.
 err_video	Video göndərilə və ya göstərilə bilmədi.
 err_sound	Səs yazıla və ya səsləndirilə bilmədi.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Qoşulmanı başlatmaq mümkün olmadı.
 msg_joined	Qoşuldunuz: {key}
 msg_contact_added	Kontakt əlavə edildi
 msg_added	Əlavə edildi
-msg_removed	Silindi
-msg_renamed	Adı dəyişdirildi
 msg_blocked	Bloklandı
-msg_unblocked	Blok açıldı
-msg_open_chat_first	Əvvəlcə söhbəti açın, sonra həmin kontaktın adını dəyişin və ya onu silin.
 msg_invitation_link_empty	Dəvət linki boşdur.
+msg_own_invitation	Bu, sizin öz dəvətinizdir. Onu danışmaq istədiyiniz şəxsə göndərin.
 msg_invitation_copied	Dəvət kopyalandı
 msg_invitation_copied_join	Dəvət kopyalandı. Onu digər cihazda Qoşul bölməsinə yapışdırın.
 msg_public_key_copied	Açıq açar kopyalandı
@@ -262,6 +259,7 @@ msg_empty_picture	Şəkil boşdur.
 msg_file_path_not_allowed	Bu fayl yoluna icazə verilmir.
 msg_chosen_file_too_large	Seçilən fayl {mb} MB-dan böyükdür
 msg_file_queued	Fayl növbəyə qoyuldu
+msg_no_app_for_file	Bu cihazda bu faylı aça bilən tətbiq yoxdur.
 msg_downloading	Endirilir
 msg_resent	Yenidən göndərildi
 msg_opened	Açıldı
@@ -432,6 +430,9 @@ notify_on	Ghal Bol açıqdır — mesaj və zəng ala bilərsiniz
 
 # ——— First start ———
 first_start_note	Tətbiq hazırlanır. Bu, yalnız quraşdırmadan və ya yeniləmədən sonra lazımdır.
+
+# ——— A newer version of the Linux package ———
+update_ready	Yeni versiya hazırdır: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Qarşı tərəf sizi eşitmir. Mikrofona icazə vermək üçün toxunun.

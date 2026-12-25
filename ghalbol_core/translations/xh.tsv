@@ -22,6 +22,7 @@ accept	Yamkela
 mute	Thulisa
 end_call	Phelisa umnxeba
 block	Bhloka
+unblock	Yeka ukubhloka
 voice_note	Inowuthi yelizwi
 choose_file_short	Khetha ifayile
 send	Thumela
@@ -33,6 +34,9 @@ settings	Iisetingi
 
 # ——— Sheets ———
 remove	Susa
+rename	Thiya ngokutsha
+remove_contact	Susa umqhagamshelwano
+remove_contact_body	U-{name} akasayi kuba kwabo uqhagamshelana nabo. Imiyalezo ihlala kwesi sixhobo.
 share	Yabelana ngesimemo
 paste	Ncamathisela ikhonkco lesimemo
 paste_body	Ncamathisela ikhonkco le-ghalbol:// okanye le-https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Emva
 join_go	Joyina
 add_go	Yongeza umqhagamshelwano
 add_short	Yongeza
-toggle	Bhloka/vula
 refresh	Hlaziya
 show_key	Bonisa isitshixo
 change	Tshintsha iphasiwedi
@@ -123,8 +126,6 @@ unmute	Susa ukuthulisa
 send_a_file	Thumela ifayile
 joining	Kuyajoyinwa…
 nav_blocked	Abaqhagamshelwano ababhlokiweyo — abantu obabhlokileyo kwesi sixhobo
-contacts_help_no_chat	Vula incoko kuqala ukuze uthiye ngokutsha okanye ususe loo mqhagamshelwano. Chwetheza igama elitsha kwi-Igama eliboniswayo, uze ucofe Gcina ukuze uthiye ngokutsha; shiya igama lingenanto uze ucofe Gcina ukuze ususe.
-contacts_help_open_chat	Incoko evuliweyo: {key}\nChwetheza igama elitsha kwi-Igama eliboniswayo → Gcina ukuze uthiye ngokutsha.\nCima igama uze ucofe Gcina ukuze ususe.
 
 # ——— Invite ———
 show_qr_invitation	Bonisa isimemo se-QR
@@ -190,8 +191,7 @@ biometric_prompt_title	Vula i-Ghal Bol
 biometric_prompt_subtitle	Qinisekisa nge-biometric
 biometric_use_password	Sebenzisa iphasiwedi
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ikhamera ayikwazanga ukusetyenziswa.
 err_video	Ividiyo ayikwazanga ukuthunyelwa okanye ukuboniswa.
 err_sound	Isandi asikwazanga ukurekhodwa okanye ukudlalwa.
@@ -239,12 +239,9 @@ msg_could_not_start_join	Ayikwazanga ukuqalisa ukujoyina.
 msg_joined	Ujoyine {key}
 msg_contact_added	Umqhagamshelwano wongeziwe
 msg_added	Kongeziwe
-msg_removed	Kususiwe
-msg_renamed	Kuthiywe ngokutsha
 msg_blocked	Ubhlokiwe
-msg_unblocked	Akasabhlokwanga
-msg_open_chat_first	Vula incoko kuqala, uze uthiye ngokutsha okanye ususe loo mqhagamshelwano.
 msg_invitation_link_empty	Ikhonkco lesimemo alinanto.
+msg_own_invitation	Esi sisimemo sakho. Sithumele kumntu ofuna ukuthetha naye.
 msg_invitation_copied	Isimemo sikopiwe
 msg_invitation_copied_join	Isimemo sikopiwe. Sincamathisele kwesinye isixhobo phantsi kwe-Joyina.
 msg_public_key_copied	Isitshixo sikawonke-wonke sikopiwe
@@ -262,6 +259,7 @@ msg_empty_picture	Umfanekiso awunanto.
 msg_file_path_not_allowed	Loo ndlela yefayile ayivumelekanga.
 msg_chosen_file_too_large	Ifayile ekhethiweyo inkulu kune-{mb} MB
 msg_file_queued	Ifayile isemgceni
+msg_no_app_for_file	Akukho app kwesi sixhobo inokuvula le fayile.
 msg_downloading	Kuyakhutshelwa
 msg_resent	Kuthunyelwe kwakhona
 msg_opened	Kuvuliwe
@@ -432,6 +430,9 @@ notify_on	I-Ghal Bol ivuliwe — ungafumana imiyalezo neefowuni
 
 # ——— First start ———
 first_start_note	I-app iyalungiswa. Oku kufuneka kuphela emva kokufaka okanye ukuhlaziya.
+
+# ——— A newer version of the Linux package ———
+update_ready	Uguqulelo olutsha lulungile: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Omnye umntu akakuva. Cofa ukuze uvumele imayikrofoni.

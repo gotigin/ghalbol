@@ -64,14 +64,14 @@ impl App {
             self.paste = paste;
         }
         let pk = self.ui.text_input(cx, ids!(pk_input)).text();
-        if !pk.is_empty() {
+        if !pk.is_empty() || self.page == "password" {
             self.add_pk = pk;
         }
         let alias = self.ui.text_input(cx, ids!(alias_input)).text();
         if !alias.is_empty()
             || self.page == "about"
             || self.page == "password"
-            || self.page == "contacts"
+            || self.page == "rename"
         {
             self.add_alias = alias;
         }
@@ -96,33 +96,10 @@ impl App {
                     Err("Could not start join.".into())
                 }
             }
-            "contacts" => {
-                let pk = self.sheet_peer.trim().to_string();
-                if pk.is_empty() {
-                    Err("Open a chat first, then rename or remove that contact.".into())
-                } else if self.add_alias.trim().is_empty() {
-                    host::remove_contact(&ns, &pk).map(|()| "Removed".into())
-                } else {
-                    host::rename_contact(&ns, &pk, self.add_alias.trim())
-                        .map(|()| "Renamed".into())
-                }
-            }
-            "blocked" => {
-                let roster = host::list_roster(&ns).unwrap_or_default();
-                match contact_to_block(&roster, &self.add_pk) {
-                    Some(contact) => {
-                        let blocked = contact.is_blocked;
-                        host::set_blocked(&ns, &contact.public_key_hex, !blocked).map(|()| {
-                            if blocked {
-                                "Unblocked".into()
-                            } else {
-                                "Blocked".into()
-                            }
-                        })
-                    }
-                    None => Err(i18n::tr("no_matches")),
-                }
-            }
+            "rename" | "remove_contact" => match self.contact_sheet_go(cx, &page) {
+                Ok(()) => return,
+                Err(e) => Err(e),
+            },
             "about" => {
                 let status = self.add_alias.trim().to_string();
                 self.save_availability(&status)
@@ -177,8 +154,8 @@ impl App {
             }
             "password" => {
                 let current = self.paste.trim();
-                let new_password = self.add_alias.trim();
-                let confirm = self.add_pk.trim();
+                let new_password = self.add_pk.trim();
+                let confirm = self.add_alias.trim();
                 if current.is_empty() || new_password.is_empty() {
                     Err("Enter the current password and a new password.".into())
                 } else if new_password != confirm {
@@ -225,10 +202,6 @@ impl App {
                     self.sync_sheet_body_text(cx, &msg);
                     self.key_shown = page == "key";
                 } else {
-                    if page == "contacts" {
-                        self.set_open_peer(cx, String::new());
-                        self.roster_ver = u64::MAX;
-                    }
                     self.close_sheet(cx);
                 }
             }
@@ -410,37 +383,13 @@ impl App {
         }
         self.chat_menu_open = open;
         if open {
-            self.sync_contact_hide_address(cx);
+            self.sync_contact_rows(cx);
             self.ui
                 .view(cx, ids!(chat_menu))
                 .set_scroll_pos(cx, dvec2(0.0, 0.0));
         }
         self.ui.widget(cx, ids!(chat_menu)).set_visible(cx, open);
         self.ui.view(cx, ids!(chat_col)).redraw(cx);
-    }
-
-    /// "Hide my address" in the ⋮ menu, for the open contact. People outside the contacts never see
-    /// the address, so there is nothing to switch for them; they can be added instead.
-    pub(crate) fn sync_contact_hide_address(&mut self, cx: &mut Cx) {
-        let contact = host::list_roster(&self.namespace)
-            .unwrap_or_default()
-            .into_iter()
-            .find(|r| r.is_known && peer_public_key_eq(&r.public_key_hex, &self.open_peer));
-        self.ui
-            .widget(cx, ids!(menu_hide_address))
-            .set_visible(cx, contact.is_some());
-        self.ui
-            .widget(cx, ids!(menu_add_button))
-            .set_visible(cx, contact.is_none());
-        if let Some(c) = contact {
-            self.ui
-                .check_box(cx, ids!(contact_hide_address_switch))
-                .set_active(cx, c.hide_address, Animate::No);
-            let warning = format!("{}: {}", c.title, i18n::tr("hide_address_warning"));
-            self.ui
-                .text_input(cx, ids!(contact_hide_address_warning_lbl))
-                .set_text(cx, &warning);
-        }
     }
 
     pub(crate) fn open_languages(&mut self, cx: &mut Cx) {
@@ -455,6 +404,7 @@ impl App {
             mod.state.sheet_title = #(lang_title)
             mod.state.sheet_body = #(lang_body)
             mod.state.languages = []
+            mod.state.people = []
             ui.hub_view.set_visible(false)
             ui.sheet_view.set_visible(true)
             true
@@ -483,8 +433,7 @@ impl App {
         script_eval!(cx, { ui.sheet_copy.render() });
         self.sync_sheet_copy_text(cx, &lang_title_sync, &lang_body_sync);
         self.show_copies_box(cx, "lang");
-        // A tap on a language is the whole choice: no button of the page before stays.
-        self.ui.widget(cx, ids!(sheet_action)).set_visible(cx, false);
+        self.show_sheet_button(cx, self.keyboard_free);
         self.ui.widget(cx, ids!(invite_frame)).set_visible(cx, false);
         self.ui.widget(cx, ids!(scan_frame)).set_visible(cx, false);
         self.ui.widget(cx, ids!(paste_row)).set_visible(cx, false);
@@ -783,6 +732,7 @@ impl App {
         self.push_help_texts(cx);
         self.push_copies_texts(cx);
         self.ui.label(cx, ids!(message_unsigned)).set_text(cx, &tx("not_signed_why"));
+        self.push_contact_texts(cx);
         script_eval!(cx, {
             mod.state.t_download = #(t_download)
             mod.state.t_open = #(t_open)
@@ -1417,7 +1367,7 @@ impl App {
         self.apply_copies_result(cx);
         if let Some(net) = crate::bg_jobs::take_start_network() {
             if let Err(e) = net {
-                self.show_call_line(cx, format!("Network: {e}"));
+                self.show_chat_error(cx, format!("Network: {e}"));
             }
         }
         // While locked, finished jobs keep their results until the app is opened.
@@ -1524,6 +1474,11 @@ impl App {
     }
 
     fn take_job_results(&mut self, cx: &mut Cx) {
+        if let Some(version) = crate::bg_jobs::take_update() {
+            let button = self.ui.button(cx, ids!(update_button));
+            button.set_text(cx, &i18n::trf("update_ready", &[("version", &version)]));
+            button.set_visible(cx, true);
+        }
         if let Some(job) = crate::bg_jobs::take_accept_invite() {
             self.apply_invite_join_result(cx, job.result, Some(&job.raw));
         }
@@ -1700,6 +1655,7 @@ impl App {
             Err(e) => {
                 // Camera already stopped on Ready; offer Scan again on the sheet.
                 if self.page == "scan" {
+                    let e = i18n::shown_error(&e);
                     script_eval!(cx, {
                         mod.state.sheet_body = #(e.clone())
                         ui.sheet_copy.render()

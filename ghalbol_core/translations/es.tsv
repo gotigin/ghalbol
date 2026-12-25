@@ -22,6 +22,7 @@ accept	Aceptar
 mute	Silenciar
 end_call	Colgar
 block	Bloquear contacto
+unblock	Desbloquear
 voice_note	Nota de voz
 choose_file_short	Elegir archivo
 send	Enviar
@@ -33,6 +34,9 @@ settings	Ajustes
 
 # ——— Sheets ———
 remove	Eliminar
+rename	Renombrar
+remove_contact	Eliminar contacto
+remove_contact_body	{name} ya no estará en tus contactos. Los mensajes se quedan en este dispositivo.
 share	Compartir invitación
 paste	Pegar enlace de invitación
 paste_body	Pega un enlace ghalbol:// o https://ghalbol.com/connect/.
@@ -57,7 +61,6 @@ back	Atrás
 join_go	Unirse
 add_go	Añadir contacto
 add_short	Añadir
-toggle	Bloquear/desbloquear
 refresh	Actualizar
 show_key	Mostrar clave
 change	Cambiar contraseña
@@ -123,8 +126,6 @@ unmute	Activar sonido
 send_a_file	Enviar un archivo
 joining	Uniéndote…
 nav_blocked	Contactos bloqueados — personas que bloqueaste en este dispositivo
-contacts_help_no_chat	Primero abre un chat para renombrar o eliminar ese contacto. Escribe un nombre nuevo en Nombre visible y toca Guardar para renombrarlo; deja el nombre vacío y toca Guardar para eliminarlo.
-contacts_help_open_chat	Chat abierto: {key}\nEscribe un nombre nuevo en Nombre visible → Guardar para renombrar.\nBorra el nombre y toca Guardar para eliminar.
 
 # ——— Invite ———
 show_qr_invitation	Mostrar invitación QR
@@ -190,8 +191,7 @@ biometric_prompt_title	Desbloquear Ghal Bol
 biometric_prompt_subtitle	Confirma con biometría
 biometric_use_password	Usar contraseña
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	No se pudo usar la cámara.
 err_video	No se pudo enviar ni mostrar el video.
 err_sound	No se pudo grabar ni reproducir el sonido.
@@ -239,12 +239,9 @@ msg_could_not_start_join	No se pudo empezar a unirse.
 msg_joined	Te uniste a {key}
 msg_contact_added	Contacto añadido
 msg_added	Añadido
-msg_removed	Eliminado
-msg_renamed	Nombre cambiado
 msg_blocked	Bloqueado
-msg_unblocked	Desbloqueado
-msg_open_chat_first	Primero abre un chat y luego renombra o elimina ese contacto.
 msg_invitation_link_empty	El enlace de invitación está vacío.
+msg_own_invitation	Esta es tu propia invitación. Envíala a la persona con la que quieres hablar.
 msg_invitation_copied	Invitación copiada
 msg_invitation_copied_join	Invitación copiada. Pégala en el otro dispositivo, en Unirse.
 msg_public_key_copied	Clave pública copiada
@@ -262,6 +259,7 @@ msg_empty_picture	La imagen está vacía.
 msg_file_path_not_allowed	Esa ruta de archivo no está permitida.
 msg_chosen_file_too_large	El archivo elegido supera los {mb} MB
 msg_file_queued	Archivo en cola
+msg_no_app_for_file	Ninguna aplicación de este dispositivo puede abrir este archivo.
 msg_downloading	Descargando
 msg_resent	Reenviado
 msg_opened	Abierto
@@ -432,6 +430,9 @@ notify_on	Ghal Bol está activo: puedes recibir mensajes y llamadas
 
 # ——— First start ———
 first_start_note	Preparando la aplicación. Esto solo hace falta después de instalarla o actualizarla.
+
+# ——— A newer version of the Linux package ———
+update_ready	Hay una versión nueva lista: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	La otra persona no te oye. Toca para permitir el micrófono.
