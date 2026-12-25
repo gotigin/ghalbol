@@ -172,7 +172,7 @@ Recipient **voice played** receipt — see § `message.played_to_sender` below. 
 { "type": "inbox.drop", "message_id": "…", "sender_wire": "…" }
 ```
 
-The recipient doesn't want the message. The server deletes its contents and answers `inbox.drop.ok`. The row stays `queued` until it expires, and the sender gets no receipt. `not_found` if no such message is waiting. A client sends it only if `session.ready` lists it in `features`; earlier servers don't know it.
+The recipient doesn't want the message. The server deletes its contents and answers `inbox.drop.ok`. The row stays `queued` until it expires, and the sender gets no receipt. A second `inbox.drop` of the same waiting row is also `inbox.drop.ok`. `not_found` if no such message is waiting. After a drop, `inbox.ack` of that row is `not_found`, so the sender still hears nothing. A client sends it only if `session.ready` lists it in `features`; earlier servers don't know it.
 
 ### `mailbox.outbox.list`
 

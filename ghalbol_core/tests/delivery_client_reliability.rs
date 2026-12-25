@@ -239,6 +239,10 @@ async fn a_dropped_message_gives_the_sender_no_receipt() {
     b.inbox_drop("unwanted", &from).await.unwrap();
     assert!(b.inbox_drop("unknown", &from).await.is_err());
     assert!(a.inbox_drop("unwanted", &from).await.is_err(), "only the recipient can");
+    assert!(
+        b.inbox_ack(&recipient, "unwanted", &from).await.is_err(),
+        "ack after drop would tell the sender the device was online"
+    );
 
     a.upload_text(&sender, "wanted", &to, "hi", None, 1_000, None).await.unwrap();
     let mut b = connect_and_auth(&url, &recipient, None).await.unwrap();

@@ -271,6 +271,7 @@ Storage is only consumed by actual pending messages.
 Delete immediately after:
 
 - Recipient has received the message.
+- Recipient doesn't want the message (a blocked sender). Only its contents go; the sender still sees it as waiting until it expires.
 
 Delete after TTL:
 
