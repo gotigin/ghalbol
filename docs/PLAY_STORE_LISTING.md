@@ -8,29 +8,39 @@ Use in [Google Play Console](https://play.google.com/console) for `com.ghalbol`.
 
 ## Short description (≤80 chars)
 
-Encrypted 1:1 chat & voice/video calls. No phone number. You own your identity.
+Private messages, voice and video calls, encrypted. No phone number needed.
 
 ## Full description
 
-Ghal Bol is encrypted 1:1 messaging. Chat history stays on your device. You do not need a phone number or an email address.
+At most 4,000 characters. Play shows no bold; leave the stars out.
 
-**What you get**
-- Encrypted 1:1 text, voice notes, and files with delivery, read, and played receipts
-- Voice/video calls that prefer a direct peer connection
-- Connect via QR code or invite link — no phone number or cloud account
-- Your identity and chat history stay on your device
+Ghal Bol is a private messenger for two people: messages, voice notes, files, and voice and video calls. No phone number, no email address, no ads, nothing to buy.
 
-**How it works**
-- Each install creates a local cryptographic identity you control
-- Text, voice notes, and files are end-to-end encrypted and held in a delivery mailbox until the recipient acknowledges them — servers never see plaintext
-- Voice and video calls connect peer-to-peer on the same network when possible, otherwise through a lightweight coordination bridge that never decrypts your media
-- The app always tries Ghal Bol servers directly. If the network looks like it is blocking those hosts, it can use Tor when Tor is available
+**Private from the start**
+- Everything you send is encrypted on your device and can be read only by the person you send it to. Our servers can't read it
+- Calls go straight from device to device whenever possible. Otherwise they pass through our server, still encrypted
+- Chats are kept encrypted on your device and open with your password, or your fingerprint if you like
+- "Hide my address": your contacts never see your internet address
 
-**Who it’s for**
-- People who want private, direct messaging without a central chat cloud
-- Developers and early adopters comfortable with peer-to-peer networking
+**Everything a chat needs**
+- Replies, reactions, pinned messages, and delivered and read marks
+- Change a message after sending it. Both of you can see the earlier versions
+- Delete a message for both of you
+- Photos, voice notes and files. Large files go straight to the other device and continue after a break
+- "Show only this chat": hand somebody your phone without showing them your other chats
 
-Ghal Bol is a brand of GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED. Gotigin is the trademark. Feedback: support@gotigin.com or ghalbol.com.
+**Easy to begin**
+- Choose a password and send an invitation link, or let the other person scan your code
+- Get your account back after losing your phone: keep an encrypted copy in your own Google backup, or in a file
+- In more than 100 languages
+
+**Good to know**
+- One-to-one chats only, no groups
+- After restarting your phone, open Ghal Bol once and unlock it, so that messages and calls reach you
+- If a network blocks Ghal Bol, the app can use Tor when it is available
+- We can't reset your password, because we don't have it. Keep it safe
+
+Ghal Bol is a brand of GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED. Questions: support@gotigin.com or ghalbol.com.
 
 ## Category
 
@@ -44,19 +54,11 @@ P2P, encrypted chat, private messenger, QR invite, voice/video call, decentraliz
 
 Expect **Everyone** or **Teen** depending on questionnaire answers. No user-generated public content feeds; 1:1 chat only. For the user-content questions: terms are accepted on the first screen, and every chat has Block and Report in its menu.
 
-## Data safety (Play Console form — guidance)
+## Data safety
 
-| Question | Answer |
-|----------|--------|
-| Collects data? | Yes — limited technical data |
-| Personal info | Public key / device endpoints sent to coordination server for presence |
-| Messages | Not collected as plaintext; text/voice notes/files are end-to-end sealed and stored only as opaque ciphertext on the delivery mailbox until the recipient acknowledges them |
-| Encrypted in transit | Yes (peer encryption + HTTPS to coord) |
-| Users can request deletion | Yes. Coord presence expires automatically; delivery records go after 30 days; local data deleted on uninstall; a copy in the Google backup when it is switched off |
-| Data shared with third parties | No sale; QR scanning is on-device (no ML Kit / Play Services scanner dependency) |
-| Device or other IDs / backups | Android's backup gets only an encrypted copy of the account that Google can't read, and only if the person chose it ([ACCOUNT_COPY.md](ACCOUNT_COPY.md)); otherwise the identity stays in app-private storage |
+Answers for the form: [DATA_SAFETY.md](DATA_SAFETY.md).
 
-Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https://ghalbol.com/support`, terms `https://ghalbol.com/terms`, and data deletion `https://ghalbol.com/data-deletion`. Paste answers from [DATA_SAFETY.md](DATA_SAFETY.md). Upload steps: [PUBLISH_PLAY_STORE.md](PUBLISH_PLAY_STORE.md).
+Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https://ghalbol.com/support`, terms `https://ghalbol.com/terms`, and data deletion `https://ghalbol.com/data-deletion`. Upload steps: [PUBLISH_PLAY_STORE.md](PUBLISH_PLAY_STORE.md).
 
 ## Contact details
 
@@ -66,12 +68,18 @@ Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https:
 
 ## Release notes (v1.1.0 build 10)
 
-- Native encrypted voice and video calls (OpenH264 on desktop and Android)
-- Multi-algorithm identity (secp256k1, ed25519, ecdsa-p256)
-- Improved LAN and WAN connectivity, Wi‑Fi handover, and coord bridge stability
-- Delivery / read receipts; call history lines; RGBA call tiles
-- Getting your account back: an encrypted copy in your own Google backup, or a file you keep
-- Lost the messages of a chat? The other person can send them again, if they agree
+At most 500 characters.
+
+Ghal Bol is new from the ground up:
+- Clearer voice and video calls
+- Messages arrive while you use other apps
+- Replies, reactions, pinned messages, and changing a sent message
+- Large files, straight to the other device
+- Get your account back: a copy in your own Google backup or in a file
+- Hide your internet address
+- Show only one chat when you hand over your phone
+
+After the update, open the app once and unlock it.
 
 Previous: v1.0.1 — native calls and connectivity fixes. v1.0.0 — initial release (P2P encrypted chat, QR invites, coordination at coord.ghalbol.com).
 
@@ -87,3 +95,17 @@ Play Console asks for a declaration, with a short video, for each foreground ser
 | Microphone | During a voice or video call that the person started or answered, the microphone stays on when they switch to another app. It ends with the call. |
 
 Video for the first: unlock the app, show the notice, switch to another app, and let a message and a call arrive. For the second: answer a call, switch to another app and keep talking.
+
+Both declarations also ask what happens when Android delays or stops the service. Messaging: "Messages and calls don't reach the person until they open the app again." Microphone: "The other person no longer hears them."
+
+Play's own example for "Remote messaging" is passing texts between a person's devices, so a reviewer may ask why Ghal Bol uses it. If it is refused, the way out is the type `specialUse` with the same text, which needs a new upload.
+
+**Full-screen notices** (App content, Full-screen intent): the app's core is receiving voice and video calls. Choose "Receiving phone or video calls". `USE_FULL_SCREEN_INTENT` opens the page of an incoming call on a locked phone, and nothing else.
+
+## App access
+
+No sign-in to hand to the reviewers. Text: "No account with us is needed. Choose any password on the first screen. To try messages and calls, install the app on two devices, open Invite on one and scan the code with the other."
+
+## Banner
+
+`docs/assets/feature_graphic.png`, 1024 x 500. Store screenshots come from the running app.
