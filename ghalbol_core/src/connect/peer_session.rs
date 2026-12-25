@@ -702,6 +702,8 @@ pub(crate) async fn start_session_io<R, W>(
     let noise_r = Arc::clone(&noise);
     let path_w = Arc::new(PathTime::default());
     let path_r = Arc::clone(&path_w);
+    #[cfg(test)]
+    mux_parse_tests::note_path(&peer_wire, &path_w);
     let (stop_tx, mut stop_rx) = mpsc::channel::<()>(1);
 
     let write_task = tokio::spawn(async move {
@@ -1183,6 +1185,26 @@ mod mux_parse_tests {
         assert!(writers.read().unwrap().is_empty());
     }
 
+    /// The times of each session's path, by the peer's name.
+    static PATHS: std::sync::Mutex<Vec<(SessionPeer, Arc<PathTime>)>> = std::sync::Mutex::new(Vec::new());
+
+    pub(super) fn note_path(peer: &SessionPeer, path: &Arc<PathTime>) {
+        PATHS.lock().unwrap().push((peer.clone(), Arc::clone(path)));
+    }
+
+    /// Wait until the first answer has measured the way to `peer`. That takes long when many tests
+    /// run at once.
+    async fn measured_path(peer: &SessionPeer) -> Arc<PathTime> {
+        let path = PATHS.lock().unwrap().iter().find(|(p, _)| p == peer).unwrap().1.clone();
+        let answered = async {
+            while path.slowest_recent().is_none() {
+                tokio::time::sleep(Duration::from_millis(20)).await;
+            }
+        };
+        tokio::time::timeout(Duration::from_secs(10), answered).await.expect("no answer");
+        path
+    }
+
     /// A network between two devices, which can stop working without an error.
     #[derive(Default)]
     struct Net {
@@ -1270,13 +1292,14 @@ mod mux_parse_tests {
         assert!(open_for(&ours, &friend, limit).await.is_some(), "nobody answers");
     }
 
-    #[tokio::test]
+    // Several threads: a closed session waits for a lock that another test may hold for seconds.
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
     async fn a_running_call_gives_up_a_dead_connection_sooner() {
         for stuck in [false, true] {
             let net = Arc::new(Net { delay: Duration::from_millis(50), ..Net::default() });
             let (ours, friend) = two_devices(&net).await;
-            // The first question measures the way.
-            tokio::time::sleep(Duration::from_millis(500)).await;
+            let path = measured_path(&friend).await;
+            let began = Instant::now();
             if stuck {
                 net.stuck.store(true, Ordering::SeqCst);
                 for _ in 0..200 {
@@ -1291,8 +1314,11 @@ mod mux_parse_tests {
                 ask_still_there(&ours.writers, &friend, true);
                 tokio::time::sleep(Duration::from_millis(200)).await;
             }
-            let more = open_for(&ours, &friend, Duration::from_secs(8)).await.expect("closed");
-            assert!(more < Duration::from_millis(1_600), "stuck={stuck} {more:?}");
+            open_for(&ours, &friend, Duration::from_secs(8)).await.expect("closed");
+            // On a busy machine the answers were slow, and the limit is longer.
+            let limit = call_answer_limit(path.slowest_recent());
+            let took = began.elapsed();
+            assert!(took < limit + Duration::from_millis(1_200), "stuck={stuck} {took:?} {limit:?}");
         }
     }
 
@@ -1300,7 +1326,7 @@ mod mux_parse_tests {
     async fn a_running_call_keeps_a_slow_connection_that_works() {
         let net = Arc::new(Net { delay: Duration::from_millis(650), ..Net::default() });
         let (ours, friend) = two_devices(&net).await;
-        tokio::time::sleep(Duration::from_millis(1_500)).await;
+        measured_path(&friend).await;
         ask_still_there(&ours.writers, &friend, true);
         assert_eq!(open_for(&ours, &friend, Duration::from_secs(4)).await, None);
     }
