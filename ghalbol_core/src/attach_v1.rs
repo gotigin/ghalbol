@@ -633,12 +633,12 @@ pub fn start_fetch(
     save_path: Option<&str>,
     done: std::sync::mpsc::Sender<Result<String, String>>,
 ) -> Result<(String, Vec<u8>), String> {
-    let offer = offer_for_id(offer_id).ok_or_else(|| "attachment offer not found".to_string())?;
+    let offer = offer_for_id(offer_id).ok_or_else(|| "This file can no longer be downloaded.".to_string())?;
     if !crate::public_key_util::same_contact_pk(peer, &offer.sender_public_key_hex) {
         return Err("attachment offer sender mismatch".to_string());
     }
     if offer.expires_at_ms > 0 && now_ms() > offer.expires_at_ms {
-        return Err("attachment offer expired".to_string());
+        return Err("This file is no longer available.".to_string());
     }
     let path = match save_path.map(str::trim).filter(|s| !s.is_empty()) {
         Some(p) => {

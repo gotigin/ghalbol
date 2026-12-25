@@ -180,7 +180,7 @@ pub enum Action {
 
 pub(crate) fn act(app_namespace: &str, message_id: &str, action: Action) -> Result<(), String> {
     let cfg = crate::app_paths::storage_config_for_namespace(app_namespace);
-    let entry = list::get(&cfg, message_id).ok_or("attachment offer not found")?;
+    let entry = list::get(&cfg, message_id).ok_or("This file can no longer be downloaded.")?;
     let (state, say) = match action {
         Action::Resume => (State::Waiting, None),
         Action::Pause => (State::Paused, Some(Say::Pause)),

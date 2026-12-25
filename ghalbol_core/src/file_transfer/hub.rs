@@ -380,12 +380,28 @@ impl Hub {
                 State::Cancelled => reply(Say::Gone),
                 State::Gone | State::Failed => {}
             },
+            (Say::Ready, None) => {
+                if let Some(say) = self.said_by_chat(peer, key) {
+                    reply(say);
+                }
+            }
             (Say::Done, Some(e)) if !e.incoming => self.finished(&e),
             (Say::Pause, Some(e)) if e.state == State::Waiting => self.set_state(&e, State::PausedThere),
             (Say::Gone, Some(e)) if e.state != State::Cancelled => self.set_state(&e, State::Gone),
             _ => {}
         }
         None
+    }
+
+    /// What the chat knows about an incoming file that is not in the list: it has arrived, or its
+    /// message is deleted or came back from a copy of the account, which holds no files. `None`
+    /// when the message itself has not arrived yet.
+    fn said_by_chat(&self, peer: &Peer, key: Key) -> Option<Say> {
+        let chat = [peer.wire.clone()];
+        let lines = crate::dm_transcript_store::load_merged(&self.app_namespace, &chat, None).ok()?;
+        let line = lines.into_iter().find(|l| !l.outgoing && l.message_id.as_deref().is_some_and(|id| Key::of(id) == key))?;
+        let arrived = line.local_path.is_some_and(|path| !path.is_empty());
+        Some(if arrived { Say::Done } else { Say::Gone })
     }
 
     // --- exchanges ---
@@ -896,5 +912,41 @@ mod tests {
         set(&b, State::Cancelled, Say::Gone);
         until("gone there", || state(&a) == Some(State::Gone)).await;
         assert_eq!(state(&b), Some(State::Cancelled));
+    }
+
+    /// The sender's list still has a file that this device has, or never gets: the chat came back
+    /// from a copy of the account, or the last word of the exchange was lost.
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_sender_hears_what_became_of_a_file_that_is_not_in_the_list() {
+        use crate::dm_transcript_store::{StoredChatLine, append_if_new};
+        let _iso = Isolate::new();
+        let (a, b) = (device("dev.files.a"), device("dev.files.b"));
+        let (a_wire, b_wire) = (a.id.identity_wire(), b.id.identity_wire());
+        connect(&a, &b).await;
+        let state = |id: &str| list::get(&a.cfg, id).map(|e| e.state);
+        for (id, path) in [("kept", "/kept/holiday.mov"), ("restored", ""), ("unknown", "")] {
+            let entry = Entry {
+                id: id.into(),
+                peer: b_wire.clone(),
+                incoming: false,
+                path: String::new(),
+                size: LEN as u64,
+                sha256: String::new(),
+                state: State::Waiting,
+            };
+            list::add(&a.cfg, entry).unwrap();
+            if id != "unknown" {
+                let line = serde_json::json!({
+                    "local_id": id, "message_id": id, "text": "", "outgoing": false, "delivery": "received",
+                    "msg_kind": "attachment_offer", "file_name": "holiday.mov", "local_path": path,
+                });
+                append_if_new(&b.hub.app_namespace, &a_wire, StoredChatLine::from_json(&line).unwrap()).unwrap();
+            }
+            let peer = b.hub.peer(&a_wire).unwrap();
+            assert!(b.hub.answer(&peer, Key::of(id), Say::Ready).is_none());
+        }
+        until("arrived", || state("kept").is_none()).await;
+        until("gone", || state("restored") == Some(State::Gone)).await;
+        assert_eq!(state("unknown"), Some(State::Waiting));
     }
 }

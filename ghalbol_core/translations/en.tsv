@@ -278,8 +278,8 @@ msg_could_not_save_attachment	Could not save attachment: {error}
 msg_attachment_missing	Attachment file is missing
 msg_attachment_too_large	attachment file is too large
 msg_attachment_empty	attachment is empty
-msg_attachment_offer_expired	attachment offer expired
-msg_attachment_offer_not_found	attachment offer not found
+msg_attachment_offer_expired	This file is no longer available.
+msg_attachment_offer_not_found	This file can no longer be downloaded.
 msg_attachment_fetch_in_progress	attachment fetch already in progress
 msg_file_not_on_device	That file is not on this device yet.
 msg_no_failed_to_resend	no failed message to resend
