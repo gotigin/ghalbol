@@ -739,8 +739,11 @@ impl App {
         };
         let split = window_w >= SPLIT_BREAKPOINT;
         if self.shell_split && !split {
-            self.narrow_show_room = false;
-            host::set_open_room(None);
+            // A phone turned upright: the chat beside the list takes the whole screen.
+            self.narrow_show_room = self.hub_tab == 0 && !self.open_peer.is_empty();
+            if !self.narrow_show_room {
+                host::set_open_room(None);
+            }
         }
         if !self.shell_split && split && !self.open_peer.is_empty() {
             self.enter_room(&self.open_peer);
