@@ -8,7 +8,7 @@ pub mod network_transport;
 pub use crate::connect::{
     ChatServerError, ConnectConfig, ConnectError, DEFAULT_GOSSIP_TOPIC, DmPeer, GossipChatConfig,
     GossipChatEvent, OutboundCmd, SessionPeer, bump_foreground_peer_cmd_gen,
-    chat_room_session_at_ms, contact_has_lan_p2p_text_path, freeze_open_chat_room_session,
+    contact_has_lan_p2p_text_path, freeze_open_chat_room_session,
     last_room_peer, libp2p_peer_for_contact_identity, live_foreground_peer_for_catchup,
     live_foreground_peer_pk, may_send_read_ack_for_contact_pk, new_msg_id_for_ffi,
     notify_dm_presence_wake, notify_network_change, notify_relay_refresh, queue_read_ack_catchup,

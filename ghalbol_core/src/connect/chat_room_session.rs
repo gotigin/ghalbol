@@ -13,7 +13,7 @@ pub fn chat_room_session_at_ms() -> i64 {
     CHAT_ROOM_SESSION_AT_MS.load(Ordering::Relaxed)
 }
 
-fn set_chat_room_session_at_ms(at_ms: i64) {
+pub(crate) fn set_chat_room_session_at_ms(at_ms: i64) {
     CHAT_ROOM_SESSION_AT_MS.store(at_ms, Ordering::Relaxed);
 }
 
