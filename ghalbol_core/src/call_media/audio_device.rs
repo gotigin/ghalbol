@@ -471,7 +471,7 @@ mod device_backend {
         want_tx: mpsc::Sender<PlayoutWant>,
         ready_tx: std::sync::mpsc::Sender<Result<(), String>>,
     ) {
-        // Set by a stream whose device went away.
+        // Set by a stream that failed or whose device went away.
         let gone = Arc::new(AtomicBool::new(false));
         let until = Instant::now() + FIRST_OPEN_LIMIT;
         let mut speaker = loop {
@@ -661,10 +661,11 @@ mod cpal_device {
 
     fn on_error(what: &'static str, gone: &Arc<AtomicBool>) -> impl Fn(cpal::StreamError) + use<> {
         let gone = Arc::clone(gone);
+        // Any error ends the stream, and the call opens a new one. On Linux an underrun can leave it
+        // in a state where cpal only repeats the error, as fast as it can, and plays nothing more.
         move |e| {
-            log_audio_warn(format!("{what} stream error: {e}"));
-            if matches!(e, cpal::StreamError::DeviceNotAvailable) {
-                gone.store(true, Ordering::Relaxed);
+            if !gone.swap(true, Ordering::Relaxed) {
+                log_audio_warn(format!("{what} stream error: {e}"));
             }
         }
     }

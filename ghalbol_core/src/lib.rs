@@ -122,6 +122,7 @@ mod linux_network;
 mod windows_network;
 mod account_copy;
 pub mod message_proof;
+pub mod receipt;
 mod msg_v1;
 mod multiaddr_local;
 #[cfg(not(target_arch = "wasm32"))]

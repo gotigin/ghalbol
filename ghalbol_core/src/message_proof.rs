@@ -73,7 +73,6 @@ pub(crate) fn sha256_hex(bytes: &[u8]) -> String {
     hex::encode(Sha256::digest(bytes))
 }
 
-/// Every field is preceded by its length, so no two messages have the same bytes.
 fn signed_bytes(
     sender: &str,
     recipient: &str,
@@ -99,12 +98,17 @@ fn signed_bytes(
             fields.extend(["file", sha256.trim(), name.trim(), mime.trim(), &number]);
         }
     }
+    Ok(length_prefixed(&fields))
+}
+
+/// Every field is preceded by its length, so no two lists of fields have the same bytes.
+pub(crate) fn length_prefixed(fields: &[&str]) -> Vec<u8> {
     let mut out = Vec::new();
     for field in fields {
         out.extend((field.len() as u64).to_be_bytes());
         out.extend(field.as_bytes());
     }
-    Ok(out)
+    out
 }
 
 impl Proof {

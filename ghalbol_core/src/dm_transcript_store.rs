@@ -13,6 +13,7 @@ use serde_json::Value;
 use thiserror::Error;
 
 use crate::message_proof::Proof;
+use crate::receipt::{MailboxClaim, Receipt};
 use crate::chat_about::{
     About, AboutKind, DELETED, HELD, HIDDEN, Quote, Shown, ShownLine, erase, is_message, is_taken_back, nothing_for,
     shown,
@@ -231,6 +232,8 @@ pub struct StoredChatLine {
     pub about: Option<About>,
     /// Signature of the sender over this message; none from versions before it existed.
     pub proof: Option<Proof>,
+    /// Outbound: the furthest receipt the recipient signed for it.
+    pub receipt: Option<Receipt>,
     /// The other person sent it again after we lost it, and nothing proves who wrote it.
     pub no_proof: bool,
     /// `"text"` (default), `"voice"`, `"attachment_offer"`, …
@@ -275,6 +278,9 @@ impl StoredChatLine {
         }
         if let Some(proof) = &self.proof {
             m["proof"] = proof.to_json();
+        }
+        if let Some(receipt) = &self.receipt {
+            m["receipt"] = receipt.to_json();
         }
         if self.no_proof {
             m["no_proof"] = Value::Bool(true);
@@ -364,6 +370,7 @@ impl StoredChatLine {
             played_ack_sent: obj.get("played_ack_sent").and_then(|v| v.as_bool()) == Some(true),
             about: obj.get("about").and_then(About::from_json),
             proof: obj.get("proof").and_then(Proof::from_json),
+            receipt: obj.get("receipt").and_then(Receipt::from_json),
             no_proof: obj.get("no_proof").and_then(|v| v.as_bool()) == Some(true),
             msg_kind,
             duration_ms: obj
@@ -1413,54 +1420,119 @@ pub fn awaits_receipts(app_namespace: &str, since_ms: i64) -> Result<bool, Trans
         }))
 }
 
-/// Apply what the mailbox knows about outbound messages (message id → `delivered`, `read`,
-/// `played` or `expired`), in one write. States only move forward; `expired` fails a row that is
-/// still `sent`, never one that is being sent again. Returns how many rows changed.
+/// Apply what the mailbox says about outbound messages of `me`, in one write. Returns the new
+/// `delivery` of every row that changed.
+///
+/// A receipt counts only if the recipient's signature fits. Earlier apps sign none, so a state
+/// without one is taken as before, until this recipient has signed a receipt: from that message
+/// on it is ignored. States only move forward; `expired` fails a row that is still `sent`, never
+/// one that is being sent again.
 pub fn patch_outgoing_from_mailbox(
     app_namespace: &str,
-    states: &HashMap<String, String>,
-) -> Result<usize, TranscriptStoreError> {
+    me: &str,
+    claims: &[MailboxClaim],
+) -> Result<Vec<String>, TranscriptStoreError> {
     let (_guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
     let mut all = read_root_unlocked(&path)?;
     let Some(ns_obj) = all.get_mut(app_namespace).and_then(|v| v.as_object_mut()) else {
-        return Ok(0);
+        return Ok(Vec::new());
     };
-    let mut changed = 0;
+    let claims: HashMap<&str, &MailboxClaim> = claims.iter().map(|c| (c.message_id.as_str(), c)).collect();
+    let mut keys_of: HashMap<&str, Vec<String>> = HashMap::new();
+    let mut changed = Vec::new();
     let mut conversations = Vec::new();
     for (conversation, thread) in ns_obj.iter_mut() {
-        let before = changed;
-        for item in thread.as_array_mut().into_iter().flatten() {
-            let Some(row) = StoredChatLine::from_json(item) else {
+        let Some(thread) = thread.as_array_mut() else {
+            continue;
+        };
+        let mut waiting = Vec::new();
+        for (at, item) in thread.iter().enumerate() {
+            let Some(claim) = item.get("message_id").and_then(Value::as_str).and_then(|m| claims.get(m.trim())) else {
                 continue;
             };
-            let Some(state) = row.message_id.as_deref().and_then(|m| states.get(m.trim())) else {
+            let keys = keys_of
+                .entry(&claim.recipient_wire)
+                .or_insert_with(|| expand_conversation_keys(app_namespace, &[claim.recipient_wire.clone()]));
+            if !keys.contains(conversation) && !crate::public_key_util::same_contact_pk(conversation, &claim.recipient_wire) {
                 continue;
+            }
+            if let Some(row) = StoredChatLine::from_json(item).filter(|row| row.outgoing) {
+                waiting.push((at, *claim, row));
+            }
+        }
+        let before = changed.len();
+        // Signatures first: they decide which of the others still count.
+        waiting.retain_mut(|(at, claim, row)| {
+            let Some(raw) = &claim.receipt else {
+                return true;
             };
-            let next = match state.as_str() {
+            let checked = Receipt::from_json(raw)
+                .ok_or_else(|| "receipt unreadable".to_string())
+                .and_then(|r| r.verify(&claim.recipient_wire, me, &claim.message_id).map(|()| r));
+            match checked {
+                Ok(receipt) => {
+                    if apply_signed_receipt(row, receipt) {
+                        thread[*at] = row.to_json();
+                        changed.push(row.delivery.clone());
+                    }
+                    true
+                }
+                Err(e) => {
+                    flow_log::warn("Transcript", format!("receipt refused mid={}: {e}", claim.message_id));
+                    false
+                }
+            }
+        });
+        let signs_since = thread
+            .iter()
+            .filter(|item| item.get("receipt").is_some())
+            .filter_map(|item| item.get("created_at_ms")?.as_i64())
+            .min();
+        for (at, claim, mut row) in waiting {
+            let state = claim.state.as_str();
+            let next = match state {
                 "expired" if row.delivery == "sent" => "failed",
-                "delivered" | "read" | "played"
-                    if delivery_rank(state) > delivery_rank(&row.delivery) =>
-                {
+                "delivered" | "read" | "played" if delivery_rank(state) > delivery_rank(&row.delivery) => {
+                    if signs_since.is_some_and(|since| row.created_at_ms.unwrap_or(0) >= since) {
+                        flow_log::warn("Transcript", format!("unsigned {state} ignored mid={}", claim.message_id));
+                        continue;
+                    }
                     state
                 }
                 _ => continue,
             };
-            if row.outgoing {
-                *item = with_delivery(row, next).to_json();
-                changed += 1;
-            }
+            row.received_at_ms = row.received_at_ms.or(claim.delivered_at_ms);
+            let row = with_delivery(row, next);
+            thread[at] = row.to_json();
+            changed.push(row.delivery);
         }
-        if changed > before {
+        if changed.len() > before {
             conversations.push(conversation.clone());
         }
     }
-    if changed > 0 {
+    if !changed.is_empty() {
         write_root_unlocked(&path, &all)?;
         for conversation in &conversations {
             bump_transcript_revision(app_namespace, conversation);
         }
     }
     Ok(changed)
+}
+
+/// Keep a checked receipt that goes further than the one the row has, and move the row to it.
+fn apply_signed_receipt(row: &mut StoredChatLine, receipt: Receipt) -> bool {
+    let rank = delivery_rank(&receipt.state);
+    if row.receipt.as_ref().is_some_and(|kept| delivery_rank(&kept.state) >= rank) {
+        return false;
+    }
+    if rank > delivery_rank(&row.delivery) {
+        *row = with_delivery(row.clone(), &receipt.state);
+    }
+    if receipt.state == "delivered" {
+        row.received_at_ms = Some(receipt.at_ms);
+    }
+    row.receipt = Some(receipt);
+    true
 }
 
 /// Set outbound `received_at_ms` from peer `ack_received` (first value wins).
@@ -1834,6 +1906,7 @@ mod tests {
             played_ack_sent: false,
             no_proof: false,
             proof: None,
+            receipt: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -1849,6 +1922,94 @@ mod tests {
         assert_eq!(rows[0].delivery, "sent");
     }
 
+    fn claim(id: &str, recipient: &str, state: &str, receipt: Option<&Receipt>) -> MailboxClaim {
+        MailboxClaim {
+            message_id: id.into(),
+            recipient_wire: recipient.into(),
+            state: state.into(),
+            delivered_at_ms: Some(999),
+            receipt: receipt.map(Receipt::to_json),
+        }
+    }
+
+    #[test]
+    fn a_signed_receipt_counts_and_the_word_of_the_server_only_before_it() {
+        use crate::app_paths::configure_android_data_directory;
+        use crate::create_keystore_v1;
+        use crate::storage::{StorageConfig, create_or_unlock_identity_v1};
+        use tempfile::TempDir;
+
+        let _guard = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let td = TempDir::new().unwrap();
+        configure_android_data_directory(td.path().to_str().unwrap());
+        let ns = "dev.transcript.receipts";
+        let cfg = StorageConfig::new(ns).with_override_data_dir(td.path());
+        let me = create_or_unlock_identity_v1(&cfg, "pw").unwrap().identity_wire();
+        let friend = create_keystore_v1("pw", None).unwrap().1;
+        let other = create_keystore_v1("pw", None).unwrap().1;
+        let (f, o) = (friend.identity_wire(), other.identity_wire());
+        for (at, id) in (1000..).zip(["m1", "m2", "m3"]) {
+            for (to, prefix) in [(&f, ""), (&o, "o-")] {
+                let row = serde_json::json!({
+                    "local_id": format!("{prefix}{id}"), "message_id": format!("{prefix}{id}"),
+                    "text": id, "outgoing": true, "delivery": "sent", "created_at_ms": at,
+                });
+                append_if_new(ns, to, StoredChatLine::from_json(&row).unwrap()).unwrap();
+            }
+        }
+        let apply = |c: MailboxClaim| patch_outgoing_from_mailbox(ns, &me, &[c]).unwrap();
+        let row = |id: &str| {
+            let rows = load_merged(ns, &[f.clone(), o.clone()], None).unwrap();
+            rows.into_iter().find(|r| r.message_id.as_deref() == Some(id)).unwrap()
+        };
+        let sign = |id: &str, state: &str, at| Receipt::sign(&friend, &me, id, state, at).unwrap();
+
+        // Signed by someone else, for another message, or damaged: refused as a whole.
+        let forged = Receipt::sign(&other, &me, "m2", "read", 50).unwrap();
+        for bad in [&forged, &sign("m1", "read", 50), &Receipt { at_ms: 51, ..sign("m2", "read", 50) }] {
+            assert!(apply(claim("m2", &f, "read", Some(bad))).is_empty());
+        }
+        let unreadable = MailboxClaim { receipt: Some(Value::Null), ..claim("m2", &f, "read", None) };
+        assert!(apply(unreadable).is_empty());
+        assert_eq!(row("m2").delivery, "sent");
+
+        // No signature yet from this friend, so an earlier app is assumed.
+        assert_eq!(apply(claim("m1", &f, "delivered", None)), ["delivered"]);
+        assert_eq!(row("m1").received_at_ms, Some(999));
+
+        // The signed time wins over the server's.
+        let delivered = sign("m2", "delivered", 50);
+        assert_eq!(apply(claim("m2", &f, "delivered", Some(&delivered))), ["delivered"]);
+        assert!(apply(claim("m2", &f, "delivered", Some(&delivered))).is_empty());
+        assert_eq!((row("m2").received_at_ms, row("m2").receipt), (Some(50), Some(delivered.clone())));
+
+        // From that message on the server can't add anything, not even next to a true receipt.
+        for id in ["m2", "m3"] {
+            assert!(apply(claim(id, &f, "read", None)).is_empty());
+        }
+        assert!(apply(claim("m2", &f, "read", Some(&delivered))).is_empty());
+        assert_eq!((row("m2").delivery, row("m3").delivery), ("delivered".into(), "sent".into()));
+        // Messages before it, and other people, are as before.
+        assert_eq!(apply(claim("m1", &f, "read", None)), ["read"]);
+        assert_eq!(apply(claim("o-m3", &o, "read", None)), ["read"]);
+
+        // The furthest receipt is kept, and a signature that comes late is added.
+        assert_eq!(apply(claim("m2", &f, "played", Some(&sign("m2", "played", 70)))), ["played"]);
+        assert!(apply(claim("m2", &f, "read", Some(&sign("m2", "read", 60)))).is_empty());
+        assert_eq!((row("m2").delivery, row("m2").receipt.unwrap().at_ms), ("played".into(), 70));
+        assert_eq!(apply(claim("m1", &f, "read", Some(&sign("m1", "read", 80)))), ["read"]);
+        assert!(row("m1").receipt.is_some());
+
+        // Taken back while the friend was fetching it: only their signature says that they have it.
+        assert_eq!(take_back(ns, &f, "m3").unwrap(), ["m3"]);
+        assert!(apply(claim("m3", &f, "delivered", None)).is_empty());
+        assert_eq!((row("m3").msg_kind.as_str(), row("m3").delivery.as_str()), (HELD, "pending"));
+        assert_eq!(apply(claim("m3", &f, "delivered", Some(&sign("m3", "delivered", 90)))), ["delivered"]);
+        assert_eq!((row("m3").msg_kind.as_str(), row("m3").delivery.as_str()), (DELETED, "delivered"));
+    }
+
     #[test]
     fn receipts_missed_while_closed_are_applied_and_never_go_back() {
         use crate::app_paths::configure_android_data_directory;
@@ -1862,7 +2023,7 @@ mod tests {
         configure_android_data_directory(td.path().to_str().unwrap());
         let ns = "dev.transcript.missed";
         let cfg = StorageConfig::new(ns).with_override_data_dir(td.path());
-        let _id = create_or_unlock_identity_v1(&cfg, "pw").unwrap();
+        let me = create_or_unlock_identity_v1(&cfg, "pw").unwrap();
         let pk = "03a342b298a3500eaef16434e31a0376aea9c3a0403ab1592a62b2326b1dfa410b";
         // Message id, state here, state in the mailbox, state afterwards.
         let cases = [
@@ -1883,12 +2044,14 @@ mod tests {
         }
         assert!(awaits_receipts(ns, 0).unwrap());
         assert!(!awaits_receipts(ns, 5000).unwrap());
-        let states = cases
-            .iter()
-            .map(|(id, _, there, _)| (id.to_string(), there.to_string()))
-            .collect();
-        assert_eq!(patch_outgoing_from_mailbox(ns, &states).unwrap(), 3);
-        assert_eq!(patch_outgoing_from_mailbox(ns, &states).unwrap(), 0);
+        let me = me.identity_wire();
+        let claims = |recipient: &str| -> Vec<_> {
+            cases.iter().map(|(id, _, there, _)| claim(id, recipient, there, None)).collect()
+        };
+        let stranger = "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5";
+        assert!(patch_outgoing_from_mailbox(ns, &me, &claims(stranger)).unwrap().is_empty());
+        assert_eq!(patch_outgoing_from_mailbox(ns, &me, &claims(pk)).unwrap().len(), 3);
+        assert!(patch_outgoing_from_mailbox(ns, &me, &claims(pk)).unwrap().is_empty());
         for row in load_merged(ns, &[pk.to_string()], None).unwrap() {
             let case = cases.iter().find(|c| c.0 == row.text).unwrap();
             assert_eq!(row.delivery, case.3, "{}", row.text);
@@ -1910,6 +2073,7 @@ mod tests {
             played_ack_sent: false,
             no_proof: false,
             proof: None,
+            receipt: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -1946,6 +2110,7 @@ mod tests {
             played_ack_sent: false,
             no_proof: false,
             proof: None,
+            receipt: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -2005,6 +2170,7 @@ mod tests {
                     played_ack_sent: false,
                     no_proof: false,
                     proof: None,
+                    receipt: None,
                     about: None,
                     msg_kind: "text".into(),
                     duration_ms: None,
@@ -2060,6 +2226,7 @@ mod tests {
             played_ack_sent: false,
             no_proof: false,
             proof: None,
+            receipt: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -2082,6 +2249,7 @@ mod tests {
             played_ack_sent: false,
             no_proof: false,
             proof: None,
+            receipt: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -2210,6 +2378,7 @@ mod tests {
                 played_ack_sent: false,
                 no_proof: false,
                 proof: None,
+                receipt: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -2239,6 +2408,7 @@ mod tests {
                 played_ack_sent: false,
                 no_proof: false,
                 proof: None,
+                receipt: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -2338,6 +2508,7 @@ mod tests {
                 played_ack_sent: false,
                 no_proof: false,
                 proof: None,
+                receipt: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -2365,6 +2536,7 @@ mod tests {
                 played_ack_sent: false,
                 no_proof: false,
                 proof: None,
+                receipt: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -2434,6 +2606,7 @@ mod tests {
             played_ack_sent: false,
             no_proof: false,
             proof: None,
+            receipt: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -2486,6 +2659,7 @@ mod tests {
                 played_ack_sent: false,
                 no_proof: false,
                 proof: None,
+                receipt: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -2537,6 +2711,7 @@ mod tests {
             played_ack_sent: false,
             no_proof: false,
             proof: None,
+            receipt: None,
             about: None,
             msg_kind: "text".into(),
             duration_ms: None,
@@ -2654,6 +2829,7 @@ mod tests {
                 played_ack_sent: false,
                 no_proof: false,
                 proof: None,
+                receipt: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -2711,6 +2887,7 @@ mod tests {
                             played_ack_sent: false,
                             no_proof: false,
                             proof: None,
+                            receipt: None,
                             about: None,
                             msg_kind: "text".into(),
                             duration_ms: None,

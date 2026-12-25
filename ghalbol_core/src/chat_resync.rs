@@ -37,7 +37,8 @@ fn to_wire(row: &StoredChatLine) -> Value {
     let mut out = row.to_json();
     if let Some(fields) = out.as_object_mut() {
         for name in [
-            "from", "delivery", "received_at_ms", "read_ack_sent", "played_ack_sent", "audio_path", "local_path",
+            "from", "delivery", "received_at_ms", "receipt", "read_ack_sent", "played_ack_sent", "audio_path",
+            "local_path",
         ] {
             fields.remove(name);
         }
@@ -146,6 +147,7 @@ fn part_row(id: &str, outgoing: bool, text: &str, about: &About, at_ms: i64) -> 
         played_ack_sent: !outgoing,
         about: Some(about.clone()),
         proof: None,
+        receipt: None,
         no_proof: false,
         msg_kind: PART.into(),
         duration_ms: None,
@@ -258,6 +260,7 @@ fn from_wire(raw: &Value, me: &str, peer: &str, asked_at: i64) -> Option<StoredC
     row.read_ack_sent = true;
     row.played_ack_sent = true;
     row.received_at_ms = None;
+    row.receipt = None;
     row.audio_path = None;
     row.local_path = None;
     Some(row)
@@ -425,6 +428,11 @@ pub(crate) mod tests {
         assert_eq!(changed("created_at_ms", json!(77)).unwrap().created_at_ms, Some(10));
         assert_eq!(changed("msg_kind", json!("deleted")).unwrap().msg_kind, "text");
         assert!(!changed("no_proof", json!(true)).unwrap().no_proof);
+        let receipt = json!({ "state": "read", "at_ms": 11, "sig": "00" });
+        assert!(changed("receipt", receipt.clone()).unwrap().receipt.is_none());
+        let mut read = row(&b, &a, &b, "m7", "hi", None, 12);
+        read.receipt = crate::receipt::Receipt::from_json(&receipt);
+        assert!(read.receipt.is_some() && to_wire(&read).get("receipt").is_none());
 
         let mut bare = a_said.clone();
         bare.as_object_mut().unwrap().remove("proof");

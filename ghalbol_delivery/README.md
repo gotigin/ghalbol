@@ -55,6 +55,7 @@ ghalbol-delivery import-mailbox --in mailbox-export.tar.zst --replace
 | `GHALBOL_DELIVERY_MAX_CONNECTIONS` | `4096` |
 | `GHALBOL_DELIVERY_MAX_FRAMES_PER_SEC` | `200` |
 | `GHALBOL_DELIVERY_AUTH_TIMEOUT_SECS` | `30` |
+| `GHALBOL_DELIVERY_MAX_HELD_BYTES` | `134217728` (128 MiB) for messages on their way, all devices together |
 
 SIGTERM and Ctrl-C stop new work, close mailbox sockets, stop the TTL sweeper, checkpoint SQLite, and then exit.
 

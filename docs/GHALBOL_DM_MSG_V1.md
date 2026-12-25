@@ -150,6 +150,26 @@ with its length in front (8 bytes, big-endian):
 
 Code: `ghalbol_core/src/message_proof.rs`.
 
+### Signed receipts
+
+Delivered, read and played receipts that go through the mailbox are signed by the recipient, so the sender's app
+does not depend on what the server says. `sig` is an identity signature over these fields, written as above:
+
+1. `ghalbol:receipt:v1`
+2. recipient identity wire (who signs), sender identity wire, message id
+3. `delivered`, `read` or `played`; `at_ms` (decimal), when it happened by the recipient's clock
+
+- The sender's app checks the signature. A receipt that does not fit is ignored as a whole.
+- The furthest one is kept in the sender's transcript row (`receipt`), and the signed time of delivery becomes
+  `received_at_ms`.
+- Earlier apps sign nothing and earlier servers drop the signature, so a state without one is accepted. Once a
+  recipient's signed receipt has arrived for a message, a state without one is ignored for that message and all
+  later ones to them.
+- It says nothing about the text. Which text the id stands for is what the sender signed.
+- On the local network a receipt is a signed envelope of its own (`ack_*`), checked on arrival and not kept.
+
+Code: `ghalbol_core/src/receipt.rs`, `dm_transcript_store::patch_outgoing_from_mailbox`.
+
 ### Old messages again
 
 After a reinstall the other person still has the chat. **Get old messages back** in the chat's menu asks them for it.
@@ -289,7 +309,7 @@ Before changing ack policy, verify:
 6. **Sender outbox:** resend **text** only until `ack_received` or `ack_read`.
 7. **Never** skip `ack_received` because native still has a stale foreground peer after the UI exited.
 8. **Read retry throttle:** after a successful wire `ack_read`, set `last_send_ms`; do not resend the same id until `OUTBOX_RESEND_INTERVAL_MS` unless never sent.
-9. **Room-enter / leave backlog:** **`dispatch_read_ack_pass`** — seed only when `received_at_ms` set, `read_ack_sent: false`, and `received_at_ms ≤ cutoff_ms` (`chat_room_exit_at_ms` or live session); one drain pass; no multi-hundred-round bursts.
+9. **Room-enter / leave backlog:** **`dispatch_read_ack_pass`** — seed only when `received_at_ms` set, `read_ack_sent: false`, and `received_at_ms ≤ cutoff_ms` (`chat_room_exit_at_ms`, or now while the chat is open); one drain pass; no multi-hundred-round bursts.
 10. **Read-ack eligibility:** never queue `ack_read` without **`received_at_ms`** (not received locally). **`ack_received`** on the wire includes **`received_at_ms`** (recipient authority; stable on duplicate text).
 11. **Poll emit gate:** `GossipChatEvent::DmMessage` for acks only when outbox/transcript state actually advances (see DESIGN.md § Room open — near-single-shot read acks).
 12. **`apply_inbound_ack`:** return `stores_updated = false` when `patch_outgoing_delivery` / `patch_inbound_read_ack_sent` returns unchanged.

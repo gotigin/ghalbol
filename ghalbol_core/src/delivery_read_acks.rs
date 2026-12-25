@@ -13,7 +13,6 @@ use crate::contacts_v1::is_valid_public_key_hex;
 use crate::delivery_client::DeliverySession;
 use crate::dm_event_handler::active_app_namespace;
 use crate::dm_transcript_store::{StoredChatLine, load_merged, patch_inbound_read_ack_sent_global};
-use crate::p2p::chat_room_session_at_ms;
 use crate::p2p::may_send_read_ack_for_contact_pk;
 use crate::p2p::native_log;
 
@@ -49,10 +48,7 @@ fn normalize_pk(pk: &str) -> String {
 
 fn read_ack_cutoff_ms(sender_pk: &str) -> i64 {
     if may_send_read_ack_for_contact_pk(sender_pk) {
-        let live = chat_room_session_at_ms();
-        if live > 0 {
-            return live;
-        }
+        // Not the session clock: right after a chat opens it still shows the end of the visit before.
         return now_ms();
     }
     let Some(ns) = active_app_namespace() else {
@@ -170,6 +166,7 @@ fn patch_read_ack_sent(message_id: &str) -> bool {
 
 /// `Err`: the server refused it or the session is gone. It stays queued and waits longer each time.
 async fn send_inbox_read(
+    ident: &crate::DecryptedIdentity,
     session: &mut DeliverySession,
     message_id: &str,
     sender_pk: &str,
@@ -178,7 +175,7 @@ async fn send_inbox_read(
         return Ok(());
     }
     let _guard = ReadAckInFlightGuard::new(message_id);
-    if let Err(e) = session.inbox_read(message_id, sender_pk).await {
+    if let Err(e) = session.inbox_read(ident, message_id, sender_pk).await {
         native_log::warn(
             "delivery_read",
             format!("inbox.read failed mid={message_id} sender={sender_pk}: {e}"),
@@ -230,6 +227,7 @@ pub fn dispatch_delivery_leave_drain(left_pk: &str) {
 
 /// After inbound delivery ack — send read receipt on the worker session when read gate is open.
 pub async fn try_read_ack_after_inbound_async(
+    ident: &crate::DecryptedIdentity,
     session: &mut DeliverySession,
     message_id: &str,
     sender_wire: &str,
@@ -253,7 +251,7 @@ pub async fn try_read_ack_after_inbound_async(
     // Queue first so ~1s upkeep retries if this attempt fails or the process dies mid-flight.
     enqueue_pending(message_id, &sender);
     // A failed try stays queued and is logged there.
-    let _ = send_inbox_read(session, message_id, &sender).await;
+    let _ = send_inbox_read(ident, session, message_id, &sender).await;
 }
 
 /// Contacts left without `dispatch_delivery_leave_drain` (e.g. foreground synced before
@@ -305,12 +303,12 @@ fn seed_frozen_leave_backlogs() {
 }
 
 /// ~1s upkeep hook from the delivery worker receive loop.
-pub async fn delivery_read_ack_upkeep(session: &mut DeliverySession) {
+pub async fn delivery_read_ack_upkeep(ident: &crate::DecryptedIdentity, session: &mut DeliverySession) {
     if !crate::delivery_runtime::delivery_mode_enabled() {
         return;
     }
     seed_frozen_leave_backlogs();
-    drain_pending_read_acks(session).await;
+    drain_pending_read_acks(ident, session).await;
 }
 
 fn seed_read_acks_for_sender(sender_pk: &str) {
@@ -385,7 +383,7 @@ fn read_ack_drain_action(item: &PendingDeliveryReadAck, now: i64) -> ReadAckDrai
     ReadAckDrainAction::Drop
 }
 
-async fn drain_pending_read_acks(session: &mut DeliverySession) {
+async fn drain_pending_read_acks(ident: &crate::DecryptedIdentity, session: &mut DeliverySession) {
     let pending: Vec<PendingDeliveryReadAck> = pending_mx()
         .lock()
         .ok()
@@ -396,7 +394,7 @@ async fn drain_pending_read_acks(session: &mut DeliverySession) {
         match read_ack_drain_action(&item, now) {
             ReadAckDrainAction::SkipRateLimit | ReadAckDrainAction::SkipWait | ReadAckDrainAction::Drop => {}
             ReadAckDrainAction::Send => {
-                if send_inbox_read(session, &item.message_id, &item.sender_wire)
+                if send_inbox_read(ident, session, &item.message_id, &item.sender_wire)
                     .await
                     .is_err()
                 {
@@ -568,6 +566,7 @@ mod tests {
                     played_ack_sent: false,
                     no_proof: false,
                     proof: None,
+                    receipt: None,
                     about: None,
                     msg_kind: "text".into(),
                     duration_ms: None,
@@ -708,6 +707,7 @@ mod tests {
                 played_ack_sent: false,
                 no_proof: false,
                 proof: None,
+                receipt: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -780,6 +780,7 @@ mod tests {
                     played_ack_sent: false,
                     no_proof: false,
                     proof: None,
+                    receipt: None,
                     about: None,
                     msg_kind: "text".into(),
                     duration_ms: None,
@@ -820,10 +821,18 @@ mod tests {
                 .unwrap();
             // The server has no "delivered" for the second one, so it refuses its "read".
             for mid in [mids[0], mids[2]] {
-                session.inbox_ack(mid, &sender).await.unwrap();
+                session.inbox_ack(&me, mid, &sender).await.unwrap();
             }
-            drain_pending_read_acks(&mut session).await;
-            drain_pending_read_acks(&mut session).await;
+            drain_pending_read_acks(&me, &mut session).await;
+            drain_pending_read_acks(&me, &mut session).await;
+            let list = from.mailbox_list(true).await.unwrap();
+            for row in list["rows"].as_array().unwrap() {
+                let reached = if row["message_id"] == mids[1] { "queued" } else { "read" };
+                assert_eq!(row["state"], reached);
+                if reached == "read" {
+                    assert_eq!(row["receipt"]["state"], "read", "signed on the worker's session too");
+                }
+            }
         });
         let sent = mids.map(|mid| patch_already_sent(ns, &sender, mid));
         assert_eq!(sent, [true, false, true]);
@@ -971,6 +980,7 @@ mod tests {
                 played_ack_sent: false,
                 no_proof: false,
                 proof: None,
+                receipt: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -987,6 +997,10 @@ mod tests {
         crate::p2p::set_app_ack_read_enabled(true);
         assert!(may_send_read_ack_for_contact_pk(&sender));
         assert!(patch_already_sent(ns, &sender, mid));
+        // What came between two visits to the chat is read as soon as it opens again.
+        crate::connect::set_chat_room_session_at_ms(5_000);
+        assert!(read_ack_cutoff_ms(&sender) > 5_000);
+        crate::connect::clear_chat_room_session();
         crate::p2p::sync_foreground_peer_now(None);
         crate::p2p::set_app_ack_read_enabled(false);
         crate::dm_event_handler::clear_p2p_handler_context();
@@ -1065,6 +1079,7 @@ mod tests {
                 played_ack_sent: false,
                 no_proof: false,
                 proof: None,
+                receipt: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,
@@ -1160,6 +1175,7 @@ mod tests {
                 played_ack_sent: false,
                 no_proof: false,
                 proof: None,
+                receipt: None,
                 about: None,
                 msg_kind: "text".into(),
                 duration_ms: None,

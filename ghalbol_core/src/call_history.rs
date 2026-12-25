@@ -99,6 +99,7 @@ pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
         played_ack_sent: false,
         no_proof: false,
         proof: None,
+        receipt: None,
         about: None,
         msg_kind: "call_event".into(),
         duration_ms: Some(u32::try_from(talked).unwrap_or(u32::MAX)),

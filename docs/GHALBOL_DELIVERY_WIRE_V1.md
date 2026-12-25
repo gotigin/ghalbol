@@ -145,9 +145,14 @@ Recipient acknowledges delivery (deletes ciphertext, retains metadata for 30 day
 {
   "type": "inbox.ack",
   "message_id": "…",
-  "sender_wire": "…"
+  "sender_wire": "…",
+  "receipt": { "at_ms": 1710000001000, "sig": "<hex>" }
 }
 ```
+
+`receipt` is the recipient's signature ([GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md) § Signed receipts). It is optional
+in `inbox.ack`, `inbox.read` and `inbox.played`. The server checks only its shape, keeps the furthest one with the
+row and passes it on; the sender's app checks the signature. A malformed one is `bad_request`.
 
 Scoped: `recipient_wire == session identity` and the row matches `(recipient_wire, message_id, sender_wire)` (two senders may reuse the same `message_id` for one recipient). Wrong `sender_wire` → `not_found` (no row leak).
 
@@ -168,6 +173,8 @@ Sender views **own** pending + recent metadata (no ciphertext).
 ```json
 { "type": "mailbox.outbox.list", "include_expired": true }
 ```
+
+A row has `receipt` (`state`, `at_ms`, `sig`) if the recipient signed one. Its `state` can be behind the row's `state`.
 
 ### `mailbox.ttl.extend`
 
@@ -222,13 +229,17 @@ Push to **sender** when recipient acks.
   "type": "message.ack_to_sender",
   "message_id": "…",
   "recipient_wire": "…",
-  "delivered_at_ms": 1710000001000
+  "delivered_at_ms": 1710000001000,
+  "receipt": { "state": "delivered", "at_ms": 1710000001000, "sig": "<hex>" }
 }
 ```
 
+`receipt` is in all three `message.*_to_sender` frames when the recipient signed one.
+
 Client patches outbound transcript `delivery=delivered`, mapping `delivered_at_ms` →
-transcript `received_at_ms` (first value wins). Replayed `inbox.ack` after the row is
-already `delivered`/`read` is idempotent: `inbox.ack.ok` with **no** second push.
+transcript `received_at_ms` (first value wins, but the signed time of a receipt replaces it). Replayed `inbox.ack` after the row is
+already `delivered`/`read` is idempotent: `inbox.ack.ok` with **no** second push,
+except once when the signature comes only with the replay.
 
 ### `message.read_to_sender` (read receipt)
 
@@ -290,7 +301,8 @@ Recipient read receipt (scoped like `inbox.ack`):
 {
   "type": "inbox.read",
   "message_id": "…",
-  "sender_wire": "…"
+  "sender_wire": "…",
+  "receipt": { "at_ms": 1710000002000, "sig": "<hex>" }
 }
 ```
 
@@ -420,7 +432,19 @@ Structured fields only: `identity_wire`, `message_id`, `bytes`, `state`, `reject
 | `GHALBOL_DELIVERY_MAX_CONNECTIONS` | `4096` |
 | `GHALBOL_DELIVERY_MAX_FRAMES_PER_SEC` | `200` |
 | `GHALBOL_DELIVERY_AUTH_TIMEOUT_SECS` | `30` |
+| `GHALBOL_DELIVERY_MAX_HELD_BYTES` | `134217728` (128 MiB) |
 
 WebSocket text frames larger than `GHALBOL_DELIVERY_MAX_WS_MESSAGE_BYTES` are rejected (and the socket is closed). Envelope ciphertext is capped at 4 MiB (8 MiB hex), matching the client. Unauthenticated sockets are closed after `GHALBOL_DELIVERY_AUTH_TIMEOUT_SECS`. Frames above `GHALBOL_DELIVERY_MAX_FRAMES_PER_SEC` get a `rate_limited` error and are dropped for that second; the socket stays open.
+
+`GHALBOL_DELIVERY_MAX_HELD_BYTES` limits what the server holds for all sockets together: frames a device has not taken yet, and messages a client has sent until they are answered. A waiting message above 128 KiB is read from the mailbox in pieces, so that a slow device takes little of it. Above the limit, sockets are closed, first those that have gone longest without progress. Their messages stay in the mailbox and come after the next connect.
+
+A socket is also closed if
+
+- a message larger than 16 KiB comes before sign-in,
+- something waits for it, or it has sent part of a message, and nothing moved for 3 minutes,
+- it sends far more frames without contents than any client needs (1,000 at once, then 100 a second),
+- its waiting messages can't be read (`1011`).
+
+The server may send a long message in several WebSocket frames, and it reads while it writes, so a client may send a message before it takes the ones that wait for it.
 
 Client: `GHALBOL_DELIVERY_URL` (`ws://` or `wss://` base, path `/v1/ws`).
