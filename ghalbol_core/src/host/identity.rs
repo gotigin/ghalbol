@@ -178,7 +178,7 @@ fn forget_unlock_attempts(app_namespace: &str) {
     }
 }
 
-fn allow_unlock_attempt(app_namespace: &str) -> Result<(), String> {
+pub(super) fn allow_unlock_attempt(app_namespace: &str) -> Result<(), String> {
     let key = app_namespace.trim().to_string();
     if key.is_empty() {
         return Err("App namespace is required.".into());
@@ -231,7 +231,7 @@ fn reject_oversized_password(password: &str) -> Result<(), String> {
     Ok(())
 }
 
-fn require_app_password(password: &str) -> Result<(), String> {
+pub(super) fn require_app_password(password: &str) -> Result<(), String> {
     if password.trim().is_empty() {
         return Err("App password is required.".into());
     }
@@ -245,7 +245,7 @@ const MIN_NEW_PASSWORD_CHARS: usize = 8;
 
 /// Rule for a password being chosen now. Unlocking and restoring a backup never apply it, so a
 /// shorter password from before keeps working.
-fn require_good_new_password(password: &str) -> Result<(), String> {
+pub(super) fn require_good_new_password(password: &str) -> Result<(), String> {
     require_app_password(password)?;
     let chars: Vec<char> = password.trim().to_lowercase().chars().collect();
     if chars.len() < MIN_NEW_PASSWORD_CHARS {
@@ -299,6 +299,7 @@ pub fn unlock(app_namespace: &str, password: &str) -> Result<UnlockedSession, St
             .unwrap_or("unlock failed");
         return Err(err.to_string());
     }
+    super::keep_google_copy_current(app_namespace);
     let public_key_hex = v
         .get("public_key_hex")
         .and_then(|x| x.as_str())
@@ -384,6 +385,7 @@ pub fn delete_identity(app_namespace: &str, password: &str) -> Result<(), String
     require_app_password(password)?;
     unlock(app_namespace, password)?;
     crate::delete_stored_identity_v1(&cfg(app_namespace)).map_err(|e| e.to_string())?;
+    super::drop_google_copy(app_namespace);
     // Else the next start would bring the deleted identity back.
     crate::flutter_upgrade::delete_old_identity(&cfg(app_namespace)).map_err(|e| e.to_string())?;
     crate::android_biometric::on_identity_removed(app_namespace);
@@ -494,6 +496,7 @@ pub fn change_password(
     .map_err(|e| e.to_string())?;
     crate::android_biometric::on_password_changed(app_namespace);
     install_unlocked(app_namespace, ident)?;
+    super::account_copy::relock_google_copy(app_namespace);
     Ok(())
 }
 
@@ -622,7 +625,7 @@ pub fn unlock_with_private_key(
     install_unlocked(app_namespace, ident)
 }
 
-fn install_unlocked(
+pub(super) fn install_unlocked(
     app_namespace: &str,
     ident: crate::DecryptedIdentity,
 ) -> Result<UnlockedSession, String> {
@@ -633,6 +636,7 @@ fn install_unlocked(
     crate::set_p2p_handler_context(app_namespace);
     crate::local_upgrade::after_unlock(app_namespace);
     crate::delivery_runtime::delivery_start();
+    super::keep_google_copy_current(app_namespace);
     Ok(UnlockedSession {
         app_namespace: app_namespace.to_string(),
         public_key_hex,

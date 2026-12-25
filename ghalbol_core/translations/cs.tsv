@@ -10,7 +10,6 @@ blocked_short	Blokovaní
 delivery_short	Doručování
 app_log	Protokol aplikace
 private_key	Soukromý klíč
-backup_short	Záloha
 password_short	Heslo
 about_short	O aplikaci
 language	Jazyk
@@ -53,30 +52,22 @@ delivery	Schránka doručování
 log	Protokol aplikace
 key	Soukromý klíč
 key_body	Níže zadejte heslo aplikace a pak zobrazte klíč. Dělejte to jen v soukromí.
-backup	Exportovat zálohu
-backup_body	Uloží zašifrované úložiště klíčů. K jeho odemčení na jiném zařízení budete stále potřebovat heslo aplikace.
 password	Změnit heslo
 password_body	Zadejte současné heslo aplikace a pak dvakrát nové heslo. Starší zálohy dál používají staré heslo, proto potom exportujte novou zálohu.
 about	O aplikaci Ghal Bol
 about_body	Komunikátor s koncovým šifrováním. Každé zařízení si uchovává vlastní historii konverzací.
 no_status	Stav není nastaven
-save_backup	Uložte si zálohu
-save_backup_body	Než začnete chatovat, uložte zašifrovanou zálohu.
 back	Zpět
 join_go	Připojit se
 add_go	Přidat kontakt
 add_short	Přidat
 refresh	Obnovit
 show_key	Zobrazit klíč
-save	Uložit zálohu
 change	Změnit heslo
 save_status	Uložit stav
 speaker	Reproduktor
 speaker_off	Reproduktor vyp.
 call_direct	Přímo
-must_save	Než budete pokračovat, uložte zálohu.
-enter_password	Nejdřív zadejte heslo aplikace k této záloze.
-choose_file	Vyberte soubor se zálohou úložiště klíčů.
 press_back_again_exit	Dalším stisknutím Zpět aplikaci ukončíte
 added	Kontakt přidán
 saved_prefix	Uloženo
@@ -86,7 +77,8 @@ create_identity	Vytvořit identitu
 import_identity	Importovat identitu
 hint_unlock	Zadejte heslo a odemkněte toto zařízení.
 hint_unlock_long	Zadejte heslo a odemkněte toto zařízení. Heslo aplikace šifruje vaši identitu na tomto zařízení a nikdy se neodesílá na server.
-hint_create	Zvolte heslo a algoritmus. Heslo aplikace šifruje vaši identitu na tomto zařízení a nikdy se neodesílá na server.
+hint_create	Zvolte heslo. Heslo aplikace šifruje vaši identitu na tomto zařízení a nikdy se neodesílá na server.
+advanced	Pokročilé
 hint_import_key	Vložte soukromý klíč a vyberte jeho algoritmus (secp256k1, ed25519 nebo ecdsa-p256).
 import_existing_key	Importovat existující klíč
 create_new_identity	Vytvořit novou identitu
@@ -98,15 +90,10 @@ unlock_with_biometrics	Odemknout biometrikou
 forgot_password	Zapomněli jste heslo?
 delete_identity	Smazat identitu z tohoto zařízení
 delete_identity_warning	Tím smažete svou identitu z tohoto zařízení. Bez soukromého klíče a jeho algoritmu už vaše zprávy a kontakty nikdy nepůjde otevřít. Nejprve si uložte klíč a algoritmus.
-import_keystore_backup	Importovat zálohu úložiště klíčů
-import_backup_body	Vložte celý JSON úložiště klíčů (soubor uložený jako ghalbol-keystore.json). Použijte stejné heslo aplikace, které zadáváte na obrazovce odemknutí.
-import	Importovat
-choose_keystore_backup	Vyberte zálohu úložiště klíčů
 still_unlocking	Stále se odemyká…
 unlocking	Odemykání…
 waiting_for_biometrics	Čeká se na biometriku…
 locked_hint	Zadejte heslo a zobrazte chaty. Síť zůstává připojená.
-save_backup_first_body	Tato identita existuje jen na tomto zařízení, dokud neexportujete zašifrovanou zálohu. Uložte ji a soubor uchovávejte spolu s heslem aplikace.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Hledat kontakty…
@@ -159,9 +146,7 @@ display_name_title	Zobrazované jméno v pozvánkách
 display_name_help	Volitelné jméno, které hosté uvidí po naskenování vašeho QR kódu. Ukládá se na tomto zařízení.
 your_name_optional	Vaše jméno (volitelné)
 save_display_name	Uložit zobrazované jméno
-backup_title	Záloha a soukromý klíč
 nav_show_key	Zobrazit soukromý klíč
-nav_export_backup	Exportovat zálohu
 nav_change_password	Změnit heslo
 enable_biometric_unlock	Zapnout biometrické odemykání
 disable_biometric_unlock	Vypnout biometrické odemykání
@@ -174,7 +159,7 @@ language_body	Vyberte jazyk této aplikace. Názvy v původních jazycích potř
 current_password	Současné heslo
 new_password	Nové heslo
 confirm_new_password	Potvrďte nové heslo
-paste_keystore_backup	Vložte zálohu úložiště klíčů (JSON)
+public_key	Veřejný klíč
 display_name	Zobrazované jméno
 custom_status	Vlastní stav
 status_available	Dostupný
@@ -234,14 +219,7 @@ msg_key_other_identity	Tento soukromý klíč patří k jiné identitě.
 msg_biometric_not_available	Biometrické odemykání není k dispozici.
 msg_biometric_enabled	Biometrické odemykání je zapnuté. Můžete odemykat na obrazovce identity.
 msg_identity_deleted	Identita byla z tohoto zařízení smazána
-msg_backup_imported	Záloha importována
-msg_backup_saved_path	Uloženo: {path}. Uchovejte tento soubor a heslo aplikace. Starší zálohy dál používají heslo, se kterým byly exportovány.
-msg_backup_saved_downloads	Uloženo do Stažených jako ghalbol-keystore.json (kopie zůstává i v souborech aplikace). Uchovejte tento soubor a heslo aplikace. Starší zálohy dál používají heslo, se kterým byly exportovány.
-msg_backup_file_too_large	Soubor zálohy je větší než {mb} MB
-msg_backup_paste_too_large	Vložená záloha je větší než {mb} MB
-msg_paste_keystore_backup	Vložte zálohu úložiště klíčů (JSON).
-msg_not_a_backup_json	Toto nevypadá jako záloha úložiště klíčů Ghal Bol (JSON).
-msg_not_a_backup_file	Tento soubor není záloha úložiště klíčů (JSON).
+msg_not_a_copy	Tento soubor není účet Ghal Bol.
 msg_reveal_key_warning	Kdokoli s tímto klíčem může tuto identitu ovládat.
 msg_password_changed	Heslo změněno. Exportujte novou zálohu. Starší zálohy dál používají staré heslo.
 msg_enter_current_and_new	Zadejte současné heslo a nové heslo.
@@ -385,6 +363,7 @@ copy	Kopírovat
 edit	Upravit
 edited	Upraveno
 not_signed	Bez podpisu
+not_signed_why	Tato zpráva nemá podpis, takže později nikdo nedokáže, kdo ji napsal. Obvykle to znamená, že byla odeslána ze starší verze Ghal Bol.
 pin	Připnout
 unpin	Odepnout
 delete_for_me	Smazat u mě
@@ -404,6 +383,47 @@ report	Nahlásit
 report_body	Napište na {email}, co se stalo. Tuto osobu můžete také zablokovat.
 problem_nav	Ghal Bol měl problém — odeslat hlášení
 problem_body	Hlášení říká, kde aplikace selhala. Neobsahuje zprávy, jména ani klíče.
+
+# ——— Copies of the account ———
+copy_settings	Získání účtu zpět
+copy_title	Když ztratíte toto zařízení nebo odeberete aplikaci
+copy_intro	Váš účet a kontakty existují jen tady. Nikdo jiný je nemá, ani my ne. Uchovejte si kopii, abyste je mohli získat zpět.
+copy_google	Kopie ve vaší záloze Google
+copy_google_body	Vrátí se sama, když Ghal Bol znovu nainstalujete.
+copy_need	Co potřebujete
+copy_google_need	Své heslo ke Ghal Bol, účet Google a zámek obrazovky na tomto telefonu.
+copy_who	Kdo by se k ní mohl dostat
+copy_google_who	Google kopii uchovává, ale nemůže ji otevřít. Google vidí, že používáte Ghal Bol.
+copy_know	Dobré vědět
+copy_google_know	Telefon dělá kopii sám, nejvýše každých pár hodin.
+copy_file	Soubor, který si uchováte
+copy_file_body	Uložíte ho, kam chcete, třeba do počítače nebo na USB flash disk.
+copy_file_need	Soubor a své heslo ke Ghal Bol. Funguje i na jiném telefonu nebo počítači.
+copy_file_who	Jen někdo, kdo má soubor i vaše heslo.
+copy_file_know	Lidé, které přidáte později, v něm nejsou. Občas uložte nový soubor.
+copy_messages	Zahrnout vaše zprávy
+copy_messages_body	Když se nevejde vše, zůstanou nejnovější. Fotky a hlasové zprávy v kopii nejsou. Zpráva smazaná pro všechny v ní zůstane do další kopie.
+copy_advice	Nejste si jisti? Zvolte obojí. Když o jedno přijdete, máte ještě druhé.
+copy_password	Zapamatujte si heslo. Potřebujete ho k otevření kopie.
+copy_later	Kdykoli to můžete změnit v Nastavení.
+copy_keep	Uchovat mou kopii
+copy_none	Pokračovat bez kopie
+copy_none_title	Pokračovat bez kopie?
+copy_none_body	Když se toto zařízení ztratí nebo rozbije nebo se aplikace odebere, váš účet a kontakty zmizí. Začnete s novým účtem a kontakty si vás musí přidat znovu. Nikdo vám je nevrátí, ani my ne.
+copy_go_back	Zpět k výběru kopie
+copy_saved	Naposledy uloženo: {when}
+copy_never	Zatím nic uloženo
+copy_no_lock	Nastavte na tomto telefonu zámek obrazovky. Bez něj se do Googlu žádná kopie neposílá.
+copy_new_contacts	Kontakty přidané od té doby: {n}. V tom souboru nejsou.
+copy_save_file	Uložit nový soubor
+copy_settings_note	Každá kopie se otevře jen heslem, které jste měli, když vznikla.
+copy_explain	Přečíst, co která dělá
+copy_welcome	Vítejte zpět
+copy_found	Našli jsme váš účet ve vaší záloze Google. Zadejte heslo ke Ghal Bol a otevřete ho.
+copy_file_found	Toto je soubor vašeho účtu. Zadejte heslo, které jste měli, když jste ho uložili.
+copy_open	Otevřít můj účet
+copy_use_file	Použít soubor mého účtu
+copy_new_account	Začít s novým účtem
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol je zapnutý — můžete přijímat zprávy a hovory

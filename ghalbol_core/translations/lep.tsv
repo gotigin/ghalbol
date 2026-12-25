@@ -10,7 +10,6 @@ blocked_short	Chót-á
 delivery_short	Lyo lóm
 app_log	App sá log
 private_key	Go sá chabi
-backup_short	Backup
 password_short	Password
 about_short	Tham
 language	Ring
@@ -53,30 +52,22 @@ delivery	Lyo lóm sá zóm-sá
 log	App sá log
 key	Go sá chabi
 key_body	Kyóm-ló app password brí, ká chabi tón. Áre kathóm mí mányó-sá ló zuk.
-backup	Backup thón
-backup_body	Encrypt zuk-á keystore zóm. Device nyím-ló unlock zuk-ná ho sá app password nyen.
 password	Password phyó
 password_body	Ho sá áre-sá app password brí, ká password thóm nyet-pá brí. Backup nyim-rem password nyim-ká unlock, áre lyáng backup thóm thón.
 about	Ghal Bol sá tham
 about_body	Lyo-mí nun nyen-mí tet encrypt zuk-á messenger. Device kát-kát-ká a-tsóm chat zóm.
 no_status	Status mányó
-save_backup	Ho sá backup zóm
-save_backup_body	Chat zuk kathóm encrypt zuk-á backup zóm.
 back	Nyim
 join_go	Nyot
 add_go	Contact nyot
 add_short	Nyot
 refresh	Thóm zuk
 show_key	Chabi tón
-save	Backup zóm
 change	Password phyó
 save_status	Status zóm
 speaker	Aw pe
 speaker_off	Aw pe chót
 call_direct	Direct
-must_save	Kathóm backup zóm.
-enter_password	Kathóm áre backup sá app password brí.
-choose_file	Keystore backup file select zuk.
 press_back_again_exit	Thón-ná Nyim kasu tap zuk
 added	Contact nyot-á
 saved_prefix	Zóm-á
@@ -86,7 +77,8 @@ create_identity	Identity zuk
 import_identity	Identity nyot-di
 hint_unlock	Áre device unlock zuk-ná ho sá password brí.
 hint_unlock_long	Áre device unlock zuk-ná ho sá password brí. App password áre device-ló ho sá identity encrypt zuk, server-ló mályo.
-hint_create	Password ká algorithm select zuk. App password áre device-ló ho sá identity encrypt zuk, server-ló mályo.
+hint_create	Password select zuk. App password áre device-ló ho sá identity encrypt zuk, server-ló mályo.
+advanced	Tó-lá select
 hint_import_key	Go sá chabi paste zuk, ká a-sá algorithm select zuk (secp256k1, ed25519 wá ecdsa-p256).
 import_existing_key	Nyí-á chabi nyot-di
 create_new_identity	Identity thóm zuk
@@ -98,15 +90,10 @@ unlock_with_biometrics	Biometric ká unlock zuk
 forgot_password	Password mak-á?
 delete_identity	Áre device nun identity phyung
 delete_identity_warning	Áre ho sá identity áre device nun phyung. Ho sá go sá chabi sá algorithm mányin-ná, ho sá message sá contact-rem lóng-lá khulmá-khin. Chabi sá algorithm ótbú dop.
-import_keystore_backup	Keystore backup nyot-di
-import_backup_body	Keystore JSON gum paste zuk (ghalbol-keystore.json ming-ká zóm-á file). Unlock screen-ló brí-sá app password ót nyen.
-import	Nyot-di
-choose_keystore_backup	Ho sá keystore backup select zuk
 still_unlocking	Unlock zuk ka-nyí…
 unlocking	Unlock zuk ka-nyí…
 waiting_for_biometrics	Biometric nyí-ka…
 locked_hint	Chat tón-ná ho sá password brí. Network nyot-á nyí.
-save_backup_first_body	Encrypt zuk-á backup thón kathóm áre identity áre device-ló ót nyí. Zóm, ká file ká ho sá app password kát-ló zóm.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Contact lam…
@@ -159,9 +146,7 @@ display_name_title	Invitation-ló tón-sá ming
 display_name_help	Guest-rem ho sá QR scan zuk-re tón-sá ming, ho gum-re. Áre device-ló zóm.
 your_name_optional	Ho sá ming (gum-re)
 save_display_name	Tón-sá ming zóm
-backup_title	Backup ká go sá chabi
 nav_show_key	Go sá chabi tón
-nav_export_backup	Backup thón
 nav_change_password	Password phyó
 enable_biometric_unlock	Biometric unlock nyí zuk
 disable_biometric_unlock	Biometric unlock chót
@@ -174,7 +159,7 @@ language_body	Áre app sá ring select zuk. A-tsóm ring sá ming-rem tón-ná a
 current_password	Áre-sá password
 new_password	Password thóm
 confirm_new_password	Password thóm kasu brí
-paste_keystore_backup	Keystore JSON backup paste zuk
+public_key	Public chabi
 display_name	Tón-sá ming
 custom_status	Ho sá status
 status_available	Nyí
@@ -234,14 +219,7 @@ msg_key_other_identity	Áre go sá chabi identity kát-sá gum.
 msg_biometric_not_available	Biometric unlock mányó.
 msg_biometric_enabled	Biometric unlock nyí zuk-á. Identity screen nun unlock zuk thup.
 msg_identity_deleted	Áre device nun identity phyung-á
-msg_backup_imported	Backup nyot-di-á
-msg_backup_saved_path	{path}-ló zóm-á. Áre file ká ho sá app password zóm. Backup nyim-rem a-sá thón-sá password ká ót unlock.
-msg_backup_saved_downloads	Downloads-ló ghalbol-keystore.json ming-ká zóm-á (app sá file-rem-ló ká zóm-á). Áre file ká ho sá app password zóm. Backup nyim-rem a-sá thón-sá password ká ót unlock.
-msg_backup_file_too_large	Backup file {mb} MB nun tung-ka
-msg_backup_paste_too_large	Paste zuk-á backup {mb} MB nun tung-ka
-msg_paste_keystore_backup	Keystore JSON backup paste zuk.
-msg_not_a_backup_json	Áre Ghal Bol keystore backup JSON mányó.
-msg_not_a_backup_file	Óre file keystore backup JSON mányó.
+msg_not_a_copy	Óre file Ghal Bol account ma-gó.
 msg_reveal_key_warning	Áre chabi nyí-sá mí áre identity zuk thup.
 msg_password_changed	Password phyó-á. Backup thóm thón. Backup nyim-rem password nyim ká ót unlock.
 msg_enter_current_and_new	Áre-sá password ká password thóm brí.
@@ -385,6 +363,7 @@ copy	Copy zuk
 edit	Edit zuk
 edited	Edit zuk-á
 not_signed	Soi ma-nyin
+not_signed_why	Áre message soi ma-nyin, lóng-ná sáre brí-bo tó-lá prove zuk ma-khin. Ghal Bol nyim-ká version nun thóm-bo gum.
 pin	Pin zuk
 unpin	Pin phyung
 delete_for_me	Kasu re phyung
@@ -404,6 +383,47 @@ report	Report zuk
 report_body	Shú ngún-bo {email} ká brí. Ho áre maró chót lá zuk khu.
 problem_nav	Ghal Bol ká problem ngún — report lyo
 problem_body	Report-re app sá-re mányó-bo dun. Áre ká message, bríyáng ká chabi mányó.
+
+# ——— Copies of the account ———
+copy_settings	Ho-sá account lóng-lá thóp
+copy_title	Áre device mát wá app phyung-gang
+copy_intro	Ho-sá account sá contact-rem áre-ká tet nyí. Tó-lá ma-nyin, ká-yú-ká yáng ma-nyin. Lóng-lá thóp-shang copy kát dop.
+copy_google	Ho-sá Google backup-ká copy
+copy_google_body	Ghal Bol lóng-lá install zuk-gang ádo-nun lát.
+copy_need	Ho-ká shú gát
+copy_google_need	Ho-sá Ghal Bol password, Google account kát, sá áre phone-ká screen lock.
+copy_who	Tó thóp-khin
+copy_google_who	Google copy dop, gang-lá khul ma-khin. Ho Ghal Bol zuk-bo Google-nun shí-khin.
+copy_know	Yá-gát
+copy_google_know	Phone ádo-nun copy zuk, gyáp-ná ghanta kátsám-ká kát.
+copy_file	Ho dop-bo file
+copy_file_body	Ho gát-bá dop, computer wá USB-ká.
+copy_file_need	File sá ho-sá Ghal Bol password. Tó-lá phone wá computer-ká yáng zuk.
+copy_file_who	File sá ho-sá password nyet nyí-bo tet.
+copy_file_know	Lóng thóm-bo maró-rem áre-ká ma-nyin. Gó-gó áre lyáng file dop.
+copy_messages	Ho-sá message-rem thóm
+copy_messages_body	Gun ma-tyáp-gang, áre-tet message dop. Photo sá áming message-rem copy-ká ma-nyin. Gun re phyung-bo message lóng-ká copy tet nyí.
+copy_advice	Ma-yá-ne? Nyet-lá lyo. Kát mát-gang, kát nyí-tet.
+copy_password	Ho-sá password sak-ká dop. Copy khul-shang gát.
+copy_later	Ho áre sarong-lá Setting-rem-ká thóm-khin.
+copy_keep	Kasu copy dop
+copy_none	Copy ma-nyin-ná nóng
+copy_none_title	Copy ma-nyin-ná nóng?
+copy_none_body	Áre device mát wá jót, wá app phyung-gang, ho-sá account sá contact-rem mát. Ho áre lyáng account-nun zuk, contact-rem-nun ho lóng-lá thóm gát. Tó-nun-lá lát-khin ma-nyin, ká-yú yáng ma-khin.
+copy_go_back	Lát-ná copy lyo
+copy_saved	Lóng-ká dop-bo: {when}
+copy_never	Shú-lá dop ma-nyin
+copy_no_lock	Áre phone-ká screen lock dyep. Óre ma-nyin-ná copy Google-ká ma-nóng.
+copy_new_contacts	Óre-nun thóm-bo contact-rem: {n}. Óre-rem óre file-ká ma-nyin.
+copy_save_file	Áre lyáng file dop
+copy_settings_note	Copy gun óre zuk-bá nyí-bo password-nun tet khul.
+copy_explain	Kát-kát-nun shú zuk-bo brí lyo
+copy_welcome	Lóng-lá lát-bo khámri
+copy_found	Ho-sá account ho-sá Google backup-ká thóp. Khul-shang ho-sá Ghal Bol password brí.
+copy_file_found	Áre ho-sá account file gó. Dop-bá nyí-bo password brí.
+copy_open	Kasu account khul
+copy_use_file	Kasu account file zuk
+copy_new_account	Áre lyáng account-nun zuk
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol on nyí — ho message ká call thop khu

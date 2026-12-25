@@ -10,7 +10,6 @@ blocked_short	Blockerade
 delivery_short	Leverans
 app_log	Applogg
 private_key	Privat nyckel
-backup_short	Säkerhetskopia
 password_short	Lösenord
 about_short	Om
 language	Språk
@@ -53,30 +52,22 @@ delivery	Leveranslagring
 log	Applogg
 key	Privat nyckel
 key_body	Ange ditt applösenord nedan och visa sedan nyckeln. Gör det bara där ingen ser.
-backup	Exportera säkerhetskopia
-backup_body	Sparar det krypterade nyckellagret. Du behöver fortfarande ditt applösenord för att låsa upp det på en annan enhet.
 password	Byt lösenord
 password_body	Skriv ditt nuvarande applösenord och sedan det nya lösenordet två gånger. Äldre säkerhetskopior använder fortfarande det gamla lösenordet, så exportera en ny säkerhetskopia efteråt.
 about	Om Ghal Bol
 about_body	Totalsträckskrypterad meddelandeapp. Varje enhet har sin egen chatthistorik.
 no_status	Ingen status angiven
-save_backup	Spara din säkerhetskopia
-save_backup_body	Spara den krypterade säkerhetskopian innan du chattar.
 back	Tillbaka
 join_go	Gå med
 add_go	Lägg till kontakt
 add_short	Lägg till
 refresh	Uppdatera
 show_key	Visa nyckel
-save	Spara säkerhetskopia
 change	Byt lösenord
 save_status	Spara status
 speaker	Högtalare
 speaker_off	Högtalare av
 call_direct	Direkt
-must_save	Spara säkerhetskopian innan du fortsätter.
-enter_password	Ange först applösenordet för den här säkerhetskopian.
-choose_file	Välj en säkerhetskopia av nyckellagret.
 press_back_again_exit	Tryck Tillbaka igen för att avsluta
 added	Kontakt tillagd
 saved_prefix	Sparad
@@ -86,7 +77,8 @@ create_identity	Skapa identitet
 import_identity	Importera identitet
 hint_unlock	Ange ditt lösenord för att låsa upp den här enheten.
 hint_unlock_long	Ange ditt lösenord för att låsa upp den här enheten. Applösenordet krypterar din identitet på den här enheten och skickas aldrig till någon server.
-hint_create	Välj ett lösenord och en algoritm. Applösenordet krypterar din identitet på den här enheten och skickas aldrig till någon server.
+hint_create	Välj ett lösenord. Applösenordet krypterar din identitet på den här enheten och skickas aldrig till någon server.
+advanced	Avancerat
 hint_import_key	Klistra in en privat nyckel och välj dess algoritm (secp256k1, ed25519 eller ecdsa-p256).
 import_existing_key	Importera en befintlig nyckel
 create_new_identity	Skapa en ny identitet
@@ -98,15 +90,10 @@ unlock_with_biometrics	Lås upp med biometri
 forgot_password	Glömt lösenordet?
 delete_identity	Radera identiteten på den här enheten
 delete_identity_warning	Detta raderar din identitet från den här enheten. Utan din privata nyckel och dess algoritm kan dina meddelanden och kontakter aldrig öppnas igen. Spara först nyckeln och algoritmen.
-import_keystore_backup	Importera säkerhetskopia av nyckellager
-import_backup_body	Klistra in hela nyckellagrets JSON (filen sparad som ghalbol-keystore.json). Använd samma applösenord som du anger på upplåsningsskärmen.
-import	Importera
-choose_keystore_backup	Välj din säkerhetskopia av nyckellagret
 still_unlocking	Låser fortfarande upp…
 unlocking	Låser upp…
 waiting_for_biometrics	Väntar på biometri…
 locked_hint	Ange ditt lösenord för att visa chattar. Nätverket förblir anslutet.
-save_backup_first_body	Den här identiteten finns bara på den här enheten tills du exporterar en krypterad säkerhetskopia. Spara den och förvara filen tillsammans med ditt applösenord.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Sök kontakter…
@@ -159,9 +146,7 @@ display_name_title	Visningsnamn i inbjudningar
 display_name_help	Valfritt namn som gäster ser när de skannar din QR-kod. Sparas på den här enheten.
 your_name_optional	Ditt namn (valfritt)
 save_display_name	Spara visningsnamn
-backup_title	Säkerhetskopia och privat nyckel
 nav_show_key	Visa privat nyckel
-nav_export_backup	Exportera säkerhetskopia
 nav_change_password	Byt lösenord
 enable_biometric_unlock	Aktivera biometrisk upplåsning
 disable_biometric_unlock	Inaktivera biometrisk upplåsning
@@ -174,7 +159,7 @@ language_body	Välj språk för appen. Namnen på originalspråk kräver de medf
 current_password	Nuvarande lösenord
 new_password	Nytt lösenord
 confirm_new_password	Bekräfta nytt lösenord
-paste_keystore_backup	Klistra in säkerhetskopia av nyckellager (JSON)
+public_key	Publik nyckel
 display_name	Visningsnamn
 custom_status	Egen status
 status_available	Tillgänglig
@@ -234,14 +219,7 @@ msg_key_other_identity	Den här privata nyckeln tillhör en annan identitet.
 msg_biometric_not_available	Biometrisk upplåsning är inte tillgänglig.
 msg_biometric_enabled	Biometrisk upplåsning är aktiverad. Du kan låsa upp från identitetsskärmen.
 msg_identity_deleted	Identiteten har raderats från den här enheten
-msg_backup_imported	Säkerhetskopian har importerats
-msg_backup_saved_path	Sparad {path}. Behåll filen och ditt applösenord. Äldre säkerhetskopior använder fortfarande lösenordet de exporterades med.
-msg_backup_saved_downloads	Sparad i Hämtade filer som ghalbol-keystore.json (finns även kvar bland appens filer). Behåll filen och ditt applösenord. Äldre säkerhetskopior använder fortfarande lösenordet de exporterades med.
-msg_backup_file_too_large	Säkerhetskopian är större än {mb} MB
-msg_backup_paste_too_large	Den inklistrade säkerhetskopian är större än {mb} MB
-msg_paste_keystore_backup	Klistra in säkerhetskopian av nyckellagret (JSON).
-msg_not_a_backup_json	Det ser inte ut som en säkerhetskopia (JSON) av ett Ghal Bol-nyckellager.
-msg_not_a_backup_file	Filen är inte en säkerhetskopia (JSON) av ett nyckellager.
+msg_not_a_copy	Filen är inte ett Ghal Bol-konto.
 msg_reveal_key_warning	Den som har den här nyckeln kan styra den här identiteten.
 msg_password_changed	Lösenordet har bytts. Exportera en ny säkerhetskopia. Äldre säkerhetskopior använder fortfarande det gamla lösenordet.
 msg_enter_current_and_new	Ange nuvarande lösenord och ett nytt lösenord.
@@ -385,6 +363,7 @@ copy	Kopiera
 edit	Redigera
 edited	Redigerat
 not_signed	Inte signerat
+not_signed_why	Det här meddelandet saknar signatur, så ingen kan senare bevisa vem som skrev det. Oftast betyder det att det skickades från en äldre version av Ghal Bol.
 pin	Fäst
 unpin	Lossa
 delete_for_me	Radera för mig
@@ -404,6 +383,47 @@ report	Anmäl
 report_body	Skriv till {email} vad som hände. Du kan också blockera personen.
 problem_nav	Ghal Bol hade ett problem — skicka en rapport
 problem_body	Rapporten säger var appen misslyckades. Den innehåller inga meddelanden, namn eller nycklar.
+
+# ——— Copies of the account ———
+copy_settings	Få tillbaka ditt konto
+copy_title	Om du tappar bort enheten eller tar bort appen
+copy_intro	Ditt konto och dina kontakter finns bara här. Ingen annan har dem, inte ens vi. Behåll en kopia så att du kan få tillbaka dem.
+copy_google	Kopia i din Google-säkerhetskopia
+copy_google_body	Kommer tillbaka av sig själv när du installerar Ghal Bol igen.
+copy_need	Det här behöver du
+copy_google_need	Ditt Ghal Bol-lösenord, ett Google-konto och skärmlås på telefonen.
+copy_who	Vem kan komma åt den
+copy_google_who	Google lagrar kopian men kan inte öppna den. Google kan se att du använder Ghal Bol.
+copy_know	Bra att veta
+copy_google_know	Telefonen gör kopian själv, som mest med några timmars mellanrum.
+copy_file	En fil som du behåller
+copy_file_body	Du sparar den var du vill, till exempel på en dator eller ett USB-minne.
+copy_file_need	Filen och ditt Ghal Bol-lösenord. Det fungerar också på en annan telefon eller en dator.
+copy_file_who	Bara någon som har både filen och ditt lösenord.
+copy_file_know	Personer du lägger till senare är inte med. Spara en ny fil då och då.
+copy_messages	Ta med dina meddelanden
+copy_messages_body	Om allt inte får plats behålls de nyaste. Foton och röstmeddelanden finns inte i kopian. Ett meddelande som raderats för alla finns kvar i den tills nästa kopia.
+copy_advice	Osäker? Ta båda. Försvinner den ena har du kvar den andra.
+copy_password	Kom ihåg ditt lösenord. Du behöver det för att öppna en kopia.
+copy_later	Du kan ändra det här när som helst i Inställningar.
+copy_keep	Behåll min kopia
+copy_none	Fortsätt utan kopia
+copy_none_title	Fortsätt utan kopia?
+copy_none_body	Om enheten försvinner eller går sönder, eller om appen tas bort, är ditt konto och dina kontakter borta. Du börjar om med ett nytt konto och dina kontakter måste lägga till dig igen. Ingen kan få tillbaka dem åt dig, inte ens vi.
+copy_go_back	Gå tillbaka och välj en kopia
+copy_saved	Senast sparad: {when}
+copy_never	Inget sparat ännu
+copy_no_lock	Ställ in skärmlås på telefonen. Utan det går ingen kopia till Google.
+copy_new_contacts	Kontakter tillagda sedan dess: {n}. De finns inte i den filen.
+copy_save_file	Spara en ny fil
+copy_settings_note	Varje kopia öppnas bara med lösenordet du hade när den gjordes.
+copy_explain	Läs vad de två gör
+copy_welcome	Välkommen tillbaka
+copy_found	Vi hittade ditt konto i din Google-säkerhetskopia. Ange ditt Ghal Bol-lösenord för att öppna det.
+copy_file_found	Det här är din kontofil. Ange lösenordet du hade när du sparade den.
+copy_open	Öppna mitt konto
+copy_use_file	Använd min kontofil
+copy_new_account	Börja med ett nytt konto
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol är på — du kan ta emot meddelanden och samtal

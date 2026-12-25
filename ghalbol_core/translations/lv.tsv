@@ -8,7 +8,6 @@ blocked_short	Bloķētie
 delivery_short	Piegāde
 app_log	Lietotnes žurnāls
 private_key	Privātā atslēga
-backup_short	Rezerves kopija
 password_short	Parole
 about_short	Par lietotni
 language	Valoda
@@ -49,30 +48,22 @@ delivery	Piegādes krātuve
 log	Lietotnes žurnāls
 key	Privātā atslēga
 key_body	Ievadiet lietotnes paroli zemāk un pēc tam parādiet atslēgu. Dariet to tikai privātā vietā.
-backup	Eksportēt rezerves kopiju
-backup_body	Saglabā šifrēto atslēgu krātuvi. Lai to atbloķētu citā ierīcē, joprojām būs vajadzīga lietotnes parole.
 password	Mainīt paroli
 password_body	Ievadiet pašreizējo lietotnes paroli un pēc tam divreiz jauno paroli. Vecākās rezerves kopijas joprojām izmanto veco paroli, tāpēc pēc tam eksportējiet jaunu rezerves kopiju.
 about	Par Ghal Bol
 about_body	Pilnībā šifrēta ziņapmaiņas lietotne. Katra ierīce glabā savu sarakstes vēsturi.
 no_status	Statuss nav iestatīts
-save_backup	Saglabājiet rezerves kopiju
-save_backup_body	Pirms tērzēšanas saglabājiet šifrēto rezerves kopiju.
 back	Atpakaļ
 join_go	Pievienoties
 add_go	Pievienot kontaktu
 add_short	Pievienot
 refresh	Atsvaidzināt
 show_key	Rādīt atslēgu
-save	Saglabāt rezerves kopiju
 change	Mainīt paroli
 save_status	Saglabāt statusu
 speaker	Skaļrunis
 speaker_off	Skaļrunis izslēgts
 call_direct	Tieši
-must_save	Pirms turpināt, saglabājiet rezerves kopiju.
-enter_password	Vispirms ievadiet šīs rezerves kopijas lietotnes paroli.
-choose_file	Izvēlieties atslēgu krātuves rezerves kopijas failu.
 press_back_again_exit	Nospiediet “Atpakaļ” vēlreiz, lai izietu
 added	Kontakts pievienots
 saved_prefix	Saglabāts
@@ -80,7 +71,8 @@ create_identity	Izveidot identitāti
 import_identity	Importēt identitāti
 hint_unlock	Ievadiet paroli, lai atbloķētu šo ierīci.
 hint_unlock_long	Ievadiet paroli, lai atbloķētu šo ierīci. Lietotnes parole šifrē jūsu identitāti šajā ierīcē un nekad netiek sūtīta uz serveri.
-hint_create	Izvēlieties paroli un algoritmu. Lietotnes parole šifrē jūsu identitāti šajā ierīcē un nekad netiek sūtīta uz serveri.
+hint_create	Izvēlieties paroli. Lietotnes parole šifrē jūsu identitāti šajā ierīcē un nekad netiek sūtīta uz serveri.
+advanced	Papildu iespējas
 hint_import_key	Ielīmējiet privāto atslēgu un izvēlieties tās algoritmu (secp256k1, ed25519 vai ecdsa-p256).
 import_existing_key	Importēt esošu atslēgu
 create_new_identity	Izveidot jaunu identitāti
@@ -92,15 +84,10 @@ unlock_with_biometrics	Atbloķēt ar biometriju
 forgot_password	Aizmirsāt paroli?
 delete_identity	Dzēst identitāti šajā ierīcē
 delete_identity_warning	Tas dzēsīs jūsu identitāti no šīs ierīces. Bez privātās atslēgas un tās algoritma jūsu ziņas un kontaktus vairs nekad nevarēs atvērt. Vispirms saglabājiet atslēgu un algoritmu.
-import_keystore_backup	Importēt atslēgu krātuves rezerves kopiju
-import_backup_body	Ielīmējiet visu atslēgu krātuves JSON (failu, kas saglabāts kā ghalbol-keystore.json). Izmantojiet to pašu lietotnes paroli, ko ievadāt atbloķēšanas ekrānā.
-import	Importēt
-choose_keystore_backup	Izvēlieties atslēgu krātuves rezerves kopiju
 still_unlocking	Joprojām atbloķē…
 unlocking	Atbloķē…
 waiting_for_biometrics	Gaida biometriju…
 locked_hint	Ievadiet paroli, lai parādītu tērzēšanas. Tīkla savienojums saglabājas.
-save_backup_first_body	Šī identitāte pastāv tikai šajā ierīcē, līdz eksportējat šifrētu rezerves kopiju. Saglabājiet to un glabājiet failu kopā ar lietotnes paroli.
 search_contacts	Meklēt kontaktus…
 no_chats_yet	Vēl nav tērzēšanu
 no_chats_body	Noskenējiet QR vai ielīmējiet uzaicinājumu, lai sāktu 1:1 tērzēšanu.
@@ -147,9 +134,7 @@ display_name_title	Parādāmais vārds uzaicinājumos
 display_name_help	Neobligāts vārds, ko viesi redz, noskenējot jūsu QR. Saglabāts šajā ierīcē.
 your_name_optional	Jūsu vārds (neobligāti)
 save_display_name	Saglabāt parādāmo vārdu
-backup_title	Rezerves kopija un privātā atslēga
 nav_show_key	Rādīt privāto atslēgu
-nav_export_backup	Eksportēt rezerves kopiju
 nav_change_password	Mainīt paroli
 enable_biometric_unlock	Ieslēgt biometrisko atbloķēšanu
 disable_biometric_unlock	Izslēgt biometrisko atbloķēšanu
@@ -162,7 +147,7 @@ language_body	Izvēlieties šīs lietotnes valodu. Valodu nosaukumiem oriģināl
 current_password	Pašreizējā parole
 new_password	Jaunā parole
 confirm_new_password	Apstipriniet jauno paroli
-paste_keystore_backup	Ielīmējiet atslēgu krātuves JSON rezerves kopiju
+public_key	Publiskā atslēga
 display_name	Parādāmais vārds
 custom_status	Pielāgots statuss
 status_available	Pieejams
@@ -216,14 +201,7 @@ msg_key_other_identity	Šī privātā atslēga pieder citai identitātei.
 msg_biometric_not_available	Biometriskā atbloķēšana nav pieejama.
 msg_biometric_enabled	Biometriskā atbloķēšana ieslēgta. Varat atbloķēt identitātes ekrānā.
 msg_identity_deleted	Identitāte izdzēsta no šīs ierīces
-msg_backup_imported	Rezerves kopija importēta
-msg_backup_saved_path	Saglabāts: {path}. Glabājiet šo failu un lietotnes paroli. Vecākās rezerves kopijas joprojām izmanto paroli, ar kuru tās tika eksportētas.
-msg_backup_saved_downloads	Saglabāts mapē “Lejupielādes” kā ghalbol-keystore.json (kopija arī lietotnes failos). Glabājiet šo failu un lietotnes paroli. Vecākās rezerves kopijas joprojām izmanto paroli, ar kuru tās tika eksportētas.
-msg_backup_file_too_large	Rezerves kopijas fails ir lielāks par {mb} MB
-msg_backup_paste_too_large	Ielīmētā rezerves kopija ir lielāka par {mb} MB
-msg_paste_keystore_backup	Ielīmējiet atslēgu krātuves JSON rezerves kopiju.
-msg_not_a_backup_json	Tas neizskatās pēc Ghal Bol atslēgu krātuves JSON rezerves kopijas.
-msg_not_a_backup_file	Šis fails nav atslēgu krātuves JSON rezerves kopija.
+msg_not_a_copy	Šis fails nav Ghal Bol konts.
 msg_reveal_key_warning	Ikviens, kam ir šī atslēga, var pārvaldīt šo identitāti.
 msg_password_changed	Parole nomainīta. Eksportējiet jaunu rezerves kopiju. Vecākās rezerves kopijas joprojām izmanto veco paroli.
 msg_enter_current_and_new	Ievadiet pašreizējo paroli un jaunu paroli.
@@ -363,6 +341,7 @@ copy	Kopēt
 edit	Rediģēt
 edited	Rediģēts
 not_signed	Bez paraksta
+not_signed_why	Šai ziņai nav paraksta, tāpēc vēlāk neviens nevar pierādīt, kas to rakstīja. Parasti tas nozīmē, ka tā sūtīta no vecākas Ghal Bol versijas.
 pin	Piespraust
 unpin	Atspraust
 delete_for_me	Dzēst man
@@ -382,6 +361,47 @@ report	Ziņot
 report_body	Rakstiet uz {email}, kas notika. Varat šo personu arī bloķēt.
 problem_nav	Ghal Bol radās problēma — nosūtīt atskaiti
 problem_body	Atskaite norāda, kur lietotne kļūdījās. Tajā nav ziņu, vārdu vai atslēgu.
+
+# ——— Copies of the account ———
+copy_settings	Konta atgūšana
+copy_title	Ja pazaudējat šo ierīci vai noņemat lietotni
+copy_intro	Jūsu konts un kontakti ir tikai šeit. Nevienam citam to nav, pat ne mums. Saglabājiet kopiju, lai varētu tos atgūt.
+copy_google	Kopija jūsu Google dublējumā
+copy_google_body	Atgriežas pati, kad atkal instalējat Ghal Bol.
+copy_need	Kas jums vajadzīgs
+copy_google_need	Jūsu Ghal Bol parole, Google konts un ekrāna bloķēšana šajā tālrunī.
+copy_who	Kas varētu tai piekļūt
+copy_google_who	Google glabā kopiju, bet nevar to atvērt. Google redz, ka lietojat Ghal Bol.
+copy_know	Noderīgi zināt
+copy_google_know	Tālrunis veido kopiju pats, ne biežāk kā ik pēc dažām stundām.
+copy_file	Fails, ko glabājat jūs
+copy_file_body	Saglabājat to, kur vēlaties, piemēram, datorā vai USB zibatmiņā.
+copy_file_need	Fails un jūsu Ghal Bol parole. Der arī cits tālrunis vai dators.
+copy_file_who	Tikai kāds, kam ir gan fails, gan jūsu parole.
+copy_file_know	Vēlāk pievienoto cilvēku tajā nav. Laiku pa laikam saglabājiet jaunu failu.
+copy_messages	Iekļaut jūsu ziņas
+copy_messages_body	Ja viss neietilpst, paliek jaunākās. Fotoattēlu un balss ziņu kopijā nav. Visiem izdzēsta ziņa paliek tajā līdz nākamajai kopijai.
+copy_advice	Neesat pārliecināti? Izvēlieties abas. Ja viena pazūd, jums vēl ir otra.
+copy_password	Atcerieties savu paroli. Tā vajadzīga, lai atvērtu kopiju.
+copy_later	To jebkurā laikā varat mainīt iestatījumos.
+copy_keep	Glabāt manu kopiju
+copy_none	Turpināt bez kopijas
+copy_none_title	Turpināt bez kopijas?
+copy_none_body	Ja šī ierīce pazūd vai sabojājas vai lietotne tiek noņemta, jūsu konts un kontakti ir zuduši. Jūs sākat ar jaunu kontu, un kontaktiem jūs jāpievieno no jauna. Neviens nevar tos atgūt jūsu vietā, pat ne mēs.
+copy_go_back	Atpakaļ izvēlēties kopiju
+copy_saved	Pēdējoreiz saglabāts: {when}
+copy_never	Vēl nekas nav saglabāts
+copy_no_lock	Iestatiet ekrāna bloķēšanu šajā tālrunī. Bez tās kopija netiek sūtīta uz Google.
+copy_new_contacts	Kopš tā laika pievienoti kontakti: {n}. Tajā failā to nav.
+copy_save_file	Saglabāt jaunu failu
+copy_settings_note	Katra kopija atveras tikai ar paroli, kas jums bija, kad to izveidoja.
+copy_explain	Lasīt, ko dara katra
+copy_welcome	Laipni lūdzam atpakaļ
+copy_found	Atradām jūsu kontu jūsu Google dublējumā. Ievadiet savu Ghal Bol paroli, lai to atvērtu.
+copy_file_found	Šis ir jūsu konta fails. Ievadiet paroli, kas jums bija, kad to saglabājāt.
+copy_open	Atvērt manu kontu
+copy_use_file	Izmantot mana konta failu
+copy_new_account	Sākt ar jaunu kontu
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ir ieslēgts — varat saņemt ziņas un zvanus

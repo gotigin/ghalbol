@@ -10,7 +10,6 @@ blocked_short	Ababhlokiweyo
 delivery_short	Ukuhanjiswa
 app_log	Ilog yosetyenziso
 private_key	Isitshixo sabucala
-backup_short	Ikopi yogcino
 password_short	Iphasiwedi
 about_short	Malunga
 language	Ulwimi
@@ -53,30 +52,22 @@ delivery	Ugcino lokuhanjiswa
 log	Ilog yosetyenziso
 key	Isitshixo sabucala
 key_body	Faka iphasiwedi yosetyenziso apha ngezantsi, uze ubonise isitshixo. Yenza oku kuphela kwindawo efihlakeleyo.
-backup	Thumela ngaphandle ikopi yogcino
-backup_body	Igcina indawo yezitshixo efihliweyo. Usayidinga iphasiwedi yosetyenziso ukuze uyivule kwesinye isixhobo.
 password	Tshintsha iphasiwedi
 password_body	Chwetheza iphasiwedi yosetyenziso yangoku, uze uchwetheze entsha kabini. Iikopi zogcino ezindala zisasebenzisa iphasiwedi endala, ngoko thumela ngaphandle ikopi yogcino entsha emva koku.
 about	Malunga ne-Ghal Bol
 about_body	Inkqubo yemiyalezo efihliweyo ukusuka esiphelweni ukuya esiphelweni. Isixhobo ngasinye sigcina imbali yaso yencoko.
 no_status	Akukho meko imisiweyo
-save_backup	Gcina ikopi yogcino yakho
-save_backup_body	Gcina ikopi yogcino efihliweyo phambi kokusebenzisa incoko.
 back	Emva
 join_go	Joyina
 add_go	Yongeza umqhagamshelwano
 add_short	Yongeza
 refresh	Hlaziya
 show_key	Bonisa isitshixo
-save	Gcina ikopi yogcino
 change	Tshintsha iphasiwedi
 save_status	Gcina imeko
 speaker	Isandisi-lizwi
 speaker_off	Isandisi-lizwi sicinyiwe
 call_direct	Ngqo
-must_save	Gcina ikopi yogcino phambi kokuqhubeka.
-enter_password	Faka kuqala iphasiwedi yosetyenziso yale kopi yogcino.
-choose_file	Khetha ifayile yekopi yogcino yezitshixo.
 press_back_again_exit	Cofa Emva kwakhona ukuze uphume
 added	Umqhagamshelwano wongeziwe
 saved_prefix	Kugciniwe
@@ -86,7 +77,8 @@ create_identity	Yenza isazisi
 import_identity	Ngenisa isazisi
 hint_unlock	Faka iphasiwedi yakho ukuze uvule esi sixhobo.
 hint_unlock_long	Faka iphasiwedi yakho ukuze uvule esi sixhobo. Iphasiwedi yosetyenziso ifihla isazisi sakho kwesi sixhobo kwaye ayize ithunyelwe kwiseva.
-hint_create	Khetha iphasiwedi kunye ne-algorithm. Iphasiwedi yosetyenziso ifihla isazisi sakho kwesi sixhobo kwaye ayize ithunyelwe kwiseva.
+hint_create	Khetha iphasiwedi. Iphasiwedi yosetyenziso ifihla isazisi sakho kwesi sixhobo kwaye ayize ithunyelwe kwiseva.
+advanced	Okuphambili
 hint_import_key	Ncamathisela isitshixo sabucala uze ukhethe i-algorithm yaso (secp256k1, ed25519, okanye ecdsa-p256).
 import_existing_key	Ngenisa isitshixo esele sikhona
 create_new_identity	Yenza isazisi esitsha
@@ -98,15 +90,10 @@ unlock_with_biometrics	Vula nge-biometric
 forgot_password	Ulibele iphasiwedi?
 delete_identity	Cima isazisi kwesi sixhobo
 delete_identity_warning	Oku kucima isazisi sakho kwesi sixhobo. Ngaphandle kwesitshixo sakho sabucala ne-algorithm yaso, imiyalezo nabaqhagamshelwano bakho abasayi kuphinda bavuleke. Gcina kuqala isitshixo ne-algorithm.
-import_keystore_backup	Ngenisa ikopi yogcino yezitshixo
-import_backup_body	Ncamathisela yonke i-JSON yezitshixo (ifayile egcinwe njenge-ghalbol-keystore.json). Sebenzisa iphasiwedi yosetyenziso efanayo oyifaka kwiskrini sokuvula.
-import	Ngenisa
-choose_keystore_backup	Khetha ikopi yogcino yezitshixo
 still_unlocking	Kusavulwa…
 unlocking	Kuyavulwa…
 waiting_for_biometrics	Kulindwe i-biometric…
 locked_hint	Faka iphasiwedi yakho ukuze ubone iincoko. Inethiwekhi ihlala iqhagamshelwe.
-save_backup_first_body	Esi sazisi sikhona kwesi sixhobo kuphela de uthumele ngaphandle ikopi yogcino efihliweyo. Yigcine, uze ugcine ifayile kunye nephasiwedi yosetyenziso ndawonye.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Khangela abaqhagamshelwano…
@@ -159,9 +146,7 @@ display_name_title	Igama eliboniswayo kwizimemo
 display_name_help	Igama ongalikhetha elibonwa ziindwendwe xa zisekena i-QR yakho. Ligcinwe kwesi sixhobo.
 your_name_optional	Igama lakho (ukhetho)
 save_display_name	Gcina igama eliboniswayo
-backup_title	Ikopi yogcino nesitshixo sabucala
 nav_show_key	Bonisa isitshixo sabucala
-nav_export_backup	Thumela ngaphandle ikopi yogcino
 nav_change_password	Tshintsha iphasiwedi
 enable_biometric_unlock	Vula ukuvula nge-biometric
 disable_biometric_unlock	Cima ukuvula nge-biometric
@@ -174,7 +159,7 @@ language_body	Khetha ulwimi losetyenziso. Amagama emveli afuna iifonti zemibhalo
 current_password	Iphasiwedi yangoku
 new_password	Iphasiwedi entsha
 confirm_new_password	Qinisekisa iphasiwedi entsha
-paste_keystore_backup	Ncamathisela ikopi yogcino ye-JSON yezitshixo
+public_key	Isitshixo sikawonke-wonke
 display_name	Igama eliboniswayo
 custom_status	Imeko yakho
 status_available	Ukhona
@@ -234,14 +219,7 @@ msg_key_other_identity	Esi sitshixo sabucala sesesinye isazisi.
 msg_biometric_not_available	Ukuvula nge-biometric akufumaneki.
 msg_biometric_enabled	Ukuvula nge-biometric kuvuliwe. Ungavula kwiskrini sesazisi.
 msg_identity_deleted	Isazisi sicinyiwe kwesi sixhobo
-msg_backup_imported	Ikopi yogcino ingenisiwe
-msg_backup_saved_path	Kugcinwe ku-{path}. Gcina le fayile kunye nephasiwedi yosetyenziso. Iikopi zogcino ezindala zisasebenzisa iphasiwedi ezathunyelwa ngayo.
-msg_backup_saved_downloads	Kugcinwe kwi-Okukhutshelweyo njenge-ghalbol-keystore.json (kwagcinwa nakwiifayile zosetyenziso). Gcina le fayile kunye nephasiwedi yosetyenziso. Iikopi zogcino ezindala zisasebenzisa iphasiwedi ezathunyelwa ngayo.
-msg_backup_file_too_large	Ifayile yekopi yogcino inkulu kune-{mb} MB
-msg_backup_paste_too_large	Ikopi yogcino encamathiselweyo inkulu kune-{mb} MB
-msg_paste_keystore_backup	Ncamathisela ikopi yogcino ye-JSON yezitshixo.
-msg_not_a_backup_json	Oko akubonakali njengekopi yogcino ye-JSON yezitshixo ze-Ghal Bol.
-msg_not_a_backup_file	Loo fayile ayiyokopi yogcino ye-JSON yezitshixo.
+msg_not_a_copy	Loo fayile ayiyo-akhawunti ye-Ghal Bol.
 msg_reveal_key_warning	Nabani na onesi sitshixo angalawula esi sazisi.
 msg_password_changed	Iphasiwedi itshintshiwe. Thumela ngaphandle ikopi yogcino entsha. Iikopi zogcino ezindala zisasebenzisa iphasiwedi endala.
 msg_enter_current_and_new	Faka iphasiwedi yangoku kunye nephasiwedi entsha.
@@ -385,6 +363,7 @@ copy	Kopa
 edit	Hlela
 edited	Kuhleliwe
 not_signed	Akutyikitywanga
+not_signed_why	Lo myalezo awunasignesha, ngoko akukho mntu unokungqina kamva ukuba ubhalwe ngubani. Ngokuqhelekileyo kuthetha ukuba uthunyelwe usuka kuguqulelo oludala lwe-Ghal Bol.
 pin	Qhobosha
 unpin	Susa ukuqhobosha
 delete_for_me	Cima kum
@@ -404,6 +383,47 @@ report	Xela
 report_body	Bhalela u-{email} ngento eyenzekileyo. Ungambhloka nokumbhloka lo mntu.
 problem_nav	I-Ghal Bol ibe nengxaki — thumela ingxelo
 problem_body	Ingxelo ichaza apho usetyenziso lusilele khona. Akukho miyalezo, magama okanye zitshixo kuyo.
+
+# ——— Copies of the account ———
+copy_settings	Ukufumana i-akhawunti yakho kwakhona
+copy_title	Ukuba ulahlekelwa sesi sixhobo okanye ususa usetyenziso
+copy_intro	I-akhawunti yakho nabaqhagamshelwano bakho bakho apha kuphela. Akukho mntu wumbi unabo, nathi asinabo. Gcina ikopi ukuze ukwazi ukubafumana kwakhona.
+copy_google	Ikopi kugcino lwakho lweGoogle
+copy_google_body	Ibuya ngokwayo xa ufakela i-Ghal Bol kwakhona.
+copy_need	Oko ukudingayo
+copy_google_need	Iphasiwedi yakho ye-Ghal Bol, i-akhawunti yeGoogle, nokutshixa isikrini kule fowuni.
+copy_who	Ngubani onokufikelela kuyo
+copy_google_who	IGoogle igcina ikopi kodwa ayikwazi ukuyivula. IGoogle iyabona ukuba usebenzisa i-Ghal Bol.
+copy_know	Kulungile ukwazi
+copy_google_know	Ifowuni yenza ikopi ngokwayo, ubuninzi kanye kwiiyure ezimbalwa.
+copy_file	Ifayile oyigcinayo
+copy_file_body	Uyigcina apho uthanda khona, umzekelo kwikhompyutha okanye kwi-USB.
+copy_file_need	Ifayile nephasiwedi yakho ye-Ghal Bol. Isebenza nakwenye ifowuni okanye kwikhompyutha.
+copy_file_who	Ngumntu onazo zombini ifayile nephasiwedi yakho kuphela.
+copy_file_know	Abantu obongeza kamva abekho kuyo. Gcina ifayile entsha maxa wambi.
+copy_messages	Quka imiyalezo yakho
+copy_messages_body	Ukuba ayingeni yonke, kugcinwa eyona mitsha. Iifoto nemiyalezo yelizwi ayikho kwikopi. Umyalezo ocinywe kuye wonke umntu uhlala kuyo kude kube yikopi elandelayo.
+copy_advice	Awuqinisekanga? Thatha zombini. Ukuba enye ilahlekile, usenayo enye.
+copy_password	Khumbula iphasiwedi yakho. Uyayidinga ukuvula ikopi.
+copy_later	Ungakutshintsha oku nanini na kwiisetingi.
+copy_keep	Gcina ikopi yam
+copy_none	Qhubeka ngaphandle kwekopi
+copy_none_title	Qhubeka ngaphandle kwekopi?
+copy_none_body	Ukuba esi sixhobo siyalahleka okanye siyaphuka, okanye usetyenziso luyasuswa, i-akhawunti yakho nabaqhagamshelwano bakho bemkile. Uqala nge-akhawunti entsha, kwaye abaqhagamshelwano bakho kufuneka bakongeze kwakhona. Akukho mntu unokukubuyisela bona, nathi asinako.
+copy_go_back	Buyela umva ukhethe ikopi
+copy_saved	Igcinwe okokugqibela: {when}
+copy_never	Akukagcinwa nto
+copy_no_lock	Seta ukutshixa isikrini kule fowuni. Ngaphandle kwako, akukho kopi iya kwiGoogle.
+copy_new_contacts	Abaqhagamshelwano abongezwe ukususela ngoko: {n}. Abekho kuloo fayile.
+copy_save_file	Gcina ifayile entsha
+copy_settings_note	Ikopi nganye ivuleka kuphela ngephasiwedi obunayo xa yayisenziwa.
+copy_explain	Funda ukuba nganye yenza ntoni
+copy_welcome	Wamkelekile kwakhona
+copy_found	Siyifumene i-akhawunti yakho kugcino lwakho lweGoogle. Faka iphasiwedi yakho ye-Ghal Bol ukuyivula.
+copy_file_found	Le yifayile ye-akhawunti yakho. Faka iphasiwedi obunayo xa wawuyigcina.
+copy_open	Vula i-akhawunti yam
+copy_use_file	Sebenzisa ifayile ye-akhawunti yam
+copy_new_account	Qala nge-akhawunti entsha
 
 # ——— Android: the notice of the background service ———
 notify_on	I-Ghal Bol ivuliwe — ungafumana imiyalezo neefowuni

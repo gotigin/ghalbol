@@ -10,7 +10,6 @@ blocked_short	Engellenenler
 delivery_short	İletim
 app_log	Uygulama günlüğü
 private_key	Özel anahtar
-backup_short	Yedek
 password_short	Parola
 about_short	Hakkında
 language	Dil
@@ -53,30 +52,22 @@ delivery	İletim deposu
 log	Uygulama günlüğü
 key	Özel anahtar
 key_body	Aşağıya uygulama parolanızı girin, sonra anahtarı gösterin. Bunu yalnızca kimsenin görmediği bir yerde yapın.
-backup	Yedeği dışa aktar
-backup_body	Şifreli anahtar deposunu kaydeder. Başka bir cihazda açmak için yine uygulama parolanız gerekir.
 password	Parolayı değiştir
 password_body	Mevcut uygulama parolanızı, ardından yeni parolayı iki kez yazın. Eski yedekler eski parolayı kullanmaya devam eder; bu yüzden ardından yeni bir yedek alın.
 about	Ghal Bol hakkında
 about_body	Uçtan uca şifreli mesajlaşma uygulaması. Her cihaz kendi konuşma geçmişini tutar.
 no_status	Durum belirlenmedi
-save_backup	Yedeğinizi kaydedin
-save_backup_body	Sohbete başlamadan önce şifreli yedeği kaydedin.
 back	Geri
 join_go	Katıl
 add_go	Kişi ekle
 add_short	Ekle
 refresh	Yenile
 show_key	Anahtarı göster
-save	Yedeği kaydet
 change	Parolayı değiştir
 save_status	Durumu kaydet
 speaker	Hoparlör
 speaker_off	Hoparlör kapalı
 call_direct	Doğrudan
-must_save	Devam etmeden önce yedeği kaydedin.
-enter_password	Önce bu yedeğin uygulama parolasını girin.
-choose_file	Bir anahtar deposu yedek dosyası seçin.
 press_back_again_exit	Çıkmak için tekrar geri basın
 added	Kişi eklendi
 saved_prefix	Kaydedildi
@@ -86,7 +77,8 @@ create_identity	Kimlik oluştur
 import_identity	Kimlik içe aktar
 hint_unlock	Bu cihazın kilidini açmak için parolanızı girin.
 hint_unlock_long	Bu cihazın kilidini açmak için parolanızı girin. Uygulama parolası kimliğinizi bu cihazda şifreler ve hiçbir zaman bir sunucuya gönderilmez.
-hint_create	Bir parola ve algoritma seçin. Uygulama parolası kimliğinizi bu cihazda şifreler ve hiçbir zaman bir sunucuya gönderilmez.
+hint_create	Bir parola seçin. Uygulama parolası kimliğinizi bu cihazda şifreler ve hiçbir zaman bir sunucuya gönderilmez.
+advanced	Gelişmiş
 hint_import_key	Bir özel anahtar yapıştırın ve algoritmasını seçin (secp256k1, ed25519 veya ecdsa-p256).
 import_existing_key	Mevcut bir anahtarı içe aktar
 create_new_identity	Yeni kimlik oluştur
@@ -98,15 +90,10 @@ unlock_with_biometrics	Biyometriyle kilidi aç
 forgot_password	Parolanızı mı unuttunuz?
 delete_identity	Bu cihazdaki kimliği sil
 delete_identity_warning	Bu işlem kimliğinizi bu cihazdan siler. Özel anahtarınız ve algoritması olmadan mesajlarınız ve kişileriniz bir daha asla açılamaz. Önce anahtarı ve algoritmayı kaydedin.
-import_keystore_backup	Anahtar deposu yedeğini içe aktar
-import_backup_body	Anahtar deposu JSON'unun tamamını yapıştırın (ghalbol-keystore.json olarak kaydedilen dosya). Kilit ekranında girdiğiniz uygulama parolasını kullanın.
-import	İçe aktar
-choose_keystore_backup	Anahtar deposu yedeğinizi seçin
 still_unlocking	Kilit hâlâ açılıyor…
 unlocking	Kilit açılıyor…
 waiting_for_biometrics	Biyometri bekleniyor…
 locked_hint	Sohbetleri göstermek için parolanızı girin. Ağ bağlantısı açık kalır.
-save_backup_first_body	Şifreli bir yedek dışa aktarana kadar bu kimlik yalnızca bu cihazda bulunur. Yedeği kaydedin; dosyayı ve uygulama parolanızı birlikte saklayın.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Kişilerde ara…
@@ -159,9 +146,7 @@ display_name_title	Davetlerde görünen ad
 display_name_help	QR kodunuzu tarayan konukların göreceği isteğe bağlı ad. Bu cihazda kaydedilir.
 your_name_optional	Adınız (isteğe bağlı)
 save_display_name	Görünen adı kaydet
-backup_title	Yedek ve özel anahtar
 nav_show_key	Özel anahtarı göster
-nav_export_backup	Yedeği dışa aktar
 nav_change_password	Parolayı değiştir
 enable_biometric_unlock	Biyometrik kilit açmayı etkinleştir
 disable_biometric_unlock	Biyometrik kilit açmayı kapat
@@ -174,7 +159,7 @@ language_body	Bu uygulamanın dilini seçin. Dillerin kendi adları, uygulamayla
 current_password	Mevcut parola
 new_password	Yeni parola
 confirm_new_password	Yeni parolayı onaylayın
-paste_keystore_backup	Anahtar deposu JSON yedeğini yapıştırın
+public_key	Açık anahtar
 display_name	Görünen ad
 custom_status	Özel durum
 status_available	Müsait
@@ -234,14 +219,7 @@ msg_key_other_identity	Bu özel anahtar başka bir kimliğe ait.
 msg_biometric_not_available	Biyometrik kilit açma kullanılamıyor.
 msg_biometric_enabled	Biyometrik kilit açma etkinleştirildi. Kimlik ekranından kilidi açabilirsiniz.
 msg_identity_deleted	Kimlik bu cihazdan silindi
-msg_backup_imported	Yedek içe aktarıldı
-msg_backup_saved_path	{path} kaydedildi. Bu dosyayı ve uygulama parolanızı saklayın. Eski yedekler, dışa aktarıldıkları andaki parolayı kullanmaya devam eder.
-msg_backup_saved_downloads	İndirilenler klasörüne ghalbol-keystore.json olarak kaydedildi (uygulama dosyalarında da tutulur). Bu dosyayı ve uygulama parolanızı saklayın. Eski yedekler, dışa aktarıldıkları andaki parolayı kullanmaya devam eder.
-msg_backup_file_too_large	Yedek dosyası {mb} MB'tan büyük
-msg_backup_paste_too_large	Yapıştırılan yedek {mb} MB'tan büyük
-msg_paste_keystore_backup	Anahtar deposu JSON yedeğini yapıştırın.
-msg_not_a_backup_json	Bu bir Ghal Bol anahtar deposu JSON yedeğine benzemiyor.
-msg_not_a_backup_file	Bu dosya bir anahtar deposu JSON yedeği değil.
+msg_not_a_copy	Bu dosya bir Ghal Bol hesabı değil.
 msg_reveal_key_warning	Bu anahtara sahip olan herkes bu kimliği kontrol edebilir.
 msg_password_changed	Parola değiştirildi. Yeni bir yedek dışa aktarın. Eski yedekler eski parolayı kullanmaya devam eder.
 msg_enter_current_and_new	Mevcut parolayı ve yeni bir parola girin.
@@ -385,6 +363,7 @@ copy	Kopyala
 edit	Düzenle
 edited	Düzenlendi
 not_signed	İmzasız
+not_signed_why	Bu mesajın imzası yok, bu yüzden kimin yazdığını sonradan kimse kanıtlayamaz. Bu genellikle Ghal Bol'un eski bir sürümünden gönderildiği anlamına gelir.
 pin	Sabitle
 unpin	Sabitlemeyi kaldır
 delete_for_me	Benden sil
@@ -404,6 +383,47 @@ report	Şikâyet et
 report_body	Ne olduğunu {email} adresine yazın. Bu kişiyi engelleyebilirsiniz de.
 problem_nav	Ghal Bol bir sorun yaşadı — rapor gönder
 problem_body	Rapor, uygulamanın nerede hata verdiğini söyler. İçinde mesaj, ad veya anahtar yoktur.
+
+# ——— Copies of the account ———
+copy_settings	Hesabınızı geri almak
+copy_title	Bu cihazı kaybederseniz veya uygulamayı kaldırırsanız
+copy_intro	Hesabınız ve kişileriniz yalnızca burada. Başka kimsede yok, bizde bile. Geri alabilmek için bir kopya saklayın.
+copy_google	Google yedeğinizde kopya
+copy_google_body	Ghal Bol'u yeniden yüklediğinizde kendiliğinden geri gelir.
+copy_need	Gerekenler
+copy_google_need	Ghal Bol parolanız, bir Google hesabı ve bu telefonda ekran kilidi.
+copy_who	Kim erişebilir
+copy_google_who	Google kopyayı saklar ama açamaz. Google, Ghal Bol kullandığınızı görebilir.
+copy_know	Bilmekte fayda var
+copy_google_know	Telefon kopyayı kendisi yapar, en çok birkaç saatte bir.
+copy_file	Sakladığınız bir dosya
+copy_file_body	İstediğiniz yere kaydedersiniz, örneğin bir bilgisayara veya USB belleğe.
+copy_file_need	Dosya ve Ghal Bol parolanız. Başka bir telefonda veya bilgisayarda da çalışır.
+copy_file_who	Yalnızca hem dosyaya hem parolanıza sahip biri.
+copy_file_know	Sonradan eklediğiniz kişiler içinde yoktur. Ara sıra yeni bir dosya kaydedin.
+copy_messages	Mesajlarınızı da ekleyin
+copy_messages_body	Hepsi sığmazsa en yenileri kalır. Fotoğraflar ve sesli mesajlar kopyada yoktur. Herkesten silinen bir mesaj, bir sonraki kopyaya kadar içinde kalır.
+copy_advice	Emin değil misiniz? İkisini de seçin. Biri kaybolursa diğeri durur.
+copy_password	Parolanızı unutmayın. Bir kopyayı açmak için gerekir.
+copy_later	Bunu Ayarlar'dan istediğiniz zaman değiştirebilirsiniz.
+copy_keep	Kopyamı sakla
+copy_none	Kopya olmadan devam et
+copy_none_title	Kopya olmadan devam edilsin mi?
+copy_none_body	Bu cihaz kaybolur veya bozulursa ya da uygulama kaldırılırsa hesabınız ve kişileriniz gider. Yeni bir hesapla başlarsınız ve kişilerinizin sizi yeniden eklemesi gerekir. Onları kimse geri getiremez, biz bile.
+copy_go_back	Geri dön ve bir kopya seç
+copy_saved	Son kayıt: {when}
+copy_never	Henüz kaydedilmedi
+copy_no_lock	Bu telefonda ekran kilidi ayarlayın. O olmadan Google'a kopya gitmez.
+copy_new_contacts	O zamandan beri eklenen kişi: {n}. O dosyada yoklar.
+copy_save_file	Yeni bir dosya kaydet
+copy_settings_note	Her kopya yalnızca yapıldığı sıradaki parolanızla açılır.
+copy_explain	Her birinin ne yaptığını oku
+copy_welcome	Tekrar hoş geldiniz
+copy_found	Hesabınızı Google yedeğinizde bulduk. Açmak için Ghal Bol parolanızı girin.
+copy_file_found	Bu sizin hesap dosyanız. Kaydettiğiniz sıradaki parolanızı girin.
+copy_open	Hesabımı aç
+copy_use_file	Hesap dosyamı kullan
+copy_new_account	Yeni bir hesapla başla
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol açık — mesaj ve arama alabilirsiniz

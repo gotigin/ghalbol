@@ -140,8 +140,7 @@ show where they connected, so a short connection can slip through (`SUMMARY.txt`
 status 0 only when both messages arrived and showed, both apps had the development env and every
 remote address they used was local (other codes: the script's header); `SUMMARY.txt`, `shots/`,
 `net/remote-addresses.txt`, `server/delivery-log-messages.txt` and `prod/` hold the evidence.
-Needs Xvfb, xdotool, ImageMagick, tesseract (English), xclip, zenity (the app's backup file
-dialog), jq, ss, setsid, bwrap and optionally sqlite3.
+Needs Xvfb, xdotool, ImageMagick, tesseract (English), xclip, jq, ss, setsid, bwrap and optionally sqlite3.
 
 ```bash
 scripts/dev-two-window-proof.sh --call voice     # then a voice call; evidence in .dev/proof-<timestamp>/

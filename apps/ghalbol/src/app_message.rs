@@ -30,6 +30,7 @@ pub(crate) struct Row {
     my_reaction: String,
     reply_to: String,
     edited: bool,
+    unsigned: bool,
     failed: bool,
     /// Other children of `chat_log` that belong to it.
     day_above: bool,
@@ -46,6 +47,7 @@ impl Row {
             my_reaction: line.my_reaction.clone(),
             reply_to: line.reply_to.as_ref().map(|q| q.id.clone()).unwrap_or_default(),
             edited: !line.earlier.is_empty(),
+            unsigned: line.unsigned,
             failed: line.delivery == "failed",
             day_above,
             reactions_below,
@@ -295,6 +297,7 @@ impl App {
             _ => i18n::shown_preview(&self.chat_rows[row].text.replace('\n', " ")),
         };
         self.ui.label(cx, ids!(message_words)).set_text(cx, &words);
+        self.ui.widget(cx, ids!(message_unsigned)).set_visible(cx, self.chat_rows[row].unsigned);
         let pinned = self.pinned.as_ref().is_some_and(|p| p.id == self.message_menu);
         let live = self.chat_rows[row].is_live();
         let mine = self.chat_rows[row].my_reaction.clone();
@@ -508,14 +511,19 @@ impl App {
     }
 
     /// A tap on the quote in an answer goes to the message it quotes; one on an edited message
-    /// shows its earlier versions, or puts them away.
+    /// shows its earlier versions, or puts them away, and one on "Not signed" says what that means.
     fn tap_message(&mut self, cx: &mut Cx, at: DVec2) {
         let Some(row) = self.row_at(cx, at) else {
             return;
         };
         if !self.chat_rows[row].reply_to.is_empty() && self.in_part(cx, row, ids!(quote), at) {
             self.jump_to_message(cx, self.chat_rows[row].reply_to.clone());
-        } else if self.chat_rows[row].edited
+        } else if self.chat_rows[row].unsigned && !self.chat_rows[row].is_text() {
+            // Under a photo; a tap on the photo itself opens it.
+            if self.in_part(cx, row, ids!(meta), at) {
+                self.open_message_menu(cx, row);
+            }
+        } else if (self.chat_rows[row].edited || self.chat_rows[row].unsigned)
             && (self.in_part(cx, row, ids!(main), at) || self.in_part(cx, row, ids!(meta), at))
         {
             self.toggle_history(cx, row);
@@ -605,6 +613,7 @@ mod tests {
             reply_to: String::new(),
             edited: false,
             failed: false,
+            unsigned: false,
             day_above,
             reactions_below,
         }

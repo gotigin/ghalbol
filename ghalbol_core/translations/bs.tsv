@@ -10,7 +10,6 @@ blocked_short	Blokirani
 delivery_short	Dostava
 app_log	Zapisnik
 private_key	Privatni ključ
-backup_short	Kopija
 password_short	Lozinka
 about_short	O aplikaciji
 language	Jezik
@@ -53,30 +52,22 @@ delivery	Skladište za dostavu
 log	Zapisnik aplikacije
 key	Privatni ključ
 key_body	Unesite lozinku aplikacije u nastavku, a zatim prikažite ključ. Učinite to samo na privatnom mjestu.
-backup	Izvezi rezervnu kopiju
-backup_body	Čuva šifrirano skladište ključeva. Za otključavanje na drugom uređaju i dalje vam treba lozinka aplikacije.
 password	Promijeni lozinku
 password_body	Upišite trenutnu lozinku aplikacije, a zatim dvaput novu lozinku. Starije rezervne kopije i dalje koriste staru lozinku, pa nakon toga izvezite novu kopiju.
 about	O aplikaciji Ghal Bol
 about_body	Messenger sa šifriranjem s kraja na kraj. Svaki uređaj čuva vlastiti zapis razgovora.
 no_status	Status nije postavljen
-save_backup	Sačuvajte rezervnu kopiju
-save_backup_body	Sačuvajte šifriranu rezervnu kopiju prije korištenja razgovora.
 back	Nazad
 join_go	Pridruži se
 add_go	Dodaj kontakt
 add_short	Dodaj
 refresh	Osvježi
 show_key	Prikaži ključ
-save	Sačuvaj kopiju
 change	Promijeni lozinku
 save_status	Sačuvaj status
 speaker	Zvučnik
 speaker_off	Zvučnik isključen
 call_direct	Direktno
-must_save	Prije nastavka sačuvajte rezervnu kopiju.
-enter_password	Prvo unesite lozinku aplikacije za ovu kopiju.
-choose_file	Izaberite datoteku rezervne kopije skladišta ključeva.
 press_back_again_exit	Ponovo pritisnite Nazad za izlaz
 added	Kontakt dodan
 saved_prefix	Sačuvano
@@ -86,7 +77,8 @@ create_identity	Kreiraj identitet
 import_identity	Uvezi identitet
 hint_unlock	Unesite lozinku da biste otključali ovaj uređaj.
 hint_unlock_long	Unesite lozinku da biste otključali ovaj uređaj. Lozinka aplikacije šifrira vaš identitet na ovom uređaju i nikad se ne šalje na server.
-hint_create	Izaberite lozinku i algoritam. Lozinka aplikacije šifrira vaš identitet na ovom uređaju i nikad se ne šalje na server.
+hint_create	Izaberite lozinku. Lozinka aplikacije šifrira vaš identitet na ovom uređaju i nikad se ne šalje na server.
+advanced	Napredno
 hint_import_key	Zalijepite privatni ključ i izaberite njegov algoritam (secp256k1, ed25519 ili ecdsa-p256).
 import_existing_key	Uvezi postojeći ključ
 create_new_identity	Kreiraj novi identitet
@@ -98,15 +90,10 @@ unlock_with_biometrics	Otključaj biometrijom
 forgot_password	Zaboravili ste lozinku?
 delete_identity	Izbriši identitet s ovog uređaja
 delete_identity_warning	Ovo briše vaš identitet s ovog uređaja. Bez privatnog ključa i njegovog algoritma vaše poruke i kontakti se više nikad neće moći otvoriti. Prvo sačuvajte ključ i algoritam.
-import_keystore_backup	Uvezi rezervnu kopiju skladišta ključeva
-import_backup_body	Zalijepite cijeli JSON skladišta ključeva (datoteka sačuvana kao ghalbol-keystore.json). Koristite istu lozinku aplikacije koju unosite na ekranu za otključavanje.
-import	Uvezi
-choose_keystore_backup	Izaberite rezervnu kopiju skladišta ključeva
 still_unlocking	Još se otključava…
 unlocking	Otključavanje…
 waiting_for_biometrics	Čeka se biometrija…
 locked_hint	Unesite lozinku za prikaz razgovora. Mreža ostaje povezana.
-save_backup_first_body	Ovaj identitet postoji samo na ovom uređaju dok ne izvezete šifriranu rezervnu kopiju. Sačuvajte je, a datoteku i lozinku aplikacije čuvajte zajedno.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Pretraži kontakte…
@@ -159,9 +146,7 @@ display_name_title	Ime za prikaz u pozivnicama
 display_name_help	Opcionalno ime koje gosti vide kad skeniraju vaš QR. Čuva se na ovom uređaju.
 your_name_optional	Vaše ime (opcionalno)
 save_display_name	Sačuvaj ime za prikaz
-backup_title	Rezervna kopija i privatni ključ
 nav_show_key	Prikaži privatni ključ
-nav_export_backup	Izvezi rezervnu kopiju
 nav_change_password	Promijeni lozinku
 enable_biometric_unlock	Uključi biometrijsko otključavanje
 disable_biometric_unlock	Isključi biometrijsko otključavanje
@@ -174,7 +159,7 @@ language_body	Izaberite jezik ove aplikacije. Izvorni nazivi trebaju ugrađene f
 current_password	Trenutna lozinka
 new_password	Nova lozinka
 confirm_new_password	Potvrdite novu lozinku
-paste_keystore_backup	Zalijepite JSON rezervne kopije skladišta ključeva
+public_key	Javni ključ
 display_name	Ime za prikaz
 custom_status	Prilagođeni status
 status_available	Dostupan
@@ -234,14 +219,7 @@ msg_key_other_identity	Ovaj privatni ključ pripada drugom identitetu.
 msg_biometric_not_available	Biometrijsko otključavanje nije dostupno.
 msg_biometric_enabled	Biometrijsko otključavanje je uključeno. Možete otključavati sa ekrana identiteta.
 msg_identity_deleted	Identitet je izbrisan s ovog uređaja
-msg_backup_imported	Rezervna kopija je uvezena
-msg_backup_saved_path	Sačuvano: {path}. Čuvajte ovu datoteku i lozinku aplikacije. Starije rezervne kopije i dalje koriste lozinku s kojom su izvezene.
-msg_backup_saved_downloads	Sačuvano u Preuzimanja kao ghalbol-keystore.json (kopija je i u datotekama aplikacije). Čuvajte ovu datoteku i lozinku aplikacije. Starije rezervne kopije i dalje koriste lozinku s kojom su izvezene.
-msg_backup_file_too_large	Datoteka rezervne kopije veća je od {mb} MB
-msg_backup_paste_too_large	Zalijepljena rezervna kopija veća je od {mb} MB
-msg_paste_keystore_backup	Zalijepite JSON rezervne kopije skladišta ključeva.
-msg_not_a_backup_json	To ne izgleda kao JSON rezervne kopije skladišta ključeva za Ghal Bol.
-msg_not_a_backup_file	Ta datoteka nije JSON rezervne kopije skladišta ključeva.
+msg_not_a_copy	Ta datoteka nije Ghal Bol račun.
 msg_reveal_key_warning	Ko god ima ovaj ključ, može upravljati ovim identitetom.
 msg_password_changed	Lozinka je promijenjena. Izvezite novu rezervnu kopiju. Starije kopije i dalje koriste staru lozinku.
 msg_enter_current_and_new	Unesite trenutnu i novu lozinku.
@@ -385,6 +363,7 @@ copy	Kopiraj
 edit	Uredi
 edited	Uređeno
 not_signed	Bez potpisa
+not_signed_why	Ova poruka nema potpis, pa kasnije niko ne može dokazati ko ju je napisao. To obično znači da je poslana iz starije verzije aplikacije Ghal Bol.
 pin	Prikači
 unpin	Otkači
 delete_for_me	Izbriši za mene
@@ -404,6 +383,47 @@ report	Prijavi
 report_body	Napišite na {email} šta se desilo. Osobu možete i blokirati.
 problem_nav	Ghal Bol je imao problem — pošaljite izvještaj
 problem_body	Izvještaj kaže gdje je aplikacija zakazala. Ne sadrži poruke, imena ni ključeve.
+
+# ——— Copies of the account ———
+copy_settings	Vraćanje vašeg računa
+copy_title	Ako izgubite ovaj uređaj ili uklonite aplikaciju
+copy_intro	Vaš račun i kontakti postoje samo ovdje. Niko drugi ih nema, čak ni mi. Čuvajte kopiju da ih možete vratiti.
+copy_google	Kopija u vašoj Google sigurnosnoj kopiji
+copy_google_body	Vraća se sama kada ponovo instalirate Ghal Bol.
+copy_need	Šta vam treba
+copy_google_need	Vaša Ghal Bol lozinka, Google račun i zaključavanje ekrana na ovom telefonu.
+copy_who	Ko bi mogao doći do nje
+copy_google_who	Google čuva kopiju, ali je ne može otvoriti. Google vidi da koristite Ghal Bol.
+copy_know	Dobro je znati
+copy_google_know	Telefon sam pravi kopiju, najviše svakih nekoliko sati.
+copy_file	Datoteka koju vi čuvate
+copy_file_body	Sačuvate je gdje želite, na primjer na računaru ili USB stiku.
+copy_file_need	Datoteka i vaša Ghal Bol lozinka. Radi i na drugom telefonu ili računaru.
+copy_file_who	Samo neko ko ima i datoteku i vašu lozinku.
+copy_file_know	Osobe koje dodate kasnije nisu u njoj. Povremeno sačuvajte novu datoteku.
+copy_messages	Uključi vaše poruke
+copy_messages_body	Ako ne stanu sve, ostaju najnovije. Fotografije i glasovne poruke nisu u kopiji. Poruka izbrisana za sve ostaje u njoj do sljedeće kopije.
+copy_advice	Niste sigurni? Uzmite obje. Ako se jedna izgubi, imate drugu.
+copy_password	Zapamtite svoju lozinku. Treba vam da otvorite kopiju.
+copy_later	Ovo možete promijeniti u svakom trenutku u Postavkama.
+copy_keep	Čuvaj moju kopiju
+copy_none	Nastavi bez kopije
+copy_none_title	Nastavi bez kopije?
+copy_none_body	Ako se ovaj uređaj izgubi ili pokvari, ili ako se aplikacija ukloni, vaš račun i kontakti nestaju. Počinjete s novim računom, a kontakti vas moraju ponovo dodati. Niko vam ih ne može vratiti, čak ni mi.
+copy_go_back	Vrati se i odaberi kopiju
+copy_saved	Zadnji put sačuvano: {when}
+copy_never	Još ništa nije sačuvano
+copy_no_lock	Postavite zaključavanje ekrana na ovom telefonu. Bez njega kopija ne ide Googleu.
+copy_new_contacts	Kontakti dodani od tada: {n}. Nisu u toj datoteci.
+copy_save_file	Sačuvaj novu datoteku
+copy_settings_note	Svaka se kopija otvara samo lozinkom koju ste imali kada je napravljena.
+copy_explain	Pročitajte šta radi svaka
+copy_welcome	Dobro došli nazad
+copy_found	Pronašli smo vaš račun u vašoj Google sigurnosnoj kopiji. Unesite svoju Ghal Bol lozinku da ga otvorite.
+copy_file_found	Ovo je datoteka vašeg računa. Unesite lozinku koju ste imali kada ste je sačuvali.
+copy_open	Otvori moj račun
+copy_use_file	Koristi datoteku mog računa
+copy_new_account	Počni s novim računom
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol je uključen — možete primati poruke i pozive

@@ -16,8 +16,7 @@
 #      B, each with its own throwaway HOME / XDG_* directories under OUT_DIR, and reads their
 #      startup env lines: both must run profile=development with only the local coord and
 #      delivery URLs, or they are stopped before any identity exists;
-#   3. creates both identities: password, Create identity, Save backup (the app's file dialog
-#      saves the backup into that throwaway HOME);
+#   3. creates both identities: password, Create identity, no copy of the account;
 #   4. B: Invite → Copy invitation link (read back from B's clipboard with xclip);
 #      A: Join → paste the link → Join — A now has B as a contact;
 #   5. A sends a text to B and waits until B's chat pane shows it; B replies and A's chat pane
@@ -101,7 +100,7 @@
 #   environment. No pkill / killall.
 #
 # Needs: cargo, Xvfb, xdotool, ImageMagick (import + magick or convert), tesseract with English
-# data, xclip, zenity (the app's file dialog without a desktop portal), jq, ss, setsid; bwrap for
+# data, xclip, jq, ss, setsid; bwrap for
 # the network namespace; sqlite3 to show the dev mailbox rows (optional). --call also needs
 # pipewire, pw-link, the PipeWire ALSA plugin (libasound_module_pcm_pipewire.so), sox and stdbuf.
 set -euo pipefail
@@ -336,7 +335,7 @@ dev_pidfiles() {
 
 need_tools() {
   local t missing=()
-  for t in cargo Xvfb xdotool import "$IM" tesseract xclip zenity jq ss awk setsid od; do
+  for t in cargo Xvfb xdotool import "$IM" tesseract xclip jq ss awk setsid od; do
     command -v "$t" >/dev/null 2>&1 || missing+=("$t")
   done
   if [[ -n "$CALL" ]]; then
@@ -1120,48 +1119,24 @@ wait_received() { # <receiver> <sender> <seconds> <text>
   return 1
 }
 
-# create_identity <side>: identity screen → password → Create identity → Save backup in the
-# file dialog (into the throwaway HOME) → hub.
+# create_identity <side>: identity screen → password → Create identity → no copy of the account,
+# asked twice → hub.
 create_identity() {
-  local side="$1" xy i dialog="" png="$OUT/run/root-$1.png" home="${HOMEDIR[$1]}"
+  local side="$1" xy
   wait_text "$side" 90 line "Create identity" >/dev/null || fail "$side: identity screen not shown"
   shot "$side" 01-identity-screen
   fill_field "$side" Password "${PASS[$side]}" "the app password"
   click_text "$side" 20 line "Create identity"
-  wait_text "$side" 60 line "Save backup" >/dev/null || fail "$side: no backup sheet after Create identity"
-  shot "$side" 02-backup-sheet
-  click_text "$side" 20 line "Save backup"
-  for i in $(seq 1 60); do
-    dialog="$(x "$side" xdotool search --onlyvisible --class zenity 2>/dev/null | tail -1 || true)"
-    [[ -n "$dialog" ]] && break
-    sleep 0.5
-  done
-  [[ -n "$dialog" ]] || fail "$side: the backup file dialog did not open"
-  # Zenity 4 leaves the name empty (and then OK does nothing): type it, over any name already there.
-  sleep 1
-  x "$side" xdotool windowfocus --sync "$dialog" key ctrl+a || true
-  x "$side" xdotool type --delay 40 ghalbol-keystore.json || true
-  for i in $(seq 1 20); do
-    root_shot "$side" "$png"
-    xy="$(ocr_find "$png" line OK)" || xy="$(ocr_find "$png" line Save)" || xy=""
-    [[ -n "$xy" ]] && break
-    sleep 0.5
-  done
-  cp "$png" "$OUT/shots/$side-03-backup-dialog-display.png"
-  if [[ -n "$xy" ]]; then
-    # shellcheck disable=SC2086 # "x y" (screen coordinates: the dialog is its own window)
-    x "$side" xdotool mousemove $xy click 1
-    log "$side: file dialog OK at $xy"
-  else
-    log "$side: no OK button read in the file dialog — pressing Return"
-    x "$side" xdotool windowfocus --sync "$dialog" key Return
-  fi
-  wait_text "$side" 60 any "No chats yet" >/dev/null || fail "$side: hub not shown after the backup"
-  if [[ -s "$home/ghalbol-keystore.json" ]]; then
-    log "$side: backup saved to $home/ghalbol-keystore.json"
-  else
-    log "$side: note — no ghalbol-keystore.json in $home"
-  fi
+  wait_text "$side" 60 line "Continue without a copy" >/dev/null \
+    || fail "$side: copies of the account not offered after Create identity"
+  shot "$side" 02-copies
+  click_text "$side" 20 line "Continue without a copy"
+  # The same words are title and button now, so the button is clicked by its place under the other.
+  xy="$(wait_text "$side" 20 line "Go back and choose a copy")" \
+    || fail "$side: \"Continue without a copy?\" not asked"
+  shot "$side" 03-no-copy
+  click "$side" "${xy% *}" "$((${xy#* } + 62))"
+  wait_text "$side" 60 any "No chats yet" >/dev/null || fail "$side: hub not shown after the choice"
   shot "$side" 04-hub
 }
 

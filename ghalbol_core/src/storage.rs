@@ -480,7 +480,7 @@ pub fn export_keystore_json_v1(cfg: &StorageConfig) -> Result<String, KeystoreSt
 }
 
 /// Restore from exported JSON when no keystore exists; [password] must unlock the blob.
-/// Matches picker ceiling (`MAX_PICKED_BACKUP_BYTES`) — real keystores are under 1 KB.
+/// Real keystores are under 1 KB.
 const MAX_KEYSTORE_JSON_IMPORT_BYTES: usize = 1024 * 1024;
 
 pub fn import_keystore_from_json_v1(
@@ -493,14 +493,25 @@ pub fn import_keystore_from_json_v1(
             "keystore JSON exceeds size limit",
         )));
     }
+    import_keystore_with_v1(cfg, || {
+        let ks = KeystoreV1::from_json_str(keystore_json)?;
+        let id = unlock_keystore_v1(password, &ks)?;
+        Ok((ks, id))
+    })
+}
+
+/// Save the keystore that `open` returns, once it opened. This device must have none.
+pub(crate) fn import_keystore_with_v1(
+    cfg: &StorageConfig,
+    open: impl FnOnce() -> Result<(KeystoreV1, DecryptedIdentity), KeystoreError>,
+) -> Result<DecryptedIdentity, KeystoreStorageError> {
     with_keystore_io(cfg, || {
         if keystore_v1_file_exists(cfg)? {
             return Err(KeystoreStorageError::Crypto(KeystoreError::Invalid(
                 "keystore already exists; delete identity before import",
             )));
         }
-        let ks = KeystoreV1::from_json_str(keystore_json)?;
-        let id = unlock_keystore_v1(password, &ks)?;
+        let (ks, id) = open()?;
         let _ = save_keystore_v1_unlocked(cfg, &ks)?;
         Ok(id)
     })

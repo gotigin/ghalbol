@@ -8,7 +8,6 @@ blocked_short	Bactha
 delivery_short	Seachadadh
 app_log	Logchomhad na haipe
 private_key	Eochair phríobháideach
-backup_short	Cúltaca
 password_short	Pasfhocal
 about_short	Faoin aip
 language	Teanga
@@ -49,30 +48,22 @@ delivery	Stóras seachadta
 log	Logchomhad na haipe
 key	Eochair phríobháideach
 key_body	Cuir isteach pasfhocal na haipe thíos, ansin taispeáin an eochair. Ná déan é seo ach in áit phríobháideach.
-backup	Easpórtáil cúltaca
-backup_body	Sábhálann sé an stór eochracha criptithe. Beidh pasfhocal na haipe fós ag teastáil uait chun é a dhíghlasáil ar ghléas eile.
 password	Athraigh an pasfhocal
 password_body	Clóscríobh do phasfhocal reatha, ansin an pasfhocal nua faoi dhó. Úsáideann cúltacaí níos sine an seanphasfhocal fós, mar sin easpórtáil cúltaca nua ina dhiaidh seo.
 about	Maidir le Ghal Bol
 about_body	Teachtaire criptithe ó cheann ceann. Coinníonn gach gléas a stair chomhrá féin.
 no_status	Níl aon stádas socraithe
-save_backup	Sábháil do chúltaca
-save_backup_body	Sábháil an cúltaca criptithe sula n-úsáideann tú comhrá.
 back	Siar
 join_go	Glac páirt
 add_go	Cuir teagmhálaí leis
 add_short	Cuir leis
 refresh	Athnuaigh
 show_key	Taispeáin an eochair
-save	Sábháil cúltaca
 change	Athraigh an pasfhocal
 save_status	Sábháil stádas
 speaker	Callaire
 speaker_off	Callaire múchta
 call_direct	Díreach
-must_save	Sábháil an cúltaca sula leanann tú ar aghaidh.
-enter_password	Cuir isteach pasfhocal na haipe don chúltaca seo ar dtús.
-choose_file	Roghnaigh comhad cúltaca den stór eochracha.
 press_back_again_exit	Brúigh Siar arís chun scoir
 added	Teagmhálaí curtha leis
 saved_prefix	Sábháilte
@@ -80,7 +71,8 @@ create_identity	Cruthaigh aitheantas
 import_identity	Iompórtáil aitheantas
 hint_unlock	Cuir isteach do phasfhocal chun an gléas seo a dhíghlasáil.
 hint_unlock_long	Cuir isteach do phasfhocal chun an gléas seo a dhíghlasáil. Criptíonn pasfhocal na haipe d'aitheantas ar an ngléas seo agus ní sheoltar chuig freastalaí riamh é.
-hint_create	Roghnaigh pasfhocal agus algartam. Criptíonn pasfhocal na haipe d'aitheantas ar an ngléas seo agus ní sheoltar chuig freastalaí riamh é.
+hint_create	Roghnaigh pasfhocal. Criptíonn pasfhocal na haipe d'aitheantas ar an ngléas seo agus ní sheoltar chuig freastalaí riamh é.
+advanced	Ardroghanna
 hint_import_key	Greamaigh eochair phríobháideach agus roghnaigh a halgartam (secp256k1, ed25519 nó ecdsa-p256).
 import_existing_key	Iompórtáil eochair atá ann cheana
 create_new_identity	Cruthaigh aitheantas nua
@@ -92,15 +84,10 @@ unlock_with_biometrics	Díghlasáil le bithmhéadracht
 forgot_password	An ndearna tú dearmad ar an bpasfhocal?
 delete_identity	Scrios an t-aitheantas ar an ngléas seo
 delete_identity_warning	Scriosann sé seo d'aitheantas ón ngléas seo. Gan d'eochair phríobháideach agus a halgartam, ní féidir do theachtaireachtaí ná do theagmhálaithe a oscailt arís go deo. Sábháil an eochair agus an t-algartam ar dtús.
-import_keystore_backup	Iompórtáil cúltaca den stór eochracha
-import_backup_body	Greamaigh JSON iomlán an stóir eochracha (an comhad darb ainm ghalbol-keystore.json). Úsáid an pasfhocal aipe céanna a chuireann tú isteach ar an scáileán díghlasála.
-import	Iompórtáil
-choose_keystore_backup	Roghnaigh cúltaca do stóir eochracha
 still_unlocking	Fós á dhíghlasáil…
 unlocking	Á dhíghlasáil…
 waiting_for_biometrics	Ag fanacht le bithmhéadracht…
 locked_hint	Cuir isteach do phasfhocal chun na comhráite a thaispeáint. Fanann an líonra ceangailte.
-save_backup_first_body	Níl an t-aitheantas seo ann ach ar an ngléas seo go dtí go n-easpórtálann tú cúltaca criptithe. Sábháil é, agus coinnigh an comhad agus pasfhocal na haipe le chéile.
 search_contacts	Cuardaigh teagmhálaithe…
 no_chats_yet	Níl aon chomhráite fós
 no_chats_body	Scan QR nó greamaigh cuireadh chun comhrá 1:1 a thosú.
@@ -147,9 +134,7 @@ display_name_title	Ainm taispeána ar chuirí
 display_name_help	Ainm roghnach a fheiceann aíonna nuair a scanann siad do QR. Sábháilte ar an ngléas seo.
 your_name_optional	D'ainm (roghnach)
 save_display_name	Sábháil an t-ainm taispeána
-backup_title	Cúltaca agus eochair phríobháideach
 nav_show_key	Taispeáin an eochair phríobháideach
-nav_export_backup	Easpórtáil cúltaca
 nav_change_password	Athraigh an pasfhocal
 enable_biometric_unlock	Cumasaigh díghlasáil bhithmhéadrach
 disable_biometric_unlock	Díchumasaigh díghlasáil bhithmhéadrach
@@ -162,7 +147,7 @@ language_body	Roghnaigh teanga na haipe seo. Teastaíonn na clónna scripte atá
 current_password	Pasfhocal reatha
 new_password	Pasfhocal nua
 confirm_new_password	Deimhnigh an pasfhocal nua
-paste_keystore_backup	Greamaigh cúltaca JSON an stóir eochracha
+public_key	Eochair phoiblí
 display_name	Ainm taispeána
 custom_status	Stádas saincheaptha
 status_available	Ar fáil
@@ -216,14 +201,7 @@ msg_key_other_identity	Baineann an eochair phríobháideach seo le haitheantas e
 msg_biometric_not_available	Níl díghlasáil bhithmhéadrach ar fáil.
 msg_biometric_enabled	Díghlasáil bhithmhéadrach cumasaithe. Is féidir leat díghlasáil ón scáileán aitheantais.
 msg_identity_deleted	Aitheantas scriosta ón ngléas seo
-msg_backup_imported	Cúltaca iompórtáilte
-msg_backup_saved_path	Sábháilte: {path}. Coinnigh an comhad seo agus pasfhocal na haipe. Úsáideann cúltacaí níos sine an pasfhocal lenar easpórtáladh iad fós.
-msg_backup_saved_downloads	Sábháilte in Íoslódálacha faoin ainm ghalbol-keystore.json (coinnítear cóip i gcomhaid na haipe freisin). Coinnigh an comhad seo agus pasfhocal na haipe. Úsáideann cúltacaí níos sine an pasfhocal lenar easpórtáladh iad fós.
-msg_backup_file_too_large	Tá an comhad cúltaca níos mó ná {mb} MB
-msg_backup_paste_too_large	Tá an cúltaca greamaithe níos mó ná {mb} MB
-msg_paste_keystore_backup	Greamaigh cúltaca JSON an stóir eochracha.
-msg_not_a_backup_json	Ní cosúil gur cúltaca JSON de stór eochracha Ghal Bol é sin.
-msg_not_a_backup_file	Ní cúltaca JSON de stór eochracha é an comhad sin.
+msg_not_a_copy	Ní cuntas Ghal Bol an comhad sin.
 msg_reveal_key_warning	Is féidir le duine ar bith a bhfuil an eochair seo aige an t-aitheantas seo a rialú.
 msg_password_changed	Pasfhocal athraithe. Easpórtáil cúltaca nua. Úsáideann cúltacaí níos sine an seanphasfhocal fós.
 msg_enter_current_and_new	Cuir isteach an pasfhocal reatha agus pasfhocal nua.
@@ -363,6 +341,7 @@ copy	Cóipeáil
 edit	Cuir in eagar
 edited	Curtha in eagar
 not_signed	Gan síniú
+not_signed_why	Níl aon síniú ar an teachtaireacht seo, mar sin ní féidir le haon duine a chruthú níos déanaí cé a scríobh í. De ghnáth ciallaíonn sé gur ó leagan níos sine de Ghal Bol a seoladh í.
 pin	Pionnáil
 unpin	Díphionnáil
 delete_for_me	Scrios domsa
@@ -382,6 +361,47 @@ report	Tuairiscigh
 report_body	Scríobh chuig {email} faoinar tharla. Is féidir leat an duine seo a bhlocáil freisin.
 problem_nav	Bhí fadhb ag Ghal Bol — seol tuairisc
 problem_body	Deir an tuairisc cár theip ar an aip. Níl teachtaireachtaí, ainmneacha ná eochracha inti.
+
+# ——— Copies of the account ———
+copy_settings	Do chuntas a fháil ar ais
+copy_title	Má chailleann tú an gléas seo nó má bhaineann tú an aip
+copy_intro	Níl do chuntas agus do theagmhálaithe ach anseo. Níl siad ag aon duine eile, ná againne. Coinnigh cóip ionas gur féidir leat iad a fháil ar ais.
+copy_google	Cóip i do chúltaca Google
+copy_google_body	Tagann sí ar ais uaithi féin nuair a shuiteálann tú Ghal Bol arís.
+copy_need	Cad atá uait
+copy_google_need	Do phasfhocal Ghal Bol, cuntas Google agus glas scáileáin ar an bhfón seo.
+copy_who	Cé a d'fhéadfadh teacht uirthi
+copy_google_who	Coinníonn Google an chóip ach ní féidir leis í a oscailt. Feiceann Google go n-úsáideann tú Ghal Bol.
+copy_know	Is fiú a fhios a bheith agat
+copy_google_know	Déanann an fón an chóip uaidh féin, gach cúpla uair an chloig ar a mhéad.
+copy_file	Comhad a choinníonn tú féin
+copy_file_body	Sábhálann tú é cibé áit is mian leat, mar shampla ar ríomhaire nó ar mhéaróg USB.
+copy_file_need	An comhad agus do phasfhocal Ghal Bol. Oibríonn sé ar fhón eile nó ar ríomhaire freisin.
+copy_file_who	Duine a bhfuil an comhad agus do phasfhocal araon aige, agus é sin amháin.
+copy_file_know	Níl daoine a chuireann tú leis níos déanaí ann. Sábháil comhad nua anois is arís.
+copy_messages	Cuir do theachtaireachtaí san áireamh
+copy_messages_body	Mura bhfuil spás do chuile cheann, coinnítear na cinn is nuaí. Níl grianghraif ná glórtheachtaireachtaí sa chóip. Fanann teachtaireacht a scriosadh do chách inti go dtí an chéad chóip eile.
+copy_advice	Nach bhfuil tú cinnte? Tóg an dá cheann. Má chailltear ceann amháin, tá an ceann eile fós agat.
+copy_password	Cuimhnigh ar do phasfhocal. Tá sé uait chun cóip a oscailt.
+copy_later	Is féidir leat é seo a athrú am ar bith sna Socruithe.
+copy_keep	Coinnigh mo chóip
+copy_none	Lean ar aghaidh gan chóip
+copy_none_title	Lean ar aghaidh gan chóip?
+copy_none_body	Má chailltear nó má bhristear an gléas seo, nó má bhaintear an aip, beidh do chuntas agus do theagmhálaithe imithe. Tosaíonn tú le cuntas nua, agus caithfidh do theagmhálaithe tú a chur leis arís. Ní féidir le haon duine iad a thabhairt ar ais duit, ná linne.
+copy_go_back	Téigh siar agus roghnaigh cóip
+copy_saved	Sábháilte go deireanach: {when}
+copy_never	Níl aon rud sábháilte fós
+copy_no_lock	Socraigh glas scáileáin ar an bhfón seo. Gan é, ní théann aon chóip chuig Google.
+copy_new_contacts	Teagmhálaithe a cuireadh leis ó shin: {n}. Níl siad sa chomhad sin.
+copy_save_file	Sábháil comhad nua
+copy_settings_note	Ní osclaíonn gach cóip ach leis an bpasfhocal a bhí agat nuair a rinneadh í.
+copy_explain	Léigh cad a dhéanann gach ceann
+copy_welcome	Fáilte ar ais
+copy_found	Fuaireamar do chuntas i do chúltaca Google. Cuir isteach do phasfhocal Ghal Bol chun é a oscailt.
+copy_file_found	Seo é comhad do chuntais. Cuir isteach an pasfhocal a bhí agat nuair a shábháil tú é.
+copy_open	Oscail mo chuntas
+copy_use_file	Úsáid comhad mo chuntais
+copy_new_account	Tosaigh le cuntas nua
 
 # ——— Android: the notice of the background service ———
 notify_on	Tá Ghal Bol ar siúl — is féidir leat teachtaireachtaí agus glaonna a fháil

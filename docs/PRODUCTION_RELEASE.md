@@ -50,7 +50,7 @@ Use two machines that are not on the same LAN (or one on mobile data via the And
 
 | # | Step |
 |---|------|
-| 1 | A: create identity and save the encrypted backup |
+| 1 | A: create identity and save an account file |
 | 2 | A: My invitation, share the link or QR |
 | 3 | B: Scan QR, QR picture, or Join → paste |
 | 4 | A sees B after connect |

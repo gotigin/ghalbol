@@ -10,7 +10,6 @@ blocked_short	Bloqueados
 delivery_short	Entrega
 app_log	Log
 private_key	Chave privada
-backup_short	Backup
 password_short	Senha
 about_short	Sobre
 language	Idioma
@@ -53,30 +52,22 @@ delivery	Armazenamento de entrega
 log	Log do app
 key	Chave privada
 key_body	Digite a senha do app abaixo e depois mostre a chave. Faça isso só em um lugar reservado.
-backup	Exportar backup
-backup_body	Salva o cofre de chaves criptografado. Para desbloquear em outro dispositivo, você ainda precisa da senha do app.
 password	Alterar senha
 password_body	Digite a senha atual do app e depois a nova duas vezes. Os backups antigos continuam com a senha antiga, então exporte um novo backup depois.
 about	Sobre o Ghal Bol
 about_body	Mensagens com criptografia de ponta a ponta. Cada dispositivo guarda o próprio histórico.
 no_status	Nenhum status definido
-save_backup	Salve seu backup
-save_backup_body	Salve o backup criptografado antes de conversar.
 back	Voltar
 join_go	Entrar
 add_go	Adicionar contato
 add_short	Adicionar
 refresh	Atualizar
 show_key	Mostrar chave
-save	Salvar backup
 change	Alterar senha
 save_status	Salvar status
 speaker	Alto-falante
 speaker_off	Alto-falante desligado
 call_direct	Direto
-must_save	Salve o backup antes de continuar.
-enter_password	Primeiro digite a senha do app deste backup.
-choose_file	Escolha um arquivo de backup do cofre de chaves.
 press_back_again_exit	Toque em Voltar de novo para sair
 added	Contato adicionado
 saved_prefix	Salvo
@@ -86,7 +77,8 @@ create_identity	Criar identidade
 import_identity	Importar identidade
 hint_unlock	Digite sua senha para desbloquear este dispositivo.
 hint_unlock_long	Digite sua senha para desbloquear este dispositivo. A senha do app criptografa sua identidade neste dispositivo e nunca é enviada a um servidor.
-hint_create	Escolha uma senha e um algoritmo. A senha do app criptografa sua identidade neste dispositivo e nunca é enviada a um servidor.
+hint_create	Escolha uma senha. A senha do app criptografa sua identidade neste dispositivo e nunca é enviada a um servidor.
+advanced	Opções avançadas
 hint_import_key	Cole uma chave privada e escolha o algoritmo (secp256k1, ed25519 ou ecdsa-p256).
 import_existing_key	Importar uma chave existente
 create_new_identity	Criar uma nova identidade
@@ -98,15 +90,10 @@ unlock_with_biometrics	Desbloquear com biometria
 forgot_password	Esqueceu a senha?
 delete_identity	Excluir a identidade deste dispositivo
 delete_identity_warning	Isso exclui sua identidade deste dispositivo. Sem a chave privada e o algoritmo dela, suas mensagens e contatos nunca mais poderão ser abertos. Salve primeiro a chave e o algoritmo.
-import_keystore_backup	Importar backup do cofre de chaves
-import_backup_body	Cole o JSON completo do cofre de chaves (o arquivo salvo como ghalbol-keystore.json). Use a mesma senha do app que você digita na tela de desbloqueio.
-import	Importar
-choose_keystore_backup	Escolha seu backup do cofre de chaves
 still_unlocking	Ainda desbloqueando…
 unlocking	Desbloqueando…
 waiting_for_biometrics	Aguardando a biometria…
 locked_hint	Digite sua senha para ver as conversas. A rede continua conectada.
-save_backup_first_body	Esta identidade só existe neste dispositivo até você exportar um backup criptografado. Salve-o e guarde o arquivo junto com a senha do app.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Buscar contatos…
@@ -159,9 +146,7 @@ display_name_title	Nome de exibição nos convites
 display_name_help	Nome opcional que os convidados veem ao ler seu QR. Salvo neste dispositivo.
 your_name_optional	Seu nome (opcional)
 save_display_name	Salvar nome de exibição
-backup_title	Backup e chave privada
 nav_show_key	Mostrar chave privada
-nav_export_backup	Exportar backup
 nav_change_password	Alterar senha
 enable_biometric_unlock	Ativar desbloqueio por biometria
 disable_biometric_unlock	Desativar desbloqueio por biometria
@@ -174,7 +159,7 @@ language_body	Escolha o idioma do app. Os nomes nativos precisam das fontes de e
 current_password	Senha atual
 new_password	Nova senha
 confirm_new_password	Confirmar nova senha
-paste_keystore_backup	Colar backup JSON do cofre de chaves
+public_key	Chave pública
 display_name	Nome de exibição
 custom_status	Status personalizado
 status_available	Disponível
@@ -234,14 +219,7 @@ msg_key_other_identity	Esta chave privada pertence a outra identidade.
 msg_biometric_not_available	O desbloqueio por biometria não está disponível.
 msg_biometric_enabled	Desbloqueio por biometria ativado. Você pode desbloquear na tela de identidade.
 msg_identity_deleted	Identidade excluída deste dispositivo
-msg_backup_imported	Backup importado
-msg_backup_saved_path	Salvo em {path}. Guarde este arquivo e a senha do app. Os backups antigos continuam com a senha usada quando foram exportados.
-msg_backup_saved_downloads	Salvo em Downloads como ghalbol-keystore.json (também mantido nos arquivos do app). Guarde este arquivo e a senha do app. Os backups antigos continuam com a senha usada quando foram exportados.
-msg_backup_file_too_large	O arquivo de backup tem mais de {mb} MB
-msg_backup_paste_too_large	O backup colado tem mais de {mb} MB
-msg_paste_keystore_backup	Cole o backup JSON do cofre de chaves.
-msg_not_a_backup_json	Isso não parece um backup JSON do cofre de chaves do Ghal Bol.
-msg_not_a_backup_file	Esse arquivo não é um backup JSON do cofre de chaves.
+msg_not_a_copy	Esse arquivo não é uma conta do Ghal Bol.
 msg_reveal_key_warning	Quem tiver esta chave pode controlar esta identidade.
 msg_password_changed	Senha alterada. Exporte um novo backup. Os backups antigos continuam com a senha antiga.
 msg_enter_current_and_new	Digite a senha atual e uma nova senha.
@@ -385,6 +363,7 @@ copy	Copiar
 edit	Editar
 edited	Editada
 not_signed	Sem assinatura
+not_signed_why	Esta mensagem não tem assinatura, então ninguém pode provar depois quem a escreveu. Em geral, isso quer dizer que ela foi enviada de uma versão mais antiga do Ghal Bol.
 pin	Fixar
 unpin	Desafixar
 delete_for_me	Apagar para mim
@@ -404,6 +383,47 @@ report	Denunciar
 report_body	Escreva para {email} contando o que aconteceu. Você também pode bloquear esta pessoa.
 problem_nav	O Ghal Bol teve um problema — enviar relatório
 problem_body	O relatório diz onde o aplicativo falhou. Ele não contém mensagens, nomes nem chaves.
+
+# ——— Copies of the account ———
+copy_settings	Recuperar sua conta
+copy_title	Se você perder este dispositivo ou remover o app
+copy_intro	Sua conta e seus contatos só existem aqui. Ninguém mais os tem, nem nós. Guarde uma cópia para poder recuperá-los.
+copy_google	Cópia no seu backup do Google
+copy_google_body	Volta sozinha quando você instala o Ghal Bol de novo.
+copy_need	O que você precisa
+copy_google_need	Sua senha do Ghal Bol, uma conta Google e um bloqueio de tela neste celular.
+copy_who	Quem poderia acessar
+copy_google_who	O Google guarda a cópia, mas não consegue abri-la. O Google pode ver que você usa o Ghal Bol.
+copy_know	Bom saber
+copy_google_know	O celular faz a cópia sozinho, no máximo a cada poucas horas.
+copy_file	Um arquivo que você guarda
+copy_file_body	Você salva onde quiser, por exemplo em um computador ou pen drive.
+copy_file_need	O arquivo e sua senha do Ghal Bol. Também funciona em outro celular ou em um computador.
+copy_file_who	Só quem tiver o arquivo e a sua senha.
+copy_file_know	As pessoas que você adicionar depois não estão nele. Salve um arquivo novo de vez em quando.
+copy_messages	Incluir suas mensagens
+copy_messages_body	Se não couberem todas, ficam as mais novas. Fotos e mensagens de voz não estão na cópia. Uma mensagem apagada para todos fica nela até a próxima cópia.
+copy_advice	Na dúvida? Escolha as duas. Se perder uma, você ainda tem a outra.
+copy_password	Lembre-se da sua senha. Você precisa dela para abrir uma cópia.
+copy_later	Você pode mudar isso quando quiser em Configurações.
+copy_keep	Guardar minha cópia
+copy_none	Continuar sem cópia
+copy_none_title	Continuar sem cópia?
+copy_none_body	Se este dispositivo for perdido ou quebrar, ou se o app for removido, sua conta e seus contatos somem. Você começa com uma conta nova, e seus contatos precisam adicionar você de novo. Ninguém pode trazê-los de volta, nem nós.
+copy_go_back	Voltar e escolher uma cópia
+copy_saved	Salvo pela última vez: {when}
+copy_never	Nada salvo ainda
+copy_no_lock	Defina um bloqueio de tela neste celular. Sem ele, nenhuma cópia vai para o Google.
+copy_new_contacts	Contatos adicionados desde então: {n}. Eles não estão nesse arquivo.
+copy_save_file	Salvar um arquivo novo
+copy_settings_note	Cada cópia só abre com a senha que você tinha quando ela foi feita.
+copy_explain	Ler o que cada uma faz
+copy_welcome	Que bom ter você de volta
+copy_found	Encontramos sua conta no seu backup do Google. Digite sua senha do Ghal Bol para abri-la.
+copy_file_found	Este é o arquivo da sua conta. Digite a senha que você tinha quando o salvou.
+copy_open	Abrir minha conta
+copy_use_file	Usar o arquivo da minha conta
+copy_new_account	Começar com uma conta nova
 
 # ——— Android: the notice of the background service ———
 notify_on	O Ghal Bol está ligado — você pode receber mensagens e chamadas

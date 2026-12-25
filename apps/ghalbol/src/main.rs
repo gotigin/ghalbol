@@ -23,6 +23,7 @@ mod bg_jobs;
 mod app_actions;
 mod app_call;
 mod app_chat;
+mod app_copies;
 mod app_contact;
 mod app_help;
 mod app_message;
@@ -126,6 +127,9 @@ pub struct App {
     password_page: String,
     #[rust]
     create_new: bool,
+    /// "Advanced" was tapped for a new account: its algorithm can be chosen.
+    #[rust]
+    choose_algorithm: bool,
     #[rust]
     algorithm: String,
     #[rust]
@@ -195,8 +199,19 @@ pub struct App {
     window_height: f64,
     #[rust]
     ui_locked: bool,
+    /// A new account: the choice of copies must be answered once.
     #[rust]
-    needs_backup: bool,
+    must_choose_copies: bool,
+    /// Account file chosen to open, before its password is given.
+    #[rust]
+    account_file: Option<Vec<u8>>,
+    /// "Start with a new account" was tapped although the Google backup gave a copy back.
+    #[rust]
+    start_new: bool,
+    /// Account file that waits for the place chosen in Android's save dialog.
+    #[cfg(target_os = "android")]
+    #[rust]
+    file_to_save: Vec<u8>,
     #[rust]
     window_limit: usize,
     #[rust]
@@ -398,14 +413,14 @@ impl App {
     fn on_event(&mut self, cx: &mut Cx, event: &Event) {
         if matches!(event, Event::LiveEdit | Event::ScriptReapply) {
             self.mask_fields_again(cx);
+            self.show_switches_again(cx);
             // The widths of the columns are set anew with the screens too.
             self.shell_layout_sig = u64::MAX;
             self.apply_shell_layout(cx);
         }
         if self.namespace.is_empty() {
             self.namespace = host::default_app_namespace();
-            self.create_new = true;
-            self.algorithm = "secp256k1".into();
+            self.begin_new_account();
             #[cfg(not(target_os = "android"))]
             ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
             self.speaker_on = true;
@@ -560,6 +575,7 @@ impl App {
                 host::set_app_visible(true);
                 host::note_tapped_chat();
                 self.look_at_microphone(cx);
+                self.look_at_copies_again(cx);
                 if let Some(url) = host::take_view_invite() {
                     if self.session.is_some() && !self.ui_locked {
                         self.ask_to_join(cx, &url);

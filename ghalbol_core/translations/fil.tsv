@@ -8,7 +8,6 @@ blocked_short	Naka-block
 delivery_short	Paghahatid
 app_log	Log ng app
 private_key	Pribadong key
-backup_short	Backup
 password_short	Password
 about_short	Tungkol
 language	Wika
@@ -49,30 +48,22 @@ delivery	Storage ng delivery
 log	Log ng app
 key	Pribadong key
 key_body	Ilagay ang password ng app sa ibaba, saka ipakita ang key. Gawin lang ito sa pribadong lugar.
-backup	I-export ang backup
-backup_body	Sine-save ang naka-encrypt na keystore. Kailangan mo pa rin ang password ng app para i-unlock ito sa ibang device.
 password	Palitan ang password
 password_body	I-type ang kasalukuyang password ng app, saka ang bagong password nang dalawang beses. Ginagamit pa rin ng mga lumang backup ang lumang password, kaya mag-export ng bagong backup pagkatapos nito.
 about	Tungkol sa Ghal Bol
 about_body	Messenger na naka-encrypt mula dulo hanggang dulo. Bawat device ay may sariling kopya ng usapan.
 no_status	Walang nakatakdang status
-save_backup	I-save ang iyong backup
-save_backup_body	I-save ang naka-encrypt na backup bago gumamit ng chat.
 back	Bumalik
 join_go	Sumali
 add_go	Idagdag ang contact
 add_short	Idagdag
 refresh	I-refresh
 show_key	Ipakita ang key
-save	I-save ang backup
 change	Palitan ang password
 save_status	I-save ang status
 speaker	Speaker
 speaker_off	Patay ang speaker
 call_direct	Direkta
-must_save	I-save muna ang backup bago magpatuloy.
-enter_password	Ilagay muna ang password ng app para sa backup na ito.
-choose_file	Pumili ng backup file ng keystore.
 press_back_again_exit	Pindutin ulit ang Bumalik para lumabas
 added	Naidagdag ang contact
 saved_prefix	Na-save
@@ -80,7 +71,8 @@ create_identity	Gumawa ng identity
 import_identity	Mag-import ng identity
 hint_unlock	Ilagay ang password mo para i-unlock ang device na ito.
 hint_unlock_long	Ilagay ang password mo para i-unlock ang device na ito. Ini-encrypt ng password ng app ang iyong identity sa device na ito at hindi ito kailanman ipinapadala sa server.
-hint_create	Pumili ng password at algorithm. Ini-encrypt ng password ng app ang iyong identity sa device na ito at hindi ito kailanman ipinapadala sa server.
+hint_create	Pumili ng password. Ini-encrypt ng password ng app ang iyong identity sa device na ito at hindi ito kailanman ipinapadala sa server.
+advanced	Higit pang opsyon
 hint_import_key	Mag-paste ng pribadong key at piliin ang algorithm nito (secp256k1, ed25519, o ecdsa-p256).
 import_existing_key	Mag-import ng dati nang key
 create_new_identity	Gumawa ng bagong identity
@@ -92,15 +84,10 @@ unlock_with_biometrics	I-unlock gamit ang biometrics
 forgot_password	Nakalimutan ang password?
 delete_identity	Burahin ang identity sa device na ito
 delete_identity_warning	Buburahin nito ang iyong identity sa device na ito. Kung wala ang iyong pribadong key at ang algoritmo nito, hindi na mabubuksan kailanman ang iyong mga mensahe at contact. I-save muna ang key at ang algoritmo.
-import_keystore_backup	Mag-import ng backup ng keystore
-import_backup_body	I-paste ang buong JSON ng keystore (ang file na na-save bilang ghalbol-keystore.json). Gamitin ang parehong password ng app na inilalagay mo sa screen ng pag-unlock.
-import	I-import
-choose_keystore_backup	Piliin ang backup ng iyong keystore
 still_unlocking	Nag-a-unlock pa…
 unlocking	Nag-a-unlock…
 waiting_for_biometrics	Hinihintay ang biometrics…
 locked_hint	Ilagay ang password mo para ipakita ang mga chat. Nananatiling nakakonekta ang network.
-save_backup_first_body	Nasa device lang na ito ang identity na ito hangga't hindi ka nag-e-export ng naka-encrypt na backup. I-save ito, saka itabi nang magkasama ang file at ang password ng app mo.
 search_contacts	Maghanap ng contact…
 no_chats_yet	Wala pang chat
 no_chats_body	Mag-scan ng QR o mag-paste ng imbitasyon para magsimula ng 1:1 na chat.
@@ -147,9 +134,7 @@ display_name_title	Pangalang ipinapakita sa mga imbitasyon
 display_name_help	Opsyonal na pangalang makikita ng bisita kapag na-scan ang iyong QR. Naka-save sa device na ito.
 your_name_optional	Pangalan mo (opsyonal)
 save_display_name	I-save ang pangalang ipinapakita
-backup_title	Backup at pribadong key
 nav_show_key	Ipakita ang pribadong key
-nav_export_backup	I-export ang backup
 nav_change_password	Palitan ang password
 enable_biometric_unlock	I-on ang biometric unlock
 disable_biometric_unlock	I-off ang biometric unlock
@@ -162,7 +147,7 @@ language_body	Piliin ang wika ng app na ito. Kailangan ng mga katutubong pangala
 current_password	Kasalukuyang password
 new_password	Bagong password
 confirm_new_password	Kumpirmahin ang bagong password
-paste_keystore_backup	I-paste ang JSON backup ng keystore
+public_key	Pampublikong key
 display_name	Pangalang ipinapakita
 custom_status	Custom na status
 status_available	Available
@@ -216,14 +201,7 @@ msg_key_other_identity	Ang pribadong key na ito ay sa ibang identity.
 msg_biometric_not_available	Hindi available ang biometric unlock.
 msg_biometric_enabled	Naka-on na ang biometric unlock. Puwede kang mag-unlock mula sa screen ng identity.
 msg_identity_deleted	Nabura ang identity sa device na ito
-msg_backup_imported	Na-import ang backup
-msg_backup_saved_path	Na-save sa {path}. Itabi ang file na ito at ang password ng app mo. Ginagamit pa rin ng mga lumang backup ang password noong in-export ang mga ito.
-msg_backup_saved_downloads	Na-save sa Downloads bilang ghalbol-keystore.json (nakatabi rin sa mga file ng app). Itabi ang file na ito at ang password ng app mo. Ginagamit pa rin ng mga lumang backup ang password noong in-export ang mga ito.
-msg_backup_file_too_large	Mas malaki sa {mb} MB ang backup file
-msg_backup_paste_too_large	Mas malaki sa {mb} MB ang na-paste na backup
-msg_paste_keystore_backup	I-paste ang JSON backup ng keystore.
-msg_not_a_backup_json	Mukhang hindi ito JSON backup ng keystore ng Ghal Bol.
-msg_not_a_backup_file	Hindi JSON backup ng keystore ang file na iyon.
+msg_not_a_copy	Hindi Ghal Bol account ang file na iyon.
 msg_reveal_key_warning	Sinumang may key na ito ay makokontrol ang identity na ito.
 msg_password_changed	Napalitan ang password. Mag-export ng bagong backup. Ginagamit pa rin ng mga lumang backup ang lumang password.
 msg_enter_current_and_new	Ilagay ang kasalukuyang password at ang bagong password.
@@ -363,6 +341,7 @@ copy	Kopyahin
 edit	I-edit
 edited	Na-edit
 not_signed	Walang pirma
+not_signed_why	Walang lagda ang mensaheng ito, kaya walang makapagpapatunay sa bandang huli kung sino ang sumulat nito. Kadalasan, ipinadala ito mula sa mas lumang bersyon ng Ghal Bol.
 pin	I-pin
 unpin	I-unpin
 delete_for_me	Burahin para sa akin
@@ -382,6 +361,47 @@ report	I-report
 report_body	Isulat sa {email} kung ano ang nangyari. Maaari mo ring i-block ang taong ito.
 problem_nav	Nagkaproblema ang Ghal Bol — magpadala ng ulat
 problem_body	Sinasabi ng ulat kung saan pumalya ang app. Wala itong mga mensahe, pangalan, o key.
+
+# ——— Copies of the account ———
+copy_settings	Pagbawi sa iyong account
+copy_title	Kung mawala ang device na ito o alisin mo ang app
+copy_intro	Dito lang umiiral ang iyong account at mga contact. Walang ibang mayroon nito, kahit kami. Magtago ng kopya para mabawi mo ang mga ito.
+copy_google	Kopya sa iyong Google backup
+copy_google_body	Kusang bumabalik kapag in-install mong muli ang Ghal Bol.
+copy_need	Ang kailangan mo
+copy_google_need	Ang iyong Ghal Bol password, isang Google account, at screen lock sa teleponong ito.
+copy_who	Sino ang maaaring makakuha nito
+copy_google_who	Itinatago ng Google ang kopya pero hindi ito mabubuksan. Nakikita ng Google na gumagamit ka ng Ghal Bol.
+copy_know	Mabuting malaman
+copy_google_know	Kusang ginagawa ng telepono ang kopya, pinakamadalas na tuwing ilang oras.
+copy_file	Isang file na ikaw ang nagtatago
+copy_file_body	I-save mo ito kung saan mo gusto, halimbawa sa computer o USB stick.
+copy_file_need	Ang file at ang iyong Ghal Bol password. Gumagana rin ito sa ibang telepono o sa computer.
+copy_file_who	Tanging ang may hawak ng file at ng iyong password.
+copy_file_know	Wala rito ang mga taong idaragdag mo sa ibang pagkakataon. Mag-save ng bagong file paminsan-minsan.
+copy_messages	Isama ang iyong mga mensahe
+copy_messages_body	Kung hindi magkasya ang lahat, ang mga pinakabago ang itatago. Wala sa kopya ang mga larawan at voice message. Ang mensaheng binura para sa lahat ay nananatili rito hanggang sa susunod na kopya.
+copy_advice	Hindi sigurado? Kunin ang dalawa. Kung mawala ang isa, nasa iyo pa ang isa.
+copy_password	Tandaan ang iyong password. Kailangan mo ito para mabuksan ang kopya.
+copy_later	Puwede mo itong baguhin anumang oras sa Mga setting.
+copy_keep	Itago ang kopya ko
+copy_none	Magpatuloy nang walang kopya
+copy_none_title	Magpatuloy nang walang kopya?
+copy_none_body	Kung mawala o masira ang device na ito, o kung alisin ang app, mawawala ang iyong account at mga contact. Magsisimula ka sa bagong account, at kailangan kang idagdag muli ng mga contact mo. Walang makapagbabalik ng mga ito, kahit kami.
+copy_go_back	Bumalik at pumili ng kopya
+copy_saved	Huling na-save: {when}
+copy_never	Wala pang na-save
+copy_no_lock	Maglagay ng screen lock sa teleponong ito. Kung wala ito, walang kopyang mapupunta sa Google.
+copy_new_contacts	Mga contact na idinagdag mula noon: {n}. Wala sila sa file na iyon.
+copy_save_file	Mag-save ng bagong file
+copy_settings_note	Bawat kopya ay nabubuksan lang sa password na gamit mo noong ginawa ito.
+copy_explain	Basahin ang nagagawa ng bawat isa
+copy_welcome	Maligayang pagbabalik
+copy_found	Nakita namin ang iyong account sa iyong Google backup. Ilagay ang iyong Ghal Bol password para buksan ito.
+copy_file_found	Ito ang file ng iyong account. Ilagay ang password na gamit mo noong na-save mo ito.
+copy_open	Buksan ang account ko
+copy_use_file	Gamitin ang file ng account ko
+copy_new_account	Magsimula sa bagong account
 
 # ——— Android: the notice of the background service ———
 notify_on	Naka-on ang Ghal Bol — makakatanggap ka ng mga mensahe at tawag

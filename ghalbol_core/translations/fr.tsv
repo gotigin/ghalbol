@@ -10,7 +10,6 @@ blocked_short	Bloqués
 delivery_short	Remise
 app_log	Journal
 private_key	Clé privée
-backup_short	Sauvegarde
 password_short	Mot de passe
 about_short	À propos
 language	Langue
@@ -53,30 +52,22 @@ delivery	Stockage de remise
 log	Journal de l’app
 key	Clé privée
 key_body	Saisissez le mot de passe de l’app ci-dessous, puis affichez la clé. Faites-le uniquement dans un endroit privé.
-backup	Exporter la sauvegarde
-backup_body	Enregistre le coffre de clés chiffré. Il vous faudra toujours le mot de passe de l’app pour le déverrouiller sur un autre appareil.
 password	Changer le mot de passe
 password_body	Saisissez le mot de passe actuel de l’app, puis le nouveau deux fois. Les anciennes sauvegardes gardent l’ancien mot de passe : exportez une nouvelle sauvegarde ensuite.
 about	À propos de Ghal Bol
 about_body	Messagerie chiffrée de bout en bout. Chaque appareil garde son propre historique.
 no_status	Aucun statut
-save_backup	Enregistrez votre sauvegarde
-save_backup_body	Enregistrez la sauvegarde chiffrée avant de discuter.
 back	Retour
 join_go	Rejoindre
 add_go	Ajouter le contact
 add_short	Ajouter
 refresh	Actualiser
 show_key	Afficher la clé
-save	Enregistrer la sauvegarde
 change	Changer le mot de passe
 save_status	Enregistrer le statut
 speaker	Haut-parleur
 speaker_off	Haut-parleur désactivé
 call_direct	Direct
-must_save	Enregistrez la sauvegarde avant de continuer.
-enter_password	Saisissez d’abord le mot de passe de l’app pour cette sauvegarde.
-choose_file	Choisissez un fichier de sauvegarde du coffre de clés.
 press_back_again_exit	Appuyez de nouveau sur Retour pour quitter
 added	Contact ajouté
 saved_prefix	Enregistré
@@ -86,7 +77,8 @@ create_identity	Créer une identité
 import_identity	Importer une identité
 hint_unlock	Saisissez votre mot de passe pour déverrouiller cet appareil.
 hint_unlock_long	Saisissez votre mot de passe pour déverrouiller cet appareil. Le mot de passe de l’app chiffre votre identité sur cet appareil et n’est jamais envoyé à un serveur.
-hint_create	Choisissez un mot de passe et un algorithme. Le mot de passe de l’app chiffre votre identité sur cet appareil et n’est jamais envoyé à un serveur.
+hint_create	Choisissez un mot de passe. Le mot de passe de l’app chiffre votre identité sur cet appareil et n’est jamais envoyé à un serveur.
+advanced	Options avancées
 hint_import_key	Collez une clé privée et choisissez son algorithme (secp256k1, ed25519 ou ecdsa-p256).
 import_existing_key	Importer une clé existante
 create_new_identity	Créer une nouvelle identité
@@ -98,15 +90,10 @@ unlock_with_biometrics	Déverrouiller par biométrie
 forgot_password	Mot de passe oublié ?
 delete_identity	Supprimer l’identité de cet appareil
 delete_identity_warning	Cela supprime votre identité de cet appareil. Sans votre clé privée et son algorithme, vos messages et contacts ne pourront plus jamais être ouverts. Enregistrez d’abord la clé et l’algorithme.
-import_keystore_backup	Importer une sauvegarde du coffre de clés
-import_backup_body	Collez tout le JSON du coffre de clés (le fichier enregistré sous ghalbol-keystore.json). Utilisez le même mot de passe de l’app que sur l’écran de déverrouillage.
-import	Importer
-choose_keystore_backup	Choisissez votre sauvegarde du coffre de clés
 still_unlocking	Déverrouillage en cours…
 unlocking	Déverrouillage…
 waiting_for_biometrics	En attente de la biométrie…
 locked_hint	Saisissez votre mot de passe pour afficher les discussions. Le réseau reste connecté.
-save_backup_first_body	Cette identité n’existe que sur cet appareil tant que vous n’exportez pas de sauvegarde chiffrée. Enregistrez-la, puis gardez le fichier avec votre mot de passe de l’app.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Rechercher des contacts…
@@ -159,9 +146,7 @@ display_name_title	Nom affiché sur les invitations
 display_name_help	Nom facultatif que voient les invités en scannant votre QR. Enregistré sur cet appareil.
 your_name_optional	Votre nom (facultatif)
 save_display_name	Enregistrer le nom affiché
-backup_title	Sauvegarde et clé privée
 nav_show_key	Afficher la clé privée
-nav_export_backup	Exporter la sauvegarde
 nav_change_password	Changer le mot de passe
 enable_biometric_unlock	Activer le déverrouillage biométrique
 disable_biometric_unlock	Désactiver le déverrouillage biométrique
@@ -174,7 +159,7 @@ language_body	Choisissez la langue de l’app. Les noms natifs nécessitent les 
 current_password	Mot de passe actuel
 new_password	Nouveau mot de passe
 confirm_new_password	Confirmer le nouveau mot de passe
-paste_keystore_backup	Coller la sauvegarde JSON du coffre de clés
+public_key	Clé publique
 display_name	Nom affiché
 custom_status	Statut personnalisé
 status_available	Disponible
@@ -234,14 +219,7 @@ msg_key_other_identity	Cette clé privée appartient à une autre identité.
 msg_biometric_not_available	Le déverrouillage biométrique n’est pas disponible.
 msg_biometric_enabled	Déverrouillage biométrique activé. Vous pouvez déverrouiller depuis l’écran d’identité.
 msg_identity_deleted	Identité supprimée de cet appareil
-msg_backup_imported	Sauvegarde importée
-msg_backup_saved_path	Enregistré : {path}. Gardez ce fichier et votre mot de passe de l’app. Les anciennes sauvegardes gardent le mot de passe avec lequel elles ont été exportées.
-msg_backup_saved_downloads	Enregistré dans Téléchargements sous ghalbol-keystore.json (aussi conservé dans les fichiers de l’app). Gardez ce fichier et votre mot de passe de l’app. Les anciennes sauvegardes gardent le mot de passe avec lequel elles ont été exportées.
-msg_backup_file_too_large	Le fichier de sauvegarde dépasse {mb} MB
-msg_backup_paste_too_large	La sauvegarde collée dépasse {mb} MB
-msg_paste_keystore_backup	Collez la sauvegarde JSON du coffre de clés.
-msg_not_a_backup_json	Cela ne ressemble pas à une sauvegarde JSON du coffre de clés Ghal Bol.
-msg_not_a_backup_file	Ce fichier n’est pas une sauvegarde JSON du coffre de clés.
+msg_not_a_copy	Ce fichier n’est pas un compte Ghal Bol.
 msg_reveal_key_warning	Toute personne disposant de cette clé peut contrôler cette identité.
 msg_password_changed	Mot de passe changé. Exportez une nouvelle sauvegarde. Les anciennes sauvegardes gardent l’ancien mot de passe.
 msg_enter_current_and_new	Saisissez le mot de passe actuel et un nouveau mot de passe.
@@ -385,6 +363,7 @@ copy	Copier
 edit	Modifier
 edited	Modifié
 not_signed	Non signé
+not_signed_why	Ce message n’a pas de signature : personne ne pourra prouver plus tard qui l’a écrit. En général, il a été envoyé depuis une ancienne version de Ghal Bol.
 pin	Épingler
 unpin	Désépingler
 delete_for_me	Supprimer pour moi
@@ -404,6 +383,47 @@ report	Signaler
 report_body	Écrivez à {email} ce qui s'est passé. Vous pouvez aussi bloquer cette personne.
 problem_nav	Ghal Bol a rencontré un problème — envoyer un rapport
 problem_body	Le rapport indique où l'application a échoué. Il ne contient ni messages, ni noms, ni clés.
+
+# ——— Copies of the account ———
+copy_settings	Retrouver votre compte
+copy_title	Si vous perdez cet appareil ou supprimez l’appli
+copy_intro	Votre compte et vos contacts n’existent qu’ici. Personne d’autre ne les a, pas même nous. Gardez une copie pour pouvoir les retrouver.
+copy_google	Copie dans votre sauvegarde Google
+copy_google_body	Revient toute seule quand vous réinstallez Ghal Bol.
+copy_need	Ce qu’il vous faut
+copy_google_need	Votre mot de passe Ghal Bol, un compte Google et un verrouillage d’écran sur ce téléphone.
+copy_who	Qui pourrait y accéder
+copy_google_who	Google conserve la copie mais ne peut pas l’ouvrir. Google peut voir que vous utilisez Ghal Bol.
+copy_know	Bon à savoir
+copy_google_know	Le téléphone fait la copie tout seul, au plus toutes les quelques heures.
+copy_file	Un fichier que vous gardez
+copy_file_body	Vous l’enregistrez où vous voulez, par exemple sur un ordinateur ou une clé USB.
+copy_file_need	Le fichier et votre mot de passe Ghal Bol. Cela marche aussi sur un autre téléphone ou un ordinateur.
+copy_file_who	Seulement quelqu’un qui a à la fois le fichier et votre mot de passe.
+copy_file_know	Les personnes ajoutées plus tard n’y sont pas. Enregistrez un nouveau fichier de temps en temps.
+copy_messages	Inclure vos messages
+copy_messages_body	Si tout ne tient pas, les plus récents sont gardés. Les photos et les messages vocaux ne sont pas dans la copie. Un message supprimé pour tous y reste jusqu’à la copie suivante.
+copy_advice	Vous hésitez ? Prenez les deux. Si vous en perdez une, il vous reste l’autre.
+copy_password	Retenez votre mot de passe. Il vous le faut pour ouvrir une copie.
+copy_later	Vous pouvez changer cela à tout moment dans les Réglages.
+copy_keep	Garder ma copie
+copy_none	Continuer sans copie
+copy_none_title	Continuer sans copie ?
+copy_none_body	Si cet appareil est perdu ou cassé, ou si l’appli est supprimée, votre compte et vos contacts disparaissent. Vous repartez avec un nouveau compte et vos contacts doivent vous ajouter de nouveau. Personne ne peut vous les rendre, pas même nous.
+copy_go_back	Revenir et choisir une copie
+copy_saved	Dernier enregistrement : {when}
+copy_never	Rien d’enregistré pour l’instant
+copy_no_lock	Activez un verrouillage d’écran sur ce téléphone. Sans lui, aucune copie ne part chez Google.
+copy_new_contacts	Contacts ajoutés depuis : {n}. Ils ne sont pas dans ce fichier.
+copy_save_file	Enregistrer un nouveau fichier
+copy_settings_note	Chaque copie s’ouvre seulement avec le mot de passe que vous aviez quand elle a été faite.
+copy_explain	Lire ce que fait chacune
+copy_welcome	Bon retour
+copy_found	Nous avons trouvé votre compte dans votre sauvegarde Google. Saisissez votre mot de passe Ghal Bol pour l’ouvrir.
+copy_file_found	Voici votre fichier de compte. Saisissez le mot de passe que vous aviez quand vous l’avez enregistré.
+copy_open	Ouvrir mon compte
+copy_use_file	Utiliser mon fichier de compte
+copy_new_account	Commencer avec un nouveau compte
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol est actif — vous pouvez recevoir des messages et des appels

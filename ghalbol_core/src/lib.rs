@@ -116,6 +116,7 @@ mod linux_network;
 // Built for tests everywhere so its classifier is covered on Linux CI.
 #[cfg(any(target_os = "windows", test))]
 mod windows_network;
+mod account_copy;
 pub mod message_proof;
 mod msg_v1;
 mod multiaddr_local;

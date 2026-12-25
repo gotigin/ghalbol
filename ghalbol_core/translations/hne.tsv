@@ -8,7 +8,6 @@ blocked_short	ब्लॉक करे
 delivery_short	डिलीवरी
 app_log	ऐप लॉग
 private_key	निजी चाबी
-backup_short	बैकअप
 password_short	पासवर्ड
 about_short	जानकारी
 language	भाषा
@@ -49,30 +48,22 @@ delivery	डिलीवरी स्टोरेज
 log	ऐप लॉग
 key	निजी चाबी
 key_body	खाल्हे अपन ऐप पासवर्ड लिखव, फेर चाबी देखावव। ए ला सिरिफ अकेल्ला जघा म करव।
-backup	बैकअप एक्सपोर्ट करव
-backup_body	एन्क्रिप्टेड कीस्टोर ला सहेजथे। दूसर डिवाइस म अनलॉक करे बर तभो तुंहर ऐप पासवर्ड लागही।
 password	पासवर्ड बदलव
 password_body	अभी के ऐप पासवर्ड लिखव, फेर नवा पासवर्ड दू बेर। जुन्ना बैकअप म जुन्ना पासवर्डे चलही, एकरे सेती एकर बाद नवा बैकअप एक्सपोर्ट करव।
 about	Ghal Bol के बारे म
 about_body	एंड-टू-एंड एन्क्रिप्टेड मैसेंजर। हर डिवाइस अपन गोठ-बात अलगे रखथे।
 no_status	कोनो स्टेटस नइ हे
-save_backup	अपन बैकअप सहेजव
-save_backup_body	चैट ले पहिली एन्क्रिप्टेड बैकअप सहेजव।
 back	पाछू
 join_go	जुड़व
 add_go	संपर्क जोड़व
 add_short	जोड़व
 refresh	ताजा करव
 show_key	चाबी देखावव
-save	बैकअप सहेजव
 change	पासवर्ड बदलव
 save_status	स्टेटस सहेजव
 speaker	स्पीकर
 speaker_off	स्पीकर बंद
 call_direct	सीधा
-must_save	आघू बढ़े ले पहिली बैकअप सहेजव।
-enter_password	पहिली ए बैकअप के ऐप पासवर्ड लिखव।
-choose_file	कीस्टोर बैकअप फाइल चुनव।
 press_back_again_exit	बाहिर निकले बर फेर पाछू दबावव
 added	संपर्क जुड़गे
 saved_prefix	सहेजा गे
@@ -80,7 +71,8 @@ create_identity	पहचान बनावव
 import_identity	पहचान इंपोर्ट करव
 hint_unlock	ए डिवाइस ला अनलॉक करे बर अपन पासवर्ड लिखव।
 hint_unlock_long	ए डिवाइस ला अनलॉक करे बर अपन पासवर्ड लिखव। ऐप पासवर्ड ए डिवाइस म तुंहर पहचान ला एन्क्रिप्ट करथे अउ कभू सर्वर म नइ भेजे जाय।
-hint_create	पासवर्ड अउ एल्गोरिदम चुनव। ऐप पासवर्ड ए डिवाइस म तुंहर पहचान ला एन्क्रिप्ट करथे अउ कभू सर्वर म नइ भेजे जाय।
+hint_create	एक पासवर्ड चुनव। ऐप पासवर्ड ए डिवाइस म तुंहर पहचान ला एन्क्रिप्ट करथे अउ कभू सर्वर म नइ भेजे जाय।
+advanced	उन्नत विकल्प
 hint_import_key	निजी चाबी चिपकावव अउ ओकर एल्गोरिदम चुनव (secp256k1, ed25519 या ecdsa-p256)।
 import_existing_key	पहिली ले बने चाबी इंपोर्ट करव
 create_new_identity	नवा पहचान बनावव
@@ -92,15 +84,10 @@ unlock_with_biometrics	बायोमेट्रिक ले अनलॉक 
 forgot_password	पासवर्ड भुला गे?
 delete_identity	ए डिवाइस ले पहचान मिटावव
 delete_identity_warning	एकर ले तुंहर पहचान ए डिवाइस ले मिट जाही। निजी चाबी अउ ओकर एल्गोरिदम के बिना तुंहर संदेश अउ संपर्क फेर कभू नइ खुलय। पहिली चाबी अउ एल्गोरिदम ला सहेज लव।
-import_keystore_backup	कीस्टोर बैकअप इंपोर्ट करव
-import_backup_body	पूरा कीस्टोर JSON चिपकावव (जऊन फाइल ghalbol-keystore.json नाव ले सहेजे हे)। उहीच ऐप पासवर्ड लगावव जऊन अनलॉक स्क्रीन म लिखथव।
-import	इंपोर्ट करव
-choose_keystore_backup	अपन कीस्टोर बैकअप चुनव
 still_unlocking	अभी घलो अनलॉक होवत हे…
 unlocking	अनलॉक होवत हे…
 waiting_for_biometrics	बायोमेट्रिक के अगोरा हे…
 locked_hint	चैट देखे बर अपन पासवर्ड लिखव। नेटवर्क जुड़े रहिथे।
-save_backup_first_body	जब तक तुमन एन्क्रिप्टेड बैकअप एक्सपोर्ट नइ करहू, ए पहचान सिरिफ इही डिवाइस म रइही। बैकअप सहेजव, फेर फाइल अउ ऐप पासवर्ड संगे-संग सम्हाल के रखव।
 search_contacts	संपर्क खोजव…
 no_chats_yet	अभी कोनो चैट नइ हे
 no_chats_body	1:1 चैट सुरू करे बर QR स्कैन करव या नेवता चिपकावव।
@@ -147,9 +134,7 @@ display_name_title	नेवता म देखाए के नाव
 display_name_help	मरजी के नाव, जऊन पहुना मन तुंहर QR स्कैन करे म देखहीं। इही डिवाइस म सहेजे रहिथे।
 your_name_optional	तुंहर नाव (मरजी ले)
 save_display_name	देखाए के नाव सहेजव
-backup_title	बैकअप अउ निजी चाबी
 nav_show_key	निजी चाबी देखावव
-nav_export_backup	बैकअप एक्सपोर्ट करव
 nav_change_password	पासवर्ड बदलव
 enable_biometric_unlock	बायोमेट्रिक अनलॉक चालू करव
 disable_biometric_unlock	बायोमेट्रिक अनलॉक बंद करव
@@ -162,7 +147,7 @@ language_body	ए ऐप बर भाषा चुनव। अपन लिप
 current_password	अभी के पासवर्ड
 new_password	नवा पासवर्ड
 confirm_new_password	नवा पासवर्ड पक्का करव
-paste_keystore_backup	कीस्टोर JSON बैकअप चिपकावव
+public_key	सार्वजनिक चाबी
 display_name	देखाए के नाव
 custom_status	अपन स्टेटस
 status_available	उपलब्ध
@@ -216,14 +201,7 @@ msg_key_other_identity	ए निजी चाबी कोनो दूसर �
 msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नइ हे।
 msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू होगे। तुमन पहचान वाले स्क्रीन ले अनलॉक कर सकथव।
 msg_identity_deleted	पहचान ए डिवाइस ले मिटा दे गिस
-msg_backup_imported	बैकअप इंपोर्ट होगे
-msg_backup_saved_path	{path} म सहेजा गे। ए फाइल अउ अपन ऐप पासवर्ड सम्हाल के रखव। जुन्ना बैकअप उहीच पासवर्ड ले खुलही जेकर ले ओमन एक्सपोर्ट होए रिहिन।
-msg_backup_saved_downloads	डाउनलोड म ghalbol-keystore.json नाव ले सहेजा गे (ऐप के फाइल म घलो रखे हे)। ए फाइल अउ अपन ऐप पासवर्ड सम्हाल के रखव। जुन्ना बैकअप उहीच पासवर्ड ले खुलही जेकर ले ओमन एक्सपोर्ट होए रिहिन।
-msg_backup_file_too_large	बैकअप फाइल {mb} MB ले बड़े हे
-msg_backup_paste_too_large	चिपकाए बैकअप {mb} MB ले बड़े हे
-msg_paste_keystore_backup	कीस्टोर JSON बैकअप चिपकावव।
-msg_not_a_backup_json	ए ह Ghal Bol कीस्टोर बैकअप JSON कस नइ लागत हे।
-msg_not_a_backup_file	ए फाइल ह कीस्टोर बैकअप JSON नो हे।
+msg_not_a_copy	वो फाइल Ghal Bol के खाता नोहय।
 msg_reveal_key_warning	जेकर तीर ए चाबी होही, ओ ह ए पहचान ला चला सकथे।
 msg_password_changed	पासवर्ड बदलगे। नवा बैकअप एक्सपोर्ट करव। जुन्ना बैकअप म अभी घलो जुन्ना पासवर्डे चलही।
 msg_enter_current_and_new	अभी के पासवर्ड अउ नवा पासवर्ड लिखव।
@@ -363,6 +341,7 @@ copy	कॉपी करव
 edit	बदलव
 edited	बदले गे हे
 not_signed	बिना दस्तखत के
+not_signed_why	ए संदेश म दस्तखत नइ हे, एकरे सेती बाद म कोनो साबित नइ कर सकय कि एला कोन लिखिस। आम तौर म एकर मतलब हे कि ए Ghal Bol के जुन्ना वर्जन ले भेजे गे रिहिस।
 pin	पिन करव
 unpin	पिन हटावव
 delete_for_me	मोर बर मिटावव
@@ -382,6 +361,47 @@ report	सिकायत करव
 report_body	का होइस, {email} म लिखव। तुमन ए मनखे ला ब्लॉक घलो कर सकथव।
 problem_nav	Ghal Bol म गड़बड़ होय रिहिस — रिपोर्ट भेजव
 problem_body	रिपोर्ट बताथे कि ऐप कहाँ बिगड़िस। एमा कोनो संदेस, नाम या चाबी नइ हे।
+
+# ——— Copies of the account ———
+copy_settings	अपन खाता वापस पाना
+copy_title	कहूँ ए डिवाइस गँवा जाय या तुमन ऐप हटा दव
+copy_intro	तुंहर खाता अउ संपर्क सिरिफ इहें हे। अउ काकरो कना नइ हे, हमर कना घलो नइ। एक कॉपी रखव, ताकि वापस पा सकव।
+copy_google	तुंहर Google बैकअप म कॉपी
+copy_google_body	Ghal Bol फेर इंस्टॉल करे ले अपने आप वापस आ जाथे।
+copy_need	तुमन ला का चाही
+copy_google_need	तुंहर Ghal Bol पासवर्ड, एक Google खाता अउ ए फोन म स्क्रीन लॉक।
+copy_who	एकर तक कोन पहुँच सकथे
+copy_google_who	Google कॉपी रखथे, फेर खोल नइ सकय। Google देख सकथे कि तुमन Ghal Bol चलाथव।
+copy_know	जानना बने हे
+copy_google_know	फोन कॉपी अपने आप बनाथे, जादा ले जादा हर कुछ घंटा म।
+copy_file	एक फाइल जेला तुमन रखव
+copy_file_body	जिहाँ मन करे उहाँ सहेजव, जइसे कंप्यूटर या USB म।
+copy_file_need	फाइल अउ तुंहर Ghal Bol पासवर्ड। ए दूसर फोन या कंप्यूटर म घलो चलथे।
+copy_file_who	सिरिफ वो जेकर कना फाइल अउ तुंहर पासवर्ड दूनो हे।
+copy_file_know	बाद म जोड़े मनखे एमा नइ रहंय। बीच-बीच म नवा फाइल सहेजव।
+copy_messages	अपन संदेश शामिल करव
+copy_messages_body	सब नइ समाय त सबले नवा रखे जाथे। फोटो अउ आवाज वाले संदेश कॉपी म नइ रहय। सबो बर मिटाए संदेश अगला कॉपी तक एमा रहिथे।
+copy_advice	पक्का नइ हे? दूनो लव। एक गँवा जाही त दूसर रइही।
+copy_password	अपन पासवर्ड सुरता रखव। कॉपी खोले बर ए चाही।
+copy_later	तुमन एला कभू घलो सेटिंग म बदल सकथव।
+copy_keep	मोर कॉपी रखव
+copy_none	बिना कॉपी के आगू बढ़व
+copy_none_title	बिना कॉपी के आगू बढ़व?
+copy_none_body	कहूँ ए डिवाइस गँवा जाय या बिगड़ जाय, या ऐप हटा दे जाय, त तुंहर खाता अउ संपर्क चल दिही। तुमन नवा खाता ले सुरू करहू अउ संपर्क मन ला तुमन ला फेर जोड़े बर परही। कोनो ओमन ला वापस नइ ला सकय, हमू मन नइ।
+copy_go_back	वापस जाके कॉपी चुनव
+copy_saved	पिछला बेर सहेजे: {when}
+copy_never	अभी कुछु नइ सहेजे हे
+copy_no_lock	ए फोन म स्क्रीन लॉक लगावव। ओकर बिना कोनो कॉपी Google कना नइ जाय।
+copy_new_contacts	तब ले जोड़े संपर्क: {n}। वोमन वो फाइल म नइ हें।
+copy_save_file	नवा फाइल सहेजव
+copy_settings_note	हर कॉपी सिरिफ ओही पासवर्ड ले खुलथे जउन ओला बनात बेर तुंहर रिहिस।
+copy_explain	पढ़व कि हर एक का करथे
+copy_welcome	वापसी म स्वागत हे
+copy_found	तुंहर खाता तुंहर Google बैकअप म मिलिस। एला खोले बर अपन Ghal Bol पासवर्ड लिखव।
+copy_file_found	ए तुंहर खाता फाइल हे। वो पासवर्ड लिखव जउन एला सहेजत बेर रिहिस।
+copy_open	मोर खाता खोलव
+copy_use_file	मोर खाता फाइल चलावव
+copy_new_account	नवा खाता ले सुरू करव
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol चालू हे — तुमन संदेस अउ कॉल पा सकथव

@@ -69,6 +69,13 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - 2026-12-25: `msg_no_app_for_file` (no app can open a received file) added to every pack by Claude. Not
   reviewed. Least sure: the same packs, and `brx`, `tcy`, `qu`. `fmt_error_detail` is gone: technical English no
   longer follows an error.
+- 2026-12-24: the texts about getting an account back were added to every pack: all `copy_*` keys,
+  `not_signed_why` and `msg_not_a_copy` (41 texts, unread by native speakers). They must stay easy to
+  read and never say "private key" or "algorithm". The older texts about a keystore backup are gone.
+  Least sure: `lep`, `trp`, `sat`, `mni`, `grt`, `kha`, `gn`, `qu`, `tcy`, `brx`, `ks`, `dv`, `bo`.
+  Those who can read one of them should check `copy_none_body` first, because it warns of a loss.
+- 2026-12-24: `advanced` was added, and the first sentence of `hint_create` no longer names the algorithm
+  (unread by native speakers).
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.

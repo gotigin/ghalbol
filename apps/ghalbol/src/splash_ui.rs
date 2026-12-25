@@ -170,10 +170,11 @@ script_mod! {
                                     draw_text.max_lines: 6
                                 }
                                 View{
-                                    width: Fit
+                                    width: Fill
                                     height: Fit
-                                    flow: Right
+                                    flow: Right{wrap: true}
                                     spacing: 8
+                                    align: Align{x: 0.5}
                                     setup_terms_button := LinkBtn{ text: "" }
                                     setup_privacy_button := LinkBtn{ text: "" }
                                 }
@@ -195,6 +196,7 @@ script_mod! {
                                 }
                                 secret_eye := Quiet{ text: "Show" }
                             }
+                            advanced_button := StackSecondaryBtn{ text: "Advanced" visible: false }
                             // Full-width HScroll — never stack these as Fill-width Down rows
                             // (that removes horizontal pan on Android).
                             algo_row := HScroll{
@@ -283,7 +285,8 @@ script_mod! {
                             }
                             // Well apart from the buttons people use every day.
                             delete_button := StackStopBtn{ margin: Inset{top: 40.} text: "Delete identity on this device" }
-                            import_backup_button := StackSecondaryBtn{ text: "Import keystore backup" }
+                            use_file_button := StackSecondaryBtn{ text: "Use my account file" }
+                            new_account_button := StackSecondaryBtn{ text: "Start with a new account" visible: false }
                             }
                             }
                         }
@@ -1031,6 +1034,16 @@ script_mod! {
                                         max_lines: 1
                                         text_overflow: Ellipsis
                                     }
+                                    // What "Not signed" means, for a message that is not.
+                                    message_unsigned := Label{
+                                        visible: false
+                                        width: Fill
+                                        flow: Right{wrap: true}
+                                        padding: Inset{left: 20. right: 20. top: 0. bottom: 8.}
+                                        text: ""
+                                        draw_text.color: #5A6B7D
+                                        draw_text.text_style.font_size: 13
+                                    }
                                     // Rendered apart from the panel: a render applies the declared
                                     // `visible: false` again.
                                     message_choices := View{
@@ -1348,14 +1361,14 @@ script_mod! {
                                 hide_address_warning_lbl := WarningText{
                                     text: "This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted."
                                 }
-                                backup_title_lbl := Selectable{
-                                    text: "Backup and private key"
+                                copies_button := HubDestBtn{ text: "Getting your account back" }
+                                key_title_lbl := Selectable{
+                                    text: "Private key"
                                     draw_text.color: #0B1220
                                     draw_text.text_style.font_size: 16
                                 }
                                 ActionStack{
                                     key_button := StackSecondaryBtn{ text: "Show private key" }
-                                    backup_button := StackSecondaryBtn{ text: "Export backup" }
                                     password_button := StackSecondaryBtn{ text: "Change password" }
                                     key_copy_button := StackSecondaryBtn{ text: "Copy public key" }
                                 }
@@ -1532,6 +1545,70 @@ script_mod! {
                                         }
                                 }
                             }
+                            // Copies of the account: to choose from, and later in Settings.
+                            copies_box := View{
+                                visible: false
+                                width: Fill
+                                height: Fit
+                                flow: Down
+                                spacing: 14
+                                google_card := CopyCard{
+                                    google_know := CopyFact{}
+                                    google_switch := Switch{ text: "" }
+                                    // Text alone can't be hidden, so it sits in a view.
+                                    google_kept := View{
+                                        width: Fill
+                                        height: Fit
+                                        google_state_lbl := Selectable{ text: "" }
+                                    }
+                                    google_facts := View{
+                                        width: Fill
+                                        height: Fit
+                                        flow: Down
+                                        spacing: 12
+                                        google_body_lbl := Selectable{ text: "" }
+                                        google_need := CopyFact{}
+                                        google_who := CopyFact{}
+                                    }
+                                }
+                                file_card := CopyCard{
+                                    file_switch := Switch{ text: "" }
+                                    file_kept := View{
+                                        width: Fill
+                                        height: Fit
+                                        flow: Down
+                                        spacing: 8
+                                        file_title_lbl := Selectable{ text: "" }
+                                        file_state_lbl := Selectable{
+                                            text: ""
+                                            draw_text.color: #3B4A5E
+                                        }
+                                    }
+                                    file_facts := View{
+                                        width: Fill
+                                        height: Fit
+                                        flow: Down
+                                        spacing: 12
+                                        file_body_lbl := Selectable{ text: "" }
+                                        file_need := CopyFact{}
+                                        file_who := CopyFact{}
+                                        file_know := CopyFact{}
+                                    }
+                                    file_save_button := StackSecondaryBtn{ text: "" }
+                                }
+                                messages_card := CopyCard{
+                                    messages_switch := Switch{ text: "" }
+                                    messages_body_lbl := Selectable{
+                                        text: ""
+                                        draw_text.text_style.font_size: 13
+                                    }
+                                }
+                                copies_note_lbl := Selectable{
+                                    text: ""
+                                    draw_text.color: #3B4A5E
+                                }
+                                copies_explain_button := StackSecondaryBtn{ text: "" }
+                            }
                             invite_frame := SolidView{
                                 visible: false
                                 show_bg: true
@@ -1611,6 +1688,7 @@ script_mod! {
                             }
                         }
                         sheet_action := StackPrimaryBtn{ text: "Save" }
+                        no_copy_button := StackSecondaryBtn{ text: "" visible: false }
                         }
                     }
                     // One photo of the chat, full screen, without leaving the app.

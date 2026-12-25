@@ -65,6 +65,9 @@ pub struct PreferencesV1 {
     /// Chat list beside an open room, in layout pixels. `None`: the app decides.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chat_list_width: Option<f64>,
+    /// Sealed from the start, so there is never a readable one.
+    #[serde(skip)]
+    copies: CopySettings,
     /// The file or its sealed part does not open, so `hide_address` may be missing.
     #[serde(skip)]
     unreadable: bool,
@@ -85,6 +88,27 @@ struct PrivatePreferences {
     hide_address: bool,
     #[serde(default)]
     chat_list_width: Option<f64>,
+    #[serde(default)]
+    copies: CopySettings,
+}
+
+/// Which copies of the account the person keeps ([`crate::account_copy`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub(crate) struct CopySettings {
+    /// A copy in the Google backup of this phone.
+    pub google: bool,
+    /// Messages are in the copies too.
+    pub messages: bool,
+    /// When an account file was saved last.
+    pub file_at_ms: Option<i64>,
+}
+
+impl Default for CopySettings {
+    /// No copy until the person chooses one; messages are in it unless they take them out.
+    fn default() -> Self {
+        Self { google: false, messages: true, file_at_ms: None }
+    }
 }
 
 impl PreferencesV1 {
@@ -117,7 +141,14 @@ impl PreferencesV1 {
             self.unreadable = true;
             return;
         };
+        self.take_missing(private);
+    }
+
+    fn take_missing(&mut self, private: PrivatePreferences) {
         self.hide_address |= private.hide_address;
+        if self.copies == CopySettings::default() {
+            self.copies = private.copies;
+        }
         for (k, v) in private.peer_display_aliases {
             self.peer_display_aliases.entry(k).or_insert(v);
         }
@@ -126,15 +157,20 @@ impl PreferencesV1 {
         self.chat_list_width = self.chat_list_width.or(private.chat_list_width);
     }
 
-    /// The form that goes to disk.
-    fn sealed(&self, key: &StoreKey) -> io::Result<Self> {
-        let private = PrivatePreferences {
+    fn private(&self) -> PrivatePreferences {
+        PrivatePreferences {
             peer_display_aliases: self.peer_display_aliases.clone(),
             availability_status: self.availability_status.clone(),
             local_display_name: self.local_display_name.clone(),
             hide_address: self.hides_address(),
             chat_list_width: self.chat_list_width,
-        };
+            copies: self.copies,
+        }
+    }
+
+    /// The form that goes to disk.
+    fn sealed(&self, key: &StoreKey) -> io::Result<Self> {
+        let private = self.private();
         let sealed_private = if private == PrivatePreferences::default() {
             None
         } else {
@@ -183,6 +219,7 @@ impl Default for PreferencesV1 {
             local_display_name: None,
             hide_address: false,
             chat_list_width: None,
+            copies: CopySettings::default(),
             unreadable: false,
         }
     }
@@ -410,6 +447,51 @@ pub fn sanitize_peer_display_alias(raw: &str) -> Option<String> {
     }
     let t = t.trim().to_string();
     if t.is_empty() { None } else { Some(t) }
+}
+
+pub(crate) fn copies_get(cfg: &StorageConfig) -> Result<CopySettings, KeystoreStorageError> {
+    with_prefs_io(|| Ok(load_preferences_v1(cfg)?.copies))
+}
+
+pub(crate) fn copies_update(
+    cfg: &StorageConfig,
+    change: impl FnOnce(&mut CopySettings),
+) -> Result<(), KeystoreStorageError> {
+    with_prefs_io(|| {
+        let mut prefs = load_preferences_v1(cfg)?;
+        local_store::current_key()?;
+        change(&mut prefs.copies);
+        save_preferences_v1(cfg, &prefs)
+    })
+}
+
+/// What a copy of the account takes along. Server addresses stay behind: they belong to the install.
+#[derive(Default, Serialize, Deserialize)]
+#[serde(default)]
+struct CopiedPreferences {
+    private: PrivatePreferences,
+    ui_locale: Option<String>,
+}
+
+pub(crate) fn export_for_copy(cfg: &StorageConfig) -> Result<serde_json::Value, KeystoreStorageError> {
+    let prefs = with_prefs_io(|| load_preferences_v1(cfg))?;
+    let copied = CopiedPreferences { private: prefs.private(), ui_locale: prefs.ui_locale };
+    Ok(serde_json::to_value(copied).map_err(io::Error::other)?)
+}
+
+/// Take in the settings of [`export_for_copy`]. What was set here already stays.
+pub(crate) fn import_from_copy(
+    cfg: &StorageConfig,
+    copied: &serde_json::Value,
+) -> Result<(), KeystoreStorageError> {
+    let copied = CopiedPreferences::deserialize(copied).unwrap_or_default();
+    with_prefs_io(|| {
+        let mut prefs = load_preferences_v1(cfg)?;
+        local_store::current_key()?;
+        prefs.take_missing(copied.private);
+        prefs.ui_locale = prefs.ui_locale.or(copied.ui_locale);
+        save_preferences_v1(cfg, &sanitize_loaded_preferences(prefs)?)
+    })
 }
 
 pub fn availability_status_get(

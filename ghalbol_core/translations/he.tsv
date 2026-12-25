@@ -10,7 +10,6 @@ blocked_short	חסומים
 delivery_short	מסירה
 app_log	יומן האפליקציה
 private_key	מפתח פרטי
-backup_short	גיבוי
 password_short	סיסמה
 about_short	אודות
 language	שפה
@@ -53,30 +52,22 @@ delivery	אחסון מסירה
 log	יומן האפליקציה
 key	מפתח פרטי
 key_body	הזינו את סיסמת האפליקציה למטה, ואז הציגו את המפתח. עשו זאת רק במקום פרטי.
-backup	ייצוא גיבוי
-backup_body	שומר את מאגר המפתחות המוצפן. עדיין תצטרכו את סיסמת האפליקציה כדי לפתוח אותו במכשיר אחר.
 password	שינוי סיסמה
 password_body	הקלידו את סיסמת האפליקציה הנוכחית, ואז את הסיסמה החדשה פעמיים. גיבויים ישנים נשארים עם הסיסמה הישנה, לכן ייצאו גיבוי חדש אחרי השינוי.
 about	אודות Ghal Bol
 about_body	אפליקציית הודעות עם הצפנה מקצה לקצה. כל מכשיר שומר היסטוריית שיחות משלו.
 no_status	לא הוגדר סטטוס
-save_backup	שמרו את הגיבוי
-save_backup_body	שמרו את הגיבוי המוצפן לפני השימוש בצ׳אט.
 back	חזרה
 join_go	הצטרף
 add_go	הוסף איש קשר
 add_short	הוסף
 refresh	רענן
 show_key	הצג מפתח
-save	שמור גיבוי
 change	שנה סיסמה
 save_status	שמור סטטוס
 speaker	רמקול
 speaker_off	כבה רמקול
 call_direct	ישיר
-must_save	שמרו את הגיבוי לפני שממשיכים.
-enter_password	קודם הזינו את סיסמת האפליקציה של הגיבוי הזה.
-choose_file	בחרו קובץ גיבוי של מאגר המפתחות.
 press_back_again_exit	לחצו שוב על „חזרה” כדי לצאת
 added	איש הקשר נוסף
 saved_prefix	נשמר
@@ -86,7 +77,8 @@ create_identity	יצירת זהות
 import_identity	ייבוא זהות
 hint_unlock	הזינו את הסיסמה כדי לפתוח את המכשיר הזה.
 hint_unlock_long	הזינו את הסיסמה כדי לפתוח את המכשיר הזה. סיסמת האפליקציה מצפינה את הזהות שלכם במכשיר הזה ולעולם לא נשלחת לשרת.
-hint_create	בחרו סיסמה ואלגוריתם. סיסמת האפליקציה מצפינה את הזהות שלכם במכשיר הזה ולעולם לא נשלחת לשרת.
+hint_create	בחרו סיסמה. סיסמת האפליקציה מצפינה את הזהות שלכם במכשיר הזה ולעולם לא נשלחת לשרת.
+advanced	אפשרויות מתקדמות
 hint_import_key	הדביקו מפתח פרטי ובחרו את האלגוריתם שלו (secp256k1, ed25519 או ecdsa-p256).
 import_existing_key	ייבוא מפתח קיים
 create_new_identity	יצירת זהות חדשה
@@ -98,15 +90,10 @@ unlock_with_biometrics	פתיחה בזיהוי ביומטרי
 forgot_password	שכחתם את הסיסמה?
 delete_identity	מחיקת הזהות מהמכשיר הזה
 delete_identity_warning	הפעולה הזו מוחקת את הזהות שלכם מהמכשיר הזה. בלי המפתח הפרטי והאלגוריתם שלו לא ניתן יהיה לפתוח שוב לעולם את ההודעות ואנשי הקשר שלכם. שמרו קודם את המפתח ואת האלגוריתם.
-import_keystore_backup	ייבוא גיבוי של מאגר המפתחות
-import_backup_body	הדביקו את כל ה‑JSON של מאגר המפתחות (הקובץ שנשמר בשם ghalbol-keystore.json). השתמשו באותה סיסמת אפליקציה שאתם מזינים במסך הפתיחה.
-import	ייבא
-choose_keystore_backup	בחרו את גיבוי מאגר המפתחות שלכם
 still_unlocking	עדיין פותח…
 unlocking	פותח…
 waiting_for_biometrics	ממתין לזיהוי ביומטרי…
 locked_hint	הזינו את הסיסמה כדי להציג את הצ׳אטים. החיבור לרשת נשאר פעיל.
-save_backup_first_body	הזהות הזו קיימת רק במכשיר הזה עד שתייצאו גיבוי מוצפן. שמרו אותו, ואז החזיקו את הקובץ ואת סיסמת האפליקציה יחד.
 
 # ——— Hub, chats and contacts ———
 search_contacts	חיפוש אנשי קשר…
@@ -159,9 +146,7 @@ display_name_title	שם תצוגה בהזמנות
 display_name_help	שם אופציונלי שאורחים רואים כשהם סורקים את ה‑QR שלכם. נשמר במכשיר הזה.
 your_name_optional	השם שלכם (אופציונלי)
 save_display_name	שמור שם תצוגה
-backup_title	גיבוי ומפתח פרטי
 nav_show_key	הצגת המפתח הפרטי
-nav_export_backup	ייצוא גיבוי
 nav_change_password	שינוי סיסמה
 enable_biometric_unlock	הפעלת פתיחה ביומטרית
 disable_biometric_unlock	השבתת פתיחה ביומטרית
@@ -174,7 +159,7 @@ language_body	בחרו את השפה של האפליקציה. שמות השפו�
 current_password	סיסמה נוכחית
 new_password	סיסמה חדשה
 confirm_new_password	אימות הסיסמה החדשה
-paste_keystore_backup	הדבקת גיבוי JSON של מאגר המפתחות
+public_key	מפתח ציבורי
 display_name	שם תצוגה
 custom_status	סטטוס מותאם אישית
 status_available	זמין
@@ -234,14 +219,7 @@ msg_key_other_identity	המפתח הפרטי הזה שייך לזהות אחרת
 msg_biometric_not_available	פתיחה ביומטרית אינה זמינה.
 msg_biometric_enabled	הפתיחה הביומטרית הופעלה. אפשר לפתוח ממסך הזהות.
 msg_identity_deleted	הזהות נמחקה מהמכשיר הזה
-msg_backup_imported	הגיבוי יובא
-msg_backup_saved_path	נשמר ב‑{path}. שמרו את הקובץ הזה ואת סיסמת האפליקציה. גיבויים ישנים נשארים עם הסיסמה שאיתה יוצאו.
-msg_backup_saved_downloads	נשמר בהורדות בשם ghalbol-keystore.json (וגם בקבצי האפליקציה). שמרו את הקובץ הזה ואת סיסמת האפליקציה. גיבויים ישנים נשארים עם הסיסמה שאיתה יוצאו.
-msg_backup_file_too_large	קובץ הגיבוי גדול מ‑{mb} MB
-msg_backup_paste_too_large	הטקסט המודבק של הגיבוי גדול מ‑{mb} MB
-msg_paste_keystore_backup	הדביקו את גיבוי ה‑JSON של מאגר המפתחות.
-msg_not_a_backup_json	זה לא נראה כמו גיבוי JSON של מאגר המפתחות של Ghal Bol.
-msg_not_a_backup_file	הקובץ הזה אינו גיבוי JSON של מאגר מפתחות.
+msg_not_a_copy	הקובץ הזה אינו חשבון של Ghal Bol.
 msg_reveal_key_warning	כל מי שיש לו את המפתח הזה יכול לשלוט בזהות הזו.
 msg_password_changed	הסיסמה שונתה. ייצאו גיבוי חדש. גיבויים ישנים נשארים עם הסיסמה הישנה.
 msg_enter_current_and_new	הזינו את הסיסמה הנוכחית וסיסמה חדשה.
@@ -385,6 +363,7 @@ copy	העתק
 edit	עריכה
 edited	נערך
 not_signed	ללא חתימה
+not_signed_why	להודעה הזו אין חתימה, ולכן אי אפשר יהיה להוכיח אחר כך מי כתב אותה. בדרך כלל זה אומר שהיא נשלחה מגרסה ישנה יותר של Ghal Bol.
 pin	הצמד
 unpin	בטל הצמדה
 delete_for_me	מחק אצלי
@@ -404,6 +383,47 @@ report	דיווח
 report_body	כתבו אל {email} מה קרה. אפשר גם לחסום אדם זה.
 problem_nav	הייתה בעיה ב-Ghal Bol — שליחת דוח
 problem_body	הדוח אומר היכן האפליקציה נכשלה. אין בו הודעות, שמות או מפתחות.
+
+# ——— Copies of the account ———
+copy_settings	לקבל את החשבון בחזרה
+copy_title	אם תאבדו את המכשיר הזה או תסירו את האפליקציה
+copy_intro	החשבון ואנשי הקשר שלכם נמצאים רק כאן. אין אותם לאף אחד אחר, גם לא לנו. שמרו עותק, כדי שתוכלו לקבל אותם בחזרה.
+copy_google	עותק בגיבוי Google שלכם
+copy_google_body	חוזר מעצמו כשמתקינים שוב את Ghal Bol.
+copy_need	מה צריך
+copy_google_need	סיסמת Ghal Bol שלכם, חשבון Google ונעילת מסך בטלפון הזה.
+copy_who	מי יכול להגיע אליו
+copy_google_who	Google שומרת את העותק אבל לא יכולה לפתוח אותו. Google יכולה לראות שאתם משתמשים ב-Ghal Bol.
+copy_know	טוב לדעת
+copy_google_know	הטלפון יוצר את העותק בעצמו, לכל היותר פעם בכמה שעות.
+copy_file	קובץ שאתם שומרים
+copy_file_body	שומרים אותו היכן שרוצים, למשל במחשב או בזיכרון USB.
+copy_file_need	הקובץ וסיסמת Ghal Bol שלכם. זה עובד גם בטלפון אחר או במחשב.
+copy_file_who	רק מי שיש לו גם את הקובץ וגם את הסיסמה שלכם.
+copy_file_know	אנשים שתוסיפו אחר כך לא נמצאים בו. שמרו קובץ חדש מדי פעם.
+copy_messages	לכלול את ההודעות שלכם
+copy_messages_body	אם לא הכול נכנס, נשמרות החדשות ביותר. תמונות והודעות קוליות אינן בעותק. הודעה שנמחקה אצל כולם נשארת בו עד העותק הבא.
+copy_advice	לא בטוחים? קחו את שניהם. אם אחד יאבד, עדיין יש לכם את השני.
+copy_password	זכרו את הסיסמה. היא נחוצה כדי לפתוח עותק.
+copy_later	אפשר לשנות זאת בכל עת בהגדרות.
+copy_keep	לשמור את העותק שלי
+copy_none	להמשיך בלי עותק
+copy_none_title	להמשיך בלי עותק?
+copy_none_body	אם המכשיר הזה יאבד או יתקלקל, או אם האפליקציה תוסר, החשבון ואנשי הקשר שלכם ייעלמו. תתחילו עם חשבון חדש, ואנשי הקשר יצטרכו להוסיף אתכם שוב. אף אחד לא יכול להחזיר לכם אותם, גם לא אנחנו.
+copy_go_back	לחזור ולבחור עותק
+copy_saved	נשמר לאחרונה: {when}
+copy_never	עוד לא נשמר דבר
+copy_no_lock	הגדירו נעילת מסך בטלפון הזה. בלעדיה שום עותק לא נשלח ל-Google.
+copy_new_contacts	אנשי קשר שנוספו מאז: {n}. הם לא בקובץ הזה.
+copy_save_file	לשמור קובץ חדש
+copy_settings_note	כל עותק נפתח רק עם הסיסמה שהייתה לכם כשנוצר.
+copy_explain	לקרוא מה כל אחד עושה
+copy_welcome	ברוכים השבים
+copy_found	מצאנו את החשבון שלכם בגיבוי Google שלכם. הזינו את סיסמת Ghal Bol כדי לפתוח אותו.
+copy_file_found	זה קובץ החשבון שלכם. הזינו את הסיסמה שהייתה לכם כששמרתם אותו.
+copy_open	לפתוח את החשבון שלי
+copy_use_file	להשתמש בקובץ החשבון שלי
+copy_new_account	להתחיל עם חשבון חדש
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol פועל — אפשר לקבל הודעות ושיחות

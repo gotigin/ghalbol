@@ -8,7 +8,6 @@ blocked_short	Blocați
 delivery_short	Livrare
 app_log	Jurnal aplicație
 private_key	Cheie privată
-backup_short	Copie de rezervă
 password_short	Parolă
 about_short	Despre
 language	Limbă
@@ -49,30 +48,22 @@ delivery	Spațiu de livrare
 log	Jurnal aplicație
 key	Cheie privată
 key_body	Introdu mai jos parola aplicației, apoi afișează cheia. Fă asta doar într-un loc ferit de priviri.
-backup	Exportă copia de rezervă
-backup_body	Salvează depozitul de chei criptat. Pentru a-l debloca pe alt dispozitiv ai nevoie în continuare de parola aplicației.
 password	Schimbă parola
 password_body	Scrie parola actuală a aplicației, apoi de două ori parola nouă. Copiile de rezervă mai vechi folosesc tot parola veche, așa că exportă apoi o copie nouă.
 about	Despre Ghal Bol
 about_body	Mesagerie criptată end-to-end. Fiecare dispozitiv își păstrează propriul istoric.
 no_status	Niciun status setat
-save_backup	Salvează copia de rezervă
-save_backup_body	Salvează copia de rezervă criptată înainte de a folosi chatul.
 back	Înapoi
 join_go	Alătură-te
 add_go	Adaugă contact
 add_short	Adaugă
 refresh	Reîmprospătează
 show_key	Afișează cheia
-save	Salvează copia
 change	Schimbă parola
 save_status	Salvează statusul
 speaker	Difuzor
 speaker_off	Difuzor oprit
 call_direct	Direct
-must_save	Salvează copia de rezervă înainte de a continua.
-enter_password	Introdu mai întâi parola aplicației pentru această copie de rezervă.
-choose_file	Alege un fișier de rezervă al depozitului de chei.
 press_back_again_exit	Apasă din nou Înapoi pentru a ieși
 added	Contact adăugat
 saved_prefix	Salvat
@@ -80,7 +71,8 @@ create_identity	Creează identitate
 import_identity	Importă identitate
 hint_unlock	Introdu parola pentru a debloca acest dispozitiv.
 hint_unlock_long	Introdu parola pentru a debloca acest dispozitiv. Parola aplicației îți criptează identitatea pe acest dispozitiv și nu este trimisă niciodată unui server.
-hint_create	Alege o parolă și un algoritm. Parola aplicației îți criptează identitatea pe acest dispozitiv și nu este trimisă niciodată unui server.
+hint_create	Alege o parolă. Parola aplicației îți criptează identitatea pe acest dispozitiv și nu este trimisă niciodată unui server.
+advanced	Opțiuni avansate
 hint_import_key	Lipește o cheie privată și alege algoritmul ei (secp256k1, ed25519 sau ecdsa-p256).
 import_existing_key	Importă o cheie existentă
 create_new_identity	Creează o identitate nouă
@@ -92,15 +84,10 @@ unlock_with_biometrics	Deblochează biometric
 forgot_password	Ai uitat parola?
 delete_identity	Șterge identitatea de pe acest dispozitiv
 delete_identity_warning	Aceasta șterge identitatea ta de pe acest dispozitiv. Fără cheia privată și algoritmul ei, mesajele și contactele tale nu vor mai putea fi deschise niciodată. Salvează mai întâi cheia și algoritmul.
-import_keystore_backup	Importă copia depozitului de chei
-import_backup_body	Lipește întregul JSON al depozitului de chei (fișierul salvat ca ghalbol-keystore.json). Folosește aceeași parolă a aplicației pe care o introduci la deblocare.
-import	Importă
-choose_keystore_backup	Alege copia de rezervă a depozitului de chei
 still_unlocking	Încă se deblochează…
 unlocking	Se deblochează…
 waiting_for_biometrics	Se așteaptă biometria…
 locked_hint	Introdu parola pentru a vedea chaturile. Conexiunea la rețea rămâne activă.
-save_backup_first_body	Această identitate există doar pe acest dispozitiv până exporți o copie de rezervă criptată. Salveaz-o, apoi păstrează fișierul împreună cu parola aplicației.
 search_contacts	Caută contacte…
 no_chats_yet	Încă nu ai chaturi
 no_chats_body	Scanează un QR sau lipește o invitație pentru a începe un chat 1:1.
@@ -147,9 +134,7 @@ display_name_title	Nume afișat în invitații
 display_name_help	Nume opțional pe care îl văd invitații când îți scanează QR-ul. Salvat pe acest dispozitiv.
 your_name_optional	Numele tău (opțional)
 save_display_name	Salvează numele afișat
-backup_title	Copie de rezervă și cheie privată
 nav_show_key	Afișează cheia privată
-nav_export_backup	Exportă copia de rezervă
 nav_change_password	Schimbă parola
 enable_biometric_unlock	Activează deblocarea biometrică
 disable_biometric_unlock	Dezactivează deblocarea biometrică
@@ -162,7 +147,7 @@ language_body	Alege limba aplicației. Numele în scrierea originală au nevoie 
 current_password	Parola actuală
 new_password	Parola nouă
 confirm_new_password	Confirmă parola nouă
-paste_keystore_backup	Lipește copia JSON a depozitului de chei
+public_key	Cheie publică
 display_name	Nume afișat
 custom_status	Status personalizat
 status_available	Disponibil
@@ -216,14 +201,7 @@ msg_key_other_identity	Această cheie privată aparține altei identități.
 msg_biometric_not_available	Deblocarea biometrică nu este disponibilă.
 msg_biometric_enabled	Deblocarea biometrică este activată. Poți debloca din ecranul de identitate.
 msg_identity_deleted	Identitatea a fost ștearsă de pe acest dispozitiv
-msg_backup_imported	Copia de rezervă a fost importată
-msg_backup_saved_path	Salvat în {path}. Păstrează acest fișier și parola aplicației. Copiile de rezervă mai vechi folosesc tot parola cu care au fost exportate.
-msg_backup_saved_downloads	Salvat în Descărcări ca ghalbol-keystore.json (păstrat și în fișierele aplicației). Păstrează acest fișier și parola aplicației. Copiile de rezervă mai vechi folosesc tot parola cu care au fost exportate.
-msg_backup_file_too_large	Fișierul copiei de rezervă depășește {mb} MB
-msg_backup_paste_too_large	Copia de rezervă lipită depășește {mb} MB
-msg_paste_keystore_backup	Lipește copia JSON a depozitului de chei.
-msg_not_a_backup_json	Nu pare a fi o copie JSON a depozitului de chei Ghal Bol.
-msg_not_a_backup_file	Acest fișier nu este o copie JSON a depozitului de chei.
+msg_not_a_copy	Acel fișier nu este un cont Ghal Bol.
 msg_reveal_key_warning	Oricine are această cheie poate controla această identitate.
 msg_password_changed	Parola a fost schimbată. Exportă o copie de rezervă nouă. Copiile mai vechi folosesc tot parola veche.
 msg_enter_current_and_new	Introdu parola actuală și o parolă nouă.
@@ -363,6 +341,7 @@ copy	Copiază
 edit	Editează
 edited	Editat
 not_signed	Fără semnătură
+not_signed_why	Acest mesaj nu are semnătură, așa că nimeni nu poate dovedi mai târziu cine l-a scris. De obicei înseamnă că a fost trimis dintr-o versiune mai veche de Ghal Bol.
 pin	Fixează
 unpin	Anulează fixarea
 delete_for_me	Șterge pentru mine
@@ -382,6 +361,47 @@ report	Raportează
 report_body	Scrie la {email} ce s-a întâmplat. Poți și să blochezi această persoană.
 problem_nav	Ghal Bol a avut o problemă — trimite un raport
 problem_body	Raportul spune unde a eșuat aplicația. Nu conține mesaje, nume sau chei.
+
+# ——— Copies of the account ———
+copy_settings	Recuperarea contului
+copy_title	Dacă pierzi acest dispozitiv sau ștergi aplicația
+copy_intro	Contul și contactele tale există doar aici. Nimeni altcineva nu le are, nici măcar noi. Păstrează o copie, ca să le poți recupera.
+copy_google	Copie în backupul tău Google
+copy_google_body	Revine singură când instalezi din nou Ghal Bol.
+copy_need	De ce ai nevoie
+copy_google_need	Parola ta Ghal Bol, un cont Google și blocarea ecranului pe acest telefon.
+copy_who	Cine ar putea ajunge la ea
+copy_google_who	Google păstrează copia, dar nu o poate deschide. Google poate vedea că folosești Ghal Bol.
+copy_know	Bine de știut
+copy_google_know	Telefonul face copia singur, cel mult la câteva ore.
+copy_file	Un fișier pe care îl păstrezi
+copy_file_body	Îl salvezi unde vrei, de exemplu pe un calculator sau pe un stick USB.
+copy_file_need	Fișierul și parola ta Ghal Bol. Merge și pe alt telefon sau pe un calculator.
+copy_file_who	Doar cineva care are și fișierul, și parola ta.
+copy_file_know	Persoanele adăugate mai târziu nu sunt în el. Salvează din când în când un fișier nou.
+copy_messages	Include mesajele tale
+copy_messages_body	Dacă nu încap toate, rămân cele mai noi. Fotografiile și mesajele vocale nu sunt în copie. Un mesaj șters pentru toți rămâne în ea până la următoarea copie.
+copy_advice	Nu ești sigur? Ia-le pe amândouă. Dacă pierzi una, o ai încă pe cealaltă.
+copy_password	Ține minte parola. Ai nevoie de ea ca să deschizi o copie.
+copy_later	Poți schimba asta oricând în Setări.
+copy_keep	Păstrează copia mea
+copy_none	Continuă fără copie
+copy_none_title	Continuă fără copie?
+copy_none_body	Dacă acest dispozitiv se pierde sau se strică, ori dacă aplicația este ștearsă, contul și contactele tale dispar. Începi cu un cont nou, iar contactele trebuie să te adauge din nou. Nimeni nu ți le poate aduce înapoi, nici măcar noi.
+copy_go_back	Înapoi, să aleg o copie
+copy_saved	Salvat ultima dată: {when}
+copy_never	Încă nimic salvat
+copy_no_lock	Setează blocarea ecranului pe acest telefon. Fără ea, nicio copie nu ajunge la Google.
+copy_new_contacts	Contacte adăugate de atunci: {n}. Nu sunt în acel fișier.
+copy_save_file	Salvează un fișier nou
+copy_settings_note	Fiecare copie se deschide doar cu parola pe care o aveai când a fost făcută.
+copy_explain	Citește ce face fiecare
+copy_welcome	Bine ai revenit
+copy_found	Am găsit contul tău în backupul tău Google. Introdu parola Ghal Bol ca să îl deschizi.
+copy_file_found	Acesta este fișierul contului tău. Introdu parola pe care o aveai când l-ai salvat.
+copy_open	Deschide contul meu
+copy_use_file	Folosește fișierul contului meu
+copy_new_account	Începe cu un cont nou
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol este pornit — poți primi mesaje și apeluri

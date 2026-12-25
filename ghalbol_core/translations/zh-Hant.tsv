@@ -10,7 +10,6 @@ blocked_short	已封鎖
 delivery_short	遞送
 app_log	應用程式記錄
 private_key	私鑰
-backup_short	備份
 password_short	密碼
 about_short	關於
 language	語言
@@ -53,30 +52,22 @@ delivery	遞送儲存空間
 log	應用程式記錄
 key	私鑰
 key_body	請在下方輸入應用程式密碼，然後顯示私鑰。請只在沒有旁人的地方操作。
-backup	匯出備份
-backup_body	儲存加密的金鑰庫。在其他裝置上解鎖時仍需要你的應用程式密碼。
 password	變更密碼
 password_body	輸入目前的應用程式密碼，再輸入兩次新密碼。舊的備份仍使用舊密碼，因此變更後請匯出新的備份。
 about	關於 Ghal Bol
 about_body	端對端加密的通訊應用程式。每部裝置各自保存自己的聊天記錄。
 no_status	未設定狀態
-save_backup	儲存你的備份
-save_backup_body	開始聊天前請先儲存加密備份。
 back	返回
 join_go	加入
 add_go	新增聯絡人
 add_short	新增
 refresh	重新整理
 show_key	顯示私鑰
-save	儲存備份
 change	變更密碼
 save_status	儲存狀態
 speaker	擴音
 speaker_off	關閉擴音
 call_direct	直連
-must_save	請先儲存備份再繼續。
-enter_password	請先輸入此備份的應用程式密碼。
-choose_file	請選擇金鑰庫備份檔案。
 press_back_again_exit	再按一次返回鍵即可離開
 added	已新增聯絡人
 saved_prefix	已儲存
@@ -86,7 +77,8 @@ create_identity	建立身分
 import_identity	匯入身分
 hint_unlock	輸入密碼以解鎖此裝置。
 hint_unlock_long	輸入密碼以解鎖此裝置。應用程式密碼會在此裝置上加密你的身分，絕不會傳送到伺服器。
-hint_create	請設定密碼並選擇演算法。應用程式密碼會在此裝置上加密你的身分，絕不會傳送到伺服器。
+hint_create	請設定密碼。應用程式密碼會在此裝置上加密你的身分，絕不會傳送到伺服器。
+advanced	進階
 hint_import_key	貼上私鑰並選擇其演算法（secp256k1、ed25519 或 ecdsa-p256）。
 import_existing_key	匯入現有私鑰
 create_new_identity	建立新身分
@@ -98,15 +90,10 @@ unlock_with_biometrics	使用生物辨識解鎖
 forgot_password	忘記密碼？
 delete_identity	刪除此裝置上的身分
 delete_identity_warning	這會從此裝置刪除你的身分。沒有私鑰及其演算法，你的訊息和聯絡人將永遠無法再開啟。請先儲存私鑰和演算法。
-import_keystore_backup	匯入金鑰庫備份
-import_backup_body	貼上完整的金鑰庫 JSON（儲存為 ghalbol-keystore.json 的檔案）。請使用你在解鎖畫面輸入的同一個應用程式密碼。
-import	匯入
-choose_keystore_backup	選擇你的金鑰庫備份
 still_unlocking	仍在解鎖…
 unlocking	正在解鎖…
 waiting_for_biometrics	正在等待生物辨識…
 locked_hint	輸入密碼以顯示聊天。網路會保持連線。
-save_backup_first_body	在你匯出加密備份之前，此身分只存在於這部裝置上。請儲存備份，並將檔案與應用程式密碼一起妥善保管。
 
 # ——— Hub, chats and contacts ———
 search_contacts	搜尋聯絡人…
@@ -159,9 +146,7 @@ display_name_title	邀請中的顯示名稱
 display_name_help	訪客掃描你的 QR 碼時看到的名稱，可不填。儲存在此裝置上。
 your_name_optional	你的名稱（選填）
 save_display_name	儲存顯示名稱
-backup_title	備份與私鑰
 nav_show_key	顯示私鑰
-nav_export_backup	匯出備份
 nav_change_password	變更密碼
 enable_biometric_unlock	啟用生物辨識解鎖
 disable_biometric_unlock	停用生物辨識解鎖
@@ -174,7 +159,7 @@ language_body	選擇此應用程式的語言。各語言的原文名稱需要內
 current_password	目前的密碼
 new_password	新密碼
 confirm_new_password	確認新密碼
-paste_keystore_backup	貼上金鑰庫 JSON 備份
+public_key	公鑰
 display_name	顯示名稱
 custom_status	自訂狀態
 status_available	有空
@@ -234,14 +219,7 @@ msg_key_other_identity	此私鑰屬於另一個身分。
 msg_biometric_not_available	無法使用生物辨識解鎖。
 msg_biometric_enabled	已啟用生物辨識解鎖。你可以在身分畫面解鎖。
 msg_identity_deleted	已從此裝置刪除身分
-msg_backup_imported	已匯入備份
-msg_backup_saved_path	已儲存到 {path}。請保管好此檔案和應用程式密碼。舊的備份仍使用匯出時的密碼。
-msg_backup_saved_downloads	已儲存到「下載」，檔名為 ghalbol-keystore.json（應用程式檔案中也保留一份）。請保管好此檔案和應用程式密碼。舊的備份仍使用匯出時的密碼。
-msg_backup_file_too_large	備份檔案超過 {mb} MB
-msg_backup_paste_too_large	貼上的備份超過 {mb} MB
-msg_paste_keystore_backup	請貼上金鑰庫 JSON 備份。
-msg_not_a_backup_json	這看起來不是 Ghal Bol 金鑰庫備份 JSON。
-msg_not_a_backup_file	該檔案不是金鑰庫備份 JSON。
+msg_not_a_copy	該檔案不是 Ghal Bol 帳號。
 msg_reveal_key_warning	任何人只要擁有此私鑰，就能控制這個身分。
 msg_password_changed	密碼已變更。請匯出新的備份。舊的備份仍使用舊密碼。
 msg_enter_current_and_new	請輸入目前的密碼和新密碼。
@@ -385,6 +363,7 @@ copy	複製
 edit	編輯
 edited	已編輯
 not_signed	未簽署
+not_signed_why	這則訊息沒有簽章，所以以後沒有人能證明是誰寫的。這通常表示它是從舊版 Ghal Bol 傳送的。
 pin	置頂
 unpin	取消置頂
 delete_for_me	為我刪除
@@ -404,6 +383,47 @@ report	檢舉
 report_body	請寫信到 {email} 說明發生了什麼事。你也可以封鎖此人。
 problem_nav	Ghal Bol 發生問題 — 傳送報告
 problem_body	報告會說明應用程式在哪裡出錯，不含訊息、姓名或金鑰。
+
+# ——— Copies of the account ———
+copy_settings	找回你的帳號
+copy_title	如果你遺失此裝置或移除應用程式
+copy_intro	你的帳號和聯絡人只存在這裡。其他人都沒有，我們也沒有。請保留一份副本，以便找回。
+copy_google	Google 備份中的副本
+copy_google_body	重新安裝 Ghal Bol 時會自動恢復。
+copy_need	你需要什麼
+copy_google_need	你的 Ghal Bol 密碼、一個 Google 帳號，以及這支手機上的螢幕鎖定。
+copy_who	誰可能拿到它
+copy_google_who	Google 保存副本，但無法開啟。Google 能看到你在使用 Ghal Bol。
+copy_know	值得了解
+copy_google_know	手機會自動製作副本，最多每幾小時一次。
+copy_file	由你保管的檔案
+copy_file_body	你可以儲存到任何位置，例如電腦或隨身碟。
+copy_file_need	該檔案和你的 Ghal Bol 密碼。在另一支手機或電腦上也能用。
+copy_file_who	只有同時擁有該檔案和你的密碼的人。
+copy_file_know	之後新增的人不在其中。請不時儲存一個新檔案。
+copy_messages	包含你的訊息
+copy_messages_body	如果放不下全部，會保留最新的。照片和語音訊息不在副本中。為所有人刪除的訊息會留在其中，直到下一次製作副本。
+copy_advice	不確定嗎？兩個都選。遺失一個，還有另一個。
+copy_password	請記住你的密碼。開啟副本時需要它。
+copy_later	你可以隨時在設定中變更。
+copy_keep	保留我的副本
+copy_none	不留副本，繼續
+copy_none_title	不留副本就繼續嗎？
+copy_none_body	如果此裝置遺失或損壞，或應用程式被移除，你的帳號和聯絡人就沒有了。你要用新帳號重新開始，聯絡人也必須重新加入你。沒有人能幫你找回，我們也不能。
+copy_go_back	返回並選擇副本
+copy_saved	上次儲存：{when}
+copy_never	尚未儲存
+copy_no_lock	請在這支手機上設定螢幕鎖定。沒有它，就不會向 Google 傳送副本。
+copy_new_contacts	此後新增的聯絡人：{n}。他們不在那個檔案中。
+copy_save_file	儲存新檔案
+copy_settings_note	每份副本只能用製作它時的密碼開啟。
+copy_explain	了解兩者各有什麼作用
+copy_welcome	歡迎回來
+copy_found	我們在你的 Google 備份中找到了你的帳號。請輸入 Ghal Bol 密碼來開啟。
+copy_file_found	這是你的帳號檔案。請輸入儲存它時使用的密碼。
+copy_open	開啟我的帳號
+copy_use_file	使用我的帳號檔案
+copy_new_account	使用新帳號開始
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol 已開啟 — 你可以接收訊息和來電

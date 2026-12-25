@@ -44,9 +44,9 @@ impl App {
         self.ui.redraw(cx);
     }
 
-    /// A page that is a list to choose from has no button at the bottom.
+    /// Pages where every row is a choice of its own have no button at the bottom.
     pub(crate) fn show_sheet_button(&mut self, cx: &mut Cx, free: f64) {
-        let is_list = matches!(self.page.as_str(), "contacts" | "blocked" | "lang");
+        let is_list = matches!(self.page.as_str(), "contacts" | "blocked" | "lang" | "copies_kept");
         let room = !self.keyboard_up || free >= MIN_HEIGHT_FOR_SHEET_BUTTON;
         self.ui
             .widget(cx, ids!(sheet_action))

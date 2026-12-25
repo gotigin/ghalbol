@@ -8,7 +8,6 @@ blocked_short	Petiklenen
 delivery_short	Eltip bermek
 app_log	Žurnal
 private_key	Gizlin açar
-backup_short	Ätiýaçlyk nusga
 password_short	Parol
 about_short	Barada
 language	Dil
@@ -49,30 +48,22 @@ delivery	Eltip bermek ammary
 log	Programmanyň žurnaly
 key	Gizlin açar
 key_body	Aşakda programmanyň parolyny giriziň, soňra açary görkeziň. Muny diňe ýeke özüňiz bolanyňyzda ediň.
-backup	Ätiýaçlyk nusgany eksport et
-backup_body	Şifrlenen açar ammaryny saklaýar. Ony başga enjamda açmak üçin programmanyň paroly hem gerek.
 password	Paroly üýtget
 password_body	Häzirki paroly, soňra täze paroly iki gezek ýazyň. Köne ätiýaçlyk nusgalar köne paroly ulanmagyny dowam edýär, şonuň üçin mundan soň täze nusga eksport ediň.
 about	Ghal Bol barada
 about_body	Başdan-aýak şifrlenen messenjer. Her enjam öz söhbet taryhyny saklaýar.
 no_status	Ýagdaý bellenmedik
-save_backup	Ätiýaçlyk nusgany saklaň
-save_backup_body	Söhbetdeşligi ulanmazdan öň şifrlenen ätiýaçlyk nusgany saklaň.
 back	Yzyna
 join_go	Goşul
 add_go	Kontakt goş
 add_short	Goş
 refresh	Täzele
 show_key	Açary görkez
-save	Nusgany sakla
 change	Paroly üýtget
 save_status	Ýagdaýy sakla
 speaker	Dinamik
 speaker_off	Dinamik öçük
 call_direct	Göni
-must_save	Dowam etmezden öň ätiýaçlyk nusgany saklaň.
-enter_password	Ilki bu nusganyň programma parolyny giriziň.
-choose_file	Açar ammarynyň ätiýaçlyk faýlyny saýlaň.
 press_back_again_exit	Çykmak üçin «Yzyna» ýene bir gezek basyň
 added	Kontakt goşuldy
 saved_prefix	Saklandy
@@ -80,7 +71,8 @@ create_identity	Şahsyýet döret
 import_identity	Şahsyýeti import et
 hint_unlock	Bu enjamyň gulpuny açmak üçin parolyňyzy giriziň.
 hint_unlock_long	Bu enjamyň gulpuny açmak üçin parolyňyzy giriziň. Programmanyň paroly şahsyýetiňizi şu enjamda şifrleýär we hiç haçan serwere iberilmeýär.
-hint_create	Parol we algoritm saýlaň. Programmanyň paroly şahsyýetiňizi şu enjamda şifrleýär we hiç haçan serwere iberilmeýär.
+hint_create	Parol saýlaň. Programmanyň paroly şahsyýetiňizi şu enjamda şifrleýär we hiç haçan serwere iberilmeýär.
+advanced	Goşmaça
 hint_import_key	Gizlin açary goýuň we onuň algoritmini saýlaň (secp256k1, ed25519 ýa-da ecdsa-p256).
 import_existing_key	Bar bolan açary import et
 create_new_identity	Täze şahsyýet döret
@@ -92,15 +84,10 @@ unlock_with_biometrics	Biometriýa bilen aç
 forgot_password	Paroly unutdyňyzmy?
 delete_identity	Bu enjamdaky şahsyýeti poz
 delete_identity_warning	Bu şahsyýetiňizi şu enjamdan pozýar. Gizlin açaryňyz we onuň algoritmi bolmasa, habarlaryňyz we kontaktlaryňyz mundan beýläk hiç haçan açylmaz. Ilki açary we algoritmi saklaň.
-import_keystore_backup	Açar ammarynyň nusgasyny import et
-import_backup_body	Açar ammarynyň doly JSON tekstini goýuň (ghalbol-keystore.json diýip saklanan faýl). Gulpy açmak ekranynda girizýän programma parolyňyzy ulanyň.
-import	Import et
-choose_keystore_backup	Açar ammarynyň ätiýaçlyk nusgasyny saýlaň
 still_unlocking	Heniz açylýar…
 unlocking	Açylýar…
 waiting_for_biometrics	Biometriýa garaşylýar…
 locked_hint	Söhbetleri görkezmek üçin parolyňyzy giriziň. Ulgam birikdirilen ýagdaýda galýar.
-save_backup_first_body	Şifrlenen ätiýaçlyk nusgany eksport edýänçäňiz bu şahsyýet diňe şu enjamda bar. Ony saklaň, soňra faýly we programmanyň parolyny bile saklaň.
 search_contacts	Kontaktlary gözle…
 no_chats_yet	Entek söhbet ýok
 no_chats_body	1:1 söhbet başlamak üçin QR skanirläň ýa-da çakylygy goýuň.
@@ -147,9 +134,7 @@ display_name_title	Çakylyklarda görkezilýän at
 display_name_help	Myhmanlar QR koduňyzy skanirlände görýän islege bagly at. Şu enjamda saklanýar.
 your_name_optional	Adyňyz (islege görä)
 save_display_name	Ady sakla
-backup_title	Ätiýaçlyk nusga we gizlin açar
 nav_show_key	Gizlin açary görkez
-nav_export_backup	Ätiýaçlyk nusgany eksport et
 nav_change_password	Paroly üýtget
 enable_biometric_unlock	Biometrik açmagy işjeňleşdir
 disable_biometric_unlock	Biometrik açmagy öçür
@@ -162,7 +147,7 @@ language_body	Bu programmanyň dilini saýlaň. Dilleriň öz atlaryny görkezme
 current_password	Häzirki parol
 new_password	Täze parol
 confirm_new_password	Täze paroly tassyklaň
-paste_keystore_backup	Açar ammarynyň JSON nusgasyny goýuň
+public_key	Açyk açar
 display_name	Görkezilýän at
 custom_status	Öz ýagdaýyňyz
 status_available	Elýeterli
@@ -216,14 +201,7 @@ msg_key_other_identity	Bu gizlin açar başga şahsyýete degişli.
 msg_biometric_not_available	Biometrik açmak elýeterli däl.
 msg_biometric_enabled	Biometrik açmak işjeňleşdirildi. Şahsyýet ekranyndan açyp bilersiňiz.
 msg_identity_deleted	Şahsyýet bu enjamdan pozuldy
-msg_backup_imported	Ätiýaçlyk nusga import edildi
-msg_backup_saved_path	Saklandy: {path}. Bu faýly we programmanyň parolyny saklaň. Köne nusgalar eksport edilen wagtyndaky paroly ulanmagyny dowam edýär.
-msg_backup_saved_downloads	«Ýüklenenler» bukjasyna ghalbol-keystore.json ady bilen saklandy (programmanyň faýllarynda hem bar). Bu faýly we programmanyň parolyny saklaň. Köne nusgalar eksport edilen wagtyndaky paroly ulanmagyny dowam edýär.
-msg_backup_file_too_large	Ätiýaçlyk faýly {mb} MB-dan uly
-msg_backup_paste_too_large	Goýlan nusga {mb} MB-dan uly
-msg_paste_keystore_backup	Açar ammarynyň JSON nusgasyny goýuň.
-msg_not_a_backup_json	Bu Ghal Bol açar ammarynyň JSON nusgasyna meňzemeýär.
-msg_not_a_backup_file	Bu faýl açar ammarynyň JSON nusgasy däl.
+msg_not_a_copy	Ol faýl Ghal Bol hasaby däl.
 msg_reveal_key_warning	Bu açar kimde bolsa, şol bu şahsyýeti dolandyryp biler.
 msg_password_changed	Parol üýtgedildi. Täze ätiýaçlyk nusga eksport ediň. Köne nusgalar köne paroly ulanmagyny dowam edýär.
 msg_enter_current_and_new	Häzirki we täze paroly giriziň.
@@ -363,6 +341,7 @@ copy	Göçür
 edit	Üýtget
 edited	Üýtgedildi
 not_signed	Gol çekilmedik
+not_signed_why	Bu habaryň goly ýok, şonuň üçin ony kimiň ýazandygyny soň hiç kim subut edip bilmez. Adatça bu onuň Ghal Bol-uň köne wersiýasyndan iberilendigini aňladýar.
 pin	Berkit
 unpin	Berkitmäni aýyr
 delete_for_me	Mende poz
@@ -382,6 +361,47 @@ report	Şikaýat et
 report_body	Näme bolandygyny {email} salgysyna ýazyň. Bu adamy petikläp hem bilersiňiz.
 problem_nav	Ghal Bol-da näsazlyk boldy — hasabat iberiň
 problem_body	Hasabat programmanyň nirede bozulandygyny aýdýar. Onda habar, at ýa-da açar ýok.
+
+# ——— Copies of the account ———
+copy_settings	Hasabyňyzy yzyna almak
+copy_title	Bu enjamy ýitirseňiz ýa-da programmany aýyrsaňyz
+copy_intro	Hasabyňyz we kontaktlaryňyz diňe şu ýerde. Olar başga hiç kimde, hatda bizde-de ýok. Yzyna alyp biler ýaly nusgasyny saklaň.
+copy_google	Google ätiýaçlyk nusgaňyzdaky nusga
+copy_google_body	Ghal Bol-y täzeden guranyňyzda özi gaýdyp gelýär.
+copy_need	Näme gerek
+copy_google_need	Ghal Bol parolyňyz, Google hasaby we bu telefonda ekran gulpy.
+copy_who	Oňa kim ýetip biler
+copy_google_who	Google nusgany saklaýar, ýöne açyp bilmeýär. Google siziň Ghal Bol ulanýandygyňyzy görýär.
+copy_know	Bilmek peýdaly
+copy_google_know	Telefon nusgany özi ýasaýar, iň köp birnäçe sagatda bir gezek.
+copy_file	Özüňiziň saklaýan faýlyňyz
+copy_file_body	Isleýän ýeriňizde saklaýarsyňyz, meselem, kompýuterde ýa-da USB-de.
+copy_file_need	Faýl we Ghal Bol parolyňyz. Başga telefonda ýa-da kompýuterde-de işleýär.
+copy_file_who	Diňe faýly-da, parolyňyzy-da bilýän adam.
+copy_file_know	Soň goşan adamlaryňyz onda ýok. Wagtal-wagtal täze faýl saklaň.
+copy_messages	Habarlaryňyzy goşuň
+copy_messages_body	Hemmesi sygmasa, iň täzeleri galýar. Suratlar we ses habarlary nusgada ýok. Hemmelerde pozlan habar indiki nusga çenli onda galýar.
+copy_advice	Anyk bilmeýärsiňizmi? Ikisini-de saýlaň. Biri ýitse, beýlekisi galýar.
+copy_password	Parolyňyzy ýadyňyzda saklaň. Ol nusgany açmak üçin gerek.
+copy_later	Muny islän wagtyňyz Sazlamalarda üýtgedip bilersiňiz.
+copy_keep	Nusgamy sakla
+copy_none	Nusgasyz dowam et
+copy_none_title	Nusgasyz dowam etmelimi?
+copy_none_body	Bu enjam ýitse ýa-da döwülse, ýa-da programma aýrylsa, hasabyňyz we kontaktlaryňyz ýitýär. Täze hasap bilen başlaýarsyňyz we kontaktlaryňyz sizi täzeden goşmaly. Olary hiç kim yzyna getirip bilmez, biz-de.
+copy_go_back	Yza gaýdyp nusga saýla
+copy_saved	Soňky saklanan: {when}
+copy_never	Entek hiç zat saklanmady
+copy_no_lock	Bu telefonda ekran gulpuny goýuň. Onsuz Google-a nusga gitmeýär.
+copy_new_contacts	Şondan bäri goşulan kontaktlar: {n}. Olar ol faýlda ýok.
+copy_save_file	Täze faýl sakla
+copy_settings_note	Her nusga diňe ýasalan wagtyndaky parolyňyz bilen açylýar.
+copy_explain	Her biriniň näme edýändigini oka
+copy_welcome	Hoş geldiňiz, gaýdyp geleniňize
+copy_found	Hasabyňyzy Google ätiýaçlyk nusgaňyzda tapdyk. Ony açmak üçin Ghal Bol parolyňyzy giriziň.
+copy_file_found	Bu siziň hasap faýlyňyz. Ony saklan wagtyňyzdaky parolyňyzy giriziň.
+copy_open	Hasabymy aç
+copy_use_file	Hasap faýlymy ulan
+copy_new_account	Täze hasap bilen başla
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol açyk — habar we jaň alyp bilersiňiz

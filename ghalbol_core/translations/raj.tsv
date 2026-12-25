@@ -10,7 +10,6 @@ blocked_short	ब्लॉक करियोड़ा
 delivery_short	डिलीवरी
 app_log	ऐप लॉग
 private_key	प्राइवेट की
-backup_short	बैकअप
 password_short	पासवर्ड
 about_short	जाणकारी
 language	भाषा
@@ -53,30 +52,22 @@ delivery	डिलीवरी स्टोरेज
 log	ऐप लॉग
 key	प्राइवेट की
 key_body	नीचै थारो ऐप पासवर्ड भरो, फेर की देखो। ओ काम फगत एकांत जगां मांय करो।
-backup	बैकअप निकाळो
-backup_body	एन्क्रिप्ट करियोड़ो कीस्टोर सेव करै है। दूजै डिवाइस माथै इणनै खोलबा सारू थारो ऐप पासवर्ड फेर भी चाईजै।
 password	पासवर्ड बदलो
 password_body	थारो अबार रो ऐप पासवर्ड भरो, फेर नयो पासवर्ड दो बार भरो। जूना बैकअप जूना पासवर्ड सूं ई खुलै, इण वास्तै इणरै पछै नयो बैकअप निकाळो।
 about	Ghal Bol री जाणकारी
 about_body	एंड-टू-एंड एन्क्रिप्टेड मैसेंजर। हरेक डिवाइस आपरी खुद री बातचीत राखै है।
 no_status	कोई स्टेटस कोनी
-save_backup	थारो बैकअप सेव करो
-save_backup_body	चैट करबा सूं पैली एन्क्रिप्टेड बैकअप सेव करो।
 back	पाछो
 join_go	जुड़ो
 add_go	संपर्क जोड़ो
 add_short	जोड़ो
 refresh	ताजा करो
 show_key	की देखो
-save	बैकअप सेव करो
 change	पासवर्ड बदलो
 save_status	स्टेटस सेव करो
 speaker	स्पीकर
 speaker_off	स्पीकर बंद
 call_direct	सीधो
-must_save	आगै बधबा सूं पैली बैकअप सेव करो।
-enter_password	पैली इण बैकअप रो ऐप पासवर्ड भरो।
-choose_file	कीस्टोर बैकअप फाइल चुणो।
 press_back_again_exit	बारै निकळबा सारू फेरूं पाछो दबाओ
 added	संपर्क जुड़ग्यो
 saved_prefix	सेव होग्यो
@@ -86,7 +77,8 @@ create_identity	पहचाण बणाओ
 import_identity	पहचाण लाओ
 hint_unlock	इण डिवाइस रो ताळो खोलबा सारू थारो पासवर्ड भरो।
 hint_unlock_long	इण डिवाइस रो ताळो खोलबा सारू थारो पासवर्ड भरो। ऐप पासवर्ड इण डिवाइस माथै थारी पहचाण नै एन्क्रिप्ट करै है अर कदैई किणी सर्वर माथै कोनी भेज्यो जावै।
-hint_create	पासवर्ड अर एल्गोरिदम चुणो। ऐप पासवर्ड इण डिवाइस माथै थारी पहचाण नै एन्क्रिप्ट करै है अर कदैई किणी सर्वर माथै कोनी भेज्यो जावै।
+hint_create	एक पासवर्ड चुणो। ऐप पासवर्ड इण डिवाइस माथै थारी पहचाण नै एन्क्रिप्ट करै है अर कदैई किणी सर्वर माथै कोनी भेज्यो जावै।
+advanced	उन्नत विकल्प
 hint_import_key	प्राइवेट की चिपकाओ अर उणरो एल्गोरिदम चुणो (secp256k1, ed25519 या ecdsa-p256)।
 import_existing_key	पैली री की लाओ
 create_new_identity	नई पहचाण बणाओ
@@ -98,15 +90,10 @@ unlock_with_biometrics	बायोमेट्रिक सूं ताळो 
 forgot_password	पासवर्ड भूलग्या?
 delete_identity	इण डिवाइस सूं पहचाण मिटाओ
 delete_identity_warning	इण सूं थारी पहचाण इण डिवाइस सूं मिट जावैला। प्राइवेट की अर उणरै एल्गोरिदम बिना थारा संदेस अर संपर्क फेर कदैई कोनी खुलैला। पैली की अर एल्गोरिदम सांभ लो।
-import_keystore_backup	कीस्टोर बैकअप लाओ
-import_backup_body	पूरो कीस्टोर JSON चिपकाओ (ghalbol-keystore.json नांव सूं सेव करियोड़ी फाइल)। ताळो खोलबा वाळी स्क्रीन माथै भरो जिको ई ऐप पासवर्ड काम मांय लो।
-import	लाओ
-choose_keystore_backup	थारो कीस्टोर बैकअप चुणो
 still_unlocking	हाल ताळो खुल रियो है…
 unlocking	ताळो खुल रियो है…
 waiting_for_biometrics	बायोमेट्रिक री उडीक…
 locked_hint	चैट देखबा सारू थारो पासवर्ड भरो। नेटवर्क जुड़ियोड़ो रैवै है।
-save_backup_first_body	जद तांई थूं एन्क्रिप्टेड बैकअप कोनी निकाळो, आ पहचाण फगत इण डिवाइस माथै है। इणनै सेव करो, फेर फाइल अर थारो ऐप पासवर्ड साथै राखो।
 
 # ——— Hub, chats and contacts ———
 search_contacts	संपर्क सोधो…
@@ -159,9 +146,7 @@ display_name_title	न्यूता माथै दिखाबा रो न
 display_name_help	मेहमान थारो QR स्कैन करै जद दीखबा वाळो नांव, मरजी सूं। इण डिवाइस माथै सेव होवै।
 your_name_optional	थारो नांव (मरजी सूं)
 save_display_name	दिखाबा रो नांव सेव करो
-backup_title	बैकअप अर प्राइवेट की
 nav_show_key	प्राइवेट की दिखाओ
-nav_export_backup	बैकअप निकाळो
 nav_change_password	पासवर्ड बदलो
 enable_biometric_unlock	बायोमेट्रिक ताळो चालू करो
 disable_biometric_unlock	बायोमेट्रिक ताळो बंद करो
@@ -174,7 +159,7 @@ language_body	इण ऐप री भाषा चुणो। मूळ ना
 current_password	अबार रो पासवर्ड
 new_password	नयो पासवर्ड
 confirm_new_password	नयो पासवर्ड पक्को करो
-paste_keystore_backup	कीस्टोर JSON बैकअप चिपकाओ
+public_key	पब्लिक की
 display_name	दिखाबा रो नांव
 custom_status	खुद रो स्टेटस
 status_available	हाजर
@@ -234,14 +219,7 @@ msg_key_other_identity	आ प्राइवेट की किणी दू�
 msg_biometric_not_available	बायोमेट्रिक ताळो उपलब्ध कोनी।
 msg_biometric_enabled	बायोमेट्रिक ताळो चालू होग्यो। थूं पहचाण वाळी स्क्रीन सूं ताळो खोल सकै।
 msg_identity_deleted	पहचाण इण डिवाइस सूं मिटगी
-msg_backup_imported	बैकअप आग्यो
-msg_backup_saved_path	{path} मांय सेव होग्यो। आ फाइल अर थारो ऐप पासवर्ड संभाळ'र राखो। जूना बैकअप उणी पासवर्ड सूं खुलै जिणसूं वे निकाळ्या गया हा।
-msg_backup_saved_downloads	डाउनलोड मांय ghalbol-keystore.json नांव सूं सेव होग्यो (ऐप री फाइलां मांय भी राख्यो)। आ फाइल अर थारो ऐप पासवर्ड संभाळ'र राखो। जूना बैकअप उणी पासवर्ड सूं खुलै जिणसूं वे निकाळ्या गया हा।
-msg_backup_file_too_large	बैकअप फाइल {mb} MB सूं मोटी है
-msg_backup_paste_too_large	चिपकायो बैकअप {mb} MB सूं मोटो है
-msg_paste_keystore_backup	कीस्टोर JSON बैकअप चिपकाओ।
-msg_not_a_backup_json	ओ Ghal Bol कीस्टोर बैकअप JSON कोनी लागै।
-msg_not_a_backup_file	आ फाइल कीस्टोर बैकअप JSON कोनी।
+msg_not_a_copy	वा फाइल Ghal Bol रो खातो कोनी।
 msg_reveal_key_warning	जिण कनै आ की है, वो इण पहचाण नै चला सकै है।
 msg_password_changed	पासवर्ड बदलग्यो। नयो बैकअप निकाळो। जूना बैकअप जूना पासवर्ड सूं ई खुलै।
 msg_enter_current_and_new	अबार रो पासवर्ड अर नयो पासवर्ड भरो।
@@ -385,6 +363,7 @@ copy	कॉपी करो
 edit	बदळो
 edited	बदळ्योड़ो
 not_signed	बिना दस्तखत रो
+not_signed_why	इण संदेस माथै दस्तखत कोनी, इण वास्तै पछै कोई साबित कोनी कर सकै कै ओ कुण लिख्यो। आम तौर माथै इणरो मतलब है कै ओ Ghal Bol रै जूना वर्जन सूं भेज्यो गयो।
 pin	पिन करो
 unpin	पिन हटाओ
 delete_for_me	म्हारै खातर मिटाओ
@@ -404,6 +383,47 @@ report	सिकायत करो
 report_body	कांई हुयो, {email} माथै लिखो। थे इण मिनख नै ब्लॉक ई कर सको हो।
 problem_nav	Ghal Bol में गड़बड़ हुई ही — रिपोर्ट भेजो
 problem_body	रिपोर्ट बतावै कै ऐप कठै बिगड़्यो। इण में कोई संदेसो, नांव या की कोनी।
+
+# ——— Copies of the account ———
+copy_settings	थारो खातो पाछो पावणो
+copy_title	जे ओ डिवाइस गम जावै या थे ऐप हटा दो
+copy_intro	थारो खातो अर संपर्क सिरफ अठै ई है। और किणी कनै कोनी, म्हारै कनै भी कोनी। एक कॉपी राखो, जिण सूं पाछा पा सको।
+copy_google	थारै Google बैकअप में कॉपी
+copy_google_body	Ghal Bol फेर इंस्टॉल करियां आपोआप पाछी आ जावै।
+copy_need	थानै कांई चाइजै
+copy_google_need	थारो Ghal Bol पासवर्ड, एक Google खातो अर इण फोन माथै स्क्रीन लॉक।
+copy_who	इण तांई कुण पूग सकै
+copy_google_who	Google कॉपी राखै, पण खोल कोनी सकै। Google देख सकै कै थे Ghal Bol बरतो हो।
+copy_know	जाणणो आछो है
+copy_google_know	फोन कॉपी आपोआप बणावै, घणी सूं घणी हर कीं घंटां में।
+copy_file	एक फाइल जिकी थे राखो
+copy_file_body	जठै चावो बठै सांभो, जियां कंप्यूटर या USB माथै।
+copy_file_need	फाइल अर थारो Ghal Bol पासवर्ड। आ दूजै फोन या कंप्यूटर माथै भी चालै।
+copy_file_who	सिरफ वो जिण कनै फाइल अर थारो पासवर्ड दोनूं हुवै।
+copy_file_know	पछै जोड़्योड़ा लोग इणमें कोनी हुवै। बीच-बीच में नवी फाइल सांभो।
+copy_messages	थारा संदेस भी राखो
+copy_messages_body	सगळा कोनी मावै तो सबसूं नवा राखीजै। फोटो अर आवाज रा संदेस कॉपी में कोनी। सगळां खातर मिटायोड़ो संदेस अगली कॉपी तांई इणमें रैवै।
+copy_advice	पक्को कोनी? दोनूं लो। एक गम जावै तो दूजी रैसी।
+copy_password	थारो पासवर्ड याद राखो। कॉपी खोलबा सारू ओ चाइजै।
+copy_later	थे इणनै कदैई सेटिंग्स में बदळ सको हो।
+copy_keep	म्हारी कॉपी राखो
+copy_none	बिना कॉपी आगै बधो
+copy_none_title	बिना कॉपी आगै बधो?
+copy_none_body	जे ओ डिवाइस गम जावै या खराब हो जावै, या ऐप हटा दियो जावै, तो थारो खातो अर संपर्क चल्या जावैला। थे नया खाता सूं सरू करोला अर संपर्कां नै थानै फेर जोड़णो पड़ैला। कोई बांनै पाछा कोनी ला सकै, म्हे भी कोनी।
+copy_go_back	पाछा जाय कॉपी चुणो
+copy_saved	पिछली बार सांभ्यो: {when}
+copy_never	हाल कीं कोनी सांभ्यो
+copy_no_lock	इण फोन माथै स्क्रीन लॉक लगाओ। उण बिना कोई कॉपी Google नै कोनी जावै।
+copy_new_contacts	जद सूं जोड़्योड़ा संपर्क: {n}। वै उण फाइल में कोनी।
+copy_save_file	नवी फाइल सांभो
+copy_settings_note	हर कॉपी सिरफ उणी पासवर्ड सूं खुलै जिको उणनै बणावती बगत थारो हो।
+copy_explain	पढ़ो कै हर एक कांई करै
+copy_welcome	पाछा पधारो सा
+copy_found	थारो खातो थारै Google बैकअप में मिल्यो। इणनै खोलबा सारू थारो Ghal Bol पासवर्ड भरो।
+copy_file_found	आ थारी खाता फाइल है। वो पासवर्ड भरो जिको इणनै सांभती बगत हो।
+copy_open	म्हारो खातो खोलो
+copy_use_file	म्हारी खाता फाइल बरतो
+copy_new_account	नया खाता सूं सरू करो
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol चालू है — थानै संदेसा अर कॉल मिल सकै

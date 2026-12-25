@@ -10,7 +10,6 @@ blocked_short	Bloqueados
 delivery_short	Entrega
 app_log	Rexistro da app
 private_key	Chave privada
-backup_short	Copia
 password_short	Contrasinal
 about_short	Acerca de
 language	Idioma
@@ -53,30 +52,22 @@ delivery	Almacenamento de entrega
 log	Rexistro da app
 key	Chave privada
 key_body	Escribe abaixo o contrasinal da app e despois mostra a chave. Faino só nun lugar privado.
-backup	Exportar copia
-backup_body	Garda o almacén de chaves cifrado. Seguirás precisando o contrasinal da app para desbloquealo noutro dispositivo.
 password	Cambiar contrasinal
 password_body	Escribe o contrasinal actual da app e despois o novo dúas veces. As copias antigas seguen usando o contrasinal antigo, así que exporta unha copia nova despois disto.
 about	Acerca de Ghal Bol
 about_body	Mensaxería cifrada de extremo a extremo. Cada dispositivo garda o seu propio historial.
 no_status	Sen estado
-save_backup	Garda a túa copia
-save_backup_body	Garda a copia cifrada antes de usar a conversa.
 back	Atrás
 join_go	Unirse
 add_go	Engadir contacto
 add_short	Engadir
 refresh	Actualizar
 show_key	Mostrar chave
-save	Gardar copia
 change	Cambiar contrasinal
 save_status	Gardar estado
 speaker	Altofalante
 speaker_off	Altofalante apagado
 call_direct	Directo
-must_save	Garda a copia antes de continuar.
-enter_password	Primeiro escribe o contrasinal da app desta copia.
-choose_file	Escolle un ficheiro de copia do almacén de chaves.
 press_back_again_exit	Preme Atrás outra vez para saír
 added	Contacto engadido
 saved_prefix	Gardado
@@ -86,7 +77,8 @@ create_identity	Crear identidade
 import_identity	Importar identidade
 hint_unlock	Escribe o contrasinal para desbloquear este dispositivo.
 hint_unlock_long	Escribe o contrasinal para desbloquear este dispositivo. O contrasinal da app cifra a túa identidade neste dispositivo e nunca se envía a ningún servidor.
-hint_create	Escolle un contrasinal e un algoritmo. O contrasinal da app cifra a túa identidade neste dispositivo e nunca se envía a ningún servidor.
+hint_create	Escolle un contrasinal. O contrasinal da app cifra a túa identidade neste dispositivo e nunca se envía a ningún servidor.
+advanced	Opcións avanzadas
 hint_import_key	Pega unha chave privada e escolle o seu algoritmo (secp256k1, ed25519 ou ecdsa-p256).
 import_existing_key	Importar unha chave existente
 create_new_identity	Crear unha identidade nova
@@ -98,15 +90,10 @@ unlock_with_biometrics	Desbloquear con biometría
 forgot_password	Esqueciches o contrasinal?
 delete_identity	Eliminar a identidade deste dispositivo
 delete_identity_warning	Isto elimina a túa identidade deste dispositivo. Sen a túa chave privada e o seu algoritmo, as túas mensaxes e contactos non se poderán abrir nunca máis. Garda primeiro a chave e o algoritmo.
-import_keystore_backup	Importar copia do almacén de chaves
-import_backup_body	Pega o JSON completo do almacén de chaves (o ficheiro gardado como ghalbol-keystore.json). Usa o mesmo contrasinal da app que escribes na pantalla de desbloqueo.
-import	Importar
-choose_keystore_backup	Escolle a copia do almacén de chaves
 still_unlocking	Aínda desbloqueando…
 unlocking	Desbloqueando…
 waiting_for_biometrics	Agardando a biometría…
 locked_hint	Escribe o contrasinal para mostrar as conversas. A rede segue conectada.
-save_backup_first_body	Esta identidade só existe neste dispositivo ata que exportes unha copia cifrada. Gárdaa e conserva xuntos o ficheiro e o contrasinal da app.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Buscar contactos…
@@ -159,9 +146,7 @@ display_name_title	Nome visible nos convites
 display_name_help	Nome opcional que ven os convidados ao escanear o teu QR. Gárdase neste dispositivo.
 your_name_optional	O teu nome (opcional)
 save_display_name	Gardar nome visible
-backup_title	Copia e chave privada
 nav_show_key	Mostrar chave privada
-nav_export_backup	Exportar copia
 nav_change_password	Cambiar contrasinal
 enable_biometric_unlock	Activar desbloqueo biométrico
 disable_biometric_unlock	Desactivar desbloqueo biométrico
@@ -174,7 +159,7 @@ language_body	Escolle o idioma desta app. Os nomes nativos precisan as fontes de
 current_password	Contrasinal actual
 new_password	Novo contrasinal
 confirm_new_password	Confirmar novo contrasinal
-paste_keystore_backup	Pega a copia JSON do almacén de chaves
+public_key	Chave pública
 display_name	Nome visible
 custom_status	Estado personalizado
 status_available	Dispoñible
@@ -234,14 +219,7 @@ msg_key_other_identity	Esta chave privada pertence a outra identidade.
 msg_biometric_not_available	O desbloqueo biométrico non está dispoñible.
 msg_biometric_enabled	Desbloqueo biométrico activado. Podes desbloquear desde a pantalla de identidade.
 msg_identity_deleted	Identidade eliminada deste dispositivo
-msg_backup_imported	Copia importada
-msg_backup_saved_path	Gardado {path}. Conserva este ficheiro e o contrasinal da app. As copias antigas seguen usando o contrasinal co que se exportaron.
-msg_backup_saved_downloads	Gardado en Descargas como ghalbol-keystore.json (tamén nos ficheiros da app). Conserva este ficheiro e o contrasinal da app. As copias antigas seguen usando o contrasinal co que se exportaron.
-msg_backup_file_too_large	O ficheiro de copia supera os {mb} MB
-msg_backup_paste_too_large	A copia pegada supera os {mb} MB
-msg_paste_keystore_backup	Pega a copia JSON do almacén de chaves.
-msg_not_a_backup_json	Iso non parece unha copia JSON do almacén de chaves de Ghal Bol.
-msg_not_a_backup_file	Ese ficheiro non é unha copia JSON do almacén de chaves.
+msg_not_a_copy	Ese ficheiro non é unha conta de Ghal Bol.
 msg_reveal_key_warning	Calquera persoa con esta chave pode controlar esta identidade.
 msg_password_changed	Contrasinal cambiado. Exporta unha copia nova. As copias antigas seguen usando o contrasinal antigo.
 msg_enter_current_and_new	Escribe o contrasinal actual e un novo.
@@ -385,6 +363,7 @@ copy	Copiar
 edit	Editar
 edited	Editado
 not_signed	Sen sinatura
+not_signed_why	Esta mensaxe non ten sinatura, así que ninguén poderá demostrar despois quen a escribiu. Normalmente significa que se enviou desde unha versión anterior de Ghal Bol.
 pin	Fixar
 unpin	Deixar de fixar
 delete_for_me	Eliminar para min
@@ -404,6 +383,47 @@ report	Denunciar
 report_body	Escribe a {email} que pasou. Tamén podes bloquear esta persoa.
 problem_nav	Ghal Bol tivo un problema: enviar un informe
 problem_body	O informe di onde fallou a aplicación. Non contén mensaxes, nomes nin chaves.
+
+# ——— Copies of the account ———
+copy_settings	Recuperar a túa conta
+copy_title	Se perdes este dispositivo ou quitas a aplicación
+copy_intro	A túa conta e os teus contactos só existen aquí. Ninguén máis os ten, nin sequera nós. Garda unha copia para poder recuperalos.
+copy_google	Copia na túa copia de seguranza de Google
+copy_google_body	Volve soa cando instalas Ghal Bol outra vez.
+copy_need	Que necesitas
+copy_google_need	O teu contrasinal de Ghal Bol, unha conta de Google e un bloqueo de pantalla neste teléfono.
+copy_who	Quen podería acceder
+copy_google_who	Google garda a copia, pero non pode abrila. Google pode ver que usas Ghal Bol.
+copy_know	Convén saber
+copy_google_know	O teléfono fai a copia só, como moito cada poucas horas.
+copy_file	Un ficheiro que gardas ti
+copy_file_body	Gárdalo onde queiras, por exemplo nun ordenador ou nunha memoria USB.
+copy_file_need	O ficheiro e o teu contrasinal de Ghal Bol. Tamén funciona noutro teléfono ou nun ordenador.
+copy_file_who	Só alguén que teña o ficheiro e o teu contrasinal.
+copy_file_know	As persoas que engadas despois non están nel. Garda un ficheiro novo de cando en vez.
+copy_messages	Incluír as túas mensaxes
+copy_messages_body	Se non caben todas, quedan as máis novas. As fotos e as mensaxes de voz non están na copia. Unha mensaxe eliminada para todos segue nela ata a próxima copia.
+copy_advice	Non o tes claro? Colle as dúas. Se perdes unha, aínda tes a outra.
+copy_password	Lembra o teu contrasinal. Necesítalo para abrir unha copia.
+copy_later	Podes cambiar isto cando queiras en Axustes.
+copy_keep	Gardar a miña copia
+copy_none	Continuar sen copia
+copy_none_title	Continuar sen copia?
+copy_none_body	Se este dispositivo se perde ou rompe, ou se se quita a aplicación, a túa conta e os teus contactos desaparecen. Empezas cunha conta nova e os teus contactos teñen que engadirte outra vez. Ninguén chos pode devolver, nin sequera nós.
+copy_go_back	Volver e escoller unha copia
+copy_saved	Gardado por última vez: {when}
+copy_never	Aínda non hai nada gardado
+copy_no_lock	Pon un bloqueo de pantalla neste teléfono. Sen el, ningunha copia vai a Google.
+copy_new_contacts	Contactos engadidos desde entón: {n}. Non están nese ficheiro.
+copy_save_file	Gardar un ficheiro novo
+copy_settings_note	Cada copia só se abre co contrasinal que tiñas cando se fixo.
+copy_explain	Ler que fai cada unha
+copy_welcome	Ola de novo
+copy_found	Atopamos a túa conta na túa copia de seguranza de Google. Escribe o teu contrasinal de Ghal Bol para abrila.
+copy_file_found	Este é o ficheiro da túa conta. Escribe o contrasinal que tiñas cando o gardaches.
+copy_open	Abrir a miña conta
+copy_use_file	Usar o ficheiro da miña conta
+copy_new_account	Empezar cunha conta nova
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol está activo: podes recibir mensaxes e chamadas
