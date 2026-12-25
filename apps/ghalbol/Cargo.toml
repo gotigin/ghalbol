@@ -16,9 +16,10 @@ build = "build.rs"
 identifier = "com.ghalbol"
 product_name = "Ghal Bol"
 
-# Play already has the Flutter app up to version code 9 (1.0.1); each upload must be higher.
+# Play already has the Flutter app up to version code 9 (1.0.1); each upload must be higher. 10 is
+# left out: test builds carried it.
 [package.metadata.makepad.android]
-version_code = 10
+version_code = 11
 version_name = "1.1.0"
 min_sdk_version = 26
 
