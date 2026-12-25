@@ -434,17 +434,38 @@ fn already_deleted(ns: &str, conv_key: &str, message_id: &str) -> bool {
 
 /// The chat list must not keep showing a message that was deleted, or its old text.
 pub(crate) fn refresh_preview(ns: &str, conv_key: &str, public_key_hex: &str) {
-    let last = match crate::dm_transcript_store::thread_view_limited(ns, &[conv_key.to_string()], None, Some(1)) {
-        Ok(view) => view.lines.into_iter().next(),
-        Err(e) => return flow_log::warn("DM/store", format!("preview not refreshed: {e}")),
-    };
-    let text = last.map_or(String::new(), |l| match l.line.msg_kind.as_str() {
-        crate::chat_about::DELETED => crate::chat_about::DELETED_TEXT.to_string(),
-        _ => l.line.text,
+    let done = newest_message(ns, conv_key).and_then(|last| {
+        let text = last.map_or(String::new(), |(text, _)| text);
+        crate::contacts_v1::replace_preview(ns, public_key_hex, &text).map_err(|e| e.to_string())
     });
-    if let Err(e) = crate::contacts_v1::replace_preview(ns, public_key_hex, &text) {
+    if let Err(e) = done {
         flow_log::warn("DM/store", format!("preview not refreshed: {e}"));
     }
+}
+
+/// A contact is added again: the chat list shows the newest message this device still has.
+pub(crate) fn restore_preview(ns: &str, public_key_hex: &str) {
+    let done = newest_message(ns, public_key_hex).and_then(|last| {
+        let Some((text, at)) = last else { return Ok(()) };
+        crate::contacts_v1::record_thread_message_preview(ns, public_key_hex, &text, false, at)
+            .map_err(|e| e.to_string())
+    });
+    if let Err(e) = done {
+        flow_log::warn("DM/store", format!("preview not restored: {e}"));
+    }
+}
+
+/// What the chat list shows of a chat's newest message, and its time.
+fn newest_message(ns: &str, conv_key: &str) -> Result<Option<(String, Option<i64>)>, String> {
+    let view = crate::dm_transcript_store::thread_view_limited(ns, &[conv_key.to_string()], None, Some(1))
+        .map_err(|e| e.to_string())?;
+    Ok(view.lines.into_iter().next().map(|l| {
+        let text = match l.line.msg_kind.as_str() {
+            crate::chat_about::DELETED => crate::chat_about::DELETED_TEXT.to_string(),
+            _ => l.line.text,
+        };
+        (text, l.line.created_at_ms)
+    }))
 }
 
 /// Keep one part of a chat that `sender` sends again because we asked. True if it was one.
