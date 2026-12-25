@@ -6,7 +6,7 @@ Names: [`../GHALBOL_BRAND.md`](../GHALBOL_BRAND.md).
 
 | Document | Public URL | Source |
 | --- | --- | --- |
-| Privacy | https://ghalbol.com/privacy | [`../PRIVACY_POLICY.md`](../PRIVACY_POLICY.md) (site copy in `sites/ghalbol/static/index.html`) |
+| Privacy | https://ghalbol.com/privacy | [`../PRIVACY_POLICY.md`](../PRIVACY_POLICY.md) (site copy in `sites/ghalbol/static/privacy/index.html`) |
 | Terms | https://ghalbol.com/terms | [`TERMS.md`](TERMS.md) |
 | Data deletion | https://ghalbol.com/data-deletion | [`DATA_DELETION.md`](DATA_DELETION.md) |
 | Support | https://ghalbol.com/support | [`SUPPORT.md`](SUPPORT.md) |

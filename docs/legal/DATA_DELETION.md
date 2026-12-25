@@ -1,6 +1,6 @@
 # Ghal Bol data deletion
 
-_Last updated: 24 December 2026_
+_Last updated: 25 December 2026_
 
 This page is the **data deletion** URL for the Ghal Bol messenger (Google Play and Microsoft Store). Privacy: [ghalbol.com/privacy](https://ghalbol.com/privacy).
 
@@ -13,11 +13,11 @@ There is no cloud chat account to close. Transcripts live on each device. The de
 3. Linux: uninstall, then delete `~/.local/share/com.ghalbol/` if it remains (debug builds: `com.ghalbol.debug`).
 4. Windows: run Uninstall and choose to remove local data when the uninstaller asks. If a folder remains under your user profile for `com.ghalbol`, delete it.
 
-Keep a copy first if you still need that account: **Settings → Getting your account back**.
+Keep a copy first if you still need that account (**Settings → Getting your account back**), or save your private key and its algorithm.
 
 ## Copies you chose to keep
 
-- **Copy in your Google backup:** turn it off in **Settings → Getting your account back**, or delete your identity in the app; Android then removes it from your Google account with the next backup. After an uninstall, delete the backup of Ghal Bol in your Google account instead (Google One or Google Drive → Backups).
+- **Copy in your Google backup:** turn it off in **Settings → Getting your account back**, or delete your identity in the app; Android then removes it from your Google account with the next backup. After an uninstall, install the app again, open your account and turn the copy off. Or delete the whole backup of the phone in your Google account. Google also erases it when the phone was not used for 57 days.
 - **Account file:** delete the file where you saved it.
 
 We never have either of them.
