@@ -454,6 +454,7 @@ fn run_connect_upkeep(
             super::peer_session::ask_still_there(&registry.writers, &peer, in_call);
         }
         BridgeQuestion::with(BridgeQuestion::give_up);
+        super::outbound::note_network_change();
     }
     crate::coord_runtime::coord_register_tick(&[]);
 
@@ -492,7 +493,9 @@ fn run_connect_upkeep(
     // can be open for a long time.
     let (tell, answer) = tokio::sync::oneshot::channel();
     std::thread::spawn(move || {
-        let answer = super::bridge_ws::poll_bridge_pending_blocking(&poll_id);
+        // Without a session the network is in doubt, and an open question would not show that it
+        // is dead.
+        let answer = super::bridge_ws::poll_bridge_pending_blocking(&poll_id, !lost);
         let waited = answer.as_ref().is_ok_and(|(_, waited)| *waited);
         BridgeQuestion::with(|q| q.answered(number, waited));
         let _ = tell.send(answer);
@@ -667,7 +670,11 @@ fn reopen_call_session(
         registry.remove_session(&peer);
     }
     let now = chrono_now_ms();
-    let _ = CALL_SESSION_LOST_MS.compare_exchange(0, now, Ordering::Relaxed, Ordering::Relaxed);
+    let since = CALL_SESSION_LOST_MS.compare_exchange(0, now, Ordering::Relaxed, Ordering::Relaxed);
+    if since.is_ok() {
+        // The open question may hang on the same dead network.
+        BridgeQuestion::with(BridgeQuestion::give_up);
+    }
     let asks = asks_for_bridge(
         crate::call_media::local_is_a(&identity.identity_wire(), &pk),
         now.saturating_sub(CALL_SESSION_LOST_MS.load(Ordering::Relaxed)),

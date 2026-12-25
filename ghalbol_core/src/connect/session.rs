@@ -1076,6 +1076,15 @@ impl SessionState {
         }
     }
 
+    /// The peer has a new session: the pictures of its call go on over that.
+    pub(crate) fn call_video_new_session(&self, peer: &SessionPeer) {
+        if let Ok(m) = self.call_video.lock() {
+            for call in m.values().filter(|c| c.peer == *peer) {
+                call.controls.new_session.store(true, Ordering::Relaxed);
+            }
+        }
+    }
+
     pub(crate) fn call_video_active(&self, call_id: &str) -> bool {
         self.call_video
             .lock()

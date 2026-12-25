@@ -357,11 +357,14 @@ pub(crate) fn bridge_pending_item_from_json(
 
 /// Ask coord for inbound bridge pairing (callee role). Blocking HTTP, for up to half a minute where
 /// coord keeps the question open. Also returns whether it did, so that the next can follow at once.
+///
+/// `may_wait`: the question may stay open until there is an offer.
 pub fn poll_bridge_pending_blocking(
     identity: &crate::DecryptedIdentity,
+    may_wait: bool,
 ) -> Result<(Vec<BridgePendingItem>, bool), String> {
     let client = bridge_coord_client()?;
-    let v = match client.bridge_pending_open(identity) {
+    let v = match may_wait.then(|| client.bridge_pending_open(identity)).flatten() {
         Some(v) => v,
         None => client.bridge_pending(identity)?,
     };
@@ -426,7 +429,10 @@ pub fn bridge_request_for_call(
 ) -> Result<BridgeRequestResult, String> {
     let ident = crate::session_runtime::unlocked_identity_clone()?;
     let client = bridge_coord_client()?;
-    super::bridge_client::bridge_request(&client, &ident, peer_identity_wire, call_id)
+    let ask = || super::bridge_client::bridge_request(&client, &ident, peer_identity_wire, call_id);
+    // A request that went out twice (`CoordHttpClient::ask_in_call`) is refused the second time,
+    // and the first answer may be lost. The new one takes the place of that bridge.
+    ask().or_else(|e| if e.contains("HTTP 401") { ask() } else { Err(e) })
 }
 
 #[cfg(test)]

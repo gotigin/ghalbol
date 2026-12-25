@@ -231,7 +231,8 @@ Opaque byte pipe: coord pairs two **outbound** WebSocket connections; peers run 
 
 Requests to coord share one open connection (`WARM` in `coord.rs`), so the two requests of step 1 cost
 one round trip each instead of three. It is dropped after 30 idle seconds, on a network change, and
-when it does not answer within 4 seconds; then a new one is made. With HTTP/2 the open question of step
+when it does not answer within 4 seconds; then a new one is made. During a call the request goes out
+again on a new connection after 1.2 seconds (GHALBOL_CONNECT_V1.md, network change during a call). With HTTP/2 the open question of step
 2 and other requests share it too, and a ping every 10 seconds notices when it is dead.
 
 **nginx / home coord:** same vhost must proxy **`/v1/bridge/connect`** with WebSocket upgrade headers.

@@ -693,6 +693,7 @@ where
     }
     session.set_peer_on_local_lan(&peer_wire, true);
     mark_peer_connected(session.as_ref(), &peer_wire, &events_tx);
+    session.call_video_new_session(&peer_wire);
     end_outbound_dial(&registry, &expected_peer, &peer_wire);
 
     let reg_c = Arc::clone(&registry);
