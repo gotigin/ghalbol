@@ -1,6 +1,6 @@
 //! Coord endpoint snapshot and presence registration.
 
-use crate::coord::CoordEndpoint;
+use crate::coord::{CoordEndpoint, CoordError};
 use crate::dm_transport::DmDialAddr;
 use crate::multiaddr_local::Multiaddr;
 use super::config::{
@@ -446,7 +446,7 @@ pub(super) fn try_register_on_server(
     base: &str,
     ident: &crate::DecryptedIdentity,
     endpoints: &[CoordEndpoint],
-) -> Result<(), String> {
+) -> Result<(), CoordError> {
     let wire = ident.identity_wire();
     let ipv4 = endpoints
         .iter()
@@ -522,7 +522,7 @@ pub(super) fn try_register_presence() -> Result<(), String> {
                 );
             }
             Err(e) => {
-                last_err = e.clone();
+                last_err = e.to_string();
                 let has_relay = endpoints.iter().any(|ep| ep.scheme == "libp2p");
                 let (reason, action) =
                     crate::p2p::connectivity_diag::explain_coord_register_failure(&e, has_relay);

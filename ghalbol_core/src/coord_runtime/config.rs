@@ -161,12 +161,8 @@ pub fn coord_http_degraded() -> bool {
     last == 0 || unix_ms_now().saturating_sub(last) >= PRESENCE_STALE_MS
 }
 
-pub(super) fn coord_lookup_err_means_http_reachable(err: &str) -> bool {
-    let e = err.to_ascii_lowercase();
-    e.contains("404")
-        || e.contains("peer_not_on")
-        || e.contains("not registered")
-        || e.contains("no dialable endpoints")
+pub(super) fn coord_lookup_err_means_http_reachable(err: &crate::coord::CoordError) -> bool {
+    err.status == Some(404)
 }
 
 /// Record a coord HTTP transport failure (lookup/register/heartbeat) — flips degraded quickly.

@@ -25,9 +25,9 @@ impl CoordLookupCategory {
     }
 }
 
-pub fn classify_coord_lookup_error(err: &str) -> CoordLookupCategory {
-    let e = err.to_ascii_lowercase();
-    if e.contains("404") || e.contains("peer_not_on_server") || e.contains("not found") {
+pub fn classify_coord_lookup_error(err: &crate::coord::CoordError) -> CoordLookupCategory {
+    let e = err.to_string().to_ascii_lowercase();
+    if err.status == Some(404) {
         return CoordLookupCategory::PeerNotOnCoord;
     }
     if e.contains("no dialable endpoints") {
@@ -94,10 +94,10 @@ pub fn explain_coord_lookup_failure(
 }
 
 pub fn explain_coord_register_failure(
-    err: &str,
+    err: &crate::coord::CoordError,
     has_relay_endpoint: bool,
 ) -> (&'static str, &'static str) {
-    if err.contains("no listen endpoints") {
+    if err.to_string().contains("no listen endpoints") {
         return (
             "coord register skipped — no publishable WAN endpoint yet",
             if has_relay_endpoint {
