@@ -1842,10 +1842,18 @@ impl App {
 
     #[cfg(target_os = "android")]
     pub(crate) fn on_android_pick(&mut self, cx: &mut Cx, answer: android_pick::Answer) {
+        use android_pick::Answer;
+        if let Answer::SaveTo(_, uri) = &answer {
+            // The dialog's own name field leaves its keyboard over the app.
+            Self::close_keyboard(cx);
+            if self.ui_locked {
+                // Nothing may be read now, so this only removes the empty document again.
+                let _ = host::save_attachment_to("", uri);
+            }
+        }
         if self.ui_locked {
             return;
         }
-        use android_pick::Answer;
         match answer {
             Answer::Picked(id, uri) if id == android_pick::ATTACHMENT => {
                 let peer = android_pick::take_attach_peer();
@@ -1855,7 +1863,10 @@ impl App {
             Answer::Picked(id, uri) if id == android_pick::ACCOUNT_FILE => {
                 self.use_account_file(cx, &uri);
             }
-            Answer::SaveTo(uri) => {
+            Answer::SaveTo(id, uri) if id == android_pick::SAVED_FILE => {
+                self.save_file_to(cx, &uri);
+            }
+            Answer::SaveTo(_, uri) => {
                 let bytes = std::mem::take(&mut self.file_to_save);
                 self.write_account_file(cx, &uri, &bytes);
             }

@@ -236,6 +236,10 @@ pub struct App {
     #[cfg(target_os = "android")]
     #[rust]
     file_to_save: Vec<u8>,
+    /// Attachment that waits for the place chosen in Android's save dialog.
+    #[cfg(target_os = "android")]
+    #[rust]
+    attachment_to_save: String,
     #[rust]
     window_limit: usize,
     #[rust]

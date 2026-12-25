@@ -63,7 +63,7 @@ pub fn bridge_request(
     ident: &crate::DecryptedIdentity,
     peer_identity_wire: &str,
     call_id: &str,
-) -> Result<BridgeRequestResult, String> {
+) -> Result<BridgeRequestResult, crate::coord::CoordError> {
     let caller = crate::identity::normalize_identity_wire(&ident.identity_wire())?;
     let ch_url = format!("{}/v1/bridge/challenge", client.base_url());
     let ch: serde_json::Value = client.post_json(

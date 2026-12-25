@@ -358,7 +358,10 @@ impl App {
                 Ok("Downloading".into())
             }
         } else if action == "save" || save_instead {
-            host::save_attachment(&path).map(|done| saved_note(&done))
+            match self.save_file(cx, &path) {
+                Some(saved) => saved,
+                None => return,
+            }
         } else if action == "resend" {
             host::resend_failed(&peer, &path).map(|()| "Resent".into())
         } else {
@@ -399,11 +402,42 @@ impl App {
             self.close_photo(cx);
         }
         if self.ui.button(cx, ids!(photo_save_button)).clicked(actions) {
-            let note = match host::save_attachment(&self.open_photo) {
-                Ok(done) => saved_note(&done),
-                Err(e) => i18n::shown_error(&e),
-            };
-            self.ui.label(cx, ids!(photo_note)).set_text(cx, &note);
+            let path = self.open_photo.clone();
+            if let Some(saved) = self.save_file(cx, &path) {
+                self.show_photo_note(cx, saved);
+            }
+        }
+    }
+
+    fn show_photo_note(&mut self, cx: &mut Cx, saved: Result<String, String>) {
+        let note = saved.unwrap_or_else(|e| i18n::shown_error(&e));
+        self.ui.label(cx, ids!(photo_note)).set_text(cx, &note);
+    }
+
+    /// Save to Downloads, and what to say about it. `None`: the system asks for the place first, and
+    /// `save_file_to` goes on with the answer.
+    fn save_file(&mut self, cx: &mut Cx, path: &str) -> Option<Result<String, String>> {
+        self.ui.label(cx, ids!(photo_note)).set_text(cx, "");
+        #[cfg(target_os = "android")]
+        if let Some(name) = host::name_for_save_dialog(path) {
+            self.attachment_to_save = path.to_string();
+            android_pick::ask_where_to_save(cx, android_pick::SAVED_FILE, name);
+            return None;
+        }
+        Some(host::save_attachment(path).map(|done| saved_note(&done)))
+    }
+
+    #[cfg(target_os = "android")]
+    pub(crate) fn save_file_to(&mut self, cx: &mut Cx, document: &str) {
+        let path = std::mem::take(&mut self.attachment_to_save);
+        let saved = host::save_attachment_to(&path, document).map(|()| i18n::tr("saved_not_encrypted"));
+        if !self.open_photo.is_empty() {
+            self.show_photo_note(cx, saved);
+        } else {
+            match saved {
+                Ok(note) => self.show_call_line(cx, note),
+                Err(e) => self.show_chat_error(cx, e),
+            }
         }
     }
 

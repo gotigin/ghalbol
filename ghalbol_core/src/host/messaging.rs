@@ -677,6 +677,27 @@ pub fn remove_opened_copies() {
     crate::local_media::remove_open_copies();
 }
 
+/// The name to offer in the system's save dialog, if [`save_attachment`] cannot write to Downloads:
+/// Android 9 and older allow that only to apps that may read all files.
+#[cfg(target_os = "android")]
+pub fn name_for_save_dialog(local_path: &str) -> Option<String> {
+    crate::incoming_call_android::sdk_int()
+        .is_ok_and(|sdk| sdk < 29)
+        .then(|| crate::local_media::viewer_name(local_path))
+}
+
+/// Copy a downloaded attachment to `document`, which the system's save dialog made.
+#[cfg(target_os = "android")]
+pub fn save_attachment_to(local_path: &str, document: &str) -> Result<(), String> {
+    // Read it inside: the empty document exists already, and goes again if this fails.
+    let content = |out: &mut dyn std::io::Write| {
+        crate::local_media::own_source(&crate::local_media::active_config(), local_path)
+            .map_err(|_| "Attachment file is missing".to_string())?
+            .copy_to(out)
+    };
+    crate::incoming_call_android::save_file_to_document(&content, document)
+}
+
 /// Copy a downloaded attachment into the user's Downloads folder.
 /// Returns a short status string suitable for the chat status line.
 pub fn save_attachment(local_path: &str) -> Result<String, String> {
