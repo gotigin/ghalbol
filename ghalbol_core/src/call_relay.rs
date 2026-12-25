@@ -238,7 +238,16 @@ impl AsyncUdpSocket for RelaySocket {
     }
 
     fn try_send(&self, transmit: &Transmit) -> io::Result<()> {
-        self.inner.try_send(transmit)
+        // The accepting side of the connection wants to answer from the address where it was first
+        // asked. After a change of networks that one is gone, and [`Self::rejoin`] has told the
+        // server the new one.
+        self.inner.try_send(&Transmit {
+            destination: transmit.destination,
+            ecn: transmit.ecn,
+            contents: transmit.contents,
+            segment_size: transmit.segment_size,
+            src_ip: None,
+        })
     }
 
     fn poll_recv(
@@ -336,6 +345,32 @@ mod tests {
         let mut meta = RecvMeta { len: buf.len(), stride: buf.len(), ..RecvMeta::default() };
         socket.take_answers(&mut buf, &mut meta);
         assert_eq!(meta.len, 0);
+    }
+
+    #[tokio::test]
+    async fn packets_leave_after_the_own_address_has_changed() {
+        let server = UdpSocket::bind("127.0.0.1:0").await.unwrap();
+        let std = std::net::UdpSocket::bind("0.0.0.0:0").unwrap();
+        let inner = quinn::Runtime::wrap_udp_socket(&quinn::TokioRuntime, std).unwrap();
+        let socket = RelaySocket::new(inner, joiner());
+        let packet = Transmit {
+            destination: server.local_addr().unwrap(),
+            ecn: None,
+            contents: b"picture",
+            segment_size: None,
+            src_ip: Some("192.0.2.1".parse().unwrap()),
+        };
+        // The first try may only find out that the socket is not known to be writable yet.
+        for _ in 0..50 {
+            if socket.try_send(&packet).is_ok() {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+        let mut buf = [0; 16];
+        let got = tokio::time::timeout(Duration::from_secs(5), server.recv_from(&mut buf)).await;
+        let (n, _) = got.expect("the packet never left").unwrap();
+        assert_eq!(&buf[..n], b"picture");
     }
 
     #[test]

@@ -2,8 +2,8 @@
 
 use std::collections::HashMap;
 use std::net::SocketAddr;
-use std::sync::Mutex;
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{LazyLock, Mutex, mpsc};
 use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
@@ -113,11 +113,27 @@ const WARM_ANSWER_WAIT: Duration = Duration::from_secs(4);
 /// The same on the alternate path, which is slower.
 const WARM_ANSWER_WAIT_SOCKS: Duration = Duration::from_secs(10);
 
+/// During a call, a request without an answer after this long goes out again on a new connection,
+/// and the first answer counts. A phone that changes networks can lose a connection that it has
+/// only just made, and every second without an answer is a second of silence. The first request
+/// goes on waiting, so a slow network costs nothing but the second one.
+const CALL_ASK_AGAIN: Duration = Duration::from_millis(1200);
+const CALL_ASKS: usize = 3;
+/// The longest that one request takes.
+const ASK_LIMIT: Duration = Duration::from_secs(25);
+
 /// Notices a dead connection while a question is open on it.
 const H2_PING_EVERY: Duration = Duration::from_secs(10);
 /// How long a question for call offers may stay open. Shorter than `WARM_KEPT`, so that the
 /// connection still counts as open meanwhile.
 const OFFER_WAIT: Duration = Duration::from_secs(25);
+
+/// Why there is no answer from coord.
+enum Unanswered {
+    /// No connection: the alternate path may still work.
+    Unreachable(String),
+    Final(String),
+}
 
 struct WarmClient {
     host: String,
@@ -149,6 +165,7 @@ fn drop_apart(old: Vec<WarmClient>) {
     }
 }
 
+#[derive(Clone)]
 pub struct CoordHttpClient {
     base: String,
     host: String,
@@ -174,7 +191,7 @@ fn build_http_client(
     let mut b = reqwest::blocking::Client::builder()
         .connect_timeout(std::time::Duration::from_secs(4))
         .pool_idle_timeout(WARM_KEPT)
-        .timeout(std::time::Duration::from_secs(25));
+        .timeout(ASK_LIMIT);
     if let Some(addr) = override_addr {
         b = b.resolve(host, addr);
     }
@@ -291,16 +308,19 @@ impl CoordHttpClient {
 
     /// Try the address that answers before plain system DNS, so that one that stays silent cannot
     /// stall every bridge pending poll.
-    fn send_with_transport_retry(
+    fn ask(
         &self,
-        build: impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
-    ) -> Result<reqwest::blocking::Response, String> {
+        build: &impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
+        use_warm: bool,
+    ) -> Result<reqwest::blocking::Response, Unanswered> {
         let mut last = "coord: no dial candidates".to_string();
         // Already on the alternate path (delivery or bridge found the hosts blocked): use it
         // first, like the WSS clients do, instead of paying direct timeouts on every request.
         if let Some(socks) = crate::reachability::active_socks() {
-            if let Some(resp) = self.ask_warm(Some(socks), Duration::ZERO, &build) {
-                return Ok(resp);
+            if use_warm {
+                if let Some(resp) = self.ask_warm(Some(socks), Duration::ZERO, build) {
+                    return Ok(resp);
+                }
             }
             if let Ok(http) = crate::reachability::build_reqwest_blocking_client(
                 crate::reachability::HttpDial::Socks(socks),
@@ -317,9 +337,11 @@ impl CoordHttpClient {
                 }
             }
         }
-        if let Some(resp) = self.ask_warm(None, Duration::ZERO, &build) {
-            crate::reachability::reset_to_direct_on_success();
-            return Ok(resp);
+        if use_warm {
+            if let Some(resp) = self.ask_warm(None, Duration::ZERO, build) {
+                crate::reachability::reset_to_direct_on_success();
+                return Ok(resp);
+            }
         }
         for choice in self.dial_plan() {
             let http = match self.client_for(choice) {
@@ -352,9 +374,75 @@ impl CoordHttpClient {
                         Err(e2) => last = e2.to_string(),
                     }
                 }
-                Err(e) => return Err(e.to_string()),
+                Err(e) => return Err(Unanswered::Final(e.to_string())),
             }
         }
+        Err(Unanswered::Unreachable(last))
+    }
+
+    /// [`Self::ask`] for a running call, see [`CALL_ASK_AGAIN`]. A request that can be answered only
+    /// once is refused the second time, which its caller has to expect.
+    fn ask_in_call(
+        &self,
+        build: &impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
+    ) -> Result<reqwest::blocking::Response, Unanswered> {
+        // Only puts requests together, and sends none.
+        static WRITER: LazyLock<Option<reqwest::blocking::Client>> =
+            LazyLock::new(|| build_http_client("localhost", false, None).ok());
+        let Some(writer) = WRITER.as_ref() else {
+            return self.ask(build, true);
+        };
+        let request = build(writer).build().map_err(|e| Unanswered::Final(e.to_string()))?;
+        let (tell, answers) = mpsc::channel();
+        let mut asked = 0;
+        let mut failed = 0;
+        loop {
+            if asked < CALL_ASKS {
+                let copy = || request.try_clone().ok_or("coord: request without a copy");
+                let copy = copy().map_err(|e| Unanswered::Final(e.into()))?;
+                let (client, tell, use_warm) = (self.clone(), tell.clone(), asked == 0);
+                std::thread::spawn(move || {
+                    let build = |http: &reqwest::blocking::Client| {
+                        let again = copy.try_clone().expect("copied before");
+                        reqwest::blocking::RequestBuilder::from_parts(http.clone(), again)
+                    };
+                    let _ = tell.send(client.ask(&build, use_warm));
+                });
+                asked += 1;
+            }
+            let wait = if asked < CALL_ASKS { CALL_ASK_AGAIN } else { ASK_LIMIT };
+            match answers.recv_timeout(wait) {
+                Ok(Err(e)) => {
+                    failed += 1;
+                    if failed == asked {
+                        return Err(e);
+                    }
+                }
+                Ok(answer) => return answer,
+                Err(_) if asked == CALL_ASKS => {
+                    return Err(Unanswered::Final("coord: no answer".into()));
+                }
+                Err(_) => {}
+            }
+        }
+    }
+
+    fn send_with_transport_retry(
+        &self,
+        build: impl Fn(&reqwest::blocking::Client) -> reqwest::blocking::RequestBuilder,
+    ) -> Result<reqwest::blocking::Response, String> {
+        // The alternate path takes seconds for every answer.
+        let direct = crate::reachability::active_socks().is_none();
+        let answer = if direct && crate::p2p::call_active::snapshot().is_some() {
+            self.ask_in_call(&build)
+        } else {
+            self.ask(&build, true)
+        };
+        let mut last = match answer {
+            Ok(resp) => return Ok(resp),
+            Err(Unanswered::Final(e)) => return Err(e),
+            Err(Unanswered::Unreachable(e)) => e,
+        };
         if crate::reachability::on_direct_transport_failed(&last, Some(&self.host)) {
             match crate::reachability::ensure_alternate_socks() {
                 Ok(socks) => {
@@ -718,7 +806,7 @@ mod tests {
         bound_coord_peer_record, coord_effective_insecure_tls, parse_coord_nonce32,
         truncate_body, validate_ip_hint, validate_register_endpoints, CoordEndpoint,
         CoordHttpClient, CoordPeerRecord, MAX_COORD_HTTP_BODY_BYTES, MAX_COORD_PEER_ENDPOINTS,
-        WARM_ANSWER_WAIT,
+        CALL_ASK_AGAIN, WARM_ANSWER_WAIT,
     };
     use std::io::{BufRead, Write};
     use std::sync::Arc;
@@ -771,6 +859,40 @@ mod tests {
         assert_eq!(connections.load(Ordering::SeqCst), made + 1);
         assert_eq!(ask(), Ok(true));
         assert_eq!(connections.load(Ordering::SeqCst), made + 1);
+    }
+
+    #[test]
+    fn a_request_of_a_call_does_not_wait_for_a_silent_connection() {
+        let _no_network_change = crate::coord_runtime::lookup_backoff_test_lock();
+        let (base, connections, old_are_silent) = counting_server();
+        let client = CoordHttpClient::new(&base, false).unwrap();
+        let url = format!("{base}/health");
+        let ask = || {
+            let began = Instant::now();
+            let answer = client.ask_in_call(&|http| http.get(&url));
+            assert!(answer.is_ok_and(|a| a.status().is_success()));
+            began.elapsed()
+        };
+        // The connection falls silent right after it was made, with the request on it.
+        old_are_silent.store(true, Ordering::SeqCst);
+        assert!((CALL_ASK_AGAIN..WARM_ANSWER_WAIT).contains(&ask()));
+        assert_eq!(connections.load(Ordering::SeqCst), 2);
+        assert!(ask() < CALL_ASK_AGAIN, "the connection that answered is kept");
+        assert_eq!(connections.load(Ordering::SeqCst), 2);
+    }
+
+    #[test]
+    fn a_kept_connection_that_fell_silent_holds_up_a_call_only_briefly() {
+        let _no_network_change = crate::coord_runtime::lookup_backoff_test_lock();
+        let (base, connections, old_are_silent) = counting_server();
+        let client = CoordHttpClient::new(&base, false).unwrap();
+        let url = format!("{base}/health");
+        assert!(client.ask_in_call(&|http| http.get(&url)).is_ok());
+        old_are_silent.store(true, Ordering::SeqCst);
+        let began = Instant::now();
+        assert!(client.ask_in_call(&|http| http.get(&url)).is_ok());
+        assert!((CALL_ASK_AGAIN..WARM_ANSWER_WAIT).contains(&began.elapsed()));
+        assert_eq!(connections.load(Ordering::SeqCst), 2);
     }
 
     #[test]

@@ -1,7 +1,7 @@
 //! Main connect worker loop — mDNS + TCP + Noise + mux.
 
-use std::collections::HashMap;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::collections::{HashMap, VecDeque};
+use std::sync::atomic::{AtomicBool, AtomicI64, Ordering};
 use std::sync::{Arc, Mutex};
 
 use tokio::net::TcpListener;
@@ -75,10 +75,25 @@ impl BridgeQuestion {
 }
 
 const BRIDGE_PENDING_POLL_MS: i64 = 3_000;
-/// The same while a call has lost its session: every second of silence counts.
-const BRIDGE_PENDING_POLL_LOST_MS: i64 = 1_000;
+/// The same during a call, on every tick: the peer may have lost its network and offer a new
+/// bridge, and every second of silence counts.
+const BRIDGE_PENDING_POLL_CALL_MS: i64 = 900;
 /// One attempt at a time to bring back the session of a running call.
 static CALL_SESSION_REOPENING: AtomicBool = AtomicBool::new(false);
+/// Since when the running call has no session, and when this device last changed networks. 0: never.
+static CALL_SESSION_LOST_MS: AtomicI64 = AtomicI64::new(0);
+static NETWORK_CHANGED_MS: AtomicI64 = AtomicI64::new(0);
+/// After a change of its own network a device asks for the new bridge itself: the peer may not have
+/// noticed yet.
+const OWN_CHANGE_MS: i64 = 10_000;
+/// Otherwise the device with the larger key leaves the peer this long to ask.
+const REOPEN_BY_OTHER_MS: i64 = 2_000;
+/// Bridges for the running call that were offered while another one came up, see
+/// [`replaces_session`].
+static CROSSED_BRIDGES: Mutex<VecDeque<String>> = Mutex::new(VecDeque::new());
+const MAX_CROSSED_BRIDGES: usize = 16;
+/// A session this young has just proved that its bridge works.
+const JUST_OPENED: std::time::Duration = std::time::Duration::from_secs(2);
 static CALL_SIGNAL_RETRYING: AtomicBool = AtomicBool::new(false);
 const CALL_SIGNAL_RETRY_PAUSE: std::time::Duration = std::time::Duration::from_secs(2);
 const CALL_SESSION_REOPEN_LIMIT: std::time::Duration = std::time::Duration::from_secs(8);
@@ -430,14 +445,16 @@ fn run_connect_upkeep(
                 net.os.default_route_iface
             ),
         );
+        NETWORK_CHANGED_MS.store(chrono_now_ms(), Ordering::Relaxed);
         crate::coord_runtime::coord_invalidate_presence_on_network_change();
         // A session of the old network looks open for a long time, and nothing arrives on it.
-        let in_call = peer_in_running_call(&session);
+        let in_call = running_call(&session).map(|(_, peer)| peer);
         for peer in registry.session_peers() {
             let in_call = in_call.as_ref() == Some(&peer);
             super::peer_session::ask_still_there(&registry.writers, &peer, in_call);
         }
         BridgeQuestion::with(BridgeQuestion::give_up);
+        super::outbound::note_network_change();
     }
     crate::coord_runtime::coord_register_tick(&[]);
 
@@ -459,7 +476,8 @@ fn run_connect_upkeep(
     resend_lost_call_signal(&registry, &session, &events_tx);
     retry_waiting_call_signal(identity, &registry, &session, &events_tx);
     let lost = reopen_call_session(identity, &registry, &session, &events_tx);
-    let poll_every = if lost { BRIDGE_PENDING_POLL_LOST_MS } else { BRIDGE_PENDING_POLL_MS };
+    let in_call = lost || running_call(&session).is_some();
+    let poll_every = if in_call { BRIDGE_PENDING_POLL_CALL_MS } else { BRIDGE_PENDING_POLL_MS };
     if !crate::coord_runtime::coord_is_configured() {
         return;
     }
@@ -475,7 +493,9 @@ fn run_connect_upkeep(
     // can be open for a long time.
     let (tell, answer) = tokio::sync::oneshot::channel();
     std::thread::spawn(move || {
-        let answer = super::bridge_ws::poll_bridge_pending_blocking(&poll_id);
+        // Without a session the network is in doubt, and an open question would not show that it
+        // is dead.
+        let answer = super::bridge_ws::poll_bridge_pending_blocking(&poll_id, !lost);
         let waited = answer.as_ref().is_ok_and(|(_, waited)| *waited);
         BridgeQuestion::with(|q| q.answered(number, waited));
         let _ = tell.send(answer);
@@ -498,13 +518,34 @@ fn run_connect_upkeep(
             if sess.is_blocked(&caller) {
                 continue;
             }
+            let call = running_call(&sess).filter(|(_, peer)| *peer == caller);
+            let in_call = call.is_some();
+            let for_this_call = call.is_some_and(|(call, _)| call.call_id == item.call_id);
+            // Both ask at the same moment: the one of the larger key stays, see `is_duplicate`.
+            let ours_stays = for_this_call && reg.local_identity_wire > caller;
+            if ours_stays && sess.is_wan_opening(&caller) {
+                note_crossed(&item.bridge_id);
+                continue;
+            }
             // Skip only when a live writer exists — a stale registry entry must not
             // block WAN bridge accept (cell↔Wi‑Fi calls).
             if super::peer_session::writer_open_for_peer(&reg.writers, &caller) {
                 // They ask because they have none: ours may be dead without our knowing.
-                let in_call = peer_in_running_call(&sess).as_ref() == Some(&caller);
-                super::peer_session::ask_still_there(&reg.writers, &caller, in_call);
-                continue;
+                let age = reg.session_age(&caller);
+                if !(for_this_call && replaces_session(has_crossed(&item.bridge_id), age)) {
+                    if ours_stays && age.is_some_and(|a| a < JUST_OPENED) {
+                        // Older apps look for the relay on the bridge that they asked for last,
+                        // for as long as it waits for us.
+                        native_log::info("bridge", "declining the peer's bridge".to_string());
+                        super::bridge_ws::decline_bridge_pending(item).await;
+                        continue;
+                    }
+                    if for_this_call {
+                        note_crossed(&item.bridge_id);
+                    }
+                    super::peer_session::ask_still_there(&reg.writers, &caller, in_call);
+                    continue;
+                }
             }
             let now_ms = chrono_now_ms();
             if let Ok(g) = BRIDGE_ACCEPT_BACKOFF.lock() {
@@ -529,6 +570,7 @@ fn run_connect_upkeep(
                 format!("accepting pending bridge call_id={}", item.call_id),
             );
             let bridge_id = item.bridge_id.clone();
+            sess.note_bridge_join(&caller);
             let accept_result = super::bridge_ws::accept_bridge_pending(
                 Arc::clone(&reg),
                 Arc::clone(&sess),
@@ -560,45 +602,87 @@ fn run_connect_upkeep(
     });
 }
 
-/// The peer of the connected call, if there is one.
-fn peer_in_running_call(session: &SessionState) -> Option<SessionPeer> {
-    let pk = crate::p2p::call_active::snapshot()?.peer_public_key_hex;
-    let connected =
-        crate::call_state::peer_call_phase(&pk) == crate::call_state::CallPhase::Connected;
-    connected.then(|| session.resolve_send_peer(&pk)).flatten()
+/// Whether a bridge that the peer asked for takes the place of a session that still looks open.
+/// The peer of a running call asks only when it has lost its own end. But when both have asked at
+/// the same moment (`crossed`, or the session is only just there), the offer may be the other one.
+fn replaces_session(crossed: bool, age: Option<std::time::Duration>) -> bool {
+    !crossed && age.is_none_or(|a| a >= super::peer_session::BRIDGES_CROSS)
+}
+
+fn note_crossed(bridge_id: &str) {
+    if has_crossed(bridge_id) {
+        return;
+    }
+    let mut crossed = CROSSED_BRIDGES.lock().unwrap_or_else(|e| e.into_inner());
+    if crossed.len() == MAX_CROSSED_BRIDGES {
+        crossed.pop_front();
+    }
+    crossed.push_back(bridge_id.to_string());
+}
+
+fn has_crossed(bridge_id: &str) -> bool {
+    CROSSED_BRIDGES.lock().unwrap_or_else(|e| e.into_inner()).iter().any(|id| id == bridge_id)
+}
+
+/// Whether this device asks for the new bridge now. The device with the smaller key always does.
+/// `lost_ms`: how long the session has been missing; `changed_ms`: how long ago this device
+/// changed networks.
+fn asks_for_bridge(local_is_a: bool, lost_ms: i64, changed_ms: i64) -> bool {
+    local_is_a || changed_ms < OWN_CHANGE_MS || lost_ms >= REOPEN_BY_OTHER_MS
+}
+
+/// The connected call and its peer, if there is one.
+fn running_call(
+    session: &SessionState,
+) -> Option<(crate::p2p::call_active::ActiveCallSnapshot, SessionPeer)> {
+    let call = crate::p2p::call_active::snapshot()?;
+    let phase = crate::call_state::peer_call_phase(&call.peer_public_key_hex);
+    if phase != crate::call_state::CallPhase::Connected {
+        return None;
+    }
+    let peer = session.resolve_send_peer(&call.peer_public_key_hex)?;
+    Some((call, peer))
 }
 
 /// A running call whose session is gone gets a new one. It carries the signals that set up the
-/// next direct path, and the media until that path is there. One fixed side asks for the bridge,
-/// so that two bridges do not cross; the other finds it as pending. Returns true while the
-/// session is missing.
+/// next direct path, and the media until that path is there. Either side may ask for the bridge,
+/// see [`asks_for_bridge`]; the other finds it as pending. Returns true while the session is
+/// missing.
 fn reopen_call_session(
     identity: &crate::DecryptedIdentity,
     registry: &Arc<PeerSessionRegistry>,
     session: &Arc<SessionState>,
     events_tx: &std::sync::mpsc::Sender<GossipChatEvent>,
 ) -> bool {
-    let Some(call) = crate::p2p::call_active::snapshot() else {
+    let Some((call, peer)) = running_call(session) else {
+        CALL_SESSION_LOST_MS.store(0, Ordering::Relaxed);
         return false;
     };
     let pk = call.peer_public_key_hex;
-    if crate::call_state::peer_call_phase(&pk) != crate::call_state::CallPhase::Connected {
-        return false;
-    }
-    let Some(peer) = session.resolve_send_peer(&pk) else {
-        return false;
-    };
     super::peer_session::prune_closed_writers(&registry.writers);
     if super::peer_session::writer_open_for_peer(&registry.writers, &peer) {
         let silence = call.quiet_since.map(|t| t.elapsed());
         if !call_session_is_dead(silence, registry.session_age(&peer)) {
+            CALL_SESSION_LOST_MS.store(0, Ordering::Relaxed);
             return false;
         }
         native_log::info("connect", format!("silent session closed call_id={}", call.call_id));
         registry.remove_session(&peer);
     }
+    let now = chrono_now_ms();
+    let since = CALL_SESSION_LOST_MS.compare_exchange(0, now, Ordering::Relaxed, Ordering::Relaxed);
+    if since.is_ok() {
+        // The open question may hang on the same dead network.
+        BridgeQuestion::with(BridgeQuestion::give_up);
+    }
+    let asks = asks_for_bridge(
+        crate::call_media::local_is_a(&identity.identity_wire(), &pk),
+        now.saturating_sub(CALL_SESSION_LOST_MS.load(Ordering::Relaxed)),
+        now.saturating_sub(NETWORK_CHANGED_MS.load(Ordering::Relaxed)),
+    );
     if crate::coord_runtime::coord_is_configured()
-        && crate::call_media::local_is_a(&identity.identity_wire(), &pk)
+        && asks
+        && !session.is_joining_bridge(&peer)
         && !CALL_SESSION_REOPENING.swap(true, Ordering::SeqCst)
     {
         native_log::info("connect", format!("reopen session call_id={}", call.call_id));
@@ -879,6 +963,30 @@ mod call_session_tests {
         assert!(call_session_is_dead(secs(3), secs(60)));
         assert!(!call_session_is_dead(secs(10), secs(1)), "opened during the silence");
         assert!(call_session_is_dead(secs(15), secs(6)));
+    }
+
+    #[test]
+    fn either_side_asks_for_a_bridge_but_not_both_at_once() {
+        const LONG_AGO: i64 = 3_600_000;
+        assert!(asks_for_bridge(true, 0, LONG_AGO));
+        assert!(!asks_for_bridge(false, 0, LONG_AGO), "the peer asks");
+        assert!(asks_for_bridge(false, REOPEN_BY_OTHER_MS, LONG_AGO), "the peer has not noticed");
+        assert!(asks_for_bridge(false, 0, 1_000), "our own network changed");
+    }
+
+    #[test]
+    fn an_offered_bridge_replaces_a_session_but_not_one_that_came_up_with_it() {
+        let secs = |s| Some(std::time::Duration::from_secs(s));
+        assert!(replaces_session(false, secs(60)));
+        assert!(!replaces_session(false, secs(1)));
+        assert!(!has_crossed("one"));
+        note_crossed("one");
+        assert!(!replaces_session(has_crossed("one"), secs(60)));
+        for i in 0..MAX_CROSSED_BRIDGES {
+            note_crossed(&format!("later {i}"));
+        }
+        assert!(!has_crossed("one"));
+        CROSSED_BRIDGES.lock().unwrap().clear();
     }
 }
 

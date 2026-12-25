@@ -458,6 +458,11 @@ impl VideoEngine {
         !self.peer_behind() && self.flow.can_send(std::time::Instant::now())
     }
 
+    /// The frames on the way are lost with their path.
+    pub fn restart_flow(&mut self) {
+        self.flow.restart();
+    }
+
     pub fn queue_delay(&self) -> std::time::Duration {
         self.flow.queue_delay(std::time::Instant::now())
     }

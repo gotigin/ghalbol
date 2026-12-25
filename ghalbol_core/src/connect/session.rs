@@ -63,6 +63,8 @@ pub(crate) struct SessionState {
     sent_call_signal: Mutex<Option<(PendingCallSignal, Instant)>>,
     /// Contacts to whom a connection over the internet is being opened, see [`WanOpening`].
     wan_openings: Mutex<HashSet<SessionPeer>>,
+    /// When this device last joined a bridge that the contact asked for.
+    bridge_joins: Mutex<HashMap<SessionPeer, Instant>>,
     read_ack_confirmed: RwLock<HashSet<String>>,
     played_ack_confirmed: RwLock<HashSet<String>>,
     delivery_ack_sent: RwLock<HashSet<String>>,
@@ -97,6 +99,9 @@ struct CallVideoEntry {
     controls: crate::call_video::VideoControls,
     wire_in_tx: tokio::sync::mpsc::Sender<Vec<u8>>,
 }
+
+/// Joining a bridge takes up to this long, unless the contact is gone again.
+const BRIDGE_JOIN_TIME: Duration = Duration::from_secs(3);
 
 /// Marks that a connection to `peer` over the internet is being opened, until it is dropped.
 pub(crate) struct WanOpening {
@@ -141,6 +146,7 @@ impl SessionState {
             pending_call_signals: RwLock::new(VecDeque::new()),
             sent_call_signal: Mutex::new(None),
             wan_openings: Mutex::new(HashSet::new()),
+            bridge_joins: Mutex::new(HashMap::new()),
             read_ack_confirmed: RwLock::new(HashSet::new()),
             played_ack_confirmed: RwLock::new(HashSet::new()),
             delivery_ack_sent: RwLock::new(HashSet::new()),
@@ -319,6 +325,24 @@ impl SessionState {
     pub(crate) fn begin_wan_opening(self: &Arc<Self>, peer: &SessionPeer) -> Option<WanOpening> {
         let free = self.wan_openings.lock().ok()?.insert(peer.clone());
         free.then(|| WanOpening { session: Arc::clone(self), peer: peer.clone() })
+    }
+
+    pub(crate) fn is_wan_opening(&self, peer: &SessionPeer) -> bool {
+        self.wan_openings.lock().is_ok_and(|g| g.contains(peer))
+    }
+
+    pub(crate) fn note_bridge_join(&self, peer: &SessionPeer) {
+        if let Ok(mut joins) = self.bridge_joins.lock() {
+            joins.retain(|_, at| at.elapsed() < BRIDGE_JOIN_TIME);
+            joins.insert(peer.clone(), Instant::now());
+        }
+    }
+
+    /// Whether a bridge that the contact asked for is just coming up.
+    pub(crate) fn is_joining_bridge(&self, peer: &SessionPeer) -> bool {
+        self.bridge_joins
+            .lock()
+            .is_ok_and(|g| g.get(peer).is_some_and(|at| at.elapsed() < BRIDGE_JOIN_TIME))
     }
 
     /// The oldest call signal that still matters to the other side and has no connection to go
@@ -1052,6 +1076,15 @@ impl SessionState {
         }
     }
 
+    /// The peer has a new session: the pictures of its call go on over that.
+    pub(crate) fn call_video_new_session(&self, peer: &SessionPeer) {
+        if let Ok(m) = self.call_video.lock() {
+            for call in m.values().filter(|c| c.peer == *peer) {
+                call.controls.new_session.store(true, Ordering::Relaxed);
+            }
+        }
+    }
+
     pub(crate) fn call_video_active(&self, call_id: &str) -> bool {
         self.call_video
             .lock()
@@ -1193,7 +1226,9 @@ mod bound_tests {
         assert!(first.is_some());
         assert!(s.begin_wan_opening(&a).is_none());
         assert!(s.begin_wan_opening(&b).is_some());
+        assert!(s.is_wan_opening(&a) && !s.is_wan_opening(&b));
         drop(first);
+        assert!(!s.is_wan_opening(&a));
         assert!(s.begin_wan_opening(&a).is_some());
     }
 

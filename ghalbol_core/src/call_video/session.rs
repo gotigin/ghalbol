@@ -45,6 +45,8 @@ pub struct VideoControls {
     pub unanswered: Arc<AtomicBool>,
     /// Negotiated encode max edge from peer `video_on` caps (0 = use local default).
     pub remote_max_edge: Arc<AtomicU32>,
+    /// The peer has a new connect session.
+    pub(crate) new_session: Arc<AtomicBool>,
     /// Packets that wait here for the connect session's socket.
     pub(crate) backlog: super::Backlog,
     /// Source frames encoded+sent.
@@ -185,6 +187,7 @@ pub async fn run_video_session(
     let mut stop_poll = tokio::time::interval(Duration::from_millis(100));
     let mut adaptive = AdaptiveQuality::new();
     let mut logged_first = false;
+    let mut was_udp = false;
     // A picture was skipped because the encoder had not finished the one before.
     let mut encoder_busy = false;
     let stats = Arc::new(std::sync::Mutex::new(PictureStats::new()));
@@ -335,6 +338,12 @@ pub async fn run_video_session(
             }
             _ = stop_poll.tick() => {
                 let udp = crate::call_direct::has_link(&call_id);
+                let new_session = controls.new_session.swap(false, Ordering::Relaxed);
+                if !udp && (was_udp || new_session) {
+                    engine.restart_flow();
+                    controls.force_keyframe.store(true, Ordering::Relaxed);
+                }
+                was_udp = udp;
                 engine.set_session_path(if udp { None } else { controls.backlog.path() });
                 adaptive.note_queue(
                     engine.queue_delay().max(controls.backlog.oldest()),

@@ -483,6 +483,23 @@ async fn process_one(
     }
 }
 
+static NETWORK_CHANGED: tokio::sync::Notify = tokio::sync::Notify::const_new();
+static NETWORK_CHANGES: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+
+/// This device is on another network now.
+pub(crate) fn note_network_change() {
+    NETWORK_CHANGES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    NETWORK_CHANGED.notify_waiters();
+}
+
+/// How often this device has changed networks since the app started.
+pub(crate) fn network_changes() -> u32 {
+    NETWORK_CHANGES.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// How long a bridge that was coming up when the network changed may still take.
+const AFTER_NETWORK_CHANGE: std::time::Duration = std::time::Duration::from_millis(1500);
+
 /// Reach the peer of a call over the internet: public TCP first, then the coord bridge.
 /// Returns when a session is up or nothing worked, and at once while another task already opens
 /// one: what waits for the peer goes out on that.
@@ -502,7 +519,9 @@ pub(crate) async fn open_wan_session(
     // Call intent beats 404 backoff (TRANSPORT.md scale invariant).
     crate::coord_runtime::clear_coord_lookup_backoff_for_pk(&peer_hex);
 
-    if sess.may_show_address_to(&pw) {
+    // A running call wants its bridge back at once, and apps don't register addresses any more.
+    let running = crate::p2p::call_active::peer_of(&cid).is_some();
+    if !running && sess.may_show_address_to(&pw) {
         dial_published_addrs(&reg, &sess, &id, &ev, &pw, &peer_hex).await;
     }
 
@@ -548,12 +567,21 @@ pub(crate) async fn open_wan_session(
             return;
         }
     };
-    if let Err(e) = connect_bridge_session(
-        reg, sess, id, ev, pw, bridge, true, // caller = Noise initiator
-    )
-    .await
-    {
-        native_log::warn("bridge", format!("wan call bridge failed: {e}"));
+    // caller = Noise initiator
+    let connect = connect_bridge_session(reg, sess, id, ev, pw, bridge, true);
+    // One that began on the network from before would only fail after seconds.
+    let stuck = async {
+        NETWORK_CHANGED.notified().await;
+        tokio::time::sleep(AFTER_NETWORK_CHANGE).await;
+    };
+    tokio::select! {
+        done = connect => if let Err(e) = done {
+            native_log::warn("bridge", format!("wan call bridge failed: {e}"));
+        },
+        () = stuck => {
+            native_log::info("bridge", "wan call bridge given up, the network changed".to_string());
+            super::notify::notify_relay_refresh();
+        }
     }
 }
 
