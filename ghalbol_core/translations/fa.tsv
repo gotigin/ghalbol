@@ -10,7 +10,6 @@ blocked_short	مسدودشده‌ها
 delivery_short	تحویل
 app_log	گزارش برنامه
 private_key	کلید خصوصی
-backup_short	پشتیبان
 password_short	گذرواژه
 about_short	درباره
 language	زبان
@@ -23,6 +22,7 @@ accept	پذیرفتن
 mute	بی‌صدا
 end_call	پایان تماس
 block	مسدود کردن
+unblock	رفع مسدودی
 voice_note	پیام صوتی
 choose_file_short	انتخاب پرونده
 send	ارسال
@@ -34,6 +34,9 @@ settings	تنظیمات
 
 # ——— Sheets ———
 remove	حذف
+rename	تغییر نام
+remove_contact	حذف مخاطب
+remove_contact_body	{name} دیگر در مخاطبان شما نخواهد بود. پیام‌ها در این دستگاه می‌مانند.
 share	اشتراک‌گذاری دعوت
 paste	چسباندن پیوند دعوت
 paste_body	یک پیوند ghalbol:// یا https://ghalbol.com/connect/ بچسبانید.
@@ -49,31 +52,22 @@ delivery	فضای تحویل
 log	گزارش برنامه
 key	کلید خصوصی
 key_body	گذرواژه برنامه را در پایین وارد کنید و سپس کلید را نشان دهید. این کار را فقط در جایی خلوت انجام دهید.
-backup	صدور پشتیبان
-backup_body	انبار کلید رمزگذاری‌شده را ذخیره می‌کند. برای باز کردن آن در دستگاه دیگر همچنان به گذرواژه برنامه نیاز دارید.
 password	تغییر گذرواژه
 password_body	گذرواژه فعلی برنامه را بنویسید، سپس گذرواژه تازه را دو بار. پشتیبان‌های قدیمی‌تر همچنان با گذرواژه قبلی کار می‌کنند، پس پس از این کار یک پشتیبان تازه صادر کنید.
 about	درباره Ghal Bol
 about_body	پیام‌رسان با رمزگذاری سرتاسری. هر دستگاه سابقه گفتگوی خودش را نگه می‌دارد.
 no_status	وضعیتی تنظیم نشده
-save_backup	پشتیبان خود را ذخیره کنید
-save_backup_body	پیش از استفاده از گفتگو، پشتیبان رمزگذاری‌شده را ذخیره کنید.
 back	بازگشت
 join_go	پیوستن
 add_go	افزودن مخاطب
 add_short	افزودن
-toggle	تغییر مسدودی
 refresh	تازه‌سازی
 show_key	نمایش کلید
-save	ذخیره پشتیبان
 change	تغییر گذرواژه
 save_status	ذخیره وضعیت
 speaker	بلندگو
 speaker_off	خاموش کردن بلندگو
 call_direct	مستقیم
-must_save	پیش از ادامه، پشتیبان را ذخیره کنید.
-enter_password	ابتدا گذرواژه برنامه را برای این پشتیبان وارد کنید.
-choose_file	یک پرونده پشتیبان انبار کلید انتخاب کنید.
 press_back_again_exit	برای خروج دوباره دکمه بازگشت را بزنید
 added	مخاطب افزوده شد
 saved_prefix	ذخیره شد
@@ -83,7 +77,8 @@ create_identity	ساخت هویت
 import_identity	وارد کردن هویت
 hint_unlock	برای باز کردن قفل این دستگاه گذرواژه خود را وارد کنید.
 hint_unlock_long	برای باز کردن قفل این دستگاه گذرواژه خود را وارد کنید. گذرواژه برنامه هویت شما را روی این دستگاه رمزگذاری می‌کند و هرگز به هیچ سروری فرستاده نمی‌شود.
-hint_create	یک گذرواژه و الگوریتم انتخاب کنید. گذرواژه برنامه هویت شما را روی این دستگاه رمزگذاری می‌کند و هرگز به هیچ سروری فرستاده نمی‌شود.
+hint_create	یک گذرواژه انتخاب کنید. گذرواژه برنامه هویت شما را روی این دستگاه رمزگذاری می‌کند و هرگز به هیچ سروری فرستاده نمی‌شود.
+advanced	پیشرفته
 hint_import_key	یک کلید خصوصی بچسبانید و الگوریتم آن را انتخاب کنید (secp256k1، ed25519 یا ecdsa-p256).
 import_existing_key	وارد کردن کلید موجود
 create_new_identity	ساخت هویت جدید
@@ -95,15 +90,10 @@ unlock_with_biometrics	باز کردن با اثر انگشت یا چهره
 forgot_password	گذرواژه را فراموش کرده‌اید؟
 delete_identity	حذف هویت از این دستگاه
 delete_identity_warning	این کار هویت شما را از این دستگاه حذف می‌کند. بدون کلید خصوصی و الگوریتم آن، پیام‌ها و مخاطبان شما دیگر هرگز باز نمی‌شوند. ابتدا کلید و الگوریتم را ذخیره کنید.
-import_keystore_backup	وارد کردن پشتیبان انبار کلید
-import_backup_body	متن کامل JSON انبار کلید را بچسبانید (پرونده‌ای که با نام ghalbol-keystore.json ذخیره شده). همان گذرواژه برنامه را که در صفحه باز کردن قفل وارد می‌کنید به کار ببرید.
-import	وارد کردن
-choose_keystore_backup	پشتیبان انبار کلید خود را انتخاب کنید
 still_unlocking	هنوز در حال باز کردن قفل…
 unlocking	در حال باز کردن قفل…
 waiting_for_biometrics	در انتظار اثر انگشت یا چهره…
 locked_hint	برای نمایش گفتگوها گذرواژه خود را وارد کنید. اتصال شبکه برقرار می‌ماند.
-save_backup_first_body	این هویت تا وقتی پشتیبان رمزگذاری‌شده صادر نکنید فقط روی همین دستگاه وجود دارد. آن را ذخیره کنید و پرونده و گذرواژه برنامه را با هم نگه دارید.
 
 # ——— Hub, chats and contacts ———
 search_contacts	جستجوی مخاطبان…
@@ -142,8 +132,6 @@ unmute	صدادار کردن
 send_a_file	ارسال پرونده
 joining	در حال پیوستن…
 nav_blocked	مخاطبان مسدودشده — کسانی که روی این دستگاه مسدود کرده‌اید
-contacts_help_no_chat	برای تغییر نام یا حذف یک مخاطب، ابتدا گفتگوی او را باز کنید. برای تغییر نام، نام تازه را در «نام نمایشی» بنویسید و «ذخیره» را بزنید؛ برای حذف، نام را خالی بگذارید و «ذخیره» را بزنید.
-contacts_help_open_chat	گفتگوی باز: {key}\nنام تازه را در «نام نمایشی» بنویسید ← «ذخیره» برای تغییر نام.\nنام را پاک کنید و «ذخیره» را بزنید تا حذف شود.
 
 # ——— Invite ———
 show_qr_invitation	نمایش دعوت QR
@@ -164,9 +152,7 @@ display_name_title	نام نمایشی در دعوت‌ها
 display_name_help	نام اختیاری که مهمانان هنگام اسکن QR شما می‌بینند. روی همین دستگاه ذخیره می‌شود.
 your_name_optional	نام شما (اختیاری)
 save_display_name	ذخیره نام نمایشی
-backup_title	پشتیبان و کلید خصوصی
 nav_show_key	نمایش کلید خصوصی
-nav_export_backup	صدور پشتیبان
 nav_change_password	تغییر گذرواژه
 enable_biometric_unlock	فعال کردن باز کردن با اثر انگشت
 disable_biometric_unlock	غیرفعال کردن باز کردن با اثر انگشت
@@ -179,7 +165,7 @@ language_body	زبان این برنامه را انتخاب کنید. نام‌
 current_password	گذرواژه فعلی
 new_password	گذرواژه جدید
 confirm_new_password	تکرار گذرواژه جدید
-paste_keystore_backup	چسباندن پشتیبان JSON انبار کلید
+public_key	کلید عمومی
 display_name	نام نمایشی
 custom_status	وضعیت دلخواه
 status_available	در دسترس
@@ -211,8 +197,7 @@ biometric_prompt_title	باز کردن قفل Ghal Bol
 biometric_prompt_subtitle	با اثر انگشت یا چهره تأیید کنید
 biometric_use_password	استفاده از گذرواژه
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	استفاده از دوربین ممکن نشد.
 err_video	ویدیو فرستاده یا نمایش داده نشد.
 err_sound	صدا ضبط یا پخش نشد.
@@ -240,14 +225,7 @@ msg_key_other_identity	این کلید خصوصی متعلق به هویت دی�
 msg_biometric_not_available	باز کردن با اثر انگشت در دسترس نیست.
 msg_biometric_enabled	باز کردن با اثر انگشت فعال شد. می‌توانید از صفحه هویت قفل را باز کنید.
 msg_identity_deleted	هویت از این دستگاه حذف شد
-msg_backup_imported	پشتیبان وارد شد
-msg_backup_saved_path	در {path} ذخیره شد. این پرونده و گذرواژه برنامه را نگه دارید. پشتیبان‌های قدیمی‌تر همچنان با گذرواژه‌ای کار می‌کنند که هنگام صدورشان داشتید.
-msg_backup_saved_downloads	با نام ghalbol-keystore.json در «دانلودها» ذخیره شد (یک نسخه هم در پرونده‌های برنامه می‌ماند). این پرونده و گذرواژه برنامه را نگه دارید. پشتیبان‌های قدیمی‌تر همچنان با گذرواژه‌ای کار می‌کنند که هنگام صدورشان داشتید.
-msg_backup_file_too_large	پرونده پشتیبان بزرگ‌تر از {mb} MB است
-msg_backup_paste_too_large	متن چسبانده‌شده پشتیبان بزرگ‌تر از {mb} MB است
-msg_paste_keystore_backup	پشتیبان JSON انبار کلید را بچسبانید.
-msg_not_a_backup_json	این به پشتیبان JSON انبار کلید Ghal Bol شبیه نیست.
-msg_not_a_backup_file	این پرونده پشتیبان JSON انبار کلید نیست.
+msg_not_a_copy	آن فایل حساب Ghal Bol نیست.
 msg_reveal_key_warning	هر کسی که این کلید را داشته باشد می‌تواند این هویت را در اختیار بگیرد.
 msg_password_changed	گذرواژه تغییر کرد. یک پشتیبان تازه صادر کنید. پشتیبان‌های قدیمی‌تر همچنان با گذرواژه قبلی کار می‌کنند.
 msg_enter_current_and_new	گذرواژه فعلی و یک گذرواژه تازه وارد کنید.
@@ -267,12 +245,9 @@ msg_could_not_start_join	پیوستن آغاز نشد.
 msg_joined	به {key} پیوستید
 msg_contact_added	مخاطب افزوده شد
 msg_added	افزوده شد
-msg_removed	حذف شد
-msg_renamed	نام تغییر کرد
 msg_blocked	مسدود شد
-msg_unblocked	رفع مسدودی شد
-msg_open_chat_first	ابتدا یک گفتگو را باز کنید، سپس نام آن مخاطب را تغییر دهید یا حذفش کنید.
 msg_invitation_link_empty	پیوند دعوت خالی است.
+msg_own_invitation	این دعوت خود شماست. آن را برای کسی بفرستید که می‌خواهید با او صحبت کنید.
 msg_invitation_copied	دعوت کپی شد
 msg_invitation_copied_join	دعوت کپی شد. آن را در دستگاه دیگر در بخش «پیوستن» بچسبانید.
 msg_public_key_copied	کلید عمومی کپی شد
@@ -290,6 +265,7 @@ msg_empty_picture	تصویر خالی است.
 msg_file_path_not_allowed	این مسیر پرونده مجاز نیست.
 msg_chosen_file_too_large	پرونده انتخاب‌شده بزرگ‌تر از {mb} MB است
 msg_file_queued	پرونده در صف قرار گرفت
+msg_no_app_for_file	هیچ برنامه‌ای در این دستگاه نمی‌تواند این فایل را باز کند.
 msg_downloading	در حال دریافت
 msg_resent	دوباره ارسال شد
 msg_opened	باز شد
@@ -393,6 +369,7 @@ copy	کپی
 edit	ویرایش
 edited	ویرایش‌شده
 not_signed	بدون امضا
+not_signed_why	این پیام امضا ندارد، پس بعداً کسی نمی‌تواند ثابت کند چه کسی آن را نوشته است. معمولاً یعنی از نسخهٔ قدیمی‌تری از Ghal Bol فرستاده شده است.
 pin	سنجاق کردن
 unpin	برداشتن سنجاق
 delete_for_me	حذف برای من
@@ -413,5 +390,55 @@ report_body	آنچه را رخ داده به {email} بنویسید. می‌تو
 problem_nav	Ghal Bol با مشکل روبه‌رو شد — گزارش بفرستید
 problem_body	گزارش می‌گوید برنامه کجا از کار افتاد. هیچ پیام، نام یا کلیدی در آن نیست.
 
+# ——— Copies of the account ———
+copy_settings	پس گرفتن حساب شما
+copy_title	اگر این دستگاه را گم کنید یا برنامه را حذف کنید
+copy_intro	حساب و مخاطبان شما فقط اینجا هستند. هیچ‌کس دیگری آن‌ها را ندارد، حتی ما. یک نسخه نگه دارید تا بتوانید آن‌ها را پس بگیرید.
+copy_google	نسخه‌ای در پشتیبان Google شما
+copy_google_body	وقتی Ghal Bol را دوباره نصب کنید، خودش برمی‌گردد.
+copy_need	چه لازم دارید
+copy_google_need	گذرواژهٔ Ghal Bol، یک حساب Google و قفل صفحه در این تلفن.
+copy_who	چه کسی ممکن است به آن برسد
+copy_google_who	Google نسخه را نگه می‌دارد اما نمی‌تواند بازش کند. Google می‌بیند که از Ghal Bol استفاده می‌کنید.
+copy_know	خوب است بدانید
+copy_google_know	تلفن خودش نسخه را می‌سازد، حداکثر هر چند ساعت یک بار.
+copy_file	فایلی که خودتان نگه می‌دارید
+copy_file_body	هر جا بخواهید ذخیره‌اش می‌کنید، مثلاً در رایانه یا حافظهٔ USB.
+copy_file_need	فایل و گذرواژهٔ Ghal Bol. در تلفنی دیگر یا رایانه هم کار می‌کند.
+copy_file_who	فقط کسی که هم فایل و هم گذرواژهٔ شما را دارد.
+copy_file_know	کسانی که بعداً اضافه کنید در آن نیستند. گاهی فایل تازه‌ای ذخیره کنید.
+copy_messages	پیام‌هایتان هم باشد
+copy_messages_body	اگر همه جا نشوند، تازه‌ترین‌ها می‌مانند. عکس‌ها و پیام‌های صوتی در نسخه نیستند. پیامی که برای همه حذف شده، تا نسخهٔ بعدی در آن می‌ماند.
+copy_advice	مطمئن نیستید؟ هر دو را انتخاب کنید. اگر یکی گم شود، دیگری را دارید.
+copy_password	گذرواژه‌تان را به خاطر بسپارید. برای باز کردن نسخه لازم است.
+copy_later	هر وقت بخواهید می‌توانید این را در تنظیمات تغییر دهید.
+copy_keep	نسخه‌ام را نگه دار
+copy_none	ادامه بدون نسخه
+copy_none_title	ادامه بدون نسخه؟
+copy_none_body	اگر این دستگاه گم یا خراب شود یا برنامه حذف شود، حساب و مخاطبان شما از دست می‌روند. با حسابی تازه شروع می‌کنید و مخاطبانتان باید دوباره شما را اضافه کنند. هیچ‌کس نمی‌تواند آن‌ها را برایتان برگرداند، حتی ما.
+copy_go_back	برگرد و نسخه‌ای انتخاب کن
+copy_saved	آخرین ذخیره: {when}
+copy_never	هنوز چیزی ذخیره نشده
+copy_no_lock	در این تلفن قفل صفحه بگذارید. بدون آن هیچ نسخه‌ای به Google نمی‌رود.
+copy_new_contacts	مخاطبان اضافه‌شده از آن زمان: {n}. در آن فایل نیستند.
+copy_save_file	ذخیرهٔ فایل تازه
+copy_settings_note	هر نسخه فقط با گذرواژه‌ای باز می‌شود که هنگام ساختنش داشتید.
+copy_explain	بخوانید هر کدام چه می‌کند
+copy_welcome	خوش برگشتید
+copy_found	حساب شما را در پشتیبان Google شما پیدا کردیم. برای باز کردنش گذرواژهٔ Ghal Bol را وارد کنید.
+copy_file_found	این فایل حساب شماست. گذرواژه‌ای را وارد کنید که هنگام ذخیره‌اش داشتید.
+copy_open	حسابم را باز کن
+copy_use_file	استفاده از فایل حسابم
+copy_new_account	شروع با حساب تازه
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol روشن است — می‌توانید پیام و تماس دریافت کنید
+
+# ——— First start ———
+first_start_note	برنامه در حال آماده شدن است. این کار فقط پس از نصب یا به‌روزرسانی لازم است.
+
+# ——— A newer version of the Linux package ———
+update_ready	نسخهٔ تازه آماده است: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	طرف مقابل صدای شما را نمی‌شنود. برای اجازه دادن به میکروفون بزنید.

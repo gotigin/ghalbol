@@ -50,7 +50,7 @@ Use two machines that are not on the same LAN (or one on mobile data via the And
 
 | # | Step |
 |---|------|
-| 1 | A: create identity and save the encrypted backup |
+| 1 | A: create identity and save an account file |
 | 2 | A: My invitation, share the link or QR |
 | 3 | B: Scan QR, QR picture, or Join → paste |
 | 4 | A sees B after connect |
@@ -63,7 +63,7 @@ Use two machines that are not on the same LAN (or one on mobile data via the And
 Coord smoke from a laptop:
 
 ```bash
-COORD_URL=https://coord.ghalbol.com ./ghalbol_coord/deploy/smoke_coord.sh
+curl -fsS https://coord.ghalbol.com/health
 ```
 
 ---
@@ -78,7 +78,11 @@ The phone UI is the same `ghalbol_app` binary, built by cargo-makepad. Package i
 ./scripts/build_android_app.sh --aab      # Play App Bundle
 ```
 
+Android builds need Rust 1.100.1 or newer (`rustup update stable`): with 1.97.0 calls to Android could fail at random on arm64, and the app then had no data folder. `scripts/require-android-rust.sh` stops an older compiler, here and in `check_android.sh` (CI).
+
 `build_android_app.sh` builds its own cargo-makepad from the patched Makepad source into `target/cargo-makepad`: the tool lists the Java files it compiles by name, and one installed from the unpatched source leaves out ours (ringing, restart notice, fingerprint).
+
+It also deletes `target/android` whenever the patched Makepad source differs from the one of the last build: cargo does not see changes in a git dependency and would mix parts compiled before and after a patch. That build takes longer.
 
 Signing for Play uses cargo-makepad’s `--keystore` on `build-aab` (see `cargo makepad android --help`).
 
@@ -95,6 +99,8 @@ adb install -r target/makepad-android-apk/ghalbol_app/apk/app-release.apk
 The exact APK path is printed by the build. Repeat the two-device table with one phone on mobile data.
 
 **`GhalbolOnlineService`** keeps the process from unlock to log out, with a quiet notice (channel `ghalbol_online`, id 71003), so messages and calls arrive while the app is not on the screen or was swiped away. Its types are `remoteMessaging`, and `microphone` during a call; Play wants a declaration for each ([PLAY_STORE_LISTING.md](PLAY_STORE_LISTING.md)). When Android ends the process anyway and starts the service again, the identity is locked, so it posts the unlock notice instead. Opening the app again after a swipe makes a new activity in the same process: our own Java calls take it from `ghalbol_core::android_app`, not from `ndk_context`, and the app asks for the password. **`GhalbolBootReceiver`** (injected via `scripts/apply-android-ux-bridge.sh` into cargo-makepad’s Java sources) receives `BOOT_COMPLETED` and `MY_PACKAGE_REPLACED` and posts a firm notification (channel `ghalbol`, id 71002 = native `UNLOCK_ID`) whose tap opens the app. Android 10+ blocks apps from opening their own screen from the background, and the identity is locked until the person unlocks it anyway, so the app cannot come back on its own. `dismiss_unlock_prompt()` clears the notification once the network starts after unlock. OEM battery policies may still delay delivery until the app is opened.
+
+`scripts/build_android_app.sh` runs the bridge on every build. It makes the Android files anew from the pinned Makepad revision, so an older version of a part is replaced (a file it did not write itself is kept under `.ghalbol-bridge/` in the Makepad checkout). When a part no longer fits, it stops the build with `error: Android bridge: …` before changing anything.
 
 ---
 
@@ -145,6 +151,8 @@ Served from `sites/ghalbol/static/index.html`. Canonical Markdown: [PRIVACY_POLI
 Play packaging: [PUBLISH_PLAY_STORE.md](PUBLISH_PLAY_STORE.md). Windows: [PUBLISH_WINDOWS_STORE.md](PUBLISH_WINDOWS_STORE.md). Preview: `./sites/ghalbol/scripts/preview-web.sh`.
 
 ### P2.2 Linux download and deploy
+
+The package runs on Linux systems at least as new as the one it was built on: a build on Ubuntu 24.04 needs glibc 2.38 (Ubuntu 24.04, Debian 13, Fedora 39). `install.sh` says so on an older system and names missing libraries. Build on the oldest system you want to support, and keep the names in `scripts/linux/install.sh` in step.
 
 ```bash
 ./scripts/package_linux_release.sh

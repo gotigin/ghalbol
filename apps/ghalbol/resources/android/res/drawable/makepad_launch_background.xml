@@ -5,9 +5,10 @@
             <solid android:color="#FFF7F7F7" />
         </shape>
     </item>
-    <item>
-        <bitmap
-            android:gravity="center"
-            android:src="@drawable/launch_logo" />
-    </item>
+    <!-- Same size as splash_icon.xml shows it on Android 12 and newer. -->
+    <item
+        android:width="136dp"
+        android:height="136dp"
+        android:drawable="@drawable/launch_logo"
+        android:gravity="center" />
 </layer-list>

@@ -10,7 +10,6 @@ blocked_short	المحظورون
 delivery_short	التسليم
 app_log	سجل التطبيق
 private_key	المفتاح الخاص
-backup_short	النسخ الاحتياطي
 password_short	كلمة المرور
 about_short	حول
 language	اللغة
@@ -23,6 +22,7 @@ accept	قبول
 mute	كتم
 end_call	إنهاء المكالمة
 block	حظر
+unblock	إلغاء الحظر
 voice_note	رسالة صوتية
 choose_file_short	اختيار ملف
 send	إرسال
@@ -34,6 +34,9 @@ settings	الإعدادات
 
 # ——— Sheets ———
 remove	إزالة
+rename	إعادة تسمية
+remove_contact	إزالة جهة الاتصال
+remove_contact_body	لن يبقى {name} ضمن جهات اتصالك. تبقى الرسائل على هذا الجهاز.
 share	مشاركة الدعوة
 paste	لصق رابط الدعوة
 paste_body	الصق رابط ghalbol:// أو https://ghalbol.com/connect/.
@@ -49,31 +52,22 @@ delivery	تخزين التسليم
 log	سجل التطبيق
 key	المفتاح الخاص
 key_body	أدخل كلمة مرور التطبيق أدناه، ثم اعرض المفتاح. افعل ذلك في مكان خاص فقط.
-backup	تصدير نسخة احتياطية
-backup_body	يحفظ مخزن المفاتيح المشفّر. ستحتاج إلى كلمة مرور التطبيق لفتحه على جهاز آخر.
 password	تغيير كلمة المرور
 password_body	اكتب كلمة مرور التطبيق الحالية، ثم كلمة المرور الجديدة مرتين. النسخ الاحتياطية القديمة تبقى بكلمة المرور القديمة، لذا صدّر نسخة احتياطية جديدة بعد ذلك.
 about	حول Ghal Bol
 about_body	تطبيق مراسلة مشفّر من طرف إلى طرف. يحتفظ كل جهاز بسجل محادثاته الخاص.
 no_status	لم تُحدَّد حالة
-save_backup	احفظ نسختك الاحتياطية
-save_backup_body	احفظ النسخة الاحتياطية المشفّرة قبل استخدام المحادثة.
 back	رجوع
 join_go	انضمام
 add_go	إضافة جهة اتصال
 add_short	إضافة
-toggle	تبديل الحظر
 refresh	تحديث
 show_key	عرض المفتاح
-save	حفظ النسخة الاحتياطية
 change	تغيير كلمة المرور
 save_status	حفظ الحالة
 speaker	مكبّر الصوت
 speaker_off	إيقاف مكبّر الصوت
 call_direct	مباشر
-must_save	احفظ النسخة الاحتياطية قبل المتابعة.
-enter_password	أدخل أولًا كلمة مرور التطبيق لهذه النسخة الاحتياطية.
-choose_file	اختر ملف نسخة احتياطية لمخزن المفاتيح.
 press_back_again_exit	اضغط رجوع مرة أخرى للخروج
 added	تمت إضافة جهة الاتصال
 saved_prefix	تم الحفظ
@@ -83,7 +77,8 @@ create_identity	إنشاء هوية
 import_identity	استيراد هوية
 hint_unlock	أدخل كلمة المرور لفتح قفل هذا الجهاز.
 hint_unlock_long	أدخل كلمة المرور لفتح قفل هذا الجهاز. كلمة مرور التطبيق تشفّر هويتك على هذا الجهاز ولا تُرسَل إلى أي خادم أبدًا.
-hint_create	اختر كلمة مرور وخوارزمية. كلمة مرور التطبيق تشفّر هويتك على هذا الجهاز ولا تُرسَل إلى أي خادم أبدًا.
+hint_create	اختر كلمة مرور. كلمة مرور التطبيق تشفّر هويتك على هذا الجهاز ولا تُرسَل إلى أي خادم أبدًا.
+advanced	خيارات متقدمة
 hint_import_key	الصق مفتاحًا خاصًا واختر خوارزميته (secp256k1 أو ed25519 أو ecdsa-p256).
 import_existing_key	استيراد مفتاح موجود
 create_new_identity	إنشاء هوية جديدة
@@ -95,15 +90,10 @@ unlock_with_biometrics	الفتح بالبصمة
 forgot_password	هل نسيت كلمة المرور؟
 delete_identity	حذف الهوية من هذا الجهاز
 delete_identity_warning	سيؤدي هذا إلى حذف هويتك من هذا الجهاز. بدون مفتاحك الخاص وخوارزميته لن يمكن فتح رسائلك وجهات اتصالك مرة أخرى أبدًا. احفظ المفتاح والخوارزمية أولًا.
-import_keystore_backup	استيراد نسخة احتياطية لمخزن المفاتيح
-import_backup_body	الصق محتوى JSON الكامل لمخزن المفاتيح (الملف المحفوظ باسم ghalbol-keystore.json). استخدم كلمة مرور التطبيق نفسها التي تدخلها في شاشة فتح القفل.
-import	استيراد
-choose_keystore_backup	اختر نسختك الاحتياطية لمخزن المفاتيح
 still_unlocking	ما زال فتح القفل جاريًا…
 unlocking	جارٍ فتح القفل…
 waiting_for_biometrics	في انتظار البصمة…
 locked_hint	أدخل كلمة المرور لعرض المحادثات. يبقى الاتصال بالشبكة قائمًا.
-save_backup_first_body	هذه الهوية موجودة على هذا الجهاز فقط حتى تصدّر نسخة احتياطية مشفّرة. احفظها، ثم احتفظ بالملف وبكلمة مرور التطبيق معًا.
 
 # ——— Hub, chats and contacts ———
 search_contacts	البحث في جهات الاتصال…
@@ -142,8 +132,6 @@ unmute	إلغاء الكتم
 send_a_file	إرسال ملف
 joining	جارٍ الانضمام…
 nav_blocked	جهات الاتصال المحظورة — أشخاص حظرتهم على هذا الجهاز
-contacts_help_no_chat	افتح محادثة أولًا لإعادة تسمية جهة الاتصال تلك أو إزالتها. اكتب اسمًا جديدًا في «الاسم المعروض» ثم اضغط «حفظ» لإعادة التسمية؛ اترك الاسم فارغًا واضغط «حفظ» للإزالة.
-contacts_help_open_chat	المحادثة المفتوحة: {key}\nاكتب اسمًا جديدًا في «الاسم المعروض» ← «حفظ» لإعادة التسمية.\nامسح الاسم واضغط «حفظ» للإزالة.
 
 # ——— Invite ———
 show_qr_invitation	عرض دعوة QR
@@ -164,9 +152,7 @@ display_name_title	الاسم المعروض في الدعوات
 display_name_help	اسم اختياري يراه الضيوف عند مسح رمز QR الخاص بك. يُحفظ على هذا الجهاز.
 your_name_optional	اسمك (اختياري)
 save_display_name	حفظ الاسم المعروض
-backup_title	النسخة الاحتياطية والمفتاح الخاص
 nav_show_key	عرض المفتاح الخاص
-nav_export_backup	تصدير نسخة احتياطية
 nav_change_password	تغيير كلمة المرور
 enable_biometric_unlock	تفعيل الفتح بالبصمة
 disable_biometric_unlock	تعطيل الفتح بالبصمة
@@ -179,7 +165,7 @@ language_body	اختر لغة هذا التطبيق. تحتاج الأسماء �
 current_password	كلمة المرور الحالية
 new_password	كلمة المرور الجديدة
 confirm_new_password	تأكيد كلمة المرور الجديدة
-paste_keystore_backup	الصق نسخة JSON الاحتياطية لمخزن المفاتيح
+public_key	المفتاح العام
 display_name	الاسم المعروض
 custom_status	حالة مخصصة
 status_available	متاح
@@ -211,8 +197,7 @@ biometric_prompt_title	فتح قفل Ghal Bol
 biometric_prompt_subtitle	أكّد بالبصمة
 biometric_use_password	استخدام كلمة المرور
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	تعذّر استخدام الكاميرا.
 err_video	تعذّر إرسال الفيديو أو عرضه.
 err_sound	تعذّر تسجيل الصوت أو تشغيله.
@@ -240,14 +225,7 @@ msg_key_other_identity	هذا المفتاح الخاص يخص هوية أخرى
 msg_biometric_not_available	الفتح بالبصمة غير متاح.
 msg_biometric_enabled	تم تفعيل الفتح بالبصمة. يمكنك فتح القفل من شاشة الهوية.
 msg_identity_deleted	حُذفت الهوية من هذا الجهاز
-msg_backup_imported	تم استيراد النسخة الاحتياطية
-msg_backup_saved_path	حُفظت في {path}. احتفظ بهذا الملف وبكلمة مرور التطبيق. النسخ الاحتياطية القديمة تبقى بكلمة المرور التي صُدّرت بها.
-msg_backup_saved_downloads	حُفظت في التنزيلات باسم ghalbol-keystore.json (ونسخة أيضًا في ملفات التطبيق). احتفظ بهذا الملف وبكلمة مرور التطبيق. النسخ الاحتياطية القديمة تبقى بكلمة المرور التي صُدّرت بها.
-msg_backup_file_too_large	ملف النسخة الاحتياطية أكبر من {mb} MB
-msg_backup_paste_too_large	النص الملصوق للنسخة الاحتياطية أكبر من {mb} MB
-msg_paste_keystore_backup	الصق نسخة JSON الاحتياطية لمخزن المفاتيح.
-msg_not_a_backup_json	لا يبدو هذا نسخة JSON احتياطية لمخزن مفاتيح Ghal Bol.
-msg_not_a_backup_file	هذا الملف ليس نسخة JSON احتياطية لمخزن المفاتيح.
+msg_not_a_copy	هذا الملف ليس حساب Ghal Bol.
 msg_reveal_key_warning	أي شخص يملك هذا المفتاح يمكنه التحكم بهذه الهوية.
 msg_password_changed	تم تغيير كلمة المرور. صدّر نسخة احتياطية جديدة. النسخ الاحتياطية القديمة تبقى بكلمة المرور القديمة.
 msg_enter_current_and_new	أدخل كلمة المرور الحالية وكلمة مرور جديدة.
@@ -267,12 +245,9 @@ msg_could_not_start_join	تعذّر بدء الانضمام.
 msg_joined	تم الانضمام إلى {key}
 msg_contact_added	تمت إضافة جهة الاتصال
 msg_added	تمت الإضافة
-msg_removed	تمت الإزالة
-msg_renamed	تمت إعادة التسمية
 msg_blocked	تم الحظر
-msg_unblocked	تم إلغاء الحظر
-msg_open_chat_first	افتح محادثة أولًا، ثم أعد تسمية جهة الاتصال تلك أو أزلها.
 msg_invitation_link_empty	رابط الدعوة فارغ.
+msg_own_invitation	هذه دعوتك أنت. أرسلها إلى الشخص الذي تريد التحدث معه.
 msg_invitation_copied	تم نسخ الدعوة
 msg_invitation_copied_join	تم نسخ الدعوة. الصقها على الجهاز الآخر في «انضمام».
 msg_public_key_copied	تم نسخ المفتاح العام
@@ -290,6 +265,7 @@ msg_empty_picture	الصورة فارغة.
 msg_file_path_not_allowed	مسار الملف هذا غير مسموح به.
 msg_chosen_file_too_large	الملف المختار أكبر من {mb} MB
 msg_file_queued	الملف في قائمة الانتظار
+msg_no_app_for_file	لا يوجد تطبيق على هذا الجهاز يمكنه فتح هذا الملف.
 msg_downloading	جارٍ التنزيل
 msg_resent	أُعيد الإرسال
 msg_opened	تم الفتح
@@ -393,6 +369,7 @@ copy	نسخ
 edit	تعديل
 edited	معدّلة
 not_signed	غير موقّعة
+not_signed_why	هذه الرسالة بلا توقيع، لذلك لا يستطيع أحد لاحقًا إثبات من كتبها. يعني هذا عادةً أنها أُرسلت من إصدار أقدم من Ghal Bol.
 pin	تثبيت
 unpin	إلغاء التثبيت
 delete_for_me	حذف لديّ
@@ -413,5 +390,55 @@ report_body	اكتب إلى {email} ما حدث. يمكنك أيضًا حظر ه
 problem_nav	واجه Ghal Bol مشكلة — أرسل تقريرًا
 problem_body	يوضح التقرير أين تعطل التطبيق. لا يحتوي على رسائل أو أسماء أو مفاتيح.
 
+# ——— Copies of the account ———
+copy_settings	استعادة حسابك
+copy_title	إذا فقدت هذا الجهاز أو أزلت التطبيق
+copy_intro	حسابك وجهات اتصالك موجودة هنا فقط. لا يملكها أحد غيرك، ولا حتى نحن. احتفظ بنسخة لتتمكن من استعادتها.
+copy_google	نسخة في نسختك الاحتياطية على Google
+copy_google_body	تعود من تلقاء نفسها عندما تثبّت Ghal Bol مرة أخرى.
+copy_need	ما تحتاج إليه
+copy_google_need	كلمة مرور Ghal Bol، وحساب Google، وقفل شاشة على هذا الهاتف.
+copy_who	من قد يصل إليها
+copy_google_who	يحفظ Google النسخة لكنه لا يستطيع فتحها. ويمكن لـ Google أن يرى أنك تستخدم Ghal Bol.
+copy_know	من الجيد أن تعرف
+copy_google_know	ينشئ الهاتف النسخة بنفسه، مرة كل بضع ساعات على الأكثر.
+copy_file	ملف تحتفظ به أنت
+copy_file_body	تحفظه حيث تشاء، على حاسوب أو ذاكرة USB مثلًا.
+copy_file_need	الملف وكلمة مرور Ghal Bol. ويعمل أيضًا على هاتف آخر أو على حاسوب.
+copy_file_who	فقط من يملك الملف وكلمة مرورك معًا.
+copy_file_know	الأشخاص الذين تضيفهم لاحقًا ليسوا فيه. احفظ ملفًا جديدًا من حين لآخر.
+copy_messages	تضمين رسائلك
+copy_messages_body	إذا لم تتسع كلها، يُحتفظ بالأحدث. الصور والرسائل الصوتية ليست في النسخة. الرسالة المحذوفة لدى الجميع تبقى فيها حتى النسخة التالية.
+copy_advice	لست متأكدًا؟ اختر الاثنتين. إذا ضاعت واحدة، تبقى لك الأخرى.
+copy_password	تذكّر كلمة مرورك. تحتاج إليها لفتح أي نسخة.
+copy_later	يمكنك تغيير هذا في أي وقت من الإعدادات.
+copy_keep	احتفظ بنسختي
+copy_none	المتابعة بلا نسخة
+copy_none_title	المتابعة بلا نسخة؟
+copy_none_body	إذا ضاع هذا الجهاز أو تعطّل، أو أُزيل التطبيق، يضيع حسابك وجهات اتصالك. ستبدأ بحساب جديد، وعلى جهات اتصالك إضافتك من جديد. لا أحد يستطيع إعادتها إليك، ولا حتى نحن.
+copy_go_back	الرجوع واختيار نسخة
+copy_saved	آخر حفظ: {when}
+copy_never	لم يُحفظ شيء بعد
+copy_no_lock	عيّن قفل شاشة على هذا الهاتف. من دونه لا تُرسل أي نسخة إلى Google.
+copy_new_contacts	جهات اتصال أُضيفت منذ ذلك الحين: {n}. ليست في ذلك الملف.
+copy_save_file	حفظ ملف جديد
+copy_settings_note	لا تُفتح كل نسخة إلا بكلمة المرور التي كانت لديك عند إنشائها.
+copy_explain	اقرأ ما تفعله كل واحدة
+copy_welcome	مرحبًا بعودتك
+copy_found	وجدنا حسابك في نسختك الاحتياطية على Google. أدخل كلمة مرور Ghal Bol لفتحه.
+copy_file_found	هذا ملف حسابك. أدخل كلمة المرور التي كانت لديك عندما حفظته.
+copy_open	افتح حسابي
+copy_use_file	استخدم ملف حسابي
+copy_new_account	ابدأ بحساب جديد
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol يعمل — يمكنك تلقي الرسائل والمكالمات
+
+# ——— First start ———
+first_start_note	يجري تجهيز التطبيق. هذا لازم فقط بعد التثبيت أو التحديث.
+
+# ——— A newer version of the Linux package ———
+update_ready	يتوفر إصدار جديد: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	لا يستطيع الطرف الآخر سماعك. اضغط للسماح باستخدام الميكروفون.

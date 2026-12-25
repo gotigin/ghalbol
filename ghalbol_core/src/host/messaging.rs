@@ -415,7 +415,10 @@ pub fn desktop_session_start(app_namespace: &str) {
 
 pub fn set_open_room(public_key_hex: Option<&str>) {
     if let Some(peer) = public_key_hex {
-        crate::message_notify::clear_for_peer(peer);
+        // A call that ends opens its chat again, also behind another app: its notice must stay.
+        if ui_visible_for_open_room_sync(true) {
+            crate::message_notify::clear_for_peer(peer);
+        }
         // Hub unread suppression keys off foreground pk even when the read gate is off
         // (Android background). `p2p_sync_ui_session` may skip `SetForegroundPeer` when invisible.
         crate::p2p::sync_foreground_peer_now(Some(peer.to_string()));

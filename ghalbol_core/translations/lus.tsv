@@ -10,7 +10,6 @@ blocked_short	Khap
 delivery_short	Thlenna
 app_log	App log
 private_key	Private key
-backup_short	Backup
 password_short	Password
 about_short	Chungchang
 language	Ṭawng
@@ -23,6 +22,7 @@ accept	Chhang
 mute	Aw thup
 end_call	Call tawp
 block	Khap
+unblock	Khap hlihna
 voice_note	Aw thuchah
 choose_file_short	File thlang
 send	Thawn
@@ -34,6 +34,9 @@ settings	Remkhawh
 
 # ——— Sheets ———
 remove	Paih
+rename	A hming thlak
+remove_contact	Contact paih
+remove_contact_body	{name} chu i contact-ah a awm tawh lo ang. Message te chu he device-ah hian a awm reng ang.
 share	Sawmna sem
 paste	Sawmna link dah rawh
 paste_body	ghalbol:// emaw https://ghalbol.com/connect/ link dah rawh.
@@ -49,31 +52,22 @@ delivery	Thlenna dahkhawm
 log	App log
 key	Private key
 key_body	A hnuaiah app password ziak la, chumi hnuah key en rawh. Mi dang awm lohnaah chauh ti rawh.
-backup	Backup chhuah
-backup_body	Keystore encrypt tawh chu a dah tha. Device dangah hawng turin i app password i mamawh zel ang.
 password	Password thlak
 password_body	I app password tuna mek ziak la, a thar chu vawi hnih ziak rawh. Backup hlui chuan password hlui an la hmang a, chuvangin hemi hnuah backup thar chhuah rawh.
 about	Ghal Bol chungchang
 about_body	End-to-end encrypt thuchah thawnna. Device tinin mahni chat chhinchhiahna theuh an vawng.
 no_status	Status a awm lo
-save_backup	I backup dah tha rawh
-save_backup_body	Chat i hman hmain backup encrypt chu dah tha rawh.
 back	Kir
 join_go	Tel rawh
 add_go	Contact telh
 add_short	Telh
-toggle	Khap / Hlih
 refresh	Siam thar
 show_key	Key entir
-save	Backup dah tha
 change	Password thlak
 save_status	Status dah tha
 speaker	Speaker hawng
 speaker_off	Speaker khar
 call_direct	Direct
-must_save	Chhunzawm hmain backup dah tha rawh.
-enter_password	He backup atan app password ziak hmasa rawh.
-choose_file	Keystore backup file thlang rawh.
 press_back_again_exit	Chhuak turin Kir hmet leh rawh
 added	Contact telh a ni
 saved_prefix	Dah tha a ni
@@ -83,7 +77,8 @@ create_identity	Nihna siam
 import_identity	Nihna import
 hint_unlock	He device hawng turin i password ziak rawh.
 hint_unlock_long	He device hawng turin i password ziak rawh. App password hian he device-ah i nihna a encrypt a, server-ah thawn a ni ngai lo.
-hint_create	Password leh algorithm thlang rawh. App password hian he device-ah i nihna a encrypt a, server-ah thawn a ni ngai lo.
+hint_create	Password thlang rawh. App password hian he device-ah i nihna a encrypt a, server-ah thawn a ni ngai lo.
+advanced	Thlan tur dangte
 hint_import_key	Private key dah la, a algorithm (secp256k1, ed25519, emaw ecdsa-p256) thlang rawh.
 import_existing_key	Key awm sa import rawh
 create_new_identity	Nihna thar siam rawh
@@ -95,15 +90,10 @@ unlock_with_biometrics	Biometrics hmangin hawng
 forgot_password	Password i theihnghilh em?
 delete_identity	He device-a nihna paih
 delete_identity_warning	Hei hian i nihna chu he device atang hian a paih ang. I private key leh a algorithm tel lo chuan i message leh contact-te chu hawn theih a ni tawh ngai lo ang. Key leh algorithm chu dahtha hmasa rawh.
-import_keystore_backup	Keystore backup import
-import_backup_body	Keystore JSON zawng zawng (ghalbol-keystore.json anga dah tha kha) dah rawh. Hawnna screen-a i ziak app password ngai kha hmang rawh.
-import	Import
-choose_keystore_backup	I keystore backup thlang rawh
 still_unlocking	Hawng mek zel…
 unlocking	Hawng mek…
 waiting_for_biometrics	Biometrics nghak mek…
 locked_hint	Chat-te en turin i password ziak rawh. Network chu a inzawm reng ang.
-save_backup_first_body	Backup encrypt i chhuah hma chuan he nihna hi he device-ah chauh a awm. Dah tha la, file leh i app password chu dah dun rawh.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Contact zawng…
@@ -142,8 +132,6 @@ unmute	Aw hawng
 send_a_file	File thawn
 joining	Tel mek…
 nav_blocked	Contact khap te — he device-a i khap te
-contacts_help_no_chat	Contact hming thlak emaw paih tur chuan a chat hawng hmasa rawh. Hming lantir-ah hming thar ziak la, Dah tha hmet la a hming a thlak ang; hming ruak la Dah tha hmet la a bo ang.
-contacts_help_open_chat	Chat hawng: {key}\nHming lantir-ah hming thar ziak → hming thlak turin Dah tha.\nHming paih la, paih turin Dah tha.
 
 # ——— Invite ———
 show_qr_invitation	QR sawmna entir
@@ -164,9 +152,7 @@ display_name_title	Sawmna-a hming lantir
 display_name_help	I QR an scan hunah mikhual hmuh tur hming (duh thlan). He device-ah dah tha a ni.
 your_name_optional	I hming (duh thlan)
 save_display_name	Hming lantir dah tha
-backup_title	Backup leh private key
 nav_show_key	Private key entir
-nav_export_backup	Backup chhuah
 nav_change_password	Password thlak
 enable_biometric_unlock	Biometric hawnna tih nung
 disable_biometric_unlock	Biometric hawnna tih thi
@@ -179,7 +165,7 @@ language_body	He app ṭawng tur thlang rawh. Ṭawng hming dik takte hi app-a f
 current_password	Password tuna
 new_password	Password thar
 confirm_new_password	Password thar nemnghet
-paste_keystore_backup	Keystore JSON backup dah rawh
+public_key	Public key
 display_name	Hming lantir
 custom_status	Mahni status
 status_available	Awm
@@ -211,8 +197,7 @@ biometric_prompt_title	Ghal Bol hawng
 biometric_prompt_subtitle	Biometrics hmangin nemnghet rawh
 biometric_use_password	Password hmang
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Camera hman theih a ni lo.
 err_video	Video thawn emaw lantir theih a ni lo.
 err_sound	Aw record emaw play theih a ni lo.
@@ -240,14 +225,7 @@ msg_key_other_identity	He private key hi nihna dang ta a ni.
 msg_biometric_not_available	Biometric hawnna a awm lo.
 msg_biometric_enabled	Biometric hawnna tih nung a ni. Nihna screen aṭangin i hawng thei.
 msg_identity_deleted	He device aṭangin nihna paih a ni
-msg_backup_imported	Backup import a ni
-msg_backup_saved_path	{path} dah tha a ni. He file leh i app password hi vawng rawh. Backup hlui chuan an chhuah laia password an la hmang.
-msg_backup_saved_downloads	Downloads-ah ghalbol-keystore.json angin dah tha a ni (app file-ah pawh a awm). He file leh i app password hi vawng rawh. Backup hlui chuan an chhuah laia password an la hmang.
-msg_backup_file_too_large	Backup file hi {mb} MB aiin a lian
-msg_backup_paste_too_large	Backup i dah hi {mb} MB aiin a lian
-msg_paste_keystore_backup	Keystore JSON backup dah rawh.
-msg_not_a_backup_json	Hei hi Ghal Bol keystore backup JSON a ang lo.
-msg_not_a_backup_file	He file hi keystore backup JSON a ni lo.
+msg_not_a_copy	Chu file chu Ghal Bol account a ni lo.
 msg_reveal_key_warning	He key nei apiangin he nihna hi an thunun thei.
 msg_password_changed	Password thlak a ni. Backup thar chhuah rawh. Backup hlui chuan password hlui an la hmang.
 msg_enter_current_and_new	Password tuna leh password thar ziak rawh.
@@ -267,12 +245,9 @@ msg_could_not_start_join	Tel ṭan theih a ni lo.
 msg_joined	{key} i zawm ta
 msg_contact_added	Contact telh a ni
 msg_added	Telh a ni
-msg_removed	Paih a ni
-msg_renamed	Hming thlak a ni
 msg_blocked	Khap a ni
-msg_unblocked	Khap hlih a ni
-msg_open_chat_first	Chat hawng hmasa la, chumi hnuah contact hming thlak emaw paih rawh.
 msg_invitation_link_empty	Sawmna link a ruak.
+msg_own_invitation	Hei hi nangma sawmna a ni. I biak duh hnenah thawn rawh.
 msg_invitation_copied	Sawmna copy a ni
 msg_invitation_copied_join	Sawmna copy a ni. Device dangah Tel hnuaiah dah rawh.
 msg_public_key_copied	Public key copy a ni
@@ -290,6 +265,7 @@ msg_empty_picture	Thlalak a ruak.
 msg_file_path_not_allowed	He file path hi phalsak a ni lo.
 msg_chosen_file_too_large	File i thlan hi {mb} MB aiin a lian
 msg_file_queued	File thawn turin a nghak
+msg_no_app_for_file	He device-ah hian he file hawng thei app a awm lo.
 msg_downloading	Download mek
 msg_resent	Thawn nawn a ni
 msg_opened	Hawn a ni
@@ -393,6 +369,7 @@ copy	Copy
 edit	Siamṭha
 edited	Siamṭhat tawh
 not_signed	Hming ziak lo
+not_signed_why	He message hian hming ziak a nei lo a, chuvangin nakinah tu ziak nge tih tumahin an finfiah thei lo ang. A tlangpuiin Ghal Bol version hlui atanga thawn a ni tihna a ni.
 pin	Pin rawh
 unpin	Pin paih
 delete_for_me	Ka tan paih
@@ -413,5 +390,55 @@ report_body	Thil thleng chu {email} hnenah ziak rawh. He mi hi i khap thei bawk.
 problem_nav	Ghal Bol-ah harsatna a awm — report thawn rawh
 problem_body	App-in khawiah nge a tlin loh tih report hian a sawi. Thuchah, hming emaw key a awm lo.
 
+# ——— Copies of the account ———
+copy_settings	I account neih let leh dan
+copy_title	He device hi i hloh emaw app i paih emaw chuan
+copy_intro	I account leh contact-te chu hetah chauh hian an awm. Tu dang mahin an nei lo, keini pawhin kan nei lo. I neih let leh theih nan copy pakhat vawng rawh.
+copy_google	I Google backup-a copy
+copy_google_body	Ghal Bol i install leh hunah amahin a lo kir leh ang.
+copy_need	I mamawh
+copy_google_need	I Ghal Bol password, Google account pakhat, leh he phone-ah hian screen lock.
+copy_who	Tuin nge hmu thei ang
+copy_google_who	Google hian copy a vawng a, mahse a hawng thei lo. Ghal Bol i hmang tih Google-in a hmu thei.
+copy_know	Hriat a tha
+copy_google_know	Phone hian copy chu amahin a siam a, darkar engemaw zat danah vawi khat a ni ber.
+copy_file	I vawn tur file
+copy_file_body	I duhna hmunah i dah thei, entirnan computer emaw USB-ah.
+copy_file_need	File leh i Ghal Bol password. Phone dang emaw computer-ah pawh a thawk.
+copy_file_who	File leh i password nei kawp chauh.
+copy_file_know	A hnua i dah belhte chu a chhungah an awm lo. A chang changin file thar dah rawh.
+copy_messages	I message-te telh rawh
+copy_messages_body	A leng vek lo a nih chuan a thar ber berte vawn a ni. Thlalak leh aw message-te chu copy-ah an awm lo. Mi zawng tana paih message chu copy dawt leh thlengin a awm reng ang.
+copy_advice	I chiang lo em? Pahnihin la rawh. Pakhat a bo pawhin a dang i nei cheu ang.
+copy_password	I password hre reng rawh. Copy hawng turin i mamawh.
+copy_later	Hei hi engtik lai pawhin Remkhawh-ah i thlak thei.
+copy_keep	Ka copy vawng rawh
+copy_none	Copy tel lovin chhunzawm rawh
+copy_none_title	Copy tel lovin chhunzawm rawh?
+copy_none_body	He device hi a bo emaw a chhiat emaw, app paih a nih emaw chuan i account leh contact-te an bo ang. Account thar nen i ṭan ang a, i contact-ten an dah belh leh che a ngai ang. Tumahin an pe let leh thei lo che, keini pawhin kan thei lo.
+copy_go_back	Kir leh la copy thlang rawh
+copy_saved	A hnuhnung bera dah: {when}
+copy_never	Engmah dah a la ni lo
+copy_no_lock	He phone-ah hian screen lock dah rawh. A awm loh chuan copy pakhat mah Google-ah a kal lo.
+copy_new_contacts	Chuta ṭanga dah belh contact-te: {n}. Chu file-ah chuan an awm lo.
+copy_save_file	File thar dah rawh
+copy_settings_note	Copy tin chu siam laia i password neihin chauh a hawng thei.
+copy_explain	A tin tinin an thil tih chhiar rawh
+copy_welcome	Lo kir leh rawh, kan lo lawm che
+copy_found	I account chu i Google backup-ah kan hmu. Hawng turin i Ghal Bol password ziak rawh.
+copy_file_found	Hei hi i account file a ni. I dah laia i password neih kha ziak rawh.
+copy_open	Ka account hawng rawh
+copy_use_file	Ka account file hmang rawh
+copy_new_account	Account thar nen ṭan rawh
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol a nung — thuchah leh call i dawng thei
+
+# ——— First start ———
+first_start_note	App buatsaih mek a ni. Hei hi install emaw update zawh chauhin a ngai.
+
+# ——— A newer version of the Linux package ———
+update_ready	Version thar a inpeih: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Mi dangin an hre thei lo che. Microphone phalna pe turin hmet rawh.

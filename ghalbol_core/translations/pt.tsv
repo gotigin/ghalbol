@@ -10,7 +10,6 @@ blocked_short	Bloqueados
 delivery_short	Entrega
 app_log	Registo
 private_key	Chave privada
-backup_short	Cópia
 password_short	Palavra-passe
 about_short	Acerca de
 language	Idioma
@@ -23,6 +22,7 @@ accept	Aceitar
 mute	Silenciar
 end_call	Terminar
 block	Bloquear contacto
+unblock	Desbloquear
 voice_note	Nota de voz
 choose_file_short	Escolher ficheiro
 send	Enviar
@@ -34,6 +34,9 @@ settings	Definições
 
 # ——— Sheets ———
 remove	Remover
+rename	Mudar o nome
+remove_contact	Remover contacto
+remove_contact_body	{name} deixa de estar nos seus contactos. As mensagens ficam neste dispositivo.
 share	Partilhar convite
 paste	Colar ligação de convite
 paste_body	Cole uma ligação ghalbol:// ou https://ghalbol.com/connect/.
@@ -49,31 +52,22 @@ delivery	Armazenamento de entrega
 log	Registo da app
 key	Chave privada
 key_body	Introduza a palavra-passe da app abaixo e depois mostre a chave. Faça-o apenas num local privado.
-backup	Exportar cópia de segurança
-backup_body	Guarda o cofre de chaves cifrado. Para o desbloquear noutro dispositivo continua a precisar da palavra-passe da app.
 password	Alterar palavra-passe
 password_body	Introduza a palavra-passe atual da app e depois a nova duas vezes. As cópias antigas continuam com a palavra-passe antiga, por isso exporte uma nova cópia a seguir.
 about	Acerca do Ghal Bol
 about_body	Mensagens cifradas ponto a ponto. Cada dispositivo guarda o seu próprio histórico.
 no_status	Sem estado definido
-save_backup	Guarde a sua cópia de segurança
-save_backup_body	Guarde a cópia de segurança cifrada antes de conversar.
 back	Voltar
 join_go	Aderir
 add_go	Adicionar contacto
 add_short	Adicionar
-toggle	Bloquear/desbloquear
 refresh	Atualizar
 show_key	Mostrar chave
-save	Guardar cópia
 change	Alterar palavra-passe
 save_status	Guardar estado
 speaker	Altifalante
 speaker_off	Altifalante desligado
 call_direct	Direto
-must_save	Guarde a cópia de segurança antes de continuar.
-enter_password	Introduza primeiro a palavra-passe da app desta cópia.
-choose_file	Escolha um ficheiro de cópia do cofre de chaves.
 press_back_again_exit	Prima Voltar outra vez para sair
 added	Contacto adicionado
 saved_prefix	Guardado
@@ -83,7 +77,8 @@ create_identity	Criar identidade
 import_identity	Importar identidade
 hint_unlock	Introduza a palavra-passe para desbloquear este dispositivo.
 hint_unlock_long	Introduza a palavra-passe para desbloquear este dispositivo. A palavra-passe da app cifra a sua identidade neste dispositivo e nunca é enviada para um servidor.
-hint_create	Escolha uma palavra-passe e um algoritmo. A palavra-passe da app cifra a sua identidade neste dispositivo e nunca é enviada para um servidor.
+hint_create	Escolha uma palavra-passe. A palavra-passe da app cifra a sua identidade neste dispositivo e nunca é enviada para um servidor.
+advanced	Opções avançadas
 hint_import_key	Cole uma chave privada e escolha o algoritmo (secp256k1, ed25519 ou ecdsa-p256).
 import_existing_key	Importar uma chave existente
 create_new_identity	Criar uma nova identidade
@@ -95,15 +90,10 @@ unlock_with_biometrics	Desbloquear com biometria
 forgot_password	Esqueceu-se da palavra-passe?
 delete_identity	Eliminar a identidade deste dispositivo
 delete_identity_warning	Isto elimina a sua identidade deste dispositivo. Sem a chave privada e o respetivo algoritmo, as suas mensagens e contactos nunca mais poderão ser abertos. Guarde primeiro a chave e o algoritmo.
-import_keystore_backup	Importar cópia do cofre de chaves
-import_backup_body	Cole o JSON completo do cofre de chaves (o ficheiro guardado como ghalbol-keystore.json). Use a mesma palavra-passe da app que introduz no ecrã de desbloqueio.
-import	Importar
-choose_keystore_backup	Escolha a sua cópia do cofre de chaves
 still_unlocking	Ainda a desbloquear…
 unlocking	A desbloquear…
 waiting_for_biometrics	A aguardar a biometria…
 locked_hint	Introduza a palavra-passe para ver as conversas. A rede continua ligada.
-save_backup_first_body	Esta identidade só existe neste dispositivo até exportar uma cópia de segurança cifrada. Guarde-a e mantenha o ficheiro junto com a palavra-passe da app.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Pesquisar contactos…
@@ -142,8 +132,6 @@ unmute	Ativar som
 send_a_file	Enviar um ficheiro
 joining	A aderir…
 nav_blocked	Contactos bloqueados — pessoas que bloqueou neste dispositivo
-contacts_help_no_chat	Abra primeiro uma conversa para mudar o nome ou remover esse contacto. Escreva um novo nome em Nome visível e toque em Guardar para mudar o nome; deixe o nome vazio e toque em Guardar para remover.
-contacts_help_open_chat	Conversa aberta: {key}\nEscreva um novo nome em Nome visível → Guardar para mudar o nome.\nApague o nome e toque em Guardar para remover.
 
 # ——— Invite ———
 show_qr_invitation	Mostrar convite QR
@@ -164,9 +152,7 @@ display_name_title	Nome visível nos convites
 display_name_help	Nome opcional que os convidados veem ao ler o seu QR. Guardado neste dispositivo.
 your_name_optional	O seu nome (opcional)
 save_display_name	Guardar nome visível
-backup_title	Cópia de segurança e chave privada
 nav_show_key	Mostrar chave privada
-nav_export_backup	Exportar cópia de segurança
 nav_change_password	Alterar palavra-passe
 enable_biometric_unlock	Ativar desbloqueio biométrico
 disable_biometric_unlock	Desativar desbloqueio biométrico
@@ -179,7 +165,7 @@ language_body	Escolha o idioma da app. Os nomes nativos precisam dos tipos de le
 current_password	Palavra-passe atual
 new_password	Nova palavra-passe
 confirm_new_password	Confirmar nova palavra-passe
-paste_keystore_backup	Colar cópia JSON do cofre de chaves
+public_key	Chave pública
 display_name	Nome visível
 custom_status	Estado personalizado
 status_available	Disponível
@@ -211,8 +197,7 @@ biometric_prompt_title	Desbloquear Ghal Bol
 biometric_prompt_subtitle	Confirme com biometria
 biometric_use_password	Usar palavra-passe
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Não foi possível usar a câmara.
 err_video	Não foi possível enviar ou mostrar o vídeo.
 err_sound	Não foi possível gravar ou reproduzir o som.
@@ -240,14 +225,7 @@ msg_key_other_identity	Esta chave privada pertence a outra identidade.
 msg_biometric_not_available	O desbloqueio biométrico não está disponível.
 msg_biometric_enabled	Desbloqueio biométrico ativado. Pode desbloquear a partir do ecrã de identidade.
 msg_identity_deleted	Identidade eliminada deste dispositivo
-msg_backup_imported	Cópia de segurança importada
-msg_backup_saved_path	Guardado em {path}. Guarde este ficheiro e a palavra-passe da app. As cópias antigas continuam com a palavra-passe com que foram exportadas.
-msg_backup_saved_downloads	Guardado em Transferências como ghalbol-keystore.json (também mantido nos ficheiros da app). Guarde este ficheiro e a palavra-passe da app. As cópias antigas continuam com a palavra-passe com que foram exportadas.
-msg_backup_file_too_large	O ficheiro de cópia tem mais de {mb} MB
-msg_backup_paste_too_large	A cópia colada tem mais de {mb} MB
-msg_paste_keystore_backup	Cole a cópia JSON do cofre de chaves.
-msg_not_a_backup_json	Isto não parece uma cópia JSON do cofre de chaves do Ghal Bol.
-msg_not_a_backup_file	Esse ficheiro não é uma cópia JSON do cofre de chaves.
+msg_not_a_copy	Esse ficheiro não é uma conta do Ghal Bol.
 msg_reveal_key_warning	Quem tiver esta chave pode controlar esta identidade.
 msg_password_changed	Palavra-passe alterada. Exporte uma nova cópia. As cópias antigas continuam com a palavra-passe antiga.
 msg_enter_current_and_new	Introduza a palavra-passe atual e uma nova.
@@ -267,12 +245,9 @@ msg_could_not_start_join	Não foi possível iniciar a adesão.
 msg_joined	Aderiu a {key}
 msg_contact_added	Contacto adicionado
 msg_added	Adicionado
-msg_removed	Removido
-msg_renamed	Nome alterado
 msg_blocked	Bloqueado
-msg_unblocked	Desbloqueado
-msg_open_chat_first	Abra primeiro uma conversa e depois mude o nome ou remova esse contacto.
 msg_invitation_link_empty	A ligação de convite está vazia.
+msg_own_invitation	Este é o seu próprio convite. Envie-o à pessoa com quem quer falar.
 msg_invitation_copied	Convite copiado
 msg_invitation_copied_join	Convite copiado. Cole-o no outro dispositivo, em Aderir.
 msg_public_key_copied	Chave pública copiada
@@ -290,6 +265,7 @@ msg_empty_picture	A imagem está vazia.
 msg_file_path_not_allowed	Esse caminho de ficheiro não é permitido.
 msg_chosen_file_too_large	O ficheiro escolhido tem mais de {mb} MB
 msg_file_queued	Ficheiro em fila
+msg_no_app_for_file	Nenhuma aplicação neste dispositivo consegue abrir este ficheiro.
 msg_downloading	A transferir
 msg_resent	Reenviado
 msg_opened	Aberto
@@ -393,6 +369,7 @@ copy	Copiar
 edit	Editar
 edited	Editada
 not_signed	Sem assinatura
+not_signed_why	Esta mensagem não tem assinatura, por isso ninguém pode provar mais tarde quem a escreveu. Normalmente significa que foi enviada de uma versão mais antiga do Ghal Bol.
 pin	Afixar
 unpin	Desafixar
 delete_for_me	Eliminar para mim
@@ -413,5 +390,55 @@ report_body	Escreva para {email} a contar o que aconteceu. Também pode bloquear
 problem_nav	O Ghal Bol teve um problema — enviar relatório
 problem_body	O relatório diz onde a aplicação falhou. Não contém mensagens, nomes nem chaves.
 
+# ——— Copies of the account ———
+copy_settings	Recuperar a sua conta
+copy_title	Se perder este dispositivo ou remover a aplicação
+copy_intro	A sua conta e os seus contactos só existem aqui. Mais ninguém os tem, nem mesmo nós. Guarde uma cópia para os poder recuperar.
+copy_google	Cópia na sua cópia de segurança do Google
+copy_google_body	Volta sozinha quando instala o Ghal Bol de novo.
+copy_need	Do que precisa
+copy_google_need	A sua palavra-passe do Ghal Bol, uma conta Google e um bloqueio de ecrã neste telemóvel.
+copy_who	Quem poderia aceder
+copy_google_who	O Google guarda a cópia, mas não a consegue abrir. O Google pode ver que usa o Ghal Bol.
+copy_know	Convém saber
+copy_google_know	O telemóvel faz a cópia sozinho, no máximo de poucas em poucas horas.
+copy_file	Um ficheiro que guarda
+copy_file_body	Guarda-o onde quiser, por exemplo num computador ou numa pen USB.
+copy_file_need	O ficheiro e a sua palavra-passe do Ghal Bol. Também funciona noutro telemóvel ou num computador.
+copy_file_who	Só quem tiver o ficheiro e a sua palavra-passe.
+copy_file_know	As pessoas que adicionar depois não estão nele. Guarde um ficheiro novo de vez em quando.
+copy_messages	Incluir as suas mensagens
+copy_messages_body	Se não couberem todas, ficam as mais recentes. Fotos e mensagens de voz não estão na cópia. Uma mensagem eliminada para todos fica nela até à próxima cópia.
+copy_advice	Tem dúvidas? Escolha as duas. Se perder uma, ainda tem a outra.
+copy_password	Lembre-se da sua palavra-passe. Precisa dela para abrir uma cópia.
+copy_later	Pode mudar isto a qualquer momento nas Definições.
+copy_keep	Guardar a minha cópia
+copy_none	Continuar sem cópia
+copy_none_title	Continuar sem cópia?
+copy_none_body	Se este dispositivo se perder ou avariar, ou se a aplicação for removida, a sua conta e os seus contactos desaparecem. Começa com uma conta nova e os seus contactos têm de o adicionar outra vez. Ninguém lhos pode devolver, nem mesmo nós.
+copy_go_back	Voltar e escolher uma cópia
+copy_saved	Guardado pela última vez: {when}
+copy_never	Ainda nada guardado
+copy_no_lock	Defina um bloqueio de ecrã neste telemóvel. Sem ele, nenhuma cópia vai para o Google.
+copy_new_contacts	Contactos adicionados desde então: {n}. Não estão nesse ficheiro.
+copy_save_file	Guardar um ficheiro novo
+copy_settings_note	Cada cópia só abre com a palavra-passe que tinha quando foi feita.
+copy_explain	Ler o que cada uma faz
+copy_welcome	Bem-vindo de volta
+copy_found	Encontrámos a sua conta na sua cópia de segurança do Google. Introduza a sua palavra-passe do Ghal Bol para a abrir.
+copy_file_found	Este é o ficheiro da sua conta. Introduza a palavra-passe que tinha quando o guardou.
+copy_open	Abrir a minha conta
+copy_use_file	Usar o ficheiro da minha conta
+copy_new_account	Começar com uma conta nova
+
 # ——— Android: the notice of the background service ———
 notify_on	O Ghal Bol está ligado — pode receber mensagens e chamadas
+
+# ——— First start ———
+first_start_note	A preparar a aplicação. Isto só é necessário depois de instalar ou atualizar.
+
+# ——— A newer version of the Linux package ———
+update_ready	Está pronta uma nova versão: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	A outra pessoa não o ouve. Toque para permitir o microfone.

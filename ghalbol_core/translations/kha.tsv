@@ -10,7 +10,6 @@ blocked_short	La pynkhang
 delivery_short	Jingpynpoi
 app_log	Ka log app
 private_key	Kunji shimet
-backup_short	Jingpynneh
 password_short	Ktien rieh
 about_short	Shaphang
 language	Ka ktien
@@ -23,6 +22,7 @@ accept	Kdew
 mute	Pyntlot sur
 end_call	Kut ia ka khot
 block	Pynkhang
+unblock	Pynplie biang
 voice_note	Jingthoh sur
 choose_file_short	Jied file
 send	Phah
@@ -34,6 +34,9 @@ settings	Ki jingpynbeit
 
 # ——— Sheets ———
 remove	Pynduh noh
+rename	Kylla kyrteng
+remove_contact	Pynduh noh ia ka kontak
+remove_contact_body	{name} kan ym don shuh ha ki kontak jong phi. Ki khubor ki sah ha kane ka device.
 share	Iasam ia ka jingkhot
 paste	Pynshong link jingkhot
 paste_body	Pynshong ka link ghalbol:// ne https://ghalbol.com/connect/.
@@ -49,31 +52,22 @@ delivery	Ka jaka jingpynpoi
 log	Ka log app
 key	Ka kunji shimet
 key_body	Thoh ka ktien rieh app harum, nangta pyni ia ka kunji. Leh kane tang ha ka jaka ba marwei.
-backup	Pynmih jingpynneh
-backup_body	Ka pynsah ia ka kot kunji ba la pynrieh. Phi dang donkam ia ka ktien rieh app ban plie ia ka ha kawei pat ka tiar.
 password	Kylla ktien rieh
 password_body	Thoh ka ktien rieh app kaba mynta, nangta ka ktien rieh thymmai arsien. Ki jingpynneh barim ki dang pyndonkam ia ka ktien rieh barim, te pynmih ia ka jingpynneh thymmai hadien kane.
 about	Shaphang Ghal Bol
 about_body	Ka jingiakren ba la pynrieh na u nongphah haduh u nongioh. Man la ka tiar ka buh ia ki jingthoh jong ka hi.
 no_status	Ym don status
-save_backup	Pynsah ia ka jingpynneh
-save_backup_body	Pynsah ia ka jingpynneh ba la pynrieh shuwa ban iakren.
 back	Phai
 join_go	Iasoh
 add_go	Pyndap kontak
 add_short	Pyndap
-toggle	Kylla pynkhang
 refresh	Pynthymmai
 show_key	Pyni kunji
-save	Pynsah jingpynneh
 change	Kylla ktien rieh
 save_status	Pynsah status
 speaker	Ka speaker
 speaker_off	Speaker la pyniap
 call_direct	Beit
-must_save	Pynsah shuwa ia ka jingpynneh ban bteng.
-enter_password	Thoh shuwa ka ktien rieh app jong kane ka jingpynneh.
-choose_file	Jied ka file jingpynneh kunji.
 press_back_again_exit	Nion Phai biang ban mih
 added	La pyndap ia ka kontak
 saved_prefix	La pynsah
@@ -83,7 +77,8 @@ create_identity	Pynlong jingithuh
 import_identity	Wallam jingithuh
 hint_unlock	Thoh ka ktien rieh jong phi ban plie ia kane ka tiar.
 hint_unlock_long	Thoh ka ktien rieh jong phi ban plie ia kane ka tiar. Ka ktien rieh app ka pynrieh ia ka jingithuh jong phi ha kane ka tiar bad yn ym phah ia ka sha ka server.
-hint_create	Jied ka ktien rieh bad ka algorithm. Ka ktien rieh app ka pynrieh ia ka jingithuh jong phi ha kane ka tiar bad yn ym phah ia ka sha ka server.
+hint_create	Jied ka ktien rieh. Ka ktien rieh app ka pynrieh ia ka jingithuh jong phi ha kane ka tiar bad yn ym phah ia ka sha ka server.
+advanced	Kiwei ki jingjied
 hint_import_key	Pynshong ka kunji shimet bad jied ia ka algorithm jong ka (secp256k1, ed25519 ne ecdsa-p256).
 import_existing_key	Wallam ia ka kunji ba la don
 create_new_identity	Pynlong ka jingithuh thymmai
@@ -95,15 +90,10 @@ unlock_with_biometrics	Plie da ka shaphlang ne ka khmat
 forgot_password	Phi klet ia ka ktien rieh?
 delete_identity	Pyndam ia ka jingithuh na kane ka tiar
 delete_identity_warning	Kane kan pyndam ia ka jingithuh jong phi na kane ka tiar. Khlem ka kunji shimet bad ka algorithm jong ka, ki message bad ki kontak jong phi kin ym lah shuh ban plie. Buh shwa ia ka kunji bad ka algorithm.
-import_keystore_backup	Wallam ia ka jingpynneh kunji
-import_backup_body	Pynshong ka JSON kunji baroh (ka file ba la pynsah kum ghalbol-keystore.json). Pyndonkam ia ka ktien rieh app ba phi thoh ha ka jaka plie.
-import	Wallam
-choose_keystore_backup	Jied ia ka jingpynneh kunji jong phi
 still_unlocking	Dang plie…
 unlocking	Dang plie…
 waiting_for_biometrics	Dang ap ia ka shaphlang…
 locked_hint	Thoh ka ktien rieh jong phi ban pyni ia ki jingiakren. Ka network ka dang iasoh.
-save_backup_first_body	Kane ka jingithuh ka don tang ha kane ka tiar haduh ba phi pynmih ia ka jingpynneh ba la pynrieh. Pynsah ia ka, nangta buh lang ia ka file bad ka ktien rieh app jong phi.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Wad kontak…
@@ -142,8 +132,6 @@ unmute	Pynwan sur
 send_a_file	Phah ka file
 joining	Dang iasoh…
 nav_blocked	Ki kontak ba la pynkhang — ki briew ba phi la pynkhang ha kane ka tiar
-contacts_help_no_chat	Plie shuwa ia ka jingiakren ban kylla kyrteng ne pynduh ia kata ka kontak. Thoh kyrteng thymmai ha «Kyrteng ban pyni», nangta Pynsah ban kylla; ieh ia ka kyrteng ba kyllain bad Pynsah ban pynduh noh.
-contacts_help_open_chat	Jingiakren ba plie: {key}\nThoh kyrteng thymmai ha «Kyrteng ban pyni» → Pynsah ban kylla.\nPynkhuid ia ka kyrteng bad Pynsah ban pynduh noh.
 
 # ——— Invite ———
 show_qr_invitation	Pyni ka jingkhot QR
@@ -164,9 +152,7 @@ display_name_title	Kyrteng ha ki jingkhot
 display_name_help	Kyrteng ba ki jaid kin ioh iohi haba ki scan ia ka QR jong phi, lada phi kwah. La pynsah ha kane ka tiar.
 your_name_optional	Kyrteng jong phi (lada kwah)
 save_display_name	Pynsah ia ka kyrteng
-backup_title	Jingpynneh bad kunji shimet
 nav_show_key	Pyni ka kunji shimet
-nav_export_backup	Pynmih jingpynneh
 nav_change_password	Kylla ktien rieh
 enable_biometric_unlock	Pynlong ka jingplie da ka shaphlang
 disable_biometric_unlock	Pyniap ka jingplie da ka shaphlang
@@ -179,7 +165,7 @@ language_body	Jied ia ka ktien na ka bynta kane ka app. Ki kyrteng ha la ka ktie
 current_password	Ktien rieh kaba mynta
 new_password	Ktien rieh thymmai
 confirm_new_password	Pynshisha ia ka ktien rieh thymmai
-paste_keystore_backup	Pynshong ka jingpynneh kunji JSON
+public_key	Kunji paidbah
 display_name	Kyrteng ban pyni
 custom_status	Status jong phi hi
 status_available	Don
@@ -211,8 +197,7 @@ biometric_prompt_title	Plie ia Ghal Bol
 biometric_prompt_subtitle	Pynshisha da ka shaphlang
 biometric_use_password	Pyndonkam ka ktien rieh
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ym lah ban pyndonkam ia ka kamera.
 err_video	Ym lah ban phah ne pyni ia ka video.
 err_sound	Ym lah ban rekod ne sawa ia ka sur.
@@ -240,14 +225,7 @@ msg_key_other_identity	Kane ka kunji shimet ka long jong kawei pat ka jingithuh.
 msg_biometric_not_available	Ka jingplie da ka shaphlang kam don.
 msg_biometric_enabled	La pynlong ia ka jingplie da ka shaphlang. Phi lah ban plie na ka jaka jingithuh.
 msg_identity_deleted	La pyndam ia ka jingithuh na kane ka tiar
-msg_backup_imported	La wallam ia ka jingpynneh
-msg_backup_saved_path	La pynsah ha {path}. Buh ia kane ka file bad ka ktien rieh app jong phi. Ki jingpynneh barim ki dang pyndonkam ia ka ktien rieh ba ki la pynmih da ka.
-msg_backup_saved_downloads	La pynsah ha Downloads kum ghalbol-keystore.json (la buh ruh ha ki file jong ka app). Buh ia kane ka file bad ka ktien rieh app jong phi. Ki jingpynneh barim ki dang pyndonkam ia ka ktien rieh ba ki la pynmih da ka.
-msg_backup_file_too_large	Ka file jingpynneh ka khraw palat ia {mb} MB
-msg_backup_paste_too_large	Ka jingpynneh ba la pynshong ka khraw palat ia {mb} MB
-msg_paste_keystore_backup	Pynshong ia ka jingpynneh kunji JSON.
-msg_not_a_backup_json	Kane kam long kum ka jingpynneh kunji JSON jong Ghal Bol.
-msg_not_a_backup_file	Kata ka file kam long ka jingpynneh kunji JSON.
+msg_not_a_copy	Kata ka file ka dei wat ka account Ghal Bol.
 msg_reveal_key_warning	Uno uno uba don ia kane ka kunji u lah ban synshar ia kane ka jingithuh.
 msg_password_changed	La kylla ia ka ktien rieh. Pynmih ia ka jingpynneh thymmai. Ki jingpynneh barim ki dang pyndonkam ia ka ktien rieh barim.
 msg_enter_current_and_new	Thoh ka ktien rieh kaba mynta bad ka ktien rieh thymmai.
@@ -267,12 +245,9 @@ msg_could_not_start_join	Ym lah ban sdang ia ka jingiasoh.
 msg_joined	La iasoh bad {key}
 msg_contact_added	La pyndap ia ka kontak
 msg_added	La pyndap
-msg_removed	La pynduh noh
-msg_renamed	La kylla kyrteng
 msg_blocked	La pynkhang
-msg_unblocked	La pynplie biang
-msg_open_chat_first	Plie shuwa ia ka jingiakren, nangta kylla kyrteng ne pynduh ia kata ka kontak.
 msg_invitation_link_empty	Ka link jingkhot ka kyllain.
+msg_own_invitation	Kane ka dei ka jingkhot jong phi hi. Phah ia ka sha u briew uba phi kwah ban kren.
 msg_invitation_copied	La kopi ia ka jingkhot
 msg_invitation_copied_join	La kopi ia ka jingkhot. Pynshong ia ka ha kawei pat ka tiar hapoh Iasoh.
 msg_public_key_copied	La kopi ia ka kunji paidbah
@@ -290,6 +265,7 @@ msg_empty_picture	Ka dur ka kyllain.
 msg_file_path_not_allowed	Ym ailad ia kata ka lynti file.
 msg_chosen_file_too_large	Ka file ba la jied ka khraw palat ia {mb} MB
 msg_file_queued	Ka file ka dang ap ban phah
+msg_no_app_for_file	Ym don app ha kane ka device kaba lah ban plie ia kane ka file.
 msg_downloading	Dang download
 msg_resent	La phah biang
 msg_opened	La plie
@@ -393,6 +369,7 @@ copy	Kopi
 edit	Pynkylla
 edited	La pynkylla
 not_signed	Khlem soi
+not_signed_why	Kane ka message ka khlem soi, kumta hadien ym don uba lah ban pynshisha uno u la thoh. Bunsien ka mut ba la phah na ka version barim jong ka Ghal Bol.
 pin	Pin
 unpin	Weng ia ka pin
 delete_for_me	Pyndam na ka bynta nga
@@ -413,5 +390,55 @@ report_body	Thoh sha {email} aiu ka la jia. Phi lah ruh ban pynkhang ia une u br
 problem_nav	Ghal Bol ka la ioh jingeh — phah ia ka report
 problem_body	Ka report ka ong haei ka app ka la bakla. Ym don jingthoh, kyrteng ne kunji hapoh.
 
+# ——— Copies of the account ———
+copy_settings	Ban ioh biang ia ka account jong phi
+copy_title	Lada phi pynduh ia kane ka tiar ne weng ia ka app
+copy_intro	Ka account bad ki kontak jong phi ki don hangne hi. Ym don kiwei ki ba don, wat ma ngi ruh. Buh shi copy khnang ba phin lah ban ioh biang.
+copy_google	Copy ha ka Google backup jong phi
+copy_google_body	Ka wan phai hi haba phi install biang ia ka Ghal Bol.
+copy_need	Kaei kaba phi donkam
+copy_google_need	Ka ktien rieh Ghal Bol jong phi, ka account Google, bad ka screen lock ha kane ka phone.
+copy_who	Mano ba lah ban ioh ia ka
+copy_google_who	Google ka buh ia ka copy hynrei kam lah ban plie. Google ka lah ban iohi ba phi pyndonkam ia ka Ghal Bol.
+copy_know	Ka bha ban tip
+copy_google_know	Ka phone ka shna ia ka copy hi, haduh shisien ha katto katne ki kynta.
+copy_file	Ka file kaba phi buh
+copy_file_body	Buh ha kano kano ka jaka kaba phi mon, kum ha ka computer ne USB.
+copy_file_need	Ka file bad ka ktien rieh Ghal Bol jong phi. Ka treikam ruh ha kawei pat ka phone ne computer.
+copy_file_who	Tang uba don baroh ar ka file bad ka ktien rieh jong phi.
+copy_file_know	Ki briew kiba phi bsut hadien kim don hapoh. Buh ka file thymmai teng teng.
+copy_messages	Kynthup ia ki message jong phi
+copy_messages_body	Lada kim biang baroh, la buh ia kiba thymmai tam. Ki dur bad ki message ktien kim don ha ka copy. Ka message ba la pyndam na ka bynta baroh ka don hapoh haduh ka copy kaba bud.
+copy_advice	Phim thikna? Shim baroh ar. Lada duh kawei, phi dang don kawei pat.
+copy_password	Kynmaw ia ka ktien rieh jong phi. Phi donkam ia ka ban plie ia ka copy.
+copy_later	Phi lah ban pynkylla ia kane man ka por ha Ki jingpynbeit.
+copy_keep	Buh ia ka copy jong nga
+copy_none	Bteng khlem copy
+copy_none_title	Bteng khlem copy?
+copy_none_body	Lada kane ka tiar ka duh ne jot, ne lada la weng ia ka app, ka account bad ki kontak jong phi kin sa jah. Phin sdang da ka account thymmai, bad ki kontak jong phi ki dei ban bsut biang ia phi. Ym don ba lah ban pynphai ia ki, wat ma ngi ruh.
+copy_go_back	Leit phai bad jied ia ka copy
+copy_saved	Ba la buh khatduh: {when}
+copy_never	Ym pat buh ei ei
+copy_no_lock	Buh ka screen lock ha kane ka phone. Khlem kata, ym don copy ba leit sha Google.
+copy_new_contacts	Ki kontak ba la bsut naduh kata ka por: {n}. Kim don ha kata ka file.
+copy_save_file	Buh ka file thymmai
+copy_settings_note	Man ka copy ka plie tang da ka ktien rieh kaba phi don haba la shna ia ka.
+copy_explain	Pule kaei kaba kawei pa kawei ka leh
+copy_welcome	Khublei ba phi wan phai
+copy_found	Ngi la shem ia ka account jong phi ha ka Google backup jong phi. Thoh ka ktien rieh Ghal Bol ban plie ia ka.
+copy_file_found	Kane ka dei ka file account jong phi. Thoh ka ktien rieh kaba phi don haba phi buh ia ka.
+copy_open	Plie ia ka account jong nga
+copy_use_file	Pyndonkam ia ka file account jong nga
+copy_new_account	Sdang da ka account thymmai
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ka trei — phi lah ban ioh jingthoh bad khot
+
+# ——— First start ———
+first_start_note	Dang pynkhreh ia ka app. Donkam ia kane tang hadien ba la install lane pynthymmai.
+
+# ——— A newer version of the Linux package ———
+update_ready	Ka version thymmai ka la biang: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	U/ka briew kawei pat ym lah ban iohsngew ia phi. Nion ban shah ia ka mic.

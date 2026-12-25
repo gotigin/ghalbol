@@ -10,7 +10,6 @@ blocked_short	Tí a dènà
 delivery_short	Ìfiránṣẹ́
 app_log	Àkọsílẹ̀ áàpù
 private_key	Kọ́kọ́rọ́ àdáni
-backup_short	Àfẹ̀yìntì
 password_short	Ọ̀rọ̀ ìgbaniwọlé
 about_short	Nípa
 language	Èdè
@@ -23,6 +22,7 @@ accept	Gbà
 mute	Pa ohùn
 end_call	Parí ìpè
 block	Dènà
+unblock	Mú ìdènà kúrò
 voice_note	Àtẹ̀jíṣẹ́ ohùn
 choose_file_short	Yan fáìlì
 send	Fi ránṣẹ́
@@ -34,6 +34,9 @@ settings	Ètò
 
 # ——— Sheets ———
 remove	Yọ kúrò
+rename	Yí orúkọ padà
+remove_contact	Yọ olùbásọ̀rọ̀ kúrò
+remove_contact_body	{name} kò ní sí nínú àwọn olùbásọ̀rọ̀ rẹ mọ́. Àwọn ìfiránṣẹ́ wà lórí ẹ̀rọ yìí.
 share	Pín ìfiwépè
 paste	Lẹ ìlujá ìfiwépè
 paste_body	Lẹ ìlujá ghalbol:// tàbí https://ghalbol.com/connect/.
@@ -49,31 +52,22 @@ delivery	Ibi ìpamọ́ ìfiránṣẹ́
 log	Àkọsílẹ̀ áàpù
 key	Kọ́kọ́rọ́ àdáni
 key_body	Tẹ ọ̀rọ̀ ìgbaniwọlé áàpù rẹ sí ìsàlẹ̀, lẹ́yìn náà fi kọ́kọ́rọ́ hàn. Ṣe èyí ní ibi ìkọ̀kọ̀ nìkan.
-backup	Gbé àfẹ̀yìntì jáde
-backup_body	Ó ń fi ibi ìpamọ́ kọ́kọ́rọ́ tí a ti fi àṣírí dì pamọ́. O ṣì nílò ọ̀rọ̀ ìgbaniwọlé áàpù rẹ láti ṣí i lórí ẹ̀rọ mìíràn.
 password	Yí ọ̀rọ̀ ìgbaniwọlé padà
 password_body	Tẹ ọ̀rọ̀ ìgbaniwọlé áàpù rẹ lọ́wọ́lọ́wọ́, lẹ́yìn náà ọ̀rọ̀ ìgbaniwọlé tuntun lẹ́ẹ̀mejì. Àwọn àfẹ̀yìntì àtijọ́ ṣì ń lo ọ̀rọ̀ ìgbaniwọlé àtijọ́, nítorí náà gbé àfẹ̀yìntì tuntun jáde lẹ́yìn èyí.
 about	Nípa Ghal Bol
 about_body	Áàpù àtẹ̀jíṣẹ́ tí a fi àṣírí dì láti òpin dé òpin. Ẹ̀rọ kọ̀ọ̀kan ń tọ́jú ìtàn ìjíròrò tirẹ̀.
 no_status	Kò sí ipò tí a ṣètò
-save_backup	Fi àfẹ̀yìntì rẹ pamọ́
-save_backup_body	Fi àfẹ̀yìntì tí a fi àṣírí dì pamọ́ kí o tó lo ìjíròrò.
 back	Padà
 join_go	Darapọ̀
 add_go	Ṣàfikún olùbásọ̀rọ̀
 add_short	Ṣàfikún
-toggle	Dènà/Ṣí ìdènà
 refresh	Sọ di tuntun
 show_key	Fi kọ́kọ́rọ́ hàn
-save	Fi àfẹ̀yìntì pamọ́
 change	Yí ọ̀rọ̀ ìgbaniwọlé padà
 save_status	Fi ipò pamọ́
 speaker	Gbohùngbohùn
 speaker_off	Pa gbohùngbohùn
 call_direct	Tààrà
-must_save	Fi àfẹ̀yìntì pamọ́ kí o tó tẹ̀síwájú.
-enter_password	Kọ́kọ́ tẹ ọ̀rọ̀ ìgbaniwọlé áàpù fún àfẹ̀yìntì yìí.
-choose_file	Yan fáìlì àfẹ̀yìntì ibi ìpamọ́ kọ́kọ́rọ́.
 press_back_again_exit	Tẹ Padà lẹ́ẹ̀kan sí i láti jáde
 added	A ti ṣàfikún olùbásọ̀rọ̀
 saved_prefix	A ti fi pamọ́
@@ -83,7 +77,8 @@ create_identity	Ṣẹ̀dá ìdánimọ̀
 import_identity	Mú ìdánimọ̀ wọlé
 hint_unlock	Tẹ ọ̀rọ̀ ìgbaniwọlé rẹ láti ṣí ẹ̀rọ yìí sílẹ̀.
 hint_unlock_long	Tẹ ọ̀rọ̀ ìgbaniwọlé rẹ láti ṣí ẹ̀rọ yìí sílẹ̀. Ọ̀rọ̀ ìgbaniwọlé áàpù ń fi àṣírí di ìdánimọ̀ rẹ lórí ẹ̀rọ yìí, a kì í sì í fi ránṣẹ́ sí sáfà.
-hint_create	Yan ọ̀rọ̀ ìgbaniwọlé àti àlùgórídìmù. Ọ̀rọ̀ ìgbaniwọlé áàpù ń fi àṣírí di ìdánimọ̀ rẹ lórí ẹ̀rọ yìí, a kì í sì í fi ránṣẹ́ sí sáfà.
+hint_create	Yan ọ̀rọ̀ ìgbaniwọlé. Ọ̀rọ̀ ìgbaniwọlé áàpù ń fi àṣírí di ìdánimọ̀ rẹ lórí ẹ̀rọ yìí, a kì í sì í fi ránṣẹ́ sí sáfà.
+advanced	Àwọn àṣàyàn míràn
 hint_import_key	Lẹ kọ́kọ́rọ́ àdáni kan, kí o sì yan àlùgórídìmù rẹ̀ (secp256k1, ed25519, tàbí ecdsa-p256).
 import_existing_key	Mú kọ́kọ́rọ́ tí ó wà tẹ́lẹ̀ wọlé
 create_new_identity	Ṣẹ̀dá ìdánimọ̀ tuntun
@@ -95,15 +90,10 @@ unlock_with_biometrics	Ṣí pẹ̀lú ìka tàbí ojú
 forgot_password	Ṣé o gbàgbé ọ̀rọ̀ ìgbaniwọlé?
 delete_identity	Pa ìdánimọ̀ rẹ́ lórí ẹ̀rọ yìí
 delete_identity_warning	Èyí yóò pa ìdánimọ̀ rẹ rẹ́ kúrò lórí ẹ̀rọ yìí. Láìsí kọ́kọ́rọ́ àdáni rẹ àti àlùgórídìmù rẹ̀, a kò ní lè ṣí àwọn ìfiránṣẹ́ àti olùbásọ̀rọ̀ rẹ mọ́ láéláé. Kọ́kọ́ fi kọ́kọ́rọ́ náà àti àlùgórídìmù pamọ́.
-import_keystore_backup	Mú àfẹ̀yìntì ibi ìpamọ́ kọ́kọ́rọ́ wọlé
-import_backup_body	Lẹ JSON ibi ìpamọ́ kọ́kọ́rọ́ ní kíkún (fáìlì tí a fi pamọ́ gẹ́gẹ́ bí ghalbol-keystore.json). Lo ọ̀rọ̀ ìgbaniwọlé áàpù kan náà tí o ń tẹ̀ lójú ìṣísílẹ̀.
-import	Mú wọlé
-choose_keystore_backup	Yan àfẹ̀yìntì ibi ìpamọ́ kọ́kọ́rọ́ rẹ
 still_unlocking	Ó ṣì ń ṣí sílẹ̀…
 unlocking	Ó ń ṣí sílẹ̀…
 waiting_for_biometrics	Ó ń dúró de ìka tàbí ojú…
 locked_hint	Tẹ ọ̀rọ̀ ìgbaniwọlé rẹ láti fi àwọn ìjíròrò hàn. Nẹ́tíwọ́ọ̀kì ṣì wà ní ìsopọ̀.
-save_backup_first_body	Ìdánimọ̀ yìí wà lórí ẹ̀rọ yìí nìkan títí tí o fi gbé àfẹ̀yìntì tí a fi àṣírí dì jáde. Fi í pamọ́, lẹ́yìn náà tọ́jú fáìlì náà pẹ̀lú ọ̀rọ̀ ìgbaniwọlé áàpù rẹ.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Wá olùbásọ̀rọ̀…
@@ -142,8 +132,6 @@ unmute	Ṣí ohùn
 send_a_file	Fi fáìlì ránṣẹ́
 joining	Ó ń darapọ̀…
 nav_blocked	Olùbásọ̀rọ̀ tí a dènà — àwọn ènìyàn tí o dènà lórí ẹ̀rọ yìí
-contacts_help_no_chat	Kọ́kọ́ ṣí ìjíròrò kan láti yí orúkọ olùbásọ̀rọ̀ náà padà tàbí yọ ọ́ kúrò. Tẹ orúkọ tuntun sí Orúkọ ìfihàn, lẹ́yìn náà Fi pamọ́ láti yí orúkọ padà; fi orúkọ sílẹ̀ ní òfo kí o sì Fi pamọ́ láti yọ ọ́ kúrò.
-contacts_help_open_chat	Ìjíròrò tí ó ṣí: {key}\nTẹ orúkọ tuntun sí Orúkọ ìfihàn → Fi pamọ́ láti yí orúkọ padà.\nPa orúkọ rẹ́ kí o sì Fi pamọ́ láti yọ ọ́ kúrò.
 
 # ——— Invite ———
 show_qr_invitation	Fi ìfiwépè QR hàn
@@ -164,9 +152,7 @@ display_name_title	Orúkọ ìfihàn lórí ìfiwépè
 display_name_help	Orúkọ àṣàyàn tí àwọn àlejò máa ń rí nígbà tí wọ́n bá ṣàyẹ̀wò QR rẹ. A fi pamọ́ sórí ẹ̀rọ yìí.
 your_name_optional	Orúkọ rẹ (àṣàyàn)
 save_display_name	Fi orúkọ ìfihàn pamọ́
-backup_title	Àfẹ̀yìntì àti kọ́kọ́rọ́ àdáni
 nav_show_key	Fi kọ́kọ́rọ́ àdáni hàn
-nav_export_backup	Gbé àfẹ̀yìntì jáde
 nav_change_password	Yí ọ̀rọ̀ ìgbaniwọlé padà
 enable_biometric_unlock	Tan ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú
 disable_biometric_unlock	Pa ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú
@@ -179,7 +165,7 @@ language_body	Yan èdè fún áàpù yìí. Orúkọ èdè ní ìkọ̀wé tiw�
 current_password	Ọ̀rọ̀ ìgbaniwọlé lọ́wọ́lọ́wọ́
 new_password	Ọ̀rọ̀ ìgbaniwọlé tuntun
 confirm_new_password	Jẹ́rìí ọ̀rọ̀ ìgbaniwọlé tuntun
-paste_keystore_backup	Lẹ àfẹ̀yìntì JSON ibi ìpamọ́ kọ́kọ́rọ́
+public_key	Kọ́kọ́rọ́ gbangba
 display_name	Orúkọ ìfihàn
 custom_status	Ipò àdáni
 status_available	Mo wà
@@ -211,8 +197,7 @@ biometric_prompt_title	Ṣí Ghal Bol sílẹ̀
 biometric_prompt_subtitle	Jẹ́rìí pẹ̀lú ìka tàbí ojú
 biometric_use_password	Lo ọ̀rọ̀ ìgbaniwọlé
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	A kò lè lo kámẹ́rà náà.
 err_video	A kò lè fi fídíò ránṣẹ́ tàbí fi hàn.
 err_sound	A kò lè gba ohùn sílẹ̀ tàbí dún un.
@@ -240,14 +225,7 @@ msg_key_other_identity	Ti ìdánimọ̀ mìíràn ni kọ́kọ́rọ́ àdáni 
 msg_biometric_not_available	Ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú kò sí.
 msg_biometric_enabled	A ti tan ìṣísílẹ̀ pẹ̀lú ìka tàbí ojú. O lè ṣí sílẹ̀ láti ojú ìdánimọ̀.
 msg_identity_deleted	A ti pa ìdánimọ̀ rẹ́ lórí ẹ̀rọ yìí
-msg_backup_imported	A ti mú àfẹ̀yìntì wọlé
-msg_backup_saved_path	A ti fi pamọ́ sí {path}. Tọ́jú fáìlì yìí àti ọ̀rọ̀ ìgbaniwọlé áàpù rẹ. Àwọn àfẹ̀yìntì àtijọ́ ṣì ń lo ọ̀rọ̀ ìgbaniwọlé tí a fi gbé wọn jáde.
-msg_backup_saved_downloads	A ti fi pamọ́ sí Àwọn ìgbàsílẹ̀ gẹ́gẹ́ bí ghalbol-keystore.json (ó tún wà nínú fáìlì áàpù). Tọ́jú fáìlì yìí àti ọ̀rọ̀ ìgbaniwọlé áàpù rẹ. Àwọn àfẹ̀yìntì àtijọ́ ṣì ń lo ọ̀rọ̀ ìgbaniwọlé tí a fi gbé wọn jáde.
-msg_backup_file_too_large	Fáìlì àfẹ̀yìntì tóbi ju {mb} MB lọ
-msg_backup_paste_too_large	Àfẹ̀yìntì tí a lẹ̀ tóbi ju {mb} MB lọ
-msg_paste_keystore_backup	Lẹ àfẹ̀yìntì JSON ibi ìpamọ́ kọ́kọ́rọ́.
-msg_not_a_backup_json	Èyí kò dàbí àfẹ̀yìntì JSON ibi ìpamọ́ kọ́kọ́rọ́ Ghal Bol.
-msg_not_a_backup_file	Fáìlì yẹn kì í ṣe àfẹ̀yìntì JSON ibi ìpamọ́ kọ́kọ́rọ́.
+msg_not_a_copy	Fáìlì yẹn kì í ṣe àkáǹtì Ghal Bol.
 msg_reveal_key_warning	Ẹnikẹ́ni tí ó bá ní kọ́kọ́rọ́ yìí lè ṣàkóso ìdánimọ̀ yìí.
 msg_password_changed	A ti yí ọ̀rọ̀ ìgbaniwọlé padà. Gbé àfẹ̀yìntì tuntun jáde. Àwọn àfẹ̀yìntì àtijọ́ ṣì ń lo ọ̀rọ̀ ìgbaniwọlé àtijọ́.
 msg_enter_current_and_new	Tẹ ọ̀rọ̀ ìgbaniwọlé lọ́wọ́lọ́wọ́ àti tuntun kan.
@@ -267,12 +245,9 @@ msg_could_not_start_join	A kò lè bẹ̀rẹ̀ ìdarapọ̀.
 msg_joined	O ti darapọ̀ mọ́ {key}
 msg_contact_added	A ti ṣàfikún olùbásọ̀rọ̀
 msg_added	A ti ṣàfikún
-msg_removed	A ti yọ ọ́ kúrò
-msg_renamed	A ti yí orúkọ padà
 msg_blocked	A ti dènà
-msg_unblocked	A ti mú ìdènà kúrò
-msg_open_chat_first	Kọ́kọ́ ṣí ìjíròrò kan, lẹ́yìn náà yí orúkọ olùbásọ̀rọ̀ náà padà tàbí yọ ọ́ kúrò.
 msg_invitation_link_empty	Ìlujá ìfiwépè ṣófo.
+msg_own_invitation	Ìfiwépè tìrẹ nìyí. Fi ránṣẹ́ sí ẹni tí o fẹ́ bá sọ̀rọ̀.
 msg_invitation_copied	A ti da ìfiwépè kọ
 msg_invitation_copied_join	A ti da ìfiwépè kọ. Lẹ ẹ́ sórí ẹ̀rọ kejì lábẹ́ Darapọ̀.
 msg_public_key_copied	A ti da kọ́kọ́rọ́ gbangba kọ
@@ -290,6 +265,7 @@ msg_empty_picture	Àwòrán náà ṣófo.
 msg_file_path_not_allowed	A kò gba ọ̀nà fáìlì yẹn láàyè.
 msg_chosen_file_too_large	Fáìlì tí o yàn tóbi ju {mb} MB lọ
 msg_file_queued	Fáìlì wà ní ìlà ìdúró
+msg_no_app_for_file	Kò sí áàpù lórí ẹ̀rọ yìí tó lè ṣí fáìlì yìí.
 msg_downloading	Ó ń gbà sílẹ̀
 msg_resent	A ti tún un fi ránṣẹ́
 msg_opened	A ti ṣí i
@@ -393,6 +369,7 @@ copy	Ṣe àdàkọ
 edit	Ṣàtúnṣe
 edited	A ti ṣàtúnṣe
 not_signed	Kò ní ìbuwọ́lù
+not_signed_why	Ìránṣẹ́ yìí kò ní ìbuwọ́lù, nítorí náà kò sí ẹni tó lè fi ẹni tó kọ ọ́ hàn lẹ́yìnwá. Ní ọ̀pọ̀ ìgbà, ó túmọ̀ sí pé a fi ránṣẹ́ láti ẹ̀yà Ghal Bol àtijọ́.
 pin	So mọ́kè
 unpin	Tú u sílẹ̀
 delete_for_me	Pa á rẹ́ fún mi
@@ -413,5 +390,55 @@ report_body	Kọ ohun tó ṣẹlẹ̀ sí {email}. O tún lè dènà ẹni yì�
 problem_nav	Ghal Bol ní ìṣòro — fi ìjábọ̀ ránṣẹ́
 problem_body	Ìjábọ̀ náà sọ ibi tí áàpù náà ti kùnà. Kò sí àtẹ̀jíṣẹ́, orúkọ tàbí kọ́kọ́rọ́ nínú rẹ̀.
 
+# ——— Copies of the account ———
+copy_settings	Gbígba àkáǹtì rẹ padà
+copy_title	Bí o bá pàdánù ẹ̀rọ yìí tàbí o yọ áàpù náà kúrò
+copy_intro	Ibí yìí nìkan ni àkáǹtì àti olùbásọ̀rọ̀ rẹ wà. Kò sí ẹlòmíràn tó ní wọn, àwa náà kò ní wọn. Pa ẹ̀dà kan mọ́ kí o lè gbà wọ́n padà.
+copy_google	Ẹ̀dà nínú àfẹ̀yìntì Google rẹ
+copy_google_body	Ó ń padà fúnra rẹ̀ nígbà tí o bá tún fi Ghal Bol sórí ẹ̀rọ.
+copy_need	Ohun tí o nílò
+copy_google_need	Ọ̀rọ̀ ìgbaniwọlé Ghal Bol rẹ, àkáǹtì Google, àti títì ojú ẹ̀rọ lórí fóònù yìí.
+copy_who	Ta ló lè rí i gbà
+copy_google_who	Google ń pa ẹ̀dà náà mọ́ ṣùgbọ́n kò lè ṣí i. Google lè rí i pé o ń lo Ghal Bol.
+copy_know	Ó dára láti mọ̀
+copy_google_know	Fóònù ń ṣe ẹ̀dà náà fúnra rẹ̀, ó pọ̀ jù ní ẹ̀ẹ̀kan láàárín wákàtí díẹ̀.
+copy_file	Fáìlì tí ìwọ ń pa mọ́
+copy_file_body	O lè fi í pamọ́ síbikíbi tó wù ọ́, bí àpẹẹrẹ lórí kọ̀ǹpútà tàbí USB.
+copy_file_need	Fáìlì náà àti ọ̀rọ̀ ìgbaniwọlé Ghal Bol rẹ. Ó ń ṣiṣẹ́ lórí fóònù mìíràn tàbí kọ̀ǹpútà pẹ̀lú.
+copy_file_who	Ẹni tó bá ní fáìlì náà àti ọ̀rọ̀ ìgbaniwọlé rẹ nìkan.
+copy_file_know	Àwọn tí o fi kún un lẹ́yìnwá kò sí nínú rẹ̀. Máa fi fáìlì tuntun pamọ́ lẹ́ẹ̀kọ̀ọ̀kan.
+copy_messages	Fi àwọn ìránṣẹ́ rẹ kún un
+copy_messages_body	Bí gbogbo rẹ̀ kò bá gbà, àwọn tó tuntun jù ni a ń pa mọ́. Àwòrán àti ìránṣẹ́ ohùn kò sí nínú ẹ̀dà náà. Ìránṣẹ́ tí a pa rẹ́ fún gbogbo ènìyàn ṣì wà nínú rẹ̀ títí di ẹ̀dà tó kàn.
+copy_advice	Kò dá ọ lójú? Mú méjèèjì. Bí ọ̀kan bá sọnù, o ṣì ní èkejì.
+copy_password	Rántí ọ̀rọ̀ ìgbaniwọlé rẹ. O nílò rẹ̀ láti ṣí ẹ̀dà.
+copy_later	O lè yí èyí padà nígbàkigbà nínú Ètò.
+copy_keep	Pa ẹ̀dà mi mọ́
+copy_none	Tẹ̀síwájú láìsí ẹ̀dà
+copy_none_title	Tẹ̀síwájú láìsí ẹ̀dà?
+copy_none_body	Bí ẹ̀rọ yìí bá sọnù tàbí bàjẹ́, tàbí a yọ áàpù náà kúrò, àkáǹtì àti olùbásọ̀rọ̀ rẹ ti lọ. Ìwọ yóò bẹ̀rẹ̀ pẹ̀lú àkáǹtì tuntun, àwọn olùbásọ̀rọ̀ rẹ yóò sì ní láti tún fi ọ́ kún un. Kò sí ẹni tó lè dá wọn padà fún ọ, àwa náà kò lè ṣe é.
+copy_go_back	Padà lọ yan ẹ̀dà
+copy_saved	Ìgbà tí a fi pamọ́ kẹ́yìn: {when}
+copy_never	A kò tíì fi nǹkan kan pamọ́
+copy_no_lock	Ṣètò títì ojú ẹ̀rọ lórí fóònù yìí. Láìsí i, kò sí ẹ̀dà tó ń lọ sí Google.
+copy_new_contacts	Olùbásọ̀rọ̀ tí a fi kún un láti ìgbà náà: {n}. Wọn kò sí nínú fáìlì yẹn.
+copy_save_file	Fi fáìlì tuntun pamọ́
+copy_settings_note	Ọ̀rọ̀ ìgbaniwọlé tí o ní nígbà tí a ṣe ẹ̀dà kan nìkan ló lè ṣí i.
+copy_explain	Ka ohun tí ọ̀kọ̀ọ̀kan ń ṣe
+copy_welcome	Káàbọ̀ padà
+copy_found	A rí àkáǹtì rẹ nínú àfẹ̀yìntì Google rẹ. Tẹ ọ̀rọ̀ ìgbaniwọlé Ghal Bol rẹ láti ṣí i.
+copy_file_found	Fáìlì àkáǹtì rẹ nìyí. Tẹ ọ̀rọ̀ ìgbaniwọlé tí o ní nígbà tí o fi í pamọ́.
+copy_open	Ṣí àkáǹtì mi
+copy_use_file	Lo fáìlì àkáǹtì mi
+copy_new_account	Bẹ̀rẹ̀ pẹ̀lú àkáǹtì tuntun
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol wà ní títàn — o lè gba àtẹ̀jíṣẹ́ àti ìpè
+
+# ——— First start ———
+first_start_note	A ń pèsè áàpù náà sílẹ̀. Èyí pọn dandan lẹ́yìn fífi sórí ẹ̀rọ tàbí àtúnṣe nìkan.
+
+# ——— A newer version of the Linux package ———
+update_ready	Ẹ̀yà tuntun ti ṣetán: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Ẹni kejì kò gbọ́ ọ. Tẹ̀ láti gba máíkì láyè.

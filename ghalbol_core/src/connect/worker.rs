@@ -20,8 +20,60 @@ use super::types::{
 };
 use crate::p2p::native_log;
 
-static LAST_BRIDGE_PENDING_POLL_MS: std::sync::atomic::AtomicI64 =
-    std::sync::atomic::AtomicI64::new(0);
+/// A question without an answer after this long is not coming back.
+const BRIDGE_QUESTION_LOST_MS: i64 = 60_000;
+
+/// The question for bridge offers. One is open at a time, but one from before a network change or
+/// a new sign-in doesn't hold up the next.
+struct BridgeQuestion {
+    number: u64,
+    open: bool,
+    /// The last one stayed open to its end, or the network is new: ask again at once.
+    follow_up: bool,
+    asked_at_ms: i64,
+}
+
+static BRIDGE_QUESTION: std::sync::Mutex<BridgeQuestion> = std::sync::Mutex::new(BridgeQuestion {
+    number: 0,
+    open: false,
+    follow_up: false,
+    asked_at_ms: 0,
+});
+
+impl BridgeQuestion {
+    fn with<R>(f: impl FnOnce(&mut Self) -> R) -> R {
+        f(&mut BRIDGE_QUESTION.lock().unwrap_or_else(|e| e.into_inner()))
+    }
+
+    /// Don't wait for the open question any longer.
+    fn give_up(&mut self) {
+        self.number += 1;
+        self.open = false;
+        self.follow_up = true;
+    }
+
+    /// The number of the next question, if it is time for it.
+    fn next(&mut self, now_ms: i64, poll_every_ms: i64) -> Option<u64> {
+        let early = now_ms.saturating_sub(self.asked_at_ms) < poll_every_ms;
+        let open = self.open && now_ms.saturating_sub(self.asked_at_ms) < BRIDGE_QUESTION_LOST_MS;
+        if open || (early && !self.follow_up) {
+            return None;
+        }
+        self.number += 1;
+        self.open = true;
+        self.follow_up = false;
+        self.asked_at_ms = now_ms;
+        Some(self.number)
+    }
+
+    fn answered(&mut self, number: u64, waited: bool) {
+        if self.number == number {
+            self.open = false;
+            self.follow_up = waited;
+        }
+    }
+}
+
 const BRIDGE_PENDING_POLL_MS: i64 = 3_000;
 /// The same while a call has lost its session: every second of silence counts.
 const BRIDGE_PENDING_POLL_LOST_MS: i64 = 1_000;
@@ -76,6 +128,7 @@ pub async fn run_connect_node_with_std_io(
     config.cap_dm_peers();
     let ident_wire = identity.identity_wire();
     native_log::info("connect", "starting native connect worker");
+    BridgeQuestion::with(BridgeQuestion::give_up);
 
     let session = Arc::new(
         SessionState::new(
@@ -382,6 +435,7 @@ fn run_connect_upkeep(
         for peer in registry.session_peers() {
             super::peer_session::ask_still_there(&registry.writers, &peer);
         }
+        BridgeQuestion::with(BridgeQuestion::give_up);
     }
     crate::coord_runtime::coord_register_tick(&[]);
 
@@ -404,27 +458,29 @@ fn run_connect_upkeep(
     retry_waiting_call_signal(identity, &registry, &session, &events_tx);
     let lost = reopen_call_session(identity, &registry, &session, &events_tx);
     let poll_every = if lost { BRIDGE_PENDING_POLL_LOST_MS } else { BRIDGE_PENDING_POLL_MS };
-    let now = chrono_now_ms();
-    let last = LAST_BRIDGE_PENDING_POLL_MS.load(std::sync::atomic::Ordering::Relaxed);
-    if now.saturating_sub(last) < poll_every {
-        return;
-    }
-    LAST_BRIDGE_PENDING_POLL_MS.store(now, std::sync::atomic::Ordering::Relaxed);
     if !crate::coord_runtime::coord_is_configured() {
         return;
     }
+    let Some(number) = BridgeQuestion::with(|q| q.next(chrono_now_ms(), poll_every)) else {
+        return;
+    };
     let poll_id = identity.clone();
     let reg = Arc::clone(&registry);
     let sess = Arc::clone(&session);
     let id = identity.clone();
     let ev = events_tx;
+    // A thread of its own: the runtime waits for its blocking tasks when it stops, and a question
+    // can be open for a long time.
+    let (tell, answer) = tokio::sync::oneshot::channel();
+    std::thread::spawn(move || {
+        let answer = super::bridge_ws::poll_bridge_pending_blocking(&poll_id);
+        let waited = answer.as_ref().is_ok_and(|(_, waited)| *waited);
+        BridgeQuestion::with(|q| q.answered(number, waited));
+        let _ = tell.send(answer);
+    });
     tokio::spawn(async move {
-        let pending = match tokio::task::spawn_blocking(move || {
-            super::bridge_ws::poll_bridge_pending_blocking(&poll_id)
-        })
-        .await
-        {
-            Ok(Ok(p)) => p,
+        let pending = match answer.await {
+            Ok(Ok((pending, _))) => pending,
             Ok(Err(e)) => {
                 native_log::debug("bridge", format!("pending poll: {e}"));
                 return;
@@ -812,5 +868,32 @@ mod call_session_tests {
         assert!(call_session_is_dead(secs(3), secs(60)));
         assert!(!call_session_is_dead(secs(10), secs(1)), "opened during the silence");
         assert!(call_session_is_dead(secs(15), secs(6)));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{BRIDGE_PENDING_POLL_MS, BRIDGE_QUESTION_LOST_MS, BridgeQuestion};
+
+    #[test]
+    fn one_bridge_question_at_a_time() {
+        let mut q = BridgeQuestion { number: 0, open: false, follow_up: false, asked_at_ms: 0 };
+        let mut now = 1_000_000;
+        let first = q.next(now, BRIDGE_PENDING_POLL_MS).unwrap();
+        now += BRIDGE_PENDING_POLL_MS * 2;
+        assert_eq!(q.next(now, BRIDGE_PENDING_POLL_MS), None, "still open");
+
+        q.answered(first, true);
+        let second = q.next(now, BRIDGE_PENDING_POLL_MS).expect("follows an open one at once");
+        q.answered(second, false);
+        assert_eq!(q.next(now + 1, BRIDGE_PENDING_POLL_MS), None, "a coord that never waits");
+        now += BRIDGE_PENDING_POLL_MS;
+        let third = q.next(now, BRIDGE_PENDING_POLL_MS).unwrap();
+
+        q.give_up();
+        let fourth = q.next(now, BRIDGE_PENDING_POLL_MS).expect("a new network");
+        q.answered(third, true);
+        assert_eq!(q.next(now, BRIDGE_PENDING_POLL_MS), None, "an old answer changes nothing");
+        assert!(q.next(now + BRIDGE_QUESTION_LOST_MS, BRIDGE_PENDING_POLL_MS) > Some(fourth));
     }
 }

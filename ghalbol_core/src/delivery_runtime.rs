@@ -1,6 +1,6 @@
 //! Delivery-server text path (replaces P2P DM when `GHALBOL_DELIVERY_URL` is set).
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::thread::JoinHandle;
@@ -12,8 +12,8 @@ use crate::chat_about::About;
 use crate::message_proof::{Content, Proof, sha256_hex};
 use crate::contacts_v1::{is_valid_public_key_hex, record_thread_message_preview};
 use crate::delivery_client::{
-    DeliverySession, blocking_upload_attachment, blocking_upload_text, blocking_upload_voice,
-    connect_and_auth, ws_url_from_base,
+    DeliverySession, TextUpload, blocking_upload_attachment, blocking_upload_texts,
+    blocking_upload_voice, connect_and_auth, ws_url_from_base,
 };
 use crate::delivery_msg_v1::{DeliveryOpenedMessage, open_message_from_envelope};
 use crate::delivery_played_acks::delivery_played_ack_upkeep;
@@ -75,6 +75,21 @@ fn outbox_last_attempt_mx() -> &'static Mutex<HashMap<String, i64>> {
 fn outbox_in_flight_mx() -> &'static Mutex<HashSet<String>> {
     static M: OnceLock<Mutex<HashSet<String>>> = OnceLock::new();
     M.get_or_init(|| Mutex::new(HashSet::new()))
+}
+
+/// The texts to one person leave in the order they were written.
+#[derive(Default)]
+struct TextLine {
+    texts: VecDeque<TextUpload>,
+    /// A thread is sending them.
+    sending: bool,
+    /// Older texts still wait in the transcript: a new one must not overtake them.
+    behind: bool,
+}
+
+fn text_lines_mx() -> &'static Mutex<HashMap<String, TextLine>> {
+    static M: OnceLock<Mutex<HashMap<String, TextLine>>> = OnceLock::new();
+    M.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
 /// Process-local set of message_ids that failed open/decode permanently.
@@ -223,6 +238,9 @@ fn is_delivery_stopped_err(err: &str) -> bool {
 pub(crate) fn clear_delivery_outbox_in_flight() {
     if let Ok(mut g) = outbox_in_flight_mx().lock() {
         g.clear();
+    }
+    if let Ok(mut lines) = text_lines_mx().lock() {
+        lines.values_mut().for_each(|line| line.texts.clear());
     }
 }
 
@@ -1051,15 +1069,6 @@ fn outbox_due_for_retry(message_id: &str, now: i64) -> bool {
     }
 }
 
-/// Outbox burst/resync may retry after [`DELIVERY_OUTBOX_RESEND_INTERVAL_MS`], but not while an
-/// upload thread still holds the in-flight claim (mirrors native `on_wire` throttling).
-fn outbox_row_eligible_for_resync(message_id: &str, now: i64) -> bool {
-    if outbox_upload_in_flight(message_id) {
-        return false;
-    }
-    outbox_due_for_retry(message_id, now)
-}
-
 fn try_claim_outbox_upload(message_id: &str) -> bool {
     let Ok(mut g) = outbox_in_flight_mx().lock() else {
         return false;
@@ -1121,53 +1130,83 @@ fn apply_delivery_upload_ok(recipient: &str, message_id: &str, resp: &Value) {
     native_log::info("delivery", format!("upload ok message_id={message_id}"));
 }
 
-fn spawn_delivery_upload(
-    recipient: String,
-    text: String,
-    about: Option<About>,
-    message_id: String,
-    written_at_ms: i64,
-) {
+/// Put texts at the end of the person's line. `behind`: more of theirs wait in the transcript.
+fn queue_texts(recipient: &str, texts: Vec<TextUpload>, behind: bool) {
     let Some(url) = delivery_url() else {
         return;
     };
-    if !try_claim_outbox_upload(&message_id) {
+    let Ok(mut lines) = text_lines_mx().lock() else {
         return;
-    }
-    mark_outbox_attempt(&message_id, now_ms());
-    let mid = message_id.clone();
-    match std::thread::Builder::new()
-        .name("delivery_upload".into())
-        .spawn(move || {
-            let _guard = OutboxUploadGuard::new(&mid);
-            let result = blocking_upload_text(&url, &recipient, &text, about, &mid, written_at_ms, None);
-            match result {
-                Ok(resp) => apply_delivery_upload_ok(&recipient, &mid, &resp),
-                Err(e) => {
-                    native_log::warn(
-                        "delivery",
-                        format!("upload failed message_id={mid}: {e}"),
-                    );
-                    // Permanent client/auth/size errors — stop retrying as pending.
-                    if is_hard_upload_error(&e) {
-                        if let Some(ns) = active_app_namespace() {
-                            let _ = crate::dm_transcript_store::patch_outgoing_failed(
-                                &ns, &recipient, &mid,
-                            );
-                        }
-                    }
-                }
-            }
-        }) {
-        Ok(_) => {}
-        Err(e) => {
-            release_outbox_upload(&message_id);
-            native_log::warn(
-                "delivery",
-                format!("upload thread spawn failed message_id={message_id}: {e}"),
-            );
+    };
+    let line = lines.entry(recipient.to_string()).or_default();
+    line.behind = behind;
+    for t in texts {
+        if try_claim_outbox_upload(&t.message_id) {
+            mark_outbox_attempt(&t.message_id, now_ms());
+            line.texts.push_back(t);
         }
     }
+    if line.texts.is_empty() || std::mem::replace(&mut line.sending, true) {
+        return;
+    }
+    let to = recipient.to_string();
+    let started = std::thread::Builder::new().name("delivery_upload".into()).spawn(move || {
+        let (from, whose) = (to.clone(), to.clone());
+        let ran = blocking_upload_texts(
+            &url,
+            &to,
+            move || next_text(&from),
+            move |t, sent| text_done(&whose, &t, sent),
+        );
+        if let Err(e) = ran {
+            native_log::warn("delivery", format!("texts not uploaded: {e}"));
+            stop_line(&to);
+        }
+    });
+    if let Err(e) = started {
+        native_log::warn("delivery", format!("upload thread spawn failed: {e}"));
+        drop(lines);
+        stop_line(recipient);
+    }
+}
+
+fn next_text(recipient: &str) -> Option<TextUpload> {
+    let mut lines = text_lines_mx().lock().ok()?;
+    let line = lines.get_mut(recipient)?;
+    let next = line.texts.pop_front();
+    line.sending = next.is_some();
+    next
+}
+
+/// The rest stays pending in the transcript, for the next [`delivery_outbox_upkeep`].
+fn stop_line(recipient: &str) {
+    if let Some(line) = text_lines_mx().lock().ok().as_mut().and_then(|l| l.get_mut(recipient)) {
+        line.sending = false;
+        line.behind = true;
+        line.texts.drain(..).for_each(|t| release_outbox_upload(&t.message_id));
+    }
+}
+
+/// True: go on with the next text.
+fn text_done(recipient: &str, t: &TextUpload, sent: Result<Value, String>) -> bool {
+    let _guard = OutboxUploadGuard::new(&t.message_id);
+    let e = match sent {
+        Ok(resp) => {
+            apply_delivery_upload_ok(recipient, &t.message_id, &resp);
+            return true;
+        }
+        Err(e) => e,
+    };
+    native_log::warn("delivery", format!("upload failed message_id={}: {e}", t.message_id));
+    // Permanent client/auth/size errors: stop retrying as pending.
+    if is_hard_upload_error(&e) {
+        if let Some(ns) = active_app_namespace() {
+            let _ = crate::dm_transcript_store::patch_outgoing_failed(&ns, recipient, &t.message_id);
+        }
+        return true;
+    }
+    stop_line(recipient);
+    false
 }
 
 fn spawn_delivery_voice_upload(
@@ -1279,7 +1318,7 @@ pub fn delivery_outbox_upkeep() {
         Err(_) => return,
     };
     let now = now_ms();
-    let mut due_text = Vec::new();
+    let mut text_count = 0usize;
     let mut spawned = 0usize;
     for contact in contacts {
         let pk = contact.public_key_hex.trim();
@@ -1290,6 +1329,8 @@ pub fn delivery_outbox_upkeep() {
             Ok(r) => r,
             Err(_) => continue,
         };
+        let mut due_text = Vec::new();
+        let mut behind = false;
         for row in rows {
             if !row.outgoing || row.delivery != "pending" {
                 continue;
@@ -1302,10 +1343,16 @@ pub fn delivery_outbox_upkeep() {
             else {
                 continue;
             };
-            if !outbox_row_eligible_for_resync(mid, now) {
+            let is_text = matches!(row.msg_kind.trim(), "text" | "");
+            if outbox_upload_in_flight(mid) || (behind && is_text) {
                 continue;
             }
-            if spawned + due_text.len() >= DELIVERY_OUTBOX_MAX_PER_TICK {
+            if !outbox_due_for_retry(mid, now) {
+                behind |= is_text;
+                continue;
+            }
+            if spawned + text_count >= DELIVERY_OUTBOX_MAX_PER_TICK {
+                behind = true;
                 break;
             }
             let written_at_ms = row.created_at_ms.unwrap_or(now);
@@ -1395,7 +1442,13 @@ pub fn delivery_outbox_upkeep() {
                     }
                 }
                 "text" | "" => {
-                    due_text.push((pk.to_string(), mid.to_string(), row.text.clone(), row.about.clone(), written_at_ms));
+                    due_text.push(TextUpload {
+                        message_id: mid.to_string(),
+                        text: row.text.clone(),
+                        about: row.about.clone(),
+                        written_at_ms,
+                    });
+                    text_count += 1;
                 }
                 // call_event / availability_status / unknown — never re-upload as text.
                 other => {
@@ -1406,23 +1459,13 @@ pub fn delivery_outbox_upkeep() {
                 }
             }
         }
+        queue_texts(pk, due_text, behind);
     }
-    if due_text.is_empty() && spawned == 0 {
-        return;
-    }
-    native_log::debug(
-        "delivery",
-        format!(
-            "outbox resync {} text + {} media pending upload(s)",
-            due_text.len(),
-            spawned
-        ),
-    );
-    for (recipient, message_id, text, about, written_at_ms) in due_text
-        .into_iter()
-        .take(DELIVERY_OUTBOX_MAX_PER_TICK.saturating_sub(spawned))
-    {
-        spawn_delivery_upload(recipient, text, about, message_id, written_at_ms);
+    if text_count + spawned > 0 {
+        native_log::debug(
+            "delivery",
+            format!("outbox resync {text_count} text + {spawned} media pending upload(s)"),
+        );
     }
 }
 
@@ -1454,13 +1497,27 @@ pub fn delivery_send_text_dm(
     let written_at_ms = active_app_namespace().map_or_else(now_ms, |ns| {
         append_outbound_transcript(&ns, recipient, message_id, text, about)
     });
-    spawn_delivery_upload(
-        recipient.to_string(),
-        text.to_string(),
-        about.cloned(),
-        message_id.to_string(),
-        written_at_ms,
-    );
+    let behind = text_lines_mx()
+        .lock()
+        .is_ok_and(|lines| lines.get(recipient).is_some_and(|line| line.behind));
+    if behind {
+        // Send the older ones now, this one after them.
+        let retry = std::thread::Builder::new().name("delivery_upload".into()).spawn(|| {
+            std::thread::sleep(Duration::from_millis(DELIVERY_OUTBOX_RESEND_INTERVAL_MS as u64));
+            delivery_outbox_upkeep();
+        });
+        if let Err(e) = retry {
+            native_log::warn("delivery", format!("upload thread spawn failed: {e}"));
+        }
+    } else {
+        let upload = TextUpload {
+            message_id: message_id.to_string(),
+            text: text.to_string(),
+            about: about.cloned(),
+            written_at_ms,
+        };
+        queue_texts(recipient, vec![upload], false);
+    }
     json!({
         "ok": true,
         "message_id": message_id,
@@ -1796,26 +1853,79 @@ mod tests {
     }
 
     #[test]
-    fn outbox_resync_throttle_skips_in_flight_and_recent_attempts() {
+    fn outbox_retry_waits_a_second_after_the_last_attempt() {
         let _serial = outbox_test_lock();
-        let mid = "outbox-eligible-resync-mid";
-        let now = 10_000i64;
-        if let Ok(mut g) = outbox_in_flight_mx().lock() {
-            g.insert(mid.to_string());
+        let mid = "outbox-retry-interval-mid";
+        assert!(outbox_due_for_retry(mid, 10_000));
+        mark_outbox_attempt(mid, 10_000);
+        assert!(!outbox_due_for_retry(mid, 10_000));
+        assert!(outbox_due_for_retry(mid, 10_000 + DELIVERY_OUTBOX_RESEND_INTERVAL_MS));
+        clear_outbox_attempt(mid);
+    }
+
+    /// Against a mailbox server in this process: 40 texts written offline, then two more.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn texts_written_offline_arrive_in_order_and_new_ones_wait_behind_them() {
+        const NS: &str = "dev.delivery.order";
+        let _storage = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let _serial = outbox_test_lock();
+        let dir = tempfile::TempDir::new().unwrap();
+        crate::app_paths::configure_android_data_directory(dir.path().to_str().unwrap());
+        crate::set_p2p_handler_context(NS);
+        let friend = crate::create_keystore_v1("pw", None).unwrap().1;
+        crate::session_runtime::install_unlocked_identity(
+            crate::create_keystore_v1("pw", None).unwrap().1,
+        )
+        .unwrap();
+        let to = friend.identity_wire();
+        crate::host::add_contact(NS, &to, None).unwrap();
+
+        // Nothing listens here yet.
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        drop(listener);
+        let url = format!("ws://{addr}/v1/ws");
+        set_delivery_url(Some(&url));
+        let write = |i: usize| delivery_send_text_dm(&to, &format!("text {i}"), None, &format!("order-{i}"));
+        for i in 0..40 {
+            assert_eq!(write(i)["ok"], true);
         }
-        if let Ok(mut m) = outbox_last_attempt_mx().lock() {
-            m.insert(mid.to_string(), now - DELIVERY_OUTBOX_RESEND_INTERVAL_MS);
+        let waits = || text_lines_mx().lock().unwrap().get(&to).is_some_and(|l| l.behind && !l.sending);
+        for _ in 0..100 {
+            if waits() {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(100)).await;
         }
-        assert!(!outbox_row_eligible_for_resync(mid, now));
-        release_outbox_upload(mid);
-        assert!(outbox_row_eligible_for_resync(mid, now));
-        if let Ok(mut m) = outbox_last_attempt_mx().lock() {
-            m.insert(mid.to_string(), now);
+        assert!(waits(), "the line must stop at the first text that can't be sent");
+
+        let state = ghalbol_delivery::AppState::new_in_memory(Default::default()).unwrap();
+        let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
+        tokio::spawn(async move { axum::serve(listener, ghalbol_delivery::app(state)).await });
+        let mut theirs = connect_and_auth(&url, &friend, None).await.unwrap();
+        write(40);
+        write(41);
+        let mut got = Vec::new();
+        while got.len() < 42 {
+            // The worker does this every second while it is connected.
+            match tokio::time::timeout(Duration::from_secs(1), theirs.recv_push()).await {
+                Ok(frame) => {
+                    let frame = frame.unwrap().unwrap();
+                    got.extend(frame["message_id"].as_str().map(str::to_string));
+                }
+                Err(_) => tokio::task::spawn_blocking(delivery_outbox_upkeep).await.unwrap(),
+            }
         }
-        assert!(!outbox_row_eligible_for_resync(mid, now));
-        if let Ok(mut m) = outbox_last_attempt_mx().lock() {
-            m.remove(mid);
-        }
+        let wanted: Vec<_> = (0..42).map(|i| format!("order-{i}")).collect();
+        assert_eq!(got, wanted);
+
+        set_delivery_url(None);
+        clear_delivery_outbox_in_flight();
+        crate::session_runtime::lock_identity();
+        crate::dm_event_handler::clear_p2p_handler_context();
+        crate::app_paths::clear_test_data_directory();
     }
 
     #[test]

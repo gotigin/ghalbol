@@ -16,12 +16,15 @@ mod call_button;
 mod call_stage;
 mod chat_helpers;
 mod chat_scroll;
+mod field_room;
 mod hub_history;
 mod env_load;
 mod bg_jobs;
 mod app_actions;
 mod app_call;
 mod app_chat;
+mod app_copies;
+mod app_contact;
 mod app_help;
 mod app_message;
 mod app_shell;
@@ -32,7 +35,7 @@ use std::collections::HashMap;
 use makepad_widgets::*;
 
 use ghalbol_core::host::{self, UnlockedSession};
-use app_call::CallScreen;
+use app_call::{AfterQuestion, CallScreen};
 use hub_history::*;
 use env_load::*;
 
@@ -102,9 +105,12 @@ pub struct App {
     session: Option<UnlockedSession>,
     #[rust]
     open_peer: String,
-    /// The contact that the open "contacts" or "report" sheet is about.
+    /// The contact that the open "rename", "remove_contact" or "report" sheet is about.
     #[rust]
     sheet_peer: String,
+    /// Frames until the name field of the "rename" sheet is drawn and can take the cursor.
+    #[rust]
+    name_focus_in: u8,
     #[rust]
     seen_open_gen: f64,
     /// Unlock screen: open with the private key because the app password is forgotten.
@@ -121,6 +127,9 @@ pub struct App {
     password_page: String,
     #[rust]
     create_new: bool,
+    /// "Advanced" was tapped for a new account: its algorithm can be chosen.
+    #[rust]
+    choose_algorithm: bool,
     #[rust]
     algorithm: String,
     #[rust]
@@ -160,6 +169,9 @@ pub struct App {
     speaker_on: bool,
     #[rust]
     call_open: bool,
+    /// What goes on once Android's question about the microphone or camera is answered.
+    #[rust]
+    after_question: Option<AfterQuestion>,
     #[rust]
     call: CallScreen,
     /// Touch that may be dragging a horizontal button strip.
@@ -177,12 +189,29 @@ pub struct App {
     /// It leaves too little room for every row of a chat.
     #[rust]
     cramped: bool,
+    /// Points of the window above the keyboard.
+    #[rust]
+    keyboard_free: f64,
+    /// Draws left in which the field in use is brought into view, see `field_room.rs`.
+    #[rust]
+    field_draws: u8,
     #[rust]
     window_height: f64,
     #[rust]
     ui_locked: bool,
+    /// A new account: the choice of copies must be answered once.
     #[rust]
-    needs_backup: bool,
+    must_choose_copies: bool,
+    /// Account file chosen to open, before its password is given.
+    #[rust]
+    account_file: Option<Vec<u8>>,
+    /// "Start with a new account" was tapped although the Google backup gave a copy back.
+    #[rust]
+    start_new: bool,
+    /// Account file that waits for the place chosen in Android's save dialog.
+    #[cfg(target_os = "android")]
+    #[rust]
+    file_to_save: Vec<u8>,
     #[rust]
     window_limit: usize,
     #[rust]
@@ -193,6 +222,8 @@ pub struct App {
     seen_play: f64,
     #[rust]
     seen_lang: f64,
+    #[rust]
+    seen_person: f64,
     #[rust]
     seen_algo: f64,
     #[rust]
@@ -356,6 +387,10 @@ impl AppMain for App {
                     algo_line: "Algorithm: secp256k1"
                     algo_gen: 0
                     languages: []
+                    people: []
+                    people_action: ""
+                    person: ""
+                    person_gen: 0
                     // Words inside list templates; apply_language translates them.
                     t_download: "Download"
                     t_open: "Open"
@@ -376,13 +411,18 @@ impl AppMain for App {
 
 impl App {
     fn on_event(&mut self, cx: &mut Cx, event: &Event) {
+        if matches!(event, Event::LiveEdit | Event::ScriptReapply) {
+            self.mask_fields_again(cx);
+            self.show_switches_again(cx);
+            // The widths of the columns are set anew with the screens too.
+            self.shell_layout_sig = u64::MAX;
+            self.apply_shell_layout(cx);
+        }
         if self.namespace.is_empty() {
             self.namespace = host::default_app_namespace();
-            self.create_new = true;
-            self.algorithm = "secp256k1".into();
+            self.begin_new_account();
             #[cfg(not(target_os = "android"))]
             ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
-            self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);
             self.speaker_on = true;
             self.roster_ver = u64::MAX;
             #[cfg(target_os = "android")]
@@ -394,11 +434,12 @@ impl App {
                     // The data directory is known only now.
                     ghalbol_core::problem_note::install(&self.namespace, app_help::VERSION);
                 }
-                host::ask_android_permissions();
             }
-            // After the Android context: the language also writes the restart
-            // notice's words for the Java receiver.
+            // After the Android context: the choice is read from the data directory,
+            // and the language also writes the restart notice's words for the Java receiver.
+            self.lang = host::ui_locale(&self.namespace).unwrap_or_else(i18n::system_code);
             i18n::set_lang(&self.lang);
+            host::note_tapped_chat();
             if self.pending_invite.is_empty() {
                 if let Some(url) = host::take_view_invite() {
                     self.pending_invite = url;
@@ -439,8 +480,10 @@ impl App {
             | Event::VirtualKeyboard(VirtualKeyboardEvent::WillShow { height, .. }) => {
                 self.keyboard_up = true;
                 // In landscape the bars would push the message box under the keyboard.
-                self.cramped = self.window_height - height < MIN_HEIGHT_FOR_CHAT_ACTIONS;
+                self.keyboard_free = self.window_height - height;
+                self.cramped = self.keyboard_free < MIN_HEIGHT_FOR_CHAT_ACTIONS;
                 self.show_chat_rows(cx);
+                self.make_room_for_field(cx, self.keyboard_free);
                 if !self.open_peer.is_empty() {
                     self.pin_chat_bottom(cx);
                 }
@@ -455,13 +498,20 @@ impl App {
                 self.keyboard_up = false;
                 self.cramped = false;
                 self.show_chat_rows(cx);
+                self.make_room_for_field(cx, self.window_height);
                 if !cx.keyboard.has_physical_keyboard() {
                     self.release_composer_key_focus(cx);
+                    self.release_field(cx);
                 }
+            }
+            // The next field, with the keyboard still up.
+            Event::KeyFocus(_) if self.keyboard_up => {
+                self.make_room_for_field(cx, self.keyboard_free);
             }
             Event::NextFrame(_) => {
                 self.settle_chat(cx);
                 self.apply_reveal(cx);
+                self.focus_name_field(cx);
                 self.slide_call_bars(cx, event);
                 if self.first_frames > 0 {
                     self.first_frames -= 1;
@@ -523,6 +573,9 @@ impl App {
             Event::Background => host::set_app_visible(false),
             Event::Foreground | Event::Resume => {
                 host::set_app_visible(true);
+                host::note_tapped_chat();
+                self.look_at_microphone(cx);
+                self.look_at_copies_again(cx);
                 if let Some(url) = host::take_view_invite() {
                     if self.session.is_some() && !self.ui_locked {
                         self.ask_to_join(cx, &url);
@@ -533,10 +586,14 @@ impl App {
             }
             _ => {}
         }
+        if let Event::PermissionResult(_) = event {
+            self.question_answered(cx);
+        }
         self.match_event(cx, event);
         self.ui.handle_event(cx, event, &mut Scope::empty());
         if let Event::Draw(_) = event {
             self.stay_at_end(cx);
+            self.keep_field_in_view(cx);
         }
         // `roster_list.on_item_tap` bumps `open_gen` during the FingerUp above;
         // that path does not always emit a WidgetAction, so open the room here
@@ -544,6 +601,7 @@ impl App {
         // script (`on_click`) are the same.
         self.sync_open_chat(cx);
         self.sync_message_option(cx);
+        self.sync_person(cx);
         self.sync_play(cx);
         self.sync_language(cx);
         if let Event::Signal = event {

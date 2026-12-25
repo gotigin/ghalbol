@@ -1,33 +1,29 @@
-
-    public void showShaderCompileScreen() {
+    /** Rust: the first screen waits for {@code count} programs, {@code ready} of them are there. */
+    public void showFirstStartProgress(final int ready, final int count) {
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
-                if (mSurfaceCoverOverlay == null || mShaderCompileScreen != null) {
+                if (mSurfaceCoverOverlay == null) {
                     return;
                 }
-                mIsCoverWaitingForFirstFrame = true;
-                mSurfaceCoverOverlay.setVisibility(View.VISIBLE);
-                mShaderCompileScreen = new MakepadShaderCompileScreen(MakepadActivity.this);
-                try {
+                if (mShaderCompileScreen == null) {
+                    mSurfaceCoverOverlay.setAlpha(1.0f);
+                    mSurfaceCoverOverlay.setVisibility(View.VISIBLE);
+                    mSurfaceCoverOverlay.bringToFront();
+                    mShaderCompileScreen = new MakepadShaderCompileScreen(MakepadActivity.this);
                     mShaderCompileScreen.applyColors(mAppBackgroundColor);
-                } catch (Throwable ignored) {}
-                mSurfaceCoverOverlay.addView(mShaderCompileScreen, new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                    mSurfaceCoverOverlay.addView(mShaderCompileScreen, new FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                }
+                mShaderCompileScreen.setProgress(ready, count);
             }
         });
     }
 
     private void removeShaderCompileScreen() {
-        final MakepadShaderCompileScreen compileScreen = mShaderCompileScreen;
-        if (compileScreen == null) {
-            return;
-        }
-        mShaderCompileScreen = null;
-        mIsCoverWaitingForFirstFrame = false;
-        ViewGroup parent = (ViewGroup) compileScreen.getParent();
-        if (parent != null) {
-            parent.removeView(compileScreen);
+        if (mShaderCompileScreen != null) {
+            mSurfaceCoverOverlay.removeView(mShaderCompileScreen);
+            mShaderCompileScreen = null;
         }
     }
 

@@ -20,6 +20,8 @@ impl MatchEvent for App {
         self.on_photo_actions(cx, actions);
         self.on_message_actions(cx, actions);
         self.on_help_actions(cx, actions);
+        self.on_copies_actions(cx, actions);
+        self.on_contact_actions(cx, actions);
         self.sync_algorithm(cx);
         if let Some(text) = self.ui.text_input(cx, ids!(password_input)).changed(actions) {
             self.password = text;
@@ -84,7 +86,7 @@ impl MatchEvent for App {
             self.add_alias = text;
         }
         if self.ui.button(cx, ids!(mode_button)).clicked(actions) {
-            if host::keystore_exists(&self.namespace) {
+            if host::keystore_exists(&self.namespace) || self.has_copy_to_open() {
                 if self.use_key || self.confirm_delete {
                     self.close_unlock_question(cx);
                 } else {
@@ -92,9 +94,17 @@ impl MatchEvent for App {
                     self.reset_unlock_screen(cx);
                 }
             } else {
-                self.create_new = !self.create_new;
+                if self.create_new {
+                    self.create_new = false;
+                } else {
+                    self.begin_new_account();
+                }
                 self.push_identity_copy(cx);
             }
+        }
+        if self.ui.button(cx, ids!(advanced_button)).clicked(actions) {
+            self.choose_algorithm = true;
+            self.push_identity_copy(cx);
         }
         if self.ui.button(cx, ids!(algo_secp)).clicked(actions) {
             self.algorithm = "secp256k1".into();
@@ -124,7 +134,7 @@ impl MatchEvent for App {
                     self.call_open = false;
                     self.clear_unlock_fields(cx);
                     self.confirm_delete = false;
-                    self.create_new = true;
+                    self.begin_new_account();
                     script_eval!(cx, {
                         mod.state.screen = "identity"
                         ui.hub_view.set_visible(false)
@@ -139,29 +149,6 @@ impl MatchEvent for App {
                 Err(e) => {
                     let e = clamp_ui_display_line(&i18n::shown_error(&e));
                     self.show_identity_status(cx, &e);
-                }
-            }
-        }
-        if self.ui.button(cx, ids!(import_backup_button)).clicked(actions) {
-            self.pull_password(cx);
-            #[cfg(target_os = "android")]
-            {
-                if self.password.is_empty() {
-                    // Shows the "enter your password" hint.
-                    self.open_import_backup_sheet(cx);
-                } else {
-                    let title = i18n::tr("choose_keystore_backup");
-                    android_pick::open(cx, android_pick::BACKUP, &title, None);
-                }
-            }
-            #[cfg(not(target_os = "android"))]
-            {
-                match self.import_backup() {
-                    Ok(session) => self.finish_import_backup(cx, session),
-                    Err(e) => {
-                        let e = clamp_ui_display_line(&e);
-                        self.show_identity_status(cx, &e);
-                    }
                 }
             }
         }
@@ -211,7 +198,7 @@ impl MatchEvent for App {
             if let Some(session) = self.session.clone() {
                 let alias = host::local_display_name(&self.namespace);
                 let msg = match host::invite_links(
-                    &session.public_key_hex,
+                    &session.identity_wire,
                     if alias.is_empty() {
                         None
                     } else {
@@ -229,7 +216,7 @@ impl MatchEvent for App {
         }
         if self.ui.button(cx, ids!(key_copy_button)).clicked(actions) {
             if let Some(session) = self.session.clone() {
-                let msg = match copy_to_clipboard(cx, &session.public_key_hex) {
+                let msg = match copy_to_clipboard(cx, &session.identity_wire) {
                     Ok(()) => i18n::tr("msg_public_key_copied"),
                     Err(e) => i18n::shown_error(&e),
                 };
@@ -251,15 +238,6 @@ impl MatchEvent for App {
             || self.ui.button(cx, ids!(scan_nav_button)).clicked(actions)
         {
             self.open_page(cx, "scan");
-            let msg = match self.start_qr_scan() {
-                Ok(()) => i18n::tr("msg_point_camera"),
-                Err(e) => i18n::shown_error(&e),
-            };
-            script_eval!(cx, {
-                mod.state.sheet_body = #(msg.clone())
-                ui.sheet_copy.render()
-            });
-            self.sync_sheet_body_text(cx, &msg);
         }
         if self.ui.button(cx, ids!(scan_file_button)).clicked(actions) {
             #[cfg(target_os = "android")]
@@ -397,9 +375,6 @@ impl MatchEvent for App {
         if self.ui.button(cx, ids!(key_button)).clicked(actions) {
             self.open_page(cx, "key");
         }
-        if self.ui.button(cx, ids!(backup_button)).clicked(actions) {
-            self.open_page(cx, "backup");
-        }
         if self.ui.button(cx, ids!(password_button)).clicked(actions) {
             self.open_page(cx, "password");
         }
@@ -435,7 +410,7 @@ impl MatchEvent for App {
             if let Err(e) =
                 host::set_contact_hide_address(&self.namespace, &self.open_peer, hide)
             {
-                self.sync_contact_hide_address(cx);
+                self.sync_contact_rows(cx);
                 self.show_chat_error(cx, e);
             }
         }

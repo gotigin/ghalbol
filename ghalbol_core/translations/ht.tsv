@@ -10,7 +10,6 @@ blocked_short	Bloke
 delivery_short	Livrezon
 app_log	Jounal aplikasyon
 private_key	Kle prive
-backup_short	Sovgad
 password_short	Modpas
 about_short	Enfòmasyon
 language	Lang
@@ -23,6 +22,7 @@ accept	Aksepte
 mute	Koupe son
 end_call	Fini apèl
 block	Bloke
+unblock	Debloke
 voice_note	Nòt vokal
 choose_file_short	Chwazi fichye
 send	Voye
@@ -34,6 +34,9 @@ settings	Paramèt
 
 # ——— Sheets ———
 remove	Retire
+rename	Chanje non
+remove_contact	Retire kontak
+remove_contact_body	{name} p ap nan kontak ou yo ankò. Mesaj yo rete sou aparèy sa a.
 share	Pataje envitasyon
 paste	Kole lyen envitasyon
 paste_body	Kole yon lyen ghalbol:// oswa https://ghalbol.com/connect/.
@@ -49,31 +52,22 @@ delivery	Depo livrezon
 log	Jounal aplikasyon
 key	Kle prive
 key_body	Antre modpas aplikasyon an anba a, epi montre kle a. Fè sa sèlman nan yon kote prive.
-backup	Ekspòte sovgad
-backup_body	Li sere depo kle chifre a. W ap toujou bezwen modpas aplikasyon an pou debloke l sou yon lòt aparèy.
 password	Chanje modpas
 password_body	Tape modpas aplikasyon w genyen kounye a, epi nouvo modpas la de fwa. Ansyen sovgad yo toujou sèvi ak ansyen modpas la, kidonk ekspòte yon nouvo sovgad apre sa.
 about	Konsènan Ghal Bol
 about_body	Mesaj chifre de bout an bout. Chak aparèy kenbe pwòp istwa konvèsasyon pa l.
 no_status	Pa gen estati
-save_backup	Sere sovgad ou
-save_backup_body	Sere sovgad chifre a anvan w sèvi ak chat la.
 back	Retounen
 join_go	Antre
 add_go	Ajoute kontak
 add_short	Ajoute
-toggle	Chanje blokaj
 refresh	Rafrechi
 show_key	Montre kle
-save	Sere sovgad
 change	Chanje modpas
 save_status	Sere estati
 speaker	Opalè
 speaker_off	Opalè etenn
 call_direct	Dirèk
-must_save	Sere sovgad la anvan w kontinye.
-enter_password	Antre modpas aplikasyon sovgad sa a anvan.
-choose_file	Chwazi yon fichye sovgad depo kle.
 press_back_again_exit	Peze Retounen ankò pou soti
 added	Kontak ajoute
 saved_prefix	Sere
@@ -83,7 +77,8 @@ create_identity	Kreye idantite
 import_identity	Enpòte idantite
 hint_unlock	Antre modpas ou pou debloke aparèy sa a.
 hint_unlock_long	Antre modpas ou pou debloke aparèy sa a. Modpas aplikasyon an chifre idantite w sou aparèy sa a, epi yo pa janm voye l bay okenn sèvè.
-hint_create	Chwazi yon modpas ak yon algoritm. Modpas aplikasyon an chifre idantite w sou aparèy sa a, epi yo pa janm voye l bay okenn sèvè.
+hint_create	Chwazi yon modpas. Modpas aplikasyon an chifre idantite w sou aparèy sa a, epi yo pa janm voye l bay okenn sèvè.
+advanced	Opsyon avanse
 hint_import_key	Kole yon kle prive epi chwazi algoritm li (secp256k1, ed25519 oswa ecdsa-p256).
 import_existing_key	Enpòte yon kle ki egziste deja
 create_new_identity	Kreye yon nouvo idantite
@@ -95,15 +90,10 @@ unlock_with_biometrics	Debloke ak biyometri
 forgot_password	Ou bliye modpas la?
 delete_identity	Efase idantite sou aparèy sa a
 delete_identity_warning	Sa ap efase idantite w sou aparèy sa a. San kle prive w ak algoritm li, mesaj ou ak kontak ou yo p ap janm ka louvri ankò. Anrejistre kle a ak algoritm nan anvan.
-import_keystore_backup	Enpòte sovgad depo kle
-import_backup_body	Kole tout JSON depo kle a (fichye ki sere sou non ghalbol-keystore.json). Sèvi ak menm modpas aplikasyon ou tape sou ekran deblokaj la.
-import	Enpòte
-choose_keystore_backup	Chwazi sovgad depo kle ou
 still_unlocking	Toujou ap debloke…
 unlocking	Ap debloke…
 waiting_for_biometrics	Ap tann biyometri…
 locked_hint	Antre modpas ou pou montre chat yo. Rezo a rete konekte.
-save_backup_first_body	Idantite sa a egziste sèlman sou aparèy sa a jiskaske ou ekspòte yon sovgad chifre. Sere l, epi kenbe fichye a ak modpas aplikasyon an ansanm.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Chèche kontak…
@@ -142,8 +132,6 @@ unmute	Remete son
 send_a_file	Voye yon fichye
 joining	Ap antre…
 nav_blocked	Kontak ki bloke — moun ou bloke sou aparèy sa a
-contacts_help_no_chat	Louvri yon chat anvan pou chanje non kontak sa a oswa retire l. Tape yon nouvo non nan Non ki parèt, epi Sere pou chanje non an; kite non an vid epi Sere pou retire l.
-contacts_help_open_chat	Chat ki louvri: {key}\nTape yon nouvo non nan Non ki parèt → Sere pou chanje non an.\nEfase non an epi Sere pou retire l.
 
 # ——— Invite ———
 show_qr_invitation	Montre envitasyon QR
@@ -164,9 +152,7 @@ display_name_title	Non ki parèt sou envitasyon yo
 display_name_help	Non opsyonèl envite yo wè lè yo eskane QR ou. Li sere sou aparèy sa a.
 your_name_optional	Non ou (opsyonèl)
 save_display_name	Sere non ki parèt
-backup_title	Sovgad ak kle prive
 nav_show_key	Montre kle prive
-nav_export_backup	Ekspòte sovgad
 nav_change_password	Chanje modpas
 enable_biometric_unlock	Aktive deblokaj biyometrik
 disable_biometric_unlock	Dezaktive deblokaj biyometrik
@@ -179,7 +165,7 @@ language_body	Chwazi lang pou aplikasyon sa a. Non natif yo bezwen polis ekriti 
 current_password	Modpas kounye a
 new_password	Nouvo modpas
 confirm_new_password	Konfime nouvo modpas
-paste_keystore_backup	Kole sovgad JSON depo kle a
+public_key	Kle piblik
 display_name	Non ki parèt
 custom_status	Estati pèsonalize
 status_available	Disponib
@@ -211,8 +197,7 @@ biometric_prompt_title	Debloke Ghal Bol
 biometric_prompt_subtitle	Konfime ak biyometri
 biometric_use_password	Sèvi ak modpas
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Pa t ka sèvi ak kamera a.
 err_video	Pa t ka voye oswa montre videyo a.
 err_sound	Pa t ka anrejistre oswa jwe son an.
@@ -240,14 +225,7 @@ msg_key_other_identity	Kle prive sa a se pou yon lòt idantite.
 msg_biometric_not_available	Deblokaj biyometrik pa disponib.
 msg_biometric_enabled	Deblokaj biyometrik aktive. Ou ka debloke sou ekran idantite a.
 msg_identity_deleted	Idantite efase sou aparèy sa a
-msg_backup_imported	Sovgad enpòte
-msg_backup_saved_path	Sere {path}. Kenbe fichye sa a ak modpas aplikasyon an. Ansyen sovgad yo toujou sèvi ak modpas yo te genyen lè yo te ekspòte yo.
-msg_backup_saved_downloads	Sere nan Telechajman sou non ghalbol-keystore.json (yon kopi rete nan fichye aplikasyon an tou). Kenbe fichye sa a ak modpas aplikasyon an. Ansyen sovgad yo toujou sèvi ak modpas yo te genyen lè yo te ekspòte yo.
-msg_backup_file_too_large	Fichye sovgad la depase {mb} MB
-msg_backup_paste_too_large	Sovgad ou kole a depase {mb} MB
-msg_paste_keystore_backup	Kole sovgad JSON depo kle a.
-msg_not_a_backup_json	Sa pa sanble yon sovgad JSON depo kle Ghal Bol.
-msg_not_a_backup_file	Fichye sa a pa yon sovgad JSON depo kle.
+msg_not_a_copy	Fichye sa a pa yon kont Ghal Bol.
 msg_reveal_key_warning	Nenpòt moun ki gen kle sa a ka kontwole idantite sa a.
 msg_password_changed	Modpas la chanje. Ekspòte yon nouvo sovgad. Ansyen sovgad yo toujou sèvi ak ansyen modpas la.
 msg_enter_current_and_new	Antre modpas kounye a ak yon nouvo modpas.
@@ -267,12 +245,9 @@ msg_could_not_start_join	Pa t ka kòmanse koneksyon an.
 msg_joined	Konekte ak {key}
 msg_contact_added	Kontak ajoute
 msg_added	Ajoute
-msg_removed	Retire
-msg_renamed	Non chanje
 msg_blocked	Bloke
-msg_unblocked	Debloke
-msg_open_chat_first	Louvri yon chat anvan, epi chanje non kontak sa a oswa retire l.
 msg_invitation_link_empty	Lyen envitasyon an vid.
+msg_own_invitation	Sa a se pwòp envitasyon ou. Voye l bay moun ou vle pale avè l la.
 msg_invitation_copied	Envitasyon kopye
 msg_invitation_copied_join	Envitasyon kopye. Kole l sou lòt aparèy la nan Antre.
 msg_public_key_copied	Kle piblik kopye
@@ -290,6 +265,7 @@ msg_empty_picture	Foto a vid.
 msg_file_path_not_allowed	Chemen fichye sa a pa pèmèt.
 msg_chosen_file_too_large	Fichye ou chwazi a depase {mb} MB
 msg_file_queued	Fichye an fil datant
+msg_no_app_for_file	Pa gen okenn aplikasyon sou aparèy sa a ki ka louvri fichye sa a.
 msg_downloading	Ap telechaje
 msg_resent	Voye ankò
 msg_opened	Louvri
@@ -393,6 +369,7 @@ copy	Kopye
 edit	Modifye
 edited	Modifye deja
 not_signed	San siyati
+not_signed_why	Mesaj sa a pa gen siyati, kidonk pèsonn pa ka pwouve pita ki moun ki ekri l. Souvan sa vle di yo te voye l soti nan yon ansyen vèsyon Ghal Bol.
 pin	Epengle
 unpin	Retire epeng
 delete_for_me	Efase pou mwen
@@ -413,5 +390,55 @@ report_body	Ekri {email} sa ki te pase. Ou ka bloke moun sa a tou.
 problem_nav	Ghal Bol te gen yon pwoblèm — voye yon rapò
 problem_body	Rapò a di ki kote aplikasyon an te echwe. Li pa gen mesaj, non oswa kle ladan l.
 
+# ——— Copies of the account ———
+copy_settings	Jwenn kont ou ankò
+copy_title	Si ou pèdi aparèy sa a oswa retire aplikasyon an
+copy_intro	Kont ou ak kontak ou yo egziste isit la sèlman. Pèsonn lòt pa genyen yo, menm nou menm. Kenbe yon kopi pou ou ka jwenn yo ankò.
+copy_google	Kopi nan sovgad Google ou
+copy_google_body	Li tounen poukont li lè ou enstale Ghal Bol ankò.
+copy_need	Sa ou bezwen
+copy_google_need	Modpas Ghal Bol ou, yon kont Google ak yon vewouyaj ekran sou telefòn sa a.
+copy_who	Ki moun ki ta ka jwenn li
+copy_google_who	Google kenbe kopi a men li pa ka louvri l. Google ka wè ou itilize Ghal Bol.
+copy_know	Bon pou konnen
+copy_google_know	Telefòn nan fè kopi a poukont li, omaksimòm chak kèk èdtan.
+copy_file	Yon fichye ou kenbe
+copy_file_body	Ou sove l kote ou vle, pa egzanp sou yon òdinatè oswa yon kle USB.
+copy_file_need	Fichye a ak modpas Ghal Bol ou. Li mache tou sou yon lòt telefòn oswa yon òdinatè.
+copy_file_who	Sèlman yon moun ki gen ni fichye a ni modpas ou.
+copy_file_know	Moun ou ajoute pita pa ladan l. Sove yon nouvo fichye tanzantan.
+copy_messages	Mete mesaj ou yo ladan l
+copy_messages_body	Si tout pa ka antre, se pi nouvo yo ki rete. Foto ak mesaj vokal pa nan kopi a. Yon mesaj yo efase pou tout moun rete ladan l jiska pwochen kopi a.
+copy_advice	Ou pa sèten? Pran tou de. Si youn pèdi, ou gen lòt la toujou.
+copy_password	Sonje modpas ou. Ou bezwen l pou louvri yon kopi.
+copy_later	Ou ka chanje sa nenpòt lè nan Paramèt.
+copy_keep	Kenbe kopi mwen
+copy_none	Kontinye san kopi
+copy_none_title	Kontinye san kopi?
+copy_none_body	Si aparèy sa a pèdi oswa kraze, oswa si yo retire aplikasyon an, kont ou ak kontak ou yo ale. Ou kòmanse ak yon nouvo kont, epi kontak ou yo dwe ajoute w ankò. Pèsonn pa ka remèt ou yo, menm nou menm.
+copy_go_back	Tounen chwazi yon kopi
+copy_saved	Dènye fwa li sove: {when}
+copy_never	Anyen poko sove
+copy_no_lock	Mete yon vewouyaj ekran sou telefòn sa a. San li, okenn kopi pa ale kay Google.
+copy_new_contacts	Kontak ou ajoute depi lè sa a: {n}. Yo pa nan fichye sa a.
+copy_save_file	Sove yon nouvo fichye
+copy_settings_note	Chak kopi louvri sèlman ak modpas ou te genyen lè yo te fè l.
+copy_explain	Li sa chak fè
+copy_welcome	Byenveni ankò
+copy_found	Nou jwenn kont ou nan sovgad Google ou. Antre modpas Ghal Bol ou pou louvri l.
+copy_file_found	Sa a se fichye kont ou. Antre modpas ou te genyen lè ou te sove l.
+copy_open	Louvri kont mwen
+copy_use_file	Itilize fichye kont mwen
+copy_new_account	Kòmanse ak yon nouvo kont
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol limen — ou ka resevwa mesaj ak apèl
+
+# ——— First start ———
+first_start_note	Aplikasyon an ap prepare. Sa nesesè sèlman apre enstalasyon oswa mizajou.
+
+# ——— A newer version of the Linux package ———
+update_ready	Yon nouvo vèsyon pare: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Lòt moun nan pa ka tande ou. Tape pou pèmèt mikwo a.

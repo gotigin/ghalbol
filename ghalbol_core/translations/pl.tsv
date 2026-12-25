@@ -10,7 +10,6 @@ blocked_short	Zablokowani
 delivery_short	Doręczanie
 app_log	Dziennik aplikacji
 private_key	Klucz prywatny
-backup_short	Kopia zapasowa
 password_short	Hasło
 about_short	Informacje
 language	Język
@@ -23,6 +22,7 @@ accept	Odbierz
 mute	Wycisz
 end_call	Zakończ
 block	Zablokuj
+unblock	Odblokuj
 voice_note	Wiadomość głosowa
 choose_file_short	Wybierz plik
 send	Wyślij
@@ -34,6 +34,9 @@ settings	Ustawienia
 
 # ——— Sheets ———
 remove	Usuń
+rename	Zmień nazwę
+remove_contact	Usuń kontakt
+remove_contact_body	{name} zniknie z Twoich kontaktów. Wiadomości zostaną na tym urządzeniu.
 share	Udostępnij zaproszenie
 paste	Wklej link z zaproszeniem
 paste_body	Wklej link ghalbol:// lub https://ghalbol.com/connect/.
@@ -49,31 +52,22 @@ delivery	Skrzynka doręczeń
 log	Dziennik aplikacji
 key	Klucz prywatny
 key_body	Wpisz poniżej hasło aplikacji, a potem pokaż klucz. Rób to tylko w ustronnym miejscu.
-backup	Eksportuj kopię zapasową
-backup_body	Zapisuje zaszyfrowany magazyn kluczy. Aby go odblokować na innym urządzeniu, nadal potrzebujesz hasła aplikacji.
 password	Zmień hasło
 password_body	Wpisz obecne hasło aplikacji, a potem dwa razy nowe. Starsze kopie zapasowe nadal używają starego hasła, więc potem wyeksportuj nową kopię.
 about	O aplikacji Ghal Bol
 about_body	Komunikator z szyfrowaniem end-to-end. Każde urządzenie przechowuje własną historię rozmów.
 no_status	Brak statusu
-save_backup	Zapisz kopię zapasową
-save_backup_body	Zapisz zaszyfrowaną kopię zapasową, zanim zaczniesz czatować.
 back	Wstecz
 join_go	Dołącz
 add_go	Dodaj kontakt
 add_short	Dodaj
-toggle	Przełącz blokadę
 refresh	Odśwież
 show_key	Pokaż klucz
-save	Zapisz kopię
 change	Zmień hasło
 save_status	Zapisz status
 speaker	Głośnik
 speaker_off	Głośnik wył.
 call_direct	Bezpośrednio
-must_save	Zanim przejdziesz dalej, zapisz kopię zapasową.
-enter_password	Najpierw wpisz hasło aplikacji do tej kopii zapasowej.
-choose_file	Wybierz plik kopii zapasowej magazynu kluczy.
 press_back_again_exit	Naciśnij Wstecz ponownie, aby wyjść
 added	Dodano kontakt
 saved_prefix	Zapisano
@@ -83,7 +77,8 @@ create_identity	Utwórz tożsamość
 import_identity	Importuj tożsamość
 hint_unlock	Wpisz hasło, aby odblokować to urządzenie.
 hint_unlock_long	Wpisz hasło, aby odblokować to urządzenie. Hasło aplikacji szyfruje Twoją tożsamość na tym urządzeniu i nigdy nie jest wysyłane na serwer.
-hint_create	Wybierz hasło i algorytm. Hasło aplikacji szyfruje Twoją tożsamość na tym urządzeniu i nigdy nie jest wysyłane na serwer.
+hint_create	Wybierz hasło. Hasło aplikacji szyfruje Twoją tożsamość na tym urządzeniu i nigdy nie jest wysyłane na serwer.
+advanced	Zaawansowane
 hint_import_key	Wklej klucz prywatny i wybierz jego algorytm (secp256k1, ed25519 lub ecdsa-p256).
 import_existing_key	Importuj istniejący klucz
 create_new_identity	Utwórz nową tożsamość
@@ -95,15 +90,10 @@ unlock_with_biometrics	Odblokuj biometrią
 forgot_password	Nie pamiętasz hasła?
 delete_identity	Usuń tożsamość z tego urządzenia
 delete_identity_warning	To usunie Twoją tożsamość z tego urządzenia. Bez klucza prywatnego i jego algorytmu Twoich wiadomości i kontaktów nigdy więcej nie da się otworzyć. Najpierw zapisz klucz i algorytm.
-import_keystore_backup	Importuj kopię magazynu kluczy
-import_backup_body	Wklej cały JSON magazynu kluczy (plik zapisany jako ghalbol-keystore.json). Użyj tego samego hasła aplikacji, które wpisujesz na ekranie odblokowania.
-import	Importuj
-choose_keystore_backup	Wybierz kopię zapasową magazynu kluczy
 still_unlocking	Nadal odblokowywanie…
 unlocking	Odblokowywanie…
 waiting_for_biometrics	Oczekiwanie na biometrię…
 locked_hint	Wpisz hasło, aby zobaczyć czaty. Sieć pozostaje połączona.
-save_backup_first_body	Ta tożsamość istnieje tylko na tym urządzeniu, dopóki nie wyeksportujesz zaszyfrowanej kopii zapasowej. Zapisz ją i przechowuj plik razem z hasłem aplikacji.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Szukaj kontaktów…
@@ -142,8 +132,6 @@ unmute	Wyłącz wyciszenie
 send_a_file	Wyślij plik
 joining	Dołączanie…
 nav_blocked	Zablokowane kontakty — osoby zablokowane na tym urządzeniu
-contacts_help_no_chat	Najpierw otwórz czat, aby zmienić nazwę kontaktu lub go usunąć. Wpisz nową nazwę w polu Nazwa wyświetlana i Zapisz, aby zmienić nazwę; zostaw pole puste i Zapisz, aby usunąć.
-contacts_help_open_chat	Otwarty czat: {key}\nWpisz nową nazwę w polu Nazwa wyświetlana → Zapisz, aby zmienić nazwę.\nWyczyść nazwę i Zapisz, aby usunąć.
 
 # ——— Invite ———
 show_qr_invitation	Pokaż zaproszenie QR
@@ -164,9 +152,7 @@ display_name_title	Nazwa wyświetlana w zaproszeniach
 display_name_help	Opcjonalna nazwa, którą goście widzą po zeskanowaniu Twojego kodu QR. Zapisywana na tym urządzeniu.
 your_name_optional	Twoja nazwa (opcjonalnie)
 save_display_name	Zapisz nazwę wyświetlaną
-backup_title	Kopia zapasowa i klucz prywatny
 nav_show_key	Pokaż klucz prywatny
-nav_export_backup	Eksportuj kopię zapasową
 nav_change_password	Zmień hasło
 enable_biometric_unlock	Włącz odblokowanie biometryczne
 disable_biometric_unlock	Wyłącz odblokowanie biometryczne
@@ -179,7 +165,7 @@ language_body	Wybierz język aplikacji. Nazwy w językach natywnych wymagają do
 current_password	Obecne hasło
 new_password	Nowe hasło
 confirm_new_password	Potwierdź nowe hasło
-paste_keystore_backup	Wklej kopię zapasową magazynu kluczy (JSON)
+public_key	Klucz publiczny
 display_name	Nazwa wyświetlana
 custom_status	Własny status
 status_available	Dostępny
@@ -211,8 +197,7 @@ biometric_prompt_title	Odblokuj Ghal Bol
 biometric_prompt_subtitle	Potwierdź biometrią
 biometric_use_password	Użyj hasła
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Nie udało się użyć aparatu.
 err_video	Nie udało się wysłać ani wyświetlić wideo.
 err_sound	Nie udało się nagrać ani odtworzyć dźwięku.
@@ -240,14 +225,7 @@ msg_key_other_identity	Ten klucz prywatny należy do innej tożsamości.
 msg_biometric_not_available	Odblokowanie biometryczne jest niedostępne.
 msg_biometric_enabled	Włączono odblokowanie biometryczne. Możesz odblokować na ekranie tożsamości.
 msg_identity_deleted	Tożsamość usunięta z tego urządzenia
-msg_backup_imported	Zaimportowano kopię zapasową
-msg_backup_saved_path	Zapisano {path}. Zachowaj ten plik i hasło aplikacji. Starsze kopie zapasowe nadal używają hasła, z którym je wyeksportowano.
-msg_backup_saved_downloads	Zapisano w Pobranych jako ghalbol-keystore.json (kopia jest też w plikach aplikacji). Zachowaj ten plik i hasło aplikacji. Starsze kopie zapasowe nadal używają hasła, z którym je wyeksportowano.
-msg_backup_file_too_large	Plik kopii zapasowej jest większy niż {mb} MB
-msg_backup_paste_too_large	Wklejona kopia zapasowa jest większa niż {mb} MB
-msg_paste_keystore_backup	Wklej kopię zapasową magazynu kluczy (JSON).
-msg_not_a_backup_json	To nie wygląda na kopię zapasową magazynu kluczy Ghal Bol (JSON).
-msg_not_a_backup_file	Ten plik nie jest kopią zapasową magazynu kluczy (JSON).
+msg_not_a_copy	Ten plik nie jest kontem Ghal Bol.
 msg_reveal_key_warning	Każdy, kto ma ten klucz, może przejąć tę tożsamość.
 msg_password_changed	Hasło zmienione. Wyeksportuj nową kopię zapasową. Starsze kopie nadal używają starego hasła.
 msg_enter_current_and_new	Wpisz obecne hasło i nowe hasło.
@@ -267,12 +245,9 @@ msg_could_not_start_join	Nie udało się rozpocząć dołączania.
 msg_joined	Dołączono: {key}
 msg_contact_added	Dodano kontakt
 msg_added	Dodano
-msg_removed	Usunięto
-msg_renamed	Zmieniono nazwę
 msg_blocked	Zablokowano
-msg_unblocked	Odblokowano
-msg_open_chat_first	Najpierw otwórz czat, a potem zmień nazwę kontaktu lub go usuń.
 msg_invitation_link_empty	Link z zaproszeniem jest pusty.
+msg_own_invitation	To Twoje własne zaproszenie. Wyślij je osobie, z którą chcesz rozmawiać.
 msg_invitation_copied	Skopiowano zaproszenie
 msg_invitation_copied_join	Skopiowano zaproszenie. Wklej je na drugim urządzeniu w sekcji Dołącz.
 msg_public_key_copied	Skopiowano klucz publiczny
@@ -290,6 +265,7 @@ msg_empty_picture	Obraz jest pusty.
 msg_file_path_not_allowed	Ta ścieżka pliku jest niedozwolona.
 msg_chosen_file_too_large	Wybrany plik jest większy niż {mb} MB
 msg_file_queued	Plik w kolejce
+msg_no_app_for_file	Żadna aplikacja na tym urządzeniu nie może otworzyć tego pliku.
 msg_downloading	Pobieranie
 msg_resent	Wysłano ponownie
 msg_opened	Otwarto
@@ -393,6 +369,7 @@ copy	Kopiuj
 edit	Edytuj
 edited	Edytowano
 not_signed	Bez podpisu
+not_signed_why	Ta wiadomość nie ma podpisu, więc później nikt nie udowodni, kto ją napisał. Zwykle oznacza to, że wysłano ją ze starszej wersji Ghal Bol.
 pin	Przypnij
 unpin	Odepnij
 delete_for_me	Usuń u mnie
@@ -413,5 +390,55 @@ report_body	Napisz na {email}, co się stało. Możesz też zablokować tę osob
 problem_nav	Ghal Bol napotkał problem — wyślij raport
 problem_body	Raport mówi, w którym miejscu aplikacja zawiodła. Nie zawiera wiadomości, imion ani kluczy.
 
+# ——— Copies of the account ———
+copy_settings	Odzyskiwanie konta
+copy_title	Jeśli zgubisz to urządzenie lub usuniesz aplikację
+copy_intro	Twoje konto i kontakty istnieją tylko tutaj. Nikt inny ich nie ma, nawet my. Zachowaj kopię, aby móc je odzyskać.
+copy_google	Kopia w Twojej kopii zapasowej Google
+copy_google_body	Wraca sama, gdy ponownie zainstalujesz Ghal Bol.
+copy_need	Czego potrzebujesz
+copy_google_need	Hasła do Ghal Bol, konta Google i blokady ekranu na tym telefonie.
+copy_who	Kto mógłby się do niej dostać
+copy_google_who	Google przechowuje kopię, ale nie może jej otworzyć. Google widzi, że używasz Ghal Bol.
+copy_know	Warto wiedzieć
+copy_google_know	Telefon robi kopię sam, najwyżej co kilka godzin.
+copy_file	Plik, który przechowujesz
+copy_file_body	Zapisujesz go, gdzie chcesz, na przykład na komputerze lub pendrivie.
+copy_file_need	Pliku i hasła do Ghal Bol. Działa też na innym telefonie lub komputerze.
+copy_file_who	Tylko ktoś, kto ma i plik, i Twoje hasło.
+copy_file_know	Osób dodanych później w nim nie ma. Od czasu do czasu zapisz nowy plik.
+copy_messages	Dołącz swoje wiadomości
+copy_messages_body	Jeśli wszystko się nie zmieści, zostaną najnowsze. Zdjęć i wiadomości głosowych nie ma w kopii. Wiadomość usunięta dla wszystkich zostaje w niej do następnej kopii.
+copy_advice	Nie masz pewności? Wybierz obie. Gdy jedna zginie, masz jeszcze drugą.
+copy_password	Zapamiętaj swoje hasło. Potrzebujesz go, aby otworzyć kopię.
+copy_later	Możesz to zmienić w każdej chwili w Ustawieniach.
+copy_keep	Zachowaj moją kopię
+copy_none	Kontynuuj bez kopii
+copy_none_title	Kontynuuj bez kopii?
+copy_none_body	Jeśli to urządzenie zginie lub się zepsuje albo aplikacja zostanie usunięta, Twoje konto i kontakty przepadną. Zaczniesz z nowym kontem, a kontakty muszą dodać Cię ponownie. Nikt Ci ich nie przywróci, nawet my.
+copy_go_back	Wróć i wybierz kopię
+copy_saved	Ostatnio zapisano: {when}
+copy_never	Nic jeszcze nie zapisano
+copy_no_lock	Ustaw blokadę ekranu na tym telefonie. Bez niej kopia nie trafi do Google.
+copy_new_contacts	Kontakty dodane od tego czasu: {n}. Nie ma ich w tym pliku.
+copy_save_file	Zapisz nowy plik
+copy_settings_note	Każda kopia otwiera się tylko hasłem, które było ustawione, gdy powstała.
+copy_explain	Przeczytaj, co robi każda z nich
+copy_welcome	Witaj ponownie
+copy_found	Znaleźliśmy Twoje konto w Twojej kopii zapasowej Google. Wpisz hasło do Ghal Bol, aby je otworzyć.
+copy_file_found	To jest plik Twojego konta. Wpisz hasło, które było ustawione, gdy go zapisano.
+copy_open	Otwórz moje konto
+copy_use_file	Użyj pliku mojego konta
+copy_new_account	Zacznij z nowym kontem
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol działa — możesz odbierać wiadomości i połączenia
+
+# ——— First start ———
+first_start_note	Przygotowywanie aplikacji. Jest to potrzebne tylko po instalacji lub aktualizacji.
+
+# ——— A newer version of the Linux package ———
+update_ready	Nowa wersja jest gotowa: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Druga osoba Cię nie słyszy. Dotknij, aby zezwolić na mikrofon.

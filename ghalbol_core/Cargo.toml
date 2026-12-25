@@ -56,7 +56,7 @@ quinn = { version = "0.11", default-features = false, features = ["runtime-tokio
 rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs"] }
 socket2 = "0.6"
 fs4 = "0.13"
-reqwest = { version = "0.13", default-features = false, features = ["blocking", "json", "rustls", "socks"] }
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "http2", "json", "rustls", "socks"] }
 chrono = { version = "0.4", default-features = false, features = ["clock", "std", "unstable-locales"] }
 tokio-socks = "0.5"
 ropus = "0.14"

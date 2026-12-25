@@ -8,7 +8,6 @@ blocked_short	Užblokuoti
 delivery_short	Pristatymas
 app_log	Programos žurnalas
 private_key	Privatusis raktas
-backup_short	Atsarginė kopija
 password_short	Slaptažodis
 about_short	Apie
 language	Kalba
@@ -21,6 +20,7 @@ accept	Atsiliepti
 mute	Nutildyti
 end_call	Baigti skambutį
 block	Blokuoti
+unblock	Atblokuoti
 voice_note	Balso žinutė
 choose_file_short	Pasirinkti failą
 send	Siųsti
@@ -30,6 +30,9 @@ chats	Pokalbiai
 invite	Pakviesti
 settings	Nustatymai
 remove	Pašalinti
+rename	Pervadinti
+remove_contact	Pašalinti kontaktą
+remove_contact_body	{name} nebebus jūsų kontaktuose. Žinutės lieka šiame įrenginyje.
 share	Bendrinti pakvietimą
 paste	Įklijuoti pakvietimo nuorodą
 paste_body	Įklijuokite ghalbol:// arba https://ghalbol.com/connect/ nuorodą.
@@ -45,31 +48,22 @@ delivery	Pristatymo saugykla
 log	Programos žurnalas
 key	Privatusis raktas
 key_body	Žemiau įveskite programos slaptažodį, tada parodykite raktą. Darykite tai tik privačioje vietoje.
-backup	Eksportuoti atsarginę kopiją
-backup_body	Išsaugo užšifruotą raktų saugyklą. Norint ją atrakinti kitame įrenginyje, vis tiek reikės programos slaptažodžio.
 password	Keisti slaptažodį
 password_body	Įveskite dabartinį programos slaptažodį, tada du kartus naująjį. Senesnės atsarginės kopijos vis dar naudoja seną slaptažodį, todėl po to eksportuokite naują atsarginę kopiją.
 about	Apie Ghal Bol
 about_body	Visapusiškai užšifruota pokalbių programa. Kiekvienas įrenginys saugo savo pokalbių istoriją.
 no_status	Būsena nenustatyta
-save_backup	Išsaugokite atsarginę kopiją
-save_backup_body	Prieš naudodamiesi pokalbiais išsaugokite užšifruotą atsarginę kopiją.
 back	Atgal
 join_go	Prisijungti
 add_go	Pridėti kontaktą
 add_short	Pridėti
-toggle	Perjungti blokavimą
 refresh	Atnaujinti
 show_key	Rodyti raktą
-save	Išsaugoti atsarginę kopiją
 change	Keisti slaptažodį
 save_status	Išsaugoti būseną
 speaker	Garsiakalbis
 speaker_off	Garsiakalbis išjungtas
 call_direct	Tiesiogiai
-must_save	Prieš tęsdami išsaugokite atsarginę kopiją.
-enter_password	Pirmiausia įveskite šios atsarginės kopijos programos slaptažodį.
-choose_file	Pasirinkite raktų saugyklos atsarginės kopijos failą.
 press_back_again_exit	Paspauskite Atgal dar kartą, kad išeitumėte
 added	Kontaktas pridėtas
 saved_prefix	Išsaugota
@@ -77,7 +71,8 @@ create_identity	Sukurti tapatybę
 import_identity	Importuoti tapatybę
 hint_unlock	Įveskite slaptažodį, kad atrakintumėte šį įrenginį.
 hint_unlock_long	Įveskite slaptažodį, kad atrakintumėte šį įrenginį. Programos slaptažodis užšifruoja jūsų tapatybę šiame įrenginyje ir niekada nesiunčiamas į serverį.
-hint_create	Pasirinkite slaptažodį ir algoritmą. Programos slaptažodis užšifruoja jūsų tapatybę šiame įrenginyje ir niekada nesiunčiamas į serverį.
+hint_create	Pasirinkite slaptažodį. Programos slaptažodis užšifruoja jūsų tapatybę šiame įrenginyje ir niekada nesiunčiamas į serverį.
+advanced	Išplėstinės parinktys
 hint_import_key	Įklijuokite privatųjį raktą ir pasirinkite jo algoritmą (secp256k1, ed25519 arba ecdsa-p256).
 import_existing_key	Importuoti esamą raktą
 create_new_identity	Sukurti naują tapatybę
@@ -89,15 +84,10 @@ unlock_with_biometrics	Atrakinti biometrija
 forgot_password	Pamiršote slaptažodį?
 delete_identity	Ištrinti tapatybę iš šio įrenginio
 delete_identity_warning	Tai ištrina jūsų tapatybę iš šio įrenginio. Be privačiojo rakto ir jo algoritmo jūsų žinučių ir kontaktų daugiau niekada nebus galima atidaryti. Pirmiausia išsaugokite raktą ir algoritmą.
-import_keystore_backup	Importuoti raktų saugyklos atsarginę kopiją
-import_backup_body	Įklijuokite visą raktų saugyklos JSON (failą, išsaugotą kaip ghalbol-keystore.json). Naudokite tą patį programos slaptažodį, kurį įvedate atrakinimo ekrane.
-import	Importuoti
-choose_keystore_backup	Pasirinkite raktų saugyklos atsarginę kopiją
 still_unlocking	Vis dar atrakinama…
 unlocking	Atrakinama…
 waiting_for_biometrics	Laukiama biometrijos…
 locked_hint	Įveskite slaptažodį, kad būtų rodomi pokalbiai. Ryšys su tinklu išlieka.
-save_backup_first_body	Ši tapatybė yra tik šiame įrenginyje, kol neeksportuosite užšifruotos atsarginės kopijos. Išsaugokite ją ir laikykite failą kartu su programos slaptažodžiu.
 search_contacts	Ieškoti kontaktų…
 no_chats_yet	Pokalbių dar nėra
 no_chats_body	Nuskaitykite QR arba įklijuokite pakvietimą, kad pradėtumėte 1:1 pokalbį.
@@ -134,8 +124,6 @@ unmute	Įjungti garsą
 send_a_file	Siųsti failą
 joining	Jungiamasi…
 nav_blocked	Užblokuoti kontaktai — žmonės, kuriuos užblokavote šiame įrenginyje
-contacts_help_no_chat	Pirmiausia atidarykite pokalbį, kad pervadintumėte ar pašalintumėte tą kontaktą. Įrašykite naują vardą lauke Rodomas vardas ir paspauskite Išsaugoti, kad pervadintumėte; palikite vardą tuščią ir paspauskite Išsaugoti, kad pašalintumėte.
-contacts_help_open_chat	Atidarytas pokalbis: {key}\nĮrašykite naują vardą lauke Rodomas vardas → Išsaugoti pervadina.\nIšvalykite vardą ir paspauskite Išsaugoti, kad pašalintumėte.
 show_qr_invitation	Rodyti QR pakvietimą
 copy_invitation_link	Kopijuoti pakvietimo nuorodą
 copy_public_key	Kopijuoti viešąjį raktą
@@ -152,9 +140,7 @@ display_name_title	Rodomas vardas pakvietimuose
 display_name_help	Neprivalomas vardas, kurį svečiai mato nuskaitę jūsų QR. Išsaugomas šiame įrenginyje.
 your_name_optional	Jūsų vardas (neprivaloma)
 save_display_name	Išsaugoti rodomą vardą
-backup_title	Atsarginė kopija ir privatusis raktas
 nav_show_key	Rodyti privatųjį raktą
-nav_export_backup	Eksportuoti atsarginę kopiją
 nav_change_password	Keisti slaptažodį
 enable_biometric_unlock	Įjungti biometrinį atrakinimą
 disable_biometric_unlock	Išjungti biometrinį atrakinimą
@@ -167,7 +153,7 @@ language_body	Pasirinkite šios programos kalbą. Kalbų pavadinimams originalo 
 current_password	Dabartinis slaptažodis
 new_password	Naujas slaptažodis
 confirm_new_password	Patvirtinkite naują slaptažodį
-paste_keystore_backup	Įklijuoti raktų saugyklos JSON atsarginę kopiją
+public_key	Viešasis raktas
 display_name	Rodomas vardas
 custom_status	Pasirinktinė būsena
 status_available	Pasiekiamas
@@ -196,7 +182,6 @@ notify_update_body	Atnaujinimas uždarė Ghal Bol. Palieskite čia, kad atidaryt
 biometric_prompt_title	Atrakinti Ghal Bol
 biometric_prompt_subtitle	Patvirtinkite biometrija
 biometric_use_password	Naudoti slaptažodį
-fmt_error_detail	{reason} ({detail})
 err_camera	Nepavyko naudoti kameros.
 err_video	Nepavyko išsiųsti ar parodyti vaizdo.
 err_sound	Nepavyko įrašyti ar paleisti garso.
@@ -222,14 +207,7 @@ msg_key_other_identity	Šis privatusis raktas priklauso kitai tapatybei.
 msg_biometric_not_available	Biometrinis atrakinimas negalimas.
 msg_biometric_enabled	Biometrinis atrakinimas įjungtas. Galite atrakinti tapatybės ekrane.
 msg_identity_deleted	Tapatybė ištrinta iš šio įrenginio
-msg_backup_imported	Atsarginė kopija importuota
-msg_backup_saved_path	Išsaugota: {path}. Saugokite šį failą ir programos slaptažodį. Senesnės atsarginės kopijos vis dar naudoja slaptažodį, su kuriuo buvo eksportuotos.
-msg_backup_saved_downloads	Išsaugota aplanke Atsisiuntimai kaip ghalbol-keystore.json (taip pat programos failuose). Saugokite šį failą ir programos slaptažodį. Senesnės atsarginės kopijos vis dar naudoja slaptažodį, su kuriuo buvo eksportuotos.
-msg_backup_file_too_large	Atsarginės kopijos failas didesnis nei {mb} MB
-msg_backup_paste_too_large	Įklijuota atsarginė kopija didesnė nei {mb} MB
-msg_paste_keystore_backup	Įklijuokite raktų saugyklos JSON atsarginę kopiją.
-msg_not_a_backup_json	Tai neatrodo kaip Ghal Bol raktų saugyklos JSON atsarginė kopija.
-msg_not_a_backup_file	Šis failas nėra raktų saugyklos JSON atsarginė kopija.
+msg_not_a_copy	Šis failas nėra Ghal Bol paskyra.
 msg_reveal_key_warning	Bet kas, turintis šį raktą, gali valdyti šią tapatybę.
 msg_password_changed	Slaptažodis pakeistas. Eksportuokite naują atsarginę kopiją. Senesnės atsarginės kopijos vis dar naudoja seną slaptažodį.
 msg_enter_current_and_new	Įveskite dabartinį ir naują slaptažodį.
@@ -249,12 +227,9 @@ msg_could_not_start_join	Nepavyko pradėti prisijungimo.
 msg_joined	Prisijungta: {key}
 msg_contact_added	Kontaktas pridėtas
 msg_added	Pridėta
-msg_removed	Pašalinta
-msg_renamed	Pervadinta
 msg_blocked	Užblokuota
-msg_unblocked	Atblokuota
-msg_open_chat_first	Pirmiausia atidarykite pokalbį, tada pervadinkite arba pašalinkite tą kontaktą.
 msg_invitation_link_empty	Pakvietimo nuoroda tuščia.
+msg_own_invitation	Tai jūsų pačių pakvietimas. Nusiųskite jį žmogui, su kuriuo norite kalbėtis.
 msg_invitation_copied	Pakvietimas nukopijuotas
 msg_invitation_copied_join	Pakvietimas nukopijuotas. Įklijuokite jį kitame įrenginyje skiltyje Prisijungti.
 msg_public_key_copied	Viešasis raktas nukopijuotas
@@ -272,6 +247,7 @@ msg_empty_picture	Paveikslėlis tuščias.
 msg_file_path_not_allowed	Šis failo kelias neleidžiamas.
 msg_chosen_file_too_large	Pasirinktas failas didesnis nei {mb} MB
 msg_file_queued	Failas eilėje
+msg_no_app_for_file	Šiame įrenginyje nėra programos, galinčios atidaryti šį failą.
 msg_downloading	Atsisiunčiama
 msg_resent	Išsiųsta iš naujo
 msg_opened	Atidaryta
@@ -371,6 +347,7 @@ copy	Kopijuoti
 edit	Redaguoti
 edited	Redaguota
 not_signed	Be parašo
+not_signed_why	Ši žinutė neturi parašo, todėl vėliau niekas negali įrodyti, kas ją parašė. Paprastai tai reiškia, kad ji išsiųsta iš senesnės Ghal Bol versijos.
 pin	Prisegti
 unpin	Atsegti
 delete_for_me	Ištrinti man
@@ -391,5 +368,55 @@ report_body	Parašykite adresu {email}, kas nutiko. Šį asmenį taip pat galite
 problem_nav	„Ghal Bol“ patyrė triktį — siųsti ataskaitą
 problem_body	Ataskaita nurodo, kur programa sutriko. Joje nėra žinučių, vardų ar raktų.
 
+# ——— Copies of the account ———
+copy_settings	Paskyros susigrąžinimas
+copy_title	Jei prarasite šį įrenginį ar pašalinsite programėlę
+copy_intro	Jūsų paskyra ir kontaktai yra tik čia. Niekas kitas jų neturi, net mes. Pasilikite kopiją, kad galėtumėte juos susigrąžinti.
+copy_google	Kopija jūsų Google atsarginėje kopijoje
+copy_google_body	Grįžta pati, kai vėl įdiegiate Ghal Bol.
+copy_need	Ko jums reikia
+copy_google_need	Jūsų Ghal Bol slaptažodžio, Google paskyros ir ekrano užrakto šiame telefone.
+copy_who	Kas galėtų ją pasiekti
+copy_google_who	Google saugo kopiją, bet negali jos atidaryti. Google mato, kad naudojate Ghal Bol.
+copy_know	Verta žinoti
+copy_google_know	Telefonas kopiją daro pats, daugiausia kas kelias valandas.
+copy_file	Failas, kurį saugote patys
+copy_file_body	Išsaugote jį kur norite, pavyzdžiui, kompiuteryje ar USB atmintinėje.
+copy_file_need	Failo ir jūsų Ghal Bol slaptažodžio. Tinka ir kitas telefonas ar kompiuteris.
+copy_file_who	Tik tas, kas turi ir failą, ir jūsų slaptažodį.
+copy_file_know	Vėliau pridėtų žmonių jame nėra. Retkarčiais išsaugokite naują failą.
+copy_messages	Įtraukti jūsų žinutes
+copy_messages_body	Jei viskas netelpa, lieka naujausios. Nuotraukų ir balso žinučių kopijoje nėra. Visiems ištrinta žinutė joje lieka iki kitos kopijos.
+copy_advice	Nesate tikri? Pasirinkite abi. Jei viena dings, dar turėsite kitą.
+copy_password	Įsiminkite savo slaptažodį. Jo reikia kopijai atidaryti.
+copy_later	Tai galite bet kada pakeisti nustatymuose.
+copy_keep	Saugoti mano kopiją
+copy_none	Tęsti be kopijos
+copy_none_title	Tęsti be kopijos?
+copy_none_body	Jei šis įrenginys dingsta ar sugenda arba programėlė pašalinama, jūsų paskyros ir kontaktų nebelieka. Pradedate su nauja paskyra, o kontaktai turi jus pridėti iš naujo. Niekas negali jų grąžinti, net mes.
+copy_go_back	Grįžti ir pasirinkti kopiją
+copy_saved	Paskutinį kartą išsaugota: {when}
+copy_never	Dar nieko neišsaugota
+copy_no_lock	Nustatykite ekrano užraktą šiame telefone. Be jo kopija į Google nesiunčiama.
+copy_new_contacts	Nuo tada pridėta kontaktų: {n}. Jų tame faile nėra.
+copy_save_file	Išsaugoti naują failą
+copy_settings_note	Kiekviena kopija atsidaro tik su slaptažodžiu, kurį turėjote ją darant.
+copy_explain	Skaityti, ką daro kiekviena
+copy_welcome	Sveiki sugrįžę
+copy_found	Radome jūsų paskyrą jūsų Google atsarginėje kopijoje. Įveskite Ghal Bol slaptažodį, kad ją atidarytumėte.
+copy_file_found	Tai jūsų paskyros failas. Įveskite slaptažodį, kurį turėjote jį išsaugodami.
+copy_open	Atidaryti mano paskyrą
+copy_use_file	Naudoti mano paskyros failą
+copy_new_account	Pradėti su nauja paskyra
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol įjungta — galite gauti žinutes ir skambučius
+
+# ——— First start ———
+first_start_note	Programa ruošiama. To reikia tik po įdiegimo arba atnaujinimo.
+
+# ——— A newer version of the Linux package ———
+update_ready	Paruošta nauja versija: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Kitas asmuo jūsų negirdi. Palieskite, kad leistumėte mikrofoną.

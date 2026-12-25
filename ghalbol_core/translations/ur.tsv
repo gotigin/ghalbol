@@ -8,7 +8,6 @@ blocked_short	بلاک شدہ
 delivery_short	ڈیلیوری
 app_log	ایپ لاگ
 private_key	نجی کلید
-backup_short	بیک اپ
 password_short	پاس ورڈ
 about_short	تعارف
 language	زبان
@@ -21,6 +20,7 @@ accept	قبول کریں
 mute	خاموش
 end_call	کال ختم کریں
 block	بلاک
+unblock	ان بلاک کریں
 voice_note	وائس نوٹ
 choose_file_short	فائل منتخب کریں
 send	بھیجیں
@@ -30,6 +30,9 @@ chats	چیٹس
 invite	دعوت
 settings	سیٹنگز
 remove	ہٹائیں
+rename	نام بدلیں
+remove_contact	رابطہ ہٹائیں
+remove_contact_body	{name} اب آپ کے رابطوں میں نہیں رہے گا۔ پیغامات اس ڈیوائس پر رہیں گے۔
 share	دعوت نامہ شیئر کریں
 paste	دعوت کا لنک پیسٹ کریں
 paste_body	ghalbol:// یا https://ghalbol.com/connect/ لنک پیسٹ کریں۔
@@ -45,31 +48,22 @@ delivery	ڈیلیوری اسٹوریج
 log	ایپ لاگ
 key	نجی کلید
 key_body	نیچے اپنا ایپ پاس ورڈ لکھیں، پھر کلید دکھائیں۔ یہ صرف کسی تنہا جگہ پر کریں۔
-backup	بیک اپ برآمد کریں
-backup_body	انکرپٹڈ کی اسٹور محفوظ کرتا ہے۔ کسی دوسرے ڈیوائس پر اسے ان لاک کرنے کے لیے آپ کو پھر بھی اپنا ایپ پاس ورڈ چاہیے ہوگا۔
 password	پاس ورڈ بدلیں
 password_body	اپنا موجودہ ایپ پاس ورڈ لکھیں، پھر نیا پاس ورڈ دو بار لکھیں۔ پرانے بیک اپ اب بھی پرانا پاس ورڈ استعمال کرتے ہیں، اس لیے اس کے بعد نیا بیک اپ برآمد کریں۔
 about	Ghal Bol کا تعارف
 about_body	اینڈ ٹو اینڈ انکرپٹڈ میسنجر۔ ہر ڈیوائس گفتگو کا اپنا ریکارڈ رکھتا ہے۔
 no_status	کوئی اسٹیٹس نہیں
-save_backup	اپنا بیک اپ محفوظ کریں
-save_backup_body	چیٹ استعمال کرنے سے پہلے انکرپٹڈ بیک اپ محفوظ کریں۔
 back	واپس
 join_go	شامل ہوں
 add_go	رابطہ شامل کریں
 add_short	شامل کریں
-toggle	بلاک آن/آف
 refresh	تازہ کریں
 show_key	کلید دکھائیں
-save	بیک اپ محفوظ کریں
 change	پاس ورڈ بدلیں
 save_status	اسٹیٹس محفوظ کریں
 speaker	اسپیکر
 speaker_off	اسپیکر بند
 call_direct	براہ راست
-must_save	آگے بڑھنے سے پہلے بیک اپ محفوظ کریں۔
-enter_password	پہلے اس بیک اپ کا ایپ پاس ورڈ لکھیں۔
-choose_file	کی اسٹور بیک اپ فائل منتخب کریں۔
 press_back_again_exit	باہر نکلنے کے لیے دوبارہ واپس دبائیں
 added	رابطہ شامل ہو گیا
 saved_prefix	محفوظ ہو گیا
@@ -77,7 +71,8 @@ create_identity	شناخت بنائیں
 import_identity	شناخت درآمد کریں
 hint_unlock	اس ڈیوائس کو ان لاک کرنے کے لیے اپنا پاس ورڈ لکھیں۔
 hint_unlock_long	اس ڈیوائس کو ان لاک کرنے کے لیے اپنا پاس ورڈ لکھیں۔ ایپ پاس ورڈ اس ڈیوائس پر آپ کی شناخت کو انکرپٹ کرتا ہے اور کبھی کسی سرور کو نہیں بھیجا جاتا۔
-hint_create	پاس ورڈ اور الگورتھم منتخب کریں۔ ایپ پاس ورڈ اس ڈیوائس پر آپ کی شناخت کو انکرپٹ کرتا ہے اور کبھی کسی سرور کو نہیں بھیجا جاتا۔
+hint_create	پاس ورڈ منتخب کریں۔ ایپ پاس ورڈ اس ڈیوائس پر آپ کی شناخت کو انکرپٹ کرتا ہے اور کبھی کسی سرور کو نہیں بھیجا جاتا۔
+advanced	مزید اختیارات
 hint_import_key	نجی کلید پیسٹ کریں اور اس کا الگورتھم منتخب کریں (secp256k1، ed25519 یا ecdsa-p256)۔
 import_existing_key	موجودہ کلید درآمد کریں
 create_new_identity	نئی شناخت بنائیں
@@ -89,15 +84,10 @@ unlock_with_biometrics	بایومیٹرکس سے ان لاک کریں
 forgot_password	پاس ورڈ بھول گئے؟
 delete_identity	اس ڈیوائس سے شناخت حذف کریں
 delete_identity_warning	اس سے آپ کی شناخت اس ڈیوائس سے حذف ہو جائے گی۔ نجی کلید اور اس کے الگورتھم کے بغیر آپ کے پیغامات اور رابطے پھر کبھی نہیں کھل سکیں گے۔ پہلے کلید اور الگورتھم محفوظ کر لیں۔
-import_keystore_backup	کی اسٹور بیک اپ درآمد کریں
-import_backup_body	پورا کی اسٹور JSON پیسٹ کریں (ghalbol-keystore.json کے نام سے محفوظ فائل)۔ وہی ایپ پاس ورڈ استعمال کریں جو آپ ان لاک اسکرین پر لکھتے ہیں۔
-import	درآمد کریں
-choose_keystore_backup	اپنا کی اسٹور بیک اپ منتخب کریں
 still_unlocking	ابھی ان لاک ہو رہا ہے…
 unlocking	ان لاک ہو رہا ہے…
 waiting_for_biometrics	بایومیٹرکس کا انتظار…
 locked_hint	چیٹس دیکھنے کے لیے اپنا پاس ورڈ لکھیں۔ نیٹ ورک جڑا رہتا ہے۔
-save_backup_first_body	جب تک آپ انکرپٹڈ بیک اپ برآمد نہیں کرتے، یہ شناخت صرف اسی ڈیوائس پر ہے۔ اسے محفوظ کریں، پھر فائل اور اپنا ایپ پاس ورڈ ساتھ رکھیں۔
 search_contacts	رابطے تلاش کریں…
 no_chats_yet	ابھی کوئی چیٹ نہیں
 no_chats_body	1:1 چیٹ شروع کرنے کے لیے QR اسکین کریں یا دعوت نامہ پیسٹ کریں۔
@@ -134,8 +124,6 @@ unmute	آواز کھولیں
 send_a_file	فائل بھیجیں
 joining	شامل ہو رہا ہے…
 nav_blocked	بلاک شدہ رابطے — وہ لوگ جنہیں آپ نے اس ڈیوائس پر بلاک کیا
-contacts_help_no_chat	اس رابطے کا نام بدلنے یا ہٹانے کے لیے پہلے اس کی چیٹ کھولیں۔ نام بدلنے کے لیے ڈسپلے نام میں نیا نام لکھ کر محفوظ کریں دبائیں؛ ہٹانے کے لیے نام خالی چھوڑ کر محفوظ کریں دبائیں۔
-contacts_help_open_chat	کھلی چیٹ: {key}\nنام بدلنے کے لیے ڈسپلے نام میں نیا نام لکھیں ← محفوظ کریں۔\nہٹانے کے لیے نام مٹائیں اور محفوظ کریں۔
 show_qr_invitation	QR دعوت نامہ دکھائیں
 copy_invitation_link	دعوت کا لنک کاپی کریں
 copy_public_key	عوامی کلید کاپی کریں
@@ -152,9 +140,7 @@ display_name_title	دعوت ناموں پر ڈسپلے نام
 display_name_help	اختیاری نام جو آپ کا QR اسکین کرنے والے مہمانوں کو نظر آتا ہے۔ اس ڈیوائس پر محفوظ رہتا ہے۔
 your_name_optional	آپ کا نام (اختیاری)
 save_display_name	ڈسپلے نام محفوظ کریں
-backup_title	بیک اپ اور نجی کلید
 nav_show_key	نجی کلید دکھائیں
-nav_export_backup	بیک اپ برآمد کریں
 nav_change_password	پاس ورڈ بدلیں
 enable_biometric_unlock	بایومیٹرک ان لاک آن کریں
 disable_biometric_unlock	بایومیٹرک ان لاک بند کریں
@@ -167,7 +153,7 @@ language_body	اس ایپ کی زبان منتخب کریں۔ مقامی نام 
 current_password	موجودہ پاس ورڈ
 new_password	نیا پاس ورڈ
 confirm_new_password	نیا پاس ورڈ دوبارہ لکھیں
-paste_keystore_backup	کی اسٹور JSON بیک اپ پیسٹ کریں
+public_key	عوامی کلید
 display_name	ڈسپلے نام
 custom_status	آپ کا اسٹیٹس
 status_available	دستیاب
@@ -196,7 +182,6 @@ notify_update_body	اپ ڈیٹ نے Ghal Bol بند کر دیا۔ اسے کھو�
 biometric_prompt_title	Ghal Bol ان لاک کریں
 biometric_prompt_subtitle	بایومیٹرکس سے تصدیق کریں
 biometric_use_password	پاس ورڈ استعمال کریں
-fmt_error_detail	{reason} ({detail})
 err_camera	کیمرا استعمال نہیں ہو سکا۔
 err_video	ویڈیو بھیجی یا دکھائی نہیں جا سکی۔
 err_sound	آواز ریکارڈ یا چلائی نہیں جا سکی۔
@@ -222,14 +207,7 @@ msg_key_other_identity	یہ نجی کلید کسی اور شناخت کی ہے۔
 msg_biometric_not_available	بایومیٹرک ان لاک دستیاب نہیں ہے۔
 msg_biometric_enabled	بایومیٹرک ان لاک آن ہو گیا۔ آپ شناخت کی اسکرین سے ان لاک کر سکتے ہیں۔
 msg_identity_deleted	اس ڈیوائس سے شناخت حذف کر دی گئی
-msg_backup_imported	بیک اپ درآمد ہو گیا
-msg_backup_saved_path	{path} محفوظ ہو گیا۔ یہ فائل اور اپنا ایپ پاس ورڈ سنبھال کر رکھیں۔ پرانے بیک اپ اب بھی وہی پاس ورڈ استعمال کرتے ہیں جس سے وہ برآمد کیے گئے تھے۔
-msg_backup_saved_downloads	ڈاؤن لوڈز میں ghalbol-keystore.json کے نام سے محفوظ ہو گیا (ایپ کی فائلوں میں بھی رکھا گیا)۔ یہ فائل اور اپنا ایپ پاس ورڈ سنبھال کر رکھیں۔ پرانے بیک اپ اب بھی وہی پاس ورڈ استعمال کرتے ہیں جس سے وہ برآمد کیے گئے تھے۔
-msg_backup_file_too_large	بیک اپ فائل {mb} MB سے بڑی ہے
-msg_backup_paste_too_large	پیسٹ کیا گیا بیک اپ {mb} MB سے بڑا ہے
-msg_paste_keystore_backup	کی اسٹور JSON بیک اپ پیسٹ کریں۔
-msg_not_a_backup_json	یہ Ghal Bol کی اسٹور بیک اپ JSON نہیں لگتا۔
-msg_not_a_backup_file	یہ فائل کی اسٹور بیک اپ JSON نہیں ہے۔
+msg_not_a_copy	وہ فائل Ghal Bol کا اکاؤنٹ نہیں ہے۔
 msg_reveal_key_warning	جس کے پاس یہ کلید ہو، وہ اس شناخت کو استعمال کر سکتا ہے۔
 msg_password_changed	پاس ورڈ بدل گیا۔ نیا بیک اپ برآمد کریں۔ پرانے بیک اپ اب بھی پرانا پاس ورڈ استعمال کرتے ہیں۔
 msg_enter_current_and_new	موجودہ پاس ورڈ اور نیا پاس ورڈ لکھیں۔
@@ -249,12 +227,9 @@ msg_could_not_start_join	شامل ہونے کا عمل شروع نہیں ہو س
 msg_joined	{key} سے جڑ گئے
 msg_contact_added	رابطہ شامل ہو گیا
 msg_added	شامل ہو گیا
-msg_removed	ہٹا دیا گیا
-msg_renamed	نام بدل دیا گیا
 msg_blocked	بلاک کر دیا
-msg_unblocked	ان بلاک کر دیا
-msg_open_chat_first	پہلے چیٹ کھولیں، پھر اس رابطے کا نام بدلیں یا اسے ہٹائیں۔
 msg_invitation_link_empty	دعوت کا لنک خالی ہے۔
+msg_own_invitation	یہ آپ کا اپنا دعوت نامہ ہے۔ اسے اس شخص کو بھیجیں جس سے آپ بات کرنا چاہتے ہیں۔
 msg_invitation_copied	دعوت نامہ کاپی ہو گیا
 msg_invitation_copied_join	دعوت نامہ کاپی ہو گیا۔ دوسرے ڈیوائس پر شامل ہوں میں اسے پیسٹ کریں۔
 msg_public_key_copied	عوامی کلید کاپی ہو گئی
@@ -272,6 +247,7 @@ msg_empty_picture	تصویر خالی ہے۔
 msg_file_path_not_allowed	اس فائل کے راستے کی اجازت نہیں ہے۔
 msg_chosen_file_too_large	منتخب کردہ فائل {mb} MB سے بڑی ہے
 msg_file_queued	فائل قطار میں ہے
+msg_no_app_for_file	اس ڈیوائس پر اس فائل کو کھولنے والی کوئی ایپ نہیں ہے۔
 msg_downloading	ڈاؤن لوڈ ہو رہی ہے
 msg_resent	دوبارہ بھیج دیا
 msg_opened	کھول دیا
@@ -371,6 +347,7 @@ copy	کاپی کریں
 edit	ترمیم کریں
 edited	ترمیم شدہ
 not_signed	بغیر دستخط
+not_signed_why	اس پیغام پر دستخط نہیں ہیں، اس لیے بعد میں کوئی ثابت نہیں کر سکتا کہ اسے کس نے لکھا۔ عام طور پر اس کا مطلب ہے کہ یہ Ghal Bol کے پرانے ورژن سے بھیجا گیا۔
 pin	پن کریں
 unpin	پن ہٹائیں
 delete_for_me	میرے لیے حذف کریں
@@ -391,5 +368,55 @@ report_body	کیا ہوا، {email} پر لکھیں۔ آپ اس شخص کو بل
 problem_nav	Ghal Bol میں مسئلہ پیش آیا — رپورٹ بھیجیں
 problem_body	رپورٹ بتاتی ہے کہ ایپ کہاں ناکام ہوئی۔ اس میں کوئی پیغام، نام یا کلید نہیں ہے۔
 
+# ——— Copies of the account ———
+copy_settings	اپنا اکاؤنٹ واپس پانا
+copy_title	اگر یہ ڈیوائس کھو جائے یا آپ ایپ ہٹا دیں
+copy_intro	آپ کا اکاؤنٹ اور رابطے صرف یہیں ہیں۔ کسی اور کے پاس نہیں، ہمارے پاس بھی نہیں۔ ایک کاپی رکھیں تاکہ آپ انہیں واپس پا سکیں۔
+copy_google	آپ کے Google بیک اپ میں کاپی
+copy_google_body	Ghal Bol دوبارہ انسٹال کرنے پر خود واپس آ جاتی ہے۔
+copy_need	آپ کو کیا چاہیے
+copy_google_need	آپ کا Ghal Bol پاس ورڈ، ایک Google اکاؤنٹ، اور اس فون پر اسکرین لاک۔
+copy_who	اس تک کون پہنچ سکتا ہے
+copy_google_who	Google کاپی رکھتا ہے مگر اسے کھول نہیں سکتا۔ Google دیکھ سکتا ہے کہ آپ Ghal Bol استعمال کرتے ہیں۔
+copy_know	جاننا اچھا ہے
+copy_google_know	فون خود کاپی بناتا ہے، زیادہ سے زیادہ ہر چند گھنٹے بعد۔
+copy_file	ایک فائل جو آپ رکھیں
+copy_file_body	آپ اسے جہاں چاہیں محفوظ کریں، مثلاً کمپیوٹر یا USB پر۔
+copy_file_need	فائل اور آپ کا Ghal Bol پاس ورڈ۔ یہ دوسرے فون یا کمپیوٹر پر بھی کام کرتی ہے۔
+copy_file_who	صرف وہ جس کے پاس فائل بھی ہو اور آپ کا پاس ورڈ بھی۔
+copy_file_know	بعد میں شامل کیے گئے لوگ اس میں نہیں ہوتے۔ کبھی کبھی نئی فائل محفوظ کریں۔
+copy_messages	اپنے پیغامات شامل کریں
+copy_messages_body	اگر سب نہ سمائیں تو تازہ ترین رکھے جاتے ہیں۔ تصاویر اور صوتی پیغامات کاپی میں نہیں ہوتے۔ سب کے لیے حذف کیا گیا پیغام اگلی کاپی تک اس میں رہتا ہے۔
+copy_advice	یقین نہیں؟ دونوں لیں۔ ایک کھو جائے تو دوسری موجود رہے گی۔
+copy_password	اپنا پاس ورڈ یاد رکھیں۔ کاپی کھولنے کے لیے یہ ضروری ہے۔
+copy_later	آپ اسے کسی بھی وقت سیٹنگز میں بدل سکتے ہیں۔
+copy_keep	میری کاپی رکھیں
+copy_none	کاپی کے بغیر جاری رکھیں
+copy_none_title	کاپی کے بغیر جاری رکھیں؟
+copy_none_body	اگر یہ ڈیوائس کھو جائے یا خراب ہو جائے، یا ایپ ہٹا دی جائے، تو آپ کا اکاؤنٹ اور رابطے چلے جائیں گے۔ آپ نئے اکاؤنٹ سے شروع کریں گے اور آپ کے رابطوں کو آپ کو دوبارہ شامل کرنا ہوگا۔ کوئی انہیں واپس نہیں لا سکتا، ہم بھی نہیں۔
+copy_go_back	واپس جا کر کاپی چنیں
+copy_saved	آخری بار محفوظ: {when}
+copy_never	ابھی کچھ محفوظ نہیں
+copy_no_lock	اس فون پر اسکرین لاک لگائیں۔ اس کے بغیر کوئی کاپی Google کو نہیں جاتی۔
+copy_new_contacts	تب سے شامل کیے گئے رابطے: {n}۔ وہ اس فائل میں نہیں ہیں۔
+copy_save_file	نئی فائل محفوظ کریں
+copy_settings_note	ہر کاپی صرف اس پاس ورڈ سے کھلتی ہے جو اسے بناتے وقت آپ کا تھا۔
+copy_explain	پڑھیں کہ ہر ایک کیا کرتی ہے
+copy_welcome	واپسی پر خوش آمدید
+copy_found	ہمیں آپ کا اکاؤنٹ آپ کے Google بیک اپ میں ملا۔ اسے کھولنے کے لیے اپنا Ghal Bol پاس ورڈ درج کریں۔
+copy_file_found	یہ آپ کی اکاؤنٹ فائل ہے۔ وہ پاس ورڈ درج کریں جو اسے محفوظ کرتے وقت آپ کا تھا۔
+copy_open	میرا اکاؤنٹ کھولیں
+copy_use_file	میری اکاؤنٹ فائل استعمال کریں
+copy_new_account	نئے اکاؤنٹ سے شروع کریں
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol چالو ہے — آپ کو پیغامات اور کالیں مل سکتی ہیں
+
+# ——— First start ———
+first_start_note	ایپ تیار ہو رہی ہے۔ یہ صرف انسٹال یا اپ ڈیٹ کے بعد ضروری ہوتا ہے۔
+
+# ——— A newer version of the Linux package ———
+update_ready	نیا ورژن تیار ہے: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	دوسرا شخص آپ کو نہیں سن سکتا۔ مائیکروفون کی اجازت دینے کے لیے دبائیں۔

@@ -58,13 +58,13 @@
         let exported = export_keystore(ns).unwrap();
         assert!(exported.contains("keystore") || exported.starts_with('{'));
 
-        let (https, app) = invite_links(&session.public_key_hex, Some("Ada")).unwrap();
+        let (https, app) = invite_links(PEER, Some("Ada")).unwrap();
         assert!(https.contains("ghalbol.com/connect/"));
         assert!(app.starts_with("ghalbol://connect/"));
 
         let other = "test.host.production.peer";
         let joined = accept_invite(other, &app).unwrap();
-        assert_eq!(joined, session.public_key_hex);
+        assert_eq!(joined, PEER);
         let roster = list_roster(other).unwrap();
         assert_eq!(roster.len(), 1);
         assert_eq!(roster[0].title, "Ada");
@@ -99,6 +99,39 @@
     }
 
     const PEER: &str = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+
+    #[test]
+    fn your_own_invitation_adds_nobody() {
+        for algorithm in ["secp256k1", "ed25519", "ecdsa-p256"] {
+            let _iso = Isolate::new();
+            let ns = "test.host.own.invite";
+            let me = unlock_with_options(ns, "river lamp", Some(algorithm), None).unwrap();
+            let (https, app) = invite_links(&me.identity_wire, Some("Me")).unwrap();
+            assert_eq!(invite_preview(&https).unwrap(), (me.identity_wire.clone(), Some("Me".into())));
+            for link in [&https, &app, &me.identity_wire] {
+                assert_eq!(accept_invite(ns, link).unwrap_err(), OWN_INVITATION, "{algorithm}");
+            }
+            assert!(contacts_v1::list_contacts(ns).unwrap().is_empty());
+        }
+        assert_eq!(crate::i18n::message_key(OWN_INVITATION).unwrap().0, "msg_own_invitation");
+    }
+
+    /// Earlier versions let people add themselves.
+    #[test]
+    fn an_own_entry_shows_only_with_messages() {
+        let _iso = Isolate::new();
+        let ns = "test.host.own.entry";
+        let me = unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
+        unknown_peer(ns);
+        let mut own = contacts_v1::list_contacts(ns).unwrap().remove(0);
+        own.public_key_hex = me.identity_wire;
+        contacts_v1::upsert_contact(ns, own.clone()).unwrap();
+        assert_eq!(contacts_v1::list_contacts(ns).unwrap().len(), 2);
+        assert_eq!(list_roster(ns).unwrap().len(), 1);
+        own.last_message_at_ms = Some(1);
+        contacts_v1::upsert_contact(ns, own).unwrap();
+        assert_eq!(list_roster(ns).unwrap().len(), 2);
+    }
 
     fn unknown_peer(ns: &str) {
         contacts_v1::upsert_contact(

@@ -240,6 +240,8 @@ script_mod! {
         width: Fill
         height: Fit
         padding: Inset{left: 4. right: 4. top: 12. bottom: 12.}
+        // A long name goes on below instead of being cut off.
+        flow: Right{wrap: true}
         align: Align{x: 0. y: 0.5}
         label_walk +: {width: Fill margin: Inset{left: 48. right: 2. top: 0. bottom: 0.}}
         draw_bg +: {
@@ -406,6 +408,31 @@ script_mod! {
         draw_text.color_empty_hover: #C62828
         draw_text.color_empty_focus: #C62828
         draw_text.text_style.font_size: 13
+    }
+    // One way to keep a copy of the account: a white card.
+    let CopyCard = RoundedView{
+        width: Fill
+        height: Fit
+        flow: Down
+        spacing: 12
+        padding: Inset{left: 16. right: 16. top: 14. bottom: 16.}
+        draw_bg.border_size: 0.0
+        draw_bg.border_radius: 18.0
+        draw_bg.color: #FFFFFF
+    }
+    // A question about it, and the answer.
+    let CopyFact = View{
+        width: Fill
+        height: Fit
+        flow: Down
+        spacing: 2
+        ask := Selectable{
+            draw_text.color: #566579
+            draw_text.text_style.font_size: 11
+        }
+        answer := Selectable{
+            draw_text.text_style.font_size: 13
+        }
     }
     // Chat text bubble — Label in a rounded box. Deliberately NOT a TextInput:
     // a read-only TextInput takes key focus on the finger-down that starts a
@@ -963,6 +990,8 @@ script_mod! {
     mod.widgets.LinkBtn = LinkBtn
     mod.widgets.Switch = Switch
     mod.widgets.WarningText = WarningText
+    mod.widgets.CopyCard = CopyCard
+    mod.widgets.CopyFact = CopyFact
     mod.widgets.Field = Field
     mod.widgets.IconBtn = IconBtn
     mod.widgets.IconGo = IconGo

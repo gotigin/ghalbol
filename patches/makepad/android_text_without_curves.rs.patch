@@ -1,0 +1,409 @@
+diff --git a/draw/src/shader/draw_text.rs b/draw/src/shader/draw_text.rs
+index 1b138658..5e2b3cb3 100644
+--- a/draw/src/shader/draw_text.rs
++++ b/draw/src/shader/draw_text.rs
+@@ -38,7 +38,7 @@
+     },
+ };
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ fn register_draw_text_slug(vm: &mut ScriptVm) {
+     let slug_shader = DrawTextSlug::script_shader(vm);
+     let script_mod = script! {
+@@ -542,7 +542,7 @@ fn register_draw_text_slug(vm: &mut ScriptVm) {
+     vm.eval(script_mod);
+ }
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ script_mod! {
+     use mod.pod.*
+     use mod.math.*
+@@ -698,7 +698,7 @@ fn register_draw_text_slug(vm: &mut ScriptVm) {
+     }
+ }
+ 
+-#[cfg(not(any(target_os = "linux", target_os = "windows")))]
++#[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
+ script_mod! {
+     use mod.pod.*
+     use mod.math.*
+@@ -1300,16 +1300,16 @@ pub struct DrawText {
+     pending_slug_flush_generation: u64,
+     #[rust]
+     slug_flush_defer_depth: u64,
+-    #[cfg(any(target_os = "linux", target_os = "windows"))]
++    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+     #[rust]
+     slug_draw: Option<DrawTextSlug>,
+-    #[cfg(any(target_os = "linux", target_os = "windows"))]
++    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+     #[rust]
+     slug_promotion: SlugPromotionState,
+-    #[cfg(any(target_os = "linux", target_os = "windows"))]
++    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+     #[rust]
+     slug_sync_plan: SlugDrawSyncPlan,
+-    #[cfg(any(target_os = "linux", target_os = "windows"))]
++    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+     #[rust]
+     slug_layout_pad: u64,
+     #[live]
+@@ -1418,7 +1418,7 @@ pub struct DrawText {
+     pub stem_darken_max: f32,
+ }
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ #[derive(Script, ScriptHook)]
+ #[repr(C)]
+ struct DrawTextSlug {
+@@ -1470,17 +1470,17 @@ enum ResolvedGlyph {
+     Slug(crate::text::slug_atlas::SlugGlyphInfo),
+ }
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ const SLUG_HELPER_BUILDS_PER_REDRAW: usize = 1;
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ #[derive(Default)]
+ struct SlugHelperWarmupState {
+     redraw_id: u64,
+     builds_this_redraw: usize,
+ }
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ #[derive(Default)]
+ struct SlugHelperPrewarmState {
+     registered: bool,
+@@ -1501,12 +1501,12 @@ struct SlugHelperPrewarmState {
+ ///     this run or by another `draw_text` call sharing the same instance (text is drawn
+ ///     in resumable chunks), so its draw item is up to date.
+ /// `Area::is_valid` returns false for count == 0, so the explicit count check is required.
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ fn area_holds_stale_content(area: &Area, cx: &Cx) -> bool {
+     matches!(area, Area::Instance(inst) if inst.instance_count > 0) && !area.is_valid(cx)
+ }
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ #[derive(Default)]
+ struct SlugPromotionState {
+     redraw_id: u64,
+@@ -1515,7 +1515,7 @@ struct SlugPromotionState {
+     allow_slug_this_redraw: bool,
+ }
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ #[derive(Default)]
+ struct SlugDrawSyncPlan {
+     source_shader_id: Option<usize>,
+@@ -1525,7 +1525,7 @@ struct SlugDrawSyncPlan {
+     source_has_color_2: bool,
+ }
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ impl SlugDrawSyncPlan {
+     fn ensure(&mut self, cx: &Cx, source_shader_id: usize, target_shader_id: usize) {
+         if self.source_shader_id == Some(source_shader_id)
+@@ -1607,7 +1607,7 @@ fn ensure(&mut self, cx: &Cx, source_shader_id: usize, target_shader_id: usize)
+     }
+ }
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ fn slug_try_consume_helper_build_budget(cx: &mut Cx) -> bool {
+     let redraw_id = cx.redraw_id;
+     let state = cx.global::<SlugHelperWarmupState>();
+@@ -1622,7 +1622,7 @@ fn slug_try_consume_helper_build_budget(cx: &mut Cx) -> bool {
+     true
+ }
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ fn slug_register_helper_if_needed(cx: &mut Cx) {
+     let should_register = {
+         let state = cx.global::<SlugHelperPrewarmState>();
+@@ -1638,7 +1638,7 @@ fn slug_register_helper_if_needed(cx: &mut Cx) {
+     }
+ }
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ fn slug_maybe_prewarm_helper(cx: &mut Cx2d) -> bool {
+     enum PrewarmAction {
+         Ready,
+@@ -1691,7 +1691,7 @@ enum PrewarmAction {
+     }
+ }
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ impl DrawText {
+     fn slug_run_is_ready(&mut self, cx: &mut Cx2d, text: &LaidoutText) -> bool {
+         let dpi_factor = cx.current_dpi_factor() as f32;
+@@ -1782,7 +1782,7 @@ fn slug_run_is_ready(&mut self, cx: &mut Cx2d, text: &LaidoutText) -> bool {
+     }
+ }
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ impl ScriptHook for DrawText {
+     fn on_after_apply(
+         &mut self,
+@@ -1799,7 +1799,7 @@ fn on_after_apply(
+     }
+ }
+ 
+-#[cfg(not(any(target_os = "linux", target_os = "windows")))]
++#[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
+ impl ScriptHook for DrawText {}
+ 
+ #[derive(Clone, Debug)]
+@@ -1819,7 +1819,7 @@ pub struct PreparedTextRun {
+     pub glyphs: Vec<PreparedTextGlyph>,
+ }
+ 
+-#[cfg(any(target_os = "linux", target_os = "windows"))]
++#[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+ impl DrawTextSlug {
+     fn has_open_batch(&self) -> bool {
+         self.many_instances.is_some()
+@@ -1979,7 +1979,7 @@ fn draw_slug_glyph(
+ }
+ 
+ impl DrawText {
+-    #[cfg(any(target_os = "linux", target_os = "windows"))]
++    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+     fn slug_draw_is_ready(&self, cx: &mut Cx2d) -> bool {
+         let Some(shader_id) = self
+             .slug_draw
+@@ -1991,7 +1991,7 @@ fn slug_draw_is_ready(&self, cx: &mut Cx2d) -> bool {
+         cx.cx.is_draw_shader_window_ready(shader_id)
+     }
+ 
+-    #[cfg(any(target_os = "linux", target_os = "windows"))]
++    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+     fn ensure_slug_draw(&mut self, cx: &mut Cx2d) -> bool {
+         if self.slug_draw.is_some() {
+             self.sync_slug_draw_state(cx);
+@@ -2017,7 +2017,7 @@ fn ensure_slug_draw(&mut self, cx: &mut Cx2d) -> bool {
+         false
+     }
+ 
+-    #[cfg(any(target_os = "linux", target_os = "windows"))]
++    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+     fn sync_slug_draw_state(&mut self, cx: &mut Cx2d) {
+         let Some(source_shader_id) = self.draw_vars.draw_shader_id else {
+             return;
+@@ -2078,7 +2078,7 @@ pub fn end_many_instances(&mut self, cx: &mut Cx2d) {
+             self.flush_slug_textures_if_allowed(cx);
+             self.finish_many_instances(cx, instances);
+         }
+-        #[cfg(any(target_os = "linux", target_os = "windows"))]
++        #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+         if let Some(mut slug_draw) = self.slug_draw.take() {
+             slug_draw.end_many_instances(cx, self.extend_area);
+             self.slug_draw = Some(slug_draw);
+@@ -2436,9 +2436,9 @@ fn draw_walk_resumable_with_inner(
+         // Per-row batching gives each visual row its own AlignEntry so that
+         // finish_row alignment shifts apply independently per row. This
+         // requires a fresh draw (no `many_instances` reuse buffer).
+-        #[cfg(not(any(target_os = "linux", target_os = "windows")))]
++        #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
+         let per_row = self.many_instances.is_none() && text.rows.len() > 1;
+-        #[cfg(any(target_os = "linux", target_os = "windows"))]
++        #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+         let per_row = false;
+ 
+ 
+@@ -2499,9 +2499,9 @@ fn draw_walk_resumable_with_inner(
+ 
+                 // Draw this row's glyphs as a separate aligned-instance batch.
+                 if let Some(mut instances) = cx.begin_many_aligned_instances(&self.draw_vars) {
+-                    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
++                    #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
+                     self.draw_row(cx, row_origin, row, &mut instances.instances);
+-                    #[cfg(any(target_os = "linux", target_os = "windows"))]
++                    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+                     let _ = (row_origin, row, &mut instances.instances);
+                     self.finish_many_instances(cx, instances);
+                 }
+@@ -2822,7 +2822,7 @@ pub fn layout(
+     }
+ 
+     fn draw_text(&mut self, cx: &mut Cx2d, origin_in_lpxs: Point<f32>, text: &LaidoutText) {
+-        #[cfg(any(target_os = "linux", target_os = "windows"))]
++        #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+         {
+             self.update_draw_vars(cx);
+             self.glyph_depth = self.draw_depth;
+@@ -2990,7 +2990,7 @@ fn draw_text(&mut self, cx: &mut Cx2d, origin_in_lpxs: Point<f32>, text: &Laidou
+             return;
+         }
+ 
+-        #[cfg(not(any(target_os = "linux", target_os = "windows")))]
++        #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
+         {
+             self.update_draw_vars(cx);
+             if let Some(mut instances) = self.many_instances.take() {
+@@ -3024,19 +3024,19 @@ fn draw_text(&mut self, cx: &mut Cx2d, origin_in_lpxs: Point<f32>, text: &Laidou
+     }
+ 
+     fn flush_slug_textures_if_allowed(&mut self, cx: &mut Cx2d) {
+-        #[cfg(any(target_os = "linux", target_os = "windows"))]
++        #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+         let _ = cx;
+-        #[cfg(any(target_os = "linux", target_os = "windows"))]
++        #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+         return;
+-        #[cfg(not(any(target_os = "linux", target_os = "windows")))]
++        #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
+         if self.slug_flush_defer_depth != 0 {
+             return;
+         }
+-        #[cfg(not(any(target_os = "linux", target_os = "windows")))]
++        #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
+         self.flush_slug_textures_if_needed(cx);
+     }
+ 
+-    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
++    #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
+     fn flush_slug_textures_if_needed(&mut self, cx: &mut Cx2d) {
+         if self.pending_slug_flush_generation == 0 {
+             return;
+@@ -3072,7 +3072,7 @@ pub(crate) fn update_draw_vars(&mut self, cx: &mut Cx2d) {
+         self.draw_vars.texture_slots[0] = Some(fonts.grayscale_texture().clone());
+         self.draw_vars.texture_slots[1] = Some(fonts.color_texture().clone());
+         self.draw_vars.texture_slots[2] = Some(fonts.msdf_texture().clone());
+-        #[cfg(not(any(target_os = "linux", target_os = "windows")))]
++        #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
+         {
+             self.draw_vars.texture_slots[3] = Some(fonts.slug_curve_texture().clone());
+             self.draw_vars.texture_slots[4] = Some(fonts.slug_band_texture().clone());
+@@ -3149,7 +3149,7 @@ fn draw_debug_row_guides(
+         cx.cx.debug.area(area, vec4(0.0, 0.0, 1.0, 1.0));
+     }
+ 
+-    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
++    #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
+     fn draw_row(
+         &mut self,
+         cx: &mut Cx2d,
+@@ -3184,7 +3184,7 @@ fn resolve_glyph(&mut self, cx: &mut Cx2d, glyph: &LaidoutGlyph) -> Option<Resol
+                 SlugGlyphCacheResult::Ready(slug_glyph) => {
+                     return Some(ResolvedGlyph::Slug(slug_glyph));
+                 }
+-                #[cfg(any(target_os = "linux", target_os = "windows"))]
++                #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+                 SlugGlyphCacheResult::NeedsUpload {
+                     generation,
+                     glyph: _,
+@@ -3193,7 +3193,7 @@ fn resolve_glyph(&mut self, cx: &mut Cx2d, glyph: &LaidoutGlyph) -> Option<Resol
+                         self.pending_slug_flush_generation.max(generation);
+                     cx.redraw_all();
+                 }
+-                #[cfg(not(any(target_os = "linux", target_os = "windows")))]
++                #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
+                 SlugGlyphCacheResult::NeedsUpload {
+                     generation,
+                     glyph: slug_glyph,
+@@ -3214,7 +3214,7 @@ fn resolve_glyph(&mut self, cx: &mut Cx2d, glyph: &LaidoutGlyph) -> Option<Resol
+             .map(ResolvedGlyph::Raster)
+     }
+ 
+-    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
++    #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
+     fn draw_glyph(
+         &mut self,
+         cx: &mut Cx2d,
+@@ -3250,7 +3250,7 @@ fn draw_glyph(
+         }
+     }
+ 
+-    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
++    #[cfg(not(any(target_os = "linux", target_os = "windows", target_os = "android")))]
+     fn draw_slug_glyph(
+         &mut self,
+         cx: &mut Cx2d,
+@@ -3300,7 +3300,7 @@ fn draw_slug_glyph(
+         self.char_index += 1.0;
+     }
+ 
+-    #[cfg(any(target_os = "linux", target_os = "windows"))]
++    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+     fn draw_slug_raster_fallback_glyph(
+         &mut self,
+         cx: &mut Cx2d,
+@@ -3418,7 +3418,7 @@ pub fn reset_char_index(&mut self) {
+     pub fn set_total_chars(&mut self, cx: &mut Cx, total: f32) {
+         self.draw_vars
+             .set_instance_on_area(cx, live_id!(total_chars), &[total]);
+-        #[cfg(any(target_os = "linux", target_os = "windows"))]
++        #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+         if let Some(slug_draw) = self.slug_draw.as_mut() {
+             slug_draw
+                 .draw_vars
+@@ -3428,7 +3428,7 @@ pub fn set_total_chars(&mut self, cx: &mut Cx, total: f32) {
+ 
+     pub fn redraw_areas(&self, cx: &mut Cx) {
+         self.draw_vars.area.redraw(cx);
+-        #[cfg(any(target_os = "linux", target_os = "windows"))]
++        #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+         if let Some(slug_draw) = self.slug_draw.as_ref() {
+             slug_draw.draw_vars.area.redraw(cx);
+         }
+@@ -3448,7 +3448,7 @@ pub fn append_to_draw_call(&self, cx: &mut Cx2d) {
+     }
+ 
+     pub fn get_aa_pad_px(&self, cx: &mut Cx) -> f32 {
+-        #[cfg(any(target_os = "linux", target_os = "windows"))]
++        #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+         if let Some(slug_draw) = self.slug_draw.as_ref() {
+             let mut value = [0.0];
+             slug_draw
+@@ -3825,9 +3825,9 @@ mod tests {
+         makepad_platform::{dvec2, Cx, DrawEvent, Inset, ScriptNew},
+         turtle::{FitBound, Layout, Size, Walk},
+     };
+-    #[cfg(any(target_os = "linux", target_os = "windows"))]
++    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+     use super::{register_draw_text_slug, DrawTextSlug};
+-    #[cfg(any(target_os = "linux", target_os = "windows"))]
++    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+     use crate::makepad_platform::{live_id, vec4, LiveId, ScriptVmCx};
+ 
+     #[test]
+@@ -3898,14 +3898,14 @@ fn ellipsis_fit_bound_keeps_the_below_ellipsis_relocation_path() {
+         cx.end_turtle();
+     }
+ 
+-    #[cfg(any(target_os = "linux", target_os = "windows"))]
++    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+     fn read_instance(draw_vars: &super::DrawVars, cx: &mut Cx, id: LiveId) -> [f32; 4] {
+         let mut value = [0.0; 4];
+         draw_vars.get_instance(cx, id, &mut value);
+         value
+     }
+ 
+-    #[cfg(any(target_os = "linux", target_os = "windows"))]
++    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+     #[test]
+     fn draw_text_color_is_visible_through_instance_slice() {
+         let mut cx = Cx::new(Box::new(|_, _| {}));
+@@ -3921,7 +3921,7 @@ fn draw_text_color_is_visible_through_instance_slice() {
+         });
+     }
+ 
+-    #[cfg(any(target_os = "linux", target_os = "windows"))]
++    #[cfg(any(target_os = "linux", target_os = "windows", target_os = "android"))]
+     #[test]
+     fn slug_helper_color_is_visible_through_instance_slice() {
+         let mut cx = Cx::new(Box::new(|_, _| {}));
