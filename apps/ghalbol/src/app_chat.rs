@@ -410,14 +410,21 @@ impl App {
     }
 
     fn show_photo_note(&mut self, cx: &mut Cx, saved: Result<String, String>) {
-        let note = saved.unwrap_or_else(|e| i18n::shown_error(&e));
-        self.ui.label(cx, ids!(photo_note)).set_text(cx, &note);
+        self.say_over_photo(cx, &saved.unwrap_or_else(|e| i18n::shown_error(&e)));
+    }
+
+    /// A long file name may be cut off, what stands in the lines below it may not.
+    fn say_over_photo(&mut self, cx: &mut Cx, note: &str) {
+        let (first, more) = note.split_once('\n').unwrap_or((note, ""));
+        self.ui.label(cx, ids!(photo_note)).set_text(cx, first);
+        self.ui.label(cx, ids!(photo_note_more)).set_text(cx, more);
+        self.ui.widget(cx, ids!(photo_note_more)).set_visible(cx, !more.is_empty());
     }
 
     /// Save to Downloads, and what to say about it. `None`: the system asks for the place first, and
     /// `save_file_to` goes on with the answer.
     fn save_file(&mut self, cx: &mut Cx, path: &str) -> Option<Result<String, String>> {
-        self.ui.label(cx, ids!(photo_note)).set_text(cx, "");
+        self.say_over_photo(cx, "");
         #[cfg(target_os = "android")]
         if let Some(name) = host::name_for_save_dialog(path) {
             self.attachment_to_save = path.to_string();
@@ -450,7 +457,7 @@ impl App {
         // There is nothing worth saving before the photo itself has arrived.
         self.ui.widget(cx, ids!(photo_save_button)).set_visible(cx, !host::is_small_copy(&path));
         self.open_photo = path;
-        self.ui.label(cx, ids!(photo_note)).set_text(cx, "");
+        self.say_over_photo(cx, "");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, false);
         self.ui.widget(cx, ids!(photo_view)).set_visible(cx, true);
         self.ui.widget(cx, ids!(photo_view)).redraw(cx);

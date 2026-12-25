@@ -1997,14 +1997,28 @@ script_mod! {
                             padding: 10
                             align: Align{y: 0.5}
                             photo_back_button := IconBtn{ text: "\u{f060}" }
-                            photo_note := Label{
+                            View{
                                 width: Fill
-                                text: ""
-                                draw_text.color: #FFFFFF
-                                draw_text.text_style.font_size: 13
-                                max_lines: 2
-                                text_overflow: Ellipsis
-                                flow: Right{wrap: true}
+                                height: Fit
+                                flow: Down
+                                photo_note := Label{
+                                    width: Fill
+                                    text: ""
+                                    draw_text.color: #FFFFFF
+                                    draw_text.text_style.font_size: 13
+                                    max_lines: 2
+                                    text_overflow: Ellipsis
+                                    flow: Right{wrap: true}
+                                }
+                                // Never cut off: that the saved copy is not encrypted.
+                                photo_note_more := Label{
+                                    visible: false
+                                    width: Fill
+                                    text: ""
+                                    draw_text.color: #FFFFFF
+                                    draw_text.text_style.font_size: 13
+                                    flow: Right{wrap: true}
+                                }
                             }
                             photo_save_button := IconBtn{ text: "\u{f019}" }
                         }
