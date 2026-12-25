@@ -159,6 +159,10 @@ pub(crate) fn tune_for_calls(stream: &TcpStream) {
 /// older one may be dead without our knowing, and gives way to any new one.
 const SAME_MOMENT: Duration = Duration::from_secs(10);
 
+/// Both devices of a call may ask for a new bridge at the same moment. A bridge offered within this
+/// time of the session's start may be the other one of the two.
+pub(crate) const BRIDGES_CROSS: Duration = Duration::from_secs(4);
+
 struct ActiveSession {
     since: std::time::Instant,
     is_outbound: bool,
@@ -222,15 +226,18 @@ impl PeerSessionRegistry {
     ///
     /// Two devices that find each other on the local network often dial at the same moment. Both
     /// must then keep the same connection: the one dialed by the larger identity. Otherwise each
-    /// may close the one that the other keeps.
+    /// may close the one that the other keeps. The same holds for two bridges.
     fn is_duplicate(&self, old: &ActiveSession, peer: &SessionPeer, is_outbound: bool, direct: bool) -> bool {
         let we_are_larger = self.local_identity_wire.as_str() > peer.as_str();
         if direct && old.direct {
             old.is_outbound != is_outbound
                 && is_outbound != we_are_larger
                 && old.since.elapsed() < SAME_MOMENT
+        } else if is_outbound {
+            !we_are_larger
         } else {
-            is_outbound && !we_are_larger
+            let both_bridges = !direct && !old.direct;
+            both_bridges && old.is_outbound && we_are_larger && old.since.elapsed() < BRIDGES_CROSS
         }
     }
 
@@ -538,6 +545,7 @@ async fn start_session(
     .await;
 }
 
+/// True if the new session has taken the peer's place.
 pub(crate) async fn start_session_io<R, W>(
     registry: Arc<PeerSessionRegistry>,
     session: Arc<SessionState>,
@@ -549,7 +557,8 @@ pub(crate) async fn start_session_io<R, W>(
     knock_key: Option<HandshakeKey>,
     read: R,
     write: W,
-) where
+) -> bool
+where
     R: AsyncRead + Unpin + Send + 'static,
     W: AsyncWrite + Unpin + Send + 'static,
 {
@@ -579,7 +588,7 @@ pub(crate) async fn start_session_io<R, W>(
                     error: super::types::truncate_event_error(e),
                 });
             }
-            return;
+            return false;
         }
         Err(_) => {
             if is_outbound {
@@ -592,7 +601,7 @@ pub(crate) async fn start_session_io<R, W>(
                     error: super::types::truncate_event_error("noise handshake timed out"),
                 });
             }
-            return;
+            return false;
         }
     };
     let peer_wire = match super::types::session_peer_from_identity_wire(&remote.identity_wire) {
@@ -602,7 +611,7 @@ pub(crate) async fn start_session_io<R, W>(
                 end_outbound_dial(&registry, &expected_peer, &expected_peer);
             }
             native_log::warn("connect", format!("remote identity invalid: {e}"));
-            return;
+            return false;
         }
     };
     if is_outbound && !expected_peer.is_empty() && peer_wire != expected_peer {
@@ -615,7 +624,7 @@ pub(crate) async fn start_session_io<R, W>(
             peer: Some(expected_peer),
             error: super::types::truncate_event_error("dial identity mismatch"),
         });
-        return;
+        return false;
     }
     if session.is_blocked(&peer_wire) || (direct && !session.may_show_address_to(&peer_wire)) {
         if is_outbound {
@@ -623,7 +632,7 @@ pub(crate) async fn start_session_io<R, W>(
         }
         let path = if direct { "direct " } else { "" };
         native_log::info("connect", format!("no {path}session with {peer_wire}"));
-        return;
+        return false;
     }
     session.register_dm_peer_key(&peer_wire);
     session.store_peer_transport_pk(&peer_wire, remote.transport_pk);
@@ -645,7 +654,7 @@ pub(crate) async fn start_session_io<R, W>(
                 "connect",
                 format!("reject session to {peer_wire}: at peer session cap"),
             );
-            return;
+            return false;
         }
     }
 
@@ -659,7 +668,7 @@ pub(crate) async fn start_session_io<R, W>(
             "connect",
             format!("drop duplicate with {peer_wire} outbound={is_outbound}"),
         );
-        return;
+        return false;
     }
     let writer_registered = if let Ok(mut g) = registry.writers.write() {
         g.insert(peer_wire.clone(), wire_tx);
@@ -676,7 +685,7 @@ pub(crate) async fn start_session_io<R, W>(
                 error: super::types::truncate_event_error("session registry lock failed"),
             });
         }
-        return;
+        return false;
     }
     session.set_peer_on_local_lan(&peer_wire, true);
     mark_peer_connected(session.as_ref(), &peer_wire, &events_tx);
@@ -849,6 +858,10 @@ pub(crate) async fn start_session_io<R, W>(
         if owner {
             sess_c.set_peer_on_local_lan(&peer_c, false);
             mark_peer_disconnected(sess_c.as_ref(), &peer_c, &ev_c);
+            if crate::p2p::call_active::snapshot().is_some() {
+                // A running call needs a new session at once.
+                super::notify::notify_relay_refresh();
+            }
             native_log::info(
                 "connect",
                 format!("session closed {peer_c} outbound={is_outbound}"),
@@ -868,6 +881,7 @@ pub(crate) async fn start_session_io<R, W>(
         Some(events_tx),
     )
     .await;
+    true
 }
 
 async fn write_noise_mux<W: AsyncWrite + Unpin>(
@@ -1004,7 +1018,7 @@ mod registry_tests {
 
     #[test]
     fn register_session_replace_drops_stale_writer() {
-        let reg = PeerSessionRegistry::new("local".into());
+        let reg = PeerSessionRegistry::new("00".repeat(32));
         let peer: SessionPeer = "gg".repeat(32);
         let (tx, _rx) = mpsc::unbounded_channel();
         reg.register_session(peer.clone(), true, false, Arc::new(AtomicBool::new(false)));
@@ -1019,7 +1033,7 @@ mod registry_tests {
 
     #[test]
     fn register_session_aborts_replaced_peer() {
-        let reg = PeerSessionRegistry::new("local".into());
+        let reg = PeerSessionRegistry::new("00".repeat(32));
         let peer: SessionPeer = "bb".repeat(32);
         let abort_old = Arc::new(AtomicBool::new(false));
         let abort_new = Arc::new(AtomicBool::new(false));
@@ -1047,6 +1061,29 @@ mod registry_tests {
             assert_eq!(kept(&small, &large, first_at_small), large);
             assert_eq!(kept(&large, &small, first_at_large), large);
         }
+    }
+
+    #[test]
+    fn both_sides_keep_the_bridge_of_the_larger_one() {
+        let (small, large) = ("aa".repeat(32), "bb".repeat(32));
+        for (first_at_small, first_at_large) in [(0, 0), (0, 1), (1, 0), (1, 1)] {
+            let kept = |us: &String, peer: &String, first: usize| {
+                let reg = PeerSessionRegistry::new(us.clone());
+                let asked_by = [&small, &large];
+                for i in [first, 1 - first] {
+                    reg.register_session(peer.clone(), asked_by[i] == us, false, Arc::default());
+                }
+                let outbound = reg.sessions.read().unwrap()[peer].is_outbound;
+                if outbound { us.clone() } else { peer.clone() }
+            };
+            assert_eq!(kept(&small, &large, first_at_small), large);
+            assert_eq!(kept(&large, &small, first_at_large), large);
+        }
+        // Later the contact asks because it has lost the first one.
+        let reg = PeerSessionRegistry::new(large);
+        assert!(reg.register_session(small.clone(), true, false, Arc::default()));
+        reg.sessions.write().unwrap().get_mut(&small).unwrap().since -= BRIDGES_CROSS;
+        assert!(reg.register_session(small, false, false, Arc::default()));
     }
 
     #[test]
@@ -1083,7 +1120,7 @@ mod registry_tests {
 
     #[test]
     fn finish_session_task_skips_when_peer_replaced() {
-        let reg = PeerSessionRegistry::new("local".into());
+        let reg = PeerSessionRegistry::new("00".repeat(32));
         let peer: SessionPeer = "dd".repeat(32);
         let (tx_old, _rx_old) = mpsc::unbounded_channel();
         let (tx_new, _rx_new) = mpsc::unbounded_channel();

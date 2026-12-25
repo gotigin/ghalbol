@@ -232,10 +232,10 @@ pub async fn connect_bridge_session(
                 format!("bridge ws connect: {msg}")
             }
         })?;
-    let relay = server.zip(bridge.relay_udp_port).map(|(server, port)| {
-        let server = SocketAddr::new(server.ip(), port);
-        crate::call_relay::hold(&peer_wire, server, &bridge.bridge_id, &bridge.token)
-    });
+    // Filled once this bridge carries the session. When both sides ask for one at the same moment,
+    // the relay must not be the one of the bridge that is given up.
+    let relay = Arc::new(std::sync::Mutex::new(None));
+    let relay_of_bridge = Arc::clone(&relay);
     let (mut ws_write, mut ws_read) = ws.split();
 
     let (noise_io, bridge_io) = tokio::io::duplex(BRIDGE_PIPE_BYTES);
@@ -243,7 +243,7 @@ pub async fn connect_bridge_session(
 
     let relay_ws_in = tokio::spawn(async move {
         // Given back when the bridge ends.
-        let _relay = relay;
+        let _relay = relay_of_bridge;
         while let Some(msg) = ws_read.next().await {
             match msg {
                 Ok(Message::Binary(b)) if b.is_empty() => continue,
@@ -289,7 +289,7 @@ pub async fn connect_bridge_session(
     let reg_watch = Arc::clone(&registry);
     let peer_watch = peer_wire.clone();
     let (read, write) = tokio::io::split(noise_io);
-    start_session_io(
+    let started = start_session_io(
         registry,
         session,
         identity,
@@ -303,10 +303,15 @@ pub async fn connect_bridge_session(
     )
     .await;
 
-    if !reg_watch.has_session(&peer_watch) {
+    if !started || !reg_watch.has_session(&peer_watch) {
         relay_ws_in.abort();
         relay_ws_out.abort();
         return Err("bridge noise session not established".into());
+    }
+    if let Some((server, port)) = server.zip(bridge.relay_udp_port) {
+        let server = SocketAddr::new(server.ip(), port);
+        let held = crate::call_relay::hold(&peer_watch, server, &bridge.bridge_id, &bridge.token);
+        *relay.lock().unwrap_or_else(|e| e.into_inner()) = Some(held);
     }
 
     Ok(())
@@ -402,6 +407,16 @@ pub async fn accept_bridge_pending(
         false, // callee = Noise responder
     )
     .await
+}
+
+/// Turn an offered bridge down: a bridge ends for both sides when one of them leaves it.
+pub async fn decline_bridge_pending(pending: BridgePendingItem) {
+    let url = bridge_ws_url(&pending.connect_url, &pending.bridge_id, &pending.token);
+    if let Ok(Ok((mut ws, _))) =
+        tokio::time::timeout(WS_CONNECT_TIMEOUT, open_bridge_ws(&url)).await
+    {
+        let _ = ws.close(None).await;
+    }
 }
 
 /// Request coord bridge when LAN path is unavailable for WAN calls.
