@@ -1,6 +1,6 @@
 use axum::{
     Json, Router,
-    extract::{State, WebSocketUpgrade},
+    extract::{Request, State},
     http::HeaderMap,
     response::IntoResponse,
     routing::get,
@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
 
-use crate::ws::{ConnLimits, WsState, handle_socket, spawn_ttl_sweeper};
+use crate::ws::{ConnLimits, WsState, accept, spawn_stall_sweeper, spawn_ttl_sweeper};
 use crate::AppState;
 
 pub fn router(state: Arc<AppState>) -> Router {
@@ -39,6 +39,8 @@ async fn health(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Json<
             "oldest_pending_age_secs": metrics.oldest_pending_age_secs,
             "rejected_frames": state.ops.rejected_frames.load(Ordering::Relaxed),
             "rejected_connections": state.ops.rejected_connections.load(Ordering::Relaxed),
+            "held_bytes": state.registry.held_bytes(),
+            "closed_slow_sockets": state.registry.closed_slow_sockets(),
             "auth_failures": state.ops.auth_failures.load(Ordering::Relaxed),
             "uploads_total": state.ops.uploads_total.load(Ordering::Relaxed),
             "messages_expired": state.ops.messages_expired.load(Ordering::Relaxed),
@@ -56,10 +58,9 @@ async fn health(State(state): State<Arc<AppState>>, headers: HeaderMap) -> Json<
 }
 
 async fn ws_upgrade(
-    ws: WebSocketUpgrade,
     State(state): State<Arc<AppState>>,
+    request: Request,
 ) -> impl IntoResponse {
-    let max_bytes = state.config.max_ws_message_bytes;
     let ws_state = Arc::new(WsState {
         store: state.store.clone(),
         policy: state.policy.clone(),
@@ -68,9 +69,7 @@ async fn ws_upgrade(
         ops: state.ops.clone(),
         limits: ConnLimits::from_config(&state.config),
     });
-    ws.max_message_size(max_bytes)
-        .max_frame_size(max_bytes)
-        .on_upgrade(move |socket| handle_socket(socket, ws_state))
+    accept(request, ws_state)
 }
 
 pub fn spawn_background_tasks(state: Arc<AppState>) {
@@ -79,5 +78,10 @@ pub fn spawn_background_tasks(state: Arc<AppState>) {
         state.registry.clone(),
         state.shutdown.subscribe(),
         state.ops.clone(),
+    );
+    spawn_stall_sweeper(
+        &state.registry,
+        ConnLimits::from_config(&state.config).auth_timeout,
+        state.shutdown.subscribe(),
     );
 }

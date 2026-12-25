@@ -16,6 +16,8 @@ pub const DEFAULT_AUTH_TIMEOUT_SECS: u64 = 30;
 pub const DEFAULT_MAX_PENDING_MESSAGES_PER_PEER: u64 = 8192;
 /// Non-queued outbox metadata rows per sender (delivered / read / expired).
 pub const DEFAULT_MAX_TERMINAL_ROWS_PER_PEER: u64 = 8192;
+/// Frames on their way to all devices together. Above it, the slowest sockets are closed.
+pub const DEFAULT_MAX_HELD_BYTES: usize = 128 * 1024 * 1024;
 
 /// Runtime configuration for the delivery server.
 #[derive(Clone, Debug)]
@@ -34,6 +36,7 @@ pub struct DeliveryConfig {
     pub auth_timeout_secs: u64,
     pub max_pending_messages_per_peer: u64,
     pub max_terminal_rows_per_peer: u64,
+    pub max_held_bytes: usize,
 }
 
 impl Default for DeliveryConfig {
@@ -53,6 +56,7 @@ impl Default for DeliveryConfig {
             auth_timeout_secs: DEFAULT_AUTH_TIMEOUT_SECS,
             max_pending_messages_per_peer: DEFAULT_MAX_PENDING_MESSAGES_PER_PEER,
             max_terminal_rows_per_peer: DEFAULT_MAX_TERMINAL_ROWS_PER_PEER,
+            max_held_bytes: DEFAULT_MAX_HELD_BYTES,
         }
     }
 }
@@ -138,6 +142,9 @@ impl DeliveryConfig {
         if let Some(v) = env_u64("GHALBOL_DELIVERY_MAX_TERMINAL_ROWS_PER_PEER") {
             cfg.max_terminal_rows_per_peer = v;
         }
+        if let Some(v) = env_u64("GHALBOL_DELIVERY_MAX_HELD_BYTES") {
+            cfg.max_held_bytes = usize::try_from(v).unwrap_or(DEFAULT_MAX_HELD_BYTES);
+        }
         cfg.normalize();
         cfg
     }
@@ -202,6 +209,11 @@ impl DeliveryConfig {
         } else if self.max_terminal_rows_per_peer > 1_000_000 {
             self.max_terminal_rows_per_peer = 1_000_000;
         }
+        if self.max_held_bytes == 0 {
+            self.max_held_bytes = DEFAULT_MAX_HELD_BYTES;
+        }
+        // One message must always fit.
+        self.max_held_bytes = self.max_held_bytes.max(self.max_ws_message_bytes);
     }
 }
 

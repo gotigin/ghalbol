@@ -145,6 +145,7 @@ fn patch_already_sent(ns: &str, sender_pk: &str, message_id: &str) -> bool {
 
 /// `Err`: the server refused it or the session is gone. It stays queued and waits longer each time.
 async fn send_inbox_played(
+    ident: &crate::DecryptedIdentity,
     session: &mut DeliverySession,
     message_id: &str,
     sender_pk: &str,
@@ -155,7 +156,7 @@ async fn send_inbox_played(
     let _guard = PlayedAckInFlightGuard {
         message_id: message_id.trim().to_string(),
     };
-    if let Err(e) = session.inbox_played(message_id, sender_pk).await {
+    if let Err(e) = session.inbox_played(ident, message_id, sender_pk).await {
         native_log::warn(
             "delivery_played",
             format!("inbox.played failed mid={message_id} sender={sender_pk}: {e}"),
@@ -181,7 +182,7 @@ async fn send_inbox_played(
     Ok(())
 }
 
-async fn drain_pending_played_acks(session: &mut DeliverySession) {
+async fn drain_pending_played_acks(ident: &crate::DecryptedIdentity, session: &mut DeliverySession) {
     let pending: Vec<PendingDeliveryPlayedAck> = pending_mx()
         .lock()
         .ok()
@@ -199,7 +200,7 @@ async fn drain_pending_played_acks(session: &mut DeliverySession) {
             dequeue_pending(&item.message_id, &item.sender_wire);
             continue;
         }
-        if send_inbox_played(session, &item.message_id, &item.sender_wire)
+        if send_inbox_played(ident, session, &item.message_id, &item.sender_wire)
             .await
             .is_err()
         {
@@ -210,11 +211,11 @@ async fn drain_pending_played_acks(session: &mut DeliverySession) {
 }
 
 /// Sends queued `inbox.played` from the delivery worker loop (~1s).
-pub async fn delivery_played_ack_upkeep(session: &mut DeliverySession) {
+pub async fn delivery_played_ack_upkeep(ident: &crate::DecryptedIdentity, session: &mut DeliverySession) {
     if !crate::delivery_runtime::delivery_mode_enabled() {
         return;
     }
-    drain_pending_played_acks(session).await;
+    drain_pending_played_acks(ident, session).await;
 }
 
 /// Voice note finished naturally — delivery path (WAN) or native connect `ack_played`.
