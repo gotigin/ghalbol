@@ -408,6 +408,47 @@ impl DeliverySession {
         Ok(resp)
     }
 
+    /// One part of a chat for the person who asked for it, see `chat_resync.rs`.
+    pub async fn upload_history(
+        &mut self,
+        ident: &crate::DecryptedIdentity,
+        message_id: &str,
+        recipient_wire: &str,
+        question: &str,
+        rows: &[Value],
+    ) -> Result<Value, String> {
+        let op_nonce_hex = self.op_nonce_hex.as_deref().ok_or("missing op_nonce_hex")?;
+        let op_nonce = parse_nonce32(op_nonce_hex)?;
+        let envelope = crate::delivery_msg_v1::build_history_envelope(
+            ident, message_id, recipient_wire, question, rows, now_ms(),
+        )?;
+        let recipient_norm = envelope["recipient_wire"].as_str().unwrap_or(recipient_wire);
+        let sig = sign_delivery_challenge(ident, &upload_challenge_bytes(&op_nonce, message_id, recipient_norm)?)?;
+        let frame = json!({
+            "type": "message.upload",
+            "envelope": envelope,
+            "op_nonce_hex": op_nonce_hex,
+            "signature_hex": hex::encode(sig),
+        });
+        self.write
+            .send(Message::Text(frame.to_string().into()))
+            .await
+            .map_err(|e| format!("upload send: {e}"))?;
+        let resp = recv_until_type(
+            &mut self.read,
+            &mut self.write,
+            "message.upload.ok",
+            &mut self.prefetched,
+            self.cancel,
+        )
+        .await?;
+        update_op_nonce_from_response(&mut self.op_nonce_hex, &resp);
+        if let Some(q) = resp.get("quota") {
+            self.quota = q.clone();
+        }
+        Ok(resp)
+    }
+
     pub async fn upload_availability(
         &mut self,
         ident: &crate::DecryptedIdentity,
@@ -927,6 +968,31 @@ pub fn blocking_upload_attachment(
             session
                 .upload_attachment(&ident, &message_id, &recipient_wire, &inner, written_at_ms, ttl_secs)
                 .await
+        })
+    })
+}
+
+pub fn blocking_upload_history(
+    url: &str,
+    recipient_wire: &str,
+    question: &str,
+    rows: Vec<Value>,
+    message_id: &str,
+) -> Result<Value, String> {
+    let ws_url = ws_url_from_base(url);
+    let recipient_wire = recipient_wire.to_string();
+    let question = question.to_string();
+    let message_id = message_id.to_string();
+    on_delivery_io_thread(move || {
+        crate::rustls_init::ensure_rustls_crypto_provider();
+        let ident = unlocked_identity_clone().map_err(|e| e.to_string())?;
+        let rt = tokio::runtime::Builder::new_multi_thread()
+            .enable_all()
+            .build()
+            .map_err(|e| format!("tokio: {e}"))?;
+        rt.block_on(async {
+            let mut session = connect_and_auth(&ws_url, &ident, None).await?;
+            session.upload_history(&ident, &message_id, &recipient_wire, &question, &rows).await
         })
     })
 }

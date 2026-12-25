@@ -70,6 +70,7 @@ impl App {
             ids!(menu_rename_button),
             ids!(menu_remove_button),
             ids!(menu_hide_address),
+            ids!(menu_old_button),
         ] {
             self.ui.widget(cx, id).set_visible(cx, contact.is_some());
         }

@@ -424,6 +424,14 @@ copy_file_found	Hei hi i account file a ni. I dah laia i password neih kha ziak 
 copy_open	Ka account hawng rawh
 copy_use_file	Ka account file hmang rawh
 copy_new_account	Account thar nen ṭan rawh
+old_ask	Message hlui te lak lehna
+old_ask_body	He chat-a message te hi i hloh em, entirnan app i install leh avangin? Mi dang chuan a remtih chuan a rawn thawn thei che. Thlalak leh aw message te an kir leh lo. Nangmah tan chauha i paih message te chu an kir leh ang.
+old_ask_text	Ka message hlui te a bo vek. Kan chat kha min rawn thawn leh thei em?
+msg_old_waiting	Chhanna nghah mek
+old_tap	Chhang turin hmet rawh
+old_send	Message hlui te thawn rawh
+old_send_body	He mi hian he chat-a message zawng zawng a dil a ni. Amah tak a nih leh nih loh finfiah hmasa rawh, entirnan call-in: mi dangin a phone emaw account emaw an hmang thei a ni.
+old_sent	Message hlui te thawn a ni ta
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol a nung — thuchah leh call i dawng thei

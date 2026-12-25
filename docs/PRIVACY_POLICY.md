@@ -71,6 +71,8 @@ A copy holds your identity, your contacts and your settings. It also holds your 
 
 **Delete for everyone** does not reach into copies: a message stays in the copy in the Google backup until the next one is made, and in a file for good.
 
+**Old messages from the other person.** Somebody who lost the messages of your chat can ask you for them in the app. Your app sends them only if you agree each time, encrypted like every message, and only the messages of that chat. Voice notes, photos and files are not sent again.
+
 ---
 
 ## How chat and calls move

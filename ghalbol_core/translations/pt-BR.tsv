@@ -424,6 +424,14 @@ copy_file_found	Este é o arquivo da sua conta. Digite a senha que você tinha q
 copy_open	Abrir minha conta
 copy_use_file	Usar o arquivo da minha conta
 copy_new_account	Começar com uma conta nova
+old_ask	Recuperar mensagens antigas
+old_ask_body	Você perdeu as mensagens desta conversa, por exemplo porque instalou o aplicativo de novo? A outra pessoa pode enviá-las a você, se concordar. Fotos e mensagens de voz não voltam. As mensagens que você apagou só para você voltam.
+old_ask_text	Minhas mensagens antigas sumiram. Você pode me enviar nossa conversa de novo?
+msg_old_waiting	Aguardando a resposta
+old_tap	Toque para responder
+old_send	Enviar mensagens antigas
+old_send_body	Esta pessoa pede todas as mensagens desta conversa. Primeiro, confirme que é ela mesmo, por exemplo com uma ligação: outra pessoa pode estar usando o telefone ou a conta dela.
+old_sent	Mensagens antigas enviadas
 
 # ——— Android: the notice of the background service ———
 notify_on	O Ghal Bol está ligado — você pode receber mensagens e chamadas

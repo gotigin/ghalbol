@@ -402,6 +402,14 @@ copy_file_found	Tämä on tilitiedostosi. Anna salasana, joka sinulla oli, kun t
 copy_open	Avaa tilini
 copy_use_file	Käytä tilitiedostoani
 copy_new_account	Aloita uudella tilillä
+old_ask	Palauta vanhat viestit
+old_ask_body	Katosivatko tämän keskustelun viestit, esimerkiksi koska asensit sovelluksen uudelleen? Toinen henkilö voi lähettää ne sinulle, jos hän suostuu. Kuvat ja ääniviestit eivät palaa. Viestit, jotka poistit vain itseltäsi, palaavat.
+old_ask_text	Vanhat viestini ovat kadonneet. Voitko lähettää keskustelumme minulle uudelleen?
+msg_old_waiting	Odotetaan vastausta
+old_tap	Vastaa napauttamalla
+old_send	Lähetä vanhat viestit
+old_send_body	Tämä henkilö pyytää kaikkia tämän keskustelun viestejä. Varmista ensin, että se on todella hän, esimerkiksi soittamalla: joku muu saattaa käyttää hänen puhelintaan tai tiliään.
+old_sent	Vanhat viestit lähetetty
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol on päällä — voit vastaanottaa viestejä ja puheluita

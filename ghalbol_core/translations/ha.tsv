@@ -424,6 +424,14 @@ copy_file_found	Wannan shi ne fayil ɗin asusunka. Shigar da kalmar wucewar da k
 copy_open	Buɗe asusuna
 copy_use_file	Yi amfani da fayil ɗin asusuna
 copy_new_account	Fara da sabon asusu
+old_ask	Dawo da tsofaffin saƙonni
+old_ask_body	Ka rasa saƙonnin wannan hira, misali saboda ka sake shigar da manhajar? Ɗayan mutumin zai iya aika maka su idan ya yarda. Hotuna da saƙonnin murya ba sa dawowa. Saƙonnin da ka goge wa kanka kawai suna dawowa.
+old_ask_text	Tsofaffin saƙonnina sun ɓace. Za ka iya sake aiko mini hirarmu?
+msg_old_waiting	Ana jiran amsa
+old_tap	Taɓa don amsawa
+old_send	Aika tsofaffin saƙonni
+old_send_body	Wannan mutum yana neman duk saƙonnin wannan hira. Da farko ka tabbata cewa shi ne da gaske, misali ta kira: wani dabam yana iya amfani da wayarsa ko asusunsa.
+old_sent	An aika tsofaffin saƙonni
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol a kunne take — za ka iya karɓar saƙonni da kira

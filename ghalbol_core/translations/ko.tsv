@@ -424,6 +424,14 @@ copy_file_found	회원님의 계정 파일입니다. 저장할 때 쓰던 비밀
 copy_open	내 계정 열기
 copy_use_file	내 계정 파일 사용
 copy_new_account	새 계정으로 시작
+old_ask	이전 메시지 되찾기
+old_ask_body	앱을 다시 설치하는 등의 이유로 이 대화의 메시지가 사라졌나요? 상대방이 동의하면 다시 보내 줄 수 있습니다. 사진과 음성 메시지는 돌아오지 않습니다. 나에게서만 삭제한 메시지는 돌아옵니다.
+old_ask_text	이전 메시지가 없어졌어요. 우리 대화를 다시 보내 줄 수 있나요?
+msg_old_waiting	답을 기다리는 중
+old_tap	눌러서 답하기
+old_send	이전 메시지 보내기
+old_send_body	이 사람이 이 대화의 모든 메시지를 요청합니다. 먼저 전화 등으로 정말 본인인지 확인하세요. 다른 사람이 그 사람의 휴대전화나 계정을 쓰고 있을 수도 있습니다.
+old_sent	이전 메시지 보냄
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol이 켜져 있습니다 — 메시지와 전화를 받을 수 있습니다

@@ -424,6 +424,14 @@ copy_file_found	Voici votre fichier de compte. Saisissez le mot de passe que vou
 copy_open	Ouvrir mon compte
 copy_use_file	Utiliser mon fichier de compte
 copy_new_account	Commencer avec un nouveau compte
+old_ask	Récupérer les anciens messages
+old_ask_body	Avez-vous perdu les messages de cette discussion, par exemple en réinstallant l'application ? L'autre personne peut vous les envoyer si elle est d'accord. Les photos et les messages vocaux ne reviennent pas. Les messages que vous aviez supprimés seulement pour vous reviennent.
+old_ask_text	Mes anciens messages ont disparu. Peux-tu me renvoyer notre discussion ?
+msg_old_waiting	En attente de la réponse
+old_tap	Touchez pour répondre
+old_send	Envoyer les anciens messages
+old_send_body	Cette personne demande tous les messages de cette discussion. Vérifiez d'abord que c'est bien elle, par exemple par un appel : quelqu'un d'autre utilise peut-être son téléphone ou son compte.
+old_sent	Anciens messages envoyés
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol est actif — vous pouvez recevoir des messages et des appels

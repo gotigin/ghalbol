@@ -71,6 +71,7 @@ Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https:
 - Improved LAN and WAN connectivity, Wi‑Fi handover, and coord bridge stability
 - Delivery / read receipts; call history lines; RGBA call tiles
 - Getting your account back: an encrypted copy in your own Google backup, or a file you keep
+- Lost the messages of a chat? The other person can send them again, if they agree
 
 Previous: v1.0.1 — native calls and connectivity fixes. v1.0.0 — initial release (P2P encrypted chat, QR invites, coordination at coord.ghalbol.com).
 

@@ -425,6 +425,14 @@ copy_file_found	This is your account file. Enter the password you had when you s
 copy_open	Open my account
 copy_use_file	Use my account file
 copy_new_account	Start with a new account
+old_ask	Get old messages back
+old_ask_body	Did you lose the messages of this chat, for example because you installed the app again? The other person can send them to you, if they agree. Photos and voice messages do not come back. Messages that you deleted only for yourself do.
+old_ask_text	My old messages are gone. Can you send me our chat again?
+msg_old_waiting	Waiting for the answer
+old_tap	Tap to answer
+old_send	Send old messages
+old_send_body	This person asks for all messages of this chat. First make sure that it is really them, for example with a call: someone else could be using their phone or account.
+old_sent	Old messages sent
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol is on — you can receive messages and calls

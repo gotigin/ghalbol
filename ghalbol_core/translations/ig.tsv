@@ -424,6 +424,14 @@ copy_file_found	Nke a bụ faịlụ akaụntụ gị. Tinye okwuntughe i nwere 
 copy_open	Mepee akaụntụ m
 copy_use_file	Jiri faịlụ akaụntụ m
 copy_new_account	Jiri akaụntụ ọhụrụ malite
+old_ask	Weghachi ozi ochie
+old_ask_body	Ozi nke mkparịta ụka a furu gị, dịka n'ihi na ị wụnyere ngwa ahụ ọzọ? Onye nke ọzọ nwere ike izitere gị ha ma o kwere. Foto na ozi olu anaghị alọta. Ozi ị hichapụrụ naanị maka onwe gị na-alọta.
+old_ask_text	Ozi ochie m efuola. Ị nwere ike izitere m mkparịta ụka anyị ọzọ?
+msg_old_waiting	Na-eche azịza
+old_tap	Metụ ka ị zaa
+old_send	Zipu ozi ochie
+old_send_body	Onye a na-arịọ ozi niile nke mkparịta ụka a. Buru ụzọ jide n'aka na ọ bụ ya n'ezie, dịka site n'ịkpọ oku: onye ọzọ nwere ike na-eji ekwentị ya ma ọ bụ akaụntụ ya.
+old_sent	Ezipụla ozi ochie
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol na-arụ ọrụ — ị nwere ike ịnata ozi na oku

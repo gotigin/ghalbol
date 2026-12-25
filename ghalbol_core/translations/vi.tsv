@@ -424,6 +424,14 @@ copy_file_found	Đây là tệp tài khoản của bạn. Nhập mật khẩu b�
 copy_open	Mở tài khoản của tôi
 copy_use_file	Dùng tệp tài khoản của tôi
 copy_new_account	Bắt đầu với tài khoản mới
+old_ask	Lấy lại tin nhắn cũ
+old_ask_body	Bạn bị mất tin nhắn của cuộc trò chuyện này, chẳng hạn vì đã cài lại ứng dụng? Người kia có thể gửi lại cho bạn nếu họ đồng ý. Ảnh và tin nhắn thoại không trở lại. Tin nhắn bạn chỉ xóa ở phía mình thì trở lại.
+old_ask_text	Tin nhắn cũ của tôi mất rồi. Bạn gửi lại cuộc trò chuyện của chúng ta cho tôi được không?
+msg_old_waiting	Đang chờ trả lời
+old_tap	Chạm để trả lời
+old_send	Gửi tin nhắn cũ
+old_send_body	Người này xin tất cả tin nhắn của cuộc trò chuyện này. Trước hết hãy chắc chắn đó đúng là họ, chẳng hạn bằng một cuộc gọi: người khác có thể đang dùng điện thoại hoặc tài khoản của họ.
+old_sent	Đã gửi tin nhắn cũ
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol đang bật — bạn có thể nhận tin nhắn và cuộc gọi

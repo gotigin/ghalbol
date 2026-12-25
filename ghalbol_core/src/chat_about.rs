@@ -33,15 +33,18 @@ pub enum AboutKind {
     Delete,
     Pin,
     Unpin,
+    /// Asks for the messages of this chat, which the sender lost. An answer names the question.
+    AskHistory,
 }
 
-const KINDS: [(AboutKind, &str); 6] = [
+const KINDS: [(AboutKind, &str); 7] = [
     (AboutKind::Reply, "reply"),
     (AboutKind::React, "react"),
     (AboutKind::Edit, "edit"),
     (AboutKind::Delete, "delete"),
     (AboutKind::Pin, "pin"),
     (AboutKind::Unpin, "unpin"),
+    (AboutKind::AskHistory, "ask_history"),
 ];
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -75,7 +78,7 @@ impl About {
 
 /// True for a row that is itself a message to show, not a change to another one.
 pub(crate) fn is_message(about: Option<&About>) -> bool {
-    about.is_none_or(|a| a.kind == AboutKind::Reply)
+    about.is_none_or(|a| matches!(a.kind, AboutKind::Reply | AboutKind::AskHistory))
 }
 
 /// The part of a text message that is sealed.
@@ -100,6 +103,7 @@ pub(crate) fn erase(line: &StoredChatLine, kind: &str) -> StoredChatLine {
     out.about = None;
     // Either half of the proof would let someone test what the text was.
     out.proof = None;
+    out.no_proof = false;
     out.duration_ms = None;
     out.audio_path = None;
     out.file_name = None;
@@ -142,6 +146,15 @@ pub(crate) struct ShownLine {
     pub their_reaction: String,
     /// The text shown came without a signature from someone whose app already signs.
     pub unsigned: bool,
+    pub question: Option<Question>,
+}
+
+/// A question for the old messages of this chat.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Question {
+    Open,
+    /// The messages were sent, or came.
+    Answered,
 }
 
 pub(crate) struct Shown {
@@ -201,7 +214,7 @@ fn with_edits(
             resend_id = edit.message_id.unwrap_or_default();
         }
     }
-    let unsigned = !line.outgoing && line.msg_kind != DELETED && unsigned.contains(&shown_id);
+    let unsigned = line.msg_kind != DELETED && unsigned.contains(&shown_id);
     ShownLine {
         line,
         earlier,
@@ -211,6 +224,7 @@ fn with_edits(
         my_reaction: String::new(),
         their_reaction: String::new(),
         unsigned,
+        question: None,
     }
 }
 
@@ -223,7 +237,15 @@ pub(crate) fn shown(rows: Vec<StoredChatLine>) -> Shown {
     // Older apps send no signature. Once somebody's app has sent one, a message without is marked.
     let mut they_sign = false;
     let mut unsigned: HashSet<String> = HashSet::new();
+    let mut answered: HashSet<String> = HashSet::new();
     for row in rows {
+        if row.no_proof {
+            unsigned.extend(row.message_id.clone());
+        }
+        if row.msg_kind == crate::chat_resync::PART {
+            answered.extend(row.about.filter(|_| row.delivery != "failed").map(|a| a.id));
+            continue;
+        }
         if !row.outgoing {
             they_sign |= row.proof.is_some();
             let sent = is_text(&row) || matches!(row.msg_kind.as_str(), "voice" | "attachment_offer");
@@ -294,6 +316,12 @@ pub(crate) fn shown(rows: Vec<StoredChatLine>) -> Shown {
                     .unwrap_or_default()
             };
             let (mine, theirs) = (reaction(true), reaction(false));
+            shown.question = match &line.about {
+                Some(a) if a.kind == AboutKind::AskHistory && line.msg_kind != DELETED => {
+                    Some(if answered.contains(&id) { Question::Answered } else { Question::Open })
+                }
+                _ => None,
+            };
             shown.reply_to = line.about.as_ref().and_then(|a| quotes.get(&a.id).cloned());
             shown.my_reaction = mine;
             shown.their_reaction = theirs;

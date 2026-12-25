@@ -642,6 +642,7 @@ script_mod! {
                                         contact_hide_address_switch := Switch{ text: "Hide my address" }
                                         contact_hide_address_warning_lbl := WarningText{ text: "" }
                                     }
+                                    menu_old_button := MenuRow{ text: "" visible: false }
                                     menu_block_button := MenuRow{ text: "Block" }
                                     menu_report_button := MenuRow{ text: "" }
                                     menu_remove_button := MenuRow{

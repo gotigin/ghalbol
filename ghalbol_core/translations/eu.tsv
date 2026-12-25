@@ -424,6 +424,14 @@ copy_file_found	Hau zure kontuaren fitxategia da. Idatzi gorde zenuenean zenuen 
 copy_open	Ireki nire kontua
 copy_use_file	Erabili nire kontuaren fitxategia
 copy_new_account	Hasi kontu berri batekin
+old_ask	Berreskuratu mezu zaharrak
+old_ask_body	Txat honetako mezuak galdu dituzu, adibidez aplikazioa berriro instalatu duzulako? Beste pertsonak bidal diezazkizuke, ados badago. Argazkiak eta ahots-mezuak ez dira itzultzen. Zuretzat bakarrik ezabatu zenituen mezuak bai.
+old_ask_text	Nire mezu zaharrak galdu dira. Gure txata berriro bidal diezadakezu?
+msg_old_waiting	Erantzunaren zain
+old_tap	Sakatu erantzuteko
+old_send	Bidali mezu zaharrak
+old_send_body	Pertsona honek txat honetako mezu guztiak eskatzen ditu. Lehenik ziurtatu benetan bera dela, adibidez deituta: beste norbait haren telefonoa edo kontua erabiltzen ari liteke.
+old_sent	Mezu zaharrak bidalita
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol piztuta dago — mezuak eta deiak jaso ditzakezu

@@ -79,6 +79,12 @@ fn shown_line_json(shown: &crate::chat_about::ShownLine) -> Value {
     out["their_reaction"] = Value::String(shown.their_reaction.clone());
     out["resend_id"] = Value::String(shown.resend_id.clone());
     out["unsigned"] = Value::Bool(shown.unsigned);
+    if let Some(question) = shown.question {
+        out["question"] = Value::from(match question {
+            crate::chat_about::Question::Open => "open",
+            crate::chat_about::Question::Answered => "answered",
+        });
+    }
     out["edited_ms"] = Value::from(shown.edited_ms);
     let earlier = shown.earlier.iter().map(|v| serde_json::json!({ "text": v.text, "at_ms": v.at_ms }));
     out["earlier"] = earlier.collect();

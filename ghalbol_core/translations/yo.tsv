@@ -424,6 +424,14 @@ copy_file_found	Fáìlì àkáǹtì rẹ nìyí. Tẹ ọ̀rọ̀ ìgbaniwọlé
 copy_open	Ṣí àkáǹtì mi
 copy_use_file	Lo fáìlì àkáǹtì mi
 copy_new_account	Bẹ̀rẹ̀ pẹ̀lú àkáǹtì tuntun
+old_ask	Gba àwọn ìfiránṣẹ́ àtijọ́ padà
+old_ask_body	Ṣé àwọn ìfiránṣẹ́ ìjíròrò yìí ti sọnù, fún àpẹẹrẹ nítorí pé o tún áàpù náà fi sórí ẹ̀rọ? Ẹnì kejì lè fi wọ́n ránṣẹ́ sí ọ tí ó bá gbà. Àwọn fọ́tò àti ìfiránṣẹ́ ohùn kì í padà. Àwọn ìfiránṣẹ́ tí o pa rẹ́ fún ara rẹ nìkan máa ń padà.
+old_ask_text	Àwọn ìfiránṣẹ́ àtijọ́ mi ti sọnù. Ṣé o lè tún fi ìjíròrò wa ránṣẹ́ sí mi?
+msg_old_waiting	Ó ń dúró de ìdáhùn
+old_tap	Tẹ̀ ẹ́ láti dáhùn
+old_send	Fi àwọn ìfiránṣẹ́ àtijọ́ ránṣẹ́
+old_send_body	Ẹni yìí ń béèrè gbogbo ìfiránṣẹ́ ìjíròrò yìí. Kọ́kọ́ rí i dájú pé òun gan-an ni, fún àpẹẹrẹ nípa pípè é: ẹlòmíràn lè máa lo fóònù tàbí àkántì rẹ̀.
+old_sent	A ti fi àwọn ìfiránṣẹ́ àtijọ́ ránṣẹ́
 
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol wà ní títàn — o lè gba àtẹ̀jíṣẹ́ àti ìpè
