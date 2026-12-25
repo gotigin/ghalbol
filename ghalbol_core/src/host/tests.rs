@@ -159,6 +159,28 @@
         assert!(!list_roster(ns).unwrap()[0].hide_address);
     }
 
+    #[test]
+    fn a_contact_added_again_shows_the_newest_message_in_the_chat_list() {
+        let _iso = Isolate::new();
+        let ns = "test.host.preview.again";
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
+        add_contact(ns, PEER, Some("Ada")).unwrap();
+        assert!(list_roster(ns).unwrap()[0].preview.is_empty());
+        for (id, text, at) in [("m1", "first", 1000), ("m2", "second", 2000)] {
+            let line = serde_json::json!({
+                "local_id": id, "message_id": id, "text": text, "outgoing": false, "created_at_ms": at,
+            });
+            let line = crate::dm_transcript_store::StoredChatLine::from_json(&line).unwrap();
+            crate::dm_transcript_store::append_if_new(ns, PEER, line).unwrap();
+        }
+        remove_contact(ns, PEER).unwrap();
+        add_contact(ns, PEER, Some("Ada")).unwrap();
+        let row = list_roster(ns).unwrap().remove(0);
+        assert_eq!((row.preview.as_str(), row.unread), ("second", 0));
+        let kept = contacts_v1::find_by_public_key(ns, PEER).unwrap().unwrap();
+        assert_eq!(kept.last_message_at_ms, Some(2000));
+    }
+
     fn unknown_peer(ns: &str) {
         contacts_v1::upsert_contact(
             ns,

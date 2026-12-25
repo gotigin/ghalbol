@@ -382,12 +382,10 @@ script_mod! {
         draw_bg.border_color_down: #00000000
         draw_bg.border_color_empty: #00000000
         draw_text.color: #0B1220
-        draw_text.color_hover: #0B1220
-        draw_text.color_focus: #0B1220
-        draw_text.color_down: #0B1220
-        draw_text.color_empty: #0B1220
-        draw_text.color_empty_hover: #0B1220
-        draw_text.color_empty_focus: #0B1220
+        // A text to read looks the same whether or not it has the focus.
+        draw_text +: {
+            get_color: fn() { return self.color }
+        }
         draw_text.text_style.font_size: 14
         draw_cursor.color: #00000000
         // Selection is drawn *over* glyphs — keep alpha so ink stays readable.
@@ -401,12 +399,6 @@ script_mod! {
     // Red on every light panel of the app (at least 4.5:1).
     let WarningText = Selectable{
         draw_text.color: #C62828
-        draw_text.color_hover: #C62828
-        draw_text.color_focus: #C62828
-        draw_text.color_down: #C62828
-        draw_text.color_empty: #C62828
-        draw_text.color_empty_hover: #C62828
-        draw_text.color_empty_focus: #C62828
         draw_text.text_style.font_size: 13
     }
     // One way to keep a copy of the account: a white card.

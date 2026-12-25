@@ -74,6 +74,9 @@ pub fn add_contact(
         hide_address: false,
     };
     let saved = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
+    if saved.last_message_at_ms.is_none() {
+        crate::dm_event_handler::restore_preview(app_namespace, &saved.public_key_hex);
+    }
     let _ = p2p_runtime::p2p_register_dm_peer(&saved.public_key_hex);
     Ok(())
 }
