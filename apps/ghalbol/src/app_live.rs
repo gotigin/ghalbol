@@ -19,6 +19,11 @@ const LINES_LOW: usize = 2;
 /// What fits into the lines, as Latin letters. In landscape the chat stands beside the chat list.
 const CHARS: usize = 240;
 const CHARS_LOW: usize = 50;
+/// With the keyboard as well there is one line, and the buttons beside it are lower.
+const CHARS_CRAMPED: usize = 28;
+const AGREE_BUTTON: f64 = 44.0;
+const END_BUTTON: f64 = 40.0;
+const BUTTON_CRAMPED: f64 = 32.0;
 /// A longer name would push out what is said about the person.
 const NAME: usize = 18;
 /// A window lower than this is a phone in landscape.
@@ -190,7 +195,11 @@ fn paint(view: &LiveView, name: &str, arrived: Option<&str>, microphone: LiveMic
         shown: true,
         line,
         room,
-        words: if room == Room::Plenty { tail(words, LINES, CHARS) } else { tail(words, LINES_LOW, CHARS_LOW) },
+        words: match room {
+            Room::Plenty => tail(words, LINES, CHARS),
+            Room::Low => tail(words, LINES_LOW, CHARS_LOW),
+            Room::Cramped => tail(words, 1, CHARS_CRAMPED),
+        },
         agree: view.standing == LiveStanding::Invited,
         talk: button.then(|| if view.talking {
             format!("\u{f028}   {}", named("live_speaks"))
@@ -398,6 +407,7 @@ impl App {
         self.show_chat_rows(cx);
         let bar = &self.live_chat.painted;
         let low = bar.room != Room::Plenty;
+        let cramped = bar.room == Room::Cramped;
         // The words say as well that it is on.
         let line = !(low && !bar.words.is_empty());
         for (id, shown) in [
@@ -405,7 +415,10 @@ impl App {
             (ids!(live_line), line && !low),
             (ids!(live_line_low), line && low),
             (ids!(live_agree_button), bar.agree),
-            (ids!(live_words), !bar.words.is_empty()),
+            (ids!(live_words), !bar.words.is_empty() && !cramped),
+            (ids!(live_words_low), !bar.words.is_empty() && cramped),
+            // Without the button its row would still take room.
+            (ids!(live_talk_row), bar.talk.is_some()),
             (ids!(live_talk_button), bar.talk.is_some()),
             (ids!(live_microphone), bar.microphone),
         ] {
@@ -414,7 +427,14 @@ impl App {
         for id in [ids!(live_line), ids!(live_line_low)] {
             self.ui.label(cx, id).set_text(cx, &bar.line);
         }
-        self.ui.label(cx, ids!(live_words)).set_text(cx, &bar.words);
+        for id in [ids!(live_words), ids!(live_words_low)] {
+            self.ui.label(cx, id).set_text(cx, &bar.words);
+        }
+        for (id, height) in [(ids!(live_agree_button), AGREE_BUTTON), (ids!(live_end_button), END_BUTTON)] {
+            let height = if cramped { BUTTON_CRAMPED } else { height };
+            let mut button = self.ui.widget(cx, id);
+            script_apply_eval!(cx, button, { height: #(height) });
+        }
         if let Some(talk) = &bar.talk {
             self.ui.button(cx, ids!(live_talk_button)).set_text(cx, talk);
         }
@@ -459,7 +479,7 @@ mod tests {
         assert!(paint(&quiet, "Kim", None, LiveMicrophone::On, Room::Plenty).microphone);
         let long = LiveView { words: "1\n2\n3".into(), ..on };
         let cramped = paint(&long, "Kim", None, LiveMicrophone::On, Room::Cramped);
-        assert!(cramped.talk.is_none() && !cramped.microphone && cramped.words == "… 2\n3");
+        assert!(cramped.talk.is_none() && !cramped.microphone && cramped.words == "… 3", "one line");
         let low = paint(&long, "Kim", None, LiveMicrophone::Off, Room::Low);
         assert!(low.talk.is_some() && low.words == "… 2\n3");
     }

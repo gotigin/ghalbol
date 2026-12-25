@@ -1302,6 +1302,15 @@ script_mod! {
                                                     draw_text.color: #0B1220
                                                     draw_text.text_style.font_size: 14
                                                 }
+                                                live_words_low := Label{
+                                                    visible: false
+                                                    width: Fill
+                                                    max_lines: 1
+                                                    text_overflow: Ellipsis
+                                                    text: ""
+                                                    draw_text.color: #0B1220
+                                                    draw_text.text_style.font_size: 14
+                                                }
                                             }
                                             live_agree_button := BarChip{ visible: false text: "" }
                                             live_end_button := IconBtn{
@@ -1311,7 +1320,8 @@ script_mod! {
                                                 draw_text.text_style.font_size: 14
                                             }
                                         }
-                                        View{
+                                        live_talk_row := View{
+                                            visible: false
                                             width: Fill
                                             height: Fit
                                             flow: Overlay
