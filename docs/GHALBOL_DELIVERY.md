@@ -114,6 +114,8 @@ When **`GHALBOL_DELIVERY_URL`** is set, **chat text** uses the delivery server. 
 
 **Truthful UI:** never show `sent` until the server returns `message.upload.ok`; never show `delivered` / `read` until the server relays recipient acks. Upload HTTP/WSS failure leaves `pending` (or `failed` on hard send error).
 
+**Order:** the texts to one person leave one after another, over one connection, in the order they were written. When one cannot be sent, the later ones wait behind it. Photos, files and voice notes do not hold texts back.
+
 **Mailbox unreachable:** when `GHALBOL_DELIVERY_URL` is set but the WSS worker cannot connect (timeout, DNS, firewall), the UI still queues outbound text locally (`pending` / `○`) and shows a **Delivery offline** banner via `host::delivery_offline_hint`. Outbox uploads retry when the worker reconnects. A dead **public** A record (home ISP, no port forward, no hairpin) looks like “messages never reach” and the host never auto-creates the guest contact (that only happens on **inbound** decrypt).
 
 **Client dial:** the client connects to exactly the URL host (TLS/SNI use it too) — there is no dial override and no loopback / hairpin rewriting (`delivery_client.rs`); set the URL you mean. A home server whose public A record is not reachable from inside the LAN (no hairpin NAT) looks like “messages never reach” from that LAN; production should put delivery where the public A record answers.

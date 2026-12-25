@@ -54,6 +54,7 @@ ui-debug.log
 
 # Built by scripts/package_linux_release.sh for Firebase deploy; never committed.
 /sites/ghalbol/static/downloads/*.tar.gz
+/sites/ghalbol/static/downloads/linux-version.txt
 
 # Local dev stack state (sites/*/scripts/dev-stack.sh): emulator accounts, logs, PIDs
 sites/*/.dev/

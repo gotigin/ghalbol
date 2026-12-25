@@ -8,7 +8,6 @@ blocked_short	Blokeeritud
 delivery_short	Edastus
 app_log	Rakenduse logi
 private_key	Privaatvõti
-backup_short	Varukoopia
 password_short	Parool
 about_short	Teave
 language	Keel
@@ -21,6 +20,7 @@ accept	Võta vastu
 mute	Vaigista
 end_call	Lõpeta kõne
 block	Blokeeri
+unblock	Eemalda blokeering
 voice_note	Häälsõnum
 choose_file_short	Vali fail
 send	Saada
@@ -30,6 +30,9 @@ chats	Vestlused
 invite	Kutse
 settings	Seaded
 remove	Eemalda
+rename	Nimeta ümber
+remove_contact	Eemalda kontakt
+remove_contact_body	{name} ei ole enam sinu kontaktide seas. Sõnumid jäävad sellesse seadmesse.
 share	Jaga kutset
 paste	Kleebi kutselink
 paste_body	Kleebi ghalbol:// või https://ghalbol.com/connect/ link.
@@ -45,31 +48,22 @@ delivery	Edastuse salvestusruum
 log	Rakenduse logi
 key	Privaatvõti
 key_body	Sisesta allpool rakenduse parool ja seejärel kuva võti. Tee seda ainult privaatses kohas.
-backup	Ekspordi varukoopia
-backup_body	Salvestab krüpteeritud võtmehoidla. Selle avamiseks teises seadmes vajad ikkagi rakenduse parooli.
 password	Muuda parooli
 password_body	Sisesta praegune rakenduse parool ja seejärel kaks korda uus parool. Vanemad varukoopiad kasutavad endiselt vana parooli, seega ekspordi pärast seda uus varukoopia.
 about	Teave: Ghal Bol
 about_body	Otsast lõpuni krüpteeritud sõnumirakendus. Iga seade hoiab oma vestlusajalugu.
 no_status	Olekut pole määratud
-save_backup	Salvesta varukoopia
-save_backup_body	Salvesta krüpteeritud varukoopia enne vestluste kasutamist.
 back	Tagasi
 join_go	Liitu
 add_go	Lisa kontakt
 add_short	Lisa
-toggle	Lülita blokeering
 refresh	Värskenda
 show_key	Kuva võti
-save	Salvesta varukoopia
 change	Muuda parooli
 save_status	Salvesta olek
 speaker	Kõlar
 speaker_off	Kõlar väljas
 call_direct	Otse
-must_save	Enne jätkamist salvesta varukoopia.
-enter_password	Sisesta esmalt selle varukoopia rakenduse parool.
-choose_file	Vali võtmehoidla varukoopia fail.
 press_back_again_exit	Väljumiseks vajuta uuesti Tagasi
 added	Kontakt lisatud
 saved_prefix	Salvestatud
@@ -77,7 +71,8 @@ create_identity	Loo identiteet
 import_identity	Impordi identiteet
 hint_unlock	Selle seadme avamiseks sisesta parool.
 hint_unlock_long	Selle seadme avamiseks sisesta parool. Rakenduse parool krüpteerib sinu identiteedi selles seadmes ja seda ei saadeta kunagi serverisse.
-hint_create	Vali parool ja algoritm. Rakenduse parool krüpteerib sinu identiteedi selles seadmes ja seda ei saadeta kunagi serverisse.
+hint_create	Vali parool. Rakenduse parool krüpteerib sinu identiteedi selles seadmes ja seda ei saadeta kunagi serverisse.
+advanced	Täpsemalt
 hint_import_key	Kleebi privaatvõti ja vali selle algoritm (secp256k1, ed25519 või ecdsa-p256).
 import_existing_key	Impordi olemasolev võti
 create_new_identity	Loo uus identiteet
@@ -89,15 +84,10 @@ unlock_with_biometrics	Ava biomeetriaga
 forgot_password	Unustasid parooli?
 delete_identity	Kustuta identiteet sellest seadmest
 delete_identity_warning	See kustutab sinu identiteedi sellest seadmest. Ilma privaatvõtme ja selle algoritmita ei saa sinu sõnumeid ega kontakte enam kunagi avada. Salvesta enne võti ja algoritm.
-import_keystore_backup	Impordi võtmehoidla varukoopia
-import_backup_body	Kleebi kogu võtmehoidla JSON (fail, mis salvestati nimega ghalbol-keystore.json). Kasuta sama rakenduse parooli, mille sisestad lukustuskuval.
-import	Impordi
-choose_keystore_backup	Vali oma võtmehoidla varukoopia
 still_unlocking	Avamine kestab…
 unlocking	Avamine…
 waiting_for_biometrics	Biomeetria ootel…
 locked_hint	Vestluste nägemiseks sisesta parool. Võrguühendus jääb alles.
-save_backup_first_body	See identiteet on ainult selles seadmes, kuni ekspordid krüpteeritud varukoopia. Salvesta see ning hoia faili ja rakenduse parooli koos.
 search_contacts	Otsi kontakte…
 no_chats_yet	Vestlusi veel pole
 no_chats_body	1:1 vestluse alustamiseks skanni QR või kleebi kutse.
@@ -128,8 +118,6 @@ unmute	Tühista vaigistus
 send_a_file	Saada fail
 joining	Liitumine…
 nav_blocked	Blokeeritud kontaktid — inimesed, keda selles seadmes blokeerisid
-contacts_help_no_chat	Kontakti ümbernimetamiseks või eemaldamiseks ava esmalt vestlus. Ümbernimetamiseks kirjuta väljale Kuvatav nimi uus nimi ja vajuta Salvesta; eemaldamiseks jäta nimi tühjaks ja vajuta Salvesta.
-contacts_help_open_chat	Avatud vestlus: {key}\nKirjuta väljale Kuvatav nimi uus nimi → Salvesta nimetab ümber.\nTühjenda nimi ja vajuta eemaldamiseks Salvesta.
 show_qr_invitation	Kuva QR-kutse
 copy_invitation_link	Kopeeri kutselink
 copy_public_key	Kopeeri avalik võti
@@ -146,9 +134,7 @@ display_name_title	Kuvatav nimi kutsetel
 display_name_help	Valikuline nimi, mida külalised näevad sinu QR-koodi skannides. Salvestatakse selles seadmes.
 your_name_optional	Sinu nimi (valikuline)
 save_display_name	Salvesta kuvatav nimi
-backup_title	Varukoopia ja privaatvõti
 nav_show_key	Kuva privaatvõti
-nav_export_backup	Ekspordi varukoopia
 nav_change_password	Muuda parooli
 enable_biometric_unlock	Luba biomeetriline avamine
 disable_biometric_unlock	Keela biomeetriline avamine
@@ -161,7 +147,7 @@ language_body	Vali selle rakenduse keel. Keelte omakeelsed nimed vajavad rakendu
 current_password	Praegune parool
 new_password	Uus parool
 confirm_new_password	Kinnita uus parool
-paste_keystore_backup	Kleebi võtmehoidla JSON-varukoopia
+public_key	Avalik võti
 display_name	Kuvatav nimi
 custom_status	Kohandatud olek
 status_available	Saadaval
@@ -190,7 +176,6 @@ notify_update_body	Uuendus sulges rakenduse Ghal Bol. Puuduta siin, et rakendus 
 biometric_prompt_title	Ava Ghal Bol
 biometric_prompt_subtitle	Kinnita biomeetriaga
 biometric_use_password	Kasuta parooli
-fmt_error_detail	{reason} ({detail})
 err_camera	Kaamerat ei saanud kasutada.
 err_video	Videot ei saanud saata ega kuvada.
 err_sound	Heli ei saanud salvestada ega esitada.
@@ -216,14 +201,7 @@ msg_key_other_identity	See privaatvõti kuulub teisele identiteedile.
 msg_biometric_not_available	Biomeetriline avamine pole saadaval.
 msg_biometric_enabled	Biomeetriline avamine on lubatud. Saad avada identiteedikuvalt.
 msg_identity_deleted	Identiteet kustutati sellest seadmest
-msg_backup_imported	Varukoopia imporditud
-msg_backup_saved_path	Salvestatud: {path}. Hoia see fail ja rakenduse parool alles. Vanemad varukoopiad kasutavad endiselt parooli, millega need eksporditi.
-msg_backup_saved_downloads	Salvestatud kausta Allalaadimised nimega ghalbol-keystore.json (ka rakenduse failides). Hoia see fail ja rakenduse parool alles. Vanemad varukoopiad kasutavad endiselt parooli, millega need eksporditi.
-msg_backup_file_too_large	Varukoopia fail on suurem kui {mb} MB
-msg_backup_paste_too_large	Kleebitud varukoopia on suurem kui {mb} MB
-msg_paste_keystore_backup	Kleebi võtmehoidla JSON-varukoopia.
-msg_not_a_backup_json	See ei paista olevat Ghal Bol võtmehoidla JSON-varukoopia.
-msg_not_a_backup_file	See fail pole võtmehoidla JSON-varukoopia.
+msg_not_a_copy	See fail ei ole Ghal Boli konto.
 msg_reveal_key_warning	Igaüks, kellel on see võti, saab seda identiteeti kontrollida.
 msg_password_changed	Parool muudetud. Ekspordi uus varukoopia. Vanemad varukoopiad kasutavad endiselt vana parooli.
 msg_enter_current_and_new	Sisesta praegune parool ja uus parool.
@@ -243,12 +221,9 @@ msg_could_not_start_join	Liitumist ei saanud alustada.
 msg_joined	Liitutud: {key}
 msg_contact_added	Kontakt lisatud
 msg_added	Lisatud
-msg_removed	Eemaldatud
-msg_renamed	Ümber nimetatud
 msg_blocked	Blokeeritud
-msg_unblocked	Blokeering eemaldatud
-msg_open_chat_first	Ava esmalt vestlus, seejärel nimeta kontakt ümber või eemalda see.
 msg_invitation_link_empty	Kutselink on tühi.
+msg_own_invitation	See on sinu enda kutse. Saada see inimesele, kellega soovid rääkida.
 msg_invitation_copied	Kutse kopeeritud
 msg_invitation_copied_join	Kutse kopeeritud. Kleebi see teises seadmes jaotises Liitu.
 msg_public_key_copied	Avalik võti kopeeritud
@@ -266,6 +241,7 @@ msg_empty_picture	Pilt on tühi.
 msg_file_path_not_allowed	See failitee pole lubatud.
 msg_chosen_file_too_large	Valitud fail on suurem kui {mb} MB
 msg_file_queued	Fail on järjekorras
+msg_no_app_for_file	Ükski rakendus selles seadmes ei saa seda faili avada.
 msg_downloading	Allalaadimine
 msg_resent	Uuesti saadetud
 msg_opened	Avatud
@@ -365,6 +341,7 @@ copy	Kopeeri
 edit	Muuda
 edited	Muudetud
 not_signed	Allkirjastamata
+not_signed_why	Sellel sõnumil pole allkirja, nii et keegi ei saa hiljem tõestada, kes selle kirjutas. Tavaliselt tähendab see, et see saadeti Ghal Boli vanemast versioonist.
 pin	Kinnita
 unpin	Vabasta
 delete_for_me	Kustuta minu jaoks
@@ -385,5 +362,55 @@ report_body	Kirjuta aadressile {email}, mis juhtus. Võid selle inimese ka bloke
 problem_nav	Ghal Bolil oli probleem — saada aruanne
 problem_body	Aruanne ütleb, kus rakendus tõrkus. Selles pole sõnumeid, nimesid ega võtmeid.
 
+# ——— Copies of the account ———
+copy_settings	Konto tagasisaamine
+copy_title	Kui kaotate selle seadme või eemaldate rakenduse
+copy_intro	Teie konto ja kontaktid on ainult siin. Kellelgi teisel neid pole, isegi mitte meil. Hoidke koopiat, et saaksite need tagasi.
+copy_google	Koopia teie Google’i varukoopias
+copy_google_body	Tuleb ise tagasi, kui Ghal Boli uuesti installite.
+copy_need	Mida vajate
+copy_google_need	Oma Ghal Boli parooli, Google’i kontot ja ekraanilukku selles telefonis.
+copy_who	Kes võiks sellele ligi pääseda
+copy_google_who	Google hoiab koopiat, kuid ei saa seda avada. Google näeb, et kasutate Ghal Boli.
+copy_know	Hea teada
+copy_google_know	Telefon teeb koopia ise, kõige rohkem iga paari tunni järel.
+copy_file	Fail, mida ise hoiate
+copy_file_body	Salvestate selle, kuhu soovite, näiteks arvutisse või mälupulgale.
+copy_file_need	Faili ja oma Ghal Boli parooli. Töötab ka teises telefonis või arvutis.
+copy_file_who	Ainult keegi, kellel on nii fail kui ka teie parool.
+copy_file_know	Hiljem lisatud inimesi selles pole. Salvestage aeg-ajalt uus fail.
+copy_messages	Kaasa oma sõnumid
+copy_messages_body	Kui kõik ei mahu, jäävad alles uusimad. Fotosid ja häälsõnumeid koopias pole. Kõigi jaoks kustutatud sõnum jääb sinna järgmise koopiani.
+copy_advice	Pole kindel? Võtke mõlemad. Kui üks kaob, on teine alles.
+copy_password	Jätke oma parool meelde. Vajate seda koopia avamiseks.
+copy_later	Saate seda igal ajal seadetes muuta.
+copy_keep	Hoia minu koopiat
+copy_none	Jätka ilma koopiata
+copy_none_title	Jätka ilma koopiata?
+copy_none_body	Kui see seade kaob või läheb katki või rakendus eemaldatakse, on teie konto ja kontaktid kadunud. Alustate uue kontoga ja kontaktid peavad teid uuesti lisama. Keegi ei saa neid tagasi tuua, isegi mitte meie.
+copy_go_back	Tagasi koopiat valima
+copy_saved	Viimati salvestatud: {when}
+copy_never	Midagi pole veel salvestatud
+copy_no_lock	Määrake selles telefonis ekraanilukk. Ilma selleta ei lähe koopiat Google’isse.
+copy_new_contacts	Pärast seda lisatud kontakte: {n}. Neid selles failis pole.
+copy_save_file	Salvesta uus fail
+copy_settings_note	Iga koopia avaneb ainult parooliga, mis teil selle tegemise ajal oli.
+copy_explain	Loe, mida kumbki teeb
+copy_welcome	Tere tulemast tagasi
+copy_found	Leidsime teie konto teie Google’i varukoopiast. Selle avamiseks sisestage oma Ghal Boli parool.
+copy_file_found	See on teie kontofail. Sisestage parool, mis teil salvestamise ajal oli.
+copy_open	Ava minu konto
+copy_use_file	Kasuta minu kontofaili
+copy_new_account	Alusta uue kontoga
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol töötab — saad sõnumeid ja kõnesid vastu võtta
+
+# ——— First start ———
+first_start_note	Rakendust valmistatakse ette. See on vajalik ainult pärast paigaldamist või uuendamist.
+
+# ——— A newer version of the Linux package ———
+update_ready	Uus versioon on valmis: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Teine inimene ei kuule sind. Puuduta, et lubada mikrofon.

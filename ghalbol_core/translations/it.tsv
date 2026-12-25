@@ -8,7 +8,6 @@ blocked_short	Bloccati
 delivery_short	Consegna
 app_log	Log dell'app
 private_key	Chiave privata
-backup_short	Backup
 password_short	Password
 about_short	Info
 language	Lingua
@@ -21,6 +20,7 @@ accept	Rispondi
 mute	Muto
 end_call	Chiudi
 block	Blocca contatto
+unblock	Sblocca contatto
 voice_note	Messaggio vocale
 choose_file_short	Scegli file
 send	Invia
@@ -30,6 +30,9 @@ chats	Chat
 invite	Invita
 settings	Impostazioni
 remove	Rimuovi
+rename	Rinomina
+remove_contact	Rimuovi contatto
+remove_contact_body	{name} non sarà più nei tuoi contatti. I messaggi restano su questo dispositivo.
 share	Condividi invito
 paste	Incolla link di invito
 paste_body	Incolla un link ghalbol:// o https://ghalbol.com/connect/.
@@ -45,31 +48,22 @@ delivery	Archivio di consegna
 log	Log dell'app
 key	Chiave privata
 key_body	Inserisci qui sotto la password dell'app, poi mostra la chiave. Fallo solo in un luogo riservato.
-backup	Esporta backup
-backup_body	Salva l'archivio chiavi cifrato. Per sbloccarlo su un altro dispositivo ti serve comunque la password dell'app.
 password	Cambia password
 password_body	Digita la password attuale dell'app, poi due volte quella nuova. I backup precedenti usano ancora la vecchia password, quindi esporta un nuovo backup dopo il cambio.
 about	Informazioni su Ghal Bol
 about_body	Messenger con crittografia end-to-end. Ogni dispositivo conserva la propria cronologia.
 no_status	Nessuno stato impostato
-save_backup	Salva il backup
-save_backup_body	Salva il backup cifrato prima di usare la chat.
 back	Indietro
 join_go	Unisciti
 add_go	Aggiungi contatto
 add_short	Aggiungi
-toggle	Blocca/sblocca
 refresh	Aggiorna
 show_key	Mostra chiave
-save	Salva backup
 change	Cambia password
 save_status	Salva stato
 speaker	Altoparlante
 speaker_off	Altoparlante spento
 call_direct	Diretta
-must_save	Salva il backup prima di continuare.
-enter_password	Inserisci prima la password dell'app per questo backup.
-choose_file	Scegli un file di backup dell'archivio chiavi.
 press_back_again_exit	Premi di nuovo Indietro per uscire
 added	Contatto aggiunto
 saved_prefix	Salvato
@@ -77,7 +71,8 @@ create_identity	Crea identità
 import_identity	Importa identità
 hint_unlock	Inserisci la password per sbloccare questo dispositivo.
 hint_unlock_long	Inserisci la password per sbloccare questo dispositivo. La password dell'app cifra la tua identità su questo dispositivo e non viene mai inviata a un server.
-hint_create	Scegli una password e un algoritmo. La password dell'app cifra la tua identità su questo dispositivo e non viene mai inviata a un server.
+hint_create	Scegli una password. La password dell'app cifra la tua identità su questo dispositivo e non viene mai inviata a un server.
+advanced	Avanzate
 hint_import_key	Incolla una chiave privata e scegli il suo algoritmo (secp256k1, ed25519 o ecdsa-p256).
 import_existing_key	Importa una chiave esistente
 create_new_identity	Crea una nuova identità
@@ -89,15 +84,10 @@ unlock_with_biometrics	Sblocca con biometria
 forgot_password	Password dimenticata?
 delete_identity	Elimina l'identità da questo dispositivo
 delete_identity_warning	Questo elimina la tua identità da questo dispositivo. Senza la chiave privata e il suo algoritmo, i tuoi messaggi e contatti non potranno mai più essere aperti. Salva prima la chiave e l'algoritmo.
-import_keystore_backup	Importa backup dell'archivio chiavi
-import_backup_body	Incolla l'intero JSON dell'archivio chiavi (il file salvato come ghalbol-keystore.json). Usa la stessa password dell'app che inserisci nella schermata di sblocco.
-import	Importa
-choose_keystore_backup	Scegli il backup dell'archivio chiavi
 still_unlocking	Sblocco ancora in corso…
 unlocking	Sblocco in corso…
 waiting_for_biometrics	In attesa della biometria…
 locked_hint	Inserisci la password per vedere le chat. La connessione di rete resta attiva.
-save_backup_first_body	Questa identità esiste solo su questo dispositivo finché non esporti un backup cifrato. Salvalo e conserva il file insieme alla password dell'app.
 search_contacts	Cerca contatti…
 no_chats_yet	Ancora nessuna chat
 no_chats_body	Scansiona un QR o incolla un invito per iniziare una chat 1:1.
@@ -128,8 +118,6 @@ unmute	Riattiva audio
 send_a_file	Invia un file
 joining	Connessione in corso…
 nav_blocked	Contatti bloccati — persone che hai bloccato su questo dispositivo
-contacts_help_no_chat	Apri prima una chat per rinominare o rimuovere quel contatto. Scrivi un nuovo nome in Nome visualizzato, poi Salva per rinominare; lascia il nome vuoto e Salva per rimuovere.
-contacts_help_open_chat	Chat aperta: {key}\nScrivi un nuovo nome in Nome visualizzato → Salva per rinominare.\nCancella il nome e Salva per rimuovere.
 show_qr_invitation	Mostra invito QR
 copy_invitation_link	Copia link di invito
 copy_public_key	Copia chiave pubblica
@@ -146,9 +134,7 @@ display_name_title	Nome visualizzato negli inviti
 display_name_help	Nome facoltativo che gli ospiti vedono quando scansionano il tuo QR. Salvato su questo dispositivo.
 your_name_optional	Il tuo nome (facoltativo)
 save_display_name	Salva nome visualizzato
-backup_title	Backup e chiave privata
 nav_show_key	Mostra chiave privata
-nav_export_backup	Esporta backup
 nav_change_password	Cambia password
 enable_biometric_unlock	Attiva sblocco biometrico
 disable_biometric_unlock	Disattiva sblocco biometrico
@@ -161,7 +147,7 @@ language_body	Scegli la lingua dell'app. I nomi nella scrittura originale richie
 current_password	Password attuale
 new_password	Nuova password
 confirm_new_password	Conferma nuova password
-paste_keystore_backup	Incolla il backup JSON dell'archivio chiavi
+public_key	Chiave pubblica
 display_name	Nome visualizzato
 custom_status	Stato personalizzato
 status_available	Disponibile
@@ -190,7 +176,6 @@ notify_update_body	L'aggiornamento ha chiuso Ghal Bol. Tocca qui per aprirlo e s
 biometric_prompt_title	Sblocca Ghal Bol
 biometric_prompt_subtitle	Conferma con la biometria
 biometric_use_password	Usa la password
-fmt_error_detail	{reason} ({detail})
 err_camera	Impossibile usare la fotocamera.
 err_video	Impossibile inviare o mostrare il video.
 err_sound	Impossibile registrare o riprodurre l'audio.
@@ -216,14 +201,7 @@ msg_key_other_identity	Questa chiave privata appartiene a un'altra identità.
 msg_biometric_not_available	Lo sblocco biometrico non è disponibile.
 msg_biometric_enabled	Sblocco biometrico attivato. Puoi sbloccare dalla schermata dell'identità.
 msg_identity_deleted	Identità eliminata da questo dispositivo
-msg_backup_imported	Backup importato
-msg_backup_saved_path	Salvato in {path}. Conserva questo file e la password dell'app. I backup precedenti usano ancora la password con cui sono stati esportati.
-msg_backup_saved_downloads	Salvato in Download come ghalbol-keystore.json (una copia resta anche nei file dell'app). Conserva questo file e la password dell'app. I backup precedenti usano ancora la password con cui sono stati esportati.
-msg_backup_file_too_large	Il file di backup supera {mb} MB
-msg_backup_paste_too_large	Il backup incollato supera {mb} MB
-msg_paste_keystore_backup	Incolla il backup JSON dell'archivio chiavi.
-msg_not_a_backup_json	Questo non sembra un backup JSON dell'archivio chiavi di Ghal Bol.
-msg_not_a_backup_file	Questo file non è un backup JSON dell'archivio chiavi.
+msg_not_a_copy	Quel file non è un account Ghal Bol.
 msg_reveal_key_warning	Chiunque abbia questa chiave può controllare questa identità.
 msg_password_changed	Password cambiata. Esporta un nuovo backup. I backup precedenti usano ancora la vecchia password.
 msg_enter_current_and_new	Inserisci la password attuale e una nuova password.
@@ -243,12 +221,9 @@ msg_could_not_start_join	Impossibile avviare la connessione.
 msg_joined	Connesso a {key}
 msg_contact_added	Contatto aggiunto
 msg_added	Aggiunto
-msg_removed	Rimosso
-msg_renamed	Rinominato
 msg_blocked	Bloccato
-msg_unblocked	Sbloccato
-msg_open_chat_first	Apri prima una chat, poi rinomina o rimuovi quel contatto.
 msg_invitation_link_empty	Il link di invito è vuoto.
+msg_own_invitation	Questo è il tuo invito. Mandalo alla persona con cui vuoi parlare.
 msg_invitation_copied	Invito copiato
 msg_invitation_copied_join	Invito copiato. Incollalo sull'altro dispositivo in Unisciti.
 msg_public_key_copied	Chiave pubblica copiata
@@ -266,6 +241,7 @@ msg_empty_picture	L'immagine è vuota.
 msg_file_path_not_allowed	Questo percorso di file non è consentito.
 msg_chosen_file_too_large	Il file scelto supera {mb} MB
 msg_file_queued	File in coda
+msg_no_app_for_file	Nessuna app su questo dispositivo può aprire questo file.
 msg_downloading	Download in corso
 msg_resent	Inviato di nuovo
 msg_opened	Aperto
@@ -365,6 +341,7 @@ copy	Copia
 edit	Modifica
 edited	Modificato
 not_signed	Senza firma
+not_signed_why	Questo messaggio non ha una firma, quindi nessuno potrà dimostrare in seguito chi l'ha scritto. Di solito vuol dire che è stato inviato da una versione precedente di Ghal Bol.
 pin	Fissa
 unpin	Non fissare più
 delete_for_me	Elimina per me
@@ -385,5 +362,55 @@ report_body	Scrivi a {email} cosa è successo. Puoi anche bloccare questa person
 problem_nav	Ghal Bol ha avuto un problema: invia un rapporto
 problem_body	Il rapporto dice dove l'app ha avuto l'errore. Non contiene messaggi, nomi o chiavi.
 
+# ——— Copies of the account ———
+copy_settings	Recuperare il tuo account
+copy_title	Se perdi questo dispositivo o rimuovi l'app
+copy_intro	Il tuo account e i tuoi contatti esistono solo qui. Nessun altro li ha, nemmeno noi. Conserva una copia per poterli recuperare.
+copy_google	Copia nel tuo backup di Google
+copy_google_body	Torna da sola quando installi di nuovo Ghal Bol.
+copy_need	Che cosa ti serve
+copy_google_need	La tua password di Ghal Bol, un account Google e un blocco schermo su questo telefono.
+copy_who	Chi potrebbe accedervi
+copy_google_who	Google conserva la copia ma non può aprirla. Google può vedere che usi Ghal Bol.
+copy_know	Buono a sapersi
+copy_google_know	Il telefono fa la copia da solo, al massimo ogni poche ore.
+copy_file	Un file che conservi tu
+copy_file_body	Lo salvi dove vuoi, per esempio su un computer o una chiavetta USB.
+copy_file_need	Il file e la tua password di Ghal Bol. Funziona anche su un altro telefono o un computer.
+copy_file_who	Solo chi ha sia il file sia la tua password.
+copy_file_know	Le persone che aggiungi dopo non ci sono. Salva un nuovo file di tanto in tanto.
+copy_messages	Includi i tuoi messaggi
+copy_messages_body	Se non ci stanno tutti, restano i più recenti. Foto e messaggi vocali non sono nella copia. Un messaggio eliminato per tutti vi resta fino alla copia successiva.
+copy_advice	Non sei sicuro? Prendile entrambe. Se ne perdi una, hai ancora l'altra.
+copy_password	Ricorda la tua password. Ti serve per aprire una copia.
+copy_later	Puoi cambiarlo in qualsiasi momento nelle Impostazioni.
+copy_keep	Conserva la mia copia
+copy_none	Continua senza copia
+copy_none_title	Continua senza copia?
+copy_none_body	Se questo dispositivo si perde o si rompe, o se l'app viene rimossa, il tuo account e i tuoi contatti spariscono. Ricominci con un nuovo account e i tuoi contatti devono aggiungerti di nuovo. Nessuno può restituirteli, nemmeno noi.
+copy_go_back	Torna indietro e scegli una copia
+copy_saved	Ultimo salvataggio: {when}
+copy_never	Ancora niente di salvato
+copy_no_lock	Imposta un blocco schermo su questo telefono. Senza, nessuna copia va a Google.
+copy_new_contacts	Contatti aggiunti da allora: {n}. Non sono in quel file.
+copy_save_file	Salva un nuovo file
+copy_settings_note	Ogni copia si apre solo con la password che avevi quando è stata fatta.
+copy_explain	Leggi che cosa fa ciascuna
+copy_welcome	Bentornato
+copy_found	Abbiamo trovato il tuo account nel tuo backup di Google. Inserisci la tua password di Ghal Bol per aprirlo.
+copy_file_found	Questo è il file del tuo account. Inserisci la password che avevi quando l'hai salvato.
+copy_open	Apri il mio account
+copy_use_file	Usa il file del mio account
+copy_new_account	Inizia con un nuovo account
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol è attivo: puoi ricevere messaggi e chiamate
+
+# ——— First start ———
+first_start_note	Preparazione dell'app in corso. Serve solo dopo l'installazione o un aggiornamento.
+
+# ——— A newer version of the Linux package ———
+update_ready	È pronta una nuova versione: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	L'altra persona non ti sente. Tocca per consentire il microfono.

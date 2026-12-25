@@ -8,7 +8,6 @@ blocked_short	Geblokkeerd
 delivery_short	Bezorging
 app_log	App-logboek
 private_key	Privésleutel
-backup_short	Back-up
 password_short	Wachtwoord
 about_short	Over
 language	Taal
@@ -21,6 +20,7 @@ accept	Opnemen
 mute	Dempen
 end_call	Ophangen
 block	Blokkeren
+unblock	Deblokkeren
 voice_note	Spraakbericht
 choose_file_short	Bestand kiezen
 send	Versturen
@@ -30,6 +30,9 @@ chats	Chats
 invite	Uitnodigen
 settings	Instellingen
 remove	Verwijderen
+rename	Naam wijzigen
+remove_contact	Contact verwijderen
+remove_contact_body	{name} staat dan niet meer in je contacten. De berichten blijven op dit apparaat.
 share	Uitnodiging delen
 paste	Uitnodigingslink plakken
 paste_body	Plak een ghalbol://- of https://ghalbol.com/connect/-link.
@@ -45,31 +48,22 @@ delivery	Bezorgopslag
 log	App-logboek
 key	Privésleutel
 key_body	Voer hieronder je app-wachtwoord in en toon dan de sleutel. Doe dit alleen op een plek waar niemand meekijkt.
-backup	Back-up exporteren
-backup_body	Slaat de versleutelde sleutelopslag op. Om die op een ander apparaat te ontgrendelen heb je nog steeds je app-wachtwoord nodig.
 password	Wachtwoord wijzigen
 password_body	Typ je huidige app-wachtwoord en daarna twee keer het nieuwe wachtwoord. Oudere back-ups gebruiken nog het oude wachtwoord, dus exporteer daarna een nieuwe back-up.
 about	Over Ghal Bol
 about_body	End-to-end versleutelde messenger. Elk apparaat bewaart zijn eigen gespreksgeschiedenis.
 no_status	Geen status ingesteld
-save_backup	Back-up opslaan
-save_backup_body	Sla de versleutelde back-up op voordat je gaat chatten.
 back	Terug
 join_go	Deelnemen
 add_go	Contact toevoegen
 add_short	Toevoegen
-toggle	Blokkering wisselen
 refresh	Vernieuwen
 show_key	Sleutel tonen
-save	Back-up opslaan
 change	Wachtwoord wijzigen
 save_status	Status opslaan
 speaker	Luidspreker
 speaker_off	Luidspreker uit
 call_direct	Direct
-must_save	Sla de back-up op voordat je verdergaat.
-enter_password	Voer eerst het app-wachtwoord voor deze back-up in.
-choose_file	Kies een back-upbestand van de sleutelopslag.
 press_back_again_exit	Druk nogmaals op Terug om af te sluiten
 added	Contact toegevoegd
 saved_prefix	Opgeslagen
@@ -77,7 +71,8 @@ create_identity	Identiteit maken
 import_identity	Identiteit importeren
 hint_unlock	Voer je wachtwoord in om dit apparaat te ontgrendelen.
 hint_unlock_long	Voer je wachtwoord in om dit apparaat te ontgrendelen. Het app-wachtwoord versleutelt je identiteit op dit apparaat en wordt nooit naar een server gestuurd.
-hint_create	Kies een wachtwoord en een algoritme. Het app-wachtwoord versleutelt je identiteit op dit apparaat en wordt nooit naar een server gestuurd.
+hint_create	Kies een wachtwoord. Het app-wachtwoord versleutelt je identiteit op dit apparaat en wordt nooit naar een server gestuurd.
+advanced	Geavanceerd
 hint_import_key	Plak een privésleutel en kies het algoritme ervan (secp256k1, ed25519 of ecdsa-p256).
 import_existing_key	Bestaande sleutel importeren
 create_new_identity	Nieuwe identiteit maken
@@ -89,15 +84,10 @@ unlock_with_biometrics	Ontgrendelen met biometrie
 forgot_password	Wachtwoord vergeten?
 delete_identity	Identiteit op dit apparaat verwijderen
 delete_identity_warning	Hiermee wordt je identiteit van dit apparaat verwijderd. Zonder je privésleutel en het bijbehorende algoritme kunnen je berichten en contacten nooit meer worden geopend. Bewaar eerst de sleutel en het algoritme.
-import_keystore_backup	Back-up van sleutelopslag importeren
-import_backup_body	Plak de volledige JSON van de sleutelopslag (het bestand dat is opgeslagen als ghalbol-keystore.json). Gebruik hetzelfde app-wachtwoord als op het ontgrendelscherm.
-import	Importeren
-choose_keystore_backup	Kies je back-up van de sleutelopslag
 still_unlocking	Nog bezig met ontgrendelen…
 unlocking	Ontgrendelen…
 waiting_for_biometrics	Wachten op biometrie…
 locked_hint	Voer je wachtwoord in om je chats te zien. De netwerkverbinding blijft actief.
-save_backup_first_body	Deze identiteit bestaat alleen op dit apparaat totdat je een versleutelde back-up exporteert. Sla die op en bewaar het bestand samen met je app-wachtwoord.
 search_contacts	Contacten zoeken…
 no_chats_yet	Nog geen chats
 no_chats_body	Scan een QR-code of plak een uitnodiging om een 1:1-chat te starten.
@@ -128,8 +118,6 @@ unmute	Dempen opheffen
 send_a_file	Bestand versturen
 joining	Deelnemen…
 nav_blocked	Geblokkeerde contacten — mensen die je op dit apparaat hebt geblokkeerd
-contacts_help_no_chat	Open eerst een chat om dat contact te hernoemen of te verwijderen. Typ een nieuwe naam bij Weergavenaam en tik op Opslaan om te hernoemen; laat de naam leeg en tik op Opslaan om te verwijderen.
-contacts_help_open_chat	Open chat: {key}\nTyp een nieuwe naam bij Weergavenaam → Opslaan om te hernoemen.\nMaak de naam leeg en tik op Opslaan om te verwijderen.
 show_qr_invitation	QR-uitnodiging tonen
 copy_invitation_link	Uitnodigingslink kopiëren
 copy_public_key	Openbare sleutel kopiëren
@@ -146,9 +134,7 @@ display_name_title	Weergavenaam in uitnodigingen
 display_name_help	Optionele naam die gasten zien als ze je QR-code scannen. Wordt op dit apparaat opgeslagen.
 your_name_optional	Je naam (optioneel)
 save_display_name	Weergavenaam opslaan
-backup_title	Back-up en privésleutel
 nav_show_key	Privésleutel tonen
-nav_export_backup	Back-up exporteren
 nav_change_password	Wachtwoord wijzigen
 enable_biometric_unlock	Biometrisch ontgrendelen inschakelen
 disable_biometric_unlock	Biometrisch ontgrendelen uitschakelen
@@ -161,7 +147,7 @@ language_body	Kies de taal van deze app. Namen in het eigen schrift hebben de me
 current_password	Huidig wachtwoord
 new_password	Nieuw wachtwoord
 confirm_new_password	Nieuw wachtwoord bevestigen
-paste_keystore_backup	JSON-back-up van sleutelopslag plakken
+public_key	Openbare sleutel
 display_name	Weergavenaam
 custom_status	Eigen status
 status_available	Beschikbaar
@@ -190,7 +176,6 @@ notify_update_body	De update heeft Ghal Bol gesloten. Tik hier om de app te open
 biometric_prompt_title	Ghal Bol ontgrendelen
 biometric_prompt_subtitle	Bevestig met biometrie
 biometric_use_password	Wachtwoord gebruiken
-fmt_error_detail	{reason} ({detail})
 err_camera	De camera kon niet worden gebruikt.
 err_video	De video kon niet worden verstuurd of getoond.
 err_sound	Geluid kon niet worden opgenomen of afgespeeld.
@@ -216,14 +201,7 @@ msg_key_other_identity	Deze privésleutel hoort bij een andere identiteit.
 msg_biometric_not_available	Biometrisch ontgrendelen is niet beschikbaar.
 msg_biometric_enabled	Biometrisch ontgrendelen is ingeschakeld. Je kunt ontgrendelen vanaf het identiteitsscherm.
 msg_identity_deleted	Identiteit van dit apparaat verwijderd
-msg_backup_imported	Back-up geïmporteerd
-msg_backup_saved_path	Opgeslagen in {path}. Bewaar dit bestand en je app-wachtwoord. Oudere back-ups gebruiken nog het wachtwoord waarmee ze zijn geëxporteerd.
-msg_backup_saved_downloads	Opgeslagen in Downloads als ghalbol-keystore.json (ook bewaard in de app-bestanden). Bewaar dit bestand en je app-wachtwoord. Oudere back-ups gebruiken nog het wachtwoord waarmee ze zijn geëxporteerd.
-msg_backup_file_too_large	Back-upbestand is groter dan {mb} MB
-msg_backup_paste_too_large	Geplakte back-up is groter dan {mb} MB
-msg_paste_keystore_backup	Plak de JSON-back-up van de sleutelopslag.
-msg_not_a_backup_json	Dit lijkt geen JSON-back-up van een Ghal Bol-sleutelopslag.
-msg_not_a_backup_file	Dit bestand is geen JSON-back-up van een sleutelopslag.
+msg_not_a_copy	Dat bestand is geen Ghal Bol-account.
 msg_reveal_key_warning	Iedereen met deze sleutel kan deze identiteit overnemen.
 msg_password_changed	Wachtwoord gewijzigd. Exporteer een nieuwe back-up. Oudere back-ups gebruiken nog het oude wachtwoord.
 msg_enter_current_and_new	Voer het huidige wachtwoord en een nieuw wachtwoord in.
@@ -243,12 +221,9 @@ msg_could_not_start_join	Deelnemen kon niet worden gestart.
 msg_joined	Deelgenomen: {key}
 msg_contact_added	Contact toegevoegd
 msg_added	Toegevoegd
-msg_removed	Verwijderd
-msg_renamed	Hernoemd
 msg_blocked	Geblokkeerd
-msg_unblocked	Gedeblokkeerd
-msg_open_chat_first	Open eerst een chat en hernoem of verwijder dan dat contact.
 msg_invitation_link_empty	Uitnodigingslink is leeg.
+msg_own_invitation	Dit is je eigen uitnodiging. Stuur hem naar de persoon met wie je wilt praten.
 msg_invitation_copied	Uitnodiging gekopieerd
 msg_invitation_copied_join	Uitnodiging gekopieerd. Plak die op het andere apparaat onder Deelnemen.
 msg_public_key_copied	Openbare sleutel gekopieerd
@@ -266,6 +241,7 @@ msg_empty_picture	De afbeelding is leeg.
 msg_file_path_not_allowed	Dat bestandspad is niet toegestaan.
 msg_chosen_file_too_large	Het gekozen bestand is groter dan {mb} MB
 msg_file_queued	Bestand in wachtrij
+msg_no_app_for_file	Geen app op dit apparaat kan dit bestand openen.
 msg_downloading	Downloaden
 msg_resent	Opnieuw verstuurd
 msg_opened	Geopend
@@ -365,6 +341,7 @@ copy	Kopiëren
 edit	Bewerken
 edited	Bewerkt
 not_signed	Niet ondertekend
+not_signed_why	Dit bericht heeft geen handtekening, dus niemand kan later bewijzen wie het schreef. Meestal betekent dat dat het met een oudere versie van Ghal Bol is verstuurd.
 pin	Vastzetten
 unpin	Losmaken
 delete_for_me	Voor mij verwijderen
@@ -385,5 +362,55 @@ report_body	Schrijf naar {email} wat er is gebeurd. Je kunt deze persoon ook blo
 problem_nav	Ghal Bol had een probleem — stuur een rapport
 problem_body	Het rapport zegt waar de app is vastgelopen. Er staan geen berichten, namen of sleutels in.
 
+# ——— Copies of the account ———
+copy_settings	Je account terugkrijgen
+copy_title	Als je dit apparaat kwijtraakt of de app verwijdert
+copy_intro	Je account en contacten bestaan alleen hier. Niemand anders heeft ze, ook wij niet. Bewaar een kopie, zodat je ze terug kunt krijgen.
+copy_google	Kopie in je Google-back-up
+copy_google_body	Komt vanzelf terug als je Ghal Bol opnieuw installeert.
+copy_need	Wat je nodig hebt
+copy_google_need	Je Ghal Bol-wachtwoord, een Google-account en een schermvergrendeling op deze telefoon.
+copy_who	Wie erbij zou kunnen
+copy_google_who	Google bewaart de kopie, maar kan die niet openen. Google kan zien dat je Ghal Bol gebruikt.
+copy_know	Goed om te weten
+copy_google_know	De telefoon maakt de kopie vanzelf, hoogstens om de paar uur.
+copy_file	Een bestand dat je bewaart
+copy_file_body	Je slaat het op waar je wilt, bijvoorbeeld op een computer of USB-stick.
+copy_file_need	Het bestand en je Ghal Bol-wachtwoord. Het werkt ook op een andere telefoon of een computer.
+copy_file_who	Alleen iemand die zowel het bestand als je wachtwoord heeft.
+copy_file_know	Mensen die je later toevoegt, staan er niet in. Sla af en toe een nieuw bestand op.
+copy_messages	Je berichten meenemen
+copy_messages_body	Als niet alles past, blijven de nieuwste. Foto's en spraakberichten zitten niet in de kopie. Een bericht dat voor iedereen is verwijderd, blijft erin tot de volgende kopie.
+copy_advice	Twijfel je? Neem ze allebei. Raakt er een kwijt, dan heb je de andere nog.
+copy_password	Onthoud je wachtwoord. Je hebt het nodig om een kopie te openen.
+copy_later	Je kunt dit altijd wijzigen in Instellingen.
+copy_keep	Mijn kopie bewaren
+copy_none	Doorgaan zonder kopie
+copy_none_title	Doorgaan zonder kopie?
+copy_none_body	Als dit apparaat kwijt of kapot raakt, of als de app wordt verwijderd, zijn je account en contacten weg. Je begint met een nieuw account en je contacten moeten je opnieuw toevoegen. Niemand kan ze voor je terughalen, ook wij niet.
+copy_go_back	Terug en een kopie kiezen
+copy_saved	Laatst opgeslagen: {when}
+copy_never	Nog niets opgeslagen
+copy_no_lock	Stel een schermvergrendeling in op deze telefoon. Zonder gaat er geen kopie naar Google.
+copy_new_contacts	Sindsdien toegevoegde contacten: {n}. Ze staan niet in dat bestand.
+copy_save_file	Nieuw bestand opslaan
+copy_settings_note	Elke kopie opent alleen met het wachtwoord dat je had toen die werd gemaakt.
+copy_explain	Lees wat ze allebei doen
+copy_welcome	Welkom terug
+copy_found	We hebben je account gevonden in je Google-back-up. Voer je Ghal Bol-wachtwoord in om het te openen.
+copy_file_found	Dit is je accountbestand. Voer het wachtwoord in dat je had toen je het opsloeg.
+copy_open	Mijn account openen
+copy_use_file	Mijn accountbestand gebruiken
+copy_new_account	Beginnen met een nieuw account
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol staat aan — je kunt berichten en oproepen ontvangen
+
+# ——— First start ———
+first_start_note	De app wordt klaargemaakt. Dit is alleen nodig na het installeren of bijwerken.
+
+# ——— A newer version of the Linux package ———
+update_ready	Er is een nieuwe versie klaar: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	De ander hoort je niet. Tik om de microfoon toe te staan.

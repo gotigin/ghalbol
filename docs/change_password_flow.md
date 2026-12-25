@@ -21,7 +21,8 @@ Settings → **Change password**
    password unlocks the keystore, rewraps the same secret under the new password
    (`create_keystore_v1_from_secret_with_algorithm`), and atomically saves it.
 5. The in-process session is reinstalled with the new password so the node keeps running.
-6. The user is reminded that **older exported backups still need the OLD password**.
+6. The copy in the Google backup is made again with the new password. The user is reminded that
+   **older account files still need the OLD password** ([ACCOUNT_COPY.md](ACCOUNT_COPY.md)).
 
 ## Ownership
 

@@ -606,7 +606,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
         return changed;
     }
     match append_if_new(ns, &conv_key, line) {
-        Ok(()) => {
+        Ok(_) => {
             flow_log::info(
                 "DM/store",
                 format!(
@@ -801,7 +801,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
         return changed;
     }
     match append_if_new(ns, &conv_key, line) {
-        Ok(()) => {
+        Ok(_) => {
             flow_log::info(
                 "DM/store",
                 format!(
@@ -974,7 +974,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
         return changed;
     }
     match append_if_new(ns, &conv_key, line) {
-        Ok(()) => {
+        Ok(_) => {
             flow_log::info(
                 "DM/store",
                 format!("transcript append inbound attachment id={msg_id} conv={conv_key}"),
@@ -1153,7 +1153,7 @@ fn now_ms() -> i64 {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::app_paths::configure_android_data_directory;
     use crate::contacts_v1::find_by_public_key;
@@ -1163,7 +1163,7 @@ mod tests {
 
     const PK_A: &str = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
 
-    struct IsolatedStore {
+    pub(crate) struct IsolatedStore {
         _temp: TempDir,
         // Held for the whole test: the data dir + handler-context namespace are
         // process-global, so two of these tests running in parallel would clobber
@@ -1171,7 +1171,7 @@ mod tests {
         _guard: std::sync::MutexGuard<'static, ()>,
     }
 
-    fn isolated_store(ns: &str) -> IsolatedStore {
+    pub(crate) fn isolated_store(ns: &str) -> IsolatedStore {
         let guard = crate::app_paths::test_storage_isolation_lock()
             .lock()
             .unwrap_or_else(|e| e.into_inner());
@@ -1831,6 +1831,29 @@ mod tests {
         crate::host::set_blocked(NS, PK_A, true).unwrap();
         assert!(!says("blocked"));
         assert_eq!(shown().as_deref(), Some("at home"));
+        clear_p2p_handler_context();
+    }
+
+    #[test]
+    fn a_missed_call_is_announced_once_and_never_after_decline_or_for_blocked_people() {
+        use crate::call_history::record_ring_outcome;
+        let _store = isolated_store("test.missed.call");
+        crate::message_notify::test_reset_inbound_notify_counts();
+        let shown = || crate::message_notify::test_inbound_notify_count(&format!("call:{PK_A}"));
+        record_ring_outcome("rang-out", PK_A, false, "missed");
+        record_ring_outcome("rang-out", PK_A, false, "remote_hangup");
+        assert_eq!(shown(), 1);
+        record_ring_outcome("they-hung-up", PK_A, true, "remote_hangup");
+        assert_eq!(shown(), 2);
+        record_ring_outcome("declined", PK_A, false, "rejected");
+        record_ring_outcome("declined", PK_A, false, "remote_hangup");
+        record_ring_outcome("mine", PK_A, false, "no_answer");
+        assert_eq!(shown(), 2);
+        crate::host::add_contact("test.missed.call", PK_A, None).unwrap();
+        crate::host::set_blocked("test.missed.call", PK_A, true).unwrap();
+        record_ring_outcome("blocked", PK_A, false, "missed");
+        assert_eq!(shown(), 2);
+        crate::message_notify::test_reset_inbound_notify_counts();
         clear_p2p_handler_context();
     }
 

@@ -51,7 +51,7 @@ We may stop operating the default coordination or delivery servers for abuse or 
 
 ## Your responsibilities
 
-- Keep the app password and keystore backups confidential
+- Keep the app password, account files and your private key confidential
 - Choose who receives your invite link or QR
 - Maintain your own backups of anything you need after uninstall
 

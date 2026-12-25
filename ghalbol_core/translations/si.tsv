@@ -10,7 +10,6 @@ blocked_short	අවහිර කළ
 delivery_short	බෙදාහැරීම
 app_log	යෙදුම් ලොගය
 private_key	පෞද්ගලික යතුර
-backup_short	උපස්ථය
 password_short	මුරපදය
 about_short	පිළිබඳව
 language	භාෂාව
@@ -23,6 +22,7 @@ accept	පිළිගන්න
 mute	නිහඬ කරන්න
 end_call	ඇමතුම අවසන් කරන්න
 block	අවහිර කරන්න
+unblock	අවහිරය ඉවත් කරන්න
 voice_note	හඬ සටහන
 choose_file_short	ගොනුව තෝරන්න
 send	යවන්න
@@ -34,6 +34,9 @@ settings	සැකසීම්
 
 # ——— Sheets ———
 remove	ඉවත් කරන්න
+rename	නම වෙනස් කරන්න
+remove_contact	සම්බන්ධතාව ඉවත් කරන්න
+remove_contact_body	{name} තවදුරටත් ඔබේ සම්බන්ධතාවල නොසිටී. පණිවිඩ මෙම උපාංගයේ පවතී.
 share	ආරාධනාව බෙදාගන්න
 paste	ආරාධනා සබැඳිය අලවන්න
 paste_body	ghalbol:// හෝ https://ghalbol.com/connect/ සබැඳියක් අලවන්න.
@@ -49,31 +52,22 @@ delivery	බෙදාහැරීමේ ගබඩාව
 log	යෙදුම් ලොගය
 key	පෞද්ගලික යතුර
 key_body	පහතින් ඔබේ යෙදුම් මුරපදය ඇතුළත් කර, පසුව යතුර පෙන්වන්න. මෙය කරන්න පෞද්ගලික ස්ථානයක පමණි.
-backup	උපස්ථය අපනයනය කරන්න
-backup_body	සංකේතනය කළ යතුරු ගබඩාව සුරකියි. වෙනත් උපාංගයක එය විවෘත කිරීමට ඔබේ යෙදුම් මුරපදය තවමත් අවශ්‍යයි.
 password	මුරපදය වෙනස් කරන්න
 password_body	ඔබේ වත්මන් යෙදුම් මුරපදය ඇතුළත් කර, පසුව නව මුරපදය දෙවරක් ඇතුළත් කරන්න. පැරණි උපස්ථ තවමත් පැරණි මුරපදය භාවිත කරයි, එබැවින් මෙයින් පසු නව උපස්ථයක් අපනයනය කරන්න.
 about	Ghal Bol පිළිබඳව
 about_body	අන්ත සිට අන්තය දක්වා සංකේතනය කළ පණිවිඩ යෙදුමකි. සෑම උපාංගයක්ම තමන්ගේම සංවාද වාර්තාව තබා ගනී.
 no_status	තත්ත්වයක් සකසා නැත
-save_backup	ඔබේ උපස්ථය සුරකින්න
-save_backup_body	කතාබහ භාවිත කිරීමට පෙර සංකේතනය කළ උපස්ථය සුරකින්න.
 back	ආපසු
 join_go	සම්බන්ධ වන්න
 add_go	සම්බන්ධතාව එක් කරන්න
 add_short	එක් කරන්න
-toggle	අවහිරය මාරු කරන්න
 refresh	යාවත්කාලීන කරන්න
 show_key	යතුර පෙන්වන්න
-save	උපස්ථය සුරකින්න
 change	මුරපදය වෙනස් කරන්න
 save_status	තත්ත්වය සුරකින්න
 speaker	ස්පීකරය
 speaker_off	ස්පීකරය අක්‍රියයි
 call_direct	සෘජු
-must_save	ඉදිරියට යාමට පෙර උපස්ථය සුරකින්න.
-enter_password	මුලින්ම මෙම උපස්ථයේ යෙදුම් මුරපදය ඇතුළත් කරන්න.
-choose_file	යතුරු ගබඩා උපස්ථ ගොනුවක් තෝරන්න.
 press_back_again_exit	පිටවීමට නැවත ආපසු බොත්තම ඔබන්න
 added	සම්බන්ධතාව එක් කළා
 saved_prefix	සුරැකිණි
@@ -83,7 +77,8 @@ create_identity	අනන්‍යතාවක් සාදන්න
 import_identity	අනන්‍යතාව ආයාත කරන්න
 hint_unlock	මෙම උපාංගයේ අගුළු හැරීමට ඔබේ මුරපදය ඇතුළත් කරන්න.
 hint_unlock_long	මෙම උපාංගයේ අගුළු හැරීමට ඔබේ මුරපදය ඇතුළත් කරන්න. යෙදුම් මුරපදය ඔබේ අනන්‍යතාව මෙම උපාංගයේ සංකේතනය කරන අතර එය කිසිදා සේවාදායකයකට යවනු නොලැබේ.
-hint_create	මුරපදයක් සහ ඇල්ගොරිතමයක් තෝරන්න. යෙදුම් මුරපදය ඔබේ අනන්‍යතාව මෙම උපාංගයේ සංකේතනය කරන අතර එය කිසිදා සේවාදායකයකට යවනු නොලැබේ.
+hint_create	මුරපදයක් තෝරන්න. යෙදුම් මුරපදය ඔබේ අනන්‍යතාව මෙම උපාංගයේ සංකේතනය කරන අතර එය කිසිදා සේවාදායකයකට යවනු නොලැබේ.
+advanced	උසස් විකල්ප
 hint_import_key	පෞද්ගලික යතුරක් අලවා එහි ඇල්ගොරිතමය තෝරන්න (secp256k1, ed25519 හෝ ecdsa-p256).
 import_existing_key	පවතින යතුරක් ආයාත කරන්න
 create_new_identity	නව අනන්‍යතාවක් සාදන්න
@@ -95,15 +90,10 @@ unlock_with_biometrics	ජෛවමිතික ලෙස අගුළු හර
 forgot_password	මුරපදය අමතකද?
 delete_identity	මෙම උපාංගයේ අනන්‍යතාව මකන්න
 delete_identity_warning	මෙය ඔබේ අනන්‍යතාව මෙම උපාංගයෙන් මකා දමයි. ඔබේ පෞද්ගලික යතුර සහ එහි ඇල්ගොරිතමය නොමැතිව ඔබේ පණිවිඩ සහ සම්බන්ධතා නැවත කිසිදා විවෘත කළ නොහැක. පළමුව යතුර සහ ඇල්ගොරිතමය සුරකින්න.
-import_keystore_backup	යතුරු ගබඩා උපස්ථය ආයාත කරන්න
-import_backup_body	සම්පූර්ණ යතුරු ගබඩා JSON අලවන්න (ghalbol-keystore.json ලෙස සුරැකූ ගොනුව). අගුළු හැරීමේ තිරයේ ඔබ ඇතුළත් කරන එකම යෙදුම් මුරපදය භාවිත කරන්න.
-import	ආයාත කරන්න
-choose_keystore_backup	ඔබේ යතුරු ගබඩා උපස්ථය තෝරන්න
 still_unlocking	තවමත් අගුළු හරිමින්…
 unlocking	අගුළු හරිමින්…
 waiting_for_biometrics	ජෛවමිතික තහවුරුව සඳහා රැඳී සිටිමින්…
 locked_hint	කතාබහ පෙන්වීමට ඔබේ මුරපදය ඇතුළත් කරන්න. ජාලය සම්බන්ධව පවතී.
-save_backup_first_body	ඔබ සංකේතනය කළ උපස්ථයක් අපනයනය කරන තුරු මෙම අනන්‍යතාව පවතින්නේ මෙම උපාංගයේ පමණි. එය සුරකින්න, ඉන්පසු ගොනුව සහ ඔබේ යෙදුම් මුරපදය එකට තබා ගන්න.
 
 # ——— Hub, chats and contacts ———
 search_contacts	සම්බන්ධතා සොයන්න…
@@ -136,8 +126,6 @@ unmute	හඬ සක්‍රිය කරන්න
 send_a_file	ගොනුවක් යවන්න
 joining	සම්බන්ධ වෙමින්…
 nav_blocked	අවහිර කළ සම්බන්ධතා — ඔබ මෙම උපාංගයේ අවහිර කළ අය
-contacts_help_no_chat	සම්බන්ධතාවක නම වෙනස් කිරීමට හෝ ඉවත් කිරීමට මුලින්ම එහි කතාබහ විවෘත කරන්න. නම වෙනස් කිරීමට «පෙන්වන නම» තුළ නව නමක් ලියා «සුරකින්න» ඔබන්න; ඉවත් කිරීමට නම හිස්ව තබා «සුරකින්න» ඔබන්න.
-contacts_help_open_chat	විවෘත කතාබහ: {key}\nනම වෙනස් කිරීමට «පෙන්වන නම» තුළ නව නමක් ලියන්න → «සුරකින්න».\nඉවත් කිරීමට නම මකා «සුරකින්න».
 
 # ——— Invite ———
 show_qr_invitation	QR ආරාධනාව පෙන්වන්න
@@ -158,9 +146,7 @@ display_name_title	ආරාධනාවල පෙන්වන නම
 display_name_help	ඔබේ QR ස්කෑන් කරන අමුත්තන්ට පෙනෙන අත්‍යවශ්‍ය නොවන නමක්. මෙම උපාංගයේ සුරැකේ.
 your_name_optional	ඔබේ නම (අත්‍යවශ්‍ය නැත)
 save_display_name	පෙන්වන නම සුරකින්න
-backup_title	උපස්ථය සහ පෞද්ගලික යතුර
 nav_show_key	පෞද්ගලික යතුර පෙන්වන්න
-nav_export_backup	උපස්ථය අපනයනය කරන්න
 nav_change_password	මුරපදය වෙනස් කරන්න
 enable_biometric_unlock	ජෛවමිතික අගුළු හැරීම සක්‍රිය කරන්න
 disable_biometric_unlock	ජෛවමිතික අගුළු හැරීම අක්‍රිය කරන්න
@@ -173,7 +159,7 @@ language_body	මෙම යෙදුම සඳහා භාෂාව තෝර�
 current_password	වත්මන් මුරපදය
 new_password	නව මුරපදය
 confirm_new_password	නව මුරපදය තහවුරු කරන්න
-paste_keystore_backup	යතුරු ගබඩා JSON උපස්ථය අලවන්න
+public_key	පොදු යතුර
 display_name	පෙන්වන නම
 custom_status	අභිරුචි තත්ත්වය
 status_available	සූදානම්
@@ -205,8 +191,7 @@ biometric_prompt_title	Ghal Bol අගුළු හරින්න
 biometric_prompt_subtitle	ජෛවමිතික ලෙස තහවුරු කරන්න
 biometric_use_password	මුරපදය භාවිත කරන්න
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	කැමරාව භාවිත කළ නොහැකි විය.
 err_video	වීඩියෝව යැවීමට හෝ පෙන්වීමට නොහැකි විය.
 err_sound	ශබ්දය පටිගත කිරීමට හෝ වාදනය කිරීමට නොහැකි විය.
@@ -234,14 +219,7 @@ msg_key_other_identity	මෙම පෞද්ගලික යතුර වෙන
 msg_biometric_not_available	ජෛවමිතික අගුළු හැරීම ලබාගත නොහැක.
 msg_biometric_enabled	ජෛවමිතික අගුළු හැරීම සක්‍රියයි. අනන්‍යතා තිරයෙන් අගුළු හැරිය හැක.
 msg_identity_deleted	අනන්‍යතාව මෙම උපාංගයෙන් මකා දමන ලදී
-msg_backup_imported	උපස්ථය ආයාත කළා
-msg_backup_saved_path	{path} තුළ සුරැකිණි. මෙම ගොනුව සහ ඔබේ යෙදුම් මුරපදය තබා ගන්න. පැරණි උපස්ථ ඒවා අපනයනය කළ විට තිබූ මුරපදයම භාවිත කරයි.
-msg_backup_saved_downloads	බාගැනීම් ෆෝල්ඩරයට ghalbol-keystore.json ලෙස සුරැකිණි (යෙදුම් ගොනු තුළද තබා ඇත). මෙම ගොනුව සහ ඔබේ යෙදුම් මුරපදය තබා ගන්න. පැරණි උපස්ථ ඒවා අපනයනය කළ විට තිබූ මුරපදයම භාවිත කරයි.
-msg_backup_file_too_large	උපස්ථ ගොනුව {mb} MB ට වඩා විශාලයි
-msg_backup_paste_too_large	අලවන ලද උපස්ථය {mb} MB ට වඩා විශාලයි
-msg_paste_keystore_backup	යතුරු ගබඩා JSON උපස්ථය අලවන්න.
-msg_not_a_backup_json	එය Ghal Bol යතුරු ගබඩා උපස්ථ JSON එකක් ලෙස නොපෙනේ.
-msg_not_a_backup_file	එම ගොනුව යතුරු ගබඩා උපස්ථ JSON එකක් නොවේ.
+msg_not_a_copy	එම ගොනුව Ghal Bol ගිණුමක් නොවේ.
 msg_reveal_key_warning	මෙම යතුර ඇති ඕනෑම අයෙකුට මෙම අනන්‍යතාව පාලනය කළ හැක.
 msg_password_changed	මුරපදය වෙනස් කළා. නව උපස්ථයක් අපනයනය කරන්න. පැරණි උපස්ථ තවමත් පැරණි මුරපදය භාවිත කරයි.
 msg_enter_current_and_new	වත්මන් මුරපදය සහ නව මුරපදයක් ඇතුළත් කරන්න.
@@ -261,12 +239,9 @@ msg_could_not_start_join	සම්බන්ධ වීම ආරම්භ කළ 
 msg_joined	{key} හා සම්බන්ධ විය
 msg_contact_added	සම්බන්ධතාව එක් කළා
 msg_added	එක් කළා
-msg_removed	ඉවත් කළා
-msg_renamed	නම වෙනස් කළා
 msg_blocked	අවහිර කළා
-msg_unblocked	අවහිරය ඉවත් කළා
-msg_open_chat_first	මුලින්ම කතාබහක් විවෘත කරන්න, ඉන්පසු එම සම්බන්ධතාවේ නම වෙනස් කරන්න හෝ ඉවත් කරන්න.
 msg_invitation_link_empty	ආරාධනා සබැඳිය හිස්ය.
+msg_own_invitation	මෙය ඔබේම ආරාධනාවයි. ඔබ කතා කිරීමට කැමති පුද්ගලයාට එය යවන්න.
 msg_invitation_copied	ආරාධනාව පිටපත් කළා
 msg_invitation_copied_join	ආරාධනාව පිටපත් කළා. අනෙක් උපාංගයේ «සම්බන්ධ වන්න» යටතේ එය අලවන්න.
 msg_public_key_copied	පොදු යතුර පිටපත් කළා
@@ -284,6 +259,7 @@ msg_empty_picture	පින්තූරය හිස්ය.
 msg_file_path_not_allowed	එම ගොනු මාර්ගයට ඉඩ නැත.
 msg_chosen_file_too_large	තෝරාගත් ගොනුව {mb} MB ට වඩා විශාලයි
 msg_file_queued	ගොනුව පෝලිමට එක් කළා
+msg_no_app_for_file	මෙම උපාංගයේ මෙම ගොනුව විවෘත කළ හැකි යෙදුමක් නැත.
 msg_downloading	බාගනිමින්
 msg_resent	නැවත යැව්වා
 msg_opened	විවෘත කළා
@@ -387,6 +363,7 @@ copy	පිටපත් කරන්න
 edit	සංස්කරණය කරන්න
 edited	සංස්කරණය කළා
 not_signed	අත්සන් කර නැත
+not_signed_why	මෙම පණිවිඩයට අත්සනක් නැත, එබැවින් එය ලිව්වේ කවුදැයි පසුව කිසිවෙකුට ඔප්පු කළ නොහැක. සාමාන්‍යයෙන් එයින් අදහස් වන්නේ එය Ghal Bol හි පැරණි අනුවාදයකින් යවා ඇති බවයි.
 pin	අමුණන්න
 unpin	ඇමිණීම ඉවත් කරන්න
 delete_for_me	මට පමණක් මකන්න
@@ -407,5 +384,55 @@ report_body	සිදු වූ දේ {email} වෙත ලියන්න. ඔ
 problem_nav	Ghal Bol හි ගැටලුවක් ඇති විය — වාර්තාවක් යවන්න
 problem_body	යෙදුම අසාර්ථක වූ තැන වාර්තාව කියයි. එහි පණිවිඩ, නම් හෝ යතුරු නැත.
 
+# ——— Copies of the account ———
+copy_settings	ඔබේ ගිණුම ආපසු ලබා ගැනීම
+copy_title	මෙම උපාංගය නැති වුවහොත් හෝ ඔබ යෙදුම ඉවත් කළහොත්
+copy_intro	ඔබේ ගිණුම සහ සම්බන්ධතා ඇත්තේ මෙහි පමණි. වෙන කිසිවෙකු ළඟ නැත, අප ළඟවත් නැත. ඒවා ආපසු ලබා ගැනීමට පිටපතක් තබා ගන්න.
+copy_google	ඔබේ Google උපස්ථයේ පිටපත
+copy_google_body	Ghal Bol නැවත ස්ථාපනය කළ විට ඉබේම ආපසු එයි.
+copy_need	ඔබට අවශ්‍ය දේ
+copy_google_need	ඔබේ Ghal Bol මුරපදය, Google ගිණුමක් සහ මෙම දුරකථනයේ තිර අගුලක්.
+copy_who	කාට එය ලබා ගත හැකිද
+copy_google_who	Google පිටපත තබා ගනී, නමුත් එය විවෘත කළ නොහැක. ඔබ Ghal Bol භාවිත කරන බව Google ට පෙනේ.
+copy_know	දැනගැනීම හොඳයි
+copy_google_know	දුරකථනය තනිවම පිටපත සාදයි, උපරිම වශයෙන් පැය කිහිපයකට වරක්.
+copy_file	ඔබ තබා ගන්නා ගොනුවක්
+copy_file_body	ඔබට අවශ්‍ය තැනක සුරකින්න, උදාහරණයක් ලෙස පරිගණකයක හෝ USB එකක.
+copy_file_need	ගොනුව සහ ඔබේ Ghal Bol මුරපදය. එය වෙනත් දුරකථනයක හෝ පරිගණකයකද ක්‍රියා කරයි.
+copy_file_who	ගොනුව සහ ඔබේ මුරපදය යන දෙකම ඇති අයෙකුට පමණි.
+copy_file_know	ඔබ පසුව එක් කරන අය එහි නැත. වරින් වර නව ගොනුවක් සුරකින්න.
+copy_messages	ඔබේ පණිවිඩ ඇතුළත් කරන්න
+copy_messages_body	සියල්ල නොගැළපේ නම්, අලුත්ම ඒවා තබා ගනී. ඡායාරූප සහ හඬ පණිවිඩ පිටපතේ නැත. සැමට මැකූ පණිවිඩයක් ඊළඟ පිටපත දක්වා එහි රැඳේ.
+copy_advice	විශ්වාස නැද්ද? දෙකම ගන්න. එකක් නැති වුවත් අනෙක ඔබට ඇත.
+copy_password	ඔබේ මුරපදය මතක තබා ගන්න. පිටපතක් විවෘත කිරීමට එය අවශ්‍යයි.
+copy_later	ඔබට මෙය ඕනෑම වේලාවක සැකසීම් තුළ වෙනස් කළ හැක.
+copy_keep	මගේ පිටපත තබා ගන්න
+copy_none	පිටපතක් නැතිව ඉදිරියට යන්න
+copy_none_title	පිටපතක් නැතිව ඉදිරියට යනවාද?
+copy_none_body	මෙම උපාංගය නැති වුවහොත් හෝ කැඩුණහොත්, නැතහොත් යෙදුම ඉවත් කළහොත්, ඔබේ ගිණුම සහ සම්බන්ධතා නැති වේ. ඔබ නව ගිණුමකින් ආරම්භ කරන අතර, ඔබේ සම්බන්ධතා ඔබව නැවත එක් කළ යුතුය. කිසිවෙකුට ඒවා ආපසු දිය නොහැක, අපටවත් නොහැක.
+copy_go_back	ආපසු ගොස් පිටපතක් තෝරන්න
+copy_saved	අවසන් වරට සුරැකුවේ: {when}
+copy_never	තවම කිසිවක් සුරැකී නැත
+copy_no_lock	මෙම දුරකථනයේ තිර අගුලක් සකසන්න. එය නැතිව කිසිදු පිටපතක් Google වෙත නොයයි.
+copy_new_contacts	එතැන් සිට එක් කළ සම්බන්ධතා: {n}. ඔවුන් එම ගොනුවේ නැත.
+copy_save_file	නව ගොනුවක් සුරකින්න
+copy_settings_note	සෑම පිටපතක්ම විවෘත වන්නේ එය සෑදූ විට ඔබට තිබූ මුරපදයෙන් පමණි.
+copy_explain	එක් එක් දේ කරන්නේ කුමක්දැයි කියවන්න
+copy_welcome	නැවත සාදරයෙන් පිළිගනිමු
+copy_found	ඔබේ Google උපස්ථයේ ඔබේ ගිණුම හමු විය. එය විවෘත කිරීමට ඔබේ Ghal Bol මුරපදය ඇතුළත් කරන්න.
+copy_file_found	මෙය ඔබේ ගිණුම් ගොනුවයි. එය සුරැකි විට ඔබට තිබූ මුරපදය ඇතුළත් කරන්න.
+copy_open	මගේ ගිණුම විවෘත කරන්න
+copy_use_file	මගේ ගිණුම් ගොනුව භාවිත කරන්න
+copy_new_account	නව ගිණුමකින් ආරම්භ කරන්න
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ක්‍රියාත්මකයි — ඔබට පණිවිඩ සහ ඇමතුම් ලැබිය හැක
+
+# ——— First start ———
+first_start_note	යෙදුම සූදානම් වෙමින් පවතී. මෙය අවශ්‍ය වන්නේ ස්ථාපනය හෝ යාවත්කාලීන කිරීමෙන් පසුව පමණි.
+
+# ——— A newer version of the Linux package ———
+update_ready	නව අනුවාදයක් සූදානම්: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	අනෙක් පුද්ගලයාට ඔබව ඇසෙන්නේ නැත. මයික්‍රොෆෝනයට ඉඩ දීමට තට්ටු කරන්න.

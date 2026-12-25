@@ -10,7 +10,6 @@ blocked_short	ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕ
 delivery_short	ꯗꯦꯂꯤꯚꯔꯤ
 app_log	ꯑꯦꯞ ꯂꯣꯒ
 private_key	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ
-backup_short	ꯕꯦꯛꯑꯞ
 password_short	ꯄꯥꯁꯋꯥꯔꯗ
 about_short	ꯃꯔꯃꯗ
 language	ꯂꯣꯟ
@@ -23,6 +22,7 @@ accept	ꯂꯧꯎ
 mute	ꯈꯣꯟꯖꯦꯜ ꯊꯤꯡꯎ
 end_call	ꯀꯣꯜ ꯂꯣꯏꯁꯤꯟꯎ
 block	ꯕ꯭ꯂꯣꯛ ꯇꯧ
+unblock	ꯕ꯭ꯂꯣꯛ ꯂꯧꯊꯣꯛꯎ
 voice_note	ꯚꯣꯏꯁ ꯅꯣꯠ
 choose_file_short	ꯐꯥꯏꯜ ꯈꯅꯎ
 send	ꯊꯥꯎ
@@ -34,6 +34,9 @@ settings	ꯁꯦꯝꯐꯝ
 
 # ——— Sheets ———
 remove	ꯂꯧꯊꯣꯛꯎ
+rename	ꯃꯃꯤꯡ ꯍꯣꯡꯗꯣꯛꯎ
+remove_contact	ꯀꯟꯇꯦꯛ ꯂꯧꯊꯣꯛꯎ
+remove_contact_body	{name} ꯅꯍꯥꯛꯀꯤ ꯀꯟꯇꯦꯛꯇ ꯂꯩꯔꯔꯣꯏ꯫ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯂꯩꯒꯅꯤ꯫
 share	ꯏꯅꯚꯥꯏꯠ ꯁꯦꯌꯔ ꯇꯧ
 paste	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯄꯦꯁ꯭ꯠ ꯇꯧ
 paste_body	ghalbol:// ꯅꯠꯇ꯭ꯔꯒ https://ghalbol.com/connect/ ꯂꯤꯡꯛ ꯑꯃ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
@@ -49,31 +52,22 @@ delivery	ꯗꯦꯂꯤꯚꯔꯤ ꯊꯝꯐꯝ
 log	ꯑꯦꯞ ꯂꯣꯒ
 key	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ
 key_body	ꯃꯈꯥꯗ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯀꯤ ꯎꯠꯎ꯫ ꯃꯁꯤ ꯑꯇꯣꯞꯄ ꯃꯤ ꯂꯩꯇꯕ ꯃꯐꯃꯗꯈꯛ ꯇꯧ꯫
-backup	ꯕꯦꯛꯑꯞ ꯊꯣꯛꯎ
-backup_body	ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ ꯀꯤꯁ꯭ꯇꯣꯔ ꯊꯝꯃꯤ꯫ ꯑꯇꯣꯞꯄ ꯗꯤꯚꯥꯏꯁꯇ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯍꯧꯖꯤꯛꯁꯨ ꯃꯊꯧ ꯇꯥꯏ꯫
 password	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯎ
 password_body	ꯍꯧꯖꯤꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯅꯤꯔꯛ ꯏꯕꯤꯌꯨ꯫ ꯑꯔꯤꯕ ꯕꯦꯛꯑꯞꯁꯤꯡ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯑꯔꯤꯕ ꯄꯥꯁꯋꯥꯔꯗꯃꯛ ꯃꯊꯧ ꯇꯥꯔꯤ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯃꯁꯤꯒꯤ ꯃꯇꯨꯡꯗ ꯑꯅꯧꯕ ꯕꯦꯛꯑꯞ ꯊꯣꯛꯎ꯫
 about	Ghal Bol ꯒꯤ ꯃꯔꯃꯗ
 about_body	ꯑꯦꯟꯗ-ꯇꯨ-ꯑꯦꯟꯗ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ ꯃꯦꯁꯦꯟꯖꯔ꯫ ꯗꯤꯚꯥꯏꯁ ꯈꯨꯗꯤꯡꯃꯛꯅ ꯃꯁꯥꯒꯤ ꯆꯦꯠꯀꯤ ꯔꯦꯀꯣꯔꯗ ꯃꯁꯥꯅ ꯊꯝꯃꯤ꯫
 no_status	ꯁ꯭ꯇꯦꯇꯁ ꯂꯩꯇꯦ
-save_backup	ꯅꯍꯥꯛꯀꯤ ꯕꯦꯛꯑꯞ ꯊꯝꯃꯨ
-save_backup_body	ꯆꯦꯠ ꯁꯤꯖꯤꯟꯅꯗ꯭ꯔꯤꯉꯩꯗ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ ꯕꯦꯛꯑꯞ ꯊꯝꯃꯨ꯫
 back	ꯍꯟꯖꯤꯜꯂꯨ
 join_go	ꯁꯔꯨꯛ ꯌꯥꯎ
 add_go	ꯀꯟꯇꯦꯛ ꯍꯥꯞꯆꯤꯟꯎ
 add_short	ꯍꯥꯞꯆꯤꯟꯎ
-toggle	ꯕ꯭ꯂꯣꯛ / ꯍꯥꯡꯗꯣꯛ
 refresh	ꯑꯅꯧ ꯇꯧꯕꯤꯌꯨ
 show_key	ꯀꯤ ꯎꯠꯎ
-save	ꯕꯦꯛꯑꯞ ꯊꯝꯃꯨ
 change	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯎ
 save_status	ꯁ꯭ꯇꯦꯇꯁ ꯊꯝꯃꯨ
 speaker	ꯁ꯭ꯄꯤꯀꯔ
 speaker_off	ꯁ꯭ꯄꯤꯀꯔ ꯊꯤꯡꯎ
 call_direct	ꯗꯥꯏꯔꯦꯛꯠ
-must_save	ꯃꯈꯥ ꯆꯠꯊꯗ꯭ꯔꯤꯉꯩꯗ ꯕꯦꯛꯑꯞ ꯊꯝꯃꯨ꯫
-enter_password	ꯕꯦꯛꯑꯞ ꯑꯁꯤꯒꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯍꯥꯅꯕꯗ ꯏꯕꯤꯌꯨ꯫
-choose_file	ꯀꯤꯁ꯭ꯇꯣꯔ ꯕꯦꯛꯑꯞ ꯐꯥꯏꯜ ꯑꯃ ꯈꯅꯕꯤꯌꯨ꯫
 press_back_again_exit	ꯊꯣꯛꯅꯕ ꯍꯟꯖꯤꯜꯂꯨ ꯑꯃꯨꯛ ꯅꯝꯃꯨ
 added	ꯀꯟꯇꯦꯛ ꯍꯥꯞꯆꯤꯟꯂꯦ
 saved_prefix	ꯊꯃꯂꯦ
@@ -83,7 +77,8 @@ create_identity	ꯃꯁꯛ ꯁꯦꯝꯕꯤꯌꯨ
 import_identity	ꯃꯁꯛ ꯏꯝꯄꯣꯔꯠ ꯇꯧ
 hint_unlock	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫
 hint_unlock_long	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗꯅ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯏ ꯑꯃꯁꯨꯡ ꯁꯥꯔꯚꯔ ꯑꯃꯠꯇꯗ ꯊꯥꯗꯦ꯫
-hint_create	ꯄꯥꯁꯋꯥꯔꯗ ꯑꯃꯁꯨꯡ ꯑꯦꯂꯒꯣꯔꯤꯊꯝ ꯈꯅꯕꯤꯌꯨ꯫ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗꯅ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯏ ꯑꯃꯁꯨꯡ ꯁꯥꯔꯚꯔ ꯑꯃꯠꯇꯗ ꯊꯥꯗꯦ꯫
+hint_create	ꯄꯥꯁꯋꯥꯔꯗ ꯑꯃꯥ ꯈꯅꯕꯤꯌꯨ꯫ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗꯅ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛ ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯏ ꯑꯃꯁꯨꯡ ꯁꯥꯔꯚꯔ ꯑꯃꯠꯇꯗ ꯊꯥꯗꯦ꯫
+advanced	ꯑꯇꯩ ꯈꯟꯅꯕꯁꯤꯡ
 hint_import_key	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ ꯑꯃ ꯄꯦꯁ꯭ꯠ ꯇꯧꯔꯒ ꯃꯁꯤꯒꯤ ꯑꯦꯂꯒꯣꯔꯤꯊꯝ (secp256k1, ed25519, ꯅꯠꯇ꯭ꯔꯒ ecdsa-p256) ꯈꯅꯕꯤꯌꯨ꯫
 import_existing_key	ꯂꯩꯔꯤꯕ ꯀꯤ ꯏꯝꯄꯣꯔꯠ ꯇꯧ
 create_new_identity	ꯑꯅꯧꯕ ꯃꯁꯛ ꯁꯦꯝꯕꯤꯌꯨ
@@ -95,15 +90,10 @@ unlock_with_biometrics	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛꯅ ꯍꯥꯡꯗꯣꯛ�
 forgot_password	ꯄꯥꯁꯋꯥꯔꯗ ꯀꯥꯎꯈ꯭ꯔꯕꯔꯥ?
 delete_identity	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯃꯁꯛ ꯂꯧꯊꯣꯛꯎ
 delete_identity_warning	ꯃꯁꯤꯅ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯅꯍꯥꯛꯀꯤ ꯃꯁꯛ ꯂꯧꯊꯣꯛꯀꯅꯤ꯫ ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ ꯑꯃꯁꯨꯡ ꯃꯁꯤꯒꯤ ꯑꯦꯂꯒꯣꯔꯤꯊꯝ ꯌꯥꯎꯗꯅ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯎꯖꯦꯜ ꯑꯃꯁꯨꯡ ꯀꯟꯇꯦꯛꯁꯤꯡ ꯑꯃꯨꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯌꯥꯔꯣꯏ꯫ ꯍꯥꯟꯅ ꯀꯤ ꯑꯃꯁꯨꯡ ꯑꯦꯂꯒꯣꯔꯤꯊꯝ ꯊꯝꯕꯤꯌꯨ꯫
-import_keystore_backup	ꯀꯤꯁ꯭ꯇꯣꯔ ꯕꯦꯛꯑꯞ ꯏꯝꯄꯣꯔꯠ ꯇꯧ
-import_backup_body	ꯀꯤꯁ꯭ꯇꯣꯔ JSON ꯄꯨꯝꯅꯃꯛ (ghalbol-keystore.json ꯍꯥꯌꯅ ꯊꯃꯈꯤꯕ ꯐꯥꯏꯜ ꯑꯗꯨ) ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫ ꯍꯥꯡꯗꯣꯛꯄꯒꯤ ꯁ꯭ꯀ꯭ꯔꯤꯟꯗ ꯏꯕ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯗꯨꯃꯛ ꯁꯤꯖꯤꯟꯅꯕꯤꯌꯨ꯫
-import	ꯏꯝꯄꯣꯔꯠ
-choose_keystore_backup	ꯅꯍꯥꯛꯀꯤ ꯀꯤꯁ꯭ꯇꯣꯔ ꯕꯦꯛꯑꯞ ꯈꯅꯕꯤꯌꯨ
 still_unlocking	ꯍꯧꯖꯤꯛꯁꯨ ꯍꯥꯡꯗꯣꯛꯂꯤ…
 unlocking	ꯍꯥꯡꯗꯣꯛꯂꯤ…
 waiting_for_biometrics	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯉꯥꯏꯔꯤ…
 locked_hint	ꯆꯦꯠꯁꯤꯡ ꯎꯅꯕ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫ ꯅꯦꯠꯋꯥꯔꯛ ꯃꯈꯥ ꯆꯠꯂꯤ꯫
-save_backup_first_body	ꯑꯦꯅꯛꯔꯤꯞꯇ ꯇꯧꯔꯕ ꯕꯦꯛꯑꯞ ꯊꯣꯛꯠꯔꯤꯉꯩ ꯐꯥꯑꯣꯕ ꯃꯁꯛ ꯑꯁꯤ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯈꯛꯇ ꯂꯩ꯫ ꯃꯁꯤ ꯊꯝꯃꯨ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯐꯥꯏꯜ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯄꯨꯟꯅ ꯊꯝꯃꯨ꯫
 
 # ——— Hub, chats and contacts ———
 search_contacts	ꯀꯟꯇꯦꯛ ꯊꯤꯕꯤꯌꯨ…
@@ -136,8 +126,6 @@ unmute	ꯈꯣꯟꯖꯦꯜ ꯍꯥꯡꯗꯣꯛꯎ
 send_a_file	ꯐꯥꯏꯜ ꯊꯥꯎ
 joining	ꯁꯔꯨꯛ ꯌꯥꯔꯤ…
 nav_blocked	ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯕ ꯀꯟꯇꯦꯛꯁꯤꯡ — ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯅꯍꯥꯛꯅ ꯕ꯭ꯂꯣꯛ ꯇꯧꯈꯤꯕ ꯃꯤꯁꯤꯡ
-contacts_help_no_chat	ꯀꯟꯇꯦꯛ ꯑꯗꯨꯒꯤ ꯃꯃꯤꯡ ꯍꯣꯡꯅꯕ ꯅꯠꯇ꯭ꯔꯒ ꯂꯧꯊꯣꯛꯅꯕ ꯃꯃꯥꯡꯗ ꯃꯍꯥꯛꯀꯤ ꯆꯦꯠ ꯍꯥꯡꯗꯣꯛꯎ꯫ ꯎꯠꯄ ꯃꯃꯤꯡꯗ ꯑꯅꯧꯕ ꯃꯃꯤꯡ ꯏꯔꯒ ꯊꯝꯃꯨ ꯅꯝꯂꯕꯗꯤ ꯃꯃꯤꯡ ꯍꯣꯡꯒꯅꯤ; ꯃꯃꯤꯡ ꯑꯍꯥꯡꯕ ꯊꯃꯗꯨꯅ ꯊꯝꯃꯨ ꯅꯝꯂꯕꯗꯤ ꯂꯧꯊꯣꯛꯒꯅꯤ꯫
-contacts_help_open_chat	ꯍꯥꯡꯗꯣꯛꯂꯕ ꯆꯦꯠ: {key}\nꯎꯠꯄ ꯃꯃꯤꯡꯗ ꯑꯅꯧꯕ ꯃꯃꯤꯡ ꯏꯌꯨ → ꯃꯃꯤꯡ ꯍꯣꯡꯅꯕ ꯊꯝꯃꯨ꯫\nꯃꯃꯤꯡ ꯂꯧꯊꯣꯛꯇꯨꯅ ꯊꯝꯃꯨ ꯅꯝꯂꯕꯗꯤ ꯂꯧꯊꯣꯛꯒꯅꯤ꯫
 
 # ——— Invite ———
 show_qr_invitation	QR ꯏꯅꯚꯥꯏꯠ ꯎꯠꯎ
@@ -158,9 +146,7 @@ display_name_title	ꯏꯅꯚꯥꯏꯠꯇ ꯎꯠꯄ ꯃꯃꯤꯡ
 display_name_help	ꯅꯍꯥꯛꯀꯤ QR ꯁ꯭ꯀꯦꯟ ꯇꯧꯕ ꯃꯇꯃꯗ ꯒꯦꯁ꯭ꯠꯅ ꯎꯒꯗꯕ ꯃꯃꯤꯡ (ꯄꯥꯝꯂꯕꯗꯤ)꯫ ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯊꯝꯃꯤ꯫
 your_name_optional	ꯅꯍꯥꯛꯀꯤ ꯃꯃꯤꯡ (ꯄꯥꯝꯂꯕꯗꯤ)
 save_display_name	ꯎꯠꯄ ꯃꯃꯤꯡ ꯊꯝꯃꯨ
-backup_title	ꯕꯦꯛꯑꯞ ꯑꯃꯁꯨꯡ ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ
 nav_show_key	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ ꯎꯠꯎ
-nav_export_backup	ꯕꯦꯛꯑꯞ ꯊꯣꯛꯎ
 nav_change_password	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯎ
 enable_biometric_unlock	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯆꯂꯨ ꯇꯧ
 disable_biometric_unlock	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯕꯟꯗ ꯇꯧ
@@ -173,7 +159,7 @@ language_body	ꯑꯦꯞ ꯑꯁꯤꯒꯤꯗꯃꯛ ꯂꯣꯟ ꯈꯅꯕꯤꯌꯨ꯫
 current_password	ꯍꯧꯖꯤꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ
 new_password	ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ
 confirm_new_password	ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯁꯣꯏꯗꯅ ꯇꯧ
-paste_keystore_backup	ꯀꯤꯁ꯭ꯇꯣꯔ JSON ꯕꯦꯛꯑꯞ ꯄꯦꯁ꯭ꯠ ꯇꯧ
+public_key	ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ
 display_name	ꯎꯠꯄ ꯃꯃꯤꯡ
 custom_status	ꯃꯁꯥꯒꯤ ꯁ꯭ꯇꯦꯇꯁ
 status_available	ꯂꯩꯔꯤ
@@ -205,8 +191,7 @@ biometric_prompt_title	Ghal Bol ꯍꯥꯡꯗꯣꯛꯎ
 biometric_prompt_subtitle	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛꯅ ꯁꯣꯏꯗꯅ ꯇꯧ
 biometric_use_password	ꯄꯥꯁꯋꯥꯔꯗ ꯁꯤꯖꯤꯟꯅꯎ
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	ꯀꯦꯃꯦꯔꯥ ꯁꯤꯖꯤꯟꯅꯕ ꯉꯃꯈꯤꯗꯦ꯫
 err_video	ꯚꯤꯗꯤꯑꯣ ꯊꯥꯕ ꯅꯠꯇ꯭ꯔꯒ ꯎꯠꯄ ꯉꯃꯈꯤꯗꯦ꯫
 err_sound	ꯈꯣꯟꯖꯦꯜ ꯔꯦꯀꯣꯔꯗ ꯇꯧꯕ ꯅꯠꯇ꯭ꯔꯒ ꯄ꯭ꯂꯦ ꯇꯧꯕ ꯉꯃꯈꯤꯗꯦ꯫
@@ -234,14 +219,7 @@ msg_key_other_identity	ꯄ꯭ꯔꯥꯏꯚꯦꯠ ꯀꯤ ꯑꯁꯤ ꯑꯇꯣꯞꯄ
 msg_biometric_not_available	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯐꯪꯗꯦ꯫
 msg_biometric_enabled	ꯕꯥꯏꯑꯣꯃꯦꯠꯔꯤꯛ ꯍꯥꯡꯗꯣꯛꯄ ꯆꯂꯨ ꯇꯧꯔꯦ꯫ ꯅꯍꯥꯛꯅ ꯃꯁꯛꯀꯤ ꯁ꯭ꯀ꯭ꯔꯤꯟꯗꯒꯤ ꯍꯥꯡꯗꯣꯛꯄ ꯌꯥꯒꯅꯤ꯫
 msg_identity_deleted	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗꯒꯤ ꯃꯁꯛ ꯂꯧꯊꯣꯛꯂꯦ
-msg_backup_imported	ꯕꯦꯛꯑꯞ ꯏꯝꯄꯣꯔꯠ ꯇꯧꯔꯦ
-msg_backup_saved_path	{path} ꯊꯃꯂꯦ꯫ ꯐꯥꯏꯜ ꯑꯁꯤ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯉꯥꯛꯅ ꯊꯝꯃꯨ꯫ ꯑꯔꯤꯕ ꯕꯦꯛꯑꯞꯁꯤꯡꯅ ꯃꯈꯣꯌ ꯊꯣꯀꯈꯤꯕ ꯃꯇꯃꯒꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯗꯨꯃꯛ ꯁꯤꯖꯤꯟꯅꯔꯤ꯫
-msg_backup_saved_downloads	ꯗꯥꯎꯅꯂꯣꯗꯁꯇ ghalbol-keystore.json ꯍꯥꯌꯅ ꯊꯃꯂꯦ (ꯑꯦꯞꯀꯤ ꯐꯥꯏꯂꯁꯤꯡꯗꯁꯨ ꯊꯝꯃꯤ)꯫ ꯐꯥꯏꯜ ꯑꯁꯤ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯞ ꯄꯥꯁꯋꯥꯔꯗ ꯉꯥꯛꯅ ꯊꯝꯃꯨ꯫ ꯑꯔꯤꯕ ꯕꯦꯛꯑꯞꯁꯤꯡꯅ ꯃꯈꯣꯌ ꯊꯣꯀꯈꯤꯕ ꯃꯇꯃꯒꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯗꯨꯃꯛ ꯁꯤꯖꯤꯟꯅꯔꯤ꯫
-msg_backup_file_too_large	ꯕꯦꯛꯑꯞ ꯐꯥꯏꯜ {mb} MB ꯗꯒꯤ ꯆꯥꯎꯏ
-msg_backup_paste_too_large	ꯄꯦꯁ꯭ꯠ ꯇꯧꯔꯕ ꯕꯦꯛꯑꯞ {mb} MB ꯗꯒꯤ ꯆꯥꯎꯏ
-msg_paste_keystore_backup	ꯀꯤꯁ꯭ꯇꯣꯔ JSON ꯕꯦꯛꯑꯞ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
-msg_not_a_backup_json	ꯃꯁꯤ Ghal Bol ꯀꯤꯁ꯭ꯇꯣꯔ ꯕꯦꯛꯑꯞ JSON ꯑꯃꯒꯨꯝ ꯎꯗꯦ꯫
-msg_not_a_backup_file	ꯐꯥꯏꯜ ꯑꯁꯤ ꯀꯤꯁ꯭ꯇꯣꯔ ꯕꯦꯛꯑꯞ JSON ꯅꯠꯇꯦ꯫
+msg_not_a_copy	ꯐꯥꯏꯜ ꯑꯗꯨ Ghal Bol ꯑꯦꯀꯥꯎꯟꯠ ꯅꯠꯇꯦ꯫
 msg_reveal_key_warning	ꯀꯤ ꯑꯁꯤ ꯂꯩꯕ ꯀꯅꯥꯒꯨꯝꯕ ꯑꯃꯅ ꯃꯁꯛ ꯑꯁꯤ ꯀꯟꯠꯔꯣꯜ ꯇꯧꯕ ꯌꯥꯏ꯫
 msg_password_changed	ꯄꯥꯁꯋꯥꯔꯗ ꯍꯣꯡꯂꯦ꯫ ꯑꯅꯧꯕ ꯕꯦꯛꯑꯞ ꯊꯣꯛꯎ꯫ ꯑꯔꯤꯕ ꯕꯦꯛꯑꯞꯁꯤꯡꯅ ꯑꯔꯤꯕ ꯄꯥꯁꯋꯥꯔꯗꯃꯛ ꯁꯤꯖꯤꯟꯅꯔꯤ꯫
 msg_enter_current_and_new	ꯍꯧꯖꯤꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯃꯁꯨꯡ ꯑꯅꯧꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫
@@ -261,12 +239,9 @@ msg_could_not_start_join	ꯁꯔꯨꯛ ꯌꯥꯕ ꯍꯧꯕ ꯉꯃꯈꯤꯗꯦ꯫
 msg_joined	{key} ꯒ ꯁꯔꯨꯛ ꯌꯥꯔꯦ
 msg_contact_added	ꯀꯟꯇꯦꯛ ꯍꯥꯞꯆꯤꯟꯂꯦ
 msg_added	ꯍꯥꯞꯆꯤꯟꯂꯦ
-msg_removed	ꯂꯧꯊꯣꯛꯂꯦ
-msg_renamed	ꯃꯃꯤꯡ ꯍꯣꯡꯂꯦ
 msg_blocked	ꯕ꯭ꯂꯣꯛ ꯇꯧꯔꯦ
-msg_unblocked	ꯕ꯭ꯂꯣꯛ ꯂꯧꯊꯣꯛꯂꯦ
-msg_open_chat_first	ꯑꯍꯥꯅꯕꯗ ꯆꯦꯠ ꯑꯃ ꯍꯥꯡꯗꯣꯛꯎ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯀꯟꯇꯦꯛ ꯑꯗꯨꯒꯤ ꯃꯃꯤꯡ ꯍꯣꯡꯎ ꯅꯠꯇ꯭ꯔꯒ ꯂꯧꯊꯣꯛꯎ꯫
 msg_invitation_link_empty	ꯏꯅꯚꯥꯏꯠ ꯂꯤꯡꯛ ꯑꯍꯥꯡꯕ ꯑꯣꯏꯔꯤ꯫
+msg_own_invitation	ꯃꯁꯤ ꯅꯍꯥꯛꯀꯤ ꯏꯁꯥꯒꯤ ꯏꯅꯚꯥꯏꯠꯅꯤ꯫ ꯅꯍꯥꯛꯅ ꯋꯥꯔꯤ ꯁꯥꯅꯅꯤꯡꯕ ꯃꯤꯗꯨꯗ ꯊꯥꯎ꯫
 msg_invitation_copied	ꯏꯅꯚꯥꯏꯠ ꯀꯣꯄꯤ ꯇꯧꯔꯦ
 msg_invitation_copied_join	ꯏꯅꯚꯥꯏꯠ ꯀꯣꯄꯤ ꯇꯧꯔꯦ꯫ ꯑꯇꯣꯞꯄ ꯗꯤꯚꯥꯏꯁꯇ ꯁꯔꯨꯛ ꯌꯥꯎꯒꯤ ꯃꯈꯥꯗ ꯄꯦꯁ꯭ꯠ ꯇꯧ꯫
 msg_public_key_copied	ꯄꯕ꯭ꯂꯤꯛ ꯀꯤ ꯀꯣꯄꯤ ꯇꯧꯔꯦ
@@ -284,6 +259,7 @@ msg_empty_picture	ꯃꯃꯤ ꯑꯍꯥꯡꯕ ꯑꯣꯏꯔꯤ꯫
 msg_file_path_not_allowed	ꯐꯥꯏꯜ ꯄꯥꯊ ꯑꯁꯤ ꯌꯥꯍꯟꯗꯦ꯫
 msg_chosen_file_too_large	ꯈꯅꯈꯤꯕ ꯐꯥꯏꯜ {mb} MB ꯗꯒꯤ ꯆꯥꯎꯏ
 msg_file_queued	ꯐꯥꯏꯜ ꯊꯥꯅꯕ ꯂꯥꯏꯟꯗ ꯂꯩꯔꯦ
+msg_no_app_for_file	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤꯗ ꯐꯥꯏꯜ ꯑꯁꯤ ꯍꯥꯡꯗꯣꯛꯄ ꯉꯝꯕ ꯑꯦꯞ ꯑꯃꯠꯇ ꯂꯩꯇꯦ꯫
 msg_downloading	ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯔꯤ
 msg_resent	ꯑꯃꯨꯛ ꯍꯟꯅ ꯊꯥꯔꯦ
 msg_opened	ꯍꯥꯡꯗꯣꯛꯂꯦ
@@ -387,6 +363,7 @@ copy	ꯀꯣꯄꯤ ꯇꯧ
 edit	ꯁꯦꯝꯗꯣꯛꯎ
 edited	ꯁꯦꯝꯗꯣꯛꯂꯦ
 not_signed	ꯈꯨꯠꯌꯦꯛ ꯄꯤꯗꯕ
+not_signed_why	ꯃꯦꯁꯦꯖ ꯑꯁꯤꯗ ꯈꯨꯠꯌꯦꯛ ꯌꯥꯎꯗꯦ, ꯃꯔꯝ ꯑꯗꯨꯅ ꯃꯁꯤ ꯀꯅꯥꯅ ꯏꯈꯤꯕꯅꯣ ꯍꯥꯏꯕ ꯃꯇꯨꯡꯗ ꯀꯅꯥꯒꯨꯝꯕꯅ ꯎꯠꯄ ꯉꯝꯂꯣꯏ꯫ ꯑꯌꯥꯝꯕ ꯃꯇꯝꯗ ꯃꯁꯤ Ghal Bol ꯒꯤ ꯑꯔꯤꯕ ꯚꯔꯖꯟꯗꯒꯤ ꯊꯥꯔꯛꯄꯅꯤ꯫
 pin	ꯄꯤꯟ ꯇꯧ
 unpin	ꯄꯤꯟ ꯂꯧꯊꯣꯛꯎ
 delete_for_me	ꯑꯩꯒꯤꯗꯃꯛ ꯃꯨꯠꯊꯠꯎ
@@ -407,5 +384,55 @@ report_body	ꯀꯔꯤ ꯊꯣꯛꯈꯤꯕꯒꯦ {email} ꯗ ꯏꯕꯤꯌꯨ꯫ �
 problem_nav	Ghal Bol ꯗ ꯑꯋꯥꯕ ꯊꯣꯛꯈꯤ — ꯔꯤꯄꯣꯔꯠ ꯊꯥꯎ
 problem_body	ꯑꯦꯞ ꯑꯁꯤ ꯀꯗꯥꯏꯗ ꯁꯣꯏꯈꯤꯕꯒꯦ ꯔꯤꯄꯣꯔꯠꯅ ꯍꯥꯏ꯫ ꯃꯁꯤꯗ ꯃꯦꯁꯦꯖ, ꯃꯃꯤꯡ ꯅꯠꯇ꯭ꯔꯒ ꯀꯤ ꯌꯥꯎꯗꯦ꯫
 
+# ——— Copies of the account ———
+copy_settings	ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯑꯃꯨꯛ ꯐꯪꯕ
+copy_title	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤ ꯃꯥꯡꯂꯕꯗꯤ ꯅꯠꯇ꯭ꯔꯒ ꯑꯦꯞ ꯂꯧꯊꯣꯛꯂꯕꯗꯤ
+copy_intro	ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯑꯃꯁꯨꯡ ꯀꯟꯇꯦꯛꯁꯤꯡ ꯃꯐꯝ ꯑꯁꯤꯗꯈꯛꯇ ꯂꯩ꯫ ꯑꯇꯣꯞꯄ ꯀꯅꯥꯗꯁꯨ ꯂꯩꯇꯦ, ꯑꯩꯈꯣꯏꯗꯁꯨ ꯂꯩꯇꯦ꯫ ꯑꯃꯨꯛ ꯐꯪꯅꯕ ꯀꯣꯄꯤ ꯑꯃ ꯊꯝꯕꯤꯌꯨ꯫
+copy_google	ꯅꯍꯥꯛꯀꯤ Google ꯕꯦꯛꯑꯞꯇ ꯀꯣꯄꯤ
+copy_google_body	Ghal Bol ꯑꯃꯨꯛ ꯏꯟꯁ꯭ꯇꯣꯜ ꯇꯧꯔꯕꯗ ꯃꯁꯥꯅ ꯍꯜꯂꯛꯏ꯫
+copy_need	ꯅꯍꯥꯛꯅ ꯃꯊꯧ ꯇꯥꯕ
+copy_google_need	ꯅꯍꯥꯛꯀꯤ Ghal Bol ꯄꯥꯁꯋꯥꯔꯗ, Google ꯑꯦꯀꯥꯎꯟꯠ ꯑꯃ, ꯑꯃꯁꯨꯡ ꯐꯣꯟ ꯑꯁꯤꯗ ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯂꯣꯛ꯫
+copy_who	ꯃꯁꯤ ꯀꯅꯥꯅ ꯐꯪꯕ ꯌꯥꯕꯒꯦ
+copy_google_who	Google ꯅ ꯀꯣꯄꯤ ꯊꯝꯃꯤ, ꯑꯗꯨꯕꯨ ꯍꯥꯡꯗꯣꯛꯄ ꯉꯝꯗꯦ꯫ ꯅꯍꯥꯛꯅ Ghal Bol ꯁꯤꯖꯤꯟꯅꯔꯤꯕ Google ꯅ ꯎꯕ ꯌꯥꯏ꯫
+copy_know	ꯈꯪꯕ ꯐꯩ
+copy_google_know	ꯐꯣꯟꯅ ꯀꯣꯄꯤ ꯃꯁꯥꯅ ꯁꯦꯝꯃꯤ, ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯌꯥꯝꯂꯕꯗ ꯄꯨꯡ ꯈꯔꯗ ꯑꯃꯨꯛ꯫
+copy_file	ꯅꯍꯥꯛꯅ ꯊꯝꯕ ꯐꯥꯏꯜ ꯑꯃ
+copy_file_body	ꯅꯍꯥꯛꯅ ꯄꯥꯝꯕ ꯃꯐꯝꯗ ꯁꯦꯚ ꯇꯧ, ꯈꯨꯗꯝ ꯑꯣꯏꯅ ꯀꯝꯞꯌꯨꯇꯔ ꯅꯠꯇ꯭ꯔꯒ USB ꯗ꯫
+copy_file_need	ꯐꯥꯏꯜ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ Ghal Bol ꯄꯥꯁꯋꯥꯔꯗ꯫ ꯃꯁꯤ ꯑꯇꯣꯞꯄ ꯐꯣꯟ ꯅꯠꯇ꯭ꯔꯒ ꯀꯝꯞꯌꯨꯇꯔꯗꯁꯨ ꯊꯕꯛ ꯇꯧꯏ꯫
+copy_file_who	ꯐꯥꯏꯜ ꯑꯃꯁꯨꯡ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯑꯅꯤꯃꯛ ꯂꯩꯕ ꯃꯤꯈꯛꯇꯅ꯫
+copy_file_know	ꯃꯇꯨꯡꯗ ꯍꯥꯞꯆꯤꯟꯕ ꯃꯤꯁꯤꯡ ꯃꯁꯤꯗ ꯌꯥꯎꯗꯦ꯫ ꯃꯇꯝ ꯃꯇꯝꯒꯤ ꯑꯅꯧꯕ ꯐꯥꯏꯜ ꯁꯦꯚ ꯇꯧ꯫
+copy_messages	ꯅꯍꯥꯛꯀꯤ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯌꯥꯎꯍꯟꯂꯨ
+copy_messages_body	ꯄꯨꯝꯅꯃꯛ ꯆꯟꯗ꯭ꯔꯕꯗ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯑꯅꯧꯕꯁꯤꯡ ꯊꯝꯃꯤ꯫ ꯐꯣꯇꯣ ꯑꯃꯁꯨꯡ ꯈꯣꯟꯖꯦꯜ ꯃꯦꯁꯦꯖꯁꯤꯡ ꯀꯣꯄꯤꯗ ꯌꯥꯎꯗꯦ꯫ ꯄꯨꯝꯅꯃꯛꯀꯤꯗꯃꯛ ꯃꯨꯠꯊꯠꯂꯕ ꯃꯦꯁꯦꯖ ꯃꯊꯪꯒꯤ ꯀꯣꯄꯤ ꯐꯥꯎꯕ ꯃꯁꯤꯗ ꯂꯩꯔꯤ꯫
+copy_advice	ꯁꯣꯏꯗꯕ ꯈꯪꯗꯔꯕꯔꯥ? ꯑꯅꯤꯃꯛ ꯂꯧꯌꯨ꯫ ꯑꯃ ꯃꯥꯡꯂꯁꯨ ꯑꯇꯣꯞꯄꯗꯨ ꯂꯩꯒꯅꯤ꯫
+copy_password	ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯅꯤꯡꯁꯤꯡꯕꯤꯌꯨ꯫ ꯀꯣꯄꯤ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯃꯁꯤ ꯃꯊꯧ ꯇꯥꯏ꯫
+copy_later	ꯃꯁꯤ ꯃꯇꯝ ꯄꯨꯝꯅꯃꯛꯇ ꯁꯦꯝꯐꯝꯗ ꯍꯣꯡꯗꯣꯛꯄ ꯌꯥꯏ꯫
+copy_keep	ꯑꯩꯒꯤ ꯀꯣꯄꯤ ꯊꯝꯃꯨ
+copy_none	ꯀꯣꯄꯤ ꯌꯥꯎꯗꯅ ꯃꯈꯥ ꯆꯠꯊꯧ
+copy_none_title	ꯀꯣꯄꯤ ꯌꯥꯎꯗꯅ ꯃꯈꯥ ꯆꯠꯊꯧ?
+copy_none_body	ꯗꯤꯚꯥꯏꯁ ꯑꯁꯤ ꯃꯥꯡꯂꯕꯗꯤ ꯅꯠꯇ꯭ꯔꯒ ꯁꯣꯛꯂꯕꯗꯤ, ꯅꯠꯇ꯭ꯔꯒ ꯑꯦꯞ ꯂꯧꯊꯣꯛꯂꯕꯗꯤ, ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯑꯃꯁꯨꯡ ꯀꯟꯇꯦꯛꯁꯤꯡ ꯃꯥꯡꯒꯅꯤ꯫ ꯑꯅꯧꯕ ꯑꯦꯀꯥꯎꯟꯠꯅ ꯍꯧꯒꯅꯤ, ꯑꯃꯁꯨꯡ ꯀꯟꯇꯦꯛꯁꯤꯡꯅ ꯅꯍꯥꯛꯄꯨ ꯑꯃꯨꯛ ꯍꯥꯞꯆꯤꯟꯒꯗꯕꯅꯤ꯫ ꯀꯅꯥꯅꯁꯨ ꯃꯈꯣꯏꯕꯨ ꯄꯨꯔꯛꯄ ꯉꯝꯂꯣꯏ, ꯑꯩꯈꯣꯏꯅꯁꯨ ꯉꯝꯂꯣꯏ꯫
+copy_go_back	ꯍꯜꯂꯒ ꯀꯣꯄꯤ ꯈꯟꯕꯤꯌꯨ
+copy_saved	ꯑꯔꯣꯏꯕ ꯁꯦꯚ ꯇꯧꯕ: {when}
+copy_never	ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕ ꯀꯔꯤꯁꯨ ꯁꯦꯚ ꯇꯧꯗ꯭ꯔꯤ
+copy_no_lock	ꯐꯣꯟ ꯑꯁꯤꯗ ꯁ꯭ꯀ꯭ꯔꯤꯟ ꯂꯣꯛ ꯊꯝꯕꯤꯌꯨ꯫ ꯃꯁꯤ ꯌꯥꯎꯗꯅ ꯀꯣꯄꯤ ꯑꯃꯠꯇ Google ꯗ ꯆꯠꯂꯣꯏ꯫
+copy_new_contacts	ꯃꯇꯝ ꯑꯗꯨꯗꯒꯤ ꯍꯥꯞꯆꯤꯜꯂꯕ ꯀꯟꯇꯦꯛꯁꯤꯡ: {n}꯫ ꯃꯈꯣꯏ ꯐꯥꯏꯜ ꯑꯗꯨꯗ ꯌꯥꯎꯗꯦ꯫
+copy_save_file	ꯑꯅꯧꯕ ꯐꯥꯏꯜ ꯁꯦꯚ ꯇꯧ
+copy_settings_note	ꯀꯣꯄꯤ ꯈꯨꯗꯤꯡꯃꯛ ꯃꯁꯤ ꯁꯦꯝꯕ ꯃꯇꯝꯗ ꯂꯩꯔꯝꯕ ꯄꯥꯁꯋꯥꯔꯗꯈꯛꯇꯅ ꯍꯥꯡꯉꯤ꯫
+copy_explain	ꯑꯃꯃꯝꯅ ꯀꯔꯤ ꯇꯧꯕꯒꯦ ꯄꯥꯕꯤꯌꯨ
+copy_welcome	ꯑꯃꯨꯛ ꯇꯔꯥꯝꯅ ꯑꯣꯛꯆꯔꯤ
+copy_found	ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯅꯍꯥꯛꯀꯤ Google ꯕꯦꯛꯑꯞꯇ ꯐꯪꯂꯦ꯫ ꯍꯥꯡꯗꯣꯛꯅꯕ ꯅꯍꯥꯛꯀꯤ Ghal Bol ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫
+copy_file_found	ꯃꯁꯤ ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯐꯥꯏꯜꯅꯤ꯫ ꯃꯁꯤ ꯁꯦꯚ ꯇꯧꯕ ꯃꯇꯝꯗ ꯂꯩꯔꯝꯕ ꯄꯥꯁꯋꯥꯔꯗ ꯏꯕꯤꯌꯨ꯫
+copy_open	ꯑꯩꯒꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯍꯥꯡꯗꯣꯛꯎ
+copy_use_file	ꯑꯩꯒꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯐꯥꯏꯜ ꯁꯤꯖꯤꯟꯅꯧ
+copy_new_account	ꯑꯅꯧꯕ ꯑꯦꯀꯥꯎꯟꯠꯅ ꯍꯧꯔꯣ
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ꯆꯠꯂꯤ — ꯅꯍꯥꯛꯅ ꯃꯦꯁꯦꯖ ꯑꯃꯁꯨꯡ ꯀꯣꯜ ꯐꯪꯕ ꯌꯥꯏ
+
+# ——— First start ———
+first_start_note	ꯑꯦꯞ ꯁꯦꯝ ꯁꯥꯔꯤ꯫ ꯃꯁꯤ ꯏꯟꯁꯇꯣꯜ ꯅꯠꯇ꯭ꯔꯒ ꯑꯞꯗꯦꯠ ꯇꯧꯔꯕ ꯃꯇꯨꯡꯗ ꯈꯛꯇ ꯃꯊꯧ ꯇꯥꯏ꯫
+
+# ——— A newer version of the Linux package ———
+update_ready	ꯑꯅꯧꯕ ꯚꯔꯖꯟ ꯁꯦꯝ ꯁꯥꯔꯦ: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	ꯑꯇꯣꯞꯄ ꯃꯤꯑꯣꯏ ꯑꯗꯨꯅ ꯅꯍꯥꯛꯄꯨ ꯇꯥꯕ ꯉꯃꯗꯦ꯫ ꯃꯥꯏꯛ ꯌꯥꯍꯟꯅꯕ ꯅꯝꯃꯨ꯫

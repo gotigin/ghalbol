@@ -55,13 +55,31 @@ if [[ ! -f "$ENV_FILE" ]]; then
   exit 1
 fi
 
+# cargo-makepad always compiles with `rustup run stable`.
+"$ROOT/scripts/require-android-rust.sh" rustup run stable
+
 # Soft Back → moveTaskToBack, cold-start compile cover, mouse-back / MSDF patches.
 MAKEPAD_SRC="$(ls -d "${CARGO_HOME:-$HOME/.cargo}"/git/checkouts/makepad-*/"${REV:0:7}" 2>/dev/null | head -1 || true)"
 if [[ -z "$MAKEPAD_SRC" ]]; then
   cargo fetch
   MAKEPAD_SRC="$(ls -d "${CARGO_HOME:-$HOME/.cargo}"/git/checkouts/makepad-*/"${REV:0:7}" | head -1)"
 fi
-"$ROOT/scripts/apply-android-ux-bridge.sh" || true
+"$ROOT/scripts/apply-android-ux-bridge.sh"
+
+# Cargo does not look for changes in a git dependency, so after a changed patch it would link the
+# Makepad parts it compiled before the change. Everything compiled goes when the source differs.
+MAKEPAD_STAMP="$ROOT/target/android/.makepad-source"
+MAKEPAD_NOW="$(cd "$MAKEPAD_SRC" && {
+  git rev-parse HEAD
+  git diff HEAD
+  git ls-files --others -z | sort -z | xargs -0 -r sha256sum
+} | sha256sum)"
+if [[ "$(cat "$MAKEPAD_STAMP" 2>/dev/null)" != "$MAKEPAD_NOW" ]]; then
+  echo "Makepad's source has changed: compiling everything again." >&2
+  rm -rf "$ROOT/target/android"
+  mkdir -p "$ROOT/target/android"
+  printf '%s\n' "$MAKEPAD_NOW" >"$MAKEPAD_STAMP"
+fi
 
 # cargo-makepad knows the Java files it compiles by name, so a tool installed before the step above
 # leaves ours out without a word: no ringing, no restart notice, no fingerprint. Build our own from

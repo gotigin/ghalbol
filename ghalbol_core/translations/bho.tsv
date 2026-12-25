@@ -8,7 +8,6 @@ blocked_short	ब्लॉक कइल
 delivery_short	डिलीवरी
 app_log	ऐप लॉग
 private_key	निजी चाबी
-backup_short	बैकअप
 password_short	पासवर्ड
 about_short	जानकारी
 language	भाषा
@@ -21,6 +20,7 @@ accept	उठाईं
 mute	म्यूट
 end_call	कॉल काटीं
 block	ब्लॉक करीं
+unblock	अनब्लॉक करीं
 voice_note	वॉइस नोट
 choose_file_short	फाइल चुनीं
 send	भेजीं
@@ -30,6 +30,9 @@ chats	चैट
 invite	न्योता
 settings	सेटिंग
 remove	हटाईं
+rename	नाम बदलीं
+remove_contact	संपर्क हटाईं
+remove_contact_body	{name} अब रउआ संपर्क में ना रही। संदेस एह डिवाइस पर बनल रही।
 share	न्योता भेजीं
 paste	न्योता लिंक चिपकाईं
 paste_body	ghalbol:// भा https://ghalbol.com/connect/ लिंक चिपकाईं।
@@ -45,31 +48,22 @@ delivery	डिलीवरी स्टोरेज
 log	ऐप लॉग
 key	निजी चाबी
 key_body	नीचे आपन ऐप पासवर्ड लिखीं, फेर चाबी देखाईं। ई खाली अकेला जगह पर करीं।
-backup	बैकअप एक्सपोर्ट करीं
-backup_body	एन्क्रिप्टेड कीस्टोर सहेजेला। दोसरा डिवाइस पर अनलॉक करे खातिर तबो रउरा ऐप पासवर्ड चाहीं।
 password	पासवर्ड बदलीं
 password_body	अभी वाला ऐप पासवर्ड लिखीं, फेर नया पासवर्ड दू बेर। पुरान बैकअप में पुराने पासवर्ड चली, एह से एकरा बाद नया बैकअप एक्सपोर्ट करीं।
 about	Ghal Bol के बारे में
 about_body	एंड-टू-एंड एन्क्रिप्टेड मैसेंजर। हर डिवाइस आपन बातचीत अलगे राखेला।
 no_status	कवनो स्टेटस नइखे
-save_backup	आपन बैकअप सहेजीं
-save_backup_body	चैट से पहिले एन्क्रिप्टेड बैकअप सहेजीं।
 back	पीछे
 join_go	जुड़ीं
 add_go	संपर्क जोड़ीं
 add_short	जोड़ीं
-toggle	ब्लॉक बदलीं
 refresh	ताजा करीं
 show_key	चाबी देखाईं
-save	बैकअप सहेजीं
 change	पासवर्ड बदलीं
 save_status	स्टेटस सहेजीं
 speaker	स्पीकर
 speaker_off	स्पीकर बंद
 call_direct	सीधा
-must_save	आगे बढ़े से पहिले बैकअप सहेजीं।
-enter_password	पहिले एह बैकअप के ऐप पासवर्ड लिखीं।
-choose_file	कीस्टोर बैकअप फाइल चुनीं।
 press_back_again_exit	बाहर निकले खातिर फेर से पीछे दबाईं
 added	संपर्क जुड़ गइल
 saved_prefix	सहेजल गइल
@@ -77,7 +71,8 @@ create_identity	पहचान बनाईं
 import_identity	पहचान इंपोर्ट करीं
 hint_unlock	एह डिवाइस के अनलॉक करे खातिर आपन पासवर्ड लिखीं।
 hint_unlock_long	एह डिवाइस के अनलॉक करे खातिर आपन पासवर्ड लिखीं। ऐप पासवर्ड एह डिवाइस पर रउरा पहचान के एन्क्रिप्ट करेला आ कबो सर्वर पर ना भेजल जाला।
-hint_create	पासवर्ड आ एल्गोरिदम चुनीं। ऐप पासवर्ड एह डिवाइस पर रउरा पहचान के एन्क्रिप्ट करेला आ कबो सर्वर पर ना भेजल जाला।
+hint_create	एगो पासवर्ड चुनीं। ऐप पासवर्ड एह डिवाइस पर रउरा पहचान के एन्क्रिप्ट करेला आ कबो सर्वर पर ना भेजल जाला।
+advanced	उन्नत विकल्प
 hint_import_key	निजी चाबी चिपकाईं आ ओकर एल्गोरिदम चुनीं (secp256k1, ed25519 भा ecdsa-p256)।
 import_existing_key	पहिले से बनल चाबी इंपोर्ट करीं
 create_new_identity	नया पहचान बनाईं
@@ -89,15 +84,10 @@ unlock_with_biometrics	बायोमेट्रिक से अनलॉक 
 forgot_password	पासवर्ड भुला गइल?
 delete_identity	एह डिवाइस से पहचान मिटाईं
 delete_identity_warning	एह से रउरा पहचान एह डिवाइस से मिट जाई। निजी चाबी आ ओकर एल्गोरिदम के बिना रउरा संदेश आ संपर्क फेर कबो ना खुली। पहिले चाबी आ एल्गोरिदम सहेज लीं।
-import_keystore_backup	कीस्टोर बैकअप इंपोर्ट करीं
-import_backup_body	पूरा कीस्टोर JSON चिपकाईं (जवन फाइल ghalbol-keystore.json नाम से सहेजल बा)। ओही ऐप पासवर्ड के इस्तेमाल करीं जवन अनलॉक स्क्रीन पर लिखीले।
-import	इंपोर्ट करीं
-choose_keystore_backup	आपन कीस्टोर बैकअप चुनीं
 still_unlocking	अबहीं अनलॉक हो रहल बा…
 unlocking	अनलॉक हो रहल बा…
 waiting_for_biometrics	बायोमेट्रिक के इंतजार बा…
 locked_hint	चैट देखे खातिर आपन पासवर्ड लिखीं। नेटवर्क जुड़ल रहेला।
-save_backup_first_body	जबले रउरा एन्क्रिप्टेड बैकअप एक्सपोर्ट ना करब, ई पहचान खाली एही डिवाइस पर रही। बैकअप सहेजीं, फेर फाइल आ ऐप पासवर्ड एके साथे संभाल के राखीं।
 search_contacts	संपर्क खोजीं…
 no_chats_yet	अबहीं कवनो चैट नइखे
 no_chats_body	1:1 चैट शुरू करे खातिर QR स्कैन करीं भा न्योता चिपकाईं।
@@ -128,8 +118,6 @@ unmute	म्यूट हटाईं
 send_a_file	फाइल भेजीं
 joining	जुड़ रहल बा…
 nav_blocked	ब्लॉक कइल संपर्क — जिनका के रउरा एह डिवाइस पर ब्लॉक कइनी
-contacts_help_no_chat	नाम बदले भा संपर्क हटावे खातिर पहिले ओकर चैट खोलीं। नाम बदले खातिर «देखावे वाला नाम» में नया नाम लिखीं आ सहेजीं; हटावे खातिर नाम खाली छोड़ के सहेजीं।
-contacts_help_open_chat	खुलल चैट: {key}\n«देखावे वाला नाम» में नया नाम लिखीं → नाम बदले खातिर सहेजीं।\nहटावे खातिर नाम मिटा के सहेजीं।
 show_qr_invitation	QR न्योता देखाईं
 copy_invitation_link	न्योता लिंक कॉपी करीं
 copy_public_key	सार्वजनिक चाबी कॉपी करीं
@@ -146,9 +134,7 @@ display_name_title	न्योता पर देखावे वाला न
 display_name_help	मरजी के नाम, जवन मेहमान रउरा QR स्कैन करे पर देखिहें। एही डिवाइस पर सहेजल रहेला।
 your_name_optional	राउर नाम (मरजी से)
 save_display_name	देखावे वाला नाम सहेजीं
-backup_title	बैकअप आ निजी चाबी
 nav_show_key	निजी चाबी देखाईं
-nav_export_backup	बैकअप एक्सपोर्ट करीं
 nav_change_password	पासवर्ड बदलीं
 enable_biometric_unlock	बायोमेट्रिक अनलॉक चालू करीं
 disable_biometric_unlock	बायोमेट्रिक अनलॉक बंद करीं
@@ -161,7 +147,7 @@ language_body	एह ऐप खातिर भाषा चुनीं। अ�
 current_password	अभी के पासवर्ड
 new_password	नया पासवर्ड
 confirm_new_password	नया पासवर्ड पक्का करीं
-paste_keystore_backup	कीस्टोर JSON बैकअप चिपकाईं
+public_key	सार्वजनिक चाबी
 display_name	देखावे वाला नाम
 custom_status	आपन स्टेटस
 status_available	उपलब्ध
@@ -190,7 +176,6 @@ notify_update_body	अपडेट Ghal Bol के बंद कर दिहल
 biometric_prompt_title	Ghal Bol अनलॉक करीं
 biometric_prompt_subtitle	बायोमेट्रिक से पक्का करीं
 biometric_use_password	पासवर्ड इस्तेमाल करीं
-fmt_error_detail	{reason} ({detail})
 err_camera	कैमरा इस्तेमाल ना हो सकल।
 err_video	वीडियो भेजल भा देखावल ना जा सकल।
 err_sound	आवाज रिकॉर्ड भा बजावल ना जा सकल।
@@ -216,14 +201,7 @@ msg_key_other_identity	ई निजी चाबी कवनो दोसर �
 msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नइखे।
 msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू हो गइल। रउरा पहचान वाला स्क्रीन से अनलॉक कर सकीले।
 msg_identity_deleted	पहचान एह डिवाइस से मिटा दिहल गइल
-msg_backup_imported	बैकअप इंपोर्ट हो गइल
-msg_backup_saved_path	{path} में सहेजल गइल। ई फाइल आ आपन ऐप पासवर्ड संभाल के राखीं। पुरान बैकअप ओही पासवर्ड से खुली, जवना से ऊ एक्सपोर्ट भइल रहे।
-msg_backup_saved_downloads	डाउनलोड में ghalbol-keystore.json नाम से सहेजल गइल (ऐप के फाइल में भी रखल बा)। ई फाइल आ आपन ऐप पासवर्ड संभाल के राखीं। पुरान बैकअप ओही पासवर्ड से खुली, जवना से ऊ एक्सपोर्ट भइल रहे।
-msg_backup_file_too_large	बैकअप फाइल {mb} MB से बड़ बा
-msg_backup_paste_too_large	चिपकावल बैकअप {mb} MB से बड़ बा
-msg_paste_keystore_backup	कीस्टोर JSON बैकअप चिपकाईं।
-msg_not_a_backup_json	ई Ghal Bol कीस्टोर बैकअप JSON जइसन नइखे लागत।
-msg_not_a_backup_file	ई फाइल कीस्टोर बैकअप JSON ना ह।
+msg_not_a_copy	ऊ फाइल Ghal Bol के खाता ना ह।
 msg_reveal_key_warning	जेकरा लगे ई चाबी होई, ऊ एह पहचान के चला सकेला।
 msg_password_changed	पासवर्ड बदल गइल। नया बैकअप एक्सपोर्ट करीं। पुरान बैकअप में अबहियों पुराने पासवर्ड चली।
 msg_enter_current_and_new	अभी के पासवर्ड आ नया पासवर्ड लिखीं।
@@ -243,12 +221,9 @@ msg_could_not_start_join	जुड़े के काम शुरू ना �
 msg_joined	{key} से जुड़ गइल
 msg_contact_added	संपर्क जुड़ गइल
 msg_added	जुड़ गइल
-msg_removed	हटा दिहल गइल
-msg_renamed	नाम बदल गइल
 msg_blocked	ब्लॉक हो गइल
-msg_unblocked	अनब्लॉक हो गइल
-msg_open_chat_first	पहिले चैट खोलीं, फेर ओह संपर्क के नाम बदलीं भा हटाईं।
 msg_invitation_link_empty	न्योता लिंक खाली बा।
+msg_own_invitation	ई रउआ आपन न्योता ह। जेकरा से बात करे के बा, ओकरा के भेजीं।
 msg_invitation_copied	न्योता कॉपी हो गइल
 msg_invitation_copied_join	न्योता कॉपी हो गइल। दोसरा डिवाइस पर «जुड़ीं» में जाके चिपकाईं।
 msg_public_key_copied	सार्वजनिक चाबी कॉपी हो गइल
@@ -266,6 +241,7 @@ msg_empty_picture	फोटो खाली बा।
 msg_file_path_not_allowed	एह फाइल पथ के इजाजत नइखे।
 msg_chosen_file_too_large	चुनल फाइल {mb} MB से बड़ बा
 msg_file_queued	फाइल कतार में बा
+msg_no_app_for_file	एह डिवाइस पर ई फाइल खोले वाला कवनो ऐप नइखे।
 msg_downloading	डाउनलोड हो रहल बा
 msg_resent	फेर से भेजल गइल
 msg_opened	खुल गइल
@@ -365,6 +341,7 @@ copy	कॉपी करीं
 edit	बदलीं
 edited	बदलल गइल
 not_signed	बिना दस्तखत के
+not_signed_why	एह संदेश पर दस्तखत नइखे, एह से बाद में केहू साबित ना कर सके कि ई के लिखल। आम तौर पर एकर मतलब बा कि ई Ghal Bol के पुरान वर्जन से भेजल गइल।
 pin	पिन करीं
 unpin	पिन हटाईं
 delete_for_me	हमरा खातिर मिटाईं
@@ -385,5 +362,55 @@ report_body	का भइल, {email} पर लिखीं। रउरा ए
 problem_nav	Ghal Bol में गड़बड़ भइल रहे — रिपोर्ट भेजीं
 problem_body	रिपोर्ट बतावेला कि ऐप कहाँ बिगड़ल। एह में कवनो संदेश, नाम भा चाबी नइखे।
 
+# ——— Copies of the account ———
+copy_settings	आपन खाता वापस पावल
+copy_title	अगर ई डिवाइस हेरा जाव भा रउरा ऐप हटा दीं
+copy_intro	रउरा खाता आ संपर्क खाली एहिजे बा। आउर केहू के लगे नइखे, हमनियो के लगे ना। एगो कॉपी राखीं, ताकि वापस पा सकीं।
+copy_google	रउरा Google बैकअप में कॉपी
+copy_google_body	Ghal Bol दोबारा इंस्टॉल कइला पर अपने आप वापस आ जाला।
+copy_need	रउरा का चाहीं
+copy_google_need	रउरा Ghal Bol पासवर्ड, एगो Google खाता आ एह फोन पर स्क्रीन लॉक।
+copy_who	एकरा ले के पहुँच सकेला
+copy_google_who	Google कॉपी राखेला, बाकिर खोल ना सके। Google देख सकेला कि रउरा Ghal Bol चलावत बानी।
+copy_know	जानल नीक बा
+copy_google_know	फोन कॉपी अपने आप बनावेला, बेसी से बेसी हर कुछ घंटा पर।
+copy_file	एगो फाइल जे रउरा राखीं
+copy_file_body	जहाँ मन करे उहाँ सहेजीं, जइसे कंप्यूटर भा USB पर।
+copy_file_need	फाइल आ रउरा Ghal Bol पासवर्ड। ई दोसर फोन भा कंप्यूटर पर भी चलेला।
+copy_file_who	खाली ऊ जेकरा लगे फाइल आ रउरा पासवर्ड दुनो होखे।
+copy_file_know	बाद में जोड़ल लोग एह में ना रहेला। बीच-बीच में नया फाइल सहेजीं।
+copy_messages	आपन संदेश शामिल करीं
+copy_messages_body	सब ना अँटे त सबसे नया राखल जाला। फोटो आ आवाज वाला संदेश कॉपी में ना रहे। सबका खातिर मिटावल संदेश अगिला कॉपी ले एह में रहेला।
+copy_advice	पक्का नइखे? दुनो लीं। एगो हेरा जाव त दोसर रही।
+copy_password	आपन पासवर्ड याद राखीं। कॉपी खोले खातिर ई चाहीं।
+copy_later	रउरा एकरा के कबो सेटिंग में बदल सकीले।
+copy_keep	हमार कॉपी राखीं
+copy_none	बिना कॉपी के आगे बढ़ीं
+copy_none_title	बिना कॉपी के आगे बढ़ीं?
+copy_none_body	अगर ई डिवाइस हेरा जाव भा खराब हो जाव, भा ऐप हटा दिहल जाव, त रउरा खाता आ संपर्क चल जाई। रउरा नया खाता से शुरू करब आ संपर्क लोग के रउरा के फेर से जोड़े के पड़ी। केहू ओकरा के वापस ना ला सके, हमनियो ना।
+copy_go_back	वापस जाके कॉपी चुनीं
+copy_saved	पिछला बेर सहेजल: {when}
+copy_never	अबहीं कुछ सहेजल नइखे
+copy_no_lock	एह फोन पर स्क्रीन लॉक लगाईं। ओकरा बिना कवनो कॉपी Google के ना जाला।
+copy_new_contacts	तब से जोड़ल संपर्क: {n}। ऊ ओह फाइल में नइखे।
+copy_save_file	नया फाइल सहेजीं
+copy_settings_note	हर कॉपी खाली ओही पासवर्ड से खुलेला जे ओकरा के बनावत घरी रउरा रहे।
+copy_explain	पढ़ीं कि हर एगो का करेला
+copy_welcome	वापसी पर स्वागत बा
+copy_found	रउरा खाता रउरा Google बैकअप में मिलल। एकरा के खोले खातिर आपन Ghal Bol पासवर्ड लिखीं।
+copy_file_found	ई रउरा खाता फाइल ह। ऊ पासवर्ड लिखीं जे एकरा के सहेजत घरी रहे।
+copy_open	हमार खाता खोलीं
+copy_use_file	हमार खाता फाइल इस्तेमाल करीं
+copy_new_account	नया खाता से शुरू करीं
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol चालू बा — रउरा संदेश आ कॉल पा सकीलें
+
+# ——— First start ———
+first_start_note	ऐप तैयार हो रहल बा। ई खाली इंस्टॉल भा अपडेट के बाद जरूरी होला।
+
+# ——— A newer version of the Linux package ———
+update_ready	नया संस्करण तैयार बा: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	दोसर आदमी रउआ के नइखे सुन पावत। माइक के अनुमति देवे खातिर दबाईं।

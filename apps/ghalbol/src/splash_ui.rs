@@ -21,6 +21,9 @@ script_mod! {
                 window.title: "Ghal Bol"
                 // Match Android launch chrome — avoid a long black GL clear before first paint.
                 pass +: {clear_color: #EEF2F8}
+                // Drawn only by Makepad without a window system. Its real program takes an old
+                // tablet 11 seconds to compile, while the first screen waits.
+                draw_cursor +: {pixel: fn() {return vec4(0.0, 0.0, 0.0, 0.0)}}
                 // Makepad dark theme draws caption glyphs with color_label_inner (near-white)
                 // on a transparent caption bar. Our clear is #EEF2F8, so min/max/close vanish
                 // under Wayland custom chrome. Force light bar + dark glyphs.
@@ -167,10 +170,11 @@ script_mod! {
                                     draw_text.max_lines: 6
                                 }
                                 View{
-                                    width: Fit
+                                    width: Fill
                                     height: Fit
-                                    flow: Right
+                                    flow: Right{wrap: true}
                                     spacing: 8
+                                    align: Align{x: 0.5}
                                     setup_terms_button := LinkBtn{ text: "" }
                                     setup_privacy_button := LinkBtn{ text: "" }
                                 }
@@ -192,6 +196,7 @@ script_mod! {
                                 }
                                 secret_eye := Quiet{ text: "Show" }
                             }
+                            advanced_button := StackSecondaryBtn{ text: "Advanced" visible: false }
                             // Full-width HScroll — never stack these as Fill-width Down rows
                             // (that removes horizontal pan on Android).
                             algo_row := HScroll{
@@ -280,7 +285,8 @@ script_mod! {
                             }
                             // Well apart from the buttons people use every day.
                             delete_button := StackStopBtn{ margin: Inset{top: 40.} text: "Delete identity on this device" }
-                            import_backup_button := StackSecondaryBtn{ text: "Import keystore backup" }
+                            use_file_button := StackSecondaryBtn{ text: "Use my account file" }
+                            new_account_button := StackSecondaryBtn{ text: "Start with a new account" visible: false }
                             }
                             }
                         }
@@ -406,6 +412,9 @@ script_mod! {
                                     width: Fill
                                     height: Fit
                                     padding: Inset{left: 16. right: 16. top: 12. bottom: 12.}
+                                    flow: Down
+                                    spacing: 10
+                                    update_button := HubDestBtn{ text: "" visible: false }
                                     search_input := Field{
                                         empty_text: "Search contacts…"
                                         width: Fill
@@ -456,6 +465,8 @@ script_mod! {
                                     }
                                     on_render: ||{
                                         // Rows only — empty copy lives in roster_empty_block.
+                                        // Without any child the list would keep the rows drawn before.
+                                        if state.roster.len() == 0 { View{ width: Fill height: 0 } }
                                         for i, row in state.roster {
                                             // Open room = green wash, unread = blue wash with a
                                             // count badge (Flutter roster chrome).
@@ -620,6 +631,7 @@ script_mod! {
                                     menu_share_button := MenuRow{ text: "Share invitation" }
                                     menu_join_button := MenuRow{ text: "Join someone" }
                                     menu_add_button := MenuRow{ text: "Add contact" }
+                                    menu_rename_button := MenuRow{ visible: false text: "" }
                                     // This contact only; the switch in Settings covers everyone.
                                     menu_hide_address := View{
                                         visible: false
@@ -632,6 +644,14 @@ script_mod! {
                                     }
                                     menu_block_button := MenuRow{ text: "Block" }
                                     menu_report_button := MenuRow{ text: "" }
+                                    menu_remove_button := MenuRow{
+                                        visible: false
+                                        text: ""
+                                        draw_text.color: #C62828
+                                        draw_text.color_hover: #C62828
+                                        draw_text.color_down: #C62828
+                                        draw_text.color_focus: #C62828
+                                    }
                                     menu_lock_button := MenuRow{ text: "Lock" }
                                 }
                                 chat_area := View{
@@ -1014,6 +1034,16 @@ script_mod! {
                                         max_lines: 1
                                         text_overflow: Ellipsis
                                     }
+                                    // What "Not signed" means, for a message that is not.
+                                    message_unsigned := Label{
+                                        visible: false
+                                        width: Fill
+                                        flow: Right{wrap: true}
+                                        padding: Inset{left: 20. right: 20. top: 0. bottom: 8.}
+                                        text: ""
+                                        draw_text.color: #5A6B7D
+                                        draw_text.text_style.font_size: 13
+                                    }
                                     // Rendered apart from the panel: a render applies the declared
                                     // `visible: false` again.
                                     message_choices := View{
@@ -1331,14 +1361,14 @@ script_mod! {
                                 hide_address_warning_lbl := WarningText{
                                     text: "This turns off direct (p2p) calls. Calls go through our server, so they may be slower. They stay encrypted."
                                 }
-                                backup_title_lbl := Selectable{
-                                    text: "Backup and private key"
+                                copies_button := HubDestBtn{ text: "Getting your account back" }
+                                key_title_lbl := Selectable{
+                                    text: "Private key"
                                     draw_text.color: #0B1220
                                     draw_text.text_style.font_size: 16
                                 }
                                 ActionStack{
                                     key_button := StackSecondaryBtn{ text: "Show private key" }
-                                    backup_button := StackSecondaryBtn{ text: "Export backup" }
                                     password_button := StackSecondaryBtn{ text: "Change password" }
                                     key_copy_button := StackSecondaryBtn{ text: "Copy public key" }
                                 }
@@ -1428,7 +1458,7 @@ script_mod! {
                             height: Fill
                             flow: Down
                             spacing: 12
-                        View{
+                        sheet_back_row := View{
                             width: Fill
                             height: Fit
                             flow: Right
@@ -1454,6 +1484,44 @@ script_mod! {
                                         text: state.sheet_body
                                         draw_text.color: #5A6B7D
                                     }
+                                    // One button a person: the name opens the chat; with an
+                                    // action the name stands beside the button for it.
+                                    for i, row in state.people {
+                                        if state.people_action == ""
+                                            Quiet{
+                                                width: Fill
+                                                align: Align{x: 0 y: 0.5}
+                                                label_walk: Walk{width: Fill, height: Fit}
+                                                text: row.name
+                                                on_click: ||{
+                                                    mod.state.person = row.pk
+                                                    mod.state.person_gen = mod.state.person_gen + 1
+                                                }
+                                            }
+                                        else
+                                            View{
+                                                width: Fill
+                                                height: Fit
+                                                flow: Right
+                                                spacing: 8
+                                                align: Align{y: 0.5}
+                                                Label{
+                                                    width: Fill
+                                                    text: row.name
+                                                    max_lines: 2
+                                                    text_overflow: Ellipsis
+                                                    draw_text.color: #0B1220
+                                                    draw_text.text_style.font_size: 14
+                                                }
+                                                Quiet{
+                                                    text: state.people_action
+                                                    on_click: ||{
+                                                        mod.state.person = row.pk
+                                                        mod.state.person_gen = mod.state.person_gen + 1
+                                                    }
+                                                }
+                                            }
+                                    }
                                     if state.languages.len() > 0
                                         for i, row in state.languages {
                                             if row.code == ""
@@ -1476,6 +1544,70 @@ script_mod! {
                                                 }
                                         }
                                 }
+                            }
+                            // Copies of the account: to choose from, and later in Settings.
+                            copies_box := View{
+                                visible: false
+                                width: Fill
+                                height: Fit
+                                flow: Down
+                                spacing: 14
+                                google_card := CopyCard{
+                                    google_know := CopyFact{}
+                                    google_switch := Switch{ text: "" }
+                                    // Text alone can't be hidden, so it sits in a view.
+                                    google_kept := View{
+                                        width: Fill
+                                        height: Fit
+                                        google_state_lbl := Selectable{ text: "" }
+                                    }
+                                    google_facts := View{
+                                        width: Fill
+                                        height: Fit
+                                        flow: Down
+                                        spacing: 12
+                                        google_body_lbl := Selectable{ text: "" }
+                                        google_need := CopyFact{}
+                                        google_who := CopyFact{}
+                                    }
+                                }
+                                file_card := CopyCard{
+                                    file_switch := Switch{ text: "" }
+                                    file_kept := View{
+                                        width: Fill
+                                        height: Fit
+                                        flow: Down
+                                        spacing: 8
+                                        file_title_lbl := Selectable{ text: "" }
+                                        file_state_lbl := Selectable{
+                                            text: ""
+                                            draw_text.color: #3B4A5E
+                                        }
+                                    }
+                                    file_facts := View{
+                                        width: Fill
+                                        height: Fit
+                                        flow: Down
+                                        spacing: 12
+                                        file_body_lbl := Selectable{ text: "" }
+                                        file_need := CopyFact{}
+                                        file_who := CopyFact{}
+                                        file_know := CopyFact{}
+                                    }
+                                    file_save_button := StackSecondaryBtn{ text: "" }
+                                }
+                                messages_card := CopyCard{
+                                    messages_switch := Switch{ text: "" }
+                                    messages_body_lbl := Selectable{
+                                        text: ""
+                                        draw_text.text_style.font_size: 13
+                                    }
+                                }
+                                copies_note_lbl := Selectable{
+                                    text: ""
+                                    draw_text.color: #3B4A5E
+                                }
+                                copies_explain_button := StackSecondaryBtn{ text: "" }
                             }
                             invite_frame := SolidView{
                                 visible: false
@@ -1556,6 +1688,7 @@ script_mod! {
                             }
                         }
                         sheet_action := StackPrimaryBtn{ text: "Save" }
+                        no_copy_button := StackSecondaryBtn{ text: "" visible: false }
                         }
                     }
                     // One photo of the chat, full screen, without leaving the app.
@@ -1706,6 +1839,25 @@ script_mod! {
                                         bottom: (mod.widgets.SAFE_INSET_PAD_BOTTOM + 14)
                                         left: (mod.widgets.SAFE_INSET_PAD_LEFT + 8)
                                         right: (mod.widgets.SAFE_INSET_PAD_RIGHT + 8)
+                                    }
+                                    call_not_heard_button := Button{
+                                        visible: false
+                                        width: Fill{max: 460}
+                                        height: Fit
+                                        flow: Right{wrap: true}
+                                        margin: Inset{left: 4. right: 4. top: 0. bottom: 12.}
+                                        padding: Inset{left: 14. right: 14. top: 12. bottom: 12.}
+                                        label_walk: Walk{width: Fill, height: Fit}
+                                        grab_key_focus: false
+                                        reset_hover_on_click: true
+                                        draw_text.color: #1B1B1B
+                                        draw_text.color_hover: #1B1B1B
+                                        draw_text.color_down: #1B1B1B
+                                        draw_text.text_style.font_size: 11
+                                        draw_bg.border_radius: 10.0
+                                        draw_bg.color: #FFD166
+                                        draw_bg.color_hover: #FFD166
+                                        draw_bg.color_down: #E5B94F
                                     }
                                     // Equal columns: every button fits the narrowest phone, and
                                     // End call keeps its place.

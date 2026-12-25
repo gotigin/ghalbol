@@ -10,7 +10,6 @@ blocked_short	Imblukkati
 delivery_short	Kunsinna
 app_log	Reġistru
 private_key	Ċavetta privata
-backup_short	Backup
 password_short	Password
 about_short	Dwar
 language	Lingwa
@@ -23,6 +22,7 @@ accept	Aċċetta
 mute	Itfi l-ħoss
 end_call	Agħlaq is-sejħa
 block	Imblokka
+unblock	Neħħi l-imblokk
 voice_note	Nota bil-vuċi
 choose_file_short	Agħżel fajl
 send	Ibgħat
@@ -34,6 +34,9 @@ settings	Għażliet
 
 # ——— Sheets ———
 remove	Neħħi
+rename	Ibdel l-isem
+remove_contact	Neħħi l-kuntatt
+remove_contact_body	{name} ma jibqax fil-kuntatti tiegħek. Il-messaġġi jibqgħu fuq dan l-apparat.
 share	Aqsam l-istedina
 paste	Waħħal il-link tal-istedina
 paste_body	Waħħal link ghalbol:// jew https://ghalbol.com/connect/.
@@ -49,31 +52,22 @@ delivery	Ħażna tal-kunsinna
 log	Reġistru tal-app
 key	Ċavetta privata
 key_body	Daħħal il-password tal-app hawn taħt, imbagħad uri ċ-ċavetta. Agħmel dan biss f'post privat.
-backup	Esporta l-backup
-backup_body	Isalva l-maħżen taċ-ċwievet ikkriptat. Xorta għandek bżonn il-password tal-app biex tiftħu fuq apparat ieħor.
 password	Ibdel il-password
 password_body	Ikteb il-password attwali tal-app, imbagħad il-password il-ġdida darbtejn. Il-backups qodma jibqgħu bil-password l-antika, għalhekk esporta backup ġdid wara dan.
 about	Dwar Ghal Bol
 about_body	App tal-messaġġi kkriptata minn tarf għal tarf. Kull apparat iżomm l-istorja tal-chats tiegħu.
 no_status	L-ebda status
-save_backup	Salva l-backup tiegħek
-save_backup_body	Salva l-backup ikkriptat qabel tuża ċ-chat.
 back	Lura
 join_go	Ingħaqad
 add_go	Żid kuntatt
 add_short	Żid
-toggle	Aqleb l-imblokk
 refresh	Aġġorna
 show_key	Uri ċ-ċavetta
-save	Salva l-backup
 change	Ibdel il-password
 save_status	Salva l-istatus
 speaker	Spiker
 speaker_off	Spiker mitfi
 call_direct	Dirett
-must_save	Salva l-backup qabel tkompli.
-enter_password	L-ewwel daħħal il-password tal-app għal dan il-backup.
-choose_file	Agħżel fajl tal-backup tal-maħżen taċ-ċwievet.
 press_back_again_exit	Agħfas Lura darb'oħra biex toħroġ
 added	Kuntatt miżjud
 saved_prefix	Salvat
@@ -83,7 +77,8 @@ create_identity	Oħloq identità
 import_identity	Importa identità
 hint_unlock	Daħħal il-password biex tiftaħ dan l-apparat.
 hint_unlock_long	Daħħal il-password biex tiftaħ dan l-apparat. Il-password tal-app tikkripta l-identità tiegħek fuq dan l-apparat u qatt ma tintbagħat lil server.
-hint_create	Agħżel password u algoritmu. Il-password tal-app tikkripta l-identità tiegħek fuq dan l-apparat u qatt ma tintbagħat lil server.
+hint_create	Agħżel password. Il-password tal-app tikkripta l-identità tiegħek fuq dan l-apparat u qatt ma tintbagħat lil server.
+advanced	Avvanzat
 hint_import_key	Waħħal ċavetta privata u agħżel l-algoritmu tagħha (secp256k1, ed25519 jew ecdsa-p256).
 import_existing_key	Importa ċavetta eżistenti
 create_new_identity	Oħloq identità ġdida
@@ -95,15 +90,10 @@ unlock_with_biometrics	Iftaħ bil-bijometrika
 forgot_password	Insejt il-password?
 delete_identity	Ħassar l-identità minn dan l-apparat
 delete_identity_warning	Dan iħassar l-identità tiegħek minn dan l-apparat. Mingħajr iċ-ċavetta privata u l-algoritmu tagħha, il-messaġġi u l-kuntatti tiegħek qatt ma jkunu jistgħu jerġgħu jinfetħu. L-ewwel issejvja ċ-ċavetta u l-algoritmu.
-import_keystore_backup	Importa l-backup taċ-ċwievet
-import_backup_body	Waħħal il-JSON kollu tal-maħżen taċ-ċwievet (il-fajl salvat bħala ghalbol-keystore.json). Uża l-istess password tal-app li tdaħħal fl-iskrin tal-ftuħ.
-import	Importa
-choose_keystore_backup	Agħżel il-backup taċ-ċwievet tiegħek
 still_unlocking	Għadu qed jinfetaħ…
 unlocking	Qed jinfetaħ…
 waiting_for_biometrics	Qed nistennew il-bijometrika…
 locked_hint	Daħħal il-password biex tara ċ-chats. In-netwerk jibqa' konness.
-save_backup_first_body	Din l-identità teżisti biss fuq dan l-apparat sakemm tesporta backup ikkriptat. Salvah, imbagħad żomm il-fajl u l-password tal-app flimkien.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Fittex kuntatti…
@@ -136,8 +126,6 @@ unmute	Ixgħel il-ħoss
 send_a_file	Ibgħat fajl
 joining	Qed jingħaqad…
 nav_blocked	Kuntatti mblukkati — nies li imblukkajt fuq dan l-apparat
-contacts_help_no_chat	L-ewwel iftaħ chat biex tibdel l-isem jew tneħħi dak il-kuntatt. Ikteb isem ġdid f'Isem muri, imbagħad Salva biex tibdel l-isem; ħalli l-isem vojt u Salva biex tneħħi.
-contacts_help_open_chat	Chat miftuħ: {key}\nIkteb isem ġdid f'Isem muri → Salva biex tibdel l-isem.\nĦassar l-isem u Salva biex tneħħi.
 
 # ——— Invite ———
 show_qr_invitation	Uri l-istedina QR
@@ -158,9 +146,7 @@ display_name_title	Isem muri fl-istediniet
 display_name_help	Isem mhux obbligatorju li l-mistednin jaraw meta jiskennjaw il-QR tiegħek. Salvat fuq dan l-apparat.
 your_name_optional	Ismek (mhux obbligatorju)
 save_display_name	Salva l-isem muri
-backup_title	Backup u ċavetta privata
 nav_show_key	Uri ċ-ċavetta privata
-nav_export_backup	Esporta l-backup
 nav_change_password	Ibdel il-password
 enable_biometric_unlock	Attiva l-ftuħ bil-bijometrika
 disable_biometric_unlock	Itfi l-ftuħ bil-bijometrika
@@ -173,7 +159,7 @@ language_body	Agħżel il-lingwa ta' din l-app. L-ismijiet nattivi jeħtieġu t-
 current_password	Password attwali
 new_password	Password ġdida
 confirm_new_password	Ikkonferma l-password il-ġdida
-paste_keystore_backup	Waħħal il-backup JSON taċ-ċwievet
+public_key	Ċavetta pubblika
 display_name	Isem muri
 custom_status	Status personalizzat
 status_available	Disponibbli
@@ -205,8 +191,7 @@ biometric_prompt_title	Iftaħ Ghal Bol
 biometric_prompt_subtitle	Ikkonferma bil-bijometrika
 biometric_use_password	Uża l-password
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Il-kamera ma setgħetx tintuża.
 err_video	Il-vidjo ma setax jintbagħat jew jintwera.
 err_sound	Il-ħoss ma setax jiġi rrekordjat jew jindaqq.
@@ -234,14 +219,7 @@ msg_key_other_identity	Din iċ-ċavetta privata hija ta' identità oħra.
 msg_biometric_not_available	Il-ftuħ bil-bijometrika mhux disponibbli.
 msg_biometric_enabled	Il-ftuħ bil-bijometrika ġie attivat. Tista' tiftaħ mill-iskrin tal-identità.
 msg_identity_deleted	L-identità tħassret minn dan l-apparat
-msg_backup_imported	Il-backup ġie importat
-msg_backup_saved_path	Salvat {path}. Żomm dan il-fajl u l-password tal-app. Il-backups qodma jibqgħu bil-password li ġew esportati biha.
-msg_backup_saved_downloads	Salvat f'Downloads bħala ghalbol-keystore.json (miżmum ukoll fil-fajls tal-app). Żomm dan il-fajl u l-password tal-app. Il-backups qodma jibqgħu bil-password li ġew esportati biha.
-msg_backup_file_too_large	Il-fajl tal-backup huwa akbar minn {mb} MB
-msg_backup_paste_too_large	Il-backup imwaħħal huwa akbar minn {mb} MB
-msg_paste_keystore_backup	Waħħal il-backup JSON taċ-ċwievet.
-msg_not_a_backup_json	Dan ma jidhirx backup JSON taċ-ċwievet ta' Ghal Bol.
-msg_not_a_backup_file	Dan il-fajl mhuwiex backup JSON taċ-ċwievet.
+msg_not_a_copy	Dak il-fajl mhuwiex kont ta' Ghal Bol.
 msg_reveal_key_warning	Kull min għandu din iċ-ċavetta jista' jikkontrolla din l-identità.
 msg_password_changed	Il-password inbidlet. Esporta backup ġdid. Il-backups qodma jibqgħu bil-password l-antika.
 msg_enter_current_and_new	Daħħal il-password attwali u password ġdida.
@@ -261,12 +239,9 @@ msg_could_not_start_join	L-għaqda ma setgħetx tibda.
 msg_joined	Ingħaqadt ma' {key}
 msg_contact_added	Kuntatt miżjud
 msg_added	Miżjud
-msg_removed	Imneħħi
-msg_renamed	L-isem inbidel
 msg_blocked	Imblukkat
-msg_unblocked	L-imblokk tneħħa
-msg_open_chat_first	L-ewwel iftaħ chat, imbagħad ibdel l-isem jew neħħi dak il-kuntatt.
 msg_invitation_link_empty	Il-link tal-istedina huwa vojt.
+msg_own_invitation	Din hija l-istedina tiegħek stess. Ibgħatha lill-persuna li trid titkellem magħha.
 msg_invitation_copied	L-istedina ġiet ikkupjata
 msg_invitation_copied_join	L-istedina ġiet ikkupjata. Waħħalha fl-apparat l-ieħor taħt Ingħaqad.
 msg_public_key_copied	Iċ-ċavetta pubblika ġiet ikkupjata
@@ -284,6 +259,7 @@ msg_empty_picture	L-istampa hija vojta.
 msg_file_path_not_allowed	Dik il-mogħdija tal-fajl mhijiex permessa.
 msg_chosen_file_too_large	Il-fajl magħżul huwa akbar minn {mb} MB
 msg_file_queued	Il-fajl tpoġġa fil-kju
+msg_no_app_for_file	M'hemm l-ebda app fuq dan l-apparat li tista' tiftaħ dan il-fajl.
 msg_downloading	Qed jitniżżel
 msg_resent	Reġa' ntbagħat
 msg_opened	Miftuħ
@@ -387,6 +363,7 @@ copy	Ikkopja
 edit	Editja
 edited	Editjat
 not_signed	Mhux iffirmat
+not_signed_why	Dan il-messaġġ m'għandux firma, għalhekk ħadd ma jista' jipprova aktar tard min kitbu. Is-soltu jfisser li ntbagħat minn verżjoni eqdem ta' Ghal Bol.
 pin	Waħħal
 unpin	Neħħi t-twaħħil
 delete_for_me	Ħassar għalija
@@ -407,5 +384,55 @@ report_body	Ikteb lil {email} x'ġara. Tista' wkoll timblokka lil din il-persuna
 problem_nav	Ghal Bol kellu problema — ibgħat rapport
 problem_body	Ir-rapport jgħid fejn l-app falliet. Ma fihx messaġġi, ismijiet jew ċwievet.
 
+# ——— Copies of the account ———
+copy_settings	Kif tieħu l-kont tiegħek lura
+copy_title	Jekk titlef dan l-apparat jew tneħħi l-app
+copy_intro	Il-kont u l-kuntatti tiegħek jeżistu hawn biss. Ħadd ieħor m'għandu, lanqas aħna. Żomm kopja biex tkun tista' tiħodhom lura.
+copy_google	Kopja fil-backup tiegħek ta' Google
+copy_google_body	Tiġi lura waħedha meta terġa' tinstalla Ghal Bol.
+copy_need	X'għandek bżonn
+copy_google_need	Il-password tiegħek ta' Ghal Bol, kont ta' Google u lock tal-iskrin fuq dan it-telefon.
+copy_who	Min jista' jasal għaliha
+copy_google_who	Google iżomm il-kopja imma ma jistax jiftaħha. Google jista' jara li tuża Ghal Bol.
+copy_know	Tajjeb tkun taf
+copy_google_know	It-telefon jagħmel il-kopja waħdu, l-aktar kull ftit sigħat.
+copy_file	Fajl li żżomm int
+copy_file_body	Issalvah fejn trid, pereżempju fuq kompjuter jew USB stick.
+copy_file_need	Il-fajl u l-password tiegħek ta' Ghal Bol. Jaħdem ukoll fuq telefon ieħor jew kompjuter.
+copy_file_who	Biss xi ħadd li għandu kemm il-fajl kif ukoll il-password tiegħek.
+copy_file_know	In-nies li żżid wara mhumiex fih. Salva fajl ġdid minn żmien għal żmien.
+copy_messages	Inkludi l-messaġġi tiegħek
+copy_messages_body	Jekk ma joqogħdux kollha, jinżammu l-aktar ġodda. Ir-ritratti u l-messaġġi bil-vuċi mhumiex fil-kopja. Messaġġ imħassar għal kulħadd jibqa' fiha sal-kopja li jmiss.
+copy_advice	M'intix ċert? Ħu t-tnejn. Jekk tintilef waħda, għad għandek l-oħra.
+copy_password	Ftakar il-password tiegħek. Għandek bżonnha biex tiftaħ kopja.
+copy_later	Tista' tibdel dan meta trid fl-Għażliet.
+copy_keep	Żomm il-kopja tiegħi
+copy_none	Kompli mingħajr kopja
+copy_none_title	Kompli mingħajr kopja?
+copy_none_body	Jekk dan l-apparat jintilef jew jinkiser, jew jekk l-app titneħħa, il-kont u l-kuntatti tiegħek jintilfu. Tibda b'kont ġdid, u l-kuntatti tiegħek iridu jerġgħu jżiduk. Ħadd ma jista' jġibhom lura għalik, lanqas aħna.
+copy_go_back	Mur lura u agħżel kopja
+copy_saved	L-aħħar li ġie salvat: {when}
+copy_never	Għadu ma ġie salvat xejn
+copy_no_lock	Issettja lock tal-iskrin fuq dan it-telefon. Mingħajru, l-ebda kopja ma tmur għand Google.
+copy_new_contacts	Kuntatti miżjuda minn dakinhar: {n}. Mhumiex f'dak il-fajl.
+copy_save_file	Salva fajl ġdid
+copy_settings_note	Kull kopja tinfetaħ biss bil-password li kellek meta saret.
+copy_explain	Aqra x'tagħmel kull waħda
+copy_welcome	Merħba lura
+copy_found	Sibna l-kont tiegħek fil-backup tiegħek ta' Google. Daħħal il-password ta' Ghal Bol biex tiftħu.
+copy_file_found	Dan huwa l-fajl tal-kont tiegħek. Daħħal il-password li kellek meta salvajtu.
+copy_open	Iftaħ il-kont tiegħi
+copy_use_file	Uża l-fajl tal-kont tiegħi
+copy_new_account	Ibda b'kont ġdid
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol mixgħul — tista' tirċievi messaġġi u telefonati
+
+# ——— First start ———
+first_start_note	L-app qed titħejja. Dan hu meħtieġ biss wara l-installazzjoni jew aġġornament.
+
+# ——— A newer version of the Linux package ———
+update_ready	Hemm verżjoni ġdida lesta: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Il-persuna l-oħra ma tistax tismgħek. Agħfas biex tippermetti l-mikrofonu.

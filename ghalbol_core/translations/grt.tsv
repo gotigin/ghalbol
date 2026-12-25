@@ -10,7 +10,6 @@ blocked_short	Block ka·gipa
 delivery_short	Watatani
 app_log	App-ni log
 private_key	An·tangni chabi
-backup_short	Backup
 password_short	Password
 about_short	Gimin
 language	Ku·sik
@@ -23,6 +22,7 @@ accept	Ra·bo
 mute	Ku·rang bon·bo
 end_call	Call bon·bo
 block	Block ka·bo
+unblock	Block-ko tala ka·bo
 voice_note	Ku·rang katta
 choose_file_short	File sebo
 send	Watatbo
@@ -34,6 +34,9 @@ settings	Settingrang
 
 # ——— Sheets ———
 remove	Galbo
+rename	Bimungko dingtangata
+remove_contact	Contactko galbo
+remove_contact_body	{name} nang·ni contact-o dongjawa. Message-rang ia device-ona dongskagen.
 share	Invitation-ko ra·rimbo
 paste	Invitation link paste ka·bo
 paste_body	ghalbol:// ba https://ghalbol.com/connect/ link-ko paste ka·bo.
@@ -49,31 +52,22 @@ delivery	Watatani ra·kingani
 log	App-ni log
 key	An·tangni chabi
 key_body	Ning·o app password-ko seokbo, uni ja·mano chabi-ko mesokbo. Ia-ko sakanti jagao ka·bo.
-backup	Backup ong·katbo
-backup_body	Encrypt ka·gipa keystore-ko ra·kinga. Gipin device-o tala ka·na nang·ni app password-ko nanggen.
 password	Password dakgrikbo
 password_body	Da·o donggipa app password-ko seokbo, uni ja·mano gital password-ko gimik seokbo. Gimin backuprang-a gimin password-ko ba·ra·kenggen, uni gimin ia-ni ja·mano gital backup ong·katbo.
 about	Ghal Bol-ni gimin
 about_body	Watatgipa-oni ra·gipa-chi encrypt ka·gipa message app. Device sakgipa an·tangni golpo-ko ra·kinga.
 no_status	Status dongja
-save_backup	Nang·ni backup-ko ra·kingbo
-save_backup_body	Golpo ka·na skang encrypt ka·gipa backup-ko ra·kingbo.
 back	Ja·man
 join_go	Bakrimbo
 add_go	Contact add ka·bo
 add_short	Add ka·bo
-toggle	Block dakgrikbo
 refresh	Gital ka·bo
 show_key	Chabi mesokbo
-save	Backup ra·kingbo
 change	Password dakgrikbo
 save_status	Status ra·kingbo
 speaker	Speaker
 speaker_off	Speaker bon·aha
 call_direct	Direct
-must_save	Re·angnaba skang backup-ko ra·kingbo.
-enter_password	Skang ia backup-ni app password-ko seokbo.
-choose_file	Keystore backup file-ko sebo.
 press_back_again_exit	Ong·katna Ja·man-ko gimik tipbo
 added	Contact add ka·aha
 saved_prefix	Ra·kingaha
@@ -83,7 +77,8 @@ create_identity	Identity dakbo
 import_identity	Identity ra·bao
 hint_unlock	Ia device-ko tala ka·na nang·ni password-ko seokbo.
 hint_unlock_long	Ia device-ko tala ka·na nang·ni password-ko seokbo. App password-a ia device-o nang·ni identity-ko encrypt ka·a, aro server-chi watatja.
-hint_create	Password aro algorithm-ko sebo. App password-a ia device-o nang·ni identity-ko encrypt ka·a, aro server-chi watatja.
+hint_create	Password-ko sebo. App password-a ia device-o nang·ni identity-ko encrypt ka·a, aro server-chi watatja.
+advanced	Gipin seokanirang
 hint_import_key	An·tangni chabi-ko paste ka·bo aro uni algorithm-ko sebo (secp256k1, ed25519 ba ecdsa-p256).
 import_existing_key	Dongenggipa chabi-ko ra·bao
 create_new_identity	Gital identity dakbo
@@ -95,15 +90,10 @@ unlock_with_biometrics	Jakskil ba mikkang-chi tala ka·bo
 forgot_password	Password-ko gualma?
 delete_identity	Ia device-oni identity-ko galbo
 delete_identity_warning	Ia nang·ni identity-ko ia device-oni galgen. Nang·ni an·tangni chabi aro uni algorithm gri, nang·ni message aro contactrang-ko dakgipin khuliba man·jawa. Skang chabi aro algorithm-ko rakkibo.
-import_keystore_backup	Keystore backup ra·bao
-import_backup_body	Keystore JSON-ko bilakgipa paste ka·bo (ghalbol-keystore.json bimungchi ra·kinggipa file). Tala ka·ani screen-o seokgipa app password-ko ba·ra·bo.
-import	Ra·bao
-choose_keystore_backup	Nang·ni keystore backup-ko sebo
 still_unlocking	Da·o ba·sa tala ka·enga…
 unlocking	Tala ka·enga…
 waiting_for_biometrics	Jakskil ba mikkang-ko sanenga…
 locked_hint	Golporang-ko nikna nang·ni password-ko seokbo. Network-a bakrimenga.
-save_backup_first_body	Encrypt ka·gipa backup-ko ong·katna skang ia identity-a ia device-o mancha dong·a. Ia-ko ra·kingbo, uni ja·mano file aro nang·ni app password-ko sakkalak ra·kingbo.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Contact sandibo…
@@ -136,8 +126,6 @@ unmute	Ku·rang ka·bo
 send_a_file	File watatbo
 joining	Bakrimenga…
 nav_blocked	Block ka·gipa contactrang — ia device-o nang·a block ka·gipa mande-rang
-contacts_help_no_chat	Uan contact-ni bimung dakgrikna ba galna skang golpo-ko ka·bo. «Mesokna bimung»-o gital bimung seokbo, uni ja·mano Ra·kingbo; galna bimung-ko kangkalbo aro Ra·kingbo.
-contacts_help_open_chat	Ka·gipa golpo: {key}\n«Mesokna bimung»-o gital bimung seokbo → bimung dakgrikna Ra·kingbo.\nGalna bimung-ko kangkalbo aro Ra·kingbo.
 
 # ——— Invite ———
 show_qr_invitation	QR invitation mesokbo
@@ -158,9 +146,7 @@ display_name_title	Invitation-o mesokna bimung
 display_name_help	Guestrang-a nang·ni QR-ko scan ka·ode nikgipa bimung, nang·a ske·ode. Ia device-o ra·kinga.
 your_name_optional	Nang·ni bimung (ske·ode)
 save_display_name	Mesokna bimung ra·kingbo
-backup_title	Backup aro an·tangni chabi
 nav_show_key	An·tangni chabi mesokbo
-nav_export_backup	Backup ong·katbo
 nav_change_password	Password dakgrikbo
 enable_biometric_unlock	Jakskil-chi tala ka·ako a·bachengbo
 disable_biometric_unlock	Jakskil-chi tala ka·ako bon·bo
@@ -173,7 +159,7 @@ language_body	Ia app-na ku·sik-ko sebo. An·tangni ku·sik-o bimungrang-na app-
 current_password	Da·oni password
 new_password	Gital password
 confirm_new_password	Gital password-ko gimik seokbo
-paste_keystore_backup	Keystore JSON backup paste ka·bo
+public_key	Mesokna chabi
 display_name	Mesokna bimung
 custom_status	An·tangni status
 status_available	Dong·a
@@ -205,8 +191,7 @@ biometric_prompt_title	Ghal Bol-ni tala ka·bo
 biometric_prompt_subtitle	Jakskil ba mikkang-chi bebe ka·bo
 biometric_use_password	Password ba·ra·bo
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Camera-ko ba·ra·na man·jaha.
 err_video	Video-ko watatna ba mesokna man·jaha.
 err_sound	Ku·rang-ko record ka·na ba bajina man·jaha.
@@ -234,14 +219,7 @@ msg_key_other_identity	Ia an·tangni chabi gipin identity-ni ong·a.
 msg_biometric_not_available	Jakskil-chi tala ka·ani ia-o dongja.
 msg_biometric_enabled	Jakskil-chi tala ka·ani a·bachengaha. Identity screen-oni tala ka·na man·a.
 msg_identity_deleted	Ia device-oni identity-ko galaha
-msg_backup_imported	Backup ra·baaha
-msg_backup_saved_path	{path}-o ra·kingaha. Ia file aro nang·ni app password-ko ra·kingbo. Gimin backuprang-a uamang-ko ong·katgipa password-ko ba·ra·kenggen.
-msg_backup_saved_downloads	Downloads-o ghalbol-keystore.json bimungchi ra·kingaha (app-ni filerang-o uba ra·kingaha). Ia file aro nang·ni app password-ko ra·kingbo. Gimin backuprang-a uamang-ko ong·katgipa password-ko ba·ra·kenggen.
-msg_backup_file_too_large	Backup file-a {mb} MB-oni dal·bata
-msg_backup_paste_too_large	Paste ka·gipa backup-a {mb} MB-oni dal·bata
-msg_paste_keystore_backup	Keystore JSON backup-ko paste ka·bo.
-msg_not_a_backup_json	Ia-a Ghal Bol keystore backup JSON ong·ja.
-msg_not_a_backup_file	Uan file-a keystore backup JSON ong·ja.
+msg_not_a_copy	Ua file Ghal Bol account ong·ja.
 msg_reveal_key_warning	Ia chabi-ko ra·gipa sawiba ia identity-ko dilna man·a.
 msg_password_changed	Password dakgrikaha. Gital backup ong·katbo. Gimin backuprang-a gimin password-ko ba·ra·kenggen.
 msg_enter_current_and_new	Da·oni password aro gital password-ko seokbo.
@@ -261,12 +239,9 @@ msg_could_not_start_join	Bakrimani a·bachengna man·jaha.
 msg_joined	{key}-ming bakrimaha
 msg_contact_added	Contact add ka·aha
 msg_added	Add ka·aha
-msg_removed	Galaha
-msg_renamed	Bimung dakgrikaha
 msg_blocked	Block ka·aha
-msg_unblocked	Block ong·kataha
-msg_open_chat_first	Skang golpo-ko ka·bo, uni ja·mano uan contact-ni bimung dakgrikbo ba galbo.
 msg_invitation_link_empty	Invitation link-o maiba dongja.
+msg_own_invitation	Ia na·ni an·tangni invitation ong·a. Na·a agangrikna sikgipa mandena iako watatbo.
 msg_invitation_copied	Invitation copy ka·aha
 msg_invitation_copied_join	Invitation copy ka·aha. Gipin device-o Bakrimbo-ni ning·o paste ka·bo.
 msg_public_key_copied	Mesokna chabi copy ka·aha
@@ -284,6 +259,7 @@ msg_empty_picture	Sawi-o maiba dongja.
 msg_file_path_not_allowed	Uan file path-ko ka·na on·ja.
 msg_chosen_file_too_large	Segipa file-a {mb} MB-oni dal·bata
 msg_file_queued	File watatna sanenga
+msg_no_app_for_file	Ia device-o ia file-ko oprina man·gipa app dongja.
 msg_downloading	Download ka·enga
 msg_resent	Gimik watataha
 msg_opened	Ka·aha
@@ -387,6 +363,7 @@ copy	Copy ka·bo
 edit	Edit ka·bo
 edited	Edit ka·aha
 not_signed	Soi dongja
+not_signed_why	Ia message-o soi dongja, uni gimin ja·mano sawa seaha uko darangba prove ka·na man·jawa. Bang·bata somoio Ghal Bol-ni gitcham version-oni watatgipa ong·a.
 pin	Pin ka·bo
 unpin	Pin-ko galbo
 delete_for_me	Angna galbo
@@ -407,5 +384,55 @@ report_body	Maiko ong·ahachim uko {email}-ona sebo. Na·a ia mandeko block-ba k
 problem_nav	Ghal Bol-o jelgni ong·aha — report watatbo
 problem_body	App bano gital ong·jahachim uko report agana. Iano katta, bimung aro chabi dongja.
 
+# ——— Copies of the account ———
+copy_settings	Nang·ni account-ko man·taiani
+copy_title	Na·a ia device-ko gimaatode ba app-ko galode
+copy_intro	Nang·ni account aro contactrang iano-san donga. Gipin darangoba dongja, chingoba dongja. Man·taina gita copy sako rakkibo.
+copy_google	Nang·ni Google backup-o copy
+copy_google_body	Na·a Ghal Bol-ko install ka·taiode an·tangan re·bataia.
+copy_need	Na·na maia nanga
+copy_google_need	Nang·ni Ghal Bol password, Google account sa, aro ia phone-o screen lock.
+copy_who	Sawa iako man·na amgen
+copy_google_who	Google copy-ko rakkia, indiba khulina man·ja. Na·a Ghal Bol-ko jakkalengako Google nikna man·a.
+copy_know	U·iani nama
+copy_google_know	Phone an·tangan copy-ko daka, bang·bata kan·dikkisa ghontarango changsa.
+copy_file	Na·a rakkigipa file
+copy_file_body	Nang·ni skanggipa biapo rakkibo, jekai computer ba USB-o.
+copy_file_need	File aro nang·ni Ghal Bol password. Gipin phone ba computer-oba kam ka·a.
+copy_file_who	File aro nang·ni password gnigipinikan dongani mande-san.
+copy_file_know	Ja·mano dongipa manderang uano dongja. Somoi somoi gital file-ko rakkibo.
+copy_messages	Nang·ni messagerang-ko dakchapbo
+copy_messages_body	Pilakan re·angjaode, gitalbatgiparang-ko rakkia. Photorang aro ku·rang messagerang copy-o dongja. Pilaknan galgipa message ja·manggipa copy-ona kingking uano donga.
+copy_advice	Indake u·ijama? Gniko ra·bo. Sa gimaodeba gipin donggenkuan.
+copy_password	Nang·ni password-ko gisik ra·bo. Copy-ko khulina uko nanga.
+copy_later	Na·a iako basakoba Settingrang-o dingtangatna man·a.
+copy_keep	Angni copy-ko rakkibo
+copy_none	Copy gri re·angkubo
+copy_none_title	Copy gri re·angkubo?
+copy_none_body	Ia device gimaode ba be·ode, ba app-ko galode, nang·ni account aro contactrang gimagen. Na·a gital account-chi a·bachenggen, aro contactrang nang·ko donchaptaina nanggen. Darangba uarangko re·batatna man·ja, chingaba man·ja.
+copy_go_back	Re·bapile copy-ko seokbo
+copy_saved	Bon·kamgipa rakkiani: {when}
+copy_never	Da·ona kingking maikoba rakkijaenga
+copy_no_lock	Ia phone-o screen lock donbo. Uko donjaode, copy Google-ona re·angja.
+copy_new_contacts	Uamangoni dongipa contactrang: {n}. Uamang ua file-o dongja.
+copy_save_file	Gital file-ko rakkibo
+copy_settings_note	Copy pilakan uko dakengon dongipa password-chisan khulia.
+copy_explain	Sakantian maiko daka uko porai·bo
+copy_welcome	Namen re·bataiaha
+copy_found	Nang·ni account-ko nang·ni Google backup-o man·aha. Khulina nang·ni Ghal Bol password-ko seokbo.
+copy_file_found	Ia nang·ni account file ong·a. Uko rakkiengon dongipa password-ko seokbo.
+copy_open	Angni account-ko khulibo
+copy_use_file	Angni account file-ko jakkalbo
+copy_new_account	Gital account-chi a·bachengbo
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol on ong·enga — na·a katta aro callko man·gen
+
+# ——— First start ———
+first_start_note	App-ko tariaienga. Iako install ba update dakani ja·mano-san nanga.
+
+# ——— A newer version of the Linux package ———
+update_ready	Gital version tariaha: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Gipin mande nang·ko knana man·ja. Mic-ko on·na gita tipbo.

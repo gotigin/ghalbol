@@ -10,7 +10,6 @@ blocked_short	Blokkerte
 delivery_short	Levering
 app_log	Applogg
 private_key	Privat nøkkel
-backup_short	Sikkerhetskopi
 password_short	Passord
 about_short	Om
 language	Språk
@@ -23,6 +22,7 @@ accept	Svar
 mute	Lyd av
 end_call	Avslutt anrop
 block	Blokker
+unblock	Opphev blokkering
 voice_note	Talemelding
 choose_file_short	Velg fil
 send	Send
@@ -34,6 +34,9 @@ settings	Innstillinger
 
 # ——— Sheets ———
 remove	Fjern
+rename	Gi nytt navn
+remove_contact	Fjern kontakt
+remove_contact_body	{name} er ikke lenger blant kontaktene dine. Meldingene blir på denne enheten.
 share	Del invitasjon
 paste	Lim inn invitasjonslenke
 paste_body	Lim inn en ghalbol://- eller https://ghalbol.com/connect/-lenke.
@@ -49,31 +52,22 @@ delivery	Leveringslager
 log	Applogg
 key	Privat nøkkel
 key_body	Skriv inn app-passordet nedenfor, og vis deretter nøkkelen. Gjør dette bare der ingen ser deg.
-backup	Eksporter sikkerhetskopi
-backup_body	Lagrer det krypterte nøkkellageret. Du trenger fortsatt app-passordet for å låse det opp på en annen enhet.
 password	Endre passord
 password_body	Skriv inn det nåværende app-passordet, og deretter det nye passordet to ganger. Eldre sikkerhetskopier bruker fortsatt det gamle passordet, så eksporter en ny sikkerhetskopi etterpå.
 about	Om Ghal Bol
 about_body	Ende-til-ende-kryptert meldingsapp. Hver enhet har sin egen meldingshistorikk.
 no_status	Ingen status angitt
-save_backup	Lagre sikkerhetskopien
-save_backup_body	Lagre den krypterte sikkerhetskopien før du chatter.
 back	Tilbake
 join_go	Bli med
 add_go	Legg til kontakt
 add_short	Legg til
-toggle	Blokker/opphev
 refresh	Oppdater
 show_key	Vis nøkkel
-save	Lagre sikkerhetskopi
 change	Endre passord
 save_status	Lagre status
 speaker	Høyttaler
 speaker_off	Høyttaler av
 call_direct	Direkte
-must_save	Lagre sikkerhetskopien før du fortsetter.
-enter_password	Skriv først inn app-passordet for denne sikkerhetskopien.
-choose_file	Velg en sikkerhetskopi av nøkkellageret.
 press_back_again_exit	Trykk Tilbake igjen for å avslutte
 added	Kontakt lagt til
 saved_prefix	Lagret
@@ -83,7 +77,8 @@ create_identity	Opprett identitet
 import_identity	Importer identitet
 hint_unlock	Skriv inn passordet for å låse opp denne enheten.
 hint_unlock_long	Skriv inn passordet for å låse opp denne enheten. App-passordet krypterer identiteten din på denne enheten og sendes aldri til en server.
-hint_create	Velg et passord og en algoritme. App-passordet krypterer identiteten din på denne enheten og sendes aldri til en server.
+hint_create	Velg et passord. App-passordet krypterer identiteten din på denne enheten og sendes aldri til en server.
+advanced	Avansert
 hint_import_key	Lim inn en privat nøkkel og velg algoritmen (secp256k1, ed25519 eller ecdsa-p256).
 import_existing_key	Importer en eksisterende nøkkel
 create_new_identity	Opprett en ny identitet
@@ -95,15 +90,10 @@ unlock_with_biometrics	Lås opp med biometri
 forgot_password	Glemt passordet?
 delete_identity	Slett identiteten på denne enheten
 delete_identity_warning	Dette sletter identiteten din fra denne enheten. Uten den private nøkkelen og algoritmen kan meldingene og kontaktene dine aldri åpnes igjen. Lagre nøkkelen og algoritmen først.
-import_keystore_backup	Importer sikkerhetskopi av nøkkellager
-import_backup_body	Lim inn hele JSON-innholdet i nøkkellageret (filen lagret som ghalbol-keystore.json). Bruk det samme app-passordet som du skriver inn på opplåsingsskjermen.
-import	Importer
-choose_keystore_backup	Velg sikkerhetskopien av nøkkellageret
 still_unlocking	Låser fortsatt opp…
 unlocking	Låser opp…
 waiting_for_biometrics	Venter på biometri…
 locked_hint	Skriv inn passordet for å vise chattene. Nettverket forblir tilkoblet.
-save_backup_first_body	Denne identiteten finnes bare på denne enheten til du eksporterer en kryptert sikkerhetskopi. Lagre den, og oppbevar filen sammen med app-passordet.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Søk i kontakter…
@@ -136,8 +126,6 @@ unmute	Lyd på
 send_a_file	Send en fil
 joining	Blir med…
 nav_blocked	Blokkerte kontakter — personer du har blokkert på denne enheten
-contacts_help_no_chat	Åpne en chat først for å gi kontakten nytt navn eller fjerne den. Skriv et nytt navn i Visningsnavn og trykk Lagre for å endre navnet; la navnet stå tomt og trykk Lagre for å fjerne.
-contacts_help_open_chat	Åpen chat: {key}\nSkriv et nytt navn i Visningsnavn → Lagre for å endre navnet.\nTøm navnet og trykk Lagre for å fjerne.
 
 # ——— Invite ———
 show_qr_invitation	Vis QR-invitasjon
@@ -158,9 +146,7 @@ display_name_title	Visningsnavn i invitasjoner
 display_name_help	Valgfritt navn som gjester ser når de skanner QR-koden din. Lagres på denne enheten.
 your_name_optional	Navnet ditt (valgfritt)
 save_display_name	Lagre visningsnavn
-backup_title	Sikkerhetskopi og privat nøkkel
 nav_show_key	Vis privat nøkkel
-nav_export_backup	Eksporter sikkerhetskopi
 nav_change_password	Endre passord
 enable_biometric_unlock	Slå på biometrisk opplåsing
 disable_biometric_unlock	Slå av biometrisk opplåsing
@@ -173,7 +159,7 @@ language_body	Velg språk for appen. Navn på originalspråket krever de medføl
 current_password	Nåværende passord
 new_password	Nytt passord
 confirm_new_password	Bekreft nytt passord
-paste_keystore_backup	Lim inn sikkerhetskopi av nøkkellager (JSON)
+public_key	Offentlig nøkkel
 display_name	Visningsnavn
 custom_status	Egendefinert status
 status_available	Tilgjengelig
@@ -205,8 +191,7 @@ biometric_prompt_title	Lås opp Ghal Bol
 biometric_prompt_subtitle	Bekreft med biometri
 biometric_use_password	Bruk passord
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kameraet kunne ikke brukes.
 err_video	Video kunne ikke sendes eller vises.
 err_sound	Lyd kunne ikke tas opp eller spilles av.
@@ -234,14 +219,7 @@ msg_key_other_identity	Denne private nøkkelen tilhører en annen identitet.
 msg_biometric_not_available	Biometrisk opplåsing er ikke tilgjengelig.
 msg_biometric_enabled	Biometrisk opplåsing er slått på. Du kan låse opp fra identitetsskjermen.
 msg_identity_deleted	Identiteten er slettet fra denne enheten
-msg_backup_imported	Sikkerhetskopien er importert
-msg_backup_saved_path	Lagret {path}. Ta vare på filen og app-passordet. Eldre sikkerhetskopier bruker fortsatt passordet de ble eksportert med.
-msg_backup_saved_downloads	Lagret i Nedlastinger som ghalbol-keystore.json (beholdes også blant appens filer). Ta vare på filen og app-passordet. Eldre sikkerhetskopier bruker fortsatt passordet de ble eksportert med.
-msg_backup_file_too_large	Sikkerhetskopifilen er større enn {mb} MB
-msg_backup_paste_too_large	Den innlimte sikkerhetskopien er større enn {mb} MB
-msg_paste_keystore_backup	Lim inn sikkerhetskopien av nøkkellageret (JSON).
-msg_not_a_backup_json	Dette ser ikke ut som en sikkerhetskopi (JSON) av et Ghal Bol-nøkkellager.
-msg_not_a_backup_file	Filen er ikke en sikkerhetskopi (JSON) av et nøkkellager.
+msg_not_a_copy	Filen er ikke en Ghal Bol-konto.
 msg_reveal_key_warning	Alle som har denne nøkkelen, kan styre denne identiteten.
 msg_password_changed	Passordet er endret. Eksporter en ny sikkerhetskopi. Eldre sikkerhetskopier bruker fortsatt det gamle passordet.
 msg_enter_current_and_new	Skriv inn nåværende passord og et nytt passord.
@@ -261,12 +239,9 @@ msg_could_not_start_join	Kunne ikke starte tilkoblingen.
 msg_joined	Koblet til {key}
 msg_contact_added	Kontakt lagt til
 msg_added	Lagt til
-msg_removed	Fjernet
-msg_renamed	Navn endret
 msg_blocked	Blokkert
-msg_unblocked	Blokkering opphevet
-msg_open_chat_first	Åpne en chat først, og gi deretter kontakten nytt navn eller fjern den.
 msg_invitation_link_empty	Invitasjonslenken er tom.
+msg_own_invitation	Dette er din egen invitasjon. Send den til personen du vil snakke med.
 msg_invitation_copied	Invitasjonen er kopiert
 msg_invitation_copied_join	Invitasjonen er kopiert. Lim den inn på den andre enheten under Bli med.
 msg_public_key_copied	Offentlig nøkkel kopiert
@@ -284,6 +259,7 @@ msg_empty_picture	Bildet er tomt.
 msg_file_path_not_allowed	Den filbanen er ikke tillatt.
 msg_chosen_file_too_large	Den valgte filen er større enn {mb} MB
 msg_file_queued	Filen er i kø
+msg_no_app_for_file	Ingen app på denne enheten kan åpne denne filen.
 msg_downloading	Laster ned
 msg_resent	Sendt på nytt
 msg_opened	Åpnet
@@ -387,6 +363,7 @@ copy	Kopier
 edit	Rediger
 edited	Redigert
 not_signed	Ikke signert
+not_signed_why	Denne meldingen har ingen signatur, så ingen kan senere bevise hvem som skrev den. Som regel betyr det at den ble sendt fra en eldre versjon av Ghal Bol.
 pin	Fest
 unpin	Løsne
 delete_for_me	Slett for meg
@@ -407,5 +384,55 @@ report_body	Skriv til {email} hva som skjedde. Du kan også blokkere personen.
 problem_nav	Ghal Bol hadde et problem — send en rapport
 problem_body	Rapporten sier hvor appen sviktet. Den inneholder ingen meldinger, navn eller nøkler.
 
+# ——— Copies of the account ———
+copy_settings	Få kontoen din tilbake
+copy_title	Hvis du mister denne enheten eller fjerner appen
+copy_intro	Kontoen og kontaktene dine finnes bare her. Ingen andre har dem, ikke vi heller. Behold en kopi, så du kan få dem tilbake.
+copy_google	Kopi i Google-sikkerhetskopien din
+copy_google_body	Kommer tilbake av seg selv når du installerer Ghal Bol igjen.
+copy_need	Dette trenger du
+copy_google_need	Ghal Bol-passordet ditt, en Google-konto og skjermlås på denne telefonen.
+copy_who	Hvem kan få tak i den
+copy_google_who	Google lagrer kopien, men kan ikke åpne den. Google kan se at du bruker Ghal Bol.
+copy_know	Greit å vite
+copy_google_know	Telefonen lager kopien selv, høyst med noen timers mellomrom.
+copy_file	En fil du tar vare på
+copy_file_body	Du lagrer den der du vil, for eksempel på en datamaskin eller en minnepinne.
+copy_file_need	Filen og Ghal Bol-passordet ditt. Den virker også på en annen telefon eller en datamaskin.
+copy_file_who	Bare noen som har både filen og passordet ditt.
+copy_file_know	Personer du legger til senere, er ikke med. Lagre en ny fil av og til.
+copy_messages	Ta med meldingene dine
+copy_messages_body	Hvis ikke alt får plass, beholdes de nyeste. Bilder og talemeldinger er ikke med i kopien. En melding som er slettet for alle, blir liggende til neste kopi.
+copy_advice	Usikker? Velg begge. Mister du den ene, har du fortsatt den andre.
+copy_password	Husk passordet ditt. Du trenger det for å åpne en kopi.
+copy_later	Du kan endre dette når som helst i Innstillinger.
+copy_keep	Behold kopien min
+copy_none	Fortsett uten kopi
+copy_none_title	Fortsett uten kopi?
+copy_none_body	Hvis enheten blir borte eller ødelagt, eller hvis appen fjernes, er kontoen og kontaktene dine borte. Du starter med en ny konto, og kontaktene må legge deg til på nytt. Ingen kan hente dem tilbake for deg, ikke vi heller.
+copy_go_back	Gå tilbake og velg en kopi
+copy_saved	Sist lagret: {when}
+copy_never	Ingenting lagret ennå
+copy_no_lock	Slå på skjermlås på denne telefonen. Uten den går ingen kopi til Google.
+copy_new_contacts	Kontakter lagt til siden da: {n}. De er ikke i den filen.
+copy_save_file	Lagre en ny fil
+copy_settings_note	Hver kopi åpnes bare med passordet du hadde da den ble laget.
+copy_explain	Les hva de to gjør
+copy_welcome	Velkommen tilbake
+copy_found	Vi fant kontoen din i Google-sikkerhetskopien. Skriv inn Ghal Bol-passordet ditt for å åpne den.
+copy_file_found	Dette er kontofilen din. Skriv inn passordet du hadde da du lagret den.
+copy_open	Åpne kontoen min
+copy_use_file	Bruk kontofilen min
+copy_new_account	Start med en ny konto
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol er på — du kan motta meldinger og anrop
+
+# ——— First start ———
+first_start_note	Appen gjøres klar. Dette trengs bare etter installering eller oppdatering.
+
+# ——— A newer version of the Linux package ———
+update_ready	En ny versjon er klar: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Den andre personen hører deg ikke. Trykk for å tillate mikrofonen.

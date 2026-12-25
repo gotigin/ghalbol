@@ -15,7 +15,7 @@ Paste guidance for Play Console. The public policy is https://ghalbol.com/privac
 | Ads / analytics in the app | No advertising SDK and no third-party analytics in the app. ghalbol.com may use Firebase Analytics for page views only |
 | Crash logs / diagnostics | Not collected. After a failure the app keeps a short note on the device (version, system, place in the program); the person can send it by email |
 | Deletion | Uninstall or clear app storage. Presence expires. See https://ghalbol.com/data-deletion |
-| Backups | `android:allowBackup="false"`. User-exported keystore backups are the user’s file |
+| Backups | Off until the person chooses it. The app then hands Android's backup one copy of the account, contacts and (can be switched off) messages, encrypted so that Google can't read it, stored in the person's own Google account. Nothing else of the app is backed up. An account file is the person's own file. We receive neither |
 | Children | Not directed at children under 13 |
 
 Device or other IDs: the identity is a local key pair. The public key is registered for presence. We do not use the Android advertising ID.

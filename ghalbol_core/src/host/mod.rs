@@ -2,6 +2,7 @@
 //!
 //! The desktop shell links this crate and calls these functions directly.
 
+mod account_copy;
 mod calls;
 mod contacts;
 mod identity;
@@ -12,6 +13,7 @@ mod platform;
 #[path = "tests.rs"]
 mod tests;
 
+pub use account_copy::*;
 pub use calls::*;
 pub use contacts::*;
 pub use identity::*;

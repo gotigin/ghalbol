@@ -610,6 +610,31 @@ pub(crate) fn absorb_plain_transcript(
     Ok(())
 }
 
+/// Every chat as it is stored: `{conversation: [message, …]}`.
+pub(crate) fn export_chats(app_namespace: &str) -> Result<Value, TranscriptStoreError> {
+    let (_guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
+    Ok(read_root_unlocked(&path)?.get_mut(app_namespace).map(Value::take).unwrap_or_default())
+}
+
+/// Add chats from [`export_chats`]. Messages here already are kept.
+pub(crate) fn merge_chats(app_namespace: &str, chats: Value) -> Result<(), TranscriptStoreError> {
+    let (_guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
+    let conversations: Vec<String> = chats.as_object().into_iter().flat_map(|c| c.keys().cloned()).collect();
+    let merged = merge_roots(read_root_unlocked(&path)?, serde_json::json!({ app_namespace: chats }));
+    write_root_unlocked(&path, &merged)?;
+    for conversation in &conversations {
+        bump_transcript_revision(app_namespace, conversation);
+    }
+    Ok(())
+}
+
+/// Changes whenever the stored chats do.
+pub(crate) fn chats_stamp(app_namespace: &str) -> Option<(std::time::SystemTime, u64)> {
+    let path = chat_transcript_v1_path(&storage_config_for_namespace(app_namespace)).ok()?;
+    let meta = fs::metadata(chats_document(&path).sealed_path(&local_store::current_key().ok()?)).ok()?;
+    Some((meta.modified().ok()?, meta.len()))
+}
+
 /// Whether every message of the unencrypted file `old` is in the store.
 pub(crate) fn has_all_of(app_namespace: &str, old: &Path) -> Result<bool, TranscriptStoreError> {
     if !plain_is_readable(old)? {
@@ -1065,13 +1090,14 @@ fn remove_files(app_namespace: &str, files: Vec<String>) {
     }
 }
 
+/// Whether the line was added: false when the chat already has one with this message id.
 pub fn append_if_new(
     app_namespace: &str,
     conversation_key: &str,
     line: StoredChatLine,
-) -> Result<(), TranscriptStoreError> {
+) -> Result<bool, TranscriptStoreError> {
     if conversation_key.trim().is_empty() {
-        return Ok(());
+        return Ok(false);
     }
     let (guard, path) = TranscriptIoGuard::for_namespace(app_namespace)?;
     let mut all = read_root_unlocked(&path)?;
@@ -1090,7 +1116,7 @@ pub fn append_if_new(
         }
         write_root_unlocked(&path, &all)?;
         bump_transcript_revision(app_namespace, conversation_key);
-        return Ok(());
+        return Ok(true);
     };
     let mid = line.message_id.as_deref().unwrap_or("").trim().to_string();
     if !mid.is_empty()
@@ -1100,7 +1126,7 @@ pub fn append_if_new(
             "Transcript",
             format!("append skipped duplicate message_id={mid} conv={conversation_key}"),
         );
-        return Ok(());
+        return Ok(false);
     }
     let mut existing: Vec<StoredChatLine> = ns_obj
         .get(conversation_key)
@@ -1127,7 +1153,7 @@ pub fn append_if_new(
     bump_transcript_revision(app_namespace, conversation_key);
     drop(guard);
     remove_files(app_namespace, files);
-    Ok(())
+    Ok(true)
 }
 
 pub fn patch_outgoing_delivery(

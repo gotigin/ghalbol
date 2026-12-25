@@ -15,6 +15,7 @@ static UNLOCK_PROMPT_POSTED: AtomicBool = AtomicBool::new(false);
 #[cfg(target_os = "android")]
 mod imp {
     use jni::objects::{JObject, JValue};
+    use jni::vm::{AttachConfig, AttachmentExceptionPolicy};
     use jni::{JavaVM, jni_sig, jni_str};
 
     const CHANNEL: &str = "ghalbol";
@@ -22,6 +23,17 @@ mod imp {
     const ONLINE_SERVICE: &str = "GhalbolOnlineService";
     pub const INCOMING_ID: i32 = 71001;
     pub const UNLOCK_ID: i32 = 71002;
+
+    /// A Java exception that somebody else's call left on this thread makes every later call of ours
+    /// fail, the one for the data folder too. Log it and go on without it.
+    pub fn report_earlier_exception(vm: &JavaVM) {
+        let ignore = || AttachConfig::new().exceptions_policy(AttachmentExceptionPolicy::Ignore);
+        let earlier: jni::errors::Result<()> =
+            vm.attach_current_thread_with_config(ignore, None, |env| env.exception_catch());
+        if let Err(e) = earlier {
+            crate::flow_log::warn("app", format!("a Java call before this one failed: {e}"));
+        }
+    }
 
     fn with_context<F>(f: F) -> Result<(), String>
     where
@@ -32,6 +44,7 @@ mod imp {
         }
         let ctx = crate::android_app::current();
         let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
+        report_earlier_exception(&vm);
         vm.attach_current_thread(|env| -> jni::errors::Result<()> {
             let activity = unsafe { JObject::from_raw(env, ctx.context() as jni::sys::jobject) };
             let context = env.new_local_ref(&activity)?;
@@ -90,7 +103,17 @@ mod imp {
         Ok(())
     }
 
-    pub fn post(id: i32, title: &str, body: &str) -> Result<(), String> {
+    /// The chat that a tap opens. Prefixed as Android asks for extras between apps.
+    const CHAT_EXTRA: &str = "com.ghalbol.chat";
+
+    pub enum Look {
+        Reminder,
+        /// Shows its time, and a tap opens the chat with this key.
+        Message(String),
+        MissedCall(String),
+    }
+
+    pub fn post(id: i32, title: &str, body: &str, look: Look) -> Result<(), String> {
         let title = title.to_string();
         let body = body.to_string();
         with_context(|env, context| {
@@ -110,6 +133,16 @@ mod imp {
                 jni_sig!("(I)Landroid/content/Intent;"),
                 &[JValue::Int(flags)],
             )?;
+            if let Look::Message(chat) | Look::MissedCall(chat) = &look {
+                let key = env.new_string(CHAT_EXTRA)?;
+                let chat = env.new_string(chat)?;
+                env.call_method(
+                    &intent,
+                    jni_str!("putExtra"),
+                    jni_sig!("(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;"),
+                    &[JValue::Object(&key), JValue::Object(&chat)],
+                )?;
+            }
             let pi_class = env.find_class(jni_str!("android/app/PendingIntent"))?;
             let pending = env.call_static_method(
                 &pi_class,
@@ -144,9 +177,18 @@ mod imp {
                 &[JValue::Object(&jbody)],
             )?;
             let drawable = env.find_class(jni_str!("android/R$drawable"))?;
-            let icon = env
-                .get_static_field(&drawable, jni_str!("stat_sys_warning"), jni_sig!(int))?
-                .i()?;
+            let icon = match look {
+                Look::Reminder => jni_str!("stat_sys_warning"),
+                Look::Message(_) => jni_str!("stat_notify_chat"),
+                Look::MissedCall(_) => jni_str!("stat_notify_missed_call"),
+            };
+            let icon = env.get_static_field(&drawable, icon, jni_sig!(int))?.i()?;
+            env.call_method(
+                &builder,
+                jni_str!("setShowWhen"),
+                jni_sig!("(Z)Landroid/app/Notification$Builder;"),
+                &[JValue::Bool(!matches!(look, Look::Reminder))],
+            )?;
             env.call_method(
                 &builder,
                 jni_str!("setSmallIcon"),
@@ -291,17 +333,64 @@ mod imp {
         })
     }
 
-    pub fn ask_permissions() -> Result<(), String> {
+    pub fn ask_notices() -> Result<(), String> {
         with_context(|env, context| {
             let page = app_class(env, context, CALL_PAGE)?;
             env.call_static_method(
                 &page,
-                jni_str!("askPermissions"),
+                jni_str!("askNotices"),
                 jni_sig!("(Landroid/app/Activity;)V"),
                 &[JValue::Object(context)],
             )?;
             Ok(())
         })
+    }
+
+    pub fn microphone_refused() -> Result<bool, String> {
+        let mut refused = false;
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            refused = env
+                .call_static_method(
+                    &page,
+                    jni_str!("microphoneRefused"),
+                    jni_sig!("(Landroid/content/Context;)Z"),
+                    &[JValue::Object(context)],
+                )?
+                .z()?;
+            Ok(())
+        })?;
+        Ok(refused)
+    }
+
+    pub fn open_app_settings() -> Result<(), String> {
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            env.call_static_method(
+                &page,
+                jni_str!("openAppSettings"),
+                jni_sig!("(Landroid/app/Activity;)V"),
+                &[JValue::Object(context)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn ask_media(microphone: bool, camera: bool) -> Result<bool, String> {
+        let mut asked = false;
+        with_context(|env, context| {
+            let page = app_class(env, context, CALL_PAGE)?;
+            asked = env
+                .call_static_method(
+                    &page,
+                    jni_str!("askMedia"),
+                    jni_sig!("(Landroid/app/Activity;ZZ)Z"),
+                    &[JValue::Object(context), JValue::Bool(microphone), JValue::Bool(camera)],
+                )?
+                .z()?;
+            Ok(())
+        })?;
+        Ok(asked)
     }
 
     pub fn cancel(id: i32) -> Result<(), String> {
@@ -315,6 +404,57 @@ mod imp {
             )?;
             Ok(())
         })
+    }
+
+    pub fn cancel_all() -> Result<(), String> {
+        with_context(|env, context| {
+            let nm = notification_manager(env, context)?;
+            env.call_method(&nm, jni_str!("cancelAll"), jni_sig!(() -> void), &[])?;
+            Ok(())
+        })
+    }
+
+    /// The chat of the notice that brought the app to the front, once.
+    pub fn take_tapped_chat() -> Option<String> {
+        const LAUNCHED_FROM_HISTORY: i32 = 0x0010_0000;
+        let mut chat = None;
+        with_context(|env, context| {
+            let intent = env
+                .call_method(context, jni_str!("getIntent"), jni_sig!("()Landroid/content/Intent;"), &[])?
+                .l()?;
+            if intent.is_null() {
+                return Ok(());
+            }
+            // The recent list starts the app with the intent of an old tap.
+            let flags = env.call_method(&intent, jni_str!("getFlags"), jni_sig!("()I"), &[])?.i()?;
+            if flags & LAUNCHED_FROM_HISTORY != 0 {
+                return Ok(());
+            }
+            let key = env.new_string(CHAT_EXTRA)?;
+            let extra = env
+                .call_method(
+                    &intent,
+                    jni_str!("getStringExtra"),
+                    jni_sig!("(Ljava/lang/String;)Ljava/lang/String;"),
+                    &[JValue::Object(&key)],
+                )?
+                .l()?;
+            if extra.is_null() {
+                return Ok(());
+            }
+            let text = unsafe { jni::objects::JString::from_raw(env, extra.as_raw()) };
+            chat = Some(text.try_to_string(env)?);
+            std::mem::forget(extra);
+            env.call_method(
+                &intent,
+                jni_str!("removeExtra"),
+                jni_sig!("(Ljava/lang/String;)V"),
+                &[JValue::Object(&key)],
+            )?;
+            Ok(())
+        })
+        .ok()?;
+        chat
     }
 
     pub fn view_url() -> Option<String> {
@@ -378,7 +518,7 @@ mod imp {
         if opened {
             Ok(())
         } else {
-            Err("no app on this device opens this kind of file".into())
+            Err("No app on this device can open this file.".into())
         }
     }
 
@@ -587,129 +727,101 @@ mod imp {
         Ok(unsafe { std::os::fd::FromRawFd::from_raw_fd(fd) })
     }
 
-    /// Write keystore JSON to app files + MediaStore Downloads when possible.
-    pub fn save_keystore_backup(json: &str) -> Result<String, String> {
-        let json = json.to_string();
-        let files = files_dir()?;
-        let backup_dir = std::path::PathBuf::from(&files).join("backups");
-        std::fs::create_dir_all(&backup_dir).map_err(|e| format!("backup dir: {e}"))?;
-        let local = backup_dir.join("ghalbol-keystore.json");
-        std::fs::write(&local, json.as_bytes()).map_err(|e| format!("write backup: {e}"))?;
+    pub fn sdk_int() -> Result<i32, String> {
+        let mut sdk = 0;
+        with_context(|env, _| {
+            let version = env.find_class(jni_str!("android/os/Build$VERSION"))?;
+            sdk = env.get_static_field(&version, jni_str!("SDK_INT"), jni_sig!(int))?.i()?;
+            Ok(())
+        })?;
+        Ok(sdk)
+    }
 
-        let mut downloads_ok = false;
-        let media_err = with_context(|env, context| {
-            let resolver = env
+    /// Android calls `GhalbolBackupAgent` some time after this.
+    pub fn backup_data_changed() -> Result<(), String> {
+        with_context(|env, context| {
+            let class = env.find_class(jni_str!("android/app/backup/BackupManager"))?;
+            let manager =
+                env.new_object(&class, jni_sig!("(Landroid/content/Context;)V"), &[JValue::Object(context)])?;
+            env.call_method(&manager, jni_str!("dataChanged"), jni_sig!("()V"), &[])?;
+            Ok(())
+        })
+    }
+
+    pub fn screen_lock_set() -> Result<bool, String> {
+        let mut set = false;
+        with_context(|env, context| {
+            let service = env.new_string("keyguard")?;
+            let keyguard = env
                 .call_method(
                     context,
-                    jni_str!("getContentResolver"),
-                    jni_sig!(() -> android.content.ContentResolver),
-                    &[],
+                    jni_str!("getSystemService"),
+                    jni_sig!("(Ljava/lang/String;)Ljava/lang/Object;"),
+                    &[JValue::Object(&service)],
                 )?
                 .l()?;
-            let values_class = env.find_class(jni_str!("android/content/ContentValues"))?;
-            let values = env.new_object(&values_class, jni_sig!("()V"), &[])?;
-            let put_str = |env: &mut jni::Env, values: &JObject, key: &str, val: &str| {
-                let jkey = env.new_string(key)?;
-                let jval = env.new_string(val)?;
-                env.call_method(
-                    values,
-                    jni_str!("put"),
-                    jni_sig!("(Ljava/lang/String;Ljava/lang/String;)V"),
-                    &[JValue::Object(&jkey), JValue::Object(&jval)],
-                )?;
-                Ok::<(), jni::errors::Error>(())
-            };
-            let put_int = |env: &mut jni::Env, values: &JObject, key: &str, val: i32| {
-                let jkey = env.new_string(key)?;
-                let integer_class = env.find_class(jni_str!("java/lang/Integer"))?;
-                let boxed = env.new_object(
-                    &integer_class,
-                    jni_sig!("(I)V"),
-                    &[JValue::Int(val)],
-                )?;
-                env.call_method(
-                    values,
-                    jni_str!("put"),
-                    jni_sig!("(Ljava/lang/String;Ljava/lang/Integer;)V"),
-                    &[JValue::Object(&jkey), JValue::Object(&boxed)],
-                )?;
-                Ok::<(), jni::errors::Error>(())
-            };
-            put_str(env, &values, "_display_name", "ghalbol-keystore.json")?;
-            put_str(env, &values, "mime_type", "application/json")?;
-            put_str(env, &values, "relative_path", "Download/")?;
-            put_int(env, &values, "is_pending", 1)?;
-
-            let downloads = env.find_class(jni_str!("android/provider/MediaStore$Downloads"))?;
-            let collection = env
-                .get_static_field(
-                    &downloads,
-                    jni_str!("EXTERNAL_CONTENT_URI"),
-                    jni_sig!(android.net.Uri),
-                )?
-                .l()?;
-            let uri = env
-                .call_method(
-                    &resolver,
-                    jni_str!("insert"),
-                    jni_sig!("(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri;"),
-                    &[JValue::Object(&collection), JValue::Object(&values)],
-                )?
-                .l()?;
-            if uri.is_null() {
-                return Err(jni::errors::Error::NullPtr("MediaStore insert returned null"));
-            }
-            let stream = env
-                .call_method(
-                    &resolver,
-                    jni_str!("openOutputStream"),
-                    jni_sig!("(Landroid/net/Uri;)Ljava/io/OutputStream;"),
-                    &[JValue::Object(&uri)],
-                )?
-                .l()?;
-            if stream.is_null() {
-                return Err(jni::errors::Error::NullPtr("openOutputStream returned null"));
-            }
-            let bytes = env.byte_array_from_slice(json.as_bytes())?;
-            env.call_method(
-                &stream,
-                jni_str!("write"),
-                jni_sig!("([B)V"),
-                &[JValue::Object(bytes.as_ref())],
-            )?;
-            env.call_method(&stream, jni_str!("flush"), jni_sig!("()V"), &[])?;
-            env.call_method(&stream, jni_str!("close"), jni_sig!("()V"), &[])?;
-
-            let done = env.new_object(&values_class, jni_sig!("()V"), &[])?;
-            put_int(env, &done, "is_pending", 0)?;
-            let null_obj = JObject::null();
-            env.call_method(
-                &resolver,
-                jni_str!("update"),
-                jni_sig!("(Landroid/net/Uri;Landroid/content/ContentValues;Ljava/lang/String;[Ljava/lang/String;)I"),
-                &[
-                    JValue::Object(&uri),
-                    JValue::Object(&done),
-                    JValue::Object(&null_obj),
-                    JValue::Object(&null_obj),
-                ],
-            )?;
-            downloads_ok = true;
+            set = env.call_method(&keyguard, jni_str!("isDeviceSecure"), jni_sig!("()Z"), &[])?.z()?;
             Ok(())
-        });
+        })?;
+        Ok(set)
+    }
 
-        if downloads_ok {
-            Ok(
-                "Saved to Downloads as ghalbol-keystore.json (also kept under app files). Keep this file and your app password. Older backups still use the password they were exported with."
-                    .into(),
-            )
-        } else {
-            let _ = media_err;
-            Ok(format!(
-                "Saved {}. Keep this file and your app password. Older backups still use the password they were exported with.",
-                local.display()
-            ))
+    /// Fill the document that the system's save dialog made at `uri`.
+    pub fn write_content_uri(uri: &str, bytes: &[u8]) -> Result<(), String> {
+        with_context(|env, context| {
+            let result = write_content_uri_jni(env, context, uri, bytes);
+            if env.exception_check() {
+                env.exception_clear();
+            }
+            result
+        })
+        .map_err(|e| format!("could not save the file: {e}"))
+    }
+
+    fn write_content_uri_jni<'a>(
+        env: &mut jni::Env<'a>,
+        context: &JObject<'a>,
+        uri: &str,
+        bytes: &[u8],
+    ) -> jni::errors::Result<()> {
+        let resolver = env
+            .call_method(
+                context,
+                jni_str!("getContentResolver"),
+                jni_sig!(() -> android.content.ContentResolver),
+                &[],
+            )?
+            .l()?;
+        let uri_class = env.find_class(jni_str!("android/net/Uri"))?;
+        let uri_text = env.new_string(uri)?;
+        let juri = env
+            .call_static_method(
+                &uri_class,
+                jni_str!("parse"),
+                jni_sig!("(Ljava/lang/String;)Landroid/net/Uri;"),
+                &[JValue::Object(&uri_text)],
+            )?
+            .l()?;
+        // "wt": an older and longer file under the same name is cut first.
+        let mode = env.new_string("wt")?;
+        let stream = env
+            .call_method(
+                &resolver,
+                jni_str!("openOutputStream"),
+                jni_sig!("(Landroid/net/Uri;Ljava/lang/String;)Ljava/io/OutputStream;"),
+                &[JValue::Object(&juri), JValue::Object(&mode)],
+            )?
+            .l()?;
+        if stream.is_null() {
+            return Err(jni::errors::Error::NullPtr("openOutputStream returned null"));
         }
+        for part in bytes.chunks(1024 * 1024) {
+            let part = env.byte_array_from_slice(part)?;
+            env.call_method(&stream, jni_str!("write"), jni_sig!("([B)V"), &[JValue::Object(part.as_ref())])?;
+            env.delete_local_ref(part);
+        }
+        env.call_method(&stream, jni_str!("close"), jni_sig!("()V"), &[])?;
+        Ok(())
     }
 
     /// Write what `content` gives into MediaStore Downloads as `display_name` with `mime`. Other apps
@@ -850,6 +962,7 @@ pub fn show(peer_public_key_hex: &str, _call_id: &str) {
             .map(crate::i18n::tc)
             .collect();
     words.push(if video { "1" } else { "" }.into());
+    words.push(crate::i18n::tc("call_not_heard"));
     if let Err(e) = imp::post_call(&title, &name, &words) {
         crate::flow_log::warn("call", format!("android incoming call notify failed: {e}"));
     }
@@ -902,10 +1015,33 @@ pub fn hold_microphone(in_call: bool) {
 }
 
 #[cfg(target_os = "android")]
-pub fn ask_permissions() {
-    if let Err(e) = imp::ask_permissions() {
-        crate::flow_log::warn("app", format!("permissions: {e}"));
+pub fn ask_notices() {
+    if let Err(e) = imp::ask_notices() {
+        crate::flow_log::warn("app", format!("asking for notices: {e}"));
     }
+}
+
+#[cfg(target_os = "android")]
+pub fn microphone_refused() -> bool {
+    imp::microphone_refused().unwrap_or_else(|e| {
+        crate::flow_log::warn("call", format!("microphone permission: {e}"));
+        false
+    })
+}
+
+#[cfg(target_os = "android")]
+pub fn open_app_settings() {
+    if let Err(e) = imp::open_app_settings() {
+        crate::flow_log::warn("call", format!("app settings: {e}"));
+    }
+}
+
+#[cfg(target_os = "android")]
+pub fn ask_media(microphone: bool, camera: bool) -> bool {
+    imp::ask_media(microphone, camera).unwrap_or_else(|e| {
+        crate::flow_log::warn("app", format!("asking for microphone or camera: {e}"));
+        false
+    })
 }
 
 /// What `GhalbolCallActivity` (the call page over the lock screen) asks and does.
@@ -1008,13 +1144,36 @@ mod content_pick_tests {
 #[cfg(target_os = "android")]
 pub fn post_message(peer_public_key_hex: &str, title: &str, body: &str) -> Result<(), String> {
     let id = crate::message_notify::android_message_notification_id(peer_public_key_hex);
-    imp::post(id, title, body)
+    imp::post(id, title, body, imp::Look::Message(peer_public_key_hex.to_string()))
 }
 
 #[cfg(target_os = "android")]
-pub fn cancel_message(peer_public_key_hex: &str) {
-    let id = crate::message_notify::android_message_notification_id(peer_public_key_hex);
-    let _ = imp::cancel(id);
+pub fn post_missed_call(peer_public_key_hex: &str, title: &str, body: &str) -> Result<(), String> {
+    let id = crate::message_notify::android_missed_call_notification_id(peer_public_key_hex);
+    imp::post(id, title, body, imp::Look::MissedCall(peer_public_key_hex.to_string()))
+}
+
+/// Call when the app comes to the front; [`crate::message_notify::take_tapped_chat`] hands it on.
+#[cfg(target_os = "android")]
+pub fn read_tapped_chat() {
+    if let Some(chat) = imp::take_tapped_chat() {
+        crate::message_notify::chat_tapped(&chat);
+    }
+}
+
+#[cfg(target_os = "android")]
+pub fn cancel_chat(peer_public_key_hex: &str) {
+    use crate::message_notify::{
+        android_message_notification_id, android_missed_call_notification_id,
+    };
+    let _ = imp::cancel(android_message_notification_id(peer_public_key_hex));
+    let _ = imp::cancel(android_missed_call_notification_id(peer_public_key_hex));
+}
+
+/// After signing out no notice may show who wrote.
+#[cfg(target_os = "android")]
+pub fn cancel_all() {
+    let _ = imp::cancel_all();
 }
 
 #[cfg(target_os = "android")]
@@ -1034,6 +1193,7 @@ pub fn notify_unlock_needed() {
         imp::UNLOCK_ID,
         "Ghal Bol",
         &crate::i18n::tc("notify_unlock_to_receive"),
+        imp::Look::Reminder,
     )
     .is_err()
     {
@@ -1053,6 +1213,7 @@ pub fn write_notice_texts() {
         "notify_update_title",
         "notify_update_body",
         "notify_on",
+        "first_start_note",
         "notify_unlock_to_receive",
         "biometric_prompt_title",
         "biometric_prompt_subtitle",
@@ -1099,13 +1260,30 @@ pub fn close_opened_file() -> Result<(), String> {
 }
 
 #[cfg(target_os = "android")]
+pub use imp::report_earlier_exception;
+
+#[cfg(target_os = "android")]
 pub fn android_files_dir() -> Result<String, String> {
     imp::files_dir()
 }
 
 #[cfg(target_os = "android")]
-pub fn save_keystore_backup(json: &str) -> Result<String, String> {
-    imp::save_keystore_backup(json)
+pub(crate) fn sdk_int() -> Result<i32, String> {
+    imp::sdk_int()
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn backup_data_changed() -> Result<(), String> {
+    imp::backup_data_changed()
+}
+
+/// Also true when Android gives no answer.
+#[cfg(target_os = "android")]
+pub(crate) fn screen_lock_set() -> bool {
+    imp::screen_lock_set().unwrap_or_else(|e| {
+        crate::flow_log::warn("Copy", format!("screen lock: {e}"));
+        true
+    })
 }
 
 /// Read a `content://` document from the system picker as (display name, bytes).
@@ -1114,13 +1292,18 @@ pub fn read_content_uri(uri: &str, max_bytes: usize) -> Result<(String, Vec<u8>)
     imp::read_content_uri(uri, max_bytes)
 }
 
+#[cfg(target_os = "android")]
+pub(crate) fn write_content_uri(uri: &str, bytes: &[u8]) -> Result<(), String> {
+    imp::write_content_uri(uri, bytes)
+}
+
 /// Open a `content://` document from the system picker: display name, size if known, file.
 #[cfg(target_os = "android")]
 pub fn open_content_uri(uri: &str) -> Result<(String, Option<u64>, std::fs::File), String> {
     imp::open_content_uri(uri)
 }
 
-/// Write a file into MediaStore Downloads (same path as keystore backup).
+/// Write a file into MediaStore Downloads.
 #[cfg(target_os = "android")]
 pub fn save_file_to_downloads(
     content: &dyn Fn(&mut dyn std::io::Write) -> Result<(), String>,

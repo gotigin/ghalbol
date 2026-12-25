@@ -10,7 +10,6 @@ blocked_short	Blokovaní
 delivery_short	Doručovanie
 app_log	Denník aplikácie
 private_key	Súkromný kľúč
-backup_short	Záloha
 password_short	Heslo
 about_short	O aplikácii
 language	Jazyk
@@ -23,6 +22,7 @@ accept	Prijať
 mute	Stlmiť
 end_call	Ukončiť hovor
 block	Blokovať
+unblock	Odblokovať
 voice_note	Hlasová správa
 choose_file_short	Vybrať súbor
 send	Odoslať
@@ -34,6 +34,9 @@ settings	Nastavenia
 
 # ——— Sheets ———
 remove	Odstrániť
+rename	Premenovať
+remove_contact	Odstrániť kontakt
+remove_contact_body	{name} už nebude vo vašich kontaktoch. Správy zostanú v tomto zariadení.
 share	Zdieľať pozvánku
 paste	Vložiť odkaz na pozvánku
 paste_body	Vložte odkaz ghalbol:// alebo https://ghalbol.com/connect/.
@@ -49,31 +52,22 @@ delivery	Schránka doručovania
 log	Denník aplikácie
 key	Súkromný kľúč
 key_body	Nižšie zadajte heslo aplikácie a potom zobrazte kľúč. Robte to len v súkromí.
-backup	Exportovať zálohu
-backup_body	Uloží zašifrované úložisko kľúčov. Na jeho odomknutie na inom zariadení budete stále potrebovať heslo aplikácie.
 password	Zmeniť heslo
 password_body	Zadajte súčasné heslo aplikácie a potom dvakrát nové heslo. Staršie zálohy naďalej používajú staré heslo, preto potom exportujte novú zálohu.
 about	O aplikácii Ghal Bol
 about_body	Komunikátor s koncovým šifrovaním. Každé zariadenie si uchováva vlastnú históriu konverzácií.
 no_status	Stav nie je nastavený
-save_backup	Uložte si zálohu
-save_backup_body	Skôr ako začnete chatovať, uložte zašifrovanú zálohu.
 back	Späť
 join_go	Pripojiť sa
 add_go	Pridať kontakt
 add_short	Pridať
-toggle	Prepnúť blokovanie
 refresh	Obnoviť
 show_key	Zobraziť kľúč
-save	Uložiť zálohu
 change	Zmeniť heslo
 save_status	Uložiť stav
 speaker	Reproduktor
 speaker_off	Reproduktor vyp.
 call_direct	Priamo
-must_save	Skôr ako budete pokračovať, uložte zálohu.
-enter_password	Najprv zadajte heslo aplikácie k tejto zálohe.
-choose_file	Vyberte súbor so zálohou úložiska kľúčov.
 press_back_again_exit	Ďalším stlačením Späť aplikáciu ukončíte
 added	Kontakt pridaný
 saved_prefix	Uložené
@@ -83,7 +77,8 @@ create_identity	Vytvoriť identitu
 import_identity	Importovať identitu
 hint_unlock	Zadajte heslo a odomknite toto zariadenie.
 hint_unlock_long	Zadajte heslo a odomknite toto zariadenie. Heslo aplikácie šifruje vašu identitu na tomto zariadení a nikdy sa neposiela na server.
-hint_create	Zvoľte heslo a algoritmus. Heslo aplikácie šifruje vašu identitu na tomto zariadení a nikdy sa neposiela na server.
+hint_create	Zvoľte heslo. Heslo aplikácie šifruje vašu identitu na tomto zariadení a nikdy sa neposiela na server.
+advanced	Pokročilé
 hint_import_key	Vložte súkromný kľúč a vyberte jeho algoritmus (secp256k1, ed25519 alebo ecdsa-p256).
 import_existing_key	Importovať existujúci kľúč
 create_new_identity	Vytvoriť novú identitu
@@ -95,15 +90,10 @@ unlock_with_biometrics	Odomknúť biometrikou
 forgot_password	Zabudli ste heslo?
 delete_identity	Odstrániť identitu z tohto zariadenia
 delete_identity_warning	Týmto odstránite svoju identitu z tohto zariadenia. Bez súkromného kľúča a jeho algoritmu sa vaše správy a kontakty už nikdy nebudú dať otvoriť. Najprv si uložte kľúč a algoritmus.
-import_keystore_backup	Importovať zálohu úložiska kľúčov
-import_backup_body	Vložte celý JSON úložiska kľúčov (súbor uložený ako ghalbol-keystore.json). Použite rovnaké heslo aplikácie, aké zadávate na obrazovke odomknutia.
-import	Importovať
-choose_keystore_backup	Vyberte zálohu úložiska kľúčov
 still_unlocking	Stále sa odomyká…
 unlocking	Odomykanie…
 waiting_for_biometrics	Čaká sa na biometriku…
 locked_hint	Zadajte heslo a zobrazte chaty. Sieť zostáva pripojená.
-save_backup_first_body	Táto identita existuje len na tomto zariadení, kým neexportujete zašifrovanú zálohu. Uložte ju a súbor uchovávajte spolu s heslom aplikácie.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Hľadať kontakty…
@@ -136,8 +126,6 @@ unmute	Zrušiť stlmenie
 send_a_file	Odoslať súbor
 joining	Pripájanie…
 nav_blocked	Blokované kontakty — ľudia, ktorých ste na tomto zariadení zablokovali
-contacts_help_no_chat	Ak chcete kontakt premenovať alebo odstrániť, najprv otvorte jeho chat. Napíšte nové meno do poľa Zobrazované meno a dajte Uložiť; na odstránenie nechajte meno prázdne a dajte Uložiť.
-contacts_help_open_chat	Otvorený chat: {key}\nNapíšte nové meno do poľa Zobrazované meno → Uložiť na premenovanie.\nVymažte meno a dajte Uložiť na odstránenie.
 
 # ——— Invite ———
 show_qr_invitation	Zobraziť QR pozvánku
@@ -158,9 +146,7 @@ display_name_title	Zobrazované meno v pozvánkach
 display_name_help	Voliteľné meno, ktoré hostia uvidia po naskenovaní vášho QR kódu. Ukladá sa na tomto zariadení.
 your_name_optional	Vaše meno (voliteľné)
 save_display_name	Uložiť zobrazované meno
-backup_title	Záloha a súkromný kľúč
 nav_show_key	Zobraziť súkromný kľúč
-nav_export_backup	Exportovať zálohu
 nav_change_password	Zmeniť heslo
 enable_biometric_unlock	Zapnúť biometrické odomykanie
 disable_biometric_unlock	Vypnúť biometrické odomykanie
@@ -173,7 +159,7 @@ language_body	Vyberte jazyk tejto aplikácie. Názvy v pôvodných jazykoch potr
 current_password	Súčasné heslo
 new_password	Nové heslo
 confirm_new_password	Potvrďte nové heslo
-paste_keystore_backup	Vložte zálohu úložiska kľúčov (JSON)
+public_key	Verejný kľúč
 display_name	Zobrazované meno
 custom_status	Vlastný stav
 status_available	Dostupný
@@ -205,8 +191,7 @@ biometric_prompt_title	Odomknúť Ghal Bol
 biometric_prompt_subtitle	Potvrďte biometrikou
 biometric_use_password	Použiť heslo
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Fotoaparát sa nedá použiť.
 err_video	Video sa nepodarilo odoslať ani zobraziť.
 err_sound	Zvuk sa nepodarilo nahrať ani prehrať.
@@ -234,14 +219,7 @@ msg_key_other_identity	Tento súkromný kľúč patrí k inej identite.
 msg_biometric_not_available	Biometrické odomykanie nie je k dispozícii.
 msg_biometric_enabled	Biometrické odomykanie je zapnuté. Môžete odomykať na obrazovke identity.
 msg_identity_deleted	Identita bola z tohto zariadenia odstránená
-msg_backup_imported	Záloha importovaná
-msg_backup_saved_path	Uložené: {path}. Uchovajte tento súbor a heslo aplikácie. Staršie zálohy naďalej používajú heslo, s ktorým boli exportované.
-msg_backup_saved_downloads	Uložené do Stiahnutých ako ghalbol-keystore.json (kópia zostáva aj v súboroch aplikácie). Uchovajte tento súbor a heslo aplikácie. Staršie zálohy naďalej používajú heslo, s ktorým boli exportované.
-msg_backup_file_too_large	Súbor zálohy je väčší ako {mb} MB
-msg_backup_paste_too_large	Vložená záloha je väčšia ako {mb} MB
-msg_paste_keystore_backup	Vložte zálohu úložiska kľúčov (JSON).
-msg_not_a_backup_json	Toto nevyzerá ako záloha úložiska kľúčov Ghal Bol (JSON).
-msg_not_a_backup_file	Tento súbor nie je záloha úložiska kľúčov (JSON).
+msg_not_a_copy	Tento súbor nie je účet Ghal Bol.
 msg_reveal_key_warning	Ktokoľvek s týmto kľúčom môže túto identitu ovládať.
 msg_password_changed	Heslo zmenené. Exportujte novú zálohu. Staršie zálohy naďalej používajú staré heslo.
 msg_enter_current_and_new	Zadajte súčasné heslo a nové heslo.
@@ -261,12 +239,9 @@ msg_could_not_start_join	Pripojenie sa nepodarilo spustiť.
 msg_joined	Pripojené: {key}
 msg_contact_added	Kontakt pridaný
 msg_added	Pridané
-msg_removed	Odstránené
-msg_renamed	Premenované
 msg_blocked	Zablokované
-msg_unblocked	Odblokované
-msg_open_chat_first	Najprv otvorte chat, potom kontakt premenujte alebo odstráňte.
 msg_invitation_link_empty	Odkaz na pozvánku je prázdny.
+msg_own_invitation	Toto je vaša vlastná pozvánka. Pošlite ju človeku, s ktorým sa chcete rozprávať.
 msg_invitation_copied	Pozvánka skopírovaná
 msg_invitation_copied_join	Pozvánka skopírovaná. Vložte ju na druhom zariadení v časti Pripojiť sa.
 msg_public_key_copied	Verejný kľúč skopírovaný
@@ -284,6 +259,7 @@ msg_empty_picture	Obrázok je prázdny.
 msg_file_path_not_allowed	Táto cesta k súboru nie je povolená.
 msg_chosen_file_too_large	Vybraný súbor je väčší ako {mb} MB
 msg_file_queued	Súbor v poradí
+msg_no_app_for_file	Žiadna aplikácia v tomto zariadení nedokáže otvoriť tento súbor.
 msg_downloading	Sťahovanie
 msg_resent	Odoslané znova
 msg_opened	Otvorené
@@ -387,6 +363,7 @@ copy	Kopírovať
 edit	Upraviť
 edited	Upravené
 not_signed	Bez podpisu
+not_signed_why	Táto správa nemá podpis, takže neskôr nikto nedokáže, kto ju napísal. Zvyčajne to znamená, že bola odoslaná zo staršej verzie Ghal Bol.
 pin	Pripnúť
 unpin	Odopnúť
 delete_for_me	Odstrániť u mňa
@@ -407,5 +384,55 @@ report_body	Napíšte na {email}, čo sa stalo. Túto osobu môžete aj zablokov
 problem_nav	Ghal Bol mal problém — odoslať hlásenie
 problem_body	Hlásenie hovorí, kde aplikácia zlyhala. Neobsahuje správy, mená ani kľúče.
 
+# ——— Copies of the account ———
+copy_settings	Získanie účtu späť
+copy_title	Ak stratíte toto zariadenie alebo odstránite aplikáciu
+copy_intro	Váš účet a kontakty existujú len tu. Nikto iný ich nemá, ani my nie. Uchovajte si kópiu, aby ste ich mohli získať späť.
+copy_google	Kópia vo vašej zálohe Google
+copy_google_body	Vráti sa sama, keď Ghal Bol znova nainštalujete.
+copy_need	Čo potrebujete
+copy_google_need	Svoje heslo ku Ghal Bol, účet Google a zámku obrazovky na tomto telefóne.
+copy_who	Kto by sa k nej mohol dostať
+copy_google_who	Google kópiu uchováva, ale nemôže ju otvoriť. Google vidí, že používate Ghal Bol.
+copy_know	Dobré vedieť
+copy_google_know	Telefón robí kópiu sám, najviac každých pár hodín.
+copy_file	Súbor, ktorý si uchováte
+copy_file_body	Uložíte ho, kam chcete, napríklad do počítača alebo na USB kľúč.
+copy_file_need	Súbor a svoje heslo ku Ghal Bol. Funguje aj na inom telefóne alebo počítači.
+copy_file_who	Len niekto, kto má súbor aj vaše heslo.
+copy_file_know	Ľudia, ktorých pridáte neskôr, v ňom nie sú. Občas uložte nový súbor.
+copy_messages	Zahrnúť vaše správy
+copy_messages_body	Ak sa nezmestí všetko, zostanú najnovšie. Fotky a hlasové správy v kópii nie sú. Správa vymazaná pre všetkých v nej zostane do ďalšej kópie.
+copy_advice	Nie ste si istí? Zvoľte obe. Ak o jednu prídete, máte ešte druhú.
+copy_password	Zapamätajte si heslo. Potrebujete ho na otvorenie kópie.
+copy_later	Kedykoľvek to môžete zmeniť v Nastaveniach.
+copy_keep	Uchovať moju kópiu
+copy_none	Pokračovať bez kópie
+copy_none_title	Pokračovať bez kópie?
+copy_none_body	Ak sa toto zariadenie stratí alebo pokazí alebo sa aplikácia odstráni, váš účet a kontakty zmiznú. Začnete s novým účtom a kontakty si vás musia pridať znova. Nikto vám ich nevráti, ani my nie.
+copy_go_back	Späť na výber kópie
+copy_saved	Naposledy uložené: {when}
+copy_never	Zatiaľ nič uložené
+copy_no_lock	Nastavte na tomto telefóne zámku obrazovky. Bez nej sa do Googlu žiadna kópia neposiela.
+copy_new_contacts	Kontakty pridané odvtedy: {n}. V tom súbore nie sú.
+copy_save_file	Uložiť nový súbor
+copy_settings_note	Každá kópia sa otvorí len heslom, ktoré ste mali, keď vznikla.
+copy_explain	Prečítať, čo ktorá robí
+copy_welcome	Vitajte späť
+copy_found	Našli sme váš účet vo vašej zálohe Google. Zadajte heslo ku Ghal Bol a otvorte ho.
+copy_file_found	Toto je súbor vášho účtu. Zadajte heslo, ktoré ste mali, keď ste ho uložili.
+copy_open	Otvoriť môj účet
+copy_use_file	Použiť súbor môjho účtu
+copy_new_account	Začať s novým účtom
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol je zapnutý — môžete prijímať správy a hovory
+
+# ——— First start ———
+first_start_note	Aplikácia sa pripravuje. Je to potrebné len po inštalácii alebo aktualizácii.
+
+# ——— A newer version of the Linux package ———
+update_ready	Je pripravená nová verzia: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Druhá osoba vás nepočuje. Klepnutím povolíte mikrofón.

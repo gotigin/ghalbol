@@ -55,12 +55,6 @@ pub fn stop_qr_scan() {
     }
 }
 
-/// Android: write the keystore backup to app files and the public Downloads folder.
-#[cfg(target_os = "android")]
-pub fn android_save_backup_json(json: &str) -> Result<String, String> {
-    crate::incoming_call_android::save_keystore_backup(json)
-}
-
 /// Faster UI poll while the Scan sheet needs live camera frames.
 pub fn set_qr_scan_ui_active(active: bool) {
     QR_SCAN_UI_ACTIVE.store(active, std::sync::atomic::Ordering::Relaxed);
@@ -97,9 +91,6 @@ pub fn decode_qr_file(path: &str) -> Result<String, String> {
 /// Largest picture accepted for QR decode from the picker.
 #[cfg(target_os = "android")]
 const MAX_PICKED_PICTURE_BYTES: usize = 32 * 1024 * 1024;
-
-/// Largest keystore backup accepted from the picker (real ones are under 1 KB).
-pub const MAX_PICKED_BACKUP_BYTES: usize = 1024 * 1024;
 
 /// A file chosen in the system picker, as (display name, bytes). Desktop pickers return a
 /// path; Android returns a `content://` document URI, read through the content resolver.
@@ -140,3 +131,11 @@ pub fn read_picked_file(picked: &str, max_bytes: usize) -> Result<(String, Vec<u
     Ok((name, bytes))
 }
 
+/// Save to the place chosen in the system's save dialog: a path, or a document URI on Android.
+pub fn write_picked_file(picked: &str, bytes: &[u8]) -> Result<(), String> {
+    #[cfg(target_os = "android")]
+    if picked.starts_with("content://") {
+        return crate::incoming_call_android::write_content_uri(picked, bytes);
+    }
+    std::fs::write(picked, bytes).map_err(|e| format!("could not save the file: {e}"))
+}

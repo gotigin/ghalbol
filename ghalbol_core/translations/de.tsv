@@ -8,7 +8,6 @@ blocked_short	Blockiert
 delivery_short	Zustellung
 app_log	App-Protokoll
 private_key	Privater Schlüssel
-backup_short	Sicherung
 password_short	Passwort
 about_short	Info
 language	Sprache
@@ -21,6 +20,7 @@ accept	Annehmen
 mute	Stumm
 end_call	Auflegen
 block	Blockieren
+unblock	Blockierung aufheben
 voice_note	Sprachnachricht
 choose_file_short	Datei wählen
 send	Senden
@@ -30,6 +30,9 @@ chats	Chats
 invite	Einladen
 settings	Einstellungen
 remove	Entfernen
+rename	Umbenennen
+remove_contact	Kontakt entfernen
+remove_contact_body	{name} ist dann nicht mehr in Ihren Kontakten. Die Nachrichten bleiben auf diesem Gerät.
 share	Einladung teilen
 paste	Einladungslink einfügen
 paste_body	Fügen Sie einen ghalbol://- oder https://ghalbol.com/connect/-Link ein.
@@ -45,31 +48,22 @@ delivery	Zustellspeicher
 log	App-Protokoll
 key	Privater Schlüssel
 key_body	Geben Sie unten Ihr App-Passwort ein und zeigen Sie dann den Schlüssel an. Tun Sie das nur, wenn niemand zusieht.
-backup	Sicherung exportieren
-backup_body	Speichert den verschlüsselten Schlüsselspeicher. Zum Entsperren auf einem anderen Gerät brauchen Sie weiterhin Ihr App-Passwort.
 password	Passwort ändern
 password_body	Geben Sie Ihr aktuelles App-Passwort und dann zweimal das neue Passwort ein. Ältere Sicherungen nutzen weiterhin das alte Passwort – exportieren Sie danach eine neue Sicherung.
 about	Über Ghal Bol
 about_body	Ende-zu-Ende-verschlüsselter Messenger. Jedes Gerät speichert seinen eigenen Verlauf.
 no_status	Kein Status festgelegt
-save_backup	Sicherung speichern
-save_backup_body	Speichern Sie die verschlüsselte Sicherung, bevor Sie chatten.
 back	Zurück
 join_go	Beitreten
 add_go	Kontakt hinzufügen
 add_short	Hinzufügen
-toggle	Blockierung umschalten
 refresh	Aktualisieren
 show_key	Schlüssel anzeigen
-save	Sicherung speichern
 change	Passwort ändern
 save_status	Status speichern
 speaker	Lautsprecher
 speaker_off	Lautsprecher aus
 call_direct	Direkt
-must_save	Speichern Sie die Sicherung, bevor Sie fortfahren.
-enter_password	Geben Sie zuerst das App-Passwort für diese Sicherung ein.
-choose_file	Wählen Sie eine Sicherungsdatei des Schlüsselspeichers.
 press_back_again_exit	Zum Beenden erneut „Zurück“ drücken
 added	Kontakt hinzugefügt
 saved_prefix	Gespeichert
@@ -77,7 +71,8 @@ create_identity	Identität erstellen
 import_identity	Identität importieren
 hint_unlock	Geben Sie Ihr Passwort ein, um dieses Gerät zu entsperren.
 hint_unlock_long	Geben Sie Ihr Passwort ein, um dieses Gerät zu entsperren. Das App-Passwort verschlüsselt Ihre Identität auf diesem Gerät und wird nie an einen Server gesendet.
-hint_create	Wählen Sie ein Passwort und einen Algorithmus. Das App-Passwort verschlüsselt Ihre Identität auf diesem Gerät und wird nie an einen Server gesendet.
+hint_create	Wählen Sie ein Passwort. Das App-Passwort verschlüsselt Ihre Identität auf diesem Gerät und wird nie an einen Server gesendet.
+advanced	Erweitert
 hint_import_key	Fügen Sie einen privaten Schlüssel ein und wählen Sie seinen Algorithmus (secp256k1, ed25519 oder ecdsa-p256).
 import_existing_key	Vorhandenen Schlüssel importieren
 create_new_identity	Neue Identität erstellen
@@ -89,15 +84,10 @@ unlock_with_biometrics	Mit Biometrie entsperren
 forgot_password	Passwort vergessen?
 delete_identity	Identität auf diesem Gerät löschen
 delete_identity_warning	Damit wird Ihre Identität von diesem Gerät gelöscht. Ohne Ihren privaten Schlüssel und seinen Algorithmus lassen sich Ihre Nachrichten und Kontakte nie wieder öffnen. Sichern Sie zuerst Schlüssel und Algorithmus.
-import_keystore_backup	Sicherung des Schlüsselspeichers importieren
-import_backup_body	Fügen Sie das vollständige JSON des Schlüsselspeichers ein (die als ghalbol-keystore.json gespeicherte Datei). Verwenden Sie dasselbe App-Passwort wie beim Entsperren.
-import	Importieren
-choose_keystore_backup	Sicherung des Schlüsselspeichers wählen
 still_unlocking	Wird noch entsperrt…
 unlocking	Wird entsperrt…
 waiting_for_biometrics	Warte auf Biometrie…
 locked_hint	Geben Sie Ihr Passwort ein, um die Chats anzuzeigen. Die Netzwerkverbindung bleibt bestehen.
-save_backup_first_body	Diese Identität existiert nur auf diesem Gerät, bis Sie eine verschlüsselte Sicherung exportieren. Speichern Sie sie und bewahren Sie die Datei zusammen mit Ihrem App-Passwort auf.
 search_contacts	Kontakte suchen…
 no_chats_yet	Noch keine Chats
 no_chats_body	Scannen Sie einen QR-Code oder fügen Sie eine Einladung ein, um einen 1:1-Chat zu beginnen.
@@ -128,8 +118,6 @@ unmute	Ton an
 send_a_file	Datei senden
 joining	Beitritt läuft…
 nav_blocked	Blockierte Kontakte — Personen, die Sie auf diesem Gerät blockiert haben
-contacts_help_no_chat	Öffnen Sie zuerst einen Chat, um diesen Kontakt umzubenennen oder zu entfernen. Geben Sie unter Anzeigename einen neuen Namen ein und tippen Sie zum Umbenennen auf Speichern; lassen Sie den Namen leer und tippen Sie auf Speichern, um ihn zu entfernen.
-contacts_help_open_chat	Offener Chat: {key}\nNeuen Namen unter Anzeigename eingeben → Speichern zum Umbenennen.\nNamen löschen und Speichern zum Entfernen.
 show_qr_invitation	QR-Einladung anzeigen
 copy_invitation_link	Einladungslink kopieren
 copy_public_key	Öffentlichen Schlüssel kopieren
@@ -146,9 +134,7 @@ display_name_title	Anzeigename in Einladungen
 display_name_help	Optionaler Name, den Gäste sehen, wenn sie Ihren QR-Code scannen. Wird auf diesem Gerät gespeichert.
 your_name_optional	Ihr Name (optional)
 save_display_name	Anzeigenamen speichern
-backup_title	Sicherung und privater Schlüssel
 nav_show_key	Privaten Schlüssel anzeigen
-nav_export_backup	Sicherung exportieren
 nav_change_password	Passwort ändern
 enable_biometric_unlock	Biometrisches Entsperren aktivieren
 disable_biometric_unlock	Biometrisches Entsperren deaktivieren
@@ -161,7 +147,7 @@ language_body	Wählen Sie die Sprache dieser App. Für die Namen in Originalschr
 current_password	Aktuelles Passwort
 new_password	Neues Passwort
 confirm_new_password	Neues Passwort bestätigen
-paste_keystore_backup	JSON-Sicherung des Schlüsselspeichers einfügen
+public_key	Öffentlicher Schlüssel
 display_name	Anzeigename
 custom_status	Eigener Status
 status_available	Verfügbar
@@ -190,7 +176,6 @@ notify_update_body	Das Update hat Ghal Bol geschlossen. Tippen Sie hier, um es z
 biometric_prompt_title	Ghal Bol entsperren
 biometric_prompt_subtitle	Mit Biometrie bestätigen
 biometric_use_password	Passwort verwenden
-fmt_error_detail	{reason} ({detail})
 err_camera	Die Kamera konnte nicht verwendet werden.
 err_video	Das Video konnte nicht gesendet oder angezeigt werden.
 err_sound	Ton konnte nicht aufgenommen oder abgespielt werden.
@@ -216,14 +201,7 @@ msg_key_other_identity	Dieser private Schlüssel gehört zu einer anderen Identi
 msg_biometric_not_available	Biometrisches Entsperren ist nicht verfügbar.
 msg_biometric_enabled	Biometrisches Entsperren ist aktiviert. Sie können es auf dem Identitätsbildschirm nutzen.
 msg_identity_deleted	Identität von diesem Gerät gelöscht
-msg_backup_imported	Sicherung importiert
-msg_backup_saved_path	Gespeichert unter {path}. Bewahren Sie diese Datei und Ihr App-Passwort auf. Ältere Sicherungen nutzen weiterhin das Passwort, mit dem sie exportiert wurden.
-msg_backup_saved_downloads	Als ghalbol-keystore.json in „Downloads“ gespeichert (auch in den App-Dateien). Bewahren Sie diese Datei und Ihr App-Passwort auf. Ältere Sicherungen nutzen weiterhin das Passwort, mit dem sie exportiert wurden.
-msg_backup_file_too_large	Die Sicherungsdatei ist größer als {mb} MB
-msg_backup_paste_too_large	Die eingefügte Sicherung ist größer als {mb} MB
-msg_paste_keystore_backup	Fügen Sie die JSON-Sicherung des Schlüsselspeichers ein.
-msg_not_a_backup_json	Das sieht nicht nach einer JSON-Sicherung eines Ghal Bol-Schlüsselspeichers aus.
-msg_not_a_backup_file	Diese Datei ist keine JSON-Sicherung eines Schlüsselspeichers.
+msg_not_a_copy	Diese Datei ist kein Ghal-Bol-Konto.
 msg_reveal_key_warning	Wer diesen Schlüssel hat, kann diese Identität kontrollieren.
 msg_password_changed	Passwort geändert. Exportieren Sie eine neue Sicherung. Ältere Sicherungen nutzen weiterhin das alte Passwort.
 msg_enter_current_and_new	Geben Sie das aktuelle und ein neues Passwort ein.
@@ -243,12 +221,9 @@ msg_could_not_start_join	Beitritt konnte nicht gestartet werden.
 msg_joined	Beigetreten: {key}
 msg_contact_added	Kontakt hinzugefügt
 msg_added	Hinzugefügt
-msg_removed	Entfernt
-msg_renamed	Umbenannt
 msg_blocked	Blockiert
-msg_unblocked	Blockierung aufgehoben
-msg_open_chat_first	Öffnen Sie zuerst einen Chat, um diesen Kontakt umzubenennen oder zu entfernen.
 msg_invitation_link_empty	Der Einladungslink ist leer.
+msg_own_invitation	Das ist Ihre eigene Einladung. Senden Sie sie der Person, mit der Sie sprechen möchten.
 msg_invitation_copied	Einladung kopiert
 msg_invitation_copied_join	Einladung kopiert. Fügen Sie sie auf dem anderen Gerät unter Beitreten ein.
 msg_public_key_copied	Öffentlicher Schlüssel kopiert
@@ -266,6 +241,7 @@ msg_empty_picture	Das Bild ist leer.
 msg_file_path_not_allowed	Dieser Dateipfad ist nicht erlaubt.
 msg_chosen_file_too_large	Die gewählte Datei ist größer als {mb} MB
 msg_file_queued	Datei in der Warteschlange
+msg_no_app_for_file	Keine App auf diesem Gerät kann diese Datei öffnen.
 msg_downloading	Wird heruntergeladen
 msg_resent	Erneut gesendet
 msg_opened	Geöffnet
@@ -365,6 +341,7 @@ copy	Kopieren
 edit	Bearbeiten
 edited	Bearbeitet
 not_signed	Nicht signiert
+not_signed_why	Diese Nachricht hat keine Signatur, deshalb kann später niemand beweisen, wer sie geschrieben hat. Meist heißt das, dass sie von einer älteren Version von Ghal Bol kam.
 pin	Anheften
 unpin	Lösen
 delete_for_me	Für mich löschen
@@ -385,5 +362,55 @@ report_body	Schreiben Sie an {email}, was passiert ist. Sie können die Person a
 problem_nav	Ghal Bol hatte ein Problem — Bericht senden
 problem_body	Der Bericht sagt, wo die App versagt hat. Er enthält keine Nachrichten, Namen oder Schlüssel.
 
+# ——— Copies of the account ———
+copy_settings	Ihr Konto zurückbekommen
+copy_title	Wenn Sie dieses Gerät verlieren oder die App entfernen
+copy_intro	Ihr Konto und Ihre Kontakte gibt es nur hier. Niemand sonst hat sie, auch wir nicht. Behalten Sie eine Kopie, damit Sie sie zurückbekommen.
+copy_google	Kopie in Ihrem Google-Backup
+copy_google_body	Kommt von selbst zurück, wenn Sie Ghal Bol wieder installieren.
+copy_need	Was Sie brauchen
+copy_google_need	Ihr Ghal-Bol-Passwort, ein Google-Konto und eine Displaysperre auf diesem Telefon.
+copy_who	Wer herankommen könnte
+copy_google_who	Google speichert die Kopie, kann sie aber nicht öffnen. Google kann sehen, dass Sie Ghal Bol nutzen.
+copy_know	Gut zu wissen
+copy_google_know	Das Telefon macht die Kopie von selbst, höchstens alle paar Stunden.
+copy_file	Eine Datei, die Sie aufbewahren
+copy_file_body	Sie speichern sie, wo Sie möchten, zum Beispiel auf einem Computer oder USB-Stick.
+copy_file_need	Die Datei und Ihr Ghal-Bol-Passwort. Das geht auch auf einem anderen Telefon oder Computer.
+copy_file_who	Nur wer die Datei und Ihr Passwort hat.
+copy_file_know	Personen, die Sie später hinzufügen, sind nicht darin. Speichern Sie ab und zu eine neue Datei.
+copy_messages	Ihre Nachrichten mitnehmen
+copy_messages_body	Wenn nicht alle hineinpassen, bleiben die neuesten. Fotos und Sprachnachrichten sind nicht in der Kopie. Eine für alle gelöschte Nachricht bleibt bis zur nächsten Kopie darin.
+copy_advice	Nicht sicher? Nehmen Sie beides. Geht eines verloren, haben Sie noch das andere.
+copy_password	Merken Sie sich Ihr Passwort. Sie brauchen es, um eine Kopie zu öffnen.
+copy_later	Sie können das jederzeit in den Einstellungen ändern.
+copy_keep	Meine Kopie behalten
+copy_none	Ohne Kopie weitermachen
+copy_none_title	Ohne Kopie weitermachen?
+copy_none_body	Wenn dieses Gerät verloren oder kaputt geht oder die App entfernt wird, sind Ihr Konto und Ihre Kontakte weg. Sie beginnen mit einem neuen Konto, und Ihre Kontakte müssen Sie neu hinzufügen. Niemand kann sie Ihnen zurückholen, auch wir nicht.
+copy_go_back	Zurück und eine Kopie wählen
+copy_saved	Zuletzt gespeichert: {when}
+copy_never	Noch nichts gespeichert
+copy_no_lock	Richten Sie eine Displaysperre auf diesem Telefon ein. Ohne sie geht keine Kopie an Google.
+copy_new_contacts	Seitdem hinzugefügte Kontakte: {n}. Sie sind nicht in dieser Datei.
+copy_save_file	Neue Datei speichern
+copy_settings_note	Jede Kopie öffnet sich nur mit dem Passwort, das Sie hatten, als sie gemacht wurde.
+copy_explain	Lesen, was die beiden tun
+copy_welcome	Willkommen zurück
+copy_found	Wir haben Ihr Konto in Ihrem Google-Backup gefunden. Geben Sie Ihr Ghal-Bol-Passwort ein, um es zu öffnen.
+copy_file_found	Das ist Ihre Kontodatei. Geben Sie das Passwort ein, das Sie beim Speichern hatten.
+copy_open	Mein Konto öffnen
+copy_use_file	Meine Kontodatei verwenden
+copy_new_account	Mit einem neuen Konto beginnen
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol ist an — Sie können Nachrichten und Anrufe empfangen
+
+# ——— First start ———
+first_start_note	Die App wird vorbereitet. Das ist nur nach dem Installieren oder Aktualisieren nötig.
+
+# ——— A newer version of the Linux package ———
+update_ready	Eine neue Version ist bereit: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Die andere Person hört dich nicht. Tippe, um das Mikrofon zu erlauben.
