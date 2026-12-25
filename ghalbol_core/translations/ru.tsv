@@ -110,6 +110,12 @@ file	Файл
 downloaded	Скачано
 downloading	Скачивание…
 tap_download	Нажмите «Скачать»
+file_waiting	Ожидание, пока {name} будет в сети
+file_no_direct	Ожидание прямого соединения
+file_paused	Приостановлено
+pause	Приостановить
+resume	Продолжить
+cancel	Отменить
 playing	Воспроизведение
 voice_note_secs	Голосовое сообщение  {secs} с
 voice_note_progress	Голосовое сообщение  {elapsed} / {total}

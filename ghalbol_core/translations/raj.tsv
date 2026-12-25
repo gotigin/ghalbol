@@ -118,6 +118,12 @@ file	फाइल
 downloaded	डाउनलोड होग्यो
 downloading	डाउनलोड हो रियो है…
 tap_download	डाउनलोड दबाओ
+file_waiting	{name} रै ऑनलाइन आवण री उडीक
+file_no_direct	सीधै कनेक्शन री उडीक
+file_paused	रुक्योड़ो
+pause	रोको
+resume	चालू राखो
+cancel	रद्द करो
 playing	चाल रियो है
 voice_note_secs	वॉइस नोट  {secs} सेकंड
 voice_note_progress	वॉइस नोट  {elapsed} / {total}

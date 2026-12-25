@@ -118,6 +118,12 @@ file	Fajl
 downloaded	Imniżżel
 downloading	Qed jitniżżel…
 tap_download	Agħfas Niżżel
+file_waiting	Qed nistennew lil {name} jidħol online
+file_no_direct	Qed nistennew konnessjoni diretta
+file_paused	Imwaqqaf għalissa
+pause	Waqqaf għalissa
+resume	Kompli
+cancel	Ikkanċella
 playing	Qed jindaqq
 voice_note_secs	Nota bil-vuċi  {secs} s
 voice_note_progress	Nota bil-vuċi  {elapsed} / {total}

@@ -118,6 +118,12 @@ file	Faịlụ
 downloaded	Ebudatara
 downloading	Na-ebudata…
 tap_download	Pịa Budata
+file_waiting	Na-eche ka {name} bịa n’ịntanetị
+file_no_direct	Na-eche njikọ kpọmkwem
+file_paused	Akwụsịtụrụ
+pause	Kwụsịtụ
+resume	Gaa n’ihu
+cancel	Kagbuo
 playing	Na-akpọ
 voice_note_secs	Ndekọ olu  {secs}s
 voice_note_progress	Ndekọ olu  {elapsed} / {total}

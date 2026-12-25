@@ -118,6 +118,12 @@ file	文件
 downloaded	已下载
 downloading	正在下载…
 tap_download	点按“下载”
+file_waiting	正在等待 {name} 上线
+file_no_direct	正在等待直接连接
+file_paused	已暂停
+pause	暂停
+resume	继续
+cancel	取消
 playing	正在播放
 voice_note_secs	语音消息  {secs} 秒
 voice_note_progress	语音消息  {elapsed} / {total}

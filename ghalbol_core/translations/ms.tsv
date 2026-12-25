@@ -110,6 +110,12 @@ file	Fail
 downloaded	Dimuat turun
 downloading	Memuat turun…
 tap_download	Ketik Muat turun
+file_waiting	Menunggu {name} dalam talian
+file_no_direct	Menunggu sambungan terus
+file_paused	Dijeda
+pause	Jeda
+resume	Teruskan
+cancel	Batal
 playing	Dimainkan
 voice_note_secs	Nota suara  {secs} saat
 voice_note_progress	Nota suara  {elapsed} / {total}

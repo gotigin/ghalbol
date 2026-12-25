@@ -118,6 +118,12 @@ file	Soubor
 downloaded	Staženo
 downloading	Stahování…
 tap_download	Klepněte na Stáhnout
+file_waiting	Čeká se, až bude {name} online
+file_no_direct	Čeká se na přímé spojení
+file_paused	Pozastaveno
+pause	Pozastavit
+resume	Pokračovat
+cancel	Zrušit
 playing	Přehrává se
 voice_note_secs	Hlasová zpráva  {secs} s
 voice_note_progress	Hlasová zpráva  {elapsed} / {total}

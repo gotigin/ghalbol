@@ -110,6 +110,12 @@ file	ফাইল
 downloaded	ডাউনলোড খালাইখা
 downloading	ডাউনলোড খালাইগৗ তং…
 tap_download	ডাউনলোড তিপদি
+file_waiting	{name} online phainani naisingwi tongo
+file_no_direct	Direct connection naisingwi tongo
+file_paused	Thirijak
+pause	Thiridi
+resume	Chaludi
+cancel	Cancel khlaidi
 playing	বাজাইগৗ তং
 voice_note_secs	ভয়েস নোট  {secs} সে.
 voice_note_progress	ভয়েস নোট  {elapsed} / {total}

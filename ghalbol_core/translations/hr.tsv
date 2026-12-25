@@ -118,6 +118,12 @@ file	Datoteka
 downloaded	Preuzeto
 downloading	Preuzimanje…
 tap_download	Dodirnite Preuzmi
+file_waiting	Čeka se da {name} bude na mreži
+file_no_direct	Čeka se izravna veza
+file_paused	Pauzirano
+pause	Pauziraj
+resume	Nastavi
+cancel	Odustani
 playing	Reproducira se
 voice_note_secs	Glasovna poruka  {secs} s
 voice_note_progress	Glasovna poruka  {elapsed} / {total}

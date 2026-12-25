@@ -118,6 +118,12 @@ file	Ifayela
 downloaded	Kulandiwe
 downloading	Kuyalandwa…
 tap_download	Thepha u-Landa
+file_waiting	Kulindwe u-{name} abe ku-inthanethi
+file_no_direct	Kulindwe uxhumano oluqondile
+file_paused	Kumisiwe okwesikhashana
+pause	Misa okwesikhashana
+resume	Qhubeka
+cancel	Khansela
 playing	Kuyadlala
 voice_note_secs	Inothi lezwi  {secs}s
 voice_note_progress	Inothi lezwi  {elapsed} / {total}

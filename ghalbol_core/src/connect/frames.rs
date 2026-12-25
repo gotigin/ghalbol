@@ -501,6 +501,12 @@ async fn handle_channel0_frame(payload: &[u8], ctx: &WireDispatchCtx) {
 }
 
 async fn handle_attachment_payload(payload: &[u8], ctx: &WireDispatchCtx) {
+    if crate::file_transfer::is_message(payload) {
+        if let Some(files) = ctx.session.files() {
+            files.on_session_message(&ctx.peer, payload);
+        }
+        return;
+    }
     if payload.len() > MAX_ATTACH_MUX_JSON_BYTES {
         native_log::warn(
             "attach",
@@ -1399,7 +1405,7 @@ pub(crate) async fn start_call_media_for_peer(
             #[cfg(target_os = "android")]
             let route = (
                 crate::call_media::CallAudioRoute::start(),
-                crate::android_network::CallWifi::hold(),
+                crate::android_network::Awake::for_call(),
             );
             #[cfg(not(target_os = "android"))]
             let route = ();

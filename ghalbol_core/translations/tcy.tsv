@@ -110,6 +110,12 @@ file	ಫೈಲ್
 downloaded	ಡೌನ್‌ಲೋಡ್ ಆಂಡ್
 downloading	ಡೌನ್‌ಲೋಡ್ ಆವೊಂದುಂಡು…
 tap_download	«ಡೌನ್‌ಲೋಡ್» ಒತ್ತುಲೆ
+file_waiting	{name} ಆನ್‌ಲೈನ್ ಬರ್ಪಿನೆಕ್ ಕಾತೊಂದುಂಡು
+file_no_direct	ನೇರ ಸಂಪರ್ಕೊಗು ಕಾತೊಂದುಂಡು
+file_paused	ಉಂತುದುಂಡು
+pause	ಉಂತಾಲೆ
+resume	ದುಂಬರಿಲೆ
+cancel	ರದ್ದ್ ಮಲ್ಪುಲೆ
 playing	ಪ್ಲೇ ಆವೊಂದುಂಡು
 voice_note_secs	ವಾಯ್ಸ್ ನೋಟ್  {secs} ಸೆ
 voice_note_progress	ವಾಯ್ಸ್ ನೋಟ್  {elapsed} / {total}

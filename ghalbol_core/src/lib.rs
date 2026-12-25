@@ -86,6 +86,7 @@ pub mod endpoint_policy;
 mod endpoint_guard;
 #[cfg(not(target_arch = "wasm32"))]
 mod dm_transport;
+mod file_transfer;
 mod flow_log;
 pub mod i18n;
 mod identity;

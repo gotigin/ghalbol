@@ -118,6 +118,12 @@ file	Archivo
 downloaded	Uraykachisqa
 downloading	Uraykachichkan…
 tap_download	Uraykachiyta ñit'iy
+file_waiting	{name} internetman yaykunanta suyachkan
+file_no_direct	Chiqan tinkiyta suyachkan
+file_paused	Sayachisqa
+pause	Sayachiy
+resume	Qatipay
+cancel	Chinkachiy
 playing	Uyarichichkan
 voice_note_secs	Kunka willakuy  {secs} s
 voice_note_progress	Kunka willakuy  {elapsed} / {total}

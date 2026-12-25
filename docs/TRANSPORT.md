@@ -238,6 +238,8 @@ when it does not answer within 4 seconds; then a new one is made. With HTTP/2 th
 
 ---
 
+**Large files** open the same bridge session outside calls (`call_id` = `files-…`) and close it when they are done, unless a call uses it. What they may send there: [ATTACHMENTS_PLAN.md](ATTACHMENTS_PLAN.md) § Large files.
+
 ## LAN ↔ WAN handover
 
 **Policy:** LAN and coord/delivery are **additive** on Wi‑Fi. Per-peer native connect is usually **one TCP session** (LAN direct **or** bridge tunnel for calls).

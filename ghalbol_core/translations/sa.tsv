@@ -110,6 +110,12 @@ file	सञ्चिका
 downloaded	अवारोपितम्
 downloading	अवारोप्यते…
 tap_download	«अवारोपयतु» इति स्पृशतु
+file_waiting	{name} इत्यस्य अन्तर्जाले आगमनं प्रतीक्ष्यते
+file_no_direct	साक्षात् सम्पर्कः प्रतीक्ष्यते
+file_paused	विरमितम्
+pause	विरमयतु
+resume	अनुवर्तयतु
+cancel	निरस्यतु
 playing	वाद्यते
 voice_note_secs	ध्वनि-सन्देशः  {secs} क्षणाः
 voice_note_progress	ध्वनि-सन्देशः  {elapsed} / {total}

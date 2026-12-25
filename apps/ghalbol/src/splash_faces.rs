@@ -819,11 +819,13 @@ script_mod! {
             align: Align{y: 0.5}
             padding: Inset{left: 6. right: 6. top: 0. bottom: 2.}
             caption := Label{
-                width: Fit
+                // How far a large photo is stays below the photo instead of widening the bubble.
+                width: Fit{max: FitBound.Abs(240.)}
+                flow: Right{wrap: true}
                 text: ""
                 draw_text.color: #7A8B9C
                 draw_text.text_style.font_size: 11
-                max_lines: 1
+                max_lines: 3
             }
             tick := Label{
                 width: Fit

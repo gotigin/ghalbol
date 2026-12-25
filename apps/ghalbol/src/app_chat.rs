@@ -1,7 +1,7 @@
 //! App methods (Makepad shell).
 use makepad_widgets::*;
 use ghalbol_core::chat_time;
-use ghalbol_core::host::{self, RosterEntry};
+use ghalbol_core::host::{self, FileStanding, RosterEntry};
 use crate::app_call::AfterQuestion;
 use crate::App;
 use crate::app_message::Fresh;
@@ -546,6 +546,8 @@ impl App {
         if let Some(mut photo) = self.ui.widget(cx, ids!(photo_full)).borrow_mut::<ChatPhoto>() {
             photo.show(cx, &path);
         }
+        // There is nothing worth saving before the photo itself has arrived.
+        self.ui.widget(cx, ids!(photo_save_button)).set_visible(cx, !host::is_small_copy(&path));
         self.open_photo = path;
         self.ui.label(cx, ids!(photo_note)).set_text(cx, "");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, false);
@@ -1031,7 +1033,9 @@ impl App {
         // sends. What arrives moves the view only if it was already near the end.
         let fresh = if room_changed { Fresh::default() } else { Fresh::of(&self.chat_rows, &page.lines) };
         let grew = fresh.count > 0 || page.lines.len() > self.chat_lines_len;
-        let follow = room_changed || fresh.own || (grew && self.chat_log_near_bottom(cx));
+        // A message may only get taller, such as a file that is paused or has arrived.
+        let at_end = self.message_menu.is_empty() && (self.pin.is_some() || self.chat_end.is_some());
+        let follow = room_changed || fresh.own || at_end || (grew && self.chat_log_near_bottom(cx));
         if !follow && fresh.count > 0 && page.has_more {
             // The oldest lines fell out of the window, which would move what is being read.
             self.window_limit = self.transcript_limit() + fresh.count;
@@ -1135,10 +1139,13 @@ impl App {
                 (line.resend_id.clone(), "resend".to_string())
             } else if line.kind == "voice" && !line.audio_path.is_empty() {
                 (open, "voice".to_string())
+            } else if !line.photo.is_empty() {
+                (line.photo.clone(), "photo".to_string())
+            } else if matches!(line.transfer, Some(FileStanding::Moving(_))) && !line.outgoing {
+                // Holding the message offers pause and cancel.
+                (open, String::new())
             } else if can_fetch(&line) {
                 (line.message_id.clone(), "fetch".to_string())
-            } else if line.is_photo {
-                (open, "photo".to_string())
             } else if line.kind == "attachment_offer" && !line.local_path.is_empty() {
                 (open, "file".to_string())
             } else if !open.is_empty() && line.kind != "text" {
@@ -1532,6 +1539,9 @@ impl App {
                     }
                 }
             }
+        }
+        if let Some(sent) = crate::bg_jobs::take_sent_file() {
+            self.show_attach_result(cx, sent);
         }
         if let Some(job) = crate::bg_jobs::take_attachment_fetch() {
             let note = match &job.result {

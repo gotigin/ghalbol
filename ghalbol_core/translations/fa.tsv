@@ -118,6 +118,12 @@ file	پرونده
 downloaded	دریافت شد
 downloading	در حال دریافت…
 tap_download	«دریافت» را بزنید
+file_waiting	در انتظار آنلاین شدن {name}
+file_no_direct	در انتظار اتصال مستقیم
+file_paused	متوقف شده
+pause	توقف موقت
+resume	ادامه
+cancel	لغو
 playing	در حال پخش
 voice_note_secs	پیام صوتی  {secs} ثانیه
 voice_note_progress	پیام صوتی  {elapsed} / {total}

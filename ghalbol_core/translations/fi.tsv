@@ -110,6 +110,12 @@ file	Tiedosto
 downloaded	Ladattu
 downloading	Ladataan…
 tap_download	Napauta Lataa
+file_waiting	Odotetaan, että {name} on verkossa
+file_no_direct	Odotetaan suoraa yhteyttä
+file_paused	Keskeytetty
+pause	Keskeytä
+resume	Jatka
+cancel	Peruuta
 playing	Toistetaan
 voice_note_secs	Ääniviesti  {secs} s
 voice_note_progress	Ääniviesti  {elapsed} / {total}

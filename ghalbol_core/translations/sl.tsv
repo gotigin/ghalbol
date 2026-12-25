@@ -118,6 +118,12 @@ file	Datoteka
 downloaded	Preneseno
 downloading	Prenašanje…
 tap_download	Tapnite Prenesi
+file_waiting	Čakanje, da bo {name} na spletu
+file_no_direct	Čakanje na neposredno povezavo
+file_paused	Zaustavljeno
+pause	Začasno ustavi
+resume	Nadaljuj
+cancel	Prekliči
 playing	Predvajanje
 voice_note_secs	Glasovno sporočilo  {secs} s
 voice_note_progress	Glasovno sporočilo  {elapsed} / {total}

@@ -110,6 +110,12 @@ file	Файл
 downloaded	Жүктөлдү
 downloading	Жүктөлүүдө…
 tap_download	«Жүктөп алууну» басыңыз
+file_waiting	{name} тармакка чыкканча күтүүдө
+file_no_direct	Түз байланыш күтүлүүдө
+file_paused	Тындырылды
+pause	Тындыруу
+resume	Улантуу
+cancel	Жокко чыгаруу
 playing	Ойнотулууда
 voice_note_secs	Үн билдирүү  {secs} сек
 voice_note_progress	Үн билдирүү  {elapsed} / {total}

@@ -110,6 +110,12 @@ file	फाइल
 downloaded	डाउनलोड होई गेआ
 downloading	डाउनलोड होआ करदा ऐ…
 tap_download	«डाउनलोड» दबाओ
+file_waiting	{name} दे ऑनलाइन औने दी बलगा करदे
+file_no_direct	सिद्धे कनेक्शन दी बलगा करदे
+file_paused	रुके दा
+pause	रोको
+resume	जारी रक्खो
+cancel	रद्द करो
 playing	चला करदा ऐ
 voice_note_secs	वॉइस नोट  {secs} सकिंट
 voice_note_progress	वॉइस नोट  {elapsed} / {total}

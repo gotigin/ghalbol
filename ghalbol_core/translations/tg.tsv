@@ -110,6 +110,12 @@ file	Файл
 downloaded	Боргирӣ шуд
 downloading	Боргирӣ мешавад…
 tap_download	«Боргирӣ»-ро пахш кунед
+file_waiting	Интизори онлайн шудани {name}
+file_no_direct	Интизори пайвасти мустақим
+file_paused	Таваққуф шуд
+pause	Таваққуф
+resume	Идома
+cancel	Бекор кардан
 playing	Пахш мешавад
 voice_note_secs	Паёми овозӣ  {secs} сон.
 voice_note_progress	Паёми овозӣ  {elapsed} / {total}

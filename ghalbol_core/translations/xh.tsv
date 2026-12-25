@@ -118,6 +118,12 @@ file	Ifayile
 downloaded	Kukhutshelwe
 downloading	Kuyakhutshelwa…
 tap_download	Cofa Khuphela
+file_waiting	Kulindwe u-{name} abe kwi-intanethi
+file_no_direct	Kulindwe uqhagamshelwano oluthe ngqo
+file_paused	Kunqunyanyisiwe
+pause	Nqumamisa
+resume	Qhubeka
+cancel	Rhoxisa
 playing	Kuyadlala
 voice_note_secs	Inowuthi yelizwi  {secs}s
 voice_note_progress	Inowuthi yelizwi  {elapsed} / {total}

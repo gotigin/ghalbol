@@ -110,6 +110,12 @@ file	फाइल
 downloaded	डाउनलोड हो गइल
 downloading	डाउनलोड हो रहल बा…
 tap_download	डाउनलोड दबाईं
+file_waiting	{name} के ऑनलाइन आवे के इंतजार बा
+file_no_direct	सीधा कनेक्शन के इंतजार बा
+file_paused	रुकल बा
+pause	रोकीं
+resume	जारी राखीं
+cancel	रद्द करीं
 playing	बज रहल बा
 voice_note_secs	वॉइस नोट  {secs} सेकेंड
 voice_note_progress	वॉइस नोट  {elapsed} / {total}

@@ -1,7 +1,7 @@
 //! Chat bubble + roster helpers.
 
 use ghalbol_core::chat_time;
-use ghalbol_core::host::{self, ChatLine, RosterEntry};
+use ghalbol_core::host::{self, ChatLine, FileStanding, RosterEntry};
 use makepad_widgets::*;
 
 /// Pack RGBA → BGRA u32 words for Makepad textures. Short buffers become opaque black.
@@ -125,7 +125,9 @@ pub(crate) struct Bubble {
 }
 
 pub(crate) fn format_bytes(n: u64) -> String {
-    if n >= 1_000_000 {
+    if n >= 1_000_000_000 {
+        format!("{:.2} GB", n as f64 / 1_000_000_000.0)
+    } else if n >= 1_000_000 {
         format!("{:.1} MB", n as f64 / 1_000_000.0)
     } else if n >= 1_000 {
         format!("{:.1} KB", n as f64 / 1_000.0)
@@ -194,12 +196,35 @@ pub(crate) fn send_text_block_reason(
     None
 }
 
+/// How a large file stands, under its name.
+fn transfer_words(standing: FileStanding, size: u64, outgoing: bool, peer_title: &str) -> String {
+    use crate::i18n::{tr, trf};
+    let arrived = |bytes: u64| match bytes {
+        0 => format_bytes(size),
+        _ => format!("{} / {}", format_bytes(bytes), format_bytes(size)),
+    };
+    let (words, bytes) = match standing {
+        FileStanding::Moving(bytes) => {
+            return format!("{} {}", if outgoing { "↑" } else { "↓" }, arrived(bytes));
+        }
+        FileStanding::Waiting(bytes) => (trf("file_waiting", &[("name", peer_title)]), bytes),
+        FileStanding::NoDirectWay(bytes) => (tr("file_no_direct"), bytes),
+        FileStanding::Paused(bytes) | FileStanding::PausedThere(bytes) => (tr("file_paused"), bytes),
+        FileStanding::Cancelled => {
+            return trf("msg_call_cancelled", &[("kind", &format_bytes(size))]);
+        },
+        FileStanding::Gone => return tr("msg_attachment_offer_expired"),
+        FileStanding::Failed => return tr("err_file"),
+    };
+    format!("{words} · {}", arrived(bytes))
+}
+
 /// The file of a voice message or attachment that this device does not have and cannot load: it
 /// came back from the other person or a backup without it.
 fn file_is_missing(line: &ChatLine) -> bool {
     match line.kind.as_str() {
         "voice" => line.audio_path.is_empty(),
-        "attachment_offer" => line.local_path.is_empty() && !can_fetch(line),
+        "attachment_offer" => line.local_path.is_empty() && line.transfer.is_none() && !can_fetch(line),
         _ => false,
     }
 }
@@ -210,7 +235,10 @@ pub(crate) fn can_fetch(line: &ChatLine) -> bool {
         && line.local_path.is_empty()
         && !line.message_id.is_empty()
         && !line.outgoing
-        && line.delivery != "not_here"
+        && match line.transfer {
+            Some(standing) => standing != FileStanding::Gone,
+            None => line.delivery != "not_here",
+        }
 }
 
 pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
@@ -224,6 +252,17 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
         tr("contact")
     } else {
         peer_title.to_string()
+    };
+    let caption = match line.transfer {
+        // Only the bubble with Download has another line for this.
+        Some(standing)
+            if line.outgoing
+                || !line.photo.is_empty()
+                || matches!(standing, FileStanding::Moving(_) | FileStanding::Gone) =>
+        {
+            format!("{} · {caption}", transfer_words(standing, line.size_bytes, line.outgoing, peer_title))
+        }
+        _ => caption,
     };
     let caption = if line.edited_ms > 0 { format!("{} · {caption}", tr("edited")) } else { caption };
     let caption = match crate::app_old_messages::state_of(line) {
@@ -247,7 +286,9 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
         } else {
             line.text.clone()
         };
-        let detail = if !line.local_path.is_empty() {
+        let detail = if let Some(standing) = line.transfer {
+            transfer_words(standing, line.size_bytes, line.outgoing, peer_title)
+        } else if !line.local_path.is_empty() {
             tr("downloaded")
         } else if line.delivery == "downloading" {
             tr("downloading")
@@ -531,13 +572,14 @@ pub(crate) mod bubble_tests {
             local_path: String::new(),
             message_id: String::new(),
             size_bytes: 0,
-            is_photo: false,
+            photo: String::new(),
             reply_to: None,
             my_reaction: String::new(),
             their_reaction: String::new(),
             at_ms: 0,
             edited_ms: 0,
             unsigned: false,
+            transfer: None,
             question: None,
             earlier: Vec::new(),
             resend_id: String::new(),
@@ -583,6 +625,16 @@ pub(crate) mod bubble_tests {
         assert_eq!(missing(false, "pending"), (false, true));
         assert_eq!(missing(false, "not_here"), (true, false));
         assert_eq!(missing(true, "delivered"), (true, false));
+        // Offered again by its sender after the chat came back.
+        let mut offered = line(false, "not_here", "beach.jpg");
+        (offered.kind, offered.message_id) = ("attachment_offer".into(), "m1".into());
+        offered.transfer = Some(ghalbol_core::host::FileStanding::Waiting(0));
+        assert!(can_fetch(&offered));
+        // Given up by its sender.
+        offered.transfer = Some(ghalbol_core::host::FileStanding::Gone);
+        let bubble = bubble_of(&offered, "");
+        let gone = crate::i18n::tr("msg_attachment_offer_expired");
+        assert!(!can_fetch(&offered) && bubble.caption.starts_with(&gone) && !bubble.body.contains('\n'));
     }
 
     #[test]
@@ -706,6 +758,23 @@ pub(crate) mod bubble_tests {
         assert_eq!(super::format_bytes(500), "500 B");
         assert!(super::format_bytes(1500).contains("KB"));
         assert!(super::format_bytes(2_000_000).contains("MB"));
+    }
+
+    #[test]
+    fn a_large_file_says_how_it_stands() {
+        use ghalbol_core::host::FileStanding::*;
+        let detail = |outgoing, transfer| {
+            let mut file = line(outgoing, "sent", "holiday.mov");
+            (file.kind, file.size_bytes, file.transfer) = ("attachment_offer".into(), 3_000_000_000, transfer);
+            bubble_of(&file, "Amina").detail
+        };
+        assert_eq!(detail(true, Some(Moving(12_000_000))), "↑ 12.0 MB / 3.00 GB");
+        assert_eq!(detail(false, Some(Moving(0))), "↓ 3.00 GB");
+        assert!(detail(true, Some(Waiting(0))).contains("Amina"));
+        assert!(detail(false, Some(Paused(2_000_000))).ends_with("2.0 MB / 3.00 GB"));
+        let all = [Waiting(0), NoDirectWay(0), Paused(0), Cancelled, Gone, Failed].map(|t| detail(true, Some(t)));
+        assert_eq!(all.iter().collect::<std::collections::HashSet<_>>().len(), all.len());
+        assert_eq!(detail(false, None), "3.00 GB");
     }
 
     #[test]

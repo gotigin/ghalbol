@@ -118,6 +118,12 @@ file	फाइल
 downloaded	डाउनलोड भयो
 downloading	डाउनलोड हुँदैछ…
 tap_download	डाउनलोड थिच्नुहोस्
+file_waiting	{name} अनलाइन आउने प्रतीक्षा गर्दै
+file_no_direct	सिधा जडानको प्रतीक्षा गर्दै
+file_paused	रोकिएको
+pause	रोक्नुहोस्
+resume	जारी राख्नुहोस्
+cancel	रद्द गर्नुहोस्
 playing	बज्दैछ
 voice_note_secs	भ्वाइस नोट  {secs} से.
 voice_note_progress	भ्वाइस नोट  {elapsed} / {total}

@@ -66,7 +66,9 @@ Common fields:
 
 Delivery seal = identity offline seal (`delivery_msg_v1`). Cap: **3 MB** sealed inner (`ATTACH_MAX_SEALED_INNER_BYTES`). Recipient saves the file encrypted ([DESIGN.md](DESIGN.md) § Encrypted storage) and sets transcript `local_path` — no separate download hop. **Coord is not used.**
 
-**LAN oversized only:** native-connect mux `/ghalbol/attach/1.0.0` (`CHANNEL_ATTACH`). Offer inner has `blob_id`, `content_key_b64`, hashes, `expires_at_ms` (no `file_b64`). Recipient fetches ciphertext chunks over the **LAN** session, decrypts, then may send `attachment_complete`. See [ATTACHMENTS_PLAN.md](ATTACHMENTS_PLAN.md).
+**Large files:** the same inner without `file_b64`, with `"direct": true`, `text` (shown by versions that do not know it) and for a photo `small_b64` (a small JPEG). The file itself goes from device to device: [ATTACHMENTS_PLAN.md](ATTACHMENTS_PLAN.md) § Large files.
+
+**LAN mux, without a delivery server or from older versions:** native-connect mux `/ghalbol/attach/1.0.0` (`CHANNEL_ATTACH`). Offer inner has `blob_id`, `content_key_b64`, hashes, `expires_at_ms` (no `file_b64`). Recipient fetches ciphertext chunks over the **LAN** session, decrypts, then may send `attachment_complete`. See [ATTACHMENTS_PLAN.md](ATTACHMENTS_PLAN.md).
 
 ### Text encryption
 

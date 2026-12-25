@@ -44,12 +44,12 @@ use tokio::sync::watch;
 
 use crate::call_addr::{Mapped, Nat64};
 use crate::call_media::{MediaCrypto, MediaFrame};
-use crate::call_relay::{Joiner, RelaySocket};
+use crate::call_relay::{Joiner, RelaySocket, Ticket};
 use crate::p2p::native_log;
 
 /// How the connection reaches the peer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-enum Way {
+pub(crate) enum Way {
     Direct,
     /// Through the coord server, which passes the packets on.
     Relay,
@@ -126,14 +126,29 @@ const PICK: u8 = 3;
 
 const STREAM_VIDEO: u8 = 2;
 const MAX_STREAM: usize = 1 + crate::call_video::MAX_VIDEO_MEDIA_WIRE;
-const ALPN: &[u8] = b"ghalbol-call/2";
+
+/// What a direct path is for. Either side refuses a path for something else.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Purpose {
+    Call,
+    Files,
+}
+
+impl Purpose {
+    fn alpn(self) -> &'static [u8] {
+        match self {
+            Self::Call => b"ghalbol-call/2",
+            Self::Files => b"ghalbol-files/1",
+        }
+    }
+}
 /// Close code: the call has ended (not just this path).
 const CLOSE_CALL_ENDED: u32 = 1;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-struct Offer {
+pub(crate) struct Offer {
     /// Attempt number: both sides work on the higher one.
-    attempt: u32,
+    pub(crate) attempt: u32,
     addrs: Vec<SocketAddr>,
     cert_sha256: String,
     /// Our public IPv4 address, when the server could tell it.
@@ -529,27 +544,9 @@ async fn run_attempt(
     attempt: u32,
     offers: &mut watch::Receiver<Option<Offer>>,
 ) -> Result<End, String> {
-    let (cert, key) = make_cert()?;
-    let socket = UdpSocket::from_std(bind_socket()?).map_err(|e| e.to_string())?;
-    let port = socket.local_addr().map_err(|e| e.to_string())?.port();
-    let relay = way == Way::Relay;
-    let own = if relay { Vec::new() } else { local_addrs(port) };
-    // Without IPv4 of our own, reach IPv4 through the network's translator.
-    let nat64 = if relay || own.iter().any(SocketAddr::is_ipv4) { None } else { Nat64::find().await };
-    let servers = if relay { None } else { crate::call_addr::servers().await };
-    let mapped = match servers {
-        Some(s) => crate::call_addr::find(&socket, s.map(|a| via(nat64, a))).await,
-        None => None,
-    };
-    let offer = Offer {
-        attempt,
-        addrs: own,
-        cert_sha256: fingerprint(&cert),
-        mapped,
-        takes_copies: true,
-    };
-    let own_cert = offer.cert_sha256.clone();
-    let payload = serde_json::json!({ way.offer_field(): offer });
+    let own = Prepared::new(attempt, way).await?;
+    let port = own.port;
+    let payload = serde_json::json!({ way.offer_field(): own.offer });
     let peer = loop {
         let peer_ready = peer_attempt(offers) >= attempt;
         (hooks.signal)(payload.clone());
@@ -573,46 +570,13 @@ async fn run_attempt(
             _ => {}
         }
     };
-    let joiner = if relay {
-        let ticket = crate::call_relay::ticket_for(&hooks.peer).ok_or("the bridge has ended")?;
-        let joiner = Joiner::new(ticket, &socket);
-        joiner.join(&socket).await?;
-        Some(joiner)
-    } else {
-        None
+    let ticket = match way {
+        Way::Direct => None,
+        Way::Relay => Some(crate::call_relay::ticket_for(&hooks.peer).ok_or("the bridge has ended")?),
     };
-    // Whatever addresses a peer names, a relayed call only talks to our own server.
-    let candidates: Vec<SocketAddr> = match &joiner {
-        Some(j) => vec![j.server()],
-        None => candidates(&peer).into_iter().map(|a| via(nat64, a)).collect(),
-    };
-    native_log::info(
-        "call_direct",
-        format!(
-            "call_id={} {way:?} attempt {attempt}: {} address(es) to try, nat64={}, public ipv4 here={} there={}",
-            hooks.call_id,
-            candidates.len(),
-            nat64.is_some(),
-            describe(mapped),
-            describe(peer.mapped)
-        ),
-    );
     let key_base = (hooks.key)(way.key_number(attempt))?;
-    let mut probes = Probes::new(
-        &probe_key(&key_base, &own_cert, &peer.cert_sha256),
-        hooks.connects,
-    );
-    let (socket, addr) = punch(socket, &mut probes, &candidates, hooks.connects, way)
-        .await?
-        .ok_or_else(|| format!("no way to {} address(es)", candidates.len()))?;
-    let socket = TokioRuntime.wrap_udp_socket(socket).map_err(|e| e.to_string())?;
-    let relay_socket = joiner.map(|j| Arc::new(RelaySocket::new(Arc::clone(&socket), j)));
-    let socket = relay_socket.clone().map_or(socket, |s| s as Arc<dyn AsyncUdpSocket>);
-    let (endpoint, conn) = if hooks.connects {
-        connect(socket, addr, cert, key, &peer.cert_sha256).await?
-    } else {
-        accept(socket, cert, key, &peer.cert_sha256, way).await?
-    };
+    let Opened { endpoint, conn, addr, relay } =
+        own.connect(&peer, &key_base, hooks.connects, Purpose::Call, ticket, &hooks.call_id).await?;
     native_log::info(
         "call_direct",
         format!(
@@ -632,7 +596,7 @@ async fn run_attempt(
         peer_takes_copies: peer.takes_copies,
     });
     set_link(&hooks.call_id, way, Some(Arc::clone(&link)));
-    let end = receive(hooks, relay_socket.as_deref(), &link, attempt, offers, port).await;
+    let end = receive(hooks, relay.as_deref(), &link, attempt, offers, port).await;
     if matches!(end, Ok(End::Call)) {
         conn.close(VarInt::from_u32(CLOSE_CALL_ENDED), b"");
     } else {
@@ -640,6 +604,103 @@ async fn run_attempt(
     }
     let _ = tokio::time::timeout(Duration::from_secs(1), endpoint.wait_idle()).await;
     end
+}
+
+/// This device's side of one attempt: its socket, certificate and addresses.
+pub(crate) struct Prepared {
+    pub(crate) offer: Offer,
+    way: Way,
+    socket: UdpSocket,
+    port: u16,
+    cert: CertificateDer<'static>,
+    key: PrivatePkcs8KeyDer<'static>,
+    nat64: Option<Nat64>,
+}
+
+/// An open way to the peer.
+pub(crate) struct Opened {
+    pub(crate) endpoint: Endpoint,
+    pub(crate) conn: Connection,
+    pub(crate) addr: SocketAddr,
+    relay: Option<Arc<RelaySocket>>,
+}
+
+impl Prepared {
+    pub(crate) async fn new(attempt: u32, way: Way) -> Result<Self, String> {
+        let (cert, key) = make_cert()?;
+        let socket = UdpSocket::from_std(bind_socket()?).map_err(|e| e.to_string())?;
+        let port = socket.local_addr().map_err(|e| e.to_string())?.port();
+        let relay = way == Way::Relay;
+        let own = if relay { Vec::new() } else { local_addrs(port) };
+        // Without IPv4 of our own, reach IPv4 through the network's translator.
+        let nat64 = if relay || own.iter().any(SocketAddr::is_ipv4) { None } else { Nat64::find().await };
+        let servers = if relay { None } else { crate::call_addr::servers().await };
+        let mapped = match servers {
+            Some(s) => crate::call_addr::find(&socket, s.map(|a| via(nat64, a))).await,
+            None => None,
+        };
+        let offer = Offer {
+            attempt,
+            addrs: own,
+            cert_sha256: fingerprint(&cert),
+            mapped,
+            takes_copies: true,
+        };
+        Ok(Self { offer, way, socket, port, cert, key, nat64 })
+    }
+
+    /// Open the way to the peer whose offer came for the same attempt. Exactly one side `connects`.
+    /// `ticket`: only for [`Way::Relay`].
+    pub(crate) async fn connect(
+        self,
+        peer: &Offer,
+        key_base: &[u8; 32],
+        connects: bool,
+        purpose: Purpose,
+        ticket: Option<Ticket>,
+        id: &str,
+    ) -> Result<Opened, String> {
+        let way = self.way;
+        let joiner = match ticket {
+            None if way == Way::Relay => return Err("no ticket for the bridge".into()),
+            Some(ticket) => {
+                let joiner = Joiner::new(ticket, &self.socket);
+                joiner.join(&self.socket).await?;
+                Some(joiner)
+            }
+            None => None,
+        };
+        // Whatever addresses a peer names, a relayed call only talks to our own server.
+        let candidates: Vec<SocketAddr> = match &joiner {
+            Some(j) => vec![j.server()],
+            None => candidates(peer).into_iter().map(|a| via(self.nat64, a)).collect(),
+        };
+        native_log::info(
+            "call_direct",
+            format!(
+                "{purpose:?} id={id} {way:?} attempt {}: {} address(es) to try, nat64={}, public ipv4 here={} there={}",
+                self.offer.attempt,
+                candidates.len(),
+                self.nat64.is_some(),
+                describe(self.offer.mapped),
+                describe(peer.mapped)
+            ),
+        );
+        let mut probes =
+            Probes::new(&probe_key(key_base, &self.offer.cert_sha256, &peer.cert_sha256), connects);
+        let (socket, addr) = punch(self.socket, &mut probes, &candidates, connects, way)
+            .await?
+            .ok_or_else(|| format!("no way to {} address(es)", candidates.len()))?;
+        let socket = TokioRuntime.wrap_udp_socket(socket).map_err(|e| e.to_string())?;
+        let relay = joiner.map(|j| Arc::new(RelaySocket::new(Arc::clone(&socket), j)));
+        let socket = relay.clone().map_or(socket, |s| s as Arc<dyn AsyncUdpSocket>);
+        let (endpoint, conn) = if connects {
+            connect(socket, addr, self.cert, self.key, &peer.cert_sha256, purpose).await?
+        } else {
+            accept(socket, self.cert, self.key, &peer.cert_sha256, purpose, way).await?
+        };
+        Ok(Opened { endpoint, conn, addr, relay })
+    }
 }
 
 async fn receive(
@@ -930,7 +991,7 @@ async fn punch(
     Ok(Some((socket, picked)))
 }
 
-fn transport_config() -> quinn::TransportConfig {
+fn transport_config(purpose: Purpose) -> quinn::TransportConfig {
     let mut t = quinn::TransportConfig::default();
     t.keep_alive_interval(Some(Duration::from_secs(1)));
     // Long enough for a mobile network change; see also [`SILENT_AFTER`].
@@ -938,7 +999,8 @@ fn transport_config() -> quinn::TransportConfig {
     // Probes just measured the way: the 333 ms default only delays the first resends.
     t.initial_rtt(Duration::from_millis(100));
     t.max_concurrent_uni_streams(VarInt::from_u32(1024));
-    t.max_concurrent_bidi_streams(VarInt::from_u32(0));
+    // Files use one stream with both directions; calls none.
+    t.max_concurrent_bidi_streams(VarInt::from_u32(u32::from(purpose == Purpose::Files)));
     // Mobile links lose packets without being full; BBR does not slow down for that alone.
     t.congestion_controller_factory(Arc::new(quinn::congestion::BbrConfig::default()));
     t
@@ -950,6 +1012,7 @@ async fn connect(
     cert: CertificateDer<'static>,
     key: PrivatePkcs8KeyDer<'static>,
     peer_sha256: &str,
+    purpose: Purpose,
 ) -> Result<(Endpoint, Connection), String> {
     let mut tls = rustls::ClientConfig::builder_with_provider(provider())
         .with_protocol_versions(&[&rustls::version::TLS13])
@@ -958,10 +1021,10 @@ async fn connect(
         .with_custom_certificate_verifier(Arc::new(PinnedCert::new(peer_sha256)))
         .with_client_auth_cert(vec![cert], key.into())
         .map_err(|e| e.to_string())?;
-    tls.alpn_protocols = vec![ALPN.to_vec()];
+    tls.alpn_protocols = vec![purpose.alpn().to_vec()];
     let tls = quinn::crypto::rustls::QuicClientConfig::try_from(tls).map_err(|e| e.to_string())?;
     let mut config = quinn::ClientConfig::new(Arc::new(tls));
-    config.transport_config(Arc::new(transport_config()));
+    config.transport_config(Arc::new(transport_config(purpose)));
     let endpoint = Endpoint::new_with_abstract_socket(
         EndpointConfig::default(),
         None,
@@ -984,6 +1047,7 @@ async fn accept(
     cert: CertificateDer<'static>,
     key: PrivatePkcs8KeyDer<'static>,
     peer_sha256: &str,
+    purpose: Purpose,
     way: Way,
 ) -> Result<(Endpoint, Connection), String> {
     let mut tls = rustls::ServerConfig::builder_with_provider(provider())
@@ -992,10 +1056,10 @@ async fn accept(
         .with_client_cert_verifier(Arc::new(PinnedCert::new(peer_sha256)))
         .with_single_cert(vec![cert], key.into())
         .map_err(|e| e.to_string())?;
-    tls.alpn_protocols = vec![ALPN.to_vec()];
+    tls.alpn_protocols = vec![purpose.alpn().to_vec()];
     let tls = quinn::crypto::rustls::QuicServerConfig::try_from(tls).map_err(|e| e.to_string())?;
     let mut config = quinn::ServerConfig::with_crypto(Arc::new(tls));
-    config.transport_config(Arc::new(transport_config()));
+    config.transport_config(Arc::new(transport_config(purpose)));
     // The server's address stays the same: packets from elsewhere are not the peer's.
     config.migration(way == Way::Direct);
     let endpoint = Endpoint::new_with_abstract_socket(
@@ -1426,12 +1490,12 @@ mod tests {
         let client = async {
             let mut probes = Probes::new(&key, true);
             let (s, addr) = punch(a, &mut probes, &loopback(pb), true, Way::Direct).await?.ok_or("client punch")?;
-            connect(wrap(s), addr, ca, ka, &pin_b).await
+            connect(wrap(s), addr, ca, ka, &pin_b, Purpose::Call).await
         };
         let server = async {
             let mut probes = Probes::new(&key, false);
             let (s, _) = punch(b, &mut probes, &loopback(pa), false, Way::Direct).await?.ok_or("server punch")?;
-            accept(wrap(s), cb, kb, &pin_a, Way::Direct).await
+            accept(wrap(s), cb, kb, &pin_a, Purpose::Call, Way::Direct).await
         };
         tokio::join!(client, server)
     }
@@ -1494,7 +1558,7 @@ mod tests {
             .dangerous()
             .with_custom_certificate_verifier(Arc::new(PinnedCert::new(&fingerprint(&cb))))
             .with_no_client_auth();
-        tls.alpn_protocols = vec![ALPN.to_vec()];
+        tls.alpn_protocols = vec![Purpose::Call.alpn().to_vec()];
         let tls = quinn::crypto::rustls::QuicClientConfig::try_from(tls).unwrap();
         let endpoint =
             Endpoint::new(EndpointConfig::default(), None, a, Arc::new(TokioRuntime)).unwrap();
@@ -1505,7 +1569,7 @@ mod tests {
             }
         };
         let pin = fingerprint(&ca);
-        let (_, server) = tokio::join!(client, accept(wrap(b), cb, kb, &pin, Way::Direct));
+        let (_, server) = tokio::join!(client, accept(wrap(b), cb, kb, &pin, Purpose::Call, Way::Direct));
         assert!(server.is_err());
     }
 

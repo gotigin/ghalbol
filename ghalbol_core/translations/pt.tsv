@@ -118,6 +118,12 @@ file	Ficheiro
 downloaded	Transferido
 downloading	A transferir…
 tap_download	Toque em Transferir
+file_waiting	A aguardar que {name} fique online
+file_no_direct	A aguardar uma ligação direta
+file_paused	Em pausa
+pause	Colocar em pausa
+resume	Continuar
+cancel	Cancelar
 playing	A reproduzir
 voice_note_secs	Nota de voz  {secs} s
 voice_note_progress	Nota de voz  {elapsed} / {total}

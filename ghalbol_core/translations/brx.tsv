@@ -118,6 +118,12 @@ file	फाइल
 downloaded	डाउनल'ड जाबाय
 downloading	डाउनल'ड जागासिनो दं…
 tap_download	डाउनल'ड सुदुं
+file_waiting	{name} अनलाइन फैनायखौ नेबाय थादों
+file_no_direct	थोंजों फोनांजाबनायखौ नेबाय थादों
+file_paused	थाद'नाय जाबाय
+pause	थाद'
+resume	जारि लाखि
+cancel	नेवसि
 playing	बाजिगासिनो दं
 voice_note_secs	भइस नट  {secs}s
 voice_note_progress	भइस नट  {elapsed} / {total}

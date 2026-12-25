@@ -118,6 +118,12 @@ file	Fayl
 downloaded	Yuklab olindi
 downloading	Yuklab olinmoqda…
 tap_download	«Yuklab olish»ni bosing
+file_waiting	{name} onlayn bo‘lishi kutilmoqda
+file_no_direct	To‘g‘ridan-to‘g‘ri ulanish kutilmoqda
+file_paused	To‘xtatib turilgan
+pause	To‘xtatib turish
+resume	Davom etish
+cancel	Bekor qilish
 playing	Ijro etilmoqda
 voice_note_secs	Ovozli xabar  {secs} s
 voice_note_progress	Ovozli xabar  {elapsed} / {total}

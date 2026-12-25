@@ -118,6 +118,12 @@ file	Fayl
 downloaded	Endirildi
 downloading	Endirilir…
 tap_download	Endir düyməsinə toxunun
+file_waiting	{name} onlayn olana qədər gözlənilir
+file_no_direct	Birbaşa bağlantı gözlənilir
+file_paused	Dayandırılıb
+pause	Fasilə ver
+resume	Davam et
+cancel	Ləğv et
 playing	Səsləndirilir
 voice_note_secs	Səsli mesaj  {secs} san
 voice_note_progress	Səsli mesaj  {elapsed} / {total}

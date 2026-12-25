@@ -118,6 +118,12 @@ file	File
 downloaded	Download zo
 downloading	Download mek…
 tap_download	Download hmet rawh
+file_waiting	{name} online tur nghah mek
+file_no_direct	Inzawmna direct nghah mek
+file_paused	Tihchawlh a ni
+pause	Tichawl rih
+resume	Chhunzawm
+cancel	Sût
 playing	Play mek
 voice_note_secs	Aw thuchah  {secs}s
 voice_note_progress	Aw thuchah  {elapsed} / {total}

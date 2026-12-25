@@ -351,6 +351,10 @@ pub(crate) fn queue_frame_for_peer(
     peer: &SessionPeer,
     frame: Vec<u8>,
 ) -> Result<(), String> {
+    // Writing it would fail, which ends the session and a call on it.
+    if frame.len() > super::channel_mux::MAX_MUX_PAYLOAD {
+        return Err("frame too large for a connect session".into());
+    }
     let tx = writers
         .read()
         .map_err(|_| "writers lock poisoned".to_string())?
@@ -954,6 +958,18 @@ pub(crate) fn prune_closed_writers(writers: &SessionWriters) {
 #[cfg(test)]
 mod outbox_tests {
     use super::*;
+
+    #[test]
+    fn a_frame_that_would_end_the_session_is_not_queued() {
+        let writers = SessionWriters::default();
+        let (tx, mut rx) = mpsc::unbounded_channel();
+        writers.write().unwrap().insert("p".into(), tx);
+        let most = super::super::channel_mux::MAX_MUX_PAYLOAD;
+        assert!(queue_frame_for_peer(&writers, &"p".into(), vec![0; most + 1]).is_err());
+        assert!(rx.try_recv().is_err());
+        queue_frame_for_peer(&writers, &"p".into(), vec![0; most]).unwrap();
+        assert!(rx.try_recv().is_ok());
+    }
 
     #[test]
     fn signals_then_voice_then_pictures() {

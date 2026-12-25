@@ -118,6 +118,12 @@ file	Fichier
 downloaded	Téléchargé
 downloading	Téléchargement…
 tap_download	Touchez Télécharger
+file_waiting	En attente de la connexion de {name}
+file_no_direct	En attente d’une connexion directe
+file_paused	En pause
+pause	Mettre en pause
+resume	Continuer
+cancel	Annuler
 playing	Lecture
 voice_note_secs	Message vocal  {secs} s
 voice_note_progress	Message vocal  {elapsed} / {total}

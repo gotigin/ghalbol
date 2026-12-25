@@ -118,6 +118,12 @@ file	파일
 downloaded	다운로드됨
 downloading	다운로드 중…
 tap_download	'다운로드'를 탭하세요
+file_waiting	{name} 님이 온라인 상태가 되기를 기다리는 중
+file_no_direct	직접 연결을 기다리는 중
+file_paused	일시중지됨
+pause	일시중지
+resume	계속
+cancel	취소
 playing	재생 중
 voice_note_secs	음성 메시지  {secs}초
 voice_note_progress	음성 메시지  {elapsed} / {total}

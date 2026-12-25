@@ -110,6 +110,12 @@ file	فائل
 downloaded	ڈاؤن لوڈ ہو گئی
 downloading	ڈاؤن لوڈ ہو رہی ہے…
 tap_download	ڈاؤن لوڈ پر ٹیپ کریں
+file_waiting	{name} کے آن لائن آنے کا انتظار
+file_no_direct	براہِ راست کنکشن کا انتظار
+file_paused	رکا ہوا
+pause	روکیں
+resume	جاری رکھیں
+cancel	منسوخ کریں
 playing	چل رہا ہے
 voice_note_secs	وائس نوٹ  {secs} سیکنڈ
 voice_note_progress	وائس نوٹ  {elapsed} / {total}

@@ -118,6 +118,12 @@ file	Fáìlì
 downloaded	A ti gbà á sílẹ̀
 downloading	Ó ń gbà sílẹ̀…
 tap_download	Tẹ Gbà sílẹ̀
+file_waiting	A ń dúró kí {name} wá sórí ayélujára
+file_no_direct	A ń dúró de ìsopọ̀ tààrà
+file_paused	Ó ti dúró díẹ̀
+pause	Dá dúró díẹ̀
+resume	Tẹ̀síwájú
+cancel	Fagilé
 playing	Ó ń dún
 voice_note_secs	Àtẹ̀jíṣẹ́ ohùn  ìṣẹ́jú-àáyá {secs}
 voice_note_progress	Àtẹ̀jíṣẹ́ ohùn  {elapsed} / {total}

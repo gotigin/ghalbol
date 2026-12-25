@@ -110,6 +110,12 @@ file	Файл
 downloaded	Татсан
 downloading	Татаж байна…
 tap_download	«Татах»-г дарна уу
+file_waiting	{name} онлайн болохыг хүлээж байна
+file_no_direct	Шууд холболтыг хүлээж байна
+file_paused	Түр зогссон
+pause	Түр зогсоох
+resume	Үргэлжлүүлэх
+cancel	Цуцлах
 playing	Тоглуулж байна
 voice_note_secs	Дуут мессеж  {secs} сек
 voice_note_progress	Дуут мессеж  {elapsed} / {total}

@@ -118,6 +118,12 @@ file	Lêer
 downloaded	Afgelaai
 downloading	Laai tans af…
 tap_download	Tik Laai af
+file_waiting	Wag tot {name} aanlyn kom
+file_no_direct	Wag vir ’n direkte verbinding
+file_paused	Onderbreek
+pause	Onderbreek
+resume	Gaan voort
+cancel	Kanselleer
 playing	Speel tans
 voice_note_secs	Stemnota  {secs}s
 voice_note_progress	Stemnota  {elapsed} / {total}

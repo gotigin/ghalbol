@@ -118,6 +118,12 @@ file	Fitxategia
 downloaded	Deskargatuta
 downloading	Deskargatzen…
 tap_download	Sakatu Deskargatu
+file_waiting	{name} konektatu zain
+file_no_direct	Zuzeneko konexioaren zain
+file_paused	Pausatuta
+pause	Pausatu
+resume	Jarraitu
+cancel	Utzi
 playing	Erreproduzitzen
 voice_note_secs	Ahots-oharra  {secs} s
 voice_note_progress	Ahots-oharra  {elapsed} / {total}

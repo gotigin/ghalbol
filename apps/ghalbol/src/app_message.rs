@@ -2,7 +2,7 @@
 //! delete.
 use std::collections::HashSet;
 
-use ghalbol_core::host::{self, ChatLine, Quote};
+use ghalbol_core::host::{self, ChatLine, FileAction, FileStanding, Quote};
 use makepad_widgets::makepad_draw::text::selection::Cursor;
 use makepad_widgets::makepad_platform::event::TouchState;
 use makepad_widgets::*;
@@ -34,6 +34,7 @@ pub(crate) struct Row {
     /// Asks for our copy of the chat and has no answer yet.
     asks: bool,
     failed: bool,
+    transfer: Option<FileStanding>,
     /// Other children of `chat_log` that belong to it.
     day_above: bool,
     reactions_below: bool,
@@ -52,6 +53,7 @@ impl Row {
             unsigned: line.unsigned,
             asks: line.question == Some(host::Question::Open) && !line.outgoing && !line.unsigned,
             failed: line.delivery == "failed",
+            transfer: line.transfer,
             day_above,
             reactions_below,
         }
@@ -73,6 +75,17 @@ impl Row {
     fn options(&self, pinned: bool) -> Vec<(&'static str, &'static str)> {
         let mut out = Vec::new();
         if self.is_live() {
+            match self.transfer {
+                Some(FileStanding::Moving(_) | FileStanding::Waiting(_) | FileStanding::NoDirectWay(_)) => {
+                    out.extend([("file_pause", "pause"), ("file_cancel", "cancel")]);
+                }
+                Some(FileStanding::Paused(_) | FileStanding::PausedThere(_) | FileStanding::Failed) => {
+                    out.extend([("file_resume", "resume"), ("file_cancel", "cancel")]);
+                }
+                // The other side still offers it. What we take back ourselves is gone for both.
+                Some(FileStanding::Cancelled) if !self.outgoing => out.push(("file_resume", "resume")),
+                Some(FileStanding::Cancelled | FileStanding::Gone) | None => {}
+            }
             out.push(("reply", "reply"));
             if self.is_text() {
                 out.push(("copy", "copy"));
@@ -393,6 +406,9 @@ impl App {
             }
             "copy" => copy_to_clipboard(cx, &self.chat_rows[row].text),
             "pin" | "unpin" => host::pin_message(&peer, &id, option == "pin"),
+            "file_pause" => host::file_action(&id, FileAction::Pause),
+            "file_resume" => host::file_action(&id, FileAction::Resume),
+            "file_cancel" => host::file_action(&id, FileAction::Cancel),
             "delete_for_me" => host::delete_for_me(&peer, &id),
             "delete_for_everyone" => host::delete_for_everyone(&peer, &id),
             _ => match option.strip_prefix("react") {
@@ -624,6 +640,7 @@ mod tests {
             reply_to: String::new(),
             edited: false,
             failed: false,
+            transfer: None,
             unsigned: false,
             asks: false,
             day_above,
@@ -658,10 +675,11 @@ mod tests {
             reply_to: None,
             my_reaction: String::new(),
             their_reaction: String::new(),
-            is_photo: false,
+            photo: String::new(),
             at_ms: 0,
             edited_ms: 0,
             unsigned: false,
+            transfer: None,
             question: None,
             earlier: Vec::new(),
             resend_id: String::new(),

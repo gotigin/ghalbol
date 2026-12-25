@@ -110,6 +110,12 @@ file	Failas
 downloaded	Atsisiųsta
 downloading	Atsisiunčiama…
 tap_download	Palieskite Atsisiųsti
+file_waiting	Laukiama, kol {name} prisijungs
+file_no_direct	Laukiama tiesioginio ryšio
+file_paused	Pristabdyta
+pause	Pristabdyti
+resume	Tęsti
+cancel	Atšaukti
 playing	Leidžiama
 voice_note_secs	Balso žinutė  {secs} s
 voice_note_progress	Balso žinutė  {elapsed} / {total}
