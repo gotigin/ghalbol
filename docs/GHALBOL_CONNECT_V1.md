@@ -260,6 +260,10 @@ A network change during a call (`run_connect_upkeep`, `call_direct::receive`):
   an invitation that its app never reads, and then the 4 seconds alone find nothing.
 - The same question goes to every connected peer when this device changes networks, and to a peer
   that asks for a connection through the server although one still looks open here.
+  For the peer of a running call the limit is shorter then: half a second plus three times the slowest
+  of the latest answers, but at least 1 and at most 3 seconds, and 3 seconds if no answer has come
+  yet. The connection stays open as long as anything arrives. It also counts as no answer when a
+  packet of up to 4 KB cannot be written for that long, because the question then waits behind it.
 - An invitation, a hangup or a refusal that finds no connection opens one, and only one at a time
   for each contact: two would replace each other's session. If that fails, it is tried again about
   every 2 seconds for as long as a call may ring. Without the hangup the peer would ring on.

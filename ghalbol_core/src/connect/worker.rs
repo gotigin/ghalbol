@@ -418,8 +418,10 @@ fn run_connect_upkeep(
         );
         crate::coord_runtime::coord_invalidate_presence_on_network_change();
         // A session of the old network looks open for a long time, and nothing arrives on it.
+        let in_call = peer_in_running_call(&session);
         for peer in registry.session_peers() {
-            super::peer_session::ask_still_there(&registry.writers, &peer);
+            let in_call = in_call.as_ref() == Some(&peer);
+            super::peer_session::ask_still_there(&registry.writers, &peer, in_call);
         }
         BridgeQuestion::with(BridgeQuestion::give_up);
     }
@@ -486,7 +488,8 @@ fn run_connect_upkeep(
             // block WAN bridge accept (cell↔Wi‑Fi calls).
             if super::peer_session::writer_open_for_peer(&reg.writers, &caller) {
                 // They ask because they have none: ours may be dead without our knowing.
-                super::peer_session::ask_still_there(&reg.writers, &caller);
+                let in_call = peer_in_running_call(&sess).as_ref() == Some(&caller);
+                super::peer_session::ask_still_there(&reg.writers, &caller, in_call);
                 continue;
             }
             let now_ms = chrono_now_ms();
@@ -541,6 +544,14 @@ fn run_connect_upkeep(
             }
         }
     });
+}
+
+/// The peer of the connected call, if there is one.
+fn peer_in_running_call(session: &SessionState) -> Option<SessionPeer> {
+    let pk = crate::p2p::call_active::snapshot()?.peer_public_key_hex;
+    let connected =
+        crate::call_state::peer_call_phase(&pk) == crate::call_state::CallPhase::Connected;
+    connected.then(|| session.resolve_send_peer(&pk)).flatten()
 }
 
 /// A running call whose session is gone gets a new one. It carries the signals that set up the
