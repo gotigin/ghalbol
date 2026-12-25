@@ -31,7 +31,7 @@ Guest scans host. Mutual QR is not required.
 
 | Surface | Status |
 | --- | --- |
-| Android (`com.ghalbol`) | Play package path: [`PUBLISH_PLAY_STORE.md`](PUBLISH_PLAY_STORE.md). Version code **10** / **1.1.0** is the next upload after the earlier Flutter releases (codes through 9) |
+| Android (`com.ghalbol`) | Play package path: [`PUBLISH_PLAY_STORE.md`](PUBLISH_PLAY_STORE.md). Version code **11** / **1.1.0** is the next upload after the earlier Flutter releases (codes through 9) |
 | Linux x86_64 | Public tarball on ghalbol.com when packaged |
 | Windows | Per-user MSI, folder `Setup.bat`, and Store MSIX — [`PUBLISH_WINDOWS_STORE.md`](PUBLISH_WINDOWS_STORE.md) |
 | ghalbol.com | Brand site, invite handoff, privacy and store URLs |

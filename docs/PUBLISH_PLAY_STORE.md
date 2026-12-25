@@ -6,7 +6,7 @@ Developer: **GOTIGIN SOFTWARE & HARDWARE PRIVATE LIMITED**
 Listing copy: [`PLAY_STORE_LISTING.md`](PLAY_STORE_LISTING.md)  
 Data safety: [`DATA_SAFETY.md`](DATA_SAFETY.md)
 
-Play already accepted the earlier Flutter app through **version code 9** (1.0.1). The Makepad app in this repo is **version code 10 / version name 1.1.0** in `apps/ghalbol/Cargo.toml`. Each later upload increments `version_code` by 1. Never use a timestamp code. Never decrease it. Sign with the **same Play upload key** as those Flutter releases.
+Play already accepted the earlier Flutter app through **version code 9** (1.0.1). The Makepad app in this repo is **version code 11 / version name 1.1.0** (10 was only in test builds) in `apps/ghalbol/Cargo.toml`. Each later upload increments `version_code` by 1. Never use a timestamp code. Never decrease it. Sign with the **same Play upload key** as those Flutter releases.
 
 ## Store URLs
 
@@ -57,8 +57,9 @@ Manifest already sets `GhalbolBackupAgent` for Android's backup ([ACCOUNT_COPY.m
 3. Privacy URL https://ghalbol.com/privacy
 4. Data safety from [`DATA_SAFETY.md`](DATA_SAFETY.md)
 5. Content rating — 1:1 chat, not a public feed; not directed at children
-6. Upload the release-signed AAB at version code **greater than** the highest code already on Play (10 if 9 is still the latest)
-7. Roll out internal testing before production
+6. Upload the release-signed AAB at version code **greater than** the highest code already on Play (11 is ready)
+7. Declarations that Play asks for with this version: foreground services with a video each, and full-screen notices ([texts](PLAY_STORE_LISTING.md#android-process))
+8. Roll out internal testing before production
 
 ## Related
 
