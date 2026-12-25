@@ -469,12 +469,12 @@ delete_arrived	{name} ໄດ້​ຮັບ​ຂໍ້ຄວາມ​ນີ້�
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
 live_start	ເລີ່ມ Live
-live_asked	ກຳລັງລໍຖ້າໃຫ້ {name} ເລີ່ມ Live ຄືກັນ…
-live_invited	{name} ຢາກເລີ່ມ Live. ທັງສອງຈະເຫັນຄຳສັບໃນຂະນະທີ່ກຳລັງຂຽນ.
-live_on	Live: {name} ເຫັນສິ່ງທີ່ທ່ານຂຽນ.
-live_ended	{name} ໄດ້ຈົບ Live.
-live_no_way	Live ຕ້ອງການການເຊື່ອມຕໍ່ໂດຍກົງ, ແຕ່ດຽວນີ້ບໍ່ມີ.
-live_talk	ກົດຄ້າງໄວ້ເພື່ອເວົ້າ
+live_asked	ກຳລັງ​ລໍຖ້າ​ໃຫ້ {name} ເລີ່ມ Live ຄື​ກັນ…
+live_invited	{name} ຢາກ​ເລີ່ມ Live. ທັງ​ສອງ​ຈະ​ເຫັນ​ຄຳສັບ​ໃນ​ຂະນະ​ທີ່​ກຳລັງ​ຂຽນ.
+live_on	Live: {name} ເຫັນ​ສິ່ງ​ທີ່​ທ່ານ​ຂຽນ.
+live_ended	{name} ໄດ້​ຈົບ Live.
+live_no_way	Live ຕ້ອງການ​ການ​ເຊື່ອມຕໍ່​ໂດຍກົງ, ແຕ່​ດຽວນີ້​ບໍ່​ມີ.
+live_talk	ກົດ​ຄ້າງ​ໄວ້​ເພື່ອ​ເວົ້າ
 live_speaks	{name} ກຳລັງ​ເວົ້າ
 live_declined	{name} ບໍ່​ສາມາດ​ເຂົ້າ Live ໄດ້​ໃນ​ຕອນ​ນີ້.
-msg_live_hidden	ບໍ່ສາມາດໃຊ້ Live ໄດ້ໃນຂະນະທີ່ທີ່ຢູ່ຂອງທ່ານຖືກເຊື່ອງໄວ້.
+msg_live_hidden	ບໍ່​ສາມາດ​ໃຊ້ Live ໄດ້​ໃນ​ຂະນະ​ທີ່​ທີ່ຢູ່​ຂອງ​ທ່ານ​ຖືກ​ເຊື່ອງ​ໄວ້.

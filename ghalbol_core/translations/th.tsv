@@ -469,12 +469,12 @@ delete_arrived	{name} ได้รับ​ข้อความ​นี้​�
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
 live_start	เริ่ม Live
-live_asked	กำลังรอให้ {name} เริ่ม Live ด้วย…
-live_invited	{name} ต้องการเริ่ม Live คุณทั้งคู่จะเห็นข้อความขณะกำลังพิมพ์
-live_on	Live: {name} เห็นสิ่งที่คุณพิมพ์
+live_asked	กำลัง​รอ​ให้ {name} เริ่ม Live ด้วย…
+live_invited	{name} ต้องการ​เริ่ม Live คุณ​ทั้ง​คู่​จะ​เห็น​ข้อความ​ขณะ​กำลัง​พิมพ์
+live_on	Live: {name} เห็น​สิ่ง​ที่​คุณ​พิมพ์
 live_ended	{name} จบ Live แล้ว
-live_no_way	Live ต้องใช้การเชื่อมต่อโดยตรง ซึ่งตอนนี้ไม่มี
-live_talk	กดค้างไว้เพื่อพูด
+live_no_way	Live ต้อง​ใช้​การ​เชื่อมต่อ​โดยตรง ซึ่ง​ตอนนี้​ไม่มี
+live_talk	กด​ค้าง​ไว้​เพื่อ​พูด
 live_speaks	{name} กำลัง​พูด
 live_declined	{name} ยัง Live ไม่​ได้​ใน​ตอน​นี้
-msg_live_hidden	ใช้ Live ไม่ได้ขณะที่ซ่อนที่อยู่ของคุณ
+msg_live_hidden	ใช้ Live ไม่​ได้​ขณะ​ที่​ซ่อน​ที่อยู่​ของ​คุณ
