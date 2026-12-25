@@ -435,6 +435,9 @@ impl App {
             let mut button = self.ui.widget(cx, id);
             script_apply_eval!(cx, button, { height: #(height) });
         }
+        let (top, bottom) = if cramped { (0.0, 0.0) } else { (2.0, 4.0) };
+        let mut around = self.ui.widget(cx, ids!(live_bar));
+        script_apply_eval!(cx, around, { padding: mod.prelude.widgets.Inset{left: 12.0 right: 2.0 top: #(top) bottom: #(bottom)} });
         if let Some(talk) = &bar.talk {
             self.ui.button(cx, ids!(live_talk_button)).set_text(cx, talk);
         }
