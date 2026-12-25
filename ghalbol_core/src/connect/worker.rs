@@ -547,7 +547,7 @@ fn run_connect_upkeep(
                 return;
             }
         };
-        if !pending.is_empty() {
+        if pending.iter().any(|item| !sess.is_blocked(&item.caller_identity_wire)) {
             crate::background::keep_awake(CALL_ARRIVES);
         }
         for item in pending {
