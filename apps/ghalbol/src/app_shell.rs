@@ -342,6 +342,10 @@ impl App {
     pub(crate) fn apply_hub_history(&mut self, cx: &mut Cx, entry: HubHistoryEntry) {
         self.history_suppress = true;
         let pk = canonical_peer_key(&entry.conversation_key);
+        if pk != self.open_peer {
+            self.leave_messages(cx);
+            self.change_draft(cx, &pk);
+        }
         self.set_open_peer(cx, pk.clone());
         let title = if pk.is_empty() {
             "Select a chat".to_string()
