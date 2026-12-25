@@ -23,7 +23,7 @@ On x86_64 Linux, with the Makepad system libraries installed (X11, Wayland, EGL/
 
 That builds with the production env and `MAKEPAD_PACKAGE_DIR=.`, and writes `sites/ghalbol/static/downloads/ghalbol-linux-x64.tar.gz` (gitignored): the binary, `ghalbol_app/resources/`, `makepad_widgets/resources/` (icon, CJK and emoji fonts), `install.sh`, `uninstall.sh` and `run.sh`. If the pack machine has `tor` (and optionally `webtunnel-client`), those files are copied beside the binary so a later classified block can start a local Tor. Extract it, then `./install.sh` (per-user, into `~/.local/lib/ghalbol/` with a menu entry) or `./run.sh` to try it in place.
 
-The Linux and Windows packages need `patches/makepad/rtl_cluster_order_layouter.rs.patch` in the Makepad checkout for right-to-left languages, and `sentence_marks_layouter.rs.patch`, so that the full stop of Hindi, Urdu, Chinese and others never stands alone on a line. `scripts/makepad-rtl-patch.sh` applies both before the build and stops the packaging when one is missing. A plain `cargo run` does not: run `./apps/ghalbol/scripts/dev.sh` once first.
+The Linux and Windows packages need `patches/makepad/rtl_cluster_order_layouter.rs.patch` in the Makepad checkout for right-to-left languages. `scripts/makepad-rtl-patch.sh` applies it before the build and stops the packaging when it is missing. A plain `cargo run` does not: run `./apps/ghalbol/scripts/dev.sh` once first.
 
 The version of every package is `version` in `apps/ghalbol/Cargo.toml`; Android's `version_name` must be the same (a test checks it). After a change to `Cargo.lock`, run `cargo run -p third-party-licences`; the packaging scripts stop when the licence file misses a package.
 

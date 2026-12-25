@@ -47,14 +47,6 @@ real="$ROOT/patches/makepad/rtl_cluster_order_layouter.rs.patch"
 grep '^+' "$real" | grep -qF 'fn cluster_end(' || fail "the real patch lost its function"
 [[ "$(grep '^+' "$real" | grep -cF 'let end = self.cluster_end(start);')" -ge 2 ]] || fail "the real patch lost a call"
 
-# The second patch: the same.
-marks="$ROOT/patches/makepad/sentence_marks_layouter.rs.patch"
-sed -n 's/^[ -]//p' <(tail -n +4 "$marks") >"$file"
-if apply_makepad_marks_patch "$tmpdir" "$tmpdir/good.patch" 2>/dev/null; then
-  fail "a checkout without the second patch must stop the packaging"
-fi
-grep '^+' "$marks" | grep -qF "'\\u{0964}'" || fail "the second patch lost the Hindi full stop"
-
 for script in scripts/package_linux_release.sh scripts/package-windows.sh apps/ghalbol/scripts/windows-dev.sh apps/ghalbol/scripts/dev.sh; do
   grep -q '^ensure_makepad_rtl_patch\b' "$ROOT/$script" || fail "$script does not call ensure_makepad_rtl_patch"
 done
