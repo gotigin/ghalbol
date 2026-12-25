@@ -385,7 +385,7 @@ script_mod! {
                                     height: Fit
                                     flow: Down
                                     spacing: 0
-                                    HeadRow{
+                                    roster_title_row := HeadRow{
                                         Label{
                                             text: "Ghal Bol"
                                             padding: 0
@@ -533,7 +533,7 @@ script_mod! {
                                     height: Fit
                                     flow: Down
                                     spacing: 0
-                                    HeadRow{
+                                    chat_title_row := HeadRow{
                                         chat_back_button := IconBtn{ text: "\u{f060}" visible: false }
                                         chat_title_label := Label{
                                             text: state.selected_title

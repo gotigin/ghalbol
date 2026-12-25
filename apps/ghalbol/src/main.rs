@@ -192,6 +192,9 @@ pub struct App {
     /// Points of the window above the keyboard.
     #[rust]
     keyboard_free: f64,
+    /// The height up to which the message box grows, in layout points. 0: as the screen sets it.
+    #[rust]
+    composer_max: f64,
     /// Draws left in which the field in use is brought into view, see `field_room.rs`.
     #[rust]
     field_draws: u8,
@@ -414,8 +417,10 @@ impl App {
         if matches!(event, Event::LiveEdit | Event::ScriptReapply) {
             self.mask_fields_again(cx);
             self.show_switches_again(cx);
+            self.show_hints_again(cx);
             // The widths of the columns are set anew with the screens too.
             self.shell_layout_sig = u64::MAX;
+            self.composer_max = 0.0;
             self.apply_shell_layout(cx);
         }
         if self.namespace.is_empty() {
@@ -594,6 +599,7 @@ impl App {
         if let Event::Draw(_) = event {
             self.stay_at_end(cx);
             self.keep_field_in_view(cx);
+            self.fit_composer(cx);
         }
         // `roster_list.on_item_tap` bumps `open_gen` during the FingerUp above;
         // that path does not always emit a WidgetAction, so open the room here
