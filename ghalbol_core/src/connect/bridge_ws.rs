@@ -224,7 +224,7 @@ pub async fn connect_bridge_session(
         .map_err(|_| "bridge ws connect timeout".to_string())?
         .map_err(|e| {
             let msg = e.to_string();
-            if msg.contains("400") {
+            if crate::coord::ws_refusal_status(&msg) == Some(400) {
                 format!(
                     "bridge ws connect: {msg} (nginx must proxy Upgrade/Connection for /v1/bridge/connect — see ghalbol_coord/deploy/nginx-coord.conf)"
                 )
@@ -432,7 +432,8 @@ pub fn bridge_request_for_call(
     let ask = || super::bridge_client::bridge_request(&client, &ident, peer_identity_wire, call_id);
     // A request that went out twice (`CoordHttpClient::ask_in_call`) is refused the second time,
     // and the first answer may be lost. The new one takes the place of that bridge.
-    ask().or_else(|e| if e.contains("HTTP 401") { ask() } else { Err(e) })
+    let answer = ask().or_else(|e| if e.status == Some(401) { ask() } else { Err(e) });
+    Ok(answer?)
 }
 
 #[cfg(test)]
