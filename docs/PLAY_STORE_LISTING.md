@@ -66,7 +66,7 @@ Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https:
 - Website: `https://ghalbol.com`
 - Email: support@gotigin.com
 
-## Release notes (v1.1.0 build 10)
+## Release notes (v1.1.0 build 11)
 
 At most 500 characters.
 
