@@ -461,6 +461,7 @@ script_mod! {
         // Label does nothing. Without them a Fit{max} label is laid out on
         // one line and clipped at the bound — a long message showed only its
         // first few words.
+        // What people wrote is never cut: 1000000 is more lines than a message has.
         // Labels break lines only in a wrapping flow.
         main := View{
             width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
@@ -516,6 +517,8 @@ script_mod! {
                     text: ""
                     draw_text.color: #5A6B7D
                     draw_text.text_style.font_size: 13
+                    max_lines: 1000000
+                    text_overflow: Ellipsis
                 }
             }
             body := Label{
@@ -524,7 +527,7 @@ script_mod! {
                 text: ""
                 draw_text.color: #0B1220
                 draw_text.text_style.font_size: 15
-                max_lines: 48
+                max_lines: 1000000
                 text_overflow: Ellipsis
             }
         }
