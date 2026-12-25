@@ -658,7 +658,7 @@ impl App {
         };
         match event {
             Event::MouseDown(e) if e.button.is_primary() => {
-                let held = self.call_holds_pointer(cx, e.abs) || self.on_microphone(cx, e.abs);
+                let held = self.call_holds_pointer(cx, e.abs) || self.on_microphone(cx, e.abs) || self.on_talk_button(cx, e.abs);
                 let mut o = lock_mx(mouse);
                 if held {
                     *o = None;
@@ -689,7 +689,10 @@ impl App {
                             if o.is_some_and(|(uid, ..)| uid == t.uid) {
                                 *o = None;
                             }
-                            if self.call_holds_pointer(cx, t.abs) || self.on_microphone(cx, t.abs) {
+                            if self.call_holds_pointer(cx, t.abs) 
+                                || self.on_microphone(cx, t.abs)
+                                || self.on_talk_button(cx, t.abs)
+                            {
                                 continue;
                             }
                             if t.abs.x < 64.0 {
@@ -1105,6 +1108,8 @@ impl App {
                 self.configure_secret_field(cx, ids!(secret_input), ids!(secret_eye), true);
                 let pk = session.public_key_hex.clone();
                 self.session = Some(session);
+                self.drafts = host::drafts(&self.namespace);
+                self.drafts_saved = self.drafts.clone();
                 self.use_saved_language(cx);
                 if creating {
                     self.must_choose_copies = true;
@@ -1273,6 +1278,7 @@ impl App {
     /// (see [`Self::hold_lock`]), and what was readable leaves the screens' memory. The session
     /// stays, because messages and calls keep coming in.
     pub(crate) fn submit_lock(&mut self, cx: &mut Cx) {
+        self.end_live();
         self.ui_locked = true;
         self.forget_messages(cx);
         self.use_key = false;
@@ -1359,6 +1365,8 @@ impl App {
             self.end_qr_scan_ui();
         }
         self.page.clear();
+        self.end_live();
+        self.save_drafts(cx);
         host::lock();
         self.forget_messages(cx);
         self.session = None;
@@ -1368,6 +1376,7 @@ impl App {
         self.set_open_peer(cx, String::new());
         self.composer.clear();
         self.drafts.clear();
+        self.drafts_saved.clear();
         self.filter = Default::default();
         self.ui.text_input(cx, ids!(composer)).set_text(cx, "");
         self.password.clear();
@@ -1732,6 +1741,14 @@ impl App {
         };
         let shown = !line.is_empty();
         let error = self.chat_notice_error;
+        // Less the room beside the box and beside its words.
+        let most = (self.ui.widget(cx, ids!(chat_area)).area().rect(cx).size.x - 56.0).max(200.0).floor();
+        for id in [ids!(notice_lbl), ids!(error_lbl)] {
+            let mut label = self.ui.widget(cx, id);
+            script_apply_eval!(cx, label, { width: mod.prelude.widgets.Fit{max: mod.prelude.widgets.FitBound.Abs(#(most))} });
+        }
+        // A label ends where its last letter does, and some, as in Hindi, are drawn a little wider.
+        let line = format!("{line}\u{a0}");
         self.ui.label(cx, ids!(notice_lbl)).set_text(cx, &line);
         self.ui.label(cx, ids!(error_lbl)).set_text(cx, &line);
         self.ui.widget(cx, ids!(notice_box)).set_visible(cx, shown && !error);

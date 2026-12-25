@@ -17,6 +17,7 @@ pub(crate) fn short_key(pk: &str) -> String {
 }
 
 static PICTURE_DUE: AtomicBool = AtomicBool::new(false);
+static LIVE_DUE: AtomicBool = AtomicBool::new(false);
 static POLL_DUE: AtomicBool = AtomicBool::new(false);
 
 /// A new call picture is ready (runs on a media thread).
@@ -25,17 +26,30 @@ pub(crate) fn signal_picture() {
     makepad_widgets::makepad_platform::SignalToUI::set_ui_signal();
 }
 
+/// Something about "Live" has changed (runs on a network thread).
+pub(crate) fn signal_live() {
+    LIVE_DUE.store(true, Ordering::Release);
+    makepad_widgets::makepad_platform::SignalToUI::set_ui_signal();
+}
+
 /// The next UI signal must run the full poll, even if a picture arrives with it.
 pub(crate) fn request_poll() {
     POLL_DUE.store(true, Ordering::Release);
 }
 
-/// True when the current UI signal is about nothing but a new call picture. Signals merge, so a
-/// poll that became due at the same time wins; it draws the pictures too.
-pub(crate) fn take_picture_signal() -> bool {
-    let picture = PICTURE_DUE.swap(false, Ordering::AcqRel);
-    let poll = POLL_DUE.swap(false, Ordering::AcqRel);
-    picture && !poll
+/// What a UI signal is about.
+pub(crate) struct Due {
+    pub(crate) picture: bool,
+    pub(crate) live: bool,
+    /// The full poll. It draws pictures too.
+    pub(crate) poll: bool,
+}
+
+/// Signals merge, so a poll that became due together with a picture is not lost.
+pub(crate) fn take_signal() -> Due {
+    let [picture, live, poll] = [&PICTURE_DUE, &LIVE_DUE, &POLL_DUE].map(|due| due.swap(false, Ordering::AcqRel));
+    let poll = poll || !(picture || live);
+    Due { picture: picture && !poll, live, poll }
 }
 
 pub(crate) fn start_ui_poll() {

@@ -125,7 +125,6 @@ pause	일시중지
 resume	계속
 cancel	취소
 playing	재생 중
-voice_note_secs	음성 메시지  {secs}초
 voice_note_progress	음성 메시지  {elapsed} / {total}
 release_to_send	{time} · 손을 떼면 전송
 unmute	음소거 해제
@@ -467,3 +466,15 @@ your_turn_empty_body	상대방이 마지막으로 쓴 채팅이 여기에 표시
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} 님이 아직 이 메시지를 받지 않았습니다. 모두에게서 삭제하면 흔적 없이 사라집니다.
 delete_arrived	{name} 님이 이미 이 메시지를 받았습니다. 모두에게서 삭제하면 메시지가 삭제되었다는 표시가 두 사람 모두에게 보입니다.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live 시작
+live_asked	{name} 님도 Live를 시작하기를 기다리는 중…
+live_invited	{name} 님이 Live를 시작하고 싶어 합니다. 두 사람 모두 입력 중인 글을 보게 됩니다.
+live_on	Live: {name} 님이 입력 중인 글을 보고 있습니다.
+live_ended	{name} 님이 Live를 끝냈습니다.
+live_no_way	Live에는 직접 연결이 필요하지만 지금은 없습니다.
+live_talk	누르고 말하기
+live_speaks	{name} 님이 말하는 중
+live_declined	{name} 님은 지금 Live를 할 수 없습니다.
+msg_live_hidden	주소를 숨기는 동안에는 Live를 사용할 수 없습니다.

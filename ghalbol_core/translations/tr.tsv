@@ -125,7 +125,6 @@ pause	Duraklat
 resume	Devam et
 cancel	İptal
 playing	Oynatılıyor
-voice_note_secs	Sesli mesaj  {secs} sn
 voice_note_progress	Sesli mesaj  {elapsed} / {total}
 release_to_send	{time} · göndermek için bırakın
 unmute	Sesi aç
@@ -467,3 +466,15 @@ your_turn_empty_body	Son yazan karşı taraf olduğunda sohbetler burada görün
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} bu mesajı henüz almadı. Herkesten silerseniz iz bırakmadan kaybolur.
 delete_arrived	{name} bu mesajı zaten aldı. Herkesten silerseniz ikiniz de bir mesajın silindiğini görürsünüz.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live başlat
+live_asked	{name} adlı kişinin de Live başlatması bekleniyor…
+live_invited	{name} Live başlatmak istiyor. İkiniz de kelimeleri yazılırken görürsünüz.
+live_on	Live: {name} yazdıklarınızı görüyor.
+live_ended	{name} Live’ı bitirdi.
+live_no_way	Live için doğrudan bağlantı gerekir, şu anda yok.
+live_talk	Konuşmak için basılı tutun
+live_speaks	{name} konuşuyor
+live_declined	{name} şu anda Live’a geçemiyor.
+msg_live_hidden	Adresiniz gizliyken Live kullanılamaz.

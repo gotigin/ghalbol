@@ -125,7 +125,6 @@ pause	Tichawl rih
 resume	Chhunzawm
 cancel	Sût
 playing	Play mek
-voice_note_secs	Aw thuchah  {secs}s
 voice_note_progress	Aw thuchah  {elapsed} / {total}
 release_to_send	{time} · thawn turin thlah rawh
 unmute	Aw hawng
@@ -467,3 +466,15 @@ your_turn_empty_body	Mi dangin a ziah hnuhnun ber chuan chat-te chu hetah hian a
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} hian he thuchah hi a la dawng lo. Mi zawng tan i paih chuan chhinchhiahna awm lovin a bo ang.
 delete_arrived	{name} hian he thuchah hi a dawng tawh. Mi zawng tan i paih chuan in pahnih hian thuchah paih a nih tih in hmu ang.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live tan rawh
+live_asked	{name} pawhin Live a tan nghah mek…
+live_invited	{name} hian Live tan a duh. Thu ziah lai chu in pahnih hian in hmu ang.
+live_on	Live: i thu ziah chu {name} hian a hmu.
+live_ended	{name} hian Live a titawp ta.
+live_no_way	Live hian inzawmna direct a mamawh a, tunah a awm lo.
+live_talk	Tawng turin hmet reng rawh
+live_speaks	{name} a tawng mek
+live_declined	{name} hi tunah Live thei lo.
+msg_live_hidden	I address thup a nih laiin Live a theih loh.

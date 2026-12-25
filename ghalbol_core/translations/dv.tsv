@@ -125,7 +125,6 @@ pause	މަޑުކުރޭ
 resume	ކުރިއަށް ގެންދޭ
 cancel	ކެންސަލްކުރޭ
 playing	ޕްލޭކުރަނީ
-voice_note_secs	ވޮއިސް ނޯޓް  {secs} ސިކުންތު
 voice_note_progress	ވޮއިސް ނޯޓް  {elapsed} / {total}
 release_to_send	{time} · ފޮނުވުމަށް ދޫކޮށްލާ
 unmute	އަޑު އަނބުރާ ހުޅުވާ
@@ -467,3 +466,15 @@ your_turn_empty_body	އަނެއް މީހާ އެންމެ ފަހުން ލިޔުމ�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} އަށް މި މެސެޖެއް އަދި ނުލިބޭ. އެންމެންނަށް ފޮހެލައިފިނަމަ އެއްވެސް އަސަރެއް ނެތި ގެއްލިގެންދާނެ.
 delete_arrived	{name} އަށް މި މެސެޖު ލިބިއްޖެ. އެންމެންނަށް ފޮހެލައިފިނަމަ މެސެޖެއް ފޮހެލެވިފައިވާކަން ދެމީހުންނަށްވެސް ފެންނާނެ.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live ފަށާ
+live_asked	{name} ވެސް Live ފެށުމަށް މަޑުކުރަނީ…
+live_invited	{name} ބޭނުންވަނީ Live ފަށަން. ލިޔަމުންދާއިރު ތިޔަ ދެމީހުންނަށްވެސް ބަސްތައް ފެންނާނެ.
+live_on	Live: ތިޔަ ލިޔާ އެއްޗެއް {name} އަށް ފެންނަނީ.
+live_ended	{name} Live ނިންމައިފި.
+live_no_way	Live އަށް ސީދާ ގުޅުމެއް ބޭނުންވޭ، މިހާރަކު ނެތް.
+live_talk	ވާހަކަދެއްކުމަށް ފިއްތާފައި ހިފަހައްޓަވާ
+live_speaks	{name} ވާހަކަދައްކަނީ
+live_declined	{name} އަކަށް މިހާރު Live އަކަށް ނުވެވޭނެ.
+msg_live_hidden	އެޑްރެސް ފޮރުވިފައި ވަނިކޮށް Live އެއް ނުކުރެވޭނެ.

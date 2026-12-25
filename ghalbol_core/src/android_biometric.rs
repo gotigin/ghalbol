@@ -59,6 +59,18 @@ mod imp {
         Ok(buf.into_iter().map(|b| b as u8).collect())
     }
 
+    pub fn touches_lost() -> Result<i32, String> {
+        with_activity(|env, activity| {
+            let lost = env
+                .call_method(activity, jni_str!("touchesLost"), jni_sig!("()I"), &[])
+                .and_then(|lost| lost.i());
+            if lost.is_err() {
+                env.exception_clear();
+            }
+            lost
+        })
+    }
+
     pub fn leave_secret_fields() -> Result<(), String> {
         with_activity(|env, activity| {
             let left =
@@ -307,7 +319,7 @@ pub fn biometric_unlock_password(_namespace: &str) -> Result<Zeroizing<String>, 
 }
 
 #[cfg(target_os = "android")]
-pub(crate) use imp::leave_secret_fields;
+pub(crate) use imp::{leave_secret_fields, touches_lost};
 
 pub(crate) fn on_identity_removed(namespace: &str) {
     disable_biometric(namespace);

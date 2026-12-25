@@ -125,7 +125,6 @@ pause	Szünet
 resume	Folytatás
 cancel	Mégse
 playing	Lejátszás
-voice_note_secs	Hangüzenet  {secs} mp
 voice_note_progress	Hangüzenet  {elapsed} / {total}
 release_to_send	{time} · engedje el a küldéshez
 unmute	Némítás feloldása
@@ -467,3 +466,15 @@ your_turn_empty_body	A csevegések akkor jelennek meg itt, ha a másik fél írt
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} még nem kapta meg ezt az üzenetet. Ha mindenkinél törli, nyomtalanul eltűnik.
 delete_arrived	{name} már megkapta ezt az üzenetet. Ha mindenkinél törli, mindketten látják, hogy egy üzenetet töröltek.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live indítása
+live_asked	Várakozás, hogy {name} is elindítsa a Live-ot…
+live_invited	{name} Live-ot szeretne indítani. Mindketten írás közben látják majd a szavakat.
+live_on	Live: {name} látja, amit ír.
+live_ended	{name} befejezte a Live-ot.
+live_no_way	A Live-hoz közvetlen kapcsolat kell, és most nincs.
+live_talk	Tartsa nyomva a beszédhez
+live_speaks	{name} beszél
+live_declined	{name} most nem tud Live-ra váltani.
+msg_live_hidden	A Live nem lehetséges, amíg a címe rejtve van.

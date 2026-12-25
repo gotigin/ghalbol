@@ -125,7 +125,6 @@ pause	Kwụsịtụ
 resume	Gaa n’ihu
 cancel	Kagbuo
 playing	Na-akpọ
-voice_note_secs	Ndekọ olu  {secs}s
 voice_note_progress	Ndekọ olu  {elapsed} / {total}
 release_to_send	{time} · hapụ ka i ziga
 unmute	Meghee olu
@@ -467,3 +466,15 @@ your_turn_empty_body	Nkata na-apụta ebe a mgbe ọ bụ onye nke ọzọ dere 
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} enwetabeghị ozi a. Ọ bụrụ na ị hichapụ ya n'ebe onye ọ bụla nọ, ọ ga-apụ n'enweghị akara ọ bụla.
 delete_arrived	{name} enwetala ozi a. Ọ bụrụ na ị hichapụ ya n'ebe onye ọ bụla nọ, unu abụọ ga-ahụ na e hichapụrụ ozi.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Malite Live
+live_asked	Na-eche ka {name} malitekwa Live…
+live_invited	{name} chọrọ ịmalite Live. Unu abụọ ga-ahụ okwu ka a na-ede ha.
+live_on	Live: {name} na-ahụ ihe ị na-ede.
+live_ended	{name} akwụsịla Live.
+live_no_way	Live chọrọ njikọ kpọmkwem, ma ọ dịghị ugbu a.
+live_talk	Jide ka ị kwuo okwu
+live_speaks	{name} na-ekwu okwu
+live_declined	{name} enweghị ike ịga Live ugbu a.
+msg_live_hidden	Live agaghị ekwe omume mgbe ezoro adreesị gị.

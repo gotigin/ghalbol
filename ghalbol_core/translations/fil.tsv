@@ -117,7 +117,6 @@ pause	I-pause
 resume	Ituloy
 cancel	Kanselahin
 playing	Nagpe-play
-voice_note_secs	Mensaheng boses  {secs} seg
 voice_note_progress	Mensaheng boses  {elapsed} / {total}
 release_to_send	{time} · bitawan para ipadala
 unmute	I-unmute
@@ -445,3 +444,15 @@ your_turn_empty_body	Lumalabas dito ang mga chat kapag ang kausap mo ang huling 
 # ——— What deleting an own message does ———
 delete_not_arrived	Hindi pa natatanggap ni {name} ang mensaheng ito. Kung buburahin mo para sa lahat, mawawala ito nang walang bakas.
 delete_arrived	Nasa kay {name} na ang mensaheng ito. Kung buburahin mo para sa lahat, makikita ninyong dalawa na may binurang mensahe.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Simulan ang Live
+live_asked	Hinihintay na simulan din ni {name} ang Live…
+live_invited	Gusto ni {name} na simulan ang Live. Makikita ninyong dalawa ang mga salita habang isinusulat.
+live_on	Live: nakikita ni {name} ang isinusulat mo.
+live_ended	Tinapos ni {name} ang Live.
+live_no_way	Kailangan ng Live ng direktang koneksyon, at wala nito ngayon.
+live_talk	Pindutin nang matagal para magsalita
+live_speaks	Nagsasalita si {name}
+live_declined	Hindi makapag-Live si {name} ngayon.
+msg_live_hidden	Hindi puwede ang Live habang nakatago ang address mo.

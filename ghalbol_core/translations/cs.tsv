@@ -125,7 +125,6 @@ pause	Pozastavit
 resume	Pokračovat
 cancel	Zrušit
 playing	Přehrává se
-voice_note_secs	Hlasová zpráva  {secs} s
 voice_note_progress	Hlasová zpráva  {elapsed} / {total}
 release_to_send	{time} · pusťte pro odeslání
 unmute	Zrušit ztlumení
@@ -467,3 +466,15 @@ your_turn_empty_body	Chaty se tu objeví, když druhá osoba napsala jako posled
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} tuto zprávu ještě nemá. Když ji smažete u všech, zmizí beze stopy.
 delete_arrived	{name} už tuto zprávu má. Když ji smažete u všech, oba uvidíte, že zpráva byla smazána.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Zapnout Live
+live_asked	Čeká se, až Live zapne i {name}…
+live_invited	{name} chce zapnout Live. Oba uvidíte slova už při psaní.
+live_on	Live: {name} vidí, co píšete.
+live_ended	{name}: Live skončilo.
+live_no_way	Live potřebuje přímé spojení a to teď není.
+live_talk	Podržte a mluvte
+live_speaks	{name} mluví
+live_declined	{name} teď nemůže zapnout Live.
+msg_live_hidden	Live není možné, dokud je vaše adresa skrytá.

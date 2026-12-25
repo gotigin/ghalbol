@@ -125,7 +125,6 @@ pause	रोकू
 resume	जारी राखू
 cancel	रद्द करू
 playing	बाजि रहल अछि
-voice_note_secs	वॉइस नोट  {secs} से.
 voice_note_progress	वॉइस नोट  {elapsed} / {total}
 release_to_send	{time} · पठेबाक लेल छोड़ू
 unmute	अनम्यूट
@@ -467,3 +466,15 @@ your_turn_empty_body	जखन दोसर व्यक्ति अन्त�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} केँ ई संदेश एखन धरि नहि भेटल अछि। सभक लेल मेटायब तँ ई बिना कोनो चिह्नक बिला जायत।
 delete_arrived	{name} केँ ई संदेश भेटि चुकल अछि। सभक लेल मेटायब तँ अहाँ दुनू गोटे देखब जे संदेश मेटाओल गेल अछि।
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live शुरू करू
+live_asked	{name} केँ सेहो Live शुरू करबाक प्रतीक्षा…
+live_invited	{name} Live शुरू करय चाहैत छथि। लिखैत काल अहाँ दुनू गोटे शब्द देखब।
+live_on	Live: अहाँ जे लिखैत छी, {name} देखैत छथि।
+live_ended	{name} Live समाप्त कयलनि।
+live_no_way	Live लेल सोझ कनेक्शन चाही, एखन नहि अछि।
+live_talk	बजबाक लेल दबौने रहू
+live_speaks	{name} बाजि रहल छथि
+live_declined	{name} एखन Live नहि भऽ सकैत छथि।
+msg_live_hidden	पता नुकायल रहला पर Live संभव नहि अछि।

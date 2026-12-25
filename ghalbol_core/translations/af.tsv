@@ -125,7 +125,6 @@ pause	Onderbreek
 resume	Gaan voort
 cancel	Kanselleer
 playing	Speel tans
-voice_note_secs	Stemnota  {secs}s
 voice_note_progress	Stemnota  {elapsed} / {total}
 release_to_send	{time} · los om te stuur
 unmute	Ontdemp
@@ -467,3 +466,15 @@ your_turn_empty_body	Kletse verskyn hier wanneer die ander persoon laaste geskry
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} het hierdie boodskap nog nie ontvang nie. As jy dit vir almal skrap, verdwyn dit sonder ’n spoor.
 delete_arrived	{name} het reeds hierdie boodskap. As jy dit vir almal skrap, sien julle albei dat ’n boodskap geskrap is.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Begin Live
+live_asked	Wag dat {name} ook Live begin…
+live_invited	{name} wil Live begin. Julle sal albei woorde sien terwyl hulle geskryf word.
+live_on	Live: {name} sien wat jy skryf.
+live_ended	{name} het Live beëindig.
+live_no_way	Live het ’n direkte verbinding nodig, en daar is nou nie een nie.
+live_talk	Hou in om te praat
+live_speaks	{name} praat
+live_declined	{name} kan nie nou Live gaan nie.
+msg_live_hidden	Live is nie moontlik terwyl jou adres versteek is nie.

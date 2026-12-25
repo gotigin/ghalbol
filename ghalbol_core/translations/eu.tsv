@@ -125,7 +125,6 @@ pause	Pausatu
 resume	Jarraitu
 cancel	Utzi
 playing	Erreproduzitzen
-voice_note_secs	Ahots-oharra  {secs} s
 voice_note_progress	Ahots-oharra  {elapsed} / {total}
 release_to_send	{time} · askatu bidaltzeko
 unmute	Aktibatu soinua
@@ -467,3 +466,15 @@ your_turn_empty_body	Txatak hemen agertzen dira beste pertsonak idatzi duenean a
 # ——— What deleting an own message does ———
 delete_not_arrived	{name}: mezu hau oraindik ez zaio iritsi. Denentzat ezabatzen baduzu, arrastorik utzi gabe desagertuko da.
 delete_arrived	{name}: mezu hau iritsi zaio jada. Denentzat ezabatzen baduzu, biok ikusiko duzue mezu bat ezabatu dela.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Hasi Live
+live_asked	{name} ere Live hasteko zain…
+live_invited	{name}: Live hasi nahi du. Biok ikusiko dituzue hitzak idatzi ahala.
+live_on	Live: {name} idazten duzuna ikusten ari da.
+live_ended	{name}: Live amaitu du.
+live_no_way	Live-k zuzeneko konexioa behar du, eta orain ez dago.
+live_talk	Eutsi sakatuta hitz egiteko
+live_speaks	{name} hitz egiten ari da
+live_declined	{name}: orain ezin du Live piztu.
+msg_live_hidden	Live ez da posible zure helbidea ezkutatuta dagoen bitartean.

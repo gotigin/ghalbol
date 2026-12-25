@@ -27,6 +27,7 @@ mod app_chat_list;
 mod app_copies;
 mod app_contact;
 mod app_help;
+mod app_live;
 mod app_message;
 mod app_old_messages;
 mod app_only_chat;
@@ -42,6 +43,7 @@ use ghalbol_core::host::{self, UnlockedSession};
 use app_call::{AfterQuestion, CallScreen};
 use app_chat_list::ListFilter;
 use app_voice_note::VoiceNotes;
+use app_live::LiveChat;
 use hub_history::*;
 use env_load::*;
 
@@ -97,6 +99,11 @@ pub struct App {
     /// Text typed but not sent, for each chat that is not open.
     #[rust]
     drafts: HashMap<String, String>,
+    /// The unsent text as it was saved last, and when.
+    #[rust]
+    drafts_saved: HashMap<String, String>,
+    #[rust]
+    drafts_saved_at: Option<std::time::Instant>,
     /// Shown above the transcript when the delivery mailbox is down after a send.
     #[rust]
     delivery_hint: String,
@@ -203,6 +210,9 @@ pub struct App {
     /// Points of the window above the keyboard.
     #[rust]
     keyboard_free: f64,
+    /// 0 while it is down, or when it floats.
+    #[rust]
+    keyboard_height: f64,
     /// The height up to which the message box grows, in layout points. 0: as the screen sets it.
     #[rust]
     composer_max: f64,
@@ -339,6 +349,9 @@ pub struct App {
     /// Voice notes being recorded or waiting to be sent.
     #[rust]
     voice: VoiceNotes,
+    /// Live with the person of the open chat (`app_live.rs`).
+    #[rust]
+    live_chat: LiveChat,
     /// Voice-note playback was active on the previous poll (drives progress refresh).
     #[rust]
     voice_playing_ui: bool,
@@ -428,8 +441,10 @@ impl AppMain for App {
     }
 
     fn handle_event(&mut self, cx: &mut Cx, event: &Event) {
+        self.watch_live_finger(event);
         self.on_event(cx, event);
         self.hold_lock(cx);
+        self.keep_talking(cx);
     }
 }
 
@@ -442,12 +457,15 @@ impl App {
             // The widths of the columns are set anew with the screens too.
             self.shell_layout_sig = u64::MAX;
             self.composer_max = 0.0;
+            self.keep_edge_free(cx);
             self.apply_shell_layout(cx);
             if self.only_chat {
                 self.sync_only_chat(cx);
             }
             self.show_voice_bar_again(cx);
             self.show_chat_title(cx);
+            self.stop_live_talk(cx);
+            self.show_live_bar(cx);
             self.painted_notice.clear();
         }
         self.watch_voice_slide(cx, event);
@@ -489,11 +507,13 @@ impl App {
             }
             start_ui_poll();
             host::on_call_picture(signal_picture);
+            host::on_live_change(signal_live);
             self.push_identity_copy(cx);
             self.apply_language(cx);
         }
         match event {
             Event::Shutdown | Event::QuitRequested(_) => {
+                self.save_drafts(cx);
                 let _ = host::end_call();
                 self.call_open = false;
             }
@@ -513,6 +533,8 @@ impl App {
             | Event::VirtualKeyboard(VirtualKeyboardEvent::WillShow { height, .. }) => {
                 self.keyboard_up = true;
                 // In landscape the bars would push the message box under the keyboard.
+                self.keyboard_height = *height;
+                self.keep_edge_free(cx);
                 self.keyboard_free = self.window_height - height;
                 self.cramped = self.keyboard_free < MIN_HEIGHT_FOR_CHAT_ACTIONS;
                 self.show_chat_rows(cx);
@@ -529,6 +551,8 @@ impl App {
             // hides the soft keyboard on its own while typing continues.
             Event::VirtualKeyboard(VirtualKeyboardEvent::DidHide { .. }) => {
                 self.keyboard_up = false;
+                self.keyboard_height = 0.0;
+                self.keep_edge_free(cx);
                 self.cramped = false;
                 self.show_chat_rows(cx);
                 self.make_room_for_field(cx, self.window_height);
@@ -583,7 +607,12 @@ impl App {
             _ => {}
         }
         if matches!(event, Event::Background | Event::Pause) {
+            self.save_drafts(cx);
             self.hide_shown_key(cx);
+        }
+        // Not on a pause: Android's question about the microphone is one.
+        if matches!(event, Event::Background) {
+            self.end_live();
         }
         if self.divider_pointer(cx, event) {
             return;
@@ -628,6 +657,7 @@ impl App {
             self.stay_at_end(cx);
             self.keep_field_in_view(cx);
             self.fit_composer(cx);
+            self.show_last_words(cx);
         }
         // `roster_list.on_item_tap` bumps `open_gen` during the FingerUp above;
         // that path does not always emit a WidgetAction, so open the room here
@@ -641,10 +671,14 @@ impl App {
         self.sync_language(cx);
         if let Event::Signal = event {
             // Pictures come up to 60 times a second: draw them without the full poll.
-            let picture_only = take_picture_signal();
-            if picture_only {
+            let due = take_signal();
+            if due.live {
+                self.sync_live(cx);
+            }
+            if due.picture {
                 self.refresh_pictures(cx);
-            } else {
+            }
+            if due.poll {
                 self.show_decoded_photos(cx);
                 self.drain_events(cx);
                 // Poll may join via QR / roster bumps — open the room same frame.

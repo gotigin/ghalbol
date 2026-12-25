@@ -117,7 +117,6 @@ pause	روکیں
 resume	جاری رکھیں
 cancel	منسوخ کریں
 playing	چل رہا ہے
-voice_note_secs	وائس نوٹ  {secs} سیکنڈ
 voice_note_progress	وائس نوٹ  {elapsed} / {total}
 release_to_send	{time} · بھیجنے کے لیے چھوڑیں
 unmute	آواز کھولیں
@@ -445,3 +444,15 @@ your_turn_empty_body	جب دوسرے شخص نے آخر میں لکھا ہو ت�
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} کو یہ پیغام ابھی نہیں ملا۔ سب کے لیے حذف کرنے پر یہ بغیر کسی نشان کے غائب ہو جائے گا۔
 delete_arrived	{name} کو یہ پیغام مل چکا ہے۔ سب کے لیے حذف کرنے پر آپ دونوں دیکھیں گے کہ ایک پیغام حذف کیا گیا ہے۔
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live شروع کریں
+live_asked	{name} کے بھی Live شروع کرنے کا انتظار…
+live_invited	{name} Live شروع کرنا چاہتے ہیں۔ لکھتے وقت ہی آپ دونوں الفاظ دیکھیں گے۔
+live_on	Live: آپ جو لکھتے ہیں، {name} اسے دیکھتے ہیں۔
+live_ended	{name} نے Live ختم کر دیا۔
+live_no_way	Live کے لیے براہِ راست کنکشن چاہیے، جو ابھی نہیں ہے۔
+live_talk	بات کرنے کے لیے دبائے رکھیں
+live_speaks	{name} بات کر رہے ہیں
+live_declined	{name} ابھی Live نہیں ہو سکتے۔
+msg_live_hidden	آپ کا پتا چھپا ہو تو Live ممکن نہیں۔

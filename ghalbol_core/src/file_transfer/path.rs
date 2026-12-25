@@ -24,13 +24,14 @@ const MAX_MESSAGE: usize = 64 * 1024;
 /// Probes are sealed with the certificates' fingerprints too, which only the two devices know.
 const PROBE_LABEL: &[u8; 32] = b"ghalbol file transfer probes  v1";
 
-/// Keep a direct path to `peer` for as long as this runs and the peer may see our address.
+/// Keep a direct path to `peer` for as long as this runs, once there is a reason for one and while
+/// the peer may see our address.
 pub(super) async fn keep(hub: Arc<Hub>, peer: Arc<Peer>) {
     let mut attempt = 0;
     let mut retry = RETRY_FIRST;
     loop {
-        while !hub.may_show_address(&peer) || !hub.has_session(&peer) {
-            tokio::time::sleep(Duration::from_secs(1)).await;
+        while !hub.wants_path(&peer) || !hub.may_show_address(&peer) || !hub.has_session(&peer) {
+            tokio::time::sleep(LOOK).await;
         }
         attempt = peer.offered_attempt().max(attempt + 1);
         let started = Instant::now();

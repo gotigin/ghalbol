@@ -117,7 +117,6 @@ pause	रोकौ
 resume	जारी राखौ
 cancel	रद्द करौ
 playing	बाजत है
-voice_note_secs	वॉइस नोट  {secs} सेकंड
 voice_note_progress	वॉइस नोट  {elapsed} / {total}
 release_to_send	{time} · भेजै खातिर छोड़ौ
 unmute	म्यूट हटावौ
@@ -445,3 +444,15 @@ your_turn_empty_body	जब दूसर मनई आखिर मा लिख
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} का ई संदेस अबहिन नाहीं मिला है। सबके खातिर मिटइहौ तौ ई बिना कौनो निसान के गायब होइ जाई।
 delete_arrived	{name} का ई संदेस मिल चुका है। सबके खातिर मिटइहौ तौ दुइनौ जने देखिहैं कि संदेस मिटावा गा है।
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Live सुरू करा
+live_asked	{name} के Live सुरू करै का इंतजार…
+live_invited	{name} Live सुरू करै चाहत हैं। लिखत बेरिया दुइनौ जने सब्द देखिहैं।
+live_on	Live: जौन आप लिखत हौ, {name} देखत हैं।
+live_ended	{name} Live बंद कइ दिहिन।
+live_no_way	Live खातिर सीधा कनेक्शन चाही, अबहिन नाहीं है।
+live_talk	बोलै खातिर दबाए रहा
+live_speaks	{name} बोलत हैं
+live_declined	{name} अबहीं Live नाहीं होइ सकत हैं।
+msg_live_hidden	पता छुपा होय तौ Live नाहीं होइ सकत।

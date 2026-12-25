@@ -125,7 +125,6 @@ pause	Sitisha
 resume	Endelea
 cancel	Ghairi
 playing	Inacheza
-voice_note_secs	Ujumbe wa sauti  sek {secs}
 voice_note_progress	Ujumbe wa sauti  {elapsed} / {total}
 release_to_send	{time} · achilia ili kutuma
 unmute	Washa sauti
@@ -467,3 +466,15 @@ your_turn_empty_body	Gumzo huonekana hapa mtu mwingine anapokuwa ameandika mwish
 # ——— What deleting an own message does ———
 delete_not_arrived	{name} bado hajapokea ujumbe huu. Ukiufuta kwa wote, utatoweka bila kuacha alama.
 delete_arrived	{name} tayari ana ujumbe huu. Ukiufuta kwa wote, nyote wawili mtaona kwamba ujumbe umefutwa.
+
+# ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
+live_start	Anza Live
+live_asked	Inasubiri {name} pia aanze Live…
+live_invited	{name} anataka kuanza Live. Nyote wawili mtaona maneno yanapoandikwa.
+live_on	Live: {name} anaona unachoandika.
+live_ended	{name} amemaliza Live.
+live_no_way	Live inahitaji muunganisho wa moja kwa moja, na kwa sasa haupo.
+live_talk	Shikilia ili uongee
+live_speaks	{name} anaongea
+live_declined	{name} hawezi kuingia Live sasa hivi.
+msg_live_hidden	Live haiwezekani wakati anwani yako imefichwa.

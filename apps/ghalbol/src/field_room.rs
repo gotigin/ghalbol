@@ -5,12 +5,17 @@ use crate::App;
 /// Room above the keyboard, in layout points, from which a sheet keeps its button at the bottom.
 const MIN_HEIGHT_FOR_SHEET_BUTTON: f64 = 200.0;
 
+/// What a sheet keeps free below itself, as in `splash_ui.rs`.
+const SHEET_BOTTOM: f64 = 16.0;
+
 /// Draws after the keyboard or the cursor moved in which the page may still change its height.
 const SETTLE_DRAWS: u8 = 4;
 
 /// The height of a title row, and the least and most the message box may take. Above the most, its
 /// text scrolls inside it.
 const TITLE_ROW: f64 = 52.0;
+/// The buttons for calls and the menu, below the title.
+const ACTIONS_ROW: f64 = 96.0;
 const COMPOSER_LINE: f64 = 40.0;
 const COMPOSER_MOST: f64 = 100.0;
 
@@ -51,6 +56,18 @@ impl App {
         self.ui.redraw(cx);
     }
 
+    /// The pages keep Android's bar at the bottom edge free. The keyboard's height counts it too, so
+    /// above the keyboard it would be a strip of nothing.
+    pub(crate) fn keep_edge_free(&mut self, cx: &mut Cx) {
+        let edge = (cx.display_context.safe_area_insets.bottom - self.keyboard_height).max(0.0);
+        for (page, more) in [(ids!(identity_view), 0.0), (ids!(hub_view), 0.0), (ids!(sheet_view), SHEET_BOTTOM)] {
+            if let Some(mut page) = self.ui.view(cx, page).borrow_mut() {
+                page.layout.padding.bottom = edge + more;
+            }
+        }
+        self.ui.redraw(cx);
+    }
+
     /// Pages where every row is a choice of its own have no button at the bottom.
     pub(crate) fn show_sheet_button(&mut self, cx: &mut Cx, free: f64) {
         let is_list = matches!(self.page.as_str(), "contacts" | "blocked" | "lang" | "copies_kept");
@@ -82,6 +99,12 @@ impl App {
         // Not on screen, or not drawn this time.
         if chat <= 0.0 || bar <= 0.0 || composer <= 0.0 {
             return;
+        }
+        let tight = !self.cramped && self.live_needs_room() && bar + TITLE_ROW + ACTIONS_ROW > chat;
+        if tight != self.live_chat.tight {
+            self.live_chat.tight = tight;
+            self.show_chat_rows(cx);
+            self.ui.redraw(cx);
         }
         let title = !self.cramped || bar + TITLE_ROW <= chat;
         let title_row = self.ui.widget(cx, ids!(chat_title_row));
