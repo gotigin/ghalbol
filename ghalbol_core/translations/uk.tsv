@@ -422,3 +422,7 @@ update_ready	Готова нова версія: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Співрозмовник вас не чує. Натисніть, щоб дозволити мікрофон.
+
+# ——— Show only this chat ———
+only_chat	Показати лише цей чат
+only_chat_line	Відкрито лише цей чат. Для всього іншого потрібен ваш пароль.

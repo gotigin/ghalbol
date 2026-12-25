@@ -444,3 +444,7 @@ update_ready	Elkészült egy új verzió: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	A másik fél nem hall téged. Koppints a mikrofon engedélyezéséhez.
+
+# ——— Show only this chat ———
+only_chat	Csak ezt a csevegést mutassa
+only_chat_line	Csak ez a csevegés van nyitva. Minden máshoz a jelszava kell.

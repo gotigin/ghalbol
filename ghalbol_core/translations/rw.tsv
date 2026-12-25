@@ -444,3 +444,7 @@ update_ready	Verisiyo nshya iriteguye: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Undi muntu ntakumva. Kanda kugira ngo wemere mikoro.
+
+# ——— Show only this chat ———
+only_chat	Erekana iki kiganiro gusa
+only_chat_line	Iki kiganiro ni cyo cyonyine gifunguye. Ibindi byose bisaba ijambobanga ryawe.

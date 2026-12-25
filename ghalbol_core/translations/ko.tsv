@@ -444,3 +444,7 @@ update_ready	새 버전이 준비되었습니다: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	상대방에게 내 목소리가 들리지 않습니다. 탭하여 마이크를 허용하세요.
+
+# ——— Show only this chat ———
+only_chat	이 채팅만 표시
+only_chat_line	이 채팅만 열려 있습니다. 나머지는 모두 비밀번호가 필요합니다.

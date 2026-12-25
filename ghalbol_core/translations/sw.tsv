@@ -444,3 +444,7 @@ update_ready	Toleo jipya liko tayari: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Mtu mwingine hawezi kukusikia. Gusa ili kuruhusu maikrofoni.
+
+# ——— Show only this chat ———
+only_chat	Onyesha gumzo hili tu
+only_chat_line	Gumzo hili tu ndilo limefunguliwa. Mengine yote yanahitaji nenosiri lako.

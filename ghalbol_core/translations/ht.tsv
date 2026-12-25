@@ -444,3 +444,7 @@ update_ready	Yon nouvo vèsyon pare: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Lòt moun nan pa ka tande ou. Tape pou pèmèt mikwo a.
+
+# ——— Show only this chat ———
+only_chat	Montre chat sa a sèlman
+only_chat_line	Se chat sa a sèlman ki louvri. Tout rès la mande modpas ou.

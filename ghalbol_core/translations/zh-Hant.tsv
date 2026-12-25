@@ -444,3 +444,7 @@ update_ready	新版本已就緒：{version}
 
 # ——— Call without a microphone ———
 call_not_heard	對方聽不到你的聲音。輕觸以允許使用麥克風。
+
+# ——— Show only this chat ———
+only_chat	只顯示這個聊天
+only_chat_line	目前只開啟這個聊天。其他內容都需要您的密碼。

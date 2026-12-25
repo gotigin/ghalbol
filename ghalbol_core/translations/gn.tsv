@@ -444,3 +444,7 @@ update_ready	Oĩma versión pyahu: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Pe ambue tapicha nonderendúi. Ejopy remoneĩ hag̃ua ñe'ẽjokoha.
+
+# ——— Show only this chat ———
+only_chat	Ehechauka ko ñomongeta añoite
+only_chat_line	Ko ñomongeta añoite ojepe'a. Opa ambuépe g̃uarã oñeikotevẽ ne ñe'ẽñemi.

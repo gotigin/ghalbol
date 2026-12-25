@@ -444,3 +444,7 @@ update_ready	גרסה חדשה מוכנה: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	הצד השני לא שומע אותך. יש להקיש כדי לאפשר את המיקרופון.
+
+# ——— Show only this chat ———
+only_chat	הצג רק את הצ׳אט הזה
+only_chat_line	רק הצ׳אט הזה פתוח. לכל השאר נדרשת הסיסמה שלכם.

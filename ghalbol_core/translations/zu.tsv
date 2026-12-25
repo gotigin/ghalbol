@@ -444,3 +444,7 @@ update_ready	Inguqulo entsha isilungile: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Omunye umuntu akakuzwa. Thepha ukuze uvumele imakrofoni.
+
+# ——— Show only this chat ———
+only_chat	Bonisa le ngxoxo kuphela
+only_chat_line	Le ngxoxo kuphela evuliwe. Konke okunye kudinga iphasiwedi yakho.

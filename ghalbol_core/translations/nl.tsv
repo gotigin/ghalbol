@@ -422,3 +422,7 @@ update_ready	Er is een nieuwe versie klaar: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	De ander hoort je niet. Tik om de microfoon toe te staan.
+
+# ——— Show only this chat ———
+only_chat	Alleen deze chat tonen
+only_chat_line	Alleen deze chat is open. Voor al het andere is je wachtwoord nodig.

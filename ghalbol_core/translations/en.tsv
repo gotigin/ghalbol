@@ -445,3 +445,7 @@ update_ready	A new version is ready: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	The other person can't hear you. Tap to allow the microphone.
+
+# ——— Show only this chat ———
+only_chat	Show only this chat
+only_chat_line	Only this chat is open. Everything else needs your password.

@@ -422,3 +422,7 @@ update_ready	Täze wersiýa taýýar: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Beýleki adam sizi eşitmeýär. Mikrofona rugsat bermek üçin basyň.
+
+# ——— Show only this chat ———
+only_chat	Diňe şu söhbeti görkez
+only_chat_line	Diňe şu söhbet açyk. Galan ähli zat üçin parolyňyz gerek.

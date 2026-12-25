@@ -422,3 +422,7 @@ update_ready	नवा संस्करण तैयार है: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दूसर मनई आपका नाहीं सुनि सकत। माइक के अनुमति देय खातिर दबावा।
+
+# ——— Show only this chat ———
+only_chat	खाली इहै चैट देखावौ
+only_chat_line	खाली इहै चैट खुली है। बाकी सब खातिर आपन पासवर्ड चाही।

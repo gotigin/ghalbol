@@ -444,3 +444,7 @@ update_ready	Ụdị ọhụrụ adịla njikere: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Onye nke ọzọ anaghị anụ olu gị. Pịa ka i kwe ka e jiri maikrofon.
+
+# ——— Show only this chat ———
+only_chat	Gosi naanị nkata a
+only_chat_line	Naanị nkata a meghere. Ihe ndị ọzọ niile chọrọ okwuntughe gị.

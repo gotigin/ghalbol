@@ -444,3 +444,7 @@ update_ready	ახალი ვერსია მზადაა: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	მეორე ადამიანს თქვენი არ ესმის. შეეხეთ მიკროფონის დასაშვებად.
+
+# ——— Show only this chat ———
+only_chat	მხოლოდ ამ ჩატის ჩვენება
+only_chat_line	გახსნილია მხოლოდ ეს ჩატი. დანარჩენს თქვენი პაროლი სჭირდება.

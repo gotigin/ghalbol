@@ -444,3 +444,7 @@ update_ready	Nova verzija je spremna: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Druga osoba vas ne čuje. Dodirnite da dozvolite mikrofon.
+
+# ——— Show only this chat ———
+only_chat	Prikaži samo ovaj razgovor
+only_chat_line	Otvoren je samo ovaj razgovor. Za sve ostalo potrebna je vaša lozinka.

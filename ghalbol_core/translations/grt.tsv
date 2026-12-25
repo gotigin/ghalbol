@@ -444,3 +444,7 @@ update_ready	Gital version tariaha: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Gipin mande nang·ko knana man·ja. Mic-ko on·na gita tipbo.
+
+# ——— Show only this chat ———
+only_chat	Ia golporangkosan mesokbo
+only_chat_line	Ia golporangsan kaoenga. Gipin pilaknan nang·ni password nanga.

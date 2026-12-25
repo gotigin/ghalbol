@@ -422,3 +422,7 @@ update_ready	نئون ورزن تيار آهي: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	ٻيو ماڻهو توهان کي ٻڌي نٿو سگهي. مائڪروفون جي اجازت ڏيڻ لاءِ دٻايو.
+
+# ——— Show only this chat ———
+only_chat	رڳو هيءَ چيٽ ڏيکاريو
+only_chat_line	رڳو هيءَ چيٽ کليل آهي. باقي سڀني لاءِ توهان جو پاسورڊ گهرجي.

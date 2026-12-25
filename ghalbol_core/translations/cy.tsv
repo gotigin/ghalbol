@@ -422,3 +422,7 @@ update_ready	Mae fersiwn newydd yn barod: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Dydy'r person arall ddim yn eich clywed. Tapiwch i ganiatáu'r meicroffon.
+
+# ——— Show only this chat ———
+only_chat	Dangos y sgwrs hon yn unig
+only_chat_line	Dim ond y sgwrs hon sydd ar agor. Mae angen eich cyfrinair ar gyfer popeth arall.

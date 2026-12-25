@@ -422,3 +422,7 @@ update_ready	نٔو ورژن چھُ تیار: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	دۄیِم نفر ہیٚکہِ نہٕ تُہنٛز آواز بوٗزِتھ۔ مائیکروفونس اجازت دِنہٕ خٲطرٕ دَبٲوِو۔
+
+# ——— Show only this chat ———
+only_chat	صِرف یہِ چیٹ ہٲوِو
+only_chat_line	صِرف یہِ چیٹ چھُ کھُلِتھ۔ باقی سارِی خٲطرٕ چھُ تُہُنٛد پاس ورڈ ضروٗری۔

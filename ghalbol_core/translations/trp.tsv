@@ -422,3 +422,7 @@ update_ready	কতাল ভার্সন তৈয়ার: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	উব' বরকন' নিনি কক খনা মানয়া। মাইক্রোফোন ন অনুমতি রনা বাগই তিপদি।
+
+# ——— Show only this chat ———
+only_chat	খালি অ চ্যাট ফুনুকদি
+only_chat_line	খালি অ চ্যাট খুলকজাক তংগো। বাকি জতনি বাগই নিনি পাসওয়ার্ড নাংগো।

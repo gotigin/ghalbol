@@ -422,3 +422,7 @@ update_ready	नया संस्करण तैयार बा: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दोसर आदमी रउआ के नइखे सुन पावत। माइक के अनुमति देवे खातिर दबाईं।
+
+# ——— Show only this chat ———
+only_chat	खाली ई चैट देखाईं
+only_chat_line	खाली ई चैट खुलल बा। बाकी सब खातिर रउआ पासवर्ड चाहीं।

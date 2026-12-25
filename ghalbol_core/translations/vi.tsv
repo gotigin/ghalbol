@@ -444,3 +444,7 @@ update_ready	Đã có phiên bản mới: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Người kia không nghe thấy bạn. Chạm để cho phép micrô.
+
+# ——— Show only this chat ———
+only_chat	Chỉ hiện cuộc trò chuyện này
+only_chat_line	Chỉ cuộc trò chuyện này đang mở. Mọi thứ khác đều cần mật khẩu của bạn.
