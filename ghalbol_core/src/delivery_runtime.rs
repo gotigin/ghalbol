@@ -274,7 +274,7 @@ const MAIL_ARRIVES: Duration = Duration::from_secs(10);
 /// forget one after five minutes without telling anybody.
 const PULSE_EVERY: Duration = Duration::from_secs(240);
 /// An answer takes less than a second; a radio that was asleep needs a few.
-const PULSE_WAIT: Duration = Duration::from_secs(8);
+pub(crate) const PULSE_WAIT: Duration = Duration::from_secs(8);
 
 #[derive(Debug, PartialEq, Eq)]
 enum Beat {

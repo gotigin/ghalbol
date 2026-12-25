@@ -104,9 +104,14 @@ pub(crate) fn stop() {
     set_alarm(false);
 }
 
+/// Awake until a mailbox that does not answer is given up. It is asked up to a second after the
+/// doubt and looked at once a second. With less the phone sleeps again just before the end, and the
+/// next stop begins the question anew.
+const ASKING: Duration = Duration::from_secs(crate::delivery_runtime::PULSE_WAIT.as_secs() + 3);
+
 /// After a stop: long enough awake to ask, and the asking.
 fn look_at_connections() {
-    keep_awake(Duration::from_secs(8));
+    keep_awake(ASKING);
     crate::connect::ask_for_calls_again();
     doubt_connections();
 }
