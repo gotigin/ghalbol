@@ -13,10 +13,11 @@ pub fn open_and_migrate(path: &Path) -> Result<Connection> {
         }
     }
     let conn = Connection::open(path)?;
+    // FULL: a sender is told "sent" only once the message is on the disk, also if power fails.
     conn.execute_batch(
         "PRAGMA secure_delete=ON;
          PRAGMA journal_mode=WAL;
-         PRAGMA synchronous=NORMAL;
+         PRAGMA synchronous=FULL;
          PRAGMA foreign_keys=ON;
          PRAGMA busy_timeout=5000;",
     )?;
@@ -44,6 +45,7 @@ pub fn migrate(conn: &Connection) -> Result<()> {
                 delivered_at_ms INTEGER,
                 expired_at_ms INTEGER,
                 read_at_ms INTEGER,
+                receipt TEXT,
                 PRIMARY KEY (sender_wire, message_id)
              );
              CREATE INDEX idx_pending_recipient_state
@@ -62,13 +64,24 @@ pub fn migrate(conn: &Connection) -> Result<()> {
             "ALTER TABLE pending_messages ADD COLUMN read_at_ms INTEGER;
              UPDATE schema_version SET version = 2;",
         )?;
-        return Ok(());
-    }
-
-    if version != SCHEMA_VERSION {
+    } else if version != SCHEMA_VERSION {
         return Err(DeliveryError::Internal(format!(
             "unsupported schema version {version} (expected {SCHEMA_VERSION})"
         )));
+    }
+    add_receipt_column(conn, "main")
+}
+
+/// `receipt` came without a new schema version, so that the previous server still opens this
+/// database if an update has to be taken back.
+pub(crate) fn add_receipt_column(conn: &Connection, schema: &str) -> Result<()> {
+    let there: bool = conn.query_row(
+        "SELECT EXISTS (SELECT 1 FROM pragma_table_info('pending_messages', ?1) WHERE name = 'receipt')",
+        [schema],
+        |r| r.get(0),
+    )?;
+    if !there {
+        conn.execute_batch(&format!("ALTER TABLE {schema}.pending_messages ADD COLUMN receipt TEXT;"))?;
     }
     Ok(())
 }
@@ -81,4 +94,22 @@ pub fn open_memory() -> Result<Connection> {
     )?;
     migrate(&conn)?;
     Ok(conn)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_database_of_the_previous_server_gets_the_receipt_column_once() {
+        let conn = Connection::open_in_memory().unwrap();
+        migrate(&conn).unwrap();
+        conn.execute_batch("ALTER TABLE pending_messages DROP COLUMN receipt;").unwrap();
+        for _ in 0..2 {
+            migrate(&conn).unwrap();
+            conn.query_row("SELECT COUNT(receipt) FROM pending_messages", [], |r| r.get::<_, i64>(0)).unwrap();
+        }
+        let version: i32 = conn.query_row("SELECT version FROM schema_version", [], |r| r.get(0)).unwrap();
+        assert_eq!(version, 2, "the previous server must still open it");
+    }
 }

@@ -12,6 +12,7 @@ mod instance;
 mod mailbox_ops;
 mod policy;
 mod routes;
+mod socket;
 mod store;
 mod ws;
 
@@ -22,7 +23,8 @@ pub use instance::instance_id;
 pub use mailbox_ops::{export_mailbox, import_mailbox, mailbox_stats, MailboxStats};
 pub use policy::PolicyLimits;
 pub use routes::{router, spawn_background_tasks};
-pub use store::MailboxStore;
+pub use socket::listen;
+pub use store::{MailboxStore, Receipt};
 
 use axum::Router;
 use std::path::PathBuf;
@@ -93,7 +95,7 @@ fn assemble(mut config: DeliveryConfig, conn: rusqlite::Connection) -> Result<Ar
     config.normalize();
     let store = MailboxStore::shared(conn, &config);
     let policy = PolicyLimits::from_config(&config);
-    let registry = SessionRegistry::with_limit(config.max_connections);
+    let registry = SessionRegistry::with_limits(config.max_connections, config.max_held_bytes);
     Ok(Arc::new(AppState {
         config,
         store,

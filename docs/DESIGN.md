@@ -56,6 +56,7 @@ The UI shows `delivery` only after the transcript on disk says so.
 - Poll applies events for display. Poll does not send acks.
 - Outbound `pending` while the peer already has the text is normal. Devices do not sync transcripts.
 - Receipts are pushed only while the sender is connected. After every connect the client asks the mailbox for the state of its messages (`mailbox.outbox.list`), so receipts from while the app was closed still arrive.
+- The recipient signs each receipt, and the sender's app checks it ([GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md) § Signed receipts).
 - "Read" and "played" receipts are only queued when a chat is opened or left, or a voice note ends. The delivery worker sends them within about a second on the connection it already has; the UI thread never waits for the network. One that fails waits longer before each new try (1 s up to about 8 minutes) and does not hold up the others.
 - State only moves forward: `pending` → `sent` → `delivered` → `read`. `read` never downgrades to `delivered`.
 
@@ -127,7 +128,7 @@ Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `pub
 |------|----------|
 | Keystore | Encrypted identity |
 | `ghalbol/contacts-{key id}.sealed` | Roster, alias, preview, unread, trust, `chat_room_exit_at_ms` |
-| `ghalbol/chats-{key id}.sealed` | Lines, `delivery`, `received_at_ms`, `read_ack_sent`, and the sender's signature of each message (`proof`; [GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md) § Lasting signature) |
+| `ghalbol/chats-{key id}.sealed` | Lines, `delivery`, `received_at_ms`, `read_ack_sent`, the sender's signature of each message (`proof`), and the recipient's signed receipt (`receipt`); [GHALBOL_DM_MSG_V1.md](GHALBOL_DM_MSG_V1.md) § Lasting signature |
 | `ghalbol/media/{hidden name}.sealed` | Voice notes, photos and files |
 | `ghalbol/drafts-{key id}.sealed` | Text written and not sent yet, by chat (`drafts.rs`). Not in a copy of the account. Removed when there is none |
 | `ghalbol/open/` | Unencrypted copy of the one file another app is showing (**Open**). Never used on Android; on Linux only without `XDG_RUNTIME_DIR` |

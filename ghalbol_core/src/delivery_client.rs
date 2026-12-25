@@ -19,6 +19,7 @@ use crate::delivery_msg_v1::{
     build_attachment_envelope, build_availability_envelope, build_text_envelope,
     build_voice_envelope,
 };
+use crate::receipt::Receipt;
 use crate::p2p::native_log;
 use crate::session_runtime::unlocked_identity_clone;
 
@@ -503,71 +504,60 @@ impl DeliverySession {
         Ok(resp)
     }
 
-    pub async fn inbox_played(&mut self, message_id: &str, sender_wire: &str) -> Result<(), String> {
-        self.write
-            .send(Message::Text(
-                json!({
-                    "type": "inbox.played",
-                    "message_id": message_id,
-                    "sender_wire": sender_wire,
-                })
-                .to_string()
-                .into(),
-            ))
-            .await
-            .map_err(|e| format!("played send: {e}"))?;
-        let _ = recv_until_type(
-            &mut self.read,
-            &mut self.write,
-            "inbox.played.ok",
-            &mut self.prefetched,
-            self.cancel,
-        )
-        .await?;
-        Ok(())
+    pub async fn inbox_played(
+        &mut self,
+        ident: &crate::DecryptedIdentity,
+        message_id: &str,
+        sender_wire: &str,
+    ) -> Result<(), String> {
+        self.send_receipt(ident, "inbox.played", "played", message_id, sender_wire).await
     }
 
-    pub async fn inbox_read(&mut self, message_id: &str, sender_wire: &str) -> Result<(), String> {
-        self.write
-            .send(Message::Text(
-                json!({
-                    "type": "inbox.read",
-                    "message_id": message_id,
-                    "sender_wire": sender_wire,
-                })
-                .to_string()
-                .into(),
-            ))
-            .await
-            .map_err(|e| format!("read send: {e}"))?;
-        let _ = recv_until_type(
-            &mut self.read,
-            &mut self.write,
-            "inbox.read.ok",
-            &mut self.prefetched,
-            self.cancel,
-        )
-        .await?;
-        Ok(())
+    pub async fn inbox_read(
+        &mut self,
+        ident: &crate::DecryptedIdentity,
+        message_id: &str,
+        sender_wire: &str,
+    ) -> Result<(), String> {
+        self.send_receipt(ident, "inbox.read", "read", message_id, sender_wire).await
     }
 
-    pub async fn inbox_ack(&mut self, message_id: &str, sender_wire: &str) -> Result<(), String> {
+    pub async fn inbox_ack(
+        &mut self,
+        ident: &crate::DecryptedIdentity,
+        message_id: &str,
+        sender_wire: &str,
+    ) -> Result<(), String> {
+        self.send_receipt(ident, "inbox.ack", "delivered", message_id, sender_wire).await
+    }
+
+    /// Signed for the sender. A server that doesn't know signed receipts ignores the signature.
+    async fn send_receipt(
+        &mut self,
+        ident: &crate::DecryptedIdentity,
+        frame_type: &str,
+        state: &str,
+        message_id: &str,
+        sender_wire: &str,
+    ) -> Result<(), String> {
+        let receipt = Receipt::sign(ident, sender_wire, message_id, state, now_ms())?;
         self.write
             .send(Message::Text(
                 json!({
-                    "type": "inbox.ack",
+                    "type": frame_type,
                     "message_id": message_id,
                     "sender_wire": sender_wire,
+                    "receipt": receipt.to_json(),
                 })
                 .to_string()
                 .into(),
             ))
             .await
-            .map_err(|e| format!("ack send: {e}"))?;
+            .map_err(|e| format!("{frame_type} send: {e}"))?;
         let _ = recv_until_type(
             &mut self.read,
             &mut self.write,
-            "inbox.ack.ok",
+            &format!("{frame_type}.ok"),
             &mut self.prefetched,
             self.cancel,
         )

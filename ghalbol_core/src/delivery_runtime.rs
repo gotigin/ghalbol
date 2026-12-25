@@ -24,12 +24,13 @@ use crate::dm_event_handler::{
     apply_p2p_event_json, persist_inbound_text_on_wire, persist_inbound_voice_on_wire,
 };
 use crate::dm_transcript_store::{
-    StoredChatLine, append_if_new, load_merged,
+    StoredChatLine, append_if_new, load_merged, patch_outgoing_from_mailbox,
 };
 use crate::p2p::GossipChatEvent;
 use crate::p2p::native_log;
 use crate::p2p_runtime::enqueue_delivery_gossip_event;
 use crate::peer_id_util::peer_id_from_identity_wire;
+use crate::receipt::MailboxClaim;
 use crate::session_runtime::unlocked_identity_clone;
 
 #[derive(Clone, Debug, Default)]
@@ -146,8 +147,8 @@ fn is_hard_upload_error(err: &str) -> bool {
     let e = err.to_ascii_lowercase();
     e.contains("too large")
         || e.contains("oversize")
-        || e.contains("401")
-        || e.contains("403")
+        // As a number of its own: ports and IPv6 addresses contain these digits too.
+        || e.split(|c: char| !c.is_ascii_alphanumeric()).any(|word| word == "401" || word == "403")
         || e.contains("unauthorized")
         || e.contains("forbidden")
         || e.contains("unsupported")
@@ -316,13 +317,13 @@ fn delivery_worker_loop(ws_url: String) {
                                 handle_push_frame(&ident, &mut session, &frame).await
                             }
                             Ok(Ok(None)) | Err(_) => {
-                                delivery_read_ack_upkeep(&mut session).await;
-                                delivery_played_ack_upkeep(&mut session).await;
+                                delivery_read_ack_upkeep(&ident, &mut session).await;
+                                delivery_played_ack_upkeep(&ident, &mut session).await;
                                 delivery_outbox_upkeep();
                                 // Once per connection, after the waiting messages came in.
                                 if receipt_tries > 0 {
                                     receipt_tries -= 1;
-                                    match fetch_missed_receipts(&mut session).await {
+                                    match fetch_missed_receipts(&ident, &mut session).await {
                                         Ok(()) => receipt_tries = 0,
                                         Err(e) => native_log::warn(
                                             "delivery",
@@ -371,7 +372,10 @@ fn delivery_worker_loop(ws_url: String) {
 
 /// The server pushes a receipt only to a sender who is connected at that moment, but it remembers
 /// the state of each message. Ask for it after connecting, or ticks stay behind for good.
-async fn fetch_missed_receipts(session: &mut DeliverySession) -> Result<(), String> {
+async fn fetch_missed_receipts(
+    ident: &crate::DecryptedIdentity,
+    session: &mut DeliverySession,
+) -> Result<(), String> {
     let Some(ns) = active_app_namespace() else {
         return Ok(());
     };
@@ -380,22 +384,44 @@ async fn fetch_missed_receipts(session: &mut DeliverySession) -> Result<(), Stri
         return Ok(());
     }
     let snapshot = session.mailbox_list(true).await?;
-    let states = snapshot
+    let claims: Vec<_> = snapshot
         .get("rows")
         .and_then(|v| v.as_array())
         .into_iter()
         .flatten()
-        .filter_map(|row| {
-            let field = |name| row.get(name).and_then(|v| v.as_str()).map(str::to_string);
-            Some((field("message_id")?, field("state")?))
-        })
+        .filter_map(MailboxClaim::from_frame)
         .collect();
-    let changed = crate::dm_transcript_store::patch_outgoing_from_mailbox(&ns, &states)
+    let changed = patch_outgoing_from_mailbox(&ns, &ident.identity_wire(), &claims)
         .map_err(|e| e.to_string())?;
-    if changed > 0 {
-        native_log::info("delivery", format!("missed receipts applied: {changed}"));
+    if !changed.is_empty() {
+        native_log::info("delivery", format!("missed receipts applied: {}", changed.len()));
     }
     Ok(())
+}
+
+/// A receipt of someone who is, as the server says, the recipient of our message.
+fn apply_receipt_push(ident: &crate::DecryptedIdentity, frame: &Value) {
+    let Some(claim) = MailboxClaim::from_frame(frame).filter(|c| is_valid_public_key_hex(&c.recipient_wire)) else {
+        native_log::warn("delivery", "receipt dropped: bad mid or recipient");
+        return;
+    };
+    let Some(ns) = active_app_namespace() else {
+        return;
+    };
+    match patch_outgoing_from_mailbox(&ns, &ident.identity_wire(), std::slice::from_ref(&claim)) {
+        // Tell the screen what is stored now, not what the server said.
+        Ok(changed) => {
+            for delivery in changed {
+                let msg_kind = match delivery.as_str() {
+                    "played" => "ack_played",
+                    "read" => "ack_read",
+                    _ => "ack_received",
+                };
+                enqueue_delivery_ack_poll(&claim.recipient_wire, &claim.message_id, msg_kind);
+            }
+        }
+        Err(e) => native_log::warn("delivery", format!("receipt not stored mid={}: {e}", claim.message_id)),
+    }
 }
 
 /// While the contacts can't be read, messages wait in the mailbox: a blocked sender could not be
@@ -440,7 +466,7 @@ async fn handle_push_frame(
                 // Before anything is saved. Taken from the mailbox, so that it does not come again.
                 Ok(opened) if sender_is_blocked(opened.ids().1) => {
                     let (message_id, sender_wire) = opened.ids();
-                    if let Err(e) = session.inbox_ack(message_id, sender_wire).await {
+                    if let Err(e) = session.inbox_ack(ident, message_id, sender_wire).await {
                         native_log::warn(
                             "delivery",
                             format!("inbox.ack failed message_id={message_id}: {e}"),
@@ -480,13 +506,13 @@ async fn handle_push_frame(
                             Some(now),
                         );
                     }
-                    if let Err(e) = session.inbox_ack(&message_id, &sender_wire).await {
+                    if let Err(e) = session.inbox_ack(ident, &message_id, &sender_wire).await {
                         native_log::warn(
                             "delivery",
                             format!("inbox.ack failed message_id={message_id}: {e}"),
                         );
                     }
-                    try_read_ack_after_inbound_async(session, &message_id, &sender_wire).await;
+                    try_read_ack_after_inbound_async(ident, session, &message_id, &sender_wire).await;
                 }
                 Ok(DeliveryOpenedMessage::Voice {
                     message_id,
@@ -544,13 +570,13 @@ async fn handle_push_frame(
                             Some(now),
                         );
                     }
-                    if let Err(e) = session.inbox_ack(&message_id, &sender_wire).await {
+                    if let Err(e) = session.inbox_ack(ident, &message_id, &sender_wire).await {
                         native_log::warn(
                             "delivery",
                             format!("inbox.ack failed message_id={message_id}: {e}"),
                         );
                     }
-                    try_read_ack_after_inbound_async(session, &message_id, &sender_wire).await;
+                    try_read_ack_after_inbound_async(ident, session, &message_id, &sender_wire).await;
                 }
                 Ok(DeliveryOpenedMessage::Attachment {
                     message_id,
@@ -581,13 +607,13 @@ async fn handle_push_frame(
                         );
                         return;
                     }
-                    if let Err(e) = session.inbox_ack(&message_id, &sender_wire).await {
+                    if let Err(e) = session.inbox_ack(ident, &message_id, &sender_wire).await {
                         native_log::warn(
                             "delivery",
                             format!("inbox.ack failed message_id={message_id}: {e}"),
                         );
                     }
-                    try_read_ack_after_inbound_async(session, &message_id, &sender_wire).await;
+                    try_read_ack_after_inbound_async(ident, session, &message_id, &sender_wire).await;
                 }
                 Ok(DeliveryOpenedMessage::History { message_id, sender_wire, question, rows }) => {
                     let Some(ns) = active_app_namespace() else {
@@ -601,7 +627,7 @@ async fn handle_push_frame(
                         native_log::warn("delivery", format!("old messages not kept message_id={message_id}: {e}"));
                         return;
                     }
-                    if let Err(e) = session.inbox_ack(&message_id, &sender_wire).await {
+                    if let Err(e) = session.inbox_ack(ident, &message_id, &sender_wire).await {
                         native_log::warn("delivery", format!("inbox.ack failed message_id={message_id}: {e}"));
                     }
                 }
@@ -633,7 +659,7 @@ async fn handle_push_frame(
                             None,
                         );
                     }
-                    if let Err(e) = session.inbox_ack(&message_id, &sender_wire).await {
+                    if let Err(e) = session.inbox_ack(ident, &message_id, &sender_wire).await {
                         native_log::warn(
                             "delivery",
                             format!("inbox.ack failed message_id={message_id}: {e}"),
@@ -663,102 +689,8 @@ async fn handle_push_frame(
                 }
             }
         }
-        "message.ack_to_sender" => {
-            let message_id = frame
-                .get("message_id")
-                .and_then(|v| v.as_str())
-                .map(str::trim)
-                .unwrap_or("");
-            let recipient = frame
-                .get("recipient_wire")
-                .and_then(|v| v.as_str())
-                .map(str::trim)
-                .unwrap_or("");
-            if message_id.is_empty() || !is_valid_public_key_hex(recipient) {
-                native_log::warn(
-                    "delivery",
-                    format!("message.ack_to_sender dropped: bad mid or recipient"),
-                );
-                return;
-            }
-            // Server field is `delivered_at_ms`; transcript/ack path uses `received_at_ms`
-            // (recipient-authoritative first-accept time).
-            let received_at_ms = frame
-                .get("delivered_at_ms")
-                .or_else(|| frame.get("received_at_ms"))
-                .and_then(|v| v.as_i64())
-                .filter(|&t| t > 0);
-            let mut ev = json!({
-                "kind": "dm_message",
-                "msg_kind": "ack_received",
-                "ref_id": message_id,
-                "id": format!("ack_received:{message_id}"),
-                "sender_public_key_hex": recipient,
-                "public_key_hex": recipient,
-            });
-            if let Some(at) = received_at_ms {
-                ev["received_at_ms"] = json!(at);
-            }
-            let _ = apply_p2p_event_json(&ev);
-            enqueue_delivery_ack_poll(recipient, message_id, "ack_received");
-        }
-        "message.read_to_sender" => {
-            let message_id = frame
-                .get("message_id")
-                .and_then(|v| v.as_str())
-                .map(str::trim)
-                .unwrap_or("");
-            let recipient = frame
-                .get("recipient_wire")
-                .and_then(|v| v.as_str())
-                .map(str::trim)
-                .unwrap_or("");
-            if message_id.is_empty() || !is_valid_public_key_hex(recipient) {
-                native_log::warn(
-                    "delivery",
-                    format!("message.read_to_sender dropped: bad mid or recipient"),
-                );
-                return;
-            }
-            let ev = json!({
-                "kind": "dm_message",
-                "msg_kind": "ack_read",
-                "ref_id": message_id,
-                "id": format!("ack_read:{message_id}"),
-                "sender_public_key_hex": recipient,
-                "public_key_hex": recipient,
-            });
-            let _ = apply_p2p_event_json(&ev);
-            enqueue_delivery_ack_poll(recipient, message_id, "ack_read");
-        }
-        "message.played_to_sender" => {
-            let message_id = frame
-                .get("message_id")
-                .and_then(|v| v.as_str())
-                .map(str::trim)
-                .unwrap_or("");
-            let recipient = frame
-                .get("recipient_wire")
-                .and_then(|v| v.as_str())
-                .map(str::trim)
-                .unwrap_or("");
-            if message_id.is_empty() || !is_valid_public_key_hex(recipient) {
-                native_log::warn(
-                    "delivery",
-                    format!("message.played_to_sender dropped: bad mid or recipient"),
-                );
-                return;
-            }
-            let ev = json!({
-                "kind": "dm_message",
-                "msg_kind": "ack_played",
-                "ref_id": message_id,
-                "id": format!("ack_played:{message_id}"),
-                "sender_public_key_hex": recipient,
-                "public_key_hex": recipient,
-            });
-            let _ = apply_p2p_event_json(&ev);
-            enqueue_delivery_ack_poll(recipient, message_id, "ack_played");
+        "message.ack_to_sender" | "message.read_to_sender" | "message.played_to_sender" => {
+            apply_receipt_push(ident, frame);
         }
         "message.expired" => {
             let message_id = frame
@@ -1009,6 +941,7 @@ pub(crate) fn append_outbound_transcript(
         played_ack_sent: false,
         no_proof: false,
         proof: Proof::for_own_row(&conv_key, message_id, created_at_ms, &Content::text(text, about)),
+        receipt: None,
         about: about.cloned(),
         msg_kind: "text".to_string(),
         duration_ms: None,
@@ -1064,6 +997,7 @@ pub(crate) fn append_outbound_voice_transcript(
         played_ack_sent: false,
         no_proof: false,
         proof: Proof::for_own_row(&conv_key, message_id, created_at_ms, &sound),
+        receipt: None,
         about: None,
         msg_kind: "voice".to_string(),
         duration_ms: Some(duration_ms),
@@ -1938,6 +1872,8 @@ mod tests {
         assert!(is_hard_upload_error("payload too large"));
         assert!(is_hard_upload_error("HTTP 401 unauthorized"));
         assert!(is_hard_upload_error("quota exceeded"));
+        assert!(!is_hard_upload_error("ws connect: tcp 127.0.0.1:40379: Connection refused (os error 111)"));
+        assert!(!is_hard_upload_error("ws connect: tcp [2401:db8::1]:443: Network is unreachable"));
         assert!(!is_hard_upload_error("connection reset"));
         assert!(!is_hard_upload_error("ws connect: ws handshake: HTTP error: 403 Forbidden"));
         assert!(!is_hard_upload_error("ws connect: tcp 127.0.0.1:40129: Connection refused"));
@@ -2314,5 +2250,49 @@ mod tests {
         if let Ok(mut g) = inbound_poison_mx().lock() {
             g.remove(mid);
         }
+    }
+
+    /// A voice note is written to a file before its chat line; not one of a blocked contact.
+    #[test]
+    fn nothing_of_a_blocked_contact_is_written() {
+        use crate::storage::{StorageConfig, create_or_unlock_identity_v1};
+        use ghalbol_delivery::{AppState, DeliveryConfig, app};
+
+        let _guard = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let td = tempfile::TempDir::new().unwrap();
+        crate::app_paths::configure_android_data_directory(td.path().to_str().unwrap());
+        let ns = "test.blocked.nothing";
+        let cfg = StorageConfig::new(ns).with_override_data_dir(td.path());
+        let me = create_or_unlock_identity_v1(&cfg, "pw").unwrap();
+        crate::dm_event_handler::set_p2p_handler_context(ns);
+        let (_ks, friend) = crate::create_keystore_v1("pw", None).unwrap();
+        let sender = friend.identity_wire();
+        crate::host::add_contact(ns, &sender, None).unwrap();
+        let rt = tokio::runtime::Runtime::new().unwrap();
+        rt.block_on(async {
+            let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+            let url = format!("ws://{}/v1/ws", listener.local_addr().unwrap());
+            let router = app(AppState::new_in_memory(DeliveryConfig::default()).unwrap());
+            tokio::spawn(async move {
+                let _ = axum::serve(listener, router).await;
+            });
+            let mut session = connect_and_auth(&url, &me, None).await.unwrap();
+            for (blocked, mid) in [(false, "voice-before-block"), (true, "voice-after-block")] {
+                crate::host::set_blocked(ns, &sender, blocked).unwrap();
+                let envelope = crate::delivery_msg_v1::build_voice_envelope(
+                    &friend, mid, &me.identity_wire(), 1_000, b"sound", 4_000, 4_000,
+                )
+                .unwrap();
+                let frame = json!({"type": "message.inbound", "message_id": mid, "envelope": envelope});
+                handle_push_frame(&me, &mut session, &frame).await;
+                let path = crate::voice_msg_v1::voice_audio_path(ns, mid).unwrap();
+                let written = crate::local_media::len(&cfg, &path.to_string_lossy()).is_some();
+                assert_eq!(written, !blocked, "blocked={blocked}");
+            }
+        });
+        crate::dm_event_handler::clear_p2p_handler_context();
+        crate::app_paths::clear_test_data_directory();
     }
 }

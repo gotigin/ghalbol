@@ -228,6 +228,7 @@ pub fn import_mailbox(config: &DeliveryConfig, in_path: &Path, replace: bool) ->
                 "imported database schema {imported_version} does not match {SCHEMA_VERSION}"
             )));
         }
+        db::add_receipt_column(&existing, "imported")?;
 
         let conflicts: i64 = existing.query_row(
             "SELECT COUNT(*) FROM pending_messages e
@@ -247,16 +248,16 @@ pub fn import_mailbox(config: &DeliveryConfig, in_path: &Path, replace: bool) ->
         let insert = if replace {
             "INSERT OR REPLACE INTO pending_messages
              (sender_wire, message_id, recipient_wire, envelope_blob, size_bytes,
-              uploaded_at_ms, expires_at_ms, state, delivered_at_ms, expired_at_ms, read_at_ms)
+              uploaded_at_ms, expires_at_ms, state, delivered_at_ms, expired_at_ms, read_at_ms, receipt)
              SELECT sender_wire, message_id, recipient_wire, envelope_blob, size_bytes,
-                    uploaded_at_ms, expires_at_ms, state, delivered_at_ms, expired_at_ms, read_at_ms
+                    uploaded_at_ms, expires_at_ms, state, delivered_at_ms, expired_at_ms, read_at_ms, receipt
              FROM imported.pending_messages"
         } else {
             "INSERT OR IGNORE INTO pending_messages
              (sender_wire, message_id, recipient_wire, envelope_blob, size_bytes,
-              uploaded_at_ms, expires_at_ms, state, delivered_at_ms, expired_at_ms, read_at_ms)
+              uploaded_at_ms, expires_at_ms, state, delivered_at_ms, expired_at_ms, read_at_ms, receipt)
              SELECT sender_wire, message_id, recipient_wire, envelope_blob, size_bytes,
-                    uploaded_at_ms, expires_at_ms, state, delivered_at_ms, expired_at_ms, read_at_ms
+                    uploaded_at_ms, expires_at_ms, state, delivered_at_ms, expired_at_ms, read_at_ms, receipt
              FROM imported.pending_messages"
         };
         let tx = existing.transaction()?;
@@ -485,6 +486,8 @@ mod tests {
                 .unwrap();
             store.ack_deliver(&recipient, "read-me", &sender).unwrap();
             store.ack_read(&recipient, "read-me", &sender).unwrap();
+            let receipt = crate::Receipt { state: "read".into(), at_ms: 7, sig: "ab".into() };
+            assert!(store.keep_receipt(&recipient, "read-me", &sender, &receipt).unwrap());
         }
         let out = source_dir.path().join("export.tar.zst");
         export_mailbox(&source_cfg, &out).unwrap();
@@ -511,14 +514,15 @@ mod tests {
         }
         import_mailbox(&dest_cfg, &out, false).unwrap();
         let conn = Connection::open(mailbox_db_path(&dest_cfg)).unwrap();
-        let (state, read_at): (String, Option<i64>) = conn
+        let (state, read_at, receipt): (String, Option<i64>, Option<String>) = conn
             .query_row(
-                "SELECT state, read_at_ms FROM pending_messages WHERE message_id = 'read-me'",
+                "SELECT state, read_at_ms, receipt FROM pending_messages WHERE message_id = 'read-me'",
                 [],
-                |r| Ok((r.get(0)?, r.get(1)?)),
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
             )
             .unwrap();
         assert_eq!(state, "read");
         assert!(read_at.unwrap_or(0) > 0);
+        assert!(receipt.unwrap().contains("\"sig\":\"ab\""));
     }
 }
