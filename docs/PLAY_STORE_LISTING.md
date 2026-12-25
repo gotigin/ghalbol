@@ -52,7 +52,7 @@ Expect **Everyone** or **Teen** depending on questionnaire answers. No user-gene
 | Personal info | Public key / device endpoints sent to coordination server for presence |
 | Messages | Not collected as plaintext; text/voice notes/files are end-to-end sealed and stored only as opaque ciphertext on the delivery mailbox until the recipient acknowledges them |
 | Encrypted in transit | Yes (peer encryption + HTTPS to coord) |
-| Users can request deletion | Coord presence expires automatically; local data deleted on uninstall |
+| Users can request deletion | Yes. Coord presence expires automatically; delivery records go after 30 days; local data deleted on uninstall; a copy in the Google backup when it is switched off |
 | Data shared with third parties | No sale; QR scanning is on-device (no ML Kit / Play Services scanner dependency) |
 | Device or other IDs / backups | Android's backup gets only an encrypted copy of the account that Google can't read, and only if the person chose it ([ACCOUNT_COPY.md](ACCOUNT_COPY.md)); otherwise the identity stays in app-private storage |
 
