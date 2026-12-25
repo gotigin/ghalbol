@@ -355,14 +355,7 @@ impl MatchEvent for App {
             self.set_chat_menu_open(cx, false);
             self.submit_lock(cx);
         }
-        if self.ui.button(cx, ids!(record_discard_button)).clicked(actions) {
-            self.cancel_voice_note(cx);
-        }
-        if self.ui.button(cx, ids!(record_send_button)).clicked(actions)
-            || self.ui.button(cx, ids!(record_send_button)).pressed(actions)
-        {
-            self.stop_voice_note_and_send(cx);
-        }
+        self.on_voice_note_actions(cx, actions);
         if self.ui.button(cx, ids!(choose_file_button)).clicked(actions) {
             let peer = self.open_peer.clone();
             if peer.is_empty() {
@@ -431,17 +424,6 @@ impl MatchEvent for App {
             if self.has_more {
                 self.load_older(cx);
             }
-        }
-        // Hold-to-record: press starts, release on mic sends, slide-off cancels.
-        let record = self.ui.button(cx, ids!(record_button));
-        if record.pressed(actions) {
-            self.begin_voice_hold(cx);
-        }
-        if record.clicked(actions) {
-            self.finish_voice_hold_send(cx);
-        }
-        if record.released(actions) {
-            self.finish_voice_hold_cancel(cx);
         }
         // Send on Pressed (finger-down), not Clicked: with the IME up, Android
         // reflow can move the button before FingerUp so Clicked never fires.

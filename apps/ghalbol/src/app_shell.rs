@@ -665,7 +665,7 @@ impl App {
         };
         match event {
             Event::MouseDown(e) if e.button.is_primary() => {
-                let held = self.call_holds_pointer(cx, e.abs);
+                let held = self.call_holds_pointer(cx, e.abs) || self.on_microphone(cx, e.abs);
                 let mut o = lock_mx(mouse);
                 if held {
                     *o = None;
@@ -692,7 +692,7 @@ impl App {
                 for t in &e.touches {
                     match t.state {
                         TouchState::Start => {
-                            if self.call_holds_pointer(cx, t.abs) {
+                            if self.call_holds_pointer(cx, t.abs) || self.on_microphone(cx, t.abs) {
                                 continue;
                             }
                             if t.abs.x < 64.0 {
@@ -1298,7 +1298,7 @@ impl App {
         self.clear_unlock_fields(cx);
         self.release_composer_key_focus(cx);
         host::set_open_room(None);
-        self.drop_recording(cx);
+        self.forget_voice_notes(cx);
         if self.page == "scan" {
             self.end_qr_scan_ui();
         }
@@ -1382,6 +1382,7 @@ impl App {
         self.session = None;
         self.ui_locked = false;
         self.only_chat = false;
+        self.forget_voice_notes(cx);
         self.set_open_peer(cx, String::new());
         self.composer.clear();
         self.drafts.clear();

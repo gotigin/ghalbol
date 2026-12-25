@@ -1228,8 +1228,9 @@ script_mod! {
                                             draw_text.text_style.font_size: 14
                                         }
                                     }
-                                    // Flutter `_voiceRecordingBar`: Discard · red · timer · Send.
-                                    // Shown while `host::voice_note_recording()`; hides composer_row.
+                                    // A voice note being recorded, or waiting to be heard and sent
+                                    // (`app_voice_note.rs`). While the finger is on the microphone the
+                                    // lock stands right above it, and composer_row stays below.
                                     recording_bar := View{
                                         visible: false
                                         width: Fill
@@ -1237,7 +1238,16 @@ script_mod! {
                                         flow: Right
                                         spacing: 4
                                         align: Align{y: 0.5}
+                                        record_lock_button := IconBtn{
+                                            visible: false
+                                            width: 40
+                                            height: 40
+                                            text: "\u{f09c}"
+                                            draw_text.text_style.font_size: 16
+                                            draw_text.color: #0160BC
+                                        }
                                         record_discard_button := IconBtn{
+                                            visible: false
                                             width: 40
                                             height: 40
                                             text: "\u{f1f8}"
@@ -1246,6 +1256,17 @@ script_mod! {
                                             draw_text.color_hover: #D32F2F
                                             draw_text.color_down: #B71C1C
                                             draw_text.color_focus: #D32F2F
+                                        }
+                                        record_play_button := IconBtn{
+                                            visible: false
+                                            width: 40
+                                            height: 40
+                                            text: "\u{f04b}"
+                                            draw_text.text_style.font_size: 16
+                                            draw_text.color: #0160BC
+                                            draw_text.color_hover: #0160BC
+                                            draw_text.color_down: #0B1220
+                                            draw_text.color_focus: #0160BC
                                         }
                                         RoundedView{
                                             width: Fill
@@ -1258,7 +1279,7 @@ script_mod! {
                                             draw_bg.border_size: 1.0
                                             draw_bg.border_color: #C5D0DE
                                             draw_bg.color: #FFFFFF
-                                            RoundedView{
+                                            record_dot := RoundedView{
                                                 width: 8
                                                 height: 8
                                                 draw_bg.border_radius: 4.0
@@ -1270,6 +1291,17 @@ script_mod! {
                                                 draw_text.color: #0B1220
                                                 draw_text.text_style.font_size: 14
                                             }
+                                        }
+                                        record_stop_button := IconBtn{
+                                            visible: false
+                                            width: 40
+                                            height: 40
+                                            text: "\u{f04d}"
+                                            draw_text.text_style.font_size: 16
+                                            draw_text.color: #0B1220
+                                            draw_text.color_hover: #0B1220
+                                            draw_text.color_down: #0160BC
+                                            draw_text.color_focus: #0B1220
                                         }
                                         record_send_button := IconGo{
                                             width: 40

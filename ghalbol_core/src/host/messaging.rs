@@ -759,6 +759,18 @@ pub fn play_voice_note(
     }
 }
 
+/// The longest voice note. Nothing after it is recorded.
+pub const VOICE_LONGEST_MS: u32 = crate::voice_msg_v1::VOICE_MAX_DURATION_MS;
+
+/// What [`voice_play_progress`] calls a recording that is not sent yet.
+pub const VOICE_DRAFT: &str = "draft";
+
+/// Play a recording that is not sent yet, or stop it when it plays. It stays in memory: nothing
+/// is written to the device, and nobody is told.
+pub fn play_voice_draft(opus: &[u8]) -> Result<bool, String> {
+    crate::voice_note::play_opus_bytes(VOICE_DRAFT, opus)
+}
+
 /// Active voice-note playback `(path, elapsed_ms, duration_ms)`, if any.
 pub fn voice_play_progress() -> Option<(String, u32, u32)> {
     crate::voice_note::voice_play_progress()

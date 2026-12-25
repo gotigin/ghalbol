@@ -226,161 +226,16 @@ impl App {
         if self.window_limit == 0 { 50 } else { self.window_limit }
     }
 
-    /// Hold-to-record: finger/mouse down on the mic starts capture.
-    /// Composer stays up so the same control still receives FingerUp.
-    pub(crate) fn begin_voice_hold(&mut self, cx: &mut Cx) {
-        if self.voice_hold_active || host::voice_note_recording() {
-            return;
-        }
-        let peer = self.open_peer.clone();
-        if peer.is_empty() {
-            self.show_chat_error(cx, "Select a chat first".into());
-            return;
-        }
-        // The microphone is the call's: a note would also be heard by the other person.
-        if self.call_open {
-            self.show_chat_error(cx, i18n::tr("msg_microphone_unavailable"));
-            return;
-        }
-        if self.ask_first(true, false, AfterQuestion::VoiceNote) {
-            return;
-        }
-        match host::voice_note_toggle() {
-            Ok(None) => {
-                self.voice_hold_active = true;
-                self.sync_recording_bar(cx);
-            }
-            Ok(Some(_)) => {
-                // Should not start-and-stop in one call; treat as idle.
-                self.voice_hold_active = false;
-                self.sync_recording_bar(cx);
-            }
-            Err(e) => {
-                self.voice_hold_active = false;
-                self.sync_recording_bar(cx);
-                self.show_chat_error(cx, e);
-            }
-        }
-    }
-
-    /// Release on the mic → stop and send.
-    pub(crate) fn finish_voice_hold_send(&mut self, cx: &mut Cx) {
-        if !self.voice_hold_active && !host::voice_note_recording() {
-            return;
-        }
-        self.stop_voice_note_and_send(cx);
-    }
-
-    /// Release off the mic (slide away) → discard.
-    pub(crate) fn finish_voice_hold_cancel(&mut self, cx: &mut Cx) {
-        if !self.voice_hold_active {
-            return;
-        }
-        self.cancel_voice_note(cx);
-    }
-
-    /// Stop the in-progress note and send it (hold release or recording-bar Send).
-    pub(crate) fn stop_voice_note_and_send(&mut self, cx: &mut Cx) {
-        self.voice_hold_active = false;
-        let peer = self.open_peer.clone();
-        if peer.is_empty() {
-            let _ = host::voice_note_cancel();
-            self.sync_recording_bar(cx);
-            return;
-        }
-        if !host::voice_note_recording() {
-            self.sync_recording_bar(cx);
-            return;
-        }
-        let msg = match host::voice_note_toggle() {
-            Ok(None) => {
-                self.sync_recording_bar(cx);
-                String::new()
-            }
-            Ok(Some((duration_ms, opus))) => {
-                self.sync_recording_bar(cx);
-                if duration_ms < 400 {
-                    "Recording too short".into()
-                } else {
-                    match host::send_voice_note(&peer, duration_ms, opus) {
-                        Ok(()) => "Voice note sent".into(),
-                        Err(e) => e,
-                    }
-                }
-            }
-            Err(e) => {
-                self.sync_recording_bar(cx);
-                e
-            }
-        };
-        let sent = msg == "Voice note sent";
-        if !msg.is_empty() {
-            if sent {
-                self.show_call_line(cx, msg);
-            } else {
-                self.show_chat_error(cx, msg);
-            }
-        }
-        if sent {
-            self.refresh_transcript(cx);
-        }
-    }
-
-    pub(crate) fn cancel_voice_note(&mut self, cx: &mut Cx) {
-        self.voice_hold_active = false;
-        let _ = host::voice_note_cancel();
-        self.sync_recording_bar(cx);
-        self.show_call_line(cx, "Recording discarded".into());
-    }
-
-    /// Show/hide the recording timer strip and refresh the elapsed timer.
-    /// During hold-to-record the composer (and mic) stay visible so FingerUp lands.
-    pub(crate) fn sync_recording_bar(&mut self, cx: &mut Cx) {
-        let recording = host::voice_note_recording();
-        let hold = self.voice_hold_active && recording;
-        // Chrome only changes when recording or hold flips. Compare with what was last
-        // applied, not with the live hold flag (which may already have changed).
-        if recording != self.recording_ui || hold != self.recording_hold_ui {
-            self.recording_ui = recording;
-            self.recording_hold_ui = hold;
-            self.ui
-                .widget(cx, ids!(recording_bar))
-                .set_visible(cx, recording);
-            self.ui
-                .widget(cx, ids!(composer_row))
-                .set_visible(cx, !recording || hold);
-            self.ui
-                .widget(cx, ids!(record_discard_button))
-                .set_visible(cx, recording && !hold);
-            self.ui
-                .widget(cx, ids!(record_send_button))
-                .set_visible(cx, recording && !hold);
-            self.ui.view(cx, ids!(composer_bar)).redraw(cx);
-        }
-        if recording {
-            let ms = host::voice_note_elapsed_ms().unwrap_or(0);
-            let label = if hold {
-                i18n::trf("release_to_send", &[("time", &format_mmss(ms))])
-            } else {
-                format_mmss(ms)
-            };
-            script_eval!(cx, { ui.record_timer_label.set_text(#(label)) });
-        }
-    }
-
     /// The ⋮ menu shows and changes settings of the open contact, so it closes with the chat it was
-    /// opened in, and a voice note still being recorded for that contact is dropped. Beside the
-    /// chat list the next chat opens without going back first.
+    /// opened in, and a voice note still being recorded for that contact stops and waits there.
+    /// Beside the chat list the next chat opens without going back first.
     pub(crate) fn set_open_peer(&mut self, cx: &mut Cx, peer: String) {
         if peer != self.open_peer {
             self.set_chat_menu_open(cx, false);
-            if self.recording_ui || self.voice_hold_active {
-                self.voice_hold_active = false;
-                let _ = host::voice_note_cancel();
-                self.sync_recording_bar(cx);
-            }
+            self.keep_recording(cx);
+            self.open_peer = peer;
+            self.sync_voice_bar(cx);
         }
-        self.open_peer = peer;
     }
 
     pub(crate) fn set_chat_menu_open(&mut self, cx: &mut Cx, open: bool) {
@@ -1489,9 +1344,7 @@ impl App {
                 self.sync_newest_button(cx);
             }
         }
-        if self.recording_ui || host::voice_note_recording() {
-            self.sync_recording_bar(cx);
-        }
+        self.sync_voice_bar(cx);
         // Voice-note play progress (VOICE_MESSAGES_PLAN optional progress follow-up).
         match host::voice_play_progress() {
             Some((_, elapsed, _)) => {

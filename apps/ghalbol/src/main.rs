@@ -31,6 +31,7 @@ mod app_message;
 mod app_old_messages;
 mod app_only_chat;
 mod app_shell;
+mod app_voice_note;
 mod page_drag;
 mod pane_divider;
 
@@ -40,6 +41,7 @@ use makepad_widgets::*;
 use ghalbol_core::host::{self, UnlockedSession};
 use app_call::{AfterQuestion, CallScreen};
 use app_chat_list::ListFilter;
+use app_voice_note::VoiceNotes;
 use hub_history::*;
 use env_load::*;
 
@@ -325,15 +327,9 @@ pub struct App {
     /// Nav WebP marks loaded once into rail Image widgets.
     #[rust]
     nav_icons_loaded: bool,
-    /// Last recording-bar visibility we applied (avoids redraw spam).
+    /// Voice notes being recorded or waiting to be sent.
     #[rust]
-    recording_ui: bool,
-    /// Mic finger/mouse is down for hold-to-record (release-on-mic sends, slide-off cancels).
-    #[rust]
-    voice_hold_active: bool,
-    /// Hold state last applied to the recording chrome (pairs with `recording_ui`).
-    #[rust]
-    recording_hold_ui: bool,
+    voice: VoiceNotes,
     /// Voice-note playback was active on the previous poll (drives progress refresh).
     #[rust]
     voice_playing_ui: bool,
@@ -443,7 +439,9 @@ impl App {
             if self.only_chat {
                 self.sync_only_chat(cx);
             }
+            self.show_voice_bar_again(cx);
         }
+        self.watch_voice_slide(cx, event);
         if self.namespace.is_empty() {
             self.namespace = host::default_app_namespace();
             self.begin_new_account();

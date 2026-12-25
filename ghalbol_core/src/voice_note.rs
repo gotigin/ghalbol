@@ -114,13 +114,10 @@ pub fn voice_note_toggle() -> Result<Option<(u32, Vec<u8>)>, String> {
     Ok(None)
 }
 
-fn play_stop() -> &'static AtomicBool {
-    static STOP: AtomicBool = AtomicBool::new(false);
-    &STOP
-}
-
 struct PlayingSlot {
     path: String,
+    /// Ends this playback only: a note started right after it must not let it go on.
+    stop: Arc<AtomicBool>,
     started: Instant,
     duration_ms: u32,
 }
@@ -141,9 +138,9 @@ pub fn voice_play_progress() -> Option<(String, u32, u32)> {
 /// Stop a voice note that is playing.
 pub fn stop_voice_play() {
     if let Ok(mut current) = playing_slot().lock()
-        && current.take().is_some()
+        && let Some(playing) = current.take()
     {
-        play_stop().store(true, Ordering::Relaxed);
+        playing.stop.store(true, Ordering::Relaxed);
     }
 }
 
@@ -179,27 +176,40 @@ fn play_opus_file_inner(
     sender_pk: Option<String>,
     message_id: Option<String>,
 ) -> Result<bool, String> {
-    let path = path.trim().to_string();
-    let bytes = read_voice_file(&path)?;
-    if let Ok(mut current) = playing_slot().lock() {
-        if current.as_ref().is_some_and(|s| s.path == path) {
-            play_stop().store(true, Ordering::Relaxed);
-            *current = None;
-            return Ok(false);
-        }
+    let path = path.trim();
+    play_opus(path, &read_voice_file(path)?, sender_pk, message_id)
+}
+
+/// Play a note that is only in memory, or stop it when it plays. `name` stands for its path in
+/// [`voice_play_progress`].
+pub fn play_opus_bytes(name: &str, opus: &[u8]) -> Result<bool, String> {
+    play_opus(name, opus, None, None)
+}
+
+fn play_opus(
+    path: &str,
+    bytes: &[u8],
+    sender_pk: Option<String>,
+    message_id: Option<String>,
+) -> Result<bool, String> {
+    let path = path.to_string();
+    let same = voice_play_progress().is_some_and(|(playing, ..)| playing == path);
+    stop_voice_play();
+    if same {
+        return Ok(false);
     }
-    play_stop().store(false, Ordering::Relaxed);
-    let pcm = decode_opus_blob_to_pcm(&bytes)?;
+    let stop = Arc::new(AtomicBool::new(false));
+    let pcm = decode_opus_blob_to_pcm(bytes)?;
     let samples = pcm.len();
     let duration_ms = voice_msg_v1::duration_ms_from_pcm_len(samples).max(1);
     if let Ok(mut current) = playing_slot().lock() {
         *current = Some(PlayingSlot {
             path: path.clone(),
+            stop: Arc::clone(&stop),
             started: Instant::now(),
             duration_ms,
         });
     }
-    let path_for_clear = path.clone();
     let receipt_peer = sender_pk;
     let receipt_mid = message_id;
     thread::spawn(move || {
@@ -218,7 +228,7 @@ fn play_opus_file_inner(
             // 1.9 s note off after 1.2 s.
             let play_ms = samples.saturating_mul(1000) / SAMPLE_RATE_HZ.max(1) as usize;
             for _ in 0..(play_ms / 100).saturating_add(3) {
-                if play_stop().load(Ordering::Relaxed) {
+                if stop.load(Ordering::Relaxed) {
                     stopped_early = true;
                     break;
                 }
@@ -228,10 +238,9 @@ fn play_opus_file_inner(
         }
         let mut natural_complete = false;
         if let Ok(mut current) = playing_slot().lock() {
-            if current.as_ref().is_some_and(|s| s.path == path_for_clear) {
+            if current.as_ref().is_some_and(|s| Arc::ptr_eq(&s.stop, &stop)) {
                 *current = None;
-                natural_complete =
-                    audible && !stopped_early && !play_stop().load(Ordering::Relaxed);
+                natural_complete = audible && !stopped_early;
             }
         }
         if natural_complete {

@@ -4,7 +4,6 @@
 //! screen, so every way that opens a locked app also ends this. Kept in memory only: an app that
 //! starts again asks for the password anyway.
 use makepad_widgets::*;
-use ghalbol_core::host;
 use crate::App;
 use crate::i18n;
 
@@ -44,7 +43,7 @@ impl App {
         }
         self.close_message_menu(cx);
         self.set_reply(cx, None);
-        self.drop_recording(cx);
+        self.keep_recording(cx);
         self.release_composer_key_focus(cx);
         self.only_chat = true;
         self.sync_only_chat(cx);
@@ -84,14 +83,5 @@ impl App {
         }
         self.show_chat_rows(cx);
         self.ui.view(cx, ids!(chat_col)).redraw(cx);
-    }
-
-    /// A voice note that is being recorded is thrown away.
-    pub(crate) fn drop_recording(&mut self, cx: &mut Cx) {
-        if self.recording_ui || self.voice_hold_active || host::voice_note_recording() {
-            self.voice_hold_active = false;
-            let _ = host::voice_note_cancel();
-            self.sync_recording_bar(cx);
-        }
     }
 }
