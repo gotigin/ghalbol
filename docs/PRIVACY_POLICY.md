@@ -83,6 +83,8 @@ When you send a **chat message**:
 
 **Signatures:** Each message you send carries your digital signature. It is stored with the message on your device and on the recipient's device, inside the encrypted part, so our servers don't see it. It lets the recipient be sure the message is from you, and it could also let them prove to others what you wrote. Deleting a message for everyone also asks the recipient's app to erase its signature.
 
+**Large files** (above about 2 MB) don't go to the mailbox; it gets only an encrypted note about them, for a photo with a small picture. They go straight from one device to the other: on the same local network, and in versions of the app that can do it, also over the internet. In those versions, if the two devices can't reach each other directly, if one side hides its address, or if you are not in each other's contacts, a file of up to 50 MB can pass through our bridge. It stays encrypted, and the bridge stores nothing. Until both devices are online, the file stays on yours.
+
 When you place a **voice or video call**:
 
 1. Signaling and media use **native connect** (direct on LAN when possible, otherwise the coord byte bridge).
@@ -124,9 +126,9 @@ Registration uses a **challenge–response**: you sign a server nonce with your 
 
 Calls use **native encrypted media** over native connect (`/ghalbol/call/1.0.0` for voice, `/ghalbol/call-video/1.0.0` for video). **Call signaling** (invite, accept, hangup, video on/off) is exchanged over the **native connect** path, not through the delivery mailbox. **Chat text** uses the delivery server.
 
-Media is intended to flow **peer-to-peer** (direct over the internet or LAN, or through the coord byte bridge when no direct path works). **Who sees your IP address:** only people in your contacts, during a call. Calls with anyone else go through our bridge, so they do not see it. **Hide my address** in Settings sends all calls through the bridge, and the same switch in a contact's menu does so for that contact; the contact is not told. Calls through the bridge stay end-to-end encrypted, and the bridge sees the IP address of both devices. On a shared Wi-Fi the app announces itself so that contacts there can connect directly, unless Hide my address in Settings is on.
+Media is intended to flow **peer-to-peer** (direct over the internet or LAN, or through the coord byte bridge when no direct path works). **Who sees your IP address:** only people in your contacts, during a call or while a large file goes straight between your devices. Calls and files with anyone else go through our bridge, so they do not see it. **Hide my address** in Settings sends all calls and files between devices through the bridge, and the same switch in a contact's menu does so for that contact; the contact is not told. Calls through the bridge stay end-to-end encrypted, and the bridge sees the IP address of both devices. On a shared Wi-Fi the app announces itself so that contacts there can connect directly, unless Hide my address in Settings is on.
 
-To find a direct path, the two devices of an answered call exchange their IP addresses in an encrypted message, and each asks the coordination server which public address it is seen at. The server does not store that question. We do not operate a media server that decrypts call content.
+To find a direct path, the two devices of an answered call or a large file exchange their IP addresses in an encrypted message, and each asks the coordination server which public address it is seen at. The server does not store that question. We do not operate a media server that decrypts call content.
 
 ---
 
