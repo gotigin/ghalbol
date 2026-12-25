@@ -453,4 +453,6 @@ live_on	Live: آپ جو لکھتے ہیں، {name} اسے دیکھتے ہیں۔
 live_ended	{name} نے Live ختم کر دیا۔
 live_no_way	Live کے لیے براہِ راست کنکشن چاہیے، جو ابھی نہیں ہے۔
 live_talk	بات کرنے کے لیے دبائے رکھیں
+live_speaks	{name} بات کر رہے ہیں
+live_declined	{name} ابھی Live نہیں ہو سکتے۔
 msg_live_hidden	آپ کا پتا چھپا ہو تو Live ممکن نہیں۔

@@ -475,4 +475,6 @@ live_on	Live: i thu ziah chu {name} hian a hmu.
 live_ended	{name} hian Live a titawp ta.
 live_no_way	Live hian inzawmna direct a mamawh a, tunah a awm lo.
 live_talk	Tawng turin hmet reng rawh
+live_speaks	{name} a tawng mek
+live_declined	{name} hi tunah Live thei lo.
 msg_live_hidden	I address thup a nih laiin Live a theih loh.

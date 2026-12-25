@@ -453,4 +453,6 @@ live_on	Live: {name} sér það sem þú skrifar.
 live_ended	{name} lauk Live.
 live_no_way	Live þarf beina tengingu og hún er ekki til staðar núna.
 live_talk	Haltu inni til að tala
+live_speaks	{name} talar
+live_declined	{name} getur ekki farið í Live núna.
 msg_live_hidden	Live er ekki hægt á meðan vistfangið þitt er falið.

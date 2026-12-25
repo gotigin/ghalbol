@@ -453,4 +453,6 @@ live_on	Live: {name} redz, ko rakstāt.
 live_ended	{name} beidza Live.
 live_no_way	Live vajag tiešu savienojumu, bet pašlaik tā nav.
 live_talk	Turiet, lai runātu
+live_speaks	{name} runā
+live_declined	{name} tagad nevar ieslēgt Live.
 msg_live_hidden	Live nav iespējams, kamēr jūsu adrese ir paslēpta.

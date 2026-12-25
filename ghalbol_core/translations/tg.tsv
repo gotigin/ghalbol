@@ -453,4 +453,6 @@ live_on	Live: {name} он чиро, ки менависед, мебинад.
 live_ended	{name} Live-ро анҷом дод.
 live_no_way	Ба Live пайвасти мустақим лозим аст, ҳоло он нест.
 live_talk	Барои гап задан пахш карда истед
+live_speaks	{name} гап мезанад
+live_declined	{name} ҳоло Live-ро фаъол карда наметавонад.
 msg_live_hidden	То нишонии шумо пинҳон аст, Live имконнопазир аст.

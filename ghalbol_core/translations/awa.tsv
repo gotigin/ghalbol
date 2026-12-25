@@ -453,4 +453,6 @@ live_on	Live: जौन आप लिखत हौ, {name} देखत है�
 live_ended	{name} Live बंद कइ दिहिन।
 live_no_way	Live खातिर सीधा कनेक्शन चाही, अबहिन नाहीं है।
 live_talk	बोलै खातिर दबाए रहा
+live_speaks	{name} बोलत हैं
+live_declined	{name} अबहीं Live नाहीं होइ सकत हैं।
 msg_live_hidden	पता छुपा होय तौ Live नाहीं होइ सकत।

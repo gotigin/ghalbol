@@ -475,4 +475,6 @@ live_on	Live: {name} ხედავს, რას წერთ.
 live_ended	{name}: Live დასრულდა.
 live_no_way	Live-ს პირდაპირი კავშირი სჭირდება და ახლა ის არ არის.
 live_talk	სალაპარაკოდ დააჭირეთ და გეჭიროთ
+live_speaks	{name} საუბრობს
+live_declined	{name} ახლა ვერ ჩართავს Live-ს.
 msg_live_hidden	Live შეუძლებელია, სანამ თქვენი მისამართი დამალულია.

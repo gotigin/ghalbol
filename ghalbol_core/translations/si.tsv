@@ -475,4 +475,6 @@ live_on	Live: ඔබ ලියන දේ {name} දකී.
 live_ended	{name} Live අවසන් කළා.
 live_no_way	Live සඳහා සෘජු සම්බන්ධතාවක් අවශ්‍යයි, දැන් එය නැත.
 live_talk	කතා කිරීමට ඔබාගෙන සිටින්න
+live_speaks	{name} කතා කරයි
+live_declined	{name}ට දැන් Live විය නොහැක.
 msg_live_hidden	ඔබේ ලිපිනය සඟවා ඇති විට Live කළ නොහැක.

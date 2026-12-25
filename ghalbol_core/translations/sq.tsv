@@ -475,4 +475,6 @@ live_on	Live: {name} sheh çfarë shkruani.
 live_ended	{name} e mbylli Live.
 live_no_way	Live kërkon një lidhje të drejtpërdrejtë, dhe tani nuk ka.
 live_talk	Mbajeni shtypur për të folur
+live_speaks	{name} po flet
+live_declined	{name} nuk mund ta ndezë Live tani.
 msg_live_hidden	Live nuk është i mundur ndërsa adresa juaj është e fshehur.

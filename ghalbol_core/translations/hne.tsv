@@ -453,4 +453,6 @@ live_on	Live: तुमन जेन लिखत हव, {name} देखत �
 live_ended	{name} Live ला बंद कर दिस।
 live_no_way	Live बर सीधा कनेक्शन चाही, अभी नइ हे।
 live_talk	गोठियाय बर दबाय रखव
+live_speaks	{name} गोठियात हे
+live_declined	{name} अभी Live नइ हो सकय।
 msg_live_hidden	पता लुके रहे ले Live नइ हो सकय।

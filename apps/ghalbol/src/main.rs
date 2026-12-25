@@ -438,8 +438,10 @@ impl AppMain for App {
     }
 
     fn handle_event(&mut self, cx: &mut Cx, event: &Event) {
+        self.watch_live_finger(event);
         self.on_event(cx, event);
         self.hold_lock(cx);
+        self.keep_talking(cx);
     }
 }
 
@@ -458,7 +460,7 @@ impl App {
             }
             self.show_voice_bar_again(cx);
             self.show_chat_title(cx);
-            host::live_stop_talking();
+            self.stop_live_talk(cx);
             self.show_live_bar(cx);
             self.painted_notice.clear();
         }

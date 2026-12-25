@@ -475,4 +475,6 @@ live_on	Live: थे जको लिखो, {name} देखै।
 live_ended	{name} Live बंद कर दियो।
 live_no_way	Live सारू सीधो कनेक्शन चाईजै, अबार कोनी।
 live_talk	बोलण सारू दबायां राखो
+live_speaks	{name} बोल रिया है
+live_declined	{name} अबार Live कोनी हो सकै।
 msg_live_hidden	पतो लुक्योड़ो हुवै जद Live कोनी हो सकै।

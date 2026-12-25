@@ -475,4 +475,6 @@ live_on	Live: {name} เห็นสิ่งที่คุณพิมพ์
 live_ended	{name} จบ Live แล้ว
 live_no_way	Live ต้องใช้การเชื่อมต่อโดยตรง ซึ่งตอนนี้ไม่มี
 live_talk	กดค้างไว้เพื่อพูด
+live_speaks	{name} กำลัง​พูด
+live_declined	{name} ยัง Live ไม่​ได้​ใน​ตอน​นี้
 msg_live_hidden	ใช้ Live ไม่ได้ขณะที่ซ่อนที่อยู่ของคุณ

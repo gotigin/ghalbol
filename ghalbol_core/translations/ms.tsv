@@ -453,4 +453,6 @@ live_on	Live: {name} melihat apa yang anda tulis.
 live_ended	{name} menamatkan Live.
 live_no_way	Live memerlukan sambungan terus, dan sekarang tiada.
 live_talk	Tahan untuk bercakap
+live_speaks	{name} sedang bercakap
+live_declined	{name} tidak boleh Live sekarang.
 msg_live_hidden	Live tidak boleh digunakan semasa alamat anda disembunyikan.

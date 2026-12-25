@@ -475,4 +475,6 @@ live_on	Live: {name} vidí, co píšete.
 live_ended	{name}: Live skončilo.
 live_no_way	Live potřebuje přímé spojení a to teď není.
 live_talk	Podržte a mluvte
+live_speaks	{name} mluví
+live_declined	{name} teď nemůže zapnout Live.
 msg_live_hidden	Live není možné, dokud je vaše adresa skrytá.

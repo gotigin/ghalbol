@@ -453,4 +453,6 @@ live_on	Live - သင်ရေးနေသည်ကို {name} မြင်န
 live_ended	{name} က Live ကို အဆုံးသတ်လိုက်သည်။
 live_no_way	Live အတွက် တိုက်ရိုက်ချိတ်ဆက်မှု လိုသည်၊ ယခု မရှိပါ။
 live_talk	စကားပြောရန် ဖိထားပါ
+live_speaks	{name} စကား​ပြော​နေ​သည်
+live_declined	{name} သည် ယခု Live မ​လုပ်​နိုင်​ပါ။
 msg_live_hidden	သင့်လိပ်စာကို ဖျောက်ထားစဉ် Live မသုံးနိုင်ပါ။

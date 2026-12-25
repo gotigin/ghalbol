@@ -475,4 +475,6 @@ live_on	Live: {name} wuu arkaa waxaad qorayso.
 live_ended	{name} wuu dhammeeyey Live.
 live_no_way	Live wuxuu u baahan yahay xiriir toos ah, hadda ma jiro.
 live_talk	Hay si aad u hadasho
+live_speaks	{name} ayaa hadlaya
+live_declined	{name} hadda ma geli karo Live.
 msg_live_hidden	Live suurtagal ma aha inta cinwaankaagu qarsoon yahay.

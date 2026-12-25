@@ -475,4 +475,6 @@ live_on	Live: η άλλη πλευρά ({name}) βλέπει ό,τι γράφε�
 live_ended	Το Live τερματίστηκε ({name}).
 live_no_way	Το Live χρειάζεται απευθείας σύνδεση και τώρα δεν υπάρχει.
 live_talk	Κρατήστε πατημένο για ομιλία
+live_speaks	Μιλάει: {name}
+live_declined	Το Live δεν είναι δυνατό τώρα ({name}).
 msg_live_hidden	Το Live δεν είναι δυνατό όσο η διεύθυνσή σας είναι κρυμμένη.

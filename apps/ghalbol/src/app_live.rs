@@ -3,7 +3,8 @@
 //!
 //! It is on only while its chat is on the screen, and nothing of it is kept.
 
-use ghalbol_core::host::{self, LiveEnd, LiveStanding, LiveView};
+use ghalbol_core::host::{self, LiveEnd, LiveMicrophone, LiveStanding, LiveView};
+use makepad_widgets::event::TouchState;
 use makepad_widgets::*;
 
 use crate::App;
@@ -25,6 +26,88 @@ pub(crate) struct LiveChat {
     /// The bar as it is on screen.
     painted: Painted,
     invited_by: Vec<String>,
+    hold: Hold,
+    /// The finger holds "Hold to talk".
+    talk: Talk,
+}
+
+/// The one finger or mouse button that is known to be down.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Finger {
+    Mouse,
+    Touch(u64),
+}
+
+#[derive(Default)]
+struct Hold {
+    finger: Option<Finger>,
+    /// See [`host::touches_lost`].
+    lost: i32,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+enum Talk {
+    #[default]
+    No,
+    /// The other person speaks; ours begins when they have finished.
+    Waits,
+    Speaks,
+}
+
+impl Hold {
+    /// Every event passes here before anything else hears of it. When in doubt no finger is down.
+    fn watch(&mut self, event: &Event) {
+        match event {
+            Event::MouseDown(e) => self.finger = e.button.is_primary().then_some(Finger::Mouse),
+            Event::TouchUpdate(e) => self.touches(e.touches.iter().map(|t| (t.uid, t.state))),
+            Event::MouseUp(_)
+            | Event::ClearHover
+            | Event::BackPressed { .. }
+            | Event::WindowLostFocus(_)
+            | Event::Pause
+            | Event::Background
+            | Event::Shutdown => self.finger = None,
+            _ => {}
+        }
+    }
+
+    fn touches(&mut self, touches: impl Iterator<Item = (u64, TouchState)>) {
+        let touches: Vec<_> = touches.collect();
+        self.finger = match touches[..] {
+            // A second finger beside the first one, or in the place of one that was lost, is not it.
+            [(uid, TouchState::Start)] => Some(Finger::Touch(uid)),
+            _ => self.finger.filter(|finger| {
+                touches.iter().any(|&(uid, state)| {
+                    *finger == Finger::Touch(uid) && matches!(state, TouchState::Move | TouchState::Stable)
+                })
+            }),
+        };
+    }
+
+    /// `lost`: how often Android has taken the fingers away so far.
+    fn is_down(&mut self, lost: i32) -> bool {
+        if lost != self.lost {
+            self.lost = lost;
+            self.finger = None;
+        }
+        self.finger.is_some()
+    }
+}
+
+/// What comes next for a finger on the button. `allowed`: it is still there, and nothing else has
+/// come in front of the chat.
+fn next_talk(talk: Talk, allowed: bool, microphone: LiveMicrophone, theirs: bool) -> Talk {
+    match talk {
+        _ if !allowed => Talk::No,
+        Talk::No => Talk::No,
+        Talk::Waits if theirs => Talk::Waits,
+        Talk::Waits => Talk::Speaks,
+        Talk::Speaks if microphone != LiveMicrophone::Off => Talk::Speaks,
+        // Both began at once, and it is the other person's turn.
+        Talk::Speaks if theirs => Talk::Waits,
+        // It closed by itself: a new press is needed.
+        Talk::Speaks => Talk::No,
+    }
 }
 
 #[derive(Default, PartialEq)]
@@ -34,6 +117,8 @@ struct Painted {
     words: String,
     agree: bool,
     talk: Option<String>,
+    /// Our microphone is open: said in red over the button.
+    microphone: bool,
 }
 
 fn tail(words: &str, lines: usize) -> String {
@@ -47,7 +132,7 @@ fn tail(words: &str, lines: usize) -> String {
 }
 
 /// `arrived`: the last message of the other person. `cramped`: the keyboard leaves little room.
-fn paint(view: &LiveView, name: &str, arrived: Option<&str>, cramped: bool) -> Painted {
+fn paint(view: &LiveView, name: &str, arrived: Option<&str>, microphone: LiveMicrophone, cramped: bool) -> Painted {
     let named = |key: &str| i18n::trf(key, &[("name", name)]);
     let line = match view.standing {
         LiveStanding::Off | LiveStanding::Ended(_) => return Painted::default(),
@@ -64,7 +149,12 @@ fn paint(view: &LiveView, name: &str, arrived: Option<&str>, cramped: bool) -> P
         line,
         words: tail(words, if cramped { LINES_CRAMPED } else { LINES }),
         agree: view.standing == LiveStanding::Invited,
-        talk: (on && !cramped).then(|| if view.talking { format!("\u{f028}   {name}") } else { i18n::tr("live_talk") }),
+        talk: (on && !cramped).then(|| if view.talking {
+            format!("\u{f028}   {}", named("live_speaks"))
+        } else {
+            i18n::tr("live_talk")
+        }),
+        microphone: on && !cramped && microphone == LiveMicrophone::On,
     }
 }
 
@@ -73,6 +163,8 @@ impl App {
         for id in [ids!(menu_live_button), ids!(live_agree_button)] {
             self.ui.button(cx, id).set_text(cx, &i18n::tr("live_start"));
         }
+        let on = format!("\u{f130}   {}", i18n::tr("msg_microphone_on"));
+        self.ui.label(cx, ids!(live_microphone_line)).set_text(cx, &on);
     }
 
     pub(crate) fn on_live_actions(&mut self, cx: &mut Cx, actions: &Actions) {
@@ -95,13 +187,13 @@ impl App {
             self.talk_live(cx);
         }
         if talk.clicked(actions) || talk.released(actions) {
-            host::live_stop_talking();
+            self.stop_live_talk(cx);
         }
     }
 
     fn talk_live(&mut self, cx: &mut Cx) {
-        // One at a time: the speaker of this device would come back through its microphone.
-        if host::live_view(&self.open_peer).talking {
+        // A press from the keyboard holds nothing.
+        if !self.live_chat.hold.is_down(host::touches_lost()) {
             return;
         }
         if self.call_open || host::voice_note_recording() {
@@ -112,9 +204,68 @@ impl App {
             return;
         }
         host::stop_voice_play();
-        if let Err(e) = host::live_talk(&self.open_peer) {
-            self.show_chat_error(cx, e);
+        // One at a time: the speaker of this device would come back through its microphone.
+        self.live_chat.talk = Talk::Waits;
+        self.keep_talking(cx);
+    }
+
+    /// Before anything else hears of an event.
+    pub(crate) fn watch_live_finger(&mut self, event: &Event) {
+        self.live_chat.hold.watch(event);
+    }
+
+    /// After every event, and at least with every poll: the microphone is open only while a finger
+    /// is known to hold the button and nothing has come in front of it.
+    pub(crate) fn keep_talking(&mut self, cx: &mut Cx) {
+        if self.live_chat.painted.talk.is_none() && self.live_chat.talk == Talk::No {
+            return;
         }
+        // Also before a press, so that a touch lost earlier does not count against it.
+        let held = self.live_chat.hold.is_down(host::touches_lost());
+        if self.live_chat.talk == Talk::No {
+            return;
+        }
+        let allowed = held
+            && self.live_in_sight()
+            && !self.call_open
+            && !self.ui_locked
+            && !self.only_chat
+            && !self.chat_menu_open
+            && self.message_menu.is_empty()
+            && self.live_chat.painted.talk.is_some();
+        let view = host::live_view(&self.open_peer);
+        let before = self.live_chat.talk;
+        let next = next_talk(before, allowed && view.is_on(), host::live_microphone(), view.talking);
+        if next == Talk::No {
+            self.stop_live_talk(cx);
+            return;
+        }
+        self.live_chat.talk = next;
+        match (before, next) {
+            (Talk::Waits, Talk::Speaks) => {
+                host::live_talk(&self.open_peer);
+                self.sync_live(cx);
+            }
+            (_, Talk::Speaks) => host::live_still_held(),
+            _ => {}
+        }
+    }
+
+    pub(crate) fn stop_live_talk(&mut self, cx: &mut Cx) {
+        host::live_stop_talking();
+        if self.live_chat.talk != Talk::No {
+            self.live_chat.talk = Talk::No;
+            // It may never hear that the finger is gone.
+            self.ui.button(cx, ids!(live_talk_button)).reset_hover(cx);
+        }
+        if self.live_chat.painted.microphone {
+            self.live_chat.painted.microphone = false;
+            self.show_live_bar(cx);
+        }
+    }
+
+    fn live_in_sight(&self) -> bool {
+        self.page.is_empty() && self.hub_tab == 0 && (self.shell_split || self.narrow_show_room)
     }
 
     /// A finger that begins on "Hold to talk" does not leave the chat.
@@ -142,8 +293,10 @@ impl App {
             self.live_chat.invited_by = invited_by;
             self.roster_ver = u64::MAX;
         }
-        let in_sight = self.page.is_empty() && self.hub_tab == 0 && (self.shell_split || self.narrow_show_room);
-        if !in_sight || self.only_chat {
+        if let Some(e) = host::take_live_refused() {
+            self.show_chat_error(cx, e);
+        }
+        if !self.live_in_sight() || self.only_chat {
             self.end_live();
         }
         let view = host::live_view(&self.open_peer);
@@ -153,13 +306,14 @@ impl App {
             host::end_live(&self.open_peer);
             let told = match why {
                 LiveEnd::OtherSide => i18n::trf("live_ended", &[("name", &name)]),
+                LiveEnd::Declined => i18n::trf("live_declined", &[("name", &name)]),
                 LiveEnd::NoAnswer => i18n::trf("msg_call_no_answer", &[("kind", "Live")]),
                 LiveEnd::NoDirectWay => i18n::tr("live_no_way"),
             };
             self.show_call_line(cx, told);
         }
         let arrived = self.chat_rows.iter().rev().find_map(|row| row.inbound_text());
-        let bar = paint(&view, &name, arrived, self.cramped);
+        let bar = paint(&view, &name, arrived, host::live_microphone(), self.cramped);
         if bar != self.live_chat.painted {
             self.live_chat.painted = bar;
             self.show_live_bar(cx);
@@ -189,6 +343,7 @@ impl App {
             (ids!(live_agree_button), bar.agree),
             (ids!(live_words), !bar.words.is_empty()),
             (ids!(live_talk_button), bar.talk.is_some()),
+            (ids!(live_microphone), bar.microphone),
         ] {
             self.ui.widget(cx, id).set_visible(cx, shown);
         }
@@ -224,14 +379,100 @@ mod tests {
 
     #[test]
     fn the_bar_shows_what_can_be_done() {
-        assert!(!paint(&view(LiveStanding::Off, "", false), "Kim", None, false).shown);
-        let invited = paint(&view(LiveStanding::Invited, "", false), "Kim", None, false);
+        assert!(!paint(&view(LiveStanding::Off, "", false), "Kim", None, LiveMicrophone::Off, false).shown);
+        let invited = paint(&view(LiveStanding::Invited, "", false), "Kim", None, LiveMicrophone::Off, false);
         assert!(invited.agree && invited.talk.is_none() && invited.line.contains("Kim"));
         let on = view(LiveStanding::On, "hello ", true);
-        assert_eq!(paint(&on, "Kim", Some("before"), false).words, "hello");
-        assert_eq!(paint(&on, "Kim", Some("hello"), false).words, "", "the message has arrived");
-        assert!(paint(&on, "Kim", None, false).talk.unwrap().contains("Kim"));
-        let cramped = paint(&LiveView { words: "1\n2\n3".into(), ..on }, "Kim", None, true);
-        assert!(cramped.talk.is_none() && cramped.words == "… 2\n3");
+        assert_eq!(paint(&on, "Kim", Some("before"), LiveMicrophone::Off, false).words, "hello");
+        assert_eq!(paint(&on, "Kim", Some("hello"), LiveMicrophone::Off, false).words, "", "the message has arrived");
+        assert!(paint(&on, "Kim", None, LiveMicrophone::Off, false).talk.unwrap().contains("Kim"));
+        let quiet = view(LiveStanding::On, "", false);
+        assert!(!paint(&quiet, "Kim", None, LiveMicrophone::Opening, false).microphone, "it hears nothing yet");
+        assert!(paint(&quiet, "Kim", None, LiveMicrophone::On, false).microphone);
+        let cramped = paint(&LiveView { words: "1\n2\n3".into(), ..on }, "Kim", None, LiveMicrophone::On, true);
+        assert!(cramped.talk.is_none() && !cramped.microphone && cramped.words == "… 2\n3");
+    }
+
+    fn mouse_down(button: MouseButton) -> Event {
+        Event::MouseDown(event::MouseDownEvent {
+            abs: dvec2(1.0, 1.0),
+            button,
+            window_id: CxWindowPool::id_zero(),
+            modifiers: KeyModifiers::default(),
+            handled: Default::default(),
+            time: 0.0,
+        })
+    }
+
+    fn held() -> Hold {
+        let mut hold = Hold::default();
+        hold.watch(&mouse_down(MouseButton::PRIMARY));
+        assert!(hold.is_down(0));
+        hold
+    }
+
+    #[test]
+    fn whatever_takes_the_finger_away_is_noticed() {
+        let window = CxWindowPool::id_zero();
+        let up = Event::MouseUp(event::MouseUpEvent {
+            abs: dvec2(900.0, 900.0),
+            button: MouseButton::PRIMARY,
+            window_id: window,
+            modifiers: KeyModifiers::default(),
+            time: 0.0,
+        });
+        for gone in [up, Event::WindowLostFocus(window), Event::Pause, Event::Background, Event::Shutdown] {
+            let mut hold = held();
+            hold.watch(&Event::Signal);
+            assert!(hold.is_down(0));
+            hold.watch(&gone);
+            assert!(!hold.is_down(0), "{gone:?}");
+        }
+        let mut hold = held();
+        assert!(!hold.is_down(1), "Android took it away");
+        hold.watch(&mouse_down(MouseButton::PRIMARY));
+        assert!(hold.is_down(1), "the next one counts again");
+        let mut hold = Hold::default();
+        assert!(!hold.is_down(5));
+        hold.watch(&mouse_down(MouseButton::PRIMARY));
+        assert!(hold.is_down(5), "lost before this press");
+        hold.watch(&mouse_down(MouseButton::SECONDARY));
+        assert!(!hold.is_down(1));
+    }
+
+    #[test]
+    fn a_finger_counts_until_it_is_lifted_lost_or_replaced() {
+        use TouchState::{Move, Stable, Start, Stop};
+        let after = |updates: &[&[(u64, TouchState)]]| {
+            let mut hold = Hold::default();
+            for touches in updates {
+                hold.touches(touches.iter().copied());
+            }
+            hold.finger
+        };
+        let first = Some(Finger::Touch(1));
+        assert_eq!(after(&[&[(1, Start)]]), first);
+        assert_eq!(after(&[&[(1, Start)], &[(1, Move)], &[(1, Stable)]]), first);
+        assert_eq!(after(&[&[(1, Start)], &[(1, Move), (2, Start)], &[(1, Move), (2, Stop)]]), first);
+        assert_eq!(after(&[&[(1, Start)], &[(1, Stop)]]), None);
+        assert_eq!(after(&[&[(1, Start)], &[(1, Move), (2, Start)], &[(1, Stop), (2, Move)], &[(2, Move)]]), None);
+        assert_eq!(after(&[&[(1, Start)], &[(2, Move)]]), None, "it is not there any more");
+        assert_eq!(after(&[&[(1, Move)]]), None, "nobody saw it come");
+    }
+
+    #[test]
+    fn one_speaks_at_a_time_and_only_with_a_finger_on_the_button() {
+        use LiveMicrophone::{Off, On, Opening};
+        assert_eq!(next_talk(Talk::Waits, true, Off, false), Talk::Speaks);
+        for microphone in [Opening, On] {
+            assert_eq!(next_talk(Talk::Speaks, true, microphone, false), Talk::Speaks);
+        }
+        assert_eq!(next_talk(Talk::Waits, true, Off, true), Talk::Waits, "their turn");
+        assert_eq!(next_talk(Talk::Speaks, true, Off, true), Talk::Waits, "both began at once");
+        assert_eq!(next_talk(Talk::Speaks, true, Off, false), Talk::No, "it closed by itself");
+        for talk in [Talk::No, Talk::Waits, Talk::Speaks] {
+            assert_eq!(next_talk(talk, false, On, false), Talk::No);
+        }
+        assert_eq!(next_talk(Talk::No, true, Off, false), Talk::No, "never without a press");
     }
 }

@@ -475,4 +475,6 @@ live_on	Live: {name} ser, hvad du skriver.
 live_ended	{name} afsluttede Live.
 live_no_way	Live kræver en direkte forbindelse, og den er der ikke lige nu.
 live_talk	Hold nede for at tale
+live_speaks	{name} taler
+live_declined	{name} kan ikke gå Live nu.
 msg_live_hidden	Live er ikke muligt, mens din adresse er skjult.

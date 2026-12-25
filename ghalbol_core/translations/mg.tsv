@@ -475,4 +475,6 @@ live_on	Live: hitan'i {name} izay soratanao.
 live_ended	Nofaranan'i {name} ny Live.
 live_no_way	Mila fifandraisana mivantana ny Live, ary tsy misy izao.
 live_talk	Tsindrio tsy avela mba hitenenana
+live_speaks	Miteny i {name}
+live_declined	Tsy afaka mandeha Live i {name} izao.
 msg_live_hidden	Tsy azo atao ny Live raha mbola miafina ny adiresinao.

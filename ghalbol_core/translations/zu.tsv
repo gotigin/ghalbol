@@ -475,4 +475,6 @@ live_on	Live: u-{name} uyakubona okubhalayo.
 live_ended	U-{name} uyiqedile i-Live.
 live_no_way	I-Live idinga uxhumano oluqondile, futhi alukho manje.
 live_talk	Bamba ukuze ukhulume
+live_speaks	U-{name} uyakhuluma
+live_declined	U-{name} akakwazi ukungena ku-Live manje.
 msg_live_hidden	I-Live ayinakwenzeka ngenkathi ikheli lakho lifihliwe.

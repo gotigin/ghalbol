@@ -475,4 +475,6 @@ live_on	Live: {name} هغه څه ویني چې تاسو یې لیکئ.
 live_ended	{name} Live پای ته ورساوه.
 live_no_way	Live نېغې اړیکې ته اړتیا لري، او اوس نشته.
 live_talk	د خبرو لپاره یې کېکاږلې ونیسئ
+live_speaks	{name} خبرې کوي
+live_declined	{name} اوس Live نشي چالانولی.
 msg_live_hidden	تر څو چې ستاسو پته پټه وي، Live ممکن نه دی.

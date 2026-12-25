@@ -475,4 +475,6 @@ live_on	Live: מה שאתם כותבים גלוי אל {name}.
 live_ended	Live הסתיים על ידי {name}.
 live_no_way	Live דורש חיבור ישיר, וכרגע אין כזה.
 live_talk	החזיקו כדי לדבר
+live_speaks	הדיבור כעת של {name}
+live_declined	אי אפשר להפעיל Live עם {name} כרגע.
 msg_live_hidden	Live אינו אפשרי כשהכתובת שלכם מוסתרת.

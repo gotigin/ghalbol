@@ -351,6 +351,10 @@ impl Hub {
         let before = self.live_view_of(peer);
         let voice = locked(&peer.live).heard(said, Instant::now());
         if let Some(packet) = voice {
+            // Both pressed at the same moment: one of the two lets the other speak.
+            if !self.leads(peer) {
+                crate::live_voice::stop_talking();
+            }
             crate::live_voice::play(&packet);
         }
         if self.live_view_of(peer) != before {
@@ -1154,7 +1158,7 @@ mod tests {
         nothing_given("asked for").await;
 
         b.hub.end_live(&a_wire);
-        until("declined", || a.hub.live_view(&b_wire).standing == LiveStanding::Ended(Why::OtherSide)).await;
+        until("declined", || a.hub.live_view(&b_wire).standing == LiveStanding::Ended(Why::Declined)).await;
         nothing_given("declined").await;
 
         a.hub.start_live(&b_wire).unwrap();

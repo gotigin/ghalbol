@@ -475,4 +475,6 @@ live_on	Live: {name} na ganin abin da kake rubutawa.
 live_ended	{name} ya gama Live.
 live_no_way	Live na buƙatar haɗin kai tsaye, kuma babu shi yanzu.
 live_talk	Riƙe don yin magana
+live_speaks	{name} na magana
+live_declined	{name} ba zai iya shiga Live yanzu ba.
 msg_live_hidden	Live ba zai yiwu ba yayin da adireshinka yake a ɓoye.

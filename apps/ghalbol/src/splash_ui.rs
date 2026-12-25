@@ -1296,15 +1296,36 @@ script_mod! {
                                             draw_text.color: #0B1220
                                             draw_text.text_style.font_size: 14
                                         }
-                                        live_talk_button := Quiet{
-                                            visible: false
+                                        View{
                                             width: Fill
-                                            height: 40
+                                            height: Fit
+                                            flow: Overlay
                                             margin: Inset{right: 10. bottom: 4.}
-                                            padding: 0
-                                            draw_bg.border_radius: 20.0
-                                            draw_text.text_style.font_family: WorldFonts
-                                            text: ""
+                                            live_talk_button := Quiet{
+                                                visible: false
+                                                width: Fill
+                                                height: 40
+                                                padding: 0
+                                                draw_bg.border_radius: 20.0
+                                                draw_text.text_style.font_family: WorldFonts
+                                                text: ""
+                                            }
+                                            // Over the button, which goes on hearing the finger.
+                                            live_microphone := RoundedView{
+                                                visible: false
+                                                width: Fill
+                                                height: 40
+                                                align: Center
+                                                draw_bg.border_size: 0.0
+                                                draw_bg.border_radius: 20.0
+                                                draw_bg.color: #C62828
+                                                live_microphone_line := Label{
+                                                    width: Fit
+                                                    text: ""
+                                                    draw_text.color: #FFFFFF
+                                                    draw_text.text_style.font_size: 12
+                                                }
+                                            }
                                         }
                                     }
                                     // The message being answered.

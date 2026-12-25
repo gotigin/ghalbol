@@ -453,4 +453,6 @@ live_on	Live: {name} таны бичиж буйг харж байна.
 live_ended	{name} Live-г дуусгалаа.
 live_no_way	Live-д шууд холболт хэрэгтэй, одоо байхгүй байна.
 live_talk	Ярихын тулд дараад барина уу
+live_speaks	{name} ярьж байна
+live_declined	{name} одоо Live асаах боломжгүй байна.
 msg_live_hidden	Таны хаяг нуугдсан үед Live боломжгүй.

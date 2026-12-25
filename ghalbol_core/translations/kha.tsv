@@ -475,4 +475,6 @@ live_on	Live: {name} u iohi ia kaba phi thoh.
 live_ended	{name} u la pynkut ia ka Live.
 live_no_way	Ka Live ka donkam ia ka jingïasnoh beit, bad mynta kam don.
 live_talk	Bat ban kren
+live_speaks	{name} u dang kren
+live_declined	{name} um lah ban Live mynta.
 msg_live_hidden	Ym lah ban leh Live haba la buhrieh ia ka address jong phi.

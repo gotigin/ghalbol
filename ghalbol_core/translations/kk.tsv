@@ -475,4 +475,6 @@ live_on	Live: {name} жазғаныңызды көріп тұр.
 live_ended	{name} Live-ты аяқтады.
 live_no_way	Live үшін тікелей байланыс керек, ал қазір ол жоқ.
 live_talk	Сөйлеу үшін басып тұрыңыз
+live_speaks	{name} сөйлеп жатыр
+live_declined	{name} қазір Live қоса алмайды.
 msg_live_hidden	Мекенжайыңыз жасырын кезде Live мүмкін емес.

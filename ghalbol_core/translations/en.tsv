@@ -476,4 +476,6 @@ live_on	Live: {name} sees what you write.
 live_ended	{name} ended Live.
 live_no_way	Live needs a direct connection, and there is none right now.
 live_talk	Hold to talk
+live_speaks	{name} is speaking
+live_declined	{name} can't go live right now.
 msg_live_hidden	Live is not possible while your address is hidden.

@@ -453,4 +453,6 @@ live_on	Live: तुमी बरयतात तें {name} पळयता�
 live_ended	{name} हांणी Live सोंपयलें.
 live_no_way	Live खातीर थेट जोडणी जाय, आनी आतां ती ना.
 live_talk	उलोवपाक दामून धरात
+live_speaks	{name} उलयतात
+live_declined	{name} आतां Live जावंक शकनात.
 msg_live_hidden	तुमचो पत्तो लिपयिल्लो आसतना Live शक्य ना.

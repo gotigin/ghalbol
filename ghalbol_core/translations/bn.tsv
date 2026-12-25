@@ -453,4 +453,6 @@ live_on	Live: আপনি যা লিখছেন {name} তা দেখছ�
 live_ended	{name} Live শেষ করেছেন।
 live_no_way	Live-এর জন্য সরাসরি সংযোগ লাগে, এখন তা নেই।
 live_talk	কথা বলতে চেপে ধরে রাখুন
+live_speaks	{name} কথা বলছেন
+live_declined	{name} এখন Live হতে পারছেন না।
 msg_live_hidden	আপনার ঠিকানা লুকানো থাকলে Live সম্ভব নয়।

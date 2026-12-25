@@ -453,4 +453,6 @@ live_on	Live: {name} ýazýanyňyzy görýär.
 live_ended	{name} Live tamamlady.
 live_no_way	Live üçin göni baglanyşyk gerek, häzir bolsa ýok.
 live_talk	Gürlemek üçin basyp duruň
+live_speaks	{name} gürleýär
+live_declined	{name} häzir Live açyp bilmeýär.
 msg_live_hidden	Salgyňyz gizlinkä Live mümkin däl.

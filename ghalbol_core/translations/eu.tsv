@@ -475,4 +475,6 @@ live_on	Live: {name} idazten duzuna ikusten ari da.
 live_ended	{name}: Live amaitu du.
 live_no_way	Live-k zuzeneko konexioa behar du, eta orain ez dago.
 live_talk	Eutsi sakatuta hitz egiteko
+live_speaks	{name} hitz egiten ari da
+live_declined	{name}: orain ezin du Live piztu.
 msg_live_hidden	Live ez da posible zure helbidea ezkutatuta dagoen bitartean.

@@ -475,4 +475,6 @@ live_on	Live: qillqasqaykita {name} rikuchkan.
 live_ended	{name} Liveta tukurqun.
 live_no_way	Liveqa chiqan tinkiyta munan, kunanqa mana kanchu.
 live_talk	Rimanaykipaq ñitispa hap'iy
+live_speaks	{name} rimachkan
+live_declined	{name} kunanqa manam Live kayta atinchu.
 msg_live_hidden	Direccionniyki pakasqa kaptinqa Live mana atikunchu.

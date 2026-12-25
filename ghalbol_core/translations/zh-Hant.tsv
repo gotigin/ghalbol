@@ -475,4 +475,6 @@ live_on	Live：{name} 能看到您正在輸入的內容。
 live_ended	{name} 結束了 Live。
 live_no_way	Live 需要直接連線，目前沒有。
 live_talk	按住說話
+live_speaks	{name} 正在說話
+live_declined	{name} 現在無法進入 Live。
 msg_live_hidden	隱藏地址時無法使用 Live。

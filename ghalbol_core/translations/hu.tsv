@@ -475,4 +475,6 @@ live_on	Live: {name} látja, amit ír.
 live_ended	{name} befejezte a Live-ot.
 live_no_way	A Live-hoz közvetlen kapcsolat kell, és most nincs.
 live_talk	Tartsa nyomva a beszédhez
+live_speaks	{name} beszél
+live_declined	{name} most nem tud Live-ra váltani.
 msg_live_hidden	A Live nem lehetséges, amíg a címe rejtve van.

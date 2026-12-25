@@ -475,4 +475,6 @@ live_on	Live: {name} ohecha rehaíva.
 live_ended	{name} omohu’ã Live.
 live_no_way	Live oikotevẽ joaju direkto, ha ko’ág̃a ndaipóri.
 live_talk	Ejopy are reñe’ẽ hag̃ua
+live_speaks	{name} oñe’ẽ hína
+live_declined	{name} ndaikatúi oike Live-pe ko’ág̃a.
 msg_live_hidden	Live ndaikatúi nde kundaharape oñemoñemi aja.

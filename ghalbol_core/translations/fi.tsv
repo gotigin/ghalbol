@@ -453,4 +453,6 @@ live_on	Live: {name} näkee, mitä kirjoitat.
 live_ended	{name} lopetti Liven.
 live_no_way	Live tarvitsee suoran yhteyden, eikä sellaista nyt ole.
 live_talk	Puhu pitämällä painettuna
+live_speaks	{name} puhuu
+live_declined	{name} ei voi nyt aloittaa Liveä.
 msg_live_hidden	Live ei ole mahdollinen, kun osoitteesi on piilotettu.

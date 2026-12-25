@@ -475,4 +475,6 @@ live_on	Live: {name} ve lo que escribes.
 live_ended	{name} terminó Live.
 live_no_way	Live necesita una conexión directa y ahora no hay ninguna.
 live_talk	Mantén pulsado para hablar
+live_speaks	{name} está hablando
+live_declined	{name} no puede activar Live ahora.
 msg_live_hidden	Live no es posible mientras tu dirección esté oculta.

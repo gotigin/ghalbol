@@ -475,4 +475,6 @@ live_on	Live: {name} jara dak li tikteb.
 live_ended	{name} temm Live.
 live_no_way	Live jeħtieġ konnessjoni diretta, u bħalissa m’hemmx waħda.
 live_talk	Żomm biex titkellem
+live_speaks	{name} qed jitkellem
+live_declined	{name} ma jistax jidħol Live bħalissa.
 msg_live_hidden	Live mhux possibbli waqt li l-indirizz tiegħek ikun moħbi.

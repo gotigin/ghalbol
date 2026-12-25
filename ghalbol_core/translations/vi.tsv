@@ -475,4 +475,6 @@ live_on	Live: {name} thấy những gì bạn viết.
 live_ended	{name} đã kết thúc Live.
 live_no_way	Live cần kết nối trực tiếp, và hiện không có.
 live_talk	Giữ để nói
+live_speaks	{name} đang nói
+live_declined	{name} không thể vào Live lúc này.
 msg_live_hidden	Không thể dùng Live khi địa chỉ của bạn đang ẩn.

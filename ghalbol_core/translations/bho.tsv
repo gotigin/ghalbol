@@ -453,4 +453,6 @@ live_on	Live: रउआ जवन लिखत बानी, {name} देखत
 live_ended	{name} Live बंद कर दिहलें।
 live_no_way	Live खातिर सीधा कनेक्शन चाहीं, अबहीं नइखे।
 live_talk	बोले खातिर दबवले रहीं
+live_speaks	{name} बोलत बाड़ें
+live_declined	{name} अभी Live ना हो सकेलें।
 msg_live_hidden	पता छिपल होखे त Live ना हो सके।

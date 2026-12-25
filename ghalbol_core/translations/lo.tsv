@@ -475,4 +475,6 @@ live_on	Live: {name} ເຫັນສິ່ງທີ່ທ່ານຂຽນ.
 live_ended	{name} ໄດ້ຈົບ Live.
 live_no_way	Live ຕ້ອງການການເຊື່ອມຕໍ່ໂດຍກົງ, ແຕ່ດຽວນີ້ບໍ່ມີ.
 live_talk	ກົດຄ້າງໄວ້ເພື່ອເວົ້າ
+live_speaks	{name} ກຳລັງ​ເວົ້າ
+live_declined	{name} ບໍ່​ສາມາດ​ເຂົ້າ Live ໄດ້​ໃນ​ຕອນ​ນີ້.
 msg_live_hidden	ບໍ່ສາມາດໃຊ້ Live ໄດ້ໃນຂະນະທີ່ທີ່ຢູ່ຂອງທ່ານຖືກເຊື່ອງໄວ້.

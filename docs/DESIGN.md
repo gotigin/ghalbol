@@ -109,6 +109,8 @@ One store, encrypted on disk (§ Encrypted storage), for LAN and WAN. Load a thr
 - It uses the ways of large files (`file_transfer/hub.rs`), message kind 9. Whether it is on may travel sealed through our server, which connects the devices first. Words and voice go **only** over a direct path or the same network, end-to-end encrypted, never through our server. Without such a way it ends and says so. The devices exchange their addresses for it only after both people have turned it on (`Hub::wants_path`): an invitation that is ignored, declined or runs out gives neither side an address.
 - While "Hide my address" is on it cannot be started, except on the same network.
 - Words that are not sent are kept in memory only and are neither stored nor logged. Voice is not recorded.
+- The microphone is open only while a finger is known to hold the button. The app notes the finger before anything else hears of an event (`app_live.rs`, `Hold`); lifting it anywhere, a lost touch, a lost window focus, the background, a call, or anything that comes in front of the chat ends it. The voice thread also ends by itself: when the app has not confirmed the finger for 1.5 s, when a call begins, when Live ends, and after 60 s. When both begin at once, one of the two devices gives way (`Hub::leads`).
+- The microphone closes first when the button is let go, and what it had heard is still sent.
 - Apps from before it ignore kind 9; the person who asked reads "no answer" after a minute.
 
 ## Notifications

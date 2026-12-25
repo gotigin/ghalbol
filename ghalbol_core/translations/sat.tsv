@@ -475,4 +475,6 @@ live_on	Live: ᱟᱢ ᱚᱞᱮᱫ ᱟᱜ {name} ᱧᱮᱞᱮᱫᱟᱭ᱾
 live_ended	{name} Live ᱢᱩᱪᱟᱹᱫ ᱠᱮᱫᱟᱭ᱾
 live_no_way	Live ᱞᱟᱹᱜᱤᱫ ᱥᱚᱡᱷᱮ ᱡᱚᱱᱚᱲ ᱞᱟᱹᱠᱛᱤ, ᱱᱤᱛᱚᱜ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾
 live_talk	ᱨᱚᱲ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟ ᱠᱟᱛᱮ ᱫᱚᱦᱚᱭ ᱢᱮ
+live_speaks	{name} ᱨᱚᱲ ᱮᱫᱟᱭ
+live_declined	{name} ᱱᱤᱛᱚᱜ Live ᱵᱟᱭ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾
 msg_live_hidden	ᱟᱢᱟᱜ ᱴᱷᱤᱠᱟᱹᱱᱟ ᱫᱟᱱᱟᱝ ᱛᱟᱦᱮᱸ ᱡᱷᱚᱜ Live ᱵᱟᱝ ᱜᱟᱱᱚᱜᱼᱟ᱾

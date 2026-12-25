@@ -475,4 +475,6 @@ live_on	Live: {name} na-ahụ ihe ị na-ede.
 live_ended	{name} akwụsịla Live.
 live_no_way	Live chọrọ njikọ kpọmkwem, ma ọ dịghị ugbu a.
 live_talk	Jide ka ị kwuo okwu
+live_speaks	{name} na-ekwu okwu
+live_declined	{name} enweghị ike ịga Live ugbu a.
 msg_live_hidden	Live agaghị ekwe omume mgbe ezoro adreesị gị.

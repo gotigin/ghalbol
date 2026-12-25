@@ -453,4 +453,6 @@ live_on	Live: nakikita ni {name} ang isinusulat mo.
 live_ended	Tinapos ni {name} ang Live.
 live_no_way	Kailangan ng Live ng direktang koneksyon, at wala nito ngayon.
 live_talk	Pindutin nang matagal para magsalita
+live_speaks	Nagsasalita si {name}
+live_declined	Hindi makapag-Live si {name} ngayon.
 msg_live_hidden	Hindi puwede ang Live habang nakatago ang address mo.

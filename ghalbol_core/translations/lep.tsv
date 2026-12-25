@@ -475,4 +475,6 @@ live_on	Live: ádo zuk-bam-re {name} shi-bam.
 live_ended	{name} re Live tel-fat.
 live_no_way	Live-ká direct connection gát, áláng ma-nyinne.
 live_talk	Ring lí-sá nám tho
+live_speaks	{name} ring bám
+live_declined	{name} álá Live zuk ma khu ne.
 msg_live_hidden	Ádo-sá address mát-bam gang Live ma-khánne.

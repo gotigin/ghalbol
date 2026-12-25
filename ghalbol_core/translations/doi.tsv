@@ -453,4 +453,6 @@ live_on	Live: तुस जे लिखदे ओ, {name} दिखदे न�
 live_ended	{name} ने Live खतम कीता।
 live_no_way	Live आस्तै सिद्धा कनेक्शन चाहिदा, अजें नेईं ऐ।
 live_talk	बोलने आस्तै दबाई रक्खो
+live_speaks	{name} बोल्लै करदे न
+live_declined	{name} हून Live नेईं होई सकदे।
 msg_live_hidden	पता छपे दा होऐ तां Live नेईं होई सकदा।

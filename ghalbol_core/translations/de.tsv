@@ -453,4 +453,6 @@ live_on	Live: {name} sieht, was Sie schreiben.
 live_ended	{name} hat Live beendet.
 live_no_way	Live braucht eine direkte Verbindung, und die gibt es gerade nicht.
 live_talk	Zum Sprechen halten
+live_speaks	{name} spricht
+live_declined	{name} kann gerade nicht live gehen.
 msg_live_hidden	Live ist nicht möglich, solange Ihre Adresse verborgen ist.

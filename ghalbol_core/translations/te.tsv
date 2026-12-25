@@ -453,4 +453,6 @@ live_on	Live: మీరు రాసేది {name} చూస్తున్న
 live_ended	{name} Live ముగించారు.
 live_no_way	Live కు నేరుగా కనెక్షన్ కావాలి, ఇప్పుడు అది లేదు.
 live_talk	మాట్లాడటానికి నొక్కి పట్టుకోండి
+live_speaks	{name} మాట్లాడుతున్నారు
+live_declined	{name} ఇప్పుడు Live కాలేరు.
 msg_live_hidden	మీ చిరునామా దాచి ఉన్నప్పుడు Live సాధ్యం కాదు.

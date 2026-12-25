@@ -475,4 +475,6 @@ live_on	Live: {name} anaona unachoandika.
 live_ended	{name} amemaliza Live.
 live_no_way	Live inahitaji muunganisho wa moja kwa moja, na kwa sasa haupo.
 live_talk	Shikilia ili uongee
+live_speaks	{name} anaongea
+live_declined	{name} hawezi kuingia Live sasa hivi.
 msg_live_hidden	Live haiwezekani wakati anwani yako imefichwa.

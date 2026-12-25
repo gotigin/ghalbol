@@ -475,4 +475,6 @@ live_on	Live: {name} sien wat jy skryf.
 live_ended	{name} het Live beëindig.
 live_no_way	Live het ’n direkte verbinding nodig, en daar is nou nie een nie.
 live_talk	Hou in om te praat
+live_speaks	{name} praat
+live_declined	{name} kan nie nou Live gaan nie.
 msg_live_hidden	Live is nie moontlik terwyl jou adres versteek is nie.

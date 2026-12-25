@@ -453,4 +453,6 @@ live_on	Live: توهان جيڪو لکو ٿا، {name} ڏسي ٿو.
 live_ended	{name} Live ختم ڪيو.
 live_no_way	Live لاءِ سڌو ڳنڍڻ گهرجي، ۽ هاڻي اهو ناهي.
 live_talk	ڳالهائڻ لاءِ دٻائي رکو
+live_speaks	{name} ڳالهائي رهيو آهي
+live_declined	{name} هينئر Live نٿو ٿي سگهي.
 msg_live_hidden	توهان جو پتو لڪل هجي ته Live ممڪن ناهي.

@@ -475,4 +475,6 @@ live_on	Live: {name} abona ibyo wandika.
 live_ended	{name} yarangije Live.
 live_no_way	Live ikeneye ihuza ritaziguye, kandi ubu ntarihari.
 live_talk	Kanda ufate kugira ngo uvuge
+live_speaks	{name} aravuga
+live_declined	{name} ntashobora kujya kuri Live ubu.
 msg_live_hidden	Live ntishoboka igihe aderesi yawe ihishe.

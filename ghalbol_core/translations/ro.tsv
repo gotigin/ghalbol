@@ -453,4 +453,6 @@ live_on	Live: {name} vede ce scrii.
 live_ended	{name} a încheiat Live.
 live_no_way	Live are nevoie de o conexiune directă, iar acum nu există.
 live_talk	Ține apăsat ca să vorbești
+live_speaks	{name} vorbește
+live_declined	{name} nu poate porni Live acum.
 msg_live_hidden	Live nu este posibil cât timp adresa ta este ascunsă.

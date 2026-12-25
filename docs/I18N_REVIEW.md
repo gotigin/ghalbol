@@ -92,6 +92,9 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - 2026-12-25: the eight texts of "Live" (`live_*`, `msg_live_hidden`) added to every pack by Claude. Not read by
   native speakers. "Live" stays in Latin letters as the name of the function. `{name}` is a person of unknown gender.
   `live_talk` means: keep the button pressed while speaking.
+- 2026-12-25: `live_speaks` and `live_declined` added to every pack by Claude, not read by native
+  speakers. `live_declined` is said when the other person did not accept, without naming a reason. Verb forms may show
+  a gender in Amharic, Hausa, Kashmiri, Khasi, Maltese, Sindhi and Somali. Weakest: Lepcha, Garo, Kokborok, Bodo, Quechua.
   Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);

@@ -453,4 +453,6 @@ live_on	Live: {name} veu el que escrius.
 live_ended	{name} ha acabat Live.
 live_no_way	Live necessita una connexió directa, i ara no n’hi ha cap.
 live_talk	Mantén premut per parlar
+live_speaks	{name} parla
+live_declined	{name} no pot activar Live ara.
 msg_live_hidden	Live no és possible mentre la teva adreça està amagada.

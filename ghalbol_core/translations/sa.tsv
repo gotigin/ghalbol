@@ -453,4 +453,6 @@ live_on	Live: भवान् यत् लिखति तत् {name} पश�
 live_ended	{name} इत्यनेन Live समापितम्।
 live_no_way	Live कृते साक्षात् सम्पर्कः आवश्यकः, सः इदानीं नास्ति।
 live_talk	वक्तुं नुत्वा धारयतु
+live_speaks	{name} वदति
+live_declined	{name} इदानीं Live कर्तुं न शक्नोति।
 msg_live_hidden	भवतः सङ्केतः गोपितः चेत् Live न शक्यते।

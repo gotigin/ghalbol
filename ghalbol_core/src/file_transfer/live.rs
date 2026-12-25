@@ -72,8 +72,10 @@ impl LiveSay {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Why {
-    /// The other person turned it off, or did not want it.
+    /// The other person turned it off.
     OtherSide,
+    /// The other person did not agree.
+    Declined,
     NoAnswer,
     /// The devices do not reach each other directly.
     NoDirectWay,
@@ -181,7 +183,7 @@ impl Live {
         match said {
             LiveSay::On if self.quiet_until.is_some_and(|until| now < until) && self.mine.is_none() => {}
             LiveSay::On => self.theirs = Some(now),
-            LiveSay::Off => self.end(now, Why::OtherSide),
+            LiveSay::Off => self.end(now, if self.theirs(now) { Why::OtherSide } else { Why::Declined }),
             LiveSay::Words { number, text } if both && number > self.number => {
                 self.number = number;
                 // An empty field after sending: the words stay until the message comes.
@@ -248,7 +250,7 @@ pub fn on_live_change(wake: fn()) {
     let _ = ON_CHANGE.set(wake);
 }
 
-pub(super) fn changed() {
+pub(crate) fn changed() {
     if let Some(wake) = ON_CHANGE.get() {
         wake();
     }
@@ -357,6 +359,10 @@ mod tests {
         live.heard(LiveSay::Off, now);
         let ended = |why| LiveView { standing: LiveStanding::Ended(why), ..LiveView::default() };
         assert_eq!(live.view(now, true), ended(Why::OtherSide));
+        let mut asked = Live::default();
+        asked.turn_on(now);
+        asked.heard(LiveSay::Off, now);
+        assert_eq!(asked.view(now, true), ended(Why::Declined));
         let mut live = both();
         assert_eq!(live.tick(now + 9 * SECOND, true, true), Some(Why::OtherSide));
         assert_eq!(both().tick(now + 9 * SECOND, false, false), Some(Why::NoDirectWay));

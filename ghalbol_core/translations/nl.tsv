@@ -453,4 +453,6 @@ live_on	Live: {name} ziet wat je schrijft.
 live_ended	{name} heeft Live beëindigd.
 live_no_way	Live heeft een directe verbinding nodig, en die is er nu niet.
 live_talk	Houd ingedrukt om te praten
+live_speaks	{name} praat
+live_declined	{name} kan nu niet Live gaan.
 msg_live_hidden	Live is niet mogelijk zolang je adres verborgen is.

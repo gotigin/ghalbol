@@ -475,4 +475,6 @@ live_on	Live: तपाईंले लेखेको {name} ले देख�
 live_ended	{name} ले Live अन्त्य गर्नुभयो।
 live_no_way	Live लाई सिधा जडान चाहिन्छ, र अहिले छैन।
 live_talk	बोल्न थिचिराख्नुहोस्
+live_speaks	{name} बोल्दै हुनुहुन्छ
+live_declined	{name} अहिले Live हुन सक्नुहुन्न।
 msg_live_hidden	तपाईंको ठेगाना लुकाइएको बेला Live सम्भव छैन।

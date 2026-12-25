@@ -475,4 +475,6 @@ live_on	Live: na·a seaniko {name} nikenga.
 live_ended	{name} Live-ko matchotaha.
 live_no_way	Live-na direct connection nanga, da·o dongja.
 live_talk	Agan·na sikao rim·bo
+live_speaks	{name} agan·enga
+live_declined	{name} da·o Live ong·na man·ja.
 msg_live_hidden	Na·ni address-ko donnuenga somoio Live man·ja.

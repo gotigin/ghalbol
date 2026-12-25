@@ -453,4 +453,6 @@ live_on	Live: ನೀವು ಬರೆಯುವುದು {name} ಅವರಿಗೆ
 live_ended	{name} Live ಮುಗಿಸಿದರು.
 live_no_way	Live ಗೆ ನೇರ ಸಂಪರ್ಕ ಬೇಕು, ಈಗ ಅದು ಇಲ್ಲ.
 live_talk	ಮಾತನಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ
+live_speaks	{name} ಮಾತನಾಡುತ್ತಿದ್ದಾರೆ
+live_declined	{name} ಈಗ Live ಆಗಲು ಸಾಧ್ಯವಿಲ್ಲ.
 msg_live_hidden	ನಿಮ್ಮ ವಿಳಾಸ ಮರೆಮಾಡಿರುವಾಗ Live ಸಾಧ್ಯವಿಲ್ಲ.

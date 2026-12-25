@@ -453,4 +453,6 @@ live_on	Live: {name} жазганыңызды көрүп турат.
 live_ended	{name} Live'ды аяктады.
 live_no_way	Live үчүн түз байланыш керек, азыр ал жок.
 live_talk	Сүйлөө үчүн басып туруңуз
+live_speaks	{name} сүйлөп жатат
+live_declined	{name} азыр Live'ды күйгүзө албайт.
 msg_live_hidden	Дарегиңиз жашырылып турганда Live мүмкүн эмес.

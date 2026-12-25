@@ -453,4 +453,6 @@ live_on	Live: নুং সুইমানি {name} নুগ।
 live_ended	{name} Live পাইখা।
 live_no_way	Live নি বাগ্বি direct connection নাংগ, তাবুক কুরুই।
 live_talk	কক সানানি নারঅই রমদি
+live_speaks	{name} কক সাই তংগ
+live_declined	{name} তাবুক Live অংনাই মানয়া।
 msg_live_hidden	নিনি ঠিকানা হুইজাক জরা Live অংয়া।

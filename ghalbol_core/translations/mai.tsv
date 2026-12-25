@@ -475,4 +475,6 @@ live_on	Live: अहाँ जे लिखैत छी, {name} देखैत
 live_ended	{name} Live समाप्त कयलनि।
 live_no_way	Live लेल सोझ कनेक्शन चाही, एखन नहि अछि।
 live_talk	बजबाक लेल दबौने रहू
+live_speaks	{name} बाजि रहल छथि
+live_declined	{name} एखन Live नहि भऽ सकैत छथि।
 msg_live_hidden	पता नुकायल रहला पर Live संभव नहि अछि।

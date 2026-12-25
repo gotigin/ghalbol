@@ -475,4 +475,6 @@ live_on	Live：入力中の文字が{name}さんに見えています。
 live_ended	{name}さんが Live を終了しました。
 live_no_way	Live には直接接続が必要ですが、今はありません。
 live_talk	押している間話せます
+live_speaks	{name}さんが話しています
+live_declined	{name}さんは今 Live にできません。
 msg_live_hidden	アドレスを隠している間は Live を使えません。

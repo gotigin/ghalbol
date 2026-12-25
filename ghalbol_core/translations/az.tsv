@@ -475,4 +475,6 @@ live_on	Live: {name} yazdıqlarınızı görür.
 live_ended	{name} Live rejimini bitirdi.
 live_no_way	Live üçün birbaşa bağlantı lazımdır, hazırda isə yoxdur.
 live_talk	Danışmaq üçün basıb saxlayın
+live_speaks	{name} danışır
+live_declined	{name} indi Live rejiminə keçə bilmir.
 msg_live_hidden	Ünvanınız gizli olanda Live mümkün deyil.

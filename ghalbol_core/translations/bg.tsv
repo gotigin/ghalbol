@@ -453,4 +453,6 @@ live_on	Live: {name} вижда какво пишете.
 live_ended	{name} приключи Live.
 live_no_way	Live изисква директна връзка, а в момента няма такава.
 live_talk	Задръжте, за да говорите
+live_speaks	{name} говори
+live_declined	{name} не може да включи Live сега.
 msg_live_hidden	Live не е възможен, докато адресът ви е скрит.

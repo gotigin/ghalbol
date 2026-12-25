@@ -453,4 +453,6 @@ live_on	Live: mae {name} yn gweld beth rydych chi’n ei ysgrifennu.
 live_ended	Mae {name} wedi gorffen Live.
 live_no_way	Mae angen cysylltiad uniongyrchol ar Live, ac nid oes un ar hyn o bryd.
 live_talk	Daliwch i siarad
+live_speaks	Mae {name} yn siarad
+live_declined	Ni all {name} fynd yn Live nawr.
 msg_live_hidden	Nid yw Live yn bosibl tra bo eich cyfeiriad wedi’i guddio.

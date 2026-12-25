@@ -453,4 +453,6 @@ live_on	Live: {name} näeb, mida sa kirjutad.
 live_ended	{name} lõpetas Live’i.
 live_no_way	Live vajab otseühendust, aga praegu seda pole.
 live_talk	Rääkimiseks hoia all
+live_speaks	{name} räägib
+live_declined	{name} ei saa praegu Live’i minna.
 msg_live_hidden	Live pole võimalik, kui su aadress on peidetud.

@@ -475,4 +475,6 @@ live_on	Live. {name} տեսնում է, թե ինչ եք գրում։
 live_ended	{name} ավարտեց Live-ը։
 live_no_way	Live-ին ուղիղ կապ է պետք, իսկ հիմա այն չկա։
 live_talk	Պահեք խոսելու համար
+live_speaks	{name} խոսում է
+live_declined	{name} հիմա չի կարող միացնել Live-ը։
 msg_live_hidden	Live-ը հնարավոր չէ, քանի դեռ ձեր հասցեն թաքցված է։

@@ -475,4 +475,6 @@ live_on	Live: நீங்கள் எழுதுவதை {name} பார்
 live_ended	{name} Live-ஐ முடித்தார்.
 live_no_way	Live-க்கு நேரடி இணைப்பு தேவை, இப்போது அது இல்லை.
 live_talk	பேச அழுத்திப் பிடிக்கவும்
+live_speaks	{name} பேசுகிறார்
+live_declined	{name} இப்போது Live-இல் இணைய முடியாது.
 msg_live_hidden	உங்கள் முகவரி மறைக்கப்பட்டிருக்கும்போது Live இயலாது.

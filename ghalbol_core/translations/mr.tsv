@@ -475,4 +475,6 @@ live_on	Live: तुम्ही जे लिहिता ते {name} पा�
 live_ended	{name} यांनी Live संपवले.
 live_no_way	Live साठी थेट कनेक्शन लागते, आणि आत्ता ते नाही.
 live_talk	बोलण्यासाठी दाबून ठेवा
+live_speaks	{name} बोलत आहेत
+live_declined	{name} आत्ता Live होऊ शकत नाहीत.
 msg_live_hidden	तुमचा पत्ता लपवलेला असताना Live शक्य नाही.

@@ -475,4 +475,6 @@ live_on	Live: {name} види шта пишете.
 live_ended	{name}: Live је завршен.
 live_no_way	За Live је потребна директна веза, а тренутно је нема.
 live_talk	Држите да бисте говорили
+live_speaks	{name} говори
+live_declined	{name} сада не може да укључи Live.
 msg_live_hidden	Live није могућ док је ваша адреса сакривена.

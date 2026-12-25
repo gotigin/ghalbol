@@ -453,4 +453,6 @@ live_on	Live: feiceann {name} an méid a scríobhann tú.
 live_ended	Chuir {name} deireadh le Live.
 live_no_way	Teastaíonn nasc díreach ó Live, agus níl ceann ann anois.
 live_talk	Coinnigh síos chun labhairt
+live_speaks	Tá {name} ag caint
+live_declined	Ní féidir le {name} dul Live anois.
 msg_live_hidden	Ní féidir Live a úsáid fad is atá do sheoladh folaithe.

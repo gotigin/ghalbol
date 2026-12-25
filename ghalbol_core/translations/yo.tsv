@@ -475,4 +475,6 @@ live_on	Live: {name} ń rí ohun tí o ń kọ.
 live_ended	{name} ti parí Live.
 live_no_way	Live nílò ìsopọ̀ tààrà, kò sì sí báyìí.
 live_talk	Dì í mú láti sọ̀rọ̀
+live_speaks	{name} ń sọ̀rọ̀
+live_declined	{name} kò lè wọ Live báyìí.
 msg_live_hidden	Live kò ṣeé ṣe nígbà tí àdírẹ́sì rẹ bá wà ní ìpamọ́.

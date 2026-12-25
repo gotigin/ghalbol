@@ -475,4 +475,6 @@ live_on	Live፦ {name} የሚጽፉትን ያያል።
 live_ended	{name} Live አብቅቷል።
 live_no_way	Live ቀጥተኛ ግንኙነት ያስፈልገዋል፤ አሁን ግን የለም።
 live_talk	ለመናገር ተጭነው ይያዙ
+live_speaks	{name} እየተናገረ ነው
+live_declined	{name} አሁን Live መሆን አይችልም።
 msg_live_hidden	አድራሻዎ ተደብቆ እያለ Live አይቻልም።

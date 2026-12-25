@@ -475,4 +475,6 @@ live_on	Live: {name} wè sa w ap ekri.
 live_ended	{name} fini ak Live.
 live_no_way	Live bezwen yon koneksyon dirèk, e pa gen youn kounye a.
 live_talk	Kenbe peze pou w pale
+live_speaks	{name} ap pale
+live_declined	{name} pa ka pase an Live kounye a.
 msg_live_hidden	Live pa posib pandan adrès ou kache.

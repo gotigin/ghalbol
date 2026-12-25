@@ -475,4 +475,6 @@ live_on	Live: नोंथाङा लिरनायखौ {name} आ नु�
 live_ended	{name} आ Live फोजोबबाय।
 live_no_way	Live नि थाखाय थोंजों फोनांजाबनाय नांगौ, दा गैया।
 live_talk	रायज्लायनो नारना ला
+live_speaks	{name} आ रायज्लाय गासिनो दं
+live_declined	{name} आ दा Live जानो हाया।
 msg_live_hidden	नोंथांनि ठिकाना एरसोनाय अब्लाव Live जानाय हाया।

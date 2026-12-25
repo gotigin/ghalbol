@@ -475,4 +475,6 @@ live_on	Live៖ {name} ឃើញអ្វីដែលអ្នកសរសេរ
 live_ended	{name} បានបញ្ចប់ Live។
 live_no_way	Live ត្រូវការការតភ្ជាប់ផ្ទាល់ ហើយឥឡូវនេះមិនមានទេ។
 live_talk	សង្កត់ជាប់ដើម្បីនិយាយ
+live_speaks	{name} កំពុង​និយាយ
+live_declined	{name} មិន​អាច​ចូល Live នៅ​ពេល​នេះ​ទេ។
 msg_live_hidden	មិនអាចប្រើ Live បានទេ ពេលអាសយដ្ឋានរបស់អ្នកត្រូវបានលាក់។
