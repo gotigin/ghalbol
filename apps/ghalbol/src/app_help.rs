@@ -1,5 +1,7 @@
 //! Terms, privacy, help, version, reporting a person, and the note about the app's own failures.
-use std::time::{Duration, Instant};
+use std::time::Duration;
+#[cfg(target_os = "android")]
+use std::time::Instant;
 
 use makepad_widgets::*;
 use ghalbol_core::host;
