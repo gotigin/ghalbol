@@ -1,6 +1,6 @@
 //! "Live" in a chat: see [`crate::file_transfer::live`].
 
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::Mutex;
 
 pub use crate::file_transfer::live::{LiveStanding, LiveView, Why as LiveEnd, on_live_change};
 
@@ -28,12 +28,14 @@ pub fn live_invitations() -> Vec<String> {
 
 /// Show `peer` all that stands in the message field. False when it did not go out: to be said again.
 pub fn live_words(peer: &str, text: &str) -> bool {
-    static LAST: AtomicU64 = AtomicU64::new(0);
+    static LAST: Mutex<u64> = Mutex::new(0);
     // Also higher than before the app was started again.
     let now = crate::attach_v1::now_ms() as u64;
-    let next = |last: u64| now.max(last + 1);
-    let last = LAST.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |last| Some(next(last)));
-    let number = next(last.unwrap_or_default());
+    let number = {
+        let mut last = LAST.lock().unwrap_or_else(|e| e.into_inner());
+        *last = now.max(*last + 1);
+        *last
+    };
     live::send(peer, &LiveSay::Words { number, text: text.to_string() })
 }
 
