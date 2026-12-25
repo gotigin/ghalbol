@@ -433,6 +433,13 @@ call_not_heard	Otra persona jūs nedzird. Pieskarieties, lai atļautu mikrofonu.
 only_chat	Rādīt tikai šo tērzēšanu
 only_chat_line	Atvērta ir tikai šī tērzēšana. Visam pārējam vajadzīga jūsu parole.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Ziņas un zvani, kad ekrāns ir izslēgts
+background_limited	Lai taupītu akumulatoru, tālrunis var apturēt Ghal Bol, kamēr ekrāns ir izslēgts. Tad ziņas pienāk vēlu, un jūs varat palaist garām zvanu.\n\nNākamajā lapā ļaujiet Ghal Bol izmantot akumulatoru bez ierobežojumiem.
+background_maker	Tālrunis joprojām aptur Ghal Bol, kamēr ekrāns ir izslēgts. Daudzos tālruņos tam ir otrs iestatījums.\n\nAtrodiet Ghal Bol nākamajā lapā un ļaujiet tai pašai startēt un darboties fonā.
+background_free	Tālrunis ļauj Ghal Bol darboties, kad ekrāns ir izslēgts. Ziņas un zvani var jūs sasniegt.
+background_open	Atvērt tālruņa iestatījumus
+
 # ——— Your turn ———
 filter_all	Visas
 filter_unread	Nelasītās

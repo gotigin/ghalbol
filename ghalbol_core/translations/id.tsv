@@ -433,6 +433,13 @@ call_not_heard	Lawan bicara tidak bisa mendengar Anda. Ketuk untuk mengizinkan m
 only_chat	Tampilkan obrolan ini saja
 only_chat_line	Hanya obrolan ini yang terbuka. Yang lainnya memerlukan kata sandi Anda.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Pesan dan panggilan saat layar mati
+background_limited	Untuk menghemat baterai, ponsel Anda bisa menghentikan Ghal Bol saat layar mati. Akibatnya pesan datang terlambat, dan Anda bisa melewatkan panggilan.\n\nDi halaman berikutnya, izinkan Ghal Bol memakai baterai tanpa batasan.
+background_maker	Ponsel Anda masih menghentikan Ghal Bol saat layar mati. Banyak ponsel punya pengaturan kedua untuk ini.\n\nCari Ghal Bol di halaman berikutnya, lalu izinkan aplikasi ini mulai sendiri dan berjalan di latar belakang.
+background_free	Ponsel Anda membiarkan Ghal Bol berjalan saat layar mati. Pesan dan panggilan bisa sampai ke Anda.
+background_open	Buka pengaturan ponsel
+
 # ——— Your turn ———
 filter_all	Semua
 filter_unread	Belum dibaca

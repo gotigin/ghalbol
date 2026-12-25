@@ -455,6 +455,13 @@ call_not_heard	Onye nke ọzọ anaghị anụ olu gị. Pịa ka i kwe ka e jir
 only_chat	Gosi naanị nkata a
 only_chat_line	Naanị nkata a meghere. Ihe ndị ọzọ niile chọrọ okwuntughe gị.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Ozi na oku mgbe ihuenyo gbanyụrụ
+background_limited	Iji chekwaa batrị, ekwentị gị nwere ike ịkwụsị Ghal Bol mgbe ihuenyo gbanyụrụ. Mgbe ahụ ozi na-egbu oge, ma oku nwere ike ịgafe gị.\n\nNa ibe na-esonụ, kwe ka Ghal Bol jiri batrị na-enweghị oke.
+background_maker	Ekwentị gị ka na-akwụsị Ghal Bol mgbe ihuenyo gbanyụrụ. Ọtụtụ ekwentị nwere ntọala nke abụọ maka nke a.\n\nChọta Ghal Bol na ibe na-esonụ ma kwe ka ọ malite n'onwe ya ma na-arụ ọrụ n'azụ.
+background_free	Ekwentị gị na-ekwe ka Ghal Bol na-arụ ọrụ mgbe ihuenyo gbanyụrụ. Ozi na oku nwere ike iru gị aka.
+background_open	Mepee ntọala ekwentị
+
 # ——— Your turn ———
 filter_all	Ha niile
 filter_unread	Agụbeghị

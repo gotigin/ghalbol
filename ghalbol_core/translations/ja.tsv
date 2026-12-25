@@ -455,6 +455,13 @@ call_not_heard	相手にあなたの声が聞こえていません。タップ�
 only_chat	このチャットだけを表示
 only_chat_line	開いているのはこのチャットだけです。それ以外はすべてパスワードが必要です。
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	画面オフ中のメッセージと通話
+background_limited	電池を節約するため、画面がオフの間にスマートフォンが Ghal Bol を停止することがあります。するとメッセージが遅れて届き、着信を逃すことがあります。\n\n次のページで、Ghal Bol が制限なしで電池を使えるようにしてください。
+background_maker	画面がオフの間、スマートフォンがまだ Ghal Bol を停止しています。多くの機種には、このための設定がもう一つあります。\n\n次のページで Ghal Bol を探し、自動で起動してバックグラウンドで動作することを許可してください。
+background_free	画面がオフの間も Ghal Bol は動作できます。メッセージと通話が届きます。
+background_open	スマートフォンの設定を開く
+
 # ——— Your turn ———
 filter_all	すべて
 filter_unread	未読

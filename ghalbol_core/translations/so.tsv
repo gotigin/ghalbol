@@ -455,6 +455,13 @@ call_not_heard	Qofka kale kuma maqli karo. Taabo si aad u oggolaato makarafoonka
 only_chat	Muuji sheekadan oo keliya
 only_chat_line	Sheekadan oo keliya ayaa furan. Wax kasta oo kale waxay u baahan yihiin eraygaaga sirta ah.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Fariimaha iyo wicitaannada marka shaashaddu damantahay
+background_limited	Si uu batariga u badbaadiyo, taleefankaagu wuxuu joojin karaa Ghal Bol marka shaashaddu damantahay. Markaas fariimuhu way soo daahaan, wicitaanna waad seegi kartaa.\n\nBogga xiga, u oggolow Ghal Bol inuu batariga isticmaalo xad la'aan.
+background_maker	Taleefankaagu weli wuu joojiyaa Ghal Bol marka shaashaddu damantahay. Taleefanno badan ayaa arrintan u leh dejin labaad.\n\nKa raadi Ghal Bol bogga xiga oo u oggolow inuu iskiis u bilaabmo oo gadaal ka shaqeeyo.
+background_free	Taleefankaagu wuxuu u oggol yahay Ghal Bol inuu shaqeeyo marka shaashaddu damantahay. Fariimaha iyo wicitaannadu way ku soo gaari karaan.
+background_open	Fur dejinta taleefanka
+
 # ——— Your turn ———
 filter_all	Dhammaan
 filter_unread	Aan la akhrin

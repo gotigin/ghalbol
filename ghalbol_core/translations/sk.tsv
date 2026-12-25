@@ -455,6 +455,13 @@ call_not_heard	Druhá osoba vás nepočuje. Klepnutím povolíte mikrofón.
 only_chat	Zobraziť len tento chat
 only_chat_line	Otvorený je len tento chat. Všetko ostatné vyžaduje vaše heslo.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Správy a hovory pri vypnutej obrazovke
+background_limited	Na úsporu batérie môže telefón Ghal Bol zastaviť, keď je obrazovka vypnutá. Správy potom prichádzajú neskoro a môžete zmeškať hovor.\n\nNa ďalšej stránke povoľte aplikácii Ghal Bol používať batériu bez obmedzení.
+background_maker	Telefón Ghal Bol pri vypnutej obrazovke stále zastavuje. Mnohé telefóny majú na to druhé nastavenie.\n\nNájdite na ďalšej stránke Ghal Bol a povoľte mu, aby sa sám spúšťal a bežal na pozadí.
+background_free	Telefón necháva Ghal Bol bežať aj pri vypnutej obrazovke. Správy a hovory k vám môžu doraziť.
+background_open	Otvoriť nastavenia telefónu
+
 # ——— Your turn ———
 filter_all	Všetky
 filter_unread	Neprečítané

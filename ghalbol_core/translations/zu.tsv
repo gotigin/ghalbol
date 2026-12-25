@@ -455,6 +455,13 @@ call_not_heard	Omunye umuntu akakuzwa. Thepha ukuze uvumele imakrofoni.
 only_chat	Bonisa le ngxoxo kuphela
 only_chat_line	Le ngxoxo kuphela evuliwe. Konke okunye kudinga iphasiwedi yakho.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Imilayezo namakholi uma isikrini sicishiwe
+background_limited	Ukuze yonge ibhethri, ifoni yakho ingase imise i-Ghal Bol uma isikrini sicishiwe. Khona-ke imilayezo ifika sekwephuzile, futhi ungase uphuthelwe ikholi.\n\nEkhasini elilandelayo, vumela i-Ghal Bol isebenzise ibhethri ngaphandle komkhawulo.
+background_maker	Ifoni yakho isalokhu imisa i-Ghal Bol uma isikrini sicishiwe. Amafoni amaningi anesilungiselelo sesibili salokhu.\n\nThola i-Ghal Bol ekhasini elilandelayo uyivumele iziqalele futhi isebenze ngemuva.
+background_free	Ifoni yakho ivumela i-Ghal Bol isebenze uma isikrini sicishiwe. Imilayezo namakholi kungafika kuwe.
+background_open	Vula izilungiselelo zefoni
+
 # ——— Your turn ———
 filter_all	Zonke
 filter_unread	Ezingafundiwe

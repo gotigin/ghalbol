@@ -455,6 +455,13 @@ call_not_heard	Karşıdaki kişi sizi duyamıyor. Mikrofona izin vermek için do
 only_chat	Yalnızca bu sohbeti göster
 only_chat_line	Yalnızca bu sohbet açık. Geri kalan her şey için parolanız gerekir.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Ekran kapalıyken mesajlar ve aramalar
+background_limited	Telefonunuz pil tasarrufu için ekran kapalıyken Ghal Bol'u durdurabilir. O zaman mesajlar geç gelir ve bir aramayı kaçırabilirsiniz.\n\nSonraki sayfada Ghal Bol'un pili kısıtlama olmadan kullanmasına izin verin.
+background_maker	Telefonunuz ekran kapalıyken Ghal Bol'u hâlâ durduruyor. Birçok telefonda bunun için ikinci bir ayar vardır.\n\nSonraki sayfada Ghal Bol'u bulun, kendiliğinden başlamasına ve arka planda çalışmasına izin verin.
+background_free	Telefonunuz ekran kapalıyken Ghal Bol'un çalışmasına izin veriyor. Mesajlar ve aramalar size ulaşabilir.
+background_open	Telefon ayarlarını aç
+
 # ——— Your turn ———
 filter_all	Tümü
 filter_unread	Okunmamış

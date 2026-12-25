@@ -154,6 +154,7 @@ pub fn set_app_ui_visible(visible: bool) {
         platform_incoming_call_dismiss();
         if !was {
             notify_dm_presence_wake();
+            crate::background::doubt_connections();
         }
     } else if was {
         freeze_open_chat_room_session();

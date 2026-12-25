@@ -20,6 +20,7 @@ mod imp {
 
     const CHANNEL: &str = "ghalbol";
     const CALL_PAGE: &str = "GhalbolCallActivity";
+    const BATTERY: &str = "GhalbolBattery";
     const ONLINE_SERVICE: &str = "GhalbolOnlineService";
     pub const INCOMING_ID: i32 = 71001;
     pub const UNLOCK_ID: i32 = 71002;
@@ -269,6 +270,62 @@ mod imp {
         with_context(|env, context| {
             let page = app_class(env, context, CALL_PAGE)?;
             env.call_static_method(&page, jni_str!("stopRinging"), jni_sig!("()V"), &[])?;
+            Ok(())
+        })
+    }
+
+    pub fn keep_awake(ms: i32) -> Result<(), String> {
+        with_context(|env, context| {
+            let battery = app_class(env, context, BATTERY)?;
+            env.call_static_method(
+                &battery,
+                jni_str!("keepAwake"),
+                jni_sig!("(Landroid/content/Context;I)V"),
+                &[JValue::Object(context), JValue::Int(ms)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn check_connections_by_alarm(on: bool) -> Result<(), String> {
+        with_context(|env, context| {
+            let battery = app_class(env, context, BATTERY)?;
+            env.call_static_method(
+                &battery,
+                jni_str!("setChecking"),
+                jni_sig!("(Landroid/content/Context;Z)V"),
+                &[JValue::Object(context), JValue::Bool(on)],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn battery_state() -> Result<i32, String> {
+        let mut state = 0;
+        with_context(|env, context| {
+            let battery = app_class(env, context, BATTERY)?;
+            state = env
+                .call_static_method(
+                    &battery,
+                    jni_str!("state"),
+                    jni_sig!("(Landroid/content/Context;)I"),
+                    &[JValue::Object(context)],
+                )?
+                .i()?;
+            Ok(())
+        })?;
+        Ok(state)
+    }
+
+    pub fn open_battery_settings(maker: bool) -> Result<(), String> {
+        with_context(|env, context| {
+            let battery = app_class(env, context, BATTERY)?;
+            env.call_static_method(
+                &battery,
+                jni_str!("openSettings"),
+                jni_sig!("(Landroid/app/Activity;Z)V"),
+                &[JValue::Object(context), JValue::Bool(maker)],
+            )?;
             Ok(())
         })
     }
@@ -1004,6 +1061,45 @@ pub fn stay_online(on: bool) {
     if let Err(e) = done {
         crate::flow_log::warn("app", format!("background service: {e}"));
     }
+}
+
+/// See `GhalbolBattery.java`.
+#[cfg(target_os = "android")]
+pub(crate) fn keep_awake(time: std::time::Duration) {
+    if let Err(e) = imp::keep_awake(time.as_millis() as i32) {
+        crate::flow_log::warn("app", format!("staying awake: {e}"));
+    }
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn check_connections_by_alarm(on: bool) {
+    if let Err(e) = imp::check_connections_by_alarm(on) {
+        crate::flow_log::warn("app", format!("alarm for the connections: {e}"));
+    }
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn battery_state() -> i32 {
+    imp::battery_state().unwrap_or_else(|e| {
+        crate::flow_log::warn("app", format!("battery setting: {e}"));
+        1
+    })
+}
+
+#[cfg(target_os = "android")]
+pub(crate) fn open_battery_settings(maker: bool) {
+    if let Err(e) = imp::open_battery_settings(maker) {
+        crate::flow_log::warn("app", format!("battery settings: {e}"));
+    }
+}
+
+#[cfg(target_os = "android")]
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_dev_makepad_android_GhalbolBattery_checkConnections(
+    _env: *mut jni::sys::JNIEnv,
+    _class: jni::sys::jclass,
+) {
+    crate::background::look_at_connections();
 }
 
 /// A call's sound is up: the microphone must go on when another app comes in front.

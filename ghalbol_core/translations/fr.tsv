@@ -455,6 +455,13 @@ call_not_heard	L'autre personne ne vous entend pas. Appuyez pour autoriser le mi
 only_chat	Afficher seulement cette discussion
 only_chat_line	Seule cette discussion est ouverte. Tout le reste demande votre mot de passe.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Messages et appels écran éteint
+background_limited	Pour économiser la batterie, votre téléphone peut arrêter Ghal Bol quand l’écran est éteint. Les messages arrivent alors en retard, et vous pouvez manquer un appel.\n\nSur la page suivante, laissez Ghal Bol utiliser la batterie sans limite.
+background_maker	Votre téléphone arrête encore Ghal Bol quand l’écran est éteint. Beaucoup de téléphones ont un second réglage pour cela.\n\nCherchez Ghal Bol sur la page suivante et autorisez-le à démarrer seul et à fonctionner en arrière-plan.
+background_free	Votre téléphone laisse Ghal Bol fonctionner écran éteint. Les messages et les appels peuvent vous parvenir.
+background_open	Ouvrir les réglages du téléphone
+
 # ——— Your turn ———
 filter_all	Toutes
 filter_unread	Non lues

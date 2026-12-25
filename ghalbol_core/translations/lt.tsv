@@ -433,6 +433,13 @@ call_not_heard	Kitas asmuo jūsų negirdi. Palieskite, kad leistumėte mikrofon�
 only_chat	Rodyti tik šį pokalbį
 only_chat_line	Atidarytas tik šis pokalbis. Visam kitam reikia jūsų slaptažodžio.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Žinutės ir skambučiai, kai ekranas išjungtas
+background_limited	Taupydamas bateriją, telefonas gali sustabdyti Ghal Bol, kol ekranas išjungtas. Tada žinutės ateina vėlai ir galite praleisti skambutį.\n\nKitame puslapyje leiskite Ghal Bol naudoti bateriją be apribojimų.
+background_maker	Telefonas vis dar sustabdo Ghal Bol, kol ekranas išjungtas. Daug telefonų tam turi antrą nustatymą.\n\nKitame puslapyje raskite Ghal Bol ir leiskite programai pačiai pasileisti bei veikti fone.
+background_free	Telefonas leidžia Ghal Bol veikti, kai ekranas išjungtas. Žinutės ir skambučiai gali jus pasiekti.
+background_open	Atidaryti telefono nustatymus
+
 # ——— Your turn ———
 filter_all	Visi
 filter_unread	Neskaityti

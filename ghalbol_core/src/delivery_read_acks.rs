@@ -260,13 +260,30 @@ pub async fn try_read_ack_after_inbound_async(
 /// `SetForegroundPeer`) still need leave backlog seeded from `chat_room_exit_at_ms`.
 const MAX_FROZEN_LEAVE_SEED_PER_TICK: usize = 2;
 
+/// What the backlogs depend on, as of the last pass. Each pass reads and decrypts all chats.
+type SeedState = (String, u64, u64, bool, Option<String>);
+static SEEDED: std::sync::Mutex<Option<SeedState>> = std::sync::Mutex::new(None);
+
 fn seed_frozen_leave_backlogs() {
     let Some(ns) = active_app_namespace() else {
         return;
     };
+    let state = (
+        ns.clone(),
+        crate::dm_transcript_store::chats_change_version(),
+        crate::contacts_v1::contacts_change_version(),
+        crate::connect::app_ui_visible(),
+        crate::connect::live_foreground_peer_pk(),
+    );
+    if SEEDED.lock().is_ok_and(|seeded| seeded.as_ref() == Some(&state)) {
+        return;
+    }
     let Ok(contacts) = crate::contacts_v1::list_contacts(&ns) else {
         return;
     };
+    if let Ok(mut seeded) = SEEDED.lock() {
+        *seeded = Some(state);
+    }
     let mut seeded = 0usize;
     for c in contacts {
         if seeded >= MAX_FROZEN_LEAVE_SEED_PER_TICK {

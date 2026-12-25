@@ -433,6 +433,13 @@ call_not_heard	Die andere Person hört dich nicht. Tippe, um das Mikrofon zu erl
 only_chat	Nur diesen Chat zeigen
 only_chat_line	Nur dieser Chat ist offen. Für alles andere ist Ihr Passwort nötig.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Nachrichten und Anrufe bei ausgeschaltetem Display
+background_limited	Um Akku zu sparen, kann Ihr Telefon Ghal Bol anhalten, während das Display aus ist. Dann kommen Nachrichten spät an, und Sie können einen Anruf verpassen.\n\nErlauben Sie Ghal Bol auf der nächsten Seite, den Akku ohne Einschränkung zu nutzen.
+background_maker	Ihr Telefon hält Ghal Bol immer noch an, während das Display aus ist. Viele Telefone haben dafür eine zweite Einstellung.\n\nSuchen Sie Ghal Bol auf der nächsten Seite und erlauben Sie, dass es von selbst startet und im Hintergrund läuft.
+background_free	Ihr Telefon lässt Ghal Bol auch bei ausgeschaltetem Display laufen. Nachrichten und Anrufe können Sie erreichen.
+background_open	Telefoneinstellungen öffnen
+
 # ——— Your turn ———
 filter_all	Alle
 filter_unread	Ungelesen

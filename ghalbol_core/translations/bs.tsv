@@ -455,6 +455,13 @@ call_not_heard	Druga osoba vas ne čuje. Dodirnite da dozvolite mikrofon.
 only_chat	Prikaži samo ovaj razgovor
 only_chat_line	Otvoren je samo ovaj razgovor. Za sve ostalo potrebna je vaša lozinka.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Poruke i pozivi dok je ekran isključen
+background_limited	Da bi štedio bateriju, telefon može zaustaviti Ghal Bol dok je ekran isključen. Tada poruke stižu kasno i možete propustiti poziv.\n\nNa sljedećoj stranici dozvolite da Ghal Bol koristi bateriju bez ograničenja.
+background_maker	Telefon i dalje zaustavlja Ghal Bol dok je ekran isključen. Mnogi telefoni imaju drugu postavku za to.\n\nPronađite Ghal Bol na sljedećoj stranici i dozvolite mu da se sam pokreće i radi u pozadini.
+background_free	Telefon dopušta da Ghal Bol radi dok je ekran isključen. Poruke i pozivi mogu stići do vas.
+background_open	Otvori postavke telefona
+
 # ——— Your turn ———
 filter_all	Sve
 filter_unread	Nepročitano

@@ -455,6 +455,13 @@ call_not_heard	Pe ambue tapicha nonderendúi. Ejopy remoneĩ hag̃ua ñe'ẽjoko
 only_chat	Ehechauka ko ñomongeta añoite
 only_chat_line	Ko ñomongeta añoite ojepe'a. Opa ambuépe g̃uarã oñeikotevẽ ne ñe'ẽñemi.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Marandu ha ñehenói mba'erechaha ogue jave
+background_limited	Oñongatu hag̃ua batería, ne pumbyry ikatu omombyta Ghal Bol mba'erechaha ogue jave. Upéicharõ marandu oguahẽ tarde, ha ikatu nderehejaséi ñehenói ohasa.\n\nPe kuatiarogue oúvape, eheja Ghal Bol toiporu batería mba'eve jokoha'ỹre.
+background_maker	Ne pumbyry gueteri omombyta Ghal Bol mba'erechaha ogue jave. Heta pumbyry oguereko mokõiha ñemboheko upevarã.\n\nEheka Ghal Bol pe kuatiarogue oúvape ha eheja toñepyrũ ijehegui ha tomba'apo tapykuépe.
+background_free	Ne pumbyry oheja Ghal Bol omba'apo mba'erechaha ogue jave. Marandu ha ñehenói ikatu oguahẽ ndéve.
+background_open	Eipe'a pumbyry ñemboheko
+
 # ——— Your turn ———
 filter_all	Opavave
 filter_unread	Oñemoñe'ẽ'ỹva

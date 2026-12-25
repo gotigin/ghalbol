@@ -455,6 +455,13 @@ call_not_heard	Người kia không nghe thấy bạn. Chạm để cho phép mic
 only_chat	Chỉ hiện cuộc trò chuyện này
 only_chat_line	Chỉ cuộc trò chuyện này đang mở. Mọi thứ khác đều cần mật khẩu của bạn.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Tin nhắn và cuộc gọi khi tắt màn hình
+background_limited	Để tiết kiệm pin, điện thoại có thể dừng Ghal Bol khi màn hình tắt. Khi đó tin nhắn đến muộn và bạn có thể lỡ cuộc gọi.\n\nỞ trang tiếp theo, hãy cho phép Ghal Bol dùng pin không giới hạn.
+background_maker	Điện thoại vẫn dừng Ghal Bol khi màn hình tắt. Nhiều điện thoại có thêm một cài đặt thứ hai cho việc này.\n\nTìm Ghal Bol ở trang tiếp theo, rồi cho phép ứng dụng tự khởi động và chạy trong nền.
+background_free	Điện thoại cho phép Ghal Bol chạy khi màn hình tắt. Tin nhắn và cuộc gọi có thể đến được bạn.
+background_open	Mở cài đặt điện thoại
+
 # ——— Your turn ———
 filter_all	Tất cả
 filter_unread	Chưa đọc

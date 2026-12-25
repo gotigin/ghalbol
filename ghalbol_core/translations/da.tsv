@@ -455,6 +455,13 @@ call_not_heard	Den anden person kan ikke høre dig. Tryk for at tillade mikrofon
 only_chat	Vis kun denne chat
 only_chat_line	Kun denne chat er åben. Alt andet kræver din adgangskode.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Beskeder og opkald med slukket skærm
+background_limited	For at spare batteri kan din telefon stoppe Ghal Bol, mens skærmen er slukket. Så kommer beskeder for sent, og du kan gå glip af et opkald.\n\nLad Ghal Bol bruge batteriet uden begrænsninger på næste side.
+background_maker	Din telefon stopper stadig Ghal Bol, mens skærmen er slukket. Mange telefoner har en anden indstilling til det.\n\nFind Ghal Bol på næste side, og tillad, at appen starter af sig selv og kører i baggrunden.
+background_free	Din telefon lader Ghal Bol køre, mens skærmen er slukket. Beskeder og opkald kan nå frem til dig.
+background_open	Åbn telefonens indstillinger
+
 # ——— Your turn ———
 filter_all	Alle
 filter_unread	Ulæste

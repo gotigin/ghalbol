@@ -433,6 +433,13 @@ call_not_heard	Dydy'r person arall ddim yn eich clywed. Tapiwch i ganiatáu'r me
 only_chat	Dangos y sgwrs hon yn unig
 only_chat_line	Dim ond y sgwrs hon sydd ar agor. Mae angen eich cyfrinair ar gyfer popeth arall.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Negeseuon a galwadau gyda'r sgrin i ffwrdd
+background_limited	I arbed batri, gall eich ffôn stopio Ghal Bol tra bo'r sgrin i ffwrdd. Yna bydd negeseuon yn dod yn hwyr, a gallech golli galwad.\n\nAr y dudalen nesaf, gadewch i Ghal Bol ddefnyddio'r batri heb gyfyngiad.
+background_maker	Mae eich ffôn yn dal i stopio Ghal Bol tra bo'r sgrin i ffwrdd. Mae gan lawer o ffonau ail osodiad ar gyfer hyn.\n\nDewch o hyd i Ghal Bol ar y dudalen nesaf a gadewch iddo gychwyn ei hun a rhedeg yn y cefndir.
+background_free	Mae eich ffôn yn gadael i Ghal Bol redeg tra bo'r sgrin i ffwrdd. Gall negeseuon a galwadau eich cyrraedd.
+background_open	Agor gosodiadau'r ffôn
+
 # ——— Your turn ———
 filter_all	Pob un
 filter_unread	Heb eu darllen

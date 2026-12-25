@@ -455,6 +455,13 @@ call_not_heard	ሌላው ሰው አይሰማዎትም። ማይክሮፎኑን �
 only_chat	ይህን ውይይት ብቻ አሳይ
 only_chat_line	ይህ ውይይት ብቻ ክፍት ነው። ሌላው ሁሉ የይለፍ ቃልዎን ይፈልጋል።
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	ማያ ገጹ ጠፍቶ መልዕክቶችና ጥሪዎች
+background_limited	ባትሪ ለመቆጠብ ስልክዎ ማያ ገጹ ሲጠፋ Ghal Bolን ሊያቆም ይችላል። ያኔ መልዕክቶች ዘግይተው ይደርሳሉ፣ ጥሪም ሊያመልጥዎት ይችላል።\n\nበሚቀጥለው ገጽ ላይ Ghal Bol ባትሪውን ያለ ገደብ እንዲጠቀም ይፍቀዱ።
+background_maker	ስልክዎ ማያ ገጹ ሲጠፋ አሁንም Ghal Bolን ያቆማል። ብዙ ስልኮች ለዚህ ሁለተኛ ቅንብር አላቸው።\n\nበሚቀጥለው ገጽ ላይ Ghal Bolን ይፈልጉና በራሱ እንዲጀምር እና ከበስተጀርባ እንዲሠራ ይፍቀዱ።
+background_free	ስልክዎ ማያ ገጹ ጠፍቶ Ghal Bol እንዲሠራ ይፈቅዳል። መልዕክቶችና ጥሪዎች ሊደርሱዎት ይችላሉ።
+background_open	የስልክ ቅንብሮችን ክፈት
+
 # ——— Your turn ———
 filter_all	ሁሉም
 filter_unread	ያልተነበቡ

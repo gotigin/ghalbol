@@ -433,6 +433,13 @@ call_not_heard	दोसर आदमी रउआ के नइखे सुन
 only_chat	खाली ई चैट देखाईं
 only_chat_line	खाली ई चैट खुलल बा। बाकी सब खातिर रउआ पासवर्ड चाहीं।
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	स्क्रीन बंद रहला पर संदेश आ कॉल
+background_limited	बैटरी बचावे खातिर, स्क्रीन बंद रहला पर राउर फोन Ghal Bol के रोक सकेला। तब संदेश देर से आवेला, आ कॉल छूट सकेला।\n\nअगिला पन्ना पर Ghal Bol के बिना रोक-टोक बैटरी इस्तेमाल करे दीं।
+background_maker	स्क्रीन बंद रहला पर राउर फोन अबहियो Ghal Bol के रोकेला। बहुते फोन में एकरा खातिर दोसर सेटिंग होला।\n\nअगिला पन्ना पर Ghal Bol खोजीं आ ओकरा अपने से चालू होखे आ पीछे चलत रहे दीं।
+background_free	स्क्रीन बंद रहला पर राउर फोन Ghal Bol के चले देला। संदेश आ कॉल रउरा तक पहुँच सकेला।
+background_open	फोन के सेटिंग खोलीं
+
 # ——— Your turn ———
 filter_all	सब
 filter_unread	बिना पढ़ल

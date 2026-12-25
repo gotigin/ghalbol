@@ -455,6 +455,13 @@ call_not_heard	Den andre personen hører deg ikke. Trykk for å tillate mikrofon
 only_chat	Vis bare denne chatten
 only_chat_line	Bare denne chatten er åpen. Alt annet krever passordet ditt.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Meldinger og anrop når skjermen er av
+background_limited	For å spare batteri kan telefonen stoppe Ghal Bol mens skjermen er av. Da kommer meldinger for sent, og du kan gå glipp av et anrop.\n\nLa Ghal Bol bruke batteriet uten begrensninger på neste side.
+background_maker	Telefonen stopper fortsatt Ghal Bol mens skjermen er av. Mange telefoner har en innstilling til for dette.\n\nFinn Ghal Bol på neste side, og la appen starte av seg selv og kjøre i bakgrunnen.
+background_free	Telefonen lar Ghal Bol kjøre mens skjermen er av. Meldinger og anrop kan nå frem til deg.
+background_open	Åpne telefoninnstillingene
+
 # ——— Your turn ———
 filter_all	Alle
 filter_unread	Uleste

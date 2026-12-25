@@ -433,6 +433,13 @@ call_not_heard	Hinn aðilinn heyrir ekki í þér. Ýttu til að leyfa hljóðne
 only_chat	Sýna aðeins þetta spjall
 only_chat_line	Aðeins þetta spjall er opið. Allt annað krefst lykilorðsins þíns.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Skilaboð og símtöl þegar slökkt er á skjánum
+background_limited	Til að spara rafhlöðuna getur síminn stöðvað Ghal Bol á meðan slökkt er á skjánum. Þá koma skilaboð seint og þú getur misst af símtali.\n\nLeyfðu Ghal Bol að nota rafhlöðuna án takmarkana á næstu síðu.
+background_maker	Síminn stöðvar Ghal Bol enn á meðan slökkt er á skjánum. Margir símar hafa aðra stillingu fyrir þetta.\n\nFinndu Ghal Bol á næstu síðu og leyfðu forritinu að ræsa sig sjálft og keyra í bakgrunni.
+background_free	Síminn leyfir Ghal Bol að keyra á meðan slökkt er á skjánum. Skilaboð og símtöl geta borist þér.
+background_open	Opna stillingar símans
+
 # ——— Your turn ———
 filter_all	Allt
 filter_unread	Ólesið

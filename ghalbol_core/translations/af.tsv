@@ -455,6 +455,13 @@ call_not_heard	Die ander persoon kan jou nie hoor nie. Tik om die mikrofoon toe 
 only_chat	Wys net hierdie klets
 only_chat_line	Net hierdie klets is oop. Alles anders vereis jou wagwoord.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Boodskappe en oproepe met die skerm af
+background_limited	Om battery te spaar, kan jou foon Ghal Bol stop terwyl die skerm af is. Dan kom boodskappe laat, en jy kan 'n oproep mis.\n\nLaat Ghal Bol op die volgende bladsy toe om die battery sonder beperkings te gebruik.
+background_maker	Jou foon stop Ghal Bol steeds terwyl die skerm af is. Baie fone het 'n tweede instelling hiervoor.\n\nSoek Ghal Bol op die volgende bladsy en laat dit toe om self te begin en in die agtergrond te loop.
+background_free	Jou foon laat Ghal Bol loop terwyl die skerm af is. Boodskappe en oproepe kan jou bereik.
+background_open	Maak die foon se instellings oop
+
 # ——— Your turn ———
 filter_all	Alles
 filter_unread	Ongelees

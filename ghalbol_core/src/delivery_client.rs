@@ -4,7 +4,8 @@
 //! `ws://127.0.0.1:8770` on the delivery host). No DNS/loopback rewriting — set the URL you mean.
 
 use std::collections::VecDeque;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::Duration;
 
 use futures_util::{SinkExt, StreamExt};
@@ -20,6 +21,7 @@ use crate::delivery_msg_v1::{
     build_voice_envelope,
 };
 use crate::p2p::native_log;
+use crate::reachability::Counted;
 use crate::session_runtime::unlocked_identity_clone;
 
 /// Matches coord HTTP `connect_timeout` in [`crate::coord::CoordHttpClient::new`].
@@ -44,16 +46,11 @@ pub fn delivery_ws_reconnect_backoff_step(secs: u64) -> (u64, u64) {
     (wait, next)
 }
 
-type WsWrite = futures_util::stream::SplitSink<
-    tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>,
-    Message,
+type DeliveryWs = tokio_tungstenite::WebSocketStream<
+    tokio_tungstenite::MaybeTlsStream<crate::reachability::Counted>,
 >;
-type WsRead = futures_util::stream::SplitStream<
-    tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>,
->;
-
-type DeliveryWs =
-    tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>;
+type WsWrite = futures_util::stream::SplitSink<DeliveryWs, Message>;
+type WsRead = futures_util::stream::SplitStream<DeliveryWs>;
 
 fn ws_config() -> tokio_tungstenite::tungstenite::protocol::WebSocketConfig {
     use tokio_tungstenite::tungstenite::protocol::WebSocketConfig;
@@ -72,23 +69,27 @@ fn delivery_host_from_ws_url(url: &str) -> Option<String> {
         .map(|(h, _)| h)
 }
 
-async fn open_ws_direct(url: &str) -> Result<DeliveryWs, String> {
-    crate::reachability::open_wss_direct(url, Some(ws_config()))
-        .await
-        .map_err(|e| format!("ws connect: {e}"))
+async fn open_ws_direct(url: &str, arrived: &Arc<AtomicU64>) -> Result<DeliveryWs, String> {
+    let tcp = crate::reachability::dial_direct(url).await?;
+    crate::reachability::upgrade(url, Counted::new(tcp, arrived.clone()), Some(ws_config())).await
 }
 
-async fn open_ws_via_socks(url: &str, socks: std::net::SocketAddr) -> Result<DeliveryWs, String> {
-    crate::reachability::open_wss_via_socks(url, socks, Some(ws_config()))
+async fn open_ws_via_socks(
+    url: &str,
+    socks: std::net::SocketAddr,
+    arrived: &Arc<AtomicU64>,
+) -> Result<DeliveryWs, String> {
+    let tcp = crate::reachability::dial_via_socks(url, socks).await?;
+    crate::reachability::upgrade(url, Counted::new(tcp, arrived.clone()), Some(ws_config()))
         .await
-        .map_err(|e| format!("ws connect via socks: {e}"))
+        .map_err(|e| format!("via socks: {e}"))
 }
 
-async fn open_ws(url: &str) -> Result<DeliveryWs, String> {
+async fn open_ws(url: &str, arrived: &Arc<AtomicU64>) -> Result<DeliveryWs, String> {
     let socks_first = crate::reachability::ws_connect_prefer_socks_first();
     if socks_first {
         if let Some(socks) = crate::reachability::alternate_socks_for_dial().await {
-            match open_ws_via_socks(url, socks).await {
+            match open_ws_via_socks(url, socks, arrived).await {
                 Ok(ws) => return Ok(ws),
                 Err(e) => {
                     native_log::warn(
@@ -99,7 +100,7 @@ async fn open_ws(url: &str) -> Result<DeliveryWs, String> {
             }
         }
     }
-    match open_ws_direct(url).await {
+    match open_ws_direct(url, arrived).await {
         Ok(ws) => {
             crate::reachability::reset_to_direct_on_success();
             Ok(ws)
@@ -109,7 +110,7 @@ async fn open_ws(url: &str) -> Result<DeliveryWs, String> {
             if crate::reachability::on_direct_transport_failed_async(direct_err.clone(), host).await
             {
                 let socks = crate::reachability::ensure_alternate_socks_async().await?;
-                let ws = open_ws_via_socks(url, socks).await?;
+                let ws = open_ws_via_socks(url, socks, arrived).await?;
                 crate::reachability::enter_alternate(socks);
                 native_log::info(
                     "delivery",
@@ -149,7 +150,8 @@ pub async fn connect_and_auth(
     }
     let wire = ident.identity_wire();
     native_log::info("delivery", format!("ws connecting url={url}"));
-    let ws = tokio::time::timeout(WS_CONNECT_TIMEOUT, open_ws(url))
+    let arrived = Arc::default();
+    let ws = tokio::time::timeout(WS_CONNECT_TIMEOUT, open_ws(url, &arrived))
         .await
         .map_err(|_| {
             format!(
@@ -227,6 +229,7 @@ pub async fn connect_and_auth(
     Ok(DeliverySession {
         write,
         read,
+        arrived,
         prefetched,
         op_nonce_hex,
         policy: ready.get("policy").cloned().unwrap_or(Value::Null),
@@ -236,17 +239,9 @@ pub async fn connect_and_auth(
 }
 
 pub struct DeliverySession {
-    write: futures_util::stream::SplitSink<
-        tokio_tungstenite::WebSocketStream<
-            tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>,
-        >,
-        Message,
-    >,
-    read: futures_util::stream::SplitStream<
-        tokio_tungstenite::WebSocketStream<
-            tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>,
-        >,
-    >,
+    write: WsWrite,
+    read: WsRead,
+    arrived: Arc<AtomicU64>,
     /// Server may push `message.inbound` before `session.ready` is read — keep for `recv_push`.
     prefetched: VecDeque<Value>,
     pub op_nonce_hex: Option<String>,
@@ -631,6 +626,17 @@ impl DeliverySession {
         Ok(resp)
     }
 
+
+    /// Grows with every byte from the server, also in the middle of a large message.
+    pub(crate) fn arrived(&self) -> u64 {
+        self.arrived.load(Ordering::Relaxed)
+    }
+
+    /// Ask whether the server is still there. The answer comes back as `None` from
+    /// [`Self::recv_push`].
+    pub(crate) async fn ping(&mut self) -> Result<(), String> {
+        self.write.send(Message::Ping(Vec::new().into())).await.map_err(|e| format!("ws ping: {e}"))
+    }
 
     pub async fn recv_push(&mut self) -> Result<Option<Value>, String> {
         if delivery_canceled(self.cancel) {

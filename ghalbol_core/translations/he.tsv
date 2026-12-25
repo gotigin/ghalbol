@@ -455,6 +455,13 @@ call_not_heard	הצד השני לא שומע אותך. יש להקיש כדי ל
 only_chat	הצג רק את הצ׳אט הזה
 only_chat_line	רק הצ׳אט הזה פתוח. לכל השאר נדרשת הסיסמה שלכם.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	הודעות ושיחות כשהמסך כבוי
+background_limited	כדי לחסוך בסוללה, הטלפון עלול לעצור את Ghal Bol כשהמסך כבוי. אז הודעות מגיעות באיחור, ואפשר לפספס שיחה.\n\nבדף הבא, אפשרו ל-Ghal Bol להשתמש בסוללה ללא הגבלה.
+background_maker	הטלפון עדיין עוצר את Ghal Bol כשהמסך כבוי. בטלפונים רבים יש לכך הגדרה שנייה.\n\nמצאו את Ghal Bol בדף הבא ואפשרו לו להתחיל לבד ולפעול ברקע.
+background_free	הטלפון מאפשר ל-Ghal Bol לפעול כשהמסך כבוי. הודעות ושיחות יכולות להגיע אליכם.
+background_open	פתיחת הגדרות הטלפון
+
 # ——— Your turn ———
 filter_all	הכול
 filter_unread	לא נקראו

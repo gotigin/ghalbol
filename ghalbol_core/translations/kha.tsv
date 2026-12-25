@@ -455,6 +455,13 @@ call_not_heard	U/ka briew kawei pat ym lah ban iohsngew ia phi. Nion ban shah ia
 only_chat	Pyni tang ia kane ka jingiakren
 only_chat_line	Tang kane ka jingiakren kaba plie. Kiwei pat baroh ki donkam ia ka ktien rieh jong phi.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Ki jingthoh bad ki khot haba lip ka screen
+background_limited	Ban pynneh ia ka battery, ka phone jong phi ka lah ban pynsangeh ia ka Ghal Bol haba lip ka screen. Kumta ki jingthoh ki poi slem, bad phi lah ban duh ia ka khot.\n\nHa ka page kaba bud, ai ba ka Ghal Bol kan pyndonkam ia ka battery khlem jingkhang.
+background_maker	Ka phone jong phi ka dang pynsangeh ia ka Ghal Bol haba lip ka screen. Bun ki phone ki don ka setting kaba ar na ka bynta kane.\n\nWad ia ka Ghal Bol ha ka page kaba bud bad ai ba kan sdang hi bad kan trei ha ka background.
+background_free	Ka phone jong phi ka ai ba ka Ghal Bol kan trei wat haba lip ka screen. Ki jingthoh bad ki khot ki lah ban poi sha phi.
+background_open	Plie ia ki jingpynbeit ka phone
+
 # ——— Your turn ———
 filter_all	Baroh
 filter_unread	Ym pat pule

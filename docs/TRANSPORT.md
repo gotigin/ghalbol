@@ -366,13 +366,13 @@ Whenever policy waits on work with **unknown duration** (TCP connect, bridge WSS
 
 1. **Worker** — owns the operation until success/failure (dial task, bridge accept, delivery poll).
 2. **Policy** — reacts to events (session up → drain outbox; expired → clear LAN; HTTP ok → set registered).
-3. **Timers** — guardrails only: storm throttles, heartbeat/register dedupe (`should_throttle_register`: ~10s when registered, ~2s when not), delivery WSS reconnect backoff (1s doubling, cap 60s), bridge accept backoff, in-flight dial observation.
+3. **Timers** — guardrails only: storm throttles, heartbeat/register dedupe (`should_throttle_register`: ~10s when registered, ~2s when not), delivery WSS reconnect backoff (1s doubling, cap 60s; cut short after a pause of the app, on a new network and when the app comes to the front), bridge accept backoff, in-flight dial observation.
 
 | Area | Worker | Policy reacts to |
 |------|--------|------------------|
 | LAN connect | `dial_peer_tcp`, mDNS forwarder | `Discovered`, connect result, `Expired` |
 | WAN call | bridge request + WSS | pending poll, WSS open, mux ready |
-| text | delivery_runtime | mailbox push + upkeep; reconnect backoff on WSS drop (not connect poll) |
+| text | delivery_runtime | mailbox push + upkeep; ping after 4 min of silence or a pause (`background::doubts`), nothing arrives in 8 s → new connection; reconnect backoff on WSS drop (not connect poll) |
 | Register | `coord_register_tick` | endpoint diff, failure, stale presence |
 | Makepad | — | Poll **display only** |
 

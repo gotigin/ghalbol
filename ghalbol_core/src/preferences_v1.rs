@@ -65,6 +65,9 @@ pub struct PreferencesV1 {
     /// Chat list beside an open room, in layout pixels. `None`: the app decides.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chat_list_width: Option<f64>,
+    /// How far the person was told that the phone stops the app ([`crate::background`]).
+    #[serde(skip)]
+    background_told: u8,
     /// Sealed from the start, so there is never a readable one.
     #[serde(skip)]
     copies: CopySettings,
@@ -90,6 +93,8 @@ struct PrivatePreferences {
     chat_list_width: Option<f64>,
     #[serde(default)]
     copies: CopySettings,
+    #[serde(default)]
+    background_told: u8,
 }
 
 /// Which copies of the account the person keeps ([`crate::account_copy`]).
@@ -155,6 +160,7 @@ impl PreferencesV1 {
         self.availability_status = self.availability_status.take().or(private.availability_status);
         self.local_display_name = self.local_display_name.take().or(private.local_display_name);
         self.chat_list_width = self.chat_list_width.or(private.chat_list_width);
+        self.background_told = self.background_told.max(private.background_told);
     }
 
     fn private(&self) -> PrivatePreferences {
@@ -165,6 +171,7 @@ impl PreferencesV1 {
             hide_address: self.hides_address(),
             chat_list_width: self.chat_list_width,
             copies: self.copies,
+            background_told: self.background_told,
         }
     }
 
@@ -219,6 +226,7 @@ impl Default for PreferencesV1 {
             local_display_name: None,
             hide_address: false,
             chat_list_width: None,
+            background_told: 0,
             copies: CopySettings::default(),
             unreadable: false,
         }
@@ -644,6 +652,19 @@ pub fn chat_list_width_set(
     })
 }
 
+pub(crate) fn background_told_get(cfg: &StorageConfig) -> Result<u8, KeystoreStorageError> {
+    with_prefs_io(|| Ok(load_preferences_v1(cfg)?.background_told))
+}
+
+pub(crate) fn background_told_set(cfg: &StorageConfig, step: u8) -> Result<(), KeystoreStorageError> {
+    with_prefs_io(|| {
+        let mut prefs = load_preferences_v1(cfg)?;
+        local_store::current_key()?;
+        prefs.background_told = step;
+        save_preferences_v1(cfg, &prefs)
+    })
+}
+
 pub fn local_display_name_get(cfg: &StorageConfig) -> Result<Option<String>, KeystoreStorageError> {
     with_prefs_io(|| Ok(load_preferences_v1(cfg)?.local_display_name))
 }
@@ -778,6 +799,9 @@ mod tests {
         assert!(!file.contains("chat_list_width"));
         chat_list_width_set(&cfg, None).unwrap();
         assert_eq!(width(), None);
+        background_told_set(&cfg, 2).unwrap();
+        ui_locale_set(&cfg, "en").unwrap();
+        assert_eq!(background_told_get(&cfg).unwrap(), 2);
     }
 
     #[test]

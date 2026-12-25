@@ -455,6 +455,13 @@ call_not_heard	दूजो मिनख थांनै कोनी सुण 
 only_chat	खाली आ चैट दिखाओ
 only_chat_line	खाली आ चैट खुली है। बाकी सब सारू थारो पासवर्ड चाईजै।
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	स्क्रीन बंद हुवै जद संदेसा अर कॉल
+background_limited	बैटरी बचाबा सारू, स्क्रीन बंद हुवै जद थारो फोन Ghal Bol नै रोक सकै है। जद संदेसा मोड़ा आवै, अर कॉल छूट सकै है।\n\nअगलै पानै माथै Ghal Bol नै बिना रोक-टोक बैटरी बापरबा दो।
+background_maker	स्क्रीन बंद हुवै जद थारो फोन अजै ई Ghal Bol नै रोकै है। घणा फोनां में इण सारू दूजी सेटिंग हुवै।\n\nअगलै पानै माथै Ghal Bol सोधो अर उणनै आपै आप चालू हुवण अर लारै चालबा दो।
+background_free	स्क्रीन बंद हुवै जद ई थारो फोन Ghal Bol नै चालबा देवै। संदेसा अर कॉल थारै तांई पूग सकै है।
+background_open	फोन री सेटिंग खोलो
+
 # ——— Your turn ———
 filter_all	सगळा
 filter_unread	बिना बांच्योड़ा

@@ -433,6 +433,13 @@ call_not_heard	L'altra persona no et sent. Toca per permetre el micròfon.
 only_chat	Mostra només aquest xat
 only_chat_line	Només aquest xat és obert. Per a tota la resta cal la contrasenya.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Missatges i trucades amb la pantalla apagada
+background_limited	Per estalviar bateria, el telèfon pot aturar Ghal Bol mentre la pantalla està apagada. Llavors els missatges arriben tard i pots perdre una trucada.\n\nA la pàgina següent, deixa que Ghal Bol faci servir la bateria sense límits.
+background_maker	El telèfon encara atura Ghal Bol mentre la pantalla està apagada. Molts telèfons tenen un segon ajust per a això.\n\nBusca Ghal Bol a la pàgina següent i permet que s'iniciï sol i que funcioni en segon pla.
+background_free	El telèfon deixa que Ghal Bol funcioni amb la pantalla apagada. Els missatges i les trucades et poden arribar.
+background_open	Obre la configuració del telèfon
+
 # ——— Your turn ———
 filter_all	Tots
 filter_unread	No llegits

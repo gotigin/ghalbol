@@ -371,6 +371,7 @@ pub fn start_network(app_namespace: &str) -> Result<Value, String> {
         return Err(err.to_string());
     }
     let _ = p2p_sync_ui_session(true, None);
+    crate::background::start();
     #[cfg(target_os = "linux")]
     crate::linux_desktop_launch::install_user_autostart();
     #[cfg(target_os = "android")]

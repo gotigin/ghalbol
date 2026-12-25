@@ -433,6 +433,13 @@ call_not_heard	Beýleki adam sizi eşitmeýär. Mikrofona rugsat bermek üçin b
 only_chat	Diňe şu söhbeti görkez
 only_chat_line	Diňe şu söhbet açyk. Galan ähli zat üçin parolyňyz gerek.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Ekran öçükkä habarlar we jaňlar
+background_limited	Batareýany tygşytlamak üçin telefonyňyz ekran öçükkä Ghal Bol-y togtadyp biler. Şonda habarlar giç gelýär we jaňy sypdyryp bilersiňiz.\n\nIndiki sahypada Ghal Bol-a batareýany çäksiz ulanmaga rugsat beriň.
+background_maker	Telefonyňyz ekran öçükkä Ghal Bol-y henizem togtadýar. Köp telefonda munuň üçin ikinji sazlama bar.\n\nIndiki sahypada Ghal Bol-y tapyň we onuň özi başlamagyna hem-de arka planda işlemegine rugsat beriň.
+background_free	Telefonyňyz ekran öçükkä Ghal Bol-yň işlemegine rugsat berýär. Habarlar we jaňlar size gelip biler.
+background_open	Telefonyň sazlamalaryny aç
+
 # ——— Your turn ———
 filter_all	Hemmesi
 filter_unread	Okalmadyk

@@ -5,6 +5,7 @@
 use std::collections::{HashMap, HashSet};
 use std::fs::{self, File, OpenOptions};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, MutexGuard, OnceLock};
 
 use fs4::fs_std::FileExt;
@@ -601,8 +602,17 @@ fn merge_threads(have: &Value, add: &Value) -> Value {
 
 fn write_root_unlocked(path: &Path, root: &Value) -> Result<(), TranscriptStoreError> {
     let json = serde_json::to_vec(root)?;
-    chats_document(path).write(&local_store::current_key()?, &json)?;
-    Ok(())
+    let written = chats_document(path).write(&local_store::current_key()?, &json);
+    CHANGE_VERSION.fetch_add(1, Ordering::SeqCst);
+    Ok(written?)
+}
+
+static CHANGE_VERSION: AtomicU64 = AtomicU64::new(0);
+
+/// Grows with every write to the chats. Work that is repeated can stop here instead of reading and
+/// decrypting all of them for nothing.
+pub(crate) fn chats_change_version() -> u64 {
+    CHANGE_VERSION.load(Ordering::SeqCst)
 }
 
 /// Take in the unencrypted transcript of an abandoned folder, then remove it there.

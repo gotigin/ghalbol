@@ -74,10 +74,17 @@ impl BridgeQuestion {
     }
 }
 
+/// After a pause of the app an open question may have lost its connection.
+pub(crate) fn ask_for_calls_again() {
+    BridgeQuestion::with(BridgeQuestion::give_up);
+}
+
 const BRIDGE_PENDING_POLL_MS: i64 = 3_000;
 /// The same during a call, on every tick: the peer may have lost its network and offer a new
 /// bridge, and every second of silence counts.
 const BRIDGE_PENDING_POLL_CALL_MS: i64 = 900;
+/// From the offer of a call until it rings, on a processor that was asleep.
+const CALL_ARRIVES: std::time::Duration = std::time::Duration::from_secs(20);
 /// One attempt at a time to bring back the session of a running call.
 static CALL_SESSION_REOPENING: AtomicBool = AtomicBool::new(false);
 /// Since when the running call has no session, and when this device last changed networks. 0: never.
@@ -109,6 +116,14 @@ static LAST_COORD_DIAL_SWEEP_MS: std::sync::atomic::AtomicI64 =
 /// Last observed OS default transport discriminant for handover detection.
 static LAST_OS_DEFAULT_TRANSPORT: std::sync::atomic::AtomicU8 =
     std::sync::atomic::AtomicU8::new(0xff);
+/// How soon a command of the app is seen.
+const LOOP_PAUSE: std::time::Duration = std::time::Duration::from_millis(50);
+/// The same while the app is out of sight and in no call: each round costs battery.
+const LOOP_PAUSE_AT_REST: std::time::Duration = std::time::Duration::from_millis(500);
+/// How often the system is asked for its network while the app is at rest, instead of each second.
+const NETWORK_LOOK_AT_REST_MS: i64 = 5_000;
+static LAST_NETWORK_LOOK_MS: std::sync::atomic::AtomicI64 = std::sync::atomic::AtomicI64::new(0);
+static SEEN_DOUBTS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 /// Storm throttle for coord public-TCP sweep (urgent/priority still win inside the pass).
 const COORD_DIAL_SWEEP_MS: i64 = 5_000;
 /// Outbound dial task uses a 4s connect timeout — wait before trying the next coord address.
@@ -294,7 +309,11 @@ pub async fn run_connect_node_with_std_io(
                     .await;
                 }
             }
-            _ = tokio::time::sleep(std::time::Duration::from_millis(50)) => {}
+            _ = tokio::time::sleep(if crate::background::at_rest() {
+                LOOP_PAUSE_AT_REST
+            } else {
+                LOOP_PAUSE
+            }) => {}
         }
     }
 
@@ -426,12 +445,14 @@ async fn keep_address_private(
     }
 }
 
-fn run_connect_upkeep(
-    identity: &crate::DecryptedIdentity,
-    registry: Arc<PeerSessionRegistry>,
-    session: Arc<SessionState>,
-    events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
-) {
+/// Notice a new network.
+fn look_at_network() {
+    let now = chrono_now_ms();
+    let last = LAST_NETWORK_LOOK_MS.load(Ordering::Relaxed);
+    if crate::background::at_rest() && (0..NETWORK_LOOK_AT_REST_MS).contains(&(now - last)) {
+        return;
+    }
+    LAST_NETWORK_LOOK_MS.store(now, Ordering::Relaxed);
     crate::p2p::network_transport::refresh_os_network_truth();
     let mut net = crate::p2p::network_transport::detect_local_network_profile();
     crate::p2p::network_transport::merge_os_network_truth(&mut net);
@@ -447,14 +468,28 @@ fn run_connect_upkeep(
         );
         NETWORK_CHANGED_MS.store(chrono_now_ms(), Ordering::Relaxed);
         crate::coord_runtime::coord_invalidate_presence_on_network_change();
-        // A session of the old network looks open for a long time, and nothing arrives on it.
+        crate::background::doubt_connections();
+        BridgeQuestion::with(BridgeQuestion::give_up);
+        super::outbound::note_network_change();
+    }
+}
+
+fn run_connect_upkeep(
+    identity: &crate::DecryptedIdentity,
+    registry: Arc<PeerSessionRegistry>,
+    session: Arc<SessionState>,
+    events_tx: std::sync::mpsc::Sender<GossipChatEvent>,
+) {
+    look_at_network();
+    let doubts = crate::background::doubts();
+    if SEEN_DOUBTS.swap(doubts, Ordering::SeqCst) != doubts {
+        // A session of the old network, or of before a pause, looks open for a long time, and
+        // nothing arrives on it.
         let in_call = running_call(&session).map(|(_, peer)| peer);
         for peer in registry.session_peers() {
             let in_call = in_call.as_ref() == Some(&peer);
             super::peer_session::ask_still_there(&registry.writers, &peer, in_call);
         }
-        BridgeQuestion::with(BridgeQuestion::give_up);
-        super::outbound::note_network_change();
     }
     crate::coord_runtime::coord_register_tick(&[]);
 
@@ -512,6 +547,9 @@ fn run_connect_upkeep(
                 return;
             }
         };
+        if !pending.is_empty() {
+            crate::background::keep_awake(CALL_ARRIVES);
+        }
         for item in pending {
             let caller = item.caller_identity_wire.clone();
             // Not even an answer: to them it looks as if this device were offline.

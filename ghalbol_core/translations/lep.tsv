@@ -455,6 +455,13 @@ call_not_heard	Maro kát-sang adom-nun thyo ma-khan. Mic byi-shang tap zuk.
 only_chat	Aré chat zóng tón
 only_chat_line	Aré chat zóng open nyí. Gun-ná ho sá password gát.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Screen óf nyí-ba message ká call
+background_limited	Battery thóp-shang-ká, screen óf nyí-ba ho sá phone-nun Ghal Bol chót khu. Óre-ká message lyáng thí, ká call ma-thop-ne khu.\n\nLóng page-ká Ghal Bol-ká battery limit ma-nyin-ná zuk kón.
+background_maker	Screen óf nyí-ba ho sá phone-nun tyet-lat Ghal Bol chót-á. Phone gyáp-ká áre-sá setting nyet-bo nyí.\n\nLóng page-ká Ghal Bol vyet, ká ór-ká áryum-nun kasu ká background-ká zuk kón.
+background_free	Screen óf nyí-ba-lá ho sá phone-nun Ghal Bol zuk kón. Message ká call ho-ló thí khu.
+background_open	Phone-sá setting khul
+
 # ——— Your turn ———
 filter_all	Gumdung
 filter_unread	Ma-rókne

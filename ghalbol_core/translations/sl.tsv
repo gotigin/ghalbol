@@ -455,6 +455,13 @@ call_not_heard	Druga oseba vas ne sliši. Tapnite, da dovolite mikrofon.
 only_chat	Pokaži samo ta klepet
 only_chat_line	Odprt je samo ta klepet. Za vse drugo je potrebno vaše geslo.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Sporočila in klici pri izklopljenem zaslonu
+background_limited	Zaradi varčevanja z baterijo lahko telefon ustavi Ghal Bol, ko je zaslon izklopljen. Takrat sporočila prihajajo pozno in lahko zamudite klic.\n\nNa naslednji strani dovolite, da Ghal Bol uporablja baterijo brez omejitev.
+background_maker	Telefon Ghal Bol pri izklopljenem zaslonu še vedno ustavlja. Mnogi telefoni imajo za to drugo nastavitev.\n\nNa naslednji strani poiščite Ghal Bol in mu dovolite, da se sam zažene in deluje v ozadju.
+background_free	Telefon pusti, da Ghal Bol deluje tudi pri izklopljenem zaslonu. Sporočila in klici vas lahko dosežejo.
+background_open	Odpri nastavitve telefona
+
 # ——— Your turn ———
 filter_all	Vsi
 filter_unread	Neprebrano
