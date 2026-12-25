@@ -1086,6 +1086,7 @@ impl App {
                 self.configure_secret_field(cx, ids!(secret_input), ids!(secret_eye), true);
                 let pk = session.public_key_hex.clone();
                 self.session = Some(session);
+                self.use_saved_language(cx);
                 if creating {
                     self.must_choose_copies = true;
                     self.open_page(cx, "copies");
