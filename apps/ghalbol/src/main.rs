@@ -385,7 +385,6 @@ impl AppMain for App {
                     transcript: ""
                     lines: []
                     selected_pk: ""
-                    selected_title: "Select a chat"
                     call_line: ""
                     open_gen: 0
                     play_gen: 0
@@ -444,6 +443,7 @@ impl App {
                 self.sync_only_chat(cx);
             }
             self.show_voice_bar_again(cx);
+            self.show_chat_title(cx);
             self.painted_notice.clear();
         }
         self.watch_voice_slide(cx, event);

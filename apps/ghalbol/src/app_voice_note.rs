@@ -8,6 +8,7 @@
 use std::collections::HashMap;
 
 use ghalbol_core::host;
+use makepad_widgets::event::TouchState;
 use makepad_widgets::*;
 
 use crate::App;
@@ -138,17 +139,37 @@ impl App {
     /// A finger that begins on the microphone and slides away throws the note away. The microphone
     /// stands at the edge of the window, where such a slide would also leave the chat.
     pub(crate) fn on_microphone(&self, cx: &mut Cx, at: Vec2d) -> bool {
-        self.voice.bar == Bar::None
-            && self.page.is_empty()
-            && !self.ui_locked
-            && !self.open_peer.is_empty()
-            && self.ui.button(cx, ids!(record_button)).area().rect(cx).contains(at)
+        if !self.page.is_empty() || self.ui_locked || self.only_chat || self.open_peer.is_empty() {
+            return false;
+        }
+        // The buttons of the bar for a recording stand at the edge too.
+        let on_bar = self.voice.bar != Bar::None
+            && self.ui.view(cx, ids!(recording_bar)).area().rect(cx).contains(at);
+        on_bar || self.ui.button(cx, ids!(record_button)).area().rect(cx).contains(at)
+    }
+
+    /// Android's own Back gesture begins at the same edge. It takes the finger away from the app,
+    /// which only hears of Back: that is the slide away from the microphone, and the chat stays.
+    pub(crate) fn back_while_held(&mut self, cx: &mut Cx) -> bool {
+        let held = self.voice.held;
+        self.let_go(cx, false);
+        held
     }
 
     /// Called with every event: a finger that slides from the microphone up to the lock leaves the
     /// recording on.
     pub(crate) fn watch_voice_slide(&mut self, cx: &mut Cx, event: &Event) {
         if !self.voice.held || self.voice.locked {
+            return;
+        }
+        // A gesture of Android that was broken off takes the finger away without a word. The next
+        // one finds the recording going on without a finger, with its buttons.
+        if let Event::TouchUpdate(e) = event
+            && e.touches.len() == 1
+            && e.touches[0].state == TouchState::Start
+        {
+            self.voice.locked = true;
+            self.let_go(cx, true);
             return;
         }
         let microphone = self.ui.button(cx, ids!(record_button)).area().rect(cx);

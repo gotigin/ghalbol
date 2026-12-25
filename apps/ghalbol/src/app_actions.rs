@@ -121,7 +121,7 @@ impl MatchEvent for App {
             self.algorithm = "ecdsa-p256".into();
             self.mark_algorithm(cx);
         }
-        let delete = self.ui.button(cx, ids!(delete_button)).clicked(actions);
+        let delete = !self.only_chat && self.ui.button(cx, ids!(delete_button)).clicked(actions);
         if delete && !self.confirm_delete {
             // The first tap only asks; the same button on that question deletes.
             self.confirm_delete = true;

@@ -473,7 +473,6 @@ script_mod! {
                                         if index >= state.roster.len() { return }
                                         let row = state.roster[index]
                                         mod.state.selected_pk = row.pk
-                                        mod.state.selected_title = row.title
                                         mod.state.open_gen = mod.state.open_gen + 1
                                         ui.chat_log.render()
                                     }
@@ -579,7 +578,7 @@ script_mod! {
                                     chat_title_row := HeadRow{
                                         chat_back_button := IconBtn{ text: "\u{f060}" visible: false }
                                         chat_title_label := Label{
-                                            text: state.selected_title
+                                            text: "" // `show_chat_title`
                                             padding: 0
                                             draw_text.color: #0B1220
                                             draw_text.text_style.font_size: 17
@@ -1077,6 +1076,8 @@ script_mod! {
                                             draw_bg.border_size: 0.0
                                             draw_bg.color: #2B3A4E
                                             notice_lbl := Label{
+                                                // Its own padding would be taken off twice, and long words cut.
+                                                padding: 0
                                                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                 max_lines: 4
                                                 text_overflow: Ellipsis
@@ -1095,6 +1096,7 @@ script_mod! {
                                             draw_bg.border_size: 0.0
                                             draw_bg.color: #B3261E
                                             error_lbl := Label{
+                                                padding: 0
                                                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                 max_lines: 4
                                                 text_overflow: Ellipsis
@@ -1324,7 +1326,7 @@ script_mod! {
                                             height: 40
                                             flow: Right
                                             spacing: 8
-                                            padding: Inset{left: 10. right: 10. top: 6. bottom: 6.}
+                                            padding: Inset{left: 10. right: 10.}
                                             align: Align{y: 0.5}
                                             draw_bg.border_radius: 20.0
                                             draw_bg.border_size: 1.0

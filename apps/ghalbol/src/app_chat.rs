@@ -230,6 +230,22 @@ impl App {
             self.open_peer = peer;
             self.sync_voice_bar(cx);
         }
+        self.show_chat_title(cx);
+    }
+
+    /// The name over the chat comes from `open_peer`, as everything in the chat does. Only this
+    /// writes it.
+    pub(crate) fn show_chat_title(&mut self, cx: &mut Cx) {
+        let title = if self.ui_locked {
+            String::new()
+        } else {
+            chat_title(&self.roster_rows, &self.open_peer)
+        };
+        let label = self.ui.label(cx, ids!(chat_title_label));
+        if label.text() != title {
+            label.set_text(cx, &title);
+            self.ui.view(cx, ids!(chat_bar)).redraw(cx);
+        }
     }
 
     pub(crate) fn set_chat_menu_open(&mut self, cx: &mut Cx, open: bool) {
@@ -724,18 +740,23 @@ impl App {
         }
         let open_val = script_eval!(cx, { mod.state.open_gen });
         let open_gen = splash_f64(cx, open_val);
-        let pk_val = script_eval!(cx, { mod.state.selected_pk });
-        let pk = splash_string(cx, pk_val);
-        if open_gen == self.seen_open_gen && pk == self.open_peer {
+        // Counted up by a tap in the list.
+        if open_gen == self.seen_open_gen {
             return;
         }
         self.seen_open_gen = open_gen;
+        let pk_val = script_eval!(cx, { mod.state.selected_pk });
+        let pk = splash_string(cx, pk_val);
+        self.open_chat(cx, &pk);
+    }
+
+    fn open_chat(&mut self, cx: &mut Cx, pk: &str) {
+        let pk = canonical_peer_key(pk);
         let peer_changed = pk != self.open_peer;
         if peer_changed {
             self.clear_chat_notice();
             self.leave_messages(cx);
         }
-        let pk = canonical_peer_key(&pk);
         self.change_draft(cx, &pk);
         self.set_open_peer(cx, pk.clone());
         if pk.is_empty() {
@@ -763,11 +784,6 @@ impl App {
         // (not only after the next contacts_version bump).
         self.roster_ver = u64::MAX;
         self.refresh_roster(cx);
-        let title_val = script_eval!(cx, { mod.state.selected_title });
-        let title = splash_string(cx, title_val);
-        if !title.is_empty() {
-            script_eval!(cx, { ui.chat_title_label.set_text(#(title)) });
-        }
         self.apply_shell_layout(cx);
         let rev = host::transcript_revision(&self.namespace, &pk);
         if should_refresh_transcript_on_open(
@@ -809,14 +825,10 @@ impl App {
         self.chat_lines_len = 0;
         self.clear_chat_notice();
         self.release_composer_key_focus(cx);
-        let select_chat = i18n::tr("select_a_chat");
-        let select_chat_label = select_chat.clone();
         script_eval!(cx, {
             mod.state.selected_pk = ""
-            mod.state.selected_title = #(select_chat)
             mod.state.lines = []
             mod.state.transcript = ""
-            ui.chat_title_label.set_text(#(select_chat_label))
             ui.chat_log.render()
         });
         self.roster_ver = u64::MAX;
@@ -1143,6 +1155,8 @@ impl App {
             ui.roster_empty_body_lbl.set_text(#(body_lbl))
             ui.roster_empty_block.set_visible(#(show_empty))
         });
+        // The open contact may have a new name.
+        self.show_chat_title(cx);
     }
 
     pub(crate) fn push_settings_pane(&self, cx: &mut Cx) {
@@ -1509,19 +1523,8 @@ impl App {
         }
         self.set_hub_tab(cx, 0);
         let pk = canonical_peer_key(pk);
-        self.set_open_peer(cx, pk.clone());
-        self.refresh_roster(cx);
-        let title = roster_title_for_key(&self.roster_rows, &pk)
-            .unwrap_or_else(|| short_key(&pk));
-        let pk_script = pk.to_string();
-        let title_script = title.clone();
-        script_eval!(cx, {
-            mod.state.selected_pk = #(pk_script)
-            mod.state.selected_title = #(title_script)
-            mod.state.open_gen = mod.state.open_gen + 1
-            ui.chat_title_label.set_text(#(title))
-        });
-        self.sync_open_chat(cx);
+        script_eval!(cx, { mod.state.selected_pk = #(pk.clone()) });
+        self.open_chat(cx, &pk);
     }
 
     pub(crate) fn take_qr(&mut self, cx: &mut Cx) {

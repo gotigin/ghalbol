@@ -145,7 +145,8 @@ impl App {
         let setup = !exists && !copy && !self.ui_locked;
         let show_file = !exists && !by_key && !self.ui_locked;
         let show_new = copy && !by_key;
-        let show_delete = exists && !by_key;
+        // Somebody who was handed the phone with one chat open gets here with **Unlock**.
+        let show_delete = exists && !by_key && !self.only_chat;
         let show_mode = setup || exists || copy;
         // Most people never need to know that there is an algorithm.
         let show_advanced = setup && self.create_new && !self.choose_algorithm;
@@ -273,6 +274,9 @@ impl App {
         if screen == "hub" {
             self.leave_secret_fields(cx);
             self.set_hub_tab(cx, self.hub_tab);
+            if self.pin.is_some() {
+                self.pin_chat_bottom(cx);
+            }
         }
         // Only the screen that just became visible — redrawing all four roots
         // on every hop was the navigation stall, not APK size.
@@ -356,19 +360,7 @@ impl App {
             self.change_draft(cx, &pk);
         }
         self.set_open_peer(cx, pk.clone());
-        let title = if pk.is_empty() {
-            "Select a chat".to_string()
-        } else {
-            // Roster display name when known (Flutter showed the alias, not the key).
-            roster_title_for_key(&self.roster_rows, &pk).unwrap_or_else(|| short_key(&pk))
-        };
-        let pk_script = pk.clone();
-        let title_script = title.clone();
-        script_eval!(cx, {
-            mod.state.selected_pk = #(pk_script)
-            mod.state.selected_title = #(title_script)
-            ui.chat_title_label.set_text(#(title))
-        });
+        script_eval!(cx, { mod.state.selected_pk = #(pk.clone()) });
         // Apply tab first (may clear narrow_show_room), then restore room flag.
         self.set_hub_tab(cx, entry.hub_tab);
         self.narrow_show_room = entry.narrow_show_room;
@@ -426,6 +418,9 @@ impl App {
     /// signalling and the forced first-time backup sheet. UI lock is dismissed as one step
     /// (not a hub history entry). Otherwise: `go_back` + apply. At root, `allow_quit` exits.
     pub(crate) fn navigate_back(&mut self, cx: &mut Cx, allow_quit: bool) -> bool {
+        if self.back_while_held(cx) {
+            return true;
+        }
         // The Back key or gesture; the arrow on the screen goes back at once.
         if allow_quit && std::mem::take(&mut self.keyboard_up) {
             Self::close_keyboard(cx);
@@ -690,6 +685,10 @@ impl App {
                 for t in &e.touches {
                     match t.state {
                         TouchState::Start => {
+                            // Android's own gesture ends a touch without a word.
+                            if o.is_some_and(|(uid, ..)| uid == t.uid) {
+                                *o = None;
+                            }
                             if self.call_holds_pointer(cx, t.abs) || self.on_microphone(cx, t.abs) {
                                 continue;
                             }
@@ -1235,21 +1234,10 @@ impl App {
             // First hub paint after unlock — keep empty until poll can list contacts.
             Vec::new()
         });
-        // After a lock the same chat opens again.
-        let select_chat = if self.open_peer.is_empty() {
-            i18n::tr("select_a_chat")
-        } else {
-            roster
-                .iter()
-                .find(|r| peer_public_key_eq(&r.public_key_hex, &self.open_peer))
-                .map_or_else(|| short_key(&self.open_peer), |r| r.title.clone())
-        };
-        let select_chat_label = select_chat.clone();
         script_eval!(cx, {
             mod.state.screen = "hub"
             mod.state.status = #(status)
             mod.state.self_line = #(self_line)
-            mod.state.selected_title = #(select_chat)
             mod.state.transcript = ""
             mod.state.roster = []
             true
@@ -1259,7 +1247,6 @@ impl App {
         script_eval!(cx, {
             ui.roster_list.render()
             ui.chat_log.render()
-            ui.chat_title_label.set_text(#(select_chat_label))
         });
         self.push_settings_pane(cx);
         self.apply_language(cx);
@@ -1315,6 +1302,7 @@ impl App {
         self.chat_lines_len = 0;
         self.roster_ver = u64::MAX;
         self.roster_rows.clear();
+        self.show_chat_title(cx);
         self.paste.clear();
         self.add_pk.clear();
         self.add_alias.clear();
@@ -1323,11 +1311,9 @@ impl App {
             mod.state.roster = []
             mod.state.lines = []
             mod.state.transcript = ""
-            mod.state.selected_title = ""
             mod.state.sheet_title = ""
             mod.state.sheet_body = ""
             mod.state.people = []
-            ui.chat_title_label.set_text("")
             ui.roster_list.render()
             ui.chat_log.render()
             ui.sheet_copy.render()
