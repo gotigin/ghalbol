@@ -52,9 +52,9 @@ Expect **Everyone** or **Teen** depending on questionnaire answers. No user-gene
 | Personal info | Public key / device endpoints sent to coordination server for presence |
 | Messages | Not collected as plaintext; text/voice notes/files are end-to-end sealed and stored only as opaque ciphertext on the delivery mailbox until the recipient acknowledges them |
 | Encrypted in transit | Yes (peer encryption + HTTPS to coord) |
-| Users can request deletion | Coord presence expires automatically; local data deleted on uninstall |
+| Users can request deletion | Yes. Coord presence expires automatically; delivery records go after 30 days; local data deleted on uninstall; a copy in the Google backup when it is switched off |
 | Data shared with third parties | No sale; QR scanning is on-device (no ML Kit / Play Services scanner dependency) |
-| Device or other IDs / backups | No Android Auto Backup of app data (`allowBackup=false`); identity lives only in app-private storage until the user exports a keystore backup |
+| Device or other IDs / backups | Android's backup gets only an encrypted copy of the account that Google can't read, and only if the person chose it ([ACCOUNT_COPY.md](ACCOUNT_COPY.md)); otherwise the identity stays in app-private storage |
 
 Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https://ghalbol.com/support`, terms `https://ghalbol.com/terms`, and data deletion `https://ghalbol.com/data-deletion`. Paste answers from [DATA_SAFETY.md](DATA_SAFETY.md). Upload steps: [PUBLISH_PLAY_STORE.md](PUBLISH_PLAY_STORE.md).
 
@@ -70,7 +70,8 @@ Link privacy policy URL: `https://ghalbol.com/privacy`. Also set support `https:
 - Multi-algorithm identity (secp256k1, ed25519, ecdsa-p256)
 - Improved LAN and WAN connectivity, Wi‑Fi handover, and coord bridge stability
 - Delivery / read receipts; call history lines; RGBA call tiles
-- No Android Auto Backup of keystore/chat (`allowBackup=false`)
+- Getting your account back: an encrypted copy in your own Google backup, or a file you keep
+- Lost the messages of a chat? The other person can send them again, if they agree
 
 Previous: v1.0.1 — native calls and connectivity fixes. v1.0.0 — initial release (P2P encrypted chat, QR invites, coordination at coord.ghalbol.com).
 

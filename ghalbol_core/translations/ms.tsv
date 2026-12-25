@@ -8,7 +8,6 @@ blocked_short	Disekat
 delivery_short	Penghantaran
 app_log	Log apl
 private_key	Kunci peribadi
-backup_short	Sandaran
 password_short	Kata laluan
 about_short	Perihal
 language	Bahasa
@@ -21,6 +20,7 @@ accept	Terima
 mute	Senyap
 end_call	Tamatkan
 block	Sekat
+unblock	Buka sekatan
 voice_note	Nota suara
 choose_file_short	Pilih fail
 send	Hantar
@@ -30,6 +30,9 @@ chats	Sembang
 invite	Jemput
 settings	Tetapan
 remove	Alih keluar
+rename	Namakan semula
+remove_contact	Alih keluar kenalan
+remove_contact_body	{name} tidak lagi ada dalam kenalan anda. Mesej kekal pada peranti ini.
 share	Kongsi jemputan
 paste	Tampal pautan jemputan
 paste_body	Tampal pautan ghalbol:// atau https://ghalbol.com/connect/.
@@ -45,31 +48,22 @@ delivery	Storan penghantaran
 log	Log apl
 key	Kunci peribadi
 key_body	Masukkan kata laluan apl di bawah, kemudian tunjukkan kunci. Lakukan ini hanya di tempat tertutup.
-backup	Eksport sandaran
-backup_body	Menyimpan keystore yang disulitkan. Anda masih perlukan kata laluan apl untuk membukanya pada peranti lain.
 password	Tukar kata laluan
 password_body	Taip kata laluan apl semasa, kemudian kata laluan baharu dua kali. Sandaran lama masih menggunakan kata laluan lama, jadi eksport sandaran baharu selepas ini.
 about	Perihal Ghal Bol
 about_body	Aplikasi pesanan yang disulitkan hujung ke hujung. Setiap peranti menyimpan transkripnya sendiri.
 no_status	Tiada status ditetapkan
-save_backup	Simpan sandaran anda
-save_backup_body	Simpan sandaran yang disulitkan sebelum menggunakan sembang.
 back	Kembali
 join_go	Sertai
 add_go	Tambah kenalan
 add_short	Tambah
-toggle	Togol sekatan
 refresh	Muat semula
 show_key	Tunjukkan kunci
-save	Simpan sandaran
 change	Tukar kata laluan
 save_status	Simpan status
 speaker	Pembesar suara
 speaker_off	Pembesar suara mati
 call_direct	Terus
-must_save	Simpan sandaran sebelum meneruskan.
-enter_password	Masukkan kata laluan apl untuk sandaran ini dahulu.
-choose_file	Pilih fail sandaran keystore.
 press_back_again_exit	Tekan Kembali sekali lagi untuk keluar
 added	Kenalan ditambah
 saved_prefix	Disimpan
@@ -77,7 +71,8 @@ create_identity	Cipta identiti
 import_identity	Import identiti
 hint_unlock	Masukkan kata laluan anda untuk membuka kunci peranti ini.
 hint_unlock_long	Masukkan kata laluan anda untuk membuka kunci peranti ini. Kata laluan apl menyulitkan identiti anda pada peranti ini dan tidak pernah dihantar ke pelayan.
-hint_create	Pilih kata laluan dan algoritma. Kata laluan apl menyulitkan identiti anda pada peranti ini dan tidak pernah dihantar ke pelayan.
+hint_create	Pilih kata laluan. Kata laluan apl menyulitkan identiti anda pada peranti ini dan tidak pernah dihantar ke pelayan.
+advanced	Lanjutan
 hint_import_key	Tampal kunci peribadi dan pilih algoritmanya (secp256k1, ed25519 atau ecdsa-p256).
 import_existing_key	Import kunci sedia ada
 create_new_identity	Cipta identiti baharu
@@ -89,15 +84,10 @@ unlock_with_biometrics	Buka kunci dengan biometrik
 forgot_password	Lupa kata laluan?
 delete_identity	Padam identiti pada peranti ini
 delete_identity_warning	Ini memadam identiti anda daripada peranti ini. Tanpa kunci peribadi dan algoritmanya, mesej dan kenalan anda tidak akan dapat dibuka lagi buat selama-lamanya. Simpan kunci dan algoritmanya dahulu.
-import_keystore_backup	Import sandaran keystore
-import_backup_body	Tampal keseluruhan JSON keystore (fail yang disimpan sebagai ghalbol-keystore.json). Gunakan kata laluan apl yang sama seperti yang anda masukkan pada skrin buka kunci.
-import	Import
-choose_keystore_backup	Pilih sandaran keystore anda
 still_unlocking	Masih membuka kunci…
 unlocking	Membuka kunci…
 waiting_for_biometrics	Menunggu biometrik…
 locked_hint	Masukkan kata laluan anda untuk menunjukkan sembang. Rangkaian kekal bersambung.
-save_backup_first_body	Identiti ini hanya wujud pada peranti ini sehingga anda mengeksport sandaran yang disulitkan. Simpan sandaran itu, kemudian simpan fail tersebut bersama kata laluan apl anda.
 search_contacts	Cari kenalan…
 no_chats_yet	Belum ada sembang
 no_chats_body	Imbas QR atau tampal jemputan untuk memulakan sembang 1:1.
@@ -120,6 +110,12 @@ file	Fail
 downloaded	Dimuat turun
 downloading	Memuat turun…
 tap_download	Ketik Muat turun
+file_waiting	Menunggu {name} dalam talian
+file_no_direct	Menunggu sambungan terus
+file_paused	Dijeda
+pause	Jeda
+resume	Teruskan
+cancel	Batal
 playing	Dimainkan
 voice_note_secs	Nota suara  {secs} saat
 voice_note_progress	Nota suara  {elapsed} / {total}
@@ -128,8 +124,6 @@ unmute	Nyahsenyap
 send_a_file	Hantar fail
 joining	Menyertai…
 nav_blocked	Kenalan disekat — orang yang anda sekat pada peranti ini
-contacts_help_no_chat	Buka sembang dahulu untuk menamakan semula atau mengalih keluar kenalan itu. Taip nama baharu dalam Nama paparan, kemudian Simpan untuk menamakan semula; kosongkan nama dan Simpan untuk mengalih keluar.
-contacts_help_open_chat	Sembang terbuka: {key}\nTaip nama baharu dalam Nama paparan → Simpan untuk menamakan semula.\nKosongkan nama dan Simpan untuk mengalih keluar.
 show_qr_invitation	Tunjukkan jemputan QR
 copy_invitation_link	Salin pautan jemputan
 copy_public_key	Salin kunci awam
@@ -146,9 +140,7 @@ display_name_title	Nama paparan pada jemputan
 display_name_help	Nama pilihan yang dilihat tetamu apabila mereka mengimbas QR anda. Disimpan pada peranti ini.
 your_name_optional	Nama anda (pilihan)
 save_display_name	Simpan nama paparan
-backup_title	Sandaran dan kunci peribadi
 nav_show_key	Tunjukkan kunci peribadi
-nav_export_backup	Eksport sandaran
 nav_change_password	Tukar kata laluan
 enable_biometric_unlock	Dayakan buka kunci biometrik
 disable_biometric_unlock	Lumpuhkan buka kunci biometrik
@@ -161,7 +153,7 @@ language_body	Pilih bahasa untuk apl ini. Nama asal bahasa memerlukan fon tulisa
 current_password	Kata laluan semasa
 new_password	Kata laluan baharu
 confirm_new_password	Sahkan kata laluan baharu
-paste_keystore_backup	Tampal sandaran JSON keystore
+public_key	Kunci awam
 display_name	Nama paparan
 custom_status	Status tersuai
 status_available	Ada
@@ -190,7 +182,6 @@ notify_update_body	Kemas kini telah menutup Ghal Bol. Ketik di sini untuk membuk
 biometric_prompt_title	Buka kunci Ghal Bol
 biometric_prompt_subtitle	Sahkan dengan biometrik
 biometric_use_password	Guna kata laluan
-fmt_error_detail	{reason} ({detail})
 err_camera	Kamera tidak dapat digunakan.
 err_video	Video tidak dapat dihantar atau dipaparkan.
 err_sound	Bunyi tidak dapat dirakam atau dimainkan.
@@ -216,14 +207,7 @@ msg_key_other_identity	Kunci peribadi ini milik identiti lain.
 msg_biometric_not_available	Buka kunci biometrik tidak tersedia.
 msg_biometric_enabled	Buka kunci biometrik didayakan. Anda boleh membuka kunci dari skrin identiti.
 msg_identity_deleted	Identiti dipadam daripada peranti ini
-msg_backup_imported	Sandaran diimport
-msg_backup_saved_path	Disimpan di {path}. Simpan fail ini dan kata laluan apl anda. Sandaran lama masih menggunakan kata laluan semasa ia dieksport.
-msg_backup_saved_downloads	Disimpan ke Muat Turun sebagai ghalbol-keystore.json (juga disimpan dalam fail apl). Simpan fail ini dan kata laluan apl anda. Sandaran lama masih menggunakan kata laluan semasa ia dieksport.
-msg_backup_file_too_large	Fail sandaran lebih besar daripada {mb} MB
-msg_backup_paste_too_large	Sandaran yang ditampal lebih besar daripada {mb} MB
-msg_paste_keystore_backup	Tampal sandaran JSON keystore.
-msg_not_a_backup_json	Itu tidak kelihatan seperti JSON sandaran keystore Ghal Bol.
-msg_not_a_backup_file	Fail itu bukan JSON sandaran keystore.
+msg_not_a_copy	Fail itu bukan akaun Ghal Bol.
 msg_reveal_key_warning	Sesiapa yang memiliki kunci ini boleh mengawal identiti ini.
 msg_password_changed	Kata laluan ditukar. Eksport sandaran baharu. Sandaran lama masih menggunakan kata laluan lama.
 msg_enter_current_and_new	Masukkan kata laluan semasa dan kata laluan baharu.
@@ -243,12 +227,9 @@ msg_could_not_start_join	Tidak dapat mula menyertai.
 msg_joined	Menyertai {key}
 msg_contact_added	Kenalan ditambah
 msg_added	Ditambah
-msg_removed	Dialih keluar
-msg_renamed	Dinamakan semula
 msg_blocked	Disekat
-msg_unblocked	Sekatan dibuka
-msg_open_chat_first	Buka sembang dahulu, kemudian namakan semula atau alih keluar kenalan itu.
 msg_invitation_link_empty	Pautan jemputan kosong.
+msg_own_invitation	Ini jemputan anda sendiri. Hantarkannya kepada orang yang anda ingin berbual.
 msg_invitation_copied	Jemputan disalin
 msg_invitation_copied_join	Jemputan disalin. Tampalkannya pada peranti lain di bawah Sertai.
 msg_public_key_copied	Kunci awam disalin
@@ -266,6 +247,7 @@ msg_empty_picture	Gambar kosong.
 msg_file_path_not_allowed	Laluan fail itu tidak dibenarkan.
 msg_chosen_file_too_large	Fail yang dipilih lebih besar daripada {mb} MB
 msg_file_queued	Fail dalam baris gilir
+msg_no_app_for_file	Tiada aplikasi pada peranti ini yang boleh membuka fail ini.
 msg_downloading	Memuat turun
 msg_resent	Dihantar semula
 msg_opened	Dibuka
@@ -365,6 +347,7 @@ copy	Salin
 edit	Edit
 edited	Diedit
 not_signed	Tanpa tandatangan
+not_signed_why	Mesej ini tiada tandatangan, jadi tiada siapa dapat membuktikan kemudian siapa yang menulisnya. Biasanya ini bermakna ia dihantar daripada versi Ghal Bol yang lebih lama.
 pin	Semat
 unpin	Nyahsemat
 delete_for_me	Padam untuk saya
@@ -385,5 +368,67 @@ report_body	Tulis kepada {email} apa yang berlaku. Anda juga boleh menyekat oran
 problem_nav	Ghal Bol menghadapi masalah — hantar laporan
 problem_body	Laporan menyatakan di mana aplikasi gagal. Tiada mesej, nama atau kunci di dalamnya.
 
+# ——— Copies of the account ———
+copy_settings	Mendapatkan semula akaun anda
+copy_title	Jika anda kehilangan peranti ini atau membuang aplikasi
+copy_intro	Akaun dan kenalan anda hanya ada di sini. Tiada orang lain memilikinya, kami pun tidak. Simpan satu salinan supaya anda boleh mendapatkannya semula.
+copy_google	Salinan dalam sandaran Google anda
+copy_google_body	Kembali sendiri apabila anda memasang Ghal Bol semula.
+copy_need	Apa yang anda perlukan
+copy_google_need	Kata laluan Ghal Bol anda, akaun Google dan kunci skrin pada telefon ini.
+copy_who	Siapa yang boleh mendapatkannya
+copy_google_who	Google menyimpan salinan itu tetapi tidak dapat membukanya. Google boleh melihat bahawa anda menggunakan Ghal Bol.
+copy_know	Baik untuk diketahui
+copy_google_know	Telefon membuat salinan sendiri, paling kerap setiap beberapa jam.
+copy_file	Fail yang anda simpan
+copy_file_body	Simpan di mana-mana sahaja, contohnya pada komputer atau pemacu USB.
+copy_file_need	Fail itu dan kata laluan Ghal Bol anda. Ia juga berfungsi pada telefon lain atau komputer.
+copy_file_who	Hanya orang yang mempunyai fail itu dan kata laluan anda.
+copy_file_know	Orang yang anda tambah kemudian tiada di dalamnya. Simpan fail baharu sekali-sekala.
+copy_messages	Sertakan mesej anda
+copy_messages_body	Jika tidak semua muat, yang terbaharu disimpan. Foto dan mesej suara tiada dalam salinan. Mesej yang dipadam untuk semua kekal di dalamnya sehingga salinan seterusnya.
+copy_advice	Tidak pasti? Ambil kedua-duanya. Jika satu hilang, anda masih ada yang lain.
+copy_password	Ingat kata laluan anda. Anda memerlukannya untuk membuka salinan.
+copy_later	Anda boleh menukarnya pada bila-bila masa dalam Tetapan.
+copy_keep	Simpan salinan saya
+copy_none	Teruskan tanpa salinan
+copy_none_title	Teruskan tanpa salinan?
+copy_none_body	Jika peranti ini hilang atau rosak, atau aplikasi dibuang, akaun dan kenalan anda hilang. Anda bermula dengan akaun baharu, dan kenalan perlu menambah anda semula. Tiada siapa dapat mengembalikannya, kami pun tidak.
+copy_go_back	Kembali dan pilih salinan
+copy_saved	Kali terakhir disimpan: {when}
+copy_never	Belum ada yang disimpan
+copy_no_lock	Tetapkan kunci skrin pada telefon ini. Tanpanya, tiada salinan dihantar ke Google.
+copy_new_contacts	Kenalan yang ditambah sejak itu: {n}. Mereka tiada dalam fail itu.
+copy_save_file	Simpan fail baharu
+copy_settings_note	Setiap salinan hanya terbuka dengan kata laluan yang anda ada semasa ia dibuat.
+copy_explain	Baca fungsi setiap satu
+copy_welcome	Selamat kembali
+copy_found	Kami menemui akaun anda dalam sandaran Google anda. Masukkan kata laluan Ghal Bol untuk membukanya.
+copy_file_found	Ini fail akaun anda. Masukkan kata laluan yang anda ada semasa menyimpannya.
+copy_open	Buka akaun saya
+copy_use_file	Gunakan fail akaun saya
+copy_new_account	Mula dengan akaun baharu
+old_ask	Dapatkan semula mesej lama
+old_ask_body	Adakah mesej sembang ini hilang, contohnya kerana anda memasang aplikasi semula? Orang itu boleh menghantarnya kepada anda jika dia setuju. Foto dan mesej suara tidak kembali. Mesej yang anda padam untuk diri sendiri sahaja akan kembali.
+old_ask_text	Mesej lama saya hilang. Boleh hantar sembang kita sekali lagi?
+msg_old_waiting	Menunggu jawapan
+old_tap	Ketik untuk menjawab
+old_send	Hantar mesej lama
+old_send_body	Orang ini meminta semua mesej sembang ini. Pastikan dahulu bahawa itu benar-benar dia, contohnya dengan panggilan: orang lain mungkin menggunakan telefon atau akaunnya.
+old_sent	Mesej lama dihantar
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol dihidupkan — anda boleh menerima mesej dan panggilan
+
+# ——— First start ———
+first_start_note	Apl sedang disediakan. Ini hanya perlu selepas pemasangan atau kemas kini.
+
+# ——— A newer version of the Linux package ———
+update_ready	Versi baharu sudah sedia: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Orang di sana tidak dapat mendengar anda. Ketik untuk membenarkan mikrofon.
+
+# ——— Show only this chat ———
+only_chat	Tunjukkan sembang ini sahaja
+only_chat_line	Hanya sembang ini dibuka. Yang lain semuanya memerlukan kata laluan anda.

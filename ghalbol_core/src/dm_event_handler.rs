@@ -434,17 +434,61 @@ fn already_deleted(ns: &str, conv_key: &str, message_id: &str) -> bool {
 
 /// The chat list must not keep showing a message that was deleted, or its old text.
 pub(crate) fn refresh_preview(ns: &str, conv_key: &str, public_key_hex: &str) {
-    let last = match crate::dm_transcript_store::thread_view_limited(ns, &[conv_key.to_string()], None, Some(1)) {
-        Ok(view) => view.lines.into_iter().next(),
-        Err(e) => return flow_log::warn("DM/store", format!("preview not refreshed: {e}")),
-    };
-    let text = last.map_or(String::new(), |l| match l.line.msg_kind.as_str() {
-        crate::chat_about::DELETED => crate::chat_about::DELETED_TEXT.to_string(),
-        _ => l.line.text,
+    let done = newest_message(ns, conv_key).and_then(|last| {
+        let text = last.map_or(String::new(), |(text, _)| text);
+        crate::contacts_v1::replace_preview(ns, public_key_hex, &text).map_err(|e| e.to_string())
     });
-    if let Err(e) = crate::contacts_v1::replace_preview(ns, public_key_hex, &text) {
+    if let Err(e) = done {
         flow_log::warn("DM/store", format!("preview not refreshed: {e}"));
     }
+}
+
+/// A contact is added again: the chat list shows the newest message this device still has.
+pub(crate) fn restore_preview(ns: &str, public_key_hex: &str) {
+    let done = newest_message(ns, public_key_hex).and_then(|last| {
+        let Some((text, at)) = last else { return Ok(()) };
+        crate::contacts_v1::record_thread_message_preview(ns, public_key_hex, &text, false, at)
+            .map_err(|e| e.to_string())
+    });
+    if let Err(e) = done {
+        flow_log::warn("DM/store", format!("preview not restored: {e}"));
+    }
+}
+
+/// What the chat list shows of a chat's newest message, and its time.
+fn newest_message(ns: &str, conv_key: &str) -> Result<Option<(String, Option<i64>)>, String> {
+    let view = crate::dm_transcript_store::thread_view_limited(ns, &[conv_key.to_string()], None, Some(1))
+        .map_err(|e| e.to_string())?;
+    Ok(view.lines.into_iter().next().map(|l| {
+        let text = match l.line.msg_kind.as_str() {
+            crate::chat_about::DELETED => crate::chat_about::DELETED_TEXT.to_string(),
+            _ => l.line.text,
+        };
+        (text, l.line.created_at_ms)
+    }))
+}
+
+/// Keep one part of a chat that `sender` sends again because we asked. True if it was one.
+pub(crate) fn persist_inbound_history(
+    ns: &str,
+    me: &str,
+    sender: &str,
+    message_id: &str,
+    question: &str,
+    rows: &[Value],
+    now_ms: i64,
+) -> Result<bool, String> {
+    let sender = crate::public_key_util::normalize_contact_identity_wire(sender)?;
+    let contact = find_by_public_key(ns, &sender).map_err(|e| e.to_string())?;
+    let Some(contact) = contact.filter(|_| !crate::contacts_v1::is_shut_out(ns, &sender)) else {
+        return Ok(false);
+    };
+    let peer = contact.public_key_hex.trim();
+    let kept = crate::chat_resync::receive(ns, me, peer, message_id, question, rows, now_ms)?;
+    if kept {
+        refresh_preview(ns, &contact.conversation_key(), peer);
+    }
+    Ok(kept)
 }
 
 fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
@@ -592,6 +636,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
         received_at_ms: Some(received_at_ms),
         read_ack_sent: false,
         played_ack_sent: false,
+        no_proof: false,
         proof: ev.get("proof").and_then(Proof::from_json),
         receipt: None,
         about: about.clone(),
@@ -607,7 +652,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
         return changed;
     }
     match append_if_new(ns, &conv_key, line) {
-        Ok(()) => {
+        Ok(_) => {
             flow_log::info(
                 "DM/store",
                 format!(
@@ -788,6 +833,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
         received_at_ms: Some(received_at_ms),
         read_ack_sent: false,
         played_ack_sent: false,
+        no_proof: false,
         proof: ev.get("proof").and_then(Proof::from_json),
         receipt: None,
         about: None,
@@ -803,7 +849,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
         return changed;
     }
     match append_if_new(ns, &conv_key, line) {
-        Ok(()) => {
+        Ok(_) => {
             flow_log::info(
                 "DM/store",
                 format!(
@@ -957,6 +1003,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
         received_at_ms: Some(received_at_ms),
         read_ack_sent: false,
         played_ack_sent: false,
+        no_proof: false,
         proof: ev.get("proof").and_then(Proof::from_json),
         receipt: None,
         about: None,
@@ -977,7 +1024,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
         return changed;
     }
     match append_if_new(ns, &conv_key, line) {
-        Ok(()) => {
+        Ok(_) => {
             flow_log::info(
                 "DM/store",
                 format!("transcript append inbound attachment id={msg_id} conv={conv_key}"),
@@ -1156,7 +1203,7 @@ fn now_ms() -> i64 {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::app_paths::configure_android_data_directory;
     use crate::contacts_v1::find_by_public_key;
@@ -1166,7 +1213,7 @@ mod tests {
 
     const PK_A: &str = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
 
-    struct IsolatedStore {
+    pub(crate) struct IsolatedStore {
         _temp: TempDir,
         // Held for the whole test: the data dir + handler-context namespace are
         // process-global, so two of these tests running in parallel would clobber
@@ -1174,7 +1221,7 @@ mod tests {
         _guard: std::sync::MutexGuard<'static, ()>,
     }
 
-    fn isolated_store(ns: &str) -> IsolatedStore {
+    pub(crate) fn isolated_store(ns: &str) -> IsolatedStore {
         let guard = crate::app_paths::test_storage_isolation_lock()
             .lock()
             .unwrap_or_else(|e| e.into_inner());
@@ -1242,6 +1289,30 @@ mod tests {
         apply_p2p_event_json(&message("m1", "secret one", 1000));
         let c = find_by_public_key(NS, PK_A).unwrap().unwrap();
         assert_eq!(c.last_message_preview.as_deref(), Some(crate::chat_about::DELETED_TEXT));
+        clear_p2p_handler_context();
+    }
+
+    #[test]
+    fn somebody_blocked_can_neither_ask_for_old_messages_nor_send_any() {
+        const NS: &str = "test.history.blocked";
+        const ME: &str = "ed25519:aa";
+        let _store = isolated_store(NS);
+        let mut asked = inbound_about("m1", "hello", "", "", 1000);
+        asked["about"] = Value::Null;
+        assert!(apply_p2p_event_json(&asked));
+        let ours = json!({ "local_id": "q1", "message_id": "q1", "text": "Please", "outgoing": true,
+            "delivery": "sent", "created_at_ms": 2000, "about": { "kind": "ask_history", "id": "chat" } });
+        append_if_new(NS, PK_A, StoredChatLine::from_json(&ours).unwrap()).unwrap();
+        let old = [json!({ "local_id": "o1", "message_id": "o1", "text": "before", "outgoing": true, "msg_kind": "text", "created_at_ms": 10 })];
+        let count = || load_merged(NS, &[PK_A.to_string()], None).unwrap().len();
+
+        crate::host::set_blocked(NS, PK_A, true).unwrap();
+        assert!(!apply_p2p_event_json(&inbound_about("q2", "Send me our chat", "ask_history", "chat", 3000)));
+        assert!(!persist_inbound_history(NS, ME, PK_A, "p1", "q1", &old, 4000).unwrap());
+        assert_eq!(count(), 2);
+        crate::host::set_blocked(NS, PK_A, false).unwrap();
+        assert!(persist_inbound_history(NS, ME, PK_A, "p1", "q1", &old, 4000).unwrap());
+        assert_eq!(count(), 4, "the old message and the note that the answer came");
         clear_p2p_handler_context();
     }
 
@@ -1371,6 +1442,7 @@ mod tests {
             received_at_ms: Some(1000),
             read_ack_sent: false,
             played_ack_sent: false,
+            no_proof: false,
             proof: None,
             receipt: None,
             about: None,
@@ -1502,6 +1574,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 receipt: None,
                 about: None,
@@ -1569,6 +1642,7 @@ mod tests {
             received_at_ms: None,
             read_ack_sent: false,
             played_ack_sent: false,
+            no_proof: false,
             proof: None,
             receipt: None,
             about: None,
@@ -1639,6 +1713,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 receipt: None,
                 about: None,
@@ -1699,6 +1774,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 receipt: None,
                 about: None,
@@ -1787,6 +1863,7 @@ mod tests {
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 receipt: None,
                 about: None,
@@ -1840,6 +1917,29 @@ mod tests {
         crate::host::set_blocked(NS, PK_A, true).unwrap();
         assert!(!says("blocked"));
         assert_eq!(shown().as_deref(), Some("at home"));
+        clear_p2p_handler_context();
+    }
+
+    #[test]
+    fn a_missed_call_is_announced_once_and_never_after_decline_or_for_blocked_people() {
+        use crate::call_history::record_ring_outcome;
+        let _store = isolated_store("test.missed.call");
+        crate::message_notify::test_reset_inbound_notify_counts();
+        let shown = || crate::message_notify::test_inbound_notify_count(&format!("call:{PK_A}"));
+        record_ring_outcome("rang-out", PK_A, false, "missed");
+        record_ring_outcome("rang-out", PK_A, false, "remote_hangup");
+        assert_eq!(shown(), 1);
+        record_ring_outcome("they-hung-up", PK_A, true, "remote_hangup");
+        assert_eq!(shown(), 2);
+        record_ring_outcome("declined", PK_A, false, "rejected");
+        record_ring_outcome("declined", PK_A, false, "remote_hangup");
+        record_ring_outcome("mine", PK_A, false, "no_answer");
+        assert_eq!(shown(), 2);
+        crate::host::add_contact("test.missed.call", PK_A, None).unwrap();
+        crate::host::set_blocked("test.missed.call", PK_A, true).unwrap();
+        record_ring_outcome("blocked", PK_A, false, "missed");
+        assert_eq!(shown(), 2);
+        crate::message_notify::test_reset_inbound_notify_counts();
         clear_p2p_handler_context();
     }
 

@@ -11,10 +11,12 @@ fn format_duration(ms: i64) -> String {
     format!("{m}:{s:02}")
 }
 
+const VIDEO_CALL: &str = "Video call";
+
 /// A call that had video stays a video call, also when both cameras were off at the end.
 fn call_kind(snap: &ActiveCallSnapshot) -> &'static str {
     if snap.had_video || snap.video_active {
-        "Video call"
+        VIDEO_CALL
     } else {
         "Voice call"
     }
@@ -95,6 +97,7 @@ pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
         received_at_ms: if outgoing { None } else { Some(now) },
         read_ack_sent: true,
         played_ack_sent: false,
+        no_proof: false,
         proof: None,
         receipt: None,
         about: None,
@@ -106,7 +109,14 @@ pub fn record_call_ended(snap: &ActiveCallSnapshot, reason: &str) {
         size_bytes: None,
         local_path: None,
     };
-    let _ = crate::dm_transcript_store::append_if_new(&ns, peer, line);
+    let added = crate::dm_transcript_store::append_if_new(&ns, peer, line);
+    // The same end can come twice, and a declined call is no news when the caller hangs up.
+    if end == End::Missed
+        && matches!(added, Ok(true))
+        && !crate::contacts_v1::is_shut_out(&ns, peer)
+    {
+        crate::message_notify::notify_missed_call(peer, kind == VIDEO_CALL);
+    }
 }
 
 /// Snapshot-based record when ending from UI / remote hangup.

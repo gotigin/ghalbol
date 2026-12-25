@@ -2,7 +2,7 @@
 //! delete.
 use std::collections::HashSet;
 
-use ghalbol_core::host::{self, ChatLine, Quote};
+use ghalbol_core::host::{self, ChatLine, FileAction, FileStanding, Quote};
 use makepad_widgets::makepad_draw::text::selection::Cursor;
 use makepad_widgets::makepad_platform::event::TouchState;
 use makepad_widgets::*;
@@ -30,7 +30,11 @@ pub(crate) struct Row {
     my_reaction: String,
     reply_to: String,
     edited: bool,
+    unsigned: bool,
+    /// Asks for our copy of the chat and has no answer yet.
+    asks: bool,
     failed: bool,
+    transfer: Option<FileStanding>,
     /// Other children of `chat_log` that belong to it.
     day_above: bool,
     reactions_below: bool,
@@ -46,7 +50,10 @@ impl Row {
             my_reaction: line.my_reaction.clone(),
             reply_to: line.reply_to.as_ref().map(|q| q.id.clone()).unwrap_or_default(),
             edited: !line.earlier.is_empty(),
+            unsigned: line.unsigned,
+            asks: line.question == Some(host::Question::Open) && !line.outgoing && !line.unsigned,
             failed: line.delivery == "failed",
+            transfer: line.transfer,
             day_above,
             reactions_below,
         }
@@ -68,6 +75,17 @@ impl Row {
     fn options(&self, pinned: bool) -> Vec<(&'static str, &'static str)> {
         let mut out = Vec::new();
         if self.is_live() {
+            match self.transfer {
+                Some(FileStanding::Moving(_) | FileStanding::Waiting(_) | FileStanding::NoDirectWay(_)) => {
+                    out.extend([("file_pause", "pause"), ("file_cancel", "cancel")]);
+                }
+                Some(FileStanding::Paused(_) | FileStanding::PausedThere(_) | FileStanding::Failed) => {
+                    out.extend([("file_resume", "resume"), ("file_cancel", "cancel")]);
+                }
+                // The other side still offers it. What we take back ourselves is gone for both.
+                Some(FileStanding::Cancelled) if !self.outgoing => out.push(("file_resume", "resume")),
+                Some(FileStanding::Cancelled | FileStanding::Gone) | None => {}
+            }
             out.push(("reply", "reply"));
             if self.is_text() {
                 out.push(("copy", "copy"));
@@ -222,7 +240,7 @@ impl App {
                             self.end_swipe(cx);
                             self.swipe = self
                                 .row_at(cx, touch.abs)
-                                .filter(|&row| self.chat_rows[row].is_live())
+                                .filter(|&row| !self.only_chat && self.chat_rows[row].is_live())
                                 .map(|row| Swipe { touch: touch.uid, start: touch.abs, row, moving: false });
                         }
                         TouchState::Move => self.move_swipe(cx, touch.uid, touch.abs),
@@ -288,6 +306,9 @@ impl App {
     }
 
     fn open_message_menu(&mut self, cx: &mut Cx, row: usize) {
+        if self.only_chat {
+            return;
+        }
         self.release_composer_key_focus(cx);
         self.message_menu = self.chat_rows[row].id.clone();
         let words = match self.chat_rows[row].kind.as_str() {
@@ -295,6 +316,7 @@ impl App {
             _ => i18n::shown_preview(&self.chat_rows[row].text.replace('\n', " ")),
         };
         self.ui.label(cx, ids!(message_words)).set_text(cx, &words);
+        self.ui.widget(cx, ids!(message_unsigned)).set_visible(cx, self.chat_rows[row].unsigned);
         let pinned = self.pinned.as_ref().is_some_and(|p| p.id == self.message_menu);
         let live = self.chat_rows[row].is_live();
         let mine = self.chat_rows[row].my_reaction.clone();
@@ -384,6 +406,9 @@ impl App {
             }
             "copy" => copy_to_clipboard(cx, &self.chat_rows[row].text),
             "pin" | "unpin" => host::pin_message(&peer, &id, option == "pin"),
+            "file_pause" => host::file_action(&id, FileAction::Pause),
+            "file_resume" => host::file_action(&id, FileAction::Resume),
+            "file_cancel" => host::file_action(&id, FileAction::Cancel),
             "delete_for_me" => host::delete_for_me(&peer, &id),
             "delete_for_everyone" => host::delete_for_everyone(&peer, &id),
             _ => match option.strip_prefix("react") {
@@ -508,14 +533,24 @@ impl App {
     }
 
     /// A tap on the quote in an answer goes to the message it quotes; one on an edited message
-    /// shows its earlier versions, or puts them away.
+    /// shows its earlier versions, or puts them away, one on a question for old messages opens the
+    /// page that answers it, and one on "Not signed" says what that means.
     fn tap_message(&mut self, cx: &mut Cx, at: DVec2) {
         let Some(row) = self.row_at(cx, at) else {
             return;
         };
         if !self.chat_rows[row].reply_to.is_empty() && self.in_part(cx, row, ids!(quote), at) {
             self.jump_to_message(cx, self.chat_rows[row].reply_to.clone());
-        } else if self.chat_rows[row].edited
+        } else if self.chat_rows[row].unsigned && !self.chat_rows[row].is_text() {
+            // Under a photo; a tap on the photo itself opens it.
+            if self.in_part(cx, row, ids!(meta), at) {
+                self.open_message_menu(cx, row);
+            }
+        } else if self.chat_rows[row].asks
+            && (self.in_part(cx, row, ids!(main), at) || self.in_part(cx, row, ids!(meta), at))
+        {
+            self.open_question(cx, self.chat_rows[row].id.clone());
+        } else if (self.chat_rows[row].edited || self.chat_rows[row].unsigned)
             && (self.in_part(cx, row, ids!(main), at) || self.in_part(cx, row, ids!(meta), at))
         {
             self.toggle_history(cx, row);
@@ -605,6 +640,9 @@ mod tests {
             reply_to: String::new(),
             edited: false,
             failed: false,
+            transfer: None,
+            unsigned: false,
+            asks: false,
             day_above,
             reactions_below,
         }
@@ -637,10 +675,12 @@ mod tests {
             reply_to: None,
             my_reaction: String::new(),
             their_reaction: String::new(),
-            is_photo: false,
+            photo: String::new(),
             at_ms: 0,
             edited_ms: 0,
             unsigned: false,
+            transfer: None,
+            question: None,
             earlier: Vec::new(),
             resend_id: String::new(),
         };

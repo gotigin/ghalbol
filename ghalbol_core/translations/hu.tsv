@@ -10,7 +10,6 @@ blocked_short	Letiltottak
 delivery_short	Kézbesítés
 app_log	Alkalmazásnapló
 private_key	Privát kulcs
-backup_short	Biztonsági mentés
 password_short	Jelszó
 about_short	Névjegy
 language	Nyelv
@@ -23,6 +22,7 @@ accept	Fogadás
 mute	Némítás
 end_call	Hívás vége
 block	Letiltás
+unblock	Letiltás feloldása
 voice_note	Hangüzenet
 choose_file_short	Fájl választása
 send	Küldés
@@ -34,6 +34,9 @@ settings	Beállítások
 
 # ——— Sheets ———
 remove	Eltávolítás
+rename	Átnevezés
+remove_contact	Névjegy eltávolítása
+remove_contact_body	{name} nem lesz többé a névjegyei között. Az üzenetek ezen az eszközön maradnak.
 share	Meghívó megosztása
 paste	Meghívólink beillesztése
 paste_body	Illesszen be egy ghalbol:// vagy https://ghalbol.com/connect/ linket.
@@ -49,31 +52,22 @@ delivery	Kézbesítési tárhely
 log	Alkalmazásnapló
 key	Privát kulcs
 key_body	Írja be lent az alkalmazásjelszót, majd jelenítse meg a kulcsot. Csak zavartalan, privát helyen tegye.
-backup	Biztonsági mentés exportálása
-backup_body	Elmenti a titkosított kulcstárat. Egy másik eszközön a feloldáshoz továbbra is szüksége lesz az alkalmazásjelszóra.
 password	Jelszó módosítása
 password_body	Írja be a jelenlegi alkalmazásjelszót, majd kétszer az újat. A korábbi mentések továbbra is a régi jelszót használják, ezért utána exportáljon új mentést.
 about	A Ghal Bol névjegye
 about_body	Végpontok közötti titkosítású üzenetküldő. Minden eszköz a saját beszélgetési előzményeit őrzi.
 no_status	Nincs állapot beállítva
-save_backup	Mentse el a biztonsági mentést
-save_backup_body	A csevegés előtt mentse el a titkosított biztonsági mentést.
 back	Vissza
 join_go	Csatlakozás
 add_go	Névjegy hozzáadása
 add_short	Hozzáadás
-toggle	Letiltás be/ki
 refresh	Frissítés
 show_key	Kulcs megjelenítése
-save	Mentés készítése
 change	Jelszó módosítása
 save_status	Állapot mentése
 speaker	Hangszóró
 speaker_off	Hangszóró ki
 call_direct	Közvetlen
-must_save	A folytatás előtt mentse el a biztonsági mentést.
-enter_password	Előbb adja meg ennek a mentésnek az alkalmazásjelszavát.
-choose_file	Válasszon egy kulcstár-mentésfájlt.
 press_back_again_exit	A kilépéshez nyomja meg újra a Vissza gombot
 added	Névjegy hozzáadva
 saved_prefix	Mentve
@@ -83,7 +77,8 @@ create_identity	Identitás létrehozása
 import_identity	Identitás importálása
 hint_unlock	Az eszköz feloldásához adja meg a jelszavát.
 hint_unlock_long	Az eszköz feloldásához adja meg a jelszavát. Az alkalmazásjelszó titkosítja az identitását ezen az eszközön, és soha nem kerül szerverre.
-hint_create	Válasszon jelszót és algoritmust. Az alkalmazásjelszó titkosítja az identitását ezen az eszközön, és soha nem kerül szerverre.
+hint_create	Válasszon jelszót. Az alkalmazásjelszó titkosítja az identitását ezen az eszközön, és soha nem kerül szerverre.
+advanced	Speciális
 hint_import_key	Illesszen be egy privát kulcsot, és válassza ki az algoritmusát (secp256k1, ed25519 vagy ecdsa-p256).
 import_existing_key	Meglévő kulcs importálása
 create_new_identity	Új identitás létrehozása
@@ -95,15 +90,10 @@ unlock_with_biometrics	Feloldás biometrikus azonosítással
 forgot_password	Elfelejtette a jelszavát?
 delete_identity	Identitás törlése erről az eszközről
 delete_identity_warning	Ez törli az identitását erről az eszközről. A privát kulcs és annak algoritmusa nélkül az üzenetei és névjegyei soha többé nem nyithatók meg. Előbb mentse el a kulcsot és az algoritmust.
-import_keystore_backup	Kulcstár-mentés importálása
-import_backup_body	Illessze be a teljes kulcstár-JSON-t (a ghalbol-keystore.json néven mentett fájlt). Ugyanazt az alkalmazásjelszót használja, amelyet a feloldóképernyőn ad meg.
-import	Importálás
-choose_keystore_backup	Válassza ki a kulcstár-mentést
 still_unlocking	Feloldás folyamatban…
 unlocking	Feloldás…
 waiting_for_biometrics	Várakozás a biometrikus azonosításra…
 locked_hint	A csevegések megjelenítéséhez adja meg a jelszavát. A hálózati kapcsolat megmarad.
-save_backup_first_body	Ez az identitás csak ezen az eszközön létezik, amíg nem exportál titkosított biztonsági mentést. Mentse el, és a fájlt az alkalmazásjelszóval együtt őrizze.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Névjegyek keresése…
@@ -128,6 +118,12 @@ file	Fájl
 downloaded	Letöltve
 downloading	Letöltés…
 tap_download	Koppintson a Letöltés gombra
+file_waiting	Várakozás, amíg {name} online lesz
+file_no_direct	Várakozás közvetlen kapcsolatra
+file_paused	Szüneteltetve
+pause	Szünet
+resume	Folytatás
+cancel	Mégse
 playing	Lejátszás
 voice_note_secs	Hangüzenet  {secs} mp
 voice_note_progress	Hangüzenet  {elapsed} / {total}
@@ -136,8 +132,6 @@ unmute	Némítás feloldása
 send_a_file	Fájl küldése
 joining	Csatlakozás…
 nav_blocked	Letiltott névjegyek — akiket ezen az eszközön letiltott
-contacts_help_no_chat	Egy névjegy átnevezéséhez vagy eltávolításához előbb nyissa meg a csevegést. Írjon új nevet a Megjelenített név mezőbe, majd Mentés az átnevezéshez; hagyja üresen a nevet és Mentés az eltávolításhoz.
-contacts_help_open_chat	Megnyitott csevegés: {key}\nÍrjon új nevet a Megjelenített név mezőbe → Mentés az átnevezéshez.\nTörölje a nevet és Mentés az eltávolításhoz.
 
 # ——— Invite ———
 show_qr_invitation	QR-meghívó megjelenítése
@@ -158,9 +152,7 @@ display_name_title	Megjelenített név a meghívókon
 display_name_help	Nem kötelező név, amelyet a vendégek látnak, amikor beolvassák a QR-kódját. Ezen az eszközön tárolódik.
 your_name_optional	Az Ön neve (nem kötelező)
 save_display_name	Megjelenített név mentése
-backup_title	Biztonsági mentés és privát kulcs
 nav_show_key	Privát kulcs megjelenítése
-nav_export_backup	Biztonsági mentés exportálása
 nav_change_password	Jelszó módosítása
 enable_biometric_unlock	Biometrikus feloldás bekapcsolása
 disable_biometric_unlock	Biometrikus feloldás kikapcsolása
@@ -173,7 +165,7 @@ language_body	Válassza ki az alkalmazás nyelvét. Az eredeti írású nyelvnev
 current_password	Jelenlegi jelszó
 new_password	Új jelszó
 confirm_new_password	Új jelszó megerősítése
-paste_keystore_backup	Kulcstár-mentés (JSON) beillesztése
+public_key	Nyilvános kulcs
 display_name	Megjelenített név
 custom_status	Egyéni állapot
 status_available	Elérhető
@@ -205,8 +197,7 @@ biometric_prompt_title	Ghal Bol feloldása
 biometric_prompt_subtitle	Erősítse meg biometrikus azonosítással
 biometric_use_password	Jelszó használata
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	A kamera nem használható.
 err_video	A videót nem sikerült elküldeni vagy megjeleníteni.
 err_sound	A hangot nem sikerült rögzíteni vagy lejátszani.
@@ -234,14 +225,7 @@ msg_key_other_identity	Ez a privát kulcs egy másik identitáshoz tartozik.
 msg_biometric_not_available	A biometrikus feloldás nem érhető el.
 msg_biometric_enabled	Biometrikus feloldás bekapcsolva. Az identitásképernyőn oldhat fel vele.
 msg_identity_deleted	Identitás törölve erről az eszközről
-msg_backup_imported	Biztonsági mentés importálva
-msg_backup_saved_path	Mentve: {path}. Őrizze meg ezt a fájlt és az alkalmazásjelszót. A korábbi mentések továbbra is azt a jelszót használják, amellyel exportálták őket.
-msg_backup_saved_downloads	Mentve a Letöltések mappába ghalbol-keystore.json néven (egy példány az alkalmazás fájljai között is marad). Őrizze meg ezt a fájlt és az alkalmazásjelszót. A korábbi mentések továbbra is azt a jelszót használják, amellyel exportálták őket.
-msg_backup_file_too_large	A mentésfájl nagyobb, mint {mb} MB
-msg_backup_paste_too_large	A beillesztett mentés nagyobb, mint {mb} MB
-msg_paste_keystore_backup	Illessze be a kulcstár-mentést (JSON).
-msg_not_a_backup_json	Ez nem tűnik Ghal Bol kulcstár-mentésnek (JSON).
-msg_not_a_backup_file	Ez a fájl nem kulcstár-mentés (JSON).
+msg_not_a_copy	Ez a fájl nem Ghal Bol-fiók.
 msg_reveal_key_warning	Aki ismeri ezt a kulcsot, átveheti az irányítást ezen identitás felett.
 msg_password_changed	Jelszó módosítva. Exportáljon új biztonsági mentést. A korábbi mentések továbbra is a régi jelszót használják.
 msg_enter_current_and_new	Adja meg a jelenlegi és az új jelszót.
@@ -261,12 +245,9 @@ msg_could_not_start_join	Nem sikerült elindítani a csatlakozást.
 msg_joined	Csatlakozva: {key}
 msg_contact_added	Névjegy hozzáadva
 msg_added	Hozzáadva
-msg_removed	Eltávolítva
-msg_renamed	Átnevezve
 msg_blocked	Letiltva
-msg_unblocked	Letiltás feloldva
-msg_open_chat_first	Előbb nyisson meg egy csevegést, majd nevezze át vagy távolítsa el a névjegyet.
 msg_invitation_link_empty	A meghívólink üres.
+msg_own_invitation	Ez a saját meghívója. Küldje el annak, akivel beszélni szeretne.
 msg_invitation_copied	Meghívó másolva
 msg_invitation_copied_join	Meghívó másolva. Illessze be a másik eszközön a Csatlakozás részben.
 msg_public_key_copied	Nyilvános kulcs másolva
@@ -284,6 +265,7 @@ msg_empty_picture	A kép üres.
 msg_file_path_not_allowed	Ez a fájlútvonal nem engedélyezett.
 msg_chosen_file_too_large	A kiválasztott fájl nagyobb, mint {mb} MB
 msg_file_queued	Fájl sorba állítva
+msg_no_app_for_file	Ezen az eszközön egyetlen alkalmazás sem tudja megnyitni ezt a fájlt.
 msg_downloading	Letöltés
 msg_resent	Újraküldve
 msg_opened	Megnyitva
@@ -387,6 +369,7 @@ copy	Másolás
 edit	Szerkesztés
 edited	Szerkesztve
 not_signed	Aláírás nélkül
+not_signed_why	Ennek az üzenetnek nincs aláírása, így később senki sem tudja bizonyítani, ki írta. Ez általában azt jelenti, hogy a Ghal Bol egy régebbi verziójából küldték.
 pin	Kitűzés
 unpin	Kitűzés megszüntetése
 delete_for_me	Törlés nálam
@@ -407,5 +390,67 @@ report_body	Írja meg a(z) {email} címre, mi történt. A személyt le is tilth
 problem_nav	A Ghal Bol hibába ütközött — jelentés küldése
 problem_body	A jelentés megmondja, hol hibázott az alkalmazás. Nincsenek benne üzenetek, nevek vagy kulcsok.
 
+# ——— Copies of the account ———
+copy_settings	A fiókod visszaszerzése
+copy_title	Ha elveszíted ezt az eszközt vagy eltávolítod az alkalmazást
+copy_intro	A fiókod és a névjegyeid csak itt vannak meg. Senki másnak nincsenek meg, még nekünk sem. Őrizz meg egy másolatot, hogy visszakaphasd őket.
+copy_google	Másolat a Google biztonsági mentésedben
+copy_google_body	Magától visszajön, amikor újra telepíted a Ghal Bolt.
+copy_need	Mire van szükséged
+copy_google_need	A Ghal Bol-jelszavadra, egy Google-fiókra és képernyőzárra ezen a telefonon.
+copy_who	Ki férhetne hozzá
+copy_google_who	A Google tárolja a másolatot, de nem tudja megnyitni. A Google látja, hogy a Ghal Bolt használod.
+copy_know	Jó tudni
+copy_google_know	A telefon magától készíti a másolatot, legfeljebb néhány óránként.
+copy_file	Egy fájl, amelyet te őrzöl
+copy_file_body	Oda mented, ahová szeretnéd, például számítógépre vagy pendrive-ra.
+copy_file_need	A fájlra és a Ghal Bol-jelszavadra. Másik telefonon vagy számítógépen is működik.
+copy_file_who	Csak az, akinél a fájl és a jelszavad is megvan.
+copy_file_know	A később hozzáadott emberek nincsenek benne. Időnként ments új fájlt.
+copy_messages	Az üzeneteiddel együtt
+copy_messages_body	Ha nem fér bele minden, a legújabbak maradnak. A fotók és a hangüzenetek nincsenek a másolatban. A mindenkinél törölt üzenet a következő másolatig benne marad.
+copy_advice	Nem vagy biztos benne? Válaszd mindkettőt. Ha az egyik elvész, még megvan a másik.
+copy_password	Jegyezd meg a jelszavadat. Szükséged van rá a másolat megnyitásához.
+copy_later	Ezt bármikor módosíthatod a Beállításokban.
+copy_keep	Másolatom megőrzése
+copy_none	Folytatás másolat nélkül
+copy_none_title	Folytatás másolat nélkül?
+copy_none_body	Ha ez az eszköz elvész vagy elromlik, vagy az alkalmazást eltávolítják, a fiókod és a névjegyeid elvesznek. Új fiókkal kezdesz, és a névjegyeidnek újra fel kell venniük téged. Senki sem tudja visszahozni őket, még mi sem.
+copy_go_back	Vissza, másolatot választok
+copy_saved	Utolsó mentés: {when}
+copy_never	Még nincs mentés
+copy_no_lock	Állíts be képernyőzárat ezen a telefonon. Anélkül nem kerül másolat a Google-hoz.
+copy_new_contacts	Azóta hozzáadott névjegyek: {n}. Nincsenek abban a fájlban.
+copy_save_file	Új fájl mentése
+copy_settings_note	Minden másolat csak azzal a jelszóval nyílik, amely a készítésekor volt érvényes.
+copy_explain	Olvasd el, melyik mit tud
+copy_welcome	Üdv újra
+copy_found	Megtaláltuk a fiókodat a Google biztonsági mentésedben. Írd be a Ghal Bol-jelszavadat a megnyitásához.
+copy_file_found	Ez a fiókfájlod. Írd be azt a jelszót, amely a mentésekor volt érvényes.
+copy_open	Fiókom megnyitása
+copy_use_file	Fiókfájlom használata
+copy_new_account	Kezdés új fiókkal
+old_ask	Régi üzenetek visszaszerzése
+old_ask_body	Elvesztek ennek a csevegésnek az üzenetei, például mert újra telepítetted az alkalmazást? A másik személy elküldheti őket neked, ha beleegyezik. A fotók és a hangüzenetek nem jönnek vissza. Azok az üzenetek, amelyeket csak magadnál töröltél, visszajönnek.
+old_ask_text	Elvesztek a régi üzeneteim. El tudod küldeni újra a csevegésünket?
+msg_old_waiting	Várakozás a válaszra
+old_tap	Koppints a válaszhoz
+old_send	Régi üzenetek küldése
+old_send_body	Ez a személy a csevegés összes üzenetét kéri. Előbb győződj meg róla, hogy valóban ő az, például egy hívással: lehet, hogy valaki más használja a telefonját vagy a fiókját.
+old_sent	Régi üzenetek elküldve
+
 # ——— Android: the notice of the background service ———
 notify_on	A Ghal Bol be van kapcsolva — fogadhat üzeneteket és hívásokat
+
+# ——— First start ———
+first_start_note	Az alkalmazás előkészítése folyik. Erre csak telepítés vagy frissítés után van szükség.
+
+# ——— A newer version of the Linux package ———
+update_ready	Elkészült egy új verzió: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	A másik fél nem hall téged. Koppints a mikrofon engedélyezéséhez.
+
+# ——— Show only this chat ———
+only_chat	Csak ezt a csevegést mutassa
+only_chat_line	Csak ez a csevegés van nyitva. Minden máshoz a jelszava kell.

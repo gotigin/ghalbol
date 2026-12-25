@@ -1,0 +1,121 @@
+//! Keep the field a person types in visible above the soft keyboard.
+use makepad_widgets::*;
+use crate::App;
+
+/// Room above the keyboard, in layout points, from which a sheet keeps its button at the bottom.
+const MIN_HEIGHT_FOR_SHEET_BUTTON: f64 = 200.0;
+
+/// Draws after the keyboard or the cursor moved in which the page may still change its height.
+const SETTLE_DRAWS: u8 = 4;
+
+/// The height of a title row, and the least and most the message box may take. Above the most, its
+/// text scrolls inside it.
+const TITLE_ROW: f64 = 52.0;
+const COMPOSER_LINE: f64 = 40.0;
+const COMPOSER_MOST: f64 = 100.0;
+
+/// Every field that lies on a scrolling page, with the page. A field outside a scroller (search,
+/// the message box) stays in view because the rows around it make room.
+const FIELDS: [(&[LiveId], &[LiveId]); 6] = [
+    (ids!(password_input), ids!(unlock_scroll)),
+    (ids!(secret_input), ids!(unlock_scroll)),
+    (ids!(display_name_input), ids!(settings_scroll)),
+    (ids!(paste_input), ids!(sheet_scroll)),
+    (ids!(pk_input), ids!(sheet_scroll)),
+    (ids!(alias_input), ids!(sheet_scroll)),
+];
+
+impl App {
+    fn field_in_use(&self, cx: &mut Cx) -> Option<(Area, Area)> {
+        FIELDS.iter().find_map(|(field, page)| {
+            let field = self.ui.widget(cx, field).area();
+            cx.has_key_focus(field)
+                .then(|| (field, self.ui.widget(cx, page).area()))
+        })
+    }
+
+    /// The keyboard came, changed or went, or another field took the cursor: `free` points of the
+    /// window are above the keyboard.
+    pub(crate) fn make_room_for_field(&mut self, cx: &mut Cx, free: f64) {
+        let searching = cx.has_key_focus(self.ui.text_input(cx, ids!(search_input)).area());
+        for (id, shown) in [
+            (ids!(roster_title_row), !(self.cramped && searching)),
+            (ids!(roster_actions), !(self.cramped && searching)),
+            (ids!(sheet_back_row), !self.cramped),
+        ] {
+            self.ui.widget(cx, id).set_visible(cx, shown);
+        }
+        self.show_sheet_button(cx, free);
+        self.apply_shell_layout(cx);
+        self.field_draws = if self.keyboard_up { SETTLE_DRAWS } else { 0 };
+        self.ui.redraw(cx);
+    }
+
+    /// Pages where every row is a choice of its own have no button at the bottom.
+    pub(crate) fn show_sheet_button(&mut self, cx: &mut Cx, free: f64) {
+        let is_list = matches!(self.page.as_str(), "contacts" | "blocked" | "lang" | "copies_kept");
+        let room = !self.keyboard_up || free >= MIN_HEIGHT_FOR_SHEET_BUTTON;
+        self.ui
+            .widget(cx, ids!(sheet_action))
+            .set_visible(cx, room && !is_list);
+    }
+
+    /// After a draw: scroll the page so that the field in use is on it.
+    pub(crate) fn keep_field_in_view(&mut self, cx: &mut Cx) {
+        if self.field_draws == 0 {
+            return;
+        }
+        self.field_draws -= 1;
+        if let Some((field, page)) = self.field_in_use(cx) {
+            cx.send_trigger(page, Trigger { id: live_id!(scroll_focus_nav), from: field });
+            page.redraw(cx);
+        }
+    }
+
+    /// After a draw: in landscape a longer message needs the room of the chat's title, and on very
+    /// low screens it scrolls earlier. Otherwise its last line would be under the keyboard.
+    pub(crate) fn fit_composer(&mut self, cx: &mut Cx) {
+        let height = |app: &Self, cx: &mut Cx, id: &[LiveId]| app.ui.widget(cx, id).area().rect(cx).size.y;
+        let chat = height(self, cx, ids!(chat_col));
+        let bar = height(self, cx, ids!(composer_bar));
+        let composer = height(self, cx, ids!(composer));
+        // Not on screen, or not drawn this time.
+        if chat <= 0.0 || bar <= 0.0 || composer <= 0.0 {
+            return;
+        }
+        let title = !self.cramped || bar + TITLE_ROW <= chat;
+        let title_row = self.ui.widget(cx, ids!(chat_title_row));
+        if title_row.visible() != title {
+            title_row.set_visible(cx, title);
+            self.ui.redraw(cx);
+        }
+        let most = (chat - (bar - composer)).clamp(COMPOSER_LINE, COMPOSER_MOST).floor();
+        if most != self.composer_max {
+            self.composer_max = most;
+            let mut field = self.ui.widget(cx, ids!(composer));
+            script_apply_eval!(cx, field, { height: Fit{max: FitBound.Abs(#(most))} });
+            self.ui.redraw(cx);
+        }
+    }
+
+    /// The screens were set anew (the phone turned): an empty field shows its hint as dark as text
+    /// until its animator, which still holds the state, plays it again.
+    pub(crate) fn show_hints_again(&mut self, cx: &mut Cx) {
+        let others: [&[LiveId]; 2] = [ids!(search_input), ids!(composer)];
+        for id in FIELDS.iter().map(|(field, _)| *field).chain(others) {
+            let field = self.ui.text_input(cx, id);
+            let Some(mut field) = field.borrow_mut() else { continue };
+            if field.text().is_empty() {
+                field.animator_cut(cx, ids!(empty.off));
+                field.animator_cut(cx, ids!(empty.on));
+            }
+        }
+    }
+
+    /// The person closed the keyboard: a field that kept the cursor would open it again.
+    pub(crate) fn release_field(&mut self, cx: &mut Cx) {
+        if self.field_in_use(cx).is_some() {
+            Self::close_keyboard(cx);
+        }
+    }
+}

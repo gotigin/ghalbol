@@ -91,7 +91,7 @@ One store, encrypted on disk (§ Encrypted storage), for LAN and WAN. Load a thr
 - A scanned or manually added contact starts `is_known: true`.
 - A row created by the first inbound message starts `is_known: false`.
 - Unknown peers still receive messages and still get `ack_received`.
-- Add, or the first outbound send, sets `is_known: true`. Block sets `is_blocked: true`, and only Unblock takes it back: a blocked person can't be added, called or written to, renaming keeps the block, and removing the contact keeps it without the name.
+- Add, or the first outbound send, sets `is_known: true`. Block sets `is_blocked: true`, and only Unblock takes it back: a blocked person can't be added, called or written to, renaming keeps the block, and removing the contact keeps it without the name. "Hide my address" for a contact is kept the same way: a removed contact is in no list, and the choice counts again when they are added or write.
 - A blocked person gets no session with this device, neither direct nor through the bridge. Their calls don't ring, and nothing they send is stored. They are not told: a call looks as if the device were offline, and a message is taken off the delivery server and dropped, so it reads as delivered.
 - Blocking ends a call with that person, ringing or running, and closes an open session with them within two seconds.
 - What a blocked person sends is taken from the mailbox and dropped before anything is saved. They get no read or played marks and not our availability, and theirs is ignored. Availability never adds a contact.
@@ -104,7 +104,7 @@ One store, encrypted on disk (§ Encrypted storage), for LAN and WAN. Load a thr
 
 ## Notifications
 
-New inbound text, voice notes and files post a notification when they bump unread — that is, the message is new (not a poll replay) and the chat is not open with read receipts on. One notification per chat, replaced by newer mail and removed by `host::set_open_room(Some(peer))`. The body says what arrived ("New message", "Voice message", "File"), never the message text. Blocked contacts never notify. Code: `ghalbol_core/src/message_notify.rs`. Incoming calls keep their own notification (`incoming_call_notify.rs`).
+New inbound text, voice notes and files post a notification when they bump unread — that is, the message is new (not a poll replay) and the chat is not open with read receipts on. One notification per chat, replaced by newer mail and removed by `host::set_open_room(Some(peer))`. The body says what arrived ("New message", "Voice message", "File"), never the message text. Blocked contacts never notify. Code: `ghalbol_core/src/message_notify.rs`. Incoming calls keep their own notification (`incoming_call_notify.rs`). A ring that ends without an answer leaves a missed call notification with the name and the time, also when the caller hung up, but not after **Decline**; `call_history.rs` posts it together with the line in the chat, once per call.
 
 ## Invites
 
@@ -125,11 +125,11 @@ Invite wire **v3** carries `identity_wire` plus optional `global_alias` (v2 `pub
 
 Everything a person wrote, received or named is encrypted on the device. Code: `local_store.rs` (key, file format), `local_media.rs` (photos, files, voice notes), `local_upgrade.rs` (data of earlier versions).
 
-- **Key.** HKDF-SHA256 of the identity secret, which only the app password opens (Argon2id keystore). Changing the password or restoring a keystore backup keeps the key. Nothing else has to be kept safe, and there is no way in without the password or the private key.
+- **Key.** HKDF-SHA256 of the identity secret, which only the app password opens (Argon2id keystore). Changing the password or opening a copy of the account keeps the key. Nothing else has to be kept safe, and there is no way in without the password or the private key.
 - **The owner is never locked out.** The private key and its algorithm always open everything that is theirs. Forgotten password: `host::unlock_with_private_key` (**Forgot password?** on the unlock screen) checks that the key belongs to the identity on the device and sets a new password; a keystore too damaged to read is kept aside and replaced. New device or reinstall: import the key, and copied app data opens as before. Never bind stored data to anything else, such as the device, the password or a key that changes.
 - **Format.** `GBSEAL1\0 ‖ nonce24 ‖ ciphertext ‖ tag16`, XChaCha20-Poly1305, with the file's purpose authenticated.
 - **Large files** are sealed in pieces of 32 KB (`piece_file.rs`, magic `GBPIECE1`), so no file has to fit in memory. Each piece is bound to its file, its place and whether it is the last one. Until a file is complete its name ends in `.part`. Picked files on Android and everything read through `local_media::source` use this; `local_media::read` opens both formats.
-- **One set of files per identity.** The key id in the name comes from the key. After **Delete identity** the files stay and only that identity's backup opens them; a new identity starts empty.
+- **One set of files per identity.** The key id in the name comes from the key. After **Delete identity** the files stay and only that identity opens them again; a new identity starts empty.
 - **Logged out** (`host::lock`) nothing can be read or written. Hiding the hub does not log out, so messages keep arriving.
 - **Media paths.** Transcript rows hold the path a file would have without encryption (`…/voice/{id}.opus`, `…/attach/downloads/{id}-{name}`). Never open such a path directly: use `local_media::read`, `write` and `len`. The name on disk is derived from the key, so it does not give the file name away. A path from the device the data was moved from still finds its file.
 - **Photos** are shown by the app itself, decoded in memory (`ghalbol_core::photo`), with no unencrypted copy.

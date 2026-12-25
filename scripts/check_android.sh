@@ -12,6 +12,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+"$ROOT/scripts/require-android-rust.sh"
 TARGET="${1:-aarch64-linux-android}"
 export GHALBOL_ENV="${GHALBOL_ENV:-development}"
 export RUSTFLAGS="${RUSTFLAGS:--D warnings}"

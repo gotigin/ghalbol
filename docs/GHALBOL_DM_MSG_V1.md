@@ -66,7 +66,9 @@ Common fields:
 
 Delivery seal = identity offline seal (`delivery_msg_v1`). Cap: **3 MB** sealed inner (`ATTACH_MAX_SEALED_INNER_BYTES`). Recipient saves the file encrypted ([DESIGN.md](DESIGN.md) § Encrypted storage) and sets transcript `local_path` — no separate download hop. **Coord is not used.**
 
-**LAN oversized only:** native-connect mux `/ghalbol/attach/1.0.0` (`CHANNEL_ATTACH`). Offer inner has `blob_id`, `content_key_b64`, hashes, `expires_at_ms` (no `file_b64`). Recipient fetches ciphertext chunks over the **LAN** session, decrypts, then may send `attachment_complete`. See [ATTACHMENTS_PLAN.md](ATTACHMENTS_PLAN.md).
+**Large files:** the same inner without `file_b64`, with `"direct": true`, `text` (shown by versions that do not know it) and for a photo `small_b64` (a small JPEG). The file itself goes from device to device: [ATTACHMENTS_PLAN.md](ATTACHMENTS_PLAN.md) § Large files.
+
+**LAN mux, without a delivery server or from older versions:** native-connect mux `/ghalbol/attach/1.0.0` (`CHANNEL_ATTACH`). Offer inner has `blob_id`, `content_key_b64`, hashes, `expires_at_ms` (no `file_b64`). Recipient fetches ciphertext chunks over the **LAN** session, decrypts, then may send `attachment_complete`. See [ATTACHMENTS_PLAN.md](ATTACHMENTS_PLAN.md).
 
 ### Text encryption
 
@@ -95,6 +97,7 @@ more field, so no server and no one on the network can see what they are:
 | `delete` | empty | Erases the text, voice or file of `id` on both devices, with all its versions. |
 | `pin` | `📌` | `id` is the pinned message of the chat; the latest pin wins. |
 | `unpin` | empty | Takes the pin of `id` away. |
+| `ask_history` | the question | Asks for the messages of this chat (`id` is `chat`); see [Old messages again](#old-messages-again). |
 
 - They are queued, resent, acknowledged and deduplicated exactly like any text.
 - `edit` counts only for a **text of the same sender**. The versions are ordered by the sender's time, the
@@ -161,6 +164,36 @@ does not depend on what the server says. `sig` is an identity signature over the
 
 Code: `ghalbol_core/src/receipt.rs`, `dm_transcript_store::patch_outgoing_from_mailbox`.
 
+### Old messages again
+
+After a reinstall the other person still has the chat. **Get old messages back** in the chat's menu asks them for it.
+
+1. **The question** is a signed text with `about` `ask_history`, so both people see it. One without an answer can be
+   repeated after a day. A version that does not know it shows an ordinary message.
+2. **The answer** goes out only when the other person taps the question, reads that they should first make sure who is
+   asking, and presses the button. It works only for a question with a valid signature from a contact who is not
+   blocked. Nothing is ever sent by itself, because whoever holds a stolen key could ask too.
+3. The messages travel in parts of about 1 MB, each a mailbox message of its own (`kind: chat_history`), signed and
+   sealed like every other. They wait in the outbox like any message, so the two people need not be online together.
+
+```json
+{ "question": "<message id>", "rows": [ { "message_id": "…", "text": "…", "outgoing": true, "created_at_ms": 0, "proof": { } } ] }
+```
+
+- Rows are transcript rows without paths, states and acks. Texts, edits, reactions, pins, and the entries of voice notes
+  and files are in them. Not in them: the sound or file itself, calls, messages that never arrived, and anything
+  deleted for everyone. A part is put together when it is sent, so a message deleted a moment before is not in it.
+- The receiver takes parts only for **a question of its own** and only from the person it asked.
+- **A row with a signature must fit it**, for the person who wrote it, or it is dropped. Its time and kind come from
+  what was signed.
+- **A row without one** (from before signatures) is shown as **Not signed**, on both sides of the chat. It may not
+  edit, delete or pin, and may not be newer than the question.
+- Rows that are here already stay as they are. No receipts go out for old messages.
+- What the person had deleted only for themselves comes back, because the other device does not know about it. The app
+  says so before it asks.
+
+Code: `ghalbol_core/src/chat_resync.rs`, screens in `app_old_messages.rs`.
+
 ### Voice messages
 
 `kind: voice` uses the same signed envelope, transport KEM v2 seal, outbox retry, transcript patch, and `ack_received` / `ack_read` authority as native-connect text. The sealed inner JSON carries one Opus voice-note payload and metadata such as `duration_ms`, `sample_rate_hz`, and `channels`; poll/transcript rows expose only playback metadata (`msg_kind: "voice"`, `duration_ms`, `audio_path` / `local_path`) after native persists the local audio file.
@@ -169,7 +202,7 @@ Code: `ghalbol_core/src/receipt.rs`, `dm_transcript_store::patch_outgoing_from_m
 
 ## Delivery, read state, and sync
 
-Ghal Bol does **not** pull chat history from the other device. Reliability is **sender resend until ack** plus **recipient-driven read state**. The **local transcript** (`chat_transcript_v1.json`) is the source of truth for what still needs network work; the native node rescans it about every **1 s** while P2P is up.
+Ghal Bol does **not** pull chat history from the other device by itself (somebody can [ask for it](#old-messages-again)). Reliability is **sender resend until ack** plus **recipient-driven read state**. The **local transcript** (`chat_transcript_v1.json`) is the source of truth for what still needs network work; the native node rescans it about every **1 s** while P2P is up.
 
 **Canonical narrative:** [DESIGN.md](DESIGN.md) § “Message state — intent and how Ghal Bol implements it”.
 

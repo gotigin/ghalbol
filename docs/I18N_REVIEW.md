@@ -53,6 +53,34 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - 2026-12-24: `not_signed` (a small mark on a message that came without its sender's signature) added to
   every pack by Claude. Not reviewed. Least sure: `lep`, `grt`, `trp`, `brx`, `sat`, `mni`, `bo`, `gn`, `ks`,
   `dv`, `lus`, `kha`, `rw`, `xh`.
+- 2026-12-24: new texts `rename`, `remove_contact` and `remove_contact_body` (the menu of a chat) written by
+  Claude in all packs. Not reviewed. Least sure: `lep`, `trp`, `brx`, `grt`, `sat`, `gn`, `qu`, `kha`, `tcy`,
+  `mni`, `dv`, `ks`, `bo`, `lus`.
+- 2026-12-24: new text `msg_own_invitation` written by Claude in all packs. Not reviewed. Least sure: the
+  same packs.
+- 2026-12-24: new word `unblock` written by Claude in all packs. Not reviewed. Least sure: the same packs. The
+  texts of the old contacts form (`contacts_help_*`, `toggle`) are gone.
+- 2026-12-24: `first_start_note` (under the app's icon while the first start after an install or update
+  gets ready) added to every pack by Claude. Not reviewed. Least sure: the same packs, and `brx`, `tcy`, `qu`.
+- 2026-12-24: new text `update_ready` (Linux: a newer version can be downloaded) written by Claude in all
+  packs. Not reviewed. Least sure: the same packs.
+- 2026-12-24: `call_not_heard` (in a call without the microphone permission) added to every pack by Claude.
+  Not reviewed. Least sure: the same packs, and `brx`, `tcy`, `qu`.
+- 2026-12-25: `msg_no_app_for_file` (no app can open a received file) added to every pack by Claude. Not
+  reviewed. Least sure: the same packs, and `brx`, `tcy`, `qu`. `fmt_error_detail` is gone: technical English no
+  longer follows an error.
+- 2026-12-24: the texts about getting an account back were added to every pack: all `copy_*` keys,
+  `not_signed_why` and `msg_not_a_copy` (41 texts, unread by native speakers). They must stay easy to
+  read and never say "private key" or "algorithm". The older texts about a keystore backup are gone.
+  Least sure: `lep`, `trp`, `sat`, `mni`, `grt`, `kha`, `gn`, `qu`, `tcy`, `brx`, `ks`, `dv`, `bo`.
+  Those who can read one of them should check `copy_none_body` first, because it warns of a loss.
+- 2026-12-24: `advanced` was added, and the first sentence of `hint_create` no longer names the algorithm
+  (unread by native speakers).
+- 2026-12-24: the texts for asking somebody for the old messages of a chat (`old_*`, `msg_old_waiting`) were
+  added to every pack by Claude. Not read by native speakers. Check `old_send_body` first: it warns that
+  somebody else could be asking. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
+- 2026-12-25: `only_chat` and `only_chat_line` ("Show only this chat") added to every pack by Claude. Not read
+  by native speakers. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.
@@ -187,3 +215,5 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - mni: loans in Meetei Mayek; ꯊꯤꯡ verb shared by lock/mute/camera off.
 - sat: approximate grammar; long password phrase; transliterated keys.
 - brx: uncertain verbs/status words. lus: Khap / Hlih.
+### Large files — all packs
+- `file_waiting`, `file_no_direct`, `file_paused`, `pause`, `resume`, `cancel` were added together on 2026-12-24 and have had no native review. Check first that `resume` reads as "continue the transfer" and `cancel` as "give it up", not as "close this menu".

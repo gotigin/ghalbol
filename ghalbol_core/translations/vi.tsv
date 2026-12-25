@@ -10,7 +10,6 @@ blocked_short	Đã chặn
 delivery_short	Chuyển tin
 app_log	Nhật ký ứng dụng
 private_key	Khóa riêng tư
-backup_short	Sao lưu
 password_short	Mật khẩu
 about_short	Giới thiệu
 language	Ngôn ngữ
@@ -23,6 +22,7 @@ accept	Chấp nhận
 mute	Tắt tiếng
 end_call	Kết thúc
 block	Chặn
+unblock	Bỏ chặn
 voice_note	Tin nhắn thoại
 choose_file_short	Chọn tệp
 send	Gửi
@@ -34,6 +34,9 @@ settings	Cài đặt
 
 # ——— Sheets ———
 remove	Xóa
+rename	Đổi tên
+remove_contact	Xóa liên hệ
+remove_contact_body	{name} sẽ không còn trong danh bạ của bạn. Tin nhắn vẫn ở trên thiết bị này.
 share	Chia sẻ lời mời
 paste	Dán liên kết mời
 paste_body	Dán liên kết ghalbol:// hoặc https://ghalbol.com/connect/.
@@ -49,31 +52,22 @@ delivery	Kho chuyển tin
 log	Nhật ký ứng dụng
 key	Khóa riêng tư
 key_body	Nhập mật khẩu ứng dụng bên dưới, rồi hiện khóa. Chỉ làm việc này ở nơi riêng tư.
-backup	Xuất bản sao lưu
-backup_body	Lưu kho khóa đã mã hóa. Bạn vẫn cần mật khẩu ứng dụng để mở khóa trên thiết bị khác.
 password	Đổi mật khẩu
 password_body	Nhập mật khẩu ứng dụng hiện tại, rồi nhập mật khẩu mới hai lần. Các bản sao lưu cũ vẫn dùng mật khẩu cũ, vì vậy hãy xuất bản sao lưu mới sau đó.
 about	Giới thiệu Ghal Bol
 about_body	Ứng dụng nhắn tin mã hóa đầu cuối. Mỗi thiết bị giữ lịch sử trò chuyện riêng.
 no_status	Chưa đặt trạng thái
-save_backup	Lưu bản sao lưu
-save_backup_body	Hãy lưu bản sao lưu đã mã hóa trước khi trò chuyện.
 back	Quay lại
 join_go	Tham gia
 add_go	Thêm liên hệ
 add_short	Thêm
-toggle	Bật/tắt chặn
 refresh	Làm mới
 show_key	Hiện khóa
-save	Lưu bản sao lưu
 change	Đổi mật khẩu
 save_status	Lưu trạng thái
 speaker	Loa ngoài
 speaker_off	Tắt loa ngoài
 call_direct	Trực tiếp
-must_save	Hãy lưu bản sao lưu trước khi tiếp tục.
-enter_password	Trước tiên hãy nhập mật khẩu ứng dụng của bản sao lưu này.
-choose_file	Chọn tệp sao lưu kho khóa.
 press_back_again_exit	Nhấn Quay lại lần nữa để thoát
 added	Đã thêm liên hệ
 saved_prefix	Đã lưu
@@ -83,7 +77,8 @@ create_identity	Tạo danh tính
 import_identity	Nhập danh tính
 hint_unlock	Nhập mật khẩu để mở khóa thiết bị này.
 hint_unlock_long	Nhập mật khẩu để mở khóa thiết bị này. Mật khẩu ứng dụng mã hóa danh tính của bạn trên thiết bị này và không bao giờ được gửi lên máy chủ.
-hint_create	Chọn mật khẩu và thuật toán. Mật khẩu ứng dụng mã hóa danh tính của bạn trên thiết bị này và không bao giờ được gửi lên máy chủ.
+hint_create	Chọn mật khẩu. Mật khẩu ứng dụng mã hóa danh tính của bạn trên thiết bị này và không bao giờ được gửi lên máy chủ.
+advanced	Nâng cao
 hint_import_key	Dán khóa riêng tư và chọn thuật toán của nó (secp256k1, ed25519 hoặc ecdsa-p256).
 import_existing_key	Nhập khóa có sẵn
 create_new_identity	Tạo danh tính mới
@@ -95,15 +90,10 @@ unlock_with_biometrics	Mở khóa bằng sinh trắc học
 forgot_password	Quên mật khẩu?
 delete_identity	Xóa danh tính trên thiết bị này
 delete_identity_warning	Thao tác này xóa danh tính của bạn khỏi thiết bị này. Nếu không có khóa riêng tư và thuật toán của khóa, tin nhắn và danh bạ của bạn sẽ không bao giờ mở lại được. Hãy lưu khóa và thuật toán trước.
-import_keystore_backup	Nhập bản sao lưu kho khóa
-import_backup_body	Dán toàn bộ JSON kho khóa (tệp đã lưu với tên ghalbol-keystore.json). Dùng cùng mật khẩu ứng dụng bạn nhập ở màn hình mở khóa.
-import	Nhập
-choose_keystore_backup	Chọn bản sao lưu kho khóa
 still_unlocking	Vẫn đang mở khóa…
 unlocking	Đang mở khóa…
 waiting_for_biometrics	Đang chờ sinh trắc học…
 locked_hint	Nhập mật khẩu để xem các cuộc trò chuyện. Mạng vẫn được kết nối.
-save_backup_first_body	Danh tính này chỉ có trên thiết bị này cho đến khi bạn xuất bản sao lưu đã mã hóa. Hãy lưu nó, rồi giữ tệp cùng mật khẩu ứng dụng.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Tìm liên hệ…
@@ -128,6 +118,12 @@ file	Tệp
 downloaded	Đã tải xuống
 downloading	Đang tải xuống…
 tap_download	Nhấn Tải xuống
+file_waiting	Đang chờ {name} trực tuyến
+file_no_direct	Đang chờ kết nối trực tiếp
+file_paused	Đã tạm dừng
+pause	Tạm dừng
+resume	Tiếp tục
+cancel	Hủy
 playing	Đang phát
 voice_note_secs	Tin nhắn thoại  {secs} giây
 voice_note_progress	Tin nhắn thoại  {elapsed} / {total}
@@ -136,8 +132,6 @@ unmute	Bật tiếng
 send_a_file	Gửi tệp
 joining	Đang tham gia…
 nav_blocked	Liên hệ đã chặn — những người bạn đã chặn trên thiết bị này
-contacts_help_no_chat	Hãy mở một cuộc trò chuyện trước để đổi tên hoặc xóa liên hệ đó. Nhập tên mới vào Tên hiển thị rồi Lưu để đổi tên; để trống tên rồi Lưu để xóa.
-contacts_help_open_chat	Đang mở: {key}\nNhập tên mới vào Tên hiển thị → Lưu để đổi tên.\nXóa tên rồi Lưu để xóa liên hệ.
 
 # ——— Invite ———
 show_qr_invitation	Hiện mã QR mời
@@ -158,9 +152,7 @@ display_name_title	Tên hiển thị trên lời mời
 display_name_help	Tên tùy chọn mà khách thấy khi quét mã QR của bạn. Được lưu trên thiết bị này.
 your_name_optional	Tên của bạn (tùy chọn)
 save_display_name	Lưu tên hiển thị
-backup_title	Sao lưu và khóa riêng tư
 nav_show_key	Hiện khóa riêng tư
-nav_export_backup	Xuất bản sao lưu
 nav_change_password	Đổi mật khẩu
 enable_biometric_unlock	Bật mở khóa sinh trắc học
 disable_biometric_unlock	Tắt mở khóa sinh trắc học
@@ -173,7 +165,7 @@ language_body	Chọn ngôn ngữ cho ứng dụng này. Tên ngôn ngữ gốc c
 current_password	Mật khẩu hiện tại
 new_password	Mật khẩu mới
 confirm_new_password	Xác nhận mật khẩu mới
-paste_keystore_backup	Dán bản sao lưu JSON kho khóa
+public_key	Khóa công khai
 display_name	Tên hiển thị
 custom_status	Trạng thái tùy chỉnh
 status_available	Sẵn sàng
@@ -205,8 +197,7 @@ biometric_prompt_title	Mở khóa Ghal Bol
 biometric_prompt_subtitle	Xác nhận bằng sinh trắc học
 biometric_use_password	Dùng mật khẩu
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Không thể dùng camera.
 err_video	Không thể gửi hoặc hiển thị video.
 err_sound	Không thể ghi hoặc phát âm thanh.
@@ -234,14 +225,7 @@ msg_key_other_identity	Khóa riêng tư này thuộc về một danh tính khác
 msg_biometric_not_available	Không có mở khóa sinh trắc học.
 msg_biometric_enabled	Đã bật mở khóa sinh trắc học. Bạn có thể mở khóa từ màn hình danh tính.
 msg_identity_deleted	Đã xóa danh tính khỏi thiết bị này
-msg_backup_imported	Đã nhập bản sao lưu
-msg_backup_saved_path	Đã lưu {path}. Hãy giữ tệp này và mật khẩu ứng dụng. Các bản sao lưu cũ vẫn dùng mật khẩu lúc chúng được xuất.
-msg_backup_saved_downloads	Đã lưu vào Tải xuống với tên ghalbol-keystore.json (cũng được giữ trong tệp của ứng dụng). Hãy giữ tệp này và mật khẩu ứng dụng. Các bản sao lưu cũ vẫn dùng mật khẩu lúc chúng được xuất.
-msg_backup_file_too_large	Tệp sao lưu lớn hơn {mb} MB
-msg_backup_paste_too_large	Nội dung sao lưu đã dán lớn hơn {mb} MB
-msg_paste_keystore_backup	Dán bản sao lưu JSON kho khóa.
-msg_not_a_backup_json	Nội dung này không giống bản sao lưu JSON kho khóa Ghal Bol.
-msg_not_a_backup_file	Tệp đó không phải bản sao lưu JSON kho khóa.
+msg_not_a_copy	Tệp đó không phải là tài khoản Ghal Bol.
 msg_reveal_key_warning	Bất kỳ ai có khóa này đều có thể điều khiển danh tính này.
 msg_password_changed	Đã đổi mật khẩu. Hãy xuất bản sao lưu mới. Các bản sao lưu cũ vẫn dùng mật khẩu cũ.
 msg_enter_current_and_new	Nhập mật khẩu hiện tại và mật khẩu mới.
@@ -261,12 +245,9 @@ msg_could_not_start_join	Không thể bắt đầu tham gia.
 msg_joined	Đã tham gia {key}
 msg_contact_added	Đã thêm liên hệ
 msg_added	Đã thêm
-msg_removed	Đã xóa
-msg_renamed	Đã đổi tên
 msg_blocked	Đã chặn
-msg_unblocked	Đã bỏ chặn
-msg_open_chat_first	Hãy mở một cuộc trò chuyện trước, rồi đổi tên hoặc xóa liên hệ đó.
 msg_invitation_link_empty	Liên kết mời đang trống.
+msg_own_invitation	Đây là lời mời của chính bạn. Hãy gửi cho người bạn muốn trò chuyện.
 msg_invitation_copied	Đã sao chép lời mời
 msg_invitation_copied_join	Đã sao chép lời mời. Hãy dán vào mục Tham gia trên thiết bị kia.
 msg_public_key_copied	Đã sao chép khóa công khai
@@ -284,6 +265,7 @@ msg_empty_picture	Ảnh trống.
 msg_file_path_not_allowed	Đường dẫn tệp đó không được phép.
 msg_chosen_file_too_large	Tệp đã chọn lớn hơn {mb} MB
 msg_file_queued	Tệp đang chờ gửi
+msg_no_app_for_file	Không có ứng dụng nào trên thiết bị này mở được tệp này.
 msg_downloading	Đang tải xuống
 msg_resent	Đã gửi lại
 msg_opened	Đã mở
@@ -387,6 +369,7 @@ copy	Sao chép
 edit	Chỉnh sửa
 edited	Đã chỉnh sửa
 not_signed	Không có chữ ký
+not_signed_why	Tin nhắn này không có chữ ký, nên sau này không ai chứng minh được ai đã viết. Thường điều đó có nghĩa là nó được gửi từ phiên bản Ghal Bol cũ hơn.
 pin	Ghim
 unpin	Bỏ ghim
 delete_for_me	Xóa ở phía tôi
@@ -407,5 +390,67 @@ report_body	Viết cho {email} chuyện đã xảy ra. Bạn cũng có thể ch�
 problem_nav	Ghal Bol đã gặp sự cố — gửi báo cáo
 problem_body	Báo cáo cho biết ứng dụng bị lỗi ở đâu. Trong đó không có tin nhắn, tên hay khóa.
 
+# ——— Copies of the account ———
+copy_settings	Lấy lại tài khoản của bạn
+copy_title	Nếu bạn mất thiết bị này hoặc gỡ ứng dụng
+copy_intro	Tài khoản và danh bạ của bạn chỉ có ở đây. Không ai khác có chúng, kể cả chúng tôi. Hãy giữ một bản sao để có thể lấy lại.
+copy_google	Bản sao trong bản sao lưu Google của bạn
+copy_google_body	Tự trở lại khi bạn cài lại Ghal Bol.
+copy_need	Bạn cần gì
+copy_google_need	Mật khẩu Ghal Bol của bạn, một tài khoản Google và khóa màn hình trên điện thoại này.
+copy_who	Ai có thể lấy được
+copy_google_who	Google giữ bản sao nhưng không mở được. Google thấy được rằng bạn dùng Ghal Bol.
+copy_know	Nên biết
+copy_google_know	Điện thoại tự tạo bản sao, nhiều nhất là vài giờ một lần.
+copy_file	Một tệp do bạn giữ
+copy_file_body	Bạn lưu ở đâu tùy ý, ví dụ trên máy tính hoặc USB.
+copy_file_need	Tệp đó và mật khẩu Ghal Bol của bạn. Cũng dùng được trên điện thoại khác hoặc máy tính.
+copy_file_who	Chỉ người có cả tệp lẫn mật khẩu của bạn.
+copy_file_know	Những người bạn thêm sau này không có trong đó. Thỉnh thoảng hãy lưu tệp mới.
+copy_messages	Bao gồm tin nhắn của bạn
+copy_messages_body	Nếu không đủ chỗ, các tin mới nhất được giữ lại. Ảnh và tin nhắn thoại không có trong bản sao. Tin nhắn đã xóa với mọi người vẫn còn trong đó cho đến bản sao tiếp theo.
+copy_advice	Chưa chắc? Hãy chọn cả hai. Mất một cái, bạn vẫn còn cái kia.
+copy_password	Hãy nhớ mật khẩu của bạn. Bạn cần nó để mở bản sao.
+copy_later	Bạn có thể đổi điều này bất cứ lúc nào trong Cài đặt.
+copy_keep	Giữ bản sao của tôi
+copy_none	Tiếp tục không có bản sao
+copy_none_title	Tiếp tục không có bản sao?
+copy_none_body	Nếu thiết bị này bị mất hoặc hỏng, hoặc ứng dụng bị gỡ, tài khoản và danh bạ của bạn sẽ mất. Bạn bắt đầu với tài khoản mới, và các liên hệ phải thêm bạn lại. Không ai lấy lại được cho bạn, kể cả chúng tôi.
+copy_go_back	Quay lại và chọn bản sao
+copy_saved	Lưu lần cuối: {when}
+copy_never	Chưa lưu gì
+copy_no_lock	Hãy đặt khóa màn hình trên điện thoại này. Không có nó, không bản sao nào được gửi tới Google.
+copy_new_contacts	Liên hệ được thêm từ đó: {n}. Họ không có trong tệp đó.
+copy_save_file	Lưu tệp mới
+copy_settings_note	Mỗi bản sao chỉ mở được bằng mật khẩu bạn dùng khi nó được tạo.
+copy_explain	Đọc xem mỗi cách làm gì
+copy_welcome	Chào mừng trở lại
+copy_found	Chúng tôi tìm thấy tài khoản của bạn trong bản sao lưu Google của bạn. Nhập mật khẩu Ghal Bol để mở.
+copy_file_found	Đây là tệp tài khoản của bạn. Nhập mật khẩu bạn dùng khi lưu nó.
+copy_open	Mở tài khoản của tôi
+copy_use_file	Dùng tệp tài khoản của tôi
+copy_new_account	Bắt đầu với tài khoản mới
+old_ask	Lấy lại tin nhắn cũ
+old_ask_body	Bạn bị mất tin nhắn của cuộc trò chuyện này, chẳng hạn vì đã cài lại ứng dụng? Người kia có thể gửi lại cho bạn nếu họ đồng ý. Ảnh và tin nhắn thoại không trở lại. Tin nhắn bạn chỉ xóa ở phía mình thì trở lại.
+old_ask_text	Tin nhắn cũ của tôi mất rồi. Bạn gửi lại cuộc trò chuyện của chúng ta cho tôi được không?
+msg_old_waiting	Đang chờ trả lời
+old_tap	Chạm để trả lời
+old_send	Gửi tin nhắn cũ
+old_send_body	Người này xin tất cả tin nhắn của cuộc trò chuyện này. Trước hết hãy chắc chắn đó đúng là họ, chẳng hạn bằng một cuộc gọi: người khác có thể đang dùng điện thoại hoặc tài khoản của họ.
+old_sent	Đã gửi tin nhắn cũ
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol đang bật — bạn có thể nhận tin nhắn và cuộc gọi
+
+# ——— First start ———
+first_start_note	Đang chuẩn bị ứng dụng. Việc này chỉ cần sau khi cài đặt hoặc cập nhật.
+
+# ——— A newer version of the Linux package ———
+update_ready	Đã có phiên bản mới: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Người kia không nghe thấy bạn. Chạm để cho phép micrô.
+
+# ——— Show only this chat ———
+only_chat	Chỉ hiện cuộc trò chuyện này
+only_chat_line	Chỉ cuộc trò chuyện này đang mở. Mọi thứ khác đều cần mật khẩu của bạn.

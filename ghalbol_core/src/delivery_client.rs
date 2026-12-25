@@ -409,6 +409,47 @@ impl DeliverySession {
         Ok(resp)
     }
 
+    /// One part of a chat for the person who asked for it, see `chat_resync.rs`.
+    pub async fn upload_history(
+        &mut self,
+        ident: &crate::DecryptedIdentity,
+        message_id: &str,
+        recipient_wire: &str,
+        question: &str,
+        rows: &[Value],
+    ) -> Result<Value, String> {
+        let op_nonce_hex = self.op_nonce_hex.as_deref().ok_or("missing op_nonce_hex")?;
+        let op_nonce = parse_nonce32(op_nonce_hex)?;
+        let envelope = crate::delivery_msg_v1::build_history_envelope(
+            ident, message_id, recipient_wire, question, rows, now_ms(),
+        )?;
+        let recipient_norm = envelope["recipient_wire"].as_str().unwrap_or(recipient_wire);
+        let sig = sign_delivery_challenge(ident, &upload_challenge_bytes(&op_nonce, message_id, recipient_norm)?)?;
+        let frame = json!({
+            "type": "message.upload",
+            "envelope": envelope,
+            "op_nonce_hex": op_nonce_hex,
+            "signature_hex": hex::encode(sig),
+        });
+        self.write
+            .send(Message::Text(frame.to_string().into()))
+            .await
+            .map_err(|e| format!("upload send: {e}"))?;
+        let resp = recv_until_type(
+            &mut self.read,
+            &mut self.write,
+            "message.upload.ok",
+            &mut self.prefetched,
+            self.cancel,
+        )
+        .await?;
+        update_op_nonce_from_response(&mut self.op_nonce_hex, &resp);
+        if let Some(q) = resp.get("quota") {
+            self.quota = q.clone();
+        }
+        Ok(resp)
+    }
+
     pub async fn upload_availability(
         &mut self,
         ident: &crate::DecryptedIdentity,
@@ -809,34 +850,48 @@ where
         .map_err(|_| "delivery_io thread panicked".to_string())?
 }
 
-/// Blocking upload for sync RPC paths (spawns short-lived connection).
-pub fn blocking_upload_text(
+/// A text on its way to the mailbox.
+pub(crate) struct TextUpload {
+    pub message_id: String,
+    pub text: String,
+    pub about: Option<crate::chat_about::About>,
+    pub written_at_ms: i64,
+}
+
+/// Upload texts for one person over one short-lived connection, one after another. `next` gives
+/// the text to send; `done` gets its result and says whether to go on. An error when connecting
+/// belongs to the first text.
+pub(crate) fn blocking_upload_texts(
     url: &str,
     recipient_wire: &str,
-    text: &str,
-    about: Option<crate::chat_about::About>,
-    message_id: &str,
-    written_at_ms: i64,
-    ttl_secs: Option<u64>,
-) -> Result<Value, String> {
-    let url = url.to_string();
+    mut next: impl FnMut() -> Option<TextUpload> + Send + 'static,
+    mut done: impl FnMut(TextUpload, Result<Value, String>) -> bool + Send + 'static,
+) -> Result<(), String> {
+    let ws_url = ws_url_from_base(url);
     let recipient_wire = recipient_wire.to_string();
-    let text = text.to_string();
-    let message_id = message_id.to_string();
     on_delivery_io_thread(move || {
         crate::rustls_init::ensure_rustls_crypto_provider();
-        let ws_url = ws_url_from_base(&url);
         let ident = unlocked_identity_clone().map_err(|e| e.to_string())?;
         let rt = tokio::runtime::Builder::new_multi_thread()
             .enable_all()
             .build()
             .map_err(|e| format!("tokio: {e}"))?;
         rt.block_on(async {
-            let mut session = connect_and_auth(&ws_url, &ident, None).await?;
-            session
-                .upload_text(&ident, &message_id, &recipient_wire, &text, about.as_ref(), written_at_ms, ttl_secs)
-                .await
-        })
+            let mut session = connect_and_auth(&ws_url, &ident, None).await;
+            while let Some(t) = next() {
+                let sent = match &mut session {
+                    Ok(s) => {
+                        s.upload_text(&ident, &t.message_id, &recipient_wire, &t.text, t.about.as_ref(), t.written_at_ms, None)
+                            .await
+                    }
+                    Err(e) => Err(e.clone()),
+                };
+                if !done(t, sent) {
+                    break;
+                }
+            }
+        });
+        Ok(())
     })
 }
 
@@ -903,6 +958,31 @@ pub fn blocking_upload_attachment(
             session
                 .upload_attachment(&ident, &message_id, &recipient_wire, &inner, written_at_ms, ttl_secs)
                 .await
+        })
+    })
+}
+
+pub fn blocking_upload_history(
+    url: &str,
+    recipient_wire: &str,
+    question: &str,
+    rows: Vec<Value>,
+    message_id: &str,
+) -> Result<Value, String> {
+    let ws_url = ws_url_from_base(url);
+    let recipient_wire = recipient_wire.to_string();
+    let question = question.to_string();
+    let message_id = message_id.to_string();
+    on_delivery_io_thread(move || {
+        crate::rustls_init::ensure_rustls_crypto_provider();
+        let ident = unlocked_identity_clone().map_err(|e| e.to_string())?;
+        let rt = tokio::runtime::Builder::new_multi_thread()
+            .enable_all()
+            .build()
+            .map_err(|e| format!("tokio: {e}"))?;
+        rt.block_on(async {
+            let mut session = connect_and_auth(&ws_url, &ident, None).await?;
+            session.upload_history(&ident, &message_id, &recipient_wire, &question, &rows).await
         })
     })
 }

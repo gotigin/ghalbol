@@ -19,7 +19,7 @@ const MAX_DELIVERY_SIGNATURE_BYTES: usize = 256;
 /// Match `ghalbol_delivery::envelope::MAX_MESSAGE_ID_BYTES`.
 const MAX_DELIVERY_MESSAGE_ID_BYTES: usize = 128;
 
-fn validate_delivery_message_id(message_id: &str) -> Result<(), String> {
+pub(crate) fn validate_delivery_message_id(message_id: &str) -> Result<(), String> {
     let t = message_id.trim();
     if t.is_empty() || t.len() > MAX_DELIVERY_MESSAGE_ID_BYTES || t.chars().any(|c| c.is_control()) {
         return Err("message_id invalid".into());
@@ -168,6 +168,36 @@ pub fn build_attachment_envelope(
     }))
 }
 
+/// One part of a chat for the person who asked for it with message `question`.
+pub fn build_history_envelope(
+    ident: &DecryptedIdentity,
+    message_id: &str,
+    recipient_wire: &str,
+    question: &str,
+    rows: &[Value],
+    created_at_ms: i64,
+) -> Result<Value, String> {
+    validate_delivery_message_id(message_id)?;
+    let sender_wire = ident.identity_wire();
+    let recipient_norm = normalize_contact_identity_wire(recipient_wire)?;
+    let recipient_id = Identity::parse(&recipient_norm)?;
+    let inner = json!({ "kind": crate::chat_resync::PART, "question": question, "rows": rows }).to_string();
+    let sealed = seal_to_identity_public(recipient_id.algorithm, &recipient_id.public_key, inner.as_bytes())?;
+    let ciphertext_hex = hex::encode(&sealed);
+    let sign_bytes = envelope_sign_bytes(message_id, &sender_wire, &recipient_norm, created_at_ms, &ciphertext_hex)?;
+    let signature = sign_delivery_challenge(ident, &sign_bytes)?;
+    Ok(json!({
+        "ghalbol.share": DELIVERY_MSG_SHARE,
+        "format_version": DELIVERY_MSG_FORMAT_VERSION,
+        "message_id": message_id,
+        "sender_wire": sender_wire,
+        "recipient_wire": recipient_norm,
+        "created_at_ms": created_at_ms,
+        "ciphertext_hex": ciphertext_hex,
+        "signature_hex": hex::encode(signature),
+    }))
+}
+
 /// Control upload: availability status (no chat bubble; short TTL on the mailbox).
 pub fn build_availability_envelope(
     ident: &DecryptedIdentity,
@@ -273,12 +303,19 @@ pub enum DeliveryOpenedMessage {
         opus_blob: Vec<u8>,
         proof: Option<Proof>,
     },
-    /// Full E2E mailbox attachment (file bytes in sealed inner).
+    /// A file, or the offer of a large one.
     Attachment {
         message_id: String,
         sender_wire: String,
         inner: crate::attach_v1::AttachmentInner,
         proof: Option<Proof>,
+    },
+    /// One part of a chat that the other person sends again, see `chat_resync.rs`.
+    History {
+        message_id: String,
+        sender_wire: String,
+        question: String,
+        rows: Vec<Value>,
     },
     /// Control: peer availability text — not a chat bubble.
     AvailabilityStatus {
@@ -296,6 +333,7 @@ impl DeliveryOpenedMessage {
             Self::Text { message_id, sender_wire, .. }
             | Self::Voice { message_id, sender_wire, .. }
             | Self::Attachment { message_id, sender_wire, .. }
+            | Self::History { message_id, sender_wire, .. }
             | Self::AvailabilityStatus { message_id, sender_wire, .. } => (message_id, sender_wire),
         }
     }
@@ -322,7 +360,8 @@ pub fn open_message_from_envelope(
         });
     }
     if crate::attach_v1::AttachmentInner::is_mailbox_payload(&inner)
-        || (inner.get("attachment_version").is_some() && inner.get("file_b64").is_some())
+        || (inner.get("attachment_version").is_some()
+            && (inner.get("file_b64").is_some() || inner.get("direct").is_some()))
     {
         let attach = crate::attach_v1::AttachmentInner::from_json_bytes(&plain)?;
         let proof = Proof::of_inbound(&inner, &sender_wire, &me, &message_id, &attach.content())?;
@@ -337,6 +376,11 @@ pub fn open_message_from_envelope(
         .get("kind")
         .and_then(|v| v.as_str())
         .unwrap_or("");
+    if kind == crate::chat_resync::PART {
+        let rows = inner.get("rows").and_then(Value::as_array).ok_or("missing rows")?.clone();
+        let question = inner.get("question").and_then(Value::as_str).ok_or("missing question")?.to_string();
+        return Ok(DeliveryOpenedMessage::History { message_id, sender_wire, question, rows });
+    }
     if kind == "availability_status"
         || (inner.get("status").is_some()
             && inner.get("updated_at_ms").is_some()
@@ -374,7 +418,7 @@ pub fn open_message_from_envelope(
     })
 }
 
-fn open_plain_from_envelope(
+pub(crate) fn open_plain_from_envelope(
     ident: &DecryptedIdentity,
     envelope: &Value,
 ) -> Result<(String, String, Vec<u8>), String> {
@@ -539,6 +583,9 @@ mod tests {
             size_plaintext: 3,
             sha256_plaintext: sha256_hex(b"abc"),
             file_b64: "YWJj".into(),
+            direct: false,
+            small_b64: String::new(),
+            text: String::new(),
         };
         for env in [
             build_text_envelope(&a, "m1", &to, "hi", None, 900, 1_000).unwrap(),
@@ -767,5 +814,25 @@ mod tests {
             elapsed < std::time::Duration::from_secs(8),
             "40× delivery text build/verify/open took {elapsed:?} (budget 8s)"
         );
+    }
+
+    #[test]
+    fn a_large_file_is_offered_without_its_content_and_older_versions_show_its_name() {
+        let (_ks, a) = crate::create_keystore_v1("pw", None).unwrap();
+        let (_ks2, b) = crate::create_keystore_v1("pw", None).unwrap();
+        let size = 5_000_000_000;
+        let offer = crate::attach_v1::AttachmentInner::offer("holiday.mov", "video/quicktime", size, &"ab".repeat(32));
+        let env = build_attachment_envelope(&a, "m1", &b.identity_wire(), &offer, 900, 1_000).unwrap();
+        let Ok(DeliveryOpenedMessage::Attachment { inner, proof, .. }) = open_message_from_envelope(&b, &env) else {
+            panic!("not a file");
+        };
+        assert!(inner.direct && inner.file_b64.is_empty() && proof.is_some());
+        assert_eq!((inner.size_plaintext, inner.file_name.as_str()), (size, "holiday.mov"));
+        let (_, _, plain) = open_plain_from_envelope(&b, &env).unwrap();
+        let sealed: Value = serde_json::from_slice(&plain).unwrap();
+        assert!(sealed.get("file_b64").is_none());
+        assert_eq!(sealed["text"], crate::attach_v1::attachment_preview("holiday.mov"));
+        let both = crate::attach_v1::AttachmentInner { file_b64: "QQ==".into(), ..offer };
+        assert!(both.validate().is_err(), "an offer has no content");
     }
 }

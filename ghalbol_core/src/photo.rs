@@ -2,7 +2,8 @@
 
 use std::io::Cursor;
 
-use image::{DynamicImage, ImageDecoder, ImageReader, Limits};
+use image::codecs::jpeg::JpegEncoder;
+use image::{DynamicImage, ImageDecoder, ImageReader, Limits, RgbaImage};
 
 /// Pixels ready to draw: opaque RGBA, turned the way the camera was held.
 pub struct Photo {
@@ -17,6 +18,11 @@ const MAX_DECODE_BYTES: u64 = 512 * 1024 * 1024;
 /// A larger file is only shown as a file.
 const MAX_PHOTO_FILE_BYTES: u64 = 100 * 1024 * 1024;
 
+/// The small copy that arrives before a large photo: no side longer than this, and small enough to
+/// go through the mailbox at once.
+const SMALL_SIDES: [u32; 3] = [1280, 960, 640];
+pub(crate) const SMALL_MAX_BYTES: usize = 400 * 1024;
+
 /// Whether the app can show a file of this name itself.
 pub fn is_photo_name(name: &str) -> bool {
     name.rsplit_once('.').is_some_and(|(_, ext)| {
@@ -27,12 +33,36 @@ pub fn is_photo_name(name: &str) -> bool {
 /// Decode the photo a transcript row points to, no side longer than `max_side`.
 /// Slow for a large photo: call it off the UI thread.
 pub fn load(local_path: &str, max_side: u32) -> Result<Photo, String> {
+    decode(&photo_bytes(local_path)?, max_side)
+}
+
+fn photo_bytes(local_path: &str) -> Result<Vec<u8>, String> {
     let cfg = crate::local_media::active_config();
     if crate::local_media::len(&cfg, local_path).is_some_and(|n| n > MAX_PHOTO_FILE_BYTES) {
         return Err("photo file is too large to show".into());
     }
-    let bytes = crate::local_media::read(&cfg, local_path)?;
-    decode(&bytes, max_side)
+    crate::local_media::read(&cfg, local_path)
+}
+
+/// A small JPEG of a photo. It has none of what a camera adds, such as the place.
+pub(crate) fn small_copy(local_path: &str) -> Result<Vec<u8>, String> {
+    small_copy_of(&photo_bytes(local_path)?)
+}
+
+fn small_copy_of(bytes: &[u8]) -> Result<Vec<u8>, String> {
+    let photo = decode(bytes, SMALL_SIDES[0])?;
+    let (width, height) = (photo.width, photo.height);
+    let photo = RgbaImage::from_raw(width, height, photo.rgba).ok_or("photo has the wrong size")?;
+    let photo = DynamicImage::from(DynamicImage::from(photo).into_rgb8());
+    for side in SMALL_SIDES {
+        let mut out = Vec::new();
+        let smaller = if width.max(height) > side { photo.thumbnail(side, side) } else { photo.clone() };
+        JpegEncoder::new_with_quality(&mut out, 80).encode_image(&smaller).map_err(|e| e.to_string())?;
+        if out.len() <= SMALL_MAX_BYTES {
+            return Ok(out);
+        }
+    }
+    Err("photo has no small copy".into())
 }
 
 fn decode(bytes: &[u8], max_side: u32) -> Result<Photo, String> {
@@ -71,7 +101,7 @@ fn decode(bytes: &[u8], max_side: u32) -> Result<Photo, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use image::{ImageFormat, Rgba, RgbaImage};
+    use image::{ImageFormat, Rgba};
 
     fn encoded(picture: DynamicImage, format: ImageFormat) -> Vec<u8> {
         let mut out = Cursor::new(Vec::new());
@@ -114,6 +144,23 @@ mod tests {
         turned.extend(&jpeg[2..]);
         let photo = decode(&turned, 200).unwrap();
         assert_eq!((photo.width, photo.height), (20, 40));
+    }
+
+    #[test]
+    fn small_copy_keeps_the_shape_and_always_fits() {
+        // Noise is the worst case for JPEG.
+        let mut seed = 1u32;
+        let noise = RgbaImage::from_fn(3000, 1500, |_, _| {
+            seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+            let [a, b, c, _] = seed.to_be_bytes();
+            Rgba([a, b, c, 255])
+        });
+        for picture in [noise.into(), DynamicImage::new_rgb8(3000, 1500)] {
+            let small = small_copy_of(&encoded(picture, ImageFormat::Png)).unwrap();
+            assert!(small.len() <= SMALL_MAX_BYTES);
+            let photo = decode(&small, 4000).unwrap();
+            assert_eq!(photo.width, photo.height * 2);
+        }
     }
 
     #[test]

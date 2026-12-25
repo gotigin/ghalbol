@@ -10,7 +10,6 @@ blocked_short	Abahagaritswe
 delivery_short	Itangwa
 app_log	Inyandiko za porogaramu
 private_key	Urufunguzo bwite
-backup_short	Kopi
 password_short	Ijambobanga
 about_short	Ibyerekeye
 language	Ururimi
@@ -23,6 +22,7 @@ accept	Emera
 mute	Cecekesha
 end_call	Rangiza guhamagara
 block	Hagarika
+unblock	Kuraho ihagarikwa
 voice_note	Ubutumwa bw'ijwi
 choose_file_short	Hitamo dosiye
 send	Ohereza
@@ -34,6 +34,9 @@ settings	Igenamiterere
 
 # ——— Sheets ———
 remove	Kuraho
+rename	Hindura izina
+remove_contact	Kuraho uwo muvugana
+remove_contact_body	{name} ntazongera kuba mu bo muvugana. Ubutumwa buguma kuri iki gikoresho.
 share	Sangiza ubutumire
 paste	Shyiramo umurongo w'ubutumire
 paste_body	Shyiramo umurongo wa ghalbol:// cyangwa https://ghalbol.com/connect/.
@@ -49,31 +52,22 @@ delivery	Ububiko bw'itangwa
 log	Inyandiko za porogaramu
 key	Urufunguzo bwite
 key_body	Andika ijambobanga rya porogaramu hepfo, hanyuma werekane urufunguzo. Bikore gusa uri ahantu hiherereye.
-backup	Ohereza kopi
-backup_body	Ibika ububiko bw'imfunguzo buhishe. Uzakomeza gukenera ijambobanga rya porogaramu kugira ngo ubufungure ku kindi gikoresho.
 password	Hindura ijambobanga
 password_body	Andika ijambobanga ryawe ry'ubu, hanyuma irishya kabiri. Kopi za kera ziracyakoresha ijambobanga rya kera, bityo nyuma y'ibi ohereza kopi nshya.
 about	Ibyerekeye Ghal Bol
 about_body	Porogaramu y'ubutumwa buhishe kuva ku wohereza kugeza ku wakira. Buri gikoresho kibika amateka yacyo y'ibiganiro.
 no_status	Nta miterere yashyizweho
-save_backup	Bika kopi yawe
-save_backup_body	Bika kopi ihishe mbere yo gutangira kuganira.
 back	Subira inyuma
 join_go	Injira
 add_go	Ongeraho uwo tuvugana
 add_short	Ongeraho
-toggle	Hagarika/Fungura
 refresh	Vugurura
 show_key	Erekana urufunguzo
-save	Bika kopi
 change	Hindura ijambobanga
 save_status	Bika imiterere
 speaker	Indangururamajwi
 speaker_off	Indangururamajwi irazimye
 call_direct	Bitaziguye
-must_save	Bika kopi mbere yo gukomeza.
-enter_password	Banza wandike ijambobanga rya porogaramu ry'iyi kopi.
-choose_file	Hitamo dosiye ya kopi y'ububiko bw'imfunguzo.
 press_back_again_exit	Kanda Subira inyuma nanone kugira ngo usohoke
 added	Uwo tuvugana yongeweho
 saved_prefix	Byabitswe
@@ -83,7 +77,8 @@ create_identity	Kora umwirondoro
 import_identity	Injiza umwirondoro
 hint_unlock	Andika ijambobanga kugira ngo ufungure iki gikoresho.
 hint_unlock_long	Andika ijambobanga kugira ngo ufungure iki gikoresho. Ijambobanga rya porogaramu rihisha umwirondoro wawe kuri iki gikoresho kandi ntiryoherezwa kuri seriveri.
-hint_create	Hitamo ijambobanga n'uburyo bwo guhisha. Ijambobanga rya porogaramu rihisha umwirondoro wawe kuri iki gikoresho kandi ntiryoherezwa kuri seriveri.
+hint_create	Hitamo ijambobanga. Ijambobanga rya porogaramu rihisha umwirondoro wawe kuri iki gikoresho kandi ntiryoherezwa kuri seriveri.
+advanced	Andi mahitamo
 hint_import_key	Shyiramo urufunguzo bwite hanyuma uhitemo uburyo bwarwo (secp256k1, ed25519, cyangwa ecdsa-p256).
 import_existing_key	Injiza urufunguzo rusanzwe
 create_new_identity	Kora umwirondoro mushya
@@ -95,15 +90,10 @@ unlock_with_biometrics	Fungura ukoresheje igikumwe cyangwa isura
 forgot_password	Wibagiwe ijambobanga?
 delete_identity	Siba umwirondoro kuri iki gikoresho
 delete_identity_warning	Ibi bisiba umwirondoro wawe kuri iki gikoresho. Udafite urufunguzo rwawe bwite n'uburyo bwarwo, ubutumwa bwawe n'abo muvugana ntibizongera gufunguka na rimwe. Banza ubike urufunguzo n'uburyo bwarwo.
-import_keystore_backup	Injiza kopi y'ububiko bw'imfunguzo
-import_backup_body	Shyiramo JSON yose y'ububiko bw'imfunguzo (dosiye yabitswe nka ghalbol-keystore.json). Koresha ijambobanga rimwe wandika kuri ecran yo gufungura.
-import	Injiza
-choose_keystore_backup	Hitamo kopi y'ububiko bw'imfunguzo yawe
 still_unlocking	Biracyafungurwa…
 unlocking	Birafungurwa…
 waiting_for_biometrics	Dutegereje igikumwe cyangwa isura…
 locked_hint	Andika ijambobanga kugira ngo ubone ibiganiro. Umuyoboro ukomeza gukora.
-save_backup_first_body	Uyu mwirondoro uri kuri iki gikoresho gusa kugeza wohereje kopi ihishe. Yibike, hanyuma ubike dosiye n'ijambobanga rya porogaramu hamwe.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Shakisha abo tuvugana…
@@ -128,6 +118,12 @@ file	Dosiye
 downloaded	Byakuweho
 downloading	Birimo gukurwaho…
 tap_download	Kanda Kuramo
+file_waiting	Dutegereje ko {name} aza kuri interineti
+file_no_direct	Dutegereje ihuza ritaziguye
+file_paused	Byahagaritswe by’agateganyo
+pause	Hagarika by’agateganyo
+resume	Komeza
+cancel	Kureka
 playing	Birimo gukina
 voice_note_secs	Ubutumwa bw'ijwi  {secs}s
 voice_note_progress	Ubutumwa bw'ijwi  {elapsed} / {total}
@@ -136,8 +132,6 @@ unmute	Kuraho guceceka
 send_a_file	Ohereza dosiye
 joining	Birimo kwinjira…
 nav_blocked	Abo wahagaritse — abantu wahagaritse kuri iki gikoresho
-contacts_help_no_chat	Banza ufungure ikiganiro kugira ngo uhindure izina cyangwa ukureho uwo muvugana. Andika izina rishya muri Izina rigaragara, hanyuma Bika kugira ngo uhindure; siga izina ritarimo ikintu hanyuma Bika kugira ngo umukureho.
-contacts_help_open_chat	Ikiganiro gifunguye: {key}\nAndika izina rishya muri Izina rigaragara → Bika kugira ngo uhindure.\nSiba izina hanyuma Bika kugira ngo umukureho.
 
 # ——— Invite ———
 show_qr_invitation	Erekana ubutumire bwa QR
@@ -158,9 +152,7 @@ display_name_title	Izina rigaragara ku butumire
 display_name_help	Izina ritari ngombwa abashyitsi babona iyo basikanye QR yawe. Ribikwa kuri iki gikoresho.
 your_name_optional	Izina ryawe (si ngombwa)
 save_display_name	Bika izina rigaragara
-backup_title	Kopi n'urufunguzo bwite
 nav_show_key	Erekana urufunguzo bwite
-nav_export_backup	Ohereza kopi
 nav_change_password	Hindura ijambobanga
 enable_biometric_unlock	Emerera gufungura n'igikumwe cyangwa isura
 disable_biometric_unlock	Hagarika gufungura n'igikumwe cyangwa isura
@@ -173,7 +165,7 @@ language_body	Hitamo ururimi rw'iyi porogaramu. Amazina mu ndimi kavukire akener
 current_password	Ijambobanga ry'ubu
 new_password	Ijambobanga rishya
 confirm_new_password	Emeza ijambobanga rishya
-paste_keystore_backup	Shyiramo kopi ya JSON y'ububiko bw'imfunguzo
+public_key	Urufunguzo rusange
 display_name	Izina rigaragara
 custom_status	Imiterere yihariye
 status_available	Ndahari
@@ -205,8 +197,7 @@ biometric_prompt_title	Fungura Ghal Bol
 biometric_prompt_subtitle	Emeza ukoresheje igikumwe cyangwa isura
 biometric_use_password	Koresha ijambobanga
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamera ntiyashoboye gukoreshwa.
 err_video	Videwo ntiyashoboye koherezwa cyangwa kugaragazwa.
 err_sound	Ijwi ntiryashoboye gufatwa cyangwa gukinwa.
@@ -234,14 +225,7 @@ msg_key_other_identity	Uru rufunguzo bwite ni urw'undi mwirondoro.
 msg_biometric_not_available	Gufungura n'igikumwe cyangwa isura ntibiboneka.
 msg_biometric_enabled	Gufungura n'igikumwe cyangwa isura byemerewe. Ushobora gufungura uhereye kuri ecran y'umwirondoro.
 msg_identity_deleted	Umwirondoro wasibwe kuri iki gikoresho
-msg_backup_imported	Kopi yinjijwe
-msg_backup_saved_path	Byabitswe muri {path}. Bika iyi dosiye n'ijambobanga rya porogaramu. Kopi za kera ziracyakoresha ijambobanga zoherejweho.
-msg_backup_saved_downloads	Byabitswe muri Downloads nka ghalbol-keystore.json (binabikwa mu madosiye ya porogaramu). Bika iyi dosiye n'ijambobanga rya porogaramu. Kopi za kera ziracyakoresha ijambobanga zoherejweho.
-msg_backup_file_too_large	Dosiye ya kopi irenze {mb} MB
-msg_backup_paste_too_large	Kopi washyizemo irenze {mb} MB
-msg_paste_keystore_backup	Shyiramo kopi ya JSON y'ububiko bw'imfunguzo.
-msg_not_a_backup_json	Ibyo ntibisa na kopi ya JSON y'ububiko bw'imfunguzo bwa Ghal Bol.
-msg_not_a_backup_file	Iyo dosiye si kopi ya JSON y'ububiko bw'imfunguzo.
+msg_not_a_copy	Iyo dosiye si konti ya Ghal Bol.
 msg_reveal_key_warning	Umuntu wese ufite uru rufunguzo ashobora kugenzura uyu mwirondoro.
 msg_password_changed	Ijambobanga ryahinduwe. Ohereza kopi nshya. Kopi za kera ziracyakoresha ijambobanga rya kera.
 msg_enter_current_and_new	Andika ijambobanga ry'ubu n'irishya.
@@ -261,12 +245,9 @@ msg_could_not_start_join	Ntibyashobotse gutangira kwinjira.
 msg_joined	Winjiye kwa {key}
 msg_contact_added	Uwo tuvugana yongeweho
 msg_added	Byongeweho
-msg_removed	Byakuweho
-msg_renamed	Izina ryahinduwe
 msg_blocked	Yahagaritswe
-msg_unblocked	Yakuriweho ihagarikwa
-msg_open_chat_first	Banza ufungure ikiganiro, hanyuma uhindure izina cyangwa ukureho uwo muvugana.
 msg_invitation_link_empty	Umurongo w'ubutumire nta kintu urimo.
+msg_own_invitation	Ubu ni ubutumire bwawe bwite. Bwoherereze umuntu ushaka kuvugana na we.
 msg_invitation_copied	Ubutumire bwakoporowe
 msg_invitation_copied_join	Ubutumire bwakoporowe. Bushyire ku kindi gikoresho muri Injira.
 msg_public_key_copied	Urufunguzo rusange rwakoporowe
@@ -284,6 +265,7 @@ msg_empty_picture	Ifoto nta kintu irimo.
 msg_file_path_not_allowed	Iyo nzira ya dosiye ntiyemewe.
 msg_chosen_file_too_large	Dosiye wahisemo irenze {mb} MB
 msg_file_queued	Dosiye iri ku murongo
+msg_no_app_for_file	Nta porogaramu iri kuri iki gikoresho ishobora gufungura iyi dosiye.
 msg_downloading	Birimo gukurwaho
 msg_resent	Byongeye koherezwa
 msg_opened	Byafunguwe
@@ -387,6 +369,7 @@ copy	Koporora
 edit	Hindura
 edited	Byahinduwe
 not_signed	Ntiryasinywe
+not_signed_why	Ubu butumwa nta mukono bufite, bityo nyuma nta wushobora kwemeza uwabwanditse. Akenshi bivuze ko bwoherejwe buvuye muri verisiyo ishaje ya Ghal Bol.
 pin	Pina
 unpin	Kuraho pini
 delete_for_me	Siba kuri njye
@@ -407,5 +390,67 @@ report_body	Andikira {email} ibyabaye. Ushobora no guhagarika uyu muntu.
 problem_nav	Ghal Bol yagize ikibazo — ohereza raporo
 problem_body	Raporo ivuga aho porogaramu yananiriwe. Nta butumwa, amazina cyangwa imfunguzo birimo.
 
+# ——— Copies of the account ———
+copy_settings	Kugarura konti yawe
+copy_title	Nutakaza iki gikoresho cyangwa ugakuraho porogaramu
+copy_intro	Konti yawe n'abo muvugana biri hano gusa. Nta wundi ubifite, natwe ntabyo dufite. Bika kopi kugira ngo ushobore kubigarura.
+copy_google	Kopi iri mu bubiko bwawe bwa Google
+copy_google_body	Igaruka ubwayo iyo wongeye gushyiramo Ghal Bol.
+copy_need	Ibyo ukeneye
+copy_google_need	Ijambobanga ryawe rya Ghal Bol, konti ya Google, n'urufunguzo rwa ecran kuri iyi telefoni.
+copy_who	Uwashobora kuyigeraho
+copy_google_who	Google ibika kopi ariko ntishobora kuyifungura. Google ishobora kubona ko ukoresha Ghal Bol.
+copy_know	Ni byiza kumenya
+copy_google_know	Telefoni ikora kopi ubwayo, kenshi cyane rimwe mu masaha make.
+copy_file	Dosiye wibikira
+copy_file_body	Uyibika aho ushaka, urugero kuri mudasobwa cyangwa USB.
+copy_file_need	Dosiye n'ijambobanga ryawe rya Ghal Bol. Ikora no ku yindi telefoni cyangwa mudasobwa.
+copy_file_who	Ufite dosiye n'ijambobanga ryawe byombi gusa.
+copy_file_know	Abantu wongeraho nyuma ntibarimo. Ujye ubika dosiye nshya rimwe na rimwe.
+copy_messages	Shyiramo ubutumwa bwawe
+copy_messages_body	Niba bwose budakwiriyemo, hagumamo ubushya kurusha ubundi. Amafoto n'ubutumwa bw'ijwi ntibiri muri kopi. Ubutumwa bwasibwe kuri bose buguma muri yo kugeza kuri kopi ikurikira.
+copy_advice	Ntubizi neza? Fata byombi. Kimwe kibuze, uba ugifite ikindi.
+copy_password	Ibuka ijambobanga ryawe. Urikeneye kugira ngo ufungure kopi.
+copy_later	Ushobora guhindura ibi igihe cyose mu Igenamiterere.
+copy_keep	Bika kopi yanjye
+copy_none	Komeza nta kopi
+copy_none_title	Komeza nta kopi?
+copy_none_body	Iki gikoresho nikibura cyangwa kikangirika, cyangwa porogaramu igakurwaho, konti yawe n'abo muvugana biragenda. Utangirira kuri konti nshya, kandi abo muvugana bagomba kongera kukongeramo. Nta wushobora kubikugarurira, natwe ntitwabishobora.
+copy_go_back	Subira inyuma uhitemo kopi
+copy_saved	Biheruka kubikwa: {when}
+copy_never	Nta kirabikwa
+copy_no_lock	Shyira urufunguzo rwa ecran kuri iyi telefoni. Rutariho, nta kopi ijya kuri Google.
+copy_new_contacts	Abongeweho kuva icyo gihe: {n}. Ntibari muri iyo dosiye.
+copy_save_file	Bika dosiye nshya
+copy_settings_note	Buri kopi ifungurwa gusa n'ijambobanga wari ufite igihe yakorwaga.
+copy_explain	Soma icyo buri imwe ikora
+copy_welcome	Murakaza neza nanone
+copy_found	Twabonye konti yawe mu bubiko bwawe bwa Google. Andika ijambobanga rya Ghal Bol kugira ngo uyifungure.
+copy_file_found	Iyi ni dosiye ya konti yawe. Andika ijambobanga wari ufite igihe wayibikaga.
+copy_open	Fungura konti yanjye
+copy_use_file	Koresha dosiye ya konti yanjye
+copy_new_account	Tangirira kuri konti nshya
+old_ask	Garura ubutumwa bwa kera
+old_ask_body	Ese wabuze ubutumwa bw'iki kiganiro, urugero kuko wongeye gushyiramo porogaramu? Undi muntu ashobora kubukoherereza abyemeye. Amafoto n'ubutumwa bw'ijwi ntibigaruka. Ubutumwa wasibye kuri wowe gusa buragaruka.
+old_ask_text	Ubutumwa bwanjye bwa kera bwabuze. Ushobora kongera kunyoherereza ikiganiro cyacu?
+msg_old_waiting	Dutegereje igisubizo
+old_tap	Kanda usubize
+old_send	Ohereza ubutumwa bwa kera
+old_send_body	Uyu muntu arasaba ubutumwa bwose bw'iki kiganiro. Banza wemeze ko ari we koko, urugero umuhamagaye: undi muntu ashobora kuba akoresha telefoni ye cyangwa konti ye.
+old_sent	Ubutumwa bwa kera bwoherejwe
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol irakora — ushobora kwakira ubutumwa n'amahamagara
+
+# ——— First start ———
+first_start_note	Porogaramu iri gutegurwa. Ibi bikenerwa gusa nyuma yo kuyishyiramo cyangwa kuyivugurura.
+
+# ——— A newer version of the Linux package ———
+update_ready	Verisiyo nshya iriteguye: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Undi muntu ntakumva. Kanda kugira ngo wemere mikoro.
+
+# ——— Show only this chat ———
+only_chat	Erekana iki kiganiro gusa
+only_chat_line	Iki kiganiro ni cyo cyonyine gifunguye. Ibindi byose bisaba ijambobanga ryawe.

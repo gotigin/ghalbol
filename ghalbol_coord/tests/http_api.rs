@@ -323,6 +323,34 @@ async fn heartbeat_and_bridge_offers_are_the_callers_own() {
 }
 
 #[tokio::test]
+async fn an_open_question_gets_an_offer_at_once() {
+    let app = test_app();
+    let (caller_sk, caller) = secp_identity(41);
+    let (callee_sk, callee) = secp_identity(42);
+    let callee_token = sign_in(&app, &callee_sk, &callee).await;
+
+    let began = std::time::Instant::now();
+    let quiet = "/v1/bridge/pending?wait=1";
+    let v = json_body(with_session(&app, "GET", quiet, &callee_token, None).await).await;
+    assert_eq!(v, serde_json::json!({ "pending": [], "waited": true }));
+    assert!(began.elapsed() >= std::time::Duration::from_secs(1));
+
+    let (nonce_hex, nonce) = issue_bridge_nonce(&app, &caller).await;
+    let sig = sign_bridge_request_secp(&caller_sk, &nonce, &caller, &callee, "call-now");
+    let question = with_session(&app, "GET", "/v1/bridge/pending?wait=50", &callee_token, None);
+    let offer = async {
+        tokio::time::sleep(std::time::Duration::from_millis(200)).await;
+        post_bridge_request(&app, &caller, &callee, "call-now", &nonce_hex, &sig).await
+    };
+    let began = std::time::Instant::now();
+    let (answer, _) = tokio::join!(question, offer);
+    assert!(began.elapsed() < std::time::Duration::from_secs(5));
+    let v = json_body(answer).await;
+    assert_eq!(v["pending"][0]["call_id"], "call-now");
+    assert_eq!(v["waited"], false);
+}
+
+#[tokio::test]
 async fn clients_without_a_session_work_only_while_the_server_admits_them() {
     let mut config = ServerConfig::default();
     config.require_session = false;

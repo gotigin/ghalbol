@@ -11,7 +11,6 @@ blocked_short	Blocked
 delivery_short	Delivery
 app_log	App log
 private_key	Private key
-backup_short	Backup
 password_short	Password
 about_short	About
 language	Language
@@ -24,6 +23,7 @@ accept	Accept
 mute	Mute
 end_call	End call
 block	Block
+unblock	Unblock
 voice_note	Voice note
 choose_file_short	Choose file
 send	Send
@@ -35,6 +35,9 @@ settings	Settings
 
 # ——— Sheets ———
 remove	Remove
+rename	Rename
+remove_contact	Remove contact
+remove_contact_body	{name} will no longer be in your contacts. The messages stay on this device.
 share	Share invitation
 paste	Paste invitation link
 paste_body	Paste a ghalbol:// or https://ghalbol.com/connect/ link.
@@ -50,31 +53,22 @@ delivery	Delivery storage
 log	App log
 key	Private key
 key_body	Enter your app password below, then show the key. Do this only in a private place.
-backup	Export backup
-backup_body	Saves the encrypted keystore. You still need your app password to unlock it on another device.
 password	Change password
 password_body	Type your current app password, then the new password twice. Older backups still use the old password, so export a new backup after this.
 about	About Ghal Bol
 about_body	End-to-end encrypted messenger. Each device keeps its own transcript.
 no_status	No status set
-save_backup	Save your backup
-save_backup_body	Save the encrypted backup before using chat.
 back	Back
 join_go	Join
 add_go	Add contact
 add_short	Add
-toggle	Toggle block
 refresh	Refresh
 show_key	Show key
-save	Save backup
 change	Change password
 save_status	Save status
 speaker	Speaker
 speaker_off	Speaker off
 call_direct	Direct
-must_save	Save the backup before continuing.
-enter_password	Enter the app password for this backup first.
-choose_file	Choose a keystore backup file.
 press_back_again_exit	Press back again to exit
 added	Contact added
 saved_prefix	Saved
@@ -84,7 +78,8 @@ create_identity	Create identity
 import_identity	Import identity
 hint_unlock	Enter your password to unlock this device.
 hint_unlock_long	Enter your password to unlock this device. An app password encrypts your identity on this device and is never sent to a server.
-hint_create	Choose a password and algorithm. An app password encrypts your identity on this device and is never sent to a server.
+hint_create	Choose a password. An app password encrypts your identity on this device and is never sent to a server.
+advanced	Advanced
 hint_import_key	Paste a private key and choose its algorithm (secp256k1, ed25519, or ecdsa-p256).
 import_existing_key	Import an existing key
 create_new_identity	Create a new identity
@@ -96,15 +91,10 @@ unlock_with_biometrics	Unlock with biometrics
 forgot_password	Forgot password?
 delete_identity	Delete identity on this device
 delete_identity_warning	This deletes your identity from this device. Without your private key and its algorithm, your messages and contacts can never be opened again. Save the key and the algorithm first.
-import_keystore_backup	Import keystore backup
-import_backup_body	Paste the full keystore JSON (the file saved as ghalbol-keystore.json). Use the same app password you enter on the unlock screen.
-import	Import
-choose_keystore_backup	Choose your keystore backup
 still_unlocking	Still unlocking…
 unlocking	Unlocking…
 waiting_for_biometrics	Waiting for biometrics…
 locked_hint	Enter your password to show chats. The network stays connected.
-save_backup_first_body	This identity exists only on this device until you export an encrypted backup. Save it, then keep the file and your app password together.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Search contacts…
@@ -129,6 +119,12 @@ file	File
 downloaded	Downloaded
 downloading	Downloading…
 tap_download	Tap Download
+file_waiting	Waiting for {name} to come online
+file_no_direct	Waiting for a direct connection
+file_paused	Paused
+pause	Pause
+resume	Continue
+cancel	Cancel
 playing	Playing
 voice_note_secs	Voice note  {secs}s
 voice_note_progress	Voice note  {elapsed} / {total}
@@ -137,8 +133,6 @@ unmute	Unmute
 send_a_file	Send a file
 joining	Joining…
 nav_blocked	Blocked contacts — people you blocked on this device
-contacts_help_no_chat	Open a chat first to rename or remove that contact. Type a new name in Display name, then Save to rename; leave the name empty and Save to remove.
-contacts_help_open_chat	Open chat: {key}\nType a new name in Display name → Save to rename.\nClear the name and Save to remove.
 
 # ——— Invite ———
 show_qr_invitation	Show QR invitation
@@ -159,9 +153,7 @@ display_name_title	Display name on invitations
 display_name_help	Optional name guests see when they scan your QR. Saved on this device.
 your_name_optional	Your name (optional)
 save_display_name	Save display name
-backup_title	Backup and private key
 nav_show_key	Show private key
-nav_export_backup	Export backup
 nav_change_password	Change password
 enable_biometric_unlock	Enable biometric unlock
 disable_biometric_unlock	Disable biometric unlock
@@ -174,7 +166,7 @@ language_body	Choose the language for this app. Native names need the bundled sc
 current_password	Current password
 new_password	New password
 confirm_new_password	Confirm new password
-paste_keystore_backup	Paste keystore JSON backup
+public_key	Public key
 display_name	Display name
 custom_status	Custom status
 status_available	Available
@@ -206,8 +198,7 @@ biometric_prompt_title	Unlock Ghal Bol
 biometric_prompt_subtitle	Confirm with biometrics
 biometric_use_password	Use password
 
-# ——— Kinds of technical error (shown as "<kind> (<English detail>)") ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	The camera could not be used.
 err_video	Video could not be sent or shown.
 err_sound	Sound could not be recorded or played.
@@ -235,14 +226,7 @@ msg_key_other_identity	This private key belongs to a different identity.
 msg_biometric_not_available	Biometric unlock is not available.
 msg_biometric_enabled	Biometric unlock enabled. You can unlock from the identity screen.
 msg_identity_deleted	Identity deleted from this device
-msg_backup_imported	Backup imported
-msg_backup_saved_path	Saved {path}. Keep this file and your app password. Older backups still use the password they were exported with.
-msg_backup_saved_downloads	Saved to Downloads as ghalbol-keystore.json (also kept under app files). Keep this file and your app password. Older backups still use the password they were exported with.
-msg_backup_file_too_large	Backup file is larger than {mb} MB
-msg_backup_paste_too_large	Backup paste is larger than {mb} MB
-msg_paste_keystore_backup	Paste the keystore JSON backup.
-msg_not_a_backup_json	That does not look like a Ghal Bol keystore backup JSON.
-msg_not_a_backup_file	That file is not a keystore backup JSON.
+msg_not_a_copy	That file is not a Ghal Bol account.
 msg_reveal_key_warning	Anyone with this key can control this identity.
 msg_password_changed	Password changed. Export a new backup. Older backups still use the old password.
 msg_enter_current_and_new	Enter the current password and a new password.
@@ -262,12 +246,9 @@ msg_could_not_start_join	Could not start join.
 msg_joined	Joined {key}
 msg_contact_added	Contact added
 msg_added	Added
-msg_removed	Removed
-msg_renamed	Renamed
 msg_blocked	Blocked
-msg_unblocked	Unblocked
-msg_open_chat_first	Open a chat first, then rename or remove that contact.
 msg_invitation_link_empty	Invitation link is empty.
+msg_own_invitation	This is your own invitation. Send it to the person you want to talk to.
 msg_invitation_copied	Invitation copied
 msg_invitation_copied_join	Invitation copied. Paste it on the other device under Join.
 msg_public_key_copied	Public key copied
@@ -285,6 +266,7 @@ msg_empty_picture	empty picture
 msg_file_path_not_allowed	That file path is not allowed.
 msg_chosen_file_too_large	The chosen file is larger than {mb} MB
 msg_file_queued	File queued
+msg_no_app_for_file	No app on this device can open this file.
 msg_downloading	Downloading
 msg_resent	Resent
 msg_opened	Opened
@@ -296,8 +278,8 @@ msg_could_not_save_attachment	Could not save attachment: {error}
 msg_attachment_missing	Attachment file is missing
 msg_attachment_too_large	attachment file is too large
 msg_attachment_empty	attachment is empty
-msg_attachment_offer_expired	attachment offer expired
-msg_attachment_offer_not_found	attachment offer not found
+msg_attachment_offer_expired	This file is no longer available.
+msg_attachment_offer_not_found	This file can no longer be downloaded.
 msg_attachment_fetch_in_progress	attachment fetch already in progress
 msg_file_not_on_device	That file is not on this device yet.
 msg_no_failed_to_resend	no failed message to resend
@@ -388,6 +370,7 @@ copy	Copy
 edit	Edit
 edited	Edited
 not_signed	Not signed
+not_signed_why	This message has no signature, so nobody can prove later who wrote it. Usually that means it was sent from an older version of Ghal Bol.
 pin	Pin
 unpin	Unpin
 delete_for_me	Delete for me
@@ -408,5 +391,67 @@ report_body	Write to {email} what happened. You can also block this person.
 problem_nav	Ghal Bol had a problem — send a report
 problem_body	The report says where the app failed. It holds no messages, names or keys.
 
+# ——— Copies of the account ———
+copy_settings	Getting your account back
+copy_title	If you lose this device or remove the app
+copy_intro	Your account and contacts exist only here. Nobody else has them, not even us. Keep a copy, so you can get them back.
+copy_google	Copy in your Google backup
+copy_google_body	Comes back by itself when you install Ghal Bol again.
+copy_need	What you need
+copy_google_need	Your Ghal Bol password, a Google account, and a screen lock on this phone.
+copy_who	Who could get at it
+copy_google_who	Google stores the copy but can't open it. Google can see that you use Ghal Bol.
+copy_know	Good to know
+copy_google_know	The phone makes the copy by itself, every few hours at most.
+copy_file	A file that you keep
+copy_file_body	You save it where you like, for example on a computer or a USB stick.
+copy_file_need	The file and your Ghal Bol password. It also works on another phone or a computer.
+copy_file_who	Only someone who has both the file and your password.
+copy_file_know	People you add later are not in it. Save a new file now and then.
+copy_messages	Include your messages
+copy_messages_body	If not all fit, the newest are kept. Photos and voice messages are not in the copy. A message deleted for everyone stays in it until the next copy.
+copy_advice	Not sure? Take both. If one is lost, you still have the other.
+copy_password	Remember your password. You need it to open a copy.
+copy_later	You can change this any time in Settings.
+copy_keep	Keep my copy
+copy_none	Continue without a copy
+copy_none_title	Continue without a copy?
+copy_none_body	If this device is lost or broken, or if the app is removed, your account and contacts are gone. You start with a new account, and your contacts have to add you again. Nobody can bring them back for you, not even us.
+copy_go_back	Go back and choose a copy
+copy_saved	Last saved: {when}
+copy_never	Nothing saved yet
+copy_no_lock	Set a screen lock on this phone. Without it, no copy goes to Google.
+copy_new_contacts	Contacts added since then: {n}. They are not in that file.
+copy_save_file	Save a new file
+copy_settings_note	Every copy opens only with the password you had when it was made.
+copy_explain	Read what each one does
+copy_welcome	Welcome back
+copy_found	We found your account in your Google backup. Enter your Ghal Bol password to open it.
+copy_file_found	This is your account file. Enter the password you had when you saved it.
+copy_open	Open my account
+copy_use_file	Use my account file
+copy_new_account	Start with a new account
+old_ask	Get old messages back
+old_ask_body	Did you lose the messages of this chat, for example because you installed the app again? The other person can send them to you, if they agree. Photos and voice messages do not come back. Messages that you deleted only for yourself do.
+old_ask_text	My old messages are gone. Can you send me our chat again?
+msg_old_waiting	Waiting for the answer
+old_tap	Tap to answer
+old_send	Send old messages
+old_send_body	This person asks for all messages of this chat. First make sure that it is really them, for example with a call: someone else could be using their phone or account.
+old_sent	Old messages sent
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol is on — you can receive messages and calls
+
+# ——— First start ———
+first_start_note	Getting the app ready. This is only needed after installing or updating.
+
+# ——— A newer version of the Linux package ———
+update_ready	A new version is ready: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	The other person can't hear you. Tap to allow the microphone.
+
+# ——— Show only this chat ———
+only_chat	Show only this chat
+only_chat_line	Only this chat is open. Everything else needs your password.

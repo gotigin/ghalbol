@@ -1,7 +1,7 @@
 # Attachments (1:1) — product + implementation plan
 
-**Status:** Mailbox E2E shipped — file bytes ride the same sealed rail as voice/text.
-**WAN:** `ghalbol_delivery` (identity-sealed ciphertext only). **LAN:** native-connect DM (or mux for oversized). **Coord is never used for attachments.**
+**Status:** small files ride the same sealed rail as voice/text. Large files (above about 2 MB, `attach_v1::is_large`) go from device to device — § Large files.
+**Our servers never store a large file.** The mailbox holds only its offer; the bridge passes at most 50 MB per file on, encrypted, without keeping it.
 
 ---
 
@@ -12,9 +12,9 @@ User A shares a **file** with user B in 1:1 chat:
 1. A encrypts the file **to B’s identity** (same offline/delivery seal as text and voice).
 2. For normal sizes, A puts the file inside the sealed DM/delivery inner (`file_b64`).
 3. B decrypts offline, writes a local copy, and acks like any other DM.
-4. Oversized files between **LAN** peers only may use the native-connect attach mux.
+4. A large file stays on A's device; B's device gets it from there when both are online.
 
-**Not in scope:** storing large files on our servers ([dropped](PREMIUM_SERVICES.md)), group shares, coord/bridge file transfer.
+**Not in scope:** storing large files on our servers ([dropped](PREMIUM_SERVICES.md)), group shares.
 
 ---
 
@@ -24,7 +24,7 @@ User A shares a **file** with user B in 1:1 chat:
 |------|--------|
 | **E2E for WAN content** | Full file in sealed delivery envelope — same as voice notes. |
 | **P2P only where product allows** | Voice/video **calls**. Text and normal attachments use delivery. |
-| **No coord for files** | Coord/bridge is calls (+ optional LAN reachability), never attachment storage or fetch. |
+| **Direct first** | Large files use the paths of calls: IPv6, IPv4, then the bridge. The bridge never stores them. |
 | **Recipient authority** | Delivery/read ticks from B; optional `attachment_complete` for LAN mux. |
 | **Rust owns policy** | Pack, seal, upload, persist, size caps — Makepad is picker + bubble. |
 
@@ -58,7 +58,19 @@ LAN (peer on native connect):
 - Sealed to recipient identity for **delivery** (same as text/voice notes). Cap: `ATTACH_MAX_SEALED_INNER_BYTES` = **3 MB** sealed inner.
 - Wire kind remains `attachment_offer` for transcript/`msg_kind` compatibility.
 
-### LAN mux (oversized only)
+### Large files
+
+Code: `ghalbol_core/src/file_transfer/`.
+
+1. **Offer.** The mailbox inner above without `file_b64`, with `"direct": true` and a `text` for versions that do not know offers. It is signed like any other file, so the hash, name and size are proven. An offered photo also carries `small_b64`, a JPEG of at most 400 KB without camera data; the chat shows it until the photo itself is there.
+2. **Way.** `hub.rs` opens a connect session (LAN or bridge) and, for a contact who may see our address (`address_privacy`), looks for a direct QUIC path on it like a call does (`call_direct`). Strangers and "Hide my address" stay on the bridge. Above `SERVER_MAX_BYTES` (50 MB) the bridge is not used; the chat says that there is no direct way.
+3. **Exchange.** B asks for pieces of 32 KiB from the point it has reached (`Want`), A sends them, B confirms. Messages on `CHANNEL_ATTACH` or the QUIC stream: `0xF1 ‖ kind ‖ key16 ‖ body` (`wire.rs`); everything else on that channel is the JSON of the LAN mux.
+4. **Pace.** The pieces under way follow the delay (`pace.rs`), so that a call on the same line is not held up. During a call nothing goes through the bridge. At most 24 pieces are under way there, because it closes a leg whose queue of 64 frames is full.
+5. **Breaks.** Unfinished transfers are kept in the sealed document `file-transfers`, what has arrived in an encrypted piece file. Both go on after a restart, a lost connection or a change of network. B checks the hash of the whole file before the chat shows it as there.
+6. **Who starts it.** From a known contact a file starts by itself; from anyone else after a tap. Either side can pause, continue and cancel. What the sender cancels is over for both and what had arrived is removed; what the receiver cancels is removed there and can be fetched again from the start while the sender still has it. A blocked person can neither offer nor send nor fetch a file, on any path, and what is running stops with the block; to them it looks as if this device were offline. Deleting the message, on either device, ends the transfer and removes what has arrived.
+7. **In the background (Android).** `GhalbolOnlineService` keeps the process, not the processor or the Wi-Fi radio. While pieces move, and for a minute after, the app holds both awake (`android_network::Awake::for_files`). A file that only waits holds nothing.
+
+### LAN mux (without a delivery server, or from older versions)
 
 Protocol `/ghalbol/attach/1.0.0` on native connect `CHANNEL_ATTACH`:
 

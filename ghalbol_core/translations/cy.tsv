@@ -8,7 +8,6 @@ blocked_short	Wedi'u rhwystro
 delivery_short	Danfon
 app_log	Log yr ap
 private_key	Allwedd breifat
-backup_short	Copi wrth gefn
 password_short	Cyfrinair
 about_short	Ynghylch
 language	Iaith
@@ -21,6 +20,7 @@ accept	Derbyn
 mute	Tewi
 end_call	Gorffen galwad
 block	Rhwystro
+unblock	Dadrwystro
 voice_note	Nodyn llais
 choose_file_short	Dewis ffeil
 send	Anfon
@@ -30,6 +30,9 @@ chats	Sgyrsiau
 invite	Gwahodd
 settings	Gosodiadau
 remove	Tynnu
+rename	Ailenwi
+remove_contact	Tynnu'r cyswllt
+remove_contact_body	Ni fydd {name} yn eich cysylltiadau mwyach. Bydd y negeseuon yn aros ar y ddyfais hon.
 share	Rhannu gwahoddiad
 paste	Gludo dolen gwahoddiad
 paste_body	Gludwch ddolen ghalbol:// neu https://ghalbol.com/connect/.
@@ -45,31 +48,22 @@ delivery	Storfa ddanfon
 log	Log yr ap
 key	Allwedd breifat
 key_body	Rhowch gyfrinair yr ap isod, yna dangoswch yr allwedd. Gwnewch hyn mewn lle preifat yn unig.
-backup	Allforio copi wrth gefn
-backup_body	Mae'n cadw'r storfa allweddi wedi'i hamgryptio. Bydd angen cyfrinair yr ap arnoch o hyd i'w datgloi ar ddyfais arall.
 password	Newid cyfrinair
 password_body	Teipiwch eich cyfrinair presennol, yna'r cyfrinair newydd ddwywaith. Mae copïau wrth gefn hŷn yn dal i ddefnyddio'r hen gyfrinair, felly allforiwch gopi newydd wedyn.
 about	Ynghylch Ghal Bol
 about_body	Negesydd wedi'i amgryptio o ben i ben. Mae pob dyfais yn cadw ei hanes sgwrsio ei hun.
 no_status	Dim statws wedi'i osod
-save_backup	Cadwch eich copi wrth gefn
-save_backup_body	Cadwch y copi wrth gefn wedi'i amgryptio cyn sgwrsio.
 back	Nôl
 join_go	Ymuno
 add_go	Ychwanegu cyswllt
 add_short	Ychwanegu
-toggle	Rhwystro/dadrwystro
 refresh	Adnewyddu
 show_key	Dangos allwedd
-save	Cadw copi wrth gefn
 change	Newid cyfrinair
 save_status	Cadw statws
 speaker	Seinydd
 speaker_off	Seinydd i ffwrdd
 call_direct	Uniongyrchol
-must_save	Cadwch y copi wrth gefn cyn parhau.
-enter_password	Rhowch gyfrinair yr ap ar gyfer y copi wrth gefn hwn yn gyntaf.
-choose_file	Dewiswch ffeil copi wrth gefn o'r storfa allweddi.
 press_back_again_exit	Pwyswch Nôl eto i adael
 added	Cyswllt wedi'i ychwanegu
 saved_prefix	Wedi'i gadw
@@ -77,7 +71,8 @@ create_identity	Creu hunaniaeth
 import_identity	Mewnforio hunaniaeth
 hint_unlock	Rhowch eich cyfrinair i ddatgloi'r ddyfais hon.
 hint_unlock_long	Rhowch eich cyfrinair i ddatgloi'r ddyfais hon. Mae cyfrinair yr ap yn amgryptio eich hunaniaeth ar y ddyfais hon ac nid yw byth yn cael ei anfon i weinydd.
-hint_create	Dewiswch gyfrinair ac algorithm. Mae cyfrinair yr ap yn amgryptio eich hunaniaeth ar y ddyfais hon ac nid yw byth yn cael ei anfon i weinydd.
+hint_create	Dewiswch gyfrinair. Mae cyfrinair yr ap yn amgryptio eich hunaniaeth ar y ddyfais hon ac nid yw byth yn cael ei anfon i weinydd.
+advanced	Uwch
 hint_import_key	Gludwch allwedd breifat a dewiswch ei halgorithm (secp256k1, ed25519 neu ecdsa-p256).
 import_existing_key	Mewnforio allwedd sy'n bodoli
 create_new_identity	Creu hunaniaeth newydd
@@ -89,15 +84,10 @@ unlock_with_biometrics	Datgloi â biometreg
 forgot_password	Wedi anghofio'ch cyfrinair?
 delete_identity	Dileu'r hunaniaeth ar y ddyfais hon
 delete_identity_warning	Mae hyn yn dileu eich hunaniaeth o'r ddyfais hon. Heb eich allwedd breifat a'i halgorithm, ni ellir byth agor eich negeseuon na'ch cysylltiadau eto. Cadwch yr allwedd a'r algorithm yn gyntaf.
-import_keystore_backup	Mewnforio copi wrth gefn o'r storfa allweddi
-import_backup_body	Gludwch JSON cyfan y storfa allweddi (y ffeil a gadwyd fel ghalbol-keystore.json). Defnyddiwch yr un cyfrinair ap ag a roddwch ar y sgrin datgloi.
-import	Mewnforio
-choose_keystore_backup	Dewiswch eich copi wrth gefn o'r storfa allweddi
 still_unlocking	Yn dal i ddatgloi…
 unlocking	Yn datgloi…
 waiting_for_biometrics	Yn aros am fiometreg…
 locked_hint	Rhowch eich cyfrinair i ddangos sgyrsiau. Mae'r rhwydwaith yn aros wedi'i gysylltu.
-save_backup_first_body	Dim ond ar y ddyfais hon y mae'r hunaniaeth hon yn bodoli nes i chi allforio copi wrth gefn wedi'i amgryptio. Cadwch ef, a chadwch y ffeil a chyfrinair yr ap gyda'i gilydd.
 search_contacts	Chwilio cysylltiadau…
 no_chats_yet	Dim sgyrsiau eto
 no_chats_body	Sganiwch QR neu gludwch wahoddiad i ddechrau sgwrs 1:1.
@@ -120,6 +110,12 @@ file	Ffeil
 downloaded	Wedi'i lwytho i lawr
 downloading	Yn llwytho i lawr…
 tap_download	Tapiwch Llwytho i lawr
+file_waiting	Yn aros i {name} ddod ar-lein
+file_no_direct	Yn aros am gysylltiad uniongyrchol
+file_paused	Wedi’i oedi
+pause	Oedi
+resume	Parhau
+cancel	Canslo
 playing	Yn chwarae
 voice_note_secs	Nodyn llais  {secs} e
 voice_note_progress	Nodyn llais  {elapsed} / {total}
@@ -128,8 +124,6 @@ unmute	Dad-dewi
 send_a_file	Anfon ffeil
 joining	Yn ymuno…
 nav_blocked	Cysylltiadau wedi'u rhwystro — pobl rydych chi wedi'u rhwystro ar y ddyfais hon
-contacts_help_no_chat	Agorwch sgwrs yn gyntaf i ailenwi neu dynnu'r cyswllt hwnnw. Teipiwch enw newydd yn Enw dangos, yna Cadw i ailenwi; gadewch yr enw'n wag a Cadw i'w dynnu.
-contacts_help_open_chat	Sgwrs ar agor: {key}\nTeipiwch enw newydd yn Enw dangos → Cadw i ailenwi.\nCliriwch yr enw a Cadw i'w dynnu.
 show_qr_invitation	Dangos gwahoddiad QR
 copy_invitation_link	Copïo dolen gwahoddiad
 copy_public_key	Copïo allwedd gyhoeddus
@@ -146,9 +140,7 @@ display_name_title	Enw dangos ar wahoddiadau
 display_name_help	Enw dewisol y mae gwesteion yn ei weld wrth sganio eich QR. Wedi'i gadw ar y ddyfais hon.
 your_name_optional	Eich enw (dewisol)
 save_display_name	Cadw enw dangos
-backup_title	Copi wrth gefn ac allwedd breifat
 nav_show_key	Dangos allwedd breifat
-nav_export_backup	Allforio copi wrth gefn
 nav_change_password	Newid cyfrinair
 enable_biometric_unlock	Galluogi datgloi biometrig
 disable_biometric_unlock	Analluogi datgloi biometrig
@@ -161,7 +153,7 @@ language_body	Dewiswch iaith yr ap hwn. Mae enwau brodorol angen y ffontiau sgri
 current_password	Cyfrinair presennol
 new_password	Cyfrinair newydd
 confirm_new_password	Cadarnhau'r cyfrinair newydd
-paste_keystore_backup	Gludwch gopi wrth gefn JSON y storfa allweddi
+public_key	Allwedd gyhoeddus
 display_name	Enw dangos
 custom_status	Statws personol
 status_available	Ar gael
@@ -190,7 +182,6 @@ notify_update_body	Caeodd y diweddariad Ghal Bol. Tapiwch yma i'w agor a'i ddatg
 biometric_prompt_title	Datgloi Ghal Bol
 biometric_prompt_subtitle	Cadarnhewch â biometreg
 biometric_use_password	Defnyddio cyfrinair
-fmt_error_detail	{reason} ({detail})
 err_camera	Doedd dim modd defnyddio'r camera.
 err_video	Doedd dim modd anfon na dangos y fideo.
 err_sound	Doedd dim modd recordio na chwarae'r sain.
@@ -216,14 +207,7 @@ msg_key_other_identity	Mae'r allwedd breifat hon yn perthyn i hunaniaeth arall.
 msg_biometric_not_available	Dydy datgloi biometrig ddim ar gael.
 msg_biometric_enabled	Datgloi biometrig wedi'i alluogi. Gallwch ddatgloi o'r sgrin hunaniaeth.
 msg_identity_deleted	Hunaniaeth wedi'i dileu o'r ddyfais hon
-msg_backup_imported	Copi wrth gefn wedi'i fewnforio
-msg_backup_saved_path	Wedi'i gadw: {path}. Cadwch y ffeil hon a chyfrinair yr ap. Mae copïau wrth gefn hŷn yn dal i ddefnyddio'r cyfrinair y cawson nhw eu hallforio ag ef.
-msg_backup_saved_downloads	Wedi'i gadw yn Lawrlwythiadau fel ghalbol-keystore.json (hefyd yn ffeiliau'r ap). Cadwch y ffeil hon a chyfrinair yr ap. Mae copïau wrth gefn hŷn yn dal i ddefnyddio'r cyfrinair y cawson nhw eu hallforio ag ef.
-msg_backup_file_too_large	Mae'r ffeil copi wrth gefn yn fwy na {mb} MB
-msg_backup_paste_too_large	Mae'r copi wrth gefn a gludwyd yn fwy na {mb} MB
-msg_paste_keystore_backup	Gludwch gopi wrth gefn JSON y storfa allweddi.
-msg_not_a_backup_json	Dydy hwnnw ddim yn edrych fel copi wrth gefn JSON o storfa allweddi Ghal Bol.
-msg_not_a_backup_file	Dydy'r ffeil honno ddim yn gopi wrth gefn JSON o storfa allweddi.
+msg_not_a_copy	Nid cyfrif Ghal Bol yw'r ffeil honno.
 msg_reveal_key_warning	Gall unrhyw un sydd â'r allwedd hon reoli'r hunaniaeth hon.
 msg_password_changed	Cyfrinair wedi'i newid. Allforiwch gopi wrth gefn newydd. Mae copïau wrth gefn hŷn yn dal i ddefnyddio'r hen gyfrinair.
 msg_enter_current_and_new	Rhowch y cyfrinair presennol a chyfrinair newydd.
@@ -243,12 +227,9 @@ msg_could_not_start_join	Doedd dim modd dechrau ymuno.
 msg_joined	Wedi ymuno â {key}
 msg_contact_added	Cyswllt wedi'i ychwanegu
 msg_added	Wedi'i ychwanegu
-msg_removed	Wedi'i dynnu
-msg_renamed	Wedi'i ailenwi
 msg_blocked	Wedi'i rwystro
-msg_unblocked	Wedi'i ddadrwystro
-msg_open_chat_first	Agorwch sgwrs yn gyntaf, yna ailenwch neu tynnwch y cyswllt hwnnw.
 msg_invitation_link_empty	Mae'r ddolen gwahoddiad yn wag.
+msg_own_invitation	Eich gwahoddiad chi eich hun yw hwn. Anfonwch ef at y person rydych am siarad ag ef.
 msg_invitation_copied	Gwahoddiad wedi'i gopïo
 msg_invitation_copied_join	Gwahoddiad wedi'i gopïo. Gludwch ef ar y ddyfais arall o dan Ymuno.
 msg_public_key_copied	Allwedd gyhoeddus wedi'i chopïo
@@ -266,6 +247,7 @@ msg_empty_picture	Mae'r llun yn wag.
 msg_file_path_not_allowed	Dydy llwybr y ffeil honno ddim yn cael ei ganiatáu.
 msg_chosen_file_too_large	Mae'r ffeil a ddewiswyd yn fwy na {mb} MB
 msg_file_queued	Ffeil yn y ciw
+msg_no_app_for_file	Nid oes ap ar y ddyfais hon sy'n gallu agor y ffeil hon.
 msg_downloading	Yn llwytho i lawr
 msg_resent	Wedi'i ailanfon
 msg_opened	Wedi'i agor
@@ -365,6 +347,7 @@ copy	Copïo
 edit	Golygu
 edited	Golygwyd
 not_signed	Heb ei lofnodi
+not_signed_why	Does dim llofnod ar y neges hon, felly ni all neb brofi'n ddiweddarach pwy a'i hysgrifennodd. Fel arfer mae'n golygu iddi gael ei hanfon o fersiwn hŷn o Ghal Bol.
 pin	Pinio
 unpin	Dadbinio
 delete_for_me	Dileu i mi
@@ -385,5 +368,67 @@ report_body	Ysgrifennwch at {email} beth ddigwyddodd. Gallwch hefyd rwystro'r pe
 problem_nav	Cafodd Ghal Bol broblem — anfonwch adroddiad
 problem_body	Mae'r adroddiad yn dweud ble methodd yr ap. Nid oes ynddo negeseuon, enwau nac allweddi.
 
+# ——— Copies of the account ———
+copy_settings	Cael eich cyfrif yn ôl
+copy_title	Os collwch chi'r ddyfais hon neu dynnu'r ap
+copy_intro	Dim ond yma mae eich cyfrif a'ch cysylltiadau. Does gan neb arall nhw, ddim hyd yn oed ni. Cadwch gopi er mwyn gallu eu cael yn ôl.
+copy_google	Copi yn eich copi wrth gefn Google
+copy_google_body	Yn dod yn ôl ar ei ben ei hun pan osodwch Ghal Bol eto.
+copy_need	Beth sydd ei angen
+copy_google_need	Eich cyfrinair Ghal Bol, cyfrif Google a chlo sgrin ar y ffôn hwn.
+copy_who	Pwy allai gael gafael arno
+copy_google_who	Mae Google yn cadw'r copi ond ni all ei agor. Gall Google weld eich bod yn defnyddio Ghal Bol.
+copy_know	Da gwybod
+copy_google_know	Mae'r ffôn yn gwneud y copi ei hun, bob ychydig oriau ar y mwyaf.
+copy_file	Ffeil rydych chi'n ei chadw
+copy_file_body	Rydych yn ei chadw lle mynnoch, er enghraifft ar gyfrifiadur neu gof bach USB.
+copy_file_need	Y ffeil a'ch cyfrinair Ghal Bol. Mae'n gweithio ar ffôn arall neu gyfrifiadur hefyd.
+copy_file_who	Dim ond rhywun sydd â'r ffeil a'ch cyfrinair.
+copy_file_know	Nid yw pobl a ychwanegwch wedyn ynddi. Cadwch ffeil newydd bob hyn a hyn.
+copy_messages	Cynnwys eich negeseuon
+copy_messages_body	Os nad oes lle i bopeth, cedwir y rhai diweddaraf. Nid yw lluniau a negeseuon llais yn y copi. Mae neges a ddilëwyd i bawb yn aros ynddo tan y copi nesaf.
+copy_advice	Ddim yn siŵr? Cymerwch y ddau. Os collir un, mae'r llall gennych o hyd.
+copy_password	Cofiwch eich cyfrinair. Mae ei angen i agor copi.
+copy_later	Gallwch newid hyn unrhyw bryd yn y Gosodiadau.
+copy_keep	Cadw fy nghopi
+copy_none	Parhau heb gopi
+copy_none_title	Parhau heb gopi?
+copy_none_body	Os collir neu y torrir y ddyfais hon, neu os tynnir yr ap, bydd eich cyfrif a'ch cysylltiadau wedi mynd. Byddwch yn dechrau gyda chyfrif newydd, a rhaid i'ch cysylltiadau eich ychwanegu eto. Ni all neb ddod â nhw'n ôl i chi, ddim hyd yn oed ni.
+copy_go_back	Mynd yn ôl a dewis copi
+copy_saved	Cadwyd ddiwethaf: {when}
+copy_never	Dim wedi'i gadw eto
+copy_no_lock	Gosodwch glo sgrin ar y ffôn hwn. Hebddo, nid oes copi'n mynd at Google.
+copy_new_contacts	Cysylltiadau a ychwanegwyd ers hynny: {n}. Nid ydynt yn y ffeil honno.
+copy_save_file	Cadw ffeil newydd
+copy_settings_note	Dim ond â'r cyfrinair oedd gennych pan wnaed ef y mae pob copi'n agor.
+copy_explain	Darllen beth mae'r ddau'n ei wneud
+copy_welcome	Croeso'n ôl
+copy_found	Cawsom hyd i'ch cyfrif yn eich copi wrth gefn Google. Rhowch eich cyfrinair Ghal Bol i'w agor.
+copy_file_found	Dyma ffeil eich cyfrif. Rhowch y cyfrinair oedd gennych pan gadwoch chi hi.
+copy_open	Agor fy nghyfrif
+copy_use_file	Defnyddio ffeil fy nghyfrif
+copy_new_account	Dechrau gyda chyfrif newydd
+old_ask	Cael hen negeseuon yn ôl
+old_ask_body	Ydych chi wedi colli negeseuon y sgwrs hon, er enghraifft am eich bod wedi gosod yr ap eto? Gall y person arall eu hanfon atoch os bydd yn cytuno. Nid yw lluniau na negeseuon llais yn dod yn ôl. Mae negeseuon y gwnaethoch eu dileu i chi'ch hun yn unig yn dod yn ôl.
+old_ask_text	Mae fy hen negeseuon wedi mynd. Alli di anfon ein sgwrs ata i eto?
+msg_old_waiting	Yn aros am yr ateb
+old_tap	Tapiwch i ateb
+old_send	Anfon hen negeseuon
+old_send_body	Mae'r person hwn yn gofyn am holl negeseuon y sgwrs hon. Yn gyntaf gwnewch yn siŵr mai nhw sydd yno mewn gwirionedd, er enghraifft drwy ffonio: gallai rhywun arall fod yn defnyddio eu ffôn neu eu cyfrif.
+old_sent	Hen negeseuon wedi'u hanfon
+
 # ——— Android: the notice of the background service ———
 notify_on	Mae Ghal Bol ymlaen — gallwch dderbyn negeseuon a galwadau
+
+# ——— First start ———
+first_start_note	Mae'r ap yn cael ei baratoi. Dim ond ar ôl gosod neu ddiweddaru y mae angen hyn.
+
+# ——— A newer version of the Linux package ———
+update_ready	Mae fersiwn newydd yn barod: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Dydy'r person arall ddim yn eich clywed. Tapiwch i ganiatáu'r meicroffon.
+
+# ——— Show only this chat ———
+only_chat	Dangos y sgwrs hon yn unig
+only_chat_line	Dim ond y sgwrs hon sydd ar agor. Mae angen eich cyfrinair ar gyfer popeth arall.

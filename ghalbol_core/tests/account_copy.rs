@@ -1,0 +1,202 @@
+//! An account copied on one device and put back on another, with the real identity key.
+//! Its own test binary: it sets the process-wide data folder and session.
+#![cfg(target_os = "linux")]
+
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use ghalbol_core::host::{self, CopySource};
+use serde_json::json;
+
+const NS: &str = "com.ghalbol.debug";
+const FRIEND: &str = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+const PASSWORD: &str = "river lamp sofa";
+
+/// Start as a device that never had the app.
+fn new_device(home: &Path) -> PathBuf {
+    host::lock();
+    let _ = fs::remove_dir_all(home);
+    fs::create_dir_all(home).unwrap();
+    home.join("share").join(NS)
+}
+
+fn friend() -> host::RosterEntry {
+    let roster = host::list_roster(NS).unwrap();
+    assert_eq!(roster.len(), 1);
+    roster.into_iter().next().unwrap()
+}
+
+fn texts() -> Vec<String> {
+    host::load_transcript(NS, FRIEND, 50).unwrap().lines.into_iter().map(|l| l.text).collect()
+}
+
+/// What Android's backup agent does on install.
+fn google_gives_back(data: &Path, saved: &[(&str, Vec<u8>)]) {
+    fs::create_dir_all(data.join("copy")).unwrap();
+    for (name, bytes) in saved {
+        fs::write(data.join("copy").join(format!("found-{name}")), bytes).unwrap();
+    }
+}
+
+#[test]
+fn an_account_comes_back_on_a_new_device() {
+    let root = tempfile::TempDir::new().unwrap();
+    let home = root.path().join("home");
+    // SAFETY: the only test in this binary, before any thread is started.
+    unsafe {
+        std::env::set_var("HOME", &home);
+        std::env::set_var("XDG_DATA_HOME", home.join("share"));
+    }
+    let data = new_device(&home);
+
+    // One contact and one chat, as an earlier version left them.
+    let session = host::unlock_with_options(NS, PASSWORD, Some("ed25519"), None).unwrap();
+    host::lock();
+    let store = data.join("ghalbol");
+    fs::create_dir_all(&store).unwrap();
+    let contacts = json!({ NS: [{
+        "public_key_hex": FRIEND, "display_alias": "Amina", "is_known": true, "hide_address": true,
+        "last_message_preview": "see you at noon", "unread_count": 2,
+    }]});
+    let chats = json!({ NS: { FRIEND: [
+        { "local_id": "1", "message_id": "m1", "text": "see you at noon", "outgoing": false,
+          "delivery": "", "created_at_ms": 1_000 },
+        { "local_id": "2", "message_id": "m2", "text": "yes", "outgoing": true,
+          "delivery": "read", "created_at_ms": 2_000 },
+    ]}});
+    fs::write(store.join("contacts_v1.json"), contacts.to_string()).unwrap();
+    fs::write(store.join("chat_transcript_v1.json"), chats.to_string()).unwrap();
+    host::unlock(NS, PASSWORD).unwrap();
+    host::set_local_display_name(NS, "Zara").unwrap();
+    assert_eq!(texts(), ["see you at noon", "yes"]);
+
+    // Messages are in unless the person takes them out; no copy without their choice.
+    let status = host::copy_status(NS);
+    assert!(status.messages && !status.google && status.file_at_ms.is_none());
+    assert!(!data.join("copy").exists());
+    let full_file = host::account_file(NS).unwrap();
+    host::note_account_file_saved(NS).unwrap();
+    assert_eq!(host::copy_status(NS).contacts_since_file, 0);
+    host::set_copies(NS, true, true).unwrap();
+    let google = ["account", "messages"].map(|n| (n, fs::read(data.join("copy").join(n)).unwrap()));
+    host::set_copies(NS, true, false).unwrap();
+    assert!(!data.join("copy/messages").exists());
+    let small_file = host::account_file(NS).unwrap();
+    let secret = host::reveal_secret(NS, PASSWORD).unwrap().lines().last().unwrap().to_string();
+
+    // Nobody who stores a copy learns anything from it, not even whose it is.
+    let key = session.public_key_hex.rsplit(':').next().unwrap().to_string();
+    let bare = hex::decode(&key).unwrap();
+    for file in [&full_file, &small_file, &google[0].1, &google[1].1] {
+        let numbers = bare.iter().map(u8::to_string).collect::<Vec<_>>().join(",");
+        for private in [b"Amina".as_slice(), b"noon", b"Zara", key.as_bytes(), &bare, numbers.as_bytes(), FRIEND.as_bytes()] {
+            assert!(!file.windows(private.len()).any(|w| w == private));
+        }
+    }
+
+    // The Google copy, with the password.
+    let data = new_device(&home);
+    assert_eq!(host::found_copy(NS), None);
+    google_gives_back(&data, &google);
+    assert!(host::found_copy(NS).unwrap() > 1_700_000_000_000);
+    assert!(host::open_copy(NS, CopySource::Google, "wrong password").unwrap_err().contains("Wrong password"));
+    assert!(!host::keystore_exists(NS));
+    let back = host::open_copy(NS, CopySource::Google, PASSWORD).unwrap();
+    assert_eq!(back.identity_wire, session.identity_wire);
+    assert_eq!(friend().title, "Amina");
+    assert_eq!(host::local_display_name(NS), "Zara");
+    assert_eq!(texts(), ["see you at noon", "yes"]);
+    assert!(!data.join("copy/found-account").exists());
+    assert_eq!(host::found_copy(NS), None);
+    // The password still opens the app the next time.
+    host::lock();
+    host::unlock(NS, PASSWORD).unwrap();
+    assert_eq!(texts().len(), 2);
+
+    // Damaged messages don't keep the account away.
+    let data = new_device(&home);
+    let mut damaged = google.clone();
+    let last = damaged[1].1.len() - 1;
+    damaged[1].1[last] ^= 1;
+    google_gives_back(&data, &damaged);
+    host::open_copy(NS, CopySource::Google, PASSWORD).unwrap();
+    assert_eq!(friend().title, "Amina");
+    assert!(texts().is_empty());
+
+    // The file without messages, by private key and algorithm alone.
+    new_device(&home);
+    let other = "11".repeat(32);
+    let by_key = |secret: &str, algorithm: &str| {
+        host::open_copy_with_private_key(NS, CopySource::File(small_file.clone()), secret, algorithm, "a new lamp sofa")
+    };
+    assert!(by_key(&other, "ed25519").unwrap_err().contains("different identity"));
+    assert!(by_key(&secret, "secp256k1").unwrap_err().contains("different identity"));
+    assert!(!host::keystore_exists(NS));
+    assert_eq!(by_key(&secret, "ed25519").unwrap().identity_wire, session.identity_wire);
+    assert_eq!(friend().title, "Amina");
+    assert!(texts().is_empty());
+    host::lock();
+    host::unlock(NS, "a new lamp sofa").unwrap();
+    // An account here already is never replaced.
+    assert!(host::open_copy(NS, CopySource::File(full_file.clone()), PASSWORD).is_err());
+
+    // The full file, and a backup of an earlier version.
+    let old_backup = host::export_keystore(NS).unwrap();
+    new_device(&home);
+    host::open_copy(NS, CopySource::File(full_file), PASSWORD).unwrap();
+    assert_eq!(texts(), ["see you at noon", "yes"]);
+    new_device(&home);
+    let old = host::open_copy(NS, CopySource::File(old_backup.into_bytes()), "a new lamp sofa").unwrap();
+    assert_eq!(old.identity_wire, session.identity_wire);
+    new_device(&home);
+    assert!(host::open_copy(NS, CopySource::File(b"a picture".to_vec()), PASSWORD).is_err());
+
+    // Somebody who is blocked comes back blocked, from both copies.
+    let data = new_device(&home);
+    host::open_copy(NS, CopySource::File(small_file.clone()), PASSWORD).unwrap();
+    assert!(!friend().is_blocked);
+    host::set_blocked(NS, FRIEND, true).unwrap();
+    host::set_copies(NS, true, true).unwrap();
+    let blocked_google = ["account", "messages"].map(|n| (n, fs::read(data.join("copy").join(n)).unwrap_or_default()));
+    let blocked_file = host::account_file(NS).unwrap();
+    let data = new_device(&home);
+    google_gives_back(&data, &blocked_google);
+    host::open_copy(NS, CopySource::Google, PASSWORD).unwrap();
+    assert!(friend().is_blocked);
+    new_device(&home);
+    host::open_copy(NS, CopySource::File(blocked_file.clone()), PASSWORD).unwrap();
+    assert!(friend().is_blocked);
+    // Also where the contact is here already: a block on either side stays.
+    let keystore_is_lost = |data: &Path| {
+        host::lock();
+        fs::remove_file(data.join("keystore_v1.json")).unwrap();
+        assert!(!host::keystore_exists(NS));
+    };
+    keystore_is_lost(&data);
+    host::open_copy(NS, CopySource::File(small_file.clone()), PASSWORD).unwrap();
+    assert!(friend().is_blocked);
+    host::set_blocked(NS, FRIEND, false).unwrap();
+    keystore_is_lost(&data);
+    host::open_copy(NS, CopySource::File(blocked_file), PASSWORD).unwrap();
+    assert!(friend().is_blocked);
+    assert!(host::add_contact(NS, FRIEND, None).is_err());
+
+    // Somebody who was removed stays away, and "Hide my address" for them is not forgotten.
+    new_device(&home);
+    host::open_copy(NS, CopySource::File(small_file.clone()), PASSWORD).unwrap();
+    host::remove_contact(NS, FRIEND).unwrap();
+    let removed_file = host::account_file(NS).unwrap();
+    new_device(&home);
+    host::open_copy(NS, CopySource::File(removed_file), PASSWORD).unwrap();
+    assert!(host::list_roster(NS).unwrap().is_empty());
+    host::add_contact(NS, FRIEND, None).unwrap();
+    assert!(friend().hide_address);
+
+    // Deleting the account takes the copy out of the Google backup.
+    let data = new_device(&home);
+    host::unlock_with_options(NS, PASSWORD, None, None).unwrap();
+    host::set_copies(NS, true, true).unwrap();
+    assert!(data.join("copy/account").exists());
+    host::delete_identity(NS, PASSWORD).unwrap();
+    assert!(!data.join("copy/account").exists());
+}

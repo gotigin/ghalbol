@@ -28,6 +28,7 @@ mod attach_v1;
 pub use app_paths::detect_keystore_app_namespace;
 #[cfg(not(target_arch = "wasm32"))]
 mod chat_about;
+mod chat_resync;
 mod call_addr;
 #[cfg(not(target_arch = "wasm32"))]
 mod call_direct;
@@ -85,6 +86,7 @@ pub mod endpoint_policy;
 mod endpoint_guard;
 #[cfg(not(target_arch = "wasm32"))]
 mod dm_transport;
+mod file_transfer;
 mod flow_log;
 pub mod i18n;
 mod identity;
@@ -116,6 +118,7 @@ mod linux_network;
 // Built for tests everywhere so its classifier is covered on Linux CI.
 #[cfg(any(target_os = "windows", test))]
 mod windows_network;
+mod account_copy;
 pub mod message_proof;
 pub mod receipt;
 mod msg_v1;
@@ -127,6 +130,7 @@ pub mod photo;
 mod piece_file;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod links;
+pub mod update_check;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod problem_note;
 mod preferences_v1;

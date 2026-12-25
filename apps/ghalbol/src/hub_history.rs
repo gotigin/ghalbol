@@ -78,6 +78,26 @@ impl HubHistoryStack {
         }
     }
 
+    /// Back and Forward no longer lead to the chat of `key`. The entry shown now stays.
+    pub(crate) fn forget_chat(&mut self, key: &str) {
+        let mut kept: Vec<HubHistoryEntry> = Vec::new();
+        let mut index = 0;
+        for (i, entry) in std::mem::take(&mut self.entries).into_iter().enumerate() {
+            let shown = i == self.index;
+            if !shown && entry.conversation_key.eq_ignore_ascii_case(key) {
+                continue;
+            }
+            if kept.last() != Some(&entry) {
+                kept.push(entry);
+            }
+            if shown {
+                index = kept.len() - 1;
+            }
+        }
+        self.entries = kept;
+        self.index = index;
+    }
+
     pub(crate) fn go_back(&mut self) -> Option<HubHistoryEntry> {
         if self.index == 0 || self.entries.is_empty() {
             return None;
@@ -208,6 +228,24 @@ mod hub_history_tests {
         assert_eq!(h.entries.len(), 3);
         assert_eq!(h.entries.last().unwrap().page, "password");
         assert!(h.go_forward().is_none());
+    }
+
+    #[test]
+    fn a_removed_contact_is_not_reached_by_going_back() {
+        let chat = |key: &str| HubHistoryEntry {
+            narrow_show_room: true,
+            conversation_key: key.into(),
+            ..entry(0, "")
+        };
+        let mut h = HubHistoryStack::default();
+        h.reset(entry(0, ""));
+        h.record(chat("sam"));
+        h.record(entry(2, ""));
+        h.record(chat("sam"));
+        h.record(entry(0, ""));
+        h.forget_chat("SAM");
+        assert_eq!(h.entries, [entry(0, ""), entry(2, ""), entry(0, "")]);
+        assert_eq!(h.go_back(), Some(entry(2, "")));
     }
 
     #[test]

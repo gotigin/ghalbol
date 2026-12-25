@@ -5,7 +5,9 @@
 
 use ghalbol_core::host::{self, UnlockedSession};
 use makepad_widgets::makepad_platform::SignalToUI;
+use ghalbol_core::update_check::newer_version;
 use std::sync::{Mutex, OnceLock};
+use std::time::{Duration, Instant};
 
 fn wake_ui() {
     crate::env_load::request_poll();
@@ -177,6 +179,43 @@ pub fn start_unlock(
     true
 }
 
+/// Open a copy of the account in the unlock slot: with its password, or with the private key and
+/// its algorithm, and `password` as the new one.
+pub fn start_open_copy(
+    namespace: String,
+    source: host::CopySource,
+    password: String,
+    by_key: Option<(String, String)>,
+) {
+    {
+        let mut s = lock_slot(unlock_slot());
+        s.busy = true;
+        s.result = None;
+    }
+    let _ = std::thread::Builder::new().name("ghalbol-open-copy".into()).spawn(move || {
+        let opened = match by_key {
+            Some((secret, algorithm)) => {
+                host::open_copy_with_private_key(&namespace, source, &secret, &algorithm, &password)
+            }
+            None => host::open_copy(&namespace, source, &password),
+        };
+        let outcome = match opened {
+            Ok(session) => UnlockOutcome::Session {
+                net_status: network_status(&session.app_namespace),
+                session,
+                creating: false,
+            },
+            Err(e) => UnlockOutcome::Err(e),
+        };
+        {
+            let mut s = lock_slot(unlock_slot());
+            s.result = Some(outcome);
+            s.busy = false;
+        }
+        wake_ui();
+    });
+}
+
 pub fn take_unlock_result() -> Option<UnlockOutcome> {
     lock_slot(unlock_slot()).result.take()
 }
@@ -232,6 +271,45 @@ pub fn start_delivery_summary() -> bool {
 
 pub fn take_delivery_summary() -> Option<String> {
     lock_slot(delivery_slot()).result.take()
+}
+
+// --- Copies of the account ------------------------------------------------
+
+/// What was asked for is done, with the account file if one was wanted.
+type CopiesResult = Result<Option<Vec<u8>>, String>;
+
+struct CopiesSlot {
+    busy: bool,
+    result: Option<CopiesResult>,
+}
+
+static COPIES: Mutex<CopiesSlot> = Mutex::new(CopiesSlot { busy: false, result: None });
+
+/// Keep these copies from now on, and make an account file if `file`. A long chat history takes a
+/// moment. False while the last request still runs.
+pub fn start_copies(namespace: String, google: bool, messages: bool, file: bool) -> bool {
+    {
+        let mut s = lock_slot(&COPIES);
+        if s.busy {
+            return false;
+        }
+        s.busy = true;
+    }
+    let _ = std::thread::Builder::new().name("ghalbol-copies".into()).spawn(move || {
+        let result = host::set_copies(&namespace, google, messages)
+            .and_then(|()| file.then(|| host::account_file(&namespace)).transpose());
+        {
+            let mut s = lock_slot(&COPIES);
+            s.result = Some(result);
+            s.busy = false;
+        }
+        wake_ui();
+    });
+    true
+}
+
+pub fn take_copies() -> Option<CopiesResult> {
+    lock_slot(&COPIES).result.take()
 }
 
 // --- Password change ------------------------------------------------------
@@ -323,6 +401,36 @@ pub fn start_extend_ttl(mid: String) -> bool {
 
 pub fn take_extend_ttl() -> Option<Result<String, String>> {
     lock_slot(ttl_slot()).result.take()
+}
+
+// --- Newer version ----------------------------------------------------------
+
+fn update_slot() -> &'static Mutex<Option<String>> {
+    static S: OnceLock<Mutex<Option<String>>> = OnceLock::new();
+    S.get_or_init(|| Mutex::new(None))
+}
+
+/// Ask the website for a newer version, at most once a day.
+pub fn look_for_update() {
+    const EVERY: Duration = Duration::from_secs(24 * 60 * 60);
+    static ASKED: Mutex<Option<Instant>> = Mutex::new(None);
+    let mut asked = lock_slot(&ASKED);
+    if asked.is_some_and(|at| at.elapsed() < EVERY) {
+        return;
+    }
+    *asked = Some(Instant::now());
+    let _ = std::thread::Builder::new()
+        .name("ghalbol-update".into())
+        .spawn(|| {
+            if let Some(version) = newer_version(crate::app_help::VERSION) {
+                *lock_slot(update_slot()) = Some(version);
+                wake_ui();
+            }
+        });
+}
+
+pub fn take_update() -> Option<String> {
+    lock_slot(update_slot()).take()
 }
 
 // --- Accept invite (paste / deep link / QR text) --------------------------------
@@ -467,6 +575,29 @@ pub fn start_qr_picture_join(namespace: String, path: String) -> bool {
 
 pub fn take_qr_picture_join() -> Option<Result<String, String>> {
     lock_slot(qr_join_slot()).result.take()
+}
+
+// --- Send a file (a large one is read to its end first) --------------------------
+
+fn sent_files() -> &'static Mutex<Vec<Result<(), String>>> {
+    static S: Mutex<Vec<Result<(), String>>> = Mutex::new(Vec::new());
+    &S
+}
+
+/// Run `send` off the UI thread; [`take_sent_file`] gives its result.
+pub fn send_file(send: impl FnOnce() -> Result<(), String> + Send + 'static) {
+    let started = std::thread::Builder::new().name("ghalbol-send-file".into()).spawn(move || {
+        let sent = send();
+        lock_slot(sent_files()).push(sent);
+        wake_ui();
+    });
+    if let Err(e) = started {
+        lock_slot(sent_files()).push(Err(e.to_string()));
+    }
+}
+
+pub fn take_sent_file() -> Option<Result<(), String>> {
+    lock_slot(sent_files()).pop()
 }
 
 // --- Attachment tap-to-download (host RPC + p2p lock off UI thread) -------------

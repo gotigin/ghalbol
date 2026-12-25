@@ -10,7 +10,6 @@ blocked_short	ब्लॉक किए
 delivery_short	डिलीवरी
 app_log	ऐप लॉग
 private_key	निजी कुंजी
-backup_short	बैकअप
 password_short	पासवर्ड
 about_short	परिचय
 language	भाषा
@@ -23,6 +22,7 @@ accept	स्वीकारें
 mute	म्यूट
 end_call	कॉल समाप्त
 block	ब्लॉक करें
+unblock	अनब्लॉक करें
 voice_note	वॉइस नोट
 choose_file_short	फ़ाइल चुनें
 send	भेजें
@@ -34,6 +34,9 @@ settings	सेटिंग
 
 # ——— Sheets ———
 remove	हटाएँ
+rename	नाम बदलें
+remove_contact	संपर्क हटाएँ
+remove_contact_body	{name} अब आपके संपर्कों में नहीं रहेगा। संदेश इस डिवाइस पर बने रहेंगे।
 share	आमंत्रण साझा करें
 paste	आमंत्रण लिंक चिपकाएँ
 paste_body	ghalbol:// या https://ghalbol.com/connect/ लिंक चिपकाएँ।
@@ -49,31 +52,22 @@ delivery	डिलीवरी स्टोरेज
 log	ऐप लॉग
 key	निजी कुंजी
 key_body	नीचे अपना ऐप पासवर्ड डालें, फिर कुंजी दिखाएँ। ऐसा सिर्फ़ किसी निजी जगह पर करें।
-backup	बैकअप निर्यात करें
-backup_body	एन्क्रिप्टेड कीस्टोर सहेजता है। दूसरे डिवाइस पर इसे अनलॉक करने के लिए आपको फिर भी अपना ऐप पासवर्ड चाहिए।
 password	पासवर्ड बदलें
 password_body	अपना मौजूदा ऐप पासवर्ड डालें, फिर नया पासवर्ड दो बार। पुराने बैकअप अब भी पुराने पासवर्ड से खुलते हैं, इसलिए इसके बाद नया बैकअप निर्यात करें।
 about	Ghal Bol के बारे में
 about_body	एंड-टू-एंड एन्क्रिप्टेड मैसेंजर। हर डिवाइस अपनी बातचीत का रिकॉर्ड खुद रखता है।
 no_status	कोई स्टेटस नहीं
-save_backup	अपना बैकअप सहेजें
-save_backup_body	चैट इस्तेमाल करने से पहले एन्क्रिप्टेड बैकअप सहेजें।
 back	वापस
 join_go	जुड़ें
 add_go	संपर्क जोड़ें
 add_short	जोड़ें
-toggle	ब्लॉक बदलें
 refresh	ताज़ा करें
 show_key	कुंजी दिखाएँ
-save	बैकअप सहेजें
 change	पासवर्ड बदलें
 save_status	स्टेटस सहेजें
 speaker	स्पीकर
 speaker_off	स्पीकर बंद
 call_direct	सीधा
-must_save	आगे बढ़ने से पहले बैकअप सहेजें।
-enter_password	पहले इस बैकअप का ऐप पासवर्ड डालें।
-choose_file	कीस्टोर बैकअप फ़ाइल चुनें।
 press_back_again_exit	बाहर निकलने के लिए फिर से वापस दबाएँ
 added	संपर्क जोड़ा गया
 saved_prefix	सहेजा गया
@@ -83,7 +77,8 @@ create_identity	पहचान बनाएँ
 import_identity	पहचान आयात करें
 hint_unlock	इस डिवाइस को अनलॉक करने के लिए पासवर्ड डालें।
 hint_unlock_long	इस डिवाइस को अनलॉक करने के लिए पासवर्ड डालें। ऐप पासवर्ड इस डिवाइस पर आपकी पहचान को एन्क्रिप्ट करता है और कभी किसी सर्वर पर नहीं भेजा जाता।
-hint_create	पासवर्ड और एल्गोरिदम चुनें। ऐप पासवर्ड इस डिवाइस पर आपकी पहचान को एन्क्रिप्ट करता है और कभी किसी सर्वर पर नहीं भेजा जाता।
+hint_create	एक पासवर्ड चुनें। ऐप पासवर्ड इस डिवाइस पर आपकी पहचान को एन्क्रिप्ट करता है और कभी किसी सर्वर पर नहीं भेजा जाता।
+advanced	उन्नत विकल्प
 hint_import_key	निजी कुंजी चिपकाएँ और उसका एल्गोरिदम चुनें (secp256k1, ed25519 या ecdsa-p256)।
 import_existing_key	मौजूदा कुंजी आयात करें
 create_new_identity	नई पहचान बनाएँ
@@ -95,15 +90,10 @@ unlock_with_biometrics	बायोमेट्रिक से अनलॉक 
 forgot_password	पासवर्ड भूल गए?
 delete_identity	इस डिवाइस से पहचान मिटाएँ
 delete_identity_warning	इससे आपकी पहचान इस डिवाइस से मिट जाएगी। निजी कुंजी और उसके एल्गोरिदम के बिना आपके संदेश और संपर्क फिर कभी नहीं खुल सकेंगे। पहले कुंजी और एल्गोरिदम सहेज लें।
-import_keystore_backup	कीस्टोर बैकअप आयात करें
-import_backup_body	पूरा कीस्टोर JSON चिपकाएँ (ghalbol-keystore.json नाम से सहेजी गई फ़ाइल)। वही ऐप पासवर्ड इस्तेमाल करें जो आप अनलॉक स्क्रीन पर डालते हैं।
-import	आयात करें
-choose_keystore_backup	अपना कीस्टोर बैकअप चुनें
 still_unlocking	अभी भी अनलॉक हो रहा है…
 unlocking	अनलॉक हो रहा है…
 waiting_for_biometrics	बायोमेट्रिक का इंतज़ार…
 locked_hint	चैट देखने के लिए पासवर्ड डालें। नेटवर्क जुड़ा रहता है।
-save_backup_first_body	जब तक आप एन्क्रिप्टेड बैकअप निर्यात नहीं करते, यह पहचान सिर्फ़ इसी डिवाइस पर है। उसे सहेजें, फिर फ़ाइल और अपना ऐप पासवर्ड साथ रखें।
 
 # ——— Hub, chats and contacts ———
 search_contacts	संपर्क खोजें…
@@ -128,6 +118,12 @@ file	फ़ाइल
 downloaded	डाउनलोड हो गया
 downloading	डाउनलोड हो रहा है…
 tap_download	डाउनलोड दबाएँ
+file_waiting	{name} के ऑनलाइन आने की प्रतीक्षा
+file_no_direct	सीधे कनेक्शन की प्रतीक्षा
+file_paused	रुका हुआ
+pause	रोकें
+resume	जारी रखें
+cancel	रद्द करें
 playing	चल रहा है
 voice_note_secs	वॉइस नोट  {secs} से.
 voice_note_progress	वॉइस नोट  {elapsed} / {total}
@@ -136,8 +132,6 @@ unmute	अनम्यूट
 send_a_file	फ़ाइल भेजें
 joining	जुड़ रहे हैं…
 nav_blocked	ब्लॉक किए गए संपर्क — जिन्हें आपने इस डिवाइस पर ब्लॉक किया
-contacts_help_no_chat	उस संपर्क का नाम बदलने या उसे हटाने के लिए पहले उसकी चैट खोलें। प्रदर्शित नाम में नया नाम लिखें, फिर नाम बदलने के लिए सहेजें दबाएँ; हटाने के लिए नाम खाली छोड़कर सहेजें दबाएँ।
-contacts_help_open_chat	खुली चैट: {key}\nनाम बदलने के लिए प्रदर्शित नाम में नया नाम लिखें → सहेजें।\nहटाने के लिए नाम मिटाएँ और सहेजें।
 
 # ——— Invite ———
 show_qr_invitation	QR आमंत्रण दिखाएँ
@@ -158,9 +152,7 @@ display_name_title	आमंत्रण पर दिखने वाला न
 display_name_help	वैकल्पिक नाम, जो मेहमानों को आपका QR स्कैन करने पर दिखता है। इसी डिवाइस पर सहेजा जाता है।
 your_name_optional	आपका नाम (वैकल्पिक)
 save_display_name	नाम सहेजें
-backup_title	बैकअप और निजी कुंजी
 nav_show_key	निजी कुंजी दिखाएँ
-nav_export_backup	बैकअप निर्यात करें
 nav_change_password	पासवर्ड बदलें
 enable_biometric_unlock	बायोमेट्रिक अनलॉक चालू करें
 disable_biometric_unlock	बायोमेट्रिक अनलॉक बंद करें
@@ -173,7 +165,7 @@ language_body	इस ऐप की भाषा चुनें। मूल न
 current_password	मौजूदा पासवर्ड
 new_password	नया पासवर्ड
 confirm_new_password	नए पासवर्ड की पुष्टि करें
-paste_keystore_backup	कीस्टोर JSON बैकअप चिपकाएँ
+public_key	सार्वजनिक कुंजी
 display_name	प्रदर्शित नाम
 custom_status	अपना स्टेटस
 status_available	उपलब्ध
@@ -205,8 +197,7 @@ biometric_prompt_title	Ghal Bol अनलॉक करें
 biometric_prompt_subtitle	बायोमेट्रिक से पुष्टि करें
 biometric_use_password	पासवर्ड इस्तेमाल करें
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	कैमरा इस्तेमाल नहीं हो सका।
 err_video	वीडियो भेजा या दिखाया नहीं जा सका।
 err_sound	आवाज़ रिकॉर्ड या चलाई नहीं जा सकी।
@@ -234,14 +225,7 @@ msg_key_other_identity	यह निजी कुंजी किसी दू�
 msg_biometric_not_available	बायोमेट्रिक अनलॉक उपलब्ध नहीं है।
 msg_biometric_enabled	बायोमेट्रिक अनलॉक चालू हो गया। आप पहचान स्क्रीन से अनलॉक कर सकते हैं।
 msg_identity_deleted	पहचान इस डिवाइस से मिटा दी गई
-msg_backup_imported	बैकअप आयात हो गया
-msg_backup_saved_path	{path} में सहेजा गया। यह फ़ाइल और अपना ऐप पासवर्ड संभालकर रखें। पुराने बैकअप अब भी उसी पासवर्ड से खुलते हैं जिससे वे निर्यात हुए थे।
-msg_backup_saved_downloads	डाउनलोड फ़ोल्डर में ghalbol-keystore.json नाम से सहेजा गया (ऐप फ़ाइलों में भी रखा गया)। यह फ़ाइल और अपना ऐप पासवर्ड संभालकर रखें। पुराने बैकअप अब भी उसी पासवर्ड से खुलते हैं जिससे वे निर्यात हुए थे।
-msg_backup_file_too_large	बैकअप फ़ाइल {mb} MB से बड़ी है
-msg_backup_paste_too_large	चिपकाया गया बैकअप {mb} MB से बड़ा है
-msg_paste_keystore_backup	कीस्टोर JSON बैकअप चिपकाएँ।
-msg_not_a_backup_json	यह Ghal Bol कीस्टोर बैकअप JSON नहीं लगता।
-msg_not_a_backup_file	यह फ़ाइल कीस्टोर बैकअप JSON नहीं है।
+msg_not_a_copy	वह फ़ाइल Ghal Bol का खाता नहीं है।
 msg_reveal_key_warning	जिसके पास यह कुंजी है, वह इस पहचान को नियंत्रित कर सकता है।
 msg_password_changed	पासवर्ड बदल गया। नया बैकअप निर्यात करें। पुराने बैकअप अब भी पुराने पासवर्ड से खुलते हैं।
 msg_enter_current_and_new	मौजूदा पासवर्ड और नया पासवर्ड डालें।
@@ -261,12 +245,9 @@ msg_could_not_start_join	जुड़ना शुरू नहीं हो स
 msg_joined	{key} से जुड़ गए
 msg_contact_added	संपर्क जोड़ा गया
 msg_added	जोड़ा गया
-msg_removed	हटाया गया
-msg_renamed	नाम बदला गया
 msg_blocked	ब्लॉक किया गया
-msg_unblocked	अनब्लॉक किया गया
-msg_open_chat_first	पहले चैट खोलें, फिर उस संपर्क का नाम बदलें या उसे हटाएँ।
 msg_invitation_link_empty	आमंत्रण लिंक खाली है।
+msg_own_invitation	यह आपका अपना आमंत्रण है। इसे उस व्यक्ति को भेजें जिससे आप बात करना चाहते हैं।
 msg_invitation_copied	आमंत्रण कॉपी हो गया
 msg_invitation_copied_join	आमंत्रण कॉपी हो गया। इसे दूसरे डिवाइस पर जुड़ें में चिपकाएँ।
 msg_public_key_copied	सार्वजनिक कुंजी कॉपी हो गई
@@ -284,6 +265,7 @@ msg_empty_picture	तस्वीर खाली है।
 msg_file_path_not_allowed	उस फ़ाइल पाथ की अनुमति नहीं है।
 msg_chosen_file_too_large	चुनी गई फ़ाइल {mb} MB से बड़ी है
 msg_file_queued	फ़ाइल कतार में है
+msg_no_app_for_file	इस डिवाइस पर इस फ़ाइल को खोलने वाला कोई ऐप नहीं है।
 msg_downloading	डाउनलोड हो रहा है
 msg_resent	फिर भेजा गया
 msg_opened	खोला गया
@@ -387,6 +369,7 @@ copy	कॉपी करें
 edit	संपादित करें
 edited	संपादित
 not_signed	बिना हस्ताक्षर का
+not_signed_why	इस संदेश पर हस्ताक्षर नहीं है, इसलिए बाद में कोई साबित नहीं कर सकता कि इसे किसने लिखा। आम तौर पर इसका मतलब है कि यह Ghal Bol के पुराने वर्शन से भेजा गया।
 pin	पिन करें
 unpin	पिन हटाएँ
 delete_for_me	मेरे लिए मिटाएँ
@@ -407,5 +390,67 @@ report_body	क्या हुआ, यह {email} पर लिखें। आ
 problem_nav	Ghal Bol में समस्या आई थी — रिपोर्ट भेजें
 problem_body	रिपोर्ट बताती है कि ऐप कहाँ रुका। इसमें कोई संदेश, नाम या कुंजी नहीं है।
 
+# ——— Copies of the account ———
+copy_settings	अपना खाता वापस पाना
+copy_title	अगर यह डिवाइस खो जाए या आप ऐप हटा दें
+copy_intro	आपका खाता और संपर्क सिर्फ़ यहीं हैं। किसी और के पास नहीं, हमारे पास भी नहीं। एक कॉपी रखें, ताकि आप उन्हें वापस पा सकें।
+copy_google	आपके Google बैकअप में कॉपी
+copy_google_body	Ghal Bol दोबारा इंस्टॉल करने पर अपने आप वापस आ जाती है।
+copy_need	आपको क्या चाहिए
+copy_google_need	आपका Ghal Bol पासवर्ड, एक Google खाता और इस फ़ोन पर स्क्रीन लॉक।
+copy_who	इस तक कौन पहुँच सकता है
+copy_google_who	Google कॉपी रखता है, पर उसे खोल नहीं सकता। Google देख सकता है कि आप Ghal Bol इस्तेमाल करते हैं।
+copy_know	जानना अच्छा है
+copy_google_know	फ़ोन कॉपी अपने आप बनाता है, ज़्यादा से ज़्यादा हर कुछ घंटे में।
+copy_file	एक फ़ाइल जो आप रखें
+copy_file_body	आप इसे जहाँ चाहें सेव करें, जैसे कंप्यूटर या USB पर।
+copy_file_need	फ़ाइल और आपका Ghal Bol पासवर्ड। यह दूसरे फ़ोन या कंप्यूटर पर भी काम करती है।
+copy_file_who	सिर्फ़ वह जिसके पास फ़ाइल भी हो और आपका पासवर्ड भी।
+copy_file_know	बाद में जोड़े गए लोग इसमें नहीं होते। बीच-बीच में नई फ़ाइल सेव करें।
+copy_messages	अपने संदेश शामिल करें
+copy_messages_body	सब न समाएँ तो सबसे नए रखे जाते हैं। फ़ोटो और आवाज़ वाले संदेश कॉपी में नहीं होते। सबके लिए मिटाया गया संदेश अगली कॉपी तक इसमें रहता है।
+copy_advice	पक्का नहीं? दोनों लें। एक खो जाए तो दूसरी आपके पास रहेगी।
+copy_password	अपना पासवर्ड याद रखें। कॉपी खोलने के लिए यह ज़रूरी है।
+copy_later	आप इसे कभी भी सेटिंग में बदल सकते हैं।
+copy_keep	मेरी कॉपी रखें
+copy_none	बिना कॉपी के जारी रखें
+copy_none_title	बिना कॉपी के जारी रखें?
+copy_none_body	अगर यह डिवाइस खो जाए या ख़राब हो जाए, या ऐप हटा दिया जाए, तो आपका खाता और संपर्क चले जाएँगे। आप नए खाते से शुरू करेंगे और आपके संपर्कों को आपको फिर से जोड़ना होगा। कोई उन्हें वापस नहीं ला सकता, हम भी नहीं।
+copy_go_back	वापस जाकर कॉपी चुनें
+copy_saved	पिछली बार सेव: {when}
+copy_never	अभी कुछ सेव नहीं है
+copy_no_lock	इस फ़ोन पर स्क्रीन लॉक लगाएँ। उसके बिना कोई कॉपी Google को नहीं जाती।
+copy_new_contacts	तब से जोड़े गए संपर्क: {n}। वे उस फ़ाइल में नहीं हैं।
+copy_save_file	नई फ़ाइल सेव करें
+copy_settings_note	हर कॉपी सिर्फ़ उसी पासवर्ड से खुलती है जो उसे बनाते समय आपका था।
+copy_explain	पढ़ें कि हर एक क्या करती है
+copy_welcome	वापसी पर स्वागत है
+copy_found	हमें आपका खाता आपके Google बैकअप में मिला। उसे खोलने के लिए अपना Ghal Bol पासवर्ड डालें।
+copy_file_found	यह आपकी खाता फ़ाइल है। वह पासवर्ड डालें जो इसे सेव करते समय आपका था।
+copy_open	मेरा खाता खोलें
+copy_use_file	मेरी खाता फ़ाइल इस्तेमाल करें
+copy_new_account	नए खाते से शुरू करें
+old_ask	पुराने संदेश वापस लाएँ
+old_ask_body	क्या इस चैट के संदेश खो गए, जैसे ऐप फिर से इंस्टॉल करने से? दूसरा व्यक्ति राज़ी हो तो उन्हें आपको भेज सकता है। फ़ोटो और वॉइस संदेश वापस नहीं आते। जो संदेश आपने सिर्फ़ अपने लिए मिटाए थे, वे वापस आते हैं।
+old_ask_text	मेरे पुराने संदेश चले गए। क्या आप हमारी चैट मुझे फिर से भेज सकते हैं?
+msg_old_waiting	जवाब का इंतज़ार है
+old_tap	जवाब देने के लिए टैप करें
+old_send	पुराने संदेश भेजें
+old_send_body	यह व्यक्ति इस चैट के सारे संदेश माँग रहा है। पहले पक्का करें कि सच में वही है, जैसे कॉल करके: कोई और उनका फ़ोन या खाता इस्तेमाल कर रहा हो सकता है।
+old_sent	पुराने संदेश भेज दिए गए
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol चालू है — आपको संदेश और कॉल मिल सकते हैं
+
+# ——— First start ———
+first_start_note	ऐप तैयार हो रहा है। यह केवल इंस्टॉल या अपडेट के बाद ज़रूरी होता है।
+
+# ——— A newer version of the Linux package ———
+update_ready	नया संस्करण तैयार है: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	दूसरा व्यक्ति आपको नहीं सुन सकता। माइक्रोफ़ोन की अनुमति देने के लिए टैप करें।
+
+# ——— Show only this chat ———
+only_chat	सिर्फ़ यह चैट दिखाएँ
+only_chat_line	सिर्फ़ यह चैट खुली है। बाकी सबके लिए आपका पासवर्ड चाहिए।

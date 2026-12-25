@@ -199,7 +199,7 @@ Development builds of the app already point at the local coord (`development.env
 
 ```bash
 GHALBOL_COORD_URLS=["https://coord.ghalbol.com"]
-COORD_URL=https://coord.ghalbol.com ./ghalbol_coord/deploy/smoke_coord.sh
+curl -fsS https://coord.ghalbol.com/health
 ```
 
 **nginx:** must proxy **`/v1/bridge/connect`** with WebSocket upgrade headers (`Upgrade`, `Connection`) on the same vhost as coord HTTP, or WSS dials fail with HTTP 400.
@@ -227,7 +227,7 @@ Routes: [`ghalbol_coord/src/routes.rs`](../ghalbol_coord/src/routes.rs).
 | GET | `/v1/peers/{identity_wire}` | Path = identity wire (URL-encode `:` as `%3A`) + session | One online peer or **404** |
 | POST | `/v1/bridge/challenge` | `{ "caller_identity_wire" }` | Nonce for bridge request |
 | POST | `/v1/bridge/request` | `caller_identity_wire`, `peer_identity_wire`, `call_id`, `nonce_hex`, `signature_hex` | Create bridge; returns `bridge_id`, `token`, `connect_url`, `relay_udp_port` |
-| GET | `/v1/bridge/pending` | session; optional `?identity_wire=` must be the caller's own | Incoming bridge offers |
+| GET | `/v1/bridge/pending` | session; optional `?identity_wire=` must be the caller's own | Incoming bridge offers. With `?wait=<seconds>` (at most 50) the answer comes when there is an offer or the time is over (`waited: true`) |
 | GET | `/v1/bridge/connect` | `?bridge_id=&token=` | **WebSocket upgrade** — opaque byte pipe |
 | GET | `/internal/online` | — | Number of peers online, for the operator on the server itself; **404** through nginx |
 
@@ -286,7 +286,7 @@ Deploy walkthrough: [ghalbol_coord/deploy/README.md](../ghalbol_coord/deploy/REA
 
 1. Coord process running (`ghalbol-coord` systemd unit on the GCP VM).
 2. `curl -s https://…/health | jq` — `database: true`, `bridge: true`.
-3. Smoke: `COORD_URL=… ./ghalbol_coord/deploy/smoke_coord.sh`.
+3. Before a deploy, smoke test on a local coord: `COORD_URL=http://127.0.0.1:18865 ./ghalbol_coord/deploy/smoke_coord.sh`.
 4. App rebuilt with correct `GHALBOL_COORD_URLS`; unlock → `start_network`.
 5. WSS reaches `/v1/bridge/connect` through nginx.
 

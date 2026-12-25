@@ -10,7 +10,6 @@ blocked_short	La xannibay
 delivery_short	Gaarsiin
 app_log	Diiwaanka app-ka
 private_key	Furaha gaarka ah
-backup_short	Kayd
 password_short	Erayga sirta
 about_short	Ku saabsan
 language	Luqadda
@@ -23,6 +22,7 @@ accept	Aqbal
 mute	Aamusi
 end_call	Dhammee wicitaanka
 block	Xannib
+unblock	Ka qaad xannibaadda
 voice_note	Fariin cod
 choose_file_short	Dooro fayl
 send	Dir
@@ -34,6 +34,9 @@ settings	Dejinta
 
 # ——— Sheets ———
 remove	Ka saar
+rename	Beddel magaca
+remove_contact	Ka saar xiriirka
+remove_contact_body	{name} kuma sii jiri doono xiriirradaada. Farriimuhu waxay ku hadhayaan qalabkan.
 share	Wadaag casuumadda
 paste	Ku dheji xiriirka casuumadda
 paste_body	Ku dheji xiriir ghalbol:// ama https://ghalbol.com/connect/.
@@ -49,31 +52,22 @@ delivery	Kaydka gaarsiinta
 log	Diiwaanka app-ka
 key	Furaha gaarka ah
 key_body	Hoos ku qor erayga sirta ee app-ka, kadibna muuji furaha. Tan ku samee meel gaar ah oo keliya.
-backup	Dhoofi kayd
-backup_body	Waxay kaydisaa kaydka furayaasha ee sirsan. Weli waxaad u baahan tahay erayga sirta ee app-ka si aad ugu furto qalab kale.
 password	Beddel erayga sirta
 password_body	Qor erayga sirta ee hadda, kadibna erayga cusub laba jeer. Kaydadkii hore weli waxay isticmaalaan erayga sirta ee hore, markaa kadib dhoofi kayd cusub.
 about	Ku saabsan Ghal Bol
 about_body	Farriimo laga sirgeeyay dhinac ilaa dhinac. Qalab kastaa wuxuu hayaa qoraalkiisa sheekada.
 no_status	Xaalad lama dejin
-save_backup	Kaydi kaydkaaga
-save_backup_body	Kaydi kaydka sirsan ka hor intaadan sheekeysan.
 back	Dib u noqo
 join_go	Ku biir
 add_go	Ku dar xiriir
 add_short	Ku dar
-toggle	Beddel xannibaadda
 refresh	Cusbooneysii
 show_key	Muuji furaha
-save	Kaydi kaydka
 change	Beddel erayga sirta
 save_status	Kaydi xaaladda
 speaker	Sameecad
 speaker_off	Sameecadda waa dansan tahay
 call_direct	Toos
-must_save	Kaydi kaydka ka hor intaadan sii wadin.
-enter_password	Marka hore qor erayga sirta ee app-ka ee kaydkan.
-choose_file	Dooro fayl kayd ah oo kaydka furayaasha ah.
 press_back_again_exit	Mar kale taabo dib si aad uga baxdo
 added	Xiriirka waa la daray
 saved_prefix	La kaydiyay
@@ -83,7 +77,8 @@ create_identity	Samee aqoonsi
 import_identity	Soo deji aqoonsi
 hint_unlock	Qor erayga sirta si aad u furto qalabkan.
 hint_unlock_long	Qor erayga sirta si aad u furto qalabkan. Erayga sirta ee app-ka wuxuu sirgeeyaa aqoonsigaaga qalabkan, mana loo diro server.
-hint_create	Dooro eray sir ah iyo algorithm. Erayga sirta ee app-ka wuxuu sirgeeyaa aqoonsigaaga qalabkan, mana loo diro server.
+hint_create	Dooro eray sir ah. Erayga sirta ee app-ka wuxuu sirgeeyaa aqoonsigaaga qalabkan, mana loo diro server.
+advanced	Ikhtiyaarro dheeraad ah
 hint_import_key	Ku dheji furaha gaarka ah oo dooro algorithm-kiisa (secp256k1, ed25519, ama ecdsa-p256).
 import_existing_key	Soo deji fure jira
 create_new_identity	Samee aqoonsi cusub
@@ -95,15 +90,10 @@ unlock_with_biometrics	Ku fur far ama weji
 forgot_password	Ma ilowday erayga sirta?
 delete_identity	Tirtir aqoonsiga qalabkan
 delete_identity_warning	Tani waxay ka tirtiraysaa aqoonsigaaga qalabkan. La'aanta furahaaga gaarka ah iyo algorithm-kiisa, farriimahaaga iyo xiriiradaada mar dambe lama furi karo. Marka hore kaydi furaha iyo algorithm-ka.
-import_keystore_backup	Soo deji kaydka furayaasha
-import_backup_body	Ku dheji JSON-ka oo dhan ee kaydka furayaasha (faylka loo kaydiyay ghalbol-keystore.json). Isticmaal erayga sirta ee aad ku qorto shaashadda furitaanka.
-import	Soo deji
-choose_keystore_backup	Dooro kaydkaaga furayaasha
 still_unlocking	Weli waa la furayaa…
 unlocking	Waa la furayaa…
 waiting_for_biometrics	Waxaa la sugayaa farta ama wejiga…
 locked_hint	Qor erayga sirta si aad u aragto sheekooyinka. Shabakaddu way sii xidhnaanaysaa.
-save_backup_first_body	Aqoonsigan wuxuu ku jiraa qalabkan oo keliya ilaa aad dhoofiso kayd sirsan. Kaydi, kadibna faylka iyo erayga sirta ee app-ka wada hay.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Raadi xiriirada…
@@ -128,6 +118,12 @@ file	Fayl
 downloaded	Waa la soo dejiyay
 downloading	Waa la soo dejinayaa…
 tap_download	Taabo Soo deji
+file_waiting	Sugaya in {name} khadka soo galo
+file_no_direct	Sugaya xiriir toos ah
+file_paused	Waa la hakiyay
+pause	Haki
+resume	Sii wad
+cancel	Jooji
 playing	Waa shidan yahay
 voice_note_secs	Fariin cod  {secs}s
 voice_note_progress	Fariin cod  {elapsed} / {total}
@@ -136,8 +132,6 @@ unmute	Ka qaad aamusnaanta
 send_a_file	Dir fayl
 joining	Waa lagu biirayaa…
 nav_blocked	Xiriirada la xannibay — dadka aad ku xannibtay qalabkan
-contacts_help_no_chat	Marka hore fur sheeko si aad u beddesho magaca ama uga saarto xiriirkaas. Ku qor magac cusub Magaca muuqda, kadibna Kaydi si aad u beddesho; magaca madhan ka tag oo Kaydi si aad uga saarto.
-contacts_help_open_chat	Sheekada furan: {key}\nKu qor magac cusub Magaca muuqda → Kaydi si aad u beddesho.\nTirtir magaca oo Kaydi si aad uga saarto.
 
 # ——— Invite ———
 show_qr_invitation	Muuji casuumadda QR
@@ -158,9 +152,7 @@ display_name_title	Magaca muuqda ee casuumadaha
 display_name_help	Magac ikhtiyaari ah oo martidu arkaan marka ay sawiraan QR-kaaga. Waxaa lagu kaydiyaa qalabkan.
 your_name_optional	Magacaaga (ikhtiyaari)
 save_display_name	Kaydi magaca muuqda
-backup_title	Kayd iyo furaha gaarka ah
 nav_show_key	Muuji furaha gaarka ah
-nav_export_backup	Dhoofi kayd
 nav_change_password	Beddel erayga sirta
 enable_biometric_unlock	Daar furitaanka far ama weji
 disable_biometric_unlock	Dami furitaanka far ama weji
@@ -173,7 +165,7 @@ language_body	Dooro luqadda app-kan. Magacyada asalka ahi waxay u baahan yihiin 
 current_password	Erayga sirta ee hadda
 new_password	Erayga sirta cusub
 confirm_new_password	Xaqiiji erayga sirta cusub
-paste_keystore_backup	Ku dheji kaydka JSON ee furayaasha
+public_key	Furaha guud
 display_name	Magaca muuqda
 custom_status	Xaalad gaar ah
 status_available	Diyaar
@@ -205,8 +197,7 @@ biometric_prompt_title	Fur Ghal Bol
 biometric_prompt_subtitle	Ku xaqiiji far ama weji
 biometric_use_password	Isticmaal erayga sirta
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Kamaradda lama isticmaali karin.
 err_video	Muuqaalka lama diri karin ama lama muujin karin.
 err_sound	Codka lama duubi karin ama lama shidi karin.
@@ -234,14 +225,7 @@ msg_key_other_identity	Furahan gaarka ah wuxuu leeyahay aqoonsi kale.
 msg_biometric_not_available	Furitaanka far ama weji lama heli karo.
 msg_biometric_enabled	Furitaanka far ama weji waa la daray. Waxaad ka furi kartaa shaashadda aqoonsiga.
 msg_identity_deleted	Aqoonsiga waa laga tirtiray qalabkan
-msg_backup_imported	Kaydka waa la soo dejiyay
-msg_backup_saved_path	Waxaa lagu kaydiyay {path}. Hay faylkan iyo erayga sirta ee app-ka. Kaydadkii hore weli waxay isticmaalaan erayga sirta ee lagu dhoofiyay.
-msg_backup_saved_downloads	Waxaa lagu kaydiyay Downloads magaca ghalbol-keystore.json (sidoo kale waxaa lagu hayaa faylasha app-ka). Hay faylkan iyo erayga sirta ee app-ka. Kaydadkii hore weli waxay isticmaalaan erayga sirta ee lagu dhoofiyay.
-msg_backup_file_too_large	Faylka kaydku wuxuu ka weyn yahay {mb} MB
-msg_backup_paste_too_large	Kaydka la dhejiyay wuxuu ka weyn yahay {mb} MB
-msg_paste_keystore_backup	Ku dheji kaydka JSON ee furayaasha.
-msg_not_a_backup_json	Taasi uma eka kayd JSON ah oo furayaasha Ghal Bol.
-msg_not_a_backup_file	Faylkaasi ma aha kayd JSON ah oo furayaasha.
+msg_not_a_copy	Faylkaasi maaha akoon Ghal Bol.
 msg_reveal_key_warning	Qof kasta oo haysta furahan wuu maamuli karaa aqoonsigan.
 msg_password_changed	Erayga sirta waa la beddelay. Dhoofi kayd cusub. Kaydadkii hore weli waxay isticmaalaan erayga sirta ee hore.
 msg_enter_current_and_new	Qor erayga sirta ee hadda iyo mid cusub.
@@ -261,12 +245,9 @@ msg_could_not_start_join	Ku biirista lama bilaabi karin.
 msg_joined	Waa lagu biiray {key}
 msg_contact_added	Xiriirka waa la daray
 msg_added	Waa la daray
-msg_removed	Waa laga saaray
-msg_renamed	Magaca waa la beddelay
 msg_blocked	Waa la xannibay
-msg_unblocked	Xannibaadda waa laga qaaday
-msg_open_chat_first	Marka hore fur sheeko, kadibna beddel magaca ama ka saar xiriirkaas.
 msg_invitation_link_empty	Xiriirka casuumaddu waa madhan yahay.
+msg_own_invitation	Tani waa casuumaddaada. U dir qofka aad rabto inaad la hadasho.
 msg_invitation_copied	Casuumadda waa la koobiyay
 msg_invitation_copied_join	Casuumadda waa la koobiyay. Ku dheji qalabka kale hoostiisa Ku biir.
 msg_public_key_copied	Furaha guud waa la koobiyay
@@ -284,6 +265,7 @@ msg_empty_picture	Sawirku waa madhan yahay.
 msg_file_path_not_allowed	Jidka faylkaas lama oggola.
 msg_chosen_file_too_large	Faylka la doortay wuxuu ka weyn yahay {mb} MB
 msg_file_queued	Faylka waa la safeeyay
+msg_no_app_for_file	Ma jiro app qalabkan ku jira oo furi kara faylkan.
 msg_downloading	Waa la soo dejinayaa
 msg_resent	Dib ayaa loo diray
 msg_opened	Waa la furay
@@ -387,6 +369,7 @@ copy	Koobi
 edit	Wax ka beddel
 edited	Wax laga beddelay
 not_signed	Aan la saxiixin
+not_signed_why	Fariintan saxiix ma leh, sidaas darteed qofna ma caddayn karo hadhow cidda qortay. Badanaa waxay ka dhigan tahay in laga soo diray nooc hore oo Ghal Bol ah.
 pin	Ku dheji
 unpin	Ka fuji
 delete_for_me	Iiga tirtir
@@ -407,5 +390,67 @@ report_body	U qor {email} waxa dhacay. Qofkan waad xannibi kartaa sidoo kale.
 problem_nav	Ghal Bol cillad ayaa ku dhacday — dir warbixin
 problem_body	Warbixintu waxay sheegaysaa meesha uu app-ku ku fashilmay. Kuma jiraan farriimo, magacyo ama furayaal.
 
+# ——— Copies of the account ———
+copy_settings	Soo celinta akoonkaaga
+copy_title	Haddii aad lumiso aaladdan ama aad ka saarto abka
+copy_intro	Akoonkaaga iyo xiriirradaadu halkan oo keliya ayay ku jiraan. Cid kale ma hayso, xataa annagu ma hayno. Hayso koobi si aad u soo ceshato.
+copy_google	Koobi ku jira kaydkaaga Google
+copy_google_body	Iskiis ayuu u soo noqdaa marka aad Ghal Bol mar kale rakibto.
+copy_need	Waxaad u baahan tahay
+copy_google_need	Erayga sirta ee Ghal Bol, akoon Google, iyo qufulka shaashadda ee telefoonkan.
+copy_who	Yaa heli kara
+copy_google_who	Google way haysaa koobiga laakiin ma furi karto. Google way arki kartaa inaad isticmaasho Ghal Bol.
+copy_know	Way fiican tahay inaad ogaato
+copy_google_know	Telefoonku iskiis ayuu koobiga u sameeyaa, ugu badnaan dhowrkii saacadoodba mar.
+copy_file	Fayl aad adigu haysato
+copy_file_body	Waxaad ku kaydisaa meeshaad rabto, tusaale ahaan kombiyuutar ama USB.
+copy_file_need	Faylka iyo erayga sirta ee Ghal Bol. Wuxuu sidoo kale ka shaqeeyaa telefoon kale ama kombiyuutar.
+copy_file_who	Kaliya qof haysta faylka iyo eraygaaga sirta labadaba.
+copy_file_know	Dadka aad hadhow ku darto kuma jiraan. Mararka qaarkood kaydi fayl cusub.
+copy_messages	Ku dar fariimahaaga
+copy_messages_body	Haddii aanay wada geli karin, kuwa ugu cusub ayaa la hayaa. Sawirrada iyo fariimaha codku kuma jiraan koobiga. Fariin qof walba laga tirtiray way ku sii jirtaa ilaa koobiga xiga.
+copy_advice	Ma hubtid? Labadaba qaado. Haddii mid lumo, kan kale wali waad haysataa.
+copy_password	Xusuusnow eraygaaga sirta. Waad u baahan tahay si aad koobi u furto.
+copy_later	Waqti kasta waad ka beddeli kartaa Dejinta.
+copy_keep	Hay koobigayga
+copy_none	Ku sii wad koobi la'aan
+copy_none_title	Ku sii wad koobi la'aan?
+copy_none_body	Haddii aaladdani lunto ama jabto, ama abka la saaro, akoonkaaga iyo xiriirradaadu way baxaan. Waxaad ku bilaabaysaa akoon cusub, xiriirradaaduna waa inay mar kale ku daraan. Qofna kuuma soo celin karo, xataa annagu ma awoodno.
+copy_go_back	Dib u noqo oo dooro koobi
+copy_saved	Markii ugu dambaysay ee la kaydiyey: {when}
+copy_never	Weli waxba lama kaydin
+copy_no_lock	Telefoonkan ku samee qufulka shaashadda. La'aantiis, koobi uma tago Google.
+copy_new_contacts	Xiriirrada la daray tan iyo markaas: {n}. Kuma jiraan faylkaas.
+copy_save_file	Kaydi fayl cusub
+copy_settings_note	Koobi kasta wuxuu ku furmaa oo keliya erayga sirta ee aad lahayd markii la sameeyey.
+copy_explain	Akhri waxa mid walba qabto
+copy_welcome	Ku soo dhawoow mar kale
+copy_found	Waxaan akoonkaaga ka helnay kaydkaaga Google. Geli erayga sirta ee Ghal Bol si aad u furto.
+copy_file_found	Kani waa faylka akoonkaaga. Geli erayga sirta ee aad lahayd markii aad kaydisay.
+copy_open	Fur akoonkayga
+copy_use_file	Isticmaal faylka akoonkayga
+copy_new_account	Ku bilow akoon cusub
+old_ask	Soo celi fariimihii hore
+old_ask_body	Ma lumisay fariimaha sheekadan, tusaale ahaan maxaa yeelay app-ka ayaad mar kale rakibtay? Qofka kale ayaa kuu soo diri kara haddii uu oggolaado. Sawirrada iyo fariimaha codka ma soo noqdaan. Fariimaha aad adiga oo keliya iska tirtirtay way soo noqdaan.
+old_ask_text	Fariimihii hore way iga lumeen. Ma ii soo diri kartaa sheekadeennii mar kale?
+msg_old_waiting	Jawaabta ayaa la sugayaa
+old_tap	Taabo si aad uga jawaabto
+old_send	Dir fariimihii hore
+old_send_body	Qofkani wuxuu codsanayaa dhammaan fariimaha sheekadan. Marka hore hubi inuu run ahaantii isaga yahay, tusaale ahaan wicitaan: qof kale ayaa laga yaabaa inuu isticmaalayo telefoonkiisa ama akoonkiisa.
+old_sent	Fariimihii hore waa la diray
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol wuu shidan yahay — waad heli kartaa farriimo iyo wicitaanno
+
+# ——— First start ———
+first_start_note	App-ka waa la diyaarinayaa. Tani waxay lagama maarmaan tahay oo keliya kadib rakibidda ama cusboonaysiinta.
+
+# ——— A newer version of the Linux package ———
+update_ready	Nooc cusub ayaa diyaar ah: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Qofka kale kuma maqli karo. Taabo si aad u oggolaato makarafoonka.
+
+# ——— Show only this chat ———
+only_chat	Muuji sheekadan oo keliya
+only_chat_line	Sheekadan oo keliya ayaa furan. Wax kasta oo kale waxay u baahan yihiin eraygaaga sirta ah.

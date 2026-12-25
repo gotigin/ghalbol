@@ -8,7 +8,6 @@ blocked_short	Útilokaðir
 delivery_short	Afhending
 app_log	Atvikaskrá
 private_key	Einkalykill
-backup_short	Öryggisafrit
 password_short	Lykilorð
 about_short	Um
 language	Tungumál
@@ -21,6 +20,7 @@ accept	Svara
 mute	Þagga
 end_call	Ljúka símtali
 block	Útiloka
+unblock	Aflétta útilokun
 voice_note	Talskilaboð
 choose_file_short	Velja skrá
 send	Senda
@@ -30,6 +30,9 @@ chats	Spjall
 invite	Bjóða
 settings	Stillingar
 remove	Fjarlægja
+rename	Endurnefna
+remove_contact	Fjarlægja tengilið
+remove_contact_body	{name} verður ekki lengur í tengiliðunum þínum. Skilaboðin verða áfram í þessu tæki.
 share	Deila boði
 paste	Líma boðstengil
 paste_body	Límdu ghalbol://- eða https://ghalbol.com/connect/-tengil.
@@ -45,31 +48,22 @@ delivery	Afhendingargeymsla
 log	Atvikaskrá
 key	Einkalykill
 key_body	Sláðu inn lykilorð forritsins hér fyrir neðan og birtu svo lykilinn. Gerðu þetta aðeins þar sem enginn sér til.
-backup	Flytja út öryggisafrit
-backup_body	Vistar dulkóðuðu lyklageymsluna. Þú þarft samt lykilorð forritsins til að opna hana á öðru tæki.
 password	Breyta lykilorði
 password_body	Sláðu inn núverandi lykilorð forritsins og svo nýja lykilorðið tvisvar. Eldri öryggisafrit nota áfram gamla lykilorðið, svo flyttu út nýtt öryggisafrit eftir þetta.
 about	Um Ghal Bol
 about_body	Spjallforrit með dulkóðun enda á milli. Hvert tæki geymir sinn eigin spjallferil.
 no_status	Engin staða valin
-save_backup	Vistaðu öryggisafritið
-save_backup_body	Vistaðu dulkóðaða öryggisafritið áður en þú notar spjallið.
 back	Til baka
 join_go	Tengjast
 add_go	Bæta við tengilið
 add_short	Bæta við
-toggle	Víxla útilokun
 refresh	Endurnýja
 show_key	Sýna lykil
-save	Vista öryggisafrit
 change	Breyta lykilorði
 save_status	Vista stöðu
 speaker	Hátalari
 speaker_off	Slökkt á hátalara
 call_direct	Beint
-must_save	Vistaðu öryggisafritið áður en þú heldur áfram.
-enter_password	Sláðu fyrst inn lykilorð forritsins fyrir þetta öryggisafrit.
-choose_file	Veldu skrá með öryggisafriti lyklageymslu.
 press_back_again_exit	Ýttu aftur á Til baka til að hætta
 added	Tengilið bætt við
 saved_prefix	Vistað
@@ -77,7 +71,8 @@ create_identity	Búa til auðkenni
 import_identity	Flytja inn auðkenni
 hint_unlock	Sláðu inn lykilorðið til að opna þetta tæki.
 hint_unlock_long	Sláðu inn lykilorðið til að opna þetta tæki. Lykilorð forritsins dulkóðar auðkennið þitt á þessu tæki og er aldrei sent á netþjón.
-hint_create	Veldu lykilorð og reiknirit. Lykilorð forritsins dulkóðar auðkennið þitt á þessu tæki og er aldrei sent á netþjón.
+hint_create	Veldu lykilorð. Lykilorð forritsins dulkóðar auðkennið þitt á þessu tæki og er aldrei sent á netþjón.
+advanced	Ítarlegt
 hint_import_key	Límdu einkalykil og veldu reiknirit hans (secp256k1, ed25519 eða ecdsa-p256).
 import_existing_key	Flytja inn fyrirliggjandi lykil
 create_new_identity	Búa til nýtt auðkenni
@@ -89,15 +84,10 @@ unlock_with_biometrics	Opna með lífkennum
 forgot_password	Gleymdirðu lykilorðinu?
 delete_identity	Eyða auðkenni af þessu tæki
 delete_identity_warning	Þetta eyðir auðkenninu þínu af þessu tæki. Án einkalykilsins og reikniritsins er aldrei aftur hægt að opna skilaboðin þín og tengiliði. Vistaðu fyrst lykilinn og reikniritið.
-import_keystore_backup	Flytja inn öryggisafrit lyklageymslu
-import_backup_body	Límdu allt JSON-efni lyklageymslunnar (skráin sem var vistuð sem ghalbol-keystore.json). Notaðu sama lykilorð forritsins og á opnunarskjánum.
-import	Flytja inn
-choose_keystore_backup	Veldu öryggisafrit lyklageymslunnar
 still_unlocking	Enn að opna…
 unlocking	Opnar…
 waiting_for_biometrics	Bíður eftir lífkennum…
 locked_hint	Sláðu inn lykilorðið til að sýna spjallið. Nettengingin helst virk.
-save_backup_first_body	Þetta auðkenni er aðeins til á þessu tæki þar til þú flytur út dulkóðað öryggisafrit. Vistaðu það og geymdu skrána og lykilorð forritsins saman.
 search_contacts	Leita í tengiliðum…
 no_chats_yet	Ekkert spjall enn
 no_chats_body	Skannaðu QR eða límdu boð til að hefja 1:1 spjall.
@@ -120,6 +110,12 @@ file	Skrá
 downloaded	Sótt
 downloading	Sækir…
 tap_download	Ýttu á Sækja
+file_waiting	Beðið eftir að {name} tengist
+file_no_direct	Beðið eftir beinni tengingu
+file_paused	Í bið
+pause	Setja í bið
+resume	Halda áfram
+cancel	Hætta við
 playing	Spilar
 voice_note_secs	Talskilaboð  {secs} s
 voice_note_progress	Talskilaboð  {elapsed} / {total}
@@ -128,8 +124,6 @@ unmute	Kveikja á hljóði
 send_a_file	Senda skrá
 joining	Tengist…
 nav_blocked	Útilokaðir tengiliðir — fólk sem þú útilokaðir á þessu tæki
-contacts_help_no_chat	Opnaðu fyrst spjall til að endurnefna eða fjarlægja þann tengilið. Sláðu inn nýtt nafn í Birtingarnafn og ýttu á Vista til að endurnefna; skildu nafnið eftir autt og ýttu á Vista til að fjarlægja.
-contacts_help_open_chat	Opið spjall: {key}\nSláðu inn nýtt nafn í Birtingarnafn → Vista til að endurnefna.\nHreinsaðu nafnið og ýttu á Vista til að fjarlægja.
 show_qr_invitation	Sýna QR-boð
 copy_invitation_link	Afrita boðstengil
 copy_public_key	Afrita dreifilykil
@@ -146,9 +140,7 @@ display_name_title	Birtingarnafn í boðum
 display_name_help	Valfrjálst nafn sem gestir sjá þegar þeir skanna QR-kóðann þinn. Vistað á þessu tæki.
 your_name_optional	Nafnið þitt (valfrjálst)
 save_display_name	Vista birtingarnafn
-backup_title	Öryggisafrit og einkalykill
 nav_show_key	Sýna einkalykil
-nav_export_backup	Flytja út öryggisafrit
 nav_change_password	Breyta lykilorði
 enable_biometric_unlock	Kveikja á opnun með lífkennum
 disable_biometric_unlock	Slökkva á opnun með lífkennum
@@ -161,7 +153,7 @@ language_body	Veldu tungumál forritsins. Heiti tungumála á eigin máli þurfa
 current_password	Núverandi lykilorð
 new_password	Nýtt lykilorð
 confirm_new_password	Staðfesta nýtt lykilorð
-paste_keystore_backup	Líma JSON-öryggisafrit lyklageymslu
+public_key	Dreifilykill
 display_name	Birtingarnafn
 custom_status	Eigin staða
 status_available	Til taks
@@ -190,7 +182,6 @@ notify_update_body	Uppfærslan lokaði Ghal Bol. Ýttu hér til að opna forriti
 biometric_prompt_title	Opna Ghal Bol
 biometric_prompt_subtitle	Staðfestu með lífkennum
 biometric_use_password	Nota lykilorð
-fmt_error_detail	{reason} ({detail})
 err_camera	Ekki var hægt að nota myndavélina.
 err_video	Ekki var hægt að senda eða sýna myndskeið.
 err_sound	Ekki var hægt að taka upp eða spila hljóð.
@@ -216,14 +207,7 @@ msg_key_other_identity	Þessi einkalykill tilheyrir öðru auðkenni.
 msg_biometric_not_available	Opnun með lífkennum er ekki í boði.
 msg_biometric_enabled	Kveikt á opnun með lífkennum. Þú getur opnað af auðkennisskjánum.
 msg_identity_deleted	Auðkenni eytt af þessu tæki
-msg_backup_imported	Öryggisafrit flutt inn
-msg_backup_saved_path	Vistað: {path}. Geymdu þessa skrá og lykilorð forritsins. Eldri öryggisafrit nota áfram lykilorðið sem þau voru flutt út með.
-msg_backup_saved_downloads	Vistað í Niðurhal sem ghalbol-keystore.json (einnig geymt í skrám forritsins). Geymdu þessa skrá og lykilorð forritsins. Eldri öryggisafrit nota áfram lykilorðið sem þau voru flutt út með.
-msg_backup_file_too_large	Öryggisafritið er stærra en {mb} MB
-msg_backup_paste_too_large	Límda öryggisafritið er stærra en {mb} MB
-msg_paste_keystore_backup	Límdu JSON-öryggisafrit lyklageymslunnar.
-msg_not_a_backup_json	Þetta lítur ekki út eins og JSON-öryggisafrit af lyklageymslu Ghal Bol.
-msg_not_a_backup_file	Þessi skrá er ekki JSON-öryggisafrit lyklageymslu.
+msg_not_a_copy	Þessi skrá er ekki Ghal Bol-reikningur.
 msg_reveal_key_warning	Hver sem hefur þennan lykil getur stjórnað þessu auðkenni.
 msg_password_changed	Lykilorði breytt. Flyttu út nýtt öryggisafrit. Eldri öryggisafrit nota áfram gamla lykilorðið.
 msg_enter_current_and_new	Sláðu inn núverandi lykilorð og nýtt lykilorð.
@@ -243,12 +227,9 @@ msg_could_not_start_join	Ekki tókst að hefja tengingu.
 msg_joined	Tengt við {key}
 msg_contact_added	Tengilið bætt við
 msg_added	Bætt við
-msg_removed	Fjarlægt
-msg_renamed	Endurnefnt
 msg_blocked	Útilokað
-msg_unblocked	Útilokun aflétt
-msg_open_chat_first	Opnaðu fyrst spjall og endurnefndu eða fjarlægðu svo tengiliðinn.
 msg_invitation_link_empty	Boðstengillinn er auður.
+msg_own_invitation	Þetta er þitt eigið boð. Sendu það til þess sem þú vilt tala við.
 msg_invitation_copied	Boð afritað
 msg_invitation_copied_join	Boð afritað. Límdu það á hinu tækinu undir Tengjast.
 msg_public_key_copied	Dreifilykill afritaður
@@ -266,6 +247,7 @@ msg_empty_picture	Myndin er auð.
 msg_file_path_not_allowed	Þessi skráarslóð er ekki leyfð.
 msg_chosen_file_too_large	Valda skráin er stærri en {mb} MB
 msg_file_queued	Skrá í biðröð
+msg_no_app_for_file	Ekkert forrit í þessu tæki getur opnað þessa skrá.
 msg_downloading	Sækir
 msg_resent	Sent aftur
 msg_opened	Opnað
@@ -365,6 +347,7 @@ copy	Afrita
 edit	Breyta
 edited	Breytt
 not_signed	Óundirritað
+not_signed_why	Þessi skilaboð eru ekki undirrituð, svo enginn getur síðar sannað hver skrifaði þau. Oftast þýðir það að þau voru send úr eldri útgáfu af Ghal Bol.
 pin	Festa
 unpin	Losa
 delete_for_me	Eyða hjá mér
@@ -385,5 +368,67 @@ report_body	Skrifaðu til {email} hvað gerðist. Þú getur líka lokað á vi�
 problem_nav	Vandamál kom upp í Ghal Bol — senda skýrslu
 problem_body	Skýrslan segir hvar forritið bilaði. Í henni eru engin skilaboð, nöfn eða lyklar.
 
+# ——— Copies of the account ———
+copy_settings	Að fá reikninginn aftur
+copy_title	Ef þú týnir tækinu eða fjarlægir forritið
+copy_intro	Reikningurinn þinn og tengiliðir eru aðeins til hér. Enginn annar hefur þá, ekki einu sinni við. Geymdu afrit svo þú getir fengið þá aftur.
+copy_google	Afrit í Google-öryggisafritinu þínu
+copy_google_body	Kemur sjálfkrafa aftur þegar þú setur Ghal Bol upp á ný.
+copy_need	Það sem þú þarft
+copy_google_need	Ghal Bol-lykilorðið þitt, Google-reikning og skjálás á þessum síma.
+copy_who	Hver gæti komist í það
+copy_google_who	Google geymir afritið en getur ekki opnað það. Google sér að þú notar Ghal Bol.
+copy_know	Gott að vita
+copy_google_know	Síminn gerir afritið sjálfur, í mesta lagi á nokkurra klukkustunda fresti.
+copy_file	Skrá sem þú geymir
+copy_file_body	Þú vistar hana þar sem þú vilt, til dæmis á tölvu eða USB-lykli.
+copy_file_need	Skrána og Ghal Bol-lykilorðið þitt. Virkar líka á öðrum síma eða tölvu.
+copy_file_who	Aðeins sá sem hefur bæði skrána og lykilorðið þitt.
+copy_file_know	Fólk sem þú bætir við síðar er ekki í henni. Vistaðu nýja skrá af og til.
+copy_messages	Taka skilaboðin með
+copy_messages_body	Ef allt kemst ekki fyrir haldast þau nýjustu. Myndir og talskilaboð eru ekki í afritinu. Skilaboð sem var eytt fyrir alla eru þar fram að næsta afriti.
+copy_advice	Ertu ekki viss? Veldu bæði. Ef annað týnist áttu enn hitt.
+copy_password	Mundu lykilorðið þitt. Þú þarft það til að opna afrit.
+copy_later	Þú getur breytt þessu hvenær sem er í Stillingum.
+copy_keep	Geyma afritið mitt
+copy_none	Halda áfram án afrits
+copy_none_title	Halda áfram án afrits?
+copy_none_body	Ef tækið týnist eða bilar, eða ef forritið er fjarlægt, eru reikningurinn og tengiliðirnir horfnir. Þú byrjar með nýjan reikning og tengiliðirnir þurfa að bæta þér við aftur. Enginn getur sótt þá fyrir þig, ekki einu sinni við.
+copy_go_back	Fara til baka og velja afrit
+copy_saved	Síðast vistað: {when}
+copy_never	Ekkert vistað enn
+copy_no_lock	Settu skjálás á þennan síma. Án hans fer ekkert afrit til Google.
+copy_new_contacts	Tengiliðir sem bæst hafa við síðan: {n}. Þeir eru ekki í þeirri skrá.
+copy_save_file	Vista nýja skrá
+copy_settings_note	Hvert afrit opnast aðeins með lykilorðinu sem þú hafðir þegar það var gert.
+copy_explain	Lesa hvað hvort um sig gerir
+copy_welcome	Velkomin aftur
+copy_found	Við fundum reikninginn þinn í Google-öryggisafritinu. Sláðu inn Ghal Bol-lykilorðið þitt til að opna hann.
+copy_file_found	Þetta er reikningsskráin þín. Sláðu inn lykilorðið sem þú hafðir þegar þú vistaðir hana.
+copy_open	Opna reikninginn minn
+copy_use_file	Nota reikningsskrána mína
+copy_new_account	Byrja með nýjan reikning
+old_ask	Fá gömul skilaboð aftur
+old_ask_body	Týndust skilaboðin í þessu spjalli, til dæmis af því að þú settir forritið upp aftur? Hinn aðilinn getur sent þér þau ef hann samþykkir. Myndir og raddskilaboð koma ekki aftur. Skilaboð sem þú eyddir aðeins hjá þér koma aftur.
+old_ask_text	Gömlu skilaboðin mín eru horfin. Geturðu sent mér spjallið okkar aftur?
+msg_old_waiting	Beðið eftir svari
+old_tap	Ýttu til að svara
+old_send	Senda gömul skilaboð
+old_send_body	Þessi manneskja biður um öll skilaboð í þessu spjalli. Gakktu fyrst úr skugga um að þetta sé í raun hún, til dæmis með símtali: einhver annar gæti verið að nota síma hennar eða reikning.
+old_sent	Gömul skilaboð send
+
 # ——— Android: the notice of the background service ———
 notify_on	Kveikt er á Ghal Bol — þú getur tekið á móti skilaboðum og símtölum
+
+# ——— First start ———
+first_start_note	Verið er að undirbúa forritið. Þess þarf aðeins eftir uppsetningu eða uppfærslu.
+
+# ——— A newer version of the Linux package ———
+update_ready	Ný útgáfa er tilbúin: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Hinn aðilinn heyrir ekki í þér. Ýttu til að leyfa hljóðnemann.
+
+# ——— Show only this chat ———
+only_chat	Sýna aðeins þetta spjall
+only_chat_line	Aðeins þetta spjall er opið. Allt annað krefst lykilorðsins þíns.

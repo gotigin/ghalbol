@@ -1,7 +1,8 @@
 //! App methods (Makepad shell).
 use makepad_widgets::*;
 use ghalbol_core::chat_time;
-use ghalbol_core::host::{self, RosterEntry};
+use ghalbol_core::host::{self, FileStanding, RosterEntry};
+use crate::app_call::AfterQuestion;
 use crate::App;
 use crate::app_message::Fresh;
 use crate::chat_helpers::*;
@@ -11,44 +12,9 @@ use crate::i18n;
 
 impl App {
 
-    pub(crate) fn open_import_backup_sheet(&mut self, cx: &mut Cx) {
-        self.pull_password(cx);
-        let lang = self.lang.clone();
-        if self.password.is_empty() {
-            self.show_identity_status(cx, &i18n::phrase(&lang, "enter_password"));
-            return;
-        }
-        self.paste.clear();
-        self.show_sheet(
-            cx,
-            "import_backup",
-            &i18n::tr("import_keystore_backup"),
-            i18n::tr("import_backup_body"),
-            &i18n::tr("import"),
-        );
-        self.ui.text_input(cx, ids!(paste_input)).set_text(cx, "");
-    }
-
-    pub(crate) fn finish_import_backup(&mut self, cx: &mut Cx, session: host::UnlockedSession) {
-        self.password.clear();
-        let pk = session.public_key_hex.clone();
-        let ns = session.app_namespace.clone();
-        self.session = Some(session);
-        self.page.clear();
-        self.show_hub(cx, &pk, "Backup imported");
-        let _ = crate::bg_jobs::start_network_bg(ns);
-    }
-
     pub(crate) fn close_sheet(&mut self, cx: &mut Cx) {
-        let lang = self.lang.clone();
-        if self.needs_backup {
-            self.show_sheet(
-                cx,
-                "backup",
-                &i18n::phrase(&lang, "save_backup"),
-                i18n::phrase(&lang, "save_backup_body"),
-                &i18n::phrase(&lang, "save"),
-            );
+        if self.must_choose_copies {
+            self.open_page(cx, "copies");
             return;
         }
         if self.page == "scan" {
@@ -98,14 +64,14 @@ impl App {
             self.paste = paste;
         }
         let pk = self.ui.text_input(cx, ids!(pk_input)).text();
-        if !pk.is_empty() {
+        if !pk.is_empty() || self.page == "password" {
             self.add_pk = pk;
         }
         let alias = self.ui.text_input(cx, ids!(alias_input)).text();
         if !alias.is_empty()
             || self.page == "about"
             || self.page == "password"
-            || self.page == "contacts"
+            || self.page == "rename"
         {
             self.add_alias = alias;
         }
@@ -130,33 +96,10 @@ impl App {
                     Err("Could not start join.".into())
                 }
             }
-            "contacts" => {
-                let pk = self.sheet_peer.trim().to_string();
-                if pk.is_empty() {
-                    Err("Open a chat first, then rename or remove that contact.".into())
-                } else if self.add_alias.trim().is_empty() {
-                    host::remove_contact(&ns, &pk).map(|()| "Removed".into())
-                } else {
-                    host::rename_contact(&ns, &pk, self.add_alias.trim())
-                        .map(|()| "Renamed".into())
-                }
-            }
-            "blocked" => {
-                let roster = host::list_roster(&ns).unwrap_or_default();
-                match contact_to_block(&roster, &self.add_pk) {
-                    Some(contact) => {
-                        let blocked = contact.is_blocked;
-                        host::set_blocked(&ns, &contact.public_key_hex, !blocked).map(|()| {
-                            if blocked {
-                                "Unblocked".into()
-                            } else {
-                                "Blocked".into()
-                            }
-                        })
-                    }
-                    None => Err(i18n::tr("no_matches")),
-                }
-            }
+            "rename" | "remove_contact" => match self.contact_sheet_go(cx, &page) {
+                Ok(()) => return,
+                Err(e) => Err(e),
+            },
             "about" => {
                 let status = self.add_alias.trim().to_string();
                 self.save_availability(&status)
@@ -180,6 +123,7 @@ impl App {
             }
             "log" => Ok(String::new()),
             "report" | "problem" => self.send_mail_sheet(cx, &page),
+            "old_ask" | "old_send" => self.answer_old_messages_sheet(&page),
             "invite" => {
                 let link = self.paste.trim();
                 if link.is_empty() {
@@ -205,21 +149,14 @@ impl App {
                 }
                 msg
             }
-            "backup" => self.save_backup(),
-            "import_backup" => {
-                self.pull_password(cx);
-                match self.import_backup_from_paste() {
-                    Ok(session) => {
-                        self.finish_import_backup(cx, session);
-                        return;
-                    }
-                    Err(e) => Err(e),
-                }
+            "copies" | "no_copy" => {
+                self.answer_copies_page(cx, &page);
+                return;
             }
             "password" => {
                 let current = self.paste.trim();
-                let new_password = self.add_alias.trim();
-                let confirm = self.add_pk.trim();
+                let new_password = self.add_pk.trim();
+                let confirm = self.add_alias.trim();
                 if current.is_empty() || new_password.is_empty() {
                     Err("Enter the current password and a new password.".into())
                 } else if new_password != confirm {
@@ -265,14 +202,12 @@ impl App {
                     });
                     self.sync_sheet_body_text(cx, &msg);
                     self.key_shown = page == "key";
-                } else if page == "backup" {
-                    self.finish_backup(cx, msg);
                 } else {
-                    if page == "contacts" {
-                        self.set_open_peer(cx, String::new());
-                        self.roster_ver = u64::MAX;
-                    }
                     self.close_sheet(cx);
+                    if page.starts_with("old_") {
+                        self.chat_rev = 0;
+                        self.refresh_transcript(cx);
+                    }
                 }
             }
             Err(e) => {
@@ -304,6 +239,9 @@ impl App {
         // The microphone is the call's: a note would also be heard by the other person.
         if self.call_open {
             self.show_chat_error(cx, i18n::tr("msg_microphone_unavailable"));
+            return;
+        }
+        if self.ask_first(true, false, AfterQuestion::VoiceNote) {
             return;
         }
         match host::voice_note_toggle() {
@@ -450,7 +388,7 @@ impl App {
         }
         self.chat_menu_open = open;
         if open {
-            self.sync_contact_hide_address(cx);
+            self.sync_contact_rows(cx);
             self.ui
                 .view(cx, ids!(chat_menu))
                 .set_scroll_pos(cx, dvec2(0.0, 0.0));
@@ -459,35 +397,14 @@ impl App {
         self.ui.view(cx, ids!(chat_col)).redraw(cx);
     }
 
-    /// "Hide my address" in the ⋮ menu, for the open contact. People outside the contacts never see
-    /// the address, so there is nothing to switch for them; they can be added instead.
-    pub(crate) fn sync_contact_hide_address(&mut self, cx: &mut Cx) {
-        let contact = host::list_roster(&self.namespace)
-            .unwrap_or_default()
-            .into_iter()
-            .find(|r| r.is_known && peer_public_key_eq(&r.public_key_hex, &self.open_peer));
-        self.ui
-            .widget(cx, ids!(menu_hide_address))
-            .set_visible(cx, contact.is_some());
-        self.ui
-            .widget(cx, ids!(menu_add_button))
-            .set_visible(cx, contact.is_none());
-        if let Some(c) = contact {
-            self.ui
-                .check_box(cx, ids!(contact_hide_address_switch))
-                .set_active(cx, c.hide_address, Animate::No);
-            let warning = format!("{}: {}", c.title, i18n::tr("hide_address_warning"));
-            self.ui
-                .text_input(cx, ids!(contact_hide_address_warning_lbl))
-                .set_text(cx, &warning);
-        }
-    }
-
     pub(crate) fn open_languages(&mut self, cx: &mut Cx) {
+        if self.shows_only_chat() {
+            return;
+        }
         if !self.history_suppress {
             self.hub_history.replace_top(self.hub_snapshot());
         }
-        self.page = "lang".into();
+        self.start_sheet_page(cx, "lang");
         let lang_title = i18n::tr("language");
         let lang_body = i18n::tr("language_body");
         let (lang_title_sync, lang_body_sync) = (lang_title.clone(), lang_body.clone());
@@ -495,6 +412,7 @@ impl App {
             mod.state.sheet_title = #(lang_title)
             mod.state.sheet_body = #(lang_body)
             mod.state.languages = []
+            mod.state.people = []
             ui.hub_view.set_visible(false)
             ui.sheet_view.set_visible(true)
             true
@@ -522,8 +440,8 @@ impl App {
         }
         script_eval!(cx, { ui.sheet_copy.render() });
         self.sync_sheet_copy_text(cx, &lang_title_sync, &lang_body_sync);
-        // A tap on a language is the whole choice: no button of the page before stays.
-        self.ui.widget(cx, ids!(sheet_action)).set_visible(cx, false);
+        self.show_copies_box(cx, "lang");
+        self.show_sheet_button(cx, self.keyboard_free);
         self.ui.widget(cx, ids!(invite_frame)).set_visible(cx, false);
         self.ui.widget(cx, ids!(scan_frame)).set_visible(cx, false);
         self.ui.widget(cx, ids!(paste_row)).set_visible(cx, false);
@@ -551,7 +469,8 @@ impl App {
         let action = splash_string(cx, action_val);
         let voice_mid_val = script_eval!(cx, { mod.state.play_voice_mid });
         let voice_mid = splash_string(cx, voice_mid_val);
-        if path.is_empty() {
+        // Files are not opened, saved, fetched or sent again in a chat that is only shown.
+        if path.is_empty() || (self.only_chat && action != "voice") {
             return;
         }
         let peer = self.open_peer.clone();
@@ -627,6 +546,8 @@ impl App {
         if let Some(mut photo) = self.ui.widget(cx, ids!(photo_full)).borrow_mut::<ChatPhoto>() {
             photo.show(cx, &path);
         }
+        // There is nothing worth saving before the photo itself has arrived.
+        self.ui.widget(cx, ids!(photo_save_button)).set_visible(cx, !host::is_small_copy(&path));
         self.open_photo = path;
         self.ui.label(cx, ids!(photo_note)).set_text(cx, "");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, false);
@@ -699,6 +620,17 @@ impl App {
         self.close_sheet(cx);
     }
 
+    /// Getting an account back brings its language along.
+    pub(crate) fn use_saved_language(&mut self, cx: &mut Cx) {
+        let Some(code) = host::ui_locale(&self.namespace).filter(|code| *code != self.lang) else {
+            return;
+        };
+        i18n::set_lang(&code);
+        self.lang = code;
+        self.apply_language(cx);
+        self.push_identity_copy(cx);
+    }
+
     pub(crate) fn apply_language(&self, cx: &mut Cx) {
         let lang = self.lang.as_str();
         let unlock = i18n::text(lang, i18n::Key::Unlock).to_string();
@@ -710,7 +642,6 @@ impl App {
         let delivery = i18n::text(lang, i18n::Key::Delivery).to_string();
         let log = i18n::text(lang, i18n::Key::AppLog).to_string();
         let key = i18n::text(lang, i18n::Key::PrivateKey).to_string();
-        let backup = i18n::text(lang, i18n::Key::Backup).to_string();
         let password = i18n::text(lang, i18n::Key::PasswordMenu).to_string();
         let about = i18n::text(lang, i18n::Key::About).to_string();
         let language = i18n::text(lang, i18n::Key::Language).to_string();
@@ -791,11 +722,10 @@ impl App {
             tx("display_name_title"),
             tx("display_name_help"),
         );
-        let (save_dn, backup_title, nav_key, nav_backup, nav_password) = (
+        let (save_dn, key_title, nav_key, nav_password) = (
             tx("save_display_name"),
-            tx("backup_title"),
+            tx("private_key"),
             tx("nav_show_key"),
-            tx("nav_export_backup"),
             tx("nav_change_password"),
         );
         let (bio_on, bio_off, secret_help) = (
@@ -807,12 +737,11 @@ impl App {
             (tx("nav_language"), tx("nav_delivery"), tx("nav_log"), tx("nav_about"));
         let (trust_text, trust_add, trust_block) =
             (tx("trust_unknown_text"), tx("add_short"), tx("block"));
-        let (show_label, back_label, bio_button, delete_label, import_label) = (
+        let (show_label, back_label, bio_button, delete_label) = (
             tx("show"),
             tx("back"),
             tx("unlock_with_biometrics"),
             tx("delete_identity"),
-            tx("import_keystore_backup"),
         );
         let (st_available, st_busy, st_away, st_call, st_clear) = (
             tx("status_available"),
@@ -823,6 +752,11 @@ impl App {
         );
         let secret_eye_label = show_label.clone();
         self.push_help_texts(cx);
+        self.push_copies_texts(cx);
+        self.ui.label(cx, ids!(message_unsigned)).set_text(cx, &tx("not_signed_why"));
+        self.push_contact_texts(cx);
+        self.push_only_chat_texts(cx);
+        self.ui.button(cx, ids!(menu_old_button)).set_text(cx, &tx("old_ask"));
         script_eval!(cx, {
             mod.state.t_download = #(t_download)
             mod.state.t_open = #(t_open)
@@ -832,7 +766,6 @@ impl App {
             ui.secret_eye.set_text(#(secret_eye_label))
             ui.biometric_button.set_text(#(bio_button))
             ui.delete_button.set_text(#(delete_label))
-            ui.import_backup_button.set_text(#(import_label))
             ui.back_button.set_text(#(back_label))
             ui.status_available.set_text(#(st_available))
             ui.status_busy.set_text(#(st_busy))
@@ -851,7 +784,7 @@ impl App {
             ui.display_name_title_lbl.set_text(#(dn_title))
             ui.display_name_help_lbl.set_text(#(dn_help))
             ui.save_display_name_button.set_text(#(save_dn))
-            ui.backup_title_lbl.set_text(#(backup_title))
+            ui.key_title_lbl.set_text(#(key_title))
             ui.biometric_enable_button.set_text(#(bio_on))
             ui.biometric_disable_button.set_text(#(bio_off))
             ui.secret_help_lbl.set_text(#(secret_help))
@@ -886,7 +819,6 @@ impl App {
             ui.delivery_button.set_text(#(delivery))
             ui.log_button.set_text(#(nav_log))
             ui.key_button.set_text(#(nav_key))
-            ui.backup_button.set_text(#(nav_backup))
             ui.password_button.set_text(#(nav_password))
             ui.about_button.set_text(#(nav_about))
             ui.language_button.set_text(#(nav_language))
@@ -925,7 +857,7 @@ impl App {
             ui.delivery_nav_button.set_text(#(nav_delivery))
             ui.invite_button_id.set_text(#(show_qr_full))
         });
-        let _ = (join_nav, scan_nav, delivery_nav, show_qr, blocked, log, key, backup, password);
+        let _ = (join_nav, scan_nav, delivery_nav, show_qr, blocked, log, key, password);
         let _ = (about, language, scan_file, contacts_menu);
         // Composer/mic/attach stay FA IconBtn glyphs — keep Key variants constructed
         // so catalogs stay complete without translating onto icon faces.
@@ -938,7 +870,7 @@ impl App {
     }
 
     pub(crate) fn sync_open_chat(&mut self, cx: &mut Cx) {
-        if self.session.is_none() || self.ui_locked {
+        if self.session.is_none() || self.ui_locked || self.only_chat {
             return;
         }
         let open_val = script_eval!(cx, { mod.state.open_gen });
@@ -999,12 +931,14 @@ impl App {
             self.refresh_transcript(cx);
         }
         if opened_room {
+            // A chat that was loaded while it was hidden (after a lock) is not at its end.
+            self.pin_chat_bottom(cx);
             self.record_hub_nav();
         }
     }
 
     /// Text that was typed for one contact must not be sent to the next: it waits in its own chat.
-    fn change_draft(&mut self, cx: &mut Cx, to: &str) {
+    pub(crate) fn change_draft(&mut self, cx: &mut Cx, to: &str) {
         let composer = self.ui.text_input(cx, ids!(composer));
         let typed = composer.text();
         if !self.open_peer.is_empty() && !typed.trim().is_empty() {
@@ -1045,7 +979,8 @@ impl App {
     /// Contact-trust banner (Add / Block) for the open peer — visible only while
     /// `is_known` is false. Chrome only; ack policy lives in `ghalbol_core`.
     pub(crate) fn sync_trust_banner(&mut self, cx: &mut Cx, roster: &[RosterEntry]) {
-        let unknown = !self.open_peer.is_empty()
+        let unknown = !self.only_chat
+            && !self.open_peer.is_empty()
             && roster
                 .iter()
                 .find(|r| peer_public_key_eq(&r.public_key_hex, &self.open_peer))
@@ -1098,7 +1033,9 @@ impl App {
         // sends. What arrives moves the view only if it was already near the end.
         let fresh = if room_changed { Fresh::default() } else { Fresh::of(&self.chat_rows, &page.lines) };
         let grew = fresh.count > 0 || page.lines.len() > self.chat_lines_len;
-        let follow = room_changed || fresh.own || (grew && self.chat_log_near_bottom(cx));
+        // A message may only get taller, such as a file that is paused or has arrived.
+        let at_end = self.message_menu.is_empty() && (self.pin.is_some() || self.chat_end.is_some());
+        let follow = room_changed || fresh.own || at_end || (grew && self.chat_log_near_bottom(cx));
         if !follow && fresh.count > 0 && page.has_more {
             // The oldest lines fell out of the window, which would move what is being read.
             self.window_limit = self.transcript_limit() + fresh.count;
@@ -1137,12 +1074,14 @@ impl App {
             }
             let mut bubble = bubble_of(&line, &peer_title);
             let mut earlier = String::new();
-            if !line.earlier.is_empty() && line.message_id == self.history_of {
+            if !line.message_id.is_empty() && line.message_id == self.history_of {
                 earlier = earlier_of(&self.lang, &line);
-                let written = day_and_clock(&self.lang, line.at_ms, line.edited_ms);
-                bubble.caption = format!("{} · {written}", i18n::tr("edited"));
-                if line.unsigned {
-                    bubble.caption = format!("{} · {}", i18n::tr("not_signed"), bubble.caption);
+                if !line.earlier.is_empty() {
+                    let written = day_and_clock(&self.lang, line.at_ms, line.edited_ms);
+                    bubble.caption = format!("{} · {written}", i18n::tr("edited"));
+                    if line.unsigned {
+                        bubble.caption = format!("{} · {}", i18n::tr("not_signed"), bubble.caption);
+                    }
                 }
             }
             let reactions = reactions_of(&line);
@@ -1184,7 +1123,7 @@ impl App {
                 line.audio_path.clone()
             } else if !line.local_path.is_empty() {
                 line.local_path.clone()
-            } else if line.kind == "attachment_offer" && !line.message_id.is_empty() {
+            } else if can_fetch(&line) {
                 line.message_id.clone()
             } else {
                 String::new()
@@ -1200,10 +1139,13 @@ impl App {
                 (line.resend_id.clone(), "resend".to_string())
             } else if line.kind == "voice" && !line.audio_path.is_empty() {
                 (open, "voice".to_string())
-            } else if line.kind == "attachment_offer" && line.local_path.is_empty() && !line.message_id.is_empty() {
+            } else if !line.photo.is_empty() {
+                (line.photo.clone(), "photo".to_string())
+            } else if matches!(line.transfer, Some(FileStanding::Moving(_))) && !line.outgoing {
+                // Holding the message offers pause and cancel.
+                (open, String::new())
+            } else if can_fetch(&line) {
                 (line.message_id.clone(), "fetch".to_string())
-            } else if line.is_photo {
-                (open, "photo".to_string())
             } else if line.kind == "attachment_offer" && !line.local_path.is_empty() {
                 (open, "file".to_string())
             } else if !open.is_empty() && line.kind != "text" {
@@ -1382,7 +1324,7 @@ impl App {
     /// The rows a chat gives up while the keyboard leaves little room.
     pub(crate) fn show_chat_rows(&mut self, cx: &mut Cx) {
         let roomy = !self.cramped;
-        self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, roomy);
+        self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, roomy && !self.only_chat);
         self.ui
             .widget(cx, ids!(older_button))
             .set_visible(cx, roomy && self.has_more);
@@ -1454,13 +1396,14 @@ impl App {
     pub(crate) fn drain_events(&mut self, cx: &mut Cx) {
         // Background jobs (Argon2 unlock, delivery RPC, password) finish here.
         self.apply_unlock_outcome(cx);
+        self.apply_copies_result(cx);
         if let Some(net) = crate::bg_jobs::take_start_network() {
             if let Err(e) = net {
-                self.show_call_line(cx, format!("Network: {e}"));
+                self.show_chat_error(cx, format!("Network: {e}"));
             }
         }
         // While locked, finished jobs keep their results until the app is opened.
-        if !self.ui_locked {
+        if !self.ui_locked && !self.only_chat {
             self.take_job_results(cx);
         }
         let mut dirty = false;
@@ -1511,6 +1454,16 @@ impl App {
         if self.ui_locked {
             return;
         }
+        // A reopened app asks for the password before it is marked as locked.
+        if self.session.is_some()
+            && !self.only_chat
+            && let Some(peer) = host::take_tapped_chat(&self.namespace)
+        {
+            if !self.page.is_empty() {
+                self.close_sheet(cx);
+            }
+            self.open_joined_peer_chat(cx, &peer);
+        }
         if self.page.is_empty() {
             // Roster only when contacts_version moved (refresh_roster no-ops otherwise).
             self.refresh_roster(cx);
@@ -1554,6 +1507,11 @@ impl App {
     }
 
     fn take_job_results(&mut self, cx: &mut Cx) {
+        if let Some(version) = crate::bg_jobs::take_update() {
+            let button = self.ui.button(cx, ids!(update_button));
+            button.set_text(cx, &i18n::trf("update_ready", &[("version", &version)]));
+            button.set_visible(cx, true);
+        }
         if let Some(job) = crate::bg_jobs::take_accept_invite() {
             self.apply_invite_join_result(cx, job.result, Some(&job.raw));
         }
@@ -1581,6 +1539,9 @@ impl App {
                     }
                 }
             }
+        }
+        if let Some(sent) = crate::bg_jobs::take_sent_file() {
+            self.show_attach_result(cx, sent);
         }
         if let Some(job) = crate::bg_jobs::take_attachment_fetch() {
             let note = match &job.result {
@@ -1638,11 +1599,27 @@ impl App {
     }
 
     /// The camera has one user: a video call keeps it.
-    pub(crate) fn start_qr_scan(&self) -> Result<(), String> {
+    pub(crate) fn start_qr_scan(&mut self) -> Result<(), String> {
         if self.call_open && self.call.view.video {
             return Err(i18n::tr("err_camera"));
         }
+        if self.ask_first(false, true, AfterQuestion::Scan) {
+            return Ok(());
+        }
         host::start_qr_scan()
+    }
+
+    /// The open scan page says what to do, or why there is no picture.
+    pub(crate) fn show_scan(&mut self, cx: &mut Cx, started: Result<(), String>) {
+        let msg = match started {
+            Ok(()) => i18n::tr("msg_point_camera"),
+            Err(e) => i18n::shown_error(&e),
+        };
+        script_eval!(cx, {
+            mod.state.sheet_body = #(msg.clone())
+            ui.sheet_copy.render()
+        });
+        self.sync_sheet_body_text(cx, &msg);
     }
 
     pub(crate) fn end_qr_scan_ui(&mut self) {
@@ -1669,6 +1646,9 @@ impl App {
 
     /// After a successful invite accept, land on Chats with the new room open.
     pub(crate) fn open_joined_peer_chat(&mut self, cx: &mut Cx, pk: &str) {
+        if self.only_chat {
+            return;
+        }
         self.set_hub_tab(cx, 0);
         let pk = canonical_peer_key(pk);
         self.set_open_peer(cx, pk.clone());
@@ -1714,6 +1694,7 @@ impl App {
             Err(e) => {
                 // Camera already stopped on Ready; offer Scan again on the sheet.
                 if self.page == "scan" {
+                    let e = i18n::shown_error(&e);
                     script_eval!(cx, {
                         mod.state.sheet_body = #(e.clone())
                         ui.sheet_copy.render()

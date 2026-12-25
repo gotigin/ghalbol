@@ -17,10 +17,10 @@
 //! English words (`{name}` where a value goes), so the text the code wrote is
 //! matched back to its key and the values carried over. A technical error with
 //! no key of its own is shown as its translated kind (`err_*`, see
-//! [`error_kind`]) with the English detail after it, for support.
+//! [`error_kind`]), in English too; the English detail goes to the app log.
 
 use std::collections::HashMap;
-use std::sync::{OnceLock, RwLock};
+use std::sync::{Mutex, OnceLock, RwLock};
 
 #[derive(Clone, Copy, Debug)]
 pub struct LanguageInfo {
@@ -535,24 +535,34 @@ pub fn shown(lang: &str, msg: &str) -> String {
 }
 
 /// An English error as the person reads it in `lang`: like [`shown`], and a
-/// technical error with no key of its own reads as its translated kind with
-/// the English detail after it (for support). Text that is already in
-/// `lang` stays as it is.
+/// technical error with no key of its own reads as its translated kind. The
+/// English detail goes to the app log. Text that is already in `lang` stays
+/// as it is.
 pub fn shown_error(lang: &str, msg: &str) -> String {
-    if let Some(text) = translate_status(lang, msg) {
-        return text;
-    }
-    if table_language(lang) == "en"
-        || !msg.chars().any(|c| c.is_alphabetic())
-        || is_native_text(lang, msg)
-    {
+    translate_status(lang, msg).unwrap_or_else(|| plain_kind(lang, msg))
+}
+
+/// The kind of a technical error in `lang`; anything else as it came.
+fn plain_kind(lang: &str, msg: &str) -> String {
+    if !msg.chars().any(|c| c.is_alphabetic()) || is_native_text(lang, msg) {
         return msg.to_string();
     }
     let kind = error_kind(msg);
     if kind == ErrorKind::NotAnError {
         return msg.to_string();
     }
-    tf(lang, "fmt_error_detail", &[("reason", &t(lang, kind.key())), ("detail", msg)])
+    log_detail(msg);
+    t(lang, kind.key())
+}
+
+/// Screens read the same error again and again; the log gets it once.
+fn log_detail(msg: &str) {
+    static LAST: Mutex<String> = Mutex::new(String::new());
+    let mut last = LAST.lock().unwrap_or_else(|e| e.into_inner());
+    if *last != msg {
+        crate::flow_log::warn("app", msg);
+        *last = msg.to_string();
+    }
 }
 
 /// A chat preview or call-history line the engine wrote ("Voice message
@@ -592,7 +602,7 @@ fn is_native_text(lang: &str, msg: &str) -> bool {
 }
 
 fn translate_status(lang: &str, msg: &str) -> Option<String> {
-    if table_language(lang) == "en" || !msg.chars().any(|c| c.is_alphabetic()) {
+    if !msg.chars().any(|c| c.is_alphabetic()) {
         return None;
     }
     if let Some(text) = translate_message(lang, msg, 2) {
@@ -640,7 +650,11 @@ fn translate_message(lang: &str, msg: &str, depth: u8) -> Option<String> {
         .into_iter()
         .map(|(name, value)| {
             let value = if depth > 0 {
-                translate_message(lang, &value, depth - 1).unwrap_or(value)
+                match translate_message(lang, &value, depth - 1) {
+                    Some(text) => text,
+                    None if name == "error" => plain_kind(lang, &value),
+                    None => value,
+                }
             } else {
                 value
             };

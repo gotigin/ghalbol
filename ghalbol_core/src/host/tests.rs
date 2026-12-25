@@ -58,13 +58,13 @@
         let exported = export_keystore(ns).unwrap();
         assert!(exported.contains("keystore") || exported.starts_with('{'));
 
-        let (https, app) = invite_links(&session.public_key_hex, Some("Ada")).unwrap();
+        let (https, app) = invite_links(PEER, Some("Ada")).unwrap();
         assert!(https.contains("ghalbol.com/connect/"));
         assert!(app.starts_with("ghalbol://connect/"));
 
         let other = "test.host.production.peer";
         let joined = accept_invite(other, &app).unwrap();
-        assert_eq!(joined, session.public_key_hex);
+        assert_eq!(joined, PEER);
         let roster = list_roster(other).unwrap();
         assert_eq!(roster.len(), 1);
         assert_eq!(roster[0].title, "Ada");
@@ -99,6 +99,87 @@
     }
 
     const PEER: &str = "0305b1b0d27745e0a38a7254ea100abc38857b51ded2ac7ea88d3063fb8da21784";
+
+    #[test]
+    fn your_own_invitation_adds_nobody() {
+        for algorithm in ["secp256k1", "ed25519", "ecdsa-p256"] {
+            let _iso = Isolate::new();
+            let ns = "test.host.own.invite";
+            let me = unlock_with_options(ns, "river lamp", Some(algorithm), None).unwrap();
+            let (https, app) = invite_links(&me.identity_wire, Some("Me")).unwrap();
+            assert_eq!(invite_preview(&https).unwrap(), (me.identity_wire.clone(), Some("Me".into())));
+            for link in [&https, &app, &me.identity_wire] {
+                assert_eq!(accept_invite(ns, link).unwrap_err(), OWN_INVITATION, "{algorithm}");
+            }
+            assert!(contacts_v1::list_contacts(ns).unwrap().is_empty());
+        }
+        assert_eq!(crate::i18n::message_key(OWN_INVITATION).unwrap().0, "msg_own_invitation");
+    }
+
+    /// Earlier versions let people add themselves.
+    #[test]
+    fn an_own_entry_shows_only_with_messages() {
+        let _iso = Isolate::new();
+        let ns = "test.host.own.entry";
+        let me = unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
+        unknown_peer(ns);
+        let mut own = contacts_v1::list_contacts(ns).unwrap().remove(0);
+        own.public_key_hex = me.identity_wire;
+        contacts_v1::upsert_contact(ns, own.clone()).unwrap();
+        assert_eq!(contacts_v1::list_contacts(ns).unwrap().len(), 2);
+        assert_eq!(list_roster(ns).unwrap().len(), 1);
+        own.last_message_at_ms = Some(1);
+        contacts_v1::upsert_contact(ns, own).unwrap();
+        assert_eq!(list_roster(ns).unwrap().len(), 2);
+    }
+
+    #[test]
+    fn a_contact_added_again_keeps_hide_my_address() {
+        let _iso = Isolate::new();
+        let ns = "test.host.hide.again";
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
+        add_contact(ns, PEER, Some("Ada")).unwrap();
+        set_contact_hide_address(ns, PEER, true).unwrap();
+        remove_contact(ns, PEER).unwrap();
+        // Gone from everything that goes through the contacts.
+        assert!(contacts_v1::list_contacts(ns).unwrap().is_empty());
+        assert!(contacts_v1::find_by_public_key(ns, PEER).unwrap().is_none());
+        // A message from them shows an unknown person, and the choice is still there.
+        contacts_v1::upsert_contact(ns, SavedContact::unknown(PEER.into())).unwrap();
+        contacts_v1::record_inbound_preview(ns, PEER, "hi", true, Some(1)).unwrap();
+        let row = list_roster(ns).unwrap().remove(0);
+        assert!(!row.is_known && row.hide_address && row.title != "Ada");
+        remove_contact(ns, PEER).unwrap();
+        add_contact(ns, PEER, Some("Ada")).unwrap();
+        assert!(list_roster(ns).unwrap()[0].hide_address);
+        // Switched off, nothing is left behind.
+        set_contact_hide_address(ns, PEER, false).unwrap();
+        remove_contact(ns, PEER).unwrap();
+        add_contact(ns, PEER, None).unwrap();
+        assert!(!list_roster(ns).unwrap()[0].hide_address);
+    }
+
+    #[test]
+    fn a_contact_added_again_shows_the_newest_message_in_the_chat_list() {
+        let _iso = Isolate::new();
+        let ns = "test.host.preview.again";
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
+        add_contact(ns, PEER, Some("Ada")).unwrap();
+        assert!(list_roster(ns).unwrap()[0].preview.is_empty());
+        for (id, text, at) in [("m1", "first", 1000), ("m2", "second", 2000)] {
+            let line = serde_json::json!({
+                "local_id": id, "message_id": id, "text": text, "outgoing": false, "created_at_ms": at,
+            });
+            let line = crate::dm_transcript_store::StoredChatLine::from_json(&line).unwrap();
+            crate::dm_transcript_store::append_if_new(ns, PEER, line).unwrap();
+        }
+        remove_contact(ns, PEER).unwrap();
+        add_contact(ns, PEER, Some("Ada")).unwrap();
+        let row = list_roster(ns).unwrap().remove(0);
+        assert_eq!((row.preview.as_str(), row.unread), ("second", 0));
+        let kept = contacts_v1::find_by_public_key(ns, PEER).unwrap().unwrap();
+        assert_eq!(kept.last_message_at_ms, Some(2000));
+    }
 
     fn unknown_peer(ns: &str) {
         contacts_v1::upsert_contact(
@@ -187,6 +268,7 @@
                     received_at_ms: None,
                     read_ack_sent: false,
                     played_ack_sent: false,
+                    no_proof: false,
                     proof: None,
                     receipt: None,
                     about: None,
@@ -476,6 +558,7 @@
                 received_at_ms: None,
                 read_ack_sent: false,
                 played_ack_sent: false,
+                no_proof: false,
                 proof: None,
                 receipt: None,
                 about: None,

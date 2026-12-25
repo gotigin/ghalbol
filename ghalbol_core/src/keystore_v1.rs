@@ -415,6 +415,13 @@ pub fn create_keystore_v1_with_algorithm(
     create_keystore_v1_from_secret_with_algorithm(password, algorithm, &secret, kdf_override)
 }
 
+pub(crate) fn identity_from_secret(
+    algorithm: IdentityAlgorithm,
+    secret: &[u8],
+) -> Result<DecryptedIdentity, KeystoreError> {
+    decrypted_from_secret(algorithm, secret)
+}
+
 /// Build an encrypted keystore from an existing secret (import path).
 pub fn create_keystore_v1_from_secret_with_algorithm(
     password: &str,
@@ -466,7 +473,26 @@ pub fn unlock_keystore_v1(
 
     let algorithm = keystore_algorithm(keystore)?;
     validate_public_key_for_keystore(algorithm, &keystore.identity_public_key)?;
+    let id = decrypt_identity(password, keystore, algorithm)?;
+    if !bytes_equal_ct(id.public_key.as_slice(), keystore.identity_public_key.as_slice()) {
+        return Err(KeystoreError::Invalid("identity public key mismatch"));
+    }
 
+    // Extra guard for legacy files written before multi-algo (33-byte compressed secp256k1).
+    if algorithm == IdentityAlgorithm::Secp256k1 && is_legacy_secp256k1_keystore(keystore) {
+        if keystore.identity_public_key.len() != 33 {
+            return Err(KeystoreError::Invalid("bad identity public key length"));
+        }
+    }
+
+    Ok(id)
+}
+
+fn decrypt_identity(
+    password: &str,
+    keystore: &KeystoreV1,
+    algorithm: IdentityAlgorithm,
+) -> Result<DecryptedIdentity, KeystoreError> {
     let mut master = derive_master_key(password.as_bytes(), &keystore.kdf)?;
     let mut identity_key = derive_aead_key(&master, b"identity");
     master.zeroize();
@@ -488,21 +514,20 @@ pub fn unlock_keystore_v1(
 
     let id = decrypted_from_secret(algorithm, &sk_plain)?;
     sk_plain.zeroize();
-    if !bytes_equal_ct(id.public_key.as_slice(), keystore.identity_public_key.as_slice()) {
-        return Err(KeystoreError::Invalid("identity public key mismatch"));
-    }
-
-    // Extra guard for legacy files written before multi-algo (33-byte compressed secp256k1).
-    if algorithm == IdentityAlgorithm::Secp256k1 && is_legacy_secp256k1_keystore(keystore) {
-        if keystore.identity_public_key.len() != 33 {
-            return Err(KeystoreError::Invalid("bad identity public key length"));
-        }
-    }
-
     Ok(id)
 }
 
 impl KeystoreV1 {
+    /// Open a keystore whose public key was left out ([`crate::account_copy`]) and fill it in.
+    pub(crate) fn unlock_and_name(mut self, password: &str) -> Result<(Self, DecryptedIdentity), KeystoreError> {
+        // Only checked for being there; the real one replaces it below.
+        self.identity_public_key = vec![0];
+        self.validate_fields()?;
+        let id = decrypt_identity(password, &self, keystore_algorithm(&self)?)?;
+        self.identity_public_key = id.public_key.clone();
+        Ok((self, id))
+    }
+
     /// Structural bounds checked before Argon2 / AEAD (import, load, unlock).
     pub fn validate_fields(&self) -> Result<(), KeystoreError> {
         if self.format != "keystore_v1" {

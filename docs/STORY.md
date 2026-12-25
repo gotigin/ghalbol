@@ -23,7 +23,7 @@ Guest scans host. Mutual QR is not required.
 
 - Not a phone-number messenger and not an SMS app
 - Not a group chat, feed, or public profile
-- Not a cloud backup of your chats. Uninstall removes the local copy. We cannot restore a forgotten app password; your private key and its algorithm can set a new one
+- Not a cloud that keeps your chats. A copy goes only where you choose, your own Google backup or a file, encrypted ([ACCOUNT_COPY.md](ACCOUNT_COPY.md)). Without one, uninstall removes everything; the messages of a chat can still come back from the other person, if they agree. We cannot restore a forgotten app password; your private key and its algorithm can set a new one
 - Not a paid service. There is nothing to buy or cancel
 - Not spelled **GhalBol**. That camel case is not a brand
 

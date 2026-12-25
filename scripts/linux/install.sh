@@ -29,6 +29,18 @@ do
   fi
 done
 
+# Say what is missing now, not with a loader error at the first start.
+MISSING="$(LC_ALL=C ldd "$SRC/$BIN_NAME" 2>&1 | grep "not found" || true)"
+if [[ "$MISSING" == *GLIBC* ]]; then
+  echo "$GHALBOL_APP_LABEL needs a newer Linux, such as Ubuntu 24.04, Debian 13 or Fedora 39." >&2
+  exit 1
+elif [[ -n "$MISSING" ]]; then
+  echo "$GHALBOL_APP_LABEL needs these libraries, which this computer does not have yet:" >&2
+  awk '{ print "  " $1 }' <<<"$MISSING" | sort -u >&2
+  echo "Install them with your system's software manager, then run ./install.sh again." >&2
+  exit 1
+fi
+
 if [[ "$SRC" != "$DEST" ]]; then
   rm -rf "$DEST"
   mkdir -p "$DEST"

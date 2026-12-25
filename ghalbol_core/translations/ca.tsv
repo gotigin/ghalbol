@@ -8,7 +8,6 @@ blocked_short	Bloquejats
 delivery_short	Lliurament
 app_log	Registre de l'aplicació
 private_key	Clau privada
-backup_short	Còpia de seguretat
 password_short	Contrasenya
 about_short	Quant a
 language	Idioma
@@ -21,6 +20,7 @@ accept	Accepta
 mute	Silencia
 end_call	Penja
 block	Bloqueja
+unblock	Desbloqueja
 voice_note	Nota de veu
 choose_file_short	Tria un fitxer
 send	Envia
@@ -30,6 +30,9 @@ chats	Xats
 invite	Convida
 settings	Configuració
 remove	Elimina
+rename	Canvia el nom
+remove_contact	Elimina el contacte
+remove_contact_body	{name} ja no serà als teus contactes. Els missatges es queden en aquest dispositiu.
 share	Comparteix la invitació
 paste	Enganxa l'enllaç d'invitació
 paste_body	Enganxa un enllaç ghalbol:// o https://ghalbol.com/connect/.
@@ -45,31 +48,22 @@ delivery	Emmagatzematge de lliurament
 log	Registre de l'aplicació
 key	Clau privada
 key_body	Introdueix la contrasenya de l'aplicació a sota i després mostra la clau. Fes-ho només en un lloc privat.
-backup	Exporta la còpia de seguretat
-backup_body	Desa el magatzem de claus xifrat. Igualment necessitaràs la contrasenya de l'aplicació per desbloquejar-lo en un altre dispositiu.
 password	Canvia la contrasenya
 password_body	Escriu la contrasenya actual de l'aplicació i després la nova dues vegades. Les còpies antigues continuen fent servir la contrasenya antiga, així que després exporta'n una de nova.
 about	Quant a Ghal Bol
 about_body	Missatgeria xifrada d'extrem a extrem. Cada dispositiu conserva el seu propi historial.
 no_status	Sense estat
-save_backup	Desa la còpia de seguretat
-save_backup_body	Desa la còpia de seguretat xifrada abans de xatejar.
 back	Enrere
 join_go	Uneix-t'hi
 add_go	Afegeix el contacte
 add_short	Afegeix
-toggle	Bloqueja/desbloqueja
 refresh	Actualitza
 show_key	Mostra la clau
-save	Desa la còpia
 change	Canvia la contrasenya
 save_status	Desa l'estat
 speaker	Altaveu
 speaker_off	Altaveu desactivat
 call_direct	Directe
-must_save	Desa la còpia de seguretat abans de continuar.
-enter_password	Primer introdueix la contrasenya de l'aplicació d'aquesta còpia.
-choose_file	Tria un fitxer de còpia del magatzem de claus.
 press_back_again_exit	Torna a prémer Enrere per sortir
 added	Contacte afegit
 saved_prefix	Desat
@@ -77,7 +71,8 @@ create_identity	Crea una identitat
 import_identity	Importa una identitat
 hint_unlock	Introdueix la contrasenya per desbloquejar aquest dispositiu.
 hint_unlock_long	Introdueix la contrasenya per desbloquejar aquest dispositiu. La contrasenya de l'aplicació xifra la teva identitat en aquest dispositiu i mai no s'envia a cap servidor.
-hint_create	Tria una contrasenya i un algorisme. La contrasenya de l'aplicació xifra la teva identitat en aquest dispositiu i mai no s'envia a cap servidor.
+hint_create	Tria una contrasenya. La contrasenya de l'aplicació xifra la teva identitat en aquest dispositiu i mai no s'envia a cap servidor.
+advanced	Avançat
 hint_import_key	Enganxa una clau privada i tria'n l'algorisme (secp256k1, ed25519 o ecdsa-p256).
 import_existing_key	Importa una clau existent
 create_new_identity	Crea una identitat nova
@@ -89,15 +84,10 @@ unlock_with_biometrics	Desbloqueja amb biometria
 forgot_password	Has oblidat la contrasenya?
 delete_identity	Suprimeix la identitat d'aquest dispositiu
 delete_identity_warning	Això suprimeix la teva identitat d'aquest dispositiu. Sense la clau privada i el seu algorisme, els teus missatges i contactes no es podran tornar a obrir mai més. Desa primer la clau i l'algorisme.
-import_keystore_backup	Importa una còpia del magatzem de claus
-import_backup_body	Enganxa el JSON complet del magatzem de claus (el fitxer desat com a ghalbol-keystore.json). Fes servir la mateixa contrasenya de l'aplicació que introdueixes a la pantalla de desbloqueig.
-import	Importa
-choose_keystore_backup	Tria la còpia del magatzem de claus
 still_unlocking	Encara s'està desbloquejant…
 unlocking	S'està desbloquejant…
 waiting_for_biometrics	S'està esperant la biometria…
 locked_hint	Introdueix la contrasenya per mostrar els xats. La xarxa continua connectada.
-save_backup_first_body	Aquesta identitat només existeix en aquest dispositiu fins que n'exportis una còpia de seguretat xifrada. Desa-la i guarda el fitxer juntament amb la contrasenya de l'aplicació.
 search_contacts	Cerca contactes…
 no_chats_yet	Encara no hi ha xats
 no_chats_body	Escaneja un QR o enganxa una invitació per començar un xat 1:1.
@@ -120,6 +110,12 @@ file	Fitxer
 downloaded	Baixat
 downloading	S'està baixant…
 tap_download	Toca Baixa
+file_waiting	S’espera que {name} estigui en línia
+file_no_direct	S’espera una connexió directa
+file_paused	En pausa
+pause	Pausa
+resume	Continua
+cancel	Cancel·la
 playing	S'està reproduint
 voice_note_secs	Nota de veu  {secs} s
 voice_note_progress	Nota de veu  {elapsed} / {total}
@@ -128,8 +124,6 @@ unmute	Activa el so
 send_a_file	Envia un fitxer
 joining	S'està unint…
 nav_blocked	Contactes bloquejats — persones que has bloquejat en aquest dispositiu
-contacts_help_no_chat	Primer obre un xat per canviar el nom d'aquest contacte o eliminar-lo. Escriu un nom nou a Nom visible i toca Desa per canviar-lo; deixa el nom buit i toca Desa per eliminar-lo.
-contacts_help_open_chat	Xat obert: {key}\nEscriu un nom nou a Nom visible → Desa per canviar-lo.\nBuida el nom i toca Desa per eliminar-lo.
 show_qr_invitation	Mostra la invitació QR
 copy_invitation_link	Copia l'enllaç d'invitació
 copy_public_key	Copia la clau pública
@@ -146,9 +140,7 @@ display_name_title	Nom visible a les invitacions
 display_name_help	Nom opcional que veuen els convidats quan escanegen el teu QR. Es desa en aquest dispositiu.
 your_name_optional	El teu nom (opcional)
 save_display_name	Desa el nom visible
-backup_title	Còpia de seguretat i clau privada
 nav_show_key	Mostra la clau privada
-nav_export_backup	Exporta la còpia de seguretat
 nav_change_password	Canvia la contrasenya
 enable_biometric_unlock	Activa el desbloqueig biomètric
 disable_biometric_unlock	Desactiva el desbloqueig biomètric
@@ -161,7 +153,7 @@ language_body	Tria l'idioma d'aquesta aplicació. Els noms natius necessiten les
 current_password	Contrasenya actual
 new_password	Contrasenya nova
 confirm_new_password	Confirma la contrasenya nova
-paste_keystore_backup	Enganxa la còpia JSON del magatzem de claus
+public_key	Clau pública
 display_name	Nom visible
 custom_status	Estat personalitzat
 status_available	Disponible
@@ -190,7 +182,6 @@ notify_update_body	L'actualització ha tancat Ghal Bol. Toca aquí per obrir-lo 
 biometric_prompt_title	Desbloqueja Ghal Bol
 biometric_prompt_subtitle	Confirma amb biometria
 biometric_use_password	Fes servir la contrasenya
-fmt_error_detail	{reason} ({detail})
 err_camera	No s'ha pogut fer servir la càmera.
 err_video	No s'ha pogut enviar ni mostrar el vídeo.
 err_sound	No s'ha pogut enregistrar ni reproduir el so.
@@ -216,14 +207,7 @@ msg_key_other_identity	Aquesta clau privada pertany a una altra identitat.
 msg_biometric_not_available	El desbloqueig biomètric no està disponible.
 msg_biometric_enabled	S'ha activat el desbloqueig biomètric. Pots desbloquejar des de la pantalla d'identitat.
 msg_identity_deleted	S'ha suprimit la identitat d'aquest dispositiu
-msg_backup_imported	S'ha importat la còpia de seguretat
-msg_backup_saved_path	S'ha desat a {path}. Guarda aquest fitxer i la contrasenya de l'aplicació. Les còpies antigues continuen fent servir la contrasenya amb què es van exportar.
-msg_backup_saved_downloads	S'ha desat a Baixades com a ghalbol-keystore.json (també es conserva als fitxers de l'aplicació). Guarda aquest fitxer i la contrasenya de l'aplicació. Les còpies antigues continuen fent servir la contrasenya amb què es van exportar.
-msg_backup_file_too_large	El fitxer de còpia de seguretat supera els {mb} MB
-msg_backup_paste_too_large	La còpia enganxada supera els {mb} MB
-msg_paste_keystore_backup	Enganxa la còpia JSON del magatzem de claus.
-msg_not_a_backup_json	No sembla una còpia JSON del magatzem de claus de Ghal Bol.
-msg_not_a_backup_file	Aquest fitxer no és una còpia JSON del magatzem de claus.
+msg_not_a_copy	Aquest fitxer no és un compte de Ghal Bol.
 msg_reveal_key_warning	Qualsevol persona amb aquesta clau pot controlar aquesta identitat.
 msg_password_changed	S'ha canviat la contrasenya. Exporta una còpia de seguretat nova. Les còpies antigues continuen fent servir la contrasenya antiga.
 msg_enter_current_and_new	Introdueix la contrasenya actual i una de nova.
@@ -243,12 +227,9 @@ msg_could_not_start_join	No s'ha pogut iniciar la unió.
 msg_joined	T'has unit a {key}
 msg_contact_added	Contacte afegit
 msg_added	Afegit
-msg_removed	Eliminat
-msg_renamed	Nom canviat
 msg_blocked	Bloquejat
-msg_unblocked	Desbloquejat
-msg_open_chat_first	Primer obre un xat i després canvia el nom d'aquest contacte o elimina'l.
 msg_invitation_link_empty	L'enllaç d'invitació és buit.
+msg_own_invitation	Aquesta és la teva pròpia invitació. Envia-la a la persona amb qui vols parlar.
 msg_invitation_copied	S'ha copiat la invitació
 msg_invitation_copied_join	S'ha copiat la invitació. Enganxa-la a l'altre dispositiu a Uneix-t'hi.
 msg_public_key_copied	S'ha copiat la clau pública
@@ -266,6 +247,7 @@ msg_empty_picture	La imatge és buida.
 msg_file_path_not_allowed	Aquest camí de fitxer no està permès.
 msg_chosen_file_too_large	El fitxer triat supera els {mb} MB
 msg_file_queued	Fitxer a la cua
+msg_no_app_for_file	Cap aplicació d'aquest dispositiu pot obrir aquest fitxer.
 msg_downloading	S'està baixant
 msg_resent	Reenviat
 msg_opened	Obert
@@ -365,6 +347,7 @@ copy	Copia
 edit	Edita
 edited	Editat
 not_signed	Sense signatura
+not_signed_why	Aquest missatge no té signatura, així que ningú podrà demostrar més endavant qui el va escriure. Normalment vol dir que es va enviar des d'una versió anterior de Ghal Bol.
 pin	Fixa
 unpin	No fixis
 delete_for_me	Suprimeix per a mi
@@ -385,5 +368,67 @@ report_body	Escriu a {email} què ha passat. També pots bloquejar aquesta perso
 problem_nav	Ghal Bol ha tingut un problema — envia un informe
 problem_body	L'informe diu on ha fallat l'aplicació. No conté missatges, noms ni claus.
 
+# ——— Copies of the account ———
+copy_settings	Recuperar el teu compte
+copy_title	Si perds aquest dispositiu o treus l'aplicació
+copy_intro	El teu compte i els teus contactes només existeixen aquí. Ningú més els té, ni tan sols nosaltres. Guarda'n una còpia per poder-los recuperar.
+copy_google	Còpia a la teva còpia de seguretat de Google
+copy_google_body	Torna sola quan instal·les Ghal Bol de nou.
+copy_need	Què necessites
+copy_google_need	La teva contrasenya de Ghal Bol, un compte de Google i un bloqueig de pantalla en aquest telèfon.
+copy_who	Qui hi podria accedir
+copy_google_who	Google guarda la còpia però no la pot obrir. Google pot veure que fas servir Ghal Bol.
+copy_know	Bo de saber
+copy_google_know	El telèfon fa la còpia sol, com a molt cada poques hores.
+copy_file	Un fitxer que guardes tu
+copy_file_body	El deses on vulguis, per exemple en un ordinador o una memòria USB.
+copy_file_need	El fitxer i la teva contrasenya de Ghal Bol. També funciona en un altre telèfon o en un ordinador.
+copy_file_who	Només algú que tingui el fitxer i la teva contrasenya.
+copy_file_know	Les persones que afegeixis després no hi són. Desa un fitxer nou de tant en tant.
+copy_messages	Inclou els teus missatges
+copy_messages_body	Si no hi caben tots, es guarden els més nous. Les fotos i els missatges de veu no són a la còpia. Un missatge suprimit per a tothom hi queda fins a la còpia següent.
+copy_advice	No ho tens clar? Tria-les totes dues. Si en perds una, encara tens l'altra.
+copy_password	Recorda la teva contrasenya. La necessites per obrir una còpia.
+copy_later	Ho pots canviar quan vulguis a Configuració.
+copy_keep	Guarda la meva còpia
+copy_none	Continua sense còpia
+copy_none_title	Continua sense còpia?
+copy_none_body	Si aquest dispositiu es perd o es trenca, o si es treu l'aplicació, el teu compte i els teus contactes desapareixen. Comences amb un compte nou i els teus contactes t'han d'afegir de nou. Ningú te'ls pot tornar, ni tan sols nosaltres.
+copy_go_back	Torna i tria una còpia
+copy_saved	Desat per última vegada: {when}
+copy_never	Encara no hi ha res desat
+copy_no_lock	Posa un bloqueig de pantalla en aquest telèfon. Sense això, cap còpia va a Google.
+copy_new_contacts	Contactes afegits des de llavors: {n}. No són en aquell fitxer.
+copy_save_file	Desa un fitxer nou
+copy_settings_note	Cada còpia només s'obre amb la contrasenya que tenies quan es va fer.
+copy_explain	Llegeix què fa cadascuna
+copy_welcome	Hola de nou
+copy_found	Hem trobat el teu compte a la teva còpia de seguretat de Google. Introdueix la contrasenya de Ghal Bol per obrir-lo.
+copy_file_found	Aquest és el fitxer del teu compte. Introdueix la contrasenya que tenies quan el vas desar.
+copy_open	Obre el meu compte
+copy_use_file	Fes servir el fitxer del meu compte
+copy_new_account	Comença amb un compte nou
+old_ask	Recupera els missatges antics
+old_ask_body	Has perdut els missatges d'aquest xat, per exemple perquè has tornat a instal·lar l'aplicació? L'altra persona te'ls pot enviar si hi està d'acord. Les fotos i els missatges de veu no tornen. Els missatges que vas suprimir només per a tu sí que tornen.
+old_ask_text	He perdut els missatges antics. Em pots tornar a enviar el nostre xat?
+msg_old_waiting	S'està esperant la resposta
+old_tap	Toca per respondre
+old_send	Envia els missatges antics
+old_send_body	Aquesta persona demana tots els missatges d'aquest xat. Primer assegura't que és realment ella, per exemple amb una trucada: algú altre podria estar fent servir el seu telèfon o compte.
+old_sent	Missatges antics enviats
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol està actiu — pots rebre missatges i trucades
+
+# ——— First start ———
+first_start_note	S'està preparant l'aplicació. Això només cal després d'instal·lar-la o actualitzar-la.
+
+# ——— A newer version of the Linux package ———
+update_ready	Hi ha una versió nova a punt: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	L'altra persona no et sent. Toca per permetre el micròfon.
+
+# ——— Show only this chat ———
+only_chat	Mostra només aquest xat
+only_chat_line	Només aquest xat és obert. Per a tota la resta cal la contrasenya.

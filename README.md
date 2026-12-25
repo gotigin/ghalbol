@@ -125,7 +125,8 @@ Builds the dev app, then drives two app windows (A and B) on private Xvfb displa
 person would — xdotool clicks and typing on controls found by reading screenshots with
 tesseract: both create an identity, B copies its invitation link, A pastes it and joins, A sends
 B a text, B's chat pane must show it, B replies and A's chat pane must show the reply (the chat
-list's preview line does not count). Each app runs with its own throwaway HOME under the output
+list's preview line does not count). The saved chats are encrypted, so the script takes the message
+ids from the two apps' logs and never opens the chat files. Each app runs with its own throwaway HOME under the output
 directory, so your dev identity (`~/.local/share/com.ghalbol.debug`) is never opened, and must
 start with the development env (only the local coord / delivery URLs) or it is stopped before
 any identity exists. If the dev servers are stopped, the script starts them with
@@ -139,8 +140,7 @@ show where they connected, so a short connection can slip through (`SUMMARY.txt`
 status 0 only when both messages arrived and showed, both apps had the development env and every
 remote address they used was local (other codes: the script's header); `SUMMARY.txt`, `shots/`,
 `net/remote-addresses.txt`, `server/delivery-log-messages.txt` and `prod/` hold the evidence.
-Needs Xvfb, xdotool, ImageMagick, tesseract (English), xclip, zenity (the app's backup file
-dialog), jq, ss, setsid, bwrap and optionally sqlite3.
+Needs Xvfb, xdotool, ImageMagick, tesseract (English), xclip, jq, ss, setsid, bwrap and optionally sqlite3.
 
 ```bash
 scripts/dev-two-window-proof.sh --call voice     # then a voice call; evidence in .dev/proof-<timestamp>/

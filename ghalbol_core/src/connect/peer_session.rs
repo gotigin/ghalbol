@@ -47,8 +47,8 @@ pub(crate) enum SessionWireItem {
     Mux { channel: u32, payload: Vec<u8> },
     /// A call's picture packet; `waiting` ends when it has been written.
     Video { payload: Vec<u8>, waiting: Waiting },
-    /// Find out soon whether the peer still hears us, see [`ask_still_there`].
-    StillThere,
+    /// Find out whether the peer still hears us, see [`ask_still_there`].
+    StillThere { in_call: bool },
 }
 
 /// What waits for the socket. The stream keeps its order, so a packet that is behind a picture
@@ -59,6 +59,8 @@ struct Outbox {
     voice: VecDeque<(Instant, Vec<u8>)>,
     bulk: VecDeque<(u32, Vec<u8>, Option<Waiting>)>,
     still_there: Option<Instant>,
+    /// Since when a running call waits for the answer.
+    call_waits: Option<Instant>,
 }
 
 /// Voice that has waited longer is left out: it would be heard late, or not at all.
@@ -67,7 +69,13 @@ const MAX_VOICE_WAIT: Duration = Duration::from_millis(400);
 impl Outbox {
     fn push(&mut self, item: SessionWireItem) {
         match item {
-            SessionWireItem::StillThere => self.still_there = Some(Instant::now()),
+            SessionWireItem::StillThere { in_call } => {
+                self.still_there = Some(Instant::now());
+                // Asked again and again, it still counts from the first time.
+                if in_call && self.call_waits.is_none() {
+                    self.call_waits = self.still_there;
+                }
+            }
             SessionWireItem::Channel0(frame) => self.signals.push_back((CHANNEL_MSG, frame)),
             SessionWireItem::Video { payload, waiting } => {
                 self.bulk.push_back((CHANNEL_CALL_VIDEO, payload, Some(waiting)));
@@ -113,6 +121,28 @@ const PATH_CHECK_FOR: Duration = Duration::from_secs(2);
 const STILL_THERE_FOR: Duration = Duration::from_secs(10);
 /// Without an answer for this long, the connection is closed and the invitation takes a new one.
 const NO_ANSWER_LIMIT: Duration = Duration::from_secs(3);
+/// During a call every second of silence counts. The limit is then between this and
+/// [`NO_ANSWER_LIMIT`], depending on how long the answers took before, see [`call_answer_limit`].
+const CALL_NO_ANSWER_LIMIT: Duration = Duration::from_secs(1);
+/// While we wait for an answer during a call, look this often.
+const CALL_ANSWER_CHECK: Duration = Duration::from_millis(100);
+/// A larger packet can take longer than [`CALL_NO_ANSWER_LIMIT`] on a slow path that works.
+const SMALL_PACKET: usize = 4 * 1024;
+
+/// How long an answer may take during a call. `slowest`: the slowest of the latest answers. A slow
+/// connection that works must stay open, also when a packet is lost and has to be sent again.
+fn call_answer_limit(slowest: Option<Duration>) -> Duration {
+    slowest.map_or(NO_ANSWER_LIMIT, |s| {
+        (s * 3 + Duration::from_millis(500)).clamp(CALL_NO_ANSWER_LIMIT, NO_ANSWER_LIMIT)
+    })
+}
+
+/// Whether a running call gives this connection up. `waits`: since when it waits for an answer;
+/// `stuck`: how long the question is unanswered, or a small packet could not be written.
+fn call_gives_up(path: &PathTime, waits: Option<Instant>, stuck: Duration, now: Instant) -> bool {
+    let limit = call_answer_limit(path.slowest_recent());
+    waits.is_some_and(|since| stuck >= limit && path.silence(since, now) >= limit)
+}
 
 /// For connections that carry calls: send small packets at once, and keep little in the system.
 pub(crate) fn tune_for_calls(stream: &TcpStream) {
@@ -321,6 +351,10 @@ pub(crate) fn queue_frame_for_peer(
     peer: &SessionPeer,
     frame: Vec<u8>,
 ) -> Result<(), String> {
+    // Writing it would fail, which ends the session and a call on it.
+    if frame.len() > super::channel_mux::MAX_MUX_PAYLOAD {
+        return Err("frame too large for a connect session".into());
+    }
     let tx = writers
         .read()
         .map_err(|_| "writers lock poisoned".to_string())?
@@ -342,8 +376,9 @@ pub(crate) fn queue_mux_for_peer(
 
 /// Ask a peer whether it is still there, and close the session if it does not answer: after a call
 /// invitation, after a change of our network, and when the peer asks for a new connection.
-pub(crate) fn ask_still_there(writers: &SessionWriters, peer: &SessionPeer) {
-    let _ = queue_item_for_peer(writers, peer, SessionWireItem::StillThere);
+/// `in_call`: a running call needs this session, so don't wait longer than necessary.
+pub(crate) fn ask_still_there(writers: &SessionWriters, peer: &SessionPeer, in_call: bool) {
+    let _ = queue_item_for_peer(writers, peer, SessionWireItem::StillThere { in_call });
 }
 
 /// Queue one picture packet and count it in `backlog` until it is written.
@@ -671,6 +706,8 @@ pub(crate) async fn start_session_io<R, W>(
     let noise_r = Arc::clone(&noise);
     let path_w = Arc::new(PathTime::default());
     let path_r = Arc::clone(&path_w);
+    #[cfg(test)]
+    mux_parse_tests::note_path(&peer_wire, &path_w);
     let (stop_tx, mut stop_rx) = mpsc::channel::<()>(1);
 
     let write_task = tokio::spawn(async move {
@@ -690,7 +727,14 @@ pub(crate) async fn start_session_io<R, W>(
             }
             outbox.still_there.take_if(|since| since.elapsed() >= STILL_THERE_FOR);
             let still_there = outbox.still_there.is_some();
-            if still_there && path_w.unanswered(Instant::now()) >= NO_ANSWER_LIMIT {
+            if !still_there {
+                outbox.call_waits = None;
+            }
+            let now = Instant::now();
+            let unanswered = path_w.unanswered(now);
+            if (still_there && unanswered >= NO_ANSWER_LIMIT)
+                || call_gives_up(&path_w, outbox.call_waits, unanswered, now)
+            {
                 native_log::info("connect", "the peer does not answer".to_string());
                 break;
             }
@@ -707,7 +751,26 @@ pub(crate) async fn start_session_io<R, W>(
                 if channel == CHANNEL_KEEPALIVE && payload.is_empty() {
                     path_w.asked(Instant::now());
                 }
-                let written = write_noise_mux(&noise_w, &mut write, channel, &payload).await;
+                let small = payload.len() <= SMALL_PACKET;
+                let began = Instant::now();
+                let writing = write_noise_mux(&noise_w, &mut write, channel, &payload);
+                tokio::pin!(writing);
+                // On a dead path the socket is full, and the question itself cannot be written.
+                let written = loop {
+                    tokio::select! {
+                        biased;
+                        written = &mut writing => break written,
+                        _ = tokio::time::sleep(CALL_ANSWER_CHECK) => {}
+                    }
+                    while let Ok(item) = wire_rx.try_recv() {
+                        outbox.push(item);
+                    }
+                    let now = Instant::now();
+                    if small && call_gives_up(&path_w, outbox.call_waits, now - began, now) {
+                        native_log::info("connect", "the peer does not answer, and nothing goes out".to_string());
+                        break Err("no answer".to_string());
+                    }
+                };
                 drop(waiting);
                 if written.is_err() {
                     abort_w.store(true, Ordering::SeqCst);
@@ -716,12 +779,17 @@ pub(crate) async fn start_session_io<R, W>(
                 last_write = chrono_now_ms();
                 continue;
             }
+            let pause = match outbox.call_waits {
+                Some(_) => CALL_ANSWER_CHECK,
+                None if still_there => PATH_CHECK,
+                None => Duration::from_secs(20),
+            };
             tokio::select! {
                 item = wire_rx.recv() => {
                     let Some(item) = item else { break };
                     outbox.push(item);
                 }
-                _ = tokio::time::sleep(if still_there { PATH_CHECK } else { Duration::from_secs(20) }) => {
+                _ = tokio::time::sleep(pause) => {
                     if chrono_now_ms().saturating_sub(last_write) >= 20_000 {
                         path_w.asked(Instant::now());
                         if write_noise_mux(&noise_w, &mut write, CHANNEL_KEEPALIVE, &[])
@@ -750,6 +818,7 @@ pub(crate) async fn start_session_io<R, W>(
                 read_res = read_noise_mux(&noise_r, &mut read) => {
                     match read_res {
                         Ok((channel, payload)) => {
+                            path_r.heard(Instant::now());
                             if channel == CHANNEL_KEEPALIVE {
                                 if !payload.is_empty() {
                                     path_r.answered(Instant::now());
@@ -889,6 +958,18 @@ pub(crate) fn prune_closed_writers(writers: &SessionWriters) {
 #[cfg(test)]
 mod outbox_tests {
     use super::*;
+
+    #[test]
+    fn a_frame_that_would_end_the_session_is_not_queued() {
+        let writers = SessionWriters::default();
+        let (tx, mut rx) = mpsc::unbounded_channel();
+        writers.write().unwrap().insert("p".into(), tx);
+        let most = super::super::channel_mux::MAX_MUX_PAYLOAD;
+        assert!(queue_frame_for_peer(&writers, &"p".into(), vec![0; most + 1]).is_err());
+        assert!(rx.try_recv().is_err());
+        queue_frame_for_peer(&writers, &"p".into(), vec![0; most]).unwrap();
+        assert!(rx.try_recv().is_ok());
+    }
 
     #[test]
     fn signals_then_voice_then_pictures() {
@@ -1120,9 +1201,38 @@ mod mux_parse_tests {
         assert!(writers.read().unwrap().is_empty());
     }
 
-    /// Two devices with a network between them that can swallow everything without an error.
-    #[tokio::test]
-    async fn a_call_invitation_finds_a_silent_connection() {
+    /// The times of each session's path, by the peer's name.
+    static PATHS: std::sync::Mutex<Vec<(SessionPeer, Arc<PathTime>)>> = std::sync::Mutex::new(Vec::new());
+
+    pub(super) fn note_path(peer: &SessionPeer, path: &Arc<PathTime>) {
+        PATHS.lock().unwrap().push((peer.clone(), Arc::clone(path)));
+    }
+
+    /// Wait until the first answer has measured the way to `peer`. That takes long when many tests
+    /// run at once.
+    async fn measured_path(peer: &SessionPeer) -> Arc<PathTime> {
+        let path = PATHS.lock().unwrap().iter().find(|(p, _)| p == peer).unwrap().1.clone();
+        let answered = async {
+            while path.slowest_recent().is_none() {
+                tokio::time::sleep(Duration::from_millis(20)).await;
+            }
+        };
+        tokio::time::timeout(Duration::from_secs(10), answered).await.expect("no answer");
+        path
+    }
+
+    /// A network between two devices, which can stop working without an error.
+    #[derive(Default)]
+    struct Net {
+        delay: Duration,
+        /// Everything is taken and lost.
+        swallows: AtomicBool,
+        /// Nothing is taken any more, so the senders' sockets fill up.
+        stuck: AtomicBool,
+    }
+
+    /// Two devices connected through `net`: the first one's sessions, and the second one's name.
+    async fn two_devices(net: &Arc<Net>) -> (Arc<PeerSessionRegistry>, SessionPeer) {
         use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
         let side = || {
@@ -1132,18 +1242,29 @@ mod mux_parse_tests {
         };
         let ((ours, our_session, our_id), (theirs, their_session, their_id)) = (side(), side());
         let (us, friend) = (our_id.identity_wire(), their_id.identity_wire());
-        let cut = Arc::new(AtomicBool::new(false));
         let (a, near) = tokio::io::duplex(1 << 16);
         let (far, b) = tokio::io::duplex(1 << 16);
         let (near_r, near_w) = tokio::io::split(near);
         let (far_r, far_w) = tokio::io::split(far);
         for (mut from, mut to) in [(near_r, far_w), (far_r, near_w)] {
-            let cut = Arc::clone(&cut);
+            let (on_way, mut arriving) = mpsc::unbounded_channel::<(Instant, Vec<u8>)>();
+            let net = Arc::clone(net);
+            tokio::spawn(async move {
+                while let Some((at, bytes)) = arriving.recv().await {
+                    tokio::time::sleep_until(at.into()).await;
+                    if to.write_all(&bytes).await.is_err() {
+                        break;
+                    }
+                }
+            });
             tokio::spawn(async move {
                 let mut buf = [0u8; 4096];
                 while let Ok(n @ 1..) = from.read(&mut buf).await {
-                    if !cut.load(Ordering::SeqCst) && to.write_all(&buf[..n]).await.is_err() {
-                        break;
+                    while net.stuck.load(Ordering::SeqCst) {
+                        tokio::time::sleep(Duration::from_millis(20)).await;
+                    }
+                    if !net.swallows.load(Ordering::SeqCst) {
+                        let _ = on_way.send((Instant::now() + net.delay, buf[..n].to_vec()));
                     }
                 }
             });
@@ -1158,19 +1279,90 @@ mod mux_parse_tests {
             start_session_io(theirs, their_session, their_id, tx, us, false, false, None, br, bw),
         );
         assert!(ours.writer_open(&friend));
+        (ours, friend)
+    }
 
-        ask_still_there(&ours.writers, &friend);
-        tokio::time::sleep(NO_ANSWER_LIMIT + Duration::from_secs(1)).await;
-        assert!(ours.has_session(&friend), "the friend answers");
-
-        cut.store(true, Ordering::SeqCst);
-        ask_still_there(&ours.writers, &friend);
-        let closed = async {
-            while ours.has_session(&friend) {
-                tokio::time::sleep(Duration::from_millis(50)).await;
+    /// How long the session with `peer` stays open, up to `limit`.
+    async fn open_for(reg: &PeerSessionRegistry, peer: &SessionPeer, limit: Duration) -> Option<Duration> {
+        let began = Instant::now();
+        while reg.has_session(peer) {
+            if began.elapsed() > limit {
+                return None;
             }
-        };
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+        Some(began.elapsed())
+    }
+
+    #[tokio::test]
+    async fn a_call_invitation_finds_a_silent_connection() {
+        let net = Arc::new(Net::default());
+        let (ours, friend) = two_devices(&net).await;
+        ask_still_there(&ours.writers, &friend, false);
+        let limit = NO_ANSWER_LIMIT + Duration::from_secs(1);
+        assert_eq!(open_for(&ours, &friend, limit).await, None, "the friend answers");
+
+        net.swallows.store(true, Ordering::SeqCst);
+        ask_still_there(&ours.writers, &friend, false);
         let limit = NO_ANSWER_LIMIT + Duration::from_secs(5);
-        assert!(tokio::time::timeout(limit, closed).await.is_ok(), "nobody answers");
+        assert!(open_for(&ours, &friend, limit).await.is_some(), "nobody answers");
+    }
+
+    // Several threads: a closed session waits for a lock that another test may hold for seconds.
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn a_running_call_gives_up_a_dead_connection_sooner() {
+        for stuck in [false, true] {
+            let net = Arc::new(Net { delay: Duration::from_millis(50), ..Net::default() });
+            let (ours, friend) = two_devices(&net).await;
+            let path = measured_path(&friend).await;
+            let began = Instant::now();
+            if stuck {
+                net.stuck.store(true, Ordering::SeqCst);
+                for _ in 0..200 {
+                    let picture = vec![0; 1200];
+                    queue_mux_for_peer(&ours.writers, &friend, CHANNEL_CALL_VIDEO, picture).unwrap();
+                }
+            } else {
+                net.swallows.store(true, Ordering::SeqCst);
+            }
+            // Asked again meanwhile, as for a peer that wants a new connection.
+            for _ in 0..3 {
+                ask_still_there(&ours.writers, &friend, true);
+                tokio::time::sleep(Duration::from_millis(200)).await;
+            }
+            open_for(&ours, &friend, Duration::from_secs(8)).await.expect("closed");
+            // On a busy machine the answers were slow, and the limit is longer.
+            let limit = call_answer_limit(path.slowest_recent());
+            let took = began.elapsed();
+            assert!(took < limit + Duration::from_millis(1_200), "stuck={stuck} {took:?} {limit:?}");
+        }
+    }
+
+    #[tokio::test]
+    async fn a_running_call_keeps_a_slow_connection_that_works() {
+        let net = Arc::new(Net { delay: Duration::from_millis(650), ..Net::default() });
+        let (ours, friend) = two_devices(&net).await;
+        measured_path(&friend).await;
+        ask_still_there(&ours.writers, &friend, true);
+        assert_eq!(open_for(&ours, &friend, Duration::from_secs(4)).await, None);
+    }
+
+    #[test]
+    fn the_wait_for_an_answer_follows_the_delay_of_the_path() {
+        let ms = Duration::from_millis;
+        assert_eq!(call_answer_limit(None), NO_ANSWER_LIMIT);
+        assert_eq!(call_answer_limit(Some(ms(40))), CALL_NO_ANSWER_LIMIT);
+        assert_eq!(call_answer_limit(Some(ms(400))), ms(1_700));
+        assert_eq!(call_answer_limit(Some(ms(2_000))), NO_ANSWER_LIMIT);
+
+        let (path, t) = (PathTime::default(), Instant::now());
+        path.asked(t);
+        path.answered(t + ms(40));
+        let (later, stuck) = (t + ms(5_000), ms(1_500));
+        assert!(call_gives_up(&path, Some(t), stuck, later));
+        assert!(!call_gives_up(&path, None, stuck, later), "no call");
+        // The answer is late, but something else arrives.
+        path.heard(t + ms(4_500));
+        assert!(!call_gives_up(&path, Some(t), stuck, later));
     }
 }

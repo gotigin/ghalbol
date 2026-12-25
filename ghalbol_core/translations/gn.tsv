@@ -10,7 +10,6 @@ blocked_short	Jokopyre
 delivery_short	Ñemondo
 app_log	App rembiasakue
 private_key	Yave ñemi
-backup_short	Ñongatujey
 password_short	Ñe'ẽñemi
 about_short	Rehegua
 language	Ñe'ẽ
@@ -23,6 +22,7 @@ accept	Moneĩ
 mute	Mokirirĩ
 end_call	Mohu'ã ñehenói
 block	Joko
+unblock	Joko'o
 voice_note	Ñe'ẽ marandu
 choose_file_short	Eiporavo marandurenda
 send	Mondo
@@ -34,6 +34,9 @@ settings	Ñemboheko
 
 # ——— Sheets ———
 remove	Mboguete
+rename	Emoambue téra
+remove_contact	Emboguete kontakto
+remove_contact_body	{name} ndoikovéima ne kontakto apytépe. Umi ñe'ẽmondo opyta ko mba'e'okápe.
 share	Moherakuã invitasiõ
 paste	Mboja invitasiõ juajuha
 paste_body	Emboja peteĩ juajuha ghalbol:// térã https://ghalbol.com/connect/.
@@ -49,31 +52,22 @@ delivery	Ñemondo ñongatuha
 log	App rembiasakue
 key	Yave ñemi
 key_body	Ehai app ñe'ẽñemi guýpe, upéi ehechauka yave. Ejapo kóva peteĩ tenda ñemíme añónte.
-backup	Mondo okápe ñongatujey
-backup_body	Ongatu yave ñongatuha ñemigua. Reikotevẽta gueteri app ñe'ẽñemi reipe'a hag̃ua ambue mba'e'okápe.
 password	Moambue ñe'ẽñemi
 password_body	Ehai app ñe'ẽñemi ko'ag̃agua, upéi ñe'ẽñemi pyahu mokõi jey. Ñongatujey ymaguare oipuru gueteri ñe'ẽñemi tuja, upévare emondo okápe ñongatujey pyahu upe rire.
 about	Ghal Bol rehegua
 about_body	Marandu ñemigua ñepyrũha guive opaha peve. Mba'e'oka ñavõ ongatu iñomongeta rembiasakue.
 no_status	Ndaipóri tekotee
-save_backup	Eñongatu ne ñongatujey
-save_backup_body	Eñongatu ñongatujey ñemigua reipuru mboyve ñomongeta.
 back	Tapykue
 join_go	Eike
 add_go	Mbojuaju kontakto
 add_short	Mbojuaju
-toggle	Moambue joko
 refresh	Mbopyahu
 show_key	Hechauka yave
-save	Ñongatu ñongatujey
 change	Moambue ñe'ẽñemi
 save_status	Ñongatu tekotee
 speaker	Ñe'ẽmbotuichaha
 speaker_off	Ñe'ẽmbotuichaha mbogue
 call_direct	Hekopete
-must_save	Eñongatu ñongatujey resegui mboyve.
-enter_password	Ehai raẽ ko ñongatujey app ñe'ẽñemi.
-choose_file	Eiporavo peteĩ marandurenda ñongatujey yave ñongatuha mba'e.
 press_back_again_exit	Eikutu Tapykue jey resẽ hag̃ua
 added	Kontakto ojuajúma
 saved_prefix	Ñongatupyre
@@ -83,7 +77,8 @@ create_identity	Moheñói ñeikuaaukaha
 import_identity	Gueru ñeikuaaukaha
 hint_unlock	Ehai ne ñe'ẽñemi reipe'a hag̃ua ko mba'e'oka.
 hint_unlock_long	Ehai ne ñe'ẽñemi reipe'a hag̃ua ko mba'e'oka. App ñe'ẽñemi omoñemi ne ñeikuaaukaha ko mba'e'okápe ha araka'eve noñemondói mohendahápe.
-hint_create	Eiporavo peteĩ ñe'ẽñemi ha peteĩ algoritmo. App ñe'ẽñemi omoñemi ne ñeikuaaukaha ko mba'e'okápe ha araka'eve noñemondói mohendahápe.
+hint_create	Eiporavo peteĩ ñe'ẽñemi. App ñe'ẽñemi omoñemi ne ñeikuaaukaha ko mba'e'okápe ha araka'eve noñemondói mohendahápe.
+advanced	Hetave jeporavorã
 hint_import_key	Emboja peteĩ yave ñemi ha eiporavo ialgoritmo (secp256k1, ed25519 térã ecdsa-p256).
 import_existing_key	Gueru peteĩ yave oĩmava
 create_new_identity	Moheñói ñeikuaaukaha pyahu
@@ -95,15 +90,10 @@ unlock_with_biometrics	Pe'a biometría rupive
 forgot_password	Nderesarái ñe'ẽñemígui?
 delete_identity	Mboguete ñeikuaaukaha ko mba'e'okágui
 delete_identity_warning	Kóva omboguéta ne ñeikuaaukaha ko mba'e'okágui. Ndereguerekóiramo ne yave ñemi ha i'algoritmo, ne marandukuéra ha ne kontaktokuéra ndojepe'amo'ãvéima araka'eve. Eñongatu raẽ yave ha algoritmo.
-import_keystore_backup	Gueru yave ñongatuha ñongatujey
-import_backup_body	Emboja yave ñongatuha JSON tuichakue (marandurenda oñongatúva ghalbol-keystore.json hérape). Eipuru app ñe'ẽñemi rehaíva jepe'a mba'erechaukahápe.
-import	Gueru
-choose_keystore_backup	Eiporavo ne yave ñongatuha ñongatujey
 still_unlocking	Ojepe'a gueteri…
 unlocking	Ojepe'ahína…
 waiting_for_biometrics	Oha'arõ biometría…
 locked_hint	Ehai ne ñe'ẽñemi rehechauka hag̃ua ñomongetakuéra. Ñanduti opyta oñembojoajúvo.
-save_backup_first_body	Ko ñeikuaaukaha oĩ ko mba'e'okápente remondo peve okápe peteĩ ñongatujey ñemigua. Eñongatu, ha upéi eñongatu oñondive marandurenda ha app ñe'ẽñemi.
 
 # ——— Hub, chats and contacts ———
 search_contacts	Heka kontakto…
@@ -128,6 +118,12 @@ file	Marandurenda
 downloaded	Oñemboguejýma
 downloading	Oñemboguejyhína…
 tap_download	Eikutu Mboguejy
+file_waiting	Oñeha’arõ {name} oike haguã
+file_no_direct	Oñeha’arõ joaju direkto
+file_paused	Opyta
+pause	Mombyta
+resume	Eku’ejey
+cancel	Heja
 playing	Ombopúhína
 voice_note_secs	Ñe'ẽ marandu  {secs} s
 voice_note_progress	Ñe'ẽ marandu  {elapsed} / {total}
@@ -136,8 +132,6 @@ unmute	Mbopu jey
 send_a_file	Mondo peteĩ marandurenda
 joining	Oikehína…
 nav_blocked	Kontakto jokopyre — tapicha rejokova'ekue ko mba'e'okápe
-contacts_help_no_chat	Embojuruja raẽ peteĩ ñomongeta remoambue hag̃ua upe kontakto réra térã remboguete hag̃ua. Ehai téra pyahu Téra ojehechaukáva-pe, upéi Ñongatu remoambue hag̃ua; eheja téra nandi ha Ñongatu remboguete hag̃ua.
-contacts_help_open_chat	Ñomongeta ojepe'áva: {key}\nEhai téra pyahu Téra ojehechaukáva-pe → Ñongatu remoambue hag̃ua.\nEmopotĩ téra ha Ñongatu remboguete hag̃ua.
 
 # ——— Invite ———
 show_qr_invitation	Hechauka QR invitasiõ
@@ -158,9 +152,7 @@ display_name_title	Téra ojehechaukáva invitasiõme
 display_name_help	Téra (ndaha'éi tekotevẽ) ohecháva oñeinvitáva omohesa'ỹijo jave ne QR. Oñongatu ko mba'e'okápe.
 your_name_optional	Nde réra (ndaha'éi tekotevẽ)
 save_display_name	Ñongatu téra ojehechaukáva
-backup_title	Ñongatujey ha yave ñemi
 nav_show_key	Hechauka yave ñemi
-nav_export_backup	Mondo okápe ñongatujey
 nav_change_password	Moambue ñe'ẽñemi
 enable_biometric_unlock	Myandy jepe'a biometría rupive
 disable_biometric_unlock	Mbogue jepe'a biometría rupive
@@ -173,7 +165,7 @@ language_body	Eiporavo ko app ñe'ẽ. Téra ñe'ẽ teetéme oikotevẽ app ogu
 current_password	Ñe'ẽñemi ko'ag̃agua
 new_password	Ñe'ẽñemi pyahu
 confirm_new_password	Moneĩ ñe'ẽñemi pyahu
-paste_keystore_backup	Mboja yave ñongatuha JSON ñongatujey
+public_key	Yave jeikuaapy
 display_name	Téra ojehechaukáva
 custom_status	Tekotee nemba'éva
 status_available	Aime
@@ -205,8 +197,7 @@ biometric_prompt_title	Pe'a Ghal Bol
 biometric_prompt_subtitle	Moneĩ biometría rupive
 biometric_use_password	Eipuru ñe'ẽñemi
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	Ndaikatúi ojeipuru ta'ãnganohẽha.
 err_video	Ndaikatúi oñemondo térã ojehechauka ta'ãngamýi.
 err_sound	Ndaikatúi oñengongatu térã oñembopu ñe'ẽ.
@@ -234,14 +225,7 @@ msg_key_other_identity	Ko yave ñemi ambue ñeikuaaukaha mba'e.
 msg_biometric_not_available	Jepe'a biometría rupive ndaipóri.
 msg_biometric_enabled	Jepe'a biometría rupive oñemyandýma. Ikatu reipe'a ñeikuaaukaha mba'erechaukahágui.
 msg_identity_deleted	Ñeikuaaukaha oñemboguéma ko mba'e'okágui
-msg_backup_imported	Ñongatujey oñegueruma
-msg_backup_saved_path	Oñeñongatu {path}. Eñongatu ko marandurenda ha app ñe'ẽñemi. Ñongatujey ymaguare oipuru gueteri ñe'ẽñemi oñemondo jave okápe.
-msg_backup_saved_downloads	Oñeñongatu Mboguejypyre-pe ghalbol-keystore.json hérape (oĩ avei app marandurendápe). Eñongatu ko marandurenda ha app ñe'ẽñemi. Ñongatujey ymaguare oipuru gueteri ñe'ẽñemi oñemondo jave okápe.
-msg_backup_file_too_large	Ñongatujey marandurenda tuichave {mb} MB-gui
-msg_backup_paste_too_large	Ñongatujey embojava'ekue tuichave {mb} MB-gui
-msg_paste_keystore_backup	Emboja yave ñongatuha JSON ñongatujey.
-msg_not_a_backup_json	Upéva ndojoguái peteĩ Ghal Bol yave ñongatuha JSON ñongatujey.
-msg_not_a_backup_file	Upe marandurenda ndaha'éi yave ñongatuha JSON ñongatujey.
+msg_not_a_copy	Upe marandurenda ndaha'éi Ghal Bol mba'ete.
 msg_reveal_key_warning	Oimeraẽ oguerekóva ko yave ikatu oisãmbyhy ko ñeikuaaukaha.
 msg_password_changed	Ñe'ẽñemi oñemoambuéma. Emondo okápe ñongatujey pyahu. Ñongatujey ymaguare oipuru gueteri ñe'ẽñemi tuja.
 msg_enter_current_and_new	Ehai ñe'ẽñemi ko'ag̃agua ha peteĩ ñe'ẽñemi pyahu.
@@ -261,12 +245,9 @@ msg_could_not_start_join	Ndaikatúi oñepyrũ jeike.
 msg_joined	Ojoajúma {key} ndive
 msg_contact_added	Kontakto ojuajúma
 msg_added	Ojuajúma
-msg_removed	Oñemboguéma
-msg_renamed	Héra oñemoambuéma
 msg_blocked	Ojokóma
-msg_unblocked	Ojepe'áma
-msg_open_chat_first	Embojuruja raẽ peteĩ ñomongeta, upéi emoambue upe kontakto réra térã emboguete.
 msg_invitation_link_empty	Invitasiõ juajuha nandi.
+msg_own_invitation	Kóva ha'e ne invitasiõ. Emondo pe tapicha reñe'ẽségui hendive.
 msg_invitation_copied	Invitasiõ oñembohasáma
 msg_invitation_copied_join	Invitasiõ oñembohasáma. Emboja ambue mba'e'okápe, Eike-pe.
 msg_public_key_copied	Yave jeikuaapy oñembohasáma
@@ -284,6 +265,7 @@ msg_empty_picture	Ta'ãnga nandi.
 msg_file_path_not_allowed	Upe marandurenda rape noñemoneĩri.
 msg_chosen_file_too_large	Marandurenda reiporavova'ekue tuichave {mb} MB-gui
 msg_file_queued	Marandurenda oha'arõ
+msg_no_app_for_file	Ndaipóri app ko mba'e'okápe oipe'a kuaáva ko marandurenda.
 msg_downloading	Oñemboguejyhína
 msg_resent	Oñemondo jeýma
 msg_opened	Ojepe'áma
@@ -387,6 +369,7 @@ copy	Embohasa
 edit	Moambue
 edited	Oñemoambuéma
 not_signed	Ndoguerekói firma
+not_signed_why	Ko marandu ndoguerekói firma, upévare avave ndaikatumo'ãi ohechauka upe rire máva ohai. Jepiveguáicha he'ise oñemondo hague Ghal Bol ymavéva guive.
 pin	Emopyta yvate
 unpin	Eipe'a yvategui
 delete_for_me	Embogue chéve g̃uarã
@@ -407,5 +390,67 @@ report_body	Ehai {email}-pe mba'épa oiko. Ikatu avei rejoko ko tapicha.
 problem_nav	Ghal Bol oguereko peteĩ apañuãi — emondo marandu
 problem_body	Ko marandu he'i moõpa ojavy pe app. Ndoguerekói marandu, téra ni yave.
 
+# ——— Copies of the account ———
+copy_settings	Erekojey hag̃ua ne mba'ete
+copy_title	Reperde ramo ko mba'e'oka térã reipe'a ramo app
+copy_intro	Ne mba'ete ha ne kontaktokuéra oĩ ko'ápe añoite. Ndaipóri ambue oguerekóva, ore jepe ndoroguerekói. Eñongatu peteĩ kópia, ikatu hag̃uáicha erekojey.
+copy_google	Kópia ne Google ñongatujeýpe
+copy_google_body	Ou jey ijehegui remohenda jeývo Ghal Bol.
+copy_need	Mba'épa reikotevẽ
+copy_google_need	Ne ñe'ẽñemi Ghal Bol pegua, peteĩ Google mba'ete ha mba'erechaha jokoha ko pumbyrýpe.
+copy_who	Mávapa ikatu ohupyty
+copy_google_who	Google oñongatu kópia ha katu ndaikatúi oipe'a. Google ikatu ohecha reipuruha Ghal Bol.
+copy_know	Iporã jaikuaa
+copy_google_know	Pumbyry ojapo kópia ijehegui, hetavéramo mbovymi aravo javeve.
+copy_file	Marandurenda reñongatúva nde
+copy_file_body	Eñongatu moõpa reipotáhape, techapyrã peteĩ mohendahápe térã USB-pe.
+copy_file_need	Upe marandurenda ha ne ñe'ẽñemi Ghal Bol pegua. Omba'apo avei ambue pumbyrýpe térã mohendahápe.
+copy_file_who	Oguerekóva añoite marandurenda ha ne ñe'ẽñemi.
+copy_file_know	Umi remoĩva upe rire ndaipóri ipype. Eñongatu sapy'ánte marandurenda pyahu.
+copy_messages	Emoinge ne marandukuéra
+copy_messages_body	Ndoikepái ramo, opyta ipyahuvéva. Ta'ãnga ha ñe'ẽ marandu ndaipóri kópiape. Marandu oñembogue vaekue opavavépe g̃uarã opyta ipype kópia oúva peve.
+copy_advice	Nde'réi hekopete? Eiporavo mokõivéva. Peteĩ okañy ramo, reguereko gueteri ambue.
+copy_password	Nemandu'áke ne ñe'ẽñemíre. Reikotevẽ reipe'a hag̃ua kópia.
+copy_later	Ikatu remoambue kóva araka'eve Ñembohekópe.
+copy_keep	Eñongatu che kópia
+copy_none	Eku'e kópia'ỹre
+copy_none_title	Eku'e kópia'ỹre?
+copy_none_body	Okañy térã oñembyai ramo ko mba'e'oka, térã ojeipe'a ramo app, ne mba'ete ha ne kontaktokuéra okañy. Reñepyrũ mba'ete pyahúpe, ha ne kontaktokuéra nemoĩ jeyva'erã. Avave ndaikatúi ogueru jey ndéve, ore jepe.
+copy_go_back	Tapykue ha eiporavo kópia
+copy_saved	Oñeñongatu ipahaite: {when}
+copy_never	Noñeñongatúi gueteri mba'eve
+copy_no_lock	Emoĩ mba'erechaha jokoha ko pumbyrýpe. Upe'ỹre, ndohói kópia Google-pe.
+copy_new_contacts	Kontakto oñemoĩva upe guive: {n}. Ndaipóri upe marandurendápe.
+copy_save_file	Eñongatu marandurenda pyahu
+copy_settings_note	Káda kópia ojepe'a ñe'ẽñemi reguereko vaekuépe añoite ojejapo jave.
+copy_explain	Emoñe'ẽ mba'épa ojapo peteĩteĩ
+copy_welcome	Eg̃uahẽporãite jey
+copy_found	Rotopa ne mba'ete ne Google ñongatujeýpe. Ehai ne ñe'ẽñemi Ghal Bol pegua reipe'a hag̃ua.
+copy_file_found	Kóva ne mba'ete marandurenda. Ehai ñe'ẽñemi reguereko vaekue reñongatu jave.
+copy_open	Eipe'a che mba'ete
+copy_use_file	Eipuru che mba'ete marandurenda
+copy_new_account	Eñepyrũ mba'ete pyahúpe
+old_ask	Egueru jey marandu tuja
+old_ask_body	Okañýpa ndehegui ko ñomongeta marandukuéra, techapyrã remohenda jey rupi app? Pe ambue tapicha ikatu omondo ndéve oĩramo de acuerdo. Ta'ãnga ha ñe'ẽ marandu ndoujeýi. Marandu rembogue vaekue ndejupe g̃uarãnte ou jey.
+old_ask_text	Che marandu tuja okañy. Ikatúpa remondo jey chéve ñane ñomongeta?
+msg_old_waiting	Oñeha'arõ ñembohovái
+old_tap	Eikutu embohovái hag̃ua
+old_send	Emondo marandu tuja
+old_send_body	Ko tapicha ojerure opa marandu ko ñomongeta pegua. Ehecha raẽ añetépa ha'e, techapyrã ehenói chupe: ikatu ambue oipuru ipumbyry térã imba'ete.
+old_sent	Marandu tuja oñemondóma
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol oikóhina — ikatu rehupyty marandu ha ñehenói
+
+# ——— First start ———
+first_start_note	Oñembosako'i hína pe aplicación. Kóva oñeikotevẽ oñemohenda térã oñembopyahu rire añoite.
+
+# ——— A newer version of the Linux package ———
+update_ready	Oĩma versión pyahu: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	Pe ambue tapicha nonderendúi. Ejopy remoneĩ hag̃ua ñe'ẽjokoha.
+
+# ——— Show only this chat ———
+only_chat	Ehechauka ko ñomongeta añoite
+only_chat_line	Ko ñomongeta añoite ojepe'a. Opa ambuépe g̃uarã oñeikotevẽ ne ñe'ẽñemi.

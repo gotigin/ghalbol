@@ -47,5 +47,7 @@ trap 'rm -rf "$STAGE"; [[ -f "$TARBALL_TMP" ]] && rm -f "$TARBALL_TMP"' EXIT
 tar -C "$STAGE" -czf "$TARBALL_TMP" ghalbol
 mv -f "$TARBALL_TMP" "$TARBALL"
 TARBALL_TMP=""
+# Installed copies read this to say that a newer version is ready (ghalbol_core/src/update_check.rs).
+sed -n 's/^version = "\(.*\)"$/\1/p' "$GHALBOL_APP_DIR/Cargo.toml" | head -1 > "$DOWNLOADS/linux-version.txt"
 trap 'rm -rf "$STAGE"' EXIT
 echo "Wrote sites/ghalbol/static/downloads/ghalbol-linux-x64.tar.gz ($(du -h "$TARBALL" | awk '{print $1}'))"

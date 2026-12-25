@@ -10,7 +10,6 @@ blocked_short	차단됨
 delivery_short	전달
 app_log	앱 로그
 private_key	개인 키
-backup_short	백업
 password_short	비밀번호
 about_short	정보
 language	언어
@@ -23,6 +22,7 @@ accept	받기
 mute	음소거
 end_call	통화 종료
 block	차단
+unblock	차단 해제
 voice_note	음성 메시지
 choose_file_short	파일 선택
 send	보내기
@@ -34,6 +34,9 @@ settings	설정
 
 # ——— Sheets ———
 remove	삭제
+rename	이름 바꾸기
+remove_contact	연락처 삭제
+remove_contact_body	{name} 님이 더 이상 연락처에 표시되지 않습니다. 메시지는 이 기기에 남아 있습니다.
 share	초대 공유
 paste	초대 링크 붙여넣기
 paste_body	ghalbol:// 또는 https://ghalbol.com/connect/ 링크를 붙여넣으세요.
@@ -49,31 +52,22 @@ delivery	전달 저장소
 log	앱 로그
 key	개인 키
 key_body	아래에 앱 비밀번호를 입력한 다음 키를 표시하세요. 다른 사람이 볼 수 없는 곳에서만 하세요.
-backup	백업 내보내기
-backup_body	암호화된 키 저장소를 저장합니다. 다른 기기에서 잠금을 해제하려면 여전히 앱 비밀번호가 필요합니다.
 password	비밀번호 변경
 password_body	현재 앱 비밀번호를 입력한 다음 새 비밀번호를 두 번 입력하세요. 이전 백업은 계속 예전 비밀번호를 사용하므로, 변경한 뒤 새 백업을 내보내세요.
 about	Ghal Bol 정보
 about_body	종단 간 암호화 메신저입니다. 각 기기는 자체 대화 기록을 보관합니다.
 no_status	상태 없음
-save_backup	백업 저장하기
-save_backup_body	채팅을 사용하기 전에 암호화된 백업을 저장하세요.
 back	뒤로
 join_go	참여
 add_go	연락처 추가
 add_short	추가
-toggle	차단 전환
 refresh	새로고침
 show_key	키 표시
-save	백업 저장
 change	비밀번호 변경
 save_status	상태 저장
 speaker	스피커
 speaker_off	스피커 끄기
 call_direct	직접 연결
-must_save	계속하기 전에 백업을 저장하세요.
-enter_password	먼저 이 백업의 앱 비밀번호를 입력하세요.
-choose_file	키 저장소 백업 파일을 선택하세요.
 press_back_again_exit	한 번 더 누르면 종료됩니다
 added	연락처를 추가했습니다
 saved_prefix	저장됨
@@ -83,7 +77,8 @@ create_identity	신원 만들기
 import_identity	신원 가져오기
 hint_unlock	이 기기의 잠금을 해제하려면 비밀번호를 입력하세요.
 hint_unlock_long	이 기기의 잠금을 해제하려면 비밀번호를 입력하세요. 앱 비밀번호는 이 기기에서 내 신원을 암호화하며 서버로 전송되지 않습니다.
-hint_create	비밀번호와 알고리즘을 선택하세요. 앱 비밀번호는 이 기기에서 내 신원을 암호화하며 서버로 전송되지 않습니다.
+hint_create	비밀번호를 선택하세요. 앱 비밀번호는 이 기기에서 내 신원을 암호화하며 서버로 전송되지 않습니다.
+advanced	고급
 hint_import_key	개인 키를 붙여넣고 알고리즘(secp256k1, ed25519 또는 ecdsa-p256)을 선택하세요.
 import_existing_key	기존 키 가져오기
 create_new_identity	새 신원 만들기
@@ -95,15 +90,10 @@ unlock_with_biometrics	생체 인증으로 잠금 해제
 forgot_password	비밀번호를 잊으셨나요?
 delete_identity	이 기기에서 신원 삭제
 delete_identity_warning	이 기기에서 내 신원이 삭제됩니다. 개인 키와 해당 알고리즘이 없으면 메시지와 연락처를 다시는 열 수 없습니다. 먼저 키와 알고리즘을 저장하세요.
-import_keystore_backup	키 저장소 백업 가져오기
-import_backup_body	전체 키 저장소 JSON(ghalbol-keystore.json으로 저장한 파일)을 붙여넣으세요. 잠금 해제 화면에서 입력하는 것과 같은 앱 비밀번호를 사용하세요.
-import	가져오기
-choose_keystore_backup	키 저장소 백업 선택
 still_unlocking	아직 잠금 해제 중…
 unlocking	잠금 해제 중…
 waiting_for_biometrics	생체 인증 대기 중…
 locked_hint	채팅을 보려면 비밀번호를 입력하세요. 네트워크 연결은 유지됩니다.
-save_backup_first_body	암호화된 백업을 내보내기 전까지 이 신원은 이 기기에만 있습니다. 백업을 저장하고 파일과 앱 비밀번호를 함께 보관하세요.
 
 # ——— Hub, chats and contacts ———
 search_contacts	연락처 검색…
@@ -128,6 +118,12 @@ file	파일
 downloaded	다운로드됨
 downloading	다운로드 중…
 tap_download	'다운로드'를 탭하세요
+file_waiting	{name} 님이 온라인 상태가 되기를 기다리는 중
+file_no_direct	직접 연결을 기다리는 중
+file_paused	일시중지됨
+pause	일시중지
+resume	계속
+cancel	취소
 playing	재생 중
 voice_note_secs	음성 메시지  {secs}초
 voice_note_progress	음성 메시지  {elapsed} / {total}
@@ -136,8 +132,6 @@ unmute	음소거 해제
 send_a_file	파일 보내기
 joining	참여 중…
 nav_blocked	차단한 연락처 — 이 기기에서 차단한 사람
-contacts_help_no_chat	연락처의 이름을 바꾸거나 삭제하려면 먼저 해당 채팅을 여세요. '표시 이름'에 새 이름을 입력하고 '저장'하면 이름이 바뀌고, 이름을 비우고 '저장'하면 삭제됩니다.
-contacts_help_open_chat	열린 채팅: {key}\n'표시 이름'에 새 이름 입력 → '저장'하면 이름 변경.\n이름을 비우고 '저장'하면 삭제.
 
 # ——— Invite ———
 show_qr_invitation	QR 초대 보기
@@ -158,9 +152,7 @@ display_name_title	초대에 표시할 이름
 display_name_help	게스트가 내 QR을 스캔할 때 보이는 이름(선택 사항). 이 기기에 저장됩니다.
 your_name_optional	이름(선택 사항)
 save_display_name	표시 이름 저장
-backup_title	백업 및 개인 키
 nav_show_key	개인 키 보기
-nav_export_backup	백업 내보내기
 nav_change_password	비밀번호 변경
 enable_biometric_unlock	생체 인증 잠금 해제 켜기
 disable_biometric_unlock	생체 인증 잠금 해제 끄기
@@ -173,7 +165,7 @@ language_body	이 앱의 언어를 선택하세요. 각 언어의 고유 이름�
 current_password	현재 비밀번호
 new_password	새 비밀번호
 confirm_new_password	새 비밀번호 확인
-paste_keystore_backup	키 저장소 JSON 백업 붙여넣기
+public_key	공개 키
 display_name	표시 이름
 custom_status	사용자 지정 상태
 status_available	대화 가능
@@ -205,8 +197,7 @@ biometric_prompt_title	Ghal Bol 잠금 해제
 biometric_prompt_subtitle	생체 인증으로 확인
 biometric_use_password	비밀번호 사용
 
-# ——— Kinds of technical error ———
-fmt_error_detail	{reason} ({detail})
+# ——— Kinds of technical error (the English detail goes to the app log only) ———
 err_camera	카메라를 사용할 수 없습니다.
 err_video	영상을 보내거나 표시할 수 없습니다.
 err_sound	소리를 녹음하거나 재생할 수 없습니다.
@@ -234,14 +225,7 @@ msg_key_other_identity	이 개인 키는 다른 신원의 것입니다.
 msg_biometric_not_available	생체 인증 잠금 해제를 사용할 수 없습니다.
 msg_biometric_enabled	생체 인증 잠금 해제를 켰습니다. 신원 화면에서 잠금을 해제할 수 있습니다.
 msg_identity_deleted	이 기기에서 신원을 삭제했습니다
-msg_backup_imported	백업을 가져왔습니다
-msg_backup_saved_path	{path}에 저장했습니다. 이 파일과 앱 비밀번호를 잘 보관하세요. 이전 백업은 내보낼 당시의 비밀번호를 계속 사용합니다.
-msg_backup_saved_downloads	다운로드 폴더에 ghalbol-keystore.json으로 저장했습니다(앱 파일에도 보관됨). 이 파일과 앱 비밀번호를 잘 보관하세요. 이전 백업은 내보낼 당시의 비밀번호를 계속 사용합니다.
-msg_backup_file_too_large	백업 파일이 {mb} MB보다 큽니다
-msg_backup_paste_too_large	붙여넣은 백업이 {mb} MB보다 큽니다
-msg_paste_keystore_backup	키 저장소 JSON 백업을 붙여넣으세요.
-msg_not_a_backup_json	Ghal Bol 키 저장소 백업 JSON이 아닌 것 같습니다.
-msg_not_a_backup_file	이 파일은 키 저장소 백업 JSON이 아닙니다.
+msg_not_a_copy	이 파일은 Ghal Bol 계정이 아닙니다.
 msg_reveal_key_warning	이 키를 가진 사람은 누구나 이 신원을 제어할 수 있습니다.
 msg_password_changed	비밀번호를 변경했습니다. 새 백업을 내보내세요. 이전 백업은 계속 예전 비밀번호를 사용합니다.
 msg_enter_current_and_new	현재 비밀번호와 새 비밀번호를 입력하세요.
@@ -261,12 +245,9 @@ msg_could_not_start_join	참여를 시작할 수 없습니다.
 msg_joined	{key}에 참여했습니다
 msg_contact_added	연락처를 추가했습니다
 msg_added	추가했습니다
-msg_removed	삭제했습니다
-msg_renamed	이름을 변경했습니다
 msg_blocked	차단했습니다
-msg_unblocked	차단을 해제했습니다
-msg_open_chat_first	먼저 채팅을 연 다음 해당 연락처의 이름을 바꾸거나 삭제하세요.
 msg_invitation_link_empty	초대 링크가 비어 있습니다.
+msg_own_invitation	본인의 초대입니다. 대화하고 싶은 사람에게 보내세요.
 msg_invitation_copied	초대를 복사했습니다
 msg_invitation_copied_join	초대를 복사했습니다. 다른 기기의 '참여'에서 붙여넣으세요.
 msg_public_key_copied	공개 키를 복사했습니다
@@ -284,6 +265,7 @@ msg_empty_picture	사진이 비어 있습니다.
 msg_file_path_not_allowed	이 파일 경로는 사용할 수 없습니다.
 msg_chosen_file_too_large	선택한 파일이 {mb} MB보다 큽니다
 msg_file_queued	파일 전송 대기 중
+msg_no_app_for_file	이 기기에 이 파일을 열 수 있는 앱이 없습니다.
 msg_downloading	다운로드 중
 msg_resent	다시 보냈습니다
 msg_opened	열었습니다
@@ -387,6 +369,7 @@ copy	복사
 edit	수정
 edited	수정됨
 not_signed	서명 없음
+not_signed_why	이 메시지에는 서명이 없어서 나중에 누가 썼는지 아무도 증명할 수 없습니다. 보통 이전 버전의 Ghal Bol에서 보냈다는 뜻입니다.
 pin	고정
 unpin	고정 해제
 delete_for_me	나에게서 삭제
@@ -407,5 +390,67 @@ report_body	무슨 일이 있었는지 {email}로 알려 주세요. 이 사람�
 problem_nav	Ghal Bol에 문제가 있었습니다 — 보고서 보내기
 problem_body	보고서는 앱의 어느 부분에서 문제가 생겼는지 알려 줍니다. 메시지, 이름, 키는 들어 있지 않습니다.
 
+# ——— Copies of the account ———
+copy_settings	계정 되찾기
+copy_title	이 기기를 잃어버리거나 앱을 삭제하면
+copy_intro	계정과 연락처는 여기에만 있습니다. 다른 누구에게도, 저희에게도 없습니다. 되찾을 수 있도록 사본을 보관하세요.
+copy_google	Google 백업에 보관하는 사본
+copy_google_body	Ghal Bol을 다시 설치하면 저절로 돌아옵니다.
+copy_need	필요한 것
+copy_google_need	Ghal Bol 비밀번호, Google 계정, 이 휴대전화의 화면 잠금.
+copy_who	접근할 수 있는 사람
+copy_google_who	Google은 사본을 보관하지만 열 수 없습니다. Google은 회원님이 Ghal Bol을 쓴다는 것을 알 수 있습니다.
+copy_know	알아두세요
+copy_google_know	사본은 휴대전화가 알아서 만들며, 많아야 몇 시간에 한 번입니다.
+copy_file	직접 보관하는 파일
+copy_file_body	컴퓨터나 USB 메모리 등 원하는 곳에 저장합니다.
+copy_file_need	파일과 Ghal Bol 비밀번호. 다른 휴대전화나 컴퓨터에서도 됩니다.
+copy_file_who	파일과 비밀번호를 모두 가진 사람뿐입니다.
+copy_file_know	나중에 추가한 사람은 들어 있지 않습니다. 가끔 새 파일을 저장하세요.
+copy_messages	메시지도 포함
+copy_messages_body	다 들어가지 않으면 최신 메시지를 남깁니다. 사진과 음성 메시지는 사본에 없습니다. 모두에게서 삭제한 메시지는 다음 사본을 만들 때까지 남아 있습니다.
+copy_advice	잘 모르겠다면 둘 다 선택하세요. 하나를 잃어도 다른 하나가 있습니다.
+copy_password	비밀번호를 기억하세요. 사본을 열 때 필요합니다.
+copy_later	설정에서 언제든지 바꿀 수 있습니다.
+copy_keep	내 사본 보관
+copy_none	사본 없이 계속
+copy_none_title	사본 없이 계속할까요?
+copy_none_body	이 기기를 잃어버리거나 고장 나거나 앱이 삭제되면 계정과 연락처가 사라집니다. 새 계정으로 시작해야 하고, 연락처의 사람들이 회원님을 다시 추가해야 합니다. 아무도, 저희도 되돌려 드릴 수 없습니다.
+copy_go_back	돌아가서 사본 선택
+copy_saved	마지막 저장: {when}
+copy_never	아직 저장한 것이 없음
+copy_no_lock	이 휴대전화에 화면 잠금을 설정하세요. 없으면 사본이 Google로 가지 않습니다.
+copy_new_contacts	그 뒤 추가한 연락처: {n}. 그 파일에는 없습니다.
+copy_save_file	새 파일 저장
+copy_settings_note	사본은 만들 때 쓰던 비밀번호로만 열립니다.
+copy_explain	각각 어떤 것인지 읽기
+copy_welcome	다시 오신 것을 환영합니다
+copy_found	Google 백업에서 회원님의 계정을 찾았습니다. 열려면 Ghal Bol 비밀번호를 입력하세요.
+copy_file_found	회원님의 계정 파일입니다. 저장할 때 쓰던 비밀번호를 입력하세요.
+copy_open	내 계정 열기
+copy_use_file	내 계정 파일 사용
+copy_new_account	새 계정으로 시작
+old_ask	이전 메시지 되찾기
+old_ask_body	앱을 다시 설치하는 등의 이유로 이 대화의 메시지가 사라졌나요? 상대방이 동의하면 다시 보내 줄 수 있습니다. 사진과 음성 메시지는 돌아오지 않습니다. 나에게서만 삭제한 메시지는 돌아옵니다.
+old_ask_text	이전 메시지가 없어졌어요. 우리 대화를 다시 보내 줄 수 있나요?
+msg_old_waiting	답을 기다리는 중
+old_tap	눌러서 답하기
+old_send	이전 메시지 보내기
+old_send_body	이 사람이 이 대화의 모든 메시지를 요청합니다. 먼저 전화 등으로 정말 본인인지 확인하세요. 다른 사람이 그 사람의 휴대전화나 계정을 쓰고 있을 수도 있습니다.
+old_sent	이전 메시지 보냄
+
 # ——— Android: the notice of the background service ———
 notify_on	Ghal Bol이 켜져 있습니다 — 메시지와 전화를 받을 수 있습니다
+
+# ——— First start ———
+first_start_note	앱을 준비하고 있습니다. 설치하거나 업데이트한 뒤에만 필요합니다.
+
+# ——— A newer version of the Linux package ———
+update_ready	새 버전이 준비되었습니다: {version}
+
+# ——— Call without a microphone ———
+call_not_heard	상대방에게 내 목소리가 들리지 않습니다. 탭하여 마이크를 허용하세요.
+
+# ——— Show only this chat ———
+only_chat	이 채팅만 표시
+only_chat_line	이 채팅만 열려 있습니다. 나머지는 모두 비밀번호가 필요합니다.

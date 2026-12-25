@@ -5,6 +5,7 @@ use crate::contacts_v1::{self, SavedContact};
 
 use super::short_key;
 use crate::p2p_runtime;
+use crate::public_key_util::same_contact_pk;
 
 #[derive(Clone, Debug)]
 pub struct RosterEntry {
@@ -19,11 +20,31 @@ pub struct RosterEntry {
     pub hide_address: bool,
 }
 
+/// What someone reads who opens, scans or pastes the invitation they made themselves.
+pub const OWN_INVITATION: &str =
+    "This is your own invitation. Send it to the person you want to talk to.";
+
+fn own_key() -> Option<String> {
+    crate::session_runtime::unlocked_identity_clone().ok().map(|me| me.identity_wire())
+}
+
+/// Whether `public_key_hex` is the unlocked identity itself.
+pub fn is_own_key(public_key_hex: &str) -> bool {
+    own_key().is_some_and(|me| same_contact_pk(&me, public_key_hex))
+}
+
+/// Every saved contact. An own entry, which earlier versions let people add, shows only when it
+/// holds messages; the ⋮ menu of that chat can remove it.
 pub fn list_roster(app_namespace: &str) -> Result<Vec<RosterEntry>, String> {
     let list = contacts_v1::list_contacts(app_namespace).map_err(|e| e.to_string())?;
+    let me = own_key();
     Ok(list
         .into_iter()
         .filter(|c| c.has_public_key())
+        .filter(|c| {
+            c.last_message_at_ms.is_some()
+                || !me.as_ref().is_some_and(|me| same_contact_pk(me, &c.public_key_hex))
+        })
         .map(roster_entry)
         .collect())
 }
@@ -34,6 +55,9 @@ pub fn add_contact(
     alias: Option<&str>,
 ) -> Result<(), String> {
     let pk = super::require_contact_pk(public_key_hex)?;
+    if is_own_key(&pk) {
+        return Err(OWN_INVITATION.into());
+    }
     refuse_blocked(app_namespace, &pk)?;
     let contact = SavedContact {
         public_key_hex: pk,
@@ -50,6 +74,9 @@ pub fn add_contact(
         hide_address: false,
     };
     let saved = contacts_v1::upsert_contact(app_namespace, contact).map_err(|e| e.to_string())?;
+    if saved.last_message_at_ms.is_none() {
+        crate::dm_event_handler::restore_preview(app_namespace, &saved.public_key_hex);
+    }
     let _ = p2p_runtime::p2p_register_dm_peer(&saved.public_key_hex);
     Ok(())
 }
@@ -126,6 +153,7 @@ pub fn set_blocked(app_namespace: &str, public_key_hex: &str, blocked: bool) -> 
     let pk = super::require_contact_pk(public_key_hex)?;
     contacts_v1::set_contact_trust(app_namespace, &pk, None, Some(blocked))
         .map_err(|e| e.to_string())?;
+    crate::file_transfer::blocked(&pk, blocked);
     if blocked {
         super::calls::end_call_with(&pk);
     }
@@ -142,10 +170,11 @@ pub fn set_contact_hide_address(
     contacts_v1::set_contact_hide_address(app_namespace, &pk, hide).map_err(|e| e.to_string())
 }
 
-pub fn invite_links(public_key_hex: &str, alias: Option<&str>) -> Result<(String, String), String> {
+/// The invitation of `identity_wire`. A bare key without its algorithm counts as secp256k1.
+pub fn invite_links(identity_wire: &str, alias: Option<&str>) -> Result<(String, String), String> {
     let map = crate::connect_invite_v1::build_connect_invite_wire_map(
         crate::p2p::DEFAULT_GOSSIP_TOPIC,
-        public_key_hex,
+        identity_wire,
         alias,
     )?;
     let https = crate::connect_invite_v1::connect_invite_https_uri_from_wire_map(&map)?;
