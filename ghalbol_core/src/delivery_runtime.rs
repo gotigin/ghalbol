@@ -141,8 +141,8 @@ fn is_hard_upload_error(err: &str) -> bool {
     let e = err.to_ascii_lowercase();
     e.contains("too large")
         || e.contains("oversize")
-        || e.contains("401")
-        || e.contains("403")
+        // As a number of its own: ports and IPv6 addresses contain these digits too.
+        || e.split(|c: char| !c.is_ascii_alphanumeric()).any(|word| word == "401" || word == "403")
         || e.contains("unauthorized")
         || e.contains("forbidden")
         || e.contains("unsupported")
@@ -1933,6 +1933,9 @@ mod tests {
         assert!(is_hard_upload_error("payload too large"));
         assert!(is_hard_upload_error("HTTP 401 unauthorized"));
         assert!(is_hard_upload_error("quota exceeded"));
+        assert!(is_hard_upload_error("ws connect: HTTP error: 403"));
+        assert!(!is_hard_upload_error("ws connect: tcp 127.0.0.1:40379: Connection refused (os error 111)"));
+        assert!(!is_hard_upload_error("ws connect: tcp [2401:db8::1]:443: Network is unreachable"));
         assert!(!is_hard_upload_error("connection reset"));
         assert!(!is_hard_upload_error("timeout waiting for upload.ok"));
         // Avoid matching the substring "auth" inside unrelated words like "author".
