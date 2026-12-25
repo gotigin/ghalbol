@@ -8,7 +8,7 @@ Use in [Google Play Console](https://play.google.com/console) for `com.ghalbol`.
 
 ## Short description (≤80 chars)
 
-Encrypted 1:1 chat & voice/video calls. No phone number. You own your identity.
+Private messages, voice and video calls, encrypted. No phone number needed.
 
 ## Full description
 
