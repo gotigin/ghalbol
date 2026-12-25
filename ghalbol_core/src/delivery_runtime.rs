@@ -1986,6 +1986,101 @@ mod tests {
         crate::app_paths::clear_test_data_directory();
     }
 
+    /// Against a mailbox server in this process: a chat of several parts, sent while the one who
+    /// asked is offline, and fetched over connections that break.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_long_chat_comes_back_in_parts_through_the_mailbox() {
+        use crate::chat_about::{About, AboutKind};
+        use crate::chat_resync::{PART, tests::row};
+        const NS: &str = "dev.delivery.history";
+        const TEXTS: i64 = 150;
+        let _storage = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let _serial = outbox_test_lock();
+        let state = ghalbol_delivery::AppState::new_in_memory(Default::default()).unwrap();
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("ws://{}/v1/ws", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, ghalbol_delivery::app(state)).await });
+
+        let identity = || crate::create_keystore_v1("pw", None).unwrap().1;
+        let (a, b) = (identity(), identity());
+        let (a_wire, b_wire) = (a.identity_wire(), b.identity_wire());
+        let new_device = |who: &crate::DecryptedIdentity, contact: &str| {
+            let dir = tempfile::TempDir::new().unwrap();
+            crate::app_paths::configure_android_data_directory(dir.path().to_str().unwrap());
+            crate::set_p2p_handler_context(NS);
+            crate::session_runtime::install_unlocked_identity(who.clone()).unwrap();
+            crate::host::add_contact(NS, contact, None).unwrap();
+            dir
+        };
+        let text = |n: i64| format!("{n} {}", "नमस्ते ".repeat(800));
+        let ask = About::new(AboutKind::AskHistory, "chat");
+        let question = |keeper| row(&a, &b, keeper, "q1", "Send me our chat", ask.clone(), TEXTS + 10);
+
+        // B's device has the chat and agrees.
+        let b_dir = new_device(&b, &a_wire);
+        let mut chat: Vec<_> = (1..=TEXTS)
+            .map(|n| {
+                let (writer, reader) = if n % 2 == 0 { (&b, &a) } else { (&a, &b) };
+                row(writer, reader, &b, &format!("m{n}"), &text(n), None, n)
+            })
+            .collect();
+        // In the last part, about messages in the first.
+        let edit = About::new(AboutKind::Edit, "m1");
+        chat.push(row(&a, &b, &b, "e1", "changed", edit, TEXTS + 1));
+        chat.push(row(&b, &a, &b, "r1", "a reply", About::new(AboutKind::Reply, "m2"), TEXTS + 2));
+        chat.push(question(&b));
+        crate::dm_transcript_store::add_history(NS, &a_wire, chat).unwrap();
+        crate::chat_resync::answer(NS, &a_wire, "q1", TEXTS + 20).unwrap();
+        set_delivery_url(Some(&url));
+        let parts = || {
+            let rows = load_merged(NS, &[a_wire.clone()], None).unwrap();
+            rows.into_iter().filter(|r| r.msg_kind == PART).map(|r| r.delivery).collect::<Vec<_>>()
+        };
+        let count = parts().len();
+        assert!(count >= 3, "{count} parts");
+        for _ in 0..60 {
+            if parts().iter().all(|state| state != "pending") {
+                break;
+            }
+            tokio::task::spawn_blocking(delivery_outbox_upkeep).await.unwrap();
+            tokio::time::sleep(Duration::from_millis(500)).await;
+        }
+        assert!(parts().iter().all(|state| state == "sent"), "{:?}", parts());
+        set_delivery_url(None);
+        clear_delivery_outbox_in_flight();
+
+        // A's new device has only the question. One part for each connection.
+        let _a_dir = new_device(&a, &b_wire);
+        drop(b_dir);
+        crate::dm_transcript_store::add_history(NS, &b_wire, vec![question(&a)]).unwrap();
+        for part in 1..=count {
+            let mut session = connect_and_auth(&url, &a, None).await.unwrap();
+            let frame = tokio::time::timeout(Duration::from_secs(20), session.recv_push()).await;
+            let frame = frame.unwrap_or_else(|_| panic!("part {part} of {count} did not come"));
+            handle_push_frame(&a, &mut session, &frame.unwrap().unwrap()).await;
+        }
+        let mut session = connect_and_auth(&url, &a, None).await.unwrap();
+        let more = tokio::time::timeout(Duration::from_millis(300), session.recv_push()).await;
+        assert!(more.is_err(), "nothing is left in the mailbox: {more:?}");
+
+        let view = crate::dm_transcript_store::thread_view_limited(NS, &[b_wire.clone()], None, None);
+        let lines = view.unwrap().lines;
+        let told: Vec<(&str, bool)> = lines.iter().map(|s| (s.line.text.as_str(), s.line.outgoing)).collect();
+        let texts: Vec<String> = (1..=TEXTS).map(text).collect();
+        let mut wanted: Vec<_> = texts.iter().zip(1..).map(|(t, n)| (t.as_str(), n % 2 != 0)).collect();
+        wanted[0].0 = "changed";
+        wanted.extend([("a reply", false), ("Send me our chat", true)]);
+        assert!(told == wanted, "{} of {} messages, or not in order", told.len(), wanted.len());
+        assert!(lines.iter().all(|s| !s.unsigned));
+        assert_eq!(lines[TEXTS as usize].reply_to.as_ref().unwrap().id, "m2");
+
+        crate::session_runtime::lock_identity();
+        crate::dm_event_handler::clear_p2p_handler_context();
+        crate::app_paths::clear_test_data_directory();
+    }
+
     #[test]
     fn outbox_upload_guard_releases_in_flight_on_drop() {
         let _serial = outbox_test_lock();

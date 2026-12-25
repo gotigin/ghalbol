@@ -931,7 +931,7 @@ impl App {
     }
 
     /// Text that was typed for one contact must not be sent to the next: it waits in its own chat.
-    fn change_draft(&mut self, cx: &mut Cx, to: &str) {
+    pub(crate) fn change_draft(&mut self, cx: &mut Cx, to: &str) {
         let composer = self.ui.text_input(cx, ids!(composer));
         let typed = composer.text();
         if !self.open_peer.is_empty() && !typed.trim().is_empty() {

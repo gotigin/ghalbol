@@ -19,6 +19,9 @@ script_mod! {
             main_window := Window{
                 window.inner_size: vec2(1180, 760)
                 window.title: "Ghal Bol"
+                // A press on an empty place may begin a scroll, which leaves the keyboard open.
+                // A tap there closes it: a text field gives up the cursor by itself.
+                grab_key_focus: false
                 // Match Android launch chrome — avoid a long black GL clear before first paint.
                 pass +: {clear_color: #EEF2F8}
                 // Drawn only by Makepad without a window system. Its real program takes an old
@@ -385,7 +388,7 @@ script_mod! {
                                     height: Fit
                                     flow: Down
                                     spacing: 0
-                                    HeadRow{
+                                    roster_title_row := HeadRow{
                                         Label{
                                             text: "Ghal Bol"
                                             padding: 0
@@ -533,7 +536,7 @@ script_mod! {
                                     height: Fit
                                     flow: Down
                                     spacing: 0
-                                    HeadRow{
+                                    chat_title_row := HeadRow{
                                         chat_back_button := IconBtn{ text: "\u{f060}" visible: false }
                                         chat_title_label := Label{
                                             text: state.selected_title

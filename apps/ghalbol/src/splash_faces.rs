@@ -382,12 +382,10 @@ script_mod! {
         draw_bg.border_color_down: #00000000
         draw_bg.border_color_empty: #00000000
         draw_text.color: #0B1220
-        draw_text.color_hover: #0B1220
-        draw_text.color_focus: #0B1220
-        draw_text.color_down: #0B1220
-        draw_text.color_empty: #0B1220
-        draw_text.color_empty_hover: #0B1220
-        draw_text.color_empty_focus: #0B1220
+        // A text to read looks the same whether or not it has the focus.
+        draw_text +: {
+            get_color: fn() { return self.color }
+        }
         draw_text.text_style.font_size: 14
         draw_cursor.color: #00000000
         // Selection is drawn *over* glyphs — keep alpha so ink stays readable.
@@ -401,12 +399,6 @@ script_mod! {
     // Red on every light panel of the app (at least 4.5:1).
     let WarningText = Selectable{
         draw_text.color: #C62828
-        draw_text.color_hover: #C62828
-        draw_text.color_focus: #C62828
-        draw_text.color_down: #C62828
-        draw_text.color_empty: #C62828
-        draw_text.color_empty_hover: #C62828
-        draw_text.color_empty_focus: #C62828
         draw_text.text_style.font_size: 13
     }
     // One way to keep a copy of the account: a white card.
@@ -461,6 +453,7 @@ script_mod! {
         // Label does nothing. Without them a Fit{max} label is laid out on
         // one line and clipped at the bound — a long message showed only its
         // first few words.
+        // What people wrote is never cut: 1000000 is more lines than a message has.
         // Labels break lines only in a wrapping flow.
         main := View{
             width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
@@ -516,6 +509,8 @@ script_mod! {
                     text: ""
                     draw_text.color: #5A6B7D
                     draw_text.text_style.font_size: 13
+                    max_lines: 1000000
+                    text_overflow: Ellipsis
                 }
             }
             body := Label{
@@ -524,7 +519,7 @@ script_mod! {
                 text: ""
                 draw_text.color: #0B1220
                 draw_text.text_style.font_size: 15
-                max_lines: 48
+                max_lines: 1000000
                 text_overflow: Ellipsis
             }
         }

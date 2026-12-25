@@ -342,6 +342,10 @@ impl App {
     pub(crate) fn apply_hub_history(&mut self, cx: &mut Cx, entry: HubHistoryEntry) {
         self.history_suppress = true;
         let pk = canonical_peer_key(&entry.conversation_key);
+        if pk != self.open_peer {
+            self.leave_messages(cx);
+            self.change_draft(cx, &pk);
+        }
         self.set_open_peer(cx, pk.clone());
         let title = if pk.is_empty() {
             "Select a chat".to_string()
@@ -739,8 +743,11 @@ impl App {
         };
         let split = window_w >= SPLIT_BREAKPOINT;
         if self.shell_split && !split {
-            self.narrow_show_room = false;
-            host::set_open_room(None);
+            // A phone turned upright: the chat beside the list takes the whole screen.
+            self.narrow_show_room = self.hub_tab == 0 && !self.open_peer.is_empty();
+            if !self.narrow_show_room {
+                host::set_open_room(None);
+            }
         }
         if !self.shell_split && split && !self.open_peer.is_empty() {
             self.enter_room(&self.open_peer);

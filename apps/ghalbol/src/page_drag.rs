@@ -28,8 +28,6 @@ pub(crate) struct PageTouch {
     page: usize,
     uid: u64,
     start: DVec2,
-    /// What had the keyboard before this press.
-    focus: Area,
 }
 
 #[derive(Debug, PartialEq)]
@@ -90,7 +88,6 @@ impl App {
                         page,
                         uid: point.uid,
                         start: point.abs,
-                        focus: cx.key_focus(),
                     }),
                 };
             }
@@ -135,10 +132,6 @@ impl App {
         cancel.touches[0].state = TouchState::Stop;
         cancel.touches[0].abs = dvec2(touch.start.x, -10_000.0);
         self.ui.handle_event(cx, &Event::TouchUpdate(cancel), &mut Scope::empty());
-        // The press may have opened the keyboard for a text field, or taken it from one.
-        if cx.key_focus() != touch.focus {
-            cx.set_key_focus(touch.focus);
-        }
 
         // The page takes over from here. `handled` keeps its children from this press.
         if cx.switch_finger_capture(holder, page.area(), Area::Empty) {

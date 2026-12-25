@@ -8,6 +8,12 @@ const MIN_HEIGHT_FOR_SHEET_BUTTON: f64 = 200.0;
 /// Draws after the keyboard or the cursor moved in which the page may still change its height.
 const SETTLE_DRAWS: u8 = 4;
 
+/// The height of a title row, and the least and most the message box may take. Above the most, its
+/// text scrolls inside it.
+const TITLE_ROW: f64 = 52.0;
+const COMPOSER_LINE: f64 = 40.0;
+const COMPOSER_MOST: f64 = 100.0;
+
 /// Every field that lies on a scrolling page, with the page. A field outside a scroller (search,
 /// the message box) stays in view because the rows around it make room.
 const FIELDS: [(&[LiveId], &[LiveId]); 6] = [
@@ -33,6 +39,7 @@ impl App {
     pub(crate) fn make_room_for_field(&mut self, cx: &mut Cx, free: f64) {
         let searching = cx.has_key_focus(self.ui.text_input(cx, ids!(search_input)).area());
         for (id, shown) in [
+            (ids!(roster_title_row), !(self.cramped && searching)),
             (ids!(roster_actions), !(self.cramped && searching)),
             (ids!(sheet_back_row), !self.cramped),
         ] {
@@ -62,6 +69,46 @@ impl App {
         if let Some((field, page)) = self.field_in_use(cx) {
             cx.send_trigger(page, Trigger { id: live_id!(scroll_focus_nav), from: field });
             page.redraw(cx);
+        }
+    }
+
+    /// After a draw: in landscape a longer message needs the room of the chat's title, and on very
+    /// low screens it scrolls earlier. Otherwise its last line would be under the keyboard.
+    pub(crate) fn fit_composer(&mut self, cx: &mut Cx) {
+        let height = |app: &Self, cx: &mut Cx, id: &[LiveId]| app.ui.widget(cx, id).area().rect(cx).size.y;
+        let chat = height(self, cx, ids!(chat_col));
+        let bar = height(self, cx, ids!(composer_bar));
+        let composer = height(self, cx, ids!(composer));
+        // Not on screen, or not drawn this time.
+        if chat <= 0.0 || bar <= 0.0 || composer <= 0.0 {
+            return;
+        }
+        let title = !self.cramped || bar + TITLE_ROW <= chat;
+        let title_row = self.ui.widget(cx, ids!(chat_title_row));
+        if title_row.visible() != title {
+            title_row.set_visible(cx, title);
+            self.ui.redraw(cx);
+        }
+        let most = (chat - (bar - composer)).clamp(COMPOSER_LINE, COMPOSER_MOST).floor();
+        if most != self.composer_max {
+            self.composer_max = most;
+            let mut field = self.ui.widget(cx, ids!(composer));
+            script_apply_eval!(cx, field, { height: Fit{max: FitBound.Abs(#(most))} });
+            self.ui.redraw(cx);
+        }
+    }
+
+    /// The screens were set anew (the phone turned): an empty field shows its hint as dark as text
+    /// until its animator, which still holds the state, plays it again.
+    pub(crate) fn show_hints_again(&mut self, cx: &mut Cx) {
+        let others: [&[LiveId]; 2] = [ids!(search_input), ids!(composer)];
+        for id in FIELDS.iter().map(|(field, _)| *field).chain(others) {
+            let field = self.ui.text_input(cx, id);
+            let Some(mut field) = field.borrow_mut() else { continue };
+            if field.text().is_empty() {
+                field.animator_cut(cx, ids!(empty.off));
+                field.animator_cut(cx, ids!(empty.on));
+            }
         }
     }
 

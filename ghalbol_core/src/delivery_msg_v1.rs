@@ -418,7 +418,7 @@ pub fn open_message_from_envelope(
     })
 }
 
-fn open_plain_from_envelope(
+pub(crate) fn open_plain_from_envelope(
     ident: &DecryptedIdentity,
     envelope: &Value,
 ) -> Result<(String, String, Vec<u8>), String> {

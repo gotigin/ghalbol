@@ -117,6 +117,15 @@ impl SavedContact {
         is_valid_public_key_hex(&self.public_key_hex)
     }
 
+    /// A removed contact of whom only "Hide my address" is remembered, for when they are added or
+    /// write again. Nobody in any list: [`list_contacts`] leaves them out.
+    fn is_removed(&self) -> bool {
+        self.hide_address
+            && !self.is_known
+            && !self.is_blocked
+            && self.last_message_at_ms.is_none()
+    }
+
     pub fn conversation_key(&self) -> String {
         self.public_key_hex.trim().to_string()
     }
@@ -494,7 +503,7 @@ pub(crate) fn has_all_of(app_namespace: &str, old: &Path) -> Result<bool, Contac
     if !plain_is_readable(old)? {
         return Ok(false);
     }
-    let now = list_contacts(app_namespace)?;
+    let now = stored_contacts(app_namespace)?;
     let old = read_plain(old)?;
     Ok(old.get(app_namespace).is_none_or(|list| {
         list.iter()
@@ -556,6 +565,13 @@ fn index_of_public_key_hex(list: &[SavedContact], public_key_hex: &str) -> Optio
 }
 
 pub fn list_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, ContactsError> {
+    let mut list = stored_contacts(app_namespace)?;
+    list.retain(|c| !c.is_removed());
+    Ok(list)
+}
+
+/// Every entry in the store, removed contacts too.
+pub(crate) fn stored_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, ContactsError> {
     let (_guard, path) = ContactsIoGuard::for_namespace(app_namespace)?;
     let mut all = read_all(&path)?;
     let mut dirty = false;
@@ -753,15 +769,15 @@ pub fn upsert_contact(
     })
 }
 
-/// Forget a contact. Of a blocked one the block stays, without a name.
+/// Forget a contact. A block and "Hide my address" stay, without a name.
 pub fn remove_contact(app_namespace: &str, contact: &SavedContact) -> Result<(), ContactsError> {
     with_store(app_namespace, |_path, mut all| {
         let list = all.entry(app_namespace.to_string()).or_default();
         if let Some(i) = index_of(list, contact) {
             let old = list.remove(i);
-            if old.is_blocked {
+            if old.is_blocked || old.hide_address {
                 list.push(SavedContact {
-                    is_blocked: true,
+                    is_blocked: old.is_blocked,
                     hide_address: old.hide_address,
                     ..SavedContact::unknown(old.public_key_hex)
                 });
