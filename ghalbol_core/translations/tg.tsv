@@ -110,6 +110,12 @@ file	Файл
 downloaded	Боргирӣ шуд
 downloading	Боргирӣ мешавад…
 tap_download	«Боргирӣ»-ро пахш кунед
+file_waiting	Интизори онлайн шудани {name}
+file_no_direct	Интизори пайвасти мустақим
+file_paused	Таваққуф шуд
+pause	Таваққуф
+resume	Идома
+cancel	Бекор кардан
 playing	Пахш мешавад
 voice_note_secs	Паёми овозӣ  {secs} сон.
 voice_note_progress	Паёми овозӣ  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	Версияи нав омода аст: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Шахси дигар шуморо намешунавад. Барои иҷозат додани микрофон ламс кунед.
+
+# ——— Show only this chat ———
+only_chat	Танҳо ҳамин сӯҳбатро нишон додан
+only_chat_line	Танҳо ҳамин сӯҳбат кушода аст. Барои ҳама чизи дигар пароли шумо лозим аст.

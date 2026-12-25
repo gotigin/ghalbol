@@ -110,6 +110,12 @@ file	Ffeil
 downloaded	Wedi'i lwytho i lawr
 downloading	Yn llwytho i lawr…
 tap_download	Tapiwch Llwytho i lawr
+file_waiting	Yn aros i {name} ddod ar-lein
+file_no_direct	Yn aros am gysylltiad uniongyrchol
+file_paused	Wedi’i oedi
+pause	Oedi
+resume	Parhau
+cancel	Canslo
 playing	Yn chwarae
 voice_note_secs	Nodyn llais  {secs} e
 voice_note_progress	Nodyn llais  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	Mae fersiwn newydd yn barod: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Dydy'r person arall ddim yn eich clywed. Tapiwch i ganiatáu'r meicroffon.
+
+# ——— Show only this chat ———
+only_chat	Dangos y sgwrs hon yn unig
+only_chat_line	Dim ond y sgwrs hon sydd ar agor. Mae angen eich cyfrinair ar gyfer popeth arall.

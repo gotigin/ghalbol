@@ -110,6 +110,12 @@ file	ফাইল
 downloaded	ডাউনলোড হয়েছে
 downloading	ডাউনলোড হচ্ছে…
 tap_download	ডাউনলোড চাপুন
+file_waiting	{name} অনলাইনে আসার অপেক্ষায়
+file_no_direct	সরাসরি সংযোগের অপেক্ষায়
+file_paused	থামানো আছে
+pause	থামান
+resume	চালিয়ে যান
+cancel	বাতিল করুন
 playing	চলছে
 voice_note_secs	ভয়েস নোট  {secs} সে.
 voice_note_progress	ভয়েস নোট  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	নতুন সংস্করণ তৈরি: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	অন্য ব্যক্তি আপনাকে শুনতে পাচ্ছেন না। মাইক্রোফোনের অনুমতি দিতে ট্যাপ করুন।
+
+# ——— Show only this chat ———
+only_chat	শুধু এই চ্যাট দেখান
+only_chat_line	শুধু এই চ্যাটটি খোলা আছে। বাকি সবকিছুর জন্য আপনার পাসওয়ার্ড লাগবে।

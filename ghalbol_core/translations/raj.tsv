@@ -118,6 +118,12 @@ file	फाइल
 downloaded	डाउनलोड होग्यो
 downloading	डाउनलोड हो रियो है…
 tap_download	डाउनलोड दबाओ
+file_waiting	{name} रै ऑनलाइन आवण री उडीक
+file_no_direct	सीधै कनेक्शन री उडीक
+file_paused	रुक्योड़ो
+pause	रोको
+resume	चालू राखो
+cancel	रद्द करो
 playing	चाल रियो है
 voice_note_secs	वॉइस नोट  {secs} सेकंड
 voice_note_progress	वॉइस नोट  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	नुवो वर्जन त्यार है: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दूजो मिनख थांनै कोनी सुण सकै। माइक री इजाजत देवण सारू दबाओ।
+
+# ——— Show only this chat ———
+only_chat	खाली आ चैट दिखाओ
+only_chat_line	खाली आ चैट खुली है। बाकी सब सारू थारो पासवर्ड चाईजै।

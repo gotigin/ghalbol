@@ -180,30 +180,44 @@ mod imp {
     const HIGH_PERF: i32 = 3;
     const LOW_LATENCY: i32 = 4;
 
-    /// Keeps Wi-Fi out of power saving for as long as a call lasts. Otherwise the radio sleeps
-    /// between packets, which delays them and can lose them. Needs `WAKE_LOCK` in the manifest.
-    pub struct CallWifi(Vec<jni::objects::Global<JObject<'static>>>);
+    /// Locks that keep parts of the device from sleeping until this is dropped. Needs `WAKE_LOCK`
+    /// in the manifest.
+    pub struct Awake(Vec<jni::objects::Global<JObject<'static>>>);
 
-    impl CallWifi {
-        pub fn hold() -> Self {
-            // Low latency (Android 10) only counts while the app is
-            // on screen; the other one covers the rest, such as a phone held to the ear.
-            let mut locks = Vec::new();
-            for mode in [HIGH_PERF, LOW_LATENCY] {
-                match wifi_lock(mode) {
-                    Ok(lock) => locks.extend(lock),
-                    Err(e) => crate::p2p::native_log::warn(
-                        "call_media",
-                        format!("wifi lock mode {mode}: {e}"),
-                    ),
-                }
+    impl Awake {
+        /// Keeps Wi-Fi out of power saving during a call. Otherwise the radio sleeps between
+        /// packets, which delays them and can lose them.
+        pub fn for_call() -> Self {
+            Self(wifi_locks())
+        }
+
+        /// Keeps Wi-Fi and the processor on while a file moves. Otherwise the transfer stands
+        /// still when the screen goes off: the service only keeps the process.
+        pub fn for_files() -> Self {
+            let mut locks = wifi_locks();
+            match processor_lock() {
+                Ok(lock) => locks.push(lock),
+                Err(e) => crate::p2p::native_log::warn("files", format!("processor lock: {e}")),
             }
-            crate::p2p::native_log::info("call_media", format!("wifi locks held: {}", locks.len()));
             Self(locks)
         }
     }
 
-    impl Drop for CallWifi {
+    fn wifi_locks() -> Vec<jni::objects::Global<JObject<'static>>> {
+        // Low latency (Android 10) only counts while the app is on screen; the other one covers
+        // the rest, such as a phone held to the ear.
+        let mut locks = Vec::new();
+        for mode in [HIGH_PERF, LOW_LATENCY] {
+            match wifi_lock(mode) {
+                Ok(lock) => locks.extend(lock),
+                Err(e) => crate::p2p::native_log::warn("network", format!("wifi lock mode {mode}: {e}")),
+            }
+        }
+        crate::p2p::native_log::info("network", format!("wifi locks held: {}", locks.len()));
+        locks
+    }
+
+    impl Drop for Awake {
         fn drop(&mut self) {
             if self.0.is_empty() || !crate::call_media::android_p2p_context_ready() {
                 return;
@@ -215,7 +229,7 @@ mod imp {
                     Ok(())
                 });
                 if let Err(e) = released {
-                    crate::p2p::native_log::warn("call_media", format!("wifi lock release: {e}"));
+                    crate::p2p::native_log::warn("network", format!("lock release: {e}"));
                 }
             }
         }
@@ -246,7 +260,7 @@ mod imp {
             // `activity` is Makepad's global ref. Dropping it would delete it.
             std::mem::forget(activity);
             let wifi = wifi_manager(env, &context)?;
-            let tag = env.new_string("ghalbol-call")?;
+            let tag = env.new_string("ghalbol")?;
             let lock = env
                 .call_method(
                     &wifi,
@@ -256,6 +270,40 @@ mod imp {
                 )?
                 .l()?;
             acquire_lock(env, &lock).map(Some)
+        })
+    }
+
+    fn processor_lock() -> jni::errors::Result<jni::objects::Global<JObject<'static>>> {
+        const PARTIAL_WAKE_LOCK: i32 = 1;
+        if !crate::call_media::android_p2p_context_ready() {
+            return Err(jni::errors::Error::NullPtr("no android context"));
+        }
+        let ctx = crate::android_app::current();
+        let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) };
+        vm.attach_current_thread(|env| {
+            let activity = unsafe { JObject::from_raw(env, ctx.context() as jni::sys::jobject) };
+            let context = env.new_local_ref(&activity)?;
+            // `activity` is Makepad's global ref. Dropping it would delete it.
+            std::mem::forget(activity);
+            let service = env.new_string("power")?;
+            let power = env
+                .call_method(
+                    &context,
+                    jni_str!("getSystemService"),
+                    jni_sig!((java.lang.String) -> java.lang.Object),
+                    &[JValue::Object(&service)],
+                )?
+                .l()?;
+            let tag = env.new_string("ghalbol:files")?;
+            let lock = env
+                .call_method(
+                    &power,
+                    jni_str!("newWakeLock"),
+                    jni_sig!("(ILjava/lang/String;)Landroid/os/PowerManager$WakeLock;"),
+                    &[JValue::Int(PARTIAL_WAKE_LOCK), JValue::Object(&tag)],
+                )?
+                .l()?;
+            acquire_lock(env, &lock)
         })
     }
 
@@ -419,7 +467,7 @@ mod imp {
 }
 
 #[cfg(target_os = "android")]
-pub use imp::{CallWifi, hold_multicast_lock, probe_connectivity_truth};
+pub use imp::{Awake, hold_multicast_lock, probe_connectivity_truth};
 
 #[cfg(not(target_os = "android"))]
 use crate::p2p::network_transport::OsNetworkSnapshot;

@@ -562,7 +562,12 @@ async fn handle_push_frame(
                         );
                         return;
                     };
-                    let plain = match inner.file_bytes() {
+                    let kept = if inner.direct {
+                        crate::file_transfer::offered(&ns, &message_id, &sender_wire, &inner).map(|()| None)
+                    } else {
+                        inner.file_bytes().map(Some)
+                    };
+                    let plain = match kept {
                         Ok(p) => p,
                         Err(e) => {
                             native_log::warn(
@@ -577,12 +582,10 @@ async fn handle_push_frame(
                             return;
                         }
                     };
-                    let local_path = match crate::attach_v1::write_attachment_file(
-                        &ns,
-                        &message_id,
-                        &inner.file_name,
-                        &plain,
-                    ) {
+                    let write = |plain: Vec<u8>| {
+                        crate::attach_v1::write_attachment_file(&ns, &message_id, &inner.file_name, &plain)
+                    };
+                    let local_path = match plain.map(write).transpose() {
                         Ok(p) => p,
                         Err(e) => {
                             native_log::warn(
@@ -605,8 +608,11 @@ async fn handle_push_frame(
                             &sender_wire,
                             created,
                             now,
-                            Some(&local_path),
+                            local_path.as_deref(),
                         );
+                    if inner.direct {
+                        crate::file_transfer::wake(&sender_wire);
+                    }
                     if updated {
                         enqueue_dm_poll(
                             &sender_wire,
@@ -1446,11 +1452,15 @@ pub fn delivery_outbox_upkeep() {
                         .map(str::trim)
                         .filter(|s| !s.is_empty())
                         .unwrap_or("application/octet-stream");
-                    match crate::attach_v1::pack_attachment_for_mailbox(
-                        std::path::Path::new(path),
-                        file_name,
-                        mime,
-                    ) {
+                    let packed = match crate::file_transfer::offer_of(&ns, mid, file_name, mime) {
+                        Some(offer) => Ok(offer),
+                        None => crate::attach_v1::pack_attachment_for_mailbox(
+                            std::path::Path::new(path),
+                            file_name,
+                            mime,
+                        ),
+                    };
+                    match packed {
                         Ok(inner) => {
                             spawn_delivery_attachment_upload(
                                 pk.to_string(),

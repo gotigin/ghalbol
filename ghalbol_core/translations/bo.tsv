@@ -118,6 +118,12 @@ file	ཡིག་ཆ
 downloaded	ཕབ་ལེན་ཟིན
 downloading	ཕབ་ལེན་བྱེད་བཞིན་པ…
 tap_download	«ཕབ་ལེན»ལ་མནན་རོགས
+file_waiting	{name} དྲ་ཐོག་ཏུ་ཡོང་བར་སྒུག་བཞིན་པ
+file_no_direct	ཐད་ཀར་སྦྲེལ་མཐུད་ལ་སྒུག་བཞིན་པ
+file_paused	མཚམས་བཞག་ཟིན
+pause	མཚམས་འཇོག
+resume	མུ་མཐུད
+cancel	རྩིས་མེད
 playing	གཏོང་བཞིན་པ
 voice_note_secs	སྒྲ་འཕྲིན  སྐར་ཆ་ {secs}
 voice_note_progress	སྒྲ་འཕྲིན  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	པར་གཞི་གསར་པ་གྲ་སྒྲིག་�
 
 # ——— Call without a microphone ———
 call_not_heard	ཕ་རོལ་པོས་ཁྱེད་ཀྱི་སྐད་གོ་མི་ཐུབ། སྐད་སྒྲ་ལེན་ཆས་ཆོག་མཆན་སྤྲོད་པར་མནན་རོགས།
+
+# ——— Show only this chat ———
+only_chat	གླེང་མོལ་འདི་ཁོ་ན་སྟོན།
+only_chat_line	གླེང་མོལ་འདི་ཁོ་ན་ཁ་ཕྱེ་ཡོད། གཞན་ཚང་མར་ཁྱེད་ཀྱི་གསང་གྲངས་དགོས།

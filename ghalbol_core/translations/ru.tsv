@@ -110,6 +110,12 @@ file	Файл
 downloaded	Скачано
 downloading	Скачивание…
 tap_download	Нажмите «Скачать»
+file_waiting	Ожидание, пока {name} будет в сети
+file_no_direct	Ожидание прямого соединения
+file_paused	Приостановлено
+pause	Приостановить
+resume	Продолжить
+cancel	Отменить
 playing	Воспроизведение
 voice_note_secs	Голосовое сообщение  {secs} с
 voice_note_progress	Голосовое сообщение  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	Готова новая версия: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Собеседник вас не слышит. Нажмите, чтобы разрешить микрофон.
+
+# ——— Show only this chat ———
+only_chat	Показать только этот чат
+only_chat_line	Открыт только этот чат. Для всего остального нужен ваш пароль.

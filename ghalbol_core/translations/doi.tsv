@@ -110,6 +110,12 @@ file	फाइल
 downloaded	डाउनलोड होई गेआ
 downloading	डाउनलोड होआ करदा ऐ…
 tap_download	«डाउनलोड» दबाओ
+file_waiting	{name} दे ऑनलाइन औने दी बलगा करदे
+file_no_direct	सिद्धे कनेक्शन दी बलगा करदे
+file_paused	रुके दा
+pause	रोको
+resume	जारी रक्खो
+cancel	रद्द करो
 playing	चला करदा ऐ
 voice_note_secs	वॉइस नोट  {secs} सकिंट
 voice_note_progress	वॉइस नोट  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	नमां वर्जन त्यार ऐ: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दूआ माह्नू तुंदी गल्ल नेईं सुनी सकदा। माइक्रोफोन दी इजाजत देने आस्तै दबाओ।
+
+# ——— Show only this chat ———
+only_chat	सिर्फ एह् चैट दस्सो
+only_chat_line	सिर्फ एह् चैट खु'ल्ली दी ऐ। बाकी सब्भनें आस्तै तुं'दा पासवर्ड चाहिदा।

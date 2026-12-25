@@ -110,6 +110,12 @@ file	ফাইল
 downloaded	ডাউনলোড খালাইখা
 downloading	ডাউনলোড খালাইগৗ তং…
 tap_download	ডাউনলোড তিপদি
+file_waiting	{name} online phainani naisingwi tongo
+file_no_direct	Direct connection naisingwi tongo
+file_paused	Thirijak
+pause	Thiridi
+resume	Chaludi
+cancel	Cancel khlaidi
 playing	বাজাইগৗ তং
 voice_note_secs	ভয়েস নোট  {secs} সে.
 voice_note_progress	ভয়েস নোট  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	কতাল ভার্সন তৈয়ার: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	উব' বরকন' নিনি কক খনা মানয়া। মাইক্রোফোন ন অনুমতি রনা বাগই তিপদি।
+
+# ——— Show only this chat ———
+only_chat	খালি অ চ্যাট ফুনুকদি
+only_chat_line	খালি অ চ্যাট খুলকজাক তংগো। বাকি জতনি বাগই নিনি পাসওয়ার্ড নাংগো।

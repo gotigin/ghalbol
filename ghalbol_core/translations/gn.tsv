@@ -118,6 +118,12 @@ file	Marandurenda
 downloaded	Oñemboguejýma
 downloading	Oñemboguejyhína…
 tap_download	Eikutu Mboguejy
+file_waiting	Oñeha’arõ {name} oike haguã
+file_no_direct	Oñeha’arõ joaju direkto
+file_paused	Opyta
+pause	Mombyta
+resume	Eku’ejey
+cancel	Heja
 playing	Ombopúhína
 voice_note_secs	Ñe'ẽ marandu  {secs} s
 voice_note_progress	Ñe'ẽ marandu  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Oĩma versión pyahu: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Pe ambue tapicha nonderendúi. Ejopy remoneĩ hag̃ua ñe'ẽjokoha.
+
+# ——— Show only this chat ———
+only_chat	Ehechauka ko ñomongeta añoite
+only_chat_line	Ko ñomongeta añoite ojepe'a. Opa ambuépe g̃uarã oñeikotevẽ ne ñe'ẽñemi.

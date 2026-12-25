@@ -118,6 +118,12 @@ file	파일
 downloaded	다운로드됨
 downloading	다운로드 중…
 tap_download	'다운로드'를 탭하세요
+file_waiting	{name} 님이 온라인 상태가 되기를 기다리는 중
+file_no_direct	직접 연결을 기다리는 중
+file_paused	일시중지됨
+pause	일시중지
+resume	계속
+cancel	취소
 playing	재생 중
 voice_note_secs	음성 메시지  {secs}초
 voice_note_progress	음성 메시지  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	새 버전이 준비되었습니다: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	상대방에게 내 목소리가 들리지 않습니다. 탭하여 마이크를 허용하세요.
+
+# ——— Show only this chat ———
+only_chat	이 채팅만 표시
+only_chat_line	이 채팅만 열려 있습니다. 나머지는 모두 비밀번호가 필요합니다.

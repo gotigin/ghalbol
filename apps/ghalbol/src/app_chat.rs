@@ -1,7 +1,7 @@
 //! App methods (Makepad shell).
 use makepad_widgets::*;
 use ghalbol_core::chat_time;
-use ghalbol_core::host::{self, RosterEntry};
+use ghalbol_core::host::{self, FileStanding, RosterEntry};
 use crate::app_call::AfterQuestion;
 use crate::App;
 use crate::app_message::Fresh;
@@ -398,6 +398,9 @@ impl App {
     }
 
     pub(crate) fn open_languages(&mut self, cx: &mut Cx) {
+        if self.shows_only_chat() {
+            return;
+        }
         if !self.history_suppress {
             self.hub_history.replace_top(self.hub_snapshot());
         }
@@ -466,7 +469,8 @@ impl App {
         let action = splash_string(cx, action_val);
         let voice_mid_val = script_eval!(cx, { mod.state.play_voice_mid });
         let voice_mid = splash_string(cx, voice_mid_val);
-        if path.is_empty() {
+        // Files are not opened, saved, fetched or sent again in a chat that is only shown.
+        if path.is_empty() || (self.only_chat && action != "voice") {
             return;
         }
         let peer = self.open_peer.clone();
@@ -542,6 +546,8 @@ impl App {
         if let Some(mut photo) = self.ui.widget(cx, ids!(photo_full)).borrow_mut::<ChatPhoto>() {
             photo.show(cx, &path);
         }
+        // There is nothing worth saving before the photo itself has arrived.
+        self.ui.widget(cx, ids!(photo_save_button)).set_visible(cx, !host::is_small_copy(&path));
         self.open_photo = path;
         self.ui.label(cx, ids!(photo_note)).set_text(cx, "");
         self.ui.widget(cx, ids!(hub_view)).set_visible(cx, false);
@@ -749,6 +755,7 @@ impl App {
         self.push_copies_texts(cx);
         self.ui.label(cx, ids!(message_unsigned)).set_text(cx, &tx("not_signed_why"));
         self.push_contact_texts(cx);
+        self.push_only_chat_texts(cx);
         self.ui.button(cx, ids!(menu_old_button)).set_text(cx, &tx("old_ask"));
         script_eval!(cx, {
             mod.state.t_download = #(t_download)
@@ -863,7 +870,7 @@ impl App {
     }
 
     pub(crate) fn sync_open_chat(&mut self, cx: &mut Cx) {
-        if self.session.is_none() || self.ui_locked {
+        if self.session.is_none() || self.ui_locked || self.only_chat {
             return;
         }
         let open_val = script_eval!(cx, { mod.state.open_gen });
@@ -924,6 +931,8 @@ impl App {
             self.refresh_transcript(cx);
         }
         if opened_room {
+            // A chat that was loaded while it was hidden (after a lock) is not at its end.
+            self.pin_chat_bottom(cx);
             self.record_hub_nav();
         }
     }
@@ -970,7 +979,8 @@ impl App {
     /// Contact-trust banner (Add / Block) for the open peer — visible only while
     /// `is_known` is false. Chrome only; ack policy lives in `ghalbol_core`.
     pub(crate) fn sync_trust_banner(&mut self, cx: &mut Cx, roster: &[RosterEntry]) {
-        let unknown = !self.open_peer.is_empty()
+        let unknown = !self.only_chat
+            && !self.open_peer.is_empty()
             && roster
                 .iter()
                 .find(|r| peer_public_key_eq(&r.public_key_hex, &self.open_peer))
@@ -1023,7 +1033,9 @@ impl App {
         // sends. What arrives moves the view only if it was already near the end.
         let fresh = if room_changed { Fresh::default() } else { Fresh::of(&self.chat_rows, &page.lines) };
         let grew = fresh.count > 0 || page.lines.len() > self.chat_lines_len;
-        let follow = room_changed || fresh.own || (grew && self.chat_log_near_bottom(cx));
+        // A message may only get taller, such as a file that is paused or has arrived.
+        let at_end = self.message_menu.is_empty() && (self.pin.is_some() || self.chat_end.is_some());
+        let follow = room_changed || fresh.own || at_end || (grew && self.chat_log_near_bottom(cx));
         if !follow && fresh.count > 0 && page.has_more {
             // The oldest lines fell out of the window, which would move what is being read.
             self.window_limit = self.transcript_limit() + fresh.count;
@@ -1127,10 +1139,13 @@ impl App {
                 (line.resend_id.clone(), "resend".to_string())
             } else if line.kind == "voice" && !line.audio_path.is_empty() {
                 (open, "voice".to_string())
+            } else if !line.photo.is_empty() {
+                (line.photo.clone(), "photo".to_string())
+            } else if matches!(line.transfer, Some(FileStanding::Moving(_))) && !line.outgoing {
+                // Holding the message offers pause and cancel.
+                (open, String::new())
             } else if can_fetch(&line) {
                 (line.message_id.clone(), "fetch".to_string())
-            } else if line.is_photo {
-                (open, "photo".to_string())
             } else if line.kind == "attachment_offer" && !line.local_path.is_empty() {
                 (open, "file".to_string())
             } else if !open.is_empty() && line.kind != "text" {
@@ -1309,7 +1324,7 @@ impl App {
     /// The rows a chat gives up while the keyboard leaves little room.
     pub(crate) fn show_chat_rows(&mut self, cx: &mut Cx) {
         let roomy = !self.cramped;
-        self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, roomy);
+        self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, roomy && !self.only_chat);
         self.ui
             .widget(cx, ids!(older_button))
             .set_visible(cx, roomy && self.has_more);
@@ -1388,7 +1403,7 @@ impl App {
             }
         }
         // While locked, finished jobs keep their results until the app is opened.
-        if !self.ui_locked {
+        if !self.ui_locked && !self.only_chat {
             self.take_job_results(cx);
         }
         let mut dirty = false;
@@ -1441,6 +1456,7 @@ impl App {
         }
         // A reopened app asks for the password before it is marked as locked.
         if self.session.is_some()
+            && !self.only_chat
             && let Some(peer) = host::take_tapped_chat(&self.namespace)
         {
             if !self.page.is_empty() {
@@ -1523,6 +1539,9 @@ impl App {
                     }
                 }
             }
+        }
+        if let Some(sent) = crate::bg_jobs::take_sent_file() {
+            self.show_attach_result(cx, sent);
         }
         if let Some(job) = crate::bg_jobs::take_attachment_fetch() {
             let note = match &job.result {
@@ -1627,6 +1646,9 @@ impl App {
 
     /// After a successful invite accept, land on Chats with the new room open.
     pub(crate) fn open_joined_peer_chat(&mut self, cx: &mut Cx, pk: &str) {
+        if self.only_chat {
+            return;
+        }
         self.set_hub_tab(cx, 0);
         let pk = canonical_peer_key(pk);
         self.set_open_peer(cx, pk.clone());

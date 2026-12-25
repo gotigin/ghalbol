@@ -118,6 +118,12 @@ file	Fil
 downloaded	Hentet
 downloading	Henter…
 tap_download	Tryk på Hent
+file_waiting	Venter på, at {name} kommer online
+file_no_direct	Venter på en direkte forbindelse
+file_paused	Sat på pause
+pause	Sæt på pause
+resume	Fortsæt
+cancel	Annuller
 playing	Afspiller
 voice_note_secs	Talebesked  {secs} s
 voice_note_progress	Talebesked  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	En ny version er klar: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Den anden person kan ikke høre dig. Tryk for at tillade mikrofonen.
+
+# ——— Show only this chat ———
+only_chat	Vis kun denne chat
+only_chat_line	Kun denne chat er åben. Alt andet kræver din adgangskode.

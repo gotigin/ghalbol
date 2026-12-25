@@ -118,6 +118,12 @@ file	फाइल
 downloaded	डाउनलोड झाले
 downloading	डाउनलोड होत आहे…
 tap_download	डाउनलोड दाबा
+file_waiting	{name} ऑनलाइन येण्याची वाट पाहत आहे
+file_no_direct	थेट कनेक्शनची वाट पाहत आहे
+file_paused	थांबवले आहे
+pause	थांबवा
+resume	सुरू ठेवा
+cancel	रद्द करा
 playing	वाजत आहे
 voice_note_secs	व्हॉइस नोट  {secs} से.
 voice_note_progress	व्हॉइस नोट  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	नवीन आवृत्ती तयार आहे: {version
 
 # ——— Call without a microphone ———
 call_not_heard	समोरच्या व्यक्तीला तुमचा आवाज ऐकू येत नाही. मायक्रोफोनला परवानगी देण्यासाठी टॅप करा.
+
+# ——— Show only this chat ———
+only_chat	फक्त हा चॅट दाखवा
+only_chat_line	फक्त हा चॅट उघडा आहे. बाकी सर्वांसाठी तुमचा पासवर्ड लागतो.

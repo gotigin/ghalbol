@@ -110,6 +110,12 @@ file	ဖိုင်
 downloaded	ဒေါင်းလုဒ်​ပြီး
 downloading	ဒေါင်းလုဒ်​လုပ်​နေ​သည်…
 tap_download	ဒေါင်းလုဒ်​ကို​တို့​ပါ
+file_waiting	{name} အွန်လိုင်းတက်လာရန် စောင့်နေသည်
+file_no_direct	တိုက်ရိုက်ချိတ်ဆက်မှုကို စောင့်နေသည်
+file_paused	ခဏရပ်ထားသည်
+pause	ခဏရပ်ရန်
+resume	ဆက်လုပ်ရန်
+cancel	မလုပ်တော့ပါ
 playing	ဖွင့်​နေ​သည်
 voice_note_secs	အသံ​မက်ဆေ့ချ်  {secs}​စက္ကန့်
 voice_note_progress	အသံ​မက်ဆေ့ချ်  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	ဗားရှင်းအသစ် အသင့်ဖြစ်ပ
 
 # ——— Call without a microphone ———
 call_not_heard	တစ်ဖက်လူက​သင့်အသံကို​မကြားရပါ။ မိုက်ခရိုဖုန်းကို​ခွင့်ပြုရန်​နှိပ်ပါ။
+
+# ——— Show only this chat ———
+only_chat	ဤ​ချတ်​ကို​သာ​ပြ​ရန်
+only_chat_line	ဤ​ချတ်​တစ်ခု​သာ​ဖွင့်​ထား​သည်။ ကျန်​အားလုံး​အတွက်​သင့်​စကားဝှက်​လို​သည်။

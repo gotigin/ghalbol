@@ -110,6 +110,12 @@ file	File
 downloaded	Terunduh
 downloading	Mengunduh…
 tap_download	Ketuk Unduh
+file_waiting	Menunggu {name} online
+file_no_direct	Menunggu koneksi langsung
+file_paused	Dijeda
+pause	Jeda
+resume	Lanjutkan
+cancel	Batalkan
 playing	Memutar
 voice_note_secs	Pesan suara  {secs} dtk
 voice_note_progress	Pesan suara  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	Versi baru sudah siap: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Lawan bicara tidak bisa mendengar Anda. Ketuk untuk mengizinkan mikrofon.
+
+# ——— Show only this chat ———
+only_chat	Tampilkan obrolan ini saja
+only_chat_line	Hanya obrolan ini yang terbuka. Yang lainnya memerlukan kata sandi Anda.

@@ -110,6 +110,12 @@ file	ফাইল
 downloaded	ডাউনলোড হ'ল
 downloading	ডাউনলোড হৈ আছে…
 tap_download	ডাউনলোড টিপক
+file_waiting	{name} অনলাইন হোৱালৈ অপেক্ষা কৰা হৈছে
+file_no_direct	পোনপটীয়া সংযোগৰ বাবে অপেক্ষা কৰা হৈছে
+file_paused	ৰখোৱা হৈছে
+pause	ৰখাওক
+resume	অব্যাহত ৰাখক
+cancel	বাতিল কৰক
 playing	বাজি আছে
 voice_note_secs	ভইচ নোট  {secs} ছে.
 voice_note_progress	ভইচ নোট  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	নতুন সংস্কৰণ সাজু: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	আনজন ব্যক্তিয়ে আপোনাক শুনা নাই। মাইক্ৰ'ফোনৰ অনুমতি দিবলৈ টিপক।
+
+# ——— Show only this chat ———
+only_chat	কেৱল এই চেটটো দেখুৱাওক
+only_chat_line	কেৱল এই চেটটো খোলা আছে। বাকী সকলোৰে বাবে আপোনাৰ পাছৱৰ্ড লাগিব।

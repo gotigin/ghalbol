@@ -322,7 +322,20 @@ pub(crate) mod tests {
         let sound = Content::Voice { sha256: "00ff", duration_ms: 2_000 };
         voice.proof = Some(Proof::sign(&a, &b_wire, "v1", 45, &sound).unwrap());
         (voice.msg_kind, voice.duration_ms, voice.audio_path) = ("voice".into(), Some(2_000), Some("/b/v1.opus".into()));
+        // Large files, as their offers were signed. The one from A is still on its way to B.
+        let file = |writer: &DecryptedIdentity, reader: &DecryptedIdentity, id: &str, at| {
+            let mut row = row(writer, reader, &b, id, "film.mov", None, at);
+            let content = Content::File { sha256: "11ee", name: "film.mov", mime: "video/quicktime", size: 3_000_000_000 };
+            row.proof = Some(Proof::sign(writer, &reader.identity_wire(), id, at, &content).unwrap());
+            (row.msg_kind, row.size_bytes) = ("attachment_offer".into(), Some(3_000_000_000));
+            (row.file_name, row.mime_type) = (Some("film.mov".into()), Some("video/quicktime".into()));
+            row
+        };
+        let mut sent_file = file(&b, &a, "f1", 46);
+        sent_file.local_path = Some("/b/film.mov".into());
         let chat = vec![
+            sent_file,
+            file(&a, &b, "f2", 47),
             said(&a, &b, "m1", "hello", None, 10),
             said(&b, &a, "m2", "helo back", about(AboutKind::Reply, "m1"), 20),
             said(&b, &a, "e2", "hello back", about(AboutKind::Edit, "m2"), 25),
@@ -369,6 +382,7 @@ pub(crate) mod tests {
         }
         assert!(!is_waiting(NS, &b_wire, 401).unwrap());
         let back = shown(&b_wire);
+        let film = crate::attach_v1::attachment_preview("film.mov");
         let told: Vec<(&str, bool, bool)> =
             back.iter().map(|s| (s.line.text.as_str(), s.line.outgoing, s.unsigned)).collect();
         assert_eq!(told, [
@@ -376,12 +390,18 @@ pub(crate) mod tests {
             ("hello back", false, false),
             ("from an older app", false, true),
             ("Voice message 0:02", true, false),
+            (film.as_str(), false, false),
+            (film.as_str(), true, false),
             ("Please send them", true, false),
         ]);
         assert_eq!(back[1].earlier[0].text, "helo back");
         assert_eq!(back[1].reply_to.as_ref().unwrap().text, "hello");
-        assert_eq!(back[4].question, Some(crate::chat_about::Question::Answered));
+        assert_eq!(back[6].question, Some(crate::chat_about::Question::Answered));
         let kept = store::load_merged(NS, &[b_wire], None).unwrap();
+        let files: Vec<_> = kept.iter().filter(|r| r.msg_kind == "attachment_offer").collect();
+        assert!(files.iter().all(|f| f.size_bytes == Some(3_000_000_000) && f.local_path.is_none()));
+        assert_eq!([files[0].delivery.as_str(), files[1].delivery.as_str()], ["not_here", "delivered"]);
+        assert!(crate::file_transfer::standings(NS).is_empty(), "nothing waits for a file that is only named");
         assert!(kept.iter().all(|r| r.outgoing || r.read_ack_sent), "no late \"read\" for old messages");
     }
 

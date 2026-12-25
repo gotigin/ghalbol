@@ -118,6 +118,12 @@ file	Plik
 downloaded	Pobrano
 downloading	Pobieranie…
 tap_download	Dotknij Pobierz
+file_waiting	Oczekiwanie, aż {name} będzie online
+file_no_direct	Oczekiwanie na bezpośrednie połączenie
+file_paused	Wstrzymano
+pause	Wstrzymaj
+resume	Kontynuuj
+cancel	Anuluj
 playing	Odtwarzanie
 voice_note_secs	Wiadomość głosowa  {secs} s
 voice_note_progress	Wiadomość głosowa  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Nowa wersja jest gotowa: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Druga osoba Cię nie słyszy. Dotknij, aby zezwolić na mikrofon.
+
+# ——— Show only this chat ———
+only_chat	Pokaż tylko ten czat
+only_chat_line	Otwarty jest tylko ten czat. Wszystko inne wymaga hasła.

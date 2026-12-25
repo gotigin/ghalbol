@@ -110,6 +110,12 @@ file	सञ्चिका
 downloaded	अवारोपितम्
 downloading	अवारोप्यते…
 tap_download	«अवारोपयतु» इति स्पृशतु
+file_waiting	{name} इत्यस्य अन्तर्जाले आगमनं प्रतीक्ष्यते
+file_no_direct	साक्षात् सम्पर्कः प्रतीक्ष्यते
+file_paused	विरमितम्
+pause	विरमयतु
+resume	अनुवर्तयतु
+cancel	निरस्यतु
 playing	वाद्यते
 voice_note_secs	ध्वनि-सन्देशः  {secs} क्षणाः
 voice_note_progress	ध्वनि-सन्देशः  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	नूतनं संस्करणं सज्जम्: {versi
 
 # ——— Call without a microphone ———
 call_not_heard	अन्यः जनः भवन्तं श्रोतुं न शक्नोति। माइक्रोफोनम् अनुमन्तुं स्पृशतु।
+
+# ——— Show only this chat ———
+only_chat	केवलम् एतं संवादं दर्शयतु
+only_chat_line	केवलम् एषः संवादः उद्घाटितः। अन्यस्य सर्वस्य कृते भवतः गुप्तशब्दः आवश्यकः।

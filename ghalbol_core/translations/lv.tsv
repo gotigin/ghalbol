@@ -110,6 +110,12 @@ file	Fails
 downloaded	Lejupielādēts
 downloading	Lejupielādē…
 tap_download	Pieskarieties “Lejupielādēt”
+file_waiting	Gaida, kad {name} būs tiešsaistē
+file_no_direct	Gaida tiešu savienojumu
+file_paused	Pauzēts
+pause	Pauzēt
+resume	Turpināt
+cancel	Atcelt
 playing	Atskaņo
 voice_note_secs	Balss ziņa  {secs} s
 voice_note_progress	Balss ziņa  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	Ir gatava jauna versija: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Otra persona jūs nedzird. Pieskarieties, lai atļautu mikrofonu.
+
+# ——— Show only this chat ———
+only_chat	Rādīt tikai šo tērzēšanu
+only_chat_line	Atvērta ir tikai šī tērzēšana. Visam pārējam vajadzīga jūsu parole.

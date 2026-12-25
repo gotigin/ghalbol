@@ -118,6 +118,12 @@ file	Fájl
 downloaded	Letöltve
 downloading	Letöltés…
 tap_download	Koppintson a Letöltés gombra
+file_waiting	Várakozás, amíg {name} online lesz
+file_no_direct	Várakozás közvetlen kapcsolatra
+file_paused	Szüneteltetve
+pause	Szünet
+resume	Folytatás
+cancel	Mégse
 playing	Lejátszás
 voice_note_secs	Hangüzenet  {secs} mp
 voice_note_progress	Hangüzenet  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Elkészült egy új verzió: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	A másik fél nem hall téged. Koppints a mikrofon engedélyezéséhez.
+
+# ——— Show only this chat ———
+only_chat	Csak ezt a csevegést mutassa
+only_chat_line	Csak ez a csevegés van nyitva. Minden máshoz a jelszava kell.

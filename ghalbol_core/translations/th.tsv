@@ -118,6 +118,12 @@ file	ไฟล์
 downloaded	ดาวน์โหลด​แล้ว
 downloading	กำลัง​ดาวน์โหลด…
 tap_download	แตะ​ดาวน์โหลด
+file_waiting	กำลังรอให้ {name} ออนไลน์
+file_no_direct	กำลังรอการเชื่อมต่อโดยตรง
+file_paused	หยุดชั่วคราวแล้ว
+pause	หยุดชั่วคราว
+resume	ทำต่อ
+cancel	ยกเลิก
 playing	กำลัง​เล่น
 voice_note_secs	ข้อความ​เสียง  {secs} วินาที
 voice_note_progress	ข้อความ​เสียง  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	เวอร์ชันใหม่พร้อมแล้ว: {v
 
 # ——— Call without a microphone ———
 call_not_heard	อีกฝ่าย​ไม่ได้ยิน​เสียง​คุณ แตะ​เพื่อ​อนุญาต​ไมโครโฟน
+
+# ——— Show only this chat ———
+only_chat	แสดง​เฉพาะ​แชท​นี้
+only_chat_line	เปิด​อยู่​เฉพาะ​แชท​นี้ ส่วน​อื่น​ทั้งหมด​ต้อง​ใช้​รหัสผ่าน​ของ​คุณ

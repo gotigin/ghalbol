@@ -118,6 +118,12 @@ file	Ficheiro
 downloaded	Descargado
 downloading	Descargando…
 tap_download	Toca Descargar
+file_waiting	Agardando a que {name} estea en liña
+file_no_direct	Agardando unha conexión directa
+file_paused	En pausa
+pause	Pausar
+resume	Continuar
+cancel	Cancelar
 playing	Reproducindo
 voice_note_secs	Nota de voz  {secs} s
 voice_note_progress	Nota de voz  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Hai unha versión nova lista: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	A outra persoa non te oe. Toca para permitir o micrófono.
+
+# ——— Show only this chat ———
+only_chat	Mostrar só esta conversa
+only_chat_line	Só está aberta esta conversa. Para todo o demais cómpre o teu contrasinal.

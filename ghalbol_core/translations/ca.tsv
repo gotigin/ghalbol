@@ -110,6 +110,12 @@ file	Fitxer
 downloaded	Baixat
 downloading	S'està baixant…
 tap_download	Toca Baixa
+file_waiting	S’espera que {name} estigui en línia
+file_no_direct	S’espera una connexió directa
+file_paused	En pausa
+pause	Pausa
+resume	Continua
+cancel	Cancel·la
 playing	S'està reproduint
 voice_note_secs	Nota de veu  {secs} s
 voice_note_progress	Nota de veu  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	Hi ha una versió nova a punt: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	L'altra persona no et sent. Toca per permetre el micròfon.
+
+# ——— Show only this chat ———
+only_chat	Mostra només aquest xat
+only_chat_line	Només aquest xat és obert. Per a tota la resta cal la contrasenya.

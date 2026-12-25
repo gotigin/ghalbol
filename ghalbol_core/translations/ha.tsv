@@ -118,6 +118,12 @@ file	Fayil
 downloaded	An sauke
 downloading	Ana saukewa…
 tap_download	Taɓa Sauke
+file_waiting	Ana jiran {name} ya hau yanar gizo
+file_no_direct	Ana jiran haɗin kai tsaye
+file_paused	An dakatar
+pause	Dakatar
+resume	Ci gaba
+cancel	Soke
 playing	Ana kunnawa
 voice_note_secs	Saƙon murya  daƙ. {secs}
 voice_note_progress	Saƙon murya  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Sabon siga ya shirya: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Ɗayan mutumin ba ya jin ka. Taɓa don ba da izinin makirufo.
+
+# ——— Show only this chat ———
+only_chat	Nuna wannan hira kaɗai
+only_chat_line	Wannan hira kaɗai ce a buɗe. Duk sauran suna buƙatar kalmar wucewarka.

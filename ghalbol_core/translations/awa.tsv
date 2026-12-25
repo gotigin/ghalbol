@@ -110,6 +110,12 @@ file	फाइल
 downloaded	डाउनलोड होइगा
 downloading	डाउनलोड होत है…
 tap_download	डाउनलोड दबावौ
+file_waiting	{name} के ऑनलाइन आवै का इंतजार
+file_no_direct	सीधे कनेक्शन का इंतजार
+file_paused	रुका अहै
+pause	रोकौ
+resume	जारी राखौ
+cancel	रद्द करौ
 playing	बाजत है
 voice_note_secs	वॉइस नोट  {secs} सेकंड
 voice_note_progress	वॉइस नोट  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	नवा संस्करण तैयार है: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दूसर मनई आपका नाहीं सुनि सकत। माइक के अनुमति देय खातिर दबावा।
+
+# ——— Show only this chat ———
+only_chat	खाली इहै चैट देखावौ
+only_chat_line	खाली इहै चैट खुली है। बाकी सब खातिर आपन पासवर्ड चाही।

@@ -118,6 +118,12 @@ file	Faịlụ
 downloaded	Ebudatara
 downloading	Na-ebudata…
 tap_download	Pịa Budata
+file_waiting	Na-eche ka {name} bịa n’ịntanetị
+file_no_direct	Na-eche njikọ kpọmkwem
+file_paused	Akwụsịtụrụ
+pause	Kwụsịtụ
+resume	Gaa n’ihu
+cancel	Kagbuo
 playing	Na-akpọ
 voice_note_secs	Ndekọ olu  {secs}s
 voice_note_progress	Ndekọ olu  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Ụdị ọhụrụ adịla njikere: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Onye nke ọzọ anaghị anụ olu gị. Pịa ka i kwe ka e jiri maikrofon.
+
+# ——— Show only this chat ———
+only_chat	Gosi naanị nkata a
+only_chat_line	Naanị nkata a meghere. Ihe ndị ọzọ niile chọrọ okwuntughe gị.

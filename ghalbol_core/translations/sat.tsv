@@ -118,6 +118,12 @@ file	ᱯᱷᱟᱭᱤᱞ
 downloaded	ᱰᱟᱣᱩᱱᱞᱚᱰ ᱮᱱᱟ
 downloading	ᱰᱟᱣᱩᱱᱞᱚᱰ ᱦᱩᱭ ᱠᱟᱱᱟ…
 tap_download	ᱰᱟᱣᱩᱱᱞᱚᱰ ᱴᱮᱯ ᱢᱮ
+file_waiting	{name} ᱚᱱᱞᱟᱭᱤᱱ ᱦᱤᱡᱩᱜ ᱛᱟᱺᱜᱤ ᱠᱟᱱᱟ
+file_no_direct	ᱥᱚᱡᱷᱮ ᱡᱚᱱᱚᱲ ᱛᱟᱺᱜᱤ ᱠᱟᱱᱟ
+file_paused	ᱛᱤᱸᱜᱩ ᱟᱠᱟᱱᱟ
+pause	ᱛᱤᱸᱜᱩᱭ ᱢᱮ
+resume	ᱞᱟᱦᱟᱜ ᱢᱮ
+cancel	ᱵᱟᱹᱰ ᱢᱮ
 playing	ᱵᱟᱡᱟᱣ ᱠᱟᱱᱟ
 voice_note_secs	ᱟᱲᱟᱝ ᱠᱷᱚᱵᱚᱨ  {secs}s
 voice_note_progress	ᱟᱲᱟᱝ ᱠᱷᱚᱵᱚᱨ  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	ᱱᱟᱶᱟ ᱵᱷᱟᱨᱥᱚᱱ ᱥᱟᱯᱲᱟᱣ ᱟᱠᱟᱱ�
 
 # ——— Call without a microphone ———
 call_not_heard	ᱮᱴᱟᱜ ᱦᱚᱲ ᱟᱢᱟᱜ ᱟᱲᱟᱝ ᱵᱟᱭ ᱟᱧᱡᱚᱢ ᱫᱟᱲᱮᱭᱟᱜ ᱠᱟᱱᱟ᱾ ᱢᱟᱭᱤᱠ ᱮᱢ ᱪᱷᱟᱹᱲ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟᱭ ᱢᱮ᱾
+
+# ——— Show only this chat ———
+only_chat	ᱠᱷᱟᱹᱞᱤ ᱱᱚᱶᱟ ᱪᱮᱴ ᱩᱫᱩᱜ ᱢᱮ
+only_chat_line	ᱠᱷᱟᱹᱞᱤ ᱱᱚᱶᱟ ᱪᱮᱴ ᱡᱷᱤᱡᱽ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱮᱴᱟᱜ ᱡᱚᱛᱚ ᱞᱟᱹᱜᱤᱫ ᱟᱢᱟᱜ ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱞᱟᱹᱠᱛᱤᱭᱟ᱾

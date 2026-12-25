@@ -118,6 +118,12 @@ file	Lêer
 downloaded	Afgelaai
 downloading	Laai tans af…
 tap_download	Tik Laai af
+file_waiting	Wag tot {name} aanlyn kom
+file_no_direct	Wag vir ’n direkte verbinding
+file_paused	Onderbreek
+pause	Onderbreek
+resume	Gaan voort
+cancel	Kanselleer
 playing	Speel tans
 voice_note_secs	Stemnota  {secs}s
 voice_note_progress	Stemnota  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	'n Nuwe weergawe is gereed: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Die ander persoon kan jou nie hoor nie. Tik om die mikrofoon toe te laat.
+
+# ——— Show only this chat ———
+only_chat	Wys net hierdie klets
+only_chat_line	Net hierdie klets is oop. Alles anders vereis jou wagwoord.

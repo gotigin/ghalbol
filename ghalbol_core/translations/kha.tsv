@@ -118,6 +118,12 @@ file	File
 downloaded	La download
 downloading	Dang download…
 tap_download	Nion Download
+file_waiting	Dang ap ba {name} un wan online
+file_no_direct	Dang ap ia ka jingïasnoh beit
+file_paused	La sangeh
+pause	Sangeh
+resume	Bteng
+cancel	Pynduh noh
 playing	Dang sawa
 voice_note_secs	Jingthoh sur  {secs} sekond
 voice_note_progress	Jingthoh sur  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Ka version thymmai ka la biang: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	U/ka briew kawei pat ym lah ban iohsngew ia phi. Nion ban shah ia ka mic.
+
+# ——— Show only this chat ———
+only_chat	Pyni tang ia kane ka jingiakren
+only_chat_line	Tang kane ka jingiakren kaba plie. Kiwei pat baroh ki donkam ia ka ktien rieh jong phi.

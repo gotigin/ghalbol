@@ -118,6 +118,12 @@ file	Fayl
 downloaded	Waa la soo dejiyay
 downloading	Waa la soo dejinayaa…
 tap_download	Taabo Soo deji
+file_waiting	Sugaya in {name} khadka soo galo
+file_no_direct	Sugaya xiriir toos ah
+file_paused	Waa la hakiyay
+pause	Haki
+resume	Sii wad
+cancel	Jooji
 playing	Waa shidan yahay
 voice_note_secs	Fariin cod  {secs}s
 voice_note_progress	Fariin cod  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Nooc cusub ayaa diyaar ah: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Qofka kale kuma maqli karo. Taabo si aad u oggolaato makarafoonka.
+
+# ——— Show only this chat ———
+only_chat	Muuji sheekadan oo keliya
+only_chat_line	Sheekadan oo keliya ayaa furan. Wax kasta oo kale waxay u baahan yihiin eraygaaga sirta ah.

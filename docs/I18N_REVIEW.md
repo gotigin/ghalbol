@@ -79,6 +79,8 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - 2026-12-24: the texts for asking somebody for the old messages of a chat (`old_*`, `msg_old_waiting`) were
   added to every pack by Claude. Not read by native speakers. Check `old_send_body` first: it warns that
   somebody else could be asking. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
+- 2026-12-25: `only_chat` and `only_chat_line` ("Show only this chat") added to every pack by Claude. Not read
+  by native speakers. Least sure: lep, grt, trp, sat, mni, brx, gn, qu, kha, lus, tcy, dv, bo, ks.
 - Open for Ghal Bol: native-speaker review of every pack (priority list at the top); hub, chat and
   settings screens have not been checked on screen in other languages (only the first screen was);
   the Android first-launch shader screen stays English.
@@ -213,3 +215,5 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - mni: loans in Meetei Mayek; ꯊꯤꯡ verb shared by lock/mute/camera off.
 - sat: approximate grammar; long password phrase; transliterated keys.
 - brx: uncertain verbs/status words. lus: Khap / Hlih.
+### Large files — all packs
+- `file_waiting`, `file_no_direct`, `file_paused`, `pause`, `resume`, `cancel` were added together on 2026-12-24 and have had no native review. Check first that `resume` reads as "continue the transfer" and `cancel` as "give it up", not as "close this menu".

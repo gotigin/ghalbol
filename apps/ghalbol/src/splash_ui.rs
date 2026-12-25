@@ -183,6 +183,7 @@ script_mod! {
                                 }
                             }
                             unlock_button := StackPrimaryBtn{ text: "Continue" }
+                            only_back_button := StackSecondaryBtn{ text: "" visible: false }
                             biometric_button := StackSecondaryBtn{ text: "Unlock with biometrics" visible: false }
                             mode_button := StackSecondaryBtn{ text: "Import an existing key" }
                             secret_row := View{
@@ -547,6 +548,12 @@ script_mod! {
                                             max_lines: 1
                                             text_overflow: Ellipsis
                                         }
+                                        // "Show only this chat" (`app_only_chat.rs`).
+                                        only_unlock_button := Quiet{
+                                            visible: false
+                                            text: ""
+                                            padding: Inset{left: 16. right: 16. top: 10. bottom: 10.}
+                                        }
                                     }
                                     chat_actions := HScroll{
                                         width: Fill
@@ -656,6 +663,7 @@ script_mod! {
                                         draw_text.color_down: #C62828
                                         draw_text.color_focus: #C62828
                                     }
+                                    menu_only_button := MenuRow{ text: "" }
                                     menu_lock_button := MenuRow{ text: "Lock" }
                                 }
                                 chat_area := View{
@@ -730,6 +738,7 @@ script_mod! {
                                                                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
                                                                 height: Fit
                                                                 flow: Down
+                                                                align: Align{x: 1.0}
                                                                 spacing: 2
                                                                 Bubble{
                                                                     width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
@@ -747,7 +756,7 @@ script_mod! {
                                                                     }
                                                                 }
                                                                 View{
-                                                                    width: Fill
+                                                                    width: Fit
                                                                     height: Fit
                                                                     flow: Right
                                                                     spacing: 4
@@ -843,6 +852,8 @@ script_mod! {
                                                         else if line.action == "fetch"
                                                             View{
                                                                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                // Named, or the row keeps that of a text drawn here before.
+                                                                padding: 0
                                                                 height: Fit
                                                                 flow: Down
                                                                 spacing: 4
@@ -864,9 +875,12 @@ script_mod! {
                                                                         text_overflow: Ellipsis
                                                                     }
                                                                     Label{
+                                                                        width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                        flow: Right{wrap: true}
                                                                         text: line.detail
                                                                         draw_text.color: #7A8B9C
                                                                         draw_text.text_style.font_size: 12
+                                                                        max_lines: 4
                                                                     }
                                                                     View{
                                                                         width: Fit
@@ -895,6 +909,8 @@ script_mod! {
                                                         else if line.action == "file"
                                                             View{
                                                                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                // Named, or the row keeps that of a text drawn here before.
+                                                                padding: 0
                                                                 height: Fit
                                                                 flow: Down
                                                                 spacing: 4
@@ -916,9 +932,12 @@ script_mod! {
                                                                         text_overflow: Ellipsis
                                                                     }
                                                                     Label{
+                                                                        width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                        flow: Right{wrap: true}
                                                                         text: line.detail
                                                                         draw_text.color: #7A8B9C
                                                                         draw_text.text_style.font_size: 12
+                                                                        max_lines: 4
                                                                     }
                                                                     View{
                                                                         width: Fit
@@ -956,6 +975,8 @@ script_mod! {
                                                         else if line.action != ""
                                                             View{
                                                                 width: Fit{max: FitBound.Rel{base: Base.Line, factor: 1.0}}
+                                                                // Named, or the row keeps that of a text drawn here before.
+                                                                padding: 0
                                                                 height: Fit
                                                                 flow: Down
                                                                 spacing: 2
@@ -1098,6 +1119,22 @@ script_mod! {
                                                 }
                                             }
                                         }
+                                    }
+                                }
+                                // In the place of the composer while only this chat may be seen.
+                                only_bar := SolidView{
+                                    visible: false
+                                    show_bg: true
+                                    draw_bg.color: #E4EAF3
+                                    width: Fill
+                                    height: Fit
+                                    padding: Inset{left: 16. right: 16. top: 14. bottom: 14.}
+                                    only_line := Label{
+                                        width: Fill
+                                        flow: Right{wrap: true}
+                                        text: ""
+                                        draw_text.color: #5A6B7D
+                                        draw_text.text_style.font_size: 13
                                     }
                                 }
                                 // Messenger-dense chrome (Telegram/WhatsApp): ~40px icons, tight

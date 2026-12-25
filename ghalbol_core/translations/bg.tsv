@@ -110,6 +110,12 @@ file	Файл
 downloaded	Изтеглено
 downloading	Изтегляне…
 tap_download	Докоснете „Изтегли“
+file_waiting	Изчаква се {name} да бъде онлайн
+file_no_direct	Изчаква се директна връзка
+file_paused	На пауза
+pause	Пауза
+resume	Продължаване
+cancel	Отказ
 playing	Възпроизвежда се
 voice_note_secs	Гласово съобщение  {secs} сек
 voice_note_progress	Гласово съобщение  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	Готова е нова версия: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Другият човек не ви чува. Докоснете, за да разрешите микрофона.
+
+# ——— Show only this chat ———
+only_chat	Покажи само този чат
+only_chat_line	Отворен е само този чат. За всичко останало е нужна паролата ви.

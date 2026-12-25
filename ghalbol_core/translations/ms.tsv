@@ -110,6 +110,12 @@ file	Fail
 downloaded	Dimuat turun
 downloading	Memuat turun…
 tap_download	Ketik Muat turun
+file_waiting	Menunggu {name} dalam talian
+file_no_direct	Menunggu sambungan terus
+file_paused	Dijeda
+pause	Jeda
+resume	Teruskan
+cancel	Batal
 playing	Dimainkan
 voice_note_secs	Nota suara  {secs} saat
 voice_note_progress	Nota suara  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	Versi baharu sudah sedia: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Orang di sana tidak dapat mendengar anda. Ketik untuk membenarkan mikrofon.
+
+# ——— Show only this chat ———
+only_chat	Tunjukkan sembang ini sahaja
+only_chat_line	Hanya sembang ini dibuka. Yang lain semuanya memerlukan kata laluan anda.

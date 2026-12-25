@@ -110,6 +110,12 @@ file	ફાઇલ
 downloaded	ડાઉનલોડ થયું
 downloading	ડાઉનલોડ થાય છે…
 tap_download	ડાઉનલોડ પર ટૅપ કરો
+file_waiting	{name} ઑનલાઇન આવે તેની રાહ જોવાય છે
+file_no_direct	સીધા જોડાણની રાહ જોવાય છે
+file_paused	થોભાવેલું
+pause	થોભાવો
+resume	ચાલુ રાખો
+cancel	રદ કરો
 playing	વાગે છે
 voice_note_secs	વૉઇસ નોટ  {secs} સેકન્ડ
 voice_note_progress	વૉઇસ નોટ  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	નવું વર્ઝન તૈયાર છે: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	સામેની વ્યક્તિ તમને સાંભળી શકતી નથી. માઇક્રોફોનની મંજૂરી આપવા ટૅપ કરો.
+
+# ——— Show only this chat ———
+only_chat	ફક્ત આ ચેટ બતાવો
+only_chat_line	ફક્ત આ ચેટ ખુલ્લી છે. બાકી બધા માટે તમારો પાસવર્ડ જોઈએ.

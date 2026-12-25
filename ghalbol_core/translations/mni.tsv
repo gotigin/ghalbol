@@ -118,6 +118,12 @@ file	ꯐꯥꯏꯜ
 downloaded	ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯔꯦ
 downloading	ꯗꯥꯎꯅꯂꯣꯗ ꯇꯧꯔꯤ…
 tap_download	ꯗꯥꯎꯅꯂꯣꯗ ꯅꯝꯃꯨ
+file_waiting	{name} online লাকপা ঙাইরি
+file_no_direct	দাইরেক্ত কনেক্সন ঙাইরি
+file_paused	লেপ্লে
+pause	লেপ্পু
+resume	মখা চত্থৌ
+cancel	তোকপা
 playing	ꯄ꯭ꯂꯦ ꯇꯧꯔꯤ
 voice_note_secs	ꯚꯣꯏꯁ ꯅꯣꯠ  {secs}s
 voice_note_progress	ꯚꯣꯏꯁ ꯅꯣꯠ  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	ꯑꯅꯧꯕ ꯚꯔꯖꯟ ꯁꯦꯝ ꯁꯥꯔꯦ: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	ꯑꯇꯣꯞꯄ ꯃꯤꯑꯣꯏ ꯑꯗꯨꯅ ꯅꯍꯥꯛꯄꯨ ꯇꯥꯕ ꯉꯃꯗꯦ꯫ ꯃꯥꯏꯛ ꯌꯥꯍꯟꯅꯕ ꯅꯝꯃꯨ꯫
+
+# ——— Show only this chat ———
+only_chat	ꯆꯦꯠ ꯑꯁꯤꯈꯛꯇ ꯎꯠꯂꯨ
+only_chat_line	ꯆꯦꯠ ꯑꯁꯤꯈꯛꯇ ꯍꯥꯡꯏ꯫ ꯑꯇꯩ ꯄꯨꯝꯅꯃꯛꯇ ꯅꯍꯥꯛꯀꯤ ꯄꯥꯁꯋꯥꯔꯗ ꯃꯊꯧ ꯇꯥꯏ꯫

@@ -21,6 +21,7 @@ impl MatchEvent for App {
         self.on_message_actions(cx, actions);
         self.on_help_actions(cx, actions);
         self.on_old_messages_actions(cx, actions);
+        self.on_only_chat_actions(cx, actions);
         self.on_copies_actions(cx, actions);
         self.on_contact_actions(cx, actions);
         self.sync_algorithm(cx);
@@ -132,6 +133,7 @@ impl MatchEvent for App {
                 Ok(()) => {
                     self.session = None;
                     self.ui_locked = false;
+                    self.only_chat = false;
                     self.call_open = false;
                     self.clear_unlock_fields(cx);
                     self.confirm_delete = false;
@@ -369,8 +371,7 @@ impl MatchEvent for App {
                 android_pick::pick_attachment(cx, &peer);
                 #[cfg(not(target_os = "android"))]
                 if let Some(path) = rfd::FileDialog::new().pick_file() {
-                    let sent = host::send_attachment(&peer, &path.display().to_string());
-                    self.show_attach_result(cx, sent);
+                    crate::bg_jobs::send_file(move || host::send_attachment(&peer, &path.display().to_string()));
                 }
             }
         }

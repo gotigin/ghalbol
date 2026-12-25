@@ -118,6 +118,12 @@ file	File gum
 downloaded	Download zuk-á
 downloading	Download zuk ka-nyí…
 tap_download	Download tap zuk
+file_waiting	{name} online thi bam ka-nyí
+file_no_direct	Direct connection ka nyí
+file_paused	Pause zuk
+pause	Pause
+resume	Continue zuk
+cancel	Cancel zuk
 playing	Aw pe ka-nyí
 voice_note_secs	Aw message  {secs} sec
 voice_note_progress	Aw message  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Version ál-bo tyár: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Maro kát-sang adom-nun thyo ma-khan. Mic byi-shang tap zuk.
+
+# ——— Show only this chat ———
+only_chat	Aré chat zóng tón
+only_chat_line	Aré chat zóng open nyí. Gun-ná ho sá password gát.

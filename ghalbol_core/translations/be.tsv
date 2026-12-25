@@ -110,6 +110,12 @@ file	Файл
 downloaded	Спампавана
 downloading	Спампоўванне…
 tap_download	Націсніце «Спампаваць»
+file_waiting	Чакаем, пакуль {name} будзе ў сетцы
+file_no_direct	Чакаем прамога злучэння
+file_paused	Прыпынена
+pause	Прыпыніць
+resume	Працягнуць
+cancel	Скасаваць
 playing	Прайграванне
 voice_note_secs	Галасавое паведамленне  {secs} с
 voice_note_progress	Галасавое паведамленне  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	Гатовая новая версія: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Суразмоўца вас не чуе. Націсніце, каб дазволіць мікрафон.
+
+# ——— Show only this chat ———
+only_chat	Паказаць толькі гэты чат
+only_chat_line	Адкрыты толькі гэты чат. Для ўсяго астатняга патрэбны ваш пароль.

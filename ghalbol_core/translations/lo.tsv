@@ -118,6 +118,12 @@ file	ໄຟລ໌
 downloaded	ດາວໂຫຼດ​ແລ້ວ
 downloading	ກຳລັງ​ດາວໂຫຼດ…
 tap_download	ແຕະ​ດາວໂຫຼດ
+file_waiting	ກຳລັງລໍຖ້າ {name} ອອນລາຍ
+file_no_direct	ກຳລັງລໍຖ້າການເຊື່ອມຕໍ່ໂດຍກົງ
+file_paused	ຢຸດຊົ່ວຄາວແລ້ວ
+pause	ຢຸດຊົ່ວຄາວ
+resume	ສືບຕໍ່
+cancel	ຍົກເລີກ
 playing	ກຳລັງ​ຫຼິ້ນ
 voice_note_secs	ຂໍ້ຄວາມ​ສຽງ  {secs} ວິນາທີ
 voice_note_progress	ຂໍ້ຄວາມ​ສຽງ  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	ເວີຊັນໃໝ່ພ້ອມແລ້ວ: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	ອີກ​ຝ່າຍ​ບໍ່​ໄດ້​ຍິນ​ສຽງ​ທ່ານ. ແຕະ​ເພື່ອ​ອະນຸຍາດ​ໄມໂຄຣໂຟນ.
+
+# ——— Show only this chat ———
+only_chat	ສະແດງ​ແຊັດ​ນີ້​ເທົ່ານັ້ນ
+only_chat_line	ເປີດ​ຢູ່​ພຽງ​ແຊັດ​ນີ້ ສ່ວນ​ອື່ນ​ທັງໝົດ​ຕ້ອງ​ໃຊ້​ລະຫັດຜ່ານ​ຂອງ​ທ່ານ

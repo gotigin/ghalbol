@@ -110,6 +110,12 @@ file	فائل
 downloaded	ڈاؤن لوڈ ہو گئی
 downloading	ڈاؤن لوڈ ہو رہی ہے…
 tap_download	ڈاؤن لوڈ پر ٹیپ کریں
+file_waiting	{name} کے آن لائن آنے کا انتظار
+file_no_direct	براہِ راست کنکشن کا انتظار
+file_paused	رکا ہوا
+pause	روکیں
+resume	جاری رکھیں
+cancel	منسوخ کریں
 playing	چل رہا ہے
 voice_note_secs	وائس نوٹ  {secs} سیکنڈ
 voice_note_progress	وائس نوٹ  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	نیا ورژن تیار ہے: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	دوسرا شخص آپ کو نہیں سن سکتا۔ مائیکروفون کی اجازت دینے کے لیے دبائیں۔
+
+# ——— Show only this chat ———
+only_chat	صرف یہ چیٹ دکھائیں
+only_chat_line	صرف یہ چیٹ کھلی ہے۔ باقی سب کے لیے آپ کا پاس ورڈ چاہیے۔

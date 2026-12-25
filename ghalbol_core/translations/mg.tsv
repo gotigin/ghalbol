@@ -118,6 +118,12 @@ file	Rakitra
 downloaded	Voaray
 downloading	Maka…
 tap_download	Tsindrio Alaina
+file_waiting	Miandry an’i {name} ho tonga an-tserasera
+file_no_direct	Miandry fifandraisana mivantana
+file_paused	Naato
+pause	Ato
+resume	Tohizo
+cancel	Foano
 playing	Mandeha
 voice_note_secs	Hafatra am-peo  {secs}s
 voice_note_progress	Hafatra am-peo  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Vonona ny kinova vaovao: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Tsy mandre anao ilay olona iray. Tsindrio raha hamela ny mikrô.
+
+# ——— Show only this chat ———
+only_chat	Ity resaka ity ihany no aseho
+only_chat_line	Ity resaka ity ihany no misokatra. Ny hafa rehetra mila ny teny miafinao.

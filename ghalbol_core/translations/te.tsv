@@ -110,6 +110,12 @@ file	ఫైల్
 downloaded	డౌన్‌లోడ్ అయింది
 downloading	డౌన్‌లోడ్ అవుతోంది…
 tap_download	«డౌన్‌లోడ్» నొక్కండి
+file_waiting	{name} ఆన్‌లైన్‌లోకి రావడానికి వేచి ఉంది
+file_no_direct	నేరుగా కనెక్షన్ కోసం వేచి ఉంది
+file_paused	పాజ్ చేయబడింది
+pause	పాజ్ చేయండి
+resume	కొనసాగించండి
+cancel	రద్దు చేయండి
 playing	ప్లే అవుతోంది
 voice_note_secs	వాయిస్ నోట్  {secs} సె
 voice_note_progress	వాయిస్ నోట్  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	కొత్త వెర్షన్ సిద్ధంగా ఉ�
 
 # ——— Call without a microphone ———
 call_not_heard	అవతలి వ్యక్తికి మీ మాట వినిపించడం లేదు. మైక్రోఫోన్‌ను అనుమతించడానికి నొక్కండి.
+
+# ——— Show only this chat ———
+only_chat	ఈ చాట్ మాత్రమే చూపించు
+only_chat_line	ఈ చాట్ మాత్రమే తెరిచి ఉంది. మిగతా అన్నిటికీ మీ పాస్‌వర్డ్ కావాలి.

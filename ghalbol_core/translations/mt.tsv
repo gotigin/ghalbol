@@ -118,6 +118,12 @@ file	Fajl
 downloaded	Imniżżel
 downloading	Qed jitniżżel…
 tap_download	Agħfas Niżżel
+file_waiting	Qed nistennew lil {name} jidħol online
+file_no_direct	Qed nistennew konnessjoni diretta
+file_paused	Imwaqqaf għalissa
+pause	Waqqaf għalissa
+resume	Kompli
+cancel	Ikkanċella
 playing	Qed jindaqq
 voice_note_secs	Nota bil-vuċi  {secs} s
 voice_note_progress	Nota bil-vuċi  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Hemm verżjoni ġdida lesta: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Il-persuna l-oħra ma tistax tismgħek. Agħfas biex tippermetti l-mikrofonu.
+
+# ——— Show only this chat ———
+only_chat	Uri dan iċ-chat biss
+only_chat_line	Dan iċ-chat biss huwa miftuħ. Għal kull ħaġa oħra trid il-password tiegħek.

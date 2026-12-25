@@ -118,6 +118,12 @@ file	Датотека
 downloaded	Преземено
 downloading	Се презема…
 tap_download	Допрете Преземи
+file_waiting	Се чека {name} да биде на мрежа
+file_no_direct	Се чека директна врска
+file_paused	Паузирано
+pause	Паузирај
+resume	Продолжи
+cancel	Откажи
 playing	Се репродуцира
 voice_note_secs	Гласовна порака  {secs} с
 voice_note_progress	Гласовна порака  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Подготвена е нова верзија: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Другото лице не ве слуша. Допрете за да го дозволите микрофонот.
+
+# ——— Show only this chat ———
+only_chat	Прикажи го само овој разговор
+only_chat_line	Отворен е само овој разговор. За сè друго е потребна вашата лозинка.

@@ -118,6 +118,12 @@ file	फाइल
 downloaded	डाउनलोड भऽ गेल
 downloading	डाउनलोड भऽ रहल अछि…
 tap_download	डाउनलोड दबाउ
+file_waiting	{name} केँ ऑनलाइन अएबाक प्रतीक्षा
+file_no_direct	सोझ कनेक्शनक प्रतीक्षा
+file_paused	रुकल अछि
+pause	रोकू
+resume	जारी राखू
+cancel	रद्द करू
 playing	बाजि रहल अछि
 voice_note_secs	वॉइस नोट  {secs} से.
 voice_note_progress	वॉइस नोट  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	नव संस्करण तैयार अछि: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दोसर व्यक्ति अहाँकेँ नहि सुनि सकैत छथि। माइक्रोफोनक अनुमति देबाक लेल दबाउ।
+
+# ——— Show only this chat ———
+only_chat	केवल ई चैट देखाउ
+only_chat_line	केवल ई चैट खुजल अछि। बाकी सभक लेल अहाँक पासवर्ड चाही।

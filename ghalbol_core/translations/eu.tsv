@@ -118,6 +118,12 @@ file	Fitxategia
 downloaded	Deskargatuta
 downloading	Deskargatzen…
 tap_download	Sakatu Deskargatu
+file_waiting	{name} konektatu zain
+file_no_direct	Zuzeneko konexioaren zain
+file_paused	Pausatuta
+pause	Pausatu
+resume	Jarraitu
+cancel	Utzi
 playing	Erreproduzitzen
 voice_note_secs	Ahots-oharra  {secs} s
 voice_note_progress	Ahots-oharra  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Bertsio berri bat prest dago: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Beste pertsonak ez zaitu entzuten. Sakatu mikrofonoa baimentzeko.
+
+# ——— Show only this chat ———
+only_chat	Erakutsi txat hau bakarrik
+only_chat_line	Txat hau bakarrik dago irekita. Gainerako guztirako zure pasahitza behar da.

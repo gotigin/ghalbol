@@ -110,6 +110,12 @@ file	ଫାଇଲ୍
 downloaded	ଡାଉନଲୋଡ୍ ହେଲା
 downloading	ଡାଉନଲୋଡ୍ ହେଉଛି…
 tap_download	ଡାଉନଲୋଡ୍ ଦବାନ୍ତୁ
+file_waiting	{name} ଅନଲାଇନ୍ ଆସିବାକୁ ଅପେକ୍ଷା କରାଯାଉଛି
+file_no_direct	ସିଧାସଳଖ ସଂଯୋଗକୁ ଅପେକ୍ଷା କରାଯାଉଛି
+file_paused	ବିରତ ଅଛି
+pause	ବିରତ କରନ୍ତୁ
+resume	ଜାରି ରଖନ୍ତୁ
+cancel	ବାତିଲ୍ କରନ୍ତୁ
 playing	ଚାଲୁଛି
 voice_note_secs	ଭଏସ୍ ନୋଟ୍  {secs} ସେ.
 voice_note_progress	ଭଏସ୍ ନୋଟ୍  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	ନୂଆ ସଂସ୍କରଣ ପ୍ରସ୍ତୁତ: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	ଅନ୍ୟ ବ୍ୟକ୍ତି ଆପଣଙ୍କୁ ଶୁଣିପାରୁନାହାଁନ୍ତି। ମାଇକ୍ରୋଫୋନକୁ ଅନୁମତି ଦେବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ।
+
+# ——— Show only this chat ———
+only_chat	କେବଳ ଏହି ଚାଟ୍ ଦେଖାନ୍ତୁ
+only_chat_line	କେବଳ ଏହି ଚାଟ୍ ଖୋଲା ଅଛି। ଅନ୍ୟ ସବୁଥିପାଇଁ ଆପଣଙ୍କ ପାସୱାର୍ଡ ଦରକାର।

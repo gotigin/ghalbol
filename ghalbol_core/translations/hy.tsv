@@ -118,6 +118,12 @@ file	Ֆայլ
 downloaded	Ներբեռնված է
 downloading	Ներբեռնվում է…
 tap_download	Հպեք «Ներբեռնել»
+file_waiting	Սպասում ենք, որ {name}-ը միանա ցանցին
+file_no_direct	Սպասում ենք ուղիղ կապի
+file_paused	Դադարեցված է
+pause	Դադարեցնել
+resume	Շարունակել
+cancel	Չեղարկել
 playing	Նվագարկվում է
 voice_note_secs	Ձայնային հաղորդագրություն  {secs} վ
 voice_note_progress	Ձայնային հաղորդագրություն  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Նոր տարբերակը պատրաստ է՝ {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Մյուս անձը ձեզ չի լսում։ Հպեք՝ խոսափողը թույլատրելու համար։
+
+# ——— Show only this chat ———
+only_chat	Ցույց տալ միայն այս զրույցը
+only_chat_line	Բաց է միայն այս զրույցը։ Մնացած ամեն ինչի համար պետք է ձեր գաղտնաբառը։

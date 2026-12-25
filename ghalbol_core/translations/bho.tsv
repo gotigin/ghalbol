@@ -110,6 +110,12 @@ file	फाइल
 downloaded	डाउनलोड हो गइल
 downloading	डाउनलोड हो रहल बा…
 tap_download	डाउनलोड दबाईं
+file_waiting	{name} के ऑनलाइन आवे के इंतजार बा
+file_no_direct	सीधा कनेक्शन के इंतजार बा
+file_paused	रुकल बा
+pause	रोकीं
+resume	जारी राखीं
+cancel	रद्द करीं
 playing	बज रहल बा
 voice_note_secs	वॉइस नोट  {secs} सेकेंड
 voice_note_progress	वॉइस नोट  {elapsed} / {total}
@@ -422,3 +428,7 @@ update_ready	नया संस्करण तैयार बा: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	दोसर आदमी रउआ के नइखे सुन पावत। माइक के अनुमति देवे खातिर दबाईं।
+
+# ——— Show only this chat ———
+only_chat	खाली ई चैट देखाईं
+only_chat_line	खाली ई चैट खुलल बा। बाकी सब खातिर रउआ पासवर्ड चाहीं।

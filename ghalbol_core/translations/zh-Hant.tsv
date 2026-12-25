@@ -118,6 +118,12 @@ file	檔案
 downloaded	已下載
 downloading	正在下載…
 tap_download	輕觸「下載」
+file_waiting	正在等待 {name} 上線
+file_no_direct	正在等待直接連線
+file_paused	已暫停
+pause	暫停
+resume	繼續
+cancel	取消
 playing	正在播放
 voice_note_secs	語音訊息  {secs} 秒
 voice_note_progress	語音訊息  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	新版本已就緒：{version}
 
 # ——— Call without a microphone ———
 call_not_heard	對方聽不到你的聲音。輕觸以允許使用麥克風。
+
+# ——— Show only this chat ———
+only_chat	只顯示這個聊天
+only_chat_line	目前只開啟這個聊天。其他內容都需要您的密碼。

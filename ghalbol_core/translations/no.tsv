@@ -118,6 +118,12 @@ file	Fil
 downloaded	Lastet ned
 downloading	Laster ned…
 tap_download	Trykk Last ned
+file_waiting	Venter på at {name} skal komme på nett
+file_no_direct	Venter på en direkte forbindelse
+file_paused	Satt på pause
+pause	Sett på pause
+resume	Fortsett
+cancel	Avbryt
 playing	Spiller av
 voice_note_secs	Talemelding  {secs} s
 voice_note_progress	Talemelding  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	En ny versjon er klar: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Den andre personen hører deg ikke. Trykk for å tillate mikrofonen.
+
+# ——— Show only this chat ———
+only_chat	Vis bare denne chatten
+only_chat_line	Bare denne chatten er åpen. Alt annet krever passordet ditt.

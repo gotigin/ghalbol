@@ -118,6 +118,12 @@ file	Skedar
 downloaded	U shkarkua
 downloading	Po shkarkohet…
 tap_download	Prek Shkarko
+file_waiting	Në pritje që {name} të jetë në linjë
+file_no_direct	Në pritje të një lidhjeje të drejtpërdrejtë
+file_paused	Në pauzë
+pause	Vendos në pauzë
+resume	Vazhdo
+cancel	Anulo
 playing	Po luhet
 voice_note_secs	Mesazh zanor  {secs} s
 voice_note_progress	Mesazh zanor  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Një version i ri është gati: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Personi tjetër nuk ju dëgjon. Prekni për të lejuar mikrofonin.
+
+# ——— Show only this chat ———
+only_chat	Shfaq vetëm këtë bisedë
+only_chat_line	Vetëm kjo bisedë është e hapur. Për gjithçka tjetër duhet fjalëkalimi yt.

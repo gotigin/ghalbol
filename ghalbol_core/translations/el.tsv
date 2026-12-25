@@ -118,6 +118,12 @@ file	Αρχείο
 downloaded	Έγινε λήψη
 downloading	Λήψη…
 tap_download	Πατήστε Λήψη
+file_waiting	Αναμονή να συνδεθεί: {name}
+file_no_direct	Αναμονή για απευθείας σύνδεση
+file_paused	Σε παύση
+pause	Παύση
+resume	Συνέχεια
+cancel	Ακύρωση
 playing	Αναπαραγωγή
 voice_note_secs	Φωνητικό μήνυμα  {secs} δ
 voice_note_progress	Φωνητικό μήνυμα  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Μια νέα έκδοση είναι έτοιμη: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Ο άλλος δεν σας ακούει. Πατήστε για να επιτρέψετε το μικρόφωνο.
+
+# ——— Show only this chat ———
+only_chat	Εμφάνιση μόνο αυτής της συνομιλίας
+only_chat_line	Μόνο αυτή η συνομιλία είναι ανοιχτή. Για όλα τα άλλα χρειάζεται ο κωδικός σας.

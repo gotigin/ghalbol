@@ -118,6 +118,12 @@ file	Faili
 downloaded	Imepakuliwa
 downloading	Inapakua…
 tap_download	Gusa Pakua
+file_waiting	Inasubiri {name} awe mtandaoni
+file_no_direct	Inasubiri muunganisho wa moja kwa moja
+file_paused	Imesitishwa
+pause	Sitisha
+resume	Endelea
+cancel	Ghairi
 playing	Inacheza
 voice_note_secs	Ujumbe wa sauti  sek {secs}
 voice_note_progress	Ujumbe wa sauti  {elapsed} / {total}
@@ -444,3 +450,7 @@ update_ready	Toleo jipya liko tayari: {version}
 
 # ——— Call without a microphone ———
 call_not_heard	Mtu mwingine hawezi kukusikia. Gusa ili kuruhusu maikrofoni.
+
+# ——— Show only this chat ———
+only_chat	Onyesha gumzo hili tu
+only_chat_line	Gumzo hili tu ndilo limefunguliwa. Mengine yote yanahitaji nenosiri lako.
