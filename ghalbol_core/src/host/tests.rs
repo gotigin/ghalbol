@@ -133,6 +133,32 @@
         assert_eq!(list_roster(ns).unwrap().len(), 2);
     }
 
+    #[test]
+    fn a_contact_added_again_keeps_hide_my_address() {
+        let _iso = Isolate::new();
+        let ns = "test.host.hide.again";
+        unlock_with_options(ns, "river lamp", Some("secp256k1"), None).unwrap();
+        add_contact(ns, PEER, Some("Ada")).unwrap();
+        set_contact_hide_address(ns, PEER, true).unwrap();
+        remove_contact(ns, PEER).unwrap();
+        // Gone from everything that goes through the contacts.
+        assert!(contacts_v1::list_contacts(ns).unwrap().is_empty());
+        assert!(contacts_v1::find_by_public_key(ns, PEER).unwrap().is_none());
+        // A message from them shows an unknown person, and the choice is still there.
+        contacts_v1::upsert_contact(ns, SavedContact::unknown(PEER.into())).unwrap();
+        contacts_v1::record_inbound_preview(ns, PEER, "hi", true, Some(1)).unwrap();
+        let row = list_roster(ns).unwrap().remove(0);
+        assert!(!row.is_known && row.hide_address && row.title != "Ada");
+        remove_contact(ns, PEER).unwrap();
+        add_contact(ns, PEER, Some("Ada")).unwrap();
+        assert!(list_roster(ns).unwrap()[0].hide_address);
+        // Switched off, nothing is left behind.
+        set_contact_hide_address(ns, PEER, false).unwrap();
+        remove_contact(ns, PEER).unwrap();
+        add_contact(ns, PEER, None).unwrap();
+        assert!(!list_roster(ns).unwrap()[0].hide_address);
+    }
+
     fn unknown_peer(ns: &str) {
         contacts_v1::upsert_contact(
             ns,
