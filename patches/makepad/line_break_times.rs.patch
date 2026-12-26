@@ -1,0 +1,43 @@
+--- a/draw/src/text/layouter.rs
++++ b/draw/src/text/layouter.rs
+@@ -903,6 +903,25 @@ fn merge_segments_for_line_breaking(text: &str, lens: &mut Vec<usize>) {
+         }
+     }
+ 
++    // A time or a ratio (`17:57`, `1:1`) stays whole (UAX #14 LB25). Word bounds
++    // keep `3.5` and `10,000` together, but not digits around a colon.
++    let mut i = 1;
++    let mut byte_offset = lens.first().copied().unwrap_or(0);
++    while i < lens.len() {
++        let seg_end = byte_offset + lens[i];
++        let mut before = text[byte_offset - lens[i - 1]..byte_offset].chars().rev();
++        if before.next() == Some(':')
++            && before.next().is_some_and(char::is_numeric)
++            && text[byte_offset..].starts_with(char::is_numeric)
++        {
++            lens[i - 1] += lens[i];
++            lens.remove(i);
++        } else {
++            i += 1;
++        }
++        byte_offset = seg_end;
++    }
++
+     // Pass 2: Merge "no-break-after" segments (opening punctuation)
+     // into the following segment.
+     if lens.len() >= 2 {
+@@ -1572,6 +1591,14 @@ mod tests {
+         result
+     }
+ 
++    #[test]
++    fn times_and_ratios_stay_whole() {
++        assert_eq!(merged_segments("a 1:1 chat"), vec!["a", " ", "1:1", " ", "chat"]);
++        assert_eq!(merged_segments("17:57:30, ok"), vec!["17:57:30,", " ", "ok"]);
++        assert_eq!(merged_segments("१७:५७"), vec!["१७:५७"]);
++        assert_eq!(merged_segments("time:5"), vec!["time:", "5"]);
++    }
++
+     #[test]
+     fn trailing_punctuation_merges_into_preceding_word() {
+         assert_eq!(merged_segments("Hello."), vec!["Hello."]);

@@ -457,6 +457,12 @@ impl AppMain for App {
 
     fn handle_event(&mut self, cx: &mut Cx, event: &Event) {
         self.watch_live_finger(event);
+        // The call page and the page of a photo are dark, the app is light.
+        cx.set_system_bar_appearance(if self.call_covers_app() || !self.open_photo.is_empty() {
+            SystemBarAppearance::LightIcons
+        } else {
+            SystemBarAppearance::Auto
+        });
         self.on_event(cx, event);
         self.hold_lock(cx);
         self.keep_talking(cx);
