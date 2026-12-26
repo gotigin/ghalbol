@@ -438,6 +438,12 @@ background_limited	Taupydamas bateriją, telefonas gali sustabdyti Ghal Bol, kol
 background_maker	Telefonas vis dar sustabdo Ghal Bol, kol ekranas išjungtas. Daug telefonų tam turi antrą nustatymą.\n\nKitame puslapyje raskite Ghal Bol ir leiskite programai pačiai pasileisti bei veikti fone.
 background_free	Telefonas leidžia Ghal Bol veikti, kai ekranas išjungtas. Žinutės ir skambučiai gali jus pasiekti.
 background_open	Atidaryti telefono nustatymus
+allow_title	Jūsų telefonas to neleidžia
+allow_notices	Pranešimai
+allow_lock_screen	Skambučiai užrakinimo ekrane
+allow_microphone	Mikrofonas
+allow_camera	Kamera
+background_switch	Jei jungiklis tame puslapyje jau įjungtas, to nepakanka: palieskite šalia esančius žodžius ir pasirinkite naudojimą be apribojimų.\n\n“Leisti naudoti fone” → “Neapribota”
 
 # ——— Your turn ———
 filter_all	Visi

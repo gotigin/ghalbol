@@ -460,6 +460,12 @@ background_limited	Kugira ngo izigame bateri, telefoni yawe ishobora guhagarika 
 background_maker	Telefoni yawe iracyahagarika Ghal Bol igihe ecran izimye. Telefoni nyinshi zifite irindi genamiterere rya kabiri kuri ibi.\n\nShaka Ghal Bol ku rupapuro rukurikira, uyemerere kwitangiza no gukora inyuma.
 background_free	Telefoni yawe ireka Ghal Bol igakora igihe ecran izimye. Ubutumwa n'abaguhamagara bishobora kukugeraho.
 background_open	Fungura igenamiterere rya telefoni
+allow_title	Telefone yawe ntiyemera ibi
+allow_notices	Imenyesha
+allow_lock_screen	Abahamagara kuri ecran ifunze
+allow_microphone	Mikoro
+allow_camera	Kamera
+background_switch	Niba akabuto ko kuri urwo rupapuro gasanzwe gafunguye, ntibihagije: kanda ku magambo ari iruhande rwako uhitemo gukoresha nta mupaka.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Byose

@@ -460,6 +460,12 @@ background_limited	電池を節約するため、画面がオフの間にスマ�
 background_maker	画面がオフの間、スマートフォンがまだ Ghal Bol を停止しています。多くの機種には、このための設定がもう一つあります。\n\n次のページで Ghal Bol を探し、自動で起動してバックグラウンドで動作することを許可してください。
 background_free	画面がオフの間も Ghal Bol は動作できます。メッセージと通話が届きます。
 background_open	スマートフォンの設定を開く
+allow_title	お使いの電話で許可されていません
+allow_notices	通知
+allow_lock_screen	ロック画面での着信
+allow_microphone	マイク
+allow_camera	カメラ
+background_switch	そのページのスイッチがすでにオンでも、それだけでは足りません。横の文字をタップして、制限なしの使用を選んでください。\n\n“バックグラウンドでの使用を許可” → “制限なし”
 
 # ——— Your turn ———
 filter_all	すべて

@@ -460,6 +460,12 @@ background_limited	बेटारि बाँचायनो थाखाय, 
 background_maker	स्क्रिन बन्द थायोब्ला नोंनि फोना दासिमबो Ghal Bol खौ थाबहोयो। गोबां फोनाव बेनि थाखाय नैथि सेटिं थायो।\n\nउननि बिलाइआव Ghal Bol खौ नागिर आरो बेखौ गावनो जागायनो आरो उनफारसे सोलिनो गनाय हो।
 background_free	स्क्रिन बन्द थायोब्लाबो नोंनि फोना Ghal Bol खौ सोलिनो होयो। खौरां आरो कलफोरा नोंनाव सौहैनो हागौ।
 background_open	फोननि सेटिंखौ खुलि
+allow_title	नोंथांनि फनआ बेखौ गनायथि होआ
+allow_notices	मिथिसारहोग्रा
+allow_lock_screen	लक स्क्रिनाव कल
+allow_microphone	माइक्रफन
+allow_camera	केमेरा
+background_switch	बै बिलाइआव सुइसआ सिगाङावनो खेव थायोब्लाबो बेयो थोजासे नङा: खाथिनि सोदोबाव नारसिन आरो सिमा गैयै बाहायनायखौ बासिख'।\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	गासै

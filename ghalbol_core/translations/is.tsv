@@ -438,6 +438,12 @@ background_limited	Til að spara rafhlöðuna getur síminn stöðvað Ghal Bol 
 background_maker	Síminn stöðvar Ghal Bol enn á meðan slökkt er á skjánum. Margir símar hafa aðra stillingu fyrir þetta.\n\nFinndu Ghal Bol á næstu síðu og leyfðu forritinu að ræsa sig sjálft og keyra í bakgrunni.
 background_free	Síminn leyfir Ghal Bol að keyra á meðan slökkt er á skjánum. Skilaboð og símtöl geta borist þér.
 background_open	Opna stillingar símans
+allow_title	Síminn þinn leyfir þetta ekki
+allow_notices	Tilkynningar
+allow_lock_screen	Símtöl á lásskjánum
+allow_microphone	Hljóðnemi
+allow_camera	Myndavél
+background_switch	Ef rofinn á þeirri síðu er þegar á er það ekki nóg: ýttu á orðin við hliðina og veldu notkun án takmarkana.\n\n“Leyfa notkun í bakgrunni” → “Ótakmörkuð”
 
 # ——— Your turn ———
 filter_all	Allt

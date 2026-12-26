@@ -460,6 +460,12 @@ background_limited	Iji chekwaa batrị, ekwentị gị nwere ike ịkwụsị Gh
 background_maker	Ekwentị gị ka na-akwụsị Ghal Bol mgbe ihuenyo gbanyụrụ. Ọtụtụ ekwentị nwere ntọala nke abụọ maka nke a.\n\nChọta Ghal Bol na ibe na-esonụ ma kwe ka ọ malite n'onwe ya ma na-arụ ọrụ n'azụ.
 background_free	Ekwentị gị na-ekwe ka Ghal Bol na-arụ ọrụ mgbe ihuenyo gbanyụrụ. Ozi na oku nwere ike iru gị aka.
 background_open	Mepee ntọala ekwentị
+allow_title	Ekwentị gị anaghị ekwe ka nke a mee
+allow_notices	Ọkwa
+allow_lock_screen	Oku na ihuenyo mkpọchi
+allow_microphone	Maikrofon
+allow_camera	Kamera
+background_switch	Ọ bụrụ na agbanyelarị bọtịnụ dị na ibe ahụ, nke ahụ ezughị: pịa okwu ndị dị n'akụkụ ya wee họrọ iji ya na-enweghị oke.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Ha niile

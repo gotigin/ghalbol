@@ -460,6 +460,12 @@ background_limited	Mba hitsitsiana ny bateria dia mety hampijanona ny Ghal Bol n
 background_maker	Mbola mampijanona ny Ghal Bol ny findainao rehefa maty ny efijery. Maro ny finday manana fikirana faharoa momba izany.\n\nTadiavo ao amin'ny pejy manaraka ny Ghal Bol ary avelao izy hanomboka ho azy sy hiasa any ambadika.
 background_free	Avelan'ny findainao hiasa ny Ghal Bol na maty aza ny efijery. Afaka tonga aminao ny hafatra sy antso.
 background_open	Sokafy ny fikiran'ny finday
+allow_title	Tsy avelan'ny findainao izao
+allow_notices	Fampandrenesana
+allow_lock_screen	Antso eo amin'ny efijery mihidy
+allow_microphone	Mikrô
+allow_camera	Fakan-tsary
+background_switch	Raha efa mandeha ny bokotra eo amin'io pejy io dia tsy ampy izany: tsindrio ny teny eo anilany ary safidio ny fampiasana tsy misy fetra.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Rehetra

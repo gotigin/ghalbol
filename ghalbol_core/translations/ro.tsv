@@ -438,6 +438,12 @@ background_limited	Pentru a economisi bateria, telefonul poate opri Ghal Bol câ
 background_maker	Telefonul oprește în continuare Ghal Bol cât timp ecranul este stins. Multe telefoane au o a doua setare pentru asta.\n\nGăsește Ghal Bol pe pagina următoare și permite-i să pornească singur și să ruleze în fundal.
 background_free	Telefonul lasă Ghal Bol să funcționeze cu ecranul stins. Mesajele și apelurile pot ajunge la tine.
 background_open	Deschide setările telefonului
+allow_title	Telefonul nu permite acest lucru
+allow_notices	Notificări
+allow_lock_screen	Apeluri pe ecranul de blocare
+allow_microphone	Microfon
+allow_camera	Cameră
+background_switch	Dacă comutatorul de pe acea pagină este deja pornit, nu este suficient: atingeți cuvintele de lângă el și alegeți utilizarea fără limite.\n\n“Permite folosirea în fundal” → “Fără restricții”
 
 # ——— Your turn ———
 filter_all	Toate

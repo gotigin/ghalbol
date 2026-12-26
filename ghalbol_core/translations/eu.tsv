@@ -460,6 +460,12 @@ background_limited	Bateria aurrezteko, telefonoak Ghal Bol geldi dezake pantaila
 background_maker	Telefonoak oraindik Ghal Bol gelditzen du pantaila itzalita dagoenean. Telefono askok bigarren ezarpen bat dute horretarako.\n\nBilatu Ghal Bol hurrengo orrian eta baimendu bere kabuz abiaraztea eta atzeko planoan exekutatzea.
 background_free	Telefonoak Ghal Bol martxan uzten du pantaila itzalita dagoenean. Mezuak eta deiak irits dakizkizuke.
 background_open	Ireki telefonoaren ezarpenak
+allow_title	Zure telefonoak ez du hau baimentzen
+allow_notices	Jakinarazpenak
+allow_lock_screen	Deiak blokeo-pantailan
+allow_microphone	Mikrofonoa
+allow_camera	Kamera
+background_switch	Orri horretako etengailua dagoeneko aktibatuta badago, ez da nahikoa: sakatu ondoko hitzak eta aukeratu mugarik gabeko erabilera.\n\n“Eman atzeko planoan erabiltzeko baimena” → “Mugagabea”
 
 # ——— Your turn ———
 filter_all	Denak

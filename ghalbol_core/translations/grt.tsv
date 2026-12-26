@@ -460,6 +460,12 @@ background_limited	Battery-ko rakkina, screen chipgipengon nang·ni phone-a Ghal
 background_maker	Screen chipgipengon nang·ni phone-a da·oba Ghal Bol-ko champenga. Bang·a phone-rango iana gni·gipa setting donga.\n\nJa·mano re·bagipa page-o Ghal Bol-ko am·bo aro uko an·tangan a·bachengna aro background-o kam ka·na on·bo.
 background_free	Screen chipgipengoba nang·ni phone-a Ghal Bol-ko kam ka·na on·a. Katta aro callrang nang·chi re·bana man·a.
 background_open	Phone-ni settingrangko khulibo
+allow_title	Nang·ni phone iako on·gija
+allow_notices	Notification-rang
+allow_lock_screen	Lock screen-o callrang
+allow_microphone	Mic
+allow_camera	Camera
+background_switch	Ua page-o switch on ong·aigenchimoba, uan chu·gija: uni sepango donggipa kattarangko tipbo aro limit gri jakkalaniko seokbo.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Pilak

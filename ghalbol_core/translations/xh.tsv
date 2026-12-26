@@ -460,6 +460,12 @@ background_limited	Ukuze yonge ibhetri, ifowuni yakho isenokumisa i-Ghal Bol xa 
 background_maker	Ifowuni yakho isamisa i-Ghal Bol xa isikrini sicimile. Iifowuni ezininzi zinesetingi yesibini yoku.\n\nFumana i-Ghal Bol kwiphepha elilandelayo uze uyivumele iziqalele yaye isebenze ngasemva.
 background_free	Ifowuni yakho ivumela i-Ghal Bol isebenze xa isikrini sicimile. Imiyalezo neminxeba ingafika kuwe.
 background_open	Vula iisetingi zefowuni
+allow_title	Ifowuni yakho ayikuvumeli oku
+allow_notices	Izaziso
+allow_lock_screen	Iminxeba kwisikrini esitshixiweyo
+allow_microphone	Imakrofoni
+allow_camera	Ikhamera
+background_switch	Ukuba iswitshi ekuloo phepha sele ivuliwe, oko akwanelanga: cofa amagama asecaleni kwayo uze ukhethe ukusetyenziswa ngaphandle kwemida.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Zonke
