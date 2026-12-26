@@ -132,6 +132,7 @@ cargo check -p ghalbol_app --target x86_64-pc-windows-gnu # Windows (CI)
 ./apps/ghalbol/scripts/msi.sh         # per-user MSI → dist/Ghal Bol-<ver>.msi
 ./apps/ghalbol/scripts/msix.sh        # Store MSIX → dist/Ghal Bol-<ver>.msix
 ./scripts/package_linux_release.sh    # Linux tarball
+./scripts/package_arch.sh             # Arch Linux package (makepkg) → dist/
 ./scripts/build_android_app.sh        # Android (cargo-makepad; --release / --aab for Play)
 ```
 

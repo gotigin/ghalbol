@@ -27,6 +27,37 @@ The Linux and Windows packages need `patches/makepad/rtl_cluster_order_layouter.
 
 The version of every package is `version` in `apps/ghalbol/Cargo.toml`; Android's `version_name` must be the same (a test checks it). After a change to `Cargo.lock`, run `cargo run -p third-party-licences`; the packaging scripts stop when the licence file misses a package.
 
+### P0.1a Arch Linux package
+
+This package is for Arch Linux (`makepkg` / `pacman`). It is not the generic tarball.
+
+On an Arch x86_64 machine, with `makepkg`, Rust, clang, and the Makepad libraries installed:
+
+```bash
+./scripts/package_arch.sh
+```
+
+That runs `makepkg` on `scripts/linux/arch/PKGBUILD`. The PKGBUILD builds the same production `ghalbol_app` as `./scripts/package_linux_release.sh` (`MAKEPAD_PACKAGE_DIR=.`, production env, `-D warnings`) and packs the same app payload: the binary, `ghalbol_app/resources/` and `makepad_widgets/resources/`. The package writes `dist/ghalbol-<ver>-1-x86_64.pkg.tar.zst` (gitignored). `package_arch.sh` does not install the package.
+
+Install layout:
+
+| Path | What |
+|------|------|
+| `/usr/lib/ghalbol/` | Same binary and resources the tarball's `install.sh` copies to `~/.local/lib/ghalbol/` |
+| `/usr/bin/ghalbol-app` | Symlink to that binary |
+| `/usr/share/applications/com.ghalbol.desktop` | Menu entry and `ghalbol://` handler |
+| `/usr/share/icons/hicolor/*/apps/com.ghalbol.png` | App icon |
+
+User data stays in `~/.local/share/com.ghalbol/`, the same folder as the tarball install. The Arch package does not add a second data directory. Runtime libraries are the Arch packages named in the PKGBUILD (`libx11`, Wayland, EGL/GL, ALSA, PulseAudio, and the rest). `tor` is optional: the app finds a system `tor` on `PATH`.
+
+Inspect a built package without installing it:
+
+```bash
+tar -tf dist/ghalbol-*-x86_64.pkg.tar.zst
+```
+
+To install on an Arch machine: `sudo pacman -U dist/ghalbol-<ver>-1-x86_64.pkg.tar.zst`.
+
 Debug data directory: `~/.local/share/com.ghalbol.debug/`. Release: `~/.local/share/com.ghalbol/`.
 
 On first launch a **release** build writes a login autostart entry, a desktop menu file and the `ghalbol://` handler for the binary you started (development builds never do). If a keystore already exists and the session is locked, it posts an unlock notification.

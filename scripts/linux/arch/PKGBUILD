@@ -1,0 +1,168 @@
+# Maintainer: Gotigin Software & Hardware Private Limited
+# Arch Linux package for the production Ghal Bol messenger.
+# Build from this git checkout: ./scripts/package_arch.sh
+# The files under /usr/lib/ghalbol are the same payload the Linux tarball
+# installs to ~/.local/lib/ghalbol. User data stays in ~/.local/share/com.ghalbol.
+
+pkgname=ghalbol
+pkgver=1.1.0
+pkgrel=1
+pkgdesc='Ghal Bol messenger — encrypted voice, video and text'
+arch=('x86_64')
+url='https://ghalbol.com'
+license=('MIT' 'Apache-2.0')
+depends=(
+  'alsa-lib'
+  'gcc-libs'
+  'glibc'
+  'libglvnd'
+  'libpulse'
+  'libx11'
+  'libxcursor'
+  'libxi'
+  'libxkbcommon'
+  'libxrandr'
+  'mesa'
+  'openssl'
+  'wayland'
+  'xdg-utils'
+  'desktop-file-utils'
+  'hicolor-icon-theme'
+)
+makedepends=(
+  'alsa-lib'
+  'clang'
+  'git'
+  'libpulse'
+  'libx11'
+  'libxcursor'
+  'libxi'
+  'libxkbcommon'
+  'libxrandr'
+  'mesa'
+  'pkgconf'
+  'rust'
+  'wayland'
+)
+optdepends=(
+  'tor: local Tor after a classified block of the Ghal Bol servers'
+  'gtk3: gtk-launch to raise the window from a notification'
+)
+install=ghalbol.install
+# makepkg's default lto and --as-needed drop the native static libraries
+# this app links (mozjpeg, aws-lc, secp256k1, ring).
+options=('!debug' '!lto')
+
+_ghalbol_root() {
+  # PKGBUILD lives in scripts/linux/arch of the git checkout.
+  (cd "$startdir/../../.." && pwd)
+}
+
+_ghalbol_cargo_toml_version() {
+  local root="$1"
+  sed -n 's/^version = "\(.*\)"$/\1/p' "$root/apps/ghalbol/Cargo.toml" | head -1
+}
+
+prepare() {
+  local root ver
+  root="$(_ghalbol_root)"
+  if [[ ! -f "$root/Cargo.toml" || ! -f "$root/scripts/package_linux_release.sh" ]]; then
+    echo "error: PKGBUILD must be built from the Ghal Bol git checkout (scripts/linux/arch)" >&2
+    return 1
+  fi
+  ver="$(_ghalbol_cargo_toml_version "$root")"
+  if [[ "$ver" != "$pkgver" ]]; then
+    echo "error: pkgver=$pkgver but apps/ghalbol/Cargo.toml version=$ver" >&2
+    return 1
+  fi
+}
+
+build() {
+  local root
+  root="$(_ghalbol_root)"
+  cd "$root"
+
+  export GHALBOL_ROOT="$root"
+  export GHALBOL_APP_DIR="$root/apps/ghalbol"
+  export GHALBOL_ENV_DIR="$GHALBOL_APP_DIR/env"
+
+  # shellcheck source=../../load-ghalbol-env.sh
+  source "$root/scripts/load-ghalbol-env.sh"
+  # shellcheck source=../../desktop-resources.sh
+  source "$root/scripts/desktop-resources.sh"
+  # shellcheck source=../../cargo-target-dir.sh
+  source "$root/scripts/cargo-target-dir.sh"
+  # shellcheck source=../../makepad-rtl-patch.sh
+  source "$root/scripts/makepad-rtl-patch.sh"
+
+  load_ghalbol_env production
+  makepad_enable_package_dir
+  export RUSTFLAGS="${RUSTFLAGS:--D warnings}"
+  export LDFLAGS="${LDFLAGS:-} -Wl,--no-as-needed"
+
+  cargo run -q --manifest-path "$root/Cargo.toml" -p third-party-licences -- --check
+  ensure_makepad_rtl_patch --release
+  cargo build -p ghalbol_app --release
+}
+
+package() {
+  local root built libdir apps_dir icon_base size
+  root="$(_ghalbol_root)"
+  cd "$root"
+
+  export GHALBOL_ROOT="$root"
+  export GHALBOL_APP_DIR="$root/apps/ghalbol"
+  export GHALBOL_ENV_DIR="$GHALBOL_APP_DIR/env"
+
+  # shellcheck source=../../load-ghalbol-env.sh
+  source "$root/scripts/load-ghalbol-env.sh"
+  # shellcheck source=../../desktop-resources.sh
+  source "$root/scripts/desktop-resources.sh"
+  # shellcheck source=../../desktop-ids.sh
+  source "$root/scripts/desktop-ids.sh"
+  # shellcheck source=../../cargo-target-dir.sh
+  source "$root/scripts/cargo-target-dir.sh"
+
+  load_ghalbol_env production
+  makepad_enable_package_dir
+
+  built="$(cargo_target_dir)/release/ghalbol-app"
+  if [[ ! -f "$built" ]]; then
+    echo "error: built binary not found: $built" >&2
+    return 1
+  fi
+
+  # Same on-disk payload as the Linux tarball / ~/.local/lib/ghalbol install.
+  libdir="$pkgdir/usr/lib/ghalbol"
+  mkdir -p "$libdir"
+  install -Dm755 "$built" "$libdir/$(desktop_bin_name)"
+  makepad_copy_desktop_resources "$libdir"
+  # Arch ships tor as its own package; the app finds it on PATH. Do not copy
+  # the build host's tor binary into this package.
+
+  mkdir -p "$pkgdir/usr/bin"
+  ln -s "/usr/lib/ghalbol/$(desktop_bin_name)" "$pkgdir/usr/bin/$(desktop_bin_name)"
+
+  apps_dir="$pkgdir/usr/share/applications"
+  mkdir -p "$apps_dir"
+  cat >"$apps_dir/$(desktop_entry_id).desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=$GHALBOL_APP_LABEL
+Exec=$(desktop_bin_name) %u
+Icon=$(desktop_entry_id)
+StartupNotify=true
+MimeType=x-scheme-handler/ghalbol;
+EOF
+
+  icon_base="$root/apps/ghalbol/resources"
+  for size in 32 64 128 256 512; do
+    if [[ -f "$icon_base/icon_${size}.png" ]]; then
+      install -Dm644 "$icon_base/icon_${size}.png" \
+        "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/$(desktop_entry_id).png"
+    fi
+  done
+
+  install -Dm644 "$root/LICENSE-MIT" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
+  install -Dm644 "$root/LICENSE-APACHE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
+}

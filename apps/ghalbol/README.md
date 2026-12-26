@@ -37,6 +37,7 @@ cargo ghalbol-android-dev
 
 # Production Linux release
 ./scripts/package_linux_release.sh
+./scripts/package_arch.sh    # Arch Linux (makepkg)
 
 # Production Windows: folder, MSI, Store MSIX
 ./scripts/package-windows.sh
