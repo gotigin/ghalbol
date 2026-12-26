@@ -740,6 +740,18 @@ impl App {
         self.push_identity_copy(cx);
     }
 
+    /// On a phone the name has the row for itself, with the menu at its end; the menu has the calls.
+    fn show_chat_bar(&mut self, cx: &mut Cx, chat_w: f64) {
+        const WIDE_CHAT: f64 = 480.0;
+        for (id, shown) in [
+            (ids!(call_button), chat_w >= WIDE_CHAT),
+            (ids!(video_button), chat_w >= WIDE_CHAT),
+            (ids!(chat_menu_button), true),
+        ] {
+            self.ui.widget(cx, id).set_visible(cx, shown && !self.only_chat);
+        }
+    }
+
     pub(crate) fn apply_shell_layout(&mut self, cx: &mut Cx) {
         // ≥720 → side rail + list + room; <720 → bottom tabs + stacked list/room.
         // Before the first WindowGeomChange, assume the Window design size (1180) so desktop
@@ -848,6 +860,8 @@ impl App {
             self.release_composer_key_focus(cx);
         }
         self.ui.widget(cx, ids!(chat_back_button)).set_visible(cx, show_chat && !split && !only);
+        let chat_w = if show_rail { window_w - rail - roster_w } else { window_w };
+        self.show_chat_bar(cx, chat_w);
         // Flutter puts Lock in the list AppBar on narrow; the side rail owns it on wide.
         self.ui
             .widget(cx, ids!(hub_lock_button))
