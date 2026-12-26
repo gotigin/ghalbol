@@ -94,7 +94,8 @@ impl App {
         self.show_sheet(cx, "background", &title, i18n::tr(body), &action);
     }
 
-    /// Once, after the phone has stopped the app, and only where it interrupts nothing.
+    /// Once, after the phone has stopped the app or at the first start on a phone known for that, and
+    /// only where it interrupts nothing.
     pub(crate) fn tell_about_background(&mut self, cx: &mut Cx) {
         if !self.look_at_background {
             return;
