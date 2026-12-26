@@ -320,7 +320,8 @@ pub(crate) fn bubble_of(line: &ChatLine, peer_title: &str) -> Bubble {
     } else {
         body
     };
-    if !line.outgoing || line.kind == "deleted" {
+    // A call is noted on this device only: nobody received or read that line.
+    if !line.outgoing || matches!(line.kind.as_str(), "deleted" | "call_event") {
         return Bubble {
             body,
             detail,
@@ -849,6 +850,12 @@ pub(crate) mod bubble_tests {
         assert!(inbound.tick.is_empty());
         assert!(!inbound.read);
         assert_eq!(inbound.caption, "Alice");
+
+        let mut call = line(true, "read", "Voice call · cancelled");
+        call.kind = "call_event".into();
+        let call = bubble_of(&call, "Alice");
+        assert!(call.tick.is_empty() && !call.read);
+        assert_eq!(call.caption, "You");
     }
 
     #[test]
