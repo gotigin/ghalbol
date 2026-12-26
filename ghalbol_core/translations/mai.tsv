@@ -465,7 +465,7 @@ allow_notices	सूचना
 allow_lock_screen	लॉक स्क्रीन पर कॉल
 allow_microphone	माइक्रोफोन
 allow_camera	कैमरा
-background_switch	ओहि पृष्ठ पर स्विच पहिनेसँ चालू हो तैयो ई पर्याप्त नहि अछि: ओकर बगलक शब्द पर दबाउ आ बिना सीमाक उपयोग चुनू।
+background_switch	ओहि पृष्ठ पर स्विच पहिनेसँ चालू हो तैयो ई पर्याप्त नहि अछि: ओकर बगलक शब्द पर दबाउ आ बिना सीमाक उपयोग चुनू।\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	सब

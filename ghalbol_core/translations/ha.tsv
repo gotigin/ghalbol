@@ -465,7 +465,7 @@ allow_notices	Sanarwa
 allow_lock_screen	Kira a kan allon kulle
 allow_microphone	Makirufo
 allow_camera	Kyamara
-background_switch	Idan maɓallin da ke shafin a kunne yake tuni, hakan bai isa ba: taɓa kalmomin da ke gefensa ka zaɓi amfani ba tare da iyaka ba.
+background_switch	Idan maɓallin da ke shafin a kunne yake tuni, hakan bai isa ba: taɓa kalmomin da ke gefensa ka zaɓi amfani ba tare da iyaka ba.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Duka

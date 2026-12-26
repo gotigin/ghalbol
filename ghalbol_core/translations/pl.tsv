@@ -465,7 +465,7 @@ allow_notices	Powiadomienia
 allow_lock_screen	Połączenia na ekranie blokady
 allow_microphone	Mikrofon
 allow_camera	Aparat
-background_switch	Jeśli przełącznik na tej stronie jest już włączony, to nie wystarczy: dotknij słów obok niego i wybierz używanie bez ograniczeń.
+background_switch	Jeśli przełącznik na tej stronie jest już włączony, to nie wystarczy: dotknij słów obok niego i wybierz używanie bez ograniczeń.\n\n“Zezwalaj na użycie w tle” → “Bez ograniczeń”
 
 # ——— Your turn ———
 filter_all	Wszystkie

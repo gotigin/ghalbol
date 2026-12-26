@@ -465,7 +465,7 @@ allow_notices	Jakinarazpenak
 allow_lock_screen	Deiak blokeo-pantailan
 allow_microphone	Mikrofonoa
 allow_camera	Kamera
-background_switch	Orri horretako etengailua dagoeneko aktibatuta badago, ez da nahikoa: sakatu ondoko hitzak eta aukeratu mugarik gabeko erabilera.
+background_switch	Orri horretako etengailua dagoeneko aktibatuta badago, ez da nahikoa: sakatu ondoko hitzak eta aukeratu mugarik gabeko erabilera.\n\n“Eman atzeko planoan erabiltzeko baimena” → “Mugagabea”
 
 # ——— Your turn ———
 filter_all	Denak

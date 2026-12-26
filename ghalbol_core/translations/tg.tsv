@@ -443,7 +443,7 @@ allow_notices	Огоҳиномаҳо
 allow_lock_screen	Зангҳо дар экрани қулф
 allow_microphone	Микрофон
 allow_camera	Камера
-background_switch	Агар калиди он саҳифа аллакай фаъол бошад, ин кофӣ нест: ба калимаҳои паҳлӯяш зер кунед ва истифодаи бемаҳдудро интихоб кунед.
+background_switch	Агар калиди он саҳифа аллакай фаъол бошад, ин кофӣ нест: ба калимаҳои паҳлӯяш зер кунед ва истифодаи бемаҳдудро интихоб кунед.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Ҳама

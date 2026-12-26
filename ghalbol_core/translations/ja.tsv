@@ -465,7 +465,7 @@ allow_notices	通知
 allow_lock_screen	ロック画面での着信
 allow_microphone	マイク
 allow_camera	カメラ
-background_switch	そのページのスイッチがすでにオンでも、それだけでは足りません。横の文字をタップして、制限なしの使用を選んでください。
+background_switch	そのページのスイッチがすでにオンでも、それだけでは足りません。横の文字をタップして、制限なしの使用を選んでください。\n\n“バックグラウンドでの使用を許可” → “制限なし”
 
 # ——— Your turn ———
 filter_all	すべて

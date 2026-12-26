@@ -443,7 +443,7 @@ allow_notices	Pemberitahuan
 allow_lock_screen	Panggilan pada skrin kunci
 allow_microphone	Mikrofon
 allow_camera	Kamera
-background_switch	Jika suis di halaman itu sudah dihidupkan, itu belum mencukupi: ketik perkataan di sebelahnya dan pilih penggunaan tanpa had.
+background_switch	Jika suis di halaman itu sudah dihidupkan, itu belum mencukupi: ketik perkataan di sebelahnya dan pilih penggunaan tanpa had.\n\n“Benarkan penggunaan latar” → “Tiada sekatan”
 
 # ——— Your turn ———
 filter_all	Semua

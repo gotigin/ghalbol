@@ -465,7 +465,7 @@ allow_notices	मिथिसारहोग्रा
 allow_lock_screen	लक स्क्रिनाव कल
 allow_microphone	माइक्रफन
 allow_camera	केमेरा
-background_switch	बै बिलाइआव सुइसआ सिगाङावनो खेव थायोब्लाबो बेयो थोजासे नङा: खाथिनि सोदोबाव नारसिन आरो सिमा गैयै बाहायनायखौ बासिख'।
+background_switch	बै बिलाइआव सुइसआ सिगाङावनो खेव थायोब्लाबो बेयो थोजासे नङा: खाथिनि सोदोबाव नारसिन आरो सिमा गैयै बाहायनायखौ बासिख'।\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	गासै

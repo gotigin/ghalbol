@@ -465,7 +465,7 @@ allow_notices	알림
 allow_lock_screen	잠금 화면의 전화
 allow_microphone	마이크
 allow_camera	카메라
-background_switch	그 페이지의 스위치가 이미 켜져 있어도 충분하지 않습니다. 옆에 있는 글자를 누르고 제한 없는 사용을 선택하세요.
+background_switch	그 페이지의 스위치가 이미 켜져 있어도 충분하지 않습니다. 옆에 있는 글자를 누르고 제한 없는 사용을 선택하세요.\n\n“백그라운드 사용 허용” → “제한 없음”
 
 # ——— Your turn ———
 filter_all	전체

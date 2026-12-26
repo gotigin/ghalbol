@@ -465,7 +465,7 @@ allow_notices	Bildirishnomalar
 allow_lock_screen	Qulflangan ekrandagi qo‘ng‘iroqlar
 allow_microphone	Mikrofon
 allow_camera	Kamera
-background_switch	O‘sha sahifadagi tugma allaqachon yoqilgan bo‘lsa ham, bu yetarli emas: yonidagi so‘zlarga bosing va cheklovsiz foydalanishni tanlang.
+background_switch	O‘sha sahifadagi tugma allaqachon yoqilgan bo‘lsa ham, bu yetarli emas: yonidagi so‘zlarga bosing va cheklovsiz foydalanishni tanlang.\n\n“Fonda ishlashiga ruxsat berish” → “Cheklanmagan”
 
 # ——— Your turn ———
 filter_all	Hammasi

@@ -465,7 +465,7 @@ allow_notices	Ki jingpyntip
 allow_lock_screen	Ki khot ha ka lock screen
 allow_microphone	Mic
 allow_camera	Kamera
-background_switch	Lada ka switch ha kata ka page ka la on lypa, kam pat biang: nion ia ki kyntien harud jong ka bad jied ban pyndonkam khlem jingkhang.
+background_switch	Lada ka switch ha kata ka page ka la on lypa, kam pat biang: nion ia ki kyntien harud jong ka bad jied ban pyndonkam khlem jingkhang.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Baroh

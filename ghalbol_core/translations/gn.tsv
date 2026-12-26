@@ -465,7 +465,7 @@ allow_notices	Marandu'i
 allow_lock_screen	Ñehenói mba'erechaha oñembotýva ári
 allow_microphone	Ñe'ẽjokoha
 allow_camera	Ta'ãnganohẽha
-background_switch	Pe kuatiaroguépe pe mbogueha oñemyendýma jepe, nda'éi upévante: ejopy ñe'ẽ ijykérepe oĩva ha eiporavo jeporu jokoha'ỹre.
+background_switch	Pe kuatiaroguépe pe mbogueha oñemyendýma jepe, nda'éi upévante: ejopy ñe'ẽ ijykérepe oĩva ha eiporavo jeporu jokoha'ỹre.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Opavave

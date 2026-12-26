@@ -465,7 +465,7 @@ allow_notices	Oznámenia
 allow_lock_screen	Hovory na zamknutej obrazovke
 allow_microphone	Mikrofón
 allow_camera	Fotoaparát
-background_switch	Ak je prepínač na tej stránke už zapnutý, nestačí to: ťuknite na slová vedľa neho a vyberte používanie bez obmedzení.
+background_switch	Ak je prepínač na tej stránke už zapnutý, nestačí to: ťuknite na slová vedľa neho a vyberte používanie bez obmedzení.\n\n“Povoliť používanie na pozadí” → “Bez obmedzení”
 
 # ——— Your turn ———
 filter_all	Všetky

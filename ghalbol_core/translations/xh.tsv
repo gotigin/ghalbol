@@ -465,7 +465,7 @@ allow_notices	Izaziso
 allow_lock_screen	Iminxeba kwisikrini esitshixiweyo
 allow_microphone	Imakrofoni
 allow_camera	Ikhamera
-background_switch	Ukuba iswitshi ekuloo phepha sele ivuliwe, oko akwanelanga: cofa amagama asecaleni kwayo uze ukhethe ukusetyenziswa ngaphandle kwemida.
+background_switch	Ukuba iswitshi ekuloo phepha sele ivuliwe, oko akwanelanga: cofa amagama asecaleni kwayo uze ukhethe ukusetyenziswa ngaphandle kwemida.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Zonke

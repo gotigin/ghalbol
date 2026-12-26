@@ -465,7 +465,7 @@ allow_notices	Ọkwa
 allow_lock_screen	Oku na ihuenyo mkpọchi
 allow_microphone	Maikrofon
 allow_camera	Kamera
-background_switch	Ọ bụrụ na agbanyelarị bọtịnụ dị na ibe ahụ, nke ahụ ezughị: pịa okwu ndị dị n'akụkụ ya wee họrọ iji ya na-enweghị oke.
+background_switch	Ọ bụrụ na agbanyelarị bọtịnụ dị na ibe ahụ, nke ahụ ezughị: pịa okwu ndị dị n'akụkụ ya wee họrọ iji ya na-enweghị oke.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Ha niile

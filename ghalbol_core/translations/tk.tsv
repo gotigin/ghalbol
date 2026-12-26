@@ -443,7 +443,7 @@ allow_notices	Bildirişler
 allow_lock_screen	Gulp ekranyndaky jaňlar
 allow_microphone	Mikrofon
 allow_camera	Kamera
-background_switch	Şol sahypadaky açar eýýäm açyk bolsa-da, bu ýeterlik däl: ýanyndaky sözlere basyň we çäksiz ulanmagy saýlaň.
+background_switch	Şol sahypadaky açar eýýäm açyk bolsa-da, bu ýeterlik däl: ýanyndaky sözlere basyň we çäksiz ulanmagy saýlaň.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Hemmesi

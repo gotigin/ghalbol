@@ -465,7 +465,7 @@ allow_notices	सूचनावां
 allow_lock_screen	लॉक स्क्रीन माथै कॉल
 allow_microphone	माइक
 allow_camera	कैमरो
-background_switch	उण पानै माथै स्विच पैली सूं चालू हुवै तो ई काफी कोनी: उणरै कनै रा सबदां माथै दबाओ अर बिना रोक-टोक बापरणो चुणो।
+background_switch	उण पानै माथै स्विच पैली सूं चालू हुवै तो ई काफी कोनी: उणरै कनै रा सबदां माथै दबाओ अर बिना रोक-टोक बापरणो चुणो।\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	सगळा

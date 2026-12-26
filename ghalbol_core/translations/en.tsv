@@ -466,7 +466,7 @@ allow_notices	Notifications
 allow_lock_screen	Calls on the lock screen
 allow_microphone	Microphone
 allow_camera	Camera
-background_switch	If a switch on that page is already on, that is not enough: tap the words beside it and choose use without limits.
+background_switch	If a switch on that page is already on, that is not enough: tap the words beside it and choose use without limits.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Which chats the list shows ———
 filter_all	All

@@ -465,7 +465,7 @@ allow_notices	Notifiki
 allow_lock_screen	Telefonati fuq l-iskrin imsakkar
 allow_microphone	Mikrofonu
 allow_camera	Kamera
-background_switch	Jekk l-iswiċċ f'dik il-paġna diġà mixgħul, dan mhux biżżejjed: taptap il-kliem ta' ħdejh u agħżel l-użu bla limiti.
+background_switch	Jekk l-iswiċċ f'dik il-paġna diġà mixgħul, dan mhux biżżejjed: taptap il-kliem ta' ħdejh u agħżel l-użu bla limiti.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Kollha

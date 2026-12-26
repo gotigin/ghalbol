@@ -465,7 +465,7 @@ allow_notices	Hriattirna
 allow_lock_screen	Lock screen-a call
 allow_microphone	Microphone
 allow_camera	Camera
-background_switch	Chu page-a switch chu on tawh mah se, a tawk lo: a bula thu awmte chu hmet la, khap bithliah awm lova hman kha thlang rawh.
+background_switch	Chu page-a switch chu on tawh mah se, a tawk lo: a bula thu awmte chu hmet la, khap bithliah awm lova hman kha thlang rawh.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Zawng zawng

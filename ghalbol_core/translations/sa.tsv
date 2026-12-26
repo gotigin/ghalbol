@@ -443,7 +443,7 @@ allow_notices	सूचनाः
 allow_lock_screen	कीलितपटले आह्वानानि
 allow_microphone	माइक्रोफोनम्
 allow_camera	कैमरा
-background_switch	तस्मिन् पृष्ठे स्विच् पूर्वमेव चालितम् अस्ति चेदपि तत् न पर्याप्तम्: तस्य पार्श्वे स्थितानि पदानि स्पृशतु, निर्बाधम् उपयोगं च चिनोतु।
+background_switch	तस्मिन् पृष्ठे स्विच् पूर्वमेव चालितम् अस्ति चेदपि तत् न पर्याप्तम्: तस्य पार्श्वे स्थितानि पदानि स्पृशतु, निर्बाधम् उपयोगं च चिनोतु।\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	सर्वे

@@ -465,7 +465,7 @@ allow_notices	Bildirişlər
 allow_lock_screen	Kilid ekranında zənglər
 allow_microphone	Mikrofon
 allow_camera	Kamera
-background_switch	Həmin səhifədəki açar artıq yanılıdırsa, bu kifayət deyil: yanındakı sözlərə toxunun və məhdudiyyətsiz istifadəni seçin.
+background_switch	Həmin səhifədəki açar artıq yanılıdırsa, bu kifayət deyil: yanındakı sözlərə toxunun və məhdudiyyətsiz istifadəni seçin.\n\n“Arxa fonda istifadəsinə icazə verin” → “Məhdudiyyətsiz”
 
 # ——— Your turn ———
 filter_all	Hamısı

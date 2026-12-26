@@ -443,7 +443,7 @@ allow_notices	सूचना
 allow_lock_screen	लॉक स्क्रीन पर कॉल
 allow_microphone	माइक
 allow_camera	कैमरा
-background_switch	ओह पन्ना पर स्विच पहिले से चालू होखे तबो काफी नइखे: बगल के शब्दन पर दबाईं आ बिना रोक-टोक इस्तेमाल चुनीं।
+background_switch	ओह पन्ना पर स्विच पहिले से चालू होखे तबो काफी नइखे: बगल के शब्दन पर दबाईं आ बिना रोक-टोक इस्तेमाल चुनीं।\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	सब

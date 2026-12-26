@@ -465,7 +465,7 @@ allow_notices	خبرتیاوې
 allow_lock_screen	په قلف سکرین زنګونه
 allow_microphone	مایکروفون
 allow_camera	کامره
-background_switch	که په هغه پاڼه کې سویچ له مخکې چالان وي، دا بس نه دی: د هغه تر څنګ ټکي ووهئ او بې حده کارول وټاکئ.
+background_switch	که په هغه پاڼه کې سویچ له مخکې چالان وي، دا بس نه دی: د هغه تر څنګ ټکي ووهئ او بې حده کارول وټاکئ.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	ټول

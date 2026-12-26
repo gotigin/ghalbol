@@ -465,7 +465,7 @@ allow_notices	Notifications
 allow_lock_screen	Appels sur l'écran de verrouillage
 allow_microphone	Microphone
 allow_camera	Appareil photo
-background_switch	Si l'interrupteur de cette page est déjà activé, cela ne suffit pas : touchez les mots à côté et choisissez l'utilisation sans limites.
+background_switch	Si l'interrupteur de cette page est déjà activé, cela ne suffit pas : touchez les mots à côté et choisissez l'utilisation sans limites.\n\n“Autoriser l'utilisation en arrière-plan” → “Sans restriction”
 
 # ——— Your turn ———
 filter_all	Toutes

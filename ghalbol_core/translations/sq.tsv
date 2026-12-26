@@ -465,7 +465,7 @@ allow_notices	Njoftimet
 allow_lock_screen	Thirrjet në ekranin e kyçjes
 allow_microphone	Mikrofoni
 allow_camera	Kamera
-background_switch	Nëse çelësi në atë faqe është tashmë i ndezur, kjo nuk mjafton: prekni fjalët pranë tij dhe zgjidhni përdorimin pa kufizime.
+background_switch	Nëse çelësi në atë faqe është tashmë i ndezur, kjo nuk mjafton: prekni fjalët pranë tij dhe zgjidhni përdorimin pa kufizime.\n\n“Lejo përdorimin në sfond” → “Pa kufizim”
 
 # ——— Your turn ———
 filter_all	Të gjitha

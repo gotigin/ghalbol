@@ -443,7 +443,7 @@ allow_notices	Hysbysiadau
 allow_lock_screen	Galwadau ar y sgrin glo
 allow_microphone	Meicroffon
 allow_camera	Camera
-background_switch	Os yw'r switsh ar y dudalen honno ymlaen yn barod, nid yw hynny'n ddigon: tapiwch y geiriau wrth ei ymyl a dewiswch ddefnydd heb gyfyngiadau.
+background_switch	Os yw'r switsh ar y dudalen honno ymlaen yn barod, nid yw hynny'n ddigon: tapiwch y geiriau wrth ei ymyl a dewiswch ddefnydd heb gyfyngiadau.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Pob un

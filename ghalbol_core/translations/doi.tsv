@@ -443,7 +443,7 @@ allow_notices	सूचनां
 allow_lock_screen	लॉक स्क्रीन पर कॉल
 allow_microphone	माइक्रोफोन
 allow_camera	कैमरा
-background_switch	उस सफे पर स्विच पैह्‌लें थमां चालू ऐ तां बी काफी नेईं: कन्नै दे शब्दें पर दबाओ ते बगैर रोक-टोक इस्तेमाल चुनो।
+background_switch	उस सफे पर स्विच पैह्‌लें थमां चालू ऐ तां बी काफी नेईं: कन्नै दे शब्दें पर दबाओ ते बगैर रोक-टोक इस्तेमाल चुनो।\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	सब

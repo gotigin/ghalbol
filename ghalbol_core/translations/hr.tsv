@@ -465,7 +465,7 @@ allow_notices	Obavijesti
 allow_lock_screen	Pozivi na zaključanom zaslonu
 allow_microphone	Mikrofon
 allow_camera	Kamera
-background_switch	Ako je prekidač na toj stranici već uključen, to nije dovoljno: dodirnite riječi pokraj njega i odaberite korištenje bez ograničenja.
+background_switch	Ako je prekidač na toj stranici već uključen, to nije dovoljno: dodirnite riječi pokraj njega i odaberite korištenje bez ograničenja.\n\n“Omogućivanje upotrebe u pozadini” → “Neograničeno”
 
 # ——— Your turn ———
 filter_all	Sve

@@ -443,7 +443,7 @@ allow_notices	Notificări
 allow_lock_screen	Apeluri pe ecranul de blocare
 allow_microphone	Microfon
 allow_camera	Cameră
-background_switch	Dacă comutatorul de pe acea pagină este deja pornit, nu este suficient: atingeți cuvintele de lângă el și alegeți utilizarea fără limite.
+background_switch	Dacă comutatorul de pe acea pagină este deja pornit, nu este suficient: atingeți cuvintele de lângă el și alegeți utilizarea fără limite.\n\n“Permite folosirea în fundal” → “Fără restricții”
 
 # ——— Your turn ———
 filter_all	Toate

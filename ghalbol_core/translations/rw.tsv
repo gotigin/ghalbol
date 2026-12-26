@@ -465,7 +465,7 @@ allow_notices	Imenyesha
 allow_lock_screen	Abahamagara kuri ecran ifunze
 allow_microphone	Mikoro
 allow_camera	Kamera
-background_switch	Niba akabuto ko kuri urwo rupapuro gasanzwe gafunguye, ntibihagije: kanda ku magambo ari iruhande rwako uhitemo gukoresha nta mupaka.
+background_switch	Niba akabuto ko kuri urwo rupapuro gasanzwe gafunguye, ntibihagije: kanda ku magambo ari iruhande rwako uhitemo gukoresha nta mupaka.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Byose

@@ -465,7 +465,7 @@ allow_notices	Értesítések
 allow_lock_screen	Hívások a zárolási képernyőn
 allow_microphone	Mikrofon
 allow_camera	Kamera
-background_switch	Ha azon az oldalon a kapcsoló már be van kapcsolva, az nem elég: koppintson a mellette lévő szavakra, és válassza a korlátlan használatot.
+background_switch	Ha azon az oldalon a kapcsoló már be van kapcsolva, az nem elég: koppintson a mellette lévő szavakra, és válassza a korlátlan használatot.\n\n“Háttérbeli futtatás engedélyezése” → “Korlátlan”
 
 # ——— Your turn ———
 filter_all	Összes

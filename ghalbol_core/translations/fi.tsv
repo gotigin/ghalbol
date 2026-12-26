@@ -443,7 +443,7 @@ allow_notices	Ilmoitukset
 allow_lock_screen	Puhelut lukitusnäytöllä
 allow_microphone	Mikrofoni
 allow_camera	Kamera
-background_switch	Jos sivun kytkin on jo päällä, se ei riitä: napauta sen vieressä olevia sanoja ja valitse käyttö ilman rajoituksia.
+background_switch	Jos sivun kytkin on jo päällä, se ei riitä: napauta sen vieressä olevia sanoja ja valitse käyttö ilman rajoituksia.\n\n“Salli käyttö taustalla” → “Ei rajoituksia”
 
 # ——— Your turn ———
 filter_all	Kaikki

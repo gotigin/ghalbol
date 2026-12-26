@@ -443,7 +443,7 @@ allow_notices	اطلاعات
 allow_lock_screen	لاک سکرینس پؠٹھ کال
 allow_microphone	مائیکروفون
 allow_camera	کیمرہ
-background_switch	اگر تَتھ صفحس پؠٹھ سوِچ برونٛہے آن چھُ، تِہ چھُ نہٕ کٲفی: اَتھ نَکھٕ لفظن پؠٹھ دَبٲوِو تہٕ بغٲر حدٕ استعمال ژٲرِو۔
+background_switch	اگر تَتھ صفحس پؠٹھ سوِچ برونٛہے آن چھُ، تِہ چھُ نہٕ کٲفی: اَتھ نَکھٕ لفظن پؠٹھ دَبٲوِو تہٕ بغٲر حدٕ استعمال ژٲرِو۔\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	سٲری

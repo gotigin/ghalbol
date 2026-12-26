@@ -465,7 +465,7 @@ allow_notices	Notificacións
 allow_lock_screen	Chamadas na pantalla de bloqueo
 allow_microphone	Micrófono
 allow_camera	Cámara
-background_switch	Se o interruptor desa páxina xa está activado, non abonda: toca as palabras do lado e escolle o uso sen límites.
+background_switch	Se o interruptor desa páxina xa está activado, non abonda: toca as palabras do lado e escolle o uso sen límites.\n\n“Permitir o uso en segundo plano” → “Sen restricións”
 
 # ——— Your turn ———
 filter_all	Todas

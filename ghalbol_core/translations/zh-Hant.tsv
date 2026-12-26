@@ -465,7 +465,7 @@ allow_notices	通知
 allow_lock_screen	鎖定畫面上的來電
 allow_microphone	麥克風
 allow_camera	相機
-background_switch	即使該頁面上的開關已經打開，仍然不夠：請點按旁邊的文字，然後選擇無限制使用。
+background_switch	即使該頁面上的開關已經打開，仍然不夠：請點按旁邊的文字，然後選擇無限制使用。\n\n“允許在背景使用” → “無限制”
 
 # ——— Your turn ———
 filter_all	全部

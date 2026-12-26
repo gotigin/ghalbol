@@ -465,7 +465,7 @@ allow_notices	Thông báo
 allow_lock_screen	Cuộc gọi trên màn hình khóa
 allow_microphone	Micrô
 allow_camera	Máy ảnh
-background_switch	Nếu công tắc trên trang đó đã bật thì vẫn chưa đủ: hãy chạm vào dòng chữ bên cạnh và chọn sử dụng không giới hạn.
+background_switch	Nếu công tắc trên trang đó đã bật thì vẫn chưa đủ: hãy chạm vào dòng chữ bên cạnh và chọn sử dụng không giới hạn.\n\n“Cho phép sử dụng ở chế độ nền” → “Không hạn chế”
 
 # ——— Your turn ———
 filter_all	Tất cả

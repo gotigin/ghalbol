@@ -465,7 +465,7 @@ allow_notices	Kennisgewings
 allow_lock_screen	Oproepe op die sluitskerm
 allow_microphone	Mikrofoon
 allow_camera	Kamera
-background_switch	As 'n skakelaar op daardie bladsy reeds aan is, is dit nie genoeg nie: tik op die woorde langsaan en kies gebruik sonder beperkings.
+background_switch	As 'n skakelaar op daardie bladsy reeds aan is, is dit nie genoeg nie: tik op die woorde langsaan en kies gebruik sonder beperkings.\n\n“Laat agtergrondgebruik toe” → “Onbeperk”
 
 # ——— Your turn ———
 filter_all	Alles

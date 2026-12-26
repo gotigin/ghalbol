@@ -443,7 +443,7 @@ allow_notices	Pranešimai
 allow_lock_screen	Skambučiai užrakinimo ekrane
 allow_microphone	Mikrofonas
 allow_camera	Kamera
-background_switch	Jei jungiklis tame puslapyje jau įjungtas, to nepakanka: palieskite šalia esančius žodžius ir pasirinkite naudojimą be apribojimų.
+background_switch	Jei jungiklis tame puslapyje jau įjungtas, to nepakanka: palieskite šalia esančius žodžius ir pasirinkite naudojimą be apribojimų.\n\n“Leisti naudoti fone” → “Neapribota”
 
 # ——— Your turn ———
 filter_all	Visi

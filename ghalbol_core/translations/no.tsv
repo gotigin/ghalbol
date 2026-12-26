@@ -465,7 +465,7 @@ allow_notices	Varsler
 allow_lock_screen	Anrop på låseskjermen
 allow_microphone	Mikrofon
 allow_camera	Kamera
-background_switch	Hvis bryteren på den siden allerede er på, er det ikke nok: trykk på ordene ved siden av, og velg bruk uten begrensninger.
+background_switch	Hvis bryteren på den siden allerede er på, er det ikke nok: trykk på ordene ved siden av, og velg bruk uten begrensninger.\n\n“Tillat bruk i bakgrunnen” → “Ubegrenset”
 
 # ——— Your turn ———
 filter_all	Alle

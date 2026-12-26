@@ -465,7 +465,7 @@ allow_notices	Notification-rang
 allow_lock_screen	Lock screen-o callrang
 allow_microphone	Mic
 allow_camera	Camera
-background_switch	Ua page-o switch on ong·aigenchimoba, uan chu·gija: uni sepango donggipa kattarangko tipbo aro limit gri jakkalaniko seokbo.
+background_switch	Ua page-o switch on ong·aigenchimoba, uan chu·gija: uni sepango donggipa kattarangko tipbo aro limit gri jakkalaniko seokbo.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Pilak

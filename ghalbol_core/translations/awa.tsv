@@ -443,7 +443,7 @@ allow_notices	सूचना
 allow_lock_screen	लॉक स्क्रीन पै कॉल
 allow_microphone	माइक
 allow_camera	कैमरा
-background_switch	वहि पन्ना पै स्विच पहिले से चालू होय तबौ काफी नाहीं: बगल के सब्दन पै दबावा अउर बिना रोक-टोक इस्तेमाल चुना।
+background_switch	वहि पन्ना पै स्विच पहिले से चालू होय तबौ काफी नाहीं: बगल के सब्दन पै दबावा अउर बिना रोक-टोक इस्तेमाल चुना।\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	सब

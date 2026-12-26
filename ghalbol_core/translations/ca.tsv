@@ -443,7 +443,7 @@ allow_notices	Notificacions
 allow_lock_screen	Trucades a la pantalla de bloqueig
 allow_microphone	Micròfon
 allow_camera	Càmera
-background_switch	Si l'interruptor d'aquella pàgina ja està activat, no n'hi ha prou: toqueu les paraules del costat i trieu l'ús sense límits.
+background_switch	Si l'interruptor d'aquella pàgina ja està activat, no n'hi ha prou: toqueu les paraules del costat i trieu l'ús sense límits.\n\n“Permet l'ús en segon pla” → “Sense restriccions”
 
 # ——— Your turn ———
 filter_all	Tots

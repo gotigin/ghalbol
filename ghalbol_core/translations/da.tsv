@@ -465,7 +465,7 @@ allow_notices	Notifikationer
 allow_lock_screen	Opkald på låseskærmen
 allow_microphone	Mikrofon
 allow_camera	Kamera
-background_switch	Hvis kontakten på den side allerede er slået til, er det ikke nok: tryk på ordene ved siden af, og vælg brug uden begrænsninger.
+background_switch	Hvis kontakten på den side allerede er slået til, er det ikke nok: tryk på ordene ved siden af, og vælg brug uden begrænsninger.\n\n“Tillad brug i baggrunden” → “Ubegrænset”
 
 # ——— Your turn ———
 filter_all	Alle

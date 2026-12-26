@@ -465,7 +465,7 @@ allow_notices	ማሳወቂያዎች
 allow_lock_screen	በመቆለፊያ ማያ ገጽ ላይ ጥሪዎች
 allow_microphone	ማይክሮፎን
 allow_camera	ካሜራ
-background_switch	በዚያ ገጽ ላይ ያለው ማብሪያ አስቀድሞ በርቶ ከሆነ በቂ አይደለም፦ ከጎኑ ያሉትን ቃላት ነክተው ያለ ገደብ መጠቀምን ይምረጡ።
+background_switch	በዚያ ገጽ ላይ ያለው ማብሪያ አስቀድሞ በርቶ ከሆነ በቂ አይደለም፦ ከጎኑ ያሉትን ቃላት ነክተው ያለ ገደብ መጠቀምን ይምረጡ።\n\n“የዳራ አጠቃቀምን ይፍቀዱ” → “ያልተገደበ”
 
 # ——— Your turn ———
 filter_all	ሁሉም

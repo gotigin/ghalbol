@@ -465,7 +465,7 @@ allow_notices	Ogeysiisyada
 allow_lock_screen	Wicitaannada shaashadda qufulka
 allow_microphone	Makarafoon
 allow_camera	Kaamirada
-background_switch	Haddii furaha boggaas uu horeba u shidan yahay, taasi kuma filna: taabo erayada agtiisa ku yaal oo dooro isticmaal aan xad lahayn.
+background_switch	Haddii furaha boggaas uu horeba u shidan yahay, taasi kuma filna: taabo erayada agtiisa ku yaal oo dooro isticmaal aan xad lahayn.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Dhammaan

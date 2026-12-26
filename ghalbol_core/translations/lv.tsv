@@ -443,7 +443,7 @@ allow_notices	Paziņojumi
 allow_lock_screen	Zvani bloķēšanas ekrānā
 allow_microphone	Mikrofons
 allow_camera	Kamera
-background_switch	Ja slēdzis tajā lapā jau ir ieslēgts, ar to nepietiek: pieskarieties vārdiem blakus un izvēlieties lietošanu bez ierobežojumiem.
+background_switch	Ja slēdzis tajā lapā jau ir ieslēgts, ar to nepietiek: pieskarieties vārdiem blakus un izvēlieties lietošanu bez ierobežojumiem.\n\n“Atļaut lietojumu fonā” → “Neierobežots”
 
 # ——— Your turn ———
 filter_all	Visas

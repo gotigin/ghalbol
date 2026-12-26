@@ -465,7 +465,7 @@ allow_notices	Aviseringar
 allow_lock_screen	Samtal på låsskärmen
 allow_microphone	Mikrofon
 allow_camera	Kamera
-background_switch	Om reglaget på den sidan redan är på räcker det inte: tryck på orden bredvid och välj användning utan begränsningar.
+background_switch	Om reglaget på den sidan redan är på räcker det inte: tryck på orden bredvid och välj användning utan begränsningar.\n\n“Tillåt bakgrundsanvändning” → “Obegränsad”
 
 # ——— Your turn ———
 filter_all	Alla

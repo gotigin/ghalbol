@@ -443,7 +443,7 @@ allow_notices	Benachrichtigungen
 allow_lock_screen	Anrufe auf dem Sperrbildschirm
 allow_microphone	Mikrofon
 allow_camera	Kamera
-background_switch	Wenn ein Schalter auf dieser Seite schon an ist, reicht das nicht: Tippen Sie auf die Wörter daneben und wählen Sie die Nutzung ohne Einschränkung.
+background_switch	Wenn ein Schalter auf dieser Seite schon an ist, reicht das nicht: Tippen Sie auf die Wörter daneben und wählen Sie die Nutzung ohne Einschränkung.\n\n“Hintergrundnutzung zulassen” → “Uneingeschränkt”
 
 # ——— Your turn ———
 filter_all	Alle

@@ -465,7 +465,7 @@ allow_notices	通知
 allow_lock_screen	锁屏上的来电
 allow_microphone	麦克风
 allow_camera	相机
-background_switch	即使该页面上的开关已经打开，也还不够：请点按旁边的文字，然后选择无限制使用。
+background_switch	即使该页面上的开关已经打开，也还不够：请点按旁边的文字，然后选择无限制使用。\n\n“允许后台使用” → “无限制”
 
 # ——— Your turn ———
 filter_all	全部

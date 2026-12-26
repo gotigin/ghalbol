@@ -465,7 +465,7 @@ allow_notices	Ìfitónilétí
 allow_lock_screen	Ìpè lórí ojú ẹ̀rọ títìpa
 allow_microphone	Máíkì
 allow_camera	Kámẹ́rà
-background_switch	Bí bọ́tìnì ojú ìwé yẹn bá ti wà ní títàn, ìyẹn kò tó: tẹ àwọn ọ̀rọ̀ tó wà lẹ́gbẹ̀ẹ́ rẹ̀, kí o sì yan lílò láìsí ìdíwọ́.
+background_switch	Bí bọ́tìnì ojú ìwé yẹn bá ti wà ní títàn, ìyẹn kò tó: tẹ àwọn ọ̀rọ̀ tó wà lẹ́gbẹ̀ẹ́ rẹ̀, kí o sì yan lílò láìsí ìdíwọ́.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Gbogbo

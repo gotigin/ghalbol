@@ -465,7 +465,7 @@ allow_notices	Notificaciones
 allow_lock_screen	Llamadas en la pantalla de bloqueo
 allow_microphone	Micrófono
 allow_camera	Cámara
-background_switch	Si el interruptor de esa página ya está activado, no basta: toca las palabras de al lado y elige el uso sin límites.
+background_switch	Si el interruptor de esa página ya está activado, no basta: toca las palabras de al lado y elige el uso sin límites.\n\n“Permitir uso en segundo plano” → “Sin restricciones”
 
 # ——— Your turn ———
 filter_all	Todos

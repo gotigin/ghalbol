@@ -465,7 +465,7 @@ allow_notices	ꯅꯣꯇꯤꯐꯤꯀꯦꯁꯟ
 allow_lock_screen	ꯂꯣꯛ ꯁ꯭ꯀ꯭ꯔꯤꯟꯗ ꯀꯣꯜ
 allow_microphone	ꯃꯥꯏꯛ
 allow_camera	ꯀꯦꯃꯦꯔꯥ
-background_switch	ꯂꯃꯥꯏ ꯑꯗꯨꯗ ꯁ꯭ꯋꯤꯆ ꯍꯥꯟꯅꯅ ꯑꯣꯟ ꯇꯧꯔꯕꯁꯨ ꯃꯇꯤꯛ ꯆꯥꯗꯦ: ꯃꯅꯥꯛꯀꯤ ꯋꯥꯍꯩꯗ ꯅꯝꯃꯨ ꯑꯃꯁꯨꯡ ꯉꯝꯈꯩ ꯌꯥꯎꯗꯕ ꯁꯤꯖꯤꯟꯅꯕ ꯈꯟꯃꯨ꯫
+background_switch	ꯂꯃꯥꯏ ꯑꯗꯨꯗ ꯁ꯭ꯋꯤꯆ ꯍꯥꯟꯅꯅ ꯑꯣꯟ ꯇꯧꯔꯕꯁꯨ ꯃꯇꯤꯛ ꯆꯥꯗꯦ: ꯃꯅꯥꯛꯀꯤ ꯋꯥꯍꯩꯗ ꯅꯝꯃꯨ ꯑꯃꯁꯨꯡ ꯉꯝꯈꯩ ꯌꯥꯎꯗꯕ ꯁꯤꯖꯤꯟꯅꯕ ꯈꯟꯃꯨ꯫\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	ꯄꯨꯝꯅꯃꯛ

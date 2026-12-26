@@ -465,7 +465,7 @@ allow_notices	Willakuykuna
 allow_lock_screen	Wichqasqa pantallapi waqyaykuna
 allow_microphone	Micrófono
 allow_camera	Kamara
-background_switch	Chay p'anqapi botón ña hap'ichisqa kaptinpas manam aypanchu: waqtanpi kaq simikunata ñit'iy, hinaspa mana hark'asqa llamk'achiyta akllay.
+background_switch	Chay p'anqapi botón ña hap'ichisqa kaptinpas manam aypanchu: waqtanpi kaq simikunata ñit'iy, hinaspa mana hark'asqa llamk'achiyta akllay.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Llapan

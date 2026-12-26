@@ -443,7 +443,7 @@ allow_notices	सुचोवण्यो
 allow_lock_screen	लॉक स्क्रीनाचेर कॉल
 allow_microphone	मायक्रोफोन
 allow_camera	कॅमेरा
-background_switch	त्या पानार स्विच पयलींच चालू आसलो तरी तें पुरो ना: ताचे कुशीच्या उतरांचेर दाबात आनी मर्यादा नासतना वापर निवडात.
+background_switch	त्या पानार स्विच पयलींच चालू आसलो तरी तें पुरो ना: ताचे कुशीच्या उतरांचेर दाबात आनी मर्यादा नासतना वापर निवडात.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	सगळे

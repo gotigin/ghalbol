@@ -443,7 +443,7 @@ allow_notices	اطلاع
 allow_lock_screen	لاڪ اسڪرين تي ڪالون
 allow_microphone	مائڪروفون
 allow_camera	ڪئميرا
-background_switch	جيڪڏهن ان صفحي تي سوئچ اڳ ۾ ئي آن آهي ته به اهو ڪافي ناهي: ان جي ڀر وارن لفظن تي دٻايو ۽ بنا حد جي استعمال چونڊيو.
+background_switch	جيڪڏهن ان صفحي تي سوئچ اڳ ۾ ئي آن آهي ته به اهو ڪافي ناهي: ان جي ڀر وارن لفظن تي دٻايو ۽ بنا حد جي استعمال چونڊيو.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	سڀ

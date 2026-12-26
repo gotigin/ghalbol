@@ -465,7 +465,7 @@ allow_notices	Notificações
 allow_lock_screen	Chamadas na tela de bloqueio
 allow_microphone	Microfone
 allow_camera	Câmera
-background_switch	Se a chave nessa página já estiver ativada, isso não basta: toque nas palavras ao lado e escolha o uso sem limites.
+background_switch	Se a chave nessa página já estiver ativada, isso não basta: toque nas palavras ao lado e escolha o uso sem limites.\n\n“Permitir o uso em segundo plano” → “Sem restrições”
 
 # ——— Your turn ———
 filter_all	Todas

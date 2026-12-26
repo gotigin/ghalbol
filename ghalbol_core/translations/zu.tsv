@@ -465,7 +465,7 @@ allow_notices	Izaziso
 allow_lock_screen	Izingcingo esikrinini esikhiyiwe
 allow_microphone	Imakrofoni
 allow_camera	Ikhamera
-background_switch	Uma iswishi ekulelo khasi isivele ivuliwe, lokho akwanele: thepha amagama aseceleni kwayo bese ukhetha ukusebenzisa ngaphandle kwemikhawulo.
+background_switch	Uma iswishi ekulelo khasi isivele ivuliwe, lokho akwanele: thepha amagama aseceleni kwayo bese ukhetha ukusebenzisa ngaphandle kwemikhawulo.\n\n“Vumela ukusetshenziswa kwengemuva” → “Akunamkhawulo”
 
 # ——— Your turn ———
 filter_all	Zonke

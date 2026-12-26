@@ -465,7 +465,7 @@ allow_notices	Bildirimler
 allow_lock_screen	Kilit ekranında aramalar
 allow_microphone	Mikrofon
 allow_camera	Kamera
-background_switch	O sayfadaki anahtar zaten açıksa bu yeterli değildir: yanındaki sözcüklere dokunun ve sınırsız kullanımı seçin.
+background_switch	O sayfadaki anahtar zaten açıksa bu yeterli değildir: yanındaki sözcüklere dokunun ve sınırsız kullanımı seçin.\n\n“Arka planda kullanıma izin ver” → “Kısıtlanmamış”
 
 # ——— Your turn ———
 filter_all	Tümü

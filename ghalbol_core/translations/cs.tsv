@@ -465,7 +465,7 @@ allow_notices	Oznámení
 allow_lock_screen	Hovory na zamykací obrazovce
 allow_microphone	Mikrofon
 allow_camera	Fotoaparát
-background_switch	Pokud je přepínač na té stránce už zapnutý, nestačí to: klepněte na slova vedle něj a vyberte používání bez omezení.
+background_switch	Pokud je přepínač na té stránce už zapnutý, nestačí to: klepněte na slova vedle něj a vyberte používání bez omezení.\n\n“Povolit používání aplikace na pozadí” → “Neomezeno”
 
 # ——— Your turn ———
 filter_all	Vše

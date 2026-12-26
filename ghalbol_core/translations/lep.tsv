@@ -465,7 +465,7 @@ allow_notices	Notification
 allow_lock_screen	Lock screen-ká call
 allow_microphone	Mic
 allow_camera	Camera
-background_switch	Ore page-ká switch on nyí gang-lá ma-gún: ore sang ríng-ká tap zuk ká limit ma-nyin-ná zuk-shang dyam.
+background_switch	Ore page-ká switch on nyí gang-lá ma-gún: ore sang ríng-ká tap zuk ká limit ma-nyin-ná zuk-shang dyam.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Gumdung

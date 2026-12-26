@@ -443,7 +443,7 @@ allow_notices	Märguanded
 allow_lock_screen	Kõned lukustuskuval
 allow_microphone	Mikrofon
 allow_camera	Kaamera
-background_switch	Kui lüliti sellel lehel on juba sees, siis sellest ei piisa: puudutage selle kõrval olevaid sõnu ja valige piiranguteta kasutus.
+background_switch	Kui lüliti sellel lehel on juba sees, siis sellest ei piisa: puudutage selle kõrval olevaid sõnu ja valige piiranguteta kasutus.\n\n“Taustal kasutamise lubamine” → “Piiranguteta”
 
 # ——— Your turn ———
 filter_all	Kõik

@@ -465,7 +465,7 @@ allow_notices	Fampandrenesana
 allow_lock_screen	Antso eo amin'ny efijery mihidy
 allow_microphone	Mikrô
 allow_camera	Fakan-tsary
-background_switch	Raha efa mandeha ny bokotra eo amin'io pejy io dia tsy ampy izany: tsindrio ny teny eo anilany ary safidio ny fampiasana tsy misy fetra.
+background_switch	Raha efa mandeha ny bokotra eo amin'io pejy io dia tsy ampy izany: tsindrio ny teny eo anilany ary safidio ny fampiasana tsy misy fetra.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Rehetra

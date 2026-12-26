@@ -443,7 +443,7 @@ allow_notices	ಸೂಚನೆಲು
 allow_lock_screen	ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ಡ್ ಕಾಲ್‌ಲು
 allow_microphone	ಮೈಕ್ರೊಫೋನ್
 allow_camera	ಕ್ಯಾಮೆರಾ
-background_switch	ಆ ಪುಟೊಡು ಸ್ವಿಚ್ ದುಂಬೇ ಆನ್ ಇತ್ತ್‌ಂಡಲಾ ಅವು ಯಾವಂದ್: ಅಯಿತ ಬರಿತ ಪದೊಕುಲೆನ್ ಒತ್ತುಲೆ ಬೊಕ್ಕ ಮಿತಿ ಇಜ್ಜಾಂದಿ ಉಪಯೋಗೊನು ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.
+background_switch	ಆ ಪುಟೊಡು ಸ್ವಿಚ್ ದುಂಬೇ ಆನ್ ಇತ್ತ್‌ಂಡಲಾ ಅವು ಯಾವಂದ್: ಅಯಿತ ಬರಿತ ಪದೊಕುಲೆನ್ ಒತ್ತುಲೆ ಬೊಕ್ಕ ಮಿತಿ ಇಜ್ಜಾಂದಿ ಉಪಯೋಗೊನು ಆಯ್ಕೆ ಮಲ್ಪುಲೆ.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	ಮಾತ

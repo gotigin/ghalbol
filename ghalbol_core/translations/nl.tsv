@@ -443,7 +443,7 @@ allow_notices	Meldingen
 allow_lock_screen	Oproepen op het vergrendelscherm
 allow_microphone	Microfoon
 allow_camera	Camera
-background_switch	Als een schakelaar op die pagina al aan staat, is dat niet genoeg: tik op de woorden ernaast en kies gebruik zonder beperkingen.
+background_switch	Als een schakelaar op die pagina al aan staat, is dat niet genoeg: tik op de woorden ernaast en kies gebruik zonder beperkingen.\n\n“Achtergrondgebruik toestaan” → “Onbeperkt”
 
 # ——— Your turn ———
 filter_all	Alle

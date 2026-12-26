@@ -443,7 +443,7 @@ allow_notices	Fógraí
 allow_lock_screen	Glaonna ar an scáileán glasála
 allow_microphone	Micreafón
 allow_camera	Ceamara
-background_switch	Má tá an lasc ar an leathanach sin ar siúl cheana, ní leor é sin: tapáil na focail in aice leis agus roghnaigh úsáid gan teorainn.
+background_switch	Má tá an lasc ar an leathanach sin ar siúl cheana, ní leor é sin: tapáil na focail in aice leis agus roghnaigh úsáid gan teorainn.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Gach ceann

@@ -465,7 +465,7 @@ allow_notices	Arifa
 allow_lock_screen	Simu kwenye skrini iliyofungwa
 allow_microphone	Maikrofoni
 allow_camera	Kamera
-background_switch	Ikiwa swichi kwenye ukurasa huo tayari imewashwa, hiyo haitoshi: gusa maneno yaliyo kando yake na uchague matumizi bila kikomo.
+background_switch	Ikiwa swichi kwenye ukurasa huo tayari imewashwa, hiyo haitoshi: gusa maneno yaliyo kando yake na uchague matumizi bila kikomo.\n\n“Ruhusu matumizi ya chinichini” → “Yasiyodhibitiwa”
 
 # ——— Your turn ———
 filter_all	Zote

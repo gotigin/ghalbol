@@ -465,7 +465,7 @@ allow_notices	Notifikasyon
 allow_lock_screen	Apèl sou ekran ki bloke a
 allow_microphone	Mikwo
 allow_camera	Kamera
-background_switch	Si bouton ki sou paj sa a deja limen, sa pa sifi: tape sou mo ki bò kote l yo epi chwazi itilizasyon san limit.
+background_switch	Si bouton ki sou paj sa a deja limen, sa pa sifi: tape sou mo ki bò kote l yo epi chwazi itilizasyon san limit.\n\n“Allow background usage” → “Unrestricted”
 
 # ——— Your turn ———
 filter_all	Tout

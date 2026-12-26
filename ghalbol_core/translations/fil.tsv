@@ -443,7 +443,7 @@ allow_notices	Mga notification
 allow_lock_screen	Mga tawag sa lock screen
 allow_microphone	Mikropono
 allow_camera	Camera
-background_switch	Kung naka-on na ang switch sa page na iyon, hindi iyon sapat: i-tap ang mga salita sa tabi nito at piliin ang paggamit nang walang limitasyon.
+background_switch	Kung naka-on na ang switch sa page na iyon, hindi iyon sapat: i-tap ang mga salita sa tabi nito at piliin ang paggamit nang walang limitasyon.\n\n“Payagan ang paggamit sa background” → “Hindi pinaghihigpitan”
 
 # ——— Your turn ———
 filter_all	Lahat
