@@ -603,7 +603,7 @@ fn apply_inbound_text(ns: &str, ev: &Value) -> bool {
         if !poll_replay && show {
             let bump_unread = !skip_unread;
             let _ = record_inbound_preview(ns, &sender_pk, text, bump_unread, Some(at));
-            if bump_unread {
+            if bump_unread || crate::connect::ui_session::window_behind() {
                 crate::message_notify::notify_inbound(
                     &sender_pk,
                     crate::message_notify::Arrived::Text,
@@ -801,7 +801,7 @@ fn apply_inbound_voice(ns: &str, ev: &Value) -> bool {
         if !poll_replay && !already_deleted(ns, &conv_key, msg_id) {
             let bump_unread = !skip_unread;
             let _ = record_inbound_preview(ns, &sender_pk, &preview, bump_unread, Some(at));
-            if bump_unread {
+            if bump_unread || crate::connect::ui_session::window_behind() {
                 crate::message_notify::notify_inbound(
                     &sender_pk,
                     crate::message_notify::Arrived::Voice,
@@ -974,7 +974,7 @@ fn apply_inbound_attachment_offer(ns: &str, ev: &Value) -> bool {
             .unwrap_or_else(now_ms);
         if !poll_replay && !already_deleted(ns, &conv_key, msg_id) {
             let _ = record_inbound_preview(ns, &sender_pk, &preview, !skip_unread, Some(at));
-            if !skip_unread {
+            if !skip_unread || crate::connect::ui_session::window_behind() {
                 crate::message_notify::notify_inbound(
                     &sender_pk,
                     crate::message_notify::Arrived::File,

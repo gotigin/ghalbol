@@ -46,7 +46,6 @@ makedepends=(
 )
 optdepends=(
   'tor: local Tor after a classified block of the Ghal Bol servers'
-  'gtk3: gtk-launch to raise the window from a notification'
 )
 install=ghalbol.install
 # makepkg's default lto and --as-needed drop the native static libraries
@@ -152,6 +151,7 @@ Name=$GHALBOL_APP_LABEL
 Exec=$(desktop_bin_name) %u
 Icon=$(desktop_entry_id)
 StartupNotify=true
+StartupWMClass=$(desktop_bin_name)
 MimeType=x-scheme-handler/ghalbol;
 EOF
 

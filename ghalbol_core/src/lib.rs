@@ -107,6 +107,8 @@ mod local_upgrade;
 mod message_notify;
 #[cfg(target_os = "linux")]
 mod linux_desktop_launch;
+#[cfg(target_os = "linux")]
+mod linux_notice;
 #[cfg(not(target_arch = "wasm32"))]
 mod offline_seal_v1;
 mod session_key_common;
@@ -115,7 +117,6 @@ mod text_transport;
 #[cfg(not(target_arch = "wasm32"))]
 mod wan_coord;
 #[cfg(target_os = "linux")]
-pub use linux_desktop_launch::{wake_for_incoming_call, wake_for_unlock};
 #[cfg(target_os = "linux")]
 mod linux_network;
 // Built for tests everywhere so its classifier is covered on Linux CI.

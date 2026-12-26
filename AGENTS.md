@@ -80,7 +80,7 @@
 | Start network / dm peers | **Rust** | `host::start_network` |
 | Poll loop (UI refresh only) | **Makepad** | `App::drain_events` |
 | OS network hints (Wi‑Fi link, default route) | **Rust** | `android_network.rs`, `linux_network.rs`, `windows_network.rs`, `network_transport.rs` |
-| New-message notifications | **Rust** | `message_notify.rs` (fired from `dm_event_handler` when unread bumps; cleared by `set_open_room`) |
+| New-message notifications | **Rust** | `message_notify.rs` (fired from `dm_event_handler` when unread bumps; cleared by `set_open_room`); Linux posts them through `linux_notice.rs` |
 | UI words, notification words, error/status translation | **Rust** | `ghalbol_core/translations/<code>.tsv` (every key in every pack), `ghalbol_core/src/i18n.rs`; app calls `i18n::tr` / `shown` / `shown_error` — never a bare English literal on screen |
 | Android camera (calls + QR scan), document picker reads | **Rust** | `android_camera.rs`, `android_qr.rs`, `incoming_call_android.rs` (`read_content_uri`) |
 
@@ -195,7 +195,7 @@ Linux debug data: `~/.local/share/com.ghalbol.debug/` (release: `~/.local/share/
 | Android: no messages after reboot or update until app opened | Activity is the process and the key is locked; `GhalbolBootReceiver` posts a "tap to open" notification (id 71002). Android 10+ forbids the app opening itself |
 | Android: no messages with screen off | The phone paused the app. App log: "the phone paused the app for … s" (`background.rs`); Settings → "Messages and calls with the screen off"; [PRODUCTION_RELEASE.md](docs/PRODUCTION_RELEASE.md) |
 | Linux: quiet after login | Autostart `~/.config/autostart/com.ghalbol.desktop` starts `ghalbol-app` (release builds only — dev builds never install autostart) |
-| Incoming-call tap does not show UI | Poll + D-Bus activate in `incoming_call_notify.rs` |
+| Linux: click on a notice does not raise the window | `linux_notice.rs`; Makepad built without `patches/makepad/linux_raise_window.rs.patch` (`cargo ghalbol-dev` and the package scripts apply it) |
 
 ## Doc index
 

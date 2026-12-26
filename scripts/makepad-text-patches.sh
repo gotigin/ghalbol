@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The patches in patches/makepad/ that text needs in the Makepad checkout on every platform. The
+# The patches in patches/makepad/ that every build needs in the Makepad checkout, most for text. The
 # Android and web scripts take the list from here and apply it themselves. Desktop builds call
 # `ensure_makepad_text_patches` before `cargo build`, with the same --release and --target: it
 # applies what is missing and fails when the checkout still lacks something, so no package ships
@@ -17,6 +17,8 @@ MAKEPAD_TEXT_PATCHES=(
   line_break_more_scripts
   line_break_cjk_opening_brackets
   line_break_complex_runs_whole
+  # Not text: a click on a notice brings the window to the front (Linux, Wayland and X11).
+  linux_raise_window
 )
 
 # has_all_lines <checkout> <patch>: every line the patch adds is in its file. True for a patch that
@@ -61,7 +63,7 @@ ensure_makepad_text_patches() {
   stamp="$(cargo_target_dir)/.makepad-text-patches$(IFS=; echo "$*")-$(
     cd "$root/patches/makepad" && cat "${MAKEPAD_TEXT_PATCHES[@]/%/.rs.patch}" | git hash-object --stdin | cut -c1-12)"
   if [[ ! -f "$stamp" ]]; then
-    cargo clean --manifest-path "$root/Cargo.toml" -p makepad-draw "$@" || return 1
+    cargo clean --manifest-path "$root/Cargo.toml" -p makepad-draw -p makepad-platform "$@" || return 1
     mkdir -p "$(dirname "$stamp")"
     touch "$stamp"
   fi

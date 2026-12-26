@@ -2,7 +2,8 @@
 //! that chat is opened. Fired from `dm_event_handler` only when inbound mail bumps unread
 //! (new, not a poll replay, and not read in the open room). The body names what arrived —
 //! message text never leaves the app UI. A call nobody answered leaves one of its own beside it.
-//! A tap on either opens the chat (`take_tapped_chat`).
+//! A tap on either opens the chat (`take_tapped_chat`). On Linux the title counts what came:
+//! "Asha (3)".
 
 /// What arrived, for the notification body.
 #[derive(Clone, Copy)]
@@ -170,111 +171,40 @@ mod tests {
     }
 }
 
-// Unit tests drive the inbound path: never pop real desktop banners from `cargo test`.
-#[cfg(all(target_os = "linux", not(test)))]
+#[cfg(target_os = "linux")]
 mod imp {
-    use std::collections::HashMap;
-    use std::process::Command;
-    use std::sync::{Mutex, OnceLock};
-
-    use notify_rust::{Hint, Notification};
-
-    /// One D-Bus show at a time — parallel spawns used to mint duplicate server ids per chat.
-    fn show_serial() -> &'static Mutex<()> {
-        static S: OnceLock<Mutex<()>> = OnceLock::new();
-        S.get_or_init(|| Mutex::new(()))
-    }
-
-    /// Server notification id per chat, so a newer message replaces the banner.
-    fn shown() -> &'static Mutex<HashMap<String, u32>> {
-        static SHOWN: OnceLock<Mutex<HashMap<String, u32>>> = OnceLock::new();
-        SHOWN.get_or_init(|| Mutex::new(HashMap::new()))
-    }
-
-    const MAX_SHOWN_ENTRIES: usize = 512;
+    use crate::linux_notice::{self, Click, Notice};
 
     fn key(pk: &str) -> String {
         pk.to_ascii_lowercase()
     }
 
     pub fn show(pk: &str, title: &str, body: &str) {
-        show_as(key(pk), key(pk), title, body);
+        show_as(key(pk), pk, title, body, "im.received");
     }
 
     pub fn show_missed_call(pk: &str, title: &str, body: &str) {
-        show_as(super::missed_call_key(&key(pk)), key(pk), title, body);
+        show_as(super::missed_call_key(&key(pk)), pk, title, body, "call.unanswered");
     }
 
-    /// `slot` names the banner to replace, `pk` the chat that a click opens.
-    fn show_as(slot: String, pk: String, title: &str, body: &str) {
-        let title: String = title.chars().take(128).collect();
-        // Defense in depth — notification servers reject / hang on multi-KiB bodies.
-        let body: String = body.chars().take(256).collect();
-        // D-Bus round trips stay off the poll (UI) thread.
-        std::thread::spawn(move || {
-            let _serial = show_serial().lock().ok();
-            let app_id = crate::host::default_app_namespace();
-            let replace = shown().lock().ok().and_then(|g| g.get(&slot).copied());
-            let mut n = Notification::new();
-            n.appname(&app_id)
-                .summary(&title)
-                .body(&body)
-                .hint(Hint::DesktopEntry(app_id.clone()))
-                .action("default", &crate::i18n::tc("notify_open_app"));
-            if let Some(id) = replace {
-                n.id(id);
-            }
-            let Ok(handle) = n.show() else {
-                return;
-            };
-            if replace.is_some() {
-                // Same server id: the first banner's waiter still answers its click.
-                return;
-            }
-            let id = handle.id();
-            if let Ok(mut g) = shown().lock() {
-                while g.len() >= MAX_SHOWN_ENTRIES {
-                    if let Some(old) = g.keys().next().cloned() {
-                        g.remove(&old);
-                    } else {
-                        break;
-                    }
-                }
-                g.insert(slot.clone(), id);
-            }
-            handle.wait_for_action(move |action| {
-                if action == "default" {
-                    super::chat_tapped(&pk);
-                    crate::linux_desktop_launch::wake_desktop_app(&app_id, || {});
-                }
-                if let Ok(mut g) = shown().lock() {
-                    if g.get(&slot) == Some(&id) {
-                        g.remove(&slot);
-                    }
-                }
-            });
-        });
+    fn show_as(slot: String, pk: &str, title: &str, body: &str, category: &'static str) {
+        linux_notice::show(
+            slot,
+            Notice {
+                title: title.to_string(),
+                body: body.to_string(),
+                urgent: false,
+                counted: true,
+                sound: Some("message-new-instant"),
+                category,
+                click: Click::Chat(key(pk)),
+            },
+        );
     }
 
     pub fn clear(pk: &str) {
-        close(&key(pk));
-        close(&super::missed_call_key(&key(pk)));
-    }
-
-    fn close(slot: &str) {
-        let Some(id) = shown().lock().ok().and_then(|mut g| g.remove(slot)) else {
-            return;
-        };
-        let _ = Command::new("dbus-send")
-            .args([
-                "--session",
-                "--dest=org.freedesktop.Notifications",
-                "--type=method_call",
-                "/org/freedesktop/Notifications",
-                "org.freedesktop.Notifications.CloseNotification",
-                &format!("uint32:{id}"),
-            ])
-            .status();
+        linux_notice::close(&key(pk));
+        linux_notice::close(&super::missed_call_key(&key(pk)));
     }
 }
 
@@ -297,7 +227,7 @@ mod imp {
     }
 }
 
-#[cfg(any(test, not(any(target_os = "linux", target_os = "android"))))]
+#[cfg(not(any(target_os = "linux", all(target_os = "android", not(test)))))]
 mod imp {
     pub fn show(_pk: &str, _title: &str, _body: &str) {}
 

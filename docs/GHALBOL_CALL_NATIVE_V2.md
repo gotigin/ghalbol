@@ -230,7 +230,7 @@ See [DESIGN.md](DESIGN.md) § Calls and § Process. Summary:
 
 - **`host::end_call`** stops voice and video, sends hangup, clears call state, and dismisses the incoming-call notification.
 - **Quit and shutdown** call `host::end_call` before the process exits.
-- **Incoming notification tap** sets a wake marker. `host::poll_event` returns `incoming_call_wake`, and the call screen opens.
+- **Incoming notification tap** is kept for the next poll. `host::poll_event` returns `incoming_call_wake`, and the call screen opens.
 - **Lock** hides the hub and leaves the node running. **Log out** stops the node.
 
 **Never ship:** the window gone while native media is still up and the peer is still in the call.

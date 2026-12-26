@@ -57,6 +57,7 @@ Name=$GHALBOL_APP_LABEL
 Exec=${EXEC_LINE} %u
 Icon=$ENTRY_ID
 StartupNotify=true
+StartupWMClass=$BIN_NAME
 MimeType=x-scheme-handler/ghalbol;
 EOF
 command -v xdg-mime >/dev/null 2>&1 \

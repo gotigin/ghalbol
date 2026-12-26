@@ -193,8 +193,6 @@ mod tests {
         use crate::connect::frames::{WireDispatchCtx, build_call_signal_frame, dispatch_mux_payload};
 
         let _iso = Isolate::new();
-        // The app shows the call itself; no notice on the desktop that runs the test.
-        crate::p2p::set_app_ui_visible(true);
         let (ours, friend) = (new_identity(), new_identity());
         let session = |id: &crate::DecryptedIdentity| {
             Arc::new(SessionState::new(id.clone(), &[], Some(NS.into())).unwrap())

@@ -1020,6 +1020,26 @@ fn send_about(peer: &str, text: &str, about: Option<&About>) -> Result<(), Strin
     Ok(())
 }
 
+/// Desktop: the window came to the front or went behind another one. It decides about notices only.
+pub fn set_window_focused(focused: bool) {
+    crate::connect::ui_session::set_window_behind(!focused);
+    #[cfg(target_os = "linux")]
+    if focused {
+        crate::linux_desktop_launch::close_unlock_notice();
+    }
+}
+
+/// A notice was tapped: bring the window to the front, with this token of the compositor.
+pub fn take_window_raise() -> Option<String> {
+    crate::desktop_wake::take_window_raise()
+}
+
+/// The app exits: nobody would answer its notices.
+pub fn close_notices() {
+    #[cfg(target_os = "linux")]
+    crate::linux_notice::close_all();
+}
+
 pub fn poll_event() -> Option<Value> {
     if crate::desktop_wake::take_incoming_call_wake() {
         return Some(json!({ "kind": "incoming_call_wake" }));

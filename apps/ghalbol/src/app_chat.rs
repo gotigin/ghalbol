@@ -1284,7 +1284,6 @@ impl App {
     /// The rows a chat gives up while the keyboard leaves little room.
     pub(crate) fn show_chat_rows(&mut self, cx: &mut Cx) {
         let roomy = !self.cramped;
-        self.ui.widget(cx, ids!(chat_actions)).set_visible(cx, roomy && !self.only_chat && !(self.live_needs_room() && self.live_chat.tight));
         self.ui
             .widget(cx, ids!(older_button))
             .set_visible(cx, roomy && self.has_more && !self.live_needs_room());
@@ -1367,6 +1366,10 @@ impl App {
         // While locked, finished jobs keep their results until the app is opened.
         if !self.ui_locked && !self.only_chat {
             self.take_job_results(cx);
+        }
+        if let Some(token) = host::take_window_raise() {
+            // Read by patches/makepad/linux_raise_window.rs.patch. Without the patch nothing happens.
+            *cx.global::<Option<std::ffi::OsString>>() = Some(token.into());
         }
         let mut dirty = false;
         let mut wake_call = false;

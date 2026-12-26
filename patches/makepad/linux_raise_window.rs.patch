@@ -1,0 +1,328 @@
+diff --git a/platform/src/os/linux/wayland/activation.rs b/platform/src/os/linux/wayland/activation.rs
+new file mode 100644
+index 00000000..91921953
+--- /dev/null
++++ b/platform/src/os/linux/wayland/activation.rs
+@@ -0,0 +1,198 @@
++//! `xdg_activation_v1`, the client's side: a window comes to the front with a token that the
++//! compositor gave to whatever the person clicked.
++
++use std::os::fd::{BorrowedFd, OwnedFd};
++use std::sync::Arc;
++
++use wayland_client::{
++    backend::{
++        protocol::{
++            same_interface, wl_interface, wl_message, AllowNull, Argument, ArgumentType, Interface,
++            Message, MessageDesc,
++        },
++        smallvec, InvalidId, ObjectData, ObjectId, WeakBackend,
++    },
++    protocol::{__interfaces::WL_SURFACE_INTERFACE, wl_surface::WlSurface},
++    Connection, DispatchError, Proxy,
++};
++
++pub(crate) const NAME: &str = "xdg_activation_v1";
++const ACTIVATE: u16 = 2;
++
++struct Shared<T>(T);
++// Constant tables, never written.
++unsafe impl<T> Sync for Shared<T> {}
++
++static TYPES: Shared<[*const wl_interface; 2]> = Shared([std::ptr::null(); 2]);
++static REQUESTS: Shared<[wl_message; 3]> = Shared([
++    wl_message {
++        name: c"destroy".as_ptr(),
++        signature: c"".as_ptr(),
++        types: TYPES.0.as_ptr(),
++    },
++    wl_message {
++        name: c"get_activation_token".as_ptr(),
++        signature: c"n".as_ptr(),
++        types: TYPES.0.as_ptr(),
++    },
++    wl_message {
++        name: c"activate".as_ptr(),
++        signature: c"so".as_ptr(),
++        types: TYPES.0.as_ptr(),
++    },
++]);
++static C_INTERFACE: Shared<wl_interface> = Shared(wl_interface {
++    name: c"xdg_activation_v1".as_ptr(),
++    version: 1,
++    request_count: 3,
++    requests: REQUESTS.0.as_ptr(),
++    event_count: 0,
++    events: std::ptr::null(),
++});
++
++static INTERFACE: Interface = Interface {
++    name: NAME,
++    version: 1,
++    requests: &[
++        MessageDesc {
++            name: "destroy",
++            signature: &[],
++            since: 1,
++            is_destructor: true,
++            child_interface: None,
++            arg_interfaces: &[],
++        },
++        // Not used here. It keeps the place of the request after it.
++        MessageDesc {
++            name: "get_activation_token",
++            signature: &[ArgumentType::NewId],
++            since: 1,
++            is_destructor: false,
++            child_interface: None,
++            arg_interfaces: &[],
++        },
++        MessageDesc {
++            name: "activate",
++            signature: &[
++                ArgumentType::Str(AllowNull::No),
++                ArgumentType::Object(AllowNull::No),
++            ],
++            since: 1,
++            is_destructor: false,
++            child_interface: None,
++            arg_interfaces: &[&WL_SURFACE_INTERFACE],
++        },
++    ],
++    events: &[],
++    c_ptr: Some(&C_INTERFACE.0),
++};
++
++#[derive(Debug)]
++pub struct Activate {
++    token: std::ffi::CString,
++    surface: WlSurface,
++}
++
++#[derive(Debug, Clone)]
++pub struct XdgActivationV1 {
++    id: ObjectId,
++    version: u32,
++    data: Option<Arc<dyn ObjectData>>,
++    backend: WeakBackend,
++}
++
++impl XdgActivationV1 {
++    pub(crate) fn activate(&self, token: &str, surface: &WlSurface) {
++        let Ok(token) = std::ffi::CString::new(token) else {
++            return;
++        };
++        let surface = surface.clone();
++        let _ = self.send_request(Activate { token, surface });
++    }
++}
++
++impl Proxy for XdgActivationV1 {
++    type Request<'r> = Activate;
++    type Event = std::convert::Infallible;
++
++    fn interface() -> &'static Interface {
++        &INTERFACE
++    }
++
++    fn id(&self) -> ObjectId {
++        self.id.clone()
++    }
++
++    fn version(&self) -> u32 {
++        self.version
++    }
++
++    fn data<U: Send + Sync + 'static>(&self) -> Option<&U> {
++        self.data.as_ref().and_then(|data| data.data_as_any().downcast_ref::<U>())
++    }
++
++    fn object_data(&self) -> Option<&Arc<dyn ObjectData>> {
++        self.data.as_ref()
++    }
++
++    fn backend(&self) -> &WeakBackend {
++        &self.backend
++    }
++
++    fn send_request(&self, request: Activate) -> Result<(), InvalidId> {
++        let connection = Connection::from_backend(self.backend.upgrade().ok_or(InvalidId)?);
++        connection.send_request(self, request, None).map(|_| ())
++    }
++
++    fn send_constructor<I: Proxy>(
++        &self,
++        request: Activate,
++        data: Arc<dyn ObjectData>,
++    ) -> Result<I, InvalidId> {
++        let connection = Connection::from_backend(self.backend.upgrade().ok_or(InvalidId)?);
++        let id = connection.send_request(self, request, Some(data))?;
++        Proxy::from_id(&connection, id)
++    }
++
++    fn from_id(connection: &Connection, id: ObjectId) -> Result<Self, InvalidId> {
++        if !same_interface(id.interface(), Self::interface()) && !id.is_null() {
++            return Err(InvalidId);
++        }
++        Ok(Self {
++            version: connection.object_info(id.clone()).map_or(0, |info| info.version),
++            data: connection.get_object_data(id.clone()).ok(),
++            backend: connection.backend().downgrade(),
++            id,
++        })
++    }
++
++    fn inert(backend: WeakBackend) -> Self {
++        Self { id: ObjectId::null(), version: 0, data: None, backend }
++    }
++
++    fn parse_event(
++        _: &Connection,
++        message: Message<ObjectId, OwnedFd>,
++    ) -> Result<(Self, Self::Event), DispatchError> {
++        Err(DispatchError::BadMessage {
++            sender_id: message.sender_id,
++            interface: NAME,
++            opcode: message.opcode,
++        })
++    }
++
++    fn write_request<'a>(
++        &self,
++        _: &Connection,
++        request: Activate,
++    ) -> Result<
++        (Message<ObjectId, BorrowedFd<'a>>, Option<(&'static Interface, u32)>),
++        InvalidId,
++    > {
++        let args = smallvec::smallvec![
++            Argument::Str(Some(Box::new(request.token))),
++            Argument::Object(Proxy::id(&request.surface)),
++        ];
++        Ok((Message { sender_id: self.id.clone(), opcode: ACTIVATE, args }, None))
++    }
++}
+diff --git a/platform/src/os/linux/wayland/linux_wayland.rs b/platform/src/os/linux/wayland/linux_wayland.rs
+index 84e688c4..2314b6e8 100644
+--- a/platform/src/os/linux/wayland/linux_wayland.rs
++++ b/platform/src/os/linux/wayland/linux_wayland.rs
+@@ -821,6 +821,12 @@ fn close_popup_children(&self, state: &mut WaylandState, parent_window_id: Windo
+     fn handle_platform_ops(&self, state: &mut WaylandState) -> EventFlow {
+         let mut ret = EventFlow::Poll;
+         let mut cx = self.cx.borrow_mut();
++        // The app asks to come to the front, with the token of the click that wants it.
++        if let Some(token) = cx.global::<Option<std::ffi::OsString>>().take() {
++            if let (Some(activation), Some(window)) = (&state.activation, state.windows.first()) {
++                activation.activate(&token.to_string_lossy(), &window.base_surface);
++            }
++        }
+         if cx.platform_ops.is_empty() {
+             return EventFlow::Poll;
+         }
+diff --git a/platform/src/os/linux/wayland/mod.rs b/platform/src/os/linux/wayland/mod.rs
+index 2329048b..832d1163 100644
+--- a/platform/src/os/linux/wayland/mod.rs
++++ b/platform/src/os/linux/wayland/mod.rs
+@@ -1,3 +1,4 @@
++pub(crate) mod activation;
+ pub(crate) mod frame_pacer;
+ pub mod linux_wayland;
+ pub mod opengl_wayland;
+diff --git a/platform/src/os/linux/wayland/wayland_state.rs b/platform/src/os/linux/wayland/wayland_state.rs
+index a3a6c731..c217988b 100644
+--- a/platform/src/os/linux/wayland/wayland_state.rs
++++ b/platform/src/os/linux/wayland/wayland_state.rs
+@@ -339,6 +339,7 @@ pub(crate) struct WaylandState {
+     /// Queued clipboard copy content waiting for a serial from keyboard/pointer.
+     pub(crate) pending_clipboard_copy: Option<String>,
+     pub(crate) clipboard_text: String,
++    pub(crate) activation: Option<super::activation::XdgActivationV1>,
+     pub(crate) cursor_manager: Option<wp_cursor_shape_manager_v1::WpCursorShapeManagerV1>,
+     pub(crate) cursor_shape: Option<wp_cursor_shape_device_v1::WpCursorShapeDeviceV1>,
+     pub(crate) pointer: Option<wl_pointer::WlPointer>,
+@@ -467,6 +468,7 @@ pub fn new(event_callback: Box<dyn FnMut(&mut WaylandState, XlibEvent)>) -> Self
+             pending_paste_text_input: None,
+             pending_clipboard_copy: None,
+             clipboard_text: String::new(),
++            activation: None,
+             cursor_manager: None,
+             cursor_shape: None,
+             pointer: None,
+@@ -733,6 +735,9 @@ fn event(
+                     );
+                     state.decoration_manager = Some(decoration_manager);
+                 }
++                super::activation::NAME => {
++                    state.activation = Some(wl_registry.bind(name, 1, qhandle, ()));
++                }
+                 "wp_cursor_shape_manager_v1" => {
+                     let cursor =
+                         wl_registry.bind::<WpCursorShapeManagerV1, _, _>(name, 1, qhandle, ());
+@@ -2115,6 +2120,7 @@ fn event(
+     }
+ }
+ 
++delegate_noop!(WaylandState: ignore super::activation::XdgActivationV1);
+ delegate_noop!(WaylandState: ignore wp_viewport::WpViewport);
+ delegate_noop!(WaylandState: ignore wp_viewporter::WpViewporter);
+ delegate_noop!(WaylandState: ignore wl_surface::WlSurface);
+diff --git a/platform/src/os/linux/x11/linux_x11.rs b/platform/src/os/linux/x11/linux_x11.rs
+index c8e4227f..5f4d4036 100644
+--- a/platform/src/os/linux/x11/linux_x11.rs
++++ b/platform/src/os/linux/x11/linux_x11.rs
+@@ -534,6 +534,12 @@ fn handle_platform_ops(
+     ) -> EventFlow {
+         let mut ret = EventFlow::Poll;
+         let mut cx = self.cx.borrow_mut();
++        // The app asks to come to the front.
++        if cx.global::<Option<std::ffi::OsString>>().take().is_some() {
++            if let Some(window) = opengl_windows.first() {
++                window.xlib_window.raise();
++            }
++        }
+         while let Some(op) = cx.platform_ops.pop_front() {
+             match op {
+                 CxOsOp::CreateWindow(window_id) => {
+diff --git a/platform/src/os/linux/x11/xlib_window.rs b/platform/src/os/linux/x11/xlib_window.rs
+index d4ae1de4..e1e89b0a 100644
+--- a/platform/src/os/linux/x11/xlib_window.rs
++++ b/platform/src/os/linux/x11/xlib_window.rs
+@@ -449,6 +449,38 @@ fn set_net_wm_state(&self, add_remove: c_long, first: x11_sys::Atom, second: x11
+         }
+     }
+ 
++    /// `_NET_ACTIVE_WINDOW`: in front and focused, also when it was minimized.
++    pub fn raise(&self) {
++        unsafe {
++            let display = get_xlib_app_global().display;
++            let root_window = x11_sys::XRootWindow(display, x11_sys::XDefaultScreen(display));
++            let mut data = mem::zeroed::<x11_sys::XClientMessageEvent__bindgen_ty_1>();
++            // 2: the person asked for it. Window managers may hold back a request of the app's own.
++            data.l[0] = 2;
++            let mut xclient = x11_sys::XClientMessageEvent {
++                type_: x11_sys::ClientMessage as i32,
++                serial: 0,
++                send_event: 0,
++                display,
++                window: self.window.unwrap(),
++                message_type: x11_sys::XInternAtom(
++                    display,
++                    "_NET_ACTIVE_WINDOW\0".as_ptr() as *const _,
++                    0,
++                ),
++                format: 32,
++                data,
++            };
++            x11_sys::XSendEvent(
++                display,
++                root_window,
++                0,
++                (x11_sys::SubstructureNotifyMask | x11_sys::SubstructureRedirectMask) as c_long,
++                &mut xclient as *mut _ as *mut x11_sys::XEvent,
++            );
++        }
++    }
++
+     pub fn restore(&self) {
+         self.restore_or_maximize(_NET_WM_STATE_REMOVE);
+     }
