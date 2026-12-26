@@ -84,6 +84,11 @@
             android:exported="false"
             android:foregroundServiceType="remoteMessaging|microphone"
             android:stopWithTask="false" />
+        <!-- An alarm of our own that wakes a sleeping phone. In its own process: see the class. -->
+        <receiver
+            android:name="dev.makepad.android.GhalbolBattery"
+            android:process=":alarm"
+            android:exported="false" />
         <receiver
             android:name="dev.makepad.android.GhalbolBootReceiver"
             android:exported="true"

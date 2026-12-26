@@ -229,6 +229,12 @@ pub struct App {
     /// A new account: the choice of copies must be answered once.
     #[rust]
     must_choose_copies: bool,
+    /// Back on the screen: the phone may have stopped the app meanwhile.
+    #[rust]
+    look_at_background: bool,
+    /// When the app came back: a pause is noticed up to two seconds later.
+    #[rust]
+    look_at_background_at: Option<std::time::Instant>,
     /// Account file chosen to open, before its password is given.
     #[rust]
     account_file: Option<Vec<u8>>,
@@ -638,6 +644,7 @@ impl App {
                 host::note_tapped_chat();
                 self.look_at_microphone(cx);
                 self.look_at_copies_again(cx);
+                self.look_at_background_again(cx);
                 if let Some(url) = host::take_view_invite() {
                     if self.session.is_some() && !self.ui_locked && !self.only_chat {
                         self.ask_to_join(cx, &url);

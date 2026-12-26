@@ -454,6 +454,13 @@ call_not_heard	Lòt moun nan pa ka tande ou. Tape pou pèmèt mikwo a.
 only_chat	Montre chat sa a sèlman
 only_chat_line	Se chat sa a sèlman ki louvri. Tout rès la mande modpas ou.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Mesaj ak apèl lè ekran an etenn
+background_limited	Pou ekonomize batri, telefòn ou ka kanpe Ghal Bol pandan ekran an etenn. Lè sa a mesaj yo rive an reta, epi ou ka rate yon apèl.\n\nNan pwochen paj la, kite Ghal Bol sèvi ak batri a san limit.
+background_maker	Telefòn ou toujou kanpe Ghal Bol pandan ekran an etenn. Anpil telefòn gen yon dezyèm paramèt pou sa.\n\nChèche Ghal Bol nan pwochen paj la epi kite l kòmanse poukont li ak travay an aryèplan.
+background_free	Telefòn ou kite Ghal Bol mache pandan ekran an etenn. Mesaj ak apèl ka rive jwenn ou.
+background_open	Louvri paramèt telefòn nan
+
 # ——— Your turn ———
 filter_all	Tout
 filter_unread	Pa li

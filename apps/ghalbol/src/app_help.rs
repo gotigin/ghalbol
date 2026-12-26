@@ -1,10 +1,17 @@
 //! Terms, privacy, help, version, reporting a person, and the note about the app's own failures.
+use std::time::Duration;
+#[cfg(target_os = "android")]
+use std::time::Instant;
+
 use makepad_widgets::*;
 use ghalbol_core::host;
 use ghalbol_core::links::{self, Page, SUPPORT_EMAIL};
 use ghalbol_core::problem_note;
 use crate::App;
 use crate::i18n;
+
+/// The clocks notice a pause up to two seconds after the app runs again.
+const LOOK_FOR_PAUSE: Duration = Duration::from_secs(4);
 
 /// The one version number of every package, from `Cargo.toml` (baked by `build.rs`).
 pub(crate) const VERSION: &str = env!("GHALBOL_VERSION");
@@ -20,6 +27,7 @@ impl App {
             (ids!(privacy_button), "privacy"),
             (ids!(licences_button), "licences"),
             (ids!(problem_button), "problem_nav"),
+            (ids!(background_button), "background_title"),
             (ids!(menu_report_button), "report"),
         ];
         for (id, key) in labels {
@@ -32,6 +40,10 @@ impl App {
             .text_input(cx, ids!(version_lbl))
             .set_text(cx, &format!("Ghal Bol {VERSION}"));
         self.sync_problem_row(cx);
+        // Only phones stop apps that are not on the screen.
+        self.ui
+            .widget(cx, ids!(background_button))
+            .set_visible(cx, cfg!(target_os = "android"));
     }
 
     pub(crate) fn sync_problem_row(&self, cx: &mut Cx) {
@@ -60,11 +72,64 @@ impl App {
         if self.ui.button(cx, ids!(problem_button)).clicked(actions) {
             self.open_page(cx, "problem");
         }
+        if self.ui.button(cx, ids!(background_button)).clicked(actions) {
+            self.open_page(cx, "background");
+        }
         if self.ui.button(cx, ids!(menu_report_button)).clicked(actions) {
             self.set_chat_menu_open(cx, false);
             if !self.open_peer.is_empty() {
                 self.open_page(cx, "report");
             }
+        }
+    }
+
+    /// Whether the phone lets messages and calls through while the screen is off, and what to do.
+    pub(crate) fn show_background_sheet(&mut self, cx: &mut Cx) {
+        let body = match host::background() {
+            host::Background::Free => "background_free",
+            host::Background::Limited => "background_limited",
+            host::Background::Maker => "background_maker",
+        };
+        let (title, action) = (i18n::tr("background_title"), i18n::tr("background_open"));
+        self.show_sheet(cx, "background", &title, i18n::tr(body), &action);
+    }
+
+    /// Once, after the phone has stopped the app, and only where it interrupts nothing.
+    pub(crate) fn tell_about_background(&mut self, cx: &mut Cx) {
+        if !self.look_at_background {
+            return;
+        }
+        let reads_a_chat = !self.open_peer.is_empty() && (self.shell_split || self.narrow_show_room);
+        let busy = self.ui_locked
+            || self.only_chat
+            || self.must_choose_copies
+            || self.call_open
+            || !self.page.is_empty()
+            || reads_a_chat;
+        if busy {
+            return;
+        }
+        if host::take_background_notice(&self.namespace) {
+            self.look_at_background = false;
+            self.open_page(cx, "background");
+            return;
+        }
+        // Resume can come before the clocks have compared: keep looking until they have.
+        if self
+            .look_at_background_at
+            .is_some_and(|at| at.elapsed() >= LOOK_FOR_PAUSE)
+        {
+            self.look_at_background = false;
+        }
+    }
+
+    /// Back in the app, perhaps from the phone's settings.
+    #[cfg(target_os = "android")]
+    pub(crate) fn look_at_background_again(&mut self, cx: &mut Cx) {
+        self.look_at_background = true;
+        self.look_at_background_at = Some(Instant::now());
+        if self.page == "background" {
+            self.show_background_sheet(cx);
         }
     }
 

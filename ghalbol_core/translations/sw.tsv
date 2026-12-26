@@ -454,6 +454,13 @@ call_not_heard	Mtu mwingine hawezi kukusikia. Gusa ili kuruhusu maikrofoni.
 only_chat	Onyesha gumzo hili tu
 only_chat_line	Gumzo hili tu ndilo limefunguliwa. Mengine yote yanahitaji nenosiri lako.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Ujumbe na simu skrini ikiwa imezimwa
+background_limited	Ili kuokoa betri, simu yako inaweza kusimamisha Ghal Bol wakati skrini imezimwa. Hapo ujumbe huchelewa kufika, na unaweza kukosa simu.\n\nKwenye ukurasa unaofuata, ruhusu Ghal Bol itumie betri bila kikomo.
+background_maker	Simu yako bado inasimamisha Ghal Bol wakati skrini imezimwa. Simu nyingi zina mpangilio wa pili kwa hili.\n\nTafuta Ghal Bol kwenye ukurasa unaofuata na uiruhusu ijianzishe yenyewe na ifanye kazi chinichini.
+background_free	Simu yako inaruhusu Ghal Bol ifanye kazi wakati skrini imezimwa. Ujumbe na simu zinaweza kukufikia.
+background_open	Fungua mipangilio ya simu
+
 # ——— Your turn ———
 filter_all	Zote
 filter_unread	Hazijasomwa

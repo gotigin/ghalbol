@@ -100,6 +100,8 @@ Both declarations also ask what happens when Android delays or stops the service
 
 Play's own example for "Remote messaging" is passing texts between a person's devices, so a reviewer may ask why Ghal Bol uses it. If it is refused, the way out is the type `specialUse` with the same text, which needs a new upload.
 
+**Battery** (no declaration): the app does not have `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`. It only opens the phone's own battery page, which Play allows for every app. Do not add the permission without reading Play's rules for it.
+
 **Full-screen notices** (App content, Full-screen intent): the app's core is receiving voice and video calls. Choose "Receiving phone or video calls". `USE_FULL_SCREEN_INTENT` opens the page of an incoming call on a locked phone, and nothing else.
 
 ## App access

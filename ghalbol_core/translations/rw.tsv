@@ -454,6 +454,13 @@ call_not_heard	Undi muntu ntakumva. Kanda kugira ngo wemere mikoro.
 only_chat	Erekana iki kiganiro gusa
 only_chat_line	Iki kiganiro ni cyo cyonyine gifunguye. Ibindi byose bisaba ijambobanga ryawe.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Ubutumwa n'abahamagara igihe ecran izimye
+background_limited	Kugira ngo izigame bateri, telefoni yawe ishobora guhagarika Ghal Bol igihe ecran izimye. Icyo gihe ubutumwa buza butinze, kandi ushobora kubura uguhamagaye.\n\nKu rupapuro rukurikira, emerera Ghal Bol gukoresha bateri nta mupaka.
+background_maker	Telefoni yawe iracyahagarika Ghal Bol igihe ecran izimye. Telefoni nyinshi zifite irindi genamiterere rya kabiri kuri ibi.\n\nShaka Ghal Bol ku rupapuro rukurikira, uyemerere kwitangiza no gukora inyuma.
+background_free	Telefoni yawe ireka Ghal Bol igakora igihe ecran izimye. Ubutumwa n'abaguhamagara bishobora kukugeraho.
+background_open	Fungura igenamiterere rya telefoni
+
 # ——— Your turn ———
 filter_all	Byose
 filter_unread	Bitarasomwa
