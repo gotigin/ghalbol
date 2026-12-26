@@ -408,7 +408,7 @@ copy_open	Buka akaun saya
 copy_use_file	Gunakan fail akaun saya
 copy_new_account	Mula dengan akaun baharu
 old_ask	Dapatkan semula mesej lama
-old_ask_body	Adakah mesej sembang ini hilang, contohnya kerana anda memasang aplikasi semula? Orang itu boleh menghantarnya kepada anda jika dia setuju. Foto dan mesej suara tidak kembali. Mesej yang anda padam untuk diri sendiri sahaja akan kembali.
+old_ask_body	Adakah mesej sembang ini hilang, contohnya kerana anda memasang aplikasi semula? Orang itu boleh menghantarnya kepada anda jika dia setuju. Foto dan mesej suara tidak kembali. Mesej yang anda padam untuk diri sendiri sahaja hanya kembali selepas aplikasi dipasang semula.
 old_ask_text	Mesej lama saya hilang. Boleh hantar sembang kita sekali lagi?
 msg_old_waiting	Menunggu jawapan
 old_tap	Ketik untuk menjawab
@@ -442,7 +442,7 @@ your_turn_empty	Tiada sesiapa menunggu anda
 your_turn_empty_body	Sembang muncul di sini apabila orang lain yang terakhir menulis.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} belum menerima mesej ini. Jika anda memadamnya untuk semua, mesej ini hilang tanpa kesan.
+delete_not_arrived	{name} belum menerima mesej ini. Jika anda memadamnya untuk semua, mesej ini hilang tanpa kesan. Jika mesej ini sudah dalam perjalanan, “Mesej ini telah dipadamkan” akan dipaparkan di sana.
 delete_arrived	{name} sudah menerima mesej ini. Jika anda memadamnya untuk semua, anda berdua akan melihat bahawa satu mesej dipadamkan.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

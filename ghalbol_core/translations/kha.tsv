@@ -430,7 +430,7 @@ copy_open	Plie ia ka account jong nga
 copy_use_file	Pyndonkam ia ka file account jong nga
 copy_new_account	Sdang da ka account thymmai
 old_ask	Ioh pat ia ki message barim
-old_ask_body	Hato phi la duh ia ki message jong kane ka chat, kum ba phi la install biang ia ka app? Uta uwei pat u briew u lah ban phah ia ki sha phi lada u mynjur. Ki dur bad ki message ktien kim wan phai. Ki message ba phi la pyndam tang na ka bynta lade ki wan phai.
+old_ask_body	Hato phi la duh ia ki message jong kane ka chat, kum ba phi la install biang ia ka app? Uta uwei pat u briew u lah ban phah ia ki sha phi lada u mynjur. Ki dur bad ki message ktien kim wan phai. Ki message ba phi la pyndam tang na ka bynta lade ki wan phai tang hadien ba la install biang ia ka app.
 old_ask_text	Ki message barim jong nga ki la jah. Phi lah ban phah biang ia ka chat jong ngi?
 msg_old_waiting	Dang ap ia ka jubab
 old_tap	Nion ban jubab
@@ -464,7 +464,7 @@ your_turn_empty	Ym don uno uno uba ap ia phi
 your_turn_empty_body	Ki jingiakren ki paw hangne haba uta uwei pat u la thoh khatduh.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} ym pat ioh ia kane ka jingthoh. Lada phi pyndam na ka bynta baroh, kan jah khlem dak khlem shin.
+delete_not_arrived	{name} ym pat ioh ia kane ka jingthoh. Lada phi pyndam na ka bynta baroh, kan jah khlem dak khlem shin. Lada ka la don ha lynti, kan paw “La pyndam ia kane ka jingthoh” hangta.
 delete_arrived	{name} la ioh ia kane ka jingthoh. Lada phi pyndam na ka bynta baroh, phi baroh ar ngut phin iohi ba la pyndam ia ka jingthoh.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

@@ -408,7 +408,7 @@ copy_open	Opna reikninginn minn
 copy_use_file	Nota reikningsskrána mína
 copy_new_account	Byrja með nýjan reikning
 old_ask	Fá gömul skilaboð aftur
-old_ask_body	Týndust skilaboðin í þessu spjalli, til dæmis af því að þú settir forritið upp aftur? Hinn aðilinn getur sent þér þau ef hann samþykkir. Myndir og raddskilaboð koma ekki aftur. Skilaboð sem þú eyddir aðeins hjá þér koma aftur.
+old_ask_body	Týndust skilaboðin í þessu spjalli, til dæmis af því að þú settir forritið upp aftur? Hinn aðilinn getur sent þér þau ef hann samþykkir. Myndir og raddskilaboð koma ekki aftur. Skilaboð sem þú eyddir aðeins hjá þér koma aðeins aftur eftir að forritið hefur verið sett upp á ný.
 old_ask_text	Gömlu skilaboðin mín eru horfin. Geturðu sent mér spjallið okkar aftur?
 msg_old_waiting	Beðið eftir svari
 old_tap	Ýttu til að svara
@@ -442,7 +442,7 @@ your_turn_empty	Enginn bíður eftir þér
 your_turn_empty_body	Spjall birtist hér þegar hinn aðilinn skrifaði síðast.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} hefur ekki fengið þessi skilaboð enn. Ef þú eyðir þeim hjá öllum hverfa þau sporlaust.
+delete_not_arrived	{name} hefur ekki fengið þessi skilaboð enn. Ef þú eyðir þeim hjá öllum hverfa þau sporlaust. Ef þau eru þegar á leiðinni birtist þar „Þessum skilaboðum var eytt“.
 delete_arrived	{name} hefur þegar fengið þessi skilaboð. Ef þú eyðir þeim hjá öllum sjáið þið bæði að skilaboðum var eytt.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

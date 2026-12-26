@@ -430,7 +430,7 @@ copy_open	Abrir a minha conta
 copy_use_file	Usar o ficheiro da minha conta
 copy_new_account	Começar com uma conta nova
 old_ask	Recuperar mensagens antigas
-old_ask_body	Perdeu as mensagens desta conversa, por exemplo porque voltou a instalar a aplicação? A outra pessoa pode enviar-lhas, se concordar. As fotografias e as mensagens de voz não voltam. As mensagens que apagou só para si voltam.
+old_ask_body	Perdeu as mensagens desta conversa, por exemplo porque voltou a instalar a aplicação? A outra pessoa pode enviar-lhas, se concordar. As fotografias e as mensagens de voz não voltam. As mensagens que apagou só para si voltam apenas depois de instalar de novo a aplicação.
 old_ask_text	As minhas mensagens antigas desapareceram. Podes enviar-me a nossa conversa outra vez?
 msg_old_waiting	A aguardar a resposta
 old_tap	Toque para responder
@@ -464,7 +464,7 @@ your_turn_empty	Ninguém está à sua espera
 your_turn_empty_body	As conversas aparecem aqui quando a outra pessoa escreveu por último.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} ainda não recebeu esta mensagem. Se a eliminar para todos, desaparece sem deixar rasto.
+delete_not_arrived	{name} ainda não recebeu esta mensagem. Se a eliminar para todos, desaparece sem deixar rasto. Se já estiver a caminho, será mostrado lá «Esta mensagem foi eliminada».
 delete_arrived	{name} já tem esta mensagem. Se a eliminar para todos, ambos verão que uma mensagem foi eliminada.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

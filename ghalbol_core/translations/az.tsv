@@ -430,7 +430,7 @@ copy_open	Hesabımı aç
 copy_use_file	Hesab faylımı istifadə et
 copy_new_account	Yeni hesabla başla
 old_ask	Köhnə mesajları geri al
-old_ask_body	Bu söhbətin mesajlarını itirmisiniz, məsələn, tətbiqi yenidən quraşdırdığınız üçün? Qarşı tərəf razı olsa, onları sizə göndərə bilər. Şəkillər və səsli mesajlar qayıtmır. Yalnız özünüz üçün sildiyiniz mesajlar isə qayıdır.
+old_ask_body	Bu söhbətin mesajlarını itirmisiniz, məsələn, tətbiqi yenidən quraşdırdığınız üçün? Qarşı tərəf razı olsa, onları sizə göndərə bilər. Şəkillər və səsli mesajlar qayıtmır. Yalnız özünüz üçün sildiyiniz mesajlar isə ancaq tətbiq yenidən quraşdırıldıqdan sonra qayıdır.
 old_ask_text	Köhnə mesajlarım itib. Söhbətimizi mənə yenidən göndərə bilərsən?
 msg_old_waiting	Cavab gözlənilir
 old_tap	Cavab vermək üçün toxunun
@@ -464,7 +464,7 @@ your_turn_empty	Sizi gözləyən yoxdur
 your_turn_empty_body	Sonuncu yazan qarşı tərəf olduqda söhbətlər burada görünür.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} bu mesajı hələ almayıb. Hamıdan silsəniz, izsiz yox olacaq.
+delete_not_arrived	{name} bu mesajı hələ almayıb. Hamıdan silsəniz, izsiz yox olacaq. Əgər artıq yoldadırsa, orada «Bu mesaj silinib» görünəcək.
 delete_arrived	{name} bu mesajı artıq alıb. Hamıdan silsəniz, hər ikiniz mesajın silindiyini görəcəksiniz.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

@@ -430,7 +430,7 @@ copy_open	Hesabımı aç
 copy_use_file	Hesap dosyamı kullan
 copy_new_account	Yeni bir hesapla başla
 old_ask	Eski mesajları geri al
-old_ask_body	Bu sohbetin mesajlarını kaybettiniz mi, örneğin uygulamayı yeniden yüklediğiniz için? Karşıdaki kişi kabul ederse size gönderebilir. Fotoğraflar ve sesli mesajlar geri gelmez. Yalnızca kendiniz için sildiğiniz mesajlar geri gelir.
+old_ask_body	Bu sohbetin mesajlarını kaybettiniz mi, örneğin uygulamayı yeniden yüklediğiniz için? Karşıdaki kişi kabul ederse size gönderebilir. Fotoğraflar ve sesli mesajlar geri gelmez. Yalnızca kendiniz için sildiğiniz mesajlar ancak uygulama yeniden yüklendikten sonra geri gelir.
 old_ask_text	Eski mesajlarım gitti. Sohbetimizi bana tekrar gönderebilir misin?
 msg_old_waiting	Yanıt bekleniyor
 old_tap	Yanıtlamak için dokunun
@@ -464,7 +464,7 @@ your_turn_empty	Sizi bekleyen yok
 your_turn_empty_body	Son yazan karşı taraf olduğunda sohbetler burada görünür.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} bu mesajı henüz almadı. Herkesten silerseniz iz bırakmadan kaybolur.
+delete_not_arrived	{name} bu mesajı henüz almadı. Herkesten silerseniz iz bırakmadan kaybolur. Zaten yoldaysa orada “Bu mesaj silindi” görünür.
 delete_arrived	{name} bu mesajı zaten aldı. Herkesten silerseniz ikiniz de bir mesajın silindiğini görürsünüz.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

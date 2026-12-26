@@ -430,7 +430,7 @@ copy_open	Angni account-ko khulibo
 copy_use_file	Angni account file-ko jakkalbo
 copy_new_account	Gital account-chi a·bachengbo
 old_ask	Gitcham messagerangko man·taibo
-old_ask_body	Ia chat-ni messagerang gimaama, jekai app-ko install dakpilani gimin? Gipin manderang ku·rachakode nang·na watatna man·gen. Photorang aro ku·rang messagerang re·bapiljawa. Nang·tangnasan galgipa messagerang re·bapilgen.
+old_ask_body	Ia chat-ni messagerang gimaama, jekai app-ko install dakpilani gimin? Gipin manderang ku·rachakode nang·na watatna man·gen. Photorang aro ku·rang messagerang re·bapiljawa. Nang·tangnasan galgipa messagerang app-ko install dakpilani ja·manosan re·bapilgen.
 old_ask_text	Angni gitcham messagerang gimaaha. Chingni chat-ko angna watataina man·genma?
 msg_old_waiting	Aganchakaniko sengenga
 old_tap	Aganchakna tipbo
@@ -464,7 +464,7 @@ your_turn_empty	Na·na darangba sengsoenga ong·ja
 your_turn_empty_body	Gipin manderang bon·kamao seoba golporang iano nika.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} ia katta-ko da·o ba·sa man·jaha. Pilaknan galode, ia mamung chinko dongja gimaani.
+delete_not_arrived	{name} ia katta-ko da·o ba·sa man·jaha. Pilaknan galode, ia mamung chinko dongja gimaani. Ia ramao dongengon ong·ode, uano “Ia katta-ko galaha” nikgen.
 delete_arrived	{name} ia katta-ko man·jok. Pilaknan galode, na·song gnisan katta galako nikgen.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

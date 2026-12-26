@@ -430,7 +430,7 @@ copy_open	Fungua akaunti yangu
 copy_use_file	Tumia faili ya akaunti yangu
 copy_new_account	Anza na akaunti mpya
 old_ask	Rudisha ujumbe wa zamani
-old_ask_body	Je, umepoteza ujumbe wa gumzo hili, kwa mfano kwa sababu umesakinisha programu tena? Mtu mwingine anaweza kukutumia akikubali. Picha na ujumbe wa sauti haurudi. Ujumbe uliofuta kwako tu unarudi.
+old_ask_body	Je, umepoteza ujumbe wa gumzo hili, kwa mfano kwa sababu umesakinisha programu tena? Mtu mwingine anaweza kukutumia akikubali. Picha na ujumbe wa sauti haurudi. Ujumbe uliofuta kwako tu unarudi tu baada ya programu kusakinishwa tena.
 old_ask_text	Ujumbe wangu wa zamani umepotea. Unaweza kunitumia gumzo letu tena?
 msg_old_waiting	Inasubiri jibu
 old_tap	Gusa ili kujibu
@@ -464,7 +464,7 @@ your_turn_empty	Hakuna anayekusubiri
 your_turn_empty_body	Gumzo huonekana hapa mtu mwingine anapokuwa ameandika mwisho.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} bado hajapokea ujumbe huu. Ukiufuta kwa wote, utatoweka bila kuacha alama.
+delete_not_arrived	{name} bado hajapokea ujumbe huu. Ukiufuta kwa wote, utatoweka bila kuacha alama. Ikiwa tayari uko njiani, “Ujumbe huu umefutwa” utaonyeshwa huko.
 delete_arrived	{name} tayari ana ujumbe huu. Ukiufuta kwa wote, nyote wawili mtaona kwamba ujumbe umefutwa.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
