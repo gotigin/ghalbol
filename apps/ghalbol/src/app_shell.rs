@@ -1665,6 +1665,7 @@ impl App {
                 &i18n::phrase(&lang, "show_key"),
             ),
             "copies" | "copies_kept" | "no_copy" => self.open_copies_page(cx, page),
+            "background" => self.show_background_sheet(cx),
             "password" => self.show_sheet(
                 cx,
                 page,

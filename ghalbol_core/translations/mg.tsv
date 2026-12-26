@@ -454,6 +454,13 @@ call_not_heard	Tsy mandre anao ilay olona iray. Tsindrio raha hamela ny mikrô.
 only_chat	Ity resaka ity ihany no aseho
 only_chat_line	Ity resaka ity ihany no misokatra. Ny hafa rehetra mila ny teny miafinao.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Hafatra sy antso rehefa maty ny efijery
+background_limited	Mba hitsitsiana ny bateria dia mety hampijanona ny Ghal Bol ny findainao rehefa maty ny efijery. Tara ny hafatra amin'izay, ary mety tsy ho azonao ny antso iray.\n\nEo amin'ny pejy manaraka, avelao ny Ghal Bol hampiasa ny bateria tsy misy fetra.
+background_maker	Mbola mampijanona ny Ghal Bol ny findainao rehefa maty ny efijery. Maro ny finday manana fikirana faharoa momba izany.\n\nTadiavo ao amin'ny pejy manaraka ny Ghal Bol ary avelao izy hanomboka ho azy sy hiasa any ambadika.
+background_free	Avelan'ny findainao hiasa ny Ghal Bol na maty aza ny efijery. Afaka tonga aminao ny hafatra sy antso.
+background_open	Sokafy ny fikiran'ny finday
+
 # ——— Your turn ———
 filter_all	Rehetra
 filter_unread	Tsy voavaky

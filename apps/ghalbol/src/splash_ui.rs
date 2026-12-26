@@ -1665,6 +1665,7 @@ script_mod! {
                                 }
                                 language_button := HubDestBtn{ text: "Language — display language for this app" }
                                 delivery_nav_button := HubDestBtn{ text: "Delivery storage" }
+                                background_button := HubDestBtn{ text: "" visible: false }
                                 log_button := HubDestBtn{ text: "App log — session diagnostics" }
                                 about_button := HubDestBtn{ text: "Availability and About" }
                                 problem_button := HubDestBtn{ text: "" visible: false }

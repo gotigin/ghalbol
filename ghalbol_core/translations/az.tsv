@@ -454,6 +454,13 @@ call_not_heard	Qarşı tərəf sizi eşitmir. Mikrofona icazə vermək üçün t
 only_chat	Yalnız bu söhbəti göstər
 only_chat_line	Yalnız bu söhbət açıqdır. Qalan hər şey üçün parolunuz lazımdır.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Ekran sönülü olanda mesajlar və zənglər
+background_limited	Batareyaya qənaət üçün telefonunuz ekran sönülü olanda Ghal Bol-u dayandıra bilər. Onda mesajlar gec gəlir və zəng qaçıra bilərsiniz.\n\nNövbəti səhifədə Ghal Bol-a batareyadan məhdudiyyətsiz istifadə etməyə icazə verin.
+background_maker	Telefonunuz ekran sönülü olanda hələ də Ghal Bol-u dayandırır. Bir çox telefonda bunun üçün ikinci ayar var.\n\nNövbəti səhifədə Ghal Bol-u tapın, onun özü başlamasına və arxa fonda işləməsinə icazə verin.
+background_free	Telefonunuz ekran sönülü olanda Ghal Bol-un işləməsinə icazə verir. Mesajlar və zənglər sizə çata bilər.
+background_open	Telefon ayarlarını aç
+
 # ——— Your turn ———
 filter_all	Hamısı
 filter_unread	Oxunmamış

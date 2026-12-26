@@ -42,6 +42,7 @@ pub use ui_session::{
     sync_foreground_peer_now,
 };
 pub use worker::run_connect_node_with_std_io;
+pub(crate) use worker::ask_for_calls_again;
 
 /// Alias for legacy callers — async entrypoint.
 pub async fn run_gossip_chat_node_with_std_io(

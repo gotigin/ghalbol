@@ -454,6 +454,13 @@ call_not_heard	Suhbatdosh sizni eshitmayapti. Mikrofonga ruxsat berish uchun bos
 only_chat	Faqat shu chatni koʻrsatish
 only_chat_line	Faqat shu chat ochiq. Qolgan hammasi uchun parolingiz kerak.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Ekran oʻchiq paytda xabarlar va qoʻngʻiroqlar
+background_limited	Batareyani tejash uchun telefoningiz ekran oʻchiq paytda Ghal Bolni toʻxtatishi mumkin. Shunda xabarlar kech keladi va qoʻngʻiroqni oʻtkazib yuborishingiz mumkin.\n\nKeyingi sahifada Ghal Bolga batareyadan cheklovsiz foydalanishga ruxsat bering.
+background_maker	Telefoningiz ekran oʻchiq paytda hali ham Ghal Bolni toʻxtatyapti. Koʻp telefonlarda buning uchun ikkinchi sozlama bor.\n\nKeyingi sahifadan Ghal Bolni toping va uning oʻzi ishga tushishi hamda fonda ishlashiga ruxsat bering.
+background_free	Telefoningiz ekran oʻchiq paytda ham Ghal Bolga ishlashga ruxsat beradi. Xabarlar va qoʻngʻiroqlar sizga yetib kela oladi.
+background_open	Telefon sozlamalarini ochish
+
 # ——— Your turn ———
 filter_all	Hammasi
 filter_unread	Oʻqilmagan
