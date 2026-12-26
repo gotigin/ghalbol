@@ -206,6 +206,7 @@ Heavy or unbounded host work must not run on the Makepad event loop. The shell u
 ```bash
 cargo run -p ghalbol_app
 ./scripts/package_linux_release.sh
+./scripts/package_arch.sh             # Arch Linux package (makepkg)
 ./scripts/build_android_app.sh --release   # device UX / navigation
 ./scripts/build_android_app.sh             # debug (unoptimized codegen — not a size excuse)
 ```

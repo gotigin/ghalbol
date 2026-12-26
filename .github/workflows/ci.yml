@@ -107,7 +107,7 @@ jobs:
 
       - name: Bash syntax
         run: |
-          for f in scripts/*.sh scripts/linux/*.sh scripts/windows/*.sh scripts/msix/*.sh apps/ghalbol/scripts/*.sh; do
+          for f in scripts/*.sh scripts/linux/*.sh scripts/linux/arch/PKGBUILD scripts/linux/arch/ghalbol.install scripts/windows/*.sh scripts/msix/*.sh apps/ghalbol/scripts/*.sh; do
             bash -n "$f"
           done
 
@@ -122,6 +122,9 @@ jobs:
 
       - name: Makepad text patch regression
         run: ./scripts/check_makepad_text_patches.sh
+
+      - name: Arch PKGBUILD regression
+        run: ./scripts/check_arch_pkgbuild.sh
 
       - name: PowerShell syntax (Windows installer)
         shell: pwsh

@@ -56,6 +56,12 @@ ui-debug.log
 /sites/ghalbol/static/downloads/*.tar.gz
 /sites/ghalbol/static/downloads/linux-version.txt
 
+# makepkg working dirs and the Arch package from scripts/package_arch.sh
+/scripts/linux/arch/src/
+/scripts/linux/arch/pkg/
+/scripts/linux/arch/*.pkg.tar.*
+/dist/*.pkg.tar.*
+
 # Local dev stack state (sites/*/scripts/dev-stack.sh): emulator accounts, logs, PIDs
 sites/*/.dev/
 
