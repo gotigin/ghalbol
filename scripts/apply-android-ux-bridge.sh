@@ -42,12 +42,14 @@ SDK_RS=$ANDROID/sdk.rs
 # android_stale_show_ime: a keyboard closed with Back must not be raised again by a queued request.
 # text_input_focus_on_tap: a finger that scrolls from a text field must not open the keyboard.
 # check_box_change_on_tap: nor may one that scrolls from a switch change it.
+# keyboard_room_without_field: the page makes room for the keyboard also when no field is known yet.
 # first_screen_shaders: the first screen waits only for the GL programs it draws with; threads compile
 # them, and the others behind it. An old tablet took minutes for all of them.
 # android_text_without_curves: the text program leaves out drawing letters from their curves (loops for
 # up to 16 points per pixel), as on Linux. Android never uses it, and an old tablet compiled it for 45 s.
 OWN_PATCHES=(mouse_back_button android_back_and_shader_ghalbol_1f60033 android_stale_show_ime
-  first_screen_shaders android_text_without_curves text_input_focus_on_tap check_box_change_on_tap)
+  first_screen_shaders android_text_without_curves text_input_focus_on_tap check_box_change_on_tap
+  keyboard_room_without_field)
 # apply-makepad-web-patches.sh patches the files of these as well.
 SHARED_PATCHES=(android_slug_msdf_first_paint "${MAKEPAD_TEXT_PATCHES[@]}")
 

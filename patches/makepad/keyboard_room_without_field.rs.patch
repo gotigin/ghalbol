@@ -1,0 +1,34 @@
+diff --git a/widgets/src/keyboard_view.rs b/widgets/src/keyboard_view.rs
+--- a/widgets/src/keyboard_view.rs
++++ b/widgets/src/keyboard_view.rs
+@@ -144,6 +144,12 @@ impl KeyboardView {
+         needed.max(0.0).min(keyboard_height)
+     }
+ 
++    /// A page that shrinks above the keyboard needs no field to do so: the keyboard can be there
++    /// before the field is drawn again, or without one.
++    fn target_is_known(&self, cx: &Cx) -> bool {
++        self.keyboard_resize || cx.get_ime_area_rect().size.y > 0.0
++    }
++
+     fn set_keyboard_shift(&mut self, cx: &mut Cx, shift: f64) {
+         self.keyboard_shift = shift.max(0.0);
+         cx.keyboard_shift = if self.keyboard_resize { 0.0 } else { self.keyboard_shift };
+@@ -304,7 +310,7 @@ impl Widget for KeyboardView {
+                     // >200ms once the IME event stream goes quiet). If the IME
+                     // area is not valid yet, fall back to the post-draw
+                     // reconcile below.
+-                    if cx.get_ime_area_rect().size.y > 0.0 {
++                    if self.target_is_known(cx) {
+                         let target = self.compute_target_shift(*height, cx);
+                         self.set_keyboard_shift(cx, target);
+                     }
+@@ -377,7 +383,7 @@ impl Widget for KeyboardView {
+             // of a second after the keyboard is fully up (e.g. when a cursor
+             // blink redraws the KeyboardView but not the field). A genuine
+             // field move always redraws the field, so this never misses one.
+-            if cx.get_ime_area_rect().size.y > 0.0 {
++            if self.target_is_known(cx) {
+                 let height_changed = (self.keyboard_height
+                     - self.last_reconciled_keyboard_height)
+                     .abs()
