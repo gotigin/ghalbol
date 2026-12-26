@@ -454,6 +454,13 @@ call_not_heard	A másik fél nem hall téged. Koppints a mikrofon engedélyezés
 only_chat	Csak ezt a csevegést mutassa
 only_chat_line	Csak ez a csevegés van nyitva. Minden máshoz a jelszava kell.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Üzenetek és hívások kikapcsolt képernyőnél
+background_limited	Az akkumulátor kímélése érdekében a telefon leállíthatja a Ghal Bolt, amíg a képernyő ki van kapcsolva. Ilyenkor az üzenetek késve érkeznek, és lemaradhat egy hívásról.\n\nA következő oldalon engedélyezze, hogy a Ghal Bol korlátozás nélkül használja az akkumulátort.
+background_maker	A telefon még mindig leállítja a Ghal Bolt, amíg a képernyő ki van kapcsolva. Sok telefonon van erre egy második beállítás.\n\nKeresse meg a Ghal Bolt a következő oldalon, és engedélyezze, hogy magától elinduljon és a háttérben fusson.
+background_free	A telefon kikapcsolt képernyőnél is futni hagyja a Ghal Bolt. Az üzenetek és hívások elérhetik.
+background_open	A telefon beállításainak megnyitása
+
 # ——— Your turn ———
 filter_all	Összes
 filter_unread	Olvasatlan

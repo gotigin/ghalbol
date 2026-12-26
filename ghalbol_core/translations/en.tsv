@@ -455,6 +455,13 @@ call_not_heard	The other person can't hear you. Tap to allow the microphone.
 only_chat	Show only this chat
 only_chat_line	Only this chat is open. Everything else needs your password.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Messages and calls with the screen off
+background_limited	To save battery, your phone may stop Ghal Bol while the screen is off. Then messages come late, and you can miss a call.\n\nOn the next page, let Ghal Bol use the battery without limits.
+background_maker	Your phone still stops Ghal Bol while the screen is off. Many phones have a second setting for this.\n\nFind Ghal Bol on the next page and allow it to start by itself and to run in the background.
+background_free	Your phone lets Ghal Bol run while the screen is off. Messages and calls can reach you.
+background_open	Open phone settings
+
 # ——— Which chats the list shows ———
 filter_all	All
 filter_unread	Unread

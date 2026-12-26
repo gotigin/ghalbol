@@ -454,6 +454,13 @@ call_not_heard	La otra persona no te oye. Toca para permitir el micrófono.
 only_chat	Mostrar solo este chat
 only_chat_line	Solo este chat está abierto. Para todo lo demás hace falta tu contraseña.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Mensajes y llamadas con la pantalla apagada
+background_limited	Para ahorrar batería, tu teléfono puede detener Ghal Bol mientras la pantalla está apagada. Entonces los mensajes llegan tarde y puedes perder una llamada.\n\nEn la página siguiente, deja que Ghal Bol use la batería sin límites.
+background_maker	Tu teléfono sigue deteniendo Ghal Bol mientras la pantalla está apagada. Muchos teléfonos tienen un segundo ajuste para esto.\n\nBusca Ghal Bol en la página siguiente y permite que se inicie solo y funcione en segundo plano.
+background_free	Tu teléfono deja que Ghal Bol funcione con la pantalla apagada. Los mensajes y las llamadas pueden llegarte.
+background_open	Abrir los ajustes del teléfono
+
 # ——— Your turn ———
 filter_all	Todos
 filter_unread	No leídos

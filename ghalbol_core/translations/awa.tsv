@@ -432,6 +432,13 @@ call_not_heard	दूसर मनई आपका नाहीं सुनि 
 only_chat	खाली इहै चैट देखावौ
 only_chat_line	खाली इहै चैट खुली है। बाकी सब खातिर आपन पासवर्ड चाही।
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	स्क्रीन बंद रहै पै संदेस अउर कॉल
+background_limited	बैटरी बचावै खातिर, स्क्रीन बंद रहै पै आपकै फोन Ghal Bol का रोकि सकत है। तब संदेस देर से आवत हैं, अउर कॉल छूटि सकत है।\n\nअगले पन्ना पै Ghal Bol का बिना रोक-टोक बैटरी इस्तेमाल करै देव।
+background_maker	स्क्रीन बंद रहै पै आपकै फोन अबहीं भी Ghal Bol का रोकत है। बहुत फोनन मा एकरे खातिर दूसर सेटिंग होत है।\n\nअगले पन्ना पै Ghal Bol खोजौ अउर ओका अपने आप चालू होय अउर पाछे चलत रहै देव।
+background_free	स्क्रीन बंद रहै पै आपकै फोन Ghal Bol का चलै देत है। संदेस अउर कॉल आप तक पहुँचि सकत हैं।
+background_open	फोन कै सेटिंग खोलौ
+
 # ——— Your turn ———
 filter_all	सब
 filter_unread	बिन पढ़ा

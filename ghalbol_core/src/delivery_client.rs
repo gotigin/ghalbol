@@ -4,7 +4,8 @@
 //! `ws://127.0.0.1:8770` on the delivery host). No DNS/loopback rewriting — set the URL you mean.
 
 use std::collections::VecDeque;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::Duration;
 
 use futures_util::{SinkExt, StreamExt};
@@ -21,6 +22,7 @@ use crate::delivery_msg_v1::{
 };
 use crate::receipt::Receipt;
 use crate::p2p::native_log;
+use crate::reachability::Counted;
 use crate::session_runtime::unlocked_identity_clone;
 
 /// Matches coord HTTP `connect_timeout` in [`crate::coord::CoordHttpClient::new`].
@@ -45,16 +47,11 @@ pub fn delivery_ws_reconnect_backoff_step(secs: u64) -> (u64, u64) {
     (wait, next)
 }
 
-type WsWrite = futures_util::stream::SplitSink<
-    tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>,
-    Message,
+type DeliveryWs = tokio_tungstenite::WebSocketStream<
+    tokio_tungstenite::MaybeTlsStream<crate::reachability::Counted>,
 >;
-type WsRead = futures_util::stream::SplitStream<
-    tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>,
->;
-
-type DeliveryWs =
-    tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>;
+type WsWrite = futures_util::stream::SplitSink<DeliveryWs, Message>;
+type WsRead = futures_util::stream::SplitStream<DeliveryWs>;
 
 fn ws_config() -> tokio_tungstenite::tungstenite::protocol::WebSocketConfig {
     use tokio_tungstenite::tungstenite::protocol::WebSocketConfig;
@@ -73,23 +70,27 @@ fn delivery_host_from_ws_url(url: &str) -> Option<String> {
         .map(|(h, _)| h)
 }
 
-async fn open_ws_direct(url: &str) -> Result<DeliveryWs, String> {
-    crate::reachability::open_wss_direct(url, Some(ws_config()))
-        .await
-        .map_err(|e| format!("ws connect: {e}"))
+async fn open_ws_direct(url: &str, arrived: &Arc<AtomicU64>) -> Result<DeliveryWs, String> {
+    let tcp = crate::reachability::dial_direct(url).await?;
+    crate::reachability::upgrade(url, Counted::new(tcp, arrived.clone()), Some(ws_config())).await
 }
 
-async fn open_ws_via_socks(url: &str, socks: std::net::SocketAddr) -> Result<DeliveryWs, String> {
-    crate::reachability::open_wss_via_socks(url, socks, Some(ws_config()))
+async fn open_ws_via_socks(
+    url: &str,
+    socks: std::net::SocketAddr,
+    arrived: &Arc<AtomicU64>,
+) -> Result<DeliveryWs, String> {
+    let tcp = crate::reachability::dial_via_socks(url, socks).await?;
+    crate::reachability::upgrade(url, Counted::new(tcp, arrived.clone()), Some(ws_config()))
         .await
-        .map_err(|e| format!("ws connect via socks: {e}"))
+        .map_err(|e| format!("via socks: {e}"))
 }
 
-async fn open_ws(url: &str) -> Result<DeliveryWs, String> {
+async fn open_ws(url: &str, arrived: &Arc<AtomicU64>) -> Result<DeliveryWs, String> {
     let socks_first = crate::reachability::ws_connect_prefer_socks_first();
     if socks_first {
         if let Some(socks) = crate::reachability::alternate_socks_for_dial().await {
-            match open_ws_via_socks(url, socks).await {
+            match open_ws_via_socks(url, socks, arrived).await {
                 Ok(ws) => return Ok(ws),
                 Err(e) => {
                     native_log::warn(
@@ -100,7 +101,7 @@ async fn open_ws(url: &str) -> Result<DeliveryWs, String> {
             }
         }
     }
-    match open_ws_direct(url).await {
+    match open_ws_direct(url, arrived).await {
         Ok(ws) => {
             crate::reachability::reset_to_direct_on_success();
             Ok(ws)
@@ -110,7 +111,7 @@ async fn open_ws(url: &str) -> Result<DeliveryWs, String> {
             if crate::reachability::on_direct_transport_failed_async(direct_err.clone(), host).await
             {
                 let socks = crate::reachability::ensure_alternate_socks_async().await?;
-                let ws = open_ws_via_socks(url, socks).await?;
+                let ws = open_ws_via_socks(url, socks, arrived).await?;
                 crate::reachability::enter_alternate(socks);
                 native_log::info(
                     "delivery",
@@ -150,7 +151,8 @@ pub async fn connect_and_auth(
     }
     let wire = ident.identity_wire();
     native_log::info("delivery", format!("ws connecting url={url}"));
-    let ws = tokio::time::timeout(WS_CONNECT_TIMEOUT, open_ws(url))
+    let arrived = Arc::default();
+    let ws = tokio::time::timeout(WS_CONNECT_TIMEOUT, open_ws(url, &arrived))
         .await
         .map_err(|_| {
             format!(
@@ -173,7 +175,7 @@ pub async fn connect_and_auth(
         .await
         .map_err(|e| format!("ws send: {e}"))?;
 
-    let mut prefetched = VecDeque::new();
+    let mut prefetched = Meanwhile::default();
     let challenge = recv_until_type(
         &mut read,
         &mut write,
@@ -228,6 +230,7 @@ pub async fn connect_and_auth(
     Ok(DeliverySession {
         write,
         read,
+        arrived,
         prefetched,
         op_nonce_hex,
         policy: ready.get("policy").cloned().unwrap_or(Value::Null),
@@ -240,20 +243,28 @@ pub async fn connect_and_auth(
     })
 }
 
+/// What else arrives while a typed answer is awaited.
+#[derive(Default)]
+struct Meanwhile {
+    frames: VecDeque<Value>,
+    /// Number of the last ping, which the server sends back, and whether it did.
+    pinged: u64,
+    ponged: bool,
+}
+
+impl Meanwhile {
+    /// The answer to an earlier ping may have waited here since before a pause of the app.
+    fn note_pong(&mut self, payload: &[u8]) {
+        self.ponged |= payload == self.pinged.to_be_bytes();
+    }
+}
+
 pub struct DeliverySession {
-    write: futures_util::stream::SplitSink<
-        tokio_tungstenite::WebSocketStream<
-            tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>,
-        >,
-        Message,
-    >,
-    read: futures_util::stream::SplitStream<
-        tokio_tungstenite::WebSocketStream<
-            tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>,
-        >,
-    >,
+    write: WsWrite,
+    read: WsRead,
+    arrived: Arc<AtomicU64>,
     /// Server may push `message.inbound` before `session.ready` is read — keep for `recv_push`.
-    prefetched: VecDeque<Value>,
+    prefetched: Meanwhile,
     pub op_nonce_hex: Option<String>,
     pub policy: Value,
     pub quota: Value,
@@ -650,11 +661,29 @@ impl DeliverySession {
     }
 
 
+    /// Grows with every byte from the server, also in the middle of a large message.
+    pub(crate) fn arrived(&self) -> u64 {
+        self.arrived.load(Ordering::Relaxed)
+    }
+
+    /// Ask whether the server is still there. [`Self::take_pong`] tells when it answered.
+    pub(crate) async fn ping(&mut self) -> Result<(), String> {
+        self.prefetched.pinged += 1;
+        self.prefetched.ponged = false;
+        let number = self.prefetched.pinged.to_be_bytes().to_vec();
+        self.write.send(Message::Ping(number.into())).await.map_err(|e| format!("ws ping: {e}"))
+    }
+
+    /// Whether the answer to the last ping came, also while a request waited for its own.
+    pub(crate) fn take_pong(&mut self) -> bool {
+        std::mem::take(&mut self.prefetched.ponged)
+    }
+
     pub async fn recv_push(&mut self) -> Result<Option<Value>, String> {
         if delivery_canceled(self.cancel) {
             return Err("delivery stopped".into());
         }
-        if let Some(v) = self.prefetched.pop_front() {
+        if let Some(v) = self.prefetched.frames.pop_front() {
             return Ok(Some(v));
         }
         tokio::select! {
@@ -666,6 +695,10 @@ impl DeliverySession {
                     }
                     Some(Ok(Message::Ping(p))) => {
                         let _ = self.write.send(Message::Pong(p)).await;
+                        Ok(None)
+                    }
+                    Some(Ok(Message::Pong(p))) => {
+                        self.prefetched.note_pong(&p);
                         Ok(None)
                     }
                     Some(Ok(Message::Binary(_))) => Err("ws binary frame".to_string()),
@@ -793,11 +826,11 @@ async fn recv_until_type(
     read: &mut WsRead,
     write: &mut WsWrite,
     want: &str,
-    prefetch: &mut VecDeque<Value>,
+    meanwhile: &mut Meanwhile,
     cancel: Option<&'static AtomicBool>,
 ) -> Result<Value, String> {
     for _ in 0..128 {
-        if let Some(v) = take_typed_from_prefetch(prefetch, want) {
+        if let Some(v) = take_typed_from_prefetch(&mut meanwhile.frames, want) {
             return Ok(v);
         }
         if delivery_canceled(cancel) {
@@ -817,6 +850,10 @@ async fn recv_until_type(
                     .map_err(|e| format!("ws pong: {e}"))?;
                 continue;
             }
+            Message::Pong(p) => {
+                meanwhile.note_pong(&p);
+                continue;
+            }
             Message::Binary(_) => return Err("ws binary frame".to_string()),
             Message::Close(_) => return Err("ws closed".to_string()),
             _ => continue,
@@ -834,7 +871,7 @@ async fn recv_until_type(
             return Ok(v);
         }
         if !ty.is_empty() {
-            push_prefetch(prefetch, v, want);
+            push_prefetch(&mut meanwhile.frames, v, want);
         }
     }
     Err(format!("too many unrelated frames waiting for {want}"))
@@ -1061,8 +1098,17 @@ mod tests {
         delivery_ws_reconnect_backoff_step, parse_nonce32, parse_ws_json_text, push_prefetch,
         take_typed_from_prefetch, update_op_nonce_from_response, ws_json_type_key_valid,
         ws_url_from_base, DELIVERY_WS_RECONNECT_BACKOFF_CAP_SECS, MAX_PREFETCHED_PUSH_FRAMES,
-        MAX_WS_FRAME_TYPE_LEN, MAX_WS_TEXT_FRAME_BYTES,
+        MAX_WS_FRAME_TYPE_LEN, MAX_WS_TEXT_FRAME_BYTES, Meanwhile,
     };
+
+    #[test]
+    fn only_the_answer_to_the_last_ping_counts() {
+        let mut meanwhile = Meanwhile { pinged: 2, ..Default::default() };
+        meanwhile.note_pong(&1u64.to_be_bytes());
+        assert!(!meanwhile.ponged);
+        meanwhile.note_pong(&2u64.to_be_bytes());
+        assert!(meanwhile.ponged);
+    }
 
     #[test]
     fn take_typed_from_prefetch_returns_matching_without_socket() {

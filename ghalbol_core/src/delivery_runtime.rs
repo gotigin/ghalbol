@@ -4,7 +4,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 use std::thread::JoinHandle;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 
@@ -268,6 +268,75 @@ pub fn delivery_stop() {
     }
 }
 
+/// The processor stays on this long for a message to be stored and shown, or for a new connection.
+const MAIL_ARRIVES: Duration = Duration::from_secs(10);
+/// A connection that was silent for this long is asked whether it is still there. Some networks
+/// forget one after five minutes without telling anybody.
+const PULSE_EVERY: Duration = Duration::from_secs(240);
+/// An answer takes less than a second; a radio that was asleep needs a few.
+pub(crate) const PULSE_WAIT: Duration = Duration::from_secs(8);
+
+#[derive(Debug, PartialEq, Eq)]
+enum Beat {
+    Fine,
+    Ask,
+    Lost,
+}
+
+/// Whether the mailbox is still at the other end. TCP alone notices a dead connection only when
+/// something is sent, and then after many minutes.
+struct Pulse {
+    /// Something arrived last.
+    heard: Instant,
+    arrived: u64,
+    /// The question is open, and something arrived last at this time or later.
+    asked: Option<Instant>,
+    doubts: u64,
+}
+
+impl Pulse {
+    fn new(now: Instant, doubts: u64) -> Self {
+        Self { heard: now, arrived: 0, asked: None, doubts }
+    }
+
+    fn answered(&mut self) {
+        self.asked = None;
+    }
+
+    /// `arrived` counts bytes. What arrives after the question is no answer yet, it may have waited
+    /// here from before a pause, but while more comes the answer has time: it is behind a large
+    /// message. `doubts` is [`crate::background::doubts`]: a new one asks at once.
+    fn next(&mut self, now: Instant, arrived: u64, doubts: u64) -> Beat {
+        if std::mem::replace(&mut self.arrived, arrived) != arrived {
+            self.heard = now;
+            self.asked = self.asked.map(|_| now);
+        }
+        let doubted = std::mem::replace(&mut self.doubts, doubts) != doubts;
+        match self.asked {
+            // A question from before a pause had no fair chance.
+            _ if doubted => {}
+            Some(asked) if now.duration_since(asked) >= PULSE_WAIT => return Beat::Lost,
+            Some(_) => return Beat::Fine,
+            None if now.duration_since(self.heard) < PULSE_EVERY => return Beat::Fine,
+            None => {}
+        }
+        self.asked = Some(now);
+        Beat::Ask
+    }
+}
+
+/// `false` when something happened that makes another try worth it before the time is over.
+/// `doubts`: as of before the try that failed, which may have failed for that very reason.
+async fn wait_before_retry(secs: u64, doubts: u64, stop: &AtomicBool) -> bool {
+    for _ in 0..secs {
+        if crate::background::doubts() != doubts {
+            return false;
+        }
+        sleep_secs_interruptible(1, stop).await;
+    }
+    crate::background::doubts() == doubts
+}
+
 fn delivery_worker_loop(ws_url: String) {
     let rt = match tokio::runtime::Builder::new_multi_thread()
         .enable_all()
@@ -294,6 +363,7 @@ fn delivery_worker_loop(ws_url: String) {
                 sleep_secs_interruptible(2, stop).await;
                 continue;
             }
+            let mut pulse = Pulse::new(Instant::now(), crate::background::doubts());
             match connect_and_auth(&ws_url, &ident, Some(stop_flag())).await {
                 Ok(mut session) => {
                     reconnect_backoff_secs = 1;
@@ -305,17 +375,36 @@ fn delivery_worker_loop(ws_url: String) {
                         if stop.load(Ordering::SeqCst) {
                             break;
                         }
-                        match tokio::time::timeout(
+                        let push = tokio::time::timeout(
                             std::time::Duration::from_secs(1),
                             session.recv_push(),
                         )
-                        .await
-                        {
+                        .await;
+                        if session.take_pong() {
+                            pulse.answered();
+                        }
+                        let (arrived, doubts) = (session.arrived(), crate::background::doubts());
+                        let doubted = match pulse.next(Instant::now(), arrived, doubts) {
+                            Beat::Fine => Ok(()),
+                            Beat::Ask => session.ping().await,
+                            Beat::Lost => Err("no answer from the mailbox".to_string()),
+                        };
+                        if let Err(e) = doubted {
+                            // Whatever `push` holds is still in the mailbox.
+                            native_log::warn("delivery", format!("connecting again: {e}"));
+                            crate::background::keep_awake(MAIL_ARRIVES);
+                            set_mirror_error(&e);
+                            break;
+                        }
+                        match push {
                             // The mailbox sends it again after the next connection.
                             Ok(Ok(Some(_))) if !may_take_messages() => break,
                             Ok(Ok(Some(frame))) => {
+                                crate::background::keep_awake(MAIL_ARRIVES);
                                 handle_push_frame(&ident, &mut session, &frame).await
                             }
+                            // A request on a dead connection would hang for a long time.
+                            Ok(Ok(None)) | Err(_) if pulse.asked.is_some() => {}
                             Ok(Ok(None)) | Err(_) => {
                                 delivery_read_ack_upkeep(&ident, &mut session).await;
                                 delivery_played_ack_upkeep(&ident, &mut session).await;
@@ -353,7 +442,9 @@ fn delivery_worker_loop(ws_url: String) {
                             "delivery",
                             format!("session dropped; reconnect in {wait}s"),
                         );
-                        sleep_secs_interruptible(wait, stop).await;
+                        if !wait_before_retry(wait, pulse.doubts, stop).await {
+                            reconnect_backoff_secs = 1;
+                        }
                     }
                 }
                 Err(e) => {
@@ -363,7 +454,9 @@ fn delivery_worker_loop(ws_url: String) {
                     set_mirror_error(&e);
                     let (wait, next) = delivery_reconnect_backoff_step(reconnect_backoff_secs);
                     reconnect_backoff_secs = next;
-                    sleep_secs_interruptible(wait, stop).await;
+                    if !wait_before_retry(wait, pulse.doubts, stop).await {
+                        reconnect_backoff_secs = 1;
+                    }
                 }
             }
         }
@@ -1366,6 +1459,30 @@ fn spawn_delivery_history_upload(ns: &str, recipient: String, question: String, 
     }
 }
 
+/// Look through all chats again after this long, whatever the counters say.
+const OUTBOX_REST: Duration = Duration::from_secs(300);
+
+/// A pass through all chats that found nothing to send. Each pass reads and decrypts them all, so
+/// there is no other one until a chat or a contact changes.
+struct OutboxRest {
+    ns: String,
+    chats: u64,
+    contacts: u64,
+    since: Instant,
+}
+
+impl OutboxRest {
+    fn covers(&self, now: &Self) -> bool {
+        (&self.ns, self.chats, self.contacts) == (&now.ns, now.chats, now.contacts)
+            && now.since.duration_since(self.since) < OUTBOX_REST
+    }
+}
+
+fn outbox_rest_mx() -> &'static Mutex<Option<OutboxRest>> {
+    static REST: Mutex<Option<OutboxRest>> = Mutex::new(None);
+    &REST
+}
+
 /// Retry outbound transcript rows stuck at `delivery=pending` (failed one-shot uploads).
 pub fn delivery_outbox_upkeep() {
     if !delivery_mode_enabled() {
@@ -1374,11 +1491,22 @@ pub fn delivery_outbox_upkeep() {
     let Some(ns) = active_app_namespace() else {
         return;
     };
+    // Taken before reading: a change during the pass makes another one.
+    let state = OutboxRest {
+        ns: ns.clone(),
+        chats: crate::dm_transcript_store::chats_change_version(),
+        contacts: crate::contacts_v1::contacts_change_version(),
+        since: Instant::now(),
+    };
+    if outbox_rest_mx().lock().is_ok_and(|rest| rest.as_ref().is_some_and(|r| r.covers(&state))) {
+        return;
+    }
     let contacts = match crate::contacts_v1::list_contacts(&ns) {
         Ok(c) => c,
         Err(_) => return,
     };
     let now = now_ms();
+    let mut waiting = false;
     let mut text_count = 0usize;
     let mut spawned = 0usize;
     for contact in contacts {
@@ -1388,7 +1516,10 @@ pub fn delivery_outbox_upkeep() {
         }
         let rows = match load_merged(&ns, &[pk.to_string()], None) {
             Ok(r) => r,
-            Err(_) => continue,
+            Err(_) => {
+                waiting = true;
+                continue;
+            }
         };
         let mut due_text = Vec::new();
         let mut behind = false;
@@ -1405,6 +1536,8 @@ pub fn delivery_outbox_upkeep() {
                 continue;
             };
             let is_text = matches!(row.msg_kind.trim(), "text" | "" | crate::chat_about::HELD);
+            waiting |= is_text
+                || matches!(row.msg_kind.trim(), "voice" | "attachment_offer" | crate::chat_resync::PART);
             if outbox_upload_in_flight(mid) || (behind && is_text) {
                 continue;
             }
@@ -1532,6 +1665,9 @@ pub fn delivery_outbox_upkeep() {
             }
         }
         queue_texts(pk, due_text, behind);
+    }
+    if let Ok(mut rest) = outbox_rest_mx().lock() {
+        *rest = (!waiting).then_some(state);
     }
     if text_count + spawned > 0 {
         native_log::debug(
@@ -1864,6 +2000,57 @@ mod tests {
         }
         crate::dm_event_handler::clear_p2p_handler_context();
         crate::app_paths::clear_test_data_directory();
+    }
+
+    #[test]
+    fn a_silent_mailbox_is_asked_and_then_given_up() {
+        let start = Instant::now();
+        let at = |s| start + Duration::from_secs(s);
+        let mut pulse = Pulse::new(start, 0);
+        assert_eq!(pulse.next(at(239), 0, 0), Beat::Fine);
+        assert_eq!(pulse.next(at(240), 0, 0), Beat::Ask);
+        assert_eq!(pulse.next(at(247), 0, 0), Beat::Fine);
+        pulse.answered();
+        assert_eq!(pulse.next(at(247), 6, 0), Beat::Fine);
+        assert_eq!(pulse.next(at(250), 6, 0), Beat::Fine);
+        assert_eq!(pulse.next(at(251), 6, 1), Beat::Ask, "a doubt asks at once");
+        // The app was paused with the question open: ask again instead of giving up.
+        assert_eq!(pulse.next(at(400), 6, 2), Beat::Ask);
+        // A large message on a slow line comes before the answer.
+        assert_eq!(pulse.next(at(407), 700, 2), Beat::Fine);
+        assert_eq!(pulse.next(at(414), 900, 2), Beat::Fine);
+        assert_eq!(pulse.next(at(422), 900, 2), Beat::Lost);
+    }
+
+    #[tokio::test]
+    async fn a_doubt_during_the_try_that_failed_cuts_the_wait_short() {
+        let stop = AtomicBool::new(false);
+        let before = crate::background::doubts();
+        crate::background::doubt_connections();
+        let wait = wait_before_retry(60, before, &stop);
+        assert!(!tokio::time::timeout(Duration::from_secs(5), wait).await.unwrap());
+    }
+
+    #[tokio::test]
+    async fn the_mailbox_answers_a_ping() {
+        let state = ghalbol_delivery::AppState::new_in_memory(Default::default()).unwrap();
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("ws://{}/v1/ws", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, ghalbol_delivery::app(state)).await });
+        let us = crate::create_keystore_v1("pw", None).unwrap().1;
+        let mut session = connect_and_auth(&url, &us, None).await.unwrap();
+        session.ping().await.unwrap();
+        assert!(!session.take_pong());
+        let before = session.arrived();
+        let answer = tokio::time::timeout(Duration::from_secs(5), session.recv_push()).await;
+        assert!(session.arrived() > before);
+        assert!(matches!(answer, Ok(Ok(None))), "{answer:?}");
+        assert!(session.take_pong() && !session.take_pong());
+
+        // The answer comes before that of a request which was sent after the question.
+        session.ping().await.unwrap();
+        session.mailbox_list(true).await.unwrap();
+        assert!(session.take_pong());
     }
 
     #[test]

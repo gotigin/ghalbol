@@ -454,6 +454,13 @@ call_not_heard	Ẹni kejì kò gbọ́ ọ. Tẹ̀ láti gba máíkì láyè.
 only_chat	Fi ìjíròrò yìí nìkan hàn
 only_chat_line	Ìjíròrò yìí nìkan ló ṣí sílẹ̀. Gbogbo ohun mìíràn nílò ọ̀rọ̀ ìgbaniwọlé rẹ.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Àtẹ̀jíṣẹ́ àti ìpè nígbà tí ojú ẹ̀rọ bá kú
+background_limited	Láti fi agbára bátìrì pamọ́, fóònù rẹ lè dá Ghal Bol dúró nígbà tí ojú ẹ̀rọ bá kú. Nígbà náà àtẹ̀jíṣẹ́ máa ń pẹ́ dé, o sì lè pàdánù ìpè.\n\nNí ojú ìwé tó kàn, jẹ́ kí Ghal Bol lo bátìrì láìsí ìdíwọ́.
+background_maker	Fóònù rẹ ṣì ń dá Ghal Bol dúró nígbà tí ojú ẹ̀rọ bá kú. Ọ̀pọ̀ fóònù ní ètò kejì fún èyí.\n\nWá Ghal Bol ní ojú ìwé tó kàn, kí o sì jẹ́ kó máa bẹ̀rẹ̀ fúnra rẹ̀ kó sì máa ṣiṣẹ́ ní ẹ̀yìn.
+background_free	Fóònù rẹ ń jẹ́ kí Ghal Bol ṣiṣẹ́ nígbà tí ojú ẹ̀rọ bá kú. Àtẹ̀jíṣẹ́ àti ìpè lè dé ọ̀dọ̀ rẹ.
+background_open	Ṣí ètò fóònù
+
 # ——— Your turn ———
 filter_all	Gbogbo
 filter_unread	Àìkà

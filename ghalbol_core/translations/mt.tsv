@@ -454,6 +454,13 @@ call_not_heard	Il-persuna l-oħra ma tistax tismgħek. Agħfas biex tippermetti 
 only_chat	Uri dan iċ-chat biss
 only_chat_line	Dan iċ-chat biss huwa miftuħ. Għal kull ħaġa oħra trid il-password tiegħek.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Messaġġi u sejħiet bl-iskrin mitfi
+background_limited	Biex jiffranka l-batterija, it-telefon jista' jwaqqaf lil Ghal Bol waqt li l-iskrin ikun mitfi. Imbagħad il-messaġġi jaslu tard, u tista' titlef sejħa.\n\nFil-paġna li jmiss, ħalli lil Ghal Bol juża l-batterija mingħajr limiti.
+background_maker	It-telefon għadu jwaqqaf lil Ghal Bol waqt li l-iskrin ikun mitfi. Ħafna telefons għandhom it-tieni setting għal dan.\n\nSib lil Ghal Bol fil-paġna li jmiss u ħallih jibda waħdu u jaħdem fl-isfond.
+background_free	It-telefon iħalli lil Ghal Bol jaħdem bl-iskrin mitfi. Il-messaġġi u s-sejħiet jistgħu jaslulek.
+background_open	Iftaħ is-settings tat-telefon
+
 # ——— Your turn ———
 filter_all	Kollha
 filter_unread	Mhux moqrija

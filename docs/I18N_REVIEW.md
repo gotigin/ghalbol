@@ -237,3 +237,5 @@ The Android first-launch "Compiling shaders" screen is Makepad's and stays Engli
 - brx: uncertain verbs/status words. lus: Khap / Hlih.
 ### Large files — all packs
 - `file_waiting`, `file_no_direct`, `file_paused`, `pause`, `resume`, `cancel` were added together on 2026-12-24 and have had no native review. Check first that `resume` reads as "continue the transfer" and `cancel` as "give it up", not as "close this menu".
+### Battery saving — all packs
+- `background_title`, `background_limited`, `background_maker`, `background_free`, `background_open` were added together on 2026-12-25 and have had no native review. Check first that "use the battery without limits" matches the words of Android's own battery page in that language ("Unrestricted"), and that "run in the background" is understood.

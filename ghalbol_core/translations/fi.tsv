@@ -432,6 +432,13 @@ call_not_heard	Toinen henkilö ei kuule sinua. Salli mikrofoni napauttamalla.
 only_chat	Näytä vain tämä keskustelu
 only_chat_line	Vain tämä keskustelu on auki. Kaikki muu vaatii salasanasi.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Viestit ja puhelut näytön ollessa pois päältä
+background_limited	Säästääkseen akkua puhelimesi voi pysäyttää sovelluksen Ghal Bol, kun näyttö on pois päältä. Silloin viestit tulevat myöhässä, ja puhelu voi jäädä vastaamatta.\n\nSalli seuraavalla sivulla, että Ghal Bol käyttää akkua rajoituksetta.
+background_maker	Puhelimesi pysäyttää yhä sovelluksen Ghal Bol, kun näyttö on pois päältä. Monissa puhelimissa on tätä varten toinen asetus.\n\nEtsi seuraavalta sivulta Ghal Bol ja salli sen käynnistyä itse ja toimia taustalla.
+background_free	Puhelimesi antaa sovelluksen Ghal Bol toimia näytön ollessa pois päältä. Viestit ja puhelut voivat tavoittaa sinut.
+background_open	Avaa puhelimen asetukset
+
 # ——— Your turn ———
 filter_all	Kaikki
 filter_unread	Lukemattomat

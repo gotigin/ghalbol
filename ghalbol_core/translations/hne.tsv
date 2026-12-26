@@ -432,6 +432,13 @@ call_not_heard	दूसर मनखे तुंहर बात नइ सु
 only_chat	सिरिफ ए चैट देखावव
 only_chat_line	सिरिफ ए चैट खुले हे। बाकी सब बर तुंहर पासवर्ड चाही।
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	स्क्रीन बंद रहे म संदेस अउ कॉल
+background_limited	बैटरी बचाए बर, स्क्रीन बंद रहे म तुंहर फोन Ghal Bol ल रोक सकथे। तब संदेस देरी ले आथे, अउ कॉल छूट सकथे।\n\nअगला पन्ना म Ghal Bol ल बिना रोक-टोक बैटरी बउरन देवव।
+background_maker	स्क्रीन बंद रहे म तुंहर फोन अभी घलो Ghal Bol ल रोकथे। कतको फोन म एकर बर दूसर सेटिंग होथे।\n\nअगला पन्ना म Ghal Bol खोजव अउ ओला अपने आप चालू होवन अउ पाछू चलत रहन देवव।
+background_free	स्क्रीन बंद रहे म घलो तुंहर फोन Ghal Bol ल चलन देथे। संदेस अउ कॉल तुंहर तीर पहुँच सकथे।
+background_open	फोन के सेटिंग खोलव
+
 # ——— Your turn ———
 filter_all	सब्बो
 filter_unread	बिन पढ़े

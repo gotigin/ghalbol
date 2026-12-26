@@ -5,6 +5,7 @@
 use std::collections::{HashMap, HashSet};
 use std::fs::{self, File, OpenOptions};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, MutexGuard, OnceLock};
 
 use fs4::fs_std::FileExt;
@@ -608,8 +609,17 @@ fn merge_threads(have: &Value, add: &Value) -> Value {
 
 fn write_root_unlocked(path: &Path, root: &Value) -> Result<(), TranscriptStoreError> {
     let json = serde_json::to_vec(root)?;
-    chats_document(path).write(&local_store::current_key()?, &json)?;
-    Ok(())
+    let written = chats_document(path).write(&local_store::current_key()?, &json);
+    CHANGE_VERSION.fetch_add(1, Ordering::SeqCst);
+    Ok(written?)
+}
+
+static CHANGE_VERSION: AtomicU64 = AtomicU64::new(0);
+
+/// Grows with every write to the chats. Work that is repeated can stop here instead of reading and
+/// decrypting all of them for nothing.
+pub(crate) fn chats_change_version() -> u64 {
+    CHANGE_VERSION.load(Ordering::SeqCst)
 }
 
 /// Take in the unencrypted transcript of an abandoned folder, then remove it there.
@@ -923,9 +933,32 @@ fn load_merged_unlocked(
     path: &Path,
 ) -> Result<Vec<StoredChatLine>, TranscriptStoreError> {
     let all = read_root_unlocked(path)?;
+    Ok(merged_lines(
+        &all,
+        app_namespace,
+        conversation_keys,
+        match_inbound_from_peer_id,
+    ))
+}
+
+/// Every chat, read and decrypted once. A pass over several chats then takes each one's lines from
+/// this, instead of reading the file again for every chat.
+pub(crate) fn read_chats(app_namespace: &str) -> Result<Value, TranscriptStoreError> {
+    let path = resolve_transcript_path(app_namespace)?;
+    let _guard = TranscriptIoGuard::acquire(&path)?;
+    read_root_unlocked(&path)
+}
+
+/// The lines of one chat, from chats already read with [`read_chats`].
+pub(crate) fn merged_lines(
+    all: &Value,
+    app_namespace: &str,
+    conversation_keys: &[String],
+    match_inbound_from_peer_id: Option<&str>,
+) -> Vec<StoredChatLine> {
     let ns = all.get(app_namespace);
     let Some(ns_obj) = ns.and_then(|v| v.as_object()) else {
-        return Ok(Vec::new());
+        return Vec::new();
     };
     let expanded = expand_conversation_keys(app_namespace, conversation_keys);
     let keys: HashSet<&str> = expanded
@@ -970,9 +1003,7 @@ fn load_merged_unlocked(
             }
         }
     }
-    Ok(dedupe_lines(
-        by_mid.into_values().chain(no_mid.into_values()).collect(),
-    ))
+    dedupe_lines(by_mid.into_values().chain(no_mid.into_values()).collect())
 }
 
 /// Same merge buckets [`load_merged_unlocked`] dedupes — block re-append under an alternate key.
