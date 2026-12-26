@@ -233,8 +233,6 @@ fn native_log_should_forward_to_ui(line: &native_log::NativeLogLine) -> bool {
 pub fn p2p_start(config: &Value) -> Value {
     crate::rustls_init::ensure_rustls_crypto_provider();
     set_drop_pending_call_invite_hook(drop_pending_call_invite);
-    // Stale notification-tap marker must not fire presentWindow on next UI login.
-    crate::desktop_wake::clear_incoming_call_wake();
     apply_coord_from_config(config);
     let topic = config
         .get("topic")
@@ -274,7 +272,6 @@ pub fn p2p_start(config: &Value) -> Value {
         );
         if let Some(ns) = gossip_cfg.app_namespace.as_deref() {
             set_p2p_handler_context(ns);
-            crate::incoming_call_notify::set_desktop_app_id(ns);
         }
         register_dm_peers_throttled(
             &gossip_cfg.dm_peers,
@@ -313,7 +310,6 @@ pub fn p2p_start(config: &Value) -> Value {
 
     if let Some(ns) = gossip_cfg.app_namespace.as_deref() {
         set_p2p_handler_context(ns);
-        crate::incoming_call_notify::set_desktop_app_id(ns);
     }
 
     clear_pending_p2p_events();

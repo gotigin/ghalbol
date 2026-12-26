@@ -1,16 +1,10 @@
-//! Best-effort raise of the Makepad desktop shell on Linux (D-Bus + gtk-launch + wake file).
+//! What the app installs on a Linux desktop (login start, menu entry, icon), the notice that asks
+//! for the password, and the call tones.
 
 use std::path::Path;
-use std::process::Command;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::OnceLock;
 use std::time::{SystemTime, UNIX_EPOCH};
-
-use crate::desktop_wake::{touch_incoming_call_wake, touch_unlock_wake};
-
-pub fn dbus_object_path(app_id: &str) -> String {
-    format!("/{}", app_id.replace('.', "/"))
-}
 
 /// Freedesktop app ids are reverse-DNS tokens — reject anything that could confuse D-Bus / gtk-launch.
 fn app_id_is_safe(app_id: &str) -> bool {
@@ -79,66 +73,36 @@ fn skip_desktop_install() -> bool {
     skip_desktop_integration()
 }
 
-fn ghalbol_binary_running() -> bool {
-    let Ok(exe) = std::env::current_exe() else {
-        return false;
-    };
-    let Some(name) = exe.file_name().and_then(|n| n.to_str()) else {
-        return false;
-    };
-    let Ok(out) = Command::new("pgrep").args(["-x", name]).output() else {
-        return false;
-    };
-    if !out.status.success() {
-        return false;
-    }
-    // pgrep -x lists every match; more than one line means another instance is up
-    // (this process itself may or may not be visible depending on timing).
-    let n = String::from_utf8_lossy(&out.stdout)
-        .lines()
+/// The name people know the app by.
+pub(crate) fn app_label() -> String {
+    std::env::var("GHALBOL_APP_LABEL")
+        .ok()
         .filter(|l| !l.trim().is_empty())
-        .count();
-    n >= 1
+        .unwrap_or_else(|| "Ghal Bol".to_string())
 }
 
-/// Write [touch_wake], call `org.freedesktop.Application.Activate`, then `gtk-launch` only if needed.
-pub fn wake_desktop_app(app_id: &str, touch_wake: fn()) {
-    let app_id = app_id.trim();
-    if !app_id_is_safe(app_id) {
-        return;
-    }
-    touch_wake();
-    let object_path = dbus_object_path(app_id);
-    let activated = Command::new("gdbus")
-        .args([
-            "call",
-            "-e",
-            "-d",
-            app_id,
-            "-o",
-            &object_path,
-            "-m",
-            "org.freedesktop.Application.Activate",
-            "{}",
-        ])
-        .status()
-        .map(|s| s.success())
-        .unwrap_or(false);
-    // Prefer raising the existing process; gtk-launch otherwise opens a second instance.
-    if activated || ghalbol_binary_running() {
-        // Best-effort window raise for compositors that ignore Application.Activate.
-        let _ = Command::new("wmctrl").args(["-xa", app_id]).status();
-        return;
-    }
-    let _ = Command::new("gtk-launch").arg(app_id).spawn();
+const ICON: &[u8] = include_bytes!("../../apps/ghalbol/resources/icon_128.png");
+
+/// The app's icon as a file, for notices of a copy that is not installed. Empty if there is none.
+pub(crate) fn icon_file() -> String {
+    static FILE: OnceLock<String> = OnceLock::new();
+    FILE.get_or_init(|| {
+        let Some(dir) = std::env::var_os("XDG_RUNTIME_DIR").filter(|dir| !dir.is_empty()) else {
+            return String::new();
+        };
+        let dir = Path::new(&dir).join("ghalbol");
+        let file = dir.join("icon.png");
+        let written = std::fs::create_dir_all(&dir).and_then(|()| std::fs::write(&file, ICON));
+        written.map(|()| file.display().to_string()).unwrap_or_default()
+    })
+    .clone()
 }
 
-pub fn wake_for_unlock(app_id: &str) {
-    wake_desktop_app(app_id, touch_unlock_wake);
-}
-
-pub fn wake_for_incoming_call(app_id: &str) {
-    wake_desktop_app(app_id, touch_incoming_call_wake);
+/// The class Makepad gives the window: the name the program was started by.
+fn window_class() -> String {
+    let started_as = std::env::args_os().next().unwrap_or_default();
+    let name = Path::new(&started_as).file_name().unwrap_or_default();
+    name.to_string_lossy().into_owned()
 }
 
 /// Login autostart and a menu entry for this binary. One process: the app itself.
@@ -161,26 +125,25 @@ pub fn install_user_autostart() {
     if !app_id_is_safe(&app_id) {
         return;
     }
-    let label = std::env::var("GHALBOL_APP_LABEL")
-        .ok()
-        .filter(|l| !l.trim().is_empty())
-        .unwrap_or_else(|| "Ghal Bol".to_string());
+    let label = app_label();
     // Install a Freedesktop icon so the dock / app menu show Ghal Bol, not a generic glyph.
     let icon_dir = std::path::PathBuf::from(format!(
         "{home}/.local/share/icons/hicolor/128x128/apps"
     ));
     if std::fs::create_dir_all(&icon_dir).is_ok() {
         let icon_path = icon_dir.join(format!("{app_id}.png"));
-        let _ = std::fs::write(&icon_path, include_bytes!("../../apps/ghalbol/resources/icon_128.png"));
+        let _ = std::fs::write(&icon_path, ICON);
     }
     // Quote Exec so paths with spaces (or desktop reserved chars) stay one argv token.
     let exe_q = desktop_exec_quoted(&exe);
     let label_safe = desktop_entry_escape(&label);
+    // Ties the window to this entry: its name and icon in the dock and on notices.
+    let class = desktop_entry_escape(&window_class());
     let autostart = format!(
         "[Desktop Entry]\nType=Application\nName={label_safe}\nExec={exe_q}\nIcon={app_id}\nStartupNotify=true\nX-GNOME-Autostart-enabled=true\n",
     );
     let applications = format!(
-        "[Desktop Entry]\nType=Application\nName={label_safe}\nExec={exe_q} %u\nIcon={app_id}\nStartupNotify=true\nMimeType=x-scheme-handler/ghalbol;\n",
+        "[Desktop Entry]\nType=Application\nName={label_safe}\nExec={exe_q} %u\nIcon={app_id}\nStartupNotify=true\nStartupWMClass={class}\nMimeType=x-scheme-handler/ghalbol;\n",
     );
     let auto_dir = std::path::PathBuf::from(format!("{home}/.config/autostart"));
     let apps_dir = std::path::PathBuf::from(format!("{home}/.local/share/applications"));
@@ -201,6 +164,7 @@ pub fn install_user_autostart() {
 
 /// At most one unlock banner every 5 minutes (session start + locked inbound both call this).
 const UNLOCK_NOTIFY_COOLDOWN_MS: u64 = 5 * 60 * 1000;
+const UNLOCK_SLOT: &str = "unlock";
 
 fn unlock_notify_last_ms() -> &'static AtomicU64 {
     static LAST: OnceLock<AtomicU64> = OnceLock::new();
@@ -224,25 +188,22 @@ pub fn notify_unlock_needed() {
         return;
     }
     unlock_notify_last_ms().store(now, Ordering::Relaxed);
-    // Click must raise the running app (or launch once) — same pattern as message_notify.
-    std::thread::spawn(|| {
-        let app_id = crate::host::default_app_namespace();
-        let mut n = notify_rust::Notification::new();
-        n.appname(&app_id)
-            .summary("Ghal Bol")
-            .body("Enter your app password to receive messages.")
-            .hint(notify_rust::Hint::DesktopEntry(app_id.clone()))
-            .action("default", "Open Ghal Bol")
-            .timeout(notify_rust::Timeout::Milliseconds(8000));
-        let Ok(handle) = n.show() else {
-            return;
-        };
-        handle.wait_for_action(move |action| {
-            if action == "default" {
-                wake_for_unlock(&app_id);
-            }
-        });
-    });
+    crate::linux_notice::show(
+        UNLOCK_SLOT.into(),
+        crate::linux_notice::Notice {
+            title: app_label(),
+            body: crate::i18n::tc("notify_unlock_to_receive"),
+            urgent: false,
+            counted: false,
+            sound: None,
+            category: "im",
+            click: crate::linux_notice::Click::Unlock,
+        },
+    );
+}
+
+pub(crate) fn close_unlock_notice() {
+    crate::linux_notice::close(UNLOCK_SLOT);
 }
 
 /// Short tone so an incoming call is audible while the window is open.
@@ -296,11 +257,6 @@ fn ring_tone(hz: f32) -> Vec<u8> {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn dbus_object_path_from_app_id() {
-        assert_eq!(dbus_object_path("com.ghalbol.debug"), "/com/ghalbol/debug");
-    }
 
     #[test]
     fn app_id_is_safe_rejects_injection_shapes() {

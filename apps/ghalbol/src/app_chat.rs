@@ -1368,6 +1368,10 @@ impl App {
         if !self.ui_locked && !self.only_chat {
             self.take_job_results(cx);
         }
+        if let Some(token) = host::take_window_raise() {
+            // Read by patches/makepad/linux_raise_window.rs.patch. Without the patch nothing happens.
+            *cx.global::<Option<std::ffi::OsString>>() = Some(token.into());
+        }
         let mut dirty = false;
         let mut wake_call = false;
         let mut wake_unlock = false;
