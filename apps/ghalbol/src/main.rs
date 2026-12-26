@@ -504,6 +504,9 @@ impl App {
             }
             // Before unlock: a copy opened in another app may be left from the last run.
             host::remove_opened_copies();
+            // Started at login, the window can stay behind others: the first focus says it is not.
+            #[cfg(target_os = "linux")]
+            host::set_window_focused(false);
             host::desktop_session_start(&self.namespace);
             if let Some(arg) = std::env::args().skip(1).find(|arg| {
                 let t = arg.trim();
@@ -522,7 +525,14 @@ impl App {
                 self.save_drafts(cx);
                 let _ = host::end_call();
                 self.call_open = false;
+                if matches!(event, Event::Shutdown) {
+                    host::close_notices();
+                }
             }
+            #[cfg(target_os = "linux")]
+            Event::WindowGotFocus(_) => host::set_window_focused(true),
+            #[cfg(target_os = "linux")]
+            Event::WindowLostFocus(_) => host::set_window_focused(false),
             // What the first two frames show can be the bare background: a new device draws a third
             // one by itself when Android reports the screen's edges, Android 8 has no such report.
             Event::Startup => {

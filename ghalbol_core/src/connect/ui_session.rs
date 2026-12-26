@@ -15,7 +15,7 @@ pub(crate) fn platform_incoming_call_show(peer_pk: &str, call_id: &str) {
     // The open app rings too: only its notice is not needed.
     #[cfg(target_os = "android")]
     crate::incoming_call_android::start_ringing();
-    if app_ui_visible() {
+    if app_ui_visible() && !window_behind() {
         return;
     }
     crate::incoming_call_notify::show_incoming_call(peer_pk, call_id);
@@ -162,6 +162,30 @@ pub fn set_app_ui_visible(visible: bool) {
         #[cfg(target_os = "android")]
         if let Some((peer, call_id)) = crate::call_state::first_incoming_ringing() {
             crate::incoming_call_notify::show_incoming_call(&peer, &call_id);
+        }
+    }
+}
+
+static WINDOW_BEHIND: AtomicBool = AtomicBool::new(false);
+
+/// Desktop: another window is in front, or this one is minimized. Only notices ask for it: a room
+/// stays open and read while its window is behind.
+pub(crate) fn window_behind() -> bool {
+    WINDOW_BEHIND.load(Ordering::SeqCst)
+}
+
+pub(crate) fn set_window_behind(behind: bool) {
+    WINDOW_BEHIND.store(behind, Ordering::SeqCst);
+    if !behind {
+        platform_incoming_call_dismiss();
+        if let Some(peer) = live_foreground_peer() {
+            crate::message_notify::clear_for_peer(&peer);
+        }
+    } else if let Some((peer, call_id)) = crate::call_state::first_incoming_ringing() {
+        crate::incoming_call_notify::show_incoming_call(&peer, &call_id);
+        // It can have ended in between.
+        if crate::call_state::first_incoming_ringing().is_none() {
+            platform_incoming_call_dismiss();
         }
     }
 }
