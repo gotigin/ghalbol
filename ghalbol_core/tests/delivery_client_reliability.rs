@@ -222,3 +222,38 @@ async fn a_long_message_arrives_whole() {
         assert!(got == text);
     }
 }
+
+/// A dropped message is gone for the recipient, and looks to its sender as if it still waited.
+#[tokio::test]
+async fn a_dropped_message_gives_the_sender_no_receipt() {
+    let url = start_delivery_server(DeliveryConfig::default()).await;
+    let (_ks_a, sender) = ghalbol_core::create_keystore_v1("pw", None).unwrap();
+    let (_ks_b, recipient) = ghalbol_core::create_keystore_v1("pw2", None).unwrap();
+    let (from, to) = (sender.identity_wire(), recipient.identity_wire());
+    let mut a = connect_and_auth(&url, &sender, None).await.unwrap();
+    let mut b = connect_and_auth(&url, &recipient, None).await.unwrap();
+    assert!(b.can_drop);
+    a.upload_text(&sender, "unwanted", &to, "hi", None, 1_000, None).await.unwrap();
+    let before = a.mailbox_list(true).await.unwrap();
+    b.inbox_drop("unwanted", &from).await.unwrap();
+    b.inbox_drop("unwanted", &from).await.unwrap();
+    assert!(b.inbox_drop("unknown", &from).await.is_err());
+    assert!(a.inbox_drop("unwanted", &from).await.is_err(), "only the recipient can");
+    assert!(
+        b.inbox_ack(&recipient, "unwanted", &from).await.is_err(),
+        "ack after drop would tell the sender the device was online"
+    );
+
+    a.upload_text(&sender, "wanted", &to, "hi", None, 1_000, None).await.unwrap();
+    let mut b = connect_and_auth(&url, &recipient, None).await.unwrap();
+    assert_eq!(b.recv_push().await.unwrap().unwrap()["message_id"], "wanted");
+    b.inbox_ack(&recipient, "wanted", &from).await.unwrap();
+    let push = a.recv_push().await.unwrap().unwrap();
+    assert_eq!((&push["type"], &push["message_id"]), (&"message.ack_to_sender".into(), &"wanted".into()));
+    let after = a.mailbox_list(true).await.unwrap();
+    let row = |list: &serde_json::Value| {
+        list["rows"].as_array().unwrap().iter().find(|r| r["message_id"] == "unwanted").cloned()
+    };
+    assert_eq!(row(&after), row(&before));
+    assert_eq!(row(&after).unwrap()["state"], "queued");
+}

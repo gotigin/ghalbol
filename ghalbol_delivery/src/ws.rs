@@ -944,6 +944,7 @@ async fn process_frame(
         "inbox.ack" | "inbox.read" | "inbox.played" => {
             handle_inbox_receipt(frame, state, authenticated).await
         }
+        "inbox.drop" => handle_inbox_drop(frame, state, authenticated),
         "mailbox.outbox.list" => handle_outbox_list(frame, state, authenticated).await,
         "mailbox.ttl.extend" => {
             handle_extend(frame, state, authenticated, op_nonce_hex, challenges).await
@@ -1044,6 +1045,7 @@ async fn handle_session_auth(
         "type": "session.ready",
         "identity_wire": norm,
         "op_nonce_hex": op_nonce_hex_val,
+        "features": ["inbox.drop"],
         "policy": {
             "type": "policy.limits",
             "min_ttl_secs": state.policy.min_ttl_secs,
@@ -1174,13 +1176,11 @@ async fn push_quota_warning(state: &Arc<WsState>, sender: &str, quota: &QuotaSta
         .await;
 }
 
-/// `inbox.ack`, `inbox.read` and `inbox.played`: the recipient says how far a message got.
-/// The sender hears of it once, and once more if the signature comes only later.
-async fn handle_inbox_receipt(
-    frame: Value,
-    state: &Arc<WsState>,
-    authenticated: &Option<String>,
-) -> Result<Option<Value>, DeliveryError> {
+/// The recipient's identity, and which message of which sender a frame is about.
+fn inbox_message<'a>(
+    frame: &Value,
+    authenticated: &'a Option<String>,
+) -> Result<(&'a String, String, String), DeliveryError> {
     let session = authenticated
         .as_ref()
         .ok_or_else(|| DeliveryError::Unauthorized("session not ready".into()))?;
@@ -1195,6 +1195,28 @@ async fn handle_inbox_receipt(
         .and_then(|v| v.as_str())
         .ok_or_else(|| DeliveryError::BadRequest("missing sender_wire".into()))?;
     let sender = crate::identity::normalize_identity_wire(sender_wire)?;
+    Ok((session, message_id, sender))
+}
+
+/// `inbox.drop`: the recipient doesn't want the message. The sender hears nothing.
+fn handle_inbox_drop(
+    frame: Value,
+    state: &Arc<WsState>,
+    authenticated: &Option<String>,
+) -> Result<Option<Value>, DeliveryError> {
+    let (session, message_id, sender) = inbox_message(&frame, authenticated)?;
+    state.store.drop_contents(session, &message_id, &sender)?;
+    Ok(Some(json!({ "type": "inbox.drop.ok", "message_id": message_id })))
+}
+
+/// `inbox.ack`, `inbox.read` and `inbox.played`: the recipient says how far a message got.
+/// The sender hears of it once, and once more if the signature comes only later.
+async fn handle_inbox_receipt(
+    frame: Value,
+    state: &Arc<WsState>,
+    authenticated: &Option<String>,
+) -> Result<Option<Value>, DeliveryError> {
+    let (session, message_id, sender) = inbox_message(&frame, authenticated)?;
 
     let store = &state.store;
     let (reached, push_type, at_field, ok_type) = match frame["type"].as_str() {
