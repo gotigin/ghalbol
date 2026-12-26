@@ -926,27 +926,20 @@ fn expand_conversation_keys(app_namespace: &str, conversation_keys: &[String]) -
     out.into_iter().collect()
 }
 
-fn load_merged_unlocked(
-    app_namespace: &str,
-    conversation_keys: &[String],
-    match_inbound_from_peer_id: Option<&str>,
-    path: &Path,
-) -> Result<Vec<StoredChatLine>, TranscriptStoreError> {
-    let all = read_root_unlocked(path)?;
-    Ok(merged_lines(
-        &all,
-        app_namespace,
-        conversation_keys,
-        match_inbound_from_peer_id,
-    ))
-}
-
 /// Every chat, read and decrypted once. A pass over several chats then takes each one's lines from
 /// this, instead of reading the file again for every chat.
 pub(crate) fn read_chats(app_namespace: &str) -> Result<Value, TranscriptStoreError> {
     let path = resolve_transcript_path(app_namespace)?;
+    if let Some(all) = read_at_once(&path) {
+        return Ok(all);
+    }
     let _guard = TranscriptIoGuard::acquire(&path)?;
     read_root_unlocked(&path)
+}
+
+fn read_at_once(path: &Path) -> Option<Value> {
+    let json = chats_document(path).read_at_once(&local_store::current_key().ok()?)?;
+    serde_json::from_slice(&json).ok()
 }
 
 /// The lines of one chat, from chats already read with [`read_chats`].
@@ -1006,7 +999,7 @@ pub(crate) fn merged_lines(
     dedupe_lines(by_mid.into_values().chain(no_mid.into_values()).collect())
 }
 
-/// Same merge buckets [`load_merged_unlocked`] dedupes — block re-append under an alternate key.
+/// Same merge buckets [`load_merged`] dedupes — block re-append under an alternate key.
 fn message_id_in_merged_threads(
     app_namespace: &str,
     conversation_key: &str,
@@ -1040,14 +1033,12 @@ pub fn load_merged(
     conversation_keys: &[String],
     match_inbound_from_peer_id: Option<&str>,
 ) -> Result<Vec<StoredChatLine>, TranscriptStoreError> {
-    let path = resolve_transcript_path(app_namespace)?;
-    let _guard = TranscriptIoGuard::acquire(&path)?;
-    load_merged_unlocked(
+    Ok(merged_lines(
+        &read_chats(app_namespace)?,
         app_namespace,
         conversation_keys,
         match_inbound_from_peer_id,
-        &path,
-    )
+    ))
 }
 
 /// What the outgoing text `message_id` is about, if anything.
@@ -2218,6 +2209,27 @@ mod tests {
         let none = thread_view_limited(ns, &[pk.to_string()], None, None).unwrap();
         assert_eq!(none.lines.len(), 5);
         assert!(!none.has_more);
+    }
+
+    #[test]
+    fn reading_does_not_wait_for_a_save() {
+        use crate::storage::{StorageConfig, create_or_unlock_identity_v1};
+
+        let _iso = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let td = tempfile::TempDir::new().unwrap();
+        crate::app_paths::configure_android_data_directory(td.path().to_str().unwrap());
+        let ns = "dev.transcript.busy";
+        let cfg = StorageConfig::new(ns).with_override_data_dir(td.path());
+        create_or_unlock_identity_v1(&cfg, "pw").unwrap();
+        assert!(append_if_new(ns, "asha", line("a", Some("m1"), "hello", 1000)).unwrap());
+        let (_saving, _) = TranscriptIoGuard::for_namespace(ns).unwrap();
+        let (done, read) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            done.send(load_merged(ns, &["asha".to_string()], None).unwrap().len())
+        });
+        assert_eq!(read.recv_timeout(std::time::Duration::from_secs(5)), Ok(1));
     }
 
     #[test]

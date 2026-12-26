@@ -581,28 +581,26 @@ pub fn list_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, ContactsE
 
 /// Every entry in the store, removed contacts too.
 pub(crate) fn stored_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, ContactsError> {
-    let (_guard, path) = ContactsIoGuard::for_namespace(app_namespace)?;
-    let mut all = read_all(&path)?;
-    let mut dirty = false;
-    {
-        let list = all.entry(app_namespace.to_string()).or_default();
-        for c in list.iter_mut() {
-            if !c.has_public_key() {
-                continue;
-            }
-            if let Ok(norm) = normalize_contact_identity_wire(c.public_key_hex.trim()) {
-                if norm != c.public_key_hex {
-                    c.public_key_hex = norm;
-                    dirty = true;
+    let path = contacts_v1_path(&storage_config_for_namespace(app_namespace))?;
+    let mut all = match read_at_once(&path) {
+        Some(all) => all,
+        None => {
+            let _guard = ContactsIoGuard::acquire(&path)?;
+            read_all(&path)?
+        }
+    };
+    let mut list = all.remove(app_namespace).unwrap_or_default();
+    if list.iter().any(|c| usual_wire(c).is_some()) {
+        list = with_store(app_namespace, |_, mut all| {
+            let list = all.entry(app_namespace.to_string()).or_default();
+            for c in list.iter_mut() {
+                if let Some(wire) = usual_wire(c) {
+                    c.public_key_hex = wire;
                 }
             }
-        }
+            Ok((list.clone(), all))
+        })?;
     }
-    if dirty {
-        write_all(&path, &all)?;
-        bump_change();
-    }
-    let mut list = all.get(app_namespace).cloned().unwrap_or_default();
     list.sort_by(|a, b| {
         let ta = a
             .last_message_at_ms
@@ -617,6 +615,21 @@ pub(crate) fn stored_contacts(app_namespace: &str) -> Result<Vec<SavedContact>, 
         tb.cmp(&ta)
     });
     Ok(list)
+}
+
+/// The usual spelling of a contact's public key, if it is saved in another one.
+fn usual_wire(c: &SavedContact) -> Option<String> {
+    if !c.has_public_key() {
+        return None;
+    }
+    normalize_contact_identity_wire(c.public_key_hex.trim())
+        .ok()
+        .filter(|wire| *wire != c.public_key_hex)
+}
+
+fn read_at_once(path: &Path) -> Option<HashMap<String, Vec<SavedContact>>> {
+    let json = contacts_document(path).read_at_once(&local_store::current_key().ok()?)?;
+    parse_contacts_map(std::str::from_utf8(&json).ok()?)
 }
 
 /// The blocked contacts as last read. Kept for every message, file piece and connection that asks.
@@ -1160,6 +1173,18 @@ mod tests {
         let key = local_store::current_key().unwrap();
         fs::remove_file(contacts_document(path).sealed_path(&key)).unwrap();
         json
+    }
+
+    #[test]
+    fn reading_does_not_wait_for_a_save() {
+        let iso = Isolate::new();
+        let ns = "test.contacts.busy";
+        create_or_unlock_identity_v1(&iso.cfg(ns), "river lamp").unwrap();
+        merge_discovered_peer_id(ns, REMOTE_PK, "").unwrap();
+        let (_saving, _) = ContactsIoGuard::for_namespace(ns).unwrap();
+        let (done, read) = std::sync::mpsc::channel();
+        std::thread::spawn(move || done.send(stored_contacts(ns).unwrap().len()));
+        assert_eq!(read.recv_timeout(std::time::Duration::from_secs(5)), Ok(1));
     }
 
     #[test]

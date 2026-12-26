@@ -808,6 +808,14 @@ pub fn save_drafts(
     crate::drafts::save(&cfg(app_namespace), drafts)
 }
 
+/// Like [`save_drafts`], in the background: for the window, which must not wait for the disk.
+pub fn save_drafts_soon(
+    app_namespace: &str,
+    drafts: std::collections::HashMap<String, String>,
+) -> Result<(), String> {
+    crate::drafts::save_soon(&cfg(app_namespace), drafts)
+}
+
 /// The line for a voice note of this length, in the chat list and in the chat.
 pub fn voice_line(duration_ms: u32) -> String {
     crate::voice_msg_v1::voice_preview(duration_ms)
