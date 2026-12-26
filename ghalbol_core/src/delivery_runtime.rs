@@ -2192,6 +2192,84 @@ mod tests {
         crate::app_paths::clear_test_data_directory();
     }
 
+    /// Against a mailbox server in this process: a chat with unread messages is opened, and a new
+    /// message comes in while its read receipts go out.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_new_message_does_not_wait_for_the_read_receipts_of_older_ones() {
+        const NS: &str = "dev.delivery.receipts_wait";
+        let _storage = crate::app_paths::test_storage_isolation_lock()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        let _serial = outbox_test_lock();
+        let state = ghalbol_delivery::AppState::new_in_memory(Default::default()).unwrap();
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("ws://{}/v1/ws", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, ghalbol_delivery::app(state)).await });
+
+        let identity = || crate::create_keystore_v1("pw", None).unwrap().1;
+        let (a, b) = (identity(), identity());
+        let (a_wire, b_wire) = (a.identity_wire(), b.identity_wire());
+        let (a_dir, b_dir) = (tempfile::TempDir::new().unwrap(), tempfile::TempDir::new().unwrap());
+        let device = |dir: &tempfile::TempDir, who: &crate::DecryptedIdentity, contact: &str| {
+            crate::app_paths::configure_android_data_directory(dir.path().to_str().unwrap());
+            crate::set_p2p_handler_context(NS);
+            crate::session_runtime::install_unlocked_identity(who.clone()).unwrap();
+            if crate::contacts_v1::find_by_public_key(NS, contact).unwrap().is_none() {
+                crate::host::add_contact(NS, contact, None).unwrap();
+            }
+        };
+        let rows = |peer: &str| load_merged(NS, &[peer.to_string()], None).unwrap();
+        let send = async |text: &str| {
+            device(&a_dir, &a, &b_wire);
+            crate::host::send_text(&b_wire, text).unwrap();
+            for _ in 0..100 {
+                if rows(&b_wire).iter().all(|r| r.delivery != "pending") {
+                    break;
+                }
+                tokio::task::spawn_blocking(delivery_outbox_upkeep).await.unwrap();
+                tokio::time::sleep(Duration::from_millis(200)).await;
+            }
+            assert!(rows(&b_wire).iter().all(|r| r.delivery != "pending"));
+            device(&b_dir, &b, &a_wire);
+        };
+        set_delivery_url(Some(&url));
+        for text in ["one", "two", "three"] {
+            send(text).await;
+        }
+        let mut session = connect_and_auth(&url, &b, None).await.unwrap();
+        while let Ok(frame) = tokio::time::timeout(Duration::from_secs(2), session.recv_push()).await {
+            handle_push_frame(&b, &mut session, &frame.unwrap().unwrap()).await;
+        }
+        assert_eq!(rows(&a_wire).len(), 3);
+        send("new").await;
+
+        crate::host::set_app_visible(true);
+        crate::host::set_open_room(Some(&a_wire));
+        let receipts = || rows(&a_wire).iter().filter(|r| r.read_ack_sent).count();
+        delivery_read_ack_upkeep(&b, &mut session).await;
+        assert_eq!(receipts(), 1, "the new message came with the answer to the first receipt");
+        assert!(session.mail_waits());
+        let frame = session.recv_push().await.unwrap().unwrap();
+        handle_push_frame(&b, &mut session, &frame).await;
+        assert_eq!(rows(&a_wire).len(), 4);
+        for _ in 0..5 {
+            while session.mail_waits() {
+                let frame = session.recv_push().await.unwrap().unwrap();
+                handle_push_frame(&b, &mut session, &frame).await;
+            }
+            delivery_read_ack_upkeep(&b, &mut session).await;
+        }
+        assert_eq!(receipts(), 4, "the others follow");
+
+        crate::host::set_open_room(None);
+        crate::host::set_app_visible(false);
+        set_delivery_url(None);
+        clear_delivery_outbox_in_flight();
+        crate::session_runtime::lock_identity();
+        crate::dm_event_handler::clear_p2p_handler_context();
+        crate::app_paths::clear_test_data_directory();
+    }
+
     /// Against a mailbox server in this process: what is taken back before the other device fetched
     /// it leaves nothing there; what was fetched is shown as deleted on both.
     #[tokio::test(flavor = "multi_thread")]

@@ -397,6 +397,10 @@ async fn drain_pending_read_acks(ident: &crate::DecryptedIdentity, session: &mut
         .unwrap_or_default();
     let now = now_ms();
     for item in pending {
+        if session.mail_waits() {
+            // A chat with hundreds of unread messages takes a while; new mail goes first.
+            return;
+        }
         match read_ack_drain_action(&item, now) {
             ReadAckDrainAction::SkipRateLimit | ReadAckDrainAction::SkipWait | ReadAckDrainAction::Drop => {}
             ReadAckDrainAction::Send => {
@@ -829,8 +833,13 @@ mod tests {
             for mid in [mids[0], mids[2]] {
                 session.inbox_ack(&me, mid, &sender).await.unwrap();
             }
-            drain_pending_read_acks(&me, &mut session).await;
-            drain_pending_read_acks(&me, &mut session).await;
+            for _ in 0..2 {
+                // The worker takes what came in before it sends receipts.
+                while session.mail_waits() {
+                    session.recv_push().await.unwrap();
+                }
+                drain_pending_read_acks(&me, &mut session).await;
+            }
             let list = from.mailbox_list(true).await.unwrap();
             for row in list["rows"].as_array().unwrap() {
                 let reached = if row["message_id"] == mids[1] { "queued" } else { "read" };

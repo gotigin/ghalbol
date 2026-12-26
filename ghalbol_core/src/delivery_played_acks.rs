@@ -190,6 +190,9 @@ async fn drain_pending_played_acks(ident: &crate::DecryptedIdentity, session: &m
         .unwrap_or_default();
     let now = now_ms();
     for item in pending {
+        if session.mail_waits() {
+            return;
+        }
         if now < item.next_try_at_ms {
             continue;
         }
