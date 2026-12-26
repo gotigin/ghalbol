@@ -15,6 +15,9 @@ pub trait AudioCodec: Send {
     /// Encode exactly [`FRAME_SAMPLES`] i16 samples into a codec payload.
     fn encode(&mut self, pcm: &[i16]) -> Result<Vec<u8>, String>;
 
+    /// With as few bytes as speech needs, or with the usual quality.
+    fn set_small(&mut self, _small: bool) {}
+
     /// Decode one frame into `out` (cleared first). Lost frames never get here: the receive
     /// buffer conceals them (`jitter.rs`).
     fn decode(&mut self, payload: &[u8], out: &mut Vec<i16>) -> Result<(), String>;
@@ -22,6 +25,9 @@ pub trait AudioCodec: Send {
 
 /// Max Opus packet size we emit per 20 ms frame (generous upper bound).
 const OPUS_MAX_PACKET: usize = 1500;
+
+/// Enough to understand speech well.
+const SMALL_BPS: u32 = 16_000;
 
 /// Opus encoder (Voip mode, in-band FEC) — production TX codec.
 pub struct OpusEncoderCodec {
@@ -58,6 +64,11 @@ impl AudioCodec for OpusEncoderCodec {
             .encode(pcm, &mut self.buf)
             .map_err(|e| format!("opus encode: {e}"))?;
         Ok(self.buf[..n].to_vec())
+    }
+
+    fn set_small(&mut self, small: bool) {
+        use ropus::Bitrate;
+        let _ = self.enc.set_bitrate(if small { Bitrate::Bits(SMALL_BPS) } else { Bitrate::Auto });
     }
 
     fn decode(&mut self, _payload: &[u8], _out: &mut Vec<i16>) -> Result<(), String> {
@@ -112,6 +123,36 @@ mod tests {
         let pcm = vec![0i16; FRAME_SAMPLES];
         let payload = enc.encode(&pcm).expect("encode");
         assert!(payload.len() <= OPUS_MAX_PACKET);
+    }
+
+    #[test]
+    fn small_voice_takes_few_bytes_and_goes_back() {
+        let mut enc = OpusEncoderCodec::new().expect("encoder");
+        let mut n = 0u32;
+        // Bytes of one second of a changing tone.
+        let mut second = |enc: &mut OpusEncoderCodec| -> usize {
+            (0..50)
+                .map(|_| {
+                    let pcm: Vec<i16> = (0..FRAME_SAMPLES)
+                        .map(|_| {
+                            n += 1;
+                            let t = n as f32 / SAMPLE_RATE_HZ as f32;
+                            ((t * 1400.0).sin() * (t * 9000.0).sin() * (t * 20.0).sin() * 9000.0) as i16
+                        })
+                        .collect();
+                    enc.encode(&pcm).expect("encode").len()
+                })
+                .sum()
+        };
+        let usual = second(&mut enc);
+        enc.set_small(true);
+        second(&mut enc);
+        let small = second(&mut enc);
+        assert!(small <= 3_000 && small * 2 < usual, "{small} of {usual}");
+        enc.set_small(false);
+        second(&mut enc);
+        let again = second(&mut enc);
+        assert!(again * 2 > small * 3, "{again} after {small}");
     }
 
     #[test]

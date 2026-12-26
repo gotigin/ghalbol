@@ -116,6 +116,8 @@ pub struct AdaptiveQuality {
     delivered_bps: Option<u32>,
     /// Every picture is sent twice.
     twice: bool,
+    /// Best step that our server has room for.
+    server_tier: usize,
 }
 
 impl AdaptiveQuality {
@@ -140,6 +142,7 @@ impl AdaptiveQuality {
             encode_due: None,
             delivered_bps: None,
             twice: false,
+            server_tier: 0,
         }
     }
 
@@ -211,9 +214,21 @@ impl AdaptiveQuality {
         self.twice = twice;
     }
 
-    /// The best step that the path and the devices allow.
+    /// Call once per tick with the most that our server wants to pass on, where the video goes
+    /// through it.
+    pub fn note_server_limit(&mut self, bps: Option<u32>) {
+        let fits = |t: &Tier| bps.is_none_or(|bps| t.bitrate_bps <= bps);
+        self.server_tier = TIERS.iter().position(fits).unwrap_or(TIERS.len() - 1);
+    }
+
+    /// The best step that the path and the server allow.
+    fn path_tier(&self) -> usize {
+        self.server_tier.max(if self.twice { TWICE_TIER } else { 0 })
+    }
+
+    /// The best step that also the devices allow.
     fn best_tier(&self) -> usize {
-        self.device_tier.max(if self.twice { TWICE_TIER } else { 0 })
+        self.device_tier.max(self.path_tier())
     }
 
     /// Call once per tick with whether our encoder or the peer's decoder is behind.
@@ -256,8 +271,8 @@ impl AdaptiveQuality {
             self.probing = false;
             return Some(self.log_tier_change());
         }
-        if self.twice && self.tier_idx < TWICE_TIER {
-            self.tier_idx = TWICE_TIER;
+        if self.tier_idx < self.path_tier() {
+            self.tier_idx = self.path_tier();
             self.path_clear_ticks = 0;
             self.probing = false;
             return Some(self.log_tier_change());
@@ -415,6 +430,24 @@ mod tests {
             q.note_device(false);
             run(&mut q, 0, 1);
         }
+        assert_eq!(q.tier(), TIERS[0]);
+    }
+
+    #[test]
+    fn a_server_that_saves_gets_a_smaller_picture() {
+        let mut q = AdaptiveQuality::new();
+        run(&mut q, 0, 40);
+        q.note_server_limit(Some(500_000));
+        run(&mut q, 0, 1);
+        assert_eq!(q.tier().bitrate_bps, 500_000);
+        run(&mut q, 0, 200);
+        assert_eq!(q.tier().bitrate_bps, 500_000);
+        q.note_server_limit(Some(50_000));
+        run(&mut q, 0, 1);
+        assert_eq!(q.tier(), TIERS[TIERS.len() - 1]);
+        // On a direct path there is no limit.
+        q.note_server_limit(None);
+        run(&mut q, 0, 400);
         assert_eq!(q.tier(), TIERS[0]);
     }
 

@@ -14,6 +14,7 @@
 
 use std::collections::HashMap;
 use std::net::SocketAddr;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
@@ -147,6 +148,8 @@ struct Pairs {
 pub struct Relay {
     secret: [u8; 32],
     started: Instant,
+    /// Nothing is passed on: what may still be spent is for the bridges ([`crate::traffic`]).
+    stopped: AtomicBool,
     /// Its own lock: a flood of packets must not hold up the bridges.
     pairs: Mutex<Pairs>,
 }
@@ -196,6 +199,7 @@ impl Default for Relay {
         Self {
             secret,
             started: Instant::now(),
+            stopped: AtomicBool::new(false),
             pairs: Mutex::new(Pairs {
                 next: 0,
                 pairs: HashMap::new(),
@@ -255,7 +259,14 @@ impl Relay {
         Some(RelayPlace { relay: Arc::clone(self), key })
     }
 
+    pub fn stop(&self, stopped: bool) {
+        self.stopped.store(stopped, Ordering::Relaxed);
+    }
+
     pub fn on_packet(&self, packet: &[u8], from: SocketAddr) -> Action {
+        if self.stopped.load(Ordering::Relaxed) {
+            return Action::Drop;
+        }
         if packet.len() == JOIN_LEN && packet.starts_with(JOIN_MAGIC) {
             return self.join(packet, from);
         }

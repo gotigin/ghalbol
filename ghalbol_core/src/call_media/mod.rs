@@ -137,6 +137,11 @@ impl MediaEngine {
         Self::new(key, local_is_a, encoder, decoder)
     }
 
+    /// Send with as few bytes as speech needs, or with the usual quality.
+    pub fn set_small(&mut self, small: bool) {
+        self.encoder.set_small(small);
+    }
+
     /// Capture path: encode + seal one 20 ms PCM frame into wire bytes to send.
     pub fn on_capture(&mut self, pcm: &[i16]) -> Result<Vec<u8>, String> {
         let payload = self.encoder.encode(pcm)?;

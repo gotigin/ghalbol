@@ -188,6 +188,7 @@ pub async fn run_video_session(
     let mut adaptive = AdaptiveQuality::new();
     let mut logged_first = false;
     let mut was_udp = false;
+    let mut voice_only = false;
     // A picture was skipped because the encoder had not finished the one before.
     let mut encoder_busy = false;
     let stats = Arc::new(std::sync::Mutex::new(PictureStats::new()));
@@ -245,7 +246,8 @@ pub async fn run_video_session(
                             &call_id,
                             i420_downscale_max_edge(&frame, PREVIEW_MAX_EDGE),
                         );
-                        if controls.unanswered.load(Ordering::Relaxed)
+                        if voice_only
+                            || controls.unanswered.load(Ordering::Relaxed)
                             || !engine.can_send()
                             || controls.backlog.oldest() > MAX_BACKLOG
                             || !adaptive.should_encode_frame(std::time::Instant::now())
@@ -350,6 +352,14 @@ pub async fn run_video_session(
                     engine.delivered_bps(),
                 );
                 adaptive.note_twice(crate::call_direct::sends_twice(&call_id));
+                let direct = crate::call_direct::is_direct(&call_id);
+                adaptive.note_server_limit(
+                    crate::call_servers::video_limit_bps().filter(|_| !direct),
+                );
+                let only_voice = !direct && crate::call_servers::voice_only();
+                if std::mem::replace(&mut voice_only, only_voice) && !only_voice {
+                    controls.force_keyframe.store(true, Ordering::Relaxed);
+                }
                 adaptive.note_device(std::mem::take(&mut encoder_busy) || engine.peer_behind());
                 note(&|s| s.log_if_due(&call_id));
                 if let Some(tier) = adaptive.tick() {

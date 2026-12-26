@@ -14,14 +14,18 @@ mod json_extract;
 mod limits;
 mod presence;
 pub mod relay;
+mod relays;
 mod routes;
 mod session;
+mod traffic;
 
 pub use auth::{registration_challenge_bytes, registration_message_digest};
 pub use bridge_auth::bridge_request_bytes;
 pub use bridge::BridgeRegistry;
 pub use config::ServerConfig;
 pub use error::ServerError;
+pub use relays::{Place, Relays};
+pub use traffic::{Level, Traffic};
 pub use identity::MAX_IDENTITY_PARAM_LEN;
 pub use limits::HEARTBEAT_MAX_HITS;
 pub use session::session_challenge_bytes;
@@ -55,10 +59,12 @@ pub struct AppState {
 impl AppState {
     fn assemble(config: ServerConfig, presence: PresenceStore) -> Self {
         let (shutdown_tx, shutdown_rx) = watch::channel(false);
+        let bridge = BridgeRegistry::from_env()
+            .with(Relays::new(&config), Traffic::new(config.month_bytes, config.extra_bytes));
         Self {
             config,
             presence: Arc::new(presence),
-            bridge: BridgeRegistry::from_env(),
+            bridge,
             shutdown_tx,
             _shutdown_rx: shutdown_rx,
         }

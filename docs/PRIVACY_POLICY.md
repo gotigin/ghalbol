@@ -33,7 +33,7 @@ This Privacy Policy explains how the Ghal Bol mobile and desktop applications (�
 
 ## Who this applies to
 
-This policy applies to anyone who installs or uses Ghal Bol and, where relevant, to data processed by the servers we operate for it (`https://coord.ghalbol.com` and the delivery server). The app we publish uses only those servers. If you build the app yourself from its source code and point it at other servers, their operator’s practices apply to what is sent there.
+This policy applies to anyone who installs or uses Ghal Bol and, where relevant, to data processed by the servers we operate for it (`https://coord.ghalbol.com`, the delivery server and, where we run some, further servers that only pass on calls). The app we publish uses only those servers. If you build the app yourself from its source code and point it at other servers, their operator’s practices apply to what is sent there.
 
 ---
 
@@ -119,6 +119,8 @@ When your app is online and registered, the server may store:
 Registration uses a **challenge–response**: you sign a server nonce with your private key so only the holder of that identity can register that public key. The current app no longer registers your IP address, so nobody can look it up there. It signs in with your public key to make and receive calls.
 
 **Retention:** Presence records are **ephemeral**. Entries expire after heartbeats stop (short TTL; stale peers are purged). There is **no** message archive on the server. The server does not log who asked for whom.
+
+**Nearest server:** Where we run more than one server for calls, versions of the app that support this measure how many milliseconds away each one is and tell the coordination server, so that a call can go through the one nearest to both people. These times are not stored on disk and expire after 12 hours.
 
 **Who can ask:** Only a device that has signed in with its own identity can ask whether a given public key is online. There is no list of people who are online.
 

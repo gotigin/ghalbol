@@ -90,6 +90,7 @@ pub struct MediaControls {
     pub frames_sent: Arc<AtomicU64>,
     /// Sealed frames opened from the transport (observable by FFI/logs).
     pub frames_received: Arc<AtomicU64>,
+    pub call_id: Arc<str>,
 }
 
 impl MediaControls {
@@ -123,6 +124,7 @@ pub async fn run_media_session(
     report.reset();
     let mut out = Vec::with_capacity(FRAME_SAMPLES);
     let silence = vec![0i16; FRAME_SAMPLES];
+    let mut small = false;
     let mut aec = super::aec::CallAec::new();
     let frame_time = Duration::from_millis(super::FRAME_MS as u64);
     // When the next frame of each is due, and when we stop waiting for it.
@@ -234,7 +236,13 @@ pub async fn run_media_session(
                 speaker_gap.take_ms(),
                 wire_gap.take_ms(),
             )),
-            _ = stop_poll.tick() => {}
+            _ = stop_poll.tick() => {
+                let only_voice = crate::call_servers::voice_only()
+                    && !crate::call_direct::is_direct(&controls.call_id);
+                if std::mem::replace(&mut small, only_voice) != only_voice {
+                    engine.set_small(only_voice);
+                }
+            }
         }
     }
     log_audio_info(engine.receive_report());

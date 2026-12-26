@@ -544,31 +544,35 @@ pub(crate) async fn open_wan_session(
         "bridge",
         format!("wan call bridge requesting call_id={cid}"),
     );
-    let peer_hex_b = peer_hex.clone();
-    let cid_b = cid.clone();
-    let bridge = match tokio::task::spawn_blocking(move || {
-        bridge_request_for_call(&peer_hex_b, &cid_b)
-    })
-    .await
-    {
-        Ok(Ok(b)) => b,
-        Ok(Err(e)) => {
-            native_log::warn(
-                "bridge",
-                format!("wan call bridge request failed: {e}"),
-            );
-            return;
+    let connect = async {
+        let ask = async |main_server| {
+            let (peer_hex, cid) = (peer_hex.clone(), cid.clone());
+            let ask = move || bridge_request_for_call(&peer_hex, &cid, main_server);
+            tokio::task::spawn_blocking(ask)
+                .await
+                .unwrap_or_else(|e| Err(e.to_string()))
+                .map_err(|e| format!("request: {e}"))
+        };
+        // caller = Noise initiator
+        let open = |bridge| {
+            let (reg, sess) = (Arc::clone(&reg), Arc::clone(&sess));
+            connect_bridge_session(reg, sess, id.clone(), ev.clone(), pw.clone(), bridge, true)
+        };
+        let bridge = ask(false).await?;
+        if !bridge.meeting.elsewhere {
+            return open(bridge).await;
         }
-        Err(e) => {
-            native_log::warn(
-                "bridge",
-                format!("wan call bridge request task: {e}"),
-            );
-            return;
+        // One of the two may not get through to that server.
+        match tokio::time::timeout(ELSEWHERE_LIMIT, open(bridge)).await {
+            Ok(Ok(())) => return Ok(()),
+            Ok(Err(e)) => native_log::warn("bridge", format!("other call server: {e}")),
+            Err(_) => native_log::info("bridge", "nobody at the other call server".to_string()),
         }
+        if writer_open_for_peer(&reg.writers, &pw) {
+            return Ok(());
+        }
+        open(ask(true).await?).await
     };
-    // caller = Noise initiator
-    let connect = connect_bridge_session(reg, sess, id, ev, pw, bridge, true);
     // One that began on the network from before would only fail after seconds.
     let stuck = async {
         NETWORK_CHANGED.notified().await;
@@ -584,6 +588,9 @@ pub(crate) async fn open_wan_session(
         }
     }
 }
+
+/// How long the peer may take to come to a server other than coord. Then both meet on coord itself.
+const ELSEWHERE_LIMIT: std::time::Duration = std::time::Duration::from_secs(8);
 
 /// Dial the public TCP addresses the peer registered, if any.
 async fn dial_published_addrs(

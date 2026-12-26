@@ -15,7 +15,7 @@ use tokio_tungstenite::{
 };
 
 use super::bridge_client::{
-    relay_udp_port, validate_bridge_connect_url, validate_bridge_id, validate_bridge_token, BridgeRequestResult,
+    validate_bridge_id, validate_bridge_token, BridgeRequestResult, Meeting,
 };
 use super::types::session_peer_from_identity_wire;
 use super::peer_session::{PeerSessionRegistry, start_session_io};
@@ -27,7 +27,7 @@ use crate::p2p::native_log;
 
 /// Coord client for bridge HTTP: the live coord list (already policy-filtered), else the
 /// development-only `GHALBOL_COORD_URL` / `GHALBOL_COORD_BASE` overrides (ignored in production).
-fn bridge_coord_client() -> Result<CoordHttpClient, String> {
+pub(crate) fn bridge_coord_client() -> Result<CoordHttpClient, String> {
     use crate::endpoint_guard::override_env;
     let base = crate::coord_runtime::coord_base_urls()
         .into_iter()
@@ -63,11 +63,12 @@ pub struct BridgePendingItem {
     pub call_id: String,
     pub caller_identity_wire: String,
     pub token: String,
-    pub connect_url: String,
-    pub relay_udp_port: Option<u16>,
+    pub meeting: Meeting,
 }
 
 const WS_CONNECT_TIMEOUT: Duration = Duration::from_secs(12);
+/// To another server than coord. After that the bridge is asked for again, on coord itself.
+const WS_CONNECT_TIMEOUT_ELSEWHERE: Duration = Duration::from_secs(5);
 const WS_DIAL_ATTEMPT_TIMEOUT: Duration = Duration::from_secs(4);
 /// Match coord `MAX_WS_MESSAGE_BYTES` — drop hostile frames before duplex fill.
 const MAX_BRIDGE_CLIENT_FRAME_BYTES: usize = 8 * 1024 * 1024;
@@ -132,7 +133,24 @@ fn tcp_of(ws: &BridgeWs) -> Option<&TcpStream> {
 ///
 /// Also returns the server's address, but not when the way there hides ours (SOCKS): then nothing
 /// else may go to the server directly either.
-async fn open_bridge_ws(url: &str) -> Result<(BridgeWs, Option<SocketAddr>), String> {
+async fn open_bridge_ws(url: &str, meeting: &Meeting) -> Result<(BridgeWs, Option<SocketAddr>), String> {
+    let (longest, elsewhere) = match meeting.elsewhere {
+        true => (WS_CONNECT_TIMEOUT_ELSEWHERE, true),
+        false => (WS_CONNECT_TIMEOUT, false),
+    };
+    let opened = tokio::time::timeout(longest, dial_bridge_ws(url, elsewhere))
+        .await
+        .unwrap_or_else(|_| Err("timed out".to_string()));
+    if opened.is_err() && elsewhere {
+        crate::call_servers::note_failed(url);
+    }
+    opened
+}
+
+async fn dial_bridge_ws(
+    url: &str,
+    elsewhere: bool,
+) -> Result<(BridgeWs, Option<SocketAddr>), String> {
     if crate::reachability::ws_connect_prefer_socks_first() {
         if let Some(socks) = crate::reachability::alternate_socks_for_dial().await {
             if let Ok(ws) = open_bridge_ws_via_socks(url, socks).await {
@@ -176,6 +194,10 @@ async fn open_bridge_ws(url: &str) -> Result<(BridgeWs, Option<SocketAddr>), Str
             }
         }
     }
+    // One of the other servers may just be down: that says nothing about the way to coord.
+    if elsewhere {
+        return Err(last);
+    }
     if crate::reachability::on_direct_transport_failed_async(last.clone(), Some(host.clone())).await
     {
         match crate::reachability::ensure_alternate_socks_async().await {
@@ -205,7 +227,7 @@ pub async fn connect_bridge_session(
     bridge: BridgeRequestResult,
     noise_initiator: bool,
 ) -> Result<(), String> {
-    let url = bridge_ws_url(&bridge.connect_url, &bridge.bridge_id, &bridge.token);
+    let url = bridge_ws_url(&bridge.meeting.connect_url, &bridge.bridge_id, &bridge.token);
     native_log::info(
         "bridge",
         format!(
@@ -219,11 +241,10 @@ pub async fn connect_bridge_session(
             }
         ),
     );
-    let (ws, server) = tokio::time::timeout(WS_CONNECT_TIMEOUT, open_bridge_ws(&url))
+    crate::call_servers::note_video_limit(bridge.meeting.video_kbps);
+    let (ws, server) = open_bridge_ws(&url, &bridge.meeting)
         .await
-        .map_err(|_| "bridge ws connect timeout".to_string())?
-        .map_err(|e| {
-            let msg = e.to_string();
+        .map_err(|msg| {
             if crate::coord::ws_refusal_status(&msg) == Some(400) {
                 format!(
                     "bridge ws connect: {msg} (nginx must proxy Upgrade/Connection for /v1/bridge/connect — see ghalbol_coord/deploy/nginx-coord.conf)"
@@ -308,7 +329,7 @@ pub async fn connect_bridge_session(
         relay_ws_out.abort();
         return Err("bridge noise session not established".into());
     }
-    if let Some((server, port)) = server.zip(bridge.relay_udp_port) {
+    if let Some((server, port)) = server.zip(bridge.meeting.relay_udp_port) {
         let server = SocketAddr::new(server.ip(), port);
         let held = crate::call_relay::hold(&peer_watch, server, &bridge.bridge_id, &bridge.token);
         *relay.lock().unwrap_or_else(|e| e.into_inner()) = Some(held);
@@ -329,13 +350,11 @@ pub(crate) fn bridge_pending_item_from_json(
     let call_id = item.get("call_id")?.as_str()?;
     let caller_identity_wire = item.get("caller_identity_wire")?.as_str()?;
     let token = item.get("token")?.as_str()?;
-    let connect_url = item.get("connect_url")?.as_str()?;
     validate_bridge_id(bridge_id).ok()?;
     validate_bridge_token(token).ok()?;
-    if let Err(e) = validate_bridge_connect_url(connect_url, coord_base) {
-        native_log::warn("bridge", format!("pending bridge dropped: {e}"));
-        return None;
-    }
+    let meeting = Meeting::read(item, coord_base)
+        .inspect_err(|e| native_log::warn("bridge", format!("pending bridge dropped: {e}")))
+        .ok()?;
     let call_id = call_id.trim();
     if call_id.is_empty() || call_id.len() > MAX_BRIDGE_CALL_ID_LEN {
         return None;
@@ -350,8 +369,7 @@ pub(crate) fn bridge_pending_item_from_json(
         call_id: call_id.to_string(),
         caller_identity_wire,
         token: token.trim().to_string(),
-        connect_url: connect_url.trim().to_string(),
-        relay_udp_port: relay_udp_port(item),
+        meeting,
     })
 }
 
@@ -397,8 +415,7 @@ pub async fn accept_bridge_pending(
     let bridge = BridgeRequestResult {
         bridge_id: pending.bridge_id,
         token: pending.token,
-        connect_url: pending.connect_url,
-        relay_udp_port: pending.relay_udp_port,
+        meeting: pending.meeting,
     };
     connect_bridge_session(
         registry,
@@ -414,10 +431,8 @@ pub async fn accept_bridge_pending(
 
 /// Turn an offered bridge down: a bridge ends for both sides when one of them leaves it.
 pub async fn decline_bridge_pending(pending: BridgePendingItem) {
-    let url = bridge_ws_url(&pending.connect_url, &pending.bridge_id, &pending.token);
-    if let Ok(Ok((mut ws, _))) =
-        tokio::time::timeout(WS_CONNECT_TIMEOUT, open_bridge_ws(&url)).await
-    {
+    let url = bridge_ws_url(&pending.meeting.connect_url, &pending.bridge_id, &pending.token);
+    if let Ok((mut ws, _)) = open_bridge_ws(&url, &pending.meeting).await {
         let _ = ws.close(None).await;
     }
 }
@@ -426,10 +441,13 @@ pub async fn decline_bridge_pending(pending: BridgePendingItem) {
 pub fn bridge_request_for_call(
     peer_identity_wire: &str,
     call_id: &str,
+    main_server: bool,
 ) -> Result<BridgeRequestResult, String> {
     let ident = crate::session_runtime::unlocked_identity_clone()?;
     let client = bridge_coord_client()?;
-    let ask = || super::bridge_client::bridge_request(&client, &ident, peer_identity_wire, call_id);
+    let ask = || {
+        super::bridge_client::bridge_request(&client, &ident, peer_identity_wire, call_id, main_server)
+    };
     // A request that went out twice (`CoordHttpClient::ask_in_call`) is refused the second time,
     // and the first answer may be lost. The new one takes the place of that bridge.
     let answer = ask().or_else(|e| if e.status == Some(401) { ask() } else { Err(e) });

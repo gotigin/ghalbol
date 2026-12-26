@@ -9,6 +9,7 @@ use crate::identity::{check_identity_param_len, normalize_identity_wire, percent
 use crate::json_extract::ApiJson;
 use crate::limits::{KeyedRateLimit, bridge_poll_limiter, heartbeat_limiter};
 use crate::presence::{PeerEndpoint, PeerRecord, is_public_routable_ipv4};
+use crate::relays::{get_relays, post_distances, post_report};
 use crate::session::{SessionKeys, open_session, session_challenge};
 use axum::extract::{Path, State};
 use axum::http::HeaderMap;
@@ -41,8 +42,13 @@ pub fn router(app: Arc<AppState>) -> Router {
         sessions: SessionKeys::default(),
     });
 
-    Router::new()
+    let carries = Router::new()
         .route("/health", get(health))
+        .route("/v1/bridge/connect", get(ws_bridge_connect));
+    if app.config.relay_of.is_some() {
+        return carries.with_state(state);
+    }
+    carries
         .route("/internal/online", get(online_count))
         .route("/v1/session/challenge", post(session_challenge))
         .route("/v1/session", post(open_session))
@@ -53,7 +59,9 @@ pub fn router(app: Arc<AppState>) -> Router {
         .route("/v1/bridge/challenge", post(bridge_challenge))
         .route("/v1/bridge/request", post(post_bridge_request))
         .route("/v1/bridge/pending", get(get_bridge_pending))
-        .route("/v1/bridge/connect", get(ws_bridge_connect))
+        .route("/v1/relays", get(get_relays))
+        .route("/v1/relays/distances", post(post_distances))
+        .route("/v1/relay/report", post(post_report))
         .with_state(state)
 }
 

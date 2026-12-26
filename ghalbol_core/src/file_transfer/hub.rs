@@ -13,7 +13,7 @@ use std::time::{Duration, Instant};
 use tokio::sync::{Notify, mpsc, watch};
 use tokio::task::AbortHandle;
 
-use super::SERVER_MAX_BYTES;
+use super::server_max_bytes;
 use super::exchange::{self, Stopped, Way};
 use super::list::{self, Entry, State};
 use super::live::{Live, LiveSay, LiveView};
@@ -429,7 +429,7 @@ impl Hub {
 
     /// The devices are connected, but only through our server, which is not for a file this large.
     pub(crate) fn needs_direct_way(&self, entry: &Entry) -> bool {
-        entry.size > SERVER_MAX_BYTES
+        entry.size > server_max_bytes()
             && self.peer(&entry.peer).is_some_and(|peer| self.route(&peer) == Some(Route::Server))
     }
 
@@ -442,7 +442,7 @@ impl Hub {
         let most = match self.route(peer)? {
             Route::Direct => MOST_DIRECT,
             Route::SameNetwork => MOST_SAME_NETWORK,
-            Route::Server if in_call || size > SERVER_MAX_BYTES => return None,
+            Route::Server if in_call || size > server_max_bytes() => return None,
             Route::Server => MOST_SERVER,
         };
         Some(Limits { most, in_call })
@@ -1364,7 +1364,7 @@ mod tests {
                 peer: peer.clone(),
                 incoming,
                 path: String::new(),
-                size: SERVER_MAX_BYTES + 1,
+                size: super::super::SERVER_MAX_BYTES + 1,
                 sha256: String::new(),
                 state: State::Waiting,
             };
