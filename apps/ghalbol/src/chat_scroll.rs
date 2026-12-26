@@ -63,7 +63,8 @@ impl App {
     }
 
     /// A chat that stood at its end stays there when it gets less room, or more: something is
-    /// pinned above it, an answer begins below it, the device is turned. Runs after a drawing.
+    /// pinned above it, an answer begins below it, the device is turned. A file that grows after
+    /// it was drawn does the same. Runs after a drawing.
     pub(crate) fn stay_at_end(&mut self, cx: &mut Cx) {
         // The options of a message take room for a moment and show that message.
         if !self.message_menu.is_empty()
@@ -75,9 +76,13 @@ impl App {
             return;
         }
         let now = self.chat_end_below(cx);
+        let was_at_end = self.chat_end.is_some();
         let room_changed = now.zip(self.chat_end).is_some_and(|((height, _), was)| (height - was).abs() > 0.5);
-        self.chat_end = now.filter(|(_, below)| room_changed || *below <= 0.5).map(|(height, _)| height);
-        if room_changed {
+        let grew_past_the_end = was_at_end && now.is_some_and(|(_, below)| below > 0.5);
+        self.chat_end = now
+            .filter(|(_, below)| room_changed || grew_past_the_end || *below <= 0.5)
+            .map(|(height, _)| height);
+        if room_changed || grew_past_the_end {
             self.pin_chat_bottom(cx);
         }
     }

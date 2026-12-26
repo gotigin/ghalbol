@@ -635,6 +635,9 @@ impl App {
             Event::Background => host::set_app_visible(false),
             Event::Foreground | Event::Resume => {
                 host::set_app_visible(true);
+                // A photo or file that came while the system's file picker was in front was counted
+                // as unread. The open chat is being read again.
+                self.reopen_read_gate_if_needed();
                 host::note_tapped_chat();
                 self.look_at_microphone(cx);
                 self.look_at_copies_again(cx);
