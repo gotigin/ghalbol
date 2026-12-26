@@ -408,12 +408,12 @@ impl MailboxStore {
         let mut conn = self.conn.lock().map_err(|_| {
             DeliveryError::Internal("store mutex poisoned".into())
         })?;
-        let state: String = conn
+        let (state, has_blob): (String, bool) = conn
             .query_row(
-                "SELECT state FROM pending_messages
+                "SELECT state, envelope_blob IS NOT NULL FROM pending_messages
                  WHERE recipient_wire = ?1 AND message_id = ?2 AND sender_wire = ?3",
                 params![recipient_wire, message_id, sender_wire],
-                |r| r.get(0),
+                |r| Ok((r.get(0)?, r.get(1)?)),
             )
             .map_err(|_| DeliveryError::NotFound("message metadata not found".into()))?;
 
@@ -425,13 +425,18 @@ impl MailboxStore {
                 "cannot deliver-ack state={state}"
             )));
         }
+        // Contents already gone: the recipient dropped it. A receipt now would tell the sender
+        // the device was online.
+        if !has_blob {
+            return Err(DeliveryError::NotFound("no waiting message".into()));
+        }
 
         let now = Self::now_ms();
         let changed = conn.execute(
             "UPDATE pending_messages SET state = 'delivered', envelope_blob = NULL,
              delivered_at_ms = ?4
              WHERE recipient_wire = ?1 AND message_id = ?2 AND sender_wire = ?3
-               AND state = 'queued'",
+               AND state = 'queued' AND envelope_blob IS NOT NULL",
             params![recipient_wire, message_id, sender_wire, now],
         )?;
         if changed == 0 {
@@ -456,6 +461,37 @@ impl MailboxStore {
         tracing::debug!(message_id = %message_id, "message delivered");
 
         Ok((sender_wire.to_string(), true))
+    }
+
+    /// Deletes the contents of a waiting message. Its row stays `queued` until it expires, like
+    /// that of a device that never connects, so the sender gets no receipt.
+    /// A second drop of the same waiting row is success, so a retry does not fail.
+    pub fn drop_contents(&self, recipient_wire: &str, message_id: &str, sender_wire: &str) -> Result<()> {
+        let conn = self.conn.lock().map_err(|_| {
+            DeliveryError::Internal("store mutex poisoned".into())
+        })?;
+        let changed = conn.execute(
+            "UPDATE pending_messages SET envelope_blob = NULL
+             WHERE recipient_wire = ?1 AND message_id = ?2 AND sender_wire = ?3
+               AND state = 'queued' AND envelope_blob IS NOT NULL",
+            params![recipient_wire, message_id, sender_wire],
+        )?;
+        if changed == 0 {
+            let already_dropped: bool = conn.query_row(
+                "SELECT EXISTS(
+                    SELECT 1 FROM pending_messages
+                     WHERE recipient_wire = ?1 AND message_id = ?2 AND sender_wire = ?3
+                       AND state = 'queued' AND envelope_blob IS NULL
+                 )",
+                params![recipient_wire, message_id, sender_wire],
+                |r| r.get(0),
+            )?;
+            if already_dropped {
+                return Ok(());
+            }
+            return Err(DeliveryError::NotFound("no waiting message".into()));
+        }
+        Ok(())
     }
 
     /// `(sender_wire, newly_transitioned)`. Already-`played` is success with `false`
@@ -652,7 +688,7 @@ impl MailboxStore {
         let mut stmt = conn.prepare_cached(
             "SELECT sender_wire, message_id, uploaded_at_ms, COALESCE(octet_length(envelope_blob), 0)
              FROM pending_messages
-             WHERE recipient_wire = ?1 AND state = 'queued'
+             WHERE recipient_wire = ?1 AND state = 'queued' AND envelope_blob IS NOT NULL
                AND (uploaded_at_ms > ?2 OR (uploaded_at_ms = ?2 AND message_id > ?3))
              ORDER BY uploaded_at_ms ASC, message_id ASC
              LIMIT ?4",
@@ -1272,6 +1308,58 @@ mod tests {
             .unwrap();
         store.ack_deliver(&recipient, "gone", &sender).unwrap();
         assert!(store.pending_for_recipient(&recipient).unwrap().is_empty());
+    }
+
+    /// Whatever the sender does or asks, the answer is that for a device that never connected.
+    #[test]
+    fn a_dropped_message_looks_to_its_sender_like_a_waiting_one() {
+        let cfg = DeliveryConfig::default();
+        let store = MailboxStore::new(db::open_memory().unwrap(), &cfg);
+        let policy = PolicyLimits::from_config(&cfg);
+        let (sender, recipient) = ("02".repeat(33), "03".repeat(33));
+        let upload = |id: &str| {
+            let env = ValidatedEnvelope {
+                message_id: id.into(),
+                sender_wire: sender.clone(),
+                recipient_wire: recipient.clone(),
+                envelope_blob: "payload".into(),
+                size_bytes: 7,
+            };
+            store.upload(env, 3600, &policy).unwrap().1
+        };
+        let waiting = || -> Vec<String> {
+            let refs = store.pending_refs(&recipient, 0, "", 10).unwrap();
+            refs.into_iter().map(|r| r.message_id).collect()
+        };
+        upload("dropped");
+        upload("waiting");
+        let quota = store.quota_status(&sender).unwrap();
+        store.drop_contents(&recipient, "dropped", &sender).unwrap();
+        store.drop_contents(&recipient, "dropped", &sender).unwrap();
+        assert_eq!(waiting(), ["waiting"]);
+        assert!(store.queued_envelope(&sender, "dropped").unwrap().is_none());
+        assert!(
+            store.ack_deliver(&recipient, "dropped", &sender).is_err(),
+            "a dropped message must not become delivered"
+        );
+        let after = store.quota_status(&sender).unwrap();
+        assert_eq!((after.used_bytes, after.pending_count), (quota.used_bytes, quota.pending_count));
+        assert_eq!(store.extend_ttl(&sender, "dropped", 7200, &policy).unwrap().state, "queued");
+        assert_eq!(
+            store.list_outbox(&sender, true).unwrap().into_iter().find(|r| r.message_id == "dropped").unwrap().state,
+            "queued"
+        );
+
+        assert!(upload("dropped"), "replaces a message that waits");
+        assert_eq!(waiting().len(), 2, "sent again, it is offered again");
+        store.drop_contents(&recipient, "dropped", &sender).unwrap();
+
+        store.test_force_expires_at(&sender, "dropped", 1).unwrap();
+        assert_eq!(store.sweep_expired().unwrap(), [(sender.clone(), "dropped".into(), recipient.clone())]);
+        store.ack_deliver(&recipient, "waiting", &sender).unwrap();
+        for id in ["dropped", "waiting"] {
+            assert!(store.drop_contents(&recipient, id, &sender).is_err(), "{id} waits no more");
+        }
     }
 
     #[test]
