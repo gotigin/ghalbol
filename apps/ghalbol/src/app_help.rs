@@ -101,7 +101,9 @@ impl App {
             return;
         }
         let reads_a_chat = !self.open_peer.is_empty() && (self.shell_split || self.narrow_show_room);
-        let busy = self.ui_locked
+        // Before the first unlock there is no session, and what was told cannot be read yet.
+        let busy = self.session.is_none()
+            || self.ui_locked
             || self.only_chat
             || self.must_choose_copies
             || self.call_open
@@ -124,7 +126,7 @@ impl App {
         }
     }
 
-    /// Back in the app, perhaps from the phone's settings.
+    /// The app started, or is back in front, perhaps from the phone's settings.
     #[cfg(target_os = "android")]
     pub(crate) fn look_at_background_again(&mut self, cx: &mut Cx) {
         self.look_at_background = true;

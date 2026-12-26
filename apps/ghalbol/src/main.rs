@@ -528,6 +528,9 @@ impl App {
             Event::Startup => {
                 self.first_frames = 4;
                 let _ = cx.new_next_frame();
+                // A fresh start brings no `Resume`.
+                #[cfg(target_os = "android")]
+                self.look_at_background_again(cx);
             }
             Event::WindowGeomChange(change) => {
                 self.apply_shell_widths(cx, change.new_geom.inner_size.x);
