@@ -432,6 +432,13 @@ call_not_heard	De ander hoort je niet. Tik om de microfoon toe te staan.
 only_chat	Alleen deze chat tonen
 only_chat_line	Alleen deze chat is open. Voor al het andere is je wachtwoord nodig.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Berichten en oproepen met het scherm uit
+background_limited	Om batterij te sparen kan je telefoon Ghal Bol stoppen terwijl het scherm uit is. Dan komen berichten laat aan en kun je een oproep missen.\n\nLaat Ghal Bol op de volgende pagina de batterij zonder beperking gebruiken.
+background_maker	Je telefoon stopt Ghal Bol nog steeds terwijl het scherm uit is. Veel telefoons hebben hiervoor een tweede instelling.\n\nZoek Ghal Bol op de volgende pagina en sta toe dat de app zelf start en op de achtergrond werkt.
+background_free	Je telefoon laat Ghal Bol werken terwijl het scherm uit is. Berichten en oproepen kunnen je bereiken.
+background_open	Telefooninstellingen openen
+
 # ——— Your turn ———
 filter_all	Alle
 filter_unread	Ongelezen

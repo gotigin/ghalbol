@@ -16,7 +16,7 @@ pub use mode::{
 };
 pub use probe::{err_targets_ghalbol_host, general_internet_works};
 pub use tor_socks::ensure_alternate_socks;
-pub use ws::{open_wss_direct, open_wss_via_socks};
+pub use ws::{Counted, dial_direct, dial_via_socks, open_wss_via_socks, upgrade};
 
 use classify::classify_direct_failure;
 

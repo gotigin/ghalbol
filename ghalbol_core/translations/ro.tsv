@@ -432,6 +432,13 @@ call_not_heard	Cealaltă persoană nu te aude. Atinge pentru a permite microfonu
 only_chat	Arată doar acest chat
 only_chat_line	Doar acest chat este deschis. Pentru orice altceva este nevoie de parola ta.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Mesaje și apeluri cu ecranul stins
+background_limited	Pentru a economisi bateria, telefonul poate opri Ghal Bol cât timp ecranul este stins. Atunci mesajele vin târziu și poți pierde un apel.\n\nPe pagina următoare, permite ca Ghal Bol să folosească bateria fără restricții.
+background_maker	Telefonul oprește în continuare Ghal Bol cât timp ecranul este stins. Multe telefoane au o a doua setare pentru asta.\n\nGăsește Ghal Bol pe pagina următoare și permite-i să pornească singur și să ruleze în fundal.
+background_free	Telefonul lasă Ghal Bol să funcționeze cu ecranul stins. Mesajele și apelurile pot ajunge la tine.
+background_open	Deschide setările telefonului
+
 # ——— Your turn ———
 filter_all	Toate
 filter_unread	Necitite

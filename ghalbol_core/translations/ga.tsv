@@ -432,6 +432,13 @@ call_not_heard	Ní chloiseann an duine eile thú. Tapáil chun an micreafón a c
 only_chat	Taispeáin an comhrá seo amháin
 only_chat_line	Níl ach an comhrá seo oscailte. Tá do phasfhocal ag teastáil do gach rud eile.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Teachtaireachtaí agus glaonna agus an scáileán múchta
+background_limited	Chun ceallraí a shábháil, d'fhéadfadh do ghuthán Ghal Bol a stopadh agus an scáileán múchta. Tagann teachtaireachtaí go mall ansin, agus d'fhéadfá glao a chailleadh.\n\nAr an gcéad leathanach eile, lig do Ghal Bol an ceallraí a úsáid gan teorainn.
+background_maker	Stopann do ghuthán Ghal Bol fós agus an scáileán múchta. Tá an dara socrú chuige seo ar go leor guthán.\n\nAimsigh Ghal Bol ar an gcéad leathanach eile agus lig dó tosú leis féin agus rith sa chúlra.
+background_free	Ligeann do ghuthán do Ghal Bol rith agus an scáileán múchta. Is féidir le teachtaireachtaí agus glaonna tú a shroicheadh.
+background_open	Oscail socruithe an ghutháin
+
 # ——— Your turn ———
 filter_all	Gach ceann
 filter_unread	Gan léamh

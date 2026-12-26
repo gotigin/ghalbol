@@ -454,6 +454,13 @@ call_not_heard	Personi tjetër nuk ju dëgjon. Prekni për të lejuar mikrofonin
 only_chat	Shfaq vetëm këtë bisedë
 only_chat_line	Vetëm kjo bisedë është e hapur. Për gjithçka tjetër duhet fjalëkalimi yt.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Mesazhe dhe thirrje me ekran të fikur
+background_limited	Për të kursyer baterinë, telefoni mund ta ndalë Ghal Bol ndërsa ekrani është i fikur. Atëherë mesazhet vijnë me vonesë dhe mund të humbësh një thirrje.\n\nNë faqen tjetër, lejo që Ghal Bol ta përdorë baterinë pa kufizime.
+background_maker	Telefoni ende e ndal Ghal Bol ndërsa ekrani është i fikur. Shumë telefona kanë një cilësim të dytë për këtë.\n\nGjej Ghal Bol në faqen tjetër dhe lejoje të nisë vetë dhe të punojë në sfond.
+background_free	Telefoni e lë Ghal Bol të punojë me ekran të fikur. Mesazhet dhe thirrjet mund të të arrijnë.
+background_open	Hap cilësimet e telefonit
+
 # ——— Your turn ———
 filter_all	Të gjitha
 filter_unread	Të palexuara

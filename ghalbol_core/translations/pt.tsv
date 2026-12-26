@@ -454,6 +454,13 @@ call_not_heard	A outra pessoa não o ouve. Toque para permitir o microfone.
 only_chat	Mostrar só esta conversa
 only_chat_line	Só esta conversa está aberta. Tudo o resto precisa da sua palavra-passe.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Mensagens e chamadas com o ecrã desligado
+background_limited	Para poupar bateria, o telemóvel pode parar o Ghal Bol enquanto o ecrã está desligado. Nesse caso as mensagens chegam tarde e pode perder uma chamada.\n\nNa página seguinte, deixe o Ghal Bol usar a bateria sem restrições.
+background_maker	O telemóvel continua a parar o Ghal Bol enquanto o ecrã está desligado. Muitos telemóveis têm uma segunda definição para isto.\n\nProcure o Ghal Bol na página seguinte e permita que inicie sozinho e funcione em segundo plano.
+background_free	O telemóvel deixa o Ghal Bol funcionar com o ecrã desligado. As mensagens e as chamadas podem chegar até si.
+background_open	Abrir as definições do telemóvel
+
 # ——— Your turn ———
 filter_all	Todas
 filter_unread	Não lidas

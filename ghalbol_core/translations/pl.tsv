@@ -454,6 +454,13 @@ call_not_heard	Druga osoba Cię nie słyszy. Dotknij, aby zezwolić na mikrofon.
 only_chat	Pokaż tylko ten czat
 only_chat_line	Otwarty jest tylko ten czat. Wszystko inne wymaga hasła.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Wiadomości i połączenia przy wyłączonym ekranie
+background_limited	Aby oszczędzać baterię, telefon może zatrzymywać Ghal Bol, gdy ekran jest wyłączony. Wtedy wiadomości przychodzą z opóźnieniem i możesz przegapić połączenie.\n\nNa następnej stronie pozwól Ghal Bol używać baterii bez ograniczeń.
+background_maker	Telefon nadal zatrzymuje Ghal Bol, gdy ekran jest wyłączony. Wiele telefonów ma do tego drugie ustawienie.\n\nZnajdź Ghal Bol na następnej stronie i pozwól mu uruchamiać się samemu i działać w tle.
+background_free	Telefon pozwala Ghal Bol działać przy wyłączonym ekranie. Wiadomości i połączenia mogą do Ciebie dotrzeć.
+background_open	Otwórz ustawienia telefonu
+
 # ——— Your turn ———
 filter_all	Wszystkie
 filter_unread	Nieprzeczytane

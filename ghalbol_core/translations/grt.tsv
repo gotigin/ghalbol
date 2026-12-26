@@ -454,6 +454,13 @@ call_not_heard	Gipin mande nang·ko knana man·ja. Mic-ko on·na gita tipbo.
 only_chat	Ia golporangkosan mesokbo
 only_chat_line	Ia golporangsan kaoenga. Gipin pilaknan nang·ni password nanga.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Screen chipgipengon katta aro callrang
+background_limited	Battery-ko rakkina, screen chipgipengon nang·ni phone-a Ghal Bol-ko champana man·a. Unosa kattarang dilbeskai re·baa, aro nang·a call-ko gimatna man·a.\n\nIa ja·mano re·bagipa page-o, Ghal Bol-na battery-ko limit gri jakkalna on·bo.
+background_maker	Screen chipgipengon nang·ni phone-a da·oba Ghal Bol-ko champenga. Bang·a phone-rango iana gni·gipa setting donga.\n\nJa·mano re·bagipa page-o Ghal Bol-ko am·bo aro uko an·tangan a·bachengna aro background-o kam ka·na on·bo.
+background_free	Screen chipgipengoba nang·ni phone-a Ghal Bol-ko kam ka·na on·a. Katta aro callrang nang·chi re·bana man·a.
+background_open	Phone-ni settingrangko khulibo
+
 # ——— Your turn ———
 filter_all	Pilak
 filter_unread	Poraigija

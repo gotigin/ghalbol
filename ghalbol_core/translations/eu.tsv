@@ -454,6 +454,13 @@ call_not_heard	Beste pertsonak ez zaitu entzuten. Sakatu mikrofonoa baimentzeko.
 only_chat	Erakutsi txat hau bakarrik
 only_chat_line	Txat hau bakarrik dago irekita. Gainerako guztirako zure pasahitza behar da.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Mezuak eta deiak pantaila itzalita
+background_limited	Bateria aurrezteko, telefonoak Ghal Bol geldi dezake pantaila itzalita dagoenean. Orduan mezuak berandu iristen dira, eta dei bat gal dezakezu.\n\nHurrengo orrian, utzi Ghal Boli bateria mugarik gabe erabiltzen.
+background_maker	Telefonoak oraindik Ghal Bol gelditzen du pantaila itzalita dagoenean. Telefono askok bigarren ezarpen bat dute horretarako.\n\nBilatu Ghal Bol hurrengo orrian eta baimendu bere kabuz abiaraztea eta atzeko planoan exekutatzea.
+background_free	Telefonoak Ghal Bol martxan uzten du pantaila itzalita dagoenean. Mezuak eta deiak irits dakizkizuke.
+background_open	Ireki telefonoaren ezarpenak
+
 # ——— Your turn ———
 filter_all	Denak
 filter_unread	Irakurri gabeak

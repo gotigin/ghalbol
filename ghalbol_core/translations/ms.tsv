@@ -432,6 +432,13 @@ call_not_heard	Orang di sana tidak dapat mendengar anda. Ketik untuk membenarkan
 only_chat	Tunjukkan sembang ini sahaja
 only_chat_line	Hanya sembang ini dibuka. Yang lain semuanya memerlukan kata laluan anda.
 
+# ——— The phone's battery saving stops the app (Android) ———
+background_title	Mesej dan panggilan semasa skrin padam
+background_limited	Untuk menjimatkan bateri, telefon anda mungkin menghentikan Ghal Bol semasa skrin padam. Mesej lalu tiba lewat, dan anda boleh terlepas panggilan.\n\nPada halaman seterusnya, benarkan Ghal Bol menggunakan bateri tanpa had.
+background_maker	Telefon anda masih menghentikan Ghal Bol semasa skrin padam. Banyak telefon mempunyai tetapan kedua untuk ini.\n\nCari Ghal Bol pada halaman seterusnya dan benarkan ia bermula sendiri dan berjalan di latar belakang.
+background_free	Telefon anda membenarkan Ghal Bol berjalan semasa skrin padam. Mesej dan panggilan boleh sampai kepada anda.
+background_open	Buka tetapan telefon
+
 # ——— Your turn ———
 filter_all	Semua
 filter_unread	Belum dibaca
