@@ -586,9 +586,6 @@ impl App {
     /// Go on whatever was allowed: without a microphone or camera the call still brings the
     /// other person's sound and picture. What cannot go on says what is missing.
     pub(crate) fn question_answered(&mut self, cx: &mut Cx) {
-        if std::mem::take(&mut self.asking_notices) {
-            self.look_at_permissions = true;
-        }
         self.look_at_microphone(cx);
         self.sync_allow_row(cx);
         let missing = MissingPermissions::now();

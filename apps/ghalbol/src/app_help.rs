@@ -136,9 +136,13 @@ impl App {
         self.show_sheet(cx, "allow", &title, body.join("\n"), &action);
     }
 
-    /// Back in the app, perhaps from the phone's settings.
+    /// Back in the app, perhaps from the phone's settings or from the question about notices:
+    /// Makepad passes on no answer to that one.
     #[cfg(target_os = "android")]
     pub(crate) fn look_at_permissions_again(&mut self, cx: &mut Cx) {
+        if std::mem::take(&mut self.asking_notices) {
+            self.look_at_permissions = true;
+        }
         self.sync_allow_row(cx);
         if self.page == "allow" {
             if self.missing().is_empty() {
