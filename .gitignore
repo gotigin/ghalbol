@@ -68,3 +68,6 @@ sites/*/.dev/
 # Messenger dev servers (scripts/dev-servers.sh): coord DB, delivery mailbox, logs, PIDs,
 # backups of env/.env.* made before local edits
 /.dev/
+
+# Local files, never committed
+/local/
