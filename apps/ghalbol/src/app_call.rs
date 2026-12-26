@@ -615,7 +615,8 @@ impl App {
             }
             Some(AfterQuestion::Scan) if self.page == "scan" => {
                 if missing.has(MissingPermissions::CAMERA) {
-                    self.end_qr_scan_ui();
+                    // Closed first: Back must not lead to a scan without a camera.
+                    self.close_sheet(cx);
                     self.open_allow_page(cx, MissingPermissions::CAMERA);
                     return;
                 }
