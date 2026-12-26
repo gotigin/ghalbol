@@ -430,7 +430,7 @@ copy_open	Otevřít můj účet
 copy_use_file	Použít soubor mého účtu
 copy_new_account	Začít s novým účtem
 old_ask	Získat zpět staré zprávy
-old_ask_body	Ztratili jste zprávy z tohoto chatu, třeba protože jste aplikaci znovu nainstalovali? Druhá osoba vám je může poslat, pokud bude souhlasit. Fotky a hlasové zprávy se nevrátí. Zprávy, které jste smazali jen u sebe, se vrátí.
+old_ask_body	Ztratili jste zprávy z tohoto chatu, třeba protože jste aplikaci znovu nainstalovali? Druhá osoba vám je může poslat, pokud bude souhlasit. Fotky a hlasové zprávy se nevrátí. Zprávy, které jste smazali jen u sebe, se vrátí jen po nové instalaci aplikace.
 old_ask_text	Moje staré zprávy jsou pryč. Můžeš mi náš chat poslat znovu?
 msg_old_waiting	Čeká se na odpověď
 old_tap	Klepnutím odpovíte
@@ -471,7 +471,7 @@ your_turn_empty	Nikdo na vás nečeká
 your_turn_empty_body	Chaty se tu objeví, když druhá osoba napsala jako poslední.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} tuto zprávu ještě nemá. Když ji smažete u všech, zmizí beze stopy.
+delete_not_arrived	{name} tuto zprávu ještě nemá. Když ji smažete u všech, zmizí beze stopy. Pokud už je na cestě, zobrazí se tam „Tato zpráva byla smazána“.
 delete_arrived	{name} už tuto zprávu má. Když ji smažete u všech, oba uvidíte, že zpráva byla smazána.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

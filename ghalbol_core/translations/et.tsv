@@ -408,7 +408,7 @@ copy_open	Ava minu konto
 copy_use_file	Kasuta minu kontofaili
 copy_new_account	Alusta uue kontoga
 old_ask	Too vanad sõnumid tagasi
-old_ask_body	Kas selle vestluse sõnumid läksid kaduma, näiteks kuna paigaldasid rakenduse uuesti? Teine inimene saab need sulle saata, kui ta nõustub. Fotod ja häälsõnumid tagasi ei tule. Sõnumid, mille kustutasid ainult enda jaoks, tulevad tagasi.
+old_ask_body	Kas selle vestluse sõnumid läksid kaduma, näiteks kuna paigaldasid rakenduse uuesti? Teine inimene saab need sulle saata, kui ta nõustub. Fotod ja häälsõnumid tagasi ei tule. Sõnumid, mille kustutasid ainult enda jaoks, tulevad tagasi ainult pärast rakenduse uuesti paigaldamist.
 old_ask_text	Mu vanad sõnumid on kadunud. Kas saad mulle meie vestluse uuesti saata?
 msg_old_waiting	Vastuse ootel
 old_tap	Vastamiseks puuduta
@@ -449,7 +449,7 @@ your_turn_empty	Keegi ei oota sind
 your_turn_empty_body	Vestlused ilmuvad siia, kui viimasena kirjutas teine inimene.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} pole seda sõnumit veel saanud. Kui kustutad selle kõigi jaoks, kaob see jäljetult.
+delete_not_arrived	{name} pole seda sõnumit veel saanud. Kui kustutad selle kõigi jaoks, kaob see jäljetult. Kui see on juba teel, kuvatakse seal „See sõnum kustutati“.
 delete_arrived	{name} on selle sõnumi juba saanud. Kui kustutad selle kõigi jaoks, näete mõlemad, et sõnum kustutati.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

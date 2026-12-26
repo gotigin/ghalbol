@@ -408,7 +408,7 @@ copy_open	Agor fy nghyfrif
 copy_use_file	Defnyddio ffeil fy nghyfrif
 copy_new_account	Dechrau gyda chyfrif newydd
 old_ask	Cael hen negeseuon yn ôl
-old_ask_body	Ydych chi wedi colli negeseuon y sgwrs hon, er enghraifft am eich bod wedi gosod yr ap eto? Gall y person arall eu hanfon atoch os bydd yn cytuno. Nid yw lluniau na negeseuon llais yn dod yn ôl. Mae negeseuon y gwnaethoch eu dileu i chi'ch hun yn unig yn dod yn ôl.
+old_ask_body	Ydych chi wedi colli negeseuon y sgwrs hon, er enghraifft am eich bod wedi gosod yr ap eto? Gall y person arall eu hanfon atoch os bydd yn cytuno. Nid yw lluniau na negeseuon llais yn dod yn ôl. Dim ond ar ôl gosod yr ap eto y mae negeseuon y gwnaethoch eu dileu i chi'ch hun yn unig yn dod yn ôl.
 old_ask_text	Mae fy hen negeseuon wedi mynd. Alli di anfon ein sgwrs ata i eto?
 msg_old_waiting	Yn aros am yr ateb
 old_tap	Tapiwch i ateb
@@ -449,7 +449,7 @@ your_turn_empty	Does neb yn aros amdanoch
 your_turn_empty_body	Mae sgyrsiau’n ymddangos yma pan mai’r person arall ysgrifennodd ddiwethaf.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	Nid yw {name} wedi cael y neges hon eto. Os dilëwch hi i bawb, bydd yn diflannu heb adael ôl.
+delete_not_arrived	Nid yw {name} wedi cael y neges hon eto. Os dilëwch hi i bawb, bydd yn diflannu heb adael ôl. Os yw hi eisoes ar ei ffordd, bydd “Cafodd y neges hon ei dileu” yn ymddangos yno.
 delete_arrived	Mae'r neges hon gan {name} yn barod. Os dilëwch hi i bawb, bydd y ddau ohonoch yn gweld bod neges wedi'i dileu.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

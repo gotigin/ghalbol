@@ -430,7 +430,7 @@ copy_open	アカウントを開く
 copy_use_file	アカウントファイルを使う
 copy_new_account	新しいアカウントで始める
 old_ask	以前のメッセージを取り戻す
-old_ask_body	アプリを入れ直したなどの理由で、このチャットのメッセージがなくなりましたか？相手が同意すれば、もう一度送ってもらえます。写真とボイスメッセージは戻りません。自分用にだけ削除したメッセージは戻ってきます。
+old_ask_body	アプリを入れ直したなどの理由で、このチャットのメッセージがなくなりましたか？相手が同意すれば、もう一度送ってもらえます。写真とボイスメッセージは戻りません。自分用にだけ削除したメッセージは、アプリを入れ直した後にだけ戻ってきます。
 old_ask_text	以前のメッセージが消えてしまいました。私たちのチャットをもう一度送ってくれますか？
 msg_old_waiting	返事を待っています
 old_tap	タップして答える
@@ -471,7 +471,7 @@ your_turn_empty	あなたを待っている人はいません
 your_turn_empty_body	相手が最後に書いたチャットがここに表示されます。
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name}さんにはまだ届いていません。全員の画面から削除すると、跡形もなく消えます。
+delete_not_arrived	{name}さんにはまだ届いていません。全員の画面から削除すると、跡形もなく消えます。すでに送信途中の場合は、相手の画面に「このメッセージは削除されました」と表示されます。
 delete_arrived	{name}さんにはすでに届いています。全員の画面から削除すると、メッセージが削除されたことが双方に表示されます。
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

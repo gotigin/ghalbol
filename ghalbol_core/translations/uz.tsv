@@ -430,7 +430,7 @@ copy_open	Hisobimni ochish
 copy_use_file	Hisob faylimdan foydalanish
 copy_new_account	Yangi hisob bilan boshlash
 old_ask	Eski xabarlarni qaytarish
-old_ask_body	Bu suhbatdagi xabarlar yo‘qoldimi, masalan, ilovani qayta o‘rnatganingiz uchun? Boshqa odam rozi bo‘lsa, ularni sizga yuborishi mumkin. Suratlar va ovozli xabarlar qaytmaydi. Faqat o‘zingiz uchun o‘chirgan xabarlaringiz qaytadi.
+old_ask_body	Bu suhbatdagi xabarlar yo‘qoldimi, masalan, ilovani qayta o‘rnatganingiz uchun? Boshqa odam rozi bo‘lsa, ularni sizga yuborishi mumkin. Suratlar va ovozli xabarlar qaytmaydi. Faqat o‘zingiz uchun o‘chirgan xabarlaringiz ilova qayta o‘rnatilgandan keyingina qaytadi.
 old_ask_text	Eski xabarlarim yo‘qoldi. Suhbatimizni menga yana yubora olasanmi?
 msg_old_waiting	Javob kutilmoqda
 old_tap	Javob berish uchun bosing
@@ -471,7 +471,7 @@ your_turn_empty	Sizni hech kim kutmayapti
 your_turn_empty_body	Oxirgi boʻlib suhbatdosh yozganda chatlar shu yerda koʻrinadi.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} bu xabarni hali olmagan. Hammada oʻchirsangiz, u izsiz yoʻqoladi.
+delete_not_arrived	{name} bu xabarni hali olmagan. Hammada oʻchirsangiz, u izsiz yoʻqoladi. Agar u allaqachon yoʻlda boʻlsa, u yerda «Bu xabar oʻchirildi» koʻrinadi.
 delete_arrived	{name} bu xabarni allaqachon olgan. Hammada oʻchirsangiz, xabar oʻchirilganini ikkovingiz ham koʻrasiz.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

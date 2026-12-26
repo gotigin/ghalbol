@@ -430,7 +430,7 @@ copy_open	Mepee akaụntụ m
 copy_use_file	Jiri faịlụ akaụntụ m
 copy_new_account	Jiri akaụntụ ọhụrụ malite
 old_ask	Weghachi ozi ochie
-old_ask_body	Ozi nke mkparịta ụka a furu gị, dịka n'ihi na ị wụnyere ngwa ahụ ọzọ? Onye nke ọzọ nwere ike izitere gị ha ma o kwere. Foto na ozi olu anaghị alọta. Ozi ị hichapụrụ naanị maka onwe gị na-alọta.
+old_ask_body	Ozi nke mkparịta ụka a furu gị, dịka n'ihi na ị wụnyere ngwa ahụ ọzọ? Onye nke ọzọ nwere ike izitere gị ha ma o kwere. Foto na ozi olu anaghị alọta. Ozi ị hichapụrụ naanị maka onwe gị na-alọta naanị mgbe a wụnyechara ngwa ahụ ọzọ.
 old_ask_text	Ozi ochie m efuola. Ị nwere ike izitere m mkparịta ụka anyị ọzọ?
 msg_old_waiting	Na-eche azịza
 old_tap	Metụ ka ị zaa
@@ -471,7 +471,7 @@ your_turn_empty	Ọ dịghị onye na-eche gị
 your_turn_empty_body	Nkata na-apụta ebe a mgbe ọ bụ onye nke ọzọ dere ikpeazụ.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} enwetabeghị ozi a. Ọ bụrụ na ị hichapụ ya n'ebe onye ọ bụla nọ, ọ ga-apụ n'enweghị akara ọ bụla.
+delete_not_arrived	{name} enwetabeghị ozi a. Ọ bụrụ na ị hichapụ ya n'ebe onye ọ bụla nọ, ọ ga-apụ n'enweghị akara ọ bụla. Ọ bụrụ na ọ nọlarị n'ụzọ, a ga-ahụ “E hichapụla ozi a” ebe ahụ.
 delete_arrived	{name} enwetala ozi a. Ọ bụrụ na ị hichapụ ya n'ebe onye ọ bụla nọ, unu abụọ ga-ahụ na e hichapụrụ ozi.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

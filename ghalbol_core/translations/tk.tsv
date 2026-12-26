@@ -408,7 +408,7 @@ copy_open	Hasabymy aç
 copy_use_file	Hasap faýlymy ulan
 copy_new_account	Täze hasap bilen başla
 old_ask	Köne habarlary yzyna al
-old_ask_body	Bu söhbetdäki habarlar ýitdimi, mysal üçin, programmany täzeden gurnanyňyz üçin? Beýleki adam razy bolsa, olary size iberip biler. Suratlar we sesli habarlar yzyna gelmeýär. Diňe özüňiz üçin pozan habarlaryňyz yzyna gelýär.
+old_ask_body	Bu söhbetdäki habarlar ýitdimi, mysal üçin, programmany täzeden gurnanyňyz üçin? Beýleki adam razy bolsa, olary size iberip biler. Suratlar we sesli habarlar yzyna gelmeýär. Diňe özüňiz üçin pozan habarlaryňyz diňe programma täzeden gurnalandan soň yzyna gelýär.
 old_ask_text	Köne habarlarym ýitdi. Söhbetimizi maňa ýene iberip bilersiňmi?
 msg_old_waiting	Jogaba garaşylýar
 old_tap	Jogap bermek üçin basyň
@@ -449,7 +449,7 @@ your_turn_empty	Size garaşýan ýok
 your_turn_empty_body	Soňky bolup beýleki adam ýazanda söhbetler şu ýerde görünýär.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} bu habary entek almady. Hemmelerde pozsaňyz, yzsyz ýitip gider.
+delete_not_arrived	{name} bu habary entek almady. Hemmelerde pozsaňyz, yzsyz ýitip gider. Eger ol eýýäm ýolda bolsa, ol ýerde «Bu habar pozuldy» görkeziler.
 delete_arrived	{name} bu habary eýýäm aldy. Hemmelerde pozsaňyz, habaryň pozulandygyny ikiňiz hem görersiňiz.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

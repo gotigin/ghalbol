@@ -430,7 +430,7 @@ copy_open	Eipe'a che mba'ete
 copy_use_file	Eipuru che mba'ete marandurenda
 copy_new_account	Eñepyrũ mba'ete pyahúpe
 old_ask	Egueru jey marandu tuja
-old_ask_body	Okañýpa ndehegui ko ñomongeta marandukuéra, techapyrã remohenda jey rupi app? Pe ambue tapicha ikatu omondo ndéve oĩramo de acuerdo. Ta'ãnga ha ñe'ẽ marandu ndoujeýi. Marandu rembogue vaekue ndejupe g̃uarãnte ou jey.
+old_ask_body	Okañýpa ndehegui ko ñomongeta marandukuéra, techapyrã remohenda jey rupi app? Pe ambue tapicha ikatu omondo ndéve oĩramo de acuerdo. Ta'ãnga ha ñe'ẽ marandu ndoujeýi. Marandu rembogue vaekue ndejupe g̃uarãnte ou jey oñemohenda jey rire añoite app.
 old_ask_text	Che marandu tuja okañy. Ikatúpa remondo jey chéve ñane ñomongeta?
 msg_old_waiting	Oñeha'arõ ñembohovái
 old_tap	Eikutu embohovái hag̃ua
@@ -471,7 +471,7 @@ your_turn_empty	Avave nandeharõi
 your_turn_empty_body	Umi ñomongeta ojehechauka ko'ápe pe ambue ohai jave ipahaite.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} ndohupytýi gueteri ko marandu. Rembogue ramo opavavépe g̃uarã, okañýta mba'eve rapykuere'ỹre.
+delete_not_arrived	{name} ndohupytýi gueteri ko marandu. Rembogue ramo opavavépe g̃uarã, okañýta mba'eve rapykuere'ỹre. Oĩma ramo tapépe, upépe ojehecháta “Ko marandu oñembogue”.
 delete_arrived	{name} oguerekóma ko marandu. Rembogue ramo opavavépe g̃uarã, mokõive pehecháta oñembogue hague peteĩ marandu.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

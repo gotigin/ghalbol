@@ -430,7 +430,7 @@ copy_open	Ireki nire kontua
 copy_use_file	Erabili nire kontuaren fitxategia
 copy_new_account	Hasi kontu berri batekin
 old_ask	Berreskuratu mezu zaharrak
-old_ask_body	Txat honetako mezuak galdu dituzu, adibidez aplikazioa berriro instalatu duzulako? Beste pertsonak bidal diezazkizuke, ados badago. Argazkiak eta ahots-mezuak ez dira itzultzen. Zuretzat bakarrik ezabatu zenituen mezuak bai.
+old_ask_body	Txat honetako mezuak galdu dituzu, adibidez aplikazioa berriro instalatu duzulako? Beste pertsonak bidal diezazkizuke, ados badago. Argazkiak eta ahots-mezuak ez dira itzultzen. Zuretzat bakarrik ezabatu zenituen mezuak aplikazioa berriro instalatu ondoren bakarrik itzultzen dira.
 old_ask_text	Nire mezu zaharrak galdu dira. Gure txata berriro bidal diezadakezu?
 msg_old_waiting	Erantzunaren zain
 old_tap	Sakatu erantzuteko
@@ -471,7 +471,7 @@ your_turn_empty	Inor ez dago zure zain
 your_turn_empty_body	Txatak hemen agertzen dira beste pertsonak idatzi duenean azkena.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name}: mezu hau oraindik ez zaio iritsi. Denentzat ezabatzen baduzu, arrastorik utzi gabe desagertuko da.
+delete_not_arrived	{name}: mezu hau oraindik ez zaio iritsi. Denentzat ezabatzen baduzu, arrastorik utzi gabe desagertuko da. Dagoeneko bidean badago, «Mezu hau ezabatu egin da» agertuko da han.
 delete_arrived	{name}: mezu hau iritsi zaio jada. Denentzat ezabatzen baduzu, biok ikusiko duzue mezu bat ezabatu dela.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

@@ -408,7 +408,7 @@ copy_open	Mein Konto öffnen
 copy_use_file	Meine Kontodatei verwenden
 copy_new_account	Mit einem neuen Konto beginnen
 old_ask	Alte Nachrichten zurückholen
-old_ask_body	Sind die Nachrichten dieses Chats weg, zum Beispiel weil du die App neu installiert hast? Die andere Person kann sie dir schicken, wenn sie zustimmt. Fotos und Sprachnachrichten kommen nicht zurück. Nachrichten, die du nur bei dir gelöscht hast, schon.
+old_ask_body	Sind die Nachrichten dieses Chats weg, zum Beispiel weil du die App neu installiert hast? Die andere Person kann sie dir schicken, wenn sie zustimmt. Fotos und Sprachnachrichten kommen nicht zurück. Nachrichten, die du nur bei dir gelöscht hast, kommen nur nach einer Neuinstallation der App zurück.
 old_ask_text	Meine alten Nachrichten sind weg. Kannst du mir unseren Chat noch einmal schicken?
 msg_old_waiting	Warten auf die Antwort
 old_tap	Zum Antworten tippen
@@ -449,7 +449,7 @@ your_turn_empty	Niemand wartet auf Sie
 your_turn_empty_body	Chats erscheinen hier, wenn die andere Person zuletzt geschrieben hat.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} hat diese Nachricht noch nicht erhalten. Wenn Sie sie für alle löschen, verschwindet sie spurlos.
+delete_not_arrived	{name} hat diese Nachricht noch nicht erhalten. Wenn Sie sie für alle löschen, verschwindet sie spurlos. Ist sie schon unterwegs, steht dort „Diese Nachricht wurde gelöscht“.
 delete_arrived	{name} hat diese Nachricht schon. Wenn Sie sie für alle löschen, sehen Sie beide, dass eine Nachricht gelöscht wurde.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

@@ -430,7 +430,7 @@ copy_open	Iftaħ il-kont tiegħi
 copy_use_file	Uża l-fajl tal-kont tiegħi
 copy_new_account	Ibda b'kont ġdid
 old_ask	Ġib lura l-messaġġi l-qodma
-old_ask_body	Tlift il-messaġġi ta' din iċ-chat, pereżempju għax erġajt installajt l-app? Il-persuna l-oħra tista' tibgħathomlok jekk taqbel. Ir-ritratti u l-messaġġi bil-vuċi ma jiġux lura. Il-messaġġi li ħassart għalik biss jiġu lura.
+old_ask_body	Tlift il-messaġġi ta' din iċ-chat, pereżempju għax erġajt installajt l-app? Il-persuna l-oħra tista' tibgħathomlok jekk taqbel. Ir-ritratti u l-messaġġi bil-vuċi ma jiġux lura. Il-messaġġi li ħassart għalik biss jiġu lura biss wara li l-app terġa' tiġi installata.
 old_ask_text	Il-messaġġi l-qodma tiegħi ntilfu. Tista' terġa' tibgħatli ċ-chat tagħna?
 msg_old_waiting	Qed nistennew ir-risposta
 old_tap	Taptap biex tirrispondi
@@ -471,7 +471,7 @@ your_turn_empty	Ħadd mhu qed jistenniek
 your_turn_empty_body	Iċ-chats jidhru hawn meta l-persuna l-oħra tkun kitbet l-aħħar.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	Dan il-messaġġ għadu ma wasalx għand {name}. Jekk tħassru għal kulħadd, jisparixxi mingħajr traċċa.
+delete_not_arrived	Dan il-messaġġ għadu ma wasalx għand {name}. Jekk tħassru għal kulħadd, jisparixxi mingħajr traċċa. Jekk ikun diġà fi triqtu, hemmhekk jidher “Dan il-messaġġ tħassar”.
 delete_arrived	Dan il-messaġġ diġà wasal għand {name}. Jekk tħassru għal kulħadd, it-tnejn li intom taraw li tħassar messaġġ.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

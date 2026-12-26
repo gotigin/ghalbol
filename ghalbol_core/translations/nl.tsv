@@ -408,7 +408,7 @@ copy_open	Mijn account openen
 copy_use_file	Mijn accountbestand gebruiken
 copy_new_account	Beginnen met een nieuw account
 old_ask	Oude berichten terughalen
-old_ask_body	Ben je de berichten van deze chat kwijt, bijvoorbeeld omdat je de app opnieuw hebt geïnstalleerd? De ander kan ze je sturen als die ermee instemt. Foto's en spraakberichten komen niet terug. Berichten die je alleen voor jezelf had verwijderd wel.
+old_ask_body	Ben je de berichten van deze chat kwijt, bijvoorbeeld omdat je de app opnieuw hebt geïnstalleerd? De ander kan ze je sturen als die ermee instemt. Foto's en spraakberichten komen niet terug. Berichten die je alleen voor jezelf had verwijderd, komen alleen terug nadat de app opnieuw is geïnstalleerd.
 old_ask_text	Mijn oude berichten zijn weg. Kun je me onze chat nog eens sturen?
 msg_old_waiting	Wachten op het antwoord
 old_tap	Tik om te antwoorden
@@ -449,7 +449,7 @@ your_turn_empty	Niemand wacht op je
 your_turn_empty_body	Chats verschijnen hier als de ander het laatst heeft geschreven.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} heeft dit bericht nog niet ontvangen. Als je het voor iedereen verwijdert, verdwijnt het spoorloos.
+delete_not_arrived	{name} heeft dit bericht nog niet ontvangen. Als je het voor iedereen verwijdert, verdwijnt het spoorloos. Is het al onderweg, dan staat daar “Dit bericht is verwijderd”.
 delete_arrived	{name} heeft dit bericht al. Als je het voor iedereen verwijdert, zien jullie allebei dat er een bericht is verwijderd.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

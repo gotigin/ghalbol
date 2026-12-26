@@ -430,7 +430,7 @@ copy_open	Otvori moj račun
 copy_use_file	Koristi datoteku mog računa
 copy_new_account	Počni s novim računom
 old_ask	Vrati stare poruke
-old_ask_body	Jeste li izgubili poruke ovog razgovora, na primjer zato što ste ponovo instalirali aplikaciju? Druga osoba vam ih može poslati ako pristane. Fotografije i glasovne poruke se ne vraćaju. Poruke koje ste izbrisali samo za sebe se vraćaju.
+old_ask_body	Jeste li izgubili poruke ovog razgovora, na primjer zato što ste ponovo instalirali aplikaciju? Druga osoba vam ih može poslati ako pristane. Fotografije i glasovne poruke se ne vraćaju. Poruke koje ste izbrisali samo za sebe vraćaju se tek nakon ponovne instalacije aplikacije.
 old_ask_text	Moje stare poruke su nestale. Možeš li mi ponovo poslati naš razgovor?
 msg_old_waiting	Čeka se odgovor
 old_tap	Dodirnite za odgovor
@@ -471,7 +471,7 @@ your_turn_empty	Niko ne čeka na vas
 your_turn_empty_body	Razgovori se pojavljuju ovdje kada je druga osoba posljednja pisala.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} još nema ovu poruku. Ako je izbrišete za sve, nestat će bez traga.
+delete_not_arrived	{name} još nema ovu poruku. Ako je izbrišete za sve, nestat će bez traga. Ako je već na putu, tamo će pisati „Ova poruka je izbrisana”.
 delete_arrived	{name} već ima ovu poruku. Ako je izbrišete za sve, oboje ćete vidjeti da je poruka izbrisana.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

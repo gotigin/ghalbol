@@ -430,7 +430,7 @@ copy_open	Sokafy ny kaontiko
 copy_use_file	Ampiasao ny rakitry ny kaontiko
 copy_new_account	Manomboka amin'ny kaonty vaovao
 old_ask	Averina ny hafatra taloha
-old_ask_body	Very ve ny hafatra tamin'ity resaka ity, ohatra noho ianao nametraka indray ny app? Afaka mandefa azy aminao ilay olona raha manaiky. Tsy miverina ny sary sy ny hafatra feo. Miverina ny hafatra nofafanao ho anao irery.
+old_ask_body	Very ve ny hafatra tamin'ity resaka ity, ohatra noho ianao nametraka indray ny app? Afaka mandefa azy aminao ilay olona raha manaiky. Tsy miverina ny sary sy ny hafatra feo. Tsy miverina raha tsy rehefa nametrahana indray ny app ny hafatra nofafanao ho anao irery.
 old_ask_text	Very ny hafatro taloha. Azonao alefa amiko indray ve ny resatsika?
 msg_old_waiting	Miandry ny valiny
 old_tap	Tsindrio raha hamaly
@@ -471,7 +471,7 @@ your_turn_empty	Tsy misy miandry anao
 your_turn_empty_body	Miseho eto ny resaka rehefa ny olona iray no nanoratra farany.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	Mbola tsy naharay ity hafatra ity i {name}. Raha fafanao ho an'ny rehetra izy, dia ho foana tsy misy soritra.
+delete_not_arrived	Mbola tsy naharay ity hafatra ity i {name}. Raha fafanao ho an'ny rehetra izy, dia ho foana tsy misy soritra. Raha efa eny an-dalana izy, dia hiseho any ny hoe “Voafafa ity hafatra ity”.
 delete_arrived	Efa manana ity hafatra ity i {name}. Raha fafanao ho an'ny rehetra izy, dia samy hahita ianareo roa fa nisy hafatra voafafa.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

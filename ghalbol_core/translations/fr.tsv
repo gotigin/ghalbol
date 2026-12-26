@@ -430,7 +430,7 @@ copy_open	Ouvrir mon compte
 copy_use_file	Utiliser mon fichier de compte
 copy_new_account	Commencer avec un nouveau compte
 old_ask	Récupérer les anciens messages
-old_ask_body	Avez-vous perdu les messages de cette discussion, par exemple en réinstallant l'application ? L'autre personne peut vous les envoyer si elle est d'accord. Les photos et les messages vocaux ne reviennent pas. Les messages que vous aviez supprimés seulement pour vous reviennent.
+old_ask_body	Avez-vous perdu les messages de cette discussion, par exemple en réinstallant l'application ? L'autre personne peut vous les envoyer si elle est d'accord. Les photos et les messages vocaux ne reviennent pas. Les messages que vous aviez supprimés seulement pour vous ne reviennent qu'après une réinstallation de l'application.
 old_ask_text	Mes anciens messages ont disparu. Peux-tu me renvoyer notre discussion ?
 msg_old_waiting	En attente de la réponse
 old_tap	Touchez pour répondre
@@ -471,7 +471,7 @@ your_turn_empty	Personne ne vous attend
 your_turn_empty_body	Les discussions apparaissent ici quand l’autre personne a écrit en dernier.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} n’a pas encore reçu ce message. Si vous le supprimez pour tous, il disparaîtra sans laisser de trace.
+delete_not_arrived	{name} n’a pas encore reçu ce message. Si vous le supprimez pour tous, il disparaîtra sans laisser de trace. S’il est déjà en route, « Ce message a été supprimé » s’affichera là-bas.
 delete_arrived	{name} a déjà ce message. Si vous le supprimez pour tous, vous verrez tous les deux qu’un message a été supprimé.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

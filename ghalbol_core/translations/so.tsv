@@ -430,7 +430,7 @@ copy_open	Fur akoonkayga
 copy_use_file	Isticmaal faylka akoonkayga
 copy_new_account	Ku bilow akoon cusub
 old_ask	Soo celi fariimihii hore
-old_ask_body	Ma lumisay fariimaha sheekadan, tusaale ahaan maxaa yeelay app-ka ayaad mar kale rakibtay? Qofka kale ayaa kuu soo diri kara haddii uu oggolaado. Sawirrada iyo fariimaha codka ma soo noqdaan. Fariimaha aad adiga oo keliya iska tirtirtay way soo noqdaan.
+old_ask_body	Ma lumisay fariimaha sheekadan, tusaale ahaan maxaa yeelay app-ka ayaad mar kale rakibtay? Qofka kale ayaa kuu soo diri kara haddii uu oggolaado. Sawirrada iyo fariimaha codka ma soo noqdaan. Fariimaha aad adiga oo keliya iska tirtirtay waxay soo noqdaan oo keliya marka app-ka mar kale la rakibo.
 old_ask_text	Fariimihii hore way iga lumeen. Ma ii soo diri kartaa sheekadeennii mar kale?
 msg_old_waiting	Jawaabta ayaa la sugayaa
 old_tap	Taabo si aad uga jawaabto
@@ -471,7 +471,7 @@ your_turn_empty	Cidna kuma sugayso
 your_turn_empty_body	Sheekooyinku halkan ayay ka soo muuqdaan marka qofka kale uu ugu dambeeyay qoraalka.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} weli ma helin fariintan. Haddii aad u tirtirto qof walba, way baaba'aysaa iyada oo aan raad ka tegin.
+delete_not_arrived	{name} weli ma helin fariintan. Haddii aad u tirtirto qof walba, way baaba'aysaa iyada oo aan raad ka tegin. Haddii ay hore jidka ugu jirto, halkaas waxaa ka muuqan doona “Fariintan waa la tirtiray”.
 delete_arrived	{name} hore ayuu u helay fariintan. Haddii aad u tirtirto qof walba, labadiinuba waxaad arki doontaan in fariin la tirtiray.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

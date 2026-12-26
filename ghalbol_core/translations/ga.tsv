@@ -408,7 +408,7 @@ copy_open	Oscail mo chuntas
 copy_use_file	Úsáid comhad mo chuntais
 copy_new_account	Tosaigh le cuntas nua
 old_ask	Faigh seanteachtaireachtaí ar ais
-old_ask_body	Ar chaill tú teachtaireachtaí an chomhrá seo, mar shampla toisc gur shuiteáil tú an aip arís? Is féidir leis an duine eile iad a sheoladh chugat má aontaíonn sé. Ní thagann grianghraif ná teachtaireachtaí gutha ar ais. Tagann teachtaireachtaí a scrios tú duit féin amháin ar ais.
+old_ask_body	Ar chaill tú teachtaireachtaí an chomhrá seo, mar shampla toisc gur shuiteáil tú an aip arís? Is féidir leis an duine eile iad a sheoladh chugat má aontaíonn sé. Ní thagann grianghraif ná teachtaireachtaí gutha ar ais. Ní thagann teachtaireachtaí a scrios tú duit féin amháin ar ais ach amháin tar éis an aip a shuiteáil arís.
 old_ask_text	Tá mo sheanteachtaireachtaí imithe. An féidir leat ár gcomhrá a sheoladh chugam arís?
 msg_old_waiting	Ag fanacht leis an bhfreagra
 old_tap	Tapáil chun freagra a thabhairt
@@ -449,7 +449,7 @@ your_turn_empty	Níl aon duine ag fanacht leat
 your_turn_empty_body	Feictear comhráite anseo nuair is é an duine eile a scríobh go deireanach.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	Níl an teachtaireacht seo faighte ag {name} fós. Má scriosann tú do chách í, imeoidh sí gan rian.
+delete_not_arrived	Níl an teachtaireacht seo faighte ag {name} fós. Má scriosann tú do chách í, imeoidh sí gan rian. Má tá sí ar a bealach cheana, taispeánfar “Scriosadh an teachtaireacht seo” ansin.
 delete_arrived	Tá an teachtaireacht seo ag {name} cheana. Má scriosann tú do chách í, feicfidh an bheirt agaibh gur scriosadh teachtaireacht.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

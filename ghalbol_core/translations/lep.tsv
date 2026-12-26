@@ -430,7 +430,7 @@ copy_open	Kasu account khul
 copy_use_file	Kasu account file zuk
 copy_new_account	Áre lyáng account-nun zuk
 old_ask	Áyáng message lát-khin
-old_ask_body	Áre chat-sá message-rem mát-bo á, app lyáng install zuk-bo-nun? Kát-bo maró gát-gang ho-ká lyo-khin. Photo sá áming message-rem ma-lát. Ho-do re gun phyung-bo message-rem lát.
+old_ask_body	Áre chat-sá message-rem mát-bo á, app lyáng install zuk-bo-nun? Kát-bo maró gát-gang ho-ká lyo-khin. Photo sá áming message-rem ma-lát. Ho-do re gun phyung-bo message-rem app lyáng install zuk-lung gun lát.
 old_ask_text	Kasu áyáng message-rem mát-bo. Ká-yú chat kasu-ká lóng-lá lyo-khin á?
 msg_old_waiting	Lóng ngák-nyí
 old_tap	Lóng byí-re tap zuk
@@ -471,7 +471,7 @@ your_turn_empty	Tole hó-kón ngók ma-nyinne
 your_turn_empty_body	Chat-rem aba kyoksho kaku maró-nun ótá-ká pí-ba.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} re áre message ma-thopne. Gun re phyung gang, sáre tyá ma-nyinne mak-non-sho.
+delete_not_arrived	{name} re áre message ma-thopne. Gun re phyung gang, sáre tyá ma-nyinne mak-non-sho. Áre lóm-ká nyi-gang, oba “Áre message phyung-non” shi-sho.
 delete_arrived	{name} re áre message thop-non. Gun re phyung gang, ányi nyum-ba message phyung-non-ba shi-sho.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

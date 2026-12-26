@@ -430,7 +430,7 @@ copy_open	Öppna mitt konto
 copy_use_file	Använd min kontofil
 copy_new_account	Börja med ett nytt konto
 old_ask	Få tillbaka gamla meddelanden
-old_ask_body	Har du förlorat meddelandena i den här chatten, till exempel för att du installerade appen igen? Den andra personen kan skicka dem till dig om hen går med på det. Foton och röstmeddelanden kommer inte tillbaka. Meddelanden som du bara har raderat för dig själv kommer tillbaka.
+old_ask_body	Har du förlorat meddelandena i den här chatten, till exempel för att du installerade appen igen? Den andra personen kan skicka dem till dig om hen går med på det. Foton och röstmeddelanden kommer inte tillbaka. Meddelanden som du bara har raderat för dig själv kommer bara tillbaka efter att appen har installerats igen.
 old_ask_text	Mina gamla meddelanden är borta. Kan du skicka vår chatt till mig igen?
 msg_old_waiting	Väntar på svaret
 old_tap	Tryck för att svara
@@ -471,7 +471,7 @@ your_turn_empty	Ingen väntar på dig
 your_turn_empty_body	Chattar visas här när den andra personen skrev senast.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} har inte fått det här meddelandet än. Om du raderar det för alla försvinner det spårlöst.
+delete_not_arrived	{name} har inte fått det här meddelandet än. Om du raderar det för alla försvinner det spårlöst. Om det redan är på väg visas “Det här meddelandet raderades” där.
 delete_arrived	{name} har redan det här meddelandet. Om du raderar det för alla ser ni båda att ett meddelande raderades.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

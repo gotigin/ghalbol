@@ -408,7 +408,7 @@ copy_open	Atvērt manu kontu
 copy_use_file	Izmantot mana konta failu
 copy_new_account	Sākt ar jaunu kontu
 old_ask	Atgūt vecās ziņas
-old_ask_body	Vai šīs tērzēšanas ziņas ir pazudušas, piemēram, tāpēc, ka lietotni instalējāt no jauna? Otrs cilvēks var tās jums nosūtīt, ja piekritīs. Fotoattēli un balss ziņas neatgriežas. Ziņas, kuras izdzēsāt tikai sev, atgriežas.
+old_ask_body	Vai šīs tērzēšanas ziņas ir pazudušas, piemēram, tāpēc, ka lietotni instalējāt no jauna? Otrs cilvēks var tās jums nosūtīt, ja piekritīs. Fotoattēli un balss ziņas neatgriežas. Ziņas, kuras izdzēsāt tikai sev, atgriežas tikai pēc lietotnes atkārtotas instalēšanas.
 old_ask_text	Manas vecās ziņas ir pazudušas. Vai vari man vēlreiz nosūtīt mūsu saraksti?
 msg_old_waiting	Gaida atbildi
 old_tap	Pieskarieties, lai atbildētu
@@ -449,7 +449,7 @@ your_turn_empty	Neviens jūs negaida
 your_turn_empty_body	Tērzēšanas šeit parādās, kad pēdējais rakstījis otrs cilvēks.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} šo ziņu vēl nav saņēmis(-usi). Ja izdzēsīsiet to visiem, tā pazudīs bez pēdām.
+delete_not_arrived	{name} šo ziņu vēl nav saņēmis(-usi). Ja izdzēsīsiet to visiem, tā pazudīs bez pēdām. Ja tā jau ir ceļā, tur būs redzams “Šī ziņa tika izdzēsta”.
 delete_arrived	{name} šo ziņu jau ir saņēmis(-usi). Ja izdzēsīsiet to visiem, abi redzēsiet, ka ziņa tika izdzēsta.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

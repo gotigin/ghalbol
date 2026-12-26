@@ -430,7 +430,7 @@ copy_open	내 계정 열기
 copy_use_file	내 계정 파일 사용
 copy_new_account	새 계정으로 시작
 old_ask	이전 메시지 되찾기
-old_ask_body	앱을 다시 설치하는 등의 이유로 이 대화의 메시지가 사라졌나요? 상대방이 동의하면 다시 보내 줄 수 있습니다. 사진과 음성 메시지는 돌아오지 않습니다. 나에게서만 삭제한 메시지는 돌아옵니다.
+old_ask_body	앱을 다시 설치하는 등의 이유로 이 대화의 메시지가 사라졌나요? 상대방이 동의하면 다시 보내 줄 수 있습니다. 사진과 음성 메시지는 돌아오지 않습니다. 나에게서만 삭제한 메시지는 앱을 다시 설치한 뒤에만 돌아옵니다.
 old_ask_text	이전 메시지가 없어졌어요. 우리 대화를 다시 보내 줄 수 있나요?
 msg_old_waiting	답을 기다리는 중
 old_tap	눌러서 답하기
@@ -471,7 +471,7 @@ your_turn_empty	기다리는 사람이 없습니다
 your_turn_empty_body	상대방이 마지막으로 쓴 채팅이 여기에 표시됩니다.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} 님이 아직 이 메시지를 받지 않았습니다. 모두에게서 삭제하면 흔적 없이 사라집니다.
+delete_not_arrived	{name} 님이 아직 이 메시지를 받지 않았습니다. 모두에게서 삭제하면 흔적 없이 사라집니다. 이미 전송 중이라면 상대방 화면에 “삭제된 메시지입니다” 표시가 나타납니다.
 delete_arrived	{name} 님이 이미 이 메시지를 받았습니다. 모두에게서 삭제하면 메시지가 삭제되었다는 표시가 두 사람 모두에게 보입니다.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

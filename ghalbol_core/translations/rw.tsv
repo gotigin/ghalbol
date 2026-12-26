@@ -430,7 +430,7 @@ copy_open	Fungura konti yanjye
 copy_use_file	Koresha dosiye ya konti yanjye
 copy_new_account	Tangirira kuri konti nshya
 old_ask	Garura ubutumwa bwa kera
-old_ask_body	Ese wabuze ubutumwa bw'iki kiganiro, urugero kuko wongeye gushyiramo porogaramu? Undi muntu ashobora kubukoherereza abyemeye. Amafoto n'ubutumwa bw'ijwi ntibigaruka. Ubutumwa wasibye kuri wowe gusa buragaruka.
+old_ask_body	Ese wabuze ubutumwa bw'iki kiganiro, urugero kuko wongeye gushyiramo porogaramu? Undi muntu ashobora kubukoherereza abyemeye. Amafoto n'ubutumwa bw'ijwi ntibigaruka. Ubutumwa wasibye kuri wowe gusa bugaruka ari uko porogaramu yongeye gushyirwamo.
 old_ask_text	Ubutumwa bwanjye bwa kera bwabuze. Ushobora kongera kunyoherereza ikiganiro cyacu?
 msg_old_waiting	Dutegereje igisubizo
 old_tap	Kanda usubize
@@ -471,7 +471,7 @@ your_turn_empty	Nta muntu ugutegereje
 your_turn_empty_body	Ibiganiro bigaragara hano iyo undi muntu ari we wanditse nyuma.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} ntarabona ubu butumwa. Nubusiba kuri bose, burabura nta kimenyetso busize.
+delete_not_arrived	{name} ntarabona ubu butumwa. Nubusiba kuri bose, burabura nta kimenyetso busize. Niba bwamaze kugenda, aho hazagaragara “Ubu butumwa bwasibwe”.
 delete_arrived	{name} yamaze kubona ubu butumwa. Nubusiba kuri bose, mwembi murabona ko hari ubutumwa bwasibwe.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

@@ -430,7 +430,7 @@ copy_open	Maak my rekening oop
 copy_use_file	Gebruik my rekeninglêer
 copy_new_account	Begin met 'n nuwe rekening
 old_ask	Kry ou boodskappe terug
-old_ask_body	Het jy die boodskappe van hierdie klets verloor, byvoorbeeld omdat jy die app weer geïnstalleer het? Die ander persoon kan dit vir jou stuur as hulle instem. Foto's en stemboodskappe kom nie terug nie. Boodskappe wat jy net vir jouself geskrap het, kom wel terug.
+old_ask_body	Het jy die boodskappe van hierdie klets verloor, byvoorbeeld omdat jy die app weer geïnstalleer het? Die ander persoon kan dit vir jou stuur as hulle instem. Foto's en stemboodskappe kom nie terug nie. Boodskappe wat jy net vir jouself geskrap het, kom slegs terug nadat die app weer geïnstalleer is.
 old_ask_text	My ou boodskappe is weg. Kan jy ons klets weer vir my stuur?
 msg_old_waiting	Wag vir die antwoord
 old_tap	Tik om te antwoord
@@ -471,7 +471,7 @@ your_turn_empty	Niemand wag vir jou nie
 your_turn_empty_body	Kletse verskyn hier wanneer die ander persoon laaste geskryf het.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} het hierdie boodskap nog nie ontvang nie. As jy dit vir almal skrap, verdwyn dit sonder ’n spoor.
+delete_not_arrived	{name} het hierdie boodskap nog nie ontvang nie. As jy dit vir almal skrap, verdwyn dit sonder ’n spoor. As dit reeds op pad is, staan daar “Hierdie boodskap is geskrap”.
 delete_arrived	{name} het reeds hierdie boodskap. As jy dit vir almal skrap, sien julle albei dat ’n boodskap geskrap is.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

@@ -408,7 +408,7 @@ copy_open	Buksan ang account ko
 copy_use_file	Gamitin ang file ng account ko
 copy_new_account	Magsimula sa bagong account
 old_ask	Ibalik ang mga lumang mensahe
-old_ask_body	Nawala ba ang mga mensahe sa chat na ito, halimbawa dahil in-install mong muli ang app? Maipapadala ito sa iyo ng kabilang tao kung papayag siya. Hindi bumabalik ang mga larawan at voice message. Bumabalik ang mga mensaheng binura mo para sa sarili mo lang.
+old_ask_body	Nawala ba ang mga mensahe sa chat na ito, halimbawa dahil in-install mong muli ang app? Maipapadala ito sa iyo ng kabilang tao kung papayag siya. Hindi bumabalik ang mga larawan at voice message. Bumabalik lang ang mga mensaheng binura mo para sa sarili mo pagkatapos i-install muli ang app.
 old_ask_text	Nawala ang mga luma kong mensahe. Maipapadala mo ba ulit sa akin ang chat natin?
 msg_old_waiting	Hinihintay ang sagot
 old_tap	I-tap para sumagot
@@ -449,7 +449,7 @@ your_turn_empty	Walang naghihintay sa iyo
 your_turn_empty_body	Lumalabas dito ang mga chat kapag ang kausap mo ang huling sumulat.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	Hindi pa natatanggap ni {name} ang mensaheng ito. Kung buburahin mo para sa lahat, mawawala ito nang walang bakas.
+delete_not_arrived	Hindi pa natatanggap ni {name} ang mensaheng ito. Kung buburahin mo para sa lahat, mawawala ito nang walang bakas. Kung papunta na ito, makikita roon ang “Binura ang mensaheng ito”.
 delete_arrived	Nasa kay {name} na ang mensaheng ito. Kung buburahin mo para sa lahat, makikita ninyong dalawa na may binurang mensahe.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

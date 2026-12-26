@@ -430,7 +430,7 @@ copy_open	Mở tài khoản của tôi
 copy_use_file	Dùng tệp tài khoản của tôi
 copy_new_account	Bắt đầu với tài khoản mới
 old_ask	Lấy lại tin nhắn cũ
-old_ask_body	Bạn bị mất tin nhắn của cuộc trò chuyện này, chẳng hạn vì đã cài lại ứng dụng? Người kia có thể gửi lại cho bạn nếu họ đồng ý. Ảnh và tin nhắn thoại không trở lại. Tin nhắn bạn chỉ xóa ở phía mình thì trở lại.
+old_ask_body	Bạn bị mất tin nhắn của cuộc trò chuyện này, chẳng hạn vì đã cài lại ứng dụng? Người kia có thể gửi lại cho bạn nếu họ đồng ý. Ảnh và tin nhắn thoại không trở lại. Tin nhắn bạn chỉ xóa ở phía mình chỉ trở lại sau khi ứng dụng được cài lại.
 old_ask_text	Tin nhắn cũ của tôi mất rồi. Bạn gửi lại cuộc trò chuyện của chúng ta cho tôi được không?
 msg_old_waiting	Đang chờ trả lời
 old_tap	Chạm để trả lời
@@ -471,7 +471,7 @@ your_turn_empty	Không ai đang chờ bạn
 your_turn_empty_body	Cuộc trò chuyện hiện ở đây khi người kia là người viết cuối cùng.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} chưa nhận được tin nhắn này. Nếu bạn xóa với mọi người, tin nhắn sẽ biến mất không để lại dấu vết.
+delete_not_arrived	{name} chưa nhận được tin nhắn này. Nếu bạn xóa với mọi người, tin nhắn sẽ biến mất không để lại dấu vết. Nếu tin nhắn đang trên đường đến, bên đó sẽ hiện “Tin nhắn này đã bị xóa”.
 delete_arrived	{name} đã nhận được tin nhắn này. Nếu bạn xóa với mọi người, cả hai sẽ thấy rằng một tin nhắn đã bị xóa.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

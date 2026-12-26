@@ -430,7 +430,7 @@ copy_open	Cuentayta kichay
 copy_use_file	Cuentaypa willañiqinta llamk'achiy
 copy_new_account	Musuq cuentawan qallariy
 old_ask	Ñawpa willaykunata kutichimuy
-old_ask_body	¿Kay rimanakuypa willayninkuna chinkarqanchu, appta musuqmanta churasqaykirayku? Huk runaqa apachimusunkiman munaspanqa. Fotokuna, kunka willaykunapas manan kutimunchu. Qanllapaq pichasqayki willaykunaqa kutimun.
+old_ask_body	¿Kay rimanakuypa willayninkuna chinkarqanchu, appta musuqmanta churasqaykirayku? Huk runaqa apachimusunkiman munaspanqa. Fotokuna, kunka willaykunapas manan kutimunchu. Qanllapaq pichasqayki willaykunaqa appta musuqmanta churasqa qhepallatan kutimun.
 old_ask_text	Ñawpa willayniykuna chinkarqun. ¿Rimanakuyninchikta yapamanta apachimuwankimanchu?
 msg_old_waiting	Kutichiyta suyachkan
 old_tap	Kutichinaykipaq ñit'iy
@@ -471,7 +471,7 @@ your_turn_empty	Mana pipas suyashasunkichu
 your_turn_empty_body	Huk runa qhipata qillqaptin rimanakuykuna kaypi rikhurin.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name}man kay willakuyqa manaraq chayanchu. Llapanpaq pichaptiyki, mana yupiyuq chinkanqa.
+delete_not_arrived	{name}man kay willakuyqa manaraq chayanchu. Llapanpaq pichaptiyki, mana yupiyuq chinkanqa. Ñanpiña kaptinqa, chaypi “Kay willakuyqa pichasqañam” rikukunqa.
 delete_arrived	{name}man kay willakuyqa chayarqanña. Llapanpaq pichaptiyki, iskaykichik rikunkichik huk willakuy pichasqa kasqanta.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

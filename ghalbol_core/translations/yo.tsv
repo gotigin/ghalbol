@@ -430,7 +430,7 @@ copy_open	Ṣí àkáǹtì mi
 copy_use_file	Lo fáìlì àkáǹtì mi
 copy_new_account	Bẹ̀rẹ̀ pẹ̀lú àkáǹtì tuntun
 old_ask	Gba àwọn ìfiránṣẹ́ àtijọ́ padà
-old_ask_body	Ṣé àwọn ìfiránṣẹ́ ìjíròrò yìí ti sọnù, fún àpẹẹrẹ nítorí pé o tún áàpù náà fi sórí ẹ̀rọ? Ẹnì kejì lè fi wọ́n ránṣẹ́ sí ọ tí ó bá gbà. Àwọn fọ́tò àti ìfiránṣẹ́ ohùn kì í padà. Àwọn ìfiránṣẹ́ tí o pa rẹ́ fún ara rẹ nìkan máa ń padà.
+old_ask_body	Ṣé àwọn ìfiránṣẹ́ ìjíròrò yìí ti sọnù, fún àpẹẹrẹ nítorí pé o tún áàpù náà fi sórí ẹ̀rọ? Ẹnì kejì lè fi wọ́n ránṣẹ́ sí ọ tí ó bá gbà. Àwọn fọ́tò àti ìfiránṣẹ́ ohùn kì í padà. Àwọn ìfiránṣẹ́ tí o pa rẹ́ fún ara rẹ nìkan máa ń padà kìkì lẹ́yìn tí a bá tún áàpù náà fi sórí ẹ̀rọ.
 old_ask_text	Àwọn ìfiránṣẹ́ àtijọ́ mi ti sọnù. Ṣé o lè tún fi ìjíròrò wa ránṣẹ́ sí mi?
 msg_old_waiting	Ó ń dúró de ìdáhùn
 old_tap	Tẹ̀ ẹ́ láti dáhùn
@@ -471,7 +471,7 @@ your_turn_empty	Kò sí ẹni tó ń dúró dè ọ́
 your_turn_empty_body	Ìjíròrò máa ń hàn níbí nígbà tí ẹnì kejì bá kọ̀wé kẹ́yìn.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} kò tíì gba àtẹ̀jíṣẹ́ yìí. Tí o bá pa á rẹ́ fún gbogbo ènìyàn, yóò pòórá láìsí àmì kankan.
+delete_not_arrived	{name} kò tíì gba àtẹ̀jíṣẹ́ yìí. Tí o bá pa á rẹ́ fún gbogbo ènìyàn, yóò pòórá láìsí àmì kankan. Tí ó bá ti wà lójú ọ̀nà, “A ti pa àtẹ̀jíṣẹ́ yìí rẹ́” yóò hàn níbẹ̀.
 delete_arrived	{name} ti gba àtẹ̀jíṣẹ́ yìí. Tí o bá pa á rẹ́ fún gbogbo ènìyàn, ẹ̀yin méjèèjì yóò rí i pé a pa àtẹ̀jíṣẹ́ kan rẹ́.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

@@ -430,7 +430,7 @@ copy_open	Vula i-akhawunti yam
 copy_use_file	Sebenzisa ifayile ye-akhawunti yam
 copy_new_account	Qala nge-akhawunti entsha
 old_ask	Buyisa imiyalezo emidala
-old_ask_body	Ingaba ulahlekelwe yimiyalezo yale ncoko, umzekelo kuba uphinde wafaka usetyenziso? Omnye umntu angakuthumelela yona ukuba uyavuma. Iifoto nemiyalezo yelizwi ayibuyi. Imiyalezo oyicime kuwe kuphela iyabuya.
+old_ask_body	Ingaba ulahlekelwe yimiyalezo yale ncoko, umzekelo kuba uphinde wafaka usetyenziso? Omnye umntu angakuthumelela yona ukuba uyavuma. Iifoto nemiyalezo yelizwi ayibuyi. Imiyalezo oyicime kuwe kuphela ibuya kuphela emva kokuba usetyenziso lufakwe kwakhona.
 old_ask_text	Imiyalezo yam emidala ilahlekile. Ungandithumelela incoko yethu kwakhona?
 msg_old_waiting	Kulindwe impendulo
 old_tap	Cofa ukuze uphendule
@@ -471,7 +471,7 @@ your_turn_empty	Akukho mntu ukulindileyo
 your_turn_empty_body	Iincoko zivela apha xa omnye umntu ebhale okokugqibela.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	U-{name} akakawufumani lo myalezo. Ukuba uwucima kuye wonke umntu, uya kunyamalala ungashiyi mkhondo.
+delete_not_arrived	U-{name} akakawufumani lo myalezo. Ukuba uwucima kuye wonke umntu, uya kunyamalala ungashiyi mkhondo. Ukuba sele usendleleni, apho kuya kuboniswa “Lo myalezo ucinyiwe”.
 delete_arrived	U-{name} sele enawo lo myalezo. Ukuba uwucima kuye wonke umntu, nobabini niya kubona ukuba kukho umyalezo ocinyiweyo.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———

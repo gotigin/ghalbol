@@ -430,7 +430,7 @@ copy_open	Åbn min konto
 copy_use_file	Brug min kontofil
 copy_new_account	Start med en ny konto
 old_ask	Få gamle beskeder tilbage
-old_ask_body	Har du mistet beskederne i denne chat, for eksempel fordi du har installeret appen igen? Den anden person kan sende dem til dig, hvis vedkommende siger ja. Fotos og talebeskeder kommer ikke tilbage. Beskeder, som du kun har slettet for dig selv, kommer tilbage.
+old_ask_body	Har du mistet beskederne i denne chat, for eksempel fordi du har installeret appen igen? Den anden person kan sende dem til dig, hvis vedkommende siger ja. Fotos og talebeskeder kommer ikke tilbage. Beskeder, som du kun har slettet for dig selv, kommer kun tilbage, når appen er blevet installeret igen.
 old_ask_text	Mine gamle beskeder er væk. Kan du sende mig vores chat igen?
 msg_old_waiting	Venter på svaret
 old_tap	Tryk for at svare
@@ -471,7 +471,7 @@ your_turn_empty	Ingen venter på dig
 your_turn_empty_body	Chats vises her, når den anden har skrevet sidst.
 
 # ——— What deleting an own message does ———
-delete_not_arrived	{name} har ikke modtaget denne besked endnu. Hvis du sletter den for alle, forsvinder den sporløst.
+delete_not_arrived	{name} har ikke modtaget denne besked endnu. Hvis du sletter den for alle, forsvinder den sporløst. Hvis den allerede er på vej, vises “Denne besked blev slettet” der.
 delete_arrived	{name} har allerede denne besked. Hvis du sletter den for alle, kan I begge se, at en besked blev slettet.
 
 # ——— "Live" in a chat: both see words as they are written, and talk while a button is held ———
