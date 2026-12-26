@@ -92,8 +92,8 @@ build() {
   source "$root/scripts/desktop-resources.sh"
   # shellcheck source=../../cargo-target-dir.sh
   source "$root/scripts/cargo-target-dir.sh"
-  # shellcheck source=../../makepad-rtl-patch.sh
-  source "$root/scripts/makepad-rtl-patch.sh"
+  # shellcheck source=../../makepad-text-patches.sh
+  source "$root/scripts/makepad-text-patches.sh"
 
   load_ghalbol_env production
   makepad_enable_package_dir
@@ -101,7 +101,7 @@ build() {
   export LDFLAGS="${LDFLAGS:-} -Wl,--no-as-needed"
 
   cargo run -q --manifest-path "$root/Cargo.toml" -p third-party-licences -- --check
-  ensure_makepad_rtl_patch --release
+  ensure_makepad_text_patches --release
   cargo build -p ghalbol_app --release
 }
 

@@ -1,0 +1,111 @@
+--- a/draw/src/text/layouter.rs
++++ b/draw/src/text/layouter.rs
+@@ -876,6 +876,14 @@ fn is_no_break_before_char(c: char) -> bool {
+         '.' | ',' | ':' | ';'
+         // EX: Exclamation / Interrogation
+         | '!' | '?'
++        // The same marks in more scripts
++        | '\u{055B}'..='\u{055E}' | '\u{0589}' // Armenian
++        | '\u{0F0B}' | '\u{0F0D}' | '\u{0F0E}' // Tibetan
++        | '\u{104A}'..='\u{104D}' | '\u{104F}' // Burmese
++        | '\u{1361}'..='\u{1368}' // Ethiopic
++        | '\u{17D4}'..='\u{17D6}' // Khmer
++        | '\u{1C7E}' | '\u{1C7F}' // Ol Chiki
++        | '\u{ABEB}' // Meetei Mayek
+         // CP: Close Parenthesis, CL: Close Punctuation
+         | ')' | ']' | '}'
+         // CL: Closing quotation marks
+@@ -895,6 +903,8 @@ fn is_no_break_after_char(c: char) -> bool {
+     matches!(
+         c,
+         '(' | '[' | '{'
++        // Burmese: begins the word for "that"
++        | '\u{104E}'
+         // Opening quotation marks
+         | '\u{2018}' // '
+         | '\u{201C}' // \u{201c}
+@@ -1500,6 +1510,84 @@ fn no_merge_for_plain_words() {
+         assert_eq!(merged_segments("hello world"), vec!["hello", " ", "world"]);
+     }
+ 
++    /// Thai, Lao, Khmer and Burmese: a row ends at a space or a zero-width
++    /// space, never inside a word, and the rows together are the text as it was.
++    fn assert_rows_end_between_words(text: &str, words: &[&str]) {
++        assert_eq!(merged_segments(text), words);
++        let mut layouter = real_font_layouter();
++        // The Latin test font draws these scripts as .notdef boxes; their
++        // advances are all the wrapping needs.
++        let mut width_of = |text: &str| {
++            wrapped_layout(&mut layouter, LATIN_FAMILY, text, 10_000.0, None, false).rows[0]
++                .width_in_lpxs
++        };
++        let widest = words.iter().map(|word| width_of(word)).fold(0.0, f32::max);
++        let whole = width_of(text);
++        let mut max_width = widest + 0.5;
++        while max_width < whole {
++            let laidout = wrapped_layout(&mut layouter, LATIN_FAMILY, text, max_width, None, false);
++            let rows: Vec<&str> = laidout.rows.iter().map(|row| &*row.text).collect();
++            assert!(rows.len() > 1);
++            assert_eq!(rows.concat(), text);
++            let mut end = 0;
++            for row in rows {
++                end += row.len();
++                let mut word_end = 0;
++                let between_words = words.iter().any(|word| {
++                    word_end += word.len();
++                    word_end == end
++                });
++                assert!(between_words, "a row ends inside a word: {row:?}");
++            }
++            max_width += 5.0;
++        }
++    }
++
++    #[test]
++    fn thai_rows_end_between_words() {
++        assert_rows_end_between_words(
++            "ปลด\u{200B}ล็อก\u{200B}เพื่อ\u{200B}ส่ง (ข้อความ)",
++            &["ปลด\u{200B}", "ล็อก\u{200B}", "เพื่อ\u{200B}", "ส่ง", " ", "(ข้อความ)"],
++        );
++    }
++
++    #[test]
++    fn lao_rows_end_between_words() {
++        assert_rows_end_between_words(
++            "ປົດ\u{200B}ລັອກ\u{200B}ເພື່ອ\u{200B}ສົ່ງ ຂໍ້ຄວາມ.",
++            &["ປົດ\u{200B}", "ລັອກ\u{200B}", "ເພື່ອ\u{200B}", "ສົ່ງ", " ", "ຂໍ້ຄວາມ."],
++        );
++    }
++
++    #[test]
++    fn khmer_rows_end_between_words() {
++        assert_rows_end_between_words(
++            "ដោះ\u{200B}សោ\u{200B}ដើម្បី\u{200B}ផ្ញើ\u{200B}សារ។ ឧទាហរណ៍៖ អ្នក",
++            &[
++                "ដោះ\u{200B}", "សោ\u{200B}", "ដើម្បី\u{200B}", "ផ្ញើ\u{200B}", "សារ។", " ", "ឧទាហរណ៍៖",
++                " ", "អ្នក",
++            ],
++        );
++    }
++
++    #[test]
++    fn burmese_rows_end_between_words() {
++        // U+104E begins the word for "that"; U+104F ends the word before it.
++        assert_rows_end_between_words(
++            "အသုံးပြုမှု\u{200B}စည်းမျဉ်းများ။ ၎င်းတို့ကို ကျွန်ုပ်၏လိပ်စာ",
++            &[
++                "အသုံးပြုမှု\u{200B}", "စည်းမျဉ်းများ။", " ", "၎င်းတို့ကို", " ", "ကျွန်ုပ်၏", "လိပ်စာ",
++            ],
++        );
++    }
++
++    #[test]
++    fn full_stops_of_more_scripts_merge_into_preceding_word() {
++        for text in ["բարև։", "བོད།", "ሰላም።", "ᱥᱟᱱᱛᱟᱲ᱾", "ꯃꯤꯇꯩ꯫"] {
++            assert_eq!(merged_segments(text), [text]);
++        }
++    }
++
+     #[test]
+     fn single_word_no_change() {
+         assert_eq!(merged_segments("hello"), vec!["hello"]);

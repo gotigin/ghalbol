@@ -10,6 +10,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REV="${GHALBOL_MAKEPAD_REV:-1f60033ed3b1158cb7bf93accf1c91e0166c9373}"
 PATCHES="$ROOT/patches/makepad"
+# shellcheck source=makepad-text-patches.sh
+source "$ROOT/scripts/makepad-text-patches.sh"
 CHECKOUTS="${CARGO_HOME:-$HOME/.cargo}/git/checkouts"
 
 die() {
@@ -46,10 +48,8 @@ SDK_RS=$ANDROID/sdk.rs
 # up to 16 points per pixel), as on Linux. Android never uses it, and an old tablet compiled it for 45 s.
 OWN_PATCHES=(mouse_back_button android_back_and_shader_ghalbol_1f60033 android_stale_show_ime
   first_screen_shaders android_text_without_curves text_input_focus_on_tap check_box_change_on_tap)
-# rtl_cluster_order_layouter: right-to-left text (Arabic, Urdu, Persian, Hebrew…) must not panic in
-# Selectable / TextInput cursor maths (glyph clusters come in visual, descending order).
-# apply-makepad-web-patches.sh patches the files of these two as well.
-SHARED_PATCHES=(android_slug_msdf_first_paint rtl_cluster_order_layouter)
+# apply-makepad-web-patches.sh patches the files of these as well.
+SHARED_PATCHES=(android_slug_msdf_first_paint "${MAKEPAD_TEXT_PATCHES[@]}")
 
 # --- 1. Make our files in WORK -------------------------------------------------------------------
 WORK="$(mktemp -d)"
@@ -209,24 +209,13 @@ for text in '"-storepass:env",' '"SIGN_STOREPASS",' '"-keypass:env",' '"SIGN_KEY
 done
 
 # --- 2. Patches in files that the web build changes too ------------------------------------------
-# has_all_lines <patch>: every line the patch adds is in its file. True for a patch that is in,
-# also when a later web patch changed the lines around it.
-has_all_lines() {
-  local line file=""
-  while IFS= read -r line; do
-    case "$line" in
-      '+++ b/'*) line="${line%%$'\t'*}"; file="$MAKEPAD_ROOT/${line#+++ b/}" ;;
-      '+'*[![:space:]+]*) grep -qxF -- "${line#+}" "$file" || return 1 ;;
-    esac
-  done <"$1"
-}
 to_apply=()
 for name in "${SHARED_PATCHES[@]}"; do
   p="$PATCHES/$name.rs.patch"
-  if mgit apply --check "$p" >/dev/null 2>&1; then
-    to_apply+=("$name")
-  elif mgit apply --reverse --check "$p" >/dev/null 2>&1 || has_all_lines "$p"; then
+  if has_all_lines "$MAKEPAD_ROOT" "$p"; then
     echo "  $name already applied"
+  elif mgit apply --check "$p" >/dev/null 2>&1; then
+    to_apply+=("$name")
   else
     die "$name.rs.patch neither fits nor is already in $MAKEPAD_ROOT (an older version of it, or a change by hand). Delete that folder, run 'cargo fetch' and build again; the web build puts its own patches back."
   fi

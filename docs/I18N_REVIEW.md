@@ -14,13 +14,13 @@ Lepcha-script font in the app), `trp` (Kokborok), `sat` (Santali), `tcy` (Tulu),
 **Right-to-left:** every line of Arabic, Urdu, Persian, Hebrew, Pashto, Sindhi, Kashmiri and
 Dhivehi text starts with U+200F (`i18n::rtl_marks`), so Makepad lays the paragraph out right to
 left: the full stop sits on the left and "label: value" reads in RTL order (checked on screen in
-Arabic and Urdu). This depends on the patched Makepad copy on the build machine: the shared
-`~/.cargo/git/checkouts/makepad-*/1f60033` checkout already carries the `rtl_paragraph_direction` /
-`rtl_row_hanging_space` changes from the Kumkaj/Wadhu patch series. Those patches are not in this
-repo's apply scripts because they need the rest of that series; on a clean Makepad checkout the
-mark is ignored and these languages lay out left to right (still readable). The crash fix for RTL
-text in fields, `patches/makepad/rtl_cluster_order_layouter.rs.patch`, is in this repo and applies
-to a clean checkout; the Android, web and desktop scripts all apply it.
+Arabic and Urdu). The Makepad patches for this, for right-to-left text in fields, and for line
+breaks (no full stop alone on a line; Thai, Lao, Khmer and Burmese break at spaces, not inside
+words) are the list in `scripts/makepad-text-patches.sh`; the Android, web and desktop scripts all
+apply it. A run of Thai, Lao, Khmer or Burmese wider than a whole row still breaks anywhere, so
+write spaces between phrases; a zero-width space marks a further place to break. `old_ask_text` goes
+out as a message and has none. A test finds other phrases longer than 30 characters. The breaks in
+these four packs were placed with a word list and looked over by a machine, not by a native speaker.
 The Android first-launch "Compiling shaders" screen is Makepad's and stays English.
 
 **Status (2026-12-20):**

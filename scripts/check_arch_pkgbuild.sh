@@ -33,4 +33,9 @@ grep -q 'makepad_copy_desktop_resources' "$PKGBUILD" || fail "must copy the same
 grep -q 'com.ghalbol' "$ROOT/apps/ghalbol/env/production.env" || fail "production app id must stay com.ghalbol"
 grep -q 'update-desktop-database' "$INSTALL" || fail "install script must refresh the desktop database"
 
+# A script that was renamed would only be missed when somebody builds the package.
+while read -r script; do
+  [[ -f "$ROOT/$script" ]] || fail "PKGBUILD uses $script, which does not exist"
+done < <(grep -oE 'scripts/[A-Za-z0-9_/-]+\.sh' "$PKGBUILD" | sort -u)
+
 echo "check_arch_pkgbuild: OK"

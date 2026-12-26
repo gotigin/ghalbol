@@ -253,3 +253,52 @@ fn right_to_left_text_starts_every_line_with_a_mark() {
     assert_eq!(shown_error("ar", &shown_ar), shown_ar);
     assert_eq!(message_key(&format!("{RLM}Contact added")).unwrap().0, "msg_contact_added");
 }
+
+/// The text of the question for old messages goes to the other person as a message.
+const SENT_AS_A_MESSAGE: &str = "old_ask_text";
+
+/// Thai, Lao, Khmer and Burmese have no spaces between words: a line breaks at spaces and at
+/// zero-width spaces (U+200B). A phrase wider than a line would break inside a word.
+fn assert_long_phrases_say_where_they_may_break(code: &str, script: std::ops::RangeInclusive<char>) {
+    const MOST: usize = 30;
+    let mut phrases = 0;
+    let mut too_long = Vec::new();
+    for (key, text) in table(code).unwrap() {
+        for phrase in text.split(|c| !script.contains(&c)).filter(|p| !p.is_empty()) {
+            phrases += 1;
+            if phrase.chars().count() > MOST && *key != SENT_AS_A_MESSAGE {
+                too_long.push(format!("{code}: {key}: {phrase}"));
+            }
+        }
+    }
+    assert!(phrases > 100, "{code}: only {phrases} phrases in its own script");
+    assert!(too_long.is_empty(), "put zero-width spaces between words:\n{}", too_long.join("\n"));
+}
+
+#[test]
+fn long_thai_phrases_say_where_they_may_break() {
+    assert_long_phrases_say_where_they_may_break("th", '\u{0E00}'..='\u{0E7F}');
+}
+
+#[test]
+fn long_lao_phrases_say_where_they_may_break() {
+    assert_long_phrases_say_where_they_may_break("lo", '\u{0E80}'..='\u{0EFF}');
+}
+
+#[test]
+fn long_khmer_phrases_say_where_they_may_break() {
+    assert_long_phrases_say_where_they_may_break("km", '\u{1780}'..='\u{17FF}');
+}
+
+#[test]
+fn long_burmese_phrases_say_where_they_may_break() {
+    assert_long_phrases_say_where_they_may_break("my", '\u{1000}'..='\u{109F}');
+}
+
+/// Zero-width spaces are for our own screens, not for what a person sends.
+#[test]
+fn a_sent_message_has_no_zero_width_spaces() {
+    for code in pack_codes() {
+        assert!(!t(code, SENT_AS_A_MESSAGE).contains('\u{200B}'), "{code}: {SENT_AS_A_MESSAGE}");
+    }
+}

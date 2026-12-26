@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# The patches in patches/makepad/ that text needs in the Makepad checkout on every platform. The
+# Android and web scripts take the list from here and apply it themselves. Desktop builds call
+# `ensure_makepad_text_patches` before `cargo build`, with the same --release and --target: it
+# applies what is missing and fails when the checkout still lacks something, so no package ships
+# without it. Uses cargo_target_dir from cargo-target-dir.sh.
+MAKEPAD_TEXT_PATCHES=(
+  # Right-to-left text (Arabic, Urdu, Persian, Hebrew…) must not stop the app in text fields:
+  # glyph clusters come in visual, descending order.
+  rtl_cluster_order_layouter
+  # A paragraph that begins with a right-to-left mark runs from the right (`i18n::rtl_marks`).
+  rtl_paragraph_direction
+  rtl_row_hanging_space
+  # The full stop of Hindi, Urdu, Chinese… does not begin a line, a bracket does not end one, and
+  # Thai, Lao, Khmer and Burmese do not break inside words.
+  line_break_script_punctuation
+  line_break_more_scripts
+  line_break_cjk_opening_brackets
+  line_break_complex_runs_whole
+)
+
+# has_all_lines <checkout> <patch>: every line the patch adds is in its file. True for a patch that
+# is in, also when a later one changed the lines around it.
+has_all_lines() {
+  local line file=""
+  while IFS= read -r line; do
+    case "$line" in
+      '+++ b/'*) line="${line%%$'\t'*}"; file="$1/${line#+++ b/}" ;;
+      '+'*[![:space:]+]*) grep -qxF -- "${line#+}" "$file" || return 1 ;;
+    esac
+  done <"$2"
+}
+
+# apply_makepad_text_patches <checkout> <folder with the patches>
+apply_makepad_text_patches() {
+  local name patch
+  for name in "${MAKEPAD_TEXT_PATCHES[@]}"; do
+    patch="$2/$name.rs.patch"
+    has_all_lines "$1" "$patch" && continue
+    if ! git -C "$1" apply "$patch" || ! has_all_lines "$1" "$patch"; then
+      echo "error: $1 lacks $patch and it does not fit. Delete that folder and run 'cargo fetch'." >&2
+      return 1
+    fi
+  done
+}
+
+ensure_makepad_text_patches() {
+  local root manifest makepad stamp
+  root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+  # The checkout this workspace builds with (downloads it when needed).
+  manifest="$(cargo metadata --format-version 1 --manifest-path "$root/Cargo.toml" 2>/dev/null \
+    | sed 's/\\\\/\//g' | grep -oE '"manifest_path":"[^"]*/draw/Cargo\.toml"' | cut -d'"' -f4 | sed -n 1p)"
+  if [[ -z "$manifest" ]]; then
+    echo "error: cargo does not know the Makepad checkout" >&2
+    return 1
+  fi
+  makepad="$(dirname "$(dirname "$manifest")")"
+  apply_makepad_text_patches "$makepad" "$root/patches/makepad" || return 1
+  # Cargo does not look for changes in a git dependency: build it again once per kind of build and
+  # set of patches.
+  stamp="$(cargo_target_dir)/.makepad-text-patches$(IFS=; echo "$*")-$(
+    cd "$root/patches/makepad" && cat "${MAKEPAD_TEXT_PATCHES[@]/%/.rs.patch}" | git hash-object --stdin | cut -c1-12)"
+  if [[ ! -f "$stamp" ]]; then
+    cargo clean --manifest-path "$root/Cargo.toml" -p makepad-draw "$@" || return 1
+    mkdir -p "$(dirname "$stamp")"
+    touch "$stamp"
+  fi
+}

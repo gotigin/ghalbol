@@ -367,7 +367,7 @@ fn isolate_ltr_runs(text: &str) -> String {
 }
 
 /// A leading RLM makes a line a right-to-left paragraph: the site's
-/// rtl_paragraph_direction Makepad patch (sites/ghalbol/patches/makepad) lays
+/// rtl_paragraph_direction Makepad patch (patches/makepad) lays
 /// it out from the right, so Latin words and the closing full stop stay where
 /// the sentence puts them.
 fn rtl_marks(text: &str) -> String {

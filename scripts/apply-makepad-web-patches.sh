@@ -5,6 +5,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REV="${GHALBOL_MAKEPAD_REV:-1f60033ed3b1158cb7bf93accf1c91e0166c9373}"
 PATCHES="$ROOT/patches/makepad"
+# shellcheck source=makepad-text-patches.sh
+source "$ROOT/scripts/makepad-text-patches.sh"
 CHECKOUTS="${CARGO_HOME:-$HOME/.cargo}/git/checkouts"
 SHORT="${REV:0:7}"
 
@@ -50,5 +52,5 @@ apply_one no_duplicate_vulkan_bitflags_cfg_if no_duplicate_vulkan_bitflags_cfg_i
 apply_one android_slug_msdf_first_paint android_slug_msdf_first_paint.rs.patch
 # --no-threads wasm cannot spawn the MSDF worker; rasterize on the UI thread.
 apply_one wasm_sync_msdf_no_threads wasm_sync_msdf_no_threads.rs.patch
-# Right-to-left UI text must not panic in cursor maths (all targets; desktop too).
-apply_one rtl_cluster_order_layouter rtl_cluster_order_layouter.rs.patch
+# Directions and line breaks of text (all targets; desktop too).
+apply_makepad_text_patches "$MAKEPAD_ROOT" "$PATCHES"
