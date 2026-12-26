@@ -116,8 +116,6 @@ flume 0.12.0 — Apache-2.0/MIT — https://github.com/zesterer/flume
 fnv 1.0.7 — Apache-2.0 / MIT — https://github.com/servo/rust-fnv
 foldhash 0.1.5 — Zlib — https://github.com/orlp/foldhash
 foldhash 0.2.0 — Zlib — https://github.com/orlp/foldhash
-foreign-types 0.3.2 — MIT/Apache-2.0 — https://github.com/sfackler/foreign-types
-foreign-types-shared 0.1.1 — MIT/Apache-2.0 — https://github.com/sfackler/foreign-types
 form_urlencoded 1.2.2 — MIT OR Apache-2.0 — https://github.com/servo/rust-url
 fs4 0.13.1 — MIT OR Apache-2.0 — https://github.com/al8n/fs4-rs
 futures 0.3.32 — MIT OR Apache-2.0 — https://github.com/rust-lang/futures-rs
@@ -250,7 +248,6 @@ mozjpeg 0.10.13 — IJG — https://github.com/ImageOptim/mozjpeg-rust
 mozjpeg-sys 2.2.3 — IJG AND Zlib AND BSD-3-Clause — https://github.com/kornelski/mozjpeg-sys.git
 naga 27.0.3 — MIT OR Apache-2.0 — https://github.com/gfx-rs/wgpu
 nanorand 0.7.0 — Zlib — https://github.com/Absolucy/nanorand-rs
-native-tls 0.2.18 — MIT OR Apache-2.0 — https://github.com/rust-native-tls/rust-native-tls
 ndk 0.8.0 — MIT OR Apache-2.0 — https://github.com/rust-mobile/ndk
 ndk-context 0.1.1 — MIT OR Apache-2.0 — https://github.com/rust-windowing/android-ndk-rs
 ndk-sys 0.5.0+25.2.9519653 — MIT OR Apache-2.0 — https://github.com/rust-mobile/ndk
@@ -278,10 +275,7 @@ once_cell 1.21.4 — MIT OR Apache-2.0 — https://github.com/matklad/once_cell
 opaque-debug 0.3.1 — MIT OR Apache-2.0 — https://github.com/RustCrypto/utils
 openh264 0.9.3 — BSD-2-Clause — https://github.com/ralfbiedert/openh264-rs
 openh264-sys2 0.9.6 — BSD-2-Clause — https://github.com/ralfbiedert/openh264-rs
-openssl 0.10.81 — Apache-2.0 — https://github.com/rust-openssl/rust-openssl
-openssl-macros 0.1.1 — MIT/Apache-2.0 — registry+https://github.com/rust-lang/crates.io-index
 openssl-probe 0.2.1 — MIT OR Apache-2.0 — https://github.com/rustls/openssl-probe
-openssl-sys 0.9.117 — MIT — https://github.com/rust-openssl/rust-openssl
 option-ext 0.2.0 — MPL-2.0 — https://github.com/soc/option-ext.git
 ordered-stream 0.2.0 — MIT OR Apache-2.0 — https://github.com/danieldg/ordered-stream
 p256 0.13.2 — Apache-2.0 OR MIT — https://github.com/RustCrypto/elliptic-curves/tree/master/p256
@@ -344,7 +338,6 @@ rustls-webpki 0.103.13 — ISC — https://github.com/rustls/webpki
 rustversion 1.0.22 — MIT OR Apache-2.0 — https://github.com/dtolnay/rustversion
 rustybuzz 0.18.0 — MIT — https://github.com/RazrFalcon/rustybuzz
 safe_arch 0.7.4 — Zlib OR Apache-2.0 OR MIT — https://github.com/Lokathor/safe_arch
-schannel 0.1.29 — MIT — https://github.com/steffengy/schannel-rs
 scoped-tls 1.0.1 — MIT/Apache-2.0 — https://github.com/alexcrichton/scoped-tls
 scopeguard 1.2.0 — MIT OR Apache-2.0 — https://github.com/bluss/scopeguard
 sdfer 0.2.1 — MIT — https://github.com/LykenSol/sdfer
@@ -400,7 +393,6 @@ tinyvec 1.11.0 — Zlib OR Apache-2.0 OR MIT — https://github.com/Lokathor/tin
 tinyvec_macros 0.1.1 — MIT OR Apache-2.0 OR Zlib — https://github.com/Soveu/tinyvec_macros
 tokio 1.52.3 — MIT — https://github.com/tokio-rs/tokio
 tokio-macros 2.7.0 — MIT — https://github.com/tokio-rs/tokio
-tokio-native-tls 0.3.1 — MIT — https://github.com/tokio-rs/tls
 tokio-rustls 0.26.4 — MIT OR Apache-2.0 — https://github.com/rustls/tokio-rustls
 tokio-socks 0.5.3 — MIT — https://github.com/sticnarf/tokio-socks
 tokio-tungstenite 0.28.0 — MIT — https://github.com/snapview/tokio-tungstenite
@@ -429,6 +421,7 @@ unicode-linebreak 0.1.5 — Apache-2.0 — https://github.com/axelf4/unicode-lin
 unicode-properties 0.1.4 — MIT/Apache-2.0 — https://github.com/unicode-rs/unicode-properties
 unicode-script 0.5.8 — MIT OR Apache-2.0 — https://github.com/unicode-rs/unicode-script
 unicode-segmentation 1.12.0 — MIT OR Apache-2.0 — https://github.com/unicode-rs/unicode-segmentation
+unicode-segmentation 1.13.3 — MIT OR Apache-2.0 — https://github.com/unicode-rs/unicode-segmentation
 unicode-xid 0.2.6 — MIT OR Apache-2.0 — https://github.com/unicode-rs/unicode-xid
 universal-hash 0.5.1 — MIT OR Apache-2.0 — https://github.com/RustCrypto/traits
 untrusted 0.7.1 — ISC — https://github.com/briansmith/untrusted
@@ -781,7 +774,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-aead 0.5.2, aes 0.8.4, aes-gcm 0.10.3, argon2 0.5.3, arrayvec 0.7.6, arrayvec 0.7.8, asn1-rs 0.7.2, asn1-rs-derive 0.6.0, async-channel 2.5.0, async-executor 1.14.0, async-fs 2.2.0, async-io 2.6.0, async-lock 3.4.2, async-net 2.0.0, async-process 2.5.0, async-recursion 1.1.1, async-signal 0.2.14, async-task 4.7.1, atomic-waker 1.1.2, base16ct 0.2.0, base64 0.22.1, base64ct 1.8.3, bit-set 0.8.0, bit-vec 0.8.0, bit-vec 0.9.1, bitflags 1.3.2, bitflags 2.10.0, bitflags 2.13.0, blake2 0.10.6, block-buffer 0.10.4, block-buffer 0.12.1, blocking 1.6.2, bs58 0.5.1, bytemuck 1.25.0, bytemuck_derive 1.12.1, cfg-if 1.0.4, chacha20 0.10.1, chacha20 0.9.1, chacha20poly1305 0.10.1, cipher 0.4.4, cmov 0.5.4, concurrent-queue 2.5.0, const-oid 0.10.2, const-oid 0.9.6, cpal 0.15.3, cpufeatures 0.2.17, cpufeatures 0.3.0, crossbeam-utils 0.8.21, crypto-bigint 0.5.5, crypto-common 0.1.7, crypto-common 0.2.2, ctr 0.9.2, ctutils 0.4.2, curve25519-dalek-derive 0.1.1, der 0.7.10, der-parser 10.0.0, digest 0.10.7, digest 0.11.3, displaydoc 0.2.6, downcast-rs 1.2.1, either 1.16.0, elliptic-curve 0.13.8, equivalent 1.0.2, errno 0.3.14, event-listener 5.4.1, event-listener-strategy 0.5.4, fastrand 2.4.1, ff 0.13.1, flate2 1.1.10, flume 0.11.1, flume 0.12.0, fnv 1.0.7, form_urlencoded 1.2.2, fs4 0.13.1, futures-lite 2.6.1, ghash 0.5.1, gif 0.14.2, group 0.13.0, hashbrown 0.15.5, hashbrown 0.16.1, hashbrown 0.17.1, hkdf 0.12.4, hkdf 0.13.0, hmac 0.12.1, hmac 0.13.0, httparse 1.10.1, httpdate 1.0.3, hybrid-array 0.4.13, hyper-rustls 0.27.9, idna 1.1.0, idna_adapter 1.2.2, indexmap 2.13.0, indexmap 2.14.0, inout 0.1.4, jni 0.21.1, lazy_static 1.5.0, linux-raw-sys 0.12.1, lock_api 0.4.14, log 0.4.33, lru-slab 0.1.2, makepad-gif 0.1.0, makepad-zune-bmp 0.5.2, makepad-zune-core 0.5.1, makepad-zune-inflate 0.2.54, makepad-zune-jpeg 0.5.15, makepad-zune-png 0.5.2, makepad-zune-qoi 0.5.2, minimal-lexical 0.2.1, nokhwa 0.10.11, num-bigint 0.4.8, num-derive 0.4.2, num-integer 0.1.47, num-traits 0.2.19, num-traits 0.2.20, oid-registry 0.8.1, once_cell 1.21.3, once_cell 1.21.4, opaque-debug 0.3.1, openssl-probe 0.2.1, ordered-stream 0.2.0, p256 0.13.2, parking 2.2.1, password-hash 0.5.0, pem-rfc7468 0.7.0, percent-encoding 2.3.2, piper 0.2.5, pkcs8 0.10.2, png 0.18.1, polling 3.11.0, pollster 0.4.0, poly1305 0.8.0, polyval 0.6.2, primeorder 0.13.6, pure-rust-locales 0.8.2, qrcode 0.14.1, quinn 0.11.11, quinn-proto 0.11.16, quinn-udp 0.5.15, rtrb 0.3.6, rustc-hash 1.1.0, rusticata-macros 4.1.0, rustix 1.1.4, rustls 0.23.41, rustls-native-certs 0.8.4, rustls-platform-verifier 0.7.0, safe_arch 0.7.4, scoped-tls 1.0.1, scopeguard 1.2.0, sec1 0.7.3, sha1 0.10.7, sha2 0.10.9, sha2 0.11.0, signal-hook-registry 1.4.8, signature 2.2.0, simd_cesu8 1.1.1, smallvec 1.15.1, smallvec 1.15.2, socket2 0.6.4, spki 0.7.3, stable_deref_trait 1.2.1, tinyvec 1.11.0, ttf-parser 0.24.1, tungstenite 0.28.0, unicase 2.9.0, unicode-bidi 0.3.18, unicode-bidi-mirroring 0.3.0, unicode-ccc 0.3.0, unicode-linebreak 0.1.5, unicode-properties 0.1.4, unicode-segmentation 1.12.0, unicode-xid 0.2.6, universal-hash 0.5.1, url 2.5.8, utf8_iter 1.0.4, uuid 1.23.4, weezl 0.1.12, x509-parser 0.18.1, yasna 0.6.0, zeroize 1.9.0, zeroize_derive 1.5.0, zune-core 0.5.3, zune-jpeg 0.5.15
+aead 0.5.2, aes 0.8.4, aes-gcm 0.10.3, argon2 0.5.3, arrayvec 0.7.6, arrayvec 0.7.8, asn1-rs 0.7.2, asn1-rs-derive 0.6.0, async-channel 2.5.0, async-executor 1.14.0, async-fs 2.2.0, async-io 2.6.0, async-lock 3.4.2, async-net 2.0.0, async-process 2.5.0, async-recursion 1.1.1, async-signal 0.2.14, async-task 4.7.1, atomic-waker 1.1.2, base16ct 0.2.0, base64 0.22.1, base64ct 1.8.3, bit-set 0.8.0, bit-vec 0.8.0, bit-vec 0.9.1, bitflags 1.3.2, bitflags 2.10.0, bitflags 2.13.0, blake2 0.10.6, block-buffer 0.10.4, block-buffer 0.12.1, blocking 1.6.2, bs58 0.5.1, bytemuck 1.25.0, bytemuck_derive 1.12.1, cfg-if 1.0.4, chacha20 0.10.1, chacha20 0.9.1, chacha20poly1305 0.10.1, cipher 0.4.4, cmov 0.5.4, concurrent-queue 2.5.0, const-oid 0.10.2, const-oid 0.9.6, cpal 0.15.3, cpufeatures 0.2.17, cpufeatures 0.3.0, crossbeam-utils 0.8.21, crypto-bigint 0.5.5, crypto-common 0.1.7, crypto-common 0.2.2, ctr 0.9.2, ctutils 0.4.2, curve25519-dalek-derive 0.1.1, der 0.7.10, der-parser 10.0.0, digest 0.10.7, digest 0.11.3, displaydoc 0.2.6, downcast-rs 1.2.1, either 1.16.0, elliptic-curve 0.13.8, equivalent 1.0.2, errno 0.3.14, event-listener 5.4.1, event-listener-strategy 0.5.4, fastrand 2.4.1, ff 0.13.1, flate2 1.1.10, flume 0.11.1, flume 0.12.0, fnv 1.0.7, form_urlencoded 1.2.2, fs4 0.13.1, futures-lite 2.6.1, ghash 0.5.1, gif 0.14.2, group 0.13.0, hashbrown 0.15.5, hashbrown 0.16.1, hashbrown 0.17.1, hkdf 0.12.4, hkdf 0.13.0, hmac 0.12.1, hmac 0.13.0, httparse 1.10.1, httpdate 1.0.3, hybrid-array 0.4.13, hyper-rustls 0.27.9, idna 1.1.0, idna_adapter 1.2.2, indexmap 2.13.0, indexmap 2.14.0, inout 0.1.4, jni 0.21.1, lazy_static 1.5.0, linux-raw-sys 0.12.1, lock_api 0.4.14, log 0.4.33, lru-slab 0.1.2, makepad-gif 0.1.0, makepad-zune-bmp 0.5.2, makepad-zune-core 0.5.1, makepad-zune-inflate 0.2.54, makepad-zune-jpeg 0.5.15, makepad-zune-png 0.5.2, makepad-zune-qoi 0.5.2, minimal-lexical 0.2.1, nokhwa 0.10.11, num-bigint 0.4.8, num-derive 0.4.2, num-integer 0.1.47, num-traits 0.2.19, num-traits 0.2.20, oid-registry 0.8.1, once_cell 1.21.3, once_cell 1.21.4, opaque-debug 0.3.1, openssl-probe 0.2.1, ordered-stream 0.2.0, p256 0.13.2, parking 2.2.1, password-hash 0.5.0, pem-rfc7468 0.7.0, percent-encoding 2.3.2, piper 0.2.5, pkcs8 0.10.2, png 0.18.1, polling 3.11.0, pollster 0.4.0, poly1305 0.8.0, polyval 0.6.2, primeorder 0.13.6, pure-rust-locales 0.8.2, qrcode 0.14.1, quinn 0.11.11, quinn-proto 0.11.16, quinn-udp 0.5.15, rtrb 0.3.6, rustc-hash 1.1.0, rusticata-macros 4.1.0, rustix 1.1.4, rustls 0.23.41, rustls-native-certs 0.8.4, rustls-platform-verifier 0.7.0, safe_arch 0.7.4, scoped-tls 1.0.1, scopeguard 1.2.0, sec1 0.7.3, sha1 0.10.7, sha2 0.10.9, sha2 0.11.0, signal-hook-registry 1.4.8, signature 2.2.0, simd_cesu8 1.1.1, smallvec 1.15.1, smallvec 1.15.2, socket2 0.6.4, spki 0.7.3, stable_deref_trait 1.2.1, tinyvec 1.11.0, ttf-parser 0.24.1, tungstenite 0.28.0, unicase 2.9.0, unicode-bidi 0.3.18, unicode-bidi-mirroring 0.3.0, unicode-ccc 0.3.0, unicode-linebreak 0.1.5, unicode-properties 0.1.4, unicode-segmentation 1.12.0, unicode-segmentation 1.13.3, unicode-xid 0.2.6, universal-hash 0.5.1, url 2.5.8, utf8_iter 1.0.4, uuid 1.23.4, weezl 0.1.12, x509-parser 0.18.1, yasna 0.6.0, zeroize 1.9.0, zeroize_derive 1.5.0, zune-core 0.5.3, zune-jpeg 0.5.15
 
 Apache License
                         Version 2.0, January 2004
@@ -3149,7 +3142,7 @@ their own copyright notices and license terms:
   copyright itself, held by the contributor.
 
 ==============================================================================
-cfg-if 1.0.4, openssl-probe 0.2.1, openssl-sys 0.9.117, scoped-tls 1.0.1, socket2 0.6.4
+cfg-if 1.0.4, openssl-probe 0.2.1, scoped-tls 1.0.1, socket2 0.6.4
 
 Copyright (c) 2014 Alex Crichton
 
@@ -3674,7 +3667,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-crc32fast 1.5.2, foreign-types 0.3.2, foreign-types-shared 0.1.1, hex 0.4.3, jni-sys 0.3.1, jni-sys 0.4.1, makepad-jni-sys 0.4.0, native-tls 0.2.18, notify-rust 4.18.0, openssl 0.10.81, openssl-macros 0.1.1, quick-error 2.0.1, toml_datetime 1.1.1+spec-1.1.0, toml_edit 0.25.12+spec-1.1.0, toml_parser 1.1.2+spec-1.1.0
+crc32fast 1.5.2, hex 0.4.3, jni-sys 0.3.1, jni-sys 0.4.1, makepad-jni-sys 0.4.0, notify-rust 4.18.0, quick-error 2.0.1, toml_datetime 1.1.1+spec-1.1.0, toml_edit 0.25.12+spec-1.1.0, toml_parser 1.1.2+spec-1.1.0
 
 Apache License
                            Version 2.0, January 2004
@@ -5541,29 +5534,6 @@ the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 
 ==============================================================================
-foreign-types 0.3.2, foreign-types-shared 0.1.1
-
-Copyright (c) 2017 The foreign-types Developers
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-==============================================================================
 form_urlencoded 1.2.2
 
 Copyright (c) 2013-2016 The rust-url developers
@@ -5593,7 +5563,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-fs4 0.13.1, unicode-bidi 0.3.18, unicode-properties 0.1.4, unicode-segmentation 1.12.0, unicode-xid 0.2.6
+fs4 0.13.1, unicode-bidi 0.3.18, unicode-properties 0.1.4, unicode-segmentation 1.12.0, unicode-segmentation 1.13.3, unicode-xid 0.2.6
 
 Copyright (c) 2015 The Rust Project Developers
 
@@ -8986,29 +8956,6 @@ the following restrictions:
 3.  This notice may not be removed or altered from any source distribution.
 
 ==============================================================================
-native-tls 0.2.18
-
-Copyright (c) 2016 The rust-native-tls Developers
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-==============================================================================
 neteq 1.0.4
 
 This crate contains Rust code ported line by line from the WebRTC project
@@ -9239,48 +9186,6 @@ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
 ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-==============================================================================
-openssl 0.10.81
-
-Copyright 2011-2017 Google Inc.
-          2013 Jack Lloyd
-          2013-2014 Steven Fackler
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-
-==============================================================================
-openssl-macros 0.1.1
-
-Copyright (c) 2022 Steven Fackler
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 
 ==============================================================================
 option-ext 0.2.0
@@ -12427,17 +12332,6 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 
 ==============================================================================
-schannel 0.1.29
-
-Copyright (c) 2015 steffengy
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-==============================================================================
 scopeguard 1.2.0
 
 Copyright (c) 2016-2019 Ulrik Sverdrup "bluss" and scopeguard developers
@@ -13210,35 +13104,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-tokio-native-tls 0.3.1, tracing 0.1.44, tracing-attributes 0.1.31, tracing-core 0.1.36
-
-Copyright (c) 2019 Tokio Contributors
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-==============================================================================
 tokio-rustls 0.26.4
 
 Apache License
@@ -13577,6 +13442,35 @@ DEALINGS IN THE SOFTWARE.
 tower-http 0.6.11
 
 Copyright (c) 2019-2021 Tower Contributors
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+==============================================================================
+tracing 0.1.44, tracing-attributes 0.1.31, tracing-core 0.1.36
+
+Copyright (c) 2019 Tokio Contributors
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -13989,7 +13883,7 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 
 ==============================================================================
-unicode-properties 0.1.4, unicode-segmentation 1.12.0, unicode-xid 0.2.6
+unicode-properties 0.1.4, unicode-segmentation 1.12.0, unicode-segmentation 1.13.3, unicode-xid 0.2.6
 
 Licensed under the Apache License, Version 2.0
 <LICENSE-APACHE or

@@ -51,6 +51,7 @@ ghalbol/
 │   ├── desktop-resources.sh      # Desktop package layout (app + Makepad resources)
 │   ├── stage-desktop-package.sh  # Package staging (installers + manifests)
 │   ├── linux/                    # install.sh / uninstall.sh shipped in the Linux tarball
+│   ├── linux/arch/               # Arch Linux PKGBUILD (makepkg)
 │   ├── windows/                  # Setup.bat, install.ps1, uninstall.ps1, WACK helpers, exe resources
 │   ├── msix/                     # Store MSIX pack (makemsix) 
 │   ├── windows-env.sh            # Windows cross-compile setup
@@ -59,6 +60,7 @@ ghalbol/
 │   ├── build-msi.sh              # Per-user MSI from the Windows package
 │   ├── build-msix.sh             # Store MSIX from the Windows package
 │   ├── package_linux_release.sh  # Linux x86_64 release tarball
+│   ├── package_arch.sh           # Arch Linux package (makepkg)
 │   ├── build_android_app.sh      # Android APK / AAB build (cargo-makepad)
 │   ├── check_android.sh          # Android type-check without the SDK (CI)
 │   └── with-android-env.sh       # Android NDK environment setup
@@ -111,6 +113,7 @@ cargo ghalbol-android-dev
 
 # Production Linux release
 ./scripts/package_linux_release.sh
+./scripts/package_arch.sh             # Arch Linux (makepkg) → dist/
 
 # Direct Cargo run (legacy, still works)
 cargo run -p ghalbol_app
