@@ -1218,7 +1218,7 @@ impl App {
         }
     }
 
-    fn reopen_read_gate_if_needed(&mut self) {
+    pub(crate) fn reopen_read_gate_if_needed(&mut self) {
         if self.ui_locked
             || self.open_peer.is_empty()
             || !self.page.is_empty()
